@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **4 件**。其中 4 件合计 **128 条**，0 件条数待核。已开始 3 件，含 17 条规则和 1 条施行日。
+候选 **4 件**。其中 4 件合计 **128 条**，0 件条数待核。已开始 4 件，含 21 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,60 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [西双版纳傣族自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181951dd0840064)
+
+索引公布日 2022-06-01，施行日 2022-07-01。
+
+> 第十三条　村（居）民委员会、村（居）民小组可以通过村规民约、居民公约、"一事一议"等，约定乡村清洁费收取、保洁员聘用等事项，报乡（镇）人民政府、街道办事处、农场社区管委会备案。清洁费标准应当综合考虑经济社会发展水平、村（居）民承受能力、清洁成本等因素合理确定。
+> 村（居）民委员会、村（居）民小组应当定期公布清洁费收支使用情况，接受群众监督。
+
+[第 13 条 · 乡村清洁费约定与管理 · 查看 Lean 形式化](西双版纳傣族自治州乡村清洁条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡村清洁费约定与管理。核查清洁费事项是否经约定并向相应主管单位备案，费标准是否综合考虑三项明列因素并合理确定，以及是否定期公开收支使用情况、接受群众监督。 -/
+def ruralFeeComplies
+    (agreed filed development affordability cost reasonable published oversight : Bool) : Bool :=
+  agreed && filed && development && affordability && cost && reasonable && published && oversight
+
+theorem filingDoesNotReplaceFeeAssessment (development affordability cost reasonable : Bool) :
+    ruralFeeComplies true true development affordability cost reasonable true true =
+      (development && affordability && cost && reasonable) := by
+  cases development <;> cases affordability <;> cases cost <;> cases reasonable <;> rfl
+
+example : ruralFeeComplies true true true true true true true true = true := by decide
+example : ruralFeeComplies true true true false true true true true = false := by decide
+example : ruralFeeComplies true false true true true true true true = false := by decide
+```
+
+</details>
+
+> 第十四条　鼓励村（居）民委员会、村（居）民小组委托市场主体承接垃圾的清扫、收集、转运和处置工作。
+> 从事收集、贮存、运输、利用、处置垃圾、废弃物的单位和个人应当采取符合技术规范的措施，防止发生扬散、流失、渗漏等，造成二次污染。
+
+[第 14 条 · 垃圾和废弃物作业的二次污染防控 · 查看 Lean 形式化](西双版纳傣族自治州乡村清洁条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 垃圾和废弃物作业的二次污染防控。收集、贮存、运输、利用、处置作业须采取符合技术规范的措施，防止扬散、流失、渗漏等导致二次污染。 -/
+def wasteHandlingComplies (technical scatter loss leakage other : Bool) : Bool :=
+  technical && scatter && loss && leakage && other
+
+theorem lossPreventionStillNeeded (scatter leakage other : Bool) :
+    wasteHandlingComplies true scatter false leakage other = false := by
+  simp [wasteHandlingComplies]
+
+example : wasteHandlingComplies true true true true true = true := by decide
+example : wasteHandlingComplies true true true false true = false := by decide
+example : wasteHandlingComplies false true true true true = false := by decide
+```
+
+</details>
 
 ### [西双版纳傣族自治州病媒生物预防控制管理办法](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195fa5f0a9a6c0d)
 
@@ -43,7 +97,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [西双版纳傣族自治州乡村清洁条例](原文/西双版纳傣族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181951dd0840064) | 24 | [13](西双版纳傣族自治州乡村清洁条例.lean#L11) · [14](西双版纳傣族自治州乡村清洁条例.lean#L30) |
 | [云南省西双版纳傣族自治州自然保护区管理条例](原文/云南省西双版纳傣族自治州自然保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018194fe4dc1327d) | 25 | [第 11 条 · 义务](行为规范001.lean#L12) · [第 17 条 · 普遍禁止](条文补录701.lean#L14) · [第 18 条 · 罚款区间](条文补录001.lean#L14) · [第 19 条 · 罚款区间](数值规则.lean#L11) |
-| [西双版纳傣族自治州人民代表大会及其常务委员会立法条例](原文/西双版纳傣族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965c3dc1d37370) | 56 | [第 7 条 · 义务](行为规范001.lean#L19) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 期限余量](数值规则.lean#L27) · [第 43 条 · 日数余量](条文补录001.lean#L27) · [第 44 条 · 日数余量](条文补录001.lean#L41) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 义务](行为规范001.lean#L23) · [第 54 条 · 义务](行为规范001.lean#L27) · [第 55 条 · 义务](行为规范001.lean#L31) |
+| [西双版纳傣族自治州人民代表大会及其常务委员会立法条例](原文/西双版纳傣族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965c3dc1d37370) | 56 | [第 7 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 期限余量](数值规则.lean#L27) · [第 43 条 · 日数余量](条文补录001.lean#L27) · [第 44 条 · 日数余量](条文补录001.lean#L41) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 义务](行为规范001.lean#L23) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [第 54 条 · 义务](行为规范001.lean#L27) · [第 55 条 · 义务](行为规范001.lean#L31) |
 | [西双版纳傣族自治州病媒生物预防控制管理办法](原文/西双版纳傣族自治州病媒生物预防控制管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195fa5f0a9a6c0d) | 23 | [23](施行日期.lean#L1) |
-| [西双版纳傣族自治州乡村清洁条例](原文/西双版纳傣族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181951dd0840064) | 24 | — |

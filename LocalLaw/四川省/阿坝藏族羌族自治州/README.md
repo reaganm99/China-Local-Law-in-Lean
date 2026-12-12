@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **269 条**，0 件条数待核。已开始 3 件，含 19 条规则和 2 条施行日。
+候选 **6 件**。其中 6 件合计 **269 条**，0 件条数待核。已开始 6 件，含 29 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,155 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [阿坝藏族羌族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ccecf0438d3)
+
+索引公布日 2022-10-10，施行日 2023-01-01。
+
+> 第十八条　自治州、县（市）人民政府有关部门应当建立不文明行为举报、投诉、查处制度，公布投诉举报电话、信箱等，及时受理、查处不文明行为。对举报人、投诉人的身份信息等应当予以保密。
+> 任何单位和个人有权举报、投诉不文明行为和不履行文明行为促进工作职责的单位及工作人员。
+
+[第 18 条 · 有关部门的投诉举报受理与保密 · 查看 Lean 形式化](阿坝藏族羌族自治州文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关部门的投诉举报受理与保密。把受理、查处、身份信息保密作为并列条件 -/
+def complaintHandling (accepted investigated confidential : Bool) : Bool :=
+  accepted && investigated && confidential
+
+theorem complaintHandlingRequiresConfidentiality :
+    complaintHandling true true false = false := rfl
+
+example : complaintHandling true true true = true := rfl
+example : complaintHandling true false true = false := rfl
+```
+
+</details>
+
+> 第二十七条　互联网租赁车辆运营者应当有序投放车辆，科学调度车辆，采用电子围栏等技术手段引导车辆租赁人规范停放车辆，及时清理违规停放、存在安全隐患和不能使用的车辆，维护车辆干净整洁。
+
+[第 27 条 · 互联网租赁车辆的及时清理 · 查看 Lean 形式化](阿坝藏族羌族自治州文明行为促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 互联网租赁车辆的及时清理。任一列举情形触发清理 -/
+def rentalVehicleNeedsCleanup (improperlyParked hasSafetyHazard unusable : Bool) : Bool :=
+  improperlyParked || hasSafetyHazard || unusable
+
+theorem unusableRentalVehicleNeedsCleanup (improperlyParked hasSafetyHazard : Bool) :
+    rentalVehicleNeedsCleanup improperlyParked hasSafetyHazard true = true := by
+  cases improperlyParked <;> cases hasSafetyHazard <;> rfl
+
+example : rentalVehicleNeedsCleanup false true false = true := rfl
+example : rentalVehicleNeedsCleanup false false false = false := rfl
+```
+
+</details>
+
+### [阿坝藏族羌族自治州文物保护条例](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017350764a184d8e)
+
+索引公布日 2020-06-22，施行日 2020-08-01。
+
+> 第二十一条　对尚未公布为文物保护单位的具有地方特色和历史价值的传统村寨、民居及建筑构件等，县（市）文物行政部门应当会同住房城乡建设部门，组织专家进行认定，对具有保护价值的实行统一挂牌管理。
+> 建设工程的施工涉及到挂牌管理的传统村寨、民居及建筑构件的，建设单位应当事先征求县（市）文物行政部门和住房城乡建设部门的意见，确定保护措施。
+
+[第 21 条 · 第二款施工前程序 · 查看 Lean 形式化](阿坝藏族羌族自治州文物保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款施工前程序。施工涉及挂牌对象时，建设单位须事先征求两部门意见并确定保护措施。 -/
+def listedSitePreparation (affectsListed consultedCulture consultedHousing measuresSet : Bool) : Bool :=
+  !affectsListed || (consultedCulture && consultedHousing && measuresSet)
+
+theorem listedSiteNeedsHousingConsultation (culture measures : Bool) :
+    listedSitePreparation true culture false measures = false := by
+  cases culture <;> cases measures <;> decide
+
+example : listedSitePreparation true true true true = true := by decide
+example : listedSitePreparation true true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　自治州、县（市）人民政府文物行政部门应当分别建立本行政区域内的馆藏文物档案。
+> 博物馆、图书馆、展览馆、宗教活动场所等文物收藏单位应当配合文物行政部门对所管理的文物以及其他具有保护价值的壁画、雕刻彩塑、唐卡、石碑、经书、史料、法器、古具等器物进行认定，建立文物档案，健全保护管理制度，并报自治州、县（市）文物行政部门备案。
+> 宗教活动场所作为文物收藏单位的，其文物档案和管理制度还应当向自治州、县（市）宗教事务部门备案。
+
+[第 22 条 · 收藏单位备案与宗教活动场所追加备案 · 查看 Lean 形式化](阿坝藏族羌族自治州文物保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收藏单位备案与宗教活动场所追加备案。收藏单位须向州、县（市）文物行政部门备案。宗教活动场所作为收藏单位时，加报州、县（市）宗教事务部门。 -/
+def collectionFilingComplete
+    (religiousVenue prefectureCulture countyCulture prefectureAffairs countyAffairs : Bool) : Bool :=
+  prefectureCulture && countyCulture &&
+    (!religiousVenue || (prefectureAffairs && countyAffairs))
+
+theorem religiousVenueNeedsCountyAffairsFiling (prefectureAffairs : Bool) :
+    collectionFilingComplete true true true prefectureAffairs false = false := by
+  cases prefectureAffairs <;> decide
+
+example : collectionFilingComplete false true true false false = true := by decide
+example : collectionFilingComplete true true true false true = false := by decide
+```
+
+</details>
+
+### [阿坝藏族羌族自治州森林草原防灭火条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fe143ab15526)
+
+索引公布日 2021-01-29，施行日 2021-02-01。
+
+> 第五条　自治州、县（市）人民政府应当将森林草原防灭火基础设施建设纳入国民经济和社会发展规划及年度工作计划，将森林草原火灾预防、扑救、装备和队伍建设等防灭火经费列入本级预算。
+
+[第 5 条 · 自治州、县（市）人民政府的规划和预算义务 · 查看 Lean 形式化](阿坝藏族羌族自治州森林草原防灭火条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州、县（市）人民政府的规划和预算义务。基础设施建设应列入发展规划和年度工作计划，防灭火经费应列入本级预算 -/
+def planningAndBudget (developmentPlan annualPlan ownBudget : Bool) : Bool :=
+  developmentPlan && annualPlan && ownBudget
+
+theorem missingAnnualPlan (developmentPlan ownBudget : Bool) :
+    planningAndBudget developmentPlan false ownBudget = false := by
+  cases developmentPlan <;> rfl
+
+example : planningAndBudget true true true = true := by decide
+example : planningAndBudget true true false = false := by decide
+```
+
+</details>
+
+> 第七条　自治州、县（市）人大常委会应当加强同级人民政府森林草原防灭火工作监督。乡（镇）人民政府应当每年向乡（镇）人民代表大会报告森林草原防灭火工作情况。
+
+[第 7 条 · 乡（镇）人民政府年度报告 · 查看 Lean 形式化](阿坝藏族羌族自治州森林草原防灭火条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡（镇）人民政府年度报告。每年向乡（镇）人民代表大会报告工作情况 -/
+def annualTownshipReport (everyYear toTownshipCongress : Bool) : Bool :=
+  everyYear && toTownshipCongress
+
+theorem incorrectReportRecipient (everyYear : Bool) :
+    annualTownshipReport everyYear false = false := by
+  cases everyYear <;> rfl
+
+example : annualTownshipReport true true = true := by decide
+example : annualTownshipReport false true = false := by decide
+```
+
+</details>
 
 ### [阿坝藏族羌族自治州藏语言文字条例](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834)
 
@@ -73,9 +222,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [阿坝藏族羌族自治州藏语言文字条例](原文/阿坝藏族羌族自治州藏语言文字条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834) | 40 | [第 5 条 · 阶段义务](条文补录501.lean#L28) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 11 条 · 直接负责事项](条文补录801.lean#L11) · [13](阿坝藏族羌族自治州藏语言文字条例.lean#L12) · [第 31 条 · 义务](行为规范001.lean#L23) · [第 34 条 · 阶段义务](条文补录501.lean#L41) |
-| [阿坝藏族羌族自治州立法条例](原文/阿坝藏族羌族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016435fd957774ff) | 61 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L15) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 19 条 · 条件义务](条文补录401.lean#L41) · [第 27 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 36 条 · 条件义务](条文补录401.lean#L67) · [第 37 条 · 阶段义务](条文补录501.lean#L15) · [第 39 条 · 数量下限](条文补录101.lean#L26) · [第 50 条 · 条件义务](条文补录401.lean#L80) · [第 51 条 · 期限余量](数值规则.lean#L11) · [第 52 条 · 分句条件义务](条文补录601.lean#L14) · [第 53 条 · 任一情形](条文补录001.lean#L14) · [第 61 条 · 施行日](条文补录001.lean#L33) |
+| [阿坝藏族羌族自治州文明行为促进条例](原文/阿坝藏族羌族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ccecf0438d3) | 36 | [18](阿坝藏族羌族自治州文明行为促进条例.lean#L11) · [27](阿坝藏族羌族自治州文明行为促进条例.lean#L26) |
+| [阿坝藏族羌族自治州文物保护条例](原文/阿坝藏族羌族自治州文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017350764a184d8e) | 33 | [21](阿坝藏族羌族自治州文物保护条例.lean#L11) · [22](阿坝藏族羌族自治州文物保护条例.lean#L27) |
+| [阿坝藏族羌族自治州森林草原防灭火条例](原文/阿坝藏族羌族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fe143ab15526) | 52 | [5](阿坝藏族羌族自治州森林草原防灭火条例.lean#L11) · [7](阿坝藏族羌族自治州森林草原防灭火条例.lean#L26) |
+| [阿坝藏族羌族自治州藏语言文字条例](原文/阿坝藏族羌族自治州藏语言文字条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834) | 40 | [第 5 条 · 阶段义务](条文补录501.lean#L28) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 11 条 · 直接负责事项](条文补录801.lean#L11) · [13](阿坝藏族羌族自治州藏语言文字条例.lean#L12) · [第 17 条 · 主体许可行为](条文补录901.lean#L51) · [第 31 条 · 义务](行为规范001.lean#L23) · [第 34 条 · 阶段义务](条文补录501.lean#L41) |
+| [阿坝藏族羌族自治州立法条例](原文/阿坝藏族羌族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016435fd957774ff) | 61 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 主体许可行为](条文补录901.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L15) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 19 条 · 条件义务](条文补录401.lean#L41) · [第 27 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 36 条 · 条件义务](条文补录401.lean#L67) · [第 37 条 · 阶段义务](条文补录501.lean#L15) · [第 39 条 · 数量下限](条文补录101.lean#L26) · [第 47 条 · 主体许可行为](条文补录901.lean#L25) · [第 50 条 · 条件义务](条文补录401.lean#L80) · [第 51 条 · 期限余量](数值规则.lean#L11) · [第 52 条 · 分句条件义务](条文补录601.lean#L14) · [第 53 条 · 任一情形](条文补录001.lean#L14) · [第 55 条 · 条件许可行为](条文补录901.lean#L38) · [第 61 条 · 施行日](条文补录001.lean#L33) |
 | [阿坝藏族羌族自治州红色资源保护传承条例](原文/阿坝藏族羌族自治州红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0) | 47 | [47](施行日期.lean#L1) |
-| [阿坝藏族羌族自治州文明行为促进条例](原文/阿坝藏族羌族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ccecf0438d3) | 36 | — |
-| [阿坝藏族羌族自治州文物保护条例](原文/阿坝藏族羌族自治州文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017350764a184d8e) | 33 | — |
-| [阿坝藏族羌族自治州森林草原防灭火条例](原文/阿坝藏族羌族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fe143ab15526) | 52 | — |

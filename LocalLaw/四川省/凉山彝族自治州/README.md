@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 5 件，含 32 条规则和 2 条施行日。
+候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 10 件，含 44 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,276 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [凉山彝族自治州中医药保护条例](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601859b2e7d9f3f38)
+
+索引公布日 2022-12-07，施行日 2023-02-01。
+
+> 第四条　自治州、县（市）人民政府应当为中医药保护发展提供政策支持和条件保障，将中医药保护发展纳入国民经济和社会发展规划，完善中医药保护发展领导机制，协调解决中医药保护发展中的问题。设立中医药发展专项资金，用于中医药事业传承、创新、发展。
+
+[第 4 条 · 专项资金用途 · 查看 Lean 形式化](凉山彝族自治州中医药保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项资金用途。以枚举表示支出用途，传承、创新、发展皆属专项资金所列用途。 -/
+inductive FundPurpose where
+  | preservation | innovation | development | unrelated
+  deriving DecidableEq
+
+def coveredFundPurpose : FundPurpose → Bool
+  | .preservation | .innovation | .development => true
+  | .unrelated => false
+
+theorem preservationIsCovered : coveredFundPurpose .preservation = true := rfl
+
+example : coveredFundPurpose .innovation = true := rfl
+example : coveredFundPurpose .unrelated = false := rfl
+```
+
+</details>
+
+> 第十九条　合并、撤销政府举办的中医医疗机构或者改变其性质的，应当征求上一级人民政府中医药主管部门意见，并向省人民政府中医药主管部门报告。
+
+[第 19 条 · 政府举办机构调整手续 · 查看 Lean 形式化](凉山彝族自治州中医药保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府举办机构调整手续。政府举办的中医医疗机构发生合并、撤销或性质改变时，核对是否已征求上一级主管部门意见并向省级主管部门报告。 -/
+inductive InstitutionChange where
+  | merge | close | changeNature | other
+
+def changeProceduresMet (governmentRun : Bool) (change : InstitutionChange)
+    (consultedNextLevel reportedToProvince : Bool) : Bool :=
+  match change with
+  | .merge | .close | .changeNature =>
+    !governmentRun || (consultedNextLevel && reportedToProvince)
+  | .other => true
+
+theorem reportAloneInsufficientForClosure :
+    changeProceduresMet true .close false true = false := rfl
+
+example : changeProceduresMet true .merge true true = true := rfl
+example : changeProceduresMet true .changeNature true false = false := rfl
+```
+
+</details>
+
+### [凉山彝族自治州优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a24c0ec4e7b51)
+
+索引公布日 2025-09-30，施行日 2025-11-01。
+
+> 第十四条　自治州、县（市）人民政府及其有关部门不得向市场主体作出违法违规的优惠政策承诺。
+> 向市场主体依法作出的政策承诺以及依法订立的各类合同，不得以行政区划调整、政府换届、机构或者职能调整以及相关责任人更替等为由违约毁约。因国家利益、社会公共利益需要改变政策承诺、合同约定的，应当依照法定权限和程序进行，并依法对市场主体因此受到的损失予以补偿。
+
+[第 14 条 · 依法作出的承诺和依法订立的合同因公共利益需要变更的程序 · 查看 Lean 形式化](凉山彝族自治州优化营商环境条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法作出的承诺和依法订立的合同因公共利益需要变更的程序。国家利益或社会公共利益所需变更须遵循法定权限和程序，并补偿由此造成的损失。 -/
+def publicInterestChangeCompliant (nationalInterest socialPublicInterest lawfulAuthority lawfulProcedure sufferedLoss compensated : Bool) : Bool :=
+  (nationalInterest || socialPublicInterest) && lawfulAuthority && lawfulProcedure &&
+    (!sufferedLoss || compensated)
+
+theorem lossRequiresCompensation (n s a p c : Bool)
+    (h : publicInterestChangeCompliant n s a p true c = true) : c = true := by
+  cases c <;> simp [publicInterestChangeCompliant] at h ⊢
+
+example : publicInterestChangeCompliant false true true true true true = true := by decide
+example : publicInterestChangeCompliant true false true true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　违反本条例规定的行为，法律、法规已有法律责任规定的，从其规定。
+> 在优化营商环境探索创新中出现失误偏差或者未能实现预期目标，但未违反法律、法规的强制性规定，符合国家、省、自治州发展改革方向，且勤勉尽责、未谋取私利的，可以予以免责或者减轻责任。
+
+[第 28 条 · 优化营商环境探索创新失误偏差或未能实现预期目标的免责或减责条件 · 查看 Lean 形式化](凉山彝族自治州优化营商环境条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 优化营商环境探索创新失误偏差或未能实现预期目标的免责或减责条件。同时满足未违反强制性规定、符合发展改革方向、勤勉尽责且未谋取私利时，可以免责或减轻责任。 -/
+def explorationReliefAvailable (errorDeviation missedGoal violatedMandatoryRule
+    meetsReformDirection diligent soughtPrivateGain : Bool) : Bool :=
+  (errorDeviation || missedGoal) && !violatedMandatoryRule &&
+    meetsReformDirection && diligent && !soughtPrivateGain
+
+theorem privateGainDisqualifiesRelief (e m v r d : Bool) :
+    explorationReliefAvailable e m v r d true = false := by
+  simp [explorationReliefAvailable]
+
+example : explorationReliefAvailable false true false true true false = true := by decide
+example : explorationReliefAvailable true false true true true false = false := by decide
+```
+
+</details>
+
+### [凉山彝族自治州城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a041f74a0a4eef)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第二十二条　经县（市）人民政府批准，街道办事处、镇人民政府可以在相关主管部门指导下设置早市、夜市、摊区、临时农副产品市场和便民服务点等。
+> 临时摊点经营者应当在规定的地点、时间内经营，保持摊点场地整洁、有序，收市时应当将垃圾、污渍清理干净。
+> 临时饮食摊点应当配置垃圾收集容器，采取铺设防渗漏垫等有效措施，防止油污、污水和垃圾污染地面。
+
+[第 22 条 · 临时摊点与临时饮食摊点 · 查看 Lean 形式化](凉山彝族自治州城市市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时摊点与临时饮食摊点。临时摊点须按指定地点和时间经营、保持整洁有序，收市时清理垃圾污渍；饮食摊点另须设置垃圾容器并采取有效防污染措施。 -/
+def stallComplies (place time orderly closing cleaned food container protection : Bool) : Bool :=
+  place && time && orderly && (!closing || cleaned) && (!food || (container && protection))
+
+theorem foodStallRequiresBothSafeguards (container protection : Bool) :
+    stallComplies true true true true true true container protection =
+      (container && protection) := by
+  rfl
+
+example : stallComplies true true true false false false false false = true := by decide
+example : stallComplies true true true true true true true false = false := by decide
+example : stallComplies true true true true false false false false = false := by decide
+```
+
+</details>
+
+> 第四十五条　从事城市生活垃圾经营性清扫、收集、运输、处置的企业需停业、歇业的，应当提前半年向所在地县（市）住房城乡建设或者其他城市市容和环境卫生主管部门报告，经同意后方可停业或者歇业。
+
+[第 45 条 · 城市生活垃圾经营性服务企业停业或歇业 · 查看 Lean 形式化](凉山彝族自治州城市市容和环境卫生管理条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市生活垃圾经营性服务企业停业或歇业。按向所在地主管部门报告的提前月数核查半年门槛，并核查主管部门是否同意。 -/
+def suspensionConditions (monthsInAdvance : Nat) (localReport approved : Bool) : Prop :=
+  6 ≤ monthsInAdvance ∧ localReport = true ∧ approved = true
+
+theorem approvalRequiredAfterTimelyReport {months : Nat} (timely : 6 ≤ months) (approved : Bool) :
+    suspensionConditions months true approved ↔ approved = true := by
+  constructor
+  · intro conditions
+    exact conditions.2.2
+  · intro consent
+    exact ⟨timely, rfl, consent⟩
+
+example : suspensionConditions 6 true true := by unfold suspensionConditions; decide
+example : ¬ suspensionConditions 5 true true := by unfold suspensionConditions; decide
+example : ¬ suspensionConditions 8 true false := by unfold suspensionConditions; decide
+```
+
+</details>
+
+### [凉山彝族自治州安宁河流域保护条例](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018ba7827e3e0a75)
+
+索引公布日 2023-09-28，施行日 2023-11-01。
+
+> 第十九条　河道采砂应当依法取得安宁河流域县级以上地方人民政府水行政主管部门的许可。
+> 安宁河流域县级以上地方人民政府依法划定禁止采砂区和禁止采砂期并由同级人民政府水行政主管部门定期公告，禁止在安宁河流域禁止采砂区和禁止采砂期从事采砂活动。
+
+[第 19 条 · 安宁河流域河道采砂 · 查看 Lean 形式化](凉山彝族自治州安宁河流域保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 安宁河流域河道采砂。抽象许可、禁采区和禁采期三项限制。 -/
+def satisfiesExtractionRestrictions
+    (licensed inClosedArea inClosedSeason : Bool) : Bool :=
+  licensed && !inClosedArea && !inClosedSeason
+
+theorem closedSeasonBarsLicensedExtraction (inClosedArea : Bool) :
+    satisfiesExtractionRestrictions true inClosedArea true = false := by
+  cases inClosedArea <;> rfl
+
+example : satisfiesExtractionRestrictions true false false = true := rfl
+example : satisfiesExtractionRestrictions true true false = false := rfl
+example : satisfiesExtractionRestrictions false false false = false := rfl
+```
+
+</details>
+
+> 第三十七条　安宁河流域县级以上地方人民政府应当将地质灾害防治工作纳入国民经济和社会发展规划，保障地质灾害防治经费。
+> 在安宁河流域地质灾害易发区内进行工程建设，应当在可行性研究阶段进行地质灾害危险性评估，并将评估结果作为可行性研究报告的组成部分；可行性研究报告未包含地质灾害危险性评估结果的，不得批准其可行性研究报告。
+
+[第 37 条 · 安宁河流域地质灾害易发区的工程建设可行性研究报告 · 查看 Lean 形式化](凉山彝族自治州安宁河流域保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 安宁河流域地质灾害易发区的工程建设可行性研究报告。报告审批受易发区内工程报告是否包含地质灾害危险性评估结果的限制。 -/
+def approvalBarredByMissingAssessment
+    (inHazardProneArea includesAssessmentResults : Bool) : Bool :=
+  inHazardProneArea && !includesAssessmentResults
+
+theorem missingAssessmentBarsApproval (includesAssessmentResults : Bool) :
+    approvalBarredByMissingAssessment true includesAssessmentResults =
+      !includesAssessmentResults := by
+  cases includesAssessmentResults <;> rfl
+
+example : approvalBarredByMissingAssessment true false = true := rfl
+example : approvalBarredByMissingAssessment true true = false := rfl
+example : approvalBarredByMissingAssessment false false = false := rfl
+```
+
+</details>
+
+### [凉山彝族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e74449040e5)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第十八条　弘扬见义勇为精神，鼓励和支持公民参与与自身能力相适应的见义勇为。按照相关规定表彰和奖励见义勇为人员，保护其合法权益，为其提供法律援助。
+> 因见义勇为受到人身伤害，确有困难需要救助的，应当按照有关规定给予救助。
+
+[第 18 条 · 第二款见义勇为救助 · 查看 Lean 形式化](凉山彝族自治州文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款见义勇为救助。见义勇为导致人身伤害且确有困难需要救助时，按有关规定给予救助 -/
+def braveActAid (injuredFromBraveAct needsAidDueToHardship : Bool) : Bool :=
+  injuredFromBraveAct && needsAidDueToHardship
+
+theorem aid_requires_injury_from_brave_act (hardship : Bool) :
+    braveActAid false hardship = false := rfl
+
+example : braveActAid true true = true := rfl
+example : braveActAid true false = false := rfl
+```
+
+</details>
+
+> 第十九条　自治州、县（市）人民政府有关部门应当建立不文明行为举报、投诉、查处制度，公布投诉举报电话、信箱等，及时受理、查处不文明行为。对举报人、投诉人的身份信息等应当予以保密。
+> 任何单位和个人有权对文明行为促进工作提出意见和建议，对不文明行为进行劝阻，对不履行文明行为促进工作职责或者不听劝阻的情况可以向有关部门投诉、举报。
+
+[第 19 条 · 第二款投诉举报 · 查看 Lean 形式化](凉山彝族自治州文明行为促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款投诉举报。未履行文明行为促进工作职责或不听劝阻时，可以向有关部门投诉、举报 -/
+def mayComplain (failedDuty ignoredDiscouragement : Bool) : Bool :=
+  failedDuty || ignoredDiscouragement
+
+theorem duty_failure_suffices_for_complaint (ignoredDiscouragement : Bool) :
+    mayComplain true ignoredDiscouragement = true := rfl
+
+example : mayComplain false true = true := rfl
+example : mayComplain false false = false := rfl
+```
+
+</details>
 
 ### [凉山彝族自治州立法条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa)
 
@@ -75,14 +345,14 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [凉山彝族自治州立法条例](原文/凉山彝族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa) | 52 | [第 7 条 · 义务](行为规范001.lean#L54) · [第 9 条 · 直接负责事项](条文补录801.lean#L26) · [第 17 条 · 分句条件义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L25) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [35](凉山彝族自治州立法条例.lean#L13) · [第 43 条 · 条件义务](条文补录401.lean#L67) · [第 44 条 · 日数余量](条文补录001.lean#L27) · [第 45 条 · 分句条件义务](条文补录601.lean#L27) · [第 46 条 · 任一情形](条文补录001.lean#L44) · [第 49 条 · 阶段义务](条文补录501.lean#L41) |
+| [凉山彝族自治州中医药保护条例](原文/凉山彝族自治州中医药保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601859b2e7d9f3f38) | 29 | [4](凉山彝族自治州中医药保护条例.lean#L11) · [19](凉山彝族自治州中医药保护条例.lean#L29) |
+| [凉山彝族自治州优化营商环境条例](原文/凉山彝族自治州优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a24c0ec4e7b51) | 29 | [14](凉山彝族自治州优化营商环境条例.lean#L11) · [28](凉山彝族自治州优化营商环境条例.lean#L28) |
+| [凉山彝族自治州城市市容和环境卫生管理条例](原文/凉山彝族自治州城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a041f74a0a4eef) | 60 | [22](凉山彝族自治州城市市容和环境卫生管理条例.lean#L11) · [45](凉山彝族自治州城市市容和环境卫生管理条例.lean#L30) |
+| [凉山彝族自治州安宁河流域保护条例](原文/凉山彝族自治州安宁河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018ba7827e3e0a75) | 70 | [19](凉山彝族自治州安宁河流域保护条例.lean#L11) · [37](凉山彝族自治州安宁河流域保护条例.lean#L29) |
+| [凉山彝族自治州文明行为促进条例](原文/凉山彝族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e74449040e5) | 37 | [18](凉山彝族自治州文明行为促进条例.lean#L11) · [19](凉山彝族自治州文明行为促进条例.lean#L26) |
+| [凉山彝族自治州立法条例](原文/凉山彝族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa) | 52 | [第 4 条 · 主体许可行为](条文补录901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L54) · [第 9 条 · 直接负责事项](条文补录801.lean#L26) · [第 17 条 · 分句条件义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L25) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [35](凉山彝族自治州立法条例.lean#L13) · [第 43 条 · 条件义务](条文补录401.lean#L67) · [第 44 条 · 日数余量](条文补录001.lean#L27) · [第 45 条 · 分句条件义务](条文补录601.lean#L27) · [第 46 条 · 任一情形](条文补录001.lean#L44) · [第 48 条 · 条件许可行为](条文补录901.lean#L25) · [第 49 条 · 阶段义务](条文补录501.lean#L41) |
 | [凉山彝族自治州民族团结进步条例](原文/凉山彝族自治州民族团结进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017567c91f2f32ec) | 31 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L16) · [第 7 条 · 并列义务](条文补录401.lean#L15) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 14 条 · 普遍禁止](条文补录701.lean#L27) · [第 18 条 · 义务](行为规范001.lean#L24) · [第 31 条 · 施行日](条文补录001.lean#L14) |
 | [凉山彝族自治州电动自行车管理条例](原文/凉山彝族自治州电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570bb6354cc8) | 32 | [32](施行日期.lean#L1) |
 | [凉山彝族自治州禁毒条例](原文/凉山彝族自治州禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7d440aa8243a) | 43 | [第 9 条 · 义务](行为规范001.lean#L31) · [第 10 条 · 义务](行为规范001.lean#L35) · [第 20 条 · 期限余量](数值规则.lean#L11) · [第 24 条 · 条件义务](条文补录401.lean#L28) · [第 27 条 · 未满周岁](条文补录101.lean#L13) · [第 28 条 · 阶段义务](条文补录501.lean#L15) · [第 31 条 · 职责分工事项](条文补录801.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L39) · [第 36 条 · 义务](行为规范001.lean#L43) · [第 40 条 · 义务](行为规范001.lean#L47) |
 | [凉山彝族自治州艾滋病防治条例](原文/凉山彝族自治州艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817486163e017491100dc707d3) | 33 | [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 21 条 · 直接负责事项](条文补录801.lean#L56) |
-| [凉山彝族自治州中医药保护条例](原文/凉山彝族自治州中医药保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601859b2e7d9f3f38) | 29 | — |
-| [凉山彝族自治州优化营商环境条例](原文/凉山彝族自治州优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a24c0ec4e7b51) | 29 | — |
-| [凉山彝族自治州城市市容和环境卫生管理条例](原文/凉山彝族自治州城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a041f74a0a4eef) | 60 | — |
-| [凉山彝族自治州安宁河流域保护条例](原文/凉山彝族自治州安宁河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018ba7827e3e0a75) | 70 | — |
-| [凉山彝族自治州文明行为促进条例](原文/凉山彝族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e74449040e5) | 37 | — |
 | [凉山彝族自治州森林草原防灭火条例](原文/凉山彝族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b3408dbb24b3) | 52 | — |

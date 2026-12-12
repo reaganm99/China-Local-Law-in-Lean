@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **232 条**，0 件条数待核。已开始 3 件，含 22 条规则和 1 条施行日。
+候选 **6 件**。其中 6 件合计 **232 条**，0 件条数待核。已开始 6 件，含 31 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,162 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [甘孜藏族自治州传统村落保护与利用条例](https://flk.npc.gov.cn/detail?id=ff8081818364da1401837cb43418582f)
+
+索引公布日 2022-08-04，施行日 2022-10-01。
+
+> 第十五条　传统村落保护与利用规划报送审批前，县（市）住房城乡建设主管部门应当将规划草案予以公示，广泛征求专家和公众意见，并经村民会议或者村民代表会议讨论同意。
+> 州级传统村落保护与利用规划经县（市）人民政府批准之日起三十日内向社会公布。
+> 经批准的传统村落保护与利用规划，不得擅自修改；依法确需修改的，应当按照原审批程序报送审批。
+
+[第 15 条 · 传统村落保护与利用规划报送审批前 · 查看 Lean 形式化](甘孜藏族自治州传统村落保护与利用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 传统村落保护与利用规划报送审批前。县（市）住房城乡建设主管部门公示草案并征求专家和公众意见，且经村民会议或村民代表会议讨论同意。 -/
+def preSubmissionComplete (published experts publicComments villageMeeting representativeMeeting : Bool) : Bool :=
+  published && experts && publicComments && (villageMeeting || representativeMeeting)
+
+theorem submission_requires_publication_and_consultation
+    (published experts publicComments villageMeeting representativeMeeting : Bool)
+    (h : preSubmissionComplete published experts publicComments villageMeeting representativeMeeting = true) :
+    published = true ∧ experts = true ∧ publicComments = true := by
+  cases published <;> cases experts <;> cases publicComments <;> simp_all [preSubmissionComplete]
+
+example : preSubmissionComplete true true true false true = true := rfl
+example : preSubmissionComplete true true false true false = false := rfl
+example : preSubmissionComplete true true true false false = false := rfl
+```
+
+</details>
+
+> 第十九条　对非传统村落内尚存可移动的零星传统建（构）筑物构件、石刻、红色资源代表性实物等，经县级以上文物主管部门认定具有较大历史、科学、艺术价值的，在征得所有权人同意后可以迁移到传统村落中实施保护。
+
+[第 19 条 · 非传统村落内尚存的条文所列可移动实物 · 查看 Lean 形式化](甘孜藏族自治州传统村落保护与利用条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非传统村落内尚存的条文所列可移动实物。县级以上文物主管部门认定具有条文所定价值并征得所有权人同意后，可迁往传统村落实施保护。 -/
+def protectiveRelocationAllowed
+    (outsideTraditionalVillage eligibleMovableItem qualifiedValueFinding ownerConsent : Bool) : Bool :=
+  outsideTraditionalVillage && eligibleMovableItem && qualifiedValueFinding && ownerConsent
+
+theorem relocation_requires_owner_consent (outside item finding : Bool) :
+    protectiveRelocationAllowed outside item finding false = false := by
+  simp [protectiveRelocationAllowed]
+
+example : protectiveRelocationAllowed true true true true = true := rfl
+example : protectiveRelocationAllowed true true false true = false := rfl
+```
+
+</details>
+
+### [甘孜藏族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ca57ec40405cc)
+
+索引公布日 2023-12-05，施行日 2024-03-05。
+
+> 第二十二条　行政执法人员应当严格、规范、公正、文明执法，执行职务时按照规定出示执法证件，全程记录执法过程，仪容严整、语言文明。
+
+[第 22 条 · 行政执法人员执行职务时的证件与记录程序 · 查看 Lean 形式化](甘孜藏族自治州文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政执法人员执行职务时的证件与记录程序。按规定出示执法证件，并全程记录执法过程。 -/
+def enforcementProcedure (credentialShown fullRecord : Bool) : Bool :=
+  credentialShown && fullRecord
+
+theorem incompleteRecordFails (credentialShown : Bool) :
+    enforcementProcedure credentialShown false = false := by
+  cases credentialShown <;> decide
+
+example : enforcementProcedure true true = true := by decide
+example : enforcementProcedure true false = false := by decide
+```
+
+</details>
+
+> 第三十一条　自治州、县（市）人民政府及有关部门应当建立不文明行为举报、投诉、查处制度，公布投诉举报电话、信箱等，及时受理、查处不文明行为。对举报人、投诉人的身份信息等应当予以保密。
+> 任何单位和个人有权对文明行为促进工作提出意见和建议，对不文明行为进行劝阻，对不履行文明行为促进工作职责或者不听劝阻的情况可以向有关部门投诉、举报。
+
+[第 31 条 · 自治州、县（市）人民政府及有关部门的投诉举报办理 · 查看 Lean 形式化](甘孜藏族自治州文明行为促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州、县（市）人民政府及有关部门的投诉举报办理。建立举报、投诉、查处制度，公布举报投诉渠道，及时受理和查处，并保护投诉举报人身份信息。 -/
+def complaintProcedure
+    (systemEstablished channelsPublic promptHandling identityProtected : Bool) : Bool :=
+  systemEstablished && channelsPublic && promptHandling && identityProtected
+
+theorem identityProtectionRequired (identityProtected : Bool) :
+    complaintProcedure true true true identityProtected = identityProtected := by
+  cases identityProtected <;> decide
+
+example : complaintProcedure true true true true = true := by decide
+example : complaintProcedure true true true false = false := by decide
+```
+
+</details>
+
+### [甘孜藏族自治州森林草原防灭火条例](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b33f75092454)
+
+索引公布日 2021-01-28，施行日 2021-02-01。
+
+> 第四条　自治州、县（市）人民政府应当将森林草原防灭火基础设施建设等纳入国民经济和社会发展规划及年度工作计划；将森林草原火灾预防、扑救、装备和队伍建设等经费列入本级预算，安排专项经费，并根据实际需要逐年增加。
+> 鼓励探索和建立森林草原防灭火多元化的社会投入机制。
+
+[第 4 条 · 规划与经费 · 查看 Lean 形式化](甘孜藏族自治州森林草原防灭火条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划与经费。基础设施纳入两类规划，经费纳入预算并设专项；实际需要增加时安排增加。 -/
+def budgetReady (developmentPlan annualPlan budget special needIncrease increased : Bool) : Bool :=
+  developmentPlan && annualPlan && budget && special && (!needIncrease || increased)
+
+theorem noIncreaseFailsWhenNeeded (developmentPlan annualPlan budget special : Bool) :
+    budgetReady developmentPlan annualPlan budget special true false = false := by
+  simp [budgetReady]
+
+example : budgetReady true true true true false false = true := by decide
+example : budgetReady true false true true true true = false := by decide
+```
+
+</details>
+
+> 第五条　森林草原防灭火工作涉及两个以上行政区域的，有关地方人民政府应当建立森林草原防灭火联防联灭机制，确定联防联灭区域，建立联防联灭制度，明确联防联灭职责，实行信息共享，共同做好联防联灭区域内的森林草原防灭火工作。
+
+[第 5 条 · 跨区域行政协作 · 查看 Lean 形式化](甘孜藏族自治州森林草原防灭火条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 跨区域行政协作。工作涉及至少两个行政区域时，要求有关政府建立联防联灭机制并落实区域、制度、职责、信息共享和协作。 -/
+def coordinationReady
+    (regions : Nat) (mechanism area rules duties sharing jointWork : Bool) : Bool :=
+  if 2 ≤ regions then mechanism && area && rules && duties && sharing && jointWork
+  else true
+
+theorem crossRegionWithoutSharingFails (regions : Nat) (covered : 2 ≤ regions)
+    (mechanism area rules duties jointWork : Bool) :
+    coordinationReady regions mechanism area rules duties false jointWork = false := by
+  simp [coordinationReady, covered]
+
+example : coordinationReady 2 true true true true true true = true := by decide
+example : coordinationReady 3 true true true true false true = false := by decide
+```
+
+</details>
+
 ### [甘孜藏族自治州饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b8fcba0337b)
 
 索引公布日 2025-11-28。
@@ -74,9 +230,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [甘孜藏族自治州人民代表大会及其常务委员会立法条例](原文/甘孜藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965ce0a5a27f10) | 48 | [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L16) · [第 10 条 · 义务](行为规范001.lean#L20) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 条件义务](条文补录401.lean#L28) · [第 17 条 · 条件义务](条文补录401.lean#L41) · [第 25 条 · 过半数](条文补录101.lean#L13) · [第 26 条 · 条件义务](条文补录401.lean#L54) · [第 27 条 · 日数余量](条文补录001.lean#L14) · [第 35 条 · 阶段义务](条文补录501.lean#L15) · [37](甘孜藏族自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 38 条 · 过半数](条文补录101.lean#L26) · [第 45 条 · 阶段义务](条文补录501.lean#L28) · [第 46 条 · 条件义务](条文补录401.lean#L67) |
-| [甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定](原文/甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0173503d56c04cd7) | 28 | [第 3 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 4 条 · 分项义务](条文补录301.lean#L36) · [第 9 条 · 全部条件](条文补录001.lean#L30) · [第 11 条 · 禁止行为](条文补录001.lean#L49) · [第 14 条 · 条件义务](条文补录401.lean#L80) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 23 条 · 罚款区间](数值规则.lean#L11) |
+| [甘孜藏族自治州人民代表大会及其常务委员会立法条例](原文/甘孜藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965ce0a5a27f10) | 48 | [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L16) · [第 8 条 · 主体许可行为](条文补录901.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L20) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 条件义务](条文补录401.lean#L28) · [第 17 条 · 条件义务](条文补录401.lean#L41) · [第 25 条 · 过半数](条文补录101.lean#L13) · [第 26 条 · 条件义务](条文补录401.lean#L54) · [第 27 条 · 日数余量](条文补录001.lean#L14) · [第 35 条 · 阶段义务](条文补录501.lean#L15) · [37](甘孜藏族自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 38 条 · 过半数](条文补录101.lean#L26) · [第 44 条 · 主体许可行为](条文补录901.lean#L25) · [第 45 条 · 阶段义务](条文补录501.lean#L28) · [第 46 条 · 条件义务](条文补录401.lean#L67) |
+| [甘孜藏族自治州传统村落保护与利用条例](原文/甘孜藏族自治州传统村落保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da1401837cb43418582f) | 40 | [15](甘孜藏族自治州传统村落保护与利用条例.lean#L11) · [19](甘孜藏族自治州传统村落保护与利用条例.lean#L31) |
+| [甘孜藏族自治州文明行为促进条例](原文/甘孜藏族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ca57ec40405cc) | 34 | [22](甘孜藏族自治州文明行为促进条例.lean#L11) · [31](甘孜藏族自治州文明行为促进条例.lean#L26) |
+| [甘孜藏族自治州森林草原防灭火条例](原文/甘孜藏族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b33f75092454) | 53 | [4](甘孜藏族自治州森林草原防灭火条例.lean#L11) · [5](甘孜藏族自治州森林草原防灭火条例.lean#L27) |
+| [甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定](原文/甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0173503d56c04cd7) | 28 | [第 3 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 4 条 · 分项义务](条文补录301.lean#L36) · [第 9 条 · 全部条件](条文补录001.lean#L30) · [第 11 条 · 禁止行为](条文补录001.lean#L49) · [第 14 条 · 条件义务](条文补录401.lean#L80) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 20 条 · 主体许可行为](条文补录901.lean#L38) · [第 23 条 · 罚款区间](数值规则.lean#L11) |
 | [甘孜藏族自治州饮用水水源保护条例](原文/甘孜藏族自治州饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b8fcba0337b) | 29 | [29](施行日期.lean#L1) |
-| [甘孜藏族自治州传统村落保护与利用条例](原文/甘孜藏族自治州传统村落保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da1401837cb43418582f) | 40 | — |
-| [甘孜藏族自治州文明行为促进条例](原文/甘孜藏族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ca57ec40405cc) | 34 | — |
-| [甘孜藏族自治州森林草原防灭火条例](原文/甘孜藏族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b33f75092454) | 53 | — |

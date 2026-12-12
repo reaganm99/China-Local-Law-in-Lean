@@ -2,7 +2,7 @@
 
 [返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **8 件**。其中 8 件合计 **347 条**，0 件条数待核。已开始 2 件，含 12 条规则和 1 条施行日。
+候选 **8 件**。其中 8 件合计 **347 条**，0 件条数待核。已开始 8 件，含 26 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,324 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [甘南藏族自治州住宅物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181905e6917019072934f6c3b61)
+
+索引公布日 2024-06-20，施行日 2024-07-01。
+
+> 第九条　商品房预（销）售前、保障性住房及各类政策性安置住房分配入住前，建设单位应当公开招标选聘前期物业服务人，签订前期物业服务合同，并约定服务期限；合同约定的服务期限未满，但业主委员会与物业服务人签订的物业服务合同生效的，前期物业服务合同终止。
+
+[第 9 条 · 前期物业服务合同提前终止 · 查看 Lean 形式化](甘南藏族自治州住宅物业管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 前期物业服务合同提前终止。约定期限未满且业主委员会签订的物业服务合同已经生效时，前期合同终止。 -/
+def earlyTermination (termUnexpired successorContractEffective : Bool) : Bool :=
+  termUnexpired && successorContractEffective
+
+theorem earlyTermination_requiresEffectiveContract (unexpired : Bool) :
+    earlyTermination unexpired false = false := by cases unexpired <;> rfl
+
+example : earlyTermination true true = true := by decide
+example : earlyTermination true false = false := by decide
+```
+
+</details>
+
+> 第十六条　业主大会可以决定采用招投标或者协议的方式选聘物业服务人。
+> 业主大会决定采用招投标方式选聘物业服务人的，由业主委员会依照有关法律法规的规定组织招投标。
+> 业主大会决定采用协议方式选聘物业服务人的，业主委员会应当将两家以上备选物业服务人的基本情况、拟签订的物业服务合同主要内容在物业管理区域内显著位置公示后，提请业主大会决定。
+
+[第 16 条 · 协议选聘物业服务人的公示程序 · 查看 Lean 形式化](甘南藏族自治州住宅物业管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 协议选聘物业服务人的公示程序。提请业主大会决定前，应在管理区域显著位置公示至少两家备选服务人的基本情况和拟签合同主要内容。 -/
+def negotiatedSelection (candidateCount : Nat)
+    (publishedCandidateDetails publishedContractTerms prominentLocation beforeSubmission : Bool) : Bool :=
+  decide (2 ≤ candidateCount) && publishedCandidateDetails && publishedContractTerms &&
+    prominentLocation && beforeSubmission
+
+theorem negotiatedSelection_rejectsOneCandidate (details terms location timing : Bool) :
+    negotiatedSelection 1 details terms location timing = false := by rfl
+
+example : negotiatedSelection 2 true true true true = true := by decide
+example : negotiatedSelection 3 true true true false = false := by decide
+```
+
+</details>
+
+### [甘南藏族自治州公共文化服务促进条例](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a36a0a9630288)
+
+索引公布日 2021-04-27，施行日 2021-04-27。
+
+> 第十四条　自治州、县（市）人民政府自然资源部门应当将公共文化设施建设用地纳入本级国土空间规划。
+> 任何单位和个人不得侵占公共文化设施建设用地或者擅自改变其用途。因特殊情况需要调整公共文化设施建设用地的，应当重新确定建设用地再依法依规进行调整。调整后的公共文化设施建设用地不得少于原有面积。
+
+[第 14 条 · 公共文化设施建设用地调整 · 查看 Lean 形式化](甘南藏族自治州公共文化服务促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共文化设施建设用地调整。因特殊情况需调整时，先重新确定建设用地，再依法依规调整，调整后的面积不得减少。 -/
+def culturalLandAdjustment (specialNeed designatedBefore lawful : Bool)
+    (oldArea newArea : Nat) : Bool :=
+  specialNeed && designatedBefore && lawful && decide (oldArea ≤ newArea)
+
+theorem smallerReplacementLandFailsAdjustment (oldArea newArea : Nat)
+    (smaller : newArea < oldArea) :
+    culturalLandAdjustment true true true oldArea newArea = false := by
+  simp [culturalLandAdjustment, Nat.not_le_of_lt smaller]
+
+example : culturalLandAdjustment true true true 500 500 = true := by decide
+example : culturalLandAdjustment true false true 500 600 = false := by decide
+```
+
+</details>
+
+> 第三十三条　公共文化设施管理单位应当建立服务项目、开放时间等公示制度；公共文化设施因维修等原因需要暂时停止开放，应当提前七日向公众公告，因突发性原因需要暂时停止开放的除外。
+> 公共文化设施开放时间应当与公众工作时间、学习时间适当错开。学生寒暑假期间，公共文化设施应当适当延长开放时间。承担基本公共文化服务的公益性文化单位应当在公休日开放，在其他国家法定节假日应当安排适当的开放时间。
+
+[第 33 条 · 公共文化设施暂时停止开放的公告 · 查看 Lean 形式化](甘南藏族自治州公共文化服务促进条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共文化设施暂时停止开放的公告。维修等原因临时停开须至少提前七日向公众公告，突发性原因停开适用例外。 -/
+def temporaryClosureNotice (suddenReason publicNotice : Bool)
+    (advanceDays : Nat) : Bool :=
+  suddenReason || (publicNotice && decide (7 ≤ advanceDays))
+
+theorem sixDaysFailsForOrdinaryTemporaryClosure :
+    temporaryClosureNotice false true 6 = false := by decide
+
+example : temporaryClosureNotice false true 7 = true := by decide
+example : temporaryClosureNotice false false 8 = false := by decide
+example : temporaryClosureNotice true false 0 = true := by decide
+```
+
+</details>
+
+### [甘南藏族自治州合作城区面山绿化条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a874b1e8630f4)
+
+索引公布日 2023-08-30，施行日 2023-10-01。
+
+> 第十八条　任何单位和个人不得擅自占用面山区域绿化用地。
+> 国家、省、州列重大项目及公益性民生项目，确需占用林地的，用地单位应当按照相关法律法规规定办理用地及其他相关手续。
+> 林权所有人在不破坏生态和不影响林木生长的前提下，经合作市人民政府林业和草原主管部门审核同意，可适度在面山绿化区域内发展生态旅游。占用人应当按照占一补一、占补平衡原则补植树木，确保面山绿化保有量不减少。
+
+[第 18 条 · 面山绿化区域内林权所有人适度发展生态旅游 · 查看 Lean 形式化](甘南藏族自治州合作城区面山绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 面山绿化区域内林权所有人适度发展生态旅游。生态和林木生长均须不受损害，并经合作市林业和草原主管部门审核同意 -/
+def hillsideTourismPermitted
+    (owner inHillsideArea moderate ecologyIntact growthUnaffected approved : Bool) : Bool :=
+  owner && inHillsideArea && moderate && ecologyIntact && growthUnaffected && approved
+
+theorem growthImpactDefeatsTourismPermission :
+    hillsideTourismPermitted true true true true false true = false := by
+  rfl
+
+example : hillsideTourismPermitted true true true true true true = true := by decide
+example : hillsideTourismPermitted true true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　违反本条例规定，损毁绿化设施的，由合作市人民政府林业和草原主管部门责令停止侵害，恢复原状，可以并处五百元以上一千元以下罚款；造成损失的，应当负赔偿责任；应当给予治安管理处罚的，依照《中华人民共和国治安管理处罚法》的有关规定处罚；构成犯罪的，依法追究刑事责任。
+
+[第 29 条 · 损毁绿化设施的并处罚款 · 查看 Lean 形式化](甘南藏族自治州合作城区面山绿化条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 损毁绿化设施的并处罚款。损毁绿化设施时可以并处五百元以上一千元以下罚款 -/
+def facilityFineAvailable (damagedFacility : Bool) (yuan : Nat) : Prop :=
+  damagedFacility = true ∧ 500 ≤ yuan ∧ yuan ≤ 1000
+
+theorem facilityFineEndpoints :
+    facilityFineAvailable true 500 ∧ facilityFineAvailable true 1000 := by
+  unfold facilityFineAvailable
+  decide
+
+example : facilityFineAvailable true 800 := by
+  unfold facilityFineAvailable
+  decide
+example : ¬ facilityFineAvailable true 1001 := by
+  unfold facilityFineAvailable
+  decide
+```
+
+</details>
+
+### [甘南藏族自治州城镇供热用热条例](https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017bde2a5212297f)
+
+索引公布日 2021-08-25，施行日 2021-09-01。
+
+> 第十条　合作市、碌曲县、玛曲县、夏河县供热期为八个月，临潭县、卓尼县供热期为七个月，迭部县供热期为六个半月，舟曲县供热期为五个月。县（市）人民政府可以根据当地气象情况调整供热期起止时间，并向社会公布。
+
+[第 10 条 · 各县市的法定供热期 · 查看 Lean 形式化](甘南藏族自治州城镇供热用热条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 各县市的法定供热期。按行政区域区分供热期，以半个月为计量单位，模型反映条文列出的供热期。 -/
+inductive HeatingCounty where
+  | hezuo | luqu | maqu | xiahe | lintan | zhuoni | diebu | zhouqu
+
+def heatingPeriodHalfMonths : HeatingCounty → Nat
+  | .hezuo | .luqu | .maqu | .xiahe => 16
+  | .lintan | .zhuoni => 14
+  | .diebu => 13
+  | .zhouqu => 10
+
+theorem diebu_three_half_months_longer :
+    heatingPeriodHalfMonths .diebu = heatingPeriodHalfMonths .zhouqu + 3 := by
+  decide
+
+example : heatingPeriodHalfMonths .lintan = 14 := by decide
+example : heatingPeriodHalfMonths .xiahe ≠ 14 := by decide
+```
+
+</details>
+
+> 第二十条　具备分户条件的热用户在不影响其他热用户正常用热的情况下，可申请停止整个供热期用热，但应在供热期开始前三十日向供热单位以书面形式提出，并与供热单位签订停止用热协议。申请停暖的热用户，应当交付基本热费。
+> 热用户申请停止集中供热后又私自接通供热设施用热的，供热单位按全额追缴热费；未办理停止集中供热手续自行停止用热的，供热单位不予减免热费。
+
+[第 20 条 · 停止整个供热期用热的书面申请与协议 · 查看 Lean 形式化](甘南藏族自治州城镇供热用热条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 停止整个供热期用热的书面申请与协议。具备分户条件、不影响其他用户正常用热的，在供热期开始前三十日书面申请并签订停止用热协议。 -/
+def suspensionRequirementsMet (separate otherUsersUnaffected written agreement : Bool)
+    (daysBeforeSeason : Nat) : Prop :=
+  separate = true ∧ otherUsersUnaffected = true ∧ written = true ∧ agreement = true ∧
+    30 ≤ daysBeforeSeason
+
+theorem late_application_fails (separate unaffected written agreement : Bool)
+    (days : Nat) (late : days < 30) :
+    ¬ suspensionRequirementsMet separate unaffected written agreement days := by
+  intro met
+  exact Nat.not_le_of_lt late met.2.2.2.2
+
+example : suspensionRequirementsMet true true true true 30 := by
+  unfold suspensionRequirementsMet
+  decide
+example : ¬ suspensionRequirementsMet true false true true 31 := by
+  unfold suspensionRequirementsMet
+  decide
+```
+
+</details>
+
+### [甘南藏族自治州洮河流域生态保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0558d144a681a)
+
+索引公布日 2026-08-07，施行日 2026-08-15。
+
+> 第十四条　自治州人民政府自然资源主管部门应当会同有关部门按照国土空间规划，对洮河流域国土空间实施分区、分类用途管制。
+> 洮河流域国土空间开发利用活动应当符合国土空间用途管制要求，并依法取得规划许可，对不符合国土空间用途管制要求的，不得办理规划许可。
+
+[第 14 条 · 第二款国土空间开发利用条件 · 查看 Lean 形式化](甘南藏族自治州洮河流域生态保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款国土空间开发利用条件。洮河流域内国土空间开发利用须符合用途管制，并依法取得规划许可。 -/
+def developmentMeetsPlanningConditions (useConforms lawfulPermit : Bool) : Bool :=
+  useConforms && lawfulPermit
+
+theorem permitDoesNotReplaceUseControl (lawfulPermit : Bool) :
+    developmentMeetsPlanningConditions false lawfulPermit = false := by rfl
+
+example : developmentMeetsPlanningConditions true true = true := by decide
+example : developmentMeetsPlanningConditions true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　洮河流域建设项目水污染防治设施应当与主体工程同时设计、同时施工、同时投入使用。已建成的防治污染设施不得擅自拆除、闲置或者停运，因事故、自然灾害停运的，排污单位应当立即采取应急措施，并报告所在地生态环境主管部门。
+
+[第 35 条 · 事故或者自然灾害停运时的排污单位义务 · 查看 Lean 形式化](甘南藏族自治州洮河流域生态保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 事故或者自然灾害停运时的排污单位义务。已建成防治污染设施因事故或者自然灾害停运时，排污单位须立即采取应急措施，并报告所在地生态环境主管部门。 -/
+def shutdownResponseMet (accident naturalDisaster immediateMeasures localReport : Bool) :
+    Bool :=
+  !(accident || naturalDisaster) || (immediateMeasures && localReport)
+
+theorem accidentResponseNeedsReport (naturalDisaster : Bool) :
+    shutdownResponseMet true naturalDisaster true false = false := by rfl
+
+example : shutdownResponseMet false true true true = true := by decide
+example : shutdownResponseMet false true false true = false := by decide
+```
+
+</details>
+
+### [甘南藏族自治州草畜平衡条例](https://flk.npc.gov.cn/detail?id=ff8081818bd27b26018bef72b5e7733c)
+
+索引公布日 2023-10-26，施行日 2024-01-01。
+
+> 第六条　自治州、县（市）人民政府应当将草畜平衡工作纳入国民经济和社会发展规划，将草畜平衡工作经费列入本级财政预算。
+
+[第 6 条 · 自治州及县（市）人民政府草畜平衡工作 · 查看 Lean 形式化](甘南藏族自治州草畜平衡条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州及县（市）人民政府草畜平衡工作。须纳入国民经济和社会发展规划，并将经费列入本级财政预算。 -/
+def planningAndBudgetDuties (includedInPlan fundedInLocalBudget : Bool) : Bool :=
+  includedInPlan && fundedInLocalBudget
+
+theorem planningWithoutBudgetIsInsufficient (includedInPlan : Bool) :
+    planningAndBudgetDuties includedInPlan false = false := by
+  cases includedInPlan <;> rfl
+
+example : planningAndBudgetDuties true true = true := rfl
+example : planningAndBudgetDuties false true = false := rfl
+```
+
+</details>
+
+> 第二十一条　自治州、县（市）人民政府应当向同级人大常委会报告草畜平衡总体工作或者单项工作情况。
+
+[第 21 条 · 自治州及县（市）人民政府向同级人大常委会报告 · 查看 Lean 形式化](甘南藏族自治州草畜平衡条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州及县（市）人民政府向同级人大常委会报告。同级人大常委会是报告对象，报告可以涵盖总体工作或者单项工作。 -/
+def reportsToStandingCommittee (sameLevel overall singleWork : Bool) : Bool :=
+  sameLevel && (overall || singleWork)
+
+theorem singleWorkReportSuffices (overall : Bool) :
+    reportsToStandingCommittee true overall true = true := by
+  cases overall <;> rfl
+
+example : reportsToStandingCommittee true true false = true := rfl
+example : reportsToStandingCommittee false true true = false := rfl
+```
+
+</details>
 
 ### [甘南藏族自治州黄河文化保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9a7507a2ed5)
 
@@ -43,11 +361,11 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [甘南藏族自治州住宅物业管理条例](原文/甘南藏族自治州住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181905e6917019072934f6c3b61) | 39 | [9](甘南藏族自治州住宅物业管理条例.lean#L11) · [16](甘南藏族自治州住宅物业管理条例.lean#L25) |
+| [甘南藏族自治州公共文化服务促进条例](原文/甘南藏族自治州公共文化服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a36a0a9630288) | 44 | [14](甘南藏族自治州公共文化服务促进条例.lean#L11) · [33](甘南藏族自治州公共文化服务促进条例.lean#L29) |
+| [甘南藏族自治州合作城区面山绿化条例](原文/甘南藏族自治州合作城区面山绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a874b1e8630f4) | 32 | [18](甘南藏族自治州合作城区面山绿化条例.lean#L11) · [29](甘南藏族自治州合作城区面山绿化条例.lean#L29) |
+| [甘南藏族自治州城镇供热用热条例](原文/甘南藏族自治州城镇供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017bde2a5212297f) | 37 | [10](甘南藏族自治州城镇供热用热条例.lean#L11) · [20](甘南藏族自治州城镇供热用热条例.lean#L32) |
+| [甘南藏族自治州洮河流域生态保护条例](原文/甘南藏族自治州洮河流域生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0558d144a681a) | 56 | [14](甘南藏族自治州洮河流域生态保护条例.lean#L11) · [35](甘南藏族自治州洮河流域生态保护条例.lean#L26) |
+| [甘南藏族自治州草畜平衡条例](原文/甘南藏族自治州草畜平衡条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818bd27b26018bef72b5e7733c) | 26 | [6](甘南藏族自治州草畜平衡条例.lean#L11) · [21](甘南藏族自治州草畜平衡条例.lean#L26) |
 | [甘南藏族自治州黄河文化保护条例](原文/甘南藏族自治州黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9a7507a2ed5) | 55 | [55](施行日期.lean#L1) |
-| [甘肃省甘南藏族自治州地方立法条例](原文/甘肃省甘南藏族自治州地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c41e4aa3436a3) | 58 | [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 17 条 · 直接负责事项](条文补录801.lean#L26) · [第 19 条 · 义务](行为规范001.lean#L12) · [第 33 条 · 过半数](条文补录101.lean#L13) · [第 35 条 · 条件义务](条文补录401.lean#L28) · [第 45 条 · 过半数](条文补录101.lean#L26) · [第 46 条 · 期限余量](数值规则.lean#L11) · [第 47 条 · 日数余量](条文补录001.lean#L14) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 52 条 · 日数余量](条文补录001.lean#L32) · [第 57 条 · 义务](行为规范001.lean#L16) |
-| [甘南藏族自治州住宅物业管理条例](原文/甘南藏族自治州住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181905e6917019072934f6c3b61) | 39 | — |
-| [甘南藏族自治州公共文化服务促进条例](原文/甘南藏族自治州公共文化服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a36a0a9630288) | 44 | — |
-| [甘南藏族自治州合作城区面山绿化条例](原文/甘南藏族自治州合作城区面山绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a874b1e8630f4) | 32 | — |
-| [甘南藏族自治州城镇供热用热条例](原文/甘南藏族自治州城镇供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017bde2a5212297f) | 37 | — |
-| [甘南藏族自治州洮河流域生态保护条例](原文/甘南藏族自治州洮河流域生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0558d144a681a) | 56 | — |
-| [甘南藏族自治州草畜平衡条例](原文/甘南藏族自治州草畜平衡条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818bd27b26018bef72b5e7733c) | 26 | — |
+| [甘肃省甘南藏族自治州地方立法条例](原文/甘肃省甘南藏族自治州地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c41e4aa3436a3) | 58 | [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 14 条 · 主体许可行为](条文补录901.lean#L12) · [第 17 条 · 直接负责事项](条文补录801.lean#L26) · [第 19 条 · 义务](行为规范001.lean#L12) · [第 33 条 · 过半数](条文补录101.lean#L13) · [第 35 条 · 条件义务](条文补录401.lean#L28) · [第 45 条 · 过半数](条文补录101.lean#L26) · [第 46 条 · 期限余量](数值规则.lean#L11) · [第 47 条 · 日数余量](条文补录001.lean#L14) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 52 条 · 日数余量](条文补录001.lean#L32) · [第 55 条 · 主体许可行为](条文补录901.lean#L25) · [第 57 条 · 义务](行为规范001.lean#L16) |

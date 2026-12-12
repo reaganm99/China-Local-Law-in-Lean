@@ -17,6 +17,7 @@ import conditional
 import branches
 import reach
 import mandates
+import permissions
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -155,6 +156,8 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in permissions.KINDS:
+        return permissions
     if kind in mandates.KINDS:
         return mandates
     if kind in reach.KINDS:
@@ -205,7 +208,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        if model in (conditional, branches, reach, mandates):
+        if model in (conditional, branches, reach, mandates, permissions):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'

@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **196 条**，0 件条数待核。已开始 3 件，含 14 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **196 条**，0 件条数待核。已开始 5 件，含 18 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,72 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [迪庆藏族自治州古树名木保护管理条例](https://flk.npc.gov.cn/detail?id=ff80808174a08f0e0174a0bf1d5a00e3)
+
+索引公布日 2020-08-11，施行日 2021-01-01。
+
+> 第十六条　在古树名木树冠垂直投影外5米范围周边，建设工程施工影响古树名木正常生长的，建设单位应当采取避让措施；无法避让的，建设单位应当在施工前制定保护方案并组织实施。古树名木行政主管部门可以根据古树名木保护的需要，向建设单位提出相应的保护要求，并加强监督检查。
+
+[第 16 条 · 古树名木周边建设工程 · 查看 Lean 形式化](迪庆藏族自治州古树名木保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 古树名木周边建设工程。用已位于树冠垂直投影外侧的施工点至投影边界的厘米距离、是否影响生长及能否避让刻画建设单位义务。 -/
+inductive ConstructionDuty where
+  | none
+  | avoid
+  | planBeforeWorksAndImplement
+  deriving DecidableEq
+
+def constructionDuty
+    (distanceCm : Nat) (affectsGrowth canAvoid : Bool) : ConstructionDuty :=
+  if distanceCm ≤ 500 ∧ affectsGrowth = true then
+    if canAvoid then .avoid else .planBeforeWorksAndImplement
+  else
+    .none
+
+theorem unavoidableImpactRequiresProtectionPlan
+    (distanceCm : Nat) (withinRange : distanceCm ≤ 500) :
+    constructionDuty distanceCm true false = .planBeforeWorksAndImplement := by
+  simp [constructionDuty, withinRange]
+
+example : constructionDuty 500 true true = .avoid := by decide
+example : constructionDuty 500 true false = .planBeforeWorksAndImplement := by decide
+example : constructionDuty 501 true false = .none := by decide
+```
+
+</details>
+
+> 第二十条　任何单位和个人不得擅自处理未经确认死亡并注销的古树名木。
+> 古树名木死亡的，养护责任人应当及时向县级古树名木行政主管部门报告，经查明原因并且明确责任后，上报州级古树名木行政主管部门核准，予以注销。因人为因素故意导致古树名木死亡的，依法追究相关法律责任后核准注销。
+> 除具有重要文化、景观、科研价值的应当采取相应措施予以保留外，已注销死亡的古树名木，可以由所有权人依法处置。
+
+[第 20 条 · 已死亡古树名木的所有权人处置 · 查看 Lean 形式化](迪庆藏族自治州古树名木保护管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已死亡古树名木的所有权人处置。将确认死亡、已注销和重要文化、景观、科研价值作为本条所规定的处置条件。 -/
+def ownerDisposalAllowed
+    (deathConfirmed deregistered cultural landscape research : Bool) : Bool :=
+  deathConfirmed && deregistered && !(cultural || landscape || research)
+
+theorem retentionValuePrecludesOwnerDisposal
+    (cultural landscape research : Bool)
+    (hasRetentionValue : (cultural || landscape || research) = true) :
+    ownerDisposalAllowed true true cultural landscape research = false := by
+  simp [ownerDisposalAllowed, hasRetentionValue]
+
+example : ownerDisposalAllowed true true false false false = true := rfl
+example : ownerDisposalAllowed true true false true false = false := rfl
+example : ownerDisposalAllowed true false false false false = false := rfl
+```
+
+</details>
 
 ### [迪庆藏族自治州非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a3ee590470249)
 
@@ -35,6 +101,70 @@ theorem minimum_rounded_up (reference paid : Nat) :
 example : meetsShare 100 50 := by unfold meetsShare; decide
 example : ¬ meetsShare 101 50 := by unfold meetsShare; decide
 example : meetsShare 101 51 := by unfold meetsShare; decide
+```
+
+</details>
+
+### [迪庆藏族自治州香格里拉城市管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9f6bb5a07d3)
+
+索引公布日 2018-10-09，施行日 2018-11-01。
+
+> 第十一条　建筑施工现场应当符合相关要求，实行封闭施工管理，周边设置围档。围档高度不得低于1.8米，城区主要路段围档高度不得低于2.5米。
+> 建筑施工现场出入口应当设置清洗设施，出入的运输车辆应当保持清洁。运输散装建筑材料、渣土等应当密闭、包扎或者覆盖，避免泄漏、遗撒。
+> 建筑垃圾应当按照要求进行处置。
+
+[第 11 条 · 第一款围挡高度 · 查看 Lean 形式化](迪庆藏族自治州香格里拉城市管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款围挡高度。施工围挡一般至少180厘米，城区主要路段至少250厘米 -/
+def minimumEnclosureHeightCm (mainUrbanRoad : Bool) : Nat :=
+  if mainUrbanRoad then 250 else 180
+
+def enclosureHeightComplies (mainUrbanRoad : Bool) (heightCm : Nat) : Prop :=
+  minimumEnclosureHeightCm mainUrbanRoad ≤ heightCm
+
+theorem main_road_height_meets_general_minimum (height : Nat)
+    (h : enclosureHeightComplies true height) : enclosureHeightComplies false height :=
+  Nat.le_trans (by decide : 180 ≤ 250) h
+
+example : enclosureHeightComplies true 250 := by
+  unfold enclosureHeightComplies minimumEnclosureHeightCm
+  decide
+example : ¬ enclosureHeightComplies true 249 := by
+  unfold enclosureHeightComplies minimumEnclosureHeightCm
+  decide
+```
+
+</details>
+
+> 第十八条　城市市容和环境卫生管理实行责任制。
+> 建（构）筑物或者其他设施、场所的所有权人是市容和环境卫生责任人。所有权人、使用人、管理人之间约定管理责任的，从其约定。
+> 市容和环境卫生责任人不明确的，由环境卫生主管部门确定。
+
+[第 18 条 · 市容和环境卫生责任人 · 查看 Lean 形式化](迪庆藏族自治州香格里拉城市管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市容和环境卫生责任人。有管理责任约定的从约定，责任人明确且无约定时以所有权人为责任人，责任人不明确时由环境卫生主管部门确定 -/
+inductive Responsibility where
+  | owner | agreedParty | authorityDetermination
+  deriving DecidableEq
+
+def sanitationResponsibility (agreement ownerIdentified : Bool) : Responsibility :=
+  if agreement then .agreedParty
+  else if ownerIdentified then .owner
+  else .authorityDetermination
+
+theorem authority_determines_unclear_responsibility :
+    sanitationResponsibility false false = .authorityDetermination := rfl
+
+example : sanitationResponsibility true true = .agreedParty := rfl
+example : sanitationResponsibility false true ≠ .authorityDetermination := by decide
 ```
 
 </details>
@@ -70,8 +200,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [迪庆藏族自治州古树名木保护管理条例](原文/迪庆藏族自治州古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174a08f0e0174a0bf1d5a00e3) | 28 | [16](迪庆藏族自治州古树名木保护管理条例.lean#L11) · [20](迪庆藏族自治州古树名木保护管理条例.lean#L38) |
 | [迪庆藏族自治州非物质文化遗产保护条例](原文/迪庆藏族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a3ee590470249) | 40 | [33](迪庆藏族自治州非物质文化遗产保护条例.lean#L12) |
+| [迪庆藏族自治州香格里拉城市管理条例](原文/迪庆藏族自治州香格里拉城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9f6bb5a07d3) | 46 | [11](迪庆藏族自治州香格里拉城市管理条例.lean#L11) · [18](迪庆藏族自治州香格里拉城市管理条例.lean#L35) |
 | [迪庆藏族自治州乡村清洁条例](原文/迪庆藏族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601928a204f8013a9) | 26 | [26](施行日期.lean#L1) |
 | [迪庆藏族自治州人民代表大会及其常务委员会立法条例](原文/迪庆藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01966165505a18c9) | 56 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 11 条 · 分句条件义务](条文补录601.lean#L14) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 31 条 · 阶段义务](条文补录501.lean#L15) · [第 32 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 40 条 · 数量下限](条文补录101.lean#L39) · [第 44 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 47 条 · 义务](行为规范001.lean#L16) · [第 48 条 · 条件义务](条文补录401.lean#L28) · [第 50 条 · 数量下限](条文补录101.lean#L53) · [第 55 条 · 义务](行为规范001.lean#L20) |
-| [迪庆藏族自治州古树名木保护管理条例](原文/迪庆藏族自治州古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174a08f0e0174a0bf1d5a00e3) | 28 | — |
-| [迪庆藏族自治州香格里拉城市管理条例](原文/迪庆藏族自治州香格里拉城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9f6bb5a07d3) | 46 | — |

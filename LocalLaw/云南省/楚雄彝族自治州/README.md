@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **8 件**。其中 8 件合计 **308 条**，0 件条数待核。已开始 5 件，含 26 条规则和 1 条施行日。
+候选 **8 件**。其中 8 件合计 **308 条**，0 件条数待核。已开始 8 件，含 34 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -192,6 +192,209 @@ example : needsCoordinatedArt .passengerTerminal 4999 = true := by decide
 
 </details>
 
+### [楚雄彝族自治州城乡规划建设管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d9f36318da)
+
+国家库快照版本 4028abcc61277793016127d9f36318da。
+
+> 第二十八条　城市、县城各类绿地面积占建设用地总面积比率应当符合国家城市绿化规划建设指标的规定，并在规划条件中予以明确。
+> 园林绿化项目建设应当因地制宜，乔、灌、花、草相结合，采用地方特色树种的比例应当占70%以上。
+
+[第 28 条 · 园林绿化项目建设 · 查看 Lean 形式化](楚雄彝族自治州城乡规划建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 园林绿化项目建设。地方特色树种比例应当达到70%以上 -/
+def localTreeShareMeetsMinimum (localCount totalCount : Nat) : Prop :=
+  0 < totalCount ∧ localCount ≤ totalCount ∧ 70 * totalCount ≤ 100 * localCount
+
+theorem localTreeShareAtThreshold (localCount totalCount : Nat)
+    (positive : 0 < totalCount)
+    (exactShare : 100 * localCount = 70 * totalCount) :
+    localTreeShareMeetsMinimum localCount totalCount := by
+  unfold localTreeShareMeetsMinimum
+  omega
+
+example : localTreeShareMeetsMinimum 7 10 := by
+  unfold localTreeShareMeetsMinimum
+  decide
+
+example : ¬ localTreeShareMeetsMinimum 69 100 := by
+  unfold localTreeShareMeetsMinimum
+  decide
+```
+
+</details>
+
+> 第三十七条　高考等国家考试和举办民族传统节日、重大活动期间，县（市）人民政府或者乡（镇）人民政府可以对特定区域内可能产生环境噪声污染的建筑施工、商业经营、交通运输等活动采取临时限制措施，并提前3日向社会公告。
+
+[第 37 条 · 临时限制噪声活动 · 查看 Lean 形式化](楚雄彝族自治州城乡规划建设管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时限制噪声活动。特定区域内可能产生环境噪声污染的活动，在国家考试、民族传统节日或者重大活动期间，可由规定政府临时限制，并提前三日公告 -/
+def temporaryNoiseRestrictionMeetsConditions
+    (eligiblePeriod designatedArea potentiallyNoisy eligibleGovernment : Bool)
+    (advanceDays : Nat) : Prop :=
+  eligiblePeriod = true ∧ designatedArea = true ∧ potentiallyNoisy = true ∧
+    eligibleGovernment = true ∧ 3 ≤ advanceDays
+
+theorem shortNoticeFailsNoiseRestrictionCondition
+    (eligiblePeriod designatedArea potentiallyNoisy eligibleGovernment : Bool)
+    (advanceDays : Nat) (short : advanceDays < 3) :
+    ¬ temporaryNoiseRestrictionMeetsConditions eligiblePeriod designatedArea
+      potentiallyNoisy eligibleGovernment advanceDays := by
+  intro conditions
+  exact Nat.not_lt_of_ge conditions.2.2.2.2 short
+
+example : temporaryNoiseRestrictionMeetsConditions true true true true 3 := by
+  unfold temporaryNoiseRestrictionMeetsConditions
+  decide
+
+example : ¬ temporaryNoiseRestrictionMeetsConditions true true true true 2 := by
+  unfold temporaryNoiseRestrictionMeetsConditions
+  decide
+```
+
+</details>
+
+### [楚雄彝族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819073506301907649ca0b059e)
+
+索引公布日 2024-06-26，施行日 2024-07-01。
+
+> 第二十一条　禁止下列不文明行为：
+> （一）大声喧哗，争吵谩骂，酗酒滋事；
+> （二）在城市的建（构）筑物、公共设施、路面和树木上刻画、喷涂、张贴影响市容的图文，侵占、损毁公共设施；
+> （三）驾驶机动车强行超车、随意变道、加塞抢行，机动车驾乘人员向车外抛撒物品；
+> （四）出租车（含网约车）驾驶员拒载、乱收费、中途甩客、故意绕道行驶，未经乘客同意招徕其他乘客同乘；
+> （五）驾驶非机动车在人行道、盲道、广场、步行街区等路段行驶；
+> （六）携带除工作犬和导盲犬之外的宠物乘坐公共交通工具，进入国家机关、学校、医院、体育馆、博物馆、图书馆、展览馆、影剧院、会场以及设有宠物禁入标识的其他公共场所；
+> （七）在建（构）筑物内的共用通道、电梯间、楼梯间、安全出口等公共区域停放车辆，在非指定区域对电动车进行充电；
+> （八）从建（构）筑物内向外抛掷物品；
+> （九）在法律、法规规定禁止吸烟的场所吸烟；
+> （十）在法律、法规规定禁止燃放烟花爆竹的区域和时间内燃放烟花爆竹。
+
+[第 21 条 · 第六项携带宠物 · 查看 Lean 形式化](楚雄彝族自治州文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第六项携带宠物。携带宠物乘坐公共交通工具或进入条文所列场所受禁止，工作犬和导盲犬除外 -/
+def prohibitsPetAccess (coveredPlace carriesPet workingDog guideDog : Bool) : Bool :=
+  coveredPlace && carriesPet && !workingDog && !guideDog
+
+theorem petRestrictionApplies (coveredPlace carriesPet workingDog guideDog : Bool) :
+    prohibitsPetAccess coveredPlace carriesPet workingDog guideDog = true ↔
+      coveredPlace = true ∧ carriesPet = true ∧ workingDog = false ∧ guideDog = false := by
+  cases coveredPlace <;> cases carriesPet <;> cases workingDog <;> cases guideDog <;> decide
+
+example : prohibitsPetAccess true true false false = true := by decide
+example : prohibitsPetAccess true true false true = false := by decide
+```
+
+</details>
+
+> 第二十九条　鼓励用人单位在同等条件下优先录用道德模范、优秀志愿者、见义勇为等先进人物。
+
+[第 29 条 · 同等条件优先录用 · 查看 Lean 形式化](楚雄彝族自治州文明行为促进条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同等条件优先录用。鼓励用人单位在同等条件下优先录用道德模范、优秀志愿者、见义勇为等先进人物 -/
+def encouragesHiringPreference (equalQualifications recognizedPerson : Bool) : Bool :=
+  equalQualifications && recognizedPerson
+
+theorem hiringPreferenceEncouraged (equalQualifications recognizedPerson : Bool) :
+    encouragesHiringPreference equalQualifications recognizedPerson = true ↔
+      equalQualifications = true ∧ recognizedPerson = true := by
+  cases equalQualifications <;> cases recognizedPerson <;> decide
+
+example : encouragesHiringPreference true true = true := by decide
+example : encouragesHiringPreference false true = false := by decide
+```
+
+</details>
+
+### [楚雄彝族自治州河湖岸线保护管理条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701857adae88e672f)
+
+索引公布日 2022-12-06，施行日 2023-01-01。
+
+> 第二条　楚雄州行政区域内径流面积50平方千米以上的河流、总库容10万立方米以上的湖泊（水库）、水面面积2万平方米以上的城镇公共景观水体的河湖岸线保护管理，适用本条例。
+> 金沙江楚雄段等长江流域的河流、湖泊（水库）岸线的保护管理，按照《中华人民共和国长江保护法》等法律、法规和国家、省的有关规定执行。
+> 本条例所称河湖岸线是指河流两侧，湖泊（水库）、城镇公共景观水体周边一定范围内水陆相交的带状区域。
+> 本条例所称城镇公共景观水体是指城镇规划区内天然形成或者人工建造的，具备改善生态、美化城市、游览观赏、休憩娱乐功能并向公众开放的水体，包括公园水体和其他景观水体。
+
+[第 2 条 · 岸线保护管理范围 · 查看 Lean 形式化](楚雄彝族自治州河湖岸线保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 岸线保护管理范围。按州内水体类型判定第一款的数量门槛，分别使用径流面积、总库容和水面面积，单位依次为平方千米、立方米、平方米。 -/
+inductive ShorelineWaterBody where
+  | river (drainageSquareKilometers : Nat)
+  | lakeOrReservoir (capacityCubicMeters : Nat)
+  | urbanPublicLandscapeWater (areaSquareMeters : Nat)
+
+def meetsShorelineScopeThreshold (inPrefecture : Bool) (waterBody : ShorelineWaterBody) : Bool :=
+  inPrefecture && match waterBody with
+    | .river drainage => decide (50 ≤ drainage)
+    | .lakeOrReservoir capacity => decide (100000 ≤ capacity)
+    | .urbanPublicLandscapeWater area => decide (20000 ≤ area)
+
+theorem localRiverMeetsSizeThreshold (drainage : Nat) :
+    meetsShorelineScopeThreshold true (.river drainage) = true ↔ 50 ≤ drainage := by
+  simp [meetsShorelineScopeThreshold]
+
+example : meetsShorelineScopeThreshold true (.lakeOrReservoir 100000) = true := by decide
+example : meetsShorelineScopeThreshold true (.urbanPublicLandscapeWater 19999) = false := by decide
+```
+
+</details>
+
+> 第十条　径流面积1千平方千米以上的河流和州管湖泊（水库）岸线保护规划由州水行政主管部门组织编制；城镇公共景观水体岸线保护规划由县（市）住房城乡建设行政主管部门组织编制。其余河湖岸线保护规划由县（市）水行政主管部门组织编制。
+
+[第 10 条 · 岸线保护规划组织编制 · 查看 Lean 形式化](楚雄彝族自治州河湖岸线保护管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 岸线保护规划组织编制。按水体类别、河流径流面积以及湖库是否州管确定组织编制部门。 -/
+inductive ShorelinePlanCategory where
+  | river (drainageSquareKilometers : Nat)
+  | lakeOrReservoir (managedByPrefecture : Bool)
+  | urbanPublicLandscapeWater
+
+inductive ShorelinePlanAuthority where
+  | prefectureWater
+  | countyWater
+  | countyHousingAndUrbanRuralDevelopment
+  deriving DecidableEq
+
+def shorelinePlanAuthority (category : ShorelinePlanCategory) : ShorelinePlanAuthority :=
+  match category with
+  | .river drainage => if 1000 ≤ drainage then .prefectureWater else .countyWater
+  | .lakeOrReservoir managedByPrefecture =>
+    if managedByPrefecture then .prefectureWater else .countyWater
+  | .urbanPublicLandscapeWater => .countyHousingAndUrbanRuralDevelopment
+
+theorem largeRiverPlanningAuthority (drainage : Nat) (h : 1000 ≤ drainage) :
+    shorelinePlanAuthority (.river drainage) = .prefectureWater := by
+  simp [shorelinePlanAuthority, h]
+
+example : shorelinePlanAuthority (.river 1000) = .prefectureWater := by decide
+example : shorelinePlanAuthority (.river 999) ≠ .prefectureWater := by decide
+```
+
+</details>
+
 ### [楚雄彝族自治州元谋人遗址保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a01df22a3a5107)
 
 索引公布日 2026-08-10。
@@ -226,8 +429,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [楚雄彝族自治州乡村清洁条例](原文/楚雄彝族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301756d8cd00a3dc4) | 25 | [11](楚雄彝族自治州乡村清洁条例.lean#L11) · [13](楚雄彝族自治州乡村清洁条例.lean#L28) |
 | [楚雄彝族自治州元谋土林保护管理条例](原文/楚雄彝族自治州元谋土林保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b303b6e26) | 35 | [21](楚雄彝族自治州元谋土林保护管理条例.lean#L11) · [25](楚雄彝族自治州元谋土林保护管理条例.lean#L41) |
 | [楚雄彝族自治州城乡特色风貌建设条例](原文/楚雄彝族自治州城乡特色风貌建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c3c122b8301b9) | 32 | [10](楚雄彝族自治州城乡特色风貌建设条例.lean#L11) · [19](楚雄彝族自治州城乡特色风貌建设条例.lean#L28) |
-| [楚雄彝族自治州人民代表大会及其常务委员会立法条例](原文/楚雄彝族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196578894c46a3d) | 62 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 条件义务](条文补录401.lean#L15) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 27 条 · 条件义务](条文补录401.lean#L28) · [第 29 条 · 分句条件义务](条文补录601.lean#L14) · [第 35 条 · 阶段义务](条文补录501.lean#L28) · [第 36 条 · 条件义务](条文补录401.lean#L41) · [第 37 条 · 数量下限](条文补录101.lean#L26) · [第 44 条 · 过半数](条文补录101.lean#L38) · [第 45 条 · 期限余量](数值规则.lean#L11) · [第 47 条 · 日数余量](条文补录001.lean#L14) · [第 48 条 · 日数余量](条文补录001.lean#L28) · [第 49 条 · 义务](行为规范001.lean#L20) · [第 52 条 · 分句条件义务](条文补录601.lean#L27) · [第 56 条 · 阶段义务](条文补录501.lean#L41) · [第 59 条 · 义务](行为规范001.lean#L24) · [第 60 条 · 义务](行为规范001.lean#L28) · [第 61 条 · 义务](行为规范001.lean#L32) |
+| [楚雄彝族自治州城乡规划建设管理条例](原文/楚雄彝族自治州城乡规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d9f36318da) | 61 | [28](楚雄彝族自治州城乡规划建设管理条例.lean#L11) · [37](楚雄彝族自治州城乡规划建设管理条例.lean#L35) |
+| [楚雄彝族自治州文明行为促进条例](原文/楚雄彝族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301907649ca0b059e) | 35 | [21](楚雄彝族自治州文明行为促进条例.lean#L11) · [29](楚雄彝族自治州文明行为促进条例.lean#L37) |
+| [楚雄彝族自治州河湖岸线保护管理条例](原文/楚雄彝族自治州河湖岸线保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857adae88e672f) | 37 | [2](楚雄彝族自治州河湖岸线保护管理条例.lean#L11) · [10](楚雄彝族自治州河湖岸线保护管理条例.lean#L37) |
+| [楚雄彝族自治州人民代表大会及其常务委员会立法条例](原文/楚雄彝族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196578894c46a3d) | 62 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 条件义务](条文补录401.lean#L15) · [第 13 条 · 主体许可行为](条文补录901.lean#L12) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 27 条 · 条件义务](条文补录401.lean#L28) · [第 29 条 · 分句条件义务](条文补录601.lean#L14) · [第 35 条 · 阶段义务](条文补录501.lean#L28) · [第 36 条 · 条件义务](条文补录401.lean#L41) · [第 37 条 · 数量下限](条文补录101.lean#L26) · [第 44 条 · 过半数](条文补录101.lean#L38) · [第 45 条 · 期限余量](数值规则.lean#L11) · [第 47 条 · 日数余量](条文补录001.lean#L14) · [第 48 条 · 日数余量](条文补录001.lean#L28) · [第 49 条 · 义务](行为规范001.lean#L20) · [第 52 条 · 分句条件义务](条文补录601.lean#L27) · [第 54 条 · 主体许可行为](条文补录901.lean#L25) · [第 56 条 · 阶段义务](条文补录501.lean#L41) · [第 59 条 · 义务](行为规范001.lean#L24) · [第 60 条 · 义务](行为规范001.lean#L28) · [第 61 条 · 义务](行为规范001.lean#L32) |
 | [楚雄彝族自治州元谋人遗址保护条例](原文/楚雄彝族自治州元谋人遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a01df22a3a5107) | 21 | [21](施行日期.lean#L1) |
-| [楚雄彝族自治州城乡规划建设管理条例](原文/楚雄彝族自治州城乡规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d9f36318da) | 61 | — |
-| [楚雄彝族自治州文明行为促进条例](原文/楚雄彝族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301907649ca0b059e) | 35 | — |
-| [楚雄彝族自治州河湖岸线保护管理条例](原文/楚雄彝族自治州河湖岸线保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857adae88e672f) | 37 | — |

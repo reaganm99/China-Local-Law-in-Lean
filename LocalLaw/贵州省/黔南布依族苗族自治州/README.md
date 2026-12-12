@@ -2,11 +2,296 @@
 
 [返回贵州省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **8 件**。其中 7 件合计 **266 条**，1 件条数待核。已开始 2 件，含 11 条规则和 2 条施行日。
+候选 **8 件**。其中 7 件合计 **266 条**，1 件条数待核。已开始 7 件，含 23 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
+
+### [黔南布依族苗族自治州天然林保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0163fc3157cc70ba)
+
+索引公布日 2018-05-18，施行日 2018-06-01。
+
+> 第五条　县级以上人民政府应当将天然林保护管理和利用纳入国民经济和社会发展规划。
+> 天然林保护经费纳入本级财政预算，天然林保护经费应当专门用于天然林的保护和管理、植被恢复及其基础设施建设，任何单位和个人不得挪用、挤占。
+
+[第 5 条 · 天然林保护经费管理 · 查看 Lean 形式化](黔南布依族苗族自治州天然林保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 天然林保护经费管理。将经费列入本级预算，支出限于法定用途。 -/
+def forestFunding (inBudget protectionOrManagement vegetationRestoration infrastructure : Bool) : Bool :=
+  inBudget && (protectionOrManagement || vegetationRestoration || infrastructure)
+
+theorem forestFunding_requiresBudget (p r i : Bool) :
+    forestFunding false p r i = false := by rfl
+
+example : forestFunding true false true false = true := by decide
+example : forestFunding true false false false = false := by decide
+```
+
+</details>
+
+> 第十二条　天然林管理工作经费按照每年每亩不低于1元，由自治州、县两级人民政府按2:8比例纳入同级财政预算。
+> 县级以上人民政府应当全面落实生态补偿政策，足额配套生态补偿资金。
+> 鼓励多渠道筹集天然林保护资金，引导社会资金参与天然林保护。
+
+[第 12 条 · 天然林管理工作经费的预算标准 · 查看 Lean 形式化](黔南布依族苗族自治州天然林保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 天然林管理工作经费的预算标准。每年每亩经费至少一元，自治州、县预算份额为二比八。 -/
+def annualForestBudget (areaMu stateCents countyCents : Nat) : Bool :=
+  decide (areaMu * 100 ≤ stateCents + countyCents ∧ countyCents = 4 * stateCents)
+
+theorem equalFundingShares_requireZero (area share : Nat)
+    (compliant : annualForestBudget area share share = true) : share = 0 := by
+  unfold annualForestBudget at compliant
+  have ratio := (of_decide_eq_true compliant).2
+  omega
+
+example : annualForestBudget 100 2000 8000 = true := by decide
+example : annualForestBudget 100 2500 7500 = false := by decide
+example : annualForestBudget 100 1980 7920 = false := by decide
+```
+
+</details>
+
+### [黔南布依族苗族自治州幼儿园规划建设条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c0ea12215f55)
+
+索引公布日 2021-10-29，施行日 2021-12-01。
+
+> 第九条　县（市）人民政府应当按照国家、省、自治州有关规定，结合实际合理规划布局农村幼儿园，完善农村学前教育公共服务体系。
+> 每个乡（镇）应当至少设置一所公办中心幼儿园，常住人口3万人以上的乡（镇）原则上建设2所以上公办幼儿园。
+> 常住人口2000人以上且有实际需求的村，应当优先利用村级小学富余校舍等资源建设村级公办幼儿园；居住集中的可以独立建园，人口较少或者居住分散的可以建设分园或者联合建园。
+
+[第 9 条 · 乡镇公办中心幼儿园及公办园数量 · 查看 Lean 形式化](黔南布依族苗族自治州幼儿园规划建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡镇公办中心幼儿园及公办园数量。每个乡镇至少一所公办中心园，常住人口达到三万的乡镇原则上至少两所公办园。 -/
+def townKindergartenDefault (residents publicCenters publicOthers : Nat) : Bool :=
+  decide (1 ≤ publicCenters) &&
+    (decide (residents < 30000) || decide (2 ≤ publicCenters + publicOthers))
+
+theorem townAtThresholdWithOnePublicKindergartenFailsDefault :
+    townKindergartenDefault 30000 1 0 = false := by decide
+
+example : townKindergartenDefault 30000 1 1 = true := by decide
+example : townKindergartenDefault 29999 0 2 = false := by decide
+example : townKindergartenDefault 29999 1 0 = true := by decide
+```
+
+</details>
+
+> 第十条　教育行政部门组织编制幼儿园布局专项规划，应当综合考虑本行政区域规划居住的人口规模、分布以及交通、环境和城镇化进程等因素，按照国家和省有关规定，科学确定幼儿园的服务半径、建设数量及规模。
+> 编制幼儿园布局专项规划，应当向社会公开征求意见和建议，征求意见和建议的公示时间不得少于30日。
+
+[第 10 条 · 幼儿园布局专项规划征求意见 · 查看 Lean 形式化](黔南布依族苗族自治州幼儿园规划建设条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 幼儿园布局专项规划征求意见。编制专项规划须向社会公开征求意见和建议，公示不少于三十日。 -/
+def planConsultation (publicConsultation : Bool) (noticeDays : Nat) : Bool :=
+  publicConsultation && decide (30 ≤ noticeDays)
+
+theorem consultationBelowThirtyDaysFails (days : Nat) (short : days < 30) :
+    planConsultation true days = false := by
+  simp [planConsultation, Nat.not_le_of_lt short]
+
+example : planConsultation true 30 = true := by decide
+example : planConsultation false 40 = false := by decide
+```
+
+</details>
+
+### [黔南布依族苗族自治州樟江流域保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06639a0cb6f9b)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第十条　樟江流域内禁止发展下列产业：
+> （一）不符合国家产业政策的；
+> （二）不符合环境保护要求的；
+> （三）不符合樟江流域保护综合规划的。
+
+[第 10 条 · 樟江流域内产业发展 · 查看 Lean 形式化](黔南布依族苗族自治州樟江流域保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 樟江流域内产业发展。三项符合性中任一欠缺即触发禁止 -/
+def industryProhibited (inBasin policy environment plan : Bool) : Bool :=
+  inBasin && !(policy && environment && plan)
+
+theorem industryProhibitedDespitePolicyCompliance (environment plan : Bool)
+    (failure : environment = false ∨ plan = false) :
+    industryProhibited true true environment plan = true := by
+  cases failure with
+  | inl h => simp [industryProhibited, h]
+  | inr h => simp [industryProhibited, h]
+
+example : industryProhibited true true false true = true := by decide
+example : industryProhibited true true true true = false := by decide
+```
+
+</details>
+
+> 第二十条　樟江流域保护综合规划划定的河道管理范围内不得新建、改建、扩建建筑物，但是符合樟江流域保护综合规划要求的公共基础设施、旅游配套设施以及原有民居在原址上依法依规拆建的除外。
+
+[第 20 条 · 综合规划划定的河道管理范围内建筑物建设 · 查看 Lean 形式化](黔南布依族苗族自治州樟江流域保护条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 综合规划划定的河道管理范围内建筑物建设。新建、改建、扩建受禁止，符合规划的公共基础设施和旅游配套设施、原有民居在原址依法依规拆建除外 -/
+inductive RiverConstructionKind where
+  | infrastructure | tourismFacility | existingDwelling | other
+
+def riverConstructionException (kind : RiverConstructionKind)
+    (planCompliant originalSite lawfulDemolitionAndRebuild : Bool) : Bool :=
+  match kind with
+  | .infrastructure | .tourismFacility => planCompliant
+  | .existingDwelling => originalSite && lawfulDemolitionAndRebuild
+  | .other => false
+
+def riverConstructionProhibited (inManagedArea newAlteredOrExpanded : Bool)
+    (kind : RiverConstructionKind) (planCompliant originalSite lawfulDemolitionAndRebuild : Bool) : Bool :=
+  inManagedArea && newAlteredOrExpanded &&
+    !(riverConstructionException kind planCompliant originalSite lawfulDemolitionAndRebuild)
+
+theorem offsiteDwellingRebuildProhibited (planCompliant lawfulDemolitionAndRebuild : Bool) :
+    riverConstructionProhibited true true .existingDwelling planCompliant false lawfulDemolitionAndRebuild = true := by
+  rfl
+
+example : riverConstructionProhibited true true .tourismFacility false false false = true := by decide
+example : riverConstructionProhibited true true .infrastructure true false false = false := by decide
+```
+
+</details>
+
+### [黔南布依族苗族自治州水书文化保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf7016730848443161b)
+
+索引公布日 2018-11-09，施行日 2019-01-01。
+
+> 第十一条　自治州和相关的县级人民政府档案管理部门对于集体、个人所有的水书文献典籍原件损毁严重或者濒临灭失的，有权采取代为保管等确保其完整和安全的措施；必要时，可以收购或者征购。
+
+[第 11 条 · 集体或个人所有的水书文献典籍原件 · 查看 Lean 形式化](黔南布依族苗族自治州水书文化保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集体或个人所有的水书文献典籍原件。损毁严重或濒临灭失时，档案管理部门可采取保护措施，必要时可收购或征购。 -/
+def mayProtect (collectiveOrPrivate severelyDamaged atRisk : Bool) : Bool :=
+  collectiveOrPrivate && (severelyDamaged || atRisk)
+
+def mayAcquire (collectiveOrPrivate severelyDamaged atRisk necessary : Bool) : Bool :=
+  mayProtect collectiveOrPrivate severelyDamaged atRisk && necessary
+
+theorem acquisition_requires_necessity (owner damaged risk : Bool) :
+    mayAcquire owner damaged risk false = false := by
+  simp [mayAcquire]
+
+example : mayAcquire true false true true = true := by decide
+example : mayAcquire true false false true = false := by decide
+```
+
+</details>
+
+> 第二十八条　违反本条例第二十五条第二款规定，尚不构成犯罪的，由自治州、相关县文化主管部门责令改正；有违法所得的，没收违法所得，处以5000元以上2万元以下罚款。
+
+[第 28 条 · 违反第二十五条第二款且尚不构成犯罪的处理 · 查看 Lean 形式化](黔南布依族苗族自治州水书文化保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反第二十五条第二款且尚不构成犯罪的处理。责令改正，有违法所得的还没收违法所得并处五千元至二万元罚款。 -/
+def correctionRequired (unauthorizedExport constitutesCrime : Bool) : Prop :=
+  unauthorizedExport = true ∧ constitutesCrime = false
+
+def confiscationAndFine (unauthorizedExport constitutesCrime illicitGain : Bool)
+    (fineYuan : Nat) : Prop :=
+  correctionRequired unauthorizedExport constitutesCrime ∧ illicitGain = true ∧
+    5000 ≤ fineYuan ∧ fineYuan ≤ 20000
+
+theorem fine_endpoints_allowed :
+    confiscationAndFine true false true 5000 ∧
+    confiscationAndFine true false true 20000 := by
+  unfold confiscationAndFine correctionRequired
+  decide
+
+example : confiscationAndFine true false true 10000 := by
+  unfold confiscationAndFine correctionRequired
+  decide
+example : ¬ confiscationAndFine true false false 10000 := by
+  unfold confiscationAndFine correctionRequired
+  decide
+```
+
+</details>
+
+### [黔南布依族苗族自治州涟江流域保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0663a3c3516ac)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第三条　本条例所称涟江流域是指自治州境内降雨汇入涟江干流及其支流的水域和陆域，包括地下水。
+> 涟江干流是指自惠水县濛江街道办事处山河村与贵阳市花溪区青岩镇思潜村交界断面至罗甸县边阳镇交砚社区涟江汇入濛江断面之间的河段。
+> 涟江主要支流是指流域内集水面积在二十平方公里以上的一级、二级支流。一级支流包括龙滩河、翁吟河、冷水河、鱼梁河、威远河、水源河、芦山河、长安河；二级支流包括猛簸河、长顺河、冗雷河及王佑河。
+
+[第 3 条 · 第三款主要支流的认定 · 查看 Lean 形式化](黔南布依族苗族自治州涟江流域保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款主要支流的认定。流域内一级、二级支流的集水面积须达到二十平方公里。 -/
+def majorTributary (inBasin : Bool) (order areaKm2 : Nat) : Bool :=
+  inBasin && (order == 1 || order == 2) && decide (20 ≤ areaKm2)
+
+theorem firstOrderAtThreshold (inBasin : Bool) :
+    majorTributary inBasin 1 20 = inBasin := by
+  cases inBasin <;> decide
+
+example : majorTributary true 2 21 = true := by decide
+example : majorTributary true 1 19 = false := by decide
+example : majorTributary true 3 50 = false := by decide
+```
+
+</details>
+
+> 第三十九条　违反本条例第三十二条第二款规定，蓄水工程管理单位未对库区范围内的垃圾进行清理的，由县级人民政府水行政主管部门责令限期改正，采取补救措施，处二千元以上一万元以下罚款。
+
+[第 39 条 · 蓄水工程管理单位未清理库区垃圾的罚款 · 查看 Lean 形式化](黔南布依族苗族自治州涟江流域保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 蓄水工程管理单位未清理库区垃圾的罚款。适用该条的罚款金额须在二千元至一万元之间，含两端。 -/
+def reservoirFineInRange (art39Applies : Bool) (amount : Nat) : Bool :=
+  art39Applies && decide (2000 ≤ amount ∧ amount ≤ 10000)
+
+theorem reservoirFineEndpoints :
+    reservoirFineInRange true 2000 = true ∧
+    reservoirFineInRange true 10000 = true := by decide
+
+example : reservoirFineInRange true 5000 = true := by decide
+example : reservoirFineInRange true 10001 = false := by decide
+example : reservoirFineInRange false 5000 = false := by decide
+```
+
+</details>
 
 ### [黔南布依族苗族自治州立法条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019db496c70334b5)
 
@@ -70,11 +355,11 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [黔南布依族苗族自治州立法条例](原文/黔南布依族苗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019db496c70334b5) | 57 | [第 7 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [25](黔南布依族苗族自治州立法条例.lean#L13) · [第 26 条 · 分句条件义务](条文补录601.lean#L14) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 过半数](条文补录101.lean#L26) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L27) · [第 44 条 · 过半数](条文补录101.lean#L42) · [第 51 条 · 日数余量](条文补录001.lean#L43) · [第 57 条 · 施行日](条文补录001.lean#L56) |
+| [黔南布依族苗族自治州天然林保护条例](原文/黔南布依族苗族自治州天然林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0163fc3157cc70ba) | 27 | [5](黔南布依族苗族自治州天然林保护条例.lean#L11) · [12](黔南布依族苗族自治州天然林保护条例.lean#L26) |
+| [黔南布依族苗族自治州幼儿园规划建设条例](原文/黔南布依族苗族自治州幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c0ea12215f55) | 39 | [9](黔南布依族苗族自治州幼儿园规划建设条例.lean#L11) · [10](黔南布依族苗族自治州幼儿园规划建设条例.lean#L29) |
+| [黔南布依族苗族自治州樟江流域保护条例](原文/黔南布依族苗族自治州樟江流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06639a0cb6f9b) | 41 | [10](黔南布依族苗族自治州樟江流域保护条例.lean#L11) · [20](黔南布依族苗族自治州樟江流域保护条例.lean#L32) |
+| [黔南布依族苗族自治州水书文化保护条例](原文/黔南布依族苗族自治州水书文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf7016730848443161b) | 32 | [11](黔南布依族苗族自治州水书文化保护条例.lean#L11) · [28](黔南布依族苗族自治州水书文化保护条例.lean#L29) |
+| [黔南布依族苗族自治州涟江流域保护条例](原文/黔南布依族苗族自治州涟江流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0663a3c3516ac) | 44 | [3](黔南布依族苗族自治州涟江流域保护条例.lean#L11) · [39](黔南布依族苗族自治州涟江流域保护条例.lean#L29) |
+| [黔南布依族苗族自治州立法条例](原文/黔南布依族苗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019db496c70334b5) | 57 | [第 7 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 24 条 · 条件许可行为](条文补录901.lean#L12) · [25](黔南布依族苗族自治州立法条例.lean#L13) · [第 26 条 · 分句条件义务](条文补录601.lean#L14) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 过半数](条文补录101.lean#L26) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L27) · [第 43 条 · 主体许可行为](条文补录901.lean#L25) · [第 44 条 · 过半数](条文补录101.lean#L42) · [第 51 条 · 日数余量](条文补录001.lean#L43) · [第 57 条 · 施行日](条文补录001.lean#L56) |
 | [黔南布依族苗族自治州校外托管机构管理条例](原文/黔南布依族苗族自治州校外托管机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c7277eb38f1) | 26 | [26](施行日期.lean#L1) |
 | [黔南布依族苗族自治州500米口径球面射电望远镜电磁波宁静区环境保护条例](原文/黔南布依族苗族自治州500米口径球面射电望远镜电磁波宁静区环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d13cf58665771) | 待核 | — |
-| [黔南布依族苗族自治州天然林保护条例](原文/黔南布依族苗族自治州天然林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0163fc3157cc70ba) | 27 | — |
-| [黔南布依族苗族自治州幼儿园规划建设条例](原文/黔南布依族苗族自治州幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c0ea12215f55) | 39 | — |
-| [黔南布依族苗族自治州樟江流域保护条例](原文/黔南布依族苗族自治州樟江流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06639a0cb6f9b) | 41 | — |
-| [黔南布依族苗族自治州水书文化保护条例](原文/黔南布依族苗族自治州水书文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf7016730848443161b) | 32 | — |
-| [黔南布依族苗族自治州涟江流域保护条例](原文/黔南布依族苗族自治州涟江流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0663a3c3516ac) | 44 | — |

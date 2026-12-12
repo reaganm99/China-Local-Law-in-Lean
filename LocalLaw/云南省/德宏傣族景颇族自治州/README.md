@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **319 条**，0 件条数待核。已开始 6 件，含 21 条规则和 1 条施行日。
+候选 **10 件**。其中 10 件合计 **319 条**，0 件条数待核。已开始 10 件，含 31 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,230 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [德宏傣族景颇族自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a0f71217ce)
+
+索引公布日 2019-12-23，施行日 2020-01-01。
+
+> 第十条　村（居）民委员会、村（居）民小组等村（居）民自治组织通过村规民约（居民公约）、“一事一议”约定和收取保洁、生活垃圾和污水处理费，确定违反乡村清洁约定的处理措施，报乡（镇）人民政府备案。
+> 保洁、生活垃圾和污水处理费应当专门用于乡村清洁工作，每年定期公布收支使用情况，接受群众监督。
+
+[第 10 条 · 乡村清洁收费管理 · 查看 Lean 形式化](德宏傣族景颇族自治州乡村清洁条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡村清洁收费管理。处理费专用、每年定期公开收支使用情况并接受群众监督 -/
+def feeCompliance (dedicated annualDisclosure publicOversight : Bool) : Bool :=
+  dedicated && annualDisclosure && publicOversight
+
+theorem feeComplianceRequiresDisclosure {dedicated disclosure oversight : Bool}
+    (h : feeCompliance dedicated disclosure oversight = true) : disclosure = true := by
+  cases disclosure <;> simp_all [feeCompliance]
+
+example : feeCompliance true true true = true := by decide
+example : feeCompliance true false true = false := by decide
+```
+
+</details>
+
+> 第十七条　自然村应当集中或者分散处理生产生活污水，防止任意排放。已经建成公共排污管网的，应当将污水接入排污管网。
+
+[第 17 条 · 自然村生产生活污水处理 · 查看 Lean 形式化](德宏傣族景颇族自治州乡村清洁条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自然村生产生活污水处理。集中或分散处理并避免随意排放，公共管网已建成时应接入 -/
+def villageWastewaterCompliance (central decentralized arbitraryDischarge network connected : Bool) : Bool :=
+  (central || decentralized) && !arbitraryDischarge && (!network || connected)
+
+theorem builtNetworkRequiresConnection (central decentralized arbitraryDischarge : Bool) :
+    villageWastewaterCompliance central decentralized arbitraryDischarge true false = false := by
+  simp [villageWastewaterCompliance]
+
+example : villageWastewaterCompliance false true false false false = true := by decide
+example : villageWastewaterCompliance true false false true false = false := by decide
+```
+
+</details>
+
+### [德宏傣族景颇族自治州乡村绿化条例](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b457e7d0f686d)
+
+索引公布日 2023-09-28，施行日 2024-01-01。
+
+> 第八条　自治州、县（市）林业和草原主管部门应当按照国土空间总体规划的要求，会同有关部门编制乡村绿化规划。
+> 规划报批前应当将规划草案予以公示，并采取论证会、听证会或者其他形式征求有关部门、公众和专家的意见。
+> 规划报同级人民政府批准后组织实施。经批准的规划应当向社会公布。
+> 经批准的规划不得擅自修改。因保护与建设确需修改的，应当按照批准权限和程序办理。
+
+[第 8 条 · 乡村绿化规划报批前的程序 · 查看 Lean 形式化](德宏傣族景颇族自治州乡村绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡村绿化规划报批前的程序。拟报批的规划草案须公示，并征求有关部门、公众和专家的意见，征求形式可为论证会、听证会或其他形式。 -/
+def greenPlanReview (published hearing deliberation other departments publicInput experts : Bool) : Bool :=
+  published && (hearing || deliberation || other) && departments && publicInput && experts
+
+theorem hearingSatisfiesGreenPlanReview (deliberation other : Bool) :
+    greenPlanReview true true deliberation other true true true = true := by
+  rfl
+
+example : greenPlanReview true false true false true true true = true := by decide
+example : greenPlanReview true true false false true false true = false := by decide
+```
+
+</details>
+
+> 第十四条　绿化建设应当先进行绿化设计，按照绿化方案设计内容和绿化技术规程实施，实行规范化种植、精细化管理。
+> 乡村范围内的建设工程项目的配套绿化工程绿化设计方案，应当经县（市）林业和草原主管部门会同自然资源、住房和城乡建设主管部门审查备案。
+> 新建、扩建、改建的建设工程项目，其配套的绿化工程应当与主体工程同步规划、同步设计、同步验收。
+
+[第 14 条 · 新建、扩建、改建项目的配套绿化工程 · 查看 Lean 形式化](德宏傣族景颇族自治州乡村绿化条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建、扩建、改建项目的配套绿化工程。配套绿化工程与主体工程须分别做到同步规划、同步设计、同步验收。 -/
+def greenCoordination (planning design acceptance : Bool) : Bool :=
+  planning && design && acceptance
+
+theorem missingAcceptanceFailsGreenCoordination (planning design : Bool) :
+    greenCoordination planning design false = false := by
+  cases planning <;> cases design <;> rfl
+
+example : greenCoordination true true true = true := by decide
+example : greenCoordination true false true = false := by decide
+```
+
+</details>
+
+### [德宏傣族景颇族自治州养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192700706c536d9)
+
+索引公布日 2024-09-28，施行日 2025-05-01。
+
+> 第八条　严格管理区内单位和个人养犬的，应当符合下列条件：
+> （一）养犬单位为依法成立的法人或者非法人组织；
+> （二）养犬个人有完全民事行为能力；
+> （三）有固定的场所或者居所；
+> （四）符合法律、法规规定的其他条件。
+
+[第 8 条 · 严格管理区内单位和个人养犬条件 · 查看 Lean 形式化](德宏傣族景颇族自治州养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 严格管理区内单位和个人养犬条件。按养犬主体分别核验主体资格，并核验固定场所或居所及其他法定条件。 -/
+inductive KeeperKind where
+  | organization
+  | individual
+
+def article8Eligible (kind : KeeperKind) (lawfullyEstablished fullCapacity fixedPlace otherConditions : Bool) : Bool :=
+  (match kind with
+   | .organization => lawfullyEstablished
+   | .individual => fullCapacity) && fixedPlace && otherConditions
+
+theorem article8_without_fixed_place_ineligible (kind : KeeperKind) (established capacity other : Bool) :
+    article8Eligible kind established capacity false other = false := by
+  cases kind <;> simp [article8Eligible]
+
+example : article8Eligible .organization true false true true = true := by decide
+example : article8Eligible .individual true false true true = false := by decide
+```
+
+</details>
+
+> 第十一条　养犬地点变更或者饲养的犬只死亡、失踪、转让、赠与他人的，养犬人应当自养犬地点变更或者饲养的犬只死亡、失踪、转让、赠与他人之日起15日内办理养犬变更登记或者注销登记。
+> 养犬人放弃饲养犬只的，应当将犬只送交犬只留检收容场所，并到公安机关办理注销登记。
+
+[第 11 条 · 养犬登记变更或注销的十五日办理期限 · 查看 Lean 形式化](德宏傣族景颇族自治州养犬管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养犬登记变更或注销的十五日办理期限。养犬地点变更或犬只死亡、失踪、转让、赠与时，以事件发生后的日数核对办理期限。 -/
+inductive RegistrationEvent where
+  | relocation
+  | death
+  | disappearance
+  | transfer
+  | gift
+  | other
+  deriving DecidableEq
+
+def article11OnTime (event : RegistrationEvent) (elapsedDays : Nat) : Prop :=
+  event ≠ .other ∧ elapsedDays ≤ 15
+
+theorem article11_late_after_fifteen_days (event : RegistrationEvent) (elapsedDays : Nat)
+    (late : 15 < elapsedDays) : ¬ article11OnTime event elapsedDays := by
+  intro timely
+  exact Nat.not_lt_of_ge timely.2 late
+
+example : article11OnTime .gift 15 := by unfold article11OnTime; decide
+example : ¬ article11OnTime .relocation 16 := by unfold article11OnTime; decide
+```
+
+</details>
+
+### [德宏傣族景颇族自治州城乡网格化服务管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0720aa9a4143)
+
+索引公布日 2025-11-29，施行日 2026-01-01。
+
+> 第十九条　网格服务管理事项实行准入和退出的动态调整机制。
+> 对需要调整的网格服务管理事项，自治州、县（市）网格化工作机构应当组织相关专家、部门调研论证、评估审核。自治州、县（市）网格化工作机构应当根据评估审核的意见，对网格服务管理事项进行调整，报经批准并向社会公布后实施。
+> 任何单位和个人不得要求网格员办理超出事项清单范围的工作事项，法律、法规另有规定的除外。
+
+[第 19 条 · 事项调整实施程序 · 查看 Lean 形式化](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 事项调整实施程序。按论证评估、批准和公布要求核对调整 -/
+def adjustmentReady (reviewed followsReview approved published : Bool) : Bool :=
+  reviewed && followsReview && approved && published
+
+theorem adjustment_requires_approval_and_publication (r f a p : Bool)
+    (h : adjustmentReady r f a p = true) : a = true ∧ p = true := by
+  cases r <;> cases f <;> cases a <;> cases p <;> simp_all [adjustmentReady]
+
+example : adjustmentReady true true true true = true := by decide
+example : adjustmentReady true true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　自治州、县（市）人民政府应当将网格化服务管理工作经费列入同级财政预算。
+> 县（市）网格化工作机构应当为网格化服务管理人员配备必要的装备、设备，提供相应的工作条件。
+> 村（社区）按照相关规定，可以将集体经济收益用于补助网格化服务管理工作经费。
+
+[第 24 条 · 自治州及县市工作经费预算 · 查看 Lean 形式化](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州及县市工作经费预算。分别核对自治州和县市是否在同级预算中安排工作经费 -/
+def gridBudgetsCovered (prefectureBudget countyBudget : Bool) : Bool :=
+  prefectureBudget && countyBudget
+
+theorem grid_budget_required_at_both_levels (prefecture county : Bool) :
+    gridBudgetsCovered prefecture county = true ↔
+      prefecture = true ∧ county = true := by
+  cases prefecture <;> cases county <;> decide
+
+example : gridBudgetsCovered true true = true := by decide
+example : gridBudgetsCovered true false = false := by decide
+```
+
+</details>
 
 ### [德宏傣族景颇族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195f98085096510)
 
@@ -245,13 +469,13 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [德宏傣族景颇族自治州乡村清洁条例](原文/德宏傣族景颇族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a0f71217ce) | 31 | [10](德宏傣族景颇族自治州乡村清洁条例.lean#L11) · [17](德宏傣族景颇族自治州乡村清洁条例.lean#L27) |
+| [德宏傣族景颇族自治州乡村绿化条例](原文/德宏傣族景颇族自治州乡村绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b457e7d0f686d) | 24 | [8](德宏傣族景颇族自治州乡村绿化条例.lean#L11) · [14](德宏傣族景颇族自治州乡村绿化条例.lean#L29) |
+| [德宏傣族景颇族自治州养犬管理条例](原文/德宏傣族景颇族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192700706c536d9) | 24 | [8](德宏傣族景颇族自治州养犬管理条例.lean#L11) · [11](德宏傣族景颇族自治州养犬管理条例.lean#L36) |
+| [德宏傣族景颇族自治州城乡网格化服务管理条例](原文/德宏傣族景颇族自治州城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0720aa9a4143) | 32 | [19](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L11) · [24](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L28) |
 | [德宏傣族景颇族自治州文明行为促进条例](原文/德宏傣族景颇族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195f98085096510) | 32 | [18](德宏傣族景颇族自治州文明行为促进条例.lean#L11) · [21](德宏傣族景颇族自治州文明行为促进条例.lean#L28) |
 | [德宏傣族景颇族自治州芒市城中田园保护条例](原文/德宏傣族景颇族自治州芒市城中田园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd986250180274f5ae17c86) | 22 | [11](德宏傣族景颇族自治州芒市城中田园保护条例.lean#L11) · [18](德宏傣族景颇族自治州芒市城中田园保护条例.lean#L29) |
 | [德宏傣族景颇族自治州野生鸟类保护条例](原文/德宏傣族景颇族自治州野生鸟类保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ec5b24a530a54) | 19 | [8](德宏傣族景颇族自治州野生鸟类保护条例.lean#L11) · [17](德宏傣族景颇族自治州野生鸟类保护条例.lean#L36) |
 | [德宏傣族景颇族自治州非物质文化遗产保护条例](原文/德宏傣族景颇族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101802760b72372b0) | 37 | [30](德宏傣族景颇族自治州非物质文化遗产保护条例.lean#L12) |
-| [德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例](原文/德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196602a760f0a42) | 61 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 24 条 · 过半数](条文补录101.lean#L13) · [第 34 条 · 阶段义务](条文补录501.lean#L28) · [第 35 条 · 条件义务](条文补录401.lean#L15) · [第 42 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L28) · [第 50 条 · 条件义务](条文补录401.lean#L28) · [第 51 条 · 数量下限](条文补录101.lean#L39) · [第 58 条 · 义务](行为规范001.lean#L16) · [第 59 条 · 义务](行为规范001.lean#L20) · [第 60 条 · 义务](行为规范001.lean#L24) |
+| [德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例](原文/德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196602a760f0a42) | 61 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 24 条 · 过半数](条文补录101.lean#L13) · [第 34 条 · 阶段义务](条文补录501.lean#L28) · [第 35 条 · 条件义务](条文补录401.lean#L15) · [第 42 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L28) · [第 50 条 · 条件义务](条文补录401.lean#L28) · [第 51 条 · 数量下限](条文补录101.lean#L39) · [第 54 条 · 主体许可行为](条文补录901.lean#L25) · [第 58 条 · 义务](行为规范001.lean#L16) · [第 59 条 · 义务](行为规范001.lean#L20) · [第 60 条 · 义务](行为规范001.lean#L24) |
 | [德宏傣族景颇族自治州法治乡村条例](原文/德宏傣族景颇族自治州法治乡村条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0717a494400d) | 37 | [37](施行日期.lean#L1) |
-| [德宏傣族景颇族自治州乡村清洁条例](原文/德宏傣族景颇族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a0f71217ce) | 31 | — |
-| [德宏傣族景颇族自治州乡村绿化条例](原文/德宏傣族景颇族自治州乡村绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b457e7d0f686d) | 24 | — |
-| [德宏傣族景颇族自治州养犬管理条例](原文/德宏傣族景颇族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192700706c536d9) | 24 | — |
-| [德宏傣族景颇族自治州城乡网格化服务管理条例](原文/德宏傣族景颇族自治州城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0720aa9a4143) | 32 | — |

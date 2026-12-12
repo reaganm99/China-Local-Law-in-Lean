@@ -2,7 +2,7 @@
 
 [返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **7 件**。其中 7 件合计 **327 条**，0 件条数待核。已开始 3 件，含 40 条规则和 1 条施行日。
+候选 **7 件**。其中 7 件合计 **327 条**，0 件条数待核。已开始 7 件，含 48 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,248 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [临夏回族自治州供热用热条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f74b7a3624e34)
+
+索引公布日 2024-04-19，施行日 2024-05-01。
+
+> 第十条　供热工程竣工验收时，建设单位应当事先七日内告知供热单位，供热单位全程参与。验收合格的，建设单位应当在验收合格之日起十五日内到县（市）人民政府住房和城乡建设行政主管部门备案并提供供热工程档案资料。
+> 未经验收或者验收不合格的供热用热工程和设施，不得投入使用。
+
+[第 10 条 · 竣工验收合格后的备案 · 查看 Lean 形式化](临夏回族自治州供热用热条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工验收合格后的备案。以验收合格后经过的天数表示备案时限，且备案时提供工程档案资料。 -/
+def acceptedProjectFilingCompliant (daysSinceAcceptance : Nat)
+    (filedWithCountyHousingAuthority suppliedProjectArchives : Bool) : Bool :=
+  decide (daysSinceAcceptance ≤ 15) &&
+    filedWithCountyHousingAuthority && suppliedProjectArchives
+
+theorem acceptedProjectFilingRequirements (days : Nat) (filed archives : Bool) :
+    acceptedProjectFilingCompliant days filed archives = true ↔
+      days ≤ 15 ∧ filed = true ∧ archives = true := by
+  simp [acceptedProjectFilingCompliant, Bool.and_eq_true, and_assoc]
+
+example : acceptedProjectFilingCompliant 15 true true = true := by decide
+example : acceptedProjectFilingCompliant 16 true true = false := by decide
+example : acceptedProjectFilingCompliant 15 true false = false := by decide
+```
+
+</details>
+
+> 第十九条　热用户变更用热面积及其他用热事项的，应当到供热单位办理变更手续并签订变更合同。
+> 在不影响其他热用户正常采暖和共用供热设施安全运行的前提下，热用户要求暂停供热的，应当在当年的10月1日前向供热单位提出申请，供热单位不得拒绝申请。分户控制的热用户，由供热单位关闭入户阀门。未分户控制的，在采取有效拆装措施后，供热单位予以办理手续。
+> 办理停热的热用户应当在供热期开始前向供热单位交纳用热费用百分之二十的供热设施基础热用费。
+
+[第 19 条 · 暂停供热申请 · 查看 Lean 形式化](临夏回族自治州供热用热条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 暂停供热申请。将申请日期与当年十月一日比较，并分别核对其他用户正常采暖和共用设施安全运行。 -/
+def heatingSuspensionMandatoryAcceptance
+    (beforeOctoberFirst otherUsersHeatingUnaffected sharedFacilitiesSafe : Bool) : Bool :=
+  beforeOctoberFirst && otherUsersHeatingUnaffected && sharedFacilitiesSafe
+
+theorem heatingSuspensionCannotBeRefused (early unaffected safe : Bool) :
+    heatingSuspensionMandatoryAcceptance early unaffected safe = true ↔
+      early = true ∧ unaffected = true ∧ safe = true := by
+  simp [heatingSuspensionMandatoryAcceptance, Bool.and_eq_true, and_assoc]
+
+example : heatingSuspensionMandatoryAcceptance true true true = true := by decide
+example : heatingSuspensionMandatoryAcceptance false true true = false := by decide
+example : heatingSuspensionMandatoryAcceptance true true false = false := by decide
+```
+
+</details>
+
+### [临夏回族自治州养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dc5bdfa56140)
+
+索引公布日 2021-01-19，施行日 2021-01-19。
+
+> 第二十条　公安部门收到单位、个人养犬申请，经审查符合条件的应当在两个工作日内予以办理。需要进一步核实或者有其他特殊情况的，可以延长至五个工作日内办理登记手续，并向养犬人说明理由。
+> 公安部门应当准予登记的，发放养犬登记证；对不予登记的，书面说明理由，并告知申请人十日内将犬只依法自行处置或者送到犬只收容留检场所。申请人应当在十日内，将处置结果反馈至公安部门。
+
+[第 20 条 · 公安部门审查符合条件的养犬申请 · 查看 Lean 形式化](临夏回族自治州养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公安部门审查符合条件的养犬申请。通常两个工作日内办理，需核实或其他特殊情况可延至五个工作日并说明理由 -/
+def timelyProcessing
+    (workingDays : Nat) (needsVerification specialCase explanationGiven : Bool) : Bool :=
+  decide (workingDays ≤ 2) ||
+    ((needsVerification || specialCase) && explanationGiven && decide (workingDays ≤ 5))
+
+theorem explainedExtensionAllowsFifthDay (specialCase : Bool) :
+    timelyProcessing 5 true specialCase true = true := by cases specialCase <;> decide
+
+example : timelyProcessing 2 false false false = true := by decide
+example : timelyProcessing 5 true false false = false := by decide
+example : timelyProcessing 6 true false true = false := by decide
+```
+
+</details>
+
+> 第四十五条　对违反本条例规定，被处罚三次以上仍不改正的，收容犬只。
+
+[第 45 条 · 违反条例且已受处罚的养犬人 · 查看 Lean 形式化](临夏回族自治州养犬管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反条例且已受处罚的养犬人。受处罚三次以上仍不改正的收容犬只 -/
+def shelterRequired (penalties : Nat) (corrected : Bool) : Bool :=
+  decide (3 ≤ penalties) && !corrected
+
+theorem thirdPenaltyTriggersShelter : shelterRequired 3 false = true := by decide
+
+example : shelterRequired 3 false = true := by decide
+example : shelterRequired 2 false = false := by decide
+example : shelterRequired 4 true = false := by decide
+```
+
+</details>
+
+### [临夏回族自治州古树名木保护管理条例](https://flk.npc.gov.cn/detail?id=ff8081817af6e6cd017b04570f4a07f1)
+
+索引公布日 2021-07-09，施行日 2021-08-01。
+
+> 第十七条　古树名木认定公布后，应当划定保护范围。古树名木保护范围，由县（市）古树名木行政主管部门按照下列规定划定：
+> （一）古树：一级古树和名木，保护范围不小于树冠垂直投影外五米；二级古树，保护范围不小于树冠垂直投影外三米；三级古树和后续资源，保护范围不小于树冠垂直投影外两米。
+> （二）在城市建成区和其他特殊区域内的古树名木，保护范围根据实际情况划定。
+
+[第 17 条 · 古树名木认定公布后的保护范围划定 · 查看 Lean 形式化](临夏回族自治州古树名木保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 古树名木认定公布后的保护范围划定。通常按类别设树冠垂直投影外最低距离，城市建成区或其他特殊区域依实际情况划定。 -/
+inductive ProtectionClass where
+  | firstOrFamous
+  | second
+  | thirdOrReserve
+
+def protectionMargin (category : ProtectionClass) (special : Bool) (meters : Nat)
+    (fitsLocalConditions : Prop) : Prop :=
+  if special then fitsLocalConditions
+  else
+    match category with
+    | .firstOrFamous => 5 ≤ meters
+    | .second => 3 ≤ meters
+    | .thirdOrReserve => 2 ≤ meters
+
+theorem standard_first_class_requires_five (meters : Nat)
+    (h : protectionMargin .firstOrFamous false meters True) : 5 ≤ meters :=
+  h
+
+example : protectionMargin .second false 3 False := by simp [protectionMargin]
+example : ¬ protectionMargin .firstOrFamous false 4 True := by simp [protectionMargin]
+example : protectionMargin .firstOrFamous true 4 True := by simp [protectionMargin]
+```
+
+</details>
+
+> 第二十八条　违反本条例第十六条规定的，由县（市）古树名木行政主管部门责令停止违法行为，限期恢复原状，并处以每个标牌或者保护设施一百元以上五百元以下罚款；造成损失的，依法赔偿。
+
+[第 28 条 · 擅自移动、破坏古树名木标牌或保护设施的按件罚款 · 查看 Lean 形式化](临夏回族自治州古树名木保护管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 擅自移动、破坏古树名木标牌或保护设施的按件罚款。违反第十六条时并处每个标牌或者保护设施一百元以上、五百元以下罚款。 -/
+def signFine (violatesArticle16 : Bool) (yuanPerItem : Nat) : Prop :=
+  violatesArticle16 = true ∧ 100 ≤ yuanPerItem ∧ yuanPerItem ≤ 500
+
+theorem signFine_at_most_five_hundred (violation : Bool) (yuanPerItem : Nat)
+    (h : signFine violation yuanPerItem) : yuanPerItem ≤ 500 :=
+  h.2.2
+
+example : signFine true 100 := by
+  unfold signFine
+  decide
+example : signFine true 500 := by
+  unfold signFine
+  decide
+example : ¬ signFine true 501 := by
+  unfold signFine
+  decide
+example : ¬ signFine false 100 := by
+  unfold signFine
+  decide
+```
+
+</details>
+
+### [临夏回族自治州城市机动车停车管理条例](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b723a9576cea)
+
+索引公布日 2024-08-06，施行日 2024-08-06。
+
+> 第十四条　新建、改建、扩建的公共建筑、商业街区、住宅小区、大中型建筑等项目，应当按照标准配套建设停车场（库）。配套建设的停车场（库）应当与主体工程同步设计、同步施工、同时验收、同时交付使用。建筑物改变功能的，应当按照改变功能后的标准配建停车场（库）。
+> 县（市）人民政府应当组织自然资源、住房和城乡建设、城市管理等主管部门对擅自改变用途的停车场（库）进行清理整顿，恢复停车功能。
+
+[第 14 条 · 依法应按标准配套建设停车场库的新建、改建、扩建项目 · 查看 Lean 形式化](临夏回族自治州城市机动车停车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法应按标准配套建设停车场库的新建、改建、扩建项目。按标准配建，并与主体工程同步设计、同步施工、同时验收及同时交付使用 -/
+def parkingConstructionConditionsMet
+    (meetsStandard designTogether constructionTogether acceptanceTogether deliveryTogether : Bool) : Bool :=
+  meetsStandard && designTogether && constructionTogether && acceptanceTogether && deliveryTogether
+
+theorem synchronizedAcceptanceRequired (acceptanceTogether : Bool) :
+    parkingConstructionConditionsMet true true true acceptanceTogether true = acceptanceTogether := by
+  cases acceptanceTogether <;> rfl
+
+example : parkingConstructionConditionsMet true true true true true = true := rfl
+example : parkingConstructionConditionsMet true true true true false = false := rfl
+example : parkingConstructionConditionsMet true true true false true = false := rfl
+```
+
+</details>
+
+> 第三十七条　违反本条例第二十六条规定，将投入使用的停车设施擅自停止使用或者改作他用的，由县（市）人民政府住房和城乡建设主管部门责令限期改正，并处五千元以上一万元以下罚款。
+
+[第 37 条 · 已投入使用停车设施被擅自停用或者改作他用 · 查看 Lean 形式化](临夏回族自治州城市机动车停车管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已投入使用停车设施被擅自停用或者改作他用。县市住房城乡建设主管部门责令限期改正，并处五千元以上一万元以下罚款 -/
+def parkingMisuseFineApplies
+    (inUse unauthorized stopped repurposed : Bool) (amount : Nat) : Prop :=
+  (inUse && unauthorized && (stopped || repurposed)) = true ∧ 5000 ≤ amount ∧ amount ≤ 10000
+
+theorem fineHasStatutoryBounds {inUse unauthorized stopped repurposed : Bool} {amount : Nat}
+    (h : parkingMisuseFineApplies inUse unauthorized stopped repurposed amount) :
+    5000 ≤ amount ∧ amount ≤ 10000 := h.2
+
+example : parkingMisuseFineApplies true true true false 5000 := by
+  unfold parkingMisuseFineApplies
+  decide
+example : parkingMisuseFineApplies true true false true 10000 := by
+  unfold parkingMisuseFineApplies
+  decide
+example : ¬ parkingMisuseFineApplies true true true false 10001 := by
+  unfold parkingMisuseFineApplies
+  decide
+example : ¬ parkingMisuseFineApplies true false true false 5000 := by
+  unfold parkingMisuseFineApplies
+  decide
+```
+
+</details>
 
 ### [甘肃省临夏回族自治州物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c)
 
@@ -76,10 +318,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [临夏回族自治州供热用热条例](原文/临夏回族自治州供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f74b7a3624e34) | 35 | [10](临夏回族自治州供热用热条例.lean#L11) · [19](临夏回族自治州供热用热条例.lean#L31) |
+| [临夏回族自治州养犬管理条例](原文/临夏回族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dc5bdfa56140) | 49 | [20](临夏回族自治州养犬管理条例.lean#L11) · [45](临夏回族自治州养犬管理条例.lean#L29) |
+| [临夏回族自治州古树名木保护管理条例](原文/临夏回族自治州古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817af6e6cd017b04570f4a07f1) | 40 | [17](临夏回族自治州古树名木保护管理条例.lean#L11) · [28](临夏回族自治州古树名木保护管理条例.lean#L40) |
+| [临夏回族自治州城市机动车停车管理条例](原文/临夏回族自治州城市机动车停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b723a9576cea) | 41 | [14](临夏回族自治州城市机动车停车管理条例.lean#L11) · [37](临夏回族自治州城市机动车停车管理条例.lean#L29) |
 | [甘肃省临夏回族自治州物业管理条例](原文/甘肃省临夏回族自治州物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 9 条 · 日数余量](条文补录001.lean#L28) · [第 10 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 11 条 · 数量上限](条文补录101.lean#L26) · [第 12 条 · 全部条件](条文补录001.lean#L49) · [第 13 条 · 任一情形](条文补录001.lean#L65) · [第 14 条 · 数量下限](条文补录101.lean#L39) · [第 15 条 · 日数余量](条文补录001.lean#L84) · [第 16 条 · 义务](行为规范001.lean#L23) · [第 17 条 · 条件义务](条文补录401.lean#L54) · [第 18 条 · 日数余量](条文补录001.lean#L101) · [第 19 条 · 并列义务](条文补录401.lean#L67) · [第 20 条 · 禁止行为](条文补录001.lean#L114) · [第 21 条 · 任一情形](条文补录001.lean#L132) · [第 22 条 · 日数余量](条文补录001.lean#L150) · [第 26 条 · 任一情形](条文补录001.lean#L172) · [第 27 条 · 分项义务](条文补录301.lean#L52) · [第 30 条 · 并列义务](条文补录401.lean#L80) · [第 31 条 · 条件义务](条文补录401.lean#L93) · [第 33 条 · 义务](行为规范001.lean#L27) · [第 34 条 · 分项义务](条文补录301.lean#L75) · [35](甘肃省临夏回族自治州物业管理条例.lean#L12) · [第 36 条 · 提前量](条文补录101.lean#L50) · [第 39 条 · 两项禁止](条文补录601.lean#L14) · [第 43 条 · 两项禁止](条文补录601.lean#L27) · [第 53 条 · 罚款区间](条文补录001.lean#L191) · [第 54 条 · 罚款区间](条文补录001.lean#L204) · [第 56 条 · 任一情形](条文补录001.lean#L217) |
 | [临夏回族自治州黄河文化保护条例](原文/临夏回族自治州黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0) | 55 | [55](施行日期.lean#L1) |
 | [甘肃省临夏回族自治州人民代表大会及其常务委员会立法条例](原文/甘肃省临夏回族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f6f96f135093e) | 49 | [第 5 条 · 分项义务](条文补录301.lean#L14) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 13 条 · 义务](行为规范001.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L16) · [第 20 条 · 条件义务](条文补录401.lean#L15) · [第 32 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 条件义务](条文补录401.lean#L28) · [第 46 条 · 日数余量](条文补录001.lean#L14) · [第 47 条 · 条件义务](条文补录401.lean#L41) · [第 48 条 · 直接负责事项](条文补录801.lean#L11) |
-| [临夏回族自治州供热用热条例](原文/临夏回族自治州供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f74b7a3624e34) | 35 | — |
-| [临夏回族自治州养犬管理条例](原文/临夏回族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dc5bdfa56140) | 49 | — |
-| [临夏回族自治州古树名木保护管理条例](原文/临夏回族自治州古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817af6e6cd017b04570f4a07f1) | 40 | — |
-| [临夏回族自治州城市机动车停车管理条例](原文/临夏回族自治州城市机动车停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b723a9576cea) | 41 | — |

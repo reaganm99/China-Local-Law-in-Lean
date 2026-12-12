@@ -2,7 +2,7 @@
 
 [返回广西壮族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **214 件**。其中 206 件合计 **8,947 条**，8 件条数待核。已开始 202 件，含 652 条规则和 4 条施行日。
+候选 **214 件**。其中 206 件合计 **8,947 条**，8 件条数待核。已开始 206 件，含 668 条规则和 4 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -6356,6 +6356,57 @@ example : buyerMayApply true false true true 0 = false := by decide
 
 </details>
 
+### [广西壮族自治区投资促进条例](https://flk.npc.gov.cn/detail?id=ff8081817b52b1b0017b5c18bce71751)
+
+索引公布日 2021-07-28，施行日 2021-09-01。
+
+> 第十七条　投资建设列入国家或者自治区批准的相关规划的审批类项目，不需要办理项目建议书批复手续，可以直接进入可行性研究阶段。对不增加用地的技改项目实行承诺备案制。
+
+[第 17 条 · 项目审批 · 查看 Lean 形式化](广西壮族自治区投资促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 项目审批。列入国家或者自治区批准的相关规划的审批类项目，可以免办项目建议书批复并直接进入可行性研究 -/
+def mayEnterFeasibilityDirectly (approvalClass nationalPlan regionalPlan : Bool) : Bool :=
+  approvalClass && (nationalPlan || regionalPlan)
+
+theorem plannedApprovalProjectQualifies (nationalPlan regionalPlan : Bool)
+    (listed : nationalPlan = true ∨ regionalPlan = true) :
+    mayEnterFeasibilityDirectly true nationalPlan regionalPlan = true := by
+  rcases listed with h | h <;> simp [mayEnterFeasibilityDirectly, h]
+
+example : mayEnterFeasibilityDirectly true false true = true := by decide
+example : mayEnterFeasibilityDirectly false true true = false := by decide
+example : mayEnterFeasibilityDirectly true false false = false := by decide
+```
+
+</details>
+
+> 第二十条　县级以上人民政府及其有关部门应当简化投资用地预审手续，取消补充耕地、征地补偿费等用地预审前置条件。
+> 重大投资项目用地可以单独申报；分期实施的，可以根据项目可行性研究报告或者备案表批复的分期实施方案进行分期申报。
+
+[第 20 条 · 重大投资项目分期用地申报 · 查看 Lean 形式化](广西壮族自治区投资促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大投资项目分期用地申报。分期实施的重大投资项目可以依据项目可行性研究报告或者备案表批复的分期实施方案分期申报 -/
+def mayApplyForLandInPhases (major phased reportApproved filingApproved : Bool) : Bool :=
+  major && phased && (reportApproved || filingApproved)
+
+theorem phasedApplicationRequiresApprovedPlan (major phased : Bool) :
+    mayApplyForLandInPhases major phased false false = false := by
+  simp [mayApplyForLandInPhases]
+
+example : mayApplyForLandInPhases true true false true = true := by decide
+example : mayApplyForLandInPhases true false true false = false := by decide
+```
+
+</details>
+
 ### [广西壮族自治区抗旱条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829206f6bf3)
 
 索引公布日 2017-05-25，施行日 2017-07-01。
@@ -8938,6 +8989,59 @@ example : ¬ commercialProjectConditions true true true true false := by unfold 
 
 </details>
 
+### [广西壮族自治区电信设施建设与保护条例](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016361724dcb2dad)
+
+索引公布日 2018-03-29，施行日 2018-06-01。
+
+> 第十四条　自治区电信管理机构应当根据全区电信设施发展规划和专项规划，组织协调电信设施建设单位开展电信设施共建共享工作。
+> 电信设施建设单位应当对新建、改建或者扩建的电信设施按照国家规定实行统一建设或者联合建设。已有的电信设施应当资源共享；不具备共享条件的，应当采取技术改造、扩建等方式实现共享。
+
+[第 14 条 · 第二款既有设施共享 · 查看 Lean 形式化](广西壮族自治区电信设施建设与保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款既有设施共享。既有设施不具备共享条件时，应当采取技术改造、扩建等方式实现共享 -/
+def requiresSharingUpgrade (existing shareable : Bool) : Bool :=
+  existing && !shareable
+
+theorem sharingUpgradeRequired (existing shareable : Bool) :
+    requiresSharingUpgrade existing shareable = true ↔
+      existing = true ∧ shareable = false := by
+  cases existing <;> cases shareable <;> decide
+
+example : requiresSharingUpgrade true false = true := by decide
+example : requiresSharingUpgrade true true = false := by decide
+```
+
+</details>
+
+> 第二十二条　电信设施建设单位不得违反规划擅自建设电信设施。
+> 电信设施建设单位应当按照经过施工图审查备案的设计图纸组织施工，不得擅自修改设计、偷工减料，不得降低工程质量标准。在施工结束后，应当将施工过程中损坏的建筑物、小区绿地、道路等恢复原状；不能恢复原状的，应当根据损失程度给予赔偿。
+> 电信设施建设单位或者电信设施产权人或者管理者在电信设施建设和维护时，应当遵守相关法律、法规，规范、文明施工，不得对已建或者在建的工程、项目或者设施造成损害，避免或者减少影响公民、法人和其他组织的正常生产生活。
+
+[第 22 条 · 第二款施工损坏赔偿 · 查看 Lean 形式化](广西壮族自治区电信设施建设与保护条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款施工损坏赔偿。施工损坏的建筑物、绿地、道路等应当恢复原状，不能恢复的按损失程度赔偿 -/
+def requiresConstructionCompensation (damaged restorable : Bool) : Bool :=
+  damaged && !restorable
+
+theorem constructionCompensationRequired (damaged restorable : Bool) :
+    requiresConstructionCompensation damaged restorable = true ↔
+      damaged = true ∧ restorable = false := by
+  cases damaged <;> cases restorable <;> decide
+
+example : requiresConstructionCompensation true false = true := by decide
+example : requiresConstructionCompensation true true = false := by decide
+```
+
+</details>
+
 ### [广西壮族自治区电梯安全条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016a443d692b019c)
 
 索引公布日 2019-03-29，施行日 2019-06-01。
@@ -9240,6 +9344,72 @@ theorem enterpriseDuplicateIssuanceCorrection (directoryBreach dataSupportBreach
 example : correctionAuthority false false false true =
     some .superiorOrCompetentDepartment := by decide
 example : correctionAuthority true false false false = none := by decide
+```
+
+</details>
+
+### [广西壮族自治区社会信用条例](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e9c80e1b63f6)
+
+索引公布日 2023-03-28，施行日 2023-05-01。
+
+> 第二十一条　下列信息除法律、法规明确规定外，不得纳入公共信用信息补充目录：
+> （一）涉及商业秘密、个人隐私的信息，以及涉及未成年人、不具备完全民事行为能力的自然人的信息；
+> （二）涉及信访、献血、退役军人管理等的个人信息；
+> （三）不存在情节严重或者主观恶意等情形的涉及拖欠物业服务费、不文明养犬等个人信息。
+> 有关机关根据监察机关通报的情况，对行贿人作出行政处罚和资格资质限制等处理，拟纳入公共信用信息的，应当征求有关监察机关的意见。
+
+[第 21 条 · 补充目录禁入 · 查看 Lean 形式化](广西壮族自治区社会信用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 补充目录禁入。明确法律法规例外之外，秘密隐私等、特定个人信息、以及无严重情节或主观恶意等情形的物业欠费及不文明养犬等个人信息不得纳入。 -/
+def supplementaryDirectoryBar (expressException sensitiveOrProtectedPerson designatedPersonalInfo
+    coveredMinorMisconduct seriousOrMaliciousOrSimilar : Bool) : Bool :=
+  !expressException && (sensitiveOrProtectedPerson || designatedPersonalInfo ||
+    (coveredMinorMisconduct && !seriousOrMaliciousOrSimilar))
+
+theorem expressExceptionOverridesSupplementaryBar (sensitive designated misconduct aggravation : Bool) :
+    supplementaryDirectoryBar true sensitive designated misconduct aggravation = false := rfl
+
+example : supplementaryDirectoryBar false false false true false = true := by decide
+example : supplementaryDirectoryBar false false false true true = false := by decide
+```
+
+</details>
+
+> 第七十二条　信用服务机构及其从业人员违反本条例规定，对信用主体信用状况作出虚假评价的，由县级以上人民政府发展改革部门或者有关主管部门按照管理权限责令改正，对单位处五万元以上十万元以下罚款，情节严重的，处十万元以上二十万元以下罚款；对负有直接责任的工作人员处一万元以上三万元以下罚款，情节严重的，处三万元以上十万元以下罚款；有违法所得的，没收违法所得；损害信用主体合法权益的，依法承担民事责任；构成犯罪的，依法追究刑事责任。
+
+[第 72 条 · 虚假评价罚款 · 查看 Lean 形式化](广西壮族自治区社会信用条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 虚假评价罚款。区分单位与负有直接责任的工作人员，并按情节严重与否分别设置罚款区间，金额单位为元。 -/
+inductive FalseEvaluationFineSubject where
+  | institution
+  | directlyResponsibleWorker
+
+def falseEvaluationFineBounds (subject : FalseEvaluationFineSubject) (serious : Bool) : Nat × Nat :=
+  match subject, serious with
+  | .institution, false => (50000, 100000)
+  | .institution, true => (100000, 200000)
+  | .directlyResponsibleWorker, false => (10000, 30000)
+  | .directlyResponsibleWorker, true => (30000, 100000)
+
+def falseEvaluationFineWithinBounds (subject : FalseEvaluationFineSubject) (serious : Bool)
+    (amount : Nat) : Bool :=
+  let (minimum, maximum) := falseEvaluationFineBounds subject serious
+  decide (minimum ≤ amount ∧ amount ≤ maximum)
+
+theorem seriousInstitutionFineBounds (amount : Nat) :
+    falseEvaluationFineWithinBounds .institution true amount =
+      decide (100000 ≤ amount ∧ amount ≤ 200000) := rfl
+
+example : falseEvaluationFineWithinBounds .directlyResponsibleWorker true 30000 = true := by decide
+example : falseEvaluationFineWithinBounds .institution true 99999 = false := by decide
 ```
 
 </details>
@@ -11384,6 +11554,62 @@ example : restorationDeadline true true false false false = none := by decide
 
 </details>
 
+### [广西壮族自治区预防未成年人犯罪条例](https://flk.npc.gov.cn/detail?id=ff80818179faa403017a17666aa50f60)
+
+索引公布日 2021-05-26，施行日 2021-07-01。
+
+> 第二十条　职业培训机构、用人单位在对已满十六周岁准备就业的未成年人进行职业培训时，应当将预防犯罪教育纳入培训内容，并由县级以上人民政府人力资源社会保障部门定期检查。
+
+[第 20 条 · 职业培训的预防教育义务 · 查看 Lean 形式化](广西壮族自治区预防未成年人犯罪条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职业培训的预防教育义务。职业培训机构或用人单位对准备就业且年满十六周岁的未成年人进行职业培训时，应将预防犯罪教育列入培训内容 -/
+def trainingEducationRequired
+    (age : Nat) (eligibleProvider preparingForWork vocationalTraining : Bool) : Bool :=
+  decide (16 ≤ age ∧ age < 18) && eligibleProvider && preparingForWork && vocationalTraining
+
+theorem adultOutsideTrainingDuty (age : Nat) (eligibleProvider preparing training : Bool)
+    (adult : 18 ≤ age) :
+    trainingEducationRequired age eligibleProvider preparing training = false := by
+  have outside : ¬ (16 ≤ age ∧ age < 18) := fun h => (Nat.not_lt_of_ge adult) h.2
+  simp [trainingEducationRequired, outside]
+
+example : trainingEducationRequired 16 true true true = true := by decide
+example : trainingEducationRequired 17 true false true = false := by decide
+example : trainingEducationRequired 15 true true true = false := by decide
+```
+
+</details>
+
+> 第三十二条　结束专门学校学习的未成年人，在升学、就业等方面与其他未成年人享有同等权利，任何单位和个人不得歧视。
+> 对未成年人在专门学校学习的个人信息应当予以保密，任何单位和个人不得泄露，但法律、行政法规另有规定的除外。
+
+[第 32 条 · 专门学校学习信息保密 · 查看 Lean 形式化](广西壮族自治区预防未成年人犯罪条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专门学校学习信息保密。未成年人在专门学校学习的个人信息不得泄露，但法律或行政法规另有规定的除外 -/
+def specialSchoolDisclosureProhibited
+    (protectedLearningInfo lawException regulationException : Bool) : Bool :=
+  protectedLearningInfo && !(lawException || regulationException)
+
+theorem statutoryExceptionRemovesDisclosureBan (protectedInfo law regulation : Bool)
+    (exception : law = true ∨ regulation = true) :
+    specialSchoolDisclosureProhibited protectedInfo law regulation = false := by
+  rcases exception with h | h <;> simp [specialSchoolDisclosureProhibited, h]
+
+example : specialSchoolDisclosureProhibited true false false = true := by decide
+example : specialSchoolDisclosureProhibited true false true = false := by decide
+example : specialSchoolDisclosureProhibited false false false = false := by decide
+```
+
+</details>
+
 ### [广西壮族自治区风景名胜区管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5aac2252c2b)
 
 索引公布日 2016-11-30，施行日 2016-11-30。
@@ -11780,6 +12006,7 @@ example : ¬ zoneDisputeArbitration true false false := by unfold zoneDisputeArb
 | [广西壮族自治区志愿服务条例](原文/广西壮族自治区志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174442ee98304e7) | 50 | [12](广西壮族自治区志愿服务条例.lean#L11) · [17](广西壮族自治区志愿服务条例.lean#L28) |
 | [广西壮族自治区扶贫开发条例](原文/广西壮族自治区扶贫开发条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612881e3353b03) | 65 | [49](广西壮族自治区扶贫开发条例.lean#L11) · [50](广西壮族自治区扶贫开发条例.lean#L27) |
 | [广西壮族自治区技术市场管理条例](原文/广西壮族自治区技术市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193d3e267312ab3) | 45 | [13](广西壮族自治区技术市场管理条例.lean#L11) · [18](广西壮族自治区技术市场管理条例.lean#L31) · [21](广西壮族自治区技术市场管理条例.lean#L51) |
+| [广西壮族自治区投资促进条例](原文/广西壮族自治区投资促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b52b1b0017b5c18bce71751) | 51 | [17](广西壮族自治区投资促进条例.lean#L11) · [20](广西壮族自治区投资促进条例.lean#L28) |
 | [广西壮族自治区抗旱条例](原文/广西壮族自治区抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829206f6bf3) | 30 | [6](广西壮族自治区抗旱条例.lean#L11) · [24](广西壮族自治区抗旱条例.lean#L34) |
 | [广西壮族自治区收据管理办法](原文/广西壮族自治区收据管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b0746172037db) | 32 | [9](广西壮族自治区收据管理办法.lean#L11) · [20](广西壮族自治区收据管理办法.lean#L29) |
 | [广西壮族自治区政府非税收入管理条例](原文/广西壮族自治区政府非税收入管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128493bb10838) | 30 | [18](广西壮族自治区政府非税收入管理条例.lean#L11) · [26](广西壮族自治区政府非税收入管理条例.lean#L30) |
@@ -11824,10 +12051,12 @@ example : ¬ zoneDisputeArbitration true false false := by unfold zoneDisputeArb
 | [广西壮族自治区特种行业治安管理条例](原文/广西壮族自治区特种行业治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b074e00033866) | 37 | [9](广西壮族自治区特种行业治安管理条例.lean#L11) · [10](广西壮族自治区特种行业治安管理条例.lean#L38) |
 | [广西壮族自治区献血条例](原文/广西壮族自治区献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5b8d9a02e09) | 27 | [18](广西壮族自治区献血条例.lean#L11) · [23](广西壮族自治区献血条例.lean#L27) |
 | [广西壮族自治区环境保护条例](原文/广西壮族自治区环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb0b8119a4d93) | 69 | [10](广西壮族自治区环境保护条例.lean#L11) · [36](广西壮族自治区环境保护条例.lean#L29) |
+| [广西壮族自治区电信设施建设与保护条例](原文/广西壮族自治区电信设施建设与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016361724dcb2dad) | 47 | [14](广西壮族自治区电信设施建设与保护条例.lean#L11) · [22](广西壮族自治区电信设施建设与保护条例.lean#L28) |
 | [广西壮族自治区电梯安全条例](原文/广西壮族自治区电梯安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016a443d692b019c) | 51 | [17](广西壮族自治区电梯安全条例.lean#L11) · [22](广西壮族自治区电梯安全条例.lean#L31) |
 | [广西壮族自治区知识产权保护和促进条例](原文/广西壮族自治区知识产权保护和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d01910bda2d971c46) | 47 | [24](广西壮族自治区知识产权保护和促进条例.lean#L11) · [34](广西壮族自治区知识产权保护和促进条例.lean#L27) |
 | [广西壮族自治区矿产资源管理条例](原文/广西壮族自治区矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5ad28a72cab) | 47 | [16](广西壮族自治区矿产资源管理条例.lean#L11) · [26](广西壮族自治区矿产资源管理条例.lean#L41) · [28](广西壮族自治区矿产资源管理条例.lean#L72) |
 | [广西壮族自治区社会保障卡居民服务一卡通条例](原文/广西壮族自治区社会保障卡居民服务一卡通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199855afd0199933e54721edf) | 24 | [8](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L11) · [17](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L31) · [23](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L49) |
+| [广西壮族自治区社会信用条例](原文/广西壮族自治区社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e9c80e1b63f6) | 74 | [21](广西壮族自治区社会信用条例.lean#L11) · [72](广西壮族自治区社会信用条例.lean#L31) |
 | [广西壮族自治区社会治安综合治理条例](原文/广西壮族自治区社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612854d12c1443) | 43 | [28](广西壮族自治区社会治安综合治理条例.lean#L11) · [37](广西壮族自治区社会治安综合治理条例.lean#L33) |
 | [广西壮族自治区社会科学普及条例](原文/广西壮族自治区社会科学普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282c80776f9c) | 40 | [26](广西壮族自治区社会科学普及条例.lean#L11) · [30](广西壮族自治区社会科学普及条例.lean#L27) · [35](广西壮族自治区社会科学普及条例.lean#L43) |
 | [广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定](原文/广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127debd031d89) | 30 | [3](广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.lean#L11) · [19](广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.lean#L27) |
@@ -11864,17 +12093,18 @@ example : ¬ zoneDisputeArbitration true false false := by unfold zoneDisputeArb
 | [广西壮族自治区预算审查监督条例](原文/广西壮族自治区预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c296200187e9d053b25b9a) | 62 | [33](广西壮族自治区预算审查监督条例.lean#L11) · [53](广西壮族自治区预算审查监督条例.lean#L29) |
 | [广西壮族自治区预防中小学生溺水若干规定](原文/广西壮族自治区预防中小学生溺水若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fc55bf55e63da) | 16 | [13](广西壮族自治区预防中小学生溺水若干规定.lean#L11) · [14](广西壮族自治区预防中小学生溺水若干规定.lean#L27) |
 | [广西壮族自治区预防和查处窃电行为条例](原文/广西壮族自治区预防和查处窃电行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284a8fef0970) | 25 | [4](广西壮族自治区预防和查处窃电行为条例.lean#L11) · [15](广西壮族自治区预防和查处窃电行为条例.lean#L26) |
+| [广西壮族自治区预防未成年人犯罪条例](原文/广西壮族自治区预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa403017a17666aa50f60) | 53 | [20](广西壮族自治区预防未成年人犯罪条例.lean#L11) · [32](广西壮族自治区预防未成年人犯罪条例.lean#L30) |
 | [广西壮族自治区风景名胜区管理条例](原文/广西壮族自治区风景名胜区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5aac2252c2b) | 48 | [19](广西壮族自治区风景名胜区管理条例.lean#L11) · [24](广西壮族自治区风景名胜区管理条例.lean#L31) |
 | [广西壮族自治区食品小作坊小餐饮和食品摊贩管理条例](原文/广西壮族自治区食品小作坊小餐饮和食品摊贩管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171b6f0f70171b72115b10037) | 49 | [24](广西壮族自治区食品小作坊小餐饮和食品摊贩管理条例.lean#L11) · [25](广西壮族自治区食品小作坊小餐饮和食品摊贩管理条例.lean#L33) |
 | [广西壮族自治区高新技术产业开发区条例](原文/广西壮族自治区高新技术产业开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b074713004530) | 40 | [8](广西壮族自治区高新技术产业开发区条例.lean#L11) · [25](广西壮族自治区高新技术产业开发区条例.lean#L32) |
 | [广西壮族自治区高速公路条例](原文/广西壮族自治区高速公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842c5a17050065) | 51 | [12](广西壮族自治区高速公路条例.lean#L11) · [19](广西壮族自治区高速公路条例.lean#L29) |
 | [海峡两岸（广西玉林）农业合作试验区条例](原文/海峡两岸（广西玉林）农业合作试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e25104213e) | 29 | [13](海峡两岸（广西玉林）农业合作试验区条例.lean#L11) · [27](海峡两岸（广西玉林）农业合作试验区条例.lean#L29) |
-| [广西壮族自治区乡村清洁条例](原文/广西壮族自治区乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dae31f19c3) | 45 | [第 4 条 · 义务](行为规范001.lean#L31) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 禁止](行为规范001.lean#L39) · [第 17 条 · 禁止行为](条文补录001.lean#L14) · [第 18 条 · 分句条件义务](条文补录601.lean#L14) · [第 19 条 · 义务](行为规范001.lean#L43) · [第 21 条 · 义务](行为规范001.lean#L47) · [第 22 条 · 义务](行为规范001.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L55) · [第 26 条 · 义务](行为规范001.lean#L59) · [第 27 条 · 义务](行为规范001.lean#L63) · [第 28 条 · 直接负责事项](条文补录801.lean#L26) · [第 31 条 · 义务](行为规范001.lean#L67) · [第 33 条 · 义务](行为规范001.lean#L71) · [第 34 条 · 义务](行为规范001.lean#L75) · [第 35 条 · 义务](行为规范001.lean#L79) · [第 36 条 · 义务](行为规范001.lean#L83) · [第 37 条 · 义务](行为规范001.lean#L87) · [第 39 条 · 罚款区间](数值规则.lean#L11) · [第 40 条 · 罚款区间](条文补录001.lean#L33) · [第 41 条 · 罚款区间](条文补录001.lean#L53) |
-| [广西壮族自治区人民代表大会议事规则](原文/广西壮族自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ef63f8ef54791) | 72 | [第 7 条 · 比例下限](条文补录101.lean#L13) · [第 15 条 · 过半数](条文补录101.lean#L26) · [第 20 条 · 义务](行为规范001.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L16) · [第 48 条 · 条件义务](条文补录401.lean#L15) · [第 54 条 · 条件义务](条文补录401.lean#L28) · [第 60 条 · 条件义务](条文补录401.lean#L41) · [第 61 条 · 义务](行为规范001.lean#L20) · [第 62 条 · 义务](行为规范001.lean#L24) · [第 66 条 · 过半数](条文补录101.lean#L41) |
+| [广西壮族自治区乡村清洁条例](原文/广西壮族自治区乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dae31f19c3) | 45 | [第 4 条 · 义务](行为规范001.lean#L31) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 禁止](行为规范001.lean#L39) · [第 17 条 · 禁止行为](条文补录001.lean#L14) · [第 18 条 · 分句条件义务](条文补录601.lean#L14) · [第 19 条 · 义务](行为规范001.lean#L43) · [第 21 条 · 义务](行为规范001.lean#L47) · [第 22 条 · 义务](行为规范001.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L55) · [第 26 条 · 义务](行为规范001.lean#L59) · [第 27 条 · 义务](行为规范001.lean#L63) · [第 28 条 · 直接负责事项](条文补录801.lean#L26) · [第 31 条 · 义务](行为规范001.lean#L67) · [第 33 条 · 义务](行为规范001.lean#L71) · [第 34 条 · 义务](行为规范001.lean#L75) · [第 35 条 · 义务](行为规范001.lean#L79) · [第 36 条 · 义务](行为规范001.lean#L83) · [第 37 条 · 义务](行为规范001.lean#L87) · [第 38 条 · 主体许可行为](条文补录901.lean#L12) · [第 39 条 · 罚款区间](数值规则.lean#L11) · [第 40 条 · 罚款区间](条文补录001.lean#L33) · [第 41 条 · 罚款区间](条文补录001.lean#L53) |
+| [广西壮族自治区人民代表大会议事规则](原文/广西壮族自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ef63f8ef54791) | 72 | [第 7 条 · 比例下限](条文补录101.lean#L13) · [第 15 条 · 过半数](条文补录101.lean#L26) · [第 20 条 · 义务](行为规范001.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L16) · [第 31 条 · 主体许可行为](条文补录901.lean#L25) · [第 48 条 · 条件义务](条文补录401.lean#L15) · [第 54 条 · 条件义务](条文补录401.lean#L28) · [第 59 条 · 主体许可行为](条文补录901.lean#L38) · [第 60 条 · 条件义务](条文补录401.lean#L41) · [第 61 条 · 义务](行为规范001.lean#L20) · [第 62 条 · 义务](行为规范001.lean#L24) · [第 63 条 · 条件许可行为](条文补录901.lean#L51) · [第 66 条 · 过半数](条文补录101.lean#L41) |
 | [广西壮族自治区平陆运河保护与管理条例](原文/广西壮族自治区平陆运河保护与管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601949205af0622a2) | 32 | [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 8 条 · 义务](行为规范001.lean#L94) · [第 9 条 · 义务](行为规范001.lean#L98) · [第 10 条 · 义务](行为规范001.lean#L102) · [第 14 条 · 普遍禁止](条文补录701.lean#L14) · [第 16 条 · 条件义务](条文补录401.lean#L54) · [第 17 条 · 条件禁止](条文补录401.lean#L67) · [第 18 条 · 义务](行为规范001.lean#L106) · [第 19 条 · 义务](行为规范001.lean#L110) · [第 20 条 · 义务](行为规范001.lean#L114) · [第 24 条 · 义务](行为规范001.lean#L118) · [第 30 条 · 罚款区间](数值规则.lean#L24) · [第 31 条 · 罚款区间](条文补录001.lean#L66) · [第 32 条 · 施行日](条文补录001.lean#L81) |
-| [广西壮族自治区水污染防治条例](原文/广西壮族自治区水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101707bd50bdb0699) | 88 | [第 4 条 · 县级以上职责](条文补录701.lean#L27) · [第 6 条 · 县级以上职责](条文补录701.lean#L40) · [第 8 条 · 义务](行为规范001.lean#L125) · [第 9 条 · 义务](行为规范001.lean#L129) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 14 条 · 条件禁止](条文补录401.lean#L80) · [第 18 条 · 数量下限](条文补录101.lean#L55) · [第 19 条 · 义务](行为规范001.lean#L133) · [第 22 条 · 义务](行为规范001.lean#L137) · [第 24 条 · 分句条件义务](条文补录601.lean#L40) · [第 26 条 · 义务](行为规范001.lean#L141) · [第 30 条 · 义务](行为规范001.lean#L145) · [第 31 条 · 义务](行为规范001.lean#L149) · [第 35 条 · 义务](行为规范001.lean#L153) · [第 37 条 · 义务](行为规范001.lean#L157) · [第 39 条 · 义务](行为规范001.lean#L161) · [第 41 条 · 义务](行为规范001.lean#L165) · [第 42 条 · 义务](行为规范001.lean#L169) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 48 条 · 义务](行为规范001.lean#L173) · [第 49 条 · 义务](行为规范001.lean#L177) · [第 50 条 · 义务](行为规范001.lean#L181) · [第 52 条 · 义务](行为规范001.lean#L185) · [第 53 条 · 禁止](行为规范001.lean#L189) · [第 54 条 · 义务](行为规范001.lean#L193) · [第 57 条 · 分句条件义务](条文补录601.lean#L66) · [第 63 条 · 义务](行为规范001.lean#L197) · [第 66 条 · 分句条件义务](条文补录601.lean#L79) · [第 69 条 · 义务](行为规范001.lean#L201) · [第 70 条 · 义务](行为规范001.lean#L205) · [第 71 条 · 条件义务](条文补录401.lean#L93) · [第 73 条 · 罚款区间](条文补录001.lean#L94) · [第 74 条 · 罚款区间](条文补录001.lean#L107) · [第 75 条 · 罚款区间](条文补录001.lean#L120) · [第 76 条 · 罚款区间](条文补录001.lean#L133) · [第 77 条 · 罚款区间](条文补录001.lean#L146) · [第 78 条 · 罚款区间](条文补录001.lean#L162) · [第 79 条 · 罚款区间](数值规则.lean#L37) · [第 80 条 · 罚款区间](条文补录001.lean#L178) · [第 81 条 · 罚款区间](条文补录001.lean#L191) · [第 82 条 · 罚款区间](条文补录001.lean#L204) · [第 83 条 · 罚款区间](条文补录001.lean#L217) · [第 84 条 · 罚款区间](条文补录001.lean#L230) · [第 86 条 · 任一情形](条文补录001.lean#L243) |
+| [广西壮族自治区水污染防治条例](原文/广西壮族自治区水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101707bd50bdb0699) | 88 | [第 4 条 · 县级以上职责](条文补录701.lean#L27) · [第 6 条 · 县级以上职责](条文补录701.lean#L40) · [第 8 条 · 义务](行为规范001.lean#L125) · [第 9 条 · 义务](行为规范001.lean#L129) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 14 条 · 条件禁止](条文补录401.lean#L80) · [第 18 条 · 数量下限](条文补录101.lean#L55) · [第 19 条 · 义务](行为规范001.lean#L133) · [第 22 条 · 义务](行为规范001.lean#L137) · [第 24 条 · 分句条件义务](条文补录601.lean#L40) · [第 26 条 · 义务](行为规范001.lean#L141) · [第 30 条 · 义务](行为规范001.lean#L145) · [第 31 条 · 义务](行为规范001.lean#L149) · [第 35 条 · 义务](行为规范001.lean#L153) · [第 37 条 · 义务](行为规范001.lean#L157) · [第 39 条 · 义务](行为规范001.lean#L161) · [第 41 条 · 义务](行为规范001.lean#L165) · [第 42 条 · 义务](行为规范001.lean#L169) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 44 条 · 主体许可行为](条文补录901.lean#L64) · [第 48 条 · 义务](行为规范001.lean#L173) · [第 49 条 · 义务](行为规范001.lean#L177) · [第 50 条 · 义务](行为规范001.lean#L181) · [第 52 条 · 义务](行为规范001.lean#L185) · [第 53 条 · 禁止](行为规范001.lean#L189) · [第 54 条 · 义务](行为规范001.lean#L193) · [第 57 条 · 分句条件义务](条文补录601.lean#L66) · [第 63 条 · 义务](行为规范001.lean#L197) · [第 66 条 · 分句条件义务](条文补录601.lean#L79) · [第 69 条 · 义务](行为规范001.lean#L201) · [第 70 条 · 义务](行为规范001.lean#L205) · [第 71 条 · 条件义务](条文补录401.lean#L93) · [第 73 条 · 罚款区间](条文补录001.lean#L94) · [第 74 条 · 罚款区间](条文补录001.lean#L107) · [第 75 条 · 罚款区间](条文补录001.lean#L120) · [第 76 条 · 罚款区间](条文补录001.lean#L133) · [第 77 条 · 罚款区间](条文补录001.lean#L146) · [第 78 条 · 罚款区间](条文补录001.lean#L162) · [第 79 条 · 罚款区间](数值规则.lean#L37) · [第 80 条 · 罚款区间](条文补录001.lean#L178) · [第 81 条 · 罚款区间](条文补录001.lean#L191) · [第 82 条 · 罚款区间](条文补录001.lean#L204) · [第 83 条 · 罚款区间](条文补录001.lean#L217) · [第 84 条 · 罚款区间](条文补录001.lean#L230) · [第 86 条 · 任一情形](条文补录001.lean#L243) |
 | [广西壮族自治区生态文明建设促进条例](原文/广西壮族自治区生态文明建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d7833878f1705) | 70 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 4 条 · 义务](行为规范001.lean#L212) · [第 6 条 · 各级职责](条文补录701.lean#L53) · [第 7 条 · 义务](行为规范001.lean#L216) · [第 14 条 · 义务](行为规范001.lean#L220) · [第 15 条 · 义务](行为规范001.lean#L224) · [第 16 条 · 义务](行为规范001.lean#L228) · [第 17 条 · 义务](行为规范001.lean#L232) · [第 18 条 · 义务](行为规范001.lean#L236) · [第 19 条 · 义务](行为规范001.lean#L240) · [第 20 条 · 义务](行为规范001.lean#L244) · [第 21 条 · 义务](行为规范001.lean#L248) · [第 22 条 · 义务](行为规范001.lean#L252) · [第 24 条 · 县级以上职责](条文补录701.lean#L66) · [第 25 条 · 义务](行为规范001.lean#L256) · [第 26 条 · 义务](行为规范001.lean#L260) · [第 27 条 · 县级以上职责](条文补录701.lean#L79) · [第 28 条 · 义务](行为规范001.lean#L264) · [第 29 条 · 义务](行为规范001.lean#L268) · [第 30 条 · 义务](行为规范001.lean#L272) · [第 32 条 · 义务](行为规范001.lean#L276) · [第 33 条 · 县级以上职责](条文补录701.lean#L92) · [第 34 条 · 义务](行为规范001.lean#L280) · [第 35 条 · 义务](行为规范001.lean#L284) · [第 37 条 · 两项禁止](条文补录601.lean#L92) · [第 38 条 · 义务](行为规范001.lean#L288) · [第 39 条 · 义务](行为规范001.lean#L292) · [第 40 条 · 义务](行为规范001.lean#L296) · [第 42 条 · 义务](行为规范001.lean#L300) · [第 43 条 · 义务](行为规范001.lean#L304) · [第 44 条 · 义务](行为规范001.lean#L308) · [第 47 条 · 义务](行为规范001.lean#L312) · [第 48 条 · 义务](行为规范001.lean#L316) · [第 49 条 · 义务](行为规范001.lean#L320) · [第 52 条 · 义务](行为规范001.lean#L324) · [第 53 条 · 县级以上职责](条文补录701.lean#L105) · [第 54 条 · 义务](行为规范001.lean#L328) · [第 55 条 · 义务](行为规范001.lean#L332) · [第 56 条 · 义务](行为规范001.lean#L336) · [第 57 条 · 义务](行为规范001.lean#L340) · [第 58 条 · 义务](行为规范001.lean#L344) · [第 59 条 · 义务](行为规范001.lean#L348) · [第 60 条 · 义务](行为规范001.lean#L352) · [第 61 条 · 义务](行为规范001.lean#L356) · [第 67 条 · 罚款区间](数值规则.lean#L50) · [第 68 条 · 罚款区间](条文补录001.lean#L266) · [第 70 条 · 施行日](条文补录001.lean#L281) |
-| [广西壮族自治区立法条例](原文/广西壮族自治区立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101943ec144a45ae8) | 93 | [第 28 条 · 过半数](条文补录101.lean#L66) · [第 32 条 · 条件义务](条文补录401.lean#L106) · [第 41 条 · 数量下限](条文补录101.lean#L79) · [第 48 条 · 过半数](条文补录101.lean#L90) · [第 55 条 · 过半数](条文补录101.lean#L105) · [第 59 条 · 阶段义务](条文补录501.lean#L15) · [第 64 条 · 过半数](条文补录101.lean#L119) · [第 70 条 · 过半数](条文补录101.lean#L134) · [第 72 条 · 日数余量](条文补录001.lean#L294) · [第 74 条 · 期限余量](数值规则.lean#L63) · [第 75 条 · 日数余量](条文补录001.lean#L307) · [第 82 条 · 条件义务](条文补录401.lean#L119) · [第 85 条 · 条件义务](条文补录401.lean#L132) |
+| [广西壮族自治区立法条例](原文/广西壮族自治区立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101943ec144a45ae8) | 93 | [第 28 条 · 过半数](条文补录101.lean#L66) · [第 32 条 · 条件义务](条文补录401.lean#L106) · [第 41 条 · 数量下限](条文补录101.lean#L79) · [第 48 条 · 过半数](条文补录101.lean#L90) · [第 53 条 · 条件许可行为](条文补录901.lean#L77) · [第 55 条 · 过半数](条文补录101.lean#L105) · [第 59 条 · 阶段义务](条文补录501.lean#L15) · [第 61 条 · 条件许可行为](条文补录901.lean#L90) · [第 64 条 · 过半数](条文补录101.lean#L119) · [第 70 条 · 过半数](条文补录101.lean#L134) · [第 72 条 · 日数余量](条文补录001.lean#L294) · [第 74 条 · 期限余量](数值规则.lean#L63) · [第 75 条 · 日数余量](条文补录001.lean#L307) · [第 82 条 · 条件义务](条文补录401.lean#L119) · [第 85 条 · 条件义务](条文补录401.lean#L132) · [第 86 条 · 主体许可行为](条文补录901.lean#L103) |
 | [广西壮族自治区粮食安全保障条例](原文/广西壮族自治区粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c552788655fc6) | 38 | [第 3 条 · 义务](行为规范001.lean#L363) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 义务](行为规范001.lean#L367) · [第 8 条 · 县级以上职责](条文补录701.lean#L118) · [第 10 条 · 义务](行为规范001.lean#L371) · [第 11 条 · 义务](行为规范001.lean#L375) · [第 12 条 · 义务](行为规范001.lean#L379) · [第 13 条 · 义务](行为规范001.lean#L383) · [第 14 条 · 义务](行为规范001.lean#L387) · [第 15 条 · 义务](行为规范001.lean#L391) · [第 16 条 · 义务](行为规范001.lean#L395) · [第 20 条 · 义务](行为规范001.lean#L399) · [第 25 条 · 县级以上职责](条文补录701.lean#L131) · [第 26 条 · 义务](行为规范001.lean#L403) · [第 27 条 · 期限余量](数值规则.lean#L76) · [第 28 条 · 义务](行为规范001.lean#L407) · [第 30 条 · 义务](行为规范001.lean#L411) · [第 32 条 · 义务](行为规范001.lean#L415) · [第 33 条 · 县级以上职责](条文补录701.lean#L144) · [第 34 条 · 县级以上职责](条文补录701.lean#L157) · [第 36 条 · 罚款区间](条文补录001.lean#L321) · [第 37 条 · 罚款区间](条文补录001.lean#L334) · [第 38 条 · 施行日](条文补录001.lean#L347) |
 | [广西壮族自治区食品安全条例](原文/广西壮族自治区食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96904f8e501690df7db4d02ff) | 87 | [第 5 条 · 村居委员会职责](条文补录701.lean#L170) · [第 6 条 · 义务](行为规范001.lean#L422) · [第 8 条 · 直接负责事项](条文补录801.lean#L71) · [第 9 条 · 义务](行为规范001.lean#L426) · [第 10 条 · 义务](行为规范001.lean#L430) · [第 11 条 · 义务](行为规范001.lean#L434) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 14 条 · 分句条件义务](条文补录601.lean#L118) · [第 16 条 · 义务](行为规范001.lean#L438) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 23 条 · 分项义务](条文补录301.lean#L31) · [第 24 条 · 义务](行为规范001.lean#L442) · [第 25 条 · 分项义务](条文补录301.lean#L51) · [第 27 条 · 义务](行为规范001.lean#L446) · [第 28 条 · 条件义务](条文补录401.lean#L145) · [第 29 条 · 义务](行为规范001.lean#L450) · [第 30 条 · 条件义务](条文补录401.lean#L158) · [第 31 条 · 分项义务](条文补录301.lean#L71) · [第 32 条 · 分项义务](条文补录301.lean#L90) · [第 33 条 · 分项义务](条文补录301.lean#L107) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 35 条 · 分项义务](条文补录301.lean#L127) · [第 36 条 · 分项义务](条文补录301.lean#L147) · [第 37 条 · 义务](行为规范001.lean#L454) · [第 39 条 · 义务](行为规范001.lean#L458) · [第 40 条 · 义务](行为规范001.lean#L462) · [第 41 条 · 条件义务](条文补录401.lean#L171) · [第 43 条 · 期限余量](数值规则.lean#L92) · [第 44 条 · 义务](行为规范001.lean#L466) · [第 45 条 · 分项义务](条文补录301.lean#L167) · [第 46 条 · 分项义务](条文补录301.lean#L186) · [第 47 条 · 禁止](行为规范001.lean#L470) · [第 50 条 · 分项义务](条文补录301.lean#L208) · [第 53 条 · 义务](行为规范001.lean#L474) · [第 57 条 · 义务](行为规范001.lean#L478) · [第 59 条 · 县级以上职责](条文补录701.lean#L183) · [第 60 条 · 列举情形之一](条文补录301.lean#L231) · [第 64 条 · 县级以上职责](条文补录701.lean#L196) · [第 65 条 · 工作日数余量](条文补录001.lean#L360) · [第 67 条 · 罚款区间](条文补录001.lean#L375) · [第 68 条 · 罚款区间](条文补录001.lean#L393) · [第 69 条 · 罚款区间](条文补录001.lean#L415) · [第 70 条 · 罚款区间](条文补录001.lean#L430) · [第 71 条 · 罚款上限](条文补录101.lean#L147) · [第 72 条 · 罚款区间](条文补录001.lean#L444) · [第 73 条 · 罚款区间](条文补录001.lean#L457) · [第 74 条 · 罚款区间](条文补录001.lean#L471) · [第 75 条 · 罚款区间](条文补录001.lean#L489) · [第 76 条 · 罚款区间](条文补录001.lean#L503) · [第 77 条 · 罚款区间](条文补录001.lean#L518) · [第 78 条 · 罚款区间](条文补录001.lean#L531) · [第 79 条 · 罚款区间](条文补录001.lean#L548) · [第 80 条 · 罚款区间](条文补录001.lean#L563) · [第 81 条 · 罚款区间](条文补录001.lean#L576) · [第 82 条 · 罚款区间](条文补录001.lean#L590) · [第 83 条 · 罚款区间](条文补录001.lean#L603) |
 | [广西壮族自治区饮用水水源保护条例](原文/广西壮族自治区饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e210f120fd) | 61 | [第 2 条 · 地域和事项](条文补录301.lean#L252) · [第 5 条 · 县级以上职责](条文补录701.lean#L209) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 8 条 · 义务](行为规范001.lean#L485) · [第 9 条 · 义务](行为规范001.lean#L489) · [第 11 条 · 义务](行为规范001.lean#L493) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 20 条 · 义务](行为规范001.lean#L497) · [第 25 条 · 分项禁止](条文补录301.lean#L268) · [第 26 条 · 禁止行为](条文补录001.lean#L616) · [第 27 条 · 禁止行为](条文补录001.lean#L634) · [第 28 条 · 禁止行为](条文补录001.lean#L650) · [第 29 条 · 禁止行为](条文补录001.lean#L665) · [第 30 条 · 条件义务](条文补录401.lean#L184) · [第 32 条 · 义务](行为规范001.lean#L501) · [第 33 条 · 义务](行为规范001.lean#L505) · [第 35 条 · 义务](行为规范001.lean#L509) · [第 36 条 · 义务](行为规范001.lean#L513) · [第 37 条 · 义务](行为规范001.lean#L517) · [第 38 条 · 义务](行为规范001.lean#L521) · [第 40 条 · 义务](行为规范001.lean#L525) · [第 41 条 · 义务](行为规范001.lean#L529) · [第 42 条 · 义务](行为规范001.lean#L533) · [第 43 条 · 并列义务](条文补录401.lean#L197) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 45 条 · 义务](行为规范001.lean#L537) · [第 46 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 47 条 · 义务与禁止](条文补录601.lean#L183) · [第 48 条 · 义务](行为规范001.lean#L541) · [第 49 条 · 条件义务](条文补录401.lean#L210) · [第 52 条 · 罚款区间](条文补录001.lean#L688) · [第 53 条 · 罚款区间](条文补录001.lean#L701) · [第 54 条 · 任一情形](条文补录001.lean#L714) · [第 55 条 · 任一情形](条文补录001.lean#L731) · [第 57 条 · 罚款区间](数值规则.lean#L107) · [第 61 条 · 施行日](条文补录001.lean#L746) |
@@ -11882,11 +12112,7 @@ example : ¬ zoneDisputeArbitration true false false := by unfold zoneDisputeArb
 | [广西壮族自治区南宁青秀山保护条例](原文/广西壮族自治区南宁青秀山保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb14748b06084) | 待核 | — |
 | [广西壮族自治区大气污染防治条例](原文/广西壮族自治区大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c131aeb02d51) | 待核 | — |
 | [广西壮族自治区少数民族语言文字工作条例](原文/广西壮族自治区少数民族语言文字工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0164e93030390818) | 待核 | — |
-| [广西壮族自治区投资促进条例](原文/广西壮族自治区投资促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b52b1b0017b5c18bce71751) | 51 | — |
 | [广西壮族自治区民族教育促进条例](原文/广西壮族自治区民族教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167b16c0c3924f3) | 待核 | — |
 | [广西壮族自治区测绘管理条例](原文/广西壮族自治区测绘管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016ccbd283a74598) | 待核 | — |
-| [广西壮族自治区电信设施建设与保护条例](原文/广西壮族自治区电信设施建设与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016361724dcb2dad) | 47 | — |
-| [广西壮族自治区社会信用条例](原文/广西壮族自治区社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e9c80e1b63f6) | 74 | — |
 | [广西壮族自治区统计监督检查条例补充规定](原文/广西壮族自治区统计监督检查条例补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612845878f04c8) | 待核 | — |
 | [广西壮族自治区见义勇为人员奖励和保护条例](原文/广西壮族自治区见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401754fc268191f92) | 待核 | — |
-| [广西壮族自治区预防未成年人犯罪条例](原文/广西壮族自治区预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa403017a17666aa50f60) | 53 | — |

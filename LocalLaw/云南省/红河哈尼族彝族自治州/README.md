@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **204 条**，0 件条数待核。已开始 2 件，含 14 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **204 条**，0 件条数待核。已开始 5 件，含 22 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,168 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a6ab001805)
+
+索引公布日 2019-12-12，施行日 2020-03-01。
+
+> 第十二条　州人民政府及其有关部门组织编制涉及三海的城乡规划、土地利用规划和有关专项规划时，应当对三海流域的环境影响作出专项说明。
+> 保护管理范围内的建设项目应当依法进行环境影响评价。
+
+[第 12 条 · 建设项目环境影响评价 · 查看 Lean 形式化](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设项目环境影响评价。保护管理范围内的建设项目应当依法进行环境影响评价 -/
+def projectAssessmentRequired (inManagementArea constructionProject : Bool) : Bool :=
+  inManagementArea && constructionProject
+
+theorem outsideOrNonProjectHasNoAssessmentDuty (inArea project : Bool)
+    (outsideScope : inArea = false ∨ project = false) :
+    projectAssessmentRequired inArea project = false := by
+  rcases outsideScope with h | h <;> simp [projectAssessmentRequired, h]
+
+example : projectAssessmentRequired true true = true := by decide
+example : projectAssessmentRequired false true = false := by decide
+example : projectAssessmentRequired true false = false := by decide
+```
+
+</details>
+
+> 第十三条　州人民政府应当加强对三海的保护管理。一级保护区内不得新建、改建、扩建与三海保护管理无关的建筑物、构筑物。经州级以上人民政府批准的建设项目除外。
+> 一级保护区内已经建成的与三海保护管理无关的建筑物、构筑物，确需拆除的，由州人民政府依法予以拆除。
+
+[第 13 条 · 一级保护区建设限制 · 查看 Lean 形式化](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一级保护区建设限制。一级保护区内禁止新建、改建、扩建与保护管理无关的建筑物、构筑物，州级以上人民政府批准的建设项目除外 -/
+def primaryZoneConstructionProhibited
+    (inPrimaryZone coveredConstruction unrelatedToProtection approvedByPrefectureOrAbove : Bool) :
+    Bool :=
+  inPrimaryZone && coveredConstruction && unrelatedToProtection && !approvedByPrefectureOrAbove
+
+theorem approvalExemptsPrimaryZoneConstruction (inZone construction unrelated : Bool) :
+    primaryZoneConstructionProhibited inZone construction unrelated true = false := by
+  simp [primaryZoneConstructionProhibited]
+
+example : primaryZoneConstructionProhibited true true true false = true := by decide
+example : primaryZoneConstructionProhibited true true true true = false := by decide
+example : primaryZoneConstructionProhibited true true false false = false := by decide
+```
+
+</details>
+
+### [红河哈尼族彝族自治州蒙自城市管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019655dfe8a84600)
+
+索引公布日 2025-04-01，施行日 2025-05-01。
+
+> 第十五条　市人民政府应当按照城市规划建设市政公用设施，定期维护，确保设施完好、安全，并设置规范的标志标牌。
+> 市政公用配套设施应当与主体工程同步设计、同步施工、同步验收、同步交付使用。
+> 公共图书馆、博物馆、纪念馆、公园、公厕等市政公用设施应当免费向公众开放。
+> 市政公用设施经验收合格后应当移交相关职能部门维护管理。
+
+[第 15 条 · 市政公用配套设施 · 查看 Lean 形式化](红河哈尼族彝族自治州蒙自城市管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市政公用配套设施。核对配套设施与主体工程同步设计、施工、验收及交付使用。 -/
+def coordinatedFacilities (design build accept deliver : Bool) : Bool :=
+  design && build && accept && deliver
+
+theorem coordinationRequiresJointDelivery (design build accept deliver : Bool)
+    (h : coordinatedFacilities design build accept deliver = true) : deliver = true := by
+  exact (Bool.and_eq_true_iff.mp h).2
+
+example : coordinatedFacilities true true true true = true := rfl
+example : coordinatedFacilities true true false true = false := rfl
+```
+
+</details>
+
+> 第二十四条　大型户外广告设置须经市人民政府有关部门批准。利用公共资源设置户外广告的，应当规划一定比例公益广告空间设施。
+> 设置户外广告和招牌的公共空间使用权应当依法取得。
+
+[第 24 条 · 户外广告设置手续 · 查看 Lean 形式化](红河哈尼族彝族自治州蒙自城市管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 户外广告设置手续。核对大型户外广告审批、利用公共资源时规划公益广告空间，以及公共空间使用权依法取得三项要求。 -/
+def outdoorAdvertisementChecks (large usesPublicResources usesPublicSpace
+    approved publicServiceSpacePlanned useRightObtained : Bool) : Bool :=
+  (!large || approved) &&
+  (!usesPublicResources || publicServiceSpacePlanned) &&
+  (!usesPublicSpace || useRightObtained)
+
+theorem largeAdvertisementNeedsApproval :
+    outdoorAdvertisementChecks true true true false true true = false := rfl
+
+example : outdoorAdvertisementChecks true true true true true true = true := rfl
+example : outdoorAdvertisementChecks false true true false false true = false := rfl
+```
+
+</details>
+
+### [红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165839cfbe10d49)
+
+索引公布日 2018-08-20，施行日 2018-09-01。
+
+> 第十一条　州、县（市）人民政府文化行政主管部门审议专家评审委员会意见后，拟定非遗代表性传承人名单并向社会公示，公示期为15天。公示期内有异议的，文化行政主管部门应当复核，并予以答复。
+> 州、县（市）人民政府文化行政主管部门根据公示结果，确定非遗代表性传承人名单，予以公布。
+
+[第 11 条 · 拟定名单的公示和公示期内异议的处理 · 查看 Lean 形式化](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拟定名单的公示和公示期内异议的处理。公示期为十五天，期内有异议时须复核并答复。 -/
+def noticeAndObjectionCompliant (noticeDays : Nat)
+    (timelyObjection reviewed replied : Bool) : Bool :=
+  decide (noticeDays = 15) && (!timelyObjection || (reviewed && replied))
+
+theorem timelyObjectionRequiresReviewAndReply (days : Nat) (reviewed replied : Bool)
+    (h : noticeAndObjectionCompliant days true reviewed replied = true) :
+    reviewed = true ∧ replied = true := by
+  cases reviewed <;> cases replied <;> simp [noticeAndObjectionCompliant] at h ⊢
+
+example : noticeAndObjectionCompliant 15 true true true = true := by decide
+example : noticeAndObjectionCompliant 15 true true false = false := by decide
+example : noticeAndObjectionCompliant 14 false false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　开展非遗项目及代表性传承人调查，应当征得调查对象的同意，尊重其风俗习惯，不得损害其合法权益。
+> 任何单位和个人不得诋毁、贬损非遗代表性传承人，干扰、破坏非遗代表性传承人的传承活动。
+
+[第 21 条 · 非遗项目及代表性传承人调查的条件 · 查看 Lean 形式化](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非遗项目及代表性传承人调查的条件。调查须征得对象同意、尊重其风俗习惯且不损害其合法权益。 -/
+def surveyCompliant (consented respectedCustoms harmedLawfulRights : Bool) : Bool :=
+  consented && respectedCustoms && !harmedLawfulRights
+
+theorem surveyRequiresConsentAndRespect (c r h : Bool)
+    (compliant : surveyCompliant c r h = true) : c = true ∧ r = true := by
+  cases c <;> cases r <;> simp [surveyCompliant] at compliant ⊢
+
+example : surveyCompliant true true false = true := by decide
+example : surveyCompliant true true true = false := by decide
+```
+
+</details>
 
 ### [红河哈尼族彝族自治州留守儿童关爱保护条例](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca)
 
@@ -43,8 +205,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例](原文/红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965af428887d5b) | 58 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L29) · [第 49 条 · 条件义务](条文补录401.lean#L28) · [第 50 条 · 数量下限](条文补录101.lean#L39) · [第 51 条 · 义务](行为规范001.lean#L16) · [第 56 条 · 义务](行为规范001.lean#L20) · [第 57 条 · 义务](行为规范001.lean#L24) |
+| [红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例](原文/红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a6ab001805) | 34 | [12](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L11) · [13](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L29) |
+| [红河哈尼族彝族自治州蒙自城市管理条例](原文/红河哈尼族彝族自治州蒙自城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019655dfe8a84600) | 48 | [15](红河哈尼族彝族自治州蒙自城市管理条例.lean#L11) · [24](红河哈尼族彝族自治州蒙自城市管理条例.lean#L29) |
+| [红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例](原文/红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165839cfbe10d49) | 30 | [11](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L11) · [21](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L30) |
+| [红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例](原文/红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965af428887d5b) | 58 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L29) · [第 49 条 · 条件义务](条文补录401.lean#L28) · [第 50 条 · 数量下限](条文补录101.lean#L39) · [第 51 条 · 义务](行为规范001.lean#L16) · [第 53 条 · 主体许可行为](条文补录901.lean#L25) · [第 56 条 · 义务](行为规范001.lean#L20) · [第 57 条 · 义务](行为规范001.lean#L24) |
 | [红河哈尼族彝族自治州留守儿童关爱保护条例](原文/红河哈尼族彝族自治州留守儿童关爱保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca) | 34 | [34](施行日期.lean#L1) |
-| [红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例](原文/红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a6ab001805) | 34 | — |
-| [红河哈尼族彝族自治州蒙自城市管理条例](原文/红河哈尼族彝族自治州蒙自城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019655dfe8a84600) | 48 | — |
-| [红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例](原文/红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165839cfbe10d49) | 30 | — |

@@ -2,11 +2,217 @@
 
 [返回贵州省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **224 条**，0 件条数待核。已开始 1 件，含 12 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **224 条**，0 件条数待核。已开始 5 件，含 23 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
+
+### [黔东南苗族侗族自治州㵲阳河流域保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a069d871ff0009)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第九条　州、流域内县级人民政府应当将㵲阳河流域管理保护纳入国民经济和社会发展计划，将㵲阳河流域管理保护经费列入同级政府财政预算。
+
+[第 9 条 · 州及流域内县级政府 · 查看 Lean 形式化](黔东南苗族侗族自治州㵲阳河流域保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州及流域内县级政府。管理保护同时纳入发展计划和同级财政预算 -/
+def planningAndBudget (inPlan inBudget : Bool) : Bool :=
+  inPlan && inBudget
+
+theorem missingBudget (inPlan : Bool) : planningAndBudget inPlan false = false := by
+  cases inPlan <;> decide
+
+example : planningAndBudget true true = true := by decide
+example : planningAndBudget true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　出让地块涉及㵲阳河管理范围的，规划行政主管部门在出具规划指标时，应当符合国土空间规划和㵲阳河流域专项规划，并将㵲阳河流域保护综合规划和专项规划的相关要求纳入项目用地规划设计条件，自然资源主管部门应当在土地使用权出让合同中明确建设要求。不符合规划条件的，不能办理用地预审和规划许可。
+
+[第 24 条 · 涉及㵲阳河管理范围的出让地块 · 查看 Lean 形式化](黔东南苗族侗族自治州㵲阳河流域保护条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 涉及㵲阳河管理范围的出让地块。不符合规划条件时不得办理用地预审和规划许可 -/
+def processingBlocked (inRiverManagementArea meetsPlanningConditions : Bool) : Bool :=
+  inRiverManagementArea && !meetsPlanningConditions
+
+theorem planningFailureBlocks : processingBlocked true false = true := by decide
+
+example : processingBlocked true true = false := by decide
+example : processingBlocked true false = true := by decide
+```
+
+</details>
+
+### [黔东南苗族侗族自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d7a39c25b5)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第十六条　乡村生产生活垃圾由住（用）户及时清扫、定点放置，村（居）民委员会负责收集，乡（镇）、街道办事处负责转运，县（市）人民政府负责处理。暂不具备转运条件的偏远乡村，可以因地制宜就近就地利用或者妥善处理。
+
+[第 16 条 · 偏远乡村生产生活垃圾的就近利用与处理 · 查看 Lean 形式化](黔东南苗族侗族自治州乡村清洁条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 偏远乡村生产生活垃圾的就近利用与处理。偏远乡村暂不具备转运条件时，可以因地制宜就近就地利用或者妥善处理。 -/
+def localException (remote transferAvailable : Bool) : Prop :=
+  remote = true ∧ transferAvailable = false
+
+theorem localException_requires_no_transfer (remote transferAvailable : Bool)
+    (h : localException remote transferAvailable) : transferAvailable = false :=
+  h.2
+
+example : localException true false := by
+  unfold localException
+  decide
+example : ¬ localException true true := by
+  unfold localException
+  decide
+example : ¬ localException false false := by
+  unfold localException
+  decide
+```
+
+</details>
+
+> 第二十四条　根据产生者付费的原则，村（居）民委员会可以根据县级以上人民政府的有关规定，通过村规民约、卫生公约、“一事一议”确定适当收取保洁和垃圾、污水处理费。
+> 保洁和垃圾、污水处理费应当专门用于乡村清洁工作，每年定期公布收支使用情况，接受群众监督。
+
+[第 24 条 · 村（居）民委员会所收保洁及垃圾、污水处理费的使用和监督 · 查看 Lean 形式化](黔东南苗族侗族自治州乡村清洁条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村（居）民委员会所收保洁及垃圾、污水处理费的使用和监督。所收费款须专用于乡村清洁，每年定期公布收支使用情况，并接受群众监督。 -/
+def feeCompliance (dedicated annualDisclosure publicOversight : Bool) : Prop :=
+  dedicated = true ∧ annualDisclosure = true ∧ publicOversight = true
+
+theorem feeCompliance_requires_annual_disclosure (dedicated annualDisclosure publicOversight : Bool)
+    (h : feeCompliance dedicated annualDisclosure publicOversight) : annualDisclosure = true :=
+  h.2.1
+
+example : feeCompliance true true true := by
+  unfold feeCompliance
+  decide
+example : ¬ feeCompliance true false true := by
+  unfold feeCompliance
+  decide
+```
+
+</details>
+
+### [黔东南苗族侗族自治州月亮山梯田保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d90b6325cd)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第十五条　梯田保护区范围内重大项目的建设应当征求月亮山梯田利害关系人和有关方面的意见，必要时组织召开听证会。
+
+[第 15 条 · 梯田保护区内重大项目建设 · 查看 Lean 形式化](黔东南苗族侗族自治州月亮山梯田保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 梯田保护区内重大项目建设。征求利害关系人与有关方面意见，必要时组织听证会 -/
+def majorProjectProcedureMet (stakeholdersConsulted othersConsulted hearingNeeded hearingHeld : Bool) : Bool :=
+  stakeholdersConsulted && othersConsulted && (!hearingNeeded || hearingHeld)
+
+theorem majorProjectRequiresHearingWhenNecessary (hearingHeld : Bool) :
+    majorProjectProcedureMet true true true hearingHeld = hearingHeld := rfl
+
+example : majorProjectProcedureMet true true false false = true := rfl
+example : majorProjectProcedureMet true false false false = false := rfl
+example : majorProjectProcedureMet true true true false = false := rfl
+```
+
+</details>
+
+> 第二十九条　利用梯田文化景观资源、农作物季节性景观资源、民族特色村寨和传统村落景观资源等开展经营活动的单位、个人，应当与资源提供者建立收益分享机制或者补偿机制。
+> 梯田保护区范围内的经营业态应当与月亮山梯田优秀传统文化相协调。
+
+[第 29 条 · 使用梯田等景观资源开展经营活动且位于保护区内 · 查看 Lean 形式化](黔东南苗族侗族自治州月亮山梯田保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 使用梯田等景观资源开展经营活动且位于保护区内。与资源提供者建立收益分享或者补偿机制，业态须与优秀传统文化协调 -/
+def landscapeBusinessConditionsMet (revenueSharing compensation culturallyCompatible : Bool) : Bool :=
+  (revenueSharing || compensation) && culturallyCompatible
+
+theorem compensationSatisfiesMechanismRequirement (revenueSharing : Bool) :
+    landscapeBusinessConditionsMet revenueSharing true true = true := by
+  cases revenueSharing <;> rfl
+
+example : landscapeBusinessConditionsMet true false true = true := rfl
+example : landscapeBusinessConditionsMet false false true = false := rfl
+example : landscapeBusinessConditionsMet true true false = false := rfl
+```
+
+</details>
+
+### [黔东南苗族侗族自治州隆里古城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a069d9e5c334ae)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第十二条　建设控制地带内进行新建、改建、扩建活动，以及对建（构）筑物进行修缮和外部装饰装修的，应当符合保护规划，其色调、高度、体量和建筑风格应当与核心保护区风貌相协调。
+
+[第 12 条 · 隆里古城建设控制地带内的建设及修缮装修 · 查看 Lean 形式化](黔东南苗族侗族自治州隆里古城保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 隆里古城建设控制地带内的建设及修缮装修。符合保护规划，并在色调、高度、体量、建筑风格方面与核心保护区协调。 -/
+def meetsConstructionRequirements (plan color height volume style : Bool) : Bool :=
+  plan && color && height && volume && style
+
+theorem incompatibleHeightFails (plan color volume style : Bool) :
+    meetsConstructionRequirements plan color false volume style = false := by
+  simp [meetsConstructionRequirements]
+
+example : meetsConstructionRequirements true true true true true = true := by decide
+example : meetsConstructionRequirements true true true false true = false := by decide
+```
+
+</details>
+
+> 第二十五条　隆里古城内的历史建筑，在不改变主体结构和外观风貌、不危害建筑及其附属设施安全的前提下，可以进行活化利用。
+> 鼓励利用历史建筑展示非物质文化遗产、开展民俗民间文艺表演等，传承民族民间文化。
+
+[第 25 条 · 隆里古城内历史建筑的活化利用 · 查看 Lean 形式化](黔东南苗族侗族自治州隆里古城保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 隆里古城内历史建筑的活化利用。活化利用不得改变主体结构或者外观风貌，也不得危害建筑及其附属设施安全。 -/
+def meetsAdaptiveReuseConditions
+    (structureUnchanged appearanceUnchanged buildingSafe facilitiesSafe : Bool) : Bool :=
+  structureUnchanged && appearanceUnchanged && buildingSafe && facilitiesSafe
+
+theorem ancillarySafetyRequired (structureUnchanged appearanceUnchanged buildingSafe : Bool) :
+    meetsAdaptiveReuseConditions structureUnchanged appearanceUnchanged buildingSafe false =
+      false := by
+  simp [meetsAdaptiveReuseConditions]
+
+example : meetsAdaptiveReuseConditions true true true true = true := by decide
+example : meetsAdaptiveReuseConditions true false true true = false := by decide
+```
+
+</details>
 
 ### [黔东南苗族侗族自治州立法条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db47b712a500c)
 
@@ -39,8 +245,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [黔东南苗族侗族自治州立法条例](原文/黔东南苗族侗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db47b712a500c) | 58 | [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 17 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 数量下限](条文补录101.lean#L27) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 32 条 · 过半数](条文补录101.lean#L38) · [第 40 条 · 日数余量](条文补录001.lean#L14) · [第 41 条 · 日数余量](条文补录001.lean#L27) · [第 45 条 · 过半数](条文补录101.lean#L54) · [第 52 条 · 日数余量](条文补录001.lean#L43) · [58](施行日期.lean#L1) |
-| [黔东南苗族侗族自治州㵲阳河流域保护条例](原文/黔东南苗族侗族自治州㵲阳河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a069d871ff0009) | 59 | — |
-| [黔东南苗族侗族自治州乡村清洁条例](原文/黔东南苗族侗族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d7a39c25b5) | 39 | — |
-| [黔东南苗族侗族自治州月亮山梯田保护条例](原文/黔东南苗族侗族自治州月亮山梯田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d90b6325cd) | 33 | — |
-| [黔东南苗族侗族自治州隆里古城保护条例](原文/黔东南苗族侗族自治州隆里古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a069d9e5c334ae) | 35 | — |
+| [黔东南苗族侗族自治州㵲阳河流域保护条例](原文/黔东南苗族侗族自治州㵲阳河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a069d871ff0009) | 59 | [9](黔东南苗族侗族自治州㵲阳河流域保护条例.lean#L11) · [24](黔东南苗族侗族自治州㵲阳河流域保护条例.lean#L25) |
+| [黔东南苗族侗族自治州乡村清洁条例](原文/黔东南苗族侗族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d7a39c25b5) | 39 | [16](黔东南苗族侗族自治州乡村清洁条例.lean#L11) · [24](黔东南苗族侗族自治州乡村清洁条例.lean#L33) |
+| [黔东南苗族侗族自治州月亮山梯田保护条例](原文/黔东南苗族侗族自治州月亮山梯田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d90b6325cd) | 33 | [15](黔东南苗族侗族自治州月亮山梯田保护条例.lean#L11) · [29](黔东南苗族侗族自治州月亮山梯田保护条例.lean#L26) |
+| [黔东南苗族侗族自治州隆里古城保护条例](原文/黔东南苗族侗族自治州隆里古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a069d9e5c334ae) | 35 | [12](黔东南苗族侗族自治州隆里古城保护条例.lean#L11) · [25](黔东南苗族侗族自治州隆里古城保护条例.lean#L26) |
+| [黔东南苗族侗族自治州立法条例](原文/黔东南苗族侗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db47b712a500c) | 58 | [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 17 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 25 条 · 条件许可行为](条文补录901.lean#L12) · [第 26 条 · 数量下限](条文补录101.lean#L27) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 32 条 · 过半数](条文补录101.lean#L38) · [第 40 条 · 日数余量](条文补录001.lean#L14) · [第 41 条 · 日数余量](条文补录001.lean#L27) · [第 44 条 · 主体许可行为](条文补录901.lean#L25) · [第 45 条 · 过半数](条文补录101.lean#L54) · [第 46 条 · 主体许可行为](条文补录901.lean#L38) · [第 52 条 · 日数余量](条文补录001.lean#L43) · [58](施行日期.lean#L1) |

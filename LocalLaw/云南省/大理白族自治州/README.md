@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **186 条**，0 件条数待核。已开始 2 件，含 14 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **186 条**，0 件条数待核。已开始 5 件，含 22 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,177 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [大理白族自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128257fc767e3)
+
+索引公布日 2017-04-27，施行日 2017-06-01。
+
+> 第十四条　自治州各级人民政府应当建立政府扶持、村集体经济组织投入、村民自筹、受益主体付费、社会资金支持的乡村清洁经费多元投入机制。
+> 村（居）民委员会、自然村村民自治组织、村民小组通过村规民约、一事一议和有关规定收取保洁和生活垃圾处理费。
+> 保洁和生活垃圾处理费应当专门用于乡村清洁工作，每年定期公布收支使用情况，接受群众监督。
+
+[第 14 条 · 第三款 · 查看 Lean 形式化](大理白族自治州乡村清洁条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款。保洁和生活垃圾处理费须专款用于乡村清洁，每年定期公开收支使用并接受群众监督。 -/
+def feeUseCompliant (cleaningOnly annualDisclosure publicOversight : Bool) : Bool :=
+  cleaningOnly && annualDisclosure && publicOversight
+
+theorem disclosureRequired (cleaningOnly publicOversight : Bool) :
+    feeUseCompliant cleaningOnly false publicOversight = false := by
+  cases cleaningOnly <;> rfl
+
+example : feeUseCompliant true true true = true := by decide
+example : feeUseCompliant true false true = false := by decide
+```
+
+</details>
+
+> 第十七条　县（市）、乡（镇）人民政府应当推行生活垃圾分类收集、集中转运处置，实现垃圾无害化、减量化、资源化处理。不具备集中收集、转运条件的，可以选择适当方式对生活垃圾就地进行无害化处理。
+
+[第 17 条 · 第二句 · 查看 Lean 形式化](大理白族自治州乡村清洁条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二句。缺少集中收集或者转运条件时，可以用适当方式对生活垃圾就地作无害化处理。 -/
+def localDisposalAllowed (centralCollection centralTransfer appropriate harmless : Bool) : Bool :=
+  !(centralCollection && centralTransfer) && appropriate && harmless
+
+theorem bothConditionsExcludeException (appropriate harmless : Bool) :
+    localDisposalAllowed true true appropriate harmless = false := rfl
+
+example : localDisposalAllowed true false true true = true := by decide
+example : localDisposalAllowed false false true false = false := by decide
+```
+
+</details>
+
+### [大理白族自治州剑川县历史文化名城保护管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193b89fc4c1751e)
+
+索引公布日 2024-12-03，施行日 2025-03-01。
+
+> 第十一条　核心保护区内，除必要的基础设施和公共服务设施以外，不得进行新建、扩建活动。
+> 不符合保护规划，影响历史格局、街巷肌理和历史风貌的建筑物、构筑物应当逐步改造或者拆除。符合法定补偿条件的，由县人民政府依法予以补偿。
+
+[第 11 条 · 核心保护区新建及扩建 · 查看 Lean 形式化](大理白族自治州剑川县历史文化名城保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 核心保护区新建及扩建。核心保护区内禁止新建、扩建，必要的基础设施和公共服务设施适用例外。 -/
+inductive CoreConstructionKind where
+  | newBuild | expansion | alteration
+  deriving DecidableEq
+
+def coreConstructionProhibited (kind : CoreConstructionKind)
+    (inCore necessaryInfrastructure necessaryPublicService : Bool) : Prop :=
+  inCore = true ∧ (kind = .newBuild ∨ kind = .expansion) ∧
+    necessaryInfrastructure = false ∧ necessaryPublicService = false
+
+theorem coreConstructionProhibited_iff (kind : CoreConstructionKind)
+    (infrastructure publicService : Bool)
+    (h : kind = .newBuild ∨ kind = .expansion) :
+    coreConstructionProhibited kind true infrastructure publicService ↔
+      infrastructure = false ∧ publicService = false := by
+  simp [coreConstructionProhibited, h]
+
+example : coreConstructionProhibited .expansion true false false := by
+  unfold coreConstructionProhibited
+  decide
+
+example : ¬ coreConstructionProhibited .newBuild true false true := by
+  unfold coreConstructionProhibited
+  decide
+```
+
+</details>
+
+> 第十二条　建设控制区内，新建、改建、扩建建筑物、构筑物的，应当符合保护规划确定的建设控制要求，设计方案按规定程序进行审批，批准后方可实施。
+
+[第 12 条 · 建设控制区内建筑物、构筑物的新建、改建及扩建 · 查看 Lean 形式化](大理白族自治州剑川县历史文化名城保护管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设控制区内建筑物、构筑物的新建、改建及扩建。建设活动须同时符合建设控制要求并取得设计方案批准。 -/
+def meetsControlZoneConstructionRequirements
+    (matchesPlan designApproved : Bool) : Prop :=
+  matchesPlan = true ∧ designApproved = true
+
+theorem approvedDesignStillNeedsPlanCompliance (matchesPlan : Bool) :
+    meetsControlZoneConstructionRequirements matchesPlan true ↔
+      matchesPlan = true := by
+  simp [meetsControlZoneConstructionRequirements]
+
+example : meetsControlZoneConstructionRequirements true true := by
+  unfold meetsControlZoneConstructionRequirements
+  decide
+
+example : ¬ meetsControlZoneConstructionRequirements true false := by
+  unfold meetsControlZoneConstructionRequirements
+  decide
+```
+
+</details>
+
+### [大理白族自治州非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176ad8143082bb0)
+
+索引公布日 2020-12-25，施行日 2021-01-01。
+
+> 第十四条　因代表性项目保护责任单位保护不力或者片面追求经济利益，导致代表性项目及其所依存的文化场所和环境遭到严重破坏的，依法追究相关责任。
+> 代表性项目因环境改变等客观原因而导致变异或者消亡的，保护责任单位应当向文化行政主管部门报告并及时采取合理保存措施。
+
+[第 14 条 · 第二款 · 查看 Lean 形式化](大理白族自治州非物质文化遗产保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。代表性项目因客观原因变异或消亡时，保护责任单位须报告并及时采取合理保存措施。 -/
+def preservationResponseDue (objectiveCause altered extinct : Bool) : Bool :=
+  objectiveCause && (altered || extinct)
+
+def preservationResponseMet (objectiveCause altered extinct reported timelyPreservation : Bool) : Bool :=
+  !preservationResponseDue objectiveCause altered extinct || (reported && timelyPreservation)
+
+theorem reportAloneInsufficient (altered : Bool) :
+    preservationResponseMet true altered true true false = false := by
+  cases altered <;> decide
+
+example : preservationResponseMet true true false true true = true := by decide
+example : preservationResponseMet true true false false true = false := by decide
+```
+
+</details>
+
+> 第十七条　自治州、县（市）人民政府文化行政主管部门应当组织专家评审委员会对拟列入本级的代表性传承人进行评审，评审结果在征求有关部门意见后进行公示，公示期为20日。公示结果报本级人民政府批准、公布，并颁发标牌、证书。
+
+[第 17 条 · 评审结果公示 · 查看 Lean 形式化](大理白族自治州非物质文化遗产保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 评审结果公示。拟列入本级的代表性传承人由专家评审委员会评审，征求有关部门意见后公示20日。 -/
+def reviewNoticeMet (committeeReviewed consultedBeforeNotice : Bool) (days : Nat) : Bool :=
+  committeeReviewed && consultedBeforeNotice && decide (days = 20)
+
+theorem twentyOneDaysFails (reviewed consulted : Bool) :
+    reviewNoticeMet reviewed consulted 21 = false := by
+  cases reviewed <;> cases consulted <;> decide
+
+example : reviewNoticeMet true true 20 = true := by decide
+example : reviewNoticeMet true false 20 = false := by decide
+```
+
+</details>
 
 ### [大理白族自治州民宿管理和促进条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297)
 
@@ -43,8 +214,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [大理白族自治州人民代表大会及其常务委员会立法条例](原文/大理白族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965c81d2031a06) | 51 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 21 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 过半数](条文补录101.lean#L26) · [第 32 条 · 阶段义务](条文补录501.lean#L28) · [第 33 条 · 阶段义务](条文补录501.lean#L41) · [第 34 条 · 数量下限](条文补录101.lean#L44) · [第 37 条 · 期限余量](数值规则.lean#L11) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L28) · [第 43 条 · 条件义务](条文补录401.lean#L15) · [第 44 条 · 义务](行为规范001.lean#L16) · [第 49 条 · 义务](行为规范001.lean#L20) · [第 50 条 · 义务](行为规范001.lean#L24) |
+| [大理白族自治州乡村清洁条例](原文/大理白族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128257fc767e3) | 28 | [14](大理白族自治州乡村清洁条例.lean#L11) · [17](大理白族自治州乡村清洁条例.lean#L28) |
+| [大理白族自治州剑川县历史文化名城保护管理条例](原文/大理白族自治州剑川县历史文化名城保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193b89fc4c1751e) | 30 | [11](大理白族自治州剑川县历史文化名城保护管理条例.lean#L11) · [12](大理白族自治州剑川县历史文化名城保护管理条例.lean#L41) |
+| [大理白族自治州非物质文化遗产保护条例](原文/大理白族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176ad8143082bb0) | 42 | [14](大理白族自治州非物质文化遗产保护条例.lean#L11) · [17](大理白族自治州非物质文化遗产保护条例.lean#L30) |
+| [大理白族自治州人民代表大会及其常务委员会立法条例](原文/大理白族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965c81d2031a06) | 51 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 21 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 过半数](条文补录101.lean#L26) · [第 32 条 · 阶段义务](条文补录501.lean#L28) · [第 33 条 · 阶段义务](条文补录501.lean#L41) · [第 34 条 · 数量下限](条文补录101.lean#L44) · [第 37 条 · 期限余量](数值规则.lean#L11) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L28) · [第 43 条 · 条件义务](条文补录401.lean#L15) · [第 44 条 · 义务](行为规范001.lean#L16) · [第 46 条 · 主体许可行为](条文补录901.lean#L25) · [第 49 条 · 义务](行为规范001.lean#L20) · [第 50 条 · 义务](行为规范001.lean#L24) |
 | [大理白族自治州民宿管理和促进条例](原文/大理白族自治州民宿管理和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297) | 35 | [35](施行日期.lean#L1) |
-| [大理白族自治州乡村清洁条例](原文/大理白族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128257fc767e3) | 28 | — |
-| [大理白族自治州剑川县历史文化名城保护管理条例](原文/大理白族自治州剑川县历史文化名城保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193b89fc4c1751e) | 30 | — |
-| [大理白族自治州非物质文化遗产保护条例](原文/大理白族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176ad8143082bb0) | 42 | — |
