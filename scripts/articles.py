@@ -11,6 +11,7 @@ from index import LABEL, ORDERED, cn, ROOT
 from texts import dest, id_of
 from numeric import FINE, DAYS, ANCHOR, value
 import limits
+import owners
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -148,12 +149,20 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
     ({expected}) := by decide'''
 
 
+def family(kind):
+    if kind in owners.KINDS.values():
+        return owners
+    if kind in limits.KINDS:
+        return limits
+    return None
+
+
 def generate(file, city, inv, ids, names, out, imports, module):
     prov = file.parts[1]
     records = json.loads(file.read_text())
     path = file.with_suffix('.lean')
-    threshold = bool(records) and records[0][2] in limits.KINDS
-    intro = limits.INTRO if threshold else INTRO
+    model = family(records[0][2]) if records else None
+    intro = model.INTRO if model else INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -167,9 +176,9 @@ def generate(file, city, inv, ids, names, out, imports, module):
         if office not in (city+'人民代表大会',city+'人民代表大会常务委员会'):
             raise ValueError((uid,office))
         text = article(raw,marks,k)
-        if (kind in limits.KINDS) != threshold:
+        if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
-        found = limits.select(text) if threshold else choose(text,law['eff'],k==len(marks))
+        found = model.select(text) if model else choose(text,law['eff'],k==len(marks))
         if found != [kind,quote,values]:
             raise ValueError((uid,k,'建模片段与原文不一致'))
         tag = hashlib.sha256(uid.encode()).hexdigest()[:12]+'_'+str(k)
@@ -179,7 +188,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
         segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文\n{text}\n{label} · 「{quote}」\n-/\n'
-        make_code = limits.render if threshold else render
+        make_code = model.render if model else render
         segment += make_code(tag,kind,values)+'\n\n'
         if segment.count('/-')!=1 or segment.count('-/')!=1:
             raise ValueError((uid,k))
