@@ -913,6 +913,10 @@ import LocalLaw.«安徽省».«宿州市».«条文补录101»
 import LocalLaw.«安徽省».«宿州市».«条文补录301»
 import LocalLaw.«安徽省».«宿州市».«行为规范001»
 import LocalLaw.«安徽省».«本级».«安徽省人口与计划生育条例»
+import LocalLaw.«安徽省».«本级».«安徽省保护公民举报条例»
+import LocalLaw.«安徽省».«本级».«安徽省全民义务植树条例»
+import LocalLaw.«安徽省».«本级».«安徽省实施《中华人民共和国产品质量法》若干规定»
+import LocalLaw.«安徽省».«本级».«安徽省实施《中华人民共和国城市居民委员会组织法》办法»
 import LocalLaw.«安徽省».«本级».«数值规则»
 import LocalLaw.«安徽省».«本级».«条文补录001»
 import LocalLaw.«安徽省».«本级».«条文补录002»
@@ -1044,6 +1048,7 @@ import LocalLaw.«山东省».«日照市».«条文补录101»
 import LocalLaw.«山东省».«日照市».«条文补录301»
 import LocalLaw.«山东省».«日照市».«行为规范001»
 import LocalLaw.«山东省».«本级».«山东省人口与计划生育条例»
+import LocalLaw.«山东省».«本级».«山东省关于执行《国务院关于职工探亲待遇的规定》实施细则»
 import LocalLaw.«山东省».«本级».«数值规则»
 import LocalLaw.«山东省».«本级».«条文补录001»
 import LocalLaw.«山东省».«本级».«条文补录002»
@@ -1086,6 +1091,7 @@ import LocalLaw.«山东省».«济南市».«条文补录101»
 import LocalLaw.«山东省».«济南市».«条文补录201»
 import LocalLaw.«山东省».«济南市».«条文补录301»
 import LocalLaw.«山东省».«济南市».«济南市地方立法条例»
+import LocalLaw.«山东省».«济南市».«济南市献血管理若干规定»
 import LocalLaw.«山东省».«济南市».«行为规范001»
 import LocalLaw.«山东省».«济南市».«行为规范002»
 import LocalLaw.«山东省».«济宁市».«数值规则»
@@ -1102,6 +1108,7 @@ import LocalLaw.«山东省».«淄博市».«条文补录002»
 import LocalLaw.«山东省».«淄博市».«条文补录101»
 import LocalLaw.«山东省».«淄博市».«条文补录201»
 import LocalLaw.«山东省».«淄博市».«条文补录301»
+import LocalLaw.«山东省».«淄博市».«淄博市地方史志工作条例»
 import LocalLaw.«山东省».«淄博市».«淄博市居家养老服务条例»
 import LocalLaw.«山东省».«淄博市».«行为规范001»
 import LocalLaw.«山东省».«滨州市».«数值规则»
@@ -1125,6 +1132,7 @@ import LocalLaw.«山东省».«烟台市».«条文补录001»
 import LocalLaw.«山东省».«烟台市».«条文补录101»
 import LocalLaw.«山东省».«烟台市».«条文补录301»
 import LocalLaw.«山东省».«烟台市».«烟台市停车管理条例»
+import LocalLaw.«山东省».«烟台市».«烟台市养马岛生态环境保护条例»
 import LocalLaw.«山东省».«烟台市».«行为规范001»
 import LocalLaw.«山东省».«聊城市».«数值规则»
 import LocalLaw.«山东省».«聊城市».«施行日期»
@@ -1150,7 +1158,10 @@ import LocalLaw.«山东省».«青岛市».«条文补录301»
 import LocalLaw.«山东省».«青岛市».«行为规范001»
 import LocalLaw.«山东省».«青岛市».«行为规范002»
 import LocalLaw.«山东省».«青岛市».«行为规范003»
+import LocalLaw.«山东省».«青岛市».«青岛市个体工商户和私营企业权益保护条例»
 import LocalLaw.«山东省».«青岛市».«青岛市全民健身条例»
+import LocalLaw.«山东省».«青岛市».«青岛市城市公有房产管理暂行办法»
+import LocalLaw.«山东省».«青岛市».«青岛市应缴公物处理办法»
 import LocalLaw.«山西省».«临汾市».«临汾市地方立法条例»
 import LocalLaw.«山西省».«临汾市».«临汾市饮用水水源保护条例»
 import LocalLaw.«山西省».«临汾市».«数值规则»
@@ -1324,6 +1335,7 @@ import LocalLaw.«广东省».«揭阳市».«条文补录101»
 import LocalLaw.«广东省».«揭阳市».«条文补录301»
 import LocalLaw.«广东省».«揭阳市».«行为规范001»
 import LocalLaw.«广东省».«本级».«广东省人口与计划生育条例»
+import LocalLaw.«广东省».«本级».«广东省保税区管理条例»
 import LocalLaw.«广东省».«本级».«数值规则»
 import LocalLaw.«广东省».«本级».«条文补录001»
 import LocalLaw.«广东省».«本级».«条文补录002»
@@ -1816,6 +1828,9 @@ import LocalLaw.«江西省».«本级».«条文补录301»
 import LocalLaw.«江西省».«本级».«条文补录302»
 import LocalLaw.«江西省».«本级».«条文补录303»
 import LocalLaw.«江西省».«本级».«江西省人口与计划生育条例»
+import LocalLaw.«江西省».«本级».«江西省保护人民代表大会代表人身自由的规定»
+import LocalLaw.«江西省».«本级».«江西省实施宪法宣誓制度办法»
+import LocalLaw.«江西省».«本级».«江西省渡口管理条例»
 import LocalLaw.«江西省».«本级».«行为规范001»
 import LocalLaw.«江西省».«本级».«行为规范002»
 import LocalLaw.«江西省».«本级».«行为规范003»
@@ -2015,6 +2030,9 @@ import LocalLaw.«河南省».«本级».«条文补录201»
 import LocalLaw.«河南省».«本级».«条文补录301»
 import LocalLaw.«河南省».«本级».«条文补录302»
 import LocalLaw.«河南省».«本级».«河南省人口与计划生育条例»
+import LocalLaw.«河南省».«本级».«河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法»
+import LocalLaw.«河南省».«本级».«河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例»
+import LocalLaw.«河南省».«本级».«河南省国家工作人员宪法宣誓办法»
 import LocalLaw.«河南省».«本级».«行为规范001»
 import LocalLaw.«河南省».«本级».«行为规范002»
 import LocalLaw.«河南省».«本级».«行为规范003»
@@ -2030,7 +2048,9 @@ import LocalLaw.«河南省».«洛阳市».«条文补录001»
 import LocalLaw.«河南省».«洛阳市».«条文补录101»
 import LocalLaw.«河南省».«洛阳市».«条文补录201»
 import LocalLaw.«河南省».«洛阳市».«条文补录301»
+import LocalLaw.«河南省».«洛阳市».«洛阳市保护和奖励维护社会治安见义勇为人员条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市停车管理条例»
+import LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例»
 import LocalLaw.«河南省».«洛阳市».«行为规范001»
 import LocalLaw.«河南省».«漯河市».«数值规则»
 import LocalLaw.«河南省».«漯河市».«施行日期»
@@ -2066,6 +2086,7 @@ import LocalLaw.«河南省».«郑州市».«条文补录002»
 import LocalLaw.«河南省».«郑州市».«条文补录101»
 import LocalLaw.«河南省».«郑州市».«条文补录301»
 import LocalLaw.«河南省».«郑州市».«行为规范001»
+import LocalLaw.«河南省».«郑州市».«郑州市科学技术投入条例»
 import LocalLaw.«河南省».«郑州市».«郑州市轨道交通条例»
 import LocalLaw.«河南省».«驻马店市».«数值规则»
 import LocalLaw.«河南省».«驻马店市».«施行日期»
@@ -2262,11 +2283,17 @@ import LocalLaw.«湖北省».«宜昌市».«条文补录101»
 import LocalLaw.«湖北省».«宜昌市».«条文补录201»
 import LocalLaw.«湖北省».«宜昌市».«条文补录301»
 import LocalLaw.«湖北省».«宜昌市».«行为规范001»
+import LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州传统村落和民族村寨保护条例»
+import LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州爱国卫生工作条例»
+import LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州硒资源保护与利用条例»
+import LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州酉水河保护条例»
+import LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州饮用水水源地保护条例»
 import LocalLaw.«湖北省».«恩施土家族苗族自治州».«数值规则»
 import LocalLaw.«湖北省».«恩施土家族苗族自治州».«施行日期»
 import LocalLaw.«湖北省».«恩施土家族苗族自治州».«条文补录001»
 import LocalLaw.«湖北省».«恩施土家族苗族自治州».«条文补录101»
 import LocalLaw.«湖北省».«恩施土家族苗族自治州».«行为规范001»
+import LocalLaw.«湖北省».«本级».«东湖国家自主创新示范区条例»
 import LocalLaw.«湖北省».«本级».«数值规则»
 import LocalLaw.«湖北省».«本级».«条文补录001»
 import LocalLaw.«湖北省».«本级».«条文补录002»
@@ -2276,6 +2303,7 @@ import LocalLaw.«湖北省».«本级».«条文补录301»
 import LocalLaw.«湖北省».«本级».«条文补录302»
 import LocalLaw.«湖北省».«本级».«条文补录303»
 import LocalLaw.«湖北省».«本级».«湖北省人口与计划生育条例»
+import LocalLaw.«湖北省».«本级».«湖北省各级人民代表大会代表补选办法»
 import LocalLaw.«湖北省».«本级».«行为规范001»
 import LocalLaw.«湖北省».«本级».«行为规范002»
 import LocalLaw.«湖北省».«本级».«行为规范003»
@@ -2292,6 +2320,7 @@ import LocalLaw.«湖北省».«武汉市».«条文补录101»
 import LocalLaw.«湖北省».«武汉市».«条文补录301»
 import LocalLaw.«湖北省».«武汉市».«条文补录302»
 import LocalLaw.«湖北省».«武汉市».«武汉市既有住宅加装电梯条例»
+import LocalLaw.«湖北省».«武汉市».«武汉市档案管理条例»
 import LocalLaw.«湖北省».«武汉市».«行为规范001»
 import LocalLaw.«湖北省».«武汉市».«行为规范002»
 import LocalLaw.«湖北省».«荆州市».«数值规则»
@@ -2384,6 +2413,7 @@ import LocalLaw.«湖南省».«本级».«条文补录201»
 import LocalLaw.«湖南省».«本级».«条文补录301»
 import LocalLaw.«湖南省».«本级».«条文补录302»
 import LocalLaw.«湖南省».«本级».«湖南省人口与计划生育条例»
+import LocalLaw.«湖南省».«本级».«湖南省法律援助条例»
 import LocalLaw.«湖南省».«本级».«行为规范001»
 import LocalLaw.«湖南省».«本级».«行为规范002»
 import LocalLaw.«湖南省».«本级».«行为规范003»
@@ -2416,6 +2446,13 @@ import LocalLaw.«湖南省».«湘西土家族苗族自治州».«数值规则�
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«施行日期»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录001»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录101»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州农村村民住房建设若干规定»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州文明行为促进条例»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州浦市历史文化名镇保护管理条例»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州爱国卫生工作若干规定»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州白云山国家级自然保护区条例»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«行为规范001»
 import LocalLaw.«湖南省».«益阳市».«数值规则»
 import LocalLaw.«湖南省».«益阳市».«施行日期»
@@ -2605,6 +2642,12 @@ import LocalLaw.«福建省».«本级».«条文补录301»
 import LocalLaw.«福建省».«本级».«条文补录302»
 import LocalLaw.«福建省».«本级».«条文补录303»
 import LocalLaw.«福建省».«本级».«福建省人口与计划生育条例»
+import LocalLaw.«福建省».«本级».«福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定»
+import LocalLaw.«福建省».«本级».«福建省企业事业单位保卫工作责任条例»
+import LocalLaw.«福建省».«本级».«福建省保护华侨投资权益若干规定»
+import LocalLaw.«福建省».«本级».«福建省农民负担监督管理条例»
+import LocalLaw.«福建省».«本级».«福建省华侨捐赠兴办公益事业管理条例»
+import LocalLaw.«福建省».«本级».«福建省国家工作人员宪法宣誓办法»
 import LocalLaw.«福建省».«本级».«行为规范001»
 import LocalLaw.«福建省».«本级».«行为规范002»
 import LocalLaw.«福建省».«本级».«行为规范003»
@@ -2631,6 +2674,8 @@ import LocalLaw.«福建省».«福州市».«施行日期»
 import LocalLaw.«福建省».«福州市».«条文补录001»
 import LocalLaw.«福建省».«福州市».«条文补录101»
 import LocalLaw.«福建省».«福州市».«条文补录301»
+import LocalLaw.«福建省».«福州市».«福州保税区条例»
+import LocalLaw.«福建省».«福州市».«福州市保护城市中学小学幼儿园建设用地若干规定»
 import LocalLaw.«福建省».«福州市».«福州市城市养犬管理条例»
 import LocalLaw.«福建省».«福州市».«行为规范001»
 import LocalLaw.«福建省».«莆田市».«数值规则»
@@ -3166,6 +3211,10 @@ import LocalLaw.«黑龙江省».«本级».«黑龙江省企业事业单位公�
 import LocalLaw.«黑龙江省».«本级».«黑龙江省农村合作经济承包合同管理条例»
 import LocalLaw.«黑龙江省».«本级».«黑龙江省国防教育条例»
 import LocalLaw.«黑龙江省».«本级».«黑龙江省城市民族工作条例»
+import LocalLaw.«黑龙江省».«本级».«黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法»
+import LocalLaw.«黑龙江省».«本级».«黑龙江省实施《中华人民共和国城市居民委员会组织法》办法»
+import LocalLaw.«黑龙江省».«本级».«黑龙江省民族乡条例»
+import LocalLaw.«黑龙江省».«本级».«黑龙江省汉语言文字应用管理条例»
 import LocalLaw.«黑龙江省».«牡丹江市».«数值规则»
 import LocalLaw.«黑龙江省».«牡丹江市».«施行日期»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录001»
@@ -3204,3 +3253,4 @@ import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录101»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录201»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录301»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«行为规范001»
+import LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市梅里斯达斡尔族区条例»

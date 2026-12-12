@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **27 件**。其中 26 件合计 **1,023 条**，1 件条数待核。已开始 25 件，含 202 条规则和 17 条施行日。
+候选 **27 件**。其中 26 件合计 **1,023 条**，1 件条数待核。已开始 26 件，含 204 条规则和 17 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -42,6 +42,68 @@ example : meetsFreeParkingMinimum 1799 false false := by unfold meetsFreeParking
 
 </details>
 
+### [烟台市养马岛生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d644825ef4)
+
+索引公布日 2026-07-24，施行日 2026-08-15。
+
+> 第十三条　养马岛的建设应当对土地资源、水资源以及能源状况进行调查评估，依法进行生态环境影响评价。
+
+[第 13 条 · 养马岛建设的调查评估和环境影响评价 · 查看 Lean 形式化](烟台市养马岛生态环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养马岛建设的调查评估和环境影响评价。建设应调查评估土地资源、水资源和能源状况，并依法进行生态环境影响评价。 -/
+def constructionAssessments (land water energy environmentalImpact : Bool) : Bool :=
+  land && water && energy && environmentalImpact
+
+theorem construction_requires_all_assessments (land water energy environmentalImpact : Bool) :
+    constructionAssessments land water energy environmentalImpact = true →
+    land = true ∧ water = true ∧ energy = true ∧ environmentalImpact = true := by
+  cases land <;> cases water <;> cases energy <;> cases environmentalImpact <;> decide
+
+example : constructionAssessments true true true true = true := rfl
+example : constructionAssessments true true false true = false := rfl
+```
+
+</details>
+
+> 第十九条　建设岛内市政管网，污水集中收集，处理达标后排放；禁止在自然保护地、重要渔业水域、海水浴场、生态保护红线区域及其他需要特别保护的区域，新设工业排污口和城镇污水集中处理设施排污口，禁止污水直接排海；法律、行政法规另有规定的除外。
+
+[第 19 条 · 新设工业和城镇污水集中处理设施排污口及污水直接排海禁令 · 查看 Lean 形式化](烟台市养马岛生态环境保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新设工业和城镇污水集中处理设施排污口及污水直接排海禁令。在特别保护区域新设所列排污口，或将污水直接排海，均受禁止，法律、行政法规另有规定的除外。 -/
+inductive SewageOutlet where
+  | industrial
+  | municipalCentralTreatment
+  | other
+
+def listedOutlet : SewageOutlet → Bool
+  | .industrial => true
+  | .municipalCentralTreatment => true
+  | .other => false
+
+def isDischargeProhibited (speciallyProtected newlyEstablished : Bool)
+    (outlet : SewageOutlet) (directToSea statutoryException : Bool) : Bool :=
+  !statutoryException &&
+    (directToSea || (speciallyProtected && newlyEstablished && listedOutlet outlet))
+
+theorem direct_sewage_discharge_prohibited (protectedArea newOutlet : Bool)
+    (kind : SewageOutlet) :
+    isDischargeProhibited protectedArea newOutlet kind true false = true := rfl
+
+example : isDischargeProhibited true true .industrial false false = true := rfl
+example : isDischargeProhibited true true .municipalCentralTreatment true true = false := rfl
+example : isDischargeProhibited true false .industrial false false = false := rfl
+```
+
+</details>
+
 ### [烟台市海上交通安全条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b356fe1980955)
 
 索引公布日 2025-11-21。
@@ -74,6 +136,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [烟台市停车管理条例](原文/烟台市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a102fafd52d38) | 49 | [第 10 条 · 义务](行为规范001.lean#L56) · [第 11 条 · 义务](行为规范001.lean#L60) · [第 12 条 · 义务](行为规范001.lean#L64) · [第 13 条 · 任一情形](条文补录001.lean#L27) · [第 21 条 · 全部条件](条文补录001.lean#L48) · [第 22 条 · 义务](行为规范001.lean#L68) · [第 23 条 · 义务](行为规范001.lean#L72) · [第 28 条 · 工作日数余量](条文补录001.lean#L69) · [第 29 条 · 分项义务](条文补录301.lean#L14) · [第 34 条 · 义务](行为规范001.lean#L76) · [第 35 条 · 分项义务](条文补录301.lean#L36) · [38](烟台市停车管理条例.lean#L16) · [第 40 条 · 禁止](行为规范001.lean#L80) · [第 42 条 · 义务](行为规范001.lean#L84) · [第 49 条 · 施行日](条文补录001.lean#L89) |
+| [烟台市养马岛生态环境保护条例](原文/烟台市养马岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d644825ef4) | 26 | [13](烟台市养马岛生态环境保护条例.lean#L11) · [19](烟台市养马岛生态环境保护条例.lean#L27) |
 | [烟台市优化营商环境条例](原文/烟台市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a5f6acd25d0) | 23 | [第 6 条 · 义务](行为规范001.lean#L33) · [第 8 条 · 义务](行为规范001.lean#L37) · [第 12 条 · 义务](行为规范001.lean#L41) · [第 14 条 · 义务](行为规范001.lean#L45) · [第 18 条 · 义务](行为规范001.lean#L49) · [第 23 条 · 施行日](条文补录001.lean#L14) |
 | [烟台市全民阅读促进条例](原文/烟台市全民阅读促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016979f0406f635e) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L59) · [第 50 条 · 施行日](条文补录001.lean#L102) |
 | [烟台市养犬管理条例](原文/烟台市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d2837d2017d36570fc33f08) | 32 | [第 6 条 · 义务](行为规范001.lean#L91) · [第 8 条 · 日数余量](条文补录001.lean#L115) · [第 9 条 · 日数余量](条文补录001.lean#L133) · [第 12 条 · 日数余量](条文补录001.lean#L155) · [第 13 条 · 日数余量](条文补录001.lean#L169) · [第 16 条 · 分项义务](条文补录301.lean#L75) · [第 18 条 · 分项义务](条文补录301.lean#L97) · [第 22 条 · 分项义务](条文补录301.lean#L117) · [第 25 条 · 期限余量](数值规则.lean#L11) · [第 26 条 · 任一情形](条文补录001.lean#L182) · [第 27 条 · 罚款区间](条文补录001.lean#L202) · [第 28 条 · 罚款区间](条文补录001.lean#L215) · [第 32 条 · 施行日](条文补录001.lean#L228) |
@@ -98,5 +161,4 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [烟台市芝罘岛生态环境保护条例](原文/烟台市芝罘岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a023d7c924681e) | 25 | [第 17 条 · 义务](行为规范001.lean#L26) |
 | [烟台市饮用水水源保护条例](原文/烟台市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d7058c5ef6) | 26 | [第 6 条 · 义务](行为规范001.lean#L508) · [第 7 条 · 义务](行为规范001.lean#L512) · [第 9 条 · 义务](行为规范001.lean#L516) · [第 13 条 · 分项禁止](条文补录301.lean#L491) · [第 14 条 · 分项禁止](条文补录301.lean#L519) · [第 19 条 · 罚款区间](条文补录001.lean#L613) · [第 20 条 · 罚款区间](条文补录001.lean#L629) · [第 21 条 · 罚款区间](数值规则.lean#L178) · [第 22 条 · 罚款区间](条文补录001.lean#L642) · [第 23 条 · 罚款区间](条文补录001.lean#L655) |
 | [烟台葡萄酒产区保护条例](原文/烟台葡萄酒产区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176b7fe16a84b5b) | 28 | [第 2 条 · 地域和事项](条文补录301.lean#L539) · [第 4 条 · 义务](行为规范001.lean#L523) · [第 5 条 · 义务](行为规范001.lean#L527) · [第 9 条 · 禁止行为](条文补录001.lean#L668) · [第 12 条 · 禁止行为](条文补录001.lean#L685) · [第 13 条 · 数量下限](条文补录101.lean#L130) · [第 16 条 · 义务](行为规范001.lean#L531) · [第 17 条 · 义务](行为规范001.lean#L535) · [第 19 条 · 义务](行为规范001.lean#L539) · [第 21 条 · 分项义务](条文补录301.lean#L558) · [第 22 条 · 分项禁止](条文补录301.lean#L578) · [第 28 条 · 施行日](条文补录001.lean#L702) |
-| [烟台市养马岛生态环境保护条例](原文/烟台市养马岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d644825ef4) | 26 | — |
 | [烟台市森林防火条例](原文/烟台市森林防火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb3dca0b91) | 待核 | — |

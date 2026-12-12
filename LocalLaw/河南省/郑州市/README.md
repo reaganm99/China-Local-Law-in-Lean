@@ -2,7 +2,7 @@
 
 [返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **66 件**。其中 66 件合计 **2,842 条**，0 件条数待核。已开始 65 件，含 594 条规则和 12 条施行日。
+候选 **66 件**。其中 66 件合计 **2,842 条**，0 件条数待核。已开始 66 件，含 596 条规则和 12 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,83 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [郑州市科学技术投入条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c8f86209cf)
+
+索引公布日 1997-10-30。
+
+> 第十七条　企业应逐步增加科学技术研究开发和技术创新的投入，使科学技术研究开发投入与企业经济发展相适应。企业研究与开发费用，高新技术企业应占年产品销售收入的百分之五以上。科技企业应占年产品销售收入的百分之三以上。其他企业应占年产品销售收入的百分之一以上。企业的技术开发费用按实际发生额计入成本。
+> 科研机构应从年纯收入中提取一定比例的资金，作为科技发展基金，用于研究开发的再投入。
+
+[第 17 条 · 企业年产品销售收入与研究开发费用的最低比例 · 查看 Lean 形式化](郑州市科学技术投入条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业年产品销售收入与研究开发费用的最低比例。高新技术企业、科技企业及其他企业的最低比例分别为百分之五、百分之三和百分之一。分类由调用方提供，金额采用同一单位。 -/
+inductive EnterpriseKind where
+  | highTech | scienceTech | other
+
+def rdMinimumPercent : EnterpriseKind → Nat
+  | .highTech => 5
+  | .scienceTech => 3
+  | .other => 1
+
+def meetsRdMinimum (kind : EnterpriseKind) (annualProductSales rdExpenses : Nat) : Prop :=
+  rdMinimumPercent kind * annualProductSales ≤ 100 * rdExpenses
+
+theorem rdMinimumIncludesEquality (kind : EnterpriseKind) (sales expenses : Nat)
+    (h : rdMinimumPercent kind * sales = 100 * expenses) :
+    meetsRdMinimum kind sales expenses := by
+  unfold meetsRdMinimum
+  exact h ▸ Nat.le_refl _
+
+example : meetsRdMinimum .highTech 1000 50 := by
+  unfold meetsRdMinimum rdMinimumPercent
+  decide
+example : ¬ meetsRdMinimum .highTech 1000 49 := by
+  unfold meetsRdMinimum rdMinimumPercent
+  decide
+example : meetsRdMinimum .scienceTech 1000 30 := by
+  unfold meetsRdMinimum rdMinimumPercent
+  decide
+example : meetsRdMinimum .other 1000 10 := by
+  unfold meetsRdMinimum rdMinimumPercent
+  decide
+```
+
+</details>
+
+> 第十九条　企业科研技术开发机构凡当年上缴地方所得税超过二十万元的，由同级财政按其上缴地方所得税总额的一定比例返还企业，用于该企业技术开发机构的自身发展，具体比例由同级财政部门规定。
+
+[第 19 条 · 企业科研技术开发机构返还所涉地方所得税门槛 · 查看 Lean 形式化](郑州市科学技术投入条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业科研技术开发机构返还所涉地方所得税门槛。实行返还的税额门槛为当年上缴地方所得税严格超过二十万元。金额以元计，机构身份作为独立输入。 -/
+def qualifiesForTaxRefund (enterpriseRdInstitution : Bool) (localIncomeTaxYuan : Nat) : Prop :=
+  enterpriseRdInstitution = true ∧ 200000 < localIncomeTaxYuan
+
+theorem taxRefundExcludesThreshold (enterpriseRdInstitution : Bool) :
+    ¬ qualifiesForTaxRefund enterpriseRdInstitution 200000 := by
+  intro h
+  exact (Nat.lt_irrefl 200000) h.2
+
+example : qualifiesForTaxRefund true 200001 := by
+  unfold qualifiesForTaxRefund
+  decide
+example : ¬ qualifiesForTaxRefund false 200001 := by
+  unfold qualifiesForTaxRefund
+  decide
+example : ¬ qualifiesForTaxRefund true 199999 := by
+  unfold qualifiesForTaxRefund
+  decide
+```
+
+</details>
 
 ### [郑州市轨道交通条例](https://www.zzrd.gov.cn/law/show.aspx?nid=101)
 
@@ -72,6 +149,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [郑州市科学技术投入条例](原文/郑州市科学技术投入条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c8f86209cf) | 40 | [17](郑州市科学技术投入条例.lean#L11) · [19](郑州市科学技术投入条例.lean#L47) |
 | [郑州市轨道交通条例](原文/郑州市轨道交通条例.md) | [法源](https://www.zzrd.gov.cn/law/show.aspx?nid=101) | 63 | [35](郑州市轨道交通条例.lean#L11) |
 | [郑州商代都城遗址保护条例](原文/郑州商代都城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b9cd4105938bf) | 33 | [第 4 条 · 义务](行为规范001.lean#L118) · [第 7 条 · 义务](行为规范001.lean#L122) · [第 13 条 · 禁止行为](条文补录001.lean#L14) · [第 16 条 · 义务](行为规范001.lean#L126) · [第 17 条 · 义务](行为规范001.lean#L130) · [第 18 条 · 义务](行为规范001.lean#L134) · [第 19 条 · 义务](行为规范001.lean#L138) · [第 22 条 · 义务](行为规范001.lean#L142) · [第 24 条 · 义务](行为规范001.lean#L146) · [第 28 条 · 义务](行为规范001.lean#L150) · [第 30 条 · 罚款区间](数值规则.lean#L11) · [第 33 条 · 施行日](条文补录001.lean#L33) |
 | [郑州市不动产登记服务条例](原文/郑州市不动产登记服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d8254f018210f19a222918) | 31 | [第 6 条 · 义务](行为规范001.lean#L157) · [第 9 条 · 任一情形](条文补录001.lean#L46) · [第 13 条 · 列举情形之一](条文补录301.lean#L30) · [第 18 条 · 义务](行为规范001.lean#L161) · [第 19 条 · 义务](行为规范001.lean#L165) · [第 22 条 · 义务](行为规范001.lean#L169) |
@@ -137,4 +215,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [郑州市集会游行示威规定](原文/郑州市集会游行示威规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612844c35b042d) | 37 | [第 3 条 · 义务](行为规范001.lean#L1152) · [第 10 条 · 分项义务](条文补录301.lean#L1333) · [第 14 条 · 任一情形](条文补录002.lean#L282) · [第 15 条 · 任一情形](条文补录002.lean#L301) · [第 16 条 · 期限余量](数值规则.lean#L617) · [第 20 条 · 禁止](行为规范001.lean#L1156) · [第 23 条 · 任一情形](条文补录002.lean#L318) · [第 28 条 · 禁止行为](条文补录002.lean#L335) |
 | [郑州市预防职务犯罪条例](原文/郑州市预防职务犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e9dabf2944) | 28 | [第 6 条 · 义务](行为规范001.lean#L1163) · [第 9 条 · 分项义务](条文补录301.lean#L1356) · [第 10 条 · 义务](行为规范001.lean#L1167) · [第 11 条 · 分项义务](条文补录301.lean#L1380) · [第 16 条 · 义务](行为规范001.lean#L1171) · [第 19 条 · 期限余量](数值规则.lean#L630) · [第 23 条 · 义务](行为规范001.lean#L1175) |
 | [郑州市高效能社会治理网格化服务管理条例](原文/郑州市高效能社会治理网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dbd3ee0d60737) | 44 | [第 2 条 · 地域和事项](条文补录301.lean#L1404) · [第 20 条 · 禁止行为](条文补录002.lean#L357) · [第 23 条 · 义务](行为规范001.lean#L1182) · [第 26 条 · 义务](行为规范001.lean#L1186) · [第 28 条 · 义务](行为规范001.lean#L1190) · [第 44 条 · 施行日](条文补录002.lean#L375) |
-| [郑州市科学技术投入条例](原文/郑州市科学技术投入条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c8f86209cf) | 40 | — |

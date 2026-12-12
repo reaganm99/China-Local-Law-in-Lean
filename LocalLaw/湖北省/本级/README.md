@@ -2,7 +2,7 @@
 
 [返回湖北省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **209 件**。其中 196 件合计 **8,909 条**，13 件条数待核。已开始 194 件，含 2726 条规则和 41 条施行日。
+候选 **209 件**。其中 196 件合计 **8,909 条**，13 件条数待核。已开始 196 件，含 2730 条规则和 41 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,80 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [东湖国家自主创新示范区条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a040ce95767d61)
+
+索引公布日 2026-07-30，施行日 2026-08-15。
+
+> 第七条　管委会按照精简、统一、效能的原则，在省、市机构编制管理部门核定的机构总数内，自主设立、调整工作机构，并报省、市机构编制管理部门备案。
+> 除法律、行政法规规定外，省、市人民政府有关部门在示范区内不再设立派出机构。依法设立的派出机构应当接受管委会的组织协调。
+
+[第 7 条 · 第一款，管委会自主设立、调整工作机构的总量和备案 · 查看 Lean 形式化](东湖国家自主创新示范区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，管委会自主设立、调整工作机构的总量和备案。设立或调整后的机构总数应在省、市机构编制管理部门核定的总数以内，并向两级机构编制管理部门备案。 -/
+def institutionCountAndFilingMet (total cap : Nat)
+    (provincialFiling municipalFiling : Prop) : Prop :=
+  total ≤ cap ∧ provincialFiling ∧ municipalFiling
+
+theorem atInstitutionCapRequiresBothFilings (cap : Nat) (p m : Prop) :
+    institutionCountAndFilingMet cap cap p m ↔ p ∧ m := by
+  simp [institutionCountAndFilingMet]
+
+example : institutionCountAndFilingMet 5 5 True True := by
+  simp [institutionCountAndFilingMet]
+
+example : ¬ institutionCountAndFilingMet 6 5 True True := by
+  unfold institutionCountAndFilingMet
+  decide
+
+example : ¬ institutionCountAndFilingMet 5 5 True False := by
+  simp [institutionCountAndFilingMet]
+```
+
+</details>
+
+> 第四十七条　示范区进行的创新活动，未能实现预期效果，但同时符合以下情形的，免予追究相关人员的责任：
+> （一）创新方案的制定和实施不违反法律、法规规定；
+> （二）相关人员履行了勤勉尽责义务；
+> （三）未非法谋取私利，未恶意串通损害公共利益和他人合法权益。
+
+[第 47 条 · 未实现预期效果的示范区创新活动的免责条件 · 查看 Lean 形式化](东湖国家自主创新示范区条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未实现预期效果的示范区创新活动的免责条件。活动在示范区进行且未实现预期效果时，方案制定和实施均须合法，人员须勤勉尽责，且无非法谋取私利和恶意串通损害公共利益和他人合法权益的情形。 -/
+def innovationExemptionApplies
+    (inZone missedExpectedResult lawfulDesign lawfulImplementation diligent
+      unlawfulPrivateGain maliciousHarmfulCollusion : Prop) : Prop :=
+  inZone ∧ missedExpectedResult ∧ lawfulDesign ∧ lawfulImplementation ∧ diligent ∧
+    ¬ unlawfulPrivateGain ∧ ¬ maliciousHarmfulCollusion
+
+theorem maliciousCollusionPrecludesExemption
+    (inZone missedExpectedResult lawfulDesign lawfulImplementation diligent
+      unlawfulPrivateGain maliciousHarmfulCollusion : Prop)
+    (collusion : maliciousHarmfulCollusion) :
+    ¬ innovationExemptionApplies inZone missedExpectedResult lawfulDesign
+      lawfulImplementation diligent unlawfulPrivateGain maliciousHarmfulCollusion := by
+  intro exemption
+  exact exemption.2.2.2.2.2.2 collusion
+
+example : innovationExemptionApplies True True True True True False False := by
+  simp [innovationExemptionApplies]
+
+example : ¬ innovationExemptionApplies True True True False True False False := by
+  simp [innovationExemptionApplies]
+
+example : ¬ innovationExemptionApplies True True True True True False True := by
+  simp [innovationExemptionApplies]
+```
+
+</details>
 
 ### [湖北省人口与计划生育条例](https://www.hbqj.gov.cn/srlzyhshbzj/zfxxgk/zc/bbmwj_1/202511/t20251105_5805442.html)
 
@@ -44,13 +118,89 @@ example : balance 11 = 0 ∧ exceeds 11 = true := by decide
 
 </details>
 
+### [湖北省各级人民代表大会代表补选办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286395e5229c)
+
+索引公布日 2015-09-23。
+
+> 第四条　补选代表的代表候选人，可以由各政党、各人民团体联合或者单独提名推荐；也可以由选民或代表十人以上联名推荐。
+> 县级以上地方各级人民代表大会常务委员会补选上一级人民代表大会的代表时，各政党、各人民团体可以联合或者单独推荐代表候选人；省、自治州、设区的市人民代表大会常务委员会组成人员五人以上，县级人民代表大会常务委员会组成人员三人以上，也可以联名推荐代表候选人。
+> 推荐者应当向选民、代表或常务委员会组成人员介绍代表候选人的情况。
+
+[第 4 条 · 补选代表候选人的联名推荐 · 查看 Lean 形式化](湖北省各级人民代表大会代表补选办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 补选代表候选人的联名推荐。选民或代表联名的最低人数为十人；常委会补选上一级代表时，县级常委会组成人员最低三人，省、自治州、设区的市常委会组成人员最低五人。 -/
+def voterOrDelegateJointNomination (signers : Nat) : Bool :=
+  decide (10 ≤ signers)
+
+inductive StandingCommitteeLevel where
+  | county | province | autonomousPrefecture | cityWithDistricts
+
+def committeeJointNomination (level : StandingCommitteeLevel) (signers : Nat) : Bool :=
+  match level with
+  | .county => decide (3 ≤ signers)
+  | .province | .autonomousPrefecture | .cityWithDistricts => decide (5 ≤ signers)
+
+theorem jointNominationThresholds (signers : Nat) :
+    (committeeJointNomination .county signers = true ↔ 3 ≤ signers) ∧
+    (committeeJointNomination .province signers = true ↔ 5 ≤ signers) ∧
+    (committeeJointNomination .autonomousPrefecture signers = true ↔ 5 ≤ signers) ∧
+    (committeeJointNomination .cityWithDistricts signers = true ↔ 5 ≤ signers) := by
+  simp [committeeJointNomination]
+
+example : voterOrDelegateJointNomination 10 = true ∧
+    committeeJointNomination .county 3 = true := by decide
+example : voterOrDelegateJointNomination 9 = false ∧
+    committeeJointNomination .cityWithDistricts 4 = false := by decide
+```
+
+</details>
+
+> 第六条　补选县、乡两级人民代表大会代表时，原选区应当重新核对选民名单，对选民变动情况进行补正，在选举日的十五日前予以公告。
+> 代表候选人名单在选举日的十日以前公布。经民主协商后，在选举日三日前公布正式代表候选人名单。如果所提名的代表候选人数与应选代表名额相等的，也可以在选举日的三日前一次公布正式代表候选人名单。
+
+[第 6 条 · 县、乡两级人大补选的名单公告 · 查看 Lean 形式化](湖北省各级人民代表大会代表补选办法.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县、乡两级人大补选的名单公告。选民名单核对补正后的公告提前至少十五日；通常提前至少十日公布候选人名单，民主协商后提前至少三日公布正式名单。提名人数与应选名额相等时，可以提前至少三日一次公布正式名单。 -/
+def voterListTimely (daysBeforeElection : Nat) : Bool :=
+  decide (15 ≤ daysBeforeElection)
+
+def regularCandidatePublication
+    (initialDays finalDays : Nat) (consultationCompletedBeforeFinal : Bool) : Bool :=
+  decide (10 ≤ initialDays ∧ 3 ≤ finalDays) && consultationCompletedBeforeFinal
+
+def singleCandidatePublication (nominated seats finalDays : Nat) : Bool :=
+  decide (nominated = seats ∧ 3 ≤ finalDays)
+
+theorem singlePublicationConditions (nominated seats finalDays : Nat) :
+    singleCandidatePublication nominated seats finalDays = true ↔
+      nominated = seats ∧ 3 ≤ finalDays := by
+  simp [singleCandidatePublication]
+
+example : voterListTimely 15 = true ∧ regularCandidatePublication 10 3 true = true ∧
+    singleCandidatePublication 2 2 3 = true := by decide
+example : voterListTimely 14 = false ∧ regularCandidatePublication 10 3 false = false ∧
+    singleCandidatePublication 3 2 3 = false ∧ singleCandidatePublication 2 2 2 = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [东湖国家自主创新示范区条例](原文/东湖国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a040ce95767d61) | 49 | [7](东湖国家自主创新示范区条例.lean#L11) · [47](东湖国家自主创新示范区条例.lean#L35) |
 | [湖北省人口与计划生育条例](原文/湖北省人口与计划生育条例.md) | [法源](https://www.hbqj.gov.cn/srlzyhshbzj/zfxxgk/zc/bbmwj_1/202511/t20251105_5805442.html) | 43 | [31](湖北省人口与计划生育条例.lean#L16) |
+| [湖北省各级人民代表大会代表补选办法](原文/湖北省各级人民代表大会代表补选办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286395e5229c) | 13 | [4](湖北省各级人民代表大会代表补选办法.lean#L11) · [6](湖北省各级人民代表大会代表补选办法.lean#L41) |
 | [中国（湖北）自由贸易试验区条例](原文/中国（湖北）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec0185528515564f2a) | 69 | [第 8 条 · 分项义务](条文补录301.lean#L14) · [第 56 条 · 义务](行为规范001.lean#L12) |
 | [湖北省专利条例](原文/湖北省专利条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282eb55d721f) | 54 | [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 4 条 · 义务](行为规范001.lean#L1062) · [第 9 条 · 义务](行为规范001.lean#L1066) · [第 17 条 · 义务](行为规范001.lean#L1070) · [第 20 条 · 义务](行为规范001.lean#L1074) · [第 21 条 · 义务](行为规范001.lean#L1078) · [第 23 条 · 义务](行为规范001.lean#L1082) · [第 24 条 · 义务](行为规范001.lean#L1086) · [第 25 条 · 义务](行为规范001.lean#L1090) · [第 27 条 · 全部条件](条文补录001.lean#L14) · [第 28 条 · 义务](行为规范001.lean#L1094) · [第 29 条 · 期限余量](数值规则.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L1098) · [第 34 条 · 义务](行为规范001.lean#L1102) · [第 39 条 · 义务](行为规范001.lean#L1106) · [第 40 条 · 义务](行为规范001.lean#L1110) · [第 43 条 · 义务](行为规范001.lean#L1114) · [第 44 条 · 义务](行为规范001.lean#L1118) · [第 45 条 · 义务](行为规范001.lean#L1122) · [第 46 条 · 义务](行为规范001.lean#L1126) · [第 47 条 · 义务](行为规范001.lean#L1130) · [第 49 条 · 罚款区间](条文补录001.lean#L31) · [第 50 条 · 罚款区间](条文补录001.lean#L46) · [第 51 条 · 罚款区间](条文补录001.lean#L59) |
 | [湖北省中医药条例](原文/湖北省中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818160c35a01816128d4630387) | 60 | [第 4 条 · 义务](行为规范002.lean#L12) · [第 7 条 · 义务](行为规范002.lean#L16) · [第 11 条 · 义务](行为规范002.lean#L20) · [第 12 条 · 义务](行为规范002.lean#L24) · [第 15 条 · 义务](行为规范002.lean#L28) · [第 16 条 · 数量下限](条文补录101.lean#L13) · [第 17 条 · 义务](行为规范002.lean#L32) · [第 19 条 · 义务](行为规范002.lean#L36) · [第 20 条 · 义务](行为规范002.lean#L40) · [第 22 条 · 义务](行为规范002.lean#L44) · [第 23 条 · 义务](行为规范002.lean#L48) · [第 25 条 · 义务](行为规范002.lean#L52) · [第 27 条 · 义务](行为规范002.lean#L56) · [第 29 条 · 义务](行为规范002.lean#L60) · [第 32 条 · 义务](行为规范002.lean#L64) · [第 33 条 · 义务](行为规范002.lean#L68) · [第 34 条 · 义务](行为规范002.lean#L72) · [第 35 条 · 义务](行为规范002.lean#L76) · [第 38 条 · 义务](行为规范002.lean#L80) · [第 39 条 · 义务](行为规范002.lean#L84) · [第 40 条 · 义务](行为规范002.lean#L88) · [第 41 条 · 义务](行为规范002.lean#L92) · [第 43 条 · 义务](行为规范002.lean#L96) · [第 46 条 · 义务](行为规范002.lean#L100) · [第 47 条 · 义务](行为规范002.lean#L104) · [第 48 条 · 义务](行为规范002.lean#L108) · [第 49 条 · 义务](行为规范002.lean#L112) · [第 50 条 · 义务](行为规范002.lean#L116) · [第 52 条 · 义务](行为规范002.lean#L120) · [第 53 条 · 义务](行为规范002.lean#L124) · [第 57 条 · 任一情形](条文补录001.lean#L73) · [第 58 条 · 罚款区间](数值规则.lean#L28) |
@@ -244,7 +394,6 @@ example : balance 11 = 0 ∧ exceeds 11 = true := by decide
 | [湖北省食品安全条例](原文/湖北省食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a040daa5e57e73) | 86 | [第 4 条 · 义务](行为规范008.lean#L151) · [第 9 条 · 义务](行为规范008.lean#L155) · [第 12 条 · 数量下限](条文补录101.lean#L1940) · [第 13 条 · 数量下限](条文补录101.lean#L1953) · [第 14 条 · 日数余量](条文补录003.lean#L973) · [第 29 条 · 分项义务](条文补录303.lean#L163) · [第 37 条 · 数量下限](条文补录101.lean#L1966) · [第 39 条 · 义务](行为规范008.lean#L159) · [第 46 条 · 义务](行为规范008.lean#L163) · [第 47 条 · 全部条件](条文补录003.lean#L986) · [第 50 条 · 义务](行为规范008.lean#L167) · [第 54 条 · 义务](行为规范008.lean#L171) · [第 55 条 · 义务](行为规范008.lean#L175) · [第 59 条 · 义务](行为规范008.lean#L179) · [第 61 条 · 义务](行为规范008.lean#L183) · [第 62 条 · 义务](行为规范008.lean#L187) · [第 66 条 · 义务](行为规范008.lean#L191) · [第 67 条 · 义务](行为规范008.lean#L195) · [第 73 条 · 罚款区间](条文补录003.lean#L1006) · [第 74 条 · 罚款区间](条文补录003.lean#L1019) · [第 75 条 · 罚款区间](条文补录003.lean#L1032) · [第 76 条 · 罚款区间](条文补录003.lean#L1045) · [第 77 条 · 罚款区间](数值规则.lean#L1936) · [第 78 条 · 罚款区间](条文补录003.lean#L1058) · [第 79 条 · 罚款区间](条文补录003.lean#L1072) · [第 80 条 · 罚款区间](条文补录003.lean#L1086) |
 | [湖北省高速公路管理条例](原文/湖北省高速公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855288326e261f) | 52 | [第 2 条 · 地域和事项](条文补录303.lean#L185) · [第 6 条 · 义务](行为规范008.lean#L202) · [第 14 条 · 义务](行为规范008.lean#L206) · [第 17 条 · 提前量](条文补录101.lean#L1979) · [第 21 条 · 义务](行为规范008.lean#L210) · [第 22 条 · 义务](行为规范008.lean#L214) · [第 23 条 · 义务](行为规范008.lean#L218) · [第 25 条 · 义务](行为规范008.lean#L222) · [第 27 条 · 义务](行为规范008.lean#L226) · [第 28 条 · 义务](行为规范008.lean#L230) · [第 46 条 · 罚款区间](条文补录003.lean#L1108) · [第 47 条 · 罚款区间](条文补录003.lean#L1126) · [第 48 条 · 罚款区间](条文补录003.lean#L1139) · [第 49 条 · 罚款区间](数值规则.lean#L1949) · [第 50 条 · 任一情形](条文补录003.lean#L1152) |
 | [神农架国家公园保护条例](原文/神农架国家公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a040dc70db52a1) | 62 | [第 5 条 · 义务](行为规范008.lean#L237) · [第 6 条 · 义务](行为规范008.lean#L241) · [第 18 条 · 义务](行为规范008.lean#L245) · [第 21 条 · 义务](行为规范008.lean#L249) · [第 22 条 · 义务](行为规范008.lean#L253) · [第 23 条 · 义务](行为规范008.lean#L257) · [第 24 条 · 义务](行为规范008.lean#L261) · [第 25 条 · 义务](行为规范008.lean#L265) · [第 26 条 · 义务](行为规范008.lean#L269) · [第 27 条 · 义务](行为规范008.lean#L273) · [第 28 条 · 义务](行为规范008.lean#L277) · [第 29 条 · 义务](行为规范008.lean#L281) · [第 32 条 · 分项义务](条文补录303.lean#L201) · [第 35 条 · 义务](行为规范008.lean#L285) · [第 39 条 · 义务](行为规范008.lean#L289) · [第 40 条 · 义务](行为规范008.lean#L293) · [第 43 条 · 义务](行为规范008.lean#L297) · [第 45 条 · 义务](行为规范008.lean#L301) · [第 46 条 · 义务](行为规范008.lean#L305) · [第 49 条 · 义务](行为规范008.lean#L309) · [第 51 条 · 义务](行为规范008.lean#L313) · [第 54 条 · 义务](行为规范008.lean#L317) · [第 58 条 · 罚款区间](条文补录003.lean#L1173) · [第 59 条 · 罚款区间](数值规则.lean#L1962) · [第 60 条 · 罚款区间](条文补录003.lean#L1187) · [第 61 条 · 罚款区间](条文补录003.lean#L1204) |
-| [东湖国家自主创新示范区条例](原文/东湖国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a040ce95767d61) | 49 | — |
 | [湖北省人大常委会关于政府规章设定行政处罚罚款限额的规定](原文/湖北省人大常委会关于政府规章设定行政处罚罚款限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98341018063b3d96d5fc7) | 待核 | — |
 | [湖北省人民代表大会常务委员会关于加强对司法工作监督的决定](原文/湖北省人民代表大会常务委员会关于加强对司法工作监督的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d7ab070bc) | 待核 | — |
 | [湖北省人民代表大会常务委员会关于加强检察公益诉讼工作的决定](原文/湖北省人民代表大会常务委员会关于加强检察公益诉讼工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cc1b93b714567) | 待核 | — |
@@ -257,5 +406,4 @@ example : balance 11 = 0 ∧ exceeds 11 = true := by decide
 | [湖北省人民代表大会常务委员会关于进一步加强人民法院执行工作的决定](原文/湖北省人民代表大会常务委员会关于进一步加强人民法院执行工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f98ec83a4c) | 待核 | — |
 | [湖北省人民代表大会常务委员会关于进一步推进预算绩效管理的决定](原文/湖北省人民代表大会常务委员会关于进一步推进预算绩效管理的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d7e2870c0) | 待核 | — |
 | [湖北省历史文化名城名镇名村保护条例](原文/湖北省历史文化名城名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a11ea784402cf3) | 待核 | — |
-| [湖北省各级人民代表大会代表补选办法](原文/湖北省各级人民代表大会代表补选办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286395e5229c) | 13 | — |
 | [湖北省国家工作人员宪法宣誓组织办法](原文/湖北省国家工作人员宪法宣誓组织办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601656b76f121096f) | 待核 | — |

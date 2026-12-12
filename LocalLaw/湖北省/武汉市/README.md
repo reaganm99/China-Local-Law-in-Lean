@@ -2,7 +2,7 @@
 
 [返回湖北省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **98 件**。其中 97 件合计 **4,226 条**，1 件条数待核。已开始 96 件，含 983 条规则和 25 条施行日。
+候选 **98 件**。其中 97 件合计 **4,226 条**，1 件条数待核。已开始 97 件，含 985 条规则和 25 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -56,6 +56,72 @@ example : ¬ meets ⟨6, 4, 3⟩ ⟨600, 400, 300⟩ true false := by
 
 </details>
 
+### [武汉市档案管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbbe8304242f)
+
+索引公布日 2019-08-14，施行日 2019-08-14。
+
+> 第七条　从事档案工作的人员，应经档案专业培训考核，取得岗位资格证书。
+> 档案工作人员变动时，应按有关规定办理交接手续。
+> 从事档案整理、评估、咨询等中介服务的机构，应当报档案行政管理部门备案。
+
+[第 7 条 · 档案工作人员的岗位条件及变动交接 · 查看 Lean 形式化](武汉市档案管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案工作人员的岗位条件及变动交接。从事档案工作须经档案专业培训考核并取得岗位资格证书；工作人员变动时须按规定办理交接。 -/
+def staffRequirementsMet (professionalAssessment certified staffChanged handoverCompleted : Bool) : Bool :=
+  professionalAssessment && certified && (!staffChanged || handoverCompleted)
+
+theorem certifiedStaffRequirements (professionalAssessment staffChanged handoverCompleted : Bool) :
+    staffRequirementsMet professionalAssessment true staffChanged handoverCompleted =
+      (professionalAssessment && (!staffChanged || handoverCompleted)) := by
+  cases professionalAssessment <;> rfl
+
+example : staffRequirementsMet true true true true = true := by decide
+example : staffRequirementsMet true true true false = false := by decide
+example : staffRequirementsMet true true false false = true := by decide
+example : staffRequirementsMet false true false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　中华人民共和国公民和组织，持有介绍信或工作证，身份 证等合法证明，可以利用已开放的档案。
+> 外国人或者外国组织利用已开放的档案，须经市有关主管部门介绍以及保存该档案的档 案馆同意。
+> 机关、团体、企业事业单位和其他组织及中国公民利用档案馆保存的未开放的档案，须 经保存该档案的档案馆同意，必要时还须经有关的档案行政管理部门同意。
+
+[第 21 条 · 档案开放状态与不同利用主体的条件 · 查看 Lean 形式化](武汉市档案管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案开放状态与不同利用主体的条件。境内公民和组织利用已开放档案可凭合法证明；外国人或外国组织利用已开放档案须有市有关主管部门介绍及保管档案馆同意。条文所列境内主体利用未开放档案须经保管档案馆同意，必要时须再获有关档案行政管理部门同意。 -/
+inductive AccessRoute where
+  | domesticOpen
+  | foreignOpen
+  | domesticUnopened
+
+def accessConditionsMet (route : AccessRoute)
+    (lawfulProof municipalIntroduction archiveConsent additionalConsentRequired administrativeConsent : Bool) : Bool :=
+  match route with
+  | .domesticOpen => lawfulProof
+  | .foreignOpen => municipalIntroduction && archiveConsent
+  | .domesticUnopened => archiveConsent && (!additionalConsentRequired || administrativeConsent)
+
+theorem unopenedAdditionalApproval (proof introduction administrativeConsent : Bool) :
+    accessConditionsMet .domesticUnopened proof introduction true true administrativeConsent =
+      administrativeConsent := by rfl
+
+example : accessConditionsMet .domesticOpen true false false false false = true := by decide
+example : accessConditionsMet .foreignOpen true true false false false = false := by decide
+example : accessConditionsMet .domesticUnopened false false true false false = true := by decide
+example : accessConditionsMet .domesticUnopened false false true true false = false := by decide
+```
+
+</details>
+
 ### [武汉市知识产权促进和保护条例](https://flk.npc.gov.cn/detail?id=ff8081819dfcb2df019e1b239cac21bb)
 
 索引公布日 2026-04-23。
@@ -88,6 +154,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [武汉市既有住宅加装电梯条例](原文/武汉市既有住宅加装电梯条例.md) | [法源](https://zgj.wuhan.gov.cn/xxgk/zcfgyjd_1/qtzdgkwj/202601/t20260126_2718333.shtml) | 35 | [7](武汉市既有住宅加装电梯条例.lean#L15) |
+| [武汉市档案管理条例](原文/武汉市档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbbe8304242f) | 27 | [7](武汉市档案管理条例.lean#L11) · [21](武汉市档案管理条例.lean#L31) |
 | [武汉东湖风景名胜区条例](原文/武汉东湖风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0478eb3c2077c) | 54 | [第 4 条 · 义务](行为规范001.lean#L122) · [第 17 条 · 分项义务](条文补录301.lean#L14) · [第 21 条 · 禁止](行为规范001.lean#L126) · [第 23 条 · 义务](行为规范001.lean#L130) · [第 26 条 · 义务](行为规范001.lean#L134) · [第 27 条 · 义务](行为规范001.lean#L138) · [第 32 条 · 禁止](行为规范001.lean#L142) · [第 42 条 · 义务](行为规范001.lean#L146) · [第 44 条 · 义务](行为规范001.lean#L150) · [第 51 条 · 罚款区间](数值规则.lean#L11) · [第 53 条 · 任一情形](条文补录001.lean#L14) |
 | [武汉住房公积金管理条例](原文/武汉住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178621986b30712) | 50 | [第 6 条 · 义务](行为规范001.lean#L157) · [第 9 条 · 数量上限](条文补录101.lean#L13) · [第 11 条 · 任一情形](条文补录001.lean#L31) · [第 12 条 · 任一情形](条文补录001.lean#L50) · [第 14 条 · 日数余量](条文补录001.lean#L70) · [第 18 条 · 期限余量](数值规则.lean#L32) · [第 31 条 · 义务](行为规范001.lean#L161) · [第 33 条 · 义务](行为规范001.lean#L165) · [第 34 条 · 禁止行为](条文补录001.lean#L84) · [第 36 条 · 日数余量](条文补录001.lean#L103) · [第 40 条 · 罚款区间](条文补录001.lean#L118) |
 | [武汉市专利管理条例](原文/武汉市专利管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801785e71ac6902cd) | 27 | [第 7 条 · 义务](行为规范001.lean#L172) · [第 9 条 · 任一情形](条文补录001.lean#L131) · [第 10 条 · 义务](行为规范001.lean#L176) · [第 17 条 · 义务](行为规范001.lean#L180) · [第 24 条 · 罚款区间](数值规则.lean#L45) |
@@ -184,4 +251,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [武汉市鼓励和保护台湾同胞投资办法](原文/武汉市鼓励和保护台湾同胞投资办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612804915c4630) | 38 | [第 9 条 · 期限余量](数值规则.lean#L986) · [第 10 条 · 义务](行为规范002.lean#L1008) · [第 31 条 · 义务](行为规范002.lean#L1012) · [第 34 条 · 日数余量](条文补录002.lean#L1727) |
 | [武汉经济技术开发区条例](原文/武汉经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178621c60d30770) | 41 | [第 34 条 · 数量上限](条文补录101.lean#L799) |
 | [武汉市执法责任制工作条例](原文/武汉市执法责任制工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017862e9bb0e0c19) | 待核 | — |
-| [武汉市档案管理条例](原文/武汉市档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbbe8304242f) | 27 | — |

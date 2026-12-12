@@ -2,7 +2,7 @@
 
 [返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **244 件**。其中 218 件合计 **10,277 条**，26 件条数待核。已开始 214 件，含 3125 条规则和 47 条施行日。
+候选 **244 件**。其中 218 件合计 **10,277 条**，26 件条数待核。已开始 217 件，含 3131 条规则和 47 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -38,6 +38,198 @@ example : marriageDays 3 false = 21 ∧ marriageDays 3 true = 28 := by decide
 
 </details>
 
+### [河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168ffe8e4f7143e)
+
+国家库快照版本 2c90e5b9688824190168ffe8e4f7143e。
+
+> 第四条　代表提出的建议、批评和意见，在省人民代表大会会议期间，由大会秘书处按其内容，分别交有关机关、组织研究办理，并负责答复代表；在闭会期间，由省人大常委会代表工作机构负责交办。
+> 承办单位收到代表建议、批评和意见后，对不属于本单位办理的，十日内退回交办机关，由交办机关重新确定承办单位。各承办单位不得自行转交。
+
+[第 4 条 · 收件后的交办权限核对 · 查看 Lean 形式化](河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收件后的交办权限核对。不属本单位办理的，十日内退回交办机关，由交办机关重新确定承办单位，禁止自行转交。 -/
+def validReturn (outsideAssignment returnedToAssigningBody selfTransferred : Bool)
+    (elapsedDays : Nat) : Bool :=
+  outsideAssignment && returnedToAssigningBody && !selfTransferred && decide (elapsedDays ≤ 10)
+
+theorem returnRequirements (days : Nat) :
+    validReturn true true false days = true ↔ days ≤ 10 := by
+  simp [validReturn]
+
+example : validReturn true true false 10 = true := by decide
+example : validReturn true true false 11 = false := by decide
+example : validReturn true true true 5 = false := by decide
+```
+
+</details>
+
+> 第八条　承办单位收到代表建议、批评和意见后，应及时研究办理，并在三个月内办理完毕并答复代表；个别情况复杂，三个月内无法办完的，应在限期内向代表解释清楚，至迟在六个月内办理完毕并答复代表。
+
+[第 8 条 · 代表建议、批评和意见的办理及答复期限 · 查看 Lean 形式化](河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表建议、批评和意见的办理及答复期限。通常三个月内办完并答复。个别复杂且三个月无法办完的，须限期内向代表解释，并至迟六个月办完并答复。 -/
+def meetsReplyDeadline (complex unableWithinThree explainedWithinLimit : Bool)
+    (completionMonths replyMonths : Nat) : Bool :=
+  (decide (completionMonths ≤ 3) && decide (replyMonths ≤ 3)) ||
+    (complex && unableWithinThree && explainedWithinLimit &&
+      decide (completionMonths ≤ 6) && decide (replyMonths ≤ 6))
+
+theorem extendedDeadlineRequirements (completion reply : Nat)
+    (h : 3 < completion) :
+    meetsReplyDeadline true true true completion reply = true ↔
+      completion ≤ 6 ∧ reply ≤ 6 := by
+  have late : ¬ completion ≤ 3 := Nat.not_le_of_gt h
+  simp [meetsReplyDeadline, late]
+
+example : meetsReplyDeadline false false false 3 3 = true := by decide
+example : meetsReplyDeadline true true true 5 6 = true := by decide
+example : meetsReplyDeadline true true true 5 7 = false := by decide
+example : meetsReplyDeadline true true false 5 6 = false := by decide
+```
+
+</details>
+
+### [河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310194011abc4e0266)
+
+索引公布日 2024-11-29，施行日 2024-11-29。
+
+> 第五条　济源示范区人大工委实行民主集中制原则，充分发扬民主，集体行使职权。
+> 济源示范区人大工委会议由主任召集并主持。主任可以委托副主任主持会议。
+
+[第 5 条 · 会议召集和主持 · 查看 Lean 形式化](河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议召集和主持。主任召集并主持会议，可以委托副主任主持。 -/
+def validMeetingLeadership (directorConvenes directorPresides deputyPresides delegated : Bool) : Bool :=
+  directorConvenes && (directorPresides || (deputyPresides && delegated))
+
+theorem delegationAllowsDeputyToPreside (convenes : Bool) :
+    validMeetingLeadership convenes false true true = convenes := by
+  cases convenes <;> rfl
+
+example : validMeetingLeadership true false true true = true := by decide
+example : validMeetingLeadership true false true false = false := by decide
+example : validMeetingLeadership false false true true = false := by decide
+```
+
+</details>
+
+> 第八条　济源示范区人大工委结合本区域经济、社会发展需要，可以向省人大常委会提出制定在本区域内施行的地方性法规的项目建议，按照法定程序纳入省人大常委会立法计划。
+
+[第 8 条 · 地方性法规项目建议纳入立法计划 · 查看 Lean 形式化](河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方性法规项目建议纳入立法计划。结合本区域经济、社会发展需要提出在本区域内施行的地方性法规项目建议，纳入计划须按照法定程序。 -/
+def eligibleForPlanInclusion
+    (regionalDevelopmentNeed appliesWithinRegion statutoryProcedureFollowed : Bool) : Bool :=
+  regionalDevelopmentNeed && appliesWithinRegion && statutoryProcedureFollowed
+
+theorem inclusionRequiresStatutoryProcedure (need localScope : Bool) :
+    eligibleForPlanInclusion need localScope false = false := by
+  cases need <;> cases localScope <;> rfl
+
+example : eligibleForPlanInclusion true true true = true := by decide
+example : eligibleForPlanInclusion true true false = false := by decide
+example : eligibleForPlanInclusion true false true = false := by decide
+```
+
+</details>
+
+### [河南省国家工作人员宪法宣誓办法](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0164d4546a37067f)
+
+索引公布日 2018-06-04，施行日 2018-07-01。
+
+> 第二条　本省地方各级人民代表大会及县级以上各级人民代表大会常务委员会选举或者任命、决定任命、批准任命的国家工作人员，以及地方各级人民政府、监察委员会、人民法院、人民检察院任命的国家工作人员，在就职时应当公开进行宪法宣誓。
+
+[第 2 条 · 本省国家工作人员就职时的公开宪法宣誓 · 查看 Lean 形式化](河南省国家工作人员宪法宣誓办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本省国家工作人员就职时的公开宪法宣誓。区分机关类别和人员产生方式，判断就职环节是否要求公开宪法宣誓。 -/
+inductive OathAuthority where
+  | localCongress | countyOrHigherStandingCommittee | otherStandingCommittee
+  | localGovernment | localSupervisoryCommission | localCourt | localProcuratorate
+  deriving DecidableEq
+
+inductive EntryMethod where
+  | election | appointment | decisionToAppoint | approvalOfAppointment
+  deriving DecidableEq
+
+def publicOathRequired (authority : OathAuthority) (method : EntryMethod)
+    (stateWorker takingOffice : Bool) : Bool :=
+  stateWorker && takingOffice &&
+    (match authority with
+    | .localCongress | .countyOrHigherStandingCommittee => true
+    | .otherStandingCommittee => false
+    | .localGovernment | .localSupervisoryCommission | .localCourt |
+      .localProcuratorate => decide (method = .appointment))
+
+theorem courtRequiresAppointment :
+    publicOathRequired .localCourt .election true true = false ∧
+      publicOathRequired .localCourt .appointment true true = true := by decide
+
+example : publicOathRequired .countyOrHigherStandingCommittee .approvalOfAppointment true true = true := by decide
+example : publicOathRequired .otherStandingCommittee .approvalOfAppointment true true = false := by decide
+example : publicOathRequired .localCongress .election true false = false := by decide
+```
+
+</details>
+
+> 第八条　宣誓仪式可以采取单独宣誓或者集体宣誓的形式。单独宣誓时，宣誓人应当左手抚按《中华人民共和国宪法》，右手举拳，诵读誓词。集体宣誓时，由一人领誓，领誓人左手抚按《中华人民共和国宪法》，右手举拳，领诵誓词；其他宣誓人整齐排列，右手举拳，跟诵誓词。
+> 诵读誓词后，宣誓人报自己的姓名。
+> 宣誓人员应当着正装。
+> 宣誓场所应当庄重、严肃，悬挂中华人民共和国国旗或者国徽。
+> 宣誓仪式应当奏唱中华人民共和国国歌。
+
+[第 8 条 · 宪法宣誓仪式的动作、集体领誓人数与共同要求 · 查看 Lean 形式化](河南省国家工作人员宪法宣誓办法.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宪法宣誓仪式的动作、集体领誓人数与共同要求。单独宣誓检查宣誓人动作，集体宣誓检查一名领誓人和其余宣誓人动作，另检查诵读后报姓名、着装、场所、标志及国歌。 -/
+inductive OathForm where
+  | solo (leftOnConstitution rightFist readsText : Bool)
+  | collective (leaders : Nat) (leaderLeftOnConstitution leaderRightFist leaderReads
+      othersInOrder othersRightFist othersRepeat : Bool)
+
+def oathFormComplies : OathForm → Bool
+  | .solo left right reads => left && right && reads
+  | .collective leaders left right reads inOrder otherFists repeats =>
+      (leaders == 1) && left && right && reads && inOrder && otherFists && repeats
+
+def oathCeremonyComplies (form : OathForm)
+    (namesAfterRecital formalAttire solemnVenue flag emblem anthem : Bool) : Bool :=
+  oathFormComplies form && namesAfterRecital && formalAttire &&
+    solemnVenue && (flag || emblem) && anthem
+
+theorem collectiveRequiresExactlyOneLeader :
+    oathFormComplies (.collective 1 true true true true true true) = true ∧
+      oathFormComplies (.collective 2 true true true true true true) = false := by decide
+
+example : oathCeremonyComplies (.solo true true true) true true true false true true = true := by decide
+example : oathCeremonyComplies (.solo true true true) true true true false false true = false := by decide
+example : oathFormComplies (.collective 1 true true true false true true) = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -45,6 +237,9 @@ example : marriageDays 3 false = 21 ∧ marriageDays 3 true = 28 := by decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [河南省人口与计划生育条例](原文/河南省人口与计划生育条例.md) | [法源](https://sj.jiceng.zhengzhou.gov.cn/021005001/6544135.jhtml) | 42 | [25](河南省人口与计划生育条例.lean#L17) |
+| [河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法](原文/河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168ffe8e4f7143e) | 15 | [4](河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法.lean#L11) · [8](河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法.lean#L29) |
+| [河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例](原文/河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194011abc4e0266) | 13 | [5](河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例.lean#L11) · [8](河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例.lean#L28) |
+| [河南省国家工作人员宪法宣誓办法](原文/河南省国家工作人员宪法宣誓办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0164d4546a37067f) | 10 | [2](河南省国家工作人员宪法宣誓办法.lean#L11) · [8](河南省国家工作人员宪法宣誓办法.lean#L42) |
 | [中国（河南）自由贸易试验区条例](原文/中国（河南）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181798d7c3f01798e1229320262) | 62 | [第 7 条 · 义务](行为规范001.lean#L1083) · [第 14 条 · 义务](行为规范001.lean#L1087) · [第 34 条 · 义务](行为规范001.lean#L1091) · [第 62 条 · 施行日](条文补录001.lean#L14) |
 | [河南省《中华人民共和国集会游行示威法》实施办法](原文/河南省《中华人民共和国集会游行示威法》实施办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612837464776c6) | 38 | [第 8 条 · 任一情形](条文补录001.lean#L27) · [第 11 条 · 日数余量](条文补录001.lean#L43) · [第 12 条 · 列举情形之一](条文补录301.lean#L14) · [第 13 条 · 任一情形](条文补录001.lean#L57) · [第 14 条 · 期限余量](数值规则.lean#L11) · [第 17 条 · 禁止](行为规范001.lean#L1098) · [第 20 条 · 任一情形](条文补录001.lean#L74) · [第 26 条 · 分项义务](条文补录301.lean#L35) · [第 30 条 · 任一情形](条文补录001.lean#L91) · [第 33 条 · 日数余量](条文补录001.lean#L107) |
 | [河南省专利促进和保护条例](原文/河南省专利促进和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192acdd9e576c8f) | 43 | [第 4 条 · 义务](行为规范002.lean#L12) · [第 6 条 · 义务](行为规范002.lean#L16) · [第 7 条 · 义务](行为规范002.lean#L20) · [第 10 条 · 义务](行为规范002.lean#L24) · [第 12 条 · 义务](行为规范002.lean#L28) · [第 16 条 · 义务](行为规范002.lean#L32) · [第 18 条 · 比例下限](条文补录101.lean#L13) · [第 19 条 · 义务](行为规范002.lean#L36) · [第 22 条 · 义务](行为规范002.lean#L40) · [第 23 条 · 义务](行为规范002.lean#L44) · [第 29 条 · 义务](行为规范002.lean#L48) · [第 33 条 · 义务](行为规范002.lean#L52) · [第 36 条 · 义务](行为规范002.lean#L56) · [第 38 条 · 义务](行为规范002.lean#L60) · [第 40 条 · 罚款区间](数值规则.lean#L24) · [第 41 条 · 罚款区间](条文补录001.lean#L120) |
@@ -266,7 +461,6 @@ example : marriageDays 3 false = 21 ∧ marriageDays 3 true = 28 := by decide
 | [河南省人民代表大会常务委员会关于促进全民阅读的决定](原文/河南省人民代表大会常务委员会关于促进全民阅读的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a61f3610f05cf) | 待核 | — |
 | [河南省人民代表大会常务委员会关于促进河南省全面建成小康社会加快现代化建设的决议](原文/河南省人民代表大会常务委员会关于促进河南省全面建成小康社会加快现代化建设的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e4d1f323d8) | 待核 | — |
 | [河南省人民代表大会常务委员会关于全面加强生态环境保护  依法推动打好污染防治攻坚战  让中原更加出彩的决议](原文/河南省人民代表大会常务委员会关于全面加强生态环境保护%20%20依法推动打好污染防治攻坚战%20%20让中原更加出彩的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167f92ac856695b) | 待核 | — |
-| [河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法](原文/河南省人民代表大会常务委员会关于办理省人大代表建议、批评和意见的办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168ffe8e4f7143e) | 15 | — |
 | [河南省人民代表大会常务委员会关于加强基层文化设施建设有关问题的决议](原文/河南省人民代表大会常务委员会关于加强基层文化设施建设有关问题的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d365c91297) | 待核 | — |
 | [河南省人民代表大会常务委员会关于加强对司法工作监督的决议](原文/河南省人民代表大会常务委员会关于加强对司法工作监督的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128438f97030c) | 待核 | — |
 | [河南省人民代表大会常务委员会关于加强新形势下就业工作的决定](原文/河南省人民代表大会常务委员会关于加强新形势下就业工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d35d1e128f) | 待核 | — |
@@ -284,7 +478,5 @@ example : marriageDays 3 false = 21 ∧ marriageDays 3 true = 28 := by decide
 | [河南省人民代表大会常务委员会关于进一步加快我省旅游业发展的决议](原文/河南省人民代表大会常务委员会关于进一步加快我省旅游业发展的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127de43221d07) | 待核 | — |
 | [河南省人民代表大会常务委员会关于进一步学习和贯彻实施宪法的决定](原文/河南省人民代表大会常务委员会关于进一步学习和贯彻实施宪法的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb6f5c2b0e) | 待核 | — |
 | [河南省人民代表大会常务委员会关于郑州铁路运输中级人民法院，郑州、洛阳铁路运输法院和铁路运输检察院有关法官检察官职务任免问题的决定](原文/河南省人民代表大会常务委员会关于郑州铁路运输中级人民法院，郑州、洛阳铁路运输法院和铁路运输检察院有关法官检察官职务任免问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f40fc0341b) | 待核 | — |
-| [河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例](原文/河南省人民代表大会常务委员会济源产城融合示范区工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194011abc4e0266) | 13 | — |
-| [河南省国家工作人员宪法宣誓办法](原文/河南省国家工作人员宪法宣誓办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0164d4546a37067f) | 10 | — |
 | [河南省第六届人民代表大会关于进一步开展全民义务植树运动的决议](原文/河南省第六届人民代表大会关于进一步开展全民义务植树运动的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284769a3067f) | 待核 | — |
 | [河南省规章设定罚款限额规定](原文/河南省规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec13092bc6) | 5 | — |

@@ -221,15 +221,17 @@ def main():
         subprocess.run(['lake','build'],check=True)
         with tempfile.TemporaryDirectory() as d:
             # 分批检查依赖公理，避免在一个 Lean 文件里累积数万条命令。
+            # 每组复用一次全库导入，末组按剩余的登记定理数检查。
+            group_size=3500
             ordered=sorted(names)
             def audit(offset):
                 f=Path(d)/f'Audit{offset}.lean'
-                group=ordered[offset:offset+700]
+                group=ordered[offset:offset+group_size]
                 f.write_text('import LocalLaw\n'+''.join('#print axioms '+name+'\n' for name in group))
                 t=subprocess.run(['lake','env','lean',str(f)],capture_output=True,text=True)
                 require(t.returncode==0, t.stdout[-1400:]+t.stderr[-600:])
                 require(not re.search(r'sorryAx|ofReduceBool',t.stdout),'存在未经内核检查的证明')
             with ThreadPoolExecutor(max_workers=4) as pool:
-                list(pool.map(audit,range(0,len(ordered),700)))
+                list(pool.map(audit,range(0,len(ordered),group_size)))
             print(f'Lean 已核验 {len(names)} 个登记定理')
 if __name__=='__main__': main()

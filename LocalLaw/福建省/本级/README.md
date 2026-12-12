@@ -2,7 +2,7 @@
 
 [返回福建省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **259 件**。其中 227 件合计 **9,664 条**，32 件条数待核。已开始 221 件，含 2749 条规则和 62 条施行日。
+候选 **259 件**。其中 227 件合计 **9,664 条**，32 件条数待核。已开始 227 件，含 2762 条规则和 62 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -44,6 +44,417 @@ example : ¬ inRange 157 ∧ ¬ inRange 181 := by unfold inRange; decide
 
 </details>
 
+### [福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe8e7f3fba)
+
+国家库快照版本 4028abcc61277793016127fe8e7f3fba。
+
+> 第四条　实验区人大工委由主任、副主任、委员组成。
+> 实验区人大工委主任、副主任由省人大常委会主任会议提请省人大常委会任免。委员由实验区人大工委任免，并报省人大常委会备案。
+> 实验区人大工委主任、副主任、委员不得担任国家行政机关、审判机关或者检察机关的职务。
+
+[第 4 条 · 工委成员任职及任免 · 查看 Lean 形式化](福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工委成员任职及任免。主任、副主任、委员均不得兼任国家行政机关、审判机关或者检察机关职务。任免程序按职务区分。 -/
+inductive MemberRole where
+  | director
+  | deputy
+  | member
+
+def memberOfficeCompatible (administrative judicial procuratorial : Bool) : Bool :=
+  !(administrative || judicial || procuratorial)
+
+theorem member_office_compatibility (a j p : Bool) :
+    memberOfficeCompatible a j p = true ↔ a = false ∧ j = false ∧ p = false := by
+  cases a <;> cases j <;> cases p <;> decide
+
+def appointmentProcedureMet (role : MemberRole)
+    (submitted standingDecision committeeDecision filed : Bool) : Bool :=
+  match role with
+  | .director | .deputy => submitted && standingDecision
+  | .member => committeeDecision && filed
+
+theorem missing_filing_fails_for_member (submitted standingDecision committeeDecision : Bool) :
+    appointmentProcedureMet .member submitted standingDecision committeeDecision false = false := by
+  simp [appointmentProcedureMet]
+
+example : memberOfficeCompatible false false false = true := by decide
+example : memberOfficeCompatible false true false = false := by decide
+example : appointmentProcedureMet .deputy true true false false = true := by decide
+example : appointmentProcedureMet .director false true true true = false := by decide
+example : appointmentProcedureMet .member false false true true = true := by decide
+example : appointmentProcedureMet .member true true true false = false := by decide
+```
+
+</details>
+
+> 第五条　实验区人大工委讨论决定有关事项，实行民主集中制原则。
+> 实验区人大工委会议由主任召集，也可以由主任委托副主任召集。
+
+[第 5 条 · 实验区人大工委会议召集 · 查看 Lean 形式化](福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实验区人大工委会议召集。主任可召集会议，副主任须受主任委托才可召集会议。 -/
+inductive Convener where
+  | director
+  | deputy
+  | other
+
+def mayConvene (convener : Convener) (entrustedByDirector : Bool) : Bool :=
+  match convener with
+  | .director => true
+  | .deputy => entrustedByDirector
+  | .other => false
+
+theorem deputy_convenes_if_entrusted (entrusted : Bool) :
+    mayConvene .deputy entrusted = true ↔ entrusted = true := by
+  rfl
+
+example : mayConvene .director false = true := by decide
+example : mayConvene .deputy true = true := by decide
+example : mayConvene .deputy false = false := by decide
+example : mayConvene .other true = false := by decide
+```
+
+</details>
+
+### [福建省企业事业单位保卫工作责任条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127edeee32db4)
+
+国家库快照版本 4028abcc61277793016127edeee32db4。
+
+> 第二十七条　对单位职工的行政处分或者罚款，按《企业职工奖惩条例》规定执行。但在作出处罚决定前，应征求本单位工会的意见；作出处罚决定后，单位工会如有不同意见，可以要求复议，并可向上级工会和同级劳动管理机关反映。
+
+[第 27 条 · 单位职工的行政处分或者罚款涉及本单位工会的程序 · 查看 Lean 形式化](福建省企业事业单位保卫工作责任条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位职工的行政处分或者罚款涉及本单位工会的程序。作出处罚决定前应征求本单位工会意见；决定作出后，工会有不同意见的，可以要求复议，也可以向上级工会和同级劳动管理机关反映。 -/
+def unionConsultationRequired (decisionMade : Bool) : Bool :=
+  !decisionMade
+
+def unionMayRequestReconsideration (decisionMade unionDisagrees : Bool) : Bool :=
+  decisionMade && unionDisagrees
+
+def unionMayReportDisagreement (decisionMade unionDisagrees : Bool) : Bool :=
+  decisionMade && unionDisagrees
+
+theorem unionProceduresByDecisionStage (unionDisagrees : Bool) :
+    unionConsultationRequired false = true ∧
+    unionMayRequestReconsideration true unionDisagrees = unionDisagrees ∧
+    unionMayReportDisagreement true unionDisagrees = unionDisagrees := by
+  cases unionDisagrees <;> decide
+
+example : unionMayRequestReconsideration true true = true := by decide
+example : unionMayReportDisagreement true false = false := by decide
+example : unionMayRequestReconsideration false true = false := by decide
+example : unionConsultationRequired true = false := by decide
+```
+
+</details>
+
+### [福建省保护华侨投资权益若干规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286422002315)
+
+索引公布日 2002-04-05，施行日 2002-04-05。
+
+> 第十三条　任何行政职能部门和个人都必须尊重华侨投资企业合法的经营管理权。未经法定程序，任何行政职能部门不得擅自决定华侨投资企业停产停业;按照法律、法规规定的权限和程序作出停产停业处理的，应报企业所在地的县以上人民政府备案。
+
+[第 13 条 · 行政职能部门作出华侨投资企业停产停业处理 · 查看 Lean 形式化](福建省保护华侨投资权益若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政职能部门作出华侨投资企业停产停业处理。依照法定权限和程序作出的处理，应向企业所在地的县以上人民政府备案。 -/
+def requiresSuspensionFiling (hasStatutoryAuthority followsStatutoryProcedure : Bool) : Bool :=
+  hasStatutoryAuthority && followsStatutoryProcedure
+
+theorem lawfulSuspensionRequiresFiling :
+    requiresSuspensionFiling true true = true := rfl
+
+example : requiresSuspensionFiling true true = true := rfl
+example : requiresSuspensionFiling true false = false := rfl
+example : requiresSuspensionFiling false true = false := rfl
+```
+
+</details>
+
+> 第十四条　对华侨投资企业进行行政执法检查，应由法律、法规明确规定有权检查的部门进行。凡进入华侨投资企业的检查人员，必须向被检查企业出具检查许可证明，并于每次检查完毕后向被检查企业出具检查登记证。对于未出具检查许可证明的，华侨投资企业有权拒绝检查。
+
+[第 14 条 · 进入华侨投资企业开展的行政执法检查 · 查看 Lean 形式化](福建省保护华侨投资权益若干规定.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 进入华侨投资企业开展的行政执法检查。检查部门须依法享有检查权，检查人员进入时须出具检查许可证明，每次检查完毕后须出具检查登记证。 -/
+def completedInspectionMeetsRequirements
+    (departmentAuthorized permitShown registrationIssued : Bool) : Bool :=
+  departmentAuthorized && permitShown && registrationIssued
+
+def enterpriseMayRefuseForMissingPermit (permitShown : Bool) : Bool :=
+  !permitShown
+
+theorem registrationDoesNotReplacePermit :
+    completedInspectionMeetsRequirements true false true = false ∧
+    enterpriseMayRefuseForMissingPermit false = true := ⟨rfl, rfl⟩
+
+example : completedInspectionMeetsRequirements true true true = true := rfl
+example : completedInspectionMeetsRequirements false true true = false := rfl
+example : completedInspectionMeetsRequirements true true false = false := rfl
+example : enterpriseMayRefuseForMissingPermit true = false := rfl
+```
+
+</details>
+
+> 第十七条　华侨投资者的合法权益受到侵害时，可以向所在地外商投诉协调中心、侨务行政主管部门投诉，或向有关部门提出控告，受理部门应依照法定的时限作出答复，未规定时限的，应于三十日内作出答复。
+> 各级人民法院对华侨投资企业提起的诉讼案件应依法及时办理。
+> 公务员侵犯华侨投资者权益的，侨务行政主管部门经核实，有权按人事管理权限提请主管部门追究行政责任。
+
+[第 17 条 · 华侨投资者合法权益受侵害后有关部门受理投诉或控告的答复时限 · 查看 Lean 形式化](福建省保护华侨投资权益若干规定.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 华侨投资者合法权益受侵害后有关部门受理投诉或控告的答复时限。有法定时限的从其规定，未规定时限的应于三十日内答复。模型假定法定时限已按适用规则换算为与答复用时一致的日数。 -/
+def replyDeadlineDays (statutoryDeadlineDays : Option Nat) : Nat :=
+  statutoryDeadlineDays.getD 30
+
+def repliedWithinDeadline (statutoryDeadlineDays : Option Nat) (elapsedDays : Nat) : Bool :=
+  decide (elapsedDays ≤ replyDeadlineDays statutoryDeadlineDays)
+
+theorem fallbackReplyDeadlineBoundary :
+    repliedWithinDeadline none 30 = true ∧ repliedWithinDeadline none 31 = false :=
+  ⟨rfl, rfl⟩
+
+example : repliedWithinDeadline (some 12) 12 = true := rfl
+example : repliedWithinDeadline (some 12) 13 = false := rfl
+example : repliedWithinDeadline (some 45) 31 = true := rfl
+```
+
+</details>
+
+### [福建省农民负担监督管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe971d3fc4)
+
+索引公布日 1994-03-09。
+
+> 第九条　集体经济组织向农民提取的村提留，不得超过上一年农民人均纯收入的百分之三；向农民提取的乡统筹费，不得超过上一年农民人均纯收入的百分之二。
+
+[第 9 条 · 村提留和乡统筹费的提取上限 · 查看 Lean 形式化](福建省农民负担监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村提留和乡统筹费的提取上限。集体经济组织提取的村提留和乡统筹费分别以上一年农民人均纯收入的百分之三、百分之二为上限。金额按同一最小货币单位计。 -/
+def WithinCollectionCaps (priorIncome village town : Nat) : Prop :=
+  100 * village ≤ 3 * priorIncome ∧ 100 * town ≤ 2 * priorIncome
+
+theorem caps_at_exact_percentages (base : Nat) :
+    WithinCollectionCaps (100 * base) (3 * base) (2 * base) := by
+  unfold WithinCollectionCaps
+  constructor <;> omega
+
+example : WithinCollectionCaps 10000 300 200 := by
+  unfold WithinCollectionCaps
+  decide
+
+example : ¬ WithinCollectionCaps 10000 301 199 := by
+  unfold WithinCollectionCaps
+  decide
+
+example : ¬ WithinCollectionCaps 10000 299 201 := by
+  unfold WithinCollectionCaps
+  decide
+```
+
+</details>
+
+> 第十二条　集体经济组织向农民提取的村提留和乡统筹费，应当分别按照乡、县级农民负担监督管理部门审核同意的村提留和乡统筹费预算方案提取。
+> 提取村提留和乡统筹费时，应开具县级农业行政主管部门统一印制的收款单据。
+
+[第 12 条 · 提取村提留和乡统筹费的手续 · 查看 Lean 形式化](福建省农民负担监督管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 提取村提留和乡统筹费的手续。村提留按经乡级农民负担监督管理部门审核同意的预算方案提取，乡统筹费按经县级对应部门审核同意的预算方案提取。两项均应开具县级农业行政主管部门统一印制的收款单据。 -/
+def CollectionProcedure (villageFollowsTownApprovedBudget
+    townFollowsCountyApprovedBudget countyPrintedReceiptsIssued : Bool) : Bool :=
+  villageFollowsTownApprovedBudget && townFollowsCountyApprovedBudget &&
+    countyPrintedReceiptsIssued
+
+theorem approved_budgets_do_not_replace_receipts :
+    CollectionProcedure true true false = false := by
+  rfl
+
+example : CollectionProcedure true true true = true := by
+  decide
+
+example : CollectionProcedure true false true = false := by
+  decide
+```
+
+</details>
+
+> 第十八条　向农民收购农副产品，应当现金兑现，不得拖欠或打白条，不得代扣各种收费。
+
+[第 18 条 · 向农民收购农副产品的支付要求 · 查看 Lean 形式化](福建省农民负担监督管理条例.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向农民收购农副产品的支付要求。收购应现金兑现，禁止拖欠、打白条及代扣各种收费。 -/
+def PurchasePaymentCompliant (paidInCash arrears iou feesWithheld : Bool) : Bool :=
+  paidInCash && !arrears && !iou && !feesWithheld
+
+theorem deduction_invalidates_cash_payment :
+    PurchasePaymentCompliant true false false true = false := by
+  rfl
+
+example : PurchasePaymentCompliant true false false false = true := by
+  decide
+
+example : PurchasePaymentCompliant true true false false = false := by
+  decide
+```
+
+</details>
+
+### [福建省华侨捐赠兴办公益事业管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287420b2320b)
+
+索引公布日 2010-09-30，施行日 2010-09-30。
+
+> 第十七条　受赠人不得将捐赠的进口物资转让、出售。特殊情况确需转让、出售的，应当事先征得捐赠人书面同意，并按照国家有关规定办理。
+
+[第 17 条 · 受赠进口物资的转让或出售 · 查看 Lean 形式化](福建省华侨捐赠兴办公益事业管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 受赠进口物资的转让或出售。特殊情况确需处置时，须事先取得捐赠人书面同意，并按照国家有关规定办理。 -/
+def importedGiftDisposal (specialNeed priorWrittenConsent followsNationalRules : Bool) : Bool :=
+  specialNeed && priorWrittenConsent && followsNationalRules
+
+theorem noDisposalWithoutPriorWrittenConsent (specialNeed followsNationalRules : Bool) :
+    importedGiftDisposal specialNeed false followsNationalRules = false := by
+  cases specialNeed <;> rfl
+
+example : importedGiftDisposal true true true = true := rfl
+example : importedGiftDisposal true true false = false := rfl
+example : importedGiftDisposal false true true = false := rfl
+```
+
+</details>
+
+> 第十九条　华侨捐赠公益事业的财产因特殊情况确需改变用途的，应当向捐赠人说明理由，并报所在地县级人民政府负责侨务工作的机构和原审批机关备案。
+
+[第 19 条 · 特殊情况确需变更公益捐赠财产用途时的手续 · 查看 Lean 形式化](福建省华侨捐赠兴办公益事业管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特殊情况确需变更公益捐赠财产用途时的手续。须向捐赠人说明理由，并分别向所在地县级人民政府负责侨务工作的机构及原审批机关备案。 -/
+def purposeChangeProcedure (reasonExplained countyOverseasAffairsFiled originalAuthorityFiled : Bool) : Bool :=
+  reasonExplained && countyOverseasAffairsFiled && originalAuthorityFiled
+
+theorem originalApprovingAuthorityFilingRequired (reasonExplained countyOverseasAffairsFiled : Bool) :
+    purposeChangeProcedure reasonExplained countyOverseasAffairsFiled false = false := by
+  cases reasonExplained <;> cases countyOverseasAffairsFiled <;> rfl
+
+example : purposeChangeProcedure true true true = true := rfl
+example : purposeChangeProcedure true false true = false := rfl
+example : purposeChangeProcedure false true true = false := rfl
+```
+
+</details>
+
+> 第二十四条　受赠人不得随意更改工程项目的规模和标准。捐建工程项目结余款项应当按照捐赠人意愿处理；超出原捐赠数额的工程支出部分由受赠人负责，不得要求捐赠人追加捐赠款额，但捐赠人自愿或者捐赠协议另有约定的除外。
+
+[第 24 条 · 捐建工程支出超出原捐赠数额时的追加捐赠要求 · 查看 Lean 形式化](福建省华侨捐赠兴办公益事业管理条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 捐建工程支出超出原捐赠数额时的追加捐赠要求。捐赠人自愿或者捐赠协议另有约定时，适用对不得要求追加捐赠款额规定的例外。 -/
+def additionalDonationRequestBarred (overrun donorVolunteers agreementProvidesOtherwise : Bool) : Bool :=
+  overrun && !(donorVolunteers || agreementProvidesOtherwise)
+
+theorem overrunWithoutExceptionBarsAdditionalRequest :
+    additionalDonationRequestBarred true false false = true := rfl
+
+example : additionalDonationRequestBarred true true false = false := rfl
+example : additionalDonationRequestBarred true false true = false := rfl
+example : additionalDonationRequestBarred false false false = false := rfl
+```
+
+</details>
+
+### [福建省国家工作人员宪法宣誓办法](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016434e299f1749f)
+
+施行日 2018-05-31。
+
+> 第二条　本省各级人民代表大会及县级以上人民代表大会常务委员会选举或者任命的国家工作人员，以及各级人民政府、监察委员会、人民法院、人民检察院任命的国家工作人员，在就职时应当公开进行宪法宣誓。
+
+[第 2 条 · 就职时的公开宪法宣誓 · 查看 Lean 形式化](福建省国家工作人员宪法宣誓办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 就职时的公开宪法宣誓。按机关类别、任职方式及人大常委会层级确定条文适用范围。 -/
+inductive SelectingBody where
+  | congress
+  | standingCommittee (atLeastCounty : Bool)
+  | government
+  | supervisionCommission
+  | court
+  | procuratorate
+  | other
+
+inductive SelectionMethod where
+  | election
+  | appointment
+
+def coveredSelection (body : SelectingBody) (method : SelectionMethod) : Bool :=
+  match body, method with
+  | .congress, _ => true
+  | .standingCommittee atLeastCounty, _ => atLeastCounty
+  | .government, .appointment
+  | .supervisionCommission, .appointment
+  | .court, .appointment
+  | .procuratorate, .appointment => true
+  | _, _ => false
+
+def publicOathRequired (body : SelectingBody) (method : SelectionMethod)
+    (isStateFunctionary atInauguration : Bool) : Bool :=
+  coveredSelection body method && isStateFunctionary && atInauguration
+
+theorem standingCommitteeOathAtInauguration (method : SelectionMethod) :
+    publicOathRequired (.standingCommittee true) method true true = true := by
+  cases method <;> rfl
+
+example : publicOathRequired .court .appointment true true = true := rfl
+example : publicOathRequired .court .election true true = false := rfl
+example : publicOathRequired (.standingCommittee false) .election true true = false := rfl
+example : publicOathRequired .congress .election true false = false := rfl
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -51,6 +462,12 @@ example : ¬ inRange 157 ∧ ¬ inRange 181 := by unfold inRange; decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [福建省人口与计划生育条例](原文/福建省人口与计划生育条例.md) | [法源](https://fgw.fujian.gov.cn/zwgk/fgzd/szcfg/202205/t20220531_5922511.htm) | 45 | [24](福建省人口与计划生育条例.lean#L16) |
+| [福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定](原文/福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe8e7f3fba) | 8 | [4](福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定.lean#L11) · [5](福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定.lean#L47) |
+| [福建省企业事业单位保卫工作责任条例](原文/福建省企业事业单位保卫工作责任条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127edeee32db4) | 32 | [27](福建省企业事业单位保卫工作责任条例.lean#L11) |
+| [福建省保护华侨投资权益若干规定](原文/福建省保护华侨投资权益若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286422002315) | 19 | [13](福建省保护华侨投资权益若干规定.lean#L11) · [14](福建省保护华侨投资权益若干规定.lean#L26) · [17](福建省保护华侨投资权益若干规定.lean#L47) |
+| [福建省农民负担监督管理条例](原文/福建省农民负担监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe971d3fc4) | 30 | [9](福建省农民负担监督管理条例.lean#L11) · [12](福建省农民负担监督管理条例.lean#L36) · [18](福建省农民负担监督管理条例.lean#L57) |
+| [福建省华侨捐赠兴办公益事业管理条例](原文/福建省华侨捐赠兴办公益事业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287420b2320b) | 34 | [17](福建省华侨捐赠兴办公益事业管理条例.lean#L11) · [19](福建省华侨捐赠兴办公益事业管理条例.lean#L27) · [24](福建省华侨捐赠兴办公益事业管理条例.lean#L43) |
+| [福建省国家工作人员宪法宣誓办法](原文/福建省国家工作人员宪法宣誓办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016434e299f1749f) | 10 | [2](福建省国家工作人员宪法宣誓办法.lean#L11) |
 | [中国（福建）自由贸易试验区条例](原文/中国（福建）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f7b554fe4) | 65 | [第 8 条 · 分项义务](条文补录301.lean#L95) · [第 10 条 · 分项义务](条文补录301.lean#L118) · [第 35 条 · 义务](行为规范001.lean#L12) · [第 37 条 · 义务](行为规范001.lean#L16) |
 | [官井洋大黄鱼繁殖保护区管理规定](原文/官井洋大黄鱼繁殖保护区管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a046c70a8a6b18) | 14 | [第 3 条 · 义务](行为规范001.lean#L23) · [第 9 条 · 义务](行为规范001.lean#L27) |
 | [平潭综合实验区条例](原文/平潭综合实验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fd92083e96) | 63 | [第 8 条 · 义务](行为规范001.lean#L34) · [第 60 条 · 义务](行为规范001.lean#L38) |
@@ -288,20 +705,14 @@ example : ¬ inRange 157 ∧ ¬ inRange 181 := by unfold inRange; decide
 | [福建省人民代表大会常务委员会关于深入学习宣传和贯彻实施《中华人民共和国宪法》的决定](原文/福建省人民代表大会常务委员会关于深入学习宣传和贯彻实施《中华人民共和国宪法》的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b964fa7f8c016545ad144c02e8) | 待核 | — |
 | [福建省人民代表大会常务委员会关于漳州等七个设区的市人民代表大会及其常务委员会开始制定地方性法规的决定](原文/福建省人民代表大会常务委员会关于漳州等七个设区的市人民代表大会及其常务委员会开始制定地方性法规的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f7091f377a) | 待核 | — |
 | [福建省人民代表大会常务委员会关于省人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定](原文/福建省人民代表大会常务委员会关于省人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166ce67608b0e30) | 待核 | — |
-| [福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定](原文/福建省人民代表大会常务委员会关于福建省人民代表大会常务委员会平潭综合实验区工作委员会的若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe8e7f3fba) | 8 | — |
 | [福建省人民代表大会常务委员会关于设立福建省人民代表大会常务委员会平潭综合实验区工作委员会的决定](原文/福建省人民代表大会常务委员会关于设立福建省人民代表大会常务委员会平潭综合实验区工作委员会的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167df832d56427d) | 待核 | — |
 | [福建省人民代表大会常务委员会关于设立福建省环卫工人节的决定](原文/福建省人民代表大会常务委员会关于设立福建省环卫工人节的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f77d483802) | 待核 | — |
 | [福建省人民代表大会常务委员会关于进一步推进数字福建建设的决定](原文/福建省人民代表大会常务委员会关于进一步推进数字福建建设的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016434db7a0c5de8) | 待核 | — |
-| [福建省企业事业单位保卫工作责任条例](原文/福建省企业事业单位保卫工作责任条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127edeee32db4) | 32 | — |
-| [福建省保护华侨投资权益若干规定](原文/福建省保护华侨投资权益若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286422002315) | 19 | — |
 | [福建省儿童乘坐机动车使用安全座椅的规定](原文/福建省儿童乘坐机动车使用安全座椅的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa403017a2de6d3122f06) | 待核 | — |
 | [福建省公安机关警务辅助人员管理条例](原文/福建省公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018529e5c9106c31) | 待核 | — |
 | [福建省养老服务条例](原文/福建省养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f601840e32791676d3) | 待核 | — |
-| [福建省农民负担监督管理条例](原文/福建省农民负担监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe971d3fc4) | 30 | — |
 | [福建省动物防疫条例](原文/福建省动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182ee363f0182f33569b713b7) | 待核 | — |
-| [福建省华侨捐赠兴办公益事业管理条例](原文/福建省华侨捐赠兴办公益事业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287420b2320b) | 34 | — |
 | [福建省司法鉴定管理条例](原文/福建省司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9859b0180461d1db317ed) | 待核 | — |
-| [福建省国家工作人员宪法宣誓办法](原文/福建省国家工作人员宪法宣誓办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016434e299f1749f) | 10 | — |
 | [福建省大数据发展条例](原文/福建省大数据发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e08aaeda51afc) | 待核 | — |
 | [福建省流动人口服务管理条例](原文/福建省流动人口服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016df6b08e960158) | 待核 | — |
 | [福建省禁止中小学幼儿园学生携带手机进入课堂的规定](原文/福建省禁止中小学幼儿园学生携带手机进入课堂的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182ee363f0182f34f8a501460) | 待核 | — |

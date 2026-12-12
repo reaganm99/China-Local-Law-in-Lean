@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **269 件**。其中 230 件合计 **10,142 条**，39 件条数待核。已开始 228 件，含 3093 条规则和 88 条施行日。
+候选 **269 件**。其中 230 件合计 **10,142 条**，39 件条数待核。已开始 229 件，含 3095 条规则和 88 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -39,6 +39,56 @@ example : ¬ meetsBoth 81 14 := by unfold meetsBoth; omega
 
 </details>
 
+### [广东省保税区管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb1f352ab0)
+
+索引公布日 2002-09-02。
+
+> 第八条　在保税区设立企业或者机构，应当向管委会提出申请，经审查同意后，到设于保税区的工商行政管理部门申请办理工商注册登记手续。
+> 企业应当在领取营业执照后按照规定办理海关、检验检疫、税务、外汇管理等注册登记手续。
+
+[第 8 条 · 保税区内设立企业或机构 · 查看 Lean 形式化](广东省保税区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保税区内设立企业或机构。设立申请经管委会审查同意后，方进入区内工商注册登记申请步骤。 -/
+def mayApplyForRegistration (appliedToCommittee committeeApproved : Bool) : Bool :=
+  appliedToCommittee && committeeApproved
+
+theorem committeeApprovalRequiredForRegistrationApplication (appliedToCommittee : Bool) :
+    mayApplyForRegistration appliedToCommittee false = false := by
+  cases appliedToCommittee <;> rfl
+
+example : mayApplyForRegistration true true = true := by decide
+example : mayApplyForRegistration true false = false := by decide
+example : mayApplyForRegistration false true = false := by decide
+```
+
+</details>
+
+> 第九条　原材料来自境外、制成品销往境外的加工项目，在保税区内不受限制，但国家产业政策禁止的除外。
+
+[第 9 条 · 保税区内的境外原料加工项目 · 查看 Lean 形式化](广东省保税区管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保税区内的境外原料加工项目。原材料来自境外且成品销往境外的加工项目适用本条不受限制的规则，国家产业政策禁止的项目除外。 -/
+def unrestrictedProcessing (foreignMaterials exportedProducts policyProhibited : Bool) : Bool :=
+  foreignMaterials && exportedProducts && !policyProhibited
+
+theorem prohibitedProjectExcludedFromUnrestrictedProcessing :
+    unrestrictedProcessing true true true = false := by decide
+
+example : unrestrictedProcessing true true false = true := by decide
+example : unrestrictedProcessing false true false = false := by decide
+example : unrestrictedProcessing true false false = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -46,6 +96,7 @@ example : ¬ meetsBoth 81 14 := by unfold meetsBoth; omega
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [广东省人口与计划生育条例](原文/广东省人口与计划生育条例.md) | [法源](https://www.hengqin.gov.cn/lab/flfg/sgaflfg/gdsfg/content/post_3859921.html) | 47 | [30](广东省人口与计划生育条例.lean#L14) |
+| [广东省保税区管理条例](原文/广东省保税区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb1f352ab0) | 17 | [8](广东省保税区管理条例.lean#L11) · [9](广东省保税区管理条例.lean#L28) |
 | [中国（广东）自由贸易试验区条例](原文/中国（广东）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f226017df0554) | 85 | [第 16 条 · 义务](行为规范001.lean#L12) · [第 67 条 · 义务](行为规范001.lean#L16) · [第 68 条 · 义务](行为规范001.lean#L20) · [第 76 条 · 义务](行为规范001.lean#L24) · [第 83 条 · 义务](行为规范001.lean#L28) |
 | [南沙深化面向世界的粤港澳全面合作条例](原文/南沙深化面向世界的粤港澳全面合作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9042018d731aa7db1341) | 58 | [第 4 条 · 义务](行为规范001.lean#L995) · [第 5 条 · 义务](行为规范001.lean#L999) · [第 10 条 · 义务](行为规范001.lean#L1003) · [第 17 条 · 义务](行为规范001.lean#L1007) · [第 18 条 · 义务](行为规范001.lean#L1011) · [第 41 条 · 义务](行为规范001.lean#L1015) · [第 48 条 · 义务](行为规范001.lean#L1019) · [第 58 条 · 施行日](条文补录001.lean#L14) |
 | [广东省不设区的市和市辖区人民代表大会常务委员会街道工作委员会工作条例](原文/广东省不设区的市和市辖区人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017409eae6305139) | 20 | [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 9 条 · 过半数](条文补录101.lean#L13) · [第 10 条 · 过半数](条文补录101.lean#L27) · [第 16 条 · 义务](行为规范001.lean#L1026) · [第 20 条 · 施行日](条文补录001.lean#L27) |
@@ -294,7 +345,6 @@ example : ¬ meetsBoth 81 14 := by unfold meetsBoth; omega
 | [广东省人民代表大会常务委员会关于确定河源、阳江、茂名、肇庆、清远、揭阳市人民代表大会及其常务委员会开始制定地方性法规的时间的决定](原文/广东省人民代表大会常务委员会关于确定河源、阳江、茂名、肇庆、清远、揭阳市人民代表大会及其常务委员会开始制定地方性法规的时间的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d186921124) | 待核 | — |
 | [广东省人民代表大会常务委员会关于落实电信用户真实身份信息登记制度的决定](原文/广东省人民代表大会常务委员会关于落实电信用户真实身份信息登记制度的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dbd2893df5396) | 待核 | — |
 | [广东省优化营商环境条例](原文/广东省优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181668bed018170a06df1482d) | 待核 | — |
-| [广东省保税区管理条例](原文/广东省保税区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb1f352ab0) | 17 | — |
 | [广东省农村集体经济审计条例](原文/广东省农村集体经济审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301756429363d3315) | 待核 | — |
 | [广东省反销赃条例](原文/广东省反销赃条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017563daacdd2d91) | 待核 | — |
 | [广东省城镇房地产转让条例](原文/广东省城镇房地产转让条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017660af46066c45) | 待核 | — |

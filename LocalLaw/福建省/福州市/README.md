@@ -2,7 +2,7 @@
 
 [返回福建省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **82 件**。其中 71 件合计 **2,427 条**，11 件条数待核。已开始 69 件，含 520 条规则和 19 条施行日。
+候选 **82 件**。其中 71 件合计 **2,427 条**，11 件条数待核。已开始 71 件，含 525 条规则和 19 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,182 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [福州保税区条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e3f131d75)
+
+国家库快照版本 4028abcc612777930161285e3f131d75。
+
+> 第十条
+> 转口贸易的货物在保税区内储存不得超过一年。如有特殊情况，经海关批准可适当延长，但延长期限最多不得超过一年。
+
+[第 10 条 · 保税区内转口贸易货物的储存期限 · 查看 Lean 形式化](福州保税区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保税区内转口贸易货物的储存期限。以月为单位，储存不超过十二个月，或者存在特殊情况且获海关批准、总储存时间不超过二十四个月。 -/
+def reexportStorageAllowed (months : Nat) (specialCase customsApproved : Bool) : Prop :=
+  months ≤ 12 ∨ (specialCase = true ∧ customsApproved = true ∧ months ≤ 24)
+
+theorem longerStorageRequiresApprovedException
+    {months : Nat} {specialCase customsApproved : Bool}
+    (overOneYear : 12 < months)
+    (allowed : reexportStorageAllowed months specialCase customsApproved) :
+    specialCase = true ∧ customsApproved = true ∧ months ≤ 24 := by
+  rcases allowed with ordinary | extended
+  · exact False.elim ((Nat.not_le_of_lt overOneYear) ordinary)
+  · exact extended
+
+example : reexportStorageAllowed 12 false false := by
+  unfold reexportStorageAllowed
+  decide
+
+example : reexportStorageAllowed 24 true true := by
+  unfold reexportStorageAllowed
+  decide
+
+example : ¬ reexportStorageAllowed 13 true false := by
+  unfold reexportStorageAllowed
+  decide
+
+example : ¬ reexportStorageAllowed 25 true true := by
+  unfold reexportStorageAllowed
+  decide
+```
+
+</details>
+
+> 第三十二条
+> 进出保税区的人员、运输工具和交通工具，凭管委会签发的长期或临时通行证，在指定的出入口通行；进出的货物、物品和运输工具还必须向海关申报，接受海关检查。
+> 进出保税区的人员，其携带物品应以自用合理数量为限。
+
+[第 32 条 · 运输工具进出保税区 · 查看 Lean 形式化](福州保税区条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 运输工具进出保税区。运输工具须凭管委会签发的长期或临时通行证从指定出入口通行，并向海关申报及接受海关检查。 -/
+def transportCrossingCompliant
+    (longTermPass temporaryPass designatedGate customsDeclared customsInspected : Bool) : Prop :=
+  (longTermPass = true ∨ temporaryPass = true) ∧ designatedGate = true ∧
+    customsDeclared = true ∧ customsInspected = true
+
+theorem vehiclePassCannotReplaceInspection (longTermPass temporaryPass : Bool) :
+    ¬ transportCrossingCompliant longTermPass temporaryPass true true false := by
+  intro compliant
+  exact Bool.noConfusion compliant.2.2.2
+
+example : transportCrossingCompliant false true true true true := by
+  unfold transportCrossingCompliant
+  decide
+
+example : ¬ transportCrossingCompliant true false false true true := by
+  unfold transportCrossingCompliant
+  decide
+```
+
+</details>
+
+> 第三十三条
+> 除经管委会批准并办理有关手续的特定人员外，其它人员不得在保税区内居住留宿。
+
+[第 33 条 · 保税区内居住留宿例外 · 查看 Lean 形式化](福州保税区条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保税区内居住留宿例外。属于特定人员范围、获管委会批准且办理有关手续，始符合本条许可例外。 -/
+def overnightStayException (designated approved proceduresCompleted : Bool) : Prop :=
+  designated = true ∧ approved = true ∧ proceduresCompleted = true
+
+theorem committeeApprovalDoesNotSufficeForOvernightStay :
+    ¬ overnightStayException true true false := by
+  unfold overnightStayException
+  decide
+
+example : overnightStayException true true true := by
+  unfold overnightStayException
+  decide
+
+example : ¬ overnightStayException true false true := by
+  unfold overnightStayException
+  decide
+
+example : ¬ overnightStayException false true true := by
+  unfold overnightStayException
+  decide
+```
+
+</details>
+
+### [福州市保护城市中学小学幼儿园建设用地若干规定](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859c6041927)
+
+国家库快照版本 4028abcc6127779301612859c6041927。
+
+> 第九条　禁止将中学、小学、幼儿园的规划预留建设用地改作他用。因特殊情况需要调整的，市城乡规划主管部门必须征得市教育主管部门同意后，报市人民政府批准。
+
+[第 9 条 · 规划预留建设用地改作他用 · 查看 Lean 形式化](福州市保护城市中学小学幼儿园建设用地若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划预留建设用地改作他用。特殊情况须先取得教育主管部门同意，再取得市政府批准。 -/
+def mayRedesignate (special education government : Bool)
+    (consentOrder approvalOrder : Nat) : Prop :=
+  special = true ∧ education = true ∧ government = true ∧ consentOrder < approvalOrder
+
+theorem redesignation_requires_prior_education_consent
+    {special education government : Bool} {consentOrder approvalOrder : Nat}
+    (h : mayRedesignate special education government consentOrder approvalOrder) :
+    consentOrder < approvalOrder := h.2.2.2
+
+example : mayRedesignate true true true 1 2 := by
+  unfold mayRedesignate
+  decide
+
+example : ¬ mayRedesignate true true true 2 1 := by
+  unfold mayRedesignate
+  decide
+```
+
+</details>
+
+> 第十一条　不得在中学、小学、幼儿园的现有用地内兴建教工住宅。
+> 不得在中学、小学、幼儿园的现有用地内兴建与教学无关的建筑物、构筑物和其他设施。因特殊情况确需建设的，须征得市教育主管部门和市城乡规划主管部门同意后，报市人民政府批准。
+
+[第 11 条 · 现有用地内的建设活动 · 查看 Lean 形式化](福州市保护城市中学小学幼儿园建设用地若干规定.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 现有用地内的建设活动。教工住宅禁止兴建，与教学无关的设施须满足特殊确需及三方同意或批准。 -/
+def mayBuildOnExistingLand
+    (staffHousing teachingRelated exceptionalNeed education planning government : Bool) : Prop :=
+  staffHousing = false ∧
+    (teachingRelated = true ∨
+      (exceptionalNeed = true ∧ education = true ∧ planning = true ∧ government = true))
+
+theorem staff_housing_remains_prohibited
+    {teachingRelated exceptionalNeed education planning government : Bool} :
+    ¬ mayBuildOnExistingLand true teachingRelated exceptionalNeed education planning government := by
+  intro h
+  cases h.1
+
+example : mayBuildOnExistingLand false false true true true true := by
+  unfold mayBuildOnExistingLand
+  decide
+
+example : ¬ mayBuildOnExistingLand false false true true false true := by
+  unfold mayBuildOnExistingLand
+  decide
+```
+
+</details>
 
 ### [福州市城市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b4237592e5f15)
 
@@ -71,6 +247,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [福州保税区条例](原文/福州保税区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e3f131d75) | 35 | [10](福州保税区条例.lean#L11) · [32](福州保税区条例.lean#L45) · [33](福州保税区条例.lean#L70) |
+| [福州市保护城市中学小学幼儿园建设用地若干规定](原文/福州市保护城市中学小学幼儿园建设用地若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859c6041927) | 16 | [9](福州市保护城市中学小学幼儿园建设用地若干规定.lean#L11) · [11](福州市保护城市中学小学幼儿园建设用地若干规定.lean#L33) |
 | [福州市城市养犬管理条例](原文/福州市城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b4237592e5f15) | 46 | [第 6 条 · 义务](行为规范001.lean#L420) · [第 10 条 · 日数余量](条文补录001.lean#L808) · [第 13 条 · 分项义务](条文补录301.lean#L239) · [第 16 条 · 日数余量](条文补录001.lean#L823) · [第 17 条 · 日数余量](条文补录001.lean#L836) · [18](福州市城市养犬管理条例.lean#L16) · [第 19 条 · 日数余量](条文补录001.lean#L853) · [第 20 条 · 义务](行为规范001.lean#L424) · [第 24 条 · 分项义务](条文补录301.lean#L259) · [第 25 条 · 禁止行为](条文补录001.lean#L866) · [第 32 条 · 分项义务](条文补录301.lean#L283) · [第 34 条 · 义务](行为规范001.lean#L428) · [第 39 条 · 任一情形](条文补录001.lean#L886) · [第 40 条 · 任一情形](条文补录001.lean#L910) · [第 41 条 · 任一情形](条文补录001.lean#L927) · [第 44 条 · 义务](行为规范001.lean#L432) · [第 45 条 · 义务](行为规范001.lean#L436) · [第 46 条 · 施行日](条文补录001.lean#L944) |
 | [福州市专利保护与促进若干规定](原文/福州市专利保护与促进若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612812a1115328) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L138) · [第 6 条 · 义务](行为规范001.lean#L142) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 15 条 · 义务](行为规范001.lean#L146) · [第 17 条 · 期限余量](数值规则.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L150) |
 | [福州市中小学校学生安全防范和伤害事故处理条例](原文/福州市中小学校学生安全防范和伤害事故处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612805e14b478f) | 33 | [第 4 条 · 义务](行为规范001.lean#L157) · [第 7 条 · 义务](行为规范001.lean#L161) · [第 18 条 · 期限余量](数值规则.lean#L24) · [第 19 条 · 禁止行为](条文补录001.lean#L34) · [第 22 条 · 任一情形](条文补录001.lean#L50) · [第 23 条 · 任一情形](条文补录001.lean#L74) · [第 25 条 · 任一情形](条文补录001.lean#L92) |
@@ -141,9 +319,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [福州长乐国际机场保护条例](原文/福州长乐国际机场保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed8d152d48) | 37 | [第 5 条 · 日数余量](条文补录001.lean#L2603) · [第 11 条 · 义务](行为规范001.lean#L1098) · [第 23 条 · 罚款区间](数值规则.lean#L671) · [第 27 条 · 罚款区间](条文补录001.lean#L2617) · [第 29 条 · 罚款区间](条文补录001.lean#L2630) |
 | [福清融侨经济技术开发区条例](原文/福清融侨经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128657a262458) | 40 | [第 18 条 · 义务](行为规范001.lean#L123) · [第 22 条 · 义务](行为规范001.lean#L127) · [第 23 条 · 义务](行为规范001.lean#L131) · [第 32 条 · 数量上限](条文补录101.lean#L516) |
 | [关于在中国(福建)自由贸易试验区福州片区暂时调整实施本市有关地方性法规规定的决定](原文/关于在中国%28福建%29自由贸易试验区福州片区暂时调整实施本市有关地方性法规规定的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807af714989) | 待核 | — |
-| [福州保税区条例](原文/福州保税区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e3f131d75) | 35 | — |
 | [福州市人民代表大会常务委员会关于加强闽江流域水生态环境协同保护的决定](原文/福州市人民代表大会常务委员会关于加强闽江流域水生态环境协同保护的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f601840df77a447486) | 待核 | — |
-| [福州市保护城市中学小学幼儿园建设用地若干规定](原文/福州市保护城市中学小学幼儿园建设用地若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859c6041927) | 16 | — |
 | [福州市关于集会游行示威的若干规定](原文/福州市关于集会游行示威的若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128109c7d50fe) | 待核 | — |
 | [福州市城市道路建设与管理办法](原文/福州市城市道路建设与管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ff28964063) | 待核 | — |
 | [福州市气象探测环境和设施保护规定](原文/福州市气象探测环境和设施保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128675a942619) | 待核 | — |

@@ -2,7 +2,7 @@
 
 [返回江西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **220 件**。其中 210 件合计 **9,563 条**，10 件条数待核。已开始 206 件，含 2919 条规则和 42 条施行日。
+候选 **220 件**。其中 210 件合计 **9,563 条**，10 件条数待核。已开始 209 件，含 2927 条规则和 42 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -37,6 +37,274 @@ example : meets 90 30 ∧ ¬ meets 91 29 := by unfold meets; decide
 
 </details>
 
+### [江西省保护人民代表大会代表人身自由的规定](https://flk.npc.gov.cn/detail?id=ff80818191d62db001920a9d7e8d243d)
+
+索引公布日 2019-09-28，施行日 2019-09-28。
+
+> 第五条　对依照本规定已经被许可限制人身自由强制措施的县级以上地方各级人民代表大会代表，如果对其进一步采取法律规定的其他限制人身自由的强制措施或者刑事审判时，不需再报经许可。
+
+[第 5 条 · 县级以上地方各级人大代表进一步被采取措施或者接受刑事审判 · 查看 Lean 形式化](江西省保护人民代表大会代表人身自由的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上地方各级人大代表进一步被采取措施或者接受刑事审判。此前已依规定获准采取限制人身自由的强制措施，进一步措施是法定的其他限制人身自由强制措施或者刑事审判时，无须再次报经许可。 -/
+inductive FurtherAction where
+  | otherStatutoryRestrictiveMeasure
+  | criminalTrial
+  | other
+  deriving DecidableEq
+
+def repeatPermissionWaived (localCountyOrAbove priorPermission : Prop)
+    (action : FurtherAction) : Prop :=
+  localCountyOrAbove ∧ priorPermission ∧
+    (action = .otherStatutoryRestrictiveMeasure ∨ action = .criminalTrial)
+
+theorem priorPermission_required_for_trial_waiver
+    {localCountyOrAbove priorPermission : Prop}
+    (h : repeatPermissionWaived localCountyOrAbove priorPermission .criminalTrial) :
+    priorPermission :=
+  h.2.1
+
+example : repeatPermissionWaived True True .otherStatutoryRestrictiveMeasure := by
+  unfold repeatPermissionWaived
+  decide
+
+example : ¬ repeatPermissionWaived True False .criminalTrial := by
+  unfold repeatPermissionWaived
+  decide
+```
+
+</details>
+
+> 第七条　在人民代表大会及其常务委员会闭会期间，如果县级以上地方各级人民代表大会代表因为涉嫌犯罪，必须依法立即逮捕、刑事拘传、刑事拘留、取保候审、监视居住，否则可能严重影响案件侦查，又来不及召开人民代表大会或者常务委员会的会议时，可以先由常务委员会主任会议决定是否许可，再由主任会议提请常务委员会下一次会议确认。
+
+[第 7 条 · 县级以上地方各级人大代表涉嫌犯罪时的紧急许可 · 查看 Lean 形式化](江西省保护人民代表大会代表人身自由的规定.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上地方各级人大代表涉嫌犯罪时的紧急许可。人大及常委会闭会、必须依法立即采取条文所列措施、否则可能严重影响侦查且来不及开会时，主任会议可先决定是否许可，再提请常委会下次会议确认。 -/
+def emergencyPreliminaryDecision (localCountyOrAbove bothInRecess suspectedCrime
+    listedMeasureImmediatelyRequired seriousInvestigationRisk
+    timelyAssemblyOrStandingCommitteeMeeting : Prop) : Prop :=
+  localCountyOrAbove ∧ bothInRecess ∧ suspectedCrime ∧
+    listedMeasureImmediatelyRequired ∧ seriousInvestigationRisk ∧
+    ¬ timelyAssemblyOrStandingCommitteeMeeting
+
+theorem timelyMeeting_blocks_emergency_procedure
+    {localCountyOrAbove bothInRecess suspectedCrime listedMeasureImmediatelyRequired
+      seriousInvestigationRisk timelyAssemblyOrStandingCommitteeMeeting : Prop}
+    (meeting : timelyAssemblyOrStandingCommitteeMeeting) :
+    ¬ emergencyPreliminaryDecision localCountyOrAbove bothInRecess suspectedCrime
+      listedMeasureImmediatelyRequired seriousInvestigationRisk
+      timelyAssemblyOrStandingCommitteeMeeting :=
+  fun h => h.2.2.2.2.2 meeting
+
+example : emergencyPreliminaryDecision True True True True True False := by
+  unfold emergencyPreliminaryDecision
+  decide
+
+example : ¬ emergencyPreliminaryDecision True True True True False False := by
+  unfold emergencyPreliminaryDecision
+  decide
+```
+
+</details>
+
+> 第九条　对依照本规定已经许可实施刑事审判以及限制人身自由的强制措施或者处罚后，决定或者批准机关应当按照下列规定将处理情况或者结果书面报告代表所属该级人民代表大会主席团或者常务委员会：
+> （一）在判决生效后的三日内报告判决结果；
+> （二）在释放或者解除限制人身自由的强制措施后的三日内报告释放或者解除的原因和时间。
+
+[第 9 条 · 已获准实施刑事审判、限制人身自由的强制措施或者处罚后的书面报告 · 查看 Lean 形式化](江西省保护人民代表大会代表人身自由的规定.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已获准实施刑事审判、限制人身自由的强制措施或者处罚后的书面报告。决定或者批准机关向代表所属的该级人大主席团或者常委会书面报告。判决生效后三日内报告结果，释放或者解除限制人身自由的强制措施后三日内报告原因和时间。 -/
+inductive ReportingEvent where
+  | judgmentEffective
+  | released
+  | measureLifted
+
+def reportContentComplete (event : ReportingEvent)
+    (includesResult includesReason includesTime : Prop) : Prop :=
+  match event with
+  | .judgmentEffective => includesResult
+  | .released | .measureLifted => includesReason ∧ includesTime
+
+def timelyWrittenReport (event : ReportingEvent) (daysAfterEvent : Nat)
+    (written sentToProperBody includesResult includesReason includesTime : Prop) : Prop :=
+  daysAfterEvent ≤ 3 ∧ written ∧ sentToProperBody ∧
+    reportContentComplete event includesResult includesReason includesTime
+
+theorem fourDays_exceeds_reporting_deadline
+    (event : ReportingEvent)
+    (written sentToProperBody includesResult includesReason includesTime : Prop) :
+    ¬ timelyWrittenReport event 4 written sentToProperBody
+      includesResult includesReason includesTime :=
+  fun h => (by decide : ¬ 4 ≤ 3) h.1
+
+example : timelyWrittenReport .judgmentEffective 3 True True True False False := by
+  unfold timelyWrittenReport reportContentComplete
+  decide
+
+example : ¬ timelyWrittenReport .released 3 True True False True False := by
+  unfold timelyWrittenReport reportContentComplete
+  decide
+```
+
+</details>
+
+### [江西省实施宪法宣誓制度办法](https://flk.npc.gov.cn/detail?id=ff80818191d62db001920aa7502e2472)
+
+索引公布日 2019-09-28，施行日 2019-09-28。
+
+> 第五条　县级以上地方各级人民代表大会选举的本级人民检察院检察长，在依照法定程序提请上一级人民代表大会常务委员会批准任命后，进行宪法宣誓。宣誓仪式由本级人民代表大会常务委员会主任会议组织。
+
+[第 5 条 · 县级以上地方检察长的宣誓 · 查看 Lean 形式化](江西省实施宪法宣誓制度办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上地方检察长的宣誓。本级人大选举后，经法定程序提请上一级人大常委会批准任命后宣誓，由本级人大常委会主任会议组织。 -/
+def prosecutorOathReady (countyOrAbove electedByLocalCongress requestedByLegalProcedure approvedByNextHigherStandingCommittee : Bool) : Bool :=
+  countyOrAbove && electedByLocalCongress && requestedByLegalProcedure && approvedByNextHigherStandingCommittee
+
+theorem prosecutorOathAfterApproval :
+    prosecutorOathReady true true true true = true ∧
+    prosecutorOathReady true true true false = false := by decide
+
+example : prosecutorOathReady true true true true = true := by decide
+example : prosecutorOathReady true true false true = false := by decide
+```
+
+</details>
+
+> 第六条　在县级以上地方各级人民代表大会闭会期间，本级人民代表大会常务委员会任命或者决定任命的副省长、副市长、副县长、副区长，人民代表大会专门委员会副主任委员、委员，在依照法定程序产生后，进行宪法宣誓。宣誓仪式由本级人民代表大会常务委员会主任会议组织。
+
+[第 6 条 · 人大闭会期间产生的指定职务人员 · 查看 Lean 形式化](江西省实施宪法宣誓制度办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人大闭会期间产生的指定职务人员。县级以上地方人大闭会期间，本级人大常委会任命或决定任命条文所列政府副职或人大专门委员会成员，在依照法定程序产生后宣誓，由本级人大常委会主任会议组织。 -/
+inductive RecessOffice where
+  | deputyGovernor | deputyMayor | deputyCountyHead | deputyDistrictHead
+  | specialCommitteeDeputyChair | specialCommitteeMember | other
+
+def recessOathReady (office : RecessOffice)
+    (countyOrAbove congressInRecess appointedByLocalStandingCommittee lawfullySelected : Bool) : Bool :=
+  match office with
+  | .other => false
+  | _ => countyOrAbove && congressInRecess && appointedByLocalStandingCommittee && lawfullySelected
+
+theorem recessAppointmentOath :
+    recessOathReady .deputyCountyHead true true true true = true ∧
+    recessOathReady .deputyCountyHead true false true true = false := by decide
+
+example : recessOathReady .specialCommitteeMember true true true true = true := by decide
+example : recessOathReady .other true true true true = false := by decide
+```
+
+</details>
+
+### [江西省渡口管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb59f2c907c9)
+
+索引公布日 2018-07-27，施行日 2018-07-27。
+
+> 第八条　凡修建渡口码头，建设单位必须按照河道管理权限，将工程建设方案报送河道主管机关审查同意后，方可按其基本建设程序履行审批手续。建设项目批准后，建设单位应将施工安排告知河道主管机关。
+> 城市区划内渡口的选址，还应征得城市规划部门的同意。
+
+[第 8 条 · 渡口码头工程与城市区划内选址 · 查看 Lean 形式化](江西省渡口管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渡口码头工程与城市区划内选址。河道主管机关同意后方可履行基本建设审批手续；城市区划内选址还需规划部门同意。项目已批准时，施工安排须告知河道主管机关。 -/
+def article8Requirements (urban riverConsent planningConsent projectApproved notified : Bool) : Bool :=
+  riverConsent && (!urban || planningConsent) && (!projectApproved || notified)
+
+theorem approvedUrbanProjectNeedsNotice (notified : Bool) :
+    article8Requirements true true true true notified = notified := by
+  cases notified <;> rfl
+
+example : article8Requirements true true true true true = true := by decide
+example : article8Requirements true true true true false = false := by decide
+example : article8Requirements true true false false true = false := by decide
+example : article8Requirements false true false false false = true := by decide
+```
+
+</details>
+
+> 第十条　城市、乡村渡口管理经费用于渡口管理人员、渡工的工资、福利和奖励，办公和宣传费用，渡船维修更新、工属具添置和渡口基础设施建设等，不得挪作他用。
+
+[第 10 条 · 城市和乡村渡口管理经费的部分明列用途 · 查看 Lean 形式化](江西省渡口管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市和乡村渡口管理经费的部分明列用途。工资、福利、办公和渡船维修更新属于明列用途。模型还区分已认定与渡口管理无关的支出。 -/
+inductive Article10Expense where
+  | staffWages | staffBenefits | office | ferryMaintenanceOrRenewal | unrelated
+
+def article10ExpenseAllowed : Article10Expense → Bool
+  | .staffWages | .staffBenefits | .office | .ferryMaintenanceOrRenewal => true
+  | .unrelated => false
+
+def article10PlanAllowed (expenses : List Article10Expense) : Bool :=
+  expenses.all article10ExpenseAllowed
+
+theorem unrelatedExpenseInvalidatesPlan (prior : List Article10Expense) :
+    article10PlanAllowed (.unrelated :: prior) = false := by
+  rfl
+
+example : article10PlanAllowed [.staffWages, .ferryMaintenanceOrRenewal] = true := by decide
+example : article10PlanAllowed [.office, .unrelated] = false := by decide
+```
+
+</details>
+
+> 第十八条　渡运时不得在渡口码头上洗涤，禁止在渡口码头上下游各五十米（支流小河上下游各三十米）范围内游泳、停泊船只排筏、下网捕鱼或其他有碍渡运的行为。
+
+[第 18 条 · 渡运时的码头洗涤与码头附近的列举行为 · 查看 Lean 形式化](江西省渡口管理条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渡运时的码头洗涤与码头附近的列举行为。上下游采用同一距离界限，普通河道五十米，支流小河三十米。码头洗涤单独限制。距离以自然数米表示，含界限。 -/
+inductive Article18Action where
+  | washAtDock | swim | moor | fishWithNet | otherwiseObstruct | other
+
+def article18Prohibited (operating smallTributary : Bool) (distanceMeters : Nat)
+    (action : Article18Action) : Bool :=
+  operating &&
+    (match action with
+     | .washAtDock => true
+     | .swim | .moor | .fishWithNet | .otherwiseObstruct =>
+         decide (distanceMeters ≤ if smallTributary then 30 else 50)
+     | .other => false)
+
+theorem fortyMeterSwimmingDiffersByWaterway :
+    article18Prohibited true false 40 .swim = true ∧
+    article18Prohibited true true 40 .swim = false := by
+  decide
+
+example : article18Prohibited true true 30 .moor = true := by decide
+example : article18Prohibited true true 31 .moor = false := by decide
+example : article18Prohibited false false 0 .washAtDock = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -44,6 +312,9 @@ example : meets 90 30 ∧ ¬ meets 91 29 := by unfold meets; decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [江西省人口与计划生育条例](原文/江西省人口与计划生育条例.md) | [法源](https://www.quannan.gov.cn/qnxxxgk/wsjkxx/202501/ae41a9684125499799de1b202db63d5f.shtml) | 51 | [31](江西省人口与计划生育条例.lean#L17) |
+| [江西省保护人民代表大会代表人身自由的规定](原文/江西省保护人民代表大会代表人身自由的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db001920a9d7e8d243d) | 11 | [5](江西省保护人民代表大会代表人身自由的规定.lean#L11) · [7](江西省保护人民代表大会代表人身自由的规定.lean#L41) · [9](江西省保护人民代表大会代表人身自由的规定.lean#L70) |
+| [江西省实施宪法宣誓制度办法](原文/江西省实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db001920aa7502e2472) | 11 | [5](江西省实施宪法宣誓制度办法.lean#L11) · [6](江西省实施宪法宣誓制度办法.lean#L26) |
+| [江西省渡口管理条例](原文/江西省渡口管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb59f2c907c9) | 30 | [8](江西省渡口管理条例.lean#L11) · [10](江西省渡口管理条例.lean#L29) · [18](江西省渡口管理条例.lean#L51) |
 | [江西省三清山风景名胜区管理条例](原文/江西省三清山风景名胜区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d410191d9d6426c0b33) | 43 | [第 11 条 · 义务](行为规范001.lean#L669) · [第 17 条 · 禁止行为](条文补录001.lean#L14) · [第 18 条 · 禁止行为](条文补录001.lean#L35) · [第 19 条 · 分项禁止](条文补录301.lean#L14) · [第 20 条 · 禁止行为](条文补录001.lean#L52) · [第 34 条 · 义务](行为规范001.lean#L673) · [第 35 条 · 任一情形](条文补录001.lean#L68) · [第 38 条 · 罚款区间](条文补录001.lean#L85) · [第 40 条 · 罚款区间](数值规则.lean#L11) · [第 41 条 · 罚款区间](条文补录001.lean#L104) |
 | [江西省专利促进条例](原文/江西省专利促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bc4de32681496) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L35) · [第 3 条 · 义务](行为规范001.lean#L680) · [第 11 条 · 义务](行为规范001.lean#L684) · [第 18 条 · 义务](行为规范001.lean#L688) · [第 19 条 · 义务](行为规范001.lean#L692) · [第 24 条 · 义务](行为规范001.lean#L696) · [第 28 条 · 期限余量](数值规则.lean#L24) · [第 33 条 · 义务](行为规范001.lean#L700) · [第 36 条 · 任一情形](条文补录001.lean#L117) · [第 39 条 · 义务](行为规范001.lean#L704) · [第 43 条 · 罚款区间](条文补录001.lean#L133) · [第 44 条 · 罚款区间](条文补录001.lean#L147) |
 | [江西省中医药条例](原文/江西省中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818bd2739d018bdc123f493418) | 56 | [第 2 条 · 地域和事项](条文补录301.lean#L51) · [第 4 条 · 义务](行为规范001.lean#L12) · [第 5 条 · 分项义务](条文补录301.lean#L67) · [第 7 条 · 义务](行为规范001.lean#L16) · [第 10 条 · 义务](行为规范001.lean#L20) · [第 12 条 · 义务](行为规范001.lean#L24) · [第 14 条 · 数量下限](条文补录101.lean#L13) · [第 17 条 · 义务](行为规范001.lean#L28) · [第 18 条 · 义务](行为规范001.lean#L32) · [第 19 条 · 义务](行为规范001.lean#L36) · [第 20 条 · 义务](行为规范001.lean#L40) · [第 21 条 · 义务](行为规范001.lean#L44) · [第 23 条 · 义务](行为规范001.lean#L48) · [第 24 条 · 义务](行为规范001.lean#L52) · [第 26 条 · 义务](行为规范001.lean#L56) · [第 27 条 · 义务](行为规范001.lean#L60) · [第 28 条 · 义务](行为规范001.lean#L64) · [第 29 条 · 义务](行为规范001.lean#L68) · [第 30 条 · 义务](行为规范001.lean#L72) · [第 31 条 · 义务](行为规范001.lean#L76) · [第 34 条 · 义务](行为规范001.lean#L80) · [第 35 条 · 义务](行为规范001.lean#L84) · [第 37 条 · 义务](行为规范001.lean#L88) · [第 41 条 · 义务](行为规范001.lean#L92) · [第 43 条 · 义务](行为规范001.lean#L96) · [第 44 条 · 义务](行为规范001.lean#L100) · [第 45 条 · 义务](行为规范001.lean#L104) · [第 47 条 · 义务](行为规范001.lean#L108) · [第 49 条 · 义务](行为规范001.lean#L112) · [第 50 条 · 义务](行为规范001.lean#L116) · [第 52 条 · 义务](行为规范001.lean#L120) |
@@ -252,13 +523,10 @@ example : meets 90 30 ∧ ¬ meets 91 29 := by unfold meets; decide
 | [江西省乡村振兴促进条例](原文/江西省乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68bb1017dc79a1aec0629) | 待核 | — |
 | [江西省人民代表大会常务委员会关于政府规章设定罚款限额的规定](原文/江西省人民代表大会常务委员会关于政府规章设定罚款限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818bd27b26018bdc0e45163ae4) | 5 | — |
 | [江西省促进革命老区振兴发展条例](原文/江西省促进革命老区振兴发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188321ae101888fb5bf940cd1) | 待核 | — |
-| [江西省保护人民代表大会代表人身自由的规定](原文/江西省保护人民代表大会代表人身自由的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db001920a9d7e8d243d) | 11 | — |
 | [江西省养老服务条例](原文/江西省养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d5567ce017d69c4afbd421e) | 待核 | — |
 | [江西省地方金融监督管理条例](原文/江西省地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176ac6f57192aa2) | 待核 | — |
-| [江西省实施宪法宣誓制度办法](原文/江西省实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db001920aa7502e2472) | 11 | — |
 | [江西省山茶油发展条例](原文/江西省山茶油发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0185041622fb764f) | 待核 | — |
 | [江西省工会劳动法律监督条例](原文/江西省工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010162f59548b02599) | 待核 | — |
-| [江西省渡口管理条例](原文/江西省渡口管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb59f2c907c9) | 30 | — |
 | [江西省矿山生态修复与利用条例](原文/江西省矿山生态修复与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701851f598f5a603c) | 待核 | — |
 | [江西省社会信用条例](原文/江西省社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0fa524ae3928) | 待核 | — |
 | [江西省铁路安全管理条例](原文/江西省铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b2e8d017f43984e1d17d4) | 待核 | — |

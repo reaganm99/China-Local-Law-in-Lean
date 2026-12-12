@@ -2,7 +2,7 @@
 
 [返回黑龙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **198 件**。其中 185 件合计 **8,612 条**，13 件条数待核。已开始 181 件，含 2460 条规则和 44 条施行日。
+候选 **198 件**。其中 185 件合计 **8,612 条**，13 件条数待核。已开始 185 件，含 2473 条规则和 44 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -466,6 +466,368 @@ example : townEthnicWorkByReference true true false false = false := by decide
 
 </details>
 
+### [黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d259ab11bc)
+
+国家库快照版本 4028abcc61277793016127d259ab11bc。
+
+> 第十条　对台湾同胞投资企业采取下列保障措施:\
+> （一）合资、合作的生产型企业所需配套资金，以企业自筹为主，确有困难的，由地方人民政府和有关部门协助筹措;\
+> （二）企业所需的银行贷款，经开户行审核同意后优先给予解决;\
+> （三）企业生产经营所需的水、电、热、气和省内运输、通讯等，有关部门应当优先安排;\
+> （四）企业属于本省鼓励投资的项目，外汇平衡有困难的，经有关部门批准，可以采取综合补偿的办法解决。\
+
+[第 10 条 · 本条第四项所述的台胞投资企业外汇平衡 · 查看 Lean 形式化](黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本条第四项所述的台胞投资企业外汇平衡。本省鼓励投资项目出现外汇平衡困难且经有关部门批准时，可采用综合补偿。 -/
+def allowsCompensatorySettlement
+    (encouragedInProvince foreignExchangeDifficulty departmentApproved : Bool) : Bool :=
+  encouragedInProvince && foreignExchangeDifficulty && departmentApproved
+
+theorem compensatorySettlementWithApproval
+    (encouragedInProvince foreignExchangeDifficulty departmentApproved : Bool)
+    (encouraged : encouragedInProvince = true)
+    (difficulty : foreignExchangeDifficulty = true)
+    (approved : departmentApproved = true) :
+    allowsCompensatorySettlement encouragedInProvince foreignExchangeDifficulty departmentApproved = true := by
+  simp [allowsCompensatorySettlement, encouraged, difficulty, approved]
+
+example : allowsCompensatorySettlement true true true = true := by decide
+example : allowsCompensatorySettlement true true false = false := by decide
+example : allowsCompensatorySettlement false true true = false := by decide
+```
+
+</details>
+
+> 第十二条　台湾同胞投资者在本省省辖市区每投资十万美元的，或者在本省县级市、县城和乡镇每投资五万美元的，可以将其在农村的亲属一人转到企业所在城镇落户，但最多不得超过六人。落户时免收城市社会事业设施增容费。\
+
+[第 12 条 · 台湾同胞投资者将农村亲属迁至企业所在城镇落户的人数上限，金额按整美元计 · 查看 Lean 形式化](黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 台湾同胞投资者将农村亲属迁至企业所在城镇落户的人数上限，金额按整美元计。省辖市区每十万美元对应一人，县级市、县城和乡镇每五万美元对应一人，两类地点均以六人为上限。 -/
+def settlementQuota (inProvincialCityDistrict : Bool) (investedUSD : Nat) : Nat :=
+  min (investedUSD / (if inProvincialCityDistrict then 100000 else 50000)) 6
+
+theorem settlementQuotaAtMostSix (inProvincialCityDistrict : Bool) (investedUSD : Nat) :
+    settlementQuota inProvincialCityDistrict investedUSD ≤ 6 := by
+  unfold settlementQuota
+  exact Nat.min_le_right _ _
+
+example : settlementQuota true 99999 = 0 := by decide
+example : settlementQuota true 100000 = 1 := by decide
+example : settlementQuota false 50000 = 1 := by decide
+example : settlementQuota false 350000 = 6 := by decide
+```
+
+</details>
+
+> 第二十一条　本省各级对外贸易经济合作主管部门会同同级台湾事务主管部门，负责受理台湾同胞投资者的投拆、依法保护其合法权益。\
+> 有关部门接到投拆后应当及时调查，并在三十日内将处理答复投诉人。\
+
+[第 21 条 · 有关部门接到台湾同胞投资者投诉后的处理答复时限 · 查看 Lean 形式化](黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关部门接到台湾同胞投资者投诉后的处理答复时限。以接到投诉后经过的日数计算，第三十日仍在答复期限内。 -/
+def complaintReplyWithinDeadline (elapsedDaysFromReceipt : Nat) : Bool :=
+  decide (elapsedDaysFromReceipt ≤ 30)
+
+theorem complaintReplyDeadlineBoundary :
+    complaintReplyWithinDeadline 30 = true ∧ complaintReplyWithinDeadline 31 = false := by
+  decide
+
+example : complaintReplyWithinDeadline 29 = true := by decide
+example : complaintReplyWithinDeadline 45 = false := by decide
+```
+
+</details>
+
+### [黑龙江省实施《中华人民共和国城市居民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec01681a06b5b)
+
+索引公布日 2018-04-26，施行日 2018-04-26。
+
+> 第六条　居民委员会由主任、副主任和委员共五至九人组成。成员职数由不设区的市、市（地）辖区、县人民政府根据居民委员会的规模确定。\
+> 多民族居住的地区，居民委员会中应当有人数较少的民族的成员。\
+
+[第 6 条 · 居民委员会人数与代表性 · 查看 Lean 形式化](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民委员会人数与代表性。成员总数须在五至九人之间，多民族居住地区须有居民人数较少的民族的成员。 -/
+def committeeComposition (members : Nat) (multiEthnic hasSmallerGroupMember : Bool) : Bool :=
+  decide (5 ≤ members ∧ members ≤ 9) && (!multiEthnic || hasSmallerGroupMember)
+
+theorem mixedAreaRequiresMinorityMember (members : Nat) :
+    committeeComposition members true false = false := by
+  simp [committeeComposition]
+
+example : committeeComposition 9 true true = true := by decide
+example : committeeComposition 10 false false = false := by decide
+```
+
+</details>
+
+> 第十条　居民委员会兴办的便民利民生产、生活服务单位按不高于年终企业分配利润总额１０％的比例向居民委员会缴纳管理费。居民委员会收缴的管理费，主要用于发展便民利民生产、生活服务业，兴办本居住地区的公益福利事业，增加居民委员会成员生活补贴和改善办公条件。其它部门和单位不得再重复向居民委员会兴办的便民利民生产、生活服务单位收缴管理费。\
+
+[第 10 条 · 管理费上限 · 查看 Lean 形式化](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理费上限。管理费不得超过年终企业分配利润总额的百分之十，费用和利润使用相同货币单位。 -/
+def managementFeeWithinCap (fee distributableProfit : Nat) : Bool :=
+  decide (10 * fee ≤ distributableProfit)
+
+theorem managementFeeBoundary (fee : Nat) :
+    managementFeeWithinCap fee (10 * fee) = true := by
+  simp [managementFeeWithinCap]
+
+example : managementFeeWithinCap 10 100 = true := by decide
+example : managementFeeWithinCap 11 100 = false := by decide
+```
+
+</details>
+
+> 第十七条　居民会议由十八周岁以上的居民组成。\
+> 居民会议可以由全体十八周岁以上的居民或者每户派代表参加，也可以由每个居民小组选举代表二至三人参加。\
+> 居民会议必须有全体十八周岁以上的居民、户的代表或者居民小组选举的代表的过半数出席，才能举行。会议的决定，由出席人的过半数通过。\
+
+[第 17 条 · 居民会议出席与表决 · 查看 Lean 形式化](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民会议出席与表决。按采用的参加方式计算应计总人数，会议须有过半数出席，决定须经出席人过半数通过。 -/
+def meetingDecisionPasses (eligible present votesFor : Nat) : Bool :=
+  decide (present ≤ eligible ∧ votesFor ≤ present ∧ eligible < 2 * present ∧ present < 2 * votesFor)
+
+theorem halfAttendanceCannotPass (eligible votesFor : Nat) :
+    meetingDecisionPasses eligible (2 * votesFor) votesFor = false := by
+  simp [meetingDecisionPasses]
+
+example : meetingDecisionPasses 10 6 4 = true := by decide
+example : meetingDecisionPasses 10 5 5 = false := by decide
+example : meetingDecisionPasses 10 6 3 = false := by decide
+```
+
+</details>
+
+> 第十九条　居民会议由居民委员会召集和主持，每年至少召开一次。有五分之一以上的十八周岁以上的居民、五分之一以上的户或者三分之一以上的居民小组提议，应随时召集居民会议。涉及全体居民利益的重要问题，居民委员会必须提请居民会议讨论决定。\
+
+[第 19 条 · 提议召集居民会议 · 查看 Lean 形式化](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 提议召集居民会议。年满十八周岁居民或住户达到五分之一，或居民小组达到三分之一时，应随时召集居民会议。 -/
+def conveningPetition (adultTotal adultPetitions householdTotal householdPetitions
+    groupTotal groupPetitions : Nat) : Bool :=
+  decide (0 < adultTotal ∧ adultTotal ≤ 5 * adultPetitions) ||
+    decide (0 < householdTotal ∧ householdTotal ≤ 5 * householdPetitions) ||
+    decide (0 < groupTotal ∧ groupTotal ≤ 3 * groupPetitions)
+
+theorem groupThresholdSuffices (adults adultVotes households householdVotes groups groupVotes : Nat)
+    (positive : 0 < groups) (threshold : groups ≤ 3 * groupVotes) :
+    conveningPetition adults adultVotes households householdVotes groups groupVotes = true := by
+  simp [conveningPetition, positive, threshold]
+
+example : conveningPetition 100 0 30 0 9 3 = true := by decide
+example : conveningPetition 100 19 30 5 9 2 = false := by decide
+```
+
+</details>
+
+### [黑龙江省民族乡条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e39064492)
+
+国家库快照版本 4028abcc612777930161288e39064492。
+
+> 第二条　民族乡以一个或两个以上少数民族聚居区为基础建立。\
+> 建立民族乡，少数民族人口比例一般应占全乡总人口的百分之三十以上，特殊情况可低于这个比例。建立民族乡应按有关规定履行审批手续。民族乡的名称，按照地方名称、民族名称、行政地位的顺序组成。\
+
+[第 2 条 · 建立民族乡的聚居区基础、人口比例和审批 · 查看 Lean 形式化](黑龙江省民族乡条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建立民族乡的聚居区基础、人口比例和审批。至少一个少数民族聚居区为基础，少数民族比例通常达到30%，特殊情况可低于30%，且仍须履行审批手续。 -/
+def ethnicTownshipConditions (areas minorityPopulation totalPopulation : Nat)
+    (special approved : Bool) : Prop :=
+  0 < areas ∧ 0 < totalPopulation ∧ minorityPopulation ≤ totalPopulation ∧
+    (30 * totalPopulation ≤ 100 * minorityPopulation ∨ special = true) ∧ approved = true
+
+theorem ethnicTownshipNeedsApproval (areas minorityPopulation totalPopulation : Nat)
+    (special approved : Bool)
+    (h : ethnicTownshipConditions areas minorityPopulation totalPopulation special approved) :
+    approved = true := h.2.2.2.2
+
+example : ethnicTownshipConditions 1 29 100 true true := by
+  unfold ethnicTownshipConditions
+  decide
+
+example : ¬ ethnicTownshipConditions 1 29 100 false true := by
+  unfold ethnicTownshipConditions
+  decide
+
+example : ¬ ethnicTownshipConditions 1 30 100 true false := by
+  unfold ethnicTownshipConditions
+  decide
+```
+
+</details>
+
+> 第十条　民族乡人民政府设乡长、副乡长。民族乡乡长应由建立民族乡的少数民族公民担任，副乡长中应至少有一名建乡民族的公民担任。\
+
+[第 10 条 · 民族乡人民政府乡长和副乡长人选 · 查看 Lean 形式化](黑龙江省民族乡条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民族乡人民政府乡长和副乡长人选。乡长应为建乡民族公民，副乡长中至少有一名建乡民族公民。 -/
+def ethnicTownshipLeadership (headFromFoundingEthnicity : Bool)
+    (deputiesFromFoundingEthnicity : List Bool) : Bool :=
+  headFromFoundingEthnicity && deputiesFromFoundingEthnicity.any id
+
+theorem emptyDeputiesDoNotQualify (headFromFoundingEthnicity : Bool) :
+    ethnicTownshipLeadership headFromFoundingEthnicity [] = false := by
+  cases headFromFoundingEthnicity <;> rfl
+
+example : ethnicTownshipLeadership true [false, true] = true := rfl
+
+example : ethnicTownshipLeadership false [true] = false := rfl
+
+example : ethnicTownshipLeadership true [false, false] = false := rfl
+```
+
+</details>
+
+> 第十一条　民族乡的编制，应略多于同等规模的一般乡。\
+> 民族乡人民政府工作人员中，少数民族应占百分之三十以上，特殊情况经批准可低于百分之三十。\
+
+[第 11 条 · 民族乡人民政府工作人员中少数民族比例 · 查看 Lean 形式化](黑龙江省民族乡条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民族乡人民政府工作人员中少数民族比例。少数民族比例达到30%即可满足该比例要求；低于30%须有特殊情况并经批准。 -/
+def ethnicTownshipStaffRatio (minorityStaff totalStaff : Nat)
+    (special approved : Bool) : Prop :=
+  0 < totalStaff ∧ minorityStaff ≤ totalStaff ∧
+    (30 * totalStaff ≤ 100 * minorityStaff ∨ (special = true ∧ approved = true))
+
+theorem unapprovedStaffingNeedsThreshold (minorityStaff totalStaff : Nat) (special : Bool)
+    (h : ethnicTownshipStaffRatio minorityStaff totalStaff special false) :
+    30 * totalStaff ≤ 100 * minorityStaff := by
+  rcases h.2.2 with meets | ⟨_, approval⟩
+  · exact meets
+  · contradiction
+
+example : ethnicTownshipStaffRatio 3 10 false false := by
+  unfold ethnicTownshipStaffRatio
+  decide
+
+example : ethnicTownshipStaffRatio 2 10 true true := by
+  unfold ethnicTownshipStaffRatio
+  decide
+
+example : ¬ ethnicTownshipStaffRatio 2 10 true false := by
+  unfold ethnicTownshipStaffRatio
+  decide
+```
+
+</details>
+
+### [黑龙江省汉语言文字应用管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284cf0080bb4)
+
+国家库快照版本 4028abcc612777930161284cf0080bb4。
+
+> 第十二条　因公共服务需要，招牌、广告、告示、标志牌等使用外国文字或者少数民族文字时，应当同时使用规范汉字。\
+
+[第 12 条 · 公共服务标牌等 · 查看 Lean 形式化](黑龙江省汉语言文字应用管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共服务标牌等。公共服务需要下使用外国文字或少数民族文字时，须并用规范汉字。 -/
+def parallelUseRequired (publicService publicSign foreignScript minorityScript : Bool) : Bool :=
+  publicService && publicSign && (foreignScript || minorityScript)
+
+theorem minorityScriptTriggersParallelUse (foreignScript : Bool) :
+    parallelUseRequired true true foreignScript true = true := by
+  cases foreignScript <;> rfl
+
+example : parallelUseRequired true true false true = true := rfl
+example : parallelUseRequired false true true false = false := rfl
+```
+
+</details>
+
+> 第十六条　下列情况可以使用方言:\
+> （一）国家机关的工作人员执行公务时确需使用的;\
+> （二）戏曲、影视等艺术形式中需要使用的;\
+> （三）出版、教学、研究中确需使用的。\
+
+[第 16 条 · 国家机关工作人员执行公务使用方言 · 查看 Lean 形式化](黑龙江省汉语言文字应用管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家机关工作人员执行公务使用方言。执行公务且确需使用方言时，国家机关工作人员可以使用方言。 -/
+def officialDialectPermitted (stateOrganStaff onOfficialDuty dialectNecessary : Bool) : Bool :=
+  stateOrganStaff && onOfficialDuty && dialectNecessary
+
+theorem necessaryOfficialDialectUsePermitted (staff duty necessary : Bool)
+    (hStaff : staff = true) (hDuty : duty = true) (hNecessary : necessary = true) :
+    officialDialectPermitted staff duty necessary = true := by
+  simp [officialDialectPermitted, hStaff, hDuty, hNecessary]
+
+example : officialDialectPermitted true true true = true := rfl
+example : officialDialectPermitted true true false = false := rfl
+```
+
+</details>
+
+> 第三十二条　当事人对行政处罚决定不服的，可以依法申请行政复议或提起行政诉讼。\
+> 当事人逾期不申请复议，不提起诉讼，又不履行处罚决定的，由做出处罚决定的机关申请人民法院强制执行。
+
+[第 32 条 · 处罚决定机关申请法院强制执行 · 查看 Lean 形式化](黑龙江省汉语言文字应用管理条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚决定机关申请法院强制执行。当事人逾期未申请复议、未提起诉讼且未履行处罚决定时，由决定机关申请人民法院强制执行。 -/
+def agencyAppliesForCourtEnforcement
+    (periodExpired reviewRequested litigationFiled penaltyPerformed : Bool) : Bool :=
+  periodExpired && !reviewRequested && !litigationFiled && !penaltyPerformed
+
+theorem litigationPrecludesThisEnforcementGround (expired review performed : Bool) :
+    agencyAppliesForCourtEnforcement expired review true performed = false := by
+  simp [agencyAppliesForCourtEnforcement]
+
+example : agencyAppliesForCourtEnforcement true false false false = true := rfl
+example : agencyAppliesForCourtEnforcement true false true false = false := rfl
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -477,6 +839,10 @@ example : townEthnicWorkByReference true true false false = false := by decide
 | [黑龙江省农村合作经济承包合同管理条例](原文/黑龙江省农村合作经济承包合同管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cd42440d69) | 27 | [10](黑龙江省农村合作经济承包合同管理条例.lean#L11) · [18](黑龙江省农村合作经济承包合同管理条例.lean#L28) · [19](黑龙江省农村合作经济承包合同管理条例.lean#L44) · [20](黑龙江省农村合作经济承包合同管理条例.lean#L60) |
 | [黑龙江省国防教育条例](原文/黑龙江省国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c668a10734) | 25 | [3](黑龙江省国防教育条例.lean#L11) · [15](黑龙江省国防教育条例.lean#L26) · [18](黑龙江省国防教育条例.lean#L50) |
 | [黑龙江省城市民族工作条例](原文/黑龙江省城市民族工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ed3f4191633dd) | 34 | [9](黑龙江省城市民族工作条例.lean#L11) · [10](黑龙江省城市民族工作条例.lean#L30) · [25](黑龙江省城市民族工作条例.lean#L48) · [32](黑龙江省城市民族工作条例.lean#L64) |
+| [黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法](原文/黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d259ab11bc) | 26 | [10](黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.lean#L11) · [12](黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.lean#L36) · [21](黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.lean#L54) |
+| [黑龙江省实施《中华人民共和国城市居民委员会组织法》办法](原文/黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec01681a06b5b) | 29 | [6](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) · [10](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L27) · [17](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L42) · [19](黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.lean#L60) |
+| [黑龙江省民族乡条例](原文/黑龙江省民族乡条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e39064492) | 39 | [2](黑龙江省民族乡条例.lean#L11) · [10](黑龙江省民族乡条例.lean#L39) · [11](黑龙江省民族乡条例.lean#L58) |
+| [黑龙江省汉语言文字应用管理条例](原文/黑龙江省汉语言文字应用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284cf0080bb4) | 33 | [12](黑龙江省汉语言文字应用管理条例.lean#L11) · [16](黑龙江省汉语言文字应用管理条例.lean#L26) · [32](黑龙江省汉语言文字应用管理条例.lean#L45) |
 | [中国（黑龙江）自由贸易试验区条例](原文/中国（黑龙江）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f6050efd54c5d) | 49 | [第 9 条 · 义务](行为规范002.lean#L133) · [第 11 条 · 义务](行为规范002.lean#L137) · [第 16 条 · 义务](行为规范002.lean#L141) · [第 18 条 · 义务](行为规范002.lean#L145) · [第 19 条 · 义务](行为规范002.lean#L149) · [第 26 条 · 义务](行为规范002.lean#L153) · [第 36 条 · 义务](行为规范002.lean#L157) · [第 46 条 · 义务](行为规范002.lean#L161) · [第 49 条 · 施行日](条文补录001.lean#L14) |
 | [黑龙江省专利保护条例](原文/黑龙江省专利保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f018652fe2) | 34 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 义务](行为规范002.lean#L168) · [第 11 条 · 列举情形之一](条文补录301.lean#L30) · [第 14 条 · 任一情形](条文补录001.lean#L27) · [第 18 条 · 分项义务](条文补录301.lean#L51) · [第 19 条 · 日数余量](条文补录001.lean#L45) · [第 22 条 · 日数余量](条文补录001.lean#L59) · [第 28 条 · 罚款上限](条文补录101.lean#L13) · [第 29 条 · 罚款区间](条文补录001.lean#L72) · [第 30 条 · 罚款区间](数值规则.lean#L11) · [第 31 条 · 罚款区间](条文补录001.lean#L85) · [第 33 条 · 列举情形之一](条文补录301.lean#L71) |
 | [黑龙江省中医药条例](原文/黑龙江省中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401759128d3b259b5) | 63 | [第 2 条 · 地域和事项](条文补录301.lean#L94) · [第 3 条 · 义务](行为规范002.lean#L175) · [第 5 条 · 义务](行为规范002.lean#L179) · [第 8 条 · 义务](行为规范002.lean#L183) · [第 14 条 · 义务](行为规范002.lean#L187) · [第 18 条 · 义务](行为规范002.lean#L191) · [第 19 条 · 义务](行为规范002.lean#L195) · [第 21 条 · 义务](行为规范002.lean#L199) · [第 23 条 · 义务](行为规范002.lean#L203) · [第 24 条 · 义务](行为规范002.lean#L207) · [第 29 条 · 义务](行为规范002.lean#L211) · [第 31 条 · 义务](行为规范002.lean#L215) · [第 32 条 · 义务](行为规范002.lean#L219) · [第 33 条 · 义务](行为规范002.lean#L223) · [第 34 条 · 义务](行为规范002.lean#L227) · [第 35 条 · 义务](行为规范002.lean#L231) · [第 37 条 · 义务](行为规范002.lean#L235) · [第 40 条 · 义务](行为规范002.lean#L239) · [第 41 条 · 义务](行为规范002.lean#L243) · [第 42 条 · 义务](行为规范002.lean#L247) · [第 43 条 · 义务](行为规范002.lean#L251) · [第 45 条 · 义务](行为规范002.lean#L255) · [第 46 条 · 义务](行为规范002.lean#L259) · [第 48 条 · 义务](行为规范002.lean#L263) · [第 49 条 · 义务](行为规范002.lean#L267) · [第 50 条 · 义务](行为规范002.lean#L271) · [第 51 条 · 义务](行为规范002.lean#L275) · [第 52 条 · 义务](行为规范002.lean#L279) · [第 56 条 · 义务](行为规范002.lean#L283) · [第 57 条 · 义务](行为规范002.lean#L287) · [第 60 条 · 倍数罚款](条文补录101.lean#L24) · [第 63 条 · 施行日](条文补录001.lean#L98) |
@@ -660,11 +1026,7 @@ example : townEthnicWorkByReference true true false false = false := by decide
 | [黑龙江省人民代表大会常务委员会授予荣誉称号的规定](原文/黑龙江省人民代表大会常务委员会授予荣誉称号的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce465d0e3e) | 待核 | — |
 | [黑龙江省学校安全条例](原文/黑龙江省学校安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb24ec247a7d) | 待核 | — |
 | [黑龙江省安全生产条例](原文/黑龙江省安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183d0a0f75334e5) | 待核 | — |
-| [黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法](原文/黑龙江省实施《中华人民共和国台湾同胞投资保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d259ab11bc) | 26 | — |
-| [黑龙江省实施《中华人民共和国城市居民委员会组织法》办法](原文/黑龙江省实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec01681a06b5b) | 29 | — |
 | [黑龙江省村民委员会选举办法](原文/黑龙江省村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201737a46a5c30aee) | 待核 | — |
-| [黑龙江省民族乡条例](原文/黑龙江省民族乡条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e39064492) | 39 | — |
-| [黑龙江省汉语言文字应用管理条例](原文/黑龙江省汉语言文字应用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284cf0080bb4) | 33 | — |
 | [黑龙江省法治宣传教育条例](原文/黑龙江省法治宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0164a1b0bc1602d4) | 待核 | — |
 | [黑龙江省生活饮用水卫生监督管理条例](原文/黑龙江省生活饮用水卫生监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e7327db016e7d5c0d640e5e) | 待核 | — |
 | [黑龙江省罚没和扣押财物管理条例](原文/黑龙江省罚没和扣押财物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a5d00180f3d4ef65278e) | 待核 | — |

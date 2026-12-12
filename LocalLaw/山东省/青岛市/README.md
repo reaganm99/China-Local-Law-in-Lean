@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **97 件**。其中 95 件合计 **4,070 条**，2 件条数待核。已开始 92 件，含 971 条规则和 23 条施行日。
+候选 **97 件**。其中 95 件合计 **4,070 条**，2 件条数待核。已开始 95 件，含 977 条规则和 23 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,64 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [青岛市个体工商户和私营企业权益保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284682eb05a0)
+
+索引公布日 2010-11-25。
+
+> 第二十条　个体工商户和私营企业有权拒绝非法的收费、罚款和各种摊派行为。
+> 向个体工商户和私营企业发行有价证券、报刊和书籍等,应当遵循自愿原则,禁止以摊派等方式强迫其购买或订阅。
+> 向个体工商户和私营企业收费的部门或单位,应当持有物价部门核发的收费许可证;收费时收费人员应当出示收费员证和出具财政部门统一印制的收费票据,并按照规定在缴费登记卡上登记。
+
+[第 20 条 · 第三款向个体工商户和私营企业收费的凭证与登记要求 · 查看 Lean 形式化](青岛市个体工商户和私营企业权益保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款向个体工商户和私营企业收费的凭证与登记要求。收费部门或单位应持有物价部门核发的许可证。收费人员应出示收费员证、出具财政部门统一印制的票据，并按规定在缴费登记卡上登记。 -/
+def chargingFormalitiesMet (hasPriceAuthorityPermit showsCollectorCredential
+    issuesFinanceDepartmentReceipt recordsOnPaymentCardAsRequired : Bool) : Bool :=
+  hasPriceAuthorityPermit && showsCollectorCredential &&
+    issuesFinanceDepartmentReceipt && recordsOnPaymentCardAsRequired
+
+theorem chargingFormalitiesRequireEachCondition (permit credential receipt entry : Bool)
+    (h : chargingFormalitiesMet permit credential receipt entry = true) :
+    permit = true ∧ credential = true ∧ receipt = true ∧ entry = true := by
+  cases permit <;> cases credential <;> cases receipt <;> cases entry <;>
+    simp_all [chargingFormalitiesMet]
+
+example : chargingFormalitiesMet true true true true = true := by decide
+example : chargingFormalitiesMet true true false true = false := by decide
+example : chargingFormalitiesMet true true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　除法律、法规规定的外,对个体工商户和私营企业进行的各类评比、升级、达标、鉴定、考试、考核等活动,应当以明示的方式告知其自愿参加。
+
+[第 21 条 · 评比、升级、达标、鉴定、考试、考核等活动的自愿参加告知 · 查看 Lean 形式化](青岛市个体工商户和私营企业权益保护条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 评比、升级、达标、鉴定、考试、考核等活动的自愿参加告知。对个体工商户和私营企业进行所列活动，除法律、法规规定的情形外，应明示告知自愿参加。 -/
+def expressVoluntarinessNoticeRequired (coveredParticipant coveredActivity
+    exceptionProvidedByLawOrRegulation : Bool) : Bool :=
+  coveredParticipant && coveredActivity && !exceptionProvidedByLawOrRegulation
+
+theorem statutoryExceptionExcludesVoluntarinessNoticeRequirement
+    (participant activity : Bool) :
+    expressVoluntarinessNoticeRequired participant activity true = false := by
+  simp [expressVoluntarinessNoticeRequired]
+
+example : expressVoluntarinessNoticeRequired true true false = true := by decide
+example : expressVoluntarinessNoticeRequired true true true = false := by decide
+example : expressVoluntarinessNoticeRequired true false false = false := by decide
+```
+
+</details>
 
 ### [青岛市全民健身条例](https://flk.npc.gov.cn/detail?id=ff8081818b6b5560018b6f5de979116d)
 
@@ -39,6 +97,131 @@ theorem outdoor_iff (residents indoor outdoor : Nat) (h : 0 < residents)
 -- 100 人，室内 9 平方米，室外 29 平方米。两项都差 1 平方米。
 example : ¬ meets 100 90000 290000 := by unfold meets; decide
 example : meets 100 90000 300000 ∧ meets 100 100000 0 := by unfold meets; decide
+```
+
+</details>
+
+### [青岛市城市公有房产管理暂行办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128479ed806b4)
+
+索引公布日 2010-11-25。
+
+> 第二十条　承租人要求分立承租名义，必须有正当理由，且承租的房屋具备分立承租的条件，方可提出申请，经房产出租单位审查同意后，得以签订新的租赁合同。
+> 承租人要求变更承租名义，须经房产出租单位审查同意后，方可办理变更承租名义手续。
+
+[第 20 条 · 第二十条第一款 · 查看 Lean 形式化](青岛市城市公有房产管理暂行办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十条第一款。承租人须有正当理由且房屋具备分立承租条件方可提出申请，签订新合同还须出租单位审查同意。 -/
+def mayApplyForSplitLease (hasJustification premisesEligible : Bool) : Bool :=
+  hasJustification && premisesEligible
+
+def maySignSplitLease (hasJustification premisesEligible lessorApproved : Bool) : Bool :=
+  mayApplyForSplitLease hasJustification premisesEligible && lessorApproved
+
+theorem maySignSplitLease_of_eligibleAndApproved
+    (hasJustification premisesEligible lessorApproved : Bool)
+    (hEligible : mayApplyForSplitLease hasJustification premisesEligible = true)
+    (hApproved : lessorApproved = true) :
+    maySignSplitLease hasJustification premisesEligible lessorApproved = true := by
+  simp [maySignSplitLease, hEligible, hApproved]
+
+example : maySignSplitLease true true true = true := by decide
+example : maySignSplitLease true true false = false := by decide
+example : maySignSplitLease true false true = false := by decide
+```
+
+</details>
+
+> 第二十三条　承租人有下列情形之一者，房产出租单位有权解除租赁合同，收回房屋：
+> (一)未经批准将承租的房屋转租、转让他人使用者；
+> (二)不按租赁合同规定的用途使用房屋者；
+> (三)无正当理由拖欠租金达六个月以上，或将承租的房屋连续闲置一年以上者
+> 。
+> 4.  房屋的使用和维修
+
+[第 23 条 · 第二十三条第一至三项 · 查看 Lean 形式化](青岛市城市公有房产管理暂行办法.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十三条第一至三项。出租单位可因未经批准转租或转让、违反合同约定用途、无正当理由欠租达六个月，或连续闲置达一年而解除合同并收回房屋。 -/
+def mayTerminateAndRecover
+    (subletOrTransferred approved usedContraryToLease arrearsJustified : Bool)
+    (arrearsMonths consecutiveIdleMonths : Nat) : Bool :=
+  (subletOrTransferred && !approved) || usedContraryToLease ||
+    (!arrearsJustified && decide (6 ≤ arrearsMonths)) ||
+    decide (12 ≤ consecutiveIdleMonths)
+
+theorem mayTerminateAndRecover_of_idleTwelveMonths
+    (subletOrTransferred approved usedContraryToLease arrearsJustified : Bool)
+    (arrearsMonths consecutiveIdleMonths : Nat)
+    (hIdle : 12 ≤ consecutiveIdleMonths) :
+    mayTerminateAndRecover subletOrTransferred approved usedContraryToLease
+      arrearsJustified arrearsMonths consecutiveIdleMonths = true := by
+  simp [mayTerminateAndRecover, hIdle]
+
+example : mayTerminateAndRecover false false false false 6 0 = true := by decide
+example : mayTerminateAndRecover false false false true 6 11 = false := by decide
+example : mayTerminateAndRecover false false false true 0 12 = true := by decide
+```
+
+</details>
+
+### [青岛市应缴公物处理办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284200b90181)
+
+索引公布日 2010-11-25。
+
+> 第五条　处理应缴公物应当按其性质、价值不同分类处理。进行处理时，有关部门和单位应当将需处理的应缴公物开列清单，经其主管部门审核报财政部门审批。\
+
+[第 5 条 · 应缴公物处理审批程序 · 查看 Lean 形式化](青岛市应缴公物处理办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应缴公物处理审批程序。按性质和价值分类，开列清单，经主管部门审核后报财政部门审批 -/
+def disposalProcedureComplete
+    (classifiedByNatureAndValue inventoryPrepared supervisoryReviewed fiscalApproved : Bool) : Bool :=
+  classifiedByNatureAndValue && inventoryPrepared && supervisoryReviewed && fiscalApproved
+
+theorem supervisoryReviewDoesNotReplaceFiscalApproval :
+    disposalProcedureComplete true true true false = false := by decide
+
+example : disposalProcedureComplete true true true true = true := by decide
+example : disposalProcedureComplete true false true true = false := by decide
+```
+
+</details>
+
+> 第六条　处理应缴公物，实行公开拍卖。不宜拍卖的，有关部门和单位可以按规定变价处理，报财政部门备案。
+> 应缴公物的拍卖业务，由市人民政府指定的拍卖人承办。
+> 拍卖应缴公物的具体办法，由青岛市人民政府制定。\
+
+[第 6 条 · 应缴公物处置方式 · 查看 Lean 形式化](青岛市应缴公物处理办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应缴公物处置方式。原则上公开拍卖且由市政府指定的拍卖人承办，不宜拍卖的可以按规定变价处理并报财政部门备案 -/
+def disposalMethodCompliant
+    (publicAuction designatedAuctioneer unsuitableForAuction saleUnderRules filedWithFinance : Bool) : Bool :=
+  if publicAuction then designatedAuctioneer
+  else unsuitableForAuction && saleUnderRules && filedWithFinance
+
+theorem saleWithoutAuctionRequiresException
+    (designatedAuctioneer unsuitableForAuction saleUnderRules filedWithFinance : Bool) :
+    disposalMethodCompliant false designatedAuctioneer unsuitableForAuction saleUnderRules filedWithFinance = true ↔
+      unsuitableForAuction = true ∧ saleUnderRules = true ∧ filedWithFinance = true := by
+  simp [disposalMethodCompliant, and_assoc]
+
+example : disposalMethodCompliant false false true true true = true := by decide
+example : disposalMethodCompliant false false true true false = false := by decide
+example : disposalMethodCompliant true false false false false = false := by decide
 ```
 
 </details>
@@ -74,7 +257,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [青岛市个体工商户和私营企业权益保护条例](原文/青岛市个体工商户和私营企业权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284682eb05a0) | 29 | [20](青岛市个体工商户和私营企业权益保护条例.lean#L11) · [21](青岛市个体工商户和私营企业权益保护条例.lean#L33) |
 | [青岛市全民健身条例](原文/青岛市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b5560018b6f5de979116d) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L150) · [第 11 条 · 义务](行为规范001.lean#L588) · [第 13 条 · 义务](行为规范001.lean#L592) · [14](青岛市全民健身条例.lean#L14) · [第 16 条 · 日数余量](条文补录001.lean#L362) · [第 19 条 · 义务](行为规范001.lean#L596) · [第 20 条 · 提前量](条文补录101.lean#L63) · [第 27 条 · 义务](行为规范001.lean#L600) · [第 33 条 · 义务](行为规范001.lean#L604) · [第 34 条 · 义务](行为规范001.lean#L608) · [第 35 条 · 义务](行为规范001.lean#L612) · [第 38 条 · 义务](行为规范001.lean#L616) · [第 39 条 · 义务](行为规范001.lean#L620) · [第 40 条 · 义务](行为规范001.lean#L624) · [第 46 条 · 倍数罚款](条文补录101.lean#L75) · [第 50 条 · 施行日](条文补录001.lean#L376) |
+| [青岛市城市公有房产管理暂行办法](原文/青岛市城市公有房产管理暂行办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128479ed806b4) | 39 | [20](青岛市城市公有房产管理暂行办法.lean#L11) · [23](青岛市城市公有房产管理暂行办法.lean#L34) |
+| [青岛市应缴公物处理办法](原文/青岛市应缴公物处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284200b90181) | 14 | [5](青岛市应缴公物处理办法.lean#L11) · [6](青岛市应缴公物处理办法.lean#L26) |
 | [青岛市专利保护规定](原文/青岛市专利保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288686363e1a) | 26 | [第 5 条 · 义务](行为规范001.lean#L267) · [第 6 条 · 义务](行为规范001.lean#L271) · [第 8 条 · 义务](行为规范001.lean#L275) · [第 13 条 · 期限余量](数值规则.lean#L11) · [第 23 条 · 罚款区间](条文补录001.lean#L14) · [第 24 条 · 罚款区间](条文补录001.lean#L27) |
 | [青岛市中小企业发展促进条例](原文/青岛市中小企业发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def544c018df94324a65a26) | 52 | [第 6 条 · 义务](行为规范001.lean#L282) · [第 7 条 · 义务](行为规范001.lean#L286) · [第 19 条 · 义务](行为规范001.lean#L290) · [第 23 条 · 义务](行为规范001.lean#L294) · [第 29 条 · 义务](行为规范001.lean#L298) · [第 52 条 · 施行日](条文补录001.lean#L40) |
 | [青岛市中小学校规划建设和校舍场地管理办法](原文/青岛市中小学校规划建设和校舍场地管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127df3da91e19) | 36 | [第 9 条 · 义务](行为规范001.lean#L305) · [第 21 条 · 义务](行为规范001.lean#L309) · [第 22 条 · 义务](行为规范001.lean#L313) · [第 23 条 · 义务](行为规范001.lean#L317) · [第 26 条 · 义务](行为规范001.lean#L321) · [第 27 条 · 义务](行为规范001.lean#L325) · [第 30 条 · 禁止](行为规范001.lean#L329) · [第 34 条 · 罚款区间](数值规则.lean#L25) |
@@ -166,8 +352,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [青岛市预算审查监督条例](原文/青岛市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081713927d1017196582c1a7140) | 52 | [第 10 条 · 义务](行为规范001.lean#L228) · [第 15 条 · 义务](行为规范001.lean#L232) · [第 22 条 · 义务](行为规范001.lean#L236) · [第 23 条 · 分项义务](条文补录301.lean#L1236) · [第 28 条 · 义务](行为规范001.lean#L240) · [第 29 条 · 义务](行为规范001.lean#L244) · [第 36 条 · 义务](行为规范001.lean#L248) · [第 41 条 · 义务](行为规范001.lean#L252) · [第 44 条 · 分项义务](条文补录301.lean#L1256) · [第 45 条 · 义务](行为规范001.lean#L256) · [第 49 条 · 义务](行为规范001.lean#L260) |
 | [青岛市预算绩效管理条例](原文/青岛市预算绩效管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e0e4741fc0) | 36 | [第 9 条 · 义务](行为规范003.lean#L147) · [第 12 条 · 数量上限](条文补录101.lean#L831) · [第 13 条 · 义务](行为规范003.lean#L151) · [第 20 条 · 义务](行为规范003.lean#L155) · [第 25 条 · 义务](行为规范003.lean#L159) · [第 26 条 · 任一情形](条文补录002.lean#L1309) |
 | [青岛市饮用水水源保护条例](原文/青岛市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb26472b517a) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L1275) · [第 8 条 · 义务](行为规范003.lean#L166) · [第 20 条 · 禁止行为](条文补录002.lean#L1328) · [第 21 条 · 禁止行为](条文补录002.lean#L1349) · [第 22 条 · 禁止行为](条文补录002.lean#L1372) · [第 24 条 · 禁止行为](条文补录002.lean#L1391) · [第 27 条 · 义务](行为规范003.lean#L170) · [第 40 条 · 罚款区间](条文补录002.lean#L1408) · [第 41 条 · 罚款区间](条文补录002.lean#L1421) · [第 43 条 · 罚款区间](数值规则.lean#L878) · [第 44 条 · 罚款区间](条文补录002.lean#L1434) |
-| [青岛市个体工商户和私营企业权益保护条例](原文/青岛市个体工商户和私营企业权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284682eb05a0) | 29 | — |
-| [青岛市城市公有房产管理暂行办法](原文/青岛市城市公有房产管理暂行办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128479ed806b4) | 39 | — |
-| [青岛市应缴公物处理办法](原文/青岛市应缴公物处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284200b90181) | 14 | — |
 | [青岛市森林公园管理条例](原文/青岛市森林公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfd4162a5d19) | 待核 | — |
 | [青岛市海上交通安全条例](原文/青岛市海上交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612848dd7807e0) | 待核 | — |

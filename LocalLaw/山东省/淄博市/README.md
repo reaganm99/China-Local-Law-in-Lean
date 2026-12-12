@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **50 件**。其中 48 件合计 **1,937 条**，2 件条数待核。已开始 47 件，含 528 条规则和 10 条施行日。
+候选 **50 件**。其中 48 件合计 **1,937 条**，2 件条数待核。已开始 48 件，含 530 条规则和 10 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,73 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [淄博市地方史志工作条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d3b6f112e8)
+
+索引公布日 2009-11-30。
+
+> 第十二条　市、区县人民政府地方史志工作机构依法向本行政区域内机关、社会团体、企业事业单位及个人征集地方史志资料。有关单位和个人应当在规定时限内提供真实、准确的资料。地方史志工作机构可以对所需资料进行阅读、摘抄和复制，但涉及国家秘密、商业秘密和个人隐私以及不符合档案开放条件的除外。
+> 地方史志资料所有者或者持有者提供有关资料，可以获得适当报酬。地方史志资料所有者或者持有者不得故意提供虚假资料。
+
+[第 12 条 · 地方史志工作机构对所需资料的阅读、摘抄和复制 · 查看 Lean 形式化](淄博市地方史志工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方史志工作机构对所需资料的阅读、摘抄和复制。涉及国家秘密、商业秘密、个人隐私或者不符合档案开放条件时，排除本款所列资料利用权限。 -/
+def canUseRequiredMaterial
+    (stateSecret tradeSecret privateInfo archiveOpen : Bool) : Bool :=
+  archiveOpen && !stateSecret && !tradeSecret && !privateInfo
+
+theorem canUseRequiredMaterial_iff
+    (stateSecret tradeSecret privateInfo archiveOpen : Bool) :
+    canUseRequiredMaterial stateSecret tradeSecret privateInfo archiveOpen = true ↔
+      archiveOpen = true ∧ stateSecret = false ∧ tradeSecret = false ∧ privateInfo = false := by
+  cases stateSecret <;> cases tradeSecret <;> cases privateInfo <;>
+    cases archiveOpen <;> decide
+
+example : canUseRequiredMaterial false false false true = true := rfl
+example : canUseRequiredMaterial false true false true = false := rfl
+example : canUseRequiredMaterial false false false false = false := rfl
+```
+
+</details>
+
+> 第十六条　地方志书、地方综合年鉴文稿上报后，审查机构应当认真审查，及时出具审查意见；审查未通过的，不得公开出版；在审查过程中发现存在重大质量问题的，应当退回重修；已经通过审查，需要作重大调整和修改的，应当重新报审。
+
+[第 16 条 · 地方志书、地方综合年鉴稿件审查中的重修和重新报审 · 查看 Lean 形式化](淄博市地方史志工作条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方志书、地方综合年鉴稿件审查中的重修和重新报审。审查中发现重大质量问题应退回重修；通过审查后需要作重大调整和修改，应重新报审。 -/
+inductive ReviewStage where
+  | underReview
+  | notPassed
+  | passed
+  deriving DecidableEq
+
+def reviewRevisionDuties
+    (stage : ReviewStage) (majorQualityIssue majorRevisionNeeded : Bool) : Bool × Bool :=
+  (decide (stage = .underReview) && majorQualityIssue,
+    decide (stage = .passed) && majorRevisionNeeded)
+
+theorem reviewRevisionDuties_iff
+    (stage : ReviewStage) (majorQualityIssue majorRevisionNeeded : Bool) :
+    ((reviewRevisionDuties stage majorQualityIssue majorRevisionNeeded).1 = true ↔
+      stage = .underReview ∧ majorQualityIssue = true) ∧
+    ((reviewRevisionDuties stage majorQualityIssue majorRevisionNeeded).2 = true ↔
+      stage = .passed ∧ majorRevisionNeeded = true) := by
+  cases stage <;> cases majorQualityIssue <;> cases majorRevisionNeeded <;> decide
+
+example : reviewRevisionDuties .underReview true false = (true, false) := rfl
+example : reviewRevisionDuties .passed false true = (false, true) := rfl
+example : reviewRevisionDuties .passed false false = (false, false) := rfl
+```
+
+</details>
 
 ### [淄博市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901951312c8f6109f)
 
@@ -75,6 +142,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [淄博市地方史志工作条例](原文/淄博市地方史志工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d3b6f112e8) | 23 | [12](淄博市地方史志工作条例.lean#L11) · [16](淄博市地方史志工作条例.lean#L32) |
 | [淄博市居家养老服务条例](原文/淄博市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901951312c8f6109f) | 47 | [第 2 条 · 地域和事项](条文补录301.lean#L331) · [13](淄博市居家养老服务条例.lean#L16) · [第 14 条 · 义务](行为规范001.lean#L341) · [第 17 条 · 禁止](行为规范001.lean#L345) · [第 28 条 · 义务](行为规范001.lean#L349) · [第 44 条 · 罚款区间](条文补录001.lean#L765) · [第 47 条 · 施行日](条文补录001.lean#L778) |
 | [淄博市专利管理若干规定](原文/淄博市专利管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612854c8c5143a) | 35 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 6 条 · 义务](行为规范001.lean#L90) · [第 28 条 · 义务](行为规范001.lean#L94) · [第 29 条 · 义务](行为规范001.lean#L98) · [第 31 条 · 罚款区间](数值规则.lean#L11) |
 | [淄博市人民防空工程建设管理条例](原文/淄博市人民防空工程建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f334d23321) | 39 | [第 13 条 · 分项义务](条文补录301.lean#L30) · [第 24 条 · 义务](行为规范001.lean#L105) · [第 28 条 · 义务](行为规范001.lean#L109) · [第 32 条 · 罚款上限](条文补录101.lean#L13) · [第 33 条 · 罚款区间](数值规则.lean#L24) |
@@ -123,5 +191,4 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [淄博市陶瓷琉璃产业发展促进条例](原文/淄博市陶瓷琉璃产业发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f57e61327e64) | 27 | [第 7 条 · 义务](行为规范001.lean#L887) · [第 23 条 · 义务](行为规范001.lean#L891) · [第 27 条 · 施行日](条文补录002.lean#L399) |
 | [淄博市黄河水资源节约集约利用办法](原文/淄博市黄河水资源节约集约利用办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181869cda400186a1263921759f) | 20 | [第 10 条 · 义务](行为规范001.lean#L898) · [第 20 条 · 施行日](条文补录002.lean#L412) |
 | [淄博市制定地方性法规条例](原文/淄博市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb61755c1e016178ac225d006c) | 待核 | — |
-| [淄博市地方史志工作条例](原文/淄博市地方史志工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d3b6f112e8) | 23 | — |
 | [淄博市文明行为促进条例](原文/淄博市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e1058447154de) | 待核 | — |

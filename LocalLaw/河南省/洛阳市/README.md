@@ -2,7 +2,7 @@
 
 [返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **53 件**。其中 53 件合计 **1,968 条**，0 件条数待核。已开始 51 件，含 420 条规则和 10 条施行日。
+候选 **53 件**。其中 53 件合计 **1,968 条**，0 件条数待核。已开始 53 件，含 424 条规则和 10 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,74 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [洛阳市保护和奖励维护社会治安见义勇为人员条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d245cf11af)
+
+索引公布日 2002-12-23。
+
+> 第十一条　公民因见义勇为误工的，视同出勤。因见义勇为致残的，由单位或户籍所在地的民政部门按照因公（工）伤残待遇对待；致残后完全丧失劳动能力的，由户籍所在地的民政部门按上一年度当地居民人均消费性支出两倍以上的标准向其逐年发放生活费用；生活完全不能自理且家庭无人照顾的，由户籍所在地的民政部门安置供养。\
+
+[第 11 条 · 致残后完全丧失劳动能力时逐年发放生活费用的标准 · 查看 Lean 形式化](洛阳市保护和奖励维护社会治安见义勇为人员条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 致残后完全丧失劳动能力时逐年发放生活费用的标准。在见义勇为致残且完全丧失劳动能力的前提下，由户籍所在地民政部门按上一年度当地居民人均消费性支出两倍以上的标准逐年发放生活费用。金额采用同一最小货币单位。 -/
+def livingExpenseStandard (disabledByAct lostAllWorkCapacity : Bool)
+    (priorYearExpenditure annualPayment : Nat) : Prop :=
+  disabledByAct = true ∧ lostAllWorkCapacity = true ∧
+    2 * priorYearExpenditure ≤ annualPayment
+
+theorem double_expenditure_meets_standard (expenditure : Nat) :
+    livingExpenseStandard true true expenditure (2 * expenditure) := by
+  exact ⟨rfl, rfl, Nat.le_refl _⟩
+
+example : livingExpenseStandard true true 12000 24000 := by
+  unfold livingExpenseStandard
+  decide
+
+example : ¬ livingExpenseStandard true true 12000 23999 := by
+  unfold livingExpenseStandard
+  decide
+
+example : ¬ livingExpenseStandard true false 12000 24000 := by
+  unfold livingExpenseStandard
+  decide
+```
+
+</details>
+
+> 第十六条　见义勇为人员的合法权益依照本条例未得到保护的，本人及其亲属或者所在单位、村（居）民委员会可以向公安、民政、劳动和社会保障等部门提出申诉，有关部门应当自接到申诉之日起十个工作日内向申诉人作出答复。对于拒不履行本条例规定职责的单位，由市、县（市、区）人民政府责令履行，并对责任人视情节作出处理。\
+
+[第 16 条 · 有关部门接到申诉后向申诉人答复的期限 · 查看 Lean 形式化](洛阳市保护和奖励维护社会治安见义勇为人员条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关部门接到申诉后向申诉人答复的期限。自接到申诉之日起计，答复至迟在第十个工作日。以已经依规定接到申诉为前提，工作日序号从一开始。 -/
+def timelyComplaintReply (repliedToComplainant : Bool) (workingDay : Nat) : Prop :=
+  repliedToComplainant = true ∧ 1 ≤ workingDay ∧ workingDay ≤ 10
+
+theorem reply_on_tenth_working_day : timelyComplaintReply true 10 := by
+  unfold timelyComplaintReply
+  decide
+
+example : timelyComplaintReply true 1 := by
+  unfold timelyComplaintReply
+  decide
+
+example : ¬ timelyComplaintReply true 11 := by
+  unfold timelyComplaintReply
+  decide
+
+example : ¬ timelyComplaintReply false 10 := by
+  unfold timelyComplaintReply
+  decide
+```
+
+</details>
 
 ### [洛阳市停车管理条例](https://flk.npc.gov.cn/detail?id=ff808181905e6a0c0190715897d32743)
 
@@ -37,6 +105,75 @@ theorem late_initial_filing (days : Nat) (withUrbanManagement : Bool) (late : 15
 example : timelyInitialFiling 15 true := by unfold timelyInitialFiling; decide
 example : ¬ timelyInitialFiling 16 true := by unfold timelyInitialFiling; decide
 example : ¬ timelyInitialFiling 15 false := by unfold timelyInitialFiling; decide
+```
+
+</details>
+
+### [洛阳市夏玉米制种管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284b17f709ee)
+
+国家库快照版本 4028abcc612777930161284b17f709ee。
+
+> 第五条　市、县（市、区）人民政府对符合下列条件之一的，给予表彰和奖励：\
+> （一）年制种面积达一万亩以上的；\
+> （二）选育的新品种通过审定的；\
+> （三）新品种前三年内任何一年制种面积达三千亩以上的。
+
+[第 5 条 · 表彰和奖励条件 · 查看 Lean 形式化](洛阳市夏玉米制种管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰和奖励条件。年制种面积达到一万亩、新品种通过审定，或新品种前三年任一年制种面积达到三千亩，三项符合其一即可。 -/
+def awardEligible (annualArea : Nat) (approved : Bool)
+    (firstYear secondYear thirdYear : Nat) : Prop :=
+  10000 ≤ annualArea ∨ approved = true ∨
+    3000 ≤ firstYear ∨ 3000 ≤ secondYear ∨ 3000 ≤ thirdYear
+
+theorem award_iff_total_area_when_other_criteria_fail
+    (annualArea firstYear secondYear thirdYear : Nat)
+    (h₁ : firstYear < 3000) (h₂ : secondYear < 3000)
+    (h₃ : thirdYear < 3000) :
+    awardEligible annualArea false firstYear secondYear thirdYear ↔
+      10000 ≤ annualArea := by
+  simp [awardEligible, Nat.not_le_of_gt h₁, Nat.not_le_of_gt h₂, Nat.not_le_of_gt h₃]
+
+example : awardEligible 9999 false 2999 3000 2999 := by
+  unfold awardEligible
+  decide
+example : ¬ awardEligible 9999 false 2999 2999 2999 := by
+  unfold awardEligible
+  decide
+```
+
+</details>
+
+> 第十二条　在种子生产隔离区内不得种植其它品种的玉米。\
+> 因限制农户或经济组织在种子生产隔离区内种植其他品种的玉米而给其造成损失的，种子生产者应当予以补偿。
+
+[第 12 条 · 隔离区限制种植造成损失的补偿 · 查看 Lean 形式化](洛阳市夏玉米制种管理条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 隔离区限制种植造成损失的补偿。对农户或经济组织在种子生产隔离区内种植其他品种玉米的限制，如因此造成损失，种子生产者负补偿义务。 -/
+def compensationRequired
+    (isFarmerOrEconomicOrganization restrictsOtherCornInIsolationZone
+      lossCausedByRestriction : Bool) : Prop :=
+  isFarmerOrEconomicOrganization = true ∧
+    restrictsOtherCornInIsolationZone = true ∧ lossCausedByRestriction = true
+
+theorem no_compensation_without_caused_loss (eligible restricted : Bool) :
+    ¬ compensationRequired eligible restricted false := by
+  simp [compensationRequired]
+
+example : compensationRequired true true true := by
+  unfold compensationRequired
+  decide
+example : ¬ compensationRequired true false true := by
+  unfold compensationRequired
+  decide
 ```
 
 </details>
@@ -72,7 +209,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [洛阳市保护和奖励维护社会治安见义勇为人员条例](原文/洛阳市保护和奖励维护社会治安见义勇为人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d245cf11af) | 19 | [11](洛阳市保护和奖励维护社会治安见义勇为人员条例.lean#L11) · [16](洛阳市保护和奖励维护社会治安见义勇为人员条例.lean#L37) |
 | [洛阳市停车管理条例](原文/洛阳市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181905e6a0c0190715897d32743) | 45 | [第 5 条 · 义务](行为规范001.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L255) · [第 10 条 · 义务](行为规范001.lean#L259) · [22](洛阳市停车管理条例.lean#L16) · [第 23 条 · 提前量](条文补录101.lean#L109) · [第 25 条 · 义务](行为规范001.lean#L263) · [第 26 条 · 分项义务](条文补录301.lean#L155) · [第 28 条 · 分项义务](条文补录301.lean#L176) · [第 29 条 · 分项义务](条文补录301.lean#L196) · [第 30 条 · 分项禁止](条文补录301.lean#L216) · [第 36 条 · 义务](行为规范001.lean#L267) · [第 39 条 · 罚款区间](条文补录001.lean#L266) · [第 41 条 · 罚款区间](条文补录001.lean#L279) · [第 42 条 · 罚款区间](条文补录001.lean#L293) · [第 43 条 · 罚款区间](条文补录001.lean#L306) · [第 45 条 · 施行日](条文补录001.lean#L319) |
+| [洛阳市夏玉米制种管理条例](原文/洛阳市夏玉米制种管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284b17f709ee) | 23 | [5](洛阳市夏玉米制种管理条例.lean#L11) · [12](洛阳市夏玉米制种管理条例.lean#L39) |
 | [洛阳市《文物保护法》实施细则](原文/洛阳市《文物保护法》实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f623a49e22e59) | 57 | [第 45 条 · 任一情形](条文补录001.lean#L14) · [第 48 条 · 任一情形](条文补录001.lean#L30) |
 | [洛阳市专利促进与保护条例](原文/洛阳市专利促进与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f123b730ea) | 36 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 6 条 · 义务](行为规范001.lean#L152) · [第 7 条 · 义务](行为规范001.lean#L156) · [第 16 条 · 义务](行为规范001.lean#L160) · [第 19 条 · 义务](行为规范001.lean#L164) · [第 21 条 · 义务](行为规范001.lean#L168) · [第 22 条 · 义务](行为规范001.lean#L172) · [第 27 条 · 义务](行为规范001.lean#L176) · [第 30 条 · 义务](行为规范001.lean#L180) · [第 31 条 · 义务](行为规范001.lean#L184) · [第 33 条 · 罚款区间](数值规则.lean#L11) |
 | [洛阳市中小学校学生人身伤害事故预防与处理条例](原文/洛阳市中小学校学生人身伤害事故预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d438cb134e) | 37 | [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 8 条 · 分项义务](条文补录301.lean#L46) · [第 9 条 · 分项义务](条文补录301.lean#L66) · [第 19 条 · 期限余量](数值规则.lean#L24) · [第 21 条 · 数量上限](条文补录101.lean#L13) · [第 27 条 · 任一情形](条文补录001.lean#L47) |
@@ -123,5 +262,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [洛阳市集会游行示威若干规定](原文/洛阳市集会游行示威若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284696e805b5) | 31 | [第 3 条 · 义务](行为规范001.lean#L879) · [第 5 条 · 任一情形](条文补录001.lean#L1755) · [第 9 条 · 日数余量](条文补录001.lean#L1772) · [第 10 条 · 任一情形](条文补录001.lean#L1786) · [第 13 条 · 期限余量](数值规则.lean#L525) · [第 15 条 · 禁止](行为规范001.lean#L883) · [第 18 条 · 任一情形](条文补录001.lean#L1803) |
 | [洛阳市非物质文化遗产保护条例](原文/洛阳市非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e4e11423e8) | 23 | [第 6 条 · 义务](行为规范001.lean#L890) · [第 20 条 · 义务](行为规范001.lean#L894) · [第 22 条 · 罚款区间](数值规则.lean#L538) |
 | [洛阳市龙门石窟保护管理条例](原文/洛阳市龙门石窟保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d68aad1582) | 31 | [第 8 条 · 义务](行为规范001.lean#L901) · [第 27 条 · 罚款区间](条文补录001.lean#L1819) · [第 28 条 · 罚款区间](数值规则.lean#L551) · [第 29 条 · 罚款区间](条文补录001.lean#L1838) |
-| [洛阳市保护和奖励维护社会治安见义勇为人员条例](原文/洛阳市保护和奖励维护社会治安见义勇为人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d245cf11af) | 19 | — |
-| [洛阳市夏玉米制种管理条例](原文/洛阳市夏玉米制种管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284b17f709ee) | 23 | — |

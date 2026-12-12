@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **83 件**。其中 80 件合计 **3,343 条**，3 件条数待核。已开始 79 件，含 706 条规则和 25 条施行日。
+候选 **83 件**。其中 80 件合计 **3,343 条**，3 件条数待核。已开始 80 件，含 708 条规则和 25 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,60 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [济南市献血管理若干规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e4033e230c)
+
+索引公布日 2001-10-28。
+
+> 第十三条　无偿献血的公民享受法律、法规规定的临床用血优惠。
+> 在本市无偿献血公民的父母、子女、配偶及配偶的父母在其献血之日起免费享用献血量等量的临床用血。无偿献血累计二千毫升以上（含二千毫升）的公民，本人可以终身免费享用无限量的临床用血。
+> 免费享用临床用血的，凭《无偿献血证》、居民身份证、用血结算单据及能证明用血人与献血人之间关系的证件到原采血机构报销用血费用。
+
+[第 13 条 · 献血人本人终身无限量临床用血优惠 · 查看 Lean 形式化](济南市献血管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 献血人本人终身无限量临床用血优惠。按累计无偿献血毫升数判断本人终身免费享用无限量临床用血的门槛。 -/
+def lifetimeUnlimitedBenefit (unpaidDonationMl : Nat) : Bool :=
+  decide (2000 ≤ unpaidDonationMl)
+
+theorem lifetimeBenefitAtThreshold : lifetimeUnlimitedBenefit 2000 = true := by
+  decide
+
+example : lifetimeUnlimitedBenefit 2200 = true := by decide
+example : lifetimeUnlimitedBenefit 1999 = false := by decide
+```
+
+</details>
+
+> 第十四条　对符合下列条件之一的，由市、县（市、区）人民政府和红十字会给予表彰和奖励：
+> （一）献血总量累计达一千毫升以上的个人；
+> （二）在献血宣传、教育、动员和组织的工作中成绩显著的单位和个人；
+> （三）连续二年完成年度献血计划的单位；
+> （四）为无偿献血事业捐款十万元以上的单位和五万元以上的个人；
+> （五）在本市临床用血出现偏型或因重大意外事故等特殊紧急情况急需大量用血时，为抢救伤病人员无偿献血的公民。
+
+[第 14 条 · 无偿献血事业捐款表彰奖励 · 查看 Lean 形式化](济南市献血管理若干规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无偿献血事业捐款表彰奖励。按捐款主体分别判断其为无偿献血事业捐款的金额是否符合第四项。 -/
+def qualifiesForDonationAward (isUnit : Bool) (donatedYuan : Nat) : Bool :=
+  decide ((if isUnit then 100000 else 50000) ≤ donatedYuan)
+
+theorem unitAwardAtThreshold : qualifiesForDonationAward true 100000 = true := by
+  decide
+
+example : qualifiesForDonationAward false 50000 = true := by decide
+example : qualifiesForDonationAward true 99999 = false := by decide
+example : qualifiesForDonationAward false 49999 = false := by decide
+```
+
+</details>
+
 ### [济南市单用途预付卡管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a1666f8c8321ca)
 
 索引公布日 2026-09-24。
@@ -75,6 +129,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [济南市地方立法条例](原文/济南市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019648167112235e) | 73 | [第 26 条 · 过半数](条文补录101.lean#L282) · [39](济南市地方立法条例.lean#L13) · [第 42 条 · 过半数](条文补录101.lean#L295) · [第 54 条 · 过半数](条文补录101.lean#L310) · [第 59 条 · 义务](行为规范001.lean#L480) · [第 66 条 · 日数余量](条文补录001.lean#L488) · [第 70 条 · 义务](行为规范001.lean#L484) |
+| [济南市献血管理若干规定](原文/济南市献血管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e4033e230c) | 15 | [13](济南市献血管理若干规定.lean#L11) · [14](济南市献血管理若干规定.lean#L27) |
 | [济南市12345市民服务热线条例](原文/济南市12345市民服务热线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601655628488f04ea) | 44 | [第 6 条 · 义务](行为规范001.lean#L267) · [第 9 条 · 义务](行为规范001.lean#L271) · [第 28 条 · 任一情形](条文补录001.lean#L14) · [第 31 条 · 义务](行为规范001.lean#L275) · [第 34 条 · 义务](行为规范001.lean#L279) · [第 35 条 · 义务](行为规范001.lean#L283) · [第 36 条 · 义务](行为规范001.lean#L287) · [第 44 条 · 施行日](条文补录001.lean#L31) |
 | [济南市人工影响天气安全管理规定](原文/济南市人工影响天气安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018caf8b3d973009) | 11 | [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 5 条 · 分项禁止](条文补录301.lean#L47) · [第 6 条 · 任一情形](条文补录001.lean#L44) · [第 11 条 · 施行日](条文补录001.lean#L63) |
 | [济南市人民代表大会常务委员会讨论决定重大事项的规定](原文/济南市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cd7498b7c4d79) | 24 | [第 17 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 期限余量](数值规则.lean#L11) · [第 24 条 · 施行日](条文补录001.lean#L76) |
@@ -156,4 +211,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [济南市人民代表大会常务委员会关于《济南市人民代表大会常务委员会讨论决定重大事项的规定》等八十件地方性法规适用的决定](原文/济南市人民代表大会常务委员会关于《济南市人民代表大会常务委员会讨论决定重大事项的规定》等八十件地方性法规适用的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016979e017b26330) | 待核 | — |
 | [济南市客运出租汽车管理条例](原文/济南市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da01843b0f7b122359) | 待核 | — |
 | [济南市性病防治条例](原文/济南市性病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285482f913fe) | 待核 | — |
-| [济南市献血管理若干规定](原文/济南市献血管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e4033e230c) | 15 | — |

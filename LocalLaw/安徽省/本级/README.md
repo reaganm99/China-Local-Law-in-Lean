@@ -2,7 +2,7 @@
 
 [返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **247 件**。其中 230 件合计 **9,813 条**，17 件条数待核。已开始 225 件，含 3015 条规则和 94 条施行日。
+候选 **247 件**。其中 230 件合计 **9,813 条**，17 件条数待核。已开始 229 件，含 3026 条规则和 94 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,324 @@ example : annual 71 = some (10, 10) ∧ annual 72 = none := by decide
 
 </details>
 
+### [安徽省保护公民举报条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce03450e06)
+
+国家库快照版本 4028abcc61277793016127ce03450e06。
+
+> 第九条　未经举报人同意，不得在新闻报道或其他场合公开举报人的姓名、身份及有关情况。
+
+[第 9 条 · 公开举报人的姓名、身份及有关情况 · 查看 Lean 形式化](安徽省保护公民举报条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公开举报人的姓名、身份及有关情况。公开举报人的姓名、身份及有关情况须经举报人同意，适用于新闻报道及其他场合。 -/
+inductive DisclosureVenue where
+  | newsReport
+  | other
+  deriving DecidableEq
+
+def violatesReporterDisclosureConsent (_venue : DisclosureVenue)
+    (disclosesReporterInformation reporterConsents : Bool) : Bool :=
+  disclosesReporterInformation && !reporterConsents
+
+theorem disclosureVenueDoesNotChangeConsentRequirement (consents : Bool) :
+    violatesReporterDisclosureConsent .newsReport true consents =
+      violatesReporterDisclosureConsent .other true consents := rfl
+
+example : violatesReporterDisclosureConsent .newsReport true false = true := rfl
+example : violatesReporterDisclosureConsent .other true true = false := rfl
+```
+
+</details>
+
+> 第十一条　被举报人所在单位对监察机关或主管部门作出的纠正决定，应当在收到决定之日起一个月内，将执行情况书面报监察机关或主管部门。
+
+[第 11 条 · 纠正决定执行情况的报告 · 查看 Lean 形式化](安徽省保护公民举报条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 纠正决定执行情况的报告。被举报人所在单位收到监察机关或主管部门的纠正决定后，须于一个月内将执行情况书面报监察机关或主管部门。 -/
+def meetsCorrectionReportDuty (coveredCorrectionDecision writtenReport
+    sentToSpecifiedAuthority withinOneMonthOfReceipt : Bool) : Bool :=
+  !coveredCorrectionDecision ||
+    (writtenReport && sentToSpecifiedAuthority && withinOneMonthOfReceipt)
+
+theorem coveredDecisionRequiresTimelyWrittenReport (written recipient timely : Bool) :
+    meetsCorrectionReportDuty true written recipient timely = true ↔
+      written = true ∧ recipient = true ∧ timely = true := by
+  cases written <;> cases recipient <;> cases timely <;> decide
+
+example : meetsCorrectionReportDuty true true true true = true := rfl
+example : meetsCorrectionReportDuty true true true false = false := rfl
+example : meetsCorrectionReportDuty true false true true = false := rfl
+```
+
+</details>
+
+> 第十四条　对举报有功者给予精神奖励或物质奖励。有重大贡献者，给予重奖。
+> 对举报人的奖励，未经本人同意，不得以公开方式进行。
+
+[第 14 条 · 举报奖励及公开方式 · 查看 Lean 形式化](安徽省保护公民举报条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报奖励及公开方式。有功举报者应获精神或物质奖励，有重大贡献者应获重奖。未经本人同意不得公开进行奖励。 -/
+def meetsReporterRewardRequirements (meritorious majorContribution
+    spiritualReward materialReward majorReward publiclyAwarded reporterConsents : Bool) : Bool :=
+  (!(meritorious || majorContribution) || (spiritualReward || materialReward)) &&
+    (!majorContribution || majorReward) &&
+    (!publiclyAwarded || reporterConsents)
+
+theorem publicMajorContributionRewardRequiresConsent (consents : Bool) :
+    meetsReporterRewardRequirements true true false true true true consents = consents := by
+  cases consents <;> rfl
+
+example : meetsReporterRewardRequirements true true false true true false false = true := rfl
+example : meetsReporterRewardRequirements true true false true false false true = false := rfl
+example : meetsReporterRewardRequirements true false true false false true false = false := rfl
+```
+
+</details>
+
+### [安徽省全民义务植树条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283dde477d5b)
+
+国家库快照版本 4028abcc612777930161283dde477d5b。
+
+> 第十三条　在国有土地上义务栽植的树木、花草，归土地的使用单位所有；没有明确使用单位的，其所有权由县（市）人民政府确定。在集体土地上义务栽植的树木、花草，归集体所有者所有。如另有协议或者合同的，按协议或者合同确定。
+> 林权确定后，由县级以上人民政府发给权属证书。
+
+[第 13 条 · 义务栽植物的所有权确定 · 查看 Lean 形式化](安徽省全民义务植树条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 义务栽植物的所有权确定。另有协议或者合同的按约定确定；否则按土地性质及国有土地使用单位是否明确分流。 -/
+inductive PlantingOwnershipBasis where
+  | agreement | landUser | countyOrCityDecision | collectiveOwner
+  deriving DecidableEq
+
+def plantingOwnership (agreement stateOwned identifiedUser : Bool) : PlantingOwnershipBasis :=
+  if agreement then .agreement
+  else if stateOwned then
+    if identifiedUser then .landUser else .countyOrCityDecision
+  else .collectiveOwner
+
+theorem agreementOverridesOwnershipDefaults (stateOwned identifiedUser : Bool) :
+    plantingOwnership true stateOwned identifiedUser = .agreement := rfl
+
+example : plantingOwnership false true false = .countyOrCityDecision := by decide
+example : plantingOwnership false true true = .landUser := by decide
+example : plantingOwnership false false false = .collectiveOwner := by decide
+example : plantingOwnership true false false ≠ .collectiveOwner := by decide
+```
+
+</details>
+
+> 第十八条　违反本条例，有下列行为之一的，由绿化委员会或者乡（镇）人民政府给予处理：
+> （一）符合本条例规定的在职职工和其他从事工商业的经营者、劳动者，无故不履行植树义务的，应进行批评教育，责令限期补植；
+> （二）单位无故未按规定完成义务植树任务的，责令限期完成，逾期不完成的，依法给予单位直接负责的主管人员和其他直接责任人员处分；
+> （三）违反本条例第十四条规定的，责令管护者补栽补种。
+> 损伤义务植树树木、花草的，应当赔偿损失。
+
+[第 18 条 · 单位无故未完成义务植树任务的处理 · 查看 Lean 形式化](安徽省全民义务植树条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位无故未完成义务植树任务的处理。单位无故未完成规定任务时责令限期完成；该期限届满仍未完成时依法处分单位直接负责的主管人员及其他直接责任人员。 -/
+def completionOrderRequired (unjustifiedInitialFailure : Prop) : Prop :=
+  unjustifiedInitialFailure
+
+def responsibleStaffDisciplineRequired
+    (unjustifiedInitialFailure failureAfterOrderedDeadline : Prop) : Prop :=
+  completionOrderRequired unjustifiedInitialFailure ∧ failureAfterOrderedDeadline
+
+theorem disciplineRequiresOrderAndOverdueFailure
+    {initialFailure overdueFailure : Prop}
+    (h : responsibleStaffDisciplineRequired initialFailure overdueFailure) :
+    completionOrderRequired initialFailure ∧ overdueFailure := h
+
+example : responsibleStaffDisciplineRequired True True := ⟨True.intro, True.intro⟩
+example : ¬ responsibleStaffDisciplineRequired True False := fun h => h.2
+example : ¬ responsibleStaffDisciplineRequired False True := fun h => h.1
+```
+
+</details>
+
+### [安徽省实施《中华人民共和国产品质量法》若干规定](https://flk.npc.gov.cn/detail?id=ff80808175265dd401761cf0d35d402e)
+
+索引公布日 2020-10-09，施行日 2020-11-01。
+
+> 第六条　市场监督管理部门开展产品质量监督抽查时，应当按照国家规定的抽样方法抽取样品。
+> 检验结论为合格并且属于无偿提供的样品，组织监督抽查的市场监督管理部门应当在提出异议处理申请期限届满后及时退还；其他样品，应当在提出异议处理申请期限届满后按照有关规定处理。
+
+[第 6 条 · 监督抽查后无偿样品的退还 · 查看 Lean 形式化](安徽省实施《中华人民共和国产品质量法》若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督抽查后无偿样品的退还。检验合格且无偿提供的样品，在异议处理申请期限届满后及时退还。 -/
+def timelyReturn (qualified suppliedFree objectionDeadlinePassed : Bool) : Bool :=
+  qualified && suppliedFree && objectionDeadlinePassed
+
+theorem timelyReturn_when_requirements_met (qualified suppliedFree objectionDeadlinePassed : Bool)
+    (hq : qualified = true) (hf : suppliedFree = true) (hd : objectionDeadlinePassed = true) :
+    timelyReturn qualified suppliedFree objectionDeadlinePassed = true := by
+  simp [timelyReturn, hq, hf, hd]
+
+example : timelyReturn true true true = true := rfl
+example : timelyReturn true true false = false := rfl
+example : timelyReturn true false true = false := rfl
+```
+
+</details>
+
+> 第七条　在查处涉嫌假冒案件过程中，市场监督管理部门可以要求权利人对涉案产品是否为权利人生产或者其许可生产的产品进行辨认，也可以要求其对有关事项进行鉴别。
+> 为查明案情，需要对案件中专门事项进行检测、检验、检疫、鉴定的，市场监督管理部门应当委托具有法定资质的机构进行；没有法定资质机构的，可以委托其他具备条件的机构进行。
+
+[第 7 条 · 查处涉嫌假冒案件时专门事项的委托 · 查看 Lean 形式化](安徽省实施《中华人民共和国产品质量法》若干规定.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 查处涉嫌假冒案件时专门事项的委托。为查明案情需要委托专业机构时，有法定资质机构的应委托有资质机构；没有法定资质机构的，可以委托其他具备条件的机构。 -/
+def mayCommissionOtherInstitution
+    (specializedWorkNeeded statutoryInstitutionExists otherMeetsConditions : Bool) : Bool :=
+  specializedWorkNeeded && !statutoryInstitutionExists && otherMeetsConditions
+
+theorem otherInstitution_unavailable_when_statutory_exists
+    (specializedWorkNeeded statutoryInstitutionExists otherMeetsConditions : Bool)
+    (h : statutoryInstitutionExists = true) :
+    mayCommissionOtherInstitution specializedWorkNeeded statutoryInstitutionExists otherMeetsConditions = false := by
+  simp [mayCommissionOtherInstitution, h]
+
+example : mayCommissionOtherInstitution true false true = true := rfl
+example : mayCommissionOtherInstitution true true true = false := rfl
+example : mayCommissionOtherInstitution true false false = false := rfl
+```
+
+</details>
+
+> 第十一条　印刷制作产品标识、认证标志，或者含有以上所列标识标志的包装物和铭牌时，应当由承制者查验印制者的有关证明文件，并复印留存备查。无证明文件，承制者不得印制。承制者不得将印制的标识、标志、包装物和铭牌提供给非印制者。
+
+[第 11 条 · 印制标识标志及相应物品的证明文件要求 · 查看 Lean 形式化](安徽省实施《中华人民共和国产品质量法》若干规定.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 印制标识标志及相应物品的证明文件要求。承制者须查验有关证明文件并复印留存备查，无证明文件不得印制。 -/
+def printingDocumentsSatisfied (present verified copyRetained : Bool) : Bool :=
+  present && verified && copyRetained
+
+theorem printingDocuments_rejected_when_missing (verified copyRetained : Bool) :
+    printingDocumentsSatisfied false verified copyRetained = false := rfl
+
+example : printingDocumentsSatisfied true true true = true := rfl
+example : printingDocumentsSatisfied true true false = false := rfl
+example : printingDocumentsSatisfied false true true = false := rfl
+```
+
+</details>
+
+### [安徽省实施《中华人民共和国城市居民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172ca512f300ab2)
+
+索引公布日 2020-04-30，施行日 2020-04-30。
+
+> 第十条　居民委员会成员候选人，由居民小组推荐；本居住地区有选举权的居民二十人以上或者户代表十人以上联名，也可以推荐。经过民主协商，由选举委员会根据较多数居民的意见，确定正式候选人，并于选举日前三天，以姓氏笔划为序张榜公布。
+> 参加选举的选民对于正式候选人可以投赞成票，可以另选他人，也可以弃权。
+
+[第 10 条 · 候选人推荐 · 查看 Lean 形式化](安徽省实施《中华人民共和国城市居民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 候选人推荐。居民小组可以推荐，或者由本居住地区有选举权的居民二十人以上或户代表十人以上联名推荐。 -/
+def canNominate (groupRecommended : Bool) (eligibleResidentSigners householdRepresentativeSigners : Nat) : Prop :=
+  groupRecommended = true ∨ 20 ≤ eligibleResidentSigners ∨ 10 ≤ householdRepresentativeSigners
+
+theorem nomination_threshold (groupRecommended : Bool) (residents households : Nat)
+    (h : 20 ≤ residents ∨ 10 ≤ households) :
+    canNominate groupRecommended residents households :=
+  Or.inr h
+
+example : canNominate false 20 0 := by unfold canNominate; decide
+example : canNominate true 0 0 := by unfold canNominate; decide
+example : canNominate false 0 10 := by unfold canNominate; decide
+example : ¬ canNominate false 19 9 := by unfold canNominate; decide
+```
+
+</details>
+
+> 第十一条　候选人得赞成票数超过参加选举人员的半数，始得当选。获得过半数赞成票的候选人超过应选名额时，以得赞成票多的当选。获得过半数赞成票的候选人数少于应选名额时，应当在没有当选的候选人中另行投票选举，以得赞成票多的当选，但是，所得的赞成票须超过投票人数的三分之一。
+> 当选的居民委员会成员应报不设区的市、市辖区的人民政府备案，并发给居民委员会成员证书。
+
+[第 11 条 · 首轮与另行投票的最低票数 · 查看 Lean 形式化](安徽省实施《中华人民共和国城市居民委员会组织法》办法.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 首轮与另行投票的最低票数。首轮须严格过半，另行投票须严格超过投票人数三分之一。这两个门槛均仅为最低票数条件。 -/
+def firstBallotThreshold (participants approvals : Nat) : Prop :=
+  participants < 2 * approvals
+
+def furtherBallotThreshold (voters approvals : Nat) : Prop :=
+  voters < 3 * approvals
+
+theorem majority_exceeds_one_third (voters approvals : Nat)
+    (h : firstBallotThreshold voters approvals) :
+    furtherBallotThreshold voters approvals := by
+  unfold firstBallotThreshold at h
+  unfold furtherBallotThreshold
+  omega
+
+example : firstBallotThreshold 10 6 := by unfold firstBallotThreshold; decide
+example : ¬ firstBallotThreshold 10 5 := by unfold firstBallotThreshold; decide
+example : furtherBallotThreshold 12 5 := by unfold furtherBallotThreshold; decide
+example : ¬ furtherBallotThreshold 12 4 := by unfold furtherBallotThreshold; decide
+```
+
+</details>
+
+> 第十二条　居民会议由十八周岁以上的居民组成。
+> 居民会议可以由全体十八周岁以上的居民或者每户派代表参加，也可以由每个居民小组选举代表二至三人参加。
+> 居民会议须由全体十八周岁以上的居民、户代表或者居民小组选举的代表的过半数出席，才能举行。会议的决定，由出席人的过半数通过。
+
+[第 12 条 · 居民会议出席与表决 · 查看 Lean 形式化](安徽省实施《中华人民共和国城市居民委员会组织法》办法.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民会议出席与表决。以所选参会方式对应的全体参会主体计算出席人数，出席须严格过半，决定须获出席者严格过半数通过。 -/
+def residentsMeetingDecision (eligible attending approvals : Nat) : Prop :=
+  eligible < 2 * attending ∧ attending < 2 * approvals
+
+theorem no_valid_decision_without_quorum (eligible attending approvals : Nat)
+    (h : 2 * attending ≤ eligible) :
+    ¬ residentsMeetingDecision eligible attending approvals := by
+  intro decision
+  exact (Nat.not_lt_of_ge h) decision.1
+
+example : residentsMeetingDecision 10 6 4 := by unfold residentsMeetingDecision; decide
+example : ¬ residentsMeetingDecision 10 5 5 := by unfold residentsMeetingDecision; decide
+example : ¬ residentsMeetingDecision 10 6 3 := by unfold residentsMeetingDecision; decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -50,6 +368,10 @@ example : annual 71 = some (10, 10) ∧ annual 72 = none := by decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [安徽省人口与计划生育条例](原文/安徽省人口与计划生育条例.md) | [法源](https://wjw.xuancheng.gov.cn/OpennessContent/show/2924340.html) | 45 | [32](安徽省人口与计划生育条例.lean#L16) |
+| [安徽省保护公民举报条例](原文/安徽省保护公民举报条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce03450e06) | 20 | [9](安徽省保护公民举报条例.lean#L11) · [11](安徽省保护公民举报条例.lean#L32) · [14](安徽省保护公民举报条例.lean#L51) |
+| [安徽省全民义务植树条例](原文/安徽省全民义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283dde477d5b) | 22 | [13](安徽省全民义务植树条例.lean#L11) · [18](安徽省全民义务植树条例.lean#L35) |
+| [安徽省实施《中华人民共和国产品质量法》若干规定](原文/安徽省实施《中华人民共和国产品质量法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401761cf0d35d402e) | 12 | [6](安徽省实施《中华人民共和国产品质量法》若干规定.lean#L11) · [7](安徽省实施《中华人民共和国产品质量法》若干规定.lean#L29) · [11](安徽省实施《中华人民共和国产品质量法》若干规定.lean#L49) |
+| [安徽省实施《中华人民共和国城市居民委员会组织法》办法](原文/安徽省实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172ca512f300ab2) | 28 | [10](安徽省实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) · [11](安徽省实施《中华人民共和国城市居民委员会组织法》办法.lean#L30) · [12](安徽省实施《中华人民共和国城市居民委员会组织法》办法.lean#L54) |
 | [中国（安徽）自由贸易试验区条例](原文/中国（安徽）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818073c77c018074231b560a87) | 65 | [第 12 条 · 分项义务](条文补录301.lean#L14) · [第 16 条 · 义务](行为规范001.lean#L12) · [第 29 条 · 义务](行为规范001.lean#L16) · [第 59 条 · 义务](行为规范001.lean#L20) · [第 60 条 · 义务](行为规范001.lean#L24) |
 | [九华山风景名胜区管理条例](原文/九华山风景名胜区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0117d746a74) | 34 | [第 10 条 · 义务](行为规范001.lean#L1108) · [第 16 条 · 义务](行为规范001.lean#L1112) · [第 30 条 · 罚款区间](数值规则.lean#L11) |
 | [安徽创新型省份建设促进条例](原文/安徽创新型省份建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017aa27bec2d25a9) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 4 条 · 义务](行为规范001.lean#L31) · [第 5 条 · 义务](行为规范001.lean#L35) · [第 6 条 · 义务](行为规范001.lean#L39) · [第 9 条 · 义务](行为规范001.lean#L43) · [第 10 条 · 义务](行为规范001.lean#L47) · [第 11 条 · 义务](行为规范001.lean#L51) · [第 13 条 · 义务](行为规范001.lean#L55) · [第 15 条 · 比例下限](条文补录101.lean#L13) · [第 16 条 · 义务](行为规范001.lean#L59) · [第 18 条 · 义务](行为规范001.lean#L63) · [第 19 条 · 义务](行为规范001.lean#L67) · [第 20 条 · 义务](行为规范001.lean#L71) · [第 22 条 · 义务](行为规范001.lean#L75) · [第 23 条 · 义务](行为规范001.lean#L79) · [第 24 条 · 义务](行为规范001.lean#L83) · [第 25 条 · 义务](行为规范001.lean#L87) · [第 27 条 · 义务](行为规范001.lean#L91) · [第 28 条 · 义务](行为规范001.lean#L95) · [第 30 条 · 义务](行为规范001.lean#L99) · [第 31 条 · 义务](行为规范001.lean#L103) · [第 32 条 · 义务](行为规范001.lean#L107) · [第 35 条 · 义务](行为规范001.lean#L111) · [第 37 条 · 义务](行为规范001.lean#L115) · [第 38 条 · 义务](行为规范001.lean#L119) · [第 39 条 · 义务](行为规范001.lean#L123) · [第 41 条 · 义务](行为规范001.lean#L127) · [第 42 条 · 义务](行为规范001.lean#L131) · [第 44 条 · 义务](行为规范001.lean#L135) · [第 45 条 · 义务](行为规范001.lean#L139) |
@@ -276,13 +598,9 @@ example : annual 71 = some (10, 10) ∧ annual 72 = none := by decide
 | [黄山风景名胜区管理条例](原文/黄山风景名胜区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec01b99f76c5f) | 34 | [第 27 条 · 罚款区间](条文补录004.lean#L1528) · [第 28 条 · 罚款区间](条文补录004.lean#L1541) · [第 29 条 · 罚款区间](条文补录004.lean#L1554) · [第 30 条 · 罚款区间](数值规则.lean#L1970) · [第 31 条 · 罚款区间](条文补录004.lean#L1567) · [第 32 条 · 任一情形](条文补录004.lean#L1580) |
 | [安徽省人民代表大会代表视察办法](原文/安徽省人民代表大会代表视察办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284d56c10c19) | 待核 | — |
 | [安徽省人民代表大会常务委员会关于安徽省耕地占用税适用税额的决定](原文/安徽省人民代表大会常务委员会关于安徽省耕地占用税适用税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cdaf04a6b4e87) | 待核 | — |
-| [安徽省保护公民举报条例](原文/安徽省保护公民举报条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce03450e06) | 20 | — |
-| [安徽省全民义务植树条例](原文/安徽省全民义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283dde477d5b) | 22 | — |
 | [安徽省全民健身条例](原文/安徽省全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612843570902ce) | 待核 | — |
 | [安徽省大气污染防治条例](原文/安徽省大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec004a352686d) | 待核 | — |
-| [安徽省实施《中华人民共和国产品质量法》若干规定](原文/安徽省实施《中华人民共和国产品质量法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401761cf0d35d402e) | 12 | — |
 | [安徽省实施《中华人民共和国军事设施保护法》若干规定](原文/安徽省实施《中华人民共和国军事设施保护法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838e5e97863) | 待核 | — |
-| [安徽省实施《中华人民共和国城市居民委员会组织法》办法](原文/安徽省实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172ca512f300ab2) | 28 | — |
 | [安徽省实施《中华人民共和国村民委员会组织法》办法](原文/安徽省实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817208270701724ff2f5c026d1) | 待核 | — |
 | [安徽省实施《中华人民共和国集会游行示威法》办法](原文/安徽省实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283d82cc7cff) | 待核 | — |
 | [安徽省实施宪法宣誓制度办法](原文/安徽省实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc2b0a3017dc6148e650707) | 待核 | — |

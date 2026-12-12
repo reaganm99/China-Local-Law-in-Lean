@@ -2,7 +2,7 @@
 
 [返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **239 件**。其中 230 件合计 **7,772 条**，9 件条数待核。已开始 229 件，含 2246 条规则和 66 条施行日。
+候选 **239 件**。其中 230 件合计 **7,772 条**，9 件条数待核。已开始 230 件，含 2248 条规则和 66 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -40,6 +40,67 @@ example : credited 61 19 = 79 := by decide
 
 </details>
 
+### [湖南省法律援助条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281876cb592c)
+
+国家库快照版本 4028abcc612777930161281876cb592c。
+
+> 第十三条　申请法律援助应当提交下列材料：
+> （一）身份证或者其他有效的身份证明，代理申请人还应当提交有代理权的证明；
+> （二）经济困难的证明；
+> （三）与所申请法律援助事项相关的证据材料和其他材料。
+> 法律援助机构认为申请人提供的材料有疑问的，可以要求申请人说明。
+
+[第 13 条 · 法律援助申请材料 · 查看 Lean 形式化](湖南省法律援助条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法律援助申请材料。申请材料须包括有效身份证明、经济困难证明及相关材料；代理申请时还须提交代理权证明。 -/
+def applicationMaterialsComplete (identity financialHardship supportingMaterials byRepresentative authority : Bool) : Bool :=
+  identity && financialHardship && supportingMaterials && (!byRepresentative || authority)
+
+theorem representative_application_requires_authority (authority : Bool) :
+    applicationMaterialsComplete true true true true authority = authority := by
+  cases authority <;> rfl
+
+example : applicationMaterialsComplete true true true false false = true := by decide
+example : applicationMaterialsComplete true true true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　有下列情形之一的，法律援助机构可以先行提供法律援助，再进行审查：
+> （一）诉讼、仲裁、行政复议时效即将届满的；
+> （二）必须立即采取财产保全措施的；
+> （三）其他紧急或者特殊情况。
+> 法律援助机构经审查发现先行提供法律援助不符合条件的，应当终止法律援助。
+
+[第 16 条 · 先行提供法律援助及复核终止 · 查看 Lean 形式化](湖南省法律援助条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 先行提供法律援助及复核终止。相关时效即将届满、必须立即财产保全或有其他紧急特殊情况时，可以先援助后审查；已先行援助且审查发现不符合条件的，应当终止。 -/
+def mayProvideEarlyAid (deadlineNear immediatePreservation otherUrgencyOrSpecialCase : Bool) : Bool :=
+  deadlineNear || immediatePreservation || otherUrgencyOrSpecialCase
+
+def mustEndEarlyAid (earlyAidProvided reviewFoundIneligible : Bool) : Bool :=
+  earlyAidProvided && reviewFoundIneligible
+
+theorem urgent_preservation_and_failed_review (deadlineNear otherUrgencyOrSpecialCase : Bool) :
+    mayProvideEarlyAid deadlineNear true otherUrgencyOrSpecialCase = true ∧
+    mustEndEarlyAid true true = true := by
+  exact ⟨by cases deadlineNear <;> rfl, rfl⟩
+
+example : mayProvideEarlyAid false false false = false := by decide
+example : mayProvideEarlyAid false false true = true := by decide
+example : mustEndEarlyAid true false = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -47,6 +108,7 @@ example : credited 61 19 = 79 := by decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [湖南省人口与计划生育条例](原文/湖南省人口与计划生育条例.md) | [法源](https://wjw.hunan.gov.cn/wjw/xxgk/zcfg/dfxfg/202502/t20250226_33596385.html) | 34 | [16](湖南省人口与计划生育条例.lean#L16) |
+| [湖南省法律援助条例](原文/湖南省法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281876cb592c) | 33 | [13](湖南省法律援助条例.lean#L11) · [16](湖南省法律援助条例.lean#L30) |
 | [《湖南省实施<中华人民共和国种子法>办法》](原文/《湖南省实施〈中华人民共和国种子法〉办法》.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016df6bde4114de1) | 18 | [第 3 条 · 义务](行为规范002.lean#L332) · [第 4 条 · 义务](行为规范002.lean#L336) · [第 6 条 · 义务](行为规范002.lean#L340) · [第 9 条 · 义务](行为规范002.lean#L344) · [第 11 条 · 义务](行为规范002.lean#L348) · [第 18 条 · 施行日](条文补录001.lean#L14) |
 | [《湖南省水上交通安全条例（通过稿）》](原文/《湖南省水上交通安全条例（通过稿）》.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828b67c6b83) | 45 | [第 3 条 · 义务](行为规范002.lean#L355) · [第 9 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 义务](行为规范002.lean#L359) · [第 14 条 · 列举情形之一](条文补录301.lean#L37) · [第 19 条 · 分项义务](条文补录301.lean#L61) · [第 20 条 · 义务](行为规范002.lean#L363) · [第 28 条 · 义务](行为规范002.lean#L367) · [第 30 条 · 日数余量](条文补录001.lean#L27) · [第 31 条 · 日数余量](条文补录001.lean#L42) · [第 33 条 · 义务](行为规范002.lean#L371) · [第 34 条 · 义务](行为规范002.lean#L375) · [第 35 条 · 义务](行为规范002.lean#L379) · [第 36 条 · 义务](行为规范002.lean#L383) · [第 37 条 · 义务](行为规范002.lean#L387) · [第 40 条 · 罚款区间](条文补录001.lean#L55) · [第 41 条 · 罚款区间](数值规则.lean#L11) · [第 42 条 · 罚款区间](条文补录001.lean#L68) · [第 43 条 · 罚款区间](条文补录001.lean#L81) |
 | [中国（湖南）自由贸易试验区条例](原文/中国（湖南）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e767ffe7c311c) | 60 | [第 11 条 · 分项义务](条文补录301.lean#L82) · [第 12 条 · 义务](行为规范002.lean#L394) · [第 14 条 · 分项义务](条文补录301.lean#L105) · [第 60 条 · 施行日](条文补录001.lean#L94) |
@@ -284,4 +346,3 @@ example : credited 61 19 = 79 := by decide
 | [湖南省市政公用事业特许经营条例](原文/湖南省市政公用事业特许经营条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f7f662da3) | 待核 | — |
 | [湖南省无线电管理条例](原文/湖南省无线电管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176b1ad458e3f52) | 待核 | — |
 | [湖南省村民委员会选举办法](原文/湖南省村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875df6633c3) | 待核 | — |
-| [湖南省法律援助条例](原文/湖南省法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281876cb592c) | 33 | — |

@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **253 件**。其中 229 件合计 **10,660 条**，24 件条数待核。已开始 227 件，含 3318 条规则和 76 条施行日。
+候选 **253 件**。其中 229 件合计 **10,660 条**，24 件条数待核。已开始 228 件，含 3321 条规则和 76 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -39,6 +39,90 @@ example : ¬ meets 9 11 ∧ meets 10 10 ∧ meets 10 11 := by unfold meets; deci
 
 </details>
 
+### [山东省关于执行《国务院关于职工探亲待遇的规定》实施细则](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f48ae434a7)
+
+索引公布日 1981-06-03。
+
+> 第四条　学徒工、熟练工、见习生，在学习、见习期间不享受探亲假待遇。学习、见习在上半年期满的，下半年可以享受探亲假；下半年期满的，从下一年度开始享受探亲假。\
+
+[第 4 条 · 学徒工、熟练工和见习生的探亲假起算 · 查看 Lean 形式化](山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学徒工、熟练工和见习生的探亲假起算。学习、见习期间不享受探亲假；上半年期满者下半年可享受，下半年期满者下一年度起可享受。 -/
+inductive TrainingCompletion where
+  | ongoing
+  | firstHalf
+  | secondHalf
+
+def eligibleInCompletionYearSecondHalf : TrainingCompletion → Bool
+  | .ongoing => false
+  | .firstHalf => true
+  | .secondHalf => false
+
+theorem secondHalfEligibilityDependsOnCompletion :
+    eligibleInCompletionYearSecondHalf .firstHalf = true ∧
+      eligibleInCompletionYearSecondHalf .secondHalf = false := by decide
+
+example : eligibleInCompletionYearSecondHalf .ongoing = false := by decide
+example : eligibleInCompletionYearSecondHalf .firstHalf = true := by decide
+```
+
+</details>
+
+> 第十三条　职工在探亲往返旅途中，遇到意外交通事故，例如坍方、洪水冲毁道路等，造成交通停顿，以致不能按期返回工作岗位的，在持有当地交通机关证明，向所在单位行政领导提出申请并经批准后，其超过日期可作为探亲的路程假处理。\
+
+[第 13 条 · 探亲往返途中意外造成逾期的路程假处理 · 查看 Lean 形式化](山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 探亲往返途中意外造成逾期的路程假处理。意外交通事故导致交通停顿及逾期返工，持当地交通机关证明，向单位行政领导申请并获批准，可将超出日期按路程假处理。 -/
+def mayTreatOverrunAsTravelLeave
+    (accidentStopsTrafficCausingLateReturn hasLocalTrafficCertificate
+      appliedToUnitLeadership approved : Bool) : Bool :=
+  accidentStopsTrafficCausingLateReturn && hasLocalTrafficCertificate &&
+    appliedToUnitLeadership && approved
+
+theorem travelLeaveRequiresApproval (accident certificate application : Bool) :
+    mayTreatOverrunAsTravelLeave accident certificate application false = false := by
+  simp [mayTreatOverrunAsTravelLeave]
+
+example : mayTreatOverrunAsTravelLeave true true true true = true := by decide
+example : mayTreatOverrunAsTravelLeave true false true true = false := by decide
+```
+
+</details>
+
+> 第十四条　职工在一年内因请事假与亲属团聚累计超过探亲规定天数的，可以报销一次往返路费，不再享受当年探亲假待遇。旷工在家与亲属团聚累计超过探亲规定天数的，取消其当年享受探亲假的待遇。\
+
+[第 14 条 · 因事假或旷工与亲属团聚超过规定天数 · 查看 Lean 形式化](山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 因事假或旷工与亲属团聚超过规定天数。事假团聚累计严格超过规定天数时，可报销一次往返路费并停止当年探亲假待遇；旷工在家团聚累计严格超过规定天数时，取消当年探亲假待遇。 -/
+def article14Consequences (personalLeaveReunionDays absenceAtHomeReunionDays prescribedDays : Nat) :
+    Bool × Bool :=
+  let personalLeaveExceeded := decide (prescribedDays < personalLeaveReunionDays)
+  let absenceExceeded := decide (prescribedDays < absenceAtHomeReunionDays)
+  (personalLeaveExceeded, personalLeaveExceeded || absenceExceeded)
+
+theorem equalDaysDoNotTriggerArticle14 (prescribedDays : Nat) :
+    article14Consequences prescribedDays prescribedDays prescribedDays = (false, false) := by
+  simp [article14Consequences]
+
+example : article14Consequences 31 0 30 = (true, true) := by decide
+example : article14Consequences 0 31 30 = (false, true) := by decide
+example : article14Consequences 30 30 30 = (false, false) := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -46,6 +130,7 @@ example : ¬ meets 9 11 ∧ meets 10 10 ∧ meets 10 11 := by unfold meets; deci
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [山东省人口与计划生育条例](原文/山东省人口与计划生育条例.md) | [法源](https://www.xihaian.gov.cn/zwgk/bmgk/wsjk/gkml/gsgg/202502/t20250212_8940714.shtml) | 46 | [26](山东省人口与计划生育条例.lean#L16) |
+| [山东省关于执行《国务院关于职工探亲待遇的规定》实施细则](原文/山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f48ae434a7) | 22 | [4](山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.lean#L11) · [13](山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.lean#L33) · [14](山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.lean#L51) |
 | [中国（山东）自由贸易试验区条例](原文/中国（山东）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301758be055d257d3) | 59 | [第 5 条 · 义务](行为规范002.lean#L296) · [第 9 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 义务](行为规范002.lean#L300) · [第 12 条 · 义务](行为规范002.lean#L304) · [第 13 条 · 义务](行为规范002.lean#L308) · [第 15 条 · 义务](行为规范002.lean#L312) · [第 19 条 · 义务](行为规范002.lean#L316) · [第 23 条 · 义务](行为规范002.lean#L320) · [第 33 条 · 义务](行为规范002.lean#L324) · [第 35 条 · 义务](行为规范002.lean#L328) · [第 37 条 · 义务](行为规范002.lean#L332) · [第 39 条 · 义务](行为规范002.lean#L336) · [第 52 条 · 义务](行为规范002.lean#L340) · [第 59 条 · 施行日](条文补录001.lean#L14) |
 | [山东省专业技术人员继续教育条例](原文/山东省专业技术人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c465610541) | 23 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L16) |
 | [山东省专利条例](原文/山东省专利条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0fe289282922) | 33 | [第 3 条 · 义务](行为规范002.lean#L347) · [第 4 条 · 义务](行为规范002.lean#L351) · [第 6 条 · 义务](行为规范002.lean#L355) · [第 8 条 · 义务](行为规范002.lean#L359) · [第 9 条 · 义务](行为规范002.lean#L363) · [第 10 条 · 义务](行为规范002.lean#L367) · [第 12 条 · 比例下限](条文补录101.lean#L13) · [第 18 条 · 义务](行为规范002.lean#L371) · [第 25 条 · 义务](行为规范002.lean#L375) · [第 28 条 · 义务](行为规范002.lean#L379) · [第 29 条 · 义务](行为规范002.lean#L383) · [第 31 条 · 罚款区间](数值规则.lean#L11) · [第 33 条 · 施行日](条文补录001.lean#L27) |
@@ -288,7 +373,6 @@ example : ¬ meets 9 11 ∧ meets 10 10 ∧ meets 10 11 := by unfold meets; deci
 | [山东省人民代表大会常务委员会关于授权省及设区的市人民政府为保障国家重大外事活动筹备和举办工作规定临时性行政措施的决定](原文/山东省人民代表大会常务委员会关于授权省及设区的市人民政府为保障国家重大外事活动筹备和举办工作规定临时性行政措施的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162d7549608397e) | 待核 | — |
 | [山东省人民代表大会常务委员会关于预防和制止家庭暴力的决议](原文/山东省人民代表大会常务委员会关于预防和制止家庭暴力的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612830ce2d745d) | 待核 | — |
 | [山东省企业工资集体协商条例](原文/山东省企业工资集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d1185310c1) | 待核 | — |
-| [山东省关于执行《国务院关于职工探亲待遇的规定》实施细则](原文/山东省关于执行《国务院关于职工探亲待遇的规定》实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f48ae434a7) | 22 | — |
 | [山东省内陆渔业管理条例](原文/山东省内陆渔业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612842e89f0263) | 待核 | — |
 | [山东省地名管理条例](原文/山东省地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ed8a580344985) | 待核 | — |
 | [山东省地方政府规章设定罚款限额规定](原文/山东省地方政府规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128908b9d4728) | 5 | — |
