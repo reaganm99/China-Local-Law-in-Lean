@@ -2,7 +2,7 @@
 
 [返回青海省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **426 条**，0 件条数待核。已开始 4 件，含 28 条规则和 3 条施行日。
+候选 **10 件**。其中 10 件合计 **426 条**，0 件条数待核。已开始 10 件，含 41 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,350 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [黄南藏族自治州传统村落保护条例](https://flk.npc.gov.cn/detail?id=ff808181915044450191b570d9b15712)
+
+索引公布日 2024-07-25，施行日 2024-10-01。
+
+> 第十四条　传统村落保护发展规划报送审批前，应当广泛征求公众意见，组织相关部门和专家论证，并经村民会议或者村民代表会议讨论同意。
+> 州、县（市）人民政府应当自传统村落保护发展规划批准之日起三十日内，向社会公布。
+
+[第 14 条 · 规划报送审批前 · 查看 Lean 形式化](黄南藏族自治州传统村落保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划报送审批前。须广泛征求公众意见，组织相关部门和专家论证，并经村民会议或村民代表会议讨论同意。 -/
+def planReadyForSubmission (publicConsultation departmentReview expertReview
+    villageMeetingConsent representativeMeetingConsent : Prop) : Prop :=
+  publicConsultation ∧ departmentReview ∧ expertReview ∧
+    (villageMeetingConsent ∨ representativeMeetingConsent)
+
+theorem submissionRequiresVillageConsent
+    {publicConsultation departmentReview expertReview villageMeetingConsent
+      representativeMeetingConsent : Prop}
+    (ready : planReadyForSubmission publicConsultation departmentReview expertReview
+      villageMeetingConsent representativeMeetingConsent) :
+    villageMeetingConsent ∨ representativeMeetingConsent :=
+  ready.2.2.2
+
+example : planReadyForSubmission True True True False True := by
+  unfold planReadyForSubmission
+  decide
+example : ¬ planReadyForSubmission True True True False False := by
+  unfold planReadyForSubmission
+  decide
+```
+
+</details>
+
+> 第二十五条　传统建筑的维护或者修缮应当采用传统建造技术和传统建筑材料，维持、延续传统空间格局和风貌特征，与村庄整体风貌和周边自然环境相协调。
+> 在保证结构安全和保持传统建筑风貌的前提下，为改善村民居住和使用条件，允许对传统建筑内部进行适当改造。
+
+[第 25 条 · 传统建筑内部适当改造 · 查看 Lean 形式化](黄南藏族自治州传统村落保护条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 传统建筑内部适当改造。为改善村民居住和使用条件进行内部适当改造，须保证结构安全并保持传统建筑风貌。 -/
+def interiorAlterationAllowed (improvesLivingAndUse isAppropriateInteriorWork
+    preservesStructuralSafety preservesTraditionalAppearance : Prop) : Prop :=
+  improvesLivingAndUse ∧ isAppropriateInteriorWork ∧
+    preservesStructuralSafety ∧ preservesTraditionalAppearance
+
+theorem interiorAlterationRequiresBothSafeguards
+    {improvesLivingAndUse isAppropriateInteriorWork preservesStructuralSafety
+      preservesTraditionalAppearance : Prop}
+    (allowed : interiorAlterationAllowed improvesLivingAndUse isAppropriateInteriorWork
+      preservesStructuralSafety preservesTraditionalAppearance) :
+    preservesStructuralSafety ∧ preservesTraditionalAppearance :=
+  allowed.2.2
+
+example : interiorAlterationAllowed True True True True := by
+  unfold interiorAlterationAllowed
+  decide
+example : ¬ interiorAlterationAllowed True True True False := by
+  unfold interiorAlterationAllowed
+  decide
+```
+
+</details>
+
+### [黄南藏族自治州平安建设条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01935343191a7af0)
+
+索引公布日 2024-10-29，施行日 2024-12-01。
+
+> 第六条　平安建设实行目标管理责任制。机关、团体、企业事业单位以及其他组织，应当根据工作职责，明确工作目标，确定工作任务、责任部门和责任人。
+
+[第 6 条 · 目标管理责任制 · 查看 Lean 形式化](黄南藏族自治州平安建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 目标管理责任制。适用组织应根据工作职责明确目标并确定任务、责任部门和责任人。 -/
+def hasResponsibilityPlan
+    (setsGoals setsTasks namesDepartment namesPerson : Bool) : Bool :=
+  setsGoals && setsTasks && namesDepartment && namesPerson
+
+theorem missingResponsiblePersonFails (goals tasks department : Bool) :
+    hasResponsibilityPlan goals tasks department false = false := by
+  simp [hasResponsibilityPlan]
+
+example : hasResponsibilityPlan true true true true = true := by decide
+example : hasResponsibilityPlan true true false true = false := by decide
+```
+
+</details>
+
+> 第七条　自治州、县（市）人民政府应当将平安建设纳入国民经济和社会发展规划，为平安建设提供必要的经费保障。
+
+[第 7 条 · 自治州、县（市）人民政府的规划与经费职责 · 查看 Lean 形式化](黄南藏族自治州平安建设条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州、县（市）人民政府的规划与经费职责。政府应将平安建设纳入国民经济和社会发展规划，并提供必要经费保障。 -/
+def meetsPlanningAndFundingDuties
+    (includedInDevelopmentPlan necessaryFundingProvided : Bool) : Bool :=
+  includedInDevelopmentPlan && necessaryFundingProvided
+
+theorem fundingAloneInsufficient :
+    meetsPlanningAndFundingDuties false true = false := by decide
+
+example : meetsPlanningAndFundingDuties true true = true := by decide
+example : meetsPlanningAndFundingDuties true false = false := by decide
+```
+
+</details>
+
+### [黄南藏族自治州水资源保护条例](https://flk.npc.gov.cn/detail?id=ff8081818345d258018358ef4995303e)
+
+索引公布日 2022-09-06，施行日 2022-10-01。
+
+> 第二十四条　取水工程或设施应当安装符合国家技术标准的取水计量设施，并按规定进行定期检验，保证其正常运行。
+> 未安装计量设施或者计量设施不能正常运行的，取水量按照取水设施最大取水能力计算。
+
+[第 24 条 · 取水设施计量 · 查看 Lean 形式化](黄南藏族自治州水资源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 取水设施计量。取水工程或设施未安装计量设施或者计量设施不能正常运行的，按设施最大取水能力计算取水量。 -/
+def withdrawalVolume (meterReading : Option Nat) (maximumCapacity : Nat) : Nat :=
+  meterReading.getD maximumCapacity
+
+theorem withdrawalVolume_missingReading (maximumCapacity : Nat) :
+    withdrawalVolume none maximumCapacity = maximumCapacity := rfl
+
+example : withdrawalVolume none 120 = 120 := rfl
+example : withdrawalVolume (some 80) 120 ≠ 120 := by decide
+```
+
+</details>
+
+> 第二十五条　有下列情形之一的，禁止新建、扩建、改建地下水取水工程或者设施:
+> （一）地表水能够满足用水需要的;
+> （二）公共供水管网覆盖范围内能够满足用水需要的;
+> （三）地下水开采达到或者超过年度取水计划可采总量控制的;
+> （四）因开采地下水引起严重的地面沉降、地表裂缝的;
+> （五）地下水水位低于规定控制水位的。
+
+[第 25 条 · 地下水取水工程和设施的新增或改扩建 · 查看 Lean 形式化](黄南藏族自治州水资源保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地下水取水工程和设施的新增或改扩建。地表水能满足需要、覆盖地区公共管网能满足需要、年度可采总量已达上限、开采引起严重地面沉降或地表裂缝、地下水位低于控制水位，任一成立即禁止新建、扩建或改建。 -/
+def groundwaterWorksProhibited
+    (surfaceWaterSufficient networkSupplySufficient extractionDamage : Bool)
+    (annualExtraction annualLimit groundwaterLevel controlLevel : Nat) : Bool :=
+  surfaceWaterSufficient || networkSupplySufficient ||
+    decide (annualLimit ≤ annualExtraction) || extractionDamage ||
+    decide (groundwaterLevel < controlLevel)
+
+theorem groundwaterWorksProhibited_atAnnualLimit (annualLimit groundwaterLevel controlLevel : Nat) :
+    groundwaterWorksProhibited false false false annualLimit annualLimit groundwaterLevel controlLevel =
+      true := by
+  simp [groundwaterWorksProhibited]
+
+example : groundwaterWorksProhibited false false false 100 100 20 20 = true := by decide
+example : groundwaterWorksProhibited false false false 99 100 20 20 = false := by decide
+```
+
+</details>
+
+### [黄南藏族自治州草原保护条例](https://flk.npc.gov.cn/detail?id=ff8080817321d556017332ef1a850f72)
+
+索引公布日 2020-07-01，施行日 2020-08-01。
+
+> 第三条　自治州、县（自治县）人民政府组织编制草原保护、建设、利用规划时，应当根据国家和省草原保护规划，划定重点保护区、一般保护区，规定差别化保护标准和措施，向社会公布后组织实施，并建立地方财政投入、补偿和建设机制，保障草原生态保护工作所需经费。
+
+[第 3 条 · 草原规划的公布后实施及经费保障 · 查看 Lean 形式化](黄南藏族自治州草原保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 草原规划的公布后实施及经费保障。草原保护、建设、利用规划应公布后实施，并建立地方财政投入、补偿和建设机制以保障所需经费。 -/
+def article3PlanningRequirements (implemented priorPublication fiscalInvestment compensation construction fundsSecured : Bool) : Bool :=
+  (!implemented || priorPublication) && (fiscalInvestment && compensation && construction && fundsSecured)
+
+theorem implementation_requires_prior_publication (a b c d : Bool) :
+    article3PlanningRequirements true false a b c d = false := by
+  simp [article3PlanningRequirements]
+
+example : article3PlanningRequirements true true true true true true = true := by decide
+example : article3PlanningRequirements true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　组织举办旅游、民族运动会、物资交流会、宗教法会等活动临时占用草原的，主办方应当按照规定程序报批，并采取草原植被保护措施，集中收集处理废弃物，防止污染草原生态环境。
+
+[第 19 条 · 活动临时占用草原的主办方义务 · 查看 Lean 形式化](黄南藏族自治州草原保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 活动临时占用草原的主办方义务。临时占用草原举办活动时，主办方应按规定程序报批，采取植被保护措施并集中收集处理废弃物。 -/
+def article19EventRequirements (temporaryOccupation submittedForApproval protectsVegetation handlesWaste : Bool) : Bool :=
+  !temporaryOccupation || (submittedForApproval && protectsVegetation && handlesWaste)
+
+theorem temporary_event_requires_waste_handling (submitted protects : Bool) :
+    article19EventRequirements true submitted protects false = false := by
+  simp [article19EventRequirements]
+
+example : article19EventRequirements true true true true = true := by decide
+example : article19EventRequirements true false true true = false := by decide
+```
+
+</details>
+
+### [黄南藏族自治州非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019443e159a06ec5)
+
+索引公布日 2024-12-25，施行日 2025-03-01。
+
+> 第十一条　境外组织或者个人在自治州行政区域内进行非物质文化遗产调查，应当经省人民政府文化和旅游主管部门批准，并自调查结束之日起三十日内，向省人民政府文化和旅游主管部门提交调查报告和调查中取得的实物图片、资料复制件。
+> 境外组织在自治州行政区域内进行非物质文化遗产调查，应当与境内非物质文化遗产学术研究机构合作进行。
+
+[第 11 条 · 境外主体在自治州行政区域内进行非物质文化遗产调查 · 查看 Lean 形式化](黄南藏族自治州非物质文化遗产保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 境外主体在自治州行政区域内进行非物质文化遗产调查。须经省级文化和旅游主管部门批准并在调查结束后三十日内向该部门提交报告和规定材料，境外组织另须与境内非物质文化遗产学术研究机构合作。 -/
+def overseasSurveyCompliant (isOrganization provincialApproval reportToProvince
+    objectImages documentCopies domesticResearchPartner : Bool) (elapsedDays : Nat) : Bool :=
+  provincialApproval && reportToProvince && objectImages && documentCopies &&
+    decide (elapsedDays ≤ 30) && (!isOrganization || domesticResearchPartner)
+
+theorem overseasSurveyRequirements {isOrganization approval report images copies partner : Bool}
+    {days : Nat}
+    (h : overseasSurveyCompliant isOrganization approval report images copies partner days = true) :
+    approval = true ∧ report = true ∧ images = true ∧ copies = true ∧
+      days ≤ 30 ∧ (isOrganization = true → partner = true) := by
+  simp only [overseasSurveyCompliant, Bool.and_eq_true] at h
+  rcases h with ⟨⟨⟨⟨⟨approved, reported⟩, pictured⟩, copied⟩, timely⟩, cooperation⟩
+  refine ⟨approved, reported, pictured, copied, of_decide_eq_true timely, ?_⟩
+  intro organization
+  simpa [organization] using cooperation
+
+example : overseasSurveyCompliant true true true true true true 30 = true := by decide
+example : overseasSurveyCompliant true true true true true false 30 = false := by decide
+example : overseasSurveyCompliant false true true true true false 31 = false := by decide
+```
+
+</details>
+
+> 第十三条　公民、法人和其他组织可以向自治州、县（市）人民政府文化和旅游主管部门提出列入本级非物质文化遗产代表性项目名录的建议或申请。申请主体为非申请项目传承人的，应当获得申请项目传承人的书面授权。
+
+[第 13 条 · 向州或县（市）文化和旅游主管部门申请列入本级代表性项目名录的书面授权条件 · 查看 Lean 形式化](黄南藏族自治州非物质文化遗产保护条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向州或县（市）文化和旅游主管部门申请列入本级代表性项目名录的书面授权条件。申请主体不是申请项目传承人时，须取得申请项目传承人的书面授权。 -/
+def meetsProjectApplicationAuthorization
+    (isProjectBearer writtenAuthorizationFromProjectBearer : Bool) : Bool :=
+  isProjectBearer || writtenAuthorizationFromProjectBearer
+
+theorem nonBearerNeedsWrittenAuthorization {bearer authorized : Bool}
+    (nonBearer : bearer = false)
+    (h : meetsProjectApplicationAuthorization bearer authorized = true) :
+    authorized = true := by
+  simpa [meetsProjectApplicationAuthorization, nonBearer] using h
+
+example : meetsProjectApplicationAuthorization false true = true := by decide
+example : meetsProjectApplicationAuthorization false false = false := by decide
+example : meetsProjectApplicationAuthorization true false = true := by decide
+```
+
+</details>
+
+### [黄南藏族自治州黄河支流保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b2693382e2b89)
+
+索引公布日 2025-12-12，施行日 2026-01-01。
+
+> 第十一条　任何单位和个人都有保护黄河支流的义务，有权对违反本条例规定的违法行为进行投诉和举报。
+> 自治州、县（市）人民政府及其有关部门应当向社会公布违法行为投诉举报的渠道，对举报人的信息予以保密，保护举报人的合法权益。
+
+[第 11 条 · 第二款，投诉举报管理 · 查看 Lean 形式化](黄南藏族自治州黄河支流保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，投诉举报管理。相关政府和部门应公布渠道、保密举报人信息并保护其合法权益。 -/
+def reportingSupport (channelsOpen identityKeptConfidential rightsProtected : Prop) : Prop :=
+  channelsOpen ∧ identityKeptConfidential ∧ rightsProtected
+
+theorem reporting_support_requires_rights_protection
+    (channelsOpen identityKeptConfidential rightsProtected : Prop)
+    (h : reportingSupport channelsOpen identityKeptConfidential rightsProtected) :
+    rightsProtected :=
+  h.2.2
+
+example : reportingSupport True True True := by simp [reportingSupport]
+
+example : ¬ reportingSupport True False True := by simp [reportingSupport]
+```
+
+</details>
+
+> 第二十条　自治州、县（市）人民政府林业和草原主管部门应当以洮河源国家湿地公园、泽库泽曲国家湿地公园等为重点区域开展湿地保护和恢复、湿地监测与退化湿地治理等工作，保障黄河支流生态系统稳定。
+> 在湿地范围内依法从事旅游、种植、畜牧、水产养殖等利用活动，应当避免改变湿地的自然状况，并采取措施减轻对湿地生态功能的不利影响。
+
+[第 20 条 · 第二款，湿地内依法利用 · 查看 Lean 形式化](黄南藏族自治州黄河支流保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，湿地内依法利用。以已在湿地范围内依法开展的利用活动为前提，要求避免改变自然状况并采取减轻生态功能不利影响的措施。 -/
+def wetlandUseRequirements (naturalConditionPreserved mitigatingMeasuresTaken : Prop) :
+    Prop :=
+  naturalConditionPreserved ∧ mitigatingMeasuresTaken
+
+theorem mitigation_alone_is_insufficient (naturalConditionPreserved mitigatingMeasuresTaken : Prop)
+    (h : ¬ naturalConditionPreserved) :
+    ¬ wetlandUseRequirements naturalConditionPreserved mitigatingMeasuresTaken :=
+  fun requirements => h requirements.1
+
+example : wetlandUseRequirements True True := by simp [wetlandUseRequirements]
+
+example : ¬ wetlandUseRequirements True False := by simp [wetlandUseRequirements]
+```
+
+</details>
 
 ### [黄南藏族自治州同仁历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019f076a8c1970fc)
 
@@ -43,13 +387,13 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [黄南藏族自治州不可降解一次性塑料制品管理条例](原文/黄南藏族自治州不可降解一次性塑料制品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb80189438497ca3005) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 13 条 · 分句条件义务](条文补录601.lean#L14) · [第 21 条 · 罚款区间](条文补录001.lean#L14) · [第 22 条 · 罚款区间](条文补录001.lean#L28) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 26 条 · 施行日](条文补录001.lean#L42) |
+| [黄南藏族自治州传统村落保护条例](原文/黄南藏族自治州传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191b570d9b15712) | 42 | [14](黄南藏族自治州传统村落保护条例.lean#L11) · [25](黄南藏族自治州传统村落保护条例.lean#L37) |
+| [黄南藏族自治州平安建设条例](原文/黄南藏族自治州平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01935343191a7af0) | 46 | [6](黄南藏族自治州平安建设条例.lean#L11) · [7](黄南藏族自治州平安建设条例.lean#L27) |
+| [黄南藏族自治州水资源保护条例](原文/黄南藏族自治州水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345d258018358ef4995303e) | 49 | [24](黄南藏族自治州水资源保护条例.lean#L11) · [25](黄南藏族自治州水资源保护条例.lean#L26) |
+| [黄南藏族自治州草原保护条例](原文/黄南藏族自治州草原保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817321d556017332ef1a850f72) | 33 | [3](黄南藏族自治州草原保护条例.lean#L11) · [19](黄南藏族自治州草原保护条例.lean#L26) |
+| [黄南藏族自治州非物质文化遗产保护条例](原文/黄南藏族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019443e159a06ec5) | 37 | [11](黄南藏族自治州非物质文化遗产保护条例.lean#L11) · [13](黄南藏族自治州非物质文化遗产保护条例.lean#L37) |
+| [黄南藏族自治州黄河支流保护条例](原文/黄南藏族自治州黄河支流保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b2693382e2b89) | 35 | [11](黄南藏族自治州黄河支流保护条例.lean#L11) · [20](黄南藏族自治州黄河支流保护条例.lean#L30) |
+| [黄南藏族自治州不可降解一次性塑料制品管理条例](原文/黄南藏族自治州不可降解一次性塑料制品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb80189438497ca3005) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 13 条 · 分句条件义务](条文补录601.lean#L14) · [第 21 条 · 罚款区间](条文补录001.lean#L14) · [第 22 条 · 罚款区间](条文补录001.lean#L28) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 施行日](条文补录001.lean#L42) |
 | [黄南藏族自治州人民代表大会及其常务委员会立法条例](原文/黄南藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191b56bd8a126a6) | 63 | [第 30 条 · 过半数](条文补录101.lean#L13) · [第 32 条 · 条件许可行为](条文补录901.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L15) · [第 37 条 · 阶段义务](条文补录501.lean#L15) · [第 40 条 · 条件义务](条文补录401.lean#L28) · [第 43 条 · 过半数](条文补录101.lean#L26) · [第 47 条 · 分句条件义务](条文补录601.lean#L27) · [第 49 条 · 过半数](条文补录101.lean#L41) · [第 52 条 · 主体许可行为](条文补录901.lean#L25) · [第 56 条 · 期限余量](数值规则.lean#L24) · [第 58 条 · 义务](行为规范001.lean#L19) · [第 59 条 · 义务](行为规范001.lean#L23) |
 | [黄南藏族自治州同仁历史文化名城保护条例](原文/黄南藏族自治州同仁历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019f076a8c1970fc) | 43 | [43](施行日期.lean#L1) |
 | [黄南藏族自治州城乡社区治理促进条例](原文/黄南藏族自治州城乡社区治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345fada0183595a37ca2f84) | 52 | [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 12 条 · 义务](行为规范001.lean#L30) · [第 13 条 · 两项禁止](条文补录601.lean#L40) · [第 14 条 · 义务](行为规范001.lean#L34) · [第 16 条 · 义务](行为规范001.lean#L38) · [第 21 条 · 义务](行为规范001.lean#L42) · [第 30 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 33 条 · 义务](行为规范001.lean#L46) · [第 34 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 36 条 · 义务](行为规范001.lean#L50) · [第 52 条 · 施行日](条文补录001.lean#L55) |
-| [黄南藏族自治州传统村落保护条例](原文/黄南藏族自治州传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191b570d9b15712) | 42 | — |
-| [黄南藏族自治州平安建设条例](原文/黄南藏族自治州平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01935343191a7af0) | 46 | — |
-| [黄南藏族自治州水资源保护条例](原文/黄南藏族自治州水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345d258018358ef4995303e) | 49 | — |
-| [黄南藏族自治州草原保护条例](原文/黄南藏族自治州草原保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817321d556017332ef1a850f72) | 33 | — |
-| [黄南藏族自治州非物质文化遗产保护条例](原文/黄南藏族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019443e159a06ec5) | 37 | — |
-| [黄南藏族自治州黄河支流保护条例](原文/黄南藏族自治州黄河支流保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b2693382e2b89) | 35 | — |
