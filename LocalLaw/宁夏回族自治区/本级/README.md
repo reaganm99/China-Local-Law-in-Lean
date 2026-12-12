@@ -2,7 +2,7 @@
 
 [返回宁夏回族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **194 件**。其中 181 件合计 **7,856 条**，13 件条数待核。已开始 17 件，含 114 条规则和 2 条施行日。
+候选 **194 件**。其中 181 件合计 **7,856 条**，13 件条数待核。已开始 93 件，含 268 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -80,6 +80,260 @@ example : article13FormatAllowed (.selfStudy false true true) = false := by deci
 
 </details>
 
+### [宁夏回族自治区中医药条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ffaed08828ad)
+
+索引公布日 2020-11-25，施行日 2021-01-01。
+
+> 第四条　县级以上人民政府应当将中医药事业纳入国民经济和社会发展规划，将中医药事业发展经费纳入本级财政预算，建立健全中医药管理、服务和保障体系，统筹推进中医药事业发展。
+
+[第 4 条 · 县级以上人民政府的规划、预算及保障责任 · 查看 Lean 形式化](宁夏回族自治区中医药条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上人民政府的规划、预算及保障责任。将中医药事业列入发展规划，将发展经费列入本级财政预算，并建立健全管理、服务和保障体系。 -/
+def developmentDutiesMet (inPlan inLocalBudget management services safeguards : Bool) : Bool :=
+  inPlan && inLocalBudget && management && services && safeguards
+
+theorem developmentDutiesRequireBudget (p m s g : Bool) :
+    developmentDutiesMet p false m s g = false := by
+  cases p <;> rfl
+
+example : developmentDutiesMet true true true true true = true := rfl
+example : developmentDutiesMet true false true true true = false := rfl
+```
+
+</details>
+
+> 第十二条　政府举办的中医医疗机构不得擅自合并、撤销或者改变中医医疗性质。确需合并、撤销或者改变中医医疗性质的，应当征求上一级人民政府中医药主管部门的意见。设区的市人民政府中医药主管部门对县级人民政府设立的中医医疗机构合并、撤销或者改变中医医疗性质的意见，应当报自治区人民政府中医药主管部门备案。
+
+[第 12 条 · 政府举办的中医医疗机构变更程序 · 查看 Lean 形式化](宁夏回族自治区中医药条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府举办的中医医疗机构变更程序。确需合并、撤销或者改变中医医疗性质的，应当征求上一级人民政府中医药主管部门的意见。设区的市主管部门对县级政府设立机构作出的意见还须报自治区主管部门备案。 -/
+def institutionalChangeProcedureMet
+    (necessary soughtSuperiorOpinion cityOpinionOnCountyInstitution filedWithRegion : Bool) : Bool :=
+  necessary && soughtSuperiorOpinion && (!cityOpinionOnCountyInstitution || filedWithRegion)
+
+theorem cityOpinionRequiresFiling (necessary sought : Bool) :
+    institutionalChangeProcedureMet necessary sought true false = false := by
+  cases necessary <;> cases sought <;> rfl
+
+example : institutionalChangeProcedureMet true true true true = true := rfl
+example : institutionalChangeProcedureMet true true true false = false := rfl
+example : institutionalChangeProcedureMet true true false false = true := rfl
+```
+
+</details>
+
+### [宁夏回族自治区乡、镇人民政府工作条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbda341e2b6d)
+
+索引公布日 2019-03-26，施行日 2019-03-26。
+
+> 第四条　乡、镇人民政府实行乡长、镇长负责制。乡长、镇长召集主持乡、镇人民政府办公会议，研究决定乡、镇人民政府工作中的重要事项。政府办公会议由乡长、副乡长，镇长、副镇长组成，有关人员可以列席。
+
+[第 4 条 · 乡、镇政府办公会议的组织 · 查看 Lean 形式化](宁夏回族自治区乡、镇人民政府工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡、镇政府办公会议的组织。乡长或镇长召集并主持会议，研究决定重要事项；相应正副职组成会议。 -/
+def meetingOrganization (headConvenes headChairs deputiesIncluded studiesImportantMatters : Bool) : Bool :=
+  headConvenes && headChairs && deputiesIncluded && studiesImportantMatters
+
+theorem deputyChairFails (convenes deputies matters : Bool) :
+    meetingOrganization convenes false deputies matters = false := by
+  cases convenes <;> rfl
+
+example : meetingOrganization true true true true = true := rfl
+example : meetingOrganization true true false true = false := rfl
+```
+
+</details>
+
+> 第八条　乡、镇人民政府工作人员必须坚持四项基本原则，遵纪守法、发扬民主、实事求是、廉洁奉公，密切联系群众，接受群众监督，全心全意为人民服务。
+
+[第 8 条 · 乡、镇政府工作人员的群众工作要求 · 查看 Lean 形式化](宁夏回族自治区乡、镇人民政府工作条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡、镇政府工作人员的群众工作要求。工作人员应密切联系群众、接受群众监督并全心全意为人民服务。 -/
+def publicFacingDuties (maintainsContact acceptsOversight servesPeople : Bool) : Bool :=
+  maintainsContact && acceptsOversight && servesPeople
+
+theorem missingPublicOversight (contact service : Bool) :
+    publicFacingDuties contact false service = false := by
+  cases contact <;> rfl
+
+example : publicFacingDuties true true true = true := rfl
+example : publicFacingDuties true true false = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区乡村振兴促进条例](https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b41ea364d716d)
+
+索引公布日 2023-09-23，施行日 2023-11-01。
+
+> 第十三条　县级人民政府指导乡（镇）人民政府编制村庄规划，坚持尊重农民意愿、方便群众生产生活、保持乡村功能和特色的原则，因地制宜、科学合理安排村庄布局，分类有序推进村庄建设。
+> 乡（镇）人民政府组织编制村庄规划应当经村民会议或者村民代表会议讨论同意，报上一级人民政府批准后实施。
+
+[第 13 条 · 第二款 · 查看 Lean 形式化](宁夏回族自治区乡村振兴促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。乡（镇）人民政府组织编制的村庄规划须经村民会议或村民代表会议讨论同意，并报上一级人民政府批准后实施。 -/
+def villagePlanReady (villageConsent representativeConsent superiorApproval : Bool) : Bool :=
+  (villageConsent || representativeConsent) && superiorApproval
+
+theorem villagePlanRequiresMeetingConsent (superiorApproval : Bool) :
+    villagePlanReady false false superiorApproval = false := by
+  rfl
+
+example : villagePlanReady false true true = true := by decide
+example : villagePlanReady true false false = false := by decide
+```
+
+</details>
+
+> 第六十六条　各级人民政府及农业农村等部门应当依法对农村土地经营权流转进行指导和管理，探索建立农村土地经营权流转风险防范和保障机制，引导农村土地经营权规范有序流转。
+> 农村土地经营权流转不得改变土地所有权的性质和土地的农业用途，不得破坏农业综合生产能力和乡村生态环境，不得损害农民、农村集体经济组织的合法权益。
+
+[第 66 条 · 第二款 · 查看 Lean 形式化](宁夏回族自治区乡村振兴促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。农村土地经营权流转不得改变所有权性质或农业用途，不得破坏农业综合生产能力或乡村生态环境，不得损害农民或农村集体经济组织合法权益。 -/
+def transferComplies (ownershipChanged agriculturalUseChanged productiveCapacityDamaged
+    ecologyDamaged farmerRightsHarmed collectiveRightsHarmed : Bool) : Bool :=
+  !(ownershipChanged || agriculturalUseChanged || productiveCapacityDamaged ||
+    ecologyDamaged || farmerRightsHarmed || collectiveRightsHarmed)
+
+theorem changeOfAgriculturalUsePreventsCompliance
+    (ownership capacity ecology farmer collective : Bool) :
+    transferComplies ownership true capacity ecology farmer collective = false := by
+  cases ownership <;> rfl
+
+example : transferComplies false false false false false false = true := by decide
+example : transferComplies false false false false false true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区交通运输综合行政执法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019633369b01721b)
+
+索引公布日 2025-03-28，施行日 2025-05-01。
+
+> 第五条　县级以上人民政府应当建立健全交通运输综合行政执法体制，完善执法监督和执法保障机制，统筹协调解决行政执法工作中的重大问题，并将交通运输综合行政执法经费列入本级财政预算。
+
+[第 5 条 · 第五条财政预算职责 · 查看 Lean 形式化](宁夏回族自治区交通运输综合行政执法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五条财政预算职责。县级以上人民政府应将交通运输综合行政执法经费列入本级财政预算。 -/
+def budgetDutyMet (atLeastCounty includedInOwnBudget : Bool) : Bool :=
+  !atLeastCounty || includedInOwnBudget
+
+theorem omittedBudgetViolatesDuty :
+    budgetDutyMet true false = false := rfl
+
+example : budgetDutyMet true true = true := rfl
+example : budgetDutyMet false false = true := rfl
+```
+
+</details>
+
+> 第十条　自治区人民政府交通运输主管部门应当编制全区交通运输综合行政执法事项目录，明确执法事项、实施主体、实施依据、责任层级等内容，及时向社会公布。
+> 设区的市、县（市、区）人民政府交通运输主管部门可以结合本地实际补充编制本级交通运输综合行政执法事项目录，及时向社会公布，并报自治区人民政府交通运输主管部门备案。
+> 交通运输综合行政执法事项目录应当根据编制依据的变化及时进行动态调整，并向社会公布。
+
+[第 10 条 · 第十条第二款 · 查看 Lean 形式化](宁夏回族自治区交通运输综合行政执法条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十条第二款。设区的市和县级交通运输主管部门补充编制本级目录时，应及时公布并向自治区交通运输主管部门备案。 -/
+def supplementDutiesMet (supplemented timelyPublished filedWithRegion : Bool) : Bool :=
+  !supplemented || (timelyPublished && filedWithRegion)
+
+theorem publicationAloneInsufficient :
+    supplementDutiesMet true true false = false := rfl
+
+example : supplementDutiesMet true true true = true := rfl
+example : supplementDutiesMet true false true = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区产品质量监督管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b89227af5)
+
+索引公布日 2005-03-25。
+
+> 第十一条　监督抽查不得向被抽查者收费，所需检验费用由自治区财政部门核拨。统一监督检查、定期监督检查和日常监督检查所需的检验费用，按照国家和自治区有关规定执行。
+
+[第 11 条 · 监督抽查的检验费用 · 查看 Lean 形式化](宁夏回族自治区产品质量监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督抽查的检验费用。监督抽查不得向被抽查者收费，所需检验费用由自治区财政部门核拨。 -/
+def spotCheckFundingCompliant (chargesInspectedParty regionalFinanceAllocates : Bool) : Bool :=
+  !chargesInspectedParty && regionalFinanceAllocates
+
+theorem chargingViolatesSpotCheckFunding (regionalFinanceAllocates : Bool) :
+    spotCheckFundingCompliant true regionalFinanceAllocates = false := by
+  rfl
+
+example : spotCheckFundingCompliant false true = true := rfl
+example : spotCheckFundingCompliant false false = false := rfl
+```
+
+</details>
+
+> 第十四条　产品质量监督检查结果应当告知被检查者；监督抽查，统一监督检查、定期监督检查结果，应当向社会公布。
+> 产品质量监督管理部门在监督检查中，经检验有严重质量问题的产品，应当查封或者扣押，并依法向社会及时公布企业名称和产品名称。
+
+[第 14 条 · 第一款监督检查结果告知与公布 · 查看 Lean 形式化](宁夏回族自治区产品质量监督管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款监督检查结果告知与公布。各类检查结果均应告知被检查者，监督抽查、统一监督检查和定期监督检查的结果还应向社会公布。 -/
+inductive InspectionKind where
+  | spot | unified | periodic | daily
+
+def resultsDisclosureCompliant (kind : InspectionKind) (notified published : Bool) : Bool :=
+  match kind with
+  | .spot | .unified | .periodic => notified && published
+  | .daily => notified
+
+theorem periodicCheckRequiresPublication (notified : Bool) :
+    resultsDisclosureCompliant .periodic notified false = false := by
+  cases notified <;> rfl
+
+example : resultsDisclosureCompliant .spot true true = true := rfl
+example : resultsDisclosureCompliant .unified false true = false := rfl
+example : resultsDisclosureCompliant .daily true false = true := rfl
+```
+
+</details>
+
 ### [宁夏回族自治区人口与计划生育条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dd6e9533c1a24)
 
 2021年11月30日第八次修正。
@@ -106,6 +360,1911 @@ theorem aboveTen (checked : Bool) :
 
 example : marriageDays false = 10 := by decide
 example : marriageDays true = 13 := by decide
+```
+
+</details>
+
+### [宁夏回族自治区人才市场条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb63824ce37a5)
+
+索引公布日 2019-03-26，施行日 2019-03-26。
+
+> 第八条　设立人才中介服务机构应当具备下列条件:
+> （一）具有明确的机构名称、业务范围和机构章程；
+> （二）有开展中介服务活动的固定场所、设施和相应的资金;
+> （三）有三名以上经过岗位培训并取得自治区人民政府人力资源社会保障行政部门颁发的人才中介服务资格证书的专职人员;
+> （四）能够独立承担民事责任;
+> （五）其他依法应当具备的条件。
+
+[第 8 条 · 人才中介服务机构的设立条件 · 查看 Lean 形式化](宁夏回族自治区人才市场条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人才中介服务机构的设立条件。核查各项设立条件及符合所列培训和资格要求的专职人员数量。 -/
+def establishmentConditions (governance premises civilCapacity otherConditions : Bool)
+    (qualifiedFullTimeStaff : Nat) : Bool :=
+  governance && premises && decide (3 ≤ qualifiedFullTimeStaff) && civilCapacity && otherConditions
+
+theorem personnelShortfall (staff : Nat) (h : staff < 3) :
+    establishmentConditions true true true true staff = false := by
+  simp [establishmentConditions, Nat.not_le.mpr h]
+
+example : establishmentConditions true true true true 3 = true := by decide
+example : establishmentConditions true true true true 2 = false := by decide
+```
+
+</details>
+
+> 第三十一条　人才流动发生争议，当事人有合同约定的，按合同约定处理；当事人没有合同约定的，协商解决；协商不成的，当事人应当在争议发生之日起六十日内，以书面形式向人事、劳动争议仲裁机构申请仲裁；对仲裁不服的，可以向人民法院提起诉讼。
+
+[第 31 条 · 人才流动争议的书面仲裁申请 · 查看 Lean 形式化](宁夏回族自治区人才市场条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人才流动争议的书面仲裁申请。有合同约定的按约定处理。无合同约定且协商不成时，应自争议发生之日起六十日内书面申请仲裁。 -/
+def requiresArbitrationApplication (contractTerms negotiationsFailed : Bool) : Bool :=
+  !contractTerms && negotiationsFailed
+
+def followsArbitrationApplicationRule (contractTerms negotiationsFailed written : Bool)
+    (elapsedDays : Nat) : Bool :=
+  !(requiresArbitrationApplication contractTerms negotiationsFailed) ||
+    (written && decide (elapsedDays ≤ 60))
+
+theorem writtenArbitrationDeadline (days : Nat) :
+    followsArbitrationApplicationRule false true true days = true ↔ days ≤ 60 := by
+  simp [followsArbitrationApplicationRule, requiresArbitrationApplication]
+
+example : followsArbitrationApplicationRule false true true 60 = true := by decide
+example : followsArbitrationApplicationRule false true true 61 = false := by decide
+example : followsArbitrationApplicationRule false true false 59 = false := by decide
+example : followsArbitrationApplicationRule true true false 61 = true := by decide
+```
+
+</details>
+
+### [宁夏回族自治区人才资源开发条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d11ca410c5)
+
+索引公布日 2009-05-27。
+
+> 第十七条　专业人才聚集的高等院校、科研单位，大型企业，经自治区人才工作主管部门委托，可以评审本单位的副高级以下专业技术职务任职资格，并给予被聘任人员相关待遇。
+> 鼓励企业事业单位和其他组织制定实施本单位的专业技术职务任职资格评聘办法，被聘任人员享受本单位规定的相关待遇。
+
+[第 17 条 · 第一款的本单位评审权限 · 查看 Lean 形式化](宁夏回族自治区人才资源开发条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的本单位评审权限。评审主体为专业人才聚集的高等院校或科研单位，或者大型企业，且须受自治区人才工作主管部门委托，限于本单位的副高级以下专业技术职务任职资格。 -/
+def reviewAllowed (eligibleBody delegated ownUnit atMostDeputySenior : Bool) : Bool :=
+  eligibleBody && delegated && ownUnit && atMostDeputySenior
+
+theorem delegated_review (eligibleBody delegated ownUnit atMostDeputySenior : Bool) :
+    reviewAllowed eligibleBody delegated ownUnit atMostDeputySenior = true ↔
+      eligibleBody = true ∧ delegated = true ∧ ownUnit = true ∧
+        atMostDeputySenior = true := by
+  simp [reviewAllowed, Bool.and_eq_true, and_assoc]
+
+example : reviewAllowed true true true true = true := by decide
+example : reviewAllowed true false true true = false := by decide
+example : reviewAllowed true true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　企业事业单位根据工作需要，可以聘请已经退休具有正高级职称的人才或者其他急需的人才。
+
+[第 19 条 · 企业事业单位按工作需要聘请人才 · 查看 Lean 形式化](宁夏回族自治区人才资源开发条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业事业单位按工作需要聘请人才。具备工作需要时，可聘请已退休且具有正高级职称的人才，或者其他急需人才。 -/
+def mayHire (workNeed retired fullSenior otherUrgentlyNeeded : Bool) : Bool :=
+  workNeed && ((retired && fullSenior) || otherUrgentlyNeeded)
+
+theorem employment_conditions (workNeed retired fullSenior otherUrgentlyNeeded : Bool) :
+    mayHire workNeed retired fullSenior otherUrgentlyNeeded = true ↔
+      workNeed = true ∧ ((retired = true ∧ fullSenior = true) ∨
+        otherUrgentlyNeeded = true) := by
+  simp [mayHire, Bool.and_eq_true, Bool.or_eq_true]
+
+example : mayHire true true true false = true := by decide
+example : mayHire true false false true = true := by decide
+example : mayHire false true true true = false := by decide
+example : mayHire true true false false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016dcec9c3d37c49)
+
+索引公布日 2019-09-27，施行日 2019-11-01。
+
+> 第十一条　代表建议、批评和意见，可以由代表一人提出，可以由代表联名提出，也可以由代表团提出。联名提出的，领衔代表应当采取适当方式组织联名的代表充分酝酿讨论，使联名的代表了解建议、批评和意见的内容，真实表达代表的意愿。代表团提出的，应当经代表团全体代表的过半数同意，由代表团负责人签署。
+
+[第 11 条 · 代表团提出建议、批评和意见 · 查看 Lean 形式化](宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表团提出建议、批评和意见。全体代表过半数同意，且负责人签署。 -/
+def delegationSubmission (total approvals : Nat) (leaderSigned : Bool) : Prop :=
+  total < 2 * approvals ∧ leaderSigned = true
+
+theorem delegation_exact_half_insufficient (approvals : Nat) :
+    ¬ delegationSubmission (2 * approvals) approvals true := by
+  intro h
+  exact Nat.lt_irrefl _ h.1
+
+example : delegationSubmission 9 5 true := by
+  unfold delegationSubmission
+  decide
+example : ¬ delegationSubmission 9 5 false := by
+  unfold delegationSubmission
+  decide
+```
+
+</details>
+
+> 第二十四条　代表建议、批评和意见的办理情况应当自交办之日起三个月内答复代表。涉及面广、处理难度大的建议、批评和意见，经交办机构同意，应当自交办之日起六个月内答复代表。
+
+[第 24 条 · 从交办之日起的答复期限 · 查看 Lean 形式化](宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 从交办之日起的答复期限。通常三个月；涉及面广且处理难度大，并经交办机构同意时，期限为六个月。 -/
+def replyDeadlineMonths (wide difficult approved : Bool) : Nat :=
+  if wide && difficult && approved then 6 else 3
+
+theorem reply_deadline_without_approval (wide difficult : Bool) :
+    replyDeadlineMonths wide difficult false = 3 := by
+  cases wide <;> cases difficult <;> rfl
+
+example : 6 ≤ replyDeadlineMonths true true true := by decide
+example : ¬ 6 ≤ replyDeadlineMonths true false true := by decide
+```
+
+</details>
+
+### [宁夏回族自治区人民代表大会常务委员会人事任免工作条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723b4e29485afd)
+
+索引公布日 2018-04-03，施行日 2018-04-03。
+
+> 第十条　提请常务委员会任命的国家机关工作人员未获通过的，根据工作需要和本人条件，经进一步考察了解后，提名人可以再次提名。再次提名仍未通过的，本届内不得再提名为同一职务的人选。
+
+[第 10 条 · 未获通过后的再次提名 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会人事任免工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未获通过后的再次提名。工作需要、本人条件及进一步考察是再次提名的条件，同届同一职务已有两次未通过时禁止再次提名。 -/
+def mayRenominate (needed suitable examined failedTwice : Bool) : Bool :=
+  needed && suitable && examined && !failedTwice
+
+theorem twoFailuresBarRenomination (needed suitable examined : Bool) :
+    mayRenominate needed suitable examined true = false := by
+  simp [mayRenominate]
+
+example : mayRenominate true true true false = true := by decide
+example : mayRenominate true true false false = false := by decide
+```
+
+</details>
+
+> 第三十四条　表决时常务委员会组成人员可以赞成，可以反对，也可以弃权。
+> 表决须经常务委员会全体组成人员过半数赞成方为通过。
+> 表决结果由会议主持人当场宣布。
+
+[第 34 条 · 常务委员会表决门槛 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会人事任免工作条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常务委员会表决门槛。通过所需赞成票须超过常务委员会全体组成人员半数。 -/
+def votePasses (members yesVotes : Nat) : Prop :=
+  members < 2 * yesVotes
+
+theorem halfDoesNotPass (yesVotes : Nat) :
+    ¬ votePasses (2 * yesVotes) yesVotes := by
+  simp [votePasses]
+
+example : votePasses 10 6 := by unfold votePasses; decide
+example : ¬ votePasses 10 5 := by unfold votePasses; decide
+```
+
+</details>
+
+### [宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c539a2ee77e0)
+
+索引公布日 2021-03-26，施行日 2021-03-26。
+
+> 第三条　列入自治区人大常委会会议议程的地方性法规草案中涉及下列内容，应当将法规草案及其起草、修改的说明等向社会公示，征求意见，但是经自治区人大常委会主任会议决定不公示的除外：
+> （一）涉及全区经济、社会发展重大问题的；
+> （二） 对公民、法人或者其他组织权利、义务有重大影响的；
+> （三）设置行政许可事项或者行政收费项目的；
+> （四）设置行政处罚或者行政强制措施较多的；
+> （五）其他需要广泛听取意见、搜集信息的。
+
+[第 3 条 · 列入会议议程的地方性法规草案的公示条件 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列入会议议程的地方性法规草案的公示条件。五类事项满足其一时原则上应公示征求意见，主任会议决定不公示的除外 -/
+def publicationRequired (onAgenda majorDevelopment majorRights licensingOrFees
+    manySanctionsOrMeasures broadInput withholdingDecision : Bool) : Bool :=
+  onAgenda && (majorDevelopment || majorRights || licensingOrFees ||
+    manySanctionsOrMeasures || broadInput) && !withholdingDecision
+
+theorem withholdingDecisionPreventsDuty (a b c d e f : Bool) :
+    publicationRequired a b c d e f true = false := by
+  simp [publicationRequired]
+
+example : publicationRequired true false false true false false false = true := by decide
+example : publicationRequired true false false true false false true = false := by decide
+example : publicationRequired false false false true false false false = false := by decide
+```
+
+</details>
+
+> 第七条　公示地方性法规草案的载体主要是《宁夏日报》等新闻媒体或者宁夏人大常委会网站。
+> 新闻单位或者宁夏人大常委会网站应当自收到地方性法规草案文本之日起五日内免费刊登、发表。
+
+[第 7 条 · 新闻单位或自治区人大常委会网站收到草案文本后的刊发义务 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新闻单位或自治区人大常委会网站收到草案文本后的刊发义务。按自收文之日起的期限日数检查是否在五日内免费刊发 -/
+def timelyFreePublication (dayFromReceipt : Nat) (published freeOfCharge : Bool) : Bool :=
+  decide (dayFromReceipt ≤ 5) && published && freeOfCharge
+
+theorem publicationAfterDeadlineFails (day : Nat) (published freeOfCharge : Bool)
+    (late : 5 < day) : timelyFreePublication day published freeOfCharge = false := by
+  simp [timelyFreePublication, Nat.not_le.mpr late]
+
+example : timelyFreePublication 5 true true = true := by decide
+example : timelyFreePublication 6 true true = false := by decide
+example : timelyFreePublication 5 true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区人民代表大会常务委员会立法听证条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c53d4c3c7834)
+
+索引公布日 2021-03-26，施行日 2021-03-26。
+
+> 第十一条　听证机构应当在举行立法听证会十五日前发布公告，公布立法听证会的时间、地点、听证内容及陈述人报名的条件、办法等。
+> 立法听证会公告应当在自治区级新闻媒体及网站上刊播。
+
+[第 11 条 · 立法听证会公告 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会立法听证条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法听证会公告。公告须至少提前十五日发布，载明听证时间、地点、内容及陈述人报名条件、办法，并在自治区级新闻媒体及网站刊播。 -/
+def noticeComplies (daysBefore : Nat) (hasRequiredContents media website : Bool) : Bool :=
+  decide (15 ≤ daysBefore) && hasRequiredContents && media && website
+
+theorem short_notice_fails {daysBefore : Nat} (h : daysBefore < 15)
+    (contents media website : Bool) :
+    noticeComplies daysBefore contents media website = false := by
+  simp [noticeComplies, Nat.not_le_of_lt h]
+
+example : noticeComplies 15 true true true = true := by decide
+example : noticeComplies 14 true true true = false := by decide
+example : noticeComplies 15 true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　立法听证会工作人员应当制作书面听证记录。听证记录由主持人、记录人签名并存档备查。
+
+[第 22 条 · 立法听证会书面记录 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会立法听证条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法听证会书面记录。工作人员制作书面记录，由主持人和记录人签名并存档备查。 -/
+def hearingRecordComplies (written chairSigned recorderSigned archived : Bool) : Bool :=
+  written && chairSigned && recorderSigned && archived
+
+theorem missing_recorder_signature_fails (written chairSigned archived : Bool) :
+    hearingRecordComplies written chairSigned false archived = false := by
+  simp [hearingRecordComplies]
+
+example : hearingRecordComplies true true true true = true := by decide
+example : hearingRecordComplies true true false true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区人民代表大会常务委员会组成人员守则](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ec1c08ecb7f2c)
+
+索引公布日 2024-03-26，施行日 2024-03-26。
+
+> 第十三条　常务委员会组成人员应当全程出席常务委员会会议。因病或者其他特殊原因不能出席的，应当通过常务委员会办公厅向秘书长书面请假。
+> 常务委员会办公厅向常务委员会主任或者主持日常工作的副主任报告常务委员会组成人员出席会议的情况和缺席的原因，每年度统计通报常委会组成人员本年度出席常务委员会会议情况。
+
+[第 13 条 · 常委会会议出席和请假 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会组成人员守则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常委会会议出席和请假。不能出席须有因病或其他特殊原因，并经办公厅向秘书长书面请假。 -/
+def attendanceCompliant (fullAttendance illness specialReason writtenViaOfficeToSecretaryGeneral : Bool) : Prop :=
+  fullAttendance = true ∨
+    ((illness = true ∨ specialReason = true) ∧ writtenViaOfficeToSecretaryGeneral = true)
+
+theorem absence_requires_reason_and_written_leave
+    (illness specialReason written : Bool)
+    (h : attendanceCompliant false illness specialReason written) :
+    (illness = true ∨ specialReason = true) ∧ written = true := by
+  rcases h with h | h
+  · cases h
+  · exact h
+
+example : attendanceCompliant false false true true := by
+  exact Or.inr ⟨Or.inr rfl, rfl⟩
+
+example : ¬ attendanceCompliant false true false false := by
+  intro h
+  cases (absence_requires_reason_and_written_leave true false false h).2
+```
+
+</details>
+
+> 第十七条　出席会议的常务委员会组成人员应当履行参加表决的法定职责，并服从依法表决的结果。
+> 会议主持人宣布议案交付表决后，常务委员会组成人员不得再对该议案发表意见，但与表决有关的程序问题除外。
+
+[第 17 条 · 交付表决后的发言 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会组成人员守则.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交付表决后的发言。宣布交付表决后，禁止再对该议案发表非表决程序意见。 -/
+def opinionBarred (voteAnnounced concernsVotingProcedure : Bool) : Bool :=
+  voteAnnounced && !concernsVotingProcedure
+
+theorem voting_procedure_exception :
+    opinionBarred true true = false := rfl
+
+example : opinionBarred true false = true := rfl
+
+example : opinionBarred false false = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff808181822581440182a08f706d354a)
+
+索引公布日 2022-07-29，施行日 2022-09-01。
+
+> 第八条　常务委员会会议有常务委员会全体组成人员的过半数出席，始得举行。
+> 遇有特殊情况，经主任会议决定，常务委员会组成人员可以通过网络视频方式出席会议。
+
+[第 8 条 · 会议出席与开会人数 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议出席与开会人数。全体组成人员过半数出席方能举行会议；特殊情况下经主任会议决定可采用网络视频方式出席。 -/
+def meetingAttendanceSufficient (total attending : Nat)
+    (usesVideo specialCase directorsApproved : Bool) : Prop :=
+  total < 2 * attending ∧
+    (usesVideo = false ∨ (specialCase = true ∧ directorsApproved = true))
+
+theorem halfAttendanceInsufficient (attending : Nat) (usesVideo specialCase approved : Bool) :
+    ¬ meetingAttendanceSufficient (2 * attending) attending usesVideo specialCase approved := by
+  intro h
+  exact (Nat.lt_irrefl _) h.1
+
+example : meetingAttendanceSufficient 30 16 true true true := by
+  unfold meetingAttendanceSufficient
+  decide
+
+example : ¬ meetingAttendanceSufficient 30 16 true true false := by
+  unfold meetingAttendanceSufficient
+  decide
+```
+
+</details>
+
+> 第三十六条　在常务委员会会议期间，常务委员会组成人员五人以上联名，可以向常务委员会书面提出对自治区人民政府及其部门、自治区监察委员会、自治区高级人民法院、自治区人民检察院的质询案。
+> 质询案必须写明质询对象、质询的问题和内容。
+
+[第 36 条 · 会议期间书面提出质询案 · 查看 Lean 形式化](宁夏回族自治区人民代表大会常务委员会议事规则.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议期间书面提出质询案。法定机关是质询对象，五名以上组成人员在会议期间联名书面提出，写明对象、问题和内容。 -/
+def inquiryMayBeFiled (signers : Nat)
+    (duringSession written eligibleTarget statesTarget statesQuestion statesContent : Bool) : Prop :=
+  5 ≤ signers ∧ duringSession = true ∧ written = true ∧ eligibleTarget = true ∧
+    statesTarget = true ∧ statesQuestion = true ∧ statesContent = true
+
+theorem fourSignersInsufficient (session written target identified question content : Bool) :
+    ¬ inquiryMayBeFiled 4 session written target identified question content := by
+  intro h
+  exact (by decide : ¬ 5 ≤ 4) h.1
+
+example : inquiryMayBeFiled 5 true true true true true true := by
+  unfold inquiryMayBeFiled
+  decide
+
+example : ¬ inquiryMayBeFiled 7 true true true true true false := by
+  unfold inquiryMayBeFiled
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区人民武装工作条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283a2598798c)
+
+索引公布日 1999-08-13。
+
+> 第三十五条　乡、镇、街道和企业事业单位，应当把本单位民兵、预备役日常工作所需经费纳入单位年度财务预算和经费开支计划，以保障民兵、预备役工作的开展。
+> 民兵、预备役部队和国防动员委员会举行重大活动所需经费，由各级人民政府和军事机关共同负担解决。
+
+[第 35 条 · 单位日常工作经费的年度安排 · 查看 Lean 形式化](宁夏回族自治区人民武装工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位日常工作经费的年度安排。乡、镇、街道和企业事业单位将日常工作所需经费同时列入年度财务预算和经费开支计划。 -/
+def dailyFundingIncluded (annualBudget spendingPlan : Bool) : Bool :=
+  annualBudget && spendingPlan
+
+theorem annualBudgetAloneInsufficient :
+    dailyFundingIncluded true false = false := rfl
+
+example : dailyFundingIncluded true true = true := rfl
+example : dailyFundingIncluded false true = false := rfl
+```
+
+</details>
+
+> 第四十条　在人民武装工作中做出显著成绩的单位和个人，由县级以上人民政府、军事机关给予表彰、奖励。
+> 对民兵、预备役基层组织和个人的奖励分为嘉奖，记三等功、二等功、一等功，授予荣誉称号。嘉奖由基层人民武装部决定，记三等功、二等功、一等功和授予荣誉称号分别由县（市、市辖区）人民武装部、预备役部队、军分区和宁夏军区会同地方同级人民政府决定。
+
+[第 40 条 · 第一款的表彰、奖励条件 · 查看 Lean 形式化](宁夏回族自治区人民武装工作条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的表彰、奖励条件。县级以上人民政府、军事机关给予作出显著成绩的单位和个人表彰、奖励。 -/
+inductive RecognitionRecipient where
+  | organization
+  | individual
+
+def recognitionEligible (recipient : RecognitionRecipient) (significant : Bool) : Bool :=
+  match recipient with
+  | .organization | .individual => significant
+
+theorem recognitionRequiresSignificantAchievement (recipient : RecognitionRecipient) :
+    recognitionEligible recipient true = true ∧ recognitionEligible recipient false = false := by
+  cases recipient <;> exact ⟨rfl, rfl⟩
+
+example : recognitionEligible .organization true = true := rfl
+example : recognitionEligible .individual false = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区人民调解条例](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f36ce37586424)
+
+索引公布日 2019-11-29，施行日 2020-01-01。
+
+> 第二十三条　人民调解委员会不得受理下列纠纷：
+> （一）法律、法规规定由专门机关管辖处理的；
+> （二）法律、法规禁止采用人民调解方式解决的；
+> （三）仲裁机构、行政机关、司法机关已经受理或者处理，且未告知人民调解委员会进行调解的。
+
+[第 23 条 · 人民调解委员会的纠纷受理 · 查看 Lean 形式化](宁夏回族自治区人民调解条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人民调解委员会的纠纷受理。专属管辖、禁止人民调解、其他机关已受理或处理且未告知进行调解，均构成不予受理事由。 -/
+def disputeAcceptanceBar (reserved prohibited handled notified : Bool) : Bool :=
+  reserved || prohibited || (handled && !notified)
+
+theorem noticeRemovesPriorHandlingBar (reserved prohibited : Bool) :
+    disputeAcceptanceBar reserved prohibited true true = (reserved || prohibited) := by
+  cases reserved <;> cases prohibited <;> rfl
+
+example : disputeAcceptanceBar false false true false = true := by decide
+example : disputeAcceptanceBar false false true true = false := by decide
+```
+
+</details>
+
+> 第二十六条　人民调解员有下列情形之一的，应当自行回避，当事人有权以口头或者书面方式申请回避：
+> （一）是纠纷当事人的；
+> （二）与纠纷当事人有利害关系的；
+> （三）与纠纷当事人有其他关系，可能影响对纠纷公正调解的。
+
+[第 26 条 · 人民调解员回避 · 查看 Lean 形式化](宁夏回族自治区人民调解条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人民调解员回避。调解员是当事人、与当事人有利害关系，或者存在可能影响公正调解的其他关系时，应自行回避。 -/
+def mediatorMustRecuse (isParty hasInterest otherRelationship impartialityRisk : Bool) : Bool :=
+  isParty || hasInterest || (otherRelationship && impartialityRisk)
+
+theorem otherRelationshipNeedsImpartialityRisk (otherRelationship : Bool) :
+    mediatorMustRecuse false false otherRelationship false = false := by
+  cases otherRelationship <;> rfl
+
+example : mediatorMustRecuse false false true true = true := by decide
+example : mediatorMustRecuse false false true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区价格条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282cc6216fee)
+
+索引公布日 2017-07-26，施行日 2017-09-01。
+
+> 第十一条　经营者开展商品或者服务优惠促销活动的，应当在经营场所的显著位置明示优惠促销方式、规则、期限、范围，以及相关限制性条件等内容。
+> 未明示或者隐蔽标识、标识不清的，应当视为无限制性条件。
+
+[第 11 条 · 优惠促销限制条件 · 查看 Lean 形式化](宁夏回族自治区价格条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 优惠促销限制条件。未明示、隐蔽标识或者标识不清的限制条件视为无限制。 -/
+def promotionRestrictionApplies (disclosed hidden clear : Bool) : Bool :=
+  disclosed && !hidden && clear
+
+theorem promotionRestrictionRequiresClearDisplay (disclosed hidden clear : Bool)
+    (h : promotionRestrictionApplies disclosed hidden clear = true) :
+    disclosed = true ∧ hidden = false ∧ clear = true := by
+  cases disclosed <;> cases hidden <;> cases clear <;> simp_all [promotionRestrictionApplies]
+
+example : promotionRestrictionApplies true false true = true := rfl
+example : promotionRestrictionApplies true true true = false := rfl
+example : promotionRestrictionApplies true false false = false := rfl
+example : promotionRestrictionApplies false false true = false := rfl
+```
+
+</details>
+
+> 第十八条　制定、调整政府指导价或者政府定价进行成本监审的，应当核定定价成本，并向社会公开成本监审结论。暂时不具备成本监审条件的项目，可以制定试行价格，试行价格的期限不得超过两年。
+> 成本监审由政府定价机构组织实施，也可以委托第三方实施。
+
+[第 18 条 · 政府指导价或者政府定价的试行价格 · 查看 Lean 形式化](宁夏回族自治区价格条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府指导价或者政府定价的试行价格。暂不具备成本监审条件的项目可制定不超过两年的试行价格。 -/
+def trialPriceAllowed (temporarilyCannotReview : Bool) (termYears : Nat) : Prop :=
+  temporarilyCannotReview = true ∧ termYears ≤ 2
+
+theorem trialPriceTermAtMostTwoYears (temporarilyCannotReview : Bool) (termYears : Nat)
+    (h : trialPriceAllowed temporarilyCannotReview termYears) : termYears ≤ 2 :=
+  h.2
+
+example : trialPriceAllowed true 2 := by unfold trialPriceAllowed; decide
+example : ¬ trialPriceAllowed true 3 := by unfold trialPriceAllowed; decide
+example : ¬ trialPriceAllowed false 2 := by unfold trialPriceAllowed; decide
+```
+
+</details>
+
+### [宁夏回族自治区企业民主管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb48ab0b9e)
+
+索引公布日 2010-12-03，施行日 2011-02-01。
+
+> 第八条　职工有选举和被选举为职工代表大会代表（以下简称职工代表）的权利。
+> 职工代表由职工民主选举产生，可以竞选和连选连任。
+> 选举职工代表可以分选区进行，应当有本选区全体职工三分之二以上参加。候选人应获得参会人员过半数同意方能当选。
+> 职工代表与企业依法解除或终止劳动关系的，其代表资格自行终止。职工代表出现缺额时，原选区应按规定补选。
+
+[第 8 条 · 职工代表分选区选举 · 查看 Lean 形式化](宁夏回族自治区企业民主管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职工代表分选区选举。出席职工达到选区全体职工三分之二，且赞成票超过参会人数半数。 -/
+def districtElection (workers present yesVotes : Nat) : Prop :=
+  2 * workers ≤ 3 * present ∧ present < 2 * yesVotes
+
+theorem districtElectionThresholds {workers present yesVotes : Nat}
+    (elected : districtElection workers present yesVotes) :
+    2 * workers ≤ 3 * present ∧ present < 2 * yesVotes :=
+  elected
+
+example : districtElection 12 8 5 := by unfold districtElection; decide
+example : ¬ districtElection 12 8 4 := by unfold districtElection; decide
+example : ¬ districtElection 12 7 7 := by unfold districtElection; decide
+```
+
+</details>
+
+> 第十四条　职工（代表）大会实行少数服从多数的原则。
+> 职工（代表）大会通过选举和表决的事项应当采取无记名投票方式，并经全体职工（代表）的过半数同意始得通过。
+> 职工（代表）大会依法决定的事项，对企业及企业全体职工具有约束力，非经职工（代表）大会同意不得变更或撤销。
+> 职工（代表）大会通过的决议、决定和提案需要修改时，应当提请职工（代表）大会重新审议、表决。
+
+[第 14 条 · 职工（代表）大会选举和表决 · 查看 Lean 形式化](宁夏回族自治区企业民主管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职工（代表）大会选举和表决。使用无记名投票，并取得全体职工（代表）过半数同意。 -/
+def assemblyVotePasses (secret : Bool) (total yesVotes : Nat) : Prop :=
+  secret = true ∧ total < 2 * yesVotes
+
+theorem exactHalfFails {secret : Bool} {total yesVotes : Nat}
+    (half : total = 2 * yesVotes) : ¬ assemblyVotePasses secret total yesVotes := by
+  intro passed
+  exact (Nat.lt_irrefl _) (half ▸ passed.2)
+
+example : assemblyVotePasses true 12 7 := by unfold assemblyVotePasses; decide
+example : ¬ assemblyVotePasses true 12 6 := by unfold assemblyVotePasses; decide
+example : ¬ assemblyVotePasses false 12 12 := by unfold assemblyVotePasses; decide
+```
+
+</details>
+
+### [宁夏回族自治区优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff808181806420f30180652d9ac8656f)
+
+索引公布日 2022-04-18，施行日 2022-06-01。
+
+> 第三十七条　县级以上人民政府和有关部门应当推行工程建设项目联合测绘、联合审图、联合验收等制度，提高审批时效。经联合审查后，除法律、法规规定外，其他部门不得再进行单项技术审查。
+
+[第 37 条 · 联合审查后的单项技术审查 · 查看 Lean 形式化](宁夏回族自治区优化营商环境条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 联合审查后的单项技术审查。已经联合审查且无法律、法规另行规定时，其他部门不得再进行单项技术审查。 -/
+def repeatTechnicalReviewBar (jointReviewDone statutoryException : Bool) : Bool :=
+  jointReviewDone && !statutoryException
+
+theorem repeatTechnicalReviewBarConditions (jointReviewDone statutoryException : Bool) :
+    repeatTechnicalReviewBar jointReviewDone statutoryException = true ↔
+      jointReviewDone = true ∧ statutoryException = false := by
+  cases jointReviewDone <;> cases statutoryException <;> decide
+
+example : repeatTechnicalReviewBar true false = true := by decide
+example : repeatTechnicalReviewBar true true = false := by decide
+example : repeatTechnicalReviewBar false false = false := by decide
+```
+
+</details>
+
+> 第六十一条　对市场主体违法行为轻微并及时改正，没有造成社会危害后果的，依法不予行政处罚。初次违法且危害后果轻微并及时改正的，依法可以不予行政处罚。
+
+[第 61 条 · 市场主体轻微违法的两类不予行政处罚情形 · 查看 Lean 形式化](宁夏回族自治区优化营商环境条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市场主体轻微违法的两类不予行政处罚情形。轻微违法、及时改正且无社会危害后果的依法不罚；初次违法、危害后果轻微且及时改正的依法可以不罚。 -/
+def mandatoryNoPenalty (minorViolation timelyCorrection noSocialHarm : Bool) : Bool :=
+  minorViolation && timelyCorrection && noSocialHarm
+
+def discretionaryNoPenalty (firstViolation minorHarm timelyCorrection : Bool) : Bool :=
+  firstViolation && minorHarm && timelyCorrection
+
+theorem noPenaltyRequiresPromptCorrection
+    (minorViolation noSocialHarm firstViolation minorHarm timelyCorrection : Bool)
+    (eligible : mandatoryNoPenalty minorViolation timelyCorrection noSocialHarm = true ∨
+      discretionaryNoPenalty firstViolation minorHarm timelyCorrection = true) :
+    timelyCorrection = true := by
+  cases timelyCorrection with
+  | false => simp [mandatoryNoPenalty, discretionaryNoPenalty] at eligible
+  | true => rfl
+
+example : mandatoryNoPenalty true true true = true := by decide
+example : mandatoryNoPenalty true false true = false := by decide
+example : discretionaryNoPenalty true true true = true := by decide
+example : discretionaryNoPenalty false true true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区体育发展条例](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f3ab6ea56a83)
+
+索引公布日 2025-07-31，施行日 2025-10-01。
+
+> 第十九条　学校应当坚持健康第一的教育理念，建立健康知识、基本运动技能与专项运动技能相结合的体育教学模式，提高体育教学质量。
+> 学校必须按照国家有关规定，开齐开足体育课，确保体育课时不被占用，将校内开展的学生课外体育活动纳入教学计划，与体育课教学内容相衔接，保障中小学生每天综合体育活动时间不低于二小时。
+> 幼儿园应当开展适合学前儿童身心特点的体育活动，培养体育兴趣爱好，保证体育活动时间和质量。
+
+[第 19 条 · 中小学生每日综合体育活动时间 · 查看 Lean 形式化](宁夏回族自治区体育发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中小学生每日综合体育活动时间。最低时长按分钟计为120分钟。 -/
+def meetsDailyActivityMinimum (minutes : Nat) : Prop := 120 ≤ minutes
+
+theorem dailyActivityBoundary :
+    meetsDailyActivityMinimum 120 ∧ ¬ meetsDailyActivityMinimum 119 := by
+  unfold meetsDailyActivityMinimum
+  decide
+
+example : meetsDailyActivityMinimum 150 := by
+  unfold meetsDailyActivityMinimum
+  decide
+example : ¬ meetsDailyActivityMinimum 90 := by
+  unfold meetsDailyActivityMinimum
+  decide
+```
+
+</details>
+
+> 第二十二条　县级以上人民政府教育、体育行政部门应当整合各级各类青少年体育赛事，建立分学段、跨区域的青少年体育赛事体系，组织开展校内、校际、跨区域体育比赛。
+> 学校应当每学年至少举办一次全校性的体育运动会。自治区每三年举办一次学生运动会。县（市、区）每年至少举办一次学生运动会。
+
+[第 22 条 · 学校与县（市、区）学生体育赛事 · 查看 Lean 形式化](宁夏回族自治区体育发展条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校与县（市、区）学生体育赛事。学校每学年至少办一次全校运动会，县（市、区）每年至少办一次学生运动会。 -/
+def meetsLocalSchoolGamesMinimum (wholeSchoolGamesPerSchoolYear countyGamesPerYear : Nat) : Prop :=
+  1 ≤ wholeSchoolGamesPerSchoolYear ∧ 1 ≤ countyGamesPerYear
+
+theorem localSchoolGamesMinimum (schoolGames countyGames : Nat)
+    (h : meetsLocalSchoolGamesMinimum schoolGames countyGames) :
+    1 ≤ countyGames ∧ 1 ≤ schoolGames :=
+  ⟨h.2, h.1⟩
+
+example : meetsLocalSchoolGamesMinimum 2 1 := by
+  unfold meetsLocalSchoolGamesMinimum
+  decide
+example : ¬ meetsLocalSchoolGamesMinimum 0 3 := by
+  unfold meetsLocalSchoolGamesMinimum
+  decide
+example : ¬ meetsLocalSchoolGamesMinimum 3 0 := by
+  unfold meetsLocalSchoolGamesMinimum
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区供热条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2a1095cc1b0c)
+
+索引公布日 2025-09-29，施行日 2025-11-01。
+
+> 第十一条　建设单位对供热工程组织竣工验收时，应当书面通知有关供热单位参加。供热工程未经验收或者验收不合格的，不得投入使用。
+> 建设单位应当自供热工程竣工验收合格之日起十五日内，向供热主管部门备案。
+
+[第 11 条 · 第二款备案期限 · 查看 Lean 形式化](宁夏回族自治区供热条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款备案期限。竣工验收合格后十五日内向供热主管部门备案 -/
+def completionFilingCompliant (accepted correctAuthority : Bool) (elapsedDays : Nat) : Bool :=
+  accepted && correctAuthority && decide (elapsedDays ≤ 15)
+
+theorem filingOnDayFifteen :
+    completionFilingCompliant true true 15 = true := by decide
+
+example : completionFilingCompliant true true 16 = false := by decide
+example : completionFilingCompliant true false 10 = false := by decide
+```
+
+</details>
+
+> 第二十五条　供热期内供热单位不得擅自停止供热，但因设备故障或者不可抗力原因停止供热的，供热单位应当及时通知热用户，并立即组织抢修，恢复供热，同时报告供热主管部门。
+> 供热单位连续停止供热七十二小时以上或者一个采暖期累计停止供热七日以上，对采暖费退还有合同约定的，从其约定；无合同约定的，按照停止供热天数采暖费的二倍向热用户退还采暖费；造成损失的，依法承担赔偿责任。
+
+[第 25 条 · 第二款无约定采暖费退还 · 查看 Lean 形式化](宁夏回族自治区供热条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款无约定采暖费退还。连续停热满七十二小时或一个采暖期累计停热满七日且无退款约定的，按停热天数采暖费的二倍退款 -/
+def statutoryHeatingRefund (continuousHours seasonalDays : Nat)
+    (contractTerms : Bool) (outageCharges : Nat) : Option Nat :=
+  if (decide (72 ≤ continuousHours) || decide (7 ≤ seasonalDays)) && !contractTerms
+  then some (2 * outageCharges)
+  else none
+
+theorem cumulativeOutageQualifies (charges : Nat) :
+    statutoryHeatingRefund 71 7 false charges = some (2 * charges) := by rfl
+
+example : statutoryHeatingRefund 72 3 false 85 = some 170 := by decide
+example : statutoryHeatingRefund 71 6 false 85 = none := by decide
+example : statutoryHeatingRefund 72 7 true 85 = none := by decide
+```
+
+</details>
+
+### [宁夏回族自治区供用电条例](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eabbefbe81cb9)
+
+索引公布日 2019-09-27，施行日 2019-09-27。
+
+> 第十五条　与供电企业签订供用电合同的用户转让合同中约定的权利义务的，应当与供电企业签订变更合同。未签订变更合同的，由原用户承担权利义务。
+
+[第 15 条 · 供用电合同权利义务转让后的变更及原用户责任 · 查看 Lean 形式化](宁夏回族自治区供用电条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 供用电合同权利义务转让后的变更及原用户责任。已经签订供用电合同的用户转让约定的权利义务时，须与供电企业签订变更合同。未签订变更合同的，权利义务由原用户承担。 -/
+def OriginalUserRetains (signed transferred amended : Bool) : Prop :=
+  signed = true ∧ transferred = true ∧ amended = false
+
+theorem original_user_retains_without_amendment {signed transferred amended : Bool}
+    (contract : signed = true) (transfer : transferred = true)
+    (noAmendment : amended = false) :
+    OriginalUserRetains signed transferred amended :=
+  ⟨contract, transfer, noAmendment⟩
+
+example : OriginalUserRetains true true false := by
+  unfold OriginalUserRetains
+  decide
+
+example : ¬ OriginalUserRetains true true true := by
+  unfold OriginalUserRetains
+  decide
+```
+
+</details>
+
+> 第三十六条　用户对供电需求、供电质量、计量装置的记录、电价执行、电费收取、用电检查等有异议的，有权向供电企业查询；供电企业应当自受理查询之日起七日内答复。逾期不答复或者对答复有异议的，用户可以向电力、市场监督管理等行政主管部门投诉，有关部门应当受理。
+
+[第 36 条 · 用户异议查询的七日期限及投诉条件 · 查看 Lean 形式化](宁夏回族自治区供用电条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用户异议查询的七日期限及投诉条件。用户向供电企业查询后，自受理之日起七日内应当答复。逾期未答复或者用户对答复有异议时，用户可以向有关行政主管部门投诉。模型以受理和本条列举的异议事项为前提。 -/
+def MayComplainAfterInquiry (elapsedDays : Nat) (replyReceived replyDisputed : Bool) : Prop :=
+  (7 < elapsedDays ∧ replyReceived = false) ∨
+    (replyReceived = true ∧ replyDisputed = true)
+
+theorem complaint_after_unanswered_deadline {elapsedDays : Nat}
+    (late : 7 < elapsedDays) :
+    MayComplainAfterInquiry elapsedDays false false :=
+  Or.inl ⟨late, rfl⟩
+
+example : MayComplainAfterInquiry 8 false false := by
+  unfold MayComplainAfterInquiry
+  decide
+
+example : ¬ MayComplainAfterInquiry 7 false false := by
+  unfold MayComplainAfterInquiry
+  decide
+
+example : MayComplainAfterInquiry 3 true true := by
+  unfold MayComplainAfterInquiry
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区促进科技成果转化条例](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae13016652c82be502a8)
+
+索引公布日 2018-09-14，施行日 2018-11-01。
+
+> 第十四条　利用财政资金资助的应用类科技项目，应当在项目完成后一年内实施转化。逾期未实施转化的，组织实施该项目的政府有关部门、管理机构可以授权他人实施成果转化，成果研发团队或者完成人拥有优先转化权。
+
+[第 14 条 · 财政资助应用类项目逾期转化 · 查看 Lean 形式化](宁夏回族自治区促进科技成果转化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政资助应用类项目逾期转化。财政资助的应用类项目完成满一年且仍未转化时，组织实施机关可授权他人转化。模型以一年期限是否已经届满为输入。 -/
+def mayAuthorizeThirdParty (publiclyFunded applied deadlineExpired convertedByDeadline : Bool) : Bool :=
+  publiclyFunded && applied && deadlineExpired && !convertedByDeadline
+
+theorem thirdPartyAuthorizationConditions (publiclyFunded applied deadlineExpired convertedByDeadline : Bool) :
+    mayAuthorizeThirdParty publiclyFunded applied deadlineExpired convertedByDeadline = true ↔
+      publiclyFunded = true ∧ applied = true ∧ deadlineExpired = true ∧ convertedByDeadline = false := by
+  cases publiclyFunded <;> cases applied <;> cases deadlineExpired <;> cases convertedByDeadline <;> decide
+
+example : mayAuthorizeThirdParty true true true false = true := by decide
+example : mayAuthorizeThirdParty true true true true = false := by decide
+example : mayAuthorizeThirdParty true true false false = false := by decide
+```
+
+</details>
+
+> 第四十二条　在科技成果转化活动中骗取奖励和荣誉称号、诈骗钱财、非法牟利的，由县级以上人民政府科学技术行政部门或者其他有关部门依照管理职责责令改正，对相关单位和个人予以通报批评，取消该奖励和荣誉称号，处以一万元以上十万元以下的罚款；有违法所得的，没收违法所得，并处违法所得一倍以上三倍以下的罚款；给他人造成经济损失的，依法承担民事赔偿责任；构成犯罪的，依法追究刑事责任。
+
+[第 42 条 · 违法所得倍数罚款 · 查看 Lean 形式化](宁夏回族自治区促进科技成果转化条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法所得倍数罚款。已构成本条规定的违法且存在违法所得时，另处所得一至三倍罚款。以同一最小货币单位计量。 -/
+def gainFineInRange (coveredViolation : Bool) (gain fine : Nat) : Bool :=
+  coveredViolation && decide (0 < gain ∧ gain ≤ fine ∧ fine ≤ 3 * gain)
+
+theorem gainFineUpperEndpoint (gain : Nat) (positive : 0 < gain) :
+    gainFineInRange true gain (3 * gain) = true := by
+  have lower : gain ≤ 3 * gain := by omega
+  simp [gainFineInRange, positive, lower]
+
+example : gainFineInRange true 15000 45000 = true := by decide
+example : gainFineInRange true 15000 45001 = false := by decide
+example : gainFineInRange true 0 0 = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区保护消费者合法权益条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c55be09979d5)
+
+索引公布日 2021-03-26，施行日 2021-03-26。
+
+> 第十五条　从事供电、供水、供热、供气的经营者，应当严格按照计量标准、价格收取费用，定期对设备进行检查维护，保证设备正常使用。不得限定消费者向其指定的经营者购买商品；不得擅自增加收费项目或者提高收费标准；不得强制消费者代收费用。
+> 因计量不准或者不按规定标准而多收的费用，应当退还消费者。因所供电、水、热、气的质量不合格而造成消费者财产损失和人身损害的，应当赔偿消费者的损失。
+
+[第 15 条 · 供电、供水、供热、供气多收费退还 · 查看 Lean 形式化](宁夏回族自治区保护消费者合法权益条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 供电、供水、供热、供气多收费退还。计量不准或不按规定标准导致多收费用的，退还消费者。 -/
+def utilityRefundDue (overcharged inaccurateMeasurement departedFromStandard : Bool) : Bool :=
+  overcharged && (inaccurateMeasurement || departedFromStandard)
+
+theorem noUtilityRefundWithoutOvercharge (measurement standard : Bool) :
+    utilityRefundDue false measurement standard = false := by
+  rfl
+
+example : utilityRefundDue true false true = true := by decide
+example : utilityRefundDue false true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　县级以上人民政府及有关部门应当支持消费者协会和其他消费者组织开展工作。为消费者协会提供必要的经费和工作条件，保障其职责的正常履行。
+> 对消费者协会提出的查询，有关部门应当在15日内作出答复；拒不答复的，消费者协会可向有关部门的本级人民政府或者上级机关报告，也可向社会披露。
+
+[第 24 条 · 有关部门答复消费者协会查询 · 查看 Lean 形式化](宁夏回族自治区保护消费者合法权益条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关部门答复消费者协会查询。有关部门应在十五日内答复消费者协会查询。 -/
+def associationReplyTimely (elapsedDays : Nat) : Prop :=
+  elapsedDays ≤ 15
+
+theorem associationReplyDeadlineBoundary :
+    associationReplyTimely 15 ∧ ¬ associationReplyTimely 16 := by
+  unfold associationReplyTimely
+  decide
+
+example : associationReplyTimely 14 := by unfold associationReplyTimely; decide
+example : ¬ associationReplyTimely 20 := by unfold associationReplyTimely; decide
+```
+
+</details>
+
+### [宁夏回族自治区全民阅读促进条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ffa740462877)
+
+索引公布日 2020-11-25，施行日 2021-01-01。
+
+> 第十一条　公共图书馆应当通过开展公益性讲座、阅读指导、读书交流、演讲诵读、图书互换共享等活动，推广全民阅读。
+> 全民阅读公共服务设施管理单位应当向社会公布其服务项目、开放时间等，并按照国家和自治区有关规定，向公众免费开放。鼓励全民阅读公共服务设施在法定节假日、公休日期间适当延长开放时间，保障公众的阅读需求。
+
+[第 11 条 · 全民阅读公共服务设施的管理单位 · 查看 Lean 形式化](宁夏回族自治区全民阅读促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全民阅读公共服务设施的管理单位。向社会公布服务项目和开放时间，并按有关规定免费向公众开放。 -/
+def readingFacilityAccess (servicesPublished hoursPublished freeAccess : Bool) : Bool :=
+  servicesPublished && hoursPublished && freeAccess
+
+theorem freeAccessRequiredDespiteDisclosure (freeAccess : Bool) :
+    readingFacilityAccess true true freeAccess = freeAccess := rfl
+
+example : readingFacilityAccess true true true = true := by decide
+example : readingFacilityAccess true true false = false := by decide
+example : readingFacilityAccess true false true = false := by decide
+```
+
+</details>
+
+> 第二十九条　任何单位和个人不得侵占、损坏或者擅自拆除全民阅读公共服务设施，不得擅自改变全民阅读公共服务设施的功能和用途。
+> 因城乡建设确需拆除全民阅读公共服务设施或者改变其功能、用途的，应当不低于原有的规模和标准重建、改建。
+
+[第 29 条 · 城乡建设确需拆除全民阅读公共服务设施或者改变其功能、用途时的重建、改建要求 · 查看 Lean 形式化](宁夏回族自治区全民阅读促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城乡建设确需拆除全民阅读公共服务设施或者改变其功能、用途时的重建、改建要求。重建或改建的规模和标准分别不得低于原有水平。模型以自然数表示可比较的规模与标准等级。 -/
+def readingFacilityReplacement
+    (originalSize originalStandard replacementSize replacementStandard : Nat) : Prop :=
+  originalSize ≤ replacementSize ∧ originalStandard ≤ replacementStandard
+
+theorem replacementMustMeetBothMinimums
+    (originalSize originalStandard replacementSize replacementStandard : Nat)
+    (belowMinimum : replacementSize < originalSize ∨ replacementStandard < originalStandard) :
+    ¬ readingFacilityReplacement originalSize originalStandard replacementSize replacementStandard := by
+  intro meets
+  rcases belowMinimum with size | standard
+  · exact (Nat.not_lt_of_ge meets.1) size
+  · exact (Nat.not_lt_of_ge meets.2) standard
+
+example : readingFacilityReplacement 100 3 100 4 := by
+  unfold readingFacilityReplacement
+  decide
+example : ¬ readingFacilityReplacement 100 3 200 2 := by
+  unfold readingFacilityReplacement
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区公共文化服务保障条例](https://flk.npc.gov.cn/detail?id=ff808181822581440182a0a821383a23)
+
+索引公布日 2022-07-29，施行日 2022-09-01。
+
+> 第十六条　任何单位和个人不得侵占、挪用、擅自拆除公共文化设施，不得擅自改变公共文化设施的功能、用途或者妨碍其正常运行，不得将公共文化设施用于与公共文化服务无关的商业经营活动。
+> 因城乡建设确需拆除公共文化设施或者改变其功能、用途的，应当依法重建、改建，并坚持先建设后拆除或者建设拆除同时进行。建设拆除同时进行的，所在地县级以上人民政府及其有关部门应当合理安排过渡性公共文化设施，保证公共文化服务不间断。
+
+[第 16 条 · 因城乡建设确需拆除公共文化设施的情形 · 查看 Lean 形式化](宁夏回族自治区公共文化服务保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 因城乡建设确需拆除公共文化设施的情形。依法重建或改建，须先建设后拆除，或同时进行且安排过渡设施以保证服务不间断 -/
+def removalMeetsRequirements (lawfulRebuildOrAdapt buildFirst simultaneous interim uninterrupted : Bool) : Bool :=
+  lawfulRebuildOrAdapt && (buildFirst || (simultaneous && interim && uninterrupted))
+
+theorem simultaneousRemovalNeedsInterimFacility :
+    removalMeetsRequirements true false true false true = false := by decide
+
+example : removalMeetsRequirements true false true true true = true := by decide
+example : removalMeetsRequirements true false true true false = false := by decide
+example : removalMeetsRequirements true true false false false = true := by decide
+```
+
+</details>
+
+> 第二十五条　公共文化设施应当根据其功能、特点，按照国家和自治区有关规定向公众免费或者优惠开放。
+> 公共文化设施开放收取费用的，应当每月定期向中小学生免费开放，并按照国家和自治区有关规定对未成年人、老年人、现（退）役军人、消防救援人员、残疾人等免费或者优惠开放。
+
+[第 25 条 · 收费开放的公共文化设施 · 查看 Lean 形式化](宁夏回族自治区公共文化服务保障条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收费开放的公共文化设施。每月定期向中小学生免费开放，并依规定向规定群体免费或优惠开放 -/
+def paidOpeningMeetsRequirements (monthlyFreeForStudents freeOrDiscountedForProtectedGroups : Bool) : Bool :=
+  monthlyFreeForStudents && freeOrDiscountedForProtectedGroups
+
+theorem paidFacilityNeedsMonthlyFreeStudentAccess (groupAccess : Bool) :
+    paidOpeningMeetsRequirements false groupAccess = false := by rfl
+
+example : paidOpeningMeetsRequirements true true = true := by decide
+example : paidOpeningMeetsRequirements true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区公安机关警务辅助人员条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175405d3dd9136e)
+
+索引公布日 2020-09-27，施行日 2021-01-01。
+
+> 第十七条　自治区公安机关应当会同同级人力资源社会保障、财政部门核定全区辅警薪酬标准，报自治区人民政府批准后实施。
+> 辅警薪酬标准实行动态调整机制。
+
+[第 17 条 · 限全区辅警薪酬标准的核定和实施程序。 · 查看 Lean 形式化](宁夏回族自治区公安机关警务辅助人员条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限全区辅警薪酬标准的核定和实施程序。。核定由自治区公安机关会同同级人社、财政部门进行，实施以前须经自治区人民政府批准。 -/
+def salaryImplementation (jointReview laborFinanceReview approved : Bool) : Bool :=
+  jointReview && laborFinanceReview && approved
+
+theorem salaryImplementationRequiresApproval (approved : Bool) :
+    salaryImplementation true true approved = approved := by
+  cases approved <;> rfl
+
+example : salaryImplementation true true true = true := rfl
+example : salaryImplementation true true false = false := rfl
+```
+
+</details>
+
+> 第十九条　辅警和其所在的公安机关应当依法参加基本养老、医疗、工伤、失业、生育等社会保险，缴存住房公积金。
+> 公安机关应当为辅警办理人身意外伤害保险，定期组织辅警参加健康检查。
+> 辅警享有的假期和其他相关待遇，执行国家和自治区有关规定。
+
+[第 19 条 · 限第一款所列基本社会保险与住房公积金事项。 · 查看 Lean 形式化](宁夏回族自治区公安机关警务辅助人员条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限第一款所列基本社会保险与住房公积金事项。。所列五项基本社会保险均应依法参加，并应缴存住房公积金。 -/
+structure Benefits where
+  pension : Bool
+  medical : Bool
+  injury : Bool
+  unemployment : Bool
+  maternity : Bool
+  housingFund : Bool
+
+def listedBenefitsSatisfied (benefits : Benefits) : Bool :=
+  benefits.pension && benefits.medical && benefits.injury &&
+    benefits.unemployment && benefits.maternity && benefits.housingFund
+
+theorem housingContributionDoesNotReplaceInjuryInsurance (injury : Bool) :
+    listedBenefitsSatisfied ⟨true, true, injury, true, true, true⟩ = injury := by
+  cases injury <;> rfl
+
+example : listedBenefitsSatisfied ⟨true, true, true, true, true, true⟩ = true := rfl
+example : listedBenefitsSatisfied ⟨true, true, false, true, true, true⟩ = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区公民举报保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127de897e1d51)
+
+索引公布日 1991-12-28。
+
+> 第七条　各级举报机构应在接到举报后的十五日内做出处理决定。属于举报机构受理范围，举报事实基本清楚的署名举报，告知举报人予以受理；不属举报机构受理范围的，告知举报人向有管辖权的单位投诉，也可经举报人同意转办。
+> 属于举报机构受理范围，举报事实基本清楚的匿名举报，应及时办理。
+
+[第 7 条 · 署名举报的受理告知 · 查看 Lean 形式化](宁夏回族自治区公民举报保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 署名举报的受理告知。处理决定以接到举报后十五日内为限，对属受理范围、事实基本清楚的署名举报告知予以受理。 -/
+def timelyNamedAcceptance (days : Nat) (inScope clearFacts signed : Bool) : Prop :=
+  days ≤ 15 ∧ inScope = true ∧ clearFacts = true ∧ signed = true
+
+theorem timelyNamedAcceptanceConditions (days : Nat) (inScope clearFacts signed : Bool)
+    (h : timelyNamedAcceptance days inScope clearFacts signed) :
+    days ≤ 15 ∧ inScope = true :=
+  ⟨h.1, h.2.1⟩
+
+example : timelyNamedAcceptance 15 true true true := by
+  unfold timelyNamedAcceptance
+  decide
+
+example : ¬ timelyNamedAcceptance 16 true true true := by
+  unfold timelyNamedAcceptance
+  decide
+
+example : ¬ timelyNamedAcceptance 15 true true false := by
+  unfold timelyNamedAcceptance
+  decide
+```
+
+</details>
+
+> 第九条　举报人对举报案件处理结果有异议的，可在接到答复后十五日内，向办案单位申请复议。办案单位应在接到复议申请后的一个月内，将复议结果告知举报人。
+
+[第 9 条 · 举报处理结果复议申请与复议结果告知期限 · 查看 Lean 形式化](宁夏回族自治区公民举报保护条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报处理结果复议申请与复议结果告知期限。举报人对处理结果有异议的，可在接到答复后十五日内向办案单位申请复议；办案单位应自收到申请起一个月内告知结果。 -/
+def complaintReviewTimely (disagrees : Bool) (daysFromReply monthsFromApplication : Nat) :
+    Prop :=
+  disagrees = true ∧ daysFromReply ≤ 15 ∧ monthsFromApplication ≤ 1
+
+theorem reviewNoticeWithinOneMonth (disagrees : Bool) (days months : Nat)
+    (h : complaintReviewTimely disagrees days months) : months ≤ 1 :=
+  h.2.2
+
+example : complaintReviewTimely true 15 1 := by
+  unfold complaintReviewTimely
+  decide
+
+example : ¬ complaintReviewTimely true 16 1 := by
+  unfold complaintReviewTimely
+  decide
+
+example : ¬ complaintReviewTimely true 15 2 := by
+  unfold complaintReviewTimely
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区公证条例](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c6d5669b84557)
+
+索引公布日 2021-09-24，施行日 2021-11-01。
+
+> 第二十六条　公证机构收到当事人提出的公证申请后，应当当场决定是否受理。当事人提交的证明材料不齐全或者不符合法定情形的，公证机构应当在三个工作日内一次性告知当事人需要补充的全部材料内容；逾期不告知的，自收到申请材料之日起即为受理。不予受理的，应当说明理由并书面告知当事人。
+> 凡是能够通过有效证照证明或者部门间信息共享核验的证明材料，公证机构不得让当事人重复提供。
+
+[第 26 条 · 证明材料补正告知 · 查看 Lean 形式化](宁夏回族自治区公证条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 证明材料补正告知。材料不齐全或不符合法定情形时，三个工作日内未一次性告知全部需补充材料内容的，自收到申请材料之日起视为受理。 -/
+def deemedAcceptedFromReceipt (complete conforms timelyFullNotice : Bool) : Bool :=
+  (!complete || !conforms) && !timelyFullNotice
+
+theorem completeMaterialsDoNotTriggerDeemedAcceptance (notice : Bool) :
+    deemedAcceptedFromReceipt true true notice = false := rfl
+
+example : deemedAcceptedFromReceipt true false false = true := by decide
+example : deemedAcceptedFromReceipt false true true = false := by decide
+```
+
+</details>
+
+> 第三十条　公证机构经审查，认为当事人提供的证明材料真实、合法、充分，申请公证的事项真实、合法的，应当自受理公证申请之日起十五个工作日内出具公证书。但是，因不可抗力、补充证明材料或者需要核实有关情况的，所需时间不计算在期限内，并应当及时告知当事人或者其代理人。
+
+[第 30 条 · 符合出证条件的公证申请 · 查看 Lean 形式化](宁夏回族自治区公证条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 符合出证条件的公证申请。证明材料真实、合法且充分，公证事项真实、合法时，以自受理日起十五个工作日为出证期限，法定事由所需时间不计入。 -/
+def issuanceRequired (evidenceTrue evidenceLawful sufficient matterTrue matterLawful : Bool) : Bool :=
+  evidenceTrue && evidenceLawful && sufficient && matterTrue && matterLawful
+
+def meetsIssuanceDeadline (elapsed excluded : Nat) : Prop :=
+  elapsed - excluded ≤ 15
+
+theorem issuanceAtAdjustedDeadline (excluded : Nat) :
+    meetsIssuanceDeadline (excluded + 15) excluded := by
+  unfold meetsIssuanceDeadline
+  omega
+
+example : issuanceRequired true true true true true = true ∧
+    meetsIssuanceDeadline 19 4 := by
+  unfold meetsIssuanceDeadline
+  decide
+
+example : issuanceRequired true true false true true = false ∧
+    ¬ meetsIssuanceDeadline 20 4 := by
+  unfold meetsIssuanceDeadline
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区公路路政管理条例](https://flk.npc.gov.cn/detail?id=ff80808172b5fee801730d91e28f2645)
+
+索引公布日 2020-06-09，施行日 2020-06-09。
+
+> 第二十八条　本条例所称公路两侧建筑控制区是指公路用地外缘以外一定距离的区域，其距离的标准是：
+> （一）高速公路和一级公路不少于三十米；
+> （二）国道不少于二十米；
+> （三）省道不少于十五米；
+> （四）县道不少于十米；
+> （五）乡道不少于五米。
+> 建筑控制区划定后，县级以上人民政府交通运输主管部门应当设置标桩、界桩。
+
+[第 28 条 · 第一款 · 查看 Lean 形式化](宁夏回族自治区公路路政管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。按公路类别确定建筑控制区从公路用地外缘起算的最低距离。 -/
+inductive RoadCategory where
+  | expresswayOrFirstClass | national | provincial | county | township
+
+def controlZoneMinimumMetres : RoadCategory → Nat
+  | .expresswayOrFirstClass => 30
+  | .national => 20
+  | .provincial => 15
+  | .county => 10
+  | .township => 5
+
+def meetsControlZoneMinimum (category : RoadCategory) (metres : Nat) : Prop :=
+  controlZoneMinimumMetres category ≤ metres
+
+theorem firstClassMinimumExceedsNationalByTen :
+    controlZoneMinimumMetres .expresswayOrFirstClass =
+      controlZoneMinimumMetres .national + 10 := rfl
+
+example : meetsControlZoneMinimum .provincial 15 := by
+  unfold meetsControlZoneMinimum controlZoneMinimumMetres
+  decide
+example : ¬ meetsControlZoneMinimum .provincial 14 := by
+  unfold meetsControlZoneMinimum controlZoneMinimumMetres
+  decide
+```
+
+</details>
+
+> 第三十三条　在公路两侧的建筑物与公路路肩边缘之间填土打地坪的，应当报交通运输主管部门批准，并负责重建公路排水设施，其地坪标高必须低于公路路肩三十厘米以上。对公路路产造成损失的，应当给予补偿。
+
+[第 33 条 · 地坪施工条件及路产损失补偿 · 查看 Lean 形式化](宁夏回族自治区公路路政管理条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地坪施工条件及路产损失补偿。在建筑物与路肩边缘之间填土打地坪应经批准、重建排水设施，地坪较路肩低至少三十厘米。造成路产损失时还须补偿。 -/
+def compliesWithGradingRules (approved drainageRebuilt roadPropertyLoss compensated : Prop)
+    (belowShoulderCm : Nat) : Prop :=
+  approved ∧ drainageRebuilt ∧ 30 ≤ belowShoulderCm ∧ (roadPropertyLoss → compensated)
+
+theorem lossRequiresCompensation (approved rebuilt loss compensated : Prop) (depth : Nat)
+    (h : compliesWithGradingRules approved rebuilt loss compensated depth)
+    (damaged : loss) : compensated :=
+  h.2.2.2 damaged
+
+example : compliesWithGradingRules True True False False 30 := by
+  unfold compliesWithGradingRules
+  decide
+example : ¬ compliesWithGradingRules True True True False 30 := by
+  unfold compliesWithGradingRules
+  decide
+example : ¬ compliesWithGradingRules True True True True 29 := by
+  unfold compliesWithGradingRules
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15d72597470ba)
+
+索引公布日 2026-09-24，施行日 2026-09-24。
+
+> 第四条　自然保护区所在地的县级以上人民政府应当加强对自然保护区建设的统筹协调，完善支持自然保护区建设的政策措施，将自然保护区建设纳入国民经济和社会发展相关规划。
+
+[第 4 条 · 保护区建设规划 · 查看 Lean 形式化](宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护区建设规划。所在地县级以上人民政府应当统筹协调、完善支持措施并纳入相关规划。 -/
+def reservePlanningCompliant (inJurisdiction countyOrAbove coordinated support planned : Bool) : Bool :=
+  !(inJurisdiction && countyOrAbove) || (coordinated && support && planned)
+
+theorem planningRequiresAllMeasures (coordinated support planned : Bool) :
+    reservePlanningCompliant true true coordinated support planned =
+      (coordinated && support && planned) := by
+  rfl
+
+example : reservePlanningCompliant true true true true true = true := by decide
+example : reservePlanningCompliant true true true false true = false := by decide
+```
+
+</details>
+
+> 第十六条　当事人对行政处罚不服的，可以依法申请行政复议或者提起行政诉讼。
+
+[第 16 条 · 行政处罚救济 · 查看 Lean 形式化](宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚救济。当事人对行政处罚不服的，可以依法申请行政复议或者提起行政诉讼。 -/
+def reservePenaltyRemedy (party contestsPenalty lawfulReview lawfulLitigation : Bool) : Bool :=
+  party && contestsPenalty && (lawfulReview || lawfulLitigation)
+
+theorem eitherLawfulRemedySuffices (lawfulReview lawfulLitigation : Bool) :
+    reservePenaltyRemedy true true lawfulReview lawfulLitigation =
+      (lawfulReview || lawfulLitigation) := by
+  rfl
+
+example : reservePenaltyRemedy true true false true = true := by decide
+example : reservePenaltyRemedy true true true false = true := by decide
+example : reservePenaltyRemedy false true true true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区养老服务促进条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e20c4d20f9)
+
+索引公布日 2016-11-30，施行日 2017-01-01。
+
+> 第二十三条　养老机构应当依法设立。
+> 养老机构因暂停或者终止养老服务的，应当提前六十日向民政部门提交老年人安置方案。民政部门、养老机构所在社区，应当协调监督做好相关事宜。
+
+[第 23 条 · 第二款前句 · 查看 Lean 形式化](宁夏回族自治区养老服务促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款前句。暂停或者终止养老服务的养老机构应提前至少六十日向民政部门提交安置方案。 -/
+def placementPlanTimely (suspending terminating submittedToCivilAffairs : Bool)
+    (daysBefore : Nat) : Prop :=
+  suspending = true ∨ terminating = true →
+    submittedToCivilAffairs = true ∧ 60 ≤ daysBefore
+
+theorem placementDeadlineSameForSuspensionAndTermination (filed : Bool) (days : Nat) :
+    placementPlanTimely true false filed days ↔ placementPlanTimely false true filed days := by
+  simp [placementPlanTimely]
+
+example : placementPlanTimely true false true 60 := by
+  simp [placementPlanTimely]
+
+example : ¬ placementPlanTimely false true true 59 := by
+  simp [placementPlanTimely]
+```
+
+</details>
+
+> 第三十一条　自治区财政应当每年统筹安排一定资金，用于养老服务设施建设和养老服务工作。
+> 对符合条件的养老机构及其他养老服务组织，县级以上人民政府应当给予建设补贴和运营补贴。
+> 县级以上人民政府本级福利彩票公益金的百分之五十以上应当用于发展养老服务业。
+
+[第 31 条 · 第三款 · 查看 Lean 形式化](宁夏回族自治区养老服务促进条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款。县级以上人民政府本级福利彩票公益金用于发展养老服务业的比例至少为百分之五十。 -/
+def eldercareFundingFloorMet (total allocated : Nat) : Prop :=
+  total ≤ 2 * allocated
+
+theorem eldercareFundingFloorMonotone {total allocated increased : Nat}
+    (funded : eldercareFundingFloorMet total allocated) (more : allocated ≤ increased) :
+    eldercareFundingFloorMet total increased :=
+  Nat.le_trans funded (Nat.mul_le_mul_left 2 more)
+
+example : eldercareFundingFloorMet 100 50 := by
+  unfold eldercareFundingFloorMet
+  decide
+
+example : ¬ eldercareFundingFloorMet 101 50 := by
+  unfold eldercareFundingFloorMet
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区农业机械化促进条例](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eab9ccf541ae0)
+
+索引公布日 2019-09-27，施行日 2019-09-27。
+
+> 第二十六条　县级以上人民政府应当安排农机购置补贴专项资金，对农民和农业生产经营组织购买国家和自治区支持推广的具有先进性适用性的农业机械给予补贴。
+
+[第 26 条 · 农机购置补贴对象 · 查看 Lean 形式化](宁夏回族自治区农业机械化促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农机购置补贴对象。农民或农业生产经营组织购买国家和自治区支持推广的先进适用农机，属于本条补贴对象。 -/
+def purchaseSubsidyEligible (farmer operator nationalSupport regionalSupport advanced applicable : Bool) : Bool :=
+  (farmer || operator) && nationalSupport && regionalSupport && advanced && applicable
+
+theorem purchaseSubsidyRequiresBothSupports (farmer operator nationalSupport regionalSupport advanced applicable : Bool)
+    (eligible : purchaseSubsidyEligible farmer operator nationalSupport regionalSupport advanced applicable = true) :
+    nationalSupport = true ∧ regionalSupport = true := by
+  simp [purchaseSubsidyEligible, Bool.and_eq_true] at eligible
+  exact ⟨eligible.1.1.1.2, eligible.1.1.2⟩
+
+example : purchaseSubsidyEligible false true true true true true = true := by decide
+example : purchaseSubsidyEligible true false true false true true = false := by decide
+```
+
+</details>
+
+> 第二十七条　国家投资购置的大中型农业机械变卖、报废，应当按规定报批。变卖、报废所得的资金应当用于购买、更新农业机械及其设备，不得挪用。
+> 农村集体经济组织所有的大中型农业机械变卖、报废所得资金的使用，应当经农村集体经济组织全体成员或者成员代表会集体决定。
+
+[第 27 条 · 农村集体所有大中型农机处置所得的使用 · 查看 Lean 形式化](宁夏回族自治区农业机械化促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村集体所有大中型农机处置所得的使用。使用变卖或报废所得资金，应经全体成员或者成员代表会集体决定。 -/
+def collectiveProceedsUseApproved (allMembers representativeMeeting : Bool) : Bool :=
+  allMembers || representativeMeeting
+
+theorem collectiveProceedsRequireDecision (allMembers representativeMeeting : Bool)
+    (approved : collectiveProceedsUseApproved allMembers representativeMeeting = true) :
+    allMembers = true ∨ representativeMeeting = true := by
+  simpa [collectiveProceedsUseApproved, Bool.or_eq_true] using approved
+
+example : collectiveProceedsUseApproved false true = true := by decide
+example : collectiveProceedsUseApproved false false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区农业机械安全监督管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128445a1e03c9)
+
+索引公布日 2011-01-07，施行日 2011-03-01。
+
+> 第四条　县级以上人民政府应当保障农业机械安全监督管理的技术装备、宣传教育和基础设施建设的财政投入，将农业机械安全监督管理经费列入本级财政预算。
+> 县级以上人民政府应当对农民购买农业机械给予补贴，对农业机械登记、检验以及使用操作的培训、考试、审验等实行免费管理。
+
+[第 4 条 · 第一款财政投入和经费预算 · 查看 Lean 形式化](宁夏回族自治区农业机械安全监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款财政投入和经费预算。技术装备、宣传教育与基础设施均应有财政投入，监管经费应列入本级预算。 -/
+def agriculturalFundingCompliant (equipment education infrastructure budgeted : Bool) : Bool :=
+  equipment && education && infrastructure && budgeted
+
+theorem agriculturalBudgetRequired (equipment education infrastructure : Bool) :
+    agriculturalFundingCompliant equipment education infrastructure false = false := by
+  cases equipment <;> cases education <;> cases infrastructure <;> rfl
+
+example : agriculturalFundingCompliant true true true true = true := by decide
+example : agriculturalFundingCompliant true false true true = false := by decide
+```
+
+</details>
+
+> 第二十六条　县级以上人民政府农业机械化主管部门应当建立值班制度，并向社会公布值班电话，保持通讯畅通，及时受理举报投诉。
+
+[第 26 条 · 值班和举报投诉受理 · 查看 Lean 形式化](宁夏回族自治区农业机械安全监督管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 值班和举报投诉受理。主管部门应建立值班制度、向社会公布值班电话、保持通讯畅通并及时受理举报投诉。 -/
+def dutyReceptionCompliant (dutySystem phonePublished reachable timelyReception : Bool) : Bool :=
+  dutySystem && phonePublished && reachable && timelyReception
+
+theorem dutyContactAccessible (dutySystem phonePublished reachable timelyReception : Bool)
+    (compliant : dutyReceptionCompliant dutySystem phonePublished reachable timelyReception = true) :
+    phonePublished = true ∧ reachable = true := by
+  simpa [dutyReceptionCompliant, Bool.and_eq_true] using
+    (show phonePublished && reachable = true from by
+      cases dutySystem <;> cases phonePublished <;> cases reachable <;> cases timelyReception <;>
+        simp_all [dutyReceptionCompliant])
+
+example : dutyReceptionCompliant true true true true = true := by decide
+example : dutyReceptionCompliant true true true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区农村公路条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282932266c03)
+
+索引公布日 2017-09-28，施行日 2017-11-01。
+
+> 第十一条　新建、改建和扩建农村公路，其相应的公路附属设施应当与公路主体工程同时设计、同时施工、同时交付使用。
+> 农村公路建设项目应当依法进行验收；未经验收或者验收不合格的，不得交付使用。
+
+[第 11 条 · 第二款交付限制 · 查看 Lean 形式化](宁夏回族自治区农村公路条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款交付限制。未验收或者验收不合格不得交付。 -/
+def deliveryBarred (accepted passed : Bool) : Bool :=
+  !accepted || !passed
+
+theorem failedAcceptanceBarsDelivery (accepted : Bool) :
+    deliveryBarred accepted false = true := by
+  cases accepted <;> rfl
+
+example : deliveryBarred false false = true := by decide
+example : deliveryBarred true true = false := by decide
+```
+
+</details>
+
+> 第十四条　农村公路建设项目的建设单位应当建立工程档案，保存工程资料，竣工验收合格后移交农村公路养护单位。
+
+[第 14 条 · 竣工验收后的档案移交 · 查看 Lean 形式化](宁夏回族自治区农村公路条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工验收后的档案移交。建设单位于竣工验收合格后向养护单位移交工程档案。 -/
+def archiveTransferDue (completionInspected passed : Bool) : Bool :=
+  completionInspected && passed
+
+theorem noTransferTriggerBeforeCompletedAcceptance (passed : Bool) :
+    archiveTransferDue false passed = false := rfl
+
+example : archiveTransferDue true true = true := by decide
+example : archiveTransferDue true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区农村集体经济承包合同管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ac1507a35)
+
+索引公布日 2015-05-20。
+
+> 第六条　具有生产经营能力的农村集体经济组织的成员或者村民承包经营本集体经济组织或者村民委员会发包项目的是承包方。本集体经济组织或者村民委员会以外的单位和个人，持有合法证明，由有担保能力的第三者担保或者有相应财产抵押，经发包方同意，也可以成为承包方。
+> 在同等条件下，本集体经济组织成员或者本村村民有优先承包权。
+
+[第 6 条 · 外部单位和个人承包 · 查看 Lean 形式化](宁夏回族自治区农村集体经济承包合同管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 外部单位和个人承包。合法证明、担保或抵押及发包方同意 -/
+def outsideContractorEligible (proof guarantee mortgage consent : Bool) : Bool :=
+  proof && (guarantee || mortgage) && consent
+
+theorem outsideContractorConditions (proof guarantee mortgage consent : Bool) :
+    outsideContractorEligible proof guarantee mortgage consent = true ↔
+      proof = true ∧ (guarantee = true ∨ mortgage = true) ∧ consent = true := by
+  cases proof <;> cases guarantee <;> cases mortgage <;> cases consent <;> decide
+
+example : outsideContractorEligible true false true true = true := by decide
+example : outsideContractorEligible true true false false = false := by decide
+```
+
+</details>
+
+> 第十三条　当事人要求变更或者解除承包合同时，应当由双方协商达成书面协议，经合同管理机关审核同意。经过鉴证或者公证的承包合同变更或者解除还应向原鉴证或者公证机关备案。
+
+[第 13 条 · 申请变更或解除承包合同 · 查看 Lean 形式化](宁夏回族自治区农村集体经济承包合同管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申请变更或解除承包合同。双方达成书面协议并经管理机关审核同意，曾鉴证或公证的还须向原机关备案 -/
+def changeProcedureComplete (writtenAgreement managementApproval previouslyCertifiedOrNotarized filedWithOriginalAuthority : Bool) : Bool :=
+  writtenAgreement && managementApproval && (!previouslyCertifiedOrNotarized || filedWithOriginalAuthority)
+
+theorem recordedContractNeedsFiling (agreement approval : Bool) :
+    changeProcedureComplete agreement approval true false = false := by
+  cases agreement <;> cases approval <;> decide
+
+example : changeProcedureComplete true true false false = true := by decide
+example : changeProcedureComplete true true true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区刑事被害人困难救助条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127daf07d19d1)
+
+索引公布日 2009-11-19，施行日 2010-01-01。
+
+> 第七条　刑事被害人或者其近亲属申请困难救助，办案机关应当在受理困难救助申请之日起十个工作日内提出是否给予救助的意见，并对决定给予救助的，办理相关的审批手续。
+> 对已经获得一次性救助或者困难救助申请已由其他机关受理尚未办结的，不予受理。
+> 对不予受理的，办案机关应当在五个工作日内书面通知救助申请人。
+
+[第 7 条 · 第二款、第三款 · 查看 Lean 形式化](宁夏回族自治区刑事被害人困难救助条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款、第三款。已经获得一次性救助，或者其他机关已受理且尚未办结的，不予受理。对不予受理的，在五个工作日内书面通知申请人。 -/
+def barredApplication (alreadyHelped acceptedElsewhere resolvedElsewhere : Bool) : Bool :=
+  alreadyHelped || (acceptedElsewhere && !resolvedElsewhere)
+
+def refusalNoticeComplies (written : Bool) (workdays : Nat) : Bool :=
+  written && decide (workdays ≤ 5)
+
+theorem pending_elsewhere_notice (alreadyHelped written : Bool) (workdays : Nat) :
+    barredApplication alreadyHelped true false = true ∧
+      (refusalNoticeComplies written workdays = true ↔ written = true ∧ workdays ≤ 5) := by
+  cases alreadyHelped <;> cases written <;> simp [barredApplication, refusalNoticeComplies]
+
+example : barredApplication false true false = true := by decide
+example : barredApplication false true true = false := by decide
+example : refusalNoticeComplies true 5 = true := by decide
+example : refusalNoticeComplies true 6 = false := by decide
+```
+
+</details>
+
+> 第九条　救助金额应当根据刑事被害人实际损害后果和犯罪嫌疑人、被告人及其他赔偿义务人实际赔偿情况以及刑事被害人的家庭经济状况、维持最低生活水平所必需的支出等情况确定。
+> 救助金额一般不超过一万元。极其特殊困难的，最高救助金额不超过五万元。
+
+[第 9 条 · 第二款 · 查看 Lean 形式化](宁夏回族自治区刑事被害人困难救助条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。一般情形的救助金额上限为一万元，极其特殊困难情形的上限为五万元。金额以元计。 -/
+def aidCap (exceptional : Bool) : Nat :=
+  if exceptional then 50000 else 10000
+
+def withinAidCap (exceptional : Bool) (yuan : Nat) : Prop :=
+  yuan ≤ aidCap exceptional
+
+theorem ordinary_amount_within_exceptional_cap (yuan : Nat)
+    (h : withinAidCap false yuan) : withinAidCap true yuan :=
+  Nat.le_trans h (by decide : aidCap false ≤ aidCap true)
+
+example : withinAidCap false 10000 := by unfold withinAidCap; decide
+example : ¬ withinAidCap false 10001 := by unfold withinAidCap; decide
+example : withinAidCap true 50000 := by unfold withinAidCap; decide
+example : ¬ withinAidCap true 50001 := by unfold withinAidCap; decide
+```
+
+</details>
+
+### [宁夏回族自治区创业与就业促进条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283929d078a1)
+
+国家库快照版本 4028abcc612777930161283929d078a1。
+
+> 第十七条　设立职业中介机构应当具备下列条件：
+> （一）有明确的章程和管理制度；
+> （二）有开展业务必备的固定场所、办公设施和不少于三万元的开办资金；
+> （三）有三名以上具备相应职业资格的专职工作人员；
+> （四）法律、法规规定的其他条件。
+
+[第 17 条 · 职业中介机构设立条件 · 查看 Lean 形式化](宁夏回族自治区创业与就业促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职业中介机构设立条件。明确章程和管理制度、具备固定场所和办公设施、开办资金不少于三万元、至少三名有相应职业资格的专职工作人员，并满足其他法定条件。 -/
+def AgencySetup (charter rules premises equipment other : Prop)
+    (capital qualifiedStaff : Nat) : Prop :=
+  charter ∧ rules ∧ premises ∧ equipment ∧
+    30000 ≤ capital ∧ 3 ≤ qualifiedStaff ∧ other
+
+theorem agency_meets_both_minima {charter rules premises equipment other : Prop}
+    {capital qualifiedStaff : Nat}
+    (h : AgencySetup charter rules premises equipment other capital qualifiedStaff) :
+    30000 ≤ capital ∧ 3 ≤ qualifiedStaff :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+example : AgencySetup True True True True True 30000 3 := by
+  unfold AgencySetup
+  decide
+
+example : ¬ AgencySetup True True True True True 29999 3 := by
+  unfold AgencySetup
+  decide
+
+example : ¬ AgencySetup True True True True True 30000 2 := by
+  unfold AgencySetup
+  decide
+```
+
+</details>
+
+> 第三十条　企业新招就业困难人员并与其签订一年以上期限劳动合同，依法缴纳社会保险费的，政府在相应期限内按实际新招人数给予社会保险补贴和岗位补贴，并可以享受贷款担保和贴息。
+> 社会保险补贴和岗位补贴期限，除对距法定退休年龄不足五年的人员可延长至退休外，其余人员不超过三年。
+
+[第 30 条 · 新招就业困难人员的社会保险补贴和岗位补贴 · 查看 Lean 形式化](宁夏回族自治区创业与就业促进条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新招就业困难人员的社会保险补贴和岗位补贴。新招就业困难人员且订立至少一年劳动合同并依法缴纳社会保险费。一般补贴不超过三年，距法定退休不足五年时可延长至退休。按整月表示期限，仅模型化资格及期限上限。 -/
+def SubsidyConditions (newHire inDifficulty insurancePaid : Prop)
+    (contractMonths monthsUntilRetirement subsidyMonths : Nat) : Prop :=
+  newHire ∧ inDifficulty ∧ insurancePaid ∧ 12 ≤ contractMonths ∧
+    (subsidyMonths ≤ 36 ∨
+      (monthsUntilRetirement < 60 ∧ subsidyMonths ≤ monthsUntilRetirement))
+
+theorem at_least_five_years_caps_subsidy
+    {newHire inDifficulty insurancePaid : Prop}
+    {contractMonths monthsUntilRetirement subsidyMonths : Nat}
+    (h : SubsidyConditions newHire inDifficulty insurancePaid
+      contractMonths monthsUntilRetirement subsidyMonths)
+    (retirement : 60 ≤ monthsUntilRetirement) : subsidyMonths ≤ 36 := by
+  rcases h.2.2.2.2 with ordinary | extension
+  · exact ordinary
+  · exact (Nat.not_lt_of_ge retirement extension.1).elim
+
+example : SubsidyConditions True True True 59 59 59 := by
+  unfold SubsidyConditions
+  decide
+
+example : ¬ SubsidyConditions True True True 60 60 37 := by
+  unfold SubsidyConditions
+  decide
+
+example : ¬ SubsidyConditions True True True 11 59 10 := by
+  unfold SubsidyConditions
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区动物防疫条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dd6e6b67b1c6c)
+
+索引公布日 2021-11-30，施行日 2021-11-30。
+
+> 第四条　县级以上人民政府应当将动物防疫工作纳入国民经济和社会发展规划，加强乡（镇）、街道办事处动物防疫组织和村级防疫员队伍建设，将动物疫病的监测、预防、控制、净化、消灭、检疫和病死动物的无害化处理，以及监督管理所需经费列入本级财政预算。
+
+[第 4 条 · 规划、组织与预算管理 · 查看 Lean 形式化](宁夏回族自治区动物防疫条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划、组织与预算管理。县级以上政府统筹规划、基层组织建设及本级经费预算。 -/
+def administrativeSupport (planned townshipOrganization villageStaffing budgeted : Bool) : Bool :=
+  planned && townshipOrganization && villageStaffing && budgeted
+
+theorem villageStaffingRequired (townshipOrganization : Bool) :
+    administrativeSupport true townshipOrganization false true = false := by
+  cases townshipOrganization <;> decide
+
+example : administrativeSupport true true true true = true := by decide
+example : administrativeSupport true true true false = false := by decide
+```
+
+</details>
+
+> 第四十六条　当事人对具体行政行为不服的，可以依法申请行政复议或者向人民法院提起行政诉讼。
+
+[第 46 条 · 具体行政行为的救济途径 · 查看 Lean 形式化](宁夏回族自治区动物防疫条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 具体行政行为的救济途径。当事人对具体行政行为不服时，可以依法申请行政复议，也可以向人民法院提起行政诉讼。 -/
+def selectedAdministrativeRemedy (objects review litigation : Bool) : Bool :=
+  objects && (review || litigation)
+
+theorem eitherRemedySuffices (review litigation : Bool)
+    (h : review = true ∨ litigation = true) :
+    selectedAdministrativeRemedy true review litigation = true := by
+  rcases h with h | h
+  · simp [selectedAdministrativeRemedy, h]
+  · simp [selectedAdministrativeRemedy, h]
+
+example : selectedAdministrativeRemedy true false true = true := by decide
+example : selectedAdministrativeRemedy true false false = false := by decide
 ```
 
 </details>
@@ -907,6 +3066,2219 @@ example : article10ProjectScale .first [150000, 100001] := by
 
 </details>
 
+### [宁夏回族自治区城市绿化管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01963356d100760a)
+
+索引公布日 2025-03-28，施行日 2025-03-28。
+
+> 第六条　城市人民政府应当把城市绿化建设纳入国民经济和社会发展计划，组织自然资源主管部门和城市绿化行政主管部门共同编制城市绿化规划，并将城市绿化规划纳入国土空间规划，制定出分期实施计划，由城市绿化行政主管部门组织实施。
+
+[第 6 条 · 城市绿化规划的编制、纳入及实施 · 查看 Lean 形式化](宁夏回族自治区城市绿化管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市绿化规划的编制、纳入及实施。城市绿化建设应纳入国民经济和社会发展计划。城市政府组织自然资源和城市绿化主管部门共同编制规划，将其纳入国土空间规划，制定分期实施计划，并由城市绿化主管部门组织实施。 -/
+def greenPlanningDutiesMet
+    (inDevelopmentPlan jointlyPrepared inSpatialPlan phasedPlan implementedByGreenAuthority : Bool) : Bool :=
+  inDevelopmentPlan && jointlyPrepared && inSpatialPlan && phasedPlan && implementedByGreenAuthority
+
+theorem greenPlanningRequiresSpatialInclusion (d j p i : Bool) :
+    greenPlanningDutiesMet d j false p i = false := by
+  cases d <;> cases j <;> rfl
+
+example : greenPlanningDutiesMet true true true true true = true := rfl
+example : greenPlanningDutiesMet true true false true true = false := rfl
+```
+
+</details>
+
+> 第十二条　城市新建、扩建、改建工程项目和开发住宅小区，需要绿化的，其基本建设投资中应当包括配套的绿化建设投资。
+> 机关、团体、企事业单位，应当根据本单位的绿化需要和有关规定，安排绿化经费。
+
+[第 12 条 · 城市工程项目和住宅小区开发的配套绿化投资 · 查看 Lean 形式化](宁夏回族自治区城市绿化管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市工程项目和住宅小区开发的配套绿化投资。城市新建、扩建、改建工程项目和住宅小区开发需要绿化的，应将配套绿化投资纳入基本建设投资。 -/
+inductive ProjectKind where
+  | newConstruction | expansion | reconstruction | housingDevelopment | other
+
+def greenInvestmentRequirementMet (kind : ProjectKind)
+    (needsGreening includedInCapitalInvestment : Bool) : Bool :=
+  match kind with
+  | .other => true
+  | _ => !needsGreening || includedInCapitalInvestment
+
+theorem coveredProjectNeedsGreenInvestment (kind : ProjectKind) (covered : kind ≠ .other) :
+    greenInvestmentRequirementMet kind true false = false := by
+  cases kind <;> first | rfl | exact (covered rfl).elim
+
+example : greenInvestmentRequirementMet .housingDevelopment true true = true := rfl
+example : greenInvestmentRequirementMet .expansion true false = false := rfl
+example : greenInvestmentRequirementMet .reconstruction false false = true := rfl
+```
+
+</details>
+
+### [宁夏回族自治区城镇地下管线管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828fc766bce)
+
+索引公布日 2017-07-26，施行日 2017-09-01。
+
+> 第七条　设区的市和县（市）人民政府城乡规划主管部门、地下管线综合管理部门应当会同有关行业主管部门，根据空间规划、城市或者镇规划，编制地下管线综合规划和综合管廊建设专项规划，报本级人民政府批准后实施。
+> 经批准的地下管线综合规划和综合管廊建设专项规划，任何单位和个人不得擅自改变；确需改变的，应当报请本级人民政府批准。
+
+[第 7 条 · 已批准的地下管线综合规划和综合管廊建设专项规划的变更 · 查看 Lean 形式化](宁夏回族自治区城镇地下管线管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已批准的地下管线综合规划和综合管廊建设专项规划的变更。确需变更已批准规划的，应报请本级人民政府批准。 -/
+def approvedPlanChange (changeNecessary approvedBySameLevel : Bool) : Bool :=
+  changeNecessary && approvedBySameLevel
+
+theorem changeWithoutApprovalFails (necessary : Bool) :
+    approvedPlanChange necessary false = false := by
+  cases necessary <;> rfl
+
+example : approvedPlanChange true true = true := rfl
+example : approvedPlanChange true false = false := rfl
+```
+
+</details>
+
+> 第二十五条　进入综合管廊的地下管线权属单位应当向综合管廊运营单位缴纳入廊费和日常维护费。
+> 收费标准由综合管廊所在地设区的市、县（市）人民政府组织价格、住房城乡建设等主管部门进行协调，通过开展成本调查、专家论证、委托第三方机构评估等形式，为供需双方协商确定收费标准提供参考。
+
+[第 25 条 · 入廊地下管线权属单位的缴费 · 查看 Lean 形式化](宁夏回族自治区城镇地下管线管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 入廊地下管线权属单位的缴费。管线入廊后，权属单位应向运营单位缴纳入廊费和日常维护费。 -/
+def corridorFeeCompliance (entered entranceFeePaid maintenanceFeePaid : Bool) : Bool :=
+  !entered || (entranceFeePaid && maintenanceFeePaid)
+
+theorem entranceFeeAloneInsufficient (entranceFeePaid : Bool) :
+    corridorFeeCompliance true entranceFeePaid false = false := by
+  cases entranceFeePaid <;> rfl
+
+example : corridorFeeCompliance true true true = true := rfl
+example : corridorFeeCompliance true true false = false := rfl
+example : corridorFeeCompliance false false false = true := rfl
+```
+
+</details>
+
+### [宁夏回族自治区基本农田保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d50973140e)
+
+索引公布日 2000-11-17，施行日 2001-01-01。
+
+> 第十八条　基本农田保护区划定后，县级以上人民政府应当与下一级人民政府签订基本农田保护责任书；乡（镇）人民政府应当与农村集体经济组织或者村民委员会签订基本农田保护责任书。
+> 基本农田保护责任书应当包括下列内容：
+> （一）基本农田的范围、面积；
+> （二）基本农田的地力等级；
+> （三）保护措施；
+> （四）当事人的权利与义务；
+> （五）奖励与处罚。
+> 基本农田保护责任书的式样由自治区人民政府统一规定。
+
+[第 18 条 · 第二款 · 查看 Lean 形式化](宁夏回族自治区基本农田保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。基本农田保护责任书应包括范围和面积、地力等级、保护措施、当事人权利义务及奖励处罚。 -/
+def responsibilityBookComplete (scope area grade measures rights duties rewards penalties : Bool) :
+    Bool :=
+  scope && (area && (grade && (measures && (rights && (duties && (rewards && penalties))))))
+
+theorem responsibilityBookRequiresPenalty (scope area grade measures rights duties rewards : Bool) :
+    responsibilityBookComplete scope area grade measures rights duties rewards false = false := by
+  simp [responsibilityBookComplete]
+
+example : responsibilityBookComplete true true true true true true true true = true := by decide
+example : responsibilityBookComplete true false true true true true true true = false := by decide
+```
+
+</details>
+
+> 第三十八条　当事人对行政处罚决定不服的，可以依法申请行政复议或者提起行政诉讼。逾期不申请复议，不提起诉讼，又不履行行政处罚决定的，由作出行政处罚决定的机关申请人民法院强制执行。
+> 
+
+[第 38 条 · 第二句 · 查看 Lean 形式化](宁夏回族自治区基本农田保护条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二句。当事人逾期不申请复议、不提起诉讼且不履行行政处罚决定时，由作出处罚决定的机关申请人民法院强制执行。 -/
+def enforcementApplicationRequired (deadlineElapsed reviewRequested lawsuitFiled complied : Bool) :
+    Bool :=
+  deadlineElapsed && (!reviewRequested && (!lawsuitFiled && !complied))
+
+theorem lawsuitPreventsEnforcementTrigger (elapsed review complied : Bool) :
+    enforcementApplicationRequired elapsed review true complied = false := by
+  simp [enforcementApplicationRequired]
+
+example : enforcementApplicationRequired true false false false = true := by decide
+example : enforcementApplicationRequired true true false false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a036ba613519fc)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第四条　县级以上人民政府应当将大气污染防治工作纳入国民经济和社会发展规划，加大对大气污染防治的财政投入。
+
+[第 4 条 · 第四条规划和财政投入职责 · 查看 Lean 形式化](宁夏回族自治区大气污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四条规划和财政投入职责。县级以上政府应将大气污染防治纳入国民经济和社会发展规划，并加大财政投入。 -/
+def planningAndFundingMet (atLeastCounty inDevelopmentPlan increasedFunding : Bool) : Bool :=
+  !atLeastCounty || (inDevelopmentPlan && increasedFunding)
+
+theorem planningAndFundingRequired (inPlan increased : Bool) :
+    planningAndFundingMet true inPlan increased = true ↔
+      inPlan = true ∧ increased = true := by
+  cases inPlan <;> cases increased <;> decide
+
+example : planningAndFundingMet true true true = true := rfl
+example : planningAndFundingMet true false true = false := rfl
+```
+
+</details>
+
+> 第四十三条　县级以上人民政府每年在向本级人民代表大会或者人大常务委员会报告生态环境状况和生态环境保护目标完成情况时，应当报告大气环境质量限期达标规划执行情况，并向社会公开，接受监督。
+
+[第 43 条 · 第四十三条年度报告和公开职责 · 查看 Lean 形式化](宁夏回族自治区大气污染防治条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四十三条年度报告和公开职责。县级以上人民政府每年向本级人大或其常委会报告生态环境事项时，应报告限期达标规划执行情况并向社会公开。 -/
+def attainmentReportingMet (atLeastCounty annualReportToLocalLegislature
+    reportedImplementation disclosedPublicly : Bool) : Bool :=
+  !(atLeastCounty && annualReportToLocalLegislature) ||
+    (reportedImplementation && disclosedPublicly)
+
+theorem reportWithoutPublicationInsufficient :
+    attainmentReportingMet true true true false = false := rfl
+
+example : attainmentReportingMet true true true true = true := rfl
+example : attainmentReportingMet true true false true = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区奶产业发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192b1fb4e656cb5)
+
+索引公布日 2024-09-26，施行日 2024-11-01。
+
+> 第五条　县级以上人民政府应当加强对奶产业发展工作的领导，完善奶产业发展扶持、保障政策措施，将奶产业发展经费纳入本级财政预算。
+
+[第 5 条 · 县级以上人民政府奶产业发展职责 · 查看 Lean 形式化](宁夏回族自治区奶产业发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上人民政府奶产业发展职责。县级以上人民政府应加强领导、完善扶持与保障政策措施，并将发展经费纳入本级财政预算。 -/
+def countyOrAboveDevelopmentCompliant
+    (strengthensLeadership improvesSupportAndSafeguards includesInOwnBudget : Bool) : Bool :=
+  strengthensLeadership && improvesSupportAndSafeguards && includesInOwnBudget
+
+theorem budgetInclusionRemainsRequired :
+    countyOrAboveDevelopmentCompliant true true false = false := rfl
+
+example : countyOrAboveDevelopmentCompliant true true true = true := rfl
+example : countyOrAboveDevelopmentCompliant true false true = false := rfl
+```
+
+</details>
+
+> 第七条　自治区人民政府农业农村主管部门会同有关部门制定自治区奶产业发展规划，报自治区人民政府批准后实施。
+> 设区的市、县（市、区）人民政府应当根据自治区奶产业发展规划，结合本行政区域资源条件和市场需求，优化调整生产布局，合理确定奶牛养殖规模。
+
+[第 7 条 · 第一款自治区奶产业发展规划的制定与实施 · 查看 Lean 形式化](宁夏回族自治区奶产业发展条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款自治区奶产业发展规划的制定与实施。自治区农业农村主管部门会同有关部门制定规划，经自治区人民政府批准后实施。 -/
+def regionalPlanImplementationCompliant
+    (draftedWithRelevantDepartments approvedBeforeImplementation : Bool) : Bool :=
+  draftedWithRelevantDepartments && approvedBeforeImplementation
+
+theorem jointDraftNeedsPriorApproval :
+    regionalPlanImplementationCompliant true false = false := rfl
+
+example : regionalPlanImplementationCompliant true true = true := rfl
+example : regionalPlanImplementationCompliant false true = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区妇女权益保障条例](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173f02f5d5c3e50)
+
+索引公布日 2019-09-27，施行日 2019-11-01。
+
+> 第二十二条　学校在招生、录取时，除国家明确规定的特殊专业外，不得以性别为由拒绝录取女性学生、限制录取比例，或者对女性学生提高录取标准。
+
+[第 22 条 · 学校招生和录取中的性别限制 · 查看 Lean 形式化](宁夏回族自治区妇女权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校招生和录取中的性别限制。国家明确规定的特殊专业属于本条限制的例外。其他专业不得因性别拒录女性、限制录取比例或提高录取标准。 -/
+def violatesAdmissionsRule (nationallyDesignatedSpecialProgram genderBased refusal
+    limitsShare raisesStandard : Bool) : Bool :=
+  !nationallyDesignatedSpecialProgram && genderBased && (refusal || limitsShare || raisesStandard)
+
+theorem ordinaryProgramDiscrimination (refusal limitsShare raisesStandard : Bool) :
+    violatesAdmissionsRule false true refusal limitsShare raisesStandard =
+      (refusal || limitsShare || raisesStandard) := rfl
+
+example : violatesAdmissionsRule false true false true false = true := by decide
+example : violatesAdmissionsRule true true false true false = false := by decide
+example : violatesAdmissionsRule false false true false false = false := by decide
+```
+
+</details>
+
+> 第三十八条　农村土地承包期内，妇女婚后在新居住地未取得承包地的，发包方不得收回其原承包地；妇女离婚或者丧偶，仍在原居住地生活或者离开原居住地但在新居住地未取得承包地的，发包方不得收回其原承包地。
+
+[第 38 条 · 农村土地承包期内原承包地的保护 · 查看 Lean 形式化](宁夏回族自治区妇女权益保障条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村土地承包期内原承包地的保护。婚后在新居住地未取得承包地的，离婚或丧偶后仍在原居住地生活的，或者离开原居住地但在新居住地未取得承包地的，发包方不得收回原承包地。 -/
+inductive LandholderStatus where
+  | married | divorcedOrWidowed
+
+def barsTakingBackOriginalLand (withinContractTerm : Bool) (status : LandholderStatus)
+    (remainsAtOriginalResidence acquiredLandAtNewResidence : Bool) : Bool :=
+  withinContractTerm &&
+    (match status with
+    | .married => !acquiredLandAtNewResidence
+    | .divorcedOrWidowed => remainsAtOriginalResidence || !acquiredLandAtNewResidence)
+
+theorem protectsFormerLandAtOriginalResidence (acquired : Bool) :
+    barsTakingBackOriginalLand true .divorcedOrWidowed true acquired = true := rfl
+
+example : barsTakingBackOriginalLand true .married false false = true := by decide
+example : barsTakingBackOriginalLand true .divorcedOrWidowed false true = false := by decide
+example : barsTakingBackOriginalLand false .divorcedOrWidowed true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区安全生产条例](https://flk.npc.gov.cn/detail?id=ff8081818225750b0182a0a3110d7ca3)
+
+索引公布日 2022-07-29，施行日 2022-10-01。
+
+> 第十七条　生产经营单位的全员安全生产责任制，应当明确从主要负责人到一线从业人员的安全生产责任，以及各部门、各岗位的责任人员、责任范围、责任内容和考核标准。
+> 生产经营单位应当至少每年对全员安全生产责任制落实情况进行一次考核，考核结果作为从业人员职务调整、收入分配等的重要依据，并在本单位公示。
+
+[第 17 条 · 第二款的年度责任制考核 · 查看 Lean 形式化](宁夏回族自治区安全生产条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的年度责任制考核。每年至少考核一次，结果须作为职务调整、收入分配等的重要依据并在本单位公示。 -/
+def assessmentCompliant (yearlyCount : Nat) (usedAsBasis postedInternally : Bool) : Prop :=
+  1 ≤ yearlyCount ∧ usedAsBasis = true ∧ postedInternally = true
+
+theorem annual_assessment_conditions (yearlyCount : Nat) (usedAsBasis postedInternally : Bool)
+    (countPositive : 0 < yearlyCount) (basis : usedAsBasis = true)
+    (disclosed : postedInternally = true) :
+    assessmentCompliant yearlyCount usedAsBasis postedInternally :=
+  ⟨countPositive, basis, disclosed⟩
+
+example : assessmentCompliant 1 true true := by unfold assessmentCompliant; decide
+example : ¬ assessmentCompliant 0 true true := by unfold assessmentCompliant; decide
+example : ¬ assessmentCompliant 2 true false := by unfold assessmentCompliant; decide
+```
+
+</details>
+
+> 第十八条　生产经营单位的主要负责人应当定期主持召开安全生产例会，听取工作汇报，研究解决安全生产重大问题，每年向职工大会或者职工代表大会报告安全生产工作和个人履行安全生产管理职责的情况。
+
+[第 18 条 · 年度职工报告 · 查看 Lean 形式化](宁夏回族自治区安全生产条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度职工报告。主要负责人每年向职工大会或职工代表大会报告安全生产工作和个人履职情况。 -/
+def annualReportCompliant (workersMeeting delegatesMeeting reportsWork reportsOwnDuties : Bool) : Bool :=
+  (workersMeeting || delegatesMeeting) && (reportsWork && reportsOwnDuties)
+
+theorem annual_report_conditions (workersMeeting delegatesMeeting reportsWork reportsOwnDuties : Bool) :
+    annualReportCompliant workersMeeting delegatesMeeting reportsWork reportsOwnDuties = true ↔
+      (workersMeeting = true ∨ delegatesMeeting = true) ∧
+        reportsWork = true ∧ reportsOwnDuties = true := by
+  simp [annualReportCompliant, Bool.and_eq_true, Bool.or_eq_true]
+
+example : annualReportCompliant false true true true = true := by decide
+example : annualReportCompliant true false true false = false := by decide
+example : annualReportCompliant false false true true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区宗教事务条例](https://flk.npc.gov.cn/detail?id=ff80818189e35e49018a023686433fcb)
+
+索引公布日 2023-08-02，施行日 2023-10-01。
+
+> 第十七条　宗教活动场所的筹备设立事项，应当在批准的筹备设立期限内完成。筹备设立期限一般不超过五年。
+> 未在批准期限内完成宗教活动场所筹备设立事项的，经筹备设立批准机关同意后可以延长，延长期限不超过二年。在延长期限内仍未完成的，由筹备设立批准机关注销行政许可。提出筹备设立申请的宗教团体应当做好相关善后事宜。
+
+[第 17 条 · 宗教活动场所筹备设立期限延长 · 查看 Lean 形式化](宁夏回族自治区宗教事务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宗教活动场所筹备设立期限延长。原批准期限内未完成的，经原批准机关同意可延长，延长期限不超过二年。 -/
+def preparationExtension (unfinished approved : Bool) (years : Nat) : Prop :=
+  unfinished = true ∧ approved = true ∧ years ≤ 2
+
+theorem extension_at_most_two_years (unfinished approved : Bool) (years : Nat)
+    (h : preparationExtension unfinished approved years) : years ≤ 2 :=
+  h.2.2
+
+example : preparationExtension true true 2 := by
+  unfold preparationExtension
+  decide
+example : ¬ preparationExtension true false 1 := by
+  unfold preparationExtension
+  decide
+example : ¬ preparationExtension true true 3 := by
+  unfold preparationExtension
+  decide
+```
+
+</details>
+
+> 第十九条　宗教活动场所因合并、自行解散等终止的，或者变更名称、地址、负责人等登记内容的，应当到原登记机关办理相应的注销或者变更登记手续。宗教活动场所办理注销变更登记手续后应当向所在地宗教团体告知注销变更情况。
+> 宗教活动场所未按照规定办理注销登记手续，在原登记管理机关告知后十五个工作日内仍未依法办理的，原登记管理机关应当协调所在地宗教团体依法予以注销登记。
+
+[第 19 条 · 未办注销登记时原登记管理机关的协调义务 · 查看 Lean 形式化](宁夏回族自治区宗教事务条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未办注销登记时原登记管理机关的协调义务。应办注销而未办，经原登记管理机关告知且十五个工作日内仍未依法办理时，应协调所在地宗教团体依法注销。 -/
+def cancellationCoordination (overdueAtNotice notified stillUnfiled : Bool)
+    (workdaysSinceNotice : Nat) : Prop :=
+  overdueAtNotice = true ∧ notified = true ∧ stillUnfiled = true ∧
+    15 ≤ workdaysSinceNotice
+
+theorem coordination_requires_notice (overdueAtNotice stillUnfiled : Bool) (days : Nat) :
+    ¬ cancellationCoordination overdueAtNotice false stillUnfiled days := by
+  intro h
+  cases h.2.1
+
+example : cancellationCoordination true true true 15 := by
+  unfold cancellationCoordination
+  decide
+example : ¬ cancellationCoordination true true true 14 := by
+  unfold cancellationCoordination
+  decide
+example : ¬ cancellationCoordination true true false 16 := by
+  unfold cancellationCoordination
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国人民防空法》办法](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01638ffca04151d8)
+
+国家库快照版本 2c90e5ba6200715a01638ffca04151d8。
+
+> 第四条　县级以上人民政府负担的人民防空经费应当列入同级财政预算，其增长比例应当与人民防空需求和国民经济发展水平相适应。
+> 负有人民防空建设任务的国家机关、社会团体、企业事业单位以及其他组织应当按照国家和自治区的规定负担人民防空费用。
+
+[第 4 条 · 同级财政预算 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国人民防空法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同级财政预算。县级以上政府负担的经费应列入同级财政预算。 -/
+def sameLevelBudgetRequired (countyOrAbove governmentBearsCost : Bool) : Bool :=
+  countyOrAbove && governmentBearsCost
+
+theorem budgetDutyRequiresBoth (countyOrAbove governmentBearsCost : Bool) :
+    sameLevelBudgetRequired countyOrAbove governmentBearsCost = true ↔
+      countyOrAbove = true ∧ governmentBearsCost = true := by
+  simp [sameLevelBudgetRequired]
+
+example : sameLevelBudgetRequired true true = true := by decide
+example : sameLevelBudgetRequired false true = false := by decide
+```
+
+</details>
+
+> 第四十二条　当事人对人民防空主管部门作出的行政处罚决定不服的，可以依法申请复议或者提起行政诉讼；逾期不申请复议，也不提起行政诉讼，又不履行的，由作出处罚决定的机关申请人民法院强制执行。
+> 
+
+[第 42 条 · 行政处罚的申请强制执行条件 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国人民防空法》办法.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚的申请强制执行条件。期限届满且未申请行政复议、未提起行政诉讼且未履行时，原行政机关申请人民法院强制执行。 -/
+def requiresEnforcementApplication
+    (expired soughtReview filedSuit complied : Bool) : Bool :=
+  expired && !soughtReview && !filedSuit && !complied
+
+theorem lawsuitPrecludesApplication (expired soughtReview complied : Bool) :
+    requiresEnforcementApplication expired soughtReview true complied = false := by
+  simp [requiresEnforcementApplication]
+
+example : requiresEnforcementApplication true false false false = true := by decide
+example : requiresEnforcementApplication true true false false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c5321b007796)
+
+索引公布日 2021-03-26，施行日 2021-03-26。
+
+> 第二十九条　对公布的选民名单有不同意见的，可以在选民名单公布之日起五日内向选举委员会提出申诉。选举委员会对申诉意见，应在三日内作出处理决定。申诉人如果对处理决定不服，可以在选举日的五日前向当地人民法院起诉，人民法院应在选举日以前作出判决。人民法院的判决为最后决定。
+
+[第 29 条 · 对公布的选民名单提出异议后的委员会和法院程序 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 对公布的选民名单提出异议后的委员会和法院程序。分别检查公布后五日内申诉、委员会三日内决定、不服而在距选举至少五日时向当地法院起诉、法院于选举日前判决 -/
+def voterListComplaintInTime (daysFromPublication : Nat) : Bool :=
+  decide (daysFromPublication ≤ 5)
+
+def committeeDecisionInTime (daysFromComplaint : Nat) : Bool :=
+  decide (daysFromComplaint ≤ 3)
+
+def localCourtChallengeAvailable (disagreesWithDecision : Bool) (daysBeforeElection : Nat) : Bool :=
+  disagreesWithDecision && decide (5 ≤ daysBeforeElection)
+
+def courtJudgmentInTime (judgmentDay electionDay : Nat) : Bool :=
+  decide (judgmentDay < electionDay)
+
+theorem courtChallengeRequiresDisagreement (days : Nat)
+    (available : localCourtChallengeAvailable false days = true) : False := by
+  simp [localCourtChallengeAvailable] at available
+
+example : voterListComplaintInTime 5 && committeeDecisionInTime 3 &&
+    localCourtChallengeAvailable true 5 && courtJudgmentInTime 19 20 = true := by decide
+example : localCourtChallengeAvailable true 4 = false := by decide
+example : courtJudgmentInTime 20 20 = false := by decide
+```
+
+</details>
+
+> 第五十三条　对于县级人民代表大会代表，原选区选民五十人以上联名，对于乡级的人民代表大会代表，原选区选民三十人以上联名，可以向县级的人民代表大会常务委员会书面提出罢免要求，罢免要求应当写明罢免理由。
+> 被提出罢免的代表有权在选民会议上提出申辩意见，也可以书面提出申辩意见。
+> 县级的人民代表大会常务委员会应当将罢免要求和被提出罢免的代表的书面申辩意见印发原选区选民。
+> 表决罢免要求，由县级的人民代表大会常务委员会派有关负责人员主持。
+
+[第 53 条 · 向县级人大常委会书面提出罢免要求 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向县级人大常委会书面提出罢免要求。原选区选民联名门槛随被提请罢免的代表层级而变，并须书面载明罢免理由 -/
+inductive RecallTarget where
+  | county
+  | township
+
+def recallRequestMayBeFiled (target : RecallTarget) (originalDistrictSignatures : Nat)
+    (written givesReasons : Bool) : Bool :=
+  let threshold := match target with
+    | .county => 50
+    | .township => 30
+  decide (threshold ≤ originalDistrictSignatures) && written && givesReasons
+
+theorem fiftySignaturesMeetCountyThreshold :
+    recallRequestMayBeFiled .county 50 true true = true := by decide
+
+example : recallRequestMayBeFiled .township 30 true true = true := by decide
+example : recallRequestMayBeFiled .county 49 true true = false := by decide
+example : recallRequestMayBeFiled .township 30 true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国农业技术推广法》办法](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dd6e4c29919e6)
+
+索引公布日 2021-11-30，施行日 2021-11-30。
+
+> 第二十三条　农业技术推广专项资金，实行项目管理，专款专用，任何单位和个人不得截留、挪用。
+
+[第 23 条 · 农业技术推广专项资金管理 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国农业技术推广法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业技术推广专项资金管理。专项资金实行项目管理和专款专用，不得截留或挪用。 -/
+def earmarkedFundsComply (byProject earmarked withheld diverted : Bool) : Bool :=
+  byProject && earmarked && !withheld && !diverted
+
+theorem withholding_or_diversion_fails (earmarked withheld diverted : Bool)
+    (h : withheld = true ∨ diverted = true) :
+    earmarkedFundsComply true earmarked withheld diverted = false := by
+  rcases h with h | h <;> simp [earmarkedFundsComply, h]
+
+example : earmarkedFundsComply true true false false = true := by decide
+example : earmarkedFundsComply true true false true = false := by decide
+```
+
+</details>
+
+> 第二十八条　自治区、设区的市、县（市、区）农业技术推广机构的人员编制，由同级机构编制管理部门按国家和自治区有关规定测算确定。
+> 乡（镇）农业技术推广机构的人员编制，由县（市、区）机构编制管理部门按国家和自治区有关规定测算后确定，其缺额可以通过招聘等方式补充。
+
+[第 28 条 · 农业技术推广机构人员编制的测算确定 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国农业技术推广法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业技术推广机构人员编制的测算确定。自治区、设区的市、县级机构由同级机构编制管理部门测算确定，乡镇机构由县级机构编制管理部门测算确定，均适用国家和自治区有关规定。 -/
+inductive StaffingTier where
+  | region | city | county | township
+  deriving DecidableEq
+
+def staffingAuthority : StaffingTier → StaffingTier
+  | .township => .county
+  | tier => tier
+
+def staffingDeterminationComplies (institution determiningBody : StaffingTier)
+    (calculatedUnderRules : Bool) : Bool :=
+  decide (determiningBody = staffingAuthority institution) && calculatedUnderRules
+
+theorem township_cannot_set_own_staffing (calculatedUnderRules : Bool) :
+    staffingDeterminationComplies .township .township calculatedUnderRules = false := by
+  simp [staffingDeterminationComplies, staffingAuthority]
+
+example : staffingDeterminationComplies .township .county true = true := by decide
+example : staffingDeterminationComplies .county .city true = false := by decide
+example : staffingDeterminationComplies .city .city false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2a16165b7f8f)
+
+索引公布日 2025-09-29，施行日 2025-09-29。
+
+> 第四条　县级以上人民政府统一领导、协调本行政区域内的农产品质量安全工作，将农产品质量安全工作纳入本级国民经济和社会发展规划，农产品质量安全监督管理经费纳入本级财政预算，并建立健全农产品质量安全监督管理体系和服务体系。
+
+[第 4 条 · 县级以上人民政府的规划、预算及体系建设 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上人民政府的规划、预算及体系建设。将工作纳入本级发展规划、将监督管理经费纳入本级财政预算，并建立健全监督管理体系和服务体系。 -/
+def planningBudgetSystemsMet (inPlan inBudget oversightSystem serviceSystem : Bool) : Bool :=
+  inPlan && inBudget && oversightSystem && serviceSystem
+
+theorem budget_required_even_with_planning_and_systems (inBudget : Bool) :
+    planningBudgetSystemsMet true inBudget true true = true ↔ inBudget = true := by
+  cases inBudget <;> decide
+
+example : planningBudgetSystemsMet true true true true = true := rfl
+
+example : planningBudgetSystemsMet true false true true = false := rfl
+```
+
+</details>
+
+> 第四十一条　县级以上人民政府农业农村主管部门应当建立农产品质量安全违法行为举报制度。对举报的事项，属于本部门职责的，应当及时受理，并进行核实、处理、答复；对不属于本部门职责的，应当及时移送有权处理的部门调查处理，并告知举报人。
+
+[第 41 条 · 主管部门对农产品质量安全违法行为举报的处理 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门对农产品质量安全违法行为举报的处理。属本部门职责须及时受理并核实、处理、答复，否则须及时移送有权部门并告知举报人。 -/
+def complaintHandled (withinJurisdiction promptAcceptance verified processed replied
+    promptReferralToCompetentDepartment notified : Bool) : Prop :=
+  if withinJurisdiction then
+    promptAcceptance = true ∧ verified = true ∧ processed = true ∧ replied = true
+  else
+    promptReferralToCompetentDepartment = true ∧ notified = true
+
+theorem outside_jurisdiction_requires_referral_and_notice
+    (accepted verified processed replied referred notified : Bool)
+    (h : complaintHandled false accepted verified processed replied referred notified) :
+    referred = true ∧ notified = true := h
+
+example : complaintHandled true true true true true false false :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+example : ¬ complaintHandled false false false false false true false := by
+  intro h
+  cases (outside_jurisdiction_requires_referral_and_notice
+    false false false false true false h).2
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2a1327457f59)
+
+索引公布日 2025-09-29，施行日 2025-11-01。
+
+> 第十九条　专项工作报告由人民政府、监察委员会、人民法院或者人民检察院的负责人向本级人民代表大会常务委员会报告；人民政府负责人因故不能到会报告的，也可以委托有关部门主要负责人报告。有关部门主要负责人作报告前，专项工作报告应当经人民政府负责人审定。
+
+[第 19 条 · 专项工作报告的报告人 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项工作报告的报告人。法定机关负责人可以作报告；政府负责人因故不能到会时，可委托有关部门主要负责人作已由政府负责人审定的报告。 -/
+inductive SpecialReportPresenter where
+  | supervisedAuthorityHead
+  | relevantDepartmentPrincipal
+  | other
+
+def specialReportPresenterAllowed (presenter : SpecialReportPresenter)
+    (governmentHeadUnavailable delegated approvedReport : Bool) : Prop :=
+  match presenter with
+  | .supervisedAuthorityHead => True
+  | .relevantDepartmentPrincipal =>
+    governmentHeadUnavailable = true ∧ delegated = true ∧ approvedReport = true
+  | .other => False
+
+theorem delegatedPresenterNeedsApproval (unavailable delegated : Bool) :
+    ¬ specialReportPresenterAllowed .relevantDepartmentPrincipal unavailable delegated false := by
+  simp [specialReportPresenterAllowed]
+
+example : specialReportPresenterAllowed .relevantDepartmentPrincipal true true true := by
+  unfold specialReportPresenterAllowed
+  decide
+
+example : ¬ specialReportPresenterAllowed .relevantDepartmentPrincipal false true true := by
+  unfold specialReportPresenterAllowed
+  decide
+```
+
+</details>
+
+> 第二十四条　县级以上人民政府应当在每年六月至九月期间，将上一年度的本级决算草案提请本级人民代表大会常务委员会审查和批准，并报告本年度上一阶段预算的执行情况。
+> 常务委员会会议举行的三十日前，人民政府应当将本级决算草案提交本级人民代表大会有关专门委员会进行初步审查，或者送交本级人民代表大会常务委员会有关工作机构征求意见。
+
+[第 24 条 · 县级以上政府提请审查批准本级决算草案 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上政府提请审查批准本级决算草案。每年六月至九月提请审查批准上一年度本级决算草案并报告本年度上一阶段预算执行情况；会议举行三十日前走初步审查或者征求意见程序。 -/
+def accountsSubmissionCompliant (submissionMonth daysBeforeMeeting : Nat)
+    (priorYearLocalDraft currentBudgetExecutionReported committeePreReview
+      workingBodyConsultation : Bool) : Prop :=
+  6 ≤ submissionMonth ∧ submissionMonth ≤ 9 ∧
+    priorYearLocalDraft = true ∧ currentBudgetExecutionReported = true ∧
+    30 ≤ daysBeforeMeeting ∧ (committeePreReview = true ∨ workingBodyConsultation = true)
+
+theorem twentyNineDaysInsufficient (month : Nat) (draft report review consultation : Bool) :
+    ¬ accountsSubmissionCompliant month 29 draft report review consultation := by
+  simp [accountsSubmissionCompliant]
+
+example : accountsSubmissionCompliant 6 30 true true false true := by
+  unfold accountsSubmissionCompliant
+  decide
+
+example : ¬ accountsSubmissionCompliant 10 35 true true true false := by
+  unfold accountsSubmissionCompliant
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国国防教育法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb80da87151a)
+
+索引公布日 2019-03-26，施行日 2019-03-26。
+
+> 第四条　县级以上人民政府应当将国防教育纳入国民经济和社会发展计划，在财政预算中保障国防教育所需的经费，并根据财政收入的增长逐步增加。
+> 鼓励社会组织和个人捐助国防教育事业。
+
+[第 4 条 · 县级以上人民政府的计划与预算职责 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国国防教育法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上人民政府的计划与预算职责。将国防教育纳入发展计划，在财政预算中保障经费，并随财政收入增长逐步增加经费。 -/
+def educationFundingCompliant
+    (inDevelopmentPlan budgetProvided revenueGrew fundingIncreased : Bool) : Bool :=
+  inDevelopmentPlan && budgetProvided && (!revenueGrew || fundingIncreased)
+
+theorem revenueGrowthRequiresFundingIncrease (inDevelopmentPlan budgetProvided : Bool) :
+    educationFundingCompliant inDevelopmentPlan budgetProvided true false = false := by
+  cases inDevelopmentPlan <;> cases budgetProvided <;> rfl
+
+example : educationFundingCompliant true true true true = true := rfl
+example : educationFundingCompliant true true true false = false := rfl
+example : educationFundingCompliant true true false false = true := rfl
+```
+
+</details>
+
+> 第十七条　设区的市、县（市、区）国防教育委员会应当将本地区年度开展国防教育工作的情况，报送自治区国防教育委员会。
+> 县级以上国防教育委员会应当建立和完善国防教育工作档案。
+
+[第 17 条 · 年度报送与工作档案 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国国防教育法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度报送与工作档案。设区的市、县（市、区）国防教育委员会须报送年度工作情况，县级以上委员会须建立和完善档案。 -/
+inductive ReportingCommittee where
+  | autonomousRegion
+  | districtCity
+  | county
+
+def educationRecordsCompliant
+    (committee : ReportingCommittee) (reportsToRegion maintainsArchives : Bool) : Bool :=
+  match committee with
+  | .autonomousRegion => maintainsArchives
+  | .districtCity | .county => reportsToRegion && maintainsArchives
+
+theorem archivesAloneInsufficientForLocalCommittees :
+    educationRecordsCompliant .districtCity false true = false ∧
+    educationRecordsCompliant .county false true = false := ⟨rfl, rfl⟩
+
+example : educationRecordsCompliant .county true true = true := rfl
+example : educationRecordsCompliant .districtCity true false = false := rfl
+example : educationRecordsCompliant .autonomousRegion false true = true := rfl
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff808181a144173201a15d94b3670c39)
+
+索引公布日 2026-09-24，施行日 2026-09-24。
+
+> 第十三条　居民委员会实行差额选举，候选人一般应当多于应选名额一至二人。
+> 居民选举委员会应当在选举日的七日前，以姓名笔画为序公布被提名的候选人名单。
+
+[第 13 条 · 差额选举及候选人名单公布 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 差额选举及候选人名单公布。差额一般为一至二人，候选人名单须按姓名笔画排序并于选举日七日前公布。 -/
+def ordinaryCandidateProcedure (seats candidates daysBefore : Nat) (strokeOrder : Bool) : Prop :=
+  seats + 1 ≤ candidates ∧ candidates ≤ seats + 2 ∧ 7 ≤ daysBefore ∧ strokeOrder = true
+
+theorem twoExtraCandidatesMeetOrdinaryProcedure (seats daysBefore : Nat)
+    (timely : 7 ≤ daysBefore) :
+    ordinaryCandidateProcedure seats (seats + 2) daysBefore true := by
+  exact ⟨Nat.le_succ _, Nat.le_refl _, timely, rfl⟩
+
+example : ordinaryCandidateProcedure 5 7 7 true := by
+  unfold ordinaryCandidateProcedure
+  decide
+example : ¬ ordinaryCandidateProcedure 5 7 6 true := by
+  unfold ordinaryCandidateProcedure
+  decide
+```
+
+</details>
+
+> 第十六条　居民会议由本社区十八周岁以上的居民组成。召开居民会议，应当有全体十八周岁以上的本社区居民或者户的代表的过半数参加。居民会议所作决定，应当经到会人员的过半数通过。
+> 居民代表会议由居民委员会成员和居民代表组成，有三分之二以上的组成人员参加方可召开。居民代表会议所作决定，应当经到会组成人员的过半数通过。
+> 召开居民会议、居民代表会议，根据需要可以邀请驻本社区的机关、团体、部队、企业事业组织等派代表列席。
+
+[第 16 条 · 居民代表会议召开与决定通过 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民代表会议召开与决定通过。居民代表会议须有三分之二以上的组成人员参加，决定须经到会组成人员过半数通过。 -/
+def representativeDecisionThresholds (members present inFavor : Nat) : Prop :=
+  2 * members ≤ 3 * present ∧ present < 2 * inFavor
+
+theorem exactTwoThirdsAttendanceSufficesWithMajority (members present inFavor : Nat)
+    (quorum : 2 * members = 3 * present) (majority : present < 2 * inFavor) :
+    representativeDecisionThresholds members present inFavor :=
+  ⟨Nat.le_of_eq quorum, majority⟩
+
+example : representativeDecisionThresholds 15 10 6 := by
+  unfold representativeDecisionThresholds
+  decide
+example : ¬ representativeDecisionThresholds 15 10 5 := by
+  unfold representativeDecisionThresholds
+  decide
+example : ¬ representativeDecisionThresholds 15 9 6 := by
+  unfold representativeDecisionThresholds
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国工会法》办法](https://flk.npc.gov.cn/detail?id=ff8081819014e99a01902f5716c50713)
+
+索引公布日 2024-05-30，施行日 2024-05-30。
+
+> 第七条　用人单位有会员二十五人以上的，应当建立基层工会委员会；不足二十五人的，可以单独建立基层工会委员会，也可以由两个以上单位的会员联合建立基层工会委员会，组织会员开展活动。
+> 工会推动非公有制企业、社会组织采取单独组建、区域联合组建、行业共同组建等方式建立工会组织，扩大工会组织覆盖面。
+
+[第 7 条 · 用人单位基层工会委员会 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国工会法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用人单位基层工会委员会。会员达到二十五人的用人单位应当建立基层工会委员会；不足二十五人的可单独建立，也可由两个以上单位联合建立。 -/
+def basicCommitteeRequired (members : Nat) : Prop :=
+  25 ≤ members
+
+def smallUnitJointCommitteeAllowed (members units : Nat) : Prop :=
+  members < 25 ∧ 2 ≤ units
+
+theorem smallUnitJointCommitteeNeedsTwoUnits (members units : Nat)
+    (h : smallUnitJointCommitteeAllowed members units) :
+    ¬ basicCommitteeRequired members ∧ 2 ≤ units :=
+  ⟨Nat.not_le_of_gt h.1, h.2⟩
+
+example : basicCommitteeRequired 25 := by unfold basicCommitteeRequired; decide
+example : ¬ basicCommitteeRequired 24 := by unfold basicCommitteeRequired; decide
+example : smallUnitJointCommitteeAllowed 24 2 := by unfold smallUnitJointCommitteeAllowed; decide
+example : ¬ smallUnitJointCommitteeAllowed 24 1 := by unfold smallUnitJointCommitteeAllowed; decide
+```
+
+</details>
+
+> 第十三条　基层工会委员会每届任期三年或者五年。县级以上地方总工会委员会和产业工会委员会每届任期五年。
+> 基层工会委员会定期召开会员大会或者会员代表大会，讨论决定工会工作的重大问题。经基层工会委员会或者三分之一以上的工会会员提议，可以临时召开会员大会或者会员代表大会。
+
+[第 13 条 · 临时会员大会或者会员代表大会 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国工会法》办法.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时会员大会或者会员代表大会。基层工会委员会提议或者至少三分之一的工会会员提议时，可以临时召开会员大会或者会员代表大会。 -/
+def temporaryMeetingAllowed (committeeProposed : Bool) (support total : Nat) : Prop :=
+  committeeProposed = true ∨ total ≤ 3 * support
+
+theorem temporaryMeetingWithoutCommitteeNeedsThird (support total : Nat)
+    (h : temporaryMeetingAllowed false support total) : total ≤ 3 * support := by
+  simpa [temporaryMeetingAllowed] using h
+
+example : temporaryMeetingAllowed true 0 60 := by unfold temporaryMeetingAllowed; decide
+example : temporaryMeetingAllowed false 20 60 := by unfold temporaryMeetingAllowed; decide
+example : ¬ temporaryMeetingAllowed false 19 60 := by unfold temporaryMeetingAllowed; decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01639107a31c5364)
+
+索引公布日 2011-12-01。
+
+> 第十条　符合申请购买经济适用住房条件的归侨、侨眷，因住房困难申请购买经济适用住房的，有关单位应当予以优先解决。
+
+[第 10 条 · 经济适用住房优先安排 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经济适用住房优先安排。归侨、侨眷具备购房资格且因住房困难提出申请，触发优先安排。 -/
+def priorityHousing (returnedOrFamily eligible appliedDueToHousingDifficulty : Bool) : Prop :=
+  returnedOrFamily = true ∧ eligible = true ∧ appliedDueToHousingDifficulty = true
+
+theorem housingPriorityRequiresEligibility {returnedOrFamily eligible applied : Bool}
+    (priority : priorityHousing returnedOrFamily eligible applied) : eligible = true :=
+  priority.2.1
+
+example : priorityHousing true true true := by unfold priorityHousing; decide
+example : ¬ priorityHousing true false true := by unfold priorityHousing; decide
+example : ¬ priorityHousing true true false := by unfold priorityHousing; decide
+```
+
+</details>
+
+> 第十一条　依法征用、征收归侨、侨眷的城市私有房屋及其附属物的，应当依法合理补偿，妥善安置，同等条件下给予照顾。
+> 因村庄和集镇统一规划建设征收归侨、侨眷的私有房屋及其附属物，应当按照不低于原建筑面积给予安排住房或者按照市场价给予合理补偿。
+
+[第 11 条 · 村庄、集镇统一规划建设征收的安置或补偿 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村庄、集镇统一规划建设征收的安置或补偿。征收归侨、侨眷私房及其附属物时，可依面积下限安排住房，或依市场价给予合理补偿。 -/
+def ruralTakingRemedy (originalArea : Nat) (replacementArea : Option Nat)
+    (reasonableMarketCompensation : Bool) : Prop :=
+  (∃ area, replacementArea = some area ∧ originalArea ≤ area) ∨
+    reasonableMarketCompensation = true
+
+theorem undersizedHousingRequiresCompensation {original area : Nat} {compensated : Bool}
+    (smaller : area < original)
+    (compliant : ruralTakingRemedy original (some area) compensated) : compensated = true := by
+  rcases compliant with ⟨replacement, matching, sufficient⟩ | payment
+  · have equal : area = replacement := Option.some.inj matching
+    exact False.elim (Nat.not_lt_of_ge (equal.symm ▸ sufficient) smaller)
+  · exact payment
+
+example : ruralTakingRemedy 80 (some 80) false := Or.inl ⟨80, rfl, by decide⟩
+example : ruralTakingRemedy 80 none true := Or.inr rfl
+example : ¬ ruralTakingRemedy 80 (some 79) false := by
+  intro compliant
+  have impossible := undersizedHousingRequiresCompensation (by decide) compliant
+  contradiction
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国教师法》办法](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c904ff0f7cdf)
+
+索引公布日 2021-03-26，施行日 2021-03-26。
+
+> 第六条　各级各类学校及其他教育机构，应当执行国家规定的教师资格制度。教师资格的认定，按照国务院《教师资格条例》和自治区的有关规定办理。
+> 取得教师资格的人员首次任教，应当试用六个月至一年。试用期满后，根据考核结果由学校决定是否聘任。
+> 不具备教师资格的人员不得从事教学工作。
+
+[第 6 条 · 取得教师资格的人员首次任教试用期限 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国教师法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 取得教师资格的人员首次任教试用期限。以整月表达试用期限，允许区间为六到十二个月，含两个端点。 -/
+def validFirstTeachingProbation (months : Nat) : Prop :=
+  6 ≤ months ∧ months ≤ 12
+
+theorem firstTeachingProbationAboveMinimum {months : Nat}
+    (valid : validFirstTeachingProbation months) : months - 6 ≤ 6 := by
+  unfold validFirstTeachingProbation at valid
+  omega
+
+example : validFirstTeachingProbation 6 ∧ validFirstTeachingProbation 12 := by
+  unfold validFirstTeachingProbation
+  decide
+
+example : ¬ validFirstTeachingProbation 5 ∧ ¬ validFirstTeachingProbation 13 := by
+  unfold validFirstTeachingProbation
+  decide
+```
+
+</details>
+
+> 第十五条　在中小学从事教育教学工作满三十年以上的男性教师和满二十五年以上的女性教师，退休时享受其基本工资百分之百的退休金待遇，国家规定的其他津贴按照有关规定继续享受。
+
+[第 15 条 · 中小学教师退休时享受其基本工资百分之百的退休金待遇 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国教师法》办法.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中小学教师退休时享受其基本工资百分之百的退休金待遇。以在中小学从事教育教学工作的整年为口径，男性至少三十年、女性至少二十五年，且处于退休时。 -/
+def fullRetirementPension (retiring male : Bool) (schoolTeachingYears : Nat) : Prop :=
+  retiring = true ∧ (if male then 30 else 25) ≤ schoolTeachingYears
+
+theorem fullRetirementPensionRequiresService {retiring male : Bool} {years : Nat}
+    (eligible : fullRetirementPension retiring male years) :
+    retiring = true ∧ (male = true → 30 ≤ years) ∧ (male = false → 25 ≤ years) := by
+  refine ⟨eligible.1, ?_, ?_⟩
+  · intro isMale
+    simpa [isMale] using eligible.2
+  · intro isFemale
+    simpa [isFemale] using eligible.2
+
+example : fullRetirementPension true true 30 ∧ fullRetirementPension true false 25 := by
+  unfold fullRetirementPension
+  decide
+
+example : ¬ fullRetirementPension true true 29 ∧ ¬ fullRetirementPension true false 24 := by
+  unfold fullRetirementPension
+  decide
+
+example : ¬ fullRetirementPension false false 30 := by
+  unfold fullRetirementPension
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国文物保护法》办法](https://flk.npc.gov.cn/detail?id=ff8081817b38af50017b39c0c17e036d)
+
+索引公布日 2021-07-30，施行日 2021-07-30。
+
+> 第十五条　在文物保护单位建设控制地带内修建的建筑物或者构筑物，其形式、高度、体量、色调等必须与文物保护单位周围的环境风貌相协调。其设计方案应当征得同级文物行政主管部门的同意，并报同级城乡建设规划部门批准。
+
+[第 15 条 · 文物保护单位建设控制地带内新修建筑物或构筑物 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国文物保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文物保护单位建设控制地带内新修建筑物或构筑物。风貌须协调，设计方案须征得同级文物行政主管部门同意并获同级城乡建设规划部门批准。 -/
+def meetsControlledZoneConstructionRequirements
+    (harmonizes heritageConsent planningApproval : Bool) : Bool :=
+  harmonizes && heritageConsent && planningApproval
+
+theorem planningApprovalRequired (harmonizes heritageConsent : Bool) :
+    meetsControlledZoneConstructionRequirements harmonizes heritageConsent false = false := by
+  simp [meetsControlledZoneConstructionRequirements]
+
+example : meetsControlledZoneConstructionRequirements true true true = true := by decide
+example : meetsControlledZoneConstructionRequirements true false true = false := by decide
+```
+
+</details>
+
+> 第十六条　被列为旅游景点的文物保护单位，由文物行政主管部门指导具体管理部门制定保护方案；保护方案由文物保护单位的管理者负责实施。
+> 被列为旅游景点的文物保护单位，其管理者应当将门票收入中不低于20%的资金专户储存，专门用于文物保护单位本体的修缮和保养，并将年度提取的资金数额和使用情况通报文物行政主管部门和财政部门，接受文物行政主管部门和财政部门的监督检查。
+
+[第 16 条 · 被列为旅游景点的文物保护单位门票收入专户提取比例 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国文物保护法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 被列为旅游景点的文物保护单位门票收入专户提取比例。专户提取额至少为门票收入的百分之二十，用同一货币单位交叉相乘。 -/
+def meetsTicketReserveMinimum (ticketReceipts reserved : Nat) : Prop :=
+  ticketReceipts ≤ 5 * reserved
+
+theorem ticketReserveAtThreshold (reserved : Nat) :
+    meetsTicketReserveMinimum (5 * reserved) reserved := Nat.le_refl _
+
+example : meetsTicketReserveMinimum 103 21 := by
+  unfold meetsTicketReserveMinimum
+  decide
+example : ¬ meetsTicketReserveMinimum 103 20 := by
+  unfold meetsTicketReserveMinimum
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b30d0897863d7)
+
+索引公布日 2025-11-21，施行日 2026-01-01。
+
+> 第十二条　学校、幼儿园应当建立健全以主要负责人为第一责任人的未成年人保护工作制度，确定一名负责人分管未成年人保护工作，明确未成年人保护工作机构或者人员。
+> 学校、幼儿园应当畅通家校沟通渠道，建立健全家庭教育指导制度，通过教师家访、学校开放日、家长接待日、召开家长会或者设立家长学校等形式，加强与未成年人的父母或者其他监护人的交流联系，及时反映和了解未成年人情况，共同做好未成年人教育和保护。
+
+[第 12 条 · 第一款保护工作制度 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款保护工作制度。学校、幼儿园须建立主要负责人负首责的制度，确定一名分管负责人，明确机构或人员 -/
+def protectionGovernanceCompliant (headResponsible : Bool) (leads : Nat)
+    (officeAssigned staffAssigned : Bool) : Bool :=
+  headResponsible && decide (leads = 1) && (officeAssigned || staffAssigned)
+
+theorem designatedOfficeSuffices :
+    protectionGovernanceCompliant true 1 true false = true := by decide
+
+example : protectionGovernanceCompliant true 1 false true = true := by decide
+example : protectionGovernanceCompliant true 2 true true = false := by decide
+example : protectionGovernanceCompliant true 1 false false = false := by decide
+```
+
+</details>
+
+> 第二十四条　任何组织或者个人不得违法披露未成年人的姓名、住所、照片、图像以及其他可能识别未成年人身份的信息。对于合法披露的信息可能产生负面影响的，应当采取技术处理，确保未成年人身份无法识别。
+> 任何组织或者个人发布、转载、传播涉及未成年人的新闻报道等信息，应当客观、审慎、适度，不得虚构、夸大或者歪曲。
+
+[第 24 条 · 第一款身份信息披露 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款身份信息披露。披露须合法，合法披露可能产生负面影响时须以技术处理确保身份无法识别 -/
+def disclosureCompliant (lawful adverseImpact technicalTreatment unidentifiable : Bool) : Bool :=
+  lawful && (!adverseImpact || (technicalTreatment && unidentifiable))
+
+theorem lawfulAdverseDisclosureRequiresBoth (treated hidden : Bool) :
+    disclosureCompliant true true treated hidden = (treated && hidden) := by rfl
+
+example : disclosureCompliant true true true true = true := by decide
+example : disclosureCompliant true true true false = false := by decide
+example : disclosureCompliant false false true true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a15d94b32b763b)
+
+索引公布日 2026-09-24，施行日 2026-09-24。
+
+> 第十三条　人数较多或者居住分散的村，可以设立村民代表会议，讨论决定村民会议授权的事项。村民代表会议由村民委员会成员和村民代表组成，村民代表应当占村民代表会议组成人员的五分之四以上，妇女村民代表应当占村民代表会议组成人员的三分之一以上。
+
+[第 13 条 · 村民代表会议的组成人员比例 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民代表会议的组成人员比例。模型核对村民代表占组成人员至少五分之四且妇女村民代表占组成人员至少三分之一的两项要求。 -/
+def RepresentativeCompositionRatios (members representatives womenRepresentatives : Nat) : Prop :=
+  4 * members ≤ 5 * representatives ∧ members ≤ 3 * womenRepresentatives
+
+theorem insufficient_women_prevents_composition_compliance
+    {members representatives womenRepresentatives : Nat}
+    (shortfall : 3 * womenRepresentatives < members) :
+    ¬ RepresentativeCompositionRatios members representatives womenRepresentatives :=
+  fun qualified => Nat.not_le_of_lt shortfall qualified.2
+
+example : RepresentativeCompositionRatios 30 24 10 := by
+  unfold RepresentativeCompositionRatios
+  decide
+
+example : ¬ RepresentativeCompositionRatios 30 24 9 := by
+  unfold RepresentativeCompositionRatios
+  decide
+```
+
+</details>
+
+> 第十八条　召开村民小组会议，应当有本村民小组十八周岁以上的村民三分之二以上，或者本村民小组三分之二以上的户的代表参加，所作决定应当经到会人员的过半数同意。
+> 召开村民小组会议，村民小组组长应当提前通知村民拟讨论的具体事项，并做好村民小组会议记录。村民小组会议记录应当包括时间、地点、会议内容、决定事项等。
+
+[第 18 条 · 村民小组会议的出席比例和决定表决比例 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民小组会议的出席比例和决定表决比例。出席需达到本小组成年村民人数或户数相应基数的三分之二，户数口径以出席的户代表为单位。决定须获得到会人员过半数同意。 -/
+def GroupDecisionPasses (adults adultAttendees households householdRepresentatives attendees approvals : Nat) :
+    Prop :=
+  (2 * adults ≤ 3 * adultAttendees ∨ 2 * households ≤ 3 * householdRepresentatives) ∧
+    attendees < 2 * approvals
+
+theorem half_of_attendees_cannot_approve
+    {adults adultAttendees households householdRepresentatives attendees approvals : Nat}
+    (atMostHalf : 2 * approvals ≤ attendees) :
+    ¬ GroupDecisionPasses adults adultAttendees households householdRepresentatives attendees approvals :=
+  fun passed => Nat.not_lt_of_ge atMostHalf passed.2
+
+example : GroupDecisionPasses 12 8 9 5 8 5 := by
+  unfold GroupDecisionPasses
+  decide
+
+example : GroupDecisionPasses 12 7 9 6 8 5 := by
+  unfold GroupDecisionPasses
+  decide
+
+example : ¬ GroupDecisionPasses 12 8 9 5 8 4 := by
+  unfold GroupDecisionPasses
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国标准化法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce4f040e47)
+
+索引公布日 1997-02-20，施行日 1997-02-20。
+
+> 第十一条　地方标准发布后，自治区人民政府标准化行政主管部门应当在三十日内，分别向国务院标准化行政主管部门和有关行政主管部门备案。地方标准在相应的国家标准、行业标准实施后，自行废止。法律、行政法规另有规定的除外。
+
+[第 11 条 · 地方标准自行废止 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国标准化法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方标准自行废止。相应国家标准或行业标准实施后，地方标准自行废止，法律或行政法规另有规定的除外。 -/
+def automaticallyRepealed (nationalImplemented industryImplemented statutoryException : Bool) : Bool :=
+  (nationalImplemented || industryImplemented) && !statutoryException
+
+theorem exceptionPreventsAutomaticRepeal (nationalImplemented industryImplemented : Bool) :
+    automaticallyRepealed nationalImplemented industryImplemented true = false := by
+  simp [automaticallyRepealed]
+
+example : automaticallyRepealed false true false = true := by decide
+example : automaticallyRepealed false false false = false := by decide
+example : automaticallyRepealed true true true = false := by decide
+```
+
+</details>
+
+> 第十二条　企业产品没有国家标准、行业标准和地方标准的，企业应当制定企业标准，作为组织生产、检验和经销活动的依据；已有国家标准、行业标准或地方标准的，鼓励企业制定严于国家标准、行业标准和地方标准的企业标准，在企业内部适用。
+
+[第 12 条 · 企业产品标准制定 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国标准化法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业产品标准制定。企业产品同时没有国家标准、行业标准和地方标准时，企业应制定企业标准。 -/
+def enterpriseStandardRequired (national industry localStandard : Bool) : Bool :=
+  !(national || industry || localStandard)
+
+theorem enterpriseStandardRequiredExactlyWhenNoExistingStandard (national industry localStandard : Bool) :
+    enterpriseStandardRequired national industry localStandard = true ↔
+      national = false ∧ industry = false ∧ localStandard = false := by
+  cases national <;> cases industry <;> cases localStandard <;> decide
+
+example : enterpriseStandardRequired false false false = true := by decide
+example : enterpriseStandardRequired false false true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国残疾人保障法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284bbe170a91)
+
+索引公布日 2010-12-03。
+
+> 第十九条　各级人民政府应当加强特殊教育师资力量培训和特殊教育信息化建设，推进特殊教育课程改革和创新，提高特殊教育的质量和水平。
+> 师范院校应当有计划地举办特殊教育师资班或者开设特殊教育课程，培养、培训特殊教育师资。
+> 特殊教育教师和经考试合格后从事残疾人手语翻译的残疾人工作者，享受特殊教育津贴。从事特殊教育满十五年并在特殊教育岗位退休的，其特殊教育津贴继续保留。
+
+[第 19 条 · 退休后保留特殊教育津贴 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国残疾人保障法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 退休后保留特殊教育津贴。从事特殊教育满十五年且在特殊教育岗位退休的，继续保留特殊教育津贴。 -/
+def retainsSpecialEducationAllowance (years : Nat) (retiredInSpecialEducationPost : Bool) : Prop :=
+  15 ≤ years ∧ retiredInSpecialEducationPost = true
+
+theorem allowanceRetentionRequiresBothConditions (years : Nat) (post : Bool)
+    (h : retainsSpecialEducationAllowance years post) : 15 ≤ years ∧ post = true := by
+  exact h
+
+example : retainsSpecialEducationAllowance 15 true := by
+  unfold retainsSpecialEducationAllowance
+  decide
+example : ¬ retainsSpecialEducationAllowance 14 true := by
+  unfold retainsSpecialEducationAllowance
+  decide
+example : ¬ retainsSpecialEducationAllowance 20 false := by
+  unfold retainsSpecialEducationAllowance
+  decide
+```
+
+</details>
+
+> 第二十二条　用人单位应当按照不低于本单位在职职工总数百分之一点五的比例安排残疾人就业，安置残疾人未达到比例的应当缴纳残疾人就业保障金。具体实施办法由自治区人民政府制定。
+
+[第 22 条 · 用人单位残疾人就业比例 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国残疾人保障法》办法.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用人单位残疾人就业比例。安置残疾人就业低于在职职工总数百分之一点五的单位应缴纳残疾人就业保障金。 -/
+def employmentFundDue (employees placed : Nat) : Prop :=
+  200 * placed < 3 * employees
+
+theorem employmentFundNotDueAtQuota (employees placed : Nat)
+    (h : 200 * placed = 3 * employees) : ¬ employmentFundDue employees placed := by
+  unfold employmentFundDue
+  rw [h]
+  exact Nat.lt_irrefl _
+
+example : employmentFundDue 200 2 := by unfold employmentFundDue; decide
+example : ¬ employmentFundDue 200 3 := by unfold employmentFundDue; decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国水土保持法》办法](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15d7259ae70be)
+
+索引公布日 2026-09-24，施行日 2026-09-24。
+
+> 第七条　有关基础设施建设、矿产资源开发、城镇建设、公共服务设施建设等方面的规划，以及重大产业和工程布局等实施方案，在实施过程中可能造成水土流失的，规划的组织编制机关应当在规划中提出水土流失预防和治理的对策和措施，并在规划报请审批前征求本级人民政府水行政主管部门的意见。
+
+[第 7 条 · 实施过程中可能造成水土流失的有关规划和实施方案 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国水土保持法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实施过程中可能造成水土流失的有关规划和实施方案。编制机关须在规划中提出水土流失预防和治理对策措施，并在报请审批前征求本级人民政府水行政主管部门意见。 -/
+def erosionPlanningRequirements (measuresInPlan priorConsultation : Bool) : Bool :=
+  measuresInPlan && priorConsultation
+
+theorem priorConsultationRequiredWithMeasures (priorConsultation : Bool) :
+    erosionPlanningRequirements true priorConsultation = priorConsultation := rfl
+
+example : erosionPlanningRequirements true true = true := by decide
+example : erosionPlanningRequirements true false = false := by decide
+example : erosionPlanningRequirements false true = false := by decide
+```
+
+</details>
+
+> 第十八条　在山区、丘陵区、风沙区以及水土保持规划确定的容易发生水土流失的其他区域开办生产建设项目或者从事其他生产建设活动，损坏地貌植被或者水土保持设施，不能恢复原有水土保持功能的，应当缴纳水土保持补偿费。
+
+[第 18 条 · 指定区域内的生产建设项目或其他生产建设活动的水土保持补偿费 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国水土保持法》办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 指定区域内的生产建设项目或其他生产建设活动的水土保持补偿费。位于法定区域，损坏地貌植被或水土保持设施且原有水土保持功能不能恢复时，应当缴费。 -/
+def erosionCompensationFeeDue
+    (coveredArea landformOrVegetationDamage facilityDamage functionRestorable : Bool) : Bool :=
+  coveredArea && (landformOrVegetationDamage || facilityDamage) && !functionRestorable
+
+theorem restorableFunctionPrecludesFeeTrigger
+    (coveredArea landformOrVegetationDamage facilityDamage : Bool) :
+    erosionCompensationFeeDue coveredArea landformOrVegetationDamage facilityDamage true = false := by
+  simp [erosionCompensationFeeDue]
+
+example : erosionCompensationFeeDue true false true false = true := by decide
+example : erosionCompensationFeeDue true true false true = false := by decide
+example : erosionCompensationFeeDue false true true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国水法》办法](https://flk.npc.gov.cn/detail?id=ff808181927f093101940718b775253a)
+
+索引公布日 2024-11-28，施行日 2024-11-28。
+
+> 第二十一条　农村集体经济组织或者其成员依法在其本集体所有土地上修建小型水库，应当符合所在流域、区域的水资源综合规划，按照以下规定，经审查同意后方可开工建设：
+> （一）水库库容在一百万立方米以下的，由设区的市人民政府水行政主管部门批准，报自治区人民政府水行政主管部门备案；
+> （二）水库库容在一百万立方米以上（含一百万立方米），由设区的市人民政府水行政主管部门提出申请，报自治区人民政府水行政主管部门批准。
+
+[第 21 条 · 农村集体经济组织或其成员依法在本集体土地上修建小型水库 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国水法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村集体经济组织或其成员依法在本集体土地上修建小型水库。符合所在流域、区域综合规划，低于一百万立方米由设区的市水行政主管部门批准并报自治区水行政主管部门备案，达到该量由市级提出申请并报自治区批准 -/
+def reservoirStartMeetsRequirements (capacityM3 : Nat)
+    (planConforms cityApproval regionalFiling cityApplication regionalApproval : Bool) : Bool :=
+  planConforms &&
+    (if capacityM3 < 1000000 then cityApproval && regionalFiling
+     else cityApplication && regionalApproval)
+
+theorem millionAtRegionalApprovalThreshold :
+    reservoirStartMeetsRequirements 1000000 true true true false false = false := by decide
+
+example : reservoirStartMeetsRequirements 999999 true true true false false = true := by decide
+example : reservoirStartMeetsRequirements 1000000 true false false true true = true := by decide
+example : reservoirStartMeetsRequirements 999999 true true false false false = false := by decide
+```
+
+</details>
+
+> 第四十七条　新建、改建、扩建建设工程项目，应当制订节水措施方案，配套建设节水设施。节水设施应当与主体工程同时设计、同时施工、同时投产使用。节水设施竣工后，未经验收或者验收不合格的，不得投入使用。
+> 已建成的项目未安装、使用节水型用水器具的，应当逐步更换。
+
+[第 47 条 · 新建、改建、扩建工程的配套节水设施 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国水法》办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建、改建、扩建工程的配套节水设施。制订节水措施方案并建设配套节水设施，与主体工程同时设计、施工、投产使用，竣工验收合格后才可投入使用 -/
+def waterSavingUseMeetsRequirements (plan built designedTogether constructedTogether
+    commissionedTogether acceptancePassed : Bool) : Bool :=
+  plan && built && designedTogether && constructedTogether && commissionedTogether && acceptancePassed
+
+theorem waterSavingUseRequiresPassedAcceptance :
+    waterSavingUseMeetsRequirements true true true true true false = false := by decide
+
+example : waterSavingUseMeetsRequirements true true true true true true = true := by decide
+example : waterSavingUseMeetsRequirements true true true false true true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国消防法》办法](https://flk.npc.gov.cn/detail?id=ff808181927f127601963358469e6076)
+
+索引公布日 2025-03-28，施行日 2025-03-28。
+
+> 第五条　县级以上人民政府应当履行《消防法》规定的职责，将公共消防设施建设和消防业务经费纳入本级财政预算，建立消防工作联席会议制度，做好重大火灾事故的应急救援和善后处理工作。
+> 乡（镇）人民政府和街道办事处，应当督促本行政区域内的单位和个人做好消防工作，指导、支持和帮助村（居）民委员会制定防火安全公约，进行防火安全检查，协助做好火灾事故善后处理工作。
+
+[第 5 条 · 限第一款县级以上人民政府本级财政预算。 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国消防法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限第一款县级以上人民政府本级财政预算。。应同时将公共消防设施建设经费和消防业务经费纳入本级财政预算。 -/
+def localBudgetSatisfies (facilityConstruction operatingCosts : Bool) : Bool :=
+  facilityConstruction && operatingCosts
+
+theorem budgetAlsoIncludesOperatingCosts (operatingCosts : Bool) :
+    localBudgetSatisfies true operatingCosts = operatingCosts := by
+  cases operatingCosts <;> rfl
+
+example : localBudgetSatisfies true true = true := rfl
+example : localBudgetSatisfies true false = false := rfl
+```
+
+</details>
+
+> 第十二条　县级以上人民政府应当保障国家综合性消防救援队（站）和消防装备等公共消防设施建设所需经费。
+
+[第 12 条 · 限建设所需经费的保障责任。 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国消防法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限建设所需经费的保障责任。。县级以上人民政府应保障公共消防设施建设所需经费，列举队站和装备两类。 -/
+def listedFundingDuty (countyOrAbove station equipment : Bool) : Bool :=
+  countyOrAbove && (station || equipment)
+
+theorem listedProjectsAtCountyLevelRequireFunding (countyOrAbove equipment : Bool) :
+    listedFundingDuty countyOrAbove true equipment = countyOrAbove := by
+  cases countyOrAbove <;> rfl
+
+example : listedFundingDuty true false true = true := rfl
+example : listedFundingDuty false true true = false := rfl
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国矿山安全法》办法](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016371379db84588)
+
+索引公布日 1998-08-06，施行日 1998-10-01。
+
+> 第三十二条　矿山企业应当从维简费或当年固定资产更新和技术改造资金中，提取不低于２０％的矿山安全技术措施费用，用于预防矿山事故、职业危害、职工安全培训和改善矿山安全生产条件。
+
+[第 32 条 · 矿山安全技术措施费用最低提取比例 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国矿山安全法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 矿山安全技术措施费用最低提取比例。以所选法定资金来源为基数，提取金额不得低于百分之二十，以同一货币单位比较。 -/
+def minimumReserveMet (fund reserve : Nat) : Prop :=
+  fund ≤ 5 * reserve
+
+theorem belowMinimumReserveFails (fund reserve : Nat)
+    (h : 5 * reserve < fund) : ¬ minimumReserveMet fund reserve :=
+  Nat.not_le_of_gt h
+
+example : minimumReserveMet 100 20 := by
+  unfold minimumReserveMet
+  decide
+
+example : ¬ minimumReserveMet 101 20 := by
+  unfold minimumReserveMet
+  decide
+```
+
+</details>
+
+> 第四十六条　当事人对行政处罚决定不服的，可以依法申请行政复议或者向人民法院提起行政诉讼。
+> 当事人逾期不申请复议也不向人民法院起诉、又不履行处罚决定的，作出处罚决定的机关可以申请人民法院强制执行。
+
+[第 46 条 · 行政处罚决定的法院强制执行申请条件 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国矿山安全法》办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚决定的法院强制执行申请条件。当事人逾期既不申请行政复议也不起诉且不履行处罚决定时，作出处罚决定的机关可以申请人民法院强制执行。 -/
+def enforcementRequestConditions
+    (deadlinePassed filedReview filedSuit complied : Bool) : Prop :=
+  deadlinePassed = true ∧ filedReview = false ∧ filedSuit = false ∧ complied = false
+
+theorem timelySuitPrecludesEnforcementRequest (expired review complied : Bool) :
+    ¬ enforcementRequestConditions expired review true complied := by
+  intro h
+  have suit : true = false := h.2.2.1
+  cases suit
+
+example : enforcementRequestConditions true false false false := by
+  unfold enforcementRequestConditions
+  decide
+
+example : ¬ enforcementRequestConditions false false false false := by
+  unfold enforcementRequestConditions
+  decide
+
+example : ¬ enforcementRequestConditions true false true false := by
+  unfold enforcementRequestConditions
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国红十字会法》办法](https://flk.npc.gov.cn/detail?id=ff808181822581440182a093f2373565)
+
+索引公布日 2022-07-29，施行日 2022-09-01。
+
+> 第十六条　红十字会接受的捐赠款物，必须用于社会救助和公益事业。
+> 红十字会发放捐赠款物时，应当尊重捐赠人的意愿，并向捐赠人通报捐赠款物的发放情况。对不适合救助对象需要的捐赠物资，征得捐赠人同意，并报上一级红十字会批准，可以依法变卖或者义卖，变卖、义卖所得款项仍用于原救助对象。
+
+[第 16 条 · 不适合救助对象需要的捐赠物资 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国红十字会法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 不适合救助对象需要的捐赠物资。依法变卖或者义卖前须征得捐赠人同意并经上一级红十字会批准，所得仍用于原救助对象。 -/
+def maySellDonation (unsuitable donorConsents approved lawful : Bool) : Bool :=
+  unsuitable && donorConsents && approved && lawful
+
+theorem upperLevelApprovalIsNecessary (unsuitable consent lawful : Bool) :
+    maySellDonation unsuitable consent false lawful = false := by
+  cases unsuitable <;> cases consent <;> rfl
+
+example : maySellDonation true true true true = true := by decide
+example : maySellDonation true false true true = false := by decide
+```
+
+</details>
+
+> 第十九条　县级以上红十字会应当建立健全对接受的捐赠款物的监督检查制度。
+> 县级以上红十字会应当依法聘请独立第三方机构对捐赠款物的收入和使用情况进行审计，并将审计结果向社会公布。
+> 县级以上红十字会应当建立健全信息公开制度，在统一的信息平台及时向社会公布捐赠款物的收入和使用情况，接受社会监督。涉及国家秘密、商业秘密、个人隐私以及捐赠人不同意公开信息的，不得公开。
+
+[第 19 条 · 县级以上红十字会捐赠款物收支公开例外 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国红十字会法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上红十字会捐赠款物收支公开例外。涉及国家秘密、商业秘密、个人隐私或者捐赠人不同意公开的信息不得公开。 -/
+def donationDisclosureBarred
+    (stateSecret tradeSecret personalPrivacy donorObjects : Bool) : Bool :=
+  stateSecret || tradeSecret || personalPrivacy || donorObjects
+
+theorem donorObjectionBarsDisclosure
+    (stateSecret tradeSecret personalPrivacy : Bool) :
+    donationDisclosureBarred stateSecret tradeSecret personalPrivacy true = true := by
+  simp [donationDisclosureBarred]
+
+example : donationDisclosureBarred false true false false = true := by decide
+example : donationDisclosureBarred false false false false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国节约能源法》办法](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744e395bbe0e3b)
+
+索引公布日 2019-09-27，施行日 2019-09-27。
+
+> 第二十七条　重点用能单位应当设立能源管理岗位，指定能源管理负责人，并报节能行政主管部门和有关部门备案。
+> 年综合能源消费总量十万吨标准煤以上的重点用能单位，应当有专门负责用能管理的机构，并报自治区节能行政主管部门及有关部门备案。
+
+[第 27 条 · 第二款 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国节约能源法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。年综合能源消费总量达到十万吨标准煤的重点用能单位须设专门机构，向自治区节能行政主管部门及有关部门备案。 -/
+def requiresDedicatedManagement (keyUser : Prop) (annualCoalEquivalentTonnes : Nat) : Prop :=
+  keyUser ∧ 100000 ≤ annualCoalEquivalentTonnes
+
+def meetsDedicatedManagementRules (keyUser dedicatedOffice filedWithRegionalAuthority
+    filedWithRelevantDepartments : Prop) (annualCoalEquivalentTonnes : Nat) : Prop :=
+  requiresDedicatedManagement keyUser annualCoalEquivalentTonnes →
+    dedicatedOffice ∧ filedWithRegionalAuthority ∧ filedWithRelevantDepartments
+
+theorem atThresholdRequiresDedicatedManagement (keyUser : Prop) (h : keyUser) :
+    requiresDedicatedManagement keyUser 100000 :=
+  ⟨h, Nat.le_refl _⟩
+
+example : meetsDedicatedManagementRules True False False False 99999 :=
+  fun h => (by decide : ¬ (100000 ≤ 99999)) h.2 |>.elim
+example : ¬ meetsDedicatedManagementRules True True True False 100000 :=
+  fun h => (h (atThresholdRequiresDedicatedManagement True True.intro)).2.2
+```
+
+</details>
+
+> 第五十一条　违反本办法规定，重点用能单位未按规定报送能源利用状况报告或者报告内容不实的，由县级以上人民政府节能行政主管部门责令限期改正；逾期不改正的，处以一万元以上五万元以下罚款。
+
+[第 51 条 · 重点用能单位能源利用状况报告处罚 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国节约能源法》办法.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点用能单位能源利用状况报告处罚。未按规定报送或报告内容不实触发限期改正，逾期未改正触发一万元至五万元罚款。 -/
+def reportViolation (keyUser filedAsRequired reportAccurate : Prop) : Prop :=
+  keyUser ∧ (¬ filedAsRequired ∨ ¬ reportAccurate)
+
+def reportFineAllowed (keyUser filedAsRequired reportAccurate overdueUncorrected : Prop)
+    (yuan : Nat) : Prop :=
+  reportViolation keyUser filedAsRequired reportAccurate ∧ overdueUncorrected ∧
+    10000 ≤ yuan ∧ yuan ≤ 50000
+
+theorem properAccurateReportExcludesFine (keyUser filed accurate overdue : Prop) (yuan : Nat)
+    (hf : filed) (ha : accurate) : ¬ reportFineAllowed keyUser filed accurate overdue yuan :=
+  fun h => h.1.2.elim (fun missing => missing hf) (fun falseContent => falseContent ha)
+
+example : reportFineAllowed True True False True 50000 := by
+  unfold reportFineAllowed reportViolation
+  decide
+example : ¬ reportFineAllowed True False True False 10000 := by
+  unfold reportFineAllowed reportViolation
+  decide
+example : ¬ reportFineAllowed True True False True 50001 := by
+  unfold reportFineAllowed reportViolation
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a036a7559637ce)
+
+索引公布日 2026-07-31，施行日 2026-09-01。
+
+> 第十四条　鼓励建立退役军人创业孵化基地、创业园区，为退役军人提供经营场地、投资融资等方面的优惠服务。对符合国家和自治区规定的退役军人创业孵化基地、创业园区，可以给予奖补资金。
+> 鼓励金融机构提供符合退役军人创业需求的金融产品和服务，扩大退役军人信贷服务覆盖面。
+> 支持、鼓励符合条件的退役军人创办的中小企业申请高新技术企业、专精特新中小企业认定和参与科技型中小企业评价。
+
+[第 14 条 · 创业载体奖补 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 创业载体奖补。退役军人创业孵化基地或创业园区同时符合国家和自治区规定的，可以给予奖补资金。 -/
+def eligibleForIncubatorAward (incubator park national regional : Bool) : Bool :=
+  (incubator || park) && national && regional
+
+theorem eligibleParkRequiresBothStandards (national regional : Bool) :
+    eligibleForIncubatorAward false true national regional = (national && regional) := by
+  rfl
+
+example : eligibleForIncubatorAward true false true true = true := by decide
+example : eligibleForIncubatorAward false true true false = false := by decide
+example : eligibleForIncubatorAward false false true true = false := by decide
+```
+
+</details>
+
+> 第十八条　退役军人申请保障性住房，对符合条件的应当优先予以安排。
+> 享受国家定期抚恤补助的退役军人承租公共租赁住房、保障性租赁住房，应当根据家庭困难程度适当给予租金减免。
+
+[第 18 条 · 保障性租赁住房租金减免 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保障性租赁住房租金减免。享受国家定期抚恤补助的退役军人承租公共租赁住房或保障性租赁住房时，应按家庭困难程度适当减免租金。 -/
+def rentReductionRuleApplies (veteran regularPension publicRental affordableRental : Bool) : Bool :=
+  veteran && regularPension && (publicRental || affordableRental)
+
+theorem publicAndAffordableRentHaveSameConditions (veteran regularPension : Bool) :
+    rentReductionRuleApplies veteran regularPension true false =
+    rentReductionRuleApplies veteran regularPension false true := by
+  rfl
+
+example : rentReductionRuleApplies true true true false = true := by decide
+example : rentReductionRuleApplies true true false true = true := by decide
+example : rentReductionRuleApplies true false true true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区实施《中华人民共和国集会游行示威法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b808d7aec)
+
+索引公布日 1997-10-17。
+
+> 第八条　凡以国家机关、政党、社会团体、企业事业单位名义申请组织或参加集会、游行、示威的，必须经该单位负责人批准，在申请书上签名，并加盖单位公章。组织集会、游行、示威单位签名的负责人即为集会、游行、示威的负责人。
+
+[第 8 条 · 以单位名义申请的手续 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国集会游行示威法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 以单位名义申请的手续。以所列单位名义申请组织或参加时，须经单位负责人批准，由其在申请书上签名，并加盖单位公章。 -/
+def organizationalApplicationFormalities (inOrganizationName approved signed sealed : Bool) : Prop :=
+  inOrganizationName = true → approved = true ∧ signed = true ∧ sealed = true
+
+theorem organizationalApplicationRequiresSeal (approved signed : Bool)
+    (compliant : organizationalApplicationFormalities true approved signed false) : False := by
+  have sealProof := (compliant rfl).2.2
+  cases sealProof
+
+example : organizationalApplicationFormalities true true true true := by
+  simp [organizationalApplicationFormalities]
+
+example : ¬ organizationalApplicationFormalities true true true false := by
+  simp [organizationalApplicationFormalities]
+```
+
+</details>
+
+> 第十条　集会、游行、示威的负责人，对主管机关不许可集会、游行、示威决定不服的，可以自接到决定通知之日起三日内，向同级人民政府申请复议。人民政府应当在接到申请复议书之日起三日内作出决定。
+
+[第 10 条 · 行政复议两项期限 · 查看 Lean 形式化](宁夏回族自治区实施《中华人民共和国集会游行示威法》办法.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政复议两项期限。负责人不服不许可决定的，可自收到通知起三日内向同级人民政府申请复议；人民政府须在收到申请书起三日内作出决定。 -/
+def reviewProcedureTimely (sameLevelGovernment : Bool)
+    (daysFromNoticeToApplication daysFromReceiptToDecision : Nat) : Prop :=
+  sameLevelGovernment = true ∧ daysFromNoticeToApplication ≤ 3 ∧ daysFromReceiptToDecision ≤ 3
+
+theorem reviewPeriodsSumAtMostSix {sameLevel : Bool} {applicationDays decisionDays : Nat}
+    (timely : reviewProcedureTimely sameLevel applicationDays decisionDays) :
+    applicationDays + decisionDays ≤ 6 :=
+  Nat.add_le_add timely.2.1 timely.2.2
+
+example : reviewProcedureTimely true 3 3 := by
+  unfold reviewProcedureTimely
+  decide
+
+example : ¬ reviewProcedureTimely true 2 4 := by
+  unfold reviewProcedureTimely
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区实施宪法宣誓制度办法](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0162b78b4fdb37e1)
+
+索引公布日 2018-04-03，施行日 2018-04-03。
+
+> 第八条　宣誓仪式一般应当在国家工作人员依照法定程序产生后当即进行，遇有特殊情况时应当在三个月内进行。
+
+[第 8 条 · 宪法宣誓仪式时间 · 查看 Lean 形式化](宁夏回族自治区实施宪法宣誓制度办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宪法宣誓仪式时间。一般应当在国家工作人员依法产生后当即举行，特殊情况应在三个月内举行。 -/
+def oathOnTime (special immediate withinThreeMonths : Bool) : Bool :=
+  if special then withinThreeMonths else immediate
+
+theorem specialOathWithinThreeMonths (immediate withinThreeMonths : Bool)
+    (onTime : oathOnTime true immediate withinThreeMonths = true) :
+    withinThreeMonths = true := by
+  simpa [oathOnTime] using onTime
+
+example : oathOnTime true false true = true := by decide
+example : oathOnTime false false true = false := by decide
+```
+
+</details>
+
+> 第九条　宣誓仪式根据情况，可以采取单独宣誓或者集体宣誓的形式。
+> 单独宣誓时，宣誓人应当左手抚按《中华人民共和国宪法》，右手举拳，诵读誓词。集体宣誓时，由一人领誓，领誓人左手抚按《中华人民共和国宪法》，右手举拳，领诵誓词；其他宣誓人整齐排列，右手举拳，跟诵誓词；诵读誓词后，宣誓人报本人姓名。
+> 宣誓场所应当庄重、严肃，悬挂中华人民共和国国旗或者国徽。宣誓仪式应当奏唱中华人民共和国国歌。
+
+[第 9 条 · 两类宣誓仪式共同适用的场所与国歌要求 · 查看 Lean 形式化](宁夏回族自治区实施宪法宣誓制度办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两类宣誓仪式共同适用的场所与国歌要求。场所应当庄重、严肃，悬挂国旗或者国徽，并在仪式中奏唱国歌。 -/
+def oathVenueCompliant (solemn flag emblem anthem : Bool) : Bool :=
+  solemn && (flag || emblem) && anthem
+
+theorem oathVenueRequiresAnthem (solemn flag emblem : Bool) :
+    oathVenueCompliant solemn flag emblem false = false := by
+  simp [oathVenueCompliant]
+
+example : oathVenueCompliant true false true true = true := by decide
+example : oathVenueCompliant true true true false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区审计监督条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8141c89c1fa6)
+
+索引公布日 2023-11-30，施行日 2023-11-30。
+
+> 第十条　县级以上人民政府审计机关对本级人民政府和上一级审计机关负责并报告工作，审计业务以上级审计机关领导为主。
+> 审计机关根据工作需要，经本级人民政府批准，可以在其审计管辖范围内设立派出机构。派出机构根据审计机关的授权，依法进行审计工作。
+
+[第 10 条 · 第二款设立派出机构 · 查看 Lean 形式化](宁夏回族自治区审计监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款设立派出机构。派出机构设立须有工作需要、经本级政府批准并位于审计管辖范围内。 -/
+def canEstablishAuditBranch (needed approved inJurisdiction : Bool) : Prop :=
+  needed = true ∧ approved = true ∧ inJurisdiction = true
+
+theorem auditBranchApprovedInJurisdiction (needed approved inJurisdiction : Bool)
+    (eligible : canEstablishAuditBranch needed approved inJurisdiction) :
+    approved = true ∧ inJurisdiction = true :=
+  eligible.2
+
+example : canEstablishAuditBranch true true true := by unfold canEstablishAuditBranch; decide
+example : ¬canEstablishAuditBranch true false true := by unfold canEstablishAuditBranch; decide
+```
+
+</details>
+
+> 第三十四条　审计机关应当根据审计项目计划确定的审计事项组成审计组，并在实施审计三日前，向被审计对象送达审计通知书。因特殊情况，经县级以上人民政府审计机关负责人批准，审计机关可以直接持审计通知书进行审计。
+> 被审计单位应当配合审计机关的工作，并提供必要的工作条件。
+
+[第 34 条 · 第一款审计通知期限及特别程序 · 查看 Lean 形式化](宁夏回族自治区审计监督条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款审计通知期限及特别程序。通常至少提前三日向被审计对象送达通知书。特殊情况经县级以上人民政府审计机关负责人批准后，可以直接持通知书进行审计。 -/
+def auditNoticeCompliant (delivered carried special approved : Bool) (leadDays : Nat) : Prop :=
+  (delivered = true ∧ 3 ≤ leadDays) ∨
+  (carried = true ∧ special = true ∧ approved = true)
+
+theorem shortAuditNoticeRequiresExceptionApproval (delivered carried special approved : Bool)
+    (leadDays : Nat) (short : leadDays < 3)
+    (compliant : auditNoticeCompliant delivered carried special approved leadDays) :
+    special = true ∧ approved = true := by
+  rcases compliant with regular | exceptional
+  · exact False.elim (Nat.not_le_of_lt short regular.2)
+  · exact exceptional.2
+
+example : auditNoticeCompliant true false false false 3 := by unfold auditNoticeCompliant; decide
+example : auditNoticeCompliant false true true true 0 := by unfold auditNoticeCompliant; decide
+example : ¬auditNoticeCompliant false true true false 0 := by unfold auditNoticeCompliant; decide
+```
+
+</details>
+
+### [宁夏回族自治区家庭服务业条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ca796f0b00)
+
+索引公布日 2011-12-28，施行日 2012-03-01。
+
+> 第十五条　家庭服务经营者应当与家庭服务消费者订立家庭服务合同，家庭服务合同一般采用书面形式。家庭服务经营者提供一次性或者临时家庭服务的，也可以采用口头或者双方认可的其他形式订立合同。
+> 家庭服务经营者在订立家庭服务合同时应当向家庭服务消费者说明家庭服务人员基本情况、服务价格、服务标准等信息。
+
+[第 15 条 · 第一款口头订立合同的例外 · 查看 Lean 形式化](宁夏回族自治区家庭服务业条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款口头订立合同的例外。一次性或临时家庭服务可口头订立合同。 -/
+def oralFormAllowed (oneTime temporary : Bool) : Bool :=
+  oneTime || temporary
+
+theorem temporaryServiceAllowsOralForm (oneTime : Bool) :
+    oralFormAllowed oneTime true = true := by
+  cases oneTime <;> rfl
+
+example : oralFormAllowed true false = true := by decide
+example : oralFormAllowed false false = false := by decide
+```
+
+</details>
+
+> 第十九条　家庭服务经营者应当依法从事家庭服务经营活动，不得有下列行为：
+> （一）扣押家庭服务人员居民身份证或者其他证件；
+> （二）向家庭服务人员收取抵押金或者要求家庭服务人员提供担保；
+> （三）招用未满十六周岁或者不能提供合法有效身份证明的人员从事家庭服务工作。
+
+[第 19 条 · 第三项招用禁止条件 · 查看 Lean 形式化](宁夏回族自治区家庭服务业条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项招用禁止条件。经营者不得招用未满十六周岁或不能提供合法有效身份证明的人员从事家庭服务。 -/
+def hiringBarred (age : Nat) (validIdentification : Bool) : Bool :=
+  decide (age < 16) || !validIdentification
+
+theorem underSixteenBarsHiring (age : Nat) (validIdentification : Bool)
+    (underage : age < 16) : hiringBarred age validIdentification = true := by
+  simp [hiringBarred, underage]
+
+example : hiringBarred 16 false = true := by decide
+example : hiringBarred 16 true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区岩画保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e7b0744d0)
+
+索引公布日 2017-03-30，施行日 2017-03-30。
+
+> 第二十三条　人民法院、人民检察院、公安机关、海关和工商行政管理部门依法收缴的岩画，应当登记造册，妥善保管，在结案后三十日内无偿移交文物主管部门指定的国有文物收藏单位收藏。
+> 鼓励单位和个人将所收集的岩画捐献给当地文物主管部门研究收藏。
+
+[第 23 条 · 依法收缴岩画的结案后移交 · 查看 Lean 形式化](宁夏回族自治区岩画保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法收缴岩画的结案后移交。结案后三十日内无偿移交文物主管部门指定的国有文物收藏单位 -/
+def seizedRockArtTransferCompliant (daysAfterClosure : Nat)
+    (withoutCharge designatedStateCollection : Bool) : Prop :=
+  daysAfterClosure ≤ 30 ∧ withoutCharge = true ∧ designatedStateCollection = true
+
+theorem transferDeadline (days : Nat) :
+    seizedRockArtTransferCompliant days true true ↔ days ≤ 30 := by
+  simp [seizedRockArtTransferCompliant]
+
+example : seizedRockArtTransferCompliant 30 true true := by
+  unfold seizedRockArtTransferCompliant
+  decide
+example : ¬seizedRockArtTransferCompliant 31 true true := by
+  unfold seizedRockArtTransferCompliant
+  decide
+```
+
+</details>
+
+> 第二十七条　利用岩画开辟参观旅游景点的，应当由县级以上人民政府制定利用方案和保护措施，征得上一级人民政府文物主管部门同意后，报自治区人民政府审核批准。
+> 未经批准，任何单位或者个人不得利用岩画点开辟参观旅游景点。
+
+[第 27 条 · 开辟岩画参观旅游景点 · 查看 Lean 形式化](宁夏回族自治区岩画保护条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开辟岩画参观旅游景点。县级以上人民政府制定利用方案和保护措施，征得上一级人民政府文物主管部门同意并报自治区人民政府审核批准 -/
+def rockArtTourismProcedureComplete (usePlan protectionMeasures higherHeritageConsent regionalApproval : Bool) : Bool :=
+  usePlan && protectionMeasures && higherHeritageConsent && regionalApproval
+
+theorem tourismRequiresRegionalApproval (plan measures consent : Bool) :
+    rockArtTourismProcedureComplete plan measures consent false = false := by
+  cases plan <;> cases measures <;> cases consent <;> decide
+
+example : rockArtTourismProcedureComplete true true true true = true := by decide
+example : rockArtTourismProcedureComplete true false true true = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区市容环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a024214e83641)
+
+索引公布日 2023-08-02，施行日 2023-10-01。
+
+> 第二十三条　对道路范围外停放、影响城市市容环境的废弃汽车，市容环境卫生行政主管部门依据相关法律法规，组织引导车辆所有人自行清理和依法处置。
+> 互联网租赁自行车运营企业应当履行企业主体责任，遵守设区的市、县（市、区）人民政府及其有关部门允许的投放范围、数量和相关管理要求，有序投放车辆，对车辆规范停放实施跟踪管理，加强车辆日常养护，及时回收故障、破损、废弃车辆。承租人应当文明使用互联网租赁车辆，使用后有序停放。
+
+[第 23 条 · 第二款 · 查看 Lean 形式化](宁夏回族自治区市容环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。互联网租赁自行车运营企业的投放应符合主管机关允许的范围、数量及相关管理要求。 -/
+def deploymentComplies (withinArea followsRequirements : Bool) (quantity limit : Nat) : Bool :=
+  withinArea && decide (quantity ≤ limit) && followsRequirements
+
+theorem excess_bicycles_fail_deployment_check
+    (withinArea followsRequirements : Bool) (quantity limit : Nat) (h : limit < quantity) :
+    deploymentComplies withinArea followsRequirements quantity limit = false := by
+  simp [deploymentComplies, Nat.not_le.mpr h]
+
+example : deploymentComplies true true 100 100 = true := by decide
+example : deploymentComplies true true 101 100 = false := by decide
+example : deploymentComplies false true 90 100 = false := by decide
+```
+
+</details>
+
+> 第二十八条　一切单位和个人，都不得在城市建筑物、设施以及树木上涂写、刻画。
+> 单位和个人在城市建筑物、设施上张挂、张贴宣传品等，应当经市容环境卫生行政主管部门或者其他有关部门批准。
+
+[第 28 条 · 第二款 · 查看 Lean 形式化](宁夏回族自治区市容环境卫生管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。单位或个人在城市建筑物、设施上张挂或张贴宣传品，应经市容环境卫生行政主管部门或其他有关部门批准。 -/
+def violatesPostingApproval (onCityBuildingOrFacility hangsOrPosts : Bool)
+    (sanitationApproval otherCompetentApproval : Bool) : Bool :=
+  onCityBuildingOrFacility && hangsOrPosts && !(sanitationApproval || otherCompetentApproval)
+
+theorem city_posting_requires_approval (sanitationApproval otherCompetentApproval : Bool) :
+    violatesPostingApproval true true sanitationApproval otherCompetentApproval = true ↔
+      sanitationApproval = false ∧ otherCompetentApproval = false := by
+  cases sanitationApproval <;> cases otherCompetentApproval <;> decide
+
+example : violatesPostingApproval true true false false = true := by decide
+example : violatesPostingApproval true true false true = false := by decide
+example : violatesPostingApproval false true false false = false := by decide
+```
+
+</details>
+
+### [宁夏回族自治区建筑管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019633575fa07674)
+
+索引公布日 2025-03-28，施行日 2025-03-28。
+
+> 第十三条　建设单位应当自领取施工许可证之日起三个月内开工。因故不能按期开工的，应当向发证机关申请延期；延期以两次为限，每次不得超过三个月。不开工又不申请延期或超过延期时限的，施工许可证自行废止。
+
+[第 13 条 · 开工期限及延期次数与时长 · 查看 Lean 形式化](宁夏回族自治区建筑管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开工期限及延期次数与时长。初始开工期限三个月。依法申请延期，每次最多三个月，最多两次。列表记录已获准的延期月数，模型采用整月。 -/
+def TimelyStart (elapsedMonths : Nat) (approvedExtensions : List Nat) : Prop :=
+  approvedExtensions.length ≤ 2 ∧
+    (∀ months ∈ approvedExtensions, months ≤ 3) ∧
+    elapsedMonths ≤ 3 + approvedExtensions.sum
+
+theorem compliant_start_within_nine_months
+    {elapsedMonths : Nat} {approvedExtensions : List Nat}
+    (h : TimelyStart elapsedMonths approvedExtensions) : elapsedMonths ≤ 9 := by
+  rcases h with ⟨count, limits, elapsed⟩
+  rcases approvedExtensions with _ | ⟨first, rest⟩
+  · simp at elapsed
+    omega
+  rcases rest with _ | ⟨second, more⟩
+  · have bound := limits first (by simp)
+    simp at elapsed
+    omega
+  rcases more with _ | ⟨third, remaining⟩
+  · have firstBound := limits first (by simp)
+    have secondBound := limits second (by simp)
+    simp at elapsed
+    omega
+  · simp at count
+
+example : TimelyStart 9 [3, 3] := by
+  unfold TimelyStart
+  simp
+
+example : ¬ TimelyStart 8 [2, 2] := by
+  unfold TimelyStart
+  simp
+
+example : ¬ TimelyStart 6 [1, 1, 1] := by
+  unfold TimelyStart
+  simp
+```
+
+</details>
+
+> 第二十三条　禁止倒手转包工程。
+> 建筑工程总承包单位可以将承包工程中的非主体工程发包给具有相应资质条件的分包单位，但是，除总承包合同中约定的分包外，必须经建设单位同意。分包单位不得将分包工程再分包。施工总承包的，建筑工程主体结构的施工必须由总承包单位自行完成。
+
+[第 23 条 · 总承包单位分包非主体工程 · 查看 Lean 形式化](宁夏回族自治区建筑管理条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 总承包单位分包非主体工程。非主体工程可以分包给具备相应资质的分包单位。除总承包合同约定的分包外，须经建设单位同意。 -/
+def SubcontractAllowed (nonMain qualified inContract ownerConsents : Prop) : Prop :=
+  nonMain ∧ qualified ∧ (inContract ∨ ownerConsents)
+
+theorem unlisted_subcontract_needs_owner_consent
+    {nonMain qualified inContract ownerConsents : Prop}
+    (allowed : SubcontractAllowed nonMain qualified inContract ownerConsents)
+    (unlisted : ¬ inContract) : ownerConsents :=
+  allowed.2.2.resolve_left unlisted
+
+example : SubcontractAllowed True True True False := by
+  unfold SubcontractAllowed
+  decide
+
+example : ¬ SubcontractAllowed True True False False := by
+  unfold SubcontractAllowed
+  decide
+
+example : ¬ SubcontractAllowed False True True True := by
+  unfold SubcontractAllowed
+  decide
+```
+
+</details>
+
+### [宁夏回族自治区建设工程勘察设计管理条例](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f01730d84d2ac26a3)
+
+索引公布日 2020-06-09，施行日 2020-06-09。
+
+> 第八条　建设工程勘察、设计单位变更名称、地址、隶属关系、法定代表人的，应当在变更后三十日内向自治区建设行政主管部门备案。
+> 建设工程勘察、设计单位分立、合并以及终止业务活动的，应当在分立、合并、终止业务后三十日内向原发证机关申请重新办理资质审查手续或者注销资质证书。
+
+[第 8 条 · 单位变更备案期限 · 查看 Lean 形式化](宁夏回族自治区建设工程勘察设计管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位变更备案期限。名称等事项变更应在三十日内向自治区建设行政主管部门备案。 -/
+def changeFilingCompliant (elapsedDays : Nat) (filedWithRegionalAuthority : Bool) : Bool :=
+  decide (elapsedDays ≤ 30) && filedWithRegionalAuthority
+
+theorem filingDeadlineBoundary :
+    changeFilingCompliant 30 true = true ∧ changeFilingCompliant 31 true = false := by decide
+
+example : changeFilingCompliant 20 true = true := by decide
+example : changeFilingCompliant 20 false = false := by decide
+```
+
+</details>
+
+> 第十六条　公开招标的，招标人应当在招标公告中明确是否给予未中标单位经济补偿及补偿金额；邀请招标的，应当给未中标单位经济补偿，补偿金额应当在邀请书中明确。
+> 招标单位或者中标单位使用投标单位未中标的勘察、设计方案的，应当征得投标单位同意并付给使用费。
+
+[第 16 条 · 未中标方案的使用 · 查看 Lean 形式化](宁夏回族自治区建设工程勘察设计管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未中标方案的使用。招标单位或中标单位使用未中标方案时须取得投标单位同意并支付使用费。 -/
+def proposalUseCompliant (used consent feePaid : Bool) : Bool :=
+  !used || (consent && feePaid)
+
+theorem useRequiresConsentAndPayment (consent feePaid : Bool)
+    (h : consent = false ∨ feePaid = false) :
+    proposalUseCompliant true consent feePaid = false := by
+  rcases h with h | h
+  · simp [proposalUseCompliant, h]
+  · simp [proposalUseCompliant, h]
+
+example : proposalUseCompliant true true true = true := by decide
+example : proposalUseCompliant true false true = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -914,7 +5286,45 @@ example : article10ProjectScale .first [150000, 100001] := by
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [宁夏回族自治区专业技术人员继续教育条例](原文/宁夏回族自治区专业技术人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e9591328b5) | 24 | [7](宁夏回族自治区专业技术人员继续教育条例.lean#L11) · [13](宁夏回族自治区专业技术人员继续教育条例.lean#L31) |
+| [宁夏回族自治区中医药条例](原文/宁夏回族自治区中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ffaed08828ad) | 57 | [4](宁夏回族自治区中医药条例.lean#L11) · [12](宁夏回族自治区中医药条例.lean#L26) |
+| [宁夏回族自治区乡、镇人民政府工作条例](原文/宁夏回族自治区乡、镇人民政府工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbda341e2b6d) | 11 | [4](宁夏回族自治区乡、镇人民政府工作条例.lean#L11) · [8](宁夏回族自治区乡、镇人民政府工作条例.lean#L26) |
+| [宁夏回族自治区乡村振兴促进条例](原文/宁夏回族自治区乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b41ea364d716d) | 72 | [13](宁夏回族自治区乡村振兴促进条例.lean#L11) · [66](宁夏回族自治区乡村振兴促进条例.lean#L27) |
+| [宁夏回族自治区交通运输综合行政执法条例](原文/宁夏回族自治区交通运输综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019633369b01721b) | 41 | [5](宁夏回族自治区交通运输综合行政执法条例.lean#L11) · [10](宁夏回族自治区交通运输综合行政执法条例.lean#L25) |
+| [宁夏回族自治区产品质量监督管理条例](原文/宁夏回族自治区产品质量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b89227af5) | 46 | [11](宁夏回族自治区产品质量监督管理条例.lean#L11) · [14](宁夏回族自治区产品质量监督管理条例.lean#L26) |
 | [宁夏回族自治区人口与计划生育条例](原文/宁夏回族自治区人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dd6e9533c1a24) | 60 | [38](宁夏回族自治区人口与计划生育条例.lean#L16) |
+| [宁夏回族自治区人才市场条例](原文/宁夏回族自治区人才市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb63824ce37a5) | 44 | [8](宁夏回族自治区人才市场条例.lean#L11) · [31](宁夏回族自治区人才市场条例.lean#L32) |
+| [宁夏回族自治区人才资源开发条例](原文/宁夏回族自治区人才资源开发条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d11ca410c5) | 33 | [17](宁夏回族自治区人才资源开发条例.lean#L11) · [19](宁夏回族自治区人才资源开发条例.lean#L30) |
+| [宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例](原文/宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016dcec9c3d37c49) | 45 | [11](宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例.lean#L11) · [24](宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例.lean#L31) |
+| [宁夏回族自治区人民代表大会常务委员会人事任免工作条例](原文/宁夏回族自治区人民代表大会常务委员会人事任免工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723b4e29485afd) | 41 | [10](宁夏回族自治区人民代表大会常务委员会人事任免工作条例.lean#L11) · [34](宁夏回族自治区人民代表大会常务委员会人事任免工作条例.lean#L26) |
+| [宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定](原文/宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c539a2ee77e0) | 12 | [3](宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定.lean#L11) · [7](宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定.lean#L34) |
+| [宁夏回族自治区人民代表大会常务委员会立法听证条例](原文/宁夏回族自治区人民代表大会常务委员会立法听证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c53d4c3c7834) | 27 | [11](宁夏回族自治区人民代表大会常务委员会立法听证条例.lean#L11) · [22](宁夏回族自治区人民代表大会常务委员会立法听证条例.lean#L29) |
+| [宁夏回族自治区人民代表大会常务委员会组成人员守则](原文/宁夏回族自治区人民代表大会常务委员会组成人员守则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ec1c08ecb7f2c) | 25 | [13](宁夏回族自治区人民代表大会常务委员会组成人员守则.lean#L11) · [17](宁夏回族自治区人民代表大会常务委员会组成人员守则.lean#L36) |
+| [宁夏回族自治区人民代表大会常务委员会议事规则](原文/宁夏回族自治区人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182a08f706d354a) | 46 | [8](宁夏回族自治区人民代表大会常务委员会议事规则.lean#L11) · [36](宁夏回族自治区人民代表大会常务委员会议事规则.lean#L35) |
+| [宁夏回族自治区人民武装工作条例](原文/宁夏回族自治区人民武装工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283a2598798c) | 46 | [35](宁夏回族自治区人民武装工作条例.lean#L11) · [40](宁夏回族自治区人民武装工作条例.lean#L26) |
+| [宁夏回族自治区人民调解条例](原文/宁夏回族自治区人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f36ce37586424) | 40 | [23](宁夏回族自治区人民调解条例.lean#L11) · [26](宁夏回族自治区人民调解条例.lean#L29) |
+| [宁夏回族自治区价格条例](原文/宁夏回族自治区价格条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282cc6216fee) | 39 | [11](宁夏回族自治区价格条例.lean#L11) · [18](宁夏回族自治区价格条例.lean#L30) |
+| [宁夏回族自治区企业民主管理条例](原文/宁夏回族自治区企业民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb48ab0b9e) | 43 | [8](宁夏回族自治区企业民主管理条例.lean#L11) · [14](宁夏回族自治区企业民主管理条例.lean#L31) |
+| [宁夏回族自治区优化营商环境条例](原文/宁夏回族自治区优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181806420f30180652d9ac8656f) | 70 | [37](宁夏回族自治区优化营商环境条例.lean#L11) · [61](宁夏回族自治区优化营商环境条例.lean#L28) |
+| [宁夏回族自治区体育发展条例](原文/宁夏回族自治区体育发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f3ab6ea56a83) | 60 | [19](宁夏回族自治区体育发展条例.lean#L11) · [22](宁夏回族自治区体育发展条例.lean#L32) |
+| [宁夏回族自治区供热条例](原文/宁夏回族自治区供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2a1095cc1b0c) | 63 | [11](宁夏回族自治区供热条例.lean#L11) · [25](宁夏回族自治区供热条例.lean#L26) |
+| [宁夏回族自治区供用电条例](原文/宁夏回族自治区供用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eabbefbe81cb9) | 53 | [15](宁夏回族自治区供用电条例.lean#L11) · [36](宁夏回族自治区供用电条例.lean#L33) |
+| [宁夏回族自治区促进科技成果转化条例](原文/宁夏回族自治区促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae13016652c82be502a8) | 45 | [14](宁夏回族自治区促进科技成果转化条例.lean#L11) · [42](宁夏回族自治区促进科技成果转化条例.lean#L28) |
+| [宁夏回族自治区保护消费者合法权益条例](原文/宁夏回族自治区保护消费者合法权益条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c55be09979d5) | 40 | [15](宁夏回族自治区保护消费者合法权益条例.lean#L11) · [24](宁夏回族自治区保护消费者合法权益条例.lean#L27) |
+| [宁夏回族自治区全民阅读促进条例](原文/宁夏回族自治区全民阅读促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ffa740462877) | 33 | [11](宁夏回族自治区全民阅读促进条例.lean#L11) · [29](宁夏回族自治区全民阅读促进条例.lean#L27) |
+| [宁夏回族自治区公共文化服务保障条例](原文/宁夏回族自治区公共文化服务保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182a0a821383a23) | 54 | [16](宁夏回族自治区公共文化服务保障条例.lean#L11) · [25](宁夏回族自治区公共文化服务保障条例.lean#L27) |
+| [宁夏回族自治区公安机关警务辅助人员条例](原文/宁夏回族自治区公安机关警务辅助人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175405d3dd9136e) | 30 | [17](宁夏回族自治区公安机关警务辅助人员条例.lean#L11) · [19](宁夏回族自治区公安机关警务辅助人员条例.lean#L27) |
+| [宁夏回族自治区公民举报保护条例](原文/宁夏回族自治区公民举报保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127de897e1d51) | 18 | [7](宁夏回族自治区公民举报保护条例.lean#L11) · [9](宁夏回族自治区公民举报保护条例.lean#L37) |
+| [宁夏回族自治区公证条例](原文/宁夏回族自治区公证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c6d5669b84557) | 43 | [26](宁夏回族自治区公证条例.lean#L11) · [30](宁夏回族自治区公证条例.lean#L26) |
+| [宁夏回族自治区公路路政管理条例](原文/宁夏回族自治区公路路政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee801730d91e28f2645) | 50 | [28](宁夏回族自治区公路路政管理条例.lean#L11) · [33](宁夏回族自治区公路路政管理条例.lean#L46) |
+| [宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例](原文/宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15d72597470ba) | 19 | [4](宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例.lean#L11) · [16](宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例.lean#L27) |
+| [宁夏回族自治区养老服务促进条例](原文/宁夏回族自治区养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e20c4d20f9) | 52 | [23](宁夏回族自治区养老服务促进条例.lean#L11) · [31](宁夏回族自治区养老服务促进条例.lean#L32) |
+| [宁夏回族自治区农业机械化促进条例](原文/宁夏回族自治区农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eab9ccf541ae0) | 40 | [26](宁夏回族自治区农业机械化促进条例.lean#L11) · [27](宁夏回族自治区农业机械化促进条例.lean#L28) |
+| [宁夏回族自治区农业机械安全监督管理条例](原文/宁夏回族自治区农业机械安全监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128445a1e03c9) | 38 | [4](宁夏回族自治区农业机械安全监督管理条例.lean#L11) · [26](宁夏回族自治区农业机械安全监督管理条例.lean#L27) |
+| [宁夏回族自治区农村公路条例](原文/宁夏回族自治区农村公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282932266c03) | 39 | [11](宁夏回族自治区农村公路条例.lean#L11) · [14](宁夏回族自治区农村公路条例.lean#L27) |
+| [宁夏回族自治区农村集体经济承包合同管理条例](原文/宁夏回族自治区农村集体经济承包合同管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ac1507a35) | 28 | [6](宁夏回族自治区农村集体经济承包合同管理条例.lean#L11) · [13](宁夏回族自治区农村集体经济承包合同管理条例.lean#L28) |
+| [宁夏回族自治区刑事被害人困难救助条例](原文/宁夏回族自治区刑事被害人困难救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127daf07d19d1) | 16 | [7](宁夏回族自治区刑事被害人困难救助条例.lean#L11) · [9](宁夏回族自治区刑事被害人困难救助条例.lean#L34) |
+| [宁夏回族自治区创业与就业促进条例](原文/宁夏回族自治区创业与就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283929d078a1) | 40 | [17](宁夏回族自治区创业与就业促进条例.lean#L11) · [30](宁夏回族自治区创业与就业促进条例.lean#L43) |
+| [宁夏回族自治区动物防疫条例](原文/宁夏回族自治区动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dd6e6b67b1c6c) | 48 | [4](宁夏回族自治区动物防疫条例.lean#L11) · [46](宁夏回族自治区动物防疫条例.lean#L26) |
 | [宁夏回族自治区劳动合同条例](原文/宁夏回族自治区劳动合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163910cb5113c93) | 57 | [12](宁夏回族自治区劳动合同条例.lean#L11) · [17](宁夏回族自治区劳动合同条例.lean#L29) |
 | [宁夏回族自治区厂务公开条例](原文/宁夏回族自治区厂务公开条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01639107d449534b) | 15 | [9](宁夏回族自治区厂务公开条例.lean#L11) · [10](宁夏回族自治区厂务公开条例.lean#L35) |
 | [宁夏回族自治区反不正当竞争条例](原文/宁夏回族自治区反不正当竞争条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283a3523799a) | 51 | [8](宁夏回族自治区反不正当竞争条例.lean#L11) · [28](宁夏回族自治区反不正当竞争条例.lean#L40) |
@@ -927,100 +5337,62 @@ example : article10ProjectScale .first [150000, 100001] := by
 | [宁夏回族自治区土壤污染防治条例](原文/宁夏回族自治区土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a036bf12181a6a) | 51 | [12](宁夏回族自治区土壤污染防治条例.lean#L11) · [15](宁夏回族自治区土壤污染防治条例.lean#L31) |
 | [宁夏回族自治区地方储备粮管理条例](原文/宁夏回族自治区地方储备粮管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a023c80dc5f7a) | 48 | [11](宁夏回族自治区地方储备粮管理条例.lean#L11) · [28](宁夏回族自治区地方储备粮管理条例.lean#L27) |
 | [宁夏回族自治区城市房地产开发经营管理条例](原文/宁夏回族自治区城市房地产开发经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601963357ae136064) | 50 | [6](宁夏回族自治区城市房地产开发经营管理条例.lean#L11) · [10](宁夏回族自治区城市房地产开发经营管理条例.lean#L35) |
+| [宁夏回族自治区城市绿化管理条例](原文/宁夏回族自治区城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01963356d100760a) | 42 | [6](宁夏回族自治区城市绿化管理条例.lean#L11) · [12](宁夏回族自治区城市绿化管理条例.lean#L27) |
+| [宁夏回族自治区城镇地下管线管理条例](原文/宁夏回族自治区城镇地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828fc766bce) | 45 | [7](宁夏回族自治区城镇地下管线管理条例.lean#L11) · [25](宁夏回族自治区城镇地下管线管理条例.lean#L27) |
+| [宁夏回族自治区基本农田保护条例](原文/宁夏回族自治区基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d50973140e) | 39 | [18](宁夏回族自治区基本农田保护条例.lean#L11) · [38](宁夏回族自治区基本农田保护条例.lean#L34) |
+| [宁夏回族自治区大气污染防治条例](原文/宁夏回族自治区大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a036ba613519fc) | 47 | [4](宁夏回族自治区大气污染防治条例.lean#L11) · [43](宁夏回族自治区大气污染防治条例.lean#L27) |
+| [宁夏回族自治区奶产业发展条例](原文/宁夏回族自治区奶产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192b1fb4e656cb5) | 58 | [5](宁夏回族自治区奶产业发展条例.lean#L11) · [7](宁夏回族自治区奶产业发展条例.lean#L26) |
+| [宁夏回族自治区妇女权益保障条例](原文/宁夏回族自治区妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173f02f5d5c3e50) | 65 | [22](宁夏回族自治区妇女权益保障条例.lean#L11) · [38](宁夏回族自治区妇女权益保障条例.lean#L28) |
+| [宁夏回族自治区安全生产条例](原文/宁夏回族自治区安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b0182a0a3110d7ca3) | 67 | [17](宁夏回族自治区安全生产条例.lean#L11) · [18](宁夏回族自治区安全生产条例.lean#L30) |
+| [宁夏回族自治区宗教事务条例](原文/宁夏回族自治区宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189e35e49018a023686433fcb) | 76 | [17](宁夏回族自治区宗教事务条例.lean#L11) · [19](宁夏回族自治区宗教事务条例.lean#L34) |
+| [宁夏回族自治区实施《中华人民共和国人民防空法》办法](原文/宁夏回族自治区实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01638ffca04151d8) | 43 | [4](宁夏回族自治区实施《中华人民共和国人民防空法》办法.lean#L11) · [42](宁夏回族自治区实施《中华人民共和国人民防空法》办法.lean#L28) |
+| [宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则](原文/宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c5321b007796) | 62 | [29](宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.lean#L11) · [53](宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.lean#L37) |
+| [宁夏回族自治区实施《中华人民共和国农业技术推广法》办法](原文/宁夏回族自治区实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dd6e4c29919e6) | 36 | [23](宁夏回族自治区实施《中华人民共和国农业技术推广法》办法.lean#L11) · [28](宁夏回族自治区实施《中华人民共和国农业技术推广法》办法.lean#L27) |
+| [宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法](原文/宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2a16165b7f8f) | 45 | [4](宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法.lean#L11) · [41](宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法.lean#L27) |
+| [宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](原文/宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2a1327457f59) | 57 | [19](宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L11) · [24](宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L41) |
+| [宁夏回族自治区实施《中华人民共和国国防教育法》办法](原文/宁夏回族自治区实施《中华人民共和国国防教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb80da87151a) | 21 | [4](宁夏回族自治区实施《中华人民共和国国防教育法》办法.lean#L11) · [17](宁夏回族自治区实施《中华人民共和国国防教育法》办法.lean#L29) |
+| [宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法](原文/宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a15d94b3670c39) | 27 | [13](宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) · [16](宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法.lean#L32) |
+| [宁夏回族自治区实施《中华人民共和国工会法》办法](原文/宁夏回族自治区实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a01902f5716c50713) | 53 | [7](宁夏回族自治区实施《中华人民共和国工会法》办法.lean#L11) · [13](宁夏回族自治区实施《中华人民共和国工会法》办法.lean#L33) |
+| [宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法](原文/宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01639107a31c5364) | 32 | [10](宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11) · [11](宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L27) |
+| [宁夏回族自治区实施《中华人民共和国教师法》办法](原文/宁夏回族自治区实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c904ff0f7cdf) | 25 | [6](宁夏回族自治区实施《中华人民共和国教师法》办法.lean#L11) · [15](宁夏回族自治区实施《中华人民共和国教师法》办法.lean#L34) |
+| [宁夏回族自治区实施《中华人民共和国文物保护法》办法](原文/宁夏回族自治区实施《中华人民共和国文物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b38af50017b39c0c17e036d) | 37 | [15](宁夏回族自治区实施《中华人民共和国文物保护法》办法.lean#L11) · [16](宁夏回族自治区实施《中华人民共和国文物保护法》办法.lean#L27) |
+| [宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定](原文/宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b30d0897863d7) | 28 | [12](宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定.lean#L11) · [24](宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定.lean#L28) |
+| [宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法](原文/宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a15d94b32b763b) | 34 | [13](宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法.lean#L11) · [18](宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法.lean#L33) |
+| [宁夏回族自治区实施《中华人民共和国标准化法》办法](原文/宁夏回族自治区实施《中华人民共和国标准化法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce4f040e47) | 34 | [11](宁夏回族自治区实施《中华人民共和国标准化法》办法.lean#L11) · [12](宁夏回族自治区实施《中华人民共和国标准化法》办法.lean#L27) |
+| [宁夏回族自治区实施《中华人民共和国残疾人保障法》办法](原文/宁夏回族自治区实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284bbe170a91) | 46 | [19](宁夏回族自治区实施《中华人民共和国残疾人保障法》办法.lean#L11) · [22](宁夏回族自治区实施《中华人民共和国残疾人保障法》办法.lean#L35) |
+| [宁夏回族自治区实施《中华人民共和国水土保持法》办法](原文/宁夏回族自治区实施《中华人民共和国水土保持法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15d7259ae70be) | 26 | [7](宁夏回族自治区实施《中华人民共和国水土保持法》办法.lean#L11) · [18](宁夏回族自治区实施《中华人民共和国水土保持法》办法.lean#L26) |
+| [宁夏回族自治区实施《中华人民共和国水法》办法](原文/宁夏回族自治区实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101940718b775253a) | 56 | [21](宁夏回族自治区实施《中华人民共和国水法》办法.lean#L11) · [47](宁夏回族自治区实施《中华人民共和国水法》办法.lean#L31) |
+| [宁夏回族自治区实施《中华人民共和国消防法》办法](原文/宁夏回族自治区实施《中华人民共和国消防法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601963358469e6076) | 41 | [5](宁夏回族自治区实施《中华人民共和国消防法》办法.lean#L11) · [12](宁夏回族自治区实施《中华人民共和国消防法》办法.lean#L27) |
+| [宁夏回族自治区实施《中华人民共和国矿山安全法》办法](原文/宁夏回族自治区实施《中华人民共和国矿山安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016371379db84588) | 47 | [32](宁夏回族自治区实施《中华人民共和国矿山安全法》办法.lean#L11) · [46](宁夏回族自治区实施《中华人民共和国矿山安全法》办法.lean#L31) |
+| [宁夏回族自治区实施《中华人民共和国红十字会法》办法](原文/宁夏回族自治区实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182a093f2373565) | 24 | [16](宁夏回族自治区实施《中华人民共和国红十字会法》办法.lean#L11) · [19](宁夏回族自治区实施《中华人民共和国红十字会法》办法.lean#L27) |
+| [宁夏回族自治区实施《中华人民共和国节约能源法》办法](原文/宁夏回族自治区实施《中华人民共和国节约能源法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744e395bbe0e3b) | 56 | [27](宁夏回族自治区实施《中华人民共和国节约能源法》办法.lean#L11) · [51](宁夏回族自治区实施《中华人民共和国节约能源法》办法.lean#L34) |
+| [宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定](原文/宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a036a7559637ce) | 32 | [14](宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定.lean#L11) · [18](宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定.lean#L29) |
+| [宁夏回族自治区实施《中华人民共和国集会游行示威法》办法](原文/宁夏回族自治区实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b808d7aec) | 23 | [8](宁夏回族自治区实施《中华人民共和国集会游行示威法》办法.lean#L11) · [10](宁夏回族自治区实施《中华人民共和国集会游行示威法》办法.lean#L30) |
+| [宁夏回族自治区实施宪法宣誓制度办法](原文/宁夏回族自治区实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0162b78b4fdb37e1) | 11 | [8](宁夏回族自治区实施宪法宣誓制度办法.lean#L11) · [9](宁夏回族自治区实施宪法宣誓制度办法.lean#L27) |
+| [宁夏回族自治区审计监督条例](原文/宁夏回族自治区审计监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8141c89c1fa6) | 49 | [10](宁夏回族自治区审计监督条例.lean#L11) · [34](宁夏回族自治区审计监督条例.lean#L28) |
+| [宁夏回族自治区家庭服务业条例](原文/宁夏回族自治区家庭服务业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ca796f0b00) | 48 | [15](宁夏回族自治区家庭服务业条例.lean#L11) · [19](宁夏回族自治区家庭服务业条例.lean#L27) |
+| [宁夏回族自治区岩画保护条例](原文/宁夏回族自治区岩画保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e7b0744d0) | 33 | [23](宁夏回族自治区岩画保护条例.lean#L11) · [27](宁夏回族自治区岩画保护条例.lean#L32) |
+| [宁夏回族自治区市容环境卫生管理条例](原文/宁夏回族自治区市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a024214e83641) | 49 | [23](宁夏回族自治区市容环境卫生管理条例.lean#L11) · [28](宁夏回族自治区市容环境卫生管理条例.lean#L29) |
+| [宁夏回族自治区建筑管理条例](原文/宁夏回族自治区建筑管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019633575fa07674) | 67 | [13](宁夏回族自治区建筑管理条例.lean#L11) · [23](宁夏回族自治区建筑管理条例.lean#L51) |
+| [宁夏回族自治区建设工程勘察设计管理条例](原文/宁夏回族自治区建设工程勘察设计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f01730d84d2ac26a3) | 44 | [8](宁夏回族自治区建设工程勘察设计管理条例.lean#L11) · [16](宁夏回族自治区建设工程勘察设计管理条例.lean#L26) |
 | [宁夏回族自治区人民代表大会议事规则](原文/宁夏回族自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019cb2c40a22550d) | 70 | [第 3 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 比例下限](条文补录101.lean#L13) · [第 10 条 · 过半数](条文补录101.lean#L27) · [第 11 条 · 过半数](条文补录101.lean#L44) · [第 12 条 · 过半数](条文补录101.lean#L59) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 42 条 · 数量下限](条文补录101.lean#L73) · [第 54 条 · 条件义务](条文补录401.lean#L28) · [第 59 条 · 条件义务](条文补录401.lean#L41) · [第 60 条 · 义务](行为规范001.lean#L16) · [第 64 条 · 过半数](条文补录101.lean#L86) |
-| [宁夏回族自治区建设黄河流域生态保护和高质量发展先行区促进条例](原文/宁夏回族自治区建设黄河流域生态保护和高质量发展先行区促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f0c5bba017f1f6a28be73ca) | 80 | [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 14 条 · 义务](行为规范001.lean#L27) · [第 15 条 · 义务](行为规范001.lean#L31) · [第 18 条 · 义务](行为规范001.lean#L35) · [第 20 条 · 义务](行为规范001.lean#L39) · [第 21 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 义务](行为规范001.lean#L43) · [第 24 条 · 义务](行为规范001.lean#L47) · [第 25 条 · 义务](行为规范001.lean#L51) · [第 26 条 · 义务](行为规范001.lean#L55) · [第 27 条 · 义务](行为规范001.lean#L59) · [第 28 条 · 义务](行为规范001.lean#L63) · [第 29 条 · 义务](行为规范001.lean#L67) · [第 30 条 · 义务](行为规范001.lean#L71) · [第 31 条 · 义务](行为规范001.lean#L75) · [第 32 条 · 义务](行为规范001.lean#L79) · [第 34 条 · 义务](行为规范001.lean#L83) · [第 35 条 · 义务](行为规范001.lean#L87) · [第 39 条 · 义务](行为规范001.lean#L91) · [第 40 条 · 义务](行为规范001.lean#L95) · [第 41 条 · 义务](行为规范001.lean#L99) · [第 42 条 · 义务](行为规范001.lean#L103) · [第 43 条 · 义务](行为规范001.lean#L107) · [第 44 条 · 义务](行为规范001.lean#L111) · [第 45 条 · 义务](行为规范001.lean#L115) · [第 46 条 · 义务](行为规范001.lean#L119) · [第 47 条 · 义务](行为规范001.lean#L123) · [第 49 条 · 义务](行为规范001.lean#L127) · [第 50 条 · 义务](行为规范001.lean#L131) · [第 51 条 · 义务](行为规范001.lean#L135) · [第 52 条 · 义务](行为规范001.lean#L139) · [第 54 条 · 义务](行为规范001.lean#L143) · [第 55 条 · 义务](行为规范001.lean#L147) · [第 59 条 · 义务](行为规范001.lean#L151) · [第 60 条 · 义务](行为规范001.lean#L155) · [第 61 条 · 义务](行为规范001.lean#L159) · [第 62 条 · 义务](行为规范001.lean#L163) · [第 63 条 · 义务](行为规范001.lean#L167) · [第 64 条 · 义务](行为规范001.lean#L171) · [第 65 条 · 义务](行为规范001.lean#L175) · [第 66 条 · 义务](行为规范001.lean#L179) · [第 67 条 · 义务](行为规范001.lean#L183) · [第 68 条 · 义务](行为规范001.lean#L187) · [第 69 条 · 义务](行为规范001.lean#L191) · [第 72 条 · 义务](行为规范001.lean#L195) · [第 75 条 · 义务](行为规范001.lean#L199) · [第 76 条 · 义务](行为规范001.lean#L203) · [第 79 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 80 条 · 施行日](条文补录001.lean#L14) |
-| [宁夏回族自治区社会救助条例](原文/宁夏回族自治区社会救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194f812445c7935) | 82 | [第 5 条 · 义务](行为规范001.lean#L210) · [第 8 条 · 义务](行为规范001.lean#L214) · [第 10 条 · 义务](行为规范001.lean#L218) · [第 14 条 · 并列义务](条文补录401.lean#L67) · [第 16 条 · 条件许可行为](条文补录901.lean#L12) · [第 18 条 · 年满周岁](条文补录101.lean#L99) · [第 21 条 · 条件许可行为](条文补录901.lean#L25) · [第 22 条 · 主体许可行为](条文补录901.lean#L38) · [第 23 条 · 义务](行为规范001.lean#L222) · [第 29 条 · 义务](行为规范001.lean#L226) · [第 46 条 · 县级以上职责](条文补录701.lean#L14) · [第 50 条 · 任一情形](条文补录001.lean#L27) · [第 53 条 · 阶段义务](条文补录501.lean#L15) · [第 55 条 · 义务](行为规范001.lean#L230) · [第 58 条 · 义务](行为规范001.lean#L234) · [第 59 条 · 义务](行为规范001.lean#L238) · [第 61 条 · 义务](行为规范001.lean#L242) · [第 63 条 · 义务](行为规范001.lean#L246) · [第 64 条 · 条件义务](条文补录401.lean#L80) · [第 65 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 67 条 · 条件义务](条文补录401.lean#L93) · [第 68 条 · 条件义务](条文补录401.lean#L106) · [第 69 条 · 义务](行为规范001.lean#L250) · [第 73 条 · 义务](行为规范001.lean#L254) · [第 75 条 · 义务](行为规范001.lean#L258) · [第 80 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 81 条 · 法律法规转致](条文补录1001.lean#L39) · [第 82 条 · 施行日](条文补录001.lean#L44) |
+| [宁夏回族自治区建设黄河流域生态保护和高质量发展先行区促进条例](原文/宁夏回族自治区建设黄河流域生态保护和高质量发展先行区促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f0c5bba017f1f6a28be73ca) | 80 | [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 14 条 · 义务](行为规范001.lean#L27) · [第 15 条 · 义务](行为规范001.lean#L31) · [第 18 条 · 义务](行为规范001.lean#L35) · [第 20 条 · 义务](行为规范001.lean#L39) · [第 21 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 义务](行为规范001.lean#L43) · [第 24 条 · 义务](行为规范001.lean#L47) · [第 25 条 · 义务](行为规范001.lean#L51) · [第 26 条 · 义务](行为规范001.lean#L55) · [第 27 条 · 义务](行为规范001.lean#L59) · [第 28 条 · 义务](行为规范001.lean#L63) · [第 29 条 · 义务](行为规范001.lean#L67) · [第 30 条 · 义务](行为规范001.lean#L71) · [第 31 条 · 义务](行为规范001.lean#L75) · [第 32 条 · 义务](行为规范001.lean#L79) · [第 34 条 · 义务](行为规范001.lean#L83) · [第 35 条 · 义务](行为规范001.lean#L87) · [第 39 条 · 义务](行为规范001.lean#L91) · [第 40 条 · 义务](行为规范001.lean#L95) · [第 41 条 · 义务](行为规范001.lean#L99) · [第 42 条 · 义务](行为规范001.lean#L103) · [第 43 条 · 义务](行为规范001.lean#L107) · [第 44 条 · 义务](行为规范001.lean#L111) · [第 45 条 · 义务](行为规范001.lean#L115) · [第 46 条 · 义务](行为规范001.lean#L119) · [第 47 条 · 义务](行为规范001.lean#L123) · [第 49 条 · 义务](行为规范001.lean#L127) · [第 50 条 · 义务](行为规范001.lean#L131) · [第 51 条 · 义务](行为规范001.lean#L135) · [第 52 条 · 义务](行为规范001.lean#L139) · [第 54 条 · 义务](行为规范001.lean#L143) · [第 55 条 · 义务](行为规范001.lean#L147) · [第 59 条 · 义务](行为规范001.lean#L151) · [第 60 条 · 义务](行为规范001.lean#L155) · [第 61 条 · 义务](行为规范001.lean#L159) · [第 62 条 · 义务](行为规范001.lean#L163) · [第 63 条 · 义务](行为规范001.lean#L167) · [第 64 条 · 义务](行为规范001.lean#L171) · [第 65 条 · 义务](行为规范001.lean#L175) · [第 66 条 · 义务](行为规范001.lean#L179) · [第 67 条 · 义务](行为规范001.lean#L183) · [第 68 条 · 义务](行为规范001.lean#L187) · [第 69 条 · 义务](行为规范001.lean#L191) · [第 72 条 · 义务](行为规范001.lean#L195) · [第 75 条 · 义务](行为规范001.lean#L199) · [第 76 条 · 义务](行为规范001.lean#L203) · [第 79 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 80 条 · 施行日](条文补录001.lean#L14) |
+| [宁夏回族自治区社会救助条例](原文/宁夏回族自治区社会救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194f812445c7935) | 82 | [第 5 条 · 义务](行为规范001.lean#L210) · [第 8 条 · 义务](行为规范001.lean#L214) · [第 10 条 · 义务](行为规范001.lean#L218) · [第 14 条 · 并列义务](条文补录401.lean#L67) · [第 16 条 · 条件许可行为](条文补录901.lean#L12) · [第 18 条 · 年满周岁](条文补录101.lean#L99) · [第 21 条 · 条件许可行为](条文补录901.lean#L25) · [第 22 条 · 主体许可行为](条文补录901.lean#L38) · [第 23 条 · 义务](行为规范001.lean#L222) · [第 24 条 · 并列两项任务](条文补录1101.lean#L26) · [第 29 条 · 义务](行为规范001.lean#L226) · [第 46 条 · 县级以上职责](条文补录701.lean#L14) · [第 50 条 · 任一情形](条文补录001.lean#L27) · [第 53 条 · 阶段义务](条文补录501.lean#L15) · [第 55 条 · 义务](行为规范001.lean#L230) · [第 58 条 · 义务](行为规范001.lean#L234) · [第 59 条 · 义务](行为规范001.lean#L238) · [第 61 条 · 义务](行为规范001.lean#L242) · [第 63 条 · 义务](行为规范001.lean#L246) · [第 64 条 · 条件义务](条文补录401.lean#L80) · [第 65 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 67 条 · 条件义务](条文补录401.lean#L93) · [第 68 条 · 条件义务](条文补录401.lean#L106) · [第 69 条 · 义务](行为规范001.lean#L250) · [第 73 条 · 义务](行为规范001.lean#L254) · [第 75 条 · 义务](行为规范001.lean#L258) · [第 80 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 81 条 · 法律法规转致](条文补录1001.lean#L39) · [第 82 条 · 施行日](条文补录001.lean#L44) |
 | [关于促进民族团结进步创建活动的决定](原文/关于促进民族团结进步创建活动的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166a53c069c06c2) | 待核 | — |
-| [宁夏回族自治区中医药条例](原文/宁夏回族自治区中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ffaed08828ad) | 57 | — |
 | [宁夏回族自治区中小企业促进条例](原文/宁夏回族自治区中小企业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181806420f301806531c28065ac) | 待核 | — |
-| [宁夏回族自治区乡、镇人民政府工作条例](原文/宁夏回族自治区乡、镇人民政府工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbda341e2b6d) | 11 | — |
-| [宁夏回族自治区乡村振兴促进条例](原文/宁夏回族自治区乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b41ea364d716d) | 72 | — |
 | [宁夏回族自治区乡镇人民代表大会工作条例](原文/宁夏回族自治区乡镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b0182a092458479e0) | 46 | — |
-| [宁夏回族自治区交通运输综合行政执法条例](原文/宁夏回族自治区交通运输综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019633369b01721b) | 41 | — |
-| [宁夏回族自治区产品质量监督管理条例](原文/宁夏回族自治区产品质量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b89227af5) | 46 | — |
-| [宁夏回族自治区人才市场条例](原文/宁夏回族自治区人才市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb63824ce37a5) | 44 | — |
-| [宁夏回族自治区人才资源开发条例](原文/宁夏回族自治区人才资源开发条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d11ca410c5) | 33 | — |
-| [宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例](原文/宁夏回族自治区人民代表大会代表建议、批评和意见办理工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016dcec9c3d37c49) | 45 | — |
 | [宁夏回族自治区人民代表大会及其常务委员会立法程序规定](原文/宁夏回族自治区人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ec1c33f350c0d) | 59 | — |
-| [宁夏回族自治区人民代表大会常务委员会人事任免工作条例](原文/宁夏回族自治区人民代表大会常务委员会人事任免工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723b4e29485afd) | 41 | — |
-| [宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定](原文/宁夏回族自治区人民代表大会常务委员会公示地方性法规草案规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c539a2ee77e0) | 12 | — |
 | [宁夏回族自治区人民代表大会常务委员会关于全面加强生态环境保护依法推动打好污染防治攻坚战建设美丽新宁夏的决议](原文/宁夏回族自治区人民代表大会常务委员会关于全面加强生态环境保护依法推动打好污染防治攻坚战建设美丽新宁夏的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168a823ec180a07) | 待核 | — |
 | [宁夏回族自治区人民代表大会常务委员会关于宁夏回族自治区耕地占用税适用税额的决定](原文/宁夏回族自治区人民代表大会常务委员会关于宁夏回族自治区耕地占用税适用税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d1aa0d28c592a) | 待核 | — |
 | [宁夏回族自治区人民代表大会常务委员会关于实施《中华人民共和国行政处罚法》行政罚款限额的规定](原文/宁夏回族自治区人民代表大会常务委员会关于实施《中华人民共和国行政处罚法》行政罚款限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c53fe1da786f) | 待核 | — |
 | [宁夏回族自治区人民代表大会常务委员会关于自治区人民政府机构改革涉及自治区的地方性法规规定的行政机关职责调整问题的决定](原文/宁夏回族自治区人民代表大会常务委员会关于自治区人民政府机构改革涉及自治区的地方性法规规定的行政机关职责调整问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01679744eb0b1db8) | 待核 | — |
-| [宁夏回族自治区人民代表大会常务委员会立法听证条例](原文/宁夏回族自治区人民代表大会常务委员会立法听证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c53d4c3c7834) | 27 | — |
-| [宁夏回族自治区人民代表大会常务委员会组成人员守则](原文/宁夏回族自治区人民代表大会常务委员会组成人员守则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ec1c08ecb7f2c) | 25 | — |
-| [宁夏回族自治区人民代表大会常务委员会议事规则](原文/宁夏回族自治区人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182a08f706d354a) | 46 | — |
-| [宁夏回族自治区人民武装工作条例](原文/宁夏回族自治区人民武装工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283a2598798c) | 46 | — |
-| [宁夏回族自治区人民调解条例](原文/宁夏回族自治区人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f36ce37586424) | 40 | — |
-| [宁夏回族自治区价格条例](原文/宁夏回族自治区价格条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282cc6216fee) | 39 | — |
-| [宁夏回族自治区企业民主管理条例](原文/宁夏回族自治区企业民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb48ab0b9e) | 43 | — |
-| [宁夏回族自治区优化营商环境条例](原文/宁夏回族自治区优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181806420f30180652d9ac8656f) | 70 | — |
-| [宁夏回族自治区体育发展条例](原文/宁夏回族自治区体育发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f3ab6ea56a83) | 60 | — |
-| [宁夏回族自治区供热条例](原文/宁夏回族自治区供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2a1095cc1b0c) | 63 | — |
-| [宁夏回族自治区供用电条例](原文/宁夏回族自治区供用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eabbefbe81cb9) | 53 | — |
-| [宁夏回族自治区促进科技成果转化条例](原文/宁夏回族自治区促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae13016652c82be502a8) | 45 | — |
-| [宁夏回族自治区保护消费者合法权益条例](原文/宁夏回族自治区保护消费者合法权益条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c55be09979d5) | 40 | — |
-| [宁夏回族自治区全民阅读促进条例](原文/宁夏回族自治区全民阅读促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ffa740462877) | 33 | — |
 | [宁夏回族自治区公共卫生服务促进条例](原文/宁夏回族自治区公共卫生服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b38af50017b39bb2a9f0345) | 39 | — |
-| [宁夏回族自治区公共文化服务保障条例](原文/宁夏回族自治区公共文化服务保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182a0a821383a23) | 54 | — |
-| [宁夏回族自治区公安机关警务辅助人员条例](原文/宁夏回族自治区公安机关警务辅助人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175405d3dd9136e) | 30 | — |
-| [宁夏回族自治区公民举报保护条例](原文/宁夏回族自治区公民举报保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127de897e1d51) | 18 | — |
-| [宁夏回族自治区公证条例](原文/宁夏回族自治区公证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c6d5669b84557) | 43 | — |
-| [宁夏回族自治区公路路政管理条例](原文/宁夏回族自治区公路路政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee801730d91e28f2645) | 50 | — |
-| [宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例](原文/宁夏回族自治区六盘山、贺兰山、罗山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15d72597470ba) | 19 | — |
-| [宁夏回族自治区养老服务促进条例](原文/宁夏回族自治区养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e20c4d20f9) | 52 | — |
-| [宁夏回族自治区农业机械化促进条例](原文/宁夏回族自治区农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eab9ccf541ae0) | 40 | — |
-| [宁夏回族自治区农业机械安全监督管理条例](原文/宁夏回族自治区农业机械安全监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128445a1e03c9) | 38 | — |
-| [宁夏回族自治区农村公路条例](原文/宁夏回族自治区农村公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282932266c03) | 39 | — |
 | [宁夏回族自治区农村集体经济审计条例](原文/宁夏回族自治区农村集体经济审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016391134de43d25) | 待核 | — |
-| [宁夏回族自治区农村集体经济承包合同管理条例](原文/宁夏回族自治区农村集体经济承包合同管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ac1507a35) | 28 | — |
 | [宁夏回族自治区农村集体资产管理条例](原文/宁夏回族自治区农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016391449125564d) | 待核 | — |
-| [宁夏回族自治区刑事被害人困难救助条例](原文/宁夏回族自治区刑事被害人困难救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127daf07d19d1) | 16 | — |
-| [宁夏回族自治区创业与就业促进条例](原文/宁夏回族自治区创业与就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283929d078a1) | 40 | — |
-| [宁夏回族自治区动物防疫条例](原文/宁夏回族自治区动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dd6e6b67b1c6c) | 48 | — |
 | [宁夏回族自治区劳动保障监察条例](原文/宁夏回族自治区劳动保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612845ef770522) | 待核 | — |
 | [宁夏回族自治区商品交易市场管理条例](原文/宁夏回族自治区商品交易市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eac3571442527) | 待核 | — |
 | [宁夏回族自治区地名条例](原文/宁夏回族自治区地名条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d63af51537) | 38 | — |
-| [宁夏回族自治区城市绿化管理条例](原文/宁夏回族自治区城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01963356d100760a) | 42 | — |
-| [宁夏回族自治区城镇地下管线管理条例](原文/宁夏回族自治区城镇地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828fc766bce) | 45 | — |
-| [宁夏回族自治区基本农田保护条例](原文/宁夏回族自治区基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d50973140e) | 39 | — |
-| [宁夏回族自治区大气污染防治条例](原文/宁夏回族自治区大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a036ba613519fc) | 47 | — |
-| [宁夏回族自治区奶产业发展条例](原文/宁夏回族自治区奶产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192b1fb4e656cb5) | 58 | — |
-| [宁夏回族自治区妇女权益保障条例](原文/宁夏回族自治区妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173f02f5d5c3e50) | 65 | — |
-| [宁夏回族自治区安全生产条例](原文/宁夏回族自治区安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b0182a0a3110d7ca3) | 67 | — |
-| [宁夏回族自治区宗教事务条例](原文/宁夏回族自治区宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189e35e49018a023686433fcb) | 76 | — |
-| [宁夏回族自治区实施《中华人民共和国人民防空法》办法](原文/宁夏回族自治区实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01638ffca04151d8) | 43 | — |
-| [宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则](原文/宁夏回族自治区实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c5321b007796) | 62 | — |
-| [宁夏回族自治区实施《中华人民共和国农业技术推广法》办法](原文/宁夏回族自治区实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dd6e4c29919e6) | 36 | — |
-| [宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法](原文/宁夏回族自治区实施《中华人民共和国农产品质量安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2a16165b7f8f) | 45 | — |
-| [宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](原文/宁夏回族自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2a1327457f59) | 57 | — |
-| [宁夏回族自治区实施《中华人民共和国国防教育法》办法](原文/宁夏回族自治区实施《中华人民共和国国防教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb80da87151a) | 21 | — |
-| [宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法](原文/宁夏回族自治区实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a15d94b3670c39) | 27 | — |
-| [宁夏回族自治区实施《中华人民共和国工会法》办法](原文/宁夏回族自治区实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a01902f5716c50713) | 53 | — |
-| [宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法](原文/宁夏回族自治区实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01639107a31c5364) | 32 | — |
-| [宁夏回族自治区实施《中华人民共和国教师法》办法](原文/宁夏回族自治区实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178c904ff0f7cdf) | 25 | — |
-| [宁夏回族自治区实施《中华人民共和国文物保护法》办法](原文/宁夏回族自治区实施《中华人民共和国文物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b38af50017b39c0c17e036d) | 37 | — |
-| [宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定](原文/宁夏回族自治区实施《中华人民共和国未成年人保护法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b30d0897863d7) | 28 | — |
-| [宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法](原文/宁夏回族自治区实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a15d94b32b763b) | 34 | — |
-| [宁夏回族自治区实施《中华人民共和国标准化法》办法](原文/宁夏回族自治区实施《中华人民共和国标准化法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce4f040e47) | 34 | — |
-| [宁夏回族自治区实施《中华人民共和国残疾人保障法》办法](原文/宁夏回族自治区实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284bbe170a91) | 46 | — |
-| [宁夏回族自治区实施《中华人民共和国水土保持法》办法](原文/宁夏回族自治区实施《中华人民共和国水土保持法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15d7259ae70be) | 26 | — |
-| [宁夏回族自治区实施《中华人民共和国水法》办法](原文/宁夏回族自治区实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101940718b775253a) | 56 | — |
-| [宁夏回族自治区实施《中华人民共和国消防法》办法](原文/宁夏回族自治区实施《中华人民共和国消防法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601963358469e6076) | 41 | — |
 | [宁夏回族自治区实施《中华人民共和国渔业法》办法](原文/宁夏回族自治区实施《中华人民共和国渔业法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ebccf7e37) | 待核 | — |
-| [宁夏回族自治区实施《中华人民共和国矿山安全法》办法](原文/宁夏回族自治区实施《中华人民共和国矿山安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016371379db84588) | 47 | — |
-| [宁夏回族自治区实施《中华人民共和国红十字会法》办法](原文/宁夏回族自治区实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182a093f2373565) | 24 | — |
-| [宁夏回族自治区实施《中华人民共和国节约能源法》办法](原文/宁夏回族自治区实施《中华人民共和国节约能源法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744e395bbe0e3b) | 56 | — |
-| [宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定](原文/宁夏回族自治区实施《中华人民共和国退役军人保障法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a036a7559637ce) | 32 | — |
-| [宁夏回族自治区实施《中华人民共和国集会游行示威法》办法](原文/宁夏回族自治区实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b808d7aec) | 23 | — |
-| [宁夏回族自治区实施宪法宣誓制度办法](原文/宁夏回族自治区实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0162b78b4fdb37e1) | 11 | — |
-| [宁夏回族自治区审计监督条例](原文/宁夏回族自治区审计监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8141c89c1fa6) | 49 | — |
-| [宁夏回族自治区家庭服务业条例](原文/宁夏回族自治区家庭服务业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ca796f0b00) | 48 | — |
-| [宁夏回族自治区岩画保护条例](原文/宁夏回族自治区岩画保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e7b0744d0) | 33 | — |
-| [宁夏回族自治区市容环境卫生管理条例](原文/宁夏回族自治区市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a024214e83641) | 49 | — |
-| [宁夏回族自治区建筑管理条例](原文/宁夏回族自治区建筑管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019633575fa07674) | 67 | — |
-| [宁夏回族自治区建设工程勘察设计管理条例](原文/宁夏回族自治区建设工程勘察设计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f01730d84d2ac26a3) | 44 | — |
 | [宁夏回族自治区建设工程造价管理条例](原文/宁夏回族自治区建设工程造价管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301914fdeb2ae079e) | 43 | — |
 | [宁夏回族自治区开发区高质量发展促进条例](原文/宁夏回族自治区开发区高质量发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b30cbccc108b2) | 39 | — |
 | [宁夏回族自治区引黄古灌区世界灌溉工程遗产保护条例](原文/宁夏回族自治区引黄古灌区世界灌溉工程遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201742a112944736d) | 29 | — |
