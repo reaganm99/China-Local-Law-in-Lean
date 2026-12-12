@@ -2,7 +2,7 @@
 
 [返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **24 件**。其中 24 件合计 **1,032 条**，0 件条数待核。已开始 24 件，含 646 条规则和 7 条施行日。
+候选 **24 件**。其中 24 件合计 **1,032 条**，0 件条数待核。已开始 24 件，含 674 条规则和 7 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -587,6 +587,782 @@ example : dangerousHouseFollowupSatisfied true true false true = false := by dec
 
 </details>
 
+### [南通市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017f00496b4b1789)
+
+索引公布日 2022-01-25，施行日 2022-06-01。
+
+> 第十八条　厉行节约、反对浪费，鼓励按需适量点餐或者取餐，践行“光盘行动”。
+> 推进文明健康用餐，拒食野味，使用公筷公勺，推行分餐制。
+> 餐饮经营者应当在显著位置张贴节约、文明健康用餐提示，采取措施防止食品浪费，提供公筷公勺和打包服务。
+
+[第 18 条 · 餐饮经营者 · 查看 Lean 形式化](南通市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 餐饮经营者。分开记录显著提示、防浪费措施、公筷公勺和打包服务四项要求 -/
+def diningCompliance (notice prevention utensils takeaway : Bool) : Bool :=
+  notice && prevention && utensils && takeaway
+
+theorem diningCompliance_givenServices (notice : Bool) :
+    diningCompliance notice true true true = notice := by
+  cases notice <;> decide
+
+example : diningCompliance true true true true = true := by decide
+example : diningCompliance true true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　市、县（市、区）人民政府及其有关部门应当建立健全不文明行为的投诉、举报制度，向社会公布投诉、举报电话以及其他监督方式，依法及时受理、查处不文明行为，并对举报人、投诉人的个人信息予以保密。
+
+[第 24 条 · 投诉举报制度 · 查看 Lean 形式化](南通市文明行为促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投诉举报制度。记录制度建立健全、监督渠道公开、及时受理查处及个人信息保密 -/
+def complaintCompliance (system disclosure timelyHandling confidentiality : Bool) : Bool :=
+  system && disclosure && timelyHandling && confidentiality
+
+theorem complaintCompliance_givenProcedure (confidentiality : Bool) :
+    complaintCompliance true true true confidentiality = confidentiality := by
+  cases confidentiality <;> decide
+
+example : complaintCompliance true true true true = true := by decide
+example : complaintCompliance true true true false = false := by decide
+```
+
+</details>
+
+### [南通市机动车停车条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c01843621d10e1acd)
+
+索引公布日 2022-10-10，施行日 2023-02-01。
+
+> 第十七条　政府投资建设的公共停车场的建设经费，应当按照停车场专项规划和年度建设计划，列入本级财政预算。
+> 单独新建公共停车场的，在不改变用地性质、不减少停车泊位的前提下，可以按照规定比例合理配建洗车店、便利店等便民设施。
+> 推行林荫停车场建设。采用地面停车形式的停车场，除管理用房、停车辅助设施、停车位及通道外的场地应当实施绿化，停车位应当采用绿化渗水铺装。
+
+[第 17 条 · 第二款单独新建公共停车场配建便民设施 · 查看 Lean 形式化](南通市机动车停车条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款单独新建公共停车场配建便民设施。按照规定比例合理配建时，还须维持用地性质且不减少泊位。 -/
+def mayAddParkingAmenities (standaloneNewPublicLot zoningUnchanged spacesPreserved ratioMet : Bool) : Bool :=
+  standaloneNewPublicLot && zoningUnchanged && spacesPreserved && ratioMet
+
+theorem amenitiesDisallowedWhenSpacesReduced (ratioMet : Bool) :
+    mayAddParkingAmenities true true false ratioMet = false := rfl
+
+example : mayAddParkingAmenities true true true true = true := rfl
+example : mayAddParkingAmenities true false true true = false := rfl
+```
+
+</details>
+
+> 第四十二条　实行政府定价、政府指导价的停车场应当按照规定设置免费停放时间并向社会公示，机械式立体停车设备除外。
+
+[第 42 条 · 停车场免费停放时间及公示 · 查看 Lean 形式化](南通市机动车停车条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 停车场免费停放时间及公示。政府定价或政府指导价的停车场须设置并公示免费停放时间，机械式立体停车设备除外。 -/
+def freeTimeAndDisclosureRequired (governmentFixed governmentGuided mechanical : Bool) : Bool :=
+  (governmentFixed || governmentGuided) && !mechanical
+
+theorem mechanicalParkingExemptFromFreeTime (governmentFixed governmentGuided : Bool) :
+    freeTimeAndDisclosureRequired governmentFixed governmentGuided true = false := by
+  cases governmentFixed <;> cases governmentGuided <;> rfl
+
+example : freeTimeAndDisclosureRequired false true false = true := rfl
+example : freeTimeAndDisclosureRequired false false false = false := rfl
+```
+
+</details>
+
+### [南通市水利工程管理条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b734c7d7d0926)
+
+索引公布日 2025-12-09，施行日 2026-01-01。
+
+> 第十八条　本市中心城区、县（市）城区范围内建设项目占用水域造成水域减少的，应当根据所占用水域的面积、容量及其对水域功能的不利影响，由建设单位或者个人就近兴建等效替代水域工程。等效替代水域工程经水行政主管部门验收合格后方可投入使用。
+
+[第 18 条 · 城区建设项目占用水域 · 查看 Lean 形式化](南通市水利工程管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城区建设项目占用水域。城区建设占用水域并造成水域减少时须就近建等效替代工程，替代工程投用前应由水行政主管部门验收合格 -/
+def nearbyEquivalentReplacementRequired (inUrbanArea occupiesWater reducesWater : Bool) : Bool :=
+  inUrbanArea && occupiesWater && reducesWater
+
+def article18UseConditionMet (replacementRequired acceptedByWaterAuthority : Bool) : Bool :=
+  !replacementRequired || acceptedByWaterAuthority
+
+theorem replacement_use_requires_acceptance (inUrbanArea occupiesWater reducesWater : Bool)
+    (h : nearbyEquivalentReplacementRequired inUrbanArea occupiesWater reducesWater = true)
+    (acceptedByWaterAuthority : Bool)
+    (hUse : article18UseConditionMet
+      (nearbyEquivalentReplacementRequired inUrbanArea occupiesWater reducesWater)
+      acceptedByWaterAuthority = true) :
+    acceptedByWaterAuthority = true := by
+  simpa [article18UseConditionMet, h] using hUse
+
+example : article18UseConditionMet
+    (nearbyEquivalentReplacementRequired true true true) true = true := by decide
+example : article18UseConditionMet
+    (nearbyEquivalentReplacementRequired true true true) false = false := by decide
+```
+
+</details>
+
+> 第二十五条　市、县（市、区）人民政府应当以水利工程为依托，根据其风景资源与环境条件，对可以开展观光、娱乐、休闲、度假或者科普、文化、教育等活动的区域，建设水利风景区，并加强管理。
+
+[第 25 条 · 水利风景区建设和管理 · 查看 Lean 形式化](南通市水利工程管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水利风景区建设和管理。以水利工程为依托，按资源和环境条件判断区域能否开展所列活动之一 -/
+def scenicAreaRequired (basedOnWaterWorks leisureSuitable educationalSuitable : Bool) : Bool :=
+  basedOnWaterWorks && (leisureSuitable || educationalSuitable)
+
+theorem recreation_or_education_qualifies (leisureSuitable educationalSuitable : Bool)
+    (h : leisureSuitable = true ∨ educationalSuitable = true) :
+    scenicAreaRequired true leisureSuitable educationalSuitable = true := by
+  rcases h with h | h <;> simp [scenicAreaRequired, h]
+
+example : scenicAreaRequired true false true = true := by decide
+example : scenicAreaRequired true false false = false := by decide
+```
+
+</details>
+
+### [南通市消防条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b7346b0ef08ae)
+
+索引公布日 2025-12-09，施行日 2026-03-01。
+
+> 第十一条　有固定生产经营场所的餐饮、购物、住宿、娱乐、休闲健身、医疗、教学、生产加工等个体工商户，应当依法履行单位消防安全职责，明确专职或者兼职消防安全员，按照相关标准配置消防设施、器材，设置消防安全标志，并定期检验、维护，保持完好有效。
+> 符合消防安全重点单位界定标准的个体工商户，应当依法履行消防安全重点单位的消防安全职责，承担单位法律责任。
+
+[第 11 条 · 个体工商户消防职责 · 查看 Lean 形式化](南通市消防条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 个体工商户消防职责。区分固定场所个体工商户的安全员安排与符合重点单位标准者的额外消防职责。 -/
+def mustDesignateOfficer (individualBusiness fixedSite : Bool) : Bool :=
+  individualBusiness && fixedSite
+
+def owesKeyUnitDuties (individualBusiness meetsKeyUnitStandard : Bool) : Bool :=
+  individualBusiness && meetsKeyUnitStandard
+
+theorem fixed_site_and_key_standard_trigger_both :
+    mustDesignateOfficer true true = true ∧ owesKeyUnitDuties true true = true :=
+  ⟨rfl, rfl⟩
+
+example : mustDesignateOfficer true false = false := rfl
+example : owesKeyUnitDuties true false = false := rfl
+```
+
+</details>
+
+> 第二十九条　市、县级人民政府应当将智慧消防纳入智慧城市总体布局，统一规划、建设和管理。
+> 推动大数据、物联网等现代信息技术在火灾预防、区域火灾风险评估、灭火和应急救援等方面的应用，加强信息共享，提升火灾预防、扑救和应急救援水平。
+> 消防救援部门可以按照相关规定通过现代信息技术开展消防监督检查，对消防控制室值班、消防设施维护保养检测、消防设施运行、预案制定以及演练等消防管理情况进行非现场监管。
+
+[第 29 条 · 智慧城市规划与消防治理 · 查看 Lean 形式化](南通市消防条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 智慧城市规划与消防治理。提取市、县级人民政府将智慧消防纳入智慧城市总体布局并统一规划、建设、管理的义务。 -/
+inductive SmartFireAuthority where
+  | cityGovernment
+  | countyLevelGovernment
+  | other
+
+def owesSmartFireIntegration : SmartFireAuthority → Bool
+  | .cityGovernment | .countyLevelGovernment => true
+  | .other => false
+
+theorem city_and_county_owe_smart_fire_integration :
+    owesSmartFireIntegration .cityGovernment = true ∧
+      owesSmartFireIntegration .countyLevelGovernment = true :=
+  ⟨rfl, rfl⟩
+
+example : owesSmartFireIntegration .countyLevelGovernment = true := rfl
+example : owesSmartFireIntegration .other = false := rfl
+```
+
+</details>
+
+### [南通市濠河风景名胜区条例](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018193897dac1e02)
+
+索引公布日 2022-06-08，施行日 2022-07-01。
+
+> 第十七条　风景区内已经建设的各类建（构）筑物和设施，不符合规划要求的，应当按照有关法律、法规有计划地进行改造或者迁出；违法建设的建（构）筑物和设施应当依法予以拆除。
+
+[第 17 条 · 风景区既有建（构）筑物和设施 · 查看 Lean 形式化](南通市濠河风景名胜区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 风景区既有建（构）筑物和设施。区内既有对象不符合规划要求时触发有计划改造或迁出的要求。违法建设依法拆除属于本款另外规定的义务。 -/
+def planningRemedyRequired (inScenicArea alreadyBuilt compliesWithPlan : Bool) : Bool :=
+  inScenicArea && alreadyBuilt && !compliesWithPlan
+
+theorem compliantExistingNeedsNoPlanningRemedy :
+    planningRemedyRequired true true true = false := by decide
+
+example : planningRemedyRequired true true false = true := by decide
+example : planningRemedyRequired false true false = false := by decide
+example : planningRemedyRequired true false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　风景区内具备条件的公园、名人故居、历史遗址、文博场馆、体育场馆等场所应当向公众开放。
+> 风景区核心景区内的公共绿地、广场、道路等应当对公众开放，任何单位和个人不得擅自围圈、封堵。
+
+[第 21 条 · 风景区场所向公众开放 · 查看 Lean 形式化](南通市濠河风景名胜区条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 风景区场所向公众开放。风景区内本条第一款所列类型且具备开放条件的场所应当向公众开放，核心景区内的公共绿地、广场、道路等亦应当开放。 -/
+def publicOpeningRequired
+    (inScenicArea listedVenue meetsOpeningConditions inCore publicSpace : Bool) : Bool :=
+  inScenicArea && ((listedVenue && meetsOpeningConditions) || (inCore && publicSpace))
+
+theorem corePublicSpaceRequiresOpening (listedVenue meetsOpeningConditions : Bool) :
+    publicOpeningRequired true listedVenue meetsOpeningConditions true true = true := by
+  cases listedVenue <;> cases meetsOpeningConditions <;> decide
+
+example : publicOpeningRequired true true true false false = true := by decide
+example : publicOpeningRequired true true false false false = false := by decide
+example : publicOpeningRequired true false false true false = false := by decide
+```
+
+</details>
+
+### [南通市烟花爆竹燃放管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08410f08905bc)
+
+索引公布日 2026-08-14，施行日 2026-08-15。
+
+> 第八条　县（市）人民政府可以根据实际情况，确定本行政区域内禁止燃放烟花爆竹的区域或者限制燃放烟花爆竹的区域、时间和种类，并向社会公布。
+
+[第 8 条 · 县（市）人民政府确定燃放管理措施后的公布义务 · 查看 Lean 形式化](南通市烟花爆竹燃放管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县（市）人民政府确定燃放管理措施后的公布义务。县（市）人民政府确定禁放区域，或确定限放的区域、时间和种类后，应向社会公布。 -/
+def publicationRequired08 (determinedProhibitedArea determinedRestrictions : Bool) : Bool :=
+  determinedProhibitedArea || determinedRestrictions
+
+theorem publication_required_after_restriction (b : Bool) :
+    publicationRequired08 b true = true := by
+  cases b <;> decide
+
+example : publicationRequired08 true false = true := by decide
+example : publicationRequired08 false false = false := by decide
+```
+
+</details>
+
+> 第十三条　宾馆、饭店以及歌舞娱乐场所对在其市容环境卫生责任区内违法燃放烟花爆竹的行为，应当予以劝阻，并及时向公安部门报告。
+
+[第 13 条 · 经营场所在环境卫生责任区内的劝阻与报告 · 查看 Lean 形式化](南通市烟花爆竹燃放管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营场所在环境卫生责任区内的劝阻与报告。宾馆、饭店和歌舞娱乐场所发现其市容环境卫生责任区内违法燃放时，应劝阻并及时向公安部门报告。 -/
+def venueDuties13 (listedVenue inResponsibilityArea unlawfulDischarge : Bool) : Bool × Bool :=
+  let triggered := listedVenue && inResponsibilityArea && unlawfulDischarge
+  (triggered, triggered)
+
+theorem duties_triggered_in_responsibility_area :
+    venueDuties13 true true true = (true, true) := by decide
+
+example : venueDuties13 true false true = (false, false) := by decide
+example : venueDuties13 true true false = (false, false) := by decide
+example : venueDuties13 false true true = (false, false) := by decide
+```
+
+</details>
+
+### [南通市生态环境损害赔偿程序规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084109b2e20d4)
+
+索引公布日 2026-08-14，施行日 2026-08-15。
+
+> 第十条　存在下列情形之一的，赔偿权利人指定的部门或者机构可以不启动生态环境损害赔偿程序；已经启动的，可以终止程序：
+> （一）赔偿权利人指定的部门或者机构认为损害后果显著轻微，不需要赔偿；
+> （二）承担赔偿义务的法人终止、非法人组织解散或者自然人死亡，且无财产可供执行；
+> （三）赔偿义务人已经履行赔偿义务，或者赔偿权利人的索赔请求被生效裁判文书涵盖；
+> （四）其他依法可以不启动或者终止的情形。
+
+[第 10 条 · 赔偿程序启动与终止的裁量 · 查看 Lean 形式化](南通市生态环境损害赔偿程序规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 赔偿程序启动与终止的裁量。四类例外择一成立，按程序是否已启动区分可不启动与可终止。 -/
+def groundsForDiscretion (manifestlyMinor compensationUnneeded obligorCeased
+    noExecutableAssets alreadyPerformed coveredByFinalJudgment otherLegalGround : Bool) : Bool :=
+  (manifestlyMinor && compensationUnneeded) || (obligorCeased && noExecutableAssets) ||
+    alreadyPerformed || coveredByFinalJudgment || otherLegalGround
+
+def mayDeclineToStart (started grounds : Bool) : Bool := !started && grounds
+
+def mayTerminate (started grounds : Bool) : Bool := started && grounds
+
+theorem termination_of_no_executable_assets (minor unneeded performed covered other : Bool) :
+    mayTerminate true (groundsForDiscretion minor unneeded true true performed covered other) = true := by
+  cases minor <;> cases unneeded <;> rfl
+
+example : mayTerminate true (groundsForDiscretion false false true false false false false) = false := rfl
+example : mayDeclineToStart false (groundsForDiscretion false false false false false true false) = true := rfl
+example : mayTerminate false (groundsForDiscretion false false false false false true false) = false := rfl
+```
+
+</details>
+
+> 第十五条　在签订生态环境损害赔偿协议前，赔偿义务人要求先行开展生态环境修复，赔偿权利人指定的部门或者机构经审查认为损害事实清楚、修复方案合理的，可以同意其开展修复，并进行修复过程监督和效果评估。
+
+[第 15 条 · 协议签订前的先行修复 · 查看 Lean 形式化](南通市生态环境损害赔偿程序规定.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 协议签订前的先行修复。义务人提出请求，指定部门或机构经审查认为事实清楚、方案合理的，可以同意。开展修复时进行过程监督和效果评估。 -/
+def mayApproveEarlyRestoration (beforeAgreement requested factsClear planReasonable : Bool) : Bool :=
+  beforeAgreement && requested && factsClear && planReasonable
+
+def restorationFollowUp (restorationUnderApproval processSupervised effectAssessed : Bool) : Bool :=
+  !restorationUnderApproval || (processSupervised && effectAssessed)
+
+theorem early_restoration_conditions {beforeAgreement requested factsClear planReasonable : Bool}
+    (h : mayApproveEarlyRestoration beforeAgreement requested factsClear planReasonable = true) :
+    beforeAgreement = true ∧ requested = true ∧ factsClear = true ∧ planReasonable = true := by
+  cases beforeAgreement <;> cases requested <;> cases factsClear <;> cases planReasonable <;>
+    simp_all [mayApproveEarlyRestoration]
+
+example : mayApproveEarlyRestoration true true true true = true := rfl
+example : mayApproveEarlyRestoration true true true false = false := rfl
+example : restorationFollowUp true true false = false := rfl
+```
+
+</details>
+
+### [南通市畜禽养殖污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0841013fa05ac)
+
+索引公布日 2026-08-14，施行日 2026-08-15。
+
+> 第五条　村（居）民委员会可以推动制定有关畜禽养殖污染防治的村规民约，发现畜禽养殖污染行为的，应当及时制止并向镇人民政府（街道办事处）或者生态环境主管部门报告。
+
+[第 5 条 · 村（居）民委员会发现污染行为后的行政协助 · 查看 Lean 形式化](南通市畜禽养殖污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村（居）民委员会发现污染行为后的行政协助。发现所述污染行为时应及时制止并向法定对象之一报告 -/
+def article5Response (discovered stopped reportedToTownOrStreet reportedToEnvironment : Bool) : Bool :=
+  !discovered || (stopped && (reportedToTownOrStreet || reportedToEnvironment))
+
+theorem article5_discovery_requires_intervention_and_report
+    (stopped reportedToTownOrStreet reportedToEnvironment : Bool) :
+    article5Response true stopped reportedToTownOrStreet reportedToEnvironment = true ↔
+      stopped = true ∧ (reportedToTownOrStreet = true ∨ reportedToEnvironment = true) := by
+  simp [article5Response]
+
+example : article5Response true true false true = true := rfl
+example : article5Response true true false false = false := rfl
+example : article5Response true false true false = false := rfl
+```
+
+</details>
+
+> 第七条　县级人民政府应当依法组织划定畜禽禁止养殖区域、限制养殖区域，并向社会公布。
+> 畜禽养殖专业户不得在畜禽禁止养殖区域内从事畜禽养殖活动。
+> 畜禽限制养殖区域内不得新增畜禽养殖专业户，已有的畜禽养殖专业户不得扩大养殖规模。
+> 畜禽禁止养殖区域内已有的畜禽养殖专业户，由县级人民政府依法组织关闭，致使其遭受经济损失的，依法予以补偿。
+
+[第 7 条 · 第一款县级人民政府的区域划定和公开职责 · 查看 Lean 形式化](南通市畜禽养殖污染防治条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款县级人民政府的区域划定和公开职责。县级人民政府应依法组织划定禁止和限制区域，并向社会公布 -/
+def article7GovernmentDuty (lawfullyDelimitedProhibited lawfullyDelimitedRestricted publiclyAnnounced : Bool) : Bool :=
+  lawfullyDelimitedProhibited && lawfullyDelimitedRestricted && publiclyAnnounced
+
+theorem article7_delimitation_without_publication_incomplete
+    (lawfullyDelimitedProhibited lawfullyDelimitedRestricted : Bool) :
+    article7GovernmentDuty lawfullyDelimitedProhibited lawfullyDelimitedRestricted false = false := by
+  simp [article7GovernmentDuty]
+
+example : article7GovernmentDuty true true true = true := rfl
+example : article7GovernmentDuty true true false = false := rfl
+example : article7GovernmentDuty true false true = false := rfl
+```
+
+</details>
+
+### [南通市知识产权促进和保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f093101941abd99d466fa)
+
+索引公布日 2024-12-09，施行日 2025-04-26。
+
+> 第二十六条　市场监督管理（知识产权）部门、公安机关等可以依托高等学校、科研院所、知识产权鉴定机构等组织，组建商业秘密保护智库；指导和支持市场主体建立符合行业特点和自身技术要求的商业秘密保护管理制度。
+
+[第 26 条 · 商业秘密保护管理制度 · 查看 Lean 形式化](南通市知识产权促进和保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 商业秘密保护管理制度。就本条所称管理制度，分别考查行业特点和市场主体自身技术要求 -/
+def secretManagementFit (industryFit ownTechnicalFit : Bool) : Bool :=
+  industryFit && ownTechnicalFit
+
+theorem secretSystemRequiresOwnTechnicalFit :
+    secretManagementFit true false = false := by decide
+
+example : secretManagementFit true true = true := by decide
+example : secretManagementFit false true = false := by decide
+```
+
+</details>
+
+> 第三十一条　负有知识产权管理职责的部门、人民法院、人民检察院、公安机关等可以选聘技术调查员，提出技术调查意见，为认定技术事实提供参考。
+
+[第 31 条 · 技术调查意见的参考用途 · 查看 Lean 形式化](南通市知识产权促进和保护条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 技术调查意见的参考用途。以本条列举机关选聘技术调查员并提出意见为背景，考查意见用于认定技术事实时的参考角色 -/
+inductive TechnicalOpinionUse
+  | technicalFactReference
+  | substitutesForFactFinding
+  deriving DecidableEq
+
+def isArticle31Use (appointedTechnicalInvestigator : Bool) (use : TechnicalOpinionUse) : Bool :=
+  appointedTechnicalInvestigator && decide (use = .technicalFactReference)
+
+theorem courtTechnicalOpinionForReference :
+    isArticle31Use true .technicalFactReference = true := by decide
+
+example : isArticle31Use false .technicalFactReference = false := by decide
+example : isArticle31Use true .substitutesForFactFinding = false := by decide
+```
+
+</details>
+
+### [南通市科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca4257b173c47)
+
+索引公布日 2023-12-11，施行日 2024-01-01。
+
+> 第四十九条　市、县（市、区）人民政府应当对在科技创新活动中做出突出贡献的单位和个人，按照规定给予奖励。
+> 鼓励国内外的组织和个人设立科学技术奖项，对科技创新活动予以奖励。
+
+[第 49 条 · 第一款依规定奖励 · 查看 Lean 形式化](南通市科技创新促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款依规定奖励。科技创新活动中的突出贡献与规定条件共同作为奖励判断的输入。 -/
+def innovationReward (outstandingContribution prescribedConditionsMet : Bool) : Bool :=
+  outstandingContribution && prescribedConditionsMet
+
+theorem rewardConditions (outstandingContribution prescribedConditionsMet : Bool) :
+    innovationReward outstandingContribution prescribedConditionsMet = true ↔
+      outstandingContribution = true ∧ prescribedConditionsMet = true := by
+  cases outstandingContribution <;> cases prescribedConditionsMet <;> decide
+
+example : innovationReward true true = true := by decide
+example : innovationReward false true = false := by decide
+example : innovationReward true false = false := by decide
+```
+
+</details>
+
+> 第五十四条　科学技术人员在承担探索性强、风险度高的科技创新活动中依法履职、勤勉尽责，但由于客观原因未达到预期目标的，经立项部门组织认定，可以按照规定免除相关责任，不影响其绩效考核、评先评优、职务职级晋升、职称评聘和表彰奖励。
+
+[第 54 条 · 探索性、高风险科技创新活动的责任豁免 · 查看 Lean 形式化](南通市科技创新促进条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 探索性、高风险科技创新活动的责任豁免。以科技人员为适用主体，判断依法履职、勤勉尽责、因客观原因未达预期目标及立项部门组织认定等条件。 -/
+def eligibleForInnovationExemption
+    (exploratory highRisk lawful diligent objectivelyMissedTarget recognizedByInitiatingDepartment : Bool) : Bool :=
+  exploratory && highRisk && lawful && diligent &&
+    objectivelyMissedTarget && recognizedByInitiatingDepartment
+
+theorem recognitionRequired (exploratory highRisk lawful diligent objectivelyMissedTarget : Bool) :
+    eligibleForInnovationExemption exploratory highRisk lawful diligent objectivelyMissedTarget false = false := by
+  simp [eligibleForInnovationExemption]
+
+example : eligibleForInnovationExemption true true true true true true = true := by decide
+example : eligibleForInnovationExemption true true true true true false = false := by decide
+example : eligibleForInnovationExemption true true true true false true = false := by decide
+```
+
+</details>
+
+### [南通市网络餐饮服务食品安全监督管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ac6588463f8)
+
+索引公布日 2024-12-10，施行日 2025-03-01。
+
+> 第八条　入网餐饮服务提供者的经营场所应当具备相对独立的分餐打包区域和外卖取餐区域。
+
+[第 8 条 · 入网餐饮服务提供者经营场所 · 查看 Lean 形式化](南通市网络餐饮服务食品安全监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 入网餐饮服务提供者经营场所。同时具备相对独立的分餐打包区域和外卖取餐区域。 -/
+def requiredAreas (packingArea pickupArea : Bool) : Bool :=
+  packingArea && pickupArea
+
+theorem missingPickupArea (packingArea : Bool) :
+    requiredAreas packingArea false = false := by
+  cases packingArea <;> rfl
+
+example : requiredAreas true true = true := rfl
+example : requiredAreas false true = false := rfl
+```
+
+</details>
+
+> 第九条　入网餐饮服务提供者应当使用开启后无法复原的封签或者具备封签功能的食品包装物对配送的食品予以封口。未封口或者封签损坏的，配送人员有权拒绝配送，消费者有权拒绝接收。
+
+[第 9 条 · 入网餐饮配送的食品封口和拒绝权 · 查看 Lean 形式化](南通市网络餐饮服务食品安全监督管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 入网餐饮配送的食品封口和拒绝权。使用开启后无法复原的封签或具备封签功能的包装物封口。未封口或封签损坏时，配送人员可拒绝配送，消费者可拒绝接收。 -/
+def packagingMeetsSealingRequirement (sealed tamperEvidentSeal sealingPackage : Bool) : Bool :=
+  sealed && (tamperEvidentSeal || sealingPackage)
+
+def foodDeliveryRefusalRights (sealed damagedSeal : Bool) : Bool × Bool :=
+  let canRefuse := !sealed || damagedSeal
+  (canRefuse, canRefuse)
+
+theorem damagedSealAllowsBothRefusals (sealed : Bool) :
+    foodDeliveryRefusalRights sealed true = (true, true) := by
+  cases sealed <;> rfl
+
+example : foodDeliveryRefusalRights false false = (true, true) := rfl
+example : foodDeliveryRefusalRights true false = (false, false) := rfl
+example : packagingMeetsSealingRequirement true false true = true := rfl
+example : packagingMeetsSealingRequirement false true false = false := rfl
+```
+
+</details>
+
+### [南通市质量促进条例](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a37c807030603)
+
+索引公布日 2021-06-07，施行日 2021-09-01。
+
+> 第十八条　加强城市轨道交通等公共交通基础设施建设，优化线路、站点。扩大公交专用道规模，提高公交优先通行交叉口设置比例。
+> 优化公交场站设施建设，新建、改建的城市主干道应当设置港湾式公交站台，推广设置电子站牌。
+
+[第 18 条 · 第二款港湾式公交站台义务 · 查看 Lean 形式化](南通市质量促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款港湾式公交站台义务。城市主干道在新建或改建时应当设置港湾式公交站台。 -/
+def busBayRequired (arterial newConstruction reconstruction : Bool) : Bool :=
+  arterial && (newConstruction || reconstruction)
+
+theorem reconstructionRequiresBusBay (newConstruction : Bool) :
+    busBayRequired true newConstruction true = true := by
+  cases newConstruction <;> rfl
+
+example : busBayRequired true true false = true := rfl
+example : busBayRequired false true true = false := rfl
+example : busBayRequired true false false = false := rfl
+```
+
+</details>
+
+> 第二十五条　建立计量工作联席会议制度，构建协调统一的计量工作体系。
+> 加强现代测量体系建设，建立符合产业结构的计量科技基础服务、产业计量测试体系、区域计量支撑体系，计量标准和量传溯源体系覆盖率应当不低于省有关标准。
+> 完善贸易结算、安全防护、医疗卫生、环境监测等领域社会公用计量标准，重点管理计量器具受检率应当不低于省有关标准。
+
+[第 25 条 · 第二、三款两项省级标准 · 查看 Lean 形式化](南通市质量促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二、三款两项省级标准。计量标准和量传溯源体系覆盖率、重点管理计量器具受检率分别不得低于相应省级标准。 -/
+def metrologyRatesMeetStandards
+    (coverage inspection coverageStandard inspectionStandard : Nat) : Prop :=
+  coverageStandard ≤ coverage ∧ inspectionStandard ≤ inspection
+
+theorem inspectionShortfallPreventsJointCompliance
+    {coverage inspection coverageStandard inspectionStandard : Nat}
+    (shortfall : inspection < inspectionStandard) :
+    ¬ metrologyRatesMeetStandards coverage inspection coverageStandard inspectionStandard :=
+  fun compliance => Nat.not_lt_of_ge compliance.2 shortfall
+
+example : metrologyRatesMeetStandards 95 90 95 90 := by
+  unfold metrologyRatesMeetStandards
+  decide
+example : ¬ metrologyRatesMeetStandards 100 89 95 90 := by
+  unfold metrologyRatesMeetStandards
+  decide
+```
+
+</details>
+
+### [南通市轨道交通条例](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a99320c272a)
+
+索引公布日 2021-12-14，施行日 2022-02-01。
+
+> 第十五条　轨道交通建设需要使用地表、地上或者地下空间的，相邻建（构）筑物和土地的所有权人、使用权人应当提供必要的便利。
+> 轨道交通建设使用地表、地上或者地下空间的，不得危及相邻不动产的安全，应当尽量避免对相邻的不动产权利人造成损害。
+> 通道、出入口、通风亭和冷却塔等轨道交通设施需要与周边物业结合建设的，由轨道交通经营单位与周边物业所有权人或者使用权人协商解决。需要经有关主管部门批准的，依法办理批准手续。
+
+[第 15 条 · 第三款结合周边物业建设的手续 · 查看 Lean 形式化](南通市轨道交通条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款结合周边物业建设的手续。需要结合周边物业建设的设施由经营单位与周边物业权利人协商，需要主管部门批准时还须办理批准手续。 -/
+def JointBuildProcedures (needsJointBuild needsApproval negotiated approved : Bool) : Prop :=
+  needsJointBuild = true → negotiated = true ∧ (needsApproval = true → approved = true)
+
+theorem jointBuildRequiresNegotiationAndApproval (negotiated approved : Bool) :
+    JointBuildProcedures true true negotiated approved ↔ negotiated = true ∧ approved = true := by
+  simp [JointBuildProcedures]
+
+example : JointBuildProcedures true false true false := by
+  simp [JointBuildProcedures]
+
+example : ¬ JointBuildProcedures true true true false := by
+  simp [JointBuildProcedures]
+```
+
+</details>
+
+> 第十九条　轨道交通工程建设涉及供电、供水、排水、供热、供气、通信等管线和建（构）筑物以及其他相关设施的，有关部门和产权单位应当根据轨道交通工程建设需要，及时、如实向轨道交通经营单位提供档案资料，并现场技术交底，配合勘察、施工，避免造成损坏。
+> 建（构）筑物需要与轨道交通站点连通的，其所有权人应当征得轨道交通经营单位同意，依法办理相关手续，并承担相关费用。
+
+[第 19 条 · 第二款建构筑物接通站点 · 查看 Lean 形式化](南通市轨道交通条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款建构筑物接通站点。建构筑物需要与站点连通时，所有权人须征得经营单位同意、依法办理相关手续并承担相关费用。 -/
+def StationConnectionDuties (needsConnection consent procedures costs : Bool) : Prop :=
+  needsConnection = true → consent = true ∧ procedures = true ∧ costs = true
+
+theorem stationConnectionCannotOmitConsent (procedures costs : Bool) :
+    ¬ StationConnectionDuties true false procedures costs := by
+  simp [StationConnectionDuties]
+
+example : StationConnectionDuties true true true true := by
+  simp [StationConnectionDuties]
+
+example : ¬ StationConnectionDuties true true true false := by
+  simp [StationConnectionDuties]
+```
+
+</details>
+
+### [江苏南通狼山国家森林公园管理条例](https://flk.npc.gov.cn/detail?id=ff8081818180929401819398fbe90cf8)
+
+索引公布日 2022-06-08，施行日 2022-07-01。
+
+> 第十七条　在森林公园内开展经营、影视拍摄、文体、科研、教学、标本采集等活动的，应当经森林公园管理机构同意，服从管理，并遵守以下规定：
+> （一）在指定区域内开展活动；
+> （二）不得破坏景观、绿化、设施；
+> （三）不得污染环境；
+> （四）活动结束后及时清理现场、恢复原状。
+> 在森林公园内开展活动，需要经有关行政主管部门批准的，依法办理批准手续。
+
+[第 17 条 · 森林公园内开展经营、影视拍摄等活动 · 查看 Lean 形式化](江苏南通狼山国家森林公园管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 森林公园内开展经营、影视拍摄等活动。取得管理机构同意，服从管理，在指定区域活动，保护景观绿化设施和环境，活动后及时清理并恢复；依法需要行政批准时还应办理 -/
+def activityRequirements (consent followsManagement designated protectsPark
+    noPollution restored approvalRequired approved : Bool) : Bool :=
+  consent && followsManagement && designated && protectsPark && noPollution && restored &&
+    (!approvalRequired || approved)
+
+theorem missing_required_activity_approval (consent followsManagement designated
+    protectsPark noPollution restored : Bool) :
+    activityRequirements consent followsManagement designated protectsPark noPollution
+      restored true false = false := by
+  simp [activityRequirements]
+
+example : activityRequirements true true true true true true false false = true := by decide
+example : activityRequirements true true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　违反本条例规定的行为，有关法律、法规已有处理规定的，从其规定。
+> 对森林公园内的违法行为，有关行政管理部门可以依法委托森林公园管理机构实施行政处罚。
+
+[第 24 条 · 森林公园内违法行为的处理 · 查看 Lean 形式化](江苏南通狼山国家森林公园管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 森林公园内违法行为的处理。已有法律法规规定时从其规定；公园管理机构可依有关部门依法作出的委托实施行政处罚 -/
+def appliesExistingHandling (existingProvision violation : Bool) : Bool :=
+  existingProvision && violation
+
+def delegatedPenalty (parkViolation lawfulDelegation : Bool) : Bool :=
+  parkViolation && lawfulDelegation
+
+theorem no_delegated_penalty_without_delegation (parkViolation : Bool) :
+    delegatedPenalty parkViolation false = false := by
+  simp [delegatedPenalty]
+
+example : (appliesExistingHandling true true, delegatedPenalty true true) = (true, true) := by decide
+example : (appliesExistingHandling true true, delegatedPenalty true false) = (true, false) := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -603,17 +1379,17 @@ example : dangerousHouseFollowupSatisfied true true false true = false := by dec
 | [南通市制定地方性法规条例](原文/南通市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61cd4ff55de5) | 69 | [第 9 条 · 办理程度核对](条文补录2501.lean#L39) · [第 10 条 · 报告报送要求](条文补录2401.lean#L11) · [第 11 条 · 决定审批主体](条文补录2201.lean#L90) · [第 12 条 · 协调关系核对](条文补录2701.lean#L25) · [第 13 条 · 日数余量](条文补录001.lean#L230) · [第 17 条 · 报告报送要求](条文补录2401.lean#L24) · [21](南通市制定地方性法规条例.lean#L11) · [第 22 条 · 数量下限](条文补录101.lean#L122) · [第 23 条 · 听取职责核对](条文补录2801.lean#L221) · [第 24 条 · 派员职责核对](条文补录2801.lean#L234) · [第 29 条 · 过半数](条文补录101.lean#L135) · [第 31 条 · 条件许可行为](条文补录901.lean#L77) · [第 32 条 · 条件义务](条文补录401.lean#L67) · [第 33 条 · 决定审批主体](条文补录2201.lean#L103) · [第 35 条 · 邀请职责核对](条文补录2801.lean#L247) · [第 37 条 · 制定编制主体](条文补录2201.lean#L116) · [第 39 条 · 派员职责核对](条文补录2801.lean#L260) · [第 41 条 · 条件义务](条文补录401.lean#L80) · [第 42 条 · 报告报送要求](条文补录2401.lean#L37) · [第 43 条 · 条件义务](条文补录401.lean#L93) · [第 44 条 · 数量下限](条文补录101.lean#L148) · [第 48 条 · 过半数](条文补录101.lean#L160) · [49](南通市制定地方性法规条例.lean#L27) · [第 53 条 · 期限余量](数值规则.lean#L54) · [第 56 条 · 过半数](条文补录101.lean#L173) · [第 57 条 · 日数余量](条文补录001.lean#L245) · [第 58 条 · 数量下限](条文补录101.lean#L188) · [第 63 条 · 并列两项任务](条文补录1101.lean#L364) · [第 64 条 · 条件义务](条文补录401.lean#L106) · [第 65 条 · 报告报送要求](条文补录2401.lean#L50) · [第 67 条 · 主体许可行为](条文补录901.lean#L90) · [第 68 条 · 及时办理](条文补录1201.lean#L104) |
 | [南通市建筑垃圾管理条例](原文/南通市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19a21adc37ccb) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L148) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 4 条 · 依指定依据办理](条文补录1201.lean#L117) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 推动职责核对](条文补录2801.lean#L273) · [第 7 条 · 分句条件义务](条文补录601.lean#L92) · [8](南通市建筑垃圾管理条例.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L157) · [10](南通市建筑垃圾管理条例.lean#L32) · [第 11 条 · 条件禁止](条文补录401.lean#L119) · [第 12 条 · 义务](行为规范001.lean#L161) · [第 14 条 · 日数余量](条文补录001.lean#L258) · [第 15 条 · 加强工作](条文补录1701.lean#L129) · [第 17 条 · 条件禁止](条文补录401.lean#L132) · [第 18 条 · 分项义务](条文补录301.lean#L166) · [第 19 条 · 分项义务](条文补录301.lean#L184) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 21 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 22 条 · 普遍禁止](条文补录701.lean#L40) · [第 23 条 · 分项义务](条文补录301.lean#L205) · [第 24 条 · 分项义务](条文补录301.lean#L226) · [第 25 条 · 分项义务](条文补录301.lean#L244) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 27 条 · 明示途径核对](条文补录2701.lean#L38) · [第 28 条 · 通知告知要求](条文补录2401.lean#L63) · [第 29 条 · 鼓励事项](条文补录1501.lean#L110) · [第 30 条 · 职责分工事项](条文补录801.lean#L56) · [第 32 条 · 工作日数余量](条文补录001.lean#L278) · [第 33 条 · 日数余量](条文补录001.lean#L292) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 35 条 · 并列三项任务](条文补录1101.lean#L377) · [第 36 条 · 立即办理](条文补录1201.lean#L130) · [第 37 条 · 义务](行为规范001.lean#L165) · [第 38 条 · 罚款区间](条文补录001.lean#L305) · [第 39 条 · 罚款区间](条文补录001.lean#L325) · [第 40 条 · 罚款区间](条文补录001.lean#L343) · [第 41 条 · 条件义务](条文补录401.lean#L145) · [第 42 条 · 罚款区间](条文补录001.lean#L361) · [第 43 条 · 罚款区间](数值规则.lean#L69) · [第 44 条 · 法律法规转致](条文补录1001.lean#L104) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L117) |
 | [南通市房屋安全管理条例](原文/南通市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858512fb281211) | 31 | [第 3 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 义务](行为规范001.lean#L172) · [第 6 条 · 并列三项任务](条文补录1101.lean#L390) · [第 8 条 · 分项义务](条文补录301.lean#L266) · [第 9 条 · 分项禁止](条文补录301.lean#L287) · [10](南通市房屋安全管理条例.lean#L11) · [第 11 条 · 分项义务](条文补录301.lean#L305) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 13 条 · 分句条件义务](条文补录601.lean#L131) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 16 条 · 列举情形之一](条文补录301.lean#L326) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L39) · [19](南通市房屋安全管理条例.lean#L26) · [第 20 条 · 分句条件义务](条文补录601.lean#L144) · [第 21 条 · 条件义务](条文补录401.lean#L158) · [第 22 条 · 条件许可行为](条文补录901.lean#L103) · [第 25 条 · 罚款区间](数值规则.lean#L82) · [第 26 条 · 罚款区间](条文补录001.lean#L374) · [第 27 条 · 罚款区间](条文补录001.lean#L388) · [第 28 条 · 罚款区间](条文补录001.lean#L401) · [第 29 条 · 罚款区间](条文补录001.lean#L414) |
-| [南通市文明行为促进条例](原文/南通市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017f00496b4b1789) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L350) · [第 6 条 · 村居委员会职责](条文补录701.lean#L53) · [第 7 条 · 义务](行为规范001.lean#L179) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 14 条 · 并列三项任务](条文补录1101.lean#L403) · [第 15 条 · 鼓励事项](条文补录1501.lean#L124) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 21 条 · 义务](行为规范001.lean#L183) · [第 22 条 · 分项禁止](条文补录301.lean#L367) · [第 23 条 · 周期办理](条文补录1201.lean#L156) · [第 26 条 · 并列四项任务](条文补录1101.lean#L416) · [第 27 条 · 开展活动](条文补录1701.lean#L142) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 29 条 · 加强工作](条文补录1701.lean#L155) · [第 30 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 31 条 · 鼓励事项](条文补录1501.lean#L138) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 33 条 · 义务](行为规范001.lean#L187) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 36 条 · 办理程度核对](条文补录2501.lean#L65) · [第 37 条 · 法律法规转致](条文补录1001.lean#L130) · [第 38 条 · 罚款区间](数值规则.lean#L95) · [第 39 条 · 罚款区间](条文补录001.lean#L427) |
-| [南通市机动车停车条例](原文/南通市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01843621d10e1acd) | 68 | [第 5 条 · 加强工作](条文补录1701.lean#L168) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 8 条 · 义务](行为规范001.lean#L194) · [第 9 条 · 义务](行为规范001.lean#L198) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 11 条 · 并列两项任务](条文补录1101.lean#L429) · [第 12 条 · 条件义务](条文补录401.lean#L171) · [第 14 条 · 条件义务](条文补录401.lean#L184) · [第 15 条 · 标准规范核对](条文补录1401.lean#L26) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 25 条 · 分项义务](条文补录301.lean#L390) · [第 29 条 · 列举情形之一](条文补录301.lean#L411) · [第 31 条 · 禁止](行为规范001.lean#L202) · [第 32 条 · 义务](行为规范001.lean#L206) · [第 33 条 · 义务](行为规范001.lean#L210) · [第 34 条 · 期限余量](数值规则.lean#L108) · [第 35 条 · 义务与禁止](条文补录601.lean#L157) · [第 37 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 40 条 · 鼓励事项](条文补录1501.lean#L152) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 46 条 · 及时办理](条文补录1201.lean#L169) · [第 48 条 · 分项义务](条文补录301.lean#L433) · [第 52 条 · 数量上限](条文补录101.lean#L201) · [第 54 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 55 条 · 法律法规转致](条文补录1001.lean#L143) · [第 57 条 · 罚款区间](条文补录001.lean#L446) · [第 59 条 · 罚款区间](条文补录001.lean#L459) · [第 60 条 · 罚款区间](条文补录001.lean#L472) · [第 61 条 · 罚款区间](条文补录001.lean#L485) · [第 62 条 · 罚款区间](条文补录001.lean#L499) · [第 63 条 · 任一情形](条文补录001.lean#L512) · [第 65 条 · 罚款区间](条文补录001.lean#L528) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L156) |
-| [南通市水利工程管理条例](原文/南通市水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b734c7d7d0926) | 35 | [第 2 条 · 地域和事项](条文补录301.lean#L455) · [第 3 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 10 条 · 普遍禁止](条文补录701.lean#L66) · [第 11 条 · 义务](行为规范001.lean#L217) · [第 13 条 · 义务](行为规范001.lean#L221) · [第 15 条 · 标准规范核对](条文补录1401.lean#L39) · [第 16 条 · 义务](行为规范001.lean#L225) · [第 17 条 · 阶段义务](条文补录501.lean#L67) · [第 19 条 · 义务与禁止](条文补录601.lean#L170) · [第 20 条 · 条件义务](条文补录401.lean#L197) · [第 21 条 · 并列原则核对](条文补录1401.lean#L52) · [第 23 条 · 组织实施事项](条文补录1701.lean#L194) · [第 24 条 · 条件下的义务与禁止](条文补录601.lean#L183) · [第 28 条 · 加强工作力度核对](条文补录2801.lean#L286) · [第 29 条 · 罚款区间](数值规则.lean#L129) · [第 30 条 · 罚款区间](条文补录001.lean#L542) · [第 31 条 · 罚款区间](条文补录001.lean#L556) · [第 32 条 · 罚款区间](条文补录001.lean#L569) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L169) |
-| [南通市消防条例](原文/南通市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b7346b0ef08ae) | 41 | [第 4 条 · 分项义务](条文补录301.lean#L472) · [第 5 条 · 清单义务适用](条文补录2001.lean#L13) · [第 7 条 · 加强工作](条文补录1701.lean#L207) · [第 9 条 · 并列六项任务](条文补录1101.lean#L442) · [第 10 条 · 清单义务适用](条文补录2001.lean#L27) · [第 12 条 · 义务与禁止](条文补录601.lean#L196) · [第 13 条 · 阶段义务](条文补录501.lean#L80) · [第 15 条 · 阶段义务](条文补录501.lean#L93) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 17 条 · 并列三项任务](条文补录1101.lean#L455) · [第 19 条 · 规划方案核对](条文补录1401.lean#L65) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 25 条 · 加强工作](条文补录1701.lean#L220) · [第 26 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 27 条 · 鼓励事项](条文补录1501.lean#L166) · [第 28 条 · 义务](行为规范001.lean#L232) · [第 30 条 · 条件义务](条文补录401.lean#L210) · [第 32 条 · 日数余量](条文补录001.lean#L582) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L272) · [第 34 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 35 条 · 法律法规转致](条文补录1001.lean#L182) · [第 36 条 · 罚款区间](条文补录001.lean#L596) · [第 37 条 · 罚款区间](条文补录001.lean#L609) · [第 38 条 · 罚款区间](数值规则.lean#L142) · [第 39 条 · 罚款区间](条文补录001.lean#L625) · [第 41 条 · 施行日](条文补录001.lean#L638) |
-| [南通市濠河风景名胜区条例](原文/南通市濠河风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018193897dac1e02) | 48 | [第 3 条 · 公告发布主体](条文补录2201.lean#L129) · [第 9 条 · 阶段义务](条文补录501.lean#L106) · [第 10 条 · 规划方案核对](条文补录1401.lean#L78) · [第 11 条 · 义务](行为规范001.lean#L239) · [第 12 条 · 规划方案核对](条文补录1401.lean#L91) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 15 条 · 规划方案核对](条文补录1401.lean#L104) · [第 19 条 · 义务](行为规范001.lean#L243) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L195) · [第 22 条 · 义务](行为规范001.lean#L247) · [第 23 条 · 义务](行为规范001.lean#L251) · [第 24 条 · 会同办理](条文补录1201.lean#L208) · [第 25 条 · 义务](行为规范001.lean#L255) · [第 26 条 · 义务](行为规范001.lean#L259) · [第 27 条 · 阶段义务](条文补录501.lean#L119) · [第 28 条 · 分项禁止](条文补录301.lean#L493) · [第 30 条 · 义务](行为规范001.lean#L263) · [第 31 条 · 义务](行为规范001.lean#L267) · [第 32 条 · 义务](行为规范001.lean#L271) · [第 34 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 35 条 · 擅自行为限制](条文补录1301.lean#L104) · [第 36 条 · 义务](行为规范001.lean#L275) · [第 38 条 · 罚款区间](条文补录001.lean#L651) · [第 39 条 · 罚款区间](数值规则.lean#L155) · [第 40 条 · 罚款区间](条文补录001.lean#L664) · [第 41 条 · 罚款区间](条文补录001.lean#L677) · [第 42 条 · 罚款区间](条文补录001.lean#L699) · [第 43 条 · 罚款区间](条文补录001.lean#L712) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L195) |
-| [南通市烟花爆竹燃放管理条例](原文/南通市烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08410f08905bc) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L520) · [第 3 条 · 职责分工事项](条文补录801.lean#L101) · [第 7 条 · 分项义务](条文补录301.lean#L536) · [第 9 条 · 分项义务](条文补录301.lean#L555) · [第 14 条 · 条件许可行为](条文补录901.lean#L116) · [第 15 条 · 罚款区间](条文补录001.lean#L725) · [第 16 条 · 罚款区间](条文补录001.lean#L742) · [第 17 条 · 罚款区间](数值规则.lean#L168) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L221) |
-| [南通市生态环境损害赔偿程序规定](原文/南通市生态环境损害赔偿程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084109b2e20d4) | 18 | [第 3 条 · 直接负责事项](条文补录801.lean#L116) · [第 4 条 · 日数余量](条文补录001.lean#L756) · [第 5 条 · 分项义务](条文补录301.lean#L576) · [第 7 条 · 条件许可行为](条文补录901.lean#L129) · [第 8 条 · 期限余量](数值规则.lean#L181) · [第 9 条 · 列举情形之一](条文补录301.lean#L597) · [第 11 条 · 分项义务](条文补录301.lean#L617) · [第 12 条 · 分句条件义务](条文补录601.lean#L222) · [第 13 条 · 条件义务](条文补录401.lean#L223) · [第 14 条 · 任一情形](条文补录001.lean#L770) · [第 16 条 · 条件许可行为](条文补录901.lean#L142) · [第 17 条 · 阶段义务](条文补录501.lean#L132) |
-| [南通市畜禽养殖污染防治条例](原文/南通市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0841013fa05ac) | 18 | [第 2 条 · 公告发布主体](条文补录2201.lean#L142) · [第 3 条 · 并列两项任务](条文补录1101.lean#L468) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 8 条 · 分项义务](条文补录301.lean#L637) · [第 9 条 · 并列行为核对](条文补录2301.lean#L96) · [第 10 条 · 及时办理](条文补录1201.lean#L221) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 12 条 · 义务](行为规范001.lean#L282) · [第 14 条 · 法律法规转致](条文补录1001.lean#L234) · [第 15 条 · 罚款区间](条文补录001.lean#L785) · [第 16 条 · 罚款区间](数值规则.lean#L196) · [第 17 条 · 罚款区间](条文补录001.lean#L799) |
-| [南通市知识产权促进和保护条例](原文/南通市知识产权促进和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101941abd99d466fa) | 52 | [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 4 条 · 加强工作](条文补录1701.lean#L233) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 并列四项任务](条文补录1101.lean#L481) · [第 7 条 · 加强工作](条文补录1701.lean#L246) · [第 8 条 · 明示途径核对](条文补录2701.lean#L64) · [第 9 条 · 推动职责核对](条文补录2801.lean#L299) · [第 10 条 · 支持职责核对](条文补录2801.lean#L312) · [第 11 条 · 义务](行为规范001.lean#L289) · [第 12 条 · 并列四项任务](条文补录1101.lean#L494) · [第 13 条 · 并列三项任务](条文补录1101.lean#L507) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 16 条 · 义务](行为规范001.lean#L293) · [第 17 条 · 义务](行为规范001.lean#L297) · [第 18 条 · 并列三项任务](条文补录1101.lean#L520) · [第 19 条 · 并列两项任务](条文补录1101.lean#L533) · [第 20 条 · 并列四项任务](条文补录1101.lean#L546) · [第 21 条 · 并列三项任务](条文补录1101.lean#L559) · [第 22 条 · 并列四项任务](条文补录1101.lean#L572) · [第 23 条 · 并列两项任务](条文补录1101.lean#L585) · [第 24 条 · 义务](行为规范001.lean#L301) · [第 25 条 · 义务](行为规范001.lean#L305) · [第 27 条 · 义务](行为规范001.lean#L309) · [第 29 条 · 并列三项任务](条文补录1101.lean#L598) · [第 30 条 · 义务](行为规范001.lean#L313) · [第 32 条 · 明示途径核对](条文补录2701.lean#L77) · [第 33 条 · 义务](行为规范001.lean#L317) · [第 34 条 · 条件许可行为](条文补录901.lean#L155) · [第 35 条 · 义务](行为规范001.lean#L321) · [第 36 条 · 并列两项任务](条文补录1101.lean#L611) · [第 37 条 · 并列两项任务](条文补录1101.lean#L624) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 40 条 · 并列四项任务](条文补录1101.lean#L637) · [第 41 条 · 并列三项任务](条文补录1101.lean#L650) · [第 42 条 · 促进职责核对](条文补录2801.lean#L325) · [第 43 条 · 义务](行为规范001.lean#L325) · [第 44 条 · 直接负责事项](条文补录801.lean#L161) · [第 45 条 · 义务](行为规范001.lean#L329) · [第 46 条 · 义务](行为规范001.lean#L333) · [第 47 条 · 健全或完善事项](条文补录1601.lean#L298) · [第 48 条 · 义务](行为规范001.lean#L337) · [第 49 条 · 法律法规转致](条文补录1001.lean#L247) · [第 50 条 · 罚款区间](数值规则.lean#L209) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 52 条 · 施行日](条文补录001.lean#L812) |
-| [南通市科技创新促进条例](原文/南通市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca4257b173c47) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L657) · [第 4 条 · 并列六项任务](条文补录1101.lean#L663) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 10 条 · 义务](行为规范001.lean#L344) · [第 11 条 · 并列三项任务](条文补录1101.lean#L676) · [第 13 条 · 并列两项任务](条文补录1101.lean#L689) · [第 16 条 · 并列两项任务](条文补录1101.lean#L702) · [第 17 条 · 支持职责核对](条文补录2801.lean#L338) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 19 条 · 比例下限](条文补录101.lean#L214) · [第 21 条 · 支持事项](条文补录1501.lean#L180) · [第 22 条 · 加强工作](条文补录1701.lean#L259) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 26 条 · 加强工作](条文补录1701.lean#L272) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 32 条 · 加强工作](条文补录1701.lean#L285) · [第 33 条 · 并列两项任务](条文补录1101.lean#L715) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 35 条 · 义务](行为规范001.lean#L348) · [第 40 条 · 推动职责核对](条文补录2801.lean#L351) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 44 条 · 并列三项任务](条文补录1101.lean#L728) · [第 45 条 · 会同办理](条文补录1201.lean#L234) · [第 47 条 · 支持事项](条文补录1501.lean#L194) · [第 48 条 · 并列两项任务](条文补录1101.lean#L741) · [第 52 条 · 会同办理](条文补录1201.lean#L247) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 58 条 · 施行日](条文补录001.lean#L825) |
-| [南通市网络餐饮服务食品安全监督管理条例](原文/南通市网络餐饮服务食品安全监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ac6588463f8) | 17 | [第 2 条 · 地域和事项](条文补录301.lean#L673) · [第 3 条 · 直接负责事项](条文补录801.lean#L191) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 5 条 · 明示途径核对](条文补录2701.lean#L90) · [第 6 条 · 工作日数余量](条文补录001.lean#L838) · [第 7 条 · 鼓励事项](条文补录1501.lean#L208) · [第 10 条 · 周期办理](条文补录1201.lean#L260) · [第 11 条 · 条件义务](条文补录401.lean#L236) · [第 12 条 · 工作日数余量](条文补录001.lean#L852) · [第 13 条 · 主体许可行为](条文补录901.lean#L168) · [第 14 条 · 法律法规转致](条文补录1001.lean#L286) · [第 15 条 · 罚款区间](条文补录001.lean#L865) · [第 16 条 · 罚款区间](数值规则.lean#L227) · [第 17 条 · 施行日](条文补录001.lean#L879) |
-| [南通市质量促进条例](原文/南通市质量促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a37c807030603) | 39 | [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 8 条 · 支持事项](条文补录1501.lean#L222) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 10 条 · 鼓励事项](条文补录1501.lean#L236) · [第 11 条 · 实施事项](条文补录1701.lean#L298) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 13 条 · 义务](行为规范001.lean#L38) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 24 条 · 支持事项](条文补录1501.lean#L250) · [第 29 条 · 制定编制主体](条文补录2201.lean#L155) · [第 30 条 · 鼓励事项](条文补录1501.lean#L264) · [第 32 条 · 制定编制主体](条文补录2201.lean#L168) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 35 条 · 建立与健全事项](条文补录1601.lean#L337) |
-| [南通市轨道交通条例](原文/南通市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a99320c272a) | 61 | [第 4 条 · 并列原则核对](条文补录1401.lean#L143) · [第 5 条 · 义务](行为规范001.lean#L355) · [第 6 条 · 直接负责事项](条文补录801.lean#L206) · [第 10 条 · 分句条件义务](条文补录601.lean#L248) · [第 12 条 · 义务](行为规范001.lean#L359) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 16 条 · 分句条件义务](条文补录601.lean#L261) · [第 18 条 · 及时办理](条文补录1201.lean#L273) · [第 22 条 · 阶段义务](条文补录501.lean#L145) · [第 23 条 · 条件义务](条文补录401.lean#L249) · [第 24 条 · 工作日数余量](条文补录001.lean#L892) · [第 25 条 · 制定文件](条文补录1601.lean#L350) · [第 27 条 · 义务](行为规范001.lean#L363) · [第 28 条 · 义务](行为规范001.lean#L367) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L364) · [第 30 条 · 分项义务](条文补录301.lean#L689) · [第 31 条 · 义务](行为规范001.lean#L371) · [第 32 条 · 并列义务](条文补录401.lean#L262) · [第 33 条 · 条件义务](条文补录401.lean#L275) · [第 37 条 · 工作日数余量](条文补录001.lean#L912) · [第 38 条 · 义务](行为规范001.lean#L375) · [第 40 条 · 并列两项任务](条文补录1101.lean#L754) · [第 42 条 · 义务](行为规范001.lean#L379) · [第 43 条 · 禁止行为](条文补录001.lean#L927) · [第 44 条 · 禁止行为](条文补录001.lean#L946) · [第 45 条 · 条件义务](条文补录401.lean#L288) · [第 46 条 · 条件义务](条文补录401.lean#L301) · [第 47 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 48 条 · 义务](行为规范001.lean#L383) · [第 49 条 · 立即办理](条文补录1201.lean#L299) · [第 50 条 · 法律法规转致](条文补录1001.lean#L299) · [第 51 条 · 罚款区间](条文补录001.lean#L969) · [第 52 条 · 任一情形](条文补录001.lean#L982) · [第 53 条 · 罚款区间](数值规则.lean#L240) · [第 55 条 · 罚款区间](条文补录001.lean#L1002) · [第 57 条 · 罚款区间](条文补录001.lean#L1020) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L325) |
-| [江苏南通狼山国家森林公园管理条例](原文/江苏南通狼山国家森林公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180929401819398fbe90cf8) | 25 | [第 3 条 · 公告发布主体](条文补录2201.lean#L181) · [第 6 条 · 义务](行为规范001.lean#L390) · [第 8 条 · 并列公开核对](条文补录2301.lean#L110) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 10 条 · 义务](行为规范001.lean#L394) · [第 11 条 · 分项禁止](条文补录301.lean#L715) · [第 12 条 · 义务](行为规范001.lean#L398) · [第 13 条 · 义务](行为规范001.lean#L402) · [第 14 条 · 并列两项任务](条文补录1101.lean#L767) · [第 15 条 · 义务](行为规范001.lean#L406) · [第 16 条 · 义务](行为规范001.lean#L410) · [第 18 条 · 义务](行为规范001.lean#L414) · [第 20 条 · 义务](行为规范001.lean#L418) · [第 21 条 · 义务](行为规范001.lean#L422) · [第 22 条 · 罚款区间](条文补录001.lean#L1033) · [第 23 条 · 罚款区间](数值规则.lean#L256) |
+| [南通市文明行为促进条例](原文/南通市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017f00496b4b1789) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L350) · [第 6 条 · 村居委员会职责](条文补录701.lean#L53) · [第 7 条 · 义务](行为规范001.lean#L179) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 14 条 · 并列三项任务](条文补录1101.lean#L403) · [第 15 条 · 鼓励事项](条文补录1501.lean#L124) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L279) · [18](南通市文明行为促进条例.lean#L11) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 21 条 · 义务](行为规范001.lean#L183) · [第 22 条 · 分项禁止](条文补录301.lean#L367) · [第 23 条 · 周期办理](条文补录1201.lean#L156) · [24](南通市文明行为促进条例.lean#L28) · [第 26 条 · 并列四项任务](条文补录1101.lean#L416) · [第 27 条 · 开展活动](条文补录1701.lean#L142) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 29 条 · 加强工作](条文补录1701.lean#L155) · [第 30 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 31 条 · 鼓励事项](条文补录1501.lean#L138) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 33 条 · 义务](行为规范001.lean#L187) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 36 条 · 办理程度核对](条文补录2501.lean#L65) · [第 37 条 · 法律法规转致](条文补录1001.lean#L130) · [第 38 条 · 罚款区间](数值规则.lean#L95) · [第 39 条 · 罚款区间](条文补录001.lean#L427) |
+| [南通市机动车停车条例](原文/南通市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01843621d10e1acd) | 68 | [第 5 条 · 加强工作](条文补录1701.lean#L168) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 8 条 · 义务](行为规范001.lean#L194) · [第 9 条 · 义务](行为规范001.lean#L198) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 11 条 · 并列两项任务](条文补录1101.lean#L429) · [第 12 条 · 条件义务](条文补录401.lean#L171) · [第 14 条 · 条件义务](条文补录401.lean#L184) · [第 15 条 · 标准规范核对](条文补录1401.lean#L26) · [17](南通市机动车停车条例.lean#L11) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 25 条 · 分项义务](条文补录301.lean#L390) · [第 29 条 · 列举情形之一](条文补录301.lean#L411) · [第 31 条 · 禁止](行为规范001.lean#L202) · [第 32 条 · 义务](行为规范001.lean#L206) · [第 33 条 · 义务](行为规范001.lean#L210) · [第 34 条 · 期限余量](数值规则.lean#L108) · [第 35 条 · 义务与禁止](条文补录601.lean#L157) · [第 37 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 40 条 · 鼓励事项](条文补录1501.lean#L152) · [42](南通市机动车停车条例.lean#L27) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 46 条 · 及时办理](条文补录1201.lean#L169) · [第 48 条 · 分项义务](条文补录301.lean#L433) · [第 52 条 · 数量上限](条文补录101.lean#L201) · [第 54 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 55 条 · 法律法规转致](条文补录1001.lean#L143) · [第 57 条 · 罚款区间](条文补录001.lean#L446) · [第 59 条 · 罚款区间](条文补录001.lean#L459) · [第 60 条 · 罚款区间](条文补录001.lean#L472) · [第 61 条 · 罚款区间](条文补录001.lean#L485) · [第 62 条 · 罚款区间](条文补录001.lean#L499) · [第 63 条 · 任一情形](条文补录001.lean#L512) · [第 65 条 · 罚款区间](条文补录001.lean#L528) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L156) |
+| [南通市水利工程管理条例](原文/南通市水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b734c7d7d0926) | 35 | [第 2 条 · 地域和事项](条文补录301.lean#L455) · [第 3 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 10 条 · 普遍禁止](条文补录701.lean#L66) · [第 11 条 · 义务](行为规范001.lean#L217) · [第 13 条 · 义务](行为规范001.lean#L221) · [第 15 条 · 标准规范核对](条文补录1401.lean#L39) · [第 16 条 · 义务](行为规范001.lean#L225) · [第 17 条 · 阶段义务](条文补录501.lean#L67) · [18](南通市水利工程管理条例.lean#L11) · [第 19 条 · 义务与禁止](条文补录601.lean#L170) · [第 20 条 · 条件义务](条文补录401.lean#L197) · [第 21 条 · 并列原则核对](条文补录1401.lean#L52) · [第 23 条 · 组织实施事项](条文补录1701.lean#L194) · [第 24 条 · 条件下的义务与禁止](条文补录601.lean#L183) · [25](南通市水利工程管理条例.lean#L36) · [第 28 条 · 加强工作力度核对](条文补录2801.lean#L286) · [第 29 条 · 罚款区间](数值规则.lean#L129) · [第 30 条 · 罚款区间](条文补录001.lean#L542) · [第 31 条 · 罚款区间](条文补录001.lean#L556) · [第 32 条 · 罚款区间](条文补录001.lean#L569) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L169) |
+| [南通市消防条例](原文/南通市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b7346b0ef08ae) | 41 | [第 4 条 · 分项义务](条文补录301.lean#L472) · [第 5 条 · 清单义务适用](条文补录2001.lean#L13) · [第 7 条 · 加强工作](条文补录1701.lean#L207) · [第 9 条 · 并列六项任务](条文补录1101.lean#L442) · [第 10 条 · 清单义务适用](条文补录2001.lean#L27) · [11](南通市消防条例.lean#L11) · [第 12 条 · 义务与禁止](条文补录601.lean#L196) · [第 13 条 · 阶段义务](条文补录501.lean#L80) · [第 15 条 · 阶段义务](条文补录501.lean#L93) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 17 条 · 并列三项任务](条文补录1101.lean#L455) · [第 19 条 · 规划方案核对](条文补录1401.lean#L65) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 25 条 · 加强工作](条文补录1701.lean#L220) · [第 26 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 27 条 · 鼓励事项](条文补录1501.lean#L166) · [第 28 条 · 义务](行为规范001.lean#L232) · [29](南通市消防条例.lean#L30) · [第 30 条 · 条件义务](条文补录401.lean#L210) · [第 32 条 · 日数余量](条文补录001.lean#L582) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L272) · [第 34 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 35 条 · 法律法规转致](条文补录1001.lean#L182) · [第 36 条 · 罚款区间](条文补录001.lean#L596) · [第 37 条 · 罚款区间](条文补录001.lean#L609) · [第 38 条 · 罚款区间](数值规则.lean#L142) · [第 39 条 · 罚款区间](条文补录001.lean#L625) · [第 41 条 · 施行日](条文补录001.lean#L638) |
+| [南通市濠河风景名胜区条例](原文/南通市濠河风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018193897dac1e02) | 48 | [第 3 条 · 公告发布主体](条文补录2201.lean#L129) · [第 9 条 · 阶段义务](条文补录501.lean#L106) · [第 10 条 · 规划方案核对](条文补录1401.lean#L78) · [第 11 条 · 义务](行为规范001.lean#L239) · [第 12 条 · 规划方案核对](条文补录1401.lean#L91) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 15 条 · 规划方案核对](条文补录1401.lean#L104) · [17](南通市濠河风景名胜区条例.lean#L11) · [第 19 条 · 义务](行为规范001.lean#L243) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L195) · [21](南通市濠河风景名胜区条例.lean#L26) · [第 22 条 · 义务](行为规范001.lean#L247) · [第 23 条 · 义务](行为规范001.lean#L251) · [第 24 条 · 会同办理](条文补录1201.lean#L208) · [第 25 条 · 义务](行为规范001.lean#L255) · [第 26 条 · 义务](行为规范001.lean#L259) · [第 27 条 · 阶段义务](条文补录501.lean#L119) · [第 28 条 · 分项禁止](条文补录301.lean#L493) · [第 30 条 · 义务](行为规范001.lean#L263) · [第 31 条 · 义务](行为规范001.lean#L267) · [第 32 条 · 义务](行为规范001.lean#L271) · [第 34 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 35 条 · 擅自行为限制](条文补录1301.lean#L104) · [第 36 条 · 义务](行为规范001.lean#L275) · [第 38 条 · 罚款区间](条文补录001.lean#L651) · [第 39 条 · 罚款区间](数值规则.lean#L155) · [第 40 条 · 罚款区间](条文补录001.lean#L664) · [第 41 条 · 罚款区间](条文补录001.lean#L677) · [第 42 条 · 罚款区间](条文补录001.lean#L699) · [第 43 条 · 罚款区间](条文补录001.lean#L712) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L195) |
+| [南通市烟花爆竹燃放管理条例](原文/南通市烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08410f08905bc) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L520) · [第 3 条 · 职责分工事项](条文补录801.lean#L101) · [第 7 条 · 分项义务](条文补录301.lean#L536) · [8](南通市烟花爆竹燃放管理条例.lean#L11) · [第 9 条 · 分项义务](条文补录301.lean#L555) · [13](南通市烟花爆竹燃放管理条例.lean#L26) · [第 14 条 · 条件许可行为](条文补录901.lean#L116) · [第 15 条 · 罚款区间](条文补录001.lean#L725) · [第 16 条 · 罚款区间](条文补录001.lean#L742) · [第 17 条 · 罚款区间](数值规则.lean#L168) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L221) |
+| [南通市生态环境损害赔偿程序规定](原文/南通市生态环境损害赔偿程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084109b2e20d4) | 18 | [第 3 条 · 直接负责事项](条文补录801.lean#L116) · [第 4 条 · 日数余量](条文补录001.lean#L756) · [第 5 条 · 分项义务](条文补录301.lean#L576) · [第 7 条 · 条件许可行为](条文补录901.lean#L129) · [第 8 条 · 期限余量](数值规则.lean#L181) · [第 9 条 · 列举情形之一](条文补录301.lean#L597) · [10](南通市生态环境损害赔偿程序规定.lean#L11) · [第 11 条 · 分项义务](条文补录301.lean#L617) · [第 12 条 · 分句条件义务](条文补录601.lean#L222) · [第 13 条 · 条件义务](条文补录401.lean#L223) · [第 14 条 · 任一情形](条文补录001.lean#L770) · [15](南通市生态环境损害赔偿程序规定.lean#L37) · [第 16 条 · 条件许可行为](条文补录901.lean#L142) · [第 17 条 · 阶段义务](条文补录501.lean#L132) |
+| [南通市畜禽养殖污染防治条例](原文/南通市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0841013fa05ac) | 18 | [第 2 条 · 公告发布主体](条文补录2201.lean#L142) · [第 3 条 · 并列两项任务](条文补录1101.lean#L468) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [5](南通市畜禽养殖污染防治条例.lean#L11) · [第 6 条 · 行动合法性核对](条文补录2501.lean#L104) · [7](南通市畜禽养殖污染防治条例.lean#L29) · [第 8 条 · 分项义务](条文补录301.lean#L637) · [第 9 条 · 并列行为核对](条文补录2301.lean#L96) · [第 10 条 · 及时办理](条文补录1201.lean#L221) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 12 条 · 义务](行为规范001.lean#L282) · [第 14 条 · 法律法规转致](条文补录1001.lean#L234) · [第 15 条 · 罚款区间](条文补录001.lean#L785) · [第 16 条 · 罚款区间](数值规则.lean#L196) · [第 17 条 · 罚款区间](条文补录001.lean#L799) |
+| [南通市知识产权促进和保护条例](原文/南通市知识产权促进和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101941abd99d466fa) | 52 | [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 4 条 · 加强工作](条文补录1701.lean#L233) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 并列四项任务](条文补录1101.lean#L481) · [第 7 条 · 加强工作](条文补录1701.lean#L246) · [第 8 条 · 明示途径核对](条文补录2701.lean#L64) · [第 9 条 · 推动职责核对](条文补录2801.lean#L299) · [第 10 条 · 支持职责核对](条文补录2801.lean#L312) · [第 11 条 · 义务](行为规范001.lean#L289) · [第 12 条 · 并列四项任务](条文补录1101.lean#L494) · [第 13 条 · 并列三项任务](条文补录1101.lean#L507) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 16 条 · 义务](行为规范001.lean#L293) · [第 17 条 · 义务](行为规范001.lean#L297) · [第 18 条 · 并列三项任务](条文补录1101.lean#L520) · [第 19 条 · 并列两项任务](条文补录1101.lean#L533) · [第 20 条 · 并列四项任务](条文补录1101.lean#L546) · [第 21 条 · 并列三项任务](条文补录1101.lean#L559) · [第 22 条 · 并列四项任务](条文补录1101.lean#L572) · [第 23 条 · 并列两项任务](条文补录1101.lean#L585) · [第 24 条 · 义务](行为规范001.lean#L301) · [第 25 条 · 义务](行为规范001.lean#L305) · [26](南通市知识产权促进和保护条例.lean#L11) · [第 27 条 · 义务](行为规范001.lean#L309) · [第 29 条 · 并列三项任务](条文补录1101.lean#L598) · [第 30 条 · 义务](行为规范001.lean#L313) · [31](南通市知识产权促进和保护条例.lean#L25) · [第 32 条 · 明示途径核对](条文补录2701.lean#L77) · [第 33 条 · 义务](行为规范001.lean#L317) · [第 34 条 · 条件许可行为](条文补录901.lean#L155) · [第 35 条 · 义务](行为规范001.lean#L321) · [第 36 条 · 并列两项任务](条文补录1101.lean#L611) · [第 37 条 · 并列两项任务](条文补录1101.lean#L624) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 40 条 · 并列四项任务](条文补录1101.lean#L637) · [第 41 条 · 并列三项任务](条文补录1101.lean#L650) · [第 42 条 · 促进职责核对](条文补录2801.lean#L325) · [第 43 条 · 义务](行为规范001.lean#L325) · [第 44 条 · 直接负责事项](条文补录801.lean#L161) · [第 45 条 · 义务](行为规范001.lean#L329) · [第 46 条 · 义务](行为规范001.lean#L333) · [第 47 条 · 健全或完善事项](条文补录1601.lean#L298) · [第 48 条 · 义务](行为规范001.lean#L337) · [第 49 条 · 法律法规转致](条文补录1001.lean#L247) · [第 50 条 · 罚款区间](数值规则.lean#L209) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 52 条 · 施行日](条文补录001.lean#L812) |
+| [南通市科技创新促进条例](原文/南通市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca4257b173c47) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L657) · [第 4 条 · 并列六项任务](条文补录1101.lean#L663) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 10 条 · 义务](行为规范001.lean#L344) · [第 11 条 · 并列三项任务](条文补录1101.lean#L676) · [第 13 条 · 并列两项任务](条文补录1101.lean#L689) · [第 16 条 · 并列两项任务](条文补录1101.lean#L702) · [第 17 条 · 支持职责核对](条文补录2801.lean#L338) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 19 条 · 比例下限](条文补录101.lean#L214) · [第 21 条 · 支持事项](条文补录1501.lean#L180) · [第 22 条 · 加强工作](条文补录1701.lean#L259) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 26 条 · 加强工作](条文补录1701.lean#L272) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 32 条 · 加强工作](条文补录1701.lean#L285) · [第 33 条 · 并列两项任务](条文补录1101.lean#L715) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 35 条 · 义务](行为规范001.lean#L348) · [第 40 条 · 推动职责核对](条文补录2801.lean#L351) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 44 条 · 并列三项任务](条文补录1101.lean#L728) · [第 45 条 · 会同办理](条文补录1201.lean#L234) · [第 47 条 · 支持事项](条文补录1501.lean#L194) · [第 48 条 · 并列两项任务](条文补录1101.lean#L741) · [49](南通市科技创新促进条例.lean#L11) · [第 52 条 · 会同办理](条文补录1201.lean#L247) · [54](南通市科技创新促进条例.lean#L29) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 58 条 · 施行日](条文补录001.lean#L825) |
+| [南通市网络餐饮服务食品安全监督管理条例](原文/南通市网络餐饮服务食品安全监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ac6588463f8) | 17 | [第 2 条 · 地域和事项](条文补录301.lean#L673) · [第 3 条 · 直接负责事项](条文补录801.lean#L191) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 5 条 · 明示途径核对](条文补录2701.lean#L90) · [第 6 条 · 工作日数余量](条文补录001.lean#L838) · [第 7 条 · 鼓励事项](条文补录1501.lean#L208) · [8](南通市网络餐饮服务食品安全监督管理条例.lean#L11) · [9](南通市网络餐饮服务食品安全监督管理条例.lean#L26) · [第 10 条 · 周期办理](条文补录1201.lean#L260) · [第 11 条 · 条件义务](条文补录401.lean#L236) · [第 12 条 · 工作日数余量](条文补录001.lean#L852) · [第 13 条 · 主体许可行为](条文补录901.lean#L168) · [第 14 条 · 法律法规转致](条文补录1001.lean#L286) · [第 15 条 · 罚款区间](条文补录001.lean#L865) · [第 16 条 · 罚款区间](数值规则.lean#L227) · [第 17 条 · 施行日](条文补录001.lean#L879) |
+| [南通市质量促进条例](原文/南通市质量促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a37c807030603) | 39 | [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 8 条 · 支持事项](条文补录1501.lean#L222) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 10 条 · 鼓励事项](条文补录1501.lean#L236) · [第 11 条 · 实施事项](条文补录1701.lean#L298) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 13 条 · 义务](行为规范001.lean#L38) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L517) · [18](南通市质量促进条例.lean#L11) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 24 条 · 支持事项](条文补录1501.lean#L250) · [25](南通市质量促进条例.lean#L28) · [第 29 条 · 制定编制主体](条文补录2201.lean#L155) · [第 30 条 · 鼓励事项](条文补录1501.lean#L264) · [第 32 条 · 制定编制主体](条文补录2201.lean#L168) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 35 条 · 建立与健全事项](条文补录1601.lean#L337) |
+| [南通市轨道交通条例](原文/南通市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a99320c272a) | 61 | [第 4 条 · 并列原则核对](条文补录1401.lean#L143) · [第 5 条 · 义务](行为规范001.lean#L355) · [第 6 条 · 直接负责事项](条文补录801.lean#L206) · [第 10 条 · 分句条件义务](条文补录601.lean#L248) · [第 12 条 · 义务](行为规范001.lean#L359) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [15](南通市轨道交通条例.lean#L11) · [第 16 条 · 分句条件义务](条文补录601.lean#L261) · [第 18 条 · 及时办理](条文补录1201.lean#L273) · [19](南通市轨道交通条例.lean#L31) · [第 22 条 · 阶段义务](条文补录501.lean#L145) · [第 23 条 · 条件义务](条文补录401.lean#L249) · [第 24 条 · 工作日数余量](条文补录001.lean#L892) · [第 25 条 · 制定文件](条文补录1601.lean#L350) · [第 27 条 · 义务](行为规范001.lean#L363) · [第 28 条 · 义务](行为规范001.lean#L367) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L364) · [第 30 条 · 分项义务](条文补录301.lean#L689) · [第 31 条 · 义务](行为规范001.lean#L371) · [第 32 条 · 并列义务](条文补录401.lean#L262) · [第 33 条 · 条件义务](条文补录401.lean#L275) · [第 37 条 · 工作日数余量](条文补录001.lean#L912) · [第 38 条 · 义务](行为规范001.lean#L375) · [第 40 条 · 并列两项任务](条文补录1101.lean#L754) · [第 42 条 · 义务](行为规范001.lean#L379) · [第 43 条 · 禁止行为](条文补录001.lean#L927) · [第 44 条 · 禁止行为](条文补录001.lean#L946) · [第 45 条 · 条件义务](条文补录401.lean#L288) · [第 46 条 · 条件义务](条文补录401.lean#L301) · [第 47 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 48 条 · 义务](行为规范001.lean#L383) · [第 49 条 · 立即办理](条文补录1201.lean#L299) · [第 50 条 · 法律法规转致](条文补录1001.lean#L299) · [第 51 条 · 罚款区间](条文补录001.lean#L969) · [第 52 条 · 任一情形](条文补录001.lean#L982) · [第 53 条 · 罚款区间](数值规则.lean#L240) · [第 55 条 · 罚款区间](条文补录001.lean#L1002) · [第 57 条 · 罚款区间](条文补录001.lean#L1020) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L325) |
+| [江苏南通狼山国家森林公园管理条例](原文/江苏南通狼山国家森林公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180929401819398fbe90cf8) | 25 | [第 3 条 · 公告发布主体](条文补录2201.lean#L181) · [第 6 条 · 义务](行为规范001.lean#L390) · [第 8 条 · 并列公开核对](条文补录2301.lean#L110) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 10 条 · 义务](行为规范001.lean#L394) · [第 11 条 · 分项禁止](条文补录301.lean#L715) · [第 12 条 · 义务](行为规范001.lean#L398) · [第 13 条 · 义务](行为规范001.lean#L402) · [第 14 条 · 并列两项任务](条文补录1101.lean#L767) · [第 15 条 · 义务](行为规范001.lean#L406) · [第 16 条 · 义务](行为规范001.lean#L410) · [17](江苏南通狼山国家森林公园管理条例.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L414) · [第 20 条 · 义务](行为规范001.lean#L418) · [第 21 条 · 义务](行为规范001.lean#L422) · [第 22 条 · 罚款区间](条文补录001.lean#L1033) · [第 23 条 · 罚款区间](数值规则.lean#L256) · [24](江苏南通狼山国家森林公园管理条例.lean#L35) |

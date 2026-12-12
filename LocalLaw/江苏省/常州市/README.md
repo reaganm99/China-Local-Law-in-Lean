@@ -2,7 +2,7 @@
 
 [返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **30 件**。其中 30 件合计 **1,534 条**，0 件条数待核。已开始 30 件，含 1083 条规则和 14 条施行日。
+候选 **30 件**。其中 30 件合计 **1,534 条**，0 件条数待核。已开始 30 件，含 1125 条规则和 14 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -491,6 +491,1020 @@ example : ¬ mayTerminateDeliberation true false 0 0 := by
 
 </details>
 
+### [常州市劳动教育促进条例](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a250fb6f505ef)
+
+索引公布日 2023-08-08，施行日 2023-10-01。
+
+> 第二十条　新建、改建、扩建学校，应当符合国家和省有关学校建设标准，并根据国家课程方案和课程标准配套建设、配备劳动教育设施设备。教育行政部门应当给予指导和监督。
+> 学校应当利用劳技室、实验室、实训室等校内场地设施，依托相关公共服务场所和教育基地等社会资源，拓展劳动教育教学场所。
+
+[第 20 条 · 学校新建、改建和扩建 · 查看 Lean 形式化](常州市劳动教育促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校新建、改建和扩建。三类建设均须符合国家和省学校建设标准，并按国家课程方案和课程标准配套建设、配备劳动教育设施设备 -/
+def schoolProjectCompliance
+    (newBuild renovation expansion nationalStandards provincialStandards laborFacilities : Bool) :
+    Bool :=
+  !(newBuild || renovation || expansion) ||
+    (nationalStandards && provincialStandards && laborFacilities)
+
+theorem schoolProjectCompliance_forExpansion
+    (newBuild renovation nationalStandards provincialStandards laborFacilities : Bool) :
+    schoolProjectCompliance newBuild renovation true nationalStandards provincialStandards
+      laborFacilities = (nationalStandards && provincialStandards && laborFacilities) := by
+  cases newBuild <;> cases renovation <;> rfl
+
+example : schoolProjectCompliance false true false true true true = true := by decide
+example : schoolProjectCompliance true false false true false true = false := by decide
+example : schoolProjectCompliance false false true true true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　鼓励职业院校、普通高等学校利用工程训练中心、创新实验室、众创空间等平台，建立智慧性和创造性劳动实践场所，为中小学校开展劳动教育提供支持。
+> 具备条件的高等职业院校、普通高等学校可以结合学科专业优势，开展劳动教育研究，开设劳动教育指导课程，为中小学校劳动教育师资提供培训服务。
+
+[第 29 条 · 有条件高校对中小学劳动教育的支持 · 查看 Lean 形式化](常州市劳动教育促进条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有条件高校对中小学劳动教育的支持。第二款所列研究、指导课程及师资培训适用于具备条件的高等职业院校或普通高等学校，并结合其学科专业优势 -/
+def higherEdSupport (vocationalCollege university qualified specialtyBased : Bool) : Bool :=
+  (vocationalCollege || university) && qualified && specialtyBased
+
+theorem higherEdSupport_givenUniversity (vocationalCollege qualified : Bool) :
+    higherEdSupport vocationalCollege true qualified true = qualified := by
+  cases vocationalCollege <;> cases qualified <;> decide
+
+example : higherEdSupport true false true true = true := by decide
+example : higherEdSupport false true false true = false := by decide
+example : higherEdSupport true false true false = false := by decide
+```
+
+</details>
+
+### [常州市历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612816034f56d0)
+
+索引公布日 2017-01-25，施行日 2017-06-01。
+
+> 第九条　未公布为历史文化街区，具有下列条件之一的，市、辖市人民政府可以确定公布为历史地段：
+> （一）具有比较完整的传统格局和历史风貌，并有一定规模的区域；
+> （二）具有典型性和鲜明性，能够反映一定历史时期的民族、地方特色的区域；
+> （三）具有丰富的历史文化遗存，并有一定规模的区域。
+
+[第 9 条 · 历史地段确定公布的候选条件 · 查看 Lean 形式化](常州市历史文化名城保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 历史地段确定公布的候选条件。未公布为历史文化街区并满足三类条件中至少一类的，市、辖市人民政府可以确定公布为历史地段。 -/
+def mayDesignateHistoricArea
+    (publishedDistrict traditionalPattern sufficientScale distinctiveCharacter richRemains : Bool) :
+    Bool :=
+  !publishedDistrict &&
+    ((traditionalPattern && sufficientScale) || distinctiveCharacter ||
+      (richRemains && sufficientScale))
+
+theorem publishedDistrictExcludedFromHistoricAreaRoute
+    (traditionalPattern sufficientScale distinctiveCharacter richRemains : Bool) :
+    mayDesignateHistoricArea true traditionalPattern sufficientScale distinctiveCharacter
+      richRemains = false := rfl
+
+example : mayDesignateHistoricArea false false false true false = true := rfl
+example : mayDesignateHistoricArea false false false false true = false := rfl
+```
+
+</details>
+
+> 第十九条　经批准的保护规划，不得擅自修改；确需修改的，组织编制机关应当提出修改论证报告，经原审批机关同意后，按照原审批程序报送审批。
+
+[第 19 条 · 经批准保护规划的修改报批 · 查看 Lean 形式化](常州市历史文化名城保护条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经批准保护规划的修改报批。确需修改时，由组织编制机关提出修改论证报告，经原审批机关同意，再按原审批程序报送。 -/
+def maySubmitApprovedPlanAmendment
+    (necessary reportFromOrganizingBody originalAuthorityConsent originalProcedure : Bool) : Bool :=
+  necessary && reportFromOrganizingBody && originalAuthorityConsent && originalProcedure
+
+theorem planAmendmentRequiresOriginalAuthorityConsent (originalProcedure : Bool) :
+    maySubmitApprovedPlanAmendment true true false originalProcedure = false := rfl
+
+example : maySubmitApprovedPlanAmendment true true true true = true := rfl
+example : maySubmitApprovedPlanAmendment true false true true = false := rfl
+```
+
+</details>
+
+### [常州市地下管线管理条例](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290195412ef2232169)
+
+索引公布日 2025-02-05，施行日 2025-07-01。
+
+> 第三十八条　已建有综合管廊的区域，规划入廊的各类管线应当按照相关技术标准全部入廊，不得另行建设已规划入廊的管线。
+
+[第 38 条 · 已建综合管廊地区的规划入廊管线 · 查看 Lean 形式化](常州市地下管线管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已建综合管廊地区的规划入廊管线。已建有综合管廊且管线规划入廊时，应按相关技术标准入廊并禁止另建 -/
+def corridorPlacementCompliant
+    (corridorExists plannedForCorridor placedToStandard builtSeparately : Bool) : Bool :=
+  !(corridorExists && plannedForCorridor) || (placedToStandard && !builtSeparately)
+
+theorem planned_line_cannot_be_built_separately (placedToStandard : Bool) :
+    corridorPlacementCompliant true true placedToStandard true = false := by
+  simp [corridorPlacementCompliant]
+
+example : corridorPlacementCompliant true true true false = true := by decide
+example : corridorPlacementCompliant true true false false = false := by decide
+```
+
+</details>
+
+> 第四十条　综合管廊的运营管理和维护由综合管廊运营管理单位负责，入廊管线的日常管理和维护由管线权属单位、运营维护单位负责；另有约定的除外。
+> 综合管廊运营管理单位应当统筹安排入廊管线权属单位、运营维护单位的日常管理和维护工作，配合、协助入廊管线权属单位、运营维护单位开展巡查、检测、维修、养护等。
+
+[第 40 条 · 综合管廊和入廊管线的默认管理维护分工 · 查看 Lean 形式化](常州市地下管线管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 综合管廊和入廊管线的默认管理维护分工。无另行约定时按维护对象确定责任主体，综合管廊由运营管理单位负责，入廊管线由管线权属单位、运营维护单位负责 -/
+inductive CorridorMaintenanceTarget where
+  | corridor
+  | installedPipeline
+
+inductive CorridorMaintenanceParties where
+  | corridorOperator
+  | pipelineOwnersAndOperators
+  deriving DecidableEq
+
+def corridorDefaultMaintenance (target : CorridorMaintenanceTarget)
+    (separateAgreement : Bool) : Option CorridorMaintenanceParties :=
+  if separateAgreement then none
+  else some (match target with
+    | .corridor => .corridorOperator
+    | .installedPipeline => .pipelineOwnersAndOperators)
+
+theorem agreement_displaces_default_responsibilities (target : CorridorMaintenanceTarget) :
+    corridorDefaultMaintenance target true = none := rfl
+
+example : corridorDefaultMaintenance .installedPipeline false =
+    some .pipelineOwnersAndOperators := by decide
+example : corridorDefaultMaintenance .installedPipeline true ≠
+    some .pipelineOwnersAndOperators := by decide
+```
+
+</details>
+
+### [常州市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff80808176d5d4d80176d65af0fd010b)
+
+索引公布日 2020-12-09，施行日 2021-03-01。
+
+> 第十条　城市居住区和单位的绿地指标，不低于国家和省的规定。
+> 城市重要地区和主要景观道路、河道两侧新建建设项目，应当在建设项目沿道路、河道一侧设置一定面积的集中绿地。具体办法由市城市绿化主管部门会同市自然资源和规划主管部门另行制定。
+
+[第 10 条 · 城市居住区和单位的绿地指标 · 查看 Lean 形式化](常州市城市绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市居住区和单位的绿地指标。将国家和省的最低指标分别作为同一单位下的数值下限。 -/
+def meetsGreenMinima (actual national provincial : Nat) : Prop :=
+  national ≤ actual ∧ provincial ≤ actual
+
+theorem green_indicator_meets_both_minima {actual national provincial : Nat}
+    (h : meetsGreenMinima actual national provincial) :
+    national ≤ actual ∧ provincial ≤ actual :=
+  ⟨h.1, h.2⟩
+
+example : meetsGreenMinima 35 30 35 := by unfold meetsGreenMinima; decide
+example : ¬ meetsGreenMinima 34 30 35 := by unfold meetsGreenMinima; decide
+```
+
+</details>
+
+> 第十六条　市、辖市（区）城市绿化主管部门应当会同相关部门，对十公顷以上公园绿地、主要景观道路、一公顷以上城市广场的绿化工程设计方案，组织专家论证，广泛听取公众意见，相关费用由城市绿化主管部门承担。
+
+[第 16 条 · 特定绿化工程设计方案 · 查看 Lean 形式化](常州市城市绿化条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特定绿化工程设计方案。按公园绿地、主要景观道路、城市广场区分专家论证与征询公众意见的适用范围。面积以平方米计。 -/
+inductive GreenEngineeringSite where
+  | parkGreenSpace
+  | mainScenicRoad
+  | urbanPlaza
+  | other
+
+def requiresDesignReview (site : GreenEngineeringSite) (squareMetres : Nat) : Bool :=
+  match site with
+  | .parkGreenSpace => decide (100000 ≤ squareMetres)
+  | .mainScenicRoad => true
+  | .urbanPlaza => decide (10000 ≤ squareMetres)
+  | .other => false
+
+theorem plaza_at_one_hectare_requires_review {squareMetres : Nat}
+    (h : 10000 ≤ squareMetres) :
+    requiresDesignReview .urbanPlaza squareMetres = true := by
+  simp [requiresDesignReview, h]
+
+example : requiresDesignReview .parkGreenSpace 100000 = true := by decide
+example : requiresDesignReview .parkGreenSpace 99999 = false := by decide
+example : requiresDesignReview .mainScenicRoad 0 = true := rfl
+```
+
+</details>
+
+### [常州市天目湖保护条例](https://flk.npc.gov.cn/detail?id=ff8081817ca25a70017ca6b501eb0f6b)
+
+索引公布日 2021-04-16，施行日 2021-04-16。
+
+> 第十条　核心保护区由下列区域构成：
+> （一）以沙河、大溪水库取水口为中心，半径五百米范围内的陆域和水域；
+> （二）沙河、大溪水库水域、岛屿和校核洪水位以下的区域。
+
+[第 10 条 · 核心保护区的范围 · 查看 Lean 形式化](常州市天目湖保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 核心保护区的范围。取水口五百米范围内的陆域和水域以及两座水库的水域、岛屿和校核洪水位以下的区域均属核心保护区。模型以距两个指定取水口中较近者的距离表示第一项条件。 -/
+def inCoreProtectionArea (nearestIntakeDistanceMetres : Rat)
+    (isLandOrWater reservoirWater reservoirIsland belowCheckFloodLevel : Bool) : Bool :=
+  (isLandOrWater && decide (0 ≤ nearestIntakeDistanceMetres ∧ nearestIntakeDistanceMetres ≤ 500)) ||
+    reservoirWater || reservoirIsland || belowCheckFloodLevel
+
+theorem landAtRadiusBoundaryIncluded :
+    inCoreProtectionArea 500 true false false false = true := by decide
+
+example : inCoreProtectionArea 501 true false false false = false := by decide
+example : inCoreProtectionArea 501 true false true false = true := by decide
+```
+
+</details>
+
+> 第十三条　溧阳市自然资源和规划主管部门会同有关部门和单位组织编制天目湖保护规划，经溧阳市人民政府批准后，报溧阳市人民代表大会常务委员会备案。
+> 天目湖保护规划应当明确保护区具体范围。
+> 天目湖保护规划应当自本条例施行之日起一年内编制完成。
+
+[第 13 条 · 天目湖保护规划的编制、报批与备案 · 查看 Lean 形式化](常州市天目湖保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 天目湖保护规划的编制、报批与备案。以事实输入表示会同编制、保护区具体范围、施行后一年内编制完成、市政府批准以及批准后向市人大常委会报备案。 -/
+def protectionPlanSatisfiesArticle13
+    (jointlyPrepared specifiesZoneBoundaries completedWithinOneYear
+     approvedByMunicipalGovernment filedWithStandingCommitteeAfterApproval : Bool) : Bool :=
+  jointlyPrepared && specifiesZoneBoundaries && completedWithinOneYear &&
+    approvedByMunicipalGovernment && filedWithStandingCommitteeAfterApproval
+
+theorem approvalAloneDoesNotCompleteFiling :
+    protectionPlanSatisfiesArticle13 true true true true false = false := by decide
+
+example : protectionPlanSatisfiesArticle13 true true true true true = true := by decide
+example : protectionPlanSatisfiesArticle13 true true false true true = false := by decide
+```
+
+</details>
+
+### [常州市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff80818194a5cf29019541387a98234a)
+
+索引公布日 2025-02-05，施行日 2025-07-01。
+
+> 第十四条　镇人民政府、街道办事处应当至少配置一个建筑面积不少于一千平方米的综合性养老服务中心，每个村和城市社区应当分别至少配置一个建筑面积不少于二百平方米、三百平方米的居家养老服务站。
+
+[第 14 条 · 各辖区养老服务设施的最低配置 · 查看 Lean 形式化](常州市居家养老服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 各辖区养老服务设施的最低配置。镇和街道至少有一处建筑面积达1000平方米的综合中心，村和城市社区分别至少有一处建筑面积达200平方米、300平方米的服务站。输入为对应类别设施的建筑面积。 -/
+inductive Jurisdiction14 where
+  | townOrSubdistrict | village | urbanCommunity
+
+def minimumArea14 : Jurisdiction14 → Nat
+  | .townOrSubdistrict => 1000
+  | .village => 200
+  | .urbanCommunity => 300
+
+def minimumProvision14 (jurisdiction : Jurisdiction14) (areas : List Nat) : Bool :=
+  areas.any (fun area => decide (minimumArea14 jurisdiction ≤ area))
+
+theorem single_facility_at_threshold_qualifies (jurisdiction : Jurisdiction14) :
+    minimumProvision14 jurisdiction [minimumArea14 jurisdiction] = true := by
+  cases jurisdiction <;> decide
+
+example : minimumProvision14 .village [200] = true := by decide
+example : minimumProvision14 .urbanCommunity [200, 200] = false := by decide
+example : minimumProvision14 .townOrSubdistrict [] = false := by decide
+```
+
+</details>
+
+> 第四十五条　本市推进建立养老服务顾问制度。县级市（区）人民政府应当按照常住老年人口的一定比例配备养老服务顾问，为居家老年人提供政策宣传、养老供需对接和服务引导等服务。
+
+[第 45 条 · 养老服务顾问的三项列明服务 · 查看 Lean 形式化](常州市居家养老服务条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养老服务顾问的三项列明服务。面向居家老年人的服务应包括政策宣传、养老供需对接和服务引导。模型核对三项列明服务。 -/
+def namedServicesCovered45 (policyOutreach supplyDemandMatching serviceGuidance : Bool) : Bool :=
+  policyOutreach && supplyDemandMatching && serviceGuidance
+
+theorem missing_matching_leaves_service_gap (outreach guidance : Bool) :
+    namedServicesCovered45 outreach false guidance = false := by
+  cases outreach <;> cases guidance <;> decide
+
+example : namedServicesCovered45 true true true = true := by decide
+example : namedServicesCovered45 true true false = false := by decide
+```
+
+</details>
+
+### [常州市居民住宅区消防安全条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee6abf4f5e41)
+
+索引公布日 2026-06-08，施行日 2026-11-01。
+
+> 第十条　本市实行居民住宅区消防安全统一管理人制度。居民住宅区应当确定消防安全统一管理人，对居民住宅区共有部分的消防安全实行统一管理。消防安全统一管理人应当协调、指导、督促业主和房屋使用人共同做好居民住宅区消防安全工作。
+> 实行物业管理的居民住宅区，委托物业服务企业管理的，物业服务企业为消防安全统一管理人。物业服务合同应当约定消防安全防范服务事项，并不得违反法律、法规、规章、相关技术标准和其他消防安全规定；由业主自行管理的，自行管理机构为消防安全统一管理人，履行消防安全管理责任。
+> 未实行物业管理的居民住宅区，村民委员会、居民委员会按照法律、法规、规章的规定履行消防安全责任。
+
+[第 10 条 · 实行物业管理小区的消防安全统一管理人 · 查看 Lean 形式化](常州市居民住宅区消防安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实行物业管理小区的消防安全统一管理人。按委托物业服务企业管理或业主自行管理两种模式，确定消防安全统一管理人。 -/
+inductive PropertyManagement where
+  | commissionedCompany
+  | ownersManaged
+  | none
+
+inductive UnifiedManager where
+  | propertyServiceCompany
+  | selfManagementBody
+
+def designatedManager : PropertyManagement → Option UnifiedManager
+  | .commissionedCompany => some .propertyServiceCompany
+  | .ownersManaged => some .selfManagementBody
+  | .none => none
+
+theorem owners_managed_has_self_management_body :
+    designatedManager .ownersManaged = some .selfManagementBody := rfl
+
+example : designatedManager .commissionedCompany = some .propertyServiceCompany := rfl
+example : designatedManager .commissionedCompany ≠ some .selfManagementBody := by
+  intro h
+  cases h
+```
+
+</details>
+
+> 第四十五条　违反本条例第三十五条第一款、第三十九条第二款规定，消防技术服务机构、消防审验技术服务机构、消防安全统一管理人未按照规定向市居民住宅区消防管理服务平台上传有关信息的，由消防救援、住房城乡建设部门按照各自职权责令限期改正，可以通报批评。
+
+[第 45 条 · 未按规定上传相关信息的行政处理 · 查看 Lean 形式化](常州市居民住宅区消防安全条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未按规定上传相关信息的行政处理。对列明主体违反所引条款上传义务的情形，有职权的部门责令限期改正，并可通报批评。 -/
+inductive UploadActor where
+  | fireTechnicalService
+  | fireAcceptanceTechnicalService
+  | unifiedManager
+  | other
+
+def listedUploadActor : UploadActor → Bool
+  | .other => false
+  | _ => true
+
+def correctionRequired (actor : UploadActor) (applicableDuty uploadCompliant hasAuthority : Bool) : Bool :=
+  listedUploadActor actor && applicableDuty && !uploadCompliant && hasAuthority
+
+def criticismPermitted (actor : UploadActor) (applicableDuty uploadCompliant hasAuthority : Bool) : Bool :=
+  correctionRequired actor applicableDuty uploadCompliant hasAuthority
+
+theorem upload_compliance_excludes_correction (actor : UploadActor) (duty authority : Bool) :
+    correctionRequired actor duty true authority = false := by
+  simp [correctionRequired]
+
+example : correctionRequired .fireTechnicalService true false true = true := rfl
+example : criticismPermitted .unifiedManager true false true = true := rfl
+example : criticismPermitted .unifiedManager true false false = false := rfl
+example : correctionRequired .other true false true = false := rfl
+```
+
+</details>
+
+> 第四十八条　本条例自2026年11月1日起施行。
+
+[第 48 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261101 day
+
+theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
+### [常州市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819150444501919d71c4f7327f)
+
+索引公布日 2024-08-09，施行日 2024-09-01。
+
+> 第三十二条　因文明行为受到表彰的信息或者因不文明行为受到处罚的信息，有关部门应当依法录入市公共信用信息系统。
+
+[第 32 条 · 市公共信用信息系统的法定录入职责 · 查看 Lean 形式化](常州市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市公共信用信息系统的法定录入职责。有关部门应依法录入文明行为表彰信息或不文明行为处罚信息 -/
+def article32RecordingRequired (civilConductCommended uncivilConductPenalized : Bool) : Bool :=
+  civilConductCommended || uncivilConductPenalized
+
+theorem article32_award_triggers_recording (uncivilConductPenalized : Bool) :
+    article32RecordingRequired true uncivilConductPenalized = true := by
+  simp [article32RecordingRequired]
+
+example : article32RecordingRequired false true = true := rfl
+example : article32RecordingRequired false false = false := rfl
+```
+
+</details>
+
+> 第三十五条　违反本条例规定应当受到罚款处罚，违法行为人自愿参加与文明行为促进工作相关的社会服务的，有关部门可以按照规定安排其参加相应的社会服务；违法行为人参加并完成相应社会服务的，可以依法从轻、减轻或者免予处罚。
+
+[第 35 条 · 罚款事项中的社会服务安排与处罚裁量 · 查看 Lean 形式化](常州市文明行为促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 罚款事项中的社会服务安排与处罚裁量。符合罚款条件且自愿参与相关社会服务时可按规定安排；参与并完成对应服务时可依法从轻、减轻或免予处罚 -/
+def article35MayArrange (fineApplicable volunteersForRelevantService : Bool) : Bool :=
+  fineApplicable && volunteersForRelevantService
+
+def article35MayMitigateOrWaive
+    (fineApplicable volunteersForRelevantService participated completed : Bool) : Bool :=
+  article35MayArrange fineApplicable volunteersForRelevantService && participated && completed
+
+theorem article35_attendance_without_completion_insufficient :
+    article35MayArrange true true = true ∧
+    article35MayMitigateOrWaive true true true false = false := by
+  decide
+
+example : article35MayArrange true false = false := rfl
+example : article35MayMitigateOrWaive true true true true = true := rfl
+example : article35MayMitigateOrWaive false true true true = false := rfl
+```
+
+</details>
+
+### [常州市新能源产业促进条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61bc1f965d58)
+
+索引公布日 2024-04-10，施行日 2024-06-01。
+
+> 第二十七条　本市建立有利于促进新能源领域科技成果转化的激励机制，支持新能源企业与高等学校、职业学校、科研机构相结合，联合实施科技成果转化。
+> 市人民政府及其有关部门应当支持新能源企业与高等学校、职业学校、科研机构等，采取产学研合作方式，共同开展研究开发、成果应用与推广、标准研究与制定等活动。
+
+[第 27 条 · 市级支持产学研合作 · 查看 Lean 形式化](常州市新能源产业促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市级支持产学研合作。考查新能源企业与本款列举合作方共同开展产学研活动的情形，活动涵盖研发、成果应用推广、标准研究制定 -/
+inductive ResearchPartner
+  | higherEducation
+  | vocationalSchool
+  | researchInstitution
+  | unspecified
+  deriving DecidableEq
+
+inductive JointResearchActivity
+  | researchAndDevelopment
+  | applicationAndPromotion
+  | standardsResearchAndDevelopment
+  | unspecified
+  deriving DecidableEq
+
+def listedCooperation (newEnergyEnterprise industryAcademicResearch : Bool)
+    (partner : ResearchPartner) (activity : JointResearchActivity) : Bool :=
+  newEnergyEnterprise && industryAcademicResearch &&
+    decide (partner ≠ .unspecified) && decide (activity ≠ .unspecified)
+
+theorem vocationalSchoolStandardsCooperation :
+    listedCooperation true true .vocationalSchool .standardsResearchAndDevelopment = true := by decide
+
+example : listedCooperation true true .researchInstitution .applicationAndPromotion = true := by decide
+example : listedCooperation true false .higherEducation .researchAndDevelopment = false := by decide
+```
+
+</details>
+
+> 第四十三条　鼓励消费者购买、使用新能源汽车，推动公共领域车辆电动化。除应急、抢险、救灾等特殊用途车辆外，党政机关、事业单位、国有企业新增或者更新的公务用车应当使用新能源汽车。
+
+[第 43 条 · 公务用车使用新能源汽车 · 查看 Lean 形式化](常州市新能源产业促进条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公务用车使用新能源汽车。对列举主体新增或者更新的公务用车适用新能源要求，特殊用途车辆适用例外 -/
+inductive OfficialFleetOwner
+  | partyOrGovernmentBody
+  | publicInstitution
+  | stateOwnedEnterprise
+  | other
+  deriving DecidableEq
+
+def requiresNewEnergyOfficialVehicle (owner : OfficialFleetOwner)
+    (officialVehicle addition replacement specialPurpose : Bool) : Bool :=
+  decide (owner ≠ .other) && officialVehicle && (addition || replacement) && !specialPurpose
+
+theorem specialPurposeOfficialVehicleExempt (owner : OfficialFleetOwner) :
+    requiresNewEnergyOfficialVehicle owner true true false true = false := by
+  cases owner <;> decide
+
+example : requiresNewEnergyOfficialVehicle .stateOwnedEnterprise true false true false = true := by decide
+example : requiresNewEnergyOfficialVehicle .publicInstitution true false false false = false := by decide
+```
+
+</details>
+
+### [常州市旅游促进条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0a695a90267e)
+
+索引公布日 2021-12-10，施行日 2022-03-01。
+
+> 第七条　市、辖市（区）人民政府应当根据国民经济和社会发展规划，按照全域旅游发展要求，组织编制旅游发展规划。
+> 跨辖市（区）行政区域且适宜进行整体利用的旅游资源，由市人民政府组织编制或者由相关辖市（区）人民政府协商编制统一的旅游发展规划。
+> 旅游主管部门会同有关部门，根据本区域旅游资源情况，组织编制乡村旅游、工业旅游、红色旅游、研学旅行等旅游专项规划，报本级人民政府批准。
+
+[第 7 条 · 第二款跨行政区域旅游资源统一规划 · 查看 Lean 形式化](常州市旅游促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款跨行政区域旅游资源统一规划。跨辖市（区）且适宜整体利用的资源须统一规划，可由市政府组织编制或由相关辖市（区）政府协商编制。 -/
+def unifiedPlanApplies (crossDistrict suitableForIntegratedUse : Bool) : Bool :=
+  crossDistrict && suitableForIntegratedUse
+
+def hasUnifiedPlanningRoute (cityOrganizes districtsPlanByConsultation : Bool) : Bool :=
+  cityOrganizes || districtsPlanByConsultation
+
+def unifiedPlanRequirementMet
+    (crossDistrict suitableForIntegratedUse cityOrganizes districtsPlanByConsultation : Bool) : Bool :=
+  !unifiedPlanApplies crossDistrict suitableForIntegratedUse ||
+    hasUnifiedPlanningRoute cityOrganizes districtsPlanByConsultation
+
+theorem consultedPlanSuffices :
+    unifiedPlanRequirementMet true true false true = true := by decide
+
+example : unifiedPlanRequirementMet true true true false = true := by decide
+example : unifiedPlanRequirementMet true true false false = false := by decide
+example : unifiedPlanRequirementMet true false false false = true := by decide
+```
+
+</details>
+
+> 第九条　市、辖市（区）人民政府负责组织实施本行政区域的旅游发展规划，定期对执行情况进行评估。评估结果应当向社会公布。
+> 对已有的不符合旅游发展规划、与旅游环境不相协调的建筑和设施，旅游主管部门可以提请本级人民政府依法处置。
+
+[第 9 条 · 第二款提请处置已有建筑和设施 · 查看 Lean 形式化](常州市旅游促进条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款提请处置已有建筑和设施。对已有且不符合旅游发展规划、与旅游环境不相协调的建筑和设施，旅游主管部门可提请本级政府依法处置。 -/
+def mayRequestTourismDisposition
+    (existing conformsToTourismPlan compatibleWithTourismEnvironment : Bool) : Bool :=
+  existing && !conformsToTourismPlan && !compatibleWithTourismEnvironment
+
+theorem planComplianceBlocksReferral (existing compatibleWithTourismEnvironment : Bool) :
+    mayRequestTourismDisposition existing true compatibleWithTourismEnvironment = false := by
+  simp [mayRequestTourismDisposition]
+
+example : mayRequestTourismDisposition true false false = true := by decide
+example : mayRequestTourismDisposition true false true = false := by decide
+example : mayRequestTourismDisposition true true false = false := by decide
+```
+
+</details>
+
+### [常州市水生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a083f8a4d303b0)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第二十二条　市、相关县级市（区）人民政府应当根据本条例第十一条所列重点保护区域的水生态环境保护规划，在重点保护区域内的重点湖泊、骨干河道等沿岸建设岸线植被缓冲带、隔离带、湖口人工湿地等生态安全缓冲区；在城市近郊、工业集聚区周边等区域，可以整合湿地、水网等自然要素，结合公园、生态林等建设，因地制宜建设人工湿地、水源涵养林等生态安全缓冲区。
+
+[第 22 条 · 市及相关县级市、区人民政府建设生态安全缓冲区 · 查看 Lean 形式化](常州市水生态环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市及相关县级市、区人民政府建设生态安全缓冲区。根据重点保护区域的水生态环境保护规划，在区域内重点湖泊、骨干河道等沿岸建设缓冲区；在城市近郊、工业集聚区周边等区域可以因地制宜建设。 -/
+def bufferZoneConstruction (inProtectedArea specifiedShore discretionaryLocation : Bool) :
+    Bool × Bool :=
+  (inProtectedArea && specifiedShore, discretionaryLocation)
+
+theorem discretionaryLocationDoesNotRemoveDuty :
+    (bufferZoneConstruction true true true).1 = true := rfl
+
+example : bufferZoneConstruction true true false = (true, false) := rfl
+example : bufferZoneConstruction false true true = (false, true) := rfl
+```
+
+</details>
+
+> 第五十八条　违反本条例规定，因破坏水生态环境造成他人损害的，应当依法承担侵权责任。
+> 违反国家规定造成水生态环境损害的，国家规定的机关或者法律规定的组织有权依法请求侵权人承担生态环境损害赔偿责任。
+> 对破坏水生态环境损害社会公共利益的行为，符合法律规定的机关和组织可以依法向人民法院提起公益诉讼。
+
+[第 58 条 · 破坏水生态环境的侵权责任、赔偿请求与公益诉讼 · 查看 Lean 形式化](常州市水生态环境保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 破坏水生态环境的侵权责任、赔偿请求与公益诉讼。违反条例且因破坏水生态环境造成他人损害的，依法承担侵权责任。违反国家规定并造成水生态环境损害时，规定的机关或组织可依法请求赔偿；破坏水生态环境且损害社会公共利益时，符合法律规定的机关和组织可依法提起公益诉讼。 -/
+def privateWaterEcologyTort (violatesOrdinance damagesOthersThroughEcologicalHarm : Bool) : Bool :=
+  violatesOrdinance && damagesOthersThroughEcologicalHarm
+
+def waterEcologyCompensationClaim (violatesNationalRules harmsWaterEcology eligibleClaimant : Bool) : Bool :=
+  violatesNationalRules && harmsWaterEcology && eligibleClaimant
+
+def waterEcologyPublicInterestAction (damagesWaterEcology harmsPublicInterest eligibleClaimant : Bool) : Bool :=
+  damagesWaterEcology && harmsPublicInterest && eligibleClaimant
+
+theorem compensationRequiresEligibleClaimant (violatesNationalRules harmsWaterEcology : Bool) :
+    waterEcologyCompensationClaim violatesNationalRules harmsWaterEcology false = false := by
+  simp [waterEcologyCompensationClaim]
+
+example : waterEcologyCompensationClaim true true true = true := rfl
+example : waterEcologyCompensationClaim false true true = false := rfl
+example : privateWaterEcologyTort true false = false := rfl
+example : privateWaterEcologyTort true true = true := rfl
+example : waterEcologyPublicInterestAction true true true = true := rfl
+example : waterEcologyPublicInterestAction true false true = false := rfl
+```
+
+</details>
+
+### [常州市河道保护管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca41753ef55bb)
+
+索引公布日 2023-12-11，施行日 2024-03-01。
+
+> 第三十三条　除法律、法规禁止垂钓或者限制垂钓的水域外，市、县级市（区）人民政府可以根据保障行洪安全、保护河道生态、保持河道文化景观的实际需要，经科学论证和充分听取社会公众意见，制定禁止或者限制垂钓的河道名录，并向社会公布。对限制垂钓的河道，可以对垂钓区域、时间、饵料、钓具等作出限制性规定。
+> 禁止在前款规定的禁止垂钓的河道垂钓，禁止在前款规定的限制垂钓的河道违反限制性规定垂钓。
+
+[第 33 条 · 第二款名录内的垂钓禁止 · 查看 Lean 形式化](常州市河道保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款名录内的垂钓禁止。在名录中禁止垂钓的河道不得垂钓，在限制垂钓的河道不得违反限制性规定垂钓。 -/
+def listedFishingProhibited
+    (fishing listedBan listedRestriction violatesRestriction : Bool) : Bool :=
+  fishing && (listedBan || (listedRestriction && violatesRestriction))
+
+theorem restrictionBreachProhibitsFishing :
+    listedFishingProhibited true false true true = true := rfl
+
+example : listedFishingProhibited true true false false = true := rfl
+example : listedFishingProhibited true false true false = false := rfl
+example : listedFishingProhibited false true true true = false := rfl
+```
+
+</details>
+
+> 第四十七条　违反本条例规定，水行政主管部门或者其他有关单位及其工作人员有下列行为之一的，对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任：
+> （一）将应当列入河道名录的河道故意遗漏的；
+> （二）违法实施行政许可的；
+> （三）发现违法行为不依法查处的；
+> （四）对河长、河长制工作机构督办事项未依法履行职责的；
+> （五）不依法履行监督管理职责，造成严重后果的；
+> （六）其他滥用职权、玩忽职守、徇私舞弊的行为。
+
+[第 47 条 · 第四十七条第五项 · 查看 Lean 形式化](常州市河道保护管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四十七条第五项。在第五项规定的情形下，不依法履行监督管理职责并造成严重后果的，对直接负责的主管人员和其他直接责任人员依法给予处分。 -/
+def itemFiveDisciplineApplies
+    (failedSupervisoryDuty seriousConsequences directlyResponsible : Bool) : Bool :=
+  failedSupervisoryDuty && seriousConsequences && directlyResponsible
+
+theorem seriousConsequencesRequiredForItemFive
+    (failedSupervisoryDuty directlyResponsible : Bool) :
+    itemFiveDisciplineApplies failedSupervisoryDuty false directlyResponsible = false := by
+  cases failedSupervisoryDuty <;> rfl
+
+example : itemFiveDisciplineApplies true true true = true := rfl
+example : itemFiveDisciplineApplies true true false = false := rfl
+example : itemFiveDisciplineApplies false true true = false := rfl
+```
+
+</details>
+
+### [常州市焦溪古镇保护条例](https://flk.npc.gov.cn/detail?id=ff808081777d0c9401777f9062b80374)
+
+索引公布日 2021-02-02，施行日 2021-05-01。
+
+> 第十二条　焦溪古镇遗产缓冲区应当按照下列要求进行保护：
+> （一）延续古镇的传统空间布局和历史风貌特征；
+> （二）新建、改建、扩建的建（构）筑物，其高度、体量、色彩、形制、空间尺度等应当与古镇历史风貌相协调；
+> （三）古镇保护规划明确的其他要求。
+
+[第 12 条 · 遗产缓冲区保护要求 · 查看 Lean 形式化](常州市焦溪古镇保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 遗产缓冲区保护要求。缓冲区须延续传统空间布局和历史风貌并符合保护规划的其他要求，新改扩建的建构筑物还须与古镇历史风貌相协调。 -/
+def BufferProtection (construction preservesLayoutAndCharacter harmonizes compliesWithPlan : Bool) : Prop :=
+  preservesLayoutAndCharacter = true ∧ compliesWithPlan = true ∧
+    (construction = true → harmonizes = true)
+
+theorem bufferConstructionRequiresAllThree (preservesLayoutAndCharacter harmonizes compliesWithPlan : Bool) :
+    BufferProtection true preservesLayoutAndCharacter harmonizes compliesWithPlan ↔
+      preservesLayoutAndCharacter = true ∧ compliesWithPlan = true ∧ harmonizes = true := by
+  simp [BufferProtection]
+
+example : BufferProtection false true false true := by
+  simp [BufferProtection]
+
+example : ¬ BufferProtection true true false true := by
+  simp [BufferProtection]
+```
+
+</details>
+
+> 第二十三条　非国有的不可移动文物、历史建筑和传统风貌建筑的保护责任人，按照规定进行维护修缮的，应当给予维护修缮补助。
+
+[第 23 条 · 非国有保护对象的维护修缮补助 · 查看 Lean 形式化](常州市焦溪古镇保护条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非国有保护对象的维护修缮补助。非国有的不可移动文物、历史建筑或传统风貌建筑，由保护责任人依规维护修缮时，应给予维护修缮补助。 -/
+inductive RepairAsset where
+  | immovableRelic | historicBuilding | traditionalStyleBuilding | other
+  deriving DecidableEq
+
+def RepairSubsidyRequired (asset : RepairAsset) (stateOwned responsibleParty compliantRepair : Bool) : Prop :=
+  (asset = .immovableRelic ∨ asset = .historicBuilding ∨ asset = .traditionalStyleBuilding) ∧
+    stateOwned = false ∧ responsibleParty = true ∧ compliantRepair = true
+
+theorem compliantHistoricBuildingRepairQualifies :
+    RepairSubsidyRequired .historicBuilding false true true := by
+  unfold RepairSubsidyRequired
+  decide
+
+example : RepairSubsidyRequired .traditionalStyleBuilding false true true := by
+  unfold RepairSubsidyRequired
+  decide
+
+example : ¬ RepairSubsidyRequired .immovableRelic true true true := by
+  unfold RepairSubsidyRequired
+  decide
+```
+
+</details>
+
+### [常州市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a083f969171eef)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第二十八条　生活垃圾应当按照下列规定分类处理：
+> （一）可回收物由再生资源回收利用单位处理；
+> （二）有害垃圾由依法取得危险废物经营许可证的单位处理；
+> （三）厨余垃圾采用产沼、堆肥等资源化利用或者其他无害化方式处理；
+> （四）其他垃圾由符合规定的生活垃圾终端处理单位处理。
+
+[第 28 条 · 生活垃圾分类处理 · 查看 Lean 形式化](常州市生活垃圾分类管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 生活垃圾分类处理。四类生活垃圾分别适用其处理主体或处理方式要求 -/
+inductive WasteCategory where
+  | recyclable | hazardous | kitchen | residual
+
+def categoryTreatment (category : WasteCategory)
+    (recyclingUnit hazardousLicense resourceUse harmlessTreatment qualifiedTerminal : Bool) : Bool :=
+  match category with
+  | .recyclable => recyclingUnit
+  | .hazardous => hazardousLicense
+  | .kitchen => resourceUse || harmlessTreatment
+  | .residual => qualifiedTerminal
+
+theorem hazardous_waste_requires_license
+    (recyclingUnit resourceUse harmlessTreatment qualifiedTerminal : Bool) :
+    categoryTreatment .hazardous recyclingUnit false resourceUse harmlessTreatment
+      qualifiedTerminal = false := by rfl
+
+example : categoryTreatment .kitchen false false false true false = true := by decide
+example : categoryTreatment .hazardous true false true true true = false := by decide
+```
+
+</details>
+
+> 第二十九条　生活垃圾处理单位应当按照技术标准、行业规范和操作规程进行处理，并遵守下列规定：
+> （一）按照规定配备处理设施以及管理、操作人员；
+> （二）保持生活垃圾处理设施、设备正常运行；
+> （三）建立管理台账，记录每日接收、处理生活垃圾的来源、数量、类别，以及再生产品的品种、数量、去向等信息，并按照规定上传至市生活垃圾分类信息管理系统；
+> （四）法律、法规、规章规定的其他要求。
+
+[第 29 条 · 生活垃圾处理单位的处理及记录义务 · 查看 Lean 形式化](常州市生活垃圾分类管理条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 生活垃圾处理单位的处理及记录义务。遵守标准规范规程，配备设施和人员，保证设施设备正常运行，记录并按规定上传台账信息，履行其他法定要求 -/
+def facilityRequirements (followsStandards equipped operational wasteRecorded
+    productsRecorded uploaded otherRequirementsMet : Bool) : Bool :=
+  followsStandards && equipped && operational && wasteRecorded && productsRecorded &&
+    uploaded && otherRequirementsMet
+
+theorem ledger_without_upload_is_insufficient (followsStandards equipped operational
+    otherRequirementsMet : Bool) :
+    facilityRequirements followsStandards equipped operational true true false
+      otherRequirementsMet = false := by
+  simp [facilityRequirements]
+
+example : facilityRequirements true true true true true true true = true := by decide
+example : facilityRequirements true true true true true false true = false := by decide
+```
+
+</details>
+
+### [常州市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081817ca25a70017ca6a7f72f0f08)
+
+索引公布日 2021-04-16，施行日 2021-04-16。
+
+> 第二十四条　在用住宅电梯安装刷卡系统，有约定的按照其约定；没有约定或者约定不明的，应当经本幢或者本单元房屋专有部分面积占比三分之二以上的业主且人数占比三分之二以上的业主参与表决，并经参与表决专有部分面积过半数的业主且参与表决人数过半数的业主同意。
+> 电梯刷卡系统安装工作应当由电梯制造单位或者其委托的取得电梯安装修理许可的单位进行，按照国家规定属于重大修理的，应当经检验合格后方可投入使用。
+
+[第 24 条 · 住宅在用电梯安装刷卡系统的法定表决 · 查看 Lean 形式化](常州市电梯安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 住宅在用电梯安装刷卡系统的法定表决。没有约定或约定不明时，本幢或者本单元按人数和专有部分面积分别计算，参与比例均至少三分之二，同意比例均须超过参与者的半数。 -/
+def meetsCardSystemVotingThreshold
+    (totalArea totalOwners participatingArea participatingOwners supportingArea supportingOwners : Nat) : Prop :=
+  totalArea > 0 ∧ totalOwners > 0 ∧
+    participatingArea ≤ totalArea ∧ participatingOwners ≤ totalOwners ∧
+    supportingArea ≤ participatingArea ∧ supportingOwners ≤ participatingOwners ∧
+    3 * participatingArea ≥ 2 * totalArea ∧ 3 * participatingOwners ≥ 2 * totalOwners ∧
+    2 * supportingArea > participatingArea ∧ 2 * supportingOwners > participatingOwners
+
+theorem exactParticipationThresholdCanPass :
+    meetsCardSystemVotingThreshold 300 6 200 4 101 3 := by
+  unfold meetsCardSystemVotingThreshold
+  decide
+
+example : meetsCardSystemVotingThreshold 300 6 201 5 101 3 := by
+  unfold meetsCardSystemVotingThreshold
+  decide
+
+example : ¬ meetsCardSystemVotingThreshold 300 6 200 4 100 3 := by
+  unfold meetsCardSystemVotingThreshold
+  decide
+
+example : ¬ meetsCardSystemVotingThreshold 300 6 200 3 101 3 := by
+  unfold meetsCardSystemVotingThreshold
+  decide
+```
+
+</details>
+
+> 第二十八条　业主使用电梯运载装修材料、建筑垃圾以及易造成电梯损坏的家具、家用电器等物品，应当遵守电梯使用规范，不得损坏电梯或者影响电梯安全运行。电梯使用单位应当采取有效的安全防护措施或者派员进行现场管理。
+
+[第 28 条 · 业主使用电梯运载可能造成损坏的物品时使用单位的措施 · 查看 Lean 形式化](常州市电梯安全管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 业主使用电梯运载可能造成损坏的物品时使用单位的措施。条文所列物品触发使用单位采取有效安全防护措施或派员现场管理的要求。 -/
+def meetsTransportMeasuresRequirement
+    (coveredTransport effectiveProtection onSiteManagement : Bool) : Bool :=
+  !coveredTransport || effectiveProtection || onSiteManagement
+
+theorem onSiteManagementMeetsMeasuresRequirement :
+    meetsTransportMeasuresRequirement true false true = true := by decide
+
+example : meetsTransportMeasuresRequirement true true false = true := by decide
+example : meetsTransportMeasuresRequirement true false false = false := by decide
+```
+
+</details>
+
+### [常州市科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b30e71da18b9)
+
+索引公布日 2024-10-08，施行日 2025-01-01。
+
+> 第十七条　本市建立健全支持采购新技术、新工艺、新材料、新产品、新服务的相关制度，促进科技成果转化。
+> 市、县级市（区）人民政府应当加大科技成果转化应用场景建设和开放力度，通过政府首购、订购或者政府购买服务等方式，支持首台（套）重大技术装备、首批次新材料、首版次软件的推广应用，促进科技创新产品的规模化应用。
+
+[第 17 条 · 科技成果转化中首台套装备、首批次材料、首版次软件的推广 · 查看 Lean 形式化](常州市科技创新促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科技成果转化中首台套装备、首批次材料、首版次软件的推广。市、县级市（区）人民政府可通过政府首购、订购、购买服务等方式支持条款列举的三类创新成果推广。模型限于列举项目及渠道。 -/
+inductive ListedProcurementChannel where
+  | firstPurchase | subscriptionOrder | purchaseOfServices
+
+def listedProcurementSupport
+    (firstMajorEquipment firstBatchMaterial firstVersionSoftware : Bool) :
+    Option ListedProcurementChannel → Bool
+  | some _ => firstMajorEquipment || firstBatchMaterial || firstVersionSoftware
+  | none => false
+
+theorem firstVersionSoftwareSupportedThroughListedChannels (channel : ListedProcurementChannel) :
+    listedProcurementSupport false false true (some channel) = true := rfl
+
+example : listedProcurementSupport false true false (some .firstPurchase) = true := rfl
+example : listedProcurementSupport false false false (some .purchaseOfServices) = false := rfl
+example : listedProcurementSupport true false false none = false := rfl
+```
+
+</details>
+
+> 第七十二条　市、县级市（区）人民政府应当按照国家和省有关规定，对在科技创新活动中取得重大成果或者做出突出贡献的单位和个人给予表彰、奖励。
+> 鼓励社会力量依法依规设立科技奖项，对科技创新活动予以奖励。
+
+[第 72 条 · 政府对科技创新活动重大成果或突出贡献的表彰奖励 · 查看 Lean 形式化](常州市科技创新促进条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府对科技创新活动重大成果或突出贡献的表彰奖励。在科技创新活动中取得重大成果或者作出突出贡献的单位和个人，适用市、县级市（区）人民政府按国家和省有关规定给予表彰奖励的规定。 -/
+def qualifiesForPublicInnovationRecognition
+    (inInnovationActivity majorAchievement outstandingContribution : Bool) : Bool :=
+  inInnovationActivity && (majorAchievement || outstandingContribution)
+
+theorem outstandingContributionIndependentlyQualifies (majorAchievement : Bool) :
+    qualifiesForPublicInnovationRecognition true majorAchievement true = true := by
+  cases majorAchievement <;> rfl
+
+example : qualifiesForPublicInnovationRecognition true false true = true := rfl
+example : qualifiesForPublicInnovationRecognition true true false = true := rfl
+example : qualifiesForPublicInnovationRecognition true false false = false := rfl
+example : qualifiesForPublicInnovationRecognition false true true = false := rfl
+```
+
+</details>
+
 ### [常州市租赁住房安全管理条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202210/t20221010_1191651.shtml)
 
 2022年8月31日通过，2022年9月29日江苏省人大常委会批准。
@@ -523,27 +1537,323 @@ example : meets 180000 3 true ∧ ¬ meets 179999 3 true := by unfold meets; dec
 
 </details>
 
-### [常州市居民住宅区消防安全条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee6abf4f5e41)
+### [常州市租赁厂房安全管理规定](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c40e3b971394)
 
-索引公布日 2026-06-08。
+索引公布日 2025-06-10，施行日 2026-02-01。
 
-> 第四十八条　本条例自2026年11月1日起施行。
+> 第四条　出租人、承租人应当依法和按照约定承担租赁厂房安全管理的主体责任。
+> 本规定所称出租人，是指出租厂房的单位和个人；承租人，是指租赁厂房用于工业生产经营的生产经营单位。
 
-[第 48 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+[第 4 条 · 出租人与承租人的身份及责任依据 · 查看 Lean 形式化](常州市租赁厂房安全管理规定.lean#L11)
 
 <details>
 <summary>展开本条 Lean 代码</summary>
 
 ```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261101 day
+/- 出租人与承租人的身份及责任依据。出租人须为实际出租厂房的单位或个人；承租人须为租赁厂房用于工业生产经营的生产经营单位；两类主体依法并按约定承担责任 -/
+def factoryLessor (letsFactory isOrganization isIndividual : Bool) : Bool :=
+  letsFactory && (isOrganization || isIndividual)
 
-theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
-  unfold started reached
+def industrialTenant (leasesFactory isBusiness usesForIndustrialBusiness : Bool) : Bool :=
+  leasesFactory && isBusiness && usesForIndustrialBusiness
+
+def tenantFulfillsBasis (leasesFactory isBusiness industrial followsLaw followsAgreement : Bool) : Bool :=
+  industrialTenant leasesFactory isBusiness industrial && followsLaw && followsAgreement
+
+theorem industrialTenantMustFollowAgreement (followsAgreement : Bool) :
+    tenantFulfillsBasis true true true true followsAgreement = followsAgreement := by
+  rfl
+
+example : tenantFulfillsBasis true true true true true = true := by decide
+example : tenantFulfillsBasis true true false true true = false := by decide
+example : tenantFulfillsBasis true true true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　承租人应当落实安全生产主体责任，安全规范使用租赁厂房和设施设备，接受出租人统一协调、管理。
+> 承租人应当履行下列安全管理职责：
+> （一）按照安全生产相关法律、法规的规定，建立全员安全生产责任制，设置安全生产管理机构、配备安全生产管理人员，制定安全生产规章制度、岗位操作规程，配合做好相关安全生产管理工作。
+> （二）了解厂房的设计、施工、维修、改造等情况，确认厂房满足生产经营活动所需的安全生产条件，保证设施设备安装、生产工艺与厂房的火灾危险性类别相匹配，符合有关技术标准和建筑安全要求，并依法办理相关手续。
+> （三）按照法律、法规的规定和厂房租赁合同、安全生产管理协议的约定，安全规范使用厂房，不得擅自改变厂房使用性质、使用功能和房屋结构。对厂房进行装修改造或者提高租赁厂房火灾危险性类别的，应当取得出租人书面同意，并依法办理相关手续。
+> （四）按照规范标准使用消防、燃气、电气、给排水、特种设备和光伏、储能等设施设备，并根据厂房租赁合同、安全生产管理协议约定的职责范围进行日常安全管理，保障设施设备正常运行。
+> （五）不得占用、锁闭、封堵疏散通道、安全出口、消防车通道，不得破坏防火防烟分区、占用防火间距。
+> （六）加强危险作业管理。涉及爆破、吊装、动火、临时用电、有限（受限）空间作业、高处作业和建（构）筑物拆除等危险作业的，应当严格落实危险作业管理制度。
+> （七）加强从业人员的安全生产教育培训，参加出租人组织的安全教育培训。
+> （八）对厂房进行经常性安全检查。发现厂房存在安全隐患的，应当依法和按照约定及时排除或者告知出租人处理；不能及时排除或者出租人未处理的，应当及时报告有关主管部门。厂房存在较大安全风险不能继续使用的，应当立即停用，及时撤离人员。
+> （九）接受出租人的安全检查，并做好安全隐患整改、消除工作。
+> （十）制定应急预案，配备必要的应急救援器材、设备和物资，并进行经常性维护、保养，保证正常运转；加强现场应急演练，并参加出租人组织的应急演练。
+> （十一）法律、法规、规章规定的其他安全管理职责。
+
+[第 13 条 · 第二款第三项的装修改造手续 · 查看 Lean 形式化](常州市租赁厂房安全管理规定.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款第三项的装修改造手续。承租人装修改造厂房，应取得出租人书面同意并依法办理相关手续 -/
+def renovationProcedureSatisfied (renovates writtenConsent completedProcedure : Bool) : Bool :=
+  !renovates || (writtenConsent && completedProcedure)
+
+theorem renovationNeedsBothAdministrativeConditions (writtenConsent completedProcedure : Bool) :
+    renovationProcedureSatisfied true writtenConsent completedProcedure =
+    (writtenConsent && completedProcedure) := by
+  rfl
+
+example : renovationProcedureSatisfied true true true = true := by decide
+example : renovationProcedureSatisfied true false true = false := by decide
+example : renovationProcedureSatisfied true true false = false := by decide
+```
+
+</details>
+
+### [常州市网络餐饮服务食品安全管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca41b98003b7a)
+
+索引公布日 2023-12-11，施行日 2024-03-01。
+
+> 第二条　本市行政区域内，网络餐饮服务第三方平台提供者（以下简称第三方平台提供者）和入网餐饮服务提供者，利用互联网提供餐饮服务及其监督管理，应当遵守法律、法规、规章和本规定。
+> 本规定所称入网餐饮服务提供者，是指通过第三方平台、自建网站提供餐饮服务的餐饮服务经营者。
+
+[第 2 条 · 常州市行政区域内网络餐饮服务及其监督管理 · 查看 Lean 形式化](常州市网络餐饮服务食品安全管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常州市行政区域内网络餐饮服务及其监督管理。本市范围内利用互联网提供餐饮服务的第三方平台提供者及入网餐饮服务提供者受本规定调整。餐饮服务经营者可通过第三方平台或自建网站入网。 -/
+def onlineFoodOperator (foodOperator thirdPartyPlatform ownWebsite : Bool) : Prop :=
+  foodOperator = true ∧ (thirdPartyPlatform = true ∨ ownWebsite = true)
+
+def operatorInScope (inCity foodOperator thirdPartyPlatform ownWebsite : Bool) : Prop :=
+  inCity = true ∧ onlineFoodOperator foodOperator thirdPartyPlatform ownWebsite
+
+theorem selfHostedOperatorInScope (thirdPartyPlatform : Bool) :
+    operatorInScope true true thirdPartyPlatform true :=
+  ⟨rfl, rfl, Or.inr rfl⟩
+
+example : operatorInScope true true true false := by
+  unfold operatorInScope onlineFoodOperator
   decide
 
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
+example : ¬ operatorInScope true true false false := by
+  unfold operatorInScope onlineFoodOperator
+  decide
+```
+
+</details>
+
+> 第八条　入网餐饮服务提供者应当按照产品标识的注意事项或者警示信息等要求，使用符合食品安全标准的容器、餐具、饮具、包装材料；采取防尘遮盖等方式予以妥善贮存，防止污染，确保清洁。
+> 使用一次性容器、餐具、饮具、包装材料的，推行使用可降解产品。
+
+[第 8 条 · 入网餐饮服务提供者使用和贮存容器、餐具、饮具及包装材料 · 查看 Lean 形式化](常州市网络餐饮服务食品安全管理若干规定.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 入网餐饮服务提供者使用和贮存容器、餐具、饮具及包装材料。使用时应符合产品标识的相关要求及食品安全标准，并应妥善贮存以防污染、确保清洁。一次性用品另有使用可降解产品的倡导。 -/
+def packagingRequirements (followsLabel foodSafe properlyStored : Bool) : Prop :=
+  followsLabel = true ∧ foodSafe = true ∧ properlyStored = true
+
+def degradableProductEncouraged (singleUse : Bool) : Prop :=
+  singleUse = true
+
+theorem unsafeMaterialsFailRequirements (followsLabel properlyStored : Bool) :
+    ¬ packagingRequirements followsLabel false properlyStored := by
+  intro h
+  cases h.2.1
+
+example : packagingRequirements true true true := by
+  unfold packagingRequirements
+  decide
+
+example : ¬ packagingRequirements true true false := by
+  unfold packagingRequirements
+  decide
+```
+
+</details>
+
+### [常州市轨道交通条例](https://flk.npc.gov.cn/detail?id=ff8081819150444501919d6df12f3272)
+
+索引公布日 2024-08-09，施行日 2024-09-01。
+
+> 第十二条　建（构）筑物需要与轨道交通站点连通的，其所有权人应当征得轨道交通经营单位同意，依法办理相关手续，并承担相关费用。
+
+[第 12 条 · 与轨道交通站点连通 · 查看 Lean 形式化](常州市轨道交通条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 与轨道交通站点连通。建（构）筑物需要连通时，所有权人须取得轨道交通经营单位同意、依法办理手续并承担费用。 -/
+def art12Connection (connectionNeeded operatorConsent filedProcedures paysCosts : Bool) : Bool :=
+  !connectionNeeded || (operatorConsent && filedProcedures && paysCosts)
+
+theorem art12_connection_iff (consent procedures costs : Bool) :
+    art12Connection true consent procedures costs = true ↔
+      consent = true ∧ procedures = true ∧ costs = true := by
+  simp [art12Connection, Bool.and_eq_true, and_assoc]
+
+example : art12Connection true true true true = true := rfl
+example : art12Connection true true true false = false := rfl
+```
+
+</details>
+
+> 第三十五条　学龄前儿童以及不能辨认或者不能控制自己行为的人，应当在看护人的陪护下进站、乘车。
+
+[第 35 条 · 进站乘车陪护 · 查看 Lean 形式化](常州市轨道交通条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 进站乘车陪护。学龄前儿童以及不能辨认或不能控制自己行为的人须由看护人陪护进站、乘车。 -/
+def art35EscortCompliant (preschool canRecognize canControl escorted : Bool) : Bool :=
+  escorted || (!preschool && canRecognize && canControl)
+
+theorem art35_unaccompanied_iff (preschool recognize control : Bool) :
+    art35EscortCompliant preschool recognize control false = true ↔
+      preschool = false ∧ recognize = true ∧ control = true := by
+  simp [art35EscortCompliant, Bool.and_eq_true, and_assoc]
+
+example : art35EscortCompliant false true true false = true := rfl
+example : art35EscortCompliant false true false false = false := rfl
+example : art35EscortCompliant true true true true = true := rfl
+```
+
+</details>
+
+### [常州市道路交通安全条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc0e46aa705e4)
+
+索引公布日 2019-12-09，施行日 2020-03-01。
+
+> 第二十条　机动车应当按照规定办理注销登记。对逾期未办理注销登记的机动车，公安机关交通管理部门应当公告机动车登记证书、号牌、行驶证作废，调查核实后符合相关规定的予以注销。
+
+[第 20 条 · 逾期未办理注销登记的处置 · 查看 Lean 形式化](常州市道路交通安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 逾期未办理注销登记的处置。逾期未办理注销登记时公安机关交通管理部门应公告登记证书、号牌和行驶证作废，调查核实后符合规定才予注销 -/
+def invalidityAnnouncementComplete
+    (overdueUnregistered certificate plates drivingPermit : Bool) : Bool :=
+  !overdueUnregistered || (certificate && plates && drivingPermit)
+
+def mustCancelAfterOverdue (overdueUnregistered verified meetsRules : Bool) : Bool :=
+  overdueUnregistered && verified && meetsRules
+
+theorem overdueBeforeVerification (meetsRules : Bool) :
+    invalidityAnnouncementComplete true true true false = false ∧ mustCancelAfterOverdue true false meetsRules = false :=
+  ⟨rfl, rfl⟩
+
+example : invalidityAnnouncementComplete true true true true = true := rfl
+example : invalidityAnnouncementComplete true false true true = false := rfl
+example : invalidityAnnouncementComplete true true false true = false := rfl
+example : mustCancelAfterOverdue true true true = true := rfl
+example : mustCancelAfterOverdue true true false = false := rfl
+```
+
+</details>
+
+> 第三十七条　发生道路交通事故，仅造成轻微财产损失且基本事实清楚的，除法定情形外，当事人应当采取现场拍照等方式固定证据后，立即撤离现场，再自行协商处理损害赔偿事宜。
+> 当事人不撤离现场的，交通警察应当按照规定记录交通事故相关事项，由当事人签名后，责令当事人撤离现场，恢复交通。对拒不撤离现场的，予以强制撤离。
+
+[第 37 条 · 第一款轻微财损事故处置 · 查看 Lean 形式化](常州市道路交通安全条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款轻微财损事故处置。仅造成轻微财产损失且基本事实清楚的道路交通事故，无法定例外时应先固定证据，再立即撤离，随后自行协商损害赔偿 -/
+inductive MinorCollisionStep where
+  | preserveEvidence | withdrawImmediately | negotiateCompensation
+  deriving DecidableEq
+
+def minorCollisionSequence (roadCollision onlyMinorPropertyLoss factsClear
+    statutoryException : Bool) : List MinorCollisionStep :=
+  if roadCollision && onlyMinorPropertyLoss && factsClear && !statutoryException then
+    [.preserveEvidence, .withdrawImmediately, .negotiateCompensation]
+  else []
+
+theorem statutoryExceptionDisablesSequence (roadCollision onlyMinorPropertyLoss
+    factsClear : Bool) :
+    minorCollisionSequence roadCollision onlyMinorPropertyLoss factsClear true = [] := by
+  simp [minorCollisionSequence]
+
+example : minorCollisionSequence true true true false =
+    [.preserveEvidence, .withdrawImmediately, .negotiateCompensation] := rfl
+example : minorCollisionSequence true true false false = [] := rfl
+```
+
+</details>
+
+### [常州市锡剧保护传承条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a56c146132fbb)
+
+索引公布日 2025-10-15，施行日 2025-12-01。
+
+> 第四条　锡剧保护传承对象包括下列具有历史、文学、美学、艺术等价值的锡剧传统文化表现形式以及相关的实物、场所：
+> （一）锡剧的代表性剧目、剧本、唱腔、音乐、曲谱、传统表演艺术、舞台美术等；
+> （二）与锡剧相关的化妆技艺和乐器、服装、道具、布景、头面等制作技艺；
+> （三）与锡剧相关的历史档案、文献资料、影音资料、器具实物；
+> （四）与锡剧相关的历史场所；
+> （五）与锡剧相关的传统习俗；
+> （六）与锡剧相关的其他需要保护传承的对象。
+
+[第 4 条 · 锡剧保护传承对象 · 查看 Lean 形式化](常州市锡剧保护传承条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 锡剧保护传承对象。对象具有历史、文学、美学、艺术等价值，并须符合所列类别之一，第六项还须有其他保护传承需要 -/
+inductive XijuObjectKind where
+  | repertoryOrPerformance
+  | associatedTechnique
+  | associatedRecordsOrObjects
+  | historicalSite
+  | traditionalCustom
+  | otherAssociated
+
+def xijuObjectQualifies (kind : XijuObjectKind) (hasRelevantValue protectionNeeded : Bool) : Bool :=
+  hasRelevantValue &&
+    match kind with
+    | .otherAssociated => protectionNeeded
+    | _ => true
+
+theorem otherXijuObjectsRequireProtectionNeed (hasRelevantValue : Bool) :
+    xijuObjectQualifies .otherAssociated hasRelevantValue false = false := by
+  cases hasRelevantValue <;> rfl
+
+example : xijuObjectQualifies .historicalSite true false = true := rfl
+example : xijuObjectQualifies .traditionalCustom false true = false := rfl
+example : xijuObjectQualifies .otherAssociated true true = true := rfl
+```
+
+</details>
+
+> 第十一条　市文化旅游主管部门应当建立锡剧保护传承对象清单管理制度，符合本条例第四条规定的锡剧保护传承对象，应当列入清单。
+> 市文化旅游主管部门应当会同有关部门建立锡剧资源调查制度，并定期开展调查。发现具有保护价值的对象，应当及时列入清单。
+> 市文化旅游主管部门应当建立锡剧保护传承对象档案管理制度，运用文字、录音、录像、数字多媒体技术等方式，对锡剧保护传承对象进行真实、系统和全面的记录，建立档案和数据库。除依法应当保密的外，档案和相关数据信息应当公开，便于公众查阅。
+
+[第 11 条 · 资源调查后的清单登记与档案公开 · 查看 Lean 形式化](常州市锡剧保护传承条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 资源调查后的清单登记与档案公开。调查发现有保护价值的对象须及时列入清单，档案和相关数据依法应当保密时免于公开义务 -/
+def xijuSurveyRecordDuties (valuableSurveyFind legallyConfidential : Bool) : Bool × Bool :=
+  (valuableSurveyFind, !legallyConfidential)
+
+theorem confidentialityDoesNotRemoveListingDuty :
+    xijuSurveyRecordDuties true true = (true, false) ∧
+    xijuSurveyRecordDuties true false = (true, true) := by decide
+
+example : xijuSurveyRecordDuties false true = (false, false) := rfl
+example : xijuSurveyRecordDuties false false = (false, true) := rfl
 ```
 
 </details>
@@ -562,25 +1872,25 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [常州市公共汽车客运条例](原文/常州市公共汽车客运条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d6fad076fad) | 54 | [第 2 条 · 地域和事项](条文补录301.lean#L222) · [第 4 条 · 并列原则核对](条文补录1401.lean#L65) · [第 5 条 · 加强工作](条文补录1701.lean#L155) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 促进职责核对](条文补录2801.lean#L104) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 11 条 · 义务](行为规范001.lean#L193) · [第 12 条 · 分句条件义务](条文补录601.lean#L66) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L64) · [14](常州市公共汽车客运条例.lean#L11) · [第 15 条 · 并列义务](条文补录401.lean#L145) · [第 16 条 · 分项义务](条文补录301.lean#L238) · [第 17 条 · 义务](行为规范001.lean#L197) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 20 条 · 全部条件](条文补录001.lean#L335) · [第 22 条 · 周期办理](条文补录1201.lean#L130) · [第 23 条 · 提前量](条文补录101.lean#L207) · [第 24 条 · 期限余量](数值规则.lean#L42) · [第 25 条 · 制定编制主体](条文补录2201.lean#L25) · [第 26 条 · 及时办理](条文补录1201.lean#L143) · [第 27 条 · 会同办理](条文补录1201.lean#L156) · [第 28 条 · 工作日数余量](条文补录001.lean#L355) · [第 29 条 · 义务](行为规范001.lean#L201) · [第 30 条 · 义务](行为规范001.lean#L205) · [32](常州市公共汽车客运条例.lean#L33) · [第 33 条 · 鼓励事项](条文补录1501.lean#L152) · [第 34 条 · 列举情形之一](条文补录301.lean#L258) · [第 35 条 · 义务](行为规范001.lean#L209) · [第 36 条 · 清单义务适用](条文补录2001.lean#L13) · [第 38 条 · 义务](行为规范001.lean#L213) · [第 39 条 · 义务](行为规范001.lean#L217) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 42 条 · 并列三项任务](条文补录1101.lean#L481) · [第 44 条 · 条件义务](条文补录401.lean#L158) · [第 47 条 · 禁止行为](条文补录001.lean#L369) · [第 49 条 · 罚款区间](条文补录001.lean#L387) · [第 50 条 · 罚款区间](条文补录001.lean#L400) · [第 51 条 · 罚款区间](条文补录001.lean#L413) · [第 52 条 · 罚款区间](条文补录001.lean#L430) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L104) |
 | [常州市养犬管理条例](原文/常州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d709a096fb8) | 38 | [第 3 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 5 条 · 日数余量](条文补录001.lean#L445) · [第 6 条 · 并列义务](条文补录401.lean#L171) · [第 10 条 · 日数余量](条文补录001.lean#L462) · [第 11 条 · 期限余量](数值规则.lean#L56) · [第 12 条 · 分项义务](条文补录301.lean#L279) · [第 13 条 · 分项义务](条文补录301.lean#L298) · [第 14 条 · 工作日数余量](条文补录001.lean#L476) · [第 15 条 · 日数余量](条文补录001.lean#L491) · [第 16 条 · 义务](行为规范001.lean#L224) · [第 17 条 · 义务](行为规范001.lean#L228) · [第 18 条 · 禁止行为](条文补录001.lean#L506) · [第 20 条 · 条件义务](条文补录401.lean#L184) · [第 21 条 · 立即办理](条文补录1201.lean#L169) · [22](常州市养犬管理条例.lean#L11) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 24 条 · 鼓励事项](条文补录1501.lean#L166) · [第 26 条 · 罚款区间](条文补录001.lean#L528) · [第 27 条 · 罚款区间](条文补录001.lean#L541) · [第 28 条 · 罚款区间](条文补录001.lean#L554) · [第 29 条 · 罚款区间](条文补录001.lean#L567) · [第 30 条 · 罚款区间](条文补录001.lean#L581) · [第 31 条 · 罚款区间](条文补录001.lean#L597) · [32](常州市养犬管理条例.lean#L31) · [第 33 条 · 罚款区间](条文补录001.lean#L614) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 36 条 · 法律法规转致](条文补录1001.lean#L130) |
 | [常州市制定地方性法规条例](原文/常州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61b6f6435d08) | 76 | [第 6 条 · 法律转致](条文补录1001.lean#L143) · [第 10 条 · 办理程度核对](条文补录2501.lean#L13) · [第 12 条 · 直接负责事项](条文补录801.lean#L56) · [第 14 条 · 制定文件](条文补录1601.lean#L194) · [第 15 条 · 阶段义务](条文补录501.lean#L80) · [第 16 条 · 分句条件义务](条文补录601.lean#L79) · [第 17 条 · 制定编制主体](条文补录2201.lean#L38) · [第 20 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 23 条 · 并列行为核对](条文补录2301.lean#L40) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [28](常州市制定地方性法规条例.lean#L11) · [第 29 条 · 派员职责核对](条文补录2801.lean#L117) · [第 34 条 · 过半数](条文补录101.lean#L218) · [第 38 条 · 条件义务](条文补录401.lean#L197) · [第 39 条 · 决定审批主体](条文补录2201.lean#L51) · [第 40 条 · 条件许可行为](条文补录901.lean#L25) · [第 44 条 · 制定编制主体](条文补录2201.lean#L64) · [第 47 条 · 派员职责核对](条文补录2801.lean#L130) · [第 48 条 · 邀请职责核对](条文补录2801.lean#L143) · [第 49 条 · 数量下限](条文补录101.lean#L231) · [第 50 条 · 报告报送要求](条文补录2401.lean#L24) · [第 52 条 · 条件义务](条文补录401.lean#L210) · [第 53 条 · 过半数](条文补录101.lean#L244) · [57](常州市制定地方性法规条例.lean#L32) · [第 58 条 · 日数余量](条文补录001.lean#L629) · [第 60 条 · 期限余量](数值规则.lean#L69) · [第 61 条 · 义务](行为规范001.lean#L235) · [第 64 条 · 及时办理](条文补录1201.lean#L182) · [第 68 条 · 日数余量](条文补录001.lean#L643) · [第 69 条 · 数量下限](条文补录101.lean#L258) · [第 70 条 · 条件义务](条文补录401.lean#L223) · [第 71 条 · 阶段义务](条文补录501.lean#L93) · [第 72 条 · 条件义务](条文补录401.lean#L236) · [第 73 条 · 主体许可行为](条文补录901.lean#L38) · [第 75 条 · 义务](行为规范001.lean#L239) |
+| [常州市劳动教育促进条例](原文/常州市劳动教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a250fb6f505ef) | 50 | [第 6 条 · 加强工作](条文补录1701.lean#L168) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 8 条 · 并列两项任务](条文补录1101.lean#L494) · [第 9 条 · 办理程度核对](条文补录2501.lean#L52) · [第 11 条 · 数量下限](条文补录101.lean#L271) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 14 条 · 义务](行为规范001.lean#L246) · [第 15 条 · 义务](行为规范001.lean#L250) · [第 16 条 · 义务](行为规范001.lean#L254) · [第 17 条 · 义务](行为规范001.lean#L258) · [第 18 条 · 义务](行为规范001.lean#L262) · [第 19 条 · 义务](行为规范001.lean#L266) · [20](常州市劳动教育促进条例.lean#L11) · [第 21 条 · 义务与禁止](条文补录601.lean#L92) · [第 22 条 · 义务](行为规范001.lean#L270) · [第 23 条 · 义务](行为规范001.lean#L274) · [第 24 条 · 义务](行为规范001.lean#L278) · [第 25 条 · 义务](行为规范001.lean#L282) · [第 27 条 · 会同办理](条文补录1201.lean#L195) · [29](常州市劳动教育促进条例.lean#L33) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 31 条 · 周期办理](条文补录1201.lean#L208) · [第 32 条 · 并列义务](条文补录401.lean#L249) · [第 33 条 · 政策表述与资格](条文补录1901.lean#L181) · [第 34 条 · 条件义务](条文补录401.lean#L262) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 36 条 · 支持职责核对](条文补录2801.lean#L156) · [第 37 条 · 并列四项任务](条文补录1101.lean#L507) · [第 38 条 · 义务](行为规范001.lean#L286) · [第 39 条 · 并列两项任务](条文补录1101.lean#L520) · [第 40 条 · 义务](行为规范001.lean#L290) · [第 41 条 · 义务](行为规范001.lean#L294) · [第 42 条 · 义务](行为规范001.lean#L298) · [第 43 条 · 义务](行为规范001.lean#L302) · [第 44 条 · 并列三项任务](条文补录1101.lean#L533) · [第 45 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 46 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 49 条 · 义务](行为规范001.lean#L306) · [第 50 条 · 施行日](条文补录001.lean#L660) |
+| [常州市历史文化名城保护条例](原文/常州市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612816034f56d0) | 67 | [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 7 条 · 明示途径核对](条文补录2701.lean#L51) · [第 8 条 · 义务](行为规范001.lean#L313) · [9](常州市历史文化名城保护条例.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L317) · [第 13 条 · 义务](行为规范001.lean#L321) · [第 14 条 · 主体权利行使](条文补录901.lean#L51) · [第 17 条 · 期限余量](数值规则.lean#L84) · [19](常州市历史文化名城保护条例.lean#L34) · [第 20 条 · 清单义务适用](条文补录2001.lean#L27) · [第 21 条 · 清单义务适用](条文补录2001.lean#L41) · [第 22 条 · 分项义务](条文补录301.lean#L320) · [第 26 条 · 办理程度核对](条文补录2501.lean#L65) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 28 条 · 许可条件与方式](条文补录2101.lean#L38) · [第 30 条 · 条件义务](条文补录401.lean#L275) · [第 31 条 · 义务](行为规范001.lean#L325) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 36 条 · 规定要求核对](条文补录1401.lean#L78) · [第 37 条 · 工作日数余量](条文补录001.lean#L673) · [第 38 条 · 条件义务](条文补录401.lean#L288) · [第 39 条 · 普遍禁止](条文补录701.lean#L40) · [第 41 条 · 条件义务](条文补录401.lean#L301) · [第 42 条 · 公示公开要求](条文补录2401.lean#L37) · [第 43 条 · 分项义务](条文补录301.lean#L338) · [第 44 条 · 义务](行为规范001.lean#L329) · [第 45 条 · 分句条件义务](条文补录601.lean#L105) · [第 46 条 · 制定编制主体](条文补录2201.lean#L77) · [第 47 条 · 义务](行为规范001.lean#L333) · [第 48 条 · 普遍禁止](条文补录701.lean#L53) · [第 49 条 · 义务](行为规范001.lean#L337) · [第 50 条 · 并列行为核对](条文补录2301.lean#L54) · [第 51 条 · 分句条件义务](条文补录601.lean#L118) · [第 52 条 · 适应关系核对](条文补录2701.lean#L64) · [第 53 条 · 义务](行为规范001.lean#L341) · [第 55 条 · 鼓励事项](条文补录1501.lean#L180) · [第 56 条 · 鼓励职责核对](条文补录2801.lean#L169) · [第 57 条 · 办理程度核对](条文补录2501.lean#L78) · [第 58 条 · 并列两项任务](条文补录1101.lean#L546) · [第 59 条 · 并列两项任务](条文补录1101.lean#L559) · [第 60 条 · 任一情形](条文补录001.lean#L686) · [第 62 条 · 罚款区间](条文补录001.lean#L705) · [第 63 条 · 罚款区间](条文补录001.lean#L719) · [第 64 条 · 罚款区间](条文补录001.lean#L735) · [第 65 条 · 罚款区间](条文补录001.lean#L749) |
+| [常州市地下管线管理条例](原文/常州市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290195412ef2232169) | 52 | [第 4 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 分项义务](条文补录301.lean#L358) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L182) · [第 8 条 · 并列义务](条文补录401.lean#L314) · [第 10 条 · 义务](行为规范001.lean#L348) · [第 11 条 · 衔接关系核对](条文补录2701.lean#L77) · [第 12 条 · 阶段义务](条文补录501.lean#L106) · [第 13 条 · 条件义务](条文补录401.lean#L327) · [第 14 条 · 阶段义务](条文补录501.lean#L119) · [第 16 条 · 条件义务](条文补录401.lean#L340) · [第 17 条 · 阶段义务](条文补录501.lean#L132) · [第 19 条 · 条件义务](条文补录401.lean#L353) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 21 条 · 条件义务](条文补录401.lean#L366) · [第 22 条 · 分句条件义务](条文补录601.lean#L144) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 立即办理](条文补录1201.lean#L221) · [第 25 条 · 义务](行为规范001.lean#L352) · [第 26 条 · 并列义务](条文补录401.lean#L379) · [第 27 条 · 条件禁止](条文补录401.lean#L392) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 29 条 · 组织活动](条文补录1701.lean#L194) · [第 30 条 · 并列四项任务](条文补录1101.lean#L572) · [第 31 条 · 并列两项任务](条文补录1101.lean#L585) · [第 32 条 · 分项义务](条文补录301.lean#L381) · [第 33 条 · 阶段义务](条文补录501.lean#L145) · [第 34 条 · 禁止行为](条文补录001.lean#L762) · [第 37 条 · 分句条件义务](条文补录601.lean#L170) · [38](常州市地下管线管理条例.lean#L11) · [第 39 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [40](常州市地下管线管理条例.lean#L27) · [第 41 条 · 义务](行为规范001.lean#L356) · [第 42 条 · 义务](行为规范001.lean#L360) · [第 43 条 · 并列义务](条文补录401.lean#L405) · [第 44 条 · 会同办理](条文补录1201.lean#L234) · [第 45 条 · 义务](行为规范001.lean#L364) · [第 46 条 · 义务](行为规范001.lean#L368) · [第 47 条 · 法律法规转致](条文补录1001.lean#L169) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 49 条 · 罚款区间](数值规则.lean#L98) · [第 50 条 · 罚款区间](条文补录001.lean#L782) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 52 条 · 施行日](条文补录001.lean#L795) |
+| [常州市城市绿化条例](原文/常州市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5d4d80176d65af0fd010b) | 40 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 主体许可行为](条文补录901.lean#L64) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L183) · [10](常州市城市绿化条例.lean#L11) · [第 11 条 · 数量上限](条文补录101.lean#L285) · [第 13 条 · 并列原则核对](条文补录1401.lean#L91) · [第 14 条 · 阶段义务](条文补录501.lean#L158) · [第 15 条 · 规定要求核对](条文补录1401.lean#L104) · [16](常州市城市绿化条例.lean#L28) · [第 17 条 · 分句条件义务](条文补录601.lean#L196) · [第 18 条 · 并列三项任务](条文补录1101.lean#L598) · [第 20 条 · 禁止](行为规范001.lean#L375) · [第 21 条 · 禁止](行为规范001.lean#L379) · [第 22 条 · 条件义务](条文补录401.lean#L418) · [第 24 条 · 分项义务](条文补录301.lean#L403) · [第 26 条 · 列举情形之一](条文补录301.lean#L425) · [第 27 条 · 数量下限](条文补录101.lean#L299) · [第 28 条 · 工作日数余量](条文补录001.lean#L808) · [第 30 条 · 规定要求核对](条文补录1401.lean#L117) · [第 31 条 · 会同办理](条文补录1201.lean#L247) · [第 32 条 · 义务](行为规范001.lean#L383) · [第 33 条 · 法律法规转致](条文补录1001.lean#L208) · [第 34 条 · 罚款区间](数值规则.lean#L111) · [第 36 条 · 罚款区间](条文补录001.lean#L822) · [第 37 条 · 限期指令核对](条文补录2601.lean#L12) · [第 38 条 · 罚款区间](条文补录001.lean#L836) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L221) |
+| [常州市天目湖保护条例](原文/常州市天目湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca25a70017ca6b501eb0f6b) | 49 | [第 2 条 · 地域和事项](条文补录301.lean#L447) · [第 4 条 · 义务](行为规范001.lean#L390) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 制定编制主体](条文补录2201.lean#L90) · [第 7 条 · 鼓励事项](条文补录1501.lean#L194) · [10](常州市天目湖保护条例.lean#L11) · [13](常州市天目湖保护条例.lean#L29) · [第 14 条 · 义务](行为规范001.lean#L394) · [第 15 条 · 并列行为核对](条文补录2301.lean#L82) · [第 16 条 · 禁止行为](条文补录001.lean#L849) · [第 17 条 · 禁止行为](条文补录001.lean#L871) · [第 18 条 · 分项禁止](条文补录301.lean#L464) · [第 19 条 · 分句条件义务](条文补录601.lean#L209) · [第 20 条 · 义务](行为规范001.lean#L398) · [第 21 条 · 义务](行为规范001.lean#L402) · [第 23 条 · 义务](行为规范001.lean#L406) · [第 24 条 · 分句条件义务](条文补录601.lean#L222) · [第 25 条 · 义务](行为规范001.lean#L410) · [第 26 条 · 明示途径核对](条文补录2701.lean#L90) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L260) · [第 28 条 · 条件义务](条文补录401.lean#L431) · [第 30 条 · 义务](行为规范001.lean#L414) · [第 31 条 · 义务](行为规范001.lean#L418) · [第 32 条 · 义务](行为规范001.lean#L422) · [第 33 条 · 义务](行为规范001.lean#L426) · [第 34 条 · 义务](行为规范001.lean#L430) · [第 35 条 · 义务](行为规范001.lean#L434) · [第 37 条 · 及时办理](条文补录1201.lean#L273) · [第 38 条 · 分句条件义务](条文补录601.lean#L235) · [第 39 条 · 义务](行为规范001.lean#L438) · [第 40 条 · 罚款区间](数值规则.lean#L124) · [第 42 条 · 罚款区间](条文补录001.lean#L888) · [第 43 条 · 罚款区间](条文补录001.lean#L904) · [第 44 条 · 罚款区间](条文补录001.lean#L918) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L234) |
+| [常州市居家养老服务条例](原文/常州市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf29019541387a98234a) | 60 | [第 2 条 · 地域和事项](条文补录301.lean#L486) · [第 5 条 · 加强工作](条文补录1701.lean#L207) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 村居委员会职责](条文补录701.lean#L66) · [第 8 条 · 义务](行为规范001.lean#L445) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 12 条 · 义务](行为规范001.lean#L449) · [第 13 条 · 条件义务](条文补录401.lean#L444) · [14](常州市居家养老服务条例.lean#L11) · [第 15 条 · 条件禁止](条文补录401.lean#L457) · [第 17 条 · 禁止](行为规范001.lean#L453) · [第 18 条 · 义务](行为规范001.lean#L457) · [第 19 条 · 义务](行为规范001.lean#L461) · [第 20 条 · 义务](行为规范001.lean#L465) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 22 条 · 并列四项任务](条文补录1101.lean#L611) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 24 条 · 义务](行为规范001.lean#L469) · [第 25 条 · 义务](行为规范001.lean#L473) · [第 26 条 · 鼓励事项](条文补录1501.lean#L208) · [第 27 条 · 鼓励事项](条文补录1501.lean#L222) · [第 28 条 · 各级职责](条文补录701.lean#L79) · [第 29 条 · 义务](行为规范001.lean#L477) · [第 30 条 · 义务](行为规范001.lean#L481) · [第 31 条 · 并列三项任务](条文补录1101.lean#L624) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 34 条 · 义务](行为规范001.lean#L485) · [第 35 条 · 会同办理](条文补录1201.lean#L286) · [第 36 条 · 组织开展活动](条文补录1701.lean#L220) · [第 37 条 · 制定文件](条文补录1601.lean#L272) · [第 38 条 · 会同办理](条文补录1201.lean#L299) · [第 39 条 · 义务](行为规范001.lean#L489) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 41 条 · 义务](行为规范001.lean#L493) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 43 条 · 标准规范核对](条文补录1401.lean#L130) · [第 44 条 · 各级职责](条文补录701.lean#L92) · [45](常州市居家养老服务条例.lean#L35) · [第 46 条 · 并列两项任务](条文补录1101.lean#L637) · [第 47 条 · 鼓励事项](条文补录1501.lean#L236) · [第 48 条 · 并列两项任务](条文补录1101.lean#L650) · [第 49 条 · 并列三项任务](条文补录1101.lean#L663) · [第 50 条 · 义务](行为规范001.lean#L497) · [第 51 条 · 义务](行为规范001.lean#L501) · [第 52 条 · 义务](行为规范001.lean#L505) · [第 53 条 · 义务](行为规范001.lean#L509) · [第 54 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 55 条 · 法律法规转致](条文补录1001.lean#L247) · [第 56 条 · 罚款区间](条文补录001.lean#L931) · [第 57 条 · 罚款区间](数值规则.lean#L137) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 60 条 · 施行日](条文补录001.lean#L944) |
+| [常州市居民住宅区消防安全条例](原文/常州市居民住宅区消防安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee6abf4f5e41) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L503) · [第 4 条 · 村居委员会职责](条文补录701.lean#L105) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 8 条 · 义务](行为规范001.lean#L516) · [第 9 条 · 分项义务](条文补录301.lean#L520) · [10](常州市居民住宅区消防安全条例.lean#L11) · [第 13 条 · 条件义务](条文补录401.lean#L470) · [第 14 条 · 加强工作](条文补录1701.lean#L233) · [第 15 条 · 分句条件义务](条文补录601.lean#L274) · [第 16 条 · 分句条件义务](条文补录601.lean#L287) · [第 17 条 · 条件许可行为](条文补录901.lean#L77) · [第 18 条 · 义务](行为规范001.lean#L520) · [第 19 条 · 义务](行为规范001.lean#L524) · [第 21 条 · 义务](行为规范001.lean#L528) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 23 条 · 义务](行为规范001.lean#L532) · [第 24 条 · 义务](行为规范001.lean#L536) · [第 26 条 · 数量下限](条文补录101.lean#L310) · [第 27 条 · 周期办理](条文补录1201.lean#L312) · [第 28 条 · 分句条件义务](条文补录601.lean#L300) · [第 29 条 · 并列两项任务](条文补录1101.lean#L676) · [第 30 条 · 村居委员会职责](条文补录701.lean#L118) · [第 31 条 · 加强工作](条文补录1701.lean#L246) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 34 条 · 义务](行为规范001.lean#L540) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 38 条 · 并列四项任务](条文补录1101.lean#L689) · [第 39 条 · 义务](行为规范001.lean#L544) · [第 40 条 · 义务](行为规范001.lean#L548) · [第 41 条 · 村居委员会职责](条文补录701.lean#L131) · [第 42 条 · 条件义务](条文补录401.lean#L483) · [第 43 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 44 条 · 罚款区间](条文补录001.lean#L957) · [45](常州市居民住宅区消防安全条例.lean#L40) · [第 46 条 · 法律法规转致](条文补录1001.lean#L273) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L286) · [48](施行日期.lean#L1) |
+| [常州市文明行为促进条例](原文/常州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501919d71c4f7327f) | 37 | [第 2 条 · 地域和事项](条文补录301.lean#L544) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L311) · [第 5 条 · 清单职责适用](条文补录2001.lean#L55) · [第 6 条 · 村居委员会职责](条文补录701.lean#L144) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 并列义务](条文补录401.lean#L496) · [第 9 条 · 鼓励事项](条文补录1501.lean#L278) · [第 10 条 · 鼓励事项](条文补录1501.lean#L292) · [第 12 条 · 鼓励事项](条文补录1501.lean#L306) · [第 13 条 · 鼓励事项](条文补录1501.lean#L320) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 16 条 · 周期办理](条文补录1201.lean#L325) · [第 17 条 · 会同办理](条文补录1201.lean#L338) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 19 条 · 条件权利行使](条文补录901.lean#L90) · [第 20 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 22 条 · 鼓励事项](条文补录1501.lean#L334) · [第 23 条 · 义务](行为规范001.lean#L16) · [第 24 条 · 义务](行为规范001.lean#L20) · [第 25 条 · 义务](行为规范001.lean#L24) · [第 26 条 · 并列三项任务](条文补录1101.lean#L702) · [第 27 条 · 明示途径核对](条文补录2701.lean#L103) · [第 28 条 · 鼓励事项](条文补录1501.lean#L348) · [第 31 条 · 并列义务](条文补录401.lean#L509) · [32](常州市文明行为促进条例.lean#L11) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L351) · [35](常州市文明行为促进条例.lean#L26) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L299) |
+| [常州市新能源产业促进条例](原文/常州市新能源产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61bc1f965d58) | 54 | [第 4 条 · 加强工作](条文补录1701.lean#L259) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 义务](行为规范001.lean#L555) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L362) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L221) · [第 11 条 · 义务](行为规范001.lean#L559) · [第 12 条 · 义务](行为规范001.lean#L563) · [第 13 条 · 并列三项任务](条文补录1101.lean#L715) · [第 14 条 · 并列行为核对](条文补录2301.lean#L96) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 16 条 · 会同办理](条文补录1201.lean#L364) · [第 17 条 · 实施事项](条文补录1701.lean#L272) · [第 19 条 · 并列两项任务](条文补录1101.lean#L728) · [第 20 条 · 义务](行为规范001.lean#L567) · [第 21 条 · 并列两项任务](条文补录1101.lean#L741) · [第 22 条 · 义务](行为规范001.lean#L571) · [第 23 条 · 义务](行为规范001.lean#L575) · [第 24 条 · 结合特定情况办理](条文补录1801.lean#L142) · [第 25 条 · 并列三项任务](条文补录1101.lean#L754) · [第 26 条 · 义务](行为规范001.lean#L579) · [27](常州市新能源产业促进条例.lean#L11) · [第 28 条 · 并列三项任务](条文补录1101.lean#L767) · [第 30 条 · 支持事项](条文补录1501.lean#L376) · [第 31 条 · 并列三项任务](条文补录1101.lean#L780) · [第 32 条 · 会同办理](条文补录1201.lean#L377) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 34 条 · 会同办理](条文补录1201.lean#L390) · [第 35 条 · 支持事项](条文补录1501.lean#L390) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 37 条 · 义务](行为规范001.lean#L583) · [第 38 条 · 鼓励事项](条文补录1501.lean#L404) · [第 39 条 · 分句条件义务](条文补录601.lean#L313) · [第 40 条 · 条件义务](条文补录401.lean#L522) · [第 42 条 · 会同办理](条文补录1201.lean#L403) · [43](常州市新能源产业促进条例.lean#L42) · [第 44 条 · 并列三项任务](条文补录1101.lean#L793) · [第 46 条 · 并列三项任务](条文补录1101.lean#L806) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L337) · [第 48 条 · 义务](行为规范001.lean#L587) · [第 49 条 · 义务](行为规范001.lean#L591) · [第 50 条 · 加强工作](条文补录1701.lean#L285) · [第 51 条 · 并列五项任务](条文补录1101.lean#L819) · [第 52 条 · 加强工作](条文补录1701.lean#L298) · [第 54 条 · 施行日](条文补录001.lean#L970) |
+| [常州市旅游促进条例](原文/常州市旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0a695a90267e) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L561) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L350) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 加强工作](条文补录1701.lean#L311) · [7](常州市旅游促进条例.lean#L11) · [9](常州市旅游促进条例.lean#L36) · [第 10 条 · 规定要求核对](条文补录1401.lean#L143) · [第 11 条 · 制定文件](条文补录1601.lean#L363) · [第 12 条 · 并列五项任务](条文补录1101.lean#L832) · [第 13 条 · 制定文件](条文补录1601.lean#L376) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 15 条 · 并列两项任务](条文补录1101.lean#L845) · [第 16 条 · 并列两项任务](条文补录1101.lean#L858) · [第 17 条 · 并列两项任务](条文补录1101.lean#L871) · [第 18 条 · 并列两项任务](条文补录1101.lean#L884) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 20 条 · 并列两项任务](条文补录1101.lean#L897) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 24 条 · 并列两项任务](条文补录1101.lean#L910) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 26 条 · 规定要求核对](条文补录1401.lean#L156) · [第 29 条 · 组织活动](条文补录1701.lean#L324) · [第 30 条 · 义务](行为规范001.lean#L598) · [第 31 条 · 义务](行为规范001.lean#L602) · [第 32 条 · 义务](行为规范001.lean#L606) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L389) · [第 35 条 · 义务](行为规范001.lean#L610) · [第 36 条 · 义务](行为规范001.lean#L614) · [第 37 条 · 阶段义务](条文补录501.lean#L171) · [第 38 条 · 并列义务](条文补录401.lean#L535) · [第 41 条 · 并列义务](条文补录401.lean#L548) · [第 42 条 · 及时办理](条文补录1201.lean#L416) · [第 43 条 · 条件义务](条文补录401.lean#L561) · [第 44 条 · 禁止](行为规范001.lean#L618) · [第 45 条 · 义务](行为规范001.lean#L622) · [第 47 条 · 义务](行为规范001.lean#L626) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L402) · [第 49 条 · 义务](行为规范001.lean#L630) · [第 50 条 · 社会公开](条文补录1201.lean#L429) · [第 51 条 · 法律法规转致](条文补录1001.lean#L312) · [第 52 条 · 罚款区间](数值规则.lean#L150) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L325) |
+| [常州市水生态环境保护条例](原文/常州市水生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a083f8a4d303b0) | 60 | [第 4 条 · 鼓励事项](条文补录1501.lean#L418) · [第 6 条 · 鼓励事项](条文补录1501.lean#L432) · [第 7 条 · 并列两项任务](条文补录1101.lean#L923) · [第 8 条 · 各级职责](条文补录701.lean#L157) · [第 9 条 · 规定要求核对](条文补录1401.lean#L169) · [第 10 条 · 义务](行为规范001.lean#L31) · [第 13 条 · 义务](行为规范001.lean#L35) · [第 14 条 · 组织活动](条文补录1701.lean#L337) · [第 15 条 · 会同办理](条文补录1201.lean#L442) · [第 16 条 · 义务](行为规范001.lean#L39) · [第 17 条 · 并列两项任务](条文补录1101.lean#L936) · [第 18 条 · 并列两项任务](条文补录1101.lean#L949) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 20 条 · 义务](行为规范001.lean#L43) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L168) · [22](常州市水生态环境保护条例.lean#L11) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 25 条 · 义务](行为规范001.lean#L47) · [第 26 条 · 分句条件义务](条文补录601.lean#L326) · [第 27 条 · 组织活动](条文补录1701.lean#L350) · [第 30 条 · 制定文件](条文补录1601.lean#L428) · [第 32 条 · 并列两项任务](条文补录1101.lean#L962) · [第 33 条 · 条件义务](条文补录401.lean#L574) · [第 34 条 · 义务](行为规范001.lean#L51) · [第 35 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 36 条 · 并列两项任务](条文补录1101.lean#L975) · [第 37 条 · 分句条件义务](条文补录601.lean#L339) · [第 38 条 · 制定文件](条文补录1601.lean#L441) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 40 条 · 条件义务](条文补录401.lean#L587) · [第 41 条 · 书面方式](条文补录1201.lean#L455) · [第 42 条 · 条件义务](条文补录401.lean#L600) · [第 44 条 · 及时办理](条文补录1201.lean#L468) · [第 45 条 · 并列两项任务](条文补录1101.lean#L988) · [第 46 条 · 健全或完善事项](条文补录1601.lean#L454) · [第 47 条 · 并列五项任务](条文补录1101.lean#L1001) · [第 48 条 · 编制文件](条文补录1601.lean#L467) · [第 50 条 · 分句条件义务](条文补录601.lean#L352) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L480) · [第 52 条 · 并列行为核对](条文补录2301.lean#L110) · [第 53 条 · 加强工作](条文补录1701.lean#L363) · [第 54 条 · 主体许可行为](条文补录901.lean#L103) · [第 55 条 · 阶段义务](条文补录501.lean#L184) · [第 56 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 57 条 · 法律法规转致](条文补录1001.lean#L338) · [58](常州市水生态环境保护条例.lean#L26) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L351) |
+| [常州市河道保护管理条例](原文/常州市河道保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca41753ef55bb) | 48 | [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 加强工作](条文补录1701.lean#L376) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L378) · [第 8 条 · 组织实施主体](条文补录2201.lean#L103) · [第 9 条 · 分句条件义务](条文补录601.lean#L391) · [第 10 条 · 会同办理](条文补录1201.lean#L481) · [第 12 条 · 条件义务](条文补录401.lean#L613) · [第 15 条 · 义务](行为规范001.lean#L637) · [第 16 条 · 规划方案核对](条文补录1401.lean#L195) · [第 17 条 · 加强工作](条文补录1701.lean#L389) · [第 18 条 · 义务](行为规范001.lean#L641) · [第 19 条 · 义务](行为规范001.lean#L645) · [第 20 条 · 义务](行为规范001.lean#L649) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 23 条 · 会同办理](条文补录1201.lean#L494) · [第 24 条 · 义务](行为规范001.lean#L653) · [第 25 条 · 义务](行为规范001.lean#L657) · [第 26 条 · 义务](行为规范001.lean#L661) · [第 27 条 · 分句条件义务](条文补录601.lean#L404) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L493) · [第 29 条 · 及时办理](条文补录1201.lean#L507) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L417) · [第 31 条 · 义务](行为规范001.lean#L665) · [第 32 条 · 加强工作](条文补录1701.lean#L402) · [33](常州市河道保护管理条例.lean#L11) · [第 34 条 · 分句条件义务](条文补录601.lean#L430) · [第 35 条 · 条件义务](条文补录401.lean#L626) · [第 37 条 · 条件义务](条文补录401.lean#L639) · [第 38 条 · 分项义务](条文补录301.lean#L577) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L506) · [第 41 条 · 鼓励事项](条文补录1501.lean#L446) · [第 42 条 · 并列三项任务](条文补录1101.lean#L1014) · [第 43 条 · 义务](行为规范001.lean#L669) · [第 44 条 · 条件义务](条文补录401.lean#L652) · [第 45 条 · 法律法规转致](条文补录1001.lean#L364) · [第 46 条 · 罚款区间](数值规则.lean#L163) · [47](常州市河道保护管理条例.lean#L28) · [第 48 条 · 施行日](条文补录001.lean#L983) |
+| [常州市焦溪古镇保护条例](原文/常州市焦溪古镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c9401777f9062b80374) | 35 | [第 3 条 · 并列原则核对](条文补录1401.lean#L208) · [第 4 条 · 义务](行为规范001.lean#L676) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 7 条 · 义务](行为规范001.lean#L680) · [第 8 条 · 分句条件义务](条文补录601.lean#L443) · [12](常州市焦溪古镇保护条例.lean#L11) · [第 14 条 · 义务](行为规范001.lean#L684) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 义务](行为规范001.lean#L688) · [第 19 条 · 条件义务](条文补录401.lean#L665) · [第 20 条 · 义务](行为规范001.lean#L692) · [第 21 条 · 义务](行为规范001.lean#L696) · [第 22 条 · 分句条件义务](条文补录601.lean#L456) · [23](常州市焦溪古镇保护条例.lean#L34) · [第 24 条 · 分句条件义务](条文补录601.lean#L469) · [第 25 条 · 义务](行为规范001.lean#L700) · [第 26 条 · 许可条件与方式](条文补录2101.lean#L64) · [第 27 条 · 鼓励事项](条文补录1501.lean#L460) · [第 29 条 · 义务](行为规范001.lean#L704) · [第 30 条 · 规划方案核对](条文补录1401.lean#L221) · [第 31 条 · 法律法规转致](条文补录1001.lean#L377) · [第 32 条 · 罚款区间](数值规则.lean#L176) · [第 33 条 · 罚款区间](条文补录001.lean#L996) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L390) |
+| [常州市生活垃圾分类管理条例](原文/常州市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a083f969171eef) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L598) · [第 5 条 · 村居委员会职责](条文补录701.lean#L170) · [第 6 条 · 直接负责事项](条文补录801.lean#L206) · [第 7 条 · 义务](行为规范001.lean#L711) · [第 9 条 · 义务](行为规范001.lean#L715) · [第 10 条 · 会同办理](条文补录1201.lean#L520) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 12 条 · 会同办理](条文补录1201.lean#L533) · [第 13 条 · 并列公开核对](条文补录2301.lean#L124) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 15 条 · 条件许可行为](条文补录901.lean#L116) · [第 16 条 · 禁止](行为规范001.lean#L719) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 22 条 · 条件许可行为](条文补录901.lean#L129) · [第 23 条 · 组织实施主体](条文补录2201.lean#L116) · [第 24 条 · 并列行为核对](条文补录2301.lean#L138) · [第 27 条 · 义务](行为规范001.lean#L723) · [28](常州市生活垃圾分类管理条例.lean#L11) · [29](常州市生活垃圾分类管理条例.lean#L39) · [第 30 条 · 条件义务](条文补录401.lean#L678) · [第 31 条 · 提前量](条文补录101.lean#L322) · [第 32 条 · 义务](行为规范001.lean#L727) · [第 33 条 · 并列四项任务](条文补录1101.lean#L1027) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 36 条 · 并列三项任务](条文补录1101.lean#L1040) · [第 37 条 · 义务](行为规范001.lean#L731) · [第 38 条 · 义务](行为规范001.lean#L735) · [第 39 条 · 推动职责核对](条文补录2801.lean#L247) · [第 40 条 · 加强工作](条文补录1701.lean#L415) · [第 41 条 · 并列两项任务](条文补录1101.lean#L1053) · [第 42 条 · 义务](行为规范001.lean#L739) · [第 43 条 · 义务](行为规范001.lean#L743) · [第 45 条 · 制定文件](条文补录1601.lean#L519) · [第 46 条 · 明示途径核对](条文补录2701.lean#L116) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L532) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L545) · [第 49 条 · 义务](行为规范001.lean#L747) · [第 50 条 · 并列义务](条文补录401.lean#L691) · [第 53 条 · 法律法规转致](条文补录1001.lean#L403) · [第 54 条 · 罚款区间](数值规则.lean#L189) · [第 55 条 · 罚款区间](条文补录001.lean#L1009) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L416) |
+| [常州市电梯安全管理条例](原文/常州市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca25a70017ca6a7f72f0f08) | 61 | [第 2 条 · 地域和事项](条文补录301.lean#L615) · [第 4 条 · 加强工作](条文补录1701.lean#L428) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 义务](行为规范001.lean#L754) · [第 7 条 · 义务](行为规范001.lean#L758) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 10 条 · 清单义务适用](条文补录2001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L762) · [第 12 条 · 义务](行为规范001.lean#L766) · [第 15 条 · 并列原则核对](条文补录1401.lean#L234) · [第 16 条 · 制定编制主体](条文补录2201.lean#L129) · [第 19 条 · 日数余量](条文补录001.lean#L1023) · [第 20 条 · 义务](行为规范001.lean#L770) · [第 21 条 · 并列义务](条文补录401.lean#L704) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L246) · [第 23 条 · 条件义务](条文补录401.lean#L717) · [24](常州市电梯安全管理条例.lean#L11) · [第 25 条 · 鼓励事项](条文补录1501.lean#L474) · [第 26 条 · 列举情形之一](条文补录301.lean#L633) · [28](常州市电梯安全管理条例.lean#L42) · [第 29 条 · 分项禁止](条文补录301.lean#L654) · [第 30 条 · 数量下限](条文补录101.lean#L333) · [第 31 条 · 禁止](行为规范001.lean#L774) · [第 32 条 · 期限余量](数值规则.lean#L202) · [第 33 条 · 义务](行为规范001.lean#L778) · [第 34 条 · 任一情形](条文补录001.lean#L1047) · [第 35 条 · 日数余量](条文补录001.lean#L1063) · [第 36 条 · 义务](行为规范001.lean#L782) · [第 37 条 · 工作日数余量](条文补录001.lean#L1076) · [第 38 条 · 义务](行为规范001.lean#L786) · [第 39 条 · 义务](行为规范001.lean#L790) · [第 42 条 · 并列两项任务](条文补录1101.lean#L1066) · [第 43 条 · 义务](行为规范001.lean#L794) · [第 44 条 · 义务](行为规范001.lean#L798) · [第 45 条 · 分项义务](条文补录301.lean#L676) · [第 46 条 · 并列两项任务](条文补录1101.lean#L1079) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L558) · [第 48 条 · 义务](行为规范001.lean#L802) · [第 49 条 · 义务](行为规范001.lean#L806) · [第 50 条 · 立即办理](条文补录1201.lean#L546) · [第 52 条 · 立即办理](条文补录1201.lean#L559) · [第 53 条 · 义务](行为规范001.lean#L810) · [第 54 条 · 罚款区间](条文补录001.lean#L1091) · [第 55 条 · 罚款区间](条文补录001.lean#L1104) · [第 56 条 · 罚款区间](条文补录001.lean#L1117) · [第 57 条 · 罚款区间](条文补录001.lean#L1133) · [第 58 条 · 罚款区间](条文补录001.lean#L1146) · [第 59 条 · 罚款区间](条文补录001.lean#L1159) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L429) |
+| [常州市科技创新促进条例](原文/常州市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b30e71da18b9) | 76 | [第 4 条 · 加强工作](条文补录1701.lean#L441) · [第 5 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 阶段义务](条文补录501.lean#L197) · [第 10 条 · 并列两项任务](条文补录1101.lean#L1092) · [第 11 条 · 并列三项任务](条文补录1101.lean#L1105) · [第 12 条 · 支持事项](条文补录1501.lean#L488) · [第 13 条 · 义务](行为规范001.lean#L817) · [第 14 条 · 并列三项任务](条文补录1101.lean#L1118) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 16 条 · 会同办理](条文补录1201.lean#L572) · [17](常州市科技创新促进条例.lean#L11) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 19 条 · 健全或完善事项](条文补录1601.lean#L571) · [第 20 条 · 数量下限](条文补录101.lean#L355) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L584) · [第 24 条 · 建立与健全事项](条文补录1601.lean#L597) · [第 25 条 · 支持事项](条文补录1501.lean#L502) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 28 条 · 并列两项任务](条文补录1101.lean#L1131) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L610) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 38 条 · 义务](行为规范001.lean#L821) · [第 39 条 · 鼓励与支持事项](条文补录1501.lean#L516) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 42 条 · 健全或完善事项](条文补录1601.lean#L623) · [第 44 条 · 并列两项任务](条文补录1101.lean#L1144) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L636) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 47 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 49 条 · 加强工作](条文补录1701.lean#L454) · [第 50 条 · 并列两项任务](条文补录1101.lean#L1157) · [第 51 条 · 办理程度核对](条文补录2501.lean#L117) · [第 52 条 · 鼓励事项](条文补录1501.lean#L530) · [第 53 条 · 建立与健全事项](条文补录1601.lean#L649) · [第 54 条 · 支持事项](条文补录1501.lean#L544) · [第 55 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 59 条 · 并列两项任务](条文补录1101.lean#L1170) · [第 60 条 · 义务](行为规范001.lean#L825) · [第 61 条 · 义务](行为规范001.lean#L829) · [第 62 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 63 条 · 义务](行为规范001.lean#L833) · [第 64 条 · 鼓励事项](条文补录1501.lean#L558) · [第 65 条 · 并列三项任务](条文补录1101.lean#L1196) · [第 66 条 · 并列三项任务](条文补录1101.lean#L1209) · [第 67 条 · 会同办理](条文补录1201.lean#L585) · [第 68 条 · 并列三项任务](条文补录1101.lean#L1222) · [第 69 条 · 义务](行为规范001.lean#L837) · [第 70 条 · 义务](行为规范001.lean#L841) · [第 71 条 · 建立或设立事项](条文补录1601.lean#L675) · [72](常州市科技创新促进条例.lean#L33) · [第 73 条 · 会同办理](条文补录1201.lean#L598) · [第 74 条 · 建立或设立事项](条文补录1601.lean#L688) · [第 76 条 · 施行日](条文补录001.lean#L1172) |
 | [常州市租赁住房安全管理条例](原文/常州市租赁住房安全管理条例.md) | [法源](https://www.jsrd.gov.cn/qwfb/d_sjfg/202210/t20221010_1191651.shtml) | 44 | [14](常州市租赁住房安全管理条例.lean#L16) |
-| [常州市劳动教育促进条例](原文/常州市劳动教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a250fb6f505ef) | 50 | [第 6 条 · 加强工作](条文补录1701.lean#L168) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 8 条 · 并列两项任务](条文补录1101.lean#L494) · [第 9 条 · 办理程度核对](条文补录2501.lean#L52) · [第 11 条 · 数量下限](条文补录101.lean#L271) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 14 条 · 义务](行为规范001.lean#L246) · [第 15 条 · 义务](行为规范001.lean#L250) · [第 16 条 · 义务](行为规范001.lean#L254) · [第 17 条 · 义务](行为规范001.lean#L258) · [第 18 条 · 义务](行为规范001.lean#L262) · [第 19 条 · 义务](行为规范001.lean#L266) · [第 21 条 · 义务与禁止](条文补录601.lean#L92) · [第 22 条 · 义务](行为规范001.lean#L270) · [第 23 条 · 义务](行为规范001.lean#L274) · [第 24 条 · 义务](行为规范001.lean#L278) · [第 25 条 · 义务](行为规范001.lean#L282) · [第 27 条 · 会同办理](条文补录1201.lean#L195) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 31 条 · 周期办理](条文补录1201.lean#L208) · [第 32 条 · 并列义务](条文补录401.lean#L249) · [第 33 条 · 政策表述与资格](条文补录1901.lean#L181) · [第 34 条 · 条件义务](条文补录401.lean#L262) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 36 条 · 支持职责核对](条文补录2801.lean#L156) · [第 37 条 · 并列四项任务](条文补录1101.lean#L507) · [第 38 条 · 义务](行为规范001.lean#L286) · [第 39 条 · 并列两项任务](条文补录1101.lean#L520) · [第 40 条 · 义务](行为规范001.lean#L290) · [第 41 条 · 义务](行为规范001.lean#L294) · [第 42 条 · 义务](行为规范001.lean#L298) · [第 43 条 · 义务](行为规范001.lean#L302) · [第 44 条 · 并列三项任务](条文补录1101.lean#L533) · [第 45 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 46 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 49 条 · 义务](行为规范001.lean#L306) · [第 50 条 · 施行日](条文补录001.lean#L660) |
-| [常州市历史文化名城保护条例](原文/常州市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612816034f56d0) | 67 | [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 7 条 · 明示途径核对](条文补录2701.lean#L51) · [第 8 条 · 义务](行为规范001.lean#L313) · [第 12 条 · 义务](行为规范001.lean#L317) · [第 13 条 · 义务](行为规范001.lean#L321) · [第 14 条 · 主体权利行使](条文补录901.lean#L51) · [第 17 条 · 期限余量](数值规则.lean#L84) · [第 20 条 · 清单义务适用](条文补录2001.lean#L27) · [第 21 条 · 清单义务适用](条文补录2001.lean#L41) · [第 22 条 · 分项义务](条文补录301.lean#L320) · [第 26 条 · 办理程度核对](条文补录2501.lean#L65) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 28 条 · 许可条件与方式](条文补录2101.lean#L38) · [第 30 条 · 条件义务](条文补录401.lean#L275) · [第 31 条 · 义务](行为规范001.lean#L325) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 36 条 · 规定要求核对](条文补录1401.lean#L78) · [第 37 条 · 工作日数余量](条文补录001.lean#L673) · [第 38 条 · 条件义务](条文补录401.lean#L288) · [第 39 条 · 普遍禁止](条文补录701.lean#L40) · [第 41 条 · 条件义务](条文补录401.lean#L301) · [第 42 条 · 公示公开要求](条文补录2401.lean#L37) · [第 43 条 · 分项义务](条文补录301.lean#L338) · [第 44 条 · 义务](行为规范001.lean#L329) · [第 45 条 · 分句条件义务](条文补录601.lean#L105) · [第 46 条 · 制定编制主体](条文补录2201.lean#L77) · [第 47 条 · 义务](行为规范001.lean#L333) · [第 48 条 · 普遍禁止](条文补录701.lean#L53) · [第 49 条 · 义务](行为规范001.lean#L337) · [第 50 条 · 并列行为核对](条文补录2301.lean#L54) · [第 51 条 · 分句条件义务](条文补录601.lean#L118) · [第 52 条 · 适应关系核对](条文补录2701.lean#L64) · [第 53 条 · 义务](行为规范001.lean#L341) · [第 55 条 · 鼓励事项](条文补录1501.lean#L180) · [第 56 条 · 鼓励职责核对](条文补录2801.lean#L169) · [第 57 条 · 办理程度核对](条文补录2501.lean#L78) · [第 58 条 · 并列两项任务](条文补录1101.lean#L546) · [第 59 条 · 并列两项任务](条文补录1101.lean#L559) · [第 60 条 · 任一情形](条文补录001.lean#L686) · [第 62 条 · 罚款区间](条文补录001.lean#L705) · [第 63 条 · 罚款区间](条文补录001.lean#L719) · [第 64 条 · 罚款区间](条文补录001.lean#L735) · [第 65 条 · 罚款区间](条文补录001.lean#L749) |
-| [常州市地下管线管理条例](原文/常州市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290195412ef2232169) | 52 | [第 4 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 分项义务](条文补录301.lean#L358) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L182) · [第 8 条 · 并列义务](条文补录401.lean#L314) · [第 10 条 · 义务](行为规范001.lean#L348) · [第 11 条 · 衔接关系核对](条文补录2701.lean#L77) · [第 12 条 · 阶段义务](条文补录501.lean#L106) · [第 13 条 · 条件义务](条文补录401.lean#L327) · [第 14 条 · 阶段义务](条文补录501.lean#L119) · [第 16 条 · 条件义务](条文补录401.lean#L340) · [第 17 条 · 阶段义务](条文补录501.lean#L132) · [第 19 条 · 条件义务](条文补录401.lean#L353) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 21 条 · 条件义务](条文补录401.lean#L366) · [第 22 条 · 分句条件义务](条文补录601.lean#L144) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 立即办理](条文补录1201.lean#L221) · [第 25 条 · 义务](行为规范001.lean#L352) · [第 26 条 · 并列义务](条文补录401.lean#L379) · [第 27 条 · 条件禁止](条文补录401.lean#L392) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 29 条 · 组织活动](条文补录1701.lean#L194) · [第 30 条 · 并列四项任务](条文补录1101.lean#L572) · [第 31 条 · 并列两项任务](条文补录1101.lean#L585) · [第 32 条 · 分项义务](条文补录301.lean#L381) · [第 33 条 · 阶段义务](条文补录501.lean#L145) · [第 34 条 · 禁止行为](条文补录001.lean#L762) · [第 37 条 · 分句条件义务](条文补录601.lean#L170) · [第 39 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 41 条 · 义务](行为规范001.lean#L356) · [第 42 条 · 义务](行为规范001.lean#L360) · [第 43 条 · 并列义务](条文补录401.lean#L405) · [第 44 条 · 会同办理](条文补录1201.lean#L234) · [第 45 条 · 义务](行为规范001.lean#L364) · [第 46 条 · 义务](行为规范001.lean#L368) · [第 47 条 · 法律法规转致](条文补录1001.lean#L169) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 49 条 · 罚款区间](数值规则.lean#L98) · [第 50 条 · 罚款区间](条文补录001.lean#L782) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 52 条 · 施行日](条文补录001.lean#L795) |
-| [常州市城市绿化条例](原文/常州市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5d4d80176d65af0fd010b) | 40 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 主体许可行为](条文补录901.lean#L64) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 11 条 · 数量上限](条文补录101.lean#L285) · [第 13 条 · 并列原则核对](条文补录1401.lean#L91) · [第 14 条 · 阶段义务](条文补录501.lean#L158) · [第 15 条 · 规定要求核对](条文补录1401.lean#L104) · [第 17 条 · 分句条件义务](条文补录601.lean#L196) · [第 18 条 · 并列三项任务](条文补录1101.lean#L598) · [第 20 条 · 禁止](行为规范001.lean#L375) · [第 21 条 · 禁止](行为规范001.lean#L379) · [第 22 条 · 条件义务](条文补录401.lean#L418) · [第 24 条 · 分项义务](条文补录301.lean#L403) · [第 26 条 · 列举情形之一](条文补录301.lean#L425) · [第 27 条 · 数量下限](条文补录101.lean#L299) · [第 28 条 · 工作日数余量](条文补录001.lean#L808) · [第 30 条 · 规定要求核对](条文补录1401.lean#L117) · [第 31 条 · 会同办理](条文补录1201.lean#L247) · [第 32 条 · 义务](行为规范001.lean#L383) · [第 33 条 · 法律法规转致](条文补录1001.lean#L208) · [第 34 条 · 罚款区间](数值规则.lean#L111) · [第 36 条 · 罚款区间](条文补录001.lean#L822) · [第 37 条 · 限期指令核对](条文补录2601.lean#L12) · [第 38 条 · 罚款区间](条文补录001.lean#L836) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L221) |
-| [常州市天目湖保护条例](原文/常州市天目湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca25a70017ca6b501eb0f6b) | 49 | [第 2 条 · 地域和事项](条文补录301.lean#L447) · [第 4 条 · 义务](行为规范001.lean#L390) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 制定编制主体](条文补录2201.lean#L90) · [第 7 条 · 鼓励事项](条文补录1501.lean#L194) · [第 14 条 · 义务](行为规范001.lean#L394) · [第 15 条 · 并列行为核对](条文补录2301.lean#L82) · [第 16 条 · 禁止行为](条文补录001.lean#L849) · [第 17 条 · 禁止行为](条文补录001.lean#L871) · [第 18 条 · 分项禁止](条文补录301.lean#L464) · [第 19 条 · 分句条件义务](条文补录601.lean#L209) · [第 20 条 · 义务](行为规范001.lean#L398) · [第 21 条 · 义务](行为规范001.lean#L402) · [第 23 条 · 义务](行为规范001.lean#L406) · [第 24 条 · 分句条件义务](条文补录601.lean#L222) · [第 25 条 · 义务](行为规范001.lean#L410) · [第 26 条 · 明示途径核对](条文补录2701.lean#L90) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L260) · [第 28 条 · 条件义务](条文补录401.lean#L431) · [第 30 条 · 义务](行为规范001.lean#L414) · [第 31 条 · 义务](行为规范001.lean#L418) · [第 32 条 · 义务](行为规范001.lean#L422) · [第 33 条 · 义务](行为规范001.lean#L426) · [第 34 条 · 义务](行为规范001.lean#L430) · [第 35 条 · 义务](行为规范001.lean#L434) · [第 37 条 · 及时办理](条文补录1201.lean#L273) · [第 38 条 · 分句条件义务](条文补录601.lean#L235) · [第 39 条 · 义务](行为规范001.lean#L438) · [第 40 条 · 罚款区间](数值规则.lean#L124) · [第 42 条 · 罚款区间](条文补录001.lean#L888) · [第 43 条 · 罚款区间](条文补录001.lean#L904) · [第 44 条 · 罚款区间](条文补录001.lean#L918) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L234) |
-| [常州市居家养老服务条例](原文/常州市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf29019541387a98234a) | 60 | [第 2 条 · 地域和事项](条文补录301.lean#L486) · [第 5 条 · 加强工作](条文补录1701.lean#L207) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 村居委员会职责](条文补录701.lean#L66) · [第 8 条 · 义务](行为规范001.lean#L445) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 12 条 · 义务](行为规范001.lean#L449) · [第 13 条 · 条件义务](条文补录401.lean#L444) · [第 15 条 · 条件禁止](条文补录401.lean#L457) · [第 17 条 · 禁止](行为规范001.lean#L453) · [第 18 条 · 义务](行为规范001.lean#L457) · [第 19 条 · 义务](行为规范001.lean#L461) · [第 20 条 · 义务](行为规范001.lean#L465) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 22 条 · 并列四项任务](条文补录1101.lean#L611) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 24 条 · 义务](行为规范001.lean#L469) · [第 25 条 · 义务](行为规范001.lean#L473) · [第 26 条 · 鼓励事项](条文补录1501.lean#L208) · [第 27 条 · 鼓励事项](条文补录1501.lean#L222) · [第 28 条 · 各级职责](条文补录701.lean#L79) · [第 29 条 · 义务](行为规范001.lean#L477) · [第 30 条 · 义务](行为规范001.lean#L481) · [第 31 条 · 并列三项任务](条文补录1101.lean#L624) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 34 条 · 义务](行为规范001.lean#L485) · [第 35 条 · 会同办理](条文补录1201.lean#L286) · [第 36 条 · 组织开展活动](条文补录1701.lean#L220) · [第 37 条 · 制定文件](条文补录1601.lean#L272) · [第 38 条 · 会同办理](条文补录1201.lean#L299) · [第 39 条 · 义务](行为规范001.lean#L489) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 41 条 · 义务](行为规范001.lean#L493) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 43 条 · 标准规范核对](条文补录1401.lean#L130) · [第 44 条 · 各级职责](条文补录701.lean#L92) · [第 46 条 · 并列两项任务](条文补录1101.lean#L637) · [第 47 条 · 鼓励事项](条文补录1501.lean#L236) · [第 48 条 · 并列两项任务](条文补录1101.lean#L650) · [第 49 条 · 并列三项任务](条文补录1101.lean#L663) · [第 50 条 · 义务](行为规范001.lean#L497) · [第 51 条 · 义务](行为规范001.lean#L501) · [第 52 条 · 义务](行为规范001.lean#L505) · [第 53 条 · 义务](行为规范001.lean#L509) · [第 54 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 55 条 · 法律法规转致](条文补录1001.lean#L247) · [第 56 条 · 罚款区间](条文补录001.lean#L931) · [第 57 条 · 罚款区间](数值规则.lean#L137) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 60 条 · 施行日](条文补录001.lean#L944) |
-| [常州市居民住宅区消防安全条例](原文/常州市居民住宅区消防安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee6abf4f5e41) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L503) · [第 4 条 · 村居委员会职责](条文补录701.lean#L105) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 8 条 · 义务](行为规范001.lean#L516) · [第 9 条 · 分项义务](条文补录301.lean#L520) · [第 13 条 · 条件义务](条文补录401.lean#L470) · [第 14 条 · 加强工作](条文补录1701.lean#L233) · [第 15 条 · 分句条件义务](条文补录601.lean#L274) · [第 16 条 · 分句条件义务](条文补录601.lean#L287) · [第 17 条 · 条件许可行为](条文补录901.lean#L77) · [第 18 条 · 义务](行为规范001.lean#L520) · [第 19 条 · 义务](行为规范001.lean#L524) · [第 21 条 · 义务](行为规范001.lean#L528) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 23 条 · 义务](行为规范001.lean#L532) · [第 24 条 · 义务](行为规范001.lean#L536) · [第 26 条 · 数量下限](条文补录101.lean#L310) · [第 27 条 · 周期办理](条文补录1201.lean#L312) · [第 28 条 · 分句条件义务](条文补录601.lean#L300) · [第 29 条 · 并列两项任务](条文补录1101.lean#L676) · [第 30 条 · 村居委员会职责](条文补录701.lean#L118) · [第 31 条 · 加强工作](条文补录1701.lean#L246) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 34 条 · 义务](行为规范001.lean#L540) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 38 条 · 并列四项任务](条文补录1101.lean#L689) · [第 39 条 · 义务](行为规范001.lean#L544) · [第 40 条 · 义务](行为规范001.lean#L548) · [第 41 条 · 村居委员会职责](条文补录701.lean#L131) · [第 42 条 · 条件义务](条文补录401.lean#L483) · [第 43 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 44 条 · 罚款区间](条文补录001.lean#L957) · [第 46 条 · 法律法规转致](条文补录1001.lean#L273) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L286) · [48](施行日期.lean#L1) |
-| [常州市文明行为促进条例](原文/常州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501919d71c4f7327f) | 37 | [第 2 条 · 地域和事项](条文补录301.lean#L544) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L311) · [第 5 条 · 清单职责适用](条文补录2001.lean#L55) · [第 6 条 · 村居委员会职责](条文补录701.lean#L144) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 并列义务](条文补录401.lean#L496) · [第 9 条 · 鼓励事项](条文补录1501.lean#L278) · [第 10 条 · 鼓励事项](条文补录1501.lean#L292) · [第 12 条 · 鼓励事项](条文补录1501.lean#L306) · [第 13 条 · 鼓励事项](条文补录1501.lean#L320) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 16 条 · 周期办理](条文补录1201.lean#L325) · [第 17 条 · 会同办理](条文补录1201.lean#L338) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 19 条 · 条件权利行使](条文补录901.lean#L90) · [第 20 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 22 条 · 鼓励事项](条文补录1501.lean#L334) · [第 23 条 · 义务](行为规范001.lean#L16) · [第 24 条 · 义务](行为规范001.lean#L20) · [第 25 条 · 义务](行为规范001.lean#L24) · [第 26 条 · 并列三项任务](条文补录1101.lean#L702) · [第 27 条 · 明示途径核对](条文补录2701.lean#L103) · [第 28 条 · 鼓励事项](条文补录1501.lean#L348) · [第 31 条 · 并列义务](条文补录401.lean#L509) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L299) |
-| [常州市新能源产业促进条例](原文/常州市新能源产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61bc1f965d58) | 54 | [第 4 条 · 加强工作](条文补录1701.lean#L259) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 义务](行为规范001.lean#L555) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L362) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L221) · [第 11 条 · 义务](行为规范001.lean#L559) · [第 12 条 · 义务](行为规范001.lean#L563) · [第 13 条 · 并列三项任务](条文补录1101.lean#L715) · [第 14 条 · 并列行为核对](条文补录2301.lean#L96) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 16 条 · 会同办理](条文补录1201.lean#L364) · [第 17 条 · 实施事项](条文补录1701.lean#L272) · [第 19 条 · 并列两项任务](条文补录1101.lean#L728) · [第 20 条 · 义务](行为规范001.lean#L567) · [第 21 条 · 并列两项任务](条文补录1101.lean#L741) · [第 22 条 · 义务](行为规范001.lean#L571) · [第 23 条 · 义务](行为规范001.lean#L575) · [第 24 条 · 结合特定情况办理](条文补录1801.lean#L142) · [第 25 条 · 并列三项任务](条文补录1101.lean#L754) · [第 26 条 · 义务](行为规范001.lean#L579) · [第 28 条 · 并列三项任务](条文补录1101.lean#L767) · [第 30 条 · 支持事项](条文补录1501.lean#L376) · [第 31 条 · 并列三项任务](条文补录1101.lean#L780) · [第 32 条 · 会同办理](条文补录1201.lean#L377) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 34 条 · 会同办理](条文补录1201.lean#L390) · [第 35 条 · 支持事项](条文补录1501.lean#L390) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 37 条 · 义务](行为规范001.lean#L583) · [第 38 条 · 鼓励事项](条文补录1501.lean#L404) · [第 39 条 · 分句条件义务](条文补录601.lean#L313) · [第 40 条 · 条件义务](条文补录401.lean#L522) · [第 42 条 · 会同办理](条文补录1201.lean#L403) · [第 44 条 · 并列三项任务](条文补录1101.lean#L793) · [第 46 条 · 并列三项任务](条文补录1101.lean#L806) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L337) · [第 48 条 · 义务](行为规范001.lean#L587) · [第 49 条 · 义务](行为规范001.lean#L591) · [第 50 条 · 加强工作](条文补录1701.lean#L285) · [第 51 条 · 并列五项任务](条文补录1101.lean#L819) · [第 52 条 · 加强工作](条文补录1701.lean#L298) · [第 54 条 · 施行日](条文补录001.lean#L970) |
-| [常州市旅游促进条例](原文/常州市旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0a695a90267e) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L561) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L350) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 加强工作](条文补录1701.lean#L311) · [第 10 条 · 规定要求核对](条文补录1401.lean#L143) · [第 11 条 · 制定文件](条文补录1601.lean#L363) · [第 12 条 · 并列五项任务](条文补录1101.lean#L832) · [第 13 条 · 制定文件](条文补录1601.lean#L376) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 15 条 · 并列两项任务](条文补录1101.lean#L845) · [第 16 条 · 并列两项任务](条文补录1101.lean#L858) · [第 17 条 · 并列两项任务](条文补录1101.lean#L871) · [第 18 条 · 并列两项任务](条文补录1101.lean#L884) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 20 条 · 并列两项任务](条文补录1101.lean#L897) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 24 条 · 并列两项任务](条文补录1101.lean#L910) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 26 条 · 规定要求核对](条文补录1401.lean#L156) · [第 29 条 · 组织活动](条文补录1701.lean#L324) · [第 30 条 · 义务](行为规范001.lean#L598) · [第 31 条 · 义务](行为规范001.lean#L602) · [第 32 条 · 义务](行为规范001.lean#L606) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L389) · [第 35 条 · 义务](行为规范001.lean#L610) · [第 36 条 · 义务](行为规范001.lean#L614) · [第 37 条 · 阶段义务](条文补录501.lean#L171) · [第 38 条 · 并列义务](条文补录401.lean#L535) · [第 41 条 · 并列义务](条文补录401.lean#L548) · [第 42 条 · 及时办理](条文补录1201.lean#L416) · [第 43 条 · 条件义务](条文补录401.lean#L561) · [第 44 条 · 禁止](行为规范001.lean#L618) · [第 45 条 · 义务](行为规范001.lean#L622) · [第 47 条 · 义务](行为规范001.lean#L626) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L402) · [第 49 条 · 义务](行为规范001.lean#L630) · [第 50 条 · 社会公开](条文补录1201.lean#L429) · [第 51 条 · 法律法规转致](条文补录1001.lean#L312) · [第 52 条 · 罚款区间](数值规则.lean#L150) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L325) |
-| [常州市水生态环境保护条例](原文/常州市水生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a083f8a4d303b0) | 60 | [第 4 条 · 鼓励事项](条文补录1501.lean#L418) · [第 6 条 · 鼓励事项](条文补录1501.lean#L432) · [第 7 条 · 并列两项任务](条文补录1101.lean#L923) · [第 8 条 · 各级职责](条文补录701.lean#L157) · [第 9 条 · 规定要求核对](条文补录1401.lean#L169) · [第 10 条 · 义务](行为规范001.lean#L31) · [第 13 条 · 义务](行为规范001.lean#L35) · [第 14 条 · 组织活动](条文补录1701.lean#L337) · [第 15 条 · 会同办理](条文补录1201.lean#L442) · [第 16 条 · 义务](行为规范001.lean#L39) · [第 17 条 · 并列两项任务](条文补录1101.lean#L936) · [第 18 条 · 并列两项任务](条文补录1101.lean#L949) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 20 条 · 义务](行为规范001.lean#L43) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 25 条 · 义务](行为规范001.lean#L47) · [第 26 条 · 分句条件义务](条文补录601.lean#L326) · [第 27 条 · 组织活动](条文补录1701.lean#L350) · [第 30 条 · 制定文件](条文补录1601.lean#L428) · [第 32 条 · 并列两项任务](条文补录1101.lean#L962) · [第 33 条 · 条件义务](条文补录401.lean#L574) · [第 34 条 · 义务](行为规范001.lean#L51) · [第 35 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 36 条 · 并列两项任务](条文补录1101.lean#L975) · [第 37 条 · 分句条件义务](条文补录601.lean#L339) · [第 38 条 · 制定文件](条文补录1601.lean#L441) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 40 条 · 条件义务](条文补录401.lean#L587) · [第 41 条 · 书面方式](条文补录1201.lean#L455) · [第 42 条 · 条件义务](条文补录401.lean#L600) · [第 44 条 · 及时办理](条文补录1201.lean#L468) · [第 45 条 · 并列两项任务](条文补录1101.lean#L988) · [第 46 条 · 健全或完善事项](条文补录1601.lean#L454) · [第 47 条 · 并列五项任务](条文补录1101.lean#L1001) · [第 48 条 · 编制文件](条文补录1601.lean#L467) · [第 50 条 · 分句条件义务](条文补录601.lean#L352) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L480) · [第 52 条 · 并列行为核对](条文补录2301.lean#L110) · [第 53 条 · 加强工作](条文补录1701.lean#L363) · [第 54 条 · 主体许可行为](条文补录901.lean#L103) · [第 55 条 · 阶段义务](条文补录501.lean#L184) · [第 56 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 57 条 · 法律法规转致](条文补录1001.lean#L338) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L351) |
-| [常州市河道保护管理条例](原文/常州市河道保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca41753ef55bb) | 48 | [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 加强工作](条文补录1701.lean#L376) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L378) · [第 8 条 · 组织实施主体](条文补录2201.lean#L103) · [第 9 条 · 分句条件义务](条文补录601.lean#L391) · [第 10 条 · 会同办理](条文补录1201.lean#L481) · [第 12 条 · 条件义务](条文补录401.lean#L613) · [第 15 条 · 义务](行为规范001.lean#L637) · [第 16 条 · 规划方案核对](条文补录1401.lean#L195) · [第 17 条 · 加强工作](条文补录1701.lean#L389) · [第 18 条 · 义务](行为规范001.lean#L641) · [第 19 条 · 义务](行为规范001.lean#L645) · [第 20 条 · 义务](行为规范001.lean#L649) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 23 条 · 会同办理](条文补录1201.lean#L494) · [第 24 条 · 义务](行为规范001.lean#L653) · [第 25 条 · 义务](行为规范001.lean#L657) · [第 26 条 · 义务](行为规范001.lean#L661) · [第 27 条 · 分句条件义务](条文补录601.lean#L404) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L493) · [第 29 条 · 及时办理](条文补录1201.lean#L507) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L417) · [第 31 条 · 义务](行为规范001.lean#L665) · [第 32 条 · 加强工作](条文补录1701.lean#L402) · [第 34 条 · 分句条件义务](条文补录601.lean#L430) · [第 35 条 · 条件义务](条文补录401.lean#L626) · [第 37 条 · 条件义务](条文补录401.lean#L639) · [第 38 条 · 分项义务](条文补录301.lean#L577) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L506) · [第 41 条 · 鼓励事项](条文补录1501.lean#L446) · [第 42 条 · 并列三项任务](条文补录1101.lean#L1014) · [第 43 条 · 义务](行为规范001.lean#L669) · [第 44 条 · 条件义务](条文补录401.lean#L652) · [第 45 条 · 法律法规转致](条文补录1001.lean#L364) · [第 46 条 · 罚款区间](数值规则.lean#L163) · [第 48 条 · 施行日](条文补录001.lean#L983) |
-| [常州市焦溪古镇保护条例](原文/常州市焦溪古镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c9401777f9062b80374) | 35 | [第 3 条 · 并列原则核对](条文补录1401.lean#L208) · [第 4 条 · 义务](行为规范001.lean#L676) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 7 条 · 义务](行为规范001.lean#L680) · [第 8 条 · 分句条件义务](条文补录601.lean#L443) · [第 14 条 · 义务](行为规范001.lean#L684) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 义务](行为规范001.lean#L688) · [第 19 条 · 条件义务](条文补录401.lean#L665) · [第 20 条 · 义务](行为规范001.lean#L692) · [第 21 条 · 义务](行为规范001.lean#L696) · [第 22 条 · 分句条件义务](条文补录601.lean#L456) · [第 24 条 · 分句条件义务](条文补录601.lean#L469) · [第 25 条 · 义务](行为规范001.lean#L700) · [第 26 条 · 许可条件与方式](条文补录2101.lean#L64) · [第 27 条 · 鼓励事项](条文补录1501.lean#L460) · [第 29 条 · 义务](行为规范001.lean#L704) · [第 30 条 · 规划方案核对](条文补录1401.lean#L221) · [第 31 条 · 法律法规转致](条文补录1001.lean#L377) · [第 32 条 · 罚款区间](数值规则.lean#L176) · [第 33 条 · 罚款区间](条文补录001.lean#L996) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L390) |
-| [常州市生活垃圾分类管理条例](原文/常州市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a083f969171eef) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L598) · [第 5 条 · 村居委员会职责](条文补录701.lean#L170) · [第 6 条 · 直接负责事项](条文补录801.lean#L206) · [第 7 条 · 义务](行为规范001.lean#L711) · [第 9 条 · 义务](行为规范001.lean#L715) · [第 10 条 · 会同办理](条文补录1201.lean#L520) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 12 条 · 会同办理](条文补录1201.lean#L533) · [第 13 条 · 并列公开核对](条文补录2301.lean#L124) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 15 条 · 条件许可行为](条文补录901.lean#L116) · [第 16 条 · 禁止](行为规范001.lean#L719) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 22 条 · 条件许可行为](条文补录901.lean#L129) · [第 23 条 · 组织实施主体](条文补录2201.lean#L116) · [第 24 条 · 并列行为核对](条文补录2301.lean#L138) · [第 27 条 · 义务](行为规范001.lean#L723) · [第 30 条 · 条件义务](条文补录401.lean#L678) · [第 31 条 · 提前量](条文补录101.lean#L322) · [第 32 条 · 义务](行为规范001.lean#L727) · [第 33 条 · 并列四项任务](条文补录1101.lean#L1027) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 36 条 · 并列三项任务](条文补录1101.lean#L1040) · [第 37 条 · 义务](行为规范001.lean#L731) · [第 38 条 · 义务](行为规范001.lean#L735) · [第 39 条 · 推动职责核对](条文补录2801.lean#L247) · [第 40 条 · 加强工作](条文补录1701.lean#L415) · [第 41 条 · 并列两项任务](条文补录1101.lean#L1053) · [第 42 条 · 义务](行为规范001.lean#L739) · [第 43 条 · 义务](行为规范001.lean#L743) · [第 45 条 · 制定文件](条文补录1601.lean#L519) · [第 46 条 · 明示途径核对](条文补录2701.lean#L116) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L532) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L545) · [第 49 条 · 义务](行为规范001.lean#L747) · [第 50 条 · 并列义务](条文补录401.lean#L691) · [第 53 条 · 法律法规转致](条文补录1001.lean#L403) · [第 54 条 · 罚款区间](数值规则.lean#L189) · [第 55 条 · 罚款区间](条文补录001.lean#L1009) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L416) |
-| [常州市电梯安全管理条例](原文/常州市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca25a70017ca6a7f72f0f08) | 61 | [第 2 条 · 地域和事项](条文补录301.lean#L615) · [第 4 条 · 加强工作](条文补录1701.lean#L428) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 义务](行为规范001.lean#L754) · [第 7 条 · 义务](行为规范001.lean#L758) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 10 条 · 清单义务适用](条文补录2001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L762) · [第 12 条 · 义务](行为规范001.lean#L766) · [第 15 条 · 并列原则核对](条文补录1401.lean#L234) · [第 16 条 · 制定编制主体](条文补录2201.lean#L129) · [第 19 条 · 日数余量](条文补录001.lean#L1023) · [第 20 条 · 义务](行为规范001.lean#L770) · [第 21 条 · 并列义务](条文补录401.lean#L704) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L246) · [第 23 条 · 条件义务](条文补录401.lean#L717) · [第 25 条 · 鼓励事项](条文补录1501.lean#L474) · [第 26 条 · 列举情形之一](条文补录301.lean#L633) · [第 29 条 · 分项禁止](条文补录301.lean#L654) · [第 30 条 · 数量下限](条文补录101.lean#L333) · [第 31 条 · 禁止](行为规范001.lean#L774) · [第 32 条 · 期限余量](数值规则.lean#L202) · [第 33 条 · 义务](行为规范001.lean#L778) · [第 34 条 · 任一情形](条文补录001.lean#L1047) · [第 35 条 · 日数余量](条文补录001.lean#L1063) · [第 36 条 · 义务](行为规范001.lean#L782) · [第 37 条 · 工作日数余量](条文补录001.lean#L1076) · [第 38 条 · 义务](行为规范001.lean#L786) · [第 39 条 · 义务](行为规范001.lean#L790) · [第 42 条 · 并列两项任务](条文补录1101.lean#L1066) · [第 43 条 · 义务](行为规范001.lean#L794) · [第 44 条 · 义务](行为规范001.lean#L798) · [第 45 条 · 分项义务](条文补录301.lean#L676) · [第 46 条 · 并列两项任务](条文补录1101.lean#L1079) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L558) · [第 48 条 · 义务](行为规范001.lean#L802) · [第 49 条 · 义务](行为规范001.lean#L806) · [第 50 条 · 立即办理](条文补录1201.lean#L546) · [第 52 条 · 立即办理](条文补录1201.lean#L559) · [第 53 条 · 义务](行为规范001.lean#L810) · [第 54 条 · 罚款区间](条文补录001.lean#L1091) · [第 55 条 · 罚款区间](条文补录001.lean#L1104) · [第 56 条 · 罚款区间](条文补录001.lean#L1117) · [第 57 条 · 罚款区间](条文补录001.lean#L1133) · [第 58 条 · 罚款区间](条文补录001.lean#L1146) · [第 59 条 · 罚款区间](条文补录001.lean#L1159) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L429) |
-| [常州市科技创新促进条例](原文/常州市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b30e71da18b9) | 76 | [第 4 条 · 加强工作](条文补录1701.lean#L441) · [第 5 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 阶段义务](条文补录501.lean#L197) · [第 10 条 · 并列两项任务](条文补录1101.lean#L1092) · [第 11 条 · 并列三项任务](条文补录1101.lean#L1105) · [第 12 条 · 支持事项](条文补录1501.lean#L488) · [第 13 条 · 义务](行为规范001.lean#L817) · [第 14 条 · 并列三项任务](条文补录1101.lean#L1118) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 16 条 · 会同办理](条文补录1201.lean#L572) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 19 条 · 健全或完善事项](条文补录1601.lean#L571) · [第 20 条 · 数量下限](条文补录101.lean#L355) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L584) · [第 24 条 · 建立与健全事项](条文补录1601.lean#L597) · [第 25 条 · 支持事项](条文补录1501.lean#L502) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 28 条 · 并列两项任务](条文补录1101.lean#L1131) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L610) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 38 条 · 义务](行为规范001.lean#L821) · [第 39 条 · 鼓励与支持事项](条文补录1501.lean#L516) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 42 条 · 健全或完善事项](条文补录1601.lean#L623) · [第 44 条 · 并列两项任务](条文补录1101.lean#L1144) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L636) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 47 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 49 条 · 加强工作](条文补录1701.lean#L454) · [第 50 条 · 并列两项任务](条文补录1101.lean#L1157) · [第 51 条 · 办理程度核对](条文补录2501.lean#L117) · [第 52 条 · 鼓励事项](条文补录1501.lean#L530) · [第 53 条 · 建立与健全事项](条文补录1601.lean#L649) · [第 54 条 · 支持事项](条文补录1501.lean#L544) · [第 55 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 59 条 · 并列两项任务](条文补录1101.lean#L1170) · [第 60 条 · 义务](行为规范001.lean#L825) · [第 61 条 · 义务](行为规范001.lean#L829) · [第 62 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 63 条 · 义务](行为规范001.lean#L833) · [第 64 条 · 鼓励事项](条文补录1501.lean#L558) · [第 65 条 · 并列三项任务](条文补录1101.lean#L1196) · [第 66 条 · 并列三项任务](条文补录1101.lean#L1209) · [第 67 条 · 会同办理](条文补录1201.lean#L585) · [第 68 条 · 并列三项任务](条文补录1101.lean#L1222) · [第 69 条 · 义务](行为规范001.lean#L837) · [第 70 条 · 义务](行为规范001.lean#L841) · [第 71 条 · 建立或设立事项](条文补录1601.lean#L675) · [第 73 条 · 会同办理](条文补录1201.lean#L598) · [第 74 条 · 建立或设立事项](条文补录1601.lean#L688) · [第 76 条 · 施行日](条文补录001.lean#L1172) |
-| [常州市租赁厂房安全管理规定](原文/常州市租赁厂房安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c40e3b971394) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L694) · [第 5 条 · 并列四项任务](条文补录1101.lean#L1235) · [第 6 条 · 直接负责事项](条文补录801.lean#L251) · [第 7 条 · 规定要求核对](条文补录1401.lean#L247) · [第 8 条 · 并列行为核对](条文补录2301.lean#L152) · [第 9 条 · 分句条件义务](条文补录601.lean#L482) · [第 10 条 · 日数余量](条文补录001.lean#L1185) · [第 11 条 · 义务](行为规范001.lean#L848) · [第 12 条 · 分句条件义务](条文补录601.lean#L495) · [第 14 条 · 义务](行为规范001.lean#L852) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L701) · [第 16 条 · 义务](行为规范001.lean#L856) · [第 17 条 · 义务](行为规范001.lean#L860) · [第 18 条 · 及时办理](条文补录1201.lean#L611) · [第 19 条 · 罚款区间](数值规则.lean#L216) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 21 条 · 义务](行为规范001.lean#L864) · [第 22 条 · 施行日](条文补录001.lean#L1198) |
-| [常州市网络餐饮服务食品安全管理若干规定](原文/常州市网络餐饮服务食品安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca41b98003b7a) | 16 | [第 3 条 · 日数余量](条文补录001.lean#L1211) · [第 4 条 · 条件义务](条文补录401.lean#L730) · [第 5 条 · 分句条件义务](条文补录601.lean#L508) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 9 条 · 主体许可行为](条文补录901.lean#L142) · [第 10 条 · 罚款区间](数值规则.lean#L231) · [第 11 条 · 数量下限](条文补录101.lean#L369) · [第 12 条 · 义务](行为规范001.lean#L871) · [第 13 条 · 义务](行为规范001.lean#L875) · [第 14 条 · 义务](行为规范001.lean#L879) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L521) · [第 16 条 · 施行日](条文补录001.lean#L1224) |
-| [常州市轨道交通条例](原文/常州市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501919d6df12f3272) | 59 | [第 2 条 · 地域和事项](条文补录301.lean#L711) · [第 3 条 · 并列原则核对](条文补录1401.lean#L260) · [第 4 条 · 义务](行为规范001.lean#L886) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 8 条 · 衔接关系核对](条文补录2701.lean#L168) · [第 9 条 · 分句条件义务](条文补录601.lean#L534) · [第 10 条 · 工作日数余量](条文补录001.lean#L1237) · [第 14 条 · 条件禁止](条文补录401.lean#L743) · [第 15 条 · 分句条件义务](条文补录601.lean#L547) · [第 17 条 · 办理管理主体](条文补录2201.lean#L142) · [第 19 条 · 阶段义务](条文补录501.lean#L210) · [第 20 条 · 工作日数余量](条文补录001.lean#L1252) · [第 21 条 · 制定文件](条文补录1601.lean#L714) · [第 23 条 · 义务](行为规范001.lean#L890) · [第 24 条 · 条件义务](条文补录401.lean#L756) · [第 25 条 · 义务](行为规范001.lean#L894) · [第 26 条 · 义务](行为规范001.lean#L898) · [第 27 条 · 义务](行为规范001.lean#L902) · [第 28 条 · 义务](行为规范001.lean#L906) · [第 29 条 · 清单义务适用](条文补录2001.lean#L83) · [第 31 条 · 义务](行为规范001.lean#L910) · [第 32 条 · 制定编制主体](条文补录2201.lean#L155) · [第 33 条 · 条件义务](条文补录401.lean#L769) · [第 37 条 · 工作日数余量](条文补录001.lean#L1273) · [第 38 条 · 义务](行为规范001.lean#L914) · [第 39 条 · 义务](行为规范001.lean#L918) · [第 40 条 · 并列两项任务](条文补录1101.lean#L1248) · [第 42 条 · 禁止行为](条文补录001.lean#L1286) · [第 44 条 · 并列义务](条文补录401.lean#L782) · [第 45 条 · 义务](行为规范001.lean#L922) · [第 46 条 · 及时办理](条文补录1201.lean#L624) · [第 47 条 · 义务](行为规范001.lean#L926) · [第 48 条 · 义务](行为规范001.lean#L930) · [第 49 条 · 罚款区间](条文补录001.lean#L1306) · [第 50 条 · 罚款区间](条文补录001.lean#L1323) · [第 52 条 · 罚款区间](数值规则.lean#L246) · [第 53 条 · 罚款上限](条文补录101.lean#L383) · [第 54 条 · 罚款上限](条文补录101.lean#L394) · [第 55 条 · 罚款上限](条文补录101.lean#L406) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L455) |
-| [常州市道路交通安全条例](原文/常州市道路交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc0e46aa705e4) | 66 | [第 4 条 · 并列六项任务](条文补录1101.lean#L1261) · [第 5 条 · 职责分工事项](条文补录801.lean#L281) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L727) · [第 8 条 · 并列行为核对](条文补录2301.lean#L166) · [第 10 条 · 编制文件](条文补录1601.lean#L740) · [第 12 条 · 条件义务](条文补录401.lean#L795) · [第 13 条 · 禁止](行为规范001.lean#L937) · [第 15 条 · 提前量](条文补录101.lean#L418) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 17 条 · 分项义务](条文补录301.lean#L728) · [第 18 条 · 义务](行为规范001.lean#L941) · [第 19 条 · 日数余量](条文补录001.lean#L1342) · [第 21 条 · 分项义务](条文补录301.lean#L747) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 24 条 · 鼓励事项](条文补录1501.lean#L572) · [第 25 条 · 鼓励事项](条文补录1501.lean#L586) · [第 26 条 · 义务与禁止](条文补录601.lean#L560) · [第 27 条 · 分项义务](条文补录301.lean#L770) · [第 28 条 · 并列四项任务](条文补录1101.lean#L1274) · [第 29 条 · 条件义务](条文补录401.lean#L808) · [第 30 条 · 未满周岁](条文补录101.lean#L429) · [第 32 条 · 分项义务](条文补录301.lean#L792) · [第 33 条 · 分项义务](条文补录301.lean#L819) · [第 34 条 · 分项义务](条文补录301.lean#L841) · [第 40 条 · 两项禁止](条文补录601.lean#L573) · [第 42 条 · 条件义务](条文补录401.lean#L821) · [第 43 条 · 并列原则核对](条文补录1401.lean#L273) · [第 44 条 · 加强工作](条文补录1701.lean#L467) · [第 45 条 · 义务](行为规范001.lean#L945) · [第 46 条 · 加强工作](条文补录1701.lean#L480) · [第 47 条 · 义务](行为规范001.lean#L949) · [第 49 条 · 任一情形](条文补录001.lean#L1355) · [第 50 条 · 任一情形](条文补录001.lean#L1373) · [第 51 条 · 主体权利行使](条文补录901.lean#L155) · [第 54 条 · 建立或设立事项](条文补录1601.lean#L753) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 61 条 · 罚款区间](数值规则.lean#L262) · [第 63 条 · 任一情形](条文补录001.lean#L1396) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L481) |
-| [常州市锡剧保护传承条例](原文/常州市锡剧保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a56c146132fbb) | 28 | [第 2 条 · 地域和事项](条文补录301.lean#L863) · [第 5 条 · 鼓励事项](条文补录1501.lean#L600) · [第 6 条 · 直接负责事项](条文补录801.lean#L296) · [第 7 条 · 鼓励事项](条文补录1501.lean#L614) · [第 8 条 · 支持事项](条文补录1501.lean#L628) · [第 10 条 · 义务](行为规范001.lean#L956) · [第 12 条 · 并列四项任务](条文补录1101.lean#L1287) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L766) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 16 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 17 条 · 会同办理](条文补录1201.lean#L637) · [第 18 条 · 并列五项任务](条文补录1101.lean#L1313) · [第 19 条 · 并列两项任务](条文补录1101.lean#L1326) · [第 20 条 · 鼓励事项](条文补录1501.lean#L642) · [第 21 条 · 并列义务](条文补录401.lean#L834) · [第 22 条 · 办理程度核对](条文补录2501.lean#L130) · [第 23 条 · 周期办理](条文补录1201.lean#L650) · [第 24 条 · 推进职责核对](条文补录2801.lean#L260) · [第 26 条 · 支持事项](条文补录1501.lean#L656) · [第 27 条 · 义务](行为规范001.lean#L960) · [第 28 条 · 施行日](条文补录001.lean#L1413) |
+| [常州市租赁厂房安全管理规定](原文/常州市租赁厂房安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c40e3b971394) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L694) · [4](常州市租赁厂房安全管理规定.lean#L11) · [第 5 条 · 并列四项任务](条文补录1101.lean#L1235) · [第 6 条 · 直接负责事项](条文补录801.lean#L251) · [第 7 条 · 规定要求核对](条文补录1401.lean#L247) · [第 8 条 · 并列行为核对](条文补录2301.lean#L152) · [第 9 条 · 分句条件义务](条文补录601.lean#L482) · [第 10 条 · 日数余量](条文补录001.lean#L1185) · [第 11 条 · 义务](行为规范001.lean#L848) · [第 12 条 · 分句条件义务](条文补录601.lean#L495) · [13](常州市租赁厂房安全管理规定.lean#L34) · [第 14 条 · 义务](行为规范001.lean#L852) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L701) · [第 16 条 · 义务](行为规范001.lean#L856) · [第 17 条 · 义务](行为规范001.lean#L860) · [第 18 条 · 及时办理](条文补录1201.lean#L611) · [第 19 条 · 罚款区间](数值规则.lean#L216) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 21 条 · 义务](行为规范001.lean#L864) · [第 22 条 · 施行日](条文补录001.lean#L1198) |
+| [常州市网络餐饮服务食品安全管理若干规定](原文/常州市网络餐饮服务食品安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca41b98003b7a) | 16 | [2](常州市网络餐饮服务食品安全管理若干规定.lean#L11) · [第 3 条 · 日数余量](条文补录001.lean#L1211) · [第 4 条 · 条件义务](条文补录401.lean#L730) · [第 5 条 · 分句条件义务](条文补录601.lean#L508) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L155) · [8](常州市网络餐饮服务食品安全管理若干规定.lean#L35) · [第 9 条 · 主体许可行为](条文补录901.lean#L142) · [第 10 条 · 罚款区间](数值规则.lean#L231) · [第 11 条 · 数量下限](条文补录101.lean#L369) · [第 12 条 · 义务](行为规范001.lean#L871) · [第 13 条 · 义务](行为规范001.lean#L875) · [第 14 条 · 义务](行为规范001.lean#L879) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L521) · [第 16 条 · 施行日](条文补录001.lean#L1224) |
+| [常州市轨道交通条例](原文/常州市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501919d6df12f3272) | 59 | [第 2 条 · 地域和事项](条文补录301.lean#L711) · [第 3 条 · 并列原则核对](条文补录1401.lean#L260) · [第 4 条 · 义务](行为规范001.lean#L886) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 8 条 · 衔接关系核对](条文补录2701.lean#L168) · [第 9 条 · 分句条件义务](条文补录601.lean#L534) · [第 10 条 · 工作日数余量](条文补录001.lean#L1237) · [12](常州市轨道交通条例.lean#L11) · [第 14 条 · 条件禁止](条文补录401.lean#L743) · [第 15 条 · 分句条件义务](条文补录601.lean#L547) · [第 17 条 · 办理管理主体](条文补录2201.lean#L142) · [第 19 条 · 阶段义务](条文补录501.lean#L210) · [第 20 条 · 工作日数余量](条文补录001.lean#L1252) · [第 21 条 · 制定文件](条文补录1601.lean#L714) · [第 23 条 · 义务](行为规范001.lean#L890) · [第 24 条 · 条件义务](条文补录401.lean#L756) · [第 25 条 · 义务](行为规范001.lean#L894) · [第 26 条 · 义务](行为规范001.lean#L898) · [第 27 条 · 义务](行为规范001.lean#L902) · [第 28 条 · 义务](行为规范001.lean#L906) · [第 29 条 · 清单义务适用](条文补录2001.lean#L83) · [第 31 条 · 义务](行为规范001.lean#L910) · [第 32 条 · 制定编制主体](条文补录2201.lean#L155) · [第 33 条 · 条件义务](条文补录401.lean#L769) · [35](常州市轨道交通条例.lean#L27) · [第 37 条 · 工作日数余量](条文补录001.lean#L1273) · [第 38 条 · 义务](行为规范001.lean#L914) · [第 39 条 · 义务](行为规范001.lean#L918) · [第 40 条 · 并列两项任务](条文补录1101.lean#L1248) · [第 42 条 · 禁止行为](条文补录001.lean#L1286) · [第 44 条 · 并列义务](条文补录401.lean#L782) · [第 45 条 · 义务](行为规范001.lean#L922) · [第 46 条 · 及时办理](条文补录1201.lean#L624) · [第 47 条 · 义务](行为规范001.lean#L926) · [第 48 条 · 义务](行为规范001.lean#L930) · [第 49 条 · 罚款区间](条文补录001.lean#L1306) · [第 50 条 · 罚款区间](条文补录001.lean#L1323) · [第 52 条 · 罚款区间](数值规则.lean#L246) · [第 53 条 · 罚款上限](条文补录101.lean#L383) · [第 54 条 · 罚款上限](条文补录101.lean#L394) · [第 55 条 · 罚款上限](条文补录101.lean#L406) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L455) |
+| [常州市道路交通安全条例](原文/常州市道路交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc0e46aa705e4) | 66 | [第 4 条 · 并列六项任务](条文补录1101.lean#L1261) · [第 5 条 · 职责分工事项](条文补录801.lean#L281) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L727) · [第 8 条 · 并列行为核对](条文补录2301.lean#L166) · [第 10 条 · 编制文件](条文补录1601.lean#L740) · [第 12 条 · 条件义务](条文补录401.lean#L795) · [第 13 条 · 禁止](行为规范001.lean#L937) · [第 15 条 · 提前量](条文补录101.lean#L418) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 17 条 · 分项义务](条文补录301.lean#L728) · [第 18 条 · 义务](行为规范001.lean#L941) · [第 19 条 · 日数余量](条文补录001.lean#L1342) · [20](常州市道路交通安全条例.lean#L11) · [第 21 条 · 分项义务](条文补录301.lean#L747) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 24 条 · 鼓励事项](条文补录1501.lean#L572) · [第 25 条 · 鼓励事项](条文补录1501.lean#L586) · [第 26 条 · 义务与禁止](条文补录601.lean#L560) · [第 27 条 · 分项义务](条文补录301.lean#L770) · [第 28 条 · 并列四项任务](条文补录1101.lean#L1274) · [第 29 条 · 条件义务](条文补录401.lean#L808) · [第 30 条 · 未满周岁](条文补录101.lean#L429) · [第 32 条 · 分项义务](条文补录301.lean#L792) · [第 33 条 · 分项义务](条文补录301.lean#L819) · [第 34 条 · 分项义务](条文补录301.lean#L841) · [37](常州市道路交通安全条例.lean#L33) · [第 40 条 · 两项禁止](条文补录601.lean#L573) · [第 42 条 · 条件义务](条文补录401.lean#L821) · [第 43 条 · 并列原则核对](条文补录1401.lean#L273) · [第 44 条 · 加强工作](条文补录1701.lean#L467) · [第 45 条 · 义务](行为规范001.lean#L945) · [第 46 条 · 加强工作](条文补录1701.lean#L480) · [第 47 条 · 义务](行为规范001.lean#L949) · [第 49 条 · 任一情形](条文补录001.lean#L1355) · [第 50 条 · 任一情形](条文补录001.lean#L1373) · [第 51 条 · 主体权利行使](条文补录901.lean#L155) · [第 54 条 · 建立或设立事项](条文补录1601.lean#L753) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 61 条 · 罚款区间](数值规则.lean#L262) · [第 63 条 · 任一情形](条文补录001.lean#L1396) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L481) |
+| [常州市锡剧保护传承条例](原文/常州市锡剧保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a56c146132fbb) | 28 | [第 2 条 · 地域和事项](条文补录301.lean#L863) · [4](常州市锡剧保护传承条例.lean#L11) · [第 5 条 · 鼓励事项](条文补录1501.lean#L600) · [第 6 条 · 直接负责事项](条文补录801.lean#L296) · [第 7 条 · 鼓励事项](条文补录1501.lean#L614) · [第 8 条 · 支持事项](条文补录1501.lean#L628) · [第 10 条 · 义务](行为规范001.lean#L956) · [11](常州市锡剧保护传承条例.lean#L44) · [第 12 条 · 并列四项任务](条文补录1101.lean#L1287) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L766) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 16 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 17 条 · 会同办理](条文补录1201.lean#L637) · [第 18 条 · 并列五项任务](条文补录1101.lean#L1313) · [第 19 条 · 并列两项任务](条文补录1101.lean#L1326) · [第 20 条 · 鼓励事项](条文补录1501.lean#L642) · [第 21 条 · 并列义务](条文补录401.lean#L834) · [第 22 条 · 办理程度核对](条文补录2501.lean#L130) · [第 23 条 · 周期办理](条文补录1201.lean#L650) · [第 24 条 · 推进职责核对](条文补录2801.lean#L260) · [第 26 条 · 支持事项](条文补录1501.lean#L656) · [第 27 条 · 义务](行为规范001.lean#L960) · [第 28 条 · 施行日](条文补录001.lean#L1413) |

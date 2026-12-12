@@ -1,0 +1,25 @@
+{
+  "title": "徐州市公共体育设施条例",
+  "authority": "徐州市人民代表大会常务委员会",
+  "version": "索引公布日 2014-07-31",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc4f380c9f",
+  "total": 23,
+  "articles": [
+    {
+      "number": 10,
+      "part": "配套建设三个阶段的同步要求",
+      "rule": "配套公共体育设施须与主体工程同时设计、同时施工、同时投入使用。",
+      "claim": "三项同步条件必须同时成立。",
+      "theorem": "LocalLaw.«江苏省».«徐州市».«徐州市公共体育设施条例».supportingFacilityRequiresAllStagesSynchronized",
+      "text": "第十条　配套建设的公共体育设施应当与主体工程同时设计、同时施工、同时投入使用。"
+    },
+    {
+      "number": 16,
+      "part": "内部体育设施开放的前提",
+      "rule": "相关单位在不影响工作、教学和生产秩序的前提下，应为内部体育设施向社会开放创造条件。",
+      "claim": "在适用单位范围内，任一秩序受到影响即不满足该项义务的前提。",
+      "theorem": "LocalLaw.«江苏省».«徐州市».«徐州市公共体育设施条例».internalFacilityOpeningPreconditions",
+      "text": "第十六条　机关、学校、社会团体以及其他企事业单位的内部体育设施应当在不影响工作、教学、生产秩序的前提下创造条件向社会开放。"
+    }
+  ]
+}
