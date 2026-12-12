@@ -12,18 +12,20 @@ BAD_PREFIX = re.compile(r'^(?:但|并|且|否则|或者|以及|同时|然而|因
 BAD_ACTOR = re.compile(r'^(?:因|经|向|由|在|对|从|对于|按照|依据|需要|相关的|通过|申请办理|要求|除|委托|负责|接受|取得|未|根据|经由|为了|报请|通知|其他的)|督促|责令|建议|要求|责成|规定|、等')
 BAD_ACTION = re.compile(r'^(?:再|亦|仍|不再|无需|另有|依照其|由其|适用前|从其|除|不予|可以|免于|且)|的除外|除外|不得|另行规定|按照该|按照其|本款|下列|规定的除外')
 
-def guarded(text):
+def guarded(text, timed=False):
     x = re.sub(r'[\s\u200b\ufeff]', '', text.split('　',1)[1])
     if len(x)>1050 or not x.endswith('。') or SKIP.search(x) or FILTER.search(x) or AVOID.search(x):
         return
-    if '的，' not in x or any(v in x for v in ('/-','-/','http','```','\ufffd')):
+    if (not timed and '的，' not in x) or any(v in x for v in ('/-','-/','http','```','\ufffd')):
         return
     for part in x.split('。')[:-1]:
         q = part+'。'
-        m = BODY.fullmatch(q)
+        m = (PHASE if timed else BODY).fullmatch(q)
         if not m or x.count(q)!=1:
             continue
         cond,actor,word,action = m.groups()
+        if timed and (not phase_ok(cond,word) or '前条' in q or '前述' in q):
+            continue
         if BAD_PREFIX.match(cond) or STOP.search(cond+actor) or STOP.search(action) or BAD_ACTION.search(action):
             continue
         if actor and (not ACTOR.fullmatch(actor) or BAD_ACTOR.search(actor)):
@@ -32,6 +34,9 @@ def guarded(text):
             continue
         if any(a.count('（')!=a.count('）') or a.count('《')!=a.count('》') for a in (cond,actor,action)):
             continue
+        if timed:
+            label = '批准或同意等前提' if cond.startswith('未经') else ('阶段禁止' if word=='不得' else '阶段义务')
+            return [label,q,[len(cond),len(actor)]]
         return ['条件禁止' if word=='不得' else '条件义务',q,[len(cond),len(actor)]]
 
 PAIR = re.compile(r'([^，；。！？：]{2,40})(应当|必须)([^，；。！？：]{2,68})，并(?:且)?([^，；。！？：]{2,68})。')
@@ -60,8 +65,23 @@ def pair(text):
         return ['并列义务',q,[len(actor),len(a),len(b)]]
 
 
+PHASE = re.compile(r'([^，；。！？：]{4,90})，([^，；。！？：]{0,28}?)(应当|必须|不得)([^，；。！？：]{2,96})。')
+MORE = {'阶段义务','阶段禁止','批准或同意等前提'}
+KINDS.update(MORE)
+
+
+def phase_ok(cond, word):
+    if cond.startswith('未经'):
+        return word=='不得' and cond.endswith(('许可','批准','同意','授权','核准','审查同意','审查批准'))
+    if re.search('及时$|临时$|小时$|同时$|当时$|平时$|目前$|以前$|以后$|前后$|期间内$|日前$|月前$|年前$|天前$|工作日后$|至今|事前$|事后$|日后$|[0-9一二三四五六七八九十]+时$|本规定施行|本条例施行|本办法施行|[前后]者|情况下|除.{0,20}外|届时$',cond):
+        return False
+    if cond.endswith(('时','前','后','期间','过程中')):
+        return True
+    return cond.startswith('在') and cond.endswith(('活动中','工作中','程序中','管理中','会议中','服务中'))
+
+
 def select(text):
-    return guarded(text) or pair(text)
+    return guarded(text) or pair(text) or guarded(text, True)
 
 
 INTRO = '''import LocalLaw.Conditional
@@ -86,8 +106,8 @@ def render_clause(tag, kind, quote):
         a,word,b,c=PAIR.fullmatch(quote).groups()
         variant,expected='both','.aligned, .opposed, .opposed'
     else:
-        a,b,word,c=BODY.fullmatch(quote).groups()
-        if kind=='条件义务':
+        a,b,word,c=(PHASE if kind in MORE else BODY).fullmatch(quote).groups()
+        if kind in ('条件义务','阶段义务'):
             variant,expected='duty','.aligned, .opposed, .aligned'
         else:
             variant,expected='ban','.opposed, .aligned, .opposed'
