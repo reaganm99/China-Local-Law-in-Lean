@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **19 件**。其中 19 件合计 **687 条**，0 件条数待核。已开始 7 件，含 108 条规则和 3 条施行日。
+候选 **19 件**。其中 19 件合计 **687 条**，0 件条数待核。已开始 18 件，含 130 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,589 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [昌吉回族自治州优质农产品生产条例](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017a9f81fc601ebd)
+
+索引公布日 2021-06-29，施行日 2021-07-01。
+
+> 第六条　自治州、县（市）农业农村、林业和草原主管部门应当与市场监督、生态环境、自然资源、水利等主管部门建立联席会议制度，定期召开会议，研究解决优质农产品生产中的相关问题。
+
+[第 6 条 · 部门联席会议制度 · 查看 Lean 形式化](昌吉回族自治州优质农产品生产条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部门联席会议制度。自治州、县（市）主管部门须与相关主管部门建立联席会议制度、定期开会并研究解决相关问题。 -/
+def article6CoordinationSatisfied (jointSystem regularMeetings addressesIssues : Bool) : Bool :=
+  jointSystem && regularMeetings && addressesIssues
+
+theorem regular_meetings_required (regular : Bool) :
+    article6CoordinationSatisfied true regular true = regular := by
+  simp [article6CoordinationSatisfied]
+
+example : article6CoordinationSatisfied true true true = true := by decide
+example : article6CoordinationSatisfied true false true = false := by decide
+```
+
+</details>
+
+> 第七条　任何单位和个人都有权对优质农产品生产中的违法行为进行劝阻、投诉和举报。
+> 农业农村、林业和草原主管部门应当公布举报电话、投诉网站等，接受举报、投诉，并及时进行处理。
+
+[第 7 条 · 违法行为举报、投诉渠道及处理 · 查看 Lean 形式化](昌吉回族自治州优质农产品生产条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法行为举报、投诉渠道及处理。主管部门须公布举报电话、投诉网站等，接受举报、投诉并及时处理。 -/
+def article7IntakeSatisfied (channelsPublished reportsAccepted complaintsAccepted
+    handledPromptly : Bool) : Bool :=
+  channelsPublished && reportsAccepted && complaintsAccepted && handledPromptly
+
+theorem intake_requires_timely_handling (prompt : Bool) :
+    article7IntakeSatisfied true true true prompt = prompt := by
+  simp [article7IntakeSatisfied]
+
+example : article7IntakeSatisfied true true true true = true := by decide
+example : article7IntakeSatisfied true true true false = false := by decide
+example : article7IntakeSatisfied true true false true = false := by decide
+```
+
+</details>
+
+### [昌吉回族自治州促进农作物种子产业发展条例](https://flk.npc.gov.cn/detail?id=ff8081819150415e019155a273b30c67)
+
+索引公布日 2024-06-28，施行日 2024-07-01。
+
+> 第九条　州、县（市）农业农村主管部门应当公布制种合同范本，引导农作物种子生产企业与农户、村民委员会、集体经济组织或者其他组织签订规范的制种合同。
+
+[第 9 条 · 州、县（市）农业农村主管部门的合同规范工作 · 查看 Lean 形式化](昌吉回族自治州促进农作物种子产业发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州、县（市）农业农村主管部门的合同规范工作。农业农村主管部门应公布合同范本，并引导企业与农户、村民委员会、集体经济组织或其他组织签订规范合同。 -/
+def article9ContractDuties (templatePublished signingGuidanceGiven : Bool) : Bool :=
+  templatePublished && signingGuidanceGiven
+
+theorem article9_publication_still_requires_guidance (signingGuidanceGiven : Bool) :
+    article9ContractDuties true signingGuidanceGiven = true ↔ signingGuidanceGiven = true := by
+  cases signingGuidanceGiven <;> decide
+
+example : article9ContractDuties true true = true := by decide
+example : article9ContractDuties true false = false := by decide
+```
+
+</details>
+
+> 第十一条　农作物种子生产经营者依法自愿参加种子行业协会。
+> 鼓励种子行业协会为成员和行业发展提供信息交流、技术培训、信用建设、市场营销和咨询等服务，按年度开展行业信用评价，评价结果应当向社会公布。
+> 种子行业协会应当维护成员合法权益，加强行业自律管理。
+
+[第 11 条 · 种子行业协会的成员权益和行业自律义务 · 查看 Lean 形式化](昌吉回族自治州促进农作物种子产业发展条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 种子行业协会的成员权益和行业自律义务。行业协会应当维护成员合法权益，并加强行业自律管理。 -/
+def article11AssociationDuties (memberRightsProtected selfRegulationStrengthened : Bool) : Bool :=
+  memberRightsProtected && selfRegulationStrengthened
+
+theorem article11_self_regulation_still_requires_member_protection (memberRightsProtected : Bool) :
+    article11AssociationDuties memberRightsProtected true = true ↔ memberRightsProtected = true := by
+  cases memberRightsProtected <;> decide
+
+example : article11AssociationDuties true true = true := by decide
+example : article11AssociationDuties false true = false := by decide
+```
+
+</details>
+
+### [昌吉回族自治州全域旅游促进条例](https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc)
+
+索引公布日 2021-04-30，施行日 2021-05-01。
+
+> 第十四条　自治州、县（市）人民政府和园区管理机构应当建立规划督查、评估机制，依照法定程序，委托第三方对全域旅游发展规划的实施情况每两年进行一次评估，评估结果报告本级人大常委会。
+
+[第 14 条 · 受委托的规划实施评估及报告 · 查看 Lean 形式化](昌吉回族自治州全域旅游促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 受委托的规划实施评估及报告。法定程序下委托第三方，每两年评估一次，结果报本级人大常委会。 -/
+def periodicPlanReview
+    (years : Nat) (statutoryProcess thirdParty reportedToStandingCommittee : Bool) : Bool :=
+  (years == 2) && statutoryProcess && thirdParty && reportedToStandingCommittee
+
+theorem wrongIntervalFailsReview (years : Nat) (procedure thirdParty reported : Bool)
+    (h : years ≠ 2) : periodicPlanReview years procedure thirdParty reported = false := by
+  simp [periodicPlanReview, h]
+
+example : periodicPlanReview 2 true true true = true := by decide
+example : periodicPlanReview 2 true false true = false := by decide
+```
+
+</details>
+
+> 第三十五条　国有景区（点）门票价格实行政府定价和指导价。景区（点）应当在醒目位置公布门票价格。鼓励实行门票抵值景区（点）内区域消费、淡季免费开放。
+> 景区（点）内不得设置另行收取门票的游览场所和区域。
+
+[第 35 条 · 门票价格公布、另行收费与国有景区价格管理 · 查看 Lean 形式化](昌吉回族自治州全域旅游促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 门票价格公布、另行收费与国有景区价格管理。景区须醒目公布门票价格，不得设另收门票的游览区域；国有景区还适用政府定价和指导价制度。 -/
+def ticketRequirements
+    (publiclyVisible separateTicketArea stateOwned governmentPricingRegime : Bool) : Bool :=
+  publiclyVisible && !separateTicketArea && (!stateOwned || governmentPricingRegime)
+
+theorem separateTicketAreaFails (stateOwned governmentPricingRegime : Bool) :
+    ticketRequirements true true stateOwned governmentPricingRegime = false := by
+  simp [ticketRequirements]
+
+example : ticketRequirements true false true true = true := by decide
+example : ticketRequirements true false true false = false := by decide
+```
+
+</details>
+
+### [昌吉回族自治州地下水保护管理条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a6ec9261538ae)
+
+索引公布日 2023-08-28，施行日 2023-09-01。
+
+> 第四条　州、县（市）人民政府应当将地下水保护和管理纳入本级国民经济和社会发展规划，所需经费列入本级财政预算。
+
+[第 4 条 · 州、县（市）人民政府 · 查看 Lean 形式化](昌吉回族自治州地下水保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州、县（市）人民政府。地下水保护和管理应纳入本级国民经济和社会发展规划，所需经费应列入本级财政预算 -/
+def groundwaterPlanningCompliance (inLocalPlan inLocalBudget : Bool) : Prop :=
+  inLocalPlan = true ∧ inLocalBudget = true
+
+theorem groundwaterBudgetRequired (inLocalPlan inLocalBudget : Bool)
+    (h : groundwaterPlanningCompliance inLocalPlan inLocalBudget) :
+    inLocalBudget = true :=
+  h.2
+
+example : groundwaterPlanningCompliance true true := by
+  unfold groundwaterPlanningCompliance
+  decide
+
+example : ¬ groundwaterPlanningCompliance true false := by
+  unfold groundwaterPlanningCompliance
+  decide
+```
+
+</details>
+
+> 第十一条　县（市）人民政府水行政主管部门应当根据自治区地下水取水总量控制指标、地下水水位控制指标以及地下水需求量和用水结构，制定本行政区域内年度用水总量控制方案和地下水水位控制目标，经本级人民政府批准并报上一级人民政府水行政主管部门备案后组织实施。
+
+[第 11 条 · 县（市）年度用水总量控制方案和地下水水位控制目标的实施前程序 · 查看 Lean 形式化](昌吉回族自治州地下水保护管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县（市）年度用水总量控制方案和地下水水位控制目标的实施前程序。实施前须经本级人民政府批准并向上一级人民政府水行政主管部门备案 -/
+def waterControlProcedureComplete (localApproval filedWithSuperiorWaterAuthority : Bool) : Prop :=
+  localApproval = true ∧ filedWithSuperiorWaterAuthority = true
+
+theorem approvedAndFiledBeforeImplementation (approval filing : Bool)
+    (h : waterControlProcedureComplete approval filing) :
+    approval = true ∧ filing = true :=
+  h
+
+example : waterControlProcedureComplete true true := by
+  unfold waterControlProcedureComplete
+  decide
+
+example : ¬ waterControlProcedureComplete true false := by
+  unfold waterControlProcedureComplete
+  decide
+```
+
+</details>
+
+### [昌吉回族自治州城乡人居环境绿化条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff)
+
+索引公布日 2019-12-20，施行日 2020-01-01。
+
+> 第二十七条　县（市）人民政府应当按照上一年度城乡人居环境绿化设施量和绿化养护定额，安排下一年度公共绿化的养护经费，养护经费应当专款专用。
+> 县（市）人民政府应当根据行政村管护工作量，配备一到两名林木管护员。林木管护员由县（市）林业和草原主管部门管理，管护员工资从养护经费中列支。
+
+[第 27 条 · 县（市）公共绿化养护经费与行政村管护员配备 · 查看 Lean 形式化](昌吉回族自治州城乡人居环境绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县（市）公共绿化养护经费与行政村管护员配备。次年经费按上年设施量和养护定额安排，专款专用；按村管护工作量配备一至两人，工资从养护经费列支。 -/
+def villageMaintenanceCompliant (usesPreviousYearFacilityCount usesMaintenanceQuota
+    earmarked wagesFromMaintenanceFunds : Bool) (staffCount : Nat) : Prop :=
+  usesPreviousYearFacilityCount = true ∧ usesMaintenanceQuota = true ∧
+    earmarked = true ∧ wagesFromMaintenanceFunds = true ∧ 1 ≤ staffCount ∧ staffCount ≤ 2
+
+theorem staffingCannotExceedTwo (staffCount : Nat)
+    (h : villageMaintenanceCompliant true true true true staffCount) : staffCount ≤ 2 :=
+  h.2.2.2.2.2
+
+example : villageMaintenanceCompliant true true true true 2 := by unfold villageMaintenanceCompliant; decide
+example : ¬ villageMaintenanceCompliant true true true true 3 := by unfold villageMaintenanceCompliant; decide
+```
+
+</details>
+
+> 第三十二条　任何单位和个人不得擅自占用城市绿地。
+> 临时占用城市绿地的期限不得超过一年。因特殊原因确需继续临时占用绿地的，应当提前一个月办理延长临时占用绿地的审批手续，延长时间不得超过一年。占用期满后，应当按照规定期限恢复绿化原状。
+
+[第 32 条 · 通常情形下城市绿地临时占用及其延长 · 查看 Lean 形式化](昌吉回族自治州城乡人居环境绿化条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 通常情形下城市绿地临时占用及其延长。初次临时占用最长一年；延长须有特殊原因且确需继续，提前一个月办理审批手续，延长最长一年。 -/
+def temporaryGreenSpaceExtensionCompliant (specialReason continuedNeed
+    filedAtLeastOneMonthBefore : Bool) (initialMonths extendedMonths : Nat) : Prop :=
+  specialReason = true ∧ continuedNeed = true ∧ filedAtLeastOneMonthBefore = true ∧
+    initialMonths ≤ 12 ∧ extendedMonths ≤ 12
+
+theorem extensionOverOneYearFails (initialMonths extendedMonths : Nat)
+    (h : 12 < extendedMonths) :
+    ¬ temporaryGreenSpaceExtensionCompliant true true true initialMonths extendedMonths := by
+  intro compliant
+  exact (Nat.not_le_of_lt h) compliant.2.2.2.2
+
+example : temporaryGreenSpaceExtensionCompliant true true true 12 12 := by unfold temporaryGreenSpaceExtensionCompliant; decide
+example : ¬ temporaryGreenSpaceExtensionCompliant true true false 6 3 := by unfold temporaryGreenSpaceExtensionCompliant; decide
+```
+
+</details>
+
+### [昌吉回族自治州城乡容貌和环境卫生治理条例](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a)
+
+索引公布日 2023-06-27，施行日 2023-07-01。
+
+> 第三十七条　县（市）城乡容貌和环境卫生主管部门和其他有关主管部门、乡（镇）人民政府、街道办事处应当建立城乡容貌和环境卫生投诉处理机制，设立并公布举报信箱、投诉电话和其他联系方式，及时查处影响城乡容貌和环境卫生的行为。
+> 对损害城乡容貌和环境卫生行为的投诉，自受理投诉之日起三十个工作日内将处理意见答复投诉人。
+
+[第 37 条 · 第二款规定的投诉处理意见答复 · 查看 Lean 形式化](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款规定的投诉处理意见答复。对损害城乡容貌和环境卫生行为的投诉，受理后应在三十个工作日内将处理意见答复投诉人。 -/
+def complaintReplyMet (sentOpinionToComplainant : Bool) (workingDaysAfterAcceptance : Nat) :
+    Prop :=
+  sentOpinionToComplainant = true ∧ workingDaysAfterAcceptance ≤ 30
+
+theorem complaintReplyWithinThirtyWorkingDays {sent : Bool} {days : Nat}
+    (h : complaintReplyMet sent days) : days ≤ 30 :=
+  h.2
+
+example : complaintReplyMet true 30 := by unfold complaintReplyMet; decide
+
+example : ¬ complaintReplyMet true 31 := by unfold complaintReplyMet; decide
+```
+
+</details>
+
+> 第四十条　违反本条例第十五条第三款规定的，由城乡容貌和环境卫生主管部门或者其委托的组织责令改正；拒不改正的，处以两百元以上五百元以下罚款。
+
+[第 40 条 · 违反第十五条第三款且拒不改正的罚款 · 查看 Lean 形式化](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反第十五条第三款且拒不改正的罚款。违反第十五条第三款规定的，先责令改正；拒不改正的，罚款二百元至五百元，含上下限。 -/
+def marketFineApplicable
+    (violatesMarketRule orderedToCorrect refusesCorrection : Bool) (yuan : Nat) : Prop :=
+  violatesMarketRule = true ∧ orderedToCorrect = true ∧ refusesCorrection = true ∧
+    200 ≤ yuan ∧ yuan ≤ 500
+
+theorem marketFineRequiresRefusalAfterOrder {violation order refusal : Bool} {yuan : Nat}
+    (h : marketFineApplicable violation order refusal yuan) :
+    order = true ∧ refusal = true :=
+  ⟨h.2.1, h.2.2.1⟩
+
+example : marketFineApplicable true true true 200 := by unfold marketFineApplicable; decide
+
+example : ¬ marketFineApplicable true true false 500 := by unfold marketFineApplicable; decide
+
+example : ¬ marketFineApplicable true true true 501 := by unfold marketFineApplicable; decide
+```
+
+</details>
+
+### [昌吉回族自治州居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197cefa52d847d7)
+
+索引公布日 2025-06-30，施行日 2025-07-01。
+
+> 第十二条　州、县（市）人民政府应当落实新建居住区人均用地不少于0.1平方米的标准配套建设养老服务设施，并保障同步规划、同步建设、同步验收、同步交付。
+> 州、县（市）自然资源、住房和城乡建设部门在并联审查建设方案、联合验收时应当通知民政部门参与。
+
+[第 12 条 · 新建居住区养老设施配建 · 查看 Lean 形式化](昌吉回族自治州居家养老服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建居住区养老设施配建。按人均不少于0.1平方米配建，并同步规划、建设、验收、交付。面积以十分之一平方米计。 -/
+def facilityProvision (residents areaTenths : Nat)
+    (plan build inspect handover : Bool) : Bool :=
+  decide (residents ≤ areaTenths) && plan && build && inspect && handover
+
+theorem minimumAreaWithAllMilestones (residents : Nat) :
+    facilityProvision residents residents true true true true = true := by
+  simp [facilityProvision]
+
+example : facilityProvision 100 99 true true true true = false := by decide
+example : facilityProvision 100 110 true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　州、县（市）人民政府应当将居家养老服务事业所需经费列入本级财政预算，建立与老年人口增长和居家养老服务发展需求相适应的财政投入机制。州级留成的福利彩票公益金用于养老服务的占比不得低于55%。
+> 居家养老服务机构依法享受税收优惠政策，用电、用水、用气、用热以及电视、电话、宽带网络等按照国家和自治区有关居民生活类价格执行。
+
+[第 15 条 · 州级留成福利彩票公益金用途比例 · 查看 Lean 形式化](昌吉回族自治州居家养老服务条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州级留成福利彩票公益金用途比例。用于养老服务的占比不得低于55%。以同一单位的金额交叉相乘。 -/
+def meetsLotteryShare (retained elderServices : Nat) : Bool :=
+  decide (55 * retained ≤ 100 * elderServices)
+
+theorem lotteryShareInclusiveThreshold (units : Nat) :
+    meetsLotteryShare (100 * units) (55 * units) = true := by
+  simp [meetsLotteryShare, Nat.mul_left_comm]
+
+example : meetsLotteryShare 100 54 = false := by decide
+example : meetsLotteryShare 200 111 = true := by decide
+```
+
+</details>
+
+### [昌吉回族自治州居民燃气安全管理条例](https://flk.npc.gov.cn/detail?id=ff808181994cc0f401994ce8da1200b4)
+
+索引公布日 2025-09-01，施行日 2025-09-01。
+
+> 第七条　燃气经营企业应当履行法律、法规规定的安全生产管理职责，承担居民燃气安全生产主体责任，依法与居民用户签订书面供用气合同，明确双方权利义务和违约责任。
+
+[第 7 条 · 居民供用气合同 · 查看 Lean 形式化](昌吉回族自治州居民燃气安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民供用气合同。仅刻画依法签订书面合同，并明确双方权利义务和违约责任。 -/
+def residentialGasContractRequirements (signedWritten rightsAndDuties breachLiability : Bool) : Bool :=
+  signedWritten && rightsAndDuties && breachLiability
+
+theorem missingBreachTermsFails (signedWritten rightsAndDuties : Bool) :
+    residentialGasContractRequirements signedWritten rightsAndDuties false = false := by
+  cases signedWritten <;> cases rightsAndDuties <;> rfl
+
+example : residentialGasContractRequirements true true true = true := rfl
+example : residentialGasContractRequirements false true true = false := rfl
+```
+
+</details>
+
+> 第十五条　居民用户有权就燃气收费、经营服务质量等向州、县（市）人民政府市场监管部门、燃气管理部门以及相关部门投诉。
+> 燃气管理部门对用户投诉应当自接到投诉之日起七个工作日内予以答复；涉及燃气安全的，应当立即处理。
+
+[第 15 条 · 燃气收费与服务投诉答复 · 查看 Lean 形式化](昌吉回族自治州居民燃气安全管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 燃气收费与服务投诉答复。仅刻画燃气管理部门对一般用户投诉的七个工作日答复期限，从接到投诉起计。 -/
+def ordinaryComplaintReplyTimely (elapsedWorkingDays : Nat) : Prop :=
+  elapsedWorkingDays ≤ 7
+
+theorem seventhWorkingDayTimely : ordinaryComplaintReplyTimely 7 := by unfold ordinaryComplaintReplyTimely; decide
+
+example : ordinaryComplaintReplyTimely 5 := by unfold ordinaryComplaintReplyTimely; decide
+example : ¬ ordinaryComplaintReplyTimely 8 := by unfold ordinaryComplaintReplyTimely; decide
+```
+
+</details>
+
+### [昌吉回族自治州平安建设促进条例](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53)
+
+索引公布日 2024-08-29，施行日 2024-09-01。
+
+> 第十六条　州、县（市）人民政府及相关部门应当完善社会矛盾纠纷多元预防调处化解机制，聚焦源头预防、排查梳理、前端调处、实质解纷、后期修复等重点环节，实施矛盾纠纷全周期管理。
+> 司法行政部门应当推进公共法律服务、信访接待与矛盾纠纷调处机构职能整合，拓展律师、公证、司法鉴定、仲裁、人民调解、法律援助等法律服务资源融合，通过一站式公共法律服务推动矛盾纠纷源头化解，为平安建设提供法律服务保障。
+
+[第 16 条 · 第二款公共法律服务行政职责 · 查看 Lean 形式化](昌吉回族自治州平安建设促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款公共法律服务行政职责。司法行政部门应推进三类机构职能整合并拓展法律服务资源融合。 -/
+def legalServiceMeasures (legalServices petitionReception disputeResolution resourceIntegration : Bool) : Bool :=
+  legalServices && petitionReception && disputeResolution && resourceIntegration
+
+theorem missingIntegrationPreventsCompliance (legalServices petitionReception disputeResolution resources : Bool)
+    (h : legalServices = false ∨ petitionReception = false ∨ disputeResolution = false) :
+    legalServiceMeasures legalServices petitionReception disputeResolution resources = false := by
+  rcases h with h | h | h <;> simp [legalServiceMeasures, h]
+
+example : legalServiceMeasures true true true true = true := by decide
+example : legalServiceMeasures true false true true = false := by decide
+```
+
+</details>
+
+> 第十八条　州、县（市）人民政府及相关部门应当加强信访问题源头治理，建立健全信访重大问题协调处理、信息预警、应急处置、研判分析、督查督办等工作制度，推进信访预防、受理、办理、监督追责、维护秩序法治化，依法维护人民群众合法权益。
+> 信访部门应当畅通和规范公民诉求表达、权益保障渠道，引导公民依法采用信息网络、书信、电话、传真、走访等形式合理表达诉求。
+
+[第 18 条 · 第二款信访部门诉求表达与权益保障渠道 · 查看 Lean 形式化](昌吉回族自治州平安建设促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款信访部门诉求表达与权益保障渠道。信访部门应畅通和规范公民诉求表达、权益保障渠道，并引导公民依法合理表达诉求。 -/
+def petitionDepartmentMeasures (expressionOpen expressionRegulated rightsOpen rightsRegulated guidance : Bool) : Bool :=
+  expressionOpen && expressionRegulated && rightsOpen && rightsRegulated && guidance
+
+theorem guidanceCannotReplaceChannels (expressionOpen expressionRegulated rightsOpen rightsRegulated : Bool)
+    (h : expressionOpen = false ∨ expressionRegulated = false ∨ rightsOpen = false ∨ rightsRegulated = false) :
+    petitionDepartmentMeasures expressionOpen expressionRegulated rightsOpen rightsRegulated true = false := by
+  rcases h with h | h | h | h <;> simp [petitionDepartmentMeasures, h]
+
+example : petitionDepartmentMeasures true true true true true = true := by decide
+example : petitionDepartmentMeasures true true false true true = false := by decide
+```
+
+</details>
+
+### [昌吉回族自治州煤矿安全智能化建设促进条例](https://flk.npc.gov.cn/detail?id=ff80818191504445019155ae984d0ab6)
+
+索引公布日 2024-06-28，施行日 2024-07-01。
+
+> 第四条　州、县（市）人民政府，准东经济技术开发区管委会应当建立协调联动机制，推进解决煤矿安全智能化建设重大问题，督促相关部门履行监督管理职责，鼓励开展煤矿安全智能化建设产学研交流活动，促进自主可控的装备、软件、系统集成示范应用。
+
+[第 4 条 · 州县政府及开发区管委会的部门协调 · 查看 Lean 形式化](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州县政府及开发区管委会的部门协调。有关人民政府和准东经济技术开发区管委会应建立协调联动机制，推动解决重大建设问题，并督促相关部门履行监管职责。 -/
+def CoordinationDutiesSatisfied (mechanism issueResolutionPrompt departmentOversight : Prop) : Prop :=
+  mechanism ∧ issueResolutionPrompt ∧ departmentOversight
+
+theorem coordinationIncludesDepartmentOversight
+    (mechanism issueResolutionPrompt departmentOversight : Prop)
+    (compliance : CoordinationDutiesSatisfied mechanism issueResolutionPrompt departmentOversight) :
+    departmentOversight :=
+  compliance.2.2
+
+example : CoordinationDutiesSatisfied True True True := ⟨trivial, trivial, trivial⟩
+example : ¬ CoordinationDutiesSatisfied True True False := fun h => h.2.2
+```
+
+</details>
+
+> 第六条　煤矿企业应当加强对安全智能化建设工作的管理，建立健全配套制度，确定安全智能化建设目标和任务，保障智能化项目建设及运行维护资金，落实安全智能化建设主体责任。
+
+[第 6 条 · 企业的智能化项目经费保障 · 查看 Lean 形式化](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业的智能化项目经费保障。煤矿企业须保障项目建设资金和运行维护资金。 -/
+def ProjectFundingSatisfied (constructionFunds operationAndMaintenanceFunds : Prop) : Prop :=
+  constructionFunds ∧ operationAndMaintenanceFunds
+
+theorem fundingIncludesOperationAndMaintenance
+    (constructionFunds operationAndMaintenanceFunds : Prop)
+    (compliance : ProjectFundingSatisfied constructionFunds operationAndMaintenanceFunds) :
+    operationAndMaintenanceFunds :=
+  compliance.2
+
+example : ProjectFundingSatisfied True True := ⟨trivial, trivial⟩
+example : ¬ ProjectFundingSatisfied True False := fun h => h.2
+```
+
+</details>
+
+### [江布拉克景区保护管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95)
+
+索引公布日 2018-10-24，施行日 2019-01-01。
+
+> 第八条　景区专项保护规划或详细规划由奇台县人民政府组织编制，经自治州人民政府批准后实施。
+> 专项保护规划或详细规划应当纳入城乡规划进行管理。
+> 依法批准的专项保护规划或详细规划不得擅自改变。
+
+[第 8 条 · 景区专项保护规划或详细规划的编制与实施 · 查看 Lean 形式化](江布拉克景区保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景区专项保护规划或详细规划的编制与实施。由奇台县人民政府组织编制，经自治州人民政府批准后实施 -/
+def planningProcedureComplete (preparedByCounty approvedByPrefecture : Bool) : Bool :=
+  preparedByCounty && approvedByPrefecture
+
+theorem countyPreparationWithoutPrefectureApprovalInsufficient
+    (preparedByCounty : Bool) :
+    planningProcedureComplete preparedByCounty false = false := by
+  cases preparedByCounty <;> rfl
+
+example : planningProcedureComplete true true = true := rfl
+example : planningProcedureComplete false true = false := rfl
+example : planningProcedureComplete true false = false := rfl
+```
+
+</details>
+
+> 第十七条　公民、法人或者其他组织在景区内开展有关活动依法应当取得行政许可的，可以直接向景区管委会提出申请，由景区管委会转送有关主管部门审批。
+
+[第 17 条 · 景区内依法须取得行政许可的活动 · 查看 Lean 形式化](江布拉克景区保护管理条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景区内依法须取得行政许可的活动。申请人可直接向景区管委会申请，由管委会转送有关主管部门审批 -/
+def committeeForwardingRequired (inScenicArea permitRequired filedWithCommittee : Bool) : Bool :=
+  inScenicArea && permitRequired && filedWithCommittee
+
+theorem directApplicationForInScenicAreaPermitTriggersForwarding
+    (inScenicArea permitRequired filedWithCommittee : Bool)
+    (hArea : inScenicArea = true) (hPermit : permitRequired = true)
+    (hFiled : filedWithCommittee = true) :
+    committeeForwardingRequired inScenicArea permitRequired filedWithCommittee = true := by
+  simp [committeeForwardingRequired, hArea, hPermit, hFiled]
+
+example : committeeForwardingRequired true true true = true := rfl
+example : committeeForwardingRequired true false true = false := rfl
+example : committeeForwardingRequired true true false = false := rfl
+```
+
+</details>
+
 ### [昌吉回族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a9dc11ce562a)
 
 索引公布日 2026-10-30。
@@ -75,21 +658,21 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [昌吉回族自治州人民代表大会及其常务委员会立法条例](原文/昌吉回族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d24b6256773c) | 68 | [第 8 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 日数余量](条文补录001.lean#L14) · [第 24 条 · 分句条件义务](条文补录601.lean#L14) · [第 25 条 · 分句条件义务](条文补录601.lean#L27) · [第 31 条 · 条件义务](条文补录401.lean#L15) · [第 32 条 · 过半数](条文补录101.lean#L26) · [第 33 条 · 阶段义务](条文补录501.lean#L15) · [第 36 条 · 分句条件义务](条文补录601.lean#L40) · [39](昌吉回族自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 45 条 · 日数余量](条文补录001.lean#L27) · [第 49 条 · 日数余量](条文补录001.lean#L40) · [第 54 条 · 主体许可行为](条文补录901.lean#L25) · [第 60 条 · 及时办理](条文补录1201.lean#L13) · [第 61 条 · 分句条件义务](条文补录601.lean#L53) · [第 62 条 · 条件许可行为](条文补录901.lean#L38) · [第 63 条 · 义务](行为规范001.lean#L16) · [第 64 条 · 日数余量](条文补录001.lean#L54) · [第 65 条 · 义务](行为规范001.lean#L20) |
+| [昌吉回族自治州优质农产品生产条例](原文/昌吉回族自治州优质农产品生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017a9f81fc601ebd) | 24 | [6](昌吉回族自治州优质农产品生产条例.lean#L11) · [7](昌吉回族自治州优质农产品生产条例.lean#L26) |
+| [昌吉回族自治州促进农作物种子产业发展条例](原文/昌吉回族自治州促进农作物种子产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e019155a273b30c67) | 22 | [9](昌吉回族自治州促进农作物种子产业发展条例.lean#L11) · [11](昌吉回族自治州促进农作物种子产业发展条例.lean#L26) |
+| [昌吉回族自治州全域旅游促进条例](原文/昌吉回族自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc) | 58 | [14](昌吉回族自治州全域旅游促进条例.lean#L11) · [35](昌吉回族自治州全域旅游促进条例.lean#L27) |
+| [昌吉回族自治州地下水保护管理条例](原文/昌吉回族自治州地下水保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a6ec9261538ae) | 24 | [4](昌吉回族自治州地下水保护管理条例.lean#L11) · [11](昌吉回族自治州地下水保护管理条例.lean#L32) |
+| [昌吉回族自治州城乡人居环境绿化条例](原文/昌吉回族自治州城乡人居环境绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff) | 43 | [27](昌吉回族自治州城乡人居环境绿化条例.lean#L11) · [32](昌吉回族自治州城乡人居环境绿化条例.lean#L29) |
+| [昌吉回族自治州城乡容貌和环境卫生治理条例](原文/昌吉回族自治州城乡容貌和环境卫生治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a) | 46 | [37](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L11) · [40](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L29) |
+| [昌吉回族自治州居家养老服务条例](原文/昌吉回族自治州居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197cefa52d847d7) | 27 | [12](昌吉回族自治州居家养老服务条例.lean#L11) · [15](昌吉回族自治州居家养老服务条例.lean#L28) |
+| [昌吉回族自治州居民燃气安全管理条例](原文/昌吉回族自治州居民燃气安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0f401994ce8da1200b4) | 23 | [7](昌吉回族自治州居民燃气安全管理条例.lean#L11) · [15](昌吉回族自治州居民燃气安全管理条例.lean#L26) |
+| [昌吉回族自治州平安建设促进条例](原文/昌吉回族自治州平安建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53) | 25 | [16](昌吉回族自治州平安建设促进条例.lean#L11) · [18](昌吉回族自治州平安建设促进条例.lean#L28) |
+| [昌吉回族自治州煤矿安全智能化建设促进条例](原文/昌吉回族自治州煤矿安全智能化建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019155ae984d0ab6) | 17 | [4](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L11) · [6](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L28) |
+| [江布拉克景区保护管理条例](原文/江布拉克景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95) | 27 | [8](江布拉克景区保护管理条例.lean#L11) · [17](江布拉克景区保护管理条例.lean#L30) |
 | [昌吉回族自治州人民代表大会议事规则](原文/昌吉回族自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188321ae1018842f2c4042544) | 83 | [第 5 条 · 义务](行为规范001.lean#L27) · [第 8 条 · 比例下限](条文补录101.lean#L39) · [第 15 条 · 过半数](条文补录101.lean#L52) · [第 17 条 · 过半数](条文补录101.lean#L68) · [第 19 条 · 过半数](条文补录101.lean#L95) · [第 24 条 · 义务](行为规范001.lean#L31) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 31 条 · 义务](行为规范001.lean#L35) · [第 37 条 · 主体许可行为](条文补录901.lean#L51) · [第 39 条 · 主体权利行使](条文补录901.lean#L64) · [第 40 条 · 并列义务](条文补录401.lean#L41) · [第 41 条 · 及时办理](条文补录1201.lean#L26) · [第 44 条 · 阶段义务](条文补录501.lean#L28) · [第 45 条 · 阶段义务](条文补录501.lean#L41) · [第 52 条 · 数量下限](条文补录101.lean#L110) · [第 65 条 · 分句条件义务](条文补录601.lean#L66) · [第 68 条 · 主体许可行为](条文补录901.lean#L77) · [第 69 条 · 条件义务](条文补录401.lean#L54) · [第 70 条 · 义务](行为规范001.lean#L39) · [第 75 条 · 过半数](条文补录101.lean#L122) · [第 78 条 · 过半数](条文补录101.lean#L136) · [第 81 条 · 及时办理](条文补录1201.lean#L39) · [第 83 条 · 施行日](条文补录001.lean#L67) |
 | [昌吉回族自治州全民参与公益活动条例](原文/昌吉回族自治州全民参与公益活动条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9b0b4087bc5) | 33 | [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L46) · [第 10 条 · 职责分工事项](条文补录801.lean#L11) · [第 14 条 · 分句条件义务](条文补录601.lean#L79) · [第 15 条 · 任一情形](条文补录001.lean#L80) · [第 18 条 · 普遍禁止](条文补录701.lean#L14) · [第 19 条 · 普遍禁止](条文补录701.lean#L27) · [第 20 条 · 主体许可行为](条文补录901.lean#L90) · [第 22 条 · 义务](行为规范001.lean#L50) · [第 23 条 · 义务](行为规范001.lean#L54) · [第 24 条 · 义务](行为规范001.lean#L58) · [第 26 条 · 义务](行为规范001.lean#L62) · [第 27 条 · 鼓励事项](条文补录1501.lean#L40) · [第 28 条 · 义务](行为规范001.lean#L66) · [第 29 条 · 鼓励事项](条文补录1501.lean#L54) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 33 条 · 施行日](条文补录001.lean#L98) |
 | [昌吉回族自治州北庭故城遗址保护条例](原文/昌吉回族自治州北庭故城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d2450c95770a) | 27 | [第 4 条 · 并列三项任务](条文补录1101.lean#L13) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L73) · [第 10 条 · 义务](行为规范001.lean#L77) · [第 14 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 鼓励事项](条文补录1501.lean#L82) · [第 20 条 · 义务](行为规范001.lean#L81) · [第 21 条 · 义务](行为规范001.lean#L85) · [第 24 条 · 罚款区间](数值规则.lean#L11) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L26) |
 | [昌吉回族自治州城乡规划条例](原文/昌吉回族自治州城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612826db9c697e) | 58 | [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 10 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 分项义务](条文补录301.lean#L36) · [第 15 条 · 日数余量](条文补录001.lean#L111) · [第 16 条 · 日数余量](条文补录001.lean#L125) · [第 17 条 · 分句条件义务](条文补录601.lean#L92) · [第 18 条 · 义务](行为规范001.lean#L92) · [第 19 条 · 条件义务](条文补录401.lean#L67) · [第 21 条 · 周期办理](条文补录1201.lean#L52) · [第 24 条 · 阶段义务](条文补录501.lean#L54) · [第 29 条 · 分句条件义务](条文补录601.lean#L105) · [第 31 条 · 条件义务](条文补录401.lean#L80) · [第 32 条 · 期限余量](数值规则.lean#L24) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 34 条 · 阶段义务](条文补录501.lean#L67) · [第 35 条 · 义务](行为规范001.lean#L96) · [第 36 条 · 任一情形](条文补录001.lean#L140) · [第 38 条 · 条件义务](条文补录401.lean#L93) · [第 39 条 · 阶段义务](条文补录501.lean#L80) · [第 40 条 · 义务](行为规范001.lean#L100) · [第 41 条 · 主体许可行为](条文补录901.lean#L103) · [第 42 条 · 条件许可行为](条文补录901.lean#L116) · [第 43 条 · 分句条件义务](条文补录601.lean#L131) · [第 48 条 · 数量下限](条文补录101.lean#L150) · [第 49 条 · 倍数罚款](条文补录101.lean#L161) · [第 53 条 · 倍数罚款](条文补录101.lean#L175) |
 | [昌吉回族自治州天山天池风景名胜区保护管理条例](原文/昌吉回族自治州天山天池风景名胜区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a33235825305) | 29 | [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 分项义务](条文补录301.lean#L59) · [第 8 条 · 规划方案核对](条文补录1401.lean#L26) · [第 9 条 · 鼓励事项](条文补录1501.lean#L96) · [第 12 条 · 规划方案核对](条文补录1401.lean#L39) · [第 13 条 · 及时办理](条文补录1201.lean#L65) · [第 14 条 · 义务](行为规范001.lean#L107) · [第 17 条 · 鼓励事项](条文补录1501.lean#L110) · [第 21 条 · 禁止行为](条文补录001.lean#L156) · [第 24 条 · 并列两项任务](条文补录1101.lean#L26) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) |
 | [昌吉回族自治州文明行为促进条例](原文/昌吉回族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a9dc11ce562a) | 28 | [28](施行日期.lean#L1) |
-| [昌吉回族自治州优质农产品生产条例](原文/昌吉回族自治州优质农产品生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017a9f81fc601ebd) | 24 | — |
-| [昌吉回族自治州促进农作物种子产业发展条例](原文/昌吉回族自治州促进农作物种子产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e019155a273b30c67) | 22 | — |
-| [昌吉回族自治州全域旅游促进条例](原文/昌吉回族自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc) | 58 | — |
-| [昌吉回族自治州地下水保护管理条例](原文/昌吉回族自治州地下水保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a6ec9261538ae) | 24 | — |
-| [昌吉回族自治州城乡人居环境绿化条例](原文/昌吉回族自治州城乡人居环境绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff) | 43 | — |
-| [昌吉回族自治州城乡容貌和环境卫生治理条例](原文/昌吉回族自治州城乡容貌和环境卫生治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a) | 46 | — |
 | [昌吉回族自治州居住区公共服务配套设施建设管理条例](原文/昌吉回族自治州居住区公共服务配套设施建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0a101994cdd545d0091) | 25 | — |
-| [昌吉回族自治州居家养老服务条例](原文/昌吉回族自治州居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197cefa52d847d7) | 27 | — |
-| [昌吉回族自治州居民燃气安全管理条例](原文/昌吉回族自治州居民燃气安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0f401994ce8da1200b4) | 23 | — |
-| [昌吉回族自治州平安建设促进条例](原文/昌吉回族自治州平安建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53) | 25 | — |
-| [昌吉回族自治州煤矿安全智能化建设促进条例](原文/昌吉回族自治州煤矿安全智能化建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019155ae984d0ab6) | 17 | — |
-| [江布拉克景区保护管理条例](原文/江布拉克景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95) | 27 | — |

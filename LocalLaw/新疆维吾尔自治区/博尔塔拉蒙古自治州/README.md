@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **437 条**，0 件条数待核。已开始 4 件，含 42 条规则和 3 条施行日。
+候选 **12 件**。其中 12 件合计 **437 条**，0 件条数待核。已开始 12 件，含 59 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -44,6 +44,435 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [博尔塔拉蒙古自治州人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f3aa973782e91)
+
+索引公布日 2026-06-17，施行日 2026-07-01。
+
+> 第十一条　常务委员会举行会议的七日前，常务委员会办事机构应当将开会日期、地点、建议会议议程等事项，通知常务委员会组成人员以及列席人员；临时召集的会议，可以临时通知。
+> 地方性法规草案、具有法规性质的决议、决定草案及起草说明、审议结果的报告和相关资料，常务委员会办事机构应当在举行会议的五日前发送常务委员会组成人员。
+
+[第 11 条 · 第一款的开会通知期限 · 查看 Lean 形式化](博尔塔拉蒙古自治州人民代表大会常务委员会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的开会通知期限。通常应在举行会议的七日前通知，临时召集的会议可临时通知。 -/
+def MeetingNoticeTimely (speciallyConvened : Bool) (daysInAdvance : Nat) : Prop :=
+  speciallyConvened = true ∨ 7 ≤ daysInAdvance
+
+theorem ordinary_notice_below_seven_fails (daysInAdvance : Nat)
+    (h : daysInAdvance < 7) : ¬ MeetingNoticeTimely false daysInAdvance := by
+  simpa [MeetingNoticeTimely] using Nat.not_le_of_lt h
+
+example : MeetingNoticeTimely false 7 := by unfold MeetingNoticeTimely; decide
+example : MeetingNoticeTimely true 0 := by unfold MeetingNoticeTimely; decide
+example : ¬ MeetingNoticeTimely false 6 := by unfold MeetingNoticeTimely; decide
+```
+
+</details>
+
+> 第四十七条　出席会议的常务委员会组成人员应当参加表决。表决时，常务委员会组成人员应当按表决器，可以表示赞成，可以表示反对，也可以表示弃权。
+> 表决议案和报告，由常务委员会全体组成人员的过半数通过。
+> 表决结果由会议主持人当场宣布。
+
+[第 47 条 · 第二款的议案和报告表决门槛 · 查看 Lean 形式化](博尔塔拉蒙古自治州人民代表大会常务委员会议事规则.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的议案和报告表决门槛。赞成票须超过常务委员会全体组成人员的半数。 -/
+def VotePasses (members approvals : Nat) : Prop :=
+  members < 2 * approvals
+
+theorem exact_half_fails_passage (members approvals : Nat)
+    (h : members = 2 * approvals) : ¬ VotePasses members approvals := by
+  simp [VotePasses, h]
+
+example : VotePasses 20 11 := by unfold VotePasses; decide
+example : ¬ VotePasses 20 10 := by unfold VotePasses; decide
+```
+
+</details>
+
+### [博尔塔拉蒙古自治州农田防护林保护条例](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611591b824f47)
+
+索引公布日 2022-12-08，施行日 2023-01-01。
+
+> 第八条　自治州人民政府林业和草原主管部门应当会同有关部门编制农田防护林建设和保护规划并纳入国土空间规划，报本级人民政府批准后实施。
+> 县（市）人民政府林业和草原主管部门应当根据自治州农田防护林建设和保护规划编制本级农田防护林建设和保护规划，报本级人民政府批准后实施，并报自治州人民政府林业和草原主管部门备案。
+> 农田防护林建设和保护规划应当向社会公布，接受社会监督。
+
+[第 8 条 · 县（市）级农田防护林规划 · 查看 Lean 形式化](博尔塔拉蒙古自治州农田防护林保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县（市）级农田防护林规划。县（市）级规划按照自治州规划编制，报本级人民政府批准后实施，报自治州林业和草原主管部门备案，并向社会公布接受监督。模型单列规划编制和管理要求的核对项。 -/
+def countyShelterbeltPlanRequirements
+    (basedOnPrefecturePlan approvedByCounty filedWithPrefecture published : Bool) : Bool :=
+  basedOnPrefecturePlan && approvedByCounty && filedWithPrefecture && published
+
+theorem countyPlanNeedsFiling :
+    countyShelterbeltPlanRequirements true true false true = false := rfl
+
+example : countyShelterbeltPlanRequirements true true true true = true := rfl
+example : countyShelterbeltPlanRequirements true false true true = false := rfl
+```
+
+</details>
+
+> 第十九条　不得擅自占用或者征收、征用农田防护林地或者改变农田防护林地用途。确需占用或者征收、征用农田防护林地或者改变农田防护林地用途的，应当依法办理相关手续，支付相关费用。
+
+[第 19 条 · 农田防护林地的占用、征收、征用和变更用途 · 查看 Lean 形式化](博尔塔拉蒙古自治州农田防护林保护条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农田防护林地的占用、征收、征用和变更用途。确需占用、征收、征用或改变用途时，须依法办理相关手续并支付相关费用。 -/
+def shelterbeltLandActionRequirements
+    (necessary lawfulFormalities feesPaid : Bool) : Bool :=
+  necessary && lawfulFormalities && feesPaid
+
+theorem paymentAloneIsInsufficient (necessary : Bool) :
+    shelterbeltLandActionRequirements necessary false true = false := by
+  cases necessary <;> rfl
+
+example : shelterbeltLandActionRequirements true true true = true := rfl
+example : shelterbeltLandActionRequirements true true false = false := rfl
+```
+
+</details>
+
+### [博尔塔拉蒙古自治州冷水鱼产业促进条例](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bae07a0d1156)
+
+索引公布日 2023-07-03，施行日 2023-08-01。
+
+> 第十条　自治州和有关县（市）人民政府及其有关部门应当建立健全冷水鱼品牌运营管理制度，完善冷水鱼区域公用品牌、企业品牌和产品品牌培育、推介、保护机制，增强品牌市场竞争力。对获得地理标志农产品、有机农产品、绿色食品、名特优新农产品、国家现代农业全产业链标准化示范基地等冷水鱼生产经营主体，给予补助或者奖励。
+
+[第 10 条 · 指定认定或资质的补助奖励 · 查看 Lean 形式化](博尔塔拉蒙古自治州冷水鱼产业促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 指定认定或资质的补助奖励。取得所列认定或资质的冷水鱼生产经营主体应获补助或奖励。参数 otherRecognition 代表条文等字包含的其他认定或资质。 -/
+def qualifiesForBrandSupport
+    (operator geo organic green specialty demonstration otherRecognition : Bool) : Bool :=
+  operator && (geo || organic || green || specialty || demonstration || otherRecognition)
+
+theorem organicRecognitionQualifies (green specialty demonstration otherRecognition : Bool) :
+    qualifiesForBrandSupport true false true green specialty demonstration otherRecognition = true := by
+  rfl
+
+example : qualifiesForBrandSupport true false false false false true false = true := by decide
+example : qualifiesForBrandSupport false true false false false false false = false := by decide
+```
+
+</details>
+
+> 第十四条　自治州和有关县（市）人民政府应当将冷水鱼产业发展经费列入财政预算，统筹利用相关资金，支持冷水鱼产业发展。鼓励社会资本加大对冷水鱼产业的投入。
+> 鼓励金融机构在信贷、投资等方面对冷水鱼生产经营主体给予支持，鼓励保险机构根据冷水鱼产业发展的需要开发保险品种，扩大冷水鱼产业保险覆盖面。
+
+[第 14 条 · 产业发展经费的财政安排 · 查看 Lean 形式化](博尔塔拉蒙古自治州冷水鱼产业促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 产业发展经费的财政安排。自治州和有关县（市）政府须将发展经费列入预算，并统筹利用相关资金支持产业发展。 -/
+def meetsFundingDuties (autonomousPrefecture relevantCounty budgeted coordinated : Bool) : Bool :=
+  !(autonomousPrefecture || relevantCounty) || (budgeted && coordinated)
+
+theorem budgetAloneDoesNotSatisfyDuties (autonomousPrefecture relevantCounty : Bool)
+    (applicable : (autonomousPrefecture || relevantCounty) = true) :
+    meetsFundingDuties autonomousPrefecture relevantCounty true false = false := by
+  simp [meetsFundingDuties, applicable]
+
+example : meetsFundingDuties false true true true = true := by decide
+example : meetsFundingDuties true false false true = false := by decide
+```
+
+</details>
+
+### [博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017699a5cd431f5a)
+
+索引公布日 2020-12-25，施行日 2021-03-01。
+
+> 第十二条　博河流域各类规划应当符合国土空间规划、博河流域生态环境保护总体规划的要求，依法进行规划环境影响评价。各类规划之间应当相互衔接，实行多规合一。
+> 编制各类规划以及按照规划进行的资源开发等建设项目，涉及公民、法人和其他组织利益的，有关主管部门应当通过听证会等形式听取利害关系人的意见。
+
+[第 12 条 · 第二款听取利害关系人意见 · 查看 Lean 形式化](博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款听取利害关系人意见。编制流域规划或按规划进行资源开发等建设项目，涉及公民、法人或其他组织利益的，有关主管部门应当通过听证会等形式听取意见。 -/
+def mustHearInterestedParties
+    (preparingPlan projectUnderPlan affectsCitizen affectsLegalPerson affectsOtherOrganization : Bool) : Bool :=
+  (preparingPlan || projectUnderPlan) && (affectsCitizen || affectsLegalPerson || affectsOtherOrganization)
+
+theorem planning_or_project_requires_hearing_when_interests_affected
+    (preparingPlan projectUnderPlan affectsCitizen affectsLegalPerson affectsOtherOrganization : Bool) :
+    mustHearInterestedParties preparingPlan projectUnderPlan affectsCitizen affectsLegalPerson affectsOtherOrganization = true ↔
+      (preparingPlan = true ∨ projectUnderPlan = true) ∧
+      (affectsCitizen = true ∨ affectsLegalPerson = true ∨ affectsOtherOrganization = true) := by
+  cases preparingPlan <;> cases projectUnderPlan <;> cases affectsCitizen <;>
+    cases affectsLegalPerson <;> cases affectsOtherOrganization <;> decide
+
+example : mustHearInterestedParties false true false true false = true := by decide
+example : mustHearInterestedParties true false false false false = false := by decide
+example : mustHearInterestedParties false false true false false = false := by decide
+```
+
+</details>
+
+> 第二十条　县（市）级以上人民政府水行政主管部门对取用水总量已达到或者超过控制指标的区域，暂停审批新增取水；对取用水总量接近控制指标的区域，限制审批新增取水。
+
+[第 20 条 · 新增取水审批管控 · 查看 Lean 形式化](博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新增取水审批管控。取用水总量达到或超过控制指标时暂停审批，低于但接近指标时限制审批。条文未量化接近程度，以布尔事实输入。 -/
+inductive WithdrawalApprovalControl where
+  | suspended
+  | restricted
+  | noMeasureUnderThisArticle
+  deriving DecidableEq
+
+def withdrawalApprovalControl (total limit : Nat) (nearLimit : Bool) : WithdrawalApprovalControl :=
+  if limit ≤ total then .suspended
+  else if nearLimit then .restricted
+  else .noMeasureUnderThisArticle
+
+theorem withdrawal_approval_suspended_at_or_above_limit
+    (total limit : Nat) (nearLimit : Bool) (reached : limit ≤ total) :
+    withdrawalApprovalControl total limit nearLimit = .suspended := by
+  simp [withdrawalApprovalControl, reached]
+
+example : withdrawalApprovalControl 100 100 true = .suspended := by decide
+example : withdrawalApprovalControl 99 100 true = .restricted := by decide
+example : withdrawalApprovalControl 80 100 false = .noMeasureUnderThisArticle := by decide
+```
+
+</details>
+
+### [博尔塔拉蒙古自治州康养旅游促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019541949b2c7480)
+
+索引公布日 2024-10-17，施行日 2025-01-01。
+
+> 第八条　自治州、县（市）人民政府应当结合当地生态康养资源禀赋、特色历史文化、旅游发展产业现状等，按照资源整合、产业融合、全域联动的要求，组织编制本行政区域内康养旅游专项规划。并对康养旅游专项规划实施情况进行评估，评估结果向社会公布。
+
+[第 8 条 · 专项规划实施评估及结果公开 · 查看 Lean 形式化](博尔塔拉蒙古自治州康养旅游促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项规划实施评估及结果公开。自治州、县市人民政府须对康养旅游专项规划的实施情况进行评估，并向社会公布结果。 -/
+def article8MeetsEvaluationAndPublication (evaluated publiclyReleased : Bool) : Bool :=
+  evaluated && publiclyReleased
+
+theorem article8_announcement_required (evaluated : Bool) :
+    article8MeetsEvaluationAndPublication evaluated false = false := by
+  simp [article8MeetsEvaluationAndPublication]
+
+example : article8MeetsEvaluationAndPublication true true = true := by decide
+example : article8MeetsEvaluationAndPublication true false = false := by decide
+```
+
+</details>
+
+> 第九条　新建、改建、扩建康养旅游项目、公共文化设施、公共服务设施和旅游设施，应当符合康养旅游专项规划，其建筑规模和风格应当与周围景观相协调，不得破坏康养旅游环境和生态环境。
+
+[第 9 条 · 相关新建、改建、扩建项目的规划与景观要求 · 查看 Lean 形式化](博尔塔拉蒙古自治州康养旅游促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 相关新建、改建、扩建项目的规划与景观要求。相关建设活动应当符合专项规划，建筑规模和风格分别与周围景观协调。 -/
+def article9MeetsPlanningAndLandscape (followsPlan scaleFits styleFits : Bool) : Bool :=
+  followsPlan && scaleFits && styleFits
+
+theorem article9_style_coordination_required (followsPlan scaleFits : Bool) :
+    article9MeetsPlanningAndLandscape followsPlan scaleFits false = false := by
+  simp [article9MeetsPlanningAndLandscape]
+
+example : article9MeetsPlanningAndLandscape true true true = true := by decide
+example : article9MeetsPlanningAndLandscape true true false = false := by decide
+```
+
+</details>
+
+### [博尔塔拉蒙古自治州精河枸杞产业促进条例](https://flk.npc.gov.cn/detail?id=ff80818186024df301861150f7de6af6)
+
+索引公布日 2022-12-08，施行日 2023-01-01。
+
+> 第八条　自治州人民政府应当组织林业和草原、农业农村主管部门和有关县（市）人民政府编制精河枸杞产业发展方案，并向社会公布。
+> 精河枸杞产业发展方案应当包括发展目标、具体措施、扶持政策等内容，并符合国土空间规划、生态环境保护规划等的要求。
+
+[第 8 条 · 精河枸杞产业发展方案的公布、列明内容与规划约束 · 查看 Lean 形式化](博尔塔拉蒙古自治州精河枸杞产业促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 精河枸杞产业发展方案的公布、列明内容与规划约束。产业发展方案须向社会公布，须包括发展目标、具体措施和扶持政策，且须符合国土空间规划、生态环境保护规划等要求。仅检查列明的事项。 -/
+abbrev PlanCompliant (published hasGoals hasMeasures hasSupportPolicies
+    conformsToSpatialPlan conformsToEnvironmentalPlan : Bool) : Prop :=
+  published = true ∧ hasGoals = true ∧ hasMeasures = true ∧ hasSupportPolicies = true ∧
+    conformsToSpatialPlan = true ∧ conformsToEnvironmentalPlan = true
+
+theorem unpublished_plan_fails : ¬ PlanCompliant false true true true true true := by
+  decide
+
+example : PlanCompliant true true true true true true := by decide
+example : ¬ PlanCompliant true true true false true true := by decide
+```
+
+</details>
+
+> 第三十六条　精河枸杞区域公用品牌持有者应当严格执行准入管理规范，提升产品外在形态、内在品质、包装标识的统一性，定期评估授权对象的品牌使用情况，并对授权对象进行动态调整。
+> 鼓励精河枸杞生产经营主体申请使用精河枸杞区域公用品牌。禁止未经授权或者违反管理规范使用精河枸杞区域公用品牌。
+
+[第 36 条 · 第二款区域公用品牌使用禁令 · 查看 Lean 形式化](博尔塔拉蒙古自治州精河枸杞产业促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款区域公用品牌使用禁令。使用精河枸杞区域公用品牌，未经授权或者违反管理规范即属于该款所禁止的使用。 -/
+abbrev BrandUseProhibited (usesBrand authorized compliesWithRules : Bool) : Prop :=
+  usesBrand = true ∧ (authorized = false ∨ compliesWithRules = false)
+
+theorem authorization_does_not_cure_noncompliance :
+    BrandUseProhibited true true false :=
+  ⟨rfl, Or.inr rfl⟩
+
+example : BrandUseProhibited true false true := by decide
+example : ¬ BrandUseProhibited true true true := by decide
+```
+
+</details>
+
+### [博尔塔拉蒙古自治州赛里木湖保护条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc6d79fe212d)
+
+索引公布日 2019-11-30，施行日 2019-11-30。
+
+> 第十条　经批准的总体规划、控制性详细规划、修建性详细规划和各类专项规划不得擅自修改，确需修改的应当依法进行。
+> 在赛里木湖范围内进行保护、建设、利用、管理等活动，应当符合赛里木湖总体规划、控制性规划、修建性详细规划和各类专项规划。
+
+[第 10 条 · 第二款规划符合要求 · 查看 Lean 形式化](博尔塔拉蒙古自治州赛里木湖保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款规划符合要求。赛里木湖范围内的有关活动应当符合总体、控制性、修建性详细和各类专项规划。 -/
+def Art10PlanCompliance (inLake general regulatory constructionDetailed special : Bool) : Prop :=
+  inLake = true → general = true ∧ regulatory = true ∧ constructionDetailed = true ∧ special = true
+
+theorem inScopeRequiresSpecialPlans (general regulatory constructionDetailed special : Bool)
+    (compliant : Art10PlanCompliance true general regulatory constructionDetailed special) :
+    special = true :=
+  (compliant rfl).2.2.2
+
+example : Art10PlanCompliance true true true true true := by
+  intro _
+  decide
+example : ¬ Art10PlanCompliance true true true true false := by
+  intro compliant
+  cases inScopeRequiresSpecialPlans true true true false compliant
+```
+
+</details>
+
+> 第三十三条　赛里木湖管理机构应当对保护范围内的商业网点统一规划，统筹管理。
+> 从事商业、餐饮、住宿、娱乐、旅游、交通运输等经营活动的单位和个人，应当依法办理相关手续后，在指定的区域、地点、许可范围内从事经营活动。
+
+[第 33 条 · 第二款经营活动手续和范围 · 查看 Lean 形式化](博尔塔拉蒙古自治州赛里木湖保护条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款经营活动手续和范围。列明经营活动须先依法办理相关手续，并在指定区域、地点及许可范围内进行。 -/
+def Art33BusinessCompliance (formalitiesBefore designatedArea designatedLocation permitScope : Bool) : Bool :=
+  formalitiesBefore && designatedArea && designatedLocation && permitScope
+
+theorem wrongLocationFailsBusinessRule (designatedArea permitScope : Bool) :
+    Art33BusinessCompliance true designatedArea false permitScope = false := by
+  simp [Art33BusinessCompliance]
+
+example : Art33BusinessCompliance true true true true = true := by decide
+example : Art33BusinessCompliance true true false true = false := by decide
+```
+
+</details>
+
+### [博尔塔拉蒙古自治州阿拉山口综合保税区管理条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe8da06244)
+
+索引公布日 2025-11-07，施行日 2026-01-01。
+
+> 第八条　综保区内土地开发利用应当符合国土空间规划，并优先用于高附加值、高技术含量的产业项目；鼓励多层厂房、立体仓储等节约集约用地模式，未经批准不得擅自改变土地用途。
+
+[第 8 条 · 综保区土地开发利用的规划及用途条件 · 查看 Lean 形式化](博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 综保区土地开发利用的规划及用途条件。区内土地开发利用须符合国土空间规划，用途变更须经批准。 -/
+def bondedZoneLandUse (fitsPlan useChanges approval : Prop) : Prop :=
+  fitsPlan ∧ (useChanges → approval)
+
+theorem approvedChangeStillRequiresPlanningCompliance {fitsPlan : Prop}
+    (h : bondedZoneLandUse fitsPlan True True) : fitsPlan :=
+  h.1
+
+example : bondedZoneLandUse True True True := by
+  simp [bondedZoneLandUse]
+
+example : ¬ bondedZoneLandUse True True False := by
+  simp [bondedZoneLandUse]
+```
+
+</details>
+
+> 第二十二条　管委会对重点产业、对外贸易、外事翻译等急需的高层次人才、高技能领军人才、特殊人才，可以实行一事一议、一人一策。
+
+[第 22 条 · 急需人才的个案政策 · 查看 Lean 形式化](博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 急需人才的个案政策。管委会可对重点产业、对外贸易、外事翻译等急需的高层次人才、高技能领军人才和特殊人才实行一事一议、一人一策。 -/
+def individualTalentPolicy
+    (urgentlyNeeded highLevel skilledLeader specialTalent : Prop) : Prop :=
+  urgentlyNeeded ∧ (highLevel ∨ skilledLeader ∨ specialTalent)
+
+theorem urgentSkillLeaderQualifiesForIndividualPolicy {urgent highLevel leader special : Prop}
+    (hUrgent : urgent) (hLeader : leader) :
+    individualTalentPolicy urgent highLevel leader special :=
+  ⟨hUrgent, Or.inr (Or.inl hLeader)⟩
+
+example : individualTalentPolicy True False False True := by
+  simp [individualTalentPolicy]
+
+example : ¬ individualTalentPolicy False True True True := by
+  simp [individualTalentPolicy]
+```
+
+</details>
+
 ### [博尔塔拉蒙古自治州达勒特古城遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f)
 
 索引公布日 2026-10-19。
@@ -76,14 +505,14 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例](原文/博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196ce7c2f191952) | 56 | [第 17 条 · 条件义务](条文补录401.lean#L15) · [第 26 条 · 过半数](条文补录101.lean#L13) · [第 27 条 · 分句条件义务](条文补录601.lean#L14) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 35 条 · 条件义务](条文补录401.lean#L28) · [37](博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 41 条 · 过半数](条文补录101.lean#L27) · [第 47 条 · 日数余量](条文补录001.lean#L14) · [第 50 条 · 条件义务](条文补录401.lean#L41) · [第 51 条 · 条件许可行为](条文补录901.lean#L12) · [第 52 条 · 并列两项任务](条文补录1101.lean#L13) · [第 53 条 · 义务](行为规范001.lean#L12) |
+| [博尔塔拉蒙古自治州人民代表大会常务委员会议事规则](原文/博尔塔拉蒙古自治州人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f3aa973782e91) | 50 | [11](博尔塔拉蒙古自治州人民代表大会常务委员会议事规则.lean#L11) · [47](博尔塔拉蒙古自治州人民代表大会常务委员会议事规则.lean#L28) |
+| [博尔塔拉蒙古自治州农田防护林保护条例](原文/博尔塔拉蒙古自治州农田防护林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611591b824f47) | 28 | [8](博尔塔拉蒙古自治州农田防护林保护条例.lean#L11) · [19](博尔塔拉蒙古自治州农田防护林保护条例.lean#L28) |
+| [博尔塔拉蒙古自治州冷水鱼产业促进条例](原文/博尔塔拉蒙古自治州冷水鱼产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bae07a0d1156) | 18 | [10](博尔塔拉蒙古自治州冷水鱼产业促进条例.lean#L11) · [14](博尔塔拉蒙古自治州冷水鱼产业促进条例.lean#L27) |
+| [博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例](原文/博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017699a5cd431f5a) | 41 | [12](博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例.lean#L11) · [20](博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例.lean#L33) |
+| [博尔塔拉蒙古自治州康养旅游促进条例](原文/博尔塔拉蒙古自治州康养旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019541949b2c7480) | 28 | [8](博尔塔拉蒙古自治州康养旅游促进条例.lean#L11) · [9](博尔塔拉蒙古自治州康养旅游促进条例.lean#L26) |
+| [博尔塔拉蒙古自治州精河枸杞产业促进条例](原文/博尔塔拉蒙古自治州精河枸杞产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301861150f7de6af6) | 46 | [8](博尔塔拉蒙古自治州精河枸杞产业促进条例.lean#L11) · [36](博尔塔拉蒙古自治州精河枸杞产业促进条例.lean#L28) |
+| [博尔塔拉蒙古自治州赛里木湖保护条例](原文/博尔塔拉蒙古自治州赛里木湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc6d79fe212d) | 41 | [10](博尔塔拉蒙古自治州赛里木湖保护条例.lean#L11) · [33](博尔塔拉蒙古自治州赛里木湖保护条例.lean#L32) |
+| [博尔塔拉蒙古自治州阿拉山口综合保税区管理条例](原文/博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe8da06244) | 30 | [8](博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.lean#L11) · [22](博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.lean#L29) |
 | [博尔塔拉蒙古自治州文明行为促进条例](原文/博尔塔拉蒙古自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd405e5060806) | 40 | [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 6 条 · 村居委员会职责](条文补录701.lean#L27) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 8 条 · 义务](行为规范001.lean#L23) · [第 9 条 · 义务](行为规范001.lean#L27) · [第 21 条 · 周期办理](条文补录1201.lean#L13) · [第 22 条 · 依指定依据办理](条文补录1201.lean#L26) · [第 23 条 · 义务](行为规范001.lean#L31) · [第 24 条 · 义务](行为规范001.lean#L35) · [第 25 条 · 义务](行为规范001.lean#L39) · [第 26 条 · 义务](行为规范001.lean#L43) · [第 27 条 · 义务](行为规范001.lean#L47) · [第 28 条 · 义务](行为规范001.lean#L51) · [第 29 条 · 义务](行为规范001.lean#L55) · [第 30 条 · 义务](行为规范001.lean#L59) · [第 31 条 · 义务](行为规范001.lean#L63) · [第 32 条 · 义务](行为规范001.lean#L67) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 35 条 · 并列义务](条文补录401.lean#L54) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 40 条 · 施行日](条文补录001.lean#L27) |
-| [博尔塔拉蒙古自治州语言文字工作管理条例](原文/博尔塔拉蒙古自治州语言文字工作管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ea482865b6d39) | 28 | [第 4 条 · 义务](行为规范001.lean#L74) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L78) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 25 条 · 罚款区间](数值规则.lean#L11) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 28 条 · 施行日](条文补录001.lean#L40) |
+| [博尔塔拉蒙古自治州语言文字工作管理条例](原文/博尔塔拉蒙古自治州语言文字工作管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ea482865b6d39) | 28 | [第 4 条 · 义务](行为规范001.lean#L74) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L78) · [第 10 条 · 加强工作](条文补录1701.lean#L12) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 25 条 · 罚款区间](数值规则.lean#L11) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 28 条 · 施行日](条文补录001.lean#L40) |
 | [博尔塔拉蒙古自治州达勒特古城遗址保护条例](原文/博尔塔拉蒙古自治州达勒特古城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f) | 31 | [31](施行日期.lean#L1) |
-| [博尔塔拉蒙古自治州人民代表大会常务委员会议事规则](原文/博尔塔拉蒙古自治州人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f3aa973782e91) | 50 | — |
-| [博尔塔拉蒙古自治州农田防护林保护条例](原文/博尔塔拉蒙古自治州农田防护林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611591b824f47) | 28 | — |
-| [博尔塔拉蒙古自治州冷水鱼产业促进条例](原文/博尔塔拉蒙古自治州冷水鱼产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bae07a0d1156) | 18 | — |
-| [博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例](原文/博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017699a5cd431f5a) | 41 | — |
-| [博尔塔拉蒙古自治州康养旅游促进条例](原文/博尔塔拉蒙古自治州康养旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019541949b2c7480) | 28 | — |
-| [博尔塔拉蒙古自治州精河枸杞产业促进条例](原文/博尔塔拉蒙古自治州精河枸杞产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301861150f7de6af6) | 46 | — |
-| [博尔塔拉蒙古自治州赛里木湖保护条例](原文/博尔塔拉蒙古自治州赛里木湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc6d79fe212d) | 41 | — |
-| [博尔塔拉蒙古自治州阿拉山口综合保税区管理条例](原文/博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe8da06244) | 30 | — |

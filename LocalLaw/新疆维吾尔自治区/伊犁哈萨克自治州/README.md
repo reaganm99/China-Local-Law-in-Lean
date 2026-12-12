@@ -2,13 +2,63 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **16 件**。其中 14 件合计 **523 条**，2 件条数待核。已开始 11 件，含 43 条规则和 1 条施行日。
+候选 **16 件**。其中 14 件合计 **523 条**，2 件条数待核。已开始 14 件，含 49 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [伊犁哈萨克自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc7fb7a821ee)
+
+索引公布日 2020-01-06，施行日 2020-03-01。
+
+> 第五条　自治州各级人民政府应当建立政府扶持、村集体经济组织投入、社会资金参与的乡村清洁经费投入机制。
+> 自治州鼓励和支持社会投资主体参与乡村垃圾、畜禽粪便、废弃物、污水等无害化处理设施建设、运营管理和资源化利用。
+> 自治州鼓励有关部门、社会组织和个人通过捐资捐物、结对帮扶等形式，支持乡村清洁工作。
+
+[第 5 条 · 乡村清洁经费投入机制 · 查看 Lean 形式化](伊犁哈萨克自治州乡村清洁条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡村清洁经费投入机制。各级人民政府建立的经费机制涵盖政府扶持、村集体经济组织投入和社会资金参与 -/
+def fundingMechanism (governmentSupport collectiveInvestment socialParticipation : Bool) : Bool :=
+  governmentSupport && collectiveInvestment && socialParticipation
+
+theorem fundingRequiresSocialParticipation (governmentSupport collectiveInvestment : Bool) :
+    fundingMechanism governmentSupport collectiveInvestment false = false := by
+  cases governmentSupport <;> cases collectiveInvestment <;> decide
+
+example : fundingMechanism true true true = true := by decide
+example : fundingMechanism true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　村民委员会应当对本村环境整治和清洁负责，通过召集村民会议或者村民代表会议，制定并组织实施本村环境整治和清洁的村规民约。
+
+[第 23 条 · 村民委员会制定和实施环境整治与清洁村规民约 · 查看 Lean 形式化](伊犁哈萨克自治州乡村清洁条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民委员会制定和实施环境整治与清洁村规民约。村民委员会通过村民会议或村民代表会议制定村规民约，并组织实施 -/
+def villageConventionDuty
+    (villagerMeeting representativeMeeting conventionMade implemented : Bool) : Bool :=
+  (villagerMeeting || representativeMeeting) && conventionMade && implemented
+
+theorem representativeMeetingStillRequiresImplementation :
+    villageConventionDuty false true true false = false := by decide
+
+example : villageConventionDuty false true true true = true := by decide
+example : villageConventionDuty false false true true = false := by decide
+```
+
+</details>
 
 ### [伊犁哈萨克自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181968021090196ce67e1fa1908)
 
@@ -37,6 +87,107 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州伊犁马保护与利用条例](https://flk.npc.gov.cn/detail?id=ff80818191d60d410191d6b89173021c)
+
+索引公布日 2024-08-31，施行日 2024-10-01。
+
+> 第五条　伊犁哈萨克自治州人民政府（以下简称自治州人民政府），塔城、阿勒泰地区行政公署（以下简称地区行政公署），伊犁马优势产区县（市）人民政府（以下简称优势产区县（市）人民政府）统筹伊犁马保护与利用，组织编制伊犁马产业发展专项规划，纳入国民经济和社会发展规划，将伊犁马保护与利用经费列入本级财政预算。
+
+[第 5 条 · 规划与预算 · 查看 Lean 形式化](伊犁哈萨克自治州伊犁马保护与利用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划与预算。有关政府和地区行政公署应编制产业专项规划、纳入国民经济和社会发展规划，并将相关经费列入本级财政预算。 -/
+def Article5PlanningBudget (responsible prepared integrated budgeted : Bool) : Bool :=
+  !responsible || (prepared && integrated && budgeted)
+
+theorem article5_budgetRequired (prepared integrated : Bool) :
+    Article5PlanningBudget true prepared integrated false = false := by
+  cases prepared <;> cases integrated <;> rfl
+
+example : Article5PlanningBudget true true true true = true := by decide
+example : Article5PlanningBudget true true false true = false := by decide
+```
+
+</details>
+
+> 第二十二条　自治州人民政府，地区行政公署，优势产区县（市）人民政府应当制定优惠政策，在资金安排、人才引进、项目扶持、土地使用、品牌宣传等方面给予支持。
+> 鼓励金融、保险机构提供支持伊犁马产业发展的信贷和保险产品。
+
+[第 22 条 · 产业优惠政策 · 查看 Lean 形式化](伊犁哈萨克自治州伊犁马保护与利用条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 产业优惠政策。有关政府和地区行政公署应制定优惠政策并给予资金、人才、项目、用地及品牌宣传等支持。 -/
+def Article22Support
+    (responsible policy funds talent projects land publicity : Bool) : Bool :=
+  !responsible || (policy && funds && talent && projects && land && publicity)
+
+theorem article22_policyRequired (funds talent projects land publicity : Bool)
+    (h : Article22Support true false funds talent projects land publicity = true) :
+    False := by
+  simp [Article22Support] at h
+
+example : Article22Support true true true true true true true = true := by decide
+example : Article22Support true true true true true false true = false := by decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州全域旅游促进条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cccebae3546b)
+
+索引公布日 2020-12-29，施行日 2021-03-01。
+
+> 第十七条　州、地区、县(市)人民政府（行政公署）应当每年对全域旅游发展规划的实施情况组织评估，向本级人民代表大会常务委员会或者地区人大工作委员会报告，并向社会公布。
+
+[第 17 条 · 年度规划实施评估 · 查看 Lean 形式化](伊犁哈萨克自治州全域旅游促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度规划实施评估。州、地区、县市有关政府机关每年组织评估，向对应人大机构报告并向社会公布。 -/
+def annualReviewComplete (assessed reported published : Bool) : Bool :=
+  assessed && reported && published
+
+theorem annualReviewRequiresReport (reported : Bool) :
+    annualReviewComplete true reported true = reported := by
+  cases reported <;> decide
+
+example : annualReviewComplete true true true = true := by decide
+example : annualReviewComplete true false true = false := by decide
+```
+
+</details>
+
+> 第四十九条　利用公共资源建设的旅游景区应当按照法律、法规和有关规定对残疾人、老年人、军人、学生等特定对象实行门票免费或者优惠。
+> 鼓励具备条件的旅游景区对前款规定的特定对象实行门票免费或者优惠。
+> 提倡旅游景区对居民实行通票、年票或者淡季免票。
+
+[第 49 条 · 公共资源景区的门票优待 · 查看 Lean 形式化](伊犁哈萨克自治州全域旅游促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共资源景区的门票优待。以适用法律法规及有关规定确定对象范围，公共资源建设的景区须对适用对象实行免票或优惠。 -/
+def ticketDutyMet (publicResources eligible free discounted : Bool) : Bool :=
+  !(publicResources && eligible) || free || discounted
+
+theorem eligiblePublicTicketAlternatives (free discounted : Bool) :
+    ticketDutyMet true true free discounted = (free || discounted) := by
+  cases free <;> cases discounted <;> decide
+
+example : ticketDutyMet true true false true = true := by decide
+example : ticketDutyMet true true false false = false := by decide
 ```
 
 </details>
@@ -560,7 +711,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [伊犁哈萨克自治州乡村清洁条例](原文/伊犁哈萨克自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc7fb7a821ee) | 41 | [5](伊犁哈萨克自治州乡村清洁条例.lean#L11) · [23](伊犁哈萨克自治州乡村清洁条例.lean#L28) |
 | [伊犁哈萨克自治州人民代表大会及其常务委员会立法条例](原文/伊犁哈萨克自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196ce67e1fa1908) | 50 | [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 13 条 · 分句条件义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 24 条 · 分句条件义务](条文补录601.lean#L27) · [第 25 条 · 分句条件义务](条文补录601.lean#L40) · [第 33 条 · 条件义务](条文补录401.lean#L15) · [36](伊犁哈萨克自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 38 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 过半数](条文补录101.lean#L41) · [第 42 条 · 及时办理](条文补录1201.lean#L13) · [第 43 条 · 义务](行为规范001.lean#L19) · [第 46 条 · 日数余量](条文补录001.lean#L14) · [第 48 条 · 分句条件义务](条文补录601.lean#L53) |
+| [伊犁哈萨克自治州伊犁马保护与利用条例](原文/伊犁哈萨克自治州伊犁马保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d410191d6b89173021c) | 27 | [5](伊犁哈萨克自治州伊犁马保护与利用条例.lean#L11) · [22](伊犁哈萨克自治州伊犁马保护与利用条例.lean#L26) |
+| [伊犁哈萨克自治州全域旅游促进条例](原文/伊犁哈萨克自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cccebae3546b) | 63 | [17](伊犁哈萨克自治州全域旅游促进条例.lean#L11) · [49](伊犁哈萨克自治州全域旅游促进条例.lean#L26) |
 | [伊犁哈萨克自治州各民族交往交流交融促进条例](原文/伊犁哈萨克自治州各民族交往交流交融促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cec8d60225d7e) | 19 | [7](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L11) · [11](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L34) |
 | [伊犁哈萨克自治州新疆黑蜂遗传资源保护条例](原文/伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181809ca44801809cd0e6e501b6) | 31 | [6](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L11) · [26](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L26) |
 | [伊犁哈萨克自治州渔业资源保护条例](原文/伊犁哈萨克自治州渔业资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f8201699a3d47d868ba) | 38 | [8](伊犁哈萨克自治州渔业资源保护条例.lean#L11) · [25](伊犁哈萨克自治州渔业资源保护条例.lean#L29) |
@@ -571,8 +725,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [库鲁斯台草原生态保护条例](原文/库鲁斯台草原生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d85201879e4f5f4c68f3) | 23 | [6](库鲁斯台草原生态保护条例.lean#L11) · [7](库鲁斯台草原生态保护条例.lean#L29) |
 | [伊犁哈萨克自治州人民代表大会议事规则](原文/伊犁哈萨克自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301914bb5fafe7eb3) | 62 | [第 6 条 · 比例下限](条文补录101.lean#L57) · [第 12 条 · 过半数](条文补录101.lean#L70) · [第 17 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 条件许可行为](条文补录901.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L28) · [第 35 条 · 条件许可行为](条文补录901.lean#L25) · [第 40 条 · 数量下限](条文补录101.lean#L83) · [第 46 条 · 条件义务](条文补录401.lean#L41) · [第 52 条 · 条件义务](条文补录401.lean#L54) · [第 54 条 · 主体许可行为](条文补录901.lean#L38) · [第 55 条 · 条件义务](条文补录401.lean#L67) · [第 56 条 · 义务](行为规范001.lean#L12) · [第 60 条 · 过半数](条文补录101.lean#L95) · [第 61 条 · 主体权利行使](条文补录901.lean#L51) |
 | [伊犁哈萨克自治州民宿管理与促进条例](原文/伊犁哈萨克自治州民宿管理与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ad11c4c6437) | 26 | [26](施行日期.lean#L1) |
-| [伊犁哈萨克自治州乡村清洁条例](原文/伊犁哈萨克自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc7fb7a821ee) | 41 | — |
-| [伊犁哈萨克自治州伊犁马保护与利用条例](原文/伊犁哈萨克自治州伊犁马保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d410191d6b89173021c) | 27 | — |
-| [伊犁哈萨克自治州全域旅游促进条例](原文/伊犁哈萨克自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cccebae3546b) | 63 | — |
 | [吉木乃县萨吾尔山冰川水资源保护区域管理条例](原文/吉木乃县萨吾尔山冰川水资源保护区域管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1d81e5201558) | 待核 | — |
 | [塔城市河流生态保护条例](原文/塔城市河流生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301860c7f0b3c4c99) | 待核 | — |

@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 7 件，含 42 条规则和 2 条施行日。
+候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 9 件，含 46 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -276,6 +276,124 @@ example : annualReportingComplies true true false true true true = false := by d
 
 </details>
 
+### [克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd7d03c602904)
+
+索引公布日 2023-12-26，施行日 2023-12-26。
+
+> 第十二条　自治州和有关县（市）人民政府及其有关部门应当建立阿图什无花果品牌运营管理制度，完善品牌培育、推介、保护机制，依法保护阿图什无花果地理标志保护产品，加强阿图什无花果区域公用品牌建设，引导和扶持生产经营主体培育企业品牌和产品品牌，对获得国内外有机标准、全球良好农业规范GAP标准、区域公用品牌等认证的阿图什无花果生产经营主体，给予补助或者奖励。
+
+[第 12 条 · 认证补助或奖励 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 认证补助或奖励。相关人民政府及其部门对获列明认证的阿图什无花果生产经营主体给予补助或奖励 -/
+def owesCertifiedProducerSupport
+    (figOperator organic gap regionalBrand otherRecognized : Bool) : Bool :=
+  figOperator && (organic || gap || regionalBrand || otherRecognized)
+
+theorem gapCertificationTriggersSupport (organic regionalBrand otherRecognized : Bool) :
+    owesCertifiedProducerSupport true organic true regionalBrand otherRecognized = true := by
+  cases organic <;> rfl
+
+example : owesCertifiedProducerSupport true false false true false = true := by decide
+example : owesCertifiedProducerSupport true false false false false = false := by decide
+```
+
+</details>
+
+> 第十八条　自治州和有关县（市）人民政府应当将促进阿图什无花果产业发展经费列入财政预算，加大资本引入，统筹利用相关资金，支持无花果产业发展。
+> 鼓励金融机构在信贷、投资等方面对无花果生产经营主体给予支持，鼓励保险机构根据无花果产业发展需要开发保险品种，扩大无花果产业保险覆盖面。
+
+[第 18 条 · 第一款政府财政安排 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款政府财政安排。自治州和有关县（市）人民政府须将产业发展经费列入财政预算，加大资本引入并统筹利用相关资金 -/
+def satisfiesFigFundingDuties
+    (autonomousPrefecture relevantCountyOrCity budgeted capitalIncreased fundsCoordinated : Bool) : Bool :=
+  !(autonomousPrefecture || relevantCountyOrCity) ||
+    (budgeted && capitalIncreased && fundsCoordinated)
+
+theorem coveredBudgetRequiresAppropriation (capitalIncreased fundsCoordinated : Bool) :
+    satisfiesFigFundingDuties true false false capitalIncreased fundsCoordinated = false := by
+  rfl
+
+example : satisfiesFigFundingDuties false true true true true = true := by decide
+example : satisfiesFigFundingDuties false true false true true = false := by decide
+```
+
+</details>
+
+### [克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定](https://flk.npc.gov.cn/detail?id=ff808181927f1276019402418b392069)
+
+索引公布日 2024-12-18，施行日 2025-01-01。
+
+> 第三条　任何单位和个人有权对违反餐饮服务业环境污染防治的行为进行投诉和举报。接到投诉或者举报的部门，应当按照管理权限及时进行查处，并将处理结果告知投诉人或者举报人。
+
+[第 3 条 · 投诉或举报的部门处理与反馈 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投诉或举报的部门处理与反馈。接到投诉或举报的部门，应按照管理权限及时查处，并将处理结果告知投诉人或者举报人。 -/
+def complaintHandlingCompliant (complaintReceived reportReceived withinAuthority
+    timely notified : Bool) : Prop :=
+  (complaintReceived = true ∨ reportReceived = true) →
+    withinAuthority = true ∧ timely = true ∧ notified = true
+
+theorem unnotifiedReportFailsHandling {complaintReceived withinAuthority timely : Bool} :
+    ¬ complaintHandlingCompliant complaintReceived true withinAuthority timely false := by
+  intro compliant
+  exact Bool.noConfusion (compliant (Or.inr rfl)).2.2
+
+example : complaintHandlingCompliant true false true true true := by
+  unfold complaintHandlingCompliant
+  decide
+
+example : ¬ complaintHandlingCompliant true false true false true := by
+  unfold complaintHandlingCompliant
+  decide
+```
+
+</details>
+
+> 第四条　餐饮服务业发展规划，应当符合环境功能区和污染防治要求，推进餐饮服务场所与居民住宅楼分离，建设相对独立的餐饮服务场所集聚经营区。
+> 具备条件的餐饮服务场所集聚经营区，应当建设专门的油烟集中处理设施。
+
+[第 4 条 · 餐饮服务业发展规划的要求 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 餐饮服务业发展规划的要求。餐饮服务业发展规划应当符合环境功能区和污染防治要求，推进餐饮服务场所与居民住宅楼分离，并建设相对独立的集聚经营区。 -/
+def cateringPlanCompliant (zoning pollutionPrevention promotesSeparation
+    buildsIndependentCluster : Bool) : Prop :=
+  zoning = true ∧ pollutionPrevention = true ∧ promotesSeparation = true ∧
+    buildsIndependentCluster = true
+
+theorem planMeetsBothEnvironmentalRequirements
+    {zoning pollutionPrevention promotesSeparation buildsIndependentCluster : Bool}
+    (plan : cateringPlanCompliant zoning pollutionPrevention promotesSeparation
+      buildsIndependentCluster) : zoning = true ∧ pollutionPrevention = true :=
+  ⟨plan.1, plan.2.1⟩
+
+example : cateringPlanCompliant true true true true := by
+  unfold cateringPlanCompliant
+  decide
+
+example : ¬ cateringPlanCompliant true true false true := by
+  unfold cateringPlanCompliant
+  decide
+```
+
+</details>
+
 ### [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c)
 
 索引公布日 2026-06-10。
@@ -312,8 +430,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例](原文/克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc9b68d54c7e) | 21 | [13](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L11) · [14](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L41) |
 | [克孜勒苏柯尔克孜自治州燃气管理条例](原文/克孜勒苏柯尔克孜自治州燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fae908621e) | 23 | [7](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L11) · [20](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L33) |
 | [克孜勒苏柯尔克孜自治州绿色矿山建设促进条例](原文/克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bc99f0256f05) | 26 | [8](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L11) · [13](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L27) |
+| [克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例](原文/克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd7d03c602904) | 21 | [12](克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.lean#L11) · [18](克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.lean#L27) |
+| [克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定](原文/克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019402418b392069) | 11 | [3](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L11) · [4](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L34) |
 | [克孜勒苏柯尔克孜自治州人民代表大会议事规则](原文/克孜勒苏柯尔克孜自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196d256f30e25c5) | 63 | [第 5 条 · 比例下限](条文补录101.lean#L26) · [第 10 条 · 过半数](条文补录101.lean#L40) · [第 12 条 · 过半数](条文补录101.lean#L54) · [第 14 条 · 过半数](条文补录101.lean#L82) · [第 18 条 · 阶段义务](条文补录501.lean#L28) · [第 19 条 · 分句条件义务](条文补录601.lean#L27) · [第 20 条 · 条件许可行为](条文补录901.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 数量上限](条文补录101.lean#L101) · [第 38 条 · 主体许可行为](条文补录901.lean#L51) · [第 40 条 · 阶段义务](条文补录501.lean#L41) · [第 44 条 · 条件义务](条文补录401.lean#L54) · [第 49 条 · 条件义务](条文补录401.lean#L67) · [第 51 条 · 主体许可行为](条文补录901.lean#L64) · [第 52 条 · 条件义务](条文补录401.lean#L80) · [第 53 条 · 义务](行为规范001.lean#L19) · [第 57 条 · 过半数](条文补录101.lean#L114) · [第 60 条 · 及时办理](条文补录1201.lean#L26) · [第 63 条 · 施行日](条文补录001.lean#L82) |
 | [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](原文/克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c) | 17 | [17](施行日期.lean#L1) |
 | [克孜勒苏柯尔克孜自治州乡村环境治理条例](原文/克孜勒苏柯尔克孜自治州乡村环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176999c0d132cf2) | 41 | — |
-| [克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例](原文/克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd7d03c602904) | 21 | — |
-| [克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定](原文/克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019402418b392069) | 11 | — |

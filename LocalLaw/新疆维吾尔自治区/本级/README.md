@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **210 件**。其中 174 件合计 **7,136 条**，36 件条数待核。已开始 134 件，含 440 条规则和 3 条施行日。
+候选 **210 件**。其中 174 件合计 **7,136 条**，36 件条数待核。已开始 169 件，含 511 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -7149,6 +7149,1953 @@ example : translationComplies true false true true true = false := by decide
 
 </details>
 
+### [新疆维吾尔自治区环境保护条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9b9c84232eb)
+
+索引公布日 2018-09-21，施行日 2018-09-21。
+
+> 第十四条　任何单位和个人有权向环境保护主管部门和其他负有环境保护监督管理职责的部门，投诉和举报污染、破坏环境的行为；经核实投诉和举报内容属实的，县、市、区人民政府可以给予奖励。
+> 县级以上人民政府环境保护主管部门和其他负有环境保护监督管理职责的部门应当建立网络举报平台，公布举报电话、通信地址。
+
+[第 14 条 · 第一款奖励裁量 · 查看 Lean 形式化](新疆维吾尔自治区环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款奖励裁量。县、市、区人民政府可对经核实属实的投诉或举报给予奖励 -/
+def mayRewardEnvironmentalReport (localGovernment complaint report verified : Bool) : Bool :=
+  localGovernment && (complaint || report) && verified
+
+theorem rewardRequiresVerification (localGovernment complaint report verified : Bool)
+    (allowed : mayRewardEnvironmentalReport localGovernment complaint report verified = true) :
+    verified = true :=
+  (Bool.and_eq_true_iff.mp allowed).2
+
+example : mayRewardEnvironmentalReport true false true true = true := by decide
+example : mayRewardEnvironmentalReport true true false false = false := by decide
+```
+
+</details>
+
+> 第十五条　县级以上人民政府将环境保护工作纳入国民经济和社会发展规划。
+> 县级以上人民政府环境保护主管部门会同有关部门，根据国家环境保护规划的要求，编制本行政区域环境保护规划，报同级人民政府批准后公布实施。
+> 环境保护规划一经批准，不得擅自修改；确需修改的，应当报经原批准机关批准。
+
+[第 15 条 · 第二、三款规划审批 · 查看 Lean 形式化](新疆维吾尔自治区环境保护条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二、三款规划审批。本行政区域环境保护规划由同级人民政府批准后公布实施，确需修改时应取得原批准机关批准 -/
+def mayModifyApprovedEnvironmentalPlan (necessary originalAuthorityApproved : Bool) : Bool :=
+  necessary && originalAuthorityApproved
+
+theorem approvedPlanCannotChangeWithoutOriginalApproval (necessary : Bool) :
+    mayModifyApprovedEnvironmentalPlan necessary false = false := by
+  cases necessary <;> decide
+
+example : mayModifyApprovedEnvironmentalPlan true true = true := by decide
+example : mayModifyApprovedEnvironmentalPlan true false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区畜禽屠宰管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b069760922983)
+
+索引公布日 2025-11-26，施行日 2026-01-01。
+
+> 第十二条　屠宰场所迁址新建、原址重建的，应当重新申请办理畜禽定点屠宰证书。
+> 屠宰场所名称、法定代表人（负责人）发生变更的，应当在市场监督管理部门变更登记手续后的十五个工作日内，向原发证机关申请办理变更畜禽定点屠宰证书。
+
+[第 12 条 · 证书变更申请的期限 · 查看 Lean 形式化](新疆维吾尔自治区畜禽屠宰管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 证书变更申请的期限。名称或法定代表人（负责人）变更的，在市场监督管理部门办理变更登记后十五个工作日内向原发证机关申请变更证书。 -/
+def changeApplicationCompliant (nameChanged representativeChanged originalIssuer : Bool)
+    (workdays : Nat) : Prop :=
+  (nameChanged = true ∨ representativeChanged = true) →
+    originalIssuer = true ∧ workdays ≤ 15
+
+theorem lateOrWrongIssuerFailsChangeApplication
+    {nameChanged representativeChanged originalIssuer : Bool} {workdays : Nat}
+    (changed : nameChanged = true ∨ representativeChanged = true)
+    (defect : 15 < workdays ∨ originalIssuer = false) :
+    ¬ changeApplicationCompliant nameChanged representativeChanged originalIssuer workdays := by
+  intro compliant
+  obtain ⟨issuer, deadline⟩ := compliant changed
+  rcases defect with late | wrong
+  · exact (Nat.not_lt_of_ge deadline) late
+  · rw [wrong] at issuer
+    contradiction
+
+example : changeApplicationCompliant true false true 15 := by
+  unfold changeApplicationCompliant
+  decide
+
+example : ¬ changeApplicationCompliant false true true 16 := by
+  unfold changeApplicationCompliant
+  decide
+```
+
+</details>
+
+> 第三十七条　小型屠宰场点超出所在地州、市（地）人民政府（行政公署）规定的销售范围销售畜禽产品的，由县级以上人民政府农业农村主管部门责令限期改正；逾期不改正的，处五千元以上一万元以下的罚款。
+
+[第 37 条 · 超规定销售范围且逾期不改的罚款幅度 · 查看 Lean 形式化](新疆维吾尔自治区畜禽屠宰管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 超规定销售范围且逾期不改的罚款幅度。小型场点超出规定销售范围并在责令限期改正后逾期不改的，罚款五千元至一万元，含两端。 -/
+def salesFineWithinArticle (smallSite outsideRange uncorrectedAfterDeadline : Bool)
+    (yuan : Nat) : Prop :=
+  smallSite = true ∧ outsideRange = true ∧ uncorrectedAfterDeadline = true ∧
+    5000 ≤ yuan ∧ yuan ≤ 10000
+
+theorem salesFineHasLowerBound
+    {smallSite outsideRange uncorrectedAfterDeadline : Bool} {yuan : Nat}
+    (fine : salesFineWithinArticle smallSite outsideRange uncorrectedAfterDeadline yuan) :
+    5000 ≤ yuan :=
+  fine.2.2.2.1
+
+example : salesFineWithinArticle true true true 10000 := by
+  unfold salesFineWithinArticle
+  decide
+
+example : ¬ salesFineWithinArticle true true false 5000 := by
+  unfold salesFineWithinArticle
+  decide
+```
+
+</details>
+
+### [新疆维吾尔自治区矿产资源勘查投入监督管理规定](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190b4a7cb472999)
+
+索引公布日 2024-06-01，施行日 2024-06-01。
+
+> 第六条　矿产资源勘查投入不得低于国家规定的标准。探矿权人当年度的勘查投入高于最低勘查投入标准的，高于的部分可以计入下一个勘查年度的勘查投入。
+
+[第 6 条 · 年度勘查投入高于最低标准时可结转的金额 · 查看 Lean 形式化](新疆维吾尔自治区矿产资源勘查投入监督管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度勘查投入高于最低标准时可结转的金额。仅超过当年度最低标准的部分可以计入下一勘查年度。 -/
+def CarryoverAllowed (actual minimum amount : Nat) : Prop :=
+  minimum < actual ∧ amount ≤ actual - minimum
+
+theorem carryover_iff_within_excess (actual minimum amount : Nat)
+    (h : minimum < actual) :
+    CarryoverAllowed actual minimum amount ↔ minimum + amount ≤ actual := by
+  unfold CarryoverAllowed
+  omega
+
+example : CarryoverAllowed 120 100 20 := by unfold CarryoverAllowed; decide
+example : ¬ CarryoverAllowed 120 100 21 := by unfold CarryoverAllowed; decide
+```
+
+</details>
+
+> 第九条　探矿权人未完成最低勘查投入、拒绝接受监督检查或者弄虚作假的，由县级以上人民政府自然资源主管部门责令限期改正；逾期不改正的，依法予以罚款并再次责令改正；拒不改正的，原发证机关依法吊销其矿产资源勘查许可证。
+> 探矿权人在本条第一款的整改期限内，主动向矿业权登记管理机关申请缩减勘查面积，且缩减后勘查面积范围的勘查投入符合国家规定标准的，视为改正完成。
+
+[第 9 条 · 第二款的缩减勘查面积视为改正完成规则 · 查看 Lean 形式化](新疆维吾尔自治区矿产资源勘查投入监督管理规定.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的缩减勘查面积视为改正完成规则。在整改期限内主动向矿业权登记管理机关申请缩减勘查面积，且缩减后范围的勘查投入达到国家标准。 -/
+def DeemedCorrected (withinPeriod voluntary filedWithRegistrationAuthority : Bool)
+    (actual revisedMinimum : Nat) : Prop :=
+  withinPeriod = true ∧ voluntary = true ∧ filedWithRegistrationAuthority = true ∧
+    revisedMinimum ≤ actual
+
+theorem late_request_excludes_deemed_correction
+    (voluntary filedWithRegistrationAuthority : Bool) (actual revisedMinimum : Nat) :
+    ¬ DeemedCorrected false voluntary filedWithRegistrationAuthority actual revisedMinimum := by
+  simp [DeemedCorrected]
+
+example : DeemedCorrected true true true 80 80 := by unfold DeemedCorrected; decide
+example : ¬ DeemedCorrected true true true 79 80 := by unfold DeemedCorrected; decide
+```
+
+</details>
+
+### [新疆维吾尔自治区矿产资源管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f333208941d4)
+
+索引公布日 2024-11-29，施行日 2024-11-29。
+
+> 第十七条　探矿权人有下列情况之一的，应当向自治区地质矿产主管部门办理变更勘查登记手续：
+> （一）变更勘查工作范围的；
+> （二）变更勘查工作对象的；
+> （三）变更勘查工作阶段的；
+> （四）转让探矿权或者变更探矿权人名称的。
+
+[第 17 条 · 探矿权变更登记 · 查看 Lean 形式化](新疆维吾尔自治区矿产资源管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 探矿权变更登记。勘查工作范围、对象、阶段变更，或者转让探矿权、变更探矿权人名称，均触发向自治区地质矿产主管部门办理变更登记的义务。 -/
+def explorationChangeRegistration
+    (rangeChanged objectChanged stageChanged transferred holderNameChanged : Bool) : Bool :=
+  rangeChanged || objectChanged || stageChanged || transferred || holderNameChanged
+
+theorem nameChangeRequiresRegistration (stageChanged : Bool) :
+    explorationChangeRegistration false false stageChanged false true = true := by
+  cases stageChanged <;> rfl
+
+example : explorationChangeRegistration false false false true false = true := rfl
+example : explorationChangeRegistration false false false false false = false := rfl
+```
+
+</details>
+
+> 第四十五条　有下列行为之一的，没收违法所得，并处违法所得50%以下罚款；无违法所得的，处5万元以下罚款。已取得探矿权、采矿权的，吊销勘查许可证、采矿许可证：
+> （一）买卖、出租或者以其他形式转让矿产资源的；
+> （二）将探矿权、采矿权倒卖牟利的。
+
+[第 45 条 · 矿产资源违法交易的罚款上限 · 查看 Lean 形式化](新疆维吾尔自治区矿产资源管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 矿产资源违法交易的罚款上限。对条文所列的违法交易行为，有违法所得时罚款不超过所得的百分之五十，无违法所得时不超过五万元。本模型以元为单位，仅表示罚款上限。 -/
+def mineralTransactionFineWithinCap (illegalIncome fine : Nat) : Prop :=
+  if illegalIncome = 0 then fine ≤ 50000 else 2 * fine ≤ illegalIncome
+
+theorem fineAboveHalfExcluded {illegalIncome fine : Nat}
+    (hasIncome : illegalIncome ≠ 0) (aboveHalf : illegalIncome < 2 * fine) :
+    ¬ mineralTransactionFineWithinCap illegalIncome fine := by
+  simp [mineralTransactionFineWithinCap, hasIncome, Nat.not_le.mpr aboveHalf]
+
+example : mineralTransactionFineWithinCap 0 50000 := by
+  unfold mineralTransactionFineWithinCap
+  decide
+
+example : ¬ mineralTransactionFineWithinCap 700 351 := by
+  unfold mineralTransactionFineWithinCap
+  decide
+```
+
+</details>
+
+### [新疆维吾尔自治区社会信用条例](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018f0a63dffa67dd)
+
+索引公布日 2024-04-02，施行日 2024-10-01。
+
+> 第二十条　公共信用信息实行目录制管理。在执行全国公共信用信息基础目录的同时，地方性法规对公共信用信息纳入范围有补充规定的，自治区、州（市）人民政府发展和改革部门会同有关部门可以编制本行政区域的公共信用信息补充目录，并适时更新。
+> 编制、更新公共信用信息补充目录，应当公开征求意见，报本级人民政府同意后向社会公布。州（市）人民政府发展和改革部门编制、更新的公共信用信息补充目录，还应当报自治区人民政府发展和改革部门备案。
+
+[第 20 条 · 补充目录的编制权限与公布程序 · 查看 Lean 形式化](新疆维吾尔自治区社会信用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 补充目录的编制权限与公布程序。执行全国基础目录且地方性法规作出补充时可编制，公布需征求意见、经本级政府同意，州（市）另须备案。 -/
+def supplementalCatalog (nationalCatalog localAddition publicComment approval prefecture filed : Bool) : Bool :=
+  nationalCatalog && localAddition && publicComment && approval && (!prefecture || filed)
+
+theorem prefectureCatalogRequiresFiling (filed : Bool) :
+    supplementalCatalog true true true true true filed = filed := by
+  rfl
+
+example : supplementalCatalog true true true true false false = true := by decide
+example : supplementalCatalog true true true true true false = false := by decide
+```
+
+</details>
+
+> 第四十六条　除法律、法规和国家规定不可修复的失信信息外，信用主体主动纠正失信行为、消除不良影响，可在最短公示期限届满后申请信用修复。受理信用修复申请的组织应当按照规定予以修复。
+
+[第 46 条 · 信用修复申请条件 · 查看 Lean 形式化](新疆维吾尔自治区社会信用条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 信用修复申请条件。主动纠正、消除影响并届满最短公示期限后可申请，排除依法不可修复的信息。 -/
+def mayApplyForRepair (corrected impactRemoved minimumExpired nonrepairable : Bool) : Bool :=
+  corrected && impactRemoved && minimumExpired && !nonrepairable
+
+theorem repairExceptionControlsEligibility (nonrepairable : Bool) :
+    mayApplyForRepair true true true nonrepairable = !nonrepairable := by
+  rfl
+
+example : mayApplyForRepair true true true false = true := by decide
+example : mayApplyForRepair true true false false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区社会科学普及条例](https://flk.npc.gov.cn/detail?id=ff80818179b2b3250179f40eb851770f)
+
+索引公布日 2021-03-25，施行日 2021-07-01。
+
+> 第二十九条　县级以上人民政府应当将社会科学普及公共场馆、设施的建设纳入国土空间规划，加强对现有社会科学普及公共场馆、设施的利用、维修和改造。
+> 政府投资建设的社会科学普及公共场馆、设施应当免费开放，不得擅自拆除或者改变用途。鼓励有条件的单位向公众开放其社会科学普及场馆和设施。
+> 鼓励、支持社会组织和个人建设社会科学普及场馆、设施，开展公益性社会科学普及活动。
+
+[第 29 条 · 第二款政府投资场馆和设施 · 查看 Lean 形式化](新疆维吾尔自治区社会科学普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款政府投资场馆和设施。政府投资建设的社会科学普及公共场馆或设施应当免费开放，拆除和改变用途须经授权。 -/
+def venueAccessCompliant
+    (governmentFunded publicScienceVenueOrFacility freeAccess demolished useChanged authorized : Bool) : Bool :=
+  !(governmentFunded && publicScienceVenueOrFacility) ||
+    (freeAccess && (!(demolished || useChanged) || authorized))
+
+theorem government_funded_venue_requires_free_access_and_authorization
+    (freeAccess demolished useChanged authorized : Bool) :
+    venueAccessCompliant true true freeAccess demolished useChanged authorized =
+      (freeAccess && (!(demolished || useChanged) || authorized)) := rfl
+
+example : venueAccessCompliant true true true false true true = true := by decide
+example : venueAccessCompliant true true true true false false = false := by decide
+example : venueAccessCompliant true true false false false true = false := by decide
+```
+
+</details>
+
+> 第三十七条　鼓励和支持公民、法人和其他组织对社会科学普及事业进行捐赠。
+> 任何单位和个人不得侵占、截留、克扣、挪用社会科学普及经费以及公民、法人和其他组织资助、捐赠用于社会科学普及事业的款物。
+> 对捐赠款物用于社会科学普及事业或者投资建设社会科学普及场馆、设施的，依法享受有关优惠政策。
+
+[第 37 条 · 第三款优惠政策适用条件 · 查看 Lean 形式化](新疆维吾尔自治区社会科学普及条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款优惠政策适用条件。捐赠款物用于社会科学普及事业，或者投资建设社会科学普及场馆、设施的，依法享受有关优惠政策。 -/
+def qualifiesForPreferentialPolicy (donationUsedForPublicScience facilityConstructionInvestment : Bool) : Bool :=
+  donationUsedForPublicScience || facilityConstructionInvestment
+
+theorem either_qualifying_use_triggers_preferential_policy
+    (donationUsedForPublicScience facilityConstructionInvestment : Bool) :
+    qualifiesForPreferentialPolicy donationUsedForPublicScience facilityConstructionInvestment = true ↔
+      donationUsedForPublicScience = true ∨ facilityConstructionInvestment = true := by
+  cases donationUsedForPublicScience <;> cases facilityConstructionInvestment <;> decide
+
+example : qualifiesForPreferentialPolicy true false = true := by decide
+example : qualifiesForPreferentialPolicy false true = true := by decide
+example : qualifiesForPreferentialPolicy false false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区禁毒条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192b21be4716e38)
+
+索引公布日 2024-10-05，施行日 2025-01-01。
+
+> 第四条　县级以上人民政府应当将禁毒工作纳入国民经济和社会发展规划，所需经费列入本级财政预算。
+> 乡镇人民政府、街道办事处根据禁毒工作需要明确禁毒工作的机构和人员，并依法做好禁毒宣传教育、社区戒毒和社区康复、社会面吸毒人员的服务管理等工作。
+> 村民委员会、居民委员会应当协助做好禁毒相关工作，并根据工作需要确定禁毒联络员。
+
+[第 4 条 · 第一款，县级以上人民政府发展规划与财政预算 · 查看 Lean 形式化](新疆维吾尔自治区禁毒条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，县级以上人民政府发展规划与财政预算。县级以上人民政府应当纳入发展规划并将经费列入本级财政预算。 -/
+def article4MeetsPlanningAndBudget (inPlan inOwnBudget : Bool) : Bool :=
+  inPlan && inOwnBudget
+
+theorem article4_missing_budget (inPlan : Bool) :
+    article4MeetsPlanningAndBudget inPlan false = false := by
+  simp [article4MeetsPlanningAndBudget]
+
+example : article4MeetsPlanningAndBudget true true = true := by decide
+example : article4MeetsPlanningAndBudget true false = false := by decide
+```
+
+</details>
+
+> 第十二条　县级以上人民政府教育行政部门应当将禁毒知识纳入教育、教学内容，指导和督促学校开展毒品预防教育工作；推进青少年毒品预防教育数字化平台应用，加强毒品预防教育师资队伍建设。学校应当针对不同年龄阶段学生的心理特点和认知规律，组织开展禁毒教育活动。
+> 公安、司法行政、卫生健康、市场监督管理等部门应当协助教育行政部门和学校开展禁毒宣传教育。
+
+[第 12 条 · 第一款，教育行政部门的教育、教学内容和学校工作指导 · 查看 Lean 形式化](新疆维吾尔自治区禁毒条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，教育行政部门的教育、教学内容和学校工作指导。县级以上人民政府教育行政部门须纳入教育教学内容，并指导和督促学校开展预防教育。 -/
+def article12MeetsContentAndGuidance (included guided supervised : Bool) : Bool :=
+  included && guided && supervised
+
+theorem article12_supervision_required (included guided : Bool) :
+    article12MeetsContentAndGuidance included guided false = false := by
+  simp [article12MeetsContentAndGuidance]
+
+example : article12MeetsContentAndGuidance true true true = true := by decide
+example : article12MeetsContentAndGuidance true true false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区科学技术协会条例](https://flk.npc.gov.cn/detail?id=ff808181907350630190b96b64030706)
+
+索引公布日 2024-06-06，施行日 2024-07-01。
+
+> 第七条　县级以上人民政府应当将科协工作经费列入本级财政预算，并及时、足额拨付。
+> 县（市、区）人民政府应当为乡镇（街道）设立的科协基层组织提供必要的经费保障，确保其正常开展工作。
+
+[第 7 条 · 第一款县级以上人民政府的科协工作经费义务 · 查看 Lean 形式化](新疆维吾尔自治区科学技术协会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款县级以上人民政府的科协工作经费义务。本级预算、拨付及时和拨付足额三项均须满足。 -/
+abbrev FundingCompliant (inLocalBudget paidOnTime : Bool) (due paid : Nat) : Prop :=
+  inLocalBudget = true ∧ paidOnTime = true ∧ due ≤ paid
+
+theorem late_payment_fails (inLocalBudget : Bool) (due paid : Nat) :
+    ¬ FundingCompliant inLocalBudget false due paid := by
+  simp [FundingCompliant]
+
+example : FundingCompliant true true 100 100 := by decide
+example : ¬ FundingCompliant true true 100 99 := by decide
+```
+
+</details>
+
+> 第二十一条　县级以上人民政府应当将科学技术普及场馆、科学技术普及设施等建设纳入国土空间规划，保障政府投资建设的科学技术普及场馆、科学技术普及设施正常运行，支持社会力量投资建设科学技术普及场馆、科学技术普及设施。
+> 县级以上人民政府投资建设的科学技术普及场馆、科学技术普及设施依法交由科协管理的，应当按照国家有关规定向公众免费开放。
+
+[第 21 条 · 第二款政府投资建设的科普场馆、设施 · 查看 Lean 形式化](新疆维吾尔自治区科学技术协会条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款政府投资建设的科普场馆、设施。县级以上人民政府投资建设且依法交由科协管理时，须按照国家有关规定向公众免费开放。 -/
+abbrev FreeAccessCompliant (countyOrHigherInvestment lawfullyAssignedToAssociation
+    openToPublicFreeUnderNationalRules : Bool) : Prop :=
+  (countyOrHigherInvestment = true ∧ lawfullyAssignedToAssociation = true) →
+    openToPublicFreeUnderNationalRules = true
+
+theorem qualifying_facilities_require_free_access (freeAccess : Bool)
+    (compliant : FreeAccessCompliant true true freeAccess) : freeAccess = true :=
+  compliant ⟨rfl, rfl⟩
+
+example : FreeAccessCompliant true true true := by decide
+example : ¬ FreeAccessCompliant true true false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区科学技术普及条例](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f32160e5f1778)
+
+国家库快照版本 ff8080816f21a161016f32160e5f1778。
+
+> 第十九条　科技馆、青少年宫、青少年科技活动中心、博物馆、图书馆、文化馆（宫）应当发挥展示、传播、教育功能，面向社会开展科普活动。
+> 政府投资建设的科普场馆、设施应当常年面向公众开放，并逐步实行免费。对学生、军人、老年人和残疾人免费；运行经费困难的，本级财政应当给予补贴。
+> 政府投资建设的科普场馆、设施，不得擅自改作他用。
+
+[第 19 条 · 第二款 · 查看 Lean 形式化](新疆维吾尔自治区科学技术普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。政府投资科普场馆对列明群体免费，运行经费困难时由本级财政补贴。 -/
+def Art19FreeAdmission (governmentFunded student soldier older disabled : Bool) : Bool :=
+  governmentFunded && (student || soldier || older || disabled)
+
+def Art19FiscalSubsidy (governmentFunded financialDifficulty : Bool) : Bool :=
+  governmentFunded && financialDifficulty
+
+theorem freeAndSubsidizedForListedVisitor (student soldier older disabled : Bool)
+    (listed : (student || soldier || older || disabled) = true) :
+    Art19FreeAdmission true student soldier older disabled = true ∧
+    Art19FiscalSubsidy true true = true := by
+  simp [Art19FreeAdmission, Art19FiscalSubsidy, listed]
+
+example : Art19FreeAdmission true false false true false = true ∧
+    Art19FiscalSubsidy true true = true := by decide
+example : Art19FreeAdmission false true false false false = false ∧
+    Art19FiscalSubsidy true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　县级以上人民政府应当将科普场馆、设施建设纳入本行政区域城乡建设规划和基本建设计划，保证建设资金投入；对现有科普场馆、设施应当加强利用、维修和改造。
+> 因国家建设确需拆迁科普场馆和设施的，应当予以重建。重建科普场馆和设施的选址，应当方便公众参与科普活动；重建的规模、标准不得低于拆迁前原有场馆和设施的规模、标准。
+> 鼓励和支持社会力量投资兴建科普场馆、设施。
+
+[第 27 条 · 第二款重建要求 · 查看 Lean 形式化](新疆维吾尔自治区科学技术普及条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款重建要求。因国家建设确需拆迁时应予重建，选址应方便公众，规模和标准分别不得低于原有水平。 -/
+def Art27RebuildCompliant (nationalConstruction necessaryDemolition rebuilt accessible : Bool)
+    (oldSize newSize oldStandard newStandard : Nat) : Prop :=
+  nationalConstruction = true ∧ necessaryDemolition = true →
+    rebuilt = true ∧ accessible = true ∧ oldSize ≤ newSize ∧ oldStandard ≤ newStandard
+
+theorem smallerReplacementFallsShort (rebuilt accessible : Bool)
+    (oldSize newSize oldStandard newStandard : Nat) (smaller : newSize < oldSize) :
+    ¬ Art27RebuildCompliant true true rebuilt accessible oldSize newSize oldStandard newStandard := by
+  intro compliant
+  exact Nat.not_lt_of_ge (compliant ⟨rfl, rfl⟩).2.2.1 smaller
+
+example : Art27RebuildCompliant true true true true 3 3 2 4 := by
+  intro _
+  decide
+example : ¬ Art27RebuildCompliant true true true true 3 2 2 4 :=
+  smallerReplacementFallsShort true true 3 2 2 4 (by decide)
+```
+
+</details>
+
+### [新疆维吾尔自治区粮食安全保障条例](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611415a234dda)
+
+索引公布日 2022-10-10，施行日 2022-11-01。
+
+> 第二十三条　地方政府储备粮管理费用按粮权属性由同级人民政府承担。县级以上人民政府应当建立和完善本级人民政府粮食储备运营管理制度，建立储备管理费用动态调整机制。
+> 地方政府储备粮因不可抗力造成损失的，由粮权所属人民政府按规定予以核销。
+
+[第 23 条 · 地方政府储备粮损失核销 · 查看 Lean 形式化](新疆维吾尔自治区粮食安全保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方政府储备粮损失核销。地方政府储备粮因不可抗力造成损失的，由粮权所属人民政府按规定核销。 -/
+def reserveLossWriteoff (ownershipGovernment actingGovernment : Nat)
+    (forceMajeureCausedLoss followsRules : Prop) : Prop :=
+  forceMajeureCausedLoss ∧ followsRules ∧ actingGovernment = ownershipGovernment
+
+theorem writeoffRequiresOwnershipGovernment {owner actor : Nat} {cause rules : Prop}
+    (h : reserveLossWriteoff owner actor cause rules) : actor = owner :=
+  h.2.2
+
+example : reserveLossWriteoff 3 3 True True := ⟨True.intro, True.intro, rfl⟩
+
+example : ¬ reserveLossWriteoff 3 4 True True := by
+  simp [reserveLossWriteoff]
+```
+
+</details>
+
+> 第二十七条　从事收购、加工、批发销售的粮食企业应当保持不少于上年度日均经营量五倍的粮食库存，批发销售的个体工商户和销售粮食的大型超市应当保持不少于上年度日均经营量三倍的粮食库存。
+> 特定情形下，由自治区粮食和储备行政管理部门提出粮食企业实行最低、最高库存量的标准和具体实施时间，报自治区人民政府批准后向社会公布并实施。
+
+[第 27 条 · 粮食经营主体的常规库存下限 · 查看 Lean 形式化](新疆维吾尔自治区粮食安全保障条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 粮食经营主体的常规库存下限。从事收购、加工、批发销售的粮食企业适用上年度日均经营量五倍的库存下限，批发销售个体工商户和销售粮食的大型超市适用三倍下限。 -/
+inductive GrainStockOperator where
+  | grainEnterprise
+  | wholesaleIndividual
+  | largeSupermarket
+
+def regularGrainStock (operator : GrainStockOperator) (daily stock : Nat) : Prop :=
+  match operator with
+  | .grainEnterprise => 5 * daily ≤ stock
+  | .wholesaleIndividual | .largeSupermarket => 3 * daily ≤ stock
+
+theorem enterpriseStockMeetsRetailThreshold {daily stock : Nat}
+    (h : regularGrainStock .grainEnterprise daily stock) :
+    regularGrainStock .wholesaleIndividual daily stock ∧
+    regularGrainStock .largeSupermarket daily stock := by
+  change 5 * daily ≤ stock at h
+  change 3 * daily ≤ stock ∧ 3 * daily ≤ stock
+  have smaller : 3 * daily ≤ 5 * daily := Nat.mul_le_mul_right daily (by decide)
+  exact ⟨Nat.le_trans smaller h, Nat.le_trans smaller h⟩
+
+example : regularGrainStock .largeSupermarket 10 30 := by
+  change 3 * 10 ≤ 30
+  decide
+
+example : ¬ regularGrainStock .grainEnterprise 10 49 := by
+  change ¬ 5 * 10 ≤ 49
+  decide
+```
+
+</details>
+
+### [新疆维吾尔自治区红十字会条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c56dce2223d4c)
+
+索引公布日 2023-11-27，施行日 2023-11-27。
+
+> 第十二条　县级以上红十字会开展公开募捐，应当依法向同级民政部门申领公开募捐资格证书、制定募捐方案，并在开展募捐活动前报同级民政部门备案。
+> 县级以上红十字会可以授权红十字会基层组织协助开展募捐和接受捐赠工作。
+> 县级以上红十字会应当充分、高效使用捐赠财产，开展人道救助工作所产生的实际成本，可以通过捐赠协议、公告等方式向捐赠人事前明示，按照有关规定据实列支。
+
+[第 12 条 · 县级以上红十字会公开募捐 · 查看 Lean 形式化](新疆维吾尔自治区红十字会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上红十字会公开募捐。公开募捐须具备同级民政部门的资格证书、募捐方案和活动前同级备案。 -/
+def publicFundraisingReady (certificateFromPeerCivilAffairs plan priorFilingWithPeerCivilAffairs : Bool) : Bool :=
+  certificateFromPeerCivilAffairs && plan && priorFilingWithPeerCivilAffairs
+
+theorem publicFundraisingRequiresPriorFiling (certificate plan : Bool) :
+    publicFundraisingReady certificate plan false = false := by
+  cases certificate <;> cases plan <;> decide
+
+example : publicFundraisingReady true true true = true := by decide
+example : publicFundraisingReady true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　县级以上红十字会应当建立健全财务管理制度，将财政拨款资金和社会捐赠资金、会员会费等分别设置专项账户核算管理，专款专用。
+> 县级以上红十字会应当依法依规对财产的收入和使用情况进行监督，及时向社会公布，并依法接受审计等部门监督和社会监督；红十字会接受社会捐赠及其使用情况，还应当依法接受民政部门的监督。
+
+[第 13 条 · 县级以上红十字会专项账户 · 查看 Lean 形式化](新疆维吾尔自治区红十字会条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上红十字会专项账户。财政拨款、社会捐赠与会员会费须分别设置专项账户核算管理，并专款专用。 -/
+def specialAccountCompliance (fiscalDonationSeparate fiscalDuesSeparate donationDuesSeparate dedicatedUse : Bool) : Bool :=
+  fiscalDonationSeparate && fiscalDuesSeparate && donationDuesSeparate && dedicatedUse
+
+theorem separateAccountsRequireDedicatedUse :
+    specialAccountCompliance true true true false = false := by decide
+
+example : specialAccountCompliance true true true true = true := by decide
+example : specialAccountCompliance true false true true = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区统计管理条例](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3167c2691529)
+
+施行日 1997-11-09。
+
+> 第五条　从事统计工作的统计人员应当取得国家统一规定的统计专业技术任职
+> 资格；未取得
+> 任职资格的，经所在地人民政府统计机构考核合格，并取得统计人员岗位证书后，方可从事
+> 统计工作。
+> 统计机构应当加强对统计人员的统计法律、统计业务培训。
+
+[第 5 条 · 第一款 · 查看 Lean 形式化](新疆维吾尔自治区统计管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。统计专业技术任职资格与替代条件 -/
+def mayDoStatistics (qualified assessed certified : Bool) : Bool :=
+  qualified || (assessed && certified)
+
+theorem unqualifiedNeedsAssessmentAndCertificate (assessed certified : Bool) :
+    mayDoStatistics false assessed certified = true ↔
+      assessed = true ∧ certified = true := by
+  cases assessed <;> cases certified <;> simp [mayDoStatistics]
+
+example : mayDoStatistics false true true = true := by decide
+example : mayDoStatistics false true false = false := by decide
+example : mayDoStatistics true false false = true := by decide
+```
+
+</details>
+
+> 第十一条　自治区人民政府统计机构依照国家规定，定期公布统计资料。
+> 县级以上人民政府及其各部门、各单位公布统计资料，应当由其统计机构或者统计负责人核
+> 定，并依照国家规定的程序报请审批。
+> 县级以上人民政府的统计资料应当以本级统计机构提供的统计资料为准。
+
+[第 11 条 · 第二款 · 查看 Lean 形式化](新疆维吾尔自治区统计管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。县级以上人民政府及其部门、单位公布统计资料前的核定与报批 -/
+def releaseProcedureComplete (verifiedByOffice verifiedByOfficer submitted : Bool) :
+    Bool :=
+  (verifiedByOffice || verifiedByOfficer) && submitted
+
+theorem releaseRequiresVerificationAndSubmission
+    (verifiedByOffice verifiedByOfficer submitted : Bool) :
+    releaseProcedureComplete verifiedByOffice verifiedByOfficer submitted = true ↔
+      (verifiedByOffice = true ∨ verifiedByOfficer = true) ∧ submitted = true := by
+  cases verifiedByOffice <;> cases verifiedByOfficer <;> cases submitted <;>
+    simp [releaseProcedureComplete]
+
+example : releaseProcedureComplete false true true = true := by decide
+example : releaseProcedureComplete true false false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区网络文明建设条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a6de5e5ce75e0)
+
+索引公布日 2025-10-15，施行日 2026-01-01。
+
+> 第十一条　国家机关、企业事业单位、社会团体和其他组织应当将网络文明教育纳入任职培训和岗位培训内容，加强对工作人员的培训培养。
+> 教育行政部门、学校和其他教育机构应当将网络文明教育纳入素质教育内容，开展形式多样的网络文明教育实践活动，提升青少年学生的网络文明素养。
+
+[第 11 条 · 第一款，任职培训与岗位培训 · 查看 Lean 形式化](新疆维吾尔自治区网络文明建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，任职培训与岗位培训。适用组织须将网络文明教育同时纳入任职培训和岗位培训。 -/
+def trainingInclusion (appointmentTraining postTraining : Bool) : Bool :=
+  appointmentTraining && postTraining
+
+theorem missing_post_training_fails (appointmentTraining : Bool) :
+    trainingInclusion appointmentTraining false = false := by
+  cases appointmentTraining <;> rfl
+
+example : trainingInclusion true true = true := rfl
+example : trainingInclusion true false = false := rfl
+```
+
+</details>
+
+> 第二十一条　国家机关、事业单位、群团组织等通过互联网政务应用发布信息的，应当确保发布信息内容的权威性、真实性和准确性。
+
+[第 21 条 · 政务应用发布信息的内容要求 · 查看 Lean 形式化](新疆维吾尔自治区网络文明建设条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政务应用发布信息的内容要求。政务应用发布信息须同时具备权威性、真实性和准确性。 -/
+def officialReleaseContent (authoritative truthful accurate : Bool) : Bool :=
+  authoritative && truthful && accurate
+
+theorem inaccurate_official_release_fails (authoritative truthful : Bool) :
+    officialReleaseContent authoritative truthful false = false := by
+  cases authoritative <;> cases truthful <;> rfl
+
+example : officialReleaseContent true true true = true := rfl
+example : officialReleaseContent true true false = false := rfl
+```
+
+</details>
+
+### [新疆维吾尔自治区老年人权益保障条例](https://flk.npc.gov.cn/detail?id=ff8081818345d258018353df5ec2122b)
+
+索引公布日 2022-08-12，施行日 2022-09-01。
+
+> 第十四条　家庭成员应当关心老年人的精神需求，关注老年人的心理健康。
+> 对委托他人照料或者入住养老机构的老年人，赡养人应当定期看望。赡养人连续三个月未看望的，受委托的照料人或者养老机构可以向赡养人所在单位、居住地的村民委员会、居民委员会提出建议，收到建议的单位、村民委员会、居民委员会应当在五个工作日内督促赡养人前往看望。
+
+[第 14 条 · 受托照料或者入住养老机构的老年人的探望督促 · 查看 Lean 形式化](新疆维吾尔自治区老年人权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 受托照料或者入住养老机构的老年人的探望督促。连续三个月未看望时，受托照料人或养老机构可提出建议。收到建议的相应单位或村居委员会须在五个工作日内督促。 -/
+def maySuggestVisit (entrustedCare residentialCare : Bool) (monthsWithoutVisit : Nat) : Prop :=
+  (entrustedCare = true ∨ residentialCare = true) ∧ 3 ≤ monthsWithoutVisit
+
+def visitUrgingTimely (receivedSuggestion : Bool) (workingDays : Nat) : Prop :=
+  receivedSuggestion = true → workingDays ≤ 5
+
+theorem visitUrgingWithinFiveWorkingDays (days : Nat)
+    (timely : visitUrgingTimely true days) : days ≤ 5 :=
+  timely rfl
+
+example : maySuggestVisit false true 3 := by unfold maySuggestVisit; decide
+example : ¬ maySuggestVisit true false 2 := by unfold maySuggestVisit; decide
+example : visitUrgingTimely true 5 := by unfold visitUrgingTimely; decide
+example : ¬ visitUrgingTimely true 6 := by unfold visitUrgingTimely; decide
+```
+
+</details>
+
+> 第二十四条　具有自治区户籍，年满八十周岁的老年人可享受高龄津贴。
+> 自治区根据全区经济发展状况，适时调整高龄津贴发放标准。州、市（地）人民政府（行政公署）根据本行政区域经济社会发展水平，在不低于自治区高龄津贴发放标准的前提下，可以适当提高本行政区域高龄津贴发放标准。
+
+[第 24 条 · 高龄津贴资格和地方提高标准 · 查看 Lean 形式化](新疆维吾尔自治区老年人权益保障条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高龄津贴资格和地方提高标准。自治区户籍的老年人年满八十周岁可享受高龄津贴。地方提高本行政区域标准时不得低于自治区标准。 -/
+def qualifiesForAllowance (hasRegionalHouseholdRegistration : Bool) (age : Nat) : Prop :=
+  hasRegionalHouseholdRegistration = true ∧ 80 ≤ age
+
+def meetsRegionalAllowanceFloor (regionalStandard localStandard : Nat) : Prop :=
+  regionalStandard ≤ localStandard
+
+theorem allowanceRequiresAgeEighty (registered : Bool) (age : Nat)
+    (eligible : qualifiesForAllowance registered age) : 80 ≤ age :=
+  eligible.2
+
+example : qualifiesForAllowance true 80 := by unfold qualifiesForAllowance; decide
+example : ¬ qualifiesForAllowance false 81 := by unfold qualifiesForAllowance; decide
+example : meetsRegionalAllowanceFloor 100 100 := by unfold meetsRegionalAllowanceFloor; decide
+example : ¬ meetsRegionalAllowanceFloor 100 99 := by unfold meetsRegionalAllowanceFloor; decide
+```
+
+</details>
+
+### [新疆维吾尔自治区职工代表大会条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a7b39db3f16da)
+
+索引公布日 2025-10-15，施行日 2025-10-15。
+
+> 第十七条　职工代表由职工民主选举产生，选举应有本选举单位三分之二以上职工参加方为有效，被选举人应获得全体职工半数以上赞成票方可当选为职工代表。
+> 大型企业事业单位、社会组织的职工代表，应由所属分公司、分厂、车间以及其他分支机构的职工代表大会或职工大会在其职工代表或职工中推选产生。
+
+[第 17 条 · 第一款职工民主选举的票数门槛 · 查看 Lean 形式化](新疆维吾尔自治区职工代表大会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款职工民主选举的票数门槛。本选举单位至少三分之二的职工参加，候选人的赞成票至少达到全体职工的一半。 -/
+def electionThresholds (employees participants approvals : Nat) : Prop :=
+  0 < employees ∧ approvals ≤ participants ∧ participants ≤ employees ∧
+    2 * employees ≤ 3 * participants ∧ employees ≤ 2 * approvals
+
+theorem election_thresholds_met (employees participants approvals : Nat)
+    (population : 0 < employees) (votes : approvals ≤ participants)
+    (attendance : participants ≤ employees)
+    (quorum : 2 * employees ≤ 3 * participants)
+    (support : employees ≤ 2 * approvals) :
+    electionThresholds employees participants approvals :=
+  ⟨population, votes, attendance, quorum, support⟩
+
+example : electionThresholds 12 8 6 := by unfold electionThresholds; decide
+example : ¬ electionThresholds 12 7 6 := by unfold electionThresholds; decide
+example : ¬ electionThresholds 12 8 5 := by unfold electionThresholds; decide
+```
+
+</details>
+
+> 第三十条　职工代表大会审议决定重大事项和进行选举表决时，应当采取无记名投票方式，并以获得全体职工代表过半数赞成票为通过。
+
+[第 30 条 · 重大事项及选举表决的通过条件 · 查看 Lean 形式化](新疆维吾尔自治区职工代表大会条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大事项及选举表决的通过条件。相关表决须采取无记名投票，赞成票须超过全体职工代表半数。 -/
+def votePasses (secretBallot : Bool) (representatives approvals : Nat) : Prop :=
+  secretBallot = true ∧ approvals ≤ representatives ∧ representatives < 2 * approvals
+
+theorem half_support_insufficient (secretBallot : Bool) (representatives approvals : Nat)
+    (exactHalf : representatives = 2 * approvals) :
+    ¬ votePasses secretBallot representatives approvals := by
+  intro passed
+  exact Nat.lt_irrefl representatives (exactHalf ▸ passed.2.2)
+
+example : votePasses true 10 6 := by unfold votePasses; decide
+example : ¬ votePasses true 10 5 := by unfold votePasses; decide
+example : ¬ votePasses false 10 6 := by unfold votePasses; decide
+```
+
+</details>
+
+### [新疆维吾尔自治区艾滋病防治条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cd2e4a8d84ae6)
+
+索引公布日 2019-07-26，施行日 2019-10-01。
+
+> 第五条　县级以上人民政府应当将艾滋病防治工作经费列入本级财政预算，保障宣传教育、预防控制、监测检测、科学研究、关怀救助、监督管理所需的各项经费。
+> 自治区人民政府应当对艾滋病流行严重地区的艾滋病防治工作给予经费补助。
+> 任何单位、组织、个人不得挤占、截留、挪用艾滋病防治专项经费。
+> 艾滋病流行严重地区的确定，由自治区卫生健康行政部门根据国务院卫生健康行政部门的规定公布。
+
+[第 5 条 · 第三款专项经费管理 · 查看 Lean 形式化](新疆维吾尔自治区艾滋病防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款专项经费管理。专项经费禁止挤占、截留和挪用。 -/
+def violatesSpecialFundsRestriction (earmarked occupied withheld diverted : Bool) : Prop :=
+  earmarked = true ∧ (occupied = true ∨ withheld = true ∨ diverted = true)
+
+theorem violatesSpecialFundsRestriction_iff (earmarked occupied withheld diverted : Bool) :
+    violatesSpecialFundsRestriction earmarked occupied withheld diverted ↔
+      (earmarked && (occupied || withheld || diverted)) = true := by
+  simp [violatesSpecialFundsRestriction, Bool.and_eq_true, Bool.or_eq_true, or_assoc]
+
+example : violatesSpecialFundsRestriction true false true false := by
+  unfold violatesSpecialFundsRestriction
+  decide
+
+example : ¬ violatesSpecialFundsRestriction true false false false := by
+  unfold violatesSpecialFundsRestriction
+  decide
+```
+
+</details>
+
+> 第八条　任何单位和个人不得歧视艾滋病病毒感染者、艾滋病病人及其家属。艾滋病病毒感染者、艾滋病病人及其家属享有的婚姻、就业、就医、入学等合法权益受法律保护。
+
+[第 8 条 · 第一句禁止歧视 · 查看 Lean 形式化](新疆维吾尔自治区艾滋病防治条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一句禁止歧视。单位和个人均不得歧视条文保护的本人及其家属。 -/
+def violatesNondiscrimination (protectedPerson familyMember discriminates : Bool) : Prop :=
+  (protectedPerson = true ∨ familyMember = true) ∧ discriminates = true
+
+theorem violatesNondiscrimination_iff (protectedPerson familyMember discriminates : Bool) :
+    violatesNondiscrimination protectedPerson familyMember discriminates ↔
+      ((protectedPerson || familyMember) && discriminates) = true := by
+  simp [violatesNondiscrimination, Bool.and_eq_true, Bool.or_eq_true]
+
+example : violatesNondiscrimination false true true := by
+  unfold violatesNondiscrimination
+  decide
+
+example : ¬ violatesNondiscrimination true false false := by
+  unfold violatesNondiscrimination
+  decide
+```
+
+</details>
+
+### [新疆维吾尔自治区行政执法监督条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c56b750f63ba9)
+
+索引公布日 2023-11-27，施行日 2024-01-01。
+
+> 第十二条　县级以上人民政府及所属工作部门应当加强行政执法监督队伍建设，配备与行政执法监督工作相适应的行政执法监督人员。
+> 行政执法监督人员应当具有法律职业资格或者熟悉有关法律、法规和规章，并具备相应工作能力。
+
+[第 12 条 · 监督人员资格 · 查看 Lean 形式化](新疆维吾尔自治区行政执法监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督人员资格。法律职业资格或熟悉相关规范，且须具备工作能力 -/
+def supervisionQualified (legalQualification familiar capable : Bool) : Bool :=
+  (legalQualification || familiar) && capable
+
+theorem supervisionQualificationNeedsAbility (legalQualification familiar : Bool) :
+    supervisionQualified legalQualification familiar false = false := by
+  cases legalQualification <;> cases familiar <;> decide
+
+example : supervisionQualified false true true = true := by decide
+example : supervisionQualified true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　被监督机关应当自收到《行政执法监督意见书》之日起三十日内整改落实，并向行政执法监督机关书面报告整改落实情况。
+> 被监督机关对行政执法监督意见书有异议的，可以自收到行政执法监督意见书之日起十五日内，向行政执法监督机关申请复查，行政执法监督机关应当自收到申请之日起十五日内予以复查并答复。
+
+[第 28 条 · 整改报告和复查期限 · 查看 Lean 形式化](新疆维吾尔自治区行政执法监督条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 整改报告和复查期限。收到意见书后三十日内整改并书面报告，有异议可在十五日内申请复查 -/
+def rectificationReported (daysSinceReceipt : Nat) (rectified writtenReport : Bool) : Bool :=
+  decide (daysSinceReceipt ≤ 30) && rectified && writtenReport
+
+def reviewRequestTimely (daysSinceReceipt : Nat) (disagrees : Bool) : Bool :=
+  decide (daysSinceReceipt ≤ 15) && disagrees
+
+theorem lateReviewFails (days : Nat) (disagrees : Bool) (h : 15 < days) :
+    reviewRequestTimely days disagrees = false := by
+  simp [reviewRequestTimely, Nat.not_le_of_gt h]
+
+example : rectificationReported 30 true true = true := by decide
+example : rectificationReported 30 true false = false := by decide
+example : reviewRequestTimely 15 true = true := by decide
+example : reviewRequestTimely 16 true = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区街道人大工作条例](https://flk.npc.gov.cn/detail?id=ff808181813ca99901816060f51126d2)
+
+索引公布日 2022-06-07，施行日 2022-06-07。
+
+> 第四条　人大街道工作委员会设主任一名，根据工作需要设副主任一名、委员若干名，主任、副主任应当有一名专职人员，由区市人大常委会主任会议提名，区市人大常委会任免。
+> 人大街道工作委员会主任或者副主任应当为区市人大代表。
+> 人大街道工作委员会应当配备专职工作人员。
+
+[第 4 条 · 工委组成 · 查看 Lean 形式化](新疆维吾尔自治区街道人大工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工委组成。主任一名，副主任至多一名，主任或副主任中至少有一名专职人员和一名区市人大代表，另配专职工作人员。 -/
+def committeeComposition (chairs deputies : Nat)
+    (chairFull deputyFull chairDelegate deputyDelegate dedicatedStaff : Bool) : Bool :=
+  (chairs == 1) && (deputies ≤ 1) &&
+    (chairFull || (deputies == 1 && deputyFull)) &&
+    (chairDelegate || (deputies == 1 && deputyDelegate)) && dedicatedStaff
+
+theorem singleChairRequirements (chairFull deputyFull chairDelegate deputyDelegate : Bool) :
+    committeeComposition 1 0 chairFull deputyFull chairDelegate deputyDelegate true =
+      (chairFull && chairDelegate) := by
+  simp [committeeComposition]
+
+example : committeeComposition 1 1 true false false true true = true := by decide
+example : committeeComposition 1 0 true true false true true = false := by decide
+```
+
+</details>
+
+> 第十一条　人大街道工作委员会的工作经费应当纳入街道部门预算，列入区市财政预算予以保障。街道辖区内的区市人大代表活动经费，由区市人大常委会下拨，人大街道工作委员会统筹安排，专款专用。
+
+[第 11 条 · 预算与代表活动经费 · 查看 Lean 形式化](新疆维吾尔自治区街道人大工作条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预算与代表活动经费。工作经费同时纳入街道部门预算和区市财政预算。代表活动经费由区市人大常委会下拨、由工委统筹并专款专用。 -/
+def fundingArrangements
+    (streetBudget districtBudget standingCommitteeAllocation coordinated earmarked : Bool) : Bool :=
+  streetBudget && districtBudget && standingCommitteeAllocation && coordinated && earmarked
+
+theorem activityFundingRequirements (allocation coordinated earmarked : Bool) :
+    fundingArrangements true true allocation coordinated earmarked =
+      (allocation && coordinated && earmarked) := by
+  simp [fundingArrangements]
+
+example : fundingArrangements true true true true true = true := by decide
+example : fundingArrangements true true true true false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区警务辅助人员管理条例](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c7466f3a93e85)
+
+索引公布日 2021-09-28，施行日 2021-11-01。
+
+> 第十七条　除法律、法规另有规定外，人民警察的配偶、直系血亲、三代以内旁系血亲以及近姻亲，不得被招聘到该人民警察同一部门，或者有直接管理、直接利害关系的岗位。
+
+[第 17 条 · 招聘岗位的亲属回避 · 查看 Lean 形式化](新疆维吾尔自治区警务辅助人员管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 招聘岗位的亲属回避。列明亲属与同一部门或直接关系岗位相结合时触发限制，法律法规另有规定的除外。 -/
+def recruitmentRestricted (spouse lineal collateralWithinThree closeByMarriage sameDept directManagement directInterest legalException : Bool) : Bool :=
+  (spouse || lineal || collateralWithinThree || closeByMarriage) &&
+    (sameDept || directManagement || directInterest) && !legalException
+
+theorem recruitmentRestrictionYieldsToException (a b c d e f g : Bool) :
+    recruitmentRestricted a b c d e f g true = false := by
+  simp [recruitmentRestricted]
+
+example : recruitmentRestricted false false true false false true false false = true := by decide
+example : recruitmentRestricted true false false false false false false false = false := by decide
+```
+
+</details>
+
+> 第四十三条　辅警具有法律、法规规定或者合同、劳务派遣协议约定的解除劳动关系的情形，用人单位可以依法解除劳动合同或者退回劳务派遣单位。
+
+[第 43 条 · 解除劳动关系或退回派遣单位的依据 · 查看 Lean 形式化](新疆维吾尔自治区警务辅助人员管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 解除劳动关系或退回派遣单位的依据。规定或约定的解除劳动关系情形须至少存在一项，方触发本条所述依法解除或退回的处理权限。 -/
+def hasTerminationGround (law regulation laborContract dispatchAgreement : Bool) : Bool :=
+  law || regulation || laborContract || dispatchAgreement
+
+theorem dispatchAgreementGroundSuffices (law regulation laborContract : Bool) :
+    hasTerminationGround law regulation laborContract true = true := by
+  simp [hasTerminationGround]
+
+example : hasTerminationGround false false true false = true := by decide
+example : hasTerminationGround false false false false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区计量监督管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a7b39e8fa32dd)
+
+索引公布日 2025-10-15，施行日 2025-10-15。
+
+> 第七条　计量检定机构自接到送检计量器具之日起，应当在15个工作日内完成检定、校准工作，确需延长时间的，应当与受检单位协商确定。
+
+[第 7 条 · 计量检定、校准办理期限 · 查看 Lean 形式化](新疆维吾尔自治区计量监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计量检定、校准办理期限。收到送检器具后按工作日计时；超过十五个工作日须确需延长并与受检单位协商确定。 -/
+def article7DeadlineSatisfied (workingDays : Nat)
+    (extensionNecessary extensionAgreed : Bool) : Bool :=
+  decide (workingDays ≤ 15) || (extensionNecessary && extensionAgreed)
+
+theorem over_limit_requires_agreed_extension (days : Nat)
+    (necessary agreed : Bool) (late : 15 < days) :
+    article7DeadlineSatisfied days necessary agreed = (necessary && agreed) := by
+  simp [article7DeadlineSatisfied, Nat.not_le_of_lt late]
+
+example : article7DeadlineSatisfied 15 false false = true := by decide
+example : article7DeadlineSatisfied 16 true true = true := by decide
+example : article7DeadlineSatisfied 16 true false = false := by decide
+```
+
+</details>
+
+> 第十五条　任何单位和个人有权对计量违法行为举报、投诉。市场监督管理部门和其他有关部门应当在接到举报、投诉之日起七个工作日内作出是否受理的决定，通知举报、投诉者；不予受理的，应向举报、投诉者说明原因，并为举报、投诉者保密。
+
+[第 15 条 · 计量违法举报、投诉的办理 · 查看 Lean 形式化](新疆维吾尔自治区计量监督管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计量违法举报、投诉的办理。有关部门须在收到举报或投诉之日起七个工作日内作出是否受理的决定并通知；拒绝受理须说明原因，并对举报、投诉者保密。 -/
+def article15ResponseSatisfied (decisionDays : Nat)
+    (accepted notified reasonGiven confidential : Bool) : Bool :=
+  decide (decisionDays ≤ 7) && notified && (accepted || reasonGiven) && confidential
+
+theorem rejection_requires_explanation (days : Nat) (notified reason confidential : Bool)
+    (compliant : article15ResponseSatisfied days false notified reason confidential = true) :
+    reason = true := by
+  cases reason <;> simp_all [article15ResponseSatisfied]
+
+example : article15ResponseSatisfied 7 false true true true = true := by decide
+example : article15ResponseSatisfied 7 false true false true = false := by decide
+example : article15ResponseSatisfied 8 true true false true = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区质量促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192aebbdf8a675c)
+
+索引公布日 2024-10-03，施行日 2024-11-01。
+
+> 第四条　县级以上人民政府应当将质量促进工作纳入国民经济和社会发展规划，建立健全质量促进协调和人才培养机制，研究质量促进的重大政策，协调解决质量促进工作中的重大问题，质量促进工作经费纳入本级财政预算。
+
+[第 4 条 · 县级以上人民政府的规划和财政预算义务 · 查看 Lean 形式化](新疆维吾尔自治区质量促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上人民政府的规划和财政预算义务。质量促进工作须纳入国民经济和社会发展规划，相关工作经费须纳入本级财政预算。 -/
+def article4PlanningAndBudget (inDevelopmentPlan inOwnBudget : Bool) : Bool :=
+  inDevelopmentPlan && inOwnBudget
+
+theorem article4_budgeted_iff_planned (inDevelopmentPlan : Bool) :
+    article4PlanningAndBudget inDevelopmentPlan true = true ↔ inDevelopmentPlan = true := by
+  cases inDevelopmentPlan <;> decide
+
+example : article4PlanningAndBudget true true = true := by decide
+example : article4PlanningAndBudget true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　县级以上人民政府及其有关部门应当在公共服务领域建立消费者满意度评价制度，健全服务质量综合评价体系，加强公共服务质量满意度结果应用。
+
+[第 29 条 · 公共服务质量评价与结果应用 · 查看 Lean 形式化](新疆维吾尔自治区质量促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共服务质量评价与结果应用。县级以上人民政府及其有关部门须建立消费者满意度评价制度、健全服务质量综合评价体系，并加强满意度结果应用。 -/
+def article29EvaluationDuties (satisfactionSystem comprehensiveSystem resultsApplied : Bool) : Bool :=
+  satisfactionSystem && comprehensiveSystem && resultsApplied
+
+theorem article29_requires_application (satisfactionSystem comprehensiveSystem : Bool) :
+    article29EvaluationDuties satisfactionSystem comprehensiveSystem false = false := by
+  cases satisfactionSystem <;> cases comprehensiveSystem <;> decide
+
+example : article29EvaluationDuties true true true = true := by decide
+example : article29EvaluationDuties true true false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区边境管理条例](https://flk.npc.gov.cn/detail?id=ff80818186024df3018611493f346a6f)
+
+索引公布日 2022-12-08，施行日 2022-12-08。
+
+> 第五条　自治区人民政府、兵团以及边境所在的县级以上人民政府、师（市）、团（场）应当完善人防、物防、技防相结合的边境立体化、信息化、智能化防控体系建设，保障运行和维护经费，加大对边境地区交通、通信、电力、文化教育、医疗卫生等基础设施建设的投入。
+
+[第 5 条 · 民生基础设施投入，限交通、通信、电力与文化教育四项 · 查看 Lean 形式化](新疆维吾尔自治区边境管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民生基础设施投入，限交通、通信、电力与文化教育四项。以条载主管主体为前提，核对四项民生基础设施投入是否均有增加。 -/
+def civilInfrastructureInvestment (responsible road communications power education : Bool) : Bool :=
+  responsible && road && communications && power && education
+
+theorem civilInfrastructureAllIncreased :
+    civilInfrastructureInvestment true true true true true = true := rfl
+
+example : civilInfrastructureInvestment true true true true true = true := by decide
+example : civilInfrastructureInvestment true true true false true = false := by decide
+```
+
+</details>
+
+> 第十条　自治区人民政府、兵团以及边境所在的县级以上人民政府、师（市）、团（场）应当扶持边境地区产业发展，支持开展边境贸易，对边境地区与邻国依法开展的经济文化交流等活动提供通关便利。
+
+[第 10 条 · 依法开展的对邻国经济文化交流等活动 · 查看 Lean 形式化](新疆维吾尔自治区边境管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法开展的对邻国经济文化交流等活动。对来自条例所指边境地区、与邻国开展且依法进行的交流活动，相关主管主体提供通关便利。 -/
+def exchangeFacilitationApplies
+    (fromRelevantRegion withNeighbor economicOrCultural lawful : Bool) : Bool :=
+  fromRelevantRegion && withNeighbor && economicOrCultural && lawful
+
+theorem unlawfulExchangeOutsideScope (region neighbor category : Bool) :
+    exchangeFacilitationApplies region neighbor category false = false := by
+  simp [exchangeFacilitationApplies]
+
+example : exchangeFacilitationApplies true true true true = true := by decide
+example : exchangeFacilitationApplies true false true true = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区道路运输条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a7b39f0b12ba4)
+
+索引公布日 2025-10-15，施行日 2025-10-15。
+
+> 第十条　班车客运、包车客运、旅游客运、公共汽车客运、巡游出租汽车客运、网络预约出租汽车客运的经营期限为四至八年。经营期限届满，需要继续经营的，应当在期满六十日前向原许可机关提出申请。
+
+[第 10 条 · 所列六类客运的经营期限 · 查看 Lean 形式化](新疆维吾尔自治区道路运输条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列六类客运的经营期限。经营期限四至八年 -/
+def validOperatingTerm (years : Nat) : Prop :=
+  4 ≤ years ∧ years ≤ 8
+
+theorem operatingTermEndpoints : validOperatingTerm 4 ∧ validOperatingTerm 8 := by
+  unfold validOperatingTerm
+  decide
+
+example : validOperatingTerm 6 := by
+  unfold validOperatingTerm
+  decide
+
+example : ¬ validOperatingTerm 9 := by
+  unfold validOperatingTerm
+  decide
+```
+
+</details>
+
+> 第十二条　县级以上人民政府应当扶持农村道路客运发展，推进城乡客运一体化。
+> 农村客运可以实行区域运营、循环运营、专线运营等方式；实行公交化运营并享受公交财政补贴和税费优惠的，应当执行城市公共汽车服务标准和票价政策。
+
+[第 12 条 · 农村客运优惠条件下的服务与票价义务 · 查看 Lean 形式化](新疆维吾尔自治区道路运输条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村客运优惠条件下的服务与票价义务。农村客运实行公交化并同时享受公交财政补贴和税费优惠时，须执行城市公共汽车服务标准及票价政策 -/
+def ruralBusCompliance (busStyle subsidy taxPreference serviceStandard farePolicy : Bool) : Prop :=
+  (busStyle = true ∧ subsidy = true ∧ taxPreference = true) →
+    serviceStandard = true ∧ farePolicy = true
+
+theorem requiredUrbanBusCompliance (serviceStandard farePolicy : Bool)
+    (h : ruralBusCompliance true true true serviceStandard farePolicy) :
+    serviceStandard = true ∧ farePolicy = true :=
+  h ⟨rfl, rfl, rfl⟩
+
+example : ruralBusCompliance true true true true true := by
+  unfold ruralBusCompliance
+  decide
+
+example : ¬ ruralBusCompliance true true true true false := by
+  unfold ruralBusCompliance
+  decide
+```
+
+</details>
+
+### [新疆维吾尔自治区邮政条例](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01681228a0f30110)
+
+索引公布日 2018-11-30，施行日 2019-01-01。
+
+> 第十四条　因实施城乡建设规划需要征收邮政营业场所、邮件处理场所的，城乡规划主管部门应当按照保障邮政普遍服务、方便用邮、就近设置和不少于原有面积的原则，重新设置邮政营业场所、邮件处理场所。
+> 不符合前款规定的，不得批准征收。
+
+[第 14 条 · 因城乡建设规划需要征收邮政营业场所或邮件处理场所 · 查看 Lean 形式化](新疆维吾尔自治区邮政条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 因城乡建设规划需要征收邮政营业场所或邮件处理场所。重设须保障普遍服务、方便用邮、就近且面积不小于原面积；不合规不得批准。 -/
+def postalReplacementCompliant (universalService convenient nearby : Bool)
+    (oldArea newArea : Nat) : Prop :=
+  universalService = true ∧ convenient = true ∧ nearby = true ∧ oldArea ≤ newArea
+
+theorem smallerReplacementFails (oldArea newArea : Nat) (h : newArea < oldArea) :
+    ¬ postalReplacementCompliant true true true oldArea newArea := by
+  intro compliant
+  exact (Nat.not_le_of_lt h) compliant.2.2.2
+
+example : postalReplacementCompliant true true true 100 100 := by unfold postalReplacementCompliant <;> decide
+example : ¬ postalReplacementCompliant true true false 100 120 := by unfold postalReplacementCompliant <;> decide
+```
+
+</details>
+
+> 第五十条　邮政企业、快递企业应当向社会公布监督电话，设置监督信箱，受理用户举报或者投诉，并自接到用户举报或者投诉之日起十日内予以答复。
+> 用户对处理结果有异议的，可以向邮政管理机构申诉，邮政管理机构应当自接到申诉之日起三十日内作出答复。
+
+[第 50 条 · 邮政企业、快递企业收到用户举报或投诉，以及邮政管理机构接到用户申诉 · 查看 Lean 形式化](新疆维吾尔自治区邮政条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 邮政企业、快递企业收到用户举报或投诉，以及邮政管理机构接到用户申诉。企业收到举报或投诉后十日内答复。用户对处理结果有异议时可申诉，机构自接到申诉起三十日内答复。 -/
+inductive PostalReplyStage where
+  | enterpriseComplaint
+  | regulatorAppeal
+
+def postalReplyTimely (stage : PostalReplyStage) (daysSinceReceipt : Nat) : Prop :=
+  match stage with
+  | .enterpriseComplaint => daysSinceReceipt ≤ 10
+  | .regulatorAppeal => daysSinceReceipt ≤ 30
+
+theorem dayElevenDistinguishesReplyStages :
+    postalReplyTimely .regulatorAppeal 11 ∧ ¬ postalReplyTimely .enterpriseComplaint 11 :=
+  ⟨by unfold postalReplyTimely; decide, by unfold postalReplyTimely; decide⟩
+
+example : postalReplyTimely .enterpriseComplaint 10 := by unfold postalReplyTimely <;> decide
+example : ¬ postalReplyTimely .regulatorAppeal 31 := by unfold postalReplyTimely <;> decide
+```
+
+</details>
+
+### [新疆维吾尔自治区野生植物保护条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9c9765534b4)
+
+索引公布日 2018-09-21，施行日 2018-09-21。
+
+> 第六条　县级以上人民政府应当加强对保护野生植物工作的领导，开展保护野生植物的宣传教育，并将保护野生植物工作经费列入本级财政预算。
+> 鼓励和支持大专院校、科研单位依法开展野生植物引种驯化、栽培和开发利用的研究工作。
+
+[第 6 条 · 第一款规定的县级以上人民政府职责 · 查看 Lean 形式化](新疆维吾尔自治区野生植物保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款规定的县级以上人民政府职责。加强工作领导、开展宣传教育并将保护工作经费列入本级财政预算。 -/
+def protectionDutiesMet (leadership education inLocalBudget : Prop) : Prop :=
+  leadership ∧ education ∧ inLocalBudget
+
+theorem budgetRequiredForDuties {leadership education inLocalBudget : Prop}
+    (h : protectionDutiesMet leadership education inLocalBudget) : inLocalBudget :=
+  h.2.2
+
+example : protectionDutiesMet True True True := ⟨trivial, trivial, trivial⟩
+
+example : ¬ protectionDutiesMet True True False :=
+  fun h => budgetRequiredForDuties h
+```
+
+</details>
+
+> 第九条　自治区野生植物行政主管部门应当根据野生植物资源调查结果，编制自治区野生植物资源保护发展规划，报自治区人民政府批准实施；州、市（地）、县（市）野生植物行政主管部门应当依据自治区野生植物资源保护发展规划，结合当地野生植物资源状况，编制本行政区域野生植物资源保护发展规划，报本级人民政府批准实施。
+
+[第 9 条 · 州、市（地）、县（市）保护发展规划的编制和报批 · 查看 Lean 形式化](新疆维吾尔自治区野生植物保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州、市（地）、县（市）保护发展规划的编制和报批。依据自治区规划，结合当地资源状况，并报本级人民政府批准实施。 -/
+def localPlanProcedureMet (followsRegionalPlan reflectsLocalResources approvedBySameLevel : Prop) :
+    Prop :=
+  followsRegionalPlan ∧ reflectsLocalResources ∧ approvedBySameLevel
+
+theorem localPlanNeedsLocalBasisAndApproval
+    {followsRegionalPlan reflectsLocalResources approvedBySameLevel : Prop}
+    (h : localPlanProcedureMet followsRegionalPlan reflectsLocalResources approvedBySameLevel) :
+    reflectsLocalResources ∧ approvedBySameLevel :=
+  h.2
+
+example : localPlanProcedureMet True True True := ⟨trivial, trivial, trivial⟩
+
+example : ¬ localPlanProcedureMet True True False :=
+  fun h => (localPlanNeedsLocalBasisAndApproval h).2
+```
+
+</details>
+
+### [新疆维吾尔自治区铁路安全条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a6dec569861a4)
+
+索引公布日 2025-10-15，施行日 2026-01-01。
+
+> 第十三条　各级铁路护路联防工作主管部门应当明确铁路护路联防经费使用范围，强化经费监督管理，提升铁路护路联防工作保障水平。
+
+[第 13 条 · 经费管理 · 查看 Lean 形式化](新疆维吾尔自治区铁路安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经费管理。主管部门应明确经费使用范围并强化经费监督管理。 -/
+def fundingAdministration (scopeDefined oversightStrengthened : Bool) : Bool :=
+  scopeDefined && oversightStrengthened
+
+theorem oversightWithoutScopeInsufficient :
+    fundingAdministration false true = false := rfl
+
+example : fundingAdministration true true = true := rfl
+example : fundingAdministration true false = false := rfl
+```
+
+</details>
+
+> 第二十四条　铁路车站规划建设应当强化与公路、机场以及城市交通的联运协同，依法落实母婴保健、无障碍环境建设、适老化改造等规定，为老幼病残孕旅客以及其他旅客安全便捷出行创造条件。
+
+[第 24 条 · 铁路车站规划建设的联运与无障碍要求 · 查看 Lean 形式化](新疆维吾尔自治区铁路安全条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 铁路车站规划建设的联运与无障碍要求。仅提取与公路、机场及城市交通联运协同、无障碍环境建设与适老化改造要求。 -/
+def stationPlanningRequirements
+    (road airport urbanTransit accessibility ageFriendly : Bool) : Bool :=
+  road && airport && urbanTransit && accessibility && ageFriendly
+
+theorem missingAirportIntegration (road urbanTransit accessibility ageFriendly : Bool) :
+    stationPlanningRequirements road false urbanTransit accessibility ageFriendly = false := by
+  simp [stationPlanningRequirements]
+
+example : stationPlanningRequirements true true true true true = true := rfl
+example : stationPlanningRequirements true true true false true = false := rfl
+```
+
+</details>
+
+### [新疆维吾尔自治区防范和惩治网络传播虚假信息条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282664f268ed)
+
+施行日 2016-12-10。
+
+> 第四条　自治区从事互联网站、应用程序、即时通讯工具和手机短信息等业务的信息网络服务提供者及信息网络使用者，应当遵守宪法法律，遵守公共秩序，尊重社会公德，不得危害网络安全，不得利用网络从事危害国家安全，编造、传播虚假信息扰乱社会秩序，以及侵害他人名誉、隐私和其他合法权益等活动。
+
+[第 4 条 · 人格权益 · 查看 Lean 形式化](新疆维吾尔自治区防范和惩治网络传播虚假信息条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人格权益。涵盖条例所列的名誉、隐私及其他合法权益。 -/
+def protectedInterestInfringement (reputation privacy otherLawfulInterest : Bool) : Bool :=
+  reputation || privacy || otherLawfulInterest
+
+theorem privacyInfringementCovered (reputation otherLawfulInterest : Bool) :
+    protectedInterestInfringement reputation true otherLawfulInterest = true := by
+  cases reputation <;> rfl
+
+example : protectedInterestInfringement true false false = true := rfl
+example : protectedInterestInfringement false false false = false := rfl
+```
+
+</details>
+
+> 第十六条　信息网络服务提供者，未取得相应许可，擅自从事经营性互联网信息服务，或者超出许可的项目提供服务的，由自治区通信主管部门责令限期改正，有违法所得的，没收违法所得，处违法所得三倍以上五倍以下的罚款；情节严重的，责令关闭网站。
+> 违反本条例规定，未履行备案手续或者超出备案的项目提供服务的，由自治区通信主管部门责令限期改正；拒不改正的，责令关闭网站。
+
+[第 16 条 · 违法所得罚款 · 查看 Lean 形式化](新疆维吾尔自治区防范和惩治网络传播虚假信息条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法所得罚款。对第一款所列违法行为，仅刻画有违法所得时三倍至五倍的罚款数额。 -/
+def unlawfulProceedsFineInRange (proceeds fine : Nat) : Prop :=
+  0 < proceeds ∧ 3 * proceeds ≤ fine ∧ fine ≤ 5 * proceeds
+
+theorem fivefoldFineAllowed (proceeds : Nat) (positive : 0 < proceeds) :
+    unlawfulProceedsFineInRange proceeds (5 * proceeds) := by
+  unfold unlawfulProceedsFineInRange
+  omega
+
+example : unlawfulProceedsFineInRange 100 300 := by unfold unlawfulProceedsFineInRange; decide
+example : ¬ unlawfulProceedsFineInRange 100 501 := by unfold unlawfulProceedsFineInRange; decide
+```
+
+</details>
+
+### [新疆维吾尔自治区集体协商条例](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d305e52df6726)
+
+索引公布日 2023-08-02，施行日 2023-09-01。
+
+> 第十九条　用人单位和职工方产生协商代表时，可以各自确定候补协商代表一至两名。候补协商代表的产生程序、任期与协商代表相同。
+> 协商代表因故不能继续参与集体协商的，由候补协商代表递补。
+
+[第 19 条 · 第一款候补人数 · 查看 Lean 形式化](新疆维吾尔自治区集体协商条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款候补人数。双方可以各自确定一至两名候补代表，也可不设。 -/
+def alternateCountComplies (selects : Bool) (count : Nat) : Prop :=
+  if selects then 1 ≤ count ∧ count ≤ 2 else count = 0
+
+theorem selectedAlternatesOutsideRange (count : Nat) (outside : count = 0 ∨ 3 ≤ count) :
+    ¬ alternateCountComplies true count := by
+  unfold alternateCountComplies
+  simp only [if_true]
+  omega
+
+example : alternateCountComplies true 2 := by unfold alternateCountComplies; decide
+example : ¬ alternateCountComplies true 3 := by unfold alternateCountComplies; decide
+example : alternateCountComplies false 0 := by unfold alternateCountComplies; decide
+```
+
+</details>
+
+> 第二十条　协商代表产生后，应当于五日内在本单位公布。
+> 协商代表履行职责的期限由被代表方确定。协商代表劳动合同期限短于任期的，自动延长至任期期满。协商代表严重违反劳动纪律、用人单位规章制度或者对用人单位利益造成重大损害的，退休或者本人不愿延长劳动合同期限的除外。
+
+[第 20 条 · 第二款劳动合同自动延长 · 查看 Lean 形式化](新疆维吾尔自治区集体协商条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款劳动合同自动延长。劳动合同期限短于代表任期且无法定例外时，合同自动延长至任期期满。 -/
+def automaticExtension (contractEnd termEnd : Nat)
+    (seriousDisciplineViolation seriousRulesViolation majorHarm retired declines : Bool) : Prop :=
+  contractEnd < termEnd ∧ seriousDisciplineViolation = false ∧
+    seriousRulesViolation = false ∧ majorHarm = false ∧ retired = false ∧ declines = false
+
+theorem noAutomaticExtensionAtOrBeyondTerm (contractEnd termEnd : Nat)
+    (discipline rules harm retired declines : Bool) (h : termEnd ≤ contractEnd) :
+    ¬ automaticExtension contractEnd termEnd discipline rules harm retired declines := by
+  intro extension
+  exact (Nat.not_lt_of_ge h) extension.1
+
+example : automaticExtension 6 12 false false false false false := by unfold automaticExtension; decide
+example : ¬ automaticExtension 6 12 false false false false true := by unfold automaticExtension; decide
+```
+
+</details>
+
+### [新疆维吾尔自治区非公有制企业工会条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d70d7a80a2d3f)
+
+施行日 2001-05-01。
+
+> 第八条　企业工会会员人数在25人以上的应当建立工会委员会和工会经费审查委员会。不足25人的，可以选举组织员１人，组织会员开展活动，或者由上级工会按照区域或行业组成联合工会委员会。
+
+[第 8 条 · 企业工会达到法定人数时的组织设置 · 查看 Lean 形式化](新疆维吾尔自治区非公有制企业工会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业工会达到法定人数时的组织设置。工会会员人数达到25人时，工会委员会和工会经费审查委员会应同时设立。 -/
+def UnionCommitteesSatisfied (members : Nat) (unionCommittee auditCommittee : Prop) : Prop :=
+  25 ≤ members → unionCommittee ∧ auditCommittee
+
+theorem unionCommitteesAtThreshold (members : Nat) (unionCommittee auditCommittee : Prop)
+    (threshold : 25 ≤ members)
+    (compliance : UnionCommitteesSatisfied members unionCommittee auditCommittee) :
+    unionCommittee ∧ auditCommittee :=
+  compliance threshold
+
+example : UnionCommitteesSatisfied 25 True True := fun _ => ⟨trivial, trivial⟩
+example : ¬ UnionCommitteesSatisfied 25 True False := fun h => (h (by decide)).2
+```
+
+</details>
+
+> 第十条　企业女劳动者人数在25人以上的，设立工会女工委员会，女工委员会主任由工会女性负责人兼任，不足25人的设女工委员１人，依法维护女工利益。
+
+[第 10 条 · 企业工会的女工代表机构设置 · 查看 Lean 形式化](新疆维吾尔自治区非公有制企业工会条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业工会的女工代表机构设置。女劳动者达到25人时设女工委员会，由工会女性负责人兼任主任。人数不足25人时设一名女工委员。 -/
+def WomenRepresentationSatisfied (workers : Nat)
+    (committee chairIsWomanUnionLeader : Prop) (representatives : Nat) : Prop :=
+  if 25 ≤ workers then committee ∧ chairIsWomanUnionLeader else representatives = 1
+
+theorem womenCommitteeAtThreshold (workers representatives : Nat)
+    (committee chairIsWomanUnionLeader : Prop) (threshold : 25 ≤ workers)
+    (compliance : WomenRepresentationSatisfied workers committee chairIsWomanUnionLeader representatives) :
+    committee ∧ chairIsWomanUnionLeader := by
+  simpa [WomenRepresentationSatisfied, threshold] using compliance
+
+example : WomenRepresentationSatisfied 24 False False 1 := by
+  simp [WomenRepresentationSatisfied]
+example : ¬ WomenRepresentationSatisfied 25 True False 1 := by
+  simp [WomenRepresentationSatisfied]
+```
+
+</details>
+
+### [新疆维吾尔自治区预防中小学生溺水若干规定](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a6e41f8169c0)
+
+索引公布日 2025-07-30，施行日 2025-07-30。
+
+> 第五条　父母或者其他监护人是中小学生校外或者非教育教学期间预防溺水的第一责任人，应当对子女进行经常性预防溺水安全教育，切实履行监护责任，加强安全监管。父母或者其他监护人因外出务工等原因不能履行监护义务的，应当委托具有完全民事行为能力人代为监护。
+
+[第 5 条 · 家长或现任监护人无法履行监护义务时的委托 · 查看 Lean 形式化](新疆维吾尔自治区预防中小学生溺水若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 家长或现任监护人无法履行监护义务时的委托。需要委托具有完全民事行为能力的人代为监护 -/
+def delegationSatisfied (cannotPerform delegationMade fullCivilCapacity : Bool) : Bool :=
+  !cannotPerform || (delegationMade && fullCivilCapacity)
+
+theorem incapableDelegateFailsRequirement (delegationMade : Bool) :
+    delegationSatisfied true delegationMade false = false := by
+  cases delegationMade <;> rfl
+
+example : delegationSatisfied true true true = true := rfl
+example : delegationSatisfied true false true = false := rfl
+example : delegationSatisfied false false false = true := rfl
+```
+
+</details>
+
+> 第九条　对在预防中小学生溺水工作中表现突出的单位和个人，依照有关规定给予表彰奖励。
+> 违反本规定未履行预防中小学生溺水工作职责的，由具有管理权限的单位责令改正；造成严重后果的，对负有责任的领导人员和直接责任人员依法给予处分或者处理；应当承担法律责任的，依法追究责任。
+
+[第 9 条 · 未履行规定职责后的责任处理 · 查看 Lean 形式化](新疆维吾尔自治区预防中小学生溺水若干规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未履行规定职责后的责任处理。由有管理权限的单位责令改正，造成严重后果时依法处理负有责任的领导人员和直接责任人员 -/
+def correctionRequired (omittedDuty managingAuthority : Bool) : Bool :=
+  omittedDuty && managingAuthority
+
+def personnelActionRequired (omittedDuty seriousConsequence responsiblePerson : Bool) : Bool :=
+  omittedDuty && seriousConsequence && responsiblePerson
+
+theorem seriousOmissionRequiresPersonnelAction
+    (omittedDuty seriousConsequence responsiblePerson : Bool)
+    (hDuty : omittedDuty = true) (hSerious : seriousConsequence = true)
+    (hPerson : responsiblePerson = true) :
+    personnelActionRequired omittedDuty seriousConsequence responsiblePerson = true := by
+  simp [personnelActionRequired, hDuty, hSerious, hPerson]
+
+example : correctionRequired true true = true := rfl
+example : personnelActionRequired true true true = true := rfl
+example : personnelActionRequired true false true = false := rfl
+example : personnelActionRequired true true false = false := rfl
+```
+
+</details>
+
+### [新疆维吾尔自治区预防未成年人犯罪条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019637ed56a102b5)
+
+索引公布日 2025-04-02，施行日 2025-06-01。
+
+> 第二十五条　对不在学、未就业的闲散未成年人，有就学意愿的，教育行政部门、人力资源和社会保障部门应当为其接受职业教育、技能培训或者继续教育提供保障；已满十六周岁且有就业意愿的，人力资源和社会保障部门应当向其提供就业创业指导服务和职业技能培训。
+
+[第 25 条 · 闲散未成年人就学保障及就业服务 · 查看 Lean 形式化](新疆维吾尔自治区预防未成年人犯罪条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 闲散未成年人就学保障及就业服务。不在学且未就业的未成年人，有就学意愿时进入就学保障范围。已满十六周岁且有就业意愿时进入就业指导及技能培训范围。 -/
+def educationSupport (inSchool employed wantsEducation : Bool) : Bool :=
+  !inSchool && !employed && wantsEducation
+
+def employmentService (inSchool employed wantsWork : Bool) (age : Nat) : Bool :=
+  !inSchool && !employed && wantsWork && decide (16 ≤ age)
+
+theorem employmentServiceAtSixteen :
+    employmentService false false true 16 = true := by decide
+
+example : employmentService false false true 15 = false := by decide
+example : employmentService false true true 16 = false := by decide
+example : educationSupport false false true = true := by decide
+example : educationSupport true false true = false := by decide
+```
+
+</details>
+
+> 第三十七条　专门学校（班级）应当在每个学期适时提请专门教育指导委员会对接受专门教育的未成年学生的情况进行评估。对经评估适合转回普通学校就读的，专门教育指导委员会应当向原决定机关提出书面建议，由原决定机关决定是否将未成年学生转回普通学校就读。
+> 原决定机关决定将未成年学生转回普通学校的，其原所在学校不得拒绝接收；因特殊情况，不适宜转回原所在学校的，由教育行政部门安排转学。
+
+[第 37 条 · 转回普通学校的建议及就学安排 · 查看 Lean 形式化](新疆维吾尔自治区预防未成年人犯罪条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 转回普通学校的建议及就学安排。评估适合转回普通学校时应提出书面建议。原决定机关决定转回后，通常由原学校接收，特殊情况下不适宜回原学校的由教育行政部门安排转学。 -/
+def writtenRecommendationRequired (assessedSuitable : Bool) : Bool :=
+  assessedSuitable
+
+def originalSchoolMustAccept (returnDecided unsuitableForOriginalSchool : Bool) : Bool :=
+  returnDecided && !unsuitableForOriginalSchool
+
+def educationAuthorityMustArrangeTransfer
+    (returnDecided unsuitableForOriginalSchool : Bool) : Bool :=
+  returnDecided && unsuitableForOriginalSchool
+
+theorem exceptionRequiresTransferArrangement :
+    educationAuthorityMustArrangeTransfer true true = true ∧
+    originalSchoolMustAccept true true = false := by decide
+
+example : originalSchoolMustAccept true false = true := by decide
+example : educationAuthorityMustArrangeTransfer false true = false := by decide
+example : writtenRecommendationRequired true = true := by decide
+example : writtenRecommendationRequired false = false := by decide
+```
+
+</details>
+
+### [新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b967fb05d3016811ec9ad2015d)
+
+索引公布日 2018-11-30，施行日 2019-06-01。
+
+> 第十三条　食品小作坊、小餐饮店、小食杂店实行登记管理，登记证应当载明经营者姓名、商号名称、地址、经营项目、投诉举报电话等信息，登记证有效期为三年。
+> 食品摊贩实行备案管理，备案卡应当载明经营者姓名、经营项目、区域、投诉举报电话等信息，备案卡有效期为一年。
+> 发放登记证、备案卡，不得收取费用。
+
+[第 13 条 · 登记证、备案卡有效期和发放收费 · 查看 Lean 形式化](新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 登记证、备案卡有效期和发放收费。登记证有效期三年，备案卡有效期一年，发放均不得收费。 -/
+def issuanceComplies (registration : Bool) (years fee : Nat) : Prop :=
+  years = (if registration then 3 else 1) ∧ fee = 0
+
+theorem positiveFeePreventsCompliantIssuance (registration : Bool) (years fee : Nat)
+    (positive : 0 < fee) : ¬ issuanceComplies registration years fee :=
+  fun compliant => Nat.ne_of_gt positive compliant.2
+
+example : issuanceComplies true 3 0 := by unfold issuanceComplies; decide
+example : ¬ issuanceComplies false 3 0 := by unfold issuanceComplies; decide
+```
+
+</details>
+
+> 第二十二条　县（市、区）市场监督管理部门应当对收到的材料进行审查，对符合条件的，应当予以登记，并提供便捷服务，在五个工作日内核发登记证；不符合条件的，不予登记，并在五个工作日内向当事人书面说明理由。
+> 需要进行现场核查的，应当自收到材料之日起二十个工作日内进行核查，符合条件的，予以登记并核发登记证。
+> 县（市、区）市场监督管理部门应当将登记信息通报食品小作坊、小餐饮店、小食杂店所在地的乡（镇）人民政府或者街道办事处。
+
+[第 22 条 · 无需现场核查且符合条件的发证时限 · 查看 Lean 形式化](新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无需现场核查且符合条件的发证时限。无需现场核查且符合条件的，市场监督管理部门应当在五个工作日内核发登记证。 -/
+def ordinaryIssuanceTimely (eligible needsInspection : Bool) (days : Nat) : Prop :=
+  eligible = true ∧ needsInspection = false ∧ days ≤ 5
+
+theorem overFiveMissesOrdinaryIssuanceDeadline (eligible needsInspection : Bool)
+    (days : Nat) (late : 5 < days) :
+    ¬ ordinaryIssuanceTimely eligible needsInspection days :=
+  fun timely => Nat.not_le_of_gt late timely.2.2
+
+example : ordinaryIssuanceTimely true false 5 := by unfold ordinaryIssuanceTimely; decide
+example : ¬ ordinaryIssuanceTimely true false 6 := by unfold ordinaryIssuanceTimely; decide
+```
+
+</details>
+
+### [新疆维吾尔自治区高速公路条例](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd1375c0d1e5e)
+
+索引公布日 2026-07-29，施行日 2026-10-01。
+
+> 第二十三条　经依法批准，高速公路经营者有权向通行收费高速公路的车辆收取车辆通行费。
+> 除法律、法规规定免收车辆通行费的车辆外，其他通行收费高速公路的车辆应当依法交纳车辆通行费。
+
+[第 23 条 · 第二款车辆缴费义务 · 查看 Lean 形式化](新疆维吾尔自治区高速公路条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款车辆缴费义务。通行收费高速公路且无法定免缴情形的车辆依法缴纳通行费。 -/
+def mustPayToll (usesTolledExpressway statutoryExemption : Bool) : Bool :=
+  usesTolledExpressway && !statutoryExemption
+
+theorem statutoryExemptionBarsPaymentDuty (usesTolledExpressway : Bool) :
+    mustPayToll usesTolledExpressway true = false := by
+  cases usesTolledExpressway <;> rfl
+
+example : mustPayToll true false = true := rfl
+example : mustPayToll false false = false := rfl
+```
+
+</details>
+
+> 第三十八条　高速公路管理机构应当建立健全高速公路管理档案，对高速公路、高速公路用地和高速公路附属设施调查核实、登记造册。
+> 高速公路建设单位应当按照档案管理有关规定，收集、整理、保存工程资料，建立工程项目档案，在工程竣工验收合格后，按照国家有关规定办理档案资料和资产移交手续。
+
+[第 38 条 · 第二款工程档案和资产移交 · 查看 Lean 形式化](新疆维吾尔自治区高速公路条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款工程档案和资产移交。工程竣工验收合格后，建设单位依国家规定同时办理档案资料和资产移交手续。 -/
+def handoverCompliant (passedFinalAcceptance archivesTransferred assetsTransferred : Bool) : Bool :=
+  !passedFinalAcceptance || (archivesTransferred && assetsTransferred)
+
+theorem archiveTransferAloneInsufficient :
+    handoverCompliant true true false = false := rfl
+
+example : handoverCompliant true true true = true := rfl
+example : handoverCompliant true false true = false := rfl
+```
+
+</details>
+
+### [石河子经济技术开发区管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d716647002d96)
+
+国家库快照版本 2c90e5b96c128b4c016d716647002d96。
+
+> 第十三条　开发区行政管理机构实行政务公开制度，应当将其履行职责的依据和行政许可事项、收费事项、办事程序、办理时限和服务信息等，通过公众媒体公开或者在其承办业务的场所予以公布。
+> 开发区对涉及公共利益的重大事项应当举行听证。
+
+[第 13 条 · 重大公共事项听证 · 查看 Lean 形式化](石河子经济技术开发区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大公共事项听证。事项重大且涉及公共利益时应举行听证。 -/
+def hearingRequired (major publicInterest : Bool) : Bool :=
+  major && publicInterest
+
+theorem hearing_requires_both_conditions (major publicInterest : Bool) :
+    hearingRequired major publicInterest = true ↔ major = true ∧ publicInterest = true := by
+  cases major <;> cases publicInterest <;> decide
+
+example : hearingRequired true true = true := by decide
+example : hearingRequired true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　开发区设立综合服务窗口。在开发区设立企业的相关手续可以在综合服务窗口办理，也可委托管委会代为办理。
+> 相关手续需要在市人民政府有关部门办理的，有关部门应当在规定的期限内办理，手续齐全的，应当当场予以办理。
+
+[第 23 条 · 市级部门当场办理 · 查看 Lean 形式化](石河子经济技术开发区管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市级部门当场办理。相关手续须由市政府有关部门办理且手续齐全时，应当场办理。 -/
+def onTheSpotRequired (cityDepartment documentsComplete : Bool) : Bool :=
+  cityDepartment && documentsComplete
+
+theorem complete_city_procedures_processed_on_the_spot
+    (cityDepartment documentsComplete : Bool) :
+    onTheSpotRequired cityDepartment documentsComplete = true ↔
+      cityDepartment = true ∧ documentsComplete = true := by
+  cases cityDepartment <;> cases documentsComplete <;> decide
+
+example : onTheSpotRequired true true = true := by decide
+example : onTheSpotRequired true false = false := by decide
+```
+
+</details>
+
+### [阿拉尔经济技术开发区条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d804fc6062ec4)
+
+国家库快照版本 2c90e5b96c128b4c016d804fc6062ec4。
+
+> 第十条　开发区财政纳入阿拉尔市财政预算管理，实行独立核算，条件成熟可以设立国库。
+> 开发区财政收入，除按有关规定上缴外，应当用于开发区的基础设施建设和对引进的重大项目、企业科技进步、自主创新、人才引进等扶持鼓励。
+
+[第 10 条 · 开发区财政收入支出 · 查看 Lean 形式化](阿拉尔经济技术开发区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发区财政收入支出。按规定上缴的收入除外，其余用于开发区基础设施建设和规定的扶持鼓励事项。 -/
+def revenueUseCompliant (remitted infrastructure designatedSupport : Bool) : Bool :=
+  remitted || infrastructure || designatedSupport
+
+theorem unremittedRevenueRequiresDesignatedUse :
+    revenueUseCompliant false false false = false := rfl
+
+example : revenueUseCompliant false true false = true := rfl
+example : revenueUseCompliant false false false = false := rfl
+```
+
+</details>
+
+> 第十九条　开发区内的企业变更、歇业或者终止经营，应当履行工商、税务等相关手续，并向管委会备案。
+
+[第 19 条 · 开发区企业经营状态变动 · 查看 Lean 形式化](阿拉尔经济技术开发区条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发区企业经营状态变动。企业变更、歇业或者终止经营，须履行工商、税务等相关手续并向管委会备案。 -/
+def operationChangeCompliant
+    (changed suspended terminated procedures filed : Bool) : Bool :=
+  !(changed || suspended || terminated) || (procedures && filed)
+
+theorem businessChangeRequiresFiling (changed suspended terminated : Bool)
+    (trigger : (changed || suspended || terminated) = true) :
+    operationChangeCompliant changed suspended terminated true false = false := by
+  simp [operationChangeCompliant, trigger]
+
+example : operationChangeCompliant false true false true true = true := rfl
+example : operationChangeCompliant false false true true false = false := rfl
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -7280,13 +9227,48 @@ example : translationComplies true false true true true = false := by decide
 | [新疆维吾尔自治区爱国卫生工作条例](原文/新疆维吾尔自治区爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d8638b2fd001e) | 44 | [39](新疆维吾尔自治区爱国卫生工作条例.lean#L11) · [40](新疆维吾尔自治区爱国卫生工作条例.lean#L28) |
 | [新疆维吾尔自治区物业管理条例](原文/新疆维吾尔自治区物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e91cbccbe16f5) | 92 | [14](新疆维吾尔自治区物业管理条例.lean#L11) · [40](新疆维吾尔自治区物业管理条例.lean#L38) |
 | [新疆维吾尔自治区玛纳斯非物质文化遗产保护条例](原文/新疆维吾尔自治区玛纳斯非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01963e4cd92e4872) | 26 | [10](新疆维吾尔自治区玛纳斯非物质文化遗产保护条例.lean#L11) · [18](新疆维吾尔自治区玛纳斯非物质文化遗产保护条例.lean#L26) |
+| [新疆维吾尔自治区环境保护条例](原文/新疆维吾尔自治区环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9b9c84232eb) | 67 | [14](新疆维吾尔自治区环境保护条例.lean#L11) · [15](新疆维吾尔自治区环境保护条例.lean#L28) |
+| [新疆维吾尔自治区畜禽屠宰管理条例](原文/新疆维吾尔自治区畜禽屠宰管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b069760922983) | 50 | [12](新疆维吾尔自治区畜禽屠宰管理条例.lean#L11) · [37](新疆维吾尔自治区畜禽屠宰管理条例.lean#L42) |
+| [新疆维吾尔自治区矿产资源勘查投入监督管理规定](原文/新疆维吾尔自治区矿产资源勘查投入监督管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190b4a7cb472999) | 11 | [6](新疆维吾尔自治区矿产资源勘查投入监督管理规定.lean#L11) · [9](新疆维吾尔自治区矿产资源勘查投入监督管理规定.lean#L28) |
+| [新疆维吾尔自治区矿产资源管理条例](原文/新疆维吾尔自治区矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f333208941d4) | 49 | [17](新疆维吾尔自治区矿产资源管理条例.lean#L11) · [45](新疆维吾尔自治区矿产资源管理条例.lean#L31) |
+| [新疆维吾尔自治区社会信用条例](原文/新疆维吾尔自治区社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018f0a63dffa67dd) | 51 | [20](新疆维吾尔自治区社会信用条例.lean#L11) · [46](新疆维吾尔自治区社会信用条例.lean#L27) |
+| [新疆维吾尔自治区社会科学普及条例](原文/新疆维吾尔自治区社会科学普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2b3250179f40eb851770f) | 45 | [29](新疆维吾尔自治区社会科学普及条例.lean#L11) · [37](新疆维吾尔自治区社会科学普及条例.lean#L32) |
+| [新疆维吾尔自治区禁毒条例](原文/新疆维吾尔自治区禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192b21be4716e38) | 56 | [4](新疆维吾尔自治区禁毒条例.lean#L11) · [12](新疆维吾尔自治区禁毒条例.lean#L28) |
+| [新疆维吾尔自治区科学技术协会条例](原文/新疆维吾尔自治区科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190b96b64030706) | 32 | [7](新疆维吾尔自治区科学技术协会条例.lean#L11) · [21](新疆维吾尔自治区科学技术协会条例.lean#L27) |
+| [新疆维吾尔自治区科学技术普及条例](原文/新疆维吾尔自治区科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f32160e5f1778) | 35 | [19](新疆维吾尔自治区科学技术普及条例.lean#L11) · [27](新疆维吾尔自治区科学技术普及条例.lean#L35) |
+| [新疆维吾尔自治区粮食安全保障条例](原文/新疆维吾尔自治区粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611415a234dda) | 56 | [23](新疆维吾尔自治区粮食安全保障条例.lean#L11) · [27](新疆维吾尔自治区粮食安全保障条例.lean#L30) |
+| [新疆维吾尔自治区红十字会条例](原文/新疆维吾尔自治区红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c56dce2223d4c) | 15 | [12](新疆维吾尔自治区红十字会条例.lean#L11) · [13](新疆维吾尔自治区红十字会条例.lean#L28) |
+| [新疆维吾尔自治区统计管理条例](原文/新疆维吾尔自治区统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3167c2691529) | 29 | [5](新疆维吾尔自治区统计管理条例.lean#L11) · [11](新疆维吾尔自治区统计管理条例.lean#L32) |
+| [新疆维吾尔自治区网络文明建设条例](原文/新疆维吾尔自治区网络文明建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a6de5e5ce75e0) | 33 | [11](新疆维吾尔自治区网络文明建设条例.lean#L11) · [21](新疆维吾尔自治区网络文明建设条例.lean#L27) |
+| [新疆维吾尔自治区老年人权益保障条例](原文/新疆维吾尔自治区老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345d258018353df5ec2122b) | 47 | [14](新疆维吾尔自治区老年人权益保障条例.lean#L11) · [24](新疆维吾尔自治区老年人权益保障条例.lean#L32) |
+| [新疆维吾尔自治区职工代表大会条例](原文/新疆维吾尔自治区职工代表大会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a7b39db3f16da) | 42 | [17](新疆维吾尔自治区职工代表大会条例.lean#L11) · [30](新疆维吾尔自治区职工代表大会条例.lean#L33) |
+| [新疆维吾尔自治区艾滋病防治条例](原文/新疆维吾尔自治区艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cd2e4a8d84ae6) | 55 | [5](新疆维吾尔自治区艾滋病防治条例.lean#L11) · [8](新疆维吾尔自治区艾滋病防治条例.lean#L35) |
+| [新疆维吾尔自治区行政执法监督条例](原文/新疆维吾尔自治区行政执法监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c56b750f63ba9) | 39 | [12](新疆维吾尔自治区行政执法监督条例.lean#L11) · [28](新疆维吾尔自治区行政执法监督条例.lean#L27) |
+| [新疆维吾尔自治区街道人大工作条例](原文/新疆维吾尔自治区街道人大工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813ca99901816060f51126d2) | 12 | [4](新疆维吾尔自治区街道人大工作条例.lean#L11) · [11](新疆维吾尔自治区街道人大工作条例.lean#L32) |
+| [新疆维吾尔自治区警务辅助人员管理条例](原文/新疆维吾尔自治区警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c7466f3a93e85) | 49 | [17](新疆维吾尔自治区警务辅助人员管理条例.lean#L11) · [43](新疆维吾尔自治区警务辅助人员管理条例.lean#L27) |
+| [新疆维吾尔自治区计量监督管理条例](原文/新疆维吾尔自治区计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a7b39e8fa32dd) | 19 | [7](新疆维吾尔自治区计量监督管理条例.lean#L11) · [15](新疆维吾尔自治区计量监督管理条例.lean#L29) |
+| [新疆维吾尔自治区质量促进条例](原文/新疆维吾尔自治区质量促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192aebbdf8a675c) | 34 | [4](新疆维吾尔自治区质量促进条例.lean#L11) · [29](新疆维吾尔自治区质量促进条例.lean#L26) |
+| [新疆维吾尔自治区边境管理条例](原文/新疆维吾尔自治区边境管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df3018611493f346a6f) | 43 | [5](新疆维吾尔自治区边境管理条例.lean#L11) · [10](新疆维吾尔自治区边境管理条例.lean#L25) |
+| [新疆维吾尔自治区道路运输条例](原文/新疆维吾尔自治区道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a7b39f0b12ba4) | 48 | [10](新疆维吾尔自治区道路运输条例.lean#L11) · [12](新疆维吾尔自治区道路运输条例.lean#L31) |
+| [新疆维吾尔自治区邮政条例](原文/新疆维吾尔自治区邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01681228a0f30110) | 61 | [14](新疆维吾尔自治区邮政条例.lean#L11) · [50](新疆维吾尔自治区邮政条例.lean#L29) |
+| [新疆维吾尔自治区野生植物保护条例](原文/新疆维吾尔自治区野生植物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9c9765534b4) | 32 | [6](新疆维吾尔自治区野生植物保护条例.lean#L11) · [9](新疆维吾尔自治区野生植物保护条例.lean#L29) |
+| [新疆维吾尔自治区铁路安全条例](原文/新疆维吾尔自治区铁路安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a6dec569861a4) | 46 | [13](新疆维吾尔自治区铁路安全条例.lean#L11) · [24](新疆维吾尔自治区铁路安全条例.lean#L25) |
+| [新疆维吾尔自治区防范和惩治网络传播虚假信息条例](原文/新疆维吾尔自治区防范和惩治网络传播虚假信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282664f268ed) | 21 | [4](新疆维吾尔自治区防范和惩治网络传播虚假信息条例.lean#L11) · [16](新疆维吾尔自治区防范和惩治网络传播虚假信息条例.lean#L26) |
+| [新疆维吾尔自治区集体协商条例](原文/新疆维吾尔自治区集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d305e52df6726) | 52 | [19](新疆维吾尔自治区集体协商条例.lean#L11) · [20](新疆维吾尔自治区集体协商条例.lean#L30) |
+| [新疆维吾尔自治区非公有制企业工会条例](原文/新疆维吾尔自治区非公有制企业工会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d70d7a80a2d3f) | 34 | [8](新疆维吾尔自治区非公有制企业工会条例.lean#L11) · [10](新疆维吾尔自治区非公有制企业工会条例.lean#L28) |
+| [新疆维吾尔自治区预防中小学生溺水若干规定](原文/新疆维吾尔自治区预防中小学生溺水若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a6e41f8169c0) | 10 | [5](新疆维吾尔自治区预防中小学生溺水若干规定.lean#L11) · [9](新疆维吾尔自治区预防中小学生溺水若干规定.lean#L27) |
+| [新疆维吾尔自治区预防未成年人犯罪条例](原文/新疆维吾尔自治区预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019637ed56a102b5) | 52 | [25](新疆维吾尔自治区预防未成年人犯罪条例.lean#L11) · [37](新疆维吾尔自治区预防未成年人犯罪条例.lean#L30) |
+| [新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例](原文/新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b967fb05d3016811ec9ad2015d) | 54 | [13](新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例.lean#L11) · [22](新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例.lean#L28) |
+| [新疆维吾尔自治区高速公路条例](原文/新疆维吾尔自治区高速公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd1375c0d1e5e) | 66 | [23](新疆维吾尔自治区高速公路条例.lean#L11) · [38](新疆维吾尔自治区高速公路条例.lean#L27) |
+| [石河子经济技术开发区管理条例](原文/石河子经济技术开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d716647002d96) | 30 | [13](石河子经济技术开发区管理条例.lean#L11) · [23](石河子经济技术开发区管理条例.lean#L27) |
+| [阿拉尔经济技术开发区条例](原文/阿拉尔经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d804fc6062ec4) | 26 | [10](阿拉尔经济技术开发区条例.lean#L11) · [19](阿拉尔经济技术开发区条例.lean#L26) |
 | [新疆维吾尔自治区乡村振兴促进条例](原文/新疆维吾尔自治区乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f909685265ec7) | 62 | [第 6 条 · 义务](行为规范001.lean#L114) · [第 7 条 · 义务](行为规范001.lean#L118) · [第 10 条 · 义务](行为规范001.lean#L122) · [第 11 条 · 义务](行为规范001.lean#L126) · [第 12 条 · 义务](行为规范001.lean#L130) · [第 13 条 · 义务](行为规范001.lean#L134) · [第 15 条 · 义务](行为规范001.lean#L138) · [第 16 条 · 义务](行为规范001.lean#L142) · [第 17 条 · 义务](行为规范001.lean#L146) · [第 18 条 · 义务](行为规范001.lean#L150) · [第 19 条 · 义务](行为规范001.lean#L154) · [第 20 条 · 义务](行为规范001.lean#L158) · [第 21 条 · 义务](行为规范001.lean#L162) · [第 23 条 · 义务](行为规范001.lean#L166) · [第 24 条 · 义务](行为规范001.lean#L170) · [第 25 条 · 义务](行为规范001.lean#L174) · [第 26 条 · 义务](行为规范001.lean#L178) · [第 27 条 · 义务](行为规范001.lean#L182) · [第 29 条 · 义务](行为规范001.lean#L186) · [第 30 条 · 义务](行为规范001.lean#L190) · [第 31 条 · 义务](行为规范001.lean#L194) · [第 32 条 · 义务](行为规范001.lean#L198) · [第 33 条 · 义务](行为规范001.lean#L202) · [第 34 条 · 义务](行为规范001.lean#L206) · [第 35 条 · 义务](行为规范001.lean#L210) · [第 36 条 · 义务](行为规范001.lean#L214) · [第 37 条 · 义务](行为规范001.lean#L218) · [第 38 条 · 各级职责](条文补录701.lean#L14) · [第 39 条 · 并列三项任务](条文补录1101.lean#L13) · [第 41 条 · 义务](行为规范001.lean#L222) · [第 42 条 · 义务](行为规范001.lean#L226) · [第 43 条 · 义务](行为规范001.lean#L230) · [第 44 条 · 义务](行为规范001.lean#L234) · [第 45 条 · 义务](行为规范001.lean#L238) · [第 46 条 · 义务](行为规范001.lean#L242) · [第 47 条 · 义务](行为规范001.lean#L246) · [第 48 条 · 义务](行为规范001.lean#L250) · [第 49 条 · 义务](行为规范001.lean#L254) · [第 50 条 · 义务](行为规范001.lean#L258) · [第 52 条 · 义务](行为规范001.lean#L262) · [第 53 条 · 义务](行为规范001.lean#L266) · [第 54 条 · 义务](行为规范001.lean#L270) · [第 56 条 · 义务](行为规范001.lean#L274) · [第 58 条 · 县级以上职责](条文补录701.lean#L27) · [第 59 条 · 周期办理](条文补录1201.lean#L13) · [第 62 条 · 施行日](条文补录001.lean#L14) |
 | [新疆维吾尔自治区人民代表大会及其常务委员会立法条例](原文/新疆维吾尔自治区人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eb51618dd5f28) | 78 | [第 9 条 · 并列两项任务](条文补录1101.lean#L26) · [第 31 条 · 分句条件义务](条文补录601.lean#L14) · [第 32 条 · 分句条件义务](条文补录601.lean#L27) · [第 39 条 · 条件义务](条文补录401.lean#L15) · [第 43 条 · 数量下限](条文补录101.lean#L13) · [第 54 条 · 义务](行为规范001.lean#L281) · [第 61 条 · 期限余量](数值规则.lean#L11) · [第 68 条 · 过半数](条文补录101.lean#L24) · [第 69 条 · 及时办理](条文补录1201.lean#L26) · [第 70 条 · 义务](行为规范001.lean#L285) · [第 72 条 · 条件许可行为](条文补录901.lean#L12) · [第 73 条 · 日数余量](条文补录001.lean#L27) |
 | [新疆维吾尔自治区人民代表大会议事规则](原文/新疆维吾尔自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818727bc1701875b21f78325d1) | 62 | [第 6 条 · 比例下限](条文补录101.lean#L37) · [第 11 条 · 过半数](条文补录101.lean#L50) · [第 13 条 · 过半数](条文补录101.lean#L64) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 18 条 · 条件义务](条文补录401.lean#L41) · [第 19 条 · 条件许可行为](条文补录901.lean#L25) · [第 33 条 · 数量上限](条文补录101.lean#L79) · [第 41 条 · 阶段义务](条文补录501.lean#L15) · [第 45 条 · 条件义务](条文补录401.lean#L54) · [第 50 条 · 条件义务](条文补录401.lean#L67) · [第 52 条 · 主体许可行为](条文补录901.lean#L38) · [第 53 条 · 条件义务](条文补录401.lean#L80) · [第 54 条 · 义务](行为规范001.lean#L12) · [第 59 条 · 过半数](条文补录101.lean#L90) |
 | [新疆维吾尔自治区执行中华人民共和国婚姻法的补充规定](原文/新疆维吾尔自治区执行中华人民共和国婚姻法的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d6bb20f612c55) | 11 | [第 4 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L65) |
 | [新疆维吾尔自治区民族团结进步模范区创建条例](原文/新疆维吾尔自治区民族团结进步模范区创建条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178345fe2774b42) | 63 | [第 8 条 · 禁止](行为规范001.lean#L292) · [第 9 条 · 义务](行为规范001.lean#L296) · [第 10 条 · 义务](行为规范001.lean#L300) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 12 条 · 义务](行为规范001.lean#L304) · [第 13 条 · 义务](行为规范001.lean#L308) · [第 14 条 · 义务](行为规范001.lean#L312) · [第 15 条 · 义务](行为规范001.lean#L316) · [第 16 条 · 义务](行为规范001.lean#L320) · [第 17 条 · 义务](行为规范001.lean#L324) · [第 18 条 · 义务](行为规范001.lean#L328) · [第 19 条 · 义务](行为规范001.lean#L332) · [第 20 条 · 义务](行为规范001.lean#L336) · [第 21 条 · 义务](行为规范001.lean#L340) · [第 22 条 · 义务](行为规范001.lean#L344) · [第 23 条 · 义务](行为规范001.lean#L348) · [第 25 条 · 义务](行为规范001.lean#L352) · [第 26 条 · 义务](行为规范001.lean#L356) · [第 27 条 · 直接负责事项](条文补录801.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L360) · [第 35 条 · 义务](行为规范001.lean#L364) · [第 42 条 · 义务](行为规范001.lean#L368) · [第 43 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 44 条 · 义务](行为规范001.lean#L372) · [第 45 条 · 义务](行为规范001.lean#L376) · [第 46 条 · 义务](行为规范001.lean#L380) · [第 47 条 · 全部条件](条文补录001.lean#L40) · [第 48 条 · 全部条件](条文补录001.lean#L65) · [第 49 条 · 条件义务](条文补录401.lean#L93) · [第 54 条 · 义务](行为规范001.lean#L384) · [第 55 条 · 义务](行为规范001.lean#L388) · [第 56 条 · 义务](行为规范001.lean#L392) · [第 57 条 · 义务](行为规范001.lean#L396) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 63 条 · 施行日](条文补录001.lean#L86) |
 | [新疆维吾尔自治区矛盾纠纷多元化解条例](原文/新疆维吾尔自治区矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194a6016b041f5a) | 52 | [第 10 条 · 义务](行为规范001.lean#L403) · [第 12 条 · 并列三项任务](条文补录1101.lean#L39) · [第 13 条 · 义务](行为规范001.lean#L407) · [第 14 条 · 义务](行为规范001.lean#L411) · [第 15 条 · 义务](行为规范001.lean#L415) · [第 16 条 · 义务](行为规范001.lean#L419) · [第 19 条 · 义务](行为规范001.lean#L423) · [第 21 条 · 并列三项任务](条文补录1101.lean#L52) · [第 23 条 · 各级职责](条文补录701.lean#L53) · [第 24 条 · 义务](行为规范001.lean#L427) · [第 25 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 26 条 · 义务](行为规范001.lean#L431) · [第 35 条 · 条件许可行为](条文补录901.lean#L51) · [第 39 条 · 条件义务](条文补录401.lean#L106) · [第 41 条 · 义务](行为规范001.lean#L435) · [第 42 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L439) · [第 44 条 · 义务](行为规范001.lean#L443) · [第 46 条 · 并列四项任务](条文补录1101.lean#L65) · [第 47 条 · 义务](行为规范001.lean#L447) · [第 49 条 · 义务](行为规范001.lean#L451) · [第 52 条 · 施行日](条文补录001.lean#L99) |
-| [新疆维吾尔自治区科技创新条例](原文/新疆维吾尔自治区科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c8dd130ce3a7f) | 68 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 8 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 12 条 · 义务](行为规范001.lean#L27) · [第 13 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 19 条 · 义务](行为规范001.lean#L39) · [第 25 条 · 义务](行为规范001.lean#L43) · [第 26 条 · 义务](行为规范001.lean#L47) · [第 29 条 · 义务](行为规范001.lean#L51) · [第 30 条 · 义务](行为规范001.lean#L55) · [第 31 条 · 义务](行为规范001.lean#L59) · [第 36 条 · 义务](行为规范001.lean#L63) · [第 38 条 · 义务](行为规范001.lean#L67) · [第 39 条 · 义务](行为规范001.lean#L71) · [第 40 条 · 义务](行为规范001.lean#L75) · [第 43 条 · 义务](行为规范001.lean#L79) · [第 45 条 · 义务](行为规范001.lean#L83) · [第 47 条 · 县级以上职责](条文补录701.lean#L66) · [第 51 条 · 义务](行为规范001.lean#L87) · [第 54 条 · 义务](行为规范001.lean#L91) · [第 56 条 · 县级以上职责](条文补录701.lean#L79) · [第 59 条 · 义务](行为规范001.lean#L95) · [第 60 条 · 支持事项](条文补录1501.lean#L26) · [第 61 条 · 义务](行为规范001.lean#L99) · [第 62 条 · 义务](行为规范001.lean#L103) · [第 63 条 · 义务](行为规范001.lean#L107) · [第 65 条 · 县级以上职责](条文补录701.lean#L92) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L26) |
+| [新疆维吾尔自治区科技创新条例](原文/新疆维吾尔自治区科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c8dd130ce3a7f) | 68 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 8 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 12 条 · 义务](行为规范001.lean#L27) · [第 13 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 19 条 · 义务](行为规范001.lean#L39) · [第 25 条 · 义务](行为规范001.lean#L43) · [第 26 条 · 义务](行为规范001.lean#L47) · [第 29 条 · 义务](行为规范001.lean#L51) · [第 30 条 · 义务](行为规范001.lean#L55) · [第 31 条 · 义务](行为规范001.lean#L59) · [第 36 条 · 义务](行为规范001.lean#L63) · [第 38 条 · 义务](行为规范001.lean#L67) · [第 39 条 · 义务](行为规范001.lean#L71) · [第 40 条 · 义务](行为规范001.lean#L75) · [第 43 条 · 义务](行为规范001.lean#L79) · [第 45 条 · 义务](行为规范001.lean#L83) · [第 47 条 · 县级以上职责](条文补录701.lean#L66) · [第 51 条 · 义务](行为规范001.lean#L87) · [第 54 条 · 义务](行为规范001.lean#L91) · [第 55 条 · 加强工作](条文补录1701.lean#L12) · [第 56 条 · 县级以上职责](条文补录701.lean#L79) · [第 59 条 · 义务](行为规范001.lean#L95) · [第 60 条 · 支持事项](条文补录1501.lean#L26) · [第 61 条 · 义务](行为规范001.lean#L99) · [第 62 条 · 义务](行为规范001.lean#L103) · [第 63 条 · 义务](行为规范001.lean#L107) · [第 65 条 · 县级以上职责](条文补录701.lean#L92) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L26) |
 | [新疆维吾尔自治区通信设施建设和保护条例](原文/新疆维吾尔自治区通信设施建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0de7c64f6522) | 34 | [第 4 条 · 义务](行为规范001.lean#L458) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 义务](行为规范001.lean#L462) · [第 7 条 · 两项禁止](条文补录601.lean#L40) · [第 8 条 · 义务](行为规范001.lean#L466) · [第 10 条 · 并列原则核对](条文补录1401.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L470) · [第 15 条 · 无偿办理](条文补录1201.lean#L39) · [第 18 条 · 义务与禁止](条文补录601.lean#L53) · [第 20 条 · 条件许可行为](条文补录901.lean#L64) · [第 21 条 · 义务](行为规范001.lean#L474) · [第 24 条 · 条件义务](条文补录401.lean#L119) · [第 25 条 · 分句条件义务](条文补录601.lean#L66) · [第 28 条 · 数量下限](条文补录101.lean#L104) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 30 条 · 罚款区间](数值规则.lean#L26) · [第 31 条 · 罚款区间](条文补录001.lean#L112) |
 | [霍尔果斯经济开发区条例](原文/霍尔果斯经济开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0e4f7d7965dc) | 47 | [第 5 条 · 鼓励事项](条文补录1501.lean#L40) · [第 10 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 15 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 25 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 28 条 · 并列原则核对](条文补录1401.lean#L26) · [第 30 条 · 鼓励事项](条文补录1501.lean#L54) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 42 条 · 制定文件](条文补录1601.lean#L142) · [第 43 条 · 鼓励事项](条文补录1501.lean#L68) |
 | [关于坚决贯彻落实社会稳定和长治久安总目标坚定维护民族团结坚决反对民族分裂的决议](原文/关于坚决贯彻落实社会稳定和长治久安总目标坚定维护民族团结坚决反对民族分裂的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282187516350) | 待核 | — |
@@ -7320,48 +9302,13 @@ example : translationComplies true false true true true = false := by decide
 | [新疆维吾尔自治区实施《中华人民共和国残疾人保障法》办法](原文/新疆维吾尔自治区实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128735d7e3153) | 待核 | — |
 | [新疆维吾尔自治区平原天然林保护条例](原文/新疆维吾尔自治区平原天然林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f1017511c4f97e2b32) | 36 | — |
 | [新疆维吾尔自治区志愿服务条例](原文/新疆维吾尔自治区志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d71edddb02e2d) | 37 | — |
-| [新疆维吾尔自治区环境保护条例](原文/新疆维吾尔自治区环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9b9c84232eb) | 67 | — |
 | [新疆维吾尔自治区电话和互联网用户真实身份信息登记管理条例](原文/新疆维吾尔自治区电话和互联网用户真实身份信息登记管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282598b067ff) | 待核 | — |
-| [新疆维吾尔自治区畜禽屠宰管理条例](原文/新疆维吾尔自治区畜禽屠宰管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b069760922983) | 50 | — |
-| [新疆维吾尔自治区矿产资源勘查投入监督管理规定](原文/新疆维吾尔自治区矿产资源勘查投入监督管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190b4a7cb472999) | 11 | — |
-| [新疆维吾尔自治区矿产资源管理条例](原文/新疆维吾尔自治区矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f333208941d4) | 49 | — |
-| [新疆维吾尔自治区社会信用条例](原文/新疆维吾尔自治区社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018f0a63dffa67dd) | 51 | — |
-| [新疆维吾尔自治区社会科学普及条例](原文/新疆维吾尔自治区社会科学普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2b3250179f40eb851770f) | 45 | — |
-| [新疆维吾尔自治区禁毒条例](原文/新疆维吾尔自治区禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192b21be4716e38) | 56 | — |
-| [新疆维吾尔自治区科学技术协会条例](原文/新疆维吾尔自治区科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190b96b64030706) | 32 | — |
-| [新疆维吾尔自治区科学技术普及条例](原文/新疆维吾尔自治区科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f32160e5f1778) | 35 | — |
 | [新疆维吾尔自治区第五届人民代表大会第五次会议关于大会议案工作的决定](原文/新疆维吾尔自治区第五届人民代表大会第五次会议关于大会议案工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3210b4661762) | 待核 | — |
 | [新疆维吾尔自治区第五届人民代表大会第五次会议关于新疆维吾尔自治区第六届人民代表大会代表名额和选举问题的决议](原文/新疆维吾尔自治区第五届人民代表大会第五次会议关于新疆维吾尔自治区第六届人民代表大会代表名额和选举问题的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016da96b901d6457) | 待核 | — |
 | [新疆维吾尔自治区第六届人民代表大会第二次会议关于认真实施《中华人民共和国民族区域自治法》的决议](原文/新疆维吾尔自治区第六届人民代表大会第二次会议关于认真实施《中华人民共和国民族区域自治法》的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016da996be083011) | 待核 | — |
 | [新疆维吾尔自治区第六届人民代表大会第六次会议关于代表提出议案及其审议程序的决定](原文/新疆维吾尔自治区第六届人民代表大会第六次会议关于代表提出议案及其审议程序的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f320af111174a) | 待核 | — |
 | [新疆维吾尔自治区第六届人民代表大会第六次会议关于新疆维吾尔自治区第七届人民代表大会代表名额和选举问题的决议](原文/新疆维吾尔自治区第六届人民代表大会第六次会议关于新疆维吾尔自治区第七届人民代表大会代表名额和选举问题的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016da9932c2d6478) | 待核 | — |
 | [新疆维吾尔自治区第十二届人民代表大会常务委员会关于加强自身建设、提高工作水平的决定](原文/新疆维吾尔自治区第十二届人民代表大会常务委员会关于加强自身建设、提高工作水平的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f320dfd0b1755) | 待核 | — |
-| [新疆维吾尔自治区粮食安全保障条例](原文/新疆维吾尔自治区粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611415a234dda) | 56 | — |
-| [新疆维吾尔自治区红十字会条例](原文/新疆维吾尔自治区红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c56dce2223d4c) | 15 | — |
-| [新疆维吾尔自治区统计管理条例](原文/新疆维吾尔自治区统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3167c2691529) | 29 | — |
 | [新疆维吾尔自治区维吾尔木卡姆艺术保护条例](原文/新疆维吾尔自治区维吾尔木卡姆艺术保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d7ae9246862d2) | 26 | — |
-| [新疆维吾尔自治区网络文明建设条例](原文/新疆维吾尔自治区网络文明建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a6de5e5ce75e0) | 33 | — |
-| [新疆维吾尔自治区老年人权益保障条例](原文/新疆维吾尔自治区老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345d258018353df5ec2122b) | 47 | — |
-| [新疆维吾尔自治区职工代表大会条例](原文/新疆维吾尔自治区职工代表大会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a7b39db3f16da) | 42 | — |
-| [新疆维吾尔自治区艾滋病防治条例](原文/新疆维吾尔自治区艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cd2e4a8d84ae6) | 55 | — |
-| [新疆维吾尔自治区行政执法监督条例](原文/新疆维吾尔自治区行政执法监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c56b750f63ba9) | 39 | — |
-| [新疆维吾尔自治区街道人大工作条例](原文/新疆维吾尔自治区街道人大工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813ca99901816060f51126d2) | 12 | — |
-| [新疆维吾尔自治区警务辅助人员管理条例](原文/新疆维吾尔自治区警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c7466f3a93e85) | 49 | — |
-| [新疆维吾尔自治区计量监督管理条例](原文/新疆维吾尔自治区计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a7b39e8fa32dd) | 19 | — |
 | [新疆维吾尔自治区语言文字工作条例](原文/新疆维吾尔自治区语言文字工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288789573ee9) | 待核 | — |
-| [新疆维吾尔自治区质量促进条例](原文/新疆维吾尔自治区质量促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192aebbdf8a675c) | 34 | — |
-| [新疆维吾尔自治区边境管理条例](原文/新疆维吾尔自治区边境管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df3018611493f346a6f) | 43 | — |
-| [新疆维吾尔自治区道路运输条例](原文/新疆维吾尔自治区道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a7b39f0b12ba4) | 48 | — |
-| [新疆维吾尔自治区邮政条例](原文/新疆维吾尔自治区邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01681228a0f30110) | 61 | — |
-| [新疆维吾尔自治区野生植物保护条例](原文/新疆维吾尔自治区野生植物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9c9765534b4) | 32 | — |
-| [新疆维吾尔自治区铁路安全条例](原文/新疆维吾尔自治区铁路安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a6dec569861a4) | 46 | — |
-| [新疆维吾尔自治区防范和惩治网络传播虚假信息条例](原文/新疆维吾尔自治区防范和惩治网络传播虚假信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282664f268ed) | 21 | — |
-| [新疆维吾尔自治区集体协商条例](原文/新疆维吾尔自治区集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d305e52df6726) | 52 | — |
-| [新疆维吾尔自治区非公有制企业工会条例](原文/新疆维吾尔自治区非公有制企业工会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d70d7a80a2d3f) | 34 | — |
 | [新疆维吾尔自治区非物质文化遗产保护条例](原文/新疆维吾尔自治区非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d71decdf02df6) | 待核 | — |
-| [新疆维吾尔自治区预防中小学生溺水若干规定](原文/新疆维吾尔自治区预防中小学生溺水若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a6e41f8169c0) | 10 | — |
-| [新疆维吾尔自治区预防未成年人犯罪条例](原文/新疆维吾尔自治区预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019637ed56a102b5) | 52 | — |
-| [新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例](原文/新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b967fb05d3016811ec9ad2015d) | 54 | — |
-| [新疆维吾尔自治区高速公路条例](原文/新疆维吾尔自治区高速公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd1375c0d1e5e) | 66 | — |
-| [石河子经济技术开发区管理条例](原文/石河子经济技术开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d716647002d96) | 30 | — |
-| [阿拉尔经济技术开发区条例](原文/阿拉尔经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d804fc6062ec4) | 26 | — |

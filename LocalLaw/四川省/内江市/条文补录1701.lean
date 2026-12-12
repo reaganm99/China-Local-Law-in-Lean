@@ -1,0 +1,116 @@
+import LocalLaw.Activities
+
+/- 依次列出主体、动作和事项。只核对节选分句，具体范围、适用条件、期限和例外须依据全文确认。
+对“加强”须另核加强程度。仅有活动记录不足以表明已经加强，依据不足时保留待核。
+“组织开展”和“组织实施”分别核实组织与实际执行情况，执行可由被组织方完成。
+“组织”后的事项整体核对，不据此推断组织者负有亲自实施的义务。后续分句另核。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.Activities
+
+/- 《内江市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b7ecc6d32a8
+原文节选
+第四条（节选）　市、县（市、区）人民政府应当加强对本行政区域内优化营商环境工作的组织领导，
+加强工作
+-/
+def check_8dd29563165c_4 : Rule := ⟨"市、县（市、区）人民政府", .strengthen, "对本行政区域内优化营商环境工作的组织领导"⟩
+theorem rule_8dd29563165c_4 (e : Evidence) :
+    review check_8dd29563165c_4 e = .missing ↔ gap check_8dd29563165c_4 e :=
+  gap_iff check_8dd29563165c_4 e
+example : tests check_8dd29563165c_4 =
+    [.met, .missing, .missing, .missing, .missing, .pending, .outside, .pending] := by rfl
+
+/- 《内江市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b7ecc6d32a8
+原文节选
+第五条（节选）　市、县（市、区）人民政府及其有关部门应当加强优化营商环境法律法规、政策措施、首创经验和典型做法的宣传，
+加强工作
+-/
+def check_8dd29563165c_5 : Rule := ⟨"市、县（市、区）人民政府及其有关部门", .strengthen, "优化营商环境法律法规、政策措施、首创经验和典型做法的宣传"⟩
+theorem rule_8dd29563165c_5 (e : Evidence) :
+    review check_8dd29563165c_5 e = .missing ↔ gap check_8dd29563165c_5 e :=
+  gap_iff check_8dd29563165c_5 e
+example : tests check_8dd29563165c_5 =
+    [.met, .missing, .missing, .missing, .missing, .pending, .outside, .pending] := by rfl
+
+/- 《内江市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b7ecc6d32a8
+原文节选
+第二十条（节选）　市、县（市、区）人民政府财政部门应当加强政府采购监督管理，
+加强工作
+-/
+def check_8dd29563165c_20 : Rule := ⟨"市、县（市、区）人民政府财政部门", .strengthen, "政府采购监督管理"⟩
+theorem rule_8dd29563165c_20 (e : Evidence) :
+    review check_8dd29563165c_20 e = .missing ↔ gap check_8dd29563165c_20 e :=
+  gap_iff check_8dd29563165c_20 e
+example : tests check_8dd29563165c_20 =
+    [.met, .missing, .missing, .missing, .missing, .pending, .outside, .pending] := by rfl
+
+/- 《内江市甜城湖保护条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0429757a4551d
+原文节选
+第二十条（节选）　市、区人民政府应当加强对流入甜城湖的寿溪河、谢家河等主要支流水质的监督和管理。
+加强工作
+-/
+def check_5df02355e17d_20 : Rule := ⟨"市、区人民政府", .strengthen, "对流入甜城湖的寿溪河、谢家河等主要支流水质的监督和管理"⟩
+theorem rule_5df02355e17d_20 (e : Evidence) :
+    review check_5df02355e17d_20 e = .missing ↔ gap check_5df02355e17d_20 e :=
+  gap_iff check_5df02355e17d_20 e
+example : tests check_5df02355e17d_20 =
+    [.met, .missing, .missing, .missing, .missing, .pending, .outside, .pending] := by rfl
+
+/- 《内江市生活垃圾管理条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0429757370f67
+原文节选
+第七条（节选）　市、县（市、区）城市管理行政主管部门应当加强生活垃圾管理信息化建设，
+加强工作
+-/
+def check_d0bb90d4f38e_7 : Rule := ⟨"市、县（市、区）城市管理行政主管部门", .strengthen, "生活垃圾管理信息化建设"⟩
+theorem rule_d0bb90d4f38e_7 (e : Evidence) :
+    review check_d0bb90d4f38e_7 e = .missing ↔ gap check_d0bb90d4f38e_7 e :=
+  gap_iff check_d0bb90d4f38e_7 e
+example : tests check_d0bb90d4f38e_7 =
+    [.met, .missing, .missing, .missing, .missing, .pending, .outside, .pending] := by rfl
+
+/- 《内江市生活垃圾管理条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0429757370f67
+原文节选
+第八条（节选）　各级各类学校、托幼机构应当组织开展生活垃圾分类知识普及教育。
+组织开展活动
+-/
+def check_d0bb90d4f38e_8 : Rule := ⟨"各级各类学校、托幼机构", .organizeConduct, "生活垃圾分类知识普及教育"⟩
+theorem rule_d0bb90d4f38e_8 (e : Evidence) :
+    review check_d0bb90d4f38e_8 e = .missing ↔ gap check_d0bb90d4f38e_8 e :=
+  gap_iff check_d0bb90d4f38e_8 e
+example : tests check_d0bb90d4f38e_8 =
+    [.met, .missing, .missing, .missing, .missing, .met, .outside, .pending] := by rfl
+
+/- 《内江市石窟石刻保护条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0428e4d130f47
+原文节选
+第七条（节选）　市、县（市、区）人民政府及其有关部门应当开展石窟石刻保护的宣传教育，
+开展活动
+-/
+def check_6023f0a55c06_7 : Rule := ⟨"市、县（市、区）人民政府及其有关部门", .conduct, "石窟石刻保护的宣传教育"⟩
+theorem rule_6023f0a55c06_7 (e : Evidence) :
+    review check_6023f0a55c06_7 e = .missing ↔ gap check_6023f0a55c06_7 e :=
+  gap_iff check_6023f0a55c06_7 e
+example : tests check_6023f0a55c06_7 =
+    [.met, .missing, .missing, .met, .missing, .met, .outside, .pending] := by rfl
+
+/- 《内江市石窟石刻保护条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0428e4d130f47
+原文节选
+第二十二条（节选）　市、县（市、区）人民政府文化和旅游主管部门应当加强石窟石刻文化价值宣传展示，
+加强工作
+-/
+def check_6023f0a55c06_22 : Rule := ⟨"市、县（市、区）人民政府文化和旅游主管部门", .strengthen, "石窟石刻文化价值宣传展示"⟩
+theorem rule_6023f0a55c06_22 (e : Evidence) :
+    review check_6023f0a55c06_22 e = .missing ↔ gap check_6023f0a55c06_22 e :=
+  gap_iff check_6023f0a55c06_22 e
+example : tests check_6023f0a55c06_22 =
+    [.met, .missing, .missing, .missing, .missing, .pending, .outside, .pending] := by rfl
+
+end LocalLaw.Supplement
