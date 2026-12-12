@@ -69,6 +69,38 @@ example : needsEmergencySupply (46800 + 43200) ∧
 end LocalLaw.«成都市».«临时停水»
 
 /-!
+《合肥市全民健身场地设施条例》 · 2024年8月28日通过，2024年9月29日安徽省人大常委会批准，2024年10月15日公布
+https://flk.npc.gov.cn/detail?id=ff808181927f127601932d5dceca5a14
+
+第13条　公共全民健身场地设施重建、改建应依国家规定办理报批手续，配置标准、建筑面积等不得降低。
+
+模型适用于公共全民健身场地设施的重建、改建。报批手续和配置标准由外部核定，
+建筑面积以同一单位输入。模型覆盖条文列明的报批、配置标准和建筑面积。
+-/
+
+namespace LocalLaw.«安徽省».«合肥市».«全民健身场地设施»
+
+/- 原文 · 第十三条（全文）
+第十三条　公共全民健身场地设施的重建、改建应当按照国家的规定办理报批手续，其配置标准、建筑面积等不得降低。
+-/
+def meetsNamedRequirements (beforeArea afterArea : Nat)
+    (approvalProper configurationMaintained : Bool) : Prop :=
+  approvalProper = true ∧ configurationMaintained = true ∧ beforeArea ≤ afterArea
+
+theorem area_decrease_precludes_compliance (beforeArea afterArea : Nat)
+    (approvalProper configurationMaintained : Bool) (h : afterArea < beforeArea) :
+    ¬ meetsNamedRequirements beforeArea afterArea approvalProper configurationMaintained := by
+  intro meets
+  exact Nat.not_lt_of_ge meets.2.2 h
+
+example : meetsNamedRequirements 100 100 true true := by unfold meetsNamedRequirements; decide
+example : ¬ meetsNamedRequirements 100 99 true true := by unfold meetsNamedRequirements; decide
+example : ¬ meetsNamedRequirements 100 100 false true := by unfold meetsNamedRequirements; decide
+example : ¬ meetsNamedRequirements 100 100 true false := by unfold meetsNamedRequirements; decide
+
+end LocalLaw.«安徽省».«合肥市».«全民健身场地设施»
+
+/-!
 《青岛市全民健身条例》 · 2023年8月25日青岛市人大常委会通过，9月27日山东省人大常委会批准，2024年1月1日起施行
 https://flk.npc.gov.cn/detail?id=ff8081818b6b5560018b6f5de979116d
 
@@ -238,6 +270,60 @@ example : ¬ (complaintOnTime 9 ∧ appealOnTime 11) := by
   simp [complaintOnTime, appealOnTime]
 
 end LocalLaw.«长沙市».«轨道投诉»
+
+/-!
+《兰州牛肉拉面产业促进条例》 · 2026年6月23日通过，2026年9月23日甘肃省人大常委会批准
+https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a1a9be2700573a
+
+第23条第二款　兰州牛肉拉面生产经营者应依法检验自产产品。经检验不符合食品安全标准的产品不得销售，并应依法处置。
+
+以本市行政区域内生产经营者自产的兰州牛肉拉面产品为对象。
+检验结论和是否依法处置由外部核定。
+-/
+
+namespace LocalLaw.«甘肃省».«兰州市».«牛肉拉面»
+
+/- 原文 · 第二十三条（全文）
+第二十三条　市、县（区）人民政府市场监管部门应当对兰州牛肉拉面产品进行定期或者不定期的抽样检验，向社会公布检验结果。
+兰州牛肉拉面生产经营者应当依法对其生产的兰州牛肉拉面产品开展食品检验，经检验不符合食品安全标准的，不得销售，并依法处置。
+-/
+inductive Inspection where
+  | notInspected
+  | meetsStandard
+  | failsStandard
+
+def meetsInspectionRule (result : Inspection) (sold lawfullyDisposed : Bool) : Prop :=
+  match result with
+  | .notInspected => False
+  | .meetsStandard => True
+  | .failsStandard => sold = false ∧ lawfullyDisposed = true
+
+theorem failed_inspection_iff (sold lawfullyDisposed : Bool) :
+    meetsInspectionRule .failsStandard sold lawfullyDisposed ↔
+      sold = false ∧ lawfullyDisposed = true := by
+  rfl
+
+example : ¬ meetsInspectionRule .notInspected false false := by
+  unfold meetsInspectionRule
+  decide
+
+example : meetsInspectionRule .meetsStandard true false := by
+  unfold meetsInspectionRule
+  decide
+
+example : meetsInspectionRule .failsStandard false true := by
+  unfold meetsInspectionRule
+  decide
+
+example : ¬ meetsInspectionRule .failsStandard true true := by
+  unfold meetsInspectionRule
+  decide
+
+example : ¬ meetsInspectionRule .failsStandard false false := by
+  unfold meetsInspectionRule
+  decide
+
+end LocalLaw.«甘肃省».«兰州市».«牛肉拉面»
 
 /-!
 《大连市供热用热条例》 · 2024年8月23日大连市人大常委会通过修改决定，9月24日辽宁省人大常委会批准，第三次修正
