@@ -1,0 +1,54 @@
+import Std
+
+/- 《宁波市公安机关警务辅助人员管理规定》
+宁波市人民代表大会常务委员会 · 索引公布日 2020-12-09，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d4301769387c42224d4
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市公安机关警务辅助人员管理规定»
+
+/- 原文
+第十一条　市和区县（市）公安机关可以按照国家和省有关规定，招聘下列人员的配偶、子女为辅警；无配偶、子女的，可以招聘其一名兄弟姐妹为辅警：
+（一）烈士；
+（二）公安英雄模范，牺牲或者因公（工）死亡的人民警察、辅警；
+（三）因公（工）导致一至四级伤残的人民警察、辅警。
+-/
+
+/- 特定人员亲属的招聘。符合规定的特定人员无配偶、子女时，可按有关规定招聘其一名兄弟姐妹 -/
+def siblingRecruitmentPermitted (qualifyingRelative hasSpouse hasChildren : Bool)
+    (siblingCount : Nat) : Bool :=
+  qualifyingRelative && !hasSpouse && !hasChildren && (siblingCount == 1)
+
+theorem siblingRouteRequiresNoSpouseOrChildren (qualifyingRelative hasSpouse hasChildren : Bool)
+    (siblingCount : Nat) (h : hasSpouse = true ∨ hasChildren = true) :
+    siblingRecruitmentPermitted qualifyingRelative hasSpouse hasChildren siblingCount = false := by
+  rcases h with h | h <;> simp [siblingRecruitmentPermitted, h]
+
+example : siblingRecruitmentPermitted true false false 1 = true := by decide
+example : siblingRecruitmentPermitted true false false 2 = false := by decide
+example : siblingRecruitmentPermitted true false true 1 = false := by decide
+
+/- 原文
+第十三条　公安机关对辅警管理遵循"谁使用、谁管理、谁负责"原则。上级公安机关指导、监督下级公安机关开展辅警管理工作。
+公安机关应当参照国家工作人员和人民警察相关管理规定，结合辅警特点，建立健全各项管理制度。
+公安机关应当对辅警进行岗前培训，定期对辅警进行法律知识培训和业务技能培训，定期开展职业道德和保密教育，提高辅警素质和能力。
+-/
+
+/- 辅警管理制度的建设。机关应参照国家工作人员和人民警察相关管理规定，并结合辅警特点建立健全管理制度 -/
+def managementSystemMeetsCriteria
+    (referencesStateStaffRules referencesPoliceRules considersAuxiliaryStaff : Bool) : Bool :=
+  referencesStateStaffRules && referencesPoliceRules && considersAuxiliaryStaff
+
+theorem managementSystemRequiresBothReferencesAndStaffNeeds
+    (referencesStateStaffRules referencesPoliceRules considersAuxiliaryStaff : Bool)
+    (h : managementSystemMeetsCriteria referencesStateStaffRules
+      referencesPoliceRules considersAuxiliaryStaff = true) :
+    referencesStateStaffRules = true ∧ referencesPoliceRules = true ∧
+      considersAuxiliaryStaff = true := by
+  cases referencesStateStaffRules <;> cases referencesPoliceRules <;>
+    cases considersAuxiliaryStaff <;> simp_all [managementSystemMeetsCriteria]
+
+example : managementSystemMeetsCriteria true true true = true := by decide
+example : managementSystemMeetsCriteria true true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市公安机关警务辅助人员管理规定»
