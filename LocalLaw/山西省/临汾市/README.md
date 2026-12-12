@@ -2,7 +2,7 @@
 
 [返回山西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **23 件**。其中 23 件合计 **907 条**，0 件条数待核。已开始 22 件，含 125 条规则和 11 条施行日。
+候选 **23 件**。其中 23 件合计 **907 条**，0 件条数待核。已开始 23 件，含 142 条规则和 11 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,111 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [临汾市饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a1239f6cde24f5)
+
+索引公布日 2026-08-08，施行日 2026-08-08。
+
+> 第二条　本条例适用于本市行政区域内集中式饮用水水源的保护和监督管理。
+> 本条例所称集中式饮用水水源，是指通过输水管网集中提供饮用水，且供水人口在一千人以上的取水地，包括现用、备用的饮用水水源。
+
+[第 2 条 · 集中式饮用水水源认定 · 查看 Lean 形式化](临汾市饮用水水源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集中式饮用水水源认定。市域内通过输水管网集中供水且服务至少一千人的取水地，现用和备用均可纳入。 -/
+inductive SourceStatus where
+  | current | backup | neither
+
+def coveredSource (inCity pipedSupply : Bool) (population : Nat)
+    (status : SourceStatus) : Bool :=
+  inCity && pipedSupply && decide (1000 ≤ population) &&
+    (match status with
+    | .current | .backup => true
+    | .neither => false)
+
+theorem backupSourceAtPopulationThreshold :
+    coveredSource true true 1000 .backup = true := by decide
+
+example : coveredSource true true 1200 .current = true := by decide
+example : coveredSource true true 999 .backup = false := by decide
+example : coveredSource true false 1200 .current = false := by decide
+```
+
+</details>
+
+> 第四条　市、县（市、区）人民政府对本行政区域的饮用水水源保护负责，将饮用水水源保护纳入国民经济和社会发展规划、国土空间规划、生态生态环境规划、水生态生态环境规划、相关专项规划。
+> 市、县（市、区）人民政府应当建立饮用水水源保护投入和生态补偿机制，将饮用水水源保护经费纳入本级财政预算。
+
+[第 4 条 · 保护经费与机制 · 查看 Lean 形式化](临汾市饮用水水源保护条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护经费与机制。市、县级人民政府应建立保护投入和生态补偿机制，并将保护经费纳入本级财政预算。 -/
+def financingDutiesMet (investmentMechanism compensationMechanism
+    includedInLocalBudget : Bool) : Bool :=
+  investmentMechanism && compensationMechanism && includedInLocalBudget
+
+theorem mechanismsRequireBudgetProvision :
+    financingDutiesMet true true false = false := rfl
+
+example : financingDutiesMet true true true = true := rfl
+example : financingDutiesMet true false true = false := rfl
+```
+
+</details>
+
+> 第十二条　划定饮用水水源保护区，应当进行充分论证，并公开征求所在地有关单位和村（居）民代表的意见。
+
+[第 12 条 · 保护区划定程序 · 查看 Lean 形式化](临汾市饮用水水源保护条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护区划定程序。划定应充分论证，并公开征求所在地有关单位和村居代表的意见。 -/
+def designationProcedureMet (fullyReviewed publicConsultationWithUnits
+    publicConsultationWithRepresentatives : Bool) : Bool :=
+  fullyReviewed && publicConsultationWithUnits && publicConsultationWithRepresentatives
+
+theorem consultationRequiresResidentRepresentatives :
+    designationProcedureMet true true false = false := rfl
+
+example : designationProcedureMet true true true = true := rfl
+example : designationProcedureMet false true true = false := rfl
+```
+
+</details>
+
+> 第二十三条　在饮用水水源保护区划定前已经依法批准设置的建设项目，因饮用水水源保护区划定或者保护区范围调整需要拆除或者关闭，导致所有者或者经营者的合法权益受到损害的，有关人民政府应当依法予以补偿。
+
+[第 23 条 · 既有项目的补偿条件 · 查看 Lean 形式化](临汾市饮用水水源保护条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有项目的补偿条件。保护区划定前已依法批准设置的项目，因划定或范围调整需要拆除或关闭并致所有者或经营者合法权益受损时，有关政府应依法补偿。 -/
+def compensationRequired (lawfullyApprovedBeforeDesignation dueToDesignation
+    dueToBoundaryAdjustment demolitionRequired closureRequired
+    ownerRightsHarmed operatorRightsHarmed : Bool) : Bool :=
+  lawfullyApprovedBeforeDesignation && (dueToDesignation || dueToBoundaryAdjustment) &&
+    (demolitionRequired || closureRequired) && (ownerRightsHarmed || operatorRightsHarmed)
+
+theorem eitherAffectedPartyCanTriggerCompensation (owner operator : Bool) :
+    compensationRequired true true false true false owner operator =
+      (owner || operator) := rfl
+
+example : compensationRequired true false true false true false true = true := rfl
+example : compensationRequired false true false true false true false = false := rfl
+example : compensationRequired true true false false true false false = false := rfl
+```
+
+</details>
+
 ### [临汾市城市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e6ddb2b4238c9)
 
 索引公布日 2026-04-20。
@@ -74,8 +179,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [临汾市地方立法条例](原文/临汾市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f61b95cd82c8b) | 85 | [第 9 条 · 义务](行为规范001.lean#L110) · [第 10 条 · 义务](行为规范001.lean#L114) · [第 17 条 · 义务](行为规范001.lean#L118) · [53](临汾市地方立法条例.lean#L13) · [第 63 条 · 日数余量](条文补录001.lean#L70) · [第 65 条 · 日数余量](条文补录001.lean#L83) · [第 69 条 · 任一情形](条文补录001.lean#L98) · [第 73 条 · 日数余量](条文补录001.lean#L113) · [第 81 条 · 义务](行为规范001.lean#L122) · [第 84 条 · 义务](行为规范001.lean#L126) |
-| [临汾市人民代表大会议事规则](原文/临汾市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a50190953cc9a80be9) | 67 | [第 5 条 · 义务](行为规范001.lean#L12) |
+| [临汾市地方立法条例](原文/临汾市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f61b95cd82c8b) | 85 | [第 9 条 · 义务](行为规范001.lean#L110) · [第 10 条 · 义务](行为规范001.lean#L114) · [第 17 条 · 义务](行为规范001.lean#L118) · [第 36 条 · 过半数](条文补录101.lean#L98) · [53](临汾市地方立法条例.lean#L13) · [第 61 条 · 过半数](条文补录101.lean#L111) · [第 63 条 · 日数余量](条文补录001.lean#L70) · [第 65 条 · 日数余量](条文补录001.lean#L83) · [第 69 条 · 任一情形](条文补录001.lean#L98) · [第 73 条 · 日数余量](条文补录001.lean#L113) · [第 81 条 · 义务](行为规范001.lean#L122) · [第 84 条 · 义务](行为规范001.lean#L126) |
+| [临汾市饮用水水源保护条例](原文/临汾市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a1239f6cde24f5) | 40 | [2](临汾市饮用水水源保护条例.lean#L11) · [4](临汾市饮用水水源保护条例.lean#L34) · [12](临汾市饮用水水源保护条例.lean#L50) · [23](临汾市饮用水水源保护条例.lean#L65) |
+| [临汾市人民代表大会议事规则](原文/临汾市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a50190953cc9a80be9) | 67 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 比例下限](条文补录101.lean#L13) · [第 15 条 · 过半数](条文补录101.lean#L29) · [第 18 条 · 过半数](条文补录101.lean#L45) · [第 31 条 · 数量下限](条文补录101.lean#L64) · [第 36 条 · 数量上限](条文补录101.lean#L76) · [第 45 条 · 数量下限](条文补录101.lean#L87) |
 | [临汾市体育设施建设和管理办法](原文/临汾市体育设施建设和管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178017bab1d1de8) | 25 | [第 9 条 · 义务](行为规范001.lean#L85) · [第 15 条 · 期限余量](数值规则.lean#L11) · [第 25 条 · 施行日](条文补录001.lean#L14) |
 | [临汾市农村环境卫生综合治理促进条例](原文/临汾市农村环境卫生综合治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a1239e78672934) | 51 | [第 6 条 · 义务](行为规范001.lean#L19) · [第 14 条 · 义务](行为规范001.lean#L23) · [第 21 条 · 义务](行为规范001.lean#L27) · [第 23 条 · 义务](行为规范001.lean#L31) · [第 42 条 · 义务](行为规范001.lean#L35) · [第 44 条 · 义务](行为规范001.lean#L39) |
 | [临汾市农村自建房屋质量管理办法](原文/临汾市农村自建房屋质量管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880177fc75dcc61763) | 28 | [第 9 条 · 义务](行为规范001.lean#L92) · [第 25 条 · 罚款区间](数值规则.lean#L24) · [第 26 条 · 罚款区间](条文补录001.lean#L27) · [第 28 条 · 施行日](条文补录001.lean#L44) |
@@ -86,14 +192,13 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [临汾市大气污染防治条例](原文/临汾市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a1239d3975292d) | 73 | [第 7 条 · 义务](行为规范001.lean#L195) · [第 15 条 · 日数余量](条文补录001.lean#L336) · [第 43 条 · 义务](行为规范001.lean#L199) · [第 62 条 · 罚款区间](条文补录001.lean#L350) · [第 65 条 · 罚款区间](条文补录001.lean#L363) · [第 66 条 · 罚款区间](条文补录001.lean#L376) · [第 67 条 · 罚款区间](条文补录001.lean#L389) · [第 68 条 · 罚款区间](条文补录001.lean#L402) · [第 69 条 · 罚款区间](条文补录001.lean#L415) · [第 70 条 · 罚款区间](条文补录001.lean#L428) · [第 71 条 · 罚款区间](条文补录001.lean#L441) · [第 72 条 · 罚款区间](数值规则.lean#L66) |
 | [临汾市岩溶泉域水资源保护条例](原文/临汾市岩溶泉域水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dd3d01899be846d35afa) | 26 | [第 9 条 · 义务](行为规范001.lean#L206) · [第 26 条 · 施行日](条文补录001.lean#L454) |
 | [临汾市建筑工程施工扬尘污染防治规定](原文/临汾市建筑工程施工扬尘污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a1239dc4002932) | 23 | [第 16 条 · 禁止](行为规范001.lean#L213) · [第 17 条 · 义务](行为规范001.lean#L217) · [第 18 条 · 任一情形](条文补录001.lean#L467) · [第 19 条 · 罚款区间](条文补录001.lean#L483) · [第 20 条 · 罚款区间](数值规则.lean#L79) |
-| [临汾市文明行为促进条例](原文/临汾市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019cb6a8b7ae1a77) | 51 | [第 9 条 · 义务](行为规范001.lean#L224) · [第 10 条 · 义务](行为规范001.lean#L228) · [第 16 条 · 义务](行为规范001.lean#L232) · [第 17 条 · 义务](行为规范001.lean#L236) · [第 21 条 · 义务](行为规范001.lean#L240) · [第 22 条 · 义务](行为规范001.lean#L244) · [第 44 条 · 任一情形](条文补录001.lean#L496) · [第 45 条 · 任一情形](条文补录001.lean#L512) · [第 46 条 · 罚款区间](数值规则.lean#L92) |
-| [临汾市文物建筑消防安全管理条例](原文/临汾市文物建筑消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818fc8e30c018fe15b95685328) | 49 | [第 12 条 · 义务](行为规范001.lean#L46) · [第 15 条 · 义务](行为规范001.lean#L50) · [第 17 条 · 义务](行为规范001.lean#L54) · [第 18 条 · 义务](行为规范001.lean#L58) · [第 20 条 · 义务](行为规范001.lean#L62) · [第 37 条 · 义务](行为规范001.lean#L66) · [第 39 条 · 义务](行为规范001.lean#L70) · [第 40 条 · 义务](行为规范001.lean#L74) · [第 43 条 · 义务](行为规范001.lean#L78) |
+| [临汾市文明行为促进条例](原文/临汾市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019cb6a8b7ae1a77) | 51 | [第 9 条 · 义务](行为规范001.lean#L224) · [第 10 条 · 义务](行为规范001.lean#L228) · [第 16 条 · 义务](行为规范001.lean#L232) · [第 17 条 · 义务](行为规范001.lean#L236) · [第 21 条 · 义务](行为规范001.lean#L240) · [第 22 条 · 义务](行为规范001.lean#L244) · [第 44 条 · 任一情形](条文补录001.lean#L496) · [第 45 条 · 任一情形](条文补录001.lean#L512) · [第 46 条 · 罚款区间](数值规则.lean#L92) · [第 47 条 · 罚款上限](条文补录101.lean#L125) |
+| [临汾市文物建筑消防安全管理条例](原文/临汾市文物建筑消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818fc8e30c018fe15b95685328) | 49 | [第 12 条 · 义务](行为规范001.lean#L46) · [第 15 条 · 义务](行为规范001.lean#L50) · [第 17 条 · 义务](行为规范001.lean#L54) · [第 18 条 · 义务](行为规范001.lean#L58) · [第 20 条 · 义务](行为规范001.lean#L62) · [第 37 条 · 义务](行为规范001.lean#L66) · [第 39 条 · 义务](行为规范001.lean#L70) · [第 40 条 · 义务](行为规范001.lean#L74) · [第 43 条 · 义务](行为规范001.lean#L78) · [第 46 条 · 罚款上限](条文补录101.lean#L136) |
 | [临汾市旅游资源保护和开发办法](原文/临汾市旅游资源保护和开发办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f4d1d72c4) | 31 | [第 18 条 · 期限余量](数值规则.lean#L105) |
-| [临汾市晋西太德塬生态保护条例](原文/临汾市晋西太德塬生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dd407ecac5e15) | 50 | [第 7 条 · 义务](行为规范001.lean#L251) · [第 17 条 · 义务](行为规范001.lean#L255) · [第 23 条 · 义务](行为规范001.lean#L259) · [第 26 条 · 义务](行为规范001.lean#L263) · [第 28 条 · 义务](行为规范001.lean#L267) · [第 30 条 · 义务](行为规范001.lean#L271) · [第 32 条 · 义务](行为规范001.lean#L275) · [第 33 条 · 义务](行为规范001.lean#L279) · [第 38 条 · 义务](行为规范001.lean#L283) · [第 39 条 · 义务](行为规范001.lean#L287) · [第 41 条 · 义务](行为规范001.lean#L291) · [第 42 条 · 义务](行为规范001.lean#L295) · [第 50 条 · 施行日](条文补录001.lean#L528) |
+| [临汾市晋西太德塬生态保护条例](原文/临汾市晋西太德塬生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dd407ecac5e15) | 50 | [第 7 条 · 义务](行为规范001.lean#L251) · [第 17 条 · 义务](行为规范001.lean#L255) · [第 23 条 · 义务](行为规范001.lean#L259) · [第 26 条 · 义务](行为规范001.lean#L263) · [第 28 条 · 义务](行为规范001.lean#L267) · [第 30 条 · 义务](行为规范001.lean#L271) · [第 32 条 · 义务](行为规范001.lean#L275) · [第 33 条 · 义务](行为规范001.lean#L279) · [第 38 条 · 义务](行为规范001.lean#L283) · [第 39 条 · 义务](行为规范001.lean#L287) · [第 41 条 · 义务](行为规范001.lean#L291) · [第 42 条 · 义务](行为规范001.lean#L295) · [第 48 条 · 罚款上限](条文补录101.lean#L147) · [第 50 条 · 施行日](条文补录001.lean#L528) |
 | [临汾市海绵城市建设管理条例](原文/临汾市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dd3d01899bdb04785a6d) | 29 | [第 5 条 · 义务](行为规范001.lean#L302) · [第 18 条 · 义务](行为规范001.lean#L306) · [第 19 条 · 义务](行为规范001.lean#L310) · [第 20 条 · 义务](行为规范001.lean#L314) · [第 21 条 · 义务](行为规范001.lean#L318) · [第 24 条 · 义务](行为规范001.lean#L322) · [第 29 条 · 施行日](条文补录001.lean#L541) |
 | [临汾市燃煤污染防治规定](原文/临汾市燃煤污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a123a0301c2951) | 33 | [第 8 条 · 义务](行为规范001.lean#L329) · [第 12 条 · 义务](行为规范001.lean#L333) · [第 13 条 · 义务](行为规范001.lean#L337) · [第 16 条 · 义务](行为规范001.lean#L341) · [第 28 条 · 罚款区间](数值规则.lean#L119) · [第 29 条 · 罚款区间](条文补录001.lean#L554) |
-| [临汾市电动自行车管理条例](原文/临汾市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d0ea263017d12223054077f) | 47 | [第 6 条 · 义务](行为规范001.lean#L348) · [第 16 条 · 日数余量](条文补录001.lean#L567) · [第 18 条 · 禁止行为](条文补录001.lean#L583) · [第 19 条 · 日数余量](条文补录001.lean#L600) · [第 20 条 · 期限余量](数值规则.lean#L132) · [第 22 条 · 义务](行为规范001.lean#L352) · [第 27 条 · 禁止行为](条文补录001.lean#L614) · [第 35 条 · 义务](行为规范001.lean#L356) · [第 47 条 · 施行日](条文补录001.lean#L631) |
+| [临汾市电动自行车管理条例](原文/临汾市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d0ea263017d12223054077f) | 47 | [第 6 条 · 义务](行为规范001.lean#L348) · [第 16 条 · 日数余量](条文补录001.lean#L567) · [第 18 条 · 禁止行为](条文补录001.lean#L583) · [第 19 条 · 日数余量](条文补录001.lean#L600) · [第 20 条 · 期限余量](数值规则.lean#L132) · [第 22 条 · 义务](行为规范001.lean#L352) · [第 23 条 · 年满周岁](条文补录101.lean#L158) · [第 25 条 · 年满周岁](条文补录101.lean#L169) · [第 27 条 · 禁止行为](条文补录001.lean#L614) · [第 35 条 · 义务](行为规范001.lean#L356) · [第 47 条 · 施行日](条文补录001.lean#L631) |
 | [临汾市禁止燃放烟花爆竹规定](原文/临汾市禁止燃放烟花爆竹规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d0f1b703e) | 16 | [第 13 条 · 罚款区间](数值规则.lean#L145) |
 | [临汾市红色文化资源保护传承条例](原文/临汾市红色文化资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301860adbb58631d8) | 32 | [第 29 条 · 罚款区间](数值规则.lean#L159) · [第 30 条 · 罚款区间](条文补录001.lean#L644) · [第 32 条 · 施行日](条文补录001.lean#L659) |
 | [临汾市非物质文化遗产保护管理办法](原文/临汾市非物质文化遗产保护管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d06e37032) | 26 | [第 26 条 · 施行日](条文补录001.lean#L672) |
-| [临汾市饮用水水源保护条例](原文/临汾市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a1239f6cde24f5) | 40 | — |
