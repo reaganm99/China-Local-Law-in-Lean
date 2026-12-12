@@ -94,6 +94,8 @@ import LocalLaw.«上海市».«本级».«条文补录1201»
 import LocalLaw.«上海市».«本级».«条文补录1202»
 import LocalLaw.«上海市».«本级».«条文补录1301»
 import LocalLaw.«上海市».«本级».«条文补录1401»
+import LocalLaw.«上海市».«本级».«条文补录1501»
+import LocalLaw.«上海市».«本级».«条文补录1502»
 import LocalLaw.«上海市».«本级».«条文补录201»
 import LocalLaw.«上海市».«本级».«条文补录301»
 import LocalLaw.«上海市».«本级».«条文补录302»
@@ -125,6 +127,7 @@ import LocalLaw.«云南省».«临沧市».«条文补录1101»
 import LocalLaw.«云南省».«临沧市».«条文补录1201»
 import LocalLaw.«云南省».«临沧市».«条文补录1301»
 import LocalLaw.«云南省».«临沧市».«条文补录1401»
+import LocalLaw.«云南省».«临沧市».«条文补录1501»
 import LocalLaw.«云南省».«临沧市».«条文补录301»
 import LocalLaw.«云南省».«临沧市».«条文补录401»
 import LocalLaw.«云南省».«临沧市».«条文补录501»
@@ -143,6 +146,7 @@ import LocalLaw.«云南省».«丽江市».«条文补录1101»
 import LocalLaw.«云南省».«丽江市».«条文补录1201»
 import LocalLaw.«云南省».«丽江市».«条文补录1301»
 import LocalLaw.«云南省».«丽江市».«条文补录1401»
+import LocalLaw.«云南省».«丽江市».«条文补录1501»
 import LocalLaw.«云南省».«丽江市».«条文补录301»
 import LocalLaw.«云南省».«丽江市».«条文补录401»
 import LocalLaw.«云南省».«丽江市».«条文补录501»
@@ -161,6 +165,7 @@ import LocalLaw.«云南省».«保山市».«条文补录1101»
 import LocalLaw.«云南省».«保山市».«条文补录1201»
 import LocalLaw.«云南省».«保山市».«条文补录1301»
 import LocalLaw.«云南省».«保山市».«条文补录1401»
+import LocalLaw.«云南省».«保山市».«条文补录1501»
 import LocalLaw.«云南省».«保山市».«条文补录301»
 import LocalLaw.«云南省».«保山市».«条文补录401»
 import LocalLaw.«云南省».«保山市».«条文补录501»
@@ -230,6 +235,7 @@ import LocalLaw.«云南省».«昆明市».«条文补录1101»
 import LocalLaw.«云南省».«昆明市».«条文补录1201»
 import LocalLaw.«云南省».«昆明市».«条文补录1301»
 import LocalLaw.«云南省».«昆明市».«条文补录1401»
+import LocalLaw.«云南省».«昆明市».«条文补录1501»
 import LocalLaw.«云南省».«昆明市».«条文补录201»
 import LocalLaw.«云南省».«昆明市».«条文补录301»
 import LocalLaw.«云南省».«昆明市».«条文补录401»
@@ -248,6 +254,7 @@ import LocalLaw.«云南省».«昭通市».«条文补录1101»
 import LocalLaw.«云南省».«昭通市».«条文补录1201»
 import LocalLaw.«云南省».«昭通市».«条文补录1301»
 import LocalLaw.«云南省».«昭通市».«条文补录1401»
+import LocalLaw.«云南省».«昭通市».«条文补录1501»
 import LocalLaw.«云南省».«昭通市».«条文补录301»
 import LocalLaw.«云南省».«昭通市».«条文补录401»
 import LocalLaw.«云南省».«昭通市».«条文补录501»
@@ -265,6 +272,7 @@ import LocalLaw.«云南省».«普洱市».«条文补录101»
 import LocalLaw.«云南省».«普洱市».«条文补录1101»
 import LocalLaw.«云南省».«普洱市».«条文补录1201»
 import LocalLaw.«云南省».«普洱市».«条文补录1401»
+import LocalLaw.«云南省».«普洱市».«条文补录1501»
 import LocalLaw.«云南省».«普洱市».«条文补录201»
 import LocalLaw.«云南省».«普洱市».«条文补录301»
 import LocalLaw.«云南省».«普洱市».«条文补录401»
@@ -284,6 +292,7 @@ import LocalLaw.«云南省».«曲靖市».«条文补录1101»
 import LocalLaw.«云南省».«曲靖市».«条文补录1201»
 import LocalLaw.«云南省».«曲靖市».«条文补录1301»
 import LocalLaw.«云南省».«曲靖市».«条文补录1401»
+import LocalLaw.«云南省».«曲靖市».«条文补录1501»
 import LocalLaw.«云南省».«曲靖市».«条文补录301»
 import LocalLaw.«云南省».«曲靖市».«条文补录401»
 import LocalLaw.«云南省».«曲靖市».«条文补录501»
@@ -309,6 +318,7 @@ import LocalLaw.«云南省».«本级».«条文补录1202»
 import LocalLaw.«云南省».«本级».«条文补录1301»
 import LocalLaw.«云南省».«本级».«条文补录1302»
 import LocalLaw.«云南省».«本级».«条文补录1401»
+import LocalLaw.«云南省».«本级».«条文补录1501»
 import LocalLaw.«云南省».«本级».«条文补录301»
 import LocalLaw.«云南省».«本级».«条文补录302»
 import LocalLaw.«云南省».«本级».«条文补录303»
@@ -352,6 +362,7 @@ import LocalLaw.«云南省».«玉溪市».«条文补录1101»
 import LocalLaw.«云南省».«玉溪市».«条文补录1201»
 import LocalLaw.«云南省».«玉溪市».«条文补录1301»
 import LocalLaw.«云南省».«玉溪市».«条文补录1401»
+import LocalLaw.«云南省».«玉溪市».«条文补录1501»
 import LocalLaw.«云南省».«玉溪市».«条文补录301»
 import LocalLaw.«云南省».«玉溪市».«条文补录401»
 import LocalLaw.«云南省».«玉溪市».«条文补录501»
@@ -407,6 +418,7 @@ import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录501»
@@ -425,6 +437,7 @@ import LocalLaw.«内蒙古自治区».«乌海市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«乌海市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«乌海市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«乌海市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«乌海市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«乌海市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«乌海市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«乌海市».«条文补录501»
@@ -442,6 +455,7 @@ import LocalLaw.«内蒙古自治区».«包头市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«包头市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录501»
@@ -460,6 +474,7 @@ import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«呼伦贝尔市».«条文补录501»
@@ -481,6 +496,7 @@ import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录201»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录401»
@@ -500,6 +516,7 @@ import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«巴彦淖尔市».«条文补录501»
@@ -528,6 +545,7 @@ import LocalLaw.«内蒙古自治区».«本级».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录1202»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录201»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录301»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录302»
@@ -557,6 +575,7 @@ import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录501»
@@ -575,6 +594,7 @@ import LocalLaw.«内蒙古自治区».«通辽市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«通辽市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录501»
@@ -595,6 +615,7 @@ import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录1101»
 import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录1401»
+import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录1501»
 import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录301»
 import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录401»
 import LocalLaw.«内蒙古自治区».«鄂尔多斯市».«条文补录501»
@@ -782,6 +803,8 @@ import LocalLaw.«北京市».«本级».«条文补录1201»
 import LocalLaw.«北京市».«本级».«条文补录1202»
 import LocalLaw.«北京市».«本级».«条文补录1301»
 import LocalLaw.«北京市».«本级».«条文补录1401»
+import LocalLaw.«北京市».«本级».«条文补录1501»
+import LocalLaw.«北京市».«本级».«条文补录1502»
 import LocalLaw.«北京市».«本级».«条文补录301»
 import LocalLaw.«北京市».«本级».«条文补录302»
 import LocalLaw.«北京市».«本级».«条文补录401»
@@ -809,6 +832,7 @@ import LocalLaw.«吉林省».«吉林市».«条文补录1101»
 import LocalLaw.«吉林省».«吉林市».«条文补录1201»
 import LocalLaw.«吉林省».«吉林市».«条文补录1301»
 import LocalLaw.«吉林省».«吉林市».«条文补录1401»
+import LocalLaw.«吉林省».«吉林市».«条文补录1501»
 import LocalLaw.«吉林省».«吉林市».«条文补录301»
 import LocalLaw.«吉林省».«吉林市».«条文补录401»
 import LocalLaw.«吉林省».«吉林市».«条文补录501»
@@ -827,6 +851,7 @@ import LocalLaw.«吉林省».«四平市».«条文补录1101»
 import LocalLaw.«吉林省».«四平市».«条文补录1201»
 import LocalLaw.«吉林省».«四平市».«条文补录1301»
 import LocalLaw.«吉林省».«四平市».«条文补录1401»
+import LocalLaw.«吉林省».«四平市».«条文补录1501»
 import LocalLaw.«吉林省».«四平市».«条文补录301»
 import LocalLaw.«吉林省».«四平市».«条文补录401»
 import LocalLaw.«吉林省».«四平市».«条文补录501»
@@ -863,6 +888,7 @@ import LocalLaw.«吉林省».«本级».«条文补录1202»
 import LocalLaw.«吉林省».«本级».«条文补录1301»
 import LocalLaw.«吉林省».«本级».«条文补录1302»
 import LocalLaw.«吉林省».«本级».«条文补录1401»
+import LocalLaw.«吉林省».«本级».«条文补录1501»
 import LocalLaw.«吉林省».«本级».«条文补录201»
 import LocalLaw.«吉林省».«本级».«条文补录301»
 import LocalLaw.«吉林省».«本级».«条文补录302»
@@ -893,6 +919,7 @@ import LocalLaw.«吉林省».«松原市».«条文补录1101»
 import LocalLaw.«吉林省».«松原市».«条文补录1201»
 import LocalLaw.«吉林省».«松原市».«条文补录1301»
 import LocalLaw.«吉林省».«松原市».«条文补录1401»
+import LocalLaw.«吉林省».«松原市».«条文补录1501»
 import LocalLaw.«吉林省».«松原市».«条文补录301»
 import LocalLaw.«吉林省».«松原市».«条文补录401»
 import LocalLaw.«吉林省».«松原市».«条文补录501»
@@ -911,6 +938,7 @@ import LocalLaw.«吉林省».«白城市».«条文补录1101»
 import LocalLaw.«吉林省».«白城市».«条文补录1201»
 import LocalLaw.«吉林省».«白城市».«条文补录1301»
 import LocalLaw.«吉林省».«白城市».«条文补录1401»
+import LocalLaw.«吉林省».«白城市».«条文补录1501»
 import LocalLaw.«吉林省».«白城市».«条文补录301»
 import LocalLaw.«吉林省».«白城市».«条文补录401»
 import LocalLaw.«吉林省».«白城市».«条文补录501»
@@ -928,6 +956,7 @@ import LocalLaw.«吉林省».«白山市».«条文补录1101»
 import LocalLaw.«吉林省».«白山市».«条文补录1201»
 import LocalLaw.«吉林省».«白山市».«条文补录1301»
 import LocalLaw.«吉林省».«白山市».«条文补录1401»
+import LocalLaw.«吉林省».«白山市».«条文补录1501»
 import LocalLaw.«吉林省».«白山市».«条文补录301»
 import LocalLaw.«吉林省».«白山市».«条文补录401»
 import LocalLaw.«吉林省».«白山市».«条文补录501»
@@ -945,6 +974,7 @@ import LocalLaw.«吉林省».«辽源市».«条文补录1101»
 import LocalLaw.«吉林省».«辽源市».«条文补录1201»
 import LocalLaw.«吉林省».«辽源市».«条文补录1301»
 import LocalLaw.«吉林省».«辽源市».«条文补录1401»
+import LocalLaw.«吉林省».«辽源市».«条文补录1501»
 import LocalLaw.«吉林省».«辽源市».«条文补录301»
 import LocalLaw.«吉林省».«辽源市».«条文补录401»
 import LocalLaw.«吉林省».«辽源市».«条文补录501»
@@ -962,6 +992,7 @@ import LocalLaw.«吉林省».«通化市».«条文补录1101»
 import LocalLaw.«吉林省».«通化市».«条文补录1201»
 import LocalLaw.«吉林省».«通化市».«条文补录1301»
 import LocalLaw.«吉林省».«通化市».«条文补录1401»
+import LocalLaw.«吉林省».«通化市».«条文补录1501»
 import LocalLaw.«吉林省».«通化市».«条文补录201»
 import LocalLaw.«吉林省».«通化市».«条文补录301»
 import LocalLaw.«吉林省».«通化市».«条文补录401»
@@ -981,6 +1012,7 @@ import LocalLaw.«吉林省».«长春市».«条文补录1101»
 import LocalLaw.«吉林省».«长春市».«条文补录1201»
 import LocalLaw.«吉林省».«长春市».«条文补录1301»
 import LocalLaw.«吉林省».«长春市».«条文补录1401»
+import LocalLaw.«吉林省».«长春市».«条文补录1501»
 import LocalLaw.«吉林省».«长春市».«条文补录301»
 import LocalLaw.«吉林省».«长春市».«条文补录302»
 import LocalLaw.«吉林省».«长春市».«条文补录401»
@@ -1004,6 +1036,7 @@ import LocalLaw.«四川省».«乐山市».«条文补录1101»
 import LocalLaw.«四川省».«乐山市».«条文补录1201»
 import LocalLaw.«四川省».«乐山市».«条文补录1301»
 import LocalLaw.«四川省».«乐山市».«条文补录1401»
+import LocalLaw.«四川省».«乐山市».«条文补录1501»
 import LocalLaw.«四川省».«乐山市».«条文补录301»
 import LocalLaw.«四川省».«乐山市».«条文补录401»
 import LocalLaw.«四川省».«乐山市».«条文补录501»
@@ -1022,6 +1055,7 @@ import LocalLaw.«四川省».«内江市».«条文补录1101»
 import LocalLaw.«四川省».«内江市».«条文补录1201»
 import LocalLaw.«四川省».«内江市».«条文补录1301»
 import LocalLaw.«四川省».«内江市».«条文补录1401»
+import LocalLaw.«四川省».«内江市».«条文补录1501»
 import LocalLaw.«四川省».«内江市».«条文补录301»
 import LocalLaw.«四川省».«内江市».«条文补录401»
 import LocalLaw.«四川省».«内江市».«条文补录501»
@@ -1045,6 +1079,7 @@ import LocalLaw.«四川省».«凉山彝族自治州».«条文补录101»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录1101»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录1201»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录1301»
+import LocalLaw.«四川省».«凉山彝族自治州».«条文补录1501»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录401»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录501»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录601»
@@ -1062,6 +1097,7 @@ import LocalLaw.«四川省».«南充市».«条文补录1101»
 import LocalLaw.«四川省».«南充市».«条文补录1201»
 import LocalLaw.«四川省».«南充市».«条文补录1301»
 import LocalLaw.«四川省».«南充市».«条文补录1401»
+import LocalLaw.«四川省».«南充市».«条文补录1501»
 import LocalLaw.«四川省».«南充市».«条文补录301»
 import LocalLaw.«四川省».«南充市».«条文补录401»
 import LocalLaw.«四川省».«南充市».«条文补录501»
@@ -1080,6 +1116,7 @@ import LocalLaw.«四川省».«宜宾市».«条文补录1101»
 import LocalLaw.«四川省».«宜宾市».«条文补录1201»
 import LocalLaw.«四川省».«宜宾市».«条文补录1301»
 import LocalLaw.«四川省».«宜宾市».«条文补录1401»
+import LocalLaw.«四川省».«宜宾市».«条文补录1501»
 import LocalLaw.«四川省».«宜宾市».«条文补录301»
 import LocalLaw.«四川省».«宜宾市».«条文补录401»
 import LocalLaw.«四川省».«宜宾市».«条文补录501»
@@ -1098,6 +1135,7 @@ import LocalLaw.«四川省».«巴中市».«条文补录1101»
 import LocalLaw.«四川省».«巴中市».«条文补录1201»
 import LocalLaw.«四川省».«巴中市».«条文补录1301»
 import LocalLaw.«四川省».«巴中市».«条文补录1401»
+import LocalLaw.«四川省».«巴中市».«条文补录1501»
 import LocalLaw.«四川省».«巴中市».«条文补录301»
 import LocalLaw.«四川省».«巴中市».«条文补录401»
 import LocalLaw.«四川省».«巴中市».«条文补录501»
@@ -1116,6 +1154,7 @@ import LocalLaw.«四川省».«广元市».«条文补录1101»
 import LocalLaw.«四川省».«广元市».«条文补录1201»
 import LocalLaw.«四川省».«广元市».«条文补录1301»
 import LocalLaw.«四川省».«广元市».«条文补录1401»
+import LocalLaw.«四川省».«广元市».«条文补录1501»
 import LocalLaw.«四川省».«广元市».«条文补录301»
 import LocalLaw.«四川省».«广元市».«条文补录401»
 import LocalLaw.«四川省».«广元市».«条文补录501»
@@ -1134,6 +1173,7 @@ import LocalLaw.«四川省».«广安市».«条文补录1101»
 import LocalLaw.«四川省».«广安市».«条文补录1201»
 import LocalLaw.«四川省».«广安市».«条文补录1301»
 import LocalLaw.«四川省».«广安市».«条文补录1401»
+import LocalLaw.«四川省».«广安市».«条文补录1501»
 import LocalLaw.«四川省».«广安市».«条文补录301»
 import LocalLaw.«四川省».«广安市».«条文补录401»
 import LocalLaw.«四川省».«广安市».«条文补录501»
@@ -1152,6 +1192,7 @@ import LocalLaw.«四川省».«德阳市».«条文补录1101»
 import LocalLaw.«四川省».«德阳市».«条文补录1201»
 import LocalLaw.«四川省».«德阳市».«条文补录1301»
 import LocalLaw.«四川省».«德阳市».«条文补录1401»
+import LocalLaw.«四川省».«德阳市».«条文补录1501»
 import LocalLaw.«四川省».«德阳市».«条文补录301»
 import LocalLaw.«四川省».«德阳市».«条文补录401»
 import LocalLaw.«四川省».«德阳市».«条文补录501»
@@ -1171,6 +1212,7 @@ import LocalLaw.«四川省».«成都市».«条文补录1101»
 import LocalLaw.«四川省».«成都市».«条文补录1201»
 import LocalLaw.«四川省».«成都市».«条文补录1301»
 import LocalLaw.«四川省».«成都市».«条文补录1401»
+import LocalLaw.«四川省».«成都市».«条文补录1501»
 import LocalLaw.«四川省».«成都市».«条文补录201»
 import LocalLaw.«四川省».«成都市».«条文补录301»
 import LocalLaw.«四川省».«成都市».«条文补录302»
@@ -1194,6 +1236,7 @@ import LocalLaw.«四川省».«攀枝花市».«条文补录1101»
 import LocalLaw.«四川省».«攀枝花市».«条文补录1201»
 import LocalLaw.«四川省».«攀枝花市».«条文补录1301»
 import LocalLaw.«四川省».«攀枝花市».«条文补录1401»
+import LocalLaw.«四川省».«攀枝花市».«条文补录1501»
 import LocalLaw.«四川省».«攀枝花市».«条文补录301»
 import LocalLaw.«四川省».«攀枝花市».«条文补录401»
 import LocalLaw.«四川省».«攀枝花市».«条文补录501»
@@ -1221,6 +1264,8 @@ import LocalLaw.«四川省».«本级».«条文补录1202»
 import LocalLaw.«四川省».«本级».«条文补录1301»
 import LocalLaw.«四川省».«本级».«条文补录1302»
 import LocalLaw.«四川省».«本级».«条文补录1401»
+import LocalLaw.«四川省».«本级».«条文补录1501»
+import LocalLaw.«四川省».«本级».«条文补录1502»
 import LocalLaw.«四川省».«本级».«条文补录201»
 import LocalLaw.«四川省».«本级».«条文补录301»
 import LocalLaw.«四川省».«本级».«条文补录302»
@@ -1253,6 +1298,7 @@ import LocalLaw.«四川省».«泸州市».«条文补录1101»
 import LocalLaw.«四川省».«泸州市».«条文补录1201»
 import LocalLaw.«四川省».«泸州市».«条文补录1301»
 import LocalLaw.«四川省».«泸州市».«条文补录1401»
+import LocalLaw.«四川省».«泸州市».«条文补录1501»
 import LocalLaw.«四川省».«泸州市».«条文补录301»
 import LocalLaw.«四川省».«泸州市».«条文补录401»
 import LocalLaw.«四川省».«泸州市».«条文补录501»
@@ -1285,6 +1331,7 @@ import LocalLaw.«四川省».«眉山市».«条文补录1101»
 import LocalLaw.«四川省».«眉山市».«条文补录1201»
 import LocalLaw.«四川省».«眉山市».«条文补录1301»
 import LocalLaw.«四川省».«眉山市».«条文补录1401»
+import LocalLaw.«四川省».«眉山市».«条文补录1501»
 import LocalLaw.«四川省».«眉山市».«条文补录301»
 import LocalLaw.«四川省».«眉山市».«条文补录401»
 import LocalLaw.«四川省».«眉山市».«条文补录501»
@@ -1303,6 +1350,7 @@ import LocalLaw.«四川省».«绵阳市».«条文补录1101»
 import LocalLaw.«四川省».«绵阳市».«条文补录1201»
 import LocalLaw.«四川省».«绵阳市».«条文补录1301»
 import LocalLaw.«四川省».«绵阳市».«条文补录1401»
+import LocalLaw.«四川省».«绵阳市».«条文补录1501»
 import LocalLaw.«四川省».«绵阳市».«条文补录301»
 import LocalLaw.«四川省».«绵阳市».«条文补录401»
 import LocalLaw.«四川省».«绵阳市».«条文补录501»
@@ -1321,6 +1369,7 @@ import LocalLaw.«四川省».«自贡市».«条文补录1101»
 import LocalLaw.«四川省».«自贡市».«条文补录1201»
 import LocalLaw.«四川省».«自贡市».«条文补录1301»
 import LocalLaw.«四川省».«自贡市».«条文补录1401»
+import LocalLaw.«四川省».«自贡市».«条文补录1501»
 import LocalLaw.«四川省».«自贡市».«条文补录301»
 import LocalLaw.«四川省».«自贡市».«条文补录401»
 import LocalLaw.«四川省».«自贡市».«条文补录501»
@@ -1339,6 +1388,7 @@ import LocalLaw.«四川省».«资阳市».«条文补录1101»
 import LocalLaw.«四川省».«资阳市».«条文补录1201»
 import LocalLaw.«四川省».«资阳市».«条文补录1301»
 import LocalLaw.«四川省».«资阳市».«条文补录1401»
+import LocalLaw.«四川省».«资阳市».«条文补录1501»
 import LocalLaw.«四川省».«资阳市».«条文补录301»
 import LocalLaw.«四川省».«资阳市».«条文补录401»
 import LocalLaw.«四川省».«资阳市».«条文补录501»
@@ -1357,6 +1407,7 @@ import LocalLaw.«四川省».«达州市».«条文补录1101»
 import LocalLaw.«四川省».«达州市».«条文补录1201»
 import LocalLaw.«四川省».«达州市».«条文补录1301»
 import LocalLaw.«四川省».«达州市».«条文补录1401»
+import LocalLaw.«四川省».«达州市».«条文补录1501»
 import LocalLaw.«四川省».«达州市».«条文补录301»
 import LocalLaw.«四川省».«达州市».«条文补录401»
 import LocalLaw.«四川省».«达州市».«条文补录501»
@@ -1375,6 +1426,7 @@ import LocalLaw.«四川省».«遂宁市».«条文补录1101»
 import LocalLaw.«四川省».«遂宁市».«条文补录1201»
 import LocalLaw.«四川省».«遂宁市».«条文补录1301»
 import LocalLaw.«四川省».«遂宁市».«条文补录1401»
+import LocalLaw.«四川省».«遂宁市».«条文补录1501»
 import LocalLaw.«四川省».«遂宁市».«条文补录301»
 import LocalLaw.«四川省».«遂宁市».«条文补录401»
 import LocalLaw.«四川省».«遂宁市».«条文补录501»
@@ -1408,6 +1460,7 @@ import LocalLaw.«四川省».«雅安市».«条文补录1101»
 import LocalLaw.«四川省».«雅安市».«条文补录1201»
 import LocalLaw.«四川省».«雅安市».«条文补录1301»
 import LocalLaw.«四川省».«雅安市».«条文补录1401»
+import LocalLaw.«四川省».«雅安市».«条文补录1501»
 import LocalLaw.«四川省».«雅安市».«条文补录301»
 import LocalLaw.«四川省».«雅安市».«条文补录401»
 import LocalLaw.«四川省».«雅安市».«条文补录501»
@@ -1498,6 +1551,8 @@ import LocalLaw.«天津市».«本级».«条文补录1201»
 import LocalLaw.«天津市».«本级».«条文补录1202»
 import LocalLaw.«天津市».«本级».«条文补录1301»
 import LocalLaw.«天津市».«本级».«条文补录1401»
+import LocalLaw.«天津市».«本级».«条文补录1501»
+import LocalLaw.«天津市».«本级».«条文补录1502»
 import LocalLaw.«天津市».«本级».«条文补录201»
 import LocalLaw.«天津市».«本级».«条文补录301»
 import LocalLaw.«天津市».«本级».«条文补录302»
@@ -1528,6 +1583,7 @@ import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录1401»
+import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录301»
 import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录401»
 import LocalLaw.«宁夏回族自治区».«中卫市».«条文补录501»
@@ -1546,6 +1602,7 @@ import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1401»
+import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录301»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录401»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录501»
@@ -1564,6 +1621,7 @@ import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1401»
+import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录301»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录401»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录501»
@@ -1750,6 +1808,7 @@ import LocalLaw.«宁夏回族自治区».«本级».«条文补录101»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1301»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录401»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录501»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录701»
@@ -1765,6 +1824,7 @@ import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1401»
+import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录201»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录301»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录401»
@@ -1785,6 +1845,7 @@ import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1401»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录201»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录301»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录401»
@@ -1805,6 +1866,7 @@ import LocalLaw.«安徽省».«亳州市».«条文补录1101»
 import LocalLaw.«安徽省».«亳州市».«条文补录1201»
 import LocalLaw.«安徽省».«亳州市».«条文补录1301»
 import LocalLaw.«安徽省».«亳州市».«条文补录1401»
+import LocalLaw.«安徽省».«亳州市».«条文补录1501»
 import LocalLaw.«安徽省».«亳州市».«条文补录301»
 import LocalLaw.«安徽省».«亳州市».«条文补录401»
 import LocalLaw.«安徽省».«亳州市».«条文补录501»
@@ -1823,6 +1885,7 @@ import LocalLaw.«安徽省».«六安市».«条文补录1101»
 import LocalLaw.«安徽省».«六安市».«条文补录1201»
 import LocalLaw.«安徽省».«六安市».«条文补录1301»
 import LocalLaw.«安徽省».«六安市».«条文补录1401»
+import LocalLaw.«安徽省».«六安市».«条文补录1501»
 import LocalLaw.«安徽省».«六安市».«条文补录301»
 import LocalLaw.«安徽省».«六安市».«条文补录401»
 import LocalLaw.«安徽省».«六安市».«条文补录501»
@@ -1842,6 +1905,7 @@ import LocalLaw.«安徽省».«合肥市».«条文补录1101»
 import LocalLaw.«安徽省».«合肥市».«条文补录1201»
 import LocalLaw.«安徽省».«合肥市».«条文补录1301»
 import LocalLaw.«安徽省».«合肥市».«条文补录1401»
+import LocalLaw.«安徽省».«合肥市».«条文补录1501»
 import LocalLaw.«安徽省».«合肥市».«条文补录201»
 import LocalLaw.«安徽省».«合肥市».«条文补录301»
 import LocalLaw.«安徽省».«合肥市».«条文补录401»
@@ -1861,6 +1925,7 @@ import LocalLaw.«安徽省».«安庆市».«条文补录1101»
 import LocalLaw.«安徽省».«安庆市».«条文补录1201»
 import LocalLaw.«安徽省».«安庆市».«条文补录1301»
 import LocalLaw.«安徽省».«安庆市».«条文补录1401»
+import LocalLaw.«安徽省».«安庆市».«条文补录1501»
 import LocalLaw.«安徽省».«安庆市».«条文补录301»
 import LocalLaw.«安徽省».«安庆市».«条文补录401»
 import LocalLaw.«安徽省».«安庆市».«条文补录501»
@@ -1879,6 +1944,7 @@ import LocalLaw.«安徽省».«宣城市».«条文补录1101»
 import LocalLaw.«安徽省».«宣城市».«条文补录1201»
 import LocalLaw.«安徽省».«宣城市».«条文补录1301»
 import LocalLaw.«安徽省».«宣城市».«条文补录1401»
+import LocalLaw.«安徽省».«宣城市».«条文补录1501»
 import LocalLaw.«安徽省».«宣城市».«条文补录301»
 import LocalLaw.«安徽省».«宣城市».«条文补录401»
 import LocalLaw.«安徽省».«宣城市».«条文补录501»
@@ -1897,6 +1963,7 @@ import LocalLaw.«安徽省».«宿州市».«条文补录1101»
 import LocalLaw.«安徽省».«宿州市».«条文补录1201»
 import LocalLaw.«安徽省».«宿州市».«条文补录1301»
 import LocalLaw.«安徽省».«宿州市».«条文补录1401»
+import LocalLaw.«安徽省».«宿州市».«条文补录1501»
 import LocalLaw.«安徽省».«宿州市».«条文补录301»
 import LocalLaw.«安徽省».«宿州市».«条文补录401»
 import LocalLaw.«安徽省».«宿州市».«条文补录501»
@@ -1925,6 +1992,7 @@ import LocalLaw.«安徽省».«本级».«条文补录1202»
 import LocalLaw.«安徽省».«本级».«条文补录1301»
 import LocalLaw.«安徽省».«本级».«条文补录1302»
 import LocalLaw.«安徽省».«本级».«条文补录1401»
+import LocalLaw.«安徽省».«本级».«条文补录1501»
 import LocalLaw.«安徽省».«本级».«条文补录201»
 import LocalLaw.«安徽省».«本级».«条文补录301»
 import LocalLaw.«安徽省».«本级».«条文补录302»
@@ -1957,6 +2025,7 @@ import LocalLaw.«安徽省».«池州市».«条文补录1101»
 import LocalLaw.«安徽省».«池州市».«条文补录1201»
 import LocalLaw.«安徽省».«池州市».«条文补录1301»
 import LocalLaw.«安徽省».«池州市».«条文补录1401»
+import LocalLaw.«安徽省».«池州市».«条文补录1501»
 import LocalLaw.«安徽省».«池州市».«条文补录201»
 import LocalLaw.«安徽省».«池州市».«条文补录301»
 import LocalLaw.«安徽省».«池州市».«条文补录401»
@@ -1976,6 +2045,7 @@ import LocalLaw.«安徽省».«淮北市».«条文补录1101»
 import LocalLaw.«安徽省».«淮北市».«条文补录1201»
 import LocalLaw.«安徽省».«淮北市».«条文补录1301»
 import LocalLaw.«安徽省».«淮北市».«条文补录1401»
+import LocalLaw.«安徽省».«淮北市».«条文补录1501»
 import LocalLaw.«安徽省».«淮北市».«条文补录201»
 import LocalLaw.«安徽省».«淮北市».«条文补录301»
 import LocalLaw.«安徽省».«淮北市».«条文补录401»
@@ -1995,6 +2065,7 @@ import LocalLaw.«安徽省».«淮南市».«条文补录1101»
 import LocalLaw.«安徽省».«淮南市».«条文补录1201»
 import LocalLaw.«安徽省».«淮南市».«条文补录1301»
 import LocalLaw.«安徽省».«淮南市».«条文补录1401»
+import LocalLaw.«安徽省».«淮南市».«条文补录1501»
 import LocalLaw.«安徽省».«淮南市».«条文补录201»
 import LocalLaw.«安徽省».«淮南市».«条文补录301»
 import LocalLaw.«安徽省».«淮南市».«条文补录401»
@@ -2014,6 +2085,7 @@ import LocalLaw.«安徽省».«滁州市».«条文补录1101»
 import LocalLaw.«安徽省».«滁州市».«条文补录1201»
 import LocalLaw.«安徽省».«滁州市».«条文补录1301»
 import LocalLaw.«安徽省».«滁州市».«条文补录1401»
+import LocalLaw.«安徽省».«滁州市».«条文补录1501»
 import LocalLaw.«安徽省».«滁州市».«条文补录301»
 import LocalLaw.«安徽省».«滁州市».«条文补录401»
 import LocalLaw.«安徽省».«滁州市».«条文补录501»
@@ -2032,6 +2104,7 @@ import LocalLaw.«安徽省».«芜湖市».«条文补录1101»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1201»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1301»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1401»
+import LocalLaw.«安徽省».«芜湖市».«条文补录1501»
 import LocalLaw.«安徽省».«芜湖市».«条文补录301»
 import LocalLaw.«安徽省».«芜湖市».«条文补录401»
 import LocalLaw.«安徽省».«芜湖市».«条文补录501»
@@ -2049,6 +2122,7 @@ import LocalLaw.«安徽省».«蚌埠市».«条文补录101»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1101»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1201»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1301»
+import LocalLaw.«安徽省».«蚌埠市».«条文补录1501»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录201»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录301»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录401»
@@ -2068,6 +2142,7 @@ import LocalLaw.«安徽省».«铜陵市».«条文补录1101»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1201»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1301»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1401»
+import LocalLaw.«安徽省».«铜陵市».«条文补录1501»
 import LocalLaw.«安徽省».«铜陵市».«条文补录201»
 import LocalLaw.«安徽省».«铜陵市».«条文补录301»
 import LocalLaw.«安徽省».«铜陵市».«条文补录401»
@@ -2087,6 +2162,7 @@ import LocalLaw.«安徽省».«阜阳市».«条文补录1101»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1201»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1301»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1401»
+import LocalLaw.«安徽省».«阜阳市».«条文补录1501»
 import LocalLaw.«安徽省».«阜阳市».«条文补录301»
 import LocalLaw.«安徽省».«阜阳市».«条文补录401»
 import LocalLaw.«安徽省».«阜阳市».«条文补录501»
@@ -2105,6 +2181,7 @@ import LocalLaw.«安徽省».«马鞍山市».«条文补录1101»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1201»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1301»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1401»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录1501»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录301»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录401»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录501»
@@ -2123,6 +2200,7 @@ import LocalLaw.«安徽省».«黄山市».«条文补录1101»
 import LocalLaw.«安徽省».«黄山市».«条文补录1201»
 import LocalLaw.«安徽省».«黄山市».«条文补录1301»
 import LocalLaw.«安徽省».«黄山市».«条文补录1401»
+import LocalLaw.«安徽省».«黄山市».«条文补录1501»
 import LocalLaw.«安徽省».«黄山市».«条文补录301»
 import LocalLaw.«安徽省».«黄山市».«条文补录401»
 import LocalLaw.«安徽省».«黄山市».«条文补录501»
@@ -2142,6 +2220,7 @@ import LocalLaw.«山东省».«东营市».«条文补录1101»
 import LocalLaw.«山东省».«东营市».«条文补录1201»
 import LocalLaw.«山东省».«东营市».«条文补录1301»
 import LocalLaw.«山东省».«东营市».«条文补录1401»
+import LocalLaw.«山东省».«东营市».«条文补录1501»
 import LocalLaw.«山东省».«东营市».«条文补录301»
 import LocalLaw.«山东省».«东营市».«条文补录401»
 import LocalLaw.«山东省».«东营市».«条文补录501»
@@ -2160,6 +2239,7 @@ import LocalLaw.«山东省».«临沂市».«条文补录1101»
 import LocalLaw.«山东省».«临沂市».«条文补录1201»
 import LocalLaw.«山东省».«临沂市».«条文补录1301»
 import LocalLaw.«山东省».«临沂市».«条文补录1401»
+import LocalLaw.«山东省».«临沂市».«条文补录1501»
 import LocalLaw.«山东省».«临沂市».«条文补录201»
 import LocalLaw.«山东省».«临沂市».«条文补录301»
 import LocalLaw.«山东省».«临沂市».«条文补录401»
@@ -2179,6 +2259,7 @@ import LocalLaw.«山东省».«威海市».«条文补录1101»
 import LocalLaw.«山东省».«威海市».«条文补录1201»
 import LocalLaw.«山东省».«威海市».«条文补录1301»
 import LocalLaw.«山东省».«威海市».«条文补录1401»
+import LocalLaw.«山东省».«威海市».«条文补录1501»
 import LocalLaw.«山东省».«威海市».«条文补录301»
 import LocalLaw.«山东省».«威海市».«条文补录401»
 import LocalLaw.«山东省».«威海市».«条文补录501»
@@ -2197,6 +2278,7 @@ import LocalLaw.«山东省».«德州市».«条文补录1101»
 import LocalLaw.«山东省».«德州市».«条文补录1201»
 import LocalLaw.«山东省».«德州市».«条文补录1301»
 import LocalLaw.«山东省».«德州市».«条文补录1401»
+import LocalLaw.«山东省».«德州市».«条文补录1501»
 import LocalLaw.«山东省».«德州市».«条文补录301»
 import LocalLaw.«山东省».«德州市».«条文补录401»
 import LocalLaw.«山东省».«德州市».«条文补录501»
@@ -2215,6 +2297,7 @@ import LocalLaw.«山东省».«日照市».«条文补录1101»
 import LocalLaw.«山东省».«日照市».«条文补录1201»
 import LocalLaw.«山东省».«日照市».«条文补录1301»
 import LocalLaw.«山东省».«日照市».«条文补录1401»
+import LocalLaw.«山东省».«日照市».«条文补录1501»
 import LocalLaw.«山东省».«日照市».«条文补录301»
 import LocalLaw.«山东省».«日照市».«条文补录401»
 import LocalLaw.«山东省».«日照市».«条文补录501»
@@ -2240,6 +2323,7 @@ import LocalLaw.«山东省».«本级».«条文补录1202»
 import LocalLaw.«山东省».«本级».«条文补录1301»
 import LocalLaw.«山东省».«本级».«条文补录1302»
 import LocalLaw.«山东省».«本级».«条文补录1401»
+import LocalLaw.«山东省».«本级».«条文补录1501»
 import LocalLaw.«山东省».«本级».«条文补录201»
 import LocalLaw.«山东省».«本级».«条文补录301»
 import LocalLaw.«山东省».«本级».«条文补录302»
@@ -2275,6 +2359,7 @@ import LocalLaw.«山东省».«枣庄市».«条文补录1101»
 import LocalLaw.«山东省».«枣庄市».«条文补录1201»
 import LocalLaw.«山东省».«枣庄市».«条文补录1301»
 import LocalLaw.«山东省».«枣庄市».«条文补录1401»
+import LocalLaw.«山东省».«枣庄市».«条文补录1501»
 import LocalLaw.«山东省».«枣庄市».«条文补录301»
 import LocalLaw.«山东省».«枣庄市».«条文补录401»
 import LocalLaw.«山东省».«枣庄市».«条文补录501»
@@ -2293,6 +2378,7 @@ import LocalLaw.«山东省».«泰安市».«条文补录1101»
 import LocalLaw.«山东省».«泰安市».«条文补录1201»
 import LocalLaw.«山东省».«泰安市».«条文补录1301»
 import LocalLaw.«山东省».«泰安市».«条文补录1401»
+import LocalLaw.«山东省».«泰安市».«条文补录1501»
 import LocalLaw.«山东省».«泰安市».«条文补录301»
 import LocalLaw.«山东省».«泰安市».«条文补录401»
 import LocalLaw.«山东省».«泰安市».«条文补录501»
@@ -2312,6 +2398,7 @@ import LocalLaw.«山东省».«济南市».«条文补录1101»
 import LocalLaw.«山东省».«济南市».«条文补录1201»
 import LocalLaw.«山东省».«济南市».«条文补录1301»
 import LocalLaw.«山东省».«济南市».«条文补录1401»
+import LocalLaw.«山东省».«济南市».«条文补录1501»
 import LocalLaw.«山东省».«济南市».«条文补录201»
 import LocalLaw.«山东省».«济南市».«条文补录301»
 import LocalLaw.«山东省».«济南市».«条文补录401»
@@ -2333,6 +2420,7 @@ import LocalLaw.«山东省».«济宁市».«条文补录1101»
 import LocalLaw.«山东省».«济宁市».«条文补录1201»
 import LocalLaw.«山东省».«济宁市».«条文补录1301»
 import LocalLaw.«山东省».«济宁市».«条文补录1401»
+import LocalLaw.«山东省».«济宁市».«条文补录1501»
 import LocalLaw.«山东省».«济宁市».«条文补录301»
 import LocalLaw.«山东省».«济宁市».«条文补录401»
 import LocalLaw.«山东省».«济宁市».«条文补录501»
@@ -2352,6 +2440,7 @@ import LocalLaw.«山东省».«淄博市».«条文补录1101»
 import LocalLaw.«山东省».«淄博市».«条文补录1201»
 import LocalLaw.«山东省».«淄博市».«条文补录1301»
 import LocalLaw.«山东省».«淄博市».«条文补录1401»
+import LocalLaw.«山东省».«淄博市».«条文补录1501»
 import LocalLaw.«山东省».«淄博市».«条文补录201»
 import LocalLaw.«山东省».«淄博市».«条文补录301»
 import LocalLaw.«山东省».«淄博市».«条文补录401»
@@ -2372,6 +2461,7 @@ import LocalLaw.«山东省».«滨州市».«条文补录1101»
 import LocalLaw.«山东省».«滨州市».«条文补录1201»
 import LocalLaw.«山东省».«滨州市».«条文补录1301»
 import LocalLaw.«山东省».«滨州市».«条文补录1401»
+import LocalLaw.«山东省».«滨州市».«条文补录1501»
 import LocalLaw.«山东省».«滨州市».«条文补录301»
 import LocalLaw.«山东省».«滨州市».«条文补录401»
 import LocalLaw.«山东省».«滨州市».«条文补录501»
@@ -2390,6 +2480,7 @@ import LocalLaw.«山东省».«潍坊市».«条文补录1101»
 import LocalLaw.«山东省».«潍坊市».«条文补录1201»
 import LocalLaw.«山东省».«潍坊市».«条文补录1301»
 import LocalLaw.«山东省».«潍坊市».«条文补录1401»
+import LocalLaw.«山东省».«潍坊市».«条文补录1501»
 import LocalLaw.«山东省».«潍坊市».«条文补录201»
 import LocalLaw.«山东省».«潍坊市».«条文补录301»
 import LocalLaw.«山东省».«潍坊市».«条文补录401»
@@ -2409,6 +2500,7 @@ import LocalLaw.«山东省».«烟台市».«条文补录1101»
 import LocalLaw.«山东省».«烟台市».«条文补录1201»
 import LocalLaw.«山东省».«烟台市».«条文补录1301»
 import LocalLaw.«山东省».«烟台市».«条文补录1401»
+import LocalLaw.«山东省».«烟台市».«条文补录1501»
 import LocalLaw.«山东省».«烟台市».«条文补录301»
 import LocalLaw.«山东省».«烟台市».«条文补录401»
 import LocalLaw.«山东省».«烟台市».«条文补录501»
@@ -2428,6 +2520,7 @@ import LocalLaw.«山东省».«聊城市».«条文补录1101»
 import LocalLaw.«山东省».«聊城市».«条文补录1201»
 import LocalLaw.«山东省».«聊城市».«条文补录1301»
 import LocalLaw.«山东省».«聊城市».«条文补录1401»
+import LocalLaw.«山东省».«聊城市».«条文补录1501»
 import LocalLaw.«山东省».«聊城市».«条文补录301»
 import LocalLaw.«山东省».«聊城市».«条文补录401»
 import LocalLaw.«山东省».«聊城市».«条文补录501»
@@ -2446,6 +2539,7 @@ import LocalLaw.«山东省».«菏泽市».«条文补录1101»
 import LocalLaw.«山东省».«菏泽市».«条文补录1201»
 import LocalLaw.«山东省».«菏泽市».«条文补录1301»
 import LocalLaw.«山东省».«菏泽市».«条文补录1401»
+import LocalLaw.«山东省».«菏泽市».«条文补录1501»
 import LocalLaw.«山东省».«菏泽市».«条文补录301»
 import LocalLaw.«山东省».«菏泽市».«条文补录401»
 import LocalLaw.«山东省».«菏泽市».«条文补录501»
@@ -2465,6 +2559,7 @@ import LocalLaw.«山东省».«青岛市».«条文补录1101»
 import LocalLaw.«山东省».«青岛市».«条文补录1201»
 import LocalLaw.«山东省».«青岛市».«条文补录1301»
 import LocalLaw.«山东省».«青岛市».«条文补录1401»
+import LocalLaw.«山东省».«青岛市».«条文补录1501»
 import LocalLaw.«山东省».«青岛市».«条文补录201»
 import LocalLaw.«山东省».«青岛市».«条文补录301»
 import LocalLaw.«山东省».«青岛市».«条文补录401»
@@ -2492,6 +2587,7 @@ import LocalLaw.«山西省».«临汾市».«条文补录1101»
 import LocalLaw.«山西省».«临汾市».«条文补录1201»
 import LocalLaw.«山西省».«临汾市».«条文补录1301»
 import LocalLaw.«山西省».«临汾市».«条文补录1401»
+import LocalLaw.«山西省».«临汾市».«条文补录1501»
 import LocalLaw.«山西省».«临汾市».«条文补录301»
 import LocalLaw.«山西省».«临汾市».«条文补录401»
 import LocalLaw.«山西省».«临汾市».«条文补录501»
@@ -2511,6 +2607,7 @@ import LocalLaw.«山西省».«吕梁市».«条文补录1101»
 import LocalLaw.«山西省».«吕梁市».«条文补录1201»
 import LocalLaw.«山西省».«吕梁市».«条文补录1301»
 import LocalLaw.«山西省».«吕梁市».«条文补录1401»
+import LocalLaw.«山西省».«吕梁市».«条文补录1501»
 import LocalLaw.«山西省».«吕梁市».«条文补录201»
 import LocalLaw.«山西省».«吕梁市».«条文补录301»
 import LocalLaw.«山西省».«吕梁市».«条文补录401»
@@ -2532,6 +2629,7 @@ import LocalLaw.«山西省».«大同市».«条文补录1101»
 import LocalLaw.«山西省».«大同市».«条文补录1201»
 import LocalLaw.«山西省».«大同市».«条文补录1301»
 import LocalLaw.«山西省».«大同市».«条文补录1401»
+import LocalLaw.«山西省».«大同市».«条文补录1501»
 import LocalLaw.«山西省».«大同市».«条文补录301»
 import LocalLaw.«山西省».«大同市».«条文补录401»
 import LocalLaw.«山西省».«大同市».«条文补录501»
@@ -2555,6 +2653,7 @@ import LocalLaw.«山西省».«太原市».«条文补录1101»
 import LocalLaw.«山西省».«太原市».«条文补录1201»
 import LocalLaw.«山西省».«太原市».«条文补录1301»
 import LocalLaw.«山西省».«太原市».«条文补录1401»
+import LocalLaw.«山西省».«太原市».«条文补录1501»
 import LocalLaw.«山西省».«太原市».«条文补录201»
 import LocalLaw.«山西省».«太原市».«条文补录301»
 import LocalLaw.«山西省».«太原市».«条文补录401»
@@ -2574,6 +2673,7 @@ import LocalLaw.«山西省».«忻州市».«条文补录1101»
 import LocalLaw.«山西省».«忻州市».«条文补录1201»
 import LocalLaw.«山西省».«忻州市».«条文补录1301»
 import LocalLaw.«山西省».«忻州市».«条文补录1401»
+import LocalLaw.«山西省».«忻州市».«条文补录1501»
 import LocalLaw.«山西省».«忻州市».«条文补录301»
 import LocalLaw.«山西省».«忻州市».«条文补录401»
 import LocalLaw.«山西省».«忻州市».«条文补录501»
@@ -2592,6 +2692,7 @@ import LocalLaw.«山西省».«晋中市».«条文补录1101»
 import LocalLaw.«山西省».«晋中市».«条文补录1201»
 import LocalLaw.«山西省».«晋中市».«条文补录1301»
 import LocalLaw.«山西省».«晋中市».«条文补录1401»
+import LocalLaw.«山西省».«晋中市».«条文补录1501»
 import LocalLaw.«山西省».«晋中市».«条文补录301»
 import LocalLaw.«山西省».«晋中市».«条文补录401»
 import LocalLaw.«山西省».«晋中市».«条文补录501»
@@ -2610,6 +2711,7 @@ import LocalLaw.«山西省».«晋城市».«条文补录1101»
 import LocalLaw.«山西省».«晋城市».«条文补录1201»
 import LocalLaw.«山西省».«晋城市».«条文补录1301»
 import LocalLaw.«山西省».«晋城市».«条文补录1401»
+import LocalLaw.«山西省».«晋城市».«条文补录1501»
 import LocalLaw.«山西省».«晋城市».«条文补录201»
 import LocalLaw.«山西省».«晋城市».«条文补录301»
 import LocalLaw.«山西省».«晋城市».«条文补录401»
@@ -2629,6 +2731,7 @@ import LocalLaw.«山西省».«朔州市».«条文补录1101»
 import LocalLaw.«山西省».«朔州市».«条文补录1201»
 import LocalLaw.«山西省».«朔州市».«条文补录1301»
 import LocalLaw.«山西省».«朔州市».«条文补录1401»
+import LocalLaw.«山西省».«朔州市».«条文补录1501»
 import LocalLaw.«山西省».«朔州市».«条文补录301»
 import LocalLaw.«山西省».«朔州市».«条文补录401»
 import LocalLaw.«山西省».«朔州市».«条文补录501»
@@ -2658,6 +2761,7 @@ import LocalLaw.«山西省».«本级».«条文补录1101»
 import LocalLaw.«山西省».«本级».«条文补录1201»
 import LocalLaw.«山西省».«本级».«条文补录1301»
 import LocalLaw.«山西省».«本级».«条文补录1401»
+import LocalLaw.«山西省».«本级».«条文补录1501»
 import LocalLaw.«山西省».«本级».«条文补录201»
 import LocalLaw.«山西省».«本级».«条文补录301»
 import LocalLaw.«山西省».«本级».«条文补录302»
@@ -2687,6 +2791,7 @@ import LocalLaw.«山西省».«运城市».«条文补录1101»
 import LocalLaw.«山西省».«运城市».«条文补录1201»
 import LocalLaw.«山西省».«运城市».«条文补录1301»
 import LocalLaw.«山西省».«运城市».«条文补录1401»
+import LocalLaw.«山西省».«运城市».«条文补录1501»
 import LocalLaw.«山西省».«运城市».«条文补录301»
 import LocalLaw.«山西省».«运城市».«条文补录401»
 import LocalLaw.«山西省».«运城市».«条文补录501»
@@ -2705,6 +2810,7 @@ import LocalLaw.«山西省».«长治市».«条文补录1101»
 import LocalLaw.«山西省».«长治市».«条文补录1201»
 import LocalLaw.«山西省».«长治市».«条文补录1301»
 import LocalLaw.«山西省».«长治市».«条文补录1401»
+import LocalLaw.«山西省».«长治市».«条文补录1501»
 import LocalLaw.«山西省».«长治市».«条文补录301»
 import LocalLaw.«山西省».«长治市».«条文补录401»
 import LocalLaw.«山西省».«长治市».«条文补录501»
@@ -2723,6 +2829,7 @@ import LocalLaw.«山西省».«阳泉市».«条文补录1101»
 import LocalLaw.«山西省».«阳泉市».«条文补录1201»
 import LocalLaw.«山西省».«阳泉市».«条文补录1301»
 import LocalLaw.«山西省».«阳泉市».«条文补录1401»
+import LocalLaw.«山西省».«阳泉市».«条文补录1501»
 import LocalLaw.«山西省».«阳泉市».«条文补录201»
 import LocalLaw.«山西省».«阳泉市».«条文补录301»
 import LocalLaw.«山西省».«阳泉市».«条文补录401»
@@ -2743,6 +2850,7 @@ import LocalLaw.«广东省».«东莞市».«条文补录1101»
 import LocalLaw.«广东省».«东莞市».«条文补录1201»
 import LocalLaw.«广东省».«东莞市».«条文补录1301»
 import LocalLaw.«广东省».«东莞市».«条文补录1401»
+import LocalLaw.«广东省».«东莞市».«条文补录1501»
 import LocalLaw.«广东省».«东莞市».«条文补录201»
 import LocalLaw.«广东省».«东莞市».«条文补录301»
 import LocalLaw.«广东省».«东莞市».«条文补录401»
@@ -2762,6 +2870,7 @@ import LocalLaw.«广东省».«中山市».«条文补录1101»
 import LocalLaw.«广东省».«中山市».«条文补录1201»
 import LocalLaw.«广东省».«中山市».«条文补录1301»
 import LocalLaw.«广东省».«中山市».«条文补录1401»
+import LocalLaw.«广东省».«中山市».«条文补录1501»
 import LocalLaw.«广东省».«中山市».«条文补录301»
 import LocalLaw.«广东省».«中山市».«条文补录401»
 import LocalLaw.«广东省».«中山市».«条文补录501»
@@ -2780,6 +2889,7 @@ import LocalLaw.«广东省».«云浮市».«条文补录1101»
 import LocalLaw.«广东省».«云浮市».«条文补录1201»
 import LocalLaw.«广东省».«云浮市».«条文补录1301»
 import LocalLaw.«广东省».«云浮市».«条文补录1401»
+import LocalLaw.«广东省».«云浮市».«条文补录1501»
 import LocalLaw.«广东省».«云浮市».«条文补录301»
 import LocalLaw.«广东省».«云浮市».«条文补录401»
 import LocalLaw.«广东省».«云浮市».«条文补录501»
@@ -2798,6 +2908,7 @@ import LocalLaw.«广东省».«佛山市».«条文补录1101»
 import LocalLaw.«广东省».«佛山市».«条文补录1201»
 import LocalLaw.«广东省».«佛山市».«条文补录1301»
 import LocalLaw.«广东省».«佛山市».«条文补录1401»
+import LocalLaw.«广东省».«佛山市».«条文补录1501»
 import LocalLaw.«广东省».«佛山市».«条文补录301»
 import LocalLaw.«广东省».«佛山市».«条文补录401»
 import LocalLaw.«广东省».«佛山市».«条文补录501»
@@ -2820,6 +2931,7 @@ import LocalLaw.«广东省».«广州市».«条文补录1102»
 import LocalLaw.«广东省».«广州市».«条文补录1201»
 import LocalLaw.«广东省».«广州市».«条文补录1301»
 import LocalLaw.«广东省».«广州市».«条文补录1401»
+import LocalLaw.«广东省».«广州市».«条文补录1501»
 import LocalLaw.«广东省».«广州市».«条文补录201»
 import LocalLaw.«广东省».«广州市».«条文补录301»
 import LocalLaw.«广东省».«广州市».«条文补录302»
@@ -2843,6 +2955,7 @@ import LocalLaw.«广东省».«惠州市».«条文补录1101»
 import LocalLaw.«广东省».«惠州市».«条文补录1201»
 import LocalLaw.«广东省».«惠州市».«条文补录1301»
 import LocalLaw.«广东省».«惠州市».«条文补录1401»
+import LocalLaw.«广东省».«惠州市».«条文补录1501»
 import LocalLaw.«广东省».«惠州市».«条文补录301»
 import LocalLaw.«广东省».«惠州市».«条文补录401»
 import LocalLaw.«广东省».«惠州市».«条文补录501»
@@ -2861,6 +2974,7 @@ import LocalLaw.«广东省».«揭阳市».«条文补录1101»
 import LocalLaw.«广东省».«揭阳市».«条文补录1201»
 import LocalLaw.«广东省».«揭阳市».«条文补录1301»
 import LocalLaw.«广东省».«揭阳市».«条文补录1401»
+import LocalLaw.«广东省».«揭阳市».«条文补录1501»
 import LocalLaw.«广东省».«揭阳市».«条文补录301»
 import LocalLaw.«广东省».«揭阳市».«条文补录401»
 import LocalLaw.«广东省».«揭阳市».«条文补录501»
@@ -2886,6 +3000,7 @@ import LocalLaw.«广东省».«本级».«条文补录1202»
 import LocalLaw.«广东省».«本级».«条文补录1301»
 import LocalLaw.«广东省».«本级».«条文补录1302»
 import LocalLaw.«广东省».«本级».«条文补录1401»
+import LocalLaw.«广东省».«本级».«条文补录1501»
 import LocalLaw.«广东省».«本级».«条文补录201»
 import LocalLaw.«广东省».«本级».«条文补录301»
 import LocalLaw.«广东省».«本级».«条文补录302»
@@ -2919,6 +3034,7 @@ import LocalLaw.«广东省».«梅州市».«条文补录1101»
 import LocalLaw.«广东省».«梅州市».«条文补录1201»
 import LocalLaw.«广东省».«梅州市».«条文补录1301»
 import LocalLaw.«广东省».«梅州市».«条文补录1401»
+import LocalLaw.«广东省».«梅州市».«条文补录1501»
 import LocalLaw.«广东省».«梅州市».«条文补录301»
 import LocalLaw.«广东省».«梅州市».«条文补录401»
 import LocalLaw.«广东省».«梅州市».«条文补录501»
@@ -2937,6 +3053,7 @@ import LocalLaw.«广东省».«汕头市».«条文补录1101»
 import LocalLaw.«广东省».«汕头市».«条文补录1201»
 import LocalLaw.«广东省».«汕头市».«条文补录1301»
 import LocalLaw.«广东省».«汕头市».«条文补录1401»
+import LocalLaw.«广东省».«汕头市».«条文补录1501»
 import LocalLaw.«广东省».«汕头市».«条文补录301»
 import LocalLaw.«广东省».«汕头市».«条文补录401»
 import LocalLaw.«广东省».«汕头市».«条文补录501»
@@ -2957,6 +3074,7 @@ import LocalLaw.«广东省».«汕尾市».«条文补录1101»
 import LocalLaw.«广东省».«汕尾市».«条文补录1201»
 import LocalLaw.«广东省».«汕尾市».«条文补录1301»
 import LocalLaw.«广东省».«汕尾市».«条文补录1401»
+import LocalLaw.«广东省».«汕尾市».«条文补录1501»
 import LocalLaw.«广东省».«汕尾市».«条文补录301»
 import LocalLaw.«广东省».«汕尾市».«条文补录401»
 import LocalLaw.«广东省».«汕尾市».«条文补录501»
@@ -2975,6 +3093,7 @@ import LocalLaw.«广东省».«江门市».«条文补录1101»
 import LocalLaw.«广东省».«江门市».«条文补录1201»
 import LocalLaw.«广东省».«江门市».«条文补录1301»
 import LocalLaw.«广东省».«江门市».«条文补录1401»
+import LocalLaw.«广东省».«江门市».«条文补录1501»
 import LocalLaw.«广东省».«江门市».«条文补录301»
 import LocalLaw.«广东省».«江门市».«条文补录401»
 import LocalLaw.«广东省».«江门市».«条文补录501»
@@ -2993,6 +3112,7 @@ import LocalLaw.«广东省».«河源市».«条文补录1101»
 import LocalLaw.«广东省».«河源市».«条文补录1201»
 import LocalLaw.«广东省».«河源市».«条文补录1301»
 import LocalLaw.«广东省».«河源市».«条文补录1401»
+import LocalLaw.«广东省».«河源市».«条文补录1501»
 import LocalLaw.«广东省».«河源市».«条文补录301»
 import LocalLaw.«广东省».«河源市».«条文补录401»
 import LocalLaw.«广东省».«河源市».«条文补录501»
@@ -3011,6 +3131,7 @@ import LocalLaw.«广东省».«深圳市».«条文补录1101»
 import LocalLaw.«广东省».«深圳市».«条文补录1201»
 import LocalLaw.«广东省».«深圳市».«条文补录1301»
 import LocalLaw.«广东省».«深圳市».«条文补录1401»
+import LocalLaw.«广东省».«深圳市».«条文补录1501»
 import LocalLaw.«广东省».«深圳市».«条文补录301»
 import LocalLaw.«广东省».«深圳市».«条文补录401»
 import LocalLaw.«广东省».«深圳市».«条文补录501»
@@ -3029,6 +3150,7 @@ import LocalLaw.«广东省».«清远市».«条文补录1101»
 import LocalLaw.«广东省».«清远市».«条文补录1201»
 import LocalLaw.«广东省».«清远市».«条文补录1301»
 import LocalLaw.«广东省».«清远市».«条文补录1401»
+import LocalLaw.«广东省».«清远市».«条文补录1501»
 import LocalLaw.«广东省».«清远市».«条文补录301»
 import LocalLaw.«广东省».«清远市».«条文补录401»
 import LocalLaw.«广东省».«清远市».«条文补录501»
@@ -3047,6 +3169,7 @@ import LocalLaw.«广东省».«湛江市».«条文补录1101»
 import LocalLaw.«广东省».«湛江市».«条文补录1201»
 import LocalLaw.«广东省».«湛江市».«条文补录1301»
 import LocalLaw.«广东省».«湛江市».«条文补录1401»
+import LocalLaw.«广东省».«湛江市».«条文补录1501»
 import LocalLaw.«广东省».«湛江市».«条文补录301»
 import LocalLaw.«广东省».«湛江市».«条文补录401»
 import LocalLaw.«广东省».«湛江市».«条文补录501»
@@ -3065,6 +3188,7 @@ import LocalLaw.«广东省».«潮州市».«条文补录1101»
 import LocalLaw.«广东省».«潮州市».«条文补录1201»
 import LocalLaw.«广东省».«潮州市».«条文补录1301»
 import LocalLaw.«广东省».«潮州市».«条文补录1401»
+import LocalLaw.«广东省».«潮州市».«条文补录1501»
 import LocalLaw.«广东省».«潮州市».«条文补录301»
 import LocalLaw.«广东省».«潮州市».«条文补录401»
 import LocalLaw.«广东省».«潮州市».«条文补录501»
@@ -3082,6 +3206,7 @@ import LocalLaw.«广东省».«珠海市».«条文补录1101»
 import LocalLaw.«广东省».«珠海市».«条文补录1201»
 import LocalLaw.«广东省».«珠海市».«条文补录1301»
 import LocalLaw.«广东省».«珠海市».«条文补录1401»
+import LocalLaw.«广东省».«珠海市».«条文补录1501»
 import LocalLaw.«广东省».«珠海市».«条文补录301»
 import LocalLaw.«广东省».«珠海市».«条文补录401»
 import LocalLaw.«广东省».«珠海市».«条文补录501»
@@ -3099,6 +3224,7 @@ import LocalLaw.«广东省».«肇庆市».«条文补录1101»
 import LocalLaw.«广东省».«肇庆市».«条文补录1201»
 import LocalLaw.«广东省».«肇庆市».«条文补录1301»
 import LocalLaw.«广东省».«肇庆市».«条文补录1401»
+import LocalLaw.«广东省».«肇庆市».«条文补录1501»
 import LocalLaw.«广东省».«肇庆市».«条文补录301»
 import LocalLaw.«广东省».«肇庆市».«条文补录401»
 import LocalLaw.«广东省».«肇庆市».«条文补录501»
@@ -3117,6 +3243,7 @@ import LocalLaw.«广东省».«茂名市».«条文补录1101»
 import LocalLaw.«广东省».«茂名市».«条文补录1201»
 import LocalLaw.«广东省».«茂名市».«条文补录1301»
 import LocalLaw.«广东省».«茂名市».«条文补录1401»
+import LocalLaw.«广东省».«茂名市».«条文补录1501»
 import LocalLaw.«广东省».«茂名市».«条文补录301»
 import LocalLaw.«广东省».«茂名市».«条文补录401»
 import LocalLaw.«广东省».«茂名市».«条文补录501»
@@ -3135,6 +3262,7 @@ import LocalLaw.«广东省».«阳江市».«条文补录1101»
 import LocalLaw.«广东省».«阳江市».«条文补录1201»
 import LocalLaw.«广东省».«阳江市».«条文补录1301»
 import LocalLaw.«广东省».«阳江市».«条文补录1401»
+import LocalLaw.«广东省».«阳江市».«条文补录1501»
 import LocalLaw.«广东省».«阳江市».«条文补录301»
 import LocalLaw.«广东省».«阳江市».«条文补录401»
 import LocalLaw.«广东省».«阳江市».«条文补录501»
@@ -3153,6 +3281,7 @@ import LocalLaw.«广东省».«韶关市».«条文补录1101»
 import LocalLaw.«广东省».«韶关市».«条文补录1201»
 import LocalLaw.«广东省».«韶关市».«条文补录1301»
 import LocalLaw.«广东省».«韶关市».«条文补录1401»
+import LocalLaw.«广东省».«韶关市».«条文补录1501»
 import LocalLaw.«广东省».«韶关市».«条文补录301»
 import LocalLaw.«广东省».«韶关市».«条文补录401»
 import LocalLaw.«广东省».«韶关市».«条文补录501»
@@ -3172,6 +3301,7 @@ import LocalLaw.«广西壮族自治区».«北海市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«北海市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录501»
@@ -3191,6 +3321,7 @@ import LocalLaw.«广西壮族自治区».«南宁市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«南宁市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录501»
@@ -3209,6 +3340,7 @@ import LocalLaw.«广西壮族自治区».«崇左市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«崇左市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录501»
@@ -3439,6 +3571,7 @@ import LocalLaw.«广西壮族自治区».«来宾市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«来宾市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录501»
@@ -3457,6 +3590,7 @@ import LocalLaw.«广西壮族自治区».«柳州市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«柳州市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录501»
@@ -3475,6 +3609,7 @@ import LocalLaw.«广西壮族自治区».«桂林市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«桂林市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«桂林市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«桂林市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«桂林市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«桂林市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«桂林市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«桂林市».«条文补录501»
@@ -3493,6 +3628,7 @@ import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录501»
@@ -3511,6 +3647,7 @@ import LocalLaw.«广西壮族自治区».«河池市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«河池市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«河池市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«河池市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«河池市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«河池市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«河池市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«河池市».«条文补录501»
@@ -3529,6 +3666,7 @@ import LocalLaw.«广西壮族自治区».«玉林市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«玉林市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录501»
@@ -3547,6 +3685,7 @@ import LocalLaw.«广西壮族自治区».«百色市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«百色市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录501»
@@ -3565,6 +3704,7 @@ import LocalLaw.«广西壮族自治区».«贵港市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«贵港市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录501»
@@ -3583,6 +3723,7 @@ import LocalLaw.«广西壮族自治区».«贺州市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«贺州市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«贺州市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«贺州市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«贺州市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«贺州市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«贺州市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«贺州市».«条文补录501»
@@ -3600,6 +3741,7 @@ import LocalLaw.«广西壮族自治区».«钦州市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«钦州市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录501»
@@ -3618,6 +3760,7 @@ import LocalLaw.«广西壮族自治区».«防城港市».«条文补录1101»
 import LocalLaw.«广西壮族自治区».«防城港市».«条文补录1201»
 import LocalLaw.«广西壮族自治区».«防城港市».«条文补录1301»
 import LocalLaw.«广西壮族自治区».«防城港市».«条文补录1401»
+import LocalLaw.«广西壮族自治区».«防城港市».«条文补录1501»
 import LocalLaw.«广西壮族自治区».«防城港市».«条文补录301»
 import LocalLaw.«广西壮族自治区».«防城港市».«条文补录401»
 import LocalLaw.«广西壮族自治区».«防城港市».«条文补录501»
@@ -3637,6 +3780,7 @@ import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1201»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1301»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1401»
+import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1501»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录301»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录401»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录501»
@@ -3677,6 +3821,7 @@ import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录1
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录1201»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录1301»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录1401»
+import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录1501»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录301»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录401»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录501»
@@ -3710,6 +3855,7 @@ import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录101�
 import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录1101»
 import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录1301»
 import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录1401»
+import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录1501»
 import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录301»
 import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录401»
 import LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«条文补录501»
@@ -3727,6 +3873,7 @@ import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录1101»
 import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录1201»
 import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录1301»
 import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录1401»
+import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录1501»
 import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录301»
 import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录401»
 import LocalLaw.«新疆维吾尔自治区».«哈密市».«条文补录501»
@@ -3756,6 +3903,7 @@ import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文�
 import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文补录1101»
 import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文补录1201»
 import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文补录1401»
+import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文补录1501»
 import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文补录301»
 import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文补录401»
 import LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«条文补录501»
@@ -3790,6 +3938,44 @@ import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治�
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区促进新型墙体材料发展应用条例»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区保守国家秘密条例»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区信息化促进条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区信访条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区公共图书馆条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区公路建设工程质量监督管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区关键信息基础设施安全保护条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区农业机械化促进条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区农业机械安全监督管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区农村公路条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区农村集体经济组织资产管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区农田地膜管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区农田水利条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区南疆地区普及高中阶段教育条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区卡拉麦里山有蹄类野生动物自然保护区管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区厂务公开条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区历史文化名城街区和历史建筑保护条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区去极端化条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区县级以下人民代表大会代表直接选举实施细则»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区发展规划条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区口岸经济发展促进条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区司法鉴定条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区各级人民代表大会常务委员会规范性文件备案审查条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区吐鲁番交河故城遗址保护管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区商品交易市场管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区喀什古城保护条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区国家建设项目审计监督条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区国防教育条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区地下水资源管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区地质灾害防治条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区地质环境保护条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区坎儿井保护条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区城市房屋权属登记条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区城镇供热条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区城镇生活垃圾管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区塔里木河流域水资源管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区大气污染防治条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区天山自然遗产地保护条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区奶业条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区妇女权益保障条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区安全生产条例»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区宗教事务条例»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国中小企业促进法》办法»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国人民防空法》办法»
@@ -3802,6 +3988,44 @@ import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治�
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国动物防疫法》办法»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国反家庭暴力法》办法»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国反恐怖主义法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国各级人民代表大会常务委员会监督法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国国家安全法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国土地管理法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国城乡规划法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国城市居民委员会组织法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国就业促进法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国工会法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国归侨侨眷权益保护法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国教师法》若干规定»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国文物保护法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国村民委员会组织法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国档案法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国水土保持法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国水法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国测绘法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国渔业法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国煤炭法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国献血法》若干规定»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国种子法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国节约能源法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国道路交通安全法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国野生动物保护法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国防沙治沙法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国防洪法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施《中华人民共和国防震减灾法》办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区实施宪法宣誓制度办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区家庭教育促进条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区平安建设条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区建筑市场管理条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区数据条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区旅游促进条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区未成年人保护条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区村民委员会选举办法»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区标准化条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区棉花质量促进条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区民族团结进步工作条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区民用爆炸物品安全管理条例»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录001»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录1001»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录101»
@@ -3809,6 +4033,7 @@ import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录1101»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录1201»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录1301»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录1401»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录1501»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录301»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录401»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录501»
@@ -3829,6 +4054,7 @@ import LocalLaw.«江苏省».«南京市».«条文补录1101»
 import LocalLaw.«江苏省».«南京市».«条文补录1201»
 import LocalLaw.«江苏省».«南京市».«条文补录1301»
 import LocalLaw.«江苏省».«南京市».«条文补录1401»
+import LocalLaw.«江苏省».«南京市».«条文补录1501»
 import LocalLaw.«江苏省».«南京市».«条文补录201»
 import LocalLaw.«江苏省».«南京市».«条文补录301»
 import LocalLaw.«江苏省».«南京市».«条文补录302»
@@ -3852,6 +4078,7 @@ import LocalLaw.«江苏省».«南通市».«条文补录1101»
 import LocalLaw.«江苏省».«南通市».«条文补录1201»
 import LocalLaw.«江苏省».«南通市».«条文补录1301»
 import LocalLaw.«江苏省».«南通市».«条文补录1401»
+import LocalLaw.«江苏省».«南通市».«条文补录1501»
 import LocalLaw.«江苏省».«南通市».«条文补录301»
 import LocalLaw.«江苏省».«南通市».«条文补录401»
 import LocalLaw.«江苏省».«南通市».«条文补录501»
@@ -3870,6 +4097,7 @@ import LocalLaw.«江苏省».«宿迁市».«条文补录1101»
 import LocalLaw.«江苏省».«宿迁市».«条文补录1201»
 import LocalLaw.«江苏省».«宿迁市».«条文补录1301»
 import LocalLaw.«江苏省».«宿迁市».«条文补录1401»
+import LocalLaw.«江苏省».«宿迁市».«条文补录1501»
 import LocalLaw.«江苏省».«宿迁市».«条文补录201»
 import LocalLaw.«江苏省».«宿迁市».«条文补录301»
 import LocalLaw.«江苏省».«宿迁市».«条文补录401»
@@ -3889,6 +4117,7 @@ import LocalLaw.«江苏省».«常州市».«条文补录1101»
 import LocalLaw.«江苏省».«常州市».«条文补录1201»
 import LocalLaw.«江苏省».«常州市».«条文补录1301»
 import LocalLaw.«江苏省».«常州市».«条文补录1401»
+import LocalLaw.«江苏省».«常州市».«条文补录1501»
 import LocalLaw.«江苏省».«常州市».«条文补录201»
 import LocalLaw.«江苏省».«常州市».«条文补录301»
 import LocalLaw.«江苏省».«常州市».«条文补录401»
@@ -3909,6 +4138,7 @@ import LocalLaw.«江苏省».«徐州市».«条文补录1101»
 import LocalLaw.«江苏省».«徐州市».«条文补录1201»
 import LocalLaw.«江苏省».«徐州市».«条文补录1301»
 import LocalLaw.«江苏省».«徐州市».«条文补录1401»
+import LocalLaw.«江苏省».«徐州市».«条文补录1501»
 import LocalLaw.«江苏省».«徐州市».«条文补录201»
 import LocalLaw.«江苏省».«徐州市».«条文补录301»
 import LocalLaw.«江苏省».«徐州市».«条文补录401»
@@ -3928,6 +4158,7 @@ import LocalLaw.«江苏省».«扬州市».«条文补录1101»
 import LocalLaw.«江苏省».«扬州市».«条文补录1201»
 import LocalLaw.«江苏省».«扬州市».«条文补录1301»
 import LocalLaw.«江苏省».«扬州市».«条文补录1401»
+import LocalLaw.«江苏省».«扬州市».«条文补录1501»
 import LocalLaw.«江苏省».«扬州市».«条文补录301»
 import LocalLaw.«江苏省».«扬州市».«条文补录401»
 import LocalLaw.«江苏省».«扬州市».«条文补录501»
@@ -3948,6 +4179,7 @@ import LocalLaw.«江苏省».«无锡市».«条文补录1102»
 import LocalLaw.«江苏省».«无锡市».«条文补录1201»
 import LocalLaw.«江苏省».«无锡市».«条文补录1301»
 import LocalLaw.«江苏省».«无锡市».«条文补录1401»
+import LocalLaw.«江苏省».«无锡市».«条文补录1501»
 import LocalLaw.«江苏省».«无锡市».«条文补录201»
 import LocalLaw.«江苏省».«无锡市».«条文补录301»
 import LocalLaw.«江苏省».«无锡市».«条文补录401»
@@ -3975,6 +4207,8 @@ import LocalLaw.«江苏省».«本级».«条文补录1301»
 import LocalLaw.«江苏省».«本级».«条文补录1302»
 import LocalLaw.«江苏省».«本级».«条文补录1401»
 import LocalLaw.«江苏省».«本级».«条文补录1402»
+import LocalLaw.«江苏省».«本级».«条文补录1501»
+import LocalLaw.«江苏省».«本级».«条文补录1502»
 import LocalLaw.«江苏省».«本级».«条文补录201»
 import LocalLaw.«江苏省».«本级».«条文补录301»
 import LocalLaw.«江苏省».«本级».«条文补录302»
@@ -4017,6 +4251,7 @@ import LocalLaw.«江苏省».«泰州市».«条文补录1101»
 import LocalLaw.«江苏省».«泰州市».«条文补录1201»
 import LocalLaw.«江苏省».«泰州市».«条文补录1301»
 import LocalLaw.«江苏省».«泰州市».«条文补录1401»
+import LocalLaw.«江苏省».«泰州市».«条文补录1501»
 import LocalLaw.«江苏省».«泰州市».«条文补录201»
 import LocalLaw.«江苏省».«泰州市».«条文补录301»
 import LocalLaw.«江苏省».«泰州市».«条文补录401»
@@ -4036,6 +4271,7 @@ import LocalLaw.«江苏省».«淮安市».«条文补录1101»
 import LocalLaw.«江苏省».«淮安市».«条文补录1201»
 import LocalLaw.«江苏省».«淮安市».«条文补录1301»
 import LocalLaw.«江苏省».«淮安市».«条文补录1401»
+import LocalLaw.«江苏省».«淮安市».«条文补录1501»
 import LocalLaw.«江苏省».«淮安市».«条文补录201»
 import LocalLaw.«江苏省».«淮安市».«条文补录301»
 import LocalLaw.«江苏省».«淮安市».«条文补录401»
@@ -4055,6 +4291,7 @@ import LocalLaw.«江苏省».«盐城市».«条文补录1101»
 import LocalLaw.«江苏省».«盐城市».«条文补录1201»
 import LocalLaw.«江苏省».«盐城市».«条文补录1301»
 import LocalLaw.«江苏省».«盐城市».«条文补录1401»
+import LocalLaw.«江苏省».«盐城市».«条文补录1501»
 import LocalLaw.«江苏省».«盐城市».«条文补录201»
 import LocalLaw.«江苏省».«盐城市».«条文补录301»
 import LocalLaw.«江苏省».«盐城市».«条文补录401»
@@ -4074,6 +4311,7 @@ import LocalLaw.«江苏省».«苏州市».«条文补录1101»
 import LocalLaw.«江苏省».«苏州市».«条文补录1201»
 import LocalLaw.«江苏省».«苏州市».«条文补录1301»
 import LocalLaw.«江苏省».«苏州市».«条文补录1401»
+import LocalLaw.«江苏省».«苏州市».«条文补录1501»
 import LocalLaw.«江苏省».«苏州市».«条文补录201»
 import LocalLaw.«江苏省».«苏州市».«条文补录301»
 import LocalLaw.«江苏省».«苏州市».«条文补录401»
@@ -4094,6 +4332,7 @@ import LocalLaw.«江苏省».«连云港市».«条文补录1101»
 import LocalLaw.«江苏省».«连云港市».«条文补录1201»
 import LocalLaw.«江苏省».«连云港市».«条文补录1301»
 import LocalLaw.«江苏省».«连云港市».«条文补录1401»
+import LocalLaw.«江苏省».«连云港市».«条文补录1501»
 import LocalLaw.«江苏省».«连云港市».«条文补录301»
 import LocalLaw.«江苏省».«连云港市».«条文补录401»
 import LocalLaw.«江苏省».«连云港市».«条文补录501»
@@ -4112,6 +4351,7 @@ import LocalLaw.«江苏省».«镇江市».«条文补录1101»
 import LocalLaw.«江苏省».«镇江市».«条文补录1201»
 import LocalLaw.«江苏省».«镇江市».«条文补录1301»
 import LocalLaw.«江苏省».«镇江市».«条文补录1401»
+import LocalLaw.«江苏省».«镇江市».«条文补录1501»
 import LocalLaw.«江苏省».«镇江市».«条文补录301»
 import LocalLaw.«江苏省».«镇江市».«条文补录401»
 import LocalLaw.«江苏省».«镇江市».«条文补录501»
@@ -4131,6 +4371,7 @@ import LocalLaw.«江西省».«上饶市».«条文补录1101»
 import LocalLaw.«江西省».«上饶市».«条文补录1201»
 import LocalLaw.«江西省».«上饶市».«条文补录1301»
 import LocalLaw.«江西省».«上饶市».«条文补录1401»
+import LocalLaw.«江西省».«上饶市».«条文补录1501»
 import LocalLaw.«江西省».«上饶市».«条文补录301»
 import LocalLaw.«江西省».«上饶市».«条文补录401»
 import LocalLaw.«江西省».«上饶市».«条文补录501»
@@ -4149,6 +4390,7 @@ import LocalLaw.«江西省».«九江市».«条文补录1101»
 import LocalLaw.«江西省».«九江市».«条文补录1201»
 import LocalLaw.«江西省».«九江市».«条文补录1301»
 import LocalLaw.«江西省».«九江市».«条文补录1401»
+import LocalLaw.«江西省».«九江市».«条文补录1501»
 import LocalLaw.«江西省».«九江市».«条文补录201»
 import LocalLaw.«江西省».«九江市».«条文补录301»
 import LocalLaw.«江西省».«九江市».«条文补录401»
@@ -4169,6 +4411,7 @@ import LocalLaw.«江西省».«南昌市».«条文补录1101»
 import LocalLaw.«江西省».«南昌市».«条文补录1201»
 import LocalLaw.«江西省».«南昌市».«条文补录1301»
 import LocalLaw.«江西省».«南昌市».«条文补录1401»
+import LocalLaw.«江西省».«南昌市».«条文补录1501»
 import LocalLaw.«江西省».«南昌市».«条文补录301»
 import LocalLaw.«江西省».«南昌市».«条文补录401»
 import LocalLaw.«江西省».«南昌市».«条文补录501»
@@ -4188,6 +4431,7 @@ import LocalLaw.«江西省».«吉安市».«条文补录1101»
 import LocalLaw.«江西省».«吉安市».«条文补录1201»
 import LocalLaw.«江西省».«吉安市».«条文补录1301»
 import LocalLaw.«江西省».«吉安市».«条文补录1401»
+import LocalLaw.«江西省».«吉安市».«条文补录1501»
 import LocalLaw.«江西省».«吉安市».«条文补录201»
 import LocalLaw.«江西省».«吉安市».«条文补录301»
 import LocalLaw.«江西省».«吉安市».«条文补录401»
@@ -4207,6 +4451,7 @@ import LocalLaw.«江西省».«宜春市».«条文补录1101»
 import LocalLaw.«江西省».«宜春市».«条文补录1201»
 import LocalLaw.«江西省».«宜春市».«条文补录1301»
 import LocalLaw.«江西省».«宜春市».«条文补录1401»
+import LocalLaw.«江西省».«宜春市».«条文补录1501»
 import LocalLaw.«江西省».«宜春市».«条文补录201»
 import LocalLaw.«江西省».«宜春市».«条文补录301»
 import LocalLaw.«江西省».«宜春市».«条文补录401»
@@ -4225,6 +4470,7 @@ import LocalLaw.«江西省».«抚州市».«条文补录1101»
 import LocalLaw.«江西省».«抚州市».«条文补录1201»
 import LocalLaw.«江西省».«抚州市».«条文补录1301»
 import LocalLaw.«江西省».«抚州市».«条文补录1401»
+import LocalLaw.«江西省».«抚州市».«条文补录1501»
 import LocalLaw.«江西省».«抚州市».«条文补录301»
 import LocalLaw.«江西省».«抚州市».«条文补录401»
 import LocalLaw.«江西省».«抚州市».«条文补录501»
@@ -4243,6 +4489,7 @@ import LocalLaw.«江西省».«新余市».«条文补录1101»
 import LocalLaw.«江西省».«新余市».«条文补录1201»
 import LocalLaw.«江西省».«新余市».«条文补录1301»
 import LocalLaw.«江西省».«新余市».«条文补录1401»
+import LocalLaw.«江西省».«新余市».«条文补录1501»
 import LocalLaw.«江西省».«新余市».«条文补录301»
 import LocalLaw.«江西省».«新余市».«条文补录401»
 import LocalLaw.«江西省».«新余市».«条文补录501»
@@ -4261,6 +4508,7 @@ import LocalLaw.«江西省».«景德镇市».«条文补录1101»
 import LocalLaw.«江西省».«景德镇市».«条文补录1201»
 import LocalLaw.«江西省».«景德镇市».«条文补录1301»
 import LocalLaw.«江西省».«景德镇市».«条文补录1401»
+import LocalLaw.«江西省».«景德镇市».«条文补录1501»
 import LocalLaw.«江西省».«景德镇市».«条文补录301»
 import LocalLaw.«江西省».«景德镇市».«条文补录401»
 import LocalLaw.«江西省».«景德镇市».«条文补录501»
@@ -4285,6 +4533,7 @@ import LocalLaw.«江西省».«本级».«条文补录1202»
 import LocalLaw.«江西省».«本级».«条文补录1301»
 import LocalLaw.«江西省».«本级».«条文补录1302»
 import LocalLaw.«江西省».«本级».«条文补录1401»
+import LocalLaw.«江西省».«本级».«条文补录1501»
 import LocalLaw.«江西省».«本级».«条文补录201»
 import LocalLaw.«江西省».«本级».«条文补录301»
 import LocalLaw.«江西省».«本级».«条文补录302»
@@ -4322,6 +4571,7 @@ import LocalLaw.«江西省».«萍乡市».«条文补录1101»
 import LocalLaw.«江西省».«萍乡市».«条文补录1201»
 import LocalLaw.«江西省».«萍乡市».«条文补录1301»
 import LocalLaw.«江西省».«萍乡市».«条文补录1401»
+import LocalLaw.«江西省».«萍乡市».«条文补录1501»
 import LocalLaw.«江西省».«萍乡市».«条文补录301»
 import LocalLaw.«江西省».«萍乡市».«条文补录401»
 import LocalLaw.«江西省».«萍乡市».«条文补录501»
@@ -4339,6 +4589,7 @@ import LocalLaw.«江西省».«赣州市».«条文补录1101»
 import LocalLaw.«江西省».«赣州市».«条文补录1201»
 import LocalLaw.«江西省».«赣州市».«条文补录1301»
 import LocalLaw.«江西省».«赣州市».«条文补录1401»
+import LocalLaw.«江西省».«赣州市».«条文补录1501»
 import LocalLaw.«江西省».«赣州市».«条文补录301»
 import LocalLaw.«江西省».«赣州市».«条文补录401»
 import LocalLaw.«江西省».«赣州市».«条文补录501»
@@ -4357,6 +4608,7 @@ import LocalLaw.«江西省».«鹰潭市».«条文补录1101»
 import LocalLaw.«江西省».«鹰潭市».«条文补录1201»
 import LocalLaw.«江西省».«鹰潭市».«条文补录1301»
 import LocalLaw.«江西省».«鹰潭市».«条文补录1401»
+import LocalLaw.«江西省».«鹰潭市».«条文补录1501»
 import LocalLaw.«江西省».«鹰潭市».«条文补录301»
 import LocalLaw.«江西省».«鹰潭市».«条文补录401»
 import LocalLaw.«江西省».«鹰潭市».«条文补录501»
@@ -4375,6 +4627,7 @@ import LocalLaw.«河北省».«保定市».«条文补录1101»
 import LocalLaw.«河北省».«保定市».«条文补录1201»
 import LocalLaw.«河北省».«保定市».«条文补录1301»
 import LocalLaw.«河北省».«保定市».«条文补录1401»
+import LocalLaw.«河北省».«保定市».«条文补录1501»
 import LocalLaw.«河北省».«保定市».«条文补录301»
 import LocalLaw.«河北省».«保定市».«条文补录401»
 import LocalLaw.«河北省».«保定市».«条文补录501»
@@ -4395,6 +4648,7 @@ import LocalLaw.«河北省».«唐山市».«条文补录1101»
 import LocalLaw.«河北省».«唐山市».«条文补录1201»
 import LocalLaw.«河北省».«唐山市».«条文补录1301»
 import LocalLaw.«河北省».«唐山市».«条文补录1401»
+import LocalLaw.«河北省».«唐山市».«条文补录1501»
 import LocalLaw.«河北省».«唐山市».«条文补录301»
 import LocalLaw.«河北省».«唐山市».«条文补录401»
 import LocalLaw.«河北省».«唐山市».«条文补录501»
@@ -4412,6 +4666,7 @@ import LocalLaw.«河北省».«廊坊市».«条文补录1101»
 import LocalLaw.«河北省».«廊坊市».«条文补录1201»
 import LocalLaw.«河北省».«廊坊市».«条文补录1301»
 import LocalLaw.«河北省».«廊坊市».«条文补录1401»
+import LocalLaw.«河北省».«廊坊市».«条文补录1501»
 import LocalLaw.«河北省».«廊坊市».«条文补录301»
 import LocalLaw.«河北省».«廊坊市».«条文补录401»
 import LocalLaw.«河北省».«廊坊市».«条文补录501»
@@ -4429,6 +4684,7 @@ import LocalLaw.«河北省».«张家口市».«条文补录1101»
 import LocalLaw.«河北省».«张家口市».«条文补录1201»
 import LocalLaw.«河北省».«张家口市».«条文补录1301»
 import LocalLaw.«河北省».«张家口市».«条文补录1401»
+import LocalLaw.«河北省».«张家口市».«条文补录1501»
 import LocalLaw.«河北省».«张家口市».«条文补录201»
 import LocalLaw.«河北省».«张家口市».«条文补录301»
 import LocalLaw.«河北省».«张家口市».«条文补录401»
@@ -4448,6 +4704,7 @@ import LocalLaw.«河北省».«承德市».«条文补录1101»
 import LocalLaw.«河北省».«承德市».«条文补录1201»
 import LocalLaw.«河北省».«承德市».«条文补录1301»
 import LocalLaw.«河北省».«承德市».«条文补录1401»
+import LocalLaw.«河北省».«承德市».«条文补录1501»
 import LocalLaw.«河北省».«承德市».«条文补录301»
 import LocalLaw.«河北省».«承德市».«条文补录401»
 import LocalLaw.«河北省».«承德市».«条文补录501»
@@ -4471,6 +4728,7 @@ import LocalLaw.«河北省».«本级».«条文补录1202»
 import LocalLaw.«河北省».«本级».«条文补录1301»
 import LocalLaw.«河北省».«本级».«条文补录1302»
 import LocalLaw.«河北省».«本级».«条文补录1401»
+import LocalLaw.«河北省».«本级».«条文补录1501»
 import LocalLaw.«河北省».«本级».«条文补录301»
 import LocalLaw.«河北省».«本级».«条文补录302»
 import LocalLaw.«河北省».«本级».«条文补录401»
@@ -4505,6 +4763,7 @@ import LocalLaw.«河北省».«沧州市».«条文补录1101»
 import LocalLaw.«河北省».«沧州市».«条文补录1201»
 import LocalLaw.«河北省».«沧州市».«条文补录1301»
 import LocalLaw.«河北省».«沧州市».«条文补录1401»
+import LocalLaw.«河北省».«沧州市».«条文补录1501»
 import LocalLaw.«河北省».«沧州市».«条文补录301»
 import LocalLaw.«河北省».«沧州市».«条文补录401»
 import LocalLaw.«河北省».«沧州市».«条文补录501»
@@ -4523,6 +4782,7 @@ import LocalLaw.«河北省».«石家庄市».«条文补录1101»
 import LocalLaw.«河北省».«石家庄市».«条文补录1201»
 import LocalLaw.«河北省».«石家庄市».«条文补录1301»
 import LocalLaw.«河北省».«石家庄市».«条文补录1401»
+import LocalLaw.«河北省».«石家庄市».«条文补录1501»
 import LocalLaw.«河北省».«石家庄市».«条文补录301»
 import LocalLaw.«河北省».«石家庄市».«条文补录401»
 import LocalLaw.«河北省».«石家庄市».«条文补录501»
@@ -4541,6 +4801,7 @@ import LocalLaw.«河北省».«秦皇岛市».«条文补录1101»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1201»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1301»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1401»
+import LocalLaw.«河北省».«秦皇岛市».«条文补录1501»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录201»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录301»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录401»
@@ -4560,6 +4821,7 @@ import LocalLaw.«河北省».«衡水市».«条文补录1101»
 import LocalLaw.«河北省».«衡水市».«条文补录1201»
 import LocalLaw.«河北省».«衡水市».«条文补录1301»
 import LocalLaw.«河北省».«衡水市».«条文补录1401»
+import LocalLaw.«河北省».«衡水市».«条文补录1501»
 import LocalLaw.«河北省».«衡水市».«条文补录201»
 import LocalLaw.«河北省».«衡水市».«条文补录301»
 import LocalLaw.«河北省».«衡水市».«条文补录401»
@@ -4579,6 +4841,7 @@ import LocalLaw.«河北省».«邢台市».«条文补录1101»
 import LocalLaw.«河北省».«邢台市».«条文补录1201»
 import LocalLaw.«河北省».«邢台市».«条文补录1301»
 import LocalLaw.«河北省».«邢台市».«条文补录1401»
+import LocalLaw.«河北省».«邢台市».«条文补录1501»
 import LocalLaw.«河北省».«邢台市».«条文补录301»
 import LocalLaw.«河北省».«邢台市».«条文补录401»
 import LocalLaw.«河北省».«邢台市».«条文补录501»
@@ -4597,6 +4860,7 @@ import LocalLaw.«河北省».«邯郸市».«条文补录1101»
 import LocalLaw.«河北省».«邯郸市».«条文补录1201»
 import LocalLaw.«河北省».«邯郸市».«条文补录1301»
 import LocalLaw.«河北省».«邯郸市».«条文补录1401»
+import LocalLaw.«河北省».«邯郸市».«条文补录1501»
 import LocalLaw.«河北省».«邯郸市».«条文补录301»
 import LocalLaw.«河北省».«邯郸市».«条文补录401»
 import LocalLaw.«河北省».«邯郸市».«条文补录501»
@@ -4617,6 +4881,7 @@ import LocalLaw.«河南省».«三门峡市».«条文补录1101»
 import LocalLaw.«河南省».«三门峡市».«条文补录1201»
 import LocalLaw.«河南省».«三门峡市».«条文补录1301»
 import LocalLaw.«河南省».«三门峡市».«条文补录1401»
+import LocalLaw.«河南省».«三门峡市».«条文补录1501»
 import LocalLaw.«河南省».«三门峡市».«条文补录301»
 import LocalLaw.«河南省».«三门峡市».«条文补录401»
 import LocalLaw.«河南省».«三门峡市».«条文补录501»
@@ -4634,6 +4899,7 @@ import LocalLaw.«河南省».«信阳市».«条文补录1101»
 import LocalLaw.«河南省».«信阳市».«条文补录1201»
 import LocalLaw.«河南省».«信阳市».«条文补录1301»
 import LocalLaw.«河南省».«信阳市».«条文补录1401»
+import LocalLaw.«河南省».«信阳市».«条文补录1501»
 import LocalLaw.«河南省».«信阳市».«条文补录301»
 import LocalLaw.«河南省».«信阳市».«条文补录401»
 import LocalLaw.«河南省».«信阳市».«条文补录501»
@@ -4652,6 +4918,7 @@ import LocalLaw.«河南省».«南阳市».«条文补录1101»
 import LocalLaw.«河南省».«南阳市».«条文补录1201»
 import LocalLaw.«河南省».«南阳市».«条文补录1301»
 import LocalLaw.«河南省».«南阳市».«条文补录1401»
+import LocalLaw.«河南省».«南阳市».«条文补录1501»
 import LocalLaw.«河南省».«南阳市».«条文补录301»
 import LocalLaw.«河南省».«南阳市».«条文补录401»
 import LocalLaw.«河南省».«南阳市».«条文补录501»
@@ -4669,6 +4936,7 @@ import LocalLaw.«河南省».«周口市».«条文补录1101»
 import LocalLaw.«河南省».«周口市».«条文补录1201»
 import LocalLaw.«河南省».«周口市».«条文补录1301»
 import LocalLaw.«河南省».«周口市».«条文补录1401»
+import LocalLaw.«河南省».«周口市».«条文补录1501»
 import LocalLaw.«河南省».«周口市».«条文补录301»
 import LocalLaw.«河南省».«周口市».«条文补录401»
 import LocalLaw.«河南省».«周口市».«条文补录501»
@@ -4686,6 +4954,7 @@ import LocalLaw.«河南省».«商丘市».«条文补录1101»
 import LocalLaw.«河南省».«商丘市».«条文补录1201»
 import LocalLaw.«河南省».«商丘市».«条文补录1301»
 import LocalLaw.«河南省».«商丘市».«条文补录1401»
+import LocalLaw.«河南省».«商丘市».«条文补录1501»
 import LocalLaw.«河南省».«商丘市».«条文补录301»
 import LocalLaw.«河南省».«商丘市».«条文补录401»
 import LocalLaw.«河南省».«商丘市».«条文补录501»
@@ -4703,6 +4972,7 @@ import LocalLaw.«河南省».«安阳市».«条文补录1101»
 import LocalLaw.«河南省».«安阳市».«条文补录1201»
 import LocalLaw.«河南省».«安阳市».«条文补录1301»
 import LocalLaw.«河南省».«安阳市».«条文补录1401»
+import LocalLaw.«河南省».«安阳市».«条文补录1501»
 import LocalLaw.«河南省».«安阳市».«条文补录301»
 import LocalLaw.«河南省».«安阳市».«条文补录401»
 import LocalLaw.«河南省».«安阳市».«条文补录501»
@@ -4721,6 +4991,7 @@ import LocalLaw.«河南省».«平顶山市».«条文补录1101»
 import LocalLaw.«河南省».«平顶山市».«条文补录1201»
 import LocalLaw.«河南省».«平顶山市».«条文补录1301»
 import LocalLaw.«河南省».«平顶山市».«条文补录1401»
+import LocalLaw.«河南省».«平顶山市».«条文补录1501»
 import LocalLaw.«河南省».«平顶山市».«条文补录301»
 import LocalLaw.«河南省».«平顶山市».«条文补录401»
 import LocalLaw.«河南省».«平顶山市».«条文补录501»
@@ -4739,6 +5010,7 @@ import LocalLaw.«河南省».«开封市».«条文补录1101»
 import LocalLaw.«河南省».«开封市».«条文补录1201»
 import LocalLaw.«河南省».«开封市».«条文补录1301»
 import LocalLaw.«河南省».«开封市».«条文补录1401»
+import LocalLaw.«河南省».«开封市».«条文补录1501»
 import LocalLaw.«河南省».«开封市».«条文补录301»
 import LocalLaw.«河南省».«开封市».«条文补录401»
 import LocalLaw.«河南省».«开封市».«条文补录501»
@@ -4756,6 +5028,7 @@ import LocalLaw.«河南省».«新乡市».«条文补录1101»
 import LocalLaw.«河南省».«新乡市».«条文补录1201»
 import LocalLaw.«河南省».«新乡市».«条文补录1301»
 import LocalLaw.«河南省».«新乡市».«条文补录1401»
+import LocalLaw.«河南省».«新乡市».«条文补录1501»
 import LocalLaw.«河南省».«新乡市».«条文补录301»
 import LocalLaw.«河南省».«新乡市».«条文补录401»
 import LocalLaw.«河南省».«新乡市».«条文补录501»
@@ -4779,6 +5052,7 @@ import LocalLaw.«河南省».«本级».«条文补录1202»
 import LocalLaw.«河南省».«本级».«条文补录1301»
 import LocalLaw.«河南省».«本级».«条文补录1302»
 import LocalLaw.«河南省».«本级».«条文补录1401»
+import LocalLaw.«河南省».«本级».«条文补录1501»
 import LocalLaw.«河南省».«本级».«条文补录201»
 import LocalLaw.«河南省».«本级».«条文补录301»
 import LocalLaw.«河南省».«本级».«条文补录302»
@@ -4815,6 +5089,7 @@ import LocalLaw.«河南省».«洛阳市».«条文补录1101»
 import LocalLaw.«河南省».«洛阳市».«条文补录1201»
 import LocalLaw.«河南省».«洛阳市».«条文补录1301»
 import LocalLaw.«河南省».«洛阳市».«条文补录1401»
+import LocalLaw.«河南省».«洛阳市».«条文补录1501»
 import LocalLaw.«河南省».«洛阳市».«条文补录201»
 import LocalLaw.«河南省».«洛阳市».«条文补录301»
 import LocalLaw.«河南省».«洛阳市».«条文补录401»
@@ -4836,6 +5111,7 @@ import LocalLaw.«河南省».«漯河市».«条文补录1101»
 import LocalLaw.«河南省».«漯河市».«条文补录1201»
 import LocalLaw.«河南省».«漯河市».«条文补录1301»
 import LocalLaw.«河南省».«漯河市».«条文补录1401»
+import LocalLaw.«河南省».«漯河市».«条文补录1501»
 import LocalLaw.«河南省».«漯河市».«条文补录301»
 import LocalLaw.«河南省».«漯河市».«条文补录401»
 import LocalLaw.«河南省».«漯河市».«条文补录501»
@@ -4853,6 +5129,7 @@ import LocalLaw.«河南省».«濮阳市».«条文补录1101»
 import LocalLaw.«河南省».«濮阳市».«条文补录1201»
 import LocalLaw.«河南省».«濮阳市».«条文补录1301»
 import LocalLaw.«河南省».«濮阳市».«条文补录1401»
+import LocalLaw.«河南省».«濮阳市».«条文补录1501»
 import LocalLaw.«河南省».«濮阳市».«条文补录301»
 import LocalLaw.«河南省».«濮阳市».«条文补录401»
 import LocalLaw.«河南省».«濮阳市».«条文补录501»
@@ -4871,6 +5148,7 @@ import LocalLaw.«河南省».«焦作市».«条文补录1101»
 import LocalLaw.«河南省».«焦作市».«条文补录1201»
 import LocalLaw.«河南省».«焦作市».«条文补录1301»
 import LocalLaw.«河南省».«焦作市».«条文补录1401»
+import LocalLaw.«河南省».«焦作市».«条文补录1501»
 import LocalLaw.«河南省».«焦作市».«条文补录301»
 import LocalLaw.«河南省».«焦作市».«条文补录401»
 import LocalLaw.«河南省».«焦作市».«条文补录501»
@@ -4889,6 +5167,7 @@ import LocalLaw.«河南省».«许昌市».«条文补录1101»
 import LocalLaw.«河南省».«许昌市».«条文补录1201»
 import LocalLaw.«河南省».«许昌市».«条文补录1301»
 import LocalLaw.«河南省».«许昌市».«条文补录1401»
+import LocalLaw.«河南省».«许昌市».«条文补录1501»
 import LocalLaw.«河南省».«许昌市».«条文补录301»
 import LocalLaw.«河南省».«许昌市».«条文补录401»
 import LocalLaw.«河南省».«许昌市».«条文补录501»
@@ -4908,6 +5187,7 @@ import LocalLaw.«河南省».«郑州市».«条文补录1101»
 import LocalLaw.«河南省».«郑州市».«条文补录1201»
 import LocalLaw.«河南省».«郑州市».«条文补录1301»
 import LocalLaw.«河南省».«郑州市».«条文补录1401»
+import LocalLaw.«河南省».«郑州市».«条文补录1501»
 import LocalLaw.«河南省».«郑州市».«条文补录301»
 import LocalLaw.«河南省».«郑州市».«条文补录401»
 import LocalLaw.«河南省».«郑州市».«条文补录501»
@@ -4927,6 +5207,7 @@ import LocalLaw.«河南省».«驻马店市».«条文补录1101»
 import LocalLaw.«河南省».«驻马店市».«条文补录1201»
 import LocalLaw.«河南省».«驻马店市».«条文补录1301»
 import LocalLaw.«河南省».«驻马店市».«条文补录1401»
+import LocalLaw.«河南省».«驻马店市».«条文补录1501»
 import LocalLaw.«河南省».«驻马店市».«条文补录301»
 import LocalLaw.«河南省».«驻马店市».«条文补录401»
 import LocalLaw.«河南省».«驻马店市».«条文补录501»
@@ -4944,6 +5225,7 @@ import LocalLaw.«河南省».«鹤壁市».«条文补录1101»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1201»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1301»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1401»
+import LocalLaw.«河南省».«鹤壁市».«条文补录1501»
 import LocalLaw.«河南省».«鹤壁市».«条文补录301»
 import LocalLaw.«河南省».«鹤壁市».«条文补录401»
 import LocalLaw.«河南省».«鹤壁市».«条文补录501»
@@ -4962,6 +5244,7 @@ import LocalLaw.«浙江省».«丽水市».«条文补录1101»
 import LocalLaw.«浙江省».«丽水市».«条文补录1201»
 import LocalLaw.«浙江省».«丽水市».«条文补录1301»
 import LocalLaw.«浙江省».«丽水市».«条文补录1401»
+import LocalLaw.«浙江省».«丽水市».«条文补录1501»
 import LocalLaw.«浙江省».«丽水市».«条文补录301»
 import LocalLaw.«浙江省».«丽水市».«条文补录401»
 import LocalLaw.«浙江省».«丽水市».«条文补录501»
@@ -4980,6 +5263,7 @@ import LocalLaw.«浙江省».«台州市».«条文补录1101»
 import LocalLaw.«浙江省».«台州市».«条文补录1201»
 import LocalLaw.«浙江省».«台州市».«条文补录1301»
 import LocalLaw.«浙江省».«台州市».«条文补录1401»
+import LocalLaw.«浙江省».«台州市».«条文补录1501»
 import LocalLaw.«浙江省».«台州市».«条文补录201»
 import LocalLaw.«浙江省».«台州市».«条文补录301»
 import LocalLaw.«浙江省».«台州市».«条文补录401»
@@ -4999,6 +5283,7 @@ import LocalLaw.«浙江省».«嘉兴市».«条文补录1101»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录1201»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录1301»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录1401»
+import LocalLaw.«浙江省».«嘉兴市».«条文补录1501»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录301»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录401»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录601»
@@ -5018,6 +5303,7 @@ import LocalLaw.«浙江省».«宁波市».«条文补录1101»
 import LocalLaw.«浙江省».«宁波市».«条文补录1201»
 import LocalLaw.«浙江省».«宁波市».«条文补录1301»
 import LocalLaw.«浙江省».«宁波市».«条文补录1401»
+import LocalLaw.«浙江省».«宁波市».«条文补录1501»
 import LocalLaw.«浙江省».«宁波市».«条文补录301»
 import LocalLaw.«浙江省».«宁波市».«条文补录302»
 import LocalLaw.«浙江省».«宁波市».«条文补录401»
@@ -5044,6 +5330,8 @@ import LocalLaw.«浙江省».«本级».«条文补录1201»
 import LocalLaw.«浙江省».«本级».«条文补录1202»
 import LocalLaw.«浙江省».«本级».«条文补录1301»
 import LocalLaw.«浙江省».«本级».«条文补录1401»
+import LocalLaw.«浙江省».«本级».«条文补录1501»
+import LocalLaw.«浙江省».«本级».«条文补录1502»
 import LocalLaw.«浙江省».«本级».«条文补录301»
 import LocalLaw.«浙江省».«本级».«条文补录302»
 import LocalLaw.«浙江省».«本级».«条文补录303»
@@ -5080,6 +5368,7 @@ import LocalLaw.«浙江省».«杭州市».«条文补录1101»
 import LocalLaw.«浙江省».«杭州市».«条文补录1201»
 import LocalLaw.«浙江省».«杭州市».«条文补录1301»
 import LocalLaw.«浙江省».«杭州市».«条文补录1401»
+import LocalLaw.«浙江省».«杭州市».«条文补录1501»
 import LocalLaw.«浙江省».«杭州市».«条文补录201»
 import LocalLaw.«浙江省».«杭州市».«条文补录301»
 import LocalLaw.«浙江省».«杭州市».«条文补录302»
@@ -5103,6 +5392,7 @@ import LocalLaw.«浙江省».«温州市».«条文补录1101»
 import LocalLaw.«浙江省».«温州市».«条文补录1201»
 import LocalLaw.«浙江省».«温州市».«条文补录1301»
 import LocalLaw.«浙江省».«温州市».«条文补录1401»
+import LocalLaw.«浙江省».«温州市».«条文补录1501»
 import LocalLaw.«浙江省».«温州市».«条文补录201»
 import LocalLaw.«浙江省».«温州市».«条文补录301»
 import LocalLaw.«浙江省».«温州市».«条文补录401»
@@ -5122,6 +5412,7 @@ import LocalLaw.«浙江省».«湖州市».«条文补录1101»
 import LocalLaw.«浙江省».«湖州市».«条文补录1201»
 import LocalLaw.«浙江省».«湖州市».«条文补录1301»
 import LocalLaw.«浙江省».«湖州市».«条文补录1401»
+import LocalLaw.«浙江省».«湖州市».«条文补录1501»
 import LocalLaw.«浙江省».«湖州市».«条文补录201»
 import LocalLaw.«浙江省».«湖州市».«条文补录301»
 import LocalLaw.«浙江省».«湖州市».«条文补录401»
@@ -5140,6 +5431,7 @@ import LocalLaw.«浙江省».«绍兴市».«条文补录1101»
 import LocalLaw.«浙江省».«绍兴市».«条文补录1201»
 import LocalLaw.«浙江省».«绍兴市».«条文补录1301»
 import LocalLaw.«浙江省».«绍兴市».«条文补录1401»
+import LocalLaw.«浙江省».«绍兴市».«条文补录1501»
 import LocalLaw.«浙江省».«绍兴市».«条文补录301»
 import LocalLaw.«浙江省».«绍兴市».«条文补录401»
 import LocalLaw.«浙江省».«绍兴市».«条文补录501»
@@ -5158,6 +5450,7 @@ import LocalLaw.«浙江省».«舟山市».«条文补录1101»
 import LocalLaw.«浙江省».«舟山市».«条文补录1201»
 import LocalLaw.«浙江省».«舟山市».«条文补录1301»
 import LocalLaw.«浙江省».«舟山市».«条文补录1401»
+import LocalLaw.«浙江省».«舟山市».«条文补录1501»
 import LocalLaw.«浙江省».«舟山市».«条文补录201»
 import LocalLaw.«浙江省».«舟山市».«条文补录301»
 import LocalLaw.«浙江省».«舟山市».«条文补录401»
@@ -5177,6 +5470,7 @@ import LocalLaw.«浙江省».«衢州市».«条文补录1101»
 import LocalLaw.«浙江省».«衢州市».«条文补录1201»
 import LocalLaw.«浙江省».«衢州市».«条文补录1301»
 import LocalLaw.«浙江省».«衢州市».«条文补录1401»
+import LocalLaw.«浙江省».«衢州市».«条文补录1501»
 import LocalLaw.«浙江省».«衢州市».«条文补录201»
 import LocalLaw.«浙江省».«衢州市».«条文补录301»
 import LocalLaw.«浙江省».«衢州市».«条文补录401»
@@ -5197,6 +5491,7 @@ import LocalLaw.«浙江省».«金华市».«条文补录1101»
 import LocalLaw.«浙江省».«金华市».«条文补录1201»
 import LocalLaw.«浙江省».«金华市».«条文补录1301»
 import LocalLaw.«浙江省».«金华市».«条文补录1401»
+import LocalLaw.«浙江省».«金华市».«条文补录1501»
 import LocalLaw.«浙江省».«金华市».«条文补录301»
 import LocalLaw.«浙江省».«金华市».«条文补录401»
 import LocalLaw.«浙江省».«金华市».«条文补录501»
@@ -5217,6 +5512,7 @@ import LocalLaw.«海南省».«三亚市».«条文补录1101»
 import LocalLaw.«海南省».«三亚市».«条文补录1201»
 import LocalLaw.«海南省».«三亚市».«条文补录1301»
 import LocalLaw.«海南省».«三亚市».«条文补录1401»
+import LocalLaw.«海南省».«三亚市».«条文补录1501»
 import LocalLaw.«海南省».«三亚市».«条文补录301»
 import LocalLaw.«海南省».«三亚市».«条文补录401»
 import LocalLaw.«海南省».«三亚市».«条文补录501»
@@ -5233,6 +5529,7 @@ import LocalLaw.«海南省».«三沙市».«条文补录101»
 import LocalLaw.«海南省».«三沙市».«条文补录1101»
 import LocalLaw.«海南省».«三沙市».«条文补录1201»
 import LocalLaw.«海南省».«三沙市».«条文补录1301»
+import LocalLaw.«海南省».«三沙市».«条文补录1501»
 import LocalLaw.«海南省».«三沙市».«条文补录301»
 import LocalLaw.«海南省».«三沙市».«条文补录401»
 import LocalLaw.«海南省».«三沙市».«条文补录501»
@@ -5249,6 +5546,7 @@ import LocalLaw.«海南省».«儋州市».«条文补录101»
 import LocalLaw.«海南省».«儋州市».«条文补录1101»
 import LocalLaw.«海南省».«儋州市».«条文补录1301»
 import LocalLaw.«海南省».«儋州市».«条文补录1401»
+import LocalLaw.«海南省».«儋州市».«条文补录1501»
 import LocalLaw.«海南省».«儋州市».«条文补录301»
 import LocalLaw.«海南省».«儋州市».«条文补录401»
 import LocalLaw.«海南省».«儋州市».«条文补录501»
@@ -5266,6 +5564,7 @@ import LocalLaw.«海南省».«本级».«条文补录1101»
 import LocalLaw.«海南省».«本级».«条文补录1201»
 import LocalLaw.«海南省».«本级».«条文补录1301»
 import LocalLaw.«海南省».«本级».«条文补录1401»
+import LocalLaw.«海南省».«本级».«条文补录1501»
 import LocalLaw.«海南省».«本级».«条文补录301»
 import LocalLaw.«海南省».«本级».«条文补录302»
 import LocalLaw.«海南省».«本级».«条文补录401»
@@ -5294,6 +5593,7 @@ import LocalLaw.«海南省».«海口市».«条文补录1101»
 import LocalLaw.«海南省».«海口市».«条文补录1201»
 import LocalLaw.«海南省».«海口市».«条文补录1301»
 import LocalLaw.«海南省».«海口市».«条文补录1401»
+import LocalLaw.«海南省».«海口市».«条文补录1501»
 import LocalLaw.«海南省».«海口市».«条文补录301»
 import LocalLaw.«海南省».«海口市».«条文补录401»
 import LocalLaw.«海南省».«海口市».«条文补录501»
@@ -5313,6 +5613,7 @@ import LocalLaw.«湖北省».«十堰市».«条文补录1101»
 import LocalLaw.«湖北省».«十堰市».«条文补录1201»
 import LocalLaw.«湖北省».«十堰市».«条文补录1301»
 import LocalLaw.«湖北省».«十堰市».«条文补录1401»
+import LocalLaw.«湖北省».«十堰市».«条文补录1501»
 import LocalLaw.«湖北省».«十堰市».«条文补录301»
 import LocalLaw.«湖北省».«十堰市».«条文补录401»
 import LocalLaw.«湖北省».«十堰市».«条文补录501»
@@ -5331,6 +5632,7 @@ import LocalLaw.«湖北省».«咸宁市».«条文补录1101»
 import LocalLaw.«湖北省».«咸宁市».«条文补录1201»
 import LocalLaw.«湖北省».«咸宁市».«条文补录1301»
 import LocalLaw.«湖北省».«咸宁市».«条文补录1401»
+import LocalLaw.«湖北省».«咸宁市».«条文补录1501»
 import LocalLaw.«湖北省».«咸宁市».«条文补录201»
 import LocalLaw.«湖北省».«咸宁市».«条文补录301»
 import LocalLaw.«湖北省».«咸宁市».«条文补录401»
@@ -5349,6 +5651,7 @@ import LocalLaw.«湖北省».«孝感市».«条文补录1101»
 import LocalLaw.«湖北省».«孝感市».«条文补录1201»
 import LocalLaw.«湖北省».«孝感市».«条文补录1301»
 import LocalLaw.«湖北省».«孝感市».«条文补录1401»
+import LocalLaw.«湖北省».«孝感市».«条文补录1501»
 import LocalLaw.«湖北省».«孝感市».«条文补录201»
 import LocalLaw.«湖北省».«孝感市».«条文补录301»
 import LocalLaw.«湖北省».«孝感市».«条文补录401»
@@ -5368,6 +5671,7 @@ import LocalLaw.«湖北省».«宜昌市».«条文补录1101»
 import LocalLaw.«湖北省».«宜昌市».«条文补录1201»
 import LocalLaw.«湖北省».«宜昌市».«条文补录1301»
 import LocalLaw.«湖北省».«宜昌市».«条文补录1401»
+import LocalLaw.«湖北省».«宜昌市».«条文补录1501»
 import LocalLaw.«湖北省».«宜昌市».«条文补录201»
 import LocalLaw.«湖北省».«宜昌市».«条文补录301»
 import LocalLaw.«湖北省».«宜昌市».«条文补录401»
@@ -5406,6 +5710,7 @@ import LocalLaw.«湖北省».«本级».«条文补录1202»
 import LocalLaw.«湖北省».«本级».«条文补录1301»
 import LocalLaw.«湖北省».«本级».«条文补录1302»
 import LocalLaw.«湖北省».«本级».«条文补录1401»
+import LocalLaw.«湖北省».«本级».«条文补录1501»
 import LocalLaw.«湖北省».«本级».«条文补录301»
 import LocalLaw.«湖北省».«本级».«条文补录302»
 import LocalLaw.«湖北省».«本级».«条文补录303»
@@ -5439,6 +5744,7 @@ import LocalLaw.«湖北省».«武汉市».«条文补录1101»
 import LocalLaw.«湖北省».«武汉市».«条文补录1201»
 import LocalLaw.«湖北省».«武汉市».«条文补录1301»
 import LocalLaw.«湖北省».«武汉市».«条文补录1401»
+import LocalLaw.«湖北省».«武汉市».«条文补录1501»
 import LocalLaw.«湖北省».«武汉市».«条文补录301»
 import LocalLaw.«湖北省».«武汉市».«条文补录302»
 import LocalLaw.«湖北省».«武汉市».«条文补录401»
@@ -5460,6 +5766,7 @@ import LocalLaw.«湖北省».«荆州市».«条文补录1101»
 import LocalLaw.«湖北省».«荆州市».«条文补录1201»
 import LocalLaw.«湖北省».«荆州市».«条文补录1301»
 import LocalLaw.«湖北省».«荆州市».«条文补录1401»
+import LocalLaw.«湖北省».«荆州市».«条文补录1501»
 import LocalLaw.«湖北省».«荆州市».«条文补录301»
 import LocalLaw.«湖北省».«荆州市».«条文补录401»
 import LocalLaw.«湖北省».«荆州市».«条文补录501»
@@ -5478,6 +5785,7 @@ import LocalLaw.«湖北省».«荆门市».«条文补录1101»
 import LocalLaw.«湖北省».«荆门市».«条文补录1201»
 import LocalLaw.«湖北省».«荆门市».«条文补录1301»
 import LocalLaw.«湖北省».«荆门市».«条文补录1401»
+import LocalLaw.«湖北省».«荆门市».«条文补录1501»
 import LocalLaw.«湖北省».«荆门市».«条文补录201»
 import LocalLaw.«湖北省».«荆门市».«条文补录301»
 import LocalLaw.«湖北省».«荆门市».«条文补录401»
@@ -5496,6 +5804,7 @@ import LocalLaw.«湖北省».«襄阳市».«条文补录1101»
 import LocalLaw.«湖北省».«襄阳市».«条文补录1201»
 import LocalLaw.«湖北省».«襄阳市».«条文补录1301»
 import LocalLaw.«湖北省».«襄阳市».«条文补录1401»
+import LocalLaw.«湖北省».«襄阳市».«条文补录1501»
 import LocalLaw.«湖北省».«襄阳市».«条文补录301»
 import LocalLaw.«湖北省».«襄阳市».«条文补录401»
 import LocalLaw.«湖北省».«襄阳市».«条文补录501»
@@ -5514,6 +5823,7 @@ import LocalLaw.«湖北省».«鄂州市».«条文补录1101»
 import LocalLaw.«湖北省».«鄂州市».«条文补录1201»
 import LocalLaw.«湖北省».«鄂州市».«条文补录1301»
 import LocalLaw.«湖北省».«鄂州市».«条文补录1401»
+import LocalLaw.«湖北省».«鄂州市».«条文补录1501»
 import LocalLaw.«湖北省».«鄂州市».«条文补录301»
 import LocalLaw.«湖北省».«鄂州市».«条文补录401»
 import LocalLaw.«湖北省».«鄂州市».«条文补录501»
@@ -5531,6 +5841,7 @@ import LocalLaw.«湖北省».«随州市».«条文补录1101»
 import LocalLaw.«湖北省».«随州市».«条文补录1201»
 import LocalLaw.«湖北省».«随州市».«条文补录1301»
 import LocalLaw.«湖北省».«随州市».«条文补录1401»
+import LocalLaw.«湖北省».«随州市».«条文补录1501»
 import LocalLaw.«湖北省».«随州市».«条文补录201»
 import LocalLaw.«湖北省».«随州市».«条文补录301»
 import LocalLaw.«湖北省».«随州市».«条文补录401»
@@ -5549,6 +5860,7 @@ import LocalLaw.«湖北省».«黄冈市».«条文补录1101»
 import LocalLaw.«湖北省».«黄冈市».«条文补录1201»
 import LocalLaw.«湖北省».«黄冈市».«条文补录1301»
 import LocalLaw.«湖北省».«黄冈市».«条文补录1401»
+import LocalLaw.«湖北省».«黄冈市».«条文补录1501»
 import LocalLaw.«湖北省».«黄冈市».«条文补录201»
 import LocalLaw.«湖北省».«黄冈市».«条文补录301»
 import LocalLaw.«湖北省».«黄冈市».«条文补录401»
@@ -5567,6 +5879,7 @@ import LocalLaw.«湖北省».«黄石市».«条文补录1101»
 import LocalLaw.«湖北省».«黄石市».«条文补录1201»
 import LocalLaw.«湖北省».«黄石市».«条文补录1301»
 import LocalLaw.«湖北省».«黄石市».«条文补录1401»
+import LocalLaw.«湖北省».«黄石市».«条文补录1501»
 import LocalLaw.«湖北省».«黄石市».«条文补录201»
 import LocalLaw.«湖北省».«黄石市».«条文补录301»
 import LocalLaw.«湖北省».«黄石市».«条文补录401»
@@ -5586,6 +5899,7 @@ import LocalLaw.«湖南省».«娄底市».«条文补录1101»
 import LocalLaw.«湖南省».«娄底市».«条文补录1201»
 import LocalLaw.«湖南省».«娄底市».«条文补录1301»
 import LocalLaw.«湖南省».«娄底市».«条文补录1401»
+import LocalLaw.«湖南省».«娄底市».«条文补录1501»
 import LocalLaw.«湖南省».«娄底市».«条文补录301»
 import LocalLaw.«湖南省».«娄底市».«条文补录401»
 import LocalLaw.«湖南省».«娄底市».«条文补录501»
@@ -5604,6 +5918,7 @@ import LocalLaw.«湖南省».«岳阳市».«条文补录1101»
 import LocalLaw.«湖南省».«岳阳市».«条文补录1201»
 import LocalLaw.«湖南省».«岳阳市».«条文补录1301»
 import LocalLaw.«湖南省».«岳阳市».«条文补录1401»
+import LocalLaw.«湖南省».«岳阳市».«条文补录1501»
 import LocalLaw.«湖南省».«岳阳市».«条文补录301»
 import LocalLaw.«湖南省».«岳阳市».«条文补录401»
 import LocalLaw.«湖南省».«岳阳市».«条文补录501»
@@ -5622,6 +5937,7 @@ import LocalLaw.«湖南省».«常德市».«条文补录1101»
 import LocalLaw.«湖南省».«常德市».«条文补录1201»
 import LocalLaw.«湖南省».«常德市».«条文补录1301»
 import LocalLaw.«湖南省».«常德市».«条文补录1401»
+import LocalLaw.«湖南省».«常德市».«条文补录1501»
 import LocalLaw.«湖南省».«常德市».«条文补录301»
 import LocalLaw.«湖南省».«常德市».«条文补录401»
 import LocalLaw.«湖南省».«常德市».«条文补录501»
@@ -5639,6 +5955,7 @@ import LocalLaw.«湖南省».«张家界市».«条文补录1101»
 import LocalLaw.«湖南省».«张家界市».«条文补录1201»
 import LocalLaw.«湖南省».«张家界市».«条文补录1301»
 import LocalLaw.«湖南省».«张家界市».«条文补录1401»
+import LocalLaw.«湖南省».«张家界市».«条文补录1501»
 import LocalLaw.«湖南省».«张家界市».«条文补录301»
 import LocalLaw.«湖南省».«张家界市».«条文补录401»
 import LocalLaw.«湖南省».«张家界市».«条文补录501»
@@ -5657,6 +5974,7 @@ import LocalLaw.«湖南省».«怀化市».«条文补录1101»
 import LocalLaw.«湖南省».«怀化市».«条文补录1201»
 import LocalLaw.«湖南省».«怀化市».«条文补录1301»
 import LocalLaw.«湖南省».«怀化市».«条文补录1401»
+import LocalLaw.«湖南省».«怀化市».«条文补录1501»
 import LocalLaw.«湖南省».«怀化市».«条文补录301»
 import LocalLaw.«湖南省».«怀化市».«条文补录401»
 import LocalLaw.«湖南省».«怀化市».«条文补录501»
@@ -5677,6 +5995,7 @@ import LocalLaw.«湖南省».«本级».«条文补录1202»
 import LocalLaw.«湖南省».«本级».«条文补录1301»
 import LocalLaw.«湖南省».«本级».«条文补录1302»
 import LocalLaw.«湖南省».«本级».«条文补录1401»
+import LocalLaw.«湖南省».«本级».«条文补录1501»
 import LocalLaw.«湖南省».«本级».«条文补录201»
 import LocalLaw.«湖南省».«本级».«条文补录301»
 import LocalLaw.«湖南省».«本级».«条文补录302»
@@ -5707,6 +6026,7 @@ import LocalLaw.«湖南省».«株洲市».«条文补录1101»
 import LocalLaw.«湖南省».«株洲市».«条文补录1201»
 import LocalLaw.«湖南省».«株洲市».«条文补录1301»
 import LocalLaw.«湖南省».«株洲市».«条文补录1401»
+import LocalLaw.«湖南省».«株洲市».«条文补录1501»
 import LocalLaw.«湖南省».«株洲市».«条文补录301»
 import LocalLaw.«湖南省».«株洲市».«条文补录401»
 import LocalLaw.«湖南省».«株洲市».«条文补录501»
@@ -5725,6 +6045,7 @@ import LocalLaw.«湖南省».«永州市».«条文补录1101»
 import LocalLaw.«湖南省».«永州市».«条文补录1201»
 import LocalLaw.«湖南省».«永州市».«条文补录1301»
 import LocalLaw.«湖南省».«永州市».«条文补录1401»
+import LocalLaw.«湖南省».«永州市».«条文补录1501»
 import LocalLaw.«湖南省».«永州市».«条文补录301»
 import LocalLaw.«湖南省».«永州市».«条文补录401»
 import LocalLaw.«湖南省».«永州市».«条文补录501»
@@ -5743,6 +6064,7 @@ import LocalLaw.«湖南省».«湘潭市».«条文补录1101»
 import LocalLaw.«湖南省».«湘潭市».«条文补录1201»
 import LocalLaw.«湖南省».«湘潭市».«条文补录1301»
 import LocalLaw.«湖南省».«湘潭市».«条文补录1401»
+import LocalLaw.«湖南省».«湘潭市».«条文补录1501»
 import LocalLaw.«湖南省».«湘潭市».«条文补录301»
 import LocalLaw.«湖南省».«湘潭市».«条文补录401»
 import LocalLaw.«湖南省».«湘潭市».«条文补录501»
@@ -5784,6 +6106,7 @@ import LocalLaw.«湖南省».«益阳市».«条文补录1101»
 import LocalLaw.«湖南省».«益阳市».«条文补录1201»
 import LocalLaw.«湖南省».«益阳市».«条文补录1301»
 import LocalLaw.«湖南省».«益阳市».«条文补录1401»
+import LocalLaw.«湖南省».«益阳市».«条文补录1501»
 import LocalLaw.«湖南省».«益阳市».«条文补录301»
 import LocalLaw.«湖南省».«益阳市».«条文补录401»
 import LocalLaw.«湖南省».«益阳市».«条文补录501»
@@ -5801,6 +6124,7 @@ import LocalLaw.«湖南省».«衡阳市».«条文补录1101»
 import LocalLaw.«湖南省».«衡阳市».«条文补录1201»
 import LocalLaw.«湖南省».«衡阳市».«条文补录1301»
 import LocalLaw.«湖南省».«衡阳市».«条文补录1401»
+import LocalLaw.«湖南省».«衡阳市».«条文补录1501»
 import LocalLaw.«湖南省».«衡阳市».«条文补录301»
 import LocalLaw.«湖南省».«衡阳市».«条文补录401»
 import LocalLaw.«湖南省».«衡阳市».«条文补录501»
@@ -5819,6 +6143,7 @@ import LocalLaw.«湖南省».«邵阳市».«条文补录1101»
 import LocalLaw.«湖南省».«邵阳市».«条文补录1201»
 import LocalLaw.«湖南省».«邵阳市».«条文补录1301»
 import LocalLaw.«湖南省».«邵阳市».«条文补录1401»
+import LocalLaw.«湖南省».«邵阳市».«条文补录1501»
 import LocalLaw.«湖南省».«邵阳市».«条文补录301»
 import LocalLaw.«湖南省».«邵阳市».«条文补录401»
 import LocalLaw.«湖南省».«邵阳市».«条文补录501»
@@ -5853,6 +6178,7 @@ import LocalLaw.«湖南省».«长沙市».«条文补录1101»
 import LocalLaw.«湖南省».«长沙市».«条文补录1201»
 import LocalLaw.«湖南省».«长沙市».«条文补录1301»
 import LocalLaw.«湖南省».«长沙市».«条文补录1401»
+import LocalLaw.«湖南省».«长沙市».«条文补录1501»
 import LocalLaw.«湖南省».«长沙市».«条文补录301»
 import LocalLaw.«湖南省».«长沙市».«条文补录401»
 import LocalLaw.«湖南省».«长沙市».«条文补录501»
@@ -5892,6 +6218,7 @@ import LocalLaw.«甘肃省».«兰州市».«条文补录1101»
 import LocalLaw.«甘肃省».«兰州市».«条文补录1201»
 import LocalLaw.«甘肃省».«兰州市».«条文补录1301»
 import LocalLaw.«甘肃省».«兰州市».«条文补录1401»
+import LocalLaw.«甘肃省».«兰州市».«条文补录1501»
 import LocalLaw.«甘肃省».«兰州市».«条文补录201»
 import LocalLaw.«甘肃省».«兰州市».«条文补录301»
 import LocalLaw.«甘肃省».«兰州市».«条文补录401»
@@ -5911,6 +6238,7 @@ import LocalLaw.«甘肃省».«嘉峪关市».«条文补录1101»
 import LocalLaw.«甘肃省».«嘉峪关市».«条文补录1201»
 import LocalLaw.«甘肃省».«嘉峪关市».«条文补录1301»
 import LocalLaw.«甘肃省».«嘉峪关市».«条文补录1401»
+import LocalLaw.«甘肃省».«嘉峪关市».«条文补录1501»
 import LocalLaw.«甘肃省».«嘉峪关市».«条文补录201»
 import LocalLaw.«甘肃省».«嘉峪关市».«条文补录301»
 import LocalLaw.«甘肃省».«嘉峪关市».«条文补录401»
@@ -5929,6 +6257,7 @@ import LocalLaw.«甘肃省».«天水市».«条文补录1101»
 import LocalLaw.«甘肃省».«天水市».«条文补录1201»
 import LocalLaw.«甘肃省».«天水市».«条文补录1301»
 import LocalLaw.«甘肃省».«天水市».«条文补录1401»
+import LocalLaw.«甘肃省».«天水市».«条文补录1501»
 import LocalLaw.«甘肃省».«天水市».«条文补录301»
 import LocalLaw.«甘肃省».«天水市».«条文补录401»
 import LocalLaw.«甘肃省».«天水市».«条文补录501»
@@ -5947,6 +6276,7 @@ import LocalLaw.«甘肃省».«定西市».«条文补录1101»
 import LocalLaw.«甘肃省».«定西市».«条文补录1201»
 import LocalLaw.«甘肃省».«定西市».«条文补录1301»
 import LocalLaw.«甘肃省».«定西市».«条文补录1401»
+import LocalLaw.«甘肃省».«定西市».«条文补录1501»
 import LocalLaw.«甘肃省».«定西市».«条文补录301»
 import LocalLaw.«甘肃省».«定西市».«条文补录401»
 import LocalLaw.«甘肃省».«定西市».«条文补录501»
@@ -5965,6 +6295,7 @@ import LocalLaw.«甘肃省».«平凉市».«条文补录1101»
 import LocalLaw.«甘肃省».«平凉市».«条文补录1201»
 import LocalLaw.«甘肃省».«平凉市».«条文补录1301»
 import LocalLaw.«甘肃省».«平凉市».«条文补录1401»
+import LocalLaw.«甘肃省».«平凉市».«条文补录1501»
 import LocalLaw.«甘肃省».«平凉市».«条文补录201»
 import LocalLaw.«甘肃省».«平凉市».«条文补录301»
 import LocalLaw.«甘肃省».«平凉市».«条文补录401»
@@ -5984,6 +6315,7 @@ import LocalLaw.«甘肃省».«庆阳市».«条文补录1101»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录1201»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录1301»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录1401»
+import LocalLaw.«甘肃省».«庆阳市».«条文补录1501»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录201»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录301»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录401»
@@ -6002,6 +6334,7 @@ import LocalLaw.«甘肃省».«张掖市».«条文补录1101»
 import LocalLaw.«甘肃省».«张掖市».«条文补录1201»
 import LocalLaw.«甘肃省».«张掖市».«条文补录1301»
 import LocalLaw.«甘肃省».«张掖市».«条文补录1401»
+import LocalLaw.«甘肃省».«张掖市».«条文补录1501»
 import LocalLaw.«甘肃省».«张掖市».«条文补录301»
 import LocalLaw.«甘肃省».«张掖市».«条文补录401»
 import LocalLaw.«甘肃省».«张掖市».«条文补录501»
@@ -6020,6 +6353,7 @@ import LocalLaw.«甘肃省».«本级».«条文补录1101»
 import LocalLaw.«甘肃省».«本级».«条文补录1201»
 import LocalLaw.«甘肃省».«本级».«条文补录1301»
 import LocalLaw.«甘肃省».«本级».«条文补录1401»
+import LocalLaw.«甘肃省».«本级».«条文补录1501»
 import LocalLaw.«甘肃省».«本级».«条文补录301»
 import LocalLaw.«甘肃省».«本级».«条文补录302»
 import LocalLaw.«甘肃省».«本级».«条文补录401»
@@ -6051,6 +6385,7 @@ import LocalLaw.«甘肃省».«武威市».«条文补录1101»
 import LocalLaw.«甘肃省».«武威市».«条文补录1201»
 import LocalLaw.«甘肃省».«武威市».«条文补录1301»
 import LocalLaw.«甘肃省».«武威市».«条文补录1401»
+import LocalLaw.«甘肃省».«武威市».«条文补录1501»
 import LocalLaw.«甘肃省».«武威市».«条文补录301»
 import LocalLaw.«甘肃省».«武威市».«条文补录401»
 import LocalLaw.«甘肃省».«武威市».«条文补录501»
@@ -6083,6 +6418,7 @@ import LocalLaw.«甘肃省».«白银市».«条文补录1101»
 import LocalLaw.«甘肃省».«白银市».«条文补录1201»
 import LocalLaw.«甘肃省».«白银市».«条文补录1301»
 import LocalLaw.«甘肃省».«白银市».«条文补录1401»
+import LocalLaw.«甘肃省».«白银市».«条文补录1501»
 import LocalLaw.«甘肃省».«白银市».«条文补录301»
 import LocalLaw.«甘肃省».«白银市».«条文补录401»
 import LocalLaw.«甘肃省».«白银市».«条文补录601»
@@ -6100,6 +6436,7 @@ import LocalLaw.«甘肃省».«酒泉市».«条文补录1101»
 import LocalLaw.«甘肃省».«酒泉市».«条文补录1201»
 import LocalLaw.«甘肃省».«酒泉市».«条文补录1301»
 import LocalLaw.«甘肃省».«酒泉市».«条文补录1401»
+import LocalLaw.«甘肃省».«酒泉市».«条文补录1501»
 import LocalLaw.«甘肃省».«酒泉市».«条文补录301»
 import LocalLaw.«甘肃省».«酒泉市».«条文补录401»
 import LocalLaw.«甘肃省».«酒泉市».«条文补录501»
@@ -6118,6 +6455,7 @@ import LocalLaw.«甘肃省».«金昌市».«条文补录1101»
 import LocalLaw.«甘肃省».«金昌市».«条文补录1201»
 import LocalLaw.«甘肃省».«金昌市».«条文补录1301»
 import LocalLaw.«甘肃省».«金昌市».«条文补录1401»
+import LocalLaw.«甘肃省».«金昌市».«条文补录1501»
 import LocalLaw.«甘肃省».«金昌市».«条文补录201»
 import LocalLaw.«甘肃省».«金昌市».«条文补录301»
 import LocalLaw.«甘肃省».«金昌市».«条文补录401»
@@ -6136,6 +6474,7 @@ import LocalLaw.«甘肃省».«陇南市».«条文补录1101»
 import LocalLaw.«甘肃省».«陇南市».«条文补录1201»
 import LocalLaw.«甘肃省».«陇南市».«条文补录1301»
 import LocalLaw.«甘肃省».«陇南市».«条文补录1401»
+import LocalLaw.«甘肃省».«陇南市».«条文补录1501»
 import LocalLaw.«甘肃省».«陇南市».«条文补录201»
 import LocalLaw.«甘肃省».«陇南市».«条文补录301»
 import LocalLaw.«甘肃省».«陇南市».«条文补录401»
@@ -6156,6 +6495,7 @@ import LocalLaw.«福建省».«三明市».«条文补录1101»
 import LocalLaw.«福建省».«三明市».«条文补录1201»
 import LocalLaw.«福建省».«三明市».«条文补录1301»
 import LocalLaw.«福建省».«三明市».«条文补录1401»
+import LocalLaw.«福建省».«三明市».«条文补录1501»
 import LocalLaw.«福建省».«三明市».«条文补录301»
 import LocalLaw.«福建省».«三明市».«条文补录401»
 import LocalLaw.«福建省».«三明市».«条文补录501»
@@ -6174,6 +6514,7 @@ import LocalLaw.«福建省».«南平市».«条文补录1101»
 import LocalLaw.«福建省».«南平市».«条文补录1201»
 import LocalLaw.«福建省».«南平市».«条文补录1301»
 import LocalLaw.«福建省».«南平市».«条文补录1401»
+import LocalLaw.«福建省».«南平市».«条文补录1501»
 import LocalLaw.«福建省».«南平市».«条文补录301»
 import LocalLaw.«福建省».«南平市».«条文补录401»
 import LocalLaw.«福建省».«南平市».«条文补录501»
@@ -6192,6 +6533,7 @@ import LocalLaw.«福建省».«厦门市».«条文补录1101»
 import LocalLaw.«福建省».«厦门市».«条文补录1201»
 import LocalLaw.«福建省».«厦门市».«条文补录1301»
 import LocalLaw.«福建省».«厦门市».«条文补录1401»
+import LocalLaw.«福建省».«厦门市».«条文补录1501»
 import LocalLaw.«福建省».«厦门市».«条文补录201»
 import LocalLaw.«福建省».«厦门市».«条文补录301»
 import LocalLaw.«福建省».«厦门市».«条文补录401»
@@ -6211,6 +6553,7 @@ import LocalLaw.«福建省».«宁德市».«条文补录1101»
 import LocalLaw.«福建省».«宁德市».«条文补录1201»
 import LocalLaw.«福建省».«宁德市».«条文补录1301»
 import LocalLaw.«福建省».«宁德市».«条文补录1401»
+import LocalLaw.«福建省».«宁德市».«条文补录1501»
 import LocalLaw.«福建省».«宁德市».«条文补录301»
 import LocalLaw.«福建省».«宁德市».«条文补录401»
 import LocalLaw.«福建省».«宁德市».«条文补录501»
@@ -6233,6 +6576,7 @@ import LocalLaw.«福建省».«本级».«条文补录1201»
 import LocalLaw.«福建省».«本级».«条文补录1202»
 import LocalLaw.«福建省».«本级».«条文补录1301»
 import LocalLaw.«福建省».«本级».«条文补录1401»
+import LocalLaw.«福建省».«本级».«条文补录1501»
 import LocalLaw.«福建省».«本级».«条文补录201»
 import LocalLaw.«福建省».«本级».«条文补录301»
 import LocalLaw.«福建省».«本级».«条文补录302»
@@ -6270,6 +6614,7 @@ import LocalLaw.«福建省».«泉州市».«条文补录1101»
 import LocalLaw.«福建省».«泉州市».«条文补录1201»
 import LocalLaw.«福建省».«泉州市».«条文补录1301»
 import LocalLaw.«福建省».«泉州市».«条文补录1401»
+import LocalLaw.«福建省».«泉州市».«条文补录1501»
 import LocalLaw.«福建省».«泉州市».«条文补录301»
 import LocalLaw.«福建省».«泉州市».«条文补录401»
 import LocalLaw.«福建省».«泉州市».«条文补录501»
@@ -6288,6 +6633,7 @@ import LocalLaw.«福建省».«漳州市».«条文补录1101»
 import LocalLaw.«福建省».«漳州市».«条文补录1201»
 import LocalLaw.«福建省».«漳州市».«条文补录1301»
 import LocalLaw.«福建省».«漳州市».«条文补录1401»
+import LocalLaw.«福建省».«漳州市».«条文补录1501»
 import LocalLaw.«福建省».«漳州市».«条文补录301»
 import LocalLaw.«福建省».«漳州市».«条文补录401»
 import LocalLaw.«福建省».«漳州市».«条文补录501»
@@ -6306,6 +6652,7 @@ import LocalLaw.«福建省».«福州市».«条文补录1101»
 import LocalLaw.«福建省».«福州市».«条文补录1201»
 import LocalLaw.«福建省».«福州市».«条文补录1301»
 import LocalLaw.«福建省».«福州市».«条文补录1401»
+import LocalLaw.«福建省».«福州市».«条文补录1501»
 import LocalLaw.«福建省».«福州市».«条文补录301»
 import LocalLaw.«福建省».«福州市».«条文补录401»
 import LocalLaw.«福建省».«福州市».«条文补录501»
@@ -6326,6 +6673,7 @@ import LocalLaw.«福建省».«莆田市».«条文补录1101»
 import LocalLaw.«福建省».«莆田市».«条文补录1201»
 import LocalLaw.«福建省».«莆田市».«条文补录1301»
 import LocalLaw.«福建省».«莆田市».«条文补录1401»
+import LocalLaw.«福建省».«莆田市».«条文补录1501»
 import LocalLaw.«福建省».«莆田市».«条文补录301»
 import LocalLaw.«福建省».«莆田市».«条文补录401»
 import LocalLaw.«福建省».«莆田市».«条文补录501»
@@ -6344,6 +6692,7 @@ import LocalLaw.«福建省».«龙岩市».«条文补录1101»
 import LocalLaw.«福建省».«龙岩市».«条文补录1201»
 import LocalLaw.«福建省».«龙岩市».«条文补录1301»
 import LocalLaw.«福建省».«龙岩市».«条文补录1401»
+import LocalLaw.«福建省».«龙岩市».«条文补录1501»
 import LocalLaw.«福建省».«龙岩市».«条文补录301»
 import LocalLaw.«福建省».«龙岩市».«条文补录401»
 import LocalLaw.«福建省».«龙岩市».«条文补录501»
@@ -6363,6 +6712,7 @@ import LocalLaw.«西藏自治区».«山南市».«条文补录1101»
 import LocalLaw.«西藏自治区».«山南市».«条文补录1201»
 import LocalLaw.«西藏自治区».«山南市».«条文补录1301»
 import LocalLaw.«西藏自治区».«山南市».«条文补录1401»
+import LocalLaw.«西藏自治区».«山南市».«条文补录1501»
 import LocalLaw.«西藏自治区».«山南市».«条文补录301»
 import LocalLaw.«西藏自治区».«山南市».«条文补录401»
 import LocalLaw.«西藏自治区».«山南市».«条文补录501»
@@ -6381,6 +6731,7 @@ import LocalLaw.«西藏自治区».«拉萨市».«条文补录1101»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录1201»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录1301»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录1401»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录1501»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录201»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录301»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录401»
@@ -6399,6 +6750,7 @@ import LocalLaw.«西藏自治区».«日喀则市».«条文补录1101»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录1201»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录1301»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录1401»
+import LocalLaw.«西藏自治区».«日喀则市».«条文补录1501»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录301»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录401»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录501»
@@ -6416,6 +6768,7 @@ import LocalLaw.«西藏自治区».«昌都市».«条文补录1101»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1201»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1301»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1401»
+import LocalLaw.«西藏自治区».«昌都市».«条文补录1501»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录301»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录401»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录501»
@@ -6433,6 +6786,7 @@ import LocalLaw.«西藏自治区».«本级».«条文补录1101»
 import LocalLaw.«西藏自治区».«本级».«条文补录1201»
 import LocalLaw.«西藏自治区».«本级».«条文补录1301»
 import LocalLaw.«西藏自治区».«本级».«条文补录1401»
+import LocalLaw.«西藏自治区».«本级».«条文补录1501»
 import LocalLaw.«西藏自治区».«本级».«条文补录301»
 import LocalLaw.«西藏自治区».«本级».«条文补录401»
 import LocalLaw.«西藏自治区».«本级».«条文补录402»
@@ -6459,6 +6813,7 @@ import LocalLaw.«西藏自治区».«林芝市».«条文补录1101»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录1201»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录1301»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录1401»
+import LocalLaw.«西藏自治区».«林芝市».«条文补录1501»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录301»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录401»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录501»
@@ -6476,6 +6831,7 @@ import LocalLaw.«西藏自治区».«那曲市».«条文补录1101»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录1201»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录1301»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录1401»
+import LocalLaw.«西藏自治区».«那曲市».«条文补录1501»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录301»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录401»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录501»
@@ -6494,6 +6850,7 @@ import LocalLaw.«贵州省».«六盘水市».«条文补录101»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1201»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1301»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1401»
+import LocalLaw.«贵州省».«六盘水市».«条文补录1501»
 import LocalLaw.«贵州省».«六盘水市».«条文补录301»
 import LocalLaw.«贵州省».«六盘水市».«条文补录401»
 import LocalLaw.«贵州省».«六盘水市».«条文补录501»
@@ -6512,6 +6869,7 @@ import LocalLaw.«贵州省».«安顺市».«条文补录1101»
 import LocalLaw.«贵州省».«安顺市».«条文补录1201»
 import LocalLaw.«贵州省».«安顺市».«条文补录1301»
 import LocalLaw.«贵州省».«安顺市».«条文补录1401»
+import LocalLaw.«贵州省».«安顺市».«条文补录1501»
 import LocalLaw.«贵州省».«安顺市».«条文补录301»
 import LocalLaw.«贵州省».«安顺市».«条文补录401»
 import LocalLaw.«贵州省».«安顺市».«条文补录501»
@@ -6535,6 +6893,8 @@ import LocalLaw.«贵州省».«本级».«条文补录1202»
 import LocalLaw.«贵州省».«本级».«条文补录1301»
 import LocalLaw.«贵州省».«本级».«条文补录1302»
 import LocalLaw.«贵州省».«本级».«条文补录1401»
+import LocalLaw.«贵州省».«本级».«条文补录1501»
+import LocalLaw.«贵州省».«本级».«条文补录1502»
 import LocalLaw.«贵州省».«本级».«条文补录201»
 import LocalLaw.«贵州省».«本级».«条文补录301»
 import LocalLaw.«贵州省».«本级».«条文补录302»
@@ -6567,6 +6927,7 @@ import LocalLaw.«贵州省».«毕节市».«条文补录1101»
 import LocalLaw.«贵州省».«毕节市».«条文补录1201»
 import LocalLaw.«贵州省».«毕节市».«条文补录1301»
 import LocalLaw.«贵州省».«毕节市».«条文补录1401»
+import LocalLaw.«贵州省».«毕节市».«条文补录1501»
 import LocalLaw.«贵州省».«毕节市».«条文补录201»
 import LocalLaw.«贵州省».«毕节市».«条文补录301»
 import LocalLaw.«贵州省».«毕节市».«条文补录401»
@@ -6587,6 +6948,7 @@ import LocalLaw.«贵州省».«贵阳市».«条文补录1101»
 import LocalLaw.«贵州省».«贵阳市».«条文补录1201»
 import LocalLaw.«贵州省».«贵阳市».«条文补录1301»
 import LocalLaw.«贵州省».«贵阳市».«条文补录1401»
+import LocalLaw.«贵州省».«贵阳市».«条文补录1501»
 import LocalLaw.«贵州省».«贵阳市».«条文补录301»
 import LocalLaw.«贵州省».«贵阳市».«条文补录302»
 import LocalLaw.«贵州省».«贵阳市».«条文补录401»
@@ -6607,6 +6969,7 @@ import LocalLaw.«贵州省».«遵义市».«条文补录1101»
 import LocalLaw.«贵州省».«遵义市».«条文补录1201»
 import LocalLaw.«贵州省».«遵义市».«条文补录1301»
 import LocalLaw.«贵州省».«遵义市».«条文补录1401»
+import LocalLaw.«贵州省».«遵义市».«条文补录1501»
 import LocalLaw.«贵州省».«遵义市».«条文补录301»
 import LocalLaw.«贵州省».«遵义市».«条文补录401»
 import LocalLaw.«贵州省».«遵义市».«条文补录501»
@@ -6625,6 +6988,7 @@ import LocalLaw.«贵州省».«铜仁市».«条文补录1101»
 import LocalLaw.«贵州省».«铜仁市».«条文补录1201»
 import LocalLaw.«贵州省».«铜仁市».«条文补录1301»
 import LocalLaw.«贵州省».«铜仁市».«条文补录1401»
+import LocalLaw.«贵州省».«铜仁市».«条文补录1501»
 import LocalLaw.«贵州省».«铜仁市».«条文补录301»
 import LocalLaw.«贵州省».«铜仁市».«条文补录401»
 import LocalLaw.«贵州省».«铜仁市».«条文补录501»
@@ -6676,6 +7040,7 @@ import LocalLaw.«辽宁省».«丹东市».«条文补录1101»
 import LocalLaw.«辽宁省».«丹东市».«条文补录1201»
 import LocalLaw.«辽宁省».«丹东市».«条文补录1301»
 import LocalLaw.«辽宁省».«丹东市».«条文补录1401»
+import LocalLaw.«辽宁省».«丹东市».«条文补录1501»
 import LocalLaw.«辽宁省».«丹东市».«条文补录301»
 import LocalLaw.«辽宁省».«丹东市».«条文补录401»
 import LocalLaw.«辽宁省».«丹东市».«条文补录501»
@@ -6697,6 +7062,7 @@ import LocalLaw.«辽宁省».«大连市».«条文补录1101»
 import LocalLaw.«辽宁省».«大连市».«条文补录1201»
 import LocalLaw.«辽宁省».«大连市».«条文补录1301»
 import LocalLaw.«辽宁省».«大连市».«条文补录1401»
+import LocalLaw.«辽宁省».«大连市».«条文补录1501»
 import LocalLaw.«辽宁省».«大连市».«条文补录201»
 import LocalLaw.«辽宁省».«大连市».«条文补录301»
 import LocalLaw.«辽宁省».«大连市».«条文补录401»
@@ -6718,6 +7084,7 @@ import LocalLaw.«辽宁省».«抚顺市».«条文补录1101»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录1201»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录1301»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录1401»
+import LocalLaw.«辽宁省».«抚顺市».«条文补录1501»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录301»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录401»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录501»
@@ -6736,6 +7103,7 @@ import LocalLaw.«辽宁省».«朝阳市».«条文补录1101»
 import LocalLaw.«辽宁省».«朝阳市».«条文补录1201»
 import LocalLaw.«辽宁省».«朝阳市».«条文补录1301»
 import LocalLaw.«辽宁省».«朝阳市».«条文补录1401»
+import LocalLaw.«辽宁省».«朝阳市».«条文补录1501»
 import LocalLaw.«辽宁省».«朝阳市».«条文补录301»
 import LocalLaw.«辽宁省».«朝阳市».«条文补录401»
 import LocalLaw.«辽宁省».«朝阳市».«条文补录501»
@@ -6754,6 +7122,7 @@ import LocalLaw.«辽宁省».«本溪市».«条文补录1101»
 import LocalLaw.«辽宁省».«本溪市».«条文补录1201»
 import LocalLaw.«辽宁省».«本溪市».«条文补录1301»
 import LocalLaw.«辽宁省».«本溪市».«条文补录1401»
+import LocalLaw.«辽宁省».«本溪市».«条文补录1501»
 import LocalLaw.«辽宁省».«本溪市».«条文补录301»
 import LocalLaw.«辽宁省».«本溪市».«条文补录401»
 import LocalLaw.«辽宁省».«本溪市».«条文补录501»
@@ -6773,6 +7142,7 @@ import LocalLaw.«辽宁省».«本级».«条文补录1201»
 import LocalLaw.«辽宁省».«本级».«条文补录1202»
 import LocalLaw.«辽宁省».«本级».«条文补录1301»
 import LocalLaw.«辽宁省».«本级».«条文补录1401»
+import LocalLaw.«辽宁省».«本级».«条文补录1501»
 import LocalLaw.«辽宁省».«本级».«条文补录201»
 import LocalLaw.«辽宁省».«本级».«条文补录301»
 import LocalLaw.«辽宁省».«本级».«条文补录302»
@@ -6808,6 +7178,7 @@ import LocalLaw.«辽宁省».«沈阳市».«条文补录1101»
 import LocalLaw.«辽宁省».«沈阳市».«条文补录1201»
 import LocalLaw.«辽宁省».«沈阳市».«条文补录1301»
 import LocalLaw.«辽宁省».«沈阳市».«条文补录1401»
+import LocalLaw.«辽宁省».«沈阳市».«条文补录1501»
 import LocalLaw.«辽宁省».«沈阳市».«条文补录301»
 import LocalLaw.«辽宁省».«沈阳市».«条文补录401»
 import LocalLaw.«辽宁省».«沈阳市».«条文补录501»
@@ -6828,6 +7199,7 @@ import LocalLaw.«辽宁省».«盘锦市».«条文补录1101»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录1201»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录1301»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录1401»
+import LocalLaw.«辽宁省».«盘锦市».«条文补录1501»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录301»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录401»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录501»
@@ -6845,6 +7217,7 @@ import LocalLaw.«辽宁省».«营口市».«条文补录1101»
 import LocalLaw.«辽宁省».«营口市».«条文补录1201»
 import LocalLaw.«辽宁省».«营口市».«条文补录1301»
 import LocalLaw.«辽宁省».«营口市».«条文补录1401»
+import LocalLaw.«辽宁省».«营口市».«条文补录1501»
 import LocalLaw.«辽宁省».«营口市».«条文补录301»
 import LocalLaw.«辽宁省».«营口市».«条文补录401»
 import LocalLaw.«辽宁省».«营口市».«条文补录501»
@@ -6862,6 +7235,7 @@ import LocalLaw.«辽宁省».«葫芦岛市».«条文补录1101»
 import LocalLaw.«辽宁省».«葫芦岛市».«条文补录1201»
 import LocalLaw.«辽宁省».«葫芦岛市».«条文补录1301»
 import LocalLaw.«辽宁省».«葫芦岛市».«条文补录1401»
+import LocalLaw.«辽宁省».«葫芦岛市».«条文补录1501»
 import LocalLaw.«辽宁省».«葫芦岛市».«条文补录301»
 import LocalLaw.«辽宁省».«葫芦岛市».«条文补录401»
 import LocalLaw.«辽宁省».«葫芦岛市».«条文补录501»
@@ -6879,6 +7253,7 @@ import LocalLaw.«辽宁省».«辽阳市».«条文补录1101»
 import LocalLaw.«辽宁省».«辽阳市».«条文补录1201»
 import LocalLaw.«辽宁省».«辽阳市».«条文补录1301»
 import LocalLaw.«辽宁省».«辽阳市».«条文补录1401»
+import LocalLaw.«辽宁省».«辽阳市».«条文补录1501»
 import LocalLaw.«辽宁省».«辽阳市».«条文补录301»
 import LocalLaw.«辽宁省».«辽阳市».«条文补录401»
 import LocalLaw.«辽宁省».«辽阳市».«条文补录501»
@@ -6897,6 +7272,7 @@ import LocalLaw.«辽宁省».«铁岭市».«条文补录1101»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录1201»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录1301»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录1401»
+import LocalLaw.«辽宁省».«铁岭市».«条文补录1501»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录201»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录301»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录401»
@@ -6917,6 +7293,7 @@ import LocalLaw.«辽宁省».«锦州市».«条文补录1101»
 import LocalLaw.«辽宁省».«锦州市».«条文补录1201»
 import LocalLaw.«辽宁省».«锦州市».«条文补录1301»
 import LocalLaw.«辽宁省».«锦州市».«条文补录1401»
+import LocalLaw.«辽宁省».«锦州市».«条文补录1501»
 import LocalLaw.«辽宁省».«锦州市».«条文补录301»
 import LocalLaw.«辽宁省».«锦州市».«条文补录401»
 import LocalLaw.«辽宁省».«锦州市».«条文补录501»
@@ -6936,6 +7313,7 @@ import LocalLaw.«辽宁省».«阜新市».«条文补录1101»
 import LocalLaw.«辽宁省».«阜新市».«条文补录1201»
 import LocalLaw.«辽宁省».«阜新市».«条文补录1301»
 import LocalLaw.«辽宁省».«阜新市».«条文补录1401»
+import LocalLaw.«辽宁省».«阜新市».«条文补录1501»
 import LocalLaw.«辽宁省».«阜新市».«条文补录301»
 import LocalLaw.«辽宁省».«阜新市».«条文补录401»
 import LocalLaw.«辽宁省».«阜新市».«条文补录501»
@@ -6953,6 +7331,7 @@ import LocalLaw.«辽宁省».«鞍山市».«条文补录1101»
 import LocalLaw.«辽宁省».«鞍山市».«条文补录1201»
 import LocalLaw.«辽宁省».«鞍山市».«条文补录1301»
 import LocalLaw.«辽宁省».«鞍山市».«条文补录1401»
+import LocalLaw.«辽宁省».«鞍山市».«条文补录1501»
 import LocalLaw.«辽宁省».«鞍山市».«条文补录301»
 import LocalLaw.«辽宁省».«鞍山市».«条文补录401»
 import LocalLaw.«辽宁省».«鞍山市».«条文补录501»
@@ -6979,6 +7358,8 @@ import LocalLaw.«重庆市».«本级».«条文补录1202»
 import LocalLaw.«重庆市».«本级».«条文补录1301»
 import LocalLaw.«重庆市».«本级».«条文补录1302»
 import LocalLaw.«重庆市».«本级».«条文补录1401»
+import LocalLaw.«重庆市».«本级».«条文补录1501»
+import LocalLaw.«重庆市».«本级».«条文补录1502»
 import LocalLaw.«重庆市».«本级».«条文补录201»
 import LocalLaw.«重庆市».«本级».«条文补录301»
 import LocalLaw.«重庆市».«本级».«条文补录302»
@@ -7040,6 +7421,7 @@ import LocalLaw.«陕西省».«咸阳市».«条文补录1101»
 import LocalLaw.«陕西省».«咸阳市».«条文补录1201»
 import LocalLaw.«陕西省».«咸阳市».«条文补录1301»
 import LocalLaw.«陕西省».«咸阳市».«条文补录1401»
+import LocalLaw.«陕西省».«咸阳市».«条文补录1501»
 import LocalLaw.«陕西省».«咸阳市».«条文补录301»
 import LocalLaw.«陕西省».«咸阳市».«条文补录401»
 import LocalLaw.«陕西省».«咸阳市».«条文补录501»
@@ -7058,6 +7440,7 @@ import LocalLaw.«陕西省».«商洛市».«条文补录1101»
 import LocalLaw.«陕西省».«商洛市».«条文补录1201»
 import LocalLaw.«陕西省».«商洛市».«条文补录1301»
 import LocalLaw.«陕西省».«商洛市».«条文补录1401»
+import LocalLaw.«陕西省».«商洛市».«条文补录1501»
 import LocalLaw.«陕西省».«商洛市».«条文补录201»
 import LocalLaw.«陕西省».«商洛市».«条文补录301»
 import LocalLaw.«陕西省».«商洛市».«条文补录401»
@@ -7077,6 +7460,7 @@ import LocalLaw.«陕西省».«安康市».«条文补录1101»
 import LocalLaw.«陕西省».«安康市».«条文补录1201»
 import LocalLaw.«陕西省».«安康市».«条文补录1301»
 import LocalLaw.«陕西省».«安康市».«条文补录1401»
+import LocalLaw.«陕西省».«安康市».«条文补录1501»
 import LocalLaw.«陕西省».«安康市».«条文补录201»
 import LocalLaw.«陕西省».«安康市».«条文补录301»
 import LocalLaw.«陕西省».«安康市».«条文补录401»
@@ -7096,6 +7480,7 @@ import LocalLaw.«陕西省».«宝鸡市».«条文补录1101»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录1201»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录1301»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录1401»
+import LocalLaw.«陕西省».«宝鸡市».«条文补录1501»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录301»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录401»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录501»
@@ -7114,6 +7499,7 @@ import LocalLaw.«陕西省».«延安市».«条文补录1101»
 import LocalLaw.«陕西省».«延安市».«条文补录1201»
 import LocalLaw.«陕西省».«延安市».«条文补录1301»
 import LocalLaw.«陕西省».«延安市».«条文补录1401»
+import LocalLaw.«陕西省».«延安市».«条文补录1501»
 import LocalLaw.«陕西省».«延安市».«条文补录301»
 import LocalLaw.«陕西省».«延安市».«条文补录401»
 import LocalLaw.«陕西省».«延安市».«条文补录501»
@@ -7137,6 +7523,7 @@ import LocalLaw.«陕西省».«本级».«条文补录1202»
 import LocalLaw.«陕西省».«本级».«条文补录1301»
 import LocalLaw.«陕西省».«本级».«条文补录1302»
 import LocalLaw.«陕西省».«本级».«条文补录1401»
+import LocalLaw.«陕西省».«本级».«条文补录1501»
 import LocalLaw.«陕西省».«本级».«条文补录201»
 import LocalLaw.«陕西省».«本级».«条文补录301»
 import LocalLaw.«陕西省».«本级».«条文补录302»
@@ -7167,6 +7554,7 @@ import LocalLaw.«陕西省».«榆林市».«条文补录1101»
 import LocalLaw.«陕西省».«榆林市».«条文补录1201»
 import LocalLaw.«陕西省».«榆林市».«条文补录1301»
 import LocalLaw.«陕西省».«榆林市».«条文补录1401»
+import LocalLaw.«陕西省».«榆林市».«条文补录1501»
 import LocalLaw.«陕西省».«榆林市».«条文补录301»
 import LocalLaw.«陕西省».«榆林市».«条文补录401»
 import LocalLaw.«陕西省».«榆林市».«条文补录501»
@@ -7185,6 +7573,7 @@ import LocalLaw.«陕西省».«汉中市».«条文补录1101»
 import LocalLaw.«陕西省».«汉中市».«条文补录1201»
 import LocalLaw.«陕西省».«汉中市».«条文补录1301»
 import LocalLaw.«陕西省».«汉中市».«条文补录1401»
+import LocalLaw.«陕西省».«汉中市».«条文补录1501»
 import LocalLaw.«陕西省».«汉中市».«条文补录201»
 import LocalLaw.«陕西省».«汉中市».«条文补录301»
 import LocalLaw.«陕西省».«汉中市».«条文补录401»
@@ -7204,6 +7593,7 @@ import LocalLaw.«陕西省».«渭南市».«条文补录1101»
 import LocalLaw.«陕西省».«渭南市».«条文补录1201»
 import LocalLaw.«陕西省».«渭南市».«条文补录1301»
 import LocalLaw.«陕西省».«渭南市».«条文补录1401»
+import LocalLaw.«陕西省».«渭南市».«条文补录1501»
 import LocalLaw.«陕西省».«渭南市».«条文补录301»
 import LocalLaw.«陕西省».«渭南市».«条文补录401»
 import LocalLaw.«陕西省».«渭南市».«条文补录501»
@@ -7223,6 +7613,7 @@ import LocalLaw.«陕西省».«西安市».«条文补录1101»
 import LocalLaw.«陕西省».«西安市».«条文补录1201»
 import LocalLaw.«陕西省».«西安市».«条文补录1301»
 import LocalLaw.«陕西省».«西安市».«条文补录1401»
+import LocalLaw.«陕西省».«西安市».«条文补录1501»
 import LocalLaw.«陕西省».«西安市».«条文补录201»
 import LocalLaw.«陕西省».«西安市».«条文补录301»
 import LocalLaw.«陕西省».«西安市».«条文补录302»
@@ -7245,6 +7636,7 @@ import LocalLaw.«陕西省».«铜川市».«条文补录1101»
 import LocalLaw.«陕西省».«铜川市».«条文补录1201»
 import LocalLaw.«陕西省».«铜川市».«条文补录1301»
 import LocalLaw.«陕西省».«铜川市».«条文补录1401»
+import LocalLaw.«陕西省».«铜川市».«条文补录1501»
 import LocalLaw.«陕西省».«铜川市».«条文补录301»
 import LocalLaw.«陕西省».«铜川市».«条文补录401»
 import LocalLaw.«陕西省».«铜川市».«条文补录501»
@@ -7263,6 +7655,7 @@ import LocalLaw.«青海省».«本级».«条文补录1101»
 import LocalLaw.«青海省».«本级».«条文补录1201»
 import LocalLaw.«青海省».«本级».«条文补录1301»
 import LocalLaw.«青海省».«本级».«条文补录1401»
+import LocalLaw.«青海省».«本级».«条文补录1501»
 import LocalLaw.«青海省».«本级».«条文补录201»
 import LocalLaw.«青海省».«本级».«条文补录301»
 import LocalLaw.«青海省».«本级».«条文补录302»
@@ -7300,6 +7693,7 @@ import LocalLaw.«青海省».«海东市».«条文补录1101»
 import LocalLaw.«青海省».«海东市».«条文补录1201»
 import LocalLaw.«青海省».«海东市».«条文补录1301»
 import LocalLaw.«青海省».«海东市».«条文补录1401»
+import LocalLaw.«青海省».«海东市».«条文补录1501»
 import LocalLaw.«青海省».«海东市».«条文补录301»
 import LocalLaw.«青海省».«海东市».«条文补录401»
 import LocalLaw.«青海省».«海东市».«条文补录501»
@@ -7318,6 +7712,7 @@ import LocalLaw.«青海省».«海北藏族自治州».«条文补录101»
 import LocalLaw.«青海省».«海北藏族自治州».«条文补录1101»
 import LocalLaw.«青海省».«海北藏族自治州».«条文补录1201»
 import LocalLaw.«青海省».«海北藏族自治州».«条文补录1301»
+import LocalLaw.«青海省».«海北藏族自治州».«条文补录1501»
 import LocalLaw.«青海省».«海北藏族自治州».«条文补录301»
 import LocalLaw.«青海省».«海北藏族自治州».«条文补录401»
 import LocalLaw.«青海省».«海北藏族自治州».«条文补录501»
@@ -7334,6 +7729,7 @@ import LocalLaw.«青海省».«海南藏族自治州».«条文补录101»
 import LocalLaw.«青海省».«海南藏族自治州».«条文补录1101»
 import LocalLaw.«青海省».«海南藏族自治州».«条文补录1201»
 import LocalLaw.«青海省».«海南藏族自治州».«条文补录1401»
+import LocalLaw.«青海省».«海南藏族自治州».«条文补录1501»
 import LocalLaw.«青海省».«海南藏族自治州».«条文补录401»
 import LocalLaw.«青海省».«海南藏族自治州».«条文补录501»
 import LocalLaw.«青海省».«海南藏族自治州».«条文补录601»
@@ -7349,6 +7745,7 @@ import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录1
 import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录1101»
 import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录1201»
 import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录1401»
+import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录1501»
 import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录301»
 import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录401»
 import LocalLaw.«青海省».«海西蒙古族藏族自治州».«条文补录501»
@@ -7387,6 +7784,7 @@ import LocalLaw.«青海省».«西宁市».«条文补录1101»
 import LocalLaw.«青海省».«西宁市».«条文补录1201»
 import LocalLaw.«青海省».«西宁市».«条文补录1301»
 import LocalLaw.«青海省».«西宁市».«条文补录1401»
+import LocalLaw.«青海省».«西宁市».«条文补录1501»
 import LocalLaw.«青海省».«西宁市».«条文补录301»
 import LocalLaw.«青海省».«西宁市».«条文补录401»
 import LocalLaw.«青海省».«西宁市».«条文补录501»
@@ -7403,6 +7801,7 @@ import LocalLaw.«青海省».«黄南藏族自治州».«条文补录1001»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录101»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录1101»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录1201»
+import LocalLaw.«青海省».«黄南藏族自治州».«条文补录1501»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录301»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录401»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录501»
@@ -7426,6 +7825,7 @@ import LocalLaw.«黑龙江省».«七台河市».«条文补录1101»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1201»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1301»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1401»
+import LocalLaw.«黑龙江省».«七台河市».«条文补录1501»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录301»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录401»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录501»
@@ -7443,6 +7843,7 @@ import LocalLaw.«黑龙江省».«伊春市».«条文补录1101»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录1201»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录1301»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录1401»
+import LocalLaw.«黑龙江省».«伊春市».«条文补录1501»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录301»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录401»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录501»
@@ -7461,6 +7862,7 @@ import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1101»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1201»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1301»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1401»
+import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1501»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录301»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录401»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录501»
@@ -7477,6 +7879,7 @@ import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1101»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1201»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1301»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1401»
+import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1501»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录301»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录401»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录501»
@@ -7496,6 +7899,7 @@ import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1101»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1201»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1301»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1401»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1501»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录301»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录401»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录501»
@@ -7515,6 +7919,7 @@ import LocalLaw.«黑龙江省».«大庆市».«条文补录1101»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1201»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1301»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1401»
+import LocalLaw.«黑龙江省».«大庆市».«条文补录1501»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录301»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录401»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录501»
@@ -7533,6 +7938,7 @@ import LocalLaw.«黑龙江省».«本级».«条文补录1101»
 import LocalLaw.«黑龙江省».«本级».«条文补录1201»
 import LocalLaw.«黑龙江省».«本级».«条文补录1301»
 import LocalLaw.«黑龙江省».«本级».«条文补录1401»
+import LocalLaw.«黑龙江省».«本级».«条文补录1501»
 import LocalLaw.«黑龙江省».«本级».«条文补录201»
 import LocalLaw.«黑龙江省».«本级».«条文补录301»
 import LocalLaw.«黑龙江省».«本级».«条文补录302»
@@ -7569,6 +7975,7 @@ import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1101»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1201»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1301»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1401»
+import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1501»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录301»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录401»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录501»
@@ -7585,6 +7992,7 @@ import LocalLaw.«黑龙江省».«绥化市».«条文补录1101»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录1201»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录1301»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录1401»
+import LocalLaw.«黑龙江省».«绥化市».«条文补录1501»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录301»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录401»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录501»
@@ -7603,6 +8011,7 @@ import LocalLaw.«黑龙江省».«鸡西市».«条文补录1101»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1201»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1301»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1401»
+import LocalLaw.«黑龙江省».«鸡西市».«条文补录1501»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录301»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录401»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录501»
@@ -7620,6 +8029,7 @@ import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1101»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1201»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1301»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1401»
+import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1501»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录301»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录401»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录501»
@@ -7637,6 +8047,7 @@ import LocalLaw.«黑龙江省».«黑河市».«条文补录1101»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录1201»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录1301»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录1401»
+import LocalLaw.«黑龙江省».«黑河市».«条文补录1501»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录301»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录401»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录501»
@@ -7654,6 +8065,7 @@ import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1101»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1201»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1301»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1401»
+import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1501»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录201»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录301»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录401»
