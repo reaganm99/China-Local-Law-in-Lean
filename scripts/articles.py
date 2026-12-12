@@ -1,0 +1,183 @@
+"""按国家库版本、条号读取原文，生成可复核的补录模型。"""
+import csv
+import hashlib
+import json
+import re
+from datetime import date, timedelta
+from pathlib import Path
+from functools import lru_cache
+
+from index import LABEL, ORDERED, cn, ROOT
+from texts import dest, id_of
+from numeric import FINE, DAYS, ANCHOR, value
+
+PREFIX = '条文补录'
+MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
+OPEN = re.compile(r'^(?:本条例|本办法|本规定|本规则)自(\d{4})年(\d{1,2})月(\d{1,2})日起施行。$')
+ANY = re.compile(r'(?:有下列情形之一|有下列行为之一)[^。；：]{0,80}：$')
+BAN = re.compile(r'(?:禁止[^。；：]{0,32}下列行为|不得有下列行为|禁止下列[^。；：]{1,20}行为)：$')
+ALL = re.compile(r'(?:应当|必须)(?:同时)?(?:具备|符合|满足)下列条件：$')
+
+
+@lru_cache(maxsize=64)
+def read_law(p, c, title, uid, total):
+    data = dest(p,c,title).read_bytes()
+    if id_of(data) != uid:
+        raise ValueError((title, '国家库版本不一致'))
+    raw = data.decode()
+    header = re.search(r'^office: "([^"]+)"', raw, re.M)
+    if not header:
+        raise ValueError(title)
+    office = header[1].strip().replace('人大常委会', '人民代表大会常务委员会')
+    marks = list(LABEL.finditer(raw))
+    if not total or [ORDERED.get(''.join(x[1].split())) for x in marks] != list(range(1,total+1)):
+        raise ValueError((title, '条号不连续'))
+    return office, raw, marks
+
+
+def article(raw, marks, k):
+    start, end = marks[k-1].end(), marks[k].start() if k<len(marks) else len(raw)
+    block = re.split(r'(?m)^[\s#>*]*第[零一二三四五六七八九十百]+[编章节]',raw[start:end])[0]
+    lines = [s.strip(' \t\u3000\ufeff\u200b#>*') for s in block.splitlines()]
+    return '第'+cn(k)+'条　'+'\n'.join(filter(None,lines))
+
+
+def choose(text, eff, last):
+    body = text.split('　',1)[1]
+    plain = re.sub(r'[\s\u200b\ufeff]', '', body)
+    if not plain.endswith('。') or len(plain)>1250 or any(w in body for w in ['/-','-/','http','```','\ufffd']):
+        return
+    if last:
+        m = OPEN.fullmatch(plain)
+        if m and eff and date(*map(int,m.groups())).isoformat()==eff:
+            return ['施行日',plain,[int(eff.replace('-',''))]]
+        return
+    marks = list(MARKER.finditer(plain))
+    if 2<=len(marks)<=12 and [ORDERED.get(m[1]) for m in marks]==list(range(1,len(marks)+1)):
+        head = plain[:marks[0].start()]
+        first = re.split(r'[。；]', head)[-1]
+        if (head.count('：')==1 and not re.search(r'除外|另有规定|但是|下列条件之一',plain)
+                and all(plain[m.start()-1]=='；' for m in marks[1:])
+                and plain[marks[0].end():].count('。')==1):
+            for kind, pattern in [('禁止行为',BAN),('任一情形',ANY),('全部条件',ALL)]:
+                if pattern.search(first):
+                    return [kind,first.strip('*'),[len(marks)]]
+    for m in FINE.finditer(plain):
+        lo, hi = value(m[1]), value(m[2])
+        if 0<lo<hi<=10**9 and plain.count(m[0])==1:
+            return ['罚款区间',m[0],[lo,hi]]
+    for m in DAYS.finditer(plain):
+        days = value(m[1])
+        if not 1<=days<=365:
+            continue
+        before = plain[:m.start()]
+        anchor = ANCHOR.search(before)
+        if anchor and ('之日起' in anchor[0][:-3] or '届满前' in anchor[0]):
+            continue
+        if not anchor and not before.endswith(('之日起','之日后','后','后的','日起的','应当在','应在','并在','应当于','并于')):
+            continue
+        q = (anchor[0] if anchor else '')+m[0]
+        if plain.count(q)==1:
+            return ['工作日' if m[2] else '日',q,[days]]
+
+
+INTRO = '''import LocalLaw.Numeric
+import LocalLaw.Calendar
+
+/- 原文以每段的国家库版本 ID 为准。每条只检验标明的片段。
+列举项 x1、x2 … 依照原文（一）（二）… 顺序。调用方先核对适用范围、例外和各项事实。
+禁止行为与任一情形只判断是否命中至少一项。全部条件只判断是否同时满足各项。
+罚款按分核对已选区间，按单位计罚时输入单价。日数按原文单位计算余量，不推断起算或顺延。
+施行日只比较公历日期，不推断其后的效力。各模型均待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.Numeric
+
+'''
+
+
+def render(tag, kind, vals):
+    f = 'check_' + tag
+    th = 'rule_' + tag
+    if kind == '施行日':
+        start, = vals
+        prev = (date(start//10000, start//100%100, start%100)-timedelta(days=1)).strftime('%Y%m%d')
+        return f'''def {f} := reached {start}
+theorem {th} (d : Nat) (h : {f} d) (later : Nat) (le : d ≤ later) :
+    {f} later := reached_later h le
+example : ¬ {f} {prev} ∧ {f} {start} := by
+  unfold {f} reached
+  decide'''
+    if kind == '罚款区间':
+        lo, hi = (v*100 for v in vals)
+        return f'''def {f} := inBand {lo} {hi}
+theorem {th} (fen : Nat) :
+    {f} fen = true ↔ {lo} ≤ fen ∧ fen - {lo} ≤ {hi-lo} :=
+  offset_iff {lo} {hi} fen (by decide)
+example : ({f} {lo-1}, {f} {lo}, {f} {hi}, {f} {hi+1}) =
+    (false, true, true, false) := by decide'''
+    n, = vals
+    if kind in ('日','工作日'):
+        unit, wrong = ('.day','.workday') if kind=='日' else ('.workday','.day')
+        return f'''def {f} := remaining {unit} {n}
+theorem {th} (used : Nat) :
+    (∃ r : Int, {f} {unit} used = some r ∧ 0 ≤ r) ↔ used ≤ {n} :=
+  remaining_iff {unit} {n} used
+example : ({f} {unit} {n-1}, {f} {unit} {n}, {f} {unit} {n+1}, {f} {wrong} {n}) =
+    (some 1, some 0, some (-1), none) := by decide'''
+    if kind not in ('任一情形','禁止行为','全部条件') or not 2<=n<=12:
+        raise ValueError(kind)
+    all_of = kind=='全部条件'
+    xs = ['x'+str(i) for i in range(1,n+1)]
+    params = ' '.join(xs)
+    expr = (' && ' if all_of else ' || ').join(xs)
+    target = 'true' if all_of else 'false'
+    claim = ' ∧ '.join(x+' = '+target for x in xs)
+    first = ' '.join([target]*n)
+    last = ' '.join([target]*(n-1)+['false' if all_of else 'true'])
+    leading = ' '.join(['false' if all_of else 'true']+[target]*(n-1))
+    assoc = ', and_assoc' if n > 2 else ''
+    expected = 'true, false, false' if all_of else 'false, true, true'
+    return f'''def {f} ({params} : Bool) : Bool := {expr}
+theorem {th} ({params} : Bool) :
+    {f} {params} = {target} ↔ {claim} := by
+  simp [{f}{assoc}]
+example : ({f} {first}, {f} {last}, {f} {leading}) =
+    ({expected}) := by decide'''
+
+
+def generate(file, city, inv, ids, names, out, imports, module):
+    prov = file.parts[1]
+    records = json.loads(file.read_text())
+    path = file.with_suffix('.lean')
+    code = [INTRO]
+    line = INTRO.count('\n')+1
+    if not records:
+        raise ValueError(file)
+    for uid, k, kind, quote, values in records:
+        authority, title = ids[uid]
+        law = inv[authority,title]
+        if city!=authority or k in law['model'] or not 1<=k<=law['n']:
+            raise ValueError((uid,k,'重复条号或地区不符'))
+        office, raw, marks = read_law(prov,city,title,uid,law['n'])
+        if office not in (city+'人民代表大会',city+'人民代表大会常务委员会'):
+            raise ValueError((uid,office))
+        text = article(raw,marks,k)
+        if choose(text,law['eff'],k==len(marks)) != [kind,quote,values]:
+            raise ValueError((uid,k,'建模片段与原文不一致'))
+        tag = hashlib.sha256(uid.encode()).hexdigest()[:12]+'_'+str(k)
+        name = 'LocalLaw.Supplement.rule_'+tag
+        if name in names:
+            raise ValueError(name)
+        names.add(name)
+        label = kind if kind not in ('工作日','日') else kind+'数余量'
+        segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文\n{text}\n{label} · 「{quote}」\n-/\n'
+        segment += render(tag,kind,values)+'\n\n'
+        if segment.count('/-')!=1 or segment.count('-/')!=1:
+            raise ValueError((uid,k))
+        law['model'][k] = (path,text,label,line)
+        code.append(segment)
+        line += segment.count('\n')
+    out[path] = ''.join(code)+'end LocalLaw.Supplement\n'
+    imports.add(module(path))

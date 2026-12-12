@@ -59,8 +59,8 @@ def check(path, article, lean, source):
 def verify():
     count = bands = 0
     for path in sorted((ROOT/'LocalLaw').glob('*/*/*.json')):
-        if path.stem == '数值规则':
-            continue  # 由 numeric.generate 单独核对
+        if path.stem == '数值规则' or path.stem.startswith('条文补录'):
+            continue  # 由相应的批量生成器单独核对
         data = json.loads(path.read_text())
         items = [a for a in data['articles'] if a['part'].startswith('罚款金额区间（')]
         if not items:

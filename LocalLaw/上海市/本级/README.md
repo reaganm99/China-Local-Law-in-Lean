@@ -2,11 +2,2997 @@
 
 [返回上海市](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **234 件**。其中 227 件合计 **10,862 条**，7 件条数待核。已开始 146 件，含 147 条规则和 0 条施行日。
+候选 **234 件**。其中 227 件合计 **10,862 条**，7 件条数待核。已开始 227 件，含 735 条规则和 37 条施行日。
 
 ## 原文与 Lean 形式化
 
 本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。
+
+补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
+
+### [上海市中医药条例](https://flk.npc.gov.cn/detail?id=ff8081817b39cfd9017b4d1cc7ba11b0)
+
+索引公布日 2021-03-24，施行日 2021-05-01。
+
+> 第十三条　市、区人民政府应当将中医医疗机构建设纳入医疗机构设置等卫生健康相关规划，根据区域功能、人口分布、健康服务需求等因素，举办数量相当、规模适宜的中医医疗机构。各区行政区域内政府举办的独立的中医类医院不少于一所。
+> 合并、撤销政府举办的中医医疗机构或者改变其中医医疗性质，应当征求上一级人民政府中医药管理部门的意见。
+
+[第 13 条 · 第十三条第一款的区内最低数量要求 · 查看 Lean 形式化](上海市中医药条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十三条第一款的区内最低数量要求。独立、政府举办的中医类医院按区计数，每区至少一所 -/
+def meetsDistrictHospitalMinimum (eligibleHospitals : Nat) : Prop :=
+  1 ≤ eligibleHospitals
+
+theorem minimumDistrictHospitalsPreserved (count added : Nat)
+    (h : meetsDistrictHospitalMinimum count) :
+    meetsDistrictHospitalMinimum (count + added) := by
+  exact Nat.le_trans h (Nat.le_add_right count added)
+
+example : meetsDistrictHospitalMinimum 1 := by
+  unfold meetsDistrictHospitalMinimum
+  decide
+
+example : ¬ meetsDistrictHospitalMinimum 0 := by
+  unfold meetsDistrictHospitalMinimum
+  decide
+```
+
+</details>
+
+### [上海市中华鲟保护管理条例](https://flk.npc.gov.cn/detail?id=ff808081736ba74201739dada33e1847)
+
+索引公布日 2020-05-14，施行日 2020-06-06。
+
+> 第十九条　实施开发利用活动或者工程建设项目可能对中华鲟产生影响的，应当按照国家有关规定编制专题论证报告，并将其纳入环境影响报告书（表）。建设单位应当按照环境影响报告书（表）落实环保措施，控制环境影响。
+> 建设项目的环境影响报告书（表）未依法经审批部门审查或者未予批准的，建设单位不得开工建设。
+
+[第 19 条 · 第十九条第二款中的建设项目开工限制 · 查看 Lean 形式化](上海市中华鲟保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十九条第二款中的建设项目开工限制。环境影响报告书（表）未经依法审查或者未获批准时，建设单位不得开工 -/
+def constructionBarred (lawfullyReviewed approved : Bool) : Bool :=
+  !lawfullyReviewed || !approved
+
+theorem construction_bar_iff_review_or_approval_missing (lawfullyReviewed approved : Bool) :
+    constructionBarred lawfullyReviewed approved = true ↔
+      lawfullyReviewed = false ∨ approved = false := by
+  cases lawfullyReviewed <;> cases approved <;> decide
+
+example : constructionBarred true false = true := by decide
+example : constructionBarred false true = true := by decide
+example : constructionBarred true true = false := by decide
+```
+
+</details>
+
+### [上海市中小学校外实践教育促进规定](https://flk.npc.gov.cn/detail?id=ff80818192289516019275498c0f6d2a)
+
+索引公布日 2024-08-22，施行日 2024-09-01。
+
+> 第十一条　本市对校外实践教育场所实行分级管理，推动建立校外实践教育场所资源库。
+> 市教育部门会同相关部门根据市校外实践教育场所评估办法开展评估，将符合标准的场所纳入市校外实践教育场所资源库。市校外实践教育场所评估办法，由市教育部门会同相关部门另行制定。
+> 区教育部门可以结合本区实际，会同相关部门制定区评估办法并开展评估，将符合标准的场所纳入区校外实践教育场所资源库。
+> 市、区校外实践教育场所资源库应当向社会公布，载明场所名称、地址、联系方式、开放时间、可容纳人数等内容，并实行动态调整。
+
+[第 11 条 · 第四款，市、区资源库的公开要求 · 查看 Lean 形式化](上海市中小学校外实践教育促进规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四款，市、区资源库的公开要求。资源库应公开，载明原文明列的五项信息，并实行动态调整。 -/
+def directoryMeetsListedRequirements
+    (publicized name address contact hours capacity dynamicallyUpdated : Bool) : Bool :=
+  publicized && name && address && contact && (hours && capacity) && dynamicallyUpdated
+
+theorem directoryIncludesVisitInformation
+    (publicized name address contact hours capacity dynamicallyUpdated : Bool)
+    (h : directoryMeetsListedRequirements publicized name address contact
+      hours capacity dynamicallyUpdated = true) : hours = true ∧ capacity = true := by
+  unfold directoryMeetsListedRequirements at h
+  have fields := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp h).1).2
+  exact Bool.and_eq_true_iff.mp fields
+
+example : directoryMeetsListedRequirements true true true true true true true = true := by decide
+example : directoryMeetsListedRequirements true true true true true false true = false := by decide
+```
+
+</details>
+
+### [上海市中小学校学生伤害事故处理条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fc30c7d2b24)
+
+索引公布日 2024-12-31，施行日 2025-01-01。
+
+> 第十九条　因学生伤害事故造成死亡的，死亡学生的父母或者其他监护人除可以按照本条例第十七条的规定要求赔偿外，还可以要求赔偿下列费用：
+> 丧葬费，指处理死亡学生丧葬事宜所需的必要费用。丧葬费按照本市上一年度职工月平均工资标准，以六个月总额计算。
+> 死亡赔偿金。按照本市上一年度城镇居民人均可支配收入标准，按二十年计算。
+
+[第 19 条 · 学生伤害事故致死后的丧葬费与死亡赔偿金 · 查看 Lean 形式化](上海市中小学校学生伤害事故处理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学生伤害事故致死后的丧葬费与死亡赔偿金。以上一年度本市职工月平均工资计算六个月丧葬费，以上一年度本市城镇居民人均可支配收入计算二十年死亡赔偿金。金额单位保持一致。 -/
+def deathExpenses (monthlyWage annualIncome : Nat) : Nat × Nat :=
+  (monthlyWage * 6, annualIncome * 20)
+
+theorem deathExpensesTotal (monthlyWage annualIncome : Nat) :
+    (deathExpenses monthlyWage annualIncome).1 +
+      (deathExpenses monthlyWage annualIncome).2 =
+      monthlyWage * 6 + annualIncome * 20 := rfl
+
+example : deathExpenses 10 100 = (60, 2000) := by decide
+example : deathExpenses 10 100 ≠ (120, 1000) := by decide
+```
+
+</details>
+
+### [上海市乡村振兴促进条例](https://flk.npc.gov.cn/detail?id=ff80818185c0be490185c447276a0f71)
+
+索引公布日 2022-08-27，施行日 2022-09-01。
+
+> 第五十六条　本市鼓励农村集体经济组织参与农村中小型项目。在同等条件下，可以优先安排具备条件的农村集体经济组织实施农村生产生活基础设施建设项目和乡村公益性服务项目，国家和本市另有规定的除外。
+
+[第 56 条 · 第二句，具备条件的农村集体经济组织的项目优先安排 · 查看 Lean 形式化](上海市乡村振兴促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二句，具备条件的农村集体经济组织的项目优先安排。在同等条件下，具备条件的农村集体经济组织实施所列两类项目之一，且国家和本市均无另行规定时，可以优先安排。 -/
+def ruralProjectPriority (sameConditions qualified infrastructure publicService
+    nationalOther localOther : Bool) : Bool :=
+  sameConditions && qualified && (infrastructure || publicService) &&
+    !(nationalOther || localOther)
+
+theorem priorityBlockedByOtherRule (nationalOther localOther : Bool)
+    (h : nationalOther || localOther = true) :
+    ruralProjectPriority true true true false nationalOther localOther = false := by
+  cases nationalOther <;> cases localOther <;> simp_all [ruralProjectPriority]
+
+example : ruralProjectPriority true true false true false false = true := by decide
+example : ruralProjectPriority false true true false false false = false := by decide
+example : ruralProjectPriority true true false true false true = false := by decide
+```
+
+</details>
+
+### [上海市人民代表大会专门委员会工作条例](https://flk.npc.gov.cn/detail?id=ff808081777d07c5017789f7da8f117b)
+
+索引公布日 2020-09-25，施行日 2020-10-01。
+
+> 第二十二条　专门委员会会议应当有专门委员会全体成员的过半数出席，始得举行。专门委员会成员因故不能出席专门委员会会议时，应当履行请假手续。
+> 专门委员会会议议决事项，须经专门委员会全体成员的过半数通过。
+
+[第 22 条 · 专门委员会会议出席与表决 · 查看 Lean 形式化](上海市人民代表大会专门委员会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专门委员会会议出席与表决。出席人数和赞成票数分别须超过全体成员的一半。 -/
+def meetingQuorum (members present : Nat) : Prop := members < present + present
+
+def majorityVote (members votes : Nat) : Prop := members < votes + votes
+
+theorem quorum_of_majority_vote (members present votes : Nat)
+    (votesLePresent : votes ≤ present) (passed : majorityVote members votes) :
+    meetingQuorum members present := by
+  exact Nat.lt_of_lt_of_le passed (Nat.add_le_add votesLePresent votesLePresent)
+
+example : meetingQuorum 10 6 := by unfold meetingQuorum; decide
+example : ¬ majorityVote 10 5 := by unfold majorityVote; decide
+```
+
+</details>
+
+### [上海市人民代表大会常务委员会主任会议议事规则](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901955f2f17835a6b)
+
+索引公布日 2024-12-31，施行日 2025-01-01。
+
+> 第九条　主任会议根据需要不定期召开，必须有全体成员的过半数出席始得举行。
+
+[第 9 条 · 主任会议的出席人数门槛 · 查看 Lean 形式化](上海市人民代表大会常务委员会主任会议议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主任会议的出席人数门槛。出席人数必须严格超过全体成员人数的一半。 -/
+def meetsAttendanceQuorum (total attending : Nat) : Prop :=
+  total < 2 * attending
+
+theorem exactlyHalfFailsQuorum (half : Nat) :
+    ¬ meetsAttendanceQuorum (2 * half) half :=
+  Nat.lt_irrefl _
+
+example : meetsAttendanceQuorum 8 5 := by
+  unfold meetsAttendanceQuorum
+  decide
+
+example : ¬ meetsAttendanceQuorum 8 4 := by
+  unfold meetsAttendanceQuorum
+  decide
+```
+
+</details>
+
+### [上海市人民代表大会常务委员会任免国家机关工作人员条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184e04719544894)
+
+索引公布日 2022-06-22，施行日 2022-06-22。
+
+> 第十六条　市人大常委会会议表决任免案前，市人大常委会组成人员认为有重大问题需要进一步研究的，经市人大常委会主任或者主任会议提议，出席会议的市人大常委会组成人员过半数同意，可以暂不付表决。
+> 列入市人大常委会会议议程需要表决的任免案，在交付表决前，提名人要求撤回的，应当说明理由，经主任会议同意，对该任免案的审议即行终止。
+
+[第 16 条 · 第一款，任免案付表决前 · 查看 Lean 形式化](上海市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，任免案付表决前。存在需进一步研究的重大问题，并经常委会主任或主任会议提议、出席组成人员过半数同意，才可按本款暂不付表决。 -/
+def mayDeferVote (majorIssue chairProposal meetingProposal : Bool)
+    (present approvals : Nat) : Bool :=
+  majorIssue && (chairProposal || meetingProposal) &&
+    decide (approvals ≤ present ∧ present < 2 * approvals)
+
+theorem halfVotesDoNotPermitDeferral (half : Nat) :
+    mayDeferVote true true false (2 * half) half = false := by
+  simp [mayDeferVote]
+
+example : mayDeferVote true false true 10 6 = true := by decide
+example : mayDeferVote true true false 10 5 = false := by decide
+example : mayDeferVote true false false 10 6 = false := by decide
+```
+
+</details>
+
+### [上海市人民代表大会常务委员会讨论、决定重大事项的规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f46d783483)
+
+索引公布日 2002-04-09。
+
+> 第七条　拟提请市人大常委会审议并作决议、决定或者向市人大常委会报告的重大事项，一般应当在每年年初提出议题。
+> 市人民政府、市高级人民法院、市人民检察院临时提出的重大事项议案或者报告，应当在市人大常委会主任会议举行的三日以前送交市人大常委会办公厅。
+
+[第 7 条 · 第二款 · 查看 Lean 形式化](上海市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。市人民政府、市高级人民法院、市人民检察院临时提出重大事项议案或报告，须至少提前三日送交市人大常委会办公厅。 -/
+def temporarySubmissionTimely (daysBeforeMeeting : Nat) : Prop :=
+  3 ≤ daysBeforeMeeting
+
+theorem short_notice_fails_temporary_submission_rule (daysBeforeMeeting : Nat)
+    (h : daysBeforeMeeting < 3) : ¬ temporarySubmissionTimely daysBeforeMeeting :=
+  Nat.not_le_of_gt h
+
+example : temporarySubmissionTimely 3 := by
+  unfold temporarySubmissionTimely
+  decide
+
+example : ¬ temporarySubmissionTimely 2 := by
+  unfold temporarySubmissionTimely
+  decide
+```
+
+</details>
+
+### [上海市人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff808181868d68080186979786606ba8)
+
+索引公布日 2022-09-22，施行日 2022-09-22。
+
+> 第四十四条　常务委员会组成人员和列席会议的人员在全体会议上对会议议题的审议发言，第一次不超过八分钟，经主持人同意的，可以延长五分钟；第二次对同一议题的发言不超过五分钟。
+> 对于超过时间或者与议题无关的发言，会议主持人可以加以制止。
+> 在常务委员会会议上的发言，由常务委员会办事机构工作人员记录、存档。在分组会议上的发言，经发言人核对签字后，编印会议简报。会议简报可以为纸质版或者电子版。
+
+[第 44 条 · 全体会议上对同一会议议题的第一、第二次审议发言 · 查看 Lean 形式化](上海市人民代表大会常务委员会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全体会议上对同一会议议题的第一、第二次审议发言。首次通常限八分钟，主持人同意可延长五分钟；第二次限五分钟。 -/
+def firstSpeechWithinTime (minutes : Nat) (chairConsents : Bool) : Prop :=
+  minutes ≤ (if chairConsents then 13 else 8)
+
+def secondSpeechWithinTime (minutes : Nat) : Prop :=
+  minutes ≤ 5
+
+theorem longFirstSpeechNeedsConsent (minutes : Nat) (chairConsents : Bool)
+    (over : 8 < minutes) (within : minutes ≤ 13) :
+    firstSpeechWithinTime minutes chairConsents ↔ chairConsents = true := by
+  cases chairConsents <;> simp [firstSpeechWithinTime, Nat.not_le.mpr over, within]
+
+example : firstSpeechWithinTime 13 true := by
+  unfold firstSpeechWithinTime
+  decide
+
+example : ¬ firstSpeechWithinTime 9 false := by
+  unfold firstSpeechWithinTime
+  decide
+
+example : secondSpeechWithinTime 5 := by
+  unfold secondSpeechWithinTime
+  decide
+
+example : ¬ secondSpeechWithinTime 6 := by
+  unfold secondSpeechWithinTime
+  decide
+```
+
+</details>
+
+### [上海市人民代表大会议事规则](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183d53125c1236e)
+
+索引公布日 2022-01-23，施行日 2022-01-23。
+
+> 第八条　市人民代表大会会议必须有三分之二以上的代表出席，始得举行。
+
+[第 8 条 · 市人民代表大会会议 · 查看 Lean 形式化](上海市人民代表大会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人民代表大会会议。出席代表达到全体代表三分之二是举行会议的必要人数条件。 -/
+def hasMeetingQuorum (total attendees : Nat) : Prop :=
+  2 * total ≤ 3 * attendees
+
+theorem belowQuorum (total attendees : Nat)
+    (h : 3 * attendees < 2 * total) : ¬ hasMeetingQuorum total attendees :=
+  Nat.not_le_of_gt h
+
+example : hasMeetingQuorum 300 200 := by unfold hasMeetingQuorum; decide
+example : ¬ hasMeetingQuorum 300 199 := by unfold hasMeetingQuorum; decide
+```
+
+</details>
+
+> 第二十九条　市人民代表大会代表十人以上联名或者一个代表团全体代表过半数同意，可以向市人民代表大会提出属于市人民代表大会职权范围内的议案，由主席团决定是否列入会议议程，或者先交有关的专门委员会或议案审查委员会审查，提出审查意见，再由主席团审议决定是否列入大会议程。
+> 代表联名或者经代表团全体代表过半数同意提出议案，应当在市人民代表大会常务委员会作出召开市人民代表大会会议的决定之日起至主席团决定的代表议案截止时间之前提出。
+
+[第 29 条 · 市人大代表或代表团提出议案 · 查看 Lean 形式化](上海市人民代表大会议事规则.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人大代表或代表团提出议案。职权范围内的议案须于规定期间提出，并且有十名代表联名或一个代表团全体代表过半数同意。 -/
+def representativeProposalEligible (inScope inTime : Bool)
+    (signatories delegationSize delegationApprovals : Nat) : Prop :=
+  inScope = true ∧ inTime = true ∧
+    (10 ≤ signatories ∨ delegationSize < 2 * delegationApprovals)
+
+theorem lateProposalIneligible (inScope : Bool) (signatories size approvals : Nat) :
+    ¬ representativeProposalEligible inScope false signatories size approvals := by
+  intro h
+  cases h.2.1
+
+example : representativeProposalEligible true true 10 30 15 := by
+  unfold representativeProposalEligible
+  decide
+example : representativeProposalEligible true true 0 30 16 := by
+  unfold representativeProposalEligible
+  decide
+example : ¬ representativeProposalEligible true true 9 30 15 := by
+  unfold representativeProposalEligible
+  decide
+```
+
+</details>
+
+### [上海市人民建议征集若干规定](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dbd9f82ac6129)
+
+索引公布日 2021-06-23，施行日 2021-07-01。
+
+> 第八条　本市各级国家机关采取主动征求、收集和日常接收等方式，征集人民建议。
+> 本市各级国家机关制定地方性法规、政府规章、规范性文件和作出重大决策，涉及社会公共利益和重大民生问题的，以及就人民群众反映集中的问题等主动征求、收集人民建议的，可以根据需要开展专项征集，并逐步实施目录管理。
+> 专项征集的议题及相关情况说明、建议提交的途径和方式、征集期限应当向社会公开，相关信息同时在人民建议征集信息系统上发布。
+
+[第 8 条 · 专项征集的信息公开 · 查看 Lean 形式化](上海市人民建议征集若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项征集的信息公开。专项征集须向社会公开议题及说明、建议提交途径和方式、征集期限，并同时在人民建议征集信息系统发布相关信息。 -/
+def specialCollectionPublicationMet
+    (topicAndExplanationPublic submissionChannelsAndMethodsPublic deadlinePublic
+      simultaneouslyPublishedInSystem : Bool) : Bool :=
+  topicAndExplanationPublic && submissionChannelsAndMethodsPublic &&
+    deadlinePublic && simultaneouslyPublishedInSystem
+
+theorem specialCollectionRequiresSystemPublication
+    (topicAndExplanationPublic submissionChannelsAndMethodsPublic deadlinePublic : Bool) :
+    specialCollectionPublicationMet topicAndExplanationPublic
+      submissionChannelsAndMethodsPublic deadlinePublic false = false := by
+  simp [specialCollectionPublicationMet]
+
+example : specialCollectionPublicationMet true true true true = true := by decide
+example : specialCollectionPublicationMet true true false true = false := by decide
+example : specialCollectionPublicationMet true true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　本市各级国家机关应当按照规定的时限要求，登记、受理、转送、办理人民建议，并对具有价值的建议予以充分吸纳、落实。
+> 本市各级国家机关办理人民建议，可以采用座谈会、研讨会、听证会、实地走访等形式进行调研论证，邀请建议人、专家学者等参加；人民建议涉及两个或者两个以上国家机关职责范围的，应当邀请相关国家机关共同参加。相关调研论证形成的意见作为办理人民建议的参考依据。
+
+[第 11 条 · 办理中的共同参加义务 · 查看 Lean 形式化](上海市人民建议征集若干规定.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 办理中的共同参加义务。人民建议涉及两个或者两个以上国家机关职责范围的，应当邀请相关国家机关共同参加。以涉及的不同国家机关数表示门槛。 -/
+def jointInvitationRequired (agencyCount : Nat) : Prop :=
+  2 ≤ agencyCount
+
+theorem twoAgenciesTriggerJointInvitation : jointInvitationRequired 2 := by
+  unfold jointInvitationRequired
+  decide
+
+example : jointInvitationRequired 3 := by
+  unfold jointInvitationRequired
+  decide
+
+example : ¬ jointInvitationRequired 1 := by
+  unfold jointInvitationRequired
+  decide
+```
+
+</details>
+
+### [上海市会展业条例](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172987dd90c1556)
+
+索引公布日 2020-03-19，施行日 2020-05-01。
+
+> 第三十三条　举办单位应当以自己的名义发布招展信息，并与会展活动备案信息相符，不得发布虚假或者引人误解的信息。
+> 会展活动的名称、场所、时间、面积等发生变更的，举办单位应当提前变更备案信息，及时告知参展单位，并向社会公告。
+
+[第 33 条 · 会展活动发生变更后的举办单位义务 · 查看 Lean 形式化](上海市会展业条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会展活动发生变更后的举办单位义务。提前变更备案信息、及时告知参展单位及向社会公告三项均须满足。 -/
+def changeDutiesMet (changed filingUpdatedInAdvance exhibitorsNotifiedPromptly publicNotice : Bool) : Bool :=
+  !changed || (filingUpdatedInAdvance && exhibitorsNotifiedPromptly && publicNotice)
+
+theorem changeWithoutPublicNoticeFails (filingUpdatedInAdvance exhibitorsNotifiedPromptly : Bool) :
+    changeDutiesMet true filingUpdatedInAdvance exhibitorsNotifiedPromptly false = false := by
+  simp [changeDutiesMet]
+
+example : changeDutiesMet true true true true = true := by decide
+example : changeDutiesMet true true false true = false := by decide
+```
+
+</details>
+
+### [上海市促进中小企业发展条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc304a233630)
+
+索引公布日 2018-05-24，施行日 2018-06-01。
+
+> 第十二条　市和区人民政府鼓励中小企业创造就业岗位。招用本市就业困难人员，签订一年以上劳动合同并为其缴纳社会保险费的中小企业，可以向区人力资源社会保障行政管理部门申请一定期限的资金支持。
+
+[第 12 条 · 就业资金支持申请 · 查看 Lean 形式化](上海市促进中小企业发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 就业资金支持申请。中小企业招用本市就业困难人员，签订至少十二个月的劳动合同并为其缴纳社会保险费的，可以向区人力资源社会保障行政管理部门申请一定期限的资金支持。 -/
+def mayApplyForEmploymentSupport (localEmployeeWithEmploymentDifficulties : Bool)
+    (contractMonths : Nat) (socialInsurancePaid : Bool) : Bool :=
+  localEmployeeWithEmploymentDifficulties && decide (12 ≤ contractMonths) && socialInsurancePaid
+
+theorem twelveMonthsSuffices :
+    mayApplyForEmploymentSupport true 12 true = true := by decide
+
+example : mayApplyForEmploymentSupport true 24 true = true := by decide
+example : mayApplyForEmploymentSupport true 11 true = false := by decide
+example : mayApplyForEmploymentSupport true 12 false = false := by decide
+```
+
+</details>
+
+> 第十四条　市财政预算安排中小企业发展专项资金，并逐步加大资金投入力度，用于支持本市中小企业发展、改善中小企业发展环境。市中小企业发展专项资金用于小企业的资金比例应当不低于三分之一。
+> 本市支持企业发展的其他相关专项资金应当适当向中小企业倾斜，用于中小企业的资金比例原则上不低于三分之一。
+> 区人民政府应当根据实际情况，为中小企业提供财政支持。
+
+[第 14 条 · 市中小企业发展专项资金的小企业份额 · 查看 Lean 形式化](上海市促进中小企业发展条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市中小企业发展专项资金的小企业份额。对总额为正的市中小企业发展专项资金，按同一货币单位计量总额和用于小企业的金额，后者的三倍应当至少为总额。 -/
+def meetsSmallEnterpriseShare (total smallEnterpriseAmount : Nat) : Bool :=
+  decide (0 < total ∧ total ≤ 3 * smallEnterpriseAmount)
+
+theorem exactThirdSuffices (amount : Nat) (positive : 0 < 3 * amount) :
+    meetsSmallEnterpriseShare (3 * amount) amount = true := by
+  simp [meetsSmallEnterpriseShare, positive]
+
+example : meetsSmallEnterpriseShare 100 34 = true := by decide
+example : meetsSmallEnterpriseShare 100 33 = false := by decide
+```
+
+</details>
+
+### [上海市促进农业科技进步若干规定](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f2d2f1d14037)
+
+索引公布日 2024-11-28，施行日 2025-01-01。
+
+> 第八条　本市建立多层次、多元化的农业科技资金投入体系，完善农业科技领域基础研究稳定支持机制，健全农业科技多元投入机制。
+> 农业农村、科技等部门应当安排资金用于农业技术攻关、成果转化、技术推广等农业科技创新项目。
+> 高等学校、科研机构、农业技术推广机构、农业生产经营组织和其他相关企业申报国家科技重大专项、国家重要科技计划项目且获得立项的，按照国家和本市有关规定，给予相应的支持。
+
+[第 8 条 · 第三款国家科技项目的相应支持 · 查看 Lean 形式化](上海市促进农业科技进步若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款国家科技项目的相应支持。列明的主体申报国家科技重大专项或国家重要科技计划项目并取得立项的，依有关规定给予相应支持。 -/
+def projectSupportTrigger (eligibleApplicant appliedMajor appliedKey approved : Bool) : Bool :=
+  eligibleApplicant && (appliedMajor || appliedKey) && approved
+
+theorem approvedMajorProjectTriggersSupport (alsoAppliedKey : Bool) :
+    projectSupportTrigger true true alsoAppliedKey true = true := by
+  rfl
+
+example : projectSupportTrigger true false true true = true := by decide
+example : projectSupportTrigger true true false false = false := by decide
+example : projectSupportTrigger false true false true = false := by decide
+```
+
+</details>
+
+### [上海市促进多元化解矛盾纠纷条例](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b4d00d84711cc)
+
+索引公布日 2021-02-26，施行日 2021-05-01。
+
+> 第二十七条　仲裁机构应当完善仲裁程序中的调解规则，在作出仲裁裁决前，可以先行调解；当事人不愿调解或者调解不成的，应当及时作出裁决。
+
+[第 27 条 · 仲裁调解后的裁决 · 查看 Lean 形式化](上海市促进多元化解矛盾纠纷条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仲裁调解后的裁决。当事人不愿调解或者调解不成时，仲裁机构应当及时作出裁决。 -/
+def mustIssuePromptAward (unwilling mediationFailed : Bool) : Bool :=
+  unwilling || mediationFailed
+
+theorem failedMediationTriggersAward (unwilling : Bool) :
+    mustIssuePromptAward unwilling true = true := by
+  cases unwilling <;> rfl
+
+example : mustIssuePromptAward true false = true := rfl
+example : mustIssuePromptAward false false = false := rfl
+```
+
+</details>
+
+> 第四十条　申请人与被申请人在行政复议决定作出前自愿达成和解的，应当向行政复议机关提交书面和解协议；和解协议内容不损害社会公共利益和他人合法权益的，行政复议机关应当准许，并终止行政复议。
+
+[第 40 条 · 行政复议和解 · 查看 Lean 形式化](上海市促进多元化解矛盾纠纷条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政复议和解。在复议决定作出前自愿达成和解的，双方应当提交书面协议。对已提交且不损害社会公共利益且不损害他人合法权益的协议，应当准许和解并终止复议。 -/
+def mustApproveSettlementAndEndReview
+    (beforeDecision voluntary writtenSubmitted harmsPublic harmsOthers : Bool) : Bool :=
+  beforeDecision && voluntary && writtenSubmitted && !harmsPublic && !harmsOthers
+
+theorem harmToOthersBlocksApproval (beforeDecision voluntary writtenSubmitted harmsPublic : Bool) :
+    mustApproveSettlementAndEndReview beforeDecision voluntary writtenSubmitted harmsPublic true =
+      false := by
+  simp [mustApproveSettlementAndEndReview]
+
+example : mustApproveSettlementAndEndReview true true true false false = true := rfl
+example : mustApproveSettlementAndEndReview true true false false false = false := rfl
+```
+
+</details>
+
+### [上海市促进家庭农场发展条例](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d78670c271a17)
+
+索引公布日 2023-12-28，施行日 2023-12-28。
+
+> 第七条　家庭农场应当通过农村土地经营权公开流转平台获取农村土地经营权，并签订土地经营权流转合同，明确流转期限、土地用途、流转价格等内容。推广使用农村土地经营权流转合同示范文本。
+> 家庭农场依法取得流转期限为五年以上土地经营权的，可以持取得土地经营权的相关材料以及其他必要材料申请土地经营权首次登记。
+
+[第 7 条 · 第二款土地经营权首次登记申请 · 查看 Lean 形式化](上海市促进家庭农场发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款土地经营权首次登记申请。家庭农场依法取得流转期限至少五年的土地经营权，且备有取得该权利的相关材料和其他必要材料时，可以申请首次登记。 -/
+def mayApplyFirstRegistration (years : Nat) (lawfullyAcquired acquisitionMaterials otherMaterials : Bool) : Bool :=
+  decide (5 ≤ years) && lawfullyAcquired && acquisitionMaterials && otherMaterials
+
+theorem firstRegistrationConditions (years : Nat) :
+    mayApplyFirstRegistration years true true true = decide (5 ≤ years) := by
+  simp [mayApplyFirstRegistration]
+
+example : mayApplyFirstRegistration 5 true true true = true := by decide
+example : mayApplyFirstRegistration 4 true true true = false := by decide
+example : mayApplyFirstRegistration 6 true true false = false := by decide
+```
+
+</details>
+
+### [上海市促进科技成果转化条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282857c76b28)
+
+索引公布日 2017-04-20，施行日 2017-06-01。
+
+> 第四十二条　本市财政资金设立的科技项目的承担者违反本条例第三十一条第三款规定，未汇总并报送科技成果和相关知识产权信息的，由组织实施项目的有关部门责令限期改正；逾期不改的，予以通报批评，并禁止其在二年内承担本市财政资金设立的科技项目。
+
+[第 42 条 · 第四十二条关于逾期未改正的处理 · 查看 Lean 形式化](上海市促进科技成果转化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四十二条关于逾期未改正的处理。本市财政资金设立的科技项目承担者未按规定汇总并报送相关信息，且在责令期限内未改正的，其承担同类项目的禁止期间为二年。 -/
+def projectBarYears (municipalProject missingReport overdueUncorrected : Bool) : Option Nat :=
+  if municipalProject && missingReport && overdueUncorrected then some 2 else none
+
+theorem projectBarLastsTwoYears
+    (municipalProject missingReport overdueUncorrected : Bool)
+    (hMunicipal : municipalProject = true) (hMissing : missingReport = true)
+    (hOverdue : overdueUncorrected = true) :
+    projectBarYears municipalProject missingReport overdueUncorrected = some 2 := by
+  simp [projectBarYears, hMunicipal, hMissing, hOverdue]
+
+example : projectBarYears true true true = some 2 := by decide
+example : projectBarYears true true false = none := by decide
+```
+
+</details>
+
+### [上海市促进虹桥国际中央商务区发展条例](https://flk.npc.gov.cn/detail?id=ff808181868d68080186926061a27cd0)
+
+索引公布日 2022-10-28，施行日 2022-11-01。
+
+> 第五十六条　本市支持商务区推动长三角公共服务共享，在知识产权保护、国际贸易法律服务、国际商事仲裁等领域，为长三角的各类市场主体联通国际提供便捷、可靠的服务。
+> 市知识产权部门在商务区设立长三角企业商标受理窗口，向长三角企业提供商标注册、续展、变更、转让等服务。
+> 注册在长三角并在商务区功能性平台备案的企业，其依法聘请或者雇佣的外籍人员，可以在本市办理外国人工作许可。
+
+[第 56 条 · 第三款 · 查看 Lean 形式化](上海市促进虹桥国际中央商务区发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款。在长三角注册且在商务区功能性平台备案的企业，其依法聘请或雇佣的外籍人员可以在上海办理外国人工作许可。 -/
+def localWorkPermitRoute (registered filed lawfullyEngaged foreignWorker : Bool) : Bool :=
+  registered && filed && lawfullyEngaged && foreignWorker
+
+theorem noLocalWorkPermitRouteWithoutFiling (registered lawfullyEngaged foreignWorker : Bool) :
+    localWorkPermitRoute registered false lawfullyEngaged foreignWorker = false := by
+  cases registered <;> rfl
+
+example : localWorkPermitRoute true true true true = true := by decide
+example : localWorkPermitRoute true true false true = false := by decide
+```
+
+</details>
+
+### [上海市促进邮轮经济发展若干规定](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019cb1674ef90919)
+
+索引公布日 2025-12-30，施行日 2026-03-01。
+
+> 第七条　本市加强邮轮枢纽港建设，鼓励邮轮公司以上海为母港以及始发港开发不同船型、不同航程的国际邮轮航线。
+> 本市有序发展外国籍邮轮多点挂靠航线，鼓励外国籍邮轮在国际航线运营中连续挂靠包含上海在内的两个及以上境内邮轮港口。
+> 本市探索试点邮轮无目的地海上游航线，鼓励国际邮轮以上海为始发港，在经批准的水域范围内进行海上巡游，期间不停靠任何港口并返回始发港。
+
+[第 7 条 · 第二款外国籍邮轮多点挂靠航线 · 查看 Lean 形式化](上海市促进邮轮经济发展若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款外国籍邮轮多点挂靠航线。鼓励外国籍邮轮在国际航线运营中连续挂靠包含上海在内的至少两个境内邮轮港口。 -/
+def encouragedMultiPort (foreignFlag internationalRoute includesShanghai : Prop)
+    (consecutiveDomesticPorts : Nat) : Prop :=
+  foreignFlag ∧ internationalRoute ∧ includesShanghai ∧ 2 ≤ consecutiveDomesticPorts
+
+theorem encouragedMultiPortCount {foreignFlag internationalRoute includesShanghai : Prop}
+    {ports : Nat} (h : encouragedMultiPort foreignFlag internationalRoute includesShanghai ports) :
+    2 ≤ ports := h.2.2.2
+
+example : encouragedMultiPort True True True 2 := ⟨trivial, trivial, trivial, by decide⟩
+example : ¬ encouragedMultiPort True True True 1 := by
+  unfold encouragedMultiPort
+  decide
+example : ¬ encouragedMultiPort True True False 3 := by
+  unfold encouragedMultiPort
+  decide
+```
+
+</details>
+
+### [上海市促进长三角政务服务“一网通办”规定](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ed9feaca952ca)
+
+索引公布日 2026-03-31，施行日 2026-05-01。
+
+> 第六条　本市与江苏省、浙江省、安徽省创新长三角政务服务“一网通办”服务模式，优化整合办理流程，强化跨省（市）、跨部门、跨层级协同和数据共享，实现接续办、集成办、免申办：
+> （一）对需要跨省（市）多地办理的迁出迁入、转移接续等政务服务事项，实行申请人在一地申请，多地协同接续办理；
+> （二）对涉及多个部门、关联性强、办理量大、办理时间相对集中的跨省（市）办理事项，逐步实现一次申请，高效集成办理；
+> （三）对惠企利民政策，依托长三角政务服务“一网通办”线上平台，建设企业和个人专属服务空间，主动推送跨省（市）适配政策，推动“免申即享”“直达快享”。
+
+[第 6 条 · 第六条第二项 · 查看 Lean 形式化](上海市促进长三角政务服务“一网通办”规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第六条第二项。跨省市事项涉及多个部门、关联性强、办理量大且办理时间相对集中时，逐步实现一次申请、高效集成办理。 -/
+def targetsIntegratedHandling
+    (crossRegion multipleDepartments closelyRelated highVolume concentratedTiming : Bool) : Bool :=
+  crossRegion && multipleDepartments && closelyRelated && highVolume && concentratedTiming
+
+theorem crossRegionIntegratedHandlingApplies
+    (crossRegion multipleDepartments closelyRelated highVolume concentratedTiming : Bool)
+    (hRegion : crossRegion = true) (hDepartments : multipleDepartments = true)
+    (hRelated : closelyRelated = true) (hVolume : highVolume = true)
+    (hTiming : concentratedTiming = true) :
+    targetsIntegratedHandling crossRegion multipleDepartments closelyRelated highVolume concentratedTiming = true := by
+  simp [targetsIntegratedHandling, hRegion, hDepartments, hRelated, hVolume, hTiming]
+
+example : targetsIntegratedHandling true true true true true = true := by decide
+example : targetsIntegratedHandling true true true true false = false := by decide
+```
+
+</details>
+
+### [上海市促进长三角生态绿色一体化发展示范区高质量发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019319e11cf840df)
+
+索引公布日 2024-09-27，施行日 2024-09-28。
+
+> 第十四条　在跨区域项目建设中，行政许可依法由本市和江苏省、浙江省的行政机关分别实施的，本市可以会同江苏省、浙江省共同确定一个行政机关受理行政许可申请，实行集中办理、联合办理。
+> 在跨区域项目建设中，本市具有行政许可权的行政机关在其法定职权范围内，可以依法委托江苏省或者浙江省的行政机关实施行政许可。
+
+[第 14 条 · 跨区域项目建设中的联合办理及委托许可 · 查看 Lean 形式化](上海市促进长三角生态绿色一体化发展示范区高质量发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 跨区域项目建设中的联合办理及委托许可。分别实施许可时，可以共同确定一个行政机关受理；上海有许可权的机关可在其法定职权内依法委托江苏或浙江的行政机关实施许可。 -/
+def maySelectJointReceiver (separateImplementation : Bool) : Bool :=
+  separateImplementation
+
+def mayDelegateCrossRegionalPermit
+    (hasPermitPower withinStatutoryPower otherProvinceAgency lawfulDelegation : Bool) : Bool :=
+  hasPermitPower && withinStatutoryPower && otherProvinceAgency && lawfulDelegation
+
+theorem jointReceptionDoesNotExtendDelegationPower (hasPower agency lawful : Bool) :
+    maySelectJointReceiver true = true ∧
+    mayDelegateCrossRegionalPermit hasPower false agency lawful = false := by
+  simp [maySelectJointReceiver, mayDelegateCrossRegionalPermit]
+
+example : mayDelegateCrossRegionalPermit true true true true = true := by decide
+example : mayDelegateCrossRegionalPermit true true false true = false := by decide
+```
+
+</details>
+
+> 第五十七条　支持本市行政机关与江苏省、浙江省有关行政机关在示范区加强行政执法协同，建立跨区域、跨部门行政执法联动响应和协作机制，完善常态化联合监管、违法线索移送、案件移送、联合执法、执法协助、信息共享等工作。
+> 对吴江区、嘉善县行政机关依法调查收集的证据材料，青浦区有关行政机关经审核符合证据效力要求的，可以作为行政执法证据使用。
+
+[第 57 条 · 吴江区、嘉善县行政机关收集的证据在青浦区使用 · 查看 Lean 形式化](上海市促进长三角生态绿色一体化发展示范区高质量发展条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 吴江区、嘉善县行政机关收集的证据在青浦区使用。吴江区或嘉善县行政机关依法收集的材料，经青浦区有关行政机关审核符合证据效力要求，可以作为行政执法证据使用。 -/
+def mayUseAdministrativeEvidence
+    (wujiangAgency jiashanAgency lawfullyCollected passedQingpuReview : Bool) : Bool :=
+  (wujiangAgency || jiashanAgency) && lawfullyCollected && passedQingpuReview
+
+theorem lawfulCollectionStillRequiresReview (wujiang jiashan : Bool) :
+    mayUseAdministrativeEvidence wujiang jiashan true false = false := by
+  simp [mayUseAdministrativeEvidence]
+
+example : mayUseAdministrativeEvidence false true true true = true := by decide
+example : mayUseAdministrativeEvidence true false false true = false := by decide
+```
+
+</details>
+
+### [上海市公共卫生应急管理条例](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b82fb97b2b34)
+
+索引公布日 2020-10-27，施行日 2020-11-01。
+
+> 第七十六条　各级人民政府应当通过多元化解矛盾纠纷机制，引导公众通过调解、仲裁等非诉讼途径，化解因公共卫生事件引发的矛盾纠纷。
+> 本市建立公共卫生事件法律服务应急保障机制。鼓励律师、公证、司法鉴定等行业协会组建专业团队，健全快速通道，为公众提供及时、便捷的公共法律服务。因公共卫生事件造成经营或者生活困难、提出法律援助需求的，可以免于经济状况审查，优先受理、快速办理。
+
+[第 76 条 · 第三款法律援助经济状况审查豁免 · 查看 Lean 形式化](上海市公共卫生应急管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款法律援助经济状况审查豁免。公共卫生事件造成经营或生活困难，且提出法律援助需求时，可以免于经济状况审查。 -/
+def reviewWaiverApplies (businessHardship livingHardship requestsAid : Bool) : Bool :=
+  (businessHardship || livingHardship) && requestsAid
+
+theorem noHardshipBlocksReviewWaiver (requestsAid : Bool) :
+    reviewWaiverApplies false false requestsAid = false := by
+  cases requestsAid <;> rfl
+
+example : reviewWaiverApplies false true true = true := rfl
+example : reviewWaiverApplies true false false = false := rfl
+```
+
+</details>
+
+### [上海市公共文化服务保障与促进条例](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b838f2662b8a)
+
+索引公布日 2020-10-27，施行日 2021-01-01。
+
+> 第二十二条　公共文化设施管理单位应当建立服务信息公示制度，通过其网站或者服务场所等途径向社会公开服务项目、服务内容、开放时间等服务信息。
+> 公共文化设施临时停止开放或者更改开放时间的，除突发原因外，应当提前七日向社会公告。
+> 文化等有关主管部门应当汇集公共文化设施服务信息，纳入本市"一网通办"平台，为公众提供查询服务。
+
+[第 22 条 · 第二款，临时调整的公告 · 查看 Lean 形式化](上海市公共文化服务保障与促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，临时调整的公告。临时停止开放或者更改开放时间，除突发原因外，应提前七日向社会公告。 -/
+def noticeRequirementMet (temporarilyClosed hoursChanged suddenReason : Bool)
+    (daysOfPublicNotice : Nat) : Bool :=
+  !(temporarilyClosed || hoursChanged) || suddenReason || decide (7 ≤ daysOfPublicNotice)
+
+theorem six_days_insufficient :
+    noticeRequirementMet true false false 6 = false := by decide
+
+example : noticeRequirementMet false true false 7 = true := by decide
+example : noticeRequirementMet false true false 6 = false := by decide
+example : noticeRequirementMet true false true 0 = true := by decide
+```
+
+</details>
+
+### [上海市公园管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb47234d0232)
+
+索引公布日 2017-11-23，施行日 2017-12-01。
+
+> 第十三条　任何单位和个人不得侵占、出租公园用地，不得以合作、合资或者其他方式，将公园用地改作他用。
+> 各类建设项目不得穿越或者使用公园用地。
+> 市政工程、公用设施、高压供电走廊等建设项目因特殊需要穿越或者使用公园用地的，应当征得市绿化行政管理部门同意后，报市人民政府批准，并就近补偿不少于占用面积的土地和补偿经济损失。
+> 已建成的公园绿化用地的比例未达到国家有关规定的，应当逐步调整达到。
+
+[第 13 条 · 建设项目特殊占用公园用地的条件 · 查看 Lean 形式化](上海市公园管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设项目特殊占用公园用地的条件。特殊需要下，需经市绿化行政管理部门同意、市政府批准，就近补偿不少于占用面积的土地，并补偿经济损失。 -/
+def specialUseConditions (special consent approval nearby lossCompensated : Bool)
+    (occupied replacement : Nat) : Bool :=
+  special && consent && approval && nearby && decide (occupied ≤ replacement) && lossCompensated
+
+theorem insufficientAreaFails (special consent approval nearby lossCompensated : Bool)
+    (occupied replacement : Nat) (h : replacement < occupied) :
+    specialUseConditions special consent approval nearby lossCompensated occupied replacement = false := by
+  simp [specialUseConditions, Nat.not_le.mpr h]
+
+example : specialUseConditions true true true true true 100 100 = true := by decide
+example : specialUseConditions true true true true true 100 99 = false := by decide
+example : specialUseConditions true true true true false 100 100 = false := by decide
+```
+
+</details>
+
+### [上海市区人民代表大会常务委员会街道工作委员会工作条例](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4fa5883415dc)
+
+索引公布日 2021-12-29，施行日 2022-01-01。
+
+> 第十一条　人大街道工委会议每季度至少召开一次，会议必须有过半数的人大街道工委组成人员出席。人大街道工委主任因故不能召集会议的，可以委托副主任召集。
+> 人大街道工委年度工作计划、相关工作报告以及年度工作情况报告等重要事项，应当经人大街道工委会议讨论通过。
+> 会议讨论通过有关事项，应当经人大街道工委全体组成人员的过半数同意。
+
+[第 11 条 · 会议召开和表决人数 · 查看 Lean 形式化](上海市区人民代表大会常务委员会街道工作委员会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议召开和表决人数。每季度至少召开一次，出席和通过事项所需同意人数均须超过全体组成人员半数。 -/
+def meetsMeetingThresholds (quarterlyMeetings members present : Nat) : Prop :=
+  1 ≤ quarterlyMeetings ∧ members < 2 * present
+
+def meetsApprovalThreshold (members votesInFavor : Nat) : Prop :=
+  members < 2 * votesInFavor
+
+theorem no_quorum_at_exactly_half (quarterlyMeetings members present : Nat)
+    (half : members = 2 * present) :
+    ¬ meetsMeetingThresholds quarterlyMeetings members present := by
+  intro meeting
+  have threshold := meeting.2
+  rw [half] at threshold
+  exact (Nat.lt_irrefl _) threshold
+
+example : meetsMeetingThresholds 1 6 4 := by
+  unfold meetsMeetingThresholds
+  decide
+
+example : ¬ meetsApprovalThreshold 6 3 := by
+  unfold meetsApprovalThreshold
+  decide
+```
+
+</details>
+
+### [上海市华侨权益保护条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc077452322c)
+
+索引公布日 2018-05-24，施行日 2018-06-01。
+
+> 第二十七条　在本市居住的华侨因突发原因造成临时性困难的，其居住地的街道办事处和乡、镇人民政府应当给予必要的救助，其居住地的居民委员会、村民委员会协助做好相关救助工作。
+
+[第 27 条 · 在沪居住华侨的临时困难救助 · 查看 Lean 形式化](上海市华侨权益保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 在沪居住华侨的临时困难救助。在沪居住且困难由突发原因造成并具有临时性时，触发居住地街道办或乡镇政府的必要救助义务，以及居村委的协助义务。 -/
+def rescueTrigger (livesLocally suddenCause temporaryHardship : Bool) : Bool :=
+  livesLocally && suddenCause && temporaryHardship
+
+theorem rescueTrigger_iff (livesLocally suddenCause temporaryHardship : Bool) :
+    rescueTrigger livesLocally suddenCause temporaryHardship = true ↔
+      livesLocally = true ∧ suddenCause = true ∧ temporaryHardship = true := by
+  cases livesLocally <;> cases suddenCause <;> cases temporaryHardship <;> decide
+
+example : rescueTrigger true true true = true := by decide
+example : rescueTrigger true false true = false := by decide
+example : rescueTrigger true true false = false := by decide
+```
+
+</details>
+
+### [上海市历史文化名镇保护条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019cb17302bf5917)
+
+索引公布日 2025-12-30，施行日 2026-03-01。
+
+> 第十三条　在历史文化名镇核心保护范围内不得进行新建、扩建活动，但新建、扩建必要的基础设施和公共服务设施除外；新建、扩建必要的基础设施和公共服务设施，应当按照国家和本市规定办理相关手续。
+> 历史文化名镇建设控制地带内新建、改建、扩建建筑物、构筑物的，应当符合保护规划确定的建设控制要求；建筑物、构筑物的高度、体量、色彩等，应当与核心保护范围传统格局、历史风貌相协调。
+
+[第 13 条 · 第一款，核心保护范围内的新建、扩建活动 · 查看 Lean 形式化](上海市历史文化名镇保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，核心保护范围内的新建、扩建活动。原则上禁止新建、扩建，必要的基础设施或者公共服务设施适用例外，但仍需办理相关手续。 -/
+def coreConstructionCompliant
+    (necessaryInfrastructure necessaryPublicService proceduresCompleted : Bool) : Bool :=
+  (necessaryInfrastructure || necessaryPublicService) && proceduresCompleted
+
+theorem coreConstructionFailsWithoutProcedure
+    (necessaryInfrastructure necessaryPublicService : Bool) :
+    coreConstructionCompliant necessaryInfrastructure necessaryPublicService false = false := by
+  cases necessaryInfrastructure <;> cases necessaryPublicService <;> rfl
+
+example : coreConstructionCompliant false true true = true := by decide
+example : coreConstructionCompliant false false true = false := by decide
+example : coreConstructionCompliant true false false = false := by decide
+```
+
+</details>
+
+### [上海市反不正当竞争条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b84311ad8)
+
+国家库快照版本 4028abcc612777930161285b84311ad8。
+
+> 第十六条　经营者不得以排挤竞争对手为目的，以低于成本的价格销售商品。但有下列情形之一的除外：
+> （一）销售鲜活商品；
+> （二）处理有效期限即将到期的商品或者其他积压的商品；
+> （三）季节性降价；
+> （四）因清偿债务、转产、歇业、拆迁降价销售商品。
+
+[第 16 条 · 第十六条低价销售及法定例外 · 查看 Lean 形式化](上海市反不正当竞争条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十六条低价销售及法定例外。以下模型比较价格与成本，并分别记录排挤目的与是否存在任一列举例外。 -/
+def belowCostSaleProhibited (price cost : Nat) (exclusionaryPurpose listedException : Bool) : Bool :=
+  decide (price < cost) && exclusionaryPurpose && !listedException
+
+theorem belowCostWithoutExceptionProhibited (price cost : Nat) (h : price < cost) :
+    belowCostSaleProhibited price cost true false = true := by
+  simp [belowCostSaleProhibited, h]
+
+example : belowCostSaleProhibited 99 100 true false = true := by decide
+example : belowCostSaleProhibited 99 100 true true = false := by decide
+example : belowCostSaleProhibited 100 100 true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　本条例所称情节严重是指下列之一的情形：
+> （一）违法经营额在五十万元以上或者违法所得在五万元以上的，但违反本条例第十条规定，其违法经营额在二十万元以上或者违法所得在二万元以上的；
+> （二）因不正当竞争行为受行政处罚未满一年又从事不正当竞争行为的；
+> （三）利用职权进行不正当竞争行为，牟取经济利益五万元以上的；
+> （四）给被侵权者造成重大经济损失或者严重后果的。
+
+[第 28 条 · 第二十八条第一项金额标准 · 查看 Lean 形式化](上海市反不正当竞争条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十八条第一项金额标准。金额以元计，按是否违反第十条选取经营额和违法所得门槛。 -/
+def seriousByAmount (articleTen : Bool) (turnover income : Nat) : Bool :=
+  if articleTen then decide (200000 ≤ turnover ∨ 20000 ≤ income)
+  else decide (500000 ≤ turnover ∨ 50000 ≤ income)
+
+theorem articleTenIncomeThresholdSuffices (turnover income : Nat) (h : 20000 ≤ income) :
+    seriousByAmount true turnover income = true := by
+  simp [seriousByAmount, h]
+
+example : seriousByAmount true 0 20000 = true := by decide
+example : seriousByAmount false 0 20000 = false := by decide
+example : seriousByAmount false 500000 0 = true := by decide
+```
+
+</details>
+
+### [上海市发展方式绿色转型促进条例](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d732a18a61211)
+
+索引公布日 2023-12-28，施行日 2024-01-01。
+
+> 第四十三条　国家和本市明令禁止或者限制的一次性用品，任何单位和个人不得违反规定进行生产、销售。
+> 单位和个人应当按照国家和本市有关要求，停止或者减少使用一次性用品，优先使用可循环、易回收、可再生利用的替代产品。
+
+[第 43 条 · 第一款关于一次性用品生产、销售的限制 · 查看 Lean 形式化](上海市发展方式绿色转型促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款关于一次性用品生产、销售的限制。生产或销售国家或者本市明令禁止或限制的一次性用品时，不得违反相关规定。 -/
+def restrictedDisposablesViolation
+    (nationallyRestricted locallyRestricted production sale againstRules : Bool) : Bool :=
+  (nationallyRestricted || locallyRestricted) && (production || sale) && againstRules
+
+theorem restricted_disposables_sale_is_prohibited
+    (nationallyRestricted production : Bool) :
+    restrictedDisposablesViolation nationallyRestricted true production true true = true := by
+  cases nationallyRestricted <;> cases production <;> rfl
+
+example : restrictedDisposablesViolation true false true false true = true := rfl
+example : restrictedDisposablesViolation false true false true false = false := rfl
+```
+
+</details>
+
+### [上海市各级人民代表大会常务委员会监督条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c517332c04c82)
+
+索引公布日 2025-11-26，施行日 2025-12-01。
+
+> 第二十二条　人民政府、监察委员会、人民法院或者人民检察院根据有关专门委员会或者常务委员会有关工作机构的意见，对专项工作报告进行修改后，在常务委员会举行会议的十日前送交常务委员会。
+> 常务委员会办事机构应当在常务委员会举行会议的七日前，将专项工作报告发送常务委员会组成人员。
+
+[第 22 条 · 专项工作报告的送交和发送时限 · 查看 Lean 形式化](上海市各级人民代表大会常务委员会监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项工作报告的送交和发送时限。送交常务委员会须至少提前十日，发送给组成人员须至少提前七日。 -/
+def reportTimingMet (submissionLead memberLead : Nat) : Bool :=
+  decide (10 ≤ submissionLead) && decide (7 ≤ memberLead)
+
+theorem reportTimingAtBothDeadlines : reportTimingMet 10 7 = true := by decide
+
+example : reportTimingMet 12 8 = true := by decide
+example : reportTimingMet 9 7 = false := by decide
+example : reportTimingMet 10 6 = false := by decide
+```
+
+</details>
+
+> 第五十条　常务委员会对依法向其报送备案的规范性文件，经审查，认为有下列不适当的情形之一的，应当予以撤销：
+> （一）超越法定权限，限制或者剥夺公民、法人和其他组织的合法权利，或者增加公民、法人和其他组织的义务的；
+> （二）同法律、法规规定相抵触的；
+> （三）有其他不适当的情形，应当予以撤销的。
+
+[第 50 条 · 备案规范性文件的撤销 · 查看 Lean 形式化](上海市各级人民代表大会常务委员会监督条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 备案规范性文件的撤销。审查认定越权且侵害合法权利或增加义务、与法律法规抵触，或者有其他应撤销情形时，应当撤销。 -/
+def filedDocumentRequiresRevocation (exceedsAuthority impairsRights addsDuty
+    conflictsWithLaw otherGround : Bool) : Bool :=
+  (exceedsAuthority && (impairsRights || addsDuty)) || conflictsWithLaw || otherGround
+
+theorem excessOfAuthorityWithAddedDutyRequiresRevocation (impairsRights : Bool) :
+    filedDocumentRequiresRevocation true impairsRights true false false = true := by
+  cases impairsRights <;> decide
+
+example : filedDocumentRequiresRevocation false false false true false = true := by decide
+example : filedDocumentRequiresRevocation true false false false false = false := by decide
+```
+
+</details>
+
+### [上海市国防教育条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285983c418e4)
+
+索引公布日 2012-09-26。
+
+> 第五条　各级人民政府应当将国防教育工作纳入同级国民经济和社会发展规划，并将国防教育工作所需经费列入同级财政预算。
+
+[第 5 条 · 各级人民政府的同级规划与财政预算 · 查看 Lean 形式化](上海市国防教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 各级人民政府的同级规划与财政预算。工作纳入同级国民经济和社会发展规划，所需经费列入同级财政预算。 -/
+def planningAndBudgetSatisfied (inSameLevelPlan inSameLevelBudget : Bool) : Bool :=
+  inSameLevelPlan && inSameLevelBudget
+
+theorem budget_alone_insufficient :
+    planningAndBudgetSatisfied false true = false := by decide
+
+example : planningAndBudgetSatisfied true true = true := by decide
+example : planningAndBudgetSatisfied true false = false := by decide
+```
+
+</details>
+
+### [上海市地下空间规划建设条例](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a38820c0108ba)
+
+索引公布日 2020-12-30，施行日 2021-01-01。
+
+> 第十八条　地上的建设用地使用权人可以申请开发其建设用地范围内的地下空间，但市政基础设施、民防工程等公益性建设项目需要使用地下空间的除外。
+> 地上的建设用地使用权人开发其建设用地范围内的地下空间的，应当符合控制性详细规划的要求。
+
+[第 18 条 · 地上建设用地使用权人在其用地范围内申请开发地下空间 · 查看 Lean 形式化](上海市地下空间规划建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地上建设用地使用权人在其用地范围内申请开发地下空间。公益性项目需要使用地下空间时，排除本款的申请许可。 -/
+def mayApplyForUndergroundDevelopment (surfaceRight withinSite publicNeed : Bool) : Bool :=
+  surfaceRight && withinSite && !publicNeed
+
+theorem publicNeedBlocksApplication (surfaceRight withinSite : Bool) :
+    mayApplyForUndergroundDevelopment surfaceRight withinSite true = false := by
+  cases surfaceRight <;> cases withinSite <;> decide
+
+example : mayApplyForUndergroundDevelopment true true false = true := by decide
+example : mayApplyForUndergroundDevelopment true true true = false := by decide
+example : mayApplyForUndergroundDevelopment true false false = false := by decide
+```
+
+</details>
+
+> 第十九条　地下建设项目的建设用地使用权出让，应当采用招标、拍卖、挂牌的方式，但符合下列情形之一的，可以采用协议方式出让：
+> （一）附着于地下交通设施等公益性项目且不具备独立开发条件的经营性地下建设项目；
+> （二）地上的建设用地使用权人在其建设用地范围内单建的经营性地下建设项目；
+> （三）国家和本市规定的其他符合协议出让条件的情形。
+
+[第 19 条 · 地下建设项目建设用地使用权的出让 · 查看 Lean 形式化](上海市地下空间规划建设条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地下建设项目建设用地使用权的出让。协议出让许可涵盖三种择一情形，分别编码公益性项目附着且不可独立开发、地上用地使用权人在其范围内单建的经营性项目，以及其他法定情形。 -/
+def mayGrantByAgreement
+    (commercial attachedToPublicProject independentlyDevelopable
+      surfaceRight withinSite separatelyBuilt otherStatutoryGround : Bool) : Bool :=
+  (commercial && attachedToPublicProject && !independentlyDevelopable) ||
+    (commercial && surfaceRight && withinSite && separatelyBuilt) ||
+    otherStatutoryGround
+
+theorem independentProjectNeedsAnotherException (attachedToPublicProject withinSite separatelyBuilt : Bool) :
+    mayGrantByAgreement true attachedToPublicProject true false withinSite separatelyBuilt false =
+      false := by
+  cases attachedToPublicProject <;> cases withinSite <;> cases separatelyBuilt <;> decide
+
+example : mayGrantByAgreement true true false false false false false = true := by decide
+example : mayGrantByAgreement true true true false false false false = false := by decide
+example : mayGrantByAgreement true false true true true true false = true := by decide
+example : mayGrantByAgreement false false true false false false true = true := by decide
+```
+
+</details>
+
+> 第三十二条　建设单位违反本条例第二十六条第二款规定，未通知测绘单位对地下管线工程进行跟踪测量的，由规划资源行政管理部门责令限期改正；逾期未改正的，处补测费用两倍以上三倍以下的罚款。
+
+[第 32 条 · 地下管线跟踪测量漏通知后逾期未改正的罚款 · 查看 Lean 形式化](上海市地下空间规划建设条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地下管线跟踪测量漏通知后逾期未改正的罚款。以漏通知及逾期未改正为罚款触发条件，罚款为补测费用两倍以上三倍以下。 -/
+def resurveyFineAllowed (omittedNotice failedToCorrectInTime : Bool)
+    (resurveyCost fine : Nat) : Bool :=
+  omittedNotice && failedToCorrectInTime &&
+    decide (2 * resurveyCost ≤ fine ∧ fine ≤ 3 * resurveyCost)
+
+theorem twiceResurveyCostWithinRange (resurveyCost : Nat) :
+    resurveyFineAllowed true true resurveyCost (2 * resurveyCost) = true := by
+  have bounds : 2 * resurveyCost ≤ 2 * resurveyCost ∧ 2 * resurveyCost ≤ 3 * resurveyCost := by
+    omega
+  simp [resurveyFineAllowed, bounds]
+
+example : resurveyFineAllowed true true 100 300 = true := by decide
+example : resurveyFineAllowed true true 100 301 = false := by decide
+example : resurveyFineAllowed true false 100 200 = false := by decide
+```
+
+</details>
+
+### [上海市城市更新条例](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d462f72586932)
+
+索引公布日 2021-08-25，施行日 2021-09-01。
+
+> 第三十条　在城市更新过程中确需搬迁业主、公房承租人，更新项目建设单位与需搬迁的业主、公房承租人协商一致的，应当签订协议，明确房屋产权调换、货币补偿等方案。
+
+[第 30 条 · 城市更新中确需搬迁业主或公房承租人的情形 · 查看 Lean 形式化](上海市城市更新条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市更新中确需搬迁业主或公房承租人的情形。建设单位与需搬迁的业主或公房承租人协商一致时，应签订明确补偿等方案的协议。 -/
+def relocationAgreementRequired (needsRelocation reachedAgreement : Bool) : Bool :=
+  needsRelocation && reachedAgreement
+
+theorem relocationAgreementRequiredWhenBothConditionsHold :
+    relocationAgreementRequired true true = true := rfl
+
+example : relocationAgreementRequired true true = true := rfl
+example : relocationAgreementRequired true false = false := rfl
+example : relocationAgreementRequired false true = false := rfl
+```
+
+</details>
+
+> 第四十条　更新区域内项目的用地性质、容积率、建筑高度等指标，在保障公共利益、符合更新目标的前提下，可以按照规划予以优化。
+> 对零星更新项目，在提供公共服务设施、市政基础设施、公共空间等公共要素的前提下，可以按照规定，采取转变用地性质、按比例增加经营性物业建筑量、提高建筑高度等鼓励措施。
+> 旧住房更新可以按照规划增加建筑量；所增加的建筑量在满足原有住户安置需求后仍有增量空间的，可以用于保障性住房、租赁住房和配套设施用途。
+
+[第 40 条 · 旧住房更新增加建筑量的用途安排 · 查看 Lean 形式化](上海市城市更新条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 旧住房更新增加建筑量的用途安排。按照规划增加的建筑量满足原有住户安置需求后，仍有增量空间的，可以用于保障性住房、租赁住房和配套设施。 -/
+def surplusFloorAreaAvailable (planned : Bool) (additionalArea resettlementArea : Nat) : Bool :=
+  planned && decide (resettlementArea < additionalArea)
+
+theorem surplusFloorAreaAvailableWhenPlannedAndAboveResettlementNeeds
+    (additionalArea resettlementArea : Nat) (surplus : resettlementArea < additionalArea) :
+    surplusFloorAreaAvailable true additionalArea resettlementArea = true := by
+  simp [surplusFloorAreaAvailable, surplus]
+
+example : surplusFloorAreaAvailable true 101 100 = true := by decide
+example : surplusFloorAreaAvailable true 100 100 = false := by decide
+example : surplusFloorAreaAvailable false 101 100 = false := by decide
+```
+
+</details>
+
+> 第四十五条　鼓励在符合规划和相关规定的前提下，整合可利用空地与闲置用房等空间资源，增加公共空间，完善市政基础设施与公共服务设施，优化提升城市功能。
+> 鼓励既有建筑在符合相关规定的前提下进行更新改造，改善功能。
+> 经规划确定保留的建筑，在规划用地性质兼容的前提下，功能优化后予以利用的，可以依法改变使用用途。
+> 鼓励旧住房与周边闲置用房进行联动更新改造，改善功能。
+
+[第 45 条 · 经规划确定保留的建筑改变使用用途 · 查看 Lean 形式化](上海市城市更新条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经规划确定保留的建筑改变使用用途。经规划确定保留的建筑，在规划用地性质兼容且功能优化后予以利用的情况下，可以依法改变使用用途。 -/
+def retainedBuildingUseChange (retainedByPlan compatibleLandUse optimizedAndReused : Bool) :
+    Bool :=
+  retainedByPlan && compatibleLandUse && optimizedAndReused
+
+theorem retainedBuildingUseChangeConditionsMet :
+    retainedBuildingUseChange true true true = true := rfl
+
+example : retainedBuildingUseChange true true true = true := rfl
+example : retainedBuildingUseChange true false true = false := rfl
+example : retainedBuildingUseChange true true false = false := rfl
+```
+
+</details>
+
+### [上海市妇女权益保障条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760193191026277cba)
+
+索引公布日 2024-09-27，施行日 2024-09-28。
+
+> 第三十七条　学校和有关部门应当执行国家有关规定，保障妇女在入学、升学、授予学位、派出留学、就业指导和服务等方面享有与男子平等的权利。
+> 学校在录取学生时，除国家规定的特殊专业外，不得以性别为由拒绝录取女性或者提高对女性的录取标准。
+
+[第 37 条 · 学校录取学生时的性别差别待遇 · 查看 Lean 形式化](上海市妇女权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校录取学生时的性别差别待遇。除国家规定的特殊专业外，学校不得因性别拒绝录取女性或者提高女性录取标准。 -/
+def prohibitedAdmission (nationalSpecialMajor sexBasedRefusal sexBasedHigherStandard : Bool) : Bool :=
+  !nationalSpecialMajor && (sexBasedRefusal || sexBasedHigherStandard)
+
+theorem sexBasedAdmissionProhibition
+    (special refusal higher : Bool) :
+    prohibitedAdmission special refusal higher = true ↔
+      special = false ∧ (refusal = true ∨ higher = true) := by
+  cases special <;> cases refusal <;> cases higher <;> decide
+
+example : prohibitedAdmission false true false = true := by decide
+example : prohibitedAdmission false false true = true := by decide
+example : prohibitedAdmission true true false = false := by decide
+```
+
+</details>
+
+> 第六十一条　夫妻双方应当共同负担家庭义务，共同照顾家庭生活。
+> 女方因抚育子女、照顾老人、协助男方工作等负担较多义务的，有权在离婚时要求男方予以补偿。
+> 因男方重大过错导致离婚的，无过错的女方有权请求损害赔偿。
+> 女方在离婚时生活困难的，有负担能力的男方应当给予适当帮助。
+
+[第 61 条 · 离婚时适当帮助义务 · 查看 Lean 形式化](上海市妇女权益保障条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 离婚时适当帮助义务。女方在离婚时生活困难的，有负担能力的男方应当给予适当帮助。 -/
+def assistanceRequired (atDivorce wifeInHardship husbandCanAfford : Bool) : Bool :=
+  atDivorce && wifeInHardship && husbandCanAfford
+
+theorem divorceAssistanceConditions (divorce hardship ability : Bool) :
+    assistanceRequired divorce hardship ability = true ↔
+      divorce = true ∧ hardship = true ∧ ability = true := by
+  cases divorce <;> cases hardship <;> cases ability <;> decide
+
+example : assistanceRequired true true true = true := by decide
+example : assistanceRequired true true false = false := by decide
+```
+
+</details>
+
+### [上海市实施《中华人民共和国义务教育法》办法](https://flk.npc.gov.cn/detail?id=ff808181927f1276019319d6bfb2030d)
+
+索引公布日 2024-09-27，施行日 2024-09-28。
+
+> 第十一条　凡年满六周岁的儿童，其父母或者其他法定监护人应当送其入学接受并完成义务教育。
+> 适龄儿童、少年因身体状况需要延缓入学或者休学的，其父母或者其他法定监护人应当提出申请，由当地区教育行政部门或者乡镇人民政府批准。
+
+[第 11 条 · 儿童达到入学年龄时监护人的送学义务 · 查看 Lean 形式化](上海市实施《中华人民共和国义务教育法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 儿童达到入学年龄时监护人的送学义务。已满六周岁时达到本款规定的年龄门槛。 -/
+def enrollmentAgeReached (age : Nat) : Prop :=
+  6 ≤ age
+
+theorem enrollmentAgeFromSix (age : Nat) (h : 6 ≤ age) :
+    enrollmentAgeReached age :=
+  h
+
+example : enrollmentAgeReached 6 := by unfold enrollmentAgeReached; decide
+example : ¬ enrollmentAgeReached 5 := by unfold enrollmentAgeReached; decide
+```
+
+</details>
+
+> 第十四条　父母或者其他法定监护人在本市工作或者居住期间，其同住的非本市户籍适龄儿童、少年需要在本市接受义务教育的，由其父母或者其他法定监护人持本人身份证明与就业证明或者本人身份证明与居住证明，以及适龄儿童、少年的身份证明等材料，到居住地所在区教育行政部门申请就读，区教育行政部门应当统筹解决。
+
+[第 14 条 · 非本市户籍适龄儿童、少年申请就读的身份、就业或居住证明 · 查看 Lean 形式化](上海市实施《中华人民共和国义务教育法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非本市户籍适龄儿童、少年申请就读的身份、就业或居住证明。在本条适用情形下，列明的证明包括监护人和儿童少年的身份证明，以及监护人的就业证明或居住证明。 -/
+def listedEnrollmentEvidence
+    (guardianId childId employment residence : Bool) : Bool :=
+  guardianId && childId && (employment || residence)
+
+theorem residenceOrEmploymentEvidence (employment residence : Bool) :
+    listedEnrollmentEvidence true true employment residence = (employment || residence) := by
+  rfl
+
+example : listedEnrollmentEvidence true true false true = true := by decide
+example : listedEnrollmentEvidence true true true false = true := by decide
+example : listedEnrollmentEvidence true false true true = false := by decide
+example : listedEnrollmentEvidence true true false false = false := by decide
+```
+
+</details>
+
+> 第二十五条　本市完善教师工资制度。市和区人民政府应当缩小区之间、学校之间教师工资差距，推进全市教师工资水平均衡化。教师的平均工资水平应当不低于当地公务员的平均工资水平。
+
+[第 25 条 · 教师与当地公务员平均工资水平比较 · 查看 Lean 形式化](上海市实施《中华人民共和国义务教育法》办法.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教师与当地公务员平均工资水平比较。教师平均工资不得低于当地公务员平均工资，允许二者相等。 -/
+def meetsTeacherSalaryFloor (teacherAverage localCivilServantAverage : Nat) : Prop :=
+  localCivilServantAverage ≤ teacherAverage
+
+theorem equalAverageSalaryMeetsFloor (average : Nat) :
+    meetsTeacherSalaryFloor average average :=
+  Nat.le_refl average
+
+example : meetsTeacherSalaryFloor 100 100 := by unfold meetsTeacherSalaryFloor; decide
+example : ¬ meetsTeacherSalaryFloor 99 100 := by unfold meetsTeacherSalaryFloor; decide
+```
+
+</details>
+
+### [上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019ac9c0c35217b9)
+
+索引公布日 2025-09-25，施行日 2025-09-26。
+
+> 第十六条　市、区人民代表大会代表十人以上联名，乡、镇人民代表大会代表五人以上联名，有权向本级人民代表大会提出属于本级人民代表大会职权范围内的议案。代表提出的议案按照相关规定处理。
+
+[第 16 条 · 市、区、乡、镇人大代表向本级人大提出议案 · 查看 Lean 形式化](上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市、区、乡、镇人大代表向本级人大提出议案。市、区代表联名至少十人，乡、镇代表联名至少五人，且议案属于本级人大职权范围。 -/
+def proposalEligible (cityOrDistrict : Bool) (signers : Nat) (withinAuthority : Bool) : Bool :=
+  decide ((if cityOrDistrict then 10 else 5) ≤ signers) && withinAuthority
+
+theorem proposalEligibleOfThresholdAndScope (cityOrDistrict : Bool) (signers : Nat)
+    (h : (if cityOrDistrict then 10 else 5) ≤ signers) :
+    proposalEligible cityOrDistrict signers true = true := by
+  simp [proposalEligible, h]
+
+example : proposalEligible true 10 true = true := by decide
+example : proposalEligible true 9 true = false := by decide
+example : proposalEligible false 5 true = true := by decide
+example : proposalEligible false 5 false = false := by decide
+```
+
+</details>
+
+> 第二十一条　代表在审议议案和报告时，可以口头或者书面向本级有关国家机关提出询问。有关国家机关应当派负责人或者由其委托的负责人员在会议期间回答代表的询问。如果询问涉及的问题比较复杂，由受询问机关提出申请，经主席团或者有关的代表团同意，可以在闭会后两个月内作出答复。
+
+[第 21 条 · 审议议案和报告时代表询问的闭会后答复 · 查看 Lean 形式化](上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审议议案和报告时代表询问的闭会后答复。询问问题较复杂、受询问机关提出申请并获主席团或者有关代表团同意时，可在闭会后两个月内答复。 -/
+def deferredReplyPermitted (complex applied presidiumConsent delegationConsent : Bool)
+    (monthsAfterClose : Nat) : Bool :=
+  complex && applied && (presidiumConsent || delegationConsent) &&
+    decide (monthsAfterClose ≤ 2)
+
+theorem deferredReplyPermittedOfDelegationConsent (presidiumConsent : Bool)
+    (monthsAfterClose : Nat) (h : monthsAfterClose ≤ 2) :
+    deferredReplyPermitted true true presidiumConsent true monthsAfterClose = true := by
+  simp [deferredReplyPermitted, h]
+
+example : deferredReplyPermitted true true true false 2 = true := by decide
+example : deferredReplyPermitted true false true false 2 = false := by decide
+example : deferredReplyPermitted true true false false 2 = false := by decide
+example : deferredReplyPermitted true true true false 3 = false := by decide
+```
+
+</details>
+
+### [上海市实施《中华人民共和国农业技术推广法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285aa38c1a01)
+
+国家库快照版本 4028abcc612777930161285aa38c1a01。
+
+> 第二十六条　各级人民政府有关部门应当按照有关规定，核定、落实农业技术推广机构的人员编制。
+> 农业技术推广机构中具有中等以上专业水平的技术人员不应少于编制人数的百分之八十。
+> 任何部门不得占用农业技术推广机构的人员编制。
+
+[第 26 条 · 第二款 · 查看 Lean 形式化](上海市实施《中华人民共和国农业技术推广法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。以编制人数为基数，中等以上专业水平的技术人员至少占百分之八十。 -/
+def meetsTechnicalStaffMinimum (establishment qualified : Nat) : Prop :=
+  4 * establishment ≤ 5 * qualified
+
+theorem staffing_for_multiples_of_five (units qualified : Nat) :
+    meetsTechnicalStaffMinimum (5 * units) qualified ↔ 4 * units ≤ qualified := by
+  unfold meetsTechnicalStaffMinimum
+  omega
+
+example : meetsTechnicalStaffMinimum 10 8 := by
+  unfold meetsTechnicalStaffMinimum
+  decide
+
+example : ¬ meetsTechnicalStaffMinimum 11 8 := by
+  unfold meetsTechnicalStaffMinimum
+  decide
+```
+
+</details>
+
+> 第三十四条　当事人对行政主管部门的具体行政行为不服的，可以依照《中华人民共和国行政复议法》和《中华人民共和国行政诉讼法》的规定，申请复议或者提起诉讼。
+> 当事人逾期不申请复议，不提起诉讼，又不履行处罚决定的，作出处罚决定的部门可以申请人民法院强制执行。
+
+[第 34 条 · 第二款 · 查看 Lean 形式化](上海市实施《中华人民共和国农业技术推广法》办法.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。当事人逾期未申请复议、未提起诉讼且未履行处罚决定，作出处罚决定的部门可以申请人民法院强制执行。 -/
+def mayApplyForEnforcement (deadlinesExpired reviewFiled lawsuitFiled decisionPerformed : Bool) : Bool :=
+  deadlinesExpired && !reviewFiled && !lawsuitFiled && !decisionPerformed
+
+theorem performance_blocks_enforcement_application (expired reviewed sued : Bool) :
+    mayApplyForEnforcement expired reviewed sued true = false := by
+  cases expired <;> cases reviewed <;> cases sued <;> rfl
+
+example : mayApplyForEnforcement true false false false = true := by decide
+
+example : mayApplyForEnforcement true true false false = false := by decide
+```
+
+</details>
+
+### [上海市实施《中华人民共和国国家通用语言文字法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fed3d34006)
+
+索引公布日 2005-12-29。
+
+> 第九条　依照本办法第八条规定以普通话为基本用语的，遇有下列情形，可以使用方言：
+> （一）国家机关工作人员执行公务和出版、教学、研究中确需使用方言的，以及戏曲、影视等艺术形式需要使用方言的；
+> （二）广播电台、电视台的播音、主持，经市广播电视行政管理部门批准使用方言的。
+
+[第 9 条 · 适用第八条时的电台、电视台播音和主持 · 查看 Lean 形式化](上海市实施《中华人民共和国国家通用语言文字法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用第八条时的电台、电视台播音和主持。电台、电视台播音或主持使用方言须经市广播电视行政管理部门批准。 -/
+def broadcastDialectException (usesMandarinByDefault isBroadcastOrHosting cityAuthorityApproved : Bool) : Bool :=
+  usesMandarinByDefault && isBroadcastOrHosting && cityAuthorityApproved
+
+theorem broadcastDialectException_of_approval :
+    broadcastDialectException true true true = true := rfl
+
+example : broadcastDialectException true true true = true := rfl
+example : broadcastDialectException true true false = false := rfl
+```
+
+</details>
+
+> 第十二条　繁体字、异体字的保留或者使用，应当符合《中华人民共和国国家通用语言文字法》的有关规定。
+> 题词和招牌中的手书字，提倡使用规范汉字。
+> 法人和其他组织的名称牌中含有手书繁体字、异体字的，应当在适当的位置配放规范汉字书写的名称牌。
+
+[第 12 条 · 法人和其他组织的名称牌 · 查看 Lean 形式化](上海市实施《中华人民共和国国家通用语言文字法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法人和其他组织的名称牌。法人或者其他组织的名称牌含手书繁体字或异体字的，应在适当位置配放规范汉字书写的名称牌。 -/
+def standardNameplateRequired (isOrganizationNameplate hasHandwrittenTraditional hasHandwrittenVariant : Bool) : Bool :=
+  isOrganizationNameplate && (hasHandwrittenTraditional || hasHandwrittenVariant)
+
+theorem standardNameplateRequired_of_either_form (traditional variant : Bool)
+    (h : traditional || variant = true) :
+    standardNameplateRequired true traditional variant = true := by
+  simpa [standardNameplateRequired] using h
+
+example : standardNameplateRequired true false true = true := rfl
+example : standardNameplateRequired true false false = false := rfl
+example : standardNameplateRequired false true false = false := rfl
+```
+
+</details>
+
+### [上海市实施《中华人民共和国归侨侨眷权益保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128598b6018ec)
+
+索引公布日 2010-11-11。
+
+> 第十五条　各级人民政府应当重视发挥归侨、侨眷、华侨以及其他境外学有所长人员的人才资源优势，鼓励他们在本市创业发展，或者以其他方式为本市经济社会发展服务。
+> 归侨在本市工作一年以上并从事专业工作的，可以参加本专业职称资格评定，其在境外的本专业工作年限和成果，可以作为本专业职称资格评定的依据。
+> 对在本市工作的华侨以及其他境外学有所长的人员，有关部门应当在创业扶持、配偶就业、子女就读等方面提供便利。
+
+[第 15 条 · 第二款参加本专业职称资格评定的条件 · 查看 Lean 形式化](上海市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款参加本专业职称资格评定的条件。归侨在本市工作满一年且从事专业工作，可以参加本专业职称资格评定。以完整工作月数表示该年限。 -/
+def professionalTitleEligible (returnedOverseasChinese : Bool)
+    (monthsWorkedInShanghai : Nat) (professionalWork : Bool) : Bool :=
+  returnedOverseasChinese && decide (12 ≤ monthsWorkedInShanghai) && professionalWork
+
+theorem eligible_for_professional_title (months : Nat) (yearWorked : 12 ≤ months) :
+    professionalTitleEligible true months true = true := by
+  simp [professionalTitleEligible, yearWorked]
+
+example : professionalTitleEligible true 12 true = true := by decide
+example : professionalTitleEligible true 11 true = false := by decide
+example : professionalTitleEligible true 12 false = false := by decide
+```
+
+</details>
+
+> 第二十九条　归侨、侨眷全家出境定居，需要保留原承租的公有居住房屋，而且按照本市有关规定允许继续保持租赁关系的，房屋管理部门应当为其办理相应的手续。
+
+[第 29 条 · 保留原承租公有居住房屋的手续 · 查看 Lean 形式化](上海市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保留原承租公有居住房屋的手续。归侨、侨眷全家出境定居，且有保留原承租公有居住房屋的需要并符合本市继续保持租赁关系的规定时，房屋管理部门应办理手续。 -/
+def mustProcessPublicHousingRetention (coveredHousehold wholeHouseholdSettlesAbroad
+    needsToRetainOriginalPublicRental continuedTenancyPermitted : Bool) : Bool :=
+  coveredHousehold && wholeHouseholdSettlesAbroad &&
+    needsToRetainOriginalPublicRental && continuedTenancyPermitted
+
+theorem no_processing_without_continued_tenancy (covered settles needs : Bool) :
+    mustProcessPublicHousingRetention covered settles needs false = false := by
+  simp [mustProcessPublicHousingRetention]
+
+example : mustProcessPublicHousingRetention true true true true = true := by decide
+example : mustProcessPublicHousingRetention true true true false = false := by decide
+example : mustProcessPublicHousingRetention true false true true = false := by decide
+```
+
+</details>
+
+### [上海市实施《中华人民共和国教师法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed29f12ceb)
+
+索引公布日 1997-11-03。
+
+> 第十一条　高等师范学校应当加强对学生的思想教育和职业道德教育，培养合格人才，充实教师队伍。本市对高等师范学校的毕业生实行任教服务期制度。
+> 本市鼓励非师范高等学校的毕业生到中小学校任教。非师范高等学校毕业生到中小学校任教连续工作满五年的，由市和区县教育行政部门参照高等师范学校毕业生在校期间专业奖学金标准，发给一次性奖励金。
+
+[第 11 条 · 非师范高校毕业生到中小学校任教的一次性奖励 · 查看 Lean 形式化](上海市实施《中华人民共和国教师法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非师范高校毕业生到中小学校任教的一次性奖励。非师范高校毕业生在中小学校连续任教满五年，由市和区县教育行政部门按规定发给一次性奖励金。 -/
+def teachingReward (nonNormalGraduate primaryOrSecondary : Bool)
+    (continuousYears : Nat) : Prop :=
+  nonNormalGraduate = true ∧ primaryOrSecondary = true ∧ 5 ≤ continuousYears
+
+theorem reward_of_five_continuous_years (years : Nat) (h : 5 ≤ years) :
+    teachingReward true true years :=
+  ⟨rfl, rfl, h⟩
+
+example : teachingReward true true 5 := by unfold teachingReward; decide
+example : ¬ teachingReward true true 4 := by unfold teachingReward; decide
+example : ¬ teachingReward true false 8 := by unfold teachingReward; decide
+```
+
+</details>
+
+> 第十二条　各级人民政府和有关行政部门应当对优秀教师给予表彰和奖励。对发展教育事业作出重大贡献的教师，由市人民政府授予"上海市教育功臣"的称号。
+> 对从事教育工作满三十年（女教师满二十五年）的教师，在其退休时，由市教育行政部门授予终身从事教育荣誉证书。
+> 各级人民政府应当支持和鼓励社会组织或者个人向依法成立的奖励教师的基金组织捐助资金，对教师进行奖励。
+
+[第 12 条 · 退休时授予终身从事教育荣誉证书 · 查看 Lean 形式化](上海市实施《中华人民共和国教师法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 退休时授予终身从事教育荣誉证书。教师退休时，教育工作满三十年，或者作为女教师教育工作满二十五年，由市教育行政部门授予证书。 -/
+def lifetimeEducationCertificate (retiring woman : Bool)
+    (educationYears : Nat) : Prop :=
+  retiring = true ∧ (30 ≤ educationYears ∨ (woman = true ∧ 25 ≤ educationYears))
+
+theorem certificate_at_retirement_for_woman (years : Nat) (h : 25 ≤ years) :
+    lifetimeEducationCertificate true true years :=
+  ⟨rfl, Or.inr ⟨rfl, h⟩⟩
+
+example : lifetimeEducationCertificate true true 25 := by
+  unfold lifetimeEducationCertificate
+  decide
+
+example : ¬ lifetimeEducationCertificate true false 29 := by
+  unfold lifetimeEducationCertificate
+  decide
+
+example : ¬ lifetimeEducationCertificate false true 30 := by
+  unfold lifetimeEducationCertificate
+  decide
+```
+
+</details>
+
+### [上海市实施《中华人民共和国残疾人保障法》办法](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f5425f1cb205e)
+
+索引公布日 2021-11-25，施行日 2021-12-01。
+
+> 第三十九条　实行政府定价或者政府指导价管理的游览参观点，对持有效证件的残疾人免费开放。
+> 实行市场调节价的游览参观点，可以参照前款规定执行。
+
+[第 39 条 · 政府定价或政府指导价游览参观点的免费开放义务 · 查看 Lean 形式化](上海市实施《中华人民共和国残疾人保障法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府定价或政府指导价游览参观点的免费开放义务。游览参观点适用政府定价或政府指导价且来访者是持有效证件的残疾人时，必须免费开放。市场调节价参观点可以参照执行。 -/
+inductive ScenicSitePricing where
+  | governmentFixed
+  | governmentGuided
+  | marketAdjusted
+  deriving DecidableEq
+
+def mandatoryFreeAdmission (pricing : ScenicSitePricing)
+    (visitorHasDisability holdsValidCredential : Bool) : Bool :=
+  ((pricing == .governmentFixed) || (pricing == .governmentGuided)) &&
+    visitorHasDisability && holdsValidCredential
+
+theorem mandatoryFreeAdmissionRequiresEligibleVisitor
+    (pricing : ScenicSitePricing) (visitorHasDisability holdsValidCredential : Bool)
+    (h : mandatoryFreeAdmission pricing visitorHasDisability holdsValidCredential = true) :
+    visitorHasDisability = true ∧ holdsValidCredential = true := by
+  cases pricing <;> cases visitorHasDisability <;> cases holdsValidCredential <;>
+    simp_all [mandatoryFreeAdmission]
+
+example : mandatoryFreeAdmission .governmentFixed true true = true := by decide
+example : mandatoryFreeAdmission .governmentGuided true false = false := by decide
+example : mandatoryFreeAdmission .marketAdjusted true true = false := by decide
+```
+
+</details>
+
+> 第五十五条　盲人可以携带导盲犬出入公共场所或者乘坐公共交通工具。
+> 盲人携带导盲犬出入公共场所或者乘坐公共交通工具，应当为导盲犬佩带导盲鞍、携带导盲犬使用证件，并遵守国家和本市的其他有关规定。
+
+[第 55 条 · 盲人携导盲犬出入公共场所或乘坐公共交通工具时的随行要求 · 查看 Lean 形式化](上海市实施《中华人民共和国残疾人保障法》办法.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 盲人携导盲犬出入公共场所或乘坐公共交通工具时的随行要求。在条文规定的两个场景中，须为导盲犬佩带导盲鞍、携带导盲犬使用证件并遵守国家和本市其他有关规定。 -/
+def meetsGuideDogTravelRequirements
+    (harnessWorn carriesUsageCredential observesOtherApplicableRules : Bool) : Bool :=
+  harnessWorn && carriesUsageCredential && observesOtherApplicableRules
+
+theorem guideDogComplianceRequiresHarnessAndCredential
+    (harnessWorn carriesUsageCredential observesOtherApplicableRules : Bool)
+    (h : meetsGuideDogTravelRequirements harnessWorn carriesUsageCredential
+      observesOtherApplicableRules = true) :
+    harnessWorn = true ∧ carriesUsageCredential = true := by
+  cases harnessWorn <;> cases carriesUsageCredential <;>
+    simp_all [meetsGuideDogTravelRequirements]
+
+example : meetsGuideDogTravelRequirements true true true = true := by decide
+example : meetsGuideDogTravelRequirements true false true = false := by decide
+example : meetsGuideDogTravelRequirements true true false = false := by decide
+```
+
+</details>
+
+### [上海市实施《中华人民共和国突发事件应对法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc32fcdb3686)
+
+索引公布日 2018-05-24，施行日 2018-06-01。
+
+> 第三十六条　重大和特别重大突发事件发生后，需要立即动用财政预备经费的，市和区财政部门应当按照规定安排落实；紧急情况下，可以简化相关资金的审批和划拨程序。
+
+[第 36 条 · 财政预备经费的安排与资金程序简化 · 查看 Lean 形式化](上海市实施《中华人民共和国突发事件应对法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政预备经费的安排与资金程序简化。重大或特别重大突发事件发生后，如需立即动用财政预备经费，市和区财政部门应按规定安排落实，紧急时可简化审批和划拨程序。 -/
+inductive ReserveEventLevel where
+  | major
+  | especiallyMajor
+  | other
+
+def mustArrangeReserve (level : ReserveEventLevel)
+    (eventOccurred immediateUseRequired : Bool) : Bool :=
+  match level with
+  | .major | .especiallyMajor => eventOccurred && immediateUseRequired
+  | .other => false
+
+def maySimplifyReserveProcedure (level : ReserveEventLevel)
+    (eventOccurred immediateUseRequired urgent : Bool) : Bool :=
+  mustArrangeReserve level eventOccurred immediateUseRequired && urgent
+
+theorem urgentReserveArrangementAllowsSimplifiedProcedure
+    (level : ReserveEventLevel) (eventOccurred immediateUseRequired : Bool)
+    (h : mustArrangeReserve level eventOccurred immediateUseRequired = true) :
+    maySimplifyReserveProcedure level eventOccurred immediateUseRequired true = true := by
+  simp [maySimplifyReserveProcedure, h]
+
+example : mustArrangeReserve .especiallyMajor true true = true := by decide
+example : mustArrangeReserve .other true true = false := by decide
+example : maySimplifyReserveProcedure .major true true true = true := by decide
+example : maySimplifyReserveProcedure .major true true false = false := by decide
+example : maySimplifyReserveProcedure .major true false true = false := by decide
+```
+
+</details>
+
+### [上海市实施宪法宣誓制度办法](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01662b011fe80272)
+
+索引公布日 2018-07-27，施行日 2018-07-27。
+
+> 第八条　由市和区及乡、镇人民代表大会主席团组织的宣誓仪式，一般在代表大会全体会议上进行，也可以由主席团决定另行组织。
+> 主席团可以视不同情况决定进行单独宣誓或者集体宣誓。集体宣誓可以分批进行。集体宣誓的，由主席团指定一人领誓。
+
+[第 8 条 · 由市、区及乡镇人民代表大会主席团组织的宪法宣誓仪式 · 查看 Lean 形式化](上海市实施宪法宣誓制度办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 由市、区及乡镇人民代表大会主席团组织的宪法宣誓仪式。仪式一般在代表大会全体会议上进行，主席团也可以决定另行组织。集体宣誓可以分批进行，由主席团指定一人领誓。 -/
+def PresidiumOathCompliant (atPlenary separatelyAuthorized collective batched : Bool)
+    (leadersDesignatedByPresidium : Nat) : Prop :=
+  (atPlenary = true ∨ separatelyAuthorized = true) ∧
+  (batched = true → collective = true) ∧
+  (collective = true → leadersDesignatedByPresidium = 1)
+
+theorem separateBatchedOathRequiresOnePresidiumLeader (leaders : Nat)
+    (compliant : PresidiumOathCompliant false true true true leaders) :
+    leaders = 1 :=
+  compliant.2.2 rfl
+
+example : PresidiumOathCompliant false true true true 1 := by
+  unfold PresidiumOathCompliant
+  decide
+
+example : ¬ PresidiumOathCompliant false true true true 2 := by
+  unfold PresidiumOathCompliant
+  decide
+
+example : ¬ PresidiumOathCompliant true false false true 0 := by
+  unfold PresidiumOathCompliant
+  decide
+
+example : ¬ PresidiumOathCompliant false false true true 1 := by
+  unfold PresidiumOathCompliant
+  decide
+```
+
+</details>
+
+### [上海市少数民族权益保障条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c51845cb04d59)
+
+索引公布日 2025-11-26，施行日 2025-11-27。
+
+> 第二十一条　清真食品单位的领导成员和职工中，应当保持适当比例的有清真饮食习惯的少数民族公民。清真单位的职工应当自觉尊重少数民族的饮食习惯。
+> 清真食品单位实行承包或者租赁时的承包人或者租赁者、个体清真食品经营者，一般应当是具有清真饮食习惯的少数民族公民。不具备上述条件的，其承包人、租赁者、经营者，必须事先接受清真食品行业培训，并取得合格证书。
+
+[第 21 条 · 第二款规定的人员培训要求 · 查看 Lean 形式化](上海市少数民族权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款规定的人员培训要求。清真食品单位的承包人、租赁者和个体清真食品经营者不同时具备少数民族公民身份和清真饮食习惯时，必须事先接受行业培训并取得合格证书 -/
+inductive HalalOperatorRole where
+  | contractor
+  | lessee
+  | individualOperator
+
+def halalTrainingAndCertificateRequired (_role : HalalOperatorRole)
+    (isMinorityCitizen hasHalalDietaryCustom : Bool) : Bool :=
+  !(isMinorityCitizen && hasHalalDietaryCustom)
+
+theorem halalTrainingRequiredForMissingQualification (role : HalalOperatorRole)
+    (isMinorityCitizen hasHalalDietaryCustom : Bool) :
+    halalTrainingAndCertificateRequired role isMinorityCitizen hasHalalDietaryCustom = true ↔
+      isMinorityCitizen = false ∨ hasHalalDietaryCustom = false := by
+  cases role <;> cases isMinorityCitizen <;> cases hasHalalDietaryCustom <;> decide
+
+example : halalTrainingAndCertificateRequired .contractor true false = true := by decide
+example : halalTrainingAndCertificateRequired .lessee true true = false := by decide
+```
+
+</details>
+
+> 第二十二条　拆迁清真食品供应点，应当坚持同等条件“拆一还一”、就近安置的原则。因市政建设需要而拆迁的，应当事先征求市或者区民族事务行政主管部门的意见，统筹安排；因非市政建设需要而拆迁的，应当征得市或者区民族事务行政主管部门的同意。在拆迁过渡期间应当设立临时清真食品供应点，并给予必要的经济补偿。
+
+[第 22 条 · 清真食品供应点拆迁的主管部门程序 · 查看 Lean 形式化](上海市少数民族权益保障条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 清真食品供应点拆迁的主管部门程序。因市政建设需要拆迁的，事先征求市或区民族事务行政主管部门的意见；因非市政建设需要拆迁的，征得市或区民族事务行政主管部门同意 -/
+def halalRelocationAuthorityProcedureMet
+    (municipalConstruction priorConsultation authorityConsent : Bool) : Bool :=
+  if municipalConstruction then priorConsultation else authorityConsent
+
+theorem halalRelocationProcedureByPurpose
+    (municipalConstruction priorConsultation authorityConsent : Bool) :
+    halalRelocationAuthorityProcedureMet municipalConstruction priorConsultation authorityConsent = true ↔
+      (municipalConstruction = true ∧ priorConsultation = true) ∨
+      (municipalConstruction = false ∧ authorityConsent = true) := by
+  cases municipalConstruction <;> cases priorConsultation <;> cases authorityConsent <;> decide
+
+example : halalRelocationAuthorityProcedureMet true true false = true := by decide
+example : halalRelocationAuthorityProcedureMet false true false = false := by decide
+example : halalRelocationAuthorityProcedureMet false false true = true := by decide
+```
+
+</details>
+
+### [上海市居民委员会工作条例](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e72237ae379b)
+
+索引公布日 2020-05-14，施行日 2020-05-15。
+
+> 第十八条　街道办事处、乡镇人民政府应当建立健全居民委员会工作评价机制，提高居民评价的权重，以居民知晓度、参与度、满意度为重点，评价居民委员会及其成员的工作。
+> 居民委员会及其成员应当接受居民会议对其履职情况的民主评议，听取居民意见，每年不得少于一次。
+
+[第 18 条 · 居民委员会及其成员接受居民会议民主评议的年度频次 · 查看 Lean 形式化](上海市居民委员会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民委员会及其成员接受居民会议民主评议的年度频次。年度内民主评议至少一次。 -/
+def annualReviewMinimumMet (reviewCount : Nat) : Prop :=
+  1 ≤ reviewCount
+
+theorem annualReviewMinimumMetBySuccessor (earlierCount : Nat) :
+    annualReviewMinimumMet (earlierCount + 1) := by
+  unfold annualReviewMinimumMet
+  exact Nat.succ_le_succ (Nat.zero_le earlierCount)
+
+example : annualReviewMinimumMet 1 := by
+  unfold annualReviewMinimumMet
+  decide
+
+example : ¬ annualReviewMinimumMet 0 := by
+  unfold annualReviewMinimumMet
+  decide
+```
+
+</details>
+
+> 第三十条　居民委员会应当通过多种形式收集居民的意见和建议，对居民反映的问题及时协调处理；无法协调处理的，应当及时向街道办事处、乡镇人民政府或者相关政府职能部门报告。
+
+[第 30 条 · 居民委员会对居民反映问题的协调处理与报告 · 查看 Lean 形式化](上海市居民委员会工作条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民委员会对居民反映问题的协调处理与报告。问题无法协调处理时，及时向街道办事处、乡镇人民政府或者相关政府职能部门报告。 -/
+def residentIssueReportingMet
+    (raisedByResidents canResolve timelyReportToSpecifiedAuthority : Bool) : Bool :=
+  !raisedByResidents || canResolve || timelyReportToSpecifiedAuthority
+
+theorem unresolvedIssueNeedsTimelyReport (timelyReport : Bool) :
+    residentIssueReportingMet true false timelyReport = timelyReport := by
+  rfl
+
+example : residentIssueReportingMet true false true = true := by decide
+example : residentIssueReportingMet true false false = false := by decide
+```
+
+</details>
+
+### [上海市志愿服务条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703717e8ff4f20)
+
+索引公布日 2019-11-15，施行日 2020-01-01。
+
+> 第十七条　志愿服务组织向社会招募志愿者时，应当将志愿服务活动项目的相关内容予以公布，并告知在志愿服务过程中可能出现的风险。
+
+[第 17 条 · 向社会招募志愿者 · 查看 Lean 形式化](上海市志愿服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向社会招募志愿者。向社会招募时，应公布项目相关内容并告知可能出现的风险。 -/
+def recruitmentCompliant (publicRecruitment contentsPublished risksDisclosed : Bool) : Bool :=
+  !publicRecruitment || (contentsPublished && risksDisclosed)
+
+theorem riskNoticeRequiredAfterPublication (risksDisclosed : Bool) :
+    recruitmentCompliant true true risksDisclosed = risksDisclosed := rfl
+
+example : recruitmentCompliant true true true = true := rfl
+example : recruitmentCompliant true false true = false := rfl
+example : recruitmentCompliant true true false = false := rfl
+```
+
+</details>
+
+> 第二十一条　志愿服务组织安排志愿者参与志愿服务活动，应当按照国家有关规定，如实记录和录入志愿者个人基本信息、志愿服务情况、培训情况、表彰奖励情况、评价情况等信息，并为有需要的志愿者无偿、如实出具志愿服务记录证明。
+
+[第 21 条 · 志愿服务记录证明 · 查看 Lean 形式化](上海市志愿服务条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 志愿服务记录证明。组织安排参加活动，且志愿者需要证明时，应无偿、如实出具证明。 -/
+def recordCertificateCompliant
+    (participationArranged certificateNeeded issued freeOfCharge truthful : Bool) : Bool :=
+  !(participationArranged && certificateNeeded) || (issued && freeOfCharge && truthful)
+
+theorem chargedRecordFailsDuty (truthful : Bool) :
+    recordCertificateCompliant true true true false truthful = false := rfl
+
+example : recordCertificateCompliant true true true true true = true := rfl
+example : recordCertificateCompliant true true true false true = false := rfl
+example : recordCertificateCompliant true true true true false = false := rfl
+```
+
+</details>
+
+> 第三十二条　本市建立志愿服务领域信用信息归集机制，有关部门应当将有良好志愿服务记录或者受到表彰、奖励的志愿者和志愿服务组织信息向市公共信用信息服务平台归集，依法给予信用激励。
+
+[第 32 条 · 向市公共信用信息服务平台归集 · 查看 Lean 形式化](上海市志愿服务条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向市公共信用信息服务平台归集。有良好志愿服务记录，或者受到表彰、奖励，均触发有关部门归集志愿者或志愿服务组织信息的义务。 -/
+def creditCollectionRequired (goodRecord commended rewarded : Bool) : Bool :=
+  goodRecord || (commended || rewarded)
+
+theorem recognitionSufficesForCollection (goodRecord rewarded : Bool) :
+    creditCollectionRequired goodRecord true rewarded = true := by
+  cases goodRecord <;> rfl
+
+example : creditCollectionRequired false false true = true := rfl
+example : creditCollectionRequired true false false = true := rfl
+example : creditCollectionRequired false false false = false := rfl
+```
+
+</details>
+
+### [上海市拆除违法建筑若干规定](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc12025234c2)
+
+索引公布日 2018-05-24，施行日 2018-06-01。
+
+> 第九条　拆违实施部门应当依法将责令限期拆除决定送达当事人，并予以公告。当事人难以确定或者难以送达的，可以采用通告形式，告示期限自通告发布之日起不少于十日。
+
+[第 9 条 · 限期拆除决定的通告形式与告示期限 · 查看 Lean 形式化](上海市拆除违法建筑若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限期拆除决定的通告形式与告示期限。当事人难以确定或难以送达时，可以采用通告形式，告示自发布之日起不少于十日。 -/
+def qualifiesForNotice (hardToIdentify hardToServe : Bool) (noticeDays : Nat) : Prop :=
+  (hardToIdentify = true ∨ hardToServe = true) ∧ 10 ≤ noticeDays
+
+theorem noticeForDifficultServiceIffTenDays (days : Nat) :
+    qualifiesForNotice false true days ↔ 10 ≤ days := by
+  simp [qualifiesForNotice]
+
+example : qualifiesForNotice true false 10 := by
+  unfold qualifiesForNotice
+  decide
+
+example : ¬ qualifiesForNotice true true 9 := by
+  unfold qualifiesForNotice
+  decide
+
+example : ¬ qualifiesForNotice false false 15 := by
+  unfold qualifiesForNotice
+  decide
+```
+
+</details>
+
+### [上海市推进国际商事仲裁中心建设条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cebce82a75598)
+
+索引公布日 2023-11-22，施行日 2023-12-01。
+
+> 第二十二条　本市仲裁机构和境外仲裁业务机构管理的仲裁地在上海的仲裁案件，当事人及其代理人因客观原因不能自行收集证据，仲裁庭调查收集亦有困难，但确有必要收集，且证据所在地或者可收集地在本市的，本市人民法院可以根据仲裁机构的申请给予支持。
+
+[第 22 条 · 第二十二条规定的上海法院协助收集证据 · 查看 Lean 形式化](上海市推进国际商事仲裁中心建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十二条规定的上海法院协助收集证据。案件由本市仲裁机构或境外仲裁业务机构管理，仲裁地在上海。依仲裁机构申请，法院可以协助收集当事人及其代理人因客观原因不能自行收集、仲裁庭收集也有困难且确有必要的证据。证据须位于本市或可在本市收集。 -/
+def mayAssistCollectingEvidence
+    (eligibleInstitution seatInShanghai partiesUnableForObjectiveReasons
+    tribunalHasDifficulty necessary evidenceInShanghai collectibleInShanghai
+    institutionApplied : Bool) : Bool :=
+  eligibleInstitution && seatInShanghai && partiesUnableForObjectiveReasons &&
+    tribunalHasDifficulty && necessary && (evidenceInShanghai || collectibleInShanghai) &&
+    institutionApplied
+
+theorem collectibleInShanghaiSatisfiesLocation (evidenceInShanghai : Bool) :
+    mayAssistCollectingEvidence true true true true true evidenceInShanghai true true = true := by
+  cases evidenceInShanghai <;> rfl
+
+example : mayAssistCollectingEvidence true true true true true true false true = true := rfl
+example : mayAssistCollectingEvidence true true true true true false false true = false := rfl
+example : mayAssistCollectingEvidence true true true true true false true false = false := rfl
+```
+
+</details>
+
+### [上海市推进国际航运中心建设条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601954b29a07e771f)
+
+索引公布日 2024-12-31，施行日 2025-02-01。
+
+> 第十四条　市人民政府根据上海国际航运中心建设总体目标，围绕枢纽门户功能升级、辐射引领能力增强、科技创新驱动有力、资源配置能级提升，制定上海国际航运中心发展规划，并纳入国民经济和社会发展规划。
+> 上海国际航运中心发展规划应当明确推进建设的战略部署、发展目标、主要任务以及具体的工作措施和责任部门。
+
+[第 14 条 · 上海国际航运中心发展规划的内容要求 · 查看 Lean 形式化](上海市推进国际航运中心建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 上海国际航运中心发展规划的内容要求。发展规划应同时明确战略部署、发展目标、主要任务、具体工作措施和责任部门 -/
+def planningContents (strategy goals tasks measures departments : Bool) : Bool :=
+  strategy && goals && tasks && measures && departments
+
+theorem missingResponsibleDepartmentsFails (strategy goals tasks measures : Bool) :
+    planningContents strategy goals tasks measures false = false := by
+  simp [planningContents]
+
+example : planningContents true true true true true = true := by decide
+
+example : planningContents true true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　市交通部门根据上海国际航运中心发展规划和世界级航运枢纽建设要求，按照布局合理、功能完善、资源节约、环境友好等原则，负责组织港口、航道、道路、轨道交通等交通设施专项规划的编制。
+> 专项规划应当符合生态环境分区管控以及岸线分类保护与利用要求，并依法纳入相应的国土空间规划。
+
+[第 15 条 · 交通设施专项规划的合规与纳入要求 · 查看 Lean 形式化](上海市推进国际航运中心建设条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交通设施专项规划的合规与纳入要求。专项规划应符合生态环境分区管控和岸线分类保护与利用要求，并依法纳入相应的国土空间规划 -/
+def specialPlanRequirements (ecologicalZoning shorelineRequirements lawfullyIncluded : Bool) : Bool :=
+  ecologicalZoning && shorelineRequirements && lawfullyIncluded
+
+theorem missingSpatialPlanInclusionFails (ecologicalZoning shorelineRequirements : Bool) :
+    specialPlanRequirements ecologicalZoning shorelineRequirements false = false := by
+  simp [specialPlanRequirements]
+
+example : specialPlanRequirements true true true = true := by decide
+
+example : specialPlanRequirements true true false = false := by decide
+```
+
+</details>
+
+### [上海市推进国际贸易中心建设条例](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72003c7d088a)
+
+索引公布日 2023-12-28，施行日 2024-02-01。
+
+> 第十九条　市商务部门会同新闻出版、电影、文化旅游、交通、地方金融监管、司法行政、财政等部门推动旅游、运输等传统服务贸易和知识产权、金融保险、专业服务等知识密集型服务贸易发展，推动服务贸易与现代服务业等融合协调发展。
+> 市商务部门应当会同经济信息化等部门制定并发布本市服务贸易促进指导目录，对目录内符合相应标准的服务贸易经营者和项目予以支持。
+
+[第 19 条 · 第十九条第二款对服务贸易经营者和项目的支持 · 查看 Lean 形式化](上海市推进国际贸易中心建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十九条第二款对服务贸易经营者和项目的支持。支持对象须同时列入指导目录并符合相应标准 -/
+def meetsCatalogSupportCriteria (listed meetsStandards : Bool) : Bool :=
+  listed && meetsStandards
+
+theorem catalogListingInsufficientWithoutStandards (listed : Bool) :
+    meetsCatalogSupportCriteria listed false = false := by
+  cases listed <;> rfl
+
+example : meetsCatalogSupportCriteria true true = true := rfl
+example : meetsCatalogSupportCriteria true false = false := rfl
+example : meetsCatalogSupportCriteria false true = false := rfl
+```
+
+</details>
+
+### [上海市推进国际金融中心建设条例](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c01927552348b44fd)
+
+索引公布日 2024-08-22，施行日 2024-10-01。
+
+> 第五十条　本市引导有关部门和金融机构等查询、应用金融领域诚信档案等行业信用信息，依法强化守信激励与失信约束。
+> 市发展改革、地方金融等部门应当会同中央金融管理部门在沪机构推进信用信息应用，发挥信用信息在金融风险识别、监测、管理、处置等环节的作用。
+> 市、区市场监管部门应当加强经营主体名称和经营范围等商事登记管理。除法律、行政法规和国家另有规定外，经营主体不得在名称、经营范围中使用具有金融属性的字样。
+
+[第 50 条 · 第五十条第三款中的经营主体名称和经营范围 · 查看 Lean 形式化](上海市推进国际金融中心建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五十条第三款中的经营主体名称和经营范围。经营主体在名称或经营范围使用具有金融属性的字样，且无法律、行政法规或国家另有规定的例外时，适用该款禁止 -/
+def financialWordingBarred (inName inScope hasException : Bool) : Bool :=
+  (inName || inScope) && !hasException
+
+theorem financial_wording_bar_iff_use_without_exception (inName inScope hasException : Bool) :
+    financialWordingBarred inName inScope hasException = true ↔
+      (inName = true ∨ inScope = true) ∧ hasException = false := by
+  cases inName <;> cases inScope <;> cases hasException <;> decide
+
+example : financialWordingBarred false true false = true := by decide
+example : financialWordingBarred true false true = false := by decide
+example : financialWordingBarred false false false = false := by decide
+```
+
+</details>
+
+### [上海市推进科技创新中心建设条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e2e7c047dd7)
+
+索引公布日 2020-01-20，施行日 2020-05-01。
+
+> 第二十一条　本市建立健全激励创新的项目管理机制。自由探索类研究项目，项目主管部门应当采用开放竞争方式遴选研究人员和团队；目标导向类研究项目，项目主管部门可以采用定向委托方式确定承担主体；可能产生颠覆性创新成果但意见分歧较大的非共识项目，项目主管部门可以采用定向委托的方式予以支持。
+> 财政资金支持的科研项目，项目承担单位应当按照国家和本市有关规定提交科技报告。
+
+[第 21 条 · 第一款，目标导向类项目和非共识项目的定向委托 · 查看 Lean 形式化](上海市推进科技创新中心建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，目标导向类项目和非共识项目的定向委托。目标导向类项目可以定向委托。另一路径适用于可能产生颠覆性创新成果且意见分歧较大的非共识项目。 -/
+def directCommissionPermitted
+    (targetOriented nonConsensus disruptivePotential substantialDisagreement : Bool) : Bool :=
+  targetOriented || (nonConsensus && disruptivePotential && substantialDisagreement)
+
+theorem nonTargetedResearchNeedsAllConditions
+    (nonConsensus disruptivePotential substantialDisagreement : Bool)
+    (h : directCommissionPermitted false nonConsensus disruptivePotential
+      substantialDisagreement = true) :
+    nonConsensus = true ∧ disruptivePotential = true ∧ substantialDisagreement = true := by
+  simp [directCommissionPermitted, Bool.and_eq_true] at h
+  exact ⟨h.1.1, h.1.2, h.2⟩
+
+example : directCommissionPermitted true false false false = true := by decide
+example : directCommissionPermitted false true true true = true := by decide
+example : directCommissionPermitted false true true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　鼓励用人单位完善收入分配机制，体现创新贡献的价值导向。科研人员的收入应当与岗位职责、工作业绩、实际贡献紧密联系。
+> 除法律法规另有规定外，财政资金设立的竞争性科研项目的劳务费和绩效支出，经过技术合同认定登记的技术开发、技术咨询、技术服务等活动的奖酬支出，以及职务科技成果转化奖酬支出，可以不纳入当年本单位绩效工资总量。
+
+[第 38 条 · 第二款，绩效工资总量的除外情形 · 查看 Lean 形式化](上海市推进科技创新中心建设条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，绩效工资总量的除外情形。法律法规无另行规定时，第二款列明的三类支出可以不计入本单位当年绩效工资总量。 -/
+def canExcludeFromAnnualPerformancePay
+    (separateRule competitiveProjectExpense registeredContractReward
+      serviceAchievementReward : Bool) : Bool :=
+  !separateRule && (competitiveProjectExpense || registeredContractReward || serviceAchievementReward)
+
+theorem separateRuleDisablesGeneralExclusion
+    (competitiveProjectExpense registeredContractReward serviceAchievementReward : Bool) :
+    canExcludeFromAnnualPerformancePay true competitiveProjectExpense
+      registeredContractReward serviceAchievementReward = false := by
+  rfl
+
+example : canExcludeFromAnnualPerformancePay false false true false = true := by decide
+example : canExcludeFromAnnualPerformancePay false false false false = false := by decide
+example : canExcludeFromAnnualPerformancePay true true true true = false := by decide
+```
+
+</details>
+
+### [上海市文物保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed267a2ce7)
+
+索引公布日 2014-06-19。
+
+> 第二十二条　非国有不可移动文物由其所有人负责修缮、保养。所有人对不可移动文物进行修缮、保养的，可以向市或者区、县文物行政管理部门申请经费补助。
+> 非国有不可移动文物有损毁危险，所有人不具备修缮能力的，经市或者区、县文物行政管理部门组织专家评估确需抢救性修缮的，市或者区、县文物行政管理部门应当实施抢救性修缮。所有人具备修缮能力而拒不履行修缮义务的，市或者区、县文物行政管理部门可以给予抢救性修缮，所需费用由所有人负担。
+
+[第 22 条 · 非国有不可移动文物的强制抢救性修缮 · 查看 Lean 形式化](上海市文物保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非国有不可移动文物的强制抢救性修缮。文物有损毁危险、所有人无修缮能力，且经市或区县文物行政管理部门组织专家评估确需抢救性修缮时，该部门应实施抢救性修缮。 -/
+def mandatoryRescue (atRisk ownerCanRepair expertFinding : Bool) : Bool :=
+  atRisk && !ownerCanRepair && expertFinding
+
+theorem noRequiredRescueWithoutExpertFinding (atRisk ownerCanRepair : Bool) :
+    mandatoryRescue atRisk ownerCanRepair false = false := by
+  simp [mandatoryRescue]
+
+example : mandatoryRescue true false true = true := by decide
+example : mandatoryRescue true true true = false := by decide
+```
+
+</details>
+
+### [上海市无废城市建设条例](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ef0c5833659bf)
+
+索引公布日 2024-03-27，施行日 2024-06-05。
+
+> 第三十三条　固体废物应当尽可能循环利用。在技术和经济许可的范围内，固体废物可以再利用或者资源化利用的，应当再利用或者资源化利用；不能再利用或者资源化利用但可以进行热回收的，应当进行热回收；不能再利用、资源化利用或者热回收的，应当依照环境保护法律、法规的要求进行妥善处理。
+> 固体废物的再利用和资源化利用应当安全、可靠，不得造成新的环境污染和安全风险。
+
+[第 33 条 · 第一款，技术和经济许可范围内的固体废物利用层级 · 查看 Lean 形式化](上海市无废城市建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，技术和经济许可范围内的固体废物利用层级。可再利用或资源化利用时优先采用该层级；二者均不可行时，依热回收可行性确定热回收或依法处理。 -/
+inductive WasteRoute where
+  | materialUse
+  | heatRecovery
+  | lawfulDisposal
+  deriving DecidableEq
+
+def wasteRoute (reuse resourceUse heatRecovery : Bool) : WasteRoute :=
+  if reuse || resourceUse then .materialUse
+  else if heatRecovery then .heatRecovery
+  else .lawfulDisposal
+
+theorem materialUseTakesPrecedence (reuse resourceUse heatRecovery : Bool)
+    (h : (reuse || resourceUse) = true) :
+    wasteRoute reuse resourceUse heatRecovery = .materialUse := by
+  simp [wasteRoute, h]
+
+example : wasteRoute false true true = .materialUse := by decide
+example : wasteRoute false false true = .heatRecovery := by decide
+example : wasteRoute false false false = .lawfulDisposal := by decide
+```
+
+</details>
+
+### [上海市服务办好中国国际进口博览会条例](https://flk.npc.gov.cn/detail?id=ff808181868d68080186979ed34d6c9f)
+
+索引公布日 2022-09-22，施行日 2022-10-01。
+
+> 第三十五条　以展览品贸易方式进口的进口博览会展品在展后可以转入海关特殊监管区域或者保税物流中心（B型）予以核销并转为保税货物，符合条件的商品可以开展跨境电商网购保税业务。
+
+[第 35 条 · 进博会展后展品转入 · 查看 Lean 形式化](上海市服务办好中国国际进口博览会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 进博会展后展品转入。以展览品贸易方式进口的进博会展品，展后可转入海关特殊监管区域或B型保税物流中心予以核销并转为保税货物。 -/
+inductive Destination where
+  | specialCustomsArea
+  | bondedLogisticsCenterB
+  | other
+
+def eligibleTransfer (afterExpo exhibitTrade : Bool) (destination : Destination) : Bool :=
+  afterExpo && exhibitTrade && (match destination with
+    | .specialCustomsArea | .bondedLogisticsCenterB => true
+    | .other => false)
+
+theorem bonded_center_route_after_expo :
+    eligibleTransfer true true .bondedLogisticsCenterB = true := rfl
+
+example : eligibleTransfer true true .specialCustomsArea = true := rfl
+example : eligibleTransfer true true .other = false := rfl
+example : eligibleTransfer false true .bondedLogisticsCenterB = false := rfl
+```
+
+</details>
+
+### [上海市未成年人保护条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c518eb28e4d7d)
+
+索引公布日 2025-11-26，施行日 2025-11-27。
+
+> 第五十七条　对尚未完成义务教育的辍学未成年学生，教育部门或者乡镇人民政府应当责令其父母或者其他监护人将其送入学校接受义务教育。
+> 对学校拒绝接收符合条件的学生或者违反国家规定开除、变相开除学生的，教育部门应当及时予以处理。
+
+[第 57 条 · 第一款规定的责令送学条件 · 查看 Lean 形式化](上海市未成年人保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款规定的责令送学条件。未成年学生已经辍学且尚未完成义务教育的，教育部门或者乡镇人民政府应当责令其父母或者其他监护人将其送入学校接受义务教育。 -/
+def triggersReturnOrder
+    (minorStudent droppedOut completedCompulsoryEducation : Bool) : Bool :=
+  minorStudent && droppedOut && !completedCompulsoryEducation
+
+theorem completionExcludesReturnOrder (minorStudent droppedOut : Bool) :
+    triggersReturnOrder minorStudent droppedOut true = false := by
+  simp [triggersReturnOrder]
+
+example : triggersReturnOrder true true false = true := rfl
+
+example : triggersReturnOrder true false false = false := rfl
+
+example : triggersReturnOrder true true true = false := rfl
+```
+
+</details>
+
+### [上海市标准化条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d67162b322b84)
+
+索引公布日 2019-07-25，施行日 2019-10-01。
+
+> 第二十五条　本市推行"上海标准"标识制度。本市制定的地方标准、团体标准、企业标准，经自愿申请和第三方机构评价，符合国内领先、国际先进要求的，可以在标准文本上使用"上海标准"标识。
+> "上海标准"评价的技术规范，由市标准化行政主管部门指导第三方机构制定。
+
+[第 25 条 · 第一款，地方标准、团体标准、企业标准使用标识 · 查看 Lean 形式化](上海市标准化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，地方标准、团体标准、企业标准使用标识。本市制定的三类标准经自愿申请及第三方评价，符合国内领先和国际先进要求，可以在标准文本上使用标识。 -/
+inductive StandardKind where
+  | local | association | enterprise | other
+
+def mayUseShanghaiMark (kind : StandardKind)
+    (madeInShanghai applied evaluated domesticLeading internationalAdvanced : Bool) : Bool :=
+  match kind with
+  | .local | .association | .enterprise =>
+    madeInShanghai && applied && evaluated && domesticLeading && internationalAdvanced
+  | .other => false
+
+theorem missingApplicationPrecludesMark (kind : StandardKind) :
+    mayUseShanghaiMark kind true false true true true = false := by
+  cases kind <;> decide
+
+example : mayUseShanghaiMark .enterprise true true true true true = true := by decide
+example : mayUseShanghaiMark .association true true true true false = false := by decide
+example : mayUseShanghaiMark .other true true true true true = false := by decide
+```
+
+</details>
+
+### [上海市民营经济促进条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019ac95b531c141e)
+
+索引公布日 2025-09-25，施行日 2025-10-20。
+
+> 第十四条　本市完善公共资源交易管理制度，加强公共资源交易平台建设，平等设立各类经济组织参与公共资源交易条件，优化交易服务流程，依法公开公共资源交易规则、流程、结果、监管和信用等信息，保障各类经济组织公平参与公共资源交易。
+> 除法律、行政法规或者国家另有规定外，列入公共资源交易目录的项目，应当依法采用招标、拍卖、挂牌等竞争性方式在公共资源交易平台进行交易。
+
+[第 14 条 · 第二款 · 查看 Lean 形式化](上海市民营经济促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。列入公共资源交易目录的项目，除法律、行政法规或者国家另有规定外，须依法在公共资源交易平台采用竞争性方式交易。 -/
+def requiresCompetitivePlatform (listed lawException regulationException nationalException : Bool) : Bool :=
+  listed && !(lawException || regulationException || nationalException)
+
+theorem listed_project_without_exception_requires_competitive_platform :
+    requiresCompetitivePlatform true false false false = true := rfl
+
+example : requiresCompetitivePlatform true false false false = true := rfl
+
+example : requiresCompetitivePlatform true false true false = false := rfl
+```
+
+</details>
+
+### [上海市水上搜寻救助条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e29b28c7c65d9)
+
+索引公布日 2021-09-28，施行日 2021-10-01。
+
+> 第十八条　市、区人民政府及有关部门确因水上搜救需要，可以依法征用单位和个人的财产。被征用的财产在使用完毕或者水上搜救结束后，应当及时返还。财产被征用或者征用后毁损、灭失的，应当给予补偿。
+
+[第 18 条 · 被征用财产的返还时点 · 查看 Lean 形式化](上海市水上搜寻救助条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 被征用财产的返还时点。被征用的财产在使用完毕或者水上搜救结束后，应当及时返还。 -/
+def promptReturnDue (requisitioned useComplete rescueEnded : Bool) : Bool :=
+  requisitioned && (useComplete || rescueEnded)
+
+theorem completedUseTriggersReturn (rescueEnded : Bool) :
+    promptReturnDue true true rescueEnded = true := rfl
+
+example : promptReturnDue true false true = true := rfl
+example : promptReturnDue true false false = false := rfl
+example : promptReturnDue false true true = false := rfl
+```
+
+</details>
+
+### [上海市水产养殖保护规定](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe51e136127)
+
+索引公布日 2018-12-20，施行日 2019-01-01。
+
+> 第十二条　在渔业水域内设置渔箔、渔簖等生产设施，不得影响引水、排水和航道畅通。
+
+[第 12 条 · 渔业水域中设置生产设施 · 查看 Lean 形式化](上海市水产养殖保护规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渔业水域中设置生产设施。设置渔箔、渔簖等设施时不得影响引水、排水或航道畅通。 -/
+def facilityRespectsWaterway (affectsIntake affectsDrainage affectsNavigation : Bool) : Prop :=
+  affectsIntake = false ∧ affectsDrainage = false ∧ affectsNavigation = false
+
+theorem navigationImpactViolates (affectsIntake affectsDrainage : Bool) :
+    ¬ facilityRespectsWaterway affectsIntake affectsDrainage true := by
+  intro h
+  cases h.2.2
+
+example : facilityRespectsWaterway false false false := by
+  unfold facilityRespectsWaterway
+  decide
+example : ¬ facilityRespectsWaterway false true false := by
+  unfold facilityRespectsWaterway
+  decide
+```
+
+</details>
+
+> 第二十条　各级渔政监督管理机构的渔政检查员，由市渔政监督管理机构统一考核，发给渔政检查员证。
+> 渔政检查员在执行任务时，必须统一标志，出示渔政检查员证件，秉公执法。被检查的单位和个人应服从检查。
+
+[第 20 条 · 渔政检查员执行任务 · 查看 Lean 形式化](上海市水产养殖保护规定.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渔政检查员执行任务。执行任务时须统一标志、出示检查员证件，并秉公执法。 -/
+def inspectionMeetsDuties (uniformMark showsCredential impartial : Bool) : Prop :=
+  uniformMark = true ∧ showsCredential = true ∧ impartial = true
+
+theorem missingCredentialViolates (uniformMark impartial : Bool) :
+    ¬ inspectionMeetsDuties uniformMark false impartial := by
+  intro h
+  cases h.2.1
+
+example : inspectionMeetsDuties true true true := by unfold inspectionMeetsDuties; decide
+example : ¬ inspectionMeetsDuties false true true := by unfold inspectionMeetsDuties; decide
+```
+
+</details>
+
+### [上海市法律援助若干规定](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ac98468492e5a)
+
+索引公布日 2025-09-25，施行日 2025-12-01。
+
+> 第十三条　对于诉讼事项的法律援助申请，由办理案件的公安机关、人民检察院、一审人民法院所在地的区法律援助机构受理。对非诉讼事项的法律援助申请，由争议处理机关所在地或者事由发生地的区法律援助机构受理。
+> 申请人就同一事项向两个以上有权受理的法律援助机构提出申请的，由最先收到申请的法律援助机构受理。
+> 法律援助机构之间因受理发生争议的，由市司法行政部门确定的法律援助机构受理。
+
+[第 13 条 · 同一事项多机构受理及受理争议 · 查看 Lean 形式化](上海市法律援助若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同一事项多机构受理及受理争议。同一事项向两个以上有权机构申请且无受理争议时，由最先收到申请的机构受理。有受理争议时，由市司法行政部门确定的机构受理。 -/
+inductive IntakeBasis where
+  | municipalDesignation
+  | earliestReceipt
+  | ordinaryJurisdiction
+  deriving DecidableEq
+
+def intakeBasis (sameMatter intakeDisputed : Bool) (authorizedAgencyCount : Nat) :
+    IntakeBasis :=
+  if intakeDisputed then .municipalDesignation
+  else if sameMatter && decide (2 ≤ authorizedAgencyCount) then .earliestReceipt
+  else .ordinaryJurisdiction
+
+theorem intakeDisputeUsesMunicipalDesignation (authorizedAgencyCount : Nat) :
+    intakeBasis true true authorizedAgencyCount = .municipalDesignation := by
+  rfl
+
+example : intakeBasis true false 2 = .earliestReceipt := by decide
+example : intakeBasis true false 1 = .ordinaryJurisdiction := by decide
+example : intakeBasis false false 2 = .ordinaryJurisdiction := by decide
+```
+
+</details>
+
+### [上海市漕河泾新兴技术开发区条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fc907042cc9)
+
+索引公布日 2024-12-31，施行日 2025-01-01。
+
+> 第十三条　开发区内一切单位必须遵守国家和本市环境保护的法律、法规，并根据开发区的环境质量和污染物排放等标准，控制污染，处理和处置固体废弃物及有毒物质。
+> 开发区内的一切项目必须是无污染或少污染的项目，并且必须实行防治环境污染的配套设施与主体工程同时设计、同时施工、同时投入使用的原则。
+> 开发区内的企业事业单位，应当优先使用清洁能源。
+
+[第 13 条 · 开发区内项目的污染程度及配套设施同步要求 · 查看 Lean 形式化](上海市漕河泾新兴技术开发区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发区内项目的污染程度及配套设施同步要求。无污染或少污染的项目还须满足防治环境污染配套设施与主体工程同时设计、施工及投入使用。 -/
+def projectRequirementsMet (noPollution lowPollution designedTogether builtTogether commissionedTogether : Bool) : Bool :=
+  (noPollution || lowPollution) && designedTogether && builtTogether && commissionedTogether
+
+theorem unsynchronizedCommissioningFails (noPollution lowPollution designedTogether builtTogether : Bool) :
+    projectRequirementsMet noPollution lowPollution designedTogether builtTogether false = false := by
+  simp [projectRequirementsMet]
+
+example : projectRequirementsMet false true true true true = true := by decide
+example : projectRequirementsMet true false true false true = false := by decide
+```
+
+</details>
+
+### [上海市知识产权保护条例](https://flk.npc.gov.cn/detail?id=ff8081817a2e2abe017a31a290d60543)
+
+索引公布日 2020-12-30，施行日 2021-03-01。
+
+> 第三十八条　本市推动建立知识产权合规性承诺制度。参加政府采购和招标投标、政府资金扶持、参评奖项等活动的，应当向有关主管部门提交不存在侵犯他人知识产权的书面承诺，并在签订协议时约定违背承诺的责任。
+> 鼓励自然人、法人和非法人组织在合同中约定知识产权合规性承诺的内容以及相应的违约责任。
+
+[第 38 条 · 所列活动的知识产权书面承诺及协议约定 · 查看 Lean 形式化](上海市知识产权保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列活动的知识产权书面承诺及协议约定。参加政府采购和招标投标、政府资金扶持、参评奖项活动，应向主管部门提交不存在侵权的书面承诺；签订协议时还应约定违背承诺的责任。 -/
+def meetsListedActivityCommitment
+    (writtenPromiseSubmitted agreementSigned liabilitySpecified : Bool) : Bool :=
+  writtenPromiseSubmitted && (!agreementSigned || liabilitySpecified)
+
+theorem submittedPromiseLeavesAgreementCondition (liabilitySpecified : Bool) :
+    meetsListedActivityCommitment true false liabilitySpecified = true ∧
+    meetsListedActivityCommitment true true liabilitySpecified = liabilitySpecified := by
+  simp [meetsListedActivityCommitment]
+
+example : meetsListedActivityCommitment true true true = true := by decide
+example : meetsListedActivityCommitment true true false = false := by decide
+example : meetsListedActivityCommitment false false false = false := by decide
+```
+
+</details>
+
+### [上海市社会救助条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01955fc0738f62e9)
+
+索引公布日 2024-12-31，施行日 2025-01-01。
+
+> 第十二条　刚性支出困难家庭，是指具有下列情形之一，且在本市共同生活的家庭成员年人均可支配收入低于本市上年度全市居民人均可支配收入、家庭财产符合本市最低生活保障边缘家庭申请专项救助财产标准规定的本市户籍家庭：
+> （一）家庭可支配收入扣除医疗、教育费用等必需支出后，在本市共同生活的家庭成员月人均可支配收入低于本市最低生活保障标准的；
+> （二）家庭年医疗费用支出在家庭年可支配收入中的占比达到或者超过规定比例的。
+
+[第 12 条 · 刚性支出困难家庭的认定条件 · 查看 Lean 形式化](上海市社会救助条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 刚性支出困难家庭的认定条件。本市户籍家庭须同时满足年人均收入严格低于参照值、财产符合标准，并具备扣除必需支出后月人均收入低于低保标准或年医疗支出占比达到规定比例两种情形之一。 -/
+def rigidExpenseHardship (localRegistration assetsMeet medicalRatioMeets : Bool)
+    (annualPerPerson annualReference : Nat) (netMonthlyPerPerson minimumLiving : Int) : Bool :=
+  localRegistration && assetsMeet && decide (annualPerPerson < annualReference) &&
+    (decide (netMonthlyPerPerson < minimumLiving) || medicalRatioMeets)
+
+theorem annualIncomeAtThresholdDoesNotQualify (annualReference : Nat)
+    (netMonthlyPerPerson minimumLiving : Int) :
+    rigidExpenseHardship true true true annualReference annualReference
+      netMonthlyPerPerson minimumLiving = false := by
+  simp [rigidExpenseHardship]
+
+example : rigidExpenseHardship true true false 19 20 4 5 = true := by decide
+example : rigidExpenseHardship true true true 19 20 5 5 = true := by decide
+example : rigidExpenseHardship true true false 19 20 5 5 = false := by decide
+```
+
+</details>
+
+### [上海市社会治安综合治理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbeb25742f3c)
+
+索引公布日 2018-05-24，施行日 2018-06-01。
+
+> 第十条　市和区综治委可以根据需要在治安情况复杂或者跨行政区划的重要区域，建立特定区域综治委，组织、协调该地区的社会治安综合治理工作。
+> 区设立特定区域综治委应当报市综治委备案。
+
+[第 10 条 · 特定区域综治委的设立和备案 · 查看 Lean 形式化](上海市社会治安综合治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特定区域综治委的设立和备案。市和区综治委可以根据需要在治安情况复杂或者跨行政区划的重要区域设立特定区域综治委；区设立的应报市综治委备案。 -/
+def mayEstablishAreaCommittee
+    (needed complex crossBoundary important : Bool) : Bool :=
+  needed && important && (complex || crossBoundary)
+
+def mustFileWithMunicipalCommittee (establishedByDistrict : Bool) : Bool :=
+  establishedByDistrict
+
+theorem importantCrossBoundaryAreaQualifies (complex : Bool) :
+    mayEstablishAreaCommittee true complex true true = true := by
+  cases complex <;> rfl
+
+example : mayEstablishAreaCommittee true true false true = true := rfl
+example : mayEstablishAreaCommittee true false true false = false := rfl
+example : mustFileWithMunicipalCommittee true = true := rfl
+example : mustFileWithMunicipalCommittee false = false := rfl
+```
+
+</details>
+
+### [上海市科学技术普及条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183edbc027831bc)
+
+索引公布日 2022-02-18，施行日 2022-03-01。
+
+> 第二十五条　利用财政性资金建设的重大科学工程、大科学装置、重点实验室、工程（技术）中心等科技创新基地，应当结合自身特色开发相应的科普功能，面向社会开展多种形式的科普活动，但涉及国家秘密、商业秘密或者国家有特殊规定限制的除外。新建科技创新基地，应当实行科普功能与其科研功能同步规划、同步设计、同步建设。
+
+[第 25 条 · 第一句所定科技创新基地科普义务及例外 · 查看 Lean 形式化](上海市科学技术普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一句所定科技创新基地科普义务及例外。财政性资金建设的科技创新基地应结合自身特色开发科普功能并面向社会开展科普活动，但涉及国家秘密、商业秘密或者国家有特殊规定限制的情形除外。 -/
+def owesPublicScienceDuties (publiclyFunded stateSecret tradeSecret specialRestriction : Bool) : Bool :=
+  publiclyFunded && !(stateSecret || tradeSecret || specialRestriction)
+
+theorem fundedBaseDutiesIffNoException (stateSecret tradeSecret specialRestriction : Bool) :
+    owesPublicScienceDuties true stateSecret tradeSecret specialRestriction = true ↔
+      stateSecret = false ∧ tradeSecret = false ∧ specialRestriction = false := by
+  cases stateSecret <;> cases tradeSecret <;> cases specialRestriction <;> decide
+
+example : owesPublicScienceDuties true false false false = true := by decide
+example : owesPublicScienceDuties true false true false = false := by decide
+example : owesPublicScienceDuties false false false false = false := by decide
+```
+
+</details>
+
+### [上海市科学技术进步条例](https://flk.npc.gov.cn/detail?id=ff8081818fe2c6ba018ff21429323081)
+
+索引公布日 2024-05-10，施行日 2024-06-01。
+
+> 第三十六条　本市建立以政府投入为引导、企业投入为主体、社会资本广泛参与的多层次、多元化科学技术经费投入体系。
+> 市、区人民政府应当逐步加大财政科技投入，并采取措施引导、鼓励各类科技创新主体增加对科学技术研究开发经费的投入。全社会科学技术研究开发经费应当占本市国内生产总值的百分之四以上。
+
+[第 36 条 · 第三十六条第二款的全社会科学技术研究开发经费占比 · 查看 Lean 形式化](上海市科学技术进步条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十六条第二款的全社会科学技术研究开发经费占比。全社会科学技术研究开发经费占本市国内生产总值的比例应达到百分之四，经费与总值采用相同单位。 -/
+def meetsResearchSpendingMinimum (spending gdp : Nat) : Bool :=
+  decide (0 < gdp) && decide (4 * gdp ≤ 100 * spending)
+
+theorem exactlyFourPercentMeetsMinimum (spending gdp : Nat)
+    (hPositive : 0 < gdp) (hExact : 100 * spending = 4 * gdp) :
+    meetsResearchSpendingMinimum spending gdp = true := by
+  simp [meetsResearchSpendingMinimum, hPositive, hExact]
+
+example : meetsResearchSpendingMinimum 40 1000 = true := by decide
+example : meetsResearchSpendingMinimum 39 1000 = false := by decide
+example : meetsResearchSpendingMinimum 0 0 = false := by decide
+```
+
+</details>
+
+### [上海市粮食安全保障条例](https://flk.npc.gov.cn/detail?id=ff808181999a5e270199e69d5d1e17d6)
+
+索引公布日 2025-07-31，施行日 2025-09-01。
+
+> 第二十四条　本市政府成品粮储备规模应当符合国家规定的要求。区级政府粮食储备应当按照国家规定优先满足成品粮储备要求。鼓励承储政府粮食储备的企业或者其他组织提高小包装成品粮的储备比例。
+> 轮入的政府成品粮储备应当由当年新粮加工，当年新粮未收获前，可以由上一年度新粮加工。
+
+[第 24 条 · 第二款 · 查看 Lean 形式化](上海市粮食安全保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。轮入的政府成品粮可由当年新粮加工。在当年新粮尚未收获时，也可由上一年度新粮加工。 -/
+inductive RotationGrainSource where
+  | currentYear
+  | previousYear
+  | older
+
+def eligibleRotationGrain (currentYearHarvested : Bool) : RotationGrainSource → Bool
+  | .currentYear => true
+  | .previousYear => !currentYearHarvested
+  | .older => false
+
+theorem previousYearDisallowedAfterHarvest :
+    eligibleRotationGrain true .previousYear = false := rfl
+
+example : eligibleRotationGrain false .previousYear = true := by decide
+example : eligibleRotationGrain false .older = false := by decide
+```
+
+</details>
+
+> 第三十二条　从事粮食收购、储存及其运输和政策性粮食购销活动的经营者，应当建立粮食质量安全档案，如实记录质量等级、品质情况、药剂使用情况以及其他有关质量安全信息。粮食质量安全档案的保存期不得少于三年。粮食物资储备部门应当对相关经营者加强指导。
+
+[第 32 条 · 第一、二句 · 查看 Lean 形式化](上海市粮食安全保障条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一、二句。从事所列活动的经营者须建立粮食质量安全档案，如实记录规定信息，保存期至少三年。 -/
+def grainRecordsCompliant (established accurateReport : Bool) (retentionYears : Nat) : Bool :=
+  established && accurateReport && decide (3 ≤ retentionYears)
+
+theorem twoYearsInsufficientForGrainRecords :
+    grainRecordsCompliant true true 2 = false := by decide
+
+example : grainRecordsCompliant true true 3 = true := by decide
+example : grainRecordsCompliant true false 5 = false := by decide
+```
+
+</details>
+
+### [上海市红十字会条例](https://flk.npc.gov.cn/detail?id=ff808181844232f70184e01a8758091c)
+
+索引公布日 2022-06-22，施行日 2022-07-01。
+
+> 第三十二条　红十字会应当向捐赠人开具由财政部门统一监（印）制的公益事业捐赠票据。捐赠人匿名或者放弃接受捐赠票据的，红十字会应当做好相关记录。
+
+[第 32 条 · 匿名捐赠与放弃接受捐赠票据的记录义务 · 查看 Lean 形式化](上海市红十字会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 匿名捐赠与放弃接受捐赠票据的记录义务。捐赠人匿名或者放弃接受捐赠票据时，红十字会应当做好相关记录。 -/
+def donationRecordRequired (anonymous waivesReceipt : Prop) : Prop :=
+  anonymous ∨ waivesReceipt
+
+theorem waiverRequiresDonationRecord {anonymous waivesReceipt : Prop}
+    (h : waivesReceipt) : donationRecordRequired anonymous waivesReceipt := Or.inr h
+
+example : donationRecordRequired False True := Or.inr trivial
+example : donationRecordRequired True False := Or.inl trivial
+example : ¬ donationRecordRequired False False := by
+  unfold donationRecordRequired
+  decide
+```
+
+</details>
+
+### [上海市终身教育促进条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee6144950310)
+
+索引公布日 2026-03-31，施行日 2026-04-01。
+
+> 第八条　企业应当按照规定，足额提取职业培训经费，并可依法在税前扣除。企业用于一线职工的培训经费所占比例，应当高于职业培训经费总额的百分之六十，并每年将经费使用情况向职工代表大会报告。
+> 民办非企业单位以及其他组织应当为本单位在职人员职业培训提供经费保障。
+
+[第 8 条 · 第八条第一款的一线职工培训经费比例 · 查看 Lean 形式化](上海市终身教育促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第八条第一款的一线职工培训经费比例。职业培训经费总额为正时，一线职工培训经费必须严格超过总额的百分之六十。 -/
+def meetsFrontlineTrainingShare (frontline total : Nat) : Prop :=
+  0 < total ∧ 60 * total < 100 * frontline
+
+theorem sixtyPercentIsInsufficient (frontline total : Nat)
+    (atThreshold : 60 * total = 100 * frontline) :
+    ¬ meetsFrontlineTrainingShare frontline total := by
+  intro meets
+  exact (Nat.lt_irrefl _) (atThreshold ▸ meets.2)
+
+example : meetsFrontlineTrainingShare 61 100 := by
+  unfold meetsFrontlineTrainingShare
+  decide
+example : ¬ meetsFrontlineTrainingShare 60 100 := by
+  unfold meetsFrontlineTrainingShare
+  decide
+```
+
+</details>
+
+### [上海市经济技术开发区条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f478cb3491)
+
+国家库快照版本 4028abcc61277793016127f478cb3491。
+
+> 第十二条　外商投资企业应在中国人民银行批准的金融机构开立帐户。如需在国外或港澳地区的金融机构开立帐户的，应事先经国家外汇管理部门批准。
+
+[第 12 条 · 开发区外商投资企业的金融机构开户 · 查看 Lean 形式化](上海市经济技术开发区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发区外商投资企业的金融机构开户。普通开户须选择中国人民银行批准的金融机构；需在国外或港澳地区开户时，须事先取得国家外汇管理部门批准。 -/
+def meetsAccountOpeningRequirement
+    (foreignOrHongKongMacau institutionApproved priorExchangeApproval : Bool) : Bool :=
+  if foreignOrHongKongMacau then priorExchangeApproval else institutionApproved
+
+theorem institutionApprovalCannotReplacePriorApproval (institutionApproved : Bool) :
+    meetsAccountOpeningRequirement true institutionApproved false = false := by rfl
+
+example : meetsAccountOpeningRequirement true false true = true := by decide
+example : meetsAccountOpeningRequirement false false true = false := by decide
+```
+
+</details>
+
+> 第二十六条　开发区内可以建立保税仓库，为开发区内外的企业提供服务。经国家主管部门批准，还可以建立转口型保税仓库和保税加工区。
+
+[第 26 条 · 开发区保税仓库和保税加工区的设立 · 查看 Lean 形式化](上海市经济技术开发区条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发区保税仓库和保税加工区的设立。开发区内可以建立普通保税仓库；建立转口型保税仓库或保税加工区还须国家主管部门批准。 -/
+inductive BondedFacility where
+  | warehouse
+  | reexportWarehouse
+  | processingZone
+
+def mayEstablishBondedFacility
+    (inDevelopmentZone nationalApproval : Bool) (facility : BondedFacility) : Bool :=
+  inDevelopmentZone && (match facility with
+    | .warehouse => true
+    | .reexportWarehouse | .processingZone => nationalApproval)
+
+theorem processingZoneRequiresNationalApproval :
+    mayEstablishBondedFacility true false .warehouse = true ∧
+    mayEstablishBondedFacility true false .processingZone = false := by decide
+
+example : mayEstablishBondedFacility true true .reexportWarehouse = true := by decide
+example : mayEstablishBondedFacility false true .warehouse = false := by decide
+```
+
+</details>
 
 ### [上海市老年人权益保障条例](https://mzj.sh.gov.cn/MZ_zhuzhan247_0-2-8-15-55-231/20260818/48241595d6734afdaddbde7c69c8322b.html)
 
@@ -73,166 +3059,556 @@ example : discount .market = .encouraged := rfl
 
 </details>
 
+### [上海市职业教育条例](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168db6c95980c74)
+
+索引公布日 2018-11-22，施行日 2019-03-01。
+
+> 第十九条　申请设立中等职业学校的，审批机关应当自受理之日起三个月内以书面形式作出是否批准的决定，并送达申请人；申请设立高等职业学校的，审批机关自受理之日起六个月内以书面形式作出是否批准的决定，并送达申请人。
+> 经批准设立的职业学校，审批机关应当按照法律、行政法规的规定，向其颁发办学许可证。取得办学许可证的职业学校，应当依法办理法人登记。
+> 审批机关对批准设立的职业学校，应当通过政府网站或者其他方式向社会公示。
+
+[第 19 条 · 第一款书面审批决定及送达期限 · 查看 Lean 形式化](上海市职业教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款书面审批决定及送达期限。以受理日为起点，按已依法计算的经过月数检查书面决定及送达申请人是否均在期限内，中等职业学校为三个月，高等职业学校为六个月。 -/
+inductive SchoolLevel where
+  | secondary
+  | higher
+
+def approvalDeadlineMonths : SchoolLevel → Nat
+  | .secondary => 3
+  | .higher => 6
+
+def timelyWrittenDecision (level : SchoolLevel)
+    (decisionMonths deliveryMonths : Nat) (written : Bool) : Bool :=
+  written && decide (decisionMonths ≤ approvalDeadlineMonths level) &&
+    decide (deliveryMonths ≤ approvalDeadlineMonths level)
+
+theorem fourMonthsDistinguishesApprovalDeadlines :
+    timelyWrittenDecision .higher 4 4 true = true ∧
+    timelyWrittenDecision .secondary 4 4 true = false := by decide
+
+example : timelyWrittenDecision .secondary 3 3 true = true := rfl
+example : timelyWrittenDecision .higher 6 7 true = false := rfl
+```
+
+</details>
+
+### [上海市街道办事处条例](https://flk.npc.gov.cn/detail?id=ff808181842c283a018432989d0819d8)
+
+索引公布日 2021-07-29，施行日 2021-08-01。
+
+> 第四条　街道办事处的设立、变更或者撤销，应当根据地域条件和居民分布状况，符合便于联系群众、有效服务和管理的原则。街道办事处的设立、变更或者撤销，由区人民政府提出，经市民政局审核后，报市人民政府批准。
+
+[第 4 条 · 街道办事处设立、变更或撤销的报批程序 · 查看 Lean 形式化](上海市街道办事处条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 街道办事处设立、变更或撤销的报批程序。应先由区人民政府提出，经市民政局审核后报市人民政府批准。 -/
+def approvalStepsMet (districtProposal civilAffairsReviewedBeforeSubmission
+    municipalApproval : Bool) : Bool :=
+  districtProposal && civilAffairsReviewedBeforeSubmission && municipalApproval
+
+theorem municipal_review_required :
+    approvalStepsMet true false true = false := by decide
+
+example : approvalStepsMet true true true = true := by decide
+example : approvalStepsMet true true false = false := by decide
+```
+
+</details>
+
+### [上海市遗体捐献条例](https://flk.npc.gov.cn/detail?id=ff8081817a33336d017a3808c7b707e3)
+
+索引公布日 2020-12-30，施行日 2021-01-01。
+
+> 第十五条　遗体捐献的执行人，可以是捐献人的近亲属或者在工作上、生活上有密切关系的其他自然人，也可以是捐献人生前所在单位、居住地的居（村）民委员会、养老机构或者其他有关单位。
+
+[第 15 条 · 遗体捐献执行人资格 · 查看 Lean 形式化](上海市遗体捐献条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 遗体捐献执行人资格。执行人可为近亲属、工作或生活上有密切关系的其他自然人、生前所在单位、居住地居（村）民委员会、养老机构或其他有关单位。 -/
+def executorEligible (closeRelative closeAtWork closeInLife formerEmployer
+    localCommittee elderCareInstitution otherRelatedUnit : Bool) : Bool :=
+  closeRelative || closeAtWork || closeInLife || formerEmployer ||
+    localCommittee || elderCareInstitution || otherRelatedUnit
+
+theorem unrelatedCandidateIneligible :
+    executorEligible false false false false false false false = false := by decide
+
+example : executorEligible false false false false true false false = true := by decide
+example : executorEligible false false true false false false false = true := by decide
+example : executorEligible false false false false false false false = false := by decide
+```
+
+</details>
+
+### [上海市音像制品管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fbcf9ff2a14)
+
+索引公布日 2024-12-31，施行日 2025-01-01。
+
+> 第二十四条　音像复制单位应当保存所复制的音像制品的样品和委托方提供的复制委托书及有关证明文件，保存的期限不少于两年。
+
+[第 24 条 · 复制单位留存义务 · 查看 Lean 形式化](上海市音像制品管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 复制单位留存义务。复制单位应同时保存复制品样品、复制委托书和相关证明文件，三类材料各至少保存两年。 -/
+def meetsRetentionRequirements (sampleYears mandateYears proofYears : Nat) : Prop :=
+  2 ≤ sampleYears ∧ 2 ≤ mandateYears ∧ 2 ≤ proofYears
+
+theorem short_proof_retention_fails (sampleYears mandateYears proofYears : Nat)
+    (tooShort : proofYears < 2) :
+    ¬ meetsRetentionRequirements sampleYears mandateYears proofYears := by
+  intro retention
+  exact (Nat.not_le_of_gt tooShort) retention.2.2
+
+example : meetsRetentionRequirements 2 3 2 := by
+  unfold meetsRetentionRequirements
+  decide
+
+example : ¬ meetsRetentionRequirements 2 2 1 := by
+  unfold meetsRetentionRequirements
+  decide
+```
+
+</details>
+
+### [上海市预防未成年人犯罪条例](https://flk.npc.gov.cn/detail?id=ff8081818364da140184079108763296)
+
+索引公布日 2022-02-18，施行日 2022-03-01。
+
+> 第十七条　乡镇人民政府、街道办事处应当统筹辖区内的社区服务中心、党群服务中心、青少年活动中心、法治教育实践基地、商贸市场、企业事业单位等资源，设置至少一处预防未成年人犯罪服务站点，为专业服务机构等开展预防未成年人犯罪工作提供条件。
+
+[第 17 条 · 乡镇人民政府和街道办事处设置服务站点的数量要求 · 查看 Lean 形式化](上海市预防未成年人犯罪条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡镇人民政府和街道办事处设置服务站点的数量要求。每个适用辖区至少设置一处预防未成年人犯罪服务站点，以下只建模站点数量。 -/
+def stationMinimum (stationCount : Nat) : Prop :=
+  1 ≤ stationCount
+
+theorem stationMinimum_iff_nonzero (stationCount : Nat) :
+    stationMinimum stationCount ↔ stationCount ≠ 0 := by
+  cases stationCount with
+  | zero => unfold stationMinimum; decide
+  | succ n =>
+    unfold stationMinimum
+    simp
+
+example : stationMinimum 1 := by unfold stationMinimum; decide
+example : ¬ stationMinimum 0 := by unfold stationMinimum; decide
+```
+
+</details>
+
+### [上海市高等教育促进条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01622d74e5f52f88)
+
+索引公布日 2017-12-28，施行日 2018-03-15。
+
+> 第二十三条　地方公办高校自主制定本校教师和相关专业技术人员职称评审办法和操作方案，报教育、人力资源社会保障部门备案后，在核定的岗位结构比例内，自主开展评聘工作。
+> 市教育、人力资源社会保障等部门应当根据学校建设和发展情况，确定并动态调整地方公办高校的专业技术职务岗位结构比例。
+
+[第 23 条 · 第一款，地方公办高校自主开展职称评聘 · 查看 Lean 形式化](上海市高等教育促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，地方公办高校自主开展职称评聘。报教育、人力资源社会保障两部门备案后，在核定的岗位结构比例内开展自主评聘。 -/
+def titleReviewConditionsMet
+    (educationFiled humanResourcesFiled withinApprovedRatio : Bool) : Bool :=
+  educationFiled && humanResourcesFiled && withinApprovedRatio
+
+theorem overQuotaFailsDespiteDualFiling :
+    titleReviewConditionsMet true true false = false := by
+  rfl
+
+example : titleReviewConditionsMet true true true = true := by decide
+example : titleReviewConditionsMet true false true = false := by decide
+example : titleReviewConditionsMet false true true = false := by decide
+```
+
+</details>
+
+### [上海市鼓励引进技术的吸收与创新规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bad911afd)
+
+国家库快照版本 4028abcc612777930161285bad911afd。
+
+> 第十条　市各有关部门用于技术进步的其他专项资金，应当确定高于百分之十的比例用于鼓励吸收与创新，重点支持引进高新技术的研究开发、成果转化和认证。
+
+[第 10 条 · 第十条其他技术进步专项资金分配比例 · 查看 Lean 形式化](上海市鼓励引进技术的吸收与创新规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十条其他技术进步专项资金分配比例。以同一精度的非负金额记录专项资金总额和其中用于鼓励吸收与创新的金额，通过乘法检验严格高于百分之十。 -/
+def exceedsAllocationThreshold (allocated total : Nat) : Bool :=
+  decide (total < allocated * 10)
+
+theorem exactTenthFails (allocated : Nat) :
+    exceedsAllocationThreshold allocated (allocated * 10) = false := by
+  simp [exceedsAllocationThreshold]
+
+example : exceedsAllocationThreshold 101 1000 = true := by decide
+example : exceedsAllocationThreshold 100 1000 = false := by decide
+```
+
+</details>
+
+> 第十二条　下列项目或者技术可以获得技术开发经费的补贴：
+> （一）属于国家技术创新项目或者本市重点支持的吸收与创新项目；
+> （二）在吸收基础上创新的、具有市场竞争力或者获得自主知识产权的技术；
+> （三）未列入市吸收与创新年度计划，但符合指导目录要求，经过市经济行政管理部门组织鉴定，确认其技术上有重大突破并形成一定规模的项目。
+
+[第 12 条 · 第十二条第三项未列入年度计划的项目 · 查看 Lean 形式化](上海市鼓励引进技术的吸收与创新规定.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十二条第三项未列入年度计划的项目。配合目录与鉴定条件，第三项要求未列入年度计划，且经市经济行政管理部门组织鉴定确认技术有重大突破并形成一定规模。 -/
+def eligibleUnderThirdItem
+    (listed directoryFits departmentAppraisal majorBreakthrough adequateScale : Bool) : Bool :=
+  !listed && directoryFits && departmentAppraisal && majorBreakthrough && adequateScale
+
+theorem unlistedQualifiedProjectEligible :
+    eligibleUnderThirdItem false true true true true = true := by decide
+
+example : eligibleUnderThirdItem false true true true true = true := by decide
+example : eligibleUnderThirdItem false true true true false = false := by decide
+example : eligibleUnderThirdItem true true true true true = false := by decide
+```
+
+</details>
+
+### [中国（上海）自由贸易试验区临港新片区条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ea8e7a7e1b7b)
+
+索引公布日 2022-02-18，施行日 2022-03-01。
+
+> 第五十三条　取得相关资质或者当事人指定的外籍人员，可以采用线上或者线下方式出席涉临港新片区相关商事仲裁、调解程序。
+> 执业年限满一年的外国律师，可以受聘担任注册在临港新片区内的律师事务所的法律顾问。鼓励注册在临港新片区内的律师事务所引进获得特许律师执业许可的中国籍涉外法律服务人才。
+
+[第 53 条 · 第二款关于聘任外国律师为法律顾问的条件 · 查看 Lean 形式化](中国（上海）自由贸易试验区临港新片区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款关于聘任外国律师为法律顾问的条件。执业满一年的外国律师可以受聘担任注册在临港新片区的律师事务所的法律顾问。 -/
+def foreignLawyerConsultantEligible
+    (foreignLawyer firmRegisteredInLingang : Bool) (completedPracticeYears : Nat) : Bool :=
+  foreignLawyer && firmRegisteredInLingang && decide (1 ≤ completedPracticeYears)
+
+theorem one_completed_year_meets_foreign_lawyer_threshold
+    (completedPracticeYears : Nat) (h : 1 ≤ completedPracticeYears) :
+    foreignLawyerConsultantEligible true true completedPracticeYears = true := by
+  simp [foreignLawyerConsultantEligible, h]
+
+example : foreignLawyerConsultantEligible true true 1 = true := rfl
+example : foreignLawyerConsultantEligible true true 0 = false := rfl
+example : foreignLawyerConsultantEligible true false 2 = false := rfl
+```
+
+</details>
+
+### [中国（上海）自由贸易试验区条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ac96123b02cad)
+
+索引公布日 2025-09-25，施行日 2025-09-29。
+
+> 第五条　充分激发经营主体活力，法律、法规、规章未禁止的事项，鼓励自然人、法人和非法人组织在自贸试验区积极开展改革创新活动。
+> 本市营造自贸试验区敢为人先、改革创新、宽容失败的社会氛围。改革创新未能实现预期目标，但有关单位和个人依照国家和本市有关规定决策、实施，且勤勉尽责、未牟取私利的，不作负面评价，依法免除相关责任。
+
+[第 5 条 · 未达预期目标的改革创新 · 查看 Lean 形式化](中国（上海）自由贸易试验区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未达预期目标的改革创新。依照国家和本市有关规定决策、实施，且勤勉尽责、未牟取私利的，不作负面评价并依法免除相关责任。 -/
+def qualifiesForInnovationProtection (missedGoal compliantDecision
+    compliantImplementation diligent privateGain : Bool) : Bool :=
+  missedGoal && compliantDecision && compliantImplementation && diligent && !privateGain
+
+theorem privateGainDefeatsInnovationProtection :
+    qualifiesForInnovationProtection true true true true true = false := by decide
+
+example : qualifiesForInnovationProtection true true true true false = true := by decide
+example : qualifiesForInnovationProtection true true false true false = false := by decide
+```
+
+</details>
+
+> 第十三条　自贸试验区落实外商投资准入前国民待遇加负面清单管理制度。外国投资者、外商投资企业在自贸试验区内投资，应当符合《自由贸易试验区外商投资准入特别管理措施（负面清单）》的有关规定。负面清单以外的领域，按照内外资一致原则实施管理，不得设置隐性壁垒。
+> 负面清单以内的领域，符合自贸试验区发展实际的特殊投资项目，自贸试验区可以按照国家规定，实行外商投资试验性政策措施，开展更高水平开放试点。
+
+[第 13 条 · 负面清单内特殊投资项目的试点措施 · 查看 Lean 形式化](中国（上海）自由贸易试验区条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 负面清单内特殊投资项目的试点措施。对负面清单以内且符合自贸试验区发展实际的特殊投资项目，可以按照国家规定实行试验性政策措施。 -/
+def meetsInvestmentPilotConditions (insideNegativeList specialProject
+    fitsZoneDevelopment followsNationalRules : Bool) : Bool :=
+  insideNegativeList && specialProject && fitsZoneDevelopment && followsNationalRules
+
+theorem listedSpecialProjectMeetsPilotConditions :
+    meetsInvestmentPilotConditions true true true true = true := by decide
+
+example : meetsInvestmentPilotConditions true true false true = false := by decide
+example : meetsInvestmentPilotConditions true true true false = false := by decide
+example : meetsInvestmentPilotConditions true true true true = true := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [上海市中医药条例](原文/上海市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39cfd9017b4d1cc7ba11b0) | 58 | [13](上海市中医药条例.lean#L11) |
+| [上海市中华鲟保护管理条例](原文/上海市中华鲟保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201739dada33e1847) | 40 | [19](上海市中华鲟保护管理条例.lean#L11) |
+| [上海市中小学校外实践教育促进规定](原文/上海市中小学校外实践教育促进规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289516019275498c0f6d2a) | 25 | [11](上海市中小学校外实践教育促进规定.lean#L11) |
+| [上海市中小学校学生伤害事故处理条例](原文/上海市中小学校学生伤害事故处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fc30c7d2b24) | 26 | [19](上海市中小学校学生伤害事故处理条例.lean#L11) |
+| [上海市乡村振兴促进条例](原文/上海市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c0be490185c447276a0f71) | 75 | [56](上海市乡村振兴促进条例.lean#L11) |
+| [上海市人民代表大会专门委员会工作条例](原文/上海市人民代表大会专门委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c5017789f7da8f117b) | 32 | [22](上海市人民代表大会专门委员会工作条例.lean#L11) |
+| [上海市人民代表大会常务委员会主任会议议事规则](原文/上海市人民代表大会常务委员会主任会议议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901955f2f17835a6b) | 21 | [9](上海市人民代表大会常务委员会主任会议议事规则.lean#L11) |
+| [上海市人民代表大会常务委员会任免国家机关工作人员条例](原文/上海市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184e04719544894) | 32 | [16](上海市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11) |
+| [上海市人民代表大会常务委员会讨论、决定重大事项的规定](原文/上海市人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f46d783483) | 16 | [7](上海市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L11) |
+| [上海市人民代表大会常务委员会议事规则](原文/上海市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d68080186979786606ba8) | 54 | [44](上海市人民代表大会常务委员会议事规则.lean#L11) |
+| [上海市人民代表大会议事规则](原文/上海市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183d53125c1236e) | 81 | [8](上海市人民代表大会议事规则.lean#L11) · [29](上海市人民代表大会议事规则.lean#L26) |
+| [上海市人民建议征集若干规定](原文/上海市人民建议征集若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dbd9f82ac6129) | 22 | [8](上海市人民建议征集若干规定.lean#L11) · [11](上海市人民建议征集若干规定.lean#L34) |
+| [上海市会展业条例](原文/上海市会展业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172987dd90c1556) | 55 | [33](上海市会展业条例.lean#L11) |
+| [上海市促进中小企业发展条例](原文/上海市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc304a233630) | 47 | [12](上海市促进中小企业发展条例.lean#L11) · [14](上海市促进中小企业发展条例.lean#L27) |
+| [上海市促进农业科技进步若干规定](原文/上海市促进农业科技进步若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f2d2f1d14037) | 21 | [8](上海市促进农业科技进步若干规定.lean#L11) |
+| [上海市促进多元化解矛盾纠纷条例](原文/上海市促进多元化解矛盾纠纷条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b4d00d84711cc) | 72 | [27](上海市促进多元化解矛盾纠纷条例.lean#L11) · [40](上海市促进多元化解矛盾纠纷条例.lean#L26) |
+| [上海市促进家庭农场发展条例](原文/上海市促进家庭农场发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d78670c271a17) | 25 | [7](上海市促进家庭农场发展条例.lean#L11) |
+| [上海市促进科技成果转化条例](原文/上海市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282857c76b28) | 43 | [42](上海市促进科技成果转化条例.lean#L11) |
+| [上海市促进虹桥国际中央商务区发展条例](原文/上海市促进虹桥国际中央商务区发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d68080186926061a27cd0) | 69 | [56](上海市促进虹桥国际中央商务区发展条例.lean#L11) |
+| [上海市促进邮轮经济发展若干规定](原文/上海市促进邮轮经济发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019cb1674ef90919) | 27 | [7](上海市促进邮轮经济发展若干规定.lean#L11) |
+| [上海市促进长三角政务服务“一网通办”规定](原文/上海市促进长三角政务服务“一网通办”规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ed9feaca952ca) | 15 | [6](上海市促进长三角政务服务“一网通办”规定.lean#L11) |
+| [上海市促进长三角生态绿色一体化发展示范区高质量发展条例](原文/上海市促进长三角生态绿色一体化发展示范区高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019319e11cf840df) | 66 | [14](上海市促进长三角生态绿色一体化发展示范区高质量发展条例.lean#L11) · [57](上海市促进长三角生态绿色一体化发展示范区高质量发展条例.lean#L32) |
+| [上海市公共卫生应急管理条例](原文/上海市公共卫生应急管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b82fb97b2b34) | 85 | [76](上海市公共卫生应急管理条例.lean#L11) |
+| [上海市公共文化服务保障与促进条例](原文/上海市公共文化服务保障与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b838f2662b8a) | 69 | [22](上海市公共文化服务保障与促进条例.lean#L11) |
+| [上海市公园管理条例](原文/上海市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb47234d0232) | 35 | [13](上海市公园管理条例.lean#L11) |
+| [上海市区人民代表大会常务委员会街道工作委员会工作条例](原文/上海市区人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4fa5883415dc) | 23 | [11](上海市区人民代表大会常务委员会街道工作委员会工作条例.lean#L11) |
+| [上海市华侨权益保护条例](原文/上海市华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc077452322c) | 32 | [27](上海市华侨权益保护条例.lean#L11) |
+| [上海市历史文化名镇保护条例](原文/上海市历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019cb17302bf5917) | 42 | [13](上海市历史文化名镇保护条例.lean#L11) |
+| [上海市反不正当竞争条例](原文/上海市反不正当竞争条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b84311ad8) | 32 | [16](上海市反不正当竞争条例.lean#L11) · [28](上海市反不正当竞争条例.lean#L31) |
+| [上海市发展方式绿色转型促进条例](原文/上海市发展方式绿色转型促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d732a18a61211) | 57 | [43](上海市发展方式绿色转型促进条例.lean#L11) |
+| [上海市各级人民代表大会常务委员会监督条例](原文/上海市各级人民代表大会常务委员会监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c517332c04c82) | 68 | [22](上海市各级人民代表大会常务委员会监督条例.lean#L11) · [50](上海市各级人民代表大会常务委员会监督条例.lean#L26) |
+| [上海市国防教育条例](原文/上海市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285983c418e4) | 28 | [5](上海市国防教育条例.lean#L11) |
+| [上海市地下空间规划建设条例](原文/上海市地下空间规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a38820c0108ba) | 35 | [18](上海市地下空间规划建设条例.lean#L11) · [19](上海市地下空间规划建设条例.lean#L28) · [32](上海市地下空间规划建设条例.lean#L53) |
+| [上海市城市更新条例](原文/上海市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d462f72586932) | 64 | [30](上海市城市更新条例.lean#L11) · [40](上海市城市更新条例.lean#L26) · [45](上海市城市更新条例.lean#L45) |
+| [上海市妇女权益保障条例](原文/上海市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193191026277cba) | 70 | [37](上海市妇女权益保障条例.lean#L11) · [61](上海市妇女权益保障条例.lean#L30) |
+| [上海市实施《中华人民共和国义务教育法》办法](原文/上海市实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019319d6bfb2030d) | 52 | [11](上海市实施《中华人民共和国义务教育法》办法.lean#L11) · [14](上海市实施《中华人民共和国义务教育法》办法.lean#L27) · [25](上海市实施《中华人民共和国义务教育法》办法.lean#L45) |
+| [上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019ac9c0c35217b9) | 68 | [16](上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11) · [21](上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L29) |
+| [上海市实施《中华人民共和国农业技术推广法》办法](原文/上海市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285aa38c1a01) | 36 | [26](上海市实施《中华人民共和国农业技术推广法》办法.lean#L11) · [34](上海市实施《中华人民共和国农业技术推广法》办法.lean#L34) |
+| [上海市实施《中华人民共和国国家通用语言文字法》办法](原文/上海市实施《中华人民共和国国家通用语言文字法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fed3d34006) | 22 | [9](上海市实施《中华人民共和国国家通用语言文字法》办法.lean#L11) · [12](上海市实施《中华人民共和国国家通用语言文字法》办法.lean#L27) |
+| [上海市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/上海市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128598b6018ec) | 36 | [15](上海市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11) · [29](上海市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L30) |
+| [上海市实施《中华人民共和国教师法》办法](原文/上海市实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed29f12ceb) | 24 | [11](上海市实施《中华人民共和国教师法》办法.lean#L11) · [12](上海市实施《中华人民共和国教师法》办法.lean#L29) |
+| [上海市实施《中华人民共和国残疾人保障法》办法](原文/上海市实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f5425f1cb205e) | 60 | [39](上海市实施《中华人民共和国残疾人保障法》办法.lean#L11) · [55](上海市实施《中华人民共和国残疾人保障法》办法.lean#L39) |
+| [上海市实施《中华人民共和国突发事件应对法》办法](原文/上海市实施《中华人民共和国突发事件应对法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc32fcdb3686) | 46 | [36](上海市实施《中华人民共和国突发事件应对法》办法.lean#L11) |
+| [上海市实施宪法宣誓制度办法](原文/上海市实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01662b011fe80272) | 11 | [8](上海市实施宪法宣誓制度办法.lean#L11) |
+| [上海市少数民族权益保障条例](原文/上海市少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c51845cb04d59) | 33 | [21](上海市少数民族权益保障条例.lean#L11) · [22](上海市少数民族权益保障条例.lean#L35) |
+| [上海市居民委员会工作条例](原文/上海市居民委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e72237ae379b) | 39 | [18](上海市居民委员会工作条例.lean#L11) · [30](上海市居民委员会工作条例.lean#L33) |
+| [上海市志愿服务条例](原文/上海市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703717e8ff4f20) | 36 | [17](上海市志愿服务条例.lean#L11) · [21](上海市志愿服务条例.lean#L26) · [32](上海市志愿服务条例.lean#L42) |
+| [上海市拆除违法建筑若干规定](原文/上海市拆除违法建筑若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc12025234c2) | 24 | [9](上海市拆除违法建筑若干规定.lean#L11) |
+| [上海市推进国际商事仲裁中心建设条例](原文/上海市推进国际商事仲裁中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cebce82a75598) | 38 | [22](上海市推进国际商事仲裁中心建设条例.lean#L11) |
+| [上海市推进国际航运中心建设条例](原文/上海市推进国际航运中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601954b29a07e771f) | 40 | [14](上海市推进国际航运中心建设条例.lean#L11) · [15](上海市推进国际航运中心建设条例.lean#L28) |
+| [上海市推进国际贸易中心建设条例](原文/上海市推进国际贸易中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72003c7d088a) | 60 | [19](上海市推进国际贸易中心建设条例.lean#L11) |
+| [上海市推进国际金融中心建设条例](原文/上海市推进国际金融中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c01927552348b44fd) | 65 | [50](上海市推进国际金融中心建设条例.lean#L11) |
+| [上海市推进科技创新中心建设条例](原文/上海市推进科技创新中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e2e7c047dd7) | 59 | [21](上海市推进科技创新中心建设条例.lean#L11) · [38](上海市推进科技创新中心建设条例.lean#L33) |
+| [上海市文物保护条例](原文/上海市文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed267a2ce7) | 44 | [22](上海市文物保护条例.lean#L11) |
+| [上海市无废城市建设条例](原文/上海市无废城市建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ef0c5833659bf) | 55 | [33](上海市无废城市建设条例.lean#L11) |
+| [上海市服务办好中国国际进口博览会条例](原文/上海市服务办好中国国际进口博览会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d68080186979ed34d6c9f) | 40 | [35](上海市服务办好中国国际进口博览会条例.lean#L11) |
+| [上海市未成年人保护条例](原文/上海市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c518eb28e4d7d) | 87 | [57](上海市未成年人保护条例.lean#L11) |
+| [上海市标准化条例](原文/上海市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d67162b322b84) | 44 | [25](上海市标准化条例.lean#L11) |
+| [上海市民营经济促进条例](原文/上海市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019ac95b531c141e) | 88 | [14](上海市民营经济促进条例.lean#L11) |
+| [上海市水上搜寻救助条例](原文/上海市水上搜寻救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e29b28c7c65d9) | 40 | [18](上海市水上搜寻救助条例.lean#L11) |
+| [上海市水产养殖保护规定](原文/上海市水产养殖保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe51e136127) | 28 | [12](上海市水产养殖保护规定.lean#L11) · [20](上海市水产养殖保护规定.lean#L31) |
+| [上海市法律援助若干规定](原文/上海市法律援助若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ac98468492e5a) | 25 | [13](上海市法律援助若干规定.lean#L11) |
+| [上海市漕河泾新兴技术开发区条例](原文/上海市漕河泾新兴技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fc907042cc9) | 22 | [13](上海市漕河泾新兴技术开发区条例.lean#L11) |
+| [上海市知识产权保护条例](原文/上海市知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a2e2abe017a31a290d60543) | 46 | [38](上海市知识产权保护条例.lean#L11) |
+| [上海市社会救助条例](原文/上海市社会救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01955fc0738f62e9) | 56 | [12](上海市社会救助条例.lean#L11) |
+| [上海市社会治安综合治理条例](原文/上海市社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbeb25742f3c) | 40 | [10](上海市社会治安综合治理条例.lean#L11) |
+| [上海市科学技术普及条例](原文/上海市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183edbc027831bc) | 43 | [25](上海市科学技术普及条例.lean#L11) |
+| [上海市科学技术进步条例](原文/上海市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818fe2c6ba018ff21429323081) | 47 | [36](上海市科学技术进步条例.lean#L11) |
+| [上海市粮食安全保障条例](原文/上海市粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5e270199e69d5d1e17d6) | 65 | [24](上海市粮食安全保障条例.lean#L11) · [32](上海市粮食安全保障条例.lean#L33) |
+| [上海市红十字会条例](原文/上海市红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70184e01a8758091c) | 42 | [32](上海市红十字会条例.lean#L11) |
+| [上海市终身教育促进条例](原文/上海市终身教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee6144950310) | 28 | [8](上海市终身教育促进条例.lean#L11) |
+| [上海市经济技术开发区条例](原文/上海市经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f478cb3491) | 30 | [12](上海市经济技术开发区条例.lean#L11) · [26](上海市经济技术开发区条例.lean#L26) |
 | [上海市老年人权益保障条例](原文/上海市老年人权益保障条例.md) | [法源](https://mzj.sh.gov.cn/MZ_zhuzhan247_0-2-8-15-55-231/20260818/48241595d6734afdaddbde7c69c8322b.html) | 61 | [43](上海市老年人权益保障条例.lean#L11) · [47](上海市老年人权益保障条例.lean#L29) |
-| [上海口岸服务条例](原文/上海口岸服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e715700b375e) | 31 | [第 13 条 · 期限余量](数值规则.lean#L11) |
-| [上海市不动产登记若干规定](原文/上海市不动产登记若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017887c31fbc3c10) | 42 | [第 31 条 · 期限余量](数值规则.lean#L26) |
-| [上海市专利保护条例](原文/上海市专利保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec3d072bf2) | 34 | [第 19 条 · 期限余量](数值规则.lean#L42) |
-| [上海市产品质量条例](原文/上海市产品质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f471923487) | 50 | [第 29 条 · 期限余量](数值规则.lean#L55) |
-| [上海市人口与计划生育条例](原文/上海市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4f90542e04f4) | 48 | [第 27 条 · 期限余量](数值规则.lean#L69) |
-| [上海市人民代表大会关于代表建议、批评和意见的规定](原文/上海市人民代表大会关于代表建议、批评和意见的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ac9c3259f1c87) | 30 | [第 15 条 · 期限余量](数值规则.lean#L86) |
-| [上海市人民代表大会关于代表议案的规定](原文/上海市人民代表大会关于代表议案的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ac9c29eb31c82) | 26 | [第 17 条 · 期限余量](数值规则.lean#L101) |
+| [上海市职业教育条例](原文/上海市职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168db6c95980c74) | 71 | [19](上海市职业教育条例.lean#L11) |
+| [上海市街道办事处条例](原文/上海市街道办事处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a018432989d0819d8) | 27 | [4](上海市街道办事处条例.lean#L11) |
+| [上海市遗体捐献条例](原文/上海市遗体捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a33336d017a3808c7b707e3) | 28 | [15](上海市遗体捐献条例.lean#L11) |
+| [上海市音像制品管理条例](原文/上海市音像制品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fbcf9ff2a14) | 40 | [24](上海市音像制品管理条例.lean#L11) |
+| [上海市预防未成年人犯罪条例](原文/上海市预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140184079108763296) | 60 | [17](上海市预防未成年人犯罪条例.lean#L11) |
+| [上海市高等教育促进条例](原文/上海市高等教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01622d74e5f52f88) | 52 | [23](上海市高等教育促进条例.lean#L11) |
+| [上海市鼓励引进技术的吸收与创新规定](原文/上海市鼓励引进技术的吸收与创新规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bad911afd) | 27 | [10](上海市鼓励引进技术的吸收与创新规定.lean#L11) · [12](上海市鼓励引进技术的吸收与创新规定.lean#L26) |
+| [中国（上海）自由贸易试验区临港新片区条例](原文/中国（上海）自由贸易试验区临港新片区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ea8e7a7e1b7b) | 55 | [53](中国（上海）自由贸易试验区临港新片区条例.lean#L11) |
+| [中国（上海）自由贸易试验区条例](原文/中国（上海）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ac96123b02cad) | 69 | [5](中国（上海）自由贸易试验区条例.lean#L11) · [13](中国（上海）自由贸易试验区条例.lean#L27) |
+| [上海口岸服务条例](原文/上海口岸服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e715700b375e) | 31 | [第 13 条 · 期限余量](数值规则.lean#L11) · [第 29 条 · 罚款区间](条文补录001.lean#L14) |
+| [上海市不动产登记若干规定](原文/上海市不动产登记若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017887c31fbc3c10) | 42 | [第 16 条 · 任一情形](条文补录001.lean#L28) · [第 31 条 · 期限余量](数值规则.lean#L26) |
+| [上海市专利保护条例](原文/上海市专利保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec3d072bf2) | 34 | [第 17 条 · 全部条件](条文补录001.lean#L47) · [第 19 条 · 期限余量](数值规则.lean#L42) · [第 20 条 · 日数余量](条文补录001.lean#L64) · [第 29 条 · 罚款区间](条文补录001.lean#L78) · [第 31 条 · 罚款区间](条文补录001.lean#L91) · [第 33 条 · 任一情形](条文补录001.lean#L104) |
+| [上海市产品质量条例](原文/上海市产品质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f471923487) | 50 | [第 29 条 · 期限余量](数值规则.lean#L55) · [第 34 条 · 工作日数余量](条文补录001.lean#L122) · [第 45 条 · 罚款区间](条文补录001.lean#L136) · [第 46 条 · 罚款区间](条文补录001.lean#L151) · [第 47 条 · 罚款区间](条文补录001.lean#L164) |
+| [上海市人口与计划生育条例](原文/上海市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4f90542e04f4) | 48 | [第 27 条 · 期限余量](数值规则.lean#L69) · [第 45 条 · 罚款区间](条文补录001.lean#L177) |
+| [上海市人民代表大会关于代表建议、批评和意见的规定](原文/上海市人民代表大会关于代表建议、批评和意见的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ac9c3259f1c87) | 30 | [第 12 条 · 工作日数余量](条文补录001.lean#L191) · [第 15 条 · 期限余量](数值规则.lean#L86) |
+| [上海市人民代表大会关于代表议案的规定](原文/上海市人民代表大会关于代表议案的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ac9c29eb31c82) | 26 | [第 10 条 · 日数余量](条文补录001.lean#L208) · [第 17 条 · 期限余量](数值规则.lean#L101) |
 | [上海市人民代表大会常务委员会关于区和乡镇人民代表大会工作的若干规定](原文/上海市人民代表大会常务委员会关于区和乡镇人民代表大会工作的若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018d784e528412d5) | 25 | [第 17 条 · 期限余量](数值规则.lean#L115) |
-| [上海市人民代表大会常务委员会规范性文件备案审查条例](原文/上海市人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193f2d77a4a4fed) | 42 | [第 10 条 · 期限余量](数值规则.lean#L136) |
+| [上海市人民代表大会常务委员会规范性文件备案审查条例](原文/上海市人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193f2d77a4a4fed) | 42 | [第 10 条 · 期限余量](数值规则.lean#L136) · [第 12 条 · 工作日数余量](条文补录001.lean#L223) · [第 15 条 · 日数余量](条文补录001.lean#L238) · [第 18 条 · 任一情形](条文补录001.lean#L252) · [第 30 条 · 任一情形](条文补录001.lean#L270) · [第 31 条 · 任一情形](条文补录001.lean#L290) |
 | [上海市价格管理条例](原文/上海市价格管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285cc89f1c03) | 40 | [第 33 条 · 罚款区间](数值规则.lean#L151) |
-| [上海市优化营商环境条例](原文/上海市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c51574b614bc1) | 99 | [第 32 条 · 期限余量](数值规则.lean#L176) |
-| [上海市住宅物业管理规定](原文/上海市住宅物业管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d786cda671707) | 95 | [第 50 条 · 期限余量](数值规则.lean#L190) |
-| [上海市住房公积金管理若干规定](原文/上海市住房公积金管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127efb55a2f83) | 23 | [第 10 条 · 期限余量](数值规则.lean#L209) |
-| [上海市住房租赁条例](原文/上海市住房租赁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c51843f8b4d51) | 65 | [第 23 条 · 期限余量](数值规则.lean#L223) |
-| [上海市体育发展条例](原文/上海市体育发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cebe351d85720) | 69 | [第 66 条 · 罚款区间](数值规则.lean#L237) |
-| [上海市供水管理条例](原文/上海市供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f61691001f0) | 48 | [第 36 条 · 罚款区间](数值规则.lean#L250) |
-| [上海市供用电条例](原文/上海市供用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc2caa0a3600) | 43 | [第 39 条 · 罚款区间](数值规则.lean#L266) |
-| [上海市促进大型科学仪器设施共享规定](原文/上海市促进大型科学仪器设施共享规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b2e8d017f4f84ed113012) | 33 | [第 13 条 · 期限余量](数值规则.lean#L279) |
+| [上海市优化营商环境条例](原文/上海市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c51574b614bc1) | 99 | [第 32 条 · 期限余量](数值规则.lean#L176) · [第 33 条 · 工作日数余量](条文补录001.lean#L308) · [第 44 条 · 工作日数余量](条文补录001.lean#L326) · [第 61 条 · 工作日数余量](条文补录001.lean#L341) · [第 69 条 · 工作日数余量](条文补录001.lean#L357) |
+| [上海市住宅物业管理规定](原文/上海市住宅物业管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d786cda671707) | 95 | [第 9 条 · 日数余量](条文补录001.lean#L373) · [第 14 条 · 日数余量](条文补录001.lean#L388) · [第 15 条 · 日数余量](条文补录001.lean#L407) · [第 16 条 · 日数余量](条文补录001.lean#L424) · [第 21 条 · 日数余量](条文补录001.lean#L447) · [第 23 条 · 日数余量](条文补录001.lean#L466) · [第 26 条 · 日数余量](条文补录001.lean#L487) · [第 28 条 · 日数余量](条文补录001.lean#L503) · [第 29 条 · 日数余量](条文补录001.lean#L523) · [第 30 条 · 日数余量](条文补录001.lean#L538) · [第 34 条 · 日数余量](条文补录001.lean#L551) · [第 42 条 · 日数余量](条文补录001.lean#L564) · [第 44 条 · 日数余量](条文补录001.lean#L580) · [第 50 条 · 期限余量](数值规则.lean#L190) · [第 54 条 · 日数余量](条文补录001.lean#L604) · [第 56 条 · 禁止行为](条文补录001.lean#L620) · [第 65 条 · 日数余量](条文补录001.lean#L643) · [第 80 条 · 罚款区间](条文补录001.lean#L661) · [第 81 条 · 罚款区间](条文补录001.lean#L674) · [第 83 条 · 罚款区间](条文补录001.lean#L687) · [第 84 条 · 罚款区间](条文补录001.lean#L700) · [第 85 条 · 罚款区间](条文补录001.lean#L713) · [第 86 条 · 罚款区间](条文补录001.lean#L726) · [第 87 条 · 罚款区间](条文补录001.lean#L739) · [第 88 条 · 罚款区间](条文补录001.lean#L752) |
+| [上海市住房公积金管理若干规定](原文/上海市住房公积金管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127efb55a2f83) | 23 | [第 6 条 · 日数余量](条文补录001.lean#L765) · [第 8 条 · 工作日数余量](条文补录001.lean#L780) · [第 10 条 · 期限余量](数值规则.lean#L209) · [第 16 条 · 日数余量](条文补录001.lean#L794) |
+| [上海市住房租赁条例](原文/上海市住房租赁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c51843f8b4d51) | 65 | [第 23 条 · 期限余量](数值规则.lean#L223) · [第 53 条 · 罚款区间](条文补录001.lean#L807) · [第 54 条 · 罚款区间](条文补录001.lean#L820) · [第 55 条 · 罚款区间](条文补录001.lean#L834) · [第 56 条 · 罚款区间](条文补录001.lean#L847) · [第 57 条 · 罚款区间](条文补录001.lean#L861) · [第 59 条 · 罚款区间](条文补录001.lean#L874) · [第 60 条 · 罚款区间](条文补录001.lean#L888) · [第 61 条 · 罚款区间](条文补录001.lean#L902) |
+| [上海市体育发展条例](原文/上海市体育发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cebe351d85720) | 69 | [第 60 条 · 工作日数余量](条文补录001.lean#L915) · [第 66 条 · 罚款区间](数值规则.lean#L237) · [第 67 条 · 罚款区间](条文补录001.lean#L930) · [第 69 条 · 施行日](条文补录001.lean#L944) |
+| [上海市供水管理条例](原文/上海市供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f61691001f0) | 48 | [第 12 条 · 任一情形](条文补录001.lean#L957) · [第 31 条 · 禁止行为](条文补录001.lean#L976) · [第 36 条 · 罚款区间](数值规则.lean#L250) · [第 37 条 · 罚款区间](条文补录001.lean#L992) · [第 40 条 · 罚款区间](条文补录001.lean#L1012) · [第 41 条 · 罚款区间](条文补录001.lean#L1031) |
+| [上海市供用电条例](原文/上海市供用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc2caa0a3600) | 43 | [第 25 条 · 工作日数余量](条文补录001.lean#L1048) · [第 27 条 · 工作日数余量](条文补录001.lean#L1063) · [第 37 条 · 罚款区间](条文补录001.lean#L1078) · [第 38 条 · 罚款区间](条文补录001.lean#L1094) · [第 39 条 · 罚款区间](数值规则.lean#L266) · [第 40 条 · 罚款区间](条文补录001.lean#L1107) · [第 41 条 · 任一情形](条文补录001.lean#L1120) |
+| [上海市促进大型科学仪器设施共享规定](原文/上海市促进大型科学仪器设施共享规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b2e8d017f4f84ed113012) | 33 | [第 13 条 · 期限余量](数值规则.lean#L279) · [第 33 条 · 施行日](条文补录001.lean#L1137) |
 | [上海市促进电子商务发展规定](原文/上海市促进电子商务发展规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe68a33f8e) | 22 | [第 20 条 · 罚款区间](数值规则.lean#L293) |
-| [上海市保护电力设施和维护用电秩序规定](原文/上海市保护电力设施和维护用电秩序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe65a83f8a) | 22 | [第 18 条 · 罚款区间](数值规则.lean#L309) |
-| [上海市信访条例](原文/上海市信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc0a8d7932d4) | 53 | [第 37 条 · 期限余量](数值规则.lean#L323) |
-| [上海市公共图书馆条例](原文/上海市公共图书馆条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f2d0494b4028) | 38 | [第 17 条 · 期限余量](数值规则.lean#L336) |
-| [上海市公共场所控制吸烟条例](原文/上海市公共场所控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d680801869272ed1b7e85) | 23 | [第 19 条 · 罚款区间](数值规则.lean#L350) |
-| [上海市公共汽车和电车客运管理条例](原文/上海市公共汽车和电车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e6cc44b63647) | 55 | [第 44 条 · 期限余量](数值规则.lean#L363) |
-| [上海市公安机关警务辅助人员管理条例](原文/上海市公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184e007d4bc477d) | 44 | [第 41 条 · 罚款区间](数值规则.lean#L377) |
-| [上海市公路管理条例](原文/上海市公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fa519ff262a) | 77 | [第 48 条 · 期限余量](数值规则.lean#L390) |
-| [上海市养犬管理条例](原文/上海市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285ce97d1c24) | 61 | [第 35 条 · 期限余量](数值规则.lean#L403) |
-| [上海市养老服务条例](原文/上海市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def544c018dfa12238e7105) | 110 | [第 94 条 · 期限余量](数值规则.lean#L416) |
+| [上海市保护电力设施和维护用电秩序规定](原文/上海市保护电力设施和维护用电秩序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe65a83f8a) | 22 | [第 10 条 · 禁止行为](条文补录001.lean#L1150) · [第 12 条 · 禁止行为](条文补录001.lean#L1168) · [第 18 条 · 罚款区间](数值规则.lean#L309) · [第 19 条 · 罚款区间](条文补录001.lean#L1185) · [第 20 条 · 罚款区间](条文补录001.lean#L1200) |
+| [上海市信访条例](原文/上海市信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc0a8d7932d4) | 53 | [第 30 条 · 日数余量](条文补录001.lean#L1214) · [第 31 条 · 日数余量](条文补录001.lean#L1231) · [第 34 条 · 日数余量](条文补录001.lean#L1248) · [第 35 条 · 日数余量](条文补录001.lean#L1264) · [第 37 条 · 期限余量](数值规则.lean#L323) · [第 39 条 · 日数余量](条文补录001.lean#L1280) · [第 40 条 · 日数余量](条文补录001.lean#L1294) · [第 41 条 · 日数余量](条文补录001.lean#L1308) |
+| [上海市公共图书馆条例](原文/上海市公共图书馆条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f2d0494b4028) | 38 | [第 17 条 · 期限余量](数值规则.lean#L336) · [第 38 条 · 施行日](条文补录001.lean#L1326) |
+| [上海市公共场所控制吸烟条例](原文/上海市公共场所控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d680801869272ed1b7e85) | 23 | [第 18 条 · 罚款区间](条文补录001.lean#L1339) · [第 19 条 · 罚款区间](数值规则.lean#L350) |
+| [上海市公共汽车和电车客运管理条例](原文/上海市公共汽车和电车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e6cc44b63647) | 55 | [第 13 条 · 全部条件](条文补录001.lean#L1352) · [第 27 条 · 任一情形](条文补录001.lean#L1371) · [第 44 条 · 期限余量](数值规则.lean#L363) · [第 45 条 · 工作日数余量](条文补录001.lean#L1388) · [第 46 条 · 罚款区间](条文补录001.lean#L1401) · [第 47 条 · 罚款区间](条文补录001.lean#L1414) · [第 48 条 · 任一情形](条文补录001.lean#L1431) · [第 49 条 · 罚款区间](条文补录001.lean#L1447) · [第 50 条 · 罚款区间](条文补录001.lean#L1476) |
+| [上海市公安机关警务辅助人员管理条例](原文/上海市公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184e007d4bc477d) | 44 | [第 13 条 · 任一情形](条文补录001.lean#L1497) · [第 41 条 · 罚款区间](数值规则.lean#L377) · [第 44 条 · 施行日](条文补录001.lean#L1515) |
+| [上海市公路管理条例](原文/上海市公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fa519ff262a) | 77 | [第 48 条 · 期限余量](数值规则.lean#L390) · [第 64 条 · 罚款区间](条文补录001.lean#L1528) · [第 67 条 · 任一情形](条文补录001.lean#L1541) |
+| [上海市养犬管理条例](原文/上海市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285ce97d1c24) | 61 | [第 13 条 · 全部条件](条文补录001.lean#L1558) · [第 15 条 · 工作日数余量](条文补录001.lean#L1575) · [第 16 条 · 日数余量](条文补录001.lean#L1588) · [第 17 条 · 日数余量](条文补录001.lean#L1601) · [第 33 条 · 工作日数余量](条文补录001.lean#L1617) · [第 35 条 · 期限余量](数值规则.lean#L403) · [第 38 条 · 日数余量](条文补录001.lean#L1631) · [第 42 条 · 罚款区间](条文补录001.lean#L1646) · [第 43 条 · 罚款区间](条文补录001.lean#L1661) · [第 44 条 · 罚款区间](条文补录001.lean#L1677) · [第 45 条 · 罚款区间](条文补录001.lean#L1690) · [第 46 条 · 罚款区间](条文补录001.lean#L1703) · [第 47 条 · 罚款区间](条文补录001.lean#L1718) · [第 48 条 · 罚款区间](条文补录001.lean#L1731) · [第 49 条 · 罚款区间](条文补录001.lean#L1744) · [第 50 条 · 罚款区间](条文补录001.lean#L1758) · [第 52 条 · 罚款区间](条文补录001.lean#L1772) · [第 53 条 · 罚款区间](条文补录001.lean#L1786) · [第 54 条 · 罚款区间](条文补录001.lean#L1799) |
+| [上海市养老服务条例](原文/上海市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def544c018dfa12238e7105) | 110 | [第 78 条 · 禁止行为](条文补录001.lean#L1812) · [第 94 条 · 期限余量](数值规则.lean#L416) · [第 104 条 · 罚款区间](条文补录001.lean#L1829) · [第 106 条 · 罚款区间](条文补录001.lean#L1853) · [第 107 条 · 罚款区间](条文补录001.lean#L1866) |
 | [上海市农村集体资产监督管理条例](原文/上海市农村集体资产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a388a63a308e1) | 42 | [第 36 条 · 期限余量](数值规则.lean#L430) |
-| [上海市出版物发行管理条例](原文/上海市出版物发行管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c5183a2a94f3b) | 28 | [第 10 条 · 期限余量](数值规则.lean#L444) |
-| [上海市出租汽车管理条例](原文/上海市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d78741f571793) | 53 | [第 16 条 · 期限余量](数值规则.lean#L457) |
+| [上海市出版物发行管理条例](原文/上海市出版物发行管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c5183a2a94f3b) | 28 | [第 7 条 · 全部条件](条文补录001.lean#L1881) · [第 8 条 · 全部条件](条文补录001.lean#L1898) · [第 10 条 · 期限余量](数值规则.lean#L444) · [第 12 条 · 工作日数余量](条文补录001.lean#L1914) · [第 14 条 · 日数余量](条文补录001.lean#L1928) |
+| [上海市出租汽车管理条例](原文/上海市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d78741f571793) | 53 | [第 9 条 · 全部条件](条文补录001.lean#L1943) · [第 10 条 · 全部条件](条文补录001.lean#L1960) · [第 14 条 · 日数余量](条文补录001.lean#L1977) · [第 16 条 · 期限余量](数值规则.lean#L457) · [第 21 条 · 日数余量](条文补录001.lean#L1991) · [第 24 条 · 任一情形](条文补录001.lean#L2006) · [第 39 条 · 日数余量](条文补录001.lean#L2023) · [第 43 条 · 罚款区间](条文补录001.lean#L2037) · [第 44 条 · 罚款区间](条文补录001.lean#L2057) · [第 45 条 · 罚款区间](条文补录001.lean#L2075) · [第 47 条 · 罚款区间](条文补录001.lean#L2088) · [第 48 条 · 罚款区间](条文补录001.lean#L2101) |
 | [上海市制定地方性法规条例](原文/上海市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01955f2223e93f6e) | 89 | [第 82 条 · 期限余量](数值规则.lean#L470) |
-| [上海市动物防疫条例](原文/上海市动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d680801869264036f7d25) | 37 | [第 34 条 · 罚款区间](数值规则.lean#L483) |
-| [上海市劳动合同条例](原文/上海市劳动合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec28ac2bdf) | 62 | [第 32 条 · 期限余量](数值规则.lean#L496) |
+| [上海市动物防疫条例](原文/上海市动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d680801869264036f7d25) | 37 | [第 34 条 · 罚款区间](数值规则.lean#L483) · [第 35 条 · 罚款区间](条文补录001.lean#L2115) · [第 36 条 · 罚款区间](条文补录001.lean#L2128) · [第 37 条 · 施行日](条文补录001.lean#L2142) |
+| [上海市劳动合同条例](原文/上海市劳动合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec28ac2bdf) | 62 | [第 31 条 · 任一情形](条文补录001.lean#L2155) · [第 32 条 · 期限余量](数值规则.lean#L496) · [第 33 条 · 任一情形](条文补录001.lean#L2171) · [第 34 条 · 任一情形](条文补录001.lean#L2189) |
 | [上海市区和乡镇人民代表大会代表直接选举实施细则](原文/上海市区和乡镇人民代表大会代表直接选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c78b05bc75e9e) | 52 | [第 26 条 · 期限余量](数值规则.lean#L513) |
-| [上海市医疗保障条例](原文/上海市医疗保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01954b2e425f0808) | 66 | [第 63 条 · 罚款区间](数值规则.lean#L526) |
-| [上海市单用途预付消费卡管理规定](原文/上海市单用途预付消费卡管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c5166bf244e67) | 40 | [第 33 条 · 罚款区间](数值规则.lean#L540) |
-| [上海市历史风貌区和优秀历史建筑保护条例](原文/上海市历史风貌区和优秀历史建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d7874e89717b0) | 55 | [第 47 条 · 罚款区间](数值规则.lean#L553) |
-| [上海市反间谍安全防范条例](原文/上海市反间谍安全防范条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4f99f6d00a19) | 35 | [第 31 条 · 期限余量](数值规则.lean#L566) |
-| [上海市发展规划条例](原文/上海市发展规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199614e1101997a87f64e48ca) | 40 | [第 23 条 · 期限余量](数值规则.lean#L586) |
-| [上海市古树名木和古树后续资源保护条例](原文/上海市古树名木和古树后续资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb50922f050c) | 29 | [第 13 条 · 期限余量](数值规则.lean#L600) |
-| [上海市台湾同胞投资权益保护规定](原文/上海市台湾同胞投资权益保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbefddc73026) | 26 | [第 24 条 · 期限余量](数值规则.lean#L614) |
-| [上海市司法鉴定管理条例](原文/上海市司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017051e1326660b9) | 56 | [第 13 条 · 期限余量](数值规则.lean#L628) |
+| [上海市医疗保障条例](原文/上海市医疗保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01954b2e425f0808) | 66 | [第 63 条 · 罚款区间](数值规则.lean#L526) · [第 66 条 · 施行日](条文补录001.lean#L2206) |
+| [上海市单用途预付消费卡管理规定](原文/上海市单用途预付消费卡管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c5166bf244e67) | 40 | [第 33 条 · 罚款区间](数值规则.lean#L540) · [第 40 条 · 施行日](条文补录001.lean#L2219) |
+| [上海市历史风貌区和优秀历史建筑保护条例](原文/上海市历史风貌区和优秀历史建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d7874e89717b0) | 55 | [第 10 条 · 任一情形](条文补录001.lean#L2232) · [第 47 条 · 罚款区间](数值规则.lean#L553) |
+| [上海市反间谍安全防范条例](原文/上海市反间谍安全防范条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4f99f6d00a19) | 35 | [第 31 条 · 期限余量](数值规则.lean#L566) · [第 35 条 · 施行日](条文补录001.lean#L2251) |
+| [上海市发展规划条例](原文/上海市发展规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199614e1101997a87f64e48ca) | 40 | [第 23 条 · 期限余量](数值规则.lean#L586) · [第 24 条 · 工作日数余量](条文补录001.lean#L2264) · [第 40 条 · 施行日](条文补录001.lean#L2278) |
+| [上海市古树名木和古树后续资源保护条例](原文/上海市古树名木和古树后续资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb50922f050c) | 29 | [第 13 条 · 期限余量](数值规则.lean#L600) · [第 20 条 · 工作日数余量](条文补录001.lean#L2291) · [第 22 条 · 禁止行为](条文补录001.lean#L2307) · [第 25 条 · 罚款区间](条文补录001.lean#L2325) |
+| [上海市台湾同胞投资权益保护规定](原文/上海市台湾同胞投资权益保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbefddc73026) | 26 | [第 24 条 · 期限余量](数值规则.lean#L614) · [第 25 条 · 任一情形](条文补录001.lean#L2346) |
+| [上海市司法鉴定管理条例](原文/上海市司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017051e1326660b9) | 56 | [第 13 条 · 期限余量](数值规则.lean#L628) · [第 15 条 · 日数余量](条文补录001.lean#L2365) · [第 16 条 · 任一情形](条文补录001.lean#L2379) · [第 17 条 · 任一情形](条文补录001.lean#L2397) · [第 24 条 · 任一情形](条文补录001.lean#L2418) · [第 45 条 · 任一情形](条文补录001.lean#L2438) · [第 48 条 · 任一情形](条文补录001.lean#L2457) · [第 49 条 · 任一情形](条文补录001.lean#L2477) · [第 56 条 · 施行日](条文补录001.lean#L2497) |
 | [上海市合同格式条款监督条例](原文/上海市合同格式条款监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01955fdf3bfb74d2) | 21 | [第 14 条 · 期限余量](数值规则.lean#L644) |
-| [上海市商品交易市场管理条例](原文/上海市商品交易市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e70fc5af36d8) | 35 | [第 31 条 · 罚款区间](数值规则.lean#L658) |
+| [上海市商品交易市场管理条例](原文/上海市商品交易市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e70fc5af36d8) | 35 | [第 31 条 · 罚款区间](数值规则.lean#L658) · [第 32 条 · 罚款区间](条文补录001.lean#L2510) · [第 33 条 · 罚款区间](条文补录001.lean#L2523) |
 | [上海市商品包装物减量若干规定](原文/上海市商品包装物减量若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018d786bd28914b5) | 12 | [第 11 条 · 罚款区间](数值规则.lean#L671) |
-| [上海市土壤污染防治条例](原文/上海市土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b5a833ccc28e7) | 55 | [第 53 条 · 罚款区间](数值规则.lean#L684) |
-| [上海市地名管理条例](原文/上海市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128534c6c12ea) | 43 | [第 24 条 · 期限余量](数值规则.lean#L697) |
-| [上海市地方金融监督管理条例](原文/上海市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01739da7ab0c1862) | 43 | [第 39 条 · 罚款区间](数值规则.lean#L712) |
-| [上海市地面沉降防治管理条例](原文/上海市地面沉降防治管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199614c1a01997a7fa29b429f) | 38 | [第 34 条 · 罚款区间](数值规则.lean#L725) |
-| [上海市城乡规划条例](原文/上海市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba34b9056295) | 63 | [第 60 条 · 罚款区间](数值规则.lean#L738) |
-| [上海市城市管理综合行政执法条例](原文/上海市城市管理综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d786c84951a9f) | 43 | [第 30 条 · 期限余量](数值规则.lean#L751) |
-| [上海市城市道路管理条例](原文/上海市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859b3aa1915) | 46 | [第 30 条 · 期限余量](数值规则.lean#L765) |
-| [上海市外商投资条例](原文/上海市外商投资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c5017786222d950e13) | 51 | [第 47 条 · 期限余量](数值规则.lean#L778) |
-| [上海市大气污染防治条例](原文/上海市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9692e825301698f9331bb6738) | 109 | [第 83 条 · 罚款区间](数值规则.lean#L793) |
-| [上海市学前教育与托育服务条例](原文/上海市学前教育与托育服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d642201869789350503eb) | 69 | [第 63 条 · 罚款区间](数值规则.lean#L806) |
-| [上海市安全生产条例](原文/上海市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4d7f6cfd1801) | 91 | [第 88 条 · 罚款区间](数值规则.lean#L820) |
-| [上海市安置帮教工作规定](原文/上海市安置帮教工作规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d7866b5111666) | 16 | [第 6 条 · 期限余量](数值规则.lean#L833) |
-| [上海市宗教事务条例](原文/上海市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168db83708d0cda) | 60 | [第 11 条 · 期限余量](数值规则.lean#L847) |
-| [上海市实施《中华人民共和国农民专业合作社法》办法](原文/上海市实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc9301729bdd467c180f) | 53 | [第 8 条 · 期限余量](数值规则.lean#L860) |
-| [上海市实施《中华人民共和国反恐怖主义法》办法](原文/上海市实施《中华人民共和国反恐怖主义法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f49fff84047ec) | 54 | [第 50 条 · 罚款区间](数值规则.lean#L874) |
-| [上海市实施《中华人民共和国土地管理法》办法](原文/上海市实施《中华人民共和国土地管理法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ce8af0f104293) | 41 | [第 40 条 · 罚款区间](数值规则.lean#L887) |
-| [上海市实施《中华人民共和国村民委员会组织法》办法](原文/上海市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e71b9e903742) | 46 | [第 26 条 · 期限余量](数值规则.lean#L901) |
-| [上海市实施《中华人民共和国邮政法》办法](原文/上海市实施《中华人民共和国邮政法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed3c942cfd) | 36 | [第 20 条 · 期限余量](数值规则.lean#L923) |
+| [上海市土壤污染防治条例](原文/上海市土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b5a833ccc28e7) | 55 | [第 49 条 · 罚款区间](条文补录001.lean#L2536) · [第 50 条 · 罚款区间](条文补录001.lean#L2549) · [第 51 条 · 罚款区间](条文补录001.lean#L2562) · [第 52 条 · 罚款区间](条文补录001.lean#L2575) · [第 53 条 · 罚款区间](数值规则.lean#L684) · [第 55 条 · 施行日](条文补录001.lean#L2588) |
+| [上海市地名管理条例](原文/上海市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128534c6c12ea) | 43 | [第 24 条 · 期限余量](数值规则.lean#L697) · [第 38 条 · 罚款区间](条文补录001.lean#L2601) |
+| [上海市地方金融监督管理条例](原文/上海市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01739da7ab0c1862) | 43 | [第 35 条 · 罚款区间](条文补录001.lean#L2620) · [第 36 条 · 罚款区间](条文补录001.lean#L2633) · [第 37 条 · 罚款区间](条文补录001.lean#L2647) · [第 38 条 · 罚款区间](条文补录002.lean#L14) · [第 39 条 · 罚款区间](数值规则.lean#L712) · [第 40 条 · 任一情形](条文补录002.lean#L27) · [第 43 条 · 施行日](条文补录002.lean#L44) |
+| [上海市地面沉降防治管理条例](原文/上海市地面沉降防治管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199614c1a01997a7fa29b429f) | 38 | [第 33 条 · 罚款区间](条文补录002.lean#L57) · [第 34 条 · 罚款区间](数值规则.lean#L725) · [第 35 条 · 罚款区间](条文补录002.lean#L72) |
+| [上海市城乡规划条例](原文/上海市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba34b9056295) | 63 | [第 24 条 · 日数余量](条文补录002.lean#L87) · [第 29 条 · 工作日数余量](条文补录002.lean#L101) · [第 31 条 · 工作日数余量](条文补录002.lean#L115) · [第 32 条 · 工作日数余量](条文补录002.lean#L129) · [第 35 条 · 工作日数余量](条文补录002.lean#L143) · [第 39 条 · 工作日数余量](条文补录002.lean#L159) · [第 40 条 · 工作日数余量](条文补录002.lean#L174) · [第 42 条 · 工作日数余量](条文补录002.lean#L189) · [第 43 条 · 工作日数余量](条文补录002.lean#L203) · [第 60 条 · 罚款区间](数值规则.lean#L738) |
+| [上海市城市管理综合行政执法条例](原文/上海市城市管理综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d786c84951a9f) | 43 | [第 22 条 · 日数余量](条文补录002.lean#L217) · [第 26 条 · 日数余量](条文补录002.lean#L232) · [第 27 条 · 工作日数余量](条文补录002.lean#L245) · [第 30 条 · 期限余量](数值规则.lean#L751) |
+| [上海市城市道路管理条例](原文/上海市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859b3aa1915) | 46 | [第 13 条 · 日数余量](条文补录002.lean#L260) · [第 20 条 · 禁止行为](条文补录002.lean#L275) · [第 21 条 · 日数余量](条文补录002.lean#L296) · [第 24 条 · 日数余量](条文补录002.lean#L311) · [第 27 条 · 日数余量](条文补录002.lean#L329) · [第 30 条 · 期限余量](数值规则.lean#L765) · [第 32 条 · 日数余量](条文补录002.lean#L345) · [第 34 条 · 日数余量](条文补录002.lean#L359) · [第 41 条 · 罚款区间](条文补录002.lean#L373) · [第 42 条 · 罚款区间](条文补录002.lean#L388) · [第 43 条 · 罚款区间](条文补录002.lean#L402) |
+| [上海市外商投资条例](原文/上海市外商投资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c5017786222d950e13) | 51 | [第 47 条 · 期限余量](数值规则.lean#L778) · [第 51 条 · 施行日](条文补录002.lean#L421) |
+| [上海市大气污染防治条例](原文/上海市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9692e825301698f9331bb6738) | 109 | [第 76 条 · 罚款区间](条文补录002.lean#L434) · [第 78 条 · 罚款区间](条文补录002.lean#L447) · [第 79 条 · 罚款区间](条文补录002.lean#L461) · [第 80 条 · 罚款区间](条文补录002.lean#L474) · [第 81 条 · 罚款区间](条文补录002.lean#L487) · [第 82 条 · 罚款区间](条文补录002.lean#L500) · [第 83 条 · 罚款区间](数值规则.lean#L793) · [第 84 条 · 罚款区间](条文补录002.lean#L513) · [第 85 条 · 罚款区间](条文补录002.lean#L527) · [第 86 条 · 罚款区间](条文补录002.lean#L540) · [第 90 条 · 罚款区间](条文补录002.lean#L554) · [第 92 条 · 罚款区间](条文补录002.lean#L567) · [第 94 条 · 罚款区间](条文补录002.lean#L580) · [第 95 条 · 罚款区间](条文补录002.lean#L594) · [第 96 条 · 罚款区间](条文补录002.lean#L608) · [第 97 条 · 罚款区间](条文补录002.lean#L621) · [第 98 条 · 罚款区间](条文补录002.lean#L634) · [第 99 条 · 罚款区间](条文补录002.lean#L654) · [第 100 条 · 罚款区间](条文补录002.lean#L668) · [第 101 条 · 罚款区间](条文补录002.lean#L681) · [第 104 条 · 罚款区间](条文补录002.lean#L694) |
+| [上海市学前教育与托育服务条例](原文/上海市学前教育与托育服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d642201869789350503eb) | 69 | [第 21 条 · 工作日数余量](条文补录002.lean#L707) · [第 63 条 · 罚款区间](数值规则.lean#L806) · [第 69 条 · 施行日](条文补录002.lean#L723) |
+| [上海市安全生产条例](原文/上海市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4d7f6cfd1801) | 91 | [第 84 条 · 任一情形](条文补录002.lean#L736) · [第 85 条 · 罚款区间](条文补录002.lean#L754) · [第 86 条 · 任一情形](条文补录002.lean#L767) · [第 87 条 · 任一情形](条文补录002.lean#L784) · [第 88 条 · 罚款区间](数值规则.lean#L820) |
+| [上海市安置帮教工作规定](原文/上海市安置帮教工作规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d7866b5111666) | 16 | [第 6 条 · 期限余量](数值规则.lean#L833) · [第 15 条 · 任一情形](条文补录002.lean#L802) |
+| [上海市宗教事务条例](原文/上海市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168db83708d0cda) | 60 | [第 6 条 · 日数余量](条文补录002.lean#L818) · [第 11 条 · 期限余量](数值规则.lean#L847) · [第 14 条 · 日数余量](条文补录002.lean#L831) · [第 16 条 · 日数余量](条文补录002.lean#L845) · [第 19 条 · 日数余量](条文补录002.lean#L858) · [第 20 条 · 日数余量](条文补录002.lean#L873) · [第 32 条 · 日数余量](条文补录002.lean#L888) · [第 60 条 · 施行日](条文补录002.lean#L902) |
+| [上海市实施《中华人民共和国农民专业合作社法》办法](原文/上海市实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc9301729bdd467c180f) | 53 | [第 8 条 · 期限余量](数值规则.lean#L860) · [第 53 条 · 施行日](条文补录002.lean#L915) |
+| [上海市实施《中华人民共和国反恐怖主义法》办法](原文/上海市实施《中华人民共和国反恐怖主义法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f49fff84047ec) | 54 | [第 48 条 · 任一情形](条文补录002.lean#L928) · [第 50 条 · 罚款区间](数值规则.lean#L874) · [第 54 条 · 施行日](条文补录002.lean#L944) |
+| [上海市实施《中华人民共和国土地管理法》办法](原文/上海市实施《中华人民共和国土地管理法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ce8af0f104293) | 41 | [第 40 条 · 罚款区间](数值规则.lean#L887) · [第 41 条 · 施行日](条文补录002.lean#L957) |
+| [上海市实施《中华人民共和国村民委员会组织法》办法](原文/上海市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e71b9e903742) | 46 | [第 24 条 · 日数余量](条文补录002.lean#L970) · [第 26 条 · 期限余量](数值规则.lean#L901) |
+| [上海市实施《中华人民共和国邮政法》办法](原文/上海市实施《中华人民共和国邮政法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed3c942cfd) | 36 | [第 20 条 · 期限余量](数值规则.lean#L923) · [第 34 条 · 罚款区间](条文补录002.lean#L984) |
 | [上海市实施《中华人民共和国防震减灾法》办法](原文/上海市实施《中华人民共和国防震减灾法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb0fb68d7710) | 36 | [第 34 条 · 罚款区间](数值规则.lean#L937) |
-| [上海市实施《中华人民共和国集会游行示威法》办法](原文/上海市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f47cb43496) | 26 | [第 12 条 · 期限余量](数值规则.lean#L950) |
+| [上海市实施《中华人民共和国集会游行示威法》办法](原文/上海市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f47cb43496) | 26 | [第 11 条 · 任一情形](条文补录002.lean#L997) · [第 12 条 · 期限余量](数值规则.lean#L950) |
 | [上海市审计条例](原文/上海市审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb86b19a16be) | 44 | [第 31 条 · 期限余量](数值规则.lean#L963) |
-| [上海市家政服务条例](原文/上海市家政服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017051f884766103) | 43 | [第 39 条 · 罚款区间](数值规则.lean#L981) |
+| [上海市家政服务条例](原文/上海市家政服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017051f884766103) | 43 | [第 12 条 · 禁止行为](条文补录002.lean#L1014) · [第 19 条 · 日数余量](条文补录002.lean#L1032) · [第 39 条 · 罚款区间](数值规则.lean#L981) · [第 43 条 · 施行日](条文补录002.lean#L1046) |
 | [上海市就业促进条例](原文/上海市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181889567210188b7ecc606067d) | 81 | [第 77 条 · 罚款区间](数值规则.lean#L997) |
-| [上海市工会条例](原文/上海市工会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184a8bd2b8d7a6f) | 55 | [第 31 条 · 期限余量](数值规则.lean#L1010) |
-| [上海市市容环境卫生管理条例](原文/上海市市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d6964018692527b550143) | 68 | [第 45 条 · 罚款区间](数值规则.lean#L1023) |
+| [上海市工会条例](原文/上海市工会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184a8bd2b8d7a6f) | 55 | [第 31 条 · 期限余量](数值规则.lean#L1010) · [第 39 条 · 日数余量](条文补录002.lean#L1059) · [第 49 条 · 任一情形](条文补录002.lean#L1076) |
+| [上海市市容环境卫生管理条例](原文/上海市市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d6964018692527b550143) | 68 | [第 20 条 · 罚款区间](条文补录002.lean#L1093) · [第 21 条 · 罚款区间](条文补录002.lean#L1111) · [第 22 条 · 罚款区间](条文补录002.lean#L1128) · [第 23 条 · 罚款区间](条文补录002.lean#L1142) · [第 25 条 · 罚款区间](条文补录002.lean#L1155) · [第 26 条 · 罚款区间](条文补录002.lean#L1170) · [第 27 条 · 罚款区间](条文补录002.lean#L1184) · [第 29 条 · 罚款区间](条文补录002.lean#L1197) · [第 30 条 · 罚款区间](条文补录002.lean#L1214) · [第 31 条 · 罚款区间](条文补录002.lean#L1227) · [第 32 条 · 罚款区间](条文补录002.lean#L1243) · [第 39 条 · 罚款区间](条文补录002.lean#L1260) · [第 42 条 · 罚款区间](条文补录002.lean#L1275) · [第 45 条 · 罚款区间](数值规则.lean#L1023) · [第 46 条 · 罚款区间](条文补录002.lean#L1289) · [第 47 条 · 罚款区间](条文补录002.lean#L1305) · [第 48 条 · 罚款区间](条文补录002.lean#L1320) · [第 50 条 · 罚款区间](条文补录002.lean#L1334) · [第 51 条 · 罚款区间](条文补录002.lean#L1354) · [第 52 条 · 罚款区间](条文补录002.lean#L1370) · [第 60 条 · 罚款区间](条文补录002.lean#L1388) · [第 68 条 · 施行日](条文补录002.lean#L1406) |
 | [上海市市民体育健身条例](原文/上海市市民体育健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c518251134d01) | 45 | [第 39 条 · 期限余量](数值规则.lean#L1036) |
-| [上海市市级预算审查监督规定](原文/上海市市级预算审查监督规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f4ee163511) | 17 | [第 4 条 · 期限余量](数值规则.lean#L1050) |
-| [上海市建筑市场管理条例](原文/上海市建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d696401869274dcfb081a) | 63 | [第 52 条 · 罚款区间](数值规则.lean#L1064) |
+| [上海市市级预算审查监督规定](原文/上海市市级预算审查监督规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f4ee163511) | 17 | [第 4 条 · 期限余量](数值规则.lean#L1050) · [第 9 条 · 日数余量](条文补录002.lean#L1419) |
+| [上海市建筑市场管理条例](原文/上海市建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d696401869274dcfb081a) | 63 | [第 11 条 · 禁止行为](条文补录002.lean#L1434) · [第 27 条 · 禁止行为](条文补录002.lean#L1451) · [第 28 条 · 任一情形](条文补录002.lean#L1470) · [第 29 条 · 任一情形](条文补录002.lean#L1486) · [第 33 条 · 日数余量](条文补录002.lean#L1503) · [第 36 条 · 日数余量](条文补录002.lean#L1517) · [第 44 条 · 禁止行为](条文补录002.lean#L1534) · [第 52 条 · 罚款区间](数值规则.lean#L1064) · [第 53 条 · 罚款区间](条文补录002.lean#L1552) · [第 54 条 · 罚款区间](条文补录002.lean#L1565) · [第 55 条 · 罚款区间](条文补录002.lean#L1578) · [第 56 条 · 罚款区间](条文补录002.lean#L1595) · [第 57 条 · 罚款区间](条文补录002.lean#L1608) · [第 58 条 · 罚款区间](条文补录002.lean#L1621) · [第 60 条 · 罚款区间](条文补录002.lean#L1634) |
 | [上海市建设工程材料管理条例](原文/上海市建设工程材料管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955ff6e39c43b0) | 20 | [第 18 条 · 罚款区间](数值规则.lean#L1077) |
-| [上海市建设工程质量和安全管理条例](原文/上海市建设工程质量和安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d786c32501a93) | 70 | [第 67 条 · 罚款区间](数值规则.lean#L1090) |
-| [上海市征兵工作条例](原文/上海市征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b6f3d1ac4) | 46 | [第 40 条 · 罚款区间](数值规则.lean#L1103) |
-| [上海市急救医疗服务条例](原文/上海市急救医疗服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e6bbc7bc367a) | 66 | [第 63 条 · 罚款区间](数值规则.lean#L1116) |
-| [上海市慈善条例](原文/上海市慈善条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e29b7de6d6605) | 74 | [第 33 条 · 期限余量](数值规则.lean#L1129) |
-| [上海市技术市场条例](原文/上海市技术市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a38157edb075b) | 29 | [第 23 条 · 罚款区间](数值规则.lean#L1142) |
-| [上海市排水与污水处理条例](原文/上海市排水与污水处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017051fc91cd6140) | 53 | [第 22 条 · 期限余量](数值规则.lean#L1155) |
+| [上海市建设工程质量和安全管理条例](原文/上海市建设工程质量和安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d786c32501a93) | 70 | [第 61 条 · 罚款区间](条文补录002.lean#L1647) · [第 62 条 · 罚款区间](条文补录002.lean#L1664) · [第 63 条 · 罚款区间](条文补录002.lean#L1677) · [第 64 条 · 罚款区间](条文补录002.lean#L1690) · [第 65 条 · 罚款区间](条文补录002.lean#L1708) · [第 66 条 · 罚款区间](条文补录002.lean#L1723) · [第 67 条 · 罚款区间](数值规则.lean#L1090) |
+| [上海市征兵工作条例](原文/上海市征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b6f3d1ac4) | 46 | [第 36 条 · 罚款区间](条文补录002.lean#L1740) · [第 40 条 · 罚款区间](数值规则.lean#L1103) |
+| [上海市急救医疗服务条例](原文/上海市急救医疗服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e6bbc7bc367a) | 66 | [第 22 条 · 任一情形](条文补录002.lean#L1761) · [第 59 条 · 罚款区间](条文补录002.lean#L1778) · [第 60 条 · 罚款区间](条文补录002.lean#L1791) · [第 61 条 · 罚款区间](条文补录002.lean#L1804) · [第 63 条 · 罚款区间](数值规则.lean#L1116) |
+| [上海市慈善条例](原文/上海市慈善条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e29b7de6d6605) | 74 | [第 22 条 · 日数余量](条文补录002.lean#L1817) · [第 33 条 · 期限余量](数值规则.lean#L1129) · [第 53 条 · 工作日数余量](条文补录002.lean#L1832) |
+| [上海市技术市场条例](原文/上海市技术市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a38157edb075b) | 29 | [第 12 条 · 禁止行为](条文补录002.lean#L1845) · [第 15 条 · 全部条件](条文补录002.lean#L1861) · [第 23 条 · 罚款区间](数值规则.lean#L1142) |
+| [上海市排水与污水处理条例](原文/上海市排水与污水处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017051fc91cd6140) | 53 | [第 22 条 · 期限余量](数值规则.lean#L1155) · [第 48 条 · 罚款区间](条文补录002.lean#L1878) · [第 49 条 · 罚款区间](条文补录002.lean#L1891) · [第 50 条 · 罚款区间](条文补录002.lean#L1904) · [第 51 条 · 罚款区间](条文补录002.lean#L1917) · [第 52 条 · 任一情形](条文补录002.lean#L1930) |
 | [上海市教育督导条例](原文/上海市教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e723cb4f377c) | 30 | [第 21 条 · 期限余量](数值规则.lean#L1168) |
-| [上海市数据条例](原文/上海市数据条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f79964d067d) | 91 | [第 39 条 · 期限余量](数值规则.lean#L1184) |
-| [上海市文化娱乐市场管理条例](原文/上海市文化娱乐市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612852ccf31278) | 43 | [第 16 条 · 期限余量](数值规则.lean#L1198) |
+| [上海市数据条例](原文/上海市数据条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f79964d067d) | 91 | [第 39 条 · 期限余量](数值规则.lean#L1184) · [第 55 条 · 任一情形](条文补录002.lean#L1947) · [第 91 条 · 施行日](条文补录002.lean#L1963) |
+| [上海市文化娱乐市场管理条例](原文/上海市文化娱乐市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612852ccf31278) | 43 | [第 10 条 · 全部条件](条文补录002.lean#L1976) · [第 11 条 · 全部条件](条文补录002.lean#L1994) · [第 12 条 · 全部条件](条文补录002.lean#L2010) · [第 14 条 · 全部条件](条文补录002.lean#L2027) · [第 16 条 · 期限余量](数值规则.lean#L1198) · [第 34 条 · 罚款区间](条文补录002.lean#L2045) · [第 35 条 · 罚款区间](条文补录002.lean#L2059) · [第 38 条 · 日数余量](条文补录002.lean#L2077) |
 | [上海市新建住宅交付使用许可规定](原文/上海市新建住宅交付使用许可规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d786d36d81ab1) | 11 | [第 6 条 · 期限余量](数值规则.lean#L1217) |
-| [上海市旅游条例](原文/上海市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e70dc14a3733) | 74 | [第 68 条 · 罚款区间](数值规则.lean#L1230) |
-| [上海市无障碍环境建设条例](原文/上海市无障碍环境建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29620018831f1c05d2633) | 80 | [第 74 条 · 罚款区间](数值规则.lean#L1243) |
-| [上海市机关运行保障条例](原文/上海市机关运行保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d64220186978bf7310490) | 45 | [第 25 条 · 期限余量](数值规则.lean#L1256) |
-| [上海市村民委员会选举办法](原文/上海市村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817be907d8017bee36c4b2076a) | 34 | [第 10 条 · 期限余量](数值规则.lean#L1269) |
-| [上海市查处车辆非法客运若干规定](原文/上海市查处车辆非法客运若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127edbe172d7e) | 7 | [第 6 条 · 期限余量](数值规则.lean#L1283) |
-| [上海市档案条例](原文/上海市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4a200f0c235d) | 57 | [第 31 条 · 期限余量](数值规则.lean#L1297) |
-| [上海市检验检测条例](原文/上海市检验检测条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901955fdc5f097a50) | 48 | [第 45 条 · 罚款区间](数值规则.lean#L1312) |
-| [上海市殡葬管理条例](原文/上海市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289187019275570a8e06a7) | 36 | [第 24 条 · 期限余量](数值规则.lean#L1325) |
-| [上海市母婴保健条例](原文/上海市母婴保健条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c95af1bd5) | 52 | [第 48 条 · 罚款区间](数值规则.lean#L1340) |
-| [上海市民兵预备役工作条例](原文/上海市民兵预备役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f72f6337a7) | 36 | [第 31 条 · 罚款区间](数值规则.lean#L1355) |
-| [上海市民用机场地区管理条例](原文/上海市民用机场地区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b90411ae4) | 58 | [第 47 条 · 期限余量](数值规则.lean#L1368) |
-| [上海市民防条例](原文/上海市民防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb0a2b9d7551) | 48 | [第 41 条 · 期限余量](数值规则.lean#L1382) |
+| [上海市旅游条例](原文/上海市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e70dc14a3733) | 74 | [第 63 条 · 禁止行为](条文补录002.lean#L2091) · [第 65 条 · 日数余量](条文补录002.lean#L2109) · [第 67 条 · 罚款区间](条文补录002.lean#L2122) · [第 68 条 · 罚款区间](数值规则.lean#L1230) · [第 69 条 · 罚款区间](条文补录002.lean#L2135) · [第 70 条 · 罚款区间](条文补录002.lean#L2148) |
+| [上海市无障碍环境建设条例](原文/上海市无障碍环境建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29620018831f1c05d2633) | 80 | [第 32 条 · 禁止行为](条文补录002.lean#L2161) · [第 74 条 · 罚款区间](数值规则.lean#L1243) · [第 80 条 · 施行日](条文补录002.lean#L2177) |
+| [上海市机关运行保障条例](原文/上海市机关运行保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d64220186978bf7310490) | 45 | [第 25 条 · 期限余量](数值规则.lean#L1256) · [第 45 条 · 施行日](条文补录002.lean#L2190) |
+| [上海市村民委员会选举办法](原文/上海市村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817be907d8017bee36c4b2076a) | 34 | [第 10 条 · 期限余量](数值规则.lean#L1269) · [第 21 条 · 日数余量](条文补录002.lean#L2203) · [第 24 条 · 日数余量](条文补录002.lean#L2217) · [第 27 条 · 日数余量](条文补录002.lean#L2230) |
+| [上海市查处车辆非法客运若干规定](原文/上海市查处车辆非法客运若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127edbe172d7e) | 7 | [第 4 条 · 罚款区间](条文补录002.lean#L2249) · [第 5 条 · 罚款区间](条文补录002.lean#L2263) · [第 6 条 · 期限余量](数值规则.lean#L1283) |
+| [上海市档案条例](原文/上海市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f4a200f0c235d) | 57 | [第 31 条 · 期限余量](数值规则.lean#L1297) · [第 57 条 · 施行日](条文补录002.lean#L2276) |
+| [上海市检验检测条例](原文/上海市检验检测条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901955fdc5f097a50) | 48 | [第 37 条 · 工作日数余量](条文补录002.lean#L2289) · [第 42 条 · 罚款区间](条文补录002.lean#L2303) · [第 43 条 · 罚款区间](条文补录002.lean#L2316) · [第 44 条 · 罚款区间](条文补录002.lean#L2330) · [第 45 条 · 罚款区间](数值规则.lean#L1312) · [第 46 条 · 任一情形](条文补录002.lean#L2344) |
+| [上海市殡葬管理条例](原文/上海市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289187019275570a8e06a7) | 36 | [第 24 条 · 期限余量](数值规则.lean#L1325) · [第 32 条 · 罚款区间](条文补录002.lean#L2361) |
+| [上海市母婴保健条例](原文/上海市母婴保健条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c95af1bd5) | 52 | [第 45 条 · 日数余量](条文补录002.lean#L2380) · [第 48 条 · 罚款区间](数值规则.lean#L1340) |
+| [上海市民兵预备役工作条例](原文/上海市民兵预备役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f72f6337a7) | 36 | [第 30 条 · 罚款区间](条文补录002.lean#L2394) · [第 31 条 · 罚款区间](数值规则.lean#L1355) |
+| [上海市民用机场地区管理条例](原文/上海市民用机场地区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b90411ae4) | 58 | [第 16 条 · 禁止行为](条文补录002.lean#L2410) · [第 27 条 · 禁止行为](条文补录002.lean#L2429) · [第 34 条 · 禁止行为](条文补录002.lean#L2446) · [第 36 条 · 禁止行为](条文补录002.lean#L2463) · [第 47 条 · 期限余量](数值规则.lean#L1368) · [第 52 条 · 罚款区间](条文补录002.lean#L2485) |
+| [上海市民防条例](原文/上海市民防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb0a2b9d7551) | 48 | [第 41 条 · 期限余量](数值规则.lean#L1382) · [第 43 条 · 罚款区间](条文补录002.lean#L2500) · [第 44 条 · 任一情形](条文补录002.lean#L2517) |
 | [上海市气象条例](原文/上海市气象条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019318f20e052871) | 41 | [第 38 条 · 罚款区间](数值规则.lean#L1396) |
-| [上海市水资源管理若干规定](原文/上海市水资源管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018d7873bc9c1580) | 33 | [第 12 条 · 期限余量](数值规则.lean#L1410) |
+| [上海市水资源管理若干规定](原文/上海市水资源管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018d7873bc9c1580) | 33 | [第 12 条 · 期限余量](数值规则.lean#L1410) · [第 29 条 · 罚款区间](条文补录002.lean#L2535) · [第 30 条 · 罚款区间](条文补录002.lean#L2550) · [第 31 条 · 罚款区间](条文补录003.lean#L14) · [第 32 条 · 罚款区间](条文补录003.lean#L27) |
 | [上海市水路运输管理条例](原文/上海市水路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f780f83807) | 51 | [第 17 条 · 期限余量](数值规则.lean#L1425) |
-| [上海市河道管理条例](原文/上海市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d696401869273ef1907f1) | 50 | [第 41 条 · 罚款区间](数值规则.lean#L1439) |
-| [上海市测绘管理条例](原文/上海市测绘管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612852d29c127c) | 44 | [第 38 条 · 罚款区间](数值规则.lean#L1452) |
-| [上海市消费者权益保护条例](原文/上海市消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec0184e0d927f33617) | 84 | [第 30 条 · 期限余量](数值规则.lean#L1473) |
-| [上海市消防条例](原文/上海市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d786659b61654) | 78 | [第 74 条 · 期限余量](数值规则.lean#L1488) |
-| [上海市清真食品管理条例](原文/上海市清真食品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bb6e51b05) | 30 | [第 13 条 · 期限余量](数值规则.lean#L1503) |
-| [上海市烟花爆竹安全管理条例](原文/上海市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b73ac1ac8) | 33 | [第 27 条 · 罚款区间](数值规则.lean#L1517) |
-| [上海市燃气条例](原文/上海市燃气条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c5169a45d4c94) | 62 | [第 58 条 · 罚款区间](数值规则.lean#L1530) |
-| [上海市爱国卫生与健康促进条例](原文/上海市爱国卫生与健康促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b5560018b6efc5f970f1b) | 51 | [第 47 条 · 罚款区间](数值规则.lean#L1543) |
-| [上海市特种行业和公共场所治安管理条例](原文/上海市特种行业和公共场所治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c516119054e35) | 26 | [第 23 条 · 罚款区间](数值规则.lean#L1556) |
-| [上海市献血条例](原文/上海市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f541bbcdc55fc) | 41 | [第 33 条 · 罚款区间](数值规则.lean#L1569) |
-| [上海市环境保护条例](原文/上海市环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec0184e0e08477363c) | 101 | [第 77 条 · 罚款区间](数值规则.lean#L1584) |
-| [上海市生活垃圾管理条例](原文/上海市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e81550169b27b26176aeb) | 65 | [第 59 条 · 罚款区间](数值规则.lean#L1597) |
-| [上海市社会信用条例](原文/上海市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282aa9f26d97) | 56 | [第 51 条 · 罚款区间](数值规则.lean#L1610) |
+| [上海市河道管理条例](原文/上海市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d696401869273ef1907f1) | 50 | [第 41 条 · 罚款区间](数值规则.lean#L1439) · [第 42 条 · 罚款区间](条文补录003.lean#L40) · [第 44 条 · 罚款区间](条文补录003.lean#L53) |
+| [上海市测绘管理条例](原文/上海市测绘管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612852d29c127c) | 44 | [第 12 条 · 日数余量](条文补录003.lean#L66) · [第 14 条 · 全部条件](条文补录003.lean#L80) · [第 32 条 · 日数余量](条文补录003.lean#L97) · [第 38 条 · 罚款区间](数值规则.lean#L1452) |
+| [上海市消费者权益保护条例](原文/上海市消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec0184e0d927f33617) | 84 | [第 30 条 · 期限余量](数值规则.lean#L1473) · [第 39 条 · 日数余量](条文补录003.lean#L112) · [第 61 条 · 日数余量](条文补录003.lean#L133) · [第 62 条 · 工作日数余量](条文补录003.lean#L149) · [第 78 条 · 罚款区间](条文补录003.lean#L165) · [第 80 条 · 罚款区间](条文补录003.lean#L179) · [第 84 条 · 施行日](条文补录003.lean#L192) |
+| [上海市消防条例](原文/上海市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d786659b61654) | 78 | [第 17 条 · 工作日数余量](条文补录003.lean#L205) · [第 69 条 · 罚款区间](条文补录003.lean#L224) · [第 70 条 · 罚款区间](条文补录003.lean#L237) · [第 72 条 · 罚款区间](条文补录003.lean#L253) · [第 73 条 · 罚款区间](条文补录003.lean#L267) · [第 74 条 · 期限余量](数值规则.lean#L1488) · [第 76 条 · 任一情形](条文补录003.lean#L280) |
+| [上海市清真食品管理条例](原文/上海市清真食品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bb6e51b05) | 30 | [第 11 条 · 全部条件](条文补录003.lean#L301) · [第 13 条 · 期限余量](数值规则.lean#L1503) · [第 26 条 · 罚款区间](条文补录003.lean#L318) |
+| [上海市烟花爆竹安全管理条例](原文/上海市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b73ac1ac8) | 33 | [第 25 条 · 罚款区间](条文补录003.lean#L335) · [第 26 条 · 罚款区间](条文补录003.lean#L349) · [第 27 条 · 罚款区间](数值规则.lean#L1517) · [第 28 条 · 罚款区间](条文补录003.lean#L362) |
+| [上海市燃气条例](原文/上海市燃气条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c5169a45d4c94) | 62 | [第 20 条 · 禁止行为](条文补录003.lean#L379) · [第 32 条 · 禁止行为](条文补录003.lean#L403) · [第 55 条 · 罚款区间](条文补录003.lean#L427) · [第 56 条 · 罚款区间](条文补录003.lean#L442) · [第 58 条 · 罚款区间](数值规则.lean#L1530) · [第 59 条 · 罚款区间](条文补录003.lean#L459) · [第 60 条 · 罚款区间](条文补录003.lean#L474) |
+| [上海市爱国卫生与健康促进条例](原文/上海市爱国卫生与健康促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b5560018b6efc5f970f1b) | 51 | [第 22 条 · 日数余量](条文补录003.lean#L488) · [第 47 条 · 罚款区间](数值规则.lean#L1543) · [第 48 条 · 罚款区间](条文补录003.lean#L503) · [第 51 条 · 施行日](条文补录003.lean#L517) |
+| [上海市特种行业和公共场所治安管理条例](原文/上海市特种行业和公共场所治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c516119054e35) | 26 | [第 6 条 · 日数余量](条文补录003.lean#L530) · [第 21 条 · 罚款区间](条文补录003.lean#L544) · [第 23 条 · 罚款区间](数值规则.lean#L1556) · [第 26 条 · 施行日](条文补录003.lean#L558) |
+| [上海市献血条例](原文/上海市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f541bbcdc55fc) | 41 | [第 31 条 · 罚款区间](条文补录003.lean#L571) · [第 32 条 · 罚款区间](条文补录003.lean#L585) · [第 33 条 · 罚款区间](数值规则.lean#L1569) |
+| [上海市环境保护条例](原文/上海市环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec0184e0e08477363c) | 101 | [第 33 条 · 日数余量](条文补录003.lean#L601) · [第 47 条 · 任一情形](条文补录003.lean#L616) · [第 61 条 · 工作日数余量](条文补录003.lean#L634) · [第 75 条 · 任一情形](条文补录003.lean#L650) · [第 76 条 · 罚款区间](条文补录003.lean#L672) · [第 77 条 · 罚款区间](数值规则.lean#L1584) · [第 79 条 · 罚款区间](条文补录003.lean#L685) · [第 80 条 · 罚款区间](条文补录003.lean#L700) · [第 81 条 · 罚款区间](条文补录003.lean#L713) · [第 83 条 · 罚款区间](条文补录003.lean#L726) · [第 84 条 · 罚款区间](条文补录003.lean#L739) · [第 85 条 · 罚款区间](条文补录003.lean#L753) · [第 86 条 · 罚款区间](条文补录003.lean#L766) · [第 87 条 · 罚款区间](条文补录003.lean#L781) · [第 88 条 · 罚款区间](条文补录003.lean#L796) · [第 89 条 · 罚款区间](条文补录003.lean#L811) · [第 90 条 · 罚款区间](条文补录003.lean#L825) · [第 91 条 · 罚款区间](条文补录003.lean#L839) · [第 92 条 · 罚款区间](条文补录003.lean#L856) · [第 93 条 · 罚款区间](条文补录003.lean#L869) · [第 94 条 · 罚款区间](条文补录003.lean#L883) · [第 96 条 · 罚款区间](条文补录003.lean#L896) · [第 97 条 · 罚款区间](条文补录003.lean#L909) · [第 98 条 · 罚款区间](条文补录003.lean#L927) |
+| [上海市生活垃圾管理条例](原文/上海市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e81550169b27b26176aeb) | 65 | [第 56 条 · 罚款区间](条文补录003.lean#L940) · [第 57 条 · 罚款区间](条文补录003.lean#L955) · [第 59 条 · 罚款区间](数值规则.lean#L1597) · [第 60 条 · 罚款区间](条文补录003.lean#L969) · [第 62 条 · 任一情形](条文补录003.lean#L985) · [第 65 条 · 施行日](条文补录003.lean#L1002) |
+| [上海市社会信用条例](原文/上海市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282aa9f26d97) | 56 | [第 36 条 · 工作日数余量](条文补录003.lean#L1015) · [第 37 条 · 工作日数余量](条文补录003.lean#L1032) · [第 38 条 · 工作日数余量](条文补录003.lean#L1045) · [第 51 条 · 罚款区间](数值规则.lean#L1610) · [第 56 条 · 施行日](条文补录003.lean#L1058) |
 | [上海市社区公共文化服务规定](原文/上海市社区公共文化服务规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f789cc3811) | 33 | [第 31 条 · 罚款区间](数值规则.lean#L1626) |
-| [上海市禁毒条例](原文/上海市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183ea86403c2e00) | 60 | [第 40 条 · 期限余量](数值规则.lean#L1639) |
-| [上海市种子条例](原文/上海市种子条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d0c93b6018d16ad09ce3c8c) | 49 | [第 47 条 · 罚款区间](数值规则.lean#L1654) |
-| [上海市精神卫生条例](原文/上海市精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285355ba12f4) | 73 | [第 68 条 · 罚款区间](数值规则.lean#L1667) |
-| [上海市红色资源传承弘扬和保护利用条例](原文/上海市红色资源传承弘扬和保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d45c38b8d6874) | 58 | [第 54 条 · 罚款区间](数值规则.lean#L1680) |
+| [上海市禁毒条例](原文/上海市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183ea86403c2e00) | 60 | [第 40 条 · 期限余量](数值规则.lean#L1639) · [第 50 条 · 罚款区间](条文补录003.lean#L1071) · [第 51 条 · 罚款区间](条文补录003.lean#L1085) · [第 57 条 · 罚款区间](条文补录003.lean#L1098) · [第 58 条 · 罚款区间](条文补录003.lean#L1111) |
+| [上海市种子条例](原文/上海市种子条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d0c93b6018d16ad09ce3c8c) | 49 | [第 47 条 · 罚款区间](数值规则.lean#L1654) · [第 49 条 · 施行日](条文补录003.lean#L1125) |
+| [上海市精神卫生条例](原文/上海市精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285355ba12f4) | 73 | [第 68 条 · 罚款区间](数值规则.lean#L1667) · [第 69 条 · 罚款区间](条文补录003.lean#L1138) · [第 71 条 · 罚款区间](条文补录003.lean#L1153) |
+| [上海市红色资源传承弘扬和保护利用条例](原文/上海市红色资源传承弘扬和保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d45c38b8d6874) | 58 | [第 54 条 · 罚款区间](数值规则.lean#L1680) · [第 58 条 · 施行日](条文补录003.lean#L1169) |
 | [上海市统计条例](原文/上海市统计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f72b1837a2) | 43 | [第 21 条 · 期限余量](数值规则.lean#L1693) |
-| [上海市绿化条例](原文/上海市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaff568f7381) | 50 | [第 31 条 · 期限余量](数值规则.lean#L1708) |
-| [上海市绿色建筑条例](原文/上海市绿色建筑条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019318d454c439b3) | 46 | [第 43 条 · 罚款区间](数值规则.lean#L1725) |
+| [上海市绿化条例](原文/上海市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaff568f7381) | 50 | [第 22 条 · 工作日数余量](条文补录003.lean#L1182) · [第 28 条 · 工作日数余量](条文补录003.lean#L1195) · [第 30 条 · 工作日数余量](条文补录003.lean#L1217) · [第 31 条 · 期限余量](数值规则.lean#L1708) · [第 32 条 · 工作日数余量](条文补录003.lean#L1239) · [第 37 条 · 禁止行为](条文补录003.lean#L1254) · [第 42 条 · 罚款区间](条文补录003.lean#L1273) |
+| [上海市绿色建筑条例](原文/上海市绿色建筑条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019318d454c439b3) | 46 | [第 42 条 · 罚款区间](条文补录003.lean#L1286) · [第 43 条 · 罚款区间](数值规则.lean#L1725) · [第 44 条 · 罚款区间](条文补录003.lean#L1300) |
 | [上海市罢免和补选各级人民代表大会代表程序的规定](原文/上海市罢免和补选各级人民代表大会代表程序的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d784e8b281887) | 30 | [第 8 条 · 期限余量](数值规则.lean#L1738) |
-| [上海市职业病防治条例](原文/上海市职业病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c7f741bc0) | 44 | [第 36 条 · 罚款区间](数值规则.lean#L1751) |
+| [上海市职业病防治条例](原文/上海市职业病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c7f741bc0) | 44 | [第 23 条 · 日数余量](条文补录003.lean#L1314) · [第 36 条 · 罚款区间](数值规则.lean#L1751) |
 | [上海市职工代表大会条例](原文/上海市职工代表大会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161ff7c13ad2fa4) | 51 | [第 37 条 · 期限余量](数值规则.lean#L1774) |
-| [上海市航道条例](原文/上海市航道条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eceeebc1e0cd5) | 42 | [第 39 条 · 罚款区间](数值规则.lean#L1787) |
-| [上海市船舶污染防治条例](原文/上海市船舶污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181869cd6290186b59984df336a) | 62 | [第 56 条 · 罚款区间](数值规则.lean#L1800) |
-| [上海市节约用水条例](原文/上海市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ac9aebd101bea) | 42 | [第 15 条 · 期限余量](数值规则.lean#L1813) |
-| [上海市节约能源条例](原文/上海市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee5e85d003cf) | 77 | [第 72 条 · 罚款区间](数值规则.lean#L1828) |
-| [上海市药品和医疗器械管理条例](原文/上海市药品和医疗器械管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901954b2c646b587f) | 54 | [第 53 条 · 罚款区间](数值规则.lean#L1841) |
+| [上海市航道条例](原文/上海市航道条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eceeebc1e0cd5) | 42 | [第 29 条 · 禁止行为](条文补录003.lean#L1327) · [第 38 条 · 任一情形](条文补录003.lean#L1343) · [第 39 条 · 罚款区间](数值规则.lean#L1787) · [第 40 条 · 罚款区间](条文补录003.lean#L1360) |
+| [上海市船舶污染防治条例](原文/上海市船舶污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181869cd6290186b59984df336a) | 62 | [第 49 条 · 罚款区间](条文补录003.lean#L1373) · [第 50 条 · 罚款区间](条文补录003.lean#L1386) · [第 51 条 · 罚款区间](条文补录003.lean#L1401) · [第 52 条 · 罚款区间](条文补录003.lean#L1414) · [第 53 条 · 罚款区间](条文补录003.lean#L1427) · [第 54 条 · 罚款区间](条文补录003.lean#L1440) · [第 55 条 · 罚款区间](条文补录003.lean#L1453) · [第 56 条 · 罚款区间](数值规则.lean#L1800) · [第 57 条 · 罚款区间](条文补录003.lean#L1466) · [第 58 条 · 罚款区间](条文补录003.lean#L1479) · [第 59 条 · 罚款区间](条文补录003.lean#L1492) · [第 62 条 · 施行日](条文补录003.lean#L1505) |
+| [上海市节约用水条例](原文/上海市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ac9aebd101bea) | 42 | [第 15 条 · 期限余量](数值规则.lean#L1813) · [第 41 条 · 罚款区间](条文补录003.lean#L1518) · [第 42 条 · 施行日](条文补录003.lean#L1533) |
+| [上海市节约能源条例](原文/上海市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee5e85d003cf) | 77 | [第 69 条 · 罚款区间](条文补录003.lean#L1546) · [第 70 条 · 罚款区间](条文补录003.lean#L1559) · [第 71 条 · 罚款区间](条文补录003.lean#L1572) · [第 72 条 · 罚款区间](数值规则.lean#L1828) |
+| [上海市药品和医疗器械管理条例](原文/上海市药品和医疗器械管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901954b2c646b587f) | 54 | [第 53 条 · 罚款区间](数值规则.lean#L1841) · [第 54 条 · 施行日](条文补录003.lean#L1585) |
 | [上海市行业协会商会条例](原文/上海市行业协会商会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019cb175ab070f34) | 49 | [第 14 条 · 期限余量](数值规则.lean#L1854) |
-| [上海市计量监督管理条例](原文/上海市计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d6808018692768bf90004) | 41 | [第 36 条 · 罚款区间](数值规则.lean#L1869) |
-| [上海市轨道交通管理条例](原文/上海市轨道交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d4644457963b5) | 56 | [第 34 条 · 期限余量](数值规则.lean#L1882) |
-| [上海市道路交通管理条例](原文/上海市道路交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612852dc7f1285) | 82 | [第 77 条 · 罚款区间](数值规则.lean#L1897) |
-| [上海市道路运输管理条例](原文/上海市道路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e6ca9016369f) | 39 | [第 35 条 · 罚款区间](数值规则.lean#L1910) |
-| [上海市野生动物保护条例](原文/上海市野生动物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018ab585f1a85581) | 37 | [第 22 条 · 期限余量](数值规则.lean#L1938) |
-| [上海市铁路安全管理条例](原文/上海市铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a333243017a37b34e3f0583) | 46 | [第 16 条 · 期限余量](数值规则.lean#L1954) |
-| [上海市防汛条例](原文/上海市防汛条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f543337602b05) | 58 | [第 50 条 · 罚款区间](数值规则.lean#L1975) |
-| [上海市集体合同条例](原文/上海市集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bdb791b29) | 42 | [第 31 条 · 期限余量](数值规则.lean#L1988) |
-| [上海市非机动车安全管理条例](原文/上海市非机动车安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818fe2c823018ff218bdad3dd4) | 50 | [第 14 条 · 期限余量](数值规则.lean#L2002) |
+| [上海市计量监督管理条例](原文/上海市计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d6808018692768bf90004) | 41 | [第 35 条 · 罚款区间](条文补录003.lean#L1598) · [第 36 条 · 罚款区间](数值规则.lean#L1869) · [第 37 条 · 罚款区间](条文补录003.lean#L1611) |
+| [上海市轨道交通管理条例](原文/上海市轨道交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d4644457963b5) | 56 | [第 34 条 · 期限余量](数值规则.lean#L1882) · [第 41 条 · 禁止行为](条文补录003.lean#L1624) · [第 48 条 · 罚款区间](条文补录003.lean#L1641) · [第 50 条 · 罚款区间](条文补录003.lean#L1661) |
+| [上海市道路交通管理条例](原文/上海市道路交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612852dc7f1285) | 82 | [第 26 条 · 日数余量](条文补录003.lean#L1674) · [第 28 条 · 日数余量](条文补录003.lean#L1687) · [第 43 条 · 任一情形](条文补录003.lean#L1701) · [第 58 条 · 任一情形](条文补录003.lean#L1718) · [第 73 条 · 罚款区间](条文补录003.lean#L1735) · [第 74 条 · 罚款区间](条文补录003.lean#L1749) · [第 75 条 · 罚款区间](条文补录003.lean#L1766) · [第 76 条 · 罚款区间](条文补录003.lean#L1786) · [第 77 条 · 罚款区间](数值规则.lean#L1897) · [第 78 条 · 罚款区间](条文补录003.lean#L1800) |
+| [上海市道路运输管理条例](原文/上海市道路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e6ca9016369f) | 39 | [第 6 条 · 日数余量](条文补录003.lean#L1815) · [第 14 条 · 日数余量](条文补录003.lean#L1828) · [第 35 条 · 罚款区间](数值规则.lean#L1910) |
+| [上海市野生动物保护条例](原文/上海市野生动物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018ab585f1a85581) | 37 | [第 22 条 · 期限余量](数值规则.lean#L1938) · [第 35 条 · 罚款区间](条文补录003.lean#L1843) · [第 36 条 · 罚款区间](条文补录003.lean#L1857) · [第 37 条 · 施行日](条文补录003.lean#L1871) |
+| [上海市铁路安全管理条例](原文/上海市铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a333243017a37b34e3f0583) | 46 | [第 16 条 · 期限余量](数值规则.lean#L1954) · [第 39 条 · 罚款区间](条文补录003.lean#L1884) · [第 40 条 · 罚款区间](条文补录003.lean#L1898) · [第 41 条 · 罚款区间](条文补录003.lean#L1911) · [第 42 条 · 任一情形](条文补录003.lean#L1924) · [第 46 条 · 施行日](条文补录003.lean#L1940) |
+| [上海市防汛条例](原文/上海市防汛条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f543337602b05) | 58 | [第 49 条 · 任一情形](条文补录003.lean#L1953) · [第 50 条 · 罚款区间](数值规则.lean#L1975) · [第 51 条 · 罚款区间](条文补录003.lean#L1971) · [第 52 条 · 罚款区间](条文补录003.lean#L1985) · [第 54 条 · 罚款区间](条文补录003.lean#L1998) |
+| [上海市集体合同条例](原文/上海市集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bdb791b29) | 42 | [第 15 条 · 日数余量](条文补录003.lean#L2011) · [第 17 条 · 日数余量](条文补录003.lean#L2028) · [第 23 条 · 日数余量](条文补录003.lean#L2048) · [第 31 条 · 期限余量](数值规则.lean#L1988) |
+| [上海市非机动车安全管理条例](原文/上海市非机动车安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818fe2c823018ff218bdad3dd4) | 50 | [第 14 条 · 期限余量](数值规则.lean#L2002) · [第 19 条 · 日数余量](条文补录003.lean#L2067) · [第 30 条 · 日数余量](条文补录003.lean#L2085) · [第 42 条 · 罚款区间](条文补录003.lean#L2102) · [第 43 条 · 罚款区间](条文补录003.lean#L2115) · [第 44 条 · 罚款区间](条文补录003.lean#L2132) · [第 45 条 · 罚款区间](条文补录003.lean#L2152) · [第 48 条 · 任一情形](条文补录003.lean#L2168) |
 | [上海市非物质文化遗产保护条例](原文/上海市非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fed0404001) | 47 | [第 16 条 · 期限余量](数值规则.lean#L2019) |
-| [上海市预算审查监督条例](原文/上海市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e29bcda96638b) | 65 | [第 37 条 · 期限余量](数值规则.lean#L2033) |
-| [上海市食品安全条例](原文/上海市食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c516dfe294cb5) | 115 | [第 53 条 · 期限余量](数值规则.lean#L2046) |
-| [上海市饮用水水源保护条例](原文/上海市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b2e8d017f4f5167092407) | 34 | [第 29 条 · 罚款区间](数值规则.lean#L2062) |
-| [上海市黄浦江苏州河滨水公共空间条例](原文/上海市黄浦江苏州河滨水公共空间条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f6f8c5703a5) | 59 | [第 57 条 · 罚款区间](数值规则.lean#L2076) |
-| [上海港口条例](原文/上海港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612863accc22b2) | 42 | [第 8 条 · 期限余量](数值规则.lean#L2089) |
-| [上海市中医药条例](原文/上海市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39cfd9017b4d1cc7ba11b0) | 58 | — |
-| [上海市中华鲟保护管理条例](原文/上海市中华鲟保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201739dada33e1847) | 40 | — |
-| [上海市中小学校外实践教育促进规定](原文/上海市中小学校外实践教育促进规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289516019275498c0f6d2a) | 25 | — |
-| [上海市中小学校学生伤害事故处理条例](原文/上海市中小学校学生伤害事故处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fc30c7d2b24) | 26 | — |
-| [上海市乡村振兴促进条例](原文/上海市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c0be490185c447276a0f71) | 75 | — |
-| [上海市人民代表大会专门委员会工作条例](原文/上海市人民代表大会专门委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c5017789f7da8f117b) | 32 | — |
-| [上海市人民代表大会常务委员会主任会议议事规则](原文/上海市人民代表大会常务委员会主任会议议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901955f2f17835a6b) | 21 | — |
-| [上海市人民代表大会常务委员会任免国家机关工作人员条例](原文/上海市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184e04719544894) | 32 | — |
+| [上海市预算审查监督条例](原文/上海市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e29bcda96638b) | 65 | [第 14 条 · 日数余量](条文补录003.lean#L2186) · [第 37 条 · 期限余量](数值规则.lean#L2033) · [第 49 条 · 日数余量](条文补录003.lean#L2200) |
+| [上海市食品安全条例](原文/上海市食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c516dfe294cb5) | 115 | [第 51 条 · 禁止行为](条文补录003.lean#L2214) · [第 53 条 · 期限余量](数值规则.lean#L2046) · [第 54 条 · 日数余量](条文补录003.lean#L2233) · [第 59 条 · 全部条件](条文补录003.lean#L2247) · [第 87 条 · 工作日数余量](条文补录003.lean#L2264) · [第 91 条 · 罚款区间](条文补录003.lean#L2279) · [第 92 条 · 罚款区间](条文补录003.lean#L2294) · [第 93 条 · 罚款区间](条文补录003.lean#L2309) · [第 95 条 · 罚款区间](条文补录003.lean#L2328) · [第 96 条 · 罚款区间](条文补录003.lean#L2348) · [第 97 条 · 罚款区间](条文补录003.lean#L2362) · [第 98 条 · 罚款区间](条文补录003.lean#L2375) · [第 99 条 · 罚款区间](条文补录003.lean#L2394) · [第 100 条 · 罚款区间](条文补录003.lean#L2407) · [第 101 条 · 罚款区间](条文补录003.lean#L2423) · [第 105 条 · 罚款区间](条文补录003.lean#L2438) · [第 106 条 · 罚款区间](条文补录003.lean#L2452) · [第 108 条 · 罚款区间](条文补录003.lean#L2466) · [第 111 条 · 罚款区间](条文补录003.lean#L2479) |
+| [上海市饮用水水源保护条例](原文/上海市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b2e8d017f4f5167092407) | 34 | [第 27 条 · 罚款区间](条文补录003.lean#L2492) · [第 29 条 · 罚款区间](数值规则.lean#L2062) · [第 30 条 · 罚款区间](条文补录003.lean#L2512) |
+| [上海市黄浦江苏州河滨水公共空间条例](原文/上海市黄浦江苏州河滨水公共空间条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f6f8c5703a5) | 59 | [第 48 条 · 禁止行为](条文补录003.lean#L2528) · [第 56 条 · 罚款区间](条文补录003.lean#L2549) · [第 57 条 · 罚款区间](数值规则.lean#L2076) · [第 59 条 · 施行日](条文补录003.lean#L2562) |
+| [上海港口条例](原文/上海港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612863accc22b2) | 42 | [第 6 条 · 日数余量](条文补录004.lean#L14) · [第 8 条 · 期限余量](数值规则.lean#L2089) · [第 25 条 · 全部条件](条文补录004.lean#L28) · [第 40 条 · 罚款区间](条文补录004.lean#L47) |
 | [上海市人民代表大会常务委员会关于促进和保障崇明世界级生态岛建设的决定](原文/上海市人民代表大会常务委员会关于促进和保障崇明世界级生态岛建设的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282ab17a6da0) | 待核 | — |
 | [上海市人民代表大会常务委员会关于促进和保障浦东新区改革开放再出发实现新时代高质量发展的决定](原文/上海市人民代表大会常务委员会关于促进和保障浦东新区改革开放再出发实现新时代高质量发展的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6713c8e86041) | 待核 | — |
 | [上海市人民代表大会常务委员会关于加强新时代检察机关法律监督工作的决定](原文/上海市人民代表大会常务委员会关于加强新时代检察机关法律监督工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019319defb3d31b0) | 待核 | — |
@@ -240,76 +3616,3 @@ example : discount .market = .encouraged := rfl
 | [上海市人民代表大会常务委员会关于市人民政府制定规章设定行政处罚罚款限额的规定](原文/上海市人民代表大会常务委员会关于市人民政府制定规章设定行政处罚罚款限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736dae018d784f2026152d) | 待核 | — |
 | [上海市人民代表大会常务委员会关于支持和保障长三角地区更高质量一体化发展的决定](原文/上海市人民代表大会常务委员会关于支持和保障长三角地区更高质量一体化发展的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190169039ce23014aa) | 待核 | — |
 | [上海市人民代表大会常务委员会关于本市机构改革涉及地方性法规规定的行政机关职责调整问题的决定](原文/上海市人民代表大会常务委员会关于本市机构改革涉及地方性法规规定的行政机关职责调整问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6888227301690397be2014d9) | 待核 | — |
-| [上海市人民代表大会常务委员会讨论、决定重大事项的规定](原文/上海市人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f46d783483) | 16 | — |
-| [上海市人民代表大会常务委员会议事规则](原文/上海市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d68080186979786606ba8) | 54 | — |
-| [上海市人民代表大会议事规则](原文/上海市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183d53125c1236e) | 81 | — |
-| [上海市人民建议征集若干规定](原文/上海市人民建议征集若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dbd9f82ac6129) | 22 | — |
-| [上海市会展业条例](原文/上海市会展业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172987dd90c1556) | 55 | — |
-| [上海市促进中小企业发展条例](原文/上海市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc304a233630) | 47 | — |
-| [上海市促进农业科技进步若干规定](原文/上海市促进农业科技进步若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f2d2f1d14037) | 21 | — |
-| [上海市促进多元化解矛盾纠纷条例](原文/上海市促进多元化解矛盾纠纷条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b4d00d84711cc) | 72 | — |
-| [上海市促进家庭农场发展条例](原文/上海市促进家庭农场发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d78670c271a17) | 25 | — |
-| [上海市促进科技成果转化条例](原文/上海市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282857c76b28) | 43 | — |
-| [上海市促进虹桥国际中央商务区发展条例](原文/上海市促进虹桥国际中央商务区发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d68080186926061a27cd0) | 69 | — |
-| [上海市促进邮轮经济发展若干规定](原文/上海市促进邮轮经济发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019cb1674ef90919) | 27 | — |
-| [上海市促进长三角政务服务“一网通办”规定](原文/上海市促进长三角政务服务“一网通办”规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ed9feaca952ca) | 15 | — |
-| [上海市促进长三角生态绿色一体化发展示范区高质量发展条例](原文/上海市促进长三角生态绿色一体化发展示范区高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019319e11cf840df) | 66 | — |
-| [上海市公共卫生应急管理条例](原文/上海市公共卫生应急管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b82fb97b2b34) | 85 | — |
-| [上海市公共文化服务保障与促进条例](原文/上海市公共文化服务保障与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b838f2662b8a) | 69 | — |
-| [上海市公园管理条例](原文/上海市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb47234d0232) | 35 | — |
-| [上海市区人民代表大会常务委员会街道工作委员会工作条例](原文/上海市区人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4fa5883415dc) | 23 | — |
-| [上海市华侨权益保护条例](原文/上海市华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc077452322c) | 32 | — |
-| [上海市历史文化名镇保护条例](原文/上海市历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019cb17302bf5917) | 42 | — |
-| [上海市反不正当竞争条例](原文/上海市反不正当竞争条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b84311ad8) | 32 | — |
-| [上海市发展方式绿色转型促进条例](原文/上海市发展方式绿色转型促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d732a18a61211) | 57 | — |
-| [上海市各级人民代表大会常务委员会监督条例](原文/上海市各级人民代表大会常务委员会监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c517332c04c82) | 68 | — |
-| [上海市国防教育条例](原文/上海市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285983c418e4) | 28 | — |
-| [上海市地下空间规划建设条例](原文/上海市地下空间规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a38820c0108ba) | 35 | — |
-| [上海市城市更新条例](原文/上海市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d462f72586932) | 64 | — |
-| [上海市妇女权益保障条例](原文/上海市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193191026277cba) | 70 | — |
-| [上海市实施《中华人民共和国义务教育法》办法](原文/上海市实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019319d6bfb2030d) | 52 | — |
-| [上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019ac9c0c35217b9) | 68 | — |
-| [上海市实施《中华人民共和国农业技术推广法》办法](原文/上海市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285aa38c1a01) | 36 | — |
-| [上海市实施《中华人民共和国国家通用语言文字法》办法](原文/上海市实施《中华人民共和国国家通用语言文字法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fed3d34006) | 22 | — |
-| [上海市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/上海市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128598b6018ec) | 36 | — |
-| [上海市实施《中华人民共和国教师法》办法](原文/上海市实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed29f12ceb) | 24 | — |
-| [上海市实施《中华人民共和国残疾人保障法》办法](原文/上海市实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f5425f1cb205e) | 60 | — |
-| [上海市实施《中华人民共和国突发事件应对法》办法](原文/上海市实施《中华人民共和国突发事件应对法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc32fcdb3686) | 46 | — |
-| [上海市实施宪法宣誓制度办法](原文/上海市实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01662b011fe80272) | 11 | — |
-| [上海市少数民族权益保障条例](原文/上海市少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c51845cb04d59) | 33 | — |
-| [上海市居民委员会工作条例](原文/上海市居民委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e72237ae379b) | 39 | — |
-| [上海市志愿服务条例](原文/上海市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703717e8ff4f20) | 36 | — |
-| [上海市拆除违法建筑若干规定](原文/上海市拆除违法建筑若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc12025234c2) | 24 | — |
-| [上海市推进国际商事仲裁中心建设条例](原文/上海市推进国际商事仲裁中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cebce82a75598) | 38 | — |
-| [上海市推进国际航运中心建设条例](原文/上海市推进国际航运中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601954b29a07e771f) | 40 | — |
-| [上海市推进国际贸易中心建设条例](原文/上海市推进国际贸易中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72003c7d088a) | 60 | — |
-| [上海市推进国际金融中心建设条例](原文/上海市推进国际金融中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c01927552348b44fd) | 65 | — |
-| [上海市推进科技创新中心建设条例](原文/上海市推进科技创新中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e2e7c047dd7) | 59 | — |
-| [上海市文物保护条例](原文/上海市文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed267a2ce7) | 44 | — |
-| [上海市无废城市建设条例](原文/上海市无废城市建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ef0c5833659bf) | 55 | — |
-| [上海市服务办好中国国际进口博览会条例](原文/上海市服务办好中国国际进口博览会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181868d68080186979ed34d6c9f) | 40 | — |
-| [上海市未成年人保护条例](原文/上海市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c518eb28e4d7d) | 87 | — |
-| [上海市标准化条例](原文/上海市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d67162b322b84) | 44 | — |
-| [上海市民营经济促进条例](原文/上海市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019ac95b531c141e) | 88 | — |
-| [上海市水上搜寻救助条例](原文/上海市水上搜寻救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e29b28c7c65d9) | 40 | — |
-| [上海市水产养殖保护规定](原文/上海市水产养殖保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe51e136127) | 28 | — |
-| [上海市法律援助若干规定](原文/上海市法律援助若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ac98468492e5a) | 25 | — |
-| [上海市漕河泾新兴技术开发区条例](原文/上海市漕河泾新兴技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fc907042cc9) | 22 | — |
-| [上海市知识产权保护条例](原文/上海市知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a2e2abe017a31a290d60543) | 46 | — |
-| [上海市社会救助条例](原文/上海市社会救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01955fc0738f62e9) | 56 | — |
-| [上海市社会治安综合治理条例](原文/上海市社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbeb25742f3c) | 40 | — |
-| [上海市科学技术普及条例](原文/上海市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183edbc027831bc) | 43 | — |
-| [上海市科学技术进步条例](原文/上海市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818fe2c6ba018ff21429323081) | 47 | — |
-| [上海市粮食安全保障条例](原文/上海市粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5e270199e69d5d1e17d6) | 65 | — |
-| [上海市红十字会条例](原文/上海市红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70184e01a8758091c) | 42 | — |
-| [上海市终身教育促进条例](原文/上海市终身教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee6144950310) | 28 | — |
-| [上海市经济技术开发区条例](原文/上海市经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f478cb3491) | 30 | — |
-| [上海市职业教育条例](原文/上海市职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168db6c95980c74) | 71 | — |
-| [上海市街道办事处条例](原文/上海市街道办事处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a018432989d0819d8) | 27 | — |
-| [上海市遗体捐献条例](原文/上海市遗体捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a33336d017a3808c7b707e3) | 28 | — |
-| [上海市音像制品管理条例](原文/上海市音像制品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601955fbcf9ff2a14) | 40 | — |
-| [上海市预防未成年人犯罪条例](原文/上海市预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140184079108763296) | 60 | — |
-| [上海市高等教育促进条例](原文/上海市高等教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01622d74e5f52f88) | 52 | — |
-| [上海市鼓励引进技术的吸收与创新规定](原文/上海市鼓励引进技术的吸收与创新规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bad911afd) | 27 | — |
-| [中国（上海）自由贸易试验区临港新片区条例](原文/中国（上海）自由贸易试验区临港新片区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ea8e7a7e1b7b) | 55 | — |
-| [中国（上海）自由贸易试验区条例](原文/中国（上海）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ac96123b02cad) | 69 | — |

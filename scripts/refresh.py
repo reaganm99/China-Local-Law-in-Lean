@@ -5,6 +5,13 @@ from datetime import date, timedelta
 from pathlib import Path
 from index import ROOT, ORDER, cn
 from numeric import BUNDLE, generate as generate_numeric
+from articles import PREFIX, generate as generate_articles
+from article_index import INDEX, build as build_index
+from concurrent.futures import ThreadPoolExecutor
+
+def batch(path):
+    return path.stem == BUNDLE or path.stem.startswith(PREFIX)
+
 from texts import filename, verify as verify_texts
 from check_amounts import verify as verify_amounts
 from check_deadlines import verify as verify_deadlines
@@ -78,6 +85,10 @@ def process():
     for file in sorted(Path('LocalLaw').rglob('*.json')):
         _,prov,level,title=file.with_suffix('').parts
         city=prov if level=='本级' else level
+        if title.startswith(PREFIX):
+            require(prov == regions[city], file)
+            generate_articles(file, city, inv, ids, names, out, imports, module)
+            continue
         if title == BUNDLE:
             require(prov == regions[city], file)
             generate_numeric(file, city, inv, names, out, imports, module)
@@ -105,7 +116,7 @@ def process():
             require('theorem '+name.split('.')[-1] in excerpt,(file,k,'原文下缺少对应定理'))
             excerpts[(path,line)]=excerpt
             law['model'][k]=(path,text,article['part'],line)
-    handwritten = {p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json') if p.stem != BUNDLE}
+    handwritten = {p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json') if not batch(p)}
     shared = {Path('LocalLaw/Calendar.lean'), Path('LocalLaw/Numeric.lean')}
     require(set(Path('LocalLaw').rglob('*.lean'))-set(out)==handwritten|shared,'发现孤立 Lean 文件')
     for f in Path('LocalLaw').rglob('*.lean'):
@@ -118,7 +129,7 @@ def process():
         laws=[r for c in cities for _,r in grouped[c]]
         all_n=sum(r['n'] for r in laws)
         done=sum(len(r['model']) for r in laws)
-        dated=sum(int(c in dates) for c in cities)
+        dated=sum(v[2]=='施行日' for law in laws for v in law['model'].values())
         return (len(laws),sum(r['n']>0 for r in laws),all_n,sum(bool(r['model']) for r in laws),done-dated,dated)
     def cols(cities):
         a,b,c,d,e,f=stats(cities)
@@ -138,17 +149,19 @@ def process():
                   f'候选 **{a} 件**。其中 {b} 件合计 **{c:,} 条**，{a-b} 件条数待核。已开始 {d} 件，含 {e} 条规则和 {f} 条施行日。','## 原文与 Lean 形式化']
             if Path('LocalLaw',prov,folder,BUNDLE+'.lean') in out:
                 body.append('本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。')
+            if Path('LocalLaw',prov,folder,PREFIX+'001.lean') in out:
+                body.append('补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。')
             listing=['| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |\n|---|---|---:|---|']
             laws=sorted(grouped[city],key=lambda item:(not bool(item[1]['model']),'ver' not in item[1],item[0]))
             for title,law in laws:
                 src=law['source']
                 links=[]
-                if any(v[0].stem != BUNDLE for v in law['model'].values()):
+                if any(not batch(v[0]) for v in law['model'].values()):
                     body.append(f'### [{title}]({src})')
                     body.append(law.get('ver','索引公布日 '+law['pub'])+'。')
                 for k,(path,text,part,line) in sorted(law['model'].items()):
                     link=f'{path.name}#L{line}'
-                    if path.stem == BUNDLE:
+                    if batch(path):
                         links.append(f'[第 {k} 条 · {part}]({link})')
                         continue
                     body.extend(['\n'.join(('> '+t).rstrip() for t in text.splitlines()),f'[第 {k} 条 · {part} · 查看 Lean 形式化]({link})'])
@@ -174,7 +187,7 @@ def process():
 |---|---|
 | 已保存原文的法规（按清单） | {bar(len(ids),a)} |
 | 省级本级已有规则 | {bar(started,31)} |
-| 市、州已有样例 | {bar(f,323)} |
+| 市、州已有样例 | {bar(len(dates),323)} |
 | 已有具体规则的市州（不含仅有施行日期的地区） | {bar(n,323)} |
 | 已有形式化的法规 | {bar(d,a)} |
 
@@ -188,6 +201,7 @@ def main():
     ap.add_argument('--verify',action='store_true')
     args=ap.parse_args()
     verify_texts()
+    require(INDEX.read_text(encoding="utf-8")==build_index()[0], "原文条号索引不一致")
     verify_amounts()
     verify_deadlines()
     out,names=process()
@@ -199,10 +213,16 @@ def main():
     if args.verify:
         subprocess.run(['lake','build'],check=True)
         with tempfile.TemporaryDirectory() as d:
-            f=Path(d)/'Audit.lean'
-            f.write_text('import LocalLaw\n'+''.join('#print axioms '+name+'\n' for name in sorted(names)))
-            t=subprocess.run(['lake','env','lean',str(f)],capture_output=True,text=True)
-            if t.returncode:sys.exit('\n'.join(s for s in t.stdout.splitlines() if 'error' in s)+t.stderr)
-            require(not re.search(r'sorryAx|ofReduceBool',t.stdout),'存在未经内核检查的证明')
+            # 分批检查依赖公理，避免在一个 Lean 文件里累积数万条命令。
+            ordered=sorted(names)
+            def audit(offset):
+                f=Path(d)/f'Audit{offset}.lean'
+                group=ordered[offset:offset+700]
+                f.write_text('import LocalLaw\n'+''.join('#print axioms '+name+'\n' for name in group))
+                t=subprocess.run(['lake','env','lean',str(f)],capture_output=True,text=True)
+                require(t.returncode==0, t.stdout[-1400:]+t.stderr[-600:])
+                require(not re.search(r'sorryAx|ofReduceBool',t.stdout),'存在未经内核检查的证明')
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                list(pool.map(audit,range(0,len(ordered),700)))
             print(f'Lean 已核验 {len(names)} 个登记定理')
 if __name__=='__main__': main()
