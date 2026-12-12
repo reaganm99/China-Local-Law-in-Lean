@@ -1,0 +1,25 @@
+{
+  "title": "苏州市禁止开山采石条例",
+  "authority": "苏州市人民代表大会常务委员会",
+  "version": "索引公布日 2022-10-12，施行日 2023-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181842c27da018435dd08fd1786",
+  "total": 14,
+  "articles": [
+    {
+      "number": 4,
+      "part": "开山采石新建限制",
+      "rule": "在本市行政区域内，新建开山采石企业或宕口须经省人民政府同意",
+      "claim": "本市范围内两类新建事项在未经省人民政府同意时均触发本款所述禁止",
+      "theorem": "LocalLaw.«江苏省».«苏州市».«苏州市禁止开山采石条例».newQuarryEstablishmentForbiddenWithoutProvincialConsent",
+      "text": "第四条　在本市行政区域内的山体必须严加保护，禁止非法开山采石，非经省人民政府同意，不得新建开山采石企业和宕口。"
+    },
+    {
+      "number": 12,
+      "part": "上级自然资源主管部门处罚监督",
+      "rule": "应依第九条或第十条第二款处罚而未处罚时，上级自然资源主管部门可责令改正或直接处罚",
+      "claim": "任一指定条款的应罚而未罚情形触发上级自然资源主管部门两种纠正权限",
+      "theorem": "LocalLaw.«江苏省».«苏州市».«苏州市禁止开山采石条例».omittedRequiredPenaltyEnablesSuperiorIntervention",
+      "text": "第十二条　依照本条例第九条、第十条第二款规定应当给予行政处罚而不给予行政处罚的，上级自然资源主管部门有权责令改正或者直接给予行政处罚。"
+    }
+  ]
+}

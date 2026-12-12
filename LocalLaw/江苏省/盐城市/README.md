@@ -2,7 +2,7 @@
 
 [返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **24 件**。其中 24 件合计 **1,228 条**，0 件条数待核。已开始 24 件，含 804 条规则和 7 条施行日。
+候选 **24 件**。其中 24 件合计 **1,228 条**，0 件条数待核。已开始 24 件，含 827 条规则和 7 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -750,6 +750,423 @@ example : article29CollectiveSupport true false true false false = false := by d
 
 </details>
 
+### [盐城市残疾人保障条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601941b93c77b7bb9)
+
+索引公布日 2024-12-09，施行日 2025-03-01。
+
+> 第三十一条　市、县（市、区）人民政府以及镇人民政府、街道办事处应当举办、鼓励社会兴办残疾人福利企业，集中安排残疾人就业。
+> 在同等条件下，政府采购应当优先购买残疾人福利性单位的产品和服务。
+
+[第 31 条 · 第二款的政府采购优先规则 · 查看 Lean 形式化](盐城市残疾人保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的政府采购优先规则。同等采购条件下，残疾人福利性单位的产品或服务触发优先购买义务。 -/
+def welfareProcurementPriority (equalTerms welfareProvider offersProduct offersService : Bool) : Bool :=
+  equalTerms && welfareProvider && (offersProduct || offersService)
+
+theorem preferWelfareServiceOnEqualTerms :
+    welfareProcurementPriority true true false true = true := rfl
+
+example : welfareProcurementPriority true true true false = true := rfl
+example : welfareProcurementPriority false true true false = false := rfl
+example : welfareProcurementPriority true false false true = false := rfl
+```
+
+</details>
+
+> 第三十九条　文化广电和旅游、体育等部门和残疾人联合会应当重视残疾人文艺、体育人才的培养，为残疾人文艺、体育训练提供支持和帮助。残疾人在参加市级以上集训、演出和比赛期间，所在学校应当保留其学籍，所在单位应当保障其工资福利待遇不变。
+> 教育、财政、人力资源和社会保障、文化广电和旅游、体育等部门和残疾人联合会应当完善残疾人运动员补贴、就学、退役、安置、就业等方面的保障措施。
+
+[第 39 条 · 第一款的集训、演出和比赛期间的学校与单位保障 · 查看 Lean 形式化](盐城市残疾人保障条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的集训、演出和比赛期间的学校与单位保障。残疾人参加市级以上集训、演出或比赛期间，所在学校应保留学籍，所在单位应保障工资福利待遇。 -/
+inductive SupportedEvent where
+  | training | performance | competition | other
+
+def eventProtection (disabled cityLevelOrAbove attending hasSchool hasEmployer : Bool)
+    (event : SupportedEvent) : Bool × Bool :=
+  let covered := match event with
+    | .training | .performance | .competition => true
+    | .other => false
+  let eligible := disabled && cityLevelOrAbove && attending && covered
+  (eligible && hasSchool, eligible && hasEmployer)
+
+theorem competitionPreservesSchoolEnrollment :
+    eventProtection true true true true false .competition = (true, false) := rfl
+
+example : eventProtection true true true false true .performance = (false, true) := rfl
+example : eventProtection true false true true true .training = (false, false) := rfl
+```
+
+</details>
+
+### [盐城市海洋经济促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f093101941b9010836ccd)
+
+索引公布日 2024-12-09，施行日 2025-01-01。
+
+> 第六条　建立海洋经济发展情况报告制度，市、沿海县（市、区）人民代表大会常务委员会每届任期内至少听取和审议一次同级人民政府关于海洋经济发展情况的报告。
+
+[第 6 条 · 每届任期内听取和审议海洋经济发展情况报告 · 查看 Lean 形式化](盐城市海洋经济促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 每届任期内听取和审议海洋经济发展情况报告。按一届任期计数，只计同级政府报告且已听取和审议的次数。 -/
+def marineReportDutyMet (heardAndReviewedSameLevelReports : Nat) : Prop :=
+  1 ≤ heardAndReviewedSameLevelReports
+
+theorem marineReportMinimum (count : Nat) :
+    marineReportDutyMet count ↔ 0 < count := by
+  rfl
+
+example : marineReportDutyMet 1 := by unfold marineReportDutyMet; decide
+example : ¬ marineReportDutyMet 0 := by unfold marineReportDutyMet; decide
+```
+
+</details>
+
+> 第二十二条　市、县（市、区）人民政府应当坚持科技创新驱动，推动构建企业为主体、市场为导向、产学研深度融合的海洋产业协同创新体系。
+
+[第 22 条 · 海洋产业协同创新体系的建设方向 · 查看 Lean 形式化](盐城市海洋经济促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 海洋产业协同创新体系的建设方向。市和县级政府推动构建的体系应以企业为主体、以市场为导向，并深度融合产学研。 -/
+def marineInnovationAligned
+    (enterpriseLed marketOriented integratedResearch : Bool) : Bool :=
+  enterpriseLed && marketOriented && integratedResearch
+
+theorem marineInnovationDirections (enterprise market integration : Bool) :
+    marineInnovationAligned enterprise market integration = true ↔
+      enterprise = true ∧ market = true ∧ integration = true := by
+  cases enterprise <;> cases market <;> cases integration <;> decide
+
+example : marineInnovationAligned true true true = true := by decide
+example : marineInnovationAligned true true false = false := by decide
+```
+
+</details>
+
+### [盐城市消防条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c9797aad4241f)
+
+索引公布日 2026-01-28，施行日 2026-04-01。
+
+> 第二十八条　县（市、区）人民政府应当将住宅专项维修资金不足的老旧小区消防安全纳入城乡建设、城市更新、民生实事等工作统筹推进。
+
+[第 28 条 · 老旧小区消防安全统筹 · 查看 Lean 形式化](盐城市消防条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 老旧小区消防安全统筹。县（市、区）人民政府须统筹推进住宅专项维修资金不足的老旧小区消防安全，将其纳入城乡建设、城市更新、民生实事等工作。 -/
+def oldCommunityDutyMet (countyGovernment oldCommunity insufficientSpecialFunds integratedWork : Bool) : Bool :=
+  !(countyGovernment && oldCommunity && insufficientSpecialFunds) || integratedWork
+
+theorem oldCommunityRequiresIntegratedWork :
+    oldCommunityDutyMet true true true false = false := by
+  decide
+
+example : oldCommunityDutyMet true true true true = true := by decide
+example : oldCommunityDutyMet true true false false = true := by decide
+```
+
+</details>
+
+> 第四十条　市、县（市、区）人民政府及其有关部门应当结合重大节日、大型群众性活动等消防安全需要，按照规定组织消防监督检查。
+> 消防救援部门应当根据本地区产业类型、集聚规模等，明确重点监管对象、重点监管区域，推广使用先进技术，加强消防安全指导和消防监督检查。
+
+[第 40 条 · 消防监督检查的政府组织义务 · 查看 Lean 形式化](盐城市消防条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 消防监督检查的政府组织义务。市、县（市、区）人民政府及其有关部门应当结合重大节日、大型群众性活动等消防安全需要，按照规定组织消防监督检查。模型限于第一款。 -/
+def governmentInspectionDutyMet
+    (responsibleAuthority holidayNeed massEventNeed otherSafetyNeed organized followedRules : Bool) : Bool :=
+  !(responsibleAuthority && (holidayNeed || massEventNeed || otherSafetyNeed)) ||
+    (organized && followedRules)
+
+theorem massEventRequiresPrescribedInspection :
+    governmentInspectionDutyMet true false true false true false = false := by
+  decide
+
+example : governmentInspectionDutyMet true true false false true true = true := by decide
+example : governmentInspectionDutyMet true false false true false true = false := by decide
+```
+
+</details>
+
+> 第四十八条　本条例自2026年4月1日起施行。
+
+[第 48 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260401 day
+
+theorem boundary : ¬ started 20260331 ∧ started 20260401 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
+### [盐城市淮剧保护条例](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc627795a3fc5)
+
+索引公布日 2021-10-13，施行日 2021-12-01。
+
+> 第十四条　淮剧项目的保护单位享有下列权利：
+> （一）开展知识和技艺传授、生产、展示、讲学、学术研究等活动；
+> （二）依法向他人提供产品和服务；
+> （三）参加非公益性活动并获取相应的报酬；
+> （四）开展保护工作有经济困难的，可以向市或者县（市、区）人民政府及其文化主管部门申请资助；
+> （五）其他与淮剧保护相关的权利。
+
+[第 14 条 · 第四项资助申请 · 查看 Lean 形式化](盐城市淮剧保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项资助申请。淮剧项目保护单位开展保护工作有经济困难时，可以向市或者县（市、区）人民政府及其文化主管部门申请资助 -/
+inductive ProtectionFundingRecipient where
+  | cityGovernment | countyGovernment | cityCultureDepartment | countyCultureDepartment | other
+
+def mayApplyForProtectionFunding (isProtectionUnit hasProtectionFinancialDifficulty : Bool)
+    (recipient : ProtectionFundingRecipient) : Bool :=
+  isProtectionUnit && hasProtectionFinancialDifficulty &&
+    match recipient with
+    | .cityGovernment | .countyGovernment | .cityCultureDepartment | .countyCultureDepartment => true
+    | .other => false
+
+theorem mayApplyToCityCulture_iff (unit difficulty : Bool) :
+    mayApplyForProtectionFunding unit difficulty .cityCultureDepartment = true ↔
+      unit = true ∧ difficulty = true := by
+  cases unit <;> cases difficulty <;> decide
+
+example : mayApplyForProtectionFunding true true .countyGovernment = true := rfl
+example : mayApplyForProtectionFunding true false .cityCultureDepartment = false := rfl
+example : mayApplyForProtectionFunding true true .other = false := rfl
+```
+
+</details>
+
+> 第三十六条　市、县（市、区）人民政府应当落实大中专淮剧职业教育生均拨款制度，对中等职业教育淮剧专业学生免收学费。
+
+[第 36 条 · 中等职业教育免学费 · 查看 Lean 形式化](盐城市淮剧保护条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中等职业教育免学费。对中等职业教育淮剧专业学生免收学费 -/
+def huaiOperaTuitionWaiver (inSecondaryVocationalEducation majorsInHuaiOpera : Bool) : Bool :=
+  inSecondaryVocationalEducation && majorsInHuaiOpera
+
+theorem huaiOperaTuitionWaiver_iff (secondaryVocational huaiOpera : Bool) :
+    huaiOperaTuitionWaiver secondaryVocational huaiOpera = true ↔
+      secondaryVocational = true ∧ huaiOpera = true := by
+  cases secondaryVocational <;> cases huaiOpera <;> decide
+
+example : huaiOperaTuitionWaiver true true = true := rfl
+example : huaiOperaTuitionWaiver true false = false := rfl
+example : huaiOperaTuitionWaiver false true = false := rfl
+```
+
+</details>
+
+### [盐城市物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858522e8e212c2)
+
+索引公布日 2022-12-01，施行日 2023-02-01。
+
+> 第二十三条　业主或者其他利害关系人认为业主大会作出的决定违反法定程序的，可以向物业所在地的街道办事处（镇人民政府）提出异议，街道办事处（镇人民政府）应当及时核查。经核查确实违反法定程序并且可能影响表决结果的，应当责令限期改正或者撤销决定，并通告全体业主。
+
+[第 23 条 · 业主大会决定的程序异议 · 查看 Lean 形式化](盐城市物业管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 业主大会决定的程序异议。经核查确实违反法定程序并可能影响表决结果时，应责令限期改正或者撤销决定，并通告全体业主 -/
+def correctiveOrderAndNotice (confirmedProcedureViolation possibleVoteEffect : Bool) : Bool :=
+  confirmedProcedureViolation && possibleVoteEffect
+
+theorem noCorrectiveTriggerWithoutPossibleEffect (violation : Bool) :
+    correctiveOrderAndNotice violation false = false := by
+  cases violation <;> rfl
+
+example : correctiveOrderAndNotice true true = true := rfl
+example : correctiveOrderAndNotice true false = false := rfl
+```
+
+</details>
+
+> 第四十六条　业主大会设立前，需要利用共有部分进行经营的，应当在前期物业服务合同约定下列事项：
+> （一）同意物业服务人用于经营的业主共有部分以及场地范围；
+> （二）不同类型、不同场地经营项目的利用要求和收费标准；
+> （三）公共收益的财务管理要求、审计、公示以及查询办法。
+> 未按照前款要求作出约定的，物业服务人不得将相关共有部分用于经营。
+> 业主大会设立后，业主大会或者经授权的业主委员会应当与物业服务人对本条第一款所列事项重新约定。
+
+[第 46 条 · 业主大会设立前经营共有部分 · 查看 Lean 形式化](盐城市物业管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 业主大会设立前经营共有部分。前期物业服务合同须约定共有部分及范围、项目利用要求及收费标准、公共收益财务管理及相关办法，缺少规定约定时不得经营 -/
+def preAssemblyOperatingBar (scopeTerms projectTerms revenueTerms : Bool) : Bool :=
+  !(scopeTerms && projectTerms && revenueTerms)
+
+theorem operatingBarWhenRevenueTermsMissing (scopeTerms projectTerms : Bool) :
+    preAssemblyOperatingBar scopeTerms projectTerms false = true := by
+  cases scopeTerms <;> cases projectTerms <;> rfl
+
+example : preAssemblyOperatingBar true true true = false := rfl
+example : preAssemblyOperatingBar true true false = true := rfl
+```
+
+</details>
+
+### [盐城市电梯安全条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca4c22bc166c4)
+
+索引公布日 2023-12-11，施行日 2024-02-01。
+
+> 第十九条　电梯使用单位对电梯使用安全负责。
+> 电梯使用单位按照下列规定确定：
+> （一）新安装电梯未移交所有权人的，项目建设单位为使用单位。
+> （二）电梯属于一个所有权人所有的，所有权人为使用单位。
+> （三）电梯属于多个所有权人共有，共有人自行管理的，所有权人应当通过书面协议确定使用单位。
+> （四）出租、出借或者以其他方式转移含有电梯的场所使用权的，可以约定使用人为使用单位；没有约定的，电梯所有权人为使用单位。
+> （五）委托物业服务企业或者其他管理人管理的，受托人为使用单位。
+> 电梯使用单位无法确定的，电梯所在地的镇人民政府、街道办事处、园区管理机构应当督促所有权人确定使用单位，或者指定使用单位。
+> 未确定使用单位的电梯不得投入使用。
+
+[第 19 条 · 第三款属地机构职责 · 查看 Lean 形式化](盐城市电梯安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款属地机构职责。无法按通常规则确定电梯使用单位时，属地机关或机构应督促所有权人确定使用单位，或指定使用单位 -/
+def handlesUndeterminedUser (localAuthority undetermined urged designated : Bool) : Bool :=
+  !(localAuthority && undetermined) || urged || designated
+
+theorem localAuthorityMustUrgeOrDesignate (urged designated : Bool)
+    (h : handlesUndeterminedUser true true urged designated = true) :
+    urged = true ∨ designated = true := by
+  cases urged <;> cases designated <;> simp_all [handlesUndeterminedUser]
+
+example : handlesUndeterminedUser true true false true = true := by decide
+example : handlesUndeterminedUser true true true false = true := by decide
+example : handlesUndeterminedUser true true false false = false := by decide
+example : handlesUndeterminedUser false true false false = true := by decide
+```
+
+</details>
+
+> 第四十五条　特种设备安全监督管理部门应当对下列电梯实施重点安全监督检查：
+> （一）人员密集场所使用的；
+> （二）位于超高层建筑内的；
+> （三）近二年内曾经发生事故的；
+> （四）涉及安全投诉较多的；
+> （五）其他需要实施重点安全监督检查的。
+
+[第 45 条 · 重点安全监督检查职责 · 查看 Lean 形式化](盐城市电梯安全条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点安全监督检查职责。各列举事由独立触发特种设备安全监督管理部门的重点检查职责，事故条件按是否发生于近二年输入 -/
+def requiresPriorityInspection
+    (crowdedPlace superTallBuilding recentAccident manyComplaints otherNeed : Bool) : Bool :=
+  crowdedPlace || superTallBuilding || recentAccident || manyComplaints || otherNeed
+
+theorem recentAccidentRequiresPriorityInspection
+    (crowdedPlace superTallBuilding manyComplaints otherNeed : Bool) :
+    requiresPriorityInspection crowdedPlace superTallBuilding true manyComplaints otherNeed
+      = true := by
+  simp [requiresPriorityInspection]
+
+example : requiresPriorityInspection false false false true false = true := by decide
+example : requiresPriorityInspection false false false false false = false := by decide
+```
+
+</details>
+
+### [盐城市畜禽养殖污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084d934f50cf5)
+
+索引公布日 2026-08-12，施行日 2026-08-15。
+
+> 第十一条　任何单位和个人有权向生态环境部门和其他负有监督管理职责的部门举报畜禽养殖污染行为，接受举报的部门应当及时受理、查处并向举报人反馈有关情况。
+
+[第 11 条 · 畜禽养殖污染举报处理 · 查看 Lean 形式化](盐城市畜禽养殖污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 畜禽养殖污染举报处理。接受举报的部门应当及时受理、查处，并向举报人反馈有关情况。 -/
+def reportHandlingCompliant (received timelyAccepted investigated feedback : Bool) : Bool :=
+  !received || (timelyAccepted && investigated && feedback)
+
+theorem missingFeedbackFails (timelyAccepted investigated : Bool) :
+    reportHandlingCompliant true timelyAccepted investigated false = false := by
+  cases timelyAccepted <;> cases investigated <;> decide
+
+example : reportHandlingCompliant true true true true = true := by decide
+example : reportHandlingCompliant true true false true = false := by decide
+```
+
+</details>
+
+> 第十四条　农业农村部门编制畜禽养殖业发展规划，报本级人民政府批准实施。畜禽养殖业发展规划应当坚持生态优先，统筹考虑环境承载能力以及畜禽养殖污染防治要求，科学确定畜禽养殖的品种、规模、总量。
+
+[第 14 条 · 畜禽养殖业发展规划 · 查看 Lean 形式化](盐城市畜禽养殖污染防治条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 畜禽养殖业发展规划。农业农村部门编制的规划报本级人民政府批准实施，规划坚持生态优先，统筹考虑环境承载能力和污染防治要求，并科学确定品种、规模和总量。 -/
+def livestockPlanCompliant
+    (approved ecologyFirst capacityConsidered pollutionConsidered
+     varietiesDetermined scaleDetermined totalDetermined : Bool) : Bool :=
+  approved && ecologyFirst && capacityConsidered && pollutionConsidered &&
+    varietiesDetermined && scaleDetermined && totalDetermined
+
+theorem implementationNeedsLocalApproval
+    (ecologyFirst capacityConsidered pollutionConsidered
+     varietiesDetermined scaleDetermined totalDetermined : Bool) :
+    livestockPlanCompliant false ecologyFirst capacityConsidered pollutionConsidered
+      varietiesDetermined scaleDetermined totalDetermined = false := by
+  rfl
+
+example : livestockPlanCompliant true true true true true true true = true := by decide
+example : livestockPlanCompliant true true false true true true true = false := by decide
+```
+
+</details>
+
 ### [盐城市绿化条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202408/t20240806_1191826.shtml)
 
 2024年6月24日通过修改决定，2024年7月31日江苏省人大常委会批准修正。
@@ -784,27 +1201,157 @@ example : meets .newArea 100 35 := by unfold meets; decide
 
 </details>
 
-### [盐城市消防条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c9797aad4241f)
+### [盐城市革命遗址和纪念设施保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166a3ca8d5f06bd)
 
-索引公布日 2026-01-28。
+索引公布日 2018-09-30，施行日 2018-12-01。
 
-> 第四十八条　本条例自2026年4月1日起施行。
+> 第二十一条　革命遗址和纪念设施的保护范围外，可以划出一定的建设控制地带。建设控制地带由市、县（市、区）人民政府文物主管部门、烈士褒扬主管部门会同城乡规划主管部门划定并公布。
+> 在建设控制地带内进行工程建设，工程设计方案应当经相应的文物主管部门或者烈士褒扬主管部门同意后，报城乡规划主管部门批准。
 
-[第 48 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+[第 21 条 · 第二款控制地带内工程建设 · 查看 Lean 形式化](盐城市革命遗址和纪念设施保护条例.lean#L11)
 
 <details>
 <summary>展开本条 Lean 代码</summary>
 
 ```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260401 day
+/- 第二款控制地带内工程建设。工程设计方案须先经相应文物主管部门或烈士褒扬主管部门同意，再由城乡规划主管部门批准 -/
+def controlZoneProcedure (heritageConsentBeforeApproval memorialConsentBeforeApproval planningApproval : Bool) : Bool :=
+  (heritageConsentBeforeApproval || memorialConsentBeforeApproval) && planningApproval
 
-theorem boundary : ¬ started 20260331 ∧ started 20260401 := by
-  unfold started reached
-  decide
+theorem controlZoneRequiresPriorConsent (planningApproval : Bool) :
+    controlZoneProcedure false false planningApproval = false := by
+  cases planningApproval <;> decide
 
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
+example : controlZoneProcedure false true true = true := by decide
+example : controlZoneProcedure true false false = false := by decide
+```
+
+</details>
+
+> 第二十九条　革命遗址和纪念设施的修缮工程方案应当报相应的文物主管部门或者烈士褒扬主管部门批准。核定公布为文物保护单位的革命遗址和纪念设施的修缮，应当由取得文物保护工程资质证书的单位承担。
+
+[第 29 条 · 修缮方案审批与承担单位资质 · 查看 Lean 形式化](盐城市革命遗址和纪念设施保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 修缮方案审批与承担单位资质。修缮方案须由相应主管部门批准，核定公布为文物保护单位的还须由取得文物保护工程资质证书的单位承担 -/
+def repairRequirements (listedProtectionUnit planApproved contractorCertified : Bool) : Bool :=
+  planApproved && (!listedProtectionUnit || contractorCertified)
+
+theorem listedRepairRequiresApprovalAndCertificate (planApproved contractorCertified : Bool) :
+    repairRequirements true planApproved contractorCertified =
+      (planApproved && contractorCertified) := by
+  rfl
+
+example : repairRequirements true true false = false := by decide
+example : repairRequirements true true true = true := by decide
+example : repairRequirements false true false = true := by decide
+```
+
+</details>
+
+### [盐城市饮用水安全保护条例](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d6a8813702ee)
+
+索引公布日 2020-12-10，施行日 2021-03-01。
+
+> 第九条　市、县（市、区）人民政府供水主管部门应当根据上一级城乡供水专项规划、本级国民经济和社会发展规划、国土空间总体规划以及水资源综合规划，会同有关部门编制城乡供水专项规划。城乡供水专项规划经上一级供水主管部门技术论证，报本级人民政府批准后组织实施。
+
+[第 9 条 · 城乡供水专项规划组织实施的程序条件 · 查看 Lean 形式化](盐城市饮用水安全保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城乡供水专项规划组织实施的程序条件。组织实施前须经上一级供水主管部门技术论证，并由本级人民政府批准 -/
+def waterPlanImplementationProcedure (higherTechnicalReview localGovernmentApproval : Bool) :
+    Bool :=
+  higherTechnicalReview && localGovernmentApproval
+
+theorem implementation_requires_local_approval (review : Bool) :
+    waterPlanImplementationProcedure review false = false := by
+  cases review <;> rfl
+
+example : waterPlanImplementationProcedure true true = true := rfl
+example : waterPlanImplementationProcedure false true = false := rfl
+```
+
+</details>
+
+> 第十二条　新建居民住宅供水设施应当按照一户一表、水表出户的要求进行设计和建设。
+> 已建居民住宅供水设施不符合前款要求的，供水主管部门应当编制改造计划，改造计划报本级人民政府批准后组织实施。
+
+[第 12 条 · 已建居民住宅供水设施的改造计划义务 · 查看 Lean 形式化](盐城市饮用水安全保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已建居民住宅供水设施的改造计划义务。已建设施未满足一户一表或水表出户要求时，供水主管部门应编制改造计划 -/
+def retrofitPlanRequired (existingFacility oneMeterPerHousehold metersOutside : Bool) :
+    Bool :=
+  existingFacility && !(oneMeterPerHousehold && metersOutside)
+
+theorem indoor_meter_triggers_retrofit_plan :
+    ∀ oneMeterPerHousehold, retrofitPlanRequired true oneMeterPerHousehold false = true := by
+  intro oneMeterPerHousehold
+  cases oneMeterPerHousehold <;> rfl
+
+example : retrofitPlanRequired true false true = true := rfl
+example : retrofitPlanRequired true true true = false := rfl
+```
+
+</details>
+
+### [盐城市黄海湿地保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084d7e3ed271c)
+
+索引公布日 2026-08-12，施行日 2026-08-15。
+
+> 第三十条　市、县（市、区）人民政府应当建立生态保护补偿机制，对因黄海湿地保护致使合法权益受到损害的相关权利人，市或者县（市、区）人民政府应当依法给予补偿。
+
+[第 30 条 · 黄海湿地生态保护补偿 · 查看 Lean 形式化](盐城市黄海湿地保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 黄海湿地生态保护补偿。市、县（市、区）人民政府应当建立生态保护补偿机制。市或者县（市、区）人民政府依法给予补偿的情形包括保护黄海湿地致使有关权利人的合法权益受损。 -/
+def wetlandCompensationDue (lawfulInterestHarmed causedByWetlandProtection : Bool) : Bool :=
+  lawfulInterestHarmed && causedByWetlandProtection
+
+theorem wetlandCompensationDue_iff (harmed caused : Bool) :
+    wetlandCompensationDue harmed caused = true ↔ harmed = true ∧ caused = true := by
+  cases harmed <;> cases caused <;> decide
+
+example : wetlandCompensationDue true true = true := rfl
+example : wetlandCompensationDue true false = false := rfl
+example : wetlandCompensationDue false true = false := rfl
+```
+
+</details>
+
+> 第三十六条　市、县（市、区）人民政府不动产登记机构登记含有黄海湿地的不动产，应当在不动产权证书上注明湿地面积、界址、保护级别等。
+
+[第 36 条 · 黄海湿地不动产权证书记载 · 查看 Lean 形式化](盐城市黄海湿地保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 黄海湿地不动产权证书记载。市、县（市、区）人民政府不动产登记机构登记含有黄海湿地的不动产时，证书应当注明湿地面积、界址、保护级别等。定义检验条文列明的三项。 -/
+def wetlandCertificateRequiredFields
+    (containsWetland areaRecorded boundaryRecorded protectionLevelRecorded : Bool) : Bool :=
+  !containsWetland || (areaRecorded && boundaryRecorded && protectionLevelRecorded)
+
+theorem wetlandCertificateRequiredFields_iff (area boundary level : Bool) :
+    wetlandCertificateRequiredFields true area boundary level = true ↔
+      area = true ∧ boundary = true ∧ level = true := by
+  cases area <;> cases boundary <;> cases level <;> decide
+
+example : wetlandCertificateRequiredFields true true true true = true := rfl
+example : wetlandCertificateRequiredFields true true false true = false := rfl
+example : wetlandCertificateRequiredFields false false false false = true := rfl
 ```
 
 </details>
@@ -820,22 +1367,22 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [盐城市养犬管理条例](原文/盐城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da01843628dec319de) | 47 | [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [4](盐城市养犬管理条例.lean#L11) · [第 6 条 · 分句条件义务](条文补录601.lean#L79) · [第 7 条 · 开展活动](条文补录1701.lean#L51) · [第 8 条 · 义务与禁止](条文补录601.lean#L92) · [第 9 条 · 日数余量](条文补录001.lean#L102) · [第 10 条 · 日数余量](条文补录001.lean#L119) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 清单义务适用](条文补录2001.lean#L13) · [第 15 条 · 分项义务](条文补录301.lean#L72) · [第 16 条 · 期限余量](数值规则.lean#L39) · [第 17 条 · 日数余量](条文补录001.lean#L132) · [第 18 条 · 条件义务](条文补录401.lean#L67) · [第 20 条 · 义务](行为规范001.lean#L69) · [第 22 条 · 分项义务](条文补录301.lean#L97) · [第 23 条 · 分项义务](条文补录301.lean#L121) · [第 25 条 · 明示途径核对](条文补录2701.lean#L12) · [第 26 条 · 数量上限](条文补录101.lean#L34) · [第 27 条 · 立即办理](条文补录1201.lean#L39) · [第 29 条 · 并列义务](条文补录401.lean#L80) · [第 30 条 · 阶段义务](条文补录501.lean#L15) · [第 31 条 · 日数余量](条文补录001.lean#L147) · [第 32 条 · 义务](行为规范001.lean#L73) · [第 35 条 · 罚款区间](条文补录001.lean#L161) · [第 36 条 · 罚款区间](条文补录001.lean#L174) · [第 37 条 · 罚款区间](条文补录001.lean#L188) · [第 38 条 · 罚款区间](条文补录001.lean#L201) · [第 39 条 · 罚款区间](条文补录001.lean#L214) · [第 40 条 · 罚款区间](条文补录001.lean#L229) · [第 41 条 · 罚款区间](条文补录001.lean#L246) · [第 42 条 · 罚款区间](条文补录001.lean#L259) · [第 43 条 · 罚款区间](条文补录001.lean#L272) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L39) · [45](盐城市养犬管理条例.lean#L28) |
 | [盐城市养老服务条例](原文/盐城市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e0aa70b34290e) | 77 | [第 2 条 · 地域和事项](条文补录301.lean#L142) · [第 4 条 · 并列四项任务](条文补录1101.lean#L91) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 鼓励支持职责核对](条文补录2801.lean#L13) · [第 8 条 · 并列五项任务](条文补录1101.lean#L104) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 10 条 · 鼓励事项](条文补录1501.lean#L54) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [第 15 条 · 规划方案核对](条文补录1401.lean#L26) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 17 条 · 分句条件义务](条文补录601.lean#L105) · [19](盐城市养老服务条例.lean#L11) · [第 20 条 · 并列两项任务](条文补录1101.lean#L117) · [第 22 条 · 村居委员会职责](条文补录701.lean#L14) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 27 条 · 分句条件义务](条文补录601.lean#L118) · [第 28 条 · 工作日数余量](条文补录001.lean#L287) · [第 29 条 · 义务](行为规范001.lean#L80) · [第 30 条 · 数量下限](条文补录101.lean#L46) · [第 31 条 · 义务](行为规范001.lean#L84) · [第 32 条 · 义务](行为规范001.lean#L88) · [第 34 条 · 义务](行为规范001.lean#L92) · [第 35 条 · 条件义务](条文补录401.lean#L93) · [第 36 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 38 条 · 支持事项](条文补录1501.lean#L68) · [第 39 条 · 健全或完善事项](条文补录1601.lean#L116) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 44 条 · 支持事项](条文补录1501.lean#L82) · [第 45 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 46 条 · 义务](行为规范001.lean#L96) · [第 47 条 · 推动职责核对](条文补录2801.lean#L26) · [第 48 条 · 鼓励事项](条文补录1501.lean#L96) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 51 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 56 条 · 鼓励事项](条文补录1501.lean#L110) · [第 57 条 · 并列三项任务](条文补录1101.lean#L130) · [第 58 条 · 办理程度核对](条文补录2501.lean#L39) · [第 59 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 61 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 62 条 · 鼓励事项](条文补录1501.lean#L124) · [第 63 条 · 并列三项任务](条文补录1101.lean#L143) · [第 64 条 · 鼓励事项](条文补录1501.lean#L138) · [65](盐城市养老服务条例.lean#L34) · [第 67 条 · 并列三项任务](条文补录1101.lean#L156) · [第 68 条 · 并列两项任务](条文补录1101.lean#L169) · [第 70 条 · 日数余量](条文补录001.lean#L301) · [第 71 条 · 义务](行为规范001.lean#L100) · [第 73 条 · 罚款区间](条文补录001.lean#L314) · [第 74 条 · 罚款区间](数值规则.lean#L53) · [第 75 条 · 刑事责任分支](条文补录1001.lean#L52) |
 | [盐城市农作物秸秆综合利用条例](原文/盐城市农作物秸秆综合利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084d84da52721) | 34 | [第 2 条 · 地域和事项](条文补录301.lean#L159) · [第 4 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L26) · [7](盐城市农作物秸秆综合利用条例.lean#L11) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 10 条 · 及时办理](条文补录1201.lean#L65) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 13 条 · 鼓励事项](条文补录1501.lean#L152) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L166) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 21 条 · 主体权利行使](条文补录901.lean#L25) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 25 条 · 村居委员会职责](条文补录701.lean#L27) · [第 26 条 · 并列三项任务](条文补录1101.lean#L182) · [27](盐城市农作物秸秆综合利用条例.lean#L33) · [第 29 条 · 法律法规转致](条文补录1001.lean#L65) · [第 30 条 · 罚款区间](数值规则.lean#L66) · [第 31 条 · 罚款区间](条文补录001.lean#L330) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L91) |
-| [盐城市制定地方性法规条例](原文/盐城市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f61e41b975a77) | 70 | [第 12 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 13 条 · 办理程度核对](条文补录2501.lean#L52) · [第 14 条 · 决定审批主体](条文补录2201.lean#L12) · [第 15 条 · 分句条件义务](条文补录601.lean#L144) · [第 16 条 · 条件义务](条文补录401.lean#L106) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 22 条 · 数量下限](条文补录101.lean#L60) · [第 23 条 · 条件许可行为](条文补录901.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L119) · [第 25 条 · 决定审批主体](条文补录2201.lean#L25) · [第 27 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 派员职责核对](条文补录2801.lean#L65) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [33](盐城市制定地方性法规条例.lean#L11) · [第 35 条 · 过半数](条文补录101.lean#L73) · [第 38 条 · 制定编制主体](条文补录2201.lean#L38) · [第 40 条 · 派员职责核对](条文补录2801.lean#L78) · [第 41 条 · 邀请职责核对](条文补录2801.lean#L91) · [第 42 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 43 条 · 条件义务](条文补录401.lean#L132) · [第 44 条 · 报告报送要求](条文补录2401.lean#L11) · [第 45 条 · 报告报送要求](条文补录2401.lean#L24) · [第 46 条 · 数量下限](条文补录101.lean#L86) · [第 50 条 · 过半数](条文补录101.lean#L99) · [第 51 条 · 可选决策程序](条文补录3101.lean#L54) · [第 52 条 · 可选办理方式](条文补录3101.lean#L68) · [第 53 条 · 可选决策程序](条文补录3101.lean#L82) · [第 55 条 · 日数余量](条文补录001.lean#L343) · [第 56 条 · 期限余量](数值规则.lean#L79) · [57](盐城市制定地方性法规条例.lean#L26) · [第 58 条 · 日数余量](条文补录001.lean#L356) · [第 59 条 · 数量下限](条文补录101.lean#L112) · [第 60 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 61 条 · 阶段义务](条文补录501.lean#L41) · [第 62 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 64 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 65 条 · 加强工作](条文补录1701.lean#L64) · [第 66 条 · 义务](行为规范001.lean#L107) · [第 68 条 · 主体许可行为](条文补录901.lean#L51) · [第 69 条 · 及时办理](条文补录1201.lean#L78) |
+| [盐城市制定地方性法规条例](原文/盐城市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f61e41b975a77) | 70 | [第 12 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 13 条 · 办理程度核对](条文补录2501.lean#L52) · [第 14 条 · 决定审批主体](条文补录2201.lean#L12) · [第 15 条 · 分句条件义务](条文补录601.lean#L144) · [第 16 条 · 条件义务](条文补录401.lean#L106) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 22 条 · 数量下限](条文补录101.lean#L60) · [第 23 条 · 条件许可行为](条文补录901.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L119) · [第 25 条 · 决定审批主体](条文补录2201.lean#L25) · [第 27 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 28 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 29 条 · 派员职责核对](条文补录2801.lean#L65) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [33](盐城市制定地方性法规条例.lean#L11) · [第 35 条 · 过半数](条文补录101.lean#L73) · [第 38 条 · 制定编制主体](条文补录2201.lean#L38) · [第 40 条 · 派员职责核对](条文补录2801.lean#L78) · [第 41 条 · 邀请职责核对](条文补录2801.lean#L91) · [第 42 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 43 条 · 条件义务](条文补录401.lean#L132) · [第 44 条 · 报告报送要求](条文补录2401.lean#L11) · [第 45 条 · 报告报送要求](条文补录2401.lean#L24) · [第 46 条 · 数量下限](条文补录101.lean#L86) · [第 48 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 50 条 · 过半数](条文补录101.lean#L99) · [第 51 条 · 可选决策程序](条文补录3101.lean#L54) · [第 52 条 · 可选办理方式](条文补录3101.lean#L68) · [第 53 条 · 可选决策程序](条文补录3101.lean#L82) · [第 55 条 · 日数余量](条文补录001.lean#L343) · [第 56 条 · 期限余量](数值规则.lean#L79) · [57](盐城市制定地方性法规条例.lean#L26) · [第 58 条 · 日数余量](条文补录001.lean#L356) · [第 59 条 · 数量下限](条文补录101.lean#L112) · [第 60 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 61 条 · 阶段义务](条文补录501.lean#L41) · [第 62 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 64 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 65 条 · 加强工作](条文补录1701.lean#L64) · [第 66 条 · 义务](行为规范001.lean#L107) · [第 68 条 · 主体许可行为](条文补录901.lean#L51) · [第 69 条 · 及时办理](条文补录1201.lean#L78) |
 | [盐城市反食品浪费规定](原文/盐城市反食品浪费规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c93d288da2ed4) | 21 | [第 2 条 · 地域和事项](条文补录301.lean#L175) · [3](盐城市反食品浪费规定.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L86) · [第 5 条 · 加强工作](条文补录1701.lean#L77) · [第 6 条 · 义务](行为规范001.lean#L114) · [第 7 条 · 义务](行为规范001.lean#L118) · [第 8 条 · 加强工作](条文补录1701.lean#L90) · [第 9 条 · 义务](行为规范001.lean#L122) · [第 10 条 · 义务](行为规范001.lean#L126) · [第 11 条 · 村居委员会职责](条文补录701.lean#L40) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 13 条 · 义务](行为规范001.lean#L130) · [第 14 条 · 并列三项任务](条文补录1101.lean#L195) · [第 15 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 17 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 18 条 · 及时办理](条文补录1201.lean#L91) · [第 19 条 · 法律法规转致](条文补录1001.lean#L104) · [第 20 条 · 罚款上限](条文补录101.lean#L124) · [第 21 条 · 施行日](条文补录001.lean#L372) |
 | [盐城市城乡规划条例](原文/盐城市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a33336d017a37daee0306eb) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L191) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 决定审批主体](条文补录2201.lean#L51) · [第 6 条 · 职责分工事项](条文补录801.lean#L101) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 10 条 · 组织实施主体](条文补录2201.lean#L64) · [第 11 条 · 阶段义务](条文补录501.lean#L54) · [第 13 条 · 许可条件与依据](条文补录2101.lean#L90) · [第 14 条 · 阶段义务](条文补录501.lean#L67) · [第 16 条 · 编制文件](条文补录1601.lean#L168) · [第 17 条 · 分句条件义务](条文补录601.lean#L157) · [第 18 条 · 工作日数余量](条文补录001.lean#L385) · [第 19 条 · 标准规范核对](条文补录1401.lean#L39) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 21 条 · 普遍禁止](条文补录701.lean#L53) · [第 22 条 · 规划方案核对](条文补录1401.lean#L52) · [第 23 条 · 数量下限](条文补录101.lean#L135) · [24](盐城市城乡规划条例.lean#L11) · [第 25 条 · 分项义务](条文补录301.lean#L207) · [第 26 条 · 条件义务](条文补录401.lean#L145) · [第 27 条 · 分句条件禁止](条文补录601.lean#L183) · [第 28 条 · 数量下限](条文补录101.lean#L148) · [第 29 条 · 条件义务](条文补录401.lean#L158) · [第 30 条 · 分句条件义务](条文补录601.lean#L196) · [第 31 条 · 分项义务](条文补录301.lean#L228) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 34 条 · 可选申请及提议](条文补录3101.lean#L110) · [35](盐城市城乡规划条例.lean#L33) · [第 36 条 · 清单义务适用](条文补录2001.lean#L27) · [第 37 条 · 期限余量](数值规则.lean#L94) · [第 38 条 · 数量上限](条文补录101.lean#L161) · [第 40 条 · 数量上限](条文补录101.lean#L172) · [第 41 条 · 工作日数余量](条文补录001.lean#L400) · [第 42 条 · 阶段义务](条文补录501.lean#L80) · [第 43 条 · 加强工作](条文补录1701.lean#L116) · [第 44 条 · 周期办理](条文补录1201.lean#L104) · [第 46 条 · 并列三项任务](条文补录1101.lean#L208) · [第 47 条 · 及时办理](条文补录1201.lean#L117) · [第 49 条 · 罚款区间](条文补录001.lean#L413) · [第 50 条 · 限期指令核对](条文补录2601.lean#L26) · [第 52 条 · 数量下限](条文补录101.lean#L186) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L130) |
 | [盐城市安全生产条例](原文/盐城市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175886ab12755d7) | 70 | [第 5 条 · 加强工作](条文补录1701.lean#L129) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L279) · [9](盐城市安全生产条例.lean#L11) · [第 11 条 · 报告报送要求](条文补录2401.lean#L37) · [第 12 条 · 分项义务](条文补录301.lean#L248) · [第 17 条 · 义务](行为规范001.lean#L137) · [第 18 条 · 义务](行为规范001.lean#L141) · [第 19 条 · 义务](行为规范001.lean#L145) · [第 21 条 · 义务](行为规范001.lean#L149) · [第 24 条 · 义务](行为规范001.lean#L153) · [第 26 条 · 义务](行为规范001.lean#L157) · [第 27 条 · 义务](行为规范001.lean#L161) · [第 32 条 · 加强工作](条文补录1701.lean#L142) · [第 33 条 · 并列行为核对](条文补录2301.lean#L12) · [第 34 条 · 并列两项任务](条文补录1101.lean#L221) · [第 35 条 · 义务](行为规范001.lean#L165) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 39 条 · 并列三项任务](条文补录1101.lean#L234) · [第 40 条 · 分项义务](条文补录301.lean#L272) · [第 41 条 · 村居委员会职责](条文补录701.lean#L66) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 43 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 44 条 · 并列三项任务](条文补录1101.lean#L247) · [第 45 条 · 办理程度核对](条文补录2501.lean#L65) · [第 46 条 · 周期办理](条文补录1201.lean#L130) · [第 47 条 · 加强工作](条文补录1701.lean#L155) · [第 49 条 · 并列行为核对](条文补录2301.lean#L26) · [第 50 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 51 条 · 并列两项任务](条文补录1101.lean#L260) · [第 52 条 · 逐年办理](条文补录1201.lean#L143) · [第 53 条 · 职责分工事项](条文补录801.lean#L116) · [第 54 条 · 并列三项任务](条文补录1101.lean#L273) · [55](盐城市安全生产条例.lean#L35) · [第 57 条 · 义务](行为规范001.lean#L169) · [第 58 条 · 阶段义务](条文补录501.lean#L93) · [第 59 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 60 条 · 义务](行为规范001.lean#L173) · [第 62 条 · 罚款区间](条文补录001.lean#L426) · [第 63 条 · 罚款区间](数值规则.lean#L108) · [第 64 条 · 罚款区间](条文补录001.lean#L441) · [第 65 条 · 罚款区间](条文补录001.lean#L454) · [第 66 条 · 罚款区间](条文补录001.lean#L467) · [第 67 条 · 罚款区间](条文补录001.lean#L480) |
-| [盐城市扬尘污染防治条例](原文/盐城市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084d8bb260cf4) | 42 | [第 2 条 · 地域和事项](条文补录301.lean#L292) · [第 5 条 · 分项义务](条文补录301.lean#L308) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 并列四项任务](条文补录1101.lean#L286) · [第 8 条 · 鼓励支持职责核对](条文补录2801.lean#L104) · [第 10 条 · 分项义务](条文补录301.lean#L326) · [第 11 条 · 并列两项任务](条文补录1101.lean#L299) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L259) · [13](盐城市扬尘污染防治条例.lean#L11) · [第 16 条 · 清单义务适用](条文补录2001.lean#L41) · [17](盐城市扬尘污染防治条例.lean#L44) · [第 18 条 · 分句条件义务](条文补录601.lean#L209) · [第 19 条 · 清单义务适用](条文补录2001.lean#L55) · [第 20 条 · 清单义务适用](条文补录2001.lean#L69) · [第 22 条 · 清单义务适用](条文补录2001.lean#L83) · [第 25 条 · 及时办理](条文补录1201.lean#L156) · [第 26 条 · 义务](行为规范001.lean#L180) · [第 28 条 · 义务](行为规范001.lean#L184) · [第 29 条 · 义务](行为规范001.lean#L188) · [第 30 条 · 义务](行为规范001.lean#L192) · [第 31 条 · 法律法规转致](条文补录1001.lean#L143) · [第 32 条 · 罚款区间](条文补录001.lean#L493) · [第 33 条 · 罚款区间](条文补录001.lean#L510) · [第 34 条 · 罚款区间](条文补录001.lean#L523) · [第 35 条 · 罚款区间](条文补录001.lean#L536) · [第 36 条 · 罚款区间](条文补录001.lean#L549) · [第 37 条 · 罚款区间](条文补录001.lean#L562) · [第 38 条 · 罚款区间](数值规则.lean#L121) · [第 39 条 · 罚款区间](条文补录001.lean#L575) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L156) |
+| [盐城市扬尘污染防治条例](原文/盐城市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084d8bb260cf4) | 42 | [第 2 条 · 地域和事项](条文补录301.lean#L292) · [第 5 条 · 分项义务](条文补录301.lean#L308) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 并列四项任务](条文补录1101.lean#L286) · [第 8 条 · 鼓励支持职责核对](条文补录2801.lean#L104) · [第 10 条 · 分项义务](条文补录301.lean#L326) · [第 11 条 · 并列两项任务](条文补录1101.lean#L299) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L259) · [13](盐城市扬尘污染防治条例.lean#L11) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 16 条 · 清单义务适用](条文补录2001.lean#L41) · [17](盐城市扬尘污染防治条例.lean#L44) · [第 18 条 · 分句条件义务](条文补录601.lean#L209) · [第 19 条 · 清单义务适用](条文补录2001.lean#L55) · [第 20 条 · 清单义务适用](条文补录2001.lean#L69) · [第 22 条 · 清单义务适用](条文补录2001.lean#L83) · [第 25 条 · 及时办理](条文补录1201.lean#L156) · [第 26 条 · 义务](行为规范001.lean#L180) · [第 28 条 · 义务](行为规范001.lean#L184) · [第 29 条 · 义务](行为规范001.lean#L188) · [第 30 条 · 义务](行为规范001.lean#L192) · [第 31 条 · 法律法规转致](条文补录1001.lean#L143) · [第 32 条 · 罚款区间](条文补录001.lean#L493) · [第 33 条 · 罚款区间](条文补录001.lean#L510) · [第 34 条 · 罚款区间](条文补录001.lean#L523) · [第 35 条 · 罚款区间](条文补录001.lean#L536) · [第 36 条 · 罚款区间](条文补录001.lean#L549) · [第 37 条 · 罚款区间](条文补录001.lean#L562) · [第 38 条 · 罚款区间](数值规则.lean#L121) · [第 39 条 · 罚款区间](条文补录001.lean#L575) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L156) |
 | [盐城市排水管理条例](原文/盐城市排水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084d992a933cc) | 43 | [第 2 条 · 条件义务](条文补录401.lean#L171) · [第 5 条 · 加强工作](条文补录1701.lean#L168) · [第 6 条 · 职责分工事项](条文补录801.lean#L146) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 8 条 · 并列三项任务](条文补录1101.lean#L312) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 11 条 · 并列义务](条文补录401.lean#L184) · [第 12 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 14 条 · 征求职责核对](条文补录2801.lean#L117) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L52) · [16](盐城市排水管理条例.lean#L11) · [第 18 条 · 期限余量](数值规则.lean#L134) · [第 19 条 · 条件义务](条文补录401.lean#L197) · [第 20 条 · 义务](行为规范001.lean#L199) · [21](盐城市排水管理条例.lean#L32) · [第 22 条 · 义务](行为规范001.lean#L203) · [第 23 条 · 立即办理](条文补录1201.lean#L169) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 25 条 · 依指定依据办理](条文补录1201.lean#L195) · [第 27 条 · 数量下限](条文补录101.lean#L197) · [第 28 条 · 义务](行为规范001.lean#L207) · [第 29 条 · 义务](行为规范001.lean#L211) · [第 30 条 · 义务](行为规范001.lean#L215) · [第 31 条 · 普遍禁止](条文补录701.lean#L79) · [第 32 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 33 条 · 职责分工事项](条文补录801.lean#L161) · [第 34 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 35 条 · 全部条件](条文补录001.lean#L588) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 39 条 · 义务](行为规范001.lean#L219) · [第 40 条 · 法律法规转致](条文补录1001.lean#L169) · [第 41 条 · 罚款区间](条文补录001.lean#L608) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L182) |
 | [盐城市文明行为促进条例](原文/盐城市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016bb74272632c4d) | 52 | [第 2 条 · 地域和事项](条文补录301.lean#L345) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 5 条 · 分项义务](条文补录301.lean#L362) · [第 6 条 · 村居委员会职责](条文补录701.lean#L92) · [第 7 条 · 义务](行为规范001.lean#L226) · [第 8 条 · 义务](行为规范001.lean#L230) · [第 16 条 · 分句条件义务](条文补录601.lean#L235) · [第 19 条 · 组织开展职责核对](条文补录2801.lean#L130) · [第 20 条 · 并列义务](条文补录401.lean#L210) · [第 21 条 · 鼓励事项](条文补录1501.lean#L180) · [第 22 条 · 并列义务](条文补录401.lean#L223) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L208) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 26 条 · 鼓励事项](条文补录1501.lean#L194) · [第 27 条 · 推进职责核对](条文补录2801.lean#L143) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 30 条 · 并列两项任务](条文补录1101.lean#L325) · [第 31 条 · 义务](行为规范001.lean#L234) · [32](盐城市文明行为促进条例.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L238) · [第 34 条 · 推进职责核对](条文补录2801.lean#L156) · [第 36 条 · 会同办理](条文补录1201.lean#L221) · [第 37 条 · 义务](行为规范001.lean#L242) · [第 38 条 · 义务](行为规范001.lean#L246) · [第 39 条 · 加强工作](条文补录1701.lean#L181) · [第 40 条 · 义务](行为规范001.lean#L250) · [41](盐城市文明行为促进条例.lean#L26) · [第 42 条 · 推进职责核对](条文补录2801.lean#L169) · [第 43 条 · 分句条件义务](条文补录601.lean#L248) · [第 44 条 · 主体权利行使](条文补录901.lean#L64) · [第 45 条 · 条件权利行使](条文补录901.lean#L77) · [第 48 条 · 罚款区间](数值规则.lean#L147) · [第 50 条 · 条件许可行为](条文补录901.lean#L90) |
 | [盐城市旅游业促进条例](原文/盐城市旅游业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168ac463d7c0a7b) | 53 | [第 4 条 · 并列三项任务](条文补录1101.lean#L338) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 配合职责核对](条文补录2801.lean#L182) · [第 7 条 · 加强工作](条文补录1701.lean#L194) · [第 9 条 · 规划方案核对](条文补录1401.lean#L65) · [第 10 条 · 阶段义务](条文补录501.lean#L106) · [第 11 条 · 许可条件与依据](条文补录2101.lean#L103) · [第 12 条 · 并列原则核对](条文补录1401.lean#L78) · [第 14 条 · 规划方案核对](条文补录1401.lean#L91) · [第 15 条 · 条件义务](条文补录401.lean#L236) · [第 16 条 · 两项禁止](条文补录601.lean#L261) · [第 18 条 · 加强工作](条文补录1701.lean#L207) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 20 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L349) · [25](盐城市旅游业促进条例.lean#L11) · [第 26 条 · 鼓励事项](条文补录1501.lean#L208) · [第 27 条 · 鼓励事项](条文补录1501.lean#L222) · [29](盐城市旅游业促进条例.lean#L30) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 32 条 · 并列两项任务](条文补录1101.lean#L351) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 34 条 · 并列两项任务](条文补录1101.lean#L364) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 37 条 · 并列两项任务](条文补录1101.lean#L377) · [第 38 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 39 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 41 条 · 阶段义务](条文补录501.lean#L119) · [第 42 条 · 并列义务](条文补录401.lean#L249) · [第 43 条 · 会同办理](条文补录1201.lean#L234) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 45 条 · 禁止行为](条文补录001.lean#L621) · [第 46 条 · 禁止行为](条文补录001.lean#L639) · [第 47 条 · 工作日数余量](条文补录001.lean#L657) · [第 48 条 · 会同办理](条文补录1201.lean#L247) · [第 50 条 · 罚款区间](数值规则.lean#L160) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L195) |
+| [盐城市残疾人保障条例](原文/盐城市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601941b93c77b7bb9) | 57 | [第 2 条 · 地域和事项](条文补录301.lean#L385) · [第 3 条 · 两项禁止](条文补录601.lean#L274) · [第 4 条 · 村居委员会职责](条文补录701.lean#L105) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 9 条 · 会同职责核对](条文补录2801.lean#L195) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L337) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 15 条 · 加强工作](条文补录1701.lean#L220) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L376) · [第 17 条 · 并列两项任务](条文补录1101.lean#L390) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 22 条 · 健全或完善事项](条文补录1601.lean#L415) · [第 23 条 · 结合特定情况办理](条文补录1801.lean#L142) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 25 条 · 可选办理方式](条文补录3101.lean#L138) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 27 条 · 义务](行为规范001.lean#L257) · [第 28 条 · 条件义务](条文补录401.lean#L262) · [第 29 条 · 条件义务](条文补录401.lean#L275) · [第 30 条 · 会同办理](条文补录1201.lean#L260) · [31](盐城市残疾人保障条例.lean#L11) · [第 33 条 · 鼓励事项](条文补录1501.lean#L264) · [第 34 条 · 义务](行为规范001.lean#L261) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L441) · [第 38 条 · 办理程度核对](条文补录2501.lean#L130) · [39](盐城市残疾人保障条例.lean#L27) · [第 40 条 · 并列两项任务](条文补录1101.lean#L403) · [第 41 条 · 鼓励与支持事项](条文补录1501.lean#L278) · [第 44 条 · 鼓励事项](条文补录1501.lean#L292) · [第 45 条 · 纳入或列入事项](条文补录1601.lean#L454) · [第 46 条 · 比例下限](条文补录101.lean#L209) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L467) · [第 48 条 · 并列义务](条文补录401.lean#L288) · [第 50 条 · 纳入或列入事项](条文补录1601.lean#L480) · [第 53 条 · 鼓励事项](条文补录1501.lean#L306) · [第 54 条 · 法律法规转致](条文补录1001.lean#L208) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 57 条 · 施行日](条文补录001.lean#L671) |
+| [盐城市海洋经济促进条例](原文/盐城市海洋经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101941b9010836ccd) | 46 | [第 4 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [6](盐城市海洋经济促进条例.lean#L11) · [第 9 条 · 加强工作](条文补录1701.lean#L233) · [第 10 条 · 义务](行为规范001.lean#L268) · [第 12 条 · 并列三项任务](条文补录1101.lean#L416) · [第 20 条 · 并列三项任务](条文补录1101.lean#L429) · [22](盐城市海洋经济促进条例.lean#L26) · [第 25 条 · 并列三项任务](条文补录1101.lean#L442) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 29 条 · 义务](行为规范001.lean#L272) · [第 30 条 · 义务](行为规范001.lean#L276) · [第 31 条 · 加强工作](条文补录1701.lean#L246) · [第 33 条 · 依指定依据办理](条文补录1201.lean#L273) · [第 34 条 · 鼓励支持职责核对](条文补录2801.lean#L221) · [第 35 条 · 并列五项任务](条文补录1101.lean#L455) · [第 36 条 · 并列两项任务](条文补录1101.lean#L468) · [第 37 条 · 鼓励职责核对](条文补录2801.lean#L234) · [第 39 条 · 制定文件](条文补录1601.lean#L493) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 41 条 · 并列四项任务](条文补录1101.lean#L481) · [第 42 条 · 统筹职责核对](条文补录2801.lean#L247) · [第 43 条 · 并列三项任务](条文补录1101.lean#L494) · [第 44 条 · 支持职责核对](条文补录2801.lean#L260) · [第 45 条 · 并列五项任务](条文补录1101.lean#L507) · [第 46 条 · 施行日](条文补录001.lean#L684) |
+| [盐城市消防条例](原文/盐城市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c9797aad4241f) | 48 | [第 3 条 · 村居委员会职责](条文补录701.lean#L118) · [第 4 条 · 普遍义务](条文补录701.lean#L131) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 9 条 · 并列两项任务](条文补录1101.lean#L520) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L299) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L320) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L506) · [第 14 条 · 标准规范核对](条文补录1401.lean#L104) · [第 15 条 · 并列三项任务](条文补录1101.lean#L533) · [第 16 条 · 阶段义务](条文补录501.lean#L132) · [第 18 条 · 分句条件义务](条文补录601.lean#L287) · [第 19 条 · 禁止行为](条文补录001.lean#L697) · [第 22 条 · 分句条件义务](条文补录601.lean#L300) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 25 条 · 分项禁止](条文补录301.lean#L401) · [第 27 条 · 两项禁止](条文补录601.lean#L313) · [28](盐城市消防条例.lean#L11) · [第 29 条 · 数量下限](条文补录101.lean#L223) · [第 30 条 · 鼓励事项](条文补录1501.lean#L334) · [第 33 条 · 并列两项任务](条文补录1101.lean#L546) · [第 34 条 · 纳入或列入事项](条文补录1601.lean#L519) · [第 36 条 · 行使条件与完整事项](条文补录2101.lean#L129) · [第 37 条 · 可选组织及规划](条文补录3101.lean#L152) · [第 38 条 · 制定编制主体](条文补录2201.lean#L77) · [第 39 条 · 社会公开](条文补录1201.lean#L312) · [40](盐城市消防条例.lean#L26) · [第 41 条 · 条件义务](条文补录401.lean#L301) · [第 42 条 · 法律法规转致](条文补录1001.lean#L234) · [第 43 条 · 罚款区间](条文补录001.lean#L715) · [第 44 条 · 罚款区间](条文补录001.lean#L732) · [第 45 条 · 罚款区间](条文补录001.lean#L745) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L247) · [48](施行日期.lean#L1) |
+| [盐城市淮剧保护条例](原文/盐城市淮剧保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc627795a3fc5) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L422) · [第 5 条 · 加强工作](条文补录1701.lean#L259) · [第 6 条 · 直接负责事项](条文补录801.lean#L206) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 鼓励事项](条文补录1501.lean#L348) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L325) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 并列两项任务](条文补录1101.lean#L559) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L532) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L65) · [14](盐城市淮剧保护条例.lean#L11) · [第 15 条 · 分项义务](条文补录301.lean#L438) · [第 17 条 · 分项义务](条文补录301.lean#L462) · [第 18 条 · 并列两项任务](条文补录1101.lean#L572) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L207) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L362) · [第 25 条 · 禁止](行为规范001.lean#L20) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L376) · [第 28 条 · 鼓励与支持事项](条文补录1501.lean#L390) · [第 29 条 · 支持事项](条文补录1501.lean#L404) · [第 30 条 · 明示途径核对](条文补录2701.lean#L51) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 35 条 · 并列两项任务](条文补录1101.lean#L585) · [36](盐城市淮剧保护条例.lean#L40) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L545) · [第 38 条 · 支持职责核对](条文补录2801.lean#L273) · [第 39 条 · 并列两项任务](条文补录1101.lean#L598) · [第 40 条 · 并列四项任务](条文补录1101.lean#L611) · [第 41 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 43 条 · 责令事项核对](条文补录2601.lean#L40) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 45 条 · 列举行为处分核对](条文补录3401.lean#L12) |
+| [盐城市物业管理条例](原文/盐城市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858522e8e212c2) | 65 | [第 2 条 · 地域和事项](条文补录301.lean#L483) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L558) · [第 5 条 · 分项义务](条文补录301.lean#L502) · [第 7 条 · 分项义务](条文补录301.lean#L529) · [第 8 条 · 义务](行为规范001.lean#L283) · [第 9 条 · 义务](行为规范001.lean#L287) · [第 10 条 · 主体许可行为](条文补录901.lean#L103) · [第 11 条 · 分句条件义务](条文补录601.lean#L326) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 13 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 15 条 · 分项义务](条文补录301.lean#L550) · [第 16 条 · 业主参与及分类表决](条文补录201.lean#L29) · [第 17 条 · 日数余量](条文补录001.lean#L758) · [第 18 条 · 期限余量](数值规则.lean#L176) · [第 20 条 · 主体许可行为](条文补录901.lean#L116) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 22 条 · 分句条件义务](条文补录601.lean#L352) · [23](盐城市物业管理条例.lean#L11) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L418) · [第 25 条 · 条件义务](条文补录401.lean#L314) · [第 26 条 · 分项义务](条文补录301.lean#L572) · [第 27 条 · 日数余量](条文补录001.lean#L772) · [第 29 条 · 阶段义务](条文补录501.lean#L145) · [第 30 条 · 主体许可行为](条文补录901.lean#L129) · [第 31 条 · 组织职责核对](条文补录2801.lean#L286) · [第 32 条 · 分项禁止](条文补录301.lean#L597) · [第 33 条 · 条件义务](条文补录401.lean#L327) · [第 34 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 36 条 · 阶段义务](条文补录501.lean#L158) · [第 37 条 · 明确事项核对](条文补录3001.lean#L12) · [第 39 条 · 并列义务](条文补录401.lean#L340) · [第 40 条 · 义务](行为规范001.lean#L291) · [第 42 条 · 期间履责分支核对](条文补录3701.lean#L12) · [第 43 条 · 禁止行为](条文补录001.lean#L790) · [第 44 条 · 提前量](条文补录101.lean#L236) · [第 45 条 · 加强工作力度核对](条文补录2801.lean#L299) · [46](盐城市物业管理条例.lean#L26) · [第 47 条 · 可选决策程序](条文补录3101.lean#L166) · [第 50 条 · 建立或设立事项](条文补录1601.lean#L571) · [第 51 条 · 两项禁止](条文补录601.lean#L365) · [第 53 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 54 条 · 可选组织及规划](条文补录3101.lean#L180) · [第 55 条 · 法律法规转致](条文补录1001.lean#L273) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 57 条 · 罚款区间](条文补录001.lean#L813) · [第 59 条 · 罚款区间](条文补录001.lean#L828) · [第 61 条 · 罚款区间](条文补录001.lean#L841) · [第 62 条 · 刑事责任分支](条文补录1001.lean#L299) |
+| [盐城市电梯安全条例](原文/盐城市电梯安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca4c22bc166c4) | 61 | [第 3 条 · 加强工作](条文补录1701.lean#L272) · [第 4 条 · 直接负责事项](条文补录801.lean#L221) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 6 条 · 义务](行为规范001.lean#L298) · [第 7 条 · 义务](行为规范001.lean#L302) · [第 9 条 · 适应关系核对](条文补录2701.lean#L64) · [第 10 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 11 条 · 分项义务](条文补录301.lean#L620) · [第 12 条 · 标准规范核对](条文补录1401.lean#L117) · [第 13 条 · 数量下限](条文补录101.lean#L248) · [第 14 条 · 支持事项](条文补录1501.lean#L432) · [第 17 条 · 日数余量](条文补录001.lean#L854) · [第 18 条 · 数量下限](条文补录101.lean#L260) · [19](盐城市电梯安全条例.lean#L11) · [第 20 条 · 期限余量](数值规则.lean#L190) · [第 21 条 · 数量下限](条文补录101.lean#L271) · [第 22 条 · 日数余量](条文补录001.lean#L868) · [第 23 条 · 分项禁止](条文补录301.lean#L642) · [第 24 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 27 条 · 工作日数余量](条文补录001.lean#L887) · [第 28 条 · 日数余量](条文补录001.lean#L901) · [第 29 条 · 批准或同意等前提](条文补录501.lean#L171) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L194) · [第 31 条 · 数量下限](条文补录101.lean#L295) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 33 条 · 日数余量](条文补录001.lean#L915) · [第 36 条 · 工作日数余量](条文补录001.lean#L929) · [第 38 条 · 工作日数余量](条文补录001.lean#L944) · [第 39 条 · 两项禁止](条文补录601.lean#L378) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 41 条 · 义务](行为规范001.lean#L306) · [第 42 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 43 条 · 义务](行为规范001.lean#L310) · [第 44 条 · 义务](行为规范001.lean#L314) · [45](盐城市电梯安全条例.lean#L37) · [第 46 条 · 条件许可行为](条文补录901.lean#L142) · [第 47 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 48 条 · 义务](行为规范001.lean#L318) · [第 49 条 · 法律法规转致](条文补录1001.lean#L312) · [第 50 条 · 罚款区间](条文补录001.lean#L964) · [第 51 条 · 罚款区间](条文补录001.lean#L979) · [第 52 条 · 罚款区间](条文补录001.lean#L992) · [第 53 条 · 罚款区间](条文补录001.lean#L1005) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 55 条 · 罚款区间](条文补录001.lean#L1019) · [第 56 条 · 罚款区间](条文补录001.lean#L1032) · [第 57 条 · 罚款区间](条文补录001.lean#L1045) · [第 58 条 · 罚款区间](条文补录001.lean#L1059) · [第 59 条 · 罚款区间](条文补录001.lean#L1072) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 61 条 · 施行日](条文补录001.lean#L1085) |
+| [盐城市畜禽养殖污染防治条例](原文/盐城市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084d934f50cf5) | 40 | [第 3 条 · 地域和事项](条文补录301.lean#L670) · [第 6 条 · 并列两项任务](条文补录1101.lean#L624) · [第 7 条 · 直接负责事项](条文补录801.lean#L236) · [第 9 条 · 村居委员会职责](条文补录701.lean#L144) · [第 10 条 · 加强工作](条文补录1701.lean#L285) · [11](盐城市畜禽养殖污染防治条例.lean#L11) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L489) · [14](盐城市畜禽养殖污染防治条例.lean#L26) · [第 15 条 · 衔接关系核对](条文补录2701.lean#L77) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 规划方案核对](条文补录1401.lean#L130) · [第 19 条 · 根据实际情况办理](条文补录1801.lean#L246) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 25 条 · 义务](行为规范001.lean#L325) · [第 26 条 · 加强工作](条文补录1701.lean#L298) · [第 29 条 · 根据实际情况办理](条文补录1801.lean#L259) · [第 31 条 · 法律法规转致](条文补录1001.lean#L351) · [第 32 条 · 罚款区间](数值规则.lean#L203) · [第 33 条 · 罚款上限](条文补录101.lean#L314) · [第 34 条 · 罚款区间](条文补录001.lean#L1098) · [第 35 条 · 罚款上限](条文补录101.lean#L325) · [第 36 条 · 罚款区间](条文补录001.lean#L1111) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L364) |
 | [盐城市绿化条例](原文/盐城市绿化条例.md) | [法源](https://www.jsrd.gov.cn/qwfb/d_sjfg/202408/t20240806_1191826.shtml) | 44 | [21](盐城市绿化条例.lean#L16) |
-| [盐城市残疾人保障条例](原文/盐城市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601941b93c77b7bb9) | 57 | [第 2 条 · 地域和事项](条文补录301.lean#L385) · [第 3 条 · 两项禁止](条文补录601.lean#L274) · [第 4 条 · 村居委员会职责](条文补录701.lean#L105) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 9 条 · 会同职责核对](条文补录2801.lean#L195) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L337) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 15 条 · 加强工作](条文补录1701.lean#L220) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L376) · [第 17 条 · 并列两项任务](条文补录1101.lean#L390) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 22 条 · 健全或完善事项](条文补录1601.lean#L415) · [第 23 条 · 结合特定情况办理](条文补录1801.lean#L142) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 25 条 · 可选办理方式](条文补录3101.lean#L138) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 27 条 · 义务](行为规范001.lean#L257) · [第 28 条 · 条件义务](条文补录401.lean#L262) · [第 29 条 · 条件义务](条文补录401.lean#L275) · [第 30 条 · 会同办理](条文补录1201.lean#L260) · [第 33 条 · 鼓励事项](条文补录1501.lean#L264) · [第 34 条 · 义务](行为规范001.lean#L261) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L441) · [第 38 条 · 办理程度核对](条文补录2501.lean#L130) · [第 40 条 · 并列两项任务](条文补录1101.lean#L403) · [第 41 条 · 鼓励与支持事项](条文补录1501.lean#L278) · [第 44 条 · 鼓励事项](条文补录1501.lean#L292) · [第 45 条 · 纳入或列入事项](条文补录1601.lean#L454) · [第 46 条 · 比例下限](条文补录101.lean#L209) · [第 47 条 · 建立或设立事项](条文补录1601.lean#L467) · [第 48 条 · 并列义务](条文补录401.lean#L288) · [第 50 条 · 纳入或列入事项](条文补录1601.lean#L480) · [第 53 条 · 鼓励事项](条文补录1501.lean#L306) · [第 54 条 · 法律法规转致](条文补录1001.lean#L208) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 57 条 · 施行日](条文补录001.lean#L671) |
-| [盐城市海洋经济促进条例](原文/盐城市海洋经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101941b9010836ccd) | 46 | [第 4 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 9 条 · 加强工作](条文补录1701.lean#L233) · [第 10 条 · 义务](行为规范001.lean#L268) · [第 12 条 · 并列三项任务](条文补录1101.lean#L416) · [第 20 条 · 并列三项任务](条文补录1101.lean#L429) · [第 25 条 · 并列三项任务](条文补录1101.lean#L442) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 29 条 · 义务](行为规范001.lean#L272) · [第 30 条 · 义务](行为规范001.lean#L276) · [第 31 条 · 加强工作](条文补录1701.lean#L246) · [第 33 条 · 依指定依据办理](条文补录1201.lean#L273) · [第 34 条 · 鼓励支持职责核对](条文补录2801.lean#L221) · [第 35 条 · 并列五项任务](条文补录1101.lean#L455) · [第 36 条 · 并列两项任务](条文补录1101.lean#L468) · [第 37 条 · 鼓励职责核对](条文补录2801.lean#L234) · [第 39 条 · 制定文件](条文补录1601.lean#L493) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 41 条 · 并列四项任务](条文补录1101.lean#L481) · [第 42 条 · 统筹职责核对](条文补录2801.lean#L247) · [第 43 条 · 并列三项任务](条文补录1101.lean#L494) · [第 44 条 · 支持职责核对](条文补录2801.lean#L260) · [第 45 条 · 并列五项任务](条文补录1101.lean#L507) · [第 46 条 · 施行日](条文补录001.lean#L684) |
-| [盐城市消防条例](原文/盐城市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c9797aad4241f) | 48 | [第 3 条 · 村居委员会职责](条文补录701.lean#L118) · [第 4 条 · 普遍义务](条文补录701.lean#L131) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 9 条 · 并列两项任务](条文补录1101.lean#L520) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L299) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L320) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L506) · [第 14 条 · 标准规范核对](条文补录1401.lean#L104) · [第 15 条 · 并列三项任务](条文补录1101.lean#L533) · [第 16 条 · 阶段义务](条文补录501.lean#L132) · [第 18 条 · 分句条件义务](条文补录601.lean#L287) · [第 19 条 · 禁止行为](条文补录001.lean#L697) · [第 22 条 · 分句条件义务](条文补录601.lean#L300) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 25 条 · 分项禁止](条文补录301.lean#L401) · [第 27 条 · 两项禁止](条文补录601.lean#L313) · [第 29 条 · 数量下限](条文补录101.lean#L223) · [第 30 条 · 鼓励事项](条文补录1501.lean#L334) · [第 33 条 · 并列两项任务](条文补录1101.lean#L546) · [第 34 条 · 纳入或列入事项](条文补录1601.lean#L519) · [第 36 条 · 行使条件与完整事项](条文补录2101.lean#L129) · [第 37 条 · 可选组织及规划](条文补录3101.lean#L152) · [第 38 条 · 制定编制主体](条文补录2201.lean#L77) · [第 39 条 · 社会公开](条文补录1201.lean#L312) · [第 41 条 · 条件义务](条文补录401.lean#L301) · [第 42 条 · 法律法规转致](条文补录1001.lean#L234) · [第 43 条 · 罚款区间](条文补录001.lean#L715) · [第 44 条 · 罚款区间](条文补录001.lean#L732) · [第 45 条 · 罚款区间](条文补录001.lean#L745) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L247) · [48](施行日期.lean#L1) |
-| [盐城市淮剧保护条例](原文/盐城市淮剧保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc627795a3fc5) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L422) · [第 5 条 · 加强工作](条文补录1701.lean#L259) · [第 6 条 · 直接负责事项](条文补录801.lean#L206) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 鼓励事项](条文补录1501.lean#L348) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L325) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 并列两项任务](条文补录1101.lean#L559) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L532) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 15 条 · 分项义务](条文补录301.lean#L438) · [第 17 条 · 分项义务](条文补录301.lean#L462) · [第 18 条 · 并列两项任务](条文补录1101.lean#L572) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L207) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L362) · [第 25 条 · 禁止](行为规范001.lean#L20) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L376) · [第 28 条 · 鼓励与支持事项](条文补录1501.lean#L390) · [第 29 条 · 支持事项](条文补录1501.lean#L404) · [第 30 条 · 明示途径核对](条文补录2701.lean#L51) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 35 条 · 并列两项任务](条文补录1101.lean#L585) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L545) · [第 38 条 · 支持职责核对](条文补录2801.lean#L273) · [第 39 条 · 并列两项任务](条文补录1101.lean#L598) · [第 40 条 · 并列四项任务](条文补录1101.lean#L611) · [第 41 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 43 条 · 责令事项核对](条文补录2601.lean#L40) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 45 条 · 列举行为处分核对](条文补录3401.lean#L12) |
-| [盐城市物业管理条例](原文/盐城市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858522e8e212c2) | 65 | [第 2 条 · 地域和事项](条文补录301.lean#L483) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L558) · [第 5 条 · 分项义务](条文补录301.lean#L502) · [第 7 条 · 分项义务](条文补录301.lean#L529) · [第 8 条 · 义务](行为规范001.lean#L283) · [第 9 条 · 义务](行为规范001.lean#L287) · [第 10 条 · 主体许可行为](条文补录901.lean#L103) · [第 11 条 · 分句条件义务](条文补录601.lean#L326) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 13 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 15 条 · 分项义务](条文补录301.lean#L550) · [第 16 条 · 业主参与及分类表决](条文补录201.lean#L29) · [第 17 条 · 日数余量](条文补录001.lean#L758) · [第 18 条 · 期限余量](数值规则.lean#L176) · [第 20 条 · 主体许可行为](条文补录901.lean#L116) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 22 条 · 分句条件义务](条文补录601.lean#L352) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L418) · [第 25 条 · 条件义务](条文补录401.lean#L314) · [第 26 条 · 分项义务](条文补录301.lean#L572) · [第 27 条 · 日数余量](条文补录001.lean#L772) · [第 29 条 · 阶段义务](条文补录501.lean#L145) · [第 30 条 · 主体许可行为](条文补录901.lean#L129) · [第 31 条 · 组织职责核对](条文补录2801.lean#L286) · [第 32 条 · 分项禁止](条文补录301.lean#L597) · [第 33 条 · 条件义务](条文补录401.lean#L327) · [第 34 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 36 条 · 阶段义务](条文补录501.lean#L158) · [第 37 条 · 明确事项核对](条文补录3001.lean#L12) · [第 39 条 · 并列义务](条文补录401.lean#L340) · [第 40 条 · 义务](行为规范001.lean#L291) · [第 42 条 · 期间履责分支核对](条文补录3701.lean#L12) · [第 43 条 · 禁止行为](条文补录001.lean#L790) · [第 44 条 · 提前量](条文补录101.lean#L236) · [第 45 条 · 加强工作力度核对](条文补录2801.lean#L299) · [第 47 条 · 可选决策程序](条文补录3101.lean#L166) · [第 50 条 · 建立或设立事项](条文补录1601.lean#L571) · [第 51 条 · 两项禁止](条文补录601.lean#L365) · [第 53 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 54 条 · 可选组织及规划](条文补录3101.lean#L180) · [第 55 条 · 法律法规转致](条文补录1001.lean#L273) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 57 条 · 罚款区间](条文补录001.lean#L813) · [第 59 条 · 罚款区间](条文补录001.lean#L828) · [第 61 条 · 罚款区间](条文补录001.lean#L841) · [第 62 条 · 刑事责任分支](条文补录1001.lean#L299) |
-| [盐城市电梯安全条例](原文/盐城市电梯安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca4c22bc166c4) | 61 | [第 3 条 · 加强工作](条文补录1701.lean#L272) · [第 4 条 · 直接负责事项](条文补录801.lean#L221) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 6 条 · 义务](行为规范001.lean#L298) · [第 7 条 · 义务](行为规范001.lean#L302) · [第 9 条 · 适应关系核对](条文补录2701.lean#L64) · [第 10 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 11 条 · 分项义务](条文补录301.lean#L620) · [第 12 条 · 标准规范核对](条文补录1401.lean#L117) · [第 13 条 · 数量下限](条文补录101.lean#L248) · [第 14 条 · 支持事项](条文补录1501.lean#L432) · [第 17 条 · 日数余量](条文补录001.lean#L854) · [第 18 条 · 数量下限](条文补录101.lean#L260) · [第 20 条 · 期限余量](数值规则.lean#L190) · [第 21 条 · 数量下限](条文补录101.lean#L271) · [第 22 条 · 日数余量](条文补录001.lean#L868) · [第 23 条 · 分项禁止](条文补录301.lean#L642) · [第 24 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 27 条 · 工作日数余量](条文补录001.lean#L887) · [第 28 条 · 日数余量](条文补录001.lean#L901) · [第 29 条 · 批准或同意等前提](条文补录501.lean#L171) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L194) · [第 31 条 · 数量下限](条文补录101.lean#L295) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 33 条 · 日数余量](条文补录001.lean#L915) · [第 36 条 · 工作日数余量](条文补录001.lean#L929) · [第 38 条 · 工作日数余量](条文补录001.lean#L944) · [第 39 条 · 两项禁止](条文补录601.lean#L378) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 41 条 · 义务](行为规范001.lean#L306) · [第 42 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 43 条 · 义务](行为规范001.lean#L310) · [第 44 条 · 义务](行为规范001.lean#L314) · [第 46 条 · 条件许可行为](条文补录901.lean#L142) · [第 47 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 48 条 · 义务](行为规范001.lean#L318) · [第 49 条 · 法律法规转致](条文补录1001.lean#L312) · [第 50 条 · 罚款区间](条文补录001.lean#L964) · [第 51 条 · 罚款区间](条文补录001.lean#L979) · [第 52 条 · 罚款区间](条文补录001.lean#L992) · [第 53 条 · 罚款区间](条文补录001.lean#L1005) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 55 条 · 罚款区间](条文补录001.lean#L1019) · [第 56 条 · 罚款区间](条文补录001.lean#L1032) · [第 57 条 · 罚款区间](条文补录001.lean#L1045) · [第 58 条 · 罚款区间](条文补录001.lean#L1059) · [第 59 条 · 罚款区间](条文补录001.lean#L1072) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 61 条 · 施行日](条文补录001.lean#L1085) |
-| [盐城市畜禽养殖污染防治条例](原文/盐城市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084d934f50cf5) | 40 | [第 3 条 · 地域和事项](条文补录301.lean#L670) · [第 6 条 · 并列两项任务](条文补录1101.lean#L624) · [第 7 条 · 直接负责事项](条文补录801.lean#L236) · [第 9 条 · 村居委员会职责](条文补录701.lean#L144) · [第 10 条 · 加强工作](条文补录1701.lean#L285) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 15 条 · 衔接关系核对](条文补录2701.lean#L77) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 规划方案核对](条文补录1401.lean#L130) · [第 19 条 · 根据实际情况办理](条文补录1801.lean#L246) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 25 条 · 义务](行为规范001.lean#L325) · [第 26 条 · 加强工作](条文补录1701.lean#L298) · [第 29 条 · 根据实际情况办理](条文补录1801.lean#L259) · [第 31 条 · 法律法规转致](条文补录1001.lean#L351) · [第 32 条 · 罚款区间](数值规则.lean#L203) · [第 33 条 · 罚款上限](条文补录101.lean#L314) · [第 34 条 · 罚款区间](条文补录001.lean#L1098) · [第 35 条 · 罚款上限](条文补录101.lean#L325) · [第 36 条 · 罚款区间](条文补录001.lean#L1111) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L364) |
-| [盐城市革命遗址和纪念设施保护条例](原文/盐城市革命遗址和纪念设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166a3ca8d5f06bd) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L686) · [第 5 条 · 并列三项任务](条文补录1101.lean#L637) · [第 6 条 · 职责分工事项](条文补录801.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L332) · [第 11 条 · 并列义务](条文补录401.lean#L353) · [第 12 条 · 日数余量](条文补录001.lean#L1125) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L272) · [第 16 条 · 编制文件](条文补录1601.lean#L597) · [第 17 条 · 并列行为核对](条文补录2301.lean#L40) · [第 19 条 · 分项禁止](条文补录301.lean#L702) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 24 条 · 分句条件禁止](条文补录601.lean#L417) · [第 25 条 · 条件义务](条文补录401.lean#L366) · [第 27 条 · 分项义务](条文补录301.lean#L721) · [第 28 条 · 及时办理](条文补录1201.lean#L338) · [第 31 条 · 办理程度核对](条文补录2501.lean#L169) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L610) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L623) · [第 35 条 · 罚款区间](数值规则.lean#L216) · [第 37 条 · 罚款区间](条文补录001.lean#L1139) · [第 38 条 · 罚款区间](条文补录001.lean#L1152) · [第 39 条 · 罚款区间](条文补录001.lean#L1165) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L377) |
-| [盐城市饮用水安全保护条例](原文/盐城市饮用水安全保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d6a8813702ee) | 54 | [第 2 条 · 地域和事项](条文补录301.lean#L742) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L636) · [第 6 条 · 直接负责事项](条文补录801.lean#L266) · [第 10 条 · 并列行为核对](条文补录2301.lean#L54) · [第 11 条 · 规划方案核对](条文补录1401.lean#L143) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 15 条 · 义务](行为规范001.lean#L339) · [第 16 条 · 条件禁止](条文补录401.lean#L379) · [第 17 条 · 鼓励事项](条文补录1501.lean#L446) · [第 18 条 · 标准规范核对](条文补录1401.lean#L156) · [第 19 条 · 并列两项任务](条文补录1101.lean#L650) · [第 20 条 · 并列义务](条文补录401.lean#L392) · [第 21 条 · 义务](行为规范001.lean#L343) · [第 23 条 · 数量下限](条文补录101.lean#L336) · [第 25 条 · 行动优先性核对](条文补录2501.lean#L182) · [第 26 条 · 义务](行为规范001.lean#L347) · [第 27 条 · 条件义务](条文补录401.lean#L405) · [第 28 条 · 鼓励事项](条文补录1501.lean#L460) · [第 29 条 · 并列义务](条文补录401.lean#L418) · [第 30 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 31 条 · 擅自行为限制](条文补录1301.lean#L104) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L649) · [第 33 条 · 擅自行为限制](条文补录1301.lean#L117) · [第 34 条 · 禁止](行为规范001.lean#L351) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 36 条 · 分句条件禁止](条文补录601.lean#L430) · [第 38 条 · 义务](行为规范001.lean#L355) · [第 39 条 · 普遍禁止](条文补录701.lean#L157) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 41 条 · 禁止行为](条文补录001.lean#L1178) · [第 43 条 · 罚款区间](条文补录001.lean#L1196) · [第 44 条 · 任一情形](条文补录001.lean#L1209) · [第 45 条 · 罚款区间](数值规则.lean#L229) · [第 46 条 · 罚款区间](条文补录001.lean#L1227) · [第 47 条 · 分句条件义务](条文补录601.lean#L443) · [第 48 条 · 罚款区间](条文补录001.lean#L1240) · [第 49 条 · 罚款区间](条文补录001.lean#L1253) · [第 50 条 · 罚款区间](条文补录001.lean#L1266) · [第 51 条 · 罚款区间](条文补录001.lean#L1279) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L390) |
-| [盐城市黄海湿地保护条例](原文/盐城市黄海湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084d7e3ed271c) | 44 | [第 2 条 · 地域和事项](条文补录301.lean#L758) · [第 3 条 · 数量上限](条文补录101.lean#L348) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L675) · [第 8 条 · 组织开展职责核对](条文补录2801.lean#L312) · [第 9 条 · 并列两项任务](条文补录1101.lean#L663) · [第 11 条 · 义务](行为规范001.lean#L362) · [第 12 条 · 条件义务](条文补录401.lean#L431) · [第 13 条 · 并列公开核对](条文补录2301.lean#L68) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L285) · [第 16 条 · 普遍禁止](条文补录701.lean#L170) · [第 19 条 · 会同办理](条文补录1201.lean#L351) · [第 22 条 · 规划方案核对](条文补录1401.lean#L169) · [第 23 条 · 统筹职责核对](条文补录2801.lean#L325) · [第 25 条 · 阶段义务](条文补录501.lean#L184) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 27 条 · 数量上限](条文补录101.lean#L360) · [第 28 条 · 义务](行为规范001.lean#L366) · [第 29 条 · 义务](行为规范001.lean#L370) · [第 31 条 · 并列两项任务](条文补录1101.lean#L676) · [第 32 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 33 条 · 阶段义务](条文补录501.lean#L197) · [第 34 条 · 条件义务](条文补录401.lean#L444) · [第 35 条 · 会同办理](条文补录1201.lean#L364) · [第 38 条 · 罚款区间](数值规则.lean#L242) · [第 39 条 · 罚款区间](条文补录001.lean#L1297) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L403) |
+| [盐城市革命遗址和纪念设施保护条例](原文/盐城市革命遗址和纪念设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166a3ca8d5f06bd) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L686) · [第 5 条 · 并列三项任务](条文补录1101.lean#L637) · [第 6 条 · 职责分工事项](条文补录801.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L332) · [第 11 条 · 并列义务](条文补录401.lean#L353) · [第 12 条 · 日数余量](条文补录001.lean#L1125) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L272) · [第 16 条 · 编制文件](条文补录1601.lean#L597) · [第 17 条 · 并列行为核对](条文补录2301.lean#L40) · [第 19 条 · 分项禁止](条文补录301.lean#L702) · [21](盐城市革命遗址和纪念设施保护条例.lean#L11) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 24 条 · 分句条件禁止](条文补录601.lean#L417) · [第 25 条 · 条件义务](条文补录401.lean#L366) · [第 27 条 · 分项义务](条文补录301.lean#L721) · [第 28 条 · 及时办理](条文补录1201.lean#L338) · [29](盐城市革命遗址和纪念设施保护条例.lean#L27) · [第 31 条 · 办理程度核对](条文补录2501.lean#L169) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L610) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L623) · [第 35 条 · 罚款区间](数值规则.lean#L216) · [第 37 条 · 罚款区间](条文补录001.lean#L1139) · [第 38 条 · 罚款区间](条文补录001.lean#L1152) · [第 39 条 · 罚款区间](条文补录001.lean#L1165) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L377) |
+| [盐城市饮用水安全保护条例](原文/盐城市饮用水安全保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d6a8813702ee) | 54 | [第 2 条 · 地域和事项](条文补录301.lean#L742) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L636) · [第 6 条 · 直接负责事项](条文补录801.lean#L266) · [9](盐城市饮用水安全保护条例.lean#L11) · [第 10 条 · 并列行为核对](条文补录2301.lean#L54) · [第 11 条 · 规划方案核对](条文补录1401.lean#L143) · [12](盐城市饮用水安全保护条例.lean#L27) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 15 条 · 义务](行为规范001.lean#L339) · [第 16 条 · 条件禁止](条文补录401.lean#L379) · [第 17 条 · 鼓励事项](条文补录1501.lean#L446) · [第 18 条 · 标准规范核对](条文补录1401.lean#L156) · [第 19 条 · 并列两项任务](条文补录1101.lean#L650) · [第 20 条 · 并列义务](条文补录401.lean#L392) · [第 21 条 · 义务](行为规范001.lean#L343) · [第 23 条 · 数量下限](条文补录101.lean#L336) · [第 25 条 · 行动优先性核对](条文补录2501.lean#L182) · [第 26 条 · 义务](行为规范001.lean#L347) · [第 27 条 · 条件义务](条文补录401.lean#L405) · [第 28 条 · 鼓励事项](条文补录1501.lean#L460) · [第 29 条 · 并列义务](条文补录401.lean#L418) · [第 30 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 31 条 · 擅自行为限制](条文补录1301.lean#L104) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L649) · [第 33 条 · 擅自行为限制](条文补录1301.lean#L117) · [第 34 条 · 禁止](行为规范001.lean#L351) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 36 条 · 分句条件禁止](条文补录601.lean#L430) · [第 38 条 · 义务](行为规范001.lean#L355) · [第 39 条 · 普遍禁止](条文补录701.lean#L157) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 41 条 · 禁止行为](条文补录001.lean#L1178) · [第 43 条 · 罚款区间](条文补录001.lean#L1196) · [第 44 条 · 任一情形](条文补录001.lean#L1209) · [第 45 条 · 罚款区间](数值规则.lean#L229) · [第 46 条 · 罚款区间](条文补录001.lean#L1227) · [第 47 条 · 分句条件义务](条文补录601.lean#L443) · [第 48 条 · 罚款区间](条文补录001.lean#L1240) · [第 49 条 · 罚款区间](条文补录001.lean#L1253) · [第 50 条 · 罚款区间](条文补录001.lean#L1266) · [第 51 条 · 罚款区间](条文补录001.lean#L1279) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L390) |
+| [盐城市黄海湿地保护条例](原文/盐城市黄海湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084d7e3ed271c) | 44 | [第 2 条 · 地域和事项](条文补录301.lean#L758) · [第 3 条 · 数量上限](条文补录101.lean#L348) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L675) · [第 8 条 · 组织开展职责核对](条文补录2801.lean#L312) · [第 9 条 · 并列两项任务](条文补录1101.lean#L663) · [第 11 条 · 义务](行为规范001.lean#L362) · [第 12 条 · 条件义务](条文补录401.lean#L431) · [第 13 条 · 并列公开核对](条文补录2301.lean#L68) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L285) · [第 16 条 · 普遍禁止](条文补录701.lean#L170) · [第 19 条 · 会同办理](条文补录1201.lean#L351) · [第 22 条 · 规划方案核对](条文补录1401.lean#L169) · [第 23 条 · 统筹职责核对](条文补录2801.lean#L325) · [第 25 条 · 阶段义务](条文补录501.lean#L184) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 27 条 · 数量上限](条文补录101.lean#L360) · [第 28 条 · 义务](行为规范001.lean#L366) · [第 29 条 · 义务](行为规范001.lean#L370) · [30](盐城市黄海湿地保护条例.lean#L11) · [第 31 条 · 并列两项任务](条文补录1101.lean#L676) · [第 32 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 33 条 · 阶段义务](条文补录501.lean#L197) · [第 34 条 · 条件义务](条文补录401.lean#L444) · [第 35 条 · 会同办理](条文补录1201.lean#L364) · [36](盐城市黄海湿地保护条例.lean#L27) · [第 38 条 · 罚款区间](数值规则.lean#L242) · [第 39 条 · 罚款区间](条文补录001.lean#L1297) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L403) |

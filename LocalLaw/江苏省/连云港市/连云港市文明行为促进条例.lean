@@ -1,0 +1,49 @@
+import Std
+
+/- 《连云港市文明行为促进条例》
+连云港市人民代表大会常务委员会 · 索引公布日 2022-08-05，施行日 2022-08-05
+https://flk.npc.gov.cn/detail?id=ff80818182ee3a4d0182f192fc1e0626
+-/
+
+namespace LocalLaw.«江苏省».«连云港市».«连云港市文明行为促进条例»
+
+/- 原文
+第九条　公民应当遵守公共环境文明行为规范：
+（一）在图书馆、博物馆、影剧院、机场等公共场所保持衣着整洁，礼貌用语，轻声接打电话，不大声喧哗；
+（二）不随地吐痰、便溺，不在公共场所乱扔烟蒂、纸屑、包装袋等杂物，不从建筑物、车辆内向外抛掷废弃物，不损坏公共设施；
+（三）不在禁止吸烟的场所和区域内吸烟。
+-/
+
+/- 公共环境文明行为中的公共场所礼仪及禁烟。在公共场所保持衣着整洁、礼貌用语、轻声接打电话且不大声喧哗，在禁烟场所或区域不吸烟。 -/
+def publicEnvironmentEtiquette
+    (publicPlace neat polite quietCalls loudNoise smokingProhibited smoking : Bool) : Bool :=
+  !(smokingProhibited && smoking) && (!publicPlace || (neat && polite && quietCalls && !loudNoise))
+
+theorem smokingInProhibitedAreaFails (publicPlace neat polite quietCalls loudNoise : Bool) :
+    publicEnvironmentEtiquette publicPlace neat polite quietCalls loudNoise true true = false := rfl
+
+example : publicEnvironmentEtiquette true true true true false true false = true := rfl
+example : publicEnvironmentEtiquette true true true true true false false = false := rfl
+
+/- 原文
+第十条　公民应当遵守公共秩序文明行为规范：
+（一）等候服务时自觉排队，使用电梯时先下后上，上下楼梯时靠右侧行走；
+（二）进行营销宣传、装修作业、婚丧祝寿、广场舞、健身操、露天表演等活动时产生的噪音不得影响他人的生活、学习和工作；
+（三）文明上网，不编造、发布、转发含有虚假、低级媚俗内容的信息；
+（四）文明祭扫，绿色殡葬，不在城市建成区、林区、景区焚烧或者抛撒丧葬祭奠物品。
+-/
+
+/- 公共秩序文明行为中的噪声及祭扫。相关活动产生的噪声不得影响他人的生活、学习或工作，城市建成区、林区和景区不得焚烧或抛撒丧葬祭奠物品。 -/
+def publicOrderNoiseAndMemorial
+    (coveredActivity affectsLife affectsStudy affectsWork restrictedArea burning scattering : Bool) : Bool :=
+  !(restrictedArea && (burning || scattering)) &&
+    !(coveredActivity && (affectsLife || affectsStudy || affectsWork))
+
+theorem burningFuneralItemsInRestrictedAreaFails
+    (coveredActivity affectsLife affectsStudy affectsWork scattering : Bool) :
+    publicOrderNoiseAndMemorial coveredActivity affectsLife affectsStudy affectsWork true true scattering = false := rfl
+
+example : publicOrderNoiseAndMemorial true false false false true false false = true := rfl
+example : publicOrderNoiseAndMemorial true false true false false false false = false := rfl
+
+end LocalLaw.«江苏省».«连云港市».«连云港市文明行为促进条例»
