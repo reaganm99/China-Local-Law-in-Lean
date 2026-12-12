@@ -14,6 +14,7 @@ import limits
 import owners
 import criteria
 import conditional
+import branches
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -152,6 +153,8 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in branches.KINDS:
+        return branches
     if kind in conditional.KINDS:
         return conditional
     if kind in criteria.KINDS:
@@ -196,10 +199,10 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        if model is conditional:
+        if model in (conditional, branches):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
-            segment += conditional.render_clause(tag,kind,quote)+'\n\n'
+            segment += model.render_clause(tag,kind,quote)+'\n\n'
         else:
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文\n{text}\n{label} · 「{quote}」\n-/\n'
             make_code = model.render if model else render

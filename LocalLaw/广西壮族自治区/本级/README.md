@@ -2,7 +2,7 @@
 
 [返回广西壮族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **214 件**。其中 206 件合计 **8,947 条**，8 件条数待核。已开始 100 件，含 405 条规则和 4 条施行日。
+候选 **214 件**。其中 206 件合计 **8,947 条**，8 件条数待核。已开始 124 件，含 473 条规则和 4 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -5527,6 +5527,1547 @@ example : ¬ accompanyingFineAllowed false 10000 := by
 
 </details>
 
+### [广西壮族自治区建设工程勘察设计管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb50f14b020cd)
+
+索引公布日 2016-11-30，施行日 2016-11-30。
+
+> 第八条　工程勘察设计单位变更名称、法定代表人或者停业、撤销、合并、分立的，应当在变更或者停业、撤销、合并、分立后30日内，到原资格证书审批部门办理有关手续。
+
+[第 8 条 · 规定事项发生后办理资格证书有关手续 · 查看 Lean 形式化](广西壮族自治区建设工程勘察设计管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规定事项发生后办理资格证书有关手续。自事项发生之日起30日内向原资格证书审批部门办理。 -/
+def certificateFormalities (daysAfter : Nat) (originalApprover : Bool) : Prop :=
+  daysAfter ≤ 30 ∧ originalApprover = true
+
+theorem certificateFormalities_dayThirty : certificateFormalities 30 true := by
+  unfold certificateFormalities
+  decide
+
+example : ¬ certificateFormalities 31 true := by unfold certificateFormalities; decide
+example : ¬ certificateFormalities 20 false := by unfold certificateFormalities; decide
+```
+
+</details>
+
+> 第十六条　工程勘察设计业务可由两个以上工程勘察设计单位联合共同承包。参加联合共同承包的工程勘察设计单位都应当具有承包该工程勘察设计业务相应的等级的资格证书，并共同履行承包合同的义务，承担相应的合同责任。
+
+[第 16 条 · 两个以上勘察设计单位联合共同承包 · 查看 Lean 形式化](广西壮族自治区建设工程勘察设计管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两个以上勘察设计单位联合共同承包。联合承包须有至少两个单位，且各方均具备相应等级资格；另应共同履约并承担合同责任。 -/
+def jointContractingQualifications (qualified : List Bool) : Prop :=
+  2 ≤ qualified.length ∧ qualified.all id = true
+
+theorem jointContracting_rejectsUnqualifiedMember (first : Bool) (others : List Bool) :
+    ¬ jointContractingQualifications (first :: false :: others) := by
+  intro h
+  have allQualified := h.2
+  cases first <;> simp [List.all] at allQualified
+
+example : jointContractingQualifications [true, true] := by
+  unfold jointContractingQualifications
+  decide
+example : ¬ jointContractingQualifications [true] := by
+  unfold jointContractingQualifications
+  decide
+```
+
+</details>
+
+> 第二十五条　工程建设中需要修改工程设计文件的，应当由原设计单位负责修改。经原设计单位同意，也可以委托给其他具有相应等级资格证书的设计单位进行修改。其他任何单位和个人不得擅自修改。
+> 修改设计文件的工程设计单位对工程设计文件修改部分的质量负责。
+
+[第 25 条 · 工程建设中委托其他设计单位修改设计文件 · 查看 Lean 形式化](广西壮族自治区建设工程勘察设计管理条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工程建设中委托其他设计单位修改设计文件。委托其他设计单位修改，须经原设计单位同意且受托单位具有相应等级资格。 -/
+def delegatedDesignRevision (originalConsent appropriateGrade : Bool) : Prop :=
+  originalConsent = true ∧ appropriateGrade = true
+
+theorem designRevision_requiresOriginalConsent (appropriateGrade : Bool) :
+    ¬ delegatedDesignRevision false appropriateGrade := by
+  simp [delegatedDesignRevision]
+
+example : delegatedDesignRevision true true := by unfold delegatedDesignRevision; decide
+example : ¬ delegatedDesignRevision true false := by unfold delegatedDesignRevision; decide
+```
+
+</details>
+
+### [广西壮族自治区建设工程质量管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5424c0124ce)
+
+索引公布日 2016-11-30，施行日 2016-11-30。
+
+> 第四条　对建设工程质量的监督，按报建管理权限实行分级管理。
+> 业主应当向审批该工程的建设行政主管部门或者有关主管部门办理工程质量监督手续。
+> 抢险救灾及其他临时性房屋建筑和农民自建1层的住宅，可以不办理工程质量监督手续。
+
+[第 4 条 · 工程质量监督手续例外 · 查看 Lean 形式化](广西壮族自治区建设工程质量管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工程质量监督手续例外。抢险救灾及其他临时性房屋建筑、农民自建一层住宅可以免办。 -/
+def supervisionExemption (emergencyTemporary otherTemporary farmerBuiltDwelling : Bool)
+    (storeys : Nat) : Bool :=
+  emergencyTemporary || otherTemporary || (farmerBuiltDwelling && storeys == 1)
+
+theorem twoStoreyHomeNotExempt : supervisionExemption false false true 2 = false := by
+  decide
+
+example : supervisionExemption true false false 2 = true := by decide
+example : supervisionExemption false false true 1 = true := by decide
+example : supervisionExemption false false false 1 = false := by decide
+```
+
+</details>
+
+> 第二十二条　对工程中使用的主要建筑材料、构配件、设备，施工单位必须送具有相应资格的质检单位检验、测试合格后方可使用。使用进口的建筑材料、构配件、设备的，必须符合国家有关标准，并持有商检部门签发的商检合格证书。
+> 施工单位有权拒绝业主要求使用的不合格建筑材料、构配件、设备。
+
+[第 22 条 · 施工单位使用主要建筑材料、构配件、设备 · 查看 Lean 形式化](广西壮族自治区建设工程质量管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施工单位使用主要建筑材料、构配件、设备。须经有资格的质检单位检验、测试合格。进口品还须符合国家有关标准且持有商检合格证书。 -/
+def principalItemEligible
+    (qualifiedInspection passed imported meetsNationalStandards certificate : Bool) : Bool :=
+  qualifiedInspection && passed && (!imported || (meetsNationalStandards && certificate))
+
+theorem importWithoutCertificateIneligible
+    (qualifiedInspection passed meetsNationalStandards : Bool) :
+    principalItemEligible qualifiedInspection passed true meetsNationalStandards false = false := by
+  cases qualifiedInspection <;> cases passed <;> cases meetsNationalStandards <;> decide
+
+example : principalItemEligible true true true true true = true := by decide
+example : principalItemEligible false true false false false = false := by decide
+example : principalItemEligible true true false false false = true := by decide
+```
+
+</details>
+
+> 第三十二条　工程在保修期内出现质量缺陷，业主或者房屋建筑所有人应当向施工单位发出返修通知。施工单位自接到返修通知书之日起，必须在10日内到达现场与业主或者房屋建筑所有人共同商议返修内容。未能按期到达现场的，业主或者房屋建筑所有人有权自行返修，所发生的费用按有关规定负担。施工单位无故延误维修导致损失扩大的，应当对扩大损失部分承担赔偿责任。
+
+[第 32 条 · 保修期质量缺陷的自行返修 · 查看 Lean 形式化](广西壮族自治区建设工程质量管理条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保修期质量缺陷的自行返修。在保修期内发生质量缺陷，施工单位收到返修通知书后未在十日内到达现场，业主或房屋建筑所有人有权自行返修。 -/
+def mayRepairIndependently
+    (defectDuringWarranty noticeReceived : Bool) (daysElapsed : Nat)
+    (arrivedWithinTenDays : Bool) : Bool :=
+  defectDuringWarranty && noticeReceived && decide (10 ≤ daysElapsed) && !arrivedWithinTenDays
+
+theorem arrivalWithinTenDaysPrecludesTrigger (daysElapsed : Nat) :
+    mayRepairIndependently true true daysElapsed true = false := by
+  simp [mayRepairIndependently]
+
+example : mayRepairIndependently true true 11 false = true := by decide
+example : mayRepairIndependently true true 9 false = false := by decide
+example : mayRepairIndependently true false 11 false = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区征兵工作条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0096fd437b00)
+
+索引公布日 2025-11-27，施行日 2026-01-01。
+
+> 第二十三条　普通高等学校学生被征集服现役的，按照国家和自治区有关规定享有复学升学、考研、学费资助和减免、就业创业扶持等权益保障和优惠政策；普通高等学校可以结合实际，制定鼓励学生应征入伍的优待措施。
+
+[第 23 条 · 普通高校学生的权益保障 · 查看 Lean 形式化](广西壮族自治区征兵工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 普通高校学生的权益保障。普通高校学生被征集服现役后，依照国家和自治区有关规定享有权益保障和优惠政策。 -/
+def studentBenefitApplies (ordinaryCollegeStudent calledToActiveService : Bool) : Bool :=
+  ordinaryCollegeStudent && calledToActiveService
+
+theorem studentBenefitRequiresBoth (student called : Bool) :
+    studentBenefitApplies student called = true → student = true ∧ called = true := by
+  cases student <;> cases called <;> decide
+
+example : studentBenefitApplies true true = true := rfl
+example : studentBenefitApplies true false = false := rfl
+example : studentBenefitApplies false true = false := rfl
+```
+
+</details>
+
+> 第二十八条　机关、团体、企业事业组织拒绝完成征兵工作任务、阻挠公民履行兵役义务或者有其他妨害征兵工作行为的，由县级以上人民政府责令改正，并可以处以一万元以上五万元以下罚款；对单位负有责任的领导人员、直接负责的主管人员和其他直接责任人员，依法给予警告或者通报批评，并可以处以二千元以上一万元以下罚款。
+
+[第 28 条 · 单位与直接责任人员的可处罚款幅度 · 查看 Lean 形式化](广西壮族自治区征兵工作条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位与直接责任人员的可处罚款幅度。在符合本条处罚条件并决定处以罚款时，单位与直接责任人员分别适用不同的法定金额区间。 -/
+def organizationFineInRange (yuan : Nat) : Prop :=
+  10000 ≤ yuan ∧ yuan ≤ 50000
+
+def responsiblePersonFineInRange (yuan : Nat) : Prop :=
+  2000 ≤ yuan ∧ yuan ≤ 10000
+
+theorem fineRangesIntersectAtTenThousand (yuan : Nat) :
+    (organizationFineInRange yuan ∧ responsiblePersonFineInRange yuan) ↔ yuan = 10000 := by
+  unfold organizationFineInRange responsiblePersonFineInRange
+  omega
+
+example : organizationFineInRange 50000 := by unfold organizationFineInRange; decide
+example : ¬ organizationFineInRange 50001 := by unfold organizationFineInRange; decide
+example : responsiblePersonFineInRange 2000 := by unfold responsiblePersonFineInRange; decide
+example : ¬ responsiblePersonFineInRange 1999 := by unfold responsiblePersonFineInRange; decide
+```
+
+</details>
+
+### [广西壮族自治区技术市场管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310193d3e267312ab3)
+
+索引公布日 2024-11-28，施行日 2024-11-28。
+
+> 第十三条　具备下列条件的，可以申请自办或者联合举办技术交易会：
+> （一）有明确的目的和实际需要；
+> （二）有适应技术交易会所需的工作人员；
+> （三）具有一定数量和水平的技术成果、技术产品；
+> （四）有适应举办技术交易会所需的资金和物质条件；
+> （五）有符合展销要求的场所和其他必要设施。
+
+[第 13 条 · 技术交易会申请 · 查看 Lean 形式化](广西壮族自治区技术市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 技术交易会申请。自办或联办均需满足五项条件。 -/
+def fairApplication (purposeAndNeed staff results fundingAndMaterials venueAndFacilities : Bool) : Bool :=
+  purposeAndNeed && staff && results && fundingAndMaterials && venueAndFacilities
+
+theorem fairApplication_requiresVenue (p s r f v : Bool)
+    (h : fairApplication p s r f v = true) : v = true := by
+  cases v <;> simp_all [fairApplication]
+
+example : fairApplication true true true true true = true := by decide
+example : fairApplication true true false true true = false := by decide
+```
+
+</details>
+
+> 第十八条　国有科技无形资产占有单位有下列情形之一的，应当进行国有科技无形资产评估：
+> （一）科技无形资产拍卖转让；
+> （二）企业兼并、出售、联营、清算、股份经营；
+> （三）与外国公司、企业和其他经济组织或者个人开办中外合资经营企业或者中外合作经营企业；
+> （四）依照国家规定需要进行科技无形资产评估的其他情形。
+> 非国有科技无形资产所有人，可以根据实际需要，进行科技无形资产评估。
+
+[第 18 条 · 国有科技无形资产评估 · 查看 Lean 形式化](广西壮族自治区技术市场管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国有科技无形资产评估。占有单位遇任一列举情形应当评估。 -/
+def assessmentRequired (stateAssetHolder auction corporateEvent jointEnterprise otherStatutoryEvent : Bool) : Bool :=
+  stateAssetHolder && (auction || corporateEvent || jointEnterprise || otherStatutoryEvent)
+
+theorem auction_requiresAssessment (c j o : Bool) :
+    assessmentRequired true true c j o = true := by
+  rfl
+
+example : assessmentRequired true false false true false = true := by decide
+example : assessmentRequired true false false false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　技术合同订立后，技术合同的卖方（研究开发方、转让方、顾问方和服务方）根据自愿原则，可以向其所在地技术合同登记机构申请认定登记。
+> 技术合同的卖方不在本自治区的，合同的买方（委托方或者受让方）根据自愿原则，可以向其所在地技术合同登记机构申请认定登记。
+> 技术合同当事人就同一项技术合同在本自治区行政区域内只能申请认定登记一次。
+
+[第 21 条 · 买方申请技术合同认定登记 · 查看 Lean 形式化](广西壮族自治区技术市场管理条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 买方申请技术合同认定登记。卖方在区外时，买方可自愿向所在地机构申请，同一合同区内只能申请一次。 -/
+def buyerMayApply (contractConcluded sellerOutside voluntary localAgency : Bool)
+    (priorApplications : Nat) : Bool :=
+  contractConcluded && sellerOutside && voluntary && localAgency && (priorApplications == 0)
+
+theorem priorApplication_blocksBuyer (c s v l : Bool) (n : Nat) :
+    buyerMayApply c s v l (n + 1) = false := by
+  simp [buyerMayApply]
+
+example : buyerMayApply true true true true 0 = true := by decide
+example : buyerMayApply true false true true 0 = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区抗旱条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829206f6bf3)
+
+索引公布日 2017-05-25，施行日 2017-07-01。
+
+> 第六条　县级以上人民政府应当建立、完善与经济社会发展水平和抗旱减灾要求相适应的资金投入机制，将抗旱工作所需经费纳入本级财政预算，保障抗旱工作的正常开展。
+> 发生严重干旱和特大干旱时，有关人民政府应当及时增加抗旱减灾资金。
+
+[第 6 条 · 财政经费 · 查看 Lean 形式化](广西壮族自治区抗旱条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政经费。县级以上政府须建立与发展水平及减灾要求相适应的投入机制，将所需经费纳入本级预算。 -/
+def budgetCompliant (mechanismMatches localBudget : Bool) : Prop :=
+  mechanismMatches = true ∧ localBudget = true
+
+def mustIncreaseFunding (governmentConcerned severe extreme : Bool) : Prop :=
+  governmentConcerned = true ∧ (severe || extreme) = true
+
+theorem increaseFunding_iff (governmentConcerned severe extreme : Bool) :
+    mustIncreaseFunding governmentConcerned severe extreme ↔
+      governmentConcerned = true ∧ (severe = true ∨ extreme = true) := by
+  cases governmentConcerned <;> cases severe <;> cases extreme <;>
+    simp [mustIncreaseFunding]
+
+example : mustIncreaseFunding true false true := by unfold mustIncreaseFunding; decide
+example : ¬ mustIncreaseFunding true false false := by unfold mustIncreaseFunding; decide
+example : ¬ mustIncreaseFunding false true false := by unfold mustIncreaseFunding; decide
+example : ¬ budgetCompliant true false := by unfold budgetCompliant; decide
+```
+
+</details>
+
+> 第二十四条　县级以上人民政府应当鼓励、扶持、引导农村集体经济组织、社会组织和个人兴办抗旱服务组织，参与抗旱减灾工作。
+> 干旱灾害发生地县级人民政府防汛抗旱指挥机构可以采取政府公开招标、邀请招标、定向委托等方式，向社会抗旱服务组织购买抗旱服务。
+
+[第 24 条 · 购买社会抗旱服务 · 查看 Lean 形式化](广西壮族自治区抗旱条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 购买社会抗旱服务。受灾地县级政府防汛抗旱指挥机构可通过公开招标、邀请招标、定向委托等方式向社会抗旱服务组织购买服务。 -/
+inductive ListedPurchaseMethod where
+  | publicTender | invitedTender | directEntrustment
+  deriving DecidableEq
+
+def listedPurchaseEligible (_method : ListedPurchaseMethod)
+    (affectedCounty countyCommand socialProvider : Bool) : Prop :=
+  (affectedCounty && countyCommand && socialProvider) = true
+
+theorem publicTenderEligible_iff (affectedCounty countyCommand socialProvider : Bool) :
+    listedPurchaseEligible .publicTender affectedCounty countyCommand socialProvider ↔
+      affectedCounty = true ∧ countyCommand = true ∧ socialProvider = true := by
+  cases affectedCounty <;> cases countyCommand <;> cases socialProvider <;>
+    simp [listedPurchaseEligible]
+
+example : listedPurchaseEligible .invitedTender true true true := by unfold listedPurchaseEligible; decide
+example : ¬ listedPurchaseEligible .directEntrustment false true true := by unfold listedPurchaseEligible; decide
+example : ¬ listedPurchaseEligible .publicTender true true false := by unfold listedPurchaseEligible; decide
+```
+
+</details>
+
+### [广西壮族自治区收据管理办法](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b0746172037db)
+
+索引公布日 2025-11-27，施行日 2025-11-27。
+
+> 第九条　收据领购实行分次限量领购和验旧领新制度。使用收据的单位再次领购收据时，应当出示《收据领购证》，并提交前一次使用收据的册数、号码、收取资金数额等有关情况，经原发放的财政部门审核，确定使用收据的单位收取的资金已按规定上缴国库或者同级财政专户后，方能领购新的收据。
+
+[第 9 条 · 收据再次领购的审核条件 · 查看 Lean 形式化](广西壮族自治区收据管理办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收据再次领购的审核条件。再次领购须出示领购证、提交前次使用情况，并由原发放部门审核确认资金已按规定上缴国库或同级财政专户。 -/
+def repeatPurchaseConditions (certificate priorUseDetails issuerReview treasury fiscalAccount : Bool) : Bool :=
+  certificate && priorUseDetails && issuerReview && (treasury || fiscalAccount)
+
+theorem repeatPurchaseRequiresFiscalAccountWithoutTreasury
+    (certificate priorUseDetails issuerReview fiscalAccount : Bool)
+    (h : repeatPurchaseConditions certificate priorUseDetails issuerReview false fiscalAccount = true) :
+    fiscalAccount = true := by
+  simp only [repeatPurchaseConditions, Bool.false_or, Bool.and_eq_true] at h
+  exact h.2
+
+example : repeatPurchaseConditions true true true false true = true := by decide
+example : repeatPurchaseConditions true true false true false = false := by decide
+```
+
+</details>
+
+> 第二十条　遗失收据的，应当及时登报声明作废，并自遗失之日起十五日内书面报告原发放的财政部门。
+
+[第 20 条 · 遗失收据后的声明及书面报告 · 查看 Lean 形式化](广西壮族自治区收据管理办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 遗失收据后的声明及书面报告。及时登报声明作废，并在遗失之日起十五日内向原发放的财政部门提交书面报告。 -/
+def lostReceiptDuties (promptNewspaperNotice writtenReportToIssuer : Bool) (daysSinceLoss : Nat) : Prop :=
+  promptNewspaperNotice = true ∧ writtenReportToIssuer = true ∧ daysSinceLoss ≤ 15
+
+theorem lostReceiptReportWithinFifteenDays (notice report : Bool) (days : Nat)
+    (h : lostReceiptDuties notice report days) : days ≤ 15 :=
+  h.2.2
+
+example : lostReceiptDuties true true 15 := by simp [lostReceiptDuties]
+example : ¬ lostReceiptDuties true true 16 := by simp [lostReceiptDuties]
+```
+
+</details>
+
+### [广西壮族自治区政府非税收入管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128493bb10838)
+
+索引公布日 2012-03-23。
+
+> 第十八条　财政部门应当建立政府非税收入票据申领、使用、保管、缴销、审核等制度，保证政府非税收入票据安全和合法使用。
+> 遗失政府非税收入票据的，应当自遗失之日起15日内书面报告原发放政府非税收入票据的财政部门，并登报公告作废。
+
+[第 18 条 · 遗失政府非税收入票据后的报告和公告 · 查看 Lean 形式化](广西壮族自治区政府非税收入管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 遗失政府非税收入票据后的报告和公告。自遗失之日起15日内书面报告原发放票据的财政部门，并登报公告作废。日数以遗失日为第0日，公告条件单独记录。 -/
+def lossNoticeCompliant (daysToReport : Nat)
+    (written originalIssuer newspaperNotice : Bool) : Bool :=
+  decide (daysToReport ≤ 15) && written && originalIssuer && newspaperNotice
+
+theorem lateLossReportFails (daysToReport : Nat) (late : 15 < daysToReport) :
+    lossNoticeCompliant daysToReport true true true = false := by
+  simp [lossNoticeCompliant, Nat.not_le.mpr late]
+
+example : lossNoticeCompliant 15 true true true = true := by decide
+example : lossNoticeCompliant 16 true true true = false := by decide
+example : lossNoticeCompliant 10 true false true = false := by decide
+example : lossNoticeCompliant 10 true true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　违反本条例第十六条、第十九条规定的，由县级以上人民政府财政部门没收违法所得、作案工具及非法票据，对单位处五千元以上十万元以下的罚款；对直接负责的主管人员和其他责任人员处三千元以上五万元以下的罚款；属于国家公务员的，还应当依法给予行政处分；构成犯罪的，依法追究刑事责任。
+
+[第 26 条 · 违反第十六条或第十九条时的罚款幅度 · 查看 Lean 形式化](广西壮族自治区政府非税收入管理条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反第十六条或第十九条时的罚款幅度。按单位或责任人员分别检验罚款金额，区间包括上下限。金额单位取整元。 -/
+def nonTaxFineInRange (violatesArt16 violatesArt19 isResponsiblePerson : Bool)
+    (amountYuan : Nat) : Bool :=
+  (violatesArt16 || violatesArt19) &&
+    (if isResponsiblePerson then decide (3000 ≤ amountYuan ∧ amountYuan ≤ 50000)
+     else decide (5000 ≤ amountYuan ∧ amountYuan ≤ 100000))
+
+theorem unitFineWithinBounds (v16 v19 : Bool) (amount : Nat)
+    (valid : nonTaxFineInRange v16 v19 false amount = true) :
+    5000 ≤ amount ∧ amount ≤ 100000 := by
+  simp [nonTaxFineInRange] at valid
+  exact valid.2
+
+example : nonTaxFineInRange true false false 100000 = true := by decide
+example : nonTaxFineInRange false true true 50000 = true := by decide
+example : nonTaxFineInRange false true true 50001 = false := by decide
+example : nonTaxFineInRange false false false 5000 = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区文明行为促进条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016ccbe0b2a511c2)
+
+索引公布日 2019-07-25，施行日 2019-09-01。
+
+> 第六十七条　违反本条例规定，乱涂、乱画、乱刻，随意张贴、喷涂广告，由城市管理部门责令清除，处五十元以上五百元以下罚款。其他法律法规另有处罚规定的,从其规定。
+
+[第 67 条 · 乱涂画刻及广告行为的本条罚款区间 · 查看 Lean 形式化](广西壮族自治区文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乱涂画刻及广告行为的本条罚款区间。发生条文列举行为且其他法律法规无另行处罚规定时，本条适用五十元至五百元的闭区间。 -/
+def articleFine (listedConduct otherPenalty : Bool) (amount : Nat) : Bool :=
+  listedConduct && !otherPenalty && (decide (50 ≤ amount) && decide (amount ≤ 500))
+
+theorem fineAmountWithinBounds (conduct other : Bool) (amount : Nat)
+    (h : articleFine conduct other amount = true) : 50 ≤ amount ∧ amount ≤ 500 := by
+  have conditions : (conduct = true ∧ other = false) ∧ (50 ≤ amount ∧ amount ≤ 500) := by
+    simpa [articleFine, Bool.and_eq_true] using h
+  exact conditions.2
+
+example : articleFine true false 50 = true := by decide
+example : articleFine true false 500 = true := by decide
+example : articleFine true false 501 = false := by decide
+example : articleFine true true 50 = false := by decide
+```
+
+</details>
+
+> 第七十二条　因不文明行为受到罚款处罚的，行为人可以向行政执法部门申请参加社会服务，经相关行政执法部门同意并完成相应社会服务的，可以减免罚款。
+
+[第 72 条 · 以社会服务申请减免罚款 · 查看 Lean 形式化](广西壮族自治区文明行为促进条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 以社会服务申请减免罚款。因不文明行为被罚款，经相关行政执法部门同意并完成相应服务的，可以减免罚款。 -/
+def mayReduceFine (finedForUncivilConduct approved completed : Bool) : Bool :=
+  finedForUncivilConduct && approved && completed
+
+theorem incompleteServicePrecludesRelief (fined approved : Bool) :
+    mayReduceFine fined approved false = false := by
+  simp [mayReduceFine]
+
+example : mayReduceFine true true true = true := by decide
+example : mayReduceFine true false true = false := by decide
+example : mayReduceFine true true false = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区文物保护条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb612cc913605)
+
+索引公布日 2016-03-31，施行日 2016-03-31。
+
+> 第二十三条　公民、法人和其他组织可以通过合法方式收藏文物，国家禁止流通的文物除外。
+> 鼓励公民、法人和其他组织将其收藏的文物捐赠给文物收藏单位或者出借给文物收藏单位展览和研究。
+
+[第 23 条 · 第一款关于民间收藏文物的条件 · 查看 Lean 形式化](广西壮族自治区文物保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款关于民间收藏文物的条件。公民、法人或其他组织通过合法方式收藏，且文物不在国家禁止流通之列。 -/
+def privateCollectionPermitted (lawfulMethod prohibitedCirculation : Bool) : Bool :=
+  lawfulMethod && !prohibitedCirculation
+
+theorem prohibitedCirculationBarsPrivateCollection (lawfulMethod : Bool) :
+    privateCollectionPermitted lawfulMethod true = false := by
+  cases lawfulMethod <;> decide
+
+example : privateCollectionPermitted true false = true := by decide
+example : privateCollectionPermitted true true = false := by decide
+example : privateCollectionPermitted false false = false := by decide
+```
+
+</details>
+
+> 第二十六条　依法没收、追缴的文物，有关机关应当在结案后三十日内连同有关资料无偿移交同级人民政府文物行政部门指定的文物收藏单位收藏。
+
+[第 26 条 · 依法没收、追缴文物的结案移交 · 查看 Lean 形式化](广西壮族自治区文物保护条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法没收、追缴文物的结案移交。以结案后经过的日数判断三十日期限，并核查资料随附、无偿移交以及同级政府文物行政部门指定的接收单位。 -/
+def confiscatedRelicTransferCompliant
+    (daysAfterClosure : Nat) (recordsIncluded noCharge designatedByPeerDepartment : Prop) : Prop :=
+  daysAfterClosure ≤ 30 ∧ recordsIncluded ∧ noCharge ∧ designatedByPeerDepartment
+
+theorem confiscatedRelicTransferWithinThirtyDays
+    {days : Nat} {records noCharge designated : Prop}
+    (h : confiscatedRelicTransferCompliant days records noCharge designated) :
+    days ≤ 30 := h.1
+
+example : confiscatedRelicTransferCompliant 30 True True True := by
+  unfold confiscatedRelicTransferCompliant
+  decide
+example : ¬ confiscatedRelicTransferCompliant 31 True True True := by
+  unfold confiscatedRelicTransferCompliant
+  decide
+example : ¬ confiscatedRelicTransferCompliant 20 False True True := by
+  unfold confiscatedRelicTransferCompliant
+  decide
+```
+
+</details>
+
+### [广西壮族自治区新型墙体材料促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d3e268bc4718)
+
+索引公布日 2024-11-28，施行日 2024-11-28。
+
+> 第十二条　在国家和自治区禁止使用实心粘土砖的城镇规划区内，除列入文物保护的古建筑修缮工程外，建设单位和个人应当按照国家和自治区规定使用新型墙体材料，不得使用实心粘土砖。
+
+[第 12 条 · 禁用实心粘土砖的城镇规划区建设工程 · 查看 Lean 形式化](广西壮族自治区新型墙体材料促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁用实心粘土砖的城镇规划区建设工程。在规定禁用区域内，列入文物保护的古建筑修缮工程属于例外。 -/
+def solidClayBrickBanApplies (inRestrictedPlanningArea protectedHistoricRepair : Bool) : Bool :=
+  inRestrictedPlanningArea && !protectedHistoricRepair
+
+theorem protected_repair_exception (inRestrictedPlanningArea : Bool) :
+    solidClayBrickBanApplies inRestrictedPlanningArea true = false := by
+  cases inRestrictedPlanningArea <;> decide
+
+example : solidClayBrickBanApplies true false = true := by decide
+example : solidClayBrickBanApplies true true = false := by decide
+example : solidClayBrickBanApplies false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　违反本条例第八条第一款、第二十条第一款规定，建设单位未采用新型墙体材料的，由县级以上住房城乡建设行政主管部门责令改正，无法改正的，按非新型墙体砖使用量，处以每立方米十元罚款。
+
+[第 21 条 · 建设单位违反第八条第一款或第二十条第一款且未采用新型墙体材料 · 查看 Lean 形式化](广西壮族自治区新型墙体材料促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设单位违反第八条第一款或第二十条第一款且未采用新型墙体材料。无法改正时按非新型墙体砖使用量每立方米十元计罚。体积取整数立方米。 -/
+def wallMaterialFine (coveredViolation uncorrectable : Bool) (volumeM3 : Nat) : Option Nat :=
+  if coveredViolation && uncorrectable then some (volumeM3 * 10) else none
+
+theorem wall_material_fine_add_ten (volumeM3 : Nat) :
+    wallMaterialFine true true (volumeM3 + 10) = some (volumeM3 * 10 + 100) := by
+  simp [wallMaterialFine, Nat.add_mul]
+
+example : wallMaterialFine true true 12 = some 120 := by decide
+example : wallMaterialFine true false 12 = none := by decide
+```
+
+</details>
+
+### [广西壮族自治区旅游条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284bd0dd0aa4)
+
+索引公布日 2016-07-21。
+
+> 第十条　旅游者与旅游经营者发生纠纷时，可以通过下列途径解决：
+> （一）与旅游经营者协商和解；
+> （二）向相关主管部门、旅游投诉受理机构或者消费者权益保护组织投诉；
+> （三）向有关调解组织申请调解；
+> （四）旅游合同中约定有仲裁条款或者有书面仲裁协议的，提请仲裁机构仲裁；
+> （五）向人民法院提起诉讼；
+> （六）法律、法规规定的其他途径。
+
+[第 10 条 · 旅游纠纷的仲裁途径 · 查看 Lean 形式化](广西壮族自治区旅游条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 旅游纠纷的仲裁途径。旅游者与旅游经营者发生纠纷，且旅游合同含仲裁条款或有书面仲裁协议时，可提请仲裁。 -/
+def arbitrationAvailable (dispute contractClause writtenAgreement : Bool) : Bool :=
+  dispute && (contractClause || writtenAgreement)
+
+theorem arbitrationRequiresOneBasis : arbitrationAvailable true false false = false := rfl
+
+example : arbitrationAvailable true false true = true := rfl
+example : arbitrationAvailable false true true = false := rfl
+```
+
+</details>
+
+> 第四十一条　旅行社与旅游者订立旅游合同，应当明确服务项目、标准、价格、违约责任等事项，增加合同约定之外的其他服务，应当征得旅游者的书面同意。
+> 旅行社与旅游者订立旅游合同，可以使用旅游主管部门和工商行政管理部门共同推荐的格式合同示范文本。
+
+[第 41 条 · 旅行社在旅游合同以外增加服务 · 查看 Lean 形式化](广西壮族自治区旅游条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 旅行社在旅游合同以外增加服务。旅行社增加合同约定之外的其他服务，应取得旅游者书面同意。 -/
+def additionalServicesComply (outsideContract writtenConsent : Bool) : Bool :=
+  !outsideContract || writtenConsent
+
+theorem additionalServicesNeedWrittenConsent (consent : Bool) :
+    additionalServicesComply true consent = consent := rfl
+
+example : additionalServicesComply true true = true := rfl
+example : additionalServicesComply true false = false := rfl
+```
+
+</details>
+
+### [广西壮族自治区无居民海岛保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127df81ad1e61)
+
+索引公布日 2016-09-29。
+
+> 第八条　自治区人民政府负责无居民海岛海岸线的保护与界定工作，对海岛海岸线进行统一管理。
+> 对于改变原有海岛海岸线长度达到使用海岛海岸线长度30%以上或者减少沙滩面积的项目用岛，应当由自治区人民政府海洋主管部门组织进行专题论证。
+
+[第 8 条 · 第二款专题论证 · 查看 Lean 形式化](广西壮族自治区无居民海岛保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款专题论证。项目改变原有海岛海岸线长度达到使用海岛海岸线长度的 30% 或者减少沙滩面积时，由自治区人民政府海洋主管部门组织专题论证。 -/
+def shorelineReview (changed used : Nat) (beachReduced : Prop) : Prop :=
+  0 < used ∧ (30 * used ≤ 100 * changed ∨ beachReduced)
+
+theorem shorelineReview_iff (changed used : Nat) (beachReduced : Prop)
+    (positive : 0 < used) :
+    shorelineReview changed used beachReduced ↔
+      30 * used ≤ 100 * changed ∨ beachReduced := by
+  simp [shorelineReview, positive]
+
+example : shorelineReview 30 100 False := by unfold shorelineReview; decide
+example : shorelineReview 29 100 True := by unfold shorelineReview; decide
+example : ¬ shorelineReview 29 100 False := by unfold shorelineReview; decide
+```
+
+</details>
+
+> 第十四条　单位和个人使用无居民海岛的，应当依法取得无居民海岛使用权。无居民海岛使用权可以通过申请批准或者招标、拍卖、挂牌方式取得。
+> 工业、旅游娱乐和其他经营性项目使用无居民海岛或者同一无居民海岛有两个以上相同使用类型的意向用岛单位和个人的，应当通过招标、拍卖、挂牌等方式取得。国家另有规定的，从其规定。
+
+[第 14 条 · 第二款竞争性方式 · 查看 Lean 形式化](广西壮族自治区无居民海岛保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款竞争性方式。经营性项目用岛或同一海岛同一使用类型有至少两个意向主体时，应通过招标、拍卖、挂牌等方式取得使用权，国家另有规定时从其规定。 -/
+def competitiveAcquisition (commercial : Prop) (sameTypeApplicants : Nat)
+    (nationalRule : Prop) : Prop :=
+  ¬ nationalRule ∧ (commercial ∨ 2 ≤ sameTypeApplicants)
+
+theorem competitiveAcquisition_iff (commercial : Prop) (applicants : Nat)
+    (nationalRule : Prop) (ordinary : ¬ nationalRule) :
+    competitiveAcquisition commercial applicants nationalRule ↔
+      commercial ∨ 2 ≤ applicants := by
+  simp [competitiveAcquisition, ordinary]
+
+example : competitiveAcquisition False 2 False := by unfold competitiveAcquisition; decide
+example : ¬ competitiveAcquisition False 1 False := by unfold competitiveAcquisition; decide
+example : ¬ competitiveAcquisition True 2 True := by unfold competitiveAcquisition; decide
+```
+
+</details>
+
+### [广西壮族自治区矿产资源管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5ad28a72cab)
+
+索引公布日 2016-11-30，施行日 2016-11-30。
+
+> 第十六条　探矿权人完成勘查项目后，必须编写勘查报告。供矿山建设使用的一般大型、中型、小型矿床勘查报告和供中型、小型水源地建设使用的地下水勘查报告，由自治区矿产储量审批机构审批。
+> 矿产储量审批机构应当自收到大中型勘查报告之日起6个月内，小型勘查报告之日起3个月内作出批复。
+> 未经审批的勘查报告不得作为矿山建设设计的依据。
+
+[第 16 条 · 自治区矿产储量审批机构收到适用范围内的勘查报告后的批复期限 · 查看 Lean 形式化](广西壮族自治区矿产资源管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治区矿产储量审批机构收到适用范围内的勘查报告后的批复期限。大型和中型报告在收到后6个月内批复，小型报告在收到后3个月内批复；模型以离散月数核对上限。 -/
+inductive SurveyReportScale where
+  | large
+  | medium
+  | small
+
+def surveyReportReplyDeadline : SurveyReportScale → Nat
+  | .large | .medium => 6
+  | .small => 3
+
+def timelySurveyReportReply (scale : SurveyReportScale) (elapsedMonths : Nat) : Prop :=
+  elapsedMonths ≤ surveyReportReplyDeadline scale
+
+theorem smallSurveyReport_fourMonthsLate : ¬ timelySurveyReportReply .small 4 := by
+  unfold timelySurveyReportReply surveyReportReplyDeadline
+  decide
+
+example : timelySurveyReportReply .medium 6 := by
+  unfold timelySurveyReportReply surveyReportReplyDeadline
+  decide
+example : ¬ timelySurveyReportReply .large 7 := by
+  unfold timelySurveyReportReply surveyReportReplyDeadline
+  decide
+```
+
+</details>
+
+> 第二十六条　采矿许可证有效期，按照矿山建设规模确定：大型以上的，采矿许可证有效期最长为30年；中型的，采矿许可证有效期最长为20年；小型的，采矿许可证有效期最长为10年。采矿许可证有效期满，需要继续采矿的，采矿权人应当在采矿许可证有效期届满的30日前，到原发证机关办理延续登记手续。发证机关应在接到报告之日起15日内审批完毕。
+> 采矿权人逾期不办理延续登记手续的，采矿许可证自行废止。
+
+[第 26 条 · 采矿许可证有效期上限 · 查看 Lean 形式化](广西壮族自治区矿产资源管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 采矿许可证有效期上限。按矿山建设规模，大型以上最长30年，中型最长20年，小型最长10年；本模型仅核对首句的有效期上限。 -/
+inductive MineScale where
+  | largeOrAbove
+  | medium
+  | small
+
+def miningLicenseYearLimit : MineScale → Nat
+  | .largeOrAbove => 30
+  | .medium => 20
+  | .small => 10
+
+def withinMiningLicenseTerm (scale : MineScale) (years : Nat) : Prop :=
+  years ≤ miningLicenseYearLimit scale
+
+theorem miningLicense_twentyYearBoundary :
+    withinMiningLicenseTerm .medium 20 ∧ ¬ withinMiningLicenseTerm .small 20 := by
+  unfold withinMiningLicenseTerm miningLicenseYearLimit
+  decide
+
+example : withinMiningLicenseTerm .largeOrAbove 30 := by
+  unfold withinMiningLicenseTerm miningLicenseYearLimit
+  decide
+example : ¬ withinMiningLicenseTerm .medium 21 := by
+  unfold withinMiningLicenseTerm miningLicenseYearLimit
+  decide
+```
+
+</details>
+
+> 第二十八条　采矿权人在采矿许可证有效期内或者有效期届满，停办、关闭矿山的，应当自决定停办或者关闭矿山之日起30日内，向原发证机关申请办理采矿许可证注销登记手续。发证机关应在接到报告之日起15日内审批完毕。
+
+[第 28 条 · 停办或关闭矿山后的采矿许可证注销流程 · 查看 Lean 形式化](广西壮族自治区矿产资源管理条例.lean#L72)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 停办或关闭矿山后的采矿许可证注销流程。采矿权人应在停止或关闭决定作出后30日内向原发证机关申请注销；发证机关应在接到报告后15日内完成审批。 -/
+def timelyMineClosureRegistration (daysAfterDecision : Nat) (originalIssuer : Bool)
+    (daysAfterReport : Nat) : Prop :=
+  daysAfterDecision ≤ 30 ∧ originalIssuer = true ∧ daysAfterReport ≤ 15
+
+theorem mineClosure_boundaryDeadlines : timelyMineClosureRegistration 30 true 15 := by
+  unfold timelyMineClosureRegistration
+  decide
+
+example : ¬ timelyMineClosureRegistration 31 true 15 := by
+  unfold timelyMineClosureRegistration
+  decide
+example : ¬ timelyMineClosureRegistration 30 true 16 := by
+  unfold timelyMineClosureRegistration
+  decide
+example : ¬ timelyMineClosureRegistration 29 false 14 := by
+  unfold timelyMineClosureRegistration
+  decide
+```
+
+</details>
+
+### [广西壮族自治区社会保障卡居民服务一卡通条例](https://flk.npc.gov.cn/detail?id=ff80818199855afd0199933e54721edf)
+
+索引公布日 2025-09-25，施行日 2025-12-01。
+
+> 第八条　县级以上人民政府及其有关部门应当按照一卡通应用目录开展相关应用和服务。国家和自治区规定应当使用社会保障卡的政务服务、公共服务事项，有关部门不再发放功能重复的卡、证或者二维码。
+> 国家另有发放卡、证或者二维码要求的，有关部门应当推进与社会保障卡融合使用，支持社会保障卡加载相关服务功能。
+
+[第 8 条 · 政务服务和公共服务的功能重复载体 · 查看 Lean 形式化](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政务服务和公共服务的功能重复载体。规定应使用社保卡的事项禁止重复发放，国家另有发放要求时应推进融合使用。 -/
+def duplicateIssuanceBar (socialSecurityCardRequired nationalIssuanceRequired : Bool) : Bool :=
+  socialSecurityCardRequired && !nationalIssuanceRequired
+
+def integrationRequired (nationalIssuanceRequired : Bool) : Bool :=
+  nationalIssuanceRequired
+
+theorem nationalIssuanceRequirementTriggersIntegration (cardRequired : Bool) :
+    integrationRequired true = true ∧ duplicateIssuanceBar cardRequired true = false := by
+  cases cardRequired <;> decide
+
+example : duplicateIssuanceBar true false = true := by decide
+example : duplicateIssuanceBar false false = false := by decide
+example : integrationRequired false = false := by decide
+```
+
+</details>
+
+> 第十七条　县级以上人民政府人力资源社会保障行政部门及有关部门、合作金融机构通过一卡通线下应用场所、线上服务平台、热线电话等方式，为持卡人提供业务办理、用卡咨询、服务引导和投诉受理等服务。
+> 一卡通应用场所根据需要配置社会保障卡读写、扫码终端等服务设施，简化应用流程，为持卡人提供便利服务。
+> 一卡通应用场所应当为老年人、残疾人、抚恤优待对象等特殊群体提供更多便利服务，必要时提供代办服务、上门服务等。
+
+[第 17 条 · 一卡通应用场所对特殊群体提供必要的代办、上门等服务 · 查看 Lean 形式化](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一卡通应用场所对特殊群体提供必要的代办、上门等服务。特殊群体在一卡通应用场所办理有关事项，必要时应当获得代办、上门等服务。 -/
+def additionalServiceRequired
+    (cardApplicationVenue specialGroup necessary : Bool) : Bool :=
+  cardApplicationVenue && specialGroup && necessary
+
+theorem necessaryServiceAtCardVenue :
+    additionalServiceRequired true true true = true := by decide
+
+example : additionalServiceRequired true true false = false := by decide
+example : additionalServiceRequired true false true = false := by decide
+example : additionalServiceRequired false true true = false := by decide
+```
+
+</details>
+
+> 第二十三条　国家机关、人民团体、事业单位有下列情形之一的，由上级机关或者主管部门依照职权责令改正，对直接负责的主管人员和其他直接责任人员依法予以处分；企业、社会组织有下列情形之一的，由县级以上人民政府人力资源社会保障行政部门责令改正：
+> （一）未按照一卡通应用目录开展相关应用和服务；
+> （二）违反本条例规定发放功能重复的卡、证或者二维码；
+> （三）未按照规定提供信息系统对接和业务数据支持。
+
+[第 23 条 · 违反一卡通目录、重复发放或对接支持规定的责令改正 · 查看 Lean 形式化](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反一卡通目录、重复发放或对接支持规定的责令改正。三类违规任一成立即触发责令改正。国家机关、人民团体和事业单位由上级或主管部门责令改正，企业和社会组织由县级以上人社部门责令改正。 -/
+inductive CorrectionAuthority where
+  | superiorOrCompetentDepartment
+  | countyOrHigherHumanResourcesDepartment
+  deriving DecidableEq
+
+def correctionAuthority
+    (enterpriseOrSocialOrganization directoryBreach duplicateIssuanceBreach dataSupportBreach : Bool) :
+    Option CorrectionAuthority :=
+  if directoryBreach || duplicateIssuanceBreach || dataSupportBreach then
+    if enterpriseOrSocialOrganization then some .countyOrHigherHumanResourcesDepartment
+    else some .superiorOrCompetentDepartment
+  else none
+
+theorem enterpriseDuplicateIssuanceCorrection (directoryBreach dataSupportBreach : Bool) :
+    correctionAuthority true directoryBreach true dataSupportBreach =
+      some .countyOrHigherHumanResourcesDepartment := by
+  cases directoryBreach <;> cases dataSupportBreach <;> decide
+
+example : correctionAuthority false false false true =
+    some .superiorOrCompetentDepartment := by decide
+example : correctionAuthority true false false false = none := by decide
+```
+
+</details>
+
+### [广西壮族自治区社会治安综合治理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612854d12c1443)
+
+索引公布日 2010-11-27。
+
+> 第二十八条　各级行政机关在处理土地、山林、水利纠纷以及其他行政争议过程中应当加强调解、和解工作，把矛盾纠纷化解在行政程序中。
+
+[第 28 条 · 行政争议处理中的调解与和解 · 查看 Lean 形式化](广西壮族自治区社会治安综合治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政争议处理中的调解与和解。各级行政机关处理土地、山林、水利纠纷以及其他行政争议时，应当加强调解、和解工作。 -/
+inductive DisputeKind where
+  | land | forest | water | otherAdministrative | outsideScope
+
+def administrativeConciliationDuty (administrativeAgency : Bool) (kind : DisputeKind) : Bool :=
+  administrativeAgency && match kind with
+  | .land | .forest | .water | .otherAdministrative => true
+  | .outsideScope => false
+
+theorem otherAdministrativeDisputesAreCovered (agency : Bool) :
+    administrativeConciliationDuty agency .otherAdministrative =
+      administrativeConciliationDuty agency .land := by
+  cases agency <;> rfl
+
+example : administrativeConciliationDuty true .water = true := rfl
+example : administrativeConciliationDuty true .outsideScope = false := rfl
+example : administrativeConciliationDuty false .forest = false := rfl
+```
+
+</details>
+
+> 第三十七条　县级以上人民政府应当将社会治安综合治理工作经费列入本级财政预算，确保社会治安综合治理工作的必要经费开支。
+
+[第 37 条 · 县级以上政府的本级财政预算与必要经费 · 查看 Lean 形式化](广西壮族自治区社会治安综合治理条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上政府的本级财政预算与必要经费。县级以上政府应当将工作经费列入本级财政预算，并确保必要经费开支。 -/
+def meetsFundingRequirements (countyOrAbove includedInOwnBudget necessarySpendingEnsured : Bool) : Bool :=
+  !countyOrAbove || (includedInOwnBudget && necessarySpendingEnsured)
+
+theorem budgetEntryAloneIsInsufficient :
+    meetsFundingRequirements true true false = false := rfl
+
+example : meetsFundingRequirements true true true = true := rfl
+example : meetsFundingRequirements true false true = false := rfl
+```
+
+</details>
+
+### [广西壮族自治区社会科学普及条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282c80776f9c)
+
+索引公布日 2017-07-28，施行日 2017-10-01。
+
+> 第二十六条　县级以上人民政府应当将社会科学普及所需经费列入本级预算，建立与经济社会发展相适应的社会科学普及经费保障机制。
+> 县级以上人民政府应当重点扶持民族地区、边境地区、革命老区、贫困地区开展社会科学普及工作。
+
+[第 26 条 · 县级以上政府重点扶持 · 查看 Lean 形式化](广西壮族自治区社会科学普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上政府重点扶持。民族地区、边境地区、革命老区或贫困地区的社会科学普及工作属于重点扶持范围。 -/
+def prioritySupport (countyOrHigher ethnicArea borderArea formerRevolutionaryBase poorArea : Bool) : Bool :=
+  countyOrHigher && (ethnicArea || borderArea || formerRevolutionaryBase || poorArea)
+
+theorem borderArea_receivesPriority (e r p : Bool) :
+    prioritySupport true e true r p = true := by
+  cases e <;> rfl
+
+example : prioritySupport true false false true false = true := by decide
+example : prioritySupport true false false false false = false := by decide
+```
+
+</details>
+
+> 第三十条　组织开展社会科学普及活动、兴办社会科学普及事业，可以依法获得资助和捐赠；鼓励和支持公民、法人和其他组织对社会科学普及事业进行捐赠；对捐赠款物用于社会科学普及事业或者投资建设社会科学普及场馆、设施的，依法享受有关优惠政策。
+> 任何单位和个人不得侵占、截留、克扣、挪用社会科学普及经费以及公民、法人和其他组织资助、捐赠用于社会科学普及事业的款物。
+
+[第 30 条 · 社会科学普及事业优惠 · 查看 Lean 形式化](广西壮族自治区社会科学普及条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社会科学普及事业优惠。捐赠款物用于社会科学普及事业或投资建设社会科学普及场馆、设施的，依法享受有关优惠。 -/
+def preferenceApplies (donationUsedForOutreach facilityConstructionInvestment otherLegalConditions : Bool) : Bool :=
+  (donationUsedForOutreach || facilityConstructionInvestment) && otherLegalConditions
+
+theorem facilityInvestment_meetsPurpose (d : Bool) :
+    preferenceApplies d true true = true := by
+  cases d <;> rfl
+
+example : preferenceApplies true false true = true := by decide
+example : preferenceApplies false false true = false := by decide
+```
+
+</details>
+
+> 第三十五条　自治区人民政府应当将社会科学普及成果纳入社会科学优秀成果奖评奖范围。
+> 社会科学普及工作者、志愿者等有关人员的社会科学普及著作、论文、调研报告、获得的社会科学普及工作奖励以及开展社会科学普及工作的其他业绩等社会科学普及成果，可以作为评定相应专业技术职称的重要依据。
+
+[第 35 条 · 职称评定中的社会科学普及成果 · 查看 Lean 形式化](广西壮族自治区社会科学普及条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职称评定中的社会科学普及成果。相关人员的著作、论文、调研报告、工作奖励和其他普及业绩可以作为评定相应专业技术职称的重要依据。 -/
+def maySupportProfessionalTitle
+    (eligibleParticipant correspondingTitle book paper researchReport award otherAchievement : Bool) : Bool :=
+  eligibleParticipant && correspondingTitle &&
+    (book || paper || researchReport || award || otherAchievement)
+
+theorem researchReport_maySupportTitle (b p a o : Bool) :
+    maySupportProfessionalTitle true true b p true a o = true := by
+  cases b <;> cases p <;> rfl
+
+example : maySupportProfessionalTitle true true false false false true false = true := by decide
+example : maySupportProfessionalTitle true false false false true false false = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127debd031d89)
+
+索引公布日 2011-07-29。
+
+> 第三条　各级人民政府应当将控制出生人口性别比失衡工作纳入人口发展规划，并对实施情况进行考核。
+
+[第 3 条 · 政府规划与考核 · 查看 Lean 形式化](广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府规划与考核。各级政府须将控制出生人口性别比失衡工作纳入人口发展规划，并考核实施情况。 -/
+def planningCompliant (included assessed : Bool) : Prop :=
+  (included && assessed) = true
+
+theorem planningRequiresAssessment (included assessed : Bool)
+    (compliant : planningCompliant included assessed) : assessed = true := by
+  cases included <;> cases assessed <;> simp_all [planningCompliant]
+
+example : planningCompliant true true := by unfold planningCompliant; decide
+example : ¬ planningCompliant true false := by unfold planningCompliant; decide
+example : ¬ planningCompliant false true := by unfold planningCompliant; decide
+```
+
+</details>
+
+> 第十九条　人口和计划生育、卫生、食品药品监督管理、工商等行政部门发现违反本规定的行为，应当按照各自的职责依法查处，并及时互相通报有关信息。
+
+[第 19 条 · 部门履职和信息通报 · 查看 Lean 形式化](广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部门履职和信息通报。有关行政部门发现违法行为后，须按职责依法查处，并及时互相通报信息。 -/
+def responseCompliant (coveredDepartment violationFound lawfullyHandled timelyNotice : Bool) : Prop :=
+  (coveredDepartment && violationFound) = true →
+    lawfullyHandled = true ∧ timelyNotice = true
+
+theorem missingNoticeFailsAfterDetection (lawfullyHandled : Bool) :
+    ¬ responseCompliant true true lawfullyHandled false := by
+  intro compliant
+  have missing := (compliant rfl).2
+  cases missing
+
+example : responseCompliant true true true true := by unfold responseCompliant; decide
+example : ¬ responseCompliant true true false true := by unfold responseCompliant; decide
+example : responseCompliant true false false false := by unfold responseCompliant; decide
+```
+
+</details>
+
+### [广西壮族自治区禁毒条例](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019023dfb7804030)
+
+索引公布日 2024-05-30，施行日 2024-08-01。
+
+> 第十九条　报社、杂志社、广播电台、电视台及电影院、互联网站、移动通信等单位，应当根据禁毒工作需要，免费刊登、播放禁毒公益广告和禁毒节目等，开展公益性禁毒宣传教育。
+> 图书馆、博物馆、科技馆、剧院、文化宫、少年宫、会展中心、体育馆等公共文化服务场所应当设置禁毒宣传设施，提供禁毒宣传教育读物。
+
+[第 19 条 · 公共文化服务场所的公益宣传义务 · 查看 Lean 形式化](广西壮族自治区禁毒条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共文化服务场所的公益宣传义务。公共文化服务场所须同时设置禁毒宣传设施并提供禁毒宣传教育读物。 -/
+def publicCultureVenueDuties (hasFacilities hasReadingMaterials : Bool) : Bool :=
+  hasFacilities && hasReadingMaterials
+
+theorem publicCultureVenueNeedsReadingMaterials (hasReadingMaterials : Bool)
+    (h : publicCultureVenueDuties true hasReadingMaterials = true) :
+    hasReadingMaterials = true := by
+  simpa [publicCultureVenueDuties] using h
+
+example : publicCultureVenueDuties true true = true := by decide
+example : publicCultureVenueDuties true false = false := by decide
+```
+
+</details>
+
+> 第二十条　教育行政部门应当将禁毒知识纳入教育、教学内容，开展师资培训，指导和督促学校落实毒品预防教学任务。
+> 学校应当开展毒品预防专题教育，落实禁毒知识教学计划、师资和课时，在日常教学等活动中加强禁毒主题教育；学校图书馆、阅览室应当配备禁毒知识读物；校园应当设立禁毒宣传教育基地（园地）或者禁毒宣传专栏。
+> 未成年人的父母或者其他监护人应当对未成年人进行毒品危害的教育，防止其吸食、注射毒品或者进行其他毒品违法犯罪活动。
+
+[第 20 条 · 校园禁毒宣传设施及图书馆、阅览室读物 · 查看 Lean 形式化](广西壮族自治区禁毒条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 校园禁毒宣传设施及图书馆、阅览室读物。校园须设禁毒宣传教育基地（园地）或宣传专栏，学校图书馆、阅览室须配备读物。 -/
+def schoolPublicityResources (libraryMaterials readingRoomMaterials educationSite publicityColumn : Bool) : Prop :=
+  libraryMaterials = true ∧ readingRoomMaterials = true ∧
+    (educationSite = true ∨ publicityColumn = true)
+
+theorem schoolNeedsPublicityColumnWithoutEducationSite (libraryMaterials readingRoomMaterials publicityColumn : Bool)
+    (h : schoolPublicityResources libraryMaterials readingRoomMaterials false publicityColumn) :
+    publicityColumn = true := by
+  simpa using h.2.2
+
+example : schoolPublicityResources true true false true := by simp [schoolPublicityResources]
+example : ¬ schoolPublicityResources true true false false := by simp [schoolPublicityResources]
+```
+
+</details>
+
+### [广西壮族自治区私营企业条例](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb0de3de85288)
+
+索引公布日 2019-07-25，施行日 2019-07-25。
+
+> 第十二条　私营企业的生产经营权益受法律保护，禁止任何组织和个人向私营企业摊派。
+> 对不出具财政部门统一印（监）制票据的收费和罚款，私营企业有权拒绝，并向有关行政主管部门举报。
+
+[第 12 条 · 收费、罚款未出具财政部门统一印（监）制票据 · 查看 Lean 形式化](广西壮族自治区私营企业条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收费、罚款未出具财政部门统一印（监）制票据。收费或罚款未出具该类票据时，私营企业可以拒绝并向有关行政主管部门举报。 -/
+inductive CollectionKind where
+  | charge | fine | other
+
+def refusalAndReportingAvailable (kind : CollectionKind)
+    (uniformFiscalTicketIssued : Bool) : Bool :=
+  match kind with
+  | .charge | .fine => !uniformFiscalTicketIssued
+  | .other => false
+
+theorem chargeWithoutTicketAllowsRefusalAndReport :
+    refusalAndReportingAvailable .charge false = true := by decide
+
+example : refusalAndReportingAvailable .fine false = true := by decide
+example : refusalAndReportingAvailable .fine true = false := by decide
+example : refusalAndReportingAvailable .other false = false := by decide
+```
+
+</details>
+
+> 第十八条　私营企业在生产经营活动中应当履行下列义务：
+> （一）依法纳税；
+> （二）依法履行合同；
+> （三）诚实守信、守法经营，对用户和消费者负责；
+> （四）建立健全和执行安全生产制度；
+> （五）改善劳动条件，保护员工合法权益；
+> （六）严格遵守国家规定的工时制度，按时足额支付员工劳动报酬；
+> （七）接受有关行政主管部门依法实施的监督管理；
+> （八）法律、法规规定的其他义务。
+
+[第 18 条 · 私营企业遵守工时制度并按时足额支付劳动报酬 · 查看 Lean 形式化](广西壮族自治区私营企业条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 私营企业遵守工时制度并按时足额支付劳动报酬。第六项要求遵守国家规定的工时制度、按时付款并足额付款。应付和实付金额按同一货币最小单位计。 -/
+def hoursAndPayCompliant (workHoursCompliant paidOnTime : Bool)
+    (due paid : Nat) : Bool :=
+  workHoursCompliant && paidOnTime && decide (due ≤ paid)
+
+theorem underpaymentFailsDespiteTimelyPayment (due paid : Nat)
+    (shortfall : paid < due) : hoursAndPayCompliant true true due paid = false := by
+  simp [hoursAndPayCompliant, Nat.not_le.mpr shortfall]
+
+example : hoursAndPayCompliant true true 300000 300000 = true := by decide
+example : hoursAndPayCompliant true true 300000 299999 = false := by decide
+example : hoursAndPayCompliant true false 300000 300000 = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区科学技术协会条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612857d8cf172a)
+
+索引公布日 2010-09-29。
+
+> 第十一条　科协可以接受国家机关或者有关部门的委托，推荐或者组织相关学科的专家、学者承担科学技术项目的论证、咨询，参与成果鉴定、自然灾害损失评估、技术标准制定与修改等事务。
+
+[第 11 条 · 受托推荐或组织专家参与列举事务 · 查看 Lean 形式化](广西壮族自治区科学技术协会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 受托推荐或组织专家参与列举事务。科协受国家机关或者有关部门委托，可以推荐或者组织相关学科专家、学者参加本条列举的科技事务。 -/
+inductive ScienceAffair where
+  | projectReview | consultation | appraisal | disasterLossAssessment
+  | standardDrafting | standardRevision | other
+  deriving DecidableEq
+
+def mayRecommendOrOrganize (agencyCommission departmentCommission relevant : Bool)
+    (affair : ScienceAffair) : Bool :=
+  (agencyCommission || departmentCommission) && relevant && decide (affair ≠ .other)
+
+theorem commissionedStandardsWorkPermitted (agency department : Bool)
+    (commission : (agency || department) = true) :
+    mayRecommendOrOrganize agency department true .standardDrafting = true ∧
+    mayRecommendOrOrganize agency department true .standardRevision = true := by
+  simp [mayRecommendOrOrganize, commission]
+
+example : mayRecommendOrOrganize false true true .consultation = true := by decide
+example : mayRecommendOrOrganize false false true .appraisal = false := by decide
+example : mayRecommendOrOrganize true false false .projectReview = false := by decide
+```
+
+</details>
+
+> 第十六条　县级以上科协的建立或者变更，须经同级科协代表大会讨论通过，并依法办理有关手续后，报上一级科协备案。
+
+[第 16 条 · 县级以上科协建立或变更的备案程序 · 查看 Lean 形式化](广西壮族自治区科学技术协会条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上科协建立或变更的备案程序。县级以上科协建立或者变更，应经同级科协代表大会讨论通过并依法办理有关手续后，再报上一级科协备案。 -/
+def readyToFileWithUpperAssociation (countyOrAbove establishmentOrChange
+    congressApproved proceduresCompleted : Bool) : Bool :=
+  countyOrAbove && establishmentOrChange && congressApproved && proceduresCompleted
+
+theorem filingReadinessRequiresProcedures (level change approval completed : Bool)
+    (h : readyToFileWithUpperAssociation level change approval completed = true) :
+    completed = true := by
+  have conditions : ((level = true ∧ change = true) ∧ approval = true) ∧ completed = true := by
+    simpa [readyToFileWithUpperAssociation, Bool.and_eq_true] using h
+  exact conditions.2
+
+example : readyToFileWithUpperAssociation true true true true = true := by decide
+example : readyToFileWithUpperAssociation true true true false = false := by decide
+example : readyToFileWithUpperAssociation true true false true = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区科学技术普及条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7ba9d16b2)
+
+索引公布日 2005-07-29。
+
+> 第十四条　科技馆、博物馆、群众艺术馆、文化馆（站）、图书馆（站）、青少年宫、动物园、植物园、自然保护区等各类公益场所和青少年科技教育基地，应当开展面向社会的科普活动。
+> 政府财政投资建设的科普场馆应当常年向公众开放，对青少年实行优惠或者免费开放。
+> 科研开发机构、高等院校和企业、科学类社会团体的实验室、科研设施或者陈列室，在不影响科研、教学和生产的前提下有组织地向社会开放，供公众参观学习。
+
+[第 14 条 · 第二款关于政府财政投资建设的科普场馆开放 · 查看 Lean 形式化](广西壮族自治区科学技术普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款关于政府财政投资建设的科普场馆开放。场馆需要常年向公众开放，并对青少年提供优惠或免费开放。 -/
+def publiclyFundedVenueOpeningCompliant
+    (openYearRound youthDiscount youthFree : Bool) : Bool :=
+  openYearRound && (youthDiscount || youthFree)
+
+theorem freeYouthAdmissionAloneInsufficient (youthDiscount : Bool) :
+    publiclyFundedVenueOpeningCompliant false youthDiscount true = false := by
+  rfl
+
+example : publiclyFundedVenueOpeningCompliant true true false = true := by decide
+example : publiclyFundedVenueOpeningCompliant true false true = true := by decide
+example : publiclyFundedVenueOpeningCompliant true false false = false := by decide
+```
+
+</details>
+
+> 第十六条　任何单位和个人不得非法侵占、破坏科普场馆、设施。
+> 由政府财政投资建设的科普场馆、设施不得擅自拆除或者改作商业经营以及其他非科普活动用途。确需拆除的，应当及时在原址重新建设。易址重建的，应当先建后拆或者拆建同时进行。重建的科普场馆、设施的规模和标准不得低于原有的规模和标准。
+
+[第 16 条 · 第二款关于政府财政投资建设的科普场馆、设施确需拆除后易址重建 · 查看 Lean 形式化](广西壮族自治区科学技术普及条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款关于政府财政投资建设的科普场馆、设施确需拆除后易址重建。先建后拆或拆建同时进行，且重建的规模和标准分别不低于原有水平。以三个命题表示该款的顺序、规模和标准要求。 -/
+inductive RelocationOrder where
+  | buildFirst
+  | concurrent
+  | demolishFirst
+
+def relocatedFacilityRebuildingCompliant
+    (order : RelocationOrder) (scalePreserved standardPreserved : Prop) : Prop :=
+  (order = .buildFirst ∨ order = .concurrent) ∧ scalePreserved ∧ standardPreserved
+
+theorem relocationAfterDemolitionFails (scale standard : Prop) :
+    ¬ relocatedFacilityRebuildingCompliant .demolishFirst scale standard := by
+  intro h
+  rcases h.1 with hOrder | hOrder <;> cases hOrder
+
+example : relocatedFacilityRebuildingCompliant .buildFirst True True :=
+  ⟨Or.inl rfl, trivial, trivial⟩
+example : relocatedFacilityRebuildingCompliant .concurrent True True :=
+  ⟨Or.inr rfl, trivial, trivial⟩
+example : ¬ relocatedFacilityRebuildingCompliant .concurrent True False := by
+  intro h
+  exact h.2.2
+```
+
+</details>
+
+### [广西壮族自治区科技创新条例](https://flk.npc.gov.cn/detail?id=ff80818181d823c50181eaeec8e906cf)
+
+索引公布日 2022-05-13，施行日 2022-07-01。
+
+> 第五十四条　县级以上人民政府应当支持企业与科学技术研究开发机构、高等院校合作建设科技成果转化中试研究基地，建立完善中试研究服务体系，加强科技成果中试、工程化和产业化开发应用，加快科技成果转化为现实生产力。
+> 对评估优秀的自治区级科技成果转化中试研究基地，自治区人民政府有关部门给予不低于五十万元的运行经费支持。
+
+[第 54 条 · 自治区级科技成果转化中试研究基地的运行经费支持 · 查看 Lean 形式化](广西壮族自治区科技创新条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治区级科技成果转化中试研究基地的运行经费支持。自治区级基地评估优秀时，自治区人民政府有关部门给予至少五十万元运行经费。金额单位为元。 -/
+def pilotBaseFundingMeetsMinimum (regionalBase excellentEvaluation : Bool) (fundingYuan : Nat) : Prop :=
+  regionalBase = true → excellentEvaluation = true → 500000 ≤ fundingYuan
+
+theorem excellent_pilot_base_minimum (fundingYuan : Nat) (belowMinimum : fundingYuan < 500000) :
+    ¬ pilotBaseFundingMeetsMinimum true true fundingYuan := by
+  intro meetsMinimum
+  exact Nat.not_le_of_gt belowMinimum (meetsMinimum rfl rfl)
+
+example : pilotBaseFundingMeetsMinimum true true 500000 := by
+  unfold pilotBaseFundingMeetsMinimum
+  decide
+
+example : ¬ pilotBaseFundingMeetsMinimum true true 499999 := by
+  exact excellent_pilot_base_minimum 499999 (by decide)
+```
+
+</details>
+
+> 第八十四条　县级以上人民政府科技、财政等部门应当简化科技创新项目申报和过程管理，精简项目申报要求，推行"里程碑式"考核，减少项目实施周期内各类评估、检查、抽查等活动。对同一项目同一年度的监督、检查、绩效评价等结果互通互认。
+
+[第 84 条 · 科技创新项目的监督、检查、绩效评价等结果 · 查看 Lean 形式化](广西壮族自治区科技创新条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科技创新项目的监督、检查、绩效评价等结果。同一项目同一年度的相关结果互通互认，项目及年度需同时相同。 -/
+def projectResultsRequireMutualRecognition (firstProject secondProject firstYear secondYear : Nat) : Bool :=
+  (firstProject == secondProject) && (firstYear == secondYear)
+
+theorem same_project_different_year (project firstYear secondYear : Nat)
+    (differentYears : firstYear ≠ secondYear) :
+    projectResultsRequireMutualRecognition project project firstYear secondYear = false := by
+  simp [projectResultsRequireMutualRecognition, differentYears]
+
+example : projectResultsRequireMutualRecognition 31 31 2026 2026 = true := by decide
+example : projectResultsRequireMutualRecognition 31 31 2025 2026 = false := by decide
+example : projectResultsRequireMutualRecognition 31 32 2026 2026 = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区税收保障条例](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ef59fabc83660)
+
+索引公布日 2024-03-28，施行日 2024-03-28。
+
+> 第二十二条　登记部门办理不动产和车船等权属登记，应当要求申请人提交合法的完税凭证或者减免税证明；未按规定提交的，依法不予办理。
+
+[第 22 条 · 办理不动产及车船等权属登记的税务凭证 · 查看 Lean 形式化](广西壮族自治区税收保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 办理不动产及车船等权属登记的税务凭证。申请人应提交合法完税凭证或减免税证明，未按规定提交的依法不予办理。 -/
+def ownershipTaxDocuments (validTaxReceipt validReliefCertificate : Bool) : Bool :=
+  validTaxReceipt || validReliefCertificate
+
+theorem taxDocumentAlternatives (certificate : Bool) :
+    ownershipTaxDocuments false certificate = certificate := rfl
+
+example : ownershipTaxDocuments false true = true := rfl
+example : ownershipTaxDocuments false false = false := rfl
+```
+
+</details>
+
+> 第二十四条　举办商业性演出、比赛、会展、商贸交流等活动的主办单位应当依法代征、代扣代缴税款，并自合同订立之日起十五日内将合同和收入分配方案等涉税信息报送活动举办地的主管税务机关。
+
+[第 24 条 · 商业性活动主办单位报送涉税信息的期限与收件机关 · 查看 Lean 形式化](广西壮族自治区税收保障条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 商业性活动主办单位报送涉税信息的期限与收件机关。报送合同、收入分配方案等涉税信息应在合同订立之日起十五日内，收件机关为活动举办地的主管税务机关。 -/
+def commercialEventReportComplies (elapsedDays : Nat) (correctAuthority : Bool) : Bool :=
+  decide (elapsedDays ≤ 15) && correctAuthority
+
+theorem reportingToWrongAuthorityFails (elapsedDays : Nat) :
+    commercialEventReportComplies elapsedDays false = false := by
+  simp [commercialEventReportComplies]
+
+example : commercialEventReportComplies 15 true = true := by decide
+example : commercialEventReportComplies 16 true = false := by decide
+```
+
+</details>
+
+### [广西壮族自治区精神卫生条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310192d5e02eca2bf7)
+
+索引公布日 2024-03-28，施行日 2024-07-01。
+
+> 第十二条　自治区人民政府应当推动全区心理健康服务平台建设，为社会公众提供心理咨询、心理援助等服务。设区的市应当设立二十四小时心理援助热线，心理援助热线号码应当向社会公布。
+> 各级人民政府和县级以上人民政府有关部门制定的突发事件应急预案，应当包括心理援助的内容。县级以上人民政府卫生健康部门应当建立突发事件心理危机干预专业队伍，并适时演练，根据需要及时开展心理危机干预工作。
+
+[第 12 条 · 第一款设区市热线 · 查看 Lean 形式化](广西壮族自治区精神卫生条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款设区市热线。设区的市应设立二十四小时心理援助热线，并将号码向社会公布。 -/
+def cityHotline (established : Prop) (dailyHours : Nat) (numberPublic : Prop) : Prop :=
+  established ∧ dailyHours = 24 ∧ numberPublic
+
+theorem cityHotline_iff (established numberPublic : Prop) (dailyHours : Nat) :
+    cityHotline established dailyHours numberPublic ↔
+      (established ∧ numberPublic) ∧ dailyHours = 24 := by
+  constructor
+  · rintro ⟨existsHotline, allDay, published⟩
+    exact ⟨⟨existsHotline, published⟩, allDay⟩
+  · rintro ⟨⟨existsHotline, published⟩, allDay⟩
+    exact ⟨existsHotline, allDay, published⟩
+
+example : cityHotline True 24 True := by unfold cityHotline; decide
+example : ¬ cityHotline True 23 True := by unfold cityHotline; decide
+example : ¬ cityHotline True 24 False := by unfold cityHotline; decide
+```
+
+</details>
+
+> 第三十七条　县级以上人民政府民政、卫生健康、医疗保障、教育、住房城乡建设、人力资源社会保障等部门应当按照各自职责对符合条件的精神障碍患者提供相应的社会救助。
+> 精神障碍患者合法权益受到侵害，符合司法救助条件的，公安机关、人民检察院、人民法院应当依法为其提供司法救助；符合法律援助条件的，法律援助机构应当依法为其提供法律援助。
+
+[第 37 条 · 第二款司法救助和法律援助 · 查看 Lean 形式化](广西壮族自治区精神卫生条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款司法救助和法律援助。精神障碍患者合法权益受侵害时，司法救助和法律援助分别依其条件由对应机关或机构提供。 -/
+def judicialReliefDue (rightsInfringed eligible : Prop) : Prop :=
+  rightsInfringed ∧ eligible
+
+def legalAidDue (rightsInfringed eligible : Prop) : Prop :=
+  rightsInfringed ∧ eligible
+
+theorem bothLegalSupports_iff (rightsInfringed reliefEligible aidEligible : Prop) :
+    judicialReliefDue rightsInfringed reliefEligible ∧ legalAidDue rightsInfringed aidEligible ↔
+      rightsInfringed ∧ reliefEligible ∧ aidEligible := by
+  constructor
+  · rintro ⟨⟨infringed, relief⟩, ⟨_, aid⟩⟩
+    exact ⟨infringed, relief, aid⟩
+  · rintro ⟨infringed, relief, aid⟩
+    exact ⟨⟨infringed, relief⟩, ⟨infringed, aid⟩⟩
+
+example : judicialReliefDue True True ∧ ¬ legalAidDue True False := by
+  unfold judicialReliefDue legalAidDue
+  decide
+example : ¬ judicialReliefDue False True ∧ ¬ legalAidDue False True := by
+  unfold judicialReliefDue legalAidDue
+  decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -5624,15 +7165,39 @@ example : ¬ accompanyingFineAllowed false 10000 := by
 | [广西壮族自治区巴马盘阳河流域生态环境保护条例](原文/广西壮族自治区巴马盘阳河流域生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7cb5516c3) | 71 | [23](广西壮族自治区巴马盘阳河流域生态环境保护条例.lean#L11) · [26](广西壮族自治区巴马盘阳河流域生态环境保护条例.lean#L28) |
 | [广西壮族自治区广播电视管理条例](原文/广西壮族自治区广播电视管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dd9d0b1c64) | 35 | [12](广西壮族自治区广播电视管理条例.lean#L11) · [15](广西壮族自治区广播电视管理条例.lean#L28) |
 | [广西壮族自治区建筑市场管理条例](原文/广西壮族自治区建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb523e50b224a) | 42 | [15](广西壮族自治区建筑市场管理条例.lean#L11) · [34](广西壮族自治区建筑市场管理条例.lean#L40) |
-| [广西壮族自治区乡村清洁条例](原文/广西壮族自治区乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dae31f19c3) | 45 | [第 4 条 · 义务](行为规范001.lean#L31) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 禁止](行为规范001.lean#L39) · [第 17 条 · 禁止行为](条文补录001.lean#L14) · [第 19 条 · 义务](行为规范001.lean#L43) · [第 21 条 · 义务](行为规范001.lean#L47) · [第 22 条 · 义务](行为规范001.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L55) · [第 26 条 · 义务](行为规范001.lean#L59) · [第 27 条 · 义务](行为规范001.lean#L63) · [第 31 条 · 义务](行为规范001.lean#L67) · [第 33 条 · 义务](行为规范001.lean#L71) · [第 34 条 · 义务](行为规范001.lean#L75) · [第 35 条 · 义务](行为规范001.lean#L79) · [第 36 条 · 义务](行为规范001.lean#L83) · [第 37 条 · 义务](行为规范001.lean#L87) · [第 39 条 · 罚款区间](数值规则.lean#L11) · [第 40 条 · 罚款区间](条文补录001.lean#L33) · [第 41 条 · 罚款区间](条文补录001.lean#L53) |
+| [广西壮族自治区建设工程勘察设计管理条例](原文/广西壮族自治区建设工程勘察设计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb50f14b020cd) | 37 | [8](广西壮族自治区建设工程勘察设计管理条例.lean#L11) · [16](广西壮族自治区建设工程勘察设计管理条例.lean#L26) · [25](广西壮族自治区建设工程勘察设计管理条例.lean#L47) |
+| [广西壮族自治区建设工程质量管理条例](原文/广西壮族自治区建设工程质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5424c0124ce) | 36 | [4](广西壮族自治区建设工程质量管理条例.lean#L11) · [22](广西壮族自治区建设工程质量管理条例.lean#L29) · [32](广西壮族自治区建设工程质量管理条例.lean#L48) |
+| [广西壮族自治区征兵工作条例](原文/广西壮族自治区征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0096fd437b00) | 29 | [23](广西壮族自治区征兵工作条例.lean#L11) · [28](广西壮族自治区征兵工作条例.lean#L27) |
+| [广西壮族自治区技术市场管理条例](原文/广西壮族自治区技术市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193d3e267312ab3) | 45 | [13](广西壮族自治区技术市场管理条例.lean#L11) · [18](广西壮族自治区技术市场管理条例.lean#L31) · [21](广西壮族自治区技术市场管理条例.lean#L51) |
+| [广西壮族自治区抗旱条例](原文/广西壮族自治区抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829206f6bf3) | 30 | [6](广西壮族自治区抗旱条例.lean#L11) · [24](广西壮族自治区抗旱条例.lean#L34) |
+| [广西壮族自治区收据管理办法](原文/广西壮族自治区收据管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b0746172037db) | 32 | [9](广西壮族自治区收据管理办法.lean#L11) · [20](广西壮族自治区收据管理办法.lean#L29) |
+| [广西壮族自治区政府非税收入管理条例](原文/广西壮族自治区政府非税收入管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128493bb10838) | 30 | [18](广西壮族自治区政府非税收入管理条例.lean#L11) · [26](广西壮族自治区政府非税收入管理条例.lean#L30) |
+| [广西壮族自治区文明行为促进条例](原文/广西壮族自治区文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016ccbe0b2a511c2) | 74 | [67](广西壮族自治区文明行为促进条例.lean#L11) · [72](广西壮族自治区文明行为促进条例.lean#L30) |
+| [广西壮族自治区文物保护条例](原文/广西壮族自治区文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb612cc913605) | 43 | [23](广西壮族自治区文物保护条例.lean#L11) · [26](广西壮族自治区文物保护条例.lean#L28) |
+| [广西壮族自治区新型墙体材料促进条例](原文/广西壮族自治区新型墙体材料促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d3e268bc4718) | 29 | [12](广西壮族自治区新型墙体材料促进条例.lean#L11) · [21](广西壮族自治区新型墙体材料促进条例.lean#L27) |
+| [广西壮族自治区旅游条例](原文/广西壮族自治区旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284bd0dd0aa4) | 62 | [10](广西壮族自治区旅游条例.lean#L11) · [41](广西壮族自治区旅游条例.lean#L30) |
+| [广西壮族自治区无居民海岛保护条例](原文/广西壮族自治区无居民海岛保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127df81ad1e61) | 40 | [8](广西壮族自治区无居民海岛保护条例.lean#L11) · [14](广西壮族自治区无居民海岛保护条例.lean#L30) |
+| [广西壮族自治区矿产资源管理条例](原文/广西壮族自治区矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5ad28a72cab) | 47 | [16](广西壮族自治区矿产资源管理条例.lean#L11) · [26](广西壮族自治区矿产资源管理条例.lean#L41) · [28](广西壮族自治区矿产资源管理条例.lean#L72) |
+| [广西壮族自治区社会保障卡居民服务一卡通条例](原文/广西壮族自治区社会保障卡居民服务一卡通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199855afd0199933e54721edf) | 24 | [8](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L11) · [17](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L31) · [23](广西壮族自治区社会保障卡居民服务一卡通条例.lean#L49) |
+| [广西壮族自治区社会治安综合治理条例](原文/广西壮族自治区社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612854d12c1443) | 43 | [28](广西壮族自治区社会治安综合治理条例.lean#L11) · [37](广西壮族自治区社会治安综合治理条例.lean#L33) |
+| [广西壮族自治区社会科学普及条例](原文/广西壮族自治区社会科学普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282c80776f9c) | 40 | [26](广西壮族自治区社会科学普及条例.lean#L11) · [30](广西壮族自治区社会科学普及条例.lean#L27) · [35](广西壮族自治区社会科学普及条例.lean#L43) |
+| [广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定](原文/广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127debd031d89) | 30 | [3](广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.lean#L11) · [19](广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.lean#L27) |
+| [广西壮族自治区禁毒条例](原文/广西壮族自治区禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019023dfb7804030) | 72 | [19](广西壮族自治区禁毒条例.lean#L11) · [20](广西壮族自治区禁毒条例.lean#L28) |
+| [广西壮族自治区私营企业条例](原文/广西壮族自治区私营企业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb0de3de85288) | 28 | [12](广西壮族自治区私营企业条例.lean#L11) · [18](广西壮族自治区私营企业条例.lean#L33) |
+| [广西壮族自治区科学技术协会条例](原文/广西壮族自治区科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612857d8cf172a) | 22 | [11](广西壮族自治区科学技术协会条例.lean#L11) · [16](广西壮族自治区科学技术协会条例.lean#L35) |
+| [广西壮族自治区科学技术普及条例](原文/广西壮族自治区科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7ba9d16b2) | 26 | [14](广西壮族自治区科学技术普及条例.lean#L11) · [16](广西壮族自治区科学技术普及条例.lean#L30) |
+| [广西壮族自治区科技创新条例](原文/广西壮族自治区科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d823c50181eaeec8e906cf) | 90 | [54](广西壮族自治区科技创新条例.lean#L11) · [84](广西壮族自治区科技创新条例.lean#L32) |
+| [广西壮族自治区税收保障条例](原文/广西壮族自治区税收保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ef59fabc83660) | 41 | [22](广西壮族自治区税收保障条例.lean#L11) · [24](广西壮族自治区税收保障条例.lean#L25) |
+| [广西壮族自治区精神卫生条例](原文/广西壮族自治区精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192d5e02eca2bf7) | 46 | [12](广西壮族自治区精神卫生条例.lean#L11) · [37](广西壮族自治区精神卫生条例.lean#L33) |
+| [广西壮族自治区乡村清洁条例](原文/广西壮族自治区乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dae31f19c3) | 45 | [第 4 条 · 义务](行为规范001.lean#L31) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 禁止](行为规范001.lean#L39) · [第 17 条 · 禁止行为](条文补录001.lean#L14) · [第 18 条 · 分句条件义务](条文补录601.lean#L14) · [第 19 条 · 义务](行为规范001.lean#L43) · [第 21 条 · 义务](行为规范001.lean#L47) · [第 22 条 · 义务](行为规范001.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L55) · [第 26 条 · 义务](行为规范001.lean#L59) · [第 27 条 · 义务](行为规范001.lean#L63) · [第 31 条 · 义务](行为规范001.lean#L67) · [第 33 条 · 义务](行为规范001.lean#L71) · [第 34 条 · 义务](行为规范001.lean#L75) · [第 35 条 · 义务](行为规范001.lean#L79) · [第 36 条 · 义务](行为规范001.lean#L83) · [第 37 条 · 义务](行为规范001.lean#L87) · [第 39 条 · 罚款区间](数值规则.lean#L11) · [第 40 条 · 罚款区间](条文补录001.lean#L33) · [第 41 条 · 罚款区间](条文补录001.lean#L53) |
 | [广西壮族自治区人民代表大会议事规则](原文/广西壮族自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ef63f8ef54791) | 72 | [第 7 条 · 比例下限](条文补录101.lean#L13) · [第 15 条 · 过半数](条文补录101.lean#L26) · [第 20 条 · 义务](行为规范001.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L16) · [第 48 条 · 条件义务](条文补录401.lean#L15) · [第 54 条 · 条件义务](条文补录401.lean#L28) · [第 60 条 · 条件义务](条文补录401.lean#L41) · [第 61 条 · 义务](行为规范001.lean#L20) · [第 62 条 · 义务](行为规范001.lean#L24) · [第 66 条 · 过半数](条文补录101.lean#L41) |
 | [广西壮族自治区平陆运河保护与管理条例](原文/广西壮族自治区平陆运河保护与管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601949205af0622a2) | 32 | [第 8 条 · 义务](行为规范001.lean#L94) · [第 9 条 · 义务](行为规范001.lean#L98) · [第 10 条 · 义务](行为规范001.lean#L102) · [第 16 条 · 条件义务](条文补录401.lean#L54) · [第 17 条 · 条件禁止](条文补录401.lean#L67) · [第 18 条 · 义务](行为规范001.lean#L106) · [第 19 条 · 义务](行为规范001.lean#L110) · [第 20 条 · 义务](行为规范001.lean#L114) · [第 24 条 · 义务](行为规范001.lean#L118) · [第 30 条 · 罚款区间](数值规则.lean#L24) · [第 31 条 · 罚款区间](条文补录001.lean#L66) · [第 32 条 · 施行日](条文补录001.lean#L81) |
-| [广西壮族自治区水污染防治条例](原文/广西壮族自治区水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101707bd50bdb0699) | 88 | [第 8 条 · 义务](行为规范001.lean#L125) · [第 9 条 · 义务](行为规范001.lean#L129) · [第 14 条 · 条件禁止](条文补录401.lean#L80) · [第 18 条 · 数量下限](条文补录101.lean#L55) · [第 19 条 · 义务](行为规范001.lean#L133) · [第 22 条 · 义务](行为规范001.lean#L137) · [第 26 条 · 义务](行为规范001.lean#L141) · [第 30 条 · 义务](行为规范001.lean#L145) · [第 31 条 · 义务](行为规范001.lean#L149) · [第 35 条 · 义务](行为规范001.lean#L153) · [第 37 条 · 义务](行为规范001.lean#L157) · [第 39 条 · 义务](行为规范001.lean#L161) · [第 41 条 · 义务](行为规范001.lean#L165) · [第 42 条 · 义务](行为规范001.lean#L169) · [第 48 条 · 义务](行为规范001.lean#L173) · [第 49 条 · 义务](行为规范001.lean#L177) · [第 50 条 · 义务](行为规范001.lean#L181) · [第 52 条 · 义务](行为规范001.lean#L185) · [第 53 条 · 禁止](行为规范001.lean#L189) · [第 54 条 · 义务](行为规范001.lean#L193) · [第 63 条 · 义务](行为规范001.lean#L197) · [第 69 条 · 义务](行为规范001.lean#L201) · [第 70 条 · 义务](行为规范001.lean#L205) · [第 71 条 · 条件义务](条文补录401.lean#L93) · [第 73 条 · 罚款区间](条文补录001.lean#L94) · [第 74 条 · 罚款区间](条文补录001.lean#L107) · [第 75 条 · 罚款区间](条文补录001.lean#L120) · [第 76 条 · 罚款区间](条文补录001.lean#L133) · [第 77 条 · 罚款区间](条文补录001.lean#L146) · [第 78 条 · 罚款区间](条文补录001.lean#L162) · [第 79 条 · 罚款区间](数值规则.lean#L37) · [第 80 条 · 罚款区间](条文补录001.lean#L178) · [第 81 条 · 罚款区间](条文补录001.lean#L191) · [第 82 条 · 罚款区间](条文补录001.lean#L204) · [第 83 条 · 罚款区间](条文补录001.lean#L217) · [第 84 条 · 罚款区间](条文补录001.lean#L230) · [第 86 条 · 任一情形](条文补录001.lean#L243) |
-| [广西壮族自治区生态文明建设促进条例](原文/广西壮族自治区生态文明建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d7833878f1705) | 70 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 4 条 · 义务](行为规范001.lean#L212) · [第 7 条 · 义务](行为规范001.lean#L216) · [第 14 条 · 义务](行为规范001.lean#L220) · [第 15 条 · 义务](行为规范001.lean#L224) · [第 16 条 · 义务](行为规范001.lean#L228) · [第 17 条 · 义务](行为规范001.lean#L232) · [第 18 条 · 义务](行为规范001.lean#L236) · [第 19 条 · 义务](行为规范001.lean#L240) · [第 20 条 · 义务](行为规范001.lean#L244) · [第 21 条 · 义务](行为规范001.lean#L248) · [第 22 条 · 义务](行为规范001.lean#L252) · [第 25 条 · 义务](行为规范001.lean#L256) · [第 26 条 · 义务](行为规范001.lean#L260) · [第 28 条 · 义务](行为规范001.lean#L264) · [第 29 条 · 义务](行为规范001.lean#L268) · [第 30 条 · 义务](行为规范001.lean#L272) · [第 32 条 · 义务](行为规范001.lean#L276) · [第 34 条 · 义务](行为规范001.lean#L280) · [第 35 条 · 义务](行为规范001.lean#L284) · [第 38 条 · 义务](行为规范001.lean#L288) · [第 39 条 · 义务](行为规范001.lean#L292) · [第 40 条 · 义务](行为规范001.lean#L296) · [第 42 条 · 义务](行为规范001.lean#L300) · [第 43 条 · 义务](行为规范001.lean#L304) · [第 44 条 · 义务](行为规范001.lean#L308) · [第 47 条 · 义务](行为规范001.lean#L312) · [第 48 条 · 义务](行为规范001.lean#L316) · [第 49 条 · 义务](行为规范001.lean#L320) · [第 52 条 · 义务](行为规范001.lean#L324) · [第 54 条 · 义务](行为规范001.lean#L328) · [第 55 条 · 义务](行为规范001.lean#L332) · [第 56 条 · 义务](行为规范001.lean#L336) · [第 57 条 · 义务](行为规范001.lean#L340) · [第 58 条 · 义务](行为规范001.lean#L344) · [第 59 条 · 义务](行为规范001.lean#L348) · [第 60 条 · 义务](行为规范001.lean#L352) · [第 61 条 · 义务](行为规范001.lean#L356) · [第 67 条 · 罚款区间](数值规则.lean#L50) · [第 68 条 · 罚款区间](条文补录001.lean#L266) · [第 70 条 · 施行日](条文补录001.lean#L281) |
+| [广西壮族自治区水污染防治条例](原文/广西壮族自治区水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101707bd50bdb0699) | 88 | [第 8 条 · 义务](行为规范001.lean#L125) · [第 9 条 · 义务](行为规范001.lean#L129) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 14 条 · 条件禁止](条文补录401.lean#L80) · [第 18 条 · 数量下限](条文补录101.lean#L55) · [第 19 条 · 义务](行为规范001.lean#L133) · [第 22 条 · 义务](行为规范001.lean#L137) · [第 24 条 · 分句条件义务](条文补录601.lean#L40) · [第 26 条 · 义务](行为规范001.lean#L141) · [第 30 条 · 义务](行为规范001.lean#L145) · [第 31 条 · 义务](行为规范001.lean#L149) · [第 35 条 · 义务](行为规范001.lean#L153) · [第 37 条 · 义务](行为规范001.lean#L157) · [第 39 条 · 义务](行为规范001.lean#L161) · [第 41 条 · 义务](行为规范001.lean#L165) · [第 42 条 · 义务](行为规范001.lean#L169) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 48 条 · 义务](行为规范001.lean#L173) · [第 49 条 · 义务](行为规范001.lean#L177) · [第 50 条 · 义务](行为规范001.lean#L181) · [第 52 条 · 义务](行为规范001.lean#L185) · [第 53 条 · 禁止](行为规范001.lean#L189) · [第 54 条 · 义务](行为规范001.lean#L193) · [第 57 条 · 分句条件义务](条文补录601.lean#L66) · [第 63 条 · 义务](行为规范001.lean#L197) · [第 66 条 · 分句条件义务](条文补录601.lean#L79) · [第 69 条 · 义务](行为规范001.lean#L201) · [第 70 条 · 义务](行为规范001.lean#L205) · [第 71 条 · 条件义务](条文补录401.lean#L93) · [第 73 条 · 罚款区间](条文补录001.lean#L94) · [第 74 条 · 罚款区间](条文补录001.lean#L107) · [第 75 条 · 罚款区间](条文补录001.lean#L120) · [第 76 条 · 罚款区间](条文补录001.lean#L133) · [第 77 条 · 罚款区间](条文补录001.lean#L146) · [第 78 条 · 罚款区间](条文补录001.lean#L162) · [第 79 条 · 罚款区间](数值规则.lean#L37) · [第 80 条 · 罚款区间](条文补录001.lean#L178) · [第 81 条 · 罚款区间](条文补录001.lean#L191) · [第 82 条 · 罚款区间](条文补录001.lean#L204) · [第 83 条 · 罚款区间](条文补录001.lean#L217) · [第 84 条 · 罚款区间](条文补录001.lean#L230) · [第 86 条 · 任一情形](条文补录001.lean#L243) |
+| [广西壮族自治区生态文明建设促进条例](原文/广西壮族自治区生态文明建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d7833878f1705) | 70 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 4 条 · 义务](行为规范001.lean#L212) · [第 7 条 · 义务](行为规范001.lean#L216) · [第 14 条 · 义务](行为规范001.lean#L220) · [第 15 条 · 义务](行为规范001.lean#L224) · [第 16 条 · 义务](行为规范001.lean#L228) · [第 17 条 · 义务](行为规范001.lean#L232) · [第 18 条 · 义务](行为规范001.lean#L236) · [第 19 条 · 义务](行为规范001.lean#L240) · [第 20 条 · 义务](行为规范001.lean#L244) · [第 21 条 · 义务](行为规范001.lean#L248) · [第 22 条 · 义务](行为规范001.lean#L252) · [第 25 条 · 义务](行为规范001.lean#L256) · [第 26 条 · 义务](行为规范001.lean#L260) · [第 28 条 · 义务](行为规范001.lean#L264) · [第 29 条 · 义务](行为规范001.lean#L268) · [第 30 条 · 义务](行为规范001.lean#L272) · [第 32 条 · 义务](行为规范001.lean#L276) · [第 34 条 · 义务](行为规范001.lean#L280) · [第 35 条 · 义务](行为规范001.lean#L284) · [第 37 条 · 两项禁止](条文补录601.lean#L92) · [第 38 条 · 义务](行为规范001.lean#L288) · [第 39 条 · 义务](行为规范001.lean#L292) · [第 40 条 · 义务](行为规范001.lean#L296) · [第 42 条 · 义务](行为规范001.lean#L300) · [第 43 条 · 义务](行为规范001.lean#L304) · [第 44 条 · 义务](行为规范001.lean#L308) · [第 47 条 · 义务](行为规范001.lean#L312) · [第 48 条 · 义务](行为规范001.lean#L316) · [第 49 条 · 义务](行为规范001.lean#L320) · [第 52 条 · 义务](行为规范001.lean#L324) · [第 54 条 · 义务](行为规范001.lean#L328) · [第 55 条 · 义务](行为规范001.lean#L332) · [第 56 条 · 义务](行为规范001.lean#L336) · [第 57 条 · 义务](行为规范001.lean#L340) · [第 58 条 · 义务](行为规范001.lean#L344) · [第 59 条 · 义务](行为规范001.lean#L348) · [第 60 条 · 义务](行为规范001.lean#L352) · [第 61 条 · 义务](行为规范001.lean#L356) · [第 67 条 · 罚款区间](数值规则.lean#L50) · [第 68 条 · 罚款区间](条文补录001.lean#L266) · [第 70 条 · 施行日](条文补录001.lean#L281) |
 | [广西壮族自治区立法条例](原文/广西壮族自治区立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101943ec144a45ae8) | 93 | [第 28 条 · 过半数](条文补录101.lean#L66) · [第 32 条 · 条件义务](条文补录401.lean#L106) · [第 41 条 · 数量下限](条文补录101.lean#L79) · [第 48 条 · 过半数](条文补录101.lean#L90) · [第 55 条 · 过半数](条文补录101.lean#L105) · [第 59 条 · 阶段义务](条文补录501.lean#L15) · [第 64 条 · 过半数](条文补录101.lean#L119) · [第 70 条 · 过半数](条文补录101.lean#L134) · [第 72 条 · 日数余量](条文补录001.lean#L294) · [第 74 条 · 期限余量](数值规则.lean#L63) · [第 75 条 · 日数余量](条文补录001.lean#L307) · [第 82 条 · 条件义务](条文补录401.lean#L119) · [第 85 条 · 条件义务](条文补录401.lean#L132) |
 | [广西壮族自治区粮食安全保障条例](原文/广西壮族自治区粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c552788655fc6) | 38 | [第 3 条 · 义务](行为规范001.lean#L363) · [第 7 条 · 义务](行为规范001.lean#L367) · [第 10 条 · 义务](行为规范001.lean#L371) · [第 11 条 · 义务](行为规范001.lean#L375) · [第 12 条 · 义务](行为规范001.lean#L379) · [第 13 条 · 义务](行为规范001.lean#L383) · [第 14 条 · 义务](行为规范001.lean#L387) · [第 15 条 · 义务](行为规范001.lean#L391) · [第 16 条 · 义务](行为规范001.lean#L395) · [第 20 条 · 义务](行为规范001.lean#L399) · [第 26 条 · 义务](行为规范001.lean#L403) · [第 27 条 · 期限余量](数值规则.lean#L76) · [第 28 条 · 义务](行为规范001.lean#L407) · [第 30 条 · 义务](行为规范001.lean#L411) · [第 32 条 · 义务](行为规范001.lean#L415) · [第 36 条 · 罚款区间](条文补录001.lean#L321) · [第 37 条 · 罚款区间](条文补录001.lean#L334) · [第 38 条 · 施行日](条文补录001.lean#L347) |
-| [广西壮族自治区食品安全条例](原文/广西壮族自治区食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96904f8e501690df7db4d02ff) | 87 | [第 6 条 · 义务](行为规范001.lean#L422) · [第 9 条 · 义务](行为规范001.lean#L426) · [第 10 条 · 义务](行为规范001.lean#L430) · [第 11 条 · 义务](行为规范001.lean#L434) · [第 16 条 · 义务](行为规范001.lean#L438) · [第 23 条 · 分项义务](条文补录301.lean#L31) · [第 24 条 · 义务](行为规范001.lean#L442) · [第 25 条 · 分项义务](条文补录301.lean#L51) · [第 27 条 · 义务](行为规范001.lean#L446) · [第 28 条 · 条件义务](条文补录401.lean#L145) · [第 29 条 · 义务](行为规范001.lean#L450) · [第 30 条 · 条件义务](条文补录401.lean#L158) · [第 31 条 · 分项义务](条文补录301.lean#L71) · [第 32 条 · 分项义务](条文补录301.lean#L90) · [第 33 条 · 分项义务](条文补录301.lean#L107) · [第 35 条 · 分项义务](条文补录301.lean#L127) · [第 36 条 · 分项义务](条文补录301.lean#L147) · [第 37 条 · 义务](行为规范001.lean#L454) · [第 39 条 · 义务](行为规范001.lean#L458) · [第 40 条 · 义务](行为规范001.lean#L462) · [第 41 条 · 条件义务](条文补录401.lean#L171) · [第 43 条 · 期限余量](数值规则.lean#L92) · [第 44 条 · 义务](行为规范001.lean#L466) · [第 45 条 · 分项义务](条文补录301.lean#L167) · [第 46 条 · 分项义务](条文补录301.lean#L186) · [第 47 条 · 禁止](行为规范001.lean#L470) · [第 50 条 · 分项义务](条文补录301.lean#L208) · [第 53 条 · 义务](行为规范001.lean#L474) · [第 57 条 · 义务](行为规范001.lean#L478) · [第 60 条 · 列举情形之一](条文补录301.lean#L231) · [第 65 条 · 工作日数余量](条文补录001.lean#L360) · [第 67 条 · 罚款区间](条文补录001.lean#L375) · [第 68 条 · 罚款区间](条文补录001.lean#L393) · [第 69 条 · 罚款区间](条文补录001.lean#L415) · [第 70 条 · 罚款区间](条文补录001.lean#L430) · [第 71 条 · 罚款上限](条文补录101.lean#L147) · [第 72 条 · 罚款区间](条文补录001.lean#L444) · [第 73 条 · 罚款区间](条文补录001.lean#L457) · [第 74 条 · 罚款区间](条文补录001.lean#L471) · [第 75 条 · 罚款区间](条文补录001.lean#L489) · [第 76 条 · 罚款区间](条文补录001.lean#L503) · [第 77 条 · 罚款区间](条文补录001.lean#L518) · [第 78 条 · 罚款区间](条文补录001.lean#L531) · [第 79 条 · 罚款区间](条文补录001.lean#L548) · [第 80 条 · 罚款区间](条文补录001.lean#L563) · [第 81 条 · 罚款区间](条文补录001.lean#L576) · [第 82 条 · 罚款区间](条文补录001.lean#L590) · [第 83 条 · 罚款区间](条文补录001.lean#L603) |
-| [广西壮族自治区饮用水水源保护条例](原文/广西壮族自治区饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e210f120fd) | 61 | [第 2 条 · 地域和事项](条文补录301.lean#L252) · [第 8 条 · 义务](行为规范001.lean#L485) · [第 9 条 · 义务](行为规范001.lean#L489) · [第 11 条 · 义务](行为规范001.lean#L493) · [第 20 条 · 义务](行为规范001.lean#L497) · [第 25 条 · 分项禁止](条文补录301.lean#L268) · [第 26 条 · 禁止行为](条文补录001.lean#L616) · [第 27 条 · 禁止行为](条文补录001.lean#L634) · [第 28 条 · 禁止行为](条文补录001.lean#L650) · [第 29 条 · 禁止行为](条文补录001.lean#L665) · [第 30 条 · 条件义务](条文补录401.lean#L184) · [第 32 条 · 义务](行为规范001.lean#L501) · [第 33 条 · 义务](行为规范001.lean#L505) · [第 35 条 · 义务](行为规范001.lean#L509) · [第 36 条 · 义务](行为规范001.lean#L513) · [第 37 条 · 义务](行为规范001.lean#L517) · [第 38 条 · 义务](行为规范001.lean#L521) · [第 40 条 · 义务](行为规范001.lean#L525) · [第 41 条 · 义务](行为规范001.lean#L529) · [第 42 条 · 义务](行为规范001.lean#L533) · [第 43 条 · 并列义务](条文补录401.lean#L197) · [第 45 条 · 义务](行为规范001.lean#L537) · [第 48 条 · 义务](行为规范001.lean#L541) · [第 49 条 · 条件义务](条文补录401.lean#L210) · [第 52 条 · 罚款区间](条文补录001.lean#L688) · [第 53 条 · 罚款区间](条文补录001.lean#L701) · [第 54 条 · 任一情形](条文补录001.lean#L714) · [第 55 条 · 任一情形](条文补录001.lean#L731) · [第 57 条 · 罚款区间](数值规则.lean#L107) · [第 61 条 · 施行日](条文补录001.lean#L746) |
+| [广西壮族自治区食品安全条例](原文/广西壮族自治区食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96904f8e501690df7db4d02ff) | 87 | [第 6 条 · 义务](行为规范001.lean#L422) · [第 9 条 · 义务](行为规范001.lean#L426) · [第 10 条 · 义务](行为规范001.lean#L430) · [第 11 条 · 义务](行为规范001.lean#L434) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 14 条 · 分句条件义务](条文补录601.lean#L118) · [第 16 条 · 义务](行为规范001.lean#L438) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 23 条 · 分项义务](条文补录301.lean#L31) · [第 24 条 · 义务](行为规范001.lean#L442) · [第 25 条 · 分项义务](条文补录301.lean#L51) · [第 27 条 · 义务](行为规范001.lean#L446) · [第 28 条 · 条件义务](条文补录401.lean#L145) · [第 29 条 · 义务](行为规范001.lean#L450) · [第 30 条 · 条件义务](条文补录401.lean#L158) · [第 31 条 · 分项义务](条文补录301.lean#L71) · [第 32 条 · 分项义务](条文补录301.lean#L90) · [第 33 条 · 分项义务](条文补录301.lean#L107) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 35 条 · 分项义务](条文补录301.lean#L127) · [第 36 条 · 分项义务](条文补录301.lean#L147) · [第 37 条 · 义务](行为规范001.lean#L454) · [第 39 条 · 义务](行为规范001.lean#L458) · [第 40 条 · 义务](行为规范001.lean#L462) · [第 41 条 · 条件义务](条文补录401.lean#L171) · [第 43 条 · 期限余量](数值规则.lean#L92) · [第 44 条 · 义务](行为规范001.lean#L466) · [第 45 条 · 分项义务](条文补录301.lean#L167) · [第 46 条 · 分项义务](条文补录301.lean#L186) · [第 47 条 · 禁止](行为规范001.lean#L470) · [第 50 条 · 分项义务](条文补录301.lean#L208) · [第 53 条 · 义务](行为规范001.lean#L474) · [第 57 条 · 义务](行为规范001.lean#L478) · [第 60 条 · 列举情形之一](条文补录301.lean#L231) · [第 65 条 · 工作日数余量](条文补录001.lean#L360) · [第 67 条 · 罚款区间](条文补录001.lean#L375) · [第 68 条 · 罚款区间](条文补录001.lean#L393) · [第 69 条 · 罚款区间](条文补录001.lean#L415) · [第 70 条 · 罚款区间](条文补录001.lean#L430) · [第 71 条 · 罚款上限](条文补录101.lean#L147) · [第 72 条 · 罚款区间](条文补录001.lean#L444) · [第 73 条 · 罚款区间](条文补录001.lean#L457) · [第 74 条 · 罚款区间](条文补录001.lean#L471) · [第 75 条 · 罚款区间](条文补录001.lean#L489) · [第 76 条 · 罚款区间](条文补录001.lean#L503) · [第 77 条 · 罚款区间](条文补录001.lean#L518) · [第 78 条 · 罚款区间](条文补录001.lean#L531) · [第 79 条 · 罚款区间](条文补录001.lean#L548) · [第 80 条 · 罚款区间](条文补录001.lean#L563) · [第 81 条 · 罚款区间](条文补录001.lean#L576) · [第 82 条 · 罚款区间](条文补录001.lean#L590) · [第 83 条 · 罚款区间](条文补录001.lean#L603) |
+| [广西壮族自治区饮用水水源保护条例](原文/广西壮族自治区饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e210f120fd) | 61 | [第 2 条 · 地域和事项](条文补录301.lean#L252) · [第 8 条 · 义务](行为规范001.lean#L485) · [第 9 条 · 义务](行为规范001.lean#L489) · [第 11 条 · 义务](行为规范001.lean#L493) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 20 条 · 义务](行为规范001.lean#L497) · [第 25 条 · 分项禁止](条文补录301.lean#L268) · [第 26 条 · 禁止行为](条文补录001.lean#L616) · [第 27 条 · 禁止行为](条文补录001.lean#L634) · [第 28 条 · 禁止行为](条文补录001.lean#L650) · [第 29 条 · 禁止行为](条文补录001.lean#L665) · [第 30 条 · 条件义务](条文补录401.lean#L184) · [第 32 条 · 义务](行为规范001.lean#L501) · [第 33 条 · 义务](行为规范001.lean#L505) · [第 35 条 · 义务](行为规范001.lean#L509) · [第 36 条 · 义务](行为规范001.lean#L513) · [第 37 条 · 义务](行为规范001.lean#L517) · [第 38 条 · 义务](行为规范001.lean#L521) · [第 40 条 · 义务](行为规范001.lean#L525) · [第 41 条 · 义务](行为规范001.lean#L529) · [第 42 条 · 义务](行为规范001.lean#L533) · [第 43 条 · 并列义务](条文补录401.lean#L197) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 45 条 · 义务](行为规范001.lean#L537) · [第 47 条 · 义务与禁止](条文补录601.lean#L183) · [第 48 条 · 义务](行为规范001.lean#L541) · [第 49 条 · 条件义务](条文补录401.lean#L210) · [第 52 条 · 罚款区间](条文补录001.lean#L688) · [第 53 条 · 罚款区间](条文补录001.lean#L701) · [第 54 条 · 任一情形](条文补录001.lean#L714) · [第 55 条 · 任一情形](条文补录001.lean#L731) · [第 57 条 · 罚款区间](数值规则.lean#L107) · [第 61 条 · 施行日](条文补录001.lean#L746) |
 | [广西壮族自治区乡村振兴促进条例](原文/广西壮族自治区乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180adcdb90180bad7482129d3) | 87 | — |
 | [广西壮族自治区乡村规划建设管理条例](原文/广西壮族自治区乡村规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c13af11f2dcb) | 66 | — |
 | [广西壮族自治区优化营商环境条例](原文/广西壮族自治区优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172b7a725ac018e) | 76 | — |
@@ -5643,22 +7208,10 @@ example : ¬ accompanyingFineAllowed false 10000 := by
 | [广西壮族自治区城市管理综合执法条例](原文/广西壮族自治区城市管理综合执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b9fa115017ba0b8e5d45078) | 47 | — |
 | [广西壮族自治区大气污染防治条例](原文/广西壮族自治区大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c131aeb02d51) | 待核 | — |
 | [广西壮族自治区少数民族语言文字工作条例](原文/广西壮族自治区少数民族语言文字工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0164e93030390818) | 待核 | — |
-| [广西壮族自治区建设工程勘察设计管理条例](原文/广西壮族自治区建设工程勘察设计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb50f14b020cd) | 37 | — |
-| [广西壮族自治区建设工程质量管理条例](原文/广西壮族自治区建设工程质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5424c0124ce) | 36 | — |
 | [广西壮族自治区开发区条例](原文/广西壮族自治区开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420174443a6e4602b6) | 58 | — |
-| [广西壮族自治区征兵工作条例](原文/广西壮族自治区征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0096fd437b00) | 29 | — |
 | [广西壮族自治区志愿服务条例](原文/广西壮族自治区志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174442ee98304e7) | 50 | — |
 | [广西壮族自治区扶贫开发条例](原文/广西壮族自治区扶贫开发条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612881e3353b03) | 65 | — |
-| [广西壮族自治区技术市场管理条例](原文/广西壮族自治区技术市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193d3e267312ab3) | 45 | — |
 | [广西壮族自治区投资促进条例](原文/广西壮族自治区投资促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b52b1b0017b5c18bce71751) | 51 | — |
-| [广西壮族自治区抗旱条例](原文/广西壮族自治区抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829206f6bf3) | 30 | — |
-| [广西壮族自治区收据管理办法](原文/广西壮族自治区收据管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b0746172037db) | 32 | — |
-| [广西壮族自治区政府非税收入管理条例](原文/广西壮族自治区政府非税收入管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128493bb10838) | 30 | — |
-| [广西壮族自治区文明行为促进条例](原文/广西壮族自治区文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016ccbe0b2a511c2) | 74 | — |
-| [广西壮族自治区文物保护条例](原文/广西壮族自治区文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb612cc913605) | 43 | — |
-| [广西壮族自治区新型墙体材料促进条例](原文/广西壮族自治区新型墙体材料促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d3e268bc4718) | 29 | — |
-| [广西壮族自治区旅游条例](原文/广西壮族自治区旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284bd0dd0aa4) | 62 | — |
-| [广西壮族自治区无居民海岛保护条例](原文/广西壮族自治区无居民海岛保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127df81ad1e61) | 40 | — |
 | [广西壮族自治区无线电管理条例](原文/广西壮族自治区无线电管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a3a49eade0769) | 30 | — |
 | [广西壮族自治区村民委员会选举办法](原文/广西壮族自治区村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d47ec9a474bc1) | 40 | — |
 | [广西壮族自治区林木种苗条例](原文/广西壮族自治区林木种苗条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b53b625017b5c2691540d6d) | 49 | — |
@@ -5700,19 +7253,7 @@ example : ¬ accompanyingFineAllowed false 10000 := by
 | [广西壮族自治区电信设施建设与保护条例](原文/广西壮族自治区电信设施建设与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016361724dcb2dad) | 47 | — |
 | [广西壮族自治区电梯安全条例](原文/广西壮族自治区电梯安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016a443d692b019c) | 51 | — |
 | [广西壮族自治区知识产权保护和促进条例](原文/广西壮族自治区知识产权保护和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d01910bda2d971c46) | 47 | — |
-| [广西壮族自治区矿产资源管理条例](原文/广西壮族自治区矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5ad28a72cab) | 47 | — |
-| [广西壮族自治区社会保障卡居民服务一卡通条例](原文/广西壮族自治区社会保障卡居民服务一卡通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199855afd0199933e54721edf) | 24 | — |
 | [广西壮族自治区社会信用条例](原文/广西壮族自治区社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e9c80e1b63f6) | 74 | — |
-| [广西壮族自治区社会治安综合治理条例](原文/广西壮族自治区社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612854d12c1443) | 43 | — |
-| [广西壮族自治区社会科学普及条例](原文/广西壮族自治区社会科学普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282c80776f9c) | 40 | — |
-| [广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定](原文/广西壮族自治区禁止非医学需要鉴定胎儿性别和选择性别人工终止妊娠的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127debd031d89) | 30 | — |
-| [广西壮族自治区禁毒条例](原文/广西壮族自治区禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019023dfb7804030) | 72 | — |
-| [广西壮族自治区私营企业条例](原文/广西壮族自治区私营企业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb0de3de85288) | 28 | — |
-| [广西壮族自治区科学技术协会条例](原文/广西壮族自治区科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612857d8cf172a) | 22 | — |
-| [广西壮族自治区科学技术普及条例](原文/广西壮族自治区科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7ba9d16b2) | 26 | — |
-| [广西壮族自治区科技创新条例](原文/广西壮族自治区科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d823c50181eaeec8e906cf) | 90 | — |
-| [广西壮族自治区税收保障条例](原文/广西壮族自治区税收保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ef59fabc83660) | 41 | — |
-| [广西壮族自治区精神卫生条例](原文/广西壮族自治区精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192d5e02eca2bf7) | 46 | — |
 | [广西壮族自治区红树林资源保护条例](原文/广西壮族自治区红树林资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01961348c27e4893) | 31 | — |
 | [广西壮族自治区红色资源保护传承条例](原文/广西壮族自治区红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182b5a31a0182c32399650f8c) | 61 | — |
 | [广西壮族自治区统计监督检查条例](原文/广西壮族自治区统计监督检查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb501e2f61f77) | 26 | — |
