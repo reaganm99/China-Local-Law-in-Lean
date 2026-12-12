@@ -2,7 +2,7 @@
 
 [返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 10 件，含 27 条规则和 2 条施行日。
+候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 13 件，含 33 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,62 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [湘西世界地质公园保护条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b881b6cfa785c)
+
+索引公布日 2025-12-23，施行日 2026-01-01。
+
+> 第九条　加强世界地质公园管理与生态环境分区管控的协调联动。
+> 世界地质公园与国家地质公园、省级地质公园、风景名胜区等自然保护地，以及生态保护红线范围、永久基本农田保护红线范围重叠的区域，应当符合自然保护地、生态保护红线、永久基本农田保护红线的相关管控要求。
+> 禁止任何违反法律、法规及相关管控要求损害自然资源和生态环境的行为。
+
+[第 9 条 · 第二款 · 查看 Lean 形式化](湘西世界地质公园保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。重叠区域适用其所落入的保护区或红线的管控要求。 -/
+def overlapControlsMet (protectedArea ecologicalLine farmlandLine
+    protectedOk ecologicalOk farmlandOk : Bool) : Bool :=
+  (!protectedArea || protectedOk) &&
+  (!ecologicalLine || ecologicalOk) &&
+  (!farmlandLine || farmlandOk)
+
+theorem overlappingAreasRequireBothControls (protectedOk ecologicalOk farmlandLine farmlandOk : Bool)
+    (h : overlapControlsMet true true farmlandLine protectedOk ecologicalOk farmlandOk = true) :
+    protectedOk = true ∧ ecologicalOk = true := by
+  cases protectedOk <;> cases ecologicalOk <;> simp_all [overlapControlsMet]
+
+example : overlapControlsMet true true false true true false = true := by decide
+example : overlapControlsMet true true false true false true = false := by decide
+```
+
+</details>
+
+> 第十二条　在世界地质公园范围内资源保护、利用和建设活动应当符合公园规划，依法办理相关审批手续。各相关部门审批前，应当征求州及相关县（市）地质公园管理机构意见。
+
+[第 12 条 · 第十二条 · 查看 Lean 形式化](湘西世界地质公园保护条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十二条。园内资源保护、利用及建设活动应符合规划，依法办理相关审批，部门审批前征求州及相关县市管理机构意见。 -/
+def parkActivityRequirementsMet (inScope planMet approvalsHandled
+    stateConsultedBefore countyConsultedBefore : Bool) : Bool :=
+  !inScope || (planMet && approvalsHandled && stateConsultedBefore && countyConsultedBefore)
+
+theorem countyConsultationRequired (planMet approvalsHandled stateConsultedBefore : Bool) :
+    parkActivityRequirementsMet true planMet approvalsHandled stateConsultedBefore false =
+      false := by
+  simp [parkActivityRequirementsMet]
+
+example : parkActivityRequirementsMet true true true true true = true := by decide
+example : parkActivityRequirementsMet true true true true false = false := by decide
+```
+
+</details>
 
 ### [湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定](https://flk.npc.gov.cn/detail?id=ff808181842c261c018456230c9d7df8)
 
@@ -224,6 +280,63 @@ theorem art17_commercial_message_disruption {channel commercial unspecified disr
 example : art17ThirdItem true true true true = true := by decide
 example : art17ThirdItem true true false true = false := by decide
 example : art17ThirdItem true true true false = false := by decide
+```
+
+</details>
+
+### [湘西土家族苗族自治州气象灾害防御条例](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef)
+
+索引公布日 2019-01-21，施行日 2019-03-01。
+
+> 第十四条　【气候可行性论证】编制城乡规划、实施与气候条件密切相关的重点工程项目，应当按照国家强制性评估的要求进行气候可行性论证。
+> 应当进行气候可行性论证的工程项目范围，由州气象主管机构会同相关部门按照有关法律法规和本州行政区域的气象灾害的实际情况确定，并向社会公布。
+
+[第 14 条 · 气候可行性论证 · 查看 Lean 形式化](湘西土家族苗族自治州气象灾害防御条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 气候可行性论证。编制城乡规划或者实施与气候条件密切相关的重点工程项目，应按照国家强制性评估要求进行气候可行性论证。 -/
+def requiresClimateAssessment (urbanRuralPlanning keyProject climateRelated : Bool) : Bool :=
+  urbanRuralPlanning || (keyProject && climateRelated)
+
+theorem climateRelatedKeyProjectRequiresAssessment (planning : Bool) :
+    requiresClimateAssessment planning true true = true := by
+  cases planning <;> decide
+
+example : requiresClimateAssessment true false false = true := by decide
+example : requiresClimateAssessment false true false = false := by decide
+example : requiresClimateAssessment false false true = false := by decide
+```
+
+</details>
+
+> 第三十二条　【气象信息传播法律责任】违反本条例规定，有下列行为之一的，由县级以上气象主管机构责令改正，
+> 给予警告，可以处五万元以下的罚款；构成违反治安管理行为的，由公安机关依法给予处罚：
+> （一）擅自向社会发布灾害性天气警报、气象灾害预警信号的；
+> （二）广播、电视、报纸、电信等媒体未按照要求播发、刊登灾害性天气警报和气象灾
+> 害预警信号的；
+> （三）传播虚假的或者通过非法渠道获取的灾害性天气信息和气象灾害灾情的。
+
+[第 32 条 · 气象信息传播处罚及裁量上限 · 查看 Lean 形式化](湘西土家族苗族自治州气象灾害防御条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 气象信息传播处罚及裁量上限。擅自发布有关警报或预警信号、媒体未按要求播发或刊登、传播虚假或非法渠道获取的相关信息，任一行为均可触发气象主管机构的罚款裁量，罚款上限为五万元。 -/
+def weatherInformationFineAllowed
+    (unauthorizedRelease mediaBreach improperInformation : Bool) (yuan : Nat) : Bool :=
+  (unauthorizedRelease || mediaBreach || improperInformation) && decide (yuan ≤ 50000)
+
+theorem unauthorizedReleaseFineBound (yuan : Nat) :
+    weatherInformationFineAllowed true false false yuan = true ↔ yuan ≤ 50000 := by
+  simp [weatherInformationFineAllowed]
+
+example : weatherInformationFineAllowed false true false 50000 = true := by decide
+example : weatherInformationFineAllowed true false false 50001 = false := by decide
+example : weatherInformationFineAllowed false false false 100 = false := by decide
 ```
 
 </details>
@@ -531,6 +644,66 @@ example : meetsConstructionControlMeasures
 
 </details>
 
+### [湘西土家族苗族自治州边城历史文化名镇保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9)
+
+索引公布日 2018-10-15，施行日 2018-11-01。
+
+> 第十条　花垣县人民政府负责组织编制保护规划，报省人民政府审批后公布。
+> 任何单位和个人不得擅自修改、变更或者拒不执行已经批准的保护规划。确需调整或者变更的，按照原批准程序报批。
+
+[第 10 条 · 第一款保护规划审批公布，第二款确需调整或变更时的报批 · 查看 Lean 形式化](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款保护规划审批公布，第二款确需调整或变更时的报批。县政府组织编制保护规划，报省政府审批后公布。确需调整或变更的，按原批准程序报批。 -/
+def planningProcedure (countyOrganized provincialApprovalBeforePublication
+    revisionNecessary originalApprovalProcedureFollowed : Bool) : Bool :=
+  countyOrganized && provincialApprovalBeforePublication &&
+    (!revisionNecessary || originalApprovalProcedureFollowed)
+
+theorem revisionRequiresOriginalProcedure
+    (countyOrganized provincialApprovalBeforePublication originalApprovalProcedureFollowed : Bool)
+    (h : planningProcedure countyOrganized provincialApprovalBeforePublication
+      true originalApprovalProcedureFollowed = true) :
+    originalApprovalProcedureFollowed = true := by
+  cases originalApprovalProcedureFollowed <;> simp_all [planningProcedure]
+
+example : planningProcedure true true false false = true := by decide
+example : planningProcedure true true true true = true := by decide
+example : planningProcedure true true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　对文物保护单位和保护规划确定保护的历史建筑进行维修，应当依法办理相关审批手续。
+> 古民居、老商铺等历史建筑由所有权人进行维护。所有权人确实无能力维护的，经管理机构确认后，花垣县人民政府可以从保护资金中对历史建筑的维护给予补助。
+
+[第 17 条 · 第二款县政府对历史建筑维护给予补助的条件 · 查看 Lean 形式化](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款县政府对历史建筑维护给予补助的条件。古民居、老商铺等历史建筑原则上由所有权人维护。所有权人确实无能力维护且经管理机构确认后，花垣县政府可以从保护资金中给予维护补助。 -/
+def maintenanceSubsidyPermitted (isHistoricBuilding ownerUnable
+    managementConfirmed : Bool) : Bool :=
+  isHistoricBuilding && (ownerUnable && managementConfirmed)
+
+theorem subsidyRequiresInabilityAndConfirmation (isHistoricBuilding ownerUnable
+    managementConfirmed : Bool)
+    (h : maintenanceSubsidyPermitted isHistoricBuilding ownerUnable managementConfirmed = true) :
+    ownerUnable = true ∧ managementConfirmed = true := by
+  exact Bool.and_eq_true_iff.mp ((Bool.and_eq_true_iff.mp h).2)
+
+example : maintenanceSubsidyPermitted true true true = true := by decide
+example : maintenanceSubsidyPermitted true true false = false := by decide
+example : maintenanceSubsidyPermitted true false true = false := by decide
+```
+
+</details>
+
 ### [湘西土家族苗族自治州物业管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c)
 
 索引公布日 2026-01-29。
@@ -562,20 +735,20 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [湘西世界地质公园保护条例](原文/湘西世界地质公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b881b6cfa785c) | 20 | [9](湘西世界地质公园保护条例.lean#L11) · [12](湘西世界地质公园保护条例.lean#L32) |
 | [湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定](原文/湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c018456230c9d7df8) | 7 | [1](湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定.lean#L11) · [6](湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定.lean#L41) |
 | [湘西土家族苗族自治州农村村民住房建设若干规定](原文/湘西土家族苗族自治州农村村民住房建设若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401766a443da571eb) | 17 | [9](湘西土家族苗族自治州农村村民住房建设若干规定.lean#L11) · [10](湘西土家族苗族自治州农村村民住房建设若干规定.lean#L32) |
 | [湘西土家族苗族自治州文明行为促进条例](原文/湘西土家族苗族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018586410fb51f08) | 39 | [16](湘西土家族苗族自治州文明行为促进条例.lean#L11) · [17](湘西土家族苗族自治州文明行为促进条例.lean#L32) |
+| [湘西土家族苗族自治州气象灾害防御条例](原文/湘西土家族苗族自治州气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef) | 35 | [14](湘西土家族苗族自治州气象灾害防御条例.lean#L11) · [32](湘西土家族苗族自治州气象灾害防御条例.lean#L28) |
 | [湘西土家族苗族自治州浦市历史文化名镇保护管理条例](原文/湘西土家族苗族自治州浦市历史文化名镇保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01685b12284f0ff8) | 35 | [17](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L11) · [19](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L45) |
 | [湘西土家族苗族自治州爱国卫生工作若干规定](原文/湘西土家族苗族自治州爱国卫生工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b71eebed2812) | 13 | [5](湘西土家族苗族自治州爱国卫生工作若干规定.lean#L11) · [11](湘西土家族苗族自治州爱国卫生工作若干规定.lean#L27) |
 | [湘西土家族苗族自治州生物多样性保护条例](原文/湘西土家族苗族自治州生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77fd4c5261a) | 27 | [7](湘西土家族苗族自治州生物多样性保护条例.lean#L11) · [19](湘西土家族苗族自治州生物多样性保护条例.lean#L26) |
 | [湘西土家族苗族自治州白云山国家级自然保护区条例](原文/湘西土家族苗族自治州白云山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb018634297cba1235) | 23 | [14](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L11) · [15](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L27) |
 | [湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例](原文/湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019a96211437452f) | 17 | [4](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L11) · [7](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L27) |
+| [湘西土家族苗族自治州边城历史文化名镇保护条例](原文/湘西土家族苗族自治州边城历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9) | 31 | [10](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L11) · [17](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L33) |
 | [湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例](原文/湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77b323c25f3) | 51 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 28 条 · 数量下限](条文补录101.lean#L26) · [第 32 条 · 过半数](条文补录101.lean#L37) · [第 34 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 日数余量](条文补录001.lean#L14) · [第 38 条 · 日数余量](条文补录001.lean#L29) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 51 条 · 施行日](条文补录001.lean#L42) |
 | [湘西土家族苗族自治州物业管理若干规定](原文/湘西土家族苗族自治州物业管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c) | 21 | [21](施行日期.lean#L1) |
-| [湘西世界地质公园保护条例](原文/湘西世界地质公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b881b6cfa785c) | 20 | — |
 | [湘西土家族苗族自治州农村集体经济促进和管理条例](原文/湘西土家族苗族自治州农村集体经济促进和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401828fd3444e1069) | 36 | — |
 | [湘西土家族苗族自治州平安建设条例](原文/湘西土家族苗族自治州平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def527b018df2d1cd4d3e52) | 13 | — |
-| [湘西土家族苗族自治州气象灾害防御条例](原文/湘西土家族苗族自治州气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef) | 35 | — |
 | [湘西土家族苗族自治州花垣县矿山生态修复条例](原文/湘西土家族苗族自治州花垣县矿山生态修复条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601951d8cc9f65b42) | 12 | — |
-| [湘西土家族苗族自治州边城历史文化名镇保护条例](原文/湘西土家族苗族自治州边城历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9) | 31 | — |
 | [湘西土家族苗族自治州野外用火管理若干规定](原文/湘西土家族苗族自治州野外用火管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449d3ef041060) | 11 | — |

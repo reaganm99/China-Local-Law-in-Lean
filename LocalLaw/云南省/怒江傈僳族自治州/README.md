@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **192 条**，0 件条数待核。已开始 3 件，含 14 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **192 条**，0 件条数待核。已开始 5 件，含 18 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,127 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [怒江傈僳族自治州城乡环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8080816e4e1a67016e5ac0f94a351d)
+
+索引公布日 2019-10-31，施行日 2020-01-01。
+
+> 第二十八条　违反本条例第十三条第一款规定的，由县（市）人民政府住房和城乡建设行政主管部门责令限期改正，并可以处5000元以上3万元以下罚款；违反第二款规定的，处5000元以上5万元以下罚款。
+
+[第 28 条 · 第二十八条 · 查看 Lean 形式化](怒江傈僳族自治州城乡环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十八条。区分第十三条第一款服务义务与第二款沿途丢弃遗撒禁止义务，建模各自罚款是否必处及其区间 -/
+inductive Art28Violation where
+  | serviceDuties
+  | dumpingInTransit
+
+def art28FineAllowed (violation : Art28Violation) (fineYuan : Option Nat) : Bool :=
+  match violation, fineYuan with
+  | .serviceDuties, none => true
+  | .serviceDuties, some amount => decide (5000 ≤ amount ∧ amount ≤ 30000)
+  | .dumpingInTransit, none => false
+  | .dumpingInTransit, some amount => decide (5000 ≤ amount ∧ amount ≤ 50000)
+
+theorem art28_optional_and_mandatory_fine :
+    art28FineAllowed .serviceDuties (some 30000) = true ∧
+    art28FineAllowed .dumpingInTransit (some 30000) = true ∧
+    art28FineAllowed .serviceDuties none = true ∧
+    art28FineAllowed .dumpingInTransit none = false := by decide
+
+example : art28FineAllowed .dumpingInTransit (some 50000) = true := by decide
+example : art28FineAllowed .serviceDuties (some 50000) = false := by decide
+```
+
+</details>
+
+> 第三十一条　违反本条例第十七条规定的，由县（市）人民政府住房和城乡建设行政主管部门责令限期改正，并处1万元以上10万元以下罚款；拒不改正的，责令停工整治。
+
+[第 31 条 · 第三十一条 · 查看 Lean 形式化](怒江傈僳族自治州城乡环境卫生管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十一条。违反第十七条时须责令限期改正并处一万元以上十万元以下罚款，拒不改正时还须责令停工整治 -/
+def art31MeasuresMet (orderedTimelyCorrection refusedCorrection orderedWorkStoppage : Bool)
+    (fineYuan : Nat) : Bool :=
+  orderedTimelyCorrection && decide (10000 ≤ fineYuan ∧ fineYuan ≤ 100000) &&
+    (!refusedCorrection || orderedWorkStoppage)
+
+theorem art31_refusal_requires_stop_order (orderedTimelyCorrection : Bool) (fineYuan : Nat) :
+    art31MeasuresMet orderedTimelyCorrection true false fineYuan = false := by
+  simp [art31MeasuresMet]
+
+example : art31MeasuresMet true true true 10000 = true := by decide
+example : art31MeasuresMet true true false 10000 = false := by decide
+example : art31MeasuresMet true false false 100001 = false := by decide
+```
+
+</details>
+
+### [怒江傈僳族自治州怒江美丽公路路域环境管理条例](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dc147e6b565e7)
+
+索引公布日 2021-10-30，施行日 2022-01-01。
+
+> 第十三条　绿道内禁止下列行为：
+> （一）摆摊设点、堆放物品；
+> （二）放养牲畜；
+> （三）未经批准行驶机动车；
+> （四）破坏、污染绿道。
+
+[第 13 条 · 第三项机动车通行 · 查看 Lean 形式化](怒江傈僳族自治州怒江美丽公路路域环境管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项机动车通行。绿道内不得未经批准行驶机动车。 -/
+def violatesGreenwayVehicleRule (onGreenway drivingMotorVehicle approved : Bool) : Prop :=
+  onGreenway = true ∧ drivingMotorVehicle = true ∧ approved = false
+
+theorem approved_vehicle_exempt (onGreenway drivingMotorVehicle : Bool) :
+    ¬ violatesGreenwayVehicleRule onGreenway drivingMotorVehicle true := by
+  intro violation
+  exact (by decide : ¬ true = false) violation.2.2
+
+example : violatesGreenwayVehicleRule true true false := by
+  unfold violatesGreenwayVehicleRule
+  decide
+
+example : ¬ violatesGreenwayVehicleRule false true false := by
+  unfold violatesGreenwayVehicleRule
+  decide
+```
+
+</details>
+
+> 第十六条　违反本条例第十三条规定的，由公路管理机构责令改正，并按照下列规定进行处罚：
+> （一）违反第一项、第二项规定的，予以警告，可以处50元以上200元以下罚款；
+> （二）违反第三项规定的，处200元以上1000元以下罚款；
+> （三）违反第四项规定情节较轻的，予以警告；情节较重的，处100元以上500元以下罚款；造成绿道损坏、污染或者影响绿道畅通的，处500元以上2000元以下罚款。
+
+[第 16 条 · 第二项机动车违法罚款 · 查看 Lean 形式化](怒江傈僳族自治州怒江美丽公路路域环境管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项机动车违法罚款。因未经批准在绿道内行驶机动车，处二百元以上一千元以下罚款。 -/
+def isVehicleFineInRange (yuan : Nat) : Prop := 200 ≤ yuan ∧ yuan ≤ 1000
+
+theorem vehicle_fine_above_999 (yuan : Nat) (inRange : isVehicleFineInRange yuan)
+    (above : 999 < yuan) : yuan = 1000 := by
+  exact Nat.le_antisymm inRange.2 above
+
+example : isVehicleFineInRange 200 := by unfold isVehicleFineInRange; decide
+example : ¬ isVehicleFineInRange 1001 := by unfold isVehicleFineInRange; decide
+```
+
+</details>
 
 ### [怒江傈僳族自治州非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017590d732005d11)
 
@@ -73,8 +194,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [怒江傈僳族自治州城乡环境卫生管理条例](原文/怒江傈僳族自治州城乡环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e4e1a67016e5ac0f94a351d) | 37 | [28](怒江傈僳族自治州城乡环境卫生管理条例.lean#L11) · [31](怒江傈僳族自治州城乡环境卫生管理条例.lean#L36) |
+| [怒江傈僳族自治州怒江美丽公路路域环境管理条例](原文/怒江傈僳族自治州怒江美丽公路路域环境管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dc147e6b565e7) | 20 | [13](怒江傈僳族自治州怒江美丽公路路域环境管理条例.lean#L11) · [16](怒江傈僳族自治州怒江美丽公路路域环境管理条例.lean#L36) |
 | [怒江傈僳族自治州非物质文化遗产保护条例](原文/怒江傈僳族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017590d732005d11) | 46 | [37](怒江傈僳族自治州非物质文化遗产保护条例.lean#L12) |
 | [怒江傈僳族自治州人民代表大会及其常务委员会立法条例](原文/怒江傈僳族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196606570240e02) | 57 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 期限余量](数值规则.lean#L11) · [第 43 条 · 日数余量](条文补录001.lean#L14) · [第 44 条 · 日数余量](条文补录001.lean#L28) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 54 条 · 义务](行为规范001.lean#L16) · [第 55 条 · 义务](行为规范001.lean#L20) |
 | [怒江傈僳族自治州文明行为促进条例](原文/怒江傈僳族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c9e9ea2953b15) | 32 | [32](施行日期.lean#L1) |
-| [怒江傈僳族自治州城乡环境卫生管理条例](原文/怒江傈僳族自治州城乡环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e4e1a67016e5ac0f94a351d) | 37 | — |
-| [怒江傈僳族自治州怒江美丽公路路域环境管理条例](原文/怒江傈僳族自治州怒江美丽公路路域环境管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dc147e6b565e7) | 20 | — |
