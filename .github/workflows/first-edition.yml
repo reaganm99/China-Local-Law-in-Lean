@@ -1,0 +1,32 @@
+name: Import verified first edition
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/first-edition.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'reaganm99/China-Local-Law-in-Lean' && github.event.before == '473cf2c8ba0513dc962fd1120b7f9d8677f4a666'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check archive and verify the complete Git tree before publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle=China-Local-Law-in-Lean.zip
+          echo "2248008860f55d80f40d61d92f382e83e4de7bca722f5df64df4144d748995be  $bundle" | sha256sum -c -
+          python3 -m zipfile -e "$bundle" .
+          git rm -- "$bundle"
+          git add -- .gitignore CONTRIBUTING.md LICENSE LocalLaw.lean LocalLaw README.md SCOPE.md data lake-manifest.json lakefile.toml lean-toolchain scripts
+          cp .git/index "$RUNNER_TEMP/edition-index"
+          (
+            export GIT_INDEX_FILE="$RUNNER_TEMP/edition-index"
+            git update-index --force-remove .github/workflows/first-edition.yml
+            test "$(git write-tree)" = fc7cdc862f44d4918d7a7b22d2be6d04f36493bb
+          )
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '按省市展开地方性法规目录、条文原文与 Lean 形式化'
+          git push origin HEAD:main
