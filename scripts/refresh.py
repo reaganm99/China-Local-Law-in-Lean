@@ -164,10 +164,9 @@ def process():
 | 省级本级已有规则 | {bar(started,31)} |
 | 市、州已有样例 | {bar(f,323)} |
 | 已有具体规则的市州（不含仅有施行日期的地区） | {bar(n,323)} |
-| 至少有一条 Lean 形式化的法规 | {bar(d,a)} |
-| 已有 Lean 形式化的条号 | {bar(e+f,c)} |
+| 已有形式化的法规 | {bar(d,a)} |
 
-**{e+f:,} 个条号**中，{e:,} 条涉及具体规则，{f:,} 条只处理施行日期。候选目录共 {a:,} 件，其中 {b:,} 件可计 {c:,} 条，另有 {a-b:,} 件待核条数。一个条号中只要有一项规则完成就计一次。'''
+候选目录共 {a:,} 件，其中 {b:,} 件可计 {c:,} 条，另有 {a-b:,} 件待核条数。'''
     out[Path('README.md')]=Path('scripts/home.md').read_text().replace('{{progress}}',progress).replace('{{regions}}','\n'.join(table))
     print(f'{len(regions)} 个地区，{a} 件候选，{c} 个可计条号，{d} 件已开始，{e} 条规则，{f} 条施行日期')
     return out,names
