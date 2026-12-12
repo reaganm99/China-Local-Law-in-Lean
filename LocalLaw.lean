@@ -48,13 +48,16 @@ import LocalLaw.«北京市».«本级».«中关村国家自主创新示范区�
 import LocalLaw.«北京市».«本级».«关于市人民政府向市人民代表大会常务委员会报告重大事项的若干规定»
 import LocalLaw.«北京市».«本级».«北京中轴线世界文化遗产保护条例»
 import LocalLaw.«北京市».«本级».«北京历史文化名城保护条例»
+import LocalLaw.«北京市».«本级».«北京国际商事仲裁中心建设条例»
 import LocalLaw.«北京市».«本级».«北京市专业技术人员继续教育规定»
 import LocalLaw.«北京市».«本级».«北京市专利保护和促进条例»
 import LocalLaw.«北京市».«本级».«北京市中医药条例»
+import LocalLaw.«北京市».«本级».«北京市中小学生人身伤害事故预防与处理条例»
 import LocalLaw.«北京市».«本级».«北京市乡、民族乡、镇人民代表大会工作条例»
 import LocalLaw.«北京市».«本级».«北京市人口与计划生育条例»
 import LocalLaw.«北京市».«本级».«北京市人民代表大会代表建议、批评和意见办理条例»
 import LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会任免国家机关工作人员条例»
+import LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会讨论、决定重大事项的规定»
 import LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会议事规则»
 import LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会财政经济工作监督办法»
 import LocalLaw.«北京市».«本级».«北京市人民代表大会议事规则»
@@ -71,6 +74,7 @@ import LocalLaw.«北京市».«本级».«北京市养犬管理规定»
 import LocalLaw.«北京市».«本级».«北京市养老服务条例»
 import LocalLaw.«北京市».«本级».«北京市农业机械化促进条例»
 import LocalLaw.«北京市».«本级».«北京市农村集体资产管理条例»
+import LocalLaw.«北京市».«本级».«北京市制定地方性法规条例»
 import LocalLaw.«北京市».«本级».«北京市区、乡、民族乡、镇人民代表大会代表选举实施细则»
 import LocalLaw.«北京市».«本级».«北京市单用途预付卡管理条例»
 import LocalLaw.«北京市».«本级».«北京市危险废物污染环境防治条例»
@@ -78,11 +82,13 @@ import LocalLaw.«北京市».«本级».«北京市古树名木保护管理条�
 import LocalLaw.«北京市».«本级».«北京市司法鉴定管理条例»
 import LocalLaw.«北京市».«本级».«北京市各级人民代表大会常务委员会监督条例»
 import LocalLaw.«北京市».«本级».«北京市各级人民代表大会常务委员会规范性文件备案审查条例»
+import LocalLaw.«北京市».«本级».«北京市国家工作人员宪法宣誓组织办法»
 import LocalLaw.«北京市».«本级».«北京市国际交往语言环境建设条例»
 import LocalLaw.«北京市».«本级».«北京市图书馆条例»
 import LocalLaw.«北京市».«本级».«北京市土壤污染防治条例»
 import LocalLaw.«北京市».«本级».«北京市地方金融监督管理条例»
 import LocalLaw.«北京市».«本级».«北京市城乡规划条例»
+import LocalLaw.«北京市».«本级».«北京市外商投资条例»
 import LocalLaw.«北京市».«本级».«北京市大气污染防治条例»
 import LocalLaw.«北京市».«本级».«北京市学前教育条例»
 import LocalLaw.«北京市».«本级».«北京市安全生产条例»
@@ -96,6 +102,7 @@ import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和�
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国文物保护法》办法»
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国村民委员会组织法》办法»
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国森林法》办法»
+import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国残疾人保障法》办法»
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国母婴保健法》办法»
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国水法》办法»
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国消费者权益保护法》办法»
@@ -105,6 +112,7 @@ import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和�
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国防洪法》办法»
 import LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国防震减灾法》规定»
 import LocalLaw.«北京市».«本级».«北京市实验动物管理条例»
+import LocalLaw.«北京市».«本级».«北京市审计条例»
 import LocalLaw.«北京市».«本级».«北京市小规模食品生产经营管理规定»
 import LocalLaw.«北京市».«本级».«北京市就业援助规定»
 import LocalLaw.«北京市».«本级».«北京市市容环境卫生条例»
@@ -117,6 +125,7 @@ import LocalLaw.«北京市».«本级».«北京市技术市场条例»
 import LocalLaw.«北京市».«本级».«北京市招标投标条例»
 import LocalLaw.«北京市».«本级».«北京市接诉即办工作条例»
 import LocalLaw.«北京市».«本级».«北京市控制吸烟条例»
+import LocalLaw.«北京市».«本级».«北京市推进京津冀社会保障卡一卡通规定»
 import LocalLaw.«北京市».«本级».«北京市文明行为促进条例»
 import LocalLaw.«北京市».«本级».«北京市旅游条例»
 import LocalLaw.«北京市».«本级».«北京市无人驾驶航空器管理规定»
