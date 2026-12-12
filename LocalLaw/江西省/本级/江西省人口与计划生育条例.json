@@ -1,0 +1,17 @@
+{
+  "title": "江西省人口与计划生育条例",
+  "authority": "江西省人民代表大会常务委员会",
+  "version": "2021年9月29日第四次修正",
+  "source": "https://www.quannan.gov.cn/qnxxxgk/wsjkxx/202501/ae41a9684125499799de1b202db63d5f.shtml",
+  "total": 51,
+  "articles": [
+    {
+      "number": 31,
+      "part": "（产假和护理假）",
+      "rule": "符合法律、行政法规和本条例规定结婚、生育的夫妻，增加产假 90 日，男方享有护理假 30 日。",
+      "claim": "若两项合计恰为 120 人日，要让两人各自达到本条日数，分配只能是 90 日和 30 日。",
+      "theorem": "LocalLaw.江西省.婚育假期.allocation_iff",
+      "text": "第三十一条　……增加产假九十日，并给予男方护理假三十日;……"
+    }
+  ]
+}

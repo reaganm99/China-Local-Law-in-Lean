@@ -1,0 +1,88 @@
+# 合肥市地方性法规
+
+[返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **66 件**。其中 66 件合计 **2,622 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [合肥市城市更新条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8c2deb07fa9)
+
+索引公布日 2026-10-09。
+
+> 第四十五条　本条例自2026年11月1日起施行。
+
+[第 45 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [合肥市城市更新条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8c2deb07fa9) | 45 | [45](施行日期.lean#L1) |
+| [合肥市三河历史文化名镇保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dda0a41c69) | 32 | — |
+| [合肥市中小学校学生人身伤害事故预防与处理条例](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ecfef18f71bb1) | 39 | — |
+| [合肥市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128406b197feb) | 43 | — |
+| [合肥市优化投资环境条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128440aec0381) | 44 | — |
+| [合肥市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c8a1f5ad167e9) | 60 | — |
+| [合肥市住宅小区物业管理条例](https://flk.npc.gov.cn/detail?id=ff80818187c296200187efd450eb73ff) | 51 | — |
+| [合肥市促进民营经济发展条例](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a66c1b46c0624) | 46 | — |
+| [合肥市全民健身场地设施条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601932d5dceca5a14) | 26 | — |
+| [合肥市公共资源交易管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b96e213d25016e24d29280002b) | 41 | — |
+| [合肥市公园条例](https://flk.npc.gov.cn/detail?id=ff80818182fddabe01831bf2add86046) | 35 | — |
+| [合肥市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701844f8965713559) | 40 | — |
+| [合肥市制止餐饮浪费行为条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084f9de4436bd) | 28 | — |
+| [合肥市劳动用工条例](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ecfd6273012e5) | 46 | — |
+| [合肥市古树名木保护条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e0199f0e14d122632) | 22 | — |
+| [合肥市噪声污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181915044450191b18f472a518c) | 55 | — |
+| [合肥市地下管线条例](https://flk.npc.gov.cn/detail?id=2c90e5b967fb05d301681bb4aa100293) | 53 | — |
+| [合肥市地下综合管廊条例](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b847d11b2529c) | 34 | — |
+| [合肥市城乡网格化服务管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b897301975219a72e29b3) | 22 | — |
+| [合肥市城乡规划条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e68517de5) | 63 | — |
+| [合肥市城市供水条例](https://flk.npc.gov.cn/detail?id=ff808181971b89730197521e9dd929e4) | 58 | — |
+| [合肥市城市管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d962071847) | 58 | — |
+| [合肥市城市绿化管理条例](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ecfa64f6410ed) | 42 | — |
+| [合肥市城市节约用水管理条例](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017aa28f39f927a2) | 25 | — |
+| [合肥市城市轨道交通条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcae0912d173f) | 63 | — |
+| [合肥市城市集中供热管理条例](https://flk.npc.gov.cn/detail?id=ff80808176f4df3701773d7cbfb15dc2) | 45 | — |
+| [合肥市基本农田保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d9fc3e18e2) | 43 | — |
+| [合肥市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084f91b561006) | 33 | — |
+| [合肥市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b84788b41526c) | 45 | — |
+| [合肥市工会劳动法律监督条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127deee671dc0) | 22 | — |
+| [合肥市市区义务教育阶段学校规划建设的规定](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ecfdb120d1332) | 23 | — |
+| [合肥市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084f95c802a38) | 64 | — |
+| [合肥市市政设施管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283f6f0c7eea) | 55 | — |
+| [合肥市市直机关公务员转任办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dce3f81bab) | 25 | — |
+| [合肥市建筑垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dd81aa4f0678f) | 39 | — |
+| [合肥市志愿服务条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d3c36312f1) | 34 | — |
+| [合肥市技术经理人培育发展条例](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c453772a04ec5) | 24 | — |
+| [合肥市拥军优属条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dad58619b6) | 36 | — |
+| [合肥市控制义务教育阶段学生非正常辍学的规定](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ecfd21cb412ac) | 24 | — |
+| [合肥市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084f999fb36b3) | 37 | — |
+| [合肥市文物保护办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288ae68e419c) | 38 | — |
+| [合肥市智能网联汽车应用促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760194da0584e162e1) | 30 | — |
+| [合肥市机动车公共停车场条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760196616e7b7744f9) | 33 | — |
+| [合肥市机动车和非道路移动机械排放污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084f8bb591004) | 27 | — |
+| [合肥市民兵预备役工作条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283621907602) | 32 | — |
+| [合肥市水工程管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283fb11b7f2d) | 33 | — |
+| [合肥市水环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084f8273c0ffa) | 50 | — |
+| [合肥市水资源管理办法](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ecfe7cf471553) | 45 | — |
+| [合肥市河道管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401761ced99bd4024) | 40 | — |
+| [合肥市消防条例](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c78a0e0306d9) | 57 | — |
+| [合肥市燃放烟花爆竹管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288ae2344198) | 20 | — |
+| [合肥市燃气管理条例](https://flk.npc.gov.cn/detail?id=ff8081818073c85f0180747d968d124d) | 43 | — |
+| [合肥市献血条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6e2138c7016e24c4b362001c) | 32 | — |
+| [合肥市环城公园管理办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e4e757dca) | 35 | — |
+| [合肥市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301754a31cacc1ad4) | 35 | — |
+| [合肥市知识产权保护与促进条例](https://flk.npc.gov.cn/detail?id=ff808181907351a50190819565032205) | 53 | — |
+| [合肥市社会治安综合治理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612845a43a04e3) | 24 | — |
+| [合肥市科学技术普及条例](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0188dcf28f1849e4) | 29 | — |
+| [合肥市科技创新条例](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d2b4b048703ab) | 49 | — |
+| [合肥市统计管理条例](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ecfebca2316ea) | 32 | — |
+| [合肥市绿色建筑发展条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281e18f65f65) | 56 | — |
+| [合肥市道路交通安全条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284603bd0539) | 68 | — |
+| [合肥市防震减灾条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ca98ba0b12) | 41 | — |
+| [合肥市非机动车安全管理条例](https://flk.npc.gov.cn/detail?id=ff808181844230ec01844f848b5e305f) | 34 | — |
+| [合肥市预算审查监督条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283825ae779e) | 32 | — |
+| [合肥市饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff8081817a9a330e017aa293e9742bbb) | 34 | — |

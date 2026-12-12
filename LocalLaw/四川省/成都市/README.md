@@ -1,0 +1,112 @@
+# 成都市地方性法规
+
+[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **90 件**。其中 89 件合计 **3,984 条**，1 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [成都市促进律师业发展条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15303fa5f2e91)
+
+索引公布日 2026-09-29。
+
+> 第二十三条　本条例自2026年12月1日起施行。
+
+[第 23 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [成都市促进律师业发展条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15303fa5f2e91) | 23 | [23](施行日期.lean#L1) |
+| [成都市《中华人民共和国河道管理条例》实施办法](https://flk.npc.gov.cn/detail?id=ff8081817dc68bb1017dda95f8511e2f) | 29 | — |
+| [成都市《中华人民共和国渔业法》实施办法](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13e5c7c6c381b) | 35 | — |
+| [成都市《中华人民共和国献血法》实施办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288700963e7e) | 24 | — |
+| [成都市三岔湖水环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a042142b770a84) | 39 | — |
+| [成都市专利保护和促进条例](https://flk.npc.gov.cn/detail?id=ff80818191d60d410191df0cfda023a6) | 35 | — |
+| [成都市产品质量监督条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612885d16e3d8f) | 43 | — |
+| [成都市人民代表大会常务委员会任免国家机关工作人员条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca3eb1f48530e) | 37 | — |
+| [成都市人民代表大会常务委员会执法检查条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612822b8de64b2) | 27 | — |
+| [成都市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197bfe2c2457fdb) | 72 | — |
+| [成都市会展业促进条例](https://flk.npc.gov.cn/detail?id=ff8081817a6bd5c4017a759437f90898) | 33 | — |
+| [成都市住房租赁条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed9d137ae2a0e) | 43 | — |
+| [成都市体育发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965ccf64557e11) | 55 | — |
+| [成都市供水管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197bfdbefbb2aa5) | 41 | — |
+| [成都市促进旅游业融合发展条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019db92eb5777d88) | 32 | — |
+| [成都市公共厕所管理条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9f601837c94925031e5) | 36 | — |
+| [成都市公共场所控制吸烟条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701855cf5b2ce3a31) | 25 | — |
+| [成都市公共场所治安管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288035ee3a07) | 22 | — |
+| [成都市公园条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282061c861fa) | 48 | — |
+| [成都市兴隆湖区域生态保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a1393140b91bbd) | 33 | — |
+| [成都市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed9cb6e4c29bd) | 48 | — |
+| [成都市养老服务促进条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ce3835639a5) | 64 | — |
+| [成都市历史建筑和历史文化街区保护条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf2ab9cd40ae) | 50 | — |
+| [成都市历史文化名镇名村和传统村落保护条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c01855ce854fe796a) | 39 | — |
+| [成都市古树名木保护管理规定](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fd9851065064) | 36 | — |
+| [成都市园林绿化条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01c92c035362) | 37 | — |
+| [成都市地下空间开发利用管理条例](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181c85e50a83e34) | 40 | — |
+| [成都市地名管理条例](https://flk.npc.gov.cn/detail?id=ff8080817321d5560173513cb7911e4c) | 36 | — |
+| [成都市地方立法条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f290f35d62953) | 77 | — |
+| [成都市城乡规划条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf38976e4446) | 83 | — |
+| [成都市城市公共汽车客运管理条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017ddabbe7761ef1) | 61 | — |
+| [成都市城市景观风貌保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b7d34b0792413) | 60 | — |
+| [成都市城市更新条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019db93463434d14) | 40 | — |
+| [成都市城市照明管理条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a267315332e5d) | 34 | — |
+| [成都市城市管理综合行政执法条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f024c726f) | 48 | — |
+| [成都市城市轨道交通管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ca3f8f1456a9c) | 74 | — |
+| [成都市城镇排水与污水处理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a139ef24782530) | 47 | — |
+| [成都市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a1570e56264333) | 65 | — |
+| [成都市大遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181857bc62f01859b3a4ecc3f3c) | 30 | — |
+| [成都市妇女权益保障条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612821d39d63a8) | 43 | — |
+| [成都市宗教活动场所管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287350e83149) | 28 | — |
+| [成都市实施《中华人民共和国集会游行示威法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128838f063bfd) | 16 | — |
+| [成都市客运出租汽车管理条例](https://flk.npc.gov.cn/detail?id=ff8081818364d90301837ca7697e376b) | 76 | — |
+| [成都市就业促进条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612822c18264bc) | 60 | — |
+| [成都市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf217c693efe) | 74 | — |
+| [成都市市政工程设施管理条例](https://flk.npc.gov.cn/detail?id=ff808081713927d10171b55e518d14c6) | 63 | — |
+| [成都市建筑垃圾处置管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a042142a6e4fe7) | 56 | — |
+| [成都市建设施工现场管理条例](https://flk.npc.gov.cn/detail?id=ff80808174861d1101748f8fdcd60794) | 51 | — |
+| [成都市志愿服务条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128229ae26490) | 31 | — |
+| [成都市户外广告和招牌设置管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf348a7e4344) | 44 | — |
+| [成都市房屋使用安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081817bdd7e17017be8d8a9f745ee) | 60 | — |
+| [成都市摩托车管理规定](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf2762394002) | 13 | — |
+| [成都市数据条例](https://flk.npc.gov.cn/detail?id=ff8081819014e99a01904330a1007884) | 46 | — |
+| [成都市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ceb0a4639eb) | 43 | — |
+| [成都市文物保护管理条例](https://flk.npc.gov.cn/detail?id=ff8080817321d55601735155aecb1e77) | 40 | — |
+| [成都市智慧蓉城促进条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a245e68197454) | 25 | — |
+| [成都市未成年人安全保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128238db065a9) | 61 | — |
+| [成都市机动车停车场管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018caf92423e06fc) | 52 | — |
+| [成都市水污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a042142a1d5c56) | 54 | — |
+| [成都市水资源管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a042142c2e0a86) | 37 | — |
+| [成都市法制宣传教育条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612815d798569f) | 25 | — |
+| [成都市法律援助条例](https://flk.npc.gov.cn/detail?id=ff80808174861d1101748f892bc10737) | 48 | — |
+| [成都市消防条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a153091a54334d) | 43 | — |
+| [成都市清真食品管理规定](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612881863b3abd) | 17 | — |
+| [成都市烟花爆竹燃放管理规定](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167aa9e63991fe4) | 15 | — |
+| [成都市烟草专卖管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612881a7ed3ad9) | 40 | — |
+| [成都市燃气管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d3e1b7074) | 51 | — |
+| [成都市爱国卫生管理规定](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612823c8cc65ed) | 16 | — |
+| [成都市物业管理条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f290bb414323d) | 101 | — |
+| [成都市环城生态区保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a139e755032518) | 53 | — |
+| [成都市生活垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570fd8d04d62) | 77 | — |
+| [成都市社会急救医疗管理条例](https://flk.npc.gov.cn/detail?id=ff8081817bdd7e17017be8d07880459a) | 49 | — |
+| [成都市社区发展治理促进条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017563fe02d92e73) | 52 | — |
+| [成都市社区教育促进条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128206da46209) | 38 | — |
+| [成都市科学技术进步条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288560473d33) | 58 | — |
+| [成都市科技创新中心建设条例](https://flk.npc.gov.cn/detail?id=ff8081817bdd7fb7017bde77ac06703a) | 49 | — |
+| [成都市绿色建筑促进条例](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601859b3d4ff73fb7) | 62 | — |
+| [成都市美丽宜居公园城市建设条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a042142cfc5002) | 76 | — |
+| [成都市职业教育促进条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612822a85e649e) | 50 | — |
+| [成都市股份合作制企业条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128233d7c654a) | 待核 | — |
+| [成都市节约用水管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a1571588cb43b0) | 40 | — |
+| [成都市行政执法责任制条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288457213c7f) | 35 | — |
+| [成都市计量管理监督条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288279763b75) | 31 | — |
+| [成都市违法建设治理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175640b4d892efb) | 39 | — |
+| [成都市邮政管理条例](https://flk.npc.gov.cn/detail?id=ff8081817a6bd661017a758a56b30a31) | 33 | — |
+| [成都市都江堰灌区保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15714662f43a0) | 49 | — |
+| [成都市非机动车管理条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f28fe49bc288e) | 41 | — |
+| [成都市食用农产品质量安全条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281fc5876146) | 39 | — |
+| [成都市饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570d20134cf1) | 44 | — |
+| [成都市龙泉山城市森林公园保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a042142d585c86) | 39 | — |

@@ -1,0 +1,75 @@
+# 海口市地方性法规
+
+[返回海南省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **53 件**。其中 52 件合计 **2,073 条**，1 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [海口市促进会展业发展条例](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e2a2a22121f48)
+
+索引公布日 2026-04-09。
+
+> 第三十二条　本条例自2026年6月1日起施行。
+
+[第 32 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [海口市促进会展业发展条例](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e2a2a22121f48) | 32 | [32](施行日期.lean#L1) |
+| [海口市万绿园保护管理规定](https://flk.npc.gov.cn/detail?id=ff8081817db1b755017dbd81d4122142) | 13 | — |
+| [海口市人民代表大会代表建议、批评和意见办理规定](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198d0db71937b0e) | 30 | — |
+| [海口市人民代表大会常务委员会讨论决定重大事项办法](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a085acb7823d9d) | 18 | — |
+| [海口市人民代表大会议事规则](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018eeee414760f85) | 67 | — |
+| [海口市传统村落保护规定](https://flk.npc.gov.cn/detail?id=ff808181842c261c018488ce70d454f3) | 25 | — |
+| [海口市公园条例](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dbd7bf740550a) | 56 | — |
+| [海口市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176888b79460748) | 54 | — |
+| [海口市农村人居环境整治规定](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c9b11816b49ca) | 26 | — |
+| [海口市出租汽车客运管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f96962dba) | 50 | — |
+| [海口市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282722bc69d4) | 62 | — |
+| [海口市历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b300e82363e3) | 61 | — |
+| [海口市古树名木保护管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f85814ff1) | 33 | — |
+| [海口市噪声污染防治办法](https://flk.npc.gov.cn/detail?id=ff808181927f12760193ddd9d9650db7) | 29 | — |
+| [海口市城乡规划条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280def044e5f) | 88 | — |
+| [海口市城市供水排水节约用水管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801682d02e37706bb) | 86 | — |
+| [海口市城市公共交通客运管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cff4f2b5e) | 56 | — |
+| [海口市城市容貌管理若干规定](https://flk.npc.gov.cn/detail?id=ff808181844232f7018489f794e0198c) | 41 | — |
+| [海口市城市环境卫生管理办法](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401682cfd8b66060f) | 29 | — |
+| [海口市城市管理综合行政执法条例](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e96678ebd42a3) | 47 | — |
+| [海口市城市绿线管理办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280fd8095042) | 27 | — |
+| [海口市城市黄线管理办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282c660a6f80) | 22 | — |
+| [海口市城镇园林绿化条例](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dbd74d8076093) | 54 | — |
+| [海口市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181907351a50190b99e50ca1319) | 25 | — |
+| [海口市市政设施管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b5180b0fd53c1) | 60 | — |
+| [海口市志愿服务条例](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b9d32f674292e) | 44 | — |
+| [海口市房地产中介服务管理办法](https://flk.npc.gov.cn/detail?id=ff8081818b1e3847018b26a28b4e15b7) | 37 | — |
+| [海口市房屋安全管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280da8374e18) | 68 | — |
+| [海口市房屋租赁管理条例](https://flk.npc.gov.cn/detail?id=ff808181844230ec018489fe6ebb76eb) | 37 | — |
+| [海口市扬尘污染防治办法](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101803a66ab424a23) | 39 | — |
+| [海口市智慧城市促进条例](https://flk.npc.gov.cn/detail?id=ff8081817e8f9846017e96635f344ad2) | 42 | — |
+| [海口市民办教育促进和管理办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f706860e5) | 38 | — |
+| [海口市江东新区生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081817b63b895017b8081c6676a65) | 29 | — |
+| [海口市法律援助若干规定](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee4e22b49310e) | 14 | — |
+| [海口市消防条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b3e18d271ebb) | 39 | — |
+| [海口市湾长制规定](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dece86b434c0f) | 25 | — |
+| [海口市湿地保护若干规定](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166af766e670880) | 30 | — |
+| [海口市烟花爆竹管理若干规定](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017688821c1f14f3) | 24 | — |
+| [海口市燃气管理条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fcb562b84ae5) | 35 | — |
+| [海口市爱国卫生管理办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fd35d13e3d) | 55 | — |
+| [海口市生活垃圾分类管理办法](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501803a6cf17258e3) | 41 | — |
+| [海口市电动自行车管理办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f9b112dbe) | 60 | — |
+| [海口市电梯安全管理若干规定](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016304dbea9d2693) | 37 | — |
+| [海口市病媒生物预防控制管理办法](https://flk.npc.gov.cn/detail?id=ff808181842c261c01850fd61e4706a9) | 40 | — |
+| [海口市社会医疗机构管理办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c59cb4cd9) | 待核 | — |
+| [海口市社区居民委员会服务场所建设保障办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c62144ce2) | 23 | — |
+| [海口市科学技术普及条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281148a951ba) | 50 | — |
+| [海口市科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193ddccc1a40e4c) | 33 | — |
+| [海口市美舍河保护管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b2a256e22) | 25 | — |
+| [海口市防控和处置违法建筑若干规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280df4624e63) | 30 | — |
+| [海口市非物质文化遗产保护规定](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2ac2cdce1d82) | 27 | — |
+| [海口市革命历史文化保护传承条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019665add2053d7a) | 27 | — |
+| [海口市龙塘饮用水水源保护规定](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801682cea087a0696) | 33 | — |

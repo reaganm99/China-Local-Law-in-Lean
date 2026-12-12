@@ -1,0 +1,88 @@
+# 哈尔滨市地方性法规
+
+[返回黑龙江省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **66 件**。其中 59 件合计 **2,333 条**，7 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [哈尔滨市高水平开放促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a01e6930f33e60)
+
+索引公布日 2026-07-31。
+
+> 第十八条　本条例自2026年10月1日起施行。
+
+[第 18 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [哈尔滨市高水平开放促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a01e6930f33e60) | 18 | [18](施行日期.lean#L1) |
+| [哈尔滨市东北抗联文化保护传承条例](https://flk.npc.gov.cn/detail?id=ff8081817d0e9df5017d2257915c1b48) | 27 | — |
+| [哈尔滨市中央大街步行街区条例](https://flk.npc.gov.cn/detail?id=ff808181857bbb760185850cc14b11d7) | 33 | — |
+| [哈尔滨市中小学校用地保护条例](https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017be2c7a26c319c) | 23 | — |
+| [哈尔滨市人大常委会关于《哈尔滨市城市规划条例》第七十七条使用问题的解释](https://flk.npc.gov.cn/detail?id=2c90e5ba617a3f5b0161d00793fa0868) | 待核 | — |
+| [哈尔滨市人大常委会关于禁止燃放烟花爆竹的决定](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e9a9530d4784) | 待核 | — |
+| [哈尔滨市人工影响天气管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401762662951f4823) | 37 | — |
+| [哈尔滨市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196a3398db025e3) | 82 | — |
+| [哈尔滨市人民代表大会常务委员会关于机构改革涉及地方性法规规定的行政机关职责调整问题的决定](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b215b0e8c19e4) | 待核 | — |
+| [哈尔滨市侵华日军第七三一部队旧址保护条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eca3af83437cb) | 32 | — |
+| [哈尔滨市全民体育健身条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9d40bc83597) | 30 | — |
+| [哈尔滨市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eca3dafc43815) | 67 | — |
+| [哈尔滨市农村环境卫生条例](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01894950beeb2296) | 27 | — |
+| [哈尔滨市冰雪运动及冰雪运动产业发展促进条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d85bce1ac3872) | 22 | — |
+| [哈尔滨市劳动保障监察条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401762b4aa9c34cdd) | 28 | — |
+| [哈尔滨市历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173706b1cb005a2) | 71 | — |
+| [哈尔滨市城乡容貌和环境卫生条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401762b5eef1c4d05) | 81 | — |
+| [哈尔滨市城乡规划条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eca4017433833) | 74 | — |
+| [哈尔滨市城市供水条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401762b72917b4df5) | 60 | — |
+| [哈尔滨市城市公共汽车电车轮渡船客运管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301762683bad05535) | 69 | — |
+| [哈尔滨市城市居民居住环境保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287aa22b3731) | 47 | — |
+| [哈尔滨市城市排水与污水处理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401762b6b4aa34d8a) | 40 | — |
+| [哈尔滨市城市环卫作业人员安全保障条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281c98715dc5) | 28 | — |
+| [哈尔滨市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401762b6693714d62) | 63 | — |
+| [哈尔滨市城市轨道交通管理条例](https://flk.npc.gov.cn/detail?id=ff80818188d322d50189494c9758731e) | 56 | — |
+| [哈尔滨市城市道路机动车停车泊位管理规定](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858515202d123b) | 23 | — |
+| [哈尔滨市城市道路管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401762b3f4b224c81) | 69 | — |
+| [哈尔滨市城市道路限制交通若干规定](https://flk.npc.gov.cn/detail?id=ff80818189e35e490189f6eeae251efa) | 17 | — |
+| [哈尔滨市妇女权益保障条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281c8f585dbb) | 35 | — |
+| [哈尔滨市学校食品安全管理规定](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016be000ad663148) | 27 | — |
+| [哈尔滨市学生身心健康促进条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0050d9d64e76) | 52 | — |
+| [哈尔滨市客运出租汽车管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193666df2401b1f) | 56 | — |
+| [哈尔滨市寒冷季节室外劳动保护规定](https://flk.npc.gov.cn/detail?id=ff8081817bf35433017c210072971559) | 10 | — |
+| [哈尔滨市居家养老服务设施条例](https://flk.npc.gov.cn/detail?id=ff8081818beaa195018bf09190d01aa4) | 25 | — |
+| [哈尔滨市应用散装水泥和预拌混凝土管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176266df2bc54a1) | 28 | — |
+| [哈尔滨市建筑市场管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287596b2337c) | 36 | — |
+| [哈尔滨市房地产经纪管理条例](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017df9656e0b3041) | 49 | — |
+| [哈尔滨市房屋使用安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081817bdd7fb7017be2cbd7c3380b) | 40 | — |
+| [哈尔滨市技术市场条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301761d856e2f4ab1) | 35 | — |
+| [哈尔滨市摩托车管理规定](https://flk.npc.gov.cn/detail?id=ff80808174a08a160174b9bb86af0bda) | 11 | — |
+| [哈尔滨市改造后老旧住宅小区物业管理规定](https://flk.npc.gov.cn/detail?id=ff808181971b897301979a66b7115619) | 19 | — |
+| [哈尔滨市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01736f0d997d0189) | 35 | — |
+| [哈尔滨市机动车停车场管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301762b647ebe5945) | 53 | — |
+| [哈尔滨市机动车排气污染防治条例](https://flk.npc.gov.cn/detail?id=ff808081736ba74201736f14e42b023f) | 待核 | — |
+| [哈尔滨市松花江新发饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff808181971b897301979a6cdd625684) | 36 | — |
+| [哈尔滨市松花江沿江旅游发展促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019366728ee21b50) | 43 | — |
+| [哈尔滨市查处假冒巡游出租汽车若干规定](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce1280168273e5ef20132) | 9 | — |
+| [哈尔滨市校车安全管理条例](https://flk.npc.gov.cn/detail?id=ff80818180e0a6130180f3e306e92803) | 24 | — |
+| [哈尔滨市档案管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9dec6f13645) | 30 | — |
+| [哈尔滨市殡葬管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401768416cfe4035c) | 37 | — |
+| [哈尔滨市民营企业促进条例](https://flk.npc.gov.cn/detail?id=ff8081817bf35874017c20fa656a1797) | 47 | — |
+| [哈尔滨市水生态监测条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301762b49bbb158d3) | 34 | — |
+| [哈尔滨市河道管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9e2f4113664) | 44 | — |
+| [哈尔滨市燃煤污染防治条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301762b6a05d2597e) | 待核 | — |
+| [哈尔滨市爱国卫生条例](https://flk.npc.gov.cn/detail?id=ff808181791b8077017977f1321a34e4) | 47 | — |
+| [哈尔滨市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081818364da140183d3f313d45bde) | 33 | — |
+| [哈尔滨市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301762b71dde759ab) | 60 | — |
+| [哈尔滨市磨盘山水库饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612887bccd3f13) | 44 | — |
+| [哈尔滨市社会信用体系建设促进条例](https://flk.npc.gov.cn/detail?id=ff80808176f4df370177050a262b1c64) | 45 | — |
+| [哈尔滨市立法听证规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281aeef55bff) | 51 | — |
+| [哈尔滨市节约用水条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128850b8d3d01) | 待核 | — |
+| [哈尔滨市违法建设防控和查处条例](https://flk.npc.gov.cn/detail?id=ff808181791b8077017977f78ee3350f) | 30 | — |
+| [哈尔滨市金上京遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181791b8077017977fe569f3531) | 30 | — |
+| [哈尔滨市防止二手烟草烟雾危害条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301762b46a82558c2) | 待核 | — |
+| [哈尔滨市院前医疗急救条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196a32afc6824fb) | 28 | — |
+| [哈尔滨市雷电灾害防御条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019467b121a06a2c) | 26 | — |

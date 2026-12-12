@@ -1,0 +1,36 @@
+# 六安市地方性法规
+
+[返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **14 件**。其中 14 件合计 **447 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [六安市矛盾纠纷预防化解条例](https://flk.npc.gov.cn/detail?id=ff8081819c230ff2019c4556873f7e18)
+
+索引公布日 2026-01-08。
+
+> 第二十三条　本条例自2026年5月1日起施行。
+
+[第 23 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [六安市矛盾纠纷预防化解条例](https://flk.npc.gov.cn/detail?id=ff8081819c230ff2019c4556873f7e18) | 23 | [23](施行日期.lean#L1) |
+| [六安市人民代表大会及其常务委员会立法程序规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282bcf466ed8) | 31 | — |
+| [六安市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b1917c26598) | 31 | — |
+| [六安市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081817dc2b0fd017dc62cd7240899) | 36 | — |
+| [六安市城市管理行政执法条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cc507b69534b) | 37 | — |
+| [六安市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b848d1c31536e) | 31 | — |
+| [六安市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301760787f41237ad) | 40 | — |
+| [六安市海绵城市建设管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08a1ee201356b) | 30 | — |
+| [六安市燃放烟花爆竹管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e31900254537) | 21 | — |
+| [六安市物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c018560d6fdb37ed8) | 54 | — |
+| [六安市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08a1f1bed4cb9) | 26 | — |
+| [六安市电梯使用安全条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01932d7363a10250) | 22 | — |
+| [六安市革命遗址遗迹保护条例](https://flk.npc.gov.cn/detail?id=ff80818182fddda501831c043f7f6f15) | 34 | — |
+| [六安市饮用水水源环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a1ea4b659b6) | 31 | — |

@@ -1,0 +1,55 @@
+# 泰州市地方性法规
+
+[返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **22 件**。其中 22 件合计 **970 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [泰州市托育服务条例](https://tzrd.taizhou.gov.cn/dflf/dfxfgtl/art/2024/art_69c5b2908f2c4c7d890fb881eea8c0c8.html)
+
+2024年10月29日通过，2024年11月28日江苏省人大常委会批准。
+
+> 第二十二条　托育机构收费应当区分不同托育机构的性质、服务类型，实行政府指导价和市场调节价。
+> 公办托育机构的基本服务费实行政府指导价管理。社会力量举办的普惠托育机构的基本服务费，按照国家有关规定，由托育机构与政府以合同约定的方式合理确定具体收费标准，或者实行政府指导价管理。营利性民办托育机构收费实行市场调节价，由托育机构自主决定。
+> 托育机构预先收取费用的，应当在托育服务合同中约定；按照小时收取费用的，不得一次性收取超过六十个小时的费用；按照周期收取费用的，不得一次性收取时间跨度超过三个月的费用。幼儿园开设托班提供托育服务的，可以按照学期收取费用。
+> 市场监督管理部门应当加强对托育服务收费的监督和管理。
+
+[第 22 条 · 第三款 · 查看 Lean 形式化](泰州市托育服务条例.lean#L16)
+
+### [泰州市知识产权促进和保护条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97bb20d427ca)
+
+索引公布日 2026-01-26。
+
+> 第三十七条　本条例自2026年3月1日起施行。
+
+[第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [泰州市托育服务条例](https://tzrd.taizhou.gov.cn/dflf/dfxfgtl/art/2024/art_69c5b2908f2c4c7d890fb881eea8c0c8.html) | 46 | [22](泰州市托育服务条例.lean#L16) |
+| [泰州市知识产权促进和保护条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97bb20d427ca) | 37 | [37](施行日期.lean#L1) |
+| [泰州市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601967be706871d6f) | 59 | — |
+| [泰州市住宅物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c4b5ea7e42c9) | 67 | — |
+| [泰州市全民健身条例](https://flk.npc.gov.cn/detail?id=ff808181857bc62f018585396669132e) | 47 | — |
+| [泰州市养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b73968b770412) | 53 | — |
+| [泰州市农业面源污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98ec307f07) | 39 | — |
+| [泰州市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61f1d4535e7c) | 78 | — |
+| [泰州市历史文化名城名镇保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e01672444421) | 55 | — |
+| [泰州市垛田保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98a5a27f00) | 30 | — |
+| [泰州市城市快速路管理条例](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dc561d3aa3a5b) | 17 | — |
+| [泰州市市区烟花爆竹燃放管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a9935067f0a) | 22 | — |
+| [泰州市房屋安全管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce81320e79) | 48 | — |
+| [泰州市文明行为条例](https://flk.npc.gov.cn/detail?id=ff808181907351a5019076221d8c0566) | 54 | — |
+| [泰州市标准化条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703ccd492855b8) | 43 | — |
+| [泰州市水环境保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf52ff0f39) | 40 | — |
+| [泰州市河长制工作条例](https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cc62c90fa3c26) | 33 | — |
+| [泰州市消防条例](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb3df3b8439f) | 40 | — |
+| [泰州市献血条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0ac244372932) | 35 | — |
+| [泰州市电力保护条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a5708594131b0) | 43 | — |
+| [泰州市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d8f12b4708c) | 39 | — |
+| [泰州市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084fe1dbf36dc) | 45 | — |

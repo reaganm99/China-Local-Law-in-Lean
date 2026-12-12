@@ -1,0 +1,41 @@
+# 昌吉回族自治州地方性法规
+
+[返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **19 件**。其中 19 件合计 **687 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [昌吉回族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a9dc11ce562a)
+
+索引公布日 2026-10-30。
+
+> 第二十八条　本条例自2026年11月1日起施行。
+
+[第 28 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [昌吉回族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a9dc11ce562a) | 28 | [28](施行日期.lean#L1) |
+| [昌吉回族自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d24b6256773c) | 68 | — |
+| [昌吉回族自治州人民代表大会议事规则](https://flk.npc.gov.cn/detail?id=ff80818188321ae1018842f2c4042544) | 83 | — |
+| [昌吉回族自治州优质农产品生产条例](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017a9f81fc601ebd) | 24 | — |
+| [昌吉回族自治州促进农作物种子产业发展条例](https://flk.npc.gov.cn/detail?id=ff8081819150415e019155a273b30c67) | 22 | — |
+| [昌吉回族自治州全域旅游促进条例](https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc) | 58 | — |
+| [昌吉回族自治州全民参与公益活动条例](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9b0b4087bc5) | 33 | — |
+| [昌吉回族自治州北庭故城遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d2450c95770a) | 27 | — |
+| [昌吉回族自治州地下水保护管理条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a6ec9261538ae) | 24 | — |
+| [昌吉回族自治州城乡人居环境绿化条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff) | 43 | — |
+| [昌吉回族自治州城乡容貌和环境卫生治理条例](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a) | 46 | — |
+| [昌吉回族自治州城乡规划条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612826db9c697e) | 58 | — |
+| [昌吉回族自治州天山天池风景名胜区保护管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a33235825305) | 29 | — |
+| [昌吉回族自治州居住区公共服务配套设施建设管理条例](https://flk.npc.gov.cn/detail?id=ff808181994cc0a101994cdd545d0091) | 25 | — |
+| [昌吉回族自治州居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197cefa52d847d7) | 27 | — |
+| [昌吉回族自治州居民燃气安全管理条例](https://flk.npc.gov.cn/detail?id=ff808181994cc0f401994ce8da1200b4) | 23 | — |
+| [昌吉回族自治州平安建设促进条例](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53) | 25 | — |
+| [昌吉回族自治州煤矿安全智能化建设促进条例](https://flk.npc.gov.cn/detail?id=ff80818191504445019155ae984d0ab6) | 17 | — |
+| [江布拉克景区保护管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95) | 27 | — |

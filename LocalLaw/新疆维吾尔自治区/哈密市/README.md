@@ -1,0 +1,34 @@
+# 哈密市地方性法规
+
+[返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **12 件**。其中 12 件合计 **430 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [哈密市城市更新条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b538aa92d6dd6)
+
+索引公布日 2025-12-12。
+
+> 第三十七条　本条例自2026年1月1日起施行。
+
+[第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [哈密市城市更新条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b538aa92d6dd6) | 37 | [37](施行日期.lean#L1) |
+| [哈密市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc63f6041117f) | 51 | — |
+| [哈密市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff808181971b89730197cef50f9f411c) | 66 | — |
+| [哈密市历史文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd401994bb4eb451b82) | 30 | — |
+| [哈密市城市供热用热管理条例](https://flk.npc.gov.cn/detail?id=ff8081817dfa1089017e008706931a3f) | 43 | — |
+| [哈密市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff80818187c29b1401881ed3dac149a9) | 34 | — |
+| [哈密市戈壁生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760194023124f51fcd) | 22 | — |
+| [哈密市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175966b484b6027) | 29 | — |
+| [哈密市水资源保护条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc63b68d20c6) | 43 | — |
+| [哈密市百里风区公路极端天气防范应对规定](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8eca74c60d6) | 19 | — |
+| [哈密市经营主体政务服务条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cec764fba6dd9) | 33 | — |
+| [哈密河国家湿地公园保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310194022f18f60e92) | 23 | — |

@@ -1,0 +1,39 @@
+# 新乡市地方性法规
+
+[返回河南省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **17 件**。其中 17 件合计 **654 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [新乡市传统村落保护条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b9cd1534938a4)
+
+索引公布日 2025-12-30。
+
+> 第二十九条　本条例自2026年3月1日起施行。
+
+[第 29 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [新乡市传统村落保护条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b9cd1534938a4) | 29 | [29](施行日期.lean#L1) |
+| [新乡市不可移动文物保护条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ed3d5463f4f5a) | 36 | — |
+| [新乡市中小学校幼儿园规划建设条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282a8e126d77) | 39 | — |
+| [新乡市北部矿山生态保护与修复条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f4c51bb23d7) | 34 | — |
+| [新乡市卫河保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f504be655a0) | 54 | — |
+| [新乡市古树名木保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192acd7c7905ae7) | 27 | — |
+| [新乡市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819f12cba7019f45f6b6146aa9) | 61 | — |
+| [新乡市城市建筑垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06f4e586046b4) | 21 | — |
+| [新乡市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b9cbcab04376d) | 57 | — |
+| [新乡市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f49d1c623c0) | 41 | — |
+| [新乡市居民住宅区消防安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f45f753bf080b) | 41 | — |
+| [新乡市户外广告设置管理条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880177f639510e0d7e) | 38 | — |
+| [新乡市政务服务条例](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d1a5d7acd0851) | 38 | — |
+| [新乡市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80818181d823c5018213e87ca22778) | 28 | — |
+| [新乡市河道保护管理条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184ec2ec5bf59c8) | 44 | — |
+| [新乡市社会治理网格化服务管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a6b5cbb0b6413) | 23 | — |
+| [新乡市集中供热条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192acce80fc5a87) | 43 | — |

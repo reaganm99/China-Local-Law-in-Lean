@@ -1,0 +1,182 @@
+"""更新 README、地区目录和 Lean 入口。离线运行，不改手写模型。"""
+import argparse, csv, json, re, sys, os, tempfile, subprocess
+from collections import defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+from index import ROOT, ORDER, cn
+os.chdir(ROOT)
+def require(test, msg):
+    if not test: raise ValueError(msg)
+def readcsv(name):
+    with open('data/'+name+'.csv',encoding='utf8',newline='') as f:
+        return list(csv.reader(f))[1:]
+def lean_name(xs):
+    return '.'.join(x if x.isascii() else '«'+x+'»' for x in xs)
+def module(p):
+    return lean_name(p.with_suffix('').parts)
+def number(d):
+    return int(d.strftime('%Y%m%d'))
+def official(uid):
+    return 'https://flk.npc.gov.cn/detail?id='+uid
+def date_model(city,title,uid,day,article):
+    before=day-timedelta(days=1)
+    return f'''import LocalLaw.Calendar
+
+/- 《{title}》
+{official(uid)}
+原文 · 末条
+{article}
+-/
+
+namespace LocalLaw.«{city}».Commencement
+
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached {number(day)} day
+
+theorem boundary : ¬ started {number(before)} ∧ started {number(day)} := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+
+end LocalLaw.«{city}».Commencement
+'''
+def load():
+    ids,regions,inventory={},{},{}
+    for prov,city,title,pub,eff,n,uid in readcsv('inventory'):
+        key=city,title
+        require(prov in ORDER and city and regions.setdefault(city,prov)==prov,city)
+        require(key not in inventory and uid not in ids and re.fullmatch('[a-f0-9]{32}',uid),key)
+        ids[uid]=key
+        inventory[key]=dict(id=uid,n=int(n or 0),pub=pub,eff=eff,source=official(uid),model={})
+    require(set(ORDER)<=set(regions) and len(regions)==354,'地区表不完整')
+    return regions,inventory,ids
+def process():
+    regions,inv,ids=load()
+    out,imports,names={},set(),set()
+    dates=set()
+    for city,uid,iso,article in readcsv('commencement'):
+        law=inv[ids[uid]]
+        day=date.fromisoformat(iso)
+        title=ids[uid][1]
+        require(city==ids[uid][0] and city not in dates and city not in ORDER and law['eff']==iso,city)
+        require(article.startswith('第'+cn(law['n'])+'条') and f'{day.year}年{day.month}月{day.day}日起施行。' in article,article)
+        dates.add(city)
+        path=Path('LocalLaw',regions[city],city,'施行日期.lean')
+        out[path]=date_model(city,title,uid,day,article)
+        imports.add(module(path))
+        names.add(lean_name(['LocalLaw',city,'Commencement','boundary']))
+        law['model'][law['n']]=(path,article,'施行日',1)
+    require(dates==set(regions)-set(ORDER),'市州施行日期有缺漏')
+    for file in sorted(Path('LocalLaw').rglob('*.json')):
+        _,prov,level,title=file.with_suffix('').parts
+        city=prov if level=='本级' else level
+        j=json.loads(file.read_text())
+        require(prov==regions[city] and title==j['title'] and (city,title) in inv,file)
+        require(j['authority'] in (city+'人民代表大会常务委员会',city+'人民代表大会'),file)
+        require(j['version'].strip() and re.match(r'^https?://',j['source']) and j['articles'],file)
+        law=inv[(city,title)]
+        law.update(n=j['total'],source=j['source'],ver=j['version'])
+        path=file.with_suffix('.lean')
+        code=path.read_text()
+        imports.add(module(path))
+        for article in j['articles']:
+            k=article['number']
+            name=lean_name(article['theorem'].replace('«','').replace('»','').split('.'))
+            require(0<k<=law['n'] and k not in law['model'] and name not in names,(file,k))
+            text=article['text']
+            require(text.startswith('第'+cn(k)+'条') and ''.join(text.split()) in ''.join(code.split()),(file,k,'原文不符'))
+            require(re.search(r"(?m)^theorem\s+"+re.escape(name.split('.')[-1])+r"\b",code),name)
+            names.add(name)
+            line=next(i for i,t in enumerate(code.splitlines(),1) if text.splitlines()[0].strip() in t)
+            law['model'][k]=(path,text,article['part'],line)
+    require(set(Path('LocalLaw').rglob('*.lean'))-set(out)=={p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json')}|{Path('LocalLaw/Calendar.lean')},'发现孤立 Lean 文件')
+    for f in Path('LocalLaw').rglob('*.lean'):
+        require(not re.search(r'\b(sorry|admit|axiom|native_decide)\b',f.read_text()),f)
+    out[Path('LocalLaw.lean')]=''.join('import '+m+'\n' for m in sorted(imports))
+    grouped=defaultdict(list)
+    for (city,title),row in inv.items():
+        grouped[city].append((title,row))
+    def stats(cities):
+        laws=[r for c in cities for _,r in grouped[c]]
+        all_n=sum(r['n'] for r in laws)
+        done=sum(len(r['model']) for r in laws)
+        dated=sum(int(c in dates) for c in cities)
+        return (len(laws),sum(r['n']>0 for r in laws),all_n,sum(bool(r['model']) for r in laws),done-dated,dated)
+    def cols(cities):
+        a,b,c,d,e,f=stats(cities)
+        return f'{a:,} | {c:,} | {a-b:,} | {d:,} | {e:,} | {f:,} |'
+    headers='候选法规（件） | 可计条数 | 条数待核（件） | 已开始（件） | 规则（条） | 施行日（条） |\n|---|---:|---:|---:|---:|---:|---:|'
+    table=['| 地区 | '+headers]
+    for prov in ORDER:
+        cities=[prov]+sorted(c for c,p in regions.items() if p==prov and c!=prov)
+        table.append(f'| [{prov}](LocalLaw/{prov}/) | '+cols(cities))
+        sub=[f'# {prov}地方性法规','[返回中国大陆地区总表](../../README.md) · [统计口径](../../SCOPE.md)',
+             f'| 制定地区 | {headers}']
+        for city in cities:
+            folder='本级' if prov==city else city
+            sub.append(f'| [{prov+"本级" if prov==city else city}]({folder}/) | '+cols([city]))
+            a,b,c,d,e,f=stats([city])
+            body=[f'# {city}地方性法规',f'[返回{prov}](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)',
+                  f'候选 **{a} 件**。其中 {b} 件合计 **{c:,} 条**，{a-b} 件条数待核。已开始 {d} 件，含 {e} 条规则和 {f} 条施行日。','## 原文与 Lean 形式化']
+            listing=['| 法规及法源 | 可计条数 | 已形式化条号 |\n|---|---:|---|']
+            laws=sorted(grouped[city],key=lambda item:(not bool(item[1]['model']),'ver' not in item[1],item[0]))
+            for title,law in laws:
+                src=law['source']
+                links=[]
+                if law['model']:
+                    body.append(f'### [{title}]({src})')
+                    body.append(law.get('ver','索引公布日 '+law['pub'])+'。')
+                for k,(path,text,part,line) in sorted(law['model'].items()):
+                    link=f'{path.name}#L{line}'
+                    body.extend(['\n'.join('> '+t for t in text.splitlines()),f'[第 {k} 条 · {part} · 查看 Lean 形式化]({link})'])
+                    links.append(f'[{k}]({link})')
+                count=law['n'] or '待核'
+                listing.append(f'| [{title}]({src}) | {count} | {" · ".join(links) or "—"} |')
+            body.extend(['## 法规目录','此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。','\n'.join(listing)])
+            out[Path('LocalLaw',prov,folder,'README.md')]='\n\n'.join(body)+'\n'
+        sub.append('| **合计** | '+cols(cities))
+        out[Path('LocalLaw',prov,'README.md')]='\n\n'.join(sub[:2])+'\n\n'+'\n'.join(sub[2:])+'\n'
+    a,b,c,d,e,f=stats(regions)
+    table.append('| **合计** | '+cols(regions))
+    started=sum(bool(stats([p])[3]) for p in ORDER)
+    n=sum(bool(stats([p])[4]) for p in dates)
+    def bar(x,y):
+        ticks=max(1, 96*x//y) if x else 0
+        full,part=divmod(ticks,8)
+        cells="█"*full + (" ▏▎▍▌▋▊▉"[part] if part else "")
+        return f'`{cells.ljust(12,"░")}` {x:,} / {y:,}（{100*x/y:.2f}%）'
+    progress=f'''| 项目 | 进度 |
+|---|---|
+| 省级本级已有规则 | {bar(started,31)} |
+| 市、州已有样例 | {bar(f,323)} |
+| 市、州已做施行日以外的规则 | {bar(n,323)} |
+| 已开始的法规 | {bar(d,a)} |
+| 已形式化的条号 | {bar(e+f,c)} |
+
+**{e+f:,} 个条号**中，{e:,} 条涉及具体规则，{f:,} 条只处理施行日期。候选目录共 {a:,} 件，其中 {b:,} 件可计 {c:,} 条，另有 {a-b:,} 件待核条数。一个条号中只要有一项规则完成就计一次。'''
+    out[Path('README.md')]=Path('scripts/home.md').read_text().replace('{{progress}}',progress).replace('{{regions}}','\n'.join(table))
+    print(f'{len(regions)} 个地区，{a} 件候选，{c} 个可计条号，{d} 件已开始，{e} 条规则，{f} 条施行日期')
+    return out,names
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--check',action='store_true')
+    ap.add_argument('--verify',action='store_true')
+    args=ap.parse_args()
+    out,names=process()
+    for p,text in out.items():
+        if p.is_file() and p.read_text()==text: continue
+        require(not args.check,'请重新生成 '+str(p))
+        p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(text)
+    if args.verify:
+        subprocess.run(['lake','build'],check=True)
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/'Audit.lean'
+            f.write_text('import LocalLaw\n'+''.join('#print axioms '+name+'\n' for name in sorted(names)))
+            t=subprocess.run(['lake','env','lean',str(f)],capture_output=True,text=True)
+            if t.returncode:sys.exit('\n'.join(s for s in t.stdout.splitlines() if 'error' in s)+t.stderr)
+            require(not re.search(r'sorryAx|ofReduceBool',t.stdout),'存在未经内核检查的证明')
+            print(f'Lean 已核验 {len(names)} 个登记定理')
+if __name__=='__main__': main()

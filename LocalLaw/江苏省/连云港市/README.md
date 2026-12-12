@@ -1,0 +1,55 @@
+# 连云港市地方性法规
+
+[返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **24 件**。其中 24 件合计 **1,091 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [连云港市住宅小区装饰装修管理条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202401/t20240130_1191769.shtml)
+
+2023年12月29日通过，2024年1月12日江苏省人大常委会批准。
+
+> 第十六条　禁止在十二时至十四时、十九时至次日八时以及法定休息日、节假日、中考日、高考日在住宅小区内进行产生噪声的装饰装修活动。法律、法规另有规定的除外。
+> 在其他时间进行装饰装修活动的，应当采取有效措施，避免或者减轻对周围居民造成噪声污染。
+
+[第 16 条 · 第一款 · 查看 Lean 形式化](连云港市住宅小区装饰装修管理条例.lean#L17)
+
+### [连云港市知识产权保护和促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19a29bb927d32)
+
+索引公布日 2026-10-16。
+
+> 第四十八条　本条例自2026年11月1日起施行。
+
+[第 48 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [连云港市住宅小区装饰装修管理条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202401/t20240130_1191769.shtml) | 29 | [16](连云港市住宅小区装饰装修管理条例.lean#L17) |
+| [连云港市知识产权保护和促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19a29bb927d32) | 48 | [48](施行日期.lean#L1) |
+| [连云港市东海水晶产业发展促进条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b7366edf40b65) | 55 | — |
+| [连云港市乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc0f07b62064c) | 30 | — |
+| [连云港市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967bdc0bdc4c6e) | 57 | — |
+| [连云港市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b31b0c51193b) | 47 | — |
+| [连云港市养老服务促进条例](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d68c996c0279) | 62 | — |
+| [连云港市农贸市场管理条例](https://flk.npc.gov.cn/detail?id=ff8081817a9a330e017a9da764c00bca) | 31 | — |
+| [连云港市地方立法条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f61d209345a2b) | 77 | — |
+| [连云港市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08510fe8011db) | 51 | — |
+| [连云港市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80818182ee3a4d0182f192fc1e0626) | 42 | — |
+| [连云港市旅游促进条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175df9739ae11d8) | 54 | — |
+| [连云港市残疾人保障条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a56d2bf0e30c7) | 46 | — |
+| [连云港市河长制工作条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08511e8823851) | 41 | — |
+| [连云港市海岛保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cad1f8b444221) | 37 | — |
+| [连云港市海洋牧场管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167dff9fb1943cc) | 42 | — |
+| [连云港市消防条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b869f206874) | 47 | — |
+| [连云港市滨海湿地保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b389e6e2f) | 45 | — |
+| [连云港市献血条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b8171356847) | 40 | — |
+| [连云港市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0851184c811e7) | 44 | — |
+| [连云港市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172f902c17f1c67) | 43 | — |
+| [连云港市石刻保护条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0a9d47c527cd) | 25 | — |
+| [连云港市集中式饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167dfe246e543ac) | 54 | — |
+| [连云港石化产业基地高质量发展条例](https://flk.npc.gov.cn/detail?id=ff808181857bca5e0185851ee7b01616) | 44 | — |

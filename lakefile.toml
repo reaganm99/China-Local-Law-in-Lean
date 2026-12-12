@@ -1,0 +1,6 @@
+name = "local_law"
+version = "0.1.0"
+defaultTargets = ["LocalLaw"]
+
+[[lean_lib]]
+name = "LocalLaw"

@@ -1,0 +1,39 @@
+# 白城市地方性法规
+
+[返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+
+候选 **17 件**。其中 17 件合计 **545 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+
+## 原文与 Lean 形式化
+
+### [白城市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d89be2e4b14f4)
+
+索引公布日 2026-03-27。
+
+> 第三十六条　本条例自2026年5月1日起施行。
+
+[第 36 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+## 法规目录
+
+此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+
+| 法规及法源 | 可计条数 | 已形式化条号 |
+|---|---:|---|
+| [白城市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d89be2e4b14f4) | 36 | [36](施行日期.lean#L1) |
+| [白城市乡村旅游促进条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d89b4b7fc526e) | 26 | — |
+| [白城市农村人居环境治理条例](https://flk.npc.gov.cn/detail?id=ff8081818e750883018f04e51596281f) | 50 | — |
+| [白城市农村道路交通安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d89b8f13252ed) | 24 | — |
+| [白城市农贸市场管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601966a8145511b78) | 23 | — |
+| [白城市反餐饮浪费条例](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018f04dcb07d55dc) | 23 | — |
+| [白城市城区养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01966a84616c652a) | 36 | — |
+| [白城市城四家子城址保护条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017e9e8967d207c9) | 30 | — |
+| [白城市城市公园管理条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b6e1c753721ed) | 24 | — |
+| [白城市城市管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017e9e7ff0b8068f) | 42 | — |
+| [白城市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a175def2ee5505) | 40 | — |
+| [白城市大安嫩江湾旅游区管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601966a887c4a1c1b) | 20 | — |
+| [白城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a175dd22b4527b) | 32 | — |
+| [白城市市政设施保护条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c6b1c48d4059b) | 43 | — |
+| [白城市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172dfdc97c41600) | 46 | — |
+| [白城市草原生态保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f0931019410c5f7094948) | 32 | — |
+| [白城市门前责任区管理条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a2bd4105c3bce) | 18 | — |

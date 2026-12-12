@@ -1,0 +1,21 @@
+import LocalLaw.Calendar
+
+/- 《南宁市宾阳炮龙文化保护规定》
+https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a25582c8674d0
+原文 · 末条
+第二十二条　本规定自2025年11月1日起施行。
+-/
+
+namespace LocalLaw.«南宁市».Commencement
+
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20251101 day
+
+theorem boundary : ¬ started 20251031 ∧ started 20251101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+
+end LocalLaw.«南宁市».Commencement

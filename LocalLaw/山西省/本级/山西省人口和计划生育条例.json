@@ -1,0 +1,17 @@
+{
+  "title": "山西省人口和计划生育条例",
+  "authority": "山西省人民代表大会常务委员会",
+  "version": "2021年9月29日第二次修订",
+  "source": "https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/flfg/dfxfg/202505/t20250509_9831056.shtml",
+  "total": 48,
+  "articles": [
+    {
+      "number": 25,
+      "part": "第二款",
+      "rule": "符合条例规定生育且子女不满三周岁，双方所在单位每年分别给 15 日育儿假。",
+      "claim": "只有生育合规且已满月数至多为 35 时，模型才分别给出 15 日。",
+      "theorem": "LocalLaw.山西省.婚育假期.both_iff",
+      "text": "第二十五条第二款　符合本条例规定生育且子女不满三周岁的，夫妻双方所在单位分别给予每年十五日的育儿假。……"
+    }
+  ]
+}
