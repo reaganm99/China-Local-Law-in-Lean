@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **42 件**。其中 42 件合计 **1,640 条**，0 件条数待核。已开始 39 件，含 236 条规则和 5 条施行日。
+候选 **42 件**。其中 42 件合计 **1,640 条**，0 件条数待核。已开始 42 件，含 280 条规则和 5 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,318 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [吉林市人民防空工程设施管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e2240101f2)
+
+索引公布日 2025-04-15，施行日 2025-04-15。
+
+> 第十一条　结合民用建筑修建防空地下室的，必须列入该建设项目计划，所需资金应纳入建设项目的总投资计划。
+
+[第 11 条 · 建设项目计划与总投资计划 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设项目计划与总投资计划。结合民用建筑修建防空地下室时，建设事项和所需资金分别纳入项目计划和总投资计划。 -/
+def planningRequirementsSatisfied
+    (builtWithCivilBuilding includedInProjectPlan includedInTotalInvestmentPlan : Bool) : Bool :=
+  !builtWithCivilBuilding || (includedInProjectPlan && includedInTotalInvestmentPlan)
+
+theorem projectPlanAloneInsufficient :
+    planningRequirementsSatisfied true true false = false := rfl
+
+example : planningRequirementsSatisfied true true true = true := rfl
+example : planningRequirementsSatisfied true false true = false := rfl
+example : planningRequirementsSatisfied false false false = true := rfl
+```
+
+</details>
+
+> 第二十七条　使用公用人防工程设施的，须经人防主管部门批准，签订使用合同。使用单位人防工程设施的，须经人防主管部门审查同意。
+> 未经人防主管部门批准，任何单位和个人不得转让和转租公用人防工程设施。
+
+[第 27 条 · 设施使用手续 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设施使用手续。公用设施使用须经主管部门批准并签订合同，单位设施使用须经主管部门审查同意。 -/
+inductive FacilityOwnership where
+  | publicFacility | unitFacility
+
+def useProceduresSatisfied (ownership : FacilityOwnership)
+    (approved reviewedAndAgreed contractSigned : Bool) : Bool :=
+  match ownership with
+  | .publicFacility => approved && contractSigned
+  | .unitFacility => reviewedAndAgreed
+
+theorem publicUseApprovalRequiresContract (reviewedAndAgreed : Bool) :
+    useProceduresSatisfied .publicFacility true reviewedAndAgreed false = false := rfl
+
+example : useProceduresSatisfied .publicFacility true false true = true := rfl
+example : useProceduresSatisfied .publicFacility false true true = false := rfl
+example : useProceduresSatisfied .unitFacility false true false = true := rfl
+example : useProceduresSatisfied .unitFacility true false true = false := rfl
+```
+
+</details>
+
+> 第三十三条　当事人对处罚决定不服的，可以依法申请行政复议或者提起行政诉讼。逾期不申请复议，不提起诉讼，又不履行行政处罚决定的，依照有关法律规定予以强制执行。
+
+[第 33 条 · 处罚决定救济及强制执行条件 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚决定救济及强制执行条件。当事人不服处罚决定可依法申请复议或提起诉讼；逾期未申请复议、未提起诉讼且未履行决定时依法强制执行。 -/
+def defaultEnforcementConditions
+    (deadlineExpired requestedReconsideration broughtLitigation complied : Bool) : Bool :=
+  deadlineExpired && !requestedReconsideration && !broughtLitigation && !complied
+
+theorem reconsiderationPrecludesDefaultEnforcement
+    (deadlineExpired broughtLitigation complied : Bool) :
+    defaultEnforcementConditions deadlineExpired true broughtLitigation complied = false := by
+  simp [defaultEnforcementConditions]
+
+example : defaultEnforcementConditions true false false false = true := rfl
+example : defaultEnforcementConditions true false true false = false := rfl
+example : defaultEnforcementConditions false false false false = false := rfl
+example : defaultEnforcementConditions true false false true = false := rfl
+```
+
+</details>
+
+### [吉林市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176884a39dc067b)
+
+索引公布日 2020-08-07，施行日 2020-08-07。
+
+> 第十二条　市精神文明建设工作机构可以根据文明行为促进工作需要，确定其他需要重点治理的不文明行为，经本级精神文明建设委员会讨论通过后向社会公布；根据本区域文明行为促进工作的现状和目标，提出重点治理工作方案，经本级精神文明建设委员会同意后组织实施；根据文明行为促进工作的实际，可以对重点治理的不文明行为以适当形式予以曝光。
+> 推进与保障
+
+[第 12 条 · 重点治理行为公布与方案实施 · 查看 Lean 形式化](吉林市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点治理行为公布与方案实施。市精神文明建设工作机构公布根据工作需要确定的其他重点治理行为，须经本级委员会讨论通过；实施根据本区域现状和目标提出的工作方案，须经本级委员会同意。 -/
+def mayPublishPriorityConduct (promotionNeeds committeePassed : Bool) : Prop :=
+  promotionNeeds = true ∧ committeePassed = true
+
+def mayImplementPriorityPlan (basedOnLocalConditionsAndGoals committeeAgreed : Bool) : Prop :=
+  basedOnLocalConditionsAndGoals = true ∧ committeeAgreed = true
+
+theorem publication_requires_committee_passage {needs passed : Bool}
+    (h : mayPublishPriorityConduct needs passed) : passed = true := h.2
+
+example : mayPublishPriorityConduct true true := by unfold mayPublishPriorityConduct; decide
+example : ¬ mayPublishPriorityConduct true false := by unfold mayPublishPriorityConduct; decide
+example : mayImplementPriorityPlan true true := by unfold mayImplementPriorityPlan; decide
+example : ¬ mayImplementPriorityPlan true false := by unfold mayImplementPriorityPlan; decide
+```
+
+</details>
+
+> 第十五条　市、县（市）区人民政府及有关部门应当制定关爱道德模范、身边好人、优秀志愿者等文明行为先进人物的政策，对生活有困难的文明行为先进人物给予帮扶；对因实施文明行为遇到纠纷的先进人物提供必要的法律援助或司法救助。
+> 鼓励用人单位在同等条件下优先录用或者聘用文明行为先进人物。
+
+[第 15 条 · 先进人物帮扶与法律援助或司法救助 · 查看 Lean 形式化](吉林市文明行为促进条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 先进人物帮扶与法律援助或司法救助。困难帮扶以先进人物生活困难为条件，救助义务以先进人物因实施文明行为遇到纠纷为条件。 -/
+def livelihoodSupportRequired (recognized hardship : Bool) : Prop :=
+  recognized = true ∧ hardship = true
+
+def legalSupportRequired (recognized disputeFromCivilConduct : Bool) : Prop :=
+  recognized = true ∧ disputeFromCivilConduct = true
+
+theorem civil_conduct_dispute_triggers_assistance : legalSupportRequired true true :=
+  ⟨rfl, rfl⟩
+
+example : livelihoodSupportRequired true true := by unfold livelihoodSupportRequired; decide
+example : ¬ livelihoodSupportRequired true false := by unfold livelihoodSupportRequired; decide
+example : legalSupportRequired true true := by unfold legalSupportRequired; decide
+example : ¬ legalSupportRequired true false := by unfold legalSupportRequired; decide
+```
+
+</details>
+
+> 第十九条　违反本条例文明行为规定，情节恶劣、社会影响较大的，行政执法部门可以依法将单位或者个人不文明行为纳入信用记录，必要时可以向其上级主管部门或者所在单位通报。
+
+[第 19 条 · 信用记录与必要时通报 · 查看 Lean 形式化](吉林市文明行为促进条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 信用记录与必要时通报。行政执法部门依法纳入信用记录须具备违反条例、情节恶劣和社会影响较大等条件；如需通报，还须有必要性，通报对象为上级主管部门或所在单位。 -/
+def creditEntryEligible (violation egregious majorImpact lawful : Bool) : Prop :=
+  violation = true ∧ egregious = true ∧ majorImpact = true ∧ lawful = true
+
+def notificationEligible (violation egregious majorImpact lawful necessary : Bool) : Prop :=
+  creditEntryEligible violation egregious majorImpact lawful ∧ necessary = true
+
+theorem notification_requires_necessity {violation egregious majorImpact lawful necessary : Bool}
+    (h : notificationEligible violation egregious majorImpact lawful necessary) :
+    necessary = true := h.2
+
+example : creditEntryEligible true true true true := by unfold creditEntryEligible; decide
+example : ¬ creditEntryEligible true true false true := by unfold creditEntryEligible; decide
+example : notificationEligible true true true true true := by
+  unfold notificationEligible creditEntryEligible
+  decide
+example : ¬ notificationEligible true true true true false := by
+  unfold notificationEligible creditEntryEligible
+  decide
+```
+
+</details>
+
+### [吉林市殡葬管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666dc25674eae)
+
+索引公布日 2025-04-15，施行日 2025-04-15。
+
+> 第九条　骨灰可寄存在骨灰堂或者纪念堂内，也可葬在公共墓地。
+> 在公共墓地以外埋葬骨灰的，必须在指定地点深埋，不准立碑、留坟头。
+> 严禁将骨灰装入棺椁乱埋乱葬。
+
+[第 9 条 · 公共墓地以外的骨灰埋葬 · 查看 Lean 形式化](吉林市殡葬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共墓地以外的骨灰埋葬。地点是否指定及是否深埋按事实输入，并检查立碑、坟头和将骨灰装入棺椁乱埋乱葬。 -/
+def ashesBurialOutside (designated deep marker mound disorderlyCoffinBurial : Bool) :
+    Bool :=
+  designated && deep && !marker && !mound && !disorderlyCoffinBurial
+
+theorem outsideBurialRequirements (d b m u c : Bool) :
+    ashesBurialOutside d b m u c = true ↔
+      d = true ∧ b = true ∧ m = false ∧ u = false ∧ c = false := by
+  cases d <;> cases b <;> cases m <;> cases u <;> cases c <;> decide
+
+example : ashesBurialOutside true true false false false = true := by decide
+example : ashesBurialOutside true true true false false = false := by decide
+```
+
+</details>
+
+> 第十二条　信教群众为办丧事举行的宗教仪式，必须在政府批准的宗教活动场所或殡仪场所内进行。
+
+[第 12 条 · 信教群众为办丧事举行宗教仪式的场所 · 查看 Lean 形式化](吉林市殡葬管理条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 信教群众为办丧事举行宗教仪式的场所。政府批准的宗教活动场所或殡仪场所，两个选项满足其一即可。 -/
+def funeralRiteLocation (religious governmentApproved funeralVenue : Bool) : Bool :=
+  (religious && governmentApproved) || funeralVenue
+
+theorem funeralRiteLocationRequirements (r a v : Bool) :
+    funeralRiteLocation r a v = true ↔
+      (r = true ∧ a = true) ∨ v = true := by
+  cases r <;> cases a <;> cases v <;> decide
+
+example : funeralRiteLocation false false true = true := by decide
+example : funeralRiteLocation true false false = false := by decide
+```
+
+</details>
+
+> 第十六条　建设墓地须经民政部门审查同意并按有关规定办理审批手续后，方可建设，任何单位和个人不得擅自建造、出租、转让、买卖墓地和墓穴。
+> 墓地应当利用荒山瘠地，不得占用耕地、林地。
+> 农村乡镇应逐步建立公益性骨灰堂。
+
+[第 16 条 · 建设墓地的审查、审批及用地 · 查看 Lean 形式化](吉林市殡葬管理条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设墓地的审查、审批及用地。民政审查同意、按有关规定办理审批是外部事实，另检查荒山瘠地及禁占地类。 -/
+def cemeteryConstruction (civilAffairsApproved otherApprovals barren cultivated forest : Bool)
+    : Bool :=
+  civilAffairsApproved && otherApprovals && barren && !cultivated && !forest
+
+theorem cemeteryConstructionRequirements (c a b f w : Bool) :
+    cemeteryConstruction c a b f w = true ↔
+      c = true ∧ a = true ∧ b = true ∧ f = false ∧ w = false := by
+  cases c <;> cases a <;> cases b <;> cases f <;> cases w <;> decide
+
+example : cemeteryConstruction true true true false false = true := by decide
+example : cemeteryConstruction true false true false false = false := by decide
+example : cemeteryConstruction true true true false true = false := by decide
+```
+
+</details>
+
+> 第十七条　禁止在下列地区建造坟墓：
+> （一）耕地、林地；
+> （二）城市公园、风景名胜区和文物保护区；
+> （三）水库及河流堤坝附近和水源保护区；
+> （四）铁路、公路主干线两侧。
+> 前款规定区域内现有的坟墓，除受国家保护的具有历史、艺术、科学价值的墓地予以保留外，应当限期迁移或者深埋，不留坟头。
+> 禁止恢复、建立宗族墓地或者返迁、重建已经迁移、平复的坟墓。
+
+[第 17 条 · 禁止区域内现有坟墓的处置 · 查看 Lean 形式化](吉林市殡葬管理条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止区域内现有坟墓的处置。国家保护及历史、艺术、科学价值的判定作为外部事实，期限由外部输入。 -/
+def existingGraveTreatment (restricted nationallyProtected qualifyingValue
+    movedOnTime deeplyBuriedOnTime mound : Bool) : Bool :=
+  !restricted || (nationallyProtected && qualifyingValue) ||
+    ((movedOnTime || deeplyBuriedOnTime) && !mound)
+
+theorem restrictedGraveRemediation (p v m b u : Bool) (h : (p && v) = false) :
+    existingGraveTreatment true p v m b u = true ↔
+      (m = true ∨ b = true) ∧ u = false := by
+  simp [existingGraveTreatment, h]
+
+example : existingGraveTreatment true true true false false true = true := by decide
+example : existingGraveTreatment true false true false true false = true := by decide
+example : existingGraveTreatment true false true false true true = false := by decide
+```
+
+</details>
+
+> 第十八条　在公墓中安葬骨灰的单人墓穴或者双人合葬墓穴，占地面积不得超过一平方米。
+
+[第 18 条 · 公墓内单人或双人合葬骨灰墓穴 · 查看 Lean 形式化](吉林市殡葬管理条例.lean#L91)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公墓内单人或双人合葬骨灰墓穴。面积采用有理数，单位为平方米。 -/
+def cemeteryPlotArea (publicCemetery ashes single doubleJoint : Bool) (area : Rat) : Prop :=
+  (publicCemetery = true ∧ ashes = true ∧ (single = true ∨ doubleJoint = true)) →
+    area ≤ 1
+
+theorem cemeteryPlotAreaLimit (single doubleJoint : Bool) (area : Rat)
+    (kind : single = true ∨ doubleJoint = true) :
+    cemeteryPlotArea true true single doubleJoint area ↔ area ≤ 1 := by
+  constructor
+  · intro h
+    exact h ⟨rfl, rfl, kind⟩
+  · intro h _
+    exact h
+
+example : cemeteryPlotArea true true false true 1 := by unfold cemeteryPlotArea; decide
+example : ¬ cemeteryPlotArea true true true false (11 / 10) := by unfold cemeteryPlotArea; decide +kernel
+```
+
+</details>
 
 ### [吉林市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d89a893ad50f2)
 
@@ -70,45 +382,45 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [吉林市电梯安全管理条例](原文/吉林市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d89a893ad50f2) | 35 | [12](吉林市电梯安全管理条例.lean#L15) · [第 16 条 · 义务](行为规范001.lean#L468) · [第 21 条 · 义务](行为规范001.lean#L472) · [第 26 条 · 义务](行为规范001.lean#L476) · [第 27 条 · 义务](行为规范001.lean#L480) · [第 28 条 · 义务](行为规范001.lean#L484) · [第 31 条 · 义务](行为规范001.lean#L488) · [第 33 条 · 罚款区间](条文补录001.lean#L1092) · [第 35 条 · 施行日](条文补录001.lean#L1112) |
+| [吉林市人民防空工程设施管理条例](原文/吉林市人民防空工程设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e2240101f2) | 37 | [11](吉林市人民防空工程设施管理条例.lean#L11) · [27](吉林市人民防空工程设施管理条例.lean#L27) · [33](吉林市人民防空工程设施管理条例.lean#L50) |
+| [吉林市文明行为促进条例](原文/吉林市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176884a39dc067b) | 21 | [12](吉林市文明行为促进条例.lean#L11) · [15](吉林市文明行为促进条例.lean#L31) · [19](吉林市文明行为促进条例.lean#L51) |
+| [吉林市殡葬管理条例](原文/吉林市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666dc25674eae) | 27 | [9](吉林市殡葬管理条例.lean#L11) · [12](吉林市殡葬管理条例.lean#L30) · [16](吉林市殡葬管理条例.lean#L46) · [17](吉林市殡葬管理条例.lean#L66) · [18](吉林市殡葬管理条例.lean#L91) |
+| [吉林市电梯安全管理条例](原文/吉林市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d89a893ad50f2) | 35 | [第 2 条 · 地域和事项](条文补录301.lean#L390) · [12](吉林市电梯安全管理条例.lean#L15) · [第 14 条 · 分项义务](条文补录301.lean#L406) · [第 16 条 · 义务](行为规范001.lean#L468) · [第 17 条 · 分项禁止](条文补录301.lean#L431) · [第 18 条 · 分项义务](条文补录301.lean#L455) · [第 21 条 · 义务](行为规范001.lean#L472) · [第 22 条 · 列举情形之一](条文补录301.lean#L480) · [第 26 条 · 义务](行为规范001.lean#L476) · [第 27 条 · 义务](行为规范001.lean#L480) · [第 28 条 · 义务](行为规范001.lean#L484) · [第 31 条 · 义务](行为规范001.lean#L488) · [第 33 条 · 罚款区间](条文补录001.lean#L1092) · [第 35 条 · 施行日](条文补录001.lean#L1112) |
 | [吉林市中小学校校园校舍管理条例](原文/吉林市中小学校校园校舍管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161d5c16a290a1e) | 30 | [第 16 条 · 禁止](行为规范001.lean#L12) · [第 23 条 · 禁止](行为规范001.lean#L16) · [第 24 条 · 禁止](行为规范001.lean#L20) |
 | [吉林市人民代表大会专门委员会工作条例](原文/吉林市人民代表大会专门委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2bf66de55470) | 28 | [第 10 条 · 禁止](行为规范001.lean#L27) · [第 20 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 过半数](条文补录101.lean#L29) |
 | [吉林市人民代表大会议事规则](原文/吉林市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c6b04119639c2) | 57 | [第 3 条 · 过半数](条文补录101.lean#L45) · [第 8 条 · 义务](行为规范001.lean#L34) · [第 9 条 · 比例下限](条文补录101.lean#L58) · [第 14 条 · 过半数](条文补录101.lean#L71) · [第 44 条 · 义务](行为规范001.lean#L38) · [第 49 条 · 数量上限](条文补录101.lean#L85) · [第 54 条 · 过半数](条文补录101.lean#L98) |
-| [吉林市住宅物业管理条例](原文/吉林市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a04603d7b5bd9) | 39 | [第 4 条 · 日数余量](条文补录001.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L158) · [第 7 条 · 义务](行为规范001.lean#L162) · [第 12 条 · 数量下限](条文补录101.lean#L113) · [第 14 条 · 数量下限](条文补录101.lean#L125) · [第 16 条 · 义务](行为规范001.lean#L166) · [第 18 条 · 日数余量](条文补录001.lean#L27) · [第 21 条 · 日数余量](条文补录001.lean#L40) · [第 22 条 · 日数余量](条文补录001.lean#L53) · [第 23 条 · 数量下限](条文补录101.lean#L137) · [第 26 条 · 义务](行为规范001.lean#L170) · [第 28 条 · 提前量](条文补录101.lean#L148) · [第 35 条 · 义务](行为规范001.lean#L174) · [第 37 条 · 期限余量](数值规则.lean#L11) |
-| [吉林市住房公积金管理条例](原文/吉林市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e45f114f68) | 31 | [第 10 条 · 日数余量](条文补录001.lean#L67) · [第 11 条 · 日数余量](条文补录001.lean#L80) · [第 15 条 · 工作日数余量](条文补录001.lean#L95) · [第 18 条 · 日数余量](条文补录001.lean#L109) · [第 21 条 · 数量上限](条文补录101.lean#L161) · [第 23 条 · 工作日数余量](条文补录001.lean#L122) · [第 25 条 · 期限余量](数值规则.lean#L25) |
-| [吉林市国有土地上房屋征收与补偿条例](原文/吉林市国有土地上房屋征收与补偿条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e07a2201e5) | 73 | [第 9 条 · 日数余量](条文补录001.lean#L135) · [第 11 条 · 任一情形](条文补录001.lean#L149) · [第 13 条 · 义务](行为规范001.lean#L181) · [第 15 条 · 数量上限](条文补录101.lean#L172) · [第 16 条 · 日数余量](条文补录001.lean#L165) · [第 17 条 · 提前量](条文补录101.lean#L190) · [第 20 条 · 义务](行为规范001.lean#L185) · [第 23 条 · 义务](行为规范001.lean#L189) · [第 24 条 · 期限余量](数值规则.lean#L38) · [第 25 条 · 日数余量](条文补录001.lean#L179) · [第 37 条 · 比例上限](条文补录101.lean#L202) · [第 41 条 · 日数余量](条文补录001.lean#L194) · [第 47 条 · 数量上限](条文补录101.lean#L215) · [第 55 条 · 日数余量](条文补录001.lean#L208) · [第 60 条 · 义务](行为规范001.lean#L193) |
+| [吉林市住宅物业管理条例](原文/吉林市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a04603d7b5bd9) | 39 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 4 条 · 日数余量](条文补录001.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L158) · [第 7 条 · 义务](行为规范001.lean#L162) · [第 12 条 · 数量下限](条文补录101.lean#L113) · [第 14 条 · 数量下限](条文补录101.lean#L125) · [第 15 条 · 列举情形之一](条文补录301.lean#L31) · [第 16 条 · 义务](行为规范001.lean#L166) · [第 18 条 · 日数余量](条文补录001.lean#L27) · [第 21 条 · 日数余量](条文补录001.lean#L40) · [第 22 条 · 日数余量](条文补录001.lean#L53) · [第 23 条 · 数量下限](条文补录101.lean#L137) · [第 26 条 · 义务](行为规范001.lean#L170) · [第 28 条 · 提前量](条文补录101.lean#L148) · [第 35 条 · 义务](行为规范001.lean#L174) · [第 37 条 · 期限余量](数值规则.lean#L11) |
+| [吉林市住房公积金管理条例](原文/吉林市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e45f114f68) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L51) · [第 10 条 · 日数余量](条文补录001.lean#L67) · [第 11 条 · 日数余量](条文补录001.lean#L80) · [第 15 条 · 工作日数余量](条文补录001.lean#L95) · [第 18 条 · 日数余量](条文补录001.lean#L109) · [第 21 条 · 数量上限](条文补录101.lean#L161) · [第 22 条 · 列举情形之一](条文补录301.lean#L67) · [第 23 条 · 工作日数余量](条文补录001.lean#L122) · [第 25 条 · 期限余量](数值规则.lean#L25) |
+| [吉林市国有土地上房屋征收与补偿条例](原文/吉林市国有土地上房屋征收与补偿条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e07a2201e5) | 73 | [第 9 条 · 日数余量](条文补录001.lean#L135) · [第 11 条 · 任一情形](条文补录001.lean#L149) · [第 12 条 · 分项义务](条文补录301.lean#L91) · [第 13 条 · 义务](行为规范001.lean#L181) · [第 15 条 · 数量上限](条文补录101.lean#L172) · [第 16 条 · 日数余量](条文补录001.lean#L165) · [第 17 条 · 提前量](条文补录101.lean#L190) · [第 20 条 · 义务](行为规范001.lean#L185) · [第 23 条 · 义务](行为规范001.lean#L189) · [第 24 条 · 期限余量](数值规则.lean#L38) · [第 25 条 · 日数余量](条文补录001.lean#L179) · [第 37 条 · 比例上限](条文补录101.lean#L202) · [第 41 条 · 日数余量](条文补录001.lean#L194) · [第 47 条 · 数量上限](条文补录101.lean#L215) · [第 55 条 · 日数余量](条文补录001.lean#L208) · [第 60 条 · 义务](行为规范001.lean#L193) |
 | [吉林市国民经济和社会发展计划审批监督条例](原文/吉林市国民经济和社会发展计划审批监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e6aea71ce) | 27 | [第 7 条 · 义务](行为规范001.lean#L45) · [第 8 条 · 义务](行为规范001.lean#L49) · [第 20 条 · 义务](行为规范001.lean#L53) |
 | [吉林市地方立法条例](原文/吉林市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e6608f4fa5) | 69 | [第 6 条 · 义务](行为规范001.lean#L200) · [第 7 条 · 义务](行为规范001.lean#L204) · [第 23 条 · 过半数](条文补录101.lean#L227) · [第 33 条 · 数量下限](条文补录101.lean#L240) · [第 41 条 · 过半数](条文补录101.lean#L251) · [第 45 条 · 义务](行为规范001.lean#L208) · [第 48 条 · 期限余量](数值规则.lean#L52) · [第 53 条 · 日数余量](条文补录001.lean#L222) |
-| [吉林市城区供热管理条例](原文/吉林市城区供热管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177d2a5ddd754da) | 64 | [第 6 条 · 义务](行为规范001.lean#L215) · [第 7 条 · 义务](行为规范001.lean#L219) · [第 12 条 · 义务](行为规范001.lean#L223) · [第 21 条 · 期限余量](数值规则.lean#L65) · [第 23 条 · 义务](行为规范001.lean#L227) · [第 27 条 · 义务](行为规范001.lean#L231) · [第 30 条 · 日数余量](条文补录001.lean#L236) · [第 31 条 · 禁止](行为规范001.lean#L235) · [第 37 条 · 任一情形](条文补录001.lean#L249) · [第 40 条 · 禁止行为](条文补录001.lean#L266) · [第 42 条 · 义务](行为规范001.lean#L239) · [第 54 条 · 罚款区间](条文补录001.lean#L286) · [第 56 条 · 任一情形](条文补录001.lean#L299) · [第 57 条 · 任一情形](条文补录001.lean#L319) · [第 58 条 · 罚款区间](条文补录001.lean#L334) · [第 59 条 · 罚款区间](条文补录001.lean#L352) |
+| [吉林市城区供热管理条例](原文/吉林市城区供热管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177d2a5ddd754da) | 64 | [第 6 条 · 义务](行为规范001.lean#L215) · [第 7 条 · 义务](行为规范001.lean#L219) · [第 12 条 · 义务](行为规范001.lean#L223) · [第 21 条 · 期限余量](数值规则.lean#L65) · [第 23 条 · 义务](行为规范001.lean#L227) · [第 25 条 · 分项义务](条文补录301.lean#L119) · [第 27 条 · 义务](行为规范001.lean#L231) · [第 30 条 · 日数余量](条文补录001.lean#L236) · [第 31 条 · 禁止](行为规范001.lean#L235) · [第 37 条 · 任一情形](条文补录001.lean#L249) · [第 40 条 · 禁止行为](条文补录001.lean#L266) · [第 42 条 · 义务](行为规范001.lean#L239) · [第 54 条 · 罚款区间](条文补录001.lean#L286) · [第 56 条 · 任一情形](条文补录001.lean#L299) · [第 57 条 · 任一情形](条文补录001.lean#L319) · [第 58 条 · 罚款区间](条文补录001.lean#L334) · [第 59 条 · 罚款区间](条文补录001.lean#L352) |
 | [吉林市城区养犬管理条例](原文/吉林市城区养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c5ae0189bf8ee95d2497) | 24 | [第 6 条 · 数量上限](条文补录101.lean#L266) · [第 19 条 · 罚款区间](数值规则.lean#L78) |
 | [吉林市城市园林绿化条例](原文/吉林市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666def3f501b6) | 25 | [第 3 条 · 义务](行为规范001.lean#L246) · [第 12 条 · 义务](行为规范001.lean#L250) · [第 15 条 · 禁止](行为规范001.lean#L254) · [第 18 条 · 禁止行为](条文补录001.lean#L371) |
-| [吉林市城市客运出租汽车管理条例](原文/吉林市城市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288ccacb4334) | 38 | [第 9 条 · 全部条件](条文补录001.lean#L389) · [第 10 条 · 全部条件](条文补录001.lean#L408) · [第 12 条 · 日数余量](条文补录001.lean#L425) · [第 16 条 · 义务](行为规范001.lean#L261) · [第 17 条 · 义务](行为规范001.lean#L265) · [第 21 条 · 任一情形](条文补录001.lean#L443) · [第 32 条 · 期限余量](数值规则.lean#L99) |
-| [吉林市城市房屋安全管理条例](原文/吉林市城市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282982256c5b) | 51 | [第 13 条 · 义务](行为规范001.lean#L272) · [第 17 条 · 期限余量](数值规则.lean#L113) · [第 22 条 · 义务](行为规范001.lean#L276) · [第 29 条 · 工作日数余量](条文补录001.lean#L460) · [第 39 条 · 日数余量](条文补录001.lean#L473) |
+| [吉林市城市客运出租汽车管理条例](原文/吉林市城市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288ccacb4334) | 38 | [第 9 条 · 全部条件](条文补录001.lean#L389) · [第 10 条 · 全部条件](条文补录001.lean#L408) · [第 11 条 · 分项义务](条文补录301.lean#L144) · [第 12 条 · 日数余量](条文补录001.lean#L425) · [第 16 条 · 义务](行为规范001.lean#L261) · [第 17 条 · 义务](行为规范001.lean#L265) · [第 19 条 · 分项义务](条文补录301.lean#L164) · [第 21 条 · 任一情形](条文补录001.lean#L443) · [第 32 条 · 期限余量](数值规则.lean#L99) |
+| [吉林市城市房屋安全管理条例](原文/吉林市城市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282982256c5b) | 51 | [第 2 条 · 地域和事项](条文补录301.lean#L185) · [第 13 条 · 义务](行为规范001.lean#L272) · [第 17 条 · 期限余量](数值规则.lean#L113) · [第 22 条 · 义务](行为规范001.lean#L276) · [第 29 条 · 工作日数余量](条文补录001.lean#L460) · [第 39 条 · 日数余量](条文补录001.lean#L473) |
 | [吉林市城镇国有土地有偿使用条例](原文/吉林市城镇国有土地有偿使用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e4e3710234) | 62 | [第 13 条 · 日数余量](条文补录001.lean#L486) · [第 15 条 · 日数余量](条文补录001.lean#L504) · [第 18 条 · 义务](行为规范001.lean#L283) · [第 20 条 · 日数余量](条文补录001.lean#L521) · [第 26 条 · 数量上限](条文补录101.lean#L284) · [第 34 条 · 日数余量](条文补录001.lean#L534) · [第 39 条 · 日数余量](条文补录001.lean#L551) · [第 43 条 · 日数余量](条文补录001.lean#L567) · [第 47 条 · 全部条件](条文补录001.lean#L583) · [第 51 条 · 比例上限](条文补录101.lean#L296) · [第 56 条 · 罚款区间](条文补录001.lean#L600) · [第 60 条 · 罚款区间](数值规则.lean#L135) |
 | [吉林市工业节约能源条例](原文/吉林市工业节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189bf94d8221ecb) | 34 | [第 6 条 · 义务](行为规范001.lean#L60) · [第 12 条 · 义务](行为规范001.lean#L64) · [第 13 条 · 义务](行为规范001.lean#L68) · [第 17 条 · 义务](行为规范001.lean#L72) · [第 18 条 · 义务](行为规范001.lean#L76) · [第 21 条 · 义务](行为规范001.lean#L80) · [第 27 条 · 义务](行为规范001.lean#L84) |
 | [吉林市工业遗产保护与利用条例](原文/吉林市工业遗产保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0138d343a0325) | 31 | [第 8 条 · 义务](行为规范001.lean#L290) · [第 11 条 · 义务](行为规范001.lean#L294) · [第 13 条 · 义务](行为规范001.lean#L298) · [第 14 条 · 工作日数余量](条文补录001.lean#L613) · [第 15 条 · 义务](行为规范001.lean#L302) · [第 19 条 · 工作日数余量](条文补录001.lean#L627) · [第 28 条 · 禁止行为](条文补录001.lean#L640) · [第 30 条 · 罚款区间](条文补录001.lean#L658) · [31](施行日期.lean#L1) |
 | [吉林市市政设施管理条例](原文/吉林市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e3c97d4f59) | 67 | [第 23 条 · 数量上限](条文补录101.lean#L309) · [第 30 条 · 禁止行为](条文补录001.lean#L673) · [第 36 条 · 禁止行为](条文补录001.lean#L692) · [第 41 条 · 全部条件](条文补录001.lean#L713) · [第 44 条 · 禁止行为](条文补录001.lean#L731) · [第 47 条 · 义务](行为规范001.lean#L309) · [第 50 条 · 义务](行为规范001.lean#L313) · [第 52 条 · 禁止行为](条文补录001.lean#L748) · [第 55 条 · 禁止](行为规范001.lean#L317) · [第 56 条 · 禁止](行为规范001.lean#L321) |
-| [吉林市房屋权属登记条例](原文/吉林市房屋权属登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3684e0447) | 56 | [第 6 条 · 义务](行为规范001.lean#L328) · [第 16 条 · 数量上限](条文补录101.lean#L324) · [第 17 条 · 工作日数余量](条文补录001.lean#L768) · [第 21 条 · 义务](行为规范001.lean#L332) · [第 22 条 · 期限余量](数值规则.lean#L148) · [第 30 条 · 任一情形](条文补录001.lean#L789) · [第 32 条 · 日数余量](条文补录001.lean#L806) · [第 43 条 · 数量上限](条文补录101.lean#L335) · [第 47 条 · 义务](行为规范001.lean#L336) |
+| [吉林市房屋权属登记条例](原文/吉林市房屋权属登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3684e0447) | 56 | [第 3 条 · 地域和事项](条文补录301.lean#L201) · [第 6 条 · 义务](行为规范001.lean#L328) · [第 16 条 · 数量上限](条文补录101.lean#L324) · [第 17 条 · 工作日数余量](条文补录001.lean#L768) · [第 19 条 · 列举情形之一](条文补录301.lean#L217) · [第 21 条 · 义务](行为规范001.lean#L332) · [第 22 条 · 期限余量](数值规则.lean#L148) · [第 30 条 · 任一情形](条文补录001.lean#L789) · [第 32 条 · 日数余量](条文补录001.lean#L806) · [第 37 条 · 列举情形之一](条文补录301.lean#L236) · [第 43 条 · 数量上限](条文补录101.lean#L335) · [第 47 条 · 义务](行为规范001.lean#L336) |
 | [吉林市文明祭祀管理条例](原文/吉林市文明祭祀管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024e96018616603f426460) | 14 | [第 9 条 · 罚款区间](数值规则.lean#L161) · [第 14 条 · 施行日](条文补录001.lean#L820) |
-| [吉林市旅游条例](原文/吉林市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a458a8fda40d5) | 63 | [第 7 条 · 义务](行为规范001.lean#L343) · [第 11 条 · 义务](行为规范001.lean#L347) · [第 28 条 · 义务](行为规范001.lean#L351) · [第 30 条 · 义务](行为规范001.lean#L355) · [第 35 条 · 禁止](行为规范001.lean#L359) · [第 48 条 · 义务](行为规范001.lean#L363) · [第 50 条 · 义务](行为规范001.lean#L367) · [第 55 条 · 义务](行为规范001.lean#L371) · [第 56 条 · 义务](行为规范001.lean#L375) · [第 57 条 · 日数余量](条文补录001.lean#L833) · [第 58 条 · 期限余量](数值规则.lean#L177) |
+| [吉林市旅游条例](原文/吉林市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a458a8fda40d5) | 63 | [第 3 条 · 地域和事项](条文补录301.lean#L257) · [第 7 条 · 义务](行为规范001.lean#L343) · [第 11 条 · 义务](行为规范001.lean#L347) · [第 28 条 · 义务](行为规范001.lean#L351) · [第 30 条 · 义务](行为规范001.lean#L355) · [第 35 条 · 禁止](行为规范001.lean#L359) · [第 45 条 · 分项义务](条文补录301.lean#L273) · [第 48 条 · 义务](行为规范001.lean#L363) · [第 50 条 · 义务](行为规范001.lean#L367) · [第 55 条 · 义务](行为规范001.lean#L371) · [第 56 条 · 义务](行为规范001.lean#L375) · [第 57 条 · 日数余量](条文补录001.lean#L833) · [第 58 条 · 期限余量](数值规则.lean#L177) |
 | [吉林市无偿献血条例](原文/吉林市无偿献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c5ae0189bf9ba50024d7) | 24 | [第 6 条 · 义务](行为规范001.lean#L91) · [第 7 条 · 义务](行为规范001.lean#L95) · [第 15 条 · 义务](行为规范001.lean#L99) · [第 19 条 · 义务](行为规范001.lean#L103) |
 | [吉林市无规定动物疫病区建设管理条例](原文/吉林市无规定动物疫病区建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283081d5740b) | 40 | [第 7 条 · 义务](行为规范001.lean#L110) · [第 15 条 · 义务](行为规范001.lean#L114) · [第 16 条 · 义务](行为规范001.lean#L118) · [第 20 条 · 义务](行为规范001.lean#L122) · [第 27 条 · 义务](行为规范001.lean#L126) · [第 35 条 · 罚款上限](条文补录101.lean#L347) |
 | [吉林市档案管理条例](原文/吉林市档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666df9ccb01c2) | 36 | [第 11 条 · 义务](行为规范001.lean#L382) · [第 12 条 · 义务](行为规范001.lean#L386) · [第 14 条 · 任一情形](条文补录001.lean#L851) · [第 15 条 · 任一情形](条文补录001.lean#L869) · [第 18 条 · 义务](行为规范001.lean#L390) · [第 22 条 · 期限余量](数值规则.lean#L190) · [第 31 条 · 罚款区间](条文补录001.lean#L888) |
 | [吉林市森林资源管理条例](原文/吉林市森林资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e2a7aa0205) | 39 | [第 11 条 · 数量上限](条文补录101.lean#L364) · [第 23 条 · 比例下限](条文补录101.lean#L382) · [第 24 条 · 禁止](行为规范001.lean#L133) |
-| [吉林市民办教育促进条例](原文/吉林市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612824be93670a) | 41 | [第 5 条 · 义务](行为规范001.lean#L397) · [第 15 条 · 义务](行为规范001.lean#L401) · [第 27 条 · 期限余量](数值规则.lean#L211) |
+| [吉林市民办教育促进条例](原文/吉林市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612824be93670a) | 41 | [第 3 条 · 地域和事项](条文补录301.lean#L293) · [第 5 条 · 义务](行为规范001.lean#L397) · [第 15 条 · 义务](行为规范001.lean#L401) · [第 27 条 · 期限余量](数值规则.lean#L211) |
 | [吉林市气象灾害防御条例](原文/吉林市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199c82953533f6b) | 40 | [第 8 条 · 义务](行为规范001.lean#L408) · [第 11 条 · 义务](行为规范001.lean#L412) · [第 16 条 · 义务](行为规范001.lean#L416) · [第 18 条 · 数量下限](条文补录101.lean#L395) · [第 23 条 · 全部条件](条文补录001.lean#L901) · [第 29 条 · 义务](行为规范001.lean#L420) · [第 35 条 · 期限余量](数值规则.lean#L226) |
 | [吉林市水土保持条例](原文/吉林市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666de455301a1) | 31 | [第 27 条 · 罚款区间](数值规则.lean#L239) · [第 29 条 · 禁止](行为规范001.lean#L427) |
-| [吉林市河道管理条例](原文/吉林市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017640ca4ecb64a2) | 40 | [第 40 条 · 施行日](条文补录001.lean#L918) |
+| [吉林市河道管理条例](原文/吉林市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017640ca4ecb64a2) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L309) · [第 40 条 · 施行日](条文补录001.lean#L918) |
 | [吉林市清真食品管理条例](原文/吉林市清真食品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612826028d6879) | 16 | [第 10 条 · 罚款区间](条文补录001.lean#L931) · [第 11 条 · 罚款区间](数值规则.lean#L260) · [第 12 条 · 罚款区间](条文补录001.lean#L944) |
 | [吉林市烟草专卖管理若干规定](原文/吉林市烟草专卖管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161d65f10800a7a) | 17 | [第 7 条 · 期限余量](数值规则.lean#L273) · [第 14 条 · 倍数罚款](条文补录101.lean#L407) · [第 15 条 · 任一情形](条文补录001.lean#L957) |
-| [吉林市爱国卫生工作条例](原文/吉林市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191742807a961f1) | 39 | [第 5 条 · 义务](行为规范001.lean#L434) · [第 38 条 · 罚款区间](数值规则.lean#L287) · [第 39 条 · 施行日](条文补录001.lean#L973) |
-| [吉林市物业管理条例](原文/吉林市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612824c167670e) | 91 | [第 14 条 · 日数余量](条文补录001.lean#L986) · [第 21 条 · 期限余量](数值规则.lean#L303) · [第 22 条 · 义务](行为规范001.lean#L441) · [第 23 条 · 义务](行为规范001.lean#L445) · [第 26 条 · 日数余量](条文补录001.lean#L1000) · [第 28 条 · 义务](行为规范001.lean#L449) · [第 36 条 · 义务](行为规范001.lean#L453) · [第 38 条 · 日数余量](条文补录001.lean#L1015) · [第 42 条 · 日数余量](条文补录001.lean#L1038) · [第 44 条 · 日数余量](条文补录001.lean#L1056) · [第 49 条 · 提前量](条文补录101.lean#L427) · [第 59 条 · 义务](行为规范001.lean#L457) · [第 63 条 · 禁止行为](条文补录001.lean#L1074) · [第 85 条 · 罚款上限](条文补录101.lean#L439) · [第 89 条 · 义务](行为规范001.lean#L461) |
+| [吉林市爱国卫生工作条例](原文/吉林市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191742807a961f1) | 39 | [第 5 条 · 义务](行为规范001.lean#L434) · [第 21 条 · 分项义务](条文补录301.lean#L325) · [第 22 条 · 分项义务](条文补录301.lean#L351) · [第 38 条 · 罚款区间](数值规则.lean#L287) · [第 39 条 · 施行日](条文补录001.lean#L973) |
+| [吉林市物业管理条例](原文/吉林市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612824c167670e) | 91 | [第 2 条 · 地域和事项](条文补录301.lean#L374) · [第 14 条 · 日数余量](条文补录001.lean#L986) · [第 21 条 · 期限余量](数值规则.lean#L303) · [第 22 条 · 义务](行为规范001.lean#L441) · [第 23 条 · 义务](行为规范001.lean#L445) · [第 26 条 · 日数余量](条文补录001.lean#L1000) · [第 28 条 · 义务](行为规范001.lean#L449) · [第 36 条 · 义务](行为规范001.lean#L453) · [第 38 条 · 日数余量](条文补录001.lean#L1015) · [第 42 条 · 日数余量](条文补录001.lean#L1038) · [第 44 条 · 日数余量](条文补录001.lean#L1056) · [第 49 条 · 提前量](条文补录101.lean#L427) · [第 59 条 · 义务](行为规范001.lean#L457) · [第 63 条 · 禁止行为](条文补录001.lean#L1074) · [第 85 条 · 罚款上限](条文补录101.lean#L439) · [第 89 条 · 义务](行为规范001.lean#L461) |
 | [吉林市科学技术协会条例](原文/吉林市科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e713971d3) | 23 | [第 8 条 · 义务](行为规范001.lean#L140) · [第 12 条 · 义务](行为规范001.lean#L144) |
-| [吉林市科学技术进步条例](原文/吉林市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e74504027e) | 53 | [第 31 条 · 义务](行为规范001.lean#L151) · [第 32 条 · 比例下限](条文补录101.lean#L456) · [第 43 条 · 数量下限](条文补录101.lean#L470) |
-| [吉林市绿化管理条例](原文/吉林市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e199144f2b) | 36 | [第 9 条 · 义务](行为规范001.lean#L495) · [第 14 条 · 义务](行为规范001.lean#L499) · [第 25 条 · 禁止行为](条文补录001.lean#L1125) · [第 26 条 · 禁止](行为规范001.lean#L503) |
-| [吉林市防洪条例](原文/吉林市防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a2c1c0b2c42f7) | 24 | [第 16 条 · 禁止](行为规范001.lean#L510) · [第 22 条 · 罚款区间](数值规则.lean#L321) |
-| [吉林市餐厨垃圾管理条例](原文/吉林市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612830d2207462) | 30 | [第 6 条 · 义务](行为规范001.lean#L517) · [第 9 条 · 义务](行为规范001.lean#L521) · [第 11 条 · 全部条件](条文补录001.lean#L1144) · [第 13 条 · 全部条件](条文补录001.lean#L1163) · [第 15 条 · 禁止](行为规范001.lean#L525) · [第 19 条 · 义务](行为规范001.lean#L529) · [第 22 条 · 义务](行为规范001.lean#L533) |
-| [吉林市高危体育经营活动管理条例](原文/吉林市高危体育经营活动管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bf93fbe02134) | 17 | [第 5 条 · 全部条件](条文补录001.lean#L1182) · [第 6 条 · 期限余量](数值规则.lean#L338) · [第 12 条 · 罚款区间](条文补录001.lean#L1200) |
-| [吉林市人民防空工程设施管理条例](原文/吉林市人民防空工程设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e2240101f2) | 37 | — |
-| [吉林市文明行为促进条例](原文/吉林市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176884a39dc067b) | 21 | — |
-| [吉林市殡葬管理条例](原文/吉林市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666dc25674eae) | 27 | — |
+| [吉林市科学技术进步条例](原文/吉林市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e74504027e) | 53 | [第 2 条 · 地域和事项](条文补录301.lean#L499) · [第 31 条 · 义务](行为规范001.lean#L151) · [第 32 条 · 比例下限](条文补录101.lean#L456) · [第 43 条 · 数量下限](条文补录101.lean#L470) |
+| [吉林市绿化管理条例](原文/吉林市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e199144f2b) | 36 | [第 3 条 · 地域和事项](条文补录301.lean#L515) · [第 9 条 · 义务](行为规范001.lean#L495) · [第 14 条 · 义务](行为规范001.lean#L499) · [第 25 条 · 禁止行为](条文补录001.lean#L1125) · [第 26 条 · 禁止](行为规范001.lean#L503) |
+| [吉林市防洪条例](原文/吉林市防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a2c1c0b2c42f7) | 24 | [第 2 条 · 地域和事项](条文补录301.lean#L531) · [第 16 条 · 禁止](行为规范001.lean#L510) · [第 22 条 · 罚款区间](数值规则.lean#L321) |
+| [吉林市餐厨垃圾管理条例](原文/吉林市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612830d2207462) | 30 | [第 6 条 · 义务](行为规范001.lean#L517) · [第 9 条 · 义务](行为规范001.lean#L521) · [第 10 条 · 分项义务](条文补录301.lean#L547) · [第 11 条 · 全部条件](条文补录001.lean#L1144) · [第 12 条 · 分项义务](条文补录301.lean#L567) · [第 13 条 · 全部条件](条文补录001.lean#L1163) · [第 14 条 · 分项义务](条文补录301.lean#L586) · [第 15 条 · 禁止](行为规范001.lean#L525) · [第 16 条 · 分项禁止](条文补录301.lean#L606) · [第 19 条 · 义务](行为规范001.lean#L529) · [第 22 条 · 义务](行为规范001.lean#L533) |
+| [吉林市高危体育经营活动管理条例](原文/吉林市高危体育经营活动管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bf93fbe02134) | 17 | [第 3 条 · 地域和事项](条文补录301.lean#L626) · [第 5 条 · 全部条件](条文补录001.lean#L1182) · [第 6 条 · 期限余量](数值规则.lean#L338) · [第 10 条 · 分项义务](条文补录301.lean#L642) · [第 12 条 · 罚款区间](条文补录001.lean#L1200) |

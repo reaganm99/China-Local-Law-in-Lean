@@ -2,7 +2,7 @@
 
 [返回内蒙古自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **65 件**。其中 63 件合计 **2,483 条**，2 件条数待核。已开始 60 件，含 451 条规则和 18 条施行日。
+候选 **65 件**。其中 63 件合计 **2,483 条**，2 件条数待核。已开始 63 件，含 521 条规则和 18 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,191 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f51f2093514ee)
+
+索引公布日 2024-04-12，施行日 2024-04-12。
+
+> 第八条　本市建立讨论、决定重大事项议题协调机制，沟通协商重大事项议题。
+> 提请市人大常委会讨论、决定的重大事项议题，应当在每年年底向市人大常委会提出，由市人大常委会主任会议决定列入常委会年度工作计划。
+> 未列入市人大常委会年度工作计划，确需提请市人大常委会讨论、决定的重大事项议题，有关国家机关可以向市人大常委会提出，由市人大常委会主任会议决定列入常委会会议议题。
+
+[第 8 条 · 年度工作计划外议题 · 查看 Lean 形式化](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度工作计划外议题。未列入年度工作计划且确需提请的重大事项议题，可由有关国家机关提出；列入会议议题由主任会议决定。 -/
+def offPlanSubmission (outsidePlan necessary relevantAgency : Bool) : Bool :=
+  outsidePlan && necessary && relevantAgency
+
+def offPlanAgenda (outsidePlan necessary relevantAgency directorsDecision : Bool) : Bool :=
+  offPlanSubmission outsidePlan necessary relevantAgency && directorsDecision
+
+theorem offPlanAgendaNeedsDirectorsDecision (outsidePlan necessary relevantAgency : Bool) :
+    offPlanAgenda outsidePlan necessary relevantAgency false = false := by
+  simp [offPlanAgenda]
+
+example : offPlanAgenda true true true true = true := by decide
+example : offPlanAgenda true false true true = false := by decide
+example : offPlanAgenda true true true false = false := by decide
+```
+
+</details>
+
+> 第九条　提请市人大常委会审议的重大事项议案或者报告，包括以下主要内容：
+> （一）该重大事项的基本情况和需要解决的问题；
+> （二）与该重大事项有关的法律、法规、规章和政策依据；
+> （三）决策方案及其可行性说明；
+> （四）与该重大事项有关的统计数据、调查论证报告等资料。
+
+[第 9 条 · 重大事项议案或报告的主要内容 · 查看 Lean 形式化](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大事项议案或报告的主要内容。提请审议的议案或报告须包括基本情况和待解决问题、相关依据、方案与可行性说明以及相关资料。 -/
+def reportComplete
+    (facts problems grounds proposal feasibility materials : Bool) : Bool :=
+  facts && problems && grounds && proposal && feasibility && materials
+
+theorem missingFeasibilityMakesReportIncomplete
+    (facts problems grounds proposal materials : Bool) :
+    reportComplete facts problems grounds proposal false materials = false := by
+  simp [reportComplete]
+
+example : reportComplete true true true true true true = true := by decide
+example : reportComplete true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　依照本规定应当提请市人大常委会讨论、决定的重大事项，有关国家机关自行作出决定的，由市人大常委会责令其纠正或者依法予以撤销。
+> 依照本规定应当向市人大常委会报告的重大事项，有关国家机关未按照要求报告的应当作出说明，并由市人大常委会责令其限期报告。
+
+[第 13 条 · 违反提请或报告要求的处理 · 查看 Lean 形式化](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反提请或报告要求的处理。依法须提请却自行决定的，应责令纠正或依法撤销；依法须报告却未按要求报告的，应作说明并被责令限期报告。 -/
+def correctionOrLawfulRevocation (submissionRequired agencyDecidedItself : Bool) : Bool :=
+  submissionRequired && agencyDecidedItself
+
+def explanationAndDeadlineOrder (reportRequired failedToReportAsRequired : Bool) : Bool :=
+  reportRequired && failedToReportAsRequired
+
+theorem noRequiredReportNoReportingRemedy (failedToReportAsRequired : Bool) :
+    explanationAndDeadlineOrder false failedToReportAsRequired = false := by rfl
+
+example : correctionOrLawfulRevocation true true = true := by decide
+example : correctionOrLawfulRevocation true false = false := by decide
+example : explanationAndDeadlineOrder true true = true := by decide
+example : explanationAndDeadlineOrder false true = false := by decide
+```
+
+</details>
+
+### [呼和浩特市促进中医药发展办法](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f74b1e82c1d2a)
+
+索引公布日 2024-04-12，施行日 2024-04-12。
+
+> 第六条　市、旗县区人民政府应当将中医药事业发展经费列入本级财政预算，保障中医药事业发展。争取国家和自治区医药卫生、民族文化融合发展、科技研发等方面的项目资金，用于中医药事业发展。
+
+[第 6 条 · 第一款财政预算 · 查看 Lean 形式化](呼和浩特市促进中医药发展办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款财政预算。市和旗县区政府须将事业发展经费列入本级财政预算 -/
+def localBudgetRequirement (cityOrBannerCountyDistrict ownBudget : Bool) : Bool :=
+  !cityOrBannerCountyDistrict || ownBudget
+
+theorem coveredGovernmentBudgetRequirement (ownBudget : Bool) :
+    localBudgetRequirement true ownBudget = ownBudget := by
+  cases ownBudget <;> decide
+
+example : localBudgetRequirement true true = true := by decide
+example : localBudgetRequirement true false = false := by decide
+```
+
+</details>
+
+> 第七条　市、旗县区人民政府可以设立蒙医药事业发展基金，通过市场化运作的方式，为蒙医药事业发展筹措资金，保障蒙医药事业可持续健康发展。
+> 鼓励公民、法人和其他组织等社会力量通过捐赠、资助等方式支持发展蒙医药事业，市、旗县区人民政府应当对做出突出贡献的单位和个人给予表彰奖励。
+
+[第 7 条 · 第二款表彰奖励 · 查看 Lean 形式化](呼和浩特市促进中医药发展办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款表彰奖励。市和旗县区政府对有突出贡献的单位和个人负有表彰奖励义务 -/
+def contributionAwardDue (unit individual outstanding : Bool) : Bool :=
+  (unit || individual) && outstanding
+
+theorem unitOrIndividualAward (outstanding : Bool) :
+    contributionAwardDue true false outstanding = outstanding ∧
+      contributionAwardDue false true outstanding = outstanding := by
+  cases outstanding <;> decide
+
+example : contributionAwardDue false true true = true := by decide
+example : contributionAwardDue true false false = false := by decide
+```
+
+</details>
+
+> 第八条　市、旗县区人民政府卫生健康行政主管部门应当建立和完善蒙医药从业人员继续教育培训机制，每年继续教育培训率应当达到100%。蒙医医疗以及科研机构，应当按照每年不低于10%的比例选派蒙医药从业人员到高级别医疗机构以及教学科研机构学习深造，提高业务水平。
+
+[第 8 条 · 继续教育年度比例 · 查看 Lean 形式化](呼和浩特市促进中医药发展办法.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 继续教育年度比例。继续教育培训率须达到百分之百，医疗及科研机构年度选派比例不得低于百分之十 -/
+def annualEducationTargets (personnel trained selected : Nat) : Prop :=
+  trained = personnel ∧ personnel ≤ 10 * selected
+
+theorem tenPersonnelThresholds (trained selected : Nat) :
+    annualEducationTargets 10 trained selected ↔ trained = 10 ∧ 1 ≤ selected := by
+  unfold annualEducationTargets
+  omega
+
+example : annualEducationTargets 10 10 1 := by unfold annualEducationTargets; decide
+example : ¬ annualEducationTargets 10 10 0 := by unfold annualEducationTargets; decide
+example : ¬ annualEducationTargets 10 9 1 := by unfold annualEducationTargets; decide
+```
+
+</details>
+
+> 第九条　市、旗县区人民政府卫生健康行政主管部门以及医疗和科研机构，应当建立蒙医药骨干人才培养、引进机制。医疗和科研机构在人才引进、聘任技术岗位、绩效工资分配时应当向蒙医药从业人员倾斜，重点突出蒙医药特色专业和优秀人才。
+> 公立医疗和科研机构在编制外聘用的蒙医药从业人员的专业技术职务晋升及基本薪酬标准，参照事业编制人员标准执行。
+
+[第 9 条 · 第二款编外聘用待遇 · 查看 Lean 形式化](呼和浩特市促进中医药发展办法.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款编外聘用待遇。公立医疗和科研机构编外聘用的蒙医药从业人员，其专业技术职务晋升及基本薪酬标准参照事业编制人员标准 -/
+def usesEstablishedStaffStandards (coveredPublicInstitution outsideEstablishment practitioner : Bool) : Bool :=
+  coveredPublicInstitution && outsideEstablishment && practitioner
+
+theorem contractPersonnelReferenceConditions (outsideEstablishment practitioner : Bool) :
+    usesEstablishedStaffStandards true outsideEstablishment practitioner = true ↔
+      outsideEstablishment = true ∧ practitioner = true := by
+  cases outsideEstablishment <;> cases practitioner <;> decide
+
+example : usesEstablishedStaffStandards true true true = true := by decide
+example : usesEstablishedStaffStandards false true true = false := by decide
+```
+
+</details>
 
 ### [呼和浩特市养犬管理规定](https://flk.npc.gov.cn/detail?id=ff8081817b63b935017b819364e415a2)
 
@@ -46,6 +231,98 @@ example : ¬ meetsKeepingRule 1 true := by
 
 </details>
 
+### [呼和浩特市城市中小学幼儿园规划建设条例](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db836458c5557)
+
+索引公布日 2021-11-26，施行日 2021-11-26。
+
+> 第六条　市规划行政主管部门会同教育、国土和发展改革等行政主管部门，编制本市城市中小学、幼儿园布局规划，经市人民政府批准后公布实施。各区人民政府应当依据本市城市中小学、幼儿园布局规划，编制本区中小学、幼儿园布局方案，确定中小学、幼儿园建设用地位置和界线。
+> 城市中小学、幼儿园布局规划因城市发展和人口变化确需调整、变更的，应当由区人民政府提出，经市教育、规划行政主管部门同意，报市人民政府批准。
+
+[第 6 条 · 第二款布局规划调整 · 查看 Lean 形式化](呼和浩特市城市中小学幼儿园规划建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款布局规划调整。城市发展和人口变化导致确需调整时，区政府提出，市教育和规划主管部门同意，市政府批准。 -/
+def layoutAdjustmentProcedure (required districtProposal educationConsent planningConsent cityApproval : Bool) : Bool :=
+  required && districtProposal && educationConsent && planningConsent && cityApproval
+
+theorem layoutAdjustmentRequiresCityApproval (required district education planning : Bool) :
+    layoutAdjustmentProcedure required district education planning false = false := by
+  simp [layoutAdjustmentProcedure]
+
+example : layoutAdjustmentProcedure true true true true true = true := by decide
+example : layoutAdjustmentProcedure true true false true true = false := by decide
+```
+
+</details>
+
+> 第九条　中小学、幼儿园的生均用地标准，应当符合下列规定：
+> （一）新区开发建设的中小学、幼儿园，中学生均用地不低于20平方米，小学生均用地不低于15平方米，幼儿园生均用地不低于13平方米；
+> （二）旧城区改造建设的中小学、幼儿园，中学生均用地不低于15平方米，小学生均用地不低于12平方米，幼儿园生均用地不低于10平方米；
+> （三）职业中学和寄宿制学校应当根据需要适当提高生均用地标准。
+
+[第 9 条 · 第一至三项生均用地 · 查看 Lean 形式化](呼和浩特市城市中小学幼儿园规划建设条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一至三项生均用地。以整数面积和学生人数交叉相乘检验基础标准，职业中学和寄宿制学校所需的额外面积按外部评估录入。 -/
+inductive SchoolLevel where
+  | middle | primary | kindergarten
+
+def minimumAreaPerStudent (newDistrict : Bool) (level : SchoolLevel) : Nat :=
+  match newDistrict, level with
+  | true, .middle => 20
+  | true, .primary => 15
+  | true, .kindergarten => 13
+  | false, .middle => 15
+  | false, .primary => 12
+  | false, .kindergarten => 10
+
+def landAreaMeetsStandard (newDistrict : Bool) (level : SchoolLevel)
+    (students area extraPerStudent : Nat) : Prop :=
+  0 < students ∧ students * (minimumAreaPerStudent newDistrict level + extraPerStudent) ≤ area
+
+theorem oldDistrictPrimaryBase (students area : Nat) :
+    landAreaMeetsStandard false .primary students area 0 ↔
+      0 < students ∧ students * 12 ≤ area := by rfl
+
+example : landAreaMeetsStandard false .primary 10 120 0 := by
+  unfold landAreaMeetsStandard minimumAreaPerStudent
+  decide
+example : ¬ landAreaMeetsStandard true .middle 10 209 1 := by
+  unfold landAreaMeetsStandard minimumAreaPerStudent
+  decide
+```
+
+</details>
+
+> 第十四条　城市新区开发时按规划配套建设的中小学、幼儿园，应当与开发建设项目同时规划、同时征地、同时设计、同时交付使用。
+
+[第 14 条 · 新区按规划配套建设 · 查看 Lean 形式化](呼和浩特市城市中小学幼儿园规划建设条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新区按规划配套建设。在城市新区开发按规划配建学校、幼儿园时，检验与开发项目的四项同步。 -/
+def coordinatedSchoolConstruction (newDistrictPlannedSupport
+    planning landAcquisition design delivery : Bool) : Bool :=
+  !newDistrictPlannedSupport || (planning && landAcquisition && design && delivery)
+
+theorem nonsynchronousDeliveryFails (planning landAcquisition design : Bool) :
+    coordinatedSchoolConstruction true planning landAcquisition design false = false := by
+  simp [coordinatedSchoolConstruction]
+
+example : coordinatedSchoolConstruction true true true true true = true := by decide
+example : coordinatedSchoolConstruction true true false true true = false := by decide
+```
+
+</details>
+
 ### [呼和浩特市生物制造产业创新发展促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118decf6b7e98)
 
 索引公布日 2026-09-21。
@@ -77,68 +354,68 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [呼和浩特市养犬管理规定](原文/呼和浩特市养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b63b935017b819364e415a2) | 31 | [16](呼和浩特市养犬管理规定.lean#L15) · [第 19 条 · 日数余量](条文补录001.lean#L275) · [第 24 条 · 罚款区间](条文补录001.lean#L288) · [第 25 条 · 罚款区间](条文补录001.lean#L301) · [第 27 条 · 罚款区间](条文补录001.lean#L314) · [第 28 条 · 罚款区间](条文补录001.lean#L330) |
+| [呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定](原文/呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f51f2093514ee) | 15 | [8](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11) · [9](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L32) · [13](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L53) |
+| [呼和浩特市促进中医药发展办法](原文/呼和浩特市促进中医药发展办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f74b1e82c1d2a) | 21 | [6](呼和浩特市促进中医药发展办法.lean#L11) · [7](呼和浩特市促进中医药发展办法.lean#L26) · [8](呼和浩特市促进中医药发展办法.lean#L43) · [9](呼和浩特市促进中医药发展办法.lean#L60) |
+| [呼和浩特市养犬管理规定](原文/呼和浩特市养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b63b935017b819364e415a2) | 31 | [第 6 条 · 分项义务](条文补录301.lean#L49) · [第 8 条 · 分项义务](条文补录301.lean#L71) · [16](呼和浩特市养犬管理规定.lean#L15) · [第 19 条 · 日数余量](条文补录001.lean#L275) · [第 24 条 · 罚款区间](条文补录001.lean#L288) · [第 25 条 · 罚款区间](条文补录001.lean#L301) · [第 27 条 · 罚款区间](条文补录001.lean#L314) · [第 28 条 · 罚款区间](条文补录001.lean#L330) |
+| [呼和浩特市城市中小学幼儿园规划建设条例](原文/呼和浩特市城市中小学幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db836458c5557) | 25 | [6](呼和浩特市城市中小学幼儿园规划建设条例.lean#L11) · [9](呼和浩特市城市中小学幼儿园规划建设条例.lean#L27) · [14](呼和浩特市城市中小学幼儿园规划建设条例.lean#L62) |
 | [呼和浩特市中心城区环城水带保护条例](原文/呼和浩特市中心城区环城水带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019192b8d3a90ee6) | 27 | [第 16 条 · 义务](行为规范001.lean#L154) · [第 21 条 · 禁止行为](条文补录001.lean#L14) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 罚款区间](条文补录001.lean#L38) · [第 27 条 · 施行日](条文补录001.lean#L52) |
-| [呼和浩特市人民代表大会代表工作条例](原文/呼和浩特市人民代表大会代表工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191b5823169278c) | 45 | [第 4 条 · 义务](行为规范001.lean#L161) · [第 31 条 · 义务](行为规范001.lean#L165) · [第 33 条 · 数量上限](条文补录101.lean#L13) · [第 34 条 · 任一情形](条文补录001.lean#L65) · [第 36 条 · 任一情形](条文补录001.lean#L84) |
+| [呼和浩特市人民代表大会代表工作条例](原文/呼和浩特市人民代表大会代表工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191b5823169278c) | 45 | [第 4 条 · 义务](行为规范001.lean#L161) · [第 31 条 · 义务](行为规范001.lean#L165) · [第 33 条 · 数量上限](条文补录101.lean#L13) · [第 34 条 · 任一情形](条文补录001.lean#L65) · [第 35 条 · 列举情形之一](条文补录301.lean#L14) · [第 36 条 · 任一情形](条文补录001.lean#L84) |
 | [呼和浩特市人民代表大会及其常务委员会立法条例](原文/呼和浩特市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301909154ac8e74e3) | 68 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L16) · [第 29 条 · 过半数](条文补录101.lean#L25) · [第 41 条 · 数量下限](条文补录101.lean#L38) · [第 42 条 · 过半数](条文补录101.lean#L49) · [第 53 条 · 过半数](条文补录101.lean#L66) · [第 58 条 · 义务](行为规范001.lean#L20) |
 | [呼和浩特市人民代表大会常务委员会工作条例](原文/呼和浩特市人民代表大会常务委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701854248df5f0f94) | 57 | [第 24 条 · 过半数](条文补录101.lean#L79) · [第 32 条 · 过半数](条文补录101.lean#L92) · [第 50 条 · 义务](行为规范001.lean#L27) |
 | [呼和浩特市人民代表大会常务委员会议事规则](原文/呼和浩特市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f51ef26ed7062) | 39 | [第 2 条 · 义务](行为规范001.lean#L34) · [第 4 条 · 义务](行为规范001.lean#L38) · [第 6 条 · 过半数](条文补录101.lean#L105) · [第 35 条 · 过半数](条文补录101.lean#L121) |
 | [呼和浩特市人民代表大会议事规则](原文/呼和浩特市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bc9bbbe25258) | 67 | [第 12 条 · 比例下限](条文补录101.lean#L136) · [第 16 条 · 过半数](条文补录101.lean#L151) · [第 20 条 · 过半数](条文补录101.lean#L165) · [第 30 条 · 过半数](条文补录101.lean#L179) · [第 36 条 · 义务](行为规范001.lean#L172) · [第 46 条 · 数量下限](条文补录101.lean#L195) · [第 58 条 · 义务](行为规范001.lean#L176) · [第 62 条 · 过半数](条文补录101.lean#L212) · [第 67 条 · 施行日](条文补录001.lean#L104) |
 | [呼和浩特市住宅小区物业管理条例](原文/呼和浩特市住宅小区物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a45b6e0d3442a) | 53 | [第 13 条 · 义务](行为规范001.lean#L183) · [第 15 条 · 义务](行为规范001.lean#L187) · [第 17 条 · 全部条件](条文补录001.lean#L117) · [第 19 条 · 日数余量](条文补录001.lean#L136) · [第 22 条 · 日数余量](条文补录001.lean#L154) · [第 24 条 · 期限余量](数值规则.lean#L26) · [第 26 条 · 义务](行为规范001.lean#L191) · [第 27 条 · 义务](行为规范001.lean#L195) · [第 33 条 · 义务](行为规范001.lean#L199) · [第 39 条 · 日数余量](条文补录001.lean#L168) · [第 41 条 · 禁止行为](条文补录001.lean#L181) · [第 46 条 · 义务](行为规范001.lean#L203) · [第 47 条 · 业主参与及四分之三同意](条文补录201.lean#L13) · [第 49 条 · 罚款区间](条文补录001.lean#L200) · [第 50 条 · 罚款区间](条文补录001.lean#L213) · [第 53 条 · 施行日](条文补录001.lean#L226) |
 | [呼和浩特市全民义务植树条例](原文/呼和浩特市全民义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288c9a01430a) | 23 | [第 2 条 · 义务](行为规范001.lean#L210) · [第 4 条 · 未满周岁](条文补录101.lean#L225) · [第 20 条 · 任一情形](条文补录001.lean#L239) |
-| [呼和浩特市公路路政管理条例](原文/呼和浩特市公路路政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b48d5a825687d) | 28 | [第 9 条 · 禁止行为](条文补录001.lean#L255) · [第 10 条 · 数量下限](条文补录101.lean#L237) · [第 12 条 · 禁止](行为规范001.lean#L217) · [第 26 条 · 罚款区间](数值规则.lean#L39) |
-| [呼和浩特市再生水利用管理条例](原文/呼和浩特市再生水利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2d7212e9264d) | 27 | [第 7 条 · 义务](行为规范001.lean#L224) · [第 15 条 · 提前量](条文补录101.lean#L254) · [第 20 条 · 禁止行为](条文补录001.lean#L343) · [第 21 条 · 任一情形](条文补录001.lean#L362) · [第 22 条 · 罚款区间](条文补录001.lean#L378) · [第 23 条 · 罚款区间](数值规则.lean#L52) · [第 24 条 · 罚款区间](条文补录001.lean#L391) · [第 25 条 · 罚款区间](条文补录001.lean#L404) |
-| [呼和浩特市博物馆发展促进条例](原文/呼和浩特市博物馆发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190914495cb0448) | 45 | [第 6 条 · 义务](行为规范001.lean#L231) · [第 13 条 · 义务](行为规范001.lean#L235) · [第 19 条 · 义务](行为规范001.lean#L239) · [第 42 条 · 义务](行为规范001.lean#L243) · [第 45 条 · 施行日](条文补录001.lean#L419) |
+| [呼和浩特市公路路政管理条例](原文/呼和浩特市公路路政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b48d5a825687d) | 28 | [第 2 条 · 地域和事项](条文补录301.lean#L32) · [第 9 条 · 禁止行为](条文补录001.lean#L255) · [第 10 条 · 数量下限](条文补录101.lean#L237) · [第 12 条 · 禁止](行为规范001.lean#L217) · [第 26 条 · 罚款区间](数值规则.lean#L39) |
+| [呼和浩特市再生水利用管理条例](原文/呼和浩特市再生水利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2d7212e9264d) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L89) · [第 7 条 · 义务](行为规范001.lean#L224) · [第 15 条 · 提前量](条文补录101.lean#L254) · [第 19 条 · 分项义务](条文补录301.lean#L105) · [第 20 条 · 禁止行为](条文补录001.lean#L343) · [第 21 条 · 任一情形](条文补录001.lean#L362) · [第 22 条 · 罚款区间](条文补录001.lean#L378) · [第 23 条 · 罚款区间](数值规则.lean#L52) · [第 24 条 · 罚款区间](条文补录001.lean#L391) · [第 25 条 · 罚款区间](条文补录001.lean#L404) |
+| [呼和浩特市博物馆发展促进条例](原文/呼和浩特市博物馆发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190914495cb0448) | 45 | [第 2 条 · 地域和事项](条文补录301.lean#L125) · [第 6 条 · 义务](行为规范001.lean#L231) · [第 13 条 · 义务](行为规范001.lean#L235) · [第 19 条 · 义务](行为规范001.lean#L239) · [第 42 条 · 义务](行为规范001.lean#L243) · [第 45 条 · 施行日](条文补录001.lean#L419) |
 | [呼和浩特市古树名木保护条例](原文/呼和浩特市古树名木保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed8d0951f2297) | 29 | [第 12 条 · 义务](行为规范001.lean#L250) · [第 13 条 · 义务](行为规范001.lean#L254) · [第 14 条 · 日数余量](条文补录001.lean#L432) · [第 15 条 · 义务](行为规范001.lean#L258) · [第 16 条 · 义务](行为规范001.lean#L262) · [第 18 条 · 义务](行为规范001.lean#L266) · [第 21 条 · 禁止行为](条文补录001.lean#L456) · [第 23 条 · 义务](行为规范001.lean#L270) · [第 24 条 · 期限余量](数值规则.lean#L65) · [第 26 条 · 罚款区间](条文补录001.lean#L475) · [第 27 条 · 罚款区间](条文补录001.lean#L488) |
 | [呼和浩特市国防教育条例](原文/呼和浩特市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e5c4671be) | 26 | [第 9 条 · 数量下限](条文补录101.lean#L265) · [第 11 条 · 义务](行为规范001.lean#L45) · [第 13 条 · 义务](行为规范001.lean#L49) · [第 15 条 · 义务](行为规范001.lean#L53) · [第 17 条 · 义务](行为规范001.lean#L57) · [第 19 条 · 义务](行为规范001.lean#L61) · [第 23 条 · 义务](行为规范001.lean#L65) |
 | [呼和浩特市地名管理条例](原文/呼和浩特市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f93c5268159e7) | 37 | [第 6 条 · 义务](行为规范001.lean#L277) · [第 8 条 · 义务](行为规范001.lean#L281) · [第 12 条 · 期限余量](数值规则.lean#L78) · [第 13 条 · 日数余量](条文补录001.lean#L502) · [第 25 条 · 禁止](行为规范001.lean#L285) · [第 26 条 · 任一情形](条文补录001.lean#L517) · [第 27 条 · 工作日数余量](条文补录001.lean#L534) · [第 29 条 · 义务](行为规范001.lean#L289) · [第 31 条 · 罚款区间](条文补录001.lean#L547) · [第 33 条 · 倍数罚款](条文补录101.lean#L276) · [第 34 条 · 罚款区间](条文补录001.lean#L560) |
-| [呼和浩特市城乡规划条例](原文/呼和浩特市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f751dd2d103fc) | 76 | [第 20 条 · 数量下限](条文补录101.lean#L290) · [第 21 条 · 义务](行为规范001.lean#L296) · [第 28 条 · 义务](行为规范001.lean#L300) · [第 34 条 · 数量上限](条文补录101.lean#L302) · [第 36 条 · 数量上限](条文补录101.lean#L313) · [第 39 条 · 数量上限](条文补录101.lean#L327) · [第 42 条 · 数量上限](条文补录101.lean#L339) · [第 45 条 · 数量下限](条文补录101.lean#L350) · [第 50 条 · 数量上限](条文补录101.lean#L362) · [第 58 条 · 任一情形](条文补录001.lean#L573) · [第 61 条 · 义务](行为规范001.lean#L304) · [第 62 条 · 义务](行为规范001.lean#L308) · [第 72 条 · 罚款区间](数值规则.lean#L92) |
-| [呼和浩特市城市供水用水条例](原文/呼和浩特市城市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2d7268401887) | 69 | [第 5 条 · 义务](行为规范001.lean#L315) · [第 6 条 · 义务](行为规范001.lean#L319) · [第 7 条 · 义务](行为规范001.lean#L323) · [第 8 条 · 义务](行为规范001.lean#L327) · [第 15 条 · 日数余量](条文补录001.lean#L591) · [第 18 条 · 义务](行为规范001.lean#L331) · [第 22 条 · 义务](行为规范001.lean#L335) · [第 23 条 · 义务](行为规范001.lean#L339) · [第 26 条 · 义务](行为规范001.lean#L343) · [第 30 条 · 义务](行为规范001.lean#L347) · [第 33 条 · 提前量](条文补录101.lean#L375) · [第 34 条 · 工作日数余量](条文补录001.lean#L606) · [第 35 条 · 义务](行为规范001.lean#L351) · [第 36 条 · 义务](行为规范001.lean#L355) · [第 39 条 · 日数余量](条文补录001.lean#L620) · [第 42 条 · 义务](行为规范001.lean#L359) · [第 43 条 · 工作日数余量](条文补录001.lean#L633) · [第 45 条 · 提前量](条文补录101.lean#L387) · [第 47 条 · 义务](行为规范001.lean#L363) · [第 49 条 · 义务](行为规范001.lean#L367) · [第 50 条 · 义务](行为规范001.lean#L371) · [第 52 条 · 义务](行为规范001.lean#L375) · [第 53 条 · 义务](行为规范001.lean#L379) · [第 56 条 · 罚款区间](条文补录001.lean#L646) · [第 57 条 · 罚款区间](条文补录001.lean#L659) · [第 58 条 · 罚款区间](条文补录001.lean#L672) · [第 59 条 · 罚款区间](条文补录001.lean#L685) · [第 60 条 · 罚款区间](条文补录001.lean#L698) · [第 61 条 · 罚款区间](数值规则.lean#L105) · [第 62 条 · 罚款区间](条文补录001.lean#L711) · [第 63 条 · 罚款区间](条文补录001.lean#L724) · [第 64 条 · 罚款区间](条文补录001.lean#L737) |
+| [呼和浩特市城乡规划条例](原文/呼和浩特市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f751dd2d103fc) | 76 | [第 15 条 · 分项义务](条文补录301.lean#L142) · [第 20 条 · 数量下限](条文补录101.lean#L290) · [第 21 条 · 义务](行为规范001.lean#L296) · [第 28 条 · 义务](行为规范001.lean#L300) · [第 34 条 · 数量上限](条文补录101.lean#L302) · [第 36 条 · 数量上限](条文补录101.lean#L313) · [第 39 条 · 数量上限](条文补录101.lean#L327) · [第 42 条 · 数量上限](条文补录101.lean#L339) · [第 45 条 · 数量下限](条文补录101.lean#L350) · [第 50 条 · 数量上限](条文补录101.lean#L362) · [第 58 条 · 任一情形](条文补录001.lean#L573) · [第 61 条 · 义务](行为规范001.lean#L304) · [第 62 条 · 义务](行为规范001.lean#L308) · [第 72 条 · 罚款区间](数值规则.lean#L92) |
+| [呼和浩特市城市供水用水条例](原文/呼和浩特市城市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2d7268401887) | 69 | [第 5 条 · 义务](行为规范001.lean#L315) · [第 6 条 · 义务](行为规范001.lean#L319) · [第 7 条 · 义务](行为规范001.lean#L323) · [第 8 条 · 义务](行为规范001.lean#L327) · [第 15 条 · 日数余量](条文补录001.lean#L591) · [第 18 条 · 义务](行为规范001.lean#L331) · [第 22 条 · 义务](行为规范001.lean#L335) · [第 23 条 · 义务](行为规范001.lean#L339) · [第 26 条 · 义务](行为规范001.lean#L343) · [第 30 条 · 义务](行为规范001.lean#L347) · [第 33 条 · 提前量](条文补录101.lean#L375) · [第 34 条 · 工作日数余量](条文补录001.lean#L606) · [第 35 条 · 义务](行为规范001.lean#L351) · [第 36 条 · 义务](行为规范001.lean#L355) · [第 39 条 · 日数余量](条文补录001.lean#L620) · [第 42 条 · 义务](行为规范001.lean#L359) · [第 43 条 · 工作日数余量](条文补录001.lean#L633) · [第 45 条 · 提前量](条文补录101.lean#L387) · [第 46 条 · 分项禁止](条文补录301.lean#L164) · [第 47 条 · 义务](行为规范001.lean#L363) · [第 49 条 · 义务](行为规范001.lean#L367) · [第 50 条 · 义务](行为规范001.lean#L371) · [第 52 条 · 义务](行为规范001.lean#L375) · [第 53 条 · 义务](行为规范001.lean#L379) · [第 56 条 · 罚款区间](条文补录001.lean#L646) · [第 57 条 · 罚款区间](条文补录001.lean#L659) · [第 58 条 · 罚款区间](条文补录001.lean#L672) · [第 59 条 · 罚款区间](条文补录001.lean#L685) · [第 60 条 · 罚款区间](条文补录001.lean#L698) · [第 61 条 · 罚款区间](数值规则.lean#L105) · [第 62 条 · 罚款区间](条文补录001.lean#L711) · [第 63 条 · 罚款区间](条文补录001.lean#L724) · [第 64 条 · 罚款区间](条文补录001.lean#L737) |
 | [呼和浩特市城市供热管理条例](原文/呼和浩特市城市供热管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018caf2e23b12409) | 51 | [第 18 条 · 禁止行为](条文补录001.lean#L750) · [第 21 条 · 义务](行为规范001.lean#L386) · [第 23 条 · 日数余量](条文补录001.lean#L770) · [第 26 条 · 义务](行为规范001.lean#L390) · [第 28 条 · 义务](行为规范001.lean#L394) · [第 30 条 · 禁止行为](条文补录001.lean#L787) · [第 35 条 · 义务](行为规范001.lean#L398) · [第 36 条 · 义务](行为规范001.lean#L402) · [第 37 条 · 义务](行为规范001.lean#L406) · [第 41 条 · 期限余量](数值规则.lean#L118) · [第 43 条 · 罚款区间](条文补录001.lean#L805) · [第 44 条 · 罚款区间](条文补录001.lean#L818) · [第 45 条 · 罚款区间](条文补录001.lean#L831) · [第 46 条 · 罚款区间](条文补录001.lean#L852) |
-| [呼和浩特市城市公共汽车客运管理条例](原文/呼和浩特市城市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128917e9a4826) | 38 | [第 7 条 · 义务](行为规范001.lean#L413) · [第 9 条 · 义务](行为规范001.lean#L417) · [第 10 条 · 义务](行为规范001.lean#L421) · [第 13 条 · 义务](行为规范001.lean#L425) · [第 15 条 · 义务](行为规范001.lean#L429) · [第 20 条 · 期限余量](数值规则.lean#L132) · [第 26 条 · 任一情形](条文补录001.lean#L865) · [第 28 条 · 义务](行为规范001.lean#L433) · [第 31 条 · 罚款区间](条文补录001.lean#L881) · [第 32 条 · 罚款区间](条文补录001.lean#L894) · [第 33 条 · 罚款区间](条文补录001.lean#L910) · [第 34 条 · 罚款区间](条文补录001.lean#L923) |
-| [呼和浩特市城市房地产交易管理条例](原文/呼和浩特市城市房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056be4e2f335a) | 36 | [第 10 条 · 日数余量](条文补录001.lean#L938) · [第 25 条 · 全部条件](条文补录001.lean#L952) · [第 26 条 · 期限余量](数值规则.lean#L146) · [第 27 条 · 义务](行为规范001.lean#L440) · [第 31 条 · 禁止行为](条文补录001.lean#L968) |
-| [呼和浩特市城市排水管理条例](原文/呼和浩特市城市排水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2d72ad910e65) | 29 | [第 17 条 · 义务](行为规范001.lean#L447) · [第 26 条 · 罚款区间](数值规则.lean#L160) |
+| [呼和浩特市城市公共汽车客运管理条例](原文/呼和浩特市城市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128917e9a4826) | 38 | [第 7 条 · 义务](行为规范001.lean#L413) · [第 9 条 · 义务](行为规范001.lean#L417) · [第 10 条 · 义务](行为规范001.lean#L421) · [第 13 条 · 义务](行为规范001.lean#L425) · [第 15 条 · 义务](行为规范001.lean#L429) · [第 20 条 · 期限余量](数值规则.lean#L132) · [第 21 条 · 分项义务](条文补录301.lean#L189) · [第 22 条 · 分项义务](条文补录301.lean#L214) · [第 24 条 · 分项义务](条文补录301.lean#L236) · [第 26 条 · 任一情形](条文补录001.lean#L865) · [第 28 条 · 义务](行为规范001.lean#L433) · [第 30 条 · 分项禁止](条文补录301.lean#L257) · [第 31 条 · 罚款区间](条文补录001.lean#L881) · [第 32 条 · 罚款区间](条文补录001.lean#L894) · [第 33 条 · 罚款区间](条文补录001.lean#L910) · [第 34 条 · 罚款区间](条文补录001.lean#L923) |
+| [呼和浩特市城市房地产交易管理条例](原文/呼和浩特市城市房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056be4e2f335a) | 36 | [第 10 条 · 日数余量](条文补录001.lean#L938) · [第 21 条 · 列举情形之一](条文补录301.lean#L276) · [第 25 条 · 全部条件](条文补录001.lean#L952) · [第 26 条 · 期限余量](数值规则.lean#L146) · [第 27 条 · 义务](行为规范001.lean#L440) · [第 31 条 · 禁止行为](条文补录001.lean#L968) |
+| [呼和浩特市城市排水管理条例](原文/呼和浩特市城市排水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a2d72ad910e65) | 29 | [第 3 条 · 地域和事项](条文补录301.lean#L297) · [第 16 条 · 分项义务](条文补录301.lean#L313) · [第 17 条 · 义务](行为规范001.lean#L447) · [第 26 条 · 罚款区间](数值规则.lean#L160) |
 | [呼和浩特市城市绿化条例](原文/呼和浩特市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f74b350407ec4) | 60 | [第 14 条 · 数量下限](条文补录101.lean#L399) · [第 18 条 · 义务](行为规范001.lean#L454) · [第 26 条 · 期限余量](数值规则.lean#L173) · [第 28 条 · 任一情形](条文补录001.lean#L986) · [第 29 条 · 任一情形](条文补录001.lean#L1003) · [第 31 条 · 禁止行为](条文补录001.lean#L1021) · [第 32 条 · 日数余量](条文补录001.lean#L1044) · [第 52 条 · 罚款区间](条文补录001.lean#L1057) · [第 53 条 · 罚款区间](条文补录001.lean#L1070) |
 | [呼和浩特市城市道路设施管理条例](原文/呼和浩特市城市道路设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128864b913dea) | 43 | [第 8 条 · 义务](行为规范001.lean#L461) · [第 9 条 · 义务](行为规范001.lean#L465) · [第 15 条 · 义务](行为规范001.lean#L469) · [第 20 条 · 禁止行为](条文补录001.lean#L1083) · [第 23 条 · 日数余量](条文补录001.lean#L1101) · [第 26 条 · 工作日数余量](条文补录001.lean#L1121) · [第 27 条 · 比例下限](条文补录101.lean#L413) · [第 31 条 · 罚款区间](条文补录001.lean#L1134) · [第 34 条 · 罚款区间](数值规则.lean#L188) · [第 36 条 · 罚款区间](条文补录001.lean#L1147) · [第 37 条 · 罚款区间](条文补录001.lean#L1160) · [第 38 条 · 罚款上限](条文补录101.lean#L427) · [第 39 条 · 罚款上限](条文补录101.lean#L442) · [第 40 条 · 罚款区间](条文补录001.lean#L1178) |
-| [呼和浩特市基本菜田保护条例](原文/呼和浩特市基本菜田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282dd8b6712c) | 31 | [第 4 条 · 义务](行为规范001.lean#L476) · [第 12 条 · 义务](行为规范001.lean#L480) · [第 15 条 · 义务](行为规范001.lean#L484) · [第 25 条 · 罚款上限](条文补录101.lean#L453) · [第 28 条 · 罚款区间](数值规则.lean#L201) |
-| [呼和浩特市大气污染防治条例](原文/呼和浩特市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056bd2ae53327) | 42 | [第 9 条 · 义务](行为规范001.lean#L491) · [第 15 条 · 义务](行为规范001.lean#L495) · [第 18 条 · 义务](行为规范001.lean#L499) · [第 19 条 · 义务](行为规范001.lean#L503) · [第 25 条 · 义务](行为规范001.lean#L507) · [第 27 条 · 义务](行为规范001.lean#L511) · [第 28 条 · 义务](行为规范001.lean#L515) · [第 29 条 · 数量下限](条文补录101.lean#L464) · [第 32 条 · 义务](行为规范001.lean#L519) · [第 40 条 · 罚款区间](数值规则.lean#L214) |
+| [呼和浩特市基本菜田保护条例](原文/呼和浩特市基本菜田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282dd8b6712c) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L333) · [第 4 条 · 义务](行为规范001.lean#L476) · [第 12 条 · 义务](行为规范001.lean#L480) · [第 15 条 · 义务](行为规范001.lean#L484) · [第 25 条 · 罚款上限](条文补录101.lean#L453) · [第 28 条 · 罚款区间](数值规则.lean#L201) |
+| [呼和浩特市大气污染防治条例](原文/呼和浩特市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056bd2ae53327) | 42 | [第 2 条 · 地域和事项](条文补录301.lean#L349) · [第 9 条 · 义务](行为规范001.lean#L491) · [第 15 条 · 义务](行为规范001.lean#L495) · [第 18 条 · 义务](行为规范001.lean#L499) · [第 19 条 · 义务](行为规范001.lean#L503) · [第 25 条 · 义务](行为规范001.lean#L507) · [第 27 条 · 义务](行为规范001.lean#L511) · [第 28 条 · 义务](行为规范001.lean#L515) · [第 29 条 · 数量下限](条文补录101.lean#L464) · [第 32 条 · 义务](行为规范001.lean#L519) · [第 40 条 · 罚款区间](数值规则.lean#L214) |
 | [呼和浩特市大青山前坡生态保护条例](原文/呼和浩特市大青山前坡生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e81550169d7e42be56e82) | 31 | [第 10 条 · 义务](行为规范001.lean#L526) · [第 26 条 · 罚款区间](条文补录001.lean#L1191) · [第 27 条 · 罚款区间](条文补录001.lean#L1204) · [第 28 条 · 罚款区间](数值规则.lean#L227) |
 | [呼和浩特市大黑河郊野公园生态保护条例](原文/呼和浩特市大黑河郊野公园生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056bd8d6d404b) | 32 | [第 10 条 · 义务](行为规范001.lean#L533) · [第 15 条 · 义务](行为规范001.lean#L537) · [第 16 条 · 禁止行为](条文补录001.lean#L1218) · [第 21 条 · 义务](行为规范001.lean#L541) · [第 22 条 · 义务](行为规范001.lean#L545) · [第 29 条 · 罚款区间](条文补录001.lean#L1243) · [第 30 条 · 罚款区间](数值规则.lean#L240) · [第 31 条 · 任一情形](条文补录001.lean#L1257) |
-| [呼和浩特市实施《中华人民共和国工会法》办法](原文/呼和浩特市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2865d6067a9b) | 32 | [第 8 条 · 禁止](行为规范001.lean#L72) |
-| [呼和浩特市客运出租汽车管理条例](原文/呼和浩特市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b48d6e88c0b15) | 50 | [第 5 条 · 义务](行为规范001.lean#L552) · [第 7 条 · 义务](行为规范001.lean#L556) · [第 8 条 · 义务](行为规范001.lean#L560) · [第 10 条 · 日数余量](条文补录001.lean#L1274) · [第 13 条 · 任一情形](条文补录001.lean#L1287) · [第 24 条 · 任一情形](条文补录001.lean#L1304) · [第 25 条 · 任一情形](条文补录001.lean#L1326) · [第 28 条 · 义务](行为规范001.lean#L564) · [第 29 条 · 义务](行为规范001.lean#L568) · [第 30 条 · 义务](行为规范001.lean#L572) · [第 31 条 · 义务](行为规范001.lean#L576) · [第 32 条 · 义务](行为规范001.lean#L580) · [第 33 条 · 义务](行为规范001.lean#L584) · [第 35 条 · 义务](行为规范001.lean#L588) · [第 36 条 · 义务](行为规范001.lean#L592) · [第 39 条 · 罚款区间](条文补录001.lean#L1342) · [第 40 条 · 罚款区间](条文补录001.lean#L1360) · [第 41 条 · 罚款区间](条文补录001.lean#L1373) · [第 42 条 · 罚款区间](条文补录001.lean#L1386) · [第 44 条 · 罚款区间](数值规则.lean#L253) · [第 45 条 · 任一情形](条文补录001.lean#L1401) · [第 46 条 · 罚款区间](条文补录001.lean#L1418) · [第 47 条 · 罚款区间](条文补录001.lean#L1439) |
-| [呼和浩特市就业促进条例](原文/呼和浩特市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b48c9a7fb0ee5) | 57 | [第 42 条 · 数量下限](条文补录101.lean#L478) · [第 57 条 · 施行日](条文补录001.lean#L1453) |
-| [呼和浩特市废弃食用油脂管理条例](原文/呼和浩特市废弃食用油脂管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca77e88017cbaa9d35121a3) | 15 | [第 5 条 · 义务](行为规范001.lean#L599) · [第 8 条 · 禁止行为](条文补录001.lean#L1466) · [第 10 条 · 禁止行为](条文补录001.lean#L1482) · [第 11 条 · 罚款区间](条文补录001.lean#L1498) · [第 12 条 · 罚款区间](数值规则.lean#L266) · [第 13 条 · 罚款区间](条文补录001.lean#L1517) · [第 14 条 · 任一情形](条文补录001.lean#L1530) |
-| [呼和浩特市建设工程招标投标管理条例](原文/呼和浩特市建设工程招标投标管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbb0e6284259) | 50 | [第 8 条 · 禁止](行为规范001.lean#L606) · [第 17 条 · 任一情形](条文补录001.lean#L1547) · [第 22 条 · 任一情形](条文补录001.lean#L1565) · [第 23 条 · 禁止行为](条文补录001.lean#L1582) · [第 29 条 · 禁止行为](条文补录001.lean#L1600) · [第 36 条 · 数量上限](条文补录101.lean#L491) · [第 39 条 · 日数余量](条文补录001.lean#L1621) · [第 40 条 · 期限余量](数值规则.lean#L283) · [第 44 条 · 任一情形](条文补录001.lean#L1636) · [第 50 条 · 施行日](条文补录001.lean#L1655) |
-| [呼和浩特市房屋使用安全管理条例](原文/呼和浩特市房屋使用安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e99e77004740) | 50 | [第 6 条 · 义务](行为规范001.lean#L613) · [第 22 条 · 期限余量](数值规则.lean#L298) · [第 32 条 · 义务](行为规范001.lean#L617) · [第 40 条 · 义务](行为规范001.lean#L621) · [第 43 条 · 罚款区间](条文补录001.lean#L1668) · [第 44 条 · 罚款区间](条文补录001.lean#L1682) · [第 45 条 · 罚款区间](条文补录001.lean#L1695) · [第 46 条 · 罚款区间](条文补录001.lean#L1712) · [第 47 条 · 罚款区间](条文补录001.lean#L1725) |
+| [呼和浩特市实施《中华人民共和国工会法》办法](原文/呼和浩特市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2865d6067a9b) | 32 | [第 4 条 · 分项义务](条文补录301.lean#L365) · [第 8 条 · 禁止](行为规范001.lean#L72) · [第 25 条 · 分项义务](条文补录301.lean#L385) |
+| [呼和浩特市客运出租汽车管理条例](原文/呼和浩特市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b48d6e88c0b15) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L406) · [第 5 条 · 义务](行为规范001.lean#L552) · [第 7 条 · 义务](行为规范001.lean#L556) · [第 8 条 · 义务](行为规范001.lean#L560) · [第 10 条 · 日数余量](条文补录001.lean#L1274) · [第 13 条 · 任一情形](条文补录001.lean#L1287) · [第 14 条 · 列举情形之一](条文补录301.lean#L423) · [第 15 条 · 分项义务](条文补录301.lean#L444) · [第 21 条 · 分项义务](条文补录301.lean#L468) · [第 23 条 · 分项义务](条文补录301.lean#L488) · [第 24 条 · 任一情形](条文补录001.lean#L1304) · [第 25 条 · 任一情形](条文补录001.lean#L1326) · [第 28 条 · 义务](行为规范001.lean#L564) · [第 29 条 · 义务](行为规范001.lean#L568) · [第 30 条 · 义务](行为规范001.lean#L572) · [第 31 条 · 义务](行为规范001.lean#L576) · [第 32 条 · 义务](行为规范001.lean#L580) · [第 33 条 · 义务](行为规范001.lean#L584) · [第 35 条 · 义务](行为规范001.lean#L588) · [第 36 条 · 义务](行为规范001.lean#L592) · [第 39 条 · 罚款区间](条文补录001.lean#L1342) · [第 40 条 · 罚款区间](条文补录001.lean#L1360) · [第 41 条 · 罚款区间](条文补录001.lean#L1373) · [第 42 条 · 罚款区间](条文补录001.lean#L1386) · [第 44 条 · 罚款区间](数值规则.lean#L253) · [第 45 条 · 任一情形](条文补录001.lean#L1401) · [第 46 条 · 罚款区间](条文补录001.lean#L1418) · [第 47 条 · 罚款区间](条文补录001.lean#L1439) |
+| [呼和浩特市就业促进条例](原文/呼和浩特市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b48c9a7fb0ee5) | 57 | [第 2 条 · 地域和事项](条文补录301.lean#L518) · [第 42 条 · 数量下限](条文补录101.lean#L478) · [第 57 条 · 施行日](条文补录001.lean#L1453) |
+| [呼和浩特市废弃食用油脂管理条例](原文/呼和浩特市废弃食用油脂管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca77e88017cbaa9d35121a3) | 15 | [第 5 条 · 义务](行为规范001.lean#L599) · [第 7 条 · 分项义务](条文补录301.lean#L534) · [第 8 条 · 禁止行为](条文补录001.lean#L1466) · [第 9 条 · 分项义务](条文补录301.lean#L553) · [第 10 条 · 禁止行为](条文补录001.lean#L1482) · [第 11 条 · 罚款区间](条文补录001.lean#L1498) · [第 12 条 · 罚款区间](数值规则.lean#L266) · [第 13 条 · 罚款区间](条文补录001.lean#L1517) · [第 14 条 · 任一情形](条文补录001.lean#L1530) |
+| [呼和浩特市建设工程招标投标管理条例](原文/呼和浩特市建设工程招标投标管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbb0e6284259) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L574) · [第 8 条 · 禁止](行为规范001.lean#L606) · [第 17 条 · 任一情形](条文补录001.lean#L1547) · [第 22 条 · 任一情形](条文补录001.lean#L1565) · [第 23 条 · 禁止行为](条文补录001.lean#L1582) · [第 29 条 · 禁止行为](条文补录001.lean#L1600) · [第 36 条 · 数量上限](条文补录101.lean#L491) · [第 39 条 · 日数余量](条文补录001.lean#L1621) · [第 40 条 · 期限余量](数值规则.lean#L283) · [第 44 条 · 任一情形](条文补录001.lean#L1636) · [第 50 条 · 施行日](条文补录001.lean#L1655) |
+| [呼和浩特市房屋使用安全管理条例](原文/呼和浩特市房屋使用安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e99e77004740) | 50 | [第 6 条 · 义务](行为规范001.lean#L613) · [第 22 条 · 期限余量](数值规则.lean#L298) · [第 32 条 · 义务](行为规范001.lean#L617) · [第 34 条 · 列举情形之一](条文补录301.lean#L590) · [第 37 条 · 分项义务](条文补录301.lean#L609) · [第 38 条 · 分项义务](条文补录301.lean#L633) · [第 40 条 · 义务](行为规范001.lean#L621) · [第 43 条 · 罚款区间](条文补录001.lean#L1668) · [第 44 条 · 罚款区间](条文补录001.lean#L1682) · [第 45 条 · 罚款区间](条文补录001.lean#L1695) · [第 46 条 · 罚款区间](条文补录001.lean#L1712) · [第 47 条 · 罚款区间](条文补录001.lean#L1725) |
 | [呼和浩特市接诉即办工作条例](原文/呼和浩特市接诉即办工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f9390186009e09b32ec0) | 37 | [第 19 条 · 义务](行为规范001.lean#L79) · [第 29 条 · 义务](行为规范001.lean#L83) |
 | [呼和浩特市文明行为促进条例](原文/呼和浩特市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b63b679017b7105eb6f07cb) | 36 | [第 7 条 · 义务](行为规范001.lean#L90) · [第 29 条 · 义务](行为规范001.lean#L94) · [第 34 条 · 义务](行为规范001.lean#L98) |
-| [呼和浩特市旅游管理条例](原文/呼和浩特市旅游管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612883c5843c1b) | 43 | [第 11 条 · 义务](行为规范001.lean#L628) · [第 12 条 · 义务](行为规范001.lean#L632) · [第 21 条 · 义务](行为规范001.lean#L636) · [第 25 条 · 义务](行为规范001.lean#L640) · [第 29 条 · 工作日数余量](条文补录001.lean#L1738) · [第 30 条 · 日数余量](条文补录001.lean#L1751) · [第 36 条 · 罚款区间](条文补录001.lean#L1765) · [第 37 条 · 罚款区间](条文补录001.lean#L1782) · [第 38 条 · 罚款区间](条文补录001.lean#L1798) · [第 39 条 · 罚款区间](数值规则.lean#L312) |
-| [呼和浩特市村庄集镇规划建设管理条例](原文/呼和浩特市村庄集镇规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612891e7304888) | 41 | [第 15 条 · 全部条件](条文补录001.lean#L1815) · [第 30 条 · 义务](行为规范001.lean#L647) · [第 31 条 · 义务](行为规范001.lean#L651) |
+| [呼和浩特市旅游管理条例](原文/呼和浩特市旅游管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612883c5843c1b) | 43 | [第 2 条 · 地域和事项](条文补录301.lean#L656) · [第 11 条 · 义务](行为规范001.lean#L628) · [第 12 条 · 义务](行为规范001.lean#L632) · [第 21 条 · 义务](行为规范001.lean#L636) · [第 25 条 · 义务](行为规范001.lean#L640) · [第 29 条 · 工作日数余量](条文补录001.lean#L1738) · [第 30 条 · 日数余量](条文补录001.lean#L1751) · [第 36 条 · 罚款区间](条文补录001.lean#L1765) · [第 37 条 · 罚款区间](条文补录001.lean#L1782) · [第 38 条 · 罚款区间](条文补录001.lean#L1798) · [第 39 条 · 罚款区间](数值规则.lean#L312) |
+| [呼和浩特市村庄集镇规划建设管理条例](原文/呼和浩特市村庄集镇规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612891e7304888) | 41 | [第 13 条 · 分项义务](条文补录301.lean#L672) · [第 15 条 · 全部条件](条文补录001.lean#L1815) · [第 30 条 · 义务](行为规范001.lean#L647) · [第 31 条 · 义务](行为规范001.lean#L651) |
 | [呼和浩特市残疾人保障条例](原文/呼和浩特市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282a60c56d4a) | 31 | [第 4 条 · 义务](行为规范001.lean#L105) · [第 5 条 · 义务](行为规范001.lean#L109) · [第 10 条 · 义务](行为规范001.lean#L113) · [第 11 条 · 义务](行为规范001.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L121) · [第 14 条 · 义务](行为规范001.lean#L125) · [第 19 条 · 禁止](行为规范001.lean#L129) · [第 20 条 · 义务](行为规范001.lean#L133) |
-| [呼和浩特市殡葬管理条例](原文/呼和浩特市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197bebe70a21ca6) | 55 | [第 9 条 · 义务](行为规范001.lean#L658) · [第 14 条 · 期限余量](数值规则.lean#L325) · [第 18 条 · 禁止行为](条文补录001.lean#L1831) · [第 22 条 · 义务](行为规范001.lean#L662) · [第 24 条 · 义务](行为规范001.lean#L666) · [第 25 条 · 义务](行为规范001.lean#L670) · [第 29 条 · 义务](行为规范001.lean#L674) · [第 32 条 · 义务](行为规范001.lean#L678) · [第 36 条 · 义务](行为规范001.lean#L682) · [第 38 条 · 义务](行为规范001.lean#L686) · [第 39 条 · 日数余量](条文补录001.lean#L1847) · [第 46 条 · 罚款区间](条文补录001.lean#L1860) · [第 48 条 · 罚款上限](条文补录101.lean#L504) · [第 49 条 · 罚款区间](条文补录001.lean#L1873) · [第 51 条 · 倍数罚款](条文补录101.lean#L515) · [第 52 条 · 倍数罚款](条文补录101.lean#L530) · [第 55 条 · 施行日](条文补录001.lean#L1886) |
+| [呼和浩特市殡葬管理条例](原文/呼和浩特市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197bebe70a21ca6) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L691) · [第 9 条 · 义务](行为规范001.lean#L658) · [第 14 条 · 期限余量](数值规则.lean#L325) · [第 18 条 · 禁止行为](条文补录001.lean#L1831) · [第 22 条 · 义务](行为规范001.lean#L662) · [第 24 条 · 义务](行为规范001.lean#L666) · [第 25 条 · 义务](行为规范001.lean#L670) · [第 29 条 · 义务](行为规范001.lean#L674) · [第 32 条 · 义务](行为规范001.lean#L678) · [第 36 条 · 义务](行为规范001.lean#L682) · [第 38 条 · 义务](行为规范001.lean#L686) · [第 39 条 · 日数余量](条文补录001.lean#L1847) · [第 46 条 · 罚款区间](条文补录001.lean#L1860) · [第 48 条 · 罚款上限](条文补录101.lean#L504) · [第 49 条 · 罚款区间](条文补录001.lean#L1873) · [第 51 条 · 倍数罚款](条文补录101.lean#L515) · [第 52 条 · 倍数罚款](条文补录101.lean#L530) · [第 55 条 · 施行日](条文补录001.lean#L1886) |
 | [呼和浩特市气象条例](原文/呼和浩特市气象条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbb71c9442d0) | 29 | [第 9 条 · 义务](行为规范001.lean#L693) · [第 20 条 · 义务](行为规范001.lean#L697) · [第 27 条 · 罚款区间](数值规则.lean#L340) |
 | [呼和浩特市水土保持条例](原文/呼和浩特市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f52643f151889) | 30 | [第 18 条 · 禁止](行为规范001.lean#L704) · [第 25 条 · 期限余量](数值规则.lean#L355) |
-| [呼和浩特市水资源管理条例](原文/呼和浩特市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a70d135447dbd) | 51 | [第 15 条 · 义务](行为规范001.lean#L711) · [第 19 条 · 义务](行为规范001.lean#L715) · [第 20 条 · 义务](行为规范001.lean#L719) · [第 28 条 · 义务](行为规范001.lean#L723) · [第 39 条 · 义务](行为规范001.lean#L727) · [第 47 条 · 罚款区间](数值规则.lean#L372) · [第 48 条 · 罚款区间](条文补录001.lean#L1899) · [第 49 条 · 罚款区间](条文补录001.lean#L1912) · [第 51 条 · 施行日](条文补录001.lean#L1925) |
-| [呼和浩特市海绵城市建设管理条例](原文/呼和浩特市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019192be11770f17) | 33 | [第 13 条 · 义务](行为规范001.lean#L734) · [第 14 条 · 义务](行为规范001.lean#L738) · [第 15 条 · 义务](行为规范001.lean#L742) · [第 21 条 · 义务](行为规范001.lean#L746) · [第 22 条 · 义务](行为规范001.lean#L750) · [第 23 条 · 禁止](行为规范001.lean#L754) · [第 26 条 · 义务](行为规范001.lean#L758) · [第 31 条 · 罚款区间](数值规则.lean#L385) · [第 33 条 · 施行日](条文补录001.lean#L1938) |
+| [呼和浩特市水资源管理条例](原文/呼和浩特市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a70d135447dbd) | 51 | [第 2 条 · 地域和事项](条文补录301.lean#L707) · [第 15 条 · 义务](行为规范001.lean#L711) · [第 19 条 · 义务](行为规范001.lean#L715) · [第 20 条 · 义务](行为规范001.lean#L719) · [第 28 条 · 义务](行为规范001.lean#L723) · [第 39 条 · 义务](行为规范001.lean#L727) · [第 47 条 · 罚款区间](数值规则.lean#L372) · [第 48 条 · 罚款区间](条文补录001.lean#L1899) · [第 49 条 · 罚款区间](条文补录001.lean#L1912) · [第 51 条 · 施行日](条文补录001.lean#L1925) |
+| [呼和浩特市海绵城市建设管理条例](原文/呼和浩特市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019192be11770f17) | 33 | [第 2 条 · 地域和事项](条文补录301.lean#L724) · [第 13 条 · 义务](行为规范001.lean#L734) · [第 14 条 · 义务](行为规范001.lean#L738) · [第 15 条 · 义务](行为规范001.lean#L742) · [第 21 条 · 义务](行为规范001.lean#L746) · [第 22 条 · 义务](行为规范001.lean#L750) · [第 23 条 · 禁止](行为规范001.lean#L754) · [第 26 条 · 义务](行为规范001.lean#L758) · [第 31 条 · 罚款区间](数值规则.lean#L385) · [第 33 条 · 施行日](条文补录001.lean#L1938) |
 | [呼和浩特市湿地保护条例](原文/呼和浩特市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed8d11474229c) | 24 | [第 18 条 · 义务](行为规范001.lean#L140) |
-| [呼和浩特市烟花爆竹安全管理条例](原文/呼和浩特市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056d364e334a6) | 31 | [第 6 条 · 义务](行为规范001.lean#L765) · [第 8 条 · 义务](行为规范001.lean#L769) · [第 11 条 · 禁止](行为规范001.lean#L773) · [第 14 条 · 义务](行为规范001.lean#L777) · [第 28 条 · 罚款区间](数值规则.lean#L398) · [第 29 条 · 罚款区间](条文补录001.lean#L1951) · [第 31 条 · 施行日](条文补录001.lean#L1964) |
-| [呼和浩特市燃气管理条例](原文/呼和浩特市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018caf2c75ad2a35) | 59 | [第 4 条 · 义务](行为规范001.lean#L784) · [第 8 条 · 义务](行为规范001.lean#L788) · [第 9 条 · 义务](行为规范001.lean#L792) · [第 14 条 · 日数余量](条文补录001.lean#L1977) · [第 20 条 · 义务](行为规范001.lean#L796) · [第 23 条 · 义务](行为规范001.lean#L800) · [第 25 条 · 义务](行为规范001.lean#L804) · [第 26 条 · 义务](行为规范001.lean#L808) · [第 27 条 · 禁止](行为规范001.lean#L812) · [第 33 条 · 数量下限](条文补录101.lean#L544) · [第 35 条 · 禁止行为](条文补录001.lean#L1991) · [第 39 条 · 义务](行为规范001.lean#L816) · [第 40 条 · 义务](行为规范001.lean#L820) · [第 41 条 · 禁止行为](条文补录001.lean#L2016) · [第 42 条 · 日数余量](条文补录001.lean#L2035) · [第 47 条 · 期限余量](数值规则.lean#L411) · [第 48 条 · 义务](行为规范001.lean#L824) · [第 49 条 · 义务](行为规范001.lean#L828) · [第 54 条 · 罚款区间](条文补录001.lean#L2052) · [第 55 条 · 罚款区间](条文补录001.lean#L2069) · [第 56 条 · 罚款区间](条文补录001.lean#L2082) |
+| [呼和浩特市烟花爆竹安全管理条例](原文/呼和浩特市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056d364e334a6) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L741) · [第 6 条 · 义务](行为规范001.lean#L765) · [第 8 条 · 义务](行为规范001.lean#L769) · [第 11 条 · 禁止](行为规范001.lean#L773) · [第 14 条 · 义务](行为规范001.lean#L777) · [第 28 条 · 罚款区间](数值规则.lean#L398) · [第 29 条 · 罚款区间](条文补录001.lean#L1951) · [第 31 条 · 施行日](条文补录001.lean#L1964) |
+| [呼和浩特市燃气管理条例](原文/呼和浩特市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018caf2c75ad2a35) | 59 | [第 4 条 · 义务](行为规范001.lean#L784) · [第 8 条 · 义务](行为规范001.lean#L788) · [第 9 条 · 义务](行为规范001.lean#L792) · [第 14 条 · 日数余量](条文补录001.lean#L1977) · [第 20 条 · 义务](行为规范001.lean#L796) · [第 23 条 · 义务](行为规范001.lean#L800) · [第 25 条 · 义务](行为规范001.lean#L804) · [第 26 条 · 义务](行为规范001.lean#L808) · [第 27 条 · 禁止](行为规范001.lean#L812) · [第 28 条 · 分项义务](条文补录301.lean#L757) · [第 29 条 · 分项义务](条文补录301.lean#L779) · [第 30 条 · 分项义务](条文补录301.lean#L806) · [第 33 条 · 数量下限](条文补录101.lean#L544) · [第 35 条 · 禁止行为](条文补录001.lean#L1991) · [第 36 条 · 分项义务](条文补录301.lean#L827) · [第 39 条 · 义务](行为规范001.lean#L816) · [第 40 条 · 义务](行为规范001.lean#L820) · [第 41 条 · 禁止行为](条文补录001.lean#L2016) · [第 42 条 · 日数余量](条文补录001.lean#L2035) · [第 44 条 · 分项义务](条文补录301.lean#L849) · [第 47 条 · 期限余量](数值规则.lean#L411) · [第 48 条 · 义务](行为规范001.lean#L824) · [第 49 条 · 义务](行为规范001.lean#L828) · [第 54 条 · 罚款区间](条文补录001.lean#L2052) · [第 55 条 · 罚款区间](条文补录001.lean#L2069) · [第 56 条 · 罚款区间](条文补录001.lean#L2082) |
 | [呼和浩特市爱国卫生工作条例](原文/呼和浩特市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282003126189) | 47 | [第 4 条 · 义务](行为规范001.lean#L835) · [第 8 条 · 义务](行为规范001.lean#L839) · [第 10 条 · 义务](行为规范001.lean#L843) · [第 11 条 · 义务](行为规范001.lean#L847) · [第 13 条 · 义务](行为规范001.lean#L851) · [第 15 条 · 义务](行为规范001.lean#L855) · [第 17 条 · 义务](行为规范001.lean#L859) · [第 19 条 · 义务](行为规范001.lean#L863) · [第 20 条 · 义务](行为规范001.lean#L867) · [第 23 条 · 义务](行为规范001.lean#L871) · [第 27 条 · 期限余量](数值规则.lean#L424) · [第 29 条 · 义务](行为规范001.lean#L875) · [第 33 条 · 义务](行为规范001.lean#L879) · [第 37 条 · 数量下限](条文补录101.lean#L556) · [第 38 条 · 义务](行为规范001.lean#L883) · [第 41 条 · 日数余量](条文补录001.lean#L2099) · [第 43 条 · 罚款区间](条文补录001.lean#L2113) · [第 44 条 · 罚款区间](条文补录001.lean#L2126) · [第 45 条 · 罚款区间](条文补录001.lean#L2139) |
-| [呼和浩特市生物制造产业创新发展促进条例](原文/呼和浩特市生物制造产业创新发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118decf6b7e98) | 30 | [第 7 条 · 义务](行为规范001.lean#L890) · [第 8 条 · 义务](行为规范001.lean#L894) · [30](施行日期.lean#L1) |
-| [呼和浩特市电动自行车消防安全管理条例](原文/呼和浩特市电动自行车消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f939018600a41e2a2f68) | 31 | [第 23 条 · 禁止行为](条文补录001.lean#L2152) · [第 26 条 · 罚款区间](条文补录001.lean#L2171) · [第 27 条 · 罚款区间](数值规则.lean#L438) · [第 28 条 · 罚款区间](条文补录001.lean#L2184) |
+| [呼和浩特市生物制造产业创新发展促进条例](原文/呼和浩特市生物制造产业创新发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118decf6b7e98) | 30 | [第 2 条 · 地域和事项](条文补录301.lean#L867) · [第 7 条 · 义务](行为规范001.lean#L890) · [第 8 条 · 义务](行为规范001.lean#L894) · [30](施行日期.lean#L1) |
+| [呼和浩特市电动自行车消防安全管理条例](原文/呼和浩特市电动自行车消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f939018600a41e2a2f68) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L884) · [第 6 条 · 分项义务](条文补录301.lean#L900) · [第 18 条 · 分项义务](条文补录301.lean#L920) · [第 19 条 · 分项义务](条文补录301.lean#L939) · [第 23 条 · 禁止行为](条文补录001.lean#L2152) · [第 26 条 · 罚款区间](条文补录001.lean#L2171) · [第 27 条 · 罚款区间](数值规则.lean#L438) · [第 28 条 · 罚款区间](条文补录001.lean#L2184) |
 | [呼和浩特市社会治安综合治理条例](原文/呼和浩特市社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a465528d7) | 34 | [第 32 条 · 期限余量](数值规则.lean#L451) |
-| [呼和浩特市社会治理促进条例](原文/呼和浩特市社会治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0185424ded0a4dd1) | 63 | [第 8 条 · 义务](行为规范001.lean#L901) · [第 20 条 · 义务](行为规范001.lean#L905) · [第 21 条 · 义务](行为规范001.lean#L909) · [第 22 条 · 义务](行为规范001.lean#L913) · [第 23 条 · 义务](行为规范001.lean#L917) · [第 24 条 · 义务](行为规范001.lean#L921) · [第 25 条 · 义务](行为规范001.lean#L925) · [第 31 条 · 义务](行为规范001.lean#L929) · [第 33 条 · 义务](行为规范001.lean#L933) · [第 34 条 · 义务](行为规范001.lean#L937) · [第 36 条 · 义务](行为规范001.lean#L941) · [第 37 条 · 义务](行为规范001.lean#L945) · [第 38 条 · 义务](行为规范001.lean#L949) · [第 47 条 · 义务](行为规范001.lean#L953) · [第 63 条 · 施行日](条文补录001.lean#L2197) |
-| [呼和浩特市科学技术进步促进条例](原文/呼和浩特市科学技术进步促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281ffee76185) | 31 | [第 13 条 · 义务](行为规范001.lean#L147) |
-| [呼和浩特市网络虚假信息治理办法](原文/呼和浩特市网络虚假信息治理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056c5b1d433e7) | 26 | [第 15 条 · 义务](行为规范001.lean#L960) · [第 20 条 · 义务](行为规范001.lean#L964) · [第 26 条 · 施行日](条文补录001.lean#L2210) |
-| [呼和浩特市耕地污染防治办法](原文/呼和浩特市耕地污染防治办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056be00604074) | 28 | [第 21 条 · 义务](行为规范001.lean#L971) · [第 24 条 · 罚款上限](条文补录101.lean#L568) · [第 25 条 · 罚款区间](条文补录001.lean#L2223) · [第 26 条 · 罚款区间](数值规则.lean#L464) |
-| [呼和浩特市节约用水管理条例](原文/呼和浩特市节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2d716f8d186f) | 40 | [第 7 条 · 义务](行为规范001.lean#L978) · [第 34 条 · 任一情形](条文补录001.lean#L2238) · [第 36 条 · 罚款区间](条文补录001.lean#L2253) · [第 37 条 · 罚款区间](数值规则.lean#L477) |
+| [呼和浩特市社会治理促进条例](原文/呼和浩特市社会治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0185424ded0a4dd1) | 63 | [第 2 条 · 地域和事项](条文补录301.lean#L958) · [第 8 条 · 义务](行为规范001.lean#L901) · [第 20 条 · 义务](行为规范001.lean#L905) · [第 21 条 · 义务](行为规范001.lean#L909) · [第 22 条 · 义务](行为规范001.lean#L913) · [第 23 条 · 义务](行为规范001.lean#L917) · [第 24 条 · 义务](行为规范001.lean#L921) · [第 25 条 · 义务](行为规范001.lean#L925) · [第 31 条 · 义务](行为规范001.lean#L929) · [第 33 条 · 义务](行为规范001.lean#L933) · [第 34 条 · 义务](行为规范001.lean#L937) · [第 36 条 · 义务](行为规范001.lean#L941) · [第 37 条 · 义务](行为规范001.lean#L945) · [第 38 条 · 义务](行为规范001.lean#L949) · [第 47 条 · 义务](行为规范001.lean#L953) · [第 58 条 · 列举情形之一](条文补录301.lean#L974) · [第 63 条 · 施行日](条文补录001.lean#L2197) |
+| [呼和浩特市科学技术进步促进条例](原文/呼和浩特市科学技术进步促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281ffee76185) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L995) · [第 13 条 · 义务](行为规范001.lean#L147) |
+| [呼和浩特市网络虚假信息治理办法](原文/呼和浩特市网络虚假信息治理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056c5b1d433e7) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L1011) · [第 15 条 · 义务](行为规范001.lean#L960) · [第 20 条 · 义务](行为规范001.lean#L964) · [第 26 条 · 施行日](条文补录001.lean#L2210) |
+| [呼和浩特市耕地污染防治办法](原文/呼和浩特市耕地污染防治办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056be00604074) | 28 | [第 2 条 · 地域和事项](条文补录301.lean#L1028) · [第 21 条 · 义务](行为规范001.lean#L971) · [第 24 条 · 罚款上限](条文补录101.lean#L568) · [第 25 条 · 罚款区间](条文补录001.lean#L2223) · [第 26 条 · 罚款区间](数值规则.lean#L464) |
+| [呼和浩特市节约用水管理条例](原文/呼和浩特市节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2d716f8d186f) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L1044) · [第 7 条 · 义务](行为规范001.lean#L978) · [第 34 条 · 任一情形](条文补录001.lean#L2238) · [第 36 条 · 罚款区间](条文补录001.lean#L2253) · [第 37 条 · 罚款区间](数值规则.lean#L477) |
 | [呼和浩特市草原丝绸之路公园文化轴带保护条例](原文/呼和浩特市草原丝绸之路公园文化轴带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101929d662a5a518a) | 28 | [第 16 条 · 义务](行为规范001.lean#L985) · [第 17 条 · 义务](行为规范001.lean#L989) · [第 19 条 · 义务](行为规范001.lean#L993) · [第 26 条 · 罚款区间](数值规则.lean#L492) · [第 28 条 · 施行日](条文补录001.lean#L2268) |
-| [呼和浩特市街道办事处工作条例](原文/呼和浩特市街道办事处工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018923ab464a274b) | 49 | [第 5 条 · 义务](行为规范001.lean#L1000) · [第 14 条 · 义务](行为规范001.lean#L1004) · [第 49 条 · 施行日](条文补录001.lean#L2281) |
-| [呼和浩特市长城保护条例](原文/呼和浩特市长城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c018543d6ec5e4fa6) | 32 | [第 10 条 · 义务](行为规范001.lean#L1011) · [第 11 条 · 义务](行为规范001.lean#L1015) · [第 13 条 · 义务](行为规范001.lean#L1019) · [第 19 条 · 义务](行为规范001.lean#L1023) · [第 26 条 · 义务](行为规范001.lean#L1027) · [第 29 条 · 罚款区间](数值规则.lean#L505) · [第 30 条 · 罚款区间](条文补录001.lean#L2294) · [第 32 条 · 施行日](条文补录001.lean#L2308) |
-| [呼和浩特市院前医疗急救服务条例](原文/呼和浩特市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b48cfb225681b) | 40 | [第 5 条 · 义务](行为规范001.lean#L1034) · [第 8 条 · 义务](行为规范001.lean#L1038) · [第 19 条 · 义务](行为规范001.lean#L1042) · [第 22 条 · 义务](行为规范001.lean#L1046) · [第 23 条 · 义务](行为规范001.lean#L1050) · [第 25 条 · 义务](行为规范001.lean#L1054) · [第 29 条 · 禁止行为](条文补录001.lean#L2321) · [第 33 条 · 罚款区间](条文补录001.lean#L2343) · [第 34 条 · 罚款区间](条文补录001.lean#L2360) · [第 35 条 · 罚款区间](数值规则.lean#L518) · [第 36 条 · 罚款区间](条文补录001.lean#L2373) · [第 37 条 · 罚款区间](条文补录001.lean#L2386) · [第 40 条 · 施行日](条文补录001.lean#L2402) |
-| [呼和浩特经济技术开发区条例](原文/呼和浩特经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197be4a14796ab1) | 49 | [第 4 条 · 义务](行为规范001.lean#L1061) · [第 8 条 · 义务](行为规范001.lean#L1065) · [第 9 条 · 义务](行为规范001.lean#L1069) · [第 14 条 · 义务](行为规范001.lean#L1073) · [第 16 条 · 义务](行为规范001.lean#L1077) · [第 36 条 · 义务](行为规范001.lean#L1081) · [第 49 条 · 施行日](条文补录001.lean#L2415) |
-| [呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定](原文/呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f51f2093514ee) | 15 | — |
-| [呼和浩特市促进中医药发展办法](原文/呼和浩特市促进中医药发展办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f74b1e82c1d2a) | 21 | — |
-| [呼和浩特市城市中小学幼儿园规划建设条例](原文/呼和浩特市城市中小学幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db836458c5557) | 25 | — |
+| [呼和浩特市街道办事处工作条例](原文/呼和浩特市街道办事处工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018923ab464a274b) | 49 | [第 5 条 · 义务](行为规范001.lean#L1000) · [第 12 条 · 分项义务](条文补录301.lean#L1060) · [第 14 条 · 义务](行为规范001.lean#L1004) · [第 49 条 · 施行日](条文补录001.lean#L2281) |
+| [呼和浩特市长城保护条例](原文/呼和浩特市长城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c018543d6ec5e4fa6) | 32 | [第 10 条 · 义务](行为规范001.lean#L1011) · [第 11 条 · 义务](行为规范001.lean#L1015) · [第 13 条 · 义务](行为规范001.lean#L1019) · [第 17 条 · 分项义务](条文补录301.lean#L1083) · [第 19 条 · 义务](行为规范001.lean#L1023) · [第 26 条 · 义务](行为规范001.lean#L1027) · [第 29 条 · 罚款区间](数值规则.lean#L505) · [第 30 条 · 罚款区间](条文补录001.lean#L2294) · [第 32 条 · 施行日](条文补录001.lean#L2308) |
+| [呼和浩特市院前医疗急救服务条例](原文/呼和浩特市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b48cfb225681b) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L1104) · [第 5 条 · 义务](行为规范001.lean#L1034) · [第 8 条 · 义务](行为规范001.lean#L1038) · [第 13 条 · 分项义务](条文补录301.lean#L1122) · [第 14 条 · 分项义务](条文补录301.lean#L1147) · [第 19 条 · 义务](行为规范001.lean#L1042) · [第 22 条 · 义务](行为规范001.lean#L1046) · [第 23 条 · 义务](行为规范001.lean#L1050) · [第 25 条 · 义务](行为规范001.lean#L1054) · [第 29 条 · 禁止行为](条文补录001.lean#L2321) · [第 33 条 · 罚款区间](条文补录001.lean#L2343) · [第 34 条 · 罚款区间](条文补录001.lean#L2360) · [第 35 条 · 罚款区间](数值规则.lean#L518) · [第 36 条 · 罚款区间](条文补录001.lean#L2373) · [第 37 条 · 罚款区间](条文补录001.lean#L2386) · [第 40 条 · 施行日](条文补录001.lean#L2402) |
+| [呼和浩特经济技术开发区条例](原文/呼和浩特经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197be4a14796ab1) | 49 | [第 4 条 · 义务](行为规范001.lean#L1061) · [第 7 条 · 分项义务](条文补录301.lean#L1170) · [第 8 条 · 义务](行为规范001.lean#L1065) · [第 9 条 · 义务](行为规范001.lean#L1069) · [第 14 条 · 义务](行为规范001.lean#L1073) · [第 16 条 · 义务](行为规范001.lean#L1077) · [第 36 条 · 义务](行为规范001.lean#L1081) · [第 49 条 · 施行日](条文补录001.lean#L2415) |
 | [呼和浩特市实施《中华人民共和国集会游行示威法》规定](原文/呼和浩特市实施《中华人民共和国集会游行示威法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287de74c38c1) | 待核 | — |
 | [呼和浩特市民办教育促进条例](原文/呼和浩特市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db83cb56c5594) | 待核 | — |

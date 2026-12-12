@@ -12,6 +12,7 @@ from texts import dest, id_of
 from numeric import FINE, DAYS, ANCHOR, value
 import limits
 import owners
+import criteria
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -150,6 +151,8 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in criteria.KINDS:
+        return criteria
     if kind in owners.KINDS.values():
         return owners
     if kind in limits.KINDS:
@@ -178,7 +181,10 @@ def generate(file, city, inv, ids, names, out, imports, module):
         text = article(raw,marks,k)
         if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
-        found = model.select(text) if model else choose(text,law['eff'],k==len(marks))
+        if model is criteria:
+            found = criteria.select(text,prov,city)
+        else:
+            found = model.select(text) if model else choose(text,law['eff'],k==len(marks))
         if found != [kind,quote,values]:
             raise ValueError((uid,k,'建模片段与原文不一致'))
         tag = hashlib.sha256(uid.encode()).hexdigest()[:12]+'_'+str(k)

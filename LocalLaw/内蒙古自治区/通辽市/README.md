@@ -2,7 +2,7 @@
 
 [返回内蒙古自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **20 件**。其中 20 件合计 **522 条**，0 件条数待核。已开始 18 件，含 78 条规则和 8 条施行日。
+候选 **20 件**。其中 20 件合计 **522 条**，0 件条数待核。已开始 20 件，含 114 条规则和 8 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,170 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [通辽市农用地膜污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0570269897ae9)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第七条　禁止生产、销售、使用厚度小于0.01毫米且耐候期小于180天，或者其他指标、参数不符合国家标准的农用地膜。
+
+[第 7 条 · 厚度、耐候期与其他国家标准指标 · 查看 Lean 形式化](通辽市农用地膜污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 厚度、耐候期与其他国家标准指标。厚度按微米计，0.01毫米等于10微米；厚度和耐候期均低于界限，或其他指标不合国家标准时，禁止生产、销售和使用。其他指标的合规情况由外部给定。 -/
+def filmBanned (thicknessMicrons weatherDays : Nat) (otherStandardsMet : Bool) : Bool :=
+  (decide (thicknessMicrons < 10) && decide (weatherDays < 180)) || !otherStandardsMet
+
+theorem bothThresholdsTriggerBan (t d : Nat) (ht : t < 10) (hd : d < 180) :
+    filmBanned t d true = true := by
+  simp [filmBanned, ht, hd]
+
+example : filmBanned 9 179 true = true := by decide
+example : filmBanned 10 179 true = false := by decide
+example : filmBanned 10 180 false = true := by decide
+```
+
+</details>
+
+> 第八条　农用地膜生产者、销售者应当依法回收废旧农用地膜。
+> 农用地膜使用者应当保护和保养耕地，在当年秋季或者第二年春播前回收废旧农用地膜，并及时交售至回收网点或者回收企业，不得随意弃置、掩埋、焚烧或者利用机械设备翻埋于土壤中。
+> 回收企业应当将回收的废旧农用地膜全部资源化利用。
+
+[第 8 条 · 使用者回收时点与交售要求 · 查看 Lean 形式化](通辽市农用地膜污染防治条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 使用者回收时点与交售要求。使用者在当年秋季或者次年春播前回收，并及时交售至回收网点或回收企业。按个案给定时点和交售事实。 -/
+def userCollectionCompliant (thatAutumn beforeNextSowing timely toOutlet toRecycler : Bool) : Bool :=
+  (thatAutumn || beforeNextSowing) && timely && (toOutlet || toRecycler)
+
+theorem lateCollectionFails (toRecycler : Bool) :
+    userCollectionCompliant false false true true toRecycler = false := by
+  rfl
+
+example : userCollectionCompliant false true true false true = true := by decide
+example : userCollectionCompliant true false true false false = false := by decide
+```
+
+</details>
+
+> 第九条　农用地膜生产者、销售者，农业生产企业、农民专业合作社等使用者，回收网点和回收企业应当建立相应台账，台账至少保存三年。
+> 回收网点和回收企业不得伪造台账、虚报数量或者套取财政补贴资金。
+
+[第 9 条 · 台账建立和保存期限 · 查看 Lean 形式化](通辽市农用地膜污染防治条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 台账建立和保存期限。生产者、销售者、条文列举的使用者、回收网点和回收企业应建立相应台账并保存至少三年。以已保存满的年数输入期限。 -/
+def ledgerBreach (coveredActor createdLedger : Bool) (fullYearsRetained : Nat) : Bool :=
+  coveredActor && !(createdLedger && decide (3 ≤ fullYearsRetained))
+
+theorem threeYearsSatisfiesRecordDuty :
+    ledgerBreach true true 3 = false := by decide
+
+example : ledgerBreach true true 2 = true := by decide
+example : ledgerBreach true false 3 = true := by decide
+example : ledgerBreach true true 3 = false := by decide
+```
+
+</details>
+
+> 第十三条　违反本条例第七条规定，在农业生产过程中使用不符合标准农用地膜的，由市、旗县级人民政府农牧主管部门责令限期改正；逾期未改正的，不得享受农用地膜相关优惠政策。
+
+[第 13 条 · 不符合标准的地膜与相关优惠政策 · 查看 Lean 形式化](通辽市农用地膜污染防治条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 不符合标准的地膜与相关优惠政策。农业生产过程使用违反第七条的地膜并经责令限期改正，逾期未改正的，不得享受相关优惠政策。以个案事实给定限期及改正状态。 -/
+def excludedFromFilmPreferences (usedInAgriculture violatesArt7 ordered overdueUncorrected : Bool) : Bool :=
+  usedInAgriculture && violatesArt7 && ordered && overdueUncorrected
+
+theorem timelyCorrectionAvoidsPolicyExclusion (used violates : Bool) :
+    excludedFromFilmPreferences used violates true false = false := by
+  simp [excludedFromFilmPreferences]
+
+example : excludedFromFilmPreferences true true true true = true := by decide
+example : excludedFromFilmPreferences false true true true = false := by decide
+```
+
+</details>
+
+### [通辽市蒙药保护发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019661914c6b1e34)
+
+索引公布日 2025-04-10，施行日 2025-04-10。
+
+> 第四条　蒙医药是中医药的重要组成部分。
+> 蒙药保护发展应当坚持中国共产党的领导，以铸牢中华民族共同体意识为工作主线，坚持标准化、市场化，传承精华、守正创新，发挥蒙药的特色优势，为全民健康服务。
+
+[第 4 条 · 蒙药保护发展方针 · 查看 Lean 形式化](通辽市蒙药保护发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 蒙药保护发展方针。仅建模坚持标准化、市场化这两项并列方针。 -/
+def policyPairSatisfied (standardization marketization : Bool) : Bool :=
+  standardization && marketization
+
+theorem standardization_without_marketization_insufficient :
+    policyPairSatisfied true false = false := rfl
+
+example : policyPairSatisfied true true = true := rfl
+example : policyPairSatisfied false true = false := rfl
+```
+
+</details>
+
+> 第五条　市、旗县级人民政府应当将蒙药事业纳入国民经济和社会发展规划，制定和落实扶持政策，改革蒙药体制机制，设立蒙药专项经费并列入财政预算，建立部门联席会议制度，打造市域蒙药全产业链，推进蒙药标准化、体系化和信息化建设。
+
+[第 5 条 · 市、旗县级人民政府的蒙药专项经费 · 查看 Lean 形式化](通辽市蒙药保护发展条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市、旗县级人民政府的蒙药专项经费。专项经费须设立并列入财政预算；仅核查经费事项。 -/
+def specialFundingSatisfied (established budgeted : Bool) : Bool :=
+  established && budgeted
+
+theorem earmark_without_budget_insufficient :
+    specialFundingSatisfied true false = false := rfl
+
+example : specialFundingSatisfied true true = true := rfl
+example : specialFundingSatisfied false true = false := rfl
+```
+
+</details>
+
+> 第十二条　蒙药的包装和说明应当以国家通用语言文字为基本的用语用字。
+
+[第 12 条 · 蒙药的包装和说明 · 查看 Lean 形式化](通辽市蒙药保护发展条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 蒙药的包装和说明。包装与说明均以国家通用语言文字为基本用语用字；基本用语由事实输入。 -/
+def basicLanguageSatisfied (packageUsesNational instructionsUseNational : Bool) : Bool :=
+  packageUsesNational && instructionsUseNational
+
+theorem package_alone_insufficient :
+    basicLanguageSatisfied true false = false := rfl
+
+example : basicLanguageSatisfied true true = true := rfl
+example : basicLanguageSatisfied false true = false := rfl
+```
+
+</details>
+
 ### [通辽市肉牛种源管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118ede9977f3b)
 
 索引公布日 2026-09-20。
@@ -75,22 +239,22 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [通辽市人民代表大会及其常务委员会立法条例](原文/通辽市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190951f5b181612) | 70 | [第 5 条 · 义务](行为规范001.lean#L19) · [第 6 条 · 义务](行为规范001.lean#L23) · [第 25 条 · 过半数](条文补录101.lean#L13) · [39](通辽市人民代表大会及其常务委员会立法条例.lean#L13) · [第 44 条 · 过半数](条文补录101.lean#L26) · [第 48 条 · 日数余量](条文补录001.lean#L14) · [第 55 条 · 过半数](条文补录101.lean#L42) · [第 60 条 · 义务](行为规范001.lean#L27) |
+| [通辽市农用地膜污染防治条例](原文/通辽市农用地膜污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0570269897ae9) | 16 | [7](通辽市农用地膜污染防治条例.lean#L11) · [8](通辽市农用地膜污染防治条例.lean#L27) · [9](通辽市农用地膜污染防治条例.lean#L44) · [13](通辽市农用地膜污染防治条例.lean#L60) |
+| [通辽市蒙药保护发展条例](原文/通辽市蒙药保护发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019661914c6b1e34) | 17 | [4](通辽市蒙药保护发展条例.lean#L11) · [5](通辽市蒙药保护发展条例.lean#L26) · [12](通辽市蒙药保护发展条例.lean#L40) |
 | [通辽市住宅小区公共休闲场地用电安全管理条例](原文/通辽市住宅小区公共休闲场地用电安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a056f7c19a7a52) | 17 | [第 8 条 · 义务](行为规范001.lean#L34) · [第 9 条 · 期限余量](数值规则.lean#L11) · [第 14 条 · 禁止行为](条文补录001.lean#L28) · [第 17 条 · 施行日](条文补录001.lean#L49) |
-| [通辽市城市供水条例](原文/通辽市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018caf3a10142526) | 28 | [第 8 条 · 日数余量](条文补录001.lean#L62) · [第 9 条 · 期限余量](数值规则.lean#L27) · [第 14 条 · 义务](行为规范001.lean#L41) · [第 16 条 · 提前量](条文补录101.lean#L55) · [第 18 条 · 工作日数余量](条文补录001.lean#L76) · [第 28 条 · 施行日](条文补录001.lean#L90) |
-| [通辽市城市市容和环境卫生管理条例](原文/通辽市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbcc5c4944d3) | 52 | [第 5 条 · 义务](行为规范001.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L52) · [第 11 条 · 义务](行为规范001.lean#L56) · [第 16 条 · 禁止](行为规范001.lean#L60) · [第 30 条 · 义务](行为规范001.lean#L64) · [第 34 条 · 禁止](行为规范001.lean#L68) · [第 36 条 · 禁止行为](条文补录001.lean#L103) · [第 47 条 · 罚款区间](条文补录001.lean#L124) · [第 48 条 · 罚款区间](数值规则.lean#L40) · [第 49 条 · 罚款区间](条文补录001.lean#L139) · [第 50 条 · 罚款区间](条文补录001.lean#L156) |
-| [通辽市城市排水条例](原文/通辽市城市排水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570342383830) | 42 | [第 16 条 · 期限余量](数值规则.lean#L59) · [第 23 条 · 义务](行为规范001.lean#L75) · [第 25 条 · 义务](行为规范001.lean#L79) · [第 30 条 · 义务](行为规范001.lean#L83) · [第 33 条 · 义务](行为规范001.lean#L87) · [第 39 条 · 罚款区间](条文补录001.lean#L174) |
-| [通辽市城市行道树管理条例](原文/通辽市城市行道树管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019dadad18bc01f7) | 22 | [第 9 条 · 义务](行为规范001.lean#L94) · [第 11 条 · 禁止](行为规范001.lean#L98) · [第 12 条 · 禁止](行为规范001.lean#L102) · [第 13 条 · 禁止](行为规范001.lean#L106) · [第 14 条 · 期限余量](数值规则.lean#L73) · [第 15 条 · 工作日数余量](条文补录001.lean#L187) · [第 16 条 · 禁止行为](条文补录001.lean#L201) · [第 19 条 · 倍数罚款](条文补录101.lean#L66) · [第 20 条 · 罚款区间](条文补录001.lean#L222) · [第 22 条 · 施行日](条文补录001.lean#L235) |
-| [通辽市大气污染防治条例](原文/通辽市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570166b03815) | 27 | [第 13 条 · 数量下限](条文补录101.lean#L80) · [第 15 条 · 义务](行为规范001.lean#L113) · [第 20 条 · 义务](行为规范001.lean#L117) · [第 24 条 · 罚款区间](条文补录001.lean#L248) · [第 25 条 · 罚款区间](数值规则.lean#L91) |
-| [通辽市政务服务便民热线条例](原文/通辽市政务服务便民热线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019192d1f8b818c3) | 26 | [第 12 条 · 义务](行为规范001.lean#L124) · [第 13 条 · 义务](行为规范001.lean#L128) · [第 14 条 · 义务](行为规范001.lean#L132) · [第 19 条 · 任一情形](条文补录001.lean#L267) · [第 20 条 · 义务](行为规范001.lean#L136) · [第 21 条 · 义务](行为规范001.lean#L140) · [第 22 条 · 义务](行为规范001.lean#L144) · [第 25 条 · 任一情形](条文补录001.lean#L285) · [第 26 条 · 施行日](条文补录001.lean#L303) |
-| [通辽市早夜市管理条例](原文/通辽市早夜市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b494cc3bd17b5) | 12 | [第 9 条 · 禁止行为](条文补录001.lean#L316) · [第 12 条 · 施行日](条文补录001.lean#L340) |
-| [通辽市极端天气应对条例](原文/通辽市极端天气应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01853f284bfa2ea0) | 24 | [第 11 条 · 义务](行为规范001.lean#L151) · [第 20 条 · 任一情形](条文补录001.lean#L353) |
-| [通辽市校外托管机构管理条例](原文/通辽市校外托管机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a29a343731138) | 26 | [第 6 条 · 义务](行为规范001.lean#L158) · [第 7 条 · 义务](行为规范001.lean#L162) · [第 10 条 · 义务](行为规范001.lean#L166) · [第 12 条 · 义务](行为规范001.lean#L170) · [第 13 条 · 义务](行为规范001.lean#L174) · [第 22 条 · 罚款区间](数值规则.lean#L104) · [第 26 条 · 施行日](条文补录001.lean#L369) |
+| [通辽市城市供水条例](原文/通辽市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018caf3a10142526) | 28 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 8 条 · 日数余量](条文补录001.lean#L62) · [第 9 条 · 期限余量](数值规则.lean#L27) · [第 14 条 · 义务](行为规范001.lean#L41) · [第 16 条 · 提前量](条文补录101.lean#L55) · [第 18 条 · 工作日数余量](条文补录001.lean#L76) · [第 28 条 · 施行日](条文补录001.lean#L90) |
+| [通辽市城市市容和环境卫生管理条例](原文/通辽市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbcc5c4944d3) | 52 | [第 5 条 · 义务](行为规范001.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L52) · [第 10 条 · 分项义务](条文补录301.lean#L30) · [第 11 条 · 义务](行为规范001.lean#L56) · [第 16 条 · 禁止](行为规范001.lean#L60) · [第 30 条 · 义务](行为规范001.lean#L64) · [第 34 条 · 禁止](行为规范001.lean#L68) · [第 36 条 · 禁止行为](条文补录001.lean#L103) · [第 47 条 · 罚款区间](条文补录001.lean#L124) · [第 48 条 · 罚款区间](数值规则.lean#L40) · [第 49 条 · 罚款区间](条文补录001.lean#L139) · [第 50 条 · 罚款区间](条文补录001.lean#L156) |
+| [通辽市城市排水条例](原文/通辽市城市排水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570342383830) | 42 | [第 2 条 · 地域和事项](条文补录301.lean#L49) · [第 16 条 · 期限余量](数值规则.lean#L59) · [第 18 条 · 分项义务](条文补录301.lean#L65) · [第 23 条 · 义务](行为规范001.lean#L75) · [第 25 条 · 义务](行为规范001.lean#L79) · [第 28 条 · 分项义务](条文补录301.lean#L85) · [第 30 条 · 义务](行为规范001.lean#L83) · [第 33 条 · 义务](行为规范001.lean#L87) · [第 39 条 · 罚款区间](条文补录001.lean#L174) |
+| [通辽市城市行道树管理条例](原文/通辽市城市行道树管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019dadad18bc01f7) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L105) · [第 9 条 · 义务](行为规范001.lean#L94) · [第 11 条 · 禁止](行为规范001.lean#L98) · [第 12 条 · 禁止](行为规范001.lean#L102) · [第 13 条 · 禁止](行为规范001.lean#L106) · [第 14 条 · 期限余量](数值规则.lean#L73) · [第 15 条 · 工作日数余量](条文补录001.lean#L187) · [第 16 条 · 禁止行为](条文补录001.lean#L201) · [第 19 条 · 倍数罚款](条文补录101.lean#L66) · [第 20 条 · 罚款区间](条文补录001.lean#L222) · [第 22 条 · 施行日](条文补录001.lean#L235) |
+| [通辽市大气污染防治条例](原文/通辽市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570166b03815) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L123) · [第 6 条 · 分项义务](条文补录301.lean#L139) · [第 7 条 · 分项义务](条文补录301.lean#L166) · [第 8 条 · 分项义务](条文补录301.lean#L189) · [第 13 条 · 数量下限](条文补录101.lean#L80) · [第 14 条 · 分项义务](条文补录301.lean#L216) · [第 15 条 · 义务](行为规范001.lean#L113) · [第 20 条 · 义务](行为规范001.lean#L117) · [第 24 条 · 罚款区间](条文补录001.lean#L248) · [第 25 条 · 罚款区间](数值规则.lean#L91) |
+| [通辽市政务服务便民热线条例](原文/通辽市政务服务便民热线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019192d1f8b818c3) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L235) · [第 12 条 · 义务](行为规范001.lean#L124) · [第 13 条 · 义务](行为规范001.lean#L128) · [第 14 条 · 义务](行为规范001.lean#L132) · [第 18 条 · 分项义务](条文补录301.lean#L251) · [第 19 条 · 任一情形](条文补录001.lean#L267) · [第 20 条 · 义务](行为规范001.lean#L136) · [第 21 条 · 义务](行为规范001.lean#L140) · [第 22 条 · 义务](行为规范001.lean#L144) · [第 25 条 · 任一情形](条文补录001.lean#L285) · [第 26 条 · 施行日](条文补录001.lean#L303) |
+| [通辽市早夜市管理条例](原文/通辽市早夜市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b494cc3bd17b5) | 12 | [第 7 条 · 分项义务](条文补录301.lean#L272) · [第 8 条 · 分项义务](条文补录301.lean#L293) · [第 9 条 · 禁止行为](条文补录001.lean#L316) · [第 12 条 · 施行日](条文补录001.lean#L340) |
+| [通辽市极端天气应对条例](原文/通辽市极端天气应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01853f284bfa2ea0) | 24 | [第 2 条 · 地域和事项](条文补录301.lean#L315) · [第 11 条 · 义务](行为规范001.lean#L151) · [第 20 条 · 任一情形](条文补录001.lean#L353) |
+| [通辽市校外托管机构管理条例](原文/通辽市校外托管机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a29a343731138) | 26 | [第 6 条 · 义务](行为规范001.lean#L158) · [第 7 条 · 义务](行为规范001.lean#L162) · [第 8 条 · 分项义务](条文补录301.lean#L332) · [第 10 条 · 义务](行为规范001.lean#L166) · [第 12 条 · 义务](行为规范001.lean#L170) · [第 13 条 · 义务](行为规范001.lean#L174) · [第 16 条 · 分项禁止](条文补录301.lean#L352) · [第 22 条 · 罚款区间](数值规则.lean#L104) · [第 26 条 · 施行日](条文补录001.lean#L369) |
 | [通辽市沙化土地治理条例](原文/通辽市沙化土地治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05702cc15382d) | 22 | [第 12 条 · 义务](行为规范001.lean#L181) · [第 18 条 · 禁止行为](条文补录001.lean#L382) |
-| [通辽市移风易俗条例](原文/通辽市移风易俗条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a641243e42e3d) | 27 | [第 13 条 · 义务](行为规范001.lean#L188) · [第 22 条 · 义务](行为规范001.lean#L192) · [第 27 条 · 施行日](条文补录001.lean#L407) |
+| [通辽市移风易俗条例](原文/通辽市移风易俗条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a641243e42e3d) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L373) · [第 13 条 · 义务](行为规范001.lean#L188) · [第 22 条 · 义务](行为规范001.lean#L192) · [第 27 条 · 施行日](条文补录001.lean#L407) |
 | [通辽市罕山国家级自然保护区条例](原文/通辽市罕山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196618f7a9f1e02) | 18 | [第 12 条 · 罚款区间](数值规则.lean#L117) · [第 13 条 · 任一情形](条文补录001.lean#L420) · [第 14 条 · 罚款区间](条文补录001.lean#L437) |
-| [通辽市肉牛种源管理条例](原文/通辽市肉牛种源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118ede9977f3b) | 20 | [第 15 条 · 禁止行为](条文补录001.lean#L454) · [20](施行日期.lean#L1) |
-| [通辽市蒙医正骨保护条例](原文/通辽市蒙医正骨保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601966190811c4975) | 16 | [第 9 条 · 全部条件](条文补录001.lean#L477) · [第 14 条 · 倍数罚款](条文补录101.lean#L101) |
-| [通辽市蒙古族音乐类非物质文化遗产保护条例](原文/通辽市蒙古族音乐类非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190952c593616d1) | 23 | [第 7 条 · 义务](行为规范001.lean#L199) · [第 18 条 · 罚款区间](数值规则.lean#L130) · [第 19 条 · 罚款区间](条文补录001.lean#L494) |
-| [通辽市饮用水水源保护条例](原文/通辽市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05701f21d381b) | 17 | [第 13 条 · 禁止](行为规范001.lean#L12) |
-| [通辽市农用地膜污染防治条例](原文/通辽市农用地膜污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0570269897ae9) | 16 | — |
-| [通辽市蒙药保护发展条例](原文/通辽市蒙药保护发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019661914c6b1e34) | 17 | — |
+| [通辽市肉牛种源管理条例](原文/通辽市肉牛种源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118ede9977f3b) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L390) · [第 15 条 · 禁止行为](条文补录001.lean#L454) · [20](施行日期.lean#L1) |
+| [通辽市蒙医正骨保护条例](原文/通辽市蒙医正骨保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601966190811c4975) | 16 | [第 5 条 · 分项义务](条文补录301.lean#L407) · [第 6 条 · 分项义务](条文补录301.lean#L433) · [第 9 条 · 全部条件](条文补录001.lean#L477) · [第 14 条 · 倍数罚款](条文补录101.lean#L101) |
+| [通辽市蒙古族音乐类非物质文化遗产保护条例](原文/通辽市蒙古族音乐类非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190952c593616d1) | 23 | [第 2 条 · 地域和事项](条文补录301.lean#L460) · [第 5 条 · 分项义务](条文补录301.lean#L476) · [第 6 条 · 分项义务](条文补录301.lean#L497) · [第 7 条 · 义务](行为规范001.lean#L199) · [第 18 条 · 罚款区间](数值规则.lean#L130) · [第 19 条 · 罚款区间](条文补录001.lean#L494) |
+| [通辽市饮用水水源保护条例](原文/通辽市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05701f21d381b) | 17 | [第 2 条 · 地域和事项](条文补录301.lean#L523) · [第 5 条 · 分项义务](条文补录301.lean#L539) · [第 7 条 · 分项义务](条文补录301.lean#L565) · [第 8 条 · 分项义务](条文补录301.lean#L587) · [第 13 条 · 禁止](行为规范001.lean#L12) |

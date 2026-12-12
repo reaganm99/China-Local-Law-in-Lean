@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 2 件，含 6 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 5 件，含 19 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,319 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [延边朝鲜族自治州城市管理条例](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190d810d3fd346d)
+
+索引公布日 2024-06-11，施行日 2024-06-11。
+
+> 第六条　供水、供热、供电、供气、邮政、通信、有线电视、公共交通等服务单位应当保证经营服务范围内设备和设施的正常运行和安全整洁，配合做好城市管理工作。
+> 物业服务单位和社区居民委员会有权对所辖住宅小区范围内违反城市管理规定的行为进行劝阻；劝阻无效的，应当及时报告并协助城市管理部门或者相关部门依法查处。
+
+[第 6 条 · 住宅小区内劝阻无效后的处置 · 查看 Lean 形式化](延边朝鲜族自治州城市管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 住宅小区内劝阻无效后的处置。物业服务单位或社区居民委员会对所辖小区的城市管理违规行为劝阻无效后应及时报告并协助查处 -/
+def reportAndAssistRequired (responsibleBody localViolation dissuasionFailed : Bool) : Bool :=
+  responsibleBody && localViolation && dissuasionFailed
+
+theorem article6_successfulDissuasion (responsibleBody localViolation : Bool) :
+    reportAndAssistRequired responsibleBody localViolation false = false := by
+  simp [reportAndAssistRequired]
+
+example : reportAndAssistRequired true true true = true := by decide
+example : reportAndAssistRequired true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　户外广告、牌匾设施（含电子屏）应当符合城市市容专业规划；尚未制定规划的，应当符合当地城市管理部门规定的位置、体量、数量等要求。
+> 设置大型户外广告牌必须征得城市管理部门同意后，按照有关规定办理审批手续。
+> 户外广告、牌匾设施应当按照《延边朝鲜族自治州朝鲜语言文字工作条例》规定，使用规范汉字和朝鲜文字。
+> 户外广告、牌匾设置者应当加强日常维护，对破损、脱色、字体残缺等影响市容或者危及公共安全的广告牌匾，及时维修或者更新；到期、废弃的，应当及时拆除。
+
+[第 11 条 · 户外广告和牌匾的规划符合性 · 查看 Lean 形式化](延边朝鲜族自治州城市管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 户外广告和牌匾的规划符合性。已有市容专业规划的按规划判断，尚未制定规划的按城市管理部门的相关要求判断 -/
+def advertisingMeetsPlanningRule (hasPlan meetsPlan meetsDepartmentRequirements : Bool) : Bool :=
+  if hasPlan then meetsPlan else meetsDepartmentRequirements
+
+theorem article11_advertisingPlanApplies (meetsPlan meetsDepartmentRequirements : Bool) :
+    advertisingMeetsPlanningRule true meetsPlan meetsDepartmentRequirements = meetsPlan := rfl
+
+example : advertisingMeetsPlanningRule false false true = true := by decide
+example : advertisingMeetsPlanningRule true false true = false := by decide
+```
+
+</details>
+
+> 第十八条　任何单位和个人不得擅自占用城镇绿地或者改变国土空间规划用途。因建设或者其他特殊需要临时占用城镇绿地的，须经国土空间规划主管部门同意，并按照有关规定办理临时用地手续；临时占用结束后，应当在规定期限内恢复原状，造成损失的，应当予以补偿。
+
+[第 18 条 · 城镇绿地临时占用 · 查看 Lean 形式化](延边朝鲜族自治州城市管理条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城镇绿地临时占用。建设或其他特殊需要、规划主管部门同意和依规定办理临时用地手续是临时占用的条件 -/
+def greenSpaceTemporaryUsePermitted (specialNeed planningConsent landProcedures : Bool) : Bool :=
+  specialNeed && planningConsent && landProcedures
+
+theorem article18_proceduresRequired (specialNeed planningConsent : Bool) :
+    greenSpaceTemporaryUsePermitted specialNeed planningConsent false = false := by
+  simp [greenSpaceTemporaryUsePermitted]
+
+example : greenSpaceTemporaryUsePermitted true true true = true := by decide
+example : greenSpaceTemporaryUsePermitted true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　机动车、非机动车应当在规定地点有序停放，不得妨碍其他车辆和行人通行。
+> 禁止在城市道路或者其他公共场所停放废弃机动车。
+> 有下列情形之一的，可以视为废弃机动车：
+> （一）经认定为报废的；
+> （二）经认定为无主的；
+> （三）其他可以认定为废弃机动车的情形。
+
+[第 25 条 · 公共场所废弃机动车停放 · 查看 Lean 形式化](延边朝鲜族自治州城市管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共场所废弃机动车停放。公共道路或其他公共场所停放已经认定报废、无主或符合其他可认定废弃情形的机动车，触发本款禁止规则 -/
+def abandonedParkingProhibited (publicPlace scrapped ownerless otherGround : Bool) : Bool :=
+  publicPlace && (scrapped || ownerless || otherGround)
+
+theorem article25_ownerlessVehicle (scrapped otherGround : Bool) :
+    abandonedParkingProhibited true scrapped true otherGround = true := by
+  simp [abandonedParkingProhibited]
+
+example : abandonedParkingProhibited true false true false = true := by decide
+example : abandonedParkingProhibited true false false false = false := by decide
+example : abandonedParkingProhibited false true false false = false := by decide
+```
+
+</details>
+
+### [延边朝鲜族自治州安全生产条例](https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9)
+
+索引公布日 2023-04-20，施行日 2023-04-20。
+
+> 第十条　生产经营单位的工会依法组织职工参加本单位安全生产工作的民主管理和民主监督，维护职工在安全生产方面的合法权益。生产经营单位制定或者修改安全生产管理制度、作出有关安全生产的决定，应当听取工会的意见。
+
+[第 10 条 · 第十条第二句 · 查看 Lean 形式化](延边朝鲜族自治州安全生产条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十条第二句。生产经营单位制定或修改安全生产管理制度、作出有关决定时，应听取工会意见 -/
+def requiresUnionInput (adoptsRules revisesRules makesSafetyDecision : Bool) : Bool :=
+  adoptsRules || revisesRules || makesSafetyDecision
+
+theorem revisionRequiresUnionInput (adoptsRules makesSafetyDecision : Bool) :
+    requiresUnionInput adoptsRules true makesSafetyDecision = true := by
+  cases adoptsRules <;> rfl
+
+example : requiresUnionInput false false true = true := rfl
+example : requiresUnionInput false false false = false := rfl
+```
+
+</details>
+
+> 第三十二条　负有安全生产监督管理职责的部门应当按照国家有关规定建立举报奖励制度，并向社会公布。
+> 任何单位或者个人对事故隐患、安全生产违法行为可以向负有安全生产监督管理职责的部门报告、举报。收到报告、举报的部门应当及时组织核查，并依法处理。
+> 州、县（市）人民政府及其有关部门对报告重大事故隐患或者举报安全生产违法行为的有功人员，按照国家有关规定给予奖励。
+
+[第 32 条 · 第三十二条第三款 · 查看 Lean 形式化](延边朝鲜族自治州安全生产条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十二条第三款。奖励规定适用于报告重大事故隐患或举报安全生产违法行为的有功人员 -/
+def inRewardScope (meritorious reportsMajorHazard reportsViolation : Bool) : Bool :=
+  meritorious && (reportsMajorHazard || reportsViolation)
+
+theorem meritoriousReportsMeetScope (reportsMajorHazard reportsViolation : Bool) :
+    inRewardScope true reportsMajorHazard reportsViolation =
+      (reportsMajorHazard || reportsViolation) := rfl
+
+example : inRewardScope true false true = true := rfl
+example : inRewardScope false true true = false := rfl
+```
+
+</details>
+
+> 第三十四条　负有安全生产监督管理职责的部门在履行安全生产监督管理职责中，对涉及的专业技术问题，可以向社会专业组织等第三方购买专业技术服务。
+> 州、县（市）人民政府将购买第三方服务的相关费用列入本级地方政府财政预算。
+
+[第 34 条 · 第三十四条 · 查看 Lean 形式化](延边朝鲜族自治州安全生产条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十四条。在履行监管职责中涉及专业技术问题时，可以向第三方购买专业技术服务 -/
+def mayPurchaseTechnicalService (performingOversight hasTechnicalIssue : Bool) : Bool :=
+  performingOversight && hasTechnicalIssue
+
+theorem purchaseRequiresTechnicalIssue (hasTechnicalIssue : Bool) :
+    mayPurchaseTechnicalService true hasTechnicalIssue = hasTechnicalIssue := rfl
+
+example : mayPurchaseTechnicalService true true = true := rfl
+example : mayPurchaseTechnicalService false true = false := rfl
+```
+
+</details>
+
+> 第四十五条　承担安全评价、认证、检测、检验职责的机构，出具失实报告的，责令停业整顿，并处三万元以上十万元以下的罚款；给他人造成损害的，依法承担赔偿责任。
+> 承担安全评价、认证、检测、检验职责的机构租借资质、挂靠、出具虚假报告的，没收违法所得；违法所得在十万元以上的，并处违法所得二倍以上五倍以下的罚款，没有违法所得或者违法所得不足十万元的，单处或者并处十万元以上二十万元以下的罚款；对其直接负责的主管人员和其他直接责任人员处五万元以上十万元以下的罚款；给他人造成损害的，与生产经营单位承担连带赔偿责任；构成犯罪的，依照刑法有关规定追究刑事责任。
+> 对有前款违法行为的机构及其直接责任人员，吊销其相应资质和资格，五年内不得从事安全评价、认证、检测、检验等工作；情节严重的，实行终身行业和职业禁入。
+
+[第 45 条 · 第四十五条第二款罚款区间 · 查看 Lean 形式化](延边朝鲜族自治州安全生产条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四十五条第二款罚款区间。仅抽取租借资质、挂靠或出具虚假报告时以违法所得为基准划分的两档罚款区间 -/
+def institutionalFineRange (proceedsYuan : Nat) : Nat × Nat :=
+  if proceedsYuan < 100000 then (100000, 200000)
+  else (2 * proceedsYuan, 5 * proceedsYuan)
+
+theorem penaltyRangeAtThreshold :
+    institutionalFineRange 100000 = (200000, 500000) := by decide
+
+example : institutionalFineRange 0 = (100000, 200000) := by decide
+example : institutionalFineRange 99999 ≠ (199998, 499995) := by decide
+```
+
+</details>
+
+### [延边朝鲜族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d)
+
+索引公布日 2021-12-10，施行日 2021-12-10。
+
+> 第十五条　公民应当保护生态环境，自觉遵守下列规定：
+> （一）不违反规定焚烧垃圾、秸秆、杂草；
+> （二）不违反规定燃放烟花爆竹；
+> （三）不在禁止区域内露天烧烤；
+> （四）不破坏野生动植物资源，不随意进入野生动物栖息地和各类自然保护区；
+> （五）不向江河、湖泊、水库、池塘等水体倾倒污染物；
+> （六）其他相关规定。
+
+[第 15 条 · 禁止区域露天烧烤 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止区域露天烧烤。在禁止区域露天烧烤触发本条第三项禁止，禁止区域的认定作为外部事实 -/
+def outdoorBarbecueProhibited (barbecue outdoors prohibitedArea : Bool) : Bool :=
+  barbecue && outdoors && prohibitedArea
+
+theorem indoorBarbecueOutsideClause (barbecue prohibitedArea : Bool) :
+    outdoorBarbecueProhibited barbecue false prohibitedArea = false := by
+  simp [outdoorBarbecueProhibited]
+
+example : outdoorBarbecueProhibited true true true = true := by decide
+example : outdoorBarbecueProhibited true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　公民应当维护社区文明，自觉遵守下列规定：
+> （一）不挤占公共空间、应急出口、消防通道和无障碍设施；
+> （二）不私搭乱建；
+> （三）从事娱乐、健身、装修等活动时，符合国家规定的环境噪声排放标准，不干扰他人的正常生活；
+> （四）不乱停乱放车辆，不违反规定为电动车充电；
+> （五）不违反规定饲养畜禽、宠物、大型或者烈性犬只，携犬出户采取犬绳牵犬等安全措施，即时清除犬只粪便；
+> （六）不在小区公共区域种植农作物；
+> （七）其他相关规定。
+
+[第 16 条 · 社区娱乐、健身和装修等活动的噪声要求 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社区娱乐、健身和装修等活动的噪声要求。从事所列活动须同时符合国家环境噪声排放标准且不干扰他人正常生活，标准符合情况作为外部事实 -/
+def communityNoiseRuleSatisfied
+    (coveredActivity meetsNationalStandard disruptsNormalLife : Bool) : Bool :=
+  !coveredActivity || (meetsNationalStandard && !disruptsNormalLife)
+
+theorem disturbanceViolatesNoiseRule (meetsNationalStandard : Bool) :
+    communityNoiseRuleSatisfied true meetsNationalStandard true = false := by
+  simp [communityNoiseRuleSatisfied]
+
+example : communityNoiseRuleSatisfied true true false = true := by decide
+example : communityNoiseRuleSatisfied true false false = false := by decide
+```
+
+</details>
+
+> 第四十五条　任何单位和个人有权劝阻和制止不文明行为，有权举报、投诉不文明行为和不履行文明行为促进工作职责的单位及工作人员，对文明行为促进工作提出意见和建议。
+> 机关、社会团体、企事业单位应当对其工作场所、营业场所或者服务区域内发生的不文明行为进行劝阻。属于违法行为的，应当及时制止，通知有关行政执法部门并协助取证。
+> 有关行政主管部门应当向社会公布受理举报、投诉的方式和途径。接到举报、投诉和意见建议的部门，应当依法及时调查处理，并将处理结果告知有关单位和个人。对举报人、投诉人的身份信息等应当予以保密。
+
+[第 45 条 · 场所内违法的不文明行为 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 场所内违法的不文明行为。机关、社会团体、企事业单位对规定场所内的不文明行为负劝阻义务，属于违法行为时另负及时制止、通知执法部门和协助取证义务 -/
+def venueResponseSatisfied
+    (coveredOrganization coveredSite uncivil unlawful dissuaded stoppedPromptly notified
+      assistedEvidence : Bool) : Bool :=
+  !(coveredOrganization && coveredSite && uncivil) ||
+    (dissuaded && (!unlawful || (stoppedPromptly && notified && assistedEvidence)))
+
+theorem unlawfulConductRequiresEvidenceAssistance :
+    venueResponseSatisfied true true true true true true true false = false := by decide
+
+example : venueResponseSatisfied true true true true true true true true = true := by decide
+example : venueResponseSatisfied true true true false true false false false = true := by decide
+example : venueResponseSatisfied true true true true true false true true = false := by decide
+```
+
+</details>
+
+> 第四十七条　对社会反响强烈、群众反映集中的不文明行为，有关部门应当重点监管。
+> 对造成恶劣社会影响的不文明行为，除涉及国家秘密、商业秘密、未成年人个人信息、个人隐私及其它不应曝光的情形外，相关行政执法部门可以向其所在单位、居住社区通报，由公共媒体依法曝光。
+> 鼓励、支持群众依法对不文明行为进行监督。
+
+[第 47 条 · 造成恶劣社会影响的不文明行为通报和曝光 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 造成恶劣社会影响的不文明行为通报和曝光。相关行政执法部门可以向所在单位和居住社区通报、公共媒体依法曝光，但排除涉及法定保护事项及其他不应曝光的情形 -/
+def publicityCondition
+    (uncivil severeImpact stateSecret tradeSecret minorInformation privateInformation
+      otherwiseExcluded : Bool) : Bool :=
+  uncivil && severeImpact &&
+    !(stateSecret || tradeSecret || minorInformation || privateInformation || otherwiseExcluded)
+
+theorem minorInformationExcludesPublicity (stateSecret tradeSecret privateInformation other : Bool) :
+    publicityCondition true true stateSecret tradeSecret true privateInformation other = false := by
+  simp [publicityCondition]
+
+example : publicityCondition true true false false false false false = true := by decide
+example : publicityCondition true true false false false true false = false := by decide
+```
+
+</details>
 
 ### [延边朝鲜族自治州养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054)
 
@@ -43,8 +356,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [延边朝鲜族自治州城市管理条例](原文/延边朝鲜族自治州城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190d810d3fd346d) | 45 | [6](延边朝鲜族自治州城市管理条例.lean#L11) · [11](延边朝鲜族自治州城市管理条例.lean#L27) · [18](延边朝鲜族自治州城市管理条例.lean#L44) · [25](延边朝鲜族自治州城市管理条例.lean#L59) |
+| [延边朝鲜族自治州安全生产条例](原文/延边朝鲜族自治州安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9) | 48 | [10](延边朝鲜族自治州安全生产条例.lean#L11) · [32](延边朝鲜族自治州安全生产条例.lean#L26) · [34](延边朝鲜族自治州安全生产条例.lean#L43) · [45](延边朝鲜族自治州安全生产条例.lean#L58) |
+| [延边朝鲜族自治州文明行为促进条例](原文/延边朝鲜族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d) | 55 | [15](延边朝鲜族自治州文明行为促进条例.lean#L11) · [16](延边朝鲜族自治州文明行为促进条例.lean#L32) · [45](延边朝鲜族自治州文明行为促进条例.lean#L55) · [47](延边朝鲜族自治州文明行为促进条例.lean#L75) |
 | [延边朝鲜族自治州养犬管理条例](原文/延边朝鲜族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054) | 37 | [37](施行日期.lean#L1) |
-| [延边朝鲜族自治州立法规定](原文/延边朝鲜族自治州立法规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267) | 43 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 15 条 · 数量下限](条文补录101.lean#L13) · [第 34 条 · 比例下限](条文补录101.lean#L25) · [第 36 条 · 期限余量](数值规则.lean#L11) · [第 40 条 · 过半数](条文补录101.lean#L40) |
-| [延边朝鲜族自治州城市管理条例](原文/延边朝鲜族自治州城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190d810d3fd346d) | 45 | — |
-| [延边朝鲜族自治州安全生产条例](原文/延边朝鲜族自治州安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9) | 48 | — |
-| [延边朝鲜族自治州文明行为促进条例](原文/延边朝鲜族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d) | 55 | — |
+| [延边朝鲜族自治州立法规定](原文/延边朝鲜族自治州立法规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267) | 43 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 15 条 · 数量下限](条文补录101.lean#L13) · [第 34 条 · 比例下限](条文补录101.lean#L25) · [第 36 条 · 期限余量](数值规则.lean#L11) · [第 40 条 · 过半数](条文补录101.lean#L40) · [第 41 条 · 列举情形之一](条文补录301.lean#L14) |

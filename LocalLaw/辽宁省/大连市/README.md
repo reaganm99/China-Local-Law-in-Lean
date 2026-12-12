@@ -2,7 +2,7 @@
 
 [返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **67 件**。其中 66 件合计 **2,710 条**，1 件条数待核。已开始 63 件，含 687 条规则和 14 条施行日。
+候选 **67 件**。其中 66 件合计 **2,710 条**，1 件条数待核。已开始 66 件，含 746 条规则和 14 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,122 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [大连保税区条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5875bc1351e)
+
+索引公布日 2024-04-12，施行日 2024-07-01。
+
+> 第三条　大连保税区管理委员会（以下简称管委会）依据授权或者委托履行保税区开发建设、产业发展、投资促进等相关经济管理和服务职责。管委会实行企业化管理、市场化运作，不以营利为目的。
+> 除依法应当由市人民政府管理或者需要全市统筹的重大事项外，市人民政府及其有关部门应当依法依规将与保税区相关的市级管理权限授权或者委托管委会行使，具体事项由市人民政府规定，向社会公布并实行动态调整。
+> 除法律、行政法规规定实行垂直领导的以外，市人民政府相关部门不在保税区设立派出机构。
+
+[第 3 条 · 第二款 · 查看 Lean 形式化](大连保税区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。相关市级权限依法依规授权或委托，依法由市政府管理及需要全市统筹的重大事项除外 -/
+def delegationRequired (zoneRelated cityLevel lawful cityGovernmentReserved
+    majorCitywideCoordination : Bool) : Bool :=
+  zoneRelated && cityLevel && lawful && !(cityGovernmentReserved || majorCitywideCoordination)
+
+theorem reservedPowerExcluded (related level lawful reserved coordinated : Bool)
+    (h : reserved = true ∨ coordinated = true) :
+    delegationRequired related level lawful reserved coordinated = false := by
+  rcases h with h | h <;> simp [delegationRequired, h]
+
+example : delegationRequired true true true false false = true := by decide
+example : delegationRequired true true true false true = false := by decide
+```
+
+</details>
+
+> 第八条　保税区实施商事主体登记确认制。登记机关根据申请人的申请，依法通过登记确认商事主体资格和一般经营资格，签发营业执照，并予以公示。
+
+[第 8 条 · 登记确认 · 查看 Lean 形式化](大连保税区条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 登记确认。登记机关依申请依法登记，确认主体资格和一般经营资格，并发照和公示 -/
+inductive RegistrationEffect where
+  | confirmEntity | confirmGeneralOperations | issueLicense | publish
+  deriving DecidableEq
+
+def registrationEffects (applied lawful : Bool) : List RegistrationEffect :=
+  if applied && lawful then [.confirmEntity, .confirmGeneralOperations, .issueLicense, .publish]
+  else []
+
+theorem eligibleApplicationHasAllEffects (effect : RegistrationEffect) :
+    effect ∈ registrationEffects true true := by
+  cases effect <;> decide
+
+example : RegistrationEffect.publish ∈ registrationEffects true true := by decide
+example : RegistrationEffect.issueLicense ∉ registrationEffects false true := by decide
+example : RegistrationEffect.confirmGeneralOperations ∉ registrationEffects true false := by decide
+```
+
+</details>
+
+> 第十二条　进出保税区的交通运输工具、货物及其外包装、集装箱、物品以及保税区内企业，应当依法接受海关监管。
+
+[第 12 条 · 海关监管适用范围 · 查看 Lean 形式化](大连保税区条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 海关监管适用范围。列举对象进出保税区，或企业位于区内时，应依法接受海关监管 -/
+inductive CustomsSubject where
+  | vehicle | goods | packaging | container | article | enterprise | other
+
+def customsDuty (subject : CustomsSubject) (crossesBoundary inZone : Bool) : Bool :=
+  match subject with
+  | .vehicle | .goods | .packaging | .container | .article => crossesBoundary
+  | .enterprise => inZone
+  | .other => false
+
+theorem vehicleCrossingTriggersSupervision (inside : Bool) :
+    customsDuty .vehicle true inside = true := by rfl
+
+example : customsDuty .enterprise false true = true := by decide
+example : customsDuty .enterprise true false = false := by decide
+example : customsDuty .container false true = false := by decide
+```
+
+</details>
+
+> 第二十条　管委会应当推进中国（辽宁）自由贸易试验区大连片区建设发展任务在保税区有效落实。
+> 经综合评估后，保税区可以率先复制推广中国（辽宁）自由贸易试验区其他片区以及国内其他自由贸易试验区的改革试点经验。
+
+[第 20 条 · 第二款 · 查看 Lean 形式化](大连保税区条例.lean#L72)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。综合评估后，可以率先复制推广其他指定范围自贸试验区的改革试点经验 -/
+inductive PilotSource where
+  | otherLiaoningArea | otherDomesticPilotZone | outsideSpecifiedScope
+
+def pilotReplicationPermitted (source : PilotSource)
+    (reformPilotExperience assessmentCompleted : Bool) : Bool :=
+  match source with
+  | .otherLiaoningArea | .otherDomesticPilotZone => reformPilotExperience && assessmentCompleted
+  | .outsideSpecifiedScope => false
+
+theorem assessmentRequiredForPilotReplication (source : PilotSource) (experience : Bool) :
+    pilotReplicationPermitted source experience false = false := by
+  cases source <;> simp [pilotReplicationPermitted]
+
+example : pilotReplicationPermitted .otherDomesticPilotZone true true = true := by decide
+example : pilotReplicationPermitted .otherLiaoningArea true false = false := by decide
+example : pilotReplicationPermitted .outsideSpecifiedScope true true = false := by decide
+```
+
+</details>
 
 ### [大连市供热用热条例](https://flk.npc.gov.cn/detail?id=ff808181927f093101932ad0c9b00be8)
 
@@ -49,6 +165,208 @@ example : ¬ meets .bedroom 179 ∧ meets .livingRoom 180 := by
 
 </details>
 
+### [大连金石滩国家旅游度假区条例](https://flk.npc.gov.cn/detail?id=ff8081818f9594d6018fa58327a07133)
+
+索引公布日 2024-04-12，施行日 2024-07-01。
+
+> 第五条　鼓励、支持度假区创新管理体制和运营模式，按照精简、高效的原则，设置管委会内部机构和岗位。
+> 管委会应当建立工作人员市场化选聘机制和薪酬分配机制。
+
+[第 5 条 · 管委会工作人员机制 · 查看 Lean 形式化](大连金石滩国家旅游度假区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管委会工作人员机制。管委会应同时建立市场化选聘机制和薪酬分配机制。 -/
+def staffMechanismsComplete (marketSelection payAllocation : Bool) : Bool :=
+  marketSelection && payAllocation
+
+theorem staffSelectionAloneInsufficient :
+    staffMechanismsComplete true false = false := by decide
+
+example : staffMechanismsComplete true true = true := by decide
+example : staffMechanismsComplete false true = false := by decide
+```
+
+</details>
+
+> 第七条　管委会应当依据本市国民经济和社会发展规划、旅游业发展总体规划依法编制度假区发展规划，明确度假区功能定位、主导产业等内容。
+> 度假区发展规划主要内容应当符合本市国土空间规划，并与生态环境保护规划、风景名胜区规划、自然保护地规划等相衔接。
+
+[第 7 条 · 度假区发展规划主要内容 · 查看 Lean 形式化](大连金石滩国家旅游度假区条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 度假区发展规划主要内容。主要内容应符合本市国土空间规划，并衔接生态环境保护、风景名胜区、自然保护地等规划。 -/
+def mainPlanContentAligned (spatial environmental scenic protectedArea
+    otherRequiredPlans : Bool) : Bool :=
+  spatial && environmental && scenic && protectedArea && otherRequiredPlans
+
+theorem missingProtectedAreaAlignment (otherRequiredPlans : Bool) :
+    mainPlanContentAligned true true true false otherRequiredPlans = false := by
+  cases otherRequiredPlans <;> decide
+
+example : mainPlanContentAligned true true true true true = true := by decide
+example : mainPlanContentAligned true false true true true = false := by decide
+```
+
+</details>
+
+> 第八条　鼓励在度假区投资、经营符合“旅游+度假、文化、体育、康养、研学、婚庆、会展”等产业发展方向的旅游项目和产品。
+> 管委会可以在规定的权限范围内制定政策，对符合前款规定的项目和产品给予扶持或者奖励。
+
+[第 8 条 · 制定旅游项目和产品扶持奖励政策 · 查看 Lean 形式化](大连金石滩国家旅游度假区条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定旅游项目和产品扶持奖励政策。管委会可在规定权限内制定政策，对度假区内符合所列产业发展方向的旅游项目和产品给予扶持或奖励。 -/
+def supportPolicyWithinArticle (inResort directionAligned withinAuthority : Bool) : Bool :=
+  inResort && directionAligned && withinAuthority
+
+theorem supportRequiresAuthority :
+    supportPolicyWithinArticle true true false = false := by decide
+
+example : supportPolicyWithinArticle true true true = true := by decide
+example : supportPolicyWithinArticle true false true = false := by decide
+```
+
+</details>
+
+> 第九条　管委会应当按照国家5A级旅游景区评定标准，不断提升景区服务质量、环境质量、景观质量。
+> 管委会应当加强旅游信息化建设，完善旅游公共服务网络平台，向旅游者提供线上度假区全域导览、交通、气象、投诉、点评等公共信息服务，推进智慧旅游发展。
+
+[第 9 条 · 线上旅游公共信息服务 · 查看 Lean 形式化](大连金石滩国家旅游度假区条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 线上旅游公共信息服务。管委会应完善公共服务网络平台并提供全域导览、交通、气象、投诉、点评等线上公共信息服务。本定义仅核对明列五项。 -/
+def listedOnlineServicesComplete (guide transport weather complaints reviews : Bool) : Bool :=
+  guide && transport && weather && complaints && reviews
+
+theorem complaintServiceRequired :
+    listedOnlineServicesComplete true true true false true = false := by decide
+
+example : listedOnlineServicesComplete true true true true true = true := by decide
+example : listedOnlineServicesComplete true true false true true = false := by decide
+```
+
+</details>
+
+### [大连高新技术产业园区条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f89f12393d)
+
+索引公布日 2010-10-25，施行日 2010-12-01。
+
+> 第七条　高新区管委会可以根据实际工作需要，按照科学、精简、高效的原则，在核定的编制数额内设立职能机构。
+> 市人民政府有关主管部门可以将其有关经济管理权限和其他相关行政管理职能依法委托高新区管委会行使。
+
+[第 7 条 · 高新区管委会职能机构设置 · 查看 Lean 形式化](大连高新技术产业园区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高新区管委会职能机构设置。设立职能机构需符合实际工作需要及科学、精简、高效原则，且不得超出核定编制数额。 -/
+def institutionSetup (needed scientific streamlined efficient : Bool)
+    (proposed approved : Nat) : Bool :=
+  needed && scientific && streamlined && efficient && decide (proposed ≤ approved)
+
+theorem institution_denied_over_quota (needed scientific streamlined efficient : Bool)
+    (proposed approved : Nat) (over : approved < proposed) :
+    institutionSetup needed scientific streamlined efficient proposed approved = false := by
+  simp [institutionSetup, Nat.not_le.mpr over]
+
+example : institutionSetup true true true true 5 5 = true := by decide
+example : institutionSetup true true true true 6 5 = false := by decide
+example : institutionSetup true true false true 4 5 = false := by decide
+```
+
+</details>
+
+> 第九条　高新区改革、建设和发展的重大决策事项，涉及区内市场主体和群众切身利益的，决策机关应当依法举行听证。
+
+[第 9 条 · 高新区重大决策听证 · 查看 Lean 形式化](大连高新技术产业园区条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高新区重大决策听证。改革、建设和发展的重大决策事项涉及区内市场主体和群众切身利益时，决策机关应依法举行听证。 -/
+def hearingRequired (coveredSubject major directlyAffectsLocalInterests : Bool) : Bool :=
+  coveredSubject && major && directlyAffectsLocalInterests
+
+theorem hearing_required_for_major_decision (coveredSubject major affected : Bool)
+    (inScope : coveredSubject = true) (isMajor : major = true) (direct : affected = true) :
+    hearingRequired coveredSubject major affected = true := by
+  simp [hearingRequired, inScope, isMajor, direct]
+
+example : hearingRequired true true true = true := by decide
+example : hearingRequired true true false = false := by decide
+example : hearingRequired true false true = false := by decide
+```
+
+</details>
+
+> 第十三条　任何单位和个人可以依法在高新区投资、兴办企业或者设立机构。
+> 单位和个人在高新区兴办属于国家重点支持高新技术领域的企业经依法认定，享受高新技术企业有关优惠政策。
+
+[第 13 条 · 高新技术企业优惠政策适用 · 查看 Lean 形式化](大连高新技术产业园区条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高新技术企业优惠政策适用。单位和个人在高新区兴办属于国家重点支持领域的高新技术企业，经依法认定后享受有关优惠。 -/
+def taxOrOtherHighTechBenefit (inZone supportedField lawfullyRecognized : Bool) : Bool :=
+  inZone && supportedField && lawfullyRecognized
+
+theorem benefit_requires_recognition (inZone supportedField : Bool) :
+    taxOrOtherHighTechBenefit inZone supportedField false = false := by
+  simp [taxOrOtherHighTechBenefit]
+
+example : taxOrOtherHighTechBenefit true true true = true := by decide
+example : taxOrOtherHighTechBenefit true true false = false := by decide
+example : taxOrOtherHighTechBenefit true false true = false := by decide
+```
+
+</details>
+
+> 第十四条　鼓励科技人员以知识产权、科技成果等无形资产入股的方式创办企业。
+> 以知识产权和其他可以用货币估价并可以依法转让的科技成果作价出资的，其占企业注册资本的比例，可以由出资各方依法协商约定，但是以国有资产出资的，应当符合有关国有资产的管理规定。
+> 投资人可以用能够以货币估价并可依法转让的债权作价出资。
+
+[第 14 条 · 科技成果和债权作价出资 · 查看 Lean 形式化](大连高新技术产业园区条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科技成果和债权作价出资。符合货币估价和依法转让条件的科技成果出资，其注册资本比例可依法协商约定。涉及国有资产时另须符合国有资产管理规定。可货币估价且可依法转让的债权可作价出资。 -/
+def technologyCapitalShareAgreement (valuable transferable lawfulAgreement
+    stateOwned assetRulesComplied : Bool) : Bool :=
+  valuable && transferable && lawfulAgreement && (!stateOwned || assetRulesComplied)
+
+def claimCapitalContribution (valuable transferable : Bool) : Bool :=
+  valuable && transferable
+
+theorem state_asset_contribution_needs_compliance (valuable transferable lawfulAgreement : Bool) :
+    technologyCapitalShareAgreement valuable transferable lawfulAgreement true false = false := by
+  simp [technologyCapitalShareAgreement]
+
+example : technologyCapitalShareAgreement true true true false false = true := by decide
+example : technologyCapitalShareAgreement true true true true false = false := by decide
+example : claimCapitalContribution true true = true := by decide
+example : claimCapitalContribution true false = false := by decide
+```
+
+</details>
+
 ### [大连市安全生产条例](https://flk.npc.gov.cn/detail?id=ff8081819e20aae5019e38ef6b3d4237)
 
 索引公布日 2026-04-10。
@@ -80,7 +398,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [大连市供热用热条例](原文/大连市供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101932ad0c9b00be8) | 41 | [第 6 条 · 义务](行为规范001.lean#L526) · [第 12 条 · 禁止行为](条文补录001.lean#L227) · [第 21 条 · 禁止行为](条文补录001.lean#L245) · [23](大连市供热用热条例.lean#L14) · [第 25 条 · 禁止](行为规范001.lean#L530) · [第 35 条 · 日数余量](条文补录001.lean#L264) · [第 36 条 · 罚款区间](条文补录001.lean#L278) |
+| [大连保税区条例](原文/大连保税区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5875bc1351e) | 21 | [3](大连保税区条例.lean#L11) · [8](大连保税区条例.lean#L30) · [12](大连保税区条例.lean#L51) · [20](大连保税区条例.lean#L72) |
+| [大连市供热用热条例](原文/大连市供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101932ad0c9b00be8) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 6 条 · 义务](行为规范001.lean#L526) · [第 12 条 · 禁止行为](条文补录001.lean#L227) · [第 21 条 · 禁止行为](条文补录001.lean#L245) · [23](大连市供热用热条例.lean#L14) · [第 25 条 · 禁止](行为规范001.lean#L530) · [第 35 条 · 日数余量](条文补录001.lean#L264) · [第 36 条 · 罚款区间](条文补录001.lean#L278) |
+| [大连金石滩国家旅游度假区条例](原文/大连金石滩国家旅游度假区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f9594d6018fa58327a07133) | 11 | [5](大连金石滩国家旅游度假区条例.lean#L11) · [7](大连金石滩国家旅游度假区条例.lean#L26) · [8](大连金石滩国家旅游度假区条例.lean#L43) · [9](大连金石滩国家旅游度假区条例.lean#L58) |
+| [大连高新技术产业园区条例](原文/大连高新技术产业园区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f89f12393d) | 30 | [7](大连高新技术产业园区条例.lean#L11) · [9](大连高新技术产业园区条例.lean#L30) · [13](大连高新技术产业园区条例.lean#L47) · [14](大连高新技术产业园区条例.lean#L64) |
 | [大连东北亚国际物流中心建设促进条例](原文/大连东北亚国际物流中心建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c61d82e672869) | 33 | [第 4 条 · 义务](行为规范001.lean#L361) · [第 5 条 · 义务](行为规范001.lean#L365) · [第 6 条 · 义务](行为规范001.lean#L369) · [第 9 条 · 义务](行为规范001.lean#L373) · [第 13 条 · 义务](行为规范001.lean#L377) · [第 18 条 · 义务](行为规范001.lean#L381) · [第 25 条 · 义务](行为规范001.lean#L385) · [第 27 条 · 义务](行为规范001.lean#L389) · [第 28 条 · 义务](行为规范001.lean#L393) · [第 29 条 · 义务](行为规范001.lean#L397) · [第 31 条 · 义务](行为规范001.lean#L401) · [第 32 条 · 义务](行为规范001.lean#L405) · [第 33 条 · 施行日](条文补录001.lean#L14) |
 | [大连区域性金融中心建设促进条例](原文/大连区域性金融中心建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281dc6255f11) | 41 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L16) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 12 条 · 义务](行为规范001.lean#L24) · [第 19 条 · 义务](行为规范001.lean#L28) · [第 21 条 · 义务](行为规范001.lean#L32) · [第 28 条 · 义务](行为规范001.lean#L36) · [第 29 条 · 义务](行为规范001.lean#L40) · [第 32 条 · 义务](行为规范001.lean#L44) · [第 34 条 · 义务](行为规范001.lean#L48) · [第 35 条 · 义务](行为规范001.lean#L52) · [第 36 条 · 义务](行为规范001.lean#L56) · [第 37 条 · 义务](行为规范001.lean#L60) · [第 38 条 · 义务](行为规范001.lean#L64) · [第 39 条 · 义务](行为规范001.lean#L68) · [第 40 条 · 义务](行为规范001.lean#L72) |
 | [大连太平湾合作创新区条例](原文/大连太平湾合作创新区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb801894468b6d83722) | 29 | [第 18 条 · 义务](行为规范001.lean#L412) · [第 28 条 · 义务](行为规范001.lean#L416) · [第 29 条 · 施行日](条文补录001.lean#L27) |
@@ -90,60 +411,57 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [大连市人民代表大会议事规则](原文/大连市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f958fb8018fa57d7d986c57) | 70 | [第 8 条 · 比例下限](条文补录101.lean#L52) · [第 16 条 · 过半数](条文补录101.lean#L65) · [第 22 条 · 义务](行为规范001.lean#L79) · [第 46 条 · 数量下限](条文补录101.lean#L89) · [第 60 条 · 义务](行为规范001.lean#L83) · [第 64 条 · 过半数](条文补录101.lean#L101) |
 | [大连市住房公积金管理若干规定](原文/大连市住房公积金管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612802180543aa) | 29 | [第 5 条 · 日数余量](条文补录001.lean#L86) · [第 8 条 · 比例下限](条文补录101.lean#L116) · [第 9 条 · 期限余量](数值规则.lean#L54) · [第 13 条 · 年满周岁](条文补录101.lean#L130) · [第 14 条 · 工作日数余量](条文补录001.lean#L101) · [第 16 条 · 工作日数余量](条文补录001.lean#L115) · [第 24 条 · 罚款区间](条文补录001.lean#L129) |
 | [大连市体育经营活动管理条例](原文/大连市体育经营活动管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b2df293017b2e90988d0197) | 26 | [第 21 条 · 义务](行为规范001.lean#L472) · [第 23 条 · 罚款区间](数值规则.lean#L67) |
-| [大连市供水用水条例](原文/大连市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e82e54833b5) | 50 | [第 6 条 · 义务](行为规范001.lean#L479) · [第 8 条 · 义务](行为规范001.lean#L483) · [第 17 条 · 义务](行为规范001.lean#L487) · [第 18 条 · 义务](行为规范001.lean#L491) · [第 20 条 · 义务](行为规范001.lean#L495) · [第 23 条 · 义务](行为规范001.lean#L499) · [第 26 条 · 义务](行为规范001.lean#L503) · [第 29 条 · 义务](行为规范001.lean#L507) · [第 34 条 · 工作日数余量](条文补录001.lean#L148) · [第 36 条 · 数量下限](条文补录101.lean#L154) · [第 37 条 · 工作日数余量](条文补录001.lean#L162) · [第 39 条 · 期限余量](数值规则.lean#L85) · [第 40 条 · 工作日数余量](条文补录001.lean#L175) · [第 41 条 · 义务](行为规范001.lean#L511) · [第 42 条 · 义务](行为规范001.lean#L515) · [第 43 条 · 义务](行为规范001.lean#L519) · [第 44 条 · 工作日数余量](条文补录001.lean#L188) · [第 45 条 · 罚款区间](条文补录001.lean#L202) |
+| [大连市供水用水条例](原文/大连市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e82e54833b5) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 6 条 · 义务](行为规范001.lean#L479) · [第 8 条 · 义务](行为规范001.lean#L483) · [第 17 条 · 义务](行为规范001.lean#L487) · [第 18 条 · 义务](行为规范001.lean#L491) · [第 20 条 · 义务](行为规范001.lean#L495) · [第 23 条 · 义务](行为规范001.lean#L499) · [第 26 条 · 义务](行为规范001.lean#L503) · [第 29 条 · 义务](行为规范001.lean#L507) · [第 34 条 · 工作日数余量](条文补录001.lean#L148) · [第 36 条 · 数量下限](条文补录101.lean#L154) · [第 37 条 · 工作日数余量](条文补录001.lean#L162) · [第 39 条 · 期限余量](数值规则.lean#L85) · [第 40 条 · 工作日数余量](条文补录001.lean#L175) · [第 41 条 · 义务](行为规范001.lean#L511) · [第 42 条 · 义务](行为规范001.lean#L515) · [第 43 条 · 义务](行为规范001.lean#L519) · [第 44 条 · 工作日数余量](条文补录001.lean#L188) · [第 45 条 · 罚款区间](条文补录001.lean#L202) |
 | [大连市促进科技中介服务发展条例](原文/大连市促进科技中介服务发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b2530847f1ad3) | 25 | [第 25 条 · 施行日](条文补录001.lean#L303) |
-| [大连市劳动和社会保险监察条例](原文/大连市劳动和社会保险监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa0f8b3ad0) | 27 | [第 15 条 · 数量上限](条文补录101.lean#L167) · [第 18 条 · 罚款区间](数值规则.lean#L98) · [第 22 条 · 日数余量](条文补录001.lean#L316) |
-| [大连市医疗卫生设施规划建设条例](原文/大连市医疗卫生设施规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173f1e4e2194732) | 27 | [第 6 条 · 义务](行为规范001.lean#L537) · [第 12 条 · 义务](行为规范001.lean#L541) · [第 13 条 · 义务](行为规范001.lean#L545) · [第 14 条 · 数量下限](条文补录101.lean#L178) · [第 15 条 · 义务](行为规范001.lean#L549) · [第 19 条 · 义务](行为规范001.lean#L553) · [第 20 条 · 义务](行为规范001.lean#L557) · [第 23 条 · 义务](行为规范001.lean#L561) · [第 27 条 · 施行日](条文补录001.lean#L330) |
-| [大连市医疗纠纷预防和处理条例](原文/大连市医疗纠纷预防和处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182ee3ce70182fd065fb82bef) | 31 | [第 4 条 · 义务](行为规范001.lean#L568) · [第 7 条 · 义务](行为规范001.lean#L572) · [第 29 条 · 义务](行为规范001.lean#L576) · [第 31 条 · 施行日](条文补录001.lean#L343) |
-| [大连市华侨权益保护条例](原文/大连市华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f744beb4a2119) | 35 | [第 31 条 · 期限余量](数值规则.lean#L116) |
-| [大连市历史文化名城保护条例](原文/大连市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfa58cd40a19) | 58 | [第 8 条 · 义务](行为规范001.lean#L583) · [第 17 条 · 数量上限](条文补录101.lean#L190) · [第 26 条 · 期限余量](数值规则.lean#L130) · [第 31 条 · 禁止](行为规范001.lean#L587) · [第 33 条 · 义务](行为规范001.lean#L591) · [第 38 条 · 数量下限](条文补录101.lean#L204) · [第 39 条 · 义务](行为规范001.lean#L595) · [第 43 条 · 禁止](行为规范001.lean#L599) · [第 44 条 · 义务](行为规范001.lean#L603) · [第 47 条 · 义务](行为规范001.lean#L607) · [第 49 条 · 义务](行为规范001.lean#L611) · [第 51 条 · 义务](行为规范001.lean#L615) · [第 53 条 · 任一情形](条文补录001.lean#L356) · [第 54 条 · 罚款区间](条文补录001.lean#L374) · [第 55 条 · 罚款区间](条文补录001.lean#L392) |
-| [大连市商品交易市场管理条例](原文/大连市商品交易市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa1a163ade) | 35 | [第 4 条 · 义务](行为规范001.lean#L622) · [第 11 条 · 提前量](条文补录101.lean#L215) · [第 20 条 · 禁止行为](条文补录001.lean#L405) · [第 22 条 · 义务](行为规范001.lean#L626) · [第 28 条 · 禁止行为](条文补录001.lean#L422) · [第 29 条 · 义务](行为规范001.lean#L630) · [第 33 条 · 罚款区间](数值规则.lean#L144) |
-| [大连市国土空间规划条例](原文/大连市国土空间规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176df9fe3ce09da) | 74 | [第 20 条 · 禁止](行为规范001.lean#L637) · [第 21 条 · 任一情形](条文补录001.lean#L445) · [第 22 条 · 任一情形](条文补录001.lean#L464) · [第 24 条 · 义务](行为规范001.lean#L641) · [第 30 条 · 义务](行为规范001.lean#L645) · [第 31 条 · 义务](行为规范001.lean#L649) · [第 33 条 · 义务](行为规范001.lean#L653) · [第 34 条 · 义务](行为规范001.lean#L657) · [第 35 条 · 义务](行为规范001.lean#L661) · [第 36 条 · 义务](行为规范001.lean#L665) · [第 38 条 · 义务](行为规范001.lean#L669) · [第 40 条 · 义务](行为规范001.lean#L673) · [第 41 条 · 义务](行为规范001.lean#L677) · [第 42 条 · 义务](行为规范001.lean#L681) · [第 52 条 · 数量上限](条文补录101.lean#L228) · [第 57 条 · 期限余量](数值规则.lean#L161) · [第 64 条 · 义务](行为规范001.lean#L685) · [第 66 条 · 义务](行为规范001.lean#L689) |
+| [大连市劳动和社会保险监察条例](原文/大连市劳动和社会保险监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa0f8b3ad0) | 27 | [第 7 条 · 分项义务](条文补录301.lean#L46) · [第 15 条 · 数量上限](条文补录101.lean#L167) · [第 18 条 · 罚款区间](数值规则.lean#L98) · [第 22 条 · 日数余量](条文补录001.lean#L316) |
+| [大连市医疗卫生设施规划建设条例](原文/大连市医疗卫生设施规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173f1e4e2194732) | 27 | [第 6 条 · 义务](行为规范001.lean#L537) · [第 11 条 · 分项义务](条文补录301.lean#L66) · [第 12 条 · 义务](行为规范001.lean#L541) · [第 13 条 · 义务](行为规范001.lean#L545) · [第 14 条 · 数量下限](条文补录101.lean#L178) · [第 15 条 · 义务](行为规范001.lean#L549) · [第 19 条 · 义务](行为规范001.lean#L553) · [第 20 条 · 义务](行为规范001.lean#L557) · [第 23 条 · 义务](行为规范001.lean#L561) · [第 27 条 · 施行日](条文补录001.lean#L330) |
+| [大连市医疗纠纷预防和处理条例](原文/大连市医疗纠纷预防和处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182ee3ce70182fd065fb82bef) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L85) · [第 4 条 · 义务](行为规范001.lean#L568) · [第 7 条 · 义务](行为规范001.lean#L572) · [第 13 条 · 分项禁止](条文补录301.lean#L103) · [第 14 条 · 分项义务](条文补录301.lean#L123) · [第 20 条 · 分项禁止](条文补录301.lean#L144) · [第 29 条 · 义务](行为规范001.lean#L576) · [第 31 条 · 施行日](条文补录001.lean#L343) |
+| [大连市华侨权益保护条例](原文/大连市华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f744beb4a2119) | 35 | [第 2 条 · 地域和事项](条文补录301.lean#L169) · [第 31 条 · 期限余量](数值规则.lean#L116) |
+| [大连市历史文化名城保护条例](原文/大连市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfa58cd40a19) | 58 | [第 8 条 · 义务](行为规范001.lean#L583) · [第 17 条 · 数量上限](条文补录101.lean#L190) · [第 26 条 · 期限余量](数值规则.lean#L130) · [第 31 条 · 禁止](行为规范001.lean#L587) · [第 33 条 · 义务](行为规范001.lean#L591) · [第 36 条 · 列举情形之一](条文补录301.lean#L186) · [第 38 条 · 数量下限](条文补录101.lean#L204) · [第 39 条 · 义务](行为规范001.lean#L595) · [第 43 条 · 禁止](行为规范001.lean#L599) · [第 44 条 · 义务](行为规范001.lean#L603) · [第 47 条 · 义务](行为规范001.lean#L607) · [第 49 条 · 义务](行为规范001.lean#L611) · [第 51 条 · 义务](行为规范001.lean#L615) · [第 53 条 · 任一情形](条文补录001.lean#L356) · [第 54 条 · 罚款区间](条文补录001.lean#L374) · [第 55 条 · 罚款区间](条文补录001.lean#L392) |
+| [大连市商品交易市场管理条例](原文/大连市商品交易市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa1a163ade) | 35 | [第 3 条 · 地域和事项](条文补录301.lean#L204) · [第 4 条 · 义务](行为规范001.lean#L622) · [第 11 条 · 提前量](条文补录101.lean#L215) · [第 20 条 · 禁止行为](条文补录001.lean#L405) · [第 22 条 · 义务](行为规范001.lean#L626) · [第 28 条 · 禁止行为](条文补录001.lean#L422) · [第 29 条 · 义务](行为规范001.lean#L630) · [第 33 条 · 罚款区间](数值规则.lean#L144) |
+| [大连市国土空间规划条例](原文/大连市国土空间规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176df9fe3ce09da) | 74 | [第 2 条 · 地域和事项](条文补录301.lean#L220) · [第 20 条 · 禁止](行为规范001.lean#L637) · [第 21 条 · 任一情形](条文补录001.lean#L445) · [第 22 条 · 任一情形](条文补录001.lean#L464) · [第 24 条 · 义务](行为规范001.lean#L641) · [第 30 条 · 义务](行为规范001.lean#L645) · [第 31 条 · 义务](行为规范001.lean#L649) · [第 33 条 · 义务](行为规范001.lean#L653) · [第 34 条 · 义务](行为规范001.lean#L657) · [第 35 条 · 义务](行为规范001.lean#L661) · [第 36 条 · 义务](行为规范001.lean#L665) · [第 38 条 · 义务](行为规范001.lean#L669) · [第 40 条 · 义务](行为规范001.lean#L673) · [第 41 条 · 义务](行为规范001.lean#L677) · [第 42 条 · 义务](行为规范001.lean#L681) · [第 52 条 · 数量上限](条文补录101.lean#L228) · [第 57 条 · 期限余量](数值规则.lean#L161) · [第 64 条 · 义务](行为规范001.lean#L685) · [第 66 条 · 义务](行为规范001.lean#L689) |
 | [大连市城市商业网点规划建设管理条例](原文/大连市城市商业网点规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d821ec01821a8a24957e31) | 17 | [第 11 条 · 罚款区间](数值规则.lean#L176) |
 | [大连市城市市容管理条例](原文/大连市城市市容管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e145f617cf8) | 49 | [第 5 条 · 义务](行为规范001.lean#L696) · [第 7 条 · 义务](行为规范001.lean#L700) · [第 16 条 · 义务](行为规范001.lean#L704) · [第 17 条 · 禁止行为](条文补录001.lean#L482) · [第 18 条 · 义务](行为规范001.lean#L708) · [第 25 条 · 数量下限](条文补录101.lean#L241) · [第 31 条 · 义务](行为规范001.lean#L712) · [第 33 条 · 期限余量](数值规则.lean#L189) · [第 35 条 · 任一情形](条文补录001.lean#L500) · [第 39 条 · 义务](行为规范001.lean#L716) · [第 41 条 · 义务](行为规范001.lean#L720) · [第 44 条 · 禁止行为](条文补录001.lean#L518) · [第 45 条 · 罚款区间](条文补录001.lean#L535) |
 | [大连市城市市政设施管理条例](原文/大连市城市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e0f8ae07cad) | 59 | [第 13 条 · 义务](行为规范001.lean#L727) · [第 14 条 · 义务](行为规范001.lean#L731) · [第 21 条 · 禁止行为](条文补录001.lean#L558) · [第 35 条 · 义务](行为规范001.lean#L735) · [第 36 条 · 义务](行为规范001.lean#L739) · [第 37 条 · 禁止行为](条文补录001.lean#L583) · [第 41 条 · 禁止](行为规范001.lean#L743) · [第 44 条 · 义务](行为规范001.lean#L747) · [第 47 条 · 禁止行为](条文补录001.lean#L602) · [第 50 条 · 罚款区间](数值规则.lean#L203) |
-| [大连市城市环境卫生管理条例](原文/大连市城市环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e4bd6a67ed6) | 56 | [第 5 条 · 义务](行为规范001.lean#L754) · [第 6 条 · 义务](行为规范001.lean#L758) · [第 8 条 · 义务](行为规范001.lean#L762) · [第 12 条 · 禁止行为](条文补录001.lean#L619) · [第 34 条 · 义务](行为规范001.lean#L766) · [第 44 条 · 义务](行为规范001.lean#L770) · [第 48 条 · 期限余量](数值规则.lean#L227) · [第 50 条 · 罚款区间](条文补录001.lean#L642) |
+| [大连市城市环境卫生管理条例](原文/大连市城市环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e4bd6a67ed6) | 56 | [第 5 条 · 义务](行为规范001.lean#L754) · [第 6 条 · 义务](行为规范001.lean#L758) · [第 8 条 · 义务](行为规范001.lean#L762) · [第 12 条 · 禁止行为](条文补录001.lean#L619) · [第 34 条 · 义务](行为规范001.lean#L766) · [第 42 条 · 分项义务](条文补录301.lean#L237) · [第 43 条 · 分项义务](条文补录301.lean#L255) · [第 44 条 · 义务](行为规范001.lean#L770) · [第 48 条 · 期限余量](数值规则.lean#L227) · [第 50 条 · 罚款区间](条文补录001.lean#L642) |
 | [大连市城市绿化管理条例](原文/大连市城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d821ec01821a8c6cea7ecc) | 30 | [第 18 条 · 义务](行为规范001.lean#L777) · [第 24 条 · 罚款区间](数值规则.lean#L241) |
-| [大连市城镇燃气管理条例](原文/大连市城镇燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba41cb4018ba7f0656b0f73) | 47 | [第 4 条 · 义务](行为规范001.lean#L784) · [第 6 条 · 义务](行为规范001.lean#L788) · [第 8 条 · 义务](行为规范001.lean#L792) · [第 9 条 · 义务](行为规范001.lean#L796) · [第 10 条 · 义务](行为规范001.lean#L800) · [第 12 条 · 任一情形](条文补录001.lean#L655) · [第 23 条 · 义务](行为规范001.lean#L804) · [第 27 条 · 义务](行为规范001.lean#L808) · [第 28 条 · 义务](行为规范001.lean#L812) · [第 30 条 · 义务](行为规范001.lean#L816) · [第 34 条 · 期限余量](数值规则.lean#L259) · [第 36 条 · 义务](行为规范001.lean#L820) · [第 37 条 · 义务](行为规范001.lean#L824) · [第 41 条 · 罚款区间](条文补录001.lean#L670) · [第 42 条 · 罚款区间](条文补录001.lean#L683) · [第 43 条 · 罚款区间](条文补录001.lean#L696) · [第 44 条 · 罚款区间](条文补录001.lean#L709) · [第 45 条 · 罚款区间](条文补录001.lean#L722) |
+| [大连市城镇燃气管理条例](原文/大连市城镇燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba41cb4018ba7f0656b0f73) | 47 | [第 4 条 · 义务](行为规范001.lean#L784) · [第 6 条 · 义务](行为规范001.lean#L788) · [第 8 条 · 义务](行为规范001.lean#L792) · [第 9 条 · 义务](行为规范001.lean#L796) · [第 10 条 · 义务](行为规范001.lean#L800) · [第 12 条 · 任一情形](条文补录001.lean#L655) · [第 23 条 · 义务](行为规范001.lean#L804) · [第 27 条 · 义务](行为规范001.lean#L808) · [第 28 条 · 义务](行为规范001.lean#L812) · [第 30 条 · 义务](行为规范001.lean#L816) · [第 34 条 · 期限余量](数值规则.lean#L259) · [第 35 条 · 分项禁止](条文补录301.lean#L273) · [第 36 条 · 义务](行为规范001.lean#L820) · [第 37 条 · 义务](行为规范001.lean#L824) · [第 41 条 · 罚款区间](条文补录001.lean#L670) · [第 42 条 · 罚款区间](条文补录001.lean#L683) · [第 43 条 · 罚款区间](条文补录001.lean#L696) · [第 44 条 · 罚款区间](条文补录001.lean#L709) · [第 45 条 · 罚款区间](条文补录001.lean#L722) |
 | [大连市基层社会治理促进条例](原文/大连市基层社会治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa57932ee34b2) | 45 | [第 4 条 · 义务](行为规范001.lean#L831) · [第 5 条 · 义务](行为规范001.lean#L835) · [第 7 条 · 义务](行为规范001.lean#L839) · [第 11 条 · 义务](行为规范001.lean#L843) · [第 14 条 · 义务](行为规范001.lean#L847) · [第 20 条 · 义务](行为规范001.lean#L851) · [第 23 条 · 义务](行为规范001.lean#L855) · [第 26 条 · 义务](行为规范001.lean#L859) · [第 29 条 · 义务](行为规范001.lean#L863) · [第 30 条 · 义务](行为规范001.lean#L867) · [第 35 条 · 义务](行为规范001.lean#L871) · [第 36 条 · 义务](行为规范001.lean#L875) · [第 39 条 · 义务](行为规范001.lean#L879) · [第 41 条 · 义务](行为规范001.lean#L883) · [第 43 条 · 义务](行为规范001.lean#L887) · [第 45 条 · 施行日](条文补录001.lean#L735) |
-| [大连市外商投资促进条例](原文/大连市外商投资促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018ba7ed09ff0e32) | 32 | [第 5 条 · 义务](行为规范001.lean#L894) · [第 6 条 · 义务](行为规范001.lean#L898) · [第 7 条 · 义务](行为规范001.lean#L902) · [第 11 条 · 义务](行为规范001.lean#L906) · [第 13 条 · 义务](行为规范001.lean#L910) · [第 14 条 · 义务](行为规范001.lean#L914) · [第 17 条 · 义务](行为规范001.lean#L918) · [第 22 条 · 义务](行为规范001.lean#L922) · [第 24 条 · 义务](行为规范001.lean#L926) · [第 25 条 · 义务](行为规范001.lean#L930) · [第 32 条 · 施行日](条文补录001.lean#L748) |
-| [大连市安全生产条例](原文/大连市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e20aae5019e38ef6b3d4237) | 60 | [第 6 条 · 义务](行为规范001.lean#L937) · [第 10 条 · 义务](行为规范001.lean#L941) · [第 11 条 · 义务](行为规范001.lean#L945) · [第 12 条 · 义务](行为规范001.lean#L949) · [第 14 条 · 义务](行为规范001.lean#L953) · [第 15 条 · 义务](行为规范001.lean#L957) · [第 21 条 · 义务](行为规范001.lean#L961) · [第 23 条 · 义务](行为规范001.lean#L965) · [第 33 条 · 义务](行为规范001.lean#L969) · [第 35 条 · 义务](行为规范001.lean#L973) · [第 37 条 · 义务](行为规范001.lean#L977) · [第 44 条 · 义务](行为规范001.lean#L981) · [第 45 条 · 义务](行为规范001.lean#L985) · [第 46 条 · 义务](行为规范001.lean#L989) · [第 48 条 · 义务](行为规范001.lean#L993) · [第 52 条 · 义务](行为规范001.lean#L997) · [第 53 条 · 义务](行为规范001.lean#L1001) · [第 57 条 · 罚款区间](条文补录001.lean#L761) · [60](施行日期.lean#L1) |
-| [大连市客运出租汽车管理条例](原文/大连市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0189445eee6f1247) | 51 | [第 5 条 · 义务](行为规范001.lean#L1008) · [第 9 条 · 义务](行为规范001.lean#L1012) · [第 12 条 · 全部条件](条文补录001.lean#L774) · [第 15 条 · 日数余量](条文补录001.lean#L792) · [第 18 条 · 日数余量](条文补录001.lean#L807) · [第 19 条 · 日数余量](条文补录001.lean#L821) · [第 20 条 · 全部条件](条文补录001.lean#L836) · [第 31 条 · 任一情形](条文补录001.lean#L854) · [第 32 条 · 任一情形](条文补录001.lean#L870) · [第 34 条 · 义务](行为规范001.lean#L1016) · [第 35 条 · 义务](行为规范001.lean#L1020) · [第 36 条 · 日数余量](条文补录001.lean#L887) · [第 37 条 · 期限余量](数值规则.lean#L273) · [第 38 条 · 罚款区间](条文补录001.lean#L901) · [第 39 条 · 罚款区间](条文补录001.lean#L914) · [第 40 条 · 罚款区间](条文补录001.lean#L927) · [第 41 条 · 任一情形](条文补录001.lean#L955) · [第 42 条 · 任一情形](条文补录001.lean#L971) · [第 43 条 · 罚款区间](条文补录001.lean#L989) · [第 46 条 · 日数余量](条文补录001.lean#L1002) |
+| [大连市外商投资促进条例](原文/大连市外商投资促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018ba7ed09ff0e32) | 32 | [第 2 条 · 地域和事项](条文补录301.lean#L294) · [第 5 条 · 义务](行为规范001.lean#L894) · [第 6 条 · 义务](行为规范001.lean#L898) · [第 7 条 · 义务](行为规范001.lean#L902) · [第 11 条 · 义务](行为规范001.lean#L906) · [第 13 条 · 义务](行为规范001.lean#L910) · [第 14 条 · 义务](行为规范001.lean#L914) · [第 17 条 · 义务](行为规范001.lean#L918) · [第 22 条 · 义务](行为规范001.lean#L922) · [第 24 条 · 义务](行为规范001.lean#L926) · [第 25 条 · 义务](行为规范001.lean#L930) · [第 32 条 · 施行日](条文补录001.lean#L748) |
+| [大连市安全生产条例](原文/大连市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e20aae5019e38ef6b3d4237) | 60 | [第 6 条 · 义务](行为规范001.lean#L937) · [第 10 条 · 义务](行为规范001.lean#L941) · [第 11 条 · 义务](行为规范001.lean#L945) · [第 12 条 · 义务](行为规范001.lean#L949) · [第 14 条 · 义务](行为规范001.lean#L953) · [第 15 条 · 义务](行为规范001.lean#L957) · [第 21 条 · 义务](行为规范001.lean#L961) · [第 23 条 · 义务](行为规范001.lean#L965) · [第 26 条 · 分项义务](条文补录301.lean#L310) · [第 28 条 · 分项义务](条文补录301.lean#L334) · [第 33 条 · 义务](行为规范001.lean#L969) · [第 35 条 · 义务](行为规范001.lean#L973) · [第 37 条 · 义务](行为规范001.lean#L977) · [第 44 条 · 义务](行为规范001.lean#L981) · [第 45 条 · 义务](行为规范001.lean#L985) · [第 46 条 · 义务](行为规范001.lean#L989) · [第 48 条 · 义务](行为规范001.lean#L993) · [第 52 条 · 义务](行为规范001.lean#L997) · [第 53 条 · 义务](行为规范001.lean#L1001) · [第 57 条 · 罚款区间](条文补录001.lean#L761) · [60](施行日期.lean#L1) |
+| [大连市客运出租汽车管理条例](原文/大连市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0189445eee6f1247) | 51 | [第 2 条 · 地域和事项](条文补录301.lean#L356) · [第 5 条 · 义务](行为规范001.lean#L1008) · [第 9 条 · 义务](行为规范001.lean#L1012) · [第 12 条 · 全部条件](条文补录001.lean#L774) · [第 15 条 · 日数余量](条文补录001.lean#L792) · [第 18 条 · 日数余量](条文补录001.lean#L807) · [第 19 条 · 日数余量](条文补录001.lean#L821) · [第 20 条 · 全部条件](条文补录001.lean#L836) · [第 27 条 · 分项义务](条文补录301.lean#L372) · [第 28 条 · 分项义务](条文补录301.lean#L394) · [第 31 条 · 任一情形](条文补录001.lean#L854) · [第 32 条 · 任一情形](条文补录001.lean#L870) · [第 34 条 · 义务](行为规范001.lean#L1016) · [第 35 条 · 义务](行为规范001.lean#L1020) · [第 36 条 · 日数余量](条文补录001.lean#L887) · [第 37 条 · 期限余量](数值规则.lean#L273) · [第 38 条 · 罚款区间](条文补录001.lean#L901) · [第 39 条 · 罚款区间](条文补录001.lean#L914) · [第 40 条 · 罚款区间](条文补录001.lean#L927) · [第 41 条 · 任一情形](条文补录001.lean#L955) · [第 42 条 · 任一情形](条文补录001.lean#L971) · [第 43 条 · 罚款区间](条文补录001.lean#L989) · [第 46 条 · 日数余量](条文补录001.lean#L1002) |
 | [大连市引水供水工程设施保护条例](原文/大连市引水供水工程设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d8254f01821a8fe2df0a5b) | 20 | [第 11 条 · 禁止](行为规范001.lean#L1027) · [第 13 条 · 罚款区间](数值规则.lean#L287) |
 | [大连市循环经济促进条例](原文/大连市循环经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128016d2f42e7) | 37 | [第 6 条 · 义务](行为规范001.lean#L90) · [第 8 条 · 义务](行为规范001.lean#L94) · [第 9 条 · 义务](行为规范001.lean#L98) · [第 12 条 · 义务](行为规范001.lean#L102) · [第 25 条 · 义务](行为规范001.lean#L106) · [第 29 条 · 义务](行为规范001.lean#L110) · [第 32 条 · 义务](行为规范001.lean#L114) |
-| [大连市志愿服务条例](原文/大连市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe5de03f81) | 38 | [第 4 条 · 义务](行为规范001.lean#L1034) · [第 14 条 · 义务](行为规范001.lean#L1038) · [第 20 条 · 义务](行为规范001.lean#L1042) · [第 22 条 · 任一情形](条文补录001.lean#L1017) · [第 25 条 · 义务](行为规范001.lean#L1046) |
+| [大连市志愿服务条例](原文/大连市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe5de03f81) | 38 | [第 2 条 · 地域和事项](条文补录301.lean#L419) · [第 4 条 · 义务](行为规范001.lean#L1034) · [第 10 条 · 分项义务](条文补录301.lean#L435) · [第 14 条 · 义务](行为规范001.lean#L1038) · [第 17 条 · 分项义务](条文补录301.lean#L456) · [第 20 条 · 义务](行为规范001.lean#L1042) · [第 22 条 · 任一情形](条文补录001.lean#L1017) · [第 25 条 · 义务](行为规范001.lean#L1046) |
 | [大连市技术市场条例](原文/大连市技术市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d821ec01821a8ec69a7f6e) | 29 | [第 8 条 · 日数余量](条文补录001.lean#L1036) · [第 11 条 · 禁止行为](条文补录001.lean#L1050) · [第 13 条 · 全部条件](条文补录001.lean#L1070) · [第 14 条 · 日数余量](条文补录001.lean#L1087) · [第 22 条 · 罚款区间](数值规则.lean#L304) |
-| [大连市控制吸烟条例](原文/大连市控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179c51a155b0350) | 28 | [第 4 条 · 义务](行为规范001.lean#L1053) · [第 7 条 · 义务](行为规范001.lean#L1057) · [第 15 条 · 义务](行为规范001.lean#L1061) · [第 17 条 · 义务](行为规范001.lean#L1065) · [第 22 条 · 罚款上限](条文补录101.lean#L253) · [第 23 条 · 罚款上限](条文补录101.lean#L265) · [第 24 条 · 罚款区间](数值规则.lean#L319) |
+| [大连市控制吸烟条例](原文/大连市控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179c51a155b0350) | 28 | [第 4 条 · 义务](行为规范001.lean#L1053) · [第 7 条 · 义务](行为规范001.lean#L1057) · [第 12 条 · 分项义务](条文补录301.lean#L477) · [第 15 条 · 义务](行为规范001.lean#L1061) · [第 17 条 · 义务](行为规范001.lean#L1065) · [第 22 条 · 罚款上限](条文补录101.lean#L253) · [第 23 条 · 罚款上限](条文补录101.lean#L265) · [第 24 条 · 罚款区间](数值规则.lean#L319) |
 | [大连市推进东北亚国际航运中心建设条例](原文/大连市推进东北亚国际航运中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710b9761740a54) | 44 | [第 4 条 · 义务](行为规范001.lean#L121) · [第 6 条 · 义务](行为规范001.lean#L125) · [第 7 条 · 义务](行为规范001.lean#L129) · [第 9 条 · 义务](行为规范001.lean#L133) · [第 10 条 · 义务](行为规范001.lean#L137) · [第 12 条 · 义务](行为规范001.lean#L141) · [第 14 条 · 义务](行为规范001.lean#L145) · [第 16 条 · 义务](行为规范001.lean#L149) · [第 17 条 · 义务](行为规范001.lean#L153) · [第 23 条 · 义务](行为规范001.lean#L157) · [第 27 条 · 义务](行为规范001.lean#L161) · [第 29 条 · 义务](行为规范001.lean#L165) · [第 30 条 · 义务](行为规范001.lean#L169) · [第 31 条 · 义务](行为规范001.lean#L173) · [第 32 条 · 义务](行为规范001.lean#L177) · [第 33 条 · 义务](行为规范001.lean#L181) · [第 34 条 · 义务](行为规范001.lean#L185) · [第 35 条 · 义务](行为规范001.lean#L189) · [第 36 条 · 义务](行为规范001.lean#L193) · [第 37 条 · 义务](行为规范001.lean#L197) · [第 42 条 · 义务](行为规范001.lean#L201) · [第 43 条 · 义务](行为规范001.lean#L205) |
 | [大连市教育督导条例](原文/大连市教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280301d544a4) | 23 | [第 11 条 · 提前量](条文补录101.lean#L278) · [第 16 条 · 义务](行为规范001.lean#L1072) · [第 17 条 · 期限余量](数值规则.lean#L333) · [第 18 条 · 义务](行为规范001.lean#L1076) · [第 20 条 · 任一情形](条文补录001.lean#L1100) |
-| [大连市文明行为促进条例](原文/大连市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601932ad3246c5350) | 41 | [第 6 条 · 义务](行为规范001.lean#L212) · [第 7 条 · 义务](行为规范001.lean#L216) · [第 8 条 · 义务](行为规范001.lean#L220) · [第 9 条 · 义务](行为规范001.lean#L224) · [第 10 条 · 义务](行为规范001.lean#L228) · [第 15 条 · 义务](行为规范001.lean#L232) · [第 21 条 · 义务](行为规范001.lean#L236) · [第 25 条 · 义务](行为规范001.lean#L240) · [第 27 条 · 义务](行为规范001.lean#L244) · [第 28 条 · 义务](行为规范001.lean#L248) · [第 35 条 · 义务](行为规范001.lean#L252) · [第 36 条 · 义务](行为规范001.lean#L256) |
+| [大连市文明行为促进条例](原文/大连市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601932ad3246c5350) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L497) · [第 6 条 · 义务](行为规范001.lean#L212) · [第 7 条 · 义务](行为规范001.lean#L216) · [第 8 条 · 义务](行为规范001.lean#L220) · [第 9 条 · 义务](行为规范001.lean#L224) · [第 10 条 · 义务](行为规范001.lean#L228) · [第 15 条 · 义务](行为规范001.lean#L232) · [第 21 条 · 义务](行为规范001.lean#L236) · [第 25 条 · 义务](行为规范001.lean#L240) · [第 27 条 · 义务](行为规范001.lean#L244) · [第 28 条 · 义务](行为规范001.lean#L248) · [第 35 条 · 义务](行为规范001.lean#L252) · [第 36 条 · 义务](行为规范001.lean#L256) |
 | [大连市旅游条例](原文/大连市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d8254f01821a90fae40a98) | 62 | [第 4 条 · 义务](行为规范002.lean#L12) · [第 7 条 · 义务](行为规范002.lean#L16) · [第 8 条 · 义务](行为规范002.lean#L20) · [第 9 条 · 义务](行为规范002.lean#L24) · [第 10 条 · 义务](行为规范002.lean#L28) · [第 12 条 · 义务](行为规范002.lean#L32) · [第 14 条 · 义务](行为规范002.lean#L36) · [第 16 条 · 义务](行为规范002.lean#L40) · [第 17 条 · 义务](行为规范002.lean#L44) · [第 20 条 · 义务](行为规范002.lean#L48) · [第 21 条 · 义务](行为规范002.lean#L52) · [第 22 条 · 义务](行为规范002.lean#L56) · [第 23 条 · 义务](行为规范002.lean#L60) · [第 41 条 · 义务](行为规范002.lean#L64) · [第 43 条 · 义务](行为规范002.lean#L68) · [第 45 条 · 义务](行为规范002.lean#L72) · [第 47 条 · 义务](行为规范002.lean#L76) · [第 48 条 · 义务](行为规范002.lean#L80) · [第 51 条 · 任一情形](条文补录001.lean#L1119) · [第 52 条 · 任一情形](条文补录001.lean#L1136) |
-| [大连市残疾人保障若干规定](原文/大连市残疾人保障若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280173e142ec) | 34 | [第 4 条 · 义务](行为规范001.lean#L263) · [第 5 条 · 义务](行为规范001.lean#L267) · [第 6 条 · 义务](行为规范001.lean#L271) · [第 8 条 · 义务](行为规范001.lean#L275) · [第 11 条 · 义务](行为规范001.lean#L279) · [第 13 条 · 义务](行为规范001.lean#L283) · [第 15 条 · 义务](行为规范001.lean#L287) · [第 26 条 · 义务](行为规范001.lean#L291) · [第 29 条 · 义务](行为规范001.lean#L295) |
-| [大连市殡葬管理条例](原文/大连市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e6108730049) | 49 | [第 4 条 · 义务](行为规范002.lean#L87) · [第 6 条 · 义务](行为规范002.lean#L91) · [第 8 条 · 义务](行为规范002.lean#L95) · [第 13 条 · 义务](行为规范002.lean#L99) · [第 14 条 · 义务](行为规范002.lean#L103) · [第 17 条 · 义务](行为规范002.lean#L107) · [第 24 条 · 期限余量](数值规则.lean#L346) · [第 27 条 · 义务](行为规范002.lean#L111) · [第 29 条 · 禁止行为](条文补录001.lean#L1151) · [第 30 条 · 义务](行为规范002.lean#L115) · [第 35 条 · 倍数罚款](条文补录101.lean#L294) · [第 38 条 · 倍数罚款](条文补录101.lean#L308) · [第 42 条 · 倍数罚款](条文补录101.lean#L322) |
+| [大连市残疾人保障若干规定](原文/大连市残疾人保障若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280173e142ec) | 34 | [第 2 条 · 地域和事项](条文补录301.lean#L513) · [第 4 条 · 义务](行为规范001.lean#L263) · [第 5 条 · 义务](行为规范001.lean#L267) · [第 6 条 · 义务](行为规范001.lean#L271) · [第 8 条 · 义务](行为规范001.lean#L275) · [第 11 条 · 义务](行为规范001.lean#L279) · [第 13 条 · 义务](行为规范001.lean#L283) · [第 15 条 · 义务](行为规范001.lean#L287) · [第 26 条 · 义务](行为规范001.lean#L291) · [第 29 条 · 义务](行为规范001.lean#L295) |
+| [大连市殡葬管理条例](原文/大连市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e6108730049) | 49 | [第 2 条 · 地域和事项](条文补录301.lean#L529) · [第 4 条 · 义务](行为规范002.lean#L87) · [第 6 条 · 义务](行为规范002.lean#L91) · [第 8 条 · 义务](行为规范002.lean#L95) · [第 13 条 · 义务](行为规范002.lean#L99) · [第 14 条 · 义务](行为规范002.lean#L103) · [第 17 条 · 义务](行为规范002.lean#L107) · [第 24 条 · 期限余量](数值规则.lean#L346) · [第 27 条 · 义务](行为规范002.lean#L111) · [第 29 条 · 禁止行为](条文补录001.lean#L1151) · [第 30 条 · 义务](行为规范002.lean#L115) · [第 35 条 · 倍数罚款](条文补录101.lean#L294) · [第 38 条 · 倍数罚款](条文补录101.lean#L308) · [第 42 条 · 倍数罚款](条文补录101.lean#L322) |
 | [大连市气象灾害防御条例](原文/大连市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01932ad524987d46) | 42 | [第 4 条 · 义务](行为规范002.lean#L122) · [第 9 条 · 义务](行为规范002.lean#L126) · [第 10 条 · 义务](行为规范002.lean#L130) · [第 12 条 · 义务](行为规范002.lean#L134) · [第 19 条 · 义务](行为规范002.lean#L138) · [第 20 条 · 义务](行为规范002.lean#L142) · [第 21 条 · 义务](行为规范002.lean#L146) · [第 22 条 · 义务](行为规范002.lean#L150) · [第 23 条 · 义务](行为规范002.lean#L154) · [第 24 条 · 义务](行为规范002.lean#L158) · [第 25 条 · 义务](行为规范002.lean#L162) · [第 26 条 · 义务](行为规范002.lean#L166) · [第 35 条 · 义务](行为规范002.lean#L170) · [第 36 条 · 义务](行为规范002.lean#L174) · [第 39 条 · 罚款区间](条文补录001.lean#L1168) · [第 40 条 · 罚款区间](数值规则.lean#L361) |
-| [大连市水土保持条例](原文/大连市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c8b2017c30bf38c73115) | 48 | [第 5 条 · 义务](行为规范002.lean#L181) · [第 8 条 · 义务](行为规范002.lean#L185) · [第 9 条 · 义务](行为规范002.lean#L189) · [第 11 条 · 义务](行为规范002.lean#L193) · [第 12 条 · 义务](行为规范002.lean#L197) · [第 13 条 · 义务](行为规范002.lean#L201) · [第 30 条 · 义务](行为规范002.lean#L205) · [第 36 条 · 义务](行为规范002.lean#L209) · [第 37 条 · 义务](行为规范002.lean#L213) · [第 41 条 · 义务](行为规范002.lean#L217) · [第 44 条 · 罚款区间](条文补录001.lean#L1184) · [第 45 条 · 罚款区间](数值规则.lean#L377) |
-| [大连市水资源管理条例](原文/大连市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f09e30b24084) | 37 | [第 5 条 · 义务](行为规范002.lean#L224) · [第 6 条 · 义务](行为规范002.lean#L228) · [第 8 条 · 义务](行为规范002.lean#L232) · [第 15 条 · 义务](行为规范002.lean#L236) · [第 16 条 · 义务](行为规范002.lean#L240) · [第 17 条 · 义务](行为规范002.lean#L244) · [第 18 条 · 义务](行为规范002.lean#L248) · [第 19 条 · 义务](行为规范002.lean#L252) · [第 23 条 · 义务](行为规范002.lean#L256) · [第 26 条 · 义务](行为规范002.lean#L260) · [第 30 条 · 任一情形](条文补录001.lean#L1197) · [第 34 条 · 罚款区间](数值规则.lean#L390) |
-| [大连市法律援助条例](原文/大连市法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280210c443a1) | 34 | [第 5 条 · 义务](行为规范002.lean#L267) · [第 7 条 · 义务](行为规范002.lean#L271) · [第 11 条 · 任一情形](条文补录001.lean#L1218) · [第 15 条 · 义务](行为规范002.lean#L275) · [第 19 条 · 工作日数余量](条文补录001.lean#L1235) · [第 21 条 · 工作日数余量](条文补录001.lean#L1249) · [第 22 条 · 期限余量](数值规则.lean#L405) · [第 28 条 · 义务](行为规范002.lean#L279) · [第 30 条 · 罚款上限](条文补录101.lean#L337) · [第 31 条 · 倍数罚款](条文补录101.lean#L351) |
-| [大连市海域使用管理条例](原文/大连市海域使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdcc173ede) | 43 | [第 11 条 · 期限余量](数值规则.lean#L418) · [第 12 条 · 工作日数余量](条文补录001.lean#L1264) · [第 13 条 · 数量上限](条文补录101.lean#L368) · [第 30 条 · 义务](行为规范002.lean#L286) · [第 32 条 · 倍数罚款](条文补录101.lean#L385) · [第 33 条 · 倍数罚款](条文补录101.lean#L399) · [第 34 条 · 罚款区间](条文补录001.lean#L1279) · [第 36 条 · 罚款区间](条文补录001.lean#L1292) |
+| [大连市水土保持条例](原文/大连市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c8b2017c30bf38c73115) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L545) · [第 5 条 · 义务](行为规范002.lean#L181) · [第 8 条 · 义务](行为规范002.lean#L185) · [第 9 条 · 义务](行为规范002.lean#L189) · [第 11 条 · 义务](行为规范002.lean#L193) · [第 12 条 · 义务](行为规范002.lean#L197) · [第 13 条 · 义务](行为规范002.lean#L201) · [第 30 条 · 义务](行为规范002.lean#L205) · [第 36 条 · 义务](行为规范002.lean#L209) · [第 37 条 · 义务](行为规范002.lean#L213) · [第 41 条 · 义务](行为规范002.lean#L217) · [第 44 条 · 罚款区间](条文补录001.lean#L1184) · [第 45 条 · 罚款区间](数值规则.lean#L377) |
+| [大连市水资源管理条例](原文/大连市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f09e30b24084) | 37 | [第 2 条 · 地域和事项](条文补录301.lean#L561) · [第 5 条 · 义务](行为规范002.lean#L224) · [第 6 条 · 义务](行为规范002.lean#L228) · [第 8 条 · 义务](行为规范002.lean#L232) · [第 15 条 · 义务](行为规范002.lean#L236) · [第 16 条 · 义务](行为规范002.lean#L240) · [第 17 条 · 义务](行为规范002.lean#L244) · [第 18 条 · 义务](行为规范002.lean#L248) · [第 19 条 · 义务](行为规范002.lean#L252) · [第 23 条 · 义务](行为规范002.lean#L256) · [第 26 条 · 义务](行为规范002.lean#L260) · [第 30 条 · 任一情形](条文补录001.lean#L1197) · [第 34 条 · 罚款区间](数值规则.lean#L390) |
+| [大连市法律援助条例](原文/大连市法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280210c443a1) | 34 | [第 5 条 · 义务](行为规范002.lean#L267) · [第 7 条 · 义务](行为规范002.lean#L271) · [第 11 条 · 任一情形](条文补录001.lean#L1218) · [第 15 条 · 义务](行为规范002.lean#L275) · [第 17 条 · 分项义务](条文补录301.lean#L577) · [第 19 条 · 工作日数余量](条文补录001.lean#L1235) · [第 21 条 · 工作日数余量](条文补录001.lean#L1249) · [第 22 条 · 期限余量](数值规则.lean#L405) · [第 25 条 · 列举情形之一](条文补录301.lean#L595) · [第 28 条 · 义务](行为规范002.lean#L279) · [第 29 条 · 列举情形之一](条文补录301.lean#L620) · [第 30 条 · 罚款上限](条文补录101.lean#L337) · [第 31 条 · 倍数罚款](条文补录101.lean#L351) |
+| [大连市海域使用管理条例](原文/大连市海域使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdcc173ede) | 43 | [第 11 条 · 期限余量](数值规则.lean#L418) · [第 12 条 · 工作日数余量](条文补录001.lean#L1264) · [第 13 条 · 数量上限](条文补录101.lean#L368) · [第 24 条 · 分项义务](条文补录301.lean#L640) · [第 27 条 · 分项义务](条文补录301.lean#L663) · [第 30 条 · 义务](行为规范002.lean#L286) · [第 32 条 · 倍数罚款](条文补录101.lean#L385) · [第 33 条 · 倍数罚款](条文补录101.lean#L399) · [第 34 条 · 罚款区间](条文补录001.lean#L1279) · [第 36 条 · 罚款区间](条文补录001.lean#L1292) |
 | [大连市海洋环境保护条例](原文/大连市海洋环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174686e4f01747bc588340b1b) | 59 | [第 5 条 · 义务](行为规范002.lean#L293) · [第 8 条 · 义务](行为规范002.lean#L297) · [第 22 条 · 义务](行为规范002.lean#L301) · [第 23 条 · 义务](行为规范002.lean#L305) · [第 24 条 · 义务](行为规范002.lean#L309) · [第 25 条 · 义务](行为规范002.lean#L313) · [第 28 条 · 义务](行为规范002.lean#L317) · [第 29 条 · 义务](行为规范002.lean#L321) · [第 31 条 · 义务](行为规范002.lean#L325) · [第 33 条 · 义务](行为规范002.lean#L329) · [第 34 条 · 禁止](行为规范002.lean#L333) · [第 35 条 · 工作日数余量](条文补录001.lean#L1305) · [第 36 条 · 义务](行为规范002.lean#L337) · [第 38 条 · 义务](行为规范002.lean#L341) · [第 39 条 · 义务](行为规范002.lean#L345) · [第 41 条 · 义务](行为规范002.lean#L349) · [第 42 条 · 义务](行为规范002.lean#L353) · [第 49 条 · 罚款区间](条文补录001.lean#L1321) · [第 50 条 · 任一情形](条文补录001.lean#L1334) · [第 51 条 · 罚款区间](条文补录001.lean#L1349) · [第 52 条 · 罚款区间](数值规则.lean#L431) · [第 53 条 · 罚款区间](条文补录001.lean#L1365) · [第 54 条 · 罚款区间](条文补录001.lean#L1378) · [第 55 条 · 任一情形](条文补录001.lean#L1391) · [第 58 条 · 数量上限](条文补录101.lean#L416) |
-| [大连市消防条例](原文/大连市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e93fe66340d) | 46 | [第 4 条 · 义务](行为规范002.lean#L360) · [第 7 条 · 义务](行为规范002.lean#L364) · [第 9 条 · 义务](行为规范002.lean#L368) · [第 19 条 · 义务](行为规范002.lean#L372) · [第 24 条 · 禁止](行为规范002.lean#L376) · [第 25 条 · 数量下限](条文补录101.lean#L433) · [第 30 条 · 义务](行为规范002.lean#L380) · [第 31 条 · 义务](行为规范002.lean#L384) · [第 32 条 · 义务](行为规范002.lean#L388) · [第 38 条 · 罚款区间](条文补录001.lean#L1406) · [第 40 条 · 罚款区间](条文补录001.lean#L1423) · [第 41 条 · 罚款区间](条文补录001.lean#L1439) · [第 42 条 · 罚款区间](数值规则.lean#L444) · [第 43 条 · 罚款区间](条文补录001.lean#L1452) |
+| [大连市消防条例](原文/大连市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e93fe66340d) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L686) · [第 4 条 · 义务](行为规范002.lean#L360) · [第 7 条 · 义务](行为规范002.lean#L364) · [第 9 条 · 义务](行为规范002.lean#L368) · [第 19 条 · 义务](行为规范002.lean#L372) · [第 24 条 · 禁止](行为规范002.lean#L376) · [第 25 条 · 数量下限](条文补录101.lean#L433) · [第 30 条 · 义务](行为规范002.lean#L380) · [第 31 条 · 义务](行为规范002.lean#L384) · [第 32 条 · 义务](行为规范002.lean#L388) · [第 38 条 · 罚款区间](条文补录001.lean#L1406) · [第 40 条 · 罚款区间](条文补录001.lean#L1423) · [第 41 条 · 罚款区间](条文补录001.lean#L1439) · [第 42 条 · 罚款区间](数值规则.lean#L444) · [第 43 条 · 罚款区间](条文补录001.lean#L1452) |
 | [大连市湿地保护条例](原文/大连市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196b481fa8b115e) | 31 | [第 2 条 · 数量上限](条文补录101.lean#L444) · [第 6 条 · 义务](行为规范002.lean#L395) · [第 7 条 · 义务](行为规范002.lean#L399) · [第 8 条 · 义务](行为规范002.lean#L403) · [第 10 条 · 义务](行为规范002.lean#L407) · [第 14 条 · 义务](行为规范002.lean#L411) · [第 15 条 · 义务](行为规范002.lean#L415) · [第 16 条 · 数量上限](条文补录101.lean#L457) · [第 18 条 · 义务](行为规范002.lean#L419) · [第 21 条 · 禁止行为](条文补录001.lean#L1465) · [第 24 条 · 义务](行为规范002.lean#L423) · [第 27 条 · 义务](行为规范002.lean#L427) · [第 29 条 · 罚款区间](数值规则.lean#L457) · [第 31 条 · 施行日](条文补录001.lean#L1485) |
 | [大连市物业管理条例](原文/大连市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01894462e74d1253) | 75 | [第 4 条 · 义务](行为规范002.lean#L434) · [第 7 条 · 义务](行为规范002.lean#L438) · [第 12 条 · 义务](行为规范002.lean#L442) · [第 13 条 · 日数余量](条文补录001.lean#L1498) · [第 14 条 · 全部条件](条文补录001.lean#L1523) · [第 15 条 · 日数余量](条文补录001.lean#L1544) · [第 20 条 · 日数余量](条文补录001.lean#L1560) · [第 21 条 · 日数余量](条文补录001.lean#L1575) · [第 23 条 · 比例下限](条文补录101.lean#L470) · [第 26 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 27 条 · 数量下限](条文补录101.lean#L489) · [第 28 条 · 数量上限](条文补录101.lean#L501) · [第 30 条 · 日数余量](条文补录001.lean#L1589) · [第 32 条 · 禁止行为](条文补录001.lean#L1603) · [第 33 条 · 日数余量](条文补录001.lean#L1619) · [第 34 条 · 义务](行为规范002.lean#L446) · [第 38 条 · 日数余量](条文补录001.lean#L1633) · [第 47 条 · 业主参与及过半同意](条文补录201.lean#L32) · [第 50 条 · 日数余量](条文补录001.lean#L1647) · [第 52 条 · 义务](行为规范002.lean#L450) · [第 54 条 · 业主参与及四分之三同意](条文补录201.lean#L49) · [第 55 条 · 数量上限](条文补录101.lean#L514) · [第 59 条 · 义务](行为规范002.lean#L454) · [第 60 条 · 义务](行为规范002.lean#L458) · [第 62 条 · 期限余量](数值规则.lean#L471) · [第 69 条 · 罚款区间](条文补录001.lean#L1660) · [第 70 条 · 罚款区间](条文补录001.lean#L1673) · [第 71 条 · 罚款区间](条文补录001.lean#L1686) · [第 72 条 · 罚款区间](条文补录001.lean#L1699) |
 | [大连市特种海产品资源保护管理条例](原文/大连市特种海产品资源保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b1b5e035a17df) | 28 | [第 20 条 · 罚款区间](数值规则.lean#L484) · [第 21 条 · 倍数罚款](条文补录101.lean#L540) |
-| [大连市环境保护条例](原文/大连市环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101932acef5ad0be4) | 75 | [第 4 条 · 义务](行为规范002.lean#L465) · [第 7 条 · 义务](行为规范002.lean#L469) · [第 8 条 · 义务](行为规范002.lean#L473) · [第 9 条 · 义务](行为规范002.lean#L477) · [第 11 条 · 义务](行为规范002.lean#L481) · [第 12 条 · 义务](行为规范002.lean#L485) · [第 16 条 · 义务](行为规范002.lean#L489) · [第 18 条 · 义务](行为规范002.lean#L493) · [第 20 条 · 义务](行为规范002.lean#L497) · [第 22 条 · 数量下限](条文补录101.lean#L554) · [第 27 条 · 义务](行为规范002.lean#L501) · [第 29 条 · 义务](行为规范002.lean#L505) · [第 30 条 · 义务](行为规范002.lean#L509) · [第 32 条 · 义务](行为规范002.lean#L513) · [第 33 条 · 义务](行为规范002.lean#L517) · [第 37 条 · 日数余量](条文补录001.lean#L1714) · [第 43 条 · 义务](行为规范002.lean#L521) · [第 51 条 · 义务](行为规范002.lean#L525) · [第 54 条 · 义务](行为规范002.lean#L529) · [第 55 条 · 义务](行为规范002.lean#L533) · [第 61 条 · 工作日数余量](条文补录001.lean#L1731) · [第 64 条 · 义务](行为规范002.lean#L537) · [第 66 条 · 罚款区间](条文补录001.lean#L1746) · [第 67 条 · 罚款区间](条文补录001.lean#L1759) · [第 68 条 · 罚款区间](数值规则.lean#L503) · [第 69 条 · 罚款区间](条文补录001.lean#L1772) · [第 70 条 · 罚款区间](条文补录001.lean#L1785) · [第 71 条 · 罚款区间](条文补录001.lean#L1798) · [第 72 条 · 罚款区间](条文补录001.lean#L1811) |
-| [大连市生活垃圾分类管理条例](原文/大连市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175974dd34d6784) | 67 | [第 5 条 · 义务](行为规范002.lean#L544) · [第 6 条 · 义务](行为规范002.lean#L548) · [第 13 条 · 义务](行为规范002.lean#L552) · [第 14 条 · 义务](行为规范002.lean#L556) · [第 15 条 · 义务](行为规范002.lean#L560) · [第 18 条 · 义务](行为规范002.lean#L564) · [第 19 条 · 义务](行为规范002.lean#L568) · [第 21 条 · 义务](行为规范002.lean#L572) · [第 31 条 · 义务](行为规范002.lean#L576) · [第 48 条 · 义务](行为规范002.lean#L580) · [第 51 条 · 义务](行为规范002.lean#L584) · [第 52 条 · 义务](行为规范002.lean#L588) · [第 53 条 · 义务](行为规范002.lean#L592) · [第 54 条 · 义务](行为规范002.lean#L596) · [第 55 条 · 义务](行为规范002.lean#L600) · [第 56 条 · 工作日数余量](条文补录001.lean#L1824) · [第 58 条 · 罚款区间](数值规则.lean#L516) · [第 59 条 · 罚款区间](条文补录001.lean#L1838) · [第 60 条 · 任一情形](条文补录001.lean#L1851) · [第 61 条 · 任一情形](条文补录001.lean#L1866) · [第 62 条 · 任一情形](条文补录001.lean#L1881) |
+| [大连市环境保护条例](原文/大连市环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101932acef5ad0be4) | 75 | [第 4 条 · 义务](行为规范002.lean#L465) · [第 7 条 · 义务](行为规范002.lean#L469) · [第 8 条 · 义务](行为规范002.lean#L473) · [第 9 条 · 义务](行为规范002.lean#L477) · [第 11 条 · 义务](行为规范002.lean#L481) · [第 12 条 · 义务](行为规范002.lean#L485) · [第 16 条 · 义务](行为规范002.lean#L489) · [第 18 条 · 义务](行为规范002.lean#L493) · [第 20 条 · 义务](行为规范002.lean#L497) · [第 22 条 · 数量下限](条文补录101.lean#L554) · [第 26 条 · 列举情形之一](条文补录301.lean#L702) · [第 27 条 · 义务](行为规范002.lean#L501) · [第 29 条 · 义务](行为规范002.lean#L505) · [第 30 条 · 义务](行为规范002.lean#L509) · [第 32 条 · 义务](行为规范002.lean#L513) · [第 33 条 · 义务](行为规范002.lean#L517) · [第 37 条 · 日数余量](条文补录001.lean#L1714) · [第 43 条 · 义务](行为规范002.lean#L521) · [第 51 条 · 义务](行为规范002.lean#L525) · [第 54 条 · 义务](行为规范002.lean#L529) · [第 55 条 · 义务](行为规范002.lean#L533) · [第 61 条 · 工作日数余量](条文补录001.lean#L1731) · [第 64 条 · 义务](行为规范002.lean#L537) · [第 66 条 · 罚款区间](条文补录001.lean#L1746) · [第 67 条 · 罚款区间](条文补录001.lean#L1759) · [第 68 条 · 罚款区间](数值规则.lean#L503) · [第 69 条 · 罚款区间](条文补录001.lean#L1772) · [第 70 条 · 罚款区间](条文补录001.lean#L1785) · [第 71 条 · 罚款区间](条文补录001.lean#L1798) · [第 72 条 · 罚款区间](条文补录001.lean#L1811) |
+| [大连市生活垃圾分类管理条例](原文/大连市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175974dd34d6784) | 67 | [第 2 条 · 地域和事项](条文补录301.lean#L721) · [第 5 条 · 义务](行为规范002.lean#L544) · [第 6 条 · 义务](行为规范002.lean#L548) · [第 13 条 · 义务](行为规范002.lean#L552) · [第 14 条 · 义务](行为规范002.lean#L556) · [第 15 条 · 义务](行为规范002.lean#L560) · [第 18 条 · 义务](行为规范002.lean#L564) · [第 19 条 · 义务](行为规范002.lean#L568) · [第 21 条 · 义务](行为规范002.lean#L572) · [第 31 条 · 义务](行为规范002.lean#L576) · [第 46 条 · 分项义务](条文补录301.lean#L739) · [第 48 条 · 义务](行为规范002.lean#L580) · [第 51 条 · 义务](行为规范002.lean#L584) · [第 52 条 · 义务](行为规范002.lean#L588) · [第 53 条 · 义务](行为规范002.lean#L592) · [第 54 条 · 义务](行为规范002.lean#L596) · [第 55 条 · 义务](行为规范002.lean#L600) · [第 56 条 · 工作日数余量](条文补录001.lean#L1824) · [第 58 条 · 罚款区间](数值规则.lean#L516) · [第 59 条 · 罚款区间](条文补录001.lean#L1838) · [第 60 条 · 任一情形](条文补录001.lean#L1851) · [第 61 条 · 任一情形](条文补录001.lean#L1866) · [第 62 条 · 任一情形](条文补录001.lean#L1881) |
 | [大连市畜禽养殖污染防治条例](原文/大连市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e2eea45c67bc3) | 42 | [第 4 条 · 义务](行为规范002.lean#L607) · [第 7 条 · 义务](行为规范002.lean#L611) · [第 10 条 · 义务](行为规范002.lean#L615) · [第 11 条 · 义务](行为规范002.lean#L619) · [第 21 条 · 义务](行为规范002.lean#L623) · [第 25 条 · 义务](行为规范002.lean#L627) · [第 30 条 · 义务](行为规范002.lean#L631) · [第 33 条 · 义务](行为规范002.lean#L635) · [第 36 条 · 罚款区间](数值规则.lean#L529) · [第 37 条 · 罚款区间](条文补录001.lean#L1897) · [第 38 条 · 罚款区间](条文补录001.lean#L1910) |
-| [大连市知识产权保护与促进条例](原文/大连市知识产权保护与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019abded5b0d5e93) | 32 | [第 4 条 · 义务](行为规范002.lean#L642) · [第 7 条 · 义务](行为规范002.lean#L646) · [第 11 条 · 义务](行为规范002.lean#L650) · [第 13 条 · 义务](行为规范002.lean#L654) · [第 16 条 · 义务](行为规范002.lean#L658) · [第 17 条 · 义务](行为规范002.lean#L662) · [第 20 条 · 义务](行为规范002.lean#L666) · [第 21 条 · 义务](行为规范002.lean#L670) · [第 22 条 · 义务](行为规范002.lean#L674) · [第 27 条 · 义务](行为规范002.lean#L678) · [第 29 条 · 义务](行为规范002.lean#L682) · [第 31 条 · 义务](行为规范002.lean#L686) · [第 32 条 · 施行日](条文补录001.lean#L1923) |
-| [大连市社会信用条例](原文/大连市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101932ad40ab30bf8) | 62 | [第 5 条 · 义务](行为规范002.lean#L693) · [第 9 条 · 义务](行为规范002.lean#L697) · [第 10 条 · 义务](行为规范002.lean#L701) · [第 21 条 · 义务](行为规范002.lean#L705) · [第 23 条 · 义务](行为规范002.lean#L709) · [第 28 条 · 义务](行为规范002.lean#L713) · [第 32 条 · 任一情形](条文补录001.lean#L1936) · [第 38 条 · 义务](行为规范002.lean#L717) · [第 39 条 · 义务](行为规范002.lean#L721) · [第 41 条 · 任一情形](条文补录001.lean#L1954) · [第 42 条 · 期限余量](数值规则.lean#L542) · [第 43 条 · 工作日数余量](条文补录001.lean#L1970) · [第 45 条 · 义务](行为规范002.lean#L725) · [第 46 条 · 义务](行为规范002.lean#L729) · [第 51 条 · 义务](行为规范002.lean#L733) · [第 52 条 · 义务](行为规范002.lean#L737) · [第 56 条 · 义务](行为规范002.lean#L741) · [第 59 条 · 罚款区间](条文补录001.lean#L1983) |
+| [大连市知识产权保护与促进条例](原文/大连市知识产权保护与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019abded5b0d5e93) | 32 | [第 2 条 · 地域和事项](条文补录301.lean#L758) · [第 4 条 · 义务](行为规范002.lean#L642) · [第 7 条 · 义务](行为规范002.lean#L646) · [第 11 条 · 义务](行为规范002.lean#L650) · [第 13 条 · 义务](行为规范002.lean#L654) · [第 16 条 · 义务](行为规范002.lean#L658) · [第 17 条 · 义务](行为规范002.lean#L662) · [第 20 条 · 义务](行为规范002.lean#L666) · [第 21 条 · 义务](行为规范002.lean#L670) · [第 22 条 · 义务](行为规范002.lean#L674) · [第 27 条 · 义务](行为规范002.lean#L678) · [第 29 条 · 义务](行为规范002.lean#L682) · [第 31 条 · 义务](行为规范002.lean#L686) · [第 32 条 · 施行日](条文补录001.lean#L1923) |
+| [大连市社会信用条例](原文/大连市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101932ad40ab30bf8) | 62 | [第 2 条 · 地域和事项](条文补录301.lean#L775) · [第 5 条 · 义务](行为规范002.lean#L693) · [第 9 条 · 义务](行为规范002.lean#L697) · [第 10 条 · 义务](行为规范002.lean#L701) · [第 21 条 · 义务](行为规范002.lean#L705) · [第 23 条 · 义务](行为规范002.lean#L709) · [第 25 条 · 分项禁止](条文补录301.lean#L791) · [第 28 条 · 义务](行为规范002.lean#L713) · [第 32 条 · 任一情形](条文补录001.lean#L1936) · [第 38 条 · 义务](行为规范002.lean#L717) · [第 39 条 · 义务](行为规范002.lean#L721) · [第 41 条 · 任一情形](条文补录001.lean#L1954) · [第 42 条 · 期限余量](数值规则.lean#L542) · [第 43 条 · 工作日数余量](条文补录001.lean#L1970) · [第 45 条 · 义务](行为规范002.lean#L725) · [第 46 条 · 义务](行为规范002.lean#L729) · [第 51 条 · 义务](行为规范002.lean#L733) · [第 52 条 · 义务](行为规范002.lean#L737) · [第 56 条 · 义务](行为规范002.lean#L741) · [第 59 条 · 罚款区间](条文补录001.lean#L1983) |
 | [大连市种子管理条例](原文/大连市种子管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b22c59b551a5c) | 31 | [第 23 条 · 罚款区间](数值规则.lean#L557) |
 | [大连市经营主体服务条例](原文/大连市经营主体服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101943f6ebda35ef0) | 37 | [第 4 条 · 义务](行为规范002.lean#L748) · [第 5 条 · 义务](行为规范002.lean#L752) · [第 8 条 · 数量上限](条文补录101.lean#L565) · [第 9 条 · 义务](行为规范002.lean#L756) · [第 10 条 · 义务](行为规范002.lean#L760) · [第 11 条 · 义务](行为规范002.lean#L764) · [第 19 条 · 义务](行为规范002.lean#L768) · [第 20 条 · 义务](行为规范002.lean#L772) · [第 22 条 · 义务](行为规范002.lean#L776) · [第 23 条 · 义务](行为规范002.lean#L780) · [第 29 条 · 义务](行为规范002.lean#L784) · [第 32 条 · 义务](行为规范002.lean#L788) · [第 33 条 · 义务](行为规范002.lean#L792) · [第 37 条 · 施行日](条文补录001.lean#L2000) |
-| [大连市轨道交通条例](原文/大连市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b2527318f1ac0) | 63 | [第 7 条 · 义务](行为规范002.lean#L799) · [第 18 条 · 提前量](条文补录101.lean#L577) · [第 19 条 · 数量下限](条文补录101.lean#L588) · [第 20 条 · 义务](行为规范002.lean#L803) · [第 21 条 · 义务](行为规范002.lean#L807) · [第 23 条 · 义务](行为规范002.lean#L811) · [第 24 条 · 义务](行为规范002.lean#L815) · [第 25 条 · 义务](行为规范002.lean#L819) · [第 27 条 · 义务](行为规范002.lean#L823) · [第 28 条 · 义务](行为规范002.lean#L827) · [第 36 条 · 义务](行为规范002.lean#L831) · [第 38 条 · 义务](行为规范002.lean#L835) · [第 40 条 · 义务](行为规范002.lean#L839) · [第 45 条 · 禁止行为](条文补录001.lean#L2013) · [第 52 条 · 任一情形](条文补录001.lean#L2031) · [第 54 条 · 罚款区间](条文补录001.lean#L2048) · [第 55 条 · 罚款区间](数值规则.lean#L580) · [第 56 条 · 任一情形](条文补录001.lean#L2062) · [第 57 条 · 罚款区间](条文补录001.lean#L2078) · [第 59 条 · 任一情形](条文补录001.lean#L2093) · [第 63 条 · 施行日](条文补录001.lean#L2108) |
+| [大连市轨道交通条例](原文/大连市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b2527318f1ac0) | 63 | [第 2 条 · 地域和事项](条文补录301.lean#L811) · [第 7 条 · 义务](行为规范002.lean#L799) · [第 18 条 · 提前量](条文补录101.lean#L577) · [第 19 条 · 数量下限](条文补录101.lean#L588) · [第 20 条 · 义务](行为规范002.lean#L803) · [第 21 条 · 义务](行为规范002.lean#L807) · [第 23 条 · 义务](行为规范002.lean#L811) · [第 24 条 · 义务](行为规范002.lean#L815) · [第 25 条 · 义务](行为规范002.lean#L819) · [第 27 条 · 义务](行为规范002.lean#L823) · [第 28 条 · 义务](行为规范002.lean#L827) · [第 36 条 · 义务](行为规范002.lean#L831) · [第 38 条 · 义务](行为规范002.lean#L835) · [第 40 条 · 义务](行为规范002.lean#L839) · [第 45 条 · 禁止行为](条文补录001.lean#L2013) · [第 52 条 · 任一情形](条文补录001.lean#L2031) · [第 54 条 · 罚款区间](条文补录001.lean#L2048) · [第 55 条 · 罚款区间](数值规则.lean#L580) · [第 56 条 · 任一情形](条文补录001.lean#L2062) · [第 57 条 · 罚款区间](条文补录001.lean#L2078) · [第 59 条 · 任一情形](条文补录001.lean#L2093) · [第 63 条 · 施行日](条文补录001.lean#L2108) |
 | [大连市通信基础设施建设与保护条例](原文/大连市通信基础设施建设与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819951e187019952208c3701b3) | 28 | [第 3 条 · 义务](行为规范002.lean#L846) · [第 5 条 · 义务](行为规范002.lean#L850) · [第 8 条 · 义务](行为规范002.lean#L854) · [第 9 条 · 义务](行为规范002.lean#L858) · [第 14 条 · 数量下限](条文补录101.lean#L600) · [第 23 条 · 禁止行为](条文补录001.lean#L2121) · [第 25 条 · 数量下限](条文补录101.lean#L615) · [第 28 条 · 施行日](条文补录001.lean#L2143) |
-| [大连市邮政条例](原文/大连市邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127feda38400b) | 46 | [第 4 条 · 义务](行为规范002.lean#L865) · [第 7 条 · 义务](行为规范002.lean#L869) · [第 14 条 · 义务](行为规范002.lean#L873) · [第 17 条 · 日数余量](条文补录001.lean#L2156) · [第 19 条 · 义务](行为规范002.lean#L877) · [第 20 条 · 义务](行为规范002.lean#L881) · [第 21 条 · 禁止行为](条文补录001.lean#L2170) · [第 23 条 · 日数余量](条文补录001.lean#L2188) · [第 24 条 · 日数余量](条文补录001.lean#L2201) · [第 25 条 · 日数余量](条文补录001.lean#L2215) · [第 27 条 · 义务](行为规范002.lean#L885) · [第 29 条 · 义务](行为规范002.lean#L889) · [第 32 条 · 义务](行为规范002.lean#L893) · [第 35 条 · 义务](行为规范002.lean#L897) · [第 38 条 · 期限余量](数值规则.lean#L593) · [第 39 条 · 义务](行为规范002.lean#L901) · [第 40 条 · 罚款区间](条文补录001.lean#L2228) · [第 41 条 · 罚款区间](条文补录001.lean#L2241) · [第 42 条 · 罚款区间](条文补录001.lean#L2254) · [第 43 条 · 罚款区间](条文补录001.lean#L2267) · [第 44 条 · 罚款区间](条文补录001.lean#L2280) |
-| [大连市防震减灾条例](原文/大连市防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f6a1e60dd) | 30 | [第 3 条 · 义务](行为规范001.lean#L302) · [第 5 条 · 义务](行为规范001.lean#L306) · [第 6 条 · 义务](行为规范001.lean#L310) · [第 7 条 · 义务](行为规范001.lean#L314) · [第 9 条 · 义务](行为规范001.lean#L318) · [第 10 条 · 义务](行为规范001.lean#L322) · [第 12 条 · 义务](行为规范001.lean#L326) · [第 15 条 · 义务](行为规范001.lean#L330) · [第 18 条 · 义务](行为规范001.lean#L334) · [第 19 条 · 义务](行为规范001.lean#L338) · [第 21 条 · 义务](行为规范001.lean#L342) · [第 23 条 · 义务](行为规范001.lean#L346) · [第 27 条 · 义务](行为规范001.lean#L350) · [第 28 条 · 义务](行为规范001.lean#L354) |
+| [大连市邮政条例](原文/大连市邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127feda38400b) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L827) · [第 4 条 · 义务](行为规范002.lean#L865) · [第 7 条 · 义务](行为规范002.lean#L869) · [第 14 条 · 义务](行为规范002.lean#L873) · [第 17 条 · 日数余量](条文补录001.lean#L2156) · [第 19 条 · 义务](行为规范002.lean#L877) · [第 20 条 · 义务](行为规范002.lean#L881) · [第 21 条 · 禁止行为](条文补录001.lean#L2170) · [第 23 条 · 日数余量](条文补录001.lean#L2188) · [第 24 条 · 日数余量](条文补录001.lean#L2201) · [第 25 条 · 日数余量](条文补录001.lean#L2215) · [第 27 条 · 义务](行为规范002.lean#L885) · [第 29 条 · 义务](行为规范002.lean#L889) · [第 32 条 · 义务](行为规范002.lean#L893) · [第 35 条 · 义务](行为规范002.lean#L897) · [第 38 条 · 期限余量](数值规则.lean#L593) · [第 39 条 · 义务](行为规范002.lean#L901) · [第 40 条 · 罚款区间](条文补录001.lean#L2228) · [第 41 条 · 罚款区间](条文补录001.lean#L2241) · [第 42 条 · 罚款区间](条文补录001.lean#L2254) · [第 43 条 · 罚款区间](条文补录001.lean#L2267) · [第 44 条 · 罚款区间](条文补录001.lean#L2280) |
+| [大连市防震减灾条例](原文/大连市防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f6a1e60dd) | 30 | [第 2 条 · 地域和事项](条文补录301.lean#L843) · [第 3 条 · 义务](行为规范001.lean#L302) · [第 5 条 · 义务](行为规范001.lean#L306) · [第 6 条 · 义务](行为规范001.lean#L310) · [第 7 条 · 义务](行为规范001.lean#L314) · [第 9 条 · 义务](行为规范001.lean#L318) · [第 10 条 · 义务](行为规范001.lean#L322) · [第 12 条 · 义务](行为规范001.lean#L326) · [第 14 条 · 分项义务](条文补录301.lean#L859) · [第 15 条 · 义务](行为规范001.lean#L330) · [第 18 条 · 义务](行为规范001.lean#L334) · [第 19 条 · 义务](行为规范001.lean#L338) · [第 21 条 · 义务](行为规范001.lean#L342) · [第 23 条 · 义务](行为规范001.lean#L346) · [第 27 条 · 义务](行为规范001.lean#L350) · [第 28 条 · 义务](行为规范001.lean#L354) |
 | [大连市风景名胜区条例](原文/大连市风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612860dc5c1ffd) | 30 | [第 3 条 · 义务](行为规范002.lean#L908) · [第 6 条 · 义务](行为规范002.lean#L912) · [第 25 条 · 罚款区间](数值规则.lean#L607) · [第 30 条 · 施行日](条文补录001.lean#L2294) |
-| [大连港口条例](原文/大连港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f8a2483942) | 40 | [第 5 条 · 义务](行为规范002.lean#L919) · [第 8 条 · 数量上限](条文补录101.lean#L627) · [第 9 条 · 数量上限](条文补录101.lean#L640) · [第 13 条 · 义务](行为规范002.lean#L923) · [第 14 条 · 期限余量](数值规则.lean#L629) · [第 18 条 · 义务](行为规范002.lean#L927) · [第 23 条 · 义务](行为规范002.lean#L931) · [第 24 条 · 义务](行为规范002.lean#L935) · [第 33 条 · 义务](行为规范002.lean#L939) · [第 34 条 · 罚款区间](条文补录001.lean#L2307) |
-| [大连保税区条例](原文/大连保税区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5875bc1351e) | 21 | — |
+| [大连港口条例](原文/大连港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f8a2483942) | 40 | [第 5 条 · 义务](行为规范002.lean#L919) · [第 8 条 · 数量上限](条文补录101.lean#L627) · [第 9 条 · 数量上限](条文补录101.lean#L640) · [第 13 条 · 义务](行为规范002.lean#L923) · [第 14 条 · 期限余量](数值规则.lean#L629) · [第 18 条 · 义务](行为规范002.lean#L927) · [第 23 条 · 义务](行为规范002.lean#L931) · [第 24 条 · 义务](行为规范002.lean#L935) · [第 32 条 · 列举情形之一](条文补录301.lean#L877) · [第 33 条 · 义务](行为规范002.lean#L939) · [第 34 条 · 罚款区间](条文补录001.lean#L2307) |
 | [大连市节约用水条例](原文/大连市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e5d371c7fdd) | 待核 | — |
-| [大连金石滩国家旅游度假区条例](原文/大连金石滩国家旅游度假区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f9594d6018fa58327a07133) | 11 | — |
-| [大连高新技术产业园区条例](原文/大连高新技术产业园区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f89f12393d) | 30 | — |

@@ -2,7 +2,7 @@
 
 [返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **13 件**。其中 13 件合计 **324 条**，0 件条数待核。已开始 12 件，含 32 条规则和 2 条施行日。
+候选 **13 件**。其中 13 件合计 **324 条**，0 件条数待核。已开始 13 件，含 46 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,126 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [锦州市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9e01a779cb)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第七条　任何单位和个人有权对污染大气环境的行为、不依法履行监督管理职责的行为进行举报。
+> 市人民政府生态环境主管部门和其他负有大气环境保护监督管理职责的部门应当公布举报电话、电子邮箱等，保证举报渠道畅通，方便公众举报。
+> 接受举报的机关应当及时处理并对举报人的相关信息予以保密；对实名举报的，应当反馈处理结果等情况。
+> 举报人举报所在单位的，该单位不得以解除、变更劳动合同、聘用合同，或者以其他方式对举报人进行打击报复。
+
+[第 7 条 · 接受大气环境举报的机关 · 查看 Lean 形式化](锦州市大气污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 接受大气环境举报的机关。接受举报后须及时处理并保密；实名举报还须反馈处理结果等情况。 -/
+def reportHandlingSatisfied (named timely confidential feedback : Bool) : Bool :=
+  timely && confidential && (!named || feedback)
+
+theorem named_report_requires_feedback :
+    reportHandlingSatisfied true true true false = false := rfl
+
+example : reportHandlingSatisfied false true true false = true := rfl
+example : reportHandlingSatisfied true true true true = true := rfl
+example : reportHandlingSatisfied false true false true = false := rfl
+```
+
+</details>
+
+> 第九条　向大气排放污染物的企业事业单位和其他生产经营者，应当保持大气污染物防治设施的正常使用，不得擅自拆除、闲置。
+
+[第 9 条 · 向大气排放污染物的企业事业单位和其他生产经营者 · 查看 Lean 形式化](锦州市大气污染防治条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向大气排放污染物的企业事业单位和其他生产经营者。保持防治设施正常使用，且无擅自拆除、闲置；擅自与否由事实输入。 -/
+def facilityUseSatisfied (normalUse unauthorizedRemoval unauthorizedIdling : Bool) : Bool :=
+  normalUse && !unauthorizedRemoval && !unauthorizedIdling
+
+theorem unauthorized_idling_precludes_compliance (removal : Bool) :
+    facilityUseSatisfied true removal true = false := by
+  cases removal <;> rfl
+
+example : facilityUseSatisfied true false false = true := rfl
+example : facilityUseSatisfied true true false = false := rfl
+```
+
+</details>
+
+> 第十条　市、县（市、区）人民政府应当组织、协调、督促有关部门依法履行大气环境保护监督管理职责。
+> 对重大的大气环境违法案件或者突出的大气污染问题，查处不力或者社会反映强烈的，市人民政府生态环境主管部门应当按照有关规定重点督办，并向社会公开督办情况。
+
+[第 10 条 · 市政府生态环境主管部门的重点督办 · 查看 Lean 形式化](锦州市大气污染防治条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市政府生态环境主管部门的重点督办。重大环境违法案件或突出污染问题，且查处不力或社会反映强烈时，触发依法重点督办及公开督办情况的义务；具体规定由外部确定。 -/
+def oversightRequired (majorCase prominentProblem weakEnforcement strongPublicReaction : Bool) :
+    Bool :=
+  (majorCase || prominentProblem) && (weakEnforcement || strongPublicReaction)
+
+theorem prominent_problem_and_public_concern_trigger_oversight :
+    oversightRequired false true false true = true := rfl
+
+example : oversightRequired true false true false = true := rfl
+example : oversightRequired true false false false = false := rfl
+example : oversightRequired false false true true = false := rfl
+```
+
+</details>
+
+> 第十一条　市人民政府可以划定高污染燃料禁燃区，并根据大气环境质量改善要求逐步扩大范围。划定的高污染燃料禁燃区应当向社会公布并按照规定备案。
+
+[第 11 条 · 市人民政府已划定的高污染燃料禁燃区 · 查看 Lean 形式化](锦州市大气污染防治条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人民政府已划定的高污染燃料禁燃区。划定后应向社会公布并按规定备案；按规定备案由外部规则确定。 -/
+def designationProcedureSatisfied (designated published filedAsRequired : Bool) : Bool :=
+  !designated || (published && filedAsRequired)
+
+theorem publication_alone_insufficient_after_designation :
+    designationProcedureSatisfied true true false = false := rfl
+
+example : designationProcedureSatisfied true true true = true := rfl
+example : designationProcedureSatisfied true false true = false := rfl
+example : designationProcedureSatisfied false false false = true := rfl
+```
+
+</details>
+
+> 第十九条　本条例所称县（市、区）人民政府包括具有社会管理职能的国家级经济技术开发区管理委员会、高新技术产业开发区管理委员会。但法律、法规规定应当由县级人民政府履行的职责，依照相关规定执行。
+
+[第 19 条 · 两类开发区管理委员会的职责适用 · 查看 Lean 形式化](锦州市大气污染防治条例.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两类开发区管理委员会的职责适用。两类管理委员会须具有社会管理职能；法律法规规定县级政府履行的职责，从其规定。 -/
+def committeeCoveredForDuty (listedCommittee socialManagement statutoryCountyDuty : Bool) :
+    Bool :=
+  listedCommittee && socialManagement && !statutoryCountyDuty
+
+theorem statutory_county_duties_follow_other_provisions :
+    committeeCoveredForDuty true true true = false := rfl
+
+example : committeeCoveredForDuty true true false = true := rfl
+example : committeeCoveredForDuty true false false = false := rfl
+example : committeeCoveredForDuty false true false = false := rfl
+```
+
+</details>
 
 ### [锦州市电动自行车管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193523d104d7306)
 
@@ -82,16 +202,16 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [锦州市电动自行车管理条例](原文/锦州市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193523d104d7306) | 23 | [第 5 条 · 义务](行为规范001.lean#L49) · [第 8 条 · 禁止行为](条文补录001.lean#L57) · [第 15 条 · 罚款区间](条文补录001.lean#L75) · [18](锦州市电动自行车管理条例.lean#L11) |
-| [锦州市人民代表大会及其常务委员会立法条例](原文/锦州市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5a5e62435a7) | 74 | [第 15 条 · 任一情形](条文补录001.lean#L14) · [第 33 条 · 过半数](条文补录101.lean#L13) · [第 49 条 · 数量下限](条文补录101.lean#L26) · [第 53 条 · 过半数](条文补录101.lean#L37) · [第 61 条 · 过半数](条文补录101.lean#L52) |
+| [锦州市大气污染防治条例](原文/锦州市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9e01a779cb) | 20 | [7](锦州市大气污染防治条例.lean#L11) · [9](锦州市大气污染防治条例.lean#L29) · [10](锦州市大气污染防治条例.lean#L44) · [11](锦州市大气污染防治条例.lean#L61) · [19](锦州市大气污染防治条例.lean#L76) |
+| [锦州市电动自行车管理条例](原文/锦州市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193523d104d7306) | 23 | [第 2 条 · 地域和事项](条文补录301.lean#L108) · [第 5 条 · 义务](行为规范001.lean#L49) · [第 8 条 · 禁止行为](条文补录001.lean#L57) · [第 12 条 · 分项义务](条文补录301.lean#L124) · [第 15 条 · 罚款区间](条文补录001.lean#L75) · [18](锦州市电动自行车管理条例.lean#L11) |
+| [锦州市人民代表大会及其常务委员会立法条例](原文/锦州市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5a5e62435a7) | 74 | [第 15 条 · 任一情形](条文补录001.lean#L14) · [第 33 条 · 过半数](条文补录101.lean#L13) · [第 49 条 · 数量下限](条文补录101.lean#L26) · [第 53 条 · 过半数](条文补录101.lean#L37) · [第 61 条 · 过半数](条文补录101.lean#L52) · [第 63 条 · 列举情形之一](条文补录301.lean#L14) |
 | [锦州市城市公园管理条例](原文/锦州市城市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfb65b890af9) | 23 | [第 9 条 · 义务](行为规范001.lean#L12) |
-| [锦州市城市市容和环境卫生管理条例](原文/锦州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018591bad9452697) | 22 | [第 4 条 · 义务](行为规范001.lean#L38) · [第 13 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 罚款区间](数值规则.lean#L11) |
-| [锦州市文明行为促进条例](原文/锦州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9eed8779db) | 20 | [第 5 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 11 条 · 义务](行为规范001.lean#L27) · [第 12 条 · 义务](行为规范001.lean#L31) |
+| [锦州市城市市容和环境卫生管理条例](原文/锦州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018591bad9452697) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L35) · [第 4 条 · 义务](行为规范001.lean#L38) · [第 13 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 罚款区间](数值规则.lean#L11) |
+| [锦州市文明行为促进条例](原文/锦州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9eed8779db) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L51) · [第 5 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 11 条 · 义务](行为规范001.lean#L27) · [第 12 条 · 义务](行为规范001.lean#L31) |
 | [锦州市森林防火条例](原文/锦州市森林防火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019469e09da86dda) | 24 | [第 20 条 · 罚款区间](条文补录001.lean#L31) · [第 21 条 · 罚款区间](条文补录001.lean#L44) · [24](施行日期.lean#L1) |
 | [锦州市海岸带保护与利用管理条例](原文/锦州市海岸带保护与利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019abe188ae960db) | 21 | [第 17 条 · 罚款区间](数值规则.lean#L30) |
-| [锦州市生活垃圾分类管理条例](原文/锦州市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0bd9efd157d2b) | 15 | [第 13 条 · 罚款区间](数值规则.lean#L44) |
+| [锦州市生活垃圾分类管理条例](原文/锦州市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0bd9efd157d2b) | 15 | [第 9 条 · 分项义务](条文补录301.lean#L67) · [第 11 条 · 分项义务](条文补录301.lean#L88) · [第 13 条 · 罚款区间](数值规则.lean#L44) |
 | [锦州市畜禽养殖污染防治条例](原文/锦州市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9f08dd79dc) | 21 | [第 18 条 · 罚款区间](数值规则.lean#L57) |
-| [锦州市红色资源保护与传承条例](原文/锦州市红色资源保护与传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cf84e93c81f2f) | 31 | [第 10 条 · 数量下限](条文补录101.lean#L67) · [第 15 条 · 期限余量](数值规则.lean#L71) · [第 16 条 · 义务](行为规范001.lean#L56) · [第 31 条 · 施行日](条文补录001.lean#L88) |
-| [锦州市违法建设治理规定](原文/锦州市违法建设治理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d36578a3635a7) | 9 | [第 5 条 · 期限余量](数值规则.lean#L86) |
+| [锦州市红色资源保护与传承条例](原文/锦州市红色资源保护与传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cf84e93c81f2f) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L154) · [第 10 条 · 数量下限](条文补录101.lean#L67) · [第 15 条 · 期限余量](数值规则.lean#L71) · [第 16 条 · 义务](行为规范001.lean#L56) · [第 31 条 · 施行日](条文补录001.lean#L88) |
+| [锦州市违法建设治理规定](原文/锦州市违法建设治理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d36578a3635a7) | 9 | [第 5 条 · 期限余量](数值规则.lean#L86) · [第 7 条 · 列举情形之一](条文补录301.lean#L170) |
 | [锦州市锦凌水库饮用水水源保护条例](原文/锦州市锦凌水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfbc1beb0b2e) | 21 | [第 4 条 · 义务](行为规范001.lean#L63) · [第 6 条 · 义务](行为规范001.lean#L67) · [第 7 条 · 义务](行为规范001.lean#L71) · [第 11 条 · 义务](行为规范001.lean#L75) · [第 12 条 · 义务](行为规范001.lean#L79) · [第 17 条 · 罚款区间](数值规则.lean#L104) |
-| [锦州市大气污染防治条例](原文/锦州市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9e01a779cb) | 20 | — |

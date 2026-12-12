@@ -122,7 +122,7 @@ def process():
             excerpts[(path,line)]=excerpt
             law['model'][k]=(path,text,article['part'],line)
     handwritten = {p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json') if not batch(p)}
-    shared = {Path('LocalLaw/Calendar.lean'), Path('LocalLaw/Numeric.lean'), Path('LocalLaw/Duty.lean'), Path('LocalLaw/Limits.lean'), Path('LocalLaw/Owners.lean')}
+    shared = {Path('LocalLaw/Calendar.lean'), Path('LocalLaw/Numeric.lean'), Path('LocalLaw/Duty.lean'), Path('LocalLaw/Limits.lean'), Path('LocalLaw/Owners.lean'), Path('LocalLaw/Criteria.lean')}
     require(set(Path('LocalLaw').rglob('*.lean'))-set(out)==handwritten|shared,'发现孤立 Lean 文件')
     for f in Path('LocalLaw').rglob('*.lean'):
         require(not re.search(r'\b(sorry|admit|axiom|native_decide)\b',f.read_text()),f)
