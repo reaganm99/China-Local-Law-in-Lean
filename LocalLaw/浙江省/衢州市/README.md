@@ -2,7 +2,7 @@
 
 [返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **27 件**。其中 27 件合计 **970 条**，0 件条数待核。已开始 27 件，含 708 条规则和 13 条施行日。
+候选 **27 件**。其中 27 件合计 **970 条**，0 件条数待核。已开始 27 件，含 740 条规则和 13 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -658,6 +658,673 @@ example : meetsOutboundWaterStandard .III = false := by decide
 
 </details>
 
+### [衢州市城乡网格化服务管理条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101709a828a5b2a9b)
+
+索引公布日 2019-12-09，施行日 2020-01-01。
+
+> 第九条　乡（镇）人民政府、街道办事处根据网格划分的具体办法在村、社区划分网格。其他部门、单位不得在村、社区另行划分网格，法律法规另有规定的除外。
+> 网格以村民小组、居民小区、楼幢、路街等为单位进行划分，网格内常住村（居）民户数一般为三百户至五百户。
+> 网格划分具体办法由县（市、区）城乡网格化服务管理工作主管部门根据地域面积、人口分布、产业布局、社会发展等因素的要求制定。
+
+[第 9 条 · 第二款常住户数 · 查看 Lean 形式化](衢州市城乡网格化服务管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款常住户数。网格通常有三百至五百户常住村（居）民，两端均计入一般范围 -/
+def ordinaryHouseholdRange (households : Nat) : Prop :=
+  300 ≤ households ∧ households ≤ 500
+
+theorem outsideOrdinaryHouseholdRange (households : Nat)
+    (outside : households < 300 ∨ 500 < households) :
+    ¬ ordinaryHouseholdRange households := by
+  intro within
+  rcases outside with below | above
+  · exact (Nat.not_lt_of_ge within.1) below
+  · exact (Nat.not_lt_of_ge within.2) above
+
+example : ordinaryHouseholdRange 300 ∧ ordinaryHouseholdRange 500 := by
+  unfold ordinaryHouseholdRange
+  decide
+
+example : ¬ ordinaryHouseholdRange 501 :=
+  outsideOrdinaryHouseholdRange 501 (Or.inr (by decide))
+```
+
+</details>
+
+> 第十七条　网格长、专职网格员、兼职网格员、网格指导员、联村（社区）服务团队成员、联户党员、村（居）民小组长、村（居）民代表等人员组成网格工作队伍，共同做好城乡网格化服务管理工作。
+> 网格长、专职网格员、兼职网格员、网格指导员应当参与所在网格的物业管理协调联动工作。
+
+[第 17 条 · 第二款物业管理协调联动 · 查看 Lean 形式化](衢州市城乡网格化服务管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款物业管理协调联动。网格长、专职网格员、兼职网格员及网格指导员均应当参与所在网格的物业管理协调联动 -/
+inductive PropertyCoordinationRole
+  | gridLeader | fullTimeGridWorker | partTimeGridWorker | gridInstructor | otherRole
+
+def propertyCoordinationDuty (role : PropertyCoordinationRole) (assignedGrid workGrid : Nat) : Prop :=
+  assignedGrid = workGrid ∧
+    match role with
+    | .gridLeader | .fullTimeGridWorker | .partTimeGridWorker | .gridInstructor => True
+    | .otherRole => False
+
+theorem noPropertyCoordinationDutyOutsideAssignedGrid
+    (role : PropertyCoordinationRole) (assignedGrid workGrid : Nat)
+    (differentGrids : assignedGrid ≠ workGrid) :
+    ¬ propertyCoordinationDuty role assignedGrid workGrid := by
+  intro duty
+  exact differentGrids duty.1
+
+example : propertyCoordinationDuty .partTimeGridWorker 4 4 := ⟨rfl, trivial⟩
+
+example : ¬ propertyCoordinationDuty .gridLeader 4 5 :=
+  noPropertyCoordinationDutyOutsideAssignedGrid .gridLeader 4 5 (by decide)
+```
+
+</details>
+
+### [衢州市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215b03f291fbe)
+
+索引公布日 2026-11-02，施行日 2026-11-02。
+
+> 第十六条　在城市道路公共停车泊位连续停放三十日以上且影响市容环境卫生的废、旧车辆，公安机关交通管理部门或者综合行政执法部门可以按照法定职权责令车辆所有人、管理人在十日内移离；拒不移离或者无法通知到车辆所有人、管理人的，将车辆移至有关部门指定的地点停放，并告知车辆所有人、管理人申领。
+
+[第 16 条 · 第十六条责令移离 · 查看 Lean 形式化](衢州市城市市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十六条责令移离。废旧车辆在城市道路公共停车泊位连续停放三十日以上且影响市容环境卫生时，有职权的部门可责令十日内移离 -/
+def vehicleRemovalOrderAvailable (abandonedOrOld cityRoadPublicSpace harmsSanitation competent : Bool)
+    (daysParked : Nat) : Bool :=
+  abandonedOrOld && cityRoadPublicSpace && harmsSanitation && competent && decide (30 ≤ daysParked)
+
+def vehicleRemovalOrderDays : Nat := 10
+
+theorem abandonedVehicleThreshold (days : Nat) :
+    vehicleRemovalOrderAvailable true true true true days = true ↔ 30 ≤ days := by
+  simp [vehicleRemovalOrderAvailable]
+
+example : vehicleRemovalOrderAvailable true true true true 30 = true ∧
+    vehicleRemovalOrderDays = 10 := by decide
+example : vehicleRemovalOrderAvailable true true true true 29 = false ∧
+    vehicleRemovalOrderAvailable true true false true 30 = false := by decide
+```
+
+</details>
+
+> 第二十七条　因维修、装饰、拆除房屋等产生建筑垃圾和废弃的家具、电器等大件垃圾，应当堆放到物业服务人或者居（村）民委员会指定的地点。
+
+[第 27 条 · 第二十七条指定堆放地点 · 查看 Lean 形式化](衢州市城市市容和环境卫生管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十七条指定堆放地点。维修、装饰、拆除房屋等产生的建筑垃圾和大件垃圾，应堆放在物业服务人或居（村）民委员会指定的地点 -/
+def meetsWasteLocationRequirement (coveredWaste designatedByProperty designatedByCommittee : Bool) : Bool :=
+  !coveredWaste || designatedByProperty || designatedByCommittee
+
+theorem wasteLocationEitherDesignation (property committee : Bool) :
+    meetsWasteLocationRequirement true property committee = true ↔
+      property = true ∨ committee = true := by
+  simp [meetsWasteLocationRequirement]
+
+example : meetsWasteLocationRequirement true false true = true := by decide
+example : meetsWasteLocationRequirement true false false = false := by decide
+```
+
+</details>
+
+### [衢州市城市绿化条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6165a6ae016168bb8283008b)
+
+索引公布日 2017-12-14，施行日 2018-03-01。
+
+> 第五条　市、县（市、区）住房和城乡建设行政主管部门主管本城市规划区的城市绿化监督管理工作。
+> 规划、综合行政执法、林业、交通运输、水利、国土资源、民政、财政等行政主管部门根据有关法律、法规、规章规定，履行各自职责范围内的城市绿化工作。
+> 衢州绿色产业集聚区管委会、市西区管委会按照规定职责负责本辖区范围内城市绿化相关工作。
+> 城市规划区内的乡（镇）人民政府、街道办事处按照规定职责负责本辖区范围内城市绿化相关工作。
+
+[第 5 条 · 第一款，城市绿化监督管理的主管机关 · 查看 Lean 形式化](衢州市城市绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，城市绿化监督管理的主管机关。市、县（市、区）住建行政主管部门负责本城市规划区的城市绿化监督管理 -/
+inductive GreeningOffice where
+  | cityHousing | countyHousing | other
+
+def leadsGreeningOversight (office : GreeningOffice) (ownPlanningArea : Bool) : Bool :=
+  match office with
+  | .cityHousing | .countyHousing => ownPlanningArea
+  | .other => false
+
+theorem housingDepartmentInOwnPlanningArea :
+    leadsGreeningOversight .cityHousing true = true ∧
+    leadsGreeningOversight .countyHousing true = true := by decide
+
+example : leadsGreeningOversight .countyHousing true = true := by decide
+example : leadsGreeningOversight .cityHousing false = false := by decide
+```
+
+</details>
+
+> 第十四条　城市绿地系统规划确定的城市规划绿地和已建城市绿地，任何单位和个人不得擅自占用或者改变其使用性质。确需占用或者改变使用性质的，应当经县级以上城市绿化行政主管部门和规划行政主管部门同意后，报同级人民政府批准。经批准的，应当实行就近易地绿化；不能易地绿化的，按照规定缴纳城市绿化补偿费。
+> 已建成且纳入绿地率指标统计的立体绿化，任何单位和个人不得擅自占用或者拆除。确需占用或者拆除的，应当经县级以上城市绿化行政主管部门批准。经批准的，应当在建设项目完成后予以恢复；无法恢复或者恢复后减少的，按照规定缴纳城市绿化补偿费。
+> 以出让方式提供国有土地使用权的住宅、商业、办公类建设项目，不适用本条第一款和第二款规定。
+> 违反本条第一款规定，擅自占用或者改变城市绿地系统规划确定的城市规划绿地和已建城市绿地使用性质的，由综合行政执法部门责令限期改正；造成损失的，处所占绿化用地面积的城市绿化补偿费一至三倍罚款。
+> 违反本条第二款规定，擅自占用或者拆除已建成且纳入绿地率指标统计的立体绿化，或者拆除后未及时恢复立体绿化的，由综合行政执法部门责令限期改正；造成损失的，处受损立体绿化折算抵扣绿地面积的城市绿化补偿费一至三倍罚款。
+
+[第 14 条 · 第一款与第三款，适用该款的绿地变更及补偿条件 · 查看 Lean 形式化](衢州市城市绿化条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款与第三款，适用该款的绿地变更及补偿条件。确需占用或变更规定绿地且未落入第三款例外时，须两部门同意和同级政府批准；经批准且不能易地绿化时缴纳补偿费 -/
+def approvedGreenSpaceChange (coveredChange needed grantException greeningConsent
+    planningConsent governmentApproval : Bool) : Bool :=
+  coveredChange && needed && !grantException && greeningConsent &&
+    planningConsent && governmentApproval
+
+def greenSpaceCompensationDue (approvedChange nearbyRelocationPossible : Bool) : Bool :=
+  approvedChange && !nearbyRelocationPossible
+
+theorem compensationWhenRelocationImpossible :
+    greenSpaceCompensationDue (approvedGreenSpaceChange true true false true true true) false =
+      true := by decide
+
+example : greenSpaceCompensationDue (approvedGreenSpaceChange true true false true true true) true =
+    false := by decide
+example : approvedGreenSpaceChange true true true true true true = false := by decide
+example : approvedGreenSpaceChange true true false true false true = false := by decide
+```
+
+</details>
+
+### [衢州市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc0b134d11aa4)
+
+索引公布日 2021-10-11，施行日 2022-01-01。
+
+> 第十三条　新建住宅小区的居家养老服务用房，按照每百户建筑面积不少于二十平方米、每处不少于二百平方米集中配建；在五百米服务半径内，可以将多个住宅小区的配建指标进行集中，统一设置居家养老服务用房。
+> 已建成住宅小区和老旧住宅区的居家养老服务用房，按照每百户建筑面积不少于十五平方米、每处不少于二百平方米，以五百米服务半径为区域集中配置；老年人比较集中的社区应当适当提高配置标准。
+> 已建成住宅小区和老旧住宅区的居家养老服务用房未达到前款规定最低标准的，县（市、区）人民政府应当通过购置、置换、租赁、新（改、扩）建等方式，在本条例施行后两年内配置到位。
+
+[第 13 条 · 新建及既有居住区的基础面积标准 · 查看 Lean 形式化](衢州市居家养老服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建及既有居住区的基础面积标准。同时检查按户数比例计算的面积和每处二百平方米下限，单位为平方米 -/
+def basicRoomArea (newHousing : Bool) (homes area : Nat) : Prop :=
+  200 ≤ area ∧ (if newHousing then 20 else 15) * homes ≤ 100 * area
+
+theorem newHousingMeetsSiteMinimum (homes area : Nat)
+    (h : basicRoomArea true homes area) : 200 ≤ area := h.1
+
+example : basicRoomArea true 1000 200 := by
+  unfold basicRoomArea
+  decide
+example : ¬ basicRoomArea true 1200 200 := by
+  unfold basicRoomArea
+  decide
+example : basicRoomArea false 1200 200 := by
+  unfold basicRoomArea
+  decide
+example : ¬ basicRoomArea false 100 199 := by
+  unfold basicRoomArea
+  decide
+```
+
+</details>
+
+> 第二十八条　鼓励医疗机构、养老机构承接居家养老服务，支持物业服务企业、家政服务企业以及其他社会组织和个人参与居家养老服务，推动居家养老服务融合发展。
+> 乡镇（街道）居家养老服务中心、村（社区）居家养老服务照料中心和居家养老服务机构使用水、电、燃气等，有关单位应当按照居民生活类价格收取费用。
+
+[第 28 条 · 第二款前三项公用事业费用 · 查看 Lean 形式化](衢州市居家养老服务条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款前三项公用事业费用。主体为三类养老服务单位之一且使用水、电或燃气的，按居民生活类价格收费 -/
+inductive ServiceUser where
+  | townshipCenter | communityCenter | homeCareInstitution | other
+
+inductive Utility where
+  | water | electricity | gas | other
+
+def coveredResidentialRate (user : ServiceUser) (utility : Utility) : Bool :=
+  (match user with
+   | .other => false
+   | _ => true) &&
+  (match utility with
+   | .other => false
+   | _ => true)
+
+theorem communityCenterElectricityUsesResidentialRate :
+    coveredResidentialRate .communityCenter .electricity = true := rfl
+
+example : coveredResidentialRate .homeCareInstitution .gas = true := rfl
+example : coveredResidentialRate .other .water = false := rfl
+example : coveredResidentialRate .townshipCenter .other = false := rfl
+```
+
+</details>
+
+### [衢州市工业固体废物管理若干规定](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215ab6fb81f58)
+
+索引公布日 2026-11-02，施行日 2026-11-02。
+
+> 第四条　产生、收集、贮存、运输、利用、处置工业固体废物的单位应当建立健全污染防治责任制度，明确责任人、责任岗位和管理措施，防止或者减少工业固体废物对环境的污染，对所造成的环境污染依法承担责任。
+
+[第 4 条 · 责任制度明确事项 · 查看 Lean 形式化](衢州市工业固体废物管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责任制度明确事项。责任人、责任岗位和管理措施均须明确 -/
+def art4Details (person position measures : Bool) : Bool :=
+  person && (position && measures)
+
+theorem art4_missing_item (person position measures : Bool)
+    (missing : person = false ∨ position = false ∨ measures = false) :
+    art4Details person position measures = false := by
+  rcases missing with h | h | h <;> simp [art4Details, h]
+
+example : art4Details true true true = true := by decide
+example : art4Details true false true = false := by decide
+```
+
+</details>
+
+> 第十二条　禁止任何单位和个人在农用地和法律法规禁止的其他地点倾倒、堆放、丢弃、抛撒、遗撒或者焚烧工业固体废物。
+
+[第 12 条 · 工业固体废物的地点禁令 · 查看 Lean 形式化](衢州市工业固体废物管理若干规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工业固体废物的地点禁令。农用地和法律法规禁止的其他地点均适用所列行为禁令 -/
+def art12Prohibited (industrialSolidWaste listedAct farmland otherProhibitedSite : Bool) : Bool :=
+  industrialSolidWaste && (listedAct && (farmland || otherProhibitedSite))
+
+theorem art12_farmland (otherProhibitedSite : Bool) :
+    art12Prohibited true true true otherProhibitedSite = true := by
+  simp [art12Prohibited]
+
+example : art12Prohibited true true false true = true := by decide
+example : art12Prohibited true false true true = false := by decide
+```
+
+</details>
+
+### [衢州市市区电动自行车管理规定](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215ab9897557e)
+
+索引公布日 2026-11-02，施行日 2026-11-02。
+
+> 第十七条　已经登记上牌的电动自行车的所有权发生转移的，电动自行车的受让人应当向公安机关交通管理部门交验车辆，申请办理转移登记。
+
+[第 17 条 · 已登记上牌车辆的所有权转移 · 查看 Lean 形式化](衢州市市区电动自行车管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已登记上牌车辆的所有权转移。在触发转移登记义务时，受让人应当交验车辆并申请转移登记。 -/
+def transferRequirementsMet (registered ownershipTransferred presented applied : Bool) : Bool :=
+  !(registered && ownershipTransferred) || (presented && applied)
+
+theorem transferRequiresBothSteps (presented applied : Bool) :
+    transferRequirementsMet true true presented applied = (presented && applied) := by
+  cases presented <;> cases applied <;> decide
+
+example : transferRequirementsMet true true true true = true := by decide
+example : transferRequirementsMet true true true false = false := by decide
+example : transferRequirementsMet true false false false = true := by decide
+```
+
+</details>
+
+> 第二十八条　电动自行车驾驶人违反道路通行规定，但自愿接受交通安全学习教育或者协助交通警察维护交通秩序的，可以从轻或者减轻处罚。
+> 违法行为轻微并及时纠正，没有造成危害后果的，不予行政处罚。
+
+[第 28 条 · 轻微违法不予行政处罚 · 查看 Lean 形式化](衢州市市区电动自行车管理规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 轻微违法不予行政处罚。仅建模第二款。不予处罚条件是违法行为轻微、及时纠正且没有造成危害后果。 -/
+def qualifiesForNoPenalty (minor correctedTimely harmOccurred : Bool) : Bool :=
+  minor && correctedTimely && !harmOccurred
+
+theorem minorViolationNeedsTimelyCorrection (correctedTimely : Bool) :
+    qualifiesForNoPenalty true correctedTimely false = correctedTimely := by
+  cases correctedTimely <;> decide
+
+example : qualifiesForNoPenalty true true false = true := by decide
+example : qualifiesForNoPenalty true false false = false := by decide
+example : qualifiesForNoPenalty true true true = false := by decide
+```
+
+</details>
+
+### [衢州市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215b0772155d0)
+
+索引公布日 2026-11-02，施行日 2026-11-02。
+
+> 第十八条　使用互联网租赁车辆应当爱护车辆，在规定地点有序停放。
+> 互联网租赁车辆经营企业应当合理、有序投放车辆，采用设置电子停车围栏等技术手段规范停放秩序，加强车辆停放管理，及时清理随意停放影响通行或者市容市貌的车辆。
+
+[第 18 条 · 互联网租赁车辆随意停放的清理 · 查看 Lean 形式化](衢州市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 互联网租赁车辆随意停放的清理。随意停放的车辆影响通行或者市容市貌，经营企业应及时清理 -/
+def article18Cleanup (improperlyParked obstructsPassage affectsCityAppearance : Bool) : Bool :=
+  improperlyParked && (obstructsPassage || affectsCityAppearance)
+
+theorem article18_cleanup_when_obstructing (affectsCityAppearance : Bool) :
+    article18Cleanup true true affectsCityAppearance = true := by
+  rfl
+
+example : article18Cleanup true false true = true := by decide
+example : article18Cleanup true false false = false := by decide
+example : article18Cleanup false true true = false := by decide
+```
+
+</details>
+
+> 第三十三条　居民委员会、村民委员会、业主委员会、行业协会等在依法组织制定居民公约、村规民约、管理规约、行业协会章程时，可以根据本条例规定，对文明行为相关内容予以具体约定，由成员共同遵守。
+
+[第 33 条 · 自治规范中的文明行为约定 · 查看 Lean 形式化](衢州市文明行为促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治规范中的文明行为约定。有权组织可在依法组织制定所列公约、规约或章程时，依据条例具体约定文明行为内容 -/
+def article33MaySpecify (eligibleOrganization lawfullyDrafting basedOnRegulation : Bool) : Bool :=
+  eligibleOrganization && lawfullyDrafting && basedOnRegulation
+
+theorem article33_no_permission_without_basis (eligibleOrganization lawfullyDrafting : Bool) :
+    article33MaySpecify eligibleOrganization lawfullyDrafting false = false := by
+  cases eligibleOrganization <;> cases lawfullyDrafting <;> rfl
+
+example : article33MaySpecify true true true = true := by decide
+example : article33MaySpecify true false true = false := by decide
+```
+
+</details>
+
+### [衢州市残疾人社会服务条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01949253f434286e)
+
+索引公布日 2024-12-27，施行日 2025-05-01。
+
+> 第四条　市、县（市、区）人民政府统筹协调本行政区域内的残疾人社会服务工作，制定残疾人社会服务支持政策，改善残疾人社会服务设施，加强残疾人社会服务资金保障和资金监管。
+> 市、县（市、区）人民政府负责残疾人工作的机构应当组织、协调、指导、督促有关部门做好残疾人社会服务工作。
+> 市、县（市、区）残疾人联合会依照法律、法规、章程或者接受政府委托开展残疾人社会服务工作，指导、管理各类残疾人有关协会。乡镇、街道残疾人联合会应当至少选聘一名残疾人工作专职委员，专职从事残疾人工作。
+> 市、县（市、区）有关部门、群团组织按照各自职责，做好残疾人社会服务相关工作。
+
+[第 4 条 · 第三款专职委员的最低选聘人数 · 查看 Lean 形式化](衢州市残疾人社会服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款专职委员的最低选聘人数。乡镇、街道残疾人联合会至少选聘一名残疾人工作专职委员 -/
+def meetsFullTimeStaffing (fullTimeMembers : Nat) : Prop :=
+  1 ≤ fullTimeMembers
+
+theorem qualifiedStaffingHasFullTimeMember (n : Nat)
+    (h : meetsFullTimeStaffing n) : n ≠ 0 := by
+  intro hz
+  subst n
+  exact (by decide : ¬ (1 ≤ (0 : Nat))) h
+
+example : meetsFullTimeStaffing 1 := by
+  unfold meetsFullTimeStaffing
+  decide
+example : ¬ meetsFullTimeStaffing 0 := by
+  unfold meetsFullTimeStaffing
+  decide
+```
+
+</details>
+
+> 第十八条　持证残疾人可以免费乘坐市内、城乡公共汽车。
+> 交通运输主管部门应当制定无障碍公共汽车和出租车投放市场的相关政策。
+> 无障碍停车位优先供肢体残疾人驾驶或者乘坐的机动车使用，其他行动不便的残疾人、老年人、孕妇、婴幼儿等驾驶或者乘坐的机动车可以在无障碍停车位充足的情况下使用。任何单位和个人不得非法占用无障碍停车位，影响其功能正常和安全使用。
+
+[第 18 条 · 第三款无障碍停车位的使用顺位 · 查看 Lean 形式化](衢州市残疾人社会服务条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款无障碍停车位的使用顺位。肢体残疾人驾驶或乘坐的机动车优先使用，其他列举对象驾驶或乘坐的机动车仅在车位充足时可使用 -/
+inductive ParkingCategory where
+  | physicalDisabilityVehicle
+  | otherListedVehicle
+  | outsideListedGroups
+
+def mayUseAccessibleSpace (category : ParkingCategory) (sufficient : Bool) : Bool :=
+  match category with
+  | .physicalDisabilityVehicle => true
+  | .otherListedVehicle => sufficient
+  | .outsideListedGroups => false
+
+theorem otherVehicleNeedsSufficientSpaces (sufficient : Bool)
+    (h : mayUseAccessibleSpace .otherListedVehicle sufficient = true) :
+    sufficient = true := h
+
+example : mayUseAccessibleSpace .physicalDisabilityVehicle false = true := by decide
+example : mayUseAccessibleSpace .otherListedVehicle true = true := by decide
+example : mayUseAccessibleSpace .otherListedVehicle false = false := by decide
+```
+
+</details>
+
+### [衢州市海绵城市建设管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f093101931a9397073958)
+
+索引公布日 2024-10-11，施行日 2024-12-01。
+
+> 第十四条　需要供应建设用地的建设项目，住房和城乡建设主管部门应当将海绵城市建设要求纳入该项目建设条件。
+> 不涉及供应建设用地的建设项目或者改造项目，建设单位应当按照有关规定和海绵城市专项规划落实海绵城市建设要求。
+
+[第 14 条 · 海绵城市建设要求的落实主体 · 查看 Lean 形式化](衢州市海绵城市建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 海绵城市建设要求的落实主体。根据项目是否需要供应建设用地区分义务主体与落实方式 -/
+inductive SpongeRequirementRoute where
+  | constructionConditionsByHousingAuthority
+  | implementationByDeveloperUnderRulesAndPlan
+  deriving DecidableEq
+
+def spongeRequirementRoute (needsConstructionLandSupply : Bool) : SpongeRequirementRoute :=
+  if needsConstructionLandSupply then .constructionConditionsByHousingAuthority
+  else .implementationByDeveloperUnderRulesAndPlan
+
+theorem landSupplyDeterminesImplementation (needsSupply : Bool) :
+    spongeRequirementRoute needsSupply = .constructionConditionsByHousingAuthority ↔
+      needsSupply = true := by
+  cases needsSupply <;> decide
+
+example : spongeRequirementRoute true = .constructionConditionsByHousingAuthority := rfl
+example : spongeRequirementRoute false = .implementationByDeveloperUnderRulesAndPlan := rfl
+example : spongeRequirementRoute false ≠ .constructionConditionsByHousingAuthority := by decide
+```
+
+</details>
+
+> 第十五条　海绵城市设施应当与建设项目主体工程同步规划、同步设计、同步施工、同步竣工验收、同步投入使用。
+
+[第 15 条 · 海绵城市设施与主体工程的同步要求 · 查看 Lean 形式化](衢州市海绵城市建设管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 海绵城市设施与主体工程的同步要求。规划、设计、施工、竣工验收、投入使用五个环节均须同步 -/
+def spongeFacilitySynchronized
+    (planning design construction finalAcceptance entryIntoUse : Bool) : Bool :=
+  planning && design && construction && finalAcceptance && entryIntoUse
+
+theorem constructionDelayBreaksSynchronization
+    (planning design finalAcceptance entryIntoUse : Bool) :
+    spongeFacilitySynchronized planning design false finalAcceptance entryIntoUse = false := by
+  simp [spongeFacilitySynchronized]
+
+example : spongeFacilitySynchronized true true true true true = true := rfl
+example : spongeFacilitySynchronized true true true false true = false := rfl
+```
+
+</details>
+
+### [衢州市烟花爆竹经营燃放管理规定](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215b0bdee1fc8)
+
+索引公布日 2026-11-02，施行日 2026-11-02。
+
+> 第四条　本市行政区域内城市建成区禁止经营、燃放烟花爆竹，城市建成区的具体范围由市、县（市）人民政府确定并向社会公布。
+> 县（市、区）人民政府可以根据本行政区域的实际情况，确定城市建成区外的其他禁止经营、燃放烟花爆竹的区域并向社会公布。
+
+[第 4 条 · 建成区及另划区域的行政公示 · 查看 Lean 形式化](衢州市烟花爆竹经营燃放管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建成区及另划区域的行政公示。建成区范围由市或县（市）政府确定并公布，县（市、区）政府另划区域也须公布 -/
+inductive AreaPublicationCase where
+  | builtUpBoundary
+  | designatedOutsideBoundary
+  | outsideWithoutDesignation
+
+def mustPublishArea : AreaPublicationCase → Bool
+  | .builtUpBoundary | .designatedOutsideBoundary => true
+  | .outsideWithoutDesignation => false
+
+theorem determinedAreaMustBePublished :
+    mustPublishArea .builtUpBoundary = true ∧
+    mustPublishArea .designatedOutsideBoundary = true := ⟨rfl, rfl⟩
+
+example : mustPublishArea .designatedOutsideBoundary = true := rfl
+example : mustPublishArea .outsideWithoutDesignation = false := rfl
+```
+
+</details>
+
+> 第十二条　在本规定第四条规定区域内，具有餐饮住宿综合功能的宾馆、酒店，应当在醒目位置明示禁止燃放烟花爆竹。
+> 从事餐饮住宿、婚庆典礼、殡葬服务的单位和个人，在本规定第四条、第五条规定区域、地点开展经营活动的，应当告知服务对象禁止燃放烟花爆竹的规定，不得提供燃放烟花爆竹的有关服务。
+
+[第 12 条 · 第一款宾馆酒店公示义务 · 查看 Lean 形式化](衢州市烟花爆竹经营燃放管理规定.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款宾馆酒店公示义务。位于第四条区域内且具餐饮住宿综合功能的宾馆酒店应在醒目位置明示 -/
+def mustPostHotelNotice (inArticleFourArea hasDiningAndLodging : Bool) : Bool :=
+  inArticleFourArea && hasDiningAndLodging
+
+theorem hotelPostingRequiresBothConditions (inArea combined : Bool) :
+    mustPostHotelNotice inArea combined = true ↔ inArea = true ∧ combined = true := by
+  cases inArea <;> cases combined <;> decide
+
+example : mustPostHotelNotice true true = true := rfl
+example : mustPostHotelNotice true false = false := rfl
+example : mustPostHotelNotice false true = false := rfl
+```
+
+</details>
+
+### [衢州市物业管理条例](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dce0c9aed3c1b)
+
+索引公布日 2026-04-09，施行日 2026-04-09。
+
+> 第三十条　物业服务用房的配置应当在开发用地出让条件中明确。建设单位应当按照建设工程规划许可证载明的地上总建筑面积不低于千分之七的比例配置物业服务用房；但物业管理区域内的物业均为非住宅的，按建设工程规划许可证载明的地上总建筑面积的千分之三配置物业服务用房。自然资源和规划部门批建为商业或者办公用途的地下部分建筑面积应当计入地上总建筑面积计算基数。
+> 物业服务用房应当集中配置。每处物业服务用房建筑面积不得少于二十平方米。业主委员会办公用房可以从物业服务用房中安排。
+> 物业服务用房应当是地面以上的房屋，安排在物业管理区域中心区域或者主要出入口附近。物业服务用房所在楼层一般不得高于三层。
+
+[第 30 条 · 第一款配置比例和计算基数 · 查看 Lean 形式化](衢州市物业管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款配置比例和计算基数。商业或办公用途的获批地下建筑面积计入基数，全非住宅按千分之三配置，其他情形至少千分之七 -/
+def serviceRoomAllocation (allNonresidential : Bool)
+    (aboveGround approvedUnderground allocated : Nat) : Prop :=
+  let base := aboveGround + approvedUnderground
+  if allNonresidential then 1000 * allocated = 3 * base
+  else 7 * base ≤ 1000 * allocated
+
+theorem nonresidentialAreaExact (aboveGround approvedUnderground allocated : Nat) :
+    serviceRoomAllocation true aboveGround approvedUnderground allocated ↔
+      1000 * allocated = 3 * (aboveGround + approvedUnderground) := by
+  rfl
+
+example : serviceRoomAllocation false 9000 1000 70 := by
+  unfold serviceRoomAllocation
+  decide
+
+example : ¬ serviceRoomAllocation false 9000 1000 69 := by
+  unfold serviceRoomAllocation
+  decide
+
+example : serviceRoomAllocation true 9000 1000 30 := by
+  unfold serviceRoomAllocation
+  decide
+
+example : ¬ serviceRoomAllocation true 9000 1000 27 := by
+  unfold serviceRoomAllocation
+  decide
+```
+
+</details>
+
+> 第三十五条　业主委员会和物业服务人签订物业服务合同时，可以约定设立物业服务费专门账户，或者第三方平台代收代付。
+> 按照前款方式签订物业服务合同的，可以约定由业主委员会组织全体业主对物业服务人进行服务质量评价，并做好评价结果的运用。县（市、区）物业主管部门、街道办事处、乡（镇）人民政府应当对服务质量评价进行指导。
+
+[第 35 条 · 两款关于合同约定的衔接 · 查看 Lean 形式化](衢州市物业管理条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两款关于合同约定的衔接。物业服务合同采取设立专门账户或由第三方平台代收代付的方式之一时，可以约定由业主委员会组织服务质量评价 -/
+def evaluationClauseAvailable (dedicatedAccount thirdPartyCollectionAndPayment : Bool) :
+    Bool :=
+  dedicatedAccount || thirdPartyCollectionAndPayment
+
+theorem evaluationContractRoute (dedicatedAccount thirdPartyCollectionAndPayment : Bool) :
+    evaluationClauseAvailable dedicatedAccount thirdPartyCollectionAndPayment = true ↔
+      dedicatedAccount = true ∨ thirdPartyCollectionAndPayment = true := by
+  simp [evaluationClauseAvailable]
+
+example : evaluationClauseAvailable true false = true := by decide
+example : evaluationClauseAvailable false true = true := by decide
+example : evaluationClauseAvailable false false = false := by decide
+```
+
+</details>
+
 ### [衢州市电梯安全条例](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01683bef7f0809a5)
 
 2018年9月29日市人大常委会通过，11月30日省人大常委会批准，2019年5月1日起施行。
@@ -696,9 +1363,123 @@ example : ¬ ordinaryWindow true 1801 ∧ ordinaryWindow false 1801 := by simp [
 
 </details>
 
+### [衢州市矛盾纠纷预防和多元化解条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b92032ded4b5e)
+
+索引公布日 2025-12-05，施行日 2026-02-01。
+
+> 第十一条　各级人民政府及有关部门应当依法及时、准确地公开政府信息，对重大政策、突发事件等进行针对性、权威性的解读和宣传，发现引发或者可能引发矛盾纠纷的虚假或者不完整、不准确信息的，应当发布准确的政府信息予以澄清。
+
+[第 11 条 · 政府信息澄清 · 查看 Lean 形式化](衢州市矛盾纠纷预防和多元化解条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府信息澄清。将存在真实性、完整性或准确性问题且已引发或可能引发纠纷的信息纳入澄清规则 -/
+def clarificationRequired (discovered falseInfo incomplete inaccurate
+    actualDispute potentialDispute : Bool) : Bool :=
+  discovered && (falseInfo || incomplete || inaccurate) && (actualDispute || potentialDispute)
+
+theorem potentialDisputeFromIncompleteInformation :
+    clarificationRequired true false true false false true = true := by decide
+
+example : clarificationRequired true false false true true false = true := by decide
+example : clarificationRequired true false true false false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　当事人可以通过县（市、区）社会治安综合治理机构和乡（镇）、街道矛盾纠纷受理平台提出矛盾纠纷化解申请，也可以向有关单位直接提出。
+> 县（市、区）社会治安综合治理机构和乡（镇）、街道矛盾纠纷受理平台或者有关单位接到申请后，应当告知当事人相关矛盾纠纷化解方式的成本和风险，引导其选择成本较低、对抗性较弱、有利于修复关系的方式化解矛盾纠纷。
+
+[第 21 条 · 接收化解申请后的告知 · 查看 Lean 形式化](衢州市矛盾纠纷预防和多元化解条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 接收化解申请后的告知。受理平台、县级综合治理机构或有关单位接到申请后，应告知成本和风险 -/
+inductive DisputeApplicationRecipient where
+  | countyGovernance | localPlatform | relevantUnit | other
+
+def applicationNoticeRequired (recipient : DisputeApplicationRecipient) (received : Bool) : Bool :=
+  match recipient with
+  | .countyGovernance | .localPlatform | .relevantUnit => received
+  | .other => false
+
+def applicationNoticeSatisfied (recipient : DisputeApplicationRecipient)
+    (received costDisclosed riskDisclosed : Bool) : Bool :=
+  !applicationNoticeRequired recipient received || (costDisclosed && riskDisclosed)
+
+theorem directRecipientOwesNotice (cost risk : Bool) :
+    applicationNoticeSatisfied .relevantUnit true cost risk = (cost && risk) := rfl
+
+example : applicationNoticeSatisfied .localPlatform true true true = true := by decide
+example : applicationNoticeSatisfied .countyGovernance true true false = false := by decide
+```
+
+</details>
+
 ### [衢州市碳账户建设和应用条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bdab5f004762f)
 
-索引公布日 2025-12-31。
+索引公布日 2025-12-31，施行日 2026-05-01。
+
+> 第十四条　下列数据应当依法向工业企业碳账户归集：
+> （一）年综合能源消费总量一千吨标准煤以上的工业企业依法按月提供的能源利用状况；
+> （二）供电、供气、供热等供能单位依法按月提供的通过隐私保护计算的前项规定企业的能源消费数据。
+> 工业企业碳账户建设部门应当对前款用能单位和供能单位提供的数据，运用数据质量校核算法模型进行比对校验。
+
+[第 14 条 · 第一款第一项 · 查看 Lean 形式化](衢州市碳账户建设和应用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款第一项。按工业企业年综合能源消费总量一千吨标准煤的边界判断按月提供能源利用状况的情形 -/
+def monthlyEnergyReporting (industrialEnterprise : Bool) (annualStandardCoalTonnes : Nat) : Prop :=
+  industrialEnterprise = true ∧ 1000 ≤ annualStandardCoalTonnes
+
+theorem monthlyEnergyReportingMonotone {industrialEnterprise : Bool} {a b : Nat}
+    (h : monthlyEnergyReporting industrialEnterprise a) (growth : a ≤ b) :
+    monthlyEnergyReporting industrialEnterprise b :=
+  ⟨h.1, Nat.le_trans h.2 growth⟩
+
+example : monthlyEnergyReporting true 1000 := ⟨rfl, by decide⟩
+example : ¬ monthlyEnergyReporting true 999 := fun h => (by decide : ¬ 1000 ≤ 999) h.2
+```
+
+</details>
+
+> 第二十二条　市发展改革部门会同生态环境部门为年设计综合能源消费总量一千吨标准煤以上或者年设计煤炭消费量一千吨以上的新增固定资产投资项目设立项目碳账户，监测和核算项目试生产、生产、运行的碳排放总量和强度。
+> 项目碳账户在项目建成投用并实施碳排放监测满一年，经发展改革部门认定符合节能审查和碳排放评价意见后，予以销户，该项目碳排放纳入单位碳账户管理。
+
+[第 22 条 · 项目碳账户设立与销户条件 · 查看 Lean 形式化](衢州市碳账户建设和应用条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 项目碳账户设立与销户条件。新增固定资产投资项目达到任一能源设计门槛应设立账户，已有账户在满足投用、监测时长和发展改革部门认定条件后予以销户 -/
+def projectAccountRequired (newFixedAssetProject : Bool) (standardCoalTonnes coalTonnes : Nat) : Prop :=
+  newFixedAssetProject = true ∧ (1000 ≤ standardCoalTonnes ∨ 1000 ≤ coalTonnes)
+
+def projectAccountClosureDue (inUseAfterCompletion : Bool) (fullMonitoringMonths : Nat)
+    (complianceRecognizedByDevelopmentReformOffice : Bool) : Prop :=
+  inUseAfterCompletion = true ∧ 12 ≤ fullMonitoringMonths ∧
+    complianceRecognizedByDevelopmentReformOffice = true
+
+theorem coalThresholdSuffices (standardCoalTonnes coalTonnes : Nat)
+    (coalThreshold : 1000 ≤ coalTonnes) :
+    projectAccountRequired true standardCoalTonnes coalTonnes :=
+  ⟨rfl, Or.inr coalThreshold⟩
+
+example : projectAccountRequired true 999 1000 := coalThresholdSuffices 999 1000 (by decide)
+example : ¬ projectAccountRequired true 999 999 := by unfold projectAccountRequired; decide
+example : projectAccountClosureDue true 12 true := by unfold projectAccountClosureDue; decide
+example : ¬ projectAccountClosureDue true 12 false := by unfold projectAccountClosureDue; decide
+```
+
+</details>
 
 > 第三十八条　本条例自2026年5月1日起施行。
 
@@ -721,13 +1502,183 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 </details>
 
+### [衢州市科创平台高质量发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01948c183f1a6e7e)
+
+索引公布日 2024-12-18，施行日 2025-03-01。
+
+> 第十条　强化企业科技创新主体地位，鼓励企业和其他社会力量设立科创平台，引进和培养科学技术人才，实施科技计划项目，提高科技创新能力。
+> 支持社会力量设立的科创平台申报科学技术、发展改革、经济和信息化等主管部门认定的重点实验室、技术创新中心（产业创新中心、制造业创新中心）、新型研发机构、企业研究院、工程研究中心、企业技术中心等。
+> 县级以上人民政府及其有关部门应当按照国家、省、市相关规定做好科创平台认定工作，并将申报条件、评审程序、认定结果等予以公开，提供精准便捷服务。
+
+[第 10 条 · 第三款的认定信息公开 · 查看 Lean 形式化](衢州市科创平台高质量发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款的认定信息公开。将申报条件、评审程序与认定结果分别作为公开事项 -/
+def RecognitionDisclosure (conditions procedure result : Bool) : Prop :=
+  conditions = true ∧ procedure = true ∧ result = true
+
+theorem recognitionDisclosure_iff (conditions procedure result : Bool) :
+    RecognitionDisclosure conditions procedure result ↔
+      (conditions && procedure && result) = true := by
+  unfold RecognitionDisclosure
+  cases conditions <;> cases procedure <;> cases result <;> decide
+
+example : RecognitionDisclosure true true true := by unfold RecognitionDisclosure; decide
+example : ¬ RecognitionDisclosure true false true := by unfold RecognitionDisclosure; decide
+```
+
+</details>
+
+> 第三十五条　有关单位和个人在推进科创活动过程中，作出的决策未能实现预期目标，但符合法律法规以及国家、浙江省和本市有关规定，且勤勉尽责、未牟取非法利益的，不作负面评价，依法免除相关责任。
+> 有关单位和个人承担探索性强、不确定性高的科技计划项目，未能形成预期科技成果，但已严格履行科技项目合同，未违反诚信要求的，不作负面评价，依法免除相关责任。
+
+[第 35 条 · 第二款的科技计划项目免责条件 · 查看 Lean 形式化](衢州市科创平台高质量发展条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的科技计划项目免责条件。探索性强且不确定性高的项目未形成预期成果时，审查合同履行和诚信要求 -/
+def ProjectProtection
+    (exploratory uncertain missingResult contractFulfilled integrityKept : Bool) : Prop :=
+  exploratory = true ∧ uncertain = true ∧ missingResult = true ∧
+    contractFulfilled = true ∧ integrityKept = true
+
+theorem projectProtection_iff
+    (exploratory uncertain missingResult contractFulfilled integrityKept : Bool) :
+    ProjectProtection exploratory uncertain missingResult contractFulfilled integrityKept ↔
+      (exploratory && uncertain && missingResult && contractFulfilled && integrityKept) = true := by
+  unfold ProjectProtection
+  cases exploratory <;> cases uncertain <;> cases missingResult <;>
+    cases contractFulfilled <;> cases integrityKept <;> decide
+
+example : ProjectProtection true true true true true := by unfold ProjectProtection; decide
+example : ¬ ProjectProtection true true true false true := by unfold ProjectProtection; decide
+```
+
+</details>
+
+### [衢州市职业教育校企合作促进条例](https://flk.npc.gov.cn/detail?id=ff80818185e7f7ab018601d1f16c2049)
+
+索引公布日 2023-01-06，施行日 2023-05-01。
+
+> 第十九条　职业学校应当将参与企业实践作为教师工作量和教学业绩考核的内容，在校企合作中取得的实践成果，可以视同教科研成果。
+
+[第 19 条 · 职业学校教师考核与成果认定 · 查看 Lean 形式化](衢州市职业教育校企合作促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职业学校教师考核与成果认定。教师参加企业实践时，职业学校应将该实践同时纳入工作量和教学业绩考核。校企合作实践成果可视同教科研成果，学校可以自行选择是否作此认定 -/
+def practiceAssessmentComplies (participatedInEnterprisePractice workloadIncluded
+    teachingPerformanceIncluded : Bool) : Bool :=
+  !participatedInEnterprisePractice || (workloadIncluded && teachingPerformanceIncluded)
+
+def researchOutputTreatmentComplies (obtainedThroughSchoolEnterpriseCooperation
+    claimsResearchOutputTreatment : Bool) : Bool :=
+  !claimsResearchOutputTreatment || obtainedThroughSchoolEnterpriseCooperation
+
+theorem enterprisePracticeCountsInBothAssessments
+    (workloadIncluded teachingPerformanceIncluded : Bool) :
+    practiceAssessmentComplies true workloadIncluded teachingPerformanceIncluded = true ↔
+    workloadIncluded = true ∧ teachingPerformanceIncluded = true := by
+  cases workloadIncluded <;> cases teachingPerformanceIncluded <;> decide
+
+theorem researchOutputTreatmentIsOptionalForCooperationResults
+    (claimsResearchOutputTreatment : Bool) :
+    researchOutputTreatmentComplies true claimsResearchOutputTreatment = true := by
+  cases claimsResearchOutputTreatment <;> rfl
+
+example : practiceAssessmentComplies true true true = true := rfl
+example : practiceAssessmentComplies true false true = false := rfl
+example : practiceAssessmentComplies true true false = false := rfl
+example : practiceAssessmentComplies false false false = true := rfl
+example : researchOutputTreatmentComplies true true = true := rfl
+example : researchOutputTreatmentComplies true false = true := rfl
+example : researchOutputTreatmentComplies false true = false := rfl
+example : researchOutputTreatmentComplies false false = true := rfl
+```
+
+</details>
+
+> 第二十条　职业学校开展校企合作取得的收入，可以用于促进职业学校改善办学条件和激励教师等参与校企合作。
+> 职业学校与企业合作建立的生产性实习实训基地取得的收益，可以依法用于补充办学经费和支付相关人员报酬等。
+
+[第 20 条 · 校企合作收入与实训基地收益的列举用途 · 查看 Lean 形式化](衢州市职业教育校企合作促进条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 校企合作收入与实训基地收益的列举用途。合作收入可用于改善办学条件和激励参与，实训基地收益可依法用于补充办学经费和支付有关人员报酬 -/
+inductive CooperationRevenueUse where
+  | improveSchoolConditions | encourageParticipation | supplementSchoolFunds | payRelevantStaff
+
+def listedCooperationIncomeUse : CooperationRevenueUse → Bool
+  | .improveSchoolConditions | .encourageParticipation => true
+  | _ => false
+
+def listedBaseRevenueUse (lawful : Bool) : CooperationRevenueUse → Bool
+  | .supplementSchoolFunds | .payRelevantStaff => lawful
+  | _ => false
+
+theorem baseRevenuePayRequiresLawfulness (lawful : Bool) :
+    listedBaseRevenueUse lawful .payRelevantStaff = true ↔ lawful = true := Iff.rfl
+
+example : listedCooperationIncomeUse .encourageParticipation = true := rfl
+example : listedBaseRevenueUse true .supplementSchoolFunds = true := rfl
+example : listedBaseRevenueUse false .payRelevantStaff = false := rfl
+```
+
+</details>
+
+### [衢州市餐厨垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215ab447b556f)
+
+索引公布日 2026-11-02，施行日 2026-11-02。
+
+> 第二条　本条例所称餐厨垃圾，是指从事餐饮服务、集体供餐、食品生产加工等活动的单位（含个体工商户）在生产经营过程中产生的食物残余和废弃食用油脂。
+> 废弃食用油脂是指不可再食用的动植物油脂和各类油水混合物。
+
+[第 2 条 · 餐厨垃圾定义 · 查看 Lean 形式化](衢州市餐厨垃圾管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 餐厨垃圾定义。从产生单位、生产经营环节及废物类别判断 -/
+inductive WasteKind where
+  | foodRemnant | inedibleAnimalOrPlantOil | oilWaterMixture | other
+  deriving DecidableEq
+
+def isKitchenWaste (coveredBusiness generatedInOperations : Bool)
+    (waste : WasteKind) : Bool :=
+  coveredBusiness && generatedInOperations && decide (waste ≠ .other)
+
+theorem oilWaterMixtureFromBusinessCounts (coveredBusiness generatedInOperations : Bool)
+    (hBusiness : coveredBusiness = true) (hOperations : generatedInOperations = true) :
+    isKitchenWaste coveredBusiness generatedInOperations .oilWaterMixture = true := by
+  subst coveredBusiness
+  subst generatedInOperations
+  decide
+
+example : isKitchenWaste true true .foodRemnant = true := by decide
+example : isKitchenWaste true false .inedibleAnimalOrPlantOil = false := by decide
+example : isKitchenWaste true true .other = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [衢州市人大代表联络站工作条例](原文/衢州市人大代表联络站工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018533c107717cb9) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 明示途径核对](条文补录2701.lean#L12) · [第 8 条 · 制定编制主体](条文补录2201.lean#L12) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L13) · [11](衢州市人大代表联络站工作条例.lean#L11) · [12](衢州市人大代表联络站工作条例.lean#L36) · [第 13 条 · 加强工作](条文补录1701.lean#L12) · [第 14 条 · 公示公开要求](条文补录2401.lean#L11) · [第 15 条 · 分句条件义务](条文补录601.lean#L14) · [第 19 条 · 周期办理](条文补录1201.lean#L26) · [第 20 条 · 并列行动分别核对](条文补录6001.lean#L10) · [21](衢州市人大代表联络站工作条例.lean#L63) · [第 22 条 · 逐年办理](条文补录1201.lean#L39) · [第 24 条 · 建立与健全事项](条文补录1601.lean#L12) |
+| [衢州市人大代表联络站工作条例](原文/衢州市人大代表联络站工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018533c107717cb9) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 明示途径核对](条文补录2701.lean#L12) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 8 条 · 制定编制主体](条文补录2201.lean#L12) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L13) · [11](衢州市人大代表联络站工作条例.lean#L11) · [12](衢州市人大代表联络站工作条例.lean#L36) · [第 13 条 · 加强工作](条文补录1701.lean#L12) · [第 14 条 · 公示公开要求](条文补录2401.lean#L11) · [第 15 条 · 分句条件义务](条文补录601.lean#L14) · [第 19 条 · 周期办理](条文补录1201.lean#L26) · [第 20 条 · 并列行动分别核对](条文补录6001.lean#L10) · [21](衢州市人大代表联络站工作条例.lean#L63) · [第 22 条 · 逐年办理](条文补录1201.lean#L39) · [第 24 条 · 建立与健全事项](条文补录1601.lean#L12) |
 | [衢州市优化涉企服务若干规定](原文/衢州市优化涉企服务若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cd8b72a5f466e) | 35 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 层级履行核对](条文补录4701.lean#L28) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L16) · [11](衢州市优化涉企服务若干规定.lean#L11) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 13 条 · 义务](行为规范001.lean#L20) · [第 15 条 · 义务](行为规范001.lean#L24) · [第 17 条 · 支持职责核对](条文补录2801.lean#L13) · [第 18 条 · 义务](行为规范001.lean#L28) · [第 19 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 20 条 · 义务](行为规范001.lean#L32) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 23 条 · 数量上限](条文补录101.lean#L13) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L25) · [25](衢州市优化涉企服务若干规定.lean#L27) · [第 26 条 · 明示途径核对](条文补录2701.lean#L25) · [第 27 条 · 义务与禁止](条文补录601.lean#L27) · [第 28 条 · 义务](行为规范001.lean#L36) · [第 29 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 30 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 31 条 · 阶段义务](条文补录501.lean#L15) · [第 32 条 · 分句条件义务](条文补录601.lean#L40) · [第 33 条 · 法律法规转致](条文补录1001.lean#L13) · [第 35 条 · 施行日](条文补录001.lean#L14) |
 | [衢州市信安湖保护条例](原文/衢州市信安湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215b09eca55da) | 29 | [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 分项义务](条文补录301.lean#L32) · [第 6 条 · 并列义务](条文补录401.lean#L15) · [第 7 条 · 鼓励事项](条文补录1501.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L43) · [第 9 条 · 分句条件义务](条文补录601.lean#L53) · [第 10 条 · 分项义务](条文补录301.lean#L55) · [第 12 条 · 周期办理](条文补录1201.lean#L52) · [第 13 条 · 条件义务](条文补录401.lean#L28) · [14](衢州市信安湖保护条例.lean#L11) · [第 15 条 · 加强工作](条文补录1701.lean#L38) · [第 16 条 · 义务](行为规范001.lean#L47) · [第 17 条 · 并列两项任务](条文补录1101.lean#L13) · [第 19 条 · 并列义务](条文补录401.lean#L41) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L13) · [21](衢州市信安湖保护条例.lean#L29) · [第 22 条 · 禁止行为](条文补录001.lean#L27) · [第 24 条 · 规定要求核对](条文补录1401.lean#L26) · [第 25 条 · 责任转致核对](条文补录3301.lean#L12) · [第 26 条 · 罚款区间](数值规则.lean#L11) · [第 27 条 · 罚款区间](条文补录001.lean#L43) |
 | [衢州市养犬管理条例](原文/衢州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec018533c9ea081c3b) | 32 | [第 7 条 · 分句条件义务](条文补录601.lean#L66) · [第 8 条 · 义务](行为规范001.lean#L54) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L26) · [10](衢州市养犬管理条例.lean#L11) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 13 条 · 分项义务](条文补录301.lean#L77) · [第 14 条 · 分项义务](条文补录301.lean#L98) · [第 15 条 · 期限余量](数值规则.lean#L24) · [第 16 条 · 条件义务](条文补录401.lean#L54) · [第 18 条 · 规定要求核对](条文补录1401.lean#L39) · [第 19 条 · 分项义务](条文补录301.lean#L120) · [第 21 条 · 分项义务](条文补录301.lean#L142) · [第 22 条 · 全部条件](条文补录001.lean#L56) · [第 23 条 · 分项义务](条文补录301.lean#L163) · [第 24 条 · 条件义务](条文补录401.lean#L67) · [25](衢州市养犬管理条例.lean#L42) · [第 26 条 · 分句条件义务](条文补录601.lean#L79) · [第 27 条 · 办理程度核对](条文补录2501.lean#L26) · [第 28 条 · 分句条件义务](条文补录601.lean#L92) · [第 29 条 · 责任转致核对](条文补录3301.lean#L26) · [第 30 条 · 罚款区间](条文补录001.lean#L73) · [第 31 条 · 罚款区间](条文补录001.lean#L96) · [第 32 条 · 施行日](条文补录001.lean#L114) |
@@ -737,20 +1688,20 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [衢州市历史文化街区保护条例](原文/衢州市历史文化街区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a388fca017a600d6f342722) | 44 | [第 2 条 · 地域和事项](条文补录301.lean#L181) · [第 3 条 · 条件义务](条文补录401.lean#L197) · [第 4 条 · 并列原则核对](条文补录1401.lean#L52) · [第 5 条 · 层级职责核对](条文补录4701.lean#L58) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 义务](行为规范001.lean#L134) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 9 条 · 加强工作](条文补录1701.lean#L64) · [第 10 条 · 组织及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 决定审批主体](条文补录2201.lean#L25) · [第 12 条 · 分项义务](条文补录301.lean#L199) · [第 13 条 · 并列义务](条文补录401.lean#L210) · [第 14 条 · 数量下限](条文补录101.lean#L109) · [第 15 条 · 阶段义务](条文补录501.lean#L80) · [第 16 条 · 义务](行为规范001.lean#L138) · [第 17 条 · 期限余量](数值规则.lean#L77) · [第 18 条 · 列举情形之一](条文补录301.lean#L222) · [第 20 条 · 义务](行为规范001.lean#L142) · [第 22 条 · 普遍禁止](条文补录701.lean#L53) · [第 24 条 · 日数余量](条文补录001.lean#L191) · [第 25 条 · 分项义务](条文补录301.lean#L243) · [第 26 条 · 规划方案核对](条文补录1401.lean#L65) · [第 27 条 · 条件义务](条文补录401.lean#L223) · [第 28 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 29 条 · 会同办理](条文补录1201.lean#L65) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L131) · [31](衢州市历史文化街区保护条例.lean#L11) · [32](衢州市历史文化街区保护条例.lean#L34) · [第 33 条 · 办理程度核对](条文补录2501.lean#L78) · [第 34 条 · 义务](行为规范001.lean#L146) · [第 35 条 · 组织职责核对](条文补录2801.lean#L91) · [第 37 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 39 条 · 主体许可行为](条文补录901.lean#L38) · [第 40 条 · 责任转致核对](条文补录3301.lean#L54) · [第 41 条 · 罚款区间](条文补录001.lean#L209) · [第 42 条 · 罚款区间](条文补录001.lean#L222) · [第 43 条 · 罚款区间](条文补录001.lean#L235) · [第 44 条 · 施行日](条文补录001.lean#L248) |
 | [衢州市围棋发展振兴条例](原文/衢州市围棋发展振兴条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98341017fd9e33baa1439) | 45 | [第 2 条 · 地域和事项](条文补录301.lean#L261) · [第 4 条 · 分项义务](条文补录301.lean#L277) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 7 条 · 鼓励事项](条文补录1501.lean#L54) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 9 条 · 层级履行核对](条文补录4701.lean#L73) · [第 10 条 · 普遍禁止](条文补录701.lean#L66) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 12 条 · 鼓励事项](条文补录1501.lean#L68) · [第 13 条 · 义务](行为规范001.lean#L153) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 15 条 · 明示途径核对](条文补录2701.lean#L64) · [第 16 条 · 并列义务](条文补录401.lean#L236) · [第 17 条 · 鼓励事项](条文补录1501.lean#L82) · [第 18 条 · 会同办理](条文补录1201.lean#L78) · [第 19 条 · 办理程度核对](条文补录2501.lean#L91) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 21 条 · 并列两项任务](条文补录1101.lean#L52) · [第 23 条 · 并列三项任务](条文补录1101.lean#L65) · [第 24 条 · 义务](行为规范001.lean#L157) · [第 25 条 · 支持事项](条文补录1501.lean#L96) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 29 条 · 会同办理](条文补录1201.lean#L91) · [第 30 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 32 条 · 并列五项任务](条文补录1101.lean#L78) · [第 33 条 · 鼓励事项](条文补录1501.lean#L110) · [第 34 条 · 鼓励事项](条文补录1501.lean#L124) · [第 35 条 · 鼓励事项](条文补录1501.lean#L138) · [第 36 条 · 鼓励事项](条文补录1501.lean#L152) · [第 37 条 · 并列两项任务](条文补录1101.lean#L91) · [38](衢州市围棋发展振兴条例.lean#L11) · [第 39 条 · 支持事项](条文补录1501.lean#L166) · [40](衢州市围棋发展振兴条例.lean#L27) · [第 41 条 · 责任转致核对](条文补录3301.lean#L68) · [第 42 条 · 罚款区间](条文补录001.lean#L261) · [第 43 条 · 责令事项核对](条文补录2601.lean#L12) · [第 44 条 · 罚款区间](数值规则.lean#L91) · [第 45 条 · 施行日](条文补录001.lean#L274) |
 | [衢州市国际花园城市促进条例](原文/衢州市国际花园城市促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cd8b45dde729b) | 55 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 4 条 · 报告报送要求](条文补录2401.lean#L50) · [第 6 条 · 加强工作](条文补录1701.lean#L77) · [8](衢州市国际花园城市促进条例.lean#L11) · [第 9 条 · 并列三项任务](条文补录1101.lean#L104) · [第 10 条 · 条件义务](条文补录401.lean#L249) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 13 条 · 层级履行核对](条文补录4701.lean#L88) · [第 14 条 · 开展活动](条文补录1701.lean#L90) · [第 15 条 · 主体许可行为](条文补录901.lean#L51) · [第 16 条 · 义务](行为规范001.lean#L164) · [18](衢州市国际花园城市促进条例.lean#L26) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 20 条 · 条件义务](条文补录401.lean#L262) · [第 21 条 · 并列四项任务](条文补录1101.lean#L117) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 24 条 · 并列两项任务](条文补录1101.lean#L130) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 26 条 · 并列三项任务](条文补录1101.lean#L143) · [第 27 条 · 并列两项任务](条文补录1101.lean#L156) · [第 28 条 · 鼓励事项](条文补录1501.lean#L180) · [第 29 条 · 层级履行核对](条文补录4701.lean#L103) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 32 条 · 义务](行为规范001.lean#L168) · [第 33 条 · 鼓励事项](条文补录1501.lean#L194) · [第 34 条 · 主体许可行为](条文补录901.lean#L64) · [第 35 条 · 并列四项任务](条文补录1101.lean#L169) · [第 37 条 · 并列行为核对](条文补录2301.lean#L12) · [第 38 条 · 义务](行为规范001.lean#L172) · [第 39 条 · 义务](行为规范001.lean#L176) · [第 40 条 · 义务](行为规范001.lean#L180) · [第 41 条 · 并列义务](条文补录401.lean#L275) · [第 42 条 · 并列三项任务](条文补录1101.lean#L182) · [第 43 条 · 普遍禁止](条文补录701.lean#L79) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L208) · [第 46 条 · 层级履行核对](条文补录4701.lean#L118) · [第 47 条 · 层级履行核对](条文补录4701.lean#L133) · [第 50 条 · 法律法规转致](条文补录1001.lean#L39) · [第 51 条 · 罚款区间](数值规则.lean#L104) · [第 52 条 · 罚款区间](条文补录001.lean#L287) · [第 55 条 · 施行日](条文补录001.lean#L300) |
+| [衢州市城乡网格化服务管理条例](原文/衢州市城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101709a828a5b2a9b) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L297) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 分项义务](条文补录301.lean#L315) · [第 6 条 · 村居委员会职责](条文补录701.lean#L92) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L104) · [9](衢州市城乡网格化服务管理条例.lean#L11) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 14 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 16 条 · 周期办理](条文补录1201.lean#L104) · [17](衢州市城乡网格化服务管理条例.lean#L36) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L117) · [第 20 条 · 分句条件义务](条文补录601.lean#L144) · [第 21 条 · 义务](行为规范001.lean#L187) · [第 22 条 · 义务](行为规范001.lean#L191) · [第 23 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 24 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 25 条 · 任一情形](条文补录001.lean#L313) |
+| [衢州市城市市容和环境卫生管理条例](原文/衢州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215b03f291fbe) | 34 | [第 2 条 · 地域和事项](条文补录301.lean#L337) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [第 5 条 · 鼓励事项](条文补录1501.lean#L222) · [第 6 条 · 决定审批主体](条文补录2201.lean#L38) · [第 7 条 · 罚款区间](条文补录001.lean#L329) · [第 8 条 · 罚款区间](条文补录001.lean#L344) · [第 9 条 · 罚款区间](条文补录001.lean#L358) · [第 10 条 · 罚款区间](条文补录001.lean#L373) · [第 11 条 · 罚款区间](条文补录001.lean#L388) · [第 12 条 · 罚款区间](条文补录001.lean#L403) · [第 13 条 · 罚款区间](条文补录001.lean#L417) · [第 14 条 · 罚款区间](条文补录001.lean#L432) · [第 15 条 · 罚款区间](条文补录001.lean#L446) · [16](衢州市城市市容和环境卫生管理条例.lean#L11) · [第 17 条 · 罚款区间](条文补录001.lean#L462) · [第 18 条 · 罚款区间](条文补录001.lean#L478) · [第 19 条 · 罚款区间](条文补录001.lean#L496) · [第 20 条 · 罚款区间](数值规则.lean#L117) · [第 21 条 · 禁止行为](条文补录001.lean#L510) · [第 22 条 · 层级履行核对](条文补录4701.lean#L148) · [第 23 条 · 义务](行为规范001.lean#L198) · [第 24 条 · 罚款区间](条文补录001.lean#L527) · [第 26 条 · 罚款上限](条文补录101.lean#L122) · [27](衢州市城市市容和环境卫生管理条例.lean#L31) · [第 28 条 · 罚款区间](条文补录001.lean#L544) · [第 29 条 · 罚款区间](条文补录001.lean#L564) · [第 30 条 · 罚款区间](条文补录001.lean#L580) · [第 31 条 · 罚款区间](条文补录001.lean#L595) · [第 32 条 · 责任转致核对](条文补录3301.lean#L82) |
+| [衢州市城市绿化条例](原文/衢州市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6165a6ae016168bb8283008b) | 20 | [第 2 条 · 另有规定转致核对](条文补录3301.lean#L96) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 鼓励事项](条文补录1501.lean#L236) · [5](衢州市城市绿化条例.lean#L11) · [第 6 条 · 分句条件义务](条文补录601.lean#L157) · [第 7 条 · 标准规范核对](条文补录1401.lean#L78) · [第 8 条 · 条件义务](条文补录401.lean#L288) · [第 9 条 · 阶段义务](条文补录501.lean#L93) · [第 10 条 · 规定要求核对](条文补录1401.lean#L91) · [第 11 条 · 条件义务](条文补录401.lean#L301) · [第 12 条 · 条件下的义务与禁止](条文补录601.lean#L170) · [第 13 条 · 罚款区间](数值规则.lean#L131) · [14](衢州市城市绿化条例.lean#L34) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 16 条 · 列举情形之一](条文补录301.lean#L353) · [第 17 条 · 义务](行为规范001.lean#L205) · [第 20 条 · 施行日](条文补录001.lean#L611) |
+| [衢州市居家养老服务条例](原文/衢州市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc0b134d11aa4) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L378) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 8 条 · 清单义务适用](条文补录2001.lean#L27) · [第 9 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 11 条 · 阶段义务](条文补录501.lean#L106) · [第 12 条 · 乡镇和街道职责](条文补录701.lean#L131) · [13](衢州市居家养老服务条例.lean#L11) · [第 14 条 · 鼓励事项](条文补录1501.lean#L250) · [第 16 条 · 分句条件义务](条文补录601.lean#L196) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 18 条 · 阶段义务](条文补录501.lean#L119) · [第 19 条 · 主体许可行为](条文补录901.lean#L77) · [第 20 条 · 数量下限](条文补录101.lean#L134) · [第 21 条 · 并列义务](条文补录401.lean#L314) · [第 23 条 · 条件义务](条文补录401.lean#L327) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 27 条 · 义务](行为规范001.lean#L212) · [28](衢州市居家养老服务条例.lean#L37) · [第 29 条 · 义务](行为规范001.lean#L216) · [第 30 条 · 条件义务](条文补录401.lean#L340) · [第 32 条 · 鼓励事项](条文补录1501.lean#L264) · [第 34 条 · 层级履行核对](条文补录4701.lean#L163) · [第 36 条 · 义务](行为规范001.lean#L220) · [第 37 条 · 义务](行为规范001.lean#L224) · [第 38 条 · 义务](行为规范001.lean#L228) · [第 39 条 · 会同办理](条文补录1201.lean#L130) · [第 40 条 · 责任转致核对](条文补录3301.lean#L110) · [第 41 条 · 罚款区间](条文补录001.lean#L624) · [第 42 条 · 罚款区间](数值规则.lean#L155) · [第 43 条 · 罚款区间](条文补录001.lean#L637) · [第 44 条 · 倍数罚款](条文补录101.lean#L152) |
+| [衢州市工业固体废物管理若干规定](原文/衢州市工业固体废物管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215ab6fb81f58) | 17 | [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [4](衢州市工业固体废物管理若干规定.lean#L11) · [第 5 条 · 加强工作](条文补录1701.lean#L103) · [第 6 条 · 直接负责事项](条文补录801.lean#L161) · [第 7 条 · 层级履行核对](条文补录4701.lean#L178) · [第 8 条 · 鼓励事项](条文补录1501.lean#L278) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 10 条 · 义务](行为规范001.lean#L235) · [第 11 条 · 罚款区间](数值规则.lean#L168) · [12](衢州市工业固体废物管理若干规定.lean#L27) · [第 13 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 14 条 · 罚款区间](条文补录001.lean#L650) · [第 16 条 · 责任转致核对](条文补录3301.lean#L124) |
+| [衢州市市区电动自行车管理规定](原文/衢州市市区电动自行车管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215ab9897557e) | 36 | [第 4 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 5 条 · 分项义务](条文补录301.lean#L395) · [第 7 条 · 义务](行为规范001.lean#L242) · [第 8 条 · 阶段义务](条文补录501.lean#L132) · [第 9 条 · 义务](行为规范001.lean#L246) · [第 10 条 · 明示途径核对](条文补录2701.lean#L77) · [第 11 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 13 条 · 期限余量](数值规则.lean#L182) · [第 14 条 · 分句条件义务](条文补录601.lean#L209) · [第 16 条 · 分句条件义务](条文补录601.lean#L222) · [17](衢州市市区电动自行车管理规定.lean#L11) · [第 18 条 · 条件义务](条文补录401.lean#L353) · [第 19 条 · 条件义务](条文补录401.lean#L366) · [第 20 条 · 年满周岁](条文补录101.lean#L166) · [第 21 条 · 分项义务](条文补录301.lean#L417) · [第 22 条 · 义务](行为规范001.lean#L250) · [第 23 条 · 鼓励事项](条文补录1501.lean#L292) · [第 24 条 · 禁止行为](条文补录001.lean#L665) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L52) · [28](衢州市市区电动自行车管理规定.lean#L27) · [第 29 条 · 任一情形](条文补录001.lean#L684) · [第 30 条 · 任一情形](条文补录001.lean#L700) · [第 31 条 · 罚款区间](条文补录001.lean#L716) · [第 33 条 · 条件许可行为](条文补录901.lean#L90) · [第 34 条 · 责任转致核对](条文补录3301.lean#L138) |
+| [衢州市文明行为促进条例](原文/衢州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215b0772155d0) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L442) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 5 条 · 村居委员会职责](条文补录701.lean#L144) · [第 6 条 · 办理程度核对](条文补录2501.lean#L117) · [第 8 条 · 义务](行为规范001.lean#L257) · [第 9 条 · 分项义务](条文补录301.lean#L458) · [第 10 条 · 分项义务](条文补录301.lean#L484) · [第 11 条 · 分项义务](条文补录301.lean#L506) · [第 12 条 · 分项义务](条文补录301.lean#L528) · [第 13 条 · 分项义务](条文补录301.lean#L547) · [第 15 条 · 规定要求核对](条文补录1401.lean#L104) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [18](衢州市文明行为促进条例.lean#L11) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 23 条 · 鼓励事项](条文补录1501.lean#L306) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 26 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 27 条 · 加强工作](条文补录1701.lean#L116) · [第 28 条 · 义务](行为规范001.lean#L261) · [第 29 条 · 并列三项任务](条文补录1101.lean#L195) · [第 30 条 · 推进职责核对](条文补录2801.lean#L117) · [第 31 条 · 明示途径核对](条文补录2701.lean#L90) · [第 32 条 · 义务](行为规范001.lean#L265) · [33](衢州市文明行为促进条例.lean#L28) · [第 34 条 · 分句条件义务](条文补录601.lean#L235) · [第 37 条 · 法律法规转致](条文补录1001.lean#L52) · [第 38 条 · 责令事项核对](条文补录2601.lean#L26) · [第 39 条 · 罚款区间](条文补录001.lean#L729) · [第 41 条 · 罚款区间](条文补录001.lean#L742) · [第 42 条 · 罚款区间](数值规则.lean#L198) · [第 43 条 · 罚款区间](条文补录001.lean#L756) · [第 44 条 · 罚款区间](条文补录001.lean#L769) · [第 45 条 · 罚款区间](条文补录001.lean#L783) · [第 46 条 · 罚款区间](条文补录001.lean#L796) · [第 47 条 · 罚款区间](条文补录001.lean#L809) · [第 48 条 · 制定编制主体](条文补录2201.lean#L51) · [第 49 条 · 履职行为处分核对](条文补录3401.lean#L40) |
+| [衢州市残疾人社会服务条例](原文/衢州市残疾人社会服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01949253f434286e) | 29 | [第 2 条 · 地域和事项](条文补录301.lean#L566) · [4](衢州市残疾人社会服务条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L272) · [第 7 条 · 分句条件义务](条文补录601.lean#L248) · [第 8 条 · 支持事项](条文补录1501.lean#L320) · [第 9 条 · 周期办理](条文补录1201.lean#L143) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 11 条 · 周期办理](条文补录1201.lean#L156) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 13 条 · 会同办理](条文补录1201.lean#L169) · [第 14 条 · 鼓励事项](条文补录1501.lean#L334) · [第 15 条 · 会同办理](条文补录1201.lean#L182) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 17 条 · 并列行为核对](条文补录2301.lean#L26) · [18](衢州市残疾人社会服务条例.lean#L35) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 20 条 · 乡镇和街道职责](条文补录701.lean#L157) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 23 条 · 会同办理](条文补录1201.lean#L195) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 26 条 · 明示途径核对](条文补录2701.lean#L103) · [第 27 条 · 义务](行为规范001.lean#L276) · [第 28 条 · 罚款区间](数值规则.lean#L211) · [第 29 条 · 施行日](条文补录001.lean#L822) |
+| [衢州市海绵城市建设管理条例](原文/衢州市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101931a9397073958) | 33 | [第 2 条 · 地域和事项](条文补录301.lean#L583) · [第 3 条 · 原则适用核对](条文补录3801.lean#L68) · [第 4 条 · 加强工作](条文补录1701.lean#L129) · [第 5 条 · 职责分工事项](条文补录801.lean#L176) · [第 6 条 · 并列两项任务](条文补录1101.lean#L208) · [第 8 条 · 阶段义务](条文补录501.lean#L145) · [第 9 条 · 义务](行为规范001.lean#L283) · [第 10 条 · 义务](行为规范001.lean#L287) · [第 11 条 · 分项义务](条文补录301.lean#L601) · [第 13 条 · 清单义务适用](条文补录2001.lean#L41) · [14](衢州市海绵城市建设管理条例.lean#L11) · [15](衢州市海绵城市建设管理条例.lean#L35) · [第 16 条 · 分句条件义务](条文补录601.lean#L287) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 18 条 · 义务](行为规范001.lean#L291) · [第 19 条 · 阶段义务](条文补录501.lean#L158) · [第 20 条 · 条件义务](条文补录401.lean#L379) · [第 21 条 · 阶段禁止](条文补录501.lean#L171) · [第 22 条 · 并列行动分别核对](条文补录6001.lean#L55) · [第 24 条 · 并列两项任务](条文补录1101.lean#L221) · [第 25 条 · 会同办理](条文补录1201.lean#L208) · [第 26 条 · 义务](行为规范001.lean#L295) · [第 27 条 · 并列两项任务](条文补录1101.lean#L234) · [第 28 条 · 义务](行为规范001.lean#L299) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 32 条 · 法律法规转致](条文补录1001.lean#L65) · [第 33 条 · 施行日](条文补录001.lean#L835) |
+| [衢州市烟花爆竹经营燃放管理规定](原文/衢州市烟花爆竹经营燃放管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215b0bdee1fc8) | 24 | [第 3 条 · 职责分工事项](条文补录801.lean#L191) · [4](衢州市烟花爆竹经营燃放管理规定.lean#L11) · [第 6 条 · 普遍禁止](条文补录701.lean#L170) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L313) · [第 8 条 · 义务](行为规范001.lean#L306) · [第 9 条 · 义务](行为规范001.lean#L310) · [12](衢州市烟花爆竹经营燃放管理规定.lean#L33) · [第 14 条 · 责任转致核对](条文补录3301.lean#L152) · [第 15 条 · 罚款区间](条文补录001.lean#L848) · [第 16 条 · 罚款区间](条文补录001.lean#L861) · [第 17 条 · 罚款区间](数值规则.lean#L224) · [第 18 条 · 罚款区间](条文补录001.lean#L876) · [第 19 条 · 罚款区间](条文补录001.lean#L889) · [第 20 条 · 罚款区间](条文补录001.lean#L902) |
+| [衢州市物业管理条例](原文/衢州市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dce0c9aed3c1b) | 59 | [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 4 条 · 加强工作](条文补录1701.lean#L142) · [第 8 条 · 义务](行为规范001.lean#L317) · [第 9 条 · 并列原则核对](条文补录1401.lean#L130) · [第 10 条 · 日数余量](条文补录001.lean#L916) · [第 11 条 · 日数余量](条文补录001.lean#L932) · [第 12 条 · 公示公开要求](条文补录2401.lean#L63) · [第 13 条 · 分句条件义务](条文补录601.lean#L326) · [第 14 条 · 条件义务](条文补录401.lean#L392) · [第 15 条 · 公示公开要求](条文补录2401.lean#L76) · [第 16 条 · 期限余量](数值规则.lean#L237) · [第 18 条 · 分项义务](条文补录301.lean#L621) · [第 19 条 · 禁止行为](条文补录001.lean#L953) · [第 20 条 · 日数余量](条文补录001.lean#L975) · [第 21 条 · 条件义务](条文补录401.lean#L405) · [第 22 条 · 可选办理方式](条文补录3101.lean#L82) · [第 23 条 · 数量上限](条文补录101.lean#L177) · [第 24 条 · 条件义务](条文补录401.lean#L418) · [第 25 条 · 义务](行为规范001.lean#L321) · [第 26 条 · 阶段禁止](条文补录501.lean#L184) · [第 27 条 · 公示公开要求](条文补录2401.lean#L89) · [第 28 条 · 义务](行为规范001.lean#L325) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L27) · [30](衢州市物业管理条例.lean#L11) · [第 32 条 · 条件义务](条文补录401.lean#L431) · [第 33 条 · 会同办理](条文补录1201.lean#L221) · [第 34 条 · 日数余量](条文补录001.lean#L991) · [35](衢州市物业管理条例.lean#L45) · [第 36 条 · 义务](行为规范001.lean#L329) · [第 37 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 38 条 · 条件义务](条文补录401.lean#L444) · [第 39 条 · 决定审批主体](条文补录2201.lean#L64) · [第 40 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 41 条 · 条件许可行为](条文补录901.lean#L103) · [第 42 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 43 条 · 业主参与及过半同意](条文补录201.lean#L29) · [第 44 条 · 条件禁止](条文补录401.lean#L457) · [第 45 条 · 主体许可行为](条文补录901.lean#L116) · [第 47 条 · 分句条件义务](条文补录601.lean#L352) · [第 48 条 · 分项禁止](条文补录301.lean#L647) · [第 49 条 · 及时办理](条文补录1201.lean#L234) · [第 50 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 51 条 · 分句条件义务](条文补录601.lean#L365) · [第 52 条 · 责任转致核对](条文补录3301.lean#L166) · [第 53 条 · 罚款区间](条文补录001.lean#L1004) · [第 54 条 · 罚款区间](条文补录001.lean#L1017) · [第 55 条 · 罚款区间](条文补录001.lean#L1030) · [第 56 条 · 罚款区间](条文补录001.lean#L1045) · [第 57 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 58 条 · 义务](行为规范001.lean#L333) |
 | [衢州市电梯安全条例](原文/衢州市电梯安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01683bef7f0809a5) | 27 | [第 3 条 · 乡镇和街道职责](条文补录701.lean#L183) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 义务](行为规范001.lean#L340) · [第 6 条 · 义务](行为规范001.lean#L344) · [第 7 条 · 鼓励事项](条文补录1501.lean#L348) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 9 条 · 规定要求核对](条文补录1401.lean#L143) · [第 10 条 · 罚款区间](条文补录001.lean#L1058) · [第 11 条 · 数量下限](条文补录101.lean#L194) · [第 13 条 · 分句条件义务](条文补录601.lean#L378) · [第 14 条 · 列举情形之一](条文补录301.lean#L680) · [第 16 条 · 日数余量](条文补录001.lean#L1076) · [第 17 条 · 条件义务](条文补录401.lean#L470) · [第 18 条 · 分项禁止](条文补录301.lean#L699) · [19](衢州市电梯安全条例.lean#L11) · [第 20 条 · 日数余量](条文补录001.lean#L1103) · [第 21 条 · 列举情形之一](条文补录301.lean#L725) · [第 23 条 · 条件义务](条文补录401.lean#L483) · [第 24 条 · 并列三项任务](条文补录1101.lean#L247) · [第 25 条 · 责任转致核对](条文补录3301.lean#L180) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L68) |
-| [衢州市城乡网格化服务管理条例](原文/衢州市城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101709a828a5b2a9b) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L297) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 分项义务](条文补录301.lean#L315) · [第 6 条 · 村居委员会职责](条文补录701.lean#L92) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 14 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 16 条 · 周期办理](条文补录1201.lean#L104) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L117) · [第 20 条 · 分句条件义务](条文补录601.lean#L144) · [第 21 条 · 义务](行为规范001.lean#L187) · [第 22 条 · 义务](行为规范001.lean#L191) · [第 23 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 24 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 25 条 · 任一情形](条文补录001.lean#L313) |
-| [衢州市城市市容和环境卫生管理条例](原文/衢州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215b03f291fbe) | 34 | [第 2 条 · 地域和事项](条文补录301.lean#L337) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [第 5 条 · 鼓励事项](条文补录1501.lean#L222) · [第 6 条 · 决定审批主体](条文补录2201.lean#L38) · [第 7 条 · 罚款区间](条文补录001.lean#L329) · [第 8 条 · 罚款区间](条文补录001.lean#L344) · [第 9 条 · 罚款区间](条文补录001.lean#L358) · [第 10 条 · 罚款区间](条文补录001.lean#L373) · [第 11 条 · 罚款区间](条文补录001.lean#L388) · [第 12 条 · 罚款区间](条文补录001.lean#L403) · [第 13 条 · 罚款区间](条文补录001.lean#L417) · [第 14 条 · 罚款区间](条文补录001.lean#L432) · [第 15 条 · 罚款区间](条文补录001.lean#L446) · [第 17 条 · 罚款区间](条文补录001.lean#L462) · [第 18 条 · 罚款区间](条文补录001.lean#L478) · [第 19 条 · 罚款区间](条文补录001.lean#L496) · [第 20 条 · 罚款区间](数值规则.lean#L117) · [第 21 条 · 禁止行为](条文补录001.lean#L510) · [第 22 条 · 层级履行核对](条文补录4701.lean#L148) · [第 23 条 · 义务](行为规范001.lean#L198) · [第 24 条 · 罚款区间](条文补录001.lean#L527) · [第 26 条 · 罚款上限](条文补录101.lean#L122) · [第 28 条 · 罚款区间](条文补录001.lean#L544) · [第 29 条 · 罚款区间](条文补录001.lean#L564) · [第 30 条 · 罚款区间](条文补录001.lean#L580) · [第 31 条 · 罚款区间](条文补录001.lean#L595) · [第 32 条 · 责任转致核对](条文补录3301.lean#L82) |
-| [衢州市城市绿化条例](原文/衢州市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6165a6ae016168bb8283008b) | 20 | [第 2 条 · 另有规定转致核对](条文补录3301.lean#L96) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 鼓励事项](条文补录1501.lean#L236) · [第 6 条 · 分句条件义务](条文补录601.lean#L157) · [第 7 条 · 标准规范核对](条文补录1401.lean#L78) · [第 8 条 · 条件义务](条文补录401.lean#L288) · [第 9 条 · 阶段义务](条文补录501.lean#L93) · [第 10 条 · 规定要求核对](条文补录1401.lean#L91) · [第 11 条 · 条件义务](条文补录401.lean#L301) · [第 12 条 · 条件下的义务与禁止](条文补录601.lean#L170) · [第 13 条 · 罚款区间](数值规则.lean#L131) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 16 条 · 列举情形之一](条文补录301.lean#L353) · [第 17 条 · 义务](行为规范001.lean#L205) · [第 20 条 · 施行日](条文补录001.lean#L611) |
-| [衢州市居家养老服务条例](原文/衢州市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc0b134d11aa4) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L378) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 8 条 · 清单义务适用](条文补录2001.lean#L27) · [第 9 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 11 条 · 阶段义务](条文补录501.lean#L106) · [第 12 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 14 条 · 鼓励事项](条文补录1501.lean#L250) · [第 16 条 · 分句条件义务](条文补录601.lean#L196) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 18 条 · 阶段义务](条文补录501.lean#L119) · [第 19 条 · 主体许可行为](条文补录901.lean#L77) · [第 20 条 · 数量下限](条文补录101.lean#L134) · [第 21 条 · 并列义务](条文补录401.lean#L314) · [第 23 条 · 条件义务](条文补录401.lean#L327) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 27 条 · 义务](行为规范001.lean#L212) · [第 29 条 · 义务](行为规范001.lean#L216) · [第 30 条 · 条件义务](条文补录401.lean#L340) · [第 32 条 · 鼓励事项](条文补录1501.lean#L264) · [第 34 条 · 层级履行核对](条文补录4701.lean#L163) · [第 36 条 · 义务](行为规范001.lean#L220) · [第 37 条 · 义务](行为规范001.lean#L224) · [第 38 条 · 义务](行为规范001.lean#L228) · [第 39 条 · 会同办理](条文补录1201.lean#L130) · [第 40 条 · 责任转致核对](条文补录3301.lean#L110) · [第 41 条 · 罚款区间](条文补录001.lean#L624) · [第 42 条 · 罚款区间](数值规则.lean#L155) · [第 43 条 · 罚款区间](条文补录001.lean#L637) · [第 44 条 · 倍数罚款](条文补录101.lean#L152) |
-| [衢州市工业固体废物管理若干规定](原文/衢州市工业固体废物管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215ab6fb81f58) | 17 | [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 加强工作](条文补录1701.lean#L103) · [第 6 条 · 直接负责事项](条文补录801.lean#L161) · [第 7 条 · 层级履行核对](条文补录4701.lean#L178) · [第 8 条 · 鼓励事项](条文补录1501.lean#L278) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 10 条 · 义务](行为规范001.lean#L235) · [第 11 条 · 罚款区间](数值规则.lean#L168) · [第 13 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 14 条 · 罚款区间](条文补录001.lean#L650) · [第 16 条 · 责任转致核对](条文补录3301.lean#L124) |
-| [衢州市市区电动自行车管理规定](原文/衢州市市区电动自行车管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215ab9897557e) | 36 | [第 4 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 5 条 · 分项义务](条文补录301.lean#L395) · [第 7 条 · 义务](行为规范001.lean#L242) · [第 8 条 · 阶段义务](条文补录501.lean#L132) · [第 9 条 · 义务](行为规范001.lean#L246) · [第 10 条 · 明示途径核对](条文补录2701.lean#L77) · [第 11 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 13 条 · 期限余量](数值规则.lean#L182) · [第 14 条 · 分句条件义务](条文补录601.lean#L209) · [第 16 条 · 分句条件义务](条文补录601.lean#L222) · [第 18 条 · 条件义务](条文补录401.lean#L353) · [第 19 条 · 条件义务](条文补录401.lean#L366) · [第 20 条 · 年满周岁](条文补录101.lean#L166) · [第 21 条 · 分项义务](条文补录301.lean#L417) · [第 22 条 · 义务](行为规范001.lean#L250) · [第 23 条 · 鼓励事项](条文补录1501.lean#L292) · [第 24 条 · 禁止行为](条文补录001.lean#L665) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 29 条 · 任一情形](条文补录001.lean#L684) · [第 30 条 · 任一情形](条文补录001.lean#L700) · [第 31 条 · 罚款区间](条文补录001.lean#L716) · [第 33 条 · 条件许可行为](条文补录901.lean#L90) · [第 34 条 · 责任转致核对](条文补录3301.lean#L138) |
-| [衢州市文明行为促进条例](原文/衢州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215b0772155d0) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L442) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 5 条 · 村居委员会职责](条文补录701.lean#L144) · [第 6 条 · 办理程度核对](条文补录2501.lean#L117) · [第 8 条 · 义务](行为规范001.lean#L257) · [第 9 条 · 分项义务](条文补录301.lean#L458) · [第 10 条 · 分项义务](条文补录301.lean#L484) · [第 11 条 · 分项义务](条文补录301.lean#L506) · [第 12 条 · 分项义务](条文补录301.lean#L528) · [第 13 条 · 分项义务](条文补录301.lean#L547) · [第 15 条 · 规定要求核对](条文补录1401.lean#L104) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 23 条 · 鼓励事项](条文补录1501.lean#L306) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 26 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 27 条 · 加强工作](条文补录1701.lean#L116) · [第 28 条 · 义务](行为规范001.lean#L261) · [第 29 条 · 并列三项任务](条文补录1101.lean#L195) · [第 30 条 · 推进职责核对](条文补录2801.lean#L117) · [第 31 条 · 明示途径核对](条文补录2701.lean#L90) · [第 32 条 · 义务](行为规范001.lean#L265) · [第 34 条 · 分句条件义务](条文补录601.lean#L235) · [第 37 条 · 法律法规转致](条文补录1001.lean#L52) · [第 38 条 · 责令事项核对](条文补录2601.lean#L26) · [第 39 条 · 罚款区间](条文补录001.lean#L729) · [第 41 条 · 罚款区间](条文补录001.lean#L742) · [第 42 条 · 罚款区间](数值规则.lean#L198) · [第 43 条 · 罚款区间](条文补录001.lean#L756) · [第 44 条 · 罚款区间](条文补录001.lean#L769) · [第 45 条 · 罚款区间](条文补录001.lean#L783) · [第 46 条 · 罚款区间](条文补录001.lean#L796) · [第 47 条 · 罚款区间](条文补录001.lean#L809) · [第 48 条 · 制定编制主体](条文补录2201.lean#L51) · [第 49 条 · 履职行为处分核对](条文补录3401.lean#L40) |
-| [衢州市残疾人社会服务条例](原文/衢州市残疾人社会服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01949253f434286e) | 29 | [第 2 条 · 地域和事项](条文补录301.lean#L566) · [第 6 条 · 义务](行为规范001.lean#L272) · [第 7 条 · 分句条件义务](条文补录601.lean#L248) · [第 8 条 · 支持事项](条文补录1501.lean#L320) · [第 9 条 · 周期办理](条文补录1201.lean#L143) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 11 条 · 周期办理](条文补录1201.lean#L156) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 13 条 · 会同办理](条文补录1201.lean#L169) · [第 14 条 · 鼓励事项](条文补录1501.lean#L334) · [第 15 条 · 会同办理](条文补录1201.lean#L182) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 17 条 · 并列行为核对](条文补录2301.lean#L26) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 20 条 · 乡镇和街道职责](条文补录701.lean#L157) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 23 条 · 会同办理](条文补录1201.lean#L195) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 26 条 · 明示途径核对](条文补录2701.lean#L103) · [第 27 条 · 义务](行为规范001.lean#L276) · [第 28 条 · 罚款区间](数值规则.lean#L211) · [第 29 条 · 施行日](条文补录001.lean#L822) |
-| [衢州市海绵城市建设管理条例](原文/衢州市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101931a9397073958) | 33 | [第 2 条 · 地域和事项](条文补录301.lean#L583) · [第 3 条 · 原则适用核对](条文补录3801.lean#L68) · [第 4 条 · 加强工作](条文补录1701.lean#L129) · [第 5 条 · 职责分工事项](条文补录801.lean#L176) · [第 6 条 · 并列两项任务](条文补录1101.lean#L208) · [第 8 条 · 阶段义务](条文补录501.lean#L145) · [第 9 条 · 义务](行为规范001.lean#L283) · [第 10 条 · 义务](行为规范001.lean#L287) · [第 11 条 · 分项义务](条文补录301.lean#L601) · [第 13 条 · 清单义务适用](条文补录2001.lean#L41) · [第 16 条 · 分句条件义务](条文补录601.lean#L287) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 18 条 · 义务](行为规范001.lean#L291) · [第 19 条 · 阶段义务](条文补录501.lean#L158) · [第 20 条 · 条件义务](条文补录401.lean#L379) · [第 21 条 · 阶段禁止](条文补录501.lean#L171) · [第 22 条 · 并列行动分别核对](条文补录6001.lean#L55) · [第 24 条 · 并列两项任务](条文补录1101.lean#L221) · [第 25 条 · 会同办理](条文补录1201.lean#L208) · [第 26 条 · 义务](行为规范001.lean#L295) · [第 27 条 · 并列两项任务](条文补录1101.lean#L234) · [第 28 条 · 义务](行为规范001.lean#L299) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 32 条 · 法律法规转致](条文补录1001.lean#L65) · [第 33 条 · 施行日](条文补录001.lean#L835) |
-| [衢州市烟花爆竹经营燃放管理规定](原文/衢州市烟花爆竹经营燃放管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a215b0bdee1fc8) | 24 | [第 3 条 · 职责分工事项](条文补录801.lean#L191) · [第 6 条 · 普遍禁止](条文补录701.lean#L170) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L313) · [第 8 条 · 义务](行为规范001.lean#L306) · [第 9 条 · 义务](行为规范001.lean#L310) · [第 14 条 · 责任转致核对](条文补录3301.lean#L152) · [第 15 条 · 罚款区间](条文补录001.lean#L848) · [第 16 条 · 罚款区间](条文补录001.lean#L861) · [第 17 条 · 罚款区间](数值规则.lean#L224) · [第 18 条 · 罚款区间](条文补录001.lean#L876) · [第 19 条 · 罚款区间](条文补录001.lean#L889) · [第 20 条 · 罚款区间](条文补录001.lean#L902) |
-| [衢州市物业管理条例](原文/衢州市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dce0c9aed3c1b) | 59 | [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 4 条 · 加强工作](条文补录1701.lean#L142) · [第 8 条 · 义务](行为规范001.lean#L317) · [第 9 条 · 并列原则核对](条文补录1401.lean#L130) · [第 10 条 · 日数余量](条文补录001.lean#L916) · [第 11 条 · 日数余量](条文补录001.lean#L932) · [第 12 条 · 公示公开要求](条文补录2401.lean#L63) · [第 13 条 · 分句条件义务](条文补录601.lean#L326) · [第 14 条 · 条件义务](条文补录401.lean#L392) · [第 15 条 · 公示公开要求](条文补录2401.lean#L76) · [第 16 条 · 期限余量](数值规则.lean#L237) · [第 18 条 · 分项义务](条文补录301.lean#L621) · [第 19 条 · 禁止行为](条文补录001.lean#L953) · [第 20 条 · 日数余量](条文补录001.lean#L975) · [第 21 条 · 条件义务](条文补录401.lean#L405) · [第 22 条 · 可选办理方式](条文补录3101.lean#L82) · [第 23 条 · 数量上限](条文补录101.lean#L177) · [第 24 条 · 条件义务](条文补录401.lean#L418) · [第 25 条 · 义务](行为规范001.lean#L321) · [第 26 条 · 阶段禁止](条文补录501.lean#L184) · [第 27 条 · 公示公开要求](条文补录2401.lean#L89) · [第 28 条 · 义务](行为规范001.lean#L325) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 32 条 · 条件义务](条文补录401.lean#L431) · [第 33 条 · 会同办理](条文补录1201.lean#L221) · [第 34 条 · 日数余量](条文补录001.lean#L991) · [第 36 条 · 义务](行为规范001.lean#L329) · [第 37 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 38 条 · 条件义务](条文补录401.lean#L444) · [第 39 条 · 决定审批主体](条文补录2201.lean#L64) · [第 40 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 41 条 · 条件许可行为](条文补录901.lean#L103) · [第 42 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 43 条 · 业主参与及过半同意](条文补录201.lean#L29) · [第 44 条 · 条件禁止](条文补录401.lean#L457) · [第 45 条 · 主体许可行为](条文补录901.lean#L116) · [第 47 条 · 分句条件义务](条文补录601.lean#L352) · [第 48 条 · 分项禁止](条文补录301.lean#L647) · [第 49 条 · 及时办理](条文补录1201.lean#L234) · [第 50 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 51 条 · 分句条件义务](条文补录601.lean#L365) · [第 52 条 · 责任转致核对](条文补录3301.lean#L166) · [第 53 条 · 罚款区间](条文补录001.lean#L1004) · [第 54 条 · 罚款区间](条文补录001.lean#L1017) · [第 55 条 · 罚款区间](条文补录001.lean#L1030) · [第 56 条 · 罚款区间](条文补录001.lean#L1045) · [第 57 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 58 条 · 义务](行为规范001.lean#L333) |
-| [衢州市矛盾纠纷预防和多元化解条例](原文/衢州市矛盾纠纷预防和多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b92032ded4b5e) | 39 | [第 2 条 · 地域和事项](条文补录301.lean#L747) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 6 条 · 义务](行为规范001.lean#L351) · [第 7 条 · 并列三项任务](条文补录1101.lean#L260) · [第 8 条 · 加强工作](条文补录1701.lean#L155) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 14 条 · 义务](行为规范001.lean#L355) · [第 15 条 · 义务](行为规范001.lean#L359) · [第 16 条 · 条件义务](条文补录401.lean#L496) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 22 条 · 支持职责核对](条文补录2801.lean#L130) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 24 条 · 主体许可行为](条文补录901.lean#L129) · [第 25 条 · 分句条件义务](条文补录601.lean#L391) · [第 26 条 · 分句条件义务](条文补录601.lean#L404) · [第 27 条 · 分句条件义务](条文补录601.lean#L417) · [第 28 条 · 及时办理](条文补录1201.lean#L247) · [第 29 条 · 期限余量](数值规则.lean#L253) · [第 30 条 · 及时办理](条文补录1201.lean#L260) · [第 31 条 · 义务](行为规范001.lean#L363) · [第 32 条 · 并列两项任务](条文补录1101.lean#L273) · [第 33 条 · 义务](行为规范001.lean#L367) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 35 条 · 义务](行为规范001.lean#L371) · [第 36 条 · 任一情形](条文补录001.lean#L1116) · [第 37 条 · 责任转致核对](条文补录3301.lean#L194) · [第 39 条 · 施行日](条文补录001.lean#L1133) |
-| [衢州市碳账户建设和应用条例](原文/衢州市碳账户建设和应用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bdab5f004762f) | 38 | [第 2 条 · 地域和事项](条文补录301.lean#L764) · [第 3 条 · 原则适用核对](条文补录3801.lean#L82) · [第 4 条 · 加强工作](条文补录1701.lean#L168) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 6 条 · 标准规范核对](条文补录1401.lean#L156) · [第 7 条 · 规定要求核对](条文补录1401.lean#L169) · [第 8 条 · 并列四项任务](条文补录1101.lean#L286) · [第 11 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 12 条 · 义务](行为规范001.lean#L378) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L273) · [第 18 条 · 义务](行为规范001.lean#L382) · [第 19 条 · 并列三项任务](条文补录1101.lean#L299) · [第 20 条 · 义务](行为规范001.lean#L386) · [第 21 条 · 义务](行为规范001.lean#L390) · [第 25 条 · 并列行为核对](条文补录2301.lean#L40) · [第 26 条 · 支持事项](条文补录1501.lean#L362) · [第 29 条 · 义务](行为规范001.lean#L394) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 32 条 · 并列两项任务](条文补录1101.lean#L312) · [第 33 条 · 责任转致核对](条文补录3301.lean#L208) · [第 34 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 36 条 · 罚款区间](条文补录001.lean#L1146) · [第 37 条 · 罚款区间](条文补录001.lean#L1159) · [38](施行日期.lean#L1) |
-| [衢州市科创平台高质量发展条例](原文/衢州市科创平台高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01948c183f1a6e7e) | 36 | [第 2 条 · 地域和事项](条文补录301.lean#L781) · [第 3 条 · 统筹推进职责核对](条文补录2801.lean#L143) · [第 4 条 · 办理依据核对](条文补录3801.lean#L96) · [第 6 条 · 层级履行核对](条文补录4701.lean#L193) · [第 7 条 · 义务](行为规范001.lean#L401) · [第 8 条 · 义务](行为规范001.lean#L405) · [第 9 条 · 许可条件与依据](条文补录2101.lean#L38) · [第 11 条 · 阶段义务](条文补录501.lean#L197) · [第 12 条 · 义务](行为规范001.lean#L409) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L430) · [第 16 条 · 支持事项](条文补录1501.lean#L376) · [第 18 条 · 数量下限](条文补录101.lean#L206) · [第 19 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 20 条 · 比例下限](条文补录101.lean#L218) · [第 21 条 · 条件许可行为](条文补录901.lean#L142) · [第 22 条 · 并列三项任务](条文补录1101.lean#L325) · [第 23 条 · 会同办理](条文补录1201.lean#L286) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 25 条 · 职责分工事项](条文补录801.lean#L236) · [第 26 条 · 健全或完善事项](条文补录1601.lean#L129) · [第 27 条 · 推动职责核对](条文补录2801.lean#L156) · [第 28 条 · 鼓励事项](条文补录1501.lean#L390) · [第 29 条 · 条件义务](条文补录401.lean#L509) · [第 30 条 · 职责分工事项](条文补录801.lean#L251) · [第 31 条 · 义务](行为规范001.lean#L413) · [第 32 条 · 会同办理](条文补录1201.lean#L299) · [第 33 条 · 义务](行为规范001.lean#L417) · [第 34 条 · 层级履行核对](条文补录4701.lean#L208) · [第 36 条 · 施行日](条文补录001.lean#L1172) |
-| [衢州市职业教育校企合作促进条例](原文/衢州市职业教育校企合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f7ab018601d1f16c2049) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L798) · [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 分项义务](条文补录301.lean#L815) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 7 条 · 义务](行为规范001.lean#L424) · [第 9 条 · 主体许可行为](条文补录901.lean#L155) · [第 10 条 · 义务](行为规范001.lean#L428) · [第 11 条 · 义务](行为规范001.lean#L432) · [第 12 条 · 义务](行为规范001.lean#L436) · [第 13 条 · 并列义务](条文补录401.lean#L522) · [第 14 条 · 义务](行为规范001.lean#L440) · [第 15 条 · 制定文件](条文补录1601.lean#L142) · [第 16 条 · 并列两项任务](条文补录1101.lean#L338) · [第 17 条 · 条件许可行为](条文补录901.lean#L168) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 21 条 · 责任转致核对](条文补录3301.lean#L222) · [第 22 条 · 施行日](条文补录001.lean#L1185) |
-| [衢州市餐厨垃圾管理条例](原文/衢州市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215ab447b556f) | 21 | [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L57) · [第 4 条 · 直接负责事项](条文补录801.lean#L281) · [第 5 条 · 直接负责事项](条文补录801.lean#L296) · [第 6 条 · 义务](行为规范001.lean#L447) · [第 7 条 · 义务](行为规范001.lean#L451) · [第 8 条 · 义务](行为规范001.lean#L455) · [第 9 条 · 义务](行为规范001.lean#L459) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L443) · [第 11 条 · 罚款区间](条文补录001.lean#L1198) · [第 12 条 · 提前量](条文补录101.lean#L235) · [第 13 条 · 罚款区间](条文补录001.lean#L1212) · [第 14 条 · 罚款区间](条文补录001.lean#L1231) · [第 15 条 · 罚款区间](条文补录001.lean#L1254) · [第 16 条 · 罚款区间](条文补录001.lean#L1275) · [第 17 条 · 罚款区间](条文补录001.lean#L1294) · [第 18 条 · 罚款区间](数值规则.lean#L267) · [第 19 条 · 责任转致核对](条文补录3301.lean#L236) · [第 20 条 · 履职行为处分核对](条文补录3401.lean#L96) |
+| [衢州市矛盾纠纷预防和多元化解条例](原文/衢州市矛盾纠纷预防和多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b92032ded4b5e) | 39 | [第 2 条 · 地域和事项](条文补录301.lean#L747) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 6 条 · 义务](行为规范001.lean#L351) · [第 7 条 · 并列三项任务](条文补录1101.lean#L260) · [第 8 条 · 加强工作](条文补录1701.lean#L155) · [11](衢州市矛盾纠纷预防和多元化解条例.lean#L11) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 14 条 · 义务](行为规范001.lean#L355) · [第 15 条 · 义务](行为规范001.lean#L359) · [第 16 条 · 条件义务](条文补录401.lean#L496) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L222) · [21](衢州市矛盾纠纷预防和多元化解条例.lean#L26) · [第 22 条 · 支持职责核对](条文补录2801.lean#L130) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 24 条 · 主体许可行为](条文补录901.lean#L129) · [第 25 条 · 分句条件义务](条文补录601.lean#L391) · [第 26 条 · 分句条件义务](条文补录601.lean#L404) · [第 27 条 · 分句条件义务](条文补录601.lean#L417) · [第 28 条 · 及时办理](条文补录1201.lean#L247) · [第 29 条 · 期限余量](数值规则.lean#L253) · [第 30 条 · 及时办理](条文补录1201.lean#L260) · [第 31 条 · 义务](行为规范001.lean#L363) · [第 32 条 · 并列两项任务](条文补录1101.lean#L273) · [第 33 条 · 义务](行为规范001.lean#L367) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 35 条 · 义务](行为规范001.lean#L371) · [第 36 条 · 任一情形](条文补录001.lean#L1116) · [第 37 条 · 责任转致核对](条文补录3301.lean#L194) · [第 39 条 · 施行日](条文补录001.lean#L1133) |
+| [衢州市碳账户建设和应用条例](原文/衢州市碳账户建设和应用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bdab5f004762f) | 38 | [第 2 条 · 地域和事项](条文补录301.lean#L764) · [第 3 条 · 原则适用核对](条文补录3801.lean#L82) · [第 4 条 · 加强工作](条文补录1701.lean#L168) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 6 条 · 标准规范核对](条文补录1401.lean#L156) · [第 7 条 · 规定要求核对](条文补录1401.lean#L169) · [第 8 条 · 并列四项任务](条文补录1101.lean#L286) · [第 11 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 12 条 · 义务](行为规范001.lean#L378) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L116) · [14](衢州市碳账户建设和应用条例.lean#L11) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L273) · [第 18 条 · 义务](行为规范001.lean#L382) · [第 19 条 · 并列三项任务](条文补录1101.lean#L299) · [第 20 条 · 义务](行为规范001.lean#L386) · [第 21 条 · 义务](行为规范001.lean#L390) · [22](衢州市碳账户建设和应用条例.lean#L30) · [第 25 条 · 并列行为核对](条文补录2301.lean#L40) · [第 26 条 · 支持事项](条文补录1501.lean#L362) · [第 29 条 · 义务](行为规范001.lean#L394) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 32 条 · 并列两项任务](条文补录1101.lean#L312) · [第 33 条 · 责任转致核对](条文补录3301.lean#L208) · [第 34 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 36 条 · 罚款区间](条文补录001.lean#L1146) · [第 37 条 · 罚款区间](条文补录001.lean#L1159) · [38](施行日期.lean#L1) |
+| [衢州市科创平台高质量发展条例](原文/衢州市科创平台高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01948c183f1a6e7e) | 36 | [第 2 条 · 地域和事项](条文补录301.lean#L781) · [第 3 条 · 统筹推进职责核对](条文补录2801.lean#L143) · [第 4 条 · 办理依据核对](条文补录3801.lean#L96) · [第 6 条 · 层级履行核对](条文补录4701.lean#L193) · [第 7 条 · 义务](行为规范001.lean#L401) · [第 8 条 · 义务](行为规范001.lean#L405) · [第 9 条 · 许可条件与依据](条文补录2101.lean#L38) · [10](衢州市科创平台高质量发展条例.lean#L11) · [第 11 条 · 阶段义务](条文补录501.lean#L197) · [第 12 条 · 义务](行为规范001.lean#L409) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L430) · [第 16 条 · 支持事项](条文补录1501.lean#L376) · [第 18 条 · 数量下限](条文补录101.lean#L206) · [第 19 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 20 条 · 比例下限](条文补录101.lean#L218) · [第 21 条 · 条件许可行为](条文补录901.lean#L142) · [第 22 条 · 并列三项任务](条文补录1101.lean#L325) · [第 23 条 · 会同办理](条文补录1201.lean#L286) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 25 条 · 职责分工事项](条文补录801.lean#L236) · [第 26 条 · 健全或完善事项](条文补录1601.lean#L129) · [第 27 条 · 推动职责核对](条文补录2801.lean#L156) · [第 28 条 · 鼓励事项](条文补录1501.lean#L390) · [第 29 条 · 条件义务](条文补录401.lean#L509) · [第 30 条 · 职责分工事项](条文补录801.lean#L251) · [第 31 条 · 义务](行为规范001.lean#L413) · [第 32 条 · 会同办理](条文补录1201.lean#L299) · [第 33 条 · 义务](行为规范001.lean#L417) · [第 34 条 · 层级履行核对](条文补录4701.lean#L208) · [35](衢州市科创平台高质量发展条例.lean#L30) · [第 36 条 · 施行日](条文补录001.lean#L1172) |
+| [衢州市职业教育校企合作促进条例](原文/衢州市职业教育校企合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f7ab018601d1f16c2049) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L798) · [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 分项义务](条文补录301.lean#L815) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 7 条 · 义务](行为规范001.lean#L424) · [第 9 条 · 主体许可行为](条文补录901.lean#L155) · [第 10 条 · 义务](行为规范001.lean#L428) · [第 11 条 · 义务](行为规范001.lean#L432) · [第 12 条 · 义务](行为规范001.lean#L436) · [第 13 条 · 并列义务](条文补录401.lean#L522) · [第 14 条 · 义务](行为规范001.lean#L440) · [第 15 条 · 制定文件](条文补录1601.lean#L142) · [第 16 条 · 并列两项任务](条文补录1101.lean#L338) · [第 17 条 · 条件许可行为](条文补录901.lean#L168) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L391) · [19](衢州市职业教育校企合作促进条例.lean#L11) · [20](衢州市职业教育校企合作促进条例.lean#L44) · [第 21 条 · 责任转致核对](条文补录3301.lean#L222) · [第 22 条 · 施行日](条文补录001.lean#L1185) |
+| [衢州市餐厨垃圾管理条例](原文/衢州市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215ab447b556f) | 21 | [2](衢州市餐厨垃圾管理条例.lean#L11) · [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L57) · [第 4 条 · 直接负责事项](条文补录801.lean#L281) · [第 5 条 · 直接负责事项](条文补录801.lean#L296) · [第 6 条 · 义务](行为规范001.lean#L447) · [第 7 条 · 义务](行为规范001.lean#L451) · [第 8 条 · 义务](行为规范001.lean#L455) · [第 9 条 · 义务](行为规范001.lean#L459) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L443) · [第 11 条 · 罚款区间](条文补录001.lean#L1198) · [第 12 条 · 提前量](条文补录101.lean#L235) · [第 13 条 · 罚款区间](条文补录001.lean#L1212) · [第 14 条 · 罚款区间](条文补录001.lean#L1231) · [第 15 条 · 罚款区间](条文补录001.lean#L1254) · [第 16 条 · 罚款区间](条文补录001.lean#L1275) · [第 17 条 · 罚款区间](条文补录001.lean#L1294) · [第 18 条 · 罚款区间](数值规则.lean#L267) · [第 19 条 · 责任转致核对](条文补录3301.lean#L236) · [第 20 条 · 履职行为处分核对](条文补录3401.lean#L96) |

@@ -74,6 +74,8 @@ import action_qualifiers
 import stated_procedure
 import policy_terms
 import assigned_offices
+import office_options
+import action_records
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -212,6 +214,10 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in action_records.KINDS:
+        return action_records
+    if kind in office_options.KINDS:
+        return office_options
     if kind in assigned_offices.KINDS:
         return assigned_offices
     if kind in policy_terms.KINDS:
@@ -376,7 +382,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices):
+        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'
