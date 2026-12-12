@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **16 件**。其中 14 件合计 **523 条**，2 件条数待核。已开始 3 件，含 27 条规则和 1 条施行日。
+候选 **16 件**。其中 14 件合计 **523 条**，2 件条数待核。已开始 11 件，含 43 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -41,6 +41,494 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [伊犁哈萨克自治州各民族交往交流交融促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cec8d60225d7e)
+
+索引公布日 2023-12-13，施行日 2024-01-01。
+
+> 第七条　县级以上人民政府文化和旅游、民族宗教事务、发展和改革等部门应当加强对旅游产业发展的规划、服务和监管，指导旅游企业、旅游景区（点）、旅游民宿挖掘自治州人文资源和文化底蕴，开发彰显铸牢中华民族共同体意识的旅游精品线路、旅游演艺项目、旅游特色产品。
+> 鼓励各类景区（点）对县级以上民族团结进步模范个人出台门票减免优惠政策。
+
+[第 7 条 · 景区门票减免优惠政策的鼓励对象 · 查看 Lean 形式化](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景区门票减免优惠政策的鼓励对象。该款鼓励景区对县级以上民族团结进步模范个人出台门票减免优惠政策。授予层级用是否达到县级表示。 -/
+def article7TicketPolicyTarget (individual unityProgressModel countyLevelOrAbove : Prop) : Prop :=
+  individual ∧ unityProgressModel ∧ countyLevelOrAbove
+
+theorem article7_belowCountyLevel
+    {individual awarded countyLevelOrAbove : Prop}
+    (belowCounty : ¬ countyLevelOrAbove) :
+    ¬ article7TicketPolicyTarget individual awarded countyLevelOrAbove :=
+  fun h => belowCounty h.2.2
+
+example : article7TicketPolicyTarget True True True := by
+  unfold article7TicketPolicyTarget
+  decide
+
+example : ¬ article7TicketPolicyTarget True True False := by
+  unfold article7TicketPolicyTarget
+  decide
+```
+
+</details>
+
+> 第十一条　各级人民政府应当将铸牢中华民族共同体意识教育纳入国民教育、干部教育和社会教育体系，广泛组织开展宣传教育和实践活动。
+
+[第 11 条 · 各级人民政府的共同体意识教育工作 · 查看 Lean 形式化](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 各级人民政府的共同体意识教育工作。各级人民政府须将相关教育纳入国民教育、干部教育和社会教育体系，并广泛组织宣传教育和实践活动。 -/
+def article11EducationRequirements
+    (nationalEducation cadreEducation socialEducation publicity practicalActivities : Prop) : Prop :=
+  nationalEducation ∧ cadreEducation ∧ socialEducation ∧ publicity ∧ practicalActivities
+
+theorem article11_missingSocialEducation
+    {national cadre social publicity practice : Prop}
+    (missing : ¬ social) :
+    ¬ article11EducationRequirements national cadre social publicity practice :=
+  fun h => missing h.2.2.1
+
+example : article11EducationRequirements True True True True True := by
+  unfold article11EducationRequirements
+  decide
+
+example : ¬ article11EducationRequirements True True False True True := by
+  unfold article11EducationRequirements
+  decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州新疆黑蜂遗传资源保护条例](https://flk.npc.gov.cn/detail?id=ff808181809ca44801809cd0e6e501b6)
+
+索引公布日 2022-04-25，施行日 2022-05-01。
+
+> 第六条　自治州人民政府对新疆黑蜂遗传资源保护工作实行统一领导和组织协调；尼勒克县人民政府负责保护区的建设与管理。新疆黑蜂遗传资源保护经费应当列入本级财政预算。
+
+[第 6 条 · 行政职责与本级财政预算 · 查看 Lean 形式化](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政职责与本级财政预算。自治州人民政府统一领导和组织协调，尼勒克县人民政府负责保护区建设与管理，所需保护经费列入本级财政预算。 -/
+def administrativeAndBudgetDutiesComplete
+    (prefectureLeads prefectureCoordinates countyBuilds countyManages budgeted : Bool) : Bool :=
+  prefectureLeads && prefectureCoordinates && countyBuilds && countyManages && budgeted
+
+theorem budget_missing_after_roles_fulfilled :
+    administrativeAndBudgetDutiesComplete true true true true false = false := by decide
+
+example : administrativeAndBudgetDutiesComplete true true true true true = true := by decide
+example : administrativeAndBudgetDutiesComplete true true false true true = false := by decide
+```
+
+</details>
+
+> 第二十六条　违反本条例规定，擅自移动或者破坏保护区区碑、界碑、界桩和标识的，由尼勒克县农业农村主管部门责令改正，处一百元以上五千元以下罚款。
+
+[第 26 条 · 擅自移动或者破坏保护区标识的行政罚款 · 查看 Lean 形式化](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 擅自移动或者破坏保护区标识的行政罚款。就该条列举的保护区标记，擅自移动或破坏触发由尼勒克县农业农村主管部门责令改正并处一百元以上五千元以下罚款。模型只判定行为是否落入该条及金额范围。 -/
+def signFineAllowed (listedMarker unauthorized moved damaged : Bool) (yuan : Nat) : Prop :=
+  listedMarker = true ∧ unauthorized = true ∧ (moved = true ∨ damaged = true) ∧
+  100 ≤ yuan ∧ yuan ≤ 5000
+
+theorem sign_fine_includes_both_boundaries :
+    signFineAllowed true true true false 100 ∧ signFineAllowed true true true false 5000 := by
+  unfold signFineAllowed
+  decide
+
+example : signFineAllowed true true false true 400 := by unfold signFineAllowed; decide
+example : ¬ signFineAllowed true true true false 5001 := by unfold signFineAllowed; decide
+example : ¬ signFineAllowed true false true false 100 := by unfold signFineAllowed; decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州渔业资源保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f8201699a3d47d868ba)
+
+索引公布日 2019-03-18，施行日 2019-04-01。
+
+> 第八条　自治州人民政府、塔城地区、阿勒泰地区行署与沿大中型河流、河道型水库两岸的县市人民政府，有关县市人民政府与沿岸乡镇人民政府应当建立层级渔业资源保护责任制，实施责任管理。
+> 有关乡镇人民政府应当与沿岸村民委员会、街道社区、住户居民建立渔业资源保护网格化管理机制，推动全民参与共同保护。
+> 县级以上渔业行政部门应当设立举报电话，建立举报制度，接到群众举报及时调查处理。
+
+[第 8 条 · 县级以上渔业行政部门的举报处理 · 查看 Lean 形式化](伊犁哈萨克自治州渔业资源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级以上渔业行政部门的举报处理。应当设立举报电话、建立举报制度，并在接到群众举报时及时调查处理。 -/
+def reportHandlingComplies (hotline system received handledPromptly : Bool) : Bool :=
+  hotline && system && (!received || handledPromptly)
+
+theorem reportHandlingComplies_iff (hotline system received handledPromptly : Bool) :
+    reportHandlingComplies hotline system received handledPromptly = true ↔
+      hotline = true ∧ system = true ∧ (received = true → handledPromptly = true) := by
+  cases hotline <;> cases system <;> cases received <;> cases handledPromptly <;> decide
+
+example : reportHandlingComplies true true false false = true := by decide
+example : reportHandlingComplies true true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　征用、征收渔业养殖基地、水池（塘），应当依法办理征用、征收和补偿手续。
+
+[第 25 条 · 征用或征收养殖场所的手续 · 查看 Lean 形式化](伊犁哈萨克自治州渔业资源保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 征用或征收养殖场所的手续。征用或征收渔业养殖基地、水池（塘）时，应当依法办理相应征用或征收手续及补偿手续。 -/
+inductive TakingKind
+  | requisition
+  | expropriation
+
+def takingProcedureComplies (kind : TakingKind)
+    (requisitionHandled expropriationHandled compensationHandled : Bool) : Bool :=
+  compensationHandled && (match kind with
+    | .requisition => requisitionHandled
+    | .expropriation => expropriationHandled)
+
+theorem takingProcedureComplies_iff (kind : TakingKind)
+    (requisitionHandled expropriationHandled compensationHandled : Bool) :
+    takingProcedureComplies kind requisitionHandled expropriationHandled compensationHandled = true ↔
+      compensationHandled = true ∧ (match kind with
+        | .requisition => requisitionHandled = true
+        | .expropriation => expropriationHandled = true) := by
+  cases kind <;> cases requisitionHandled <;> cases expropriationHandled <;>
+    cases compensationHandled <;> decide
+
+example : takingProcedureComplies .requisition true false true = true := by decide
+example : takingProcedureComplies .expropriation true false true = false := by decide
+example : takingProcedureComplies .expropriation false true false = false := by decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州绿化管理条例](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172fe334a8d206c)
+
+索引公布日 2020-06-19，施行日 2020-07-01。
+
+> 第十六条　建设工程附属绿化工程应当与主体工程同时规划、同时设计，并按照批准的设计方案建设。
+> 附属绿化工程竣工后，建设单位应当按照规定的养护期进行养护，养护期满后向绿化养护管理责任单位办理移交手续。
+
+[第 16 条 · 第十六条附属绿化工程建设与移交 · 查看 Lean 形式化](伊犁哈萨克自治州绿化管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十六条附属绿化工程建设与移交。同时规划、同时设计及按批准方案建设分别检查；竣工之后检查规定养护是否完成，养护期满后检查是否移交给责任单位。 -/
+def ancillaryGreeningRequirements
+    (plannedTogether designedTogether builtAsApproved completed prescribedMaintenance
+      maintenancePeriodExpired handedOverToResponsibleUnit : Prop) : Prop :=
+  plannedTogether ∧ designedTogether ∧ builtAsApproved ∧
+    (completed → prescribedMaintenance ∧
+      (maintenancePeriodExpired → handedOverToResponsibleUnit))
+
+theorem handoverRequiredAfterMaintenancePeriod
+    {planned designed approved completed maintained expired handedOver : Prop}
+    (requirements :
+      ancillaryGreeningRequirements planned designed approved completed maintained expired handedOver)
+    (constructionCompleted : completed) (periodExpired : expired) : handedOver :=
+  (requirements.2.2.2 constructionCompleted).2 periodExpired
+
+example : ancillaryGreeningRequirements True True True True True False False := by
+  unfold ancillaryGreeningRequirements
+  decide
+
+example : ¬ ancillaryGreeningRequirements True True True True True True False := by
+  unfold ancillaryGreeningRequirements
+  decide
+```
+
+</details>
+
+> 第二十六条　因工程建设或者其他特殊原因确需临时使用城乡绿地的，应当依法办理临时用地手续。
+> 临时用地单位和个人应当按照范围和期限用地。临时使用期满后，应当清理现场，限期恢复绿地。
+
+[第 26 条 · 第二十六条临时用地手续、使用范围和期限与期满恢复 · 查看 Lean 形式化](伊犁哈萨克自治州绿化管理条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十六条临时用地手续、使用范围和期限与期满恢复。工程建设或其他特殊原因确需临时使用城乡绿地时应依法办理临时用地手续，临时用地者应遵守范围与期限，并在期满后清理现场及限期恢复。 -/
+def temporaryGreenspaceRequirements
+    (necessaryForQualifyingReason usingTemporaryLand permitsProcessed withinScope withinTerm
+      termExpired siteCleared restoredByDeadline : Prop) : Prop :=
+  (necessaryForQualifyingReason → permitsProcessed) ∧
+    (usingTemporaryLand → withinScope ∧ withinTerm ∧
+      (termExpired → siteCleared ∧ restoredByDeadline))
+
+theorem expirationRequiresCleanupAndRestoration
+    {necessary usingLand permits scope term expired cleared restored : Prop}
+    (requirements :
+      temporaryGreenspaceRequirements necessary usingLand permits scope term expired cleared restored)
+    (temporaryUser : usingLand) (periodExpired : expired) : cleared ∧ restored :=
+  (requirements.2 temporaryUser).2.2 periodExpired
+
+example : temporaryGreenspaceRequirements True True True True True False False False := by
+  unfold temporaryGreenspaceRequirements
+  decide
+
+example : ¬ temporaryGreenspaceRequirements True True True True True True True False := by
+  unfold temporaryGreenspaceRequirements
+  decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州野生果林资源保护条例](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c13e186383341)
+
+索引公布日 2023-11-08，施行日 2023-12-01。
+
+> 第十二条　县（市）人民政府林业和草原主管部门应当会同乡（镇）人民政府、村民委员会，与林地、草原承包经营权人、使用权人协商，在野生果林集中连片分布区域建立野生果林保护点（小区）。
+> 保护点（小区）由县（市）人民政府审核，报自治州人民政府或者地区行署批准后向社会公布。
+
+[第 12 条 · 野生果林保护点（小区）的公布程序 · 查看 Lean 形式化](伊犁哈萨克自治州野生果林资源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 野生果林保护点（小区）的公布程序。保护点（小区）须经县（市）人民政府审核，再经自治州人民政府或者地区行署批准后向社会公布。以批准已经发生表示公布前的批准条件。 -/
+def publicationConditions
+    (countyReviewed prefectureApproved prefecturalOfficeApproved : Bool) : Prop :=
+  countyReviewed = true ∧ (prefectureApproved = true ∨ prefecturalOfficeApproved = true)
+
+theorem prefecturalOfficeApprovalSatisfiesPublicationCondition
+    (prefectureApproved : Bool) :
+    publicationConditions true prefectureApproved true :=
+  ⟨rfl, Or.inr rfl⟩
+
+example : publicationConditions true true false := by
+  unfold publicationConditions
+  decide
+
+example : ¬ publicationConditions false true false := by
+  unfold publicationConditions
+  decide
+
+example : ¬ publicationConditions true false false := by
+  unfold publicationConditions
+  decide
+```
+
+</details>
+
+> 第十四条　保护点（小区）内原有林地、草原承包经营权人、使用权人应当与野生果林所在地乡（镇）人民政府或者村民委员会签订保护责任书，明确野生果林保护责任；原有的林地、草原承包经营权人、使用权人确有必要迁出的，保护点（小区）所在地县（市）人民政府应当予以妥善安置。
+
+[第 14 条 · 保护点（小区）内原有权利人的安置 · 查看 Lean 形式化](伊犁哈萨克自治州野生果林资源保护条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护点（小区）内原有权利人的安置。保护点（小区）内原有林地、草原承包经营权人或者使用权人确有必要迁出时，所在地县（市）人民政府应当妥善安置。 -/
+def resettlementDuty
+    (insideProtectionSite existingContractRight existingUseRight relocationNecessary : Bool) : Prop :=
+  insideProtectionSite = true ∧
+    (existingContractRight = true ∨ existingUseRight = true) ∧ relocationNecessary = true
+
+theorem existingUseRightCanTriggerResettlementDuty :
+    resettlementDuty true false true true :=
+  ⟨rfl, Or.inr rfl, rfl⟩
+
+example : resettlementDuty true true false true := by
+  unfold resettlementDuty
+  decide
+
+example : ¬ resettlementDuty true true false false := by
+  unfold resettlementDuty
+  decide
+
+example : ¬ resettlementDuty false false true true := by
+  unfold resettlementDuty
+  decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192fb94c151743b)
+
+索引公布日 2024-11-01，施行日 2024-12-01。
+
+> 第四条　自治州人民政府，塔城、阿勒泰地区行政公署，县（市）人民政府应当将饮用水水源保护纳入国民经济和社会发展规划，并与水安全规划、国土空间规划、生态环境保护规划等相衔接，建立饮用水水源保护机制以及饮用水水源保护目标责任制和考核评价制度，饮用水水源保护所需经费纳入本级财政预算。
+> 乡（镇）人民政府、街道办事处应当依法做好本辖区内饮用水水源保护工作，并指导村民委员会、居民委员会协助做好饮用水水源保护。
+
+[第 4 条 · 第一款的规划衔接和财政预算事项 · 查看 Lean 形式化](伊犁哈萨克自治州饮用水水源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的规划衔接和财政预算事项。条文列举的政府及行政公署应将饮用水水源保护纳入发展规划、与列明的相关规划相衔接，并将所需经费纳入本级财政预算。 -/
+def sourcePlanningBudgetSatisfied (coveredAuthority inDevelopmentPlan
+    alignsWithWaterPlan alignsWithSpatialPlan alignsWithEcologyPlan inBudget : Bool) : Bool :=
+  !coveredAuthority ||
+    (inDevelopmentPlan && alignsWithWaterPlan && alignsWithSpatialPlan &&
+      alignsWithEcologyPlan && inBudget)
+
+theorem planningAloneDoesNotSatisfyBudget
+    (development water spatial ecology : Bool) :
+    sourcePlanningBudgetSatisfied true development water spatial ecology false = false := by
+  simp [sourcePlanningBudgetSatisfied]
+
+example : sourcePlanningBudgetSatisfied true true true true true true = true := by decide
+example : sourcePlanningBudgetSatisfied true true true true false true = false := by decide
+```
+
+</details>
+
+> 第十八条　县级以上人民政府应当建立饮用水水源生态保护补偿机制，对按照规定或者约定开展饮用水水源生态保护而造成损失的单位和个人，依法予以补偿。
+
+[第 18 条 · 依法补偿的对象条件 · 查看 Lean 形式化](伊犁哈萨克自治州饮用水水源保护条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法补偿的对象条件。单位和个人按规定或约定开展饮用水水源生态保护并因此遭受损失时，由县级以上人民政府依法予以补偿。 -/
+def sourceProtectionCompensationApplies (underRules underAgreement resultingLoss : Bool) : Bool :=
+  (underRules || underAgreement) && resultingLoss
+
+theorem agreementSatisfiesBasisWithLoss (underRules resultingLoss : Bool) :
+    sourceProtectionCompensationApplies underRules true resultingLoss = resultingLoss := by
+  simp [sourceProtectionCompensationApplies]
+
+example : sourceProtectionCompensationApplies true false true = true := by decide
+example : sourceProtectionCompensationApplies false true false = false := by decide
+```
+
+</details>
+
+### [伊犁河谷生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff80818182257d3201823348a1131a48)
+
+索引公布日 2022-07-16，施行日 2022-07-16。
+
+> 第九条　自治州、河谷内县（市）人民政府、兵团四师（可克达拉市人民政府）应当将河谷生态环境保护纳入国土空间规划、国民经济和社会发展规划。
+> 自治州人民政府生态环境保护主管部门会同有关部门，根据国家、自治区生态环境保护规划的要求，编制河谷生态环境保护规划，报同级人民政府批准并公布实施。河谷生态环境保护规划应当与其他各类规划相衔接 。
+> 河谷生态环境保护规划一经批准，不得擅自修改；确需修改的，应当报原审批机关批准。
+
+[第 9 条 · 已批准的河谷生态环境保护规划修改 · 查看 Lean 形式化](伊犁河谷生态环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已批准的河谷生态环境保护规划修改。规划一经批准，不得擅自修改，确需修改的应报原审批机关批准。 -/
+def Article9RevisionAllowed (genuineNeed approvedByOriginalAuthority : Bool) : Prop :=
+  genuineNeed = true ∧ approvedByOriginalAuthority = true
+
+theorem article9_revision_requires_original_approval (genuineNeed : Bool) :
+    ¬ Article9RevisionAllowed genuineNeed false := by
+  intro h
+  cases h.2
+
+example : Article9RevisionAllowed true true := by unfold Article9RevisionAllowed; decide
+example : ¬ Article9RevisionAllowed true false := by unfold Article9RevisionAllowed; decide
+example : ¬ Article9RevisionAllowed false true := by unfold Article9RevisionAllowed; decide
+```
+
+</details>
+
+> 第五十四条　旅游景区（景点）应当公布主管部门核定的最大承载量，制定和实施旅游流量控制方案，接待游客不得超过核定的最大承载量。
+
+[第 54 条 · 旅游景区（景点）承载量管理 · 查看 Lean 形式化](伊犁河谷生态环境保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 旅游景区（景点）承载量管理。景区公布主管部门核定的最大承载量，制定并实施旅游流量控制方案，游客接待量不得超过核定上限。 -/
+def Article54Compliant (publishedLimit planDrawnUp planImplemented : Bool)
+    (visitors approvedCapacity : Nat) : Prop :=
+  publishedLimit = true ∧ planDrawnUp = true ∧ planImplemented = true ∧
+  visitors ≤ approvedCapacity
+
+theorem article54_excess_visitors_violate_limit (visitors approvedCapacity : Nat)
+    (hExceeds : approvedCapacity < visitors) :
+    ¬ Article54Compliant true true true visitors approvedCapacity := by
+  intro h
+  exact (Nat.not_lt_of_ge h.2.2.2) hExceeds
+
+example : Article54Compliant true true true 100 100 := by unfold Article54Compliant; decide
+example : ¬ Article54Compliant true true true 101 100 := by unfold Article54Compliant; decide
+example : ¬ Article54Compliant true true false 99 100 := by unfold Article54Compliant; decide
+```
+
+</details>
+
+### [库鲁斯台草原生态保护条例](https://flk.npc.gov.cn/detail?id=ff8081818793d85201879e4f5f4c68f3)
+
+索引公布日 2022-12-24，施行日 2022-12-24。
+
+> 第六条　塔城地区林业和草原主管部门会同有关部门编制库鲁斯台草原保护、建设、利用规划，报地区行署批准实施。
+> 库鲁斯台草原保护、建设、利用规划应当包括草原保护、建设、利用的长期目标、近期目标和措施，草原功能分区和各项建设的总体部署，各项专业规划等。
+
+[第 6 条 · 第一款 · 查看 Lean 形式化](库鲁斯台草原生态保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。地区林业和草原主管部门会同有关部门编制规划，报地区行署批准实施。 -/
+def planningProcedure (forestryDepartmentPrepared relevantDepartmentsParticipated
+    administrationApproved : Bool) : Bool :=
+  forestryDepartmentPrepared && relevantDepartmentsParticipated && administrationApproved
+
+theorem planningRequiresApproval (f d a : Bool)
+    (compliant : planningProcedure f d a = true) : a = true := by
+  cases a <;> simp_all [planningProcedure]
+
+example : planningProcedure true true true = true := by decide
+example : planningProcedure true true false = false := by decide
+example : planningProcedure true false true = false := by decide
+```
+
+</details>
+
+> 第七条　塔城地区行署、库鲁斯台草原所在地的县（市）人民政府应当建立库鲁斯台草原保护的资金投入与保障机制，并列入本级财政预算。
+
+[第 7 条 · 全条 · 查看 Lean 形式化](库鲁斯台草原生态保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。塔城地区行署和草原所在地县（市）政府应当建立保护资金投入与保障机制并列入本级财政预算。 -/
+def protectionFundingCompliant (regionalAdministration localCountyOrCityGovernment
+    establishedMechanism includedInOwnBudget : Bool) : Bool :=
+  !(regionalAdministration || localCountyOrCityGovernment) ||
+    (establishedMechanism && includedInOwnBudget)
+
+theorem mechanismAloneInsufficient (r c : Bool) (covered : (r || c) = true) :
+    protectionFundingCompliant r c true false = false := by
+  simp [protectionFundingCompliant, covered]
+
+example : protectionFundingCompliant false true true true = true := by decide
+example : protectionFundingCompliant true false true false = false := by decide
+example : protectionFundingCompliant true false false true = false := by decide
+```
+
+</details>
+
 ### [伊犁哈萨克自治州民宿管理与促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ad11c4c6437)
 
 索引公布日 2024-12-31。
@@ -73,18 +561,18 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [伊犁哈萨克自治州人民代表大会及其常务委员会立法条例](原文/伊犁哈萨克自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196ce67e1fa1908) | 50 | [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 13 条 · 分句条件义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 24 条 · 分句条件义务](条文补录601.lean#L27) · [第 25 条 · 分句条件义务](条文补录601.lean#L40) · [第 33 条 · 条件义务](条文补录401.lean#L15) · [36](伊犁哈萨克自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 38 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 过半数](条文补录101.lean#L41) · [第 42 条 · 及时办理](条文补录1201.lean#L13) · [第 43 条 · 义务](行为规范001.lean#L19) · [第 46 条 · 日数余量](条文补录001.lean#L14) · [第 48 条 · 分句条件义务](条文补录601.lean#L53) |
+| [伊犁哈萨克自治州各民族交往交流交融促进条例](原文/伊犁哈萨克自治州各民族交往交流交融促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cec8d60225d7e) | 19 | [7](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L11) · [11](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L34) |
+| [伊犁哈萨克自治州新疆黑蜂遗传资源保护条例](原文/伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181809ca44801809cd0e6e501b6) | 31 | [6](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L11) · [26](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L26) |
+| [伊犁哈萨克自治州渔业资源保护条例](原文/伊犁哈萨克自治州渔业资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f8201699a3d47d868ba) | 38 | [8](伊犁哈萨克自治州渔业资源保护条例.lean#L11) · [25](伊犁哈萨克自治州渔业资源保护条例.lean#L29) |
+| [伊犁哈萨克自治州绿化管理条例](原文/伊犁哈萨克自治州绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172fe334a8d206c) | 37 | [16](伊犁哈萨克自治州绿化管理条例.lean#L11) · [26](伊犁哈萨克自治州绿化管理条例.lean#L39) |
+| [伊犁哈萨克自治州野生果林资源保护条例](原文/伊犁哈萨克自治州野生果林资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c13e186383341) | 24 | [12](伊犁哈萨克自治州野生果林资源保护条例.lean#L11) · [14](伊犁哈萨克自治州野生果林资源保护条例.lean#L38) |
+| [伊犁哈萨克自治州饮用水水源保护条例](原文/伊犁哈萨克自治州饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192fb94c151743b) | 24 | [4](伊犁哈萨克自治州饮用水水源保护条例.lean#L11) · [18](伊犁哈萨克自治州饮用水水源保护条例.lean#L31) |
+| [伊犁河谷生态环境保护条例](原文/伊犁河谷生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d3201823348a1131a48) | 58 | [9](伊犁河谷生态环境保护条例.lean#L11) · [54](伊犁河谷生态环境保护条例.lean#L30) |
+| [库鲁斯台草原生态保护条例](原文/库鲁斯台草原生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d85201879e4f5f4c68f3) | 23 | [6](库鲁斯台草原生态保护条例.lean#L11) · [7](库鲁斯台草原生态保护条例.lean#L29) |
 | [伊犁哈萨克自治州人民代表大会议事规则](原文/伊犁哈萨克自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301914bb5fafe7eb3) | 62 | [第 6 条 · 比例下限](条文补录101.lean#L57) · [第 12 条 · 过半数](条文补录101.lean#L70) · [第 17 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 条件许可行为](条文补录901.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L28) · [第 35 条 · 条件许可行为](条文补录901.lean#L25) · [第 40 条 · 数量下限](条文补录101.lean#L83) · [第 46 条 · 条件义务](条文补录401.lean#L41) · [第 52 条 · 条件义务](条文补录401.lean#L54) · [第 54 条 · 主体许可行为](条文补录901.lean#L38) · [第 55 条 · 条件义务](条文补录401.lean#L67) · [第 56 条 · 义务](行为规范001.lean#L12) · [第 60 条 · 过半数](条文补录101.lean#L95) · [第 61 条 · 主体权利行使](条文补录901.lean#L51) |
 | [伊犁哈萨克自治州民宿管理与促进条例](原文/伊犁哈萨克自治州民宿管理与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ad11c4c6437) | 26 | [26](施行日期.lean#L1) |
 | [伊犁哈萨克自治州乡村清洁条例](原文/伊犁哈萨克自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc7fb7a821ee) | 41 | — |
 | [伊犁哈萨克自治州伊犁马保护与利用条例](原文/伊犁哈萨克自治州伊犁马保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d410191d6b89173021c) | 27 | — |
 | [伊犁哈萨克自治州全域旅游促进条例](原文/伊犁哈萨克自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cccebae3546b) | 63 | — |
-| [伊犁哈萨克自治州各民族交往交流交融促进条例](原文/伊犁哈萨克自治州各民族交往交流交融促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cec8d60225d7e) | 19 | — |
-| [伊犁哈萨克自治州新疆黑蜂遗传资源保护条例](原文/伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181809ca44801809cd0e6e501b6) | 31 | — |
-| [伊犁哈萨克自治州渔业资源保护条例](原文/伊犁哈萨克自治州渔业资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f8201699a3d47d868ba) | 38 | — |
-| [伊犁哈萨克自治州绿化管理条例](原文/伊犁哈萨克自治州绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172fe334a8d206c) | 37 | — |
-| [伊犁哈萨克自治州野生果林资源保护条例](原文/伊犁哈萨克自治州野生果林资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c13e186383341) | 24 | — |
-| [伊犁哈萨克自治州饮用水水源保护条例](原文/伊犁哈萨克自治州饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192fb94c151743b) | 24 | — |
-| [伊犁河谷生态环境保护条例](原文/伊犁河谷生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d3201823348a1131a48) | 58 | — |
 | [吉木乃县萨吾尔山冰川水资源保护区域管理条例](原文/吉木乃县萨吾尔山冰川水资源保护区域管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1d81e5201558) | 待核 | — |
 | [塔城市河流生态保护条例](原文/塔城市河流生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301860c7f0b3c4c99) | 待核 | — |
-| [库鲁斯台草原生态保护条例](原文/库鲁斯台草原生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d85201879e4f5f4c68f3) | 23 | — |

@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 3 件，含 34 条规则和 2 条施行日。
+候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 7 件，含 42 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -41,6 +41,241 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [克孜勒苏柯尔克孜自治州城市供热管理条例](https://flk.npc.gov.cn/detail?id=ff808181835a53bb01835a5fb29d00da)
+
+索引公布日 2022-08-24，施行日 2022-10-01。
+
+> 第九条　州、县（市）人民政府住房和城乡建设主管部门应当会同有关部门，依据国民经济和社会发展规划、国土空间规划，组织编制本行政区域城市供热专项规划，报本级人民政府批准后组织实施。
+> 经批准的城市供热专项规划，任何单位和个人不得擅自变更；确需变更的，应当依法报原批准机关批准。
+
+[第 9 条 · 经批准的城市供热专项规划变更 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州城市供热管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经批准的城市供热专项规划变更。确需变更已经批准的专项规划时，应依法报原批准机关批准。 -/
+def heatingPlanChange (necessary submittedLawfully originalAuthorityApproved : Bool) :
+    Bool :=
+  necessary && submittedLawfully && originalAuthorityApproved
+
+theorem other_authority_cannot_approve_heating_plan_change (submittedLawfully : Bool) :
+    heatingPlanChange true submittedLawfully false = false := by
+  cases submittedLawfully <;> rfl
+
+example : heatingPlanChange true true true = true := rfl
+example : heatingPlanChange false true true = false := rfl
+```
+
+</details>
+
+> 第三十二条　具备分户控制条件的热用户可以在每年9月15日前申请停热或者恢复用热。供热企业应当办理相应手续，不得设置限制条件拒绝办理停热或者恢复用热手续。
+> 办理停热的热用户应当在供热期开始前向供热企业交纳供热设施运行基础费，供热设施运行基础费不得超过应交纳热费的50％。
+
+[第 32 条 · 停热或恢复申请及停热基础费 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州城市供热管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 停热或恢复申请及停热基础费。具备分户控制条件的热用户可在九月十五日前提出申请。办理停热的，基础费应在供热期开始前交纳，金额不超过应交热费的一半。 -/
+def eligibleHeatingServiceApplication (individualControl : Bool) (month day : Nat) :
+    Bool :=
+  individualControl && (decide (month < 9) || (decide (month = 9) && decide (day < 15)))
+
+def compliantSuspendedHeatingBaseFee (paidBeforeHeatingSeason : Bool)
+    (baseFee requiredHeatingFee : Nat) : Bool :=
+  paidBeforeHeatingSeason && decide (2 * baseFee ≤ requiredHeatingFee)
+
+theorem half_heating_charge_meets_base_fee_cap (baseFee : Nat) :
+    compliantSuspendedHeatingBaseFee true baseFee (2 * baseFee) = true := by
+  simp [compliantSuspendedHeatingBaseFee]
+
+example : eligibleHeatingServiceApplication true 9 14 = true := by decide
+example : eligibleHeatingServiceApplication true 9 15 = false := by decide
+example : compliantSuspendedHeatingBaseFee true 50 100 = true := by decide
+example : compliantSuspendedHeatingBaseFee true 51 100 = false := by decide
+```
+
+</details>
+
+### [克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc9b68d54c7e)
+
+索引公布日 2024-08-13，施行日 2024-08-13。
+
+> 第十三条　社会投资建设的公共停车场、专用停车场，其所有权人可以自行经营管理，也可以委托专业停车场管理单位进行经营管理。
+> 政府投资建设的公共停车场、路内停车泊位应当纳入公共资源交易目录，通过招投标等方式确定经营主体。
+
+[第 13 条 · 政府投资停车设施的经营主体确定 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府投资停车设施的经营主体确定。政府投资建设的公共停车场、路内停车泊位应纳入公共资源交易目录并通过招投标等方式确定经营主体 -/
+inductive ParkingKind where
+  | publicLot | dedicatedLot | onStreet
+  deriving DecidableEq
+
+def publicResourceProcedureApplies (governmentFunded : Bool) (kind : ParkingKind) : Prop :=
+  governmentFunded = true ∧ (kind = .publicLot ∨ kind = .onStreet)
+
+def publicResourceProcedureMet (governmentFunded : Bool) (kind : ParkingKind)
+    (listed operatorSelectedByTransaction : Bool) : Prop :=
+  publicResourceProcedureApplies governmentFunded kind →
+    listed = true ∧ operatorSelectedByTransaction = true
+
+theorem publicParkingNeedsDirectory :
+    ¬ publicResourceProcedureMet true .publicLot false true := by
+  unfold publicResourceProcedureMet publicResourceProcedureApplies
+  decide
+
+example : publicResourceProcedureMet true .onStreet true true := by
+  unfold publicResourceProcedureMet publicResourceProcedureApplies
+  decide
+example : ¬ publicResourceProcedureMet true .onStreet true false := by
+  unfold publicResourceProcedureMet publicResourceProcedureApplies
+  decide
+```
+
+</details>
+
+> 第十四条　机动车停放服务费根据不同停车场的性质和特点，分别实行政府指导价和市场调节价。
+> 实行政府指导价的，由县（市）人民政府发展和改革部门根据定价权限，会同相关部门制定差别化的停车服务收费标准，报本级人民政府批准后公布实施。
+> 实行市场调节价的，由停车场经营者依照价格相关法律、法规，根据市场规律和合理盈利原则确定收费标准，并在醒目位置公示。市场监管部门应当加强监督管理。
+
+[第 14 条 · 政府指导价的收费标准公布实施 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府指导价的收费标准公布实施。政府指导价由县（市）发展和改革部门依定价权限会同相关部门制定差别化标准，经本级政府批准后公布实施 -/
+def guidedRateReady (withinAuthority jointlySetDifferentiatedRate approved : Bool) : Bool :=
+  withinAuthority && jointlySetDifferentiatedRate && approved
+
+theorem guidedRateRequiresApproval (withinAuthority jointlySetDifferentiatedRate : Bool) :
+    guidedRateReady withinAuthority jointlySetDifferentiatedRate false = false := by
+  cases withinAuthority <;> cases jointlySetDifferentiatedRate <;> decide
+
+example : guidedRateReady true true true = true := by decide
+example : guidedRateReady true false true = false := by decide
+```
+
+</details>
+
+### [克孜勒苏柯尔克孜自治州燃气管理条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fae908621e)
+
+索引公布日 2025-10-27，施行日 2025-12-01。
+
+> 第七条　自治州、县（市）人民政府住房和城乡建设主管部门应当会同相关部门，依法编制本行政区域的燃气发展规划，报本级人民政府批准后组织实施，并报上一级人民政府燃气管理部门备案。
+
+[第 7 条 · 发展规划的批准、实施与备案 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 发展规划的批准、实施与备案。以批准与组织实施的事件先后顺序及向上一级燃气管理部门备案的状态核验规划流程。 -/
+def developmentPlanProcedureMet
+    (approvalStep implementationStep : Nat) (filedWithSuperiorGasDepartment : Bool) : Prop :=
+  approvalStep < implementationStep ∧ filedWithSuperiorGasDepartment = true
+
+theorem filingDoesNotCurePrematureImplementation
+    (approvalStep implementationStep : Nat) (premature : implementationStep ≤ approvalStep) :
+    ¬ developmentPlanProcedureMet approvalStep implementationStep true := by
+  intro met
+  exact (Nat.not_lt_of_ge premature) met.1
+
+example : developmentPlanProcedureMet 1 2 true := by
+  unfold developmentPlanProcedureMet
+  decide
+example : ¬ developmentPlanProcedureMet 1 2 false := by
+  unfold developmentPlanProcedureMet
+  decide
+```
+
+</details>
+
+> 第二十条　县（市）人民政府应当建立燃气救助资金，对优抚对象、享受居民最低生活保障待遇的家庭和其他特殊困难群体，可以给予燃气费用补助，具体办法由县（市）人民政府制定。
+
+[第 20 条 · 燃气费用补助的对象范围 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 燃气费用补助的对象范围。以优抚对象、低保家庭和其他特殊困难群体三类之一判断是否属于可以给予费用补助的对象。 -/
+def withinSubsidyRecipientScope
+    (preferentialTreatment minimumLivingAllowance otherSpecialHardship : Bool) : Bool :=
+  preferentialTreatment || minimumLivingAllowance || otherSpecialHardship
+
+theorem otherSpecialHardshipSuffices (preferentialTreatment minimumLivingAllowance : Bool) :
+    withinSubsidyRecipientScope preferentialTreatment minimumLivingAllowance true = true := by
+  simp [withinSubsidyRecipientScope]
+
+example : withinSubsidyRecipientScope false false true = true := by decide
+example : withinSubsidyRecipientScope false false false = false := by decide
+```
+
+</details>
+
+### [克孜勒苏柯尔克孜自治州绿色矿山建设促进条例](https://flk.npc.gov.cn/detail?id=ff808181915044450191bc99f0256f05)
+
+索引公布日 2024-08-13，施行日 2024-08-13。
+
+> 第八条　新建矿山在采矿权出让时应当将相关绿色矿山建设要求和违约责任纳入出让合同，生产矿山在办理采矿权延续、变更手续时，应当明确绿色矿山建设达标时限和要求。
+
+[第 8 条 · 生产矿山采矿权的延续与变更 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 生产矿山采矿权的延续与变更。生产矿山办理采矿权延续或变更时，应明确绿色矿山建设达标时限和要求。 -/
+def productionMineMustSpecifyDeadlineAndRequirements
+    (producingMine renewal change : Bool) : Bool :=
+  producingMine && (renewal || change)
+
+theorem changeAloneTriggersProductionMineDuty (producingMine : Bool) :
+    productionMineMustSpecifyDeadlineAndRequirements producingMine false true = producingMine := by
+  cases producingMine <;> rfl
+
+example : productionMineMustSpecifyDeadlineAndRequirements true true false = true := by decide
+example : productionMineMustSpecifyDeadlineAndRequirements true false false = false := by decide
+```
+
+</details>
+
+> 第十三条　矿山企业应当落实矿山环境生态修复及边开采、边修复等相关要求，执行矿山开发利用、生态修复、环境保护等方案，按照国家、自治区有关规定，足额计提和规范使用矿山地质环境治理恢复基金。
+> 矿山企业应当定期向矿山所在地县级以上自然资源主管部门报告上一年度矿山地质环境治理恢复基金的设立、提取、使用及《矿山地质环境保护与土地复垦方案》执行等情况，并录入全国矿业权人勘查开采信息管理系统。
+
+[第 13 条 · 上一年度情况的报告和录入 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 上一年度情况的报告和录入。矿山企业应定期向矿山所在地县级以上自然资源主管部门报告上一年度基金设立、提取、使用和保护与土地复垦方案执行等情况，并录入全国矿业权人勘查开采信息管理系统。 -/
+def annualReportingComplies
+    (periodicReportToCompetentDepartment fundEstablishmentCovered fundWithdrawalsCovered fundUseCovered
+      planImplementationCovered enteredInNationalSystem : Bool) : Bool :=
+  periodicReportToCompetentDepartment && fundEstablishmentCovered && fundWithdrawalsCovered && fundUseCovered &&
+    planImplementationCovered && enteredInNationalSystem
+
+theorem missingSystemEntryFails
+    (periodicReportToCompetentDepartment fundEstablishmentCovered fundWithdrawalsCovered fundUseCovered
+      planImplementationCovered : Bool) :
+    annualReportingComplies periodicReportToCompetentDepartment fundEstablishmentCovered fundWithdrawalsCovered
+      fundUseCovered planImplementationCovered false = false := by
+  simp [annualReportingComplies]
+
+example : annualReportingComplies true true true true true true = true := by decide
+example : annualReportingComplies true true false true true true = false := by decide
+```
+
+</details>
+
 ### [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c)
 
 索引公布日 2026-06-10。
@@ -73,12 +308,12 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [克孜勒苏柯尔克孜自治州人民代表大会及其常务委员会立法条例](原文/克孜勒苏柯尔克孜自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d24f6ec07758) | 67 | [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 24 条 · 日数余量](条文补录001.lean#L29) · [第 25 条 · 分句条件义务](条文补录601.lean#L14) · [第 32 条 · 条件许可行为](条文补录901.lean#L25) · [35](克孜勒苏柯尔克孜自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 42 条 · 日数余量](条文补录001.lean#L42) · [第 43 条 · 条件义务](条文补录401.lean#L15) · [第 49 条 · 日数余量](条文补录001.lean#L55) · [第 51 条 · 阶段义务](条文补录501.lean#L15) · [第 56 条 · 过半数](条文补录101.lean#L13) · [第 59 条 · 及时办理](条文补录1201.lean#L13) · [第 60 条 · 日数余量](条文补录001.lean#L69) · [第 61 条 · 义务](行为规范001.lean#L12) · [第 62 条 · 条件义务](条文补录401.lean#L28) |
+| [克孜勒苏柯尔克孜自治州城市供热管理条例](原文/克孜勒苏柯尔克孜自治州城市供热管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181835a53bb01835a5fb29d00da) | 40 | [9](克孜勒苏柯尔克孜自治州城市供热管理条例.lean#L11) · [32](克孜勒苏柯尔克孜自治州城市供热管理条例.lean#L28) |
+| [克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例](原文/克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc9b68d54c7e) | 21 | [13](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L11) · [14](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L41) |
+| [克孜勒苏柯尔克孜自治州燃气管理条例](原文/克孜勒苏柯尔克孜自治州燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fae908621e) | 23 | [7](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L11) · [20](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L33) |
+| [克孜勒苏柯尔克孜自治州绿色矿山建设促进条例](原文/克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bc99f0256f05) | 26 | [8](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L11) · [13](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L27) |
 | [克孜勒苏柯尔克孜自治州人民代表大会议事规则](原文/克孜勒苏柯尔克孜自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196d256f30e25c5) | 63 | [第 5 条 · 比例下限](条文补录101.lean#L26) · [第 10 条 · 过半数](条文补录101.lean#L40) · [第 12 条 · 过半数](条文补录101.lean#L54) · [第 14 条 · 过半数](条文补录101.lean#L82) · [第 18 条 · 阶段义务](条文补录501.lean#L28) · [第 19 条 · 分句条件义务](条文补录601.lean#L27) · [第 20 条 · 条件许可行为](条文补录901.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 数量上限](条文补录101.lean#L101) · [第 38 条 · 主体许可行为](条文补录901.lean#L51) · [第 40 条 · 阶段义务](条文补录501.lean#L41) · [第 44 条 · 条件义务](条文补录401.lean#L54) · [第 49 条 · 条件义务](条文补录401.lean#L67) · [第 51 条 · 主体许可行为](条文补录901.lean#L64) · [第 52 条 · 条件义务](条文补录401.lean#L80) · [第 53 条 · 义务](行为规范001.lean#L19) · [第 57 条 · 过半数](条文补录101.lean#L114) · [第 60 条 · 及时办理](条文补录1201.lean#L26) · [第 63 条 · 施行日](条文补录001.lean#L82) |
 | [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](原文/克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c) | 17 | [17](施行日期.lean#L1) |
 | [克孜勒苏柯尔克孜自治州乡村环境治理条例](原文/克孜勒苏柯尔克孜自治州乡村环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176999c0d132cf2) | 41 | — |
-| [克孜勒苏柯尔克孜自治州城市供热管理条例](原文/克孜勒苏柯尔克孜自治州城市供热管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181835a53bb01835a5fb29d00da) | 40 | — |
-| [克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例](原文/克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc9b68d54c7e) | 21 | — |
-| [克孜勒苏柯尔克孜自治州燃气管理条例](原文/克孜勒苏柯尔克孜自治州燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fae908621e) | 23 | — |
-| [克孜勒苏柯尔克孜自治州绿色矿山建设促进条例](原文/克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bc99f0256f05) | 26 | — |
 | [克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例](原文/克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd7d03c602904) | 21 | — |
 | [克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定](原文/克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019402418b392069) | 11 | — |
