@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **210 件**。其中 174 件合计 **7,136 条**，36 件条数待核。已开始 169 件，含 511 条规则和 3 条施行日。
+候选 **210 件**。其中 174 件合计 **7,136 条**，36 件条数待核。已开始 171 件，含 518 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -403,6 +403,55 @@ theorem fundingMeasuresRequireBoth (increase budget : Bool) :
 
 example : fundingMeasures true true = true := rfl
 example : fundingMeasures false true = false := rfl
+```
+
+</details>
+
+### [新疆维吾尔自治区义务植树条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9ccb2ec3514)
+
+索引公布日 2018-09-21，施行日 2018-09-21。
+
+> 第十一条　义务植树栽植的林木、绿地，由林权所有者承担管护。林权所有者可以采取专业管护、招标承包等方式进行管护，实行责任到人，确保达到规定的保存率。承担管护费用确有困难的，可以向县（市）人民政府绿化委员会办事机构提出申请，经其审核同意后，报同级财政部门给予适当补助。
+
+[第 11 条 · 第二款补助申请程序 · 查看 Lean 形式化](新疆维吾尔自治区义务植树条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款补助申请程序。林权所有者承担管护费用确有困难时可申请，经县（市）绿化委员会办事机构审核同意后，报同级财政部门给予适当补助。 -/
+def maySubmitMaintenanceSubsidy (financialDifficulty filed approved : Bool) : Bool :=
+  financialDifficulty && filed && approved
+
+theorem maintenanceSubsidySubmissionRequiresApproval (difficulty filed : Bool) :
+    maySubmitMaintenanceSubsidy difficulty filed false = false := by
+  simp [maySubmitMaintenanceSubsidy]
+
+example : maySubmitMaintenanceSubsidy true true true = true := by decide
+example : maySubmitMaintenanceSubsidy true false true = false := by decide
+```
+
+</details>
+
+> 第十八条　县级以上人民政府绿化委员会对在义务植树活动中成绩显著的单位和个人给予表彰、奖励。未达到年度义务植树考核目标要求的单位和个人，不得申报当年与绿化有关的荣誉称号。
+
+[第 18 条 · 当年绿化荣誉申报限制 · 查看 Lean 形式化](新疆维吾尔自治区义务植树条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 当年绿化荣誉申报限制。单位或个人未达到年度义务植树考核目标要求的，不得申报当年与绿化有关的荣誉称号。 -/
+def greeningHonorApplicationBarred (metAnnualTarget currentYear greeningRelated : Bool) : Bool :=
+  !metAnnualTarget && currentYear && greeningRelated
+
+theorem unbarredCurrentGreeningHonorRequiresTarget (metAnnualTarget : Bool)
+    (unbarred : greeningHonorApplicationBarred metAnnualTarget true true = false) :
+    metAnnualTarget = true := by
+  cases metAnnualTarget <;> simp_all [greeningHonorApplicationBarred]
+
+example : greeningHonorApplicationBarred false true true = true := by decide
+example : greeningHonorApplicationBarred false true false = false := by decide
 ```
 
 </details>
@@ -5854,6 +5903,57 @@ example : ¬ SchoolSupportComplete true true true true true true false := by unf
 
 </details>
 
+### [新疆维吾尔自治区平原天然林保护条例](https://flk.npc.gov.cn/detail?id=ff80808174bf92f1017511c4f97e2b32)
+
+索引公布日 2020-09-19，施行日 2020-09-19。
+
+> 第七条　平原天然林管护单位应当对平原天然林加强管护，落实管护责任。管护单位将平原天然林交由集体、个人管护的，应当与其签订管护协议，并经县级以上人民政府林业和草原行政主管部门批准。
+
+[第 7 条 · 管护协议与行政批准 · 查看 Lean 形式化](新疆维吾尔自治区平原天然林保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管护协议与行政批准。管护单位交由集体或个人管护时须签订协议并获县级以上林业和草原行政主管部门批准。 -/
+def delegationProcedureSatisfied (entrusted signed approved : Bool) : Bool :=
+  !entrusted || (signed && approved)
+
+theorem delegationRequiresAgreementAndApproval (signed approved : Bool) :
+    delegationProcedureSatisfied true signed approved = true ↔
+      signed = true ∧ approved = true := by
+  cases signed <;> cases approved <;> decide
+
+example : delegationProcedureSatisfied true true true = true := by decide
+example : delegationProcedureSatisfied true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　编制平原天然林保护规划时，应当将编制的依据和理由、具体内容、目标及其实施方法等进行公示，征求社会公众和利益相关者的意见；必要时，应当举行听证。
+
+[第 11 条 · 保护规划公示和意见征求 · 查看 Lean 形式化](新疆维吾尔自治区平原天然林保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护规划公示和意见征求。编制规划应公示依据理由、内容、目标及实施方法等，征求公众及利益相关者意见，必要时举行听证。 -/
+def planningConsultationSatisfied
+    (disclosed publicConsulted stakeholdersConsulted hearingNeeded hearingHeld : Bool) : Bool :=
+  disclosed && publicConsulted && stakeholdersConsulted && (!hearingNeeded || hearingHeld)
+
+theorem requiredHearingCompletesConsultation (hearingHeld : Bool) :
+    planningConsultationSatisfied true true true true hearingHeld = true ↔
+      hearingHeld = true := by
+  cases hearingHeld <;> decide
+
+example : planningConsultationSatisfied true true true false false = true := by decide
+example : planningConsultationSatisfied true true false false false = false := by decide
+```
+
+</details>
+
 ### [新疆维吾尔自治区平安建设条例](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c7465f4883e60)
 
 索引公布日 2021-09-28，施行日 2022-01-01。
@@ -9109,6 +9209,7 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区专业技术人员继续教育条例](原文/新疆维吾尔自治区专业技术人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a7b39f4b13302) | 25 | [11](新疆维吾尔自治区专业技术人员继续教育条例.lean#L11) · [17](新疆维吾尔自治区专业技术人员继续教育条例.lean#L30) |
 | [新疆维吾尔自治区专利促进与保护条例](原文/新疆维吾尔自治区专利促进与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a7b39f1fd2ba5) | 46 | [14](新疆维吾尔自治区专利促进与保护条例.lean#L11) · [27](新疆维吾尔自治区专利促进与保护条例.lean#L28) |
 | [新疆维吾尔自治区中医药条例](原文/新疆维吾尔自治区中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018f0a635e3b7038) | 56 | [46](新疆维吾尔自治区中医药条例.lean#L11) · [47](新疆维吾尔自治区中医药条例.lean#L28) |
+| [新疆维吾尔自治区义务植树条例](原文/新疆维吾尔自治区义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9ccb2ec3514) | 23 | [11](新疆维吾尔自治区义务植树条例.lean#L11) · [18](新疆维吾尔自治区义务植树条例.lean#L26) |
 | [新疆维吾尔自治区乡、民族乡、镇人民代表大会工作条例](原文/新疆维吾尔自治区乡、民族乡、镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175c1258fff75cb) | 47 | [14](新疆维吾尔自治区乡、民族乡、镇人民代表大会工作条例.lean#L11) · [22](新疆维吾尔自治区乡、民族乡、镇人民代表大会工作条例.lean#L34) |
 | [新疆维吾尔自治区产品质量监督条例](原文/新疆维吾尔自治区产品质量监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc93017297f1597c115b) | 35 | [9](新疆维吾尔自治区产品质量监督条例.lean#L11) · [11](新疆维吾尔自治区产品质量监督条例.lean#L29) |
 | [新疆维吾尔自治区人口与计划生育条例](原文/新疆维吾尔自治区人口与计划生育条例.md) | [法源](https://wjw.xinjiang.gov.cn/hfpc/zcwj/202206/08522918e7484cdc9813a66a90635d3b.shtml) | 44 | [20](新疆维吾尔自治区人口与计划生育条例.lean#L14) |
@@ -9204,6 +9305,7 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区实施《中华人民共和国防震减灾法》办法](原文/新疆维吾尔自治区实施《中华人民共和国防震减灾法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128261bff689a) | 50 | [4](新疆维吾尔自治区实施《中华人民共和国防震减灾法》办法.lean#L11) · [11](新疆维吾尔自治区实施《中华人民共和国防震减灾法》办法.lean#L34) |
 | [新疆维吾尔自治区实施宪法宣誓制度办法](原文/新疆维吾尔自治区实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf7016787cd0e441c41) | 9 | [2](新疆维吾尔自治区实施宪法宣誓制度办法.lean#L11) · [8](新疆维吾尔自治区实施宪法宣誓制度办法.lean#L48) |
 | [新疆维吾尔自治区家庭教育促进条例](原文/新疆维吾尔自治区家庭教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a158eade396653) | 32 | [5](新疆维吾尔自治区家庭教育促进条例.lean#L11) · [10](新疆维吾尔自治区家庭教育促进条例.lean#L27) |
+| [新疆维吾尔自治区平原天然林保护条例](原文/新疆维吾尔自治区平原天然林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f1017511c4f97e2b32) | 36 | [7](新疆维吾尔自治区平原天然林保护条例.lean#L11) · [11](新疆维吾尔自治区平原天然林保护条例.lean#L27) |
 | [新疆维吾尔自治区平安建设条例](原文/新疆维吾尔自治区平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c7465f4883e60) | 58 | [44](新疆维吾尔自治区平安建设条例.lean#L11) · [55](新疆维吾尔自治区平安建设条例.lean#L26) |
 | [新疆维吾尔自治区建筑市场管理条例](原文/新疆维吾尔自治区建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a7b39e77b16e1) | 44 | [8](新疆维吾尔自治区建筑市场管理条例.lean#L11) · [28](新疆维吾尔自治区建筑市场管理条例.lean#L28) |
 | [新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定](原文/新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6ce997516185) | 5 | [2](新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定.lean#L11) · [3](新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定.lean#L25) |
@@ -9267,15 +9369,14 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区人民代表大会议事规则](原文/新疆维吾尔自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818727bc1701875b21f78325d1) | 62 | [第 6 条 · 比例下限](条文补录101.lean#L37) · [第 11 条 · 过半数](条文补录101.lean#L50) · [第 13 条 · 过半数](条文补录101.lean#L64) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 18 条 · 条件义务](条文补录401.lean#L41) · [第 19 条 · 条件许可行为](条文补录901.lean#L25) · [第 33 条 · 数量上限](条文补录101.lean#L79) · [第 41 条 · 阶段义务](条文补录501.lean#L15) · [第 45 条 · 条件义务](条文补录401.lean#L54) · [第 50 条 · 条件义务](条文补录401.lean#L67) · [第 52 条 · 主体许可行为](条文补录901.lean#L38) · [第 53 条 · 条件义务](条文补录401.lean#L80) · [第 54 条 · 义务](行为规范001.lean#L12) · [第 59 条 · 过半数](条文补录101.lean#L90) |
 | [新疆维吾尔自治区执行中华人民共和国婚姻法的补充规定](原文/新疆维吾尔自治区执行中华人民共和国婚姻法的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d6bb20f612c55) | 11 | [第 4 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L65) |
 | [新疆维吾尔自治区民族团结进步模范区创建条例](原文/新疆维吾尔自治区民族团结进步模范区创建条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178345fe2774b42) | 63 | [第 8 条 · 禁止](行为规范001.lean#L292) · [第 9 条 · 义务](行为规范001.lean#L296) · [第 10 条 · 义务](行为规范001.lean#L300) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 12 条 · 义务](行为规范001.lean#L304) · [第 13 条 · 义务](行为规范001.lean#L308) · [第 14 条 · 义务](行为规范001.lean#L312) · [第 15 条 · 义务](行为规范001.lean#L316) · [第 16 条 · 义务](行为规范001.lean#L320) · [第 17 条 · 义务](行为规范001.lean#L324) · [第 18 条 · 义务](行为规范001.lean#L328) · [第 19 条 · 义务](行为规范001.lean#L332) · [第 20 条 · 义务](行为规范001.lean#L336) · [第 21 条 · 义务](行为规范001.lean#L340) · [第 22 条 · 义务](行为规范001.lean#L344) · [第 23 条 · 义务](行为规范001.lean#L348) · [第 25 条 · 义务](行为规范001.lean#L352) · [第 26 条 · 义务](行为规范001.lean#L356) · [第 27 条 · 直接负责事项](条文补录801.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L360) · [第 35 条 · 义务](行为规范001.lean#L364) · [第 42 条 · 义务](行为规范001.lean#L368) · [第 43 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 44 条 · 义务](行为规范001.lean#L372) · [第 45 条 · 义务](行为规范001.lean#L376) · [第 46 条 · 义务](行为规范001.lean#L380) · [第 47 条 · 全部条件](条文补录001.lean#L40) · [第 48 条 · 全部条件](条文补录001.lean#L65) · [第 49 条 · 条件义务](条文补录401.lean#L93) · [第 54 条 · 义务](行为规范001.lean#L384) · [第 55 条 · 义务](行为规范001.lean#L388) · [第 56 条 · 义务](行为规范001.lean#L392) · [第 57 条 · 义务](行为规范001.lean#L396) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 63 条 · 施行日](条文补录001.lean#L86) |
-| [新疆维吾尔自治区矛盾纠纷多元化解条例](原文/新疆维吾尔自治区矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194a6016b041f5a) | 52 | [第 10 条 · 义务](行为规范001.lean#L403) · [第 12 条 · 并列三项任务](条文补录1101.lean#L39) · [第 13 条 · 义务](行为规范001.lean#L407) · [第 14 条 · 义务](行为规范001.lean#L411) · [第 15 条 · 义务](行为规范001.lean#L415) · [第 16 条 · 义务](行为规范001.lean#L419) · [第 19 条 · 义务](行为规范001.lean#L423) · [第 21 条 · 并列三项任务](条文补录1101.lean#L52) · [第 23 条 · 各级职责](条文补录701.lean#L53) · [第 24 条 · 义务](行为规范001.lean#L427) · [第 25 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 26 条 · 义务](行为规范001.lean#L431) · [第 35 条 · 条件许可行为](条文补录901.lean#L51) · [第 39 条 · 条件义务](条文补录401.lean#L106) · [第 41 条 · 义务](行为规范001.lean#L435) · [第 42 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L439) · [第 44 条 · 义务](行为规范001.lean#L443) · [第 46 条 · 并列四项任务](条文补录1101.lean#L65) · [第 47 条 · 义务](行为规范001.lean#L447) · [第 49 条 · 义务](行为规范001.lean#L451) · [第 52 条 · 施行日](条文补录001.lean#L99) |
-| [新疆维吾尔自治区科技创新条例](原文/新疆维吾尔自治区科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c8dd130ce3a7f) | 68 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 8 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 12 条 · 义务](行为规范001.lean#L27) · [第 13 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 19 条 · 义务](行为规范001.lean#L39) · [第 25 条 · 义务](行为规范001.lean#L43) · [第 26 条 · 义务](行为规范001.lean#L47) · [第 29 条 · 义务](行为规范001.lean#L51) · [第 30 条 · 义务](行为规范001.lean#L55) · [第 31 条 · 义务](行为规范001.lean#L59) · [第 36 条 · 义务](行为规范001.lean#L63) · [第 38 条 · 义务](行为规范001.lean#L67) · [第 39 条 · 义务](行为规范001.lean#L71) · [第 40 条 · 义务](行为规范001.lean#L75) · [第 43 条 · 义务](行为规范001.lean#L79) · [第 45 条 · 义务](行为规范001.lean#L83) · [第 47 条 · 县级以上职责](条文补录701.lean#L66) · [第 51 条 · 义务](行为规范001.lean#L87) · [第 54 条 · 义务](行为规范001.lean#L91) · [第 55 条 · 加强工作](条文补录1701.lean#L12) · [第 56 条 · 县级以上职责](条文补录701.lean#L79) · [第 59 条 · 义务](行为规范001.lean#L95) · [第 60 条 · 支持事项](条文补录1501.lean#L26) · [第 61 条 · 义务](行为规范001.lean#L99) · [第 62 条 · 义务](行为规范001.lean#L103) · [第 63 条 · 义务](行为规范001.lean#L107) · [第 65 条 · 县级以上职责](条文补录701.lean#L92) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L26) |
+| [新疆维吾尔自治区矛盾纠纷多元化解条例](原文/新疆维吾尔自治区矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194a6016b041f5a) | 52 | [第 7 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L403) · [第 12 条 · 并列三项任务](条文补录1101.lean#L39) · [第 13 条 · 义务](行为规范001.lean#L407) · [第 14 条 · 义务](行为规范001.lean#L411) · [第 15 条 · 义务](行为规范001.lean#L415) · [第 16 条 · 义务](行为规范001.lean#L419) · [第 19 条 · 义务](行为规范001.lean#L423) · [第 21 条 · 并列三项任务](条文补录1101.lean#L52) · [第 23 条 · 各级职责](条文补录701.lean#L53) · [第 24 条 · 义务](行为规范001.lean#L427) · [第 25 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 26 条 · 义务](行为规范001.lean#L431) · [第 35 条 · 条件许可行为](条文补录901.lean#L51) · [第 39 条 · 条件义务](条文补录401.lean#L106) · [第 41 条 · 义务](行为规范001.lean#L435) · [第 42 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L439) · [第 44 条 · 义务](行为规范001.lean#L443) · [第 46 条 · 并列四项任务](条文补录1101.lean#L65) · [第 47 条 · 义务](行为规范001.lean#L447) · [第 49 条 · 义务](行为规范001.lean#L451) · [第 52 条 · 施行日](条文补录001.lean#L99) |
+| [新疆维吾尔自治区科技创新条例](原文/新疆维吾尔自治区科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c8dd130ce3a7f) | 68 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 8 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 12 条 · 义务](行为规范001.lean#L27) · [第 13 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 19 条 · 义务](行为规范001.lean#L39) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 25 条 · 义务](行为规范001.lean#L43) · [第 26 条 · 义务](行为规范001.lean#L47) · [第 29 条 · 义务](行为规范001.lean#L51) · [第 30 条 · 义务](行为规范001.lean#L55) · [第 31 条 · 义务](行为规范001.lean#L59) · [第 36 条 · 义务](行为规范001.lean#L63) · [第 38 条 · 义务](行为规范001.lean#L67) · [第 39 条 · 义务](行为规范001.lean#L71) · [第 40 条 · 义务](行为规范001.lean#L75) · [第 43 条 · 义务](行为规范001.lean#L79) · [第 45 条 · 义务](行为规范001.lean#L83) · [第 47 条 · 县级以上职责](条文补录701.lean#L66) · [第 51 条 · 义务](行为规范001.lean#L87) · [第 54 条 · 义务](行为规范001.lean#L91) · [第 55 条 · 加强工作](条文补录1701.lean#L12) · [第 56 条 · 县级以上职责](条文补录701.lean#L79) · [第 59 条 · 义务](行为规范001.lean#L95) · [第 60 条 · 支持事项](条文补录1501.lean#L26) · [第 61 条 · 义务](行为规范001.lean#L99) · [第 62 条 · 义务](行为规范001.lean#L103) · [第 63 条 · 义务](行为规范001.lean#L107) · [第 65 条 · 县级以上职责](条文补录701.lean#L92) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L26) |
 | [新疆维吾尔自治区通信设施建设和保护条例](原文/新疆维吾尔自治区通信设施建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0de7c64f6522) | 34 | [第 4 条 · 义务](行为规范001.lean#L458) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 义务](行为规范001.lean#L462) · [第 7 条 · 两项禁止](条文补录601.lean#L40) · [第 8 条 · 义务](行为规范001.lean#L466) · [第 10 条 · 并列原则核对](条文补录1401.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L470) · [第 15 条 · 无偿办理](条文补录1201.lean#L39) · [第 18 条 · 义务与禁止](条文补录601.lean#L53) · [第 20 条 · 条件许可行为](条文补录901.lean#L64) · [第 21 条 · 义务](行为规范001.lean#L474) · [第 24 条 · 条件义务](条文补录401.lean#L119) · [第 25 条 · 分句条件义务](条文补录601.lean#L66) · [第 28 条 · 数量下限](条文补录101.lean#L104) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 30 条 · 罚款区间](数值规则.lean#L26) · [第 31 条 · 罚款区间](条文补录001.lean#L112) |
-| [霍尔果斯经济开发区条例](原文/霍尔果斯经济开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0e4f7d7965dc) | 47 | [第 5 条 · 鼓励事项](条文补录1501.lean#L40) · [第 10 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 15 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 25 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 28 条 · 并列原则核对](条文补录1401.lean#L26) · [第 30 条 · 鼓励事项](条文补录1501.lean#L54) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 42 条 · 制定文件](条文补录1601.lean#L142) · [第 43 条 · 鼓励事项](条文补录1501.lean#L68) |
+| [霍尔果斯经济开发区条例](原文/霍尔果斯经济开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0e4f7d7965dc) | 47 | [第 5 条 · 鼓励事项](条文补录1501.lean#L40) · [第 10 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 15 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 20 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 25 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 28 条 · 并列原则核对](条文补录1401.lean#L26) · [第 30 条 · 鼓励事项](条文补录1501.lean#L54) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 42 条 · 制定文件](条文补录1601.lean#L142) · [第 43 条 · 鼓励事项](条文补录1501.lean#L68) |
 | [关于坚决贯彻落实社会稳定和长治久安总目标坚定维护民族团结坚决反对民族分裂的决议](原文/关于坚决贯彻落实社会稳定和长治久安总目标坚定维护民族团结坚决反对民族分裂的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282187516350) | 待核 | — |
 | [关于强化实施科技兴新  推进创新驱动发展的决定](原文/关于强化实施科技兴新%20%20推进创新驱动发展的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016daa801388652c) | 待核 | — |
 | [关于进一步加强民族团结维护社会稳定为新疆的开发建设创造更加良好的社会环境的决议](原文/关于进一步加强民族团结维护社会稳定为新疆的开发建设创造更加良好的社会环境的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016daa7af524308b) | 待核 | — |
 | [博尔塔拉蒙古自治州城市机动车停车场管理条例](原文/博尔塔拉蒙古自治州城市机动车停车场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c0fb653018c13e9f7b70da7) | 29 | — |
-| [新疆维吾尔自治区义务植树条例](原文/新疆维吾尔自治区义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec9ccb2ec3514) | 23 | — |
 | [新疆维吾尔自治区人民代表大会常务委员会关于1980年在全区开展县级直接选举的决议](原文/新疆维吾尔自治区人民代表大会常务委员会关于1980年在全区开展县级直接选举的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016da96e036d2ff4) | 待核 | — |
 | [新疆维吾尔自治区人民代表大会常务委员会关于依法严厉打击严重暴力犯罪，坚决维护民族团结和社会稳定的决议](原文/新疆维吾尔自治区人民代表大会常务委员会关于依法严厉打击严重暴力犯罪，坚决维护民族团结和社会稳定的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016daa78195e64fa) | 待核 | — |
 | [新疆维吾尔自治区人民代表大会常务委员会关于全面使用维吾尔、哈萨克老文字的决议](原文/新疆维吾尔自治区人民代表大会常务委员会关于全面使用维吾尔、哈萨克老文字的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3232774f17f6) | 待核 | — |
@@ -9300,7 +9401,6 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区人民代表大会常务委员会关于规章设定行政罚款处罚限额的规定](原文/新疆维吾尔自治区人民代表大会常务委员会关于规章设定行政罚款处罚限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016da99b45066487) | 待核 | — |
 | [新疆维吾尔自治区农村集体经济审计条例](原文/新疆维吾尔自治区农村集体经济审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d7c5fb177630f) | 待核 | — |
 | [新疆维吾尔自治区实施《中华人民共和国残疾人保障法》办法](原文/新疆维吾尔自治区实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128735d7e3153) | 待核 | — |
-| [新疆维吾尔自治区平原天然林保护条例](原文/新疆维吾尔自治区平原天然林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f1017511c4f97e2b32) | 36 | — |
 | [新疆维吾尔自治区志愿服务条例](原文/新疆维吾尔自治区志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d71edddb02e2d) | 37 | — |
 | [新疆维吾尔自治区电话和互联网用户真实身份信息登记管理条例](原文/新疆维吾尔自治区电话和互联网用户真实身份信息登记管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282598b067ff) | 待核 | — |
 | [新疆维吾尔自治区第五届人民代表大会第五次会议关于大会议案工作的决定](原文/新疆维吾尔自治区第五届人民代表大会第五次会议关于大会议案工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3210b4661762) | 待核 | — |

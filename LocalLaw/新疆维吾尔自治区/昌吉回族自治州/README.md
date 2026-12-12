@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **19 件**。其中 19 件合计 **687 条**，0 件条数待核。已开始 18 件，含 130 条规则和 3 条施行日。
+候选 **19 件**。其中 19 件合计 **687 条**，0 件条数待核。已开始 19 件，含 133 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -368,6 +368,62 @@ example : ¬ marketFineApplicable true true true 501 := by unfold marketFineAppl
 
 </details>
 
+### [昌吉回族自治州居住区公共服务配套设施建设管理条例](https://flk.npc.gov.cn/detail?id=ff808181994cc0a101994cdd545d0091)
+
+索引公布日 2025-09-01，施行日 2025-09-01。
+
+> 第十九条　产权属于政府的居住区公共服务配套设施，建设单位应当在建设项目竣工验收合格后三个月内，按照移交标准以及配建协议办理居住区公共服务配套设施移交手续。
+
+[第 19 条 · 政府产权设施的移交 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府产权设施的移交。项目竣工验收合格后，建设单位应在三个月内按移交标准和配建协议办理设施移交手续。模型只处理已验收合格的政府产权设施，以布尔值表示是否在三个月内办理。 -/
+def art19TransferCompliant (withinThreeMonths conformsStandard conformsAgreement : Bool) : Bool :=
+  withinThreeMonths && conformsStandard && conformsAgreement
+
+theorem art19LateTransferFails (conformsStandard conformsAgreement : Bool) :
+    art19TransferCompliant false conformsStandard conformsAgreement = false := by
+  simp [art19TransferCompliant]
+
+example : art19TransferCompliant true true true = true := by decide
+example : art19TransferCompliant false true true = false := by decide
+example : art19TransferCompliant true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　任何单位和个人有权对违反本条例的行为进行投诉与举报，接收和管理居住区公共服务配套设施的有关部门、乡（镇）人民政府、街道办事处应当公布举报、投诉方式。属于职责范围内的，应当及时处理；不属于职责范围内的，应当及时转交有权处理的部门，并告知举报人或者投诉人。
+
+[第 21 条 · 举报投诉的分流办理 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报投诉的分流办理。已收到举报或投诉时，职责范围内须及时处理，职责范围外须及时转交有权处理的部门并告知提出人。 -/
+def art21HandlingCompliant
+    (withinDuties handledPromptly referredPromptlyToCompetentDept notifiedComplainant : Bool) :
+    Bool :=
+  if withinDuties then handledPromptly
+  else referredPromptlyToCompetentDept && notifiedComplainant
+
+theorem art21OutsideDutiesRequiresReferralAndNotice
+    (handledPromptly referredPromptlyToCompetentDept notifiedComplainant : Bool) :
+    art21HandlingCompliant false handledPromptly referredPromptlyToCompetentDept
+        notifiedComplainant = true ↔
+      referredPromptlyToCompetentDept = true ∧ notifiedComplainant = true := by
+  simp [art21HandlingCompliant]
+
+example : art21HandlingCompliant true true false false = true := by decide
+example : art21HandlingCompliant false false true true = true := by decide
+example : art21HandlingCompliant false true true false = false := by decide
+```
+
+</details>
+
 ### [昌吉回族自治州居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197cefa52d847d7)
 
 索引公布日 2025-06-30，施行日 2025-07-01。
@@ -664,15 +720,15 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [昌吉回族自治州地下水保护管理条例](原文/昌吉回族自治州地下水保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a6ec9261538ae) | 24 | [4](昌吉回族自治州地下水保护管理条例.lean#L11) · [11](昌吉回族自治州地下水保护管理条例.lean#L32) |
 | [昌吉回族自治州城乡人居环境绿化条例](原文/昌吉回族自治州城乡人居环境绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff) | 43 | [27](昌吉回族自治州城乡人居环境绿化条例.lean#L11) · [32](昌吉回族自治州城乡人居环境绿化条例.lean#L29) |
 | [昌吉回族自治州城乡容貌和环境卫生治理条例](原文/昌吉回族自治州城乡容貌和环境卫生治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a) | 46 | [37](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L11) · [40](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L29) |
+| [昌吉回族自治州居住区公共服务配套设施建设管理条例](原文/昌吉回族自治州居住区公共服务配套设施建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0a101994cdd545d0091) | 25 | [19](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L11) · [21](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L27) |
 | [昌吉回族自治州居家养老服务条例](原文/昌吉回族自治州居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197cefa52d847d7) | 27 | [12](昌吉回族自治州居家养老服务条例.lean#L11) · [15](昌吉回族自治州居家养老服务条例.lean#L28) |
 | [昌吉回族自治州居民燃气安全管理条例](原文/昌吉回族自治州居民燃气安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0f401994ce8da1200b4) | 23 | [7](昌吉回族自治州居民燃气安全管理条例.lean#L11) · [15](昌吉回族自治州居民燃气安全管理条例.lean#L26) |
 | [昌吉回族自治州平安建设促进条例](原文/昌吉回族自治州平安建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53) | 25 | [16](昌吉回族自治州平安建设促进条例.lean#L11) · [18](昌吉回族自治州平安建设促进条例.lean#L28) |
 | [昌吉回族自治州煤矿安全智能化建设促进条例](原文/昌吉回族自治州煤矿安全智能化建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019155ae984d0ab6) | 17 | [4](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L11) · [6](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L28) |
 | [江布拉克景区保护管理条例](原文/江布拉克景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95) | 27 | [8](江布拉克景区保护管理条例.lean#L11) · [17](江布拉克景区保护管理条例.lean#L30) |
 | [昌吉回族自治州人民代表大会议事规则](原文/昌吉回族自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188321ae1018842f2c4042544) | 83 | [第 5 条 · 义务](行为规范001.lean#L27) · [第 8 条 · 比例下限](条文补录101.lean#L39) · [第 15 条 · 过半数](条文补录101.lean#L52) · [第 17 条 · 过半数](条文补录101.lean#L68) · [第 19 条 · 过半数](条文补录101.lean#L95) · [第 24 条 · 义务](行为规范001.lean#L31) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 31 条 · 义务](行为规范001.lean#L35) · [第 37 条 · 主体许可行为](条文补录901.lean#L51) · [第 39 条 · 主体权利行使](条文补录901.lean#L64) · [第 40 条 · 并列义务](条文补录401.lean#L41) · [第 41 条 · 及时办理](条文补录1201.lean#L26) · [第 44 条 · 阶段义务](条文补录501.lean#L28) · [第 45 条 · 阶段义务](条文补录501.lean#L41) · [第 52 条 · 数量下限](条文补录101.lean#L110) · [第 65 条 · 分句条件义务](条文补录601.lean#L66) · [第 68 条 · 主体许可行为](条文补录901.lean#L77) · [第 69 条 · 条件义务](条文补录401.lean#L54) · [第 70 条 · 义务](行为规范001.lean#L39) · [第 75 条 · 过半数](条文补录101.lean#L122) · [第 78 条 · 过半数](条文补录101.lean#L136) · [第 81 条 · 及时办理](条文补录1201.lean#L39) · [第 83 条 · 施行日](条文补录001.lean#L67) |
-| [昌吉回族自治州全民参与公益活动条例](原文/昌吉回族自治州全民参与公益活动条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9b0b4087bc5) | 33 | [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L46) · [第 10 条 · 职责分工事项](条文补录801.lean#L11) · [第 14 条 · 分句条件义务](条文补录601.lean#L79) · [第 15 条 · 任一情形](条文补录001.lean#L80) · [第 18 条 · 普遍禁止](条文补录701.lean#L14) · [第 19 条 · 普遍禁止](条文补录701.lean#L27) · [第 20 条 · 主体许可行为](条文补录901.lean#L90) · [第 22 条 · 义务](行为规范001.lean#L50) · [第 23 条 · 义务](行为规范001.lean#L54) · [第 24 条 · 义务](行为规范001.lean#L58) · [第 26 条 · 义务](行为规范001.lean#L62) · [第 27 条 · 鼓励事项](条文补录1501.lean#L40) · [第 28 条 · 义务](行为规范001.lean#L66) · [第 29 条 · 鼓励事项](条文补录1501.lean#L54) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 33 条 · 施行日](条文补录001.lean#L98) |
+| [昌吉回族自治州全民参与公益活动条例](原文/昌吉回族自治州全民参与公益活动条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9b0b4087bc5) | 33 | [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L46) · [第 10 条 · 职责分工事项](条文补录801.lean#L11) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 14 条 · 分句条件义务](条文补录601.lean#L79) · [第 15 条 · 任一情形](条文补录001.lean#L80) · [第 18 条 · 普遍禁止](条文补录701.lean#L14) · [第 19 条 · 普遍禁止](条文补录701.lean#L27) · [第 20 条 · 主体许可行为](条文补录901.lean#L90) · [第 22 条 · 义务](行为规范001.lean#L50) · [第 23 条 · 义务](行为规范001.lean#L54) · [第 24 条 · 义务](行为规范001.lean#L58) · [第 26 条 · 义务](行为规范001.lean#L62) · [第 27 条 · 鼓励事项](条文补录1501.lean#L40) · [第 28 条 · 义务](行为规范001.lean#L66) · [第 29 条 · 鼓励事项](条文补录1501.lean#L54) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 33 条 · 施行日](条文补录001.lean#L98) |
 | [昌吉回族自治州北庭故城遗址保护条例](原文/昌吉回族自治州北庭故城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d2450c95770a) | 27 | [第 4 条 · 并列三项任务](条文补录1101.lean#L13) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L73) · [第 10 条 · 义务](行为规范001.lean#L77) · [第 14 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 鼓励事项](条文补录1501.lean#L82) · [第 20 条 · 义务](行为规范001.lean#L81) · [第 21 条 · 义务](行为规范001.lean#L85) · [第 24 条 · 罚款区间](数值规则.lean#L11) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L26) |
 | [昌吉回族自治州城乡规划条例](原文/昌吉回族自治州城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612826db9c697e) | 58 | [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 10 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 分项义务](条文补录301.lean#L36) · [第 15 条 · 日数余量](条文补录001.lean#L111) · [第 16 条 · 日数余量](条文补录001.lean#L125) · [第 17 条 · 分句条件义务](条文补录601.lean#L92) · [第 18 条 · 义务](行为规范001.lean#L92) · [第 19 条 · 条件义务](条文补录401.lean#L67) · [第 21 条 · 周期办理](条文补录1201.lean#L52) · [第 24 条 · 阶段义务](条文补录501.lean#L54) · [第 29 条 · 分句条件义务](条文补录601.lean#L105) · [第 31 条 · 条件义务](条文补录401.lean#L80) · [第 32 条 · 期限余量](数值规则.lean#L24) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 34 条 · 阶段义务](条文补录501.lean#L67) · [第 35 条 · 义务](行为规范001.lean#L96) · [第 36 条 · 任一情形](条文补录001.lean#L140) · [第 38 条 · 条件义务](条文补录401.lean#L93) · [第 39 条 · 阶段义务](条文补录501.lean#L80) · [第 40 条 · 义务](行为规范001.lean#L100) · [第 41 条 · 主体许可行为](条文补录901.lean#L103) · [第 42 条 · 条件许可行为](条文补录901.lean#L116) · [第 43 条 · 分句条件义务](条文补录601.lean#L131) · [第 48 条 · 数量下限](条文补录101.lean#L150) · [第 49 条 · 倍数罚款](条文补录101.lean#L161) · [第 53 条 · 倍数罚款](条文补录101.lean#L175) |
 | [昌吉回族自治州天山天池风景名胜区保护管理条例](原文/昌吉回族自治州天山天池风景名胜区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a33235825305) | 29 | [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 分项义务](条文补录301.lean#L59) · [第 8 条 · 规划方案核对](条文补录1401.lean#L26) · [第 9 条 · 鼓励事项](条文补录1501.lean#L96) · [第 12 条 · 规划方案核对](条文补录1401.lean#L39) · [第 13 条 · 及时办理](条文补录1201.lean#L65) · [第 14 条 · 义务](行为规范001.lean#L107) · [第 17 条 · 鼓励事项](条文补录1501.lean#L110) · [第 21 条 · 禁止行为](条文补录001.lean#L156) · [第 24 条 · 并列两项任务](条文补录1101.lean#L26) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) |
 | [昌吉回族自治州文明行为促进条例](原文/昌吉回族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a9dc11ce562a) | 28 | [28](施行日期.lean#L1) |
-| [昌吉回族自治州居住区公共服务配套设施建设管理条例](原文/昌吉回族自治州居住区公共服务配套设施建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0a101994cdd545d0091) | 25 | — |

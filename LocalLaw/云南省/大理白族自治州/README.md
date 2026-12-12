@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **186 条**，0 件条数待核。已开始 5 件，含 22 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **186 条**，0 件条数待核。已开始 5 件，含 24 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -131,6 +131,89 @@ example : ¬ meetsControlZoneConstructionRequirements true false := by
 
 </details>
 
+### [大理白族自治州民宿管理和促进条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297)
+
+索引公布日 2025-12-01，施行日 2026-01-01。
+
+> 第二十三条　自治州、县（市）人民政府应当制定民宿发展扶持政策，落实国家有关旅游民宿基本要求和等级划分标准，对评定为国家等级旅游民宿的按照国家和省的有关规定给予奖励。
+
+[第 23 条 · 国家等级旅游民宿奖励 · 查看 Lean 形式化](大理白族自治州民宿管理和促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家等级旅游民宿奖励。对评定为国家等级旅游民宿的，按照国家和省的有关规定给予奖励。 -/
+def rankedRewardEligible (hasNationalRating meetsNationalRules meetsProvincialRules : Bool) :
+    Prop :=
+  hasNationalRating = true ∧ meetsNationalRules = true ∧ meetsProvincialRules = true
+
+theorem rankedRewardRequiresApplicableRules (meetsNationalRules meetsProvincialRules : Bool) :
+    rankedRewardEligible true meetsNationalRules meetsProvincialRules ↔
+      meetsNationalRules = true ∧ meetsProvincialRules = true := by
+  simp [rankedRewardEligible]
+
+example : rankedRewardEligible true true true := by
+  unfold rankedRewardEligible
+  decide
+
+example : ¬ rankedRewardEligible true true false := by
+  unfold rankedRewardEligible
+  decide
+```
+
+</details>
+
+> 第三十二条　未经设立登记从事民宿经营活动的，由登记机关责令改正，没收违法所得；拒不改正的，处1万元以上10万元以下的罚款；情节严重的，依法责令关闭停业，并处10万元以上50万元以下的罚款。
+
+[第 32 条 · 未登记经营情节严重时的罚款金额 · 查看 Lean 形式化](大理白族自治州民宿管理和促进条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未登记经营情节严重时的罚款金额。未经设立登记从事民宿经营活动，情节严重的，并处十万元以上五十万元以下的罚款。此处只建模该罚款分项，金额以元计。 -/
+def seriousUnregisteredFine (operatesWithoutRegistration serious : Bool) (yuan : Nat) :
+    Prop :=
+  operatesWithoutRegistration = true ∧ serious = true ∧ 100000 ≤ yuan ∧ yuan ≤ 500000
+
+theorem seriousUnregisteredFineIncludesEndpoints :
+    seriousUnregisteredFine true true 100000 ∧ seriousUnregisteredFine true true 500000 := by
+  unfold seriousUnregisteredFine
+  decide
+
+example : seriousUnregisteredFine true true 250000 := by
+  unfold seriousUnregisteredFine
+  decide
+
+example : ¬ seriousUnregisteredFine true true 500001 := by
+  unfold seriousUnregisteredFine
+  decide
+```
+
+</details>
+
+> 第三十五条　本条例自2026年1月1日起施行。
+
+[第 35 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260101 day
+
+theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [大理白族自治州非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176ad8143082bb0)
 
 索引公布日 2020-12-25，施行日 2021-01-01。
@@ -183,31 +266,6 @@ example : reviewNoticeMet true false 20 = false := by decide
 
 </details>
 
-### [大理白族自治州民宿管理和促进条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297)
-
-索引公布日 2025-12-01。
-
-> 第三十五条　本条例自2026年1月1日起施行。
-
-[第 35 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260101 day
-
-theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -216,6 +274,6 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [大理白族自治州乡村清洁条例](原文/大理白族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128257fc767e3) | 28 | [14](大理白族自治州乡村清洁条例.lean#L11) · [17](大理白族自治州乡村清洁条例.lean#L28) |
 | [大理白族自治州剑川县历史文化名城保护管理条例](原文/大理白族自治州剑川县历史文化名城保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193b89fc4c1751e) | 30 | [11](大理白族自治州剑川县历史文化名城保护管理条例.lean#L11) · [12](大理白族自治州剑川县历史文化名城保护管理条例.lean#L41) |
+| [大理白族自治州民宿管理和促进条例](原文/大理白族自治州民宿管理和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297) | 35 | [23](大理白族自治州民宿管理和促进条例.lean#L11) · [32](大理白族自治州民宿管理和促进条例.lean#L33) · [35](施行日期.lean#L1) |
 | [大理白族自治州非物质文化遗产保护条例](原文/大理白族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176ad8143082bb0) | 42 | [14](大理白族自治州非物质文化遗产保护条例.lean#L11) · [17](大理白族自治州非物质文化遗产保护条例.lean#L30) |
 | [大理白族自治州人民代表大会及其常务委员会立法条例](原文/大理白族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965c81d2031a06) | 51 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 21 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 过半数](条文补录101.lean#L26) · [第 32 条 · 阶段义务](条文补录501.lean#L28) · [第 33 条 · 阶段义务](条文补录501.lean#L41) · [第 34 条 · 数量下限](条文补录101.lean#L44) · [第 37 条 · 期限余量](数值规则.lean#L11) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L28) · [第 43 条 · 条件义务](条文补录401.lean#L15) · [第 44 条 · 义务](行为规范001.lean#L16) · [第 46 条 · 主体许可行为](条文补录901.lean#L25) · [第 49 条 · 义务](行为规范001.lean#L20) · [第 50 条 · 义务](行为规范001.lean#L24) |
-| [大理白族自治州民宿管理和促进条例](原文/大理白族自治州民宿管理和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297) | 35 | [35](施行日期.lean#L1) |

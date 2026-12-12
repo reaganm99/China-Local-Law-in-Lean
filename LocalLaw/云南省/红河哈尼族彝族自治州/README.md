@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **204 条**，0 件条数待核。已开始 5 件，含 22 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **204 条**，0 件条数待核。已开始 5 件，含 24 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -63,6 +63,82 @@ theorem approvalExemptsPrimaryZoneConstruction (inZone construction unrelated : 
 example : primaryZoneConstructionProhibited true true true false = true := by decide
 example : primaryZoneConstructionProhibited true true true true = false := by decide
 example : primaryZoneConstructionProhibited true true false false = false := by decide
+```
+
+</details>
+
+### [红河哈尼族彝族自治州留守儿童关爱保护条例](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca)
+
+索引公布日 2025-08-01，施行日 2025-09-01。
+
+> 第九条　留守儿童的父母应当依法委托具有照护能力的完全民事行为能力人代为照护留守儿童，并及时将委托照护情况及务工地点、联系方式等信息告知留守儿童所在学校、幼儿园和实际居住地的村（居）民委员会。
+> 被委托人应当对留守儿童依法履行照护职责，为留守儿童提供生活、健康、情感、安全等方面的照护，不得让留守儿童脱离照护单独生活，不得侵害留守儿童的合法权益。
+
+[第 9 条 · 第一款受托人资格与告知 · 查看 Lean 形式化](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款受托人资格与告知。父母应当依法委托具有照护能力的完全民事行为能力人，并及时告知就读学校或幼儿园及实际居住地村（居）民委员会相关信息。 -/
+def delegatedCareChecks
+    (fullCivilCapacity careCapability timelySchoolNotice timelyResidenceNotice : Bool) : Bool :=
+  fullCivilCapacity && careCapability && timelySchoolNotice && timelyResidenceNotice
+
+theorem delegatedCareRequiresLocalNotice
+    (capacity capability schoolNotice : Bool) :
+    delegatedCareChecks capacity capability schoolNotice false = false := by
+  simp [delegatedCareChecks]
+
+example : delegatedCareChecks true true true true = true := by decide
+example : delegatedCareChecks false true true true = false := by decide
+```
+
+</details>
+
+> 第二十一条　鼓励外出务工的父母携带未成年子女共同生活或者一方留家照料。
+> 携带适龄未成年子女跨县域务工的，务工地县级人民政府应当在入园、入学等方面予以保障。
+
+[第 21 条 · 第二款务工地入园入学保障 · 查看 Lean 形式化](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款务工地入园入学保障。携带适龄未成年子女跨县域务工的，务工地县级人民政府应当在入园、入学等方面予以保障。 -/
+def destinationCountyEducationDuty (crossCountyWork accompanied eligibleMinor : Bool) : Bool :=
+  crossCountyWork && accompanied && eligibleMinor
+
+theorem accompaniedCrossCountyWorkTriggersEducationGuarantee
+    (crossCountyWork accompanied eligibleMinor : Bool)
+    (crosses : crossCountyWork = true) (travels : accompanied = true)
+    (eligible : eligibleMinor = true) :
+    destinationCountyEducationDuty crossCountyWork accompanied eligibleMinor = true := by
+  simp [destinationCountyEducationDuty, crosses, travels, eligible]
+
+example : destinationCountyEducationDuty true true true = true := by decide
+example : destinationCountyEducationDuty true false true = false := by decide
+```
+
+</details>
+
+> 第三十四条　本条例自2025年9月1日起施行。
+
+[第 34 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20250901 day
+
+theorem boundary : ¬ started 20250831 ∧ started 20250901 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
 ```
 
 </details>
@@ -174,31 +250,6 @@ example : surveyCompliant true true true = false := by decide
 
 </details>
 
-### [红河哈尼族彝族自治州留守儿童关爱保护条例](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca)
-
-索引公布日 2025-08-01。
-
-> 第三十四条　本条例自2025年9月1日起施行。
-
-[第 34 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20250901 day
-
-theorem boundary : ¬ started 20250831 ∧ started 20250901 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -206,7 +257,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例](原文/红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a6ab001805) | 34 | [12](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L11) · [13](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L29) |
+| [红河哈尼族彝族自治州留守儿童关爱保护条例](原文/红河哈尼族彝族自治州留守儿童关爱保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca) | 34 | [9](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L11) · [21](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L29) · [34](施行日期.lean#L1) |
 | [红河哈尼族彝族自治州蒙自城市管理条例](原文/红河哈尼族彝族自治州蒙自城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019655dfe8a84600) | 48 | [15](红河哈尼族彝族自治州蒙自城市管理条例.lean#L11) · [24](红河哈尼族彝族自治州蒙自城市管理条例.lean#L29) |
 | [红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例](原文/红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165839cfbe10d49) | 30 | [11](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L11) · [21](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L30) |
 | [红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例](原文/红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965af428887d5b) | 58 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L29) · [第 49 条 · 条件义务](条文补录401.lean#L28) · [第 50 条 · 数量下限](条文补录101.lean#L39) · [第 51 条 · 义务](行为规范001.lean#L16) · [第 53 条 · 主体许可行为](条文补录901.lean#L25) · [第 56 条 · 义务](行为规范001.lean#L20) · [第 57 条 · 义务](行为规范001.lean#L24) |
-| [红河哈尼族彝族自治州留守儿童关爱保护条例](原文/红河哈尼族彝族自治州留守儿童关爱保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca) | 34 | [34](施行日期.lean#L1) |

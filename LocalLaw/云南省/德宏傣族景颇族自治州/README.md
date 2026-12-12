@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **319 条**，0 件条数待核。已开始 10 件，含 31 条规则和 1 条施行日。
+候选 **10 件**。其中 10 件合计 **319 条**，0 件条数待核。已开始 10 件，含 33 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -291,6 +291,87 @@ example : complaintHandlingRequirementsMet true true true true true false = fals
 
 </details>
 
+### [德宏傣族景颇族自治州法治乡村条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0717a494400d)
+
+索引公布日 2025-11-29，施行日 2026-01-01。
+
+> 第十一条　村规民约应当在通过后10日内报乡（镇）人民政府备案。村规民约不符合本条例第九条规定的，乡（镇）人民政府应当在其备案后的30日内责令改正。
+> 村民委员会应当及时以张榜、印发、微信、短信等方式公布村规民约，开展经常性宣传教育，促进村规民约的遵守和落实。
+
+[第 11 条 · 第一款备案及责令改正期限 · 查看 Lean 形式化](德宏傣族景颇族自治州法治乡村条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款备案及责令改正期限。通过后十日内报乡镇政府备案，不符合第九条的在备案后三十日内责令改正。 -/
+def villageRulesDeadlinesMet (conformsToArticleNine : Bool)
+    (daysToFiling : Nat) (daysFromFilingToCorrectionOrder : Option Nat) : Prop :=
+  daysToFiling ≤ 10 ∧
+    (conformsToArticleNine = true ∨
+      match daysFromFilingToCorrectionOrder with
+      | some days => days ≤ 30
+      | none => False)
+
+theorem nonconformingVillageRulesDeadlines (filingDays orderDays : Nat) :
+    villageRulesDeadlinesMet false filingDays (some orderDays) ↔
+      filingDays ≤ 10 ∧ orderDays ≤ 30 := by
+  simp [villageRulesDeadlinesMet]
+
+example : villageRulesDeadlinesMet false 10 (some 30) := by unfold villageRulesDeadlinesMet; decide
+example : ¬ villageRulesDeadlinesMet false 10 (some 31) := by unfold villageRulesDeadlinesMet; decide
+example : ¬ villageRulesDeadlinesMet true 11 none := by unfold villageRulesDeadlinesMet; decide
+```
+
+</details>
+
+> 第十九条　自治州各级人民政府和有关部门不得随意增加村级组织工作负担。对村民委员会协助政府开展工作的，应当提供必要的经费和条件；依法委托村民委员会开展相关工作的，应当提供必要的经费保障；符合政府购买服务相关规定的，可以依法向村民委员会购买服务。
+
+[第 19 条 · 协助及依法委托工作所需保障 · 查看 Lean 形式化](德宏傣族景颇族自治州法治乡村条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 协助及依法委托工作所需保障。村民委员会协助政府开展工作时须获得必要经费和条件，依法受委托工作时须获得必要经费保障。 -/
+def villageWorkSupportMet (assists lawfullyCommissioned assistanceFunds
+    assistanceConditions commissionedFunds : Bool) : Prop :=
+  (assists = true → assistanceFunds = true ∧ assistanceConditions = true) ∧
+    (lawfullyCommissioned = true → commissionedFunds = true)
+
+theorem combinedVillageWorkSupport (assistanceFunds assistanceConditions commissionedFunds : Bool) :
+    villageWorkSupportMet true true assistanceFunds assistanceConditions commissionedFunds ↔
+      (assistanceFunds = true ∧ assistanceConditions = true) ∧ commissionedFunds = true := by
+  simp [villageWorkSupportMet]
+
+example : villageWorkSupportMet true true true true true := by unfold villageWorkSupportMet; decide
+example : ¬ villageWorkSupportMet true false true false false := by unfold villageWorkSupportMet; decide
+example : villageWorkSupportMet false true false false true := by unfold villageWorkSupportMet; decide
+```
+
+</details>
+
+> 第三十七条　本条例自2026年1月1日起施行。
+
+[第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260101 day
+
+theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [德宏傣族景颇族自治州芒市城中田园保护条例](https://flk.npc.gov.cn/detail?id=ff8081817fd986250180274f5ae17c86)
 
 索引公布日 2022-03-30，施行日 2022-05-01。
@@ -438,31 +519,6 @@ example : meetsShare 101 51 := by unfold meetsShare; decide
 
 </details>
 
-### [德宏傣族景颇族自治州法治乡村条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0717a494400d)
-
-索引公布日 2025-11-29。
-
-> 第三十七条　本条例自2026年1月1日起施行。
-
-[第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260101 day
-
-theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -474,8 +530,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [德宏傣族景颇族自治州养犬管理条例](原文/德宏傣族景颇族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192700706c536d9) | 24 | [8](德宏傣族景颇族自治州养犬管理条例.lean#L11) · [11](德宏傣族景颇族自治州养犬管理条例.lean#L36) |
 | [德宏傣族景颇族自治州城乡网格化服务管理条例](原文/德宏傣族景颇族自治州城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0720aa9a4143) | 32 | [19](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L11) · [24](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L28) |
 | [德宏傣族景颇族自治州文明行为促进条例](原文/德宏傣族景颇族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195f98085096510) | 32 | [18](德宏傣族景颇族自治州文明行为促进条例.lean#L11) · [21](德宏傣族景颇族自治州文明行为促进条例.lean#L28) |
+| [德宏傣族景颇族自治州法治乡村条例](原文/德宏傣族景颇族自治州法治乡村条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0717a494400d) | 37 | [11](德宏傣族景颇族自治州法治乡村条例.lean#L11) · [19](德宏傣族景颇族自治州法治乡村条例.lean#L34) · [37](施行日期.lean#L1) |
 | [德宏傣族景颇族自治州芒市城中田园保护条例](原文/德宏傣族景颇族自治州芒市城中田园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd986250180274f5ae17c86) | 22 | [11](德宏傣族景颇族自治州芒市城中田园保护条例.lean#L11) · [18](德宏傣族景颇族自治州芒市城中田园保护条例.lean#L29) |
 | [德宏傣族景颇族自治州野生鸟类保护条例](原文/德宏傣族景颇族自治州野生鸟类保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ec5b24a530a54) | 19 | [8](德宏傣族景颇族自治州野生鸟类保护条例.lean#L11) · [17](德宏傣族景颇族自治州野生鸟类保护条例.lean#L36) |
 | [德宏傣族景颇族自治州非物质文化遗产保护条例](原文/德宏傣族景颇族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101802760b72372b0) | 37 | [30](德宏傣族景颇族自治州非物质文化遗产保护条例.lean#L12) |
 | [德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例](原文/德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196602a760f0a42) | 61 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 24 条 · 过半数](条文补录101.lean#L13) · [第 34 条 · 阶段义务](条文补录501.lean#L28) · [第 35 条 · 条件义务](条文补录401.lean#L15) · [第 42 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L28) · [第 50 条 · 条件义务](条文补录401.lean#L28) · [第 51 条 · 数量下限](条文补录101.lean#L39) · [第 54 条 · 主体许可行为](条文补录901.lean#L25) · [第 58 条 · 义务](行为规范001.lean#L16) · [第 59 条 · 义务](行为规范001.lean#L20) · [第 60 条 · 义务](行为规范001.lean#L24) |
-| [德宏傣族景颇族自治州法治乡村条例](原文/德宏傣族景颇族自治州法治乡村条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0717a494400d) | 37 | [37](施行日期.lean#L1) |

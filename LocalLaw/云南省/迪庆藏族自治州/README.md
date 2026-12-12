@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **196 条**，0 件条数待核。已开始 5 件，含 18 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **196 条**，0 件条数待核。已开始 5 件，含 20 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,77 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [迪庆藏族自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601928a204f8013a9)
+
+索引公布日 2024-09-30，施行日 2025-01-01。
+
+> 第四条　自治州、县（市）人民政府应当加强对乡村清洁工作的领导，将乡村清洁工作纳入国民经济和社会发展规划，所需经费列入同级财政预算，加强基础设施建设、运营和管理，建立健全考核评价机制。
+
+[第 4 条 · 自治州、县（市）人民政府规划、经费、设施及考核义务 · 查看 Lean 形式化](迪庆藏族自治州乡村清洁条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州、县（市）人民政府规划、经费、设施及考核义务。对纳入发展规划、经费列入同级财政预算、加强设施建设运营管理、建立健全考核评价机制分别建模。 -/
+def cleaningAdministration (planning localBudget facilities evaluation : Bool) : Bool :=
+  planning && localBudget && facilities && evaluation
+
+theorem same_level_budget_required (planning facilities evaluation : Bool) :
+    cleaningAdministration planning false facilities evaluation = false := by
+  simp [cleaningAdministration]
+
+example : cleaningAdministration true true true true = true := by decide
+example : cleaningAdministration true true false true = false := by decide
+```
+
+</details>
+
+> 第七条　村（居）民委员会、村（居）民小组可以通过村规民约（居民公约）约定乡村清洁内容，制定乡村清洁管理制度。鼓励通过“一事一议”等方式，确定保洁方式、保洁人员聘用、清洁费用收支等事项。宣传引导文明健康、绿色环保生活方式。
+> 村（居）民委员会、村（居）民小组收取的清洁费应当专款专用，定期公布清洁费收支使用情况，接受群众监督。
+
+[第 7 条 · 第二款清洁费管理 · 查看 Lean 形式化](迪庆藏族自治州乡村清洁条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款清洁费管理。对村（居）民委员会、村（居）民小组已收取清洁费的情形，合取专款专用、定期公布收支使用情况和接受群众监督。 -/
+def collectedCleaningFeeManagement
+    (earmarked periodicDisclosure publicOversight : Bool) : Bool :=
+  earmarked && periodicDisclosure && publicOversight
+
+theorem periodic_disclosure_required (earmarked publicOversight : Bool) :
+    collectedCleaningFeeManagement earmarked false publicOversight = false := by
+  simp [collectedCleaningFeeManagement]
+
+example : collectedCleaningFeeManagement true true true = true := by decide
+example : collectedCleaningFeeManagement true true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　本条例自2025年1月1日起施行。
+
+[第 26 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20250101 day
+
+theorem boundary : ¬ started 20241231 ∧ started 20250101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
 
 ### [迪庆藏族自治州古树名木保护管理条例](https://flk.npc.gov.cn/detail?id=ff80808174a08f0e0174a0bf1d5a00e3)
 
@@ -169,39 +240,14 @@ example : sanitationResponsibility false true ≠ .authorityDetermination := by 
 
 </details>
 
-### [迪庆藏族自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601928a204f8013a9)
-
-索引公布日 2024-09-30。
-
-> 第二十六条　本条例自2025年1月1日起施行。
-
-[第 26 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20250101 day
-
-theorem boundary : ¬ started 20241231 ∧ started 20250101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [迪庆藏族自治州乡村清洁条例](原文/迪庆藏族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601928a204f8013a9) | 26 | [4](迪庆藏族自治州乡村清洁条例.lean#L11) · [7](迪庆藏族自治州乡村清洁条例.lean#L26) · [26](施行日期.lean#L1) |
 | [迪庆藏族自治州古树名木保护管理条例](原文/迪庆藏族自治州古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174a08f0e0174a0bf1d5a00e3) | 28 | [16](迪庆藏族自治州古树名木保护管理条例.lean#L11) · [20](迪庆藏族自治州古树名木保护管理条例.lean#L38) |
 | [迪庆藏族自治州非物质文化遗产保护条例](原文/迪庆藏族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a3ee590470249) | 40 | [33](迪庆藏族自治州非物质文化遗产保护条例.lean#L12) |
 | [迪庆藏族自治州香格里拉城市管理条例](原文/迪庆藏族自治州香格里拉城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9f6bb5a07d3) | 46 | [11](迪庆藏族自治州香格里拉城市管理条例.lean#L11) · [18](迪庆藏族自治州香格里拉城市管理条例.lean#L35) |
-| [迪庆藏族自治州乡村清洁条例](原文/迪庆藏族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601928a204f8013a9) | 26 | [26](施行日期.lean#L1) |
 | [迪庆藏族自治州人民代表大会及其常务委员会立法条例](原文/迪庆藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01966165505a18c9) | 56 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 11 条 · 分句条件义务](条文补录601.lean#L14) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 31 条 · 阶段义务](条文补录501.lean#L15) · [第 32 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 40 条 · 数量下限](条文补录101.lean#L39) · [第 44 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 47 条 · 义务](行为规范001.lean#L16) · [第 48 条 · 条件义务](条文补录401.lean#L28) · [第 50 条 · 数量下限](条文补录101.lean#L53) · [第 55 条 · 义务](行为规范001.lean#L20) |

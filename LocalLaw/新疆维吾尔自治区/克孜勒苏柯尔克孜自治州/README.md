@@ -2,13 +2,63 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 9 件，含 46 条规则和 2 条施行日。
+候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 10 件，含 48 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [克孜勒苏柯尔克孜自治州乡村环境治理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176999c0d132cf2)
+
+索引公布日 2020-12-18，施行日 2021-01-01。
+
+> 第七条　任何单位和个人都有义务维护乡村环境治理成果，有权劝阻、举报影响乡村环境治理的行为。
+> 县级以上人民政府有关主管部门应当在本行政区域建立投诉举报制度，设立举报信箱，公布投诉电话和其他联系方式，及时查处影响乡村环境治理的行为。
+
+[第 7 条 · 第二款 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州乡村环境治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。将投诉举报机制、举报信箱、联系方式公开及及时查处作为主管部门的并列义务。 -/
+def complaintAdministration (system mailbox phone otherContact promptHandling : Bool) : Bool :=
+  system && mailbox && phone && otherContact && promptHandling
+
+theorem complaint_phone_required (system mailbox otherContact promptHandling : Bool) :
+    complaintAdministration system mailbox false otherContact promptHandling = false := by
+  simp [complaintAdministration]
+
+example : complaintAdministration true true true true true = true := by decide
+example : complaintAdministration true true true false true = false := by decide
+```
+
+</details>
+
+> 第十一条　县（市）人民政府自然资源主管部门组织编制村庄规划，应当明确乡村环境治理内容，经本级人民政府批准后实施。
+
+[第 11 条 · 村庄规划内容和批准程序 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州乡村环境治理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村庄规划内容和批准程序。将明确乡村环境治理内容、获本级人民政府批准且批准先于实施作为两项要求。 -/
+def villagePlanImplementation
+    (environmentContent sameLevelApproval approvalBeforeImplementation : Bool) : Bool :=
+  environmentContent && sameLevelApproval && approvalBeforeImplementation
+
+theorem approval_must_precede_implementation (content approved : Bool) :
+    villagePlanImplementation content approved false = false := by
+  cases content <;> cases approved <;> decide
+
+example : villagePlanImplementation true true true = true := by decide
+example : villagePlanImplementation true false true = false := by decide
+```
+
+</details>
 
 ### [克孜勒苏柯尔克孜自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d24f6ec07758)
 
@@ -425,6 +475,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [克孜勒苏柯尔克孜自治州乡村环境治理条例](原文/克孜勒苏柯尔克孜自治州乡村环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176999c0d132cf2) | 41 | [7](克孜勒苏柯尔克孜自治州乡村环境治理条例.lean#L11) · [11](克孜勒苏柯尔克孜自治州乡村环境治理条例.lean#L27) |
 | [克孜勒苏柯尔克孜自治州人民代表大会及其常务委员会立法条例](原文/克孜勒苏柯尔克孜自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d24f6ec07758) | 67 | [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 24 条 · 日数余量](条文补录001.lean#L29) · [第 25 条 · 分句条件义务](条文补录601.lean#L14) · [第 32 条 · 条件许可行为](条文补录901.lean#L25) · [35](克孜勒苏柯尔克孜自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 42 条 · 日数余量](条文补录001.lean#L42) · [第 43 条 · 条件义务](条文补录401.lean#L15) · [第 49 条 · 日数余量](条文补录001.lean#L55) · [第 51 条 · 阶段义务](条文补录501.lean#L15) · [第 56 条 · 过半数](条文补录101.lean#L13) · [第 59 条 · 及时办理](条文补录1201.lean#L13) · [第 60 条 · 日数余量](条文补录001.lean#L69) · [第 61 条 · 义务](行为规范001.lean#L12) · [第 62 条 · 条件义务](条文补录401.lean#L28) |
 | [克孜勒苏柯尔克孜自治州城市供热管理条例](原文/克孜勒苏柯尔克孜自治州城市供热管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181835a53bb01835a5fb29d00da) | 40 | [9](克孜勒苏柯尔克孜自治州城市供热管理条例.lean#L11) · [32](克孜勒苏柯尔克孜自治州城市供热管理条例.lean#L28) |
 | [克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例](原文/克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc9b68d54c7e) | 21 | [13](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L11) · [14](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L41) |
@@ -434,4 +485,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定](原文/克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019402418b392069) | 11 | [3](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L11) · [4](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L34) |
 | [克孜勒苏柯尔克孜自治州人民代表大会议事规则](原文/克孜勒苏柯尔克孜自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196d256f30e25c5) | 63 | [第 5 条 · 比例下限](条文补录101.lean#L26) · [第 10 条 · 过半数](条文补录101.lean#L40) · [第 12 条 · 过半数](条文补录101.lean#L54) · [第 14 条 · 过半数](条文补录101.lean#L82) · [第 18 条 · 阶段义务](条文补录501.lean#L28) · [第 19 条 · 分句条件义务](条文补录601.lean#L27) · [第 20 条 · 条件许可行为](条文补录901.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 数量上限](条文补录101.lean#L101) · [第 38 条 · 主体许可行为](条文补录901.lean#L51) · [第 40 条 · 阶段义务](条文补录501.lean#L41) · [第 44 条 · 条件义务](条文补录401.lean#L54) · [第 49 条 · 条件义务](条文补录401.lean#L67) · [第 51 条 · 主体许可行为](条文补录901.lean#L64) · [第 52 条 · 条件义务](条文补录401.lean#L80) · [第 53 条 · 义务](行为规范001.lean#L19) · [第 57 条 · 过半数](条文补录101.lean#L114) · [第 60 条 · 及时办理](条文补录1201.lean#L26) · [第 63 条 · 施行日](条文补录001.lean#L82) |
 | [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](原文/克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c) | 17 | [17](施行日期.lean#L1) |
-| [克孜勒苏柯尔克孜自治州乡村环境治理条例](原文/克孜勒苏柯尔克孜自治州乡村环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176999c0d132cf2) | 41 | — |

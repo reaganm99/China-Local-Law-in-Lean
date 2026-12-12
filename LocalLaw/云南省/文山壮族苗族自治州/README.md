@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **221 条**，0 件条数待核。已开始 6 件，含 23 条规则和 1 条施行日。
+候选 **6 件**。其中 6 件合计 **221 条**，0 件条数待核。已开始 6 件，含 25 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -150,6 +150,106 @@ example : ¬ remainingBedsMayOpen .governmentFunded true 0 := by
 
 </details>
 
+### [文山壮族苗族自治州城市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97)
+
+索引公布日 2025-11-28，施行日 2026-01-01。
+
+> 第十一条　养犬人的姓名或者名称、联系方式、犬只饲养地等信息变更的，养犬人应当自信息变更之日起15日内向所在地的养犬登记部门或者养犬电子信息管理系统申请办理变更登记手续。
+
+[第 11 条 · 第十一条 · 查看 Lean 形式化](文山壮族苗族自治州城市养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十一条。姓名或名称、联系方式、犬只饲养地等登记信息变更，自变更之日起十五日内通过条文指定渠道申请变更登记。 -/
+def dogRegistrationUpdateSatisfied
+    (informationChanged localRegistrationOffice electronicSystem : Bool) (elapsedDays : Nat) : Prop :=
+  informationChanged = true →
+    elapsedDays ≤ 15 ∧ (localRegistrationOffice = true ∨ electronicSystem = true)
+
+theorem changed_information_requires_timely_application
+    (localRegistrationOffice electronicSystem : Bool) (elapsedDays : Nat)
+    (h : dogRegistrationUpdateSatisfied true localRegistrationOffice electronicSystem elapsedDays) :
+    elapsedDays ≤ 15 ∧ (localRegistrationOffice = true ∨ electronicSystem = true) :=
+  h rfl
+
+example : dogRegistrationUpdateSatisfied true false true 15 := by
+  unfold dogRegistrationUpdateSatisfied
+  decide
+example : ¬ dogRegistrationUpdateSatisfied true true false 16 := by
+  unfold dogRegistrationUpdateSatisfied
+  decide
+example : ¬ dogRegistrationUpdateSatisfied true false false 15 := by
+  unfold dogRegistrationUpdateSatisfied
+  decide
+```
+
+</details>
+
+> 第十二条　有下列情形之一的，养犬人应当在15日内向原登记机关申请办理变更或者注销登记，登记部门发现超过时限未办理变更或者注销登记的，注销其养犬登记证：
+> （一）转让、迁出犬只的；
+> （二）将犬只送交犬只收容留检场所不再饲养的；
+> （三）犬只死亡、失踪或者被依法没收的；
+> （四）法律、法规规定的其他情形。
+
+[第 12 条 · 第十二条 · 查看 Lean 形式化](文山壮族苗族自治州城市养犬管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十二条。发生列明情形后十五日内向原登记机关申请变更或者注销登记。登记部门发现逾期未办理的，注销登记证。 -/
+def dogRegistrationDispositionApplicationSatisfied
+    (specifiedEvent originalAuthority changeRequested cancellationRequested : Bool) (elapsedDays : Nat) : Prop :=
+  specifiedEvent = true →
+    elapsedDays ≤ 15 ∧ originalAuthority = true ∧
+      (changeRequested = true ∨ cancellationRequested = true)
+
+def dogRegistrationCertificateCancellationRequired
+    (specifiedEvent departmentDiscovered dispositionCompleted : Bool) (elapsedDays : Nat) : Prop :=
+  specifiedEvent = true ∧ departmentDiscovered = true ∧ 15 < elapsedDays ∧
+    dispositionCompleted = false
+
+theorem registration_certificate_cancellation_after_overdue_discovery (elapsedDays : Nat) :
+    dogRegistrationCertificateCancellationRequired true true false elapsedDays ↔
+      15 < elapsedDays := by
+  simp [dogRegistrationCertificateCancellationRequired]
+
+example : dogRegistrationDispositionApplicationSatisfied true true false true 15 := by
+  unfold dogRegistrationDispositionApplicationSatisfied
+  decide
+example : dogRegistrationCertificateCancellationRequired true true false 16 := by
+  unfold dogRegistrationCertificateCancellationRequired
+  decide
+example : ¬ dogRegistrationCertificateCancellationRequired true false false 16 := by
+  unfold dogRegistrationCertificateCancellationRequired
+  decide
+```
+
+</details>
+
+> 第三十条　本条例自2026年1月1日起施行。
+
+[第 30 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260101 day
+
+theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [文山壮族苗族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701857a980f7a6647)
 
 索引公布日 2022-11-30，施行日 2023-01-01。
@@ -265,31 +365,6 @@ example : boundaryRiverProcedureSatisfied true false = false := by decide
 
 </details>
 
-### [文山壮族苗族自治州城市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97)
-
-索引公布日 2025-11-28。
-
-> 第三十条　本条例自2026年1月1日起施行。
-
-[第 30 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260101 day
-
-theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -298,7 +373,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [文山壮族苗族自治州乡村清洁条例](原文/文山壮族苗族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c90c4c78830d8) | 21 | [9](文山壮族苗族自治州乡村清洁条例.lean#L11) · [13](文山壮族苗族自治州乡村清洁条例.lean#L27) |
 | [文山壮族苗族自治州养老服务促进条例](原文/文山壮族苗族自治州养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760195f9902d6b310b) | 47 | [24](文山壮族苗族自治州养老服务促进条例.lean#L11) · [25](文山壮族苗族自治州养老服务促进条例.lean#L42) |
+| [文山壮族苗族自治州城市养犬管理条例](原文/文山壮族苗族自治州城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97) | 30 | [11](文山壮族苗族自治州城市养犬管理条例.lean#L11) · [12](文山壮族苗族自治州城市养犬管理条例.lean#L37) · [30](施行日期.lean#L1) |
 | [文山壮族苗族自治州文明行为促进条例](原文/文山壮族苗族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857a980f7a6647) | 33 | [21](文山壮族苗族自治州文明行为促进条例.lean#L11) · [28](文山壮族苗族自治州文明行为促进条例.lean#L34) |
 | [文山壮族苗族自治州河道管理条例](原文/文山壮族苗族自治州河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857ad126be671c) | 34 | [15](文山壮族苗族自治州河道管理条例.lean#L11) · [28](文山壮族苗族自治州河道管理条例.lean#L28) |
 | [文山壮族苗族自治州人民代表大会及其常务委员会立法条例](原文/文山壮族苗族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965b2b85066610) | 56 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 期限余量](数值规则.lean#L11) · [第 43 条 · 日数余量](条文补录001.lean#L14) · [第 44 条 · 日数余量](条文补录001.lean#L28) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [第 54 条 · 义务](行为规范001.lean#L16) · [第 55 条 · 义务](行为规范001.lean#L20) |
-| [文山壮族苗族自治州城市养犬管理条例](原文/文山壮族苗族自治州城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97) | 30 | [30](施行日期.lean#L1) |

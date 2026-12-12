@@ -2,7 +2,7 @@
 
 [返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **7 件**。其中 7 件合计 **327 条**，0 件条数待核。已开始 7 件，含 54 条规则和 1 条施行日。
+候选 **7 件**。其中 7 件合计 **327 条**，0 件条数待核。已开始 7 件，含 56 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -254,6 +254,83 @@ example : ¬ parkingMisuseFineApplies true false true false 5000 := by
 
 </details>
 
+### [临夏回族自治州黄河文化保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0)
+
+索引公布日 2026-10-14，施行日 2026-12-01。
+
+> 第二十一条　自治州、县（市）人民政府对列入保护目录且存续状态受到威胁、濒临消失的黄河文化资源，应当组织有关部门依法采取抢救性保护措施。
+
+[第 21 条 · 目录内存续受威胁且濒临消失的黄河文化资源 · 查看 Lean 形式化](临夏回族自治州黄河文化保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 目录内存续受威胁且濒临消失的黄河文化资源。自治州、县（市）人民政府对符合所列条件的资源，应组织有关部门依法采取抢救性保护措施。 -/
+def rescueProtectionDuty (listed threatened nearDisappearance : Bool) : Bool :=
+  listed && threatened && nearDisappearance
+
+theorem rescueDutyRequiresListing (threatened nearDisappearance : Bool) :
+    rescueProtectionDuty false threatened nearDisappearance = false := by
+  cases threatened <;> cases nearDisappearance <;> decide
+
+example : rescueProtectionDuty true true true = true := by decide
+example : rescueProtectionDuty true true false = false := by decide
+```
+
+</details>
+
+> 第四十九条　公民、法人和其他组织通过公益性社会团体或者县级以上人民政府及其有关部门捐赠财产用于黄河文化保护传承弘扬的，依法享受税收优惠。捐赠人对捐赠的黄河文化设施可以依法留名纪念。
+
+[第 49 条 · 黄河文化保护传承弘扬财产捐赠 · 查看 Lean 形式化](临夏回族自治州黄河文化保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 黄河文化保护传承弘扬财产捐赠。通过公益性社会团体或县级以上人民政府及其有关部门捐赠财产用于黄河文化保护传承弘扬的，依法享受税收优惠。 -/
+inductive DonationChannel where
+  | publicInterestSocialOrganization | countyOrHigherGovernmentOrDepartment | other
+
+def coveredDonation (channel : DonationChannel) (forCulturalProtection : Bool) : Bool :=
+  match channel with
+  | .publicInterestSocialOrganization
+  | .countyOrHigherGovernmentOrDepartment => forCulturalProtection
+  | .other => false
+
+theorem donationChannelsHaveSamePurposeRequirement (forCulturalProtection : Bool) :
+    coveredDonation .publicInterestSocialOrganization forCulturalProtection =
+    coveredDonation .countyOrHigherGovernmentOrDepartment forCulturalProtection := by
+  rfl
+
+example : coveredDonation .countyOrHigherGovernmentOrDepartment true = true := by decide
+example : coveredDonation .other true = false := by decide
+example : coveredDonation .publicInterestSocialOrganization false = false := by decide
+```
+
+</details>
+
+> 第五十五条　本条例自2026年12月1日起施行。
+
+[第 55 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261201 day
+
+theorem boundary : ¬ started 20261130 ∧ started 20261201 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [甘肃省临夏回族自治州物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c)
 
 国家库镜像公布日 2025-04-10，施行日 2025-05-01。
@@ -287,31 +364,6 @@ example : shortfall 2 = 0 := by decide
 
 </details>
 
-### [临夏回族自治州黄河文化保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0)
-
-索引公布日 2026-10-14。
-
-> 第五十五条　本条例自2026年12月1日起施行。
-
-[第 55 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261201 day
-
-theorem boundary : ¬ started 20261130 ∧ started 20261201 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -322,6 +374,6 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [临夏回族自治州养犬管理条例](原文/临夏回族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dc5bdfa56140) | 49 | [20](临夏回族自治州养犬管理条例.lean#L11) · [45](临夏回族自治州养犬管理条例.lean#L29) |
 | [临夏回族自治州古树名木保护管理条例](原文/临夏回族自治州古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817af6e6cd017b04570f4a07f1) | 40 | [17](临夏回族自治州古树名木保护管理条例.lean#L11) · [28](临夏回族自治州古树名木保护管理条例.lean#L40) |
 | [临夏回族自治州城市机动车停车管理条例](原文/临夏回族自治州城市机动车停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b723a9576cea) | 41 | [14](临夏回族自治州城市机动车停车管理条例.lean#L11) · [37](临夏回族自治州城市机动车停车管理条例.lean#L29) |
+| [临夏回族自治州黄河文化保护条例](原文/临夏回族自治州黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0) | 55 | [21](临夏回族自治州黄河文化保护条例.lean#L11) · [49](临夏回族自治州黄河文化保护条例.lean#L26) · [55](施行日期.lean#L1) |
 | [甘肃省临夏回族自治州物业管理条例](原文/甘肃省临夏回族自治州物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 并列六项任务](条文补录1101.lean#L13) · [第 9 条 · 日数余量](条文补录001.lean#L28) · [第 10 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 11 条 · 数量上限](条文补录101.lean#L26) · [第 12 条 · 全部条件](条文补录001.lean#L49) · [第 13 条 · 任一情形](条文补录001.lean#L65) · [第 14 条 · 数量下限](条文补录101.lean#L39) · [第 15 条 · 日数余量](条文补录001.lean#L84) · [第 16 条 · 义务](行为规范001.lean#L23) · [第 17 条 · 条件义务](条文补录401.lean#L54) · [第 18 条 · 日数余量](条文补录001.lean#L101) · [第 19 条 · 并列义务](条文补录401.lean#L67) · [第 20 条 · 禁止行为](条文补录001.lean#L114) · [第 21 条 · 任一情形](条文补录001.lean#L132) · [第 22 条 · 日数余量](条文补录001.lean#L150) · [第 26 条 · 任一情形](条文补录001.lean#L172) · [第 27 条 · 分项义务](条文补录301.lean#L52) · [第 30 条 · 并列义务](条文补录401.lean#L80) · [第 31 条 · 条件义务](条文补录401.lean#L93) · [第 33 条 · 义务](行为规范001.lean#L27) · [第 34 条 · 分项义务](条文补录301.lean#L75) · [35](甘肃省临夏回族自治州物业管理条例.lean#L12) · [第 36 条 · 提前量](条文补录101.lean#L50) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 39 条 · 两项禁止](条文补录601.lean#L14) · [第 43 条 · 两项禁止](条文补录601.lean#L27) · [第 48 条 · 及时办理](条文补录1201.lean#L26) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 53 条 · 罚款区间](条文补录001.lean#L191) · [第 54 条 · 罚款区间](条文补录001.lean#L204) · [第 56 条 · 任一情形](条文补录001.lean#L217) |
-| [临夏回族自治州黄河文化保护条例](原文/临夏回族自治州黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0) | 55 | [55](施行日期.lean#L1) |
 | [甘肃省临夏回族自治州人民代表大会及其常务委员会立法条例](原文/甘肃省临夏回族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f6f96f135093e) | 49 | [第 5 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 社会公开](条文补录1201.lean#L13) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 13 条 · 义务](行为规范001.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L16) · [第 20 条 · 条件义务](条文补录401.lean#L15) · [第 32 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 条件义务](条文补录401.lean#L28) · [第 46 条 · 日数余量](条文补录001.lean#L14) · [第 47 条 · 条件义务](条文补录401.lean#L41) · [第 48 条 · 直接负责事项](条文补录801.lean#L11) |
