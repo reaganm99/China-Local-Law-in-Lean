@@ -1,5 +1,40 @@
 import Std
 
+/-!
+《丽江市旅游条例》 · 2021年12月28日通过，2022年1月17日云南省人大常委会批准，2022年1月25日公布
+https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea530a5577ea3
+
+第24条　旅行社组织、接待旅游者不得指定具体购物场所。经双方协商一致或者旅游者要求，且不影响其他旅游者行程安排的，可以安排自愿购物。
+
+适用于旅行社组织、接待旅游者。是否协商一致、由旅游者提出要求、影响其他旅游者行程，均由外部核定。
+-/
+
+namespace LocalLaw.«云南省».«丽江市».«旅游»
+
+/- 原文 · 第二十四条（全文）
+第二十四条
+旅行社组织、接待旅游者，不得指定具体购物场所。经双方协商一致或者旅游者要求，且不影响其他旅游者行程安排的，可以安排旅游者自愿购物。
+-/
+def compliesWithVenueRule (designatesSpecificVenue : Bool) : Prop :=
+  designatesSpecificVenue = false
+
+def mayArrangeVoluntaryShopping (agreed requested affectsOtherItineraries : Bool) : Prop :=
+  (agreed = true ∨ requested = true) ∧ affectsOtherItineraries = false
+
+theorem itinerary_impact_precludes_voluntary_shopping (agreed requested : Bool) :
+    ¬ mayArrangeVoluntaryShopping agreed requested true := by
+  intro permitted
+  cases permitted.2
+
+example : compliesWithVenueRule false := by unfold compliesWithVenueRule; decide
+example : ¬ compliesWithVenueRule true := by unfold compliesWithVenueRule; decide
+example : mayArrangeVoluntaryShopping true false false := by unfold mayArrangeVoluntaryShopping; decide
+example : mayArrangeVoluntaryShopping false true false := by unfold mayArrangeVoluntaryShopping; decide
+example : ¬ mayArrangeVoluntaryShopping false false false := by unfold mayArrangeVoluntaryShopping; decide
+example : ¬ mayArrangeVoluntaryShopping false true true := by unfold mayArrangeVoluntaryShopping; decide
+
+end LocalLaw.«云南省».«丽江市».«旅游»
+
 /-
 《昆明市学校食品安全管理条例》第二十九条首句中的留样时长（2025年10月31日市人大常委会通过，2025年11月26日省人大常委会批准）
 https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=104270
@@ -349,6 +384,34 @@ example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«内蒙古自治区».«鄂尔多斯市».«草案征求意见»
 
+/-!
+《吉林市电梯安全管理条例》 · 2025年11月18日通过，2026年3月24日吉林省人大常委会批准，2026年3月27日公布
+https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d89a893ad50f2
+
+第12条　电梯及其部件应符合安全技术规范及相关标准，相关技术资料和文件应齐全。
+
+模型适用于电梯销售单位销售的电梯和电梯部件。是否符合规范及标准、相关资料与文件是否齐全由外部核定。
+-/
+
+namespace LocalLaw.«吉林省».«吉林市».«电梯安全管理»
+
+/- 原文 · 第十二条（全文）
+第十二条　电梯销售单位销售的电梯和电梯部件，应当符合安全技术规范及相关标准的要求；其设计文件、产品质量合格证明、安装及使用维护保养说明等相关技术资料和文件应当齐全。
+-/
+def meetsSaleRequirements (safetyStandardsMet documentsComplete : Bool) : Prop :=
+  safetyStandardsMet = true ∧ documentsComplete = true
+
+theorem incomplete_documents_preclude_compliance (safetyStandardsMet : Bool) :
+    ¬ meetsSaleRequirements safetyStandardsMet false := by
+  intro meets
+  cases meets.2
+
+example : meetsSaleRequirements true true := by unfold meetsSaleRequirements; decide
+example : ¬ meetsSaleRequirements true false := by unfold meetsSaleRequirements; decide
+example : ¬ meetsSaleRequirements false true := by unfold meetsSaleRequirements; decide
+
+end LocalLaw.«吉林省».«吉林市».«电梯安全管理»
+
 /- 《松原市制定地方性法规条例》
 https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163713dc6794566
 按索引 2018-04-09 公布版本，2018-04-10 施行。依据国家库镜像选录，效力待核。
@@ -409,6 +472,46 @@ example : ¬ meetsNoticeRequirement true 86401 false := by unfold meetsNoticeReq
 example : meetsNoticeRequirement true 86401 true := by unfold meetsNoticeRequirement; decide
 
 end LocalLaw.«吉林省».«长春市».«公园»
+
+/-!
+《乐山市海绵城市建设管理条例》 · 2025年4月28日通过，2025年5月28日四川省人大常委会批准，2025年5月30日公布
+https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c007dbaf0212
+
+第16条　海绵城市建设内容纳入建设工程竣工验收范围，未验收或验收不合格的不得交付使用。工程竣工验收合格后，建设单位应向城市建设档案管理机构移交符合规定的档案资料。
+
+验收状态由外部核定。档案移交义务以工程竣工验收合格为触发条件。
+-/
+
+namespace LocalLaw.«四川省».«乐山市».«海绵城市建设管理»
+
+/- 原文 · 第十六条（全文）
+第十六条　海绵城市建设内容纳入建设工程竣工验收范围，未经验收或者验收不合格的，不得交付使用。
+建设单位应当在工程竣工验收合格后，向城市建设档案管理机构移交符合规定的海绵城市建设工程档案资料。
+-/
+inductive Acceptance where
+  | pending
+  | failed
+  | passed
+  deriving DecidableEq
+
+def meetsArticleDeliveryCondition (includedInAcceptance : Bool) (result : Acceptance) : Prop :=
+  includedInAcceptance = true ∧ result = .passed
+
+def mustTransferArchives (completionAcceptance : Acceptance) : Prop :=
+  completionAcceptance = .passed
+
+theorem delivery_requires_inclusion_and_passed_acceptance (includedInAcceptance : Bool)
+    (result : Acceptance) (h : meetsArticleDeliveryCondition includedInAcceptance result) :
+    includedInAcceptance = true ∧ result = .passed := h
+
+example : meetsArticleDeliveryCondition true .passed := by unfold meetsArticleDeliveryCondition; decide
+example : ¬ meetsArticleDeliveryCondition false .passed := by unfold meetsArticleDeliveryCondition; decide
+example : ¬ meetsArticleDeliveryCondition true .pending := by unfold meetsArticleDeliveryCondition; decide
+example : ¬ meetsArticleDeliveryCondition true .failed := by unfold meetsArticleDeliveryCondition; decide
+example : mustTransferArchives .passed := by unfold mustTransferArchives; decide
+example : ¬ mustTransferArchives .pending := by unfold mustTransferArchives; decide
+
+end LocalLaw.«四川省».«乐山市».«海绵城市建设管理»
 
 /- 《内江市人民代表大会及其常务委员会立法条例》
 https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965d0be4ef001c
@@ -1098,6 +1201,40 @@ example : ¬ meetsDeadlines 25 48 := by unfold meetsDeadlines; decide
 
 end LocalLaw.«宁夏回族自治区».«银川市».«电梯使用安全»
 
+/- 《亳州市住宅电梯安全管理条例》
+国家库镜像公布日 2025-07-22，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff8081819878641401987e4a2d452e75
+从接到电梯困人报告或者调度指令起计，城市建成区的到场时限为三十分钟，其他区域不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。本条明确排除不可抗力，相关事实由外部认定。
+-/
+
+namespace LocalLaw.«安徽省».«亳州市».«电梯到场时间»
+
+/- 原文 · 第九条（全文）
+第九条　住宅电梯维护保养单位应当对其维护保养电梯的安全性能负责，遵守下列规定：
+（一）按照法律法规和电梯安全技术规范规定的相关要求制定住宅电梯维护保养方案，实施住宅电梯维护保养，真实填写维护保养记录；
+（二）进行现场作业时，持证作业人员不得少于一人，并采取必要的安全防护措施；
+（三）发现住宅电梯存在安全隐患且不能当场排除的，应当及时告知电梯使用单位暂停使用电梯，并提出处理建议；发现严重事故隐患的，及时向市场监督管理部门报告；
+（四）制定应急救援预案，应急救援电话保持二十四小时实时有效应答，接到电梯困人报告或者调度指令后，应当立即派出维护保养人员赶赴现场实施救援，除不可抗力外，城市建成区抵达时间不得超过三十分钟，其他区域不得超过一小时；
+（五）法律、法规和安全技术规范规定的其他规定。
+-/
+/-- inner 表示位于条文所指的城市建成区，返回秒数上限。 -/
+def deadline (inner : Bool) (forceMajeure : Bool) : Option Nat :=
+  if forceMajeure then none else
+  if inner then some 1800 else some 3600
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true false = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false false = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true false = some 1800 := by decide
+example : deadline false false = some 3600 := by decide
+example : deadline true true = none := by decide
+
+end LocalLaw.«安徽省».«亳州市».«电梯到场时间»
+
 /-!
 《合肥市全民健身场地设施条例》 · 2024年8月28日通过，2024年9月29日安徽省人大常委会批准，2024年10月15日公布
 https://flk.npc.gov.cn/detail?id=ff808181927f127601932d5dceca5a14
@@ -1130,6 +1267,103 @@ example : ¬ meetsNamedRequirements 100 100 true false := by unfold meetsNamedRe
 
 end LocalLaw.«安徽省».«合肥市».«全民健身场地设施»
 
+/- 《宣城市电梯安全管理条例》
+国家库镜像公布日 2025-12-10，施行日 2026-03-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019ba08333c74eed
+从接到电梯困人故障或者事故通知起计，城市建成区的到场时限为三十分钟，其他区域一般不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。其他区域仅核对通常标准，特殊情形返回 none。
+-/
+
+namespace LocalLaw.«安徽省».«宣城市».«电梯到场时间»
+
+/- 原文 · 第十五条（全文）
+第十五条　电梯维护保养单位应当履行下列义务：
+（一）按照安全技术规范以及电梯产品安装使用维护说明书的要求编制电梯维护保养方案；
+（二）按照安全技术规范的要求，指派具有相应资格的人员定期对电梯进行维护保养，落实安全防护措施，保证作业安全；
+（三）制定应急措施和救援预案，每半年至少针对本单位维保的不同类别（类型）电梯进行一次应急演练；
+（四）定期组织对电梯维护保养人员进行安全教育和技能培训，培训记录存档备查；
+（五）对电梯故障等情况及时详细记录；
+（六）及时排除故障，暂时难以排除的，告知电梯使用单位在故障排除前停用电梯，将解决方案书面告知电梯使用单位；
+（七）建立二十四小时应急救援制度，保证应急救援电话畅通，接到电梯困人故障或者事故通知后，维护保养人员应当立即赶赴现场实施救援，城市建成区抵达时间不超过三十分钟，其他区域一般不超过一小时；
+（八）依托统一的电梯应急救援平台，将维护保养记录实时录入电梯安全信息化监管系统；
+（九）法律法规和安全技术规范规定的其他义务。
+电梯维护保养单位不得通过更改软件程序、变动硬件设施、设置密码等手段设置技术障碍，影响电梯正常运行、修理、维护保养、检验、检测。
+-/
+/-- inner 表示位于条文所指的城市建成区，返回秒数上限。 -/
+def deadline (inner : Bool) (ordinary : Bool) : Option Nat :=
+  if inner then some 1800 else if ordinary then some 3600 else none
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true true = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false true = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true true = some 1800 := by decide
+example : deadline false true = some 3600 := by decide
+example : deadline false false = none := by decide
+
+end LocalLaw.«安徽省».«宣城市».«电梯到场时间»
+
+/- 《淮北市电梯安全条例》
+国家库镜像公布日 2018-12-07，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167e306af0b451c
+从接到电梯困人故障报告或者事故通知起计，市区的到场时限为三十分钟，其他区域一般不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。其他区域仅核对通常标准，特殊情形返回 none。
+-/
+
+namespace LocalLaw.«安徽省».«淮北市».«电梯到场时间»
+
+/- 原文 · 第四十四条（全文）
+第四十四条　维护保养单位接到电梯困人故障报告或者事故通知后，维护保养人员应当及时抵达现场实施救援，市区抵达时间不超过三十分钟，其他地区一般不超过一小时。
+现场救援完成后，维护保养单位应当对电梯进行检修，排除故障。
+-/
+/-- inner 表示位于条文所指的市区，返回秒数上限。 -/
+def deadline (inner : Bool) (ordinary : Bool) : Option Nat :=
+  if inner then some 1800 else if ordinary then some 3600 else none
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true true = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false true = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true true = some 1800 := by decide
+example : deadline false true = some 3600 := by decide
+example : deadline false false = none := by decide
+
+end LocalLaw.«安徽省».«淮北市».«电梯到场时间»
+
+/- 《淮南市电梯安全管理条例》
+国家库镜像公布日 2022-08-09，施行日 2022-09-01
+https://flk.npc.gov.cn/detail?id=ff80818182fddabe01831c005d5660f0
+从接到电梯困人故障报告起计，城区范围内的到场时限为三十分钟，其他区域一般不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。本条明确排除不可抗力，相关事实由外部认定。其他区域仅核对通常标准，特殊情形返回 none。
+-/
+
+namespace LocalLaw.«安徽省».«淮南市».«电梯到场时间»
+
+/- 原文 · 第二十一条（全文）
+第二十一条　除不可抗力外，维护保养单位接到电梯困人故障报告后，城区范围内不超过三十分钟，其他区域一般不超过一小时到达现场实施救援。
+-/
+/-- inner 表示位于条文所指的城区范围内，返回秒数上限。 -/
+def deadline (inner : Bool) (forceMajeure : Bool) (ordinary : Bool) : Option Nat :=
+  if forceMajeure then none else
+  if inner then some 1800 else if ordinary then some 3600 else none
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true false true = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false false true = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true false true = some 1800 := by decide
+example : deadline false false true = some 3600 := by decide
+example : deadline true true true = none := by decide
+example : deadline false false false = none := by decide
+
+end LocalLaw.«安徽省».«淮南市».«电梯到场时间»
+
 /-!
 《芜湖市电梯安全管理条例》 · 2018年10月31日通过，2018年11月23日安徽省人大常委会批准
 https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167e31e7c4745bf
@@ -1159,6 +1393,120 @@ example : arrivesOnTime 3600 false := by unfold arrivesOnTime; decide
 example : ¬ arrivesOnTime 3601 false := by unfold arrivesOnTime; decide
 
 end LocalLaw.«安徽省».«芜湖市».«电梯安全»
+
+/-!
+《蚌埠市电动自行车管理规定》 · 2023年8月31日通过，2023年9月22日安徽省人大常委会批准，2023年10月9日公布
+https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b8481307152d7
+
+第14条　集中充电综合服务费应明码标价，设施用电依场所执行规定电价，物业服务企业或者其他管理人不得额外加价收取电费。
+
+模型适用于电动自行车集中充电设施。电价执行情况及是否额外加价由外部核定。
+模型覆盖明码标价、电价及加价禁令，第三款规定鼓励措施。
+-/
+
+namespace LocalLaw.«安徽省».«蚌埠市».«电动自行车管理»
+
+/- 原文 · 第十四条（全文）
+第十四条　电动自行车集中充电设施经营者收取充电综合服务费应当明码标价。
+住宅小区内电动自行车集中充电设施用电，执行居民生活合表电价并实行峰谷分时电价；住宅小区以外电动自行车集中充电设施用电，按其所在场所执行相应分类电价。物业服务企业或者其他管理人不得额外向电动自行车集中充电设施经营者加价收取电费。
+鼓励电动自行车集中充电设施经营者降低充电服务费，或者在充电综合服务费不变的情况下延长充电时间，引导居民使用集中充电设施。鼓励物业服务企业或者其他管理人不向电动自行车集中充电设施经营者收取管理费用或者少收管理费用。
+-/
+def meetsMandatoryChargingRequirements (inResidentialCommunity chargesServiceFee priceDisclosed
+    residentialTariff timeOfUseTariff siteTariff managerAddsElectricityMarkup : Bool) : Prop :=
+  (chargesServiceFee = true → priceDisclosed = true) ∧
+    (if inResidentialCommunity then residentialTariff = true ∧ timeOfUseTariff = true
+     else siteTariff = true) ∧
+    managerAddsElectricityMarkup = false
+
+theorem manager_electricity_markup_precludes_compliance (inResidentialCommunity chargesServiceFee
+    priceDisclosed residentialTariff timeOfUseTariff siteTariff : Bool) :
+    ¬ meetsMandatoryChargingRequirements inResidentialCommunity chargesServiceFee priceDisclosed
+      residentialTariff timeOfUseTariff siteTariff true := by
+  intro meets
+  cases meets.2.2
+
+example : meetsMandatoryChargingRequirements true true true true true false false := by
+  unfold meetsMandatoryChargingRequirements
+  decide
+
+example : ¬ meetsMandatoryChargingRequirements true true true true false false false := by
+  unfold meetsMandatoryChargingRequirements
+  decide
+
+example : meetsMandatoryChargingRequirements false false false false false true false := by
+  unfold meetsMandatoryChargingRequirements
+  decide
+
+example : ¬ meetsMandatoryChargingRequirements false true false false false true false := by
+  unfold meetsMandatoryChargingRequirements
+  decide
+
+example : ¬ meetsMandatoryChargingRequirements false true true false false true true := by
+  unfold meetsMandatoryChargingRequirements
+  decide
+
+end LocalLaw.«安徽省».«蚌埠市».«电动自行车管理»
+
+/- 《铜陵市住宅电梯安全管理条例》
+国家库镜像公布日 2021-10-25，施行日 2021-10-25
+https://flk.npc.gov.cn/detail?id=ff8081817d283474017d2b5f709a0449
+从接到乘客被困电梯报告起计，城市建成区或枞阳县枞阳镇的到场时限为三十分钟。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。所列两区域以外不从该项推导到场期限。
+-/
+
+namespace LocalLaw.«安徽省».«铜陵市».«电梯到场时间»
+
+/- 原文 · 第二十条（全文）
+第二十条　维护保养单位应当遵守下列规定:
+（一）应当建立区域住宅电梯救援网络，实现快速专业救援；
+（二）维护保养现场作业人员应当至少有一人具有相应资格；
+（三）对住宅电梯应当至少每十五日进行一次清洁、润滑、调整和检查，建立每部住宅电梯的维护保养记录，维护保养记录应当经住宅电梯使用单位安全管理人员签字确认，并归入电梯技术档案，档案至少保存四年；
+（四）发现事故隐患的应当及时采取措施予以消除，难以消除的，应当及时书面通知住宅电梯使用单位暂停使用电梯；发现严重事故隐患的应当同时向特种设备安全监督管理部门报告；
+（五）不得转包、分包或者变相转包、分包维护保养业务；
+（六）接到乘客被困电梯报告后，电梯维护保养单位的作业人员应当迅速赶赴现场实施救援，城市建成区和枞阳县枞阳镇范围内抵达时间不得超过三十分钟；
+（七）法律、法规、安全技术规范的其他规定。
+-/
+def within (sec : Nat) : Prop := sec ≤ 30 * 60
+
+theorem last_second (sec : Nat) :
+    (within sec ∧ ¬ within (sec + 1)) ↔ sec = 1800 := by
+  unfold within
+  omega
+
+example : within 1800 := by unfold within; decide
+example : ¬ within 1801 := by unfold within; decide
+
+def namedArea (builtUp zongyangTown : Bool) : Bool := builtUp || zongyangTown
+example : namedArea false true = true ∧ namedArea false false = false := by decide
+
+end LocalLaw.«安徽省».«铜陵市».«电梯到场时间»
+
+/- 《马鞍山市电梯安全管理条例》
+国家库镜像公布日 2023-04-12，施行日 2023-06-01
+https://flk.npc.gov.cn/detail?id=ff80818187c29b500187efdd3efe7640
+从接到电梯困人报告起计，城区范围内的到场时限为三十分钟，其他区域不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。
+-/
+
+namespace LocalLaw.«安徽省».«马鞍山市».«电梯到场时间»
+
+/- 原文 · 第二十八条（全文）
+第二十八条　电梯维护保养单位接到电梯困人报告应当及时到达现场实施救援，城区范围内到达时间不得超过三十分钟，其他区域不得超过一小时。
+-/
+/-- inner 表示位于条文所指的城区范围内，返回秒数上限。 -/
+def deadline (inner : Bool) : Option Nat :=
+  if inner then some 1800 else some 3600
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true = some 1800 := by decide
+example : deadline false = some 3600 := by decide
+
+end LocalLaw.«安徽省».«马鞍山市».«电梯到场时间»
 
 /- 《东营市制定地方性法规条例》
 https://flk.npc.gov.cn/detail?id=ff808181927f1276019648262ec8248c
@@ -1190,6 +1538,36 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«山东省».«东营市».«草案征求意见»
+
+/- 《临沂市电梯安全条例》
+国家库镜像公布日 2025-07-31，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f58898987ed9
+从接到电梯安全应急处置平台调度指令起计，城区范围内的到场时限为三十分钟，其他区域不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。本条明确排除不可抗力，相关事实由外部认定。
+-/
+
+namespace LocalLaw.«山东省».«临沂市».«电梯到场时间»
+
+/- 原文 · 第三十条（全文）
+第三十条　电梯维护保养单位应当服从电梯安全应急处置平台的指挥调度。除不可抗力外，电梯维护保养单位接到电梯安全应急处置平台调度指令后，城区范围内应当在三十分钟内、其他区域在一小时内到达现场。
+现场救援完成后，电梯维护保养单位应当及时向电梯安全应急处置平台报告救援情况。
+-/
+/-- inner 表示位于条文所指的城区范围内，返回秒数上限。 -/
+def deadline (inner : Bool) (forceMajeure : Bool) : Option Nat :=
+  if forceMajeure then none else
+  if inner then some 1800 else some 3600
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true false = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false false = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true false = some 1800 := by decide
+example : deadline false false = some 3600 := by decide
+example : deadline true true = none := by decide
+
+end LocalLaw.«山东省».«临沂市».«电梯到场时间»
 
 /- 《威海市制定地方性法规条例》
 https://flk.npc.gov.cn/detail?id=ff808181927f12760193f7aa011b6077
@@ -1378,6 +1756,40 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«山东省».«济南市».«草案征求意见»
+
+/-!
+《淄博市居家养老服务条例》 · 2024年12月20日通过，2025年1月18日山东省人大常委会批准，2025年1月21日公布
+https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901951312c8f6109f
+
+第13条　区县人民政府应按镇、街道分别配置至少一处综合性养老服务设施，带动周边村（社区）居家养老服务发展。
+
+输入列表逐项记录同一区县各镇、街道的综合性养老服务设施数量，每个镇、街道各对应一项。
+模型覆盖逐单位配置的最低数量，设施资格及对周边村（社区）的带动作用由外部核定。
+-/
+
+namespace LocalLaw.«山东省».«淄博市».«居家养老服务»
+
+/- 原文 · 第十三条（全文）
+第十三条　区县人民政府应当以镇、街道为单位，至少配置一处综合性养老服务设施，辐射带动周边村（社区）居家养老服务发展。
+-/
+def meetsMinimumFacilityCoverage (unitFacilityCounts : List Nat) : Prop :=
+  ∀ count ∈ unitFacilityCounts, 1 ≤ count
+
+theorem unserved_unit_precludes_minimum_coverage (unitFacilityCounts : List Nat)
+    (unserved : 0 ∈ unitFacilityCounts) : ¬ meetsMinimumFacilityCoverage unitFacilityCounts := by
+  intro meets
+  exact (by decide : ¬ (1 ≤ 0)) (meets 0 unserved)
+
+example : meetsMinimumFacilityCoverage [1, 2] := by
+  intro count member
+  simp at member
+  rcases member with rfl | rfl <;> decide
+
+example : ¬ meetsMinimumFacilityCoverage [5, 0, 2] := by
+  apply unserved_unit_precludes_minimum_coverage
+  simp
+
+end LocalLaw.«山东省».«淄博市».«居家养老服务»
 
 /- 《滨州市制定地方性法规条例》
 https://flk.npc.gov.cn/detail?id=ff808181907351a50190ca217b1755af
@@ -2602,6 +3014,36 @@ example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«柳州市».«草案征求意见»
 
+/-!
+《桂林市政务服务条例》 · 2026年2月28日通过，2026年5月28日广西壮族自治区人大常委会批准，2026年6月10日公布
+https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019f01e0f77e6cf6
+
+第13条　政务服务部门对非其主管的相关政策规定或审批监管信息有疑问的，可以函告有关部门。有关部门应自收到函告之日起三个工作日内作出明确书面回复。
+
+限于有关部门收到本条所述函告的情形。自收函之日起计算的工作日数、回复是否明确及是否采用书面形式，均由外部核定。
+-/
+
+namespace LocalLaw.«广西壮族自治区».«桂林市».«政务服务»
+
+/- 原文 · 第十三条（全文）
+第十三条　政务服务部门对不属于本部门主管的行业规划、技术标准规范、工作规程等相关政策规定或者审批监管信息存在疑问的，可以采取函告方式与有关部门进行沟通。有关部门应当自收到函告之日起三个工作日内作出明确书面回复。
+-/
+def meetsResponseRequirement (elapsedWorkingDays : Nat) (clear written : Bool) : Prop :=
+  elapsedWorkingDays ≤ 3 ∧ clear = true ∧ written = true
+
+theorem fourth_working_day_exceeds_response_deadline (elapsedWorkingDays : Nat)
+    (clear written : Bool) (h : 4 ≤ elapsedWorkingDays) :
+    ¬ meetsResponseRequirement elapsedWorkingDays clear written := by
+  intro response
+  exact Nat.not_succ_le_self 3 (Nat.le_trans h response.1)
+
+example : meetsResponseRequirement 3 true true := by unfold meetsResponseRequirement; decide
+example : ¬ meetsResponseRequirement 4 true true := by unfold meetsResponseRequirement; decide
+example : ¬ meetsResponseRequirement 3 false true := by unfold meetsResponseRequirement; decide
+example : ¬ meetsResponseRequirement 3 true false := by unfold meetsResponseRequirement; decide
+
+end LocalLaw.«广西壮族自治区».«桂林市».«政务服务»
+
 /- 《梧州市立法条例》
 https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019efe42632f5f35
 按索引 2026-06-05 公布版本，2026-09-01 施行。依据国家库镜像选录，效力待核。
@@ -3110,6 +3552,50 @@ example : remaining true false false 29 = none := by decide
 end LocalLaw.«江西省».«上饶市».«草案征求意见»
 
 /-!
+《九江市历史建筑保护条例》 · 2019年5月28日通过，2019年7月26日江西省人大常委会批准，2019年8月15日公布
+https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d4df830de5dc3
+
+第13条　历史建筑名录应及时向社会公布，公布后应在三十个工作日内于历史建筑显著位置设置保护标志并建立档案。
+
+模型适用于市、县（市）人民政府。及时公布、设置位置是否显著由外部核定。
+保护标志设置和档案建立所用时间，以自名录公布之日起经过的工作日数表示。
+-/
+
+namespace LocalLaw.«江西省».«九江市».«历史建筑保护»
+
+/- 原文 · 第十三条（全文）
+第十三条  市、县（市）人民政府应当及时向社会公布历史建筑名录，并自公布之日起三十个工作日内，在历史建筑显著位置设置保护标志，建立档案。
+-/
+def meetsPublicationAndProtectionRequirements (publishedPromptly markerVisible : Bool)
+    (markerWorkdays archiveWorkdays : Nat) : Prop :=
+  publishedPromptly = true ∧ markerVisible = true ∧ markerWorkdays ≤ 30 ∧ archiveWorkdays ≤ 30
+
+theorem marker_after_thirty_workdays_precludes_compliance (publishedPromptly markerVisible : Bool)
+    (markerWorkdays archiveWorkdays : Nat) (late : 30 < markerWorkdays) :
+    ¬ meetsPublicationAndProtectionRequirements publishedPromptly markerVisible markerWorkdays
+      archiveWorkdays := by
+  intro meets
+  exact Nat.not_lt_of_ge meets.2.2.1 late
+
+example : meetsPublicationAndProtectionRequirements true true 30 30 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+
+example : ¬ meetsPublicationAndProtectionRequirements true true 31 30 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+
+example : ¬ meetsPublicationAndProtectionRequirements true true 30 31 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+
+example : ¬ meetsPublicationAndProtectionRequirements true false 30 30 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+
+end LocalLaw.«江西省».«九江市».«历史建筑保护»
+
+/-!
 《南昌市电梯安全管理条例》 · 2024年12月30日通过，2025年3月26日江西省人大常委会批准
 https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197a60ec7604076
 对照文本 https://www.nc.gov.cn/scgzbz/scjggzhbz/202506/8486a36ccc0547c48d31be49450034c9.shtml
@@ -3202,6 +3688,73 @@ example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«江西省».«赣州市».«草案征求意见»
 
+/-!
+《保定市养犬管理条例》 · 2021年7月8日通过，2021年9月29日河北省人大常委会批准，2021年10月12日公布
+https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb3eab755399
+
+第19条　养犬人应在取得犬狂犬病免疫证明后十日内向县级公安机关申请登记，并按期年检。
+
+取得免疫证明到提交登记申请的间隔以日计。受理机关是否为县级公安机关、是否按期年检由外部核定。
+-/
+
+namespace LocalLaw.«河北省».«保定市».«养犬管理»
+
+/- 原文 · 第十九条（全文）
+第十九条　本行政区域内实行养犬登记制度，养犬人应当在犬只取得犬狂犬病免疫证明后十日内，向县级公安机关申请办理养犬登记，养犬登记应当按期年检。
+-/
+def meetsRegistrationRequirements (daysSinceCertificate : Nat)
+    (appliedToCountyPolice inspectedOnTime : Bool) : Prop :=
+  daysSinceCertificate ≤ 10 ∧ appliedToCountyPolice = true ∧ inspectedOnTime = true
+
+theorem late_application_precludes_compliance (daysSinceCertificate : Nat)
+    (appliedToCountyPolice inspectedOnTime : Bool) (late : 10 < daysSinceCertificate) :
+    ¬ meetsRegistrationRequirements daysSinceCertificate appliedToCountyPolice inspectedOnTime := by
+  intro meets
+  exact Nat.not_lt_of_ge meets.1 late
+
+example : meetsRegistrationRequirements 10 true true := by
+  unfold meetsRegistrationRequirements
+  decide
+example : ¬ meetsRegistrationRequirements 11 true true := by
+  unfold meetsRegistrationRequirements
+  decide
+example : ¬ meetsRegistrationRequirements 10 false true := by
+  unfold meetsRegistrationRequirements
+  decide
+example : ¬ meetsRegistrationRequirements 10 true false := by
+  unfold meetsRegistrationRequirements
+  decide
+
+end LocalLaw.«河北省».«保定市».«养犬管理»
+
+/-!
+《唐山市城市供水用水管理条例》 · 2020年6月7日通过，2020年9月24日河北省人大常委会批准，2020年9月28日公布
+https://flk.npc.gov.cn/detail?id=ff808081752b7d4301756e2ab6383fe1
+
+第12条　新建、改建、扩建城市供水设施在投入使用或连接公共供水管网通水前，应清洗消毒并由有资质的机构检测合格。
+
+模型适用于新建、改建、扩建的城市供水设施。输入表示在投入使用或连接城市公共供水管网通水前已完成的事项。
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«城市供水用水»
+
+/- 原文 · 第十二条（全文）
+第十二条　新建、改建、扩建的城市供水设施，在投入使用或者与城市公共供水管网系统连接通水前，应当进行清洗消毒，并经具有相应资质的水质检测机构检测合格后，方可投入使用。
+-/
+def meetsPrerequisites (cleanedAndDisinfected qualifiedTestPassed : Bool) : Prop :=
+  cleanedAndDisinfected = true ∧ qualifiedTestPassed = true
+
+theorem missing_qualified_pass_precludes_readiness (cleanedAndDisinfected : Bool) :
+    ¬ meetsPrerequisites cleanedAndDisinfected false := by
+  intro meets
+  cases meets.2
+
+example : meetsPrerequisites true true := by unfold meetsPrerequisites; decide
+example : ¬ meetsPrerequisites false true := by unfold meetsPrerequisites; decide
+example : ¬ meetsPrerequisites true false := by unfold meetsPrerequisites; decide
+
+end LocalLaw.«河北省».«唐山市».«城市供水用水»
+
 /- 《承德市制定地方性法规条例》
 https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eca247eb574d5
 按索引 2026-06-05 公布版本，2026-07-01 施行。依据国家库镜像选录，效力待核。
@@ -3232,6 +3785,35 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«河北省».«承德市».«草案征求意见»
+
+/- 《沧州市电梯安全条例》
+国家库镜像公布日 2024-12-05，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f09310193afcf8c6e2aa1
+从接到电梯困人故障报告起计，本条适用范围的到场时限为三十分钟。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。本条明确排除不可抗力，相关事实由外部认定。
+-/
+
+namespace LocalLaw.«河北省».«沧州市».«电梯到场时间»
+
+/- 原文 · 第三十六条（全文）
+第三十六条　除不可抗力外，电梯维护保养单位接到电梯困人故障报告后，应当在三十分钟内赶到现场实施救援，救援结束后应当及时做好记录，并对电梯进行检修，排除故障后，方可继续使用。
+-/
+def within (sec : Nat) : Prop := sec ≤ 30 * 60
+
+theorem last_second (sec : Nat) :
+    (within sec ∧ ¬ within (sec + 1)) ↔ sec = 1800 := by
+  unfold within
+  omega
+
+example : within 1800 := by unfold within; decide
+example : ¬ within 1801 := by unfold within; decide
+
+def result (forceMajeure : Bool) (sec : Nat) : Option Bool :=
+  if forceMajeure then none else some (decide (sec ≤ 1800))
+
+example : result true 1801 = none ∧ result false 1801 = some false := by decide
+
+end LocalLaw.«河北省».«沧州市».«电梯到场时间»
 
 /-!
 《石家庄市供热用热条例》 · 2022年8月24日修订，2022年9月28日河北省人大常委会批准
@@ -3300,6 +3882,42 @@ example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«河北省».«秦皇岛市».«草案征求意见»
 
+/- 《衡水市电梯安全管理条例》
+国家库镜像公布日 2024-06-11，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff8081819014ec3f019034b4ebb614cd
+从接到乘客被困通知起计，本条适用范围的到场时限为三十分钟。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。
+-/
+
+namespace LocalLaw.«河北省».«衡水市».«电梯到场时间»
+
+/- 原文 · 第二十六条（全文）
+第二十六条　电梯维护保养单位应当对其维护保养的电梯安全性能负责。
+电梯维护保养单位履行下列电梯安全义务：
+（一）制定并执行电梯维护保养安全管理制度、维护保养计划和方案；
+（二）建立二十四小时维护保养值班制度，设立值班电话并保持畅通；接到乘客被困通知后，三十分钟内赶到现场实施救援；
+（三）维护保养期间应当采取围蔽、警示等必要的安全防护措施；
+（四）建立电梯维护保养档案，真实记录维护保养情况，档案保存期限不少于四年；
+（五）发现电梯不符合安全技术规范要求、存在事故隐患的，及时排除故障并书面告知电梯使用单位；故障暂时难以排除的，立即通知电梯使用单位停止使用电梯；
+（六）使用本单位人员开展维护保养作业，维护保养作业现场具有相应资质的维护保养人员不得少于二人，每名维护保养人员负责维护保养的电梯不得超过三十部；
+（七）每年至少组织一次对维护保养人员的安全教育和技能培训，安全教育和技能培训记录保存期限不少于二年；
+（八）在电梯轿厢内或者出入口的显著位置张贴本单位名称及应急救援电话、维护保养信息；
+（九）不得将国家明令淘汰、已经报废、不符合安全技术规范和相关标准的电梯部件用于电梯维护保养；
+（十）不得在电梯控制系统中设置技术障碍；
+（十一）法律、法规和安全技术规范规定的其他义务。
+-/
+def within (sec : Nat) : Prop := sec ≤ 30 * 60
+
+theorem last_second (sec : Nat) :
+    (within sec ∧ ¬ within (sec + 1)) ↔ sec = 1800 := by
+  unfold within
+  omega
+
+example : within 1800 := by unfold within; decide
+example : ¬ within 1801 := by unfold within; decide
+
+end LocalLaw.«河北省».«衡水市».«电梯到场时间»
+
 /- 《邢台市地方立法条例》
 https://flk.npc.gov.cn/detail?id=ff808181971b83ab019781f445150fcc
 按索引 2025-06-11 公布版本，2025-07-01 施行。依据国家库镜像选录，效力待核。
@@ -3361,6 +3979,60 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«河北省».«邯郸市».«草案征求意见»
+
+/- 《南阳市电梯安全管理条例》
+国家库镜像公布日 2023-07-14，施行日 2023-08-01
+https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ded646616d58
+从接到乘客被困报告起计，城市建成区的到场时限为三十分钟，其他区域不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。仅讨论无不可抗力情形，不处理该例外作用范围的解释。
+-/
+
+namespace LocalLaw.«河南省».«南阳市».«电梯到场时间»
+
+/- 原文 · 第二十五条（全文）
+第二十五条　除不可抗力外，承担法定救援责任的电梯维护保养单位应急救援电话应当保持即时有效应答；接到乘客被困报告后，应当及时派出维护保养人员实施救援。电梯所在地为城市建成区的，电梯维护保养人员应当在三十分钟内到达现场；电梯位于城市建成区外的其他区域的，应当在一小时内到达现场。
+-/
+/-- inner 表示位于条文所指的城市建成区，返回秒数上限。 -/
+def deadline (inner : Bool) : Option Nat :=
+  if inner then some 1800 else some 3600
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true = some 1800 := by decide
+example : deadline false = some 3600 := by decide
+
+end LocalLaw.«河南省».«南阳市».«电梯到场时间»
+
+/- 《平顶山市住宅电梯安全管理条例》
+国家库镜像公布日 2025-01-02，施行日 2025-03-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601945eba13c0499d
+从接到电梯乘用人被困报告起计，城市建成区的到场时限为三十分钟，其他区域不超过一小时。
+假定已确定主体、事件和起算点。仅检验按整秒计的到场时限，端点包括在内。
+-/
+
+namespace LocalLaw.«河南省».«平顶山市».«电梯到场时间»
+
+/- 原文 · 第十七条（全文）
+第十七条　电梯维护保养单位应当制定应急救援预案，应急救援电话应当保持二十四小时即时有效应答。接到电梯乘用人被困报告后，应当及时派出维护保养人员实施救援。电梯所在地为城市建成区的，维护保养人员应当在三十分钟内到达现场；电梯位于城市建成区以外区域的，应当在一个小时内到达现场，并采取必要的应急救援措施。
+-/
+/-- inner 表示位于条文所指的城市建成区，返回秒数上限。 -/
+def deadline (inner : Bool) : Option Nat :=
+  if inner then some 1800 else some 3600
+
+theorem region_difference (sec : Nat) :
+    (¬ (∃ limit, deadline true = some limit ∧ sec ≤ limit) ∧
+      (∃ limit, deadline false = some limit ∧ sec ≤ limit)) ↔
+    1800 < sec ∧ sec ≤ 3600 := by
+  simp [deadline]
+
+example : deadline true = some 1800 := by decide
+example : deadline false = some 3600 := by decide
+
+end LocalLaw.«河南省».«平顶山市».«电梯到场时间»
 
 /-!
 《洛阳市停车管理条例》 · 2024年5月8日通过，2024年5月30日河南省人大常委会批准
