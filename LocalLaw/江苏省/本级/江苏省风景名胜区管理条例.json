@@ -1,0 +1,25 @@
+{
+  "title": "江苏省风景名胜区管理条例",
+  "authority": "江苏省人民代表大会常务委员会",
+  "version": "索引公布日 2025-05-30，施行日 2025-05-30",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3caee6c0aa6",
+  "total": 34,
+  "articles": [
+    {
+      "number": 14,
+      "part": "风景名胜区内法律、法规禁止范围以外的建设活动",
+      "rule": "先经风景名胜区管理机构审核，再依法办理审批手续。",
+      "claim": "在适用范围内，仅完成审核不能满足程序要求。",
+      "theorem": "LocalLaw.«江苏省».«本级».«江苏省风景名胜区管理条例».reviewAloneDoesNotCompleteConstructionProcedure",
+      "text": "第十四条　在风景名胜区内从事法律、法规禁止范围以外的建设活动，应当经风景名胜区管理机构审核后，依照有关法律、法规的规定办理审批手续。"
+    },
+    {
+      "number": 27,
+      "part": "风景名胜区内为游览活动服务的经营",
+      "rule": "须经管理机构同意，并在规定地点和营业范围内经营。",
+      "claim": "即便已获同意且经营地点合规，超出营业范围仍不满足经营要求。",
+      "theorem": "LocalLaw.«江苏省».«本级».«江苏省风景名胜区管理条例».consentAndLocationDoNotExcuseExceedingBusinessScope",
+      "text": "第二十七条　在风景名胜区内为游览活动服务的商业、饮食、交通运输等行业和个体摊贩应当经风景名胜区管理机构同意，在规定的地点和营业范围内经营。"
+    }
+  ]
+}
