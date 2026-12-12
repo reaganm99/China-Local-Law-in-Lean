@@ -2,7 +2,7 @@
 
 [返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 13 件，含 34 条规则和 2 条施行日。
+候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 17 件，含 42 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -218,6 +218,113 @@ theorem householdDivisionRequiresBothConditions (eligible needsHome : Bool) :
 example : mayApplyToBuild true true true false false false false false = true := by decide
 example : mayApplyToBuild true true false false false false false false = false := by decide
 example : mayApplyToBuild true false false false true false false false = true := by decide
+```
+
+</details>
+
+### [湘西土家族苗族自治州农村集体经济促进和管理条例](https://flk.npc.gov.cn/detail?id=ff8081818225814401828fd3444e1069)
+
+索引公布日 2022-01-18，施行日 2022-05-01。
+
+> 第二十五条　乡镇人民政府（街道办事处）应当加强农村集体经济组织财务管理的指导和服务。农村集体经济组织可以采取村账乡代管、代理记账，也可以委托有资质的会计专业机构代理会计业务，委托代理不得改变资产所有权、使用权、审批权和监督权。
+> 农村集体经济组织的支出，按照其财务会计制度要求，由集体经济组织监事会审查，由集体经济组织负责人审批。
+
+[第 25 条 · 集体经济组织支出的审查与审批 · 查看 Lean 形式化](湘西土家族苗族自治州农村集体经济促进和管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集体经济组织支出的审查与审批。支出须遵循财务会计制度，并经监事会审查、负责人审批。 -/
+def expenditureProcedure (followsAccounting reviewedBySupervisors approvedByHead : Bool) : Bool :=
+  followsAccounting && reviewedBySupervisors && approvedByHead
+
+theorem expenditureNeedsHeadApproval (approvedByHead : Bool) :
+    expenditureProcedure true true approvedByHead = approvedByHead := by
+  rfl
+
+example : expenditureProcedure true true true = true := by decide
+example : expenditureProcedure true false true = false := by decide
+```
+
+</details>
+
+> 第二十六条　农村集体经济组织应当实行财务公开制度，下列内容按季度在固定公开栏公开，也可以采取广播、会议、网络等形式辅助公开，并报乡镇人民政府（街道办事处）备案。
+> （一）财务计划；
+> （二）各项收入和支出；
+> （三）债权和债务；
+> （四）收益分配；
+> （五）各项资产资源；
+> （六）其他需要公开的事项。
+
+[第 26 条 · 集体经济组织财务公开和备案 · 查看 Lean 形式化](湘西土家族苗族自治州农村集体经济促进和管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集体经济组织财务公开和备案。规定事项须每季度在固定公开栏公开并报乡镇人民政府或街道办事处备案。广播等形式可作为辅助。 -/
+def financialDisclosure (itemsComplete quarterlyOnNoticeboard filed : Bool)
+    (_auxiliaryDisclosure : Bool) : Bool :=
+  itemsComplete && quarterlyOnNoticeboard && filed
+
+theorem auxiliaryDisclosureDoesNotReplaceNoticeboard (itemsComplete filed : Bool) :
+    financialDisclosure itemsComplete false filed true = false := by
+  cases itemsComplete <;> rfl
+
+example : financialDisclosure true true true false = true := by decide
+example : financialDisclosure true true false true = false := by decide
+```
+
+</details>
+
+### [湘西土家族苗族自治州平安建设条例](https://flk.npc.gov.cn/detail?id=ff8081818def527b018df2d1cd4d3e52)
+
+索引公布日 2024-02-22，施行日 2024-03-01。
+
+> 第二条　州、县市平安建设组织协调机构在同级党委的领导下，负责本行政区域内平安建设的统筹协调、服务指导、监督检查工作，可以确定有关部门和单位作为平安建设成员单位。成员单位根据职责分工，开展平安建设工作。
+
+[第 2 条 · 第一句组织协调机构的行政职责 · 查看 Lean 形式化](湘西土家族苗族自治州平安建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一句组织协调机构的行政职责。州、县市组织协调机构在同级党委领导下负责统筹协调、服务指导和监督检查 -/
+def coordinationDutiesMet (coordination guidance inspection : Bool) : Bool :=
+  coordination && guidance && inspection
+
+theorem inspectionRequiredDespiteCoordinationAndGuidance (inspection : Bool) :
+    coordinationDutiesMet true true inspection = true → inspection = true := by
+  simp [coordinationDutiesMet]
+
+example : coordinationDutiesMet true true true = true := by decide
+example : coordinationDutiesMet true true false = false := by decide
+```
+
+</details>
+
+> 第三条　州、县市人民政府应当履行平安建设职责，将平安建设纳入国民经济和社会发展规划，所需经费纳入同级财政预算；应当完善社会治安整体防控体系建设，建立健全社会治安防控运行机制。
+> 乡镇人民政府（街道办事处）负责本辖区内平安建设工作，明确专门机构或人员承担具体工作。
+> 村民委员会（居民委员会）协助乡镇人民政府（街道办事处）开展平安建设工作，鼓励将平安建设纳入村规民约、居民公约。
+
+[第 3 条 · 第一款规划和预算 · 查看 Lean 形式化](湘西土家族苗族自治州平安建设条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款规划和预算。州、县市人民政府应当将有关工作纳入国民经济和社会发展规划，并将所需经费纳入同级财政预算 -/
+def planAndBudgetMet (inDevelopmentPlan inSameLevelBudget _inOtherLevelBudget : Bool) :
+    Bool :=
+  inDevelopmentPlan && inSameLevelBudget
+
+theorem otherLevelBudgetCannotSubstitute (inDevelopmentPlan : Bool) :
+    planAndBudgetMet inDevelopmentPlan false true = false := by
+  simp [planAndBudgetMet]
+
+example : planAndBudgetMet true true false = true := by decide
+example : planAndBudgetMet true false true = false := by decide
 ```
 
 </details>
@@ -644,6 +751,58 @@ example : meetsConstructionControlMeasures
 
 </details>
 
+### [湘西土家族苗族自治州花垣县矿山生态修复条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601951d8cc9f65b42)
+
+索引公布日 2025-01-23，施行日 2025-03-01。
+
+> 第三条　县人民政府建立政府主导、分级负责、部门联动、社会参与的矿山生态修复工作制度。
+> 自然资源部门对矿山生态修复相关工作实施统一监督管理并组织验收。农业农村、生态环境、应急管理、林业、水利及其他有关部门按照县人民政府分工开展联合现场巡查、执法及协助验收等工作。
+> 乡（镇）人民政府、街道办事处应当配合做好辖区内矿山生态修复相关工作。
+
+[第 3 条 · 县级行政分工 · 查看 Lean 形式化](湘西土家族苗族自治州花垣县矿山生态修复条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级行政分工。自然资源部门统一监督管理并组织验收，乡镇政府和街道办事处配合。 -/
+def art3NaturalResourcesDuties (unifiedOversight organizedAcceptance : Bool) : Bool :=
+  unifiedOversight && organizedAcceptance
+
+theorem naturalResourcesDuties_both (oversight acceptance : Bool) :
+    art3NaturalResourcesDuties oversight acceptance = true ↔
+      oversight = true ∧ acceptance = true := by
+  cases oversight <;> cases acceptance <;> decide
+
+example : art3NaturalResourcesDuties true true = true := by decide
+example : art3NaturalResourcesDuties true false = false := by decide
+```
+
+</details>
+
+> 第十条　县人民政府应当加强矿山生态修复宣传教育，增强全社会的矿山生态保护意识；建立矿山综合治理和生态修复举报机制。任何单位和个人都有权对不履行矿山生态修复责任、违法开采等行为向有关部门进行举报，接受举报的单位应当对举报人的相关信息予以保密，并及时调查核实处理。
+
+[第 10 条 · 举报受理单位的义务 · 查看 Lean 形式化](湘西土家族苗族自治州花垣县矿山生态修复条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报受理单位的义务。受理单位对举报人相关信息保密，并及时调查核实处理。 -/
+def art10ComplaintHandling (confidential timelyInvestigationAndDisposition : Bool) : Bool :=
+  confidential && timelyInvestigationAndDisposition
+
+theorem complaintHandling_both (confidential timely : Bool) :
+    art10ComplaintHandling confidential timely = true ↔
+      confidential = true ∧ timely = true := by
+  cases confidential <;> cases timely <;> decide
+
+example : art10ComplaintHandling true true = true := by decide
+example : art10ComplaintHandling false true = false := by decide
+```
+
+</details>
+
 ### [湘西土家族苗族自治州边城历史文化名镇保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9)
 
 索引公布日 2018-10-15，施行日 2018-11-01。
@@ -704,6 +863,93 @@ example : maintenanceSubsidyPermitted true false true = false := by decide
 
 </details>
 
+### [湘西土家族苗族自治州野外用火管理若干规定](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449d3ef041060)
+
+索引公布日 2024-12-11，施行日 2024-12-25。
+
+> 第八条　州、县（市）人民政府应当建立野外用火管理研判会商、联防联控和信息共享机制，协调责任单位、责任企业的联防联控工作。
+> 县（市）、乡（镇）人民政府、街道办事处与相邻县（市）、乡（镇）人民政府、街道办事处之间应当建立野外用火联防联控和信息共享机制。
+> 乡（镇）人民政府、街道办事处支持村（居）民委员会建立以户为单位的野外用火联防联控机制、组织人员开展巡林巡山巡村工作。
+
+[第 8 条 · 分级协同 · 查看 Lean 形式化](湘西土家族苗族自治州野外用火管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分级协同。区分州县统筹、相邻地方协同与乡镇街道支持村居。 -/
+inductive GovernmentLevel where
+  | prefecture | county | township | subdistrict
+  deriving DecidableEq
+
+structure CoordinationDuties where
+  consultation : Bool
+  jointControl : Bool
+  informationSharing : Bool
+  coordinateResponsibleEntities : Bool
+  neighboringJointControl : Bool
+  neighboringInformationSharing : Bool
+  supportVillageMechanismsAndPatrols : Bool
+  deriving DecidableEq
+
+def coordinationDuties (level : GovernmentLevel) (hasNeighbor : Bool) :
+    CoordinationDuties :=
+  let overall := decide (level = .prefecture ∨ level = .county)
+  let localSupport := decide (level = .township ∨ level = .subdistrict)
+  let neighboring := hasNeighbor && (decide (level = .county) || localSupport)
+  ⟨overall, overall, overall, overall, neighboring, neighboring, localSupport⟩
+
+theorem county_coordination (hasNeighbor : Bool) :
+    coordinationDuties .county hasNeighbor =
+      ⟨true, true, true, true, hasNeighbor, hasNeighbor, false⟩ := by
+  cases hasNeighbor <;> decide
+
+example : (coordinationDuties .township true).supportVillageMechanismsAndPatrols =
+    true := by decide
+example : (coordinationDuties .prefecture true).neighboringInformationSharing =
+    false := by decide
+```
+
+</details>
+
+> 第九条　县（市）人民政府应当制定违规野外用火举报奖励办法。明确举报方式，对公民、法人和其他组织属实的举报行为予以奖励，对野外用火管理工作有突出表现的单位和个人予以表彰。
+
+[第 9 条 · 举报奖励与表彰 · 查看 Lean 形式化](湘西土家族苗族自治州野外用火管理若干规定.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报奖励与表彰。县级政府制定办法、明确举报方式，按举报是否属实和工作表现分别确定奖励和表彰。 -/
+inductive Reporter where
+  | citizen | legalPerson | otherOrganization
+  deriving DecidableEq
+
+structure AwardDuties where
+  makeCountyMeasures : Bool
+  specifyReportingChannels : Bool
+  rewardReport : Bool
+  recognizePerformance : Bool
+  deriving DecidableEq
+
+def awardDuties (report : Option Reporter) (verified outstanding : Bool) :
+    AwardDuties :=
+  ⟨true, true, report.isSome && verified, outstanding⟩
+
+theorem recognition_independent_of_report (report : Option Reporter)
+    (verified outstanding : Bool) :
+    (awardDuties report verified outstanding).recognizePerformance = outstanding ∧
+    (awardDuties report false outstanding).rewardReport = false := by
+  constructor
+  · rfl
+  · cases report <;> rfl
+
+example : (awardDuties (some .legalPerson) true false).rewardReport = true := by decide
+example : (awardDuties (some .otherOrganization) false true).rewardReport = false := by decide
+```
+
+</details>
+
 ### [湘西土家族苗族自治州物业管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c)
 
 索引公布日 2026-01-29。
@@ -738,6 +984,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [湘西世界地质公园保护条例](原文/湘西世界地质公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b881b6cfa785c) | 20 | [9](湘西世界地质公园保护条例.lean#L11) · [12](湘西世界地质公园保护条例.lean#L32) |
 | [湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定](原文/湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c018456230c9d7df8) | 7 | [1](湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定.lean#L11) · [6](湘西土家族苗族自治州保靖黄金茶古茶树资源保护若干规定.lean#L41) |
 | [湘西土家族苗族自治州农村村民住房建设若干规定](原文/湘西土家族苗族自治州农村村民住房建设若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401766a443da571eb) | 17 | [9](湘西土家族苗族自治州农村村民住房建设若干规定.lean#L11) · [10](湘西土家族苗族自治州农村村民住房建设若干规定.lean#L32) |
+| [湘西土家族苗族自治州农村集体经济促进和管理条例](原文/湘西土家族苗族自治州农村集体经济促进和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401828fd3444e1069) | 36 | [25](湘西土家族苗族自治州农村集体经济促进和管理条例.lean#L11) · [26](湘西土家族苗族自治州农村集体经济促进和管理条例.lean#L27) |
+| [湘西土家族苗族自治州平安建设条例](原文/湘西土家族苗族自治州平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def527b018df2d1cd4d3e52) | 13 | [2](湘西土家族苗族自治州平安建设条例.lean#L11) · [3](湘西土家族苗族自治州平安建设条例.lean#L26) |
 | [湘西土家族苗族自治州文明行为促进条例](原文/湘西土家族苗族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018586410fb51f08) | 39 | [16](湘西土家族苗族自治州文明行为促进条例.lean#L11) · [17](湘西土家族苗族自治州文明行为促进条例.lean#L32) |
 | [湘西土家族苗族自治州气象灾害防御条例](原文/湘西土家族苗族自治州气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef) | 35 | [14](湘西土家族苗族自治州气象灾害防御条例.lean#L11) · [32](湘西土家族苗族自治州气象灾害防御条例.lean#L28) |
 | [湘西土家族苗族自治州浦市历史文化名镇保护管理条例](原文/湘西土家族苗族自治州浦市历史文化名镇保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01685b12284f0ff8) | 35 | [17](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L11) · [19](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L45) |
@@ -745,10 +993,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [湘西土家族苗族自治州生物多样性保护条例](原文/湘西土家族苗族自治州生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77fd4c5261a) | 27 | [7](湘西土家族苗族自治州生物多样性保护条例.lean#L11) · [19](湘西土家族苗族自治州生物多样性保护条例.lean#L26) |
 | [湘西土家族苗族自治州白云山国家级自然保护区条例](原文/湘西土家族苗族自治州白云山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb018634297cba1235) | 23 | [14](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L11) · [15](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L27) |
 | [湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例](原文/湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019a96211437452f) | 17 | [4](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L11) · [7](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L27) |
+| [湘西土家族苗族自治州花垣县矿山生态修复条例](原文/湘西土家族苗族自治州花垣县矿山生态修复条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601951d8cc9f65b42) | 12 | [3](湘西土家族苗族自治州花垣县矿山生态修复条例.lean#L11) · [10](湘西土家族苗族自治州花垣县矿山生态修复条例.lean#L29) |
 | [湘西土家族苗族自治州边城历史文化名镇保护条例](原文/湘西土家族苗族自治州边城历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9) | 31 | [10](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L11) · [17](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L33) |
+| [湘西土家族苗族自治州野外用火管理若干规定](原文/湘西土家族苗族自治州野外用火管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449d3ef041060) | 11 | [8](湘西土家族苗族自治州野外用火管理若干规定.lean#L11) · [9](湘西土家族苗族自治州野外用火管理若干规定.lean#L49) |
 | [湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例](原文/湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77b323c25f3) | 51 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 28 条 · 数量下限](条文补录101.lean#L26) · [第 32 条 · 过半数](条文补录101.lean#L37) · [第 34 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 日数余量](条文补录001.lean#L14) · [第 38 条 · 日数余量](条文补录001.lean#L29) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 49 条 · 主体许可行为](条文补录901.lean#L12) · [第 51 条 · 施行日](条文补录001.lean#L42) |
 | [湘西土家族苗族自治州物业管理若干规定](原文/湘西土家族苗族自治州物业管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c) | 21 | [21](施行日期.lean#L1) |
-| [湘西土家族苗族自治州农村集体经济促进和管理条例](原文/湘西土家族苗族自治州农村集体经济促进和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401828fd3444e1069) | 36 | — |
-| [湘西土家族苗族自治州平安建设条例](原文/湘西土家族苗族自治州平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def527b018df2d1cd4d3e52) | 13 | — |
-| [湘西土家族苗族自治州花垣县矿山生态修复条例](原文/湘西土家族苗族自治州花垣县矿山生态修复条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601951d8cc9f65b42) | 12 | — |
-| [湘西土家族苗族自治州野外用火管理若干规定](原文/湘西土家族苗族自治州野外用火管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449d3ef041060) | 11 | — |

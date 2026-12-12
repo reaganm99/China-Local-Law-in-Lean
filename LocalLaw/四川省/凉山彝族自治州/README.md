@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 10 件，含 52 条规则和 2 条施行日。
+候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 11 件，含 54 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -282,6 +282,69 @@ example : mayComplain false false = false := rfl
 
 </details>
 
+### [凉山彝族自治州森林草原防灭火条例](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b3408dbb24b3)
+
+索引公布日 2021-01-28，施行日 2021-02-01。
+
+> 第五条　自治州、县（市）人民政府应当将森林草原防灭火基础设施建设纳入国民经济和社会发展规划及年度工作计划，将森林草原火灾预防、扑救、装备和队伍建设等防灭火经费列入本级预算。
+> 自治州、县（市）人民政府应当利用地理信息技术、大数据、智能识别监控等现代科技手段，加强森林草原防灭火实用技术推广应用，实现人防、物防和技防相结合。结合实际，建立森林草原防灭火社会投入机制。
+
+[第 5 条 · 自治州、县（市）人民政府的规划和预算义务 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州、县（市）人民政府的规划和预算义务。防灭火基础设施建设须同时纳入发展规划和年度工作计划，所列经费须列入本级预算。 -/
+def article5PlanningAndBudget (developmentPlan annualPlan localBudget : Bool) : Prop :=
+  developmentPlan = true ∧ annualPlan = true ∧ localBudget = true
+
+theorem article5_planning_and_budget (developmentPlan annualPlan localBudget : Bool) :
+    article5PlanningAndBudget developmentPlan annualPlan localBudget ↔
+      (developmentPlan && annualPlan && localBudget) = true := by
+  cases developmentPlan <;> cases annualPlan <;> cases localBudget <;>
+    simp [article5PlanningAndBudget]
+
+example : article5PlanningAndBudget true true true := by
+  unfold article5PlanningAndBudget
+  decide
+
+example : ¬ article5PlanningAndBudget true false true := by
+  unfold article5PlanningAndBudget
+  decide
+```
+
+</details>
+
+> 第七条　任何单位和个人有预防森林草原火灾、报告火情、提供火灾案件线索的义务。
+> 县（市）人民政府应当建立有奖举报制度。
+> 自治州、县（市）人民政府应当按照国家有关规定，对森林草原防灭火工作有突出贡献的单位和个人给予表彰或者奖励。
+
+[第 7 条 · 自治州、县（市）人民政府对突出贡献的单位和个人的激励 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治州、县（市）人民政府对突出贡献的单位和个人的激励。存在突出贡献时，按国家有关规定以表彰或者奖励落实激励义务。 -/
+def article7Recognition (outstandingContribution commended rewarded : Bool) : Prop :=
+  outstandingContribution = true → commended = true ∨ rewarded = true
+
+theorem article7_outstanding_contribution_requires_recognition (commended rewarded : Bool) :
+    ¬ article7Recognition true commended rewarded ↔
+      commended = false ∧ rewarded = false := by
+  cases commended <;> cases rewarded <;>
+    simp [article7Recognition]
+
+example : article7Recognition true false true := by
+  simp [article7Recognition]
+
+example : ¬ article7Recognition true false false := by
+  simp [article7Recognition]
+```
+
+</details>
+
 ### [凉山彝族自治州立法条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa)
 
 按索引 2017-06-16 公布版本，2017-06-16 施行。
@@ -350,9 +413,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [凉山彝族自治州城市市容和环境卫生管理条例](原文/凉山彝族自治州城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a041f74a0a4eef) | 60 | [22](凉山彝族自治州城市市容和环境卫生管理条例.lean#L11) · [45](凉山彝族自治州城市市容和环境卫生管理条例.lean#L30) |
 | [凉山彝族自治州安宁河流域保护条例](原文/凉山彝族自治州安宁河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018ba7827e3e0a75) | 70 | [19](凉山彝族自治州安宁河流域保护条例.lean#L11) · [37](凉山彝族自治州安宁河流域保护条例.lean#L29) |
 | [凉山彝族自治州文明行为促进条例](原文/凉山彝族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e74449040e5) | 37 | [18](凉山彝族自治州文明行为促进条例.lean#L11) · [19](凉山彝族自治州文明行为促进条例.lean#L26) |
+| [凉山彝族自治州森林草原防灭火条例](原文/凉山彝族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b3408dbb24b3) | 52 | [5](凉山彝族自治州森林草原防灭火条例.lean#L11) · [7](凉山彝族自治州森林草原防灭火条例.lean#L34) |
 | [凉山彝族自治州立法条例](原文/凉山彝族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa) | 52 | [第 4 条 · 主体许可行为](条文补录901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L54) · [第 9 条 · 直接负责事项](条文补录801.lean#L26) · [第 17 条 · 分句条件义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L25) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [35](凉山彝族自治州立法条例.lean#L13) · [第 43 条 · 条件义务](条文补录401.lean#L67) · [第 44 条 · 日数余量](条文补录001.lean#L27) · [第 45 条 · 分句条件义务](条文补录601.lean#L27) · [第 46 条 · 任一情形](条文补录001.lean#L44) · [第 48 条 · 条件许可行为](条文补录901.lean#L25) · [第 49 条 · 阶段义务](条文补录501.lean#L41) |
 | [凉山彝族自治州民族团结进步条例](原文/凉山彝族自治州民族团结进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017567c91f2f32ec) | 31 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L16) · [第 7 条 · 并列义务](条文补录401.lean#L15) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 普遍禁止](条文补录701.lean#L27) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 18 条 · 义务](行为规范001.lean#L24) · [第 29 条 · 法律法规转致](条文补录1001.lean#L13) · [第 31 条 · 施行日](条文补录001.lean#L14) |
 | [凉山彝族自治州电动自行车管理条例](原文/凉山彝族自治州电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570bb6354cc8) | 32 | [32](施行日期.lean#L1) |
 | [凉山彝族自治州禁毒条例](原文/凉山彝族自治州禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7d440aa8243a) | 43 | [第 9 条 · 义务](行为规范001.lean#L31) · [第 10 条 · 义务](行为规范001.lean#L35) · [第 20 条 · 期限余量](数值规则.lean#L11) · [第 24 条 · 条件义务](条文补录401.lean#L28) · [第 27 条 · 未满周岁](条文补录101.lean#L13) · [第 28 条 · 阶段义务](条文补录501.lean#L15) · [第 31 条 · 职责分工事项](条文补录801.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L39) · [第 36 条 · 义务](行为规范001.lean#L43) · [第 39 条 · 并列三项任务](条文补录1101.lean#L13) · [第 40 条 · 义务](行为规范001.lean#L47) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L26) |
 | [凉山彝族自治州艾滋病防治条例](原文/凉山彝族自治州艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817486163e017491100dc707d3) | 33 | [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 14 条 · 并列两项任务](条文补录1101.lean#L26) · [第 21 条 · 直接负责事项](条文补录801.lean#L56) · [第 30 条 · 逐年办理](条文补录1201.lean#L13) |
-| [凉山彝族自治州森林草原防灭火条例](原文/凉山彝族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b3408dbb24b3) | 52 | — |
