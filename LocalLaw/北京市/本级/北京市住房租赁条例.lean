@@ -115,4 +115,40 @@ example : platformMeasuresRequired 3 False := by simp [platformMeasuresRequired]
 example : ¬ platformMeasuresRequired 2 False := by simp [platformMeasuresRequired]
 example : platformMeasuresRequired 0 True := by simp [platformMeasuresRequired]
 
+/- 原文 · 第二十七条
+第二十七条　住房租赁企业应当自领取营业执照之日起三十日内向所在地的区住房和城乡建设或者房屋主管部门备案。
+-/
+
+/-- 1 号「自领取营业执照之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft27 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue27 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft27 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft27] <;> omega
+
+example : (daysLeft27 1 false 29, daysLeft27 1 false 30, daysLeft27 1 false 31, daysLeft27 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第四十条
+第四十条　房地产经纪机构应当自领取营业执照之日起三十日内向所在地的区住房和城乡建设或者房屋主管部门备案。
+-/
+
+/-- 1 号「自领取营业执照之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft40 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue40 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft40 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft40] <;> omega
+
+example : (daysLeft40 1 false 29, daysLeft40 1 false 30, daysLeft40 1 false 31, daysLeft40 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«住房租赁»

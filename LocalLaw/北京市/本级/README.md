@@ -2,7 +2,7 @@
 
 [返回北京市](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **174 件**。其中 167 件合计 **8,159 条**，7 件条数待核。已开始 84 件，含 385 条规则和 0 条施行日。
+候选 **174 件**。其中 167 件合计 **8,159 条**，7 件条数待核。已开始 106 件，含 481 条规则和 0 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -203,6 +203,61 @@ example : requiresExpertOpinion .other true = false := by decide
 ### [北京历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1)
 
 国家库镜像公布日 2021-01-27，施行日 2021-03-01。
+
+> 第二十四条　尚未纳入保护名录，区人民政府初步确认具有保护价值的，应当确定为预先保护对象，并自确定之日起七个工作日内向所有权人、使用人发出预先保护通知，告知其应当采取的保护措施。
+> 任何单位和个人不得损坏、擅自迁移、拆除预先保护对象。确定为预先保护对象的，所在地的区人民政府应当在预先保护通知发出之日起两个月内向北京历史文化名城保护委员会提出将预先保护对象纳入保护名录的建议；北京历史文化名城保护委员会应当在收到建议之日起两个月内报市人民政府批准、公布。逾期未纳入的，预先保护通知自然失效。
+
+[第 24 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京历史文化名城保护条例.lean#L151)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自确定之日起七个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft24 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (7 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue24 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft24 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 7) := by
+  all_goals simp [daysLeft24] <;> omega
+
+example : (daysLeft24 1 true 6, daysLeft24 1 true 7, daysLeft24 1 true 8, daysLeft24 1 false 7) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第二十九条　保护规划按照下列规定审批和备案：
+> （一）北京历史文化名城、老城和三山五园地区的保护规划经北京历史文化名城保护委员会审议，由市人民政府批准，报市人民代表大会常务委员会备案，北京历史文化名城保护规划还应当依法报国务院有关主管部门备案；
+> （二）历史文化街区、名镇、名村的保护规划经市规划和自然资源、文物主管部门组织审查，由市人民政府批准；
+> （三）传统村落的保护发展规划经市规划和自然资源、农业农村主管部门组织审查，由区人民政府批准，报区人民代表大会常务委员会以及市规划和自然资源、农业农村主管部门备案。
+> 上述规划应当自批准之日起三十日内通过公共媒体向社会公布。
+
+[第 29 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京历史文化名城保护条例.lean#L170)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自批准之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft29 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue29 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft29 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft29] <;> omega
+
+example : (daysLeft29 1 false 29, daysLeft29 1 false 30, daysLeft29 1 false 31, daysLeft29 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第七十条　违反本条例第三十八条第一款规定，未履行历史建筑保护责任的，由规划和自然资源主管部门责令改正；逾期不改正的，对单位处五万元以上二十万元以下罚款，对个人处一万元以上十万元以下罚款；造成历史建筑损毁的，对单位处二十万元以上五十万元以下罚款，对个人处十万元以上二十万元以下罚款，并责令限期恢复原状，逾期不恢复原状的，指定有能力的单位代为恢复原状，所需费用由历史建筑保护责任人承担。
 
@@ -546,6 +601,143 @@ example : (amount56 1 999999, amount56 1 1000000, amount56 1 3000000, amount56 1
 
 </details>
 
+### [北京市乡、民族乡、镇人民代表大会工作条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056e039c642af)
+
+2026年7月31日通过，2026年9月1日起施行。
+
+> 第十四条　乡、民族乡、镇人民代表大会会议，每半年至少举行一次；每年的第一次会议，应当不迟于三月底举行。
+>
+> 会议召开的日期由主席团决定，并予以公布。遇有特殊情况，主席团可以决定适当提前或者推迟召开会议。提前或者推迟召开会议的日期未能在当次会议上决定的，主席团可以另行决定，并予以公布。
+>
+> 主席团认为必要，或者经过五分之一以上代表提议，可以临时召集本级人民代表大会会议。
+>
+> 乡、民族乡、镇人民代表大会会议，必须有三分之二以上代表出席，始得举行。
+
+[第 14 条 · 第三款、第四款 · 查看 Lean 形式化](北京市乡、民族乡、镇人民代表大会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分别检验临时召集的事由和举行会议的最低出席人数。 -/
+def temporaryConvocationAllowed (bureauDeemsNecessary : Bool) (total proposing : Nat) : Prop :=
+  bureauDeemsNecessary = true ∨ total ≤ 5 * proposing
+
+def meetingQuorum (total attending : Nat) : Prop :=
+  2 * total ≤ 3 * attending
+
+theorem proposalThresholdSuffices (total proposing : Nat)
+    (enough : total ≤ 5 * proposing) :
+    temporaryConvocationAllowed false total proposing :=
+  Or.inr enough
+
+example : temporaryConvocationAllowed false 30 6 := by
+  unfold temporaryConvocationAllowed
+  decide
+example : ¬ temporaryConvocationAllowed false 30 5 := by
+  unfold temporaryConvocationAllowed
+  decide
+example : meetingQuorum 30 20 := by
+  unfold meetingQuorum
+  decide
+example : ¬ meetingQuorum 30 19 := by
+  unfold meetingQuorum
+  decide
+```
+
+</details>
+
+> 第十七条　乡、民族乡、镇人民代表大会会议召开三日前，主席团将会议时间和主要事项通知代表，并至少提前一日将会议文件送交代表。临时召集的会议，不受上述时间规定限制。
+
+[第 17 条 · 全文 · 查看 Lean 形式化](北京市乡、民族乡、镇人民代表大会工作条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 输入通知和送交文件各自提前的天数，仅检验本条时限。 -/
+def meetingLeadTimesMet (temporary : Bool) (noticeDays documentDays : Nat) : Prop :=
+  temporary = true ∨ (3 ≤ noticeDays ∧ 1 ≤ documentDays)
+
+theorem temporaryMeetingExemptFromLeadTimes (noticeDays documentDays : Nat) :
+    meetingLeadTimesMet true noticeDays documentDays :=
+  Or.inl rfl
+
+example : meetingLeadTimesMet false 3 1 := by
+  unfold meetingLeadTimesMet
+  decide
+example : ¬ meetingLeadTimesMet false 2 1 := by
+  unfold meetingLeadTimesMet
+  decide
+example : ¬ meetingLeadTimesMet false 3 0 := by
+  unfold meetingLeadTimesMet
+  decide
+example : meetingLeadTimesMet true 0 0 := by
+  unfold meetingLeadTimesMet
+  decide
+```
+
+</details>
+
+> 第二十三条　乡、民族乡、镇人民代表大会进行选举和通过决议、决定，以全体代表的过半数通过，选举和表决结果由会议主持人当场宣布。
+
+[第 23 条 · 多数门槛 · 查看 Lean 形式化](北京市乡、民族乡、镇人民代表大会工作条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- total 是全体代表人数，输入已核定的赞成票数。 -/
+def resolutionPassesThreshold (total votes : Nat) : Prop :=
+  total < 2 * votes
+
+theorem exactlyHalfDoesNotPass (votes : Nat) :
+    ¬ resolutionPassesThreshold (2 * votes) votes := by
+  simp [resolutionPassesThreshold]
+
+example : resolutionPassesThreshold 30 16 := by
+  unfold resolutionPassesThreshold
+  decide
+example : ¬ resolutionPassesThreshold 30 15 := by
+  unfold resolutionPassesThreshold
+  decide
+```
+
+</details>
+
+> 第三十二条　补选乡、民族乡、镇人民代表大会主席、副主席，乡长、副乡长，镇长、副镇长，应当召开人民代表大会会议。补选时，候选人数可以多于应选人数，也可以同应选人数相等。选举办法由本级人民代表大会决定。
+
+[第 32 条 · 第一句、第二句 · 查看 Lean 形式化](北京市乡、民族乡、镇人民代表大会工作条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用于本条列举职务的补选，检验是否召开会议及候选人是否足额。 -/
+def officeByElectionConditions (meetingHeld : Bool) (seats candidates : Nat) : Prop :=
+  meetingHeld = true ∧ seats ≤ candidates
+
+theorem officeByElectionRequiresMeeting (meetingHeld : Bool) (seats candidates : Nat)
+    (conditions : officeByElectionConditions meetingHeld seats candidates) :
+    meetingHeld = true :=
+  conditions.1
+
+example : officeByElectionConditions true 2 2 := by
+  unfold officeByElectionConditions
+  decide
+example : officeByElectionConditions true 2 3 := by
+  unfold officeByElectionConditions
+  decide
+example : ¬ officeByElectionConditions false 2 2 := by
+  unfold officeByElectionConditions
+  decide
+example : ¬ officeByElectionConditions true 2 1 := by
+  unfold officeByElectionConditions
+  decide
+```
+
+</details>
+
 ### [北京市人口与计划生育条例](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523)
 
 国家库镜像公布日 2021-11-26，施行日 2021-11-26。
@@ -575,6 +767,369 @@ example : (amount39 1 499999, amount39 1 500000, amount39 1 5000000, amount39 1 
     (false, true, true, false) := by decide
 example : (amount39 2 4999999, amount39 2 5000000, amount39 2 10000000, amount39 2 10000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市人民代表大会代表建议、批评和意见办理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1)
+
+国家库镜像公布日 2026-07-31，施行日 2026-07-31。
+
+> 第二十五条　代表应当自收到答复意见之日起十五个工作日内，书面反馈对建议、批评和意见办理工作的意见。因特殊原因不能及时反馈的，应当说明情况。
+
+[第 25 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市人民代表大会代表建议、批评和意见办理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到答复意见之日起十五个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft25 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue25 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft25 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft25] <;> omega
+
+example : (daysLeft25 1 true 14, daysLeft25 1 true 15, daysLeft25 1 true 16, daysLeft25 1 false 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市人民代表大会常务委员会任免国家机关工作人员条例](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a15c518fa5ee7)
+
+国家库镜像公布日 2023-07-28，施行日 2023-07-28。
+
+> 第二十一条　市人大常委会通过本市国家机关工作人员的任免后，应当自通过之日起三日内发文通知有关机关，并在市人大常委会公报上予以公告。
+> 市人大常委会代理主任，市人民代表大会专门委员会副主任委员、委员，市人大常委会代表资格审查委员会主任委员、副主任委员和委员，市人大常委会副秘书长和各工作机构的主任，市人民政府代理市长、副市长和秘书长，市人民政府组成部门的局长、主任，市监察委员会代理主任、副主任、委员，市高级人民法院代理院长、副院长和市各中级人民法院、北京知识产权法院、北京金融法院、北京互联网法院的院长、副院长，市人民检察院代理检察长、副检察长和市人民检察院各分院检察长、副检察长，以上人员的任免案在市人大常委会会议通过后，即通过本市新闻媒体予以公布。
+
+[第 21 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自通过之日起三日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft21 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue21 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft21 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  all_goals simp [daysLeft21] <;> omega
+
+example : (daysLeft21 1 false 2, daysLeft21 1 false 3, daysLeft21 1 false 4, daysLeft21 1 true 3) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff80818185e7f939018601ecb0cb47a9)
+
+2022年11月25日修订并施行。
+
+> 第六条　常务委员会会议有常务委员会全体组成人员的过半数出席，始得举行。
+> 常务委员会组成人员应当按时出席常务委员会会议，因健康或者特殊原因不能出席常务委员会会议的，应当按规定请假。
+> 遇有特殊情况，经市人民代表大会常务委员会主任会议（以下简称主任会议）决定，常务委员会组成人员可以通过网络视频方式出席会议。
+
+[第 6 条 · 第一款、第三款 · 查看 Lean 形式化](北京市人民代表大会常务委员会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 出席者按现场与视频去重计数，二者之和须在全体组成人员人数以内。 -/
+def standingQuorum (total inPerson byVideo : Nat)
+    (specialCircumstances videoAuthorized : Bool) : Prop :=
+  inPerson + byVideo ≤ total ∧
+    total < 2 * (inPerson + if specialCircumstances && videoAuthorized then byVideo else 0)
+
+theorem videoAttendanceRequiresAuthorization (total inPerson byVideo : Nat) (special : Bool) :
+    standingQuorum total inPerson byVideo special false ↔
+      inPerson + byVideo ≤ total ∧ total < 2 * inPerson := by
+  simp [standingQuorum]
+
+example : standingQuorum 60 30 1 true true := by simp [standingQuorum]
+example : ¬ standingQuorum 60 30 1 true false := by simp [standingQuorum]
+example : ¬ standingQuorum 60 30 1 false true := by simp [standingQuorum]
+```
+
+</details>
+
+> 第八条　常务委员会举行会议，应当在会议举行七日前，将开会日期、建议会议讨论的主要事项通知常务委员会组成人员和列席会议的人员，同时将准备审议的主要文件发给常务委员会组成人员。
+> 临时召集的会议不适用前款规定。
+
+[第 8 条 · 全文 · 查看 Lean 形式化](北京市人民代表大会常务委员会议事规则.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- daysAhead 为发出通知时距举行会议的日数。通知须覆盖组成人员及列席人员。 -/
+def standingNoticeCompliant (extraordinary : Bool) (daysAhead : Nat)
+    (dateAndMainItemsNotified documentsSentAtSameTime : Bool) : Prop :=
+  extraordinary = true ∨
+    (7 ≤ daysAhead ∧ dateAndMainItemsNotified = true ∧ documentsSentAtSameTime = true)
+
+theorem regularNoticeConditions (daysAhead : Nat) (notified documents : Bool) :
+    standingNoticeCompliant false daysAhead notified documents ↔
+      7 ≤ daysAhead ∧ notified = true ∧ documents = true := by
+  simp [standingNoticeCompliant]
+
+example : standingNoticeCompliant false 7 true true := by simp [standingNoticeCompliant]
+example : ¬ standingNoticeCompliant false 6 true true := by simp [standingNoticeCompliant]
+example : ¬ standingNoticeCompliant false 7 true false := by simp [standingNoticeCompliant]
+example : standingNoticeCompliant true 0 false false := by simp [standingNoticeCompliant]
+```
+
+</details>
+
+> 第二十三条　主任会议、市人民代表大会各专门委员会、提议案的机关或者常务委员会组成人员五人以上联名，可以对拟提请常务委员会全体会议表决的议案提出修正案。
+> 修正案应当采用书面形式，在议案交付表决至少一日前提出，并附有修正案草案。
+
+[第 23 条 · 全文 · 查看 Lean 形式化](北京市人民代表大会常务委员会议事规则.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive AmendmentProposer where
+  | councilOfChairs
+  | specialCommittee
+  | originalProposingBody
+  | members (signers : Nat)
+
+/- 议案已拟提请常务委员会全体会议表决，signers 只计组成人员。 -/
+def amendmentSubmissionValid (proposer : AmendmentProposer) (daysAhead : Nat)
+    (written draftAttached : Bool) : Prop :=
+  (match proposer with
+    | .councilOfChairs | .specialCommittee | .originalProposingBody => True
+    | .members signers => 5 ≤ signers) ∧
+  1 ≤ daysAhead ∧ written = true ∧ draftAttached = true
+
+theorem fourMembersCannotAmend :
+    ¬ amendmentSubmissionValid (.members 4) 1 true true := by simp [amendmentSubmissionValid]
+
+example : amendmentSubmissionValid (.members 5) 1 true true := by simp [amendmentSubmissionValid]
+example : amendmentSubmissionValid .specialCommittee 1 true true := by simp [amendmentSubmissionValid]
+example : ¬ amendmentSubmissionValid .councilOfChairs 0 true true := by simp [amendmentSubmissionValid]
+example : ¬ amendmentSubmissionValid .originalProposingBody 1 true false := by simp [amendmentSubmissionValid]
+```
+
+</details>
+
+> 第四十条　提质询案的常务委员会组成人员的过半数对受质询机关的答复不满意的，可以向主任会议提出由受质询机关再作答复的要求。必要时，常务委员会可以作出决议，由受质询机关执行。
+
+[第 40 条 · 第一句 · 查看 Lean 形式化](北京市人民代表大会常务委员会议事规则.lean#L80)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 以原质询案的全体提出者为分母，只计算其中对答复不满意的人数。 -/
+def mayRequestAnotherAnswer (originalProposers dissatisfied : Nat) : Prop :=
+  dissatisfied ≤ originalProposers ∧ originalProposers < 2 * dissatisfied
+
+theorem halfOfProposersCannotRequestAnotherAnswer (half : Nat) :
+    ¬ mayRequestAnotherAnswer (2 * half) half := by
+  simp [mayRequestAnotherAnswer]
+
+example : mayRequestAnotherAnswer 6 4 := by simp [mayRequestAnotherAnswer]
+example : ¬ mayRequestAnotherAnswer 6 3 := by simp [mayRequestAnotherAnswer]
+```
+
+</details>
+
+> 第四十五条　常务委员会会议表决议案和决议，由常务委员会以全体组成人员的过半数通过。
+> 表决结果由会议主持人当场宣布。
+> 出席会议的常务委员会组成人员应当参加表决。表决时，常务委员会组成人员可以表示赞成，可以表示反对，也可以表示弃权。
+
+[第 45 条 · 第一款 · 查看 Lean 形式化](北京市人民代表大会常务委员会议事规则.lean#L95)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用于本条所定的议案和决议表决票数门槛。法规案的专门程序见第二十条。 -/
+def standingMotionPasses (total yesVotes : Nat) : Prop :=
+  yesVotes ≤ total ∧ total < 2 * yesVotes
+
+theorem votesAtOrBelowHalfDoNotPass (total yesVotes : Nat)
+    (insufficient : 2 * yesVotes ≤ total) :
+    ¬ standingMotionPasses total yesVotes := by
+  unfold standingMotionPasses
+  omega
+
+example : standingMotionPasses 60 31 := by simp [standingMotionPasses]
+example : ¬ standingMotionPasses 60 30 := by simp [standingMotionPasses]
+```
+
+</details>
+
+### [北京市人民代表大会常务委员会财政经济工作监督办法](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688)
+
+国家库镜像公布日 2026-07-31，施行日 2026-09-01。
+
+> 第五十七条　市财政部门应当自市级决算批准之日起二十日内，批复市级各预算单位的部门决算；自批复市级部门决算后三十日内，将批复情况抄送财政经济工作机构（预算工作委员会）。
+> 市财政等部门应当在市级决算批准后，依法及时公开市级决算、部门及所属二级单位决算。
+
+[第 57 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市人民代表大会常务委员会财政经济工作监督办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自市级决算批准之日起二十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft57 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (20 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue57 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft57 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 20) := by
+  all_goals simp [daysLeft57] <;> omega
+
+example : (daysLeft57 1 false 19, daysLeft57 1 false 20, daysLeft57 1 false 21, daysLeft57 1 true 20) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市人民代表大会议事规则](https://flk.npc.gov.cn/detail?id=ff8081817e768578017e7687758400de)
+
+2022年1月10日修订并施行。
+
+> 第五条　市人民代表大会会议每年至少举行一次。有五分之一以上的市人民代表大会代表提议，可以临时召集市人民代表大会会议。
+
+[第 5 条 · 第二句 · 查看 Lean 形式化](北京市人民代表大会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- total 为全体代表人数，proposers 为提出临时召集的代表人数。 -/
+def extraordinaryProposalThreshold (total proposers : Nat) : Prop :=
+  0 < total ∧ proposers ≤ total ∧ total ≤ 5 * proposers
+
+theorem oneFifthSuffices (total proposers : Nat)
+    (positive : 0 < total) (exactFifth : total = 5 * proposers) :
+    extraordinaryProposalThreshold total proposers := by
+  unfold extraordinaryProposalThreshold
+  omega
+
+example : extraordinaryProposalThreshold 100 20 := by simp [extraordinaryProposalThreshold]
+example : ¬ extraordinaryProposalThreshold 101 20 := by simp [extraordinaryProposalThreshold]
+```
+
+</details>
+
+> 第七条　市人民代表大会会议有三分之二以上的市人民代表大会代表出席，始得举行。
+
+[第 7 条 · 全文 · 查看 Lean 形式化](北京市人民代表大会议事规则.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- total 为全体代表人数，present 为出席代表人数。 -/
+def assemblyQuorum (total present : Nat) : Prop :=
+  0 < total ∧ present ≤ total ∧ 2 * total ≤ 3 * present
+
+theorem exactTwoThirdsFormsQuorum (groups : Nat) (positive : 0 < groups) :
+    assemblyQuorum (3 * groups) (2 * groups) := by
+  unfold assemblyQuorum
+  omega
+
+example : assemblyQuorum 101 68 := by simp [assemblyQuorum]
+example : ¬ assemblyQuorum 101 67 := by simp [assemblyQuorum]
+```
+
+</details>
+
+> 第五十三条　市人民代表大会举行会议的时候，代表十人以上联名可以书面提出对市人民政府和它所属各工作部门、市监察委员会、市高级人民法院、市人民检察院的质询案。
+>
+> 质询案必须写明质询对象、质询的问题和内容。
+
+[第 53 条 · 第一款、第二款 · 查看 Lean 形式化](北京市人民代表大会议事规则.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用于大会举行会议期间向本条所列机关提出的质询案。 -/
+def writtenInquiryComplete (signers : Nat) (written targetNamed questionStated
+    contentStated : Bool) : Prop :=
+  10 ≤ signers ∧ written = true ∧ targetNamed = true ∧ questionStated = true ∧
+    contentStated = true
+
+theorem nineSignaturesInsufficient :
+    ¬ writtenInquiryComplete 9 true true true true := by simp [writtenInquiryComplete]
+
+example : writtenInquiryComplete 10 true true true true := by simp [writtenInquiryComplete]
+example : ¬ writtenInquiryComplete 10 true true true false := by simp [writtenInquiryComplete]
+```
+
+</details>
+
+> 第五十六条　主席团或者十分之一以上代表书面联名，可以向市人民代表大会提议组织关于特定问题的调查委员会，由主席团提请全体会议决定。
+>
+> 调查委员会由主任委员、副主任委员和委员组成，由主席团在代表中提名，提请市人民代表大会全体会议通过。
+
+[第 56 条 · 第一款 · 查看 Lean 形式化](北京市人民代表大会议事规则.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive InvestigationProposer where
+  | presidium
+  | representatives (signers : Nat) (written : Bool)
+
+/- 本定义只判断向大会提议组织调查委员会的资格。 -/
+def mayProposeInvestigation (total : Nat) (proposer : InvestigationProposer) : Prop :=
+  match proposer with
+  | .presidium => True
+  | .representatives signers written =>
+    0 < total ∧ signers ≤ total ∧ total ≤ 10 * signers ∧ written = true
+
+theorem presidiumMayProposeInvestigation (total : Nat) :
+    mayProposeInvestigation total .presidium := by
+  trivial
+
+example : mayProposeInvestigation 101 (.representatives 11 true) := by simp [mayProposeInvestigation]
+example : ¬ mayProposeInvestigation 101 (.representatives 10 true) := by simp [mayProposeInvestigation]
+example : ¬ mayProposeInvestigation 100 (.representatives 10 false) := by simp [mayProposeInvestigation]
+```
+
+</details>
+
+> 第六十三条　市人民代表大会表决议案，由全体代表的过半数通过。表决结果由会议主持人当场宣布。
+>
+> 会议表决采取无记名按表决器方式。如遇到表决器无法使用的情况，采取无记名投票方式、举手方式或者其他方式。具体表决方式由主席团决定。
+
+[第 63 条 · 第一款第一句 · 查看 Lean 形式化](北京市人民代表大会议事规则.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- total 为全体代表人数，yesVotes 为赞成票数。本定义只判断议案票数门槛。 -/
+def assemblyMotionPasses (total yesVotes : Nat) : Prop :=
+  yesVotes ≤ total ∧ total < 2 * yesVotes
+
+theorem exactHalfCannotPass (half : Nat) :
+    ¬ assemblyMotionPasses (2 * half) half := by
+  simp [assemblyMotionPasses]
+
+example : assemblyMotionPasses 100 51 := by simp [assemblyMotionPasses]
+example : ¬ assemblyMotionPasses 100 50 := by simp [assemblyMotionPasses]
 ```
 
 </details>
@@ -675,6 +1230,31 @@ example : ¬ separateRentalRegistrationRequired true := by
 
 </details>
 
+> 第二十七条　住房租赁企业应当自领取营业执照之日起三十日内向所在地的区住房和城乡建设或者房屋主管部门备案。
+
+[第 27 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市住房租赁条例.lean#L119)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自领取营业执照之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft27 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue27 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft27 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft27] <;> omega
+
+example : (daysLeft27 1 false 29, daysLeft27 1 false 30, daysLeft27 1 false 31, daysLeft27 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 > 第三十六条　住房租赁企业向承租人收取的押金一般不得超过一个月租金，并按照规定通过第三方专用账户托管。
 > 住房租赁企业向承租人单次收取租金的数额一般不得超过三个月租金，超收的租金应当纳入监管。
 > 押金托管和租金监管的具体规定由市住房和城乡建设部门制定。
@@ -703,6 +1283,31 @@ example : balanceRefundRequired False True True True ∧ withinBalanceRefundDead
 example : ¬ balanceRefundRequired True False False True ∧
     ¬ withinBalanceRefundDeadline 4 := by
   simp [balanceRefundRequired, withinBalanceRefundDeadline]
+```
+
+</details>
+
+> 第四十条　房地产经纪机构应当自领取营业执照之日起三十日内向所在地的区住房和城乡建设或者房屋主管部门备案。
+
+[第 40 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市住房租赁条例.lean#L137)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自领取营业执照之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft40 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue40 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft40 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft40] <;> omega
+
+example : (daysLeft40 1 false 29, daysLeft40 1 false 30, daysLeft40 1 false 31, daysLeft40 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
 ```
 
 </details>
@@ -847,6 +1452,165 @@ example : timelyRegistration 31 = false := by decide
 
 </details>
 
+### [北京市促进中小企业发展条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857a30dbe74ea)
+
+2013年12月27日通过，2020年9月25日修订，2020年12月1日起施行。
+
+> 第二条　本市促进中小企业发展工作适用本条例。
+>
+> 本条例所称中小企业，是指依法在本市行政区域内设立，并符合国家划型标准的中型企业、小型企业和微型企业。
+
+[第 2 条 · 第二款 · 查看 Lean 形式化](北京市促进中小企业发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive EnterpriseSize where
+  | large
+  | medium
+  | small
+  | micro
+
+/- size 由国家划型标准确定，lawfullyEstablishedInBeijing 包含设立地及依法设立两项事实。 -/
+def isBeijingSME (lawfullyEstablishedInBeijing : Bool) (size : EnterpriseSize) : Bool :=
+  lawfullyEstablishedInBeijing &&
+    match size with
+    | .medium | .small | .micro => true
+    | .large => false
+
+theorem qualifyingEnterpriseSizes (size : EnterpriseSize) :
+    isBeijingSME true size = true ↔
+      size = .medium ∨ size = .small ∨ size = .micro := by
+  cases size <;> simp [isBeijingSME]
+
+example : isBeijingSME true .micro = true := by decide
+example : isBeijingSME true .large = false := by decide
+example : isBeijingSME false .small = false := by decide
+```
+
+</details>
+
+> 第十六条　本市设立中小企业发展基金，遵循政策性导向和市场化运作原则，引导和带动社会资金通过合作设立子基金、直接投资等方式，重点支持处于初创期、成长期的中小企业，重点支持拥有自主核心技术、前沿技术的创新型中小企业以及利用新技术、新模式改造提升传统产业的中小企业；其中，投资于初创期中小企业资金占比不低于百分之五十。
+>
+> 市、区财政设立的其他支持企业和产业发展的政策性基金、投资基金等基金，应当加强统筹协调，优先支持符合条件的中小企业。
+
+[第 16 条 · 第一款 · 查看 Lean 形式化](北京市促进中小企业发展条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核验本市中小企业发展基金的初创期中小企业投资比例。
+   两项金额采用同一最小货币单位，总投资额为零时无法计算占比。 -/
+def meetsStartupInvestmentShare (startupInvestment totalInvestment : Nat) : Prop :=
+  0 < totalInvestment ∧ startupInvestment ≤ totalInvestment ∧
+    totalInvestment ≤ 2 * startupInvestment
+
+theorem startupInvestmentAtLeastHalf (startup total : Nat)
+    (positive : 0 < total) (valid : startup ≤ total) :
+    meetsStartupInvestmentShare startup total ↔ total ≤ 2 * startup := by
+  simp [meetsStartupInvestmentShare, positive, valid]
+
+example : meetsStartupInvestmentShare 50 100 := by
+  exact ⟨by decide, by decide, by decide⟩
+example : ¬ meetsStartupInvestmentShare 49 100 := by
+  intro h
+  exact (by decide : ¬ (100 ≤ 2 * 49)) h.2.2
+```
+
+</details>
+
+> 第二十条　本市建立与中小企业融资担保需求规模相适应的政府性融资担保体系。
+>
+> 本市政府性国有担保机构不以营利为目的，应当坚持以中小企业特别是小型微型企业业务为重点，服务小型微型企业的业务占比不低于百分之八十。推广政府、银行、担保机构风险共担机制，提高担保机构对小型微型企业的风险容忍度。对代偿率控制在合理区间的担保、再担保机构，给予一定比例的代偿补偿；对降低担保、再担保费率，取消反担保，提高首贷担保比重的担保机构给予奖励。
+
+[第 20 条 · 第二款第一句 · 查看 Lean 形式化](北京市促进中小企业发展条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限于本市政府性国有担保机构。使用同一统计口径的业务量，
+   总业务量为零时无法计算占比。 -/
+def meetsSmallMicroGuaranteeShare (smallMicroBusiness totalBusiness : Nat) : Prop :=
+  0 < totalBusiness ∧ smallMicroBusiness ≤ totalBusiness ∧
+    4 * totalBusiness ≤ 5 * smallMicroBusiness
+
+theorem smallMicroGuaranteeShareAtLeastFourFifths (smallMicro total : Nat)
+    (positive : 0 < total) (valid : smallMicro ≤ total) :
+    meetsSmallMicroGuaranteeShare smallMicro total ↔ 4 * total ≤ 5 * smallMicro := by
+  simp [meetsSmallMicroGuaranteeShare, positive, valid]
+
+example : meetsSmallMicroGuaranteeShare 80 100 := by
+  exact ⟨by decide, by decide, by decide⟩
+example : ¬ meetsSmallMicroGuaranteeShare 79 100 := by
+  intro h
+  exact (by decide : ¬ (4 * 100 ≤ 5 * 79)) h.2.2
+```
+
+</details>
+
+> 第二十二条　本市推进政务数据开放，加强金融数据专区建设，支持首贷服务中心、续贷受理中心和确权融资中心建设运行。
+>
+> 市金融管理部门组织银行业等金融机构在政务服务中心建设首贷服务中心、续贷受理中心和确权融资中心，开展首贷、无还本续贷、应收账款融资、信用贷款、中长期贷款、知识产权质押等业务，提供信息查验、受理、涉企政务数据支持等服务，提高中小企业首贷获得率，提高无还本续贷、信用贷款和知识产权质押业务比例。开展首贷和无还本续贷业务给予担保优惠费率，通过首贷服务中心获得首次贷款的中小企业给予财政贴息。
+
+[第 22 条 · 第二款末句 · 查看 Lean 形式化](北京市促进中小企业发展条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已核实贷款取得途径和是否为首次贷款。仅判断本款关于财政贴息的条件。 -/
+def firstLoanInterestSubsidy (sme throughFirstLoanCenter obtainedFirstLoan : Bool) : Bool :=
+  sme && throughFirstLoanCenter && obtainedFirstLoan
+
+theorem firstLoanInterestSubsidyConditions (sme center first : Bool) :
+    firstLoanInterestSubsidy sme center first = true ↔
+      sme = true ∧ center = true ∧ first = true := by
+  simp [firstLoanInterestSubsidy, and_assoc]
+
+example : firstLoanInterestSubsidy true true true = true := by decide
+example : firstLoanInterestSubsidy true false true = false := by decide
+example : firstLoanInterestSubsidy true true false = false := by decide
+```
+
+</details>
+
+### [北京市促进私营个体经济发展条例](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197d4637b795d34)
+
+国家库镜像公布日 2021-03-12，施行日 2021-03-12。
+
+> 第二十八条　政府有关部门对于私营企业、个体工商户提出的投诉事项，应当自接到投诉之日起十个工作日内作出处理。对不属于本部门职权范围内的投诉事项，应当自接到投诉之日起五个工作日内向负有责任的部门移送，并通知投诉人。政府有关部门对于私营个体经济协会反映的问题，应当在十个工作日内给予答复。
+
+[第 28 条 · 原定期限余量（2 项） · 查看 Lean 形式化](北京市促进私营个体经济发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自接到投诉之日起十个工作日内」、2 号「自接到投诉之日起五个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft28 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (10 - (elapsed : Int))
+  | 2, true => some (5 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue28 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft28 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) ∧
+    ((∃ r : Int, daysLeft28 2 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) := by
+  refine ⟨?_, ?_⟩
+  all_goals simp [daysLeft28] <;> omega
+
+example : (daysLeft28 1 true 9, daysLeft28 1 true 10, daysLeft28 1 true 11, daysLeft28 1 false 10) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft28 2 true 4, daysLeft28 2 true 5, daysLeft28 2 true 6, daysLeft28 2 false 5) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 ### [北京市促进科技成果转化条例](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1854f1b30a4e)
 
 国家库镜像公布日 2019-11-27，施行日 2020-01-01。
@@ -986,6 +1750,86 @@ theorem filingEnablesBoth (filed : Bool) :
 
 example : mayJoinLocalOrganization true true = true := by decide
 example : mayReceivePolicySupport true false = false := by decide
+```
+
+</details>
+
+### [北京市公共文化服务保障条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183f41bbb253c81)
+
+2022年9月23日通过，2023年1月1日起施行。
+
+> 第十六条  新建、改建、扩建居民住宅区，整体进行统一规划、建设的，应当按照有关居住公共服务设施的规定和标准，规划、建设和移交配套公共文化设施。配套公共文化设施应当与居民住宅区的主体工程同步设计、同步施工、同步验收、同步交付使用。
+> 老旧小区更新改造，利用现有房屋和公共空间补充配套设施的，按照本市有关规定执行。
+
+[第 16 条 · 第一款第二句 · 查看 Lean 形式化](北京市公共文化服务保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限于第一款规定的整体统一规划、建设的住宅区配套设施。
+   四个参数分别记录该环节与主体工程是否同步。 -/
+def synchronizedWithMainProject (design construction acceptance handover : Bool) : Bool :=
+  design && construction && acceptance && handover
+
+theorem synchronizationRequiresAllStages (d c a h : Bool) :
+    synchronizedWithMainProject d c a h = true ↔
+      d = true ∧ c = true ∧ a = true ∧ h = true := by
+  simp [synchronizedWithMainProject, and_assoc]
+
+example : synchronizedWithMainProject true true true true = true := by decide
+example : synchronizedWithMainProject true true false true = false := by decide
+```
+
+</details>
+
+> 第二十三条  公共文化设施应当根据其功能、特点，按照国家有关规定，实行免费或者优惠开放；在满足公共文化服务要求的前提下，可以开展与公共文化服务相关联的收费服务。
+>
+> 公共文化设施开放或者提供服务等收取费用的，由发展改革、财政、文化和旅游等部门按照各自职责批准。收取的费用，应当用于公共文化设施的维护、管理和事业发展，不得挪作他用。
+
+[第 23 条 · 第一款分号后、第二款第一句 · 查看 Lean 形式化](北京市公共文化服务保障条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 范围为公共文化设施拟开展的收费服务，仅检查本条所列的这三项条件。 -/
+def paidServiceConditions (publicRequirementsMet related approvedByCompetentDepartments : Bool) : Bool :=
+  publicRequirementsMet && related && approvedByCompetentDepartments
+
+theorem paidServiceRequiresApproval (requirements related approved : Bool) :
+    paidServiceConditions requirements related approved = true ↔
+      requirements = true ∧ related = true ∧ approved = true := by
+  simp [paidServiceConditions, and_assoc]
+
+example : paidServiceConditions true true true = true := by decide
+example : paidServiceConditions true true false = false := by decide
+example : paidServiceConditions true false true = false := by decide
+```
+
+</details>
+
+> 第二十四条  公共文化设施应当根据其功能、特点以及服务对象的需求，合理确定开放时间。开放时间不得少于国家和本市规定的最低时限。鼓励延时开放、错时开放、夜间开放。
+> 公共文化设施在公休日应当开放，在国家法定节假日和学校寒暑假期间应当适当延长开放时间。
+
+[第 24 条 · 第一款第二句 · 查看 Lean 形式化](北京市公共文化服务保障条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 调用方按同一考核周期和同一单位提供实际开放时长及两项适用最低时长。
+   本定义仅检查最低时限，公休日开放和假期延时要求另行判断。 -/
+def minimumOpeningHoursMet (actual nationalMinimum cityMinimum : Nat) : Prop :=
+  nationalMinimum ≤ actual ∧ cityMinimum ≤ actual
+
+theorem openingHoursMeetHigherMinimum (actual nationalMinimum cityMinimum : Nat) :
+    minimumOpeningHoursMet actual nationalMinimum cityMinimum ↔
+      max nationalMinimum cityMinimum ≤ actual := by
+  exact Nat.max_le.symm
+
+example : minimumOpeningHoursMet 42 40 42 := by unfold minimumOpeningHoursMet; decide
+example : ¬ minimumOpeningHoursMet 41 40 42 := by unfold minimumOpeningHoursMet; decide
 ```
 
 </details>
@@ -1378,6 +2222,267 @@ theorem offset46 (fen : Nat) :
 
 example : (amount46 1 19999, amount46 1 20000, amount46 1 50000, amount46 1 50001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市农村集体资产管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128747d013265)
+
+1993年5月7日通过，2010年12月23日第二次修正。
+
+> 第十条　乡联社、村合作社的土地、企业和其它资产实行承包经营或者租赁经营的，资产的所有权不变。
+
+[第 10 条 · 全文 · 查看 Lean 形式化](北京市农村集体资产管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive OperationMode where
+  | contract
+  | lease
+  | other
+
+/- 资产已确认为乡联社或村合作社的集体资产。返回 false 表示本条未规定该方式。 -/
+def ownershipPreservationApplies : OperationMode → Bool
+  | .contract | .lease => true
+  | .other => false
+
+theorem contractAndLeasePreserveOwnership :
+    ownershipPreservationApplies .contract = true ∧
+      ownershipPreservationApplies .lease = true := by decide
+
+example : ownershipPreservationApplies .contract = true := by decide
+example : ownershipPreservationApplies .other = false := by decide
+```
+
+</details>
+
+> 第十三条　集体资产实行承包经营或者租赁经营的，应当依法签订承包合同或者租赁合同。经营者的债务责任，按照合同规定承担；合同没有规定的，个人经营的，以个人财产承担，家庭经营的，以家庭财产承担。
+
+[第 13 条 · 第二句 · 查看 Lean 形式化](北京市农村集体资产管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive Operator where
+  | individual
+  | household
+
+inductive DebtBasis where
+  | contractTerms
+  | individualAssets
+  | householdAssets
+  deriving DecidableEq
+
+/- 限集体资产承包或租赁经营中的个人经营与家庭经营。 -/
+def debtBasis (hasDebtTerms : Bool) (operator : Operator) : DebtBasis :=
+  if hasDebtTerms then .contractTerms
+  else
+    match operator with
+    | .individual => .individualAssets
+    | .household => .householdAssets
+
+theorem contractTermsTakePrecedence (operator : Operator) :
+    debtBasis true operator = .contractTerms := rfl
+
+example : debtBasis false .household = .householdAssets := by decide
+example : debtBasis true .household ≠ .householdAssets := by decide
+example : debtBasis false .individual = .individualAssets := by decide
+```
+
+</details>
+
+> 第二十一条　下列事项必须经同级社员大会或者社员代表大会讨论通过：
+>
+> （一）乡联杜、村合作社年度财务预算、决算；
+>
+> （二）集体资产经营方式的确定和重大变更；
+>
+> （三）重大项目投资；
+>
+> （四）年度收益分配方案；
+>
+> （五）主要资产处置和其它重大事项。
+
+[第 21 条 · 全文 · 查看 Lean 形式化](北京市农村集体资产管理条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 调用方已确认事项属于本条清单。各输入表示相应的同级大会已讨论通过。 -/
+def itemApproved (memberAssembly representativeAssembly : Bool) : Bool :=
+  memberAssembly || representativeAssembly
+
+theorem sameLevelAssemblyApproval (members representatives : Bool) :
+    itemApproved members representatives = true ↔
+      members = true ∨ representatives = true := by
+  simp [itemApproved]
+
+example : itemApproved false true = true := by decide
+example : itemApproved false false = false := by decide
+```
+
+</details>
+
+> 第三十条　乡联社、村合作社及其经营单位主要干部离任、年终收益分配、社员代表大会提出要求或者乡（镇）人民政府认为需要时，应当对集体资产进行审计。
+
+[第 30 条 · 全文 · 查看 Lean 形式化](北京市农村集体资产管理条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用于乡联社、村合作社及其经营单位。 -/
+def auditRequired (principalCadreLeaves yearEndDistribution memberRepresentativesRequest
+    townshipGovernmentDeemsNecessary : Bool) : Bool :=
+  principalCadreLeaves || yearEndDistribution || memberRepresentativesRequest ||
+    townshipGovernmentDeemsNecessary
+
+theorem auditOnAnyListedTrigger (leaves distribution request government : Bool) :
+    auditRequired leaves distribution request government = true ↔
+      leaves = true ∨ distribution = true ∨ request = true ∨ government = true := by
+  cases leaves <;> cases distribution <;> cases request <;> cases government <;> decide
+
+example : auditRequired false false true false = true := by decide
+example : auditRequired false false false false = false := by decide
+```
+
+</details>
+
+### [北京市区、乡、民族乡、镇人民代表大会代表选举实施细则](https://flk.npc.gov.cn/detail?id=ff80818179f5d3e70179f9fcb7be0301)
+
+2021年5月27日修正，同日起施行。
+
+> 第二十六条　选区的大小，按照每一选区选一名至三名代表划分。
+>
+> 本行政区域内各选区每一代表所代表的人口数应当大体相等。
+
+[第 26 条 · 第一款 · 查看 Lean 形式化](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅检验选区的应选名额。第二款的人口代表比例另行判断。 -/
+def districtSeatCount (seats : Nat) : Prop :=
+  1 ≤ seats ∧ seats ≤ 3
+
+theorem districtSeatBounds (seats : Nat) :
+    districtSeatCount seats ↔ seats = 1 ∨ seats = 2 ∨ seats = 3 := by
+  unfold districtSeatCount
+  omega
+
+example : districtSeatCount 1 := by
+  unfold districtSeatCount
+  decide
+example : districtSeatCount 3 := by
+  unfold districtSeatCount
+  decide
+example : ¬ districtSeatCount 0 := by
+  unfold districtSeatCount
+  decide
+example : ¬ districtSeatCount 4 := by
+  unfold districtSeatCount
+  decide
+```
+
+</details>
+
+> 第四十一条　预选按选区进行，参加预选的选民人数不得少于该选区选民总数的三分之一；预选采用无记名投票的方式，可以召开选民大会或者以选民小组为单位进行投票；预选由选举委员会主持，或者由选举委员会委托选区工作组主持；预选结果由选举委员会审查确认后向选民公告。
+
+[第 41 条 · 第一句 · 查看 Lean 形式化](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 输入该选区实际参加预选人数与选民总数，仅检验最低人数。 -/
+def primaryTurnoutThreshold (participating electorate : Nat) : Prop :=
+  electorate ≤ 3 * participating
+
+theorem primaryExactThird (participating : Nat) :
+    primaryTurnoutThreshold participating (3 * participating) := by
+  exact Nat.le_refl _
+
+example : primaryTurnoutThreshold 3 9 := by
+  unfold primaryTurnoutThreshold
+  decide
+example : ¬ primaryTurnoutThreshold 3 10 := by
+  unfold primaryTurnoutThreshold
+  decide
+```
+
+</details>
+
+> 第五十四条　每次选举所投的票数，等于或者少于投票人数的有效，多于投票人数的无效。
+>
+> 每一张选票所选的人数，等于或者少于规定应选代表人数的有效，多于规定应选代表人数的作废。
+
+[第 54 条 · 全文 · 查看 Lean 形式化](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分别检验整场投票的票数与单张选票所选人数。 -/
+def pollingCountWithinLimit (ballots participating : Nat) : Prop :=
+  ballots ≤ participating
+
+def ballotSelectionsWithinLimit (selected seats : Nat) : Prop :=
+  selected ≤ seats
+
+theorem exactCountsMeetLimits (participating seats : Nat) :
+    pollingCountWithinLimit participating participating ∧
+      ballotSelectionsWithinLimit seats seats :=
+  ⟨Nat.le_refl _, Nat.le_refl _⟩
+
+example : pollingCountWithinLimit 99 100 := by
+  unfold pollingCountWithinLimit
+  decide
+example : ¬ pollingCountWithinLimit 101 100 := by
+  unfold pollingCountWithinLimit
+  decide
+example : ballotSelectionsWithinLimit 2 3 := by
+  unfold ballotSelectionsWithinLimit
+  decide
+example : ¬ ballotSelectionsWithinLimit 4 3 := by
+  unfold ballotSelectionsWithinLimit
+  decide
+```
+
+</details>
+
+> 第六十四条　补选代表，采用无记名投票方式进行。选区全体选民的过半数参加投票，补选有效。代表候选人获得参加投票的选民过半数的选票时，始得当选。
+
+[第 64 条 · 全文 · 查看 Lean 形式化](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L89)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅检验补选的投票方式和两项人数门槛。 -/
+def byElectionThresholds (secretBallot : Bool) (electorate participating votes : Nat) : Prop :=
+  secretBallot = true ∧ electorate < 2 * participating ∧ participating < 2 * votes
+
+theorem halfTurnoutFailsByElection (secretBallot : Bool) (participating votes : Nat) :
+    ¬ byElectionThresholds secretBallot (2 * participating) participating votes := by
+  simp [byElectionThresholds]
+
+example : byElectionThresholds true 100 51 26 := by
+  unfold byElectionThresholds
+  decide
+example : ¬ byElectionThresholds true 100 50 50 := by
+  unfold byElectionThresholds
+  decide
+example : ¬ byElectionThresholds true 100 60 30 := by
+  unfold byElectionThresholds
+  decide
+example : ¬ byElectionThresholds false 100 51 26 := by
+  unfold byElectionThresholds
+  decide
 ```
 
 </details>
@@ -1777,6 +2882,411 @@ example : (amount35 1 2999999, amount35 1 3000000, amount35 1 5000000, amount35 
     (false, true, true, false) := by decide
 example : (amount35 2 999999, amount35 2 1000000, amount35 2 3000000, amount35 2 3000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市各级人民代表大会常务委员会监督条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056c8326a340a)
+
+国家库镜像公布日 2026-07-31，施行日 2026-09-01。
+
+> 第五十一条　制定机关应当依照法定权限和程序制定、发布规范性文件，明确负责规范性文件报送备案的机构和人员，加强规范性文件报送备案工作。
+> 制定机关应当自规范性文件公布之日起三十日内，按照规定报送纸质材料一式两份，并通过备案审查信息平台报送电子文本。报送备案材料包括备案报告、规范性文件正式文本、有关修改或者废止的决定、规范性文件起草或者修改情况的说明、制定或者修改规范性文件的主要依据以及其他参考资料等。发布规范性文件公告的，应当报送公告。
+> 制定机关应当于每年一月底前，向接受规范性文件备案的常务委员会报送上一年度制定、修改和废止文件的发文目录。
+
+[第 51 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自规范性文件公布之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft51 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue51 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft51 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft51] <;> omega
+
+example : (daysLeft51 1 false 29, daysLeft51 1 false 30, daysLeft51 1 false 31, daysLeft51 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第五十四条　备案审查工作机构应当自收到报送备案材料之日起十日内进行形式审查。对符合备案要求的，予以登记、存档，并通过备案审查信息平台反馈电子回执。对不符合格式标准、要求的，暂缓备案登记并以电子指令通知制定机关补充报送或者重新报送，制定机关应当自收到电子指令之日起十日内补充报送或者重新报送。对不属于备案范围的，应当以电子指令退回并说明理由。
+> 备案审查工作机构对备案的规范性文件，应当自登记之日起五个工作日内，分送有关专门委员会、常务委员会工作机构开展审查。有关专门委员会、常务委员会工作机构对分送的规范性文件，应当于三十日内向备案审查工作机构反馈书面审查意见。情况复杂需要延长的，应当经相关负责人批准并及时告知备案审查工作机构。延长期限一般不得超过三十日。
+> 备案审查工作机构应当自备案登记之日起三个月内完成审查工作。情况复杂需要延长的，应当经备案审查工作机构负责人批准。延长期限一般不得超过三个月。
+
+[第 54 条 · 原定期限余量（3 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会监督条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到报送备案材料之日起十日内」、2 号「自收到电子指令之日起十日内」、3 号「自登记之日起五个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft54 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (10 - (elapsed : Int))
+  | 2, false => some (10 - (elapsed : Int))
+  | 3, true => some (5 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue54 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft54 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) ∧
+    ((∃ r : Int, daysLeft54 2 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) ∧
+    ((∃ r : Int, daysLeft54 3 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) := by
+  refine ⟨?_, ?_, ?_⟩
+  all_goals simp [daysLeft54] <;> omega
+
+example : (daysLeft54 1 false 9, daysLeft54 1 false 10, daysLeft54 1 false 11, daysLeft54 1 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft54 2 false 9, daysLeft54 2 false 10, daysLeft54 2 false 11, daysLeft54 2 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft54 3 true 4, daysLeft54 3 true 5, daysLeft54 3 true 6, daysLeft54 3 false 5) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第五十六条　书面提出审查要求、审查建议的，应当写明要求或者建议审查的规范性文件名称、审查的事项和理由，以及审查要求或者审查建议提起人的名称、姓名、联系方式等基本信息。对审查要求、审查建议内容不完整的，备案审查工作机构应当自收到之日起五个工作日内告知补充。对不属于规范性文件的，不予登记并告知理由。
+> 备案审查工作机构对属于本级人民代表大会常务委员会审查范围的审查要求、审查建议，应当及时组织研究处理，提出意见。对不属于本级人民代表大会常务委员会审查范围的审查建议，告知审查建议提起人向有权审查的机关提出。
+
+[第 56 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会监督条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到之日起五个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft56 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (5 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue56 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft56 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) := by
+  all_goals simp [daysLeft56] <;> omega
+
+example : (daysLeft56 1 true 4, daysLeft56 1 true 5, daysLeft56 1 true 6, daysLeft56 1 false 5) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第五十七条　审查建议有下列情形之一的，可以不启动审查程序：
+> （一）建议审查的理由不明确或者明显不成立；
+> （二）此前就同一事项已经进行过审查，并有审查结论；
+> （三）建议审查的规范性文件相关规定已经修改或者废止；
+> （四）制定机关已经同意修改或者废止建议审查的规范性文件并提出书面处理计划；
+> （五）不需要启动审查程序的其他情形。
+> 不启动审查程序的，备案审查工作机构应当自作出决定之日起十日内告知审查建议提起人，并说明理由。
+
+[第 57 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会监督条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自作出决定之日起十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft57 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (10 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue57 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft57 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) := by
+  all_goals simp [daysLeft57] <;> omega
+
+example : (daysLeft57 1 false 9, daysLeft57 1 false 10, daysLeft57 1 false 11, daysLeft57 1 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第五十九条　备案审查工作机构对有关机关按照规定移送的规范性文件，应当接收处理。对不属于本级人民代表大会常务委员会审查范围的，应当自收到之日起十日内移送有权审查机关处理。移送时，可以提出研究处理的意见和建议。
+
+[第 59 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会监督条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到之日起十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft59 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (10 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue59 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft59 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) := by
+  all_goals simp [daysLeft59] <;> omega
+
+example : (daysLeft59 1 false 9, daysLeft59 1 false 10, daysLeft59 1 false 11, daysLeft59 1 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第六十三条　制定机关按照书面审查意见、处理计划修改或者废止规范性文件的，应当自修改或者废止之日起三十日内向常务委员会书面报告，并将修改后的规范性文件报送备案。
+> 制定机关未按照书面审查意见、处理计划修改或者废止规范性文件的，备案审查工作机构、专门委员会、常务委员会工作机构可以依法提出下列建议、议案，由主任会议决定提请常务委员会会议审议：
+> （一）确认有关规范性文件违反法律、法规规定，要求制定机关限期修改或者废止；
+> （二）要求制定机关自行修改完善有关规范性文件，或者要求制定机关进行清理；
+> （三）依法予以撤销。
+> 经常务委员会会议审议，认为规范性文件存在本条例第五十二条所列情形，予以撤销的，常务委员会作出的撤销决定，应当向社会公布；常务委员会要求修改、废止、清理规范性文件的，有关国家机关应当及时处理，并在处理后三十日内向常务委员会书面报告。
+> 规范性文件被纠正或者撤销后，其他规范性文件存在相同问题的，制定机关应当及时修改或者废止。
+
+[第 63 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会监督条例.lean#L121)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自修改或者废止之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft63 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue63 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft63 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft63] <;> omega
+
+example : (daysLeft63 1 false 29, daysLeft63 1 false 30, daysLeft63 1 false 31, daysLeft63 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第六十八条　备案审查工作机构应当每年向本级人民代表大会常务委员会报告备案审查工作，由常务委员会会议审议。备案审查工作报告应当包括接收备案、开展审查、对规范性文件的纠正处理、开展备案审查制度和能力建设等内容。
+> 备案审查工作报告及上一年度规范性文件备案目录，应当通过本级人民代表大会常务委员会公报或者网站，向社会公布。
+> 备案审查工作机构应当自备案审查工作报告审议结束之日起三十日内，向上一级人民代表大会常务委员会报告听取和审议备案审查工作报告的情况。
+> 人民政府、监察委员会、人民法院、人民检察院应当每年以适当方式，向本级人民代表大会或者人民代表大会常务委员会报告备案审查工作。
+
+[第 68 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会监督条例.lean#L145)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自备案审查工作报告审议结束之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft68 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue68 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft68 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft68] <;> omega
+
+example : (daysLeft68 1 false 29, daysLeft68 1 false 30, daysLeft68 1 false 31, daysLeft68 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市各级人民代表大会常务委员会规范性文件备案审查条例](https://flk.npc.gov.cn/detail?id=ff808181922891870192795ec52c0fbb)
+
+国家库镜像公布日 2024-09-27，施行日 2024-11-01。
+
+> 第十一条　规范性文件应当自公布之日起三十日内报送备案。
+> 报送备案材料包括备案报告、规范性文件正式文本、有关修改或者废止的决定、规范性文件起草和修改情况的说明、制定或者修改规范性文件的主要依据以及其他参考资料等。有公布该规范性文件公告的，还应当报送公告。
+> 报送备案材料，应当按照规定格式标准、要求，报送纸质材料一式两份，并通过备案审查信息平台报送电子文本。
+
+[第 11 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自公布之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft11 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue11 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft11 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft11] <;> omega
+
+example : (daysLeft11 1 false 29, daysLeft11 1 false 30, daysLeft11 1 false 31, daysLeft11 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第十二条　备案审查工作机构应当自收到报送备案材料之日起十日内进行形式审查。对符合备案要求的，予以登记、存档，并通过备案审查信息平台反馈电子回执。
+> 对不属于备案范围的规范性文件，应当以电子指令退回并说明理由。对不符合格式标准、要求的，暂缓备案登记并以电子指令通知制定机关补充报送或者重新报送。制定机关应当自收到电子指令之日起十日内补充报送或者重新报送。
+
+[第 12 条 · 原定期限余量（2 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到报送备案材料之日起十日内」、2 号「自收到电子指令之日起十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft12 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (10 - (elapsed : Int))
+  | 2, false => some (10 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue12 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft12 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) ∧
+    ((∃ r : Int, daysLeft12 2 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) := by
+  refine ⟨?_, ?_⟩
+  all_goals simp [daysLeft12] <;> omega
+
+example : (daysLeft12 1 false 9, daysLeft12 1 false 10, daysLeft12 1 false 11, daysLeft12 1 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft12 2 false 9, daysLeft12 2 false 10, daysLeft12 2 false 11, daysLeft12 2 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第十七条　备案审查工作机构对有关机关按照规定移送的规范性文件，应当接收处理。对不属于本级人民代表大会常务委员会审查范围的规范性文件，应当自收到之日起十日内移送有权审查机关处理。移送时，可以提出研究处理的意见和建议。
+
+[第 17 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到之日起十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft17 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (10 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue17 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft17 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) := by
+  all_goals simp [daysLeft17] <;> omega
+
+example : (daysLeft17 1 false 9, daysLeft17 1 false 10, daysLeft17 1 false 11, daysLeft17 1 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第二十二条　备案审查工作机构对备案登记的规范性文件，应当进行主动审查，并自登记之日起五个工作日内，按照职责分工，分送有关人民代表大会专门委员会、常务委员会工作机构开展同步审查。
+> 开展依申请审查、移送审查、专项审查、联合审查，备案审查工作机构可以将规范性文件分送有关人民代表大会专门委员会、常务委员会工作机构审查。
+
+[第 22 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自登记之日起五个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft22 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (5 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue22 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft22 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) := by
+  all_goals simp [daysLeft22] <;> omega
+
+example : (daysLeft22 1 true 4, daysLeft22 1 true 5, daysLeft22 1 true 6, daysLeft22 1 false 5) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第二十五条　经研究，审查建议有下列情形之一的，可以不启动审查程序：
+> （一）建议审查的理由不明确或者明显不成立；
+> （二）此前就同一事项已经进行过审查，并有审查结论；
+> （三）建议审查的规范性文件相关规定已经修改或者废止；
+> （四）制定机关已经同意修改或者废止建议审查的规范性文件并提出书面处理计划；
+> （五）不需要启动审查程序的其他情形。
+> 不启动审查程序的，备案审查工作机构应当自作出决定之日起十日内告知审查建议提起人，并说明理由。
+
+[第 25 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L92)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自作出决定之日起十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft25 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (10 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue25 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft25 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 10) := by
+  all_goals simp [daysLeft25] <;> omega
+
+example : (daysLeft25 1 false 9, daysLeft25 1 false 10, daysLeft25 1 false 11, daysLeft25 1 true 10) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第三十条　制定机关按照书面审查意见、处理计划修改或者废止规范性文件的，应当自修改或者废止之日起三十日内向人民代表大会常务委员会书面报告，并将修改后的规范性文件报送备案。
+
+[第 30 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L116)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自修改或者废止之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft30 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue30 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft30 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft30] <;> omega
+
+example : (daysLeft30 1 false 29, daysLeft30 1 false 30, daysLeft30 1 false 31, daysLeft30 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第四十条　备案审查工作机构应当每年向本级人民代表大会常务委员会报告备案审查工作，由常务委员会会议审议。
+> 备案审查工作报告应当包括接收备案、开展审查、对规范性文件的纠正处理、开展备案审查制度和能力建设等内容。
+> 备案审查工作报告及上一年度规范性文件备案目录，应当通过本级人民代表大会常务委员会公报或者网站，向社会公布。
+> 备案审查工作机构应当自备案审查工作报告审议结束之日起三十日内将本级人民代表大会常务委员会听取和审议备案审查工作报告的情况，报告上一级人民代表大会常务委员会。
+
+[第 40 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L134)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自备案审查工作报告审议结束之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft40 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue40 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft40 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft40] <;> omega
+
+example : (daysLeft40 1 false 29, daysLeft40 1 false 30, daysLeft40 1 false 31, daysLeft40 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
 ```
 
 </details>
@@ -2368,6 +3878,40 @@ example : (amount56 1 999999, amount56 1 1000000, amount56 1 5000000, amount56 1
 ### [北京市地方金融监督管理条例](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964ab103e50f5)
 
 国家库镜像公布日 2021-04-16，施行日 2021-07-01。
+
+> 第三十二条　地方金融组织经营活动存在重大金融风险隐患，且严重损害金融消费者合法权益的，市地方金融监督管理部门可以区别情形，对其采取下列措施，并在必要时向社会提示风险：
+> （一）责令暂停部分业务、停止批准开办新业务；
+> （二）暂停批准设立分支机构；
+> （三）责令调整董事、监事和高级管理人员或者限制其权利；
+> （四）暂停审批变更董事、监事和高级管理人员；
+> （五）限制重大资产处置；
+> （六）责令其暂停控股股东转让股权或者限制实际控制人、有关股东的权利；
+> （七）责令暂停或者限制向股东、相关人员分配利润或者其他利益；
+> （八）法律、行政法规以及国家规定的其他措施。
+> 地方金融组织应当采取有效措施，及时消除重大金融风险隐患，保障金融消费者合法权益，并向市地方金融监督管理部门报告相关情况。市地方金融监督管理部门确认隐患已经消除的，应当自确认之日起三个工作日内解除措施，并告知地方金融组织。
+
+[第 32 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市地方金融监督管理条例.lean#L169)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自确认之日起三个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft32 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue32 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft32 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  all_goals simp [daysLeft32] <;> omega
+
+example : (daysLeft32 1 true 2, daysLeft32 1 true 3, daysLeft32 1 true 4, daysLeft32 1 false 3) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第四十六条　违反本条例第十一条第三款规定，未经批准设立地方金融组织，或者从事、变相从事地方金融组织业务活动的，由市地方金融监督管理部门予以取缔或者责令停止经营，没收违法所得，违法所得五十万元以上的，处违法所得三倍以上五倍以下的罚款；没有违法所得或者违法所得不足五十万元的，处五十万元以上三百万元以下的罚款。
 
@@ -3669,6 +5213,84 @@ example : (amount62 1 1999999, amount62 1 2000000, amount62 1 10000000, amount62
 
 国家库镜像公布日 2020-07-30，施行日 2020-11-01。
 
+> 第十一条　宗教团体的成立、变更、注销，由申请人向市或者区宗教事务部门提出申请。市或者区宗教事务部门应当自受理申请之日起二十日内提出审查意见。市或者区宗教事务部门审查同意的，申请人应当依照国家社会团体登记管理的有关规定，到同级民政部门办理登记。
+> 未经宗教事务部门审查同意，并在民政部门登记，不得以宗教团体的名义开展活动。
+
+[第 11 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市宗教事务条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自受理申请之日起二十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft11 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (20 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue11 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft11 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 20) := by
+  all_goals simp [daysLeft11] <;> omega
+
+example : (daysLeft11 1 false 19, daysLeft11 1 false 20, daysLeft11 1 false 21, daysLeft11 1 true 20) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第十五条　宗教院校由全国性宗教团体或者市宗教团体设立，其他任何组织或者个人不得在本市设立宗教院校。
+> 市宗教团体拟设立宗教院校，应当向市宗教事务部门提出申请。市宗教事务部门应当自收到申请之日起三十日内提出意见，报国务院宗教事务部门审批。
+> 宗教院校变更校址、校名、隶属关系、培养目标、学制、办学规模等以及合并、分设和终止，应当按照前款规定的程序办理相关手续。
+
+[第 15 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市宗教事务条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到申请之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft15 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue15 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft15 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft15] <;> omega
+
+example : (daysLeft15 1 false 29, daysLeft15 1 false 30, daysLeft15 1 false 31, daysLeft15 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第二十九条　在本市举行跨省、自治区、直辖市超过宗教活动场所容纳规模的大型宗教活动，或者在宗教活动场所外举行大型宗教活动，主办活动的宗教团体、寺观教堂应当在拟举行日的三十日前，报举办地的区宗教事务部门批准。区宗教事务部门应当自受理之日起十五日内，在征求区公安机关意见后，作出批准或者不予批准的决定；作出批准决定的，向市宗教事务部门备案。
+
+[第 29 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市宗教事务条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自受理之日起十五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft29 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue29 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft29 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft29] <;> omega
+
+example : (daysLeft29 1 false 14, daysLeft29 1 false 15, daysLeft29 1 false 16, daysLeft29 1 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 > 第四十六条　违反本条例第二十六条、第三十三条规定，有下列情形之一的，由宗教事务部门予以警告，责令改正或者停止活动，可以并处二千元以上一万元以下罚款；有违法所得、非法财物的，予以没收；构成违反治安管理行为的，由公安机关依法给予治安管理处罚；构成犯罪的，依法追究刑事责任：
 > （一）在寺观教堂外修建大型露天宗教造像以外的其他露天宗教造像的；
 > （二）在宗教活动场所以外的公共场所设置宗教设施的；
@@ -3860,6 +5482,191 @@ example : ¬ canRequestNonLocalCoordination True False := by simp [canRequestNon
 
 </details>
 
+### [北京市实施《中华人民共和国农民专业合作社法》办法](https://flk.npc.gov.cn/detail?id=ff808181971b86bf01978c3aeabd19cd)
+
+2009年11月20日通过，2025年5月30日修正。
+
+> 第十条　农民专业合作社的成员中，农民至少应当占成员总数的百分之八十。
+>
+> 农民专业合作社的成员为农民的，成员身份证明为本市农业人口户口簿；拥有本市农村土地承包经营权证的非农业户籍人员，凭本人居民身份证和本市农村土地承包经营权证或者村民委员会、居民委员会出具的身份证明，可以以农民成员身份申请办理入社登记。
+
+[第 10 条 · 第一款 · 查看 Lean 形式化](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 调用方已确认成员总数为正，且农民成员计数不超过成员总数。 -/
+def farmerShareMeetsThreshold (farmers members : Nat) : Prop :=
+  4 * members ≤ 5 * farmers
+
+theorem exactlyFourFifthsMeetsThreshold (groups : Nat) :
+    farmerShareMeetsThreshold (4 * groups) (5 * groups) := by
+  unfold farmerShareMeetsThreshold
+  omega
+
+example : farmerShareMeetsThreshold 8 10 := by
+  unfold farmerShareMeetsThreshold
+  decide
+example : ¬ farmerShareMeetsThreshold 79 100 := by
+  unfold farmerShareMeetsThreshold
+  decide
+```
+
+</details>
+
+> 第十一条　三个以上的农民专业合作社在自愿的基础上，可以出资设立农民专业合作社联合社。
+>
+> 设立农民专业合作社联合社，应当依法向市场监督管理部门申请登记，取得法人资格，领取营业执照，登记类型为农民专业合作社联合社。
+
+[第 11 条 · 第一款 · 查看 Lean 形式化](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计数对象为出资设立联合社的农民专业合作社。登记适用第二款。 -/
+def canFundFederation (cooperatives : Nat) (voluntary : Bool) : Prop :=
+  3 ≤ cooperatives ∧ voluntary = true
+
+theorem federationFoundingConditions (cooperatives : Nat) (voluntary : Bool) :
+    canFundFederation cooperatives voluntary ↔ 3 ≤ cooperatives ∧ voluntary = true := Iff.rfl
+
+example : canFundFederation 3 true := by
+  unfold canFundFederation
+  decide
+example : ¬ canFundFederation 2 true := by
+  unfold canFundFederation
+  decide
+example : ¬ canFundFederation 3 false := by
+  unfold canFundFederation
+  decide
+```
+
+</details>
+
+> 第十五条　农民专业合作社成员大会由全体成员组成，是本社的权力机构，依法行使职权。
+>
+> 农民专业合作社成员超过一百五十人的，可以按照章程规定设立成员代表大会。成员代表大会按照章程规定可以行使成员大会的部分或者全部职权。
+>
+> 依法设立成员代表大会的，成员代表人数一般为成员总人数的百分之十，最低人数为五十一人。成员代表大会代表的选举办法由章程规定。
+
+[第 15 条 · 第二款第一句、第三款第一句 · 查看 Lean 形式化](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+def canEstablishRepresentativeAssembly (members : Nat) (authorizedByCharter : Bool) : Prop :=
+  150 < members ∧ authorizedByCharter = true
+
+/- 已依法设立的代表大会。本定义只检查绝对最低人数。 -/
+def representativeCountMeetsMinimum (representatives : Nat) : Prop :=
+  51 ≤ representatives
+
+/- 单列“一般为百分之十”的精确比例。它不代替最低人数，也不推断取整规则。 -/
+def exactUsualShare (members representatives : Nat) : Prop :=
+  10 * representatives = members
+
+example : exactUsualShare 500 50 ∧ ¬ representativeCountMeetsMinimum 50 := by
+  unfold exactUsualShare representativeCountMeetsMinimum
+  decide
+
+example : exactUsualShare 510 51 ∧ representativeCountMeetsMinimum 51 := by
+  unfold exactUsualShare representativeCountMeetsMinimum
+  decide
+
+theorem representativeCountAtLeastFiftyOne (representatives : Nat)
+    (h : representativeCountMeetsMinimum representatives) : 50 < representatives := by
+  exact h
+
+example : canEstablishRepresentativeAssembly 151 true := by
+  unfold canEstablishRepresentativeAssembly
+  decide
+example : ¬ canEstablishRepresentativeAssembly 150 true := by
+  unfold canEstablishRepresentativeAssembly
+  decide
+example : representativeCountMeetsMinimum 51 := by
+  unfold representativeCountMeetsMinimum
+  decide
+example : ¬ representativeCountMeetsMinimum 50 := by
+  unfold representativeCountMeetsMinimum
+  decide
+```
+
+</details>
+
+> 第十九条　在弥补亏损、提取公积金后的当年盈余，为农民专业合作社的可分配盈余。
+>
+> 农民专业合作社的可分配盈余按成员与本社交易量（额）比例返还，返还总额不得低于可分配盈余的百分之六十；剩余部分以成员的出资额、公积金份额及本社接受国家财政直接补助和他人捐赠形成的财产平均量化到成员的份额，按比例分配给成员。可分配盈余的具体分配办法，按照章程规定或者经成员大会决议确定。
+>
+> 年度盈余分配方案，应当经成员大会批准后实施。
+
+[第 19 条 · 第二款第一句（返还总额下限） · 查看 Lean 形式化](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两个金额以同一非负整数计量单位表示。这里只检查交易比例返还总额的下限。 -/
+def patronageReturnMeetsMinimum (returned distributable : Nat) : Prop :=
+  3 * distributable ≤ 5 * returned
+
+theorem exactlyThreeFifthsMeetsMinimum (units : Nat) :
+    patronageReturnMeetsMinimum (3 * units) (5 * units) := by
+  unfold patronageReturnMeetsMinimum
+  omega
+
+example : patronageReturnMeetsMinimum 60 100 := by
+  unfold patronageReturnMeetsMinimum
+  decide
+example : ¬ patronageReturnMeetsMinimum 59 100 := by
+  unfold patronageReturnMeetsMinimum
+  decide
+```
+
+</details>
+
+> 第三十四条　农民专业合作社有下列情形之一的，不列入国家和本市财政资金扶持范围：
+>
+> （一）与本社成员的交易量（额）不足全部交易量（额）百分之五十的；
+>
+> （二）可分配盈余未依法按成员与本社的交易量（额）返还给成员的；
+>
+> （三）未依法实行民主管理造成不良影响的。
+
+[第 34 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L124)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交易量或交易额须使用同一单位。第三项的最后一个参数只在该项违法造成不良影响时成立，无关的影响不计入。 -/
+def excludedFromFiscalSupport (memberTrade totalTrade : Nat)
+    (returnViolation democraticManagementViolation violationCausedAdverseImpact : Prop) : Prop :=
+  2 * memberTrade < totalTrade ∨ returnViolation ∨
+    (democraticManagementViolation ∧ violationCausedAdverseImpact)
+
+theorem atHalfOnlyOtherGroundsExclude (memberTrade : Nat)
+    (returnViolation managementViolation violationCausedAdverseImpact : Prop) :
+    excludedFromFiscalSupport memberTrade (2 * memberTrade)
+        returnViolation managementViolation violationCausedAdverseImpact ↔
+      returnViolation ∨ (managementViolation ∧ violationCausedAdverseImpact) := by
+  simp [excludedFromFiscalSupport]
+
+example : excludedFromFiscalSupport 49 100 False False False := by
+  unfold excludedFromFiscalSupport
+  decide
+example : ¬ excludedFromFiscalSupport 50 100 False True False := by
+  unfold excludedFromFiscalSupport
+  decide
+example : excludedFromFiscalSupport 50 100 False True True := by
+  unfold excludedFromFiscalSupport
+  decide
+```
+
+</details>
+
 ### [北京市实施《中华人民共和国动物防疫法》办法](https://flk.npc.gov.cn/detail?id=ff8081819150444501917e7e90a6745f)
 
 国家库镜像公布日 2024-07-26，施行日 2025-01-01。
@@ -4023,9 +5830,134 @@ example : (amount39 1 9999999, amount39 1 10000000, amount39 1 50000000, amount3
 
 </details>
 
+### [北京市实施《中华人民共和国城市居民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0570acb60460f)
+
+国家库镜像公布日 2026-07-31，施行日 2026-12-01。
+
+> 第十五条　选民名单应当在选举日的二十日前由居民选举委员会张榜公布。采取每户派代表或者居民代表选举方式的，应当同时公布户的代表或者新一届居民代表名单。
+> 对名单有异议的，应当自名单公布之日起五日内向居民选举委员会提出申诉；居民选举委员会应当自收到申诉之日起三日内作出书面处理决定，并公布处理结果。
+
+[第 15 条 · 原定期限余量（2 项） · 查看 Lean 形式化](北京市实施《中华人民共和国城市居民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自名单公布之日起五日内」、2 号「自收到申诉之日起三日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft15 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (5 - (elapsed : Int))
+  | 2, false => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue15 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft15 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) ∧
+    ((∃ r : Int, daysLeft15 2 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  refine ⟨?_, ?_⟩
+  all_goals simp [daysLeft15] <;> omega
+
+example : (daysLeft15 1 false 4, daysLeft15 1 false 5, daysLeft15 1 false 6, daysLeft15 1 true 5) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft15 2 false 2, daysLeft15 2 false 3, daysLeft15 2 false 4, daysLeft15 2 true 3) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国工会法》办法](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d6b19f14317fe)
+
+国家库镜像公布日 2026-03-27，施行日 2026-05-01。
+
+> 第二十六条　企业、事业单位、社会组织违反劳动法律法规规定，有下列侵犯职工劳动权益情形之一的，工会应当代表职工与其交涉，要求停止侵害，采取措施予以改正；单位应当予以研究处理，并在十五日内向工会作出书面答复；拒不改正的，工会有权提请人力资源社会保障、应急管理和卫生健康等部门依法处理：
+> （一）克扣、拖欠职工工资的；
+> （二）不提供劳动安全卫生设施、条件或者劳动安全卫生设施、条件不符合国家规定的；
+> （三）随意延长劳动时间的；
+> （四）不按照规定支付加班费的；
+> （五）未依法为职工缴纳社会保险费、住房公积金的；
+> （六）侵犯女职工、残疾职工或者未成年工特殊权益的；
+> （七）其他严重侵犯职工劳动权益的。
+> 人力资源社会保障、应急管理和卫生健康等部门接到工会书面处理建议，应当依法作出处理，并自作出处理决定之日起十五个工作日内将处理结果书面告知工会。
+
+[第 26 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市实施《中华人民共和国工会法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自作出处理决定之日起十五个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft26 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue26 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft26 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft26] <;> omega
+
+example : (daysLeft26 1 true 14, daysLeft26 1 true 15, daysLeft26 1 true 16, daysLeft26 1 false 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第五十一条　工会对违反本办法规定侵犯其合法权益的，有权提请人民政府或者有关部门予以处理，或者向人民法院提起诉讼。
+> 人民政府或者有关部门接到工会提出的申请，应当依法作出处理，并自作出处理决定之日起十五个工作日内将处理结果书面告知工会。
+
+[第 51 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市实施《中华人民共和国工会法》办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自作出处理决定之日起十五个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft51 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue51 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft51 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft51] <;> omega
+
+example : (daysLeft51 1 true 14, daysLeft51 1 true 15, daysLeft51 1 true 16, daysLeft51 1 false 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 ### [北京市实施《中华人民共和国文物保护法》办法](https://flk.npc.gov.cn/detail?id=ff8081819f691a91019f6e248a801cd6)
 
 国家库镜像公布日 2019-11-27，施行日 2019-11-27。
+
+> 第十九条　在地下文物埋藏区进行建设工程的，建设单位应当在施工前报请市文物部门组织考古调查、勘探。
+> 在旧城区进行建设用地一万平方米以上建设工程的，建设单位应当在施工前报请市文物部门组织在工程范围内有可能埋藏文物的地方进行考古调查、勘探。
+> 市文物部门应当自收到申请之日起五日内组织考古调查、勘探。考古调查、勘探中发现文物的，由市文物部门根据文物保护的要求会同建设单位共同商定保护措施。在发现重要文物的区域，市文物部门可以会同市规划和自然资源部门划定临时禁止建设区。
+
+[第 19 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市实施《中华人民共和国文物保护法》办法.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到申请之日起五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft19 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (5 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue19 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft19 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) := by
+  all_goals simp [daysLeft19] <;> omega
+
+example : (daysLeft19 1 false 4, daysLeft19 1 false 5, daysLeft19 1 false 6, daysLeft19 1 true 5) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第二十八条　有下列行为之一的，由市或者区文物部门责令改正，造成严重后果的，处五万元以上五十万元以下的罚款：
 > （一）违反本办法第十三条第一款规定，擅自变更修缮方案修缮不可移动文物，明显改变文物原状的；
@@ -4075,6 +6007,42 @@ theorem offset29 (fen : Nat) :
 
 example : (amount29 1 9999999, amount29 1 10000000, amount29 1 20000000, amount29 1 20000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国村民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056fcfbda3804)
+
+国家库镜像公布日 2026-07-31，施行日 2026-12-01。
+
+> 第十四条　登记参加选举的村民名单应当在选举日的二十日前由村民选举委员会张榜公布。
+> 对登记参加选举的村民名单有异议的，应当自名单公布之日起五日内向村民选举委员会提出申诉；村民选举委员会应当自收到申诉之日起三日内作出书面处理决定，并公布处理结果。
+> 已在户籍所在村或者居住村登记参加选举的村民，不得再参加其他地方村民委员会的选举。
+
+[第 14 条 · 原定期限余量（2 项） · 查看 Lean 形式化](北京市实施《中华人民共和国村民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自名单公布之日起五日内」、2 号「自收到申诉之日起三日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft14 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (5 - (elapsed : Int))
+  | 2, false => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue14 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft14 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) ∧
+    ((∃ r : Int, daysLeft14 2 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  refine ⟨?_, ?_⟩
+  all_goals simp [daysLeft14] <;> omega
+
+example : (daysLeft14 1 false 4, daysLeft14 1 false 5, daysLeft14 1 false 6, daysLeft14 1 true 5) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft14 2 false 2, daysLeft14 2 false 3, daysLeft14 2 false 4, daysLeft14 2 true 3) =
+    (some 1, some 0, some (-1), none) := by decide
 ```
 
 </details>
@@ -4235,6 +6203,135 @@ example : (amount47 1 5999999, amount47 1 6000000, amount47 1 10000000, amount47
 
 </details>
 
+### [北京市实施《中华人民共和国消费者权益保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612855e0e6153e)
+
+1995年6月8日通过，1997年9月5日修正，1998年1月1日起施行。
+
+> 第七条　实行保修的商品，在保修期内没有保修点或者保修点已经撤销的，商品的销售者应当按照消费者的要求负责修理、更换或者退货。
+
+[第 7 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive WarrantyPoint where
+  | absent
+  | withdrawn
+  | operating
+
+/- 已提出修理、更换或者退货要求。返回是否触发本条所定的销售者义务。 -/
+def sellerHandlesWarrantyClaim (covered withinPeriod : Bool) (point : WarrantyPoint) : Bool :=
+  covered && withinPeriod &&
+    match point with
+    | .absent | .withdrawn => true
+    | .operating => false
+
+theorem sellerDutyWithoutWarrantyPoint (point : WarrantyPoint) :
+    sellerHandlesWarrantyClaim true true point = true ↔
+      point = .absent ∨ point = .withdrawn := by
+  cases point <;> simp [sellerHandlesWarrantyClaim]
+
+example : sellerHandlesWarrantyClaim true true .withdrawn = true := by decide
+example : sellerHandlesWarrantyClaim true false .withdrawn = false := by decide
+example : sellerHandlesWarrantyClaim true true .operating = false := by decide
+```
+
+</details>
+
+> 第十条　因商品存在质量问题，消费者要求退货的，遇价格下降时，按原价格退还货款；价格上涨时，按新价格退还货款。法律、法规另有规定或者当事人双方另有约定的除外。
+
+[第 10 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已确认商品存在质量问题且消费者要求退货。价格使用同一最小货币单位。
+   none 表示本条默认计算规则因法律、法规规定或双方约定而让位。 -/
+def defaultRefund (original current : Nat) (otherLaw otherAgreement : Bool) : Option Nat :=
+  if otherLaw || otherAgreement then none
+  else some (if original < current then current else original)
+
+theorem defaultRefundWhenPriceChanges (original current : Nat) :
+    (current < original → defaultRefund original current false false = some original) ∧
+    (original < current → defaultRefund original current false false = some current) := by
+  constructor
+  · intro h
+    simp [defaultRefund, Nat.not_lt_of_ge (Nat.le_of_lt h)]
+  · intro h
+    simp [defaultRefund, h]
+
+example : defaultRefund 100 120 false false = some 120 := by decide
+example : defaultRefund 100 80 false false = some 100 := by decide
+example : defaultRefund 100 120 true false = none := by decide
+example : defaultRefund 100 120 false true = none := by decide
+```
+
+</details>
+
+> 第十二条　从事服务业的经营者，应当明示服务项目，标明服务价格，保证服务质量。
+>
+> 从事服务业的经营者在提供服务的过程中给消费者造成损失的，应当赔偿消费者受到的直接损失。
+
+[第 12 条 · 第二款 · 查看 Lean 形式化](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive ServiceLoss where
+  | direct
+  | indirect
+
+/- 对象为从事服务业的经营者。causedDuringService 表示提供服务时给消费者造成该损失。 -/
+def mustCompensateServiceLoss (causedDuringService : Bool) (loss : ServiceLoss) : Bool :=
+  causedDuringService &&
+    match loss with
+    | .direct => true
+    | .indirect => false
+
+theorem directLossIsCompensable (causedDuringService : Bool) (loss : ServiceLoss) :
+    mustCompensateServiceLoss causedDuringService loss = true ↔
+      causedDuringService = true ∧ loss = .direct := by
+  cases causedDuringService <;> cases loss <;> simp [mustCompensateServiceLoss]
+
+example : mustCompensateServiceLoss true .direct = true := by decide
+example : mustCompensateServiceLoss true .indirect = false := by decide
+example : mustCompensateServiceLoss false .direct = false := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国矿山安全法》办法](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c830dde53377c)
+
+国家库镜像公布日 2021-09-24，施行日 2021-09-24。
+
+> 第十九条　当事人应当自收到行政处罚决定书之日起十五日内，到指定的银行缴纳罚款；到期不缴纳罚款的，每日按罚款数额的百分之三加处罚款，加处罚款的数额不得超出罚款的数额。
+
+[第 19 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市实施《中华人民共和国矿山安全法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到行政处罚决定书之日起十五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft19 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue19 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft19 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft19] <;> omega
+
+example : (daysLeft19 1 false 14, daysLeft19 1 false 15, daysLeft19 1 false 16, daysLeft19 1 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 ### [北京市实施《中华人民共和国节约能源法》办法](https://flk.npc.gov.cn/detail?id=ff8081819f691a4a019f6e1d1ce6182e)
 
 国家库镜像公布日 2019-11-27，施行日 2019-11-27。
@@ -4314,6 +6411,32 @@ example : (amount69 1 4999999, amount69 1 5000000, amount69 1 20000000, amount69
 ### [北京市实施《中华人民共和国道路交通安全法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee6d6e18086d)
 
 国家库镜像公布日 2018-09-28，施行日 2018-09-28。
+
+> 第十一条　公安机关交通管理部门应当自受理机动车登记申请之日起5个工作日内完成审查工作，对符合规定条件的，应当发放机动车登记证书、号牌和行驶证；对不符合规定条件的，应当向申请人说明不予登记的理由。
+> 摩托车和道路专项作业车辆登记，应当符合本市的交通发展规划，在限定的区域内实行总量控制。
+
+[第 11 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市实施《中华人民共和国道路交通安全法》办法.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自受理机动车登记申请之日起5个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft11 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (5 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue11 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft11 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) := by
+  all_goals simp [daysLeft11] <;> omega
+
+example : (daysLeft11 1 true 4, daysLeft11 1 true 5, daysLeft11 1 true 6, daysLeft11 1 false 5) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第一百零八条　违反本办法第七十六条规定，未履行道路交通安全防范责任制度的，公安机关交通管理部门可以约谈负责人，责令限期改正；逾期不改正的，禁止其机动车上道路行驶，可并处1万元以上5万元以下罚款。
 
@@ -4686,6 +6809,153 @@ example : (amount29 1 49999, amount29 1 50000, amount29 1 100000, amount29 1 100
     (false, true, true, false) := by decide
 example : (amount29 2 19999, amount29 2 20000, amount29 2 50000, amount29 2 50001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市就业援助规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280871a14a6c)
+
+2011年12月23日通过，2012年5月1日起施行。
+
+> 第二条　本规定适用于对本市就业困难人员的就业援助。
+>
+> 本规定所称就业困难人员，是指在法定劳动年龄内，有劳动能力和就业愿望，处于无业状态并难以实现就业的本市城乡劳动者，具体范围包括：
+>
+> （一）属于零就业家庭成员的；
+>
+> （二）享受城乡居民最低生活保障待遇的；
+>
+> （三）女满四十周岁以上、男满五十周岁以上的；
+>
+> （四）经残疾评定机构评定为残疾的；
+>
+> （五）连续失业一年以上的；
+>
+> （六）市人民政府规定的其他情形。
+>
+> 本市绿化隔离、矿山关闭、资源枯竭或者受保护性限制等地区的农村劳动力，进行转移就业登记后，纳入本市就业困难人员范围。
+
+[第 2 条 · 第二款第三项 · 查看 Lean 形式化](北京市就业援助规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive AgeCategory where
+  | female
+  | male
+
+-- 调用方核实第二款共同条件，包括处于法定劳动年龄。本定义只检查第三项。
+@[reducible]
+def meetsAgeRoute (commonConditions : Bool) (category : AgeCategory) (age : Nat) : Prop :=
+  commonConditions = true ∧
+    match category with
+    | .female => 40 ≤ age
+    | .male => 50 ≤ age
+
+theorem ageThresholdsAreInclusive :
+    meetsAgeRoute true .female 40 ∧ meetsAgeRoute true .male 50 := by
+  constructor <;> decide
+
+example : meetsAgeRoute true .male 55 := by decide
+example : ¬ meetsAgeRoute true .female 39 := by decide
+example : ¬ meetsAgeRoute true .male 49 := by decide
+example : ¬ meetsAgeRoute false .female 40 := by decide
+```
+
+</details>
+
+> 第三条　本规定第二条第二款、第三款所列范围内的人员可以按照本市有关规定，到住所地街道、乡镇公共就业服务机构进行失业登记或者转移就业登记，申请就业困难人员认定。
+>
+> 街道、乡镇公共就业服务机构应当自受理就业困难人员认定申请之日起5个工作日内完成审查认定，对符合法定条件属于就业困难人员的，应当依法给予就业援助。
+>
+> 申请人对认定结果有异议的，可以自收到认定结果之日起15个工作日内向作出认定结果的公共就业服务机构所在区、县人力资源和社会保障行政部门申请复核。
+>
+> 就业困难人员认定、复核的具体程序由市人力资源和社会保障行政部门制定并向社会公布。
+
+[第 3 条 · 第二款审查期限、第三款复核条件与期限 · 查看 Lean 形式化](北京市就业援助规定.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅检查期限及异议条件。工作日分别由受理日和收到认定结果之日起算。
+@[reducible]
+def recognitionTimely (workingDaysSinceAcceptance : Nat) : Prop :=
+  workingDaysSinceAcceptance ≤ 5
+
+@[reducible]
+def reviewTimely (disputesResult : Bool) (workingDaysSinceReceipt : Nat) : Prop :=
+  disputesResult = true ∧ workingDaysSinceReceipt ≤ 15
+
+theorem deadlinesIncludeLastWorkingDay :
+    recognitionTimely 5 ∧ reviewTimely true 15 := by decide
+
+example : recognitionTimely 4 := by decide
+example : ¬ recognitionTimely 6 := by decide
+example : ¬ reviewTimely true 16 := by decide
+example : ¬ reviewTimely false 15 := by decide
+```
+
+</details>
+
+> 第七条　市和区、县人民政府在调整产业结构时，应当统筹协调产业政策与就业政策；安排政府投资和确定重大建设项目时，应当进行就业需求预测，增加就业岗位。
+>
+> 政府投资和以政府投资为主的建设项目的建设、施工或者运营管理单位应当优先招用符合岗位要求的就业困难人员。
+
+[第 7 条 · 第二款 · 查看 Lean 形式化](北京市就业援助规定.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive ConstructionFunding where
+  | government
+  | mainlyGovernment
+  | other
+
+-- 限于建设项目的建设、施工或者运营管理单位。
+@[reducible]
+def priorityHiringRequired (funding : ConstructionFunding)
+    (employmentDifficulty meetsJobRequirements : Bool) : Prop :=
+  employmentDifficulty = true ∧ meetsJobRequirements = true ∧
+    match funding with
+    | .government | .mainlyGovernment => True
+    | .other => False
+
+theorem priorityForEitherPublicFundingCategory :
+    priorityHiringRequired .government true true ∧
+      priorityHiringRequired .mainlyGovernment true true := by
+  constructor <;> decide
+
+example : priorityHiringRequired .government true true := by decide
+example : ¬ priorityHiringRequired .other true true := by decide
+example : ¬ priorityHiringRequired .government true false := by decide
+```
+
+</details>
+
+> 第二十条　有关人员违反本规定，以欺诈、伪造证明材料或者其他手段骗取就业援助相关补贴的，由人力资源和社会保障行政部门责令退回骗取的相关补贴，并处骗取金额2倍以上5倍以下罚款，同时将违法行为信息记入有关个人信用信息系统。
+
+[第 20 条 · 罚款幅度 · 查看 Lean 形式化](北京市就业援助规定.lean#L108)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 适用于本条规定的个人骗补事实。金额采用同一最小货币单位。
+@[reducible]
+def fineWithinRange (fraudulentSubsidy fine : Nat) : Prop :=
+  2 * fraudulentSubsidy ≤ fine ∧ fine ≤ 5 * fraudulentSubsidy
+
+theorem fineIncludesBothMultiples (subsidy : Nat) :
+    fineWithinRange subsidy (2 * subsidy) ∧ fineWithinRange subsidy (5 * subsidy) := by
+  unfold fineWithinRange
+  omega
+
+example : fineWithinRange 100 350 := by decide
+example : ¬ fineWithinRange 100 199 := by decide
+example : ¬ fineWithinRange 100 501 := by decide
 ```
 
 </details>
@@ -5683,6 +7953,38 @@ example : recordViolationStage false false true = .noViolation := by decide
 
 国家库镜像公布日 2021-05-27，施行日 2021-09-01。
 
+> 第三十六条　在公共场所设置标语宣传品，应当经城市管理部门许可。
+> 跨区或者在下列区域设置标语宣传品的，应当向市城市管理部门申请许可：
+> （一）天安门广场地区；
+> （二）长安街及其延长线东起国贸桥东端西至新兴桥西端、各环路和高速公路；
+> （三）城市副中心行政办公区；
+> （四）市人民政府确定的其他区域。
+> 在其他区域设置标语宣传品的，应当向设置地的区城市管理部门申请许可。
+> 城市管理部门应当自受理申请之日起十五日内作出是否许可的决定。
+
+[第 36 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自受理申请之日起十五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft36 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue36 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft36 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft36] <;> omega
+
+example : (daysLeft36 1 false 14, daysLeft36 1 false 15, daysLeft36 1 false 16, daysLeft36 1 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 > 第四十九条　违反本条例第十五条、第十六条第一款、第十七条、第十八条第三款、第二十四条、第二十五条规定，违法设置户外广告设施的，按照《北京市市容环境卫生条例》的规定处理。
 > 违反本条例第十八条第二款规定，为违法设置的户外广告设施提供载体的，由街道办事处或者乡镇人民政府责令限期改正；逾期不改正的，处一万元以上十万元以下罚款。
 > 违反本条例第三十条、第三十一条、第三十五条第二款规定，违法设置固定式牌匾标识的，按照《北京市市容环境卫生条例》的规定处理。
@@ -5786,6 +8088,32 @@ example : (amount55 1 99999, amount55 1 100000, amount55 1 1000000, amount55 1 1
 ### [北京市房屋建筑使用安全条例](https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedafd2ca3c19)
 
 国家库镜像公布日 2025-11-28，施行日 2026-04-01。
+
+> 第三十五条　区住房城乡建设或者房屋主管部门应当自收到房屋安全鉴定机构报送的危险房屋信息之日起三日内，向房屋建筑使用安全责任人制发危险房屋解危提示函，提示其按照房屋建筑安全鉴定报告的处理建议进行解危，并及时将危险房屋信息告知房屋建筑所在地乡镇人民政府、街道办事处，用于生产经营、公益事业等活动的，同时告知有关行业主管部门。
+> 乡镇人民政府、街道办事处应当协助有关部门督促、协调房屋建筑使用安全责任人采取解危治理措施；有关行业主管部门应当督促、协调房屋建筑使用安全责任人采取解危治理措施。
+
+[第 35 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市房屋建筑使用安全条例.lean#L175)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到房屋安全鉴定机构报送的危险房屋信息之日起三日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft35 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue35 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft35 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  all_goals simp [daysLeft35] <;> omega
+
+example : (daysLeft35 1 false 2, daysLeft35 1 false 3, daysLeft35 1 false 4, daysLeft35 1 true 3) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第四十五条　违反本条例第十七条第三款规定，未配备房屋建筑安全管理人员或者未将安全检查情况如实记录的，由区住房城乡建设或者房屋主管部门责令限期改正；逾期不改正的，处一万元以上三万元以下罚款。
 
@@ -6029,6 +8357,68 @@ example : (amount35 1 499999, amount35 1 500000, amount35 1 1000000, amount35 1 
 ### [北京市招标投标条例](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c8313ebbb3884)
 
 国家库镜像公布日 2021-09-24，施行日 2021-09-24。
+
+> 第三十五条　依法必须进行招标的项目，招标人应当自确定中标人之日起十五日内，向有关行政监督部门提交招标投标情况的书面报告。
+> 提交书面报告时，应当同时附送下列文件或者文件的复制件：
+> （一）招标文件；
+> （二）招标公告及发布媒介或者投标邀请书；
+> （三）实行资格预审的，资格预审文件和资格预审结果；
+> （四）评标委员会成员和评标报告；
+> （五）中标结果及中标人的投标文件。
+
+[第 35 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市招标投标条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自确定中标人之日起十五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft35 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue35 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft35 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft35] <;> omega
+
+example : (daysLeft35 1 false 14, daysLeft35 1 false 15, daysLeft35 1 false 16, daysLeft35 1 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第四十四条　任何单位和个人认为招标投标活动违反《招标投标法》和本条例规定的，可以向有关行政监督部门举报。有关行政监督部门应当及时调查处理，将处理情况告知举报人，并为举报人保密。
+> 投标人和其他利害关系人认为招标投标活动违反《招标投标法》和本条例规定的，有权向有关行政监督部门投诉。行政监督部门应当自收到投诉之日起三个工作日内决定是否受理投诉，并自受理投诉之日起三十个工作日内作出书面处理决定；需要检验、检测、鉴定、专家评审的，所需时间不计算在内。投诉人对有关行政监督部门逾期未作出受理决定或者对投诉处理决定不服的，可以依法申请行政复议或者提起行政诉讼。
+
+[第 44 条 · 原定期限余量（2 项） · 查看 Lean 形式化](北京市招标投标条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自收到投诉之日起三个工作日内」、2 号「自受理投诉之日起三十个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft44 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (3 - (elapsed : Int))
+  | 2, true => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue44 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft44 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) ∧
+    ((∃ r : Int, daysLeft44 2 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  refine ⟨?_, ?_⟩
+  all_goals simp [daysLeft44] <;> omega
+
+example : (daysLeft44 1 true 2, daysLeft44 1 true 3, daysLeft44 1 true 4, daysLeft44 1 false 3) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft44 2 true 29, daysLeft44 2 true 30, daysLeft44 2 true 31, daysLeft44 2 false 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第四十八条　招标人违反本条例第十一条规定，应当公开招标的项目未经批准擅自邀请招标的，由项目审批部门责令限期改正，可以处一万元以上五万元以下罚款；有关部门可以对单位直接负责的主管人员和其他责任人员依法给予处分；其中使用政府投资的项目，可以暂停项目执行或者暂停资金拨付。
 
@@ -8323,6 +10713,34 @@ example : requiresAidTermination ⟨false, false, false, false, false, false⟩ 
 
 国家库镜像公布日 2025-03-26，施行日 2025-05-01。
 
+> 第八十五条　规划和自然资源、住房城乡建设、消防监管部门应当优化消防审批协同机制。
+> 住房城乡建设部门应当将经规划和自然资源部门审查合格的特殊建设工程消防设计文件及审查意见，以及涉及消防的建设工程竣工图纸，作为消防验收、备案和抽查的依据，按照图纸验收；消防监管部门应当将住房城乡建设部门的消防验收结果作为公众聚集场所投入使用、营业前消防安全检查的依据，不再检查消防验收内容。城市更新中既有建筑改造工程的消防设计审查验收，按照本市有关规定执行。
+> 住房城乡建设部门办理消防验收可以会同消防监管部门同步实施公众聚集场所投入使用、营业前消防安全检查。具体办法由市住房城乡建设、消防监管部门制定。
+> 消防设计审查，消防验收、备案和抽查，公众聚集场所投入使用、营业前消防安全检查，应当自受理之日起七个工作日内告知办理结果。
+
+[第 85 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市消防条例.lean#L213)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自受理之日起七个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft85 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (7 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue85 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft85 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 7) := by
+  all_goals simp [daysLeft85] <;> omega
+
+example : (daysLeft85 1 true 6, daysLeft85 1 true 7, daysLeft85 1 true 8, daysLeft85 1 false 7) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 > 第九十二条　单位消防控制室的值班人员有擅离职守等违反国家和本市消防控制室操作规程行为，或者单位未对本单位消防设备操作控制人员、专职和兼职防火人员等重点岗位的人员进行专项培训的，责令改正，可以处五百元以上五千元以下罚款。
 
 [第 92 条 · 罚款金额区间（1 档） · 查看 Lean 形式化](北京市消防条例.lean#L13)
@@ -8723,6 +11141,77 @@ example : (amount22 1 999999, amount22 1 1000000, amount22 1 10000000, amount22 
 
 国家库镜像公布日 2020-09-25，施行日 2021-01-01。
 
+> 第十六条　在本市行政区域内从事燃气经营活动的，应当取得区城市管理部门颁发的燃气经营许可证。
+> 取得燃气经营许可证应当具备下列条件：
+> （一）经依法登记的企业，并符合燃气发展规划的要求；
+> （二）有稳定和符合国家标准的燃气气源，并建立燃气气质检测制度；
+> （三）经营场所、燃气设施符合国家和本市的有关规定；场站内安装公共图像视频信息系统，并与有关部门联网，保持系统正常运行；
+> （四）企业的主要负责人、安全生产管理人员以及运行、维护和抢修人员经专业培训并考核合格；
+> （五）具有与业务规模相适应的偿债和抗风险能力；
+> （六）有完善的经营管理体系和安全管理制度；
+> （七）有健全的燃气应急预案，具有与供气规模相适应的抢险能力；
+> （八）有安全评价机构出具的安全评价报告，并达到安全运行的要求；
+> （九）从事瓶装液化石油气供应经营活动的企业应当建立气瓶档案管理制度，其中从事充装作业的企业还应当建立气瓶充装质量保证体系，并具有残液回收处置措施。
+> 区城市管理部门应当自受理燃气经营许可申请之日起十二个工作日内作出行政许可决定。
+> 燃气供应企业应当按照燃气经营许可决定的要求从事经营活动。
+
+[第 16 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市燃气管理条例.lean#L225)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自受理燃气经营许可申请之日起十二个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft16 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (12 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue16 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft16 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 12) := by
+  all_goals simp [daysLeft16] <;> omega
+
+example : (daysLeft16 1 true 11, daysLeft16 1 true 12, daysLeft16 1 true 13, daysLeft16 1 false 12) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第三十六条　任何单位和个人不得侵占、毁损，擅自拆除、改装、安装或者移动燃气设施。
+> 燃气供应企业对燃气门站、储配站、区域性调压站、燃气供应站、市政燃气管道等燃气设施进行拆除、改造、迁移的，应当到区城市管理部门办理燃气设施改动行政许可手续。
+> 燃气供应企业改动燃气设施，应当符合下列条件：
+> （一）有改动燃气设施的申请报告；
+> （二）改动后的燃气设施符合燃气发展规划、安全等有关规定；
+> （三）有安全施工的组织、设计和实施方案；
+> （四）有安全防护及不影响燃气用户安全、正常用气的措施；
+> （五）法律、法规和规章规定的其他条件。
+> 区城市管理部门应当自受理燃气设施改动申请之日起十二个工作日内，依照法定程序作出行政许可决定。
+> 燃气供应企业应当按照行政许可决定的要求实施作业。
+
+[第 36 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市燃气管理条例.lean#L255)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自受理燃气设施改动申请之日起十二个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft36 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (12 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue36 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft36 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 12) := by
+  all_goals simp [daysLeft36] <;> omega
+
+example : (daysLeft36 1 true 11, daysLeft36 1 true 12, daysLeft36 1 true 13, daysLeft36 1 false 12) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 > 第五十五条　违反本条例第十六条第一款规定，未取得燃气经营许可从事燃气经营活动的，由城市管理综合执法部门责令停止违法行为，处五万元以上五十万元以下罚款；有违法所得的，没收违法所得。
 > 违反本条例第十六条第二款、第四款规定，燃气供应企业不符合燃气经营许可条件要求，或者不按照燃气经营许可决定的要求从事燃气经营活动的，由城市管理综合执法部门责令限期改正，处三万元以上二十万元以下罚款，有违法所得的，没收违法所得；情节严重的，吊销燃气经营许可证。
 
@@ -9008,6 +11497,187 @@ example : (amount66 2 499999, amount66 2 500000, amount66 2 5000000, amount66 2 
 ### [北京市物业管理条例](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ef52824412e07)
 
 国家库镜像公布日 2024-03-29，施行日 2024-03-29。
+
+> 第三十二条　筹备组应当开展以下工作，并就其确定的事项在首次业主大会会议召开十五日前在物业管理区域内显著位置公示：
+> （一）确认业主身份、人数及所拥有的专有部分面积；
+> （二）制定首次业主大会会议召开方案；
+> （三）拟订管理规约和业主大会议事规则草案；
+> （四）制定业主委员会委员候选人产生办法，确定业主委员会委员候选人名单；
+> （五）制定业主委员会选举办法；
+> （六）完成召开首次业主大会会议的其他准备工作。
+> 前款规定的业主大会议事规则，至少应当包括业主大会的议事方式、表决程序，业主委员会的组成、任期、罢免和递补等事项，并不得违反法律法规的强制性规定。
+> 业主对公示内容有异议的，筹备组应当研究处理并在首次业主大会会议召开前作出答复。
+> 筹备组应当自成立之日起六十日内，组织召开首次业主大会会议。
+
+[第 32 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市物业管理条例.lean#L236)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自成立之日起六十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft32 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (60 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue32 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft32 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 60) := by
+  all_goals simp [daysLeft32] <;> omega
+
+example : (daysLeft32 1 false 59, daysLeft32 1 false 60, daysLeft32 1 false 61, daysLeft32 1 true 60) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第三十七条　业主大会会议依法作出的决定，对本物业管理区域内的全体业主具有约束力。
+> 业主大会会议的决定应当自作出之日起三日内在物业管理区域内显著位置公示。
+> 物业使用人应当依法遵守业主大会会议的决定。物业使用人，是指除业主以外合法占有、使用物业的单位或者个人，包括但是不限于物业的承租人。
+
+[第 37 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市物业管理条例.lean#L263)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自作出之日起三日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft37 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue37 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft37 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  all_goals simp [daysLeft37] <;> omega
+
+example : (daysLeft37 1 false 2, daysLeft37 1 false 3, daysLeft37 1 false 4, daysLeft37 1 true 3) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第四十二条　业主委员会应当自选举产生之日起七日内召开首次会议，在业主委员会委员中推选业主委员会主任和副主任，并在推选完成之日起三日内，在物业管理区域内显著位置公示业主委员会主任、副主任和其他委员的名单。
+
+[第 42 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市物业管理条例.lean#L283)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自选举产生之日起七日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft42 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (7 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue42 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft42 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 7) := by
+  all_goals simp [daysLeft42] <;> omega
+
+example : (daysLeft42 1 false 6, daysLeft42 1 false 7, daysLeft42 1 false 8, daysLeft42 1 true 7) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第四十三条　业主委员会应当自选举产生之日起三十日内，持下列材料向物业所在地的街道办事处、乡镇人民政府申请备案：
+> （一）首次业主大会会议记录和会议决定；
+> （二）业主大会议事规则；
+> （三）管理规约；
+> （四）业主委员会首次会议记录和会议决定；
+> （五）业主委员会委员和候补委员的名单、基本情况。
+> 街道办事处、乡镇人民政府对以上材料的真实性、规范性进行核实，符合要求的，五个工作日内予以备案，并出具业主大会、业主委员会备案证明和印章刻制证明，解散筹备组。
+> 业主委员会可持备案证明和印章刻制证明向公安机关申请刻制业主大会印章和业主委员会印章。
+> 业主委员会印章由业主委员会保管，需要使用业主委员会印章的，应当有业主委员会过半数委员签字。
+
+[第 43 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市物业管理条例.lean#L301)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自选举产生之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft43 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue43 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft43 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft43] <;> omega
+
+example : (daysLeft43 1 false 29, daysLeft43 1 false 30, daysLeft43 1 false 31, daysLeft43 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第五十五条　成立业主大会但是尚未成立业主委员会的，物业管理委员会自成立之日起三十日内，持下列材料向物业所在地的街道办事处、乡镇人民政府申请备案：
+> （一）业主大会会议记录和会议决定；
+> （二）业主大会议事规则；
+> （三）管理规约。
+> 街道办事处、乡镇人民政府对以上材料进行核实，符合要求的，五个工作日内予以备案，并出具业主大会备案证明和印章刻制证明。物业管理委员会持业主大会备案证明和印章刻制证明向公安机关申请刻制业主大会印章，持街道办事处、乡镇人民政府出具的成立证明申请刻制物业管理委员会印章。
+> 未成立业主大会的，物业管理委员会持街道办事处、乡镇人民政府出具的成立证明申请刻制物业管理委员会印章。
+
+[第 55 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市物业管理条例.lean#L327)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自成立之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft55 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue55 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft55 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft55] <;> omega
+
+example : (daysLeft55 1 false 29, daysLeft55 1 false 30, daysLeft55 1 false 31, daysLeft55 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+> 第七十六条　业主共同决定解聘物业服务人的，物业服务人应当自接到通知之日起三十日内履行下列交接义务，并且退出物业管理区域：
+> （一）移交物业共用部分；
+> （二）移交本条例第二十一条、第七十一条规定的档案和资料；
+> （三）结清预收、代收的有关费用；
+> （四）物业服务合同约定的其他事项。
+> 原物业服务人不得以业主欠交物业费、对业主共同决定有异议等为由拒绝办理交接，不得以任何理由阻挠新物业服务人进场服务。原物业服务人拒不移交有关资料或者财物的，或者拒不退出物业管理区域的，业主委员会或者物业管理委员会可以向街道办事处、乡镇人民政府、区住房和城乡建设或者房屋主管部门报告，并向辖区内公安机关请求协助，或者依法向人民法院提起诉讼，要求原物业服务人退出物业管理区域。物业所在地的街道办事处、乡镇人民政府、区住房和城乡建设或者房屋主管部门应当加强对物业服务人交接工作的监管。
+> 原物业服务人应当在办理交接至退出物业管理区域期间，维持正常的物业管理秩序。
+> 新物业服务人不得强行接管物业，按照约定承接物业时，应当对共用部位、共用设施设备进行查验。
+
+[第 76 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市物业管理条例.lean#L350)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自接到通知之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft76 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue76 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft76 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft76] <;> omega
+
+example : (daysLeft76 1 false 29, daysLeft76 1 false 30, daysLeft76 1 false 31, daysLeft76 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第九十条　违反本条例第二十一条规定，建设单位不移交或者补齐资料的，由区住房和城乡建设或者房屋主管部门责令限期改正；逾期不改的，处五万元以上十万元以下的罚款。
 
@@ -9850,6 +12520,31 @@ example : (amount53 4 9999999, amount53 4 10000000, amount53 4 50000000, amount5
 ### [北京市绿化条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5574550764)
 
 国家库镜像公布日 2019-07-26，施行日 2019-07-26。
+
+> 第六十一条　代征的城市绿化用地，建设单位应当自规划验收合格之日起30日内交区园林绿化部门组织绿化，不得擅自转作他用。
+
+[第 61 条 · 原定期限余量（1 项） · 查看 Lean 形式化](北京市绿化条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自规划验收合格之日起30日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft61 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue61 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft61 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft61] <;> omega
+
+example : (daysLeft61 1 false 29, daysLeft61 1 false 30, daysLeft61 1 false 31, daysLeft61 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
 
 > 第六十四条　违反本条例第二十七条规定，土地使用权人未按照规定对闲置土地进行临时绿化的，责令限期改正；逾期不改正的，处2000元以上2万元以下罚款。
 
@@ -10939,6 +13634,37 @@ example : (amount71 1 1999999, amount71 1 2000000, amount71 1 10000000, amount71
 
 国家库镜像公布日 2021-09-24，施行日 2021-09-24。
 
+> 第三十四条　道路运输货运代理经营者和机动车综合性能检测机构，应当依法办理工商、税务登记手续；自取得营业执照之日起十五日内持相关登记证件向所在地的道路运输管理机构备案，并接受备案机构的监督管理；备案信息发生变更的，应当自变更之日起十五日内向原备案机构办理变更备案手续。
+> 国家另有规定的，按照国家规定执行。
+
+[第 34 条 · 原定期限余量（2 项） · 查看 Lean 形式化](北京市道路运输条例.lean#L125)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 1 号「自取得营业执照之日起十五日内」、2 号「自变更之日起十五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft34 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (15 - (elapsed : Int))
+  | 2, false => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue34 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft34 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) ∧
+    ((∃ r : Int, daysLeft34 2 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  refine ⟨?_, ?_⟩
+  all_goals simp [daysLeft34] <;> omega
+
+example : (daysLeft34 1 false 14, daysLeft34 1 false 15, daysLeft34 1 false 16, daysLeft34 1 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft34 2 false 14, daysLeft34 2 false 15, daysLeft34 2 false 16, daysLeft34 2 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
 > 第五十五条　违反本条例的规定，未经许可擅自从事客运经营或者货运经营的，由道路运输管理机构责令停止经营；有违法所得的，没收违法所得，处违法所得二倍以上十倍以下的罚款；没有违法所得或者违法所得不足二万元的，处三万元以上十万元以下的罚款；构成犯罪的，依法追究刑事责任。
 
 [第 55 条 · 罚款金额区间（1 档） · 查看 Lean 形式化](北京市道路运输条例.lean#L13)
@@ -11423,6 +14149,119 @@ example : (amount58 2 4999999, amount58 2 5000000, amount58 2 10000000, amount58
 
 </details>
 
+### [北京市集体合同条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167aaad7de22016)
+
+2005年7月22日通过，2005年11月1日起施行。
+
+> 第十条　用人单位和职工一方可以委托本单位以外的有关专业人员作为本方协商代表参加协商，委托人数不得超过本方协商代表的三分之一。
+>
+> 首席代表不得由非本单位人员担任。
+
+[第 10 条 · 全文 · 查看 Lean 形式化](北京市集体合同条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 外聘人员的专业资格由调用方先核实。
+@[reducible]
+def delegationComposition (total external : Nat) (chiefInternal : Bool) : Prop :=
+  0 < total ∧ 3 * external ≤ total ∧ chiefInternal = true
+
+theorem externalDelegatesRequireInternalChief {total external : Nat} {chiefInternal : Bool}
+    (h : delegationComposition total external chiefInternal) :
+    chiefInternal = true ∧ external ≤ total / 3 := by
+  obtain ⟨_, cap, chief⟩ := h
+  exact ⟨chief, by omega⟩
+
+example : delegationComposition 6 2 true := by decide
+example : ¬ delegationComposition 5 2 true := by decide
+example : ¬ delegationComposition 6 2 false := by decide
+```
+
+</details>
+
+> 第十七条　职工一方的协商代表履行协商代表职责期间，用人单位不得随意变更职工协商代表的工作岗位。因工作需要确需变更协商代表的工作岗位，应当事先征求本单位工会的意见，并征得职工本人同意。
+
+[第 17 条 · 全文 · 查看 Lean 形式化](北京市集体合同条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于本单位职工一方的协商代表履职期间变更岗位。
+@[reducible]
+def reassignmentMeetsArticle (workNecessity priorUnionConsultation employeeConsent : Bool) : Prop :=
+  workNecessity = true ∧ priorUnionConsultation = true ∧ employeeConsent = true
+
+theorem reassignmentNeedsConsultationAndConsent (consulted consent : Bool) :
+    reassignmentMeetsArticle true consulted consent ↔
+      consulted = true ∧ consent = true := by
+  simp [reassignmentMeetsArticle]
+
+example : reassignmentMeetsArticle true true true := by decide
+example : ¬ reassignmentMeetsArticle true true false := by decide
+example : ¬ reassignmentMeetsArticle true false true := by decide
+```
+
+</details>
+
+> 第十八条　职工一方的协商代表在履行协商代表职责期间，劳动合同期限届满，协商代表本人要求顺延劳动合同期限的，用人单位应当将其劳动合同期限顺延至完成履行协商代表职责之时。
+
+[第 18 条 · 全文 · 查看 Lean 形式化](北京市集体合同条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于职工一方的协商代表，届满事实以其履职状态为准。
+@[reducible]
+def mustExtendUntilDutiesComplete (expiryDuringDuties requestedByRepresentative : Bool) : Prop :=
+  expiryDuringDuties = true ∧ requestedByRepresentative = true
+
+theorem requestTriggersExtensionDuringDuties (expiryDuringDuties : Bool) :
+    mustExtendUntilDutiesComplete expiryDuringDuties true ↔ expiryDuringDuties = true := by
+  simp [mustExtendUntilDutiesComplete]
+
+example : mustExtendUntilDutiesComplete true true := by decide
+example : ¬ mustExtendUntilDutiesComplete true false := by decide
+example : ¬ mustExtendUntilDutiesComplete false true := by decide
+```
+
+</details>
+
+> 第十九条　职工一方协商代表在履行协商代表职责期间，用人单位不得解除其劳动合同，但有下列情形的除外：
+>
+> （一）严重违反劳动纪律或者用人单位依法制定的规章制度的；
+>
+> （二）严重失职、营私舞弊，对用人单位利益造成重大损害的；
+>
+> （三）被依法追究刑事责任的。
+
+[第 19 条 · 全文 · 查看 Lean 形式化](北京市集体合同条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 适用于履职中的职工方代表。这里只判断第十九条的禁止及例外。
+@[reducible]
+def terminationBarred
+    (seriousRulesBreach seriousDerelictionOrMalpractice majorHarm criminalLiability : Bool) :
+    Prop :=
+  ¬ (seriousRulesBreach = true ∨
+    (seriousDerelictionOrMalpractice = true ∧ majorHarm = true) ∨ criminalLiability = true)
+
+theorem misconductWithoutMajorHarmKeepsProtection :
+    terminationBarred false true false false := by decide
+
+example : terminationBarred false false false false := by decide
+example : ¬ terminationBarred false true true false := by decide
+example : ¬ terminationBarred false false false true := by decide
+```
+
+</details>
+
 ### [北京市非机动车管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ae8b564019aed97bf5838b2)
 
 2018年9月28日通过，2025年11月28日修订。
@@ -11563,6 +14402,97 @@ example : ¬ singlePassengerAllowed True True False 1 := by simp [singlePassenge
 
 </details>
 
+### [北京市非物质文化遗产条例](https://flk.npc.gov.cn/detail?id=2c90e5b9692e8253016999f5c2896912)
+
+2019年1月20日通过，2019年6月1日起施行。
+
+> 第二十条　市、区文化和旅游主管部门应当将经专家评审拟列入本级代表性项目名录的项目予以公示。公示时间不得少于二十日。
+> 公示期间，公民、法人和其他组织可以向文化和旅游主管部门书面提出异议。文化和旅游主管部门经审查认为有必要的，应当组织专家进行复审，并将复审意见予以反馈。
+
+[第 20 条 · 第一款 · 查看 Lean 形式化](北京市非物质文化遗产条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限于经专家评审拟列入本级名录项目的公示。days 是按适用规则计算的公示天数。 -/
+def minimumNoticeMet (days : Nat) : Bool :=
+  decide (20 ≤ days)
+
+theorem minimumNoticeBoundary :
+    minimumNoticeMet 20 = true ∧
+      ∀ days, days < 20 → minimumNoticeMet days = false := by
+  constructor
+  · decide
+  · intro days short
+    simp [minimumNoticeMet, Nat.not_le.mpr short]
+
+example : minimumNoticeMet 20 = true := by decide
+example : minimumNoticeMet 19 = false := by decide
+```
+
+</details>
+
+> 第二十二条　市、区文化和旅游主管部门对代表性项目可以认定代表性传承人。代表性传承人可以是个人或者团体。
+> 代表性传承人应当符合下列条件：
+> （一）熟练掌握其传承的非物质文化遗产；
+> （二）在特定领域内具有公认的代表性，并在一定区域内具有较大影响；
+> （三）积极开展传承活动。
+> 同一个代表性项目有两个以上个人或者团体符合前款规定条件的，可以同时认定为代表性传承人。
+
+[第 22 条 · 第二款 · 查看 Lean 形式化](北京市非物质文化遗产条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 项目已为代表性项目，候选人为个人或团体。此处检查第二款条件；
+   主管部门是否作出认定，以及能否同时认定多个候选人，另行判断。 -/
+def meetsInheritorConditions (proficient recognizedInField influentialInArea active : Bool) : Bool :=
+  proficient && recognizedInField && influentialInArea && active
+
+theorem inheritorConditionsRequireAllFacts (p r i a : Bool) :
+    meetsInheritorConditions p r i a = true ↔
+      p = true ∧ r = true ∧ i = true ∧ a = true := by
+  simp [meetsInheritorConditions, and_assoc]
+
+example : meetsInheritorConditions true true true true = true := by decide
+example : meetsInheritorConditions true true false true = false := by decide
+```
+
+</details>
+
+> 第二十三条　传承代表性项目的个人或者团体可以向市、区文化和旅游主管部门申请成为代表性传承人；公民、法人和其他组织征得被推荐人书面同意，可以向文化和旅游主管部门推荐代表性传承人。
+> 市、区文化和旅游主管部门参照本条例代表性项目评审的有关规定认定代表性传承人并予以公布。
+
+[第 23 条 · 第一款 · 查看 Lean 形式化](北京市非物质文化遗产条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申请人按条文为个人或团体，推荐人按条文为公民、法人或其他组织；
+   两种路径均以向本款对应的主管部门提交为前提。 -/
+inductive SubmissionRoute where
+  | application (transmitsRepresentativeProject : Bool)
+  | recommendation (candidateWrittenConsent : Bool)
+
+def submissionConditionMet : SubmissionRoute → Bool
+  | .application transmits => transmits
+  | .recommendation consent => consent
+
+theorem recommendationRequiresWrittenConsent (consent : Bool) :
+    submissionConditionMet (.recommendation consent) = true ↔ consent = true :=
+  Iff.rfl
+
+example : submissionConditionMet (.recommendation true) = true := by decide
+example : submissionConditionMet (.recommendation false) = false := by decide
+example : submissionConditionMet (.application true) = true := by decide
+example : submissionConditionMet (.application false) = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -11572,54 +14502,74 @@ example : ¬ singlePassengerAllowed True True False 1 := by simp [singlePassenge
 | [中关村国家自主创新示范区条例](原文/中关村国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail2.html?NDAyOGFiY2M2MTI3Nzc5MzAxNjEyODBjYTg3ODRkMjI%3D) | 68 | [2](中关村国家自主创新示范区条例.lean#L11) · [3](中关村国家自主创新示范区条例.lean#L32) |
 | [关于市人民政府向市人民代表大会常务委员会报告重大事项的若干规定](原文/关于市人民政府向市人民代表大会常务委员会报告重大事项的若干规定.md) | [法源](https://flk.npc.gov.cn/detail2.html?NDAyOGFiY2M2MTI3Nzc5MzAxNjEyN2Q4MDI4ZDE2ZmM%3D) | 7 | [2](关于市人民政府向市人民代表大会常务委员会报告重大事项的若干规定.lean#L10) |
 | [北京中轴线世界文化遗产保护条例](原文/北京中轴线世界文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01977ccc43836f4b) | 33 | [5](北京中轴线世界文化遗产保护条例.lean#L12) · [8](北京中轴线世界文化遗产保护条例.lean#L39) |
-| [北京历史文化名城保护条例](原文/北京历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1) | 77 | [70](北京历史文化名城保护条例.lean#L13) · [71](北京历史文化名城保护条例.lean#L43) · [72](北京历史文化名城保护条例.lean#L67) · [73](北京历史文化名城保护条例.lean#L98) · [74](北京历史文化名城保护条例.lean#L129) |
+| [北京历史文化名城保护条例](原文/北京历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1) | 77 | [24](北京历史文化名城保护条例.lean#L151) · [29](北京历史文化名城保护条例.lean#L170) · [70](北京历史文化名城保护条例.lean#L13) · [71](北京历史文化名城保护条例.lean#L43) · [72](北京历史文化名城保护条例.lean#L67) · [73](北京历史文化名城保护条例.lean#L98) · [74](北京历史文化名城保护条例.lean#L129) |
 | [北京市专业技术人员继续教育规定](原文/北京市专业技术人员继续教育规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f50832d77) | 19 | [2](北京市专业技术人员继续教育规定.lean#L11) · [6](北京市专业技术人员继续教育规定.lean#L34) · [10](北京市专业技术人员继续教育规定.lean#L53) · [16](北京市专业技术人员继续教育规定.lean#L70) |
 | [北京市专利保护和促进条例](原文/北京市专利保护和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e) | 51 | [47](北京市专利保护和促进条例.lean#L13) |
 | [北京市中医药条例](原文/北京市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b) | 59 | [56](北京市中医药条例.lean#L13) |
+| [北京市乡、民族乡、镇人民代表大会工作条例](原文/北京市乡、民族乡、镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056e039c642af) | 53 | [14](北京市乡、民族乡、镇人民代表大会工作条例.lean#L11) · [17](北京市乡、民族乡、镇人民代表大会工作条例.lean#L46) · [23](北京市乡、民族乡、镇人民代表大会工作条例.lean#L71) · [32](北京市乡、民族乡、镇人民代表大会工作条例.lean#L90) |
 | [北京市人口与计划生育条例](原文/北京市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523) | 42 | [39](北京市人口与计划生育条例.lean#L13) |
+| [北京市人民代表大会代表建议、批评和意见办理条例](原文/北京市人民代表大会代表建议、批评和意见办理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1) | 37 | [25](北京市人民代表大会代表建议、批评和意见办理条例.lean#L11) |
+| [北京市人民代表大会常务委员会任免国家机关工作人员条例](原文/北京市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a15c518fa5ee7) | 30 | [21](北京市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11) |
+| [北京市人民代表大会常务委员会议事规则](原文/北京市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f939018601ecb0cb47a9) | 57 | [6](北京市人民代表大会常务委员会议事规则.lean#L11) · [8](北京市人民代表大会常务委员会议事规则.lean#L32) · [23](北京市人民代表大会常务委员会议事规则.lean#L53) · [40](北京市人民代表大会常务委员会议事规则.lean#L80) · [45](北京市人民代表大会常务委员会议事规则.lean#L95) |
+| [北京市人民代表大会常务委员会财政经济工作监督办法](原文/北京市人民代表大会常务委员会财政经济工作监督办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688) | 80 | [57](北京市人民代表大会常务委员会财政经济工作监督办法.lean#L11) |
+| [北京市人民代表大会议事规则](原文/北京市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e768578017e7687758400de) | 65 | [5](北京市人民代表大会议事规则.lean#L11) · [7](北京市人民代表大会议事规则.lean#L28) · [53](北京市人民代表大会议事规则.lean#L44) · [56](北京市人民代表大会议事规则.lean#L62) · [63](北京市人民代表大会议事规则.lean#L87) |
 | [北京市优化营商环境条例](原文/北京市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed) | 94 | [47](北京市优化营商环境条例.lean#L13) |
-| [北京市住房租赁条例](原文/北京市住房租赁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181800c69018180274e0900aa) | 75 | [15](北京市住房租赁条例.lean#L11) · [17](北京市住房租赁条例.lean#L44) · [36](北京市住房租赁条例.lean#L61) · [46](北京市住房租赁条例.lean#L86) · [52](北京市住房租赁条例.lean#L102) |
+| [北京市住房租赁条例](原文/北京市住房租赁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181800c69018180274e0900aa) | 75 | [15](北京市住房租赁条例.lean#L11) · [17](北京市住房租赁条例.lean#L44) · [27](北京市住房租赁条例.lean#L119) · [36](北京市住房租赁条例.lean#L61) · [40](北京市住房租赁条例.lean#L137) · [46](北京市住房租赁条例.lean#L86) · [52](北京市住房租赁条例.lean#L102) |
 | [北京市体育设施管理条例](原文/北京市体育设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691991019f6e20eb4217bf) | 29 | [10](北京市体育设施管理条例.lean#L11) · [15](北京市体育设施管理条例.lean#L29) · [20](北京市体育设施管理条例.lean#L62) |
+| [北京市促进中小企业发展条例](原文/北京市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857a30dbe74ea) | 52 | [2](北京市促进中小企业发展条例.lean#L11) · [16](北京市促进中小企业发展条例.lean#L39) · [20](北京市促进中小企业发展条例.lean#L62) · [22](北京市促进中小企业发展条例.lean#L85) |
+| [北京市促进私营个体经济发展条例](原文/北京市促进私营个体经济发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197d4637b795d34) | 43 | [28](北京市促进私营个体经济发展条例.lean#L11) |
 | [北京市促进科技成果转化条例](原文/北京市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1854f1b30a4e) | 45 | [40](北京市促进科技成果转化条例.lean#L13) · [42](北京市促进科技成果转化条例.lean#L30) |
 | [北京市全民健身条例](原文/北京市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128306abc73f1) | 43 | [17](北京市全民健身条例.lean#L11) · [19](北京市全民健身条例.lean#L30) · [22](北京市全民健身条例.lean#L58) |
+| [北京市公共文化服务保障条例](原文/北京市公共文化服务保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183f41bbb253c81) | 67 | [16](北京市公共文化服务保障条例.lean#L11) · [23](北京市公共文化服务保障条例.lean#L29) · [24](北京市公共文化服务保障条例.lean#L48) |
 | [北京市公园条例](原文/北京市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee51e95a06ef) | 61 | [19](北京市公园条例.lean#L11) · [20](北京市公园条例.lean#L37) · [24](北京市公园条例.lean#L67) · [43](北京市公园条例.lean#L92) |
 | [北京市养犬管理规定](原文/北京市养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f5b084fc1) | 35 | [9](北京市养犬管理规定.lean#L10) · [11](北京市养犬管理规定.lean#L27) · [15](北京市养犬管理规定.lean#L58) · [16](北京市养犬管理规定.lean#L76) · [33](北京市养犬管理规定.lean#L96) |
 | [北京市养老服务条例](原文/北京市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c9de668027e6e) | 77 | [69](北京市养老服务条例.lean#L13) · [70](北京市养老服务条例.lean#L37) |
 | [北京市农业机械化促进条例](原文/北京市农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01978c3c8653433b) | 47 | [45](北京市农业机械化促进条例.lean#L13) · [46](北京市农业机械化促进条例.lean#L30) |
+| [北京市农村集体资产管理条例](原文/北京市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128747d013265) | 40 | [10](北京市农村集体资产管理条例.lean#L11) · [13](北京市农村集体资产管理条例.lean#L32) · [21](北京市农村集体资产管理条例.lean#L61) · [30](北京市农村集体资产管理条例.lean#L87) |
+| [北京市区、乡、民族乡、镇人民代表大会代表选举实施细则](原文/北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d3e70179f9fcb7be0301) | 68 | [26](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L11) · [41](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L39) · [54](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L58) · [64](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L89) |
 | [北京市单用途预付卡管理条例](原文/北京市单用途预付卡管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dbd099f3b530e) | 35 | [16](北京市单用途预付卡管理条例.lean#L11) · [17](北京市单用途预付卡管理条例.lean#L30) · [25](北京市单用途预付卡管理条例.lean#L66) · [28](北京市单用途预付卡管理条例.lean#L82) |
 | [北京市危险废物污染环境防治条例](原文/北京市危险废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172e55ed1d51955) | 52 | [36](北京市危险废物污染环境防治条例.lean#L13) · [38](北京市危险废物污染环境防治条例.lean#L46) · [40](北京市危险废物污染环境防治条例.lean#L63) · [42](北京市危险废物污染环境防治条例.lean#L92) |
 | [北京市古树名木保护管理条例](原文/北京市古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee4e64d706bf) | 26 | [2](北京市古树名木保护管理条例.lean#L11) · [10](北京市古树名木保护管理条例.lean#L29) · [15](北京市古树名木保护管理条例.lean#L49) · [20](北京市古树名木保护管理条例.lean#L71) |
 | [北京市司法鉴定管理条例](原文/北京市司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857988174748d) | 40 | [35](北京市司法鉴定管理条例.lean#L13) |
+| [北京市各级人民代表大会常务委员会监督条例](原文/北京市各级人民代表大会常务委员会监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056c8326a340a) | 91 | [51](北京市各级人民代表大会常务委员会监督条例.lean#L11) · [54](北京市各级人民代表大会常务委员会监督条例.lean#L31) · [56](北京市各级人民代表大会常务委员会监督条例.lean#L60) · [57](北京市各级人民代表大会常务委员会监督条例.lean#L79) · [59](北京市各级人民代表大会常务委员会监督条例.lean#L103) · [63](北京市各级人民代表大会常务委员会监督条例.lean#L121) · [68](北京市各级人民代表大会常务委员会监督条例.lean#L145) |
+| [北京市各级人民代表大会常务委员会规范性文件备案审查条例](原文/北京市各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192795ec52c0fbb) | 45 | [11](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11) · [12](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L31) · [17](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L55) · [22](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L73) · [25](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L92) · [30](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L116) · [40](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L134) |
 | [北京市国际交往语言环境建设条例](原文/北京市国际交往语言环境建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017db81482cd49eb) | 35 | [30](北京市国际交往语言环境建设条例.lean#L13) · [31](北京市国际交往语言环境建设条例.lean#L30) · [32](北京市国际交往语言环境建设条例.lean#L47) · [33](北京市国际交往语言环境建设条例.lean#L69) |
 | [北京市图书馆条例](原文/北京市图书馆条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280e91504ef1) | 45 | [17](北京市图书馆条例.lean#L10) · [21](北京市图书馆条例.lean#L47) · [22](北京市图书馆条例.lean#L85) · [30](北京市图书馆条例.lean#L107) · [40](北京市图书馆条例.lean#L128) |
 | [北京市土壤污染防治条例](原文/北京市土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ee15cac9236c) | 57 | [47](北京市土壤污染防治条例.lean#L13) · [48](北京市土壤污染防治条例.lean#L30) · [49](北京市土壤污染防治条例.lean#L58) · [50](北京市土壤污染防治条例.lean#L80) · [51](北京市土壤污染防治条例.lean#L97) · [52](北京市土壤污染防治条例.lean#L123) · [53](北京市土壤污染防治条例.lean#L149) · [54](北京市土壤污染防治条例.lean#L166) · [55](北京市土壤污染防治条例.lean#L192) · [56](北京市土壤污染防治条例.lean#L214) |
-| [北京市地方金融监督管理条例](原文/北京市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964ab103e50f5) | 57 | [46](北京市地方金融监督管理条例.lean#L13) · [47](北京市地方金融监督管理条例.lean#L30) · [48](北京市地方金融监督管理条例.lean#L47) · [49](北京市地方金融监督管理条例.lean#L64) · [50](北京市地方金融监督管理条例.lean#L81) · [51](北京市地方金融监督管理条例.lean#L98) · [52](北京市地方金融监督管理条例.lean#L118) · [53](北京市地方金融监督管理条例.lean#L135) · [55](北京市地方金融监督管理条例.lean#L152) |
+| [北京市地方金融监督管理条例](原文/北京市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964ab103e50f5) | 57 | [32](北京市地方金融监督管理条例.lean#L169) · [46](北京市地方金融监督管理条例.lean#L13) · [47](北京市地方金融监督管理条例.lean#L30) · [48](北京市地方金融监督管理条例.lean#L47) · [49](北京市地方金融监督管理条例.lean#L64) · [50](北京市地方金融监督管理条例.lean#L81) · [51](北京市地方金融监督管理条例.lean#L98) · [52](北京市地方金融监督管理条例.lean#L118) · [53](北京市地方金融监督管理条例.lean#L135) · [55](北京市地方金融监督管理条例.lean#L152) |
 | [北京市城乡规划条例](原文/北京市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c81f5e8c733e0) | 93 | [81](北京市城乡规划条例.lean#L13) · [85](北京市城乡规划条例.lean#L39) |
 | [北京市大气污染防治条例](原文/北京市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691991019fa13efdc8036b) | 126 | [91](北京市大气污染防治条例.lean#L13) · [92](北京市大气污染防治条例.lean#L36) · [93](北京市大气污染防治条例.lean#L58) · [94](北京市大气污染防治条例.lean#L80) · [95](北京市大气污染防治条例.lean#L97) · [96](北京市大气污染防治条例.lean#L120) · [97](北京市大气污染防治条例.lean#L143) · [98](北京市大气污染防治条例.lean#L160) · [99](北京市大气污染防治条例.lean#L182) · [100](北京市大气污染防治条例.lean#L199) · [101](北京市大气污染防治条例.lean#L216) · [103](北京市大气污染防治条例.lean#L233) · [105](北京市大气污染防治条例.lean#L251) · [106](北京市大气污染防治条例.lean#L274) · [107](北京市大气污染防治条例.lean#L291) · [108](北京市大气污染防治条例.lean#L308) · [109](北京市大气污染防治条例.lean#L331) · [110](北京市大气污染防治条例.lean#L348) · [112](北京市大气污染防治条例.lean#L379) · [113](北京市大气污染防治条例.lean#L397) · [114](北京市大气污染防治条例.lean#L414) · [116](北京市大气污染防治条例.lean#L432) · [117](北京市大气污染防治条例.lean#L449) · [119](北京市大气污染防治条例.lean#L466) · [120](北京市大气污染防治条例.lean#L483) · [121](北京市大气污染防治条例.lean#L505) · [122](北京市大气污染防治条例.lean#L522) · [123](北京市大气污染防治条例.lean#L539) · [124](北京市大气污染防治条例.lean#L556) |
 | [北京市学前教育条例](原文/北京市学前教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280a943a4bd7) | 29 | [13](北京市学前教育条例.lean#L11) · [14](北京市学前教育条例.lean#L37) · [16](北京市学前教育条例.lean#L69) · [19](北京市学前教育条例.lean#L85) |
 | [北京市安全生产条例](原文/北京市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190735063019125b7fad62cc2) | 66 | [58](北京市安全生产条例.lean#L13) · [59](北京市安全生产条例.lean#L37) · [60](北京市安全生产条例.lean#L59) · [62](北京市安全生产条例.lean#L81) |
-| [北京市宗教事务条例](原文/北京市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a35ae017a9ec0b3e21caf) | 48 | [46](北京市宗教事务条例.lean#L13) · [47](北京市宗教事务条例.lean#L34) |
+| [北京市宗教事务条例](原文/北京市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a35ae017a9ec0b3e21caf) | 48 | [11](北京市宗教事务条例.lean#L51) · [15](北京市宗教事务条例.lean#L70) · [29](北京市宗教事务条例.lean#L90) · [46](北京市宗教事务条例.lean#L13) · [47](北京市宗教事务条例.lean#L34) |
 | [北京市实施《中华人民共和国义务教育法》办法](原文/北京市实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cc0fb2b22) | 60 | [8](北京市实施《中华人民共和国义务教育法》办法.lean#L11) · [10](北京市实施《中华人民共和国义务教育法》办法.lean#L34) · [11](北京市实施《中华人民共和国义务教育法》办法.lean#L54) · [12](北京市实施《中华人民共和国义务教育法》办法.lean#L90) |
+| [北京市实施《中华人民共和国农民专业合作社法》办法](原文/北京市实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf01978c3aeabd19cd) | 51 | [10](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L11) · [11](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L33) · [15](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L56) · [19](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L100) · [34](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L124) |
 | [北京市实施《中华人民共和国动物防疫法》办法](原文/北京市实施《中华人民共和国动物防疫法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501917e7e90a6745f) | 27 | [23](北京市实施《中华人民共和国动物防疫法》办法.lean#L13) · [24](北京市实施《中华人民共和国动物防疫法》办法.lean#L40) · [25](北京市实施《中华人民共和国动物防疫法》办法.lean#L57) |
 | [北京市实施《中华人民共和国反恐怖主义法》办法](原文/北京市实施《中华人民共和国反恐怖主义法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a15cf42c84b89) | 41 | [36](北京市实施《中华人民共和国反恐怖主义法》办法.lean#L13) · [37](北京市实施《中华人民共和国反恐怖主义法》办法.lean#L31) · [39](北京市实施《中华人民共和国反恐怖主义法》办法.lean#L48) |
-| [北京市实施《中华人民共和国文物保护法》办法](原文/北京市实施《中华人民共和国文物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691a91019f6e248a801cd6) | 30 | [28](北京市实施《中华人民共和国文物保护法》办法.lean#L13) · [29](北京市实施《中华人民共和国文物保护法》办法.lean#L34) |
+| [北京市实施《中华人民共和国城市居民委员会组织法》办法](原文/北京市实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0570acb60460f) | 39 | [15](北京市实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) |
+| [北京市实施《中华人民共和国工会法》办法](原文/北京市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d6b19f14317fe) | 57 | [26](北京市实施《中华人民共和国工会法》办法.lean#L11) · [51](北京市实施《中华人民共和国工会法》办法.lean#L37) |
+| [北京市实施《中华人民共和国文物保护法》办法](原文/北京市实施《中华人民共和国文物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691a91019f6e248a801cd6) | 30 | [19](北京市实施《中华人民共和国文物保护法》办法.lean#L51) · [28](北京市实施《中华人民共和国文物保护法》办法.lean#L13) · [29](北京市实施《中华人民共和国文物保护法》办法.lean#L34) |
+| [北京市实施《中华人民共和国村民委员会组织法》办法](原文/北京市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056fcfbda3804) | 42 | [14](北京市实施《中华人民共和国村民委员会组织法》办法.lean#L11) |
 | [北京市实施《中华人民共和国森林法》办法](原文/北京市实施《中华人民共和国森林法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0ab3bfe4291f) | 38 | [36](北京市实施《中华人民共和国森林法》办法.lean#L13) |
 | [北京市实施《中华人民共和国母婴保健法》办法](原文/北京市实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d46178170e61) | 39 | [36](北京市实施《中华人民共和国母婴保健法》办法.lean#L13) |
 | [北京市实施《中华人民共和国水法》办法](原文/北京市实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301978c389f5d37ae) | 48 | [44](北京市实施《中华人民共和国水法》办法.lean#L13) · [45](北京市实施《中华人民共和国水法》办法.lean#L30) · [46](北京市实施《中华人民共和国水法》办法.lean#L47) · [47](北京市实施《中华人民共和国水法》办法.lean#L64) |
+| [北京市实施《中华人民共和国消费者权益保护法》办法](原文/北京市实施《中华人民共和国消费者权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612855e0e6153e) | 26 | [7](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L11) · [10](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L36) · [12](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L60) |
+| [北京市实施《中华人民共和国矿山安全法》办法](原文/北京市实施《中华人民共和国矿山安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c830dde53377c) | 22 | [19](北京市实施《中华人民共和国矿山安全法》办法.lean#L11) |
 | [北京市实施《中华人民共和国节约能源法》办法](原文/北京市实施《中华人民共和国节约能源法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691a4a019f6e1d1ce6182e) | 70 | [66](北京市实施《中华人民共和国节约能源法》办法.lean#L13) · [67](北京市实施《中华人民共和国节约能源法》办法.lean#L30) · [69](北京市实施《中华人民共和国节约能源法》办法.lean#L47) |
-| [北京市实施《中华人民共和国道路交通安全法》办法](原文/北京市实施《中华人民共和国道路交通安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee6d6e18086d) | 111 | [108](北京市实施《中华人民共和国道路交通安全法》办法.lean#L13) |
+| [北京市实施《中华人民共和国道路交通安全法》办法](原文/北京市实施《中华人民共和国道路交通安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee6d6e18086d) | 111 | [11](北京市实施《中华人民共和国道路交通安全法》办法.lean#L30) · [108](北京市实施《中华人民共和国道路交通安全法》办法.lean#L13) |
 | [北京市实施《中华人民共和国防洪法》办法](原文/北京市实施《中华人民共和国防洪法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eedf0294f061e) | 48 | [45](北京市实施《中华人民共和国防洪法》办法.lean#L13) |
 | [北京市实施《中华人民共和国防震减灾法》规定](原文/北京市实施《中华人民共和国防震减灾法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fba5b53c93) | 30 | [28](北京市实施《中华人民共和国防震减灾法》规定.lean#L13) |
 | [北京市实验动物管理条例](原文/北京市实验动物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d2f9017b3e9258f106de) | 41 | [35](北京市实验动物管理条例.lean#L13) · [38](北京市实验动物管理条例.lean#L30) |
 | [北京市小规模食品生产经营管理规定](原文/北京市小规模食品生产经营管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016999e194926943) | 31 | [22](北京市小规模食品生产经营管理规定.lean#L13) · [23](北京市小规模食品生产经营管理规定.lean#L45) · [24](北京市小规模食品生产经营管理规定.lean#L67) · [25](北京市小规模食品生产经营管理规定.lean#L91) · [26](北京市小规模食品生产经营管理规定.lean#L108) · [27](北京市小规模食品生产经营管理规定.lean#L130) · [28](北京市小规模食品生产经营管理规定.lean#L152) · [29](北京市小规模食品生产经营管理规定.lean#L174) |
+| [北京市就业援助规定](原文/北京市就业援助规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280871a14a6c) | 22 | [2](北京市就业援助规定.lean#L11) · [3](北京市就业援助规定.lean#L52) · [7](北京市就业援助规定.lean#L79) · [20](北京市就业援助规定.lean#L108) |
 | [北京市市容环境卫生条例](原文/北京市市容环境卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c7932cd017c81e9f8d73352) | 67 | [24](北京市市容环境卫生条例.lean#L13) · [26](北京市市容环境卫生条例.lean#L31) · [27](北京市市容环境卫生条例.lean#L55) · [31](北京市市容环境卫生条例.lean#L75) · [34](北京市市容环境卫生条例.lean#L93) · [35](北京市市容环境卫生条例.lean#L110) · [36](北京市市容环境卫生条例.lean#L140) · [38](北京市市容环境卫生条例.lean#L158) · [39](北京市市容环境卫生条例.lean#L176) · [41](北京市市容环境卫生条例.lean#L199) · [43](北京市市容环境卫生条例.lean#L230) · [44](北京市市容环境卫生条例.lean#L250) · [45](北京市市容环境卫生条例.lean#L268) · [46](北京市市容环境卫生条例.lean#L285) · [47](北京市市容环境卫生条例.lean#L302) · [48](北京市市容环境卫生条例.lean#L319) · [50](北京市市容环境卫生条例.lean#L336) · [51](北京市市容环境卫生条例.lean#L360) · [53](北京市市容环境卫生条例.lean#L377) · [55](北京市市容环境卫生条例.lean#L400) · [57](北京市市容环境卫生条例.lean#L417) · [58](北京市市容环境卫生条例.lean#L436) · [60](北京市市容环境卫生条例.lean#L460) · [61](北京市市容环境卫生条例.lean#L479) |
 | [北京市建筑绿色发展条例](原文/北京市建筑绿色发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c90d0b6f81758) | 61 | [53](北京市建筑绿色发展条例.lean#L13) · [54](北京市建筑绿色发展条例.lean#L39) · [56](北京市建筑绿色发展条例.lean#L56) · [57](北京市建筑绿色发展条例.lean#L73) · [59](北京市建筑绿色发展条例.lean#L90) |
 | [北京市征兵工作条例](原文/北京市征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280be3d24c9b) | 45 | [41](北京市征兵工作条例.lean#L13) |
 | [北京市志愿服务促进条例](原文/北京市志愿服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4de080176fe7dfacb0b88) | 50 | [18](北京市志愿服务促进条例.lean#L11) · [19](北京市志愿服务促进条例.lean#L63) · [41](北京市志愿服务促进条例.lean#L95) · [49](北京市志愿服务促进条例.lean#L111) |
-| [北京市户外广告设施、牌匾标识和标语宣传品设置管理条例](原文/北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d2480179f9e115c00295) | 57 | [49](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L13) · [50](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L32) · [54](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L49) · [55](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L67) |
-| [北京市房屋建筑使用安全条例](原文/北京市房屋建筑使用安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedafd2ca3c19) | 53 | [45](北京市房屋建筑使用安全条例.lean#L13) · [46](北京市房屋建筑使用安全条例.lean#L30) · [47](北京市房屋建筑使用安全条例.lean#L75) · [48](北京市房屋建筑使用安全条例.lean#L92) · [49](北京市房屋建筑使用安全条例.lean#L109) · [50](北京市房屋建筑使用安全条例.lean#L136) · [51](北京市房屋建筑使用安全条例.lean#L158) |
+| [北京市户外广告设施、牌匾标识和标语宣传品设置管理条例](原文/北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d2480179f9e115c00295) | 57 | [36](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L85) · [49](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L13) · [50](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L32) · [54](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L49) · [55](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L67) |
+| [北京市房屋建筑使用安全条例](原文/北京市房屋建筑使用安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedafd2ca3c19) | 53 | [35](北京市房屋建筑使用安全条例.lean#L175) · [45](北京市房屋建筑使用安全条例.lean#L13) · [46](北京市房屋建筑使用安全条例.lean#L30) · [47](北京市房屋建筑使用安全条例.lean#L75) · [48](北京市房屋建筑使用安全条例.lean#L92) · [49](北京市房屋建筑使用安全条例.lean#L109) · [50](北京市房屋建筑使用安全条例.lean#L136) · [51](北京市房屋建筑使用安全条例.lean#L158) |
 | [北京市技术市场条例](原文/北京市技术市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197d45e30655ceb) | 39 | [35](北京市技术市场条例.lean#L13) |
-| [北京市招标投标条例](原文/北京市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c8313ebbb3884) | 51 | [48](北京市招标投标条例.lean#L13) · [49](北京市招标投标条例.lean#L30) |
+| [北京市招标投标条例](原文/北京市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c8313ebbb3884) | 51 | [35](北京市招标投标条例.lean#L47) · [44](北京市招标投标条例.lean#L71) · [48](北京市招标投标条例.lean#L13) · [49](北京市招标投标条例.lean#L30) |
 | [北京市接诉即办工作条例](原文/北京市接诉即办工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c8323dd86381e) | 38 | [12](北京市接诉即办工作条例.lean#L10) · [14](北京市接诉即办工作条例.lean#L44) · [15](北京市接诉即办工作条例.lean#L68) · [29](北京市接诉即办工作条例.lean#L97) |
 | [北京市控制吸烟条例](原文/北京市控制吸烟条例.md) | [法源](https://www.beijing.gov.cn/zhengce/dfxfg/202111/t20211103_2528426.html) | 30 | [14](北京市控制吸烟条例.lean#L11) · [25](北京市控制吸烟条例.lean#L25) |
 | [北京市文明行为促进条例](原文/北京市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817217c6df01722ae016140866) | 63 | [58](北京市文明行为促进条例.lean#L13) |
@@ -11634,62 +14584,51 @@ example : ¬ singlePassengerAllowed True True False 1 := by simp [singlePassenge
 | [北京市水污染防治条例](原文/北京市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691a4a019f6e28d3f21876) | 95 | [79](北京市水污染防治条例.lean#L13) · [80](北京市水污染防治条例.lean#L32) · [81](北京市水污染防治条例.lean#L50) · [82](北京市水污染防治条例.lean#L70) · [83](北京市水污染防治条例.lean#L87) · [84](北京市水污染防治条例.lean#L121) · [85](北京市水污染防治条例.lean#L143) · [86](北京市水污染防治条例.lean#L165) · [87](北京市水污染防治条例.lean#L187) · [88](北京市水污染防治条例.lean#L206) · [89](北京市水污染防治条例.lean#L223) · [91](北京市水污染防治条例.lean#L243) |
 | [北京市河湖保护管理条例](原文/北京市河湖保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01978c3dd12d4363) | 48 | [38](北京市河湖保护管理条例.lean#L13) · [39](北京市河湖保护管理条例.lean#L30) · [40](北京市河湖保护管理条例.lean#L66) · [41](北京市河湖保护管理条例.lean#L89) · [42](北京市河湖保护管理条例.lean#L106) · [43](北京市河湖保护管理条例.lean#L123) · [44](北京市河湖保护管理条例.lean#L140) |
 | [北京市法律援助条例](原文/北京市法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280515d446bd) | 39 | [26](北京市法律援助条例.lean#L10) · [27](北京市法律援助条例.lean#L32) · [29](北京市法律援助条例.lean#L58) · [30](北京市法律援助条例.lean#L91) |
-| [北京市消防条例](原文/北京市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196561690e44c66) | 104 | [92](北京市消防条例.lean#L13) · [93](北京市消防条例.lean#L30) · [94](北京市消防条例.lean#L56) · [95](北京市消防条例.lean#L84) · [96](北京市消防条例.lean#L101) · [97](北京市消防条例.lean#L131) · [98](北京市消防条例.lean#L153) · [99](北京市消防条例.lean#L174) · [100](北京市消防条例.lean#L196) |
+| [北京市消防条例](原文/北京市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196561690e44c66) | 104 | [85](北京市消防条例.lean#L213) · [92](北京市消防条例.lean#L13) · [93](北京市消防条例.lean#L30) · [94](北京市消防条例.lean#L56) · [95](北京市消防条例.lean#L84) · [96](北京市消防条例.lean#L101) · [97](北京市消防条例.lean#L131) · [98](北京市消防条例.lean#L153) · [99](北京市消防条例.lean#L174) · [100](北京市消防条例.lean#L196) |
 | [北京市湿地保护条例](原文/北京市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee589cf8077f) | 46 | [39](北京市湿地保护条例.lean#L13) · [43](北京市湿地保护条例.lean#L30) |
 | [北京市烟花爆竹安全管理规定](原文/北京市烟花爆竹安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612892e3454983) | 25 | [21](北京市烟花爆竹安全管理规定.lean#L13) · [22](北京市烟花爆竹安全管理规定.lean#L49) |
-| [北京市燃气管理条例](原文/北京市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857c2aecd75a4) | 72 | [55](北京市燃气管理条例.lean#L13) · [57](北京市燃气管理条例.lean#L36) · [59](北京市燃气管理条例.lean#L68) · [60](北京市燃气管理条例.lean#L85) · [61](北京市燃气管理条例.lean#L103) · [62](北京市燃气管理条例.lean#L120) · [63](北京市燃气管理条例.lean#L144) · [64](北京市燃气管理条例.lean#L167) · [65](北京市燃气管理条例.lean#L184) · [66](北京市燃气管理条例.lean#L201) |
-| [北京市物业管理条例](原文/北京市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ef52824412e07) | 104 | [90](北京市物业管理条例.lean#L13) · [91](北京市物业管理条例.lean#L30) · [92](北京市物业管理条例.lean#L47) · [93](北京市物业管理条例.lean#L64) · [94](北京市物业管理条例.lean#L81) · [95](北京市物业管理条例.lean#L98) · [97](北京市物业管理条例.lean#L115) · [98](北京市物业管理条例.lean#L132) · [99](北京市物业管理条例.lean#L202) · [100](北京市物业管理条例.lean#L219) |
+| [北京市燃气管理条例](原文/北京市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857c2aecd75a4) | 72 | [16](北京市燃气管理条例.lean#L225) · [36](北京市燃气管理条例.lean#L255) · [55](北京市燃气管理条例.lean#L13) · [57](北京市燃气管理条例.lean#L36) · [59](北京市燃气管理条例.lean#L68) · [60](北京市燃气管理条例.lean#L85) · [61](北京市燃气管理条例.lean#L103) · [62](北京市燃气管理条例.lean#L120) · [63](北京市燃气管理条例.lean#L144) · [64](北京市燃气管理条例.lean#L167) · [65](北京市燃气管理条例.lean#L184) · [66](北京市燃气管理条例.lean#L201) |
+| [北京市物业管理条例](原文/北京市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ef52824412e07) | 104 | [32](北京市物业管理条例.lean#L236) · [37](北京市物业管理条例.lean#L263) · [42](北京市物业管理条例.lean#L283) · [43](北京市物业管理条例.lean#L301) · [55](北京市物业管理条例.lean#L327) · [76](北京市物业管理条例.lean#L350) · [90](北京市物业管理条例.lean#L13) · [91](北京市物业管理条例.lean#L30) · [92](北京市物业管理条例.lean#L47) · [93](北京市物业管理条例.lean#L64) · [94](北京市物业管理条例.lean#L81) · [95](北京市物业管理条例.lean#L98) · [97](北京市物业管理条例.lean#L115) · [98](北京市物业管理条例.lean#L132) · [99](北京市物业管理条例.lean#L202) · [100](北京市物业管理条例.lean#L219) |
 | [北京市生活垃圾管理条例](原文/北京市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857d1e40c7657) | 79 | [66](北京市生活垃圾管理条例.lean#L13) · [67](北京市生活垃圾管理条例.lean#L44) · [68](北京市生活垃圾管理条例.lean#L66) · [69](北京市生活垃圾管理条例.lean#L90) · [70](北京市生活垃圾管理条例.lean#L113) · [71](北京市生活垃圾管理条例.lean#L136) · [72](北京市生活垃圾管理条例.lean#L164) · [73](北京市生活垃圾管理条例.lean#L181) · [74](北京市生活垃圾管理条例.lean#L198) · [75](北京市生活垃圾管理条例.lean#L222) |
 | [北京市知识产权保护条例](原文/北京市知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101801b5771cb069e) | 57 | [54](北京市知识产权保护条例.lean#L13) · [55](北京市知识产权保护条例.lean#L35) |
 | [北京市禁毒条例](原文/北京市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b3ea4191707b6) | 50 | [45](北京市禁毒条例.lean#L13) · [46](北京市禁毒条例.lean#L36) · [48](北京市禁毒条例.lean#L53) · [49](北京市禁毒条例.lean#L70) |
 | [北京市种子条例](原文/北京市种子条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e7690bb9e3173) | 56 | [51](北京市种子条例.lean#L13) · [53](北京市种子条例.lean#L30) |
-| [北京市绿化条例](原文/北京市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5574550764) | 77 | [64](北京市绿化条例.lean#L13) · [65](北京市绿化条例.lean#L30) · [66](北京市绿化条例.lean#L47) · [67](北京市绿化条例.lean#L64) · [68](北京市绿化条例.lean#L86) |
+| [北京市绿化条例](原文/北京市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5574550764) | 77 | [61](北京市绿化条例.lean#L103) · [64](北京市绿化条例.lean#L13) · [65](北京市绿化条例.lean#L30) · [66](北京市绿化条例.lean#L47) · [67](北京市绿化条例.lean#L64) · [68](北京市绿化条例.lean#L86) |
 | [北京市自动驾驶汽车条例](原文/北京市自动驾驶汽车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101944eefd46737e1) | 48 | [44](北京市自动驾驶汽车条例.lean#L13) · [45](北京市自动驾驶汽车条例.lean#L30) · [46](北京市自动驾驶汽车条例.lean#L47) |
 | [北京市节水条例](原文/北京市节水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df3018625671f5b46d8) | 71 | [58](北京市节水条例.lean#L13) · [59](北京市节水条例.lean#L35) · [61](北京市节水条例.lean#L52) · [63](北京市节水条例.lean#L69) · [64](北京市节水条例.lean#L99) · [65](北京市节水条例.lean#L122) · [66](北京市节水条例.lean#L154) · [67](北京市节水条例.lean#L171) · [68](北京市节水条例.lean#L188) · [69](北京市节水条例.lean#L210) |
 | [北京市规章设定罚款限额规定](原文/北京市规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c2db92a98) | 5 | [2](北京市规章设定罚款限额规定.lean#L10) · [3](北京市规章设定罚款限额规定.lean#L28) · [4](北京市规章设定罚款限额规定.lean#L46) |
 | [北京市轨道交通运营安全条例](原文/北京市轨道交通运营安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128068bd34843) | 78 | [54](北京市轨道交通运营安全条例.lean#L13) · [55](北京市轨道交通运营安全条例.lean#L35) · [56](北京市轨道交通运营安全条例.lean#L52) · [57](北京市轨道交通运营安全条例.lean#L69) · [58](北京市轨道交通运营安全条例.lean#L86) · [59](北京市轨道交通运营安全条例.lean#L104) · [60](北京市轨道交通运营安全条例.lean#L131) · [61](北京市轨道交通运营安全条例.lean#L157) · [62](北京市轨道交通运营安全条例.lean#L183) · [63](北京市轨道交通运营安全条例.lean#L200) · [64](北京市轨道交通运营安全条例.lean#L226) · [65](北京市轨道交通运营安全条例.lean#L248) · [66](北京市轨道交通运营安全条例.lean#L270) · [67](北京市轨道交通运营安全条例.lean#L292) · [68](北京市轨道交通运营安全条例.lean#L309) · [69](北京市轨道交通运营安全条例.lean#L331) · [70](北京市轨道交通运营安全条例.lean#L359) · [71](北京市轨道交通运营安全条例.lean#L376) |
-| [北京市道路运输条例](原文/北京市道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c81fd159234bc) | 71 | [55](北京市道路运输条例.lean#L13) · [56](北京市道路运输条例.lean#L30) · [59](北京市道路运输条例.lean#L47) · [60](北京市道路运输条例.lean#L71) · [62](北京市道路运输条例.lean#L88) · [63](北京市道路运输条例.lean#L105) |
+| [北京市道路运输条例](原文/北京市道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c81fd159234bc) | 71 | [34](北京市道路运输条例.lean#L125) · [55](北京市道路运输条例.lean#L13) · [56](北京市道路运输条例.lean#L30) · [59](北京市道路运输条例.lean#L47) · [60](北京市道路运输条例.lean#L71) · [62](北京市道路运输条例.lean#L88) · [63](北京市道路运输条例.lean#L105) |
 | [北京市野生动物保护管理条例](原文/北京市野生动物保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301978c3f2987380c) | 46 | [36](北京市野生动物保护管理条例.lean#L13) · [37](北京市野生动物保护管理条例.lean#L31) · [39](北京市野生动物保护管理条例.lean#L48) · [40](北京市野生动物保护管理条例.lean#L65) · [41](北京市野生动物保护管理条例.lean#L84) |
 | [北京市长城保护条例](原文/北京市长城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ae8b564019aed9f612439f8) | 38 | [22](北京市长城保护条例.lean#L13) |
 | [北京市院前医疗急救服务条例](原文/北京市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d52f0179f8ce9aea01c8) | 65 | [52](北京市院前医疗急救服务条例.lean#L13) · [54](北京市院前医疗急救服务条例.lean#L30) · [55](北京市院前医疗急救服务条例.lean#L47) · [56](北京市院前医疗急救服务条例.lean#L69) · [57](北京市院前医疗急救服务条例.lean#L86) · [58](北京市院前医疗急救服务条例.lean#L103) |
+| [北京市集体合同条例](原文/北京市集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167aaad7de22016) | 58 | [10](北京市集体合同条例.lean#L11) · [17](北京市集体合同条例.lean#L32) · [18](北京市集体合同条例.lean#L50) · [19](北京市集体合同条例.lean#L67) |
 | [北京市非机动车管理条例](原文/北京市非机动车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ae8b564019aed97bf5838b2) | 55 | [11](北京市非机动车管理条例.lean#L11) · [15](北京市非机动车管理条例.lean#L32) · [16](北京市非机动车管理条例.lean#L57) · [24](北京市非机动车管理条例.lean#L84) |
+| [北京市非物质文化遗产条例](原文/北京市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9692e8253016999f5c2896912) | 61 | [20](北京市非物质文化遗产条例.lean#L11) · [22](北京市非物质文化遗产条例.lean#L31) · [23](北京市非物质文化遗产条例.lean#L53) |
 | [中国（北京）自由贸易试验区条例](原文/中国（北京）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501801b5c531c1120) | 待核 | — |
 | [关于议案的若干暂行规定](原文/关于议案的若干暂行规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287672d4345e) | 待核 | — |
 | [北京国际商事仲裁中心建设条例](原文/北京国际商事仲裁中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0a9b445e2782) | 34 | — |
 | [北京国际科技创新中心建设条例](原文/北京国际科技创新中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb) | 76 | — |
 | [北京城市副中心条例](原文/北京城市副中心条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c9d18ff8136de) | 65 | — |
 | [北京市中小学生人身伤害事故预防与处理条例](原文/北京市中小学生人身伤害事故预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d45c36740e25) | 32 | — |
-| [北京市乡、民族乡、镇人民代表大会工作条例](原文/北京市乡、民族乡、镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056e039c642af) | 53 | — |
 | [北京市乡村振兴促进条例](原文/北京市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422) | 62 | — |
 | [北京市人大常委会组成人员守则](原文/北京市人大常委会组成人员守则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9db53967cc8) | 14 | — |
-| [北京市人民代表大会代表建议、批评和意见办理条例](原文/北京市人民代表大会代表建议、批评和意见办理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1) | 37 | — |
 | [北京市人民代表大会代表视察办法](原文/北京市人民代表大会代表视察办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f008e2d30) | 17 | — |
-| [北京市人民代表大会常务委员会任免国家机关工作人员条例](原文/北京市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a15c518fa5ee7) | 30 | — |
 | [北京市人民代表大会常务委员会关于北京市应税大气污染物和水污染物环境保护税适用税额的决定](原文/北京市人民代表大会常务委员会关于北京市应税大气污染物和水污染物环境保护税适用税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282cfd5c7026) | 待核 | — |
 | [北京市人民代表大会常务委员会关于北京市第十五届人民代表大会第二次会议召开时间的决定](原文/北京市人民代表大会常务委员会关于北京市第十五届人民代表大会第二次会议召开时间的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f82016998dd3d266823) | 待核 | — |
 | [北京市人民代表大会常务委员会关于北京市耕地占用税适用税额的决定](原文/北京市人民代表大会常务委员会关于北京市耕地占用税适用税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cf65c9d205499) | 待核 | — |
 | [北京市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定](原文/北京市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016999d692a36933) | 待核 | — |
 | [北京市人民代表大会常务委员会讨论、决定重大事项的规定](原文/北京市人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828ad766b7b) | 24 | — |
-| [北京市人民代表大会常务委员会议事规则](原文/北京市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f939018601ecb0cb47a9) | 57 | — |
-| [北京市人民代表大会常务委员会财政经济工作监督办法](原文/北京市人民代表大会常务委员会财政经济工作监督办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688) | 80 | — |
-| [北京市人民代表大会议事规则](原文/北京市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e768578017e7687758400de) | 65 | — |
 | [北京市人民防空条例](原文/北京市人民防空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280dd4aa4e42) | 50 | — |
-| [北京市促进中小企业发展条例](原文/北京市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857a30dbe74ea) | 52 | — |
-| [北京市促进私营个体经济发展条例](原文/北京市促进私营个体经济发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197d4637b795d34) | 43 | — |
 | [北京市保守国家秘密条例](原文/北京市保守国家秘密条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964c30df95172) | 41 | — |
 | [北京市信访条例](原文/北京市信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e505b2c8e) | 70 | — |
-| [北京市公共文化服务保障条例](原文/北京市公共文化服务保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183f41bbb253c81) | 67 | — |
 | [北京市公路条例](原文/北京市公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875b92d339b) | 62 | — |
 | [北京市农村股份合作企业暂行条例](原文/北京市农村股份合作企业暂行条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7fe3416f7) | 62 | — |
-| [北京市农村集体资产管理条例](原文/北京市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128747d013265) | 40 | — |
 | [北京市出租汽车管理条例](原文/北京市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d53a22bb4) | 38 | — |
 | [北京市制定地方性法规条例](原文/北京市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a15bb71a75ea0) | 76 | — |
-| [北京市区、乡、民族乡、镇人民代表大会代表选举实施细则](原文/北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d3e70179f9fcb7be0301) | 68 | — |
 | [北京市医院安全秩序管理规定](原文/北京市医院安全秩序管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172e54ed30719cc) | 31 | — |
 | [北京市反食品浪费规定](原文/北京市反食品浪费规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d2480179f9f347f902e2) | 待核 | — |
 | [北京市可再生能源开发利用条例](原文/北京市可再生能源开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965610cc093f7d) | 38 | — |
-| [北京市各级人民代表大会常务委员会监督条例](原文/北京市各级人民代表大会常务委员会监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056c8326a340a) | 91 | — |
-| [北京市各级人民代表大会常务委员会规范性文件备案审查条例](原文/北京市各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192795ec52c0fbb) | 45 | — |
 | [北京市国家工作人员宪法宣誓组织办法](原文/北京市国家工作人员宪法宣誓组织办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601659d16e44710b9) | 14 | — |
 | [北京市城市基础设施特许经营条例](原文/北京市城市基础设施特许经营条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280470ef4610) | 43 | — |
 | [北京市城市更新条例](原文/北京市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df3018624c3dad042bf) | 59 | — |
@@ -11698,28 +14637,21 @@ example : ¬ singlePassengerAllowed True True False 1 := by simp [singlePassenge
 | [北京市大型群众性活动安全管理条例](原文/北京市大型群众性活动安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ccd862b2e) | 43 | — |
 | [北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0569bc359300d) | 56 | — |
 | [北京市实施《中华人民共和国农业技术推广法》办法](原文/北京市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648841c2856b8e) | 30 | — |
-| [北京市实施《中华人民共和国农民专业合作社法》办法](原文/北京市实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf01978c3aeabd19cd) | 51 | — |
 | [北京市实施《中华人民共和国国家通用语言文字法》若干规定](原文/北京市实施《中华人民共和国国家通用语言文字法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280bdcb44c97) | 18 | — |
 | [北京市实施《中华人民共和国国防教育法》办法](原文/北京市实施《中华人民共和国国防教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810fe825169) | 33 | — |
-| [北京市实施《中华人民共和国城市居民委员会组织法》办法](原文/北京市实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0570acb60460f) | 39 | — |
 | [北京市实施《中华人民共和国妇女权益保障法》办法](原文/北京市实施《中华人民共和国妇女权益保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cc53d2b26) | 49 | — |
-| [北京市实施《中华人民共和国工会法》办法](原文/北京市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d6b19f14317fe) | 57 | — |
 | [北京市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/北京市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e43b52c81) | 25 | — |
-| [北京市实施《中华人民共和国村民委员会组织法》办法](原文/北京市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056fcfbda3804) | 42 | — |
 | [北京市实施《中华人民共和国档案法》办法](原文/北京市实施《中华人民共和国档案法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648848ad866b96) | 39 | — |
 | [北京市实施《中华人民共和国残疾人保障法》办法](原文/北京市实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b9d05f0ae2935) | 65 | — |
 | [北京市实施《中华人民共和国民办教育促进法》办法](原文/北京市实施《中华人民共和国民办教育促进法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f4d014fb3) | 42 | — |
 | [北京市实施《中华人民共和国气象法》办法](原文/北京市实施《中华人民共和国气象法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5b451c07b0) | 44 | — |
-| [北京市实施《中华人民共和国消费者权益保护法》办法](原文/北京市实施《中华人民共和国消费者权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612855e0e6153e) | 26 | — |
 | [北京市实施《中华人民共和国渔业法》办法](原文/北京市实施《中华人民共和国渔业法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286efc9d2d2c) | 29 | — |
-| [北京市实施《中华人民共和国矿山安全法》办法](原文/北京市实施《中华人民共和国矿山安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c830dde53377c) | 22 | — |
 | [北京市实施《中华人民共和国突发事件应对法》办法](原文/北京市实施《中华人民共和国突发事件应对法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811108e517d) | 68 | — |
 | [北京市实施《中华人民共和国红十字会法》办法](原文/北京市实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ceeef00ed7) | 16 | — |
 | [北京市实施《中华人民共和国职业教育法》办法](原文/北京市实施《中华人民共和国职业教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128041e3545bc) | 32 | — |
 | [北京市实施《中华人民共和国集会游行示威法》办法](原文/北京市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e6e4b91016e6e57a5960057) | 20 | — |
 | [北京市审计条例](原文/北京市审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c90c064657f94) | 37 | — |
 | [北京市少数民族权益保障条例](原文/北京市少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a7e65224) | 41 | — |
-| [北京市就业援助规定](原文/北京市就业援助规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280871a14a6c) | 22 | — |
 | [北京市建设工程质量条例](原文/北京市建设工程质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fafb053bde) | 106 | — |
 | [北京市推进京津冀社会保障卡一卡通规定](原文/北京市推进京津冀社会保障卡一卡通规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192794e44700f05) | 26 | — |
 | [北京市数字经济促进条例](原文/北京市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a018634fb58021e67) | 58 | — |
@@ -11740,6 +14672,4 @@ example : ¬ singlePassengerAllowed True True False 1 := by simp [singlePassenge
 | [北京市老年人权益保障条例](原文/北京市老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7652a165d) | 45 | — |
 | [北京市街道办事处条例](原文/北京市街道办事处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1bed89c50cce) | 50 | — |
 | [北京市见义勇为人员奖励和保护条例](原文/北京市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810b20b5118) | 25 | — |
-| [北京市集体合同条例](原文/北京市集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167aaad7de22016) | 58 | — |
-| [北京市非物质文化遗产条例](原文/北京市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9692e8253016999f5c2896912) | 61 | — |
 | [北京经济技术开发区条例](原文/北京经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0164882eac9002eb) | 26 | — |

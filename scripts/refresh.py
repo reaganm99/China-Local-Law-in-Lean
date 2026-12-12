@@ -6,6 +6,7 @@ from pathlib import Path
 from index import ROOT, ORDER, cn
 from texts import filename, verify as verify_texts
 from check_amounts import verify as verify_amounts
+from check_deadlines import verify as verify_deadlines
 os.chdir(ROOT)
 def require(test, msg):
     if not test: raise ValueError(msg)
@@ -177,6 +178,7 @@ def main():
     args=ap.parse_args()
     verify_texts()
     verify_amounts()
+    verify_deadlines()
     out,names=process()
     for p,text in out.items():
         if p.is_file() and p.read_text()==text: continue

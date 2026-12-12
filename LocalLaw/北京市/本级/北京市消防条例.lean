@@ -209,4 +209,25 @@ theorem offset100 (fen : Nat) :
 example : (amount100 1 199999, amount100 1 200000, amount100 1 1000000, amount100 1 1000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第八十五条
+第八十五条　规划和自然资源、住房城乡建设、消防监管部门应当优化消防审批协同机制。
+住房城乡建设部门应当将经规划和自然资源部门审查合格的特殊建设工程消防设计文件及审查意见，以及涉及消防的建设工程竣工图纸，作为消防验收、备案和抽查的依据，按照图纸验收；消防监管部门应当将住房城乡建设部门的消防验收结果作为公众聚集场所投入使用、营业前消防安全检查的依据，不再检查消防验收内容。城市更新中既有建筑改造工程的消防设计审查验收，按照本市有关规定执行。
+住房城乡建设部门办理消防验收可以会同消防监管部门同步实施公众聚集场所投入使用、营业前消防安全检查。具体办法由市住房城乡建设、消防监管部门制定。
+消防设计审查，消防验收、备案和抽查，公众聚集场所投入使用、营业前消防安全检查，应当自受理之日起七个工作日内告知办理结果。
+-/
+
+/-- 1 号「自受理之日起七个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft85 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (7 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue85 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft85 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 7) := by
+  all_goals simp [daysLeft85] <;> omega
+
+example : (daysLeft85 1 true 6, daysLeft85 1 true 7, daysLeft85 1 true 8, daysLeft85 1 false 7) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市消防条例»

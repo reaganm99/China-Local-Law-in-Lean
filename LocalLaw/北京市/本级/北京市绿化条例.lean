@@ -99,4 +99,22 @@ theorem offset68 (fen : Nat) :
 example : (amount68 1 29999, amount68 1 30000, amount68 1 300000, amount68 1 300001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第六十一条
+第六十一条　代征的城市绿化用地，建设单位应当自规划验收合格之日起30日内交区园林绿化部门组织绿化，不得擅自转作他用。
+-/
+
+/-- 1 号「自规划验收合格之日起30日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft61 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue61 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft61 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft61] <;> omega
+
+example : (daysLeft61 1 false 29, daysLeft61 1 false 30, daysLeft61 1 false 31, daysLeft61 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市绿化条例»

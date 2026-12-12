@@ -147,4 +147,45 @@ example : (amount74 1 999999, amount74 1 1000000, amount74 1 5000000, amount74 1
 example : (amount74 2 99999, amount74 2 100000, amount74 2 1000000, amount74 2 1000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第二十四条
+第二十四条　尚未纳入保护名录，区人民政府初步确认具有保护价值的，应当确定为预先保护对象，并自确定之日起七个工作日内向所有权人、使用人发出预先保护通知，告知其应当采取的保护措施。
+任何单位和个人不得损坏、擅自迁移、拆除预先保护对象。确定为预先保护对象的，所在地的区人民政府应当在预先保护通知发出之日起两个月内向北京历史文化名城保护委员会提出将预先保护对象纳入保护名录的建议；北京历史文化名城保护委员会应当在收到建议之日起两个月内报市人民政府批准、公布。逾期未纳入的，预先保护通知自然失效。
+-/
+
+/-- 1 号「自确定之日起七个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft24 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (7 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue24 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft24 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 7) := by
+  all_goals simp [daysLeft24] <;> omega
+
+example : (daysLeft24 1 true 6, daysLeft24 1 true 7, daysLeft24 1 true 8, daysLeft24 1 false 7) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第二十九条
+第二十九条　保护规划按照下列规定审批和备案：
+（一）北京历史文化名城、老城和三山五园地区的保护规划经北京历史文化名城保护委员会审议，由市人民政府批准，报市人民代表大会常务委员会备案，北京历史文化名城保护规划还应当依法报国务院有关主管部门备案；
+（二）历史文化街区、名镇、名村的保护规划经市规划和自然资源、文物主管部门组织审查，由市人民政府批准；
+（三）传统村落的保护发展规划经市规划和自然资源、农业农村主管部门组织审查，由区人民政府批准，报区人民代表大会常务委员会以及市规划和自然资源、农业农村主管部门备案。
+上述规划应当自批准之日起三十日内通过公共媒体向社会公布。
+-/
+
+/-- 1 号「自批准之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft29 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue29 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft29 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft29] <;> omega
+
+example : (daysLeft29 1 false 29, daysLeft29 1 false 30, daysLeft29 1 false 31, daysLeft29 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京历史文化名城保护条例»

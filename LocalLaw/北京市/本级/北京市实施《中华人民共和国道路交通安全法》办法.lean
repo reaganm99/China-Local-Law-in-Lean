@@ -26,4 +26,23 @@ theorem offset108 (fen : Nat) :
 example : (amount108 1 999999, amount108 1 1000000, amount108 1 5000000, amount108 1 5000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第十一条
+第十一条　公安机关交通管理部门应当自受理机动车登记申请之日起5个工作日内完成审查工作，对符合规定条件的，应当发放机动车登记证书、号牌和行驶证；对不符合规定条件的，应当向申请人说明不予登记的理由。
+摩托车和道路专项作业车辆登记，应当符合本市的交通发展规划，在限定的区域内实行总量控制。
+-/
+
+/-- 1 号「自受理机动车登记申请之日起5个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft11 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (5 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue11 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft11 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 5) := by
+  all_goals simp [daysLeft11] <;> omega
+
+example : (daysLeft11 1 true 4, daysLeft11 1 true 5, daysLeft11 1 true 6, daysLeft11 1 false 5) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国道路交通安全法》办法»

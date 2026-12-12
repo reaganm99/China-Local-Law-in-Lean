@@ -121,4 +121,28 @@ theorem offset63 (fen : Nat) :
 example : (amount63 1 199999, amount63 1 200000, amount63 1 500000, amount63 1 500001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第三十四条
+第三十四条　道路运输货运代理经营者和机动车综合性能检测机构，应当依法办理工商、税务登记手续；自取得营业执照之日起十五日内持相关登记证件向所在地的道路运输管理机构备案，并接受备案机构的监督管理；备案信息发生变更的，应当自变更之日起十五日内向原备案机构办理变更备案手续。
+国家另有规定的，按照国家规定执行。
+-/
+
+/-- 1 号「自取得营业执照之日起十五日内」、2 号「自变更之日起十五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft34 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (15 - (elapsed : Int))
+  | 2, false => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue34 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft34 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) ∧
+    ((∃ r : Int, daysLeft34 2 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  refine ⟨?_, ?_⟩
+  all_goals simp [daysLeft34] <;> omega
+
+example : (daysLeft34 1 false 14, daysLeft34 1 false 15, daysLeft34 1 false 16, daysLeft34 1 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+example : (daysLeft34 2 false 14, daysLeft34 2 false 15, daysLeft34 2 false 16, daysLeft34 2 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市道路运输条例»

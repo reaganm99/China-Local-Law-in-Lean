@@ -221,4 +221,61 @@ example : (amount66 1 4999999, amount66 1 5000000, amount66 1 10000000, amount66
 example : (amount66 2 499999, amount66 2 500000, amount66 2 5000000, amount66 2 5000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第十六条
+第十六条　在本市行政区域内从事燃气经营活动的，应当取得区城市管理部门颁发的燃气经营许可证。
+取得燃气经营许可证应当具备下列条件：
+（一）经依法登记的企业，并符合燃气发展规划的要求；
+（二）有稳定和符合国家标准的燃气气源，并建立燃气气质检测制度；
+（三）经营场所、燃气设施符合国家和本市的有关规定；场站内安装公共图像视频信息系统，并与有关部门联网，保持系统正常运行；
+（四）企业的主要负责人、安全生产管理人员以及运行、维护和抢修人员经专业培训并考核合格；
+（五）具有与业务规模相适应的偿债和抗风险能力；
+（六）有完善的经营管理体系和安全管理制度；
+（七）有健全的燃气应急预案，具有与供气规模相适应的抢险能力；
+（八）有安全评价机构出具的安全评价报告，并达到安全运行的要求；
+（九）从事瓶装液化石油气供应经营活动的企业应当建立气瓶档案管理制度，其中从事充装作业的企业还应当建立气瓶充装质量保证体系，并具有残液回收处置措施。
+区城市管理部门应当自受理燃气经营许可申请之日起十二个工作日内作出行政许可决定。
+燃气供应企业应当按照燃气经营许可决定的要求从事经营活动。
+-/
+
+/-- 1 号「自受理燃气经营许可申请之日起十二个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft16 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (12 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue16 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft16 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 12) := by
+  all_goals simp [daysLeft16] <;> omega
+
+example : (daysLeft16 1 true 11, daysLeft16 1 true 12, daysLeft16 1 true 13, daysLeft16 1 false 12) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第三十六条
+第三十六条　任何单位和个人不得侵占、毁损，擅自拆除、改装、安装或者移动燃气设施。
+燃气供应企业对燃气门站、储配站、区域性调压站、燃气供应站、市政燃气管道等燃气设施进行拆除、改造、迁移的，应当到区城市管理部门办理燃气设施改动行政许可手续。
+燃气供应企业改动燃气设施，应当符合下列条件：
+（一）有改动燃气设施的申请报告；
+（二）改动后的燃气设施符合燃气发展规划、安全等有关规定；
+（三）有安全施工的组织、设计和实施方案；
+（四）有安全防护及不影响燃气用户安全、正常用气的措施；
+（五）法律、法规和规章规定的其他条件。
+区城市管理部门应当自受理燃气设施改动申请之日起十二个工作日内，依照法定程序作出行政许可决定。
+燃气供应企业应当按照行政许可决定的要求实施作业。
+-/
+
+/-- 1 号「自受理燃气设施改动申请之日起十二个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft36 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (12 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue36 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft36 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 12) := by
+  all_goals simp [daysLeft36] <;> omega
+
+example : (daysLeft36 1 true 11, daysLeft36 1 true 12, daysLeft36 1 true 13, daysLeft36 1 false 12) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市燃气管理条例»

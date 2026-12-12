@@ -81,4 +81,29 @@ theorem offset55 (fen : Nat) :
 example : (amount55 1 99999, amount55 1 100000, amount55 1 1000000, amount55 1 1000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第三十六条
+第三十六条　在公共场所设置标语宣传品，应当经城市管理部门许可。
+跨区或者在下列区域设置标语宣传品的，应当向市城市管理部门申请许可：
+（一）天安门广场地区；
+（二）长安街及其延长线东起国贸桥东端西至新兴桥西端、各环路和高速公路；
+（三）城市副中心行政办公区；
+（四）市人民政府确定的其他区域。
+在其他区域设置标语宣传品的，应当向设置地的区城市管理部门申请许可。
+城市管理部门应当自受理申请之日起十五日内作出是否许可的决定。
+-/
+
+/-- 1 号「自受理申请之日起十五日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft36 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (15 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue36 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft36 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 15) := by
+  all_goals simp [daysLeft36] <;> omega
+
+example : (daysLeft36 1 false 14, daysLeft36 1 false 15, daysLeft36 1 false 16, daysLeft36 1 true 15) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市户外广告设施、牌匾标识和标语宣传品设置管理条例»

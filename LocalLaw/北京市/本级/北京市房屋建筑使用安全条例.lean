@@ -171,4 +171,23 @@ theorem offset51 (fen : Nat) :
 example : (amount51 1 4999999, amount51 1 5000000, amount51 1 10000000, amount51 1 10000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第三十五条
+第三十五条　区住房城乡建设或者房屋主管部门应当自收到房屋安全鉴定机构报送的危险房屋信息之日起三日内，向房屋建筑使用安全责任人制发危险房屋解危提示函，提示其按照房屋建筑安全鉴定报告的处理建议进行解危，并及时将危险房屋信息告知房屋建筑所在地乡镇人民政府、街道办事处，用于生产经营、公益事业等活动的，同时告知有关行业主管部门。
+乡镇人民政府、街道办事处应当协助有关部门督促、协调房屋建筑使用安全责任人采取解危治理措施；有关行业主管部门应当督促、协调房屋建筑使用安全责任人采取解危治理措施。
+-/
+
+/-- 1 号「自收到房屋安全鉴定机构报送的危险房屋信息之日起三日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft35 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue35 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft35 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  all_goals simp [daysLeft35] <;> omega
+
+example : (daysLeft35 1 false 2, daysLeft35 1 false 3, daysLeft35 1 false 4, daysLeft35 1 true 3) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市房屋建筑使用安全条例»

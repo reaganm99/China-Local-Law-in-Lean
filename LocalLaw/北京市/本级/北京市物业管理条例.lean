@@ -232,4 +232,143 @@ theorem offset100 (fen : Nat) :
 example : (amount100 1 1999999, amount100 1 2000000, amount100 1 5000000, amount100 1 5000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第三十二条
+第三十二条　筹备组应当开展以下工作，并就其确定的事项在首次业主大会会议召开十五日前在物业管理区域内显著位置公示：
+（一）确认业主身份、人数及所拥有的专有部分面积；
+（二）制定首次业主大会会议召开方案；
+（三）拟订管理规约和业主大会议事规则草案；
+（四）制定业主委员会委员候选人产生办法，确定业主委员会委员候选人名单；
+（五）制定业主委员会选举办法；
+（六）完成召开首次业主大会会议的其他准备工作。
+前款规定的业主大会议事规则，至少应当包括业主大会的议事方式、表决程序，业主委员会的组成、任期、罢免和递补等事项，并不得违反法律法规的强制性规定。
+业主对公示内容有异议的，筹备组应当研究处理并在首次业主大会会议召开前作出答复。
+筹备组应当自成立之日起六十日内，组织召开首次业主大会会议。
+-/
+
+/-- 1 号「自成立之日起六十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft32 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (60 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue32 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft32 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 60) := by
+  all_goals simp [daysLeft32] <;> omega
+
+example : (daysLeft32 1 false 59, daysLeft32 1 false 60, daysLeft32 1 false 61, daysLeft32 1 true 60) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第三十七条
+第三十七条　业主大会会议依法作出的决定，对本物业管理区域内的全体业主具有约束力。
+业主大会会议的决定应当自作出之日起三日内在物业管理区域内显著位置公示。
+物业使用人应当依法遵守业主大会会议的决定。物业使用人，是指除业主以外合法占有、使用物业的单位或者个人，包括但是不限于物业的承租人。
+-/
+
+/-- 1 号「自作出之日起三日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft37 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue37 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft37 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  all_goals simp [daysLeft37] <;> omega
+
+example : (daysLeft37 1 false 2, daysLeft37 1 false 3, daysLeft37 1 false 4, daysLeft37 1 true 3) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第四十二条
+第四十二条　业主委员会应当自选举产生之日起七日内召开首次会议，在业主委员会委员中推选业主委员会主任和副主任，并在推选完成之日起三日内，在物业管理区域内显著位置公示业主委员会主任、副主任和其他委员的名单。
+-/
+
+/-- 1 号「自选举产生之日起七日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft42 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (7 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue42 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft42 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 7) := by
+  all_goals simp [daysLeft42] <;> omega
+
+example : (daysLeft42 1 false 6, daysLeft42 1 false 7, daysLeft42 1 false 8, daysLeft42 1 true 7) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第四十三条
+第四十三条　业主委员会应当自选举产生之日起三十日内，持下列材料向物业所在地的街道办事处、乡镇人民政府申请备案：
+（一）首次业主大会会议记录和会议决定；
+（二）业主大会议事规则；
+（三）管理规约；
+（四）业主委员会首次会议记录和会议决定；
+（五）业主委员会委员和候补委员的名单、基本情况。
+街道办事处、乡镇人民政府对以上材料的真实性、规范性进行核实，符合要求的，五个工作日内予以备案，并出具业主大会、业主委员会备案证明和印章刻制证明，解散筹备组。
+业主委员会可持备案证明和印章刻制证明向公安机关申请刻制业主大会印章和业主委员会印章。
+业主委员会印章由业主委员会保管，需要使用业主委员会印章的，应当有业主委员会过半数委员签字。
+-/
+
+/-- 1 号「自选举产生之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft43 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue43 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft43 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft43] <;> omega
+
+example : (daysLeft43 1 false 29, daysLeft43 1 false 30, daysLeft43 1 false 31, daysLeft43 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第五十五条
+第五十五条　成立业主大会但是尚未成立业主委员会的，物业管理委员会自成立之日起三十日内，持下列材料向物业所在地的街道办事处、乡镇人民政府申请备案：
+（一）业主大会会议记录和会议决定；
+（二）业主大会议事规则；
+（三）管理规约。
+街道办事处、乡镇人民政府对以上材料进行核实，符合要求的，五个工作日内予以备案，并出具业主大会备案证明和印章刻制证明。物业管理委员会持业主大会备案证明和印章刻制证明向公安机关申请刻制业主大会印章，持街道办事处、乡镇人民政府出具的成立证明申请刻制物业管理委员会印章。
+未成立业主大会的，物业管理委员会持街道办事处、乡镇人民政府出具的成立证明申请刻制物业管理委员会印章。
+-/
+
+/-- 1 号「自成立之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft55 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue55 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft55 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft55] <;> omega
+
+example : (daysLeft55 1 false 29, daysLeft55 1 false 30, daysLeft55 1 false 31, daysLeft55 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+
+/- 原文 · 第七十六条
+第七十六条　业主共同决定解聘物业服务人的，物业服务人应当自接到通知之日起三十日内履行下列交接义务，并且退出物业管理区域：
+（一）移交物业共用部分；
+（二）移交本条例第二十一条、第七十一条规定的档案和资料；
+（三）结清预收、代收的有关费用；
+（四）物业服务合同约定的其他事项。
+原物业服务人不得以业主欠交物业费、对业主共同决定有异议等为由拒绝办理交接，不得以任何理由阻挠新物业服务人进场服务。原物业服务人拒不移交有关资料或者财物的，或者拒不退出物业管理区域的，业主委员会或者物业管理委员会可以向街道办事处、乡镇人民政府、区住房和城乡建设或者房屋主管部门报告，并向辖区内公安机关请求协助，或者依法向人民法院提起诉讼，要求原物业服务人退出物业管理区域。物业所在地的街道办事处、乡镇人民政府、区住房和城乡建设或者房屋主管部门应当加强对物业服务人交接工作的监管。
+原物业服务人应当在办理交接至退出物业管理区域期间，维持正常的物业管理秩序。
+新物业服务人不得强行接管物业，按照约定承接物业时，应当对共用部位、共用设施设备进行查验。
+-/
+
+/-- 1 号「自接到通知之日起三十日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft76 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, false => some (30 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue76 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft76 1 false elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 30) := by
+  all_goals simp [daysLeft76] <;> omega
+
+example : (daysLeft76 1 false 29, daysLeft76 1 false 30, daysLeft76 1 false 31, daysLeft76 1 true 30) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市物业管理条例»

@@ -165,4 +165,31 @@ theorem offset55 (fen : Nat) :
 example : (amount55 1 999999, amount55 1 1000000, amount55 1 5000000, amount55 1 5000001) =
     (false, true, true, false) := by decide
 
+/- 原文 · 第三十二条
+第三十二条　地方金融组织经营活动存在重大金融风险隐患，且严重损害金融消费者合法权益的，市地方金融监督管理部门可以区别情形，对其采取下列措施，并在必要时向社会提示风险：
+（一）责令暂停部分业务、停止批准开办新业务；
+（二）暂停批准设立分支机构；
+（三）责令调整董事、监事和高级管理人员或者限制其权利；
+（四）暂停审批变更董事、监事和高级管理人员；
+（五）限制重大资产处置；
+（六）责令其暂停控股股东转让股权或者限制实际控制人、有关股东的权利；
+（七）责令暂停或者限制向股东、相关人员分配利润或者其他利益；
+（八）法律、行政法规以及国家规定的其他措施。
+地方金融组织应当采取有效措施，及时消除重大金融风险隐患，保障金融消费者合法权益，并向市地方金融监督管理部门报告相关情况。市地方金融监督管理部门确认隐患已经消除的，应当自确认之日起三个工作日内解除措施，并告知地方金融组织。
+-/
+
+/-- 1 号「自确认之日起三个工作日内」。按原文选择事项，true 代表明写工作日，false 代表只写日。输入依适用口径已计入的天数，起算、日历折算、顺延和例外另行处理。
+余量为负表示超过原定日数。事项或单位不匹配时返回 none。 -/
+def daysLeft32 (item : Nat) (workingDays : Bool) (elapsed : Nat) : Option Int :=
+  match item, workingDays with
+  | 1, true => some (3 - (elapsed : Int))
+  | _, _ => none
+
+theorem notOverdue32 (elapsed : Nat) :
+    ((∃ r : Int, daysLeft32 1 true elapsed = some r ∧ 0 ≤ r) ↔ elapsed ≤ 3) := by
+  all_goals simp [daysLeft32] <;> omega
+
+example : (daysLeft32 1 true 2, daysLeft32 1 true 3, daysLeft32 1 true 4, daysLeft32 1 false 3) =
+    (some 1, some 0, some (-1), none) := by decide
+
 end LocalLaw.«北京市».«本级».«北京市地方金融监督管理条例»
