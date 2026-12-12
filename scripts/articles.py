@@ -52,6 +52,11 @@ import report_rights
 import deliberation
 import alternatives
 import numbered_items
+import coordination
+import after_approval
+import meeting_terms
+import government_levels
+import commendations
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -190,6 +195,16 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in commendations.KINDS:
+        return commendations
+    if kind in government_levels.KINDS:
+        return government_levels
+    if kind in meeting_terms.KINDS:
+        return meeting_terms
+    if kind in after_approval.KINDS:
+        return after_approval
+    if kind in coordination.KINDS:
+        return coordination
     if kind in numbered_items.KINDS:
         return numbered_items
     if kind in alternatives.KINDS:
@@ -310,7 +325,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items):
+        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'

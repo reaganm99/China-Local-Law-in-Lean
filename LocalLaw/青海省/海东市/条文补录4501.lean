@@ -1,0 +1,25 @@
+import LocalLaw.AfterApproval
+
+/- 分别核实同一事项的报请、机关、有效决定以及批准后的行为。
+列有两项动作时，每一项均须在决定之后，不能只用第一项的日期代替另一项的日期。
+同一时间序号不能据此断定先后。前文和例外、其他程序、实际日期与效力另核。
+自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.AfterApproval
+
+/- 《海东市人民代表大会及其常务委员会立法条例》
+https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2d2f96c63583
+原文节选
+第四十五条（节选）　市人民代表大会及其常务委员会制定的地方性法规需要进一步明确具体含义或者适用依据的，由常务委员会解释，并报省人民代表大会常务委员会批准后实施。
+报批后单项程序核对
+-/
+def check_64a97f9c26ef_45 : Rule := ⟨"市人民代表大会及其常务委员会制定的地方性法规需要进一步明确具体含义或者适用依据的，由常务委员会解释，并", "报", "省人民代表大会常务委员会", .approval, .implement, none⟩
+theorem rule_64a97f9c26ef_45 (e : Evidence) : review check_64a97f9c26ef_45 e = .met ↔ inOrder check_64a97f9c26ef_45 e :=
+  ordered_iff check_64a97f9c26ef_45 e
+example : tests check_64a97f9c26ef_45 =
+    [.met, .pending, .unmet, .pending, .met, .met, .met, .unmet, .unmet, .unmet,
+     .pending, .outside, .pending] := by rfl
+
+end LocalLaw.Supplement

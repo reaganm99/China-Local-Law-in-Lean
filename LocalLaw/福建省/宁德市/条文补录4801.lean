@@ -1,0 +1,27 @@
+import LocalLaw.Commendations
+
+/- 仅核对单位或个人所作贡献等条件以及条文列明的表彰、奖励形式。
+办理机关、评定标准、适用的外部规定、例外和程序均须另行核实。
+顿号并列与合称单独处理，保留“和”与“或者”的区别。
+不判断实际是否获奖，不推定有请求权、具体奖项或金额。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.Commendations
+
+/- 《宁德市畲族文化保护条例》
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128285d996b2c
+原文节选
+第八条（节选）　市、县（市、区）人民政府对畲族文化保护工作做出突出贡献的单位和个人，给予奖励。
+奖励适用对象核对
+-/
+def check_d8a11a7b0d59_8 : Rule :=
+  ⟨"市、县（市、区）人民政府对", "畲族文化保护工作做出突出贡献的", true, true, "，给予", .reward⟩
+theorem rule_d8a11a7b0d59_8 (e : Evidence) :
+    review check_d8a11a7b0d59_8 e = .reward ↔ ready check_d8a11a7b0d59_8 e :=
+  ready_iff check_d8a11a7b0d59_8 e
+example : tests check_d8a11a7b0d59_8 =
+    [.reward, .reward, .pending, .missingAchievement, .pending, .differentBody,
+     .pending, .conditionsUnmet, .pending, .outside, .pending] := by rfl
+
+end LocalLaw.Supplement

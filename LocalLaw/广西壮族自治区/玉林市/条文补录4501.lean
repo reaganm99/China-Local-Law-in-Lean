@@ -1,0 +1,25 @@
+import LocalLaw.AfterApproval
+
+/- 分别核实同一事项的报请、机关、有效决定以及批准后的行为。
+列有两项动作时，每一项均须在决定之后，不能只用第一项的日期代替另一项的日期。
+同一时间序号不能据此断定先后。前文和例外、其他程序、实际日期与效力另核。
+自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.AfterApproval
+
+/- 《玉林市苏烟水库饮用水水源保护条例》
+https://flk.npc.gov.cn/detail?id=ff80818179b2b3250179ca3cdc410eb2
+原文节选
+第二条（节选）　苏烟水库饮用水水源保护区分为一级保护区、二级保护区，具体范围由市人民政府划定，报自治区人民政府批准后公布。
+报批后单项程序核对
+-/
+def check_f9cf6eaa915d_2 : Rule := ⟨"苏烟水库饮用水水源保护区分为一级保护区、二级保护区，具体范围由市人民政府划定，", "报", "自治区人民政府", .approval, .publish, none⟩
+theorem rule_f9cf6eaa915d_2 (e : Evidence) : review check_f9cf6eaa915d_2 e = .met ↔ inOrder check_f9cf6eaa915d_2 e :=
+  ordered_iff check_f9cf6eaa915d_2 e
+example : tests check_f9cf6eaa915d_2 =
+    [.met, .pending, .unmet, .pending, .met, .met, .met, .unmet, .unmet, .unmet,
+     .pending, .outside, .pending] := by rfl
+
+end LocalLaw.Supplement
