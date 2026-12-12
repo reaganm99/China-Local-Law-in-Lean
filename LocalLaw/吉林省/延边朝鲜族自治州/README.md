@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 5 件，含 24 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 5 件，含 26 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,77 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [延边朝鲜族自治州养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054)
+
+索引公布日 2020-12-18，施行日 2021-03-01。
+
+> 第八条　任何单位和个人对于违法养犬行为，有权进行投诉和举报。
+> 城市管理行政执法部门应当向社会公布信箱、电子邮箱和电话等投诉和举报渠道。对接到的投诉和举报，及时登记，并按照职责交由相关部门或者机构处理。相关部门或者机构应当在接到投诉和举报后十个工作日内，将处理情况告知投诉人或者举报人。
+
+[第 8 条 · 第二款处理情况告知 · 查看 Lean 形式化](延边朝鲜族自治州养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款处理情况告知。有关部门或者机构收到违法养犬投诉或者举报后，应当在十个工作日内将处理情况告知投诉人或者举报人。 -/
+def dogComplaintNoticeTimely (notified : Bool) (workingDays : Nat) : Bool :=
+  notified && decide (workingDays ≤ 10)
+
+theorem noticeOnTenthWorkingDay : dogComplaintNoticeTimely true 10 = true := by
+  decide
+
+example : dogComplaintNoticeTimely true 9 = true := by decide
+example : dogComplaintNoticeTimely true 11 = false := by decide
+example : dogComplaintNoticeTimely false 2 = false := by decide
+```
+
+</details>
+
+> 第十九条　禁止携带犬只进入办公楼、学校、医院、体育场馆、博物馆、图书馆，电影院、KTV等文化娱乐场所，候车（机、船）室、餐饮场所、商场、宾馆等场所或者乘坐公共交通工具。
+> 前款规定以外的公园、广场、公厕等其他场所的管理单位或者管理者可以决定其管理场所是否允许携带犬只进入。禁止犬只进入的，应当设置明显的禁入标识。
+
+[第 19 条 · 第二款禁入标识 · 查看 Lean 形式化](延边朝鲜族自治州养犬管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款禁入标识。第一款规定以外的场所，管理单位或者管理者决定禁止携犬进入的，应当设置明显禁入标识。 -/
+def dogBanSignRequired (outsideFirstParagraph managerBansDogs : Bool) : Bool :=
+  outsideFirstParagraph && managerBansDogs
+
+theorem managerBanRequiresSign : dogBanSignRequired true true = true := by
+  decide
+
+example : dogBanSignRequired true true = true := by decide
+example : dogBanSignRequired true false = false := by decide
+example : dogBanSignRequired false true = false := by decide
+```
+
+</details>
+
+> 第三十七条　本条例自2021年3月1日起施行。
+
+[第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20210301 day
+
+theorem boundary : ¬ started 20210228 ∧ started 20210301 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
 
 ### [延边朝鲜族自治州城市管理条例](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190d810d3fd346d)
 
@@ -325,39 +396,14 @@ example : publicityCondition true true false false false true false = false := b
 
 </details>
 
-### [延边朝鲜族自治州养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054)
-
-索引公布日 2020-12-18。
-
-> 第三十七条　本条例自2021年3月1日起施行。
-
-[第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20210301 day
-
-theorem boundary : ¬ started 20210228 ∧ started 20210301 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [延边朝鲜族自治州养犬管理条例](原文/延边朝鲜族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054) | 37 | [8](延边朝鲜族自治州养犬管理条例.lean#L11) · [19](延边朝鲜族自治州养犬管理条例.lean#L27) · [37](施行日期.lean#L1) |
 | [延边朝鲜族自治州城市管理条例](原文/延边朝鲜族自治州城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190d810d3fd346d) | 45 | [6](延边朝鲜族自治州城市管理条例.lean#L11) · [11](延边朝鲜族自治州城市管理条例.lean#L27) · [18](延边朝鲜族自治州城市管理条例.lean#L44) · [25](延边朝鲜族自治州城市管理条例.lean#L59) |
 | [延边朝鲜族自治州安全生产条例](原文/延边朝鲜族自治州安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9) | 48 | [10](延边朝鲜族自治州安全生产条例.lean#L11) · [32](延边朝鲜族自治州安全生产条例.lean#L26) · [34](延边朝鲜族自治州安全生产条例.lean#L43) · [45](延边朝鲜族自治州安全生产条例.lean#L58) |
 | [延边朝鲜族自治州文明行为促进条例](原文/延边朝鲜族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d) | 55 | [15](延边朝鲜族自治州文明行为促进条例.lean#L11) · [16](延边朝鲜族自治州文明行为促进条例.lean#L32) · [45](延边朝鲜族自治州文明行为促进条例.lean#L55) · [47](延边朝鲜族自治州文明行为促进条例.lean#L75) |
-| [延边朝鲜族自治州养犬管理条例](原文/延边朝鲜族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054) | 37 | [37](施行日期.lean#L1) |
 | [延边朝鲜族自治州立法规定](原文/延边朝鲜族自治州立法规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267) | 43 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 15 条 · 数量下限](条文补录101.lean#L13) · [第 26 条 · 条件义务](条文补录401.lean#L15) · [第 27 条 · 主体权利行使](条文补录901.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L28) · [第 34 条 · 比例下限](条文补录101.lean#L25) · [第 36 条 · 期限余量](数值规则.lean#L11) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 40 条 · 过半数](条文补录101.lean#L40) · [第 41 条 · 列举情形之一](条文补录301.lean#L14) · [第 42 条 · 主体许可行为](条文补录901.lean#L25) |

@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **16 件**。其中 14 件合计 **523 条**，2 件条数待核。已开始 14 件，含 49 条规则和 1 条施行日。
+候选 **16 件**。其中 14 件合计 **523 条**，2 件条数待核。已开始 14 件，含 51 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -303,6 +303,85 @@ theorem sign_fine_includes_both_boundaries :
 example : signFineAllowed true true false true 400 := by unfold signFineAllowed; decide
 example : ¬ signFineAllowed true true true false 5001 := by unfold signFineAllowed; decide
 example : ¬ signFineAllowed true false true false 100 := by unfold signFineAllowed; decide
+```
+
+</details>
+
+### [伊犁哈萨克自治州民宿管理与促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ad11c4c6437)
+
+索引公布日 2024-12-31，施行日 2025-02-01。
+
+> 第三条　本条例所称民宿，是指民宿经营者利用当地民居等相关闲置资源开办，经营用客房最高四层且建筑面积不超过800平方米，为消费者提供体验当地自然景观、特色文化与生产生活方式的小型住宿场所。
+
+[第 3 条 · 民宿定义及其经营用客房规模 · 查看 Lean 形式化](伊犁哈萨克自治州民宿管理与促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民宿定义及其经营用客房规模。民宿利用当地民居等相关闲置资源开办，提供体验当地景观、文化与生产生活方式的小型住宿，经营用客房最高四层、建筑面积不超过800平方米。面积以有理数表示。 -/
+def article3Homestay (localIdleResources smallLodging localExperience : Prop)
+    (highestGuestRoomFloor : Nat) (buildingAreaSquareMetres : Rat) : Prop :=
+  localIdleResources ∧ smallLodging ∧ localExperience ∧
+    highestGuestRoomFloor ≤ 4 ∧ buildingAreaSquareMetres ≤ 800
+
+theorem guestRoomFloorLimitIsMandatory
+    (resources small experience : Prop) (floor : Nat) (area : Rat)
+    (aboveLimit : 4 < floor) : ¬ article3Homestay resources small experience floor area :=
+  fun qualifies => Nat.not_le_of_lt aboveLimit qualifies.2.2.2.1
+
+example : article3Homestay True True True 4 800 := by
+  unfold article3Homestay
+  decide
+example : ¬ article3Homestay True True True 4 (801 : Rat) := by
+  unfold article3Homestay
+  decide
+```
+
+</details>
+
+> 第十八条　县级以上人民政府可以对农户和村集体经济组织的乡村民宿产业贷款提供贴息补助。
+> 鼓励金融机构通过创新金融产品、简化贷款审批手续，加大对民宿产业发展的信贷支持。
+
+[第 18 条 · 第一款，乡村民宿产业贷款贴息 · 查看 Lean 形式化](伊犁哈萨克自治州民宿管理与促进条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，乡村民宿产业贷款贴息。县级以上人民政府可以对农户或村集体经济组织的乡村民宿产业贷款提供贴息补助。 -/
+def article18InterestSubsidyApplies
+    (countyLevelOrAbove farmHousehold villageCollective ruralHomestayIndustryLoan : Bool) : Bool :=
+  countyLevelOrAbove && (farmHousehold || villageCollective) && ruralHomestayIndustryLoan
+
+theorem farmHouseholdRuralLoanQualifies (villageCollective : Bool) :
+    article18InterestSubsidyApplies true true villageCollective true = true := by
+  simp [article18InterestSubsidyApplies]
+
+example : article18InterestSubsidyApplies true false true true = true := by decide
+example : article18InterestSubsidyApplies false true false true = false := by decide
+example : article18InterestSubsidyApplies true true false false = false := by decide
+```
+
+</details>
+
+> 第二十六条　本条例自2025年2月1日起施行。
+
+[第 26 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20250201 day
+
+theorem boundary : ¬ started 20250131 ∧ started 20250201 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
 ```
 
 </details>
@@ -680,31 +759,6 @@ example : protectionFundingCompliant true false false true = false := by decide
 
 </details>
 
-### [伊犁哈萨克自治州民宿管理与促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ad11c4c6437)
-
-索引公布日 2024-12-31。
-
-> 第二十六条　本条例自2025年2月1日起施行。
-
-[第 26 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20250201 day
-
-theorem boundary : ¬ started 20250131 ∧ started 20250201 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -717,6 +771,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [伊犁哈萨克自治州全域旅游促进条例](原文/伊犁哈萨克自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cccebae3546b) | 63 | [17](伊犁哈萨克自治州全域旅游促进条例.lean#L11) · [49](伊犁哈萨克自治州全域旅游促进条例.lean#L26) |
 | [伊犁哈萨克自治州各民族交往交流交融促进条例](原文/伊犁哈萨克自治州各民族交往交流交融促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cec8d60225d7e) | 19 | [7](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L11) · [11](伊犁哈萨克自治州各民族交往交流交融促进条例.lean#L34) |
 | [伊犁哈萨克自治州新疆黑蜂遗传资源保护条例](原文/伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181809ca44801809cd0e6e501b6) | 31 | [6](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L11) · [26](伊犁哈萨克自治州新疆黑蜂遗传资源保护条例.lean#L26) |
+| [伊犁哈萨克自治州民宿管理与促进条例](原文/伊犁哈萨克自治州民宿管理与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ad11c4c6437) | 26 | [3](伊犁哈萨克自治州民宿管理与促进条例.lean#L11) · [18](伊犁哈萨克自治州民宿管理与促进条例.lean#L33) · [26](施行日期.lean#L1) |
 | [伊犁哈萨克自治州渔业资源保护条例](原文/伊犁哈萨克自治州渔业资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f8201699a3d47d868ba) | 38 | [8](伊犁哈萨克自治州渔业资源保护条例.lean#L11) · [25](伊犁哈萨克自治州渔业资源保护条例.lean#L29) |
 | [伊犁哈萨克自治州绿化管理条例](原文/伊犁哈萨克自治州绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172fe334a8d206c) | 37 | [16](伊犁哈萨克自治州绿化管理条例.lean#L11) · [26](伊犁哈萨克自治州绿化管理条例.lean#L39) |
 | [伊犁哈萨克自治州野生果林资源保护条例](原文/伊犁哈萨克自治州野生果林资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c13e186383341) | 24 | [12](伊犁哈萨克自治州野生果林资源保护条例.lean#L11) · [14](伊犁哈萨克自治州野生果林资源保护条例.lean#L38) |
@@ -724,6 +779,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [伊犁河谷生态环境保护条例](原文/伊犁河谷生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d3201823348a1131a48) | 58 | [9](伊犁河谷生态环境保护条例.lean#L11) · [54](伊犁河谷生态环境保护条例.lean#L30) |
 | [库鲁斯台草原生态保护条例](原文/库鲁斯台草原生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d85201879e4f5f4c68f3) | 23 | [6](库鲁斯台草原生态保护条例.lean#L11) · [7](库鲁斯台草原生态保护条例.lean#L29) |
 | [伊犁哈萨克自治州人民代表大会议事规则](原文/伊犁哈萨克自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301914bb5fafe7eb3) | 62 | [第 6 条 · 比例下限](条文补录101.lean#L57) · [第 12 条 · 过半数](条文补录101.lean#L70) · [第 17 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 条件许可行为](条文补录901.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L28) · [第 35 条 · 条件许可行为](条文补录901.lean#L25) · [第 40 条 · 数量下限](条文补录101.lean#L83) · [第 46 条 · 条件义务](条文补录401.lean#L41) · [第 52 条 · 条件义务](条文补录401.lean#L54) · [第 54 条 · 主体许可行为](条文补录901.lean#L38) · [第 55 条 · 条件义务](条文补录401.lean#L67) · [第 56 条 · 义务](行为规范001.lean#L12) · [第 60 条 · 过半数](条文补录101.lean#L95) · [第 61 条 · 主体权利行使](条文补录901.lean#L51) |
-| [伊犁哈萨克自治州民宿管理与促进条例](原文/伊犁哈萨克自治州民宿管理与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941ad11c4c6437) | 26 | [26](施行日期.lean#L1) |
 | [吉木乃县萨吾尔山冰川水资源保护区域管理条例](原文/吉木乃县萨吾尔山冰川水资源保护区域管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1d81e5201558) | 待核 | — |
 | [塔城市河流生态保护条例](原文/塔城市河流生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301860c7f0b3c4c99) | 待核 | — |

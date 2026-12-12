@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **232 条**，0 件条数待核。已开始 6 件，含 34 条规则和 1 条施行日。
+候选 **6 件**。其中 6 件合计 **232 条**，0 件条数待核。已开始 6 件，含 36 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -201,7 +201,52 @@ example : coordinationReady 3 true true true true false true = false := by decid
 
 ### [甘孜藏族自治州饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b8fcba0337b)
 
-索引公布日 2025-11-28。
+索引公布日 2025-11-28，施行日 2026-03-11。
+
+> 第五条　自治州、县（市）人民政府负责本行政区域内饮用水水源的保护和管理工作，应当将饮用水水源保护纳入当地国民经济和社会发展规划、国土空间规划和水资源综合规划，并将饮用水水源保护经费纳入本级预算，加大对饮用水水源保护工作的投入，建立健全饮用水水源保护部门联动制度和重大事项会商机制，落实饮用水水源安全监管、检查巡查制度，实行目标责任制和考核评价制度。
+> 乡（镇）人民政府、街道办事处根据各自职责做好本行政区域内饮用水水源保护相关工作。
+
+[第 5 条 · 州、县（市）人民政府的规划与预算义务 · 查看 Lean 形式化](甘孜藏族自治州饮用水水源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州、县（市）人民政府的规划与预算义务。饮用水水源保护应纳入三类规划，保护经费应纳入本级预算。 -/
+def planningBudgetMet (development spatial water budget : Bool) : Bool :=
+  development && spatial && water && budget
+
+theorem planning_without_budget_fails (development spatial water : Bool) :
+    planningBudgetMet development spatial water false = false := by
+  simp [planningBudgetMet]
+
+example : planningBudgetMet true true true true = true := by decide
+example : planningBudgetMet true true false true = false := by decide
+```
+
+</details>
+
+> 第十四条　自治州、县（市）人民政府应当按照权责统一、合理补偿和谁受益、谁补偿的原则，建立健全财政纵向补偿、县（市）间横向补偿和市场机制补偿等饮用水水源地生态保护补偿机制，鼓励探索资金补偿、对口协作、产业转移、人才培训、共建园区、购买生态产品和服务等多元化补偿方式，促进饮用水水源保护区和相关地区的协调发展。
+
+[第 14 条 · 州、县（市）人民政府的生态保护补偿机制 · 查看 Lean 形式化](甘孜藏族自治州饮用水水源保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州、县（市）人民政府的生态保护补偿机制。财政纵向补偿、县（市）间横向补偿和市场机制补偿是条文明列的机制；多元化补偿方式属于鼓励探索事项。 -/
+def listedCompensationMechanisms (fiscalVertical interCounty market : Bool) : Bool :=
+  fiscalVertical && interCounty && market
+
+theorem listed_mechanisms_need_horizontal (vertical market : Bool) :
+    listedCompensationMechanisms vertical false market = false := by
+  simp [listedCompensationMechanisms]
+
+example : listedCompensationMechanisms true true true = true := by decide
+example : listedCompensationMechanisms true false true = false := by decide
+```
+
+</details>
 
 > 第二十九条　本条例自2026年3月11日起施行。
 
@@ -234,5 +279,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [甘孜藏族自治州传统村落保护与利用条例](原文/甘孜藏族自治州传统村落保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da1401837cb43418582f) | 40 | [15](甘孜藏族自治州传统村落保护与利用条例.lean#L11) · [19](甘孜藏族自治州传统村落保护与利用条例.lean#L31) |
 | [甘孜藏族自治州文明行为促进条例](原文/甘孜藏族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ca57ec40405cc) | 34 | [22](甘孜藏族自治州文明行为促进条例.lean#L11) · [31](甘孜藏族自治州文明行为促进条例.lean#L26) |
 | [甘孜藏族自治州森林草原防灭火条例](原文/甘孜藏族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b33f75092454) | 53 | [4](甘孜藏族自治州森林草原防灭火条例.lean#L11) · [5](甘孜藏族自治州森林草原防灭火条例.lean#L27) |
+| [甘孜藏族自治州饮用水水源保护条例](原文/甘孜藏族自治州饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b8fcba0337b) | 29 | [5](甘孜藏族自治州饮用水水源保护条例.lean#L11) · [14](甘孜藏族自治州饮用水水源保护条例.lean#L27) · [29](施行日期.lean#L1) |
 | [甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定](原文/甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0173503d56c04cd7) | 28 | [第 3 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 4 条 · 分项义务](条文补录301.lean#L36) · [第 9 条 · 全部条件](条文补录001.lean#L30) · [第 11 条 · 禁止行为](条文补录001.lean#L49) · [第 13 条 · 编制文件](条文补录1601.lean#L12) · [第 14 条 · 条件义务](条文补录401.lean#L80) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 20 条 · 主体许可行为](条文补录901.lean#L38) · [第 23 条 · 罚款区间](数值规则.lean#L11) |
-| [甘孜藏族自治州饮用水水源保护条例](原文/甘孜藏族自治州饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b8fcba0337b) | 29 | [29](施行日期.lean#L1) |

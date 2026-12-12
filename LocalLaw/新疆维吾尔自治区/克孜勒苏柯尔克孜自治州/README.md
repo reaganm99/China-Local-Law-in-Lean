@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 10 件，含 48 条规则和 2 条施行日。
+候选 **10 件**。其中 10 件合计 **330 条**，0 件条数待核。已开始 10 件，含 50 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -326,6 +326,91 @@ example : annualReportingComplies true true false true true true = false := by d
 
 </details>
 
+### [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c)
+
+索引公布日 2026-06-10，施行日 2026-07-01。
+
+> 第八条　用人单位应当按照国家和自治区相关法律、法规的规定以及合同约定，按时足额支付农民工工资。
+> 用人单位与农民工依法解除或者终止劳动关系的，应当在解除或者终止劳动关系时一次性付清农民工工资。
+
+[第 8 条 · 依法解除或终止农民工劳动关系时的工资结清 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法解除或终止农民工劳动关系时的工资结清。劳动关系依法解除或终止时，用人单位应当一次性付清农民工工资。 -/
+inductive EmploymentEnd where
+  | lawfulRescission | lawfulTermination
+  | other
+
+def finalWageRequirementMet (event : EmploymentEnd)
+    (paidAtEnd paidInOnePayment paidInFull : Bool) : Bool :=
+  match event with
+  | .lawfulRescission | .lawfulTermination =>
+    paidAtEnd && paidInOnePayment && paidInFull
+  | .other => true
+
+theorem lateSettlementFails :
+    finalWageRequirementMet .lawfulTermination false true true = false := rfl
+
+example : finalWageRequirementMet .lawfulRescission true true true = true := rfl
+example : finalWageRequirementMet .lawfulRescission true false true = false := rfl
+example : finalWageRequirementMet .lawfulTermination true true false = false := rfl
+```
+
+</details>
+
+> 第十二条　自治州、县（市）人民政府应当建立健全农民工工资保障应急周转金制度。
+> 用人单位一时难以支付拖欠的农民工工资或者欠薪逃匿的，自治州、县（市）人民政府及时动用应急周转金，先行垫付部分工资或者基本生活费，帮助解决被拖欠工资农民工的临时生活困难。
+> 对已经垫付的应急周转金，自治州、县（市）人民政府应当依法向拖欠农民工工资的用人单位进行追偿。
+
+[第 12 条 · 农民工欠薪应急周转金的先行垫付和追偿 · 查看 Lean 形式化](克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农民工欠薪应急周转金的先行垫付和追偿。欠薪暂时难以支付或欠薪逃匿时，政府及时动用周转金先行垫付部分工资或基本生活费。对已垫付的周转金依法向欠薪用人单位追偿。 -/
+def wageAdvanceRequired (wagesOverdue temporarilyUnable employerAbsconded : Bool) : Bool :=
+  wagesOverdue && (temporarilyUnable || employerAbsconded)
+
+def recoveryRequired (wagesOverdue advancePaid : Bool) : Bool :=
+  wagesOverdue && advancePaid
+
+theorem abscondingTriggersAdvance (temporarilyUnable : Bool) :
+    wageAdvanceRequired true temporarilyUnable true = true := by
+  cases temporarilyUnable <;> rfl
+
+example : wageAdvanceRequired true true false = true := rfl
+example : wageAdvanceRequired true false false = false := rfl
+example : recoveryRequired true true = true := rfl
+example : recoveryRequired true false = false := rfl
+```
+
+</details>
+
+> 第十七条　本条例自2026年7月1日起施行。
+
+[第 17 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260701 day
+
+theorem boundary : ¬ started 20260630 ∧ started 20260701 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd7d03c602904)
 
 索引公布日 2023-12-26，施行日 2023-12-26。
@@ -444,31 +529,6 @@ example : ¬ cateringPlanCompliant true true false true := by
 
 </details>
 
-### [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c)
-
-索引公布日 2026-06-10。
-
-> 第十七条　本条例自2026年7月1日起施行。
-
-[第 17 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260701 day
-
-theorem boundary : ¬ started 20260630 ∧ started 20260701 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -481,7 +541,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例](原文/克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc9b68d54c7e) | 21 | [13](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L11) · [14](克孜勒苏柯尔克孜自治州城市机动车停车场建设管理条例.lean#L41) |
 | [克孜勒苏柯尔克孜自治州燃气管理条例](原文/克孜勒苏柯尔克孜自治州燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fae908621e) | 23 | [7](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L11) · [20](克孜勒苏柯尔克孜自治州燃气管理条例.lean#L33) |
 | [克孜勒苏柯尔克孜自治州绿色矿山建设促进条例](原文/克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bc99f0256f05) | 26 | [8](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L11) · [13](克孜勒苏柯尔克孜自治州绿色矿山建设促进条例.lean#L27) |
+| [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](原文/克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c) | 17 | [8](克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.lean#L11) · [12](克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.lean#L35) · [17](施行日期.lean#L1) |
 | [克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例](原文/克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd7d03c602904) | 21 | [12](克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.lean#L11) · [18](克孜勒苏柯尔克孜自治州阿图什无花果产业高质量发展促进条例.lean#L27) |
 | [克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定](原文/克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019402418b392069) | 11 | [3](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L11) · [4](克孜勒苏柯尔克孜自治州餐饮服务业环境污染防治规定.lean#L34) |
 | [克孜勒苏柯尔克孜自治州人民代表大会议事规则](原文/克孜勒苏柯尔克孜自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196d256f30e25c5) | 63 | [第 5 条 · 比例下限](条文补录101.lean#L26) · [第 10 条 · 过半数](条文补录101.lean#L40) · [第 12 条 · 过半数](条文补录101.lean#L54) · [第 14 条 · 过半数](条文补录101.lean#L82) · [第 18 条 · 阶段义务](条文补录501.lean#L28) · [第 19 条 · 分句条件义务](条文补录601.lean#L27) · [第 20 条 · 条件许可行为](条文补录901.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 数量上限](条文补录101.lean#L101) · [第 38 条 · 主体许可行为](条文补录901.lean#L51) · [第 40 条 · 阶段义务](条文补录501.lean#L41) · [第 44 条 · 条件义务](条文补录401.lean#L54) · [第 49 条 · 条件义务](条文补录401.lean#L67) · [第 51 条 · 主体许可行为](条文补录901.lean#L64) · [第 52 条 · 条件义务](条文补录401.lean#L80) · [第 53 条 · 义务](行为规范001.lean#L19) · [第 57 条 · 过半数](条文补录101.lean#L114) · [第 60 条 · 及时办理](条文补录1201.lean#L26) · [第 63 条 · 施行日](条文补录001.lean#L82) |
-| [克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例](原文/克孜勒苏柯尔克孜自治州防范和治理拖欠中小企业款项和农民工工资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12cdb7019f3aa108f1424c) | 17 | [17](施行日期.lean#L1) |

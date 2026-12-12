@@ -2,7 +2,7 @@
 
 [返回青海省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **3 件**。其中 3 件合计 **155 条**，0 件条数待核。已开始 3 件，含 17 条规则和 1 条施行日。
+候选 **3 件**。其中 3 件合计 **155 条**，0 件条数待核。已开始 3 件，含 19 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -62,7 +62,53 @@ example : ¬ meetsBudgetAndFundDuties true false := by unfold meetsBudgetAndFund
 
 ### [果洛藏族自治州全域无垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a04797309208ee)
 
-索引公布日 2026-08-20。
+索引公布日 2026-08-20，施行日 2026-09-01。
+
+> 第七条　县住房和城乡建设主管部门应当会同有关部门，依据国民经济和社会发展规划、国土空间总体规划等，结合城镇社会经济发展现状和环保产业布局，制定城乡生活垃圾治理规划，统筹安排城乡生活垃圾收集、处置设施的布局、用地和规模，报县人民政府批准后实施，并向社会公布。县人民政府批准前应当征求相关单位、社会公众等的意见建议。
+> 任何单位、组织和个人不得擅自变更规划或者占用、改变规划土地用途。
+
+[第 7 条 · 县级城乡生活垃圾治理规划审批程序 · 查看 Lean 形式化](果洛藏族自治州全域无垃圾管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级城乡生活垃圾治理规划审批程序。县人民政府批准前应征求相关单位和社会公众等意见，规划经批准后实施并向社会公布。 -/
+def planProcedureComplete (consultedBeforeApproval countyApproved published : Bool) : Bool :=
+  consultedBeforeApproval && countyApproved && published
+
+theorem county_approval_without_publication_is_incomplete (consultedBeforeApproval : Bool) :
+    planProcedureComplete consultedBeforeApproval true false = false := by
+  simp [planProcedureComplete]
+
+example : planProcedureComplete true true true = true := rfl
+example : planProcedureComplete false true true = false := rfl
+```
+
+</details>
+
+> 第二十五条　州、县人民政府应当向社会公布举报和投诉电话、信箱和电子邮件地址，依法处理有关生活垃圾管理方面的举报和投诉。
+> 举报违反生活垃圾管理行为，查证属实的，对举报人给予奖励。具体办法由各县人民政府制定并向社会公布。
+
+[第 25 条 · 查实生活垃圾管理违法举报的奖励 · 查看 Lean 形式化](果洛藏族自治州全域无垃圾管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 查实生活垃圾管理违法举报的奖励。对举报违反生活垃圾管理行为且查证属实的举报人给予奖励，具体办法由各县人民政府制定并公布。 -/
+def reportTriggersReward (reportsWasteManagementViolation verified : Bool) : Bool :=
+  reportsWasteManagementViolation && verified
+
+theorem unverified_report_does_not_trigger_reward (reportsWasteManagementViolation : Bool) :
+    reportTriggersReward reportsWasteManagementViolation false = false := by
+  simp [reportTriggersReward]
+
+example : reportTriggersReward true true = true := rfl
+example : reportTriggersReward false true = false := rfl
+```
+
+</details>
 
 > 第三十七条　本条例自2026年9月1日起施行。
 
@@ -92,5 +138,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [果洛藏族自治州促进藏医药发展条例](原文/果洛藏族自治州促进藏医药发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192703f13063a2f) | 50 | [4](果洛藏族自治州促进藏医药发展条例.lean#L11) · [43](果洛藏族自治州促进藏医药发展条例.lean#L27) |
+| [果洛藏族自治州全域无垃圾管理条例](原文/果洛藏族自治州全域无垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a04797309208ee) | 37 | [7](果洛藏族自治州全域无垃圾管理条例.lean#L11) · [25](果洛藏族自治州全域无垃圾管理条例.lean#L27) · [37](施行日期.lean#L1) |
 | [果洛藏族自治州人民代表大会及其常务委员会立法条例](原文/果洛藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f2d4945bc42c6) | 68 | [第 21 条 · 条件义务](条文补录401.lean#L15) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 29 条 · 过半数](条文补录101.lean#L13) · [第 33 条 · 条件许可行为](条文补录901.lean#L12) · [第 34 条 · 条件义务](条文补录401.lean#L28) · [第 40 条 · 条件许可行为](条文补录901.lean#L25) · [第 42 条 · 条件义务](条文补录401.lean#L41) · [第 46 条 · 过半数](条文补录101.lean#L26) · [第 51 条 · 分句条件义务](条文补录601.lean#L14) · [第 53 条 · 过半数](条文补录101.lean#L41) · [第 58 条 · 期限余量](数值规则.lean#L11) · [第 59 条 · 日数余量](条文补录001.lean#L14) · [第 60 条 · 条件义务](条文补录401.lean#L54) · [第 65 条 · 义务](行为规范001.lean#L12) · [第 67 条 · 义务](行为规范001.lean#L16) |
-| [果洛藏族自治州全域无垃圾管理条例](原文/果洛藏族自治州全域无垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a04797309208ee) | 37 | [37](施行日期.lean#L1) |

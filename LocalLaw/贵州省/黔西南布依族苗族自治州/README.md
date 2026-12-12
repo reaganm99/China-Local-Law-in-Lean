@@ -2,7 +2,7 @@
 
 [返回贵州省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **171 条**，0 件条数待核。已开始 6 件，含 22 条规则和 1 条施行日。
+候选 **6 件**。其中 6 件合计 **171 条**，0 件条数待核。已开始 6 件，含 24 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -177,6 +177,84 @@ example : ¬ routedApplicationCompliant false none 0 4 false true true true := b
 
 </details>
 
+### [黔西南布依族苗族自治州反餐饮浪费条例](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd401990985a72a5500)
+
+索引公布日 2025-08-18，施行日 2025-10-01。
+
+> 第十七条　违反本条例第八条第一款第三项规定，餐饮服务经营者未主动对消费者进行防止食品浪费提示提醒的，由市场监督管理部门或者县级以上人民政府指定的部门责令改正，给予警告。
+> 违反本条例第八条第二款规定，餐饮服务经营者诱导、误导消费者超量点餐造成明显浪费的，由市场监督管理部门或者县级以上人民政府指定的部门责令改正，给予警告；拒不改正的，处一千元以上一万元以下罚款。
+
+[第 17 条 · 第二款 · 查看 Lean 形式化](黔西南布依族苗族自治州反餐饮浪费条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。经营者诱导或误导消费者超量点餐并造成明显浪费时责令改正、给予警告；拒不改正时另处罚款。 -/
+def article17Fine (induced misled excessive obviousWaste refused : Bool) (yuan : Nat) : Prop :=
+  (induced || misled) = true ∧ excessive = true ∧ obviousWaste = true ∧
+    refused = true ∧ 1000 ≤ yuan ∧ yuan ≤ 10000
+
+theorem article17FineEndpoints (induced misled : Bool) (h : (induced || misled) = true) :
+    article17Fine induced misled true true true 1000 ∧
+    article17Fine induced misled true true true 10000 := by
+  exact ⟨⟨h, rfl, rfl, rfl, by decide, by decide⟩,
+    ⟨h, rfl, rfl, rfl, by decide, by decide⟩⟩
+
+example : article17Fine false true true true true 5000 := by
+  unfold article17Fine
+  decide
+
+example : ¬ article17Fine true false true true false 5000 := by
+  unfold article17Fine
+  decide
+```
+
+</details>
+
+> 第十八条　违反本条例第十条规定，设有食堂的单位未制定或者未实施防止食品浪费措施的，由县级以上人民政府指定的部门责令改正，给予警告。
+
+[第 18 条 · 全文 · 查看 Lean 形式化](黔西南布依族苗族自治州反餐饮浪费条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全文。设有食堂的单位未制定或未实施防浪费措施，由指定部门责令改正并给予警告。 -/
+def article18CorrectionAndWarning (hasCanteen formulated implemented : Bool) : Bool :=
+  hasCanteen && (!formulated || !implemented)
+
+theorem article18FailureToImplement (formulated : Bool) :
+    article18CorrectionAndWarning true formulated false = true := by
+  cases formulated <;> rfl
+
+example : article18CorrectionAndWarning true false true = true := rfl
+example : article18CorrectionAndWarning true true true = false := rfl
+```
+
+</details>
+
+> 第二十一条　本条例自2025年10月1日起施行。
+
+[第 21 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20251001 day
+
+theorem boundary : ¬ started 20250930 ∧ started 20251001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [黔西南布依族苗族自治州古茶树资源保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282193a8635e)
 
 索引公布日 2017-10-13，施行日 2017-12-01。
@@ -273,31 +351,6 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
-### [黔西南布依族苗族自治州反餐饮浪费条例](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd401990985a72a5500)
-
-索引公布日 2025-08-18。
-
-> 第二十一条　本条例自2025年10月1日起施行。
-
-[第 21 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20251001 day
-
-theorem boundary : ¬ started 20250930 ∧ started 20251001 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -307,6 +360,6 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [黔西南布依族苗族自治州万峰湖保护条例](原文/黔西南布依族苗族自治州万峰湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06648e098173a) | 24 | [3](黔西南布依族苗族自治州万峰湖保护条例.lean#L11) · [7](黔西南布依族苗族自治州万峰湖保护条例.lean#L26) |
 | [黔西南布依族苗族自治州人民防空工程维护管理条例](原文/黔西南布依族苗族自治州人民防空工程维护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cf13eba7a047d) | 18 | [7](黔西南布依族苗族自治州人民防空工程维护管理条例.lean#L11) · [15](黔西南布依族苗族自治州人民防空工程维护管理条例.lean#L26) |
 | [黔西南布依族苗族自治州农民工人身损害救助服务条例](原文/黔西南布依族苗族自治州农民工人身损害救助服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193bf345a8a13f0) | 25 | [7](黔西南布依族苗族自治州农民工人身损害救助服务条例.lean#L11) · [8](黔西南布依族苗族自治州农民工人身损害救助服务条例.lean#L37) |
+| [黔西南布依族苗族自治州反餐饮浪费条例](原文/黔西南布依族苗族自治州反餐饮浪费条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd401990985a72a5500) | 21 | [17](黔西南布依族苗族自治州反餐饮浪费条例.lean#L11) · [18](黔西南布依族苗族自治州反餐饮浪费条例.lean#L35) · [21](施行日期.lean#L1) |
 | [黔西南布依族苗族自治州古茶树资源保护条例](原文/黔西南布依族苗族自治州古茶树资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282193a8635e) | 26 | [10](黔西南布依族苗族自治州古茶树资源保护条例.lean#L11) · [11](黔西南布依族苗族自治州古茶树资源保护条例.lean#L32) |
 | [黔西南布依族苗族自治州立法条例](原文/黔西南布依族苗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f7e66e060dd) | 57 | [第 7 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 24 条 · 条件许可行为](条文补录901.lean#L12) · [25](黔西南布依族苗族自治州立法条例.lean#L13) · [第 26 条 · 分句条件义务](条文补录601.lean#L14) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 过半数](条文补录101.lean#L26) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L27) · [第 43 条 · 主体许可行为](条文补录901.lean#L25) · [第 44 条 · 过半数](条文补录101.lean#L42) · [第 51 条 · 日数余量](条文补录001.lean#L43) · [第 53 条 · 日数余量](条文补录001.lean#L56) |
-| [黔西南布依族苗族自治州反餐饮浪费条例](原文/黔西南布依族苗族自治州反餐饮浪费条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd401990985a72a5500) | 21 | [21](施行日期.lean#L1) |

@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **437 条**，0 件条数待核。已开始 12 件，含 59 条规则和 3 条施行日。
+候选 **12 件**。其中 12 件合计 **437 条**，0 件条数待核。已开始 12 件，含 61 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -417,6 +417,87 @@ example : Art33BusinessCompliance true true false true = false := by decide
 
 </details>
 
+### [博尔塔拉蒙古自治州达勒特古城遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f)
+
+索引公布日 2026-10-19，施行日 2026-11-01。
+
+> 第四条　自治州人民政府应当加强对古城遗址保护工作的统筹规划，协调解决古城遗址保护、管理、文化传承和利用工作中的重大事项、重大问题。
+> 博乐市人民政府应当将古城遗址保护事业纳入国民经济和社会发展规划，将古城遗址保护所需经费列入本级财政预算，完善古城遗址保护机制，协调解决与古城遗址保护有关的问题。
+> 达勒特镇人民政府按照职责做好古城遗址保护相关工作。古城遗址所在地村民委员会协助做好古城遗址保护工作。
+
+[第 4 条 · 博乐市人民政府的规划和预算义务 · 查看 Lean 形式化](博尔塔拉蒙古自治州达勒特古城遗址保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 博乐市人民政府的规划和预算义务。博乐市人民政府应将保护事业纳入国民经济和社会发展规划，并将保护所需经费纳入本级财政预算。 -/
+def followsPlanningAndBudgetRule (inDevelopmentPlan inCityBudget : Bool) : Bool :=
+  inDevelopmentPlan && inCityBudget
+
+theorem planningAndBudgetAreBothRequired (inDevelopmentPlan inCityBudget : Bool) :
+    followsPlanningAndBudgetRule inDevelopmentPlan inCityBudget = true ↔
+      inDevelopmentPlan = true ∧ inCityBudget = true := by
+  cases inDevelopmentPlan <;> cases inCityBudget <;> decide
+
+example : followsPlanningAndBudgetRule true true = true := by decide
+example : followsPlanningAndBudgetRule true false = false := by decide
+```
+
+</details>
+
+> 第十九条　博乐市人民政府应当统筹协调古城遗址保护与群众生产生活需要，建设完善基础设施和公共服务设施。因古城遗址保护需要，实施土地征收、征用的，应当依照土地管理法律、法规规定的权限和程序办理。
+> 博乐市人民政府应当建立古城遗址保护补偿机制，因古城遗址保护对单位和个人合法权益造成损失的，依法给予补偿。
+
+[第 19 条 · 古城遗址保护造成合法权益损失的补偿 · 查看 Lean 形式化](博尔塔拉蒙古自治州达勒特古城遗址保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 古城遗址保护造成合法权益损失的补偿。因古城遗址保护造成单位或个人合法权益损失的，依法给予补偿。 -/
+inductive Claimant where
+  | organization
+  | individual
+  | other
+
+def compensationTriggered (claimant : Claimant) (lossOfLawfulInterest causedByProtection : Bool) : Bool :=
+  match claimant with
+  | .organization | .individual => lossOfLawfulInterest && causedByProtection
+  | .other => false
+
+theorem protectionLossTriggersCompensation (claimant : Claimant)
+    (eligible : claimant = .organization ∨ claimant = .individual) :
+    compensationTriggered claimant true true = true := by
+  rcases eligible with h | h <;> rw [h] <;> rfl
+
+example : compensationTriggered .organization true true = true := by decide
+example : compensationTriggered .individual true false = false := by decide
+```
+
+</details>
+
+> 第三十一条　本条例自2026年11月1日起施行。
+
+[第 31 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261101 day
+
+theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [博尔塔拉蒙古自治州阿拉山口综合保税区管理条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe8da06244)
 
 索引公布日 2025-11-07，施行日 2026-01-01。
@@ -473,31 +554,6 @@ example : ¬ individualTalentPolicy False True True True := by
 
 </details>
 
-### [博尔塔拉蒙古自治州达勒特古城遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f)
-
-索引公布日 2026-10-19。
-
-> 第三十一条　本条例自2026年11月1日起施行。
-
-[第 31 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261101 day
-
-theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -512,7 +568,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [博尔塔拉蒙古自治州康养旅游促进条例](原文/博尔塔拉蒙古自治州康养旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019541949b2c7480) | 28 | [8](博尔塔拉蒙古自治州康养旅游促进条例.lean#L11) · [9](博尔塔拉蒙古自治州康养旅游促进条例.lean#L26) |
 | [博尔塔拉蒙古自治州精河枸杞产业促进条例](原文/博尔塔拉蒙古自治州精河枸杞产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301861150f7de6af6) | 46 | [8](博尔塔拉蒙古自治州精河枸杞产业促进条例.lean#L11) · [36](博尔塔拉蒙古自治州精河枸杞产业促进条例.lean#L28) |
 | [博尔塔拉蒙古自治州赛里木湖保护条例](原文/博尔塔拉蒙古自治州赛里木湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc6d79fe212d) | 41 | [10](博尔塔拉蒙古自治州赛里木湖保护条例.lean#L11) · [33](博尔塔拉蒙古自治州赛里木湖保护条例.lean#L32) |
+| [博尔塔拉蒙古自治州达勒特古城遗址保护条例](原文/博尔塔拉蒙古自治州达勒特古城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f) | 31 | [4](博尔塔拉蒙古自治州达勒特古城遗址保护条例.lean#L11) · [19](博尔塔拉蒙古自治州达勒特古城遗址保护条例.lean#L29) · [31](施行日期.lean#L1) |
 | [博尔塔拉蒙古自治州阿拉山口综合保税区管理条例](原文/博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe8da06244) | 30 | [8](博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.lean#L11) · [22](博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.lean#L29) |
 | [博尔塔拉蒙古自治州文明行为促进条例](原文/博尔塔拉蒙古自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd405e5060806) | 40 | [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 6 条 · 村居委员会职责](条文补录701.lean#L27) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 8 条 · 义务](行为规范001.lean#L23) · [第 9 条 · 义务](行为规范001.lean#L27) · [第 21 条 · 周期办理](条文补录1201.lean#L13) · [第 22 条 · 依指定依据办理](条文补录1201.lean#L26) · [第 23 条 · 义务](行为规范001.lean#L31) · [第 24 条 · 义务](行为规范001.lean#L35) · [第 25 条 · 义务](行为规范001.lean#L39) · [第 26 条 · 义务](行为规范001.lean#L43) · [第 27 条 · 义务](行为规范001.lean#L47) · [第 28 条 · 义务](行为规范001.lean#L51) · [第 29 条 · 义务](行为规范001.lean#L55) · [第 30 条 · 义务](行为规范001.lean#L59) · [第 31 条 · 义务](行为规范001.lean#L63) · [第 32 条 · 义务](行为规范001.lean#L67) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 35 条 · 并列义务](条文补录401.lean#L54) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 40 条 · 施行日](条文补录001.lean#L27) |
 | [博尔塔拉蒙古自治州语言文字工作管理条例](原文/博尔塔拉蒙古自治州语言文字工作管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ea482865b6d39) | 28 | [第 4 条 · 义务](行为规范001.lean#L74) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L78) · [第 10 条 · 加强工作](条文补录1701.lean#L12) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 25 条 · 罚款区间](数值规则.lean#L11) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 28 条 · 施行日](条文补录001.lean#L40) |
-| [博尔塔拉蒙古自治州达勒特古城遗址保护条例](原文/博尔塔拉蒙古自治州达勒特古城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f) | 31 | [31](施行日期.lean#L1) |

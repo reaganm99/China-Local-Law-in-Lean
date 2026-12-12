@@ -2,7 +2,7 @@
 
 [返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 17 件，含 43 条规则和 2 条施行日。
+候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 17 件，含 45 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -573,6 +573,80 @@ example : complaintHandlingSatisfied true true false = false := by decide
 
 </details>
 
+### [湘西土家族苗族自治州物业管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c)
+
+索引公布日 2026-01-29，施行日 2026-03-01。
+
+> 第四条　有下列情形之一的，街道办事处、乡镇人民政府应当组建物业管理委员会：
+> （一）暂不具备召开业主大会条件的；
+> （二）具备成立业主大会条件，但是确有困难未成立的；
+> （三）业主大会未能选举产生业主委员会的；
+> （四）业主委员会不能正常履职的。
+> 物业管理委员会作为临时机构，由居（村）民委员会、业主代表组成，负责组织业主共同决定物业管理事项，推动召开业主大会、选举产生业主委员会，物业管理委员会自业主委员会产生之日起解散。
+
+[第 4 条 · 临时物业管理委员会 · 查看 Lean 形式化](湘西土家族苗族自治州物业管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时物业管理委员会。四种情形任一触发组建义务 -/
+def mustFormPropertyCommittee (cannotConvene eligibleButBlocked electionFailed cannotPerform : Bool) : Bool :=
+  cannotConvene || eligibleButBlocked || electionFailed || cannotPerform
+
+theorem formation_when_meeting_unavailable (blocked failed impaired : Bool) :
+    mustFormPropertyCommittee true blocked failed impaired = true := by
+  rfl
+
+example : mustFormPropertyCommittee false false true false = true := by decide
+example : mustFormPropertyCommittee false false false false = false := by decide
+```
+
+</details>
+
+> 第十三条　业主应当履行按照约定支付物业服务费义务，业主违反约定逾期未支付物业服务费的，物业服务企业可以催告其在合理期限内支付；合理期限届满仍不支付的，物业服务企业可以提起诉讼或者申请仲裁。
+
+[第 13 条 · 物业服务费争议 · 查看 Lean 形式化](湘西土家族苗族自治州物业管理若干规定.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 物业服务费争议。催告给予合理期限，期限届满仍未支付可诉讼或仲裁 -/
+def mayLitigateOrArbitrate (overdueUnderAgreement reasonablePeriodExpired stillUnpaid : Bool) : Bool :=
+  overdueUnderAgreement && reasonablePeriodExpired && stillUnpaid
+
+theorem remedies_require_expired_payment_period (overdue unpaid : Bool) :
+    mayLitigateOrArbitrate overdue false unpaid = false := by
+  cases overdue <;> rfl
+
+example : mayLitigateOrArbitrate true true true = true := by decide
+example : mayLitigateOrArbitrate true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　本规定自2026年3月1日起施行。
+
+[第 21 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260301 day
+
+theorem boundary : ¬ started 20260228 ∧ started 20260301 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [湘西土家族苗族自治州生物多样性保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77fd4c5261a)
 
 索引公布日 2020-08-07，施行日 2020-10-01。
@@ -950,31 +1024,6 @@ example : (awardDuties (some .otherOrganization) false true).rewardReport = fals
 
 </details>
 
-### [湘西土家族苗族自治州物业管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c)
-
-索引公布日 2026-01-29。
-
-> 第二十一条　本规定自2026年3月1日起施行。
-
-[第 21 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260301 day
-
-theorem boundary : ¬ started 20260228 ∧ started 20260301 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -990,6 +1039,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [湘西土家族苗族自治州气象灾害防御条例](原文/湘西土家族苗族自治州气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef) | 35 | [14](湘西土家族苗族自治州气象灾害防御条例.lean#L11) · [32](湘西土家族苗族自治州气象灾害防御条例.lean#L28) |
 | [湘西土家族苗族自治州浦市历史文化名镇保护管理条例](原文/湘西土家族苗族自治州浦市历史文化名镇保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01685b12284f0ff8) | 35 | [17](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L11) · [19](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L45) |
 | [湘西土家族苗族自治州爱国卫生工作若干规定](原文/湘西土家族苗族自治州爱国卫生工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b71eebed2812) | 13 | [5](湘西土家族苗族自治州爱国卫生工作若干规定.lean#L11) · [11](湘西土家族苗族自治州爱国卫生工作若干规定.lean#L27) |
+| [湘西土家族苗族自治州物业管理若干规定](原文/湘西土家族苗族自治州物业管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c) | 21 | [4](湘西土家族苗族自治州物业管理若干规定.lean#L11) · [13](湘西土家族苗族自治州物业管理若干规定.lean#L31) · [21](施行日期.lean#L1) |
 | [湘西土家族苗族自治州生物多样性保护条例](原文/湘西土家族苗族自治州生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77fd4c5261a) | 27 | [7](湘西土家族苗族自治州生物多样性保护条例.lean#L11) · [19](湘西土家族苗族自治州生物多样性保护条例.lean#L26) |
 | [湘西土家族苗族自治州白云山国家级自然保护区条例](原文/湘西土家族苗族自治州白云山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb018634297cba1235) | 23 | [14](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L11) · [15](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L27) |
 | [湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例](原文/湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019a96211437452f) | 17 | [4](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L11) · [7](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L27) |
@@ -997,4 +1047,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [湘西土家族苗族自治州边城历史文化名镇保护条例](原文/湘西土家族苗族自治州边城历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9) | 31 | [10](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L11) · [17](湘西土家族苗族自治州边城历史文化名镇保护条例.lean#L33) |
 | [湘西土家族苗族自治州野外用火管理若干规定](原文/湘西土家族苗族自治州野外用火管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449d3ef041060) | 11 | [8](湘西土家族苗族自治州野外用火管理若干规定.lean#L11) · [9](湘西土家族苗族自治州野外用火管理若干规定.lean#L49) |
 | [湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例](原文/湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77b323c25f3) | 51 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 28 条 · 数量下限](条文补录101.lean#L26) · [第 32 条 · 过半数](条文补录101.lean#L37) · [第 34 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 日数余量](条文补录001.lean#L14) · [第 38 条 · 日数余量](条文补录001.lean#L29) · [第 39 条 · 编制文件](条文补录1601.lean#L12) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 49 条 · 主体许可行为](条文补录901.lean#L12) · [第 51 条 · 施行日](条文补录001.lean#L42) |
-| [湘西土家族苗族自治州物业管理若干规定](原文/湘西土家族苗族自治州物业管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c) | 21 | [21](施行日期.lean#L1) |

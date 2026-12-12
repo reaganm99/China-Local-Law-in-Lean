@@ -2,7 +2,7 @@
 
 [返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **8 件**。其中 8 件合计 **347 条**，0 件条数待核。已开始 8 件，含 26 条规则和 1 条施行日。
+候选 **8 件**。其中 8 件合计 **347 条**，0 件条数待核。已开始 8 件，含 28 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -332,7 +332,56 @@ example : reportsToStandingCommittee false true true = false := rfl
 
 ### [甘南藏族自治州黄河文化保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9a7507a2ed5)
 
-索引公布日 2026-10-14。
+索引公布日 2026-10-14，施行日 2026-12-01。
+
+> 第四十六条　自治州、县（市）人民政府有关部门编制的相关规划中涉及黄河文化保护用地布局与空间管控的内容，应当纳入国土空间详细规划，并依法向社会公布。
+> 经规划确定的黄河文化保护建设用地，未经法定程序，不得改变用途。
+
+[第 46 条 · 第二款建设用地用途 · 查看 Lean 形式化](甘南藏族自治州黄河文化保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款建设用地用途。经规划确定的黄河文化保护建设用地，未经法定程序不得改变用途。 -/
+def culturalLandUseChangeProhibited (designatedByPlan lawfulProcedure : Bool) : Bool :=
+  designatedByPlan && !lawfulProcedure
+
+theorem plannedLandChangeWithoutProcedure :
+    culturalLandUseChangeProhibited true false = true := by
+  decide
+
+example : culturalLandUseChangeProhibited true false = true := by decide
+example : culturalLandUseChangeProhibited true true = false := by decide
+example : culturalLandUseChangeProhibited false false = false := by decide
+```
+
+</details>
+
+> 第四十九条　公民、法人和其他组织通过公益性社会团体或者县级以上人民政府及其有关部门捐赠财产用于黄河文化保护传承弘扬的，依法享受税收优惠。捐赠人对捐赠的黄河文化设施可以依法留名纪念。
+
+[第 49 条 · 第一句捐赠税收优惠 · 查看 Lean 形式化](甘南藏族自治州黄河文化保护条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一句捐赠税收优惠。公民、法人和其他组织通过规定渠道捐赠财产用于黄河文化保护传承弘扬的，依法享受税收优惠。 -/
+def culturalDonationMeetsArticleConditions
+    (throughPublicInterestBody throughCountyOrHigherGovernmentOrDepartment culturalPurpose : Bool) : Bool :=
+  (throughPublicInterestBody || throughCountyOrHigherGovernmentOrDepartment) && culturalPurpose
+
+theorem publicInterestDonationMeetsArticleConditions
+    (throughGovernment : Bool) :
+    culturalDonationMeetsArticleConditions true throughGovernment true = true := by
+  cases throughGovernment <;> decide
+
+example : culturalDonationMeetsArticleConditions false true true = true := by decide
+example : culturalDonationMeetsArticleConditions false false true = false := by decide
+example : culturalDonationMeetsArticleConditions true false false = false := by decide
+```
+
+</details>
 
 > 第五十五条　本条例自2026年12月1日起施行。
 
@@ -367,5 +416,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [甘南藏族自治州城镇供热用热条例](原文/甘南藏族自治州城镇供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017bde2a5212297f) | 37 | [10](甘南藏族自治州城镇供热用热条例.lean#L11) · [20](甘南藏族自治州城镇供热用热条例.lean#L32) |
 | [甘南藏族自治州洮河流域生态保护条例](原文/甘南藏族自治州洮河流域生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0558d144a681a) | 56 | [14](甘南藏族自治州洮河流域生态保护条例.lean#L11) · [35](甘南藏族自治州洮河流域生态保护条例.lean#L26) |
 | [甘南藏族自治州草畜平衡条例](原文/甘南藏族自治州草畜平衡条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818bd27b26018bef72b5e7733c) | 26 | [6](甘南藏族自治州草畜平衡条例.lean#L11) · [21](甘南藏族自治州草畜平衡条例.lean#L26) |
-| [甘南藏族自治州黄河文化保护条例](原文/甘南藏族自治州黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9a7507a2ed5) | 55 | [55](施行日期.lean#L1) |
+| [甘南藏族自治州黄河文化保护条例](原文/甘南藏族自治州黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9a7507a2ed5) | 55 | [46](甘南藏族自治州黄河文化保护条例.lean#L11) · [49](甘南藏族自治州黄河文化保护条例.lean#L28) · [55](施行日期.lean#L1) |
 | [甘肃省甘南藏族自治州地方立法条例](原文/甘肃省甘南藏族自治州地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c41e4aa3436a3) | 58 | [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 14 条 · 主体许可行为](条文补录901.lean#L12) · [第 17 条 · 直接负责事项](条文补录801.lean#L26) · [第 19 条 · 义务](行为规范001.lean#L12) · [第 33 条 · 过半数](条文补录101.lean#L13) · [第 35 条 · 条件义务](条文补录401.lean#L28) · [第 45 条 · 过半数](条文补录101.lean#L26) · [第 46 条 · 期限余量](数值规则.lean#L11) · [第 47 条 · 日数余量](条文补录001.lean#L14) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 52 条 · 日数余量](条文补录001.lean#L32) · [第 55 条 · 主体许可行为](条文补录901.lean#L25) · [第 57 条 · 义务](行为规范001.lean#L16) |

@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **269 条**，0 件条数待核。已开始 6 件，含 34 条规则和 2 条施行日。
+候选 **6 件**。其中 6 件合计 **269 条**，0 件条数待核。已开始 6 件，含 38 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -161,6 +161,95 @@ example : annualTownshipReport false true = false := by decide
 
 </details>
 
+### [阿坝藏族羌族自治州红色资源保护传承条例](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0)
+
+索引公布日 2023-04-03，施行日 2023-06-01。
+
+> 第十一条　自治州实行红色资源名录制度。
+> 红色资源名录应当载明红色资源的名称、类型、产权归属、文化内涵、历史价值、保护责任人。对红色资源中的遗址、遗迹以及英雄烈士纪念设施和其他纪念设施等，还应当载明地理坐标、海拔高程、保护范围以及相应的界址地形图等内容。
+
+[第 11 条 · 红色资源名录字段 · 查看 Lean 形式化](阿坝藏族羌族自治州红色资源保护传承条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 红色资源名录字段。名录须载明六项基本信息。遗址、遗迹及纪念设施等另须载明地理坐标、海拔、保护范围与界址地形图。 -/
+structure RegisterFields where
+  namePresent : Bool
+  typePresent : Bool
+  ownershipPresent : Bool
+  culturalMeaningPresent : Bool
+  historicalValuePresent : Bool
+  custodianPresent : Bool
+  coordinatesPresent : Bool
+  altitudePresent : Bool
+  protectionAreaPresent : Bool
+  boundaryMapPresent : Bool
+
+def registerEntryComplete (needsSiteDetails : Bool) (fields : RegisterFields) : Bool :=
+  fields.namePresent && fields.typePresent && fields.ownershipPresent &&
+    fields.culturalMeaningPresent && fields.historicalValuePresent && fields.custodianPresent &&
+    (!needsSiteDetails || (fields.coordinatesPresent && fields.altitudePresent &&
+      fields.protectionAreaPresent && fields.boundaryMapPresent))
+
+theorem specialEntryWithoutBoundaryMapIncomplete (fields : RegisterFields)
+    (missingMap : fields.boundaryMapPresent = false) :
+    registerEntryComplete true fields = false := by
+  simp [registerEntryComplete, missingMap]
+
+example : registerEntryComplete true ⟨true, true, true, true, true, true, true, true, true, true⟩ = true := by decide
+example : registerEntryComplete true ⟨true, true, true, true, true, true, true, true, true, false⟩ = false := by decide
+example : registerEntryComplete false ⟨true, true, true, true, true, true, false, false, false, false⟩ = true := by decide
+```
+
+</details>
+
+> 第十六条　列入名录的不可移动红色资源，应当由核定公布的自治州、县（市）人民政府设置保护标识。保护标识应当在名录公布之日起六个月内设置。
+> 列入名录的可移动红色资源应当登记建档、妥善管理。
+
+[第 16 条 · 列入名录的不可移动红色资源保护标识 · 查看 Lean 形式化](阿坝藏族羌族自治州红色资源保护传承条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列入名录的不可移动红色资源保护标识。核定公布的自治州或县（市）人民政府应在名录公布之日起六个月内设置保护标识。以依法计算的设置日期是否超过期限建模。 -/
+def article16MarkerSatisfied (listed immovable setByPublishingGovernment withinSixMonths : Bool) : Bool :=
+  !(listed && immovable) || (setByPublishingGovernment && withinSixMonths)
+
+theorem lateMarkerFailsArticle16 (setByPublishingGovernment : Bool) :
+    article16MarkerSatisfied true true setByPublishingGovernment false = false := by
+  simp [article16MarkerSatisfied]
+
+example : article16MarkerSatisfied true true true true = true := by decide
+example : article16MarkerSatisfied true true false true = false := by decide
+example : article16MarkerSatisfied true false false false = true := by decide
+```
+
+</details>
+
+> 第四十七条　本条例自2023年6月1日起施行。
+
+[第 47 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20230601 day
+
+theorem boundary : ¬ started 20230531 ∧ started 20230601 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [阿坝藏族羌族自治州藏语言文字条例](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834)
 
 国家库索引 2018-08-06 公布，2018-09-01 施行。
@@ -191,31 +280,6 @@ example : meetsArticle13 true true = true := by decide
 
 </details>
 
-### [阿坝藏族羌族自治州红色资源保护传承条例](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0)
-
-索引公布日 2023-04-03。
-
-> 第四十七条　本条例自2023年6月1日起施行。
-
-[第 47 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20230601 day
-
-theorem boundary : ¬ started 20230531 ∧ started 20230601 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -225,6 +289,6 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [阿坝藏族羌族自治州文明行为促进条例](原文/阿坝藏族羌族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ccecf0438d3) | 36 | [18](阿坝藏族羌族自治州文明行为促进条例.lean#L11) · [27](阿坝藏族羌族自治州文明行为促进条例.lean#L26) |
 | [阿坝藏族羌族自治州文物保护条例](原文/阿坝藏族羌族自治州文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017350764a184d8e) | 33 | [21](阿坝藏族羌族自治州文物保护条例.lean#L11) · [22](阿坝藏族羌族自治州文物保护条例.lean#L27) |
 | [阿坝藏族羌族自治州森林草原防灭火条例](原文/阿坝藏族羌族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fe143ab15526) | 52 | [5](阿坝藏族羌族自治州森林草原防灭火条例.lean#L11) · [7](阿坝藏族羌族自治州森林草原防灭火条例.lean#L26) |
-| [阿坝藏族羌族自治州藏语言文字条例](原文/阿坝藏族羌族自治州藏语言文字条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834) | 40 | [第 5 条 · 阶段义务](条文补录501.lean#L28) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 11 条 · 直接负责事项](条文补录801.lean#L11) · [13](阿坝藏族羌族自治州藏语言文字条例.lean#L12) · [第 17 条 · 主体许可行为](条文补录901.lean#L51) · [第 26 条 · 并列两项任务](条文补录1101.lean#L13) · [第 27 条 · 加强工作](条文补录1701.lean#L12) · [第 31 条 · 义务](行为规范001.lean#L23) · [第 32 条 · 并列三项任务](条文补录1101.lean#L26) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 34 条 · 阶段义务](条文补录501.lean#L41) |
+| [阿坝藏族羌族自治州红色资源保护传承条例](原文/阿坝藏族羌族自治州红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0) | 47 | [11](阿坝藏族羌族自治州红色资源保护传承条例.lean#L11) · [16](阿坝藏族羌族自治州红色资源保护传承条例.lean#L44) · [47](施行日期.lean#L1) |
+| [阿坝藏族羌族自治州藏语言文字条例](原文/阿坝藏族羌族自治州藏语言文字条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834) | 40 | [第 5 条 · 阶段义务](条文补录501.lean#L28) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 11 条 · 直接负责事项](条文补录801.lean#L11) · [13](阿坝藏族羌族自治州藏语言文字条例.lean#L12) · [第 17 条 · 主体许可行为](条文补录901.lean#L51) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 26 条 · 并列两项任务](条文补录1101.lean#L13) · [第 27 条 · 加强工作](条文补录1701.lean#L12) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 31 条 · 义务](行为规范001.lean#L23) · [第 32 条 · 并列三项任务](条文补录1101.lean#L26) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 34 条 · 阶段义务](条文补录501.lean#L41) |
 | [阿坝藏族羌族自治州立法条例](原文/阿坝藏族羌族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016435fd957774ff) | 61 | [第 7 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 主体许可行为](条文补录901.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L15) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 19 条 · 条件义务](条文补录401.lean#L41) · [第 27 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 36 条 · 条件义务](条文补录401.lean#L67) · [第 37 条 · 阶段义务](条文补录501.lean#L15) · [第 39 条 · 数量下限](条文补录101.lean#L26) · [第 47 条 · 主体许可行为](条文补录901.lean#L25) · [第 50 条 · 条件义务](条文补录401.lean#L80) · [第 51 条 · 期限余量](数值规则.lean#L11) · [第 52 条 · 分句条件义务](条文补录601.lean#L14) · [第 53 条 · 任一情形](条文补录001.lean#L14) · [第 55 条 · 条件许可行为](条文补录901.lean#L38) · [第 61 条 · 施行日](条文补录001.lean#L33) |
-| [阿坝藏族羌族自治州红色资源保护传承条例](原文/阿坝藏族羌族自治州红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0) | 47 | [47](施行日期.lean#L1) |

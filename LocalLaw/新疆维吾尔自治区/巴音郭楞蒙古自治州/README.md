@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 14 件合计 **530 条**，0 件条数待核。已开始 14 件，含 59 条规则和 2 条施行日。
+候选 **14 件**。其中 14 件合计 **530 条**，0 件条数待核。已开始 14 件，含 61 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -140,6 +140,77 @@ theorem fundingDeadlinesIncludeThirdAndFifthWorkdays (applicationWorkdays review
 example : fundingDeadlinesMet 3 5 := by unfold fundingDeadlinesMet; decide
 example : ¬ fundingDeadlinesMet 4 5 := by unfold fundingDeadlinesMet; decide
 example : ¬ fundingDeadlinesMet 3 6 := by unfold fundingDeadlinesMet; decide
+```
+
+</details>
+
+### [巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a32384f052b2)
+
+索引公布日 2026-08-20，施行日 2026-10-01。
+
+> 第八条　巴音布鲁克羊生产经营者可以依法成立巴音布鲁克羊遗传资源保护与产业发展商会、协会等行业组织，为成员提供信息、技术、营销、培训等服务，规范行业自律管理，维护行业公平竞争，开展交流合作。
+
+[第 8 条 · 行业组织成立条件 · 查看 Lean 形式化](巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行业组织成立条件。生产经营者可以依法成立商会、协会等行业组织 -/
+def mayFormTradeOrganization (operator compliesWithLaw : Bool) : Bool :=
+  operator && compliesWithLaw
+
+theorem formationRequiresBothConditions (operator compliesWithLaw : Bool)
+    (h : mayFormTradeOrganization operator compliesWithLaw = true) :
+    operator = true ∧ compliesWithLaw = true := by
+  simpa [mayFormTradeOrganization] using h
+
+example : mayFormTradeOrganization true true = true := by decide
+example : mayFormTradeOrganization true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　自治州、有关县（市）人民政府应当积极争取国家、自治区项目和资金支持，研究制定畜牧良种、饲草料、圈舍改造、农机购置等农牧业政策补贴，提升生产经营积极性。
+> 巴音布鲁克羊生产经营者用地符合规定的，享受设施农业用地政策。
+
+[第 25 条 · 第二款 · 查看 Lean 形式化](巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。巴音布鲁克羊生产经营者用地符合规定的享受设施农业用地政策 -/
+def eligibleForFacilityLandPolicy (operator landUseCompliant : Bool) : Bool :=
+  operator && landUseCompliant
+
+theorem noncompliantLandFailsEligibility (operator : Bool) :
+    eligibleForFacilityLandPolicy operator false = false := by
+  simp [eligibleForFacilityLandPolicy]
+
+example : eligibleForFacilityLandPolicy true true = true := by decide
+example : eligibleForFacilityLandPolicy true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　本条例自2026年10月1日起施行。
+
+[第 35 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261001 day
+
+theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
 ```
 
 </details>
@@ -553,31 +624,6 @@ example : recognitionAndRewardRequired false true false true false true = false 
 
 </details>
 
-### [巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a32384f052b2)
-
-索引公布日 2026-08-20。
-
-> 第三十五条　本条例自2026年10月1日起施行。
-
-[第 35 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261001 day
-
-theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -587,6 +633,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [巴音郭楞蒙古自治州人民代表大会及其常务委员会立法条例](原文/巴音郭楞蒙古自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196d212fd494abd) | 72 | [第 9 条 · 并列两项任务](条文补录1101.lean#L13) · [第 28 条 · 过半数](条文补录101.lean#L13) · [第 29 条 · 日数余量](条文补录001.lean#L14) · [第 31 条 · 分句条件义务](条文补录601.lean#L14) · [第 40 条 · 条件义务](条文补录401.lean#L15) · [44](巴音郭楞蒙古自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 50 条 · 过半数](条文补录101.lean#L26) · [第 54 条 · 日数余量](条文补录001.lean#L27) · [第 58 条 · 日数余量](条文补录001.lean#L40) · [第 64 条 · 日数余量](条文补录001.lean#L54) · [第 65 条 · 条件义务](条文补录401.lean#L28) · [第 66 条 · 条件义务](条文补录401.lean#L41) · [第 68 条 · 条件义务](条文补录401.lean#L54) · [第 72 条 · 施行日](条文补录001.lean#L67) |
 | [巴音郭楞蒙古自治州农田防护林建设保护条例](原文/巴音郭楞蒙古自治州农田防护林建设保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b5001881eb1c9a957a5) | 17 | [7](巴音郭楞蒙古自治州农田防护林建设保护条例.lean#L11) · [8](巴音郭楞蒙古自治州农田防护林建设保护条例.lean#L25) |
 | [巴音郭楞蒙古自治州城镇居民住宅区消防安全管理规定](原文/巴音郭楞蒙古自治州城镇居民住宅区消防安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192f671597057b8) | 10 | [4](巴音郭楞蒙古自治州城镇居民住宅区消防安全管理规定.lean#L11) · [6](巴音郭楞蒙古自治州城镇居民住宅区消防安全管理规定.lean#L27) |
+| [巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例](原文/巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a32384f052b2) | 35 | [8](巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例.lean#L11) · [25](巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例.lean#L27) · [35](施行日期.lean#L1) |
 | [巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例](原文/巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a82c0e17c2015) | 45 | [6](巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例.lean#L11) · [29](巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例.lean#L34) |
 | [巴音郭楞蒙古自治州文化旅游促进条例](原文/巴音郭楞蒙古自治州文化旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b53b70457685e) | 33 | [8](巴音郭楞蒙古自治州文化旅游促进条例.lean#L11) · [14](巴音郭楞蒙古自治州文化旅游促进条例.lean#L33) |
 | [巴音郭楞蒙古自治州燃气管理条例](原文/巴音郭楞蒙古自治州燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc773a2a4c03) | 48 | [9](巴音郭楞蒙古自治州燃气管理条例.lean#L11) · [33](巴音郭楞蒙古自治州燃气管理条例.lean#L28) |
@@ -597,4 +644,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [巴音郭楞蒙古自治州人民代表大会议事规则](原文/巴音郭楞蒙古自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a501914b560b6b21e4) | 62 | [第 6 条 · 比例下限](条文补录101.lean#L40) · [第 11 条 · 过半数](条文补录101.lean#L53) · [第 13 条 · 过半数](条文补录101.lean#L67) · [第 17 条 · 阶段义务](条文补录501.lean#L15) · [第 18 条 · 条件义务](条文补录401.lean#L67) · [第 19 条 · 条件许可行为](条文补录901.lean#L12) · [第 33 条 · 数量上限](条文补录101.lean#L82) · [第 41 条 · 阶段义务](条文补录501.lean#L28) · [第 45 条 · 条件义务](条文补录401.lean#L80) · [第 50 条 · 条件义务](条文补录401.lean#L93) · [第 52 条 · 主体许可行为](条文补录901.lean#L25) · [第 53 条 · 条件义务](条文补录401.lean#L106) · [第 54 条 · 义务](行为规范001.lean#L12) · [第 59 条 · 过半数](条文补录101.lean#L93) |
 | [巴音郭楞蒙古自治州博斯腾湖水生态环境保护条例](原文/巴音郭楞蒙古自治州博斯腾湖水生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017699a319d72d11) | 26 | [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L30) · [第 10 条 · 加强工作](条文补录1701.lean#L12) · [第 12 条 · 并列五项任务](条文补录1101.lean#L26) · [第 13 条 · 义务](行为规范001.lean#L34) · [第 14 条 · 义务](行为规范001.lean#L38) · [第 15 条 · 义务](行为规范001.lean#L42) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 24 条 · 罚款区间](数值规则.lean#L11) |
 | [巴音郭楞蒙古自治州塔里木胡杨国家级自然保护区管理条例](原文/巴音郭楞蒙古自治州塔里木胡杨国家级自然保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f221a975f0246) | 19 | [第 4 条 · 义务](行为规范001.lean#L19) · [第 11 条 · 义务与禁止](条文补录601.lean#L27) · [第 18 条 · 条件许可行为](条文补录901.lean#L38) |
-| [巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例](原文/巴音郭楞蒙古自治州巴音布鲁克羊保护与发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a32384f052b2) | 35 | [35](施行日期.lean#L1) |

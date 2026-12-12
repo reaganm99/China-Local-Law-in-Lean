@@ -2,7 +2,7 @@
 
 [返回青海省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **9 件**。其中 9 件合计 **431 条**，0 件条数待核。已开始 9 件，含 37 条规则和 1 条施行日。
+候选 **9 件**。其中 9 件合计 **431 条**，0 件条数待核。已开始 9 件，含 39 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -229,6 +229,91 @@ example : temporaryStallOperationCompliant true false true true true true = fals
 
 </details>
 
+### [玉树藏族自治州无废城市建设促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a18bc8a9b059c8)
+
+索引公布日 2026-10-10，施行日 2026-11-01。
+
+> 第二十二条　旅游景区、户外营地、自驾线路以及公共活动举办场所的经营管理者，应当按规定配置垃圾分类投放、收集和转运设施，并开展垃圾减量与分类宣传告知工作。
+
+[第 22 条 · 经营管理者的设施和告知义务 · 查看 Lean 形式化](玉树藏族自治州无废城市建设促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营管理者的设施和告知义务。旅游景区、户外营地、自驾线路及公共活动场所应依规配置三类设施，并开展减量与分类宣传告知 -/
+def wasteFacilityCompliance (placement collection transfer notice : Prop) : Prop :=
+  placement ∧ collection ∧ transfer ∧ notice
+
+theorem missingTransferPrecludesCompliance
+    (placement collection transfer notice : Prop) (missing : ¬ transfer) :
+    ¬ wasteFacilityCompliance placement collection transfer notice := by
+  intro compliance
+  exact missing compliance.2.2.1
+
+example : wasteFacilityCompliance True True True True := by
+  unfold wasteFacilityCompliance
+  decide
+
+example : ¬ wasteFacilityCompliance True True False True := by
+  unfold wasteFacilityCompliance
+  decide
+```
+
+</details>
+
+> 第四十五条　任何单位和个人都有权对违反固体废物污染防治规定的行为进行投诉、举报。有关部门应当公布投诉举报渠道，依法及时处理并反馈结果。对查证属实、符合奖励条件的举报，应当按照有关规定给予奖励。有关部门应当依法保护举报人的个人信息与合法权益。
+
+[第 45 条 · 举报奖励条件 · 查看 Lean 形式化](玉树藏族自治州无废城市建设促进条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报奖励条件。查证属实且符合规定奖励条件的举报，应按规定给予奖励 -/
+def reportRewardDue (verified meetsRewardCriteria : Prop) : Prop :=
+  verified ∧ meetsRewardCriteria
+
+theorem rewardRequiresVerification (verified meetsRewardCriteria : Prop)
+    (eligible : reportRewardDue verified meetsRewardCriteria) :
+    verified := eligible.1
+
+example : reportRewardDue True True := by
+  unfold reportRewardDue
+  decide
+
+example : ¬ reportRewardDue False True := by
+  unfold reportRewardDue
+  decide
+
+example : ¬ reportRewardDue True False := by
+  unfold reportRewardDue
+  decide
+```
+
+</details>
+
+> 第五十条　本条例自2026年11月1日起施行。
+
+[第 50 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261101 day
+
+theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [玉树藏族自治州水资源保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760193533d212d6ace)
 
 索引公布日 2024-10-18，施行日 2024-11-01。
@@ -410,31 +495,6 @@ example : ¬ article7ReportingDuties true true true true false true := by
 
 </details>
 
-### [玉树藏族自治州无废城市建设促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a18bc8a9b059c8)
-
-索引公布日 2026-10-10。
-
-> 第五十条　本条例自2026年11月1日起施行。
-
-[第 50 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261101 day
-
-theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -445,8 +505,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [玉树藏族自治州促进藏医药发展条例](原文/玉树藏族自治州促进藏医药发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192703aa7fd39e0) | 49 | [38](玉树藏族自治州促进藏医药发展条例.lean#L11) · [43](玉树藏族自治州促进藏医药发展条例.lean#L28) |
 | [玉树藏族自治州国际生态旅游目的地建设促进条例](原文/玉树藏族自治州国际生态旅游目的地建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c967e20185cd7b40a53563) | 49 | [14](玉树藏族自治州国际生态旅游目的地建设促进条例.lean#L11) · [19](玉树藏族自治州国际生态旅游目的地建设促进条例.lean#L30) |
 | [玉树藏族自治州城镇管理条例](原文/玉树藏族自治州城镇管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740fbd1cd25a2c) | 79 | [29](玉树藏族自治州城镇管理条例.lean#L11) · [45](玉树藏族自治州城镇管理条例.lean#L27) |
+| [玉树藏族自治州无废城市建设促进条例](原文/玉树藏族自治州无废城市建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a18bc8a9b059c8) | 50 | [22](玉树藏族自治州无废城市建设促进条例.lean#L11) · [45](玉树藏族自治州无废城市建设促进条例.lean#L33) · [50](施行日期.lean#L1) |
 | [玉树藏族自治州水资源保护条例](原文/玉树藏族自治州水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193533d212d6ace) | 43 | [19](玉树藏族自治州水资源保护条例.lean#L11) · [23](玉树藏族自治州水资源保护条例.lean#L37) |
 | [玉树藏族自治州石刻文化保护管理条例](原文/玉树藏族自治州石刻文化保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e885374016e8bc654b8040b) | 26 | [6](玉树藏族自治州石刻文化保护管理条例.lean#L11) · [14](玉树藏族自治州石刻文化保护管理条例.lean#L27) |
 | [玉树藏族自治州野生动物保护条例](原文/玉树藏族自治州野生动物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601945eec8b934a8d) | 24 | [4](玉树藏族自治州野生动物保护条例.lean#L11) · [7](玉树藏族自治州野生动物保护条例.lean#L31) |
 | [玉树藏族自治州人民代表大会及其常务委员会立法条例](原文/玉树藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190e9bc1f81200b) | 62 | [第 3 条 · 分项义务](条文补录301.lean#L14) · [第 4 条 · 义务](行为规范001.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L16) · [第 16 条 · 直接负责事项](条文补录801.lean#L11) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 27 条 · 过半数](条文补录101.lean#L13) · [第 29 条 · 条件许可行为](条文补录901.lean#L12) · [第 30 条 · 条件义务](条文补录401.lean#L15) · [第 31 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 35 条 · 阶段义务](条文补录501.lean#L15) · [第 37 条 · 条件义务](条文补录401.lean#L28) · [第 39 条 · 数量下限](条文补录101.lean#L26) · [第 42 条 · 过半数](条文补录101.lean#L37) · [第 46 条 · 条件义务](条文补录401.lean#L41) · [第 48 条 · 主体许可行为](条文补录901.lean#L25) · [第 50 条 · 过半数](条文补录101.lean#L52) · [第 53 条 · 条件义务](条文补录401.lean#L54) · [第 54 条 · 主体许可行为](条文补录901.lean#L38) · [第 56 条 · 义务](行为规范001.lean#L20) · [第 58 条 · 义务](行为规范001.lean#L24) · [第 59 条 · 义务](行为规范001.lean#L28) · [第 60 条 · 及时办理](条文补录1201.lean#L13) · [第 61 条 · 条件义务](条文补录401.lean#L67) |
-| [玉树藏族自治州无废城市建设促进条例](原文/玉树藏族自治州无废城市建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a18bc8a9b059c8) | 50 | [50](施行日期.lean#L1) |

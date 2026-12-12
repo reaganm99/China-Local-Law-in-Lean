@@ -2,7 +2,7 @@
 
 [返回贵州省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **8 件**。其中 7 件合计 **266 条**，1 件条数待核。已开始 7 件，含 23 条规则和 2 条施行日。
+候选 **8 件**。其中 7 件合计 **266 条**，1 件条数待核。已开始 7 件，含 25 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -109,6 +109,90 @@ theorem consultationBelowThirtyDaysFails (days : Nat) (short : days < 30) :
 
 example : planConsultation true 30 = true := by decide
 example : planConsultation false 40 = false := by decide
+```
+
+</details>
+
+### [黔南布依族苗族自治州校外托管机构管理条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c7277eb38f1)
+
+索引公布日 2026-10-16，施行日 2026-11-01。
+
+> 第九条　设立营利性校外托管机构的，由具有登记管辖权限的市场监督管理部门办理营业执照。设立非营利性校外托管机构的，依法办理民办非企业单位登记。
+> 校外托管机构的登记事项需要变更的，应当依法到原登记机关办理相应的变更事项；需要注销登记的，在办理注销登记前，在不损害托管学生利益的前提下，完成相关清算工作，并进行公告，公告结束后，依法到原登记机关办理注销手续。
+
+[第 9 条 · 托管机构注销登记 · 查看 Lean 形式化](黔南布依族苗族自治州校外托管机构管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 托管机构注销登记。注销登记前须在不损害托管学生利益的前提下完成清算并公告，公告结束后到原登记机关办理。 -/
+def CancellationProcedure (studentInterestsPreserved liquidated announced noticeEnded originalOffice : Bool) : Prop :=
+  studentInterestsPreserved = true ∧ liquidated = true ∧ announced = true ∧
+    noticeEnded = true ∧ originalOffice = true
+
+theorem cancellation_blocked_before_notice_ends (interestsPreserved liquidated announced originalOffice : Bool) :
+    ¬ CancellationProcedure interestsPreserved liquidated announced false originalOffice := by
+  intro h
+  cases h.2.2.2.1
+
+example : CancellationProcedure true true true true true := by
+  unfold CancellationProcedure
+  decide
+
+example : ¬ CancellationProcedure true true true true false := by
+  unfold CancellationProcedure
+  decide
+```
+
+</details>
+
+> 第十三条　校外托管机构应当按照每二十名学生不低于一名工作人员的比例配备工作人员。有女学生的，应当配备女性工作人员。
+> 中小学在职教师及其他工作人员不得设立校外托管机构，也不得在校外托管机构兼职和取得报酬，不得利用职务之便为托管机构提供生源和经营便利。
+
+[第 13 条 · 托管机构工作人员配置 · 查看 Lean 形式化](黔南布依族苗族自治州校外托管机构管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 托管机构工作人员配置。每二十名学生不低于一名工作人员，有女学生的还须配备女性工作人员。 -/
+def StaffingCompliant (students workers : Nat) (hasFemaleStudent hasFemaleWorker : Bool) : Prop :=
+  students ≤ 20 * workers ∧ (hasFemaleStudent = true → hasFemaleWorker = true)
+
+theorem female_worker_required_when_enrolled (students workers : Nat) :
+    ¬ StaffingCompliant students workers true false := by
+  intro h
+  cases h.2 rfl
+
+example : StaffingCompliant 21 2 true true := by
+  unfold StaffingCompliant
+  decide
+
+example : ¬ StaffingCompliant 21 1 false false := by
+  unfold StaffingCompliant
+  decide
+```
+
+</details>
+
+> 第二十六条　本条例自2026年11月1日起施行。
+
+[第 26 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261101 day
+
+theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
 ```
 
 </details>
@@ -324,31 +408,6 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
-### [黔南布依族苗族自治州校外托管机构管理条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c7277eb38f1)
-
-索引公布日 2026-10-16。
-
-> 第二十六条　本条例自2026年11月1日起施行。
-
-[第 26 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261101 day
-
-theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -357,9 +416,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [黔南布依族苗族自治州天然林保护条例](原文/黔南布依族苗族自治州天然林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0163fc3157cc70ba) | 27 | [5](黔南布依族苗族自治州天然林保护条例.lean#L11) · [12](黔南布依族苗族自治州天然林保护条例.lean#L26) |
 | [黔南布依族苗族自治州幼儿园规划建设条例](原文/黔南布依族苗族自治州幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c0ea12215f55) | 39 | [9](黔南布依族苗族自治州幼儿园规划建设条例.lean#L11) · [10](黔南布依族苗族自治州幼儿园规划建设条例.lean#L29) |
+| [黔南布依族苗族自治州校外托管机构管理条例](原文/黔南布依族苗族自治州校外托管机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c7277eb38f1) | 26 | [9](黔南布依族苗族自治州校外托管机构管理条例.lean#L11) · [13](黔南布依族苗族自治州校外托管机构管理条例.lean#L34) · [26](施行日期.lean#L1) |
 | [黔南布依族苗族自治州樟江流域保护条例](原文/黔南布依族苗族自治州樟江流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06639a0cb6f9b) | 41 | [10](黔南布依族苗族自治州樟江流域保护条例.lean#L11) · [20](黔南布依族苗族自治州樟江流域保护条例.lean#L32) |
 | [黔南布依族苗族自治州水书文化保护条例](原文/黔南布依族苗族自治州水书文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf7016730848443161b) | 32 | [11](黔南布依族苗族自治州水书文化保护条例.lean#L11) · [28](黔南布依族苗族自治州水书文化保护条例.lean#L29) |
 | [黔南布依族苗族自治州涟江流域保护条例](原文/黔南布依族苗族自治州涟江流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0663a3c3516ac) | 44 | [3](黔南布依族苗族自治州涟江流域保护条例.lean#L11) · [39](黔南布依族苗族自治州涟江流域保护条例.lean#L29) |
 | [黔南布依族苗族自治州立法条例](原文/黔南布依族苗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019db496c70334b5) | 57 | [第 7 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 24 条 · 条件许可行为](条文补录901.lean#L12) · [25](黔南布依族苗族自治州立法条例.lean#L13) · [第 26 条 · 分句条件义务](条文补录601.lean#L14) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 过半数](条文补录101.lean#L26) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L27) · [第 43 条 · 主体许可行为](条文补录901.lean#L25) · [第 44 条 · 过半数](条文补录101.lean#L42) · [第 51 条 · 日数余量](条文补录001.lean#L43) · [第 57 条 · 施行日](条文补录001.lean#L56) |
-| [黔南布依族苗族自治州校外托管机构管理条例](原文/黔南布依族苗族自治州校外托管机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c7277eb38f1) | 26 | [26](施行日期.lean#L1) |
 | [黔南布依族苗族自治州500米口径球面射电望远镜电磁波宁静区环境保护条例](原文/黔南布依族苗族自治州500米口径球面射电望远镜电磁波宁静区环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d13cf58665771) | 待核 | — |

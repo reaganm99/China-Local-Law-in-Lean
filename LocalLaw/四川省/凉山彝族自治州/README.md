@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 11 件，含 62 条规则和 2 条施行日。
+候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 11 件，含 64 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -345,6 +345,79 @@ example : ¬ article7Recognition true false false := by
 
 </details>
 
+### [凉山彝族自治州电动自行车管理条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570bb6354cc8)
+
+索引公布日 2026-09-29，施行日 2026-12-01。
+
+> 第六条　鼓励单位和个人投诉和举报与电动自行车有关的违法违规行为；有关部门应当向社会公布接受投诉举报的方式，对受理的投诉举报及时调查处理。
+
+[第 6 条 · 投诉举报办理 · 查看 Lean 形式化](凉山彝族自治州电动自行车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投诉举报办理。公众投诉举报受理后，有关部门应当及时调查处理，同时应向社会公布受理方式。 -/
+def complaintDutiesMet (channelsPublished accepted timelyHandling : Bool) : Bool :=
+  channelsPublished && (!accepted || timelyHandling)
+
+theorem acceptedComplaintNeedsTimelyHandling (channelsPublished : Bool) :
+    complaintDutiesMet channelsPublished true false = false := by
+  cases channelsPublished <;> decide
+
+example : complaintDutiesMet true true true = true := by decide
+example : complaintDutiesMet false false false = false := by decide
+```
+
+</details>
+
+> 第十三条　自治州、县（市）人民政府应当统筹推进非机动车道建设。
+> 新建、改建、扩建城市道路应当结合道路条件、通行需要，按照规范要求同步规划、配套建设非机动车道，完善标志标线和信号灯。
+
+[第 13 条 · 城市道路配套建设 · 查看 Lean 形式化](凉山彝族自治州电动自行车管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市道路配套建设。新建、改建、扩建城市道路时，结合道路条件和通行需要，按规范同步规划和配套建设非机动车道，并完善标志标线和信号灯。 -/
+def roadProjectLaneDutiesMet
+    (coveredUrbanRoadProject plannedToStandard consideringRoadAndTravelNeeds
+      laneBuilt signsAndMarkingsImproved signalsImproved : Bool) : Bool :=
+  !coveredUrbanRoadProject ||
+    (plannedToStandard && consideringRoadAndTravelNeeds && laneBuilt &&
+      signsAndMarkingsImproved && signalsImproved)
+
+theorem planningWithoutLaneConstructionInsufficient :
+    roadProjectLaneDutiesMet true true true false true true = false := by decide
+
+example : roadProjectLaneDutiesMet true true true true true true = true := by decide
+example : roadProjectLaneDutiesMet true true true true false true = false := by decide
+```
+
+</details>
+
+> 第三十二条　本条例自2026年12月1日起施行。
+
+[第 32 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261201 day
+
+theorem boundary : ¬ started 20261130 ∧ started 20261201 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [凉山彝族自治州立法条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa)
 
 按索引 2017-06-16 公布版本，2017-06-16 施行。
@@ -377,31 +450,6 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
-### [凉山彝族自治州电动自行车管理条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570bb6354cc8)
-
-索引公布日 2026-09-29。
-
-> 第三十二条　本条例自2026年12月1日起施行。
-
-[第 32 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261201 day
-
-theorem boundary : ¬ started 20261130 ∧ started 20261201 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -414,8 +462,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [凉山彝族自治州安宁河流域保护条例](原文/凉山彝族自治州安宁河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018ba7827e3e0a75) | 70 | [19](凉山彝族自治州安宁河流域保护条例.lean#L11) · [37](凉山彝族自治州安宁河流域保护条例.lean#L29) |
 | [凉山彝族自治州文明行为促进条例](原文/凉山彝族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e74449040e5) | 37 | [18](凉山彝族自治州文明行为促进条例.lean#L11) · [19](凉山彝族自治州文明行为促进条例.lean#L26) |
 | [凉山彝族自治州森林草原防灭火条例](原文/凉山彝族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b3408dbb24b3) | 52 | [5](凉山彝族自治州森林草原防灭火条例.lean#L11) · [7](凉山彝族自治州森林草原防灭火条例.lean#L34) |
+| [凉山彝族自治州电动自行车管理条例](原文/凉山彝族自治州电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570bb6354cc8) | 32 | [6](凉山彝族自治州电动自行车管理条例.lean#L11) · [13](凉山彝族自治州电动自行车管理条例.lean#L26) · [32](施行日期.lean#L1) |
 | [凉山彝族自治州立法条例](原文/凉山彝族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa) | 52 | [第 4 条 · 主体许可行为](条文补录901.lean#L12) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L54) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 9 条 · 直接负责事项](条文补录801.lean#L26) · [第 17 条 · 分句条件义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L25) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [35](凉山彝族自治州立法条例.lean#L13) · [第 43 条 · 条件义务](条文补录401.lean#L67) · [第 44 条 · 日数余量](条文补录001.lean#L27) · [第 45 条 · 分句条件义务](条文补录601.lean#L27) · [第 46 条 · 任一情形](条文补录001.lean#L44) · [第 48 条 · 条件许可行为](条文补录901.lean#L25) · [第 49 条 · 阶段义务](条文补录501.lean#L41) |
 | [凉山彝族自治州民族团结进步条例](原文/凉山彝族自治州民族团结进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017567c91f2f32ec) | 31 | [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L16) · [第 7 条 · 并列义务](条文补录401.lean#L15) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 普遍禁止](条文补录701.lean#L27) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 18 条 · 义务](行为规范001.lean#L24) · [第 23 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 29 条 · 法律法规转致](条文补录1001.lean#L13) · [第 31 条 · 施行日](条文补录001.lean#L14) |
-| [凉山彝族自治州电动自行车管理条例](原文/凉山彝族自治州电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570bb6354cc8) | 32 | [32](施行日期.lean#L1) |
 | [凉山彝族自治州禁毒条例](原文/凉山彝族自治州禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7d440aa8243a) | 43 | [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L31) · [第 10 条 · 义务](行为规范001.lean#L35) · [第 13 条 · 开展活动](条文补录1701.lean#L12) · [第 20 条 · 期限余量](数值规则.lean#L11) · [第 24 条 · 条件义务](条文补录401.lean#L28) · [第 27 条 · 未满周岁](条文补录101.lean#L13) · [第 28 条 · 阶段义务](条文补录501.lean#L15) · [第 31 条 · 职责分工事项](条文补录801.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L39) · [第 36 条 · 义务](行为规范001.lean#L43) · [第 39 条 · 并列三项任务](条文补录1101.lean#L13) · [第 40 条 · 义务](行为规范001.lean#L47) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L26) |
 | [凉山彝族自治州艾滋病防治条例](原文/凉山彝族自治州艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817486163e017491100dc707d3) | 33 | [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 14 条 · 并列两项任务](条文补录1101.lean#L26) · [第 21 条 · 直接负责事项](条文补录801.lean#L56) · [第 30 条 · 逐年办理](条文补录1201.lean#L13) |

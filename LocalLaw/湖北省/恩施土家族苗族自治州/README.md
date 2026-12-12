@@ -2,7 +2,7 @@
 
 [返回湖北省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **7 件**。其中 7 件合计 **284 条**，0 件条数待核。已开始 7 件，含 32 条规则和 1 条施行日。
+候选 **7 件**。其中 7 件合计 **284 条**，0 件条数待核。已开始 7 件，含 34 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -103,6 +103,77 @@ example : protectionPlanPublicationProcedure 30 False True True True := by
 example : ¬ protectionPlanPublicationProcedure 29 True False True True := by
   unfold protectionPlanPublicationProcedure
   decide
+```
+
+</details>
+
+### [恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f93d8621b0d9e)
+
+索引公布日 2024-04-03，施行日 2024-07-01。
+
+> 第五条　州、县（市）人民政府应当安排茶产业发展专项资金，并纳入本级财政预算。
+
+[第 5 条 · 茶产业专项资金的预算安排 · 查看 Lean 形式化](恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 茶产业专项资金的预算安排。州及县市政府须安排专项资金并纳入本级财政预算。 -/
+def teaFundBudgetCompliant (fundArranged inSameLevelBudget : Bool) : Bool :=
+  fundArranged && inSameLevelBudget
+
+theorem appropriation_without_budget_insufficient :
+    teaFundBudgetCompliant true false = false := by
+  decide
+
+example : teaFundBudgetCompliant true true = true := by decide
+example : teaFundBudgetCompliant false true = false := by decide
+```
+
+</details>
+
+> 第九条　州、县（市）人民政府应当加强区域公用品牌建设，健全公用品牌、企业品牌、产品品牌相结合的品牌体系，完善品牌运行、管理、推介、保护机制。
+> 茶叶区域公用品牌持有者应当制定使用管理规范，明确统一的外在形态、内在品质、包装标识等内容，定期评估授权对象的品牌使用情况，对授权对象进行动态调整。
+> 茶叶区域公用品牌授权使用者应当执行品牌管理规范。未经授权不得使用茶叶区域公用品牌。
+
+[第 9 条 · 茶叶区域公用品牌使用 · 查看 Lean 形式化](恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 茶叶区域公用品牌使用。使用者须取得授权并执行品牌管理规范。 -/
+def teaBrandUseCompliant (authorized followsRules : Bool) : Bool :=
+  authorized && followsRules
+
+theorem brand_use_without_authorization (followsRules : Bool) :
+    teaBrandUseCompliant false followsRules = false := by
+  rfl
+
+example : teaBrandUseCompliant true true = true := by decide
+example : teaBrandUseCompliant true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　本办法自2024年7月1日起施行。
+
+[第 21 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20240701 day
+
+theorem boundary : ¬ started 20240630 ∧ started 20240701 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
 ```
 
 </details>
@@ -365,31 +436,6 @@ example : forcedOutfallRemoval true false true = false := rfl
 
 </details>
 
-### [恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f93d8621b0d9e)
-
-索引公布日 2024-04-03。
-
-> 第二十一条　本办法自2024年7月1日起施行。
-
-[第 21 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20240701 day
-
-theorem boundary : ¬ started 20240630 ∧ started 20240701 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -397,9 +443,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [恩施土家族苗族自治州传统村落和民族村寨保护条例](原文/恩施土家族苗族自治州传统村落和民族村寨保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08e00b6e16c30) | 48 | [13](恩施土家族苗族自治州传统村落和民族村寨保护条例.lean#L11) · [16](恩施土家族苗族自治州传统村落和民族村寨保护条例.lean#L59) |
+| [恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法](原文/恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f93d8621b0d9e) | 21 | [5](恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法.lean#L11) · [9](恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法.lean#L26) · [21](施行日期.lean#L1) |
 | [恩施土家族苗族自治州爱国卫生工作条例](原文/恩施土家族苗族自治州爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08e006dec4953) | 33 | [12](恩施土家族苗族自治州爱国卫生工作条例.lean#L11) · [28](恩施土家族苗族自治州爱国卫生工作条例.lean#L35) |
 | [恩施土家族苗族自治州硒资源保护与利用条例](原文/恩施土家族苗族自治州硒资源保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08e00fcd44961) | 33 | [11](恩施土家族苗族自治州硒资源保护与利用条例.lean#L11) · [28](恩施土家族苗族自治州硒资源保护与利用条例.lean#L31) |
 | [恩施土家族苗族自治州酉水河保护条例](原文/恩施土家族苗族自治州酉水河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08e017d586c51) | 38 | [21](恩施土家族苗族自治州酉水河保护条例.lean#L11) · [34](恩施土家族苗族自治州酉水河保护条例.lean#L28) |
 | [恩施土家族苗族自治州饮用水水源地保护条例](原文/恩施土家族苗族自治州饮用水水源地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08e013e446c47) | 40 | [34](恩施土家族苗族自治州饮用水水源地保护条例.lean#L11) · [36](恩施土家族苗族自治州饮用水水源地保护条例.lean#L46) |
 | [恩施土家族苗族自治州人民代表大会及其常务委员会立法条例](原文/恩施土家族苗族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196767457bf6d2d) | 71 | [第 10 条 · 义务](行为规范001.lean#L12) · [第 13 条 · 主体许可行为](条文补录901.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L16) · [第 15 条 · 阶段义务](条文补录501.lean#L15) · [第 18 条 · 义务](行为规范001.lean#L20) · [第 20 条 · 分句条件义务](条文补录601.lean#L14) · [第 30 条 · 过半数](条文补录101.lean#L13) · [第 31 条 · 日数余量](条文补录001.lean#L14) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 37 条 · 主体许可行为](条文补录901.lean#L25) · [第 39 条 · 条件义务](条文补录401.lean#L15) · [第 40 条 · 阶段义务](条文补录501.lean#L28) · [第 42 条 · 数量下限](条文补录101.lean#L26) · [第 48 条 · 过半数](条文补录101.lean#L38) · [第 51 条 · 日数余量](条文补录001.lean#L27) · [第 55 条 · 日数余量](条文补录001.lean#L40) · [第 59 条 · 日数余量](条文补录001.lean#L54) · [第 62 条 · 条件义务](条文补录401.lean#L28) · [第 64 条 · 条件义务](条文补录401.lean#L41) · [第 65 条 · 期限余量](数值规则.lean#L11) · [第 67 条 · 义务](行为规范001.lean#L24) · [第 70 条 · 及时办理](条文补录1201.lean#L13) |
-| [恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法](原文/恩施土家族苗族自治州实施《湖北省促进茶产业发展条例》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f93d8621b0d9e) | 21 | [21](施行日期.lean#L1) |

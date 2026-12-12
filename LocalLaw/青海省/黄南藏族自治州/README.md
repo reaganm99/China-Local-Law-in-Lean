@@ -2,7 +2,7 @@
 
 [返回青海省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **426 条**，0 件条数待核。已开始 10 件，含 61 条规则和 3 条施行日。
+候选 **10 件**。其中 10 件合计 **426 条**，0 件条数待核。已开始 10 件，含 64 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -78,6 +78,82 @@ example : interiorAlterationAllowed True True True True := by
 example : ¬ interiorAlterationAllowed True True True False := by
   unfold interiorAlterationAllowed
   decide
+```
+
+</details>
+
+### [黄南藏族自治州同仁历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019f076a8c1970fc)
+
+索引公布日 2026-06-15，施行日 2026-10-01。
+
+> 第十一条　历史文化名城实行保护名录制度。
+> 市人民政府应当根据历史文化资源普查情况，提出保护名录初选名单，征求社会公众意见，并经专家论证、社会公示等程序，报有批准权的人民政府批准、公布。社会公示期不少于二十日。
+> 因不可抗力导致历史文化名城保护对象灭失、严重损毁，或者保护层级、保护类型发生变化，需要变更、退出保护名录的，由市人民政府提出申请，按照名录审批程序报批。
+
+[第 11 条 · 保护名录初选名单的审批前程序 · 查看 Lean 形式化](黄南藏族自治州同仁历史文化名城保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护名录初选名单的审批前程序。市政府依普查提出初选名单，征求公众意见，经过专家论证与社会公示。社会公示期至少二十日。 -/
+def listingPreapproval
+    (surveyBasedList publicComments expertReview publicNotice : Bool) (noticeDays : Nat) : Bool :=
+  surveyBasedList && publicComments && expertReview && publicNotice && decide (20 ≤ noticeDays)
+
+theorem nineteen_days_insufficient (listed comments reviewed noticed : Bool) :
+    listingPreapproval listed comments reviewed noticed 19 = false := by
+  cases listed <;> cases comments <;> cases reviewed <;> cases noticed <;> decide
+
+example : listingPreapproval true true true true 20 = true := rfl
+example : listingPreapproval true true false true 20 = false := rfl
+example : listingPreapproval true true true true 19 = false := rfl
+```
+
+</details>
+
+> 第十五条　市人民政府对尚未列入保护名录的历史文化资源，经征求公众意见、专家论证后确认有保护价值的，可以列为预先保护对象，并在十日内向所有权人、管理人或者使用人发出预先保护通知，告知其应当采取的保护措施。
+> 预先保护期限最长不超过一年，期限届满仍未纳入保护名录的，预先保护通知自动失效。
+> 州、市人民政府应当制定预先保护期间的补偿办法，对因预先保护措施给权利人合法权益造成的直接损失予以合理补偿。
+
+[第 15 条 · 历史文化资源预先保护通知的届满失效 · 查看 Lean 形式化](黄南藏族自治州同仁历史文化名城保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 历史文化资源预先保护通知的届满失效。预先保护期限届满且保护对象仍未纳入保护名录时，预先保护通知自动失效。 -/
+def preliminaryNoticeExpires (termEnded includedInRegister : Bool) : Bool :=
+  termEnded && !includedInRegister
+
+theorem expiry_requires_end_and_no_listing (ended included : Bool) :
+    preliminaryNoticeExpires ended included = true ↔ ended = true ∧ included = false := by
+  cases ended <;> cases included <;> decide
+
+example : preliminaryNoticeExpires true false = true := rfl
+example : preliminaryNoticeExpires true true = false := rfl
+example : preliminaryNoticeExpires false false = false := rfl
+```
+
+</details>
+
+> 第四十三条　本条例自2026年10月1日起施行。
+
+[第 43 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261001 day
+
+theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
 ```
 
 </details>
@@ -356,31 +432,6 @@ example : ¬ wetlandUseRequirements True False := by simp [wetlandUseRequirement
 
 </details>
 
-### [黄南藏族自治州同仁历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019f076a8c1970fc)
-
-索引公布日 2026-06-15。
-
-> 第四十三条　本条例自2026年10月1日起施行。
-
-[第 43 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20261001 day
-
-theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -388,12 +439,12 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [黄南藏族自治州传统村落保护条例](原文/黄南藏族自治州传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191b570d9b15712) | 42 | [14](黄南藏族自治州传统村落保护条例.lean#L11) · [25](黄南藏族自治州传统村落保护条例.lean#L37) |
+| [黄南藏族自治州同仁历史文化名城保护条例](原文/黄南藏族自治州同仁历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019f076a8c1970fc) | 43 | [11](黄南藏族自治州同仁历史文化名城保护条例.lean#L11) · [15](黄南藏族自治州同仁历史文化名城保护条例.lean#L30) · [43](施行日期.lean#L1) |
 | [黄南藏族自治州平安建设条例](原文/黄南藏族自治州平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01935343191a7af0) | 46 | [6](黄南藏族自治州平安建设条例.lean#L11) · [7](黄南藏族自治州平安建设条例.lean#L27) |
 | [黄南藏族自治州水资源保护条例](原文/黄南藏族自治州水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345d258018358ef4995303e) | 49 | [24](黄南藏族自治州水资源保护条例.lean#L11) · [25](黄南藏族自治州水资源保护条例.lean#L26) |
 | [黄南藏族自治州草原保护条例](原文/黄南藏族自治州草原保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817321d556017332ef1a850f72) | 33 | [3](黄南藏族自治州草原保护条例.lean#L11) · [19](黄南藏族自治州草原保护条例.lean#L26) |
 | [黄南藏族自治州非物质文化遗产保护条例](原文/黄南藏族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019443e159a06ec5) | 37 | [11](黄南藏族自治州非物质文化遗产保护条例.lean#L11) · [13](黄南藏族自治州非物质文化遗产保护条例.lean#L37) |
 | [黄南藏族自治州黄河支流保护条例](原文/黄南藏族自治州黄河支流保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b2693382e2b89) | 35 | [11](黄南藏族自治州黄河支流保护条例.lean#L11) · [20](黄南藏族自治州黄河支流保护条例.lean#L30) |
-| [黄南藏族自治州不可降解一次性塑料制品管理条例](原文/黄南藏族自治州不可降解一次性塑料制品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb80189438497ca3005) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 13 条 · 分句条件义务](条文补录601.lean#L14) · [第 14 条 · 及时办理](条文补录1201.lean#L26) · [第 18 条 · 并列两项任务](条文补录1101.lean#L13) · [第 20 条 · 及时办理](条文补录1201.lean#L39) · [第 21 条 · 罚款区间](条文补录001.lean#L14) · [第 22 条 · 罚款区间](条文补录001.lean#L28) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 施行日](条文补录001.lean#L42) |
+| [黄南藏族自治州不可降解一次性塑料制品管理条例](原文/黄南藏族自治州不可降解一次性塑料制品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb80189438497ca3005) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 13 条 · 分句条件义务](条文补录601.lean#L14) · [第 14 条 · 及时办理](条文补录1201.lean#L26) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 18 条 · 并列两项任务](条文补录1101.lean#L13) · [第 20 条 · 及时办理](条文补录1201.lean#L39) · [第 21 条 · 罚款区间](条文补录001.lean#L14) · [第 22 条 · 罚款区间](条文补录001.lean#L28) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 施行日](条文补录001.lean#L42) |
 | [黄南藏族自治州人民代表大会及其常务委员会立法条例](原文/黄南藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191b56bd8a126a6) | 63 | [第 17 条 · 社会公开](条文补录1201.lean#L52) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 30 条 · 过半数](条文补录101.lean#L13) · [第 32 条 · 条件许可行为](条文补录901.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L15) · [第 37 条 · 阶段义务](条文补录501.lean#L15) · [第 38 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 40 条 · 条件义务](条文补录401.lean#L28) · [第 43 条 · 过半数](条文补录101.lean#L26) · [第 47 条 · 分句条件义务](条文补录601.lean#L27) · [第 49 条 · 过半数](条文补录101.lean#L41) · [第 52 条 · 主体许可行为](条文补录901.lean#L25) · [第 56 条 · 期限余量](数值规则.lean#L24) · [第 57 条 · 及时办理](条文补录1201.lean#L65) · [第 58 条 · 义务](行为规范001.lean#L19) · [第 59 条 · 义务](行为规范001.lean#L23) |
-| [黄南藏族自治州同仁历史文化名城保护条例](原文/黄南藏族自治州同仁历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019f076a8c1970fc) | 43 | [43](施行日期.lean#L1) |
 | [黄南藏族自治州城乡社区治理促进条例](原文/黄南藏族自治州城乡社区治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345fada0183595a37ca2f84) | 52 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 7 条 · 鼓励事项](条文补录1501.lean#L12) · [第 11 条 · 并列三项任务](条文补录1101.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L30) · [第 13 条 · 两项禁止](条文补录601.lean#L40) · [第 14 条 · 义务](行为规范001.lean#L34) · [第 16 条 · 义务](行为规范001.lean#L38) · [第 21 条 · 义务](行为规范001.lean#L42) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 28 条 · 并列两项任务](条文补录1101.lean#L39) · [第 29 条 · 并列三项任务](条文补录1101.lean#L52) · [第 30 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 33 条 · 义务](行为规范001.lean#L46) · [第 34 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 36 条 · 义务](行为规范001.lean#L50) · [第 38 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 39 条 · 并列四项任务](条文补录1101.lean#L65) · [第 42 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 45 条 · 并列两项任务](条文补录1101.lean#L78) · [第 46 条 · 立即办理](条文补录1201.lean#L78) · [第 52 条 · 施行日](条文补录001.lean#L55) |
