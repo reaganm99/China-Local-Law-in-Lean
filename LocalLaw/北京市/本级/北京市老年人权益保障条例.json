@@ -1,0 +1,25 @@
+{
+  "title": "北京市老年人权益保障条例",
+  "authority": "北京市人民代表大会常务委员会",
+  "version": "1995年9月22日通过，1996年1月1日起施行",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7652a165d",
+  "total": 45,
+  "articles": [
+    {
+      "number": 12,
+      "part": "全文",
+      "rule": "赡养人对患病老年人应提供医疗费用和护理。",
+      "claim": "对患病老年人履行本条义务须兼有医疗费用和护理。",
+      "theorem": "LocalLaw.北京市.老年人权益保障.illnessCareRequiresBoth",
+      "text": "第十二条 赡养人对患病的老年人有提供医疗费用和护理的义务。"
+    },
+    {
+      "number": 16,
+      "part": "全文",
+      "rule": "老年人依法自主支配财产，子女或其他亲属不得强行索取。",
+      "claim": "子女或其他亲属强行索取老年人财产为本条所禁止。",
+      "theorem": "LocalLaw.北京市.老年人权益保障.forcibleDemandByRelativeIsProhibited",
+      "text": "第十六条\n老年人的财产依法由老年人自主支配，子女或者其他亲属不得向老年人强行索取。"
+    }
+  ]
+}

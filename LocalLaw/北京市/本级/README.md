@@ -2,7 +2,7 @@
 
 [返回北京市](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **174 件**。其中 167 件合计 **8,159 条**，7 件条数待核。已开始 115 件，含 516 条规则和 0 条施行日。
+候选 **174 件**。其中 167 件合计 **8,159 条**，7 件条数待核。已开始 167 件，含 596 条规则和 0 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -539,6 +539,73 @@ example : ¬ judicialEvidenceHelpEligible true false true true := by decide
 
 </details>
 
+### [北京国际科技创新中心建设条例](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb)
+
+2024年1月25日通过，2024年3月1日起施行。
+
+> 第五十条　市科学技术部门会同有关部门建立科技项目综合管理平台，对财政性资金设立的科技项目加强统筹管理；合理设置科技项目申报条件，不得将职称、论文、奖项等作为申报的限制性条件。
+>
+> 市科学技术、财政等部门应当健全财政性资金设立的科技项目经费管理使用制度，推行经费包干制、预算加负面清单等方式，扩大经费管理使用自主权，完善经费跨境使用和管理机制。
+>
+> 对市财政性资金设立的科技项目，市财政部门、审计机关以及项目管理部门、单位主管部门应当创新经费管理和审计监督方式，避免重复性检查和评估。
+
+[第 50 条 · 第一款部分 · 查看 Lean 形式化](北京国际科技创新中心建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 只判断第一款所列三类申报限制，其他限制和管理职责不在模型范围内。
+@[reducible]
+def avoidsListedApplicationBars (requiresTitle requiresPaper requiresAward : Bool) : Prop :=
+  requiresTitle = false ∧ requiresPaper = false ∧ requiresAward = false
+
+theorem listedApplicationBarIsForbidden (title paper award : Bool)
+    (h : title = true ∨ paper = true ∨ award = true) :
+    ¬ avoidsListedApplicationBars title paper award := by
+  rintro ⟨noTitle, noPaper, noAward⟩
+  rcases h with h | h | h
+  · simp_all
+  · simp_all
+  · simp_all
+
+example : avoidsListedApplicationBars false false false := by decide
+example : ¬ avoidsListedApplicationBars false true false := by decide
+example : ¬ avoidsListedApplicationBars true false false := by decide
+example : ¬ avoidsListedApplicationBars false false true := by decide
+```
+
+</details>
+
+### [北京城市副中心条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c9d18ff8136de)
+
+2026年1月29日通过，2026年5月1日起施行。
+
+> 第二十二条　城市副中心应当规范划拨建设用地使用权出租管理。以划拨方式取得建设用地使用权的公共公益类设施，在不改变主导功能且满足规划要求的前提下，可以根据实际需要，将部分建设用地使用权连同地上建筑物、其他附着物进行出租，并按照一定比例上缴租金中所含土地收益，纳入政府土地收入管理，具体上缴比例由城市副中心管理委员会评估确定。
+
+[第 22 条 · 第二十二条第二句出租条件 · 查看 Lean 形式化](北京城市副中心条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于拟按本条出租部分划拨用地使用权及随附建筑物、附着物的公共公益类设施。
+-- 仅建模出租条件，租金中土地收益的上缴另由条文规定。
+@[reducible]
+def rentalConditions (actualNeed preservesMainUse meetsPlanning : Bool) : Prop :=
+  actualNeed = true ∧ preservesMainUse = true ∧ meetsPlanning = true
+
+theorem leaseFailsWithoutPlanningCompliance (actualNeed preservesMainUse : Bool) :
+    ¬ rentalConditions actualNeed preservesMainUse false := by
+  simp [rentalConditions]
+
+example : rentalConditions true true true := by decide
+example : ¬ rentalConditions true false true := by decide
+example : ¬ rentalConditions false true true := by decide
+```
+
+</details>
+
 ### [北京市专业技术人员继续教育规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f50832d77)
 
 1995年6月8日通过，2001年5月18日第一次修正，2016年11月25日第二次修正。
@@ -929,6 +996,38 @@ example : ¬ officeByElectionConditions true 2 1 := by
 
 </details>
 
+### [北京市乡村振兴促进条例](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422)
+
+2024年5月31日通过，2024年7月1日起施行。
+
+> 第五十一条　村规民约应当弘扬社会主义核心价值观，倡导孝老爱亲、尊重妇女、关爱儿童、扶弱济困、勤俭节约、和谐邻里、诚实守信、健康卫生等文明风尚。
+>
+> 村规民约不得与宪法、法律法规和国家政策相抵触，不得有侵犯村民人身权利、民主权利和合法财产权利的内容。
+
+[第 51 条 · 第二款 · 查看 Lean 形式化](北京市乡村振兴促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第二款的禁止性要求，第一款的倡导性内容不在此定义中。
+@[reducible]
+def meetsProhibitions (conflictsWithHigherNorms infringesPersonalRights
+    infringesDemocraticRights infringesLawfulPropertyRights : Bool) : Prop :=
+  conflictsWithHigherNorms = false ∧ infringesPersonalRights = false ∧
+    infringesDemocraticRights = false ∧ infringesLawfulPropertyRights = false
+
+theorem villageConventionProtectsDemocraticRights {conflict personal democratic property : Bool}
+    (h : meetsProhibitions conflict personal democratic property) : democratic = false :=
+  h.2.2.1
+
+example : meetsProhibitions false false false false := by decide
+example : ¬ meetsProhibitions false false true false := by decide
+example : ¬ meetsProhibitions true false false false := by decide
+```
+
+</details>
+
 ### [北京市人口与计划生育条例](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523)
 
 国家库镜像公布日 2021-11-26，施行日 2021-11-26。
@@ -962,6 +1061,35 @@ example : (amount39 2 4999999, amount39 2 5000000, amount39 2 10000000, amount39
 
 </details>
 
+### [北京市人大常委会组成人员守则](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9db53967cc8)
+
+1993年9月16日通过，自通过之日起施行。
+
+> 第十三条
+> 常委会组成人员严重违反本守则的，应当向主任会议或常委会会议作出检查。
+
+[第 13 条 · 全文 · 查看 Lean 形式化](北京市人大常委会组成人员守则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断常委会组成人员依本条作出检查的义务。
+@[reducible]
+def reviewDutyMet (seriousViolation reportedToChairMeeting reportedToStandingCommittee : Bool) : Prop :=
+  seriousViolation = false ∨ reportedToChairMeeting = true ∨ reportedToStandingCommittee = true
+
+theorem seriousViolationRequiresReview (chair standing : Bool) :
+    reviewDutyMet true chair standing ↔ chair = true ∨ standing = true := by
+  simp [reviewDutyMet]
+
+example : reviewDutyMet true false true := by decide
+example : reviewDutyMet false false false := by decide
+example : ¬ reviewDutyMet true false false := by decide
+```
+
+</details>
+
 ### [北京市人民代表大会代表建议、批评和意见办理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1)
 
 国家库镜像公布日 2026-07-31，施行日 2026-07-31。
@@ -987,6 +1115,68 @@ theorem notOverdue25 (elapsed : Nat) :
 
 example : (daysLeft25 1 true 14, daysLeft25 1 true 15, daysLeft25 1 true 16, daysLeft25 1 false 15) =
     (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市人民代表大会代表视察办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f008e2d30)
+
+2007年10月30日修订。
+
+> 第三条　市人民代表大会常务委员会（以下简称市人大常委会）在市人民代表大会召开之前，应当组织或者委托区、县人大常委会组织代表就市人民代表大会及其常务委员会决议、决定的贯彻落实情况，本市国民经济和社会发展计划、预算的执行情况，以及人民群众普遍关心的问题进行集中视察。
+>
+> 集中视察应当制定视察方案，确定视察内容时应当听取代表和有关方面的意见。视察方案经市人大常委会主任会议同意后实施。
+
+[第 3 条 · 全文 · 查看 Lean 形式化](北京市人民代表大会代表视察办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第二款的方案程序，意见须在确定视察内容时听取，同意须先于实施。
+@[reducible]
+def «集中视察方案程序» («已制定方案» «已听取代表意见» «已听取有关方面意见» «主任会议事先同意» : Bool) : Prop :=
+  «已制定方案» = true ∧ «已听取代表意见» = true ∧
+    «已听取有关方面意见» = true ∧ «主任会议事先同意» = true
+
+theorem «集中视察方案实施需经同意» («同意» : Bool) :
+    «集中视察方案程序» true true true «同意» ↔ «同意» = true := by
+  simp [«集中视察方案程序»]
+
+example : «集中视察方案程序» true true true true := by decide
+example : ¬ «集中视察方案程序» true true true false := by decide
+example : ¬ «集中视察方案程序» true true false true := by decide
+```
+
+</details>
+
+> 第十条　代表参加市人大常委会统一安排的视察，可以就视察中发现的重大问题，向市人大常委会有关工作机构书面提出约见本级或者下级有关国家机关负责人。
+>
+> 市人大常委会有关工作机构接到代表提出的约见要求后，应当及时同有关国家机关联系，并作出安排。
+>
+> 被约见的有关国家机关负责人或者其委托的负责人员应当听取代表的建议、批评和意见，给予必要的说明和回答。
+
+[第 10 条 · 全文 · 查看 Lean 形式化](北京市人民代表大会代表视察办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 只建模第一款。书面请求须向市人大常委会有关工作机构提出，
+-- 拟约见对象须为本级或者下级有关国家机关负责人。
+@[reducible]
+def «可提出约见» («统一安排视察» «视察中发现重大问题» «书面请求符合上述要求» : Bool) : Prop :=
+  «统一安排视察» = true ∧ «视察中发现重大问题» = true ∧ «书面请求符合上述要求» = true
+
+theorem «书面约见适用统一安排视察中的重大问题» («统一安排» «重大问题» : Bool) :
+    «可提出约见» «统一安排» «重大问题» true ↔
+      «统一安排» = true ∧ «重大问题» = true := by
+  simp [«可提出约见»]
+
+example : «可提出约见» true true true := by decide
+example : ¬ «可提出约见» false true true := by decide
+example : ¬ «可提出约见» true false true := by decide
+example : ¬ «可提出约见» true true false := by decide
 ```
 
 </details>
@@ -1464,6 +1654,36 @@ theorem exactHalfCannotPass (half : Nat) :
 
 example : assemblyMotionPasses 100 51 := by simp [assemblyMotionPasses]
 example : ¬ assemblyMotionPasses 100 50 := by simp [assemblyMotionPasses]
+```
+
+</details>
+
+### [北京市人民防空条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280dd4aa4e42)
+
+2002年3月29日通过，2002年5月1日起施行。
+
+> 第四条 市和区、县人民政府应当将负担的人民防空经费列入同级财政预算。
+>
+> 有关单位应当按照国家和本市的规定负担人民防空费用。
+
+[第 4 条 · 全文 · 查看 Lean 形式化](北京市人民防空条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模市和区、县人民政府将自身负担的经费列入同级财政预算的要求。
+@[reducible]
+def meetsBudgetDuty (governmentBearsExpense inSameLevelBudget : Bool) : Prop :=
+  governmentBearsExpense = true → inSameLevelBudget = true
+
+theorem requiredExpenseNeedsSameLevelBudget (budgeted : Bool) :
+    meetsBudgetDuty true budgeted ↔ budgeted = true := by
+  simp [meetsBudgetDuty]
+
+example : meetsBudgetDuty true true := by decide
+example : ¬ meetsBudgetDuty true false := by decide
+example : meetsBudgetDuty false false := by decide
 ```
 
 </details>
@@ -1997,6 +2217,72 @@ example : (amount42 1 4999999, amount42 1 5000000, amount42 1 10000000, amount42
 
 </details>
 
+### [北京市保守国家秘密条例](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964c30df95172)
+
+2021年4月16日通过，2021年10月1日起施行。
+
+> 第八条　市、区人民政府应当加强保密基础设施建设和关键保密科技产品配备。市保密行政管理部门应当指导推动关键保密科技产品的研发、应用工作。
+>
+> 保密行政管理部门履行职责所需经费，列入本级预算。机关、单位开展保密工作所需经费应当列入本机关、本单位的年度预算或者年度收支计划。
+
+[第 8 条 · 第二款经费 · 查看 Lean 形式化](北京市保守国家秘密条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第二款，两个经费项目分别由相应的部门和机关、单位落实。
+@[reducible]
+def fundingRequirementsMet (localBudget annualBudget annualPlan : Bool) : Prop :=
+  localBudget = true ∧ (annualBudget = true ∨ annualPlan = true)
+
+theorem agencyBudgetRequiresLocalBudget (annualBudget annualPlan : Bool) :
+    fundingRequirementsMet true annualBudget annualPlan ↔
+      annualBudget = true ∨ annualPlan = true := by
+  simp [fundingRequirementsMet]
+
+example : fundingRequirementsMet true false true := by decide
+example : ¬ fundingRequirementsMet false true true := by decide
+example : ¬ fundingRequirementsMet true false false := by decide
+```
+
+</details>
+
+### [北京市信访条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e505b2c8e)
+
+2006年9月15日修订，2007年1月1日起施行。
+
+> 第二十五条
+> 信访人采用走访形式提出信访请求的，应当在公布的接待时间到依法有权处理的本级或者上级机关设立或者指定的信访接待场所提出。
+>
+> 多人采用走访形式提出共同信访请求的，应当推举代表，代表人数不得超过五人。代表应当如实向其他信访人转达处理或者答复意见。
+
+[第 25 条 · 全文 · 查看 Lean 形式化](北京市信访条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于多人共同走访时的代表推举及意见转达。
+@[reducible]
+def jointVisitRepresentation (representatives : Nat) (faithfulRelay : Bool) : Prop :=
+  0 < representatives ∧ representatives ≤ 5 ∧ faithfulRelay = true
+
+theorem jointVisitRequiresRepresentatives {representatives : Nat} {faithfulRelay : Bool}
+    (h : jointVisitRepresentation representatives faithfulRelay) :
+    representatives ∈ [1, 2, 3, 4, 5] := by
+  obtain ⟨positive, bounded, _⟩ := h
+  simp
+  omega
+
+example : jointVisitRepresentation 5 true := by decide
+example : ¬ jointVisitRepresentation 6 true := by decide
+example : ¬ jointVisitRepresentation 0 true := by decide
+example : ¬ jointVisitRepresentation 5 false := by decide
+```
+
+</details>
+
 ### [北京市全民健身条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128306abc73f1)
 
 2017年1月20日通过，2017年3月1日起施行。
@@ -2298,6 +2584,65 @@ example : ¬ vehicleEntryProhibited False False True := by simp [vehicleEntryPro
 
 </details>
 
+### [北京市公路条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875b92d339b)
+
+2007年7月27日通过，2010年12月23日修正。
+
+> 第四十五条
+> 政府还贷收费公路的车辆通行费，除必要的管理、养护费用从财政部门批准的车辆通行费预算中列支外，应当全部用于偿还贷款，不得挪作他用。
+>
+> 经营性收费公路的通行费收入应当按照国家和本市规定的标准，保证收费公路的养护费用。
+>
+> 收费公路经营管理者应当按照规定及时向市公路管理机构提供收费、还贷、路况、交通流量、养护和管理等有关信息资料。信息资料涉及商业秘密的，市公路管理机构应当予以保密。
+
+[第 45 条 · 全文 · 查看 Lean 形式化](北京市公路条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于政府还贷收费公路通行费，必要管理养护费用已获财政部门批准。
+@[reducible]
+def allocationMeetsArticle (total approvedCosts repayment : Nat) : Prop :=
+  approvedCosts + repayment = total
+
+theorem repaymentEqualsRemainder {total approvedCosts repayment : Nat}
+    (h : allocationMeetsArticle total approvedCosts repayment) :
+    repayment = total - approvedCosts := by
+  unfold allocationMeetsArticle at h
+  omega
+
+example : allocationMeetsArticle 100 20 80 := by decide
+example : ¬ allocationMeetsArticle 100 20 79 := by decide
+example : ¬ allocationMeetsArticle 100 101 0 := by decide
+```
+
+</details>
+
+> 第五十一条 乡道、村道建设资金应当按照本市有关规定列入政府的财政预算。
+>
+> 鼓励沿线受益单位捐助、企业和个人捐款用于乡道、村道建设；鼓励多渠道筹集社会资金投资乡道、村道建设。
+
+[第 51 条 · 全文 · 查看 Lean 形式化](北京市公路条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模乡道、村道建设资金的财政预算义务。
+@[reducible]
+def budgetDutyMet (includedInBudget : Bool) : Prop :=
+  includedInBudget = true
+
+theorem socialFundingDoesNotDischargeBudgetDuty :
+    ¬ budgetDutyMet false := by decide
+
+example : budgetDutyMet true := by decide
+example : ¬ budgetDutyMet false := by decide
+```
+
+</details>
+
 ### [北京市养犬管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f5b084fc1)
 
 2003年9月5日通过。
@@ -2560,6 +2905,40 @@ example : (amount46 1 19999, amount46 1 20000, amount46 1 50000, amount46 1 5000
 
 </details>
 
+### [北京市农村股份合作企业暂行条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7fe3416f7)
+
+1996年9月6日通过，2016年11月25日修正。
+
+> 第七条　农村股份合作企业不得向负无限责任的经济组织投资。向其他经济组织投资的，其投资总额不得超过本企业净资产的百分之五十；在投资后，接受被投资经济组织以利润转增的资本，其增加额不包括在内。
+>
+> 农村股份合作企业向其他经济组织投资、为合作股东或者他人提供经济担保，必须由理事会决定。
+
+[第 7 条 · 本条部分规则 · 查看 Lean 形式化](北京市农村股份合作企业暂行条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅形式化对外投资的对象、投资上限及理事会决定。投资额不计投资后以被投资组织利润转增的资本。
+@[reducible]
+def investmentMeetsArticle
+    (netAssets countedInvestment : Nat) (unlimitedLiability boardDecided : Bool) : Prop :=
+  unlimitedLiability = false ∧ 2 * countedInvestment ≤ netAssets ∧ boardDecided = true
+
+theorem investmentCapWithBoardDecision (netAssets countedInvestment : Nat) :
+    investmentMeetsArticle netAssets countedInvestment false true ↔
+      countedInvestment ≤ netAssets / 2 := by
+  simp only [investmentMeetsArticle, and_true, true_and]
+  omega
+
+example : investmentMeetsArticle 101 50 false true := by decide
+example : ¬ investmentMeetsArticle 101 51 false true := by decide
+example : ¬ investmentMeetsArticle 100 50 true true := by decide
+example : ¬ investmentMeetsArticle 100 50 false false := by decide
+```
+
+</details>
+
 ### [北京市农村集体资产管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128747d013265)
 
 1993年5月7日通过，2010年12月23日第二次修正。
@@ -2682,6 +3061,59 @@ theorem auditOnAnyListedTrigger (leaves distribution request government : Bool) 
 
 example : auditRequired false false true false = true := by decide
 example : auditRequired false false false false = false := by decide
+```
+
+</details>
+
+### [北京市出租汽车管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d53a22bb4)
+
+1997年10月16日通过，2001年5月18日第一次修订，2002年3月29日第二次修订。
+
+> 第十八条　出租汽车乘客对出租汽车经营者及其从业人员在营运中侵犯其合法权益的行为，有权向出租汽车经营者反映或者向交通行政主管部门投诉。
+>
+> 乘客反映服务质量问题或者投诉应当自权利被侵犯之日起30天内提出，投诉时应当提供书面材料和出租汽车专用收费凭证、车辆牌号等证据。
+
+[第 18 条 · 投诉时限及举证 · 查看 Lean 形式化](北京市出租汽车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断针对营运中侵害合法权益行为的投诉时限和举证要求。
+@[reducible]
+def taxiComplaintMeetsRequirements (daysSinceInfringement : Nat)
+    (writtenMaterials requiredEvidence : Bool) : Prop :=
+  daysSinceInfringement ≤ 30 ∧ writtenMaterials = true ∧ requiredEvidence = true
+
+theorem lateTaxiComplaintFails (days : Nat) (materials evidence : Bool)
+    (late : 30 < days) : ¬ taxiComplaintMeetsRequirements days materials evidence := by
+  intro eligible
+  exact (Nat.not_le_of_lt late) eligible.1
+
+example : taxiComplaintMeetsRequirements 30 true true := by decide
+example : ¬ taxiComplaintMeetsRequirements 31 true true := by decide
+example : ¬ taxiComplaintMeetsRequirements 30 true false := by decide
+```
+
+</details>
+
+> 第十九条　交通行政主管部门受理乘客投诉后，应当及时调查处理，并在30天内将处理结果答复投诉人。
+
+[第 19 条 · 答复时限 · 查看 Lean 形式化](北京市出租汽车管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断已受理投诉的答复时限，参数为受理至答复的天数。
+@[reducible]
+def taxiComplaintResponseInTime (daysAfterAcceptance : Nat) : Prop :=
+  daysAfterAcceptance ≤ 30
+
+theorem responseOnDayThirtyMeetsDeadline : taxiComplaintResponseInTime 30 := by decide
+
+example : taxiComplaintResponseInTime 29 := by decide
+example : ¬ taxiComplaintResponseInTime 31 := by decide
 ```
 
 </details>
@@ -2939,6 +3371,39 @@ example : ¬ byElectionThresholds true 100 60 30 := by
 example : ¬ byElectionThresholds false 100 51 26 := by
   unfold byElectionThresholds
   decide
+```
+
+</details>
+
+### [北京市医院安全秩序管理规定](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172e54ed30719cc)
+
+2020年6月5日通过，2020年7月1日起施行。
+
+> 第十四条　医院应当建立健全投诉接待制度，规范投诉处理程序，做好宣传疏导工作，引导投诉人通过协商、调解、诉讼等合法途径解决纠纷。
+>
+> 发生医疗纠纷，医院医患关系调解部门应当立即派员与患者或者其近亲属沟通，积极化解纠纷；对可能引发治安或者刑事案件的，医院负责人应当及时介入处理。
+
+[第 14 条 · 第二款 · 查看 Lean 形式化](北京市医院安全秩序管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 只建模已发生医疗纠纷时的派员沟通与负责人介入义务。首个参数表示
+-- 纠纷可能引发治安或者刑事案件，第二个参数表示已立即派员与患者或其近亲属沟通。
+@[reducible]
+def disputeResponse (caseRisk immediateCommunication timelyDirectorResponse : Bool) : Prop :=
+  immediateCommunication = true ∧ (caseRisk = false ∨ timelyDirectorResponse = true)
+
+theorem escalatedDisputeNeedsBothActions (communication directorResponse : Bool) :
+    disputeResponse true communication directorResponse ↔
+      communication = true ∧ directorResponse = true := by
+  simp [disputeResponse]
+
+example : disputeResponse true true true := by decide
+example : disputeResponse false true false := by decide
+example : ¬ disputeResponse true true false := by decide
+example : ¬ disputeResponse false false true := by decide
 ```
 
 </details>
@@ -3305,6 +3770,83 @@ example : fellingFineInRange 100 300 := by decide
 example : fellingFineInRange 100 500 := by decide
 example : ¬ fellingFineInRange 100 299 := by decide
 example : ¬ fellingFineInRange 100 501 := by decide
+```
+
+</details>
+
+### [北京市可再生能源开发利用条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965610cc093f7d)
+
+2025年3月26日通过，2025年5月1日起施行。
+
+> 第八条　市发展改革部门应当会同经济和信息化、规划和自然资源、城市管理、水务、气象等部门和区人民政府，对本市可再生能源的类型、分布情况、应用领域等资源情况开展调查。
+>
+> 可再生能源资源的调查结果应当公布，但国家和本市规定需要保密的内容除外。
+
+[第 8 条 · 第二款 · 查看 Lean 形式化](北京市可再生能源开发利用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+@[reducible]
+def disclosureRequired (nationallySecret municipallySecret : Bool) : Prop :=
+  nationallySecret = false ∧ municipallySecret = false
+
+theorem municipalSecrecyExceptsDisclosure (nationallySecret : Bool) :
+    ¬ disclosureRequired nationallySecret true := by
+  simp [disclosureRequired]
+
+example : disclosureRequired false false := by decide
+example : ¬ disclosureRequired true false := by decide
+```
+
+</details>
+
+> 第二十四条　建设项目需要编制固定资产投资项目节能报告的，建设单位应当在节能报告中明确可再生能源开发利用情况，发展改革部门应当依法进行审查。
+
+[第 24 条 · 全文 · 查看 Lean 形式化](北京市可再生能源开发利用条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+@[reducible]
+def energyReportObligationsMet (reportRequired renewableUseStated lawfullyReviewed : Bool) : Prop :=
+  reportRequired = true → renewableUseStated = true ∧ lawfullyReviewed = true
+
+theorem requiredReportNeedsDisclosureAndReview {stated reviewed : Bool}
+    (h : energyReportObligationsMet true stated reviewed) :
+    stated = true ∧ reviewed = true := h rfl
+
+example : energyReportObligationsMet true true true := by decide
+example : ¬ energyReportObligationsMet true true false := by decide
+example : energyReportObligationsMet false false false := by decide
+```
+
+</details>
+
+> 第三十四条　本市优化可再生能源开发利用项目的相关审批程序，简化申报材料，缩短审批时间。
+>
+> 在固定资产投资项目立项手续中，对建设项目主体工程已经明确可再生能源开发利用内容的，不再单独办理可再生能源项目立项手续。
+
+[第 34 条 · 第二款 · 查看 Lean 形式化](北京市可再生能源开发利用条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+@[reducible]
+def separateProjectApprovalDispensedWith
+    (inFixedAssetApproval specifiedInMainWorks : Bool) : Prop :=
+  inFixedAssetApproval = true ∧ specifiedInMainWorks = true
+
+theorem specifiedInMainWorksDispensesWithSeparateApproval {specified : Bool}
+    (h : specified = true) : separateProjectApprovalDispensedWith true specified :=
+  ⟨rfl, h⟩
+
+example : separateProjectApprovalDispensedWith true true := by decide
+example : ¬ separateProjectApprovalDispensedWith true false := by decide
+example : ¬ separateProjectApprovalDispensedWith false true := by decide
 ```
 
 </details>
@@ -4757,6 +5299,181 @@ example : (amount85 1 499999, amount85 1 500000, amount85 1 1000000, amount85 1 
 
 </details>
 
+### [北京市城市基础设施特许经营条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280470ef4610)
+
+2005年12月1日通过，2006年3月1日起施行。
+
+> 第十一条
+> 实施机关按照实施方案，通过招标等公平竞争方式确定特许经营者并与之签订特许经营协议。
+
+[第 11 条 · 全文 · 查看 Lean 形式化](北京市城市基础设施特许经营条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于实施机关确定特许经营者并签约的程序，招标以外的方式也可满足公平竞争要求。
+@[reducible]
+def selectionProcedure (followsPlan fairCompetition agreementSigned : Bool) : Prop :=
+  followsPlan = true ∧ fairCompetition = true ∧ agreementSigned = true
+
+theorem selectionNeedsFairCompetition (fairCompetition : Bool) :
+    selectionProcedure true fairCompetition true ↔ fairCompetition = true := by
+  simp [selectionProcedure]
+
+example : selectionProcedure true true true := by decide
+example : ¬ selectionProcedure true false true := by decide
+example : ¬ selectionProcedure true true false := by decide
+```
+
+</details>
+
+> 第十三条
+> 特许经营协议中约定的特许经营期限根据行业特点、经营规模、经营方式等因素确定，但最长不得超过三十年。
+
+[第 13 条 · 全文 · 查看 Lean 形式化](北京市城市基础设施特许经营条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅检验条文的上限，具体期限由相关因素决定。
+@[reducible]
+def withinTermCap (years : Nat) : Prop := years ≤ 30
+
+theorem maximumTermBoundary : withinTermCap 30 ∧ ¬ withinTermCap 31 := by decide
+
+example : withinTermCap 20 := by decide
+example : ¬ withinTermCap 45 := by decide
+```
+
+</details>
+
+> 第十六条
+> 对于微利或者享受财政补贴的项目，特许经营协议中可以约定减免特许经营权使用费。
+
+[第 16 条 · 全文 · 查看 Lean 形式化](北京市城市基础设施特许经营条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断协议可约定减免的条件。
+@[reducible]
+def feeReliefMayBeAgreed (lowProfit enjoysFiscalSubsidy : Bool) : Prop :=
+  lowProfit = true ∨ enjoysFiscalSubsidy = true
+
+theorem feeReliefEligibility (lowProfit : Bool) :
+    feeReliefMayBeAgreed lowProfit false ↔ lowProfit = true := by
+  simp [feeReliefMayBeAgreed]
+
+example : feeReliefMayBeAgreed false true := by decide
+example : feeReliefMayBeAgreed true false := by decide
+example : ¬ feeReliefMayBeAgreed false false := by decide
+```
+
+</details>
+
+### [北京市城市更新条例](https://flk.npc.gov.cn/detail?id=ff80818186024df3018624c3dad042bf)
+
+2022年11月25日通过，2023年3月1日起施行。
+
+> 第十七条　城市更新项目应当依据控制性详细规划和项目更新需要，编制实施方案。符合本市简易低风险工程建设项目要求的，可以直接编制项目设计方案用于更新实施。
+
+[第 17 条 · 全文（仅形式化实施文件的编制条件） · 查看 Lean 形式化](北京市城市更新条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于城市更新项目。选择直接编制项目设计方案时，由调用方核实其是否符合本市简易低风险工程建设项目要求。
+inductive DocumentPath where
+  | implementationPlan
+  | directDesign
+
+@[reducible]
+def satisfiesDocumentationRule (path : DocumentPath)
+    (basedOnDetailedPlan basedOnUpdateNeeds qualifiesAsSimpleLowRisk : Bool) : Prop :=
+  match path with
+  | .implementationPlan => basedOnDetailedPlan = true ∧ basedOnUpdateNeeds = true
+  | .directDesign => qualifiesAsSimpleLowRisk = true
+
+theorem directDesignRequiresQualification (detailedPlan updateNeeds qualifies : Bool) :
+    satisfiesDocumentationRule .directDesign detailedPlan updateNeeds qualifies ↔ qualifies = true := by
+  rfl
+
+example : satisfiesDocumentationRule .implementationPlan true true false := by decide
+example : ¬ satisfiesDocumentationRule .implementationPlan true false true := by decide
+example : satisfiesDocumentationRule .directDesign false false true := by decide
+example : ¬ satisfiesDocumentationRule .directDesign true true false := by decide
+```
+
+</details>
+
+### [北京市基本农田保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d854f1174c)
+
+1994年5月21日通过，2016年11月25日修正。
+
+> 第八条　市人民政府对基本农田面积实行指标控制。全市基本农田划定方案由市土地、农业行政主管部门制定，报市人民政府批准。
+>
+> 区人民政府根据全市基本农田划定方案，结合当地实际情况，制定具体方案，报市人民政府批准后组织实施。
+>
+> 任何单位和个人不得擅自改变基本农田划定方案。确需改变的，必须报经原批准机关批准。
+
+[第 8 条 · 全文 · 查看 Lean 形式化](北京市基本农田保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第三款对基本农田划定方案变更的要求。
+@[reducible]
+def designationChangeMeetsArticle (necessary approvedByOriginalAuthority : Bool) : Prop :=
+  necessary = true ∧ approvedByOriginalAuthority = true
+
+theorem changeNeedsOriginalApproval (approved : Bool) :
+    designationChangeMeetsArticle true approved ↔ approved = true := by
+  simp [designationChangeMeetsArticle]
+
+example : designationChangeMeetsArticle true true := by decide
+example : ¬ designationChangeMeetsArticle true false := by decide
+example : ¬ designationChangeMeetsArticle false true := by decide
+```
+
+</details>
+
+> 第十条　基本农田的划定，由乡、镇人民政府负责。划定的基本农田面积不得低于上级人民政府下达的指标，并应当绘图、登记、造册，建立档案。
+>
+> 划定的基本农田，由区人民政府批准，并予以公布。
+
+[第 10 条 · 全文 · 查看 Lean 形式化](北京市基本农田保护条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于乡镇人民政府负责的划定，两项面积使用同一计量单位。
+@[reducible]
+def designationMeetsArticle
+    (target area : Nat) (mapped registered listed archived districtApproved published : Bool) :
+    Prop :=
+  target ≤ area ∧ mapped = true ∧ registered = true ∧ listed = true ∧
+    archived = true ∧ districtApproved = true ∧ published = true
+
+theorem designationMeetsTargetAndPublication {target area : Nat}
+    {mapped registered listed archived districtApproved published : Bool}
+    (h : designationMeetsArticle target area mapped registered listed archived districtApproved
+      published) : target ≤ area ∧ districtApproved = true ∧ published = true := by
+  obtain ⟨minimum, _, _, _, _, approval, publication⟩ := h
+  exact ⟨minimum, approval, publication⟩
+
+example : designationMeetsArticle 100 100 true true true true true true := by decide
+example : ¬ designationMeetsArticle 100 99 true true true true true true := by decide
+example : ¬ designationMeetsArticle 100 100 true true true true true false := by decide
+```
+
+</details>
+
 ### [北京市外商投资条例](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048ed7d6a549d)
 
 2024年5月31日通过，2024年7月1日起施行。
@@ -4865,6 +5582,62 @@ theorem higherRuleControlsCoveredInvestors (covered : Bool) :
 example : appliesByReference true false := by decide
 example : ¬ appliesByReference true true := by decide
 example : ¬ appliesByReference false false := by decide
+```
+
+</details>
+
+### [北京市大型群众性活动安全管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ccd862b2e)
+
+2005年9月9日通过，2010年7月30日修订，2010年12月1日起施行。
+
+> 第二十三条
+> 作出安全许可决定所依据的客观情况发生重大变化的，为了公共利益的需要，作出行政许可决定的公安机关可以变更或者撤回已经生效的安全许可并及时告知承办者。由此给大型活动承办者造成财产损失的，应当依法给予补偿。
+
+[第 23 条 · 全文 · 查看 Lean 形式化](北京市大型群众性活动安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于原许可机关已依本条变更或撤回生效许可后的补偿触发条件。
+@[reducible]
+def compensationRequired (qualifyingChangeOrWithdrawal resultingPropertyLoss : Bool) : Prop :=
+  qualifyingChangeOrWithdrawal = true ∧ resultingPropertyLoss = true
+
+theorem qualifyingLossRequiresCompensation (loss : Bool) :
+    compensationRequired true loss ↔ loss = true := by
+  simp [compensationRequired]
+
+example : compensationRequired true true := by decide
+example : ¬ compensationRequired true false := by decide
+example : ¬ compensationRequired false true := by decide
+```
+
+</details>
+
+> 第二十四条
+> 负有大型活动安全监督管理职责的部门及其工作人员不得向承办者或者主办者提出与安全监督管理无关的要求，不得强制承办者委托指定的风险评估机构或者保安服务公司。
+
+[第 24 条 · 全文 · 查看 Lean 形式化](北京市大型群众性活动安全管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于本条所列监督部门及其工作人员对主办者、承办者的行为。
+@[reducible]
+def supervisionMeetsArticle
+    (unrelatedDemand forcedDesignatedRiskAssessor forcedDesignatedSecurityCompany : Bool) : Prop :=
+  unrelatedDemand = false ∧ forcedDesignatedRiskAssessor = false ∧
+    forcedDesignatedSecurityCompany = false
+
+theorem unrelatedDemandViolatesArticle (riskAssessor securityCompany : Bool) :
+    ¬ supervisionMeetsArticle true riskAssessor securityCompany := by
+  simp [supervisionMeetsArticle]
+
+example : supervisionMeetsArticle false false false := by decide
+example : ¬ supervisionMeetsArticle false true false := by decide
+example : ¬ supervisionMeetsArticle false false true := by decide
 ```
 
 </details>
@@ -6158,6 +6931,142 @@ example : ¬ canRequestNonLocalCoordination True False := by simp [canRequestNon
 
 </details>
 
+### [北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0569bc359300d)
+
+2014年1月22日通过，2026年7月31日修订，自公布之日起施行。
+
+> 第十三条　代表应当按时出席本级人民代表大会会议。因健康等特殊原因不能出席会议的，市和区人民代表大会代表应当向代表团团长书面请假并得到批准，乡、民族乡、镇的人民代表大会代表应当向人民代表大会主席或者副主席书面请假并得到批准。
+>
+> 人民代表大会会议期间，因健康等特殊原因临时不能出席本级人民代表大会全体会议、代表团全体会议、小组会议的，市和区人民代表大会代表应当书面请假，经代表团团长同意后报大会秘书长批准，乡、民族乡、镇的人民代表大会代表应当向人民代表大会主席或者副主席书面请假并得到批准。
+
+[第 13 条 · 全文，建模范围见 rule · 查看 Lean 形式化](北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于因健康等特殊原因不能出席本级人民代表大会会议的代表。
+inductive CongressLevel where
+  | cityOrDistrict
+  | township
+
+@[reducible]
+def absenceLeaveComplies (level : CongressLevel)
+    (writtenRequestToDelegationHead headApproved writtenRequestToChair chairApproved : Bool) : Prop :=
+  match level with
+  | .cityOrDistrict => writtenRequestToDelegationHead = true ∧ headApproved = true
+  | .township => writtenRequestToChair = true ∧ chairApproved = true
+
+theorem leaveAuthoritiesByLevel (headRequest headApproval chairRequest chairApproval : Bool) :
+    (absenceLeaveComplies .cityOrDistrict headRequest headApproval chairRequest chairApproval ↔
+      headRequest = true ∧ headApproval = true) ∧
+    (absenceLeaveComplies .township headRequest headApproval chairRequest chairApproval ↔
+      chairRequest = true ∧ chairApproval = true) :=
+  ⟨Iff.rfl, Iff.rfl⟩
+
+example : absenceLeaveComplies .cityOrDistrict true true false false := by decide
+example : absenceLeaveComplies .township false false true true := by decide
+example : ¬ absenceLeaveComplies .township true true true false := by decide
+```
+
+</details>
+
+> 第十九条　市和区人民代表大会会议期间，代表十人以上联名，有权依照法律规定的程序书面提出对本级人民政府及其所属各部门、监察委员会、人民法院、人民检察院的质询案。乡、民族乡、镇的人民代表大会会议期间，代表十人以上联名，有权依照法律规定的程序书面提出对本级人民政府的质询案。
+>
+> 质询案应当写明质询对象、质询的问题和内容。
+>
+> 质询案按照主席团的决定，由受质询机关的负责人在主席团会议、大会全体会议或者有关的专门委员会会议上口头答复，或者由受质询机关书面答复。在主席团会议或者有关的专门委员会会议上答复的，提出质询案的代表有权列席会议，发表意见。
+>
+> 提出质询案的代表半数以上对答复不满意的，可以要求受质询机关再作答复。
+
+[第 19 条 · 全文，建模范围见 rule · 查看 Lean 形式化](北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 本模型只覆盖会议期间针对本级人民政府的质询案。
+@[reducible]
+def governmentInquiryMeetsArticle (signatories : Nat) (written procedureFollowed : Bool) : Prop :=
+  10 ≤ signatories ∧ written = true ∧ procedureFollowed = true
+
+theorem tenSignatoriesSuffice (signatories : Nat) :
+    governmentInquiryMeetsArticle signatories true true ↔ 10 ≤ signatories := by
+  simp [governmentInquiryMeetsArticle]
+
+example : governmentInquiryMeetsArticle 10 true true := by decide
+example : ¬ governmentInquiryMeetsArticle 9 true true := by decide
+example : ¬ governmentInquiryMeetsArticle 10 false true := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国农业技术推广法》办法](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648841c2856b8e)
+
+1995年6月8日通过。
+
+> 第九条
+> 农业技术推广机构的人员应当以专业技术人员为主，专业技术人员的比例应当占编制人员总数的百分之八十以上。
+>
+> 乡、镇以上农业技术推广机构中的专业技术人员，应当具有中等以上有关专业学历。
+
+[第 9 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国农业技术推广法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于已有正数人员编制的乡、镇以上农业技术推广机构。专业和学历条件由调用方核实。
+@[reducible]
+def staffingMeetsArticle (total technical : Nat) (allHaveRelevantEducation : Bool) : Prop :=
+  0 < total ∧ technical ≤ total ∧ 4 * total ≤ 5 * technical ∧
+    allHaveRelevantEducation = true
+
+theorem fourFifthsWithRequiredEducation (technical : Nat) (education : Bool) :
+    staffingMeetsArticle 100 technical education ↔
+      80 ≤ technical ∧ technical ≤ 100 ∧ education = true := by
+  constructor
+  · rintro ⟨_, capacity, ratio, qualified⟩
+    exact ⟨by omega, capacity, qualified⟩
+  · rintro ⟨minimum, capacity, qualified⟩
+    exact ⟨by decide, capacity, by omega, qualified⟩
+
+example : staffingMeetsArticle 100 80 true := by decide
+example : ¬ staffingMeetsArticle 100 79 true := by decide
+example : ¬ staffingMeetsArticle 100 80 false := by decide
+```
+
+</details>
+
+> 第十三条
+> 各级农业技术推广机构应当制定农业技术推广项目计划，经同级农业技术推广行政部门批准后实施。重点农业技术推广项目应当列入同级人民政府科技发展计划，并下达实施。
+>
+> 列入计划的农业技术推广项目所需经费，在农业技术推广资金或者科技经费中列支。
+
+[第 13 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国农业技术推广法》办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断第一款的实施程序。批准、列入计划和下达实施均按原文规定的机关和顺序判定。
+@[reducible]
+def implementationProcedureMet (key priorApproval listed dispatched : Bool) : Prop :=
+  priorApproval = true ∧ (key = true → listed = true ∧ dispatched = true)
+
+theorem keyProjectRequiresBothPlans (approved listed dispatched : Bool) :
+    implementationProcedureMet true approved listed dispatched ↔
+      approved = true ∧ listed = true ∧ dispatched = true := by
+  simp [implementationProcedureMet]
+
+example : implementationProcedureMet true true true true := by decide
+example : ¬ implementationProcedureMet true true true false := by decide
+example : implementationProcedureMet false true false false := by decide
+example : ¬ implementationProcedureMet false false true true := by decide
+```
+
+</details>
+
 ### [北京市实施《中华人民共和国农民专业合作社法》办法](https://flk.npc.gov.cn/detail?id=ff808181971b86bf01978c3aeabd19cd)
 
 2009年11月20日通过，2025年5月30日修正。
@@ -6506,6 +7415,118 @@ example : (amount39 1 9999999, amount39 1 10000000, amount39 1 50000000, amount3
 
 </details>
 
+### [北京市实施《中华人民共和国国家通用语言文字法》若干规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280bdcb44c97)
+
+2003年5月30日通过，2003年8月1日起施行。
+
+> 第九条　本市各有关部门新录（聘）用以普通话作为工作语言的播音员、节目主持人和影视话剧演员、教师、国家机关工作人员时，应当进行普通话水平测试，达到国家规定的等级标准。
+
+[第 9 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国国家通用语言文字法》若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 本市有关部门新录（聘）用第九条列明的岗位人员时，判断本条的测试和等级要求。
+@[reducible]
+def appointmentMeetsLanguageRequirement (mandarinWorkLanguage tested meetsNationalGrade : Bool) : Prop :=
+  mandarinWorkLanguage = true → tested = true ∧ meetsNationalGrade = true
+
+theorem mandarinWorkLanguageRequiresTestAndStandard (tested meetsNationalGrade : Bool) :
+    appointmentMeetsLanguageRequirement true tested meetsNationalGrade ↔
+      tested = true ∧ meetsNationalGrade = true := by
+  simp [appointmentMeetsLanguageRequirement]
+
+example : appointmentMeetsLanguageRequirement true true true := by decide
+example : ¬ appointmentMeetsLanguageRequirement true true false := by decide
+example : ¬ appointmentMeetsLanguageRequirement true false true := by decide
+example : appointmentMeetsLanguageRequirement false false false := by decide
+```
+
+</details>
+
+> 第十二条　本市公共场所使用的题词和招牌中的手书字，提倡使用规范汉字。
+>
+> 本市山川、河流等地名标志，行政区划名称标志，居民地名称以及路名、街名、站名、桥名、建筑物名称标志，名胜古迹、纪念地、游览地标志等公共场所的设施用字应当使用规范汉字。
+>
+> 违反第二款规定的，由有关行政部门责令改正；拒不改正的，予以警告，并督促其限期改正。
+
+[第 12 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国国家通用语言文字法》若干规定.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断第三款的警告与督促限期改正，违反第二款时的责令改正独立适用。
+@[reducible]
+def warningAndTimedCorrection (facilityTextViolation refusalToCorrect : Bool) : Prop :=
+  facilityTextViolation = true ∧ refusalToCorrect = true
+
+theorem warningRequiresViolationAndRefusal {violation refusal : Bool}
+    (h : warningAndTimedCorrection violation refusal) :
+    violation = true ∧ refusal = true := h
+
+example : warningAndTimedCorrection true true := by decide
+example : ¬ warningAndTimedCorrection true false := by decide
+example : ¬ warningAndTimedCorrection false true := by decide
+```
+
+</details>
+
+> 第十五条　以普通话作为工作语言的岗位，其工作人员应当在工作中坚持使用普通话。违反规定的，由所在单位对其进行批评教育，责令改正。
+
+[第 15 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国国家通用语言文字法》若干规定.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断所在单位批评教育并责令改正的触发条件。
+@[reducible]
+def employerMustEducateAndOrderCorrection (mandarinWorkLanguage usesMandarinAtWork : Bool) : Prop :=
+  mandarinWorkLanguage = true ∧ usesMandarinAtWork = false
+
+theorem nonuseTriggersEmployerAction (usesMandarinAtWork : Bool) :
+    employerMustEducateAndOrderCorrection true usesMandarinAtWork ↔
+      usesMandarinAtWork = false := by
+  simp [employerMustEducateAndOrderCorrection]
+
+example : employerMustEducateAndOrderCorrection true false := by decide
+example : ¬ employerMustEducateAndOrderCorrection true true := by decide
+example : ¬ employerMustEducateAndOrderCorrection false false := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国国防教育法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810fe825169)
+
+2007年7月27日通过，2007年9月15日起施行。
+
+> 第二十五条 市和区、县人民政府应当统筹国防教育基地的规划、建设和管理。
+>
+> 国防教育基地应当对有组织的中小学生免费开放，在全民国防教育日向社会免费开放。
+
+[第 25 条 · 第二款 · 查看 Lean 形式化](北京市实施《中华人民共和国国防教育法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 只判断第二款的免费开放义务。organizedSchoolPupils 表示有组织的中小学生。
+@[reducible]
+def freeAdmissionRequired (organizedSchoolPupils educationDay : Bool) : Prop :=
+  organizedSchoolPupils = true ∨ educationDay = true
+
+theorem educationDayTriggersFreeAdmission (organizedSchoolPupils : Bool) :
+    freeAdmissionRequired organizedSchoolPupils true := Or.inr rfl
+
+example : freeAdmissionRequired true false := by decide
+example : freeAdmissionRequired false true := by decide
+example : ¬ freeAdmissionRequired false false := by decide
+```
+
+</details>
+
 ### [北京市实施《中华人民共和国城市居民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0570acb60460f)
 
 国家库镜像公布日 2026-07-31，施行日 2026-12-01。
@@ -6537,6 +7558,42 @@ example : (daysLeft15 1 false 4, daysLeft15 1 false 5, daysLeft15 1 false 6, day
     (some 1, some 0, some (-1), none) := by decide
 example : (daysLeft15 2 false 2, daysLeft15 2 false 3, daysLeft15 2 false 4, daysLeft15 2 true 3) =
     (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国妇女权益保障法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cc53d2b26)
+
+1994年5月21日通过，2009年9月25日修订，2009年11月1日起施行。
+
+> 第十五条
+> 学校在录取学生时应当坚持男女平等的原则，除国家规定的特殊专业外，不得以性别为由拒绝录取女性或者提高对女性的录取标准。
+>
+> 学校应当进行男女平等基本国策教育，并根据女性青少年特点，进行青春期的心理、生理卫生教育，开展适合女性青少年特点的体育、文化娱乐活动，保障女性青少年身心健康发展。
+
+[第 15 条 · 第一款录取限制及例外 · 查看 Lean 形式化](北京市实施《中华人民共和国妇女权益保障法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于学校录取。后两个参数均指以性别为由的行为。
+-- 此处表达第一款的具体禁止及例外，第二款职责另由条文规定。
+@[reducible]
+def admissionPracticeProhibited
+    (nationallyDesignatedSpecialMajor rejectedWoman raisedStandardForWomen : Bool) : Prop :=
+  nationallyDesignatedSpecialMajor = false ∧
+    (rejectedWoman = true ∨ raisedStandardForWomen = true)
+
+theorem ordinaryMajorProhibitsEitherAdmissionPractice (rejected raised : Bool) :
+    admissionPracticeProhibited false rejected raised ↔
+      rejected = true ∨ raised = true := by
+  simp [admissionPracticeProhibited]
+
+example : admissionPracticeProhibited false true false := by decide
+example : admissionPracticeProhibited false false true := by decide
+example : ¬ admissionPracticeProhibited true true false := by decide
+example : ¬ admissionPracticeProhibited false false false := by decide
 ```
 
 </details>
@@ -6600,6 +7657,42 @@ theorem notOverdue51 (elapsed : Nat) :
 
 example : (daysLeft51 1 true 14, daysLeft51 1 true 15, daysLeft51 1 true 16, daysLeft51 1 false 15) =
     (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国归侨侨眷权益保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e43b52c81)
+
+1994年1月14日通过，2005年10月20日修正。
+
+> 第十六条
+> 国家机关、社会团体和国有企业、事业单位招用职工时，在同等条件下，应当优先录用归侨学生、归侨子女和华侨在国内的子女。
+>
+> 归侨学生、归侨子女和华侨在国内的子女组织起来就业和自谋职业的，有关部门应当给予扶持。
+
+[第 16 条 · 第一款 · 查看 Lean 形式化](北京市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第一款的招用职工情形，单位和人员的身份由调用方核实。
+@[reducible]
+def priorityRequired (coveredEmployer equalQualifications returnedOverseasStudent
+    childOfReturnee childInChinaOfOverseasChinese : Bool) : Prop :=
+  coveredEmployer = true ∧ equalQualifications = true ∧
+    (returnedOverseasStudent = true ∨ childOfReturnee = true ∨
+      childInChinaOfOverseasChinese = true)
+
+theorem equalQualificationsTriggerPriority (student child childInChina : Bool) :
+    priorityRequired true true student child childInChina ↔
+      student = true ∨ child = true ∨ childInChina = true := by
+  simp [priorityRequired]
+
+example : priorityRequired true true false false true := by decide
+example : ¬ priorityRequired true false false false true := by decide
+example : ¬ priorityRequired false true true false false := by decide
+example : ¬ priorityRequired true true false false false := by decide
 ```
 
 </details>
@@ -6719,6 +7812,68 @@ example : (daysLeft14 1 false 4, daysLeft14 1 false 5, daysLeft14 1 false 6, day
     (some 1, some 0, some (-1), none) := by decide
 example : (daysLeft14 2 false 2, daysLeft14 2 false 3, daysLeft14 2 false 4, daysLeft14 2 true 3) =
     (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国档案法》办法](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648848ad866b96)
+
+1997年10月16日通过，2001年8月3日第一次修正，2016年11月25日第二次修正。
+
+> 第九条　综合档案馆的设立、变更和撤销，由同级人民政府批准；专门档案馆的设立、变更和撤销，经市档案行政管理部门审核后，由市人民政府批准；单位档案机构的设立、变更和撤销，应当分别向市或者区档案行政管理部门申报登记。
+
+[第 9 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国档案法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive ArchiveKind where
+  | comprehensive | specialized | unit
+
+-- 限于设立、变更或撤销。申报登记的管辖机关由调用方核实。
+@[reducible]
+def organizationProcedureMet (kind : ArchiveKind)
+    (sameLevelApproval priorMunicipalReview municipalApproval filedWithCompetentOffice : Bool) :
+    Prop :=
+  match kind with
+  | .comprehensive => sameLevelApproval = true
+  | .specialized => priorMunicipalReview = true ∧ municipalApproval = true
+  | .unit => filedWithCompetentOffice = true
+
+theorem specializedArchiveRequiresPriorReview (localApproval review cityApproval filed : Bool) :
+    organizationProcedureMet .specialized localApproval review cityApproval filed ↔
+      review = true ∧ cityApproval = true := by
+  rfl
+
+example : organizationProcedureMet .specialized false true true false := by decide
+example : ¬ organizationProcedureMet .specialized true false true true := by decide
+example : organizationProcedureMet .unit false false false true := by decide
+```
+
+</details>
+
+> 第三十二条　单位或者个人可以无偿利用其移交、捐赠、寄存在档案馆的档案；利用其他档案的，应当按照国家和本市的有关规定缴纳费用。
+
+[第 32 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国档案法》办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于单位或个人利用档案馆档案。三个参数均指该利用者本人的行为。
+@[reducible]
+def eligibleForFreeUse (transferred donated deposited : Bool) : Prop :=
+  transferred = true ∨ donated = true ∨ deposited = true
+
+theorem ownContributionsQualifyForFreeUse (transferred donated deposited : Bool) :
+    eligibleForFreeUse transferred donated deposited ↔
+      transferred = true ∨ donated = true ∨ deposited = true := by
+  rfl
+
+example : eligibleForFreeUse false true false := by decide
+example : eligibleForFreeUse false false true := by decide
+example : ¬ eligibleForFreeUse false false false := by decide
 ```
 
 </details>
@@ -6860,6 +8015,100 @@ theorem offset36 (fen : Nat) :
 
 example : (amount36 1 499999, amount36 1 500000, amount36 1 2000000, amount36 1 2000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国民办教育促进法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f4d014fb3)
+
+2006年11月3日通过。
+
+> 第二十条　实施学历教育的民办学校应当建立学籍管理制度，并报审批机关备案；实施非学历教育的民办学校应当建立学生注册登记制度，建立学业成绩档案。
+
+[第 20 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国民办教育促进法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 按民办学校所实施的教育类型，核对该类型的义务。
+@[reducible]
+def «学生管理程序» («学历教育» «有学籍制度» «已向审批机关备案» «有注册制度» «有成绩档案» : Bool) : Prop :=
+  if «学历教育» then «有学籍制度» = true ∧ «已向审批机关备案» = true
+  else «有注册制度» = true ∧ «有成绩档案» = true
+
+theorem «学籍管理制度须报审批机关备案» («备案» «注册» «成绩» : Bool) :
+    «学生管理程序» true true «备案» «注册» «成绩» ↔ «备案» = true := by
+  simp [«学生管理程序»]
+
+example : «学生管理程序» true true true false false := by decide
+example : ¬ «学生管理程序» true true false true true := by decide
+example : «学生管理程序» false false false true true := by decide
+example : ¬ «学生管理程序» false false false true false := by decide
+```
+
+</details>
+
+> 第二十八条　民办学校变更学校地址或者在审批机关批准的区域外增设教学地点的，应当重新办理审批、登记手续。民办学校在审批机关批准的区域内增设教学地点的，应当报审批机关备案，未备案的，由审批机关责令限期改正。
+
+[第 28 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国民办教育促进法》办法.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 每次核对一项地址变更或教学地点增设。这里只建模学校办理手续的义务。
+inductive «地点事项» where
+  | «变更地址»
+  | «区域外增设»
+  | «区域内增设»
+
+@[reducible]
+def «地点手续完成» («事项» : «地点事项») («已重新审批» «已重新登记» «已向审批机关备案» : Bool) : Prop :=
+  match «事项» with
+  | .«变更地址» | .«区域外增设» => «已重新审批» = true ∧ «已重新登记» = true
+  | .«区域内增设» => «已向审批机关备案» = true
+
+theorem «区域外增设须重新审批和登记» («审批» «登记» «备案» : Bool) :
+    «地点手续完成» .«区域外增设» «审批» «登记» «备案» ↔ «审批» = true ∧ «登记» = true := by
+  rfl
+
+example : «地点手续完成» .«变更地址» true true false := by decide
+example : «地点手续完成» .«区域内增设» false false true := by decide
+example : ¬ «地点手续完成» .«区域外增设» true false true := by decide
+example : ¬ «地点手续完成» .«区域内增设» true true false := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国气象法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5b451c07b0)
+
+2005年12月1日通过，2019年7月26日修正。
+
+> 第五条  市和区气象主管机构在上级气象主管机构和本级人民政府的领导下，负责本行政区域内的气象工作。未设置气象主管机构的区，其气象工作由市气象主管机构负责。
+>
+> 发展改革、财政、规划自然资源、住房城乡建设、水务、公安、应急管理、广播电视、通信等部门应当按照各自的职责做好与气象相关的工作。
+
+[第 5 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国气象法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第一款的区内气象工作主管机构，既有区级机构与未设区级机构两种情形分别处理。
+inductive MeteorologicalAgency
+  | city
+  | district
+  deriving DecidableEq
+
+def responsibleDistrictAgency (hasDistrictAgency : Bool) : MeteorologicalAgency :=
+  if hasDistrictAgency then .district else .city
+
+theorem cityResponsibleWithoutDistrictAgency :
+    responsibleDistrictAgency false = .city := rfl
+
+example : responsibleDistrictAgency true = .district := rfl
+example : responsibleDistrictAgency true ≠ .city := by decide
 ```
 
 </details>
@@ -7064,6 +8313,37 @@ example : mustCompensateServiceLoss false .direct = false := by decide
 
 </details>
 
+### [北京市实施《中华人民共和国渔业法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286efc9d2d2c)
+
+1990年9月8日通过，1997年4月15日修正，2007年7月27日修订，2007年9月1日起施行。
+
+> 第十四条
+> 在密云水库、怀柔水库、官厅水库以及其他重要渔业水域从事捕捞作业的单位和个人应当依法申请领取捕捞许可证。区、县渔政监督管理机构具体负责捕捞许可证的办理。
+>
+> 前款规定的其他重要渔业水域由市渔业行政主管部门向社会公布。
+
+[第 14 条 · 申请义务 · 查看 Lean 形式化](北京市实施《中华人民共和国渔业法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断本条对捕捞作业单位或个人的申请义务，不判断许可证办理或核发结果。
+@[reducible]
+def mustApplyForFishingPermit (fishing namedReservoir announcedImportantWaters : Bool) : Prop :=
+  fishing = true ∧ (namedReservoir = true ∨ announcedImportantWaters = true)
+
+theorem announcedImportantWatersRequireApplication (namedReservoir : Bool) :
+    mustApplyForFishingPermit true namedReservoir true := by
+  simp [mustApplyForFishingPermit]
+
+example : mustApplyForFishingPermit true true false := by decide
+example : ¬ mustApplyForFishingPermit true false false := by decide
+example : ¬ mustApplyForFishingPermit false true false := by decide
+```
+
+</details>
+
 ### [北京市实施《中华人民共和国矿山安全法》办法](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c830dde53377c)
 
 国家库镜像公布日 2021-09-24，施行日 2021-09-24。
@@ -7089,6 +8369,102 @@ theorem notOverdue19 (elapsed : Nat) :
 
 example : (daysLeft19 1 false 14, daysLeft19 1 false 15, daysLeft19 1 false 16, daysLeft19 1 true 15) =
     (some 1, some 0, some (-1), none) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国突发事件应对法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811108e517d)
+
+2008年5月23日通过，2008年7月1日起施行。
+
+> 第六十条
+> 公民参加应急救援工作或者协助维护社会秩序期间，其在本单位的工资待遇和福利不变。没有工作单位的，由所在地区、县人民政府给予补贴。
+>
+> 市和区、县人民政府对在应急救援工作中伤亡的人员，依法给予抚恤。
+
+[第 60 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国突发事件应对法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于参加应急救援或协助维护社会秩序期间的待遇，条文另有伤亡抚恤规定。
+inductive ParticipationBenefit where
+  | preservedEmploymentPayAndBenefits
+  | localDistrictOrCountySubsidy
+  deriving DecidableEq
+
+def participationBenefit (hasWorkUnit : Bool) : ParticipationBenefit :=
+  if hasWorkUnit then .preservedEmploymentPayAndBenefits else .localDistrictOrCountySubsidy
+
+theorem subsidyIffWithoutWorkUnit (hasWorkUnit : Bool) :
+    participationBenefit hasWorkUnit = .localDistrictOrCountySubsidy ↔ hasWorkUnit = false := by
+  cases hasWorkUnit <;> decide
+
+example : participationBenefit true = .preservedEmploymentPayAndBenefits := by decide
+example : participationBenefit false = .localDistrictOrCountySubsidy := by decide
+example : participationBenefit true ≠ .localDistrictOrCountySubsidy := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国红十字会法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ceeef00ed7)
+
+1994年10月19日通过，自公布之日起施行。
+
+> 第十四条
+> 各级红十字会应当建立经费收支、财产管理和所办社会福利单位经济活动的审查监督制度，并每年向理事会报告。
+
+[第 14 条 · 全文 · 查看 Lean 形式化](北京市实施《中华人民共和国红十字会法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 社会福利单位经济活动的覆盖条件按实际开办情况判断。
+@[reducible]
+def oversightMeetsArticle
+    (finances property hasWelfareUnits welfareActivities annualCouncilReport : Bool) : Prop :=
+  finances = true ∧ property = true ∧
+    (hasWelfareUnits = true → welfareActivities = true) ∧ annualCouncilReport = true
+
+theorem welfareUnitsRequireCoverage {finances property welfareActivities report : Bool}
+    (h : oversightMeetsArticle finances property true welfareActivities report) :
+    welfareActivities = true ∧ report = true :=
+  ⟨h.2.2.1 rfl, h.2.2.2⟩
+
+example : oversightMeetsArticle true true false false true := by decide
+example : ¬ oversightMeetsArticle true true true false true := by decide
+example : ¬ oversightMeetsArticle true true true true false := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国职业教育法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128041e3545bc)
+
+1997年9月5日通过，1997年10月1日起施行。
+
+> 第十条
+> 在本市行政区域内设立职业学校和职业培训机构应当具备法律规定的基本条件，并经过审批。职业学校和职业培训机构设立、变更、终止的审批办法，由市人民政府规定。
+
+[第 10 条 · 本条部分规则 · 查看 Lean 形式化](北京市实施《中华人民共和国职业教育法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于在北京市设立职业学校或职业培训机构的条件和审批，不涉及变更、终止或具体审批办法。
+@[reducible]
+def establishmentMeetsArticle (legalConditions approved : Bool) : Prop :=
+  legalConditions = true ∧ approved = true
+
+theorem qualifiedEstablishmentRequiresApproval (approved : Bool) :
+    establishmentMeetsArticle true approved ↔ approved = true := by
+  simp [establishmentMeetsArticle]
+
+example : establishmentMeetsArticle true true := by decide
+example : ¬ establishmentMeetsArticle true false := by decide
+example : ¬ establishmentMeetsArticle false true := by decide
 ```
 
 </details>
@@ -7275,6 +8651,55 @@ theorem offset28 (fen : Nat) :
 
 example : (amount28 1 1999999, amount28 1 2000000, amount28 1 20000000, amount28 1 20000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市实施《中华人民共和国集会游行示威法》办法](https://flk.npc.gov.cn/detail?id=ff8080816e6e4b91016e6e57a5960057)
+
+1989年12月28日通过。
+
+> 第四条　本市集会、游行、示威的主管机关，是集会、游行、示威举行地的公安分局和县公安局；游行、示威路线经过本市两个以上区、县的，主管机关为市公安局。
+
+[第 4 条 · 游行、示威的主管机关 · 查看 Lean 形式化](北京市实施《中华人民共和国集会游行示威法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 只判断本市游行、示威的路线是否触发市公安局主管；参数为经过的不同区、县数。
+@[reducible]
+def municipalAuthorityForRoute (districtCount : Nat) : Prop :=
+  2 ≤ districtCount
+
+theorem twoDistrictsRequireMunicipalAuthority : municipalAuthorityForRoute 2 := by decide
+
+example : municipalAuthorityForRoute 3 := by decide
+example : ¬ municipalAuthorityForRoute 1 := by decide
+```
+
+</details>
+
+> 第九条　集会、游行、示威的负责人对公安机关不许可的决定不服的，可以自接到决定通知书之日起三日内，向作出不许可决定的公安机关的同级人民政府申请复议。人民政府应当自接到申请复议书之日起三日内作出决定。
+
+[第 9 条 · 申请复议与作出决定的时限 · 查看 Lean 形式化](北京市实施《中华人民共和国集会游行示威法》办法.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于负责人不服不许可决定且向有权机关申请复议，两段天数分别从各自收件时起算。
+@[reducible]
+def reviewTimingsMeetArticle (applicationDays decisionDays : Nat) : Prop :=
+  applicationDays ≤ 3 ∧ decisionDays ≤ 3
+
+theorem reviewDeadlinesAreIndependent (applicationDays decisionDays : Nat)
+    (h : reviewTimingsMeetArticle applicationDays decisionDays) :
+    applicationDays ≤ 3 ∧ decisionDays ≤ 3 := h
+
+example : reviewTimingsMeetArticle 3 3 := by decide
+example : ¬ reviewTimingsMeetArticle 4 1 := by decide
+example : ¬ reviewTimingsMeetArticle 1 4 := by decide
 ```
 
 </details>
@@ -7693,6 +9118,45 @@ example : (amount29 1 49999, amount29 1 50000, amount29 1 100000, amount29 1 100
     (false, true, true, false) := by decide
 example : (amount29 2 19999, amount29 2 20000, amount29 2 50000, amount29 2 50001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市少数民族权益保障条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a7e65224)
+
+1998年11月5日通过，2016年11月25日修正。
+
+> 第十一条　少数民族人口达到总人口30％以上的乡级行政区域，可以设立民族乡；特殊情况的，可以略低于这个比例。民族乡的乡长由建立民族乡的少数民族公民担任。民族乡的建立以及合并、撤销，由区人民政府报请市人民政府审批。
+>
+> 少数民族人口达到总人口30％以上的村，可以向区人民政府申请认定为民族村。
+>
+> 民族村的主要领导成员中，应当有建立民族村的少数民族公民。
+
+[第 11 条 · 首句及次句（设立比例） · 查看 Lean 形式化](北京市少数民族权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断设立民族乡的人口比例条件。特殊情况以及是否属于“略低”
+-- 由调用方按个案分别确认。区政府报市政府审批及乡长任职另属本条要求。
+@[reducible]
+def meetsPopulationCondition
+    (total minority : Nat) (specialCase slightlyBelow : Bool) : Prop :=
+  0 < total ∧ minority ≤ total ∧
+    (30 * total ≤ 100 * minority ∨
+      (100 * minority < 30 * total ∧ specialCase = true ∧ slightlyBelow = true))
+
+theorem ordinaryCaseRequiresThirtyPercent {total minority : Nat} {slightlyBelow : Bool}
+    (h : meetsPopulationCondition total minority false slightlyBelow) :
+    30 * total ≤ 100 * minority := by
+  simpa [meetsPopulationCondition] using h.2.2
+
+example : meetsPopulationCondition 100 30 false false := by decide
+example : meetsPopulationCondition 100 29 true true := by decide
+example : ¬ meetsPopulationCondition 100 29 false true := by decide
+example : ¬ meetsPopulationCondition 100 29 true false := by decide
+example : ¬ meetsPopulationCondition 0 0 false false := by decide
 ```
 
 </details>
@@ -8635,6 +10099,84 @@ theorem offset59 (fen : Nat) :
 
 example : (amount59 1 2999999, amount59 1 3000000, amount59 1 10000000, amount59 1 10000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市建设工程质量条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fafb053bde)
+
+2015年9月25日通过，2016年1月1日起施行。
+
+> 第二十四条　建设单位进行工程发包，不得将一个单位工程发包给两个以上的施工单位。禁止建设单位对预拌混凝土直接发包。
+
+[第 24 条 · 全文 · 查看 Lean 形式化](北京市建设工程质量条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+@[reducible]
+def contractingMeetsArticle (contractors : Nat) (directReadyMixContract : Bool) : Prop :=
+  contractors < 2 ∧ directReadyMixContract = false
+
+theorem twoContractorsViolateUnitProjectLimit (directReadyMixContract : Bool) :
+    ¬ contractingMeetsArticle 2 directReadyMixContract := by
+  simp [contractingMeetsArticle]
+
+example : contractingMeetsArticle 1 false := by decide
+example : ¬ contractingMeetsArticle 1 true := by decide
+```
+
+</details>
+
+> 第二十五条　建设单位、施工单位应当将工程建设合同、勘察合同、设计合同、监理合同、施工分包合同、重要材料设备采购合同，按照规定报有关行政主管部门备案；建设工程规模标准、结构形式、使用功能等发生重大变更，依法应当由有关行政主管部门批准的，建设单位、施工单位应当将相关合同重新报备。
+
+[第 25 条 · 全文 · 查看 Lean 形式化](北京市建设工程质量条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于本条列明的合同，由调用方判断重大变更及法定批准要求。
+@[reducible]
+def filingObligationsMet
+    (filed majorChange approvalRequired refiled : Bool) : Prop :=
+  filed = true ∧ (majorChange = true → approvalRequired = true → refiled = true)
+
+theorem approvedTypeMajorChangeRequiresRefiling {refiled : Bool}
+    (h : filingObligationsMet true true true refiled) : refiled = true :=
+  h.2 rfl rfl
+
+example : filingObligationsMet true true true true := by decide
+example : ¬ filingObligationsMet true true true false := by decide
+example : filingObligationsMet true true false false := by decide
+example : ¬ filingObligationsMet false false false false := by decide
+```
+
+</details>
+
+> 第六十二条　本市推行建设工程质量保险制度。
+>
+> 从事住宅工程房地产开发的建设单位在工程开工前，按照本市有关规定投保建设工程质量潜在缺陷责任保险，保险费用计入建设费用。保险范围包括地基基础、主体结构以及防水工程，地基基础和主体结构的保险期间至少为10年，防水工程的保险期间至少为5年。
+>
+> 鼓励建设工程有关单位和从业人员投保职业责任保险。
+
+[第 62 条 · 第二款保险期限 · 查看 Lean 形式化](北京市建设工程质量条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于住宅工程房地产开发建设单位的工程质量潜在缺陷责任保险期限。
+@[reducible]
+def insuranceTermsMeetMinimum (foundationYears structureYears waterproofingYears : Nat) : Prop :=
+  10 ≤ foundationYears ∧ 10 ≤ structureYears ∧ 5 ≤ waterproofingYears
+
+theorem minimumInsuranceTermsSuffice : insuranceTermsMeetMinimum 10 10 5 := by decide
+
+example : insuranceTermsMeetMinimum 12 11 6 := by decide
+example : ¬ insuranceTermsMeetMinimum 10 9 5 := by decide
+example : ¬ insuranceTermsMeetMinimum 10 10 4 := by decide
 ```
 
 </details>
@@ -9744,6 +11286,86 @@ example : ¬ duplicateIssuanceBarred true false false := by decide
 
 </details>
 
+### [北京市数字经济促进条例](https://flk.npc.gov.cn/detail?id=ff808181862eda2a018634fb58021e67)
+
+2022年11月25日通过，2023年1月1日起施行。
+
+> 第七条　市统计部门会同经济和信息化部门完善数字经济统计测度和评价体系，开展数字经济评价，定期向社会公布主要统计结果、监测结果和综合评价指数。
+
+[第 7 条 · 全文 · 查看 Lean 形式化](北京市数字经济促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于两部门向社会定期公布的义务，各参数表示对应内容已定期公开。
+@[reducible]
+def periodicRelease (mainStatistics monitoringResults evaluationIndex : Bool) : Prop :=
+  mainStatistics = true ∧ monitoringResults = true ∧ evaluationIndex = true
+
+theorem periodicReleaseNeedsEvaluationIndex (evaluationIndex : Bool) :
+    periodicRelease true true evaluationIndex ↔ evaluationIndex = true := by
+  simp [periodicRelease]
+
+example : periodicRelease true true true := by decide
+example : ¬ periodicRelease true true false := by decide
+example : ¬ periodicRelease false true true := by decide
+```
+
+</details>
+
+> 第十四条　除法律、行政法规另有规定外，数字基础设施建设可以采取政府投资、政企合作、特许经营等多种方式；符合条件的各类市场主体和社会资本，有权平等参与投资、建设和运营。
+>
+> 第三章　数据资源
+
+[第 14 条 · 全文 · 查看 Lean 形式化](北京市数字经济促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于投资、建设和运营的平等参与权，输入主体为市场主体或社会资本。
+@[reducible]
+def participationRightUnderArticle (qualified overridingProvision : Bool) : Prop :=
+  qualified = true ∧ overridingProvision = false
+
+theorem qualificationRequiredUnderGeneralRule (qualified : Bool) :
+    participationRightUnderArticle qualified false ↔ qualified = true := by
+  simp [participationRightUnderArticle]
+
+example : participationRightUnderArticle true false := by decide
+example : ¬ participationRightUnderArticle false false := by decide
+example : ¬ participationRightUnderArticle true true := by decide
+```
+
+</details>
+
+> 第五十四条　政务服务、卫生健康、民政、经济和信息化等部门应当采取措施，鼓励为老年人、残疾人等提供便利适用的智能化产品和服务，推进数字无障碍建设。对使用数字公共服务确有困难的人群，应当提供可替代的服务和产品。
+
+[第 54 条 · 全文 · 查看 Lean 形式化](北京市数字经济促进条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于第二句的替代义务，困难事实由调用方核实。
+@[reducible]
+def alternativesProvidedWhenRequired
+    (hasActualDifficulty alternateService alternateProduct : Bool) : Prop :=
+  hasActualDifficulty = true → alternateService = true ∧ alternateProduct = true
+
+theorem difficultyRequiresBothAlternatives (alternateService alternateProduct : Bool) :
+    alternativesProvidedWhenRequired true alternateService alternateProduct ↔
+      alternateService = true ∧ alternateProduct = true := by
+  simp [alternativesProvidedWhenRequired]
+
+example : alternativesProvidedWhenRequired true true true := by decide
+example : alternativesProvidedWhenRequired false false false := by decide
+example : ¬ alternativesProvidedWhenRequired true true false := by decide
+```
+
+</details>
+
 ### [北京市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8080817217c6df01722ae016140866)
 
 国家库镜像公布日 2020-04-24，施行日 2020-06-01。
@@ -10633,6 +12255,132 @@ example : (amount8 1 49999, amount8 1 50000, amount8 1 200000, amount8 1 200001)
 
 </details>
 
+### [北京市殡葬管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b914c2a0d)
+
+1996年7月11日通过，2001年8月3日、2016年11月25日修正。
+
+> 第二十条　在公墓中安葬单人或者双人骨灰的墓穴，占地面积不得超过1平方米；安葬多人骨灰的墓穴，占地面积不得超过3平方米。
+>
+> 墓穴和骨灰格位的一个使用周期最长为20年，期满后可以续租。
+
+[第 20 条 · 全文（仅形式化第一款的面积上限） · 查看 Lean 形式化](北京市殡葬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 第一款适用于公墓中安葬骨灰的墓穴，第二款的使用周期与续租规则留在模型范围之外。
+-- 面积以平方米计，使用有理数表示。多人档对应三人及以上。
+inductive BurialCapacity where
+  | single
+  | double
+  | multiple
+
+@[reducible]
+def burialAreaWithinLimit (capacity : BurialCapacity) (area : Rat) : Prop :=
+  match capacity with
+  | .single | .double => area ≤ 1
+  | .multiple => area ≤ 3
+
+theorem doubleBurialAreaAtMostOne (area : Rat) :
+    burialAreaWithinLimit .double area ↔ area ≤ 1 := by
+  rfl
+
+example : burialAreaWithinLimit .single (9 / 10) := by decide +kernel
+example : burialAreaWithinLimit .double 1 := by decide
+example : ¬ burialAreaWithinLimit .double (101 / 100) := by decide +kernel
+example : burialAreaWithinLimit .multiple 3 := by decide
+example : ¬ burialAreaWithinLimit .multiple (301 / 100) := by decide +kernel
+```
+
+</details>
+
+### [北京市民兵预备役工作条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f56854fbd)
+
+1994年9月9日通过，1994年12月1日起施行。
+
+> 第十五条
+> 民兵、预备役人员参加军事训练期间原有的待遇不变。是农村村民的，比照当地同等劳动力的收入水平由所在乡、镇人民政府给予误工补贴；是企业、事业单位职工的，由所在单位照发工资和奖金；是城市个体工商者和待业人员的，由所在街道办事处给予适当补助。
+>
+> 民兵、预备役人员参加军事训练期间的伙食补助和往返交通费，比照国家和本市有关规定办理。
+
+[第 15 条 · 全文 · 查看 Lean 形式化](北京市民兵预备役工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模参加军事训练的企业、事业单位职工由所在单位照发工资和奖金的要求。
+@[reducible]
+def employeePayMeetsArticle (wagesPaidAsUsual bonusesPaidAsUsual : Bool) : Prop :=
+  wagesPaidAsUsual = true ∧ bonusesPaidAsUsual = true
+
+theorem employeePayRequiresWagesAndBonuses (wages bonuses : Bool) :
+    employeePayMeetsArticle wages bonuses ↔ wages = true ∧ bonuses = true := Iff.rfl
+
+example : employeePayMeetsArticle true true := by decide
+example : ¬ employeePayMeetsArticle true false := by decide
+example : ¬ employeePayMeetsArticle false true := by decide
+```
+
+</details>
+
+### [北京市气象灾害防御条例](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f82016998ce77cf67fc)
+
+2018年11月23日通过，2019年1月1日起施行。
+
+> 第四条　市和区人民政府应当加强对气象灾害防御工作的组织、领导和协调，健全管理体制和工作机制，将气象灾害防御工作纳入本级国民经济和社会发展规划，所需经费列入本级政府预算。
+>
+> 市和区气象主管机构及政府有关部门应当按照职责分工，共同做好本行政区域的气象灾害防御工作。
+
+[第 4 条 · 全文 · 查看 Lean 形式化](北京市气象灾害防御条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于市、区人民政府的本级发展规划与政府预算义务。
+@[reducible]
+def planningAndBudgetMet (includedInOwnPlan includedInOwnBudget : Bool) : Prop :=
+  includedInOwnPlan = true ∧ includedInOwnBudget = true
+
+theorem planningAndBudgetAreBothRequired {inPlan inBudget : Bool}
+    (h : planningAndBudgetMet inPlan inBudget) : inPlan = true ∧ inBudget = true := h
+
+example : planningAndBudgetMet true true := by decide
+example : ¬ planningAndBudgetMet true false := by decide
+example : ¬ planningAndBudgetMet false true := by decide
+```
+
+</details>
+
+> 第十四条　市人民政府应当每五年组织气象主管机构及政府有关部门对本行政区域内发生的气象灾害的种类、次数、强度和造成的损失等情况开展普查，进行风险评估。根据气象灾害风险评估结果划定气象灾害风险区域，并向社会公布。
+
+[第 14 条 · 全文 · 查看 Lean 形式化](北京市气象灾害防御条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 以市政府依法组织一个五年周期内的工作为范围。
+@[reducible]
+def riskDesignationProcedureMet
+    (surveyInCycle assessmentInCycle assessmentBasedDesignation publicNotice : Bool) : Prop :=
+  surveyInCycle = true ∧ assessmentInCycle = true ∧ assessmentBasedDesignation = true ∧
+    publicNotice = true
+
+theorem publicNoticeRequiresAssessmentBasedDesignation {survey assessed designated : Bool}
+    (h : riskDesignationProcedureMet survey assessed designated true) : designated = true :=
+  h.2.2.1
+
+example : riskDesignationProcedureMet true true true true := by decide
+example : ¬ riskDesignationProcedureMet true true false true := by decide
+example : ¬ riskDesignationProcedureMet true true true false := by decide
+example : ¬ riskDesignationProcedureMet false true true true := by decide
+```
+
+</details>
+
 ### [北京市水土保持条例](https://flk.npc.gov.cn/detail?id=ff808181971b897301978c3e7cb93808)
 
 国家库镜像公布日 2025-05-30，施行日 2025-05-30。
@@ -11094,6 +12842,62 @@ theorem offset91 (fen : Nat) :
 
 example : (amount91 1 999999, amount91 1 1000000, amount91 1 3000000, amount91 1 3000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市永定河保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedbbd0a63cf5)
+
+2025年11月28日通过，2026年1月1日起施行。
+
+> 第五条　市、有关区人民政府负责统筹协调永定河保护工作，将永定河保护工作纳入国民经济和社会发展规划，所需费用列入本级财政预算，推进本行政区域内永定河保护工作。
+>
+> 永定河流域实行河湖长制，分级分段落实永定河保护责任。
+
+[第 5 条 · 全文，建模范围见 rule · 查看 Lean 形式化](北京市永定河保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 本模型只覆盖市、有关区人民政府纳入规划和列入预算的义务。
+@[reducible]
+def planningAndBudgetComply (includedInDevelopmentPlan includedInOwnBudget : Bool) : Prop :=
+  includedInDevelopmentPlan = true ∧ includedInOwnBudget = true
+
+theorem budgetRequiredDespitePlanning (includedInOwnBudget : Bool) :
+    planningAndBudgetComply true includedInOwnBudget ↔ includedInOwnBudget = true := by
+  simp [planningAndBudgetComply]
+
+example : planningAndBudgetComply true true := by decide
+example : ¬ planningAndBudgetComply true false := by decide
+example : ¬ planningAndBudgetComply false true := by decide
+```
+
+</details>
+
+> 第十五条　市生态环境部门会同有关部门编制全市生态环境分区管控方案，应当按照生态保护红线、环境质量底线、资源利用上线的要求，划定永定河流域范围内的生态环境管控单元，明确各管控单元的生态环境准入清单。
+>
+> 在流域内开展的各类开发建设活动，应当符合生态保护红线、环境质量底线、资源利用上线和生态环境准入清单的管控要求。
+
+[第 15 条 · 全文，建模范围见 rule · 查看 Lean 形式化](北京市永定河保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 本模型只覆盖流域内开发建设活动的准入要求。
+@[reducible]
+def developmentComplies (redline qualityFloor resourceCeiling accessList : Bool) : Prop :=
+  redline = true ∧ qualityFloor = true ∧ resourceCeiling = true ∧ accessList = true
+
+theorem accessListRequired (accessList : Bool) :
+    developmentComplies true true true accessList ↔ accessList = true := by
+  simp [developmentComplies]
+
+example : developmentComplies true true true true := by decide
+example : ¬ developmentComplies true true true false := by decide
+example : ¬ developmentComplies true false true true := by decide
 ```
 
 </details>
@@ -11666,6 +13470,65 @@ theorem verificationNeededForTermination (grounds : TerminationGrounds) :
 example : requiresAidTermination ⟨false, false, false, false, true, false⟩ true = true := rfl
 example : requiresAidTermination ⟨false, false, false, false, true, false⟩ false = false := rfl
 example : requiresAidTermination ⟨false, false, false, false, false, false⟩ true = false := rfl
+```
+
+</details>
+
+### [北京市测绘条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128106f9750ce)
+
+2003年10月17日通过。
+
+> 第二十六条
+> 在本市从事测绘活动的专业技术人员应当具备国家规定的相应执业资格条件。
+>
+> 测绘人员进行测绘活动时，应当持有国家统一制作的测绘作业证件。市测绘行政主管部门负责本市测绘作业证件的审核、发放和监督管理。
+>
+> 测绘单位需要进入机关、团体、企业事业单位进行测绘活动的，应当提前5日书面告知有关单位。有关单位和个人应当协助和配合测绘人员依法进行测绘活动。
+
+[第 26 条 · 全文 · 查看 Lean 形式化](北京市测绘条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断第三款中测绘单位进入所列单位时对有关单位的提前书面告知义务。
+@[reducible]
+def entryNoticeMeetsArticle (daysBeforeEntry : Nat) (isWritten : Bool) : Prop :=
+  5 ≤ daysBeforeEntry ∧ isWritten = true
+
+theorem writtenNoticeRequiresFiveDays (days : Nat) :
+    entryNoticeMeetsArticle days true ↔ 5 ≤ days := by
+  simp [entryNoticeMeetsArticle]
+
+example : entryNoticeMeetsArticle 5 true := by decide
+example : ¬ entryNoticeMeetsArticle 4 true := by decide
+example : ¬ entryNoticeMeetsArticle 5 false := by decide
+```
+
+</details>
+
+> 第三十二条
+> 使用财政资金的测绘项目，批准立项前有关部门应当征求市测绘行政主管部门的意见，有适宜测绘成果的，应当充分利用已有的测绘成果，避免重复测绘。
+
+[第 32 条 · 全文 · 查看 Lean 形式化](北京市测绘条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于使用财政资金的测绘项目。已有成果是否适宜由调用方核实。
+@[reducible]
+def fundedProjectMeetsArticle (consultedBeforeApproval suitable fullyReused : Bool) : Prop :=
+  consultedBeforeApproval = true ∧ (suitable = true → fullyReused = true)
+
+theorem suitableResultsRequireReuse (consulted reused : Bool) :
+    fundedProjectMeetsArticle consulted true reused ↔ consulted = true ∧ reused = true := by
+  simp [fundedProjectMeetsArticle]
+
+example : fundedProjectMeetsArticle true true true := by decide
+example : ¬ fundedProjectMeetsArticle true true false := by decide
+example : fundedProjectMeetsArticle true false false := by decide
+example : ¬ fundedProjectMeetsArticle false false false := by decide
 ```
 
 </details>
@@ -12933,6 +14796,124 @@ example : (amount100 1 1999999, amount100 1 2000000, amount100 1 5000000, amount
 
 </details>
 
+### [北京市献血条例](https://flk.npc.gov.cn/detail?id=ff8081817db1b755017dbbd1aa8b1a74)
+
+2021年11月26日通过，2022年2月1日起施行。
+
+> 第二十三条　单位应当为献血者参加献血提供便利条件，并可以根据实际情况给予适当补贴、奖励。
+
+[第 23 条 · 全文 · 查看 Lean 形式化](北京市献血条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于单位为献血者参加献血提供便利的义务。补贴、奖励的适当性由调用方判断。
+@[reducible]
+def convenienceDutyMet (providedConvenience _gaveSubsidyOrReward : Bool) : Prop :=
+  providedConvenience = true
+
+theorem subsidyOrRewardDoesNotReplaceConvenience (providedConvenience : Bool) :
+    convenienceDutyMet providedConvenience true ↔ providedConvenience = true := by
+  rfl
+
+example : convenienceDutyMet true false := by decide
+example : convenienceDutyMet true true := by decide
+example : ¬ convenienceDutyMet false true := by decide
+```
+
+</details>
+
+> 第二十九条　市、区献血工作机构应当根据同级人民政府制定的献血工作年度计划，制定本行政区域的具体实施方案，明确献血动员组织等工作的时间进度安排和支持措施。
+
+[第 29 条 · 全文 · 查看 Lean 形式化](北京市献血条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于市、区献血工作机构已经制定的本行政区域实施方案。
+@[reducible]
+def implementationPlanMeetsArticle (basedOnSameLevelPlan specifiesSchedule specifiesSupport : Bool) :
+    Prop :=
+  basedOnSameLevelPlan = true ∧ specifiesSchedule = true ∧ specifiesSupport = true
+
+theorem implementationPlanRequiresScheduleAndSupport (schedule support : Bool) :
+    implementationPlanMeetsArticle true schedule support ↔ schedule = true ∧ support = true := by
+  simp [implementationPlanMeetsArticle]
+
+example : implementationPlanMeetsArticle true true true := by decide
+example : ¬ implementationPlanMeetsArticle true true false := by decide
+example : ¬ implementationPlanMeetsArticle true false true := by decide
+example : ¬ implementationPlanMeetsArticle false true true := by decide
+```
+
+</details>
+
+> 第三十条　国家机关、企事业单位、社会团体应当明确负责献血动员组织工作的部门或者人员，每年至少开展一次献血动员组织活动。
+
+[第 30 条 · 全文 · 查看 Lean 形式化](北京市献血条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 对国家机关、企事业单位、社会团体，按单个年度判断。
+@[reducible]
+def annualMobilizationMeetsArticle (departmentAssigned personAssigned : Bool) (events : Nat) :
+    Prop :=
+  (departmentAssigned = true ∨ personAssigned = true) ∧ 1 ≤ events
+
+theorem annualMobilizationNeedsResponsiblePartyAndActivity
+    {departmentAssigned personAssigned : Bool} {events : Nat}
+    (h : annualMobilizationMeetsArticle departmentAssigned personAssigned events) :
+    (departmentAssigned = true ∨ personAssigned = true) ∧ 0 < events := by
+  exact ⟨h.1, h.2⟩
+
+example : annualMobilizationMeetsArticle true false 1 := by decide
+example : annualMobilizationMeetsArticle false true 1 := by decide
+example : ¬ annualMobilizationMeetsArticle true true 0 := by decide
+example : ¬ annualMobilizationMeetsArticle false false 1 := by decide
+```
+
+</details>
+
+### [北京市生态涵养区生态保护和绿色发展条例](https://flk.npc.gov.cn/detail?id=ff808181791bc99d017964b9440b255a)
+
+2021年4月16日通过，2021年6月5日起施行。
+
+> 第五十三条　违反本条例第十五条第一款或者第二款第（一）项、第（二）项、第（四）项规定，开展国家禁止的人为活动，法律法规有相关规定的，从其规定；法律法规没有规定，经评估该行为已对生态系统的服务功能造成损害的，由生态环境部门处以生态修复成本一倍以上三倍以下罚款。
+>
+> 原住居民违反本条例第十五条第二款第（三）项规定，开展国家禁止的人为活动，由所在地乡镇人民政府责令其限期改正，并恢复原状。
+
+[第 53 条 · 第一款 · 查看 Lean 形式化](北京市生态涵养区生态保护和绿色发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于第一款。coveredActivity 须已满足对应条款与国家禁止的人为活动条件。
+-- assessedDamage 表示经评估已损害生态系统的服务功能。金额使用同一非负整数单位。
+@[reducible]
+def withinArticleFine
+    (coveredActivity otherRule assessedDamage : Bool) (cost fine : Nat) : Prop :=
+  coveredActivity = true ∧ otherRule = false ∧ assessedDamage = true ∧
+    cost ≤ fine ∧ fine ≤ 3 * cost
+
+theorem tripleRestorationCostAllowed (cost : Nat) :
+    withinArticleFine true false true cost (3 * cost) := by
+  refine ⟨rfl, rfl, rfl, ?_, Nat.le_refl _⟩
+  omega
+
+example : withinArticleFine true false true 100 100 := by decide
+example : ¬ withinArticleFine true false true 100 99 := by decide
+example : ¬ withinArticleFine true false true 100 301 := by decide
+example : ¬ withinArticleFine true true true 100 200 := by decide
+example : ¬ withinArticleFine true false false 100 200 := by decide
+```
+
+</details>
+
 ### [北京市生活垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857d1e40c7657)
 
 国家库镜像公布日 2020-09-25，施行日 2020-09-25。
@@ -13249,6 +15230,39 @@ example : (amount75 4 499999, amount75 4 500000, amount75 4 3000000, amount75 4 
 
 </details>
 
+### [北京市生活饮用水卫生监督管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f009362fd5)
+
+1997年4月16日通过，1997年7月1日起施行，2016年11月25日修正。
+
+> 第八条　供水设施的规划、设计和安装，应当符合卫生要求。
+>
+> 　　新建、扩建、改建供水设施工程的选址、设计审查和竣工验收，必须有卫生计生行政部门参加。
+
+[第 8 条 · 第二款行政部门参与要求 · 查看 Lean 形式化](北京市生活饮用水卫生监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于新建、扩建、改建供水设施工程。
+-- 三个参数分别表示卫生计生行政部门是否参加相应环节。
+@[reducible]
+def departmentParticipated (siteSelection designReview finalAcceptance : Bool) : Prop :=
+  siteSelection = true ∧ designReview = true ∧ finalAcceptance = true
+
+theorem participationRequiresFinalAcceptance {siteSelection designReview finalAcceptance : Bool}
+    (h : departmentParticipated siteSelection designReview finalAcceptance) :
+    finalAcceptance = true :=
+  h.2.2
+
+example : departmentParticipated true true true := by decide
+example : ¬ departmentParticipated true true false := by decide
+example : ¬ departmentParticipated false true true := by decide
+example : ¬ departmentParticipated true false true := by decide
+```
+
+</details>
+
 ### [北京市知识产权保护条例](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101801b5771cb069e)
 
 国家库镜像公布日 2022-03-31，施行日 2022-07-01。
@@ -13302,6 +15316,67 @@ theorem offset55 (fen : Nat) :
 
 example : (amount55 1 2999999, amount55 1 3000000, amount55 1 10000000, amount55 1 10000001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市矿产资源管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e47252c85)
+
+1998年4月16日通过，2006年7月28日第一次修正，2016年11月25日第二次修正。
+
+> 第十八条
+> 地质矿产行政主管部门应当自颁发采矿许可证之日起90日内，对矿区范围予以公告，并可以根据采矿权人的申请，组织埋设界桩或者设置地面标志。
+
+[第 18 条 · 公告义务 · 查看 Lean 形式化](北京市矿产资源管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅判断矿区范围公告义务，假定已经颁发采矿许可证。
+-- 天数为从颁证日起计至公告日经过的天数。界桩和地面标志另有规定。
+@[reducible]
+def announcementMeetsDeadline (announced : Bool) (elapsedDays : Nat) : Prop :=
+  announced = true ∧ elapsedDays ≤ 90
+
+theorem announcementOnDayNinetyMeetsDeadline :
+    announcementMeetsDeadline true 90 := by decide
+
+example : announcementMeetsDeadline true 89 := by decide
+example : ¬ announcementMeetsDeadline true 91 := by decide
+example : ¬ announcementMeetsDeadline false 90 := by decide
+```
+
+</details>
+
+### [北京市禁止赌博条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612877c03035b3)
+
+1990年9月8日通过，1997年4月16日第一次修正，2010年12月23日第二次修正，2016年11月25日第三次修正。
+
+> 第八条　经营旅馆业、客运交通业、公共文化娱乐场所的单位和个人，必须建立禁止赌博的管理制度并严格执行。对其经营的场所及客运交通工具内发生的赌博活动，应当立即制止并报告公安机关。
+
+[第 8 条 · 全文 · 查看 Lean 形式化](北京市禁止赌博条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于旅馆业、客运交通业及公共文化娱乐场所的经营单位和个人。
+@[reducible]
+def operatorDutiesMet
+    (rulesEstablished rulesEnforced incident immediatelyStopped reportedToPolice : Bool) : Prop :=
+  rulesEstablished = true ∧ rulesEnforced = true ∧
+    (incident = false ∨ (immediatelyStopped = true ∧ reportedToPolice = true))
+
+theorem incidentRequiresInterventionAndReport (established enforced stopped reported : Bool) :
+    operatorDutiesMet established enforced true stopped reported ↔
+      established = true ∧ enforced = true ∧ stopped = true ∧ reported = true := by
+  simp [operatorDutiesMet]
+
+example : operatorDutiesMet true true true true true := by decide
+example : ¬ operatorDutiesMet true true true true false := by decide
+example : operatorDutiesMet true true false false false := by decide
+example : ¬ operatorDutiesMet true false false false false := by decide
 ```
 
 </details>
@@ -13478,6 +15553,164 @@ example : (amount53 4 9999999, amount53 4 10000000, amount53 4 50000000, amount5
 
 </details>
 
+### [北京市科学技术普及条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a0e9521c)
+
+1998年11月5日通过。
+
+> 第七条　各单位应当组织或者支持本单位人员接受科普教育。
+
+[第 7 条 · 全文 · 查看 Lean 形式化](北京市科学技术普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于单位对本单位人员接受科普教育的义务。
+@[reducible]
+def «单位履行科普教育义务» («已组织» «已支持» : Bool) : Prop :=
+  «已组织» = true ∨ «已支持» = true
+
+theorem «组织或支持任一方式满足义务» («组织» «支持» : Bool) :
+    «单位履行科普教育义务» «组织» «支持» ↔ («组织» || «支持») = true := by
+  cases «组织» <;> cases «支持» <;> decide
+
+example : «单位履行科普教育义务» true false := by decide
+example : «单位履行科普教育义务» false true := by decide
+example : ¬ «单位履行科普教育义务» false false := by decide
+```
+
+</details>
+
+> 第十条　乡、镇人民政府应当组织开展辖区内的科普活动。
+>
+> 街道办事处应当支持和协调辖区内的社区科普活动。
+
+[第 10 条 · 全文 · 查看 Lean 形式化](北京市科学技术普及条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 各主体均以其辖区内属于本条所述范围的活动为限。
+inductive «基层主体» where
+  | «乡镇政府»
+  | «街道办事处»
+
+@[reducible]
+def «基层科普义务履行» («主体» : «基层主体») («已组织» «已支持» «已协调» : Bool) : Prop :=
+  match «主体» with
+  | .«乡镇政府» => «已组织» = true
+  | .«街道办事处» => «已支持» = true ∧ «已协调» = true
+
+theorem «街道应同时支持和协调» («组织» «支持» «协调» : Bool) :
+    «基层科普义务履行» .«街道办事处» «组织» «支持» «协调» ↔
+      «支持» = true ∧ «协调» = true := by
+  rfl
+
+example : «基层科普义务履行» .«乡镇政府» true false false := by decide
+example : «基层科普义务履行» .«街道办事处» false true true := by decide
+example : ¬ «基层科普义务履行» .«街道办事处» true true false := by decide
+example : ¬ «基层科普义务履行» .«乡镇政府» false true true := by decide
+```
+
+</details>
+
+### [北京市突发公共卫生事件应急条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178685f400b1830)
+
+2020年9月25日通过，自公布之日起施行。
+
+> 第十二条　市、区人民政府作出应对突发公共卫生事件的决定、命令，应当报本级人民代表大会常务委员会备案；突发公共卫生事件应急处置结束后，应当向本级人民代表大会常务委员会作出专项工作报告。
+
+[第 12 条 · 全文 · 查看 Lean 形式化](北京市突发公共卫生事件应急条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模市、区政府备案和作出专项工作报告的触发条件。两个手续均以本级人大常委会为接收机关。
+@[reducible]
+def meetsLegislativeOversight
+    (decisionOrOrderMade responseEnded filedWithStandingCommittee
+      specialReportToStandingCommittee : Bool) : Prop :=
+  (decisionOrOrderMade = true → filedWithStandingCommittee = true) ∧
+  (responseEnded = true → specialReportToStandingCommittee = true)
+
+theorem decisionAndEndRequireBothProcedures (filed reported : Bool) :
+    meetsLegislativeOversight true true filed reported ↔
+      filed = true ∧ reported = true := by
+  simp [meetsLegislativeOversight]
+
+example : meetsLegislativeOversight true true true true := by decide
+example : ¬ meetsLegislativeOversight true true false true := by decide
+example : ¬ meetsLegislativeOversight true true true false := by decide
+example : meetsLegislativeOversight true false true false := by decide
+```
+
+</details>
+
+### [北京市精神卫生条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f523b4fb8)
+
+2006年12月8日通过，2007年3月1日起施行。
+
+> 第四十五条 精神疾病患者康复后，依法享有受教育、就业等方面的权利。
+>
+> 精神疾病患者康复后，有权参加职业技能培训，提高就业能力，劳动和社会保障部门、残联应当推动其就业培训、安置等工作。
+>
+> 在劳动关系存续期间或者聘用合同期内，用人单位不得在规定的医疗期内以罹患精神疾病为由解除与精神疾病患者的劳动关系或者聘用关系；精神疾病患者康复后，在劳动关系存续期间或者聘用合同期内，其所在单位应当为其安排适当的工作，在待遇和福利等方面不得歧视。
+
+[第 45 条 · 第三款解除关系限制 · 查看 Lean 形式化](北京市精神卫生条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第三款关于解除关系的禁止，不涉及康复后的工作安排和待遇。
+@[reducible]
+def dismissalProhibited (activeRelation medicalPeriod illnessGround : Bool) : Prop :=
+  activeRelation = true ∧ medicalPeriod = true ∧ illnessGround = true
+
+theorem protectionAppliesDuringMedicalPeriod (medicalPeriod : Bool) :
+    dismissalProhibited true medicalPeriod true ↔ medicalPeriod = true := by
+  simp [dismissalProhibited]
+
+example : dismissalProhibited true true true := by decide
+example : ¬ dismissalProhibited true false true := by decide
+example : ¬ dismissalProhibited true true false := by decide
+example : ¬ dismissalProhibited false true true := by decide
+```
+
+</details>
+
+### [北京市统计条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fc40e33d3d)
+
+2015年11月27日通过，2016年1月1日起施行。
+
+> 第十六条
+> 地方统计调查项目组织实施机关应当在项目完成之日起30个工作日内，将调查结果和相关资料报送地方统计调查项目审批机关。
+
+[第 16 条 · 全文 · 查看 Lean 形式化](北京市统计条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于地方统计调查项目完成后向审批机关报送本条规定的材料。
+@[reducible]
+def submissionMeetsArticle
+    (elapsedWorkdays : Nat) (resultsSent materialsSent sentToApprover : Bool) : Prop :=
+  elapsedWorkdays ≤ 30 ∧ resultsSent = true ∧ materialsSent = true ∧ sentToApprover = true
+
+theorem submissionDeadlineBoundary :
+    submissionMeetsArticle 30 true true true ∧ ¬ submissionMeetsArticle 31 true true true := by
+  decide
+
+example : submissionMeetsArticle 12 true true true := by decide
+example : ¬ submissionMeetsArticle 12 true false true := by decide
+example : ¬ submissionMeetsArticle 12 true true false := by decide
+```
+
+</details>
+
 ### [北京市绿化条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5574550764)
 
 国家库镜像公布日 2019-07-26，施行日 2019-07-26。
@@ -13628,6 +15861,60 @@ theorem offset68 (fen : Nat) :
 
 example : (amount68 1 29999, amount68 1 30000, amount68 1 300000, amount68 1 300001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市老年人权益保障条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7652a165d)
+
+1995年9月22日通过，1996年1月1日起施行。
+
+> 第十二条 赡养人对患病的老年人有提供医疗费用和护理的义务。
+
+[第 12 条 · 全文 · 查看 Lean 形式化](北京市老年人权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 适用于患病老年人与负有赡养义务的人。
+@[reducible]
+def illnessCareMeetsArticle (medicalExpenses nursing : Bool) : Prop :=
+  medicalExpenses = true ∧ nursing = true
+
+theorem illnessCareRequiresBoth {medicalExpenses nursing : Bool}
+    (h : illnessCareMeetsArticle medicalExpenses nursing) :
+    nursing = true ∧ medicalExpenses = true :=
+  ⟨h.2, h.1⟩
+
+example : illnessCareMeetsArticle true true := by decide
+example : ¬ illnessCareMeetsArticle true false := by decide
+example : ¬ illnessCareMeetsArticle false true := by decide
+```
+
+</details>
+
+> 第十六条
+> 老年人的财产依法由老年人自主支配，子女或者其他亲属不得向老年人强行索取。
+
+[第 16 条 · 全文 · 查看 Lean 形式化](北京市老年人权益保障条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅建模第二分句的禁止。
+@[reducible]
+def demandProhibited (childOrOtherRelative forcibleDemand : Bool) : Prop :=
+  childOrOtherRelative = true ∧ forcibleDemand = true
+
+theorem forcibleDemandByRelativeIsProhibited (childOrOtherRelative : Bool) :
+    demandProhibited childOrOtherRelative true ↔ childOrOtherRelative = true := by
+  simp [demandProhibited]
+
+example : demandProhibited true true := by decide
+example : ¬ demandProhibited true false := by decide
+example : ¬ demandProhibited false true := by decide
 ```
 
 </details>
@@ -13997,6 +16284,93 @@ example : (amount69 1 499999, amount69 1 500000, amount69 1 2000000, amount69 1 
     (false, true, true, false) := by decide
 example : (amount69 2 49999, amount69 2 50000, amount69 2 500000, amount69 2 500001) =
     (false, true, true, false) := by decide
+```
+
+</details>
+
+### [北京市街道办事处条例](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1bed89c50cce)
+
+2019年11月27日通过，2020年1月1日起施行。
+
+> 第九条　街道办事处实行主任负责制。
+>
+> 本市按照精简、效能、便民的原则，整合相关职能，构建面向人民群众、符合基层事务特点、简约高效的基层治理体制。街道办事处根据本市规定设立民生保障、城市管理、平安建设、社区建设、综合行政执法等工作机构，并做好政务服务、市民活动、诉求处置等工作。
+>
+> 除法律、法规明确规定外，市、区人民政府工作部门不得要求街道办事处、居民委员会对口设立机构或者加挂牌子。
+
+[第 9 条 · 本条部分规则 · 查看 Lean 形式化](北京市街道办事处条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于第三款。调用者传入市、区政府工作部门要求街道办事处或居民委员会对口设立机构、加挂牌子的事实。
+@[reducible]
+def requirementBarred (departmentRequires expresslyProvidedByLawOrRegulation : Bool) : Prop :=
+  departmentRequires = true ∧ expresslyProvidedByLawOrRegulation = false
+
+theorem requirementBarredWithoutExpressProvision (expressProvision : Bool) :
+    requirementBarred true expressProvision ↔ expressProvision = false := by
+  simp [requirementBarred]
+
+example : requirementBarred true false := by decide
+example : ¬ requirementBarred true true := by decide
+example : ¬ requirementBarred false false := by decide
+```
+
+</details>
+
+### [北京市见义勇为人员奖励和保护条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810b20b5118)
+
+2000年4月21日通过，2016年11月25日修正。
+
+> 第十条　对事迹特别突出的见义勇为人员，经区人民政府推荐，由市人民政府决定授予"首都见义勇为好市民"称号。
+
+[第 10 条 · 首都见义勇为好市民的授予程序 · 查看 Lean 形式化](北京市见义勇为人员奖励和保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 限于已确认的见义勇为人员，记录本条称号授予的事迹及程序条件。
+@[reducible]
+def goodCitizenAwardMeetsArticle
+    (especiallyOutstanding districtRecommended municipalAwardDecision : Bool) : Prop :=
+  especiallyOutstanding = true ∧ districtRecommended = true ∧ municipalAwardDecision = true
+
+theorem districtRecommendationIsNecessary {outstanding recommended decision : Bool}
+    (h : goodCitizenAwardMeetsArticle outstanding recommended decision) :
+    recommended = true := h.2.1
+
+example : goodCitizenAwardMeetsArticle true true true := by decide
+example : ¬ goodCitizenAwardMeetsArticle true false true := by decide
+example : ¬ goodCitizenAwardMeetsArticle true true false := by decide
+```
+
+</details>
+
+> 第十八条　见义勇为牺牲人员的家属、致残人员及其家属，在支付住房租金、医疗费、子女上学费用等方面有实际困难的，由所在区人民政府给予经济补助。
+
+[第 18 条 · 经济补助 · 查看 Lean 形式化](北京市见义勇为人员奖励和保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 支出困难限于本条所指住房租金、医疗费、子女上学费用等方面。
+@[reducible]
+def districtSubsidyRequired
+    (familyOfDeceased disabledPerson familyOfDisabled spendingHardship : Bool) : Prop :=
+  (familyOfDeceased = true ∨ disabledPerson = true ∨ familyOfDisabled = true) ∧
+    spendingHardship = true
+
+theorem subsidyRequiresActualHardship {familyDeceased disabled familyDisabled hardship : Bool}
+    (h : districtSubsidyRequired familyDeceased disabled familyDisabled hardship) :
+    hardship = true := h.2
+
+example : districtSubsidyRequired false false true true := by decide
+example : ¬ districtSubsidyRequired false true false false := by decide
+example : ¬ districtSubsidyRequired false false false true := by decide
 ```
 
 </details>
@@ -15454,6 +17828,35 @@ example : submissionConditionMet (.application false) = false := by decide
 
 </details>
 
+### [北京经济技术开发区条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0164882eac9002eb)
+
+1995年4月14日通过，1995年6月1日起施行。
+
+> 第十一条
+> 本市有关部门在开发区设立分支机构，必须经开发区管委会同意，并报市人民政府批准。
+
+[第 11 条 · 全文 · 查看 Lean 形式化](北京经济技术开发区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 适用于本市有关部门在开发区设立分支机构。市政府批准参数表示已报请并获得批准。
+@[reducible]
+def branchMeetsApprovalRequirements (committeeConsent cityApproval : Bool) : Prop :=
+  committeeConsent = true ∧ cityApproval = true
+
+theorem branchRequiresBothApprovals {committeeConsent cityApproval : Bool}
+    (h : branchMeetsApprovalRequirements committeeConsent cityApproval) :
+    committeeConsent = true ∧ cityApproval = true := h
+
+example : branchMeetsApprovalRequirements true true := by decide
+example : ¬ branchMeetsApprovalRequirements true false := by decide
+example : ¬ branchMeetsApprovalRequirements false true := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -15465,36 +17868,49 @@ example : submissionConditionMet (.application false) = false := by decide
 | [北京中轴线世界文化遗产保护条例](原文/北京中轴线世界文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01977ccc43836f4b) | 33 | [5](北京中轴线世界文化遗产保护条例.lean#L12) · [8](北京中轴线世界文化遗产保护条例.lean#L39) |
 | [北京历史文化名城保护条例](原文/北京历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1) | 77 | [24](北京历史文化名城保护条例.lean#L151) · [29](北京历史文化名城保护条例.lean#L170) · [70](北京历史文化名城保护条例.lean#L13) · [71](北京历史文化名城保护条例.lean#L43) · [72](北京历史文化名城保护条例.lean#L67) · [73](北京历史文化名城保护条例.lean#L98) · [74](北京历史文化名城保护条例.lean#L129) |
 | [北京国际商事仲裁中心建设条例](原文/北京国际商事仲裁中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0a9b445e2782) | 34 | [17](北京国际商事仲裁中心建设条例.lean#L11) · [20](北京国际商事仲裁中心建设条例.lean#L27) · [21](北京国际商事仲裁中心建设条例.lean#L47) · [22](北京国际商事仲裁中心建设条例.lean#L66) |
+| [北京国际科技创新中心建设条例](原文/北京国际科技创新中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb) | 76 | [50](北京国际科技创新中心建设条例.lean#L11) |
+| [北京城市副中心条例](原文/北京城市副中心条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c9d18ff8136de) | 65 | [22](北京城市副中心条例.lean#L11) |
 | [北京市专业技术人员继续教育规定](原文/北京市专业技术人员继续教育规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f50832d77) | 19 | [2](北京市专业技术人员继续教育规定.lean#L11) · [6](北京市专业技术人员继续教育规定.lean#L34) · [10](北京市专业技术人员继续教育规定.lean#L53) · [16](北京市专业技术人员继续教育规定.lean#L70) |
 | [北京市专利保护和促进条例](原文/北京市专利保护和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e) | 51 | [47](北京市专利保护和促进条例.lean#L13) |
 | [北京市中医药条例](原文/北京市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b) | 59 | [56](北京市中医药条例.lean#L13) |
 | [北京市中小学生人身伤害事故预防与处理条例](原文/北京市中小学生人身伤害事故预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d45c36740e25) | 32 | [17](北京市中小学生人身伤害事故预防与处理条例.lean#L11) · [19](北京市中小学生人身伤害事故预防与处理条例.lean#L34) · [23](北京市中小学生人身伤害事故预防与处理条例.lean#L53) |
 | [北京市乡、民族乡、镇人民代表大会工作条例](原文/北京市乡、民族乡、镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056e039c642af) | 53 | [14](北京市乡、民族乡、镇人民代表大会工作条例.lean#L11) · [17](北京市乡、民族乡、镇人民代表大会工作条例.lean#L46) · [23](北京市乡、民族乡、镇人民代表大会工作条例.lean#L71) · [32](北京市乡、民族乡、镇人民代表大会工作条例.lean#L90) |
+| [北京市乡村振兴促进条例](原文/北京市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422) | 62 | [51](北京市乡村振兴促进条例.lean#L11) |
 | [北京市人口与计划生育条例](原文/北京市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523) | 42 | [39](北京市人口与计划生育条例.lean#L13) |
+| [北京市人大常委会组成人员守则](原文/北京市人大常委会组成人员守则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9db53967cc8) | 14 | [13](北京市人大常委会组成人员守则.lean#L11) |
 | [北京市人民代表大会代表建议、批评和意见办理条例](原文/北京市人民代表大会代表建议、批评和意见办理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1) | 37 | [25](北京市人民代表大会代表建议、批评和意见办理条例.lean#L11) |
+| [北京市人民代表大会代表视察办法](原文/北京市人民代表大会代表视察办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f008e2d30) | 17 | [3](北京市人民代表大会代表视察办法.lean#L11) · [10](北京市人民代表大会代表视察办法.lean#L31) |
 | [北京市人民代表大会常务委员会任免国家机关工作人员条例](原文/北京市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a15c518fa5ee7) | 30 | [21](北京市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11) |
 | [北京市人民代表大会常务委员会讨论、决定重大事项的规定](原文/北京市人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828ad766b7b) | 24 | [6](北京市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L11) · [9](北京市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L41) · [11](北京市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L64) · [16](北京市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L83) · [18](北京市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L98) |
 | [北京市人民代表大会常务委员会议事规则](原文/北京市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f939018601ecb0cb47a9) | 57 | [6](北京市人民代表大会常务委员会议事规则.lean#L11) · [8](北京市人民代表大会常务委员会议事规则.lean#L32) · [23](北京市人民代表大会常务委员会议事规则.lean#L53) · [40](北京市人民代表大会常务委员会议事规则.lean#L80) · [45](北京市人民代表大会常务委员会议事规则.lean#L95) |
 | [北京市人民代表大会常务委员会财政经济工作监督办法](原文/北京市人民代表大会常务委员会财政经济工作监督办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688) | 80 | [57](北京市人民代表大会常务委员会财政经济工作监督办法.lean#L11) |
 | [北京市人民代表大会议事规则](原文/北京市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e768578017e7687758400de) | 65 | [5](北京市人民代表大会议事规则.lean#L11) · [7](北京市人民代表大会议事规则.lean#L28) · [53](北京市人民代表大会议事规则.lean#L44) · [56](北京市人民代表大会议事规则.lean#L62) · [63](北京市人民代表大会议事规则.lean#L87) |
+| [北京市人民防空条例](原文/北京市人民防空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280dd4aa4e42) | 50 | [4](北京市人民防空条例.lean#L11) |
 | [北京市优化营商环境条例](原文/北京市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed) | 94 | [47](北京市优化营商环境条例.lean#L13) |
 | [北京市住房租赁条例](原文/北京市住房租赁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181800c69018180274e0900aa) | 75 | [15](北京市住房租赁条例.lean#L11) · [17](北京市住房租赁条例.lean#L44) · [27](北京市住房租赁条例.lean#L119) · [36](北京市住房租赁条例.lean#L61) · [40](北京市住房租赁条例.lean#L137) · [46](北京市住房租赁条例.lean#L86) · [52](北京市住房租赁条例.lean#L102) |
 | [北京市体育设施管理条例](原文/北京市体育设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691991019f6e20eb4217bf) | 29 | [10](北京市体育设施管理条例.lean#L11) · [15](北京市体育设施管理条例.lean#L29) · [20](北京市体育设施管理条例.lean#L62) |
 | [北京市促进中小企业发展条例](原文/北京市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857a30dbe74ea) | 52 | [2](北京市促进中小企业发展条例.lean#L11) · [16](北京市促进中小企业发展条例.lean#L39) · [20](北京市促进中小企业发展条例.lean#L62) · [22](北京市促进中小企业发展条例.lean#L85) |
 | [北京市促进私营个体经济发展条例](原文/北京市促进私营个体经济发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197d4637b795d34) | 43 | [28](北京市促进私营个体经济发展条例.lean#L11) |
 | [北京市促进科技成果转化条例](原文/北京市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1854f1b30a4e) | 45 | [40](北京市促进科技成果转化条例.lean#L13) · [42](北京市促进科技成果转化条例.lean#L30) |
+| [北京市保守国家秘密条例](原文/北京市保守国家秘密条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964c30df95172) | 41 | [8](北京市保守国家秘密条例.lean#L11) |
+| [北京市信访条例](原文/北京市信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e505b2c8e) | 70 | [25](北京市信访条例.lean#L11) |
 | [北京市全民健身条例](原文/北京市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128306abc73f1) | 43 | [17](北京市全民健身条例.lean#L11) · [19](北京市全民健身条例.lean#L30) · [22](北京市全民健身条例.lean#L58) |
 | [北京市公共文化服务保障条例](原文/北京市公共文化服务保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183f41bbb253c81) | 67 | [16](北京市公共文化服务保障条例.lean#L11) · [23](北京市公共文化服务保障条例.lean#L29) · [24](北京市公共文化服务保障条例.lean#L48) |
 | [北京市公园条例](原文/北京市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee51e95a06ef) | 61 | [19](北京市公园条例.lean#L11) · [20](北京市公园条例.lean#L37) · [24](北京市公园条例.lean#L67) · [43](北京市公园条例.lean#L92) |
+| [北京市公路条例](原文/北京市公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875b92d339b) | 62 | [45](北京市公路条例.lean#L11) · [51](北京市公路条例.lean#L35) |
 | [北京市养犬管理规定](原文/北京市养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f5b084fc1) | 35 | [9](北京市养犬管理规定.lean#L10) · [11](北京市养犬管理规定.lean#L27) · [15](北京市养犬管理规定.lean#L58) · [16](北京市养犬管理规定.lean#L76) · [33](北京市养犬管理规定.lean#L96) |
 | [北京市养老服务条例](原文/北京市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c9de668027e6e) | 77 | [69](北京市养老服务条例.lean#L13) · [70](北京市养老服务条例.lean#L37) |
 | [北京市农业机械化促进条例](原文/北京市农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01978c3c8653433b) | 47 | [45](北京市农业机械化促进条例.lean#L13) · [46](北京市农业机械化促进条例.lean#L30) |
+| [北京市农村股份合作企业暂行条例](原文/北京市农村股份合作企业暂行条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7fe3416f7) | 62 | [7](北京市农村股份合作企业暂行条例.lean#L11) |
 | [北京市农村集体资产管理条例](原文/北京市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128747d013265) | 40 | [10](北京市农村集体资产管理条例.lean#L11) · [13](北京市农村集体资产管理条例.lean#L32) · [21](北京市农村集体资产管理条例.lean#L61) · [30](北京市农村集体资产管理条例.lean#L87) |
+| [北京市出租汽车管理条例](原文/北京市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d53a22bb4) | 38 | [18](北京市出租汽车管理条例.lean#L11) · [19](北京市出租汽车管理条例.lean#L32) |
 | [北京市制定地方性法规条例](原文/北京市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a15bb71a75ea0) | 76 | [22](北京市制定地方性法规条例.lean#L11) · [24](北京市制定地方性法规条例.lean#L25) · [33](北京市制定地方性法规条例.lean#L44) · [39](北京市制定地方性法规条例.lean#L61) · [48](北京市制定地方性法规条例.lean#L78) |
 | [北京市区、乡、民族乡、镇人民代表大会代表选举实施细则](原文/北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d3e70179f9fcb7be0301) | 68 | [26](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L11) · [41](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L39) · [54](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L58) · [64](北京市区、乡、民族乡、镇人民代表大会代表选举实施细则.lean#L89) |
+| [北京市医院安全秩序管理规定](原文/北京市医院安全秩序管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172e54ed30719cc) | 31 | [14](北京市医院安全秩序管理规定.lean#L11) |
 | [北京市单用途预付卡管理条例](原文/北京市单用途预付卡管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dbd099f3b530e) | 35 | [16](北京市单用途预付卡管理条例.lean#L11) · [17](北京市单用途预付卡管理条例.lean#L30) · [25](北京市单用途预付卡管理条例.lean#L66) · [28](北京市单用途预付卡管理条例.lean#L82) |
 | [北京市危险废物污染环境防治条例](原文/北京市危险废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172e55ed1d51955) | 52 | [36](北京市危险废物污染环境防治条例.lean#L13) · [38](北京市危险废物污染环境防治条例.lean#L46) · [40](北京市危险废物污染环境防治条例.lean#L63) · [42](北京市危险废物污染环境防治条例.lean#L92) |
 | [北京市古树名木保护管理条例](原文/北京市古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee4e64d706bf) | 26 | [2](北京市古树名木保护管理条例.lean#L11) · [10](北京市古树名木保护管理条例.lean#L29) · [15](北京市古树名木保护管理条例.lean#L49) · [20](北京市古树名木保护管理条例.lean#L71) |
+| [北京市可再生能源开发利用条例](原文/北京市可再生能源开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965610cc093f7d) | 38 | [8](北京市可再生能源开发利用条例.lean#L11) · [24](北京市可再生能源开发利用条例.lean#L28) · [34](北京市可再生能源开发利用条例.lean#L44) |
 | [北京市司法鉴定管理条例](原文/北京市司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857988174748d) | 40 | [35](北京市司法鉴定管理条例.lean#L13) |
 | [北京市各级人民代表大会常务委员会监督条例](原文/北京市各级人民代表大会常务委员会监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056c8326a340a) | 91 | [51](北京市各级人民代表大会常务委员会监督条例.lean#L11) · [54](北京市各级人民代表大会常务委员会监督条例.lean#L31) · [56](北京市各级人民代表大会常务委员会监督条例.lean#L60) · [57](北京市各级人民代表大会常务委员会监督条例.lean#L79) · [59](北京市各级人民代表大会常务委员会监督条例.lean#L103) · [63](北京市各级人民代表大会常务委员会监督条例.lean#L121) · [68](北京市各级人民代表大会常务委员会监督条例.lean#L145) |
 | [北京市各级人民代表大会常务委员会规范性文件备案审查条例](原文/北京市各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192795ec52c0fbb) | 45 | [11](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11) · [12](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L31) · [17](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L55) · [22](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L73) · [25](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L92) · [30](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L116) · [40](北京市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L134) |
@@ -15504,35 +17920,55 @@ example : submissionConditionMet (.application false) = false := by decide
 | [北京市土壤污染防治条例](原文/北京市土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ee15cac9236c) | 57 | [47](北京市土壤污染防治条例.lean#L13) · [48](北京市土壤污染防治条例.lean#L30) · [49](北京市土壤污染防治条例.lean#L58) · [50](北京市土壤污染防治条例.lean#L80) · [51](北京市土壤污染防治条例.lean#L97) · [52](北京市土壤污染防治条例.lean#L123) · [53](北京市土壤污染防治条例.lean#L149) · [54](北京市土壤污染防治条例.lean#L166) · [55](北京市土壤污染防治条例.lean#L192) · [56](北京市土壤污染防治条例.lean#L214) |
 | [北京市地方金融监督管理条例](原文/北京市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964ab103e50f5) | 57 | [32](北京市地方金融监督管理条例.lean#L169) · [46](北京市地方金融监督管理条例.lean#L13) · [47](北京市地方金融监督管理条例.lean#L30) · [48](北京市地方金融监督管理条例.lean#L47) · [49](北京市地方金融监督管理条例.lean#L64) · [50](北京市地方金融监督管理条例.lean#L81) · [51](北京市地方金融监督管理条例.lean#L98) · [52](北京市地方金融监督管理条例.lean#L118) · [53](北京市地方金融监督管理条例.lean#L135) · [55](北京市地方金融监督管理条例.lean#L152) |
 | [北京市城乡规划条例](原文/北京市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c81f5e8c733e0) | 93 | [81](北京市城乡规划条例.lean#L13) · [85](北京市城乡规划条例.lean#L39) |
+| [北京市城市基础设施特许经营条例](原文/北京市城市基础设施特许经营条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280470ef4610) | 43 | [11](北京市城市基础设施特许经营条例.lean#L11) · [13](北京市城市基础设施特许经营条例.lean#L29) · [16](北京市城市基础设施特许经营条例.lean#L43) |
+| [北京市城市更新条例](原文/北京市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df3018624c3dad042bf) | 59 | [17](北京市城市更新条例.lean#L11) |
+| [北京市基本农田保护条例](原文/北京市基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d854f1174c) | 29 | [8](北京市基本农田保护条例.lean#L11) · [10](北京市基本农田保护条例.lean#L32) |
 | [北京市外商投资条例](原文/北京市外商投资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048ed7d6a549d) | 44 | [4](北京市外商投资条例.lean#L11) · [9](北京市外商投资条例.lean#L38) · [40](北京市外商投资条例.lean#L58) · [43](北京市外商投资条例.lean#L74) |
+| [北京市大型群众性活动安全管理条例](原文/北京市大型群众性活动安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ccd862b2e) | 43 | [23](北京市大型群众性活动安全管理条例.lean#L11) · [24](北京市大型群众性活动安全管理条例.lean#L29) |
 | [北京市大气污染防治条例](原文/北京市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691991019fa13efdc8036b) | 126 | [91](北京市大气污染防治条例.lean#L13) · [92](北京市大气污染防治条例.lean#L36) · [93](北京市大气污染防治条例.lean#L58) · [94](北京市大气污染防治条例.lean#L80) · [95](北京市大气污染防治条例.lean#L97) · [96](北京市大气污染防治条例.lean#L120) · [97](北京市大气污染防治条例.lean#L143) · [98](北京市大气污染防治条例.lean#L160) · [99](北京市大气污染防治条例.lean#L182) · [100](北京市大气污染防治条例.lean#L199) · [101](北京市大气污染防治条例.lean#L216) · [103](北京市大气污染防治条例.lean#L233) · [105](北京市大气污染防治条例.lean#L251) · [106](北京市大气污染防治条例.lean#L274) · [107](北京市大气污染防治条例.lean#L291) · [108](北京市大气污染防治条例.lean#L308) · [109](北京市大气污染防治条例.lean#L331) · [110](北京市大气污染防治条例.lean#L348) · [112](北京市大气污染防治条例.lean#L379) · [113](北京市大气污染防治条例.lean#L397) · [114](北京市大气污染防治条例.lean#L414) · [116](北京市大气污染防治条例.lean#L432) · [117](北京市大气污染防治条例.lean#L449) · [119](北京市大气污染防治条例.lean#L466) · [120](北京市大气污染防治条例.lean#L483) · [121](北京市大气污染防治条例.lean#L505) · [122](北京市大气污染防治条例.lean#L522) · [123](北京市大气污染防治条例.lean#L539) · [124](北京市大气污染防治条例.lean#L556) |
 | [北京市学前教育条例](原文/北京市学前教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280a943a4bd7) | 29 | [13](北京市学前教育条例.lean#L11) · [14](北京市学前教育条例.lean#L37) · [16](北京市学前教育条例.lean#L69) · [19](北京市学前教育条例.lean#L85) |
 | [北京市安全生产条例](原文/北京市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190735063019125b7fad62cc2) | 66 | [58](北京市安全生产条例.lean#L13) · [59](北京市安全生产条例.lean#L37) · [60](北京市安全生产条例.lean#L59) · [62](北京市安全生产条例.lean#L81) |
 | [北京市宗教事务条例](原文/北京市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a35ae017a9ec0b3e21caf) | 48 | [11](北京市宗教事务条例.lean#L51) · [15](北京市宗教事务条例.lean#L70) · [29](北京市宗教事务条例.lean#L90) · [46](北京市宗教事务条例.lean#L13) · [47](北京市宗教事务条例.lean#L34) |
 | [北京市实施《中华人民共和国义务教育法》办法](原文/北京市实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cc0fb2b22) | 60 | [8](北京市实施《中华人民共和国义务教育法》办法.lean#L11) · [10](北京市实施《中华人民共和国义务教育法》办法.lean#L34) · [11](北京市实施《中华人民共和国义务教育法》办法.lean#L54) · [12](北京市实施《中华人民共和国义务教育法》办法.lean#L90) |
+| [北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0569bc359300d) | 56 | [13](北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11) · [19](北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L40) |
+| [北京市实施《中华人民共和国农业技术推广法》办法](原文/北京市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648841c2856b8e) | 30 | [9](北京市实施《中华人民共和国农业技术推广法》办法.lean#L11) · [13](北京市实施《中华人民共和国农业技术推广法》办法.lean#L37) |
 | [北京市实施《中华人民共和国农民专业合作社法》办法](原文/北京市实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf01978c3aeabd19cd) | 51 | [10](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L11) · [11](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L33) · [15](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L56) · [19](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L100) · [34](北京市实施《中华人民共和国农民专业合作社法》办法.lean#L124) |
 | [北京市实施《中华人民共和国动物防疫法》办法](原文/北京市实施《中华人民共和国动物防疫法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501917e7e90a6745f) | 27 | [23](北京市实施《中华人民共和国动物防疫法》办法.lean#L13) · [24](北京市实施《中华人民共和国动物防疫法》办法.lean#L40) · [25](北京市实施《中华人民共和国动物防疫法》办法.lean#L57) |
 | [北京市实施《中华人民共和国反恐怖主义法》办法](原文/北京市实施《中华人民共和国反恐怖主义法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a15cf42c84b89) | 41 | [36](北京市实施《中华人民共和国反恐怖主义法》办法.lean#L13) · [37](北京市实施《中华人民共和国反恐怖主义法》办法.lean#L31) · [39](北京市实施《中华人民共和国反恐怖主义法》办法.lean#L48) |
+| [北京市实施《中华人民共和国国家通用语言文字法》若干规定](原文/北京市实施《中华人民共和国国家通用语言文字法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280bdcb44c97) | 18 | [9](北京市实施《中华人民共和国国家通用语言文字法》若干规定.lean#L11) · [12](北京市实施《中华人民共和国国家通用语言文字法》若干规定.lean#L30) · [15](北京市实施《中华人民共和国国家通用语言文字法》若干规定.lean#L51) |
+| [北京市实施《中华人民共和国国防教育法》办法](原文/北京市实施《中华人民共和国国防教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810fe825169) | 33 | [25](北京市实施《中华人民共和国国防教育法》办法.lean#L11) |
 | [北京市实施《中华人民共和国城市居民委员会组织法》办法](原文/北京市实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0570acb60460f) | 39 | [15](北京市实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) |
+| [北京市实施《中华人民共和国妇女权益保障法》办法](原文/北京市实施《中华人民共和国妇女权益保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cc53d2b26) | 49 | [15](北京市实施《中华人民共和国妇女权益保障法》办法.lean#L11) |
 | [北京市实施《中华人民共和国工会法》办法](原文/北京市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d6b19f14317fe) | 57 | [26](北京市实施《中华人民共和国工会法》办法.lean#L11) · [51](北京市实施《中华人民共和国工会法》办法.lean#L37) |
+| [北京市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/北京市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e43b52c81) | 25 | [16](北京市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11) |
 | [北京市实施《中华人民共和国文物保护法》办法](原文/北京市实施《中华人民共和国文物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691a91019f6e248a801cd6) | 30 | [19](北京市实施《中华人民共和国文物保护法》办法.lean#L51) · [28](北京市实施《中华人民共和国文物保护法》办法.lean#L13) · [29](北京市实施《中华人民共和国文物保护法》办法.lean#L34) |
 | [北京市实施《中华人民共和国村民委员会组织法》办法](原文/北京市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056fcfbda3804) | 42 | [14](北京市实施《中华人民共和国村民委员会组织法》办法.lean#L11) |
+| [北京市实施《中华人民共和国档案法》办法](原文/北京市实施《中华人民共和国档案法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648848ad866b96) | 39 | [9](北京市实施《中华人民共和国档案法》办法.lean#L11) · [32](北京市实施《中华人民共和国档案法》办法.lean#L37) |
 | [北京市实施《中华人民共和国森林法》办法](原文/北京市实施《中华人民共和国森林法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0ab3bfe4291f) | 38 | [36](北京市实施《中华人民共和国森林法》办法.lean#L13) |
 | [北京市实施《中华人民共和国残疾人保障法》办法](原文/北京市实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b9d05f0ae2935) | 65 | [11](北京市实施《中华人民共和国残疾人保障法》办法.lean#L11) · [26](北京市实施《中华人民共和国残疾人保障法》办法.lean#L30) · [43](北京市实施《中华人民共和国残疾人保障法》办法.lean#L49) |
 | [北京市实施《中华人民共和国母婴保健法》办法](原文/北京市实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d46178170e61) | 39 | [36](北京市实施《中华人民共和国母婴保健法》办法.lean#L13) |
+| [北京市实施《中华人民共和国民办教育促进法》办法](原文/北京市实施《中华人民共和国民办教育促进法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f4d014fb3) | 42 | [20](北京市实施《中华人民共和国民办教育促进法》办法.lean#L11) · [28](北京市实施《中华人民共和国民办教育促进法》办法.lean#L30) |
+| [北京市实施《中华人民共和国气象法》办法](原文/北京市实施《中华人民共和国气象法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5b451c07b0) | 44 | [5](北京市实施《中华人民共和国气象法》办法.lean#L11) |
 | [北京市实施《中华人民共和国水法》办法](原文/北京市实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301978c389f5d37ae) | 48 | [44](北京市实施《中华人民共和国水法》办法.lean#L13) · [45](北京市实施《中华人民共和国水法》办法.lean#L30) · [46](北京市实施《中华人民共和国水法》办法.lean#L47) · [47](北京市实施《中华人民共和国水法》办法.lean#L64) |
 | [北京市实施《中华人民共和国消费者权益保护法》办法](原文/北京市实施《中华人民共和国消费者权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612855e0e6153e) | 26 | [7](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L11) · [10](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L36) · [12](北京市实施《中华人民共和国消费者权益保护法》办法.lean#L60) |
+| [北京市实施《中华人民共和国渔业法》办法](原文/北京市实施《中华人民共和国渔业法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286efc9d2d2c) | 29 | [14](北京市实施《中华人民共和国渔业法》办法.lean#L11) |
 | [北京市实施《中华人民共和国矿山安全法》办法](原文/北京市实施《中华人民共和国矿山安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c830dde53377c) | 22 | [19](北京市实施《中华人民共和国矿山安全法》办法.lean#L11) |
+| [北京市实施《中华人民共和国突发事件应对法》办法](原文/北京市实施《中华人民共和国突发事件应对法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811108e517d) | 68 | [60](北京市实施《中华人民共和国突发事件应对法》办法.lean#L11) |
+| [北京市实施《中华人民共和国红十字会法》办法](原文/北京市实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ceeef00ed7) | 16 | [14](北京市实施《中华人民共和国红十字会法》办法.lean#L11) |
+| [北京市实施《中华人民共和国职业教育法》办法](原文/北京市实施《中华人民共和国职业教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128041e3545bc) | 32 | [10](北京市实施《中华人民共和国职业教育法》办法.lean#L11) |
 | [北京市实施《中华人民共和国节约能源法》办法](原文/北京市实施《中华人民共和国节约能源法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691a4a019f6e1d1ce6182e) | 70 | [66](北京市实施《中华人民共和国节约能源法》办法.lean#L13) · [67](北京市实施《中华人民共和国节约能源法》办法.lean#L30) · [69](北京市实施《中华人民共和国节约能源法》办法.lean#L47) |
 | [北京市实施《中华人民共和国道路交通安全法》办法](原文/北京市实施《中华人民共和国道路交通安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee6d6e18086d) | 111 | [11](北京市实施《中华人民共和国道路交通安全法》办法.lean#L30) · [108](北京市实施《中华人民共和国道路交通安全法》办法.lean#L13) |
 | [北京市实施《中华人民共和国防洪法》办法](原文/北京市实施《中华人民共和国防洪法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eedf0294f061e) | 48 | [45](北京市实施《中华人民共和国防洪法》办法.lean#L13) |
 | [北京市实施《中华人民共和国防震减灾法》规定](原文/北京市实施《中华人民共和国防震减灾法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fba5b53c93) | 30 | [28](北京市实施《中华人民共和国防震减灾法》规定.lean#L13) |
+| [北京市实施《中华人民共和国集会游行示威法》办法](原文/北京市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e6e4b91016e6e57a5960057) | 20 | [4](北京市实施《中华人民共和国集会游行示威法》办法.lean#L11) · [9](北京市实施《中华人民共和国集会游行示威法》办法.lean#L25) |
 | [北京市实验动物管理条例](原文/北京市实验动物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d2f9017b3e9258f106de) | 41 | [35](北京市实验动物管理条例.lean#L13) · [38](北京市实验动物管理条例.lean#L30) |
 | [北京市审计条例](原文/北京市审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c90c064657f94) | 37 | [9](北京市审计条例.lean#L11) · [22](北京市审计条例.lean#L32) · [23](北京市审计条例.lean#L63) · [31](北京市审计条例.lean#L82) |
 | [北京市小规模食品生产经营管理规定](原文/北京市小规模食品生产经营管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016999e194926943) | 31 | [22](北京市小规模食品生产经营管理规定.lean#L13) · [23](北京市小规模食品生产经营管理规定.lean#L45) · [24](北京市小规模食品生产经营管理规定.lean#L67) · [25](北京市小规模食品生产经营管理规定.lean#L91) · [26](北京市小规模食品生产经营管理规定.lean#L108) · [27](北京市小规模食品生产经营管理规定.lean#L130) · [28](北京市小规模食品生产经营管理规定.lean#L152) · [29](北京市小规模食品生产经营管理规定.lean#L174) |
+| [北京市少数民族权益保障条例](原文/北京市少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a7e65224) | 41 | [11](北京市少数民族权益保障条例.lean#L11) |
 | [北京市就业援助规定](原文/北京市就业援助规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280871a14a6c) | 22 | [2](北京市就业援助规定.lean#L11) · [3](北京市就业援助规定.lean#L52) · [7](北京市就业援助规定.lean#L79) · [20](北京市就业援助规定.lean#L108) |
 | [北京市市容环境卫生条例](原文/北京市市容环境卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c7932cd017c81e9f8d73352) | 67 | [24](北京市市容环境卫生条例.lean#L13) · [26](北京市市容环境卫生条例.lean#L31) · [27](北京市市容环境卫生条例.lean#L55) · [31](北京市市容环境卫生条例.lean#L75) · [34](北京市市容环境卫生条例.lean#L93) · [35](北京市市容环境卫生条例.lean#L110) · [36](北京市市容环境卫生条例.lean#L140) · [38](北京市市容环境卫生条例.lean#L158) · [39](北京市市容环境卫生条例.lean#L176) · [41](北京市市容环境卫生条例.lean#L199) · [43](北京市市容环境卫生条例.lean#L230) · [44](北京市市容环境卫生条例.lean#L250) · [45](北京市市容环境卫生条例.lean#L268) · [46](北京市市容环境卫生条例.lean#L285) · [47](北京市市容环境卫生条例.lean#L302) · [48](北京市市容环境卫生条例.lean#L319) · [50](北京市市容环境卫生条例.lean#L336) · [51](北京市市容环境卫生条例.lean#L360) · [53](北京市市容环境卫生条例.lean#L377) · [55](北京市市容环境卫生条例.lean#L400) · [57](北京市市容环境卫生条例.lean#L417) · [58](北京市市容环境卫生条例.lean#L436) · [60](北京市市容环境卫生条例.lean#L460) · [61](北京市市容环境卫生条例.lean#L479) |
 | [北京市建筑绿色发展条例](原文/北京市建筑绿色发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c90d0b6f81758) | 61 | [53](北京市建筑绿色发展条例.lean#L13) · [54](北京市建筑绿色发展条例.lean#L39) · [56](北京市建筑绿色发展条例.lean#L56) · [57](北京市建筑绿色发展条例.lean#L73) · [59](北京市建筑绿色发展条例.lean#L90) |
+| [北京市建设工程质量条例](原文/北京市建设工程质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fafb053bde) | 106 | [24](北京市建设工程质量条例.lean#L11) · [25](北京市建设工程质量条例.lean#L26) · [62](北京市建设工程质量条例.lean#L45) |
 | [北京市征兵工作条例](原文/北京市征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280be3d24c9b) | 45 | [41](北京市征兵工作条例.lean#L13) |
 | [北京市志愿服务促进条例](原文/北京市志愿服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4de080176fe7dfacb0b88) | 50 | [18](北京市志愿服务促进条例.lean#L11) · [19](北京市志愿服务促进条例.lean#L63) · [41](北京市志愿服务促进条例.lean#L95) · [49](北京市志愿服务促进条例.lean#L111) |
 | [北京市户外广告设施、牌匾标识和标语宣传品设置管理条例](原文/北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d2480179f9e115c00295) | 57 | [36](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L85) · [49](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L13) · [50](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L32) · [54](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L49) · [55](北京市户外广告设施、牌匾标识和标语宣传品设置管理条例.lean#L67) |
@@ -15542,6 +17978,7 @@ example : submissionConditionMet (.application false) = false := by decide
 | [北京市接诉即办工作条例](原文/北京市接诉即办工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c79349c017c8323dd86381e) | 38 | [12](北京市接诉即办工作条例.lean#L10) · [14](北京市接诉即办工作条例.lean#L44) · [15](北京市接诉即办工作条例.lean#L68) · [29](北京市接诉即办工作条例.lean#L97) |
 | [北京市控制吸烟条例](原文/北京市控制吸烟条例.md) | [法源](https://www.beijing.gov.cn/zhengce/dfxfg/202111/t20211103_2528426.html) | 30 | [14](北京市控制吸烟条例.lean#L11) · [25](北京市控制吸烟条例.lean#L25) |
 | [北京市推进京津冀社会保障卡一卡通规定](原文/北京市推进京津冀社会保障卡一卡通规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192794e44700f05) | 26 | [11](北京市推进京津冀社会保障卡一卡通规定.lean#L11) · [12](北京市推进京津冀社会保障卡一卡通规定.lean#L28) · [17](北京市推进京津冀社会保障卡一卡通规定.lean#L45) |
+| [北京市数字经济促进条例](原文/北京市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a018634fb58021e67) | 58 | [7](北京市数字经济促进条例.lean#L11) · [14](北京市数字经济促进条例.lean#L28) · [54](北京市数字经济促进条例.lean#L47) |
 | [北京市文明行为促进条例](原文/北京市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817217c6df01722ae016140866) | 63 | [58](北京市文明行为促进条例.lean#L13) |
 | [北京市旅游条例](原文/北京市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161289076504716) | 84 | [66](北京市旅游条例.lean#L13) · [67](北京市旅游条例.lean#L31) · [71](北京市旅游条例.lean#L48) · [74](北京市旅游条例.lean#L65) · [75](北京市旅游条例.lean#L88) · [78](北京市旅游条例.lean#L105) · [80](北京市旅游条例.lean#L122) · [81](北京市旅游条例.lean#L145) |
 | [北京市无人驾驶航空器管理规定](原文/北京市无人驾驶航空器管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0d26853e47e3a) | 12 | [8](北京市无人驾驶航空器管理规定.lean#L13) |
@@ -15550,22 +17987,39 @@ example : submissionConditionMet (.application false) = false := by decide
 | [北京市机动车停车条例](原文/北京市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ef527203b737c) | 43 | [12](北京市机动车停车条例.lean#L11) · [22](北京市机动车停车条例.lean#L33) · [32](北京市机动车停车条例.lean#L57) · [33](北京市机动车停车条例.lean#L89) · [40](北京市机动车停车条例.lean#L117) |
 | [北京市机动车和非道路移动机械排放污染防治条例](原文/北京市机动车和非道路移动机械排放污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081713927d1017176753e284977) | 51 | [36](北京市机动车和非道路移动机械排放污染防治条例.lean#L13) · [38](北京市机动车和非道路移动机械排放污染防治条例.lean#L31) · [39](北京市机动车和非道路移动机械排放污染防治条例.lean#L49) · [41](北京市机动车和非道路移动机械排放污染防治条例.lean#L68) · [44](北京市机动车和非道路移动机械排放污染防治条例.lean#L90) · [46](北京市机动车和非道路移动机械排放污染防治条例.lean#L107) |
 | [北京市查处非法客运若干规定](原文/北京市查处非法客运若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301659e24e72310e0) | 16 | [3](北京市查处非法客运若干规定.lean#L13) · [4](北京市查处非法客运若干规定.lean#L31) · [7](北京市查处非法客运若干规定.lean#L48) · [8](北京市查处非法客运若干规定.lean#L65) |
+| [北京市殡葬管理条例](原文/北京市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b914c2a0d) | 41 | [20](北京市殡葬管理条例.lean#L11) |
+| [北京市民兵预备役工作条例](原文/北京市民兵预备役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f56854fbd) | 22 | [15](北京市民兵预备役工作条例.lean#L11) |
+| [北京市气象灾害防御条例](原文/北京市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f82016998ce77cf67fc) | 49 | [4](北京市气象灾害防御条例.lean#L11) · [14](北京市气象灾害防御条例.lean#L29) |
 | [北京市水土保持条例](原文/北京市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301978c3e7cb93808) | 41 | [36](北京市水土保持条例.lean#L13) · [37](北京市水土保持条例.lean#L35) · [38](北京市水土保持条例.lean#L53) · [39](北京市水土保持条例.lean#L70) · [40](北京市水土保持条例.lean#L87) |
 | [北京市水污染防治条例](原文/北京市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f691a4a019f6e28d3f21876) | 95 | [79](北京市水污染防治条例.lean#L13) · [80](北京市水污染防治条例.lean#L32) · [81](北京市水污染防治条例.lean#L50) · [82](北京市水污染防治条例.lean#L70) · [83](北京市水污染防治条例.lean#L87) · [84](北京市水污染防治条例.lean#L121) · [85](北京市水污染防治条例.lean#L143) · [86](北京市水污染防治条例.lean#L165) · [87](北京市水污染防治条例.lean#L187) · [88](北京市水污染防治条例.lean#L206) · [89](北京市水污染防治条例.lean#L223) · [91](北京市水污染防治条例.lean#L243) |
+| [北京市永定河保护条例](原文/北京市永定河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedbbd0a63cf5) | 69 | [5](北京市永定河保护条例.lean#L11) · [15](北京市永定河保护条例.lean#L30) |
 | [北京市河湖保护管理条例](原文/北京市河湖保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01978c3dd12d4363) | 48 | [38](北京市河湖保护管理条例.lean#L13) · [39](北京市河湖保护管理条例.lean#L30) · [40](北京市河湖保护管理条例.lean#L66) · [41](北京市河湖保护管理条例.lean#L89) · [42](北京市河湖保护管理条例.lean#L106) · [43](北京市河湖保护管理条例.lean#L123) · [44](北京市河湖保护管理条例.lean#L140) |
 | [北京市法律援助条例](原文/北京市法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280515d446bd) | 39 | [26](北京市法律援助条例.lean#L10) · [27](北京市法律援助条例.lean#L32) · [29](北京市法律援助条例.lean#L58) · [30](北京市法律援助条例.lean#L91) |
+| [北京市测绘条例](原文/北京市测绘条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128106f9750ce) | 55 | [26](北京市测绘条例.lean#L11) · [32](北京市测绘条例.lean#L33) |
 | [北京市消防条例](原文/北京市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196561690e44c66) | 104 | [85](北京市消防条例.lean#L213) · [92](北京市消防条例.lean#L13) · [93](北京市消防条例.lean#L30) · [94](北京市消防条例.lean#L56) · [95](北京市消防条例.lean#L84) · [96](北京市消防条例.lean#L101) · [97](北京市消防条例.lean#L131) · [98](北京市消防条例.lean#L153) · [99](北京市消防条例.lean#L174) · [100](北京市消防条例.lean#L196) |
 | [北京市湿地保护条例](原文/北京市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee589cf8077f) | 46 | [39](北京市湿地保护条例.lean#L13) · [43](北京市湿地保护条例.lean#L30) |
 | [北京市烟花爆竹安全管理规定](原文/北京市烟花爆竹安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612892e3454983) | 25 | [21](北京市烟花爆竹安全管理规定.lean#L13) · [22](北京市烟花爆竹安全管理规定.lean#L49) |
 | [北京市燃气管理条例](原文/北京市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857c2aecd75a4) | 72 | [16](北京市燃气管理条例.lean#L225) · [36](北京市燃气管理条例.lean#L255) · [55](北京市燃气管理条例.lean#L13) · [57](北京市燃气管理条例.lean#L36) · [59](北京市燃气管理条例.lean#L68) · [60](北京市燃气管理条例.lean#L85) · [61](北京市燃气管理条例.lean#L103) · [62](北京市燃气管理条例.lean#L120) · [63](北京市燃气管理条例.lean#L144) · [64](北京市燃气管理条例.lean#L167) · [65](北京市燃气管理条例.lean#L184) · [66](北京市燃气管理条例.lean#L201) |
 | [北京市物业管理条例](原文/北京市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ef52824412e07) | 104 | [32](北京市物业管理条例.lean#L236) · [37](北京市物业管理条例.lean#L263) · [42](北京市物业管理条例.lean#L283) · [43](北京市物业管理条例.lean#L301) · [55](北京市物业管理条例.lean#L327) · [76](北京市物业管理条例.lean#L350) · [90](北京市物业管理条例.lean#L13) · [91](北京市物业管理条例.lean#L30) · [92](北京市物业管理条例.lean#L47) · [93](北京市物业管理条例.lean#L64) · [94](北京市物业管理条例.lean#L81) · [95](北京市物业管理条例.lean#L98) · [97](北京市物业管理条例.lean#L115) · [98](北京市物业管理条例.lean#L132) · [99](北京市物业管理条例.lean#L202) · [100](北京市物业管理条例.lean#L219) |
+| [北京市献血条例](原文/北京市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817db1b755017dbbd1aa8b1a74) | 49 | [23](北京市献血条例.lean#L11) · [29](北京市献血条例.lean#L28) · [30](北京市献血条例.lean#L47) |
+| [北京市生态涵养区生态保护和绿色发展条例](原文/北京市生态涵养区生态保护和绿色发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791bc99d017964b9440b255a) | 55 | [53](北京市生态涵养区生态保护和绿色发展条例.lean#L11) |
 | [北京市生活垃圾管理条例](原文/北京市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857d1e40c7657) | 79 | [66](北京市生活垃圾管理条例.lean#L13) · [67](北京市生活垃圾管理条例.lean#L44) · [68](北京市生活垃圾管理条例.lean#L66) · [69](北京市生活垃圾管理条例.lean#L90) · [70](北京市生活垃圾管理条例.lean#L113) · [71](北京市生活垃圾管理条例.lean#L136) · [72](北京市生活垃圾管理条例.lean#L164) · [73](北京市生活垃圾管理条例.lean#L181) · [74](北京市生活垃圾管理条例.lean#L198) · [75](北京市生活垃圾管理条例.lean#L222) |
+| [北京市生活饮用水卫生监督管理条例](原文/北京市生活饮用水卫生监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f009362fd5) | 28 | [8](北京市生活饮用水卫生监督管理条例.lean#L11) |
 | [北京市知识产权保护条例](原文/北京市知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101801b5771cb069e) | 57 | [54](北京市知识产权保护条例.lean#L13) · [55](北京市知识产权保护条例.lean#L35) |
+| [北京市矿产资源管理条例](原文/北京市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e47252c85) | 37 | [18](北京市矿产资源管理条例.lean#L11) |
+| [北京市禁止赌博条例](原文/北京市禁止赌博条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612877c03035b3) | 19 | [8](北京市禁止赌博条例.lean#L11) |
 | [北京市禁毒条例](原文/北京市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b3ea4191707b6) | 50 | [45](北京市禁毒条例.lean#L13) · [46](北京市禁毒条例.lean#L36) · [48](北京市禁毒条例.lean#L53) · [49](北京市禁毒条例.lean#L70) |
 | [北京市种子条例](原文/北京市种子条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e7690bb9e3173) | 56 | [51](北京市种子条例.lean#L13) · [53](北京市种子条例.lean#L30) |
+| [北京市科学技术普及条例](原文/北京市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a0e9521c) | 43 | [7](北京市科学技术普及条例.lean#L11) · [10](北京市科学技术普及条例.lean#L28) |
+| [北京市突发公共卫生事件应急条例](原文/北京市突发公共卫生事件应急条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178685f400b1830) | 62 | [12](北京市突发公共卫生事件应急条例.lean#L11) |
+| [北京市精神卫生条例](原文/北京市精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f523b4fb8) | 55 | [45](北京市精神卫生条例.lean#L11) |
+| [北京市统计条例](原文/北京市统计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fc40e33d3d) | 39 | [16](北京市统计条例.lean#L11) |
 | [北京市绿化条例](原文/北京市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5574550764) | 77 | [61](北京市绿化条例.lean#L103) · [64](北京市绿化条例.lean#L13) · [65](北京市绿化条例.lean#L30) · [66](北京市绿化条例.lean#L47) · [67](北京市绿化条例.lean#L64) · [68](北京市绿化条例.lean#L86) |
+| [北京市老年人权益保障条例](原文/北京市老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7652a165d) | 45 | [12](北京市老年人权益保障条例.lean#L11) · [16](北京市老年人权益保障条例.lean#L29) |
 | [北京市自动驾驶汽车条例](原文/北京市自动驾驶汽车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101944eefd46737e1) | 48 | [44](北京市自动驾驶汽车条例.lean#L13) · [45](北京市自动驾驶汽车条例.lean#L30) · [46](北京市自动驾驶汽车条例.lean#L47) |
 | [北京市节水条例](原文/北京市节水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df3018625671f5b46d8) | 71 | [58](北京市节水条例.lean#L13) · [59](北京市节水条例.lean#L35) · [61](北京市节水条例.lean#L52) · [63](北京市节水条例.lean#L69) · [64](北京市节水条例.lean#L99) · [65](北京市节水条例.lean#L122) · [66](北京市节水条例.lean#L154) · [67](北京市节水条例.lean#L171) · [68](北京市节水条例.lean#L188) · [69](北京市节水条例.lean#L210) |
+| [北京市街道办事处条例](原文/北京市街道办事处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1bed89c50cce) | 50 | [9](北京市街道办事处条例.lean#L11) |
+| [北京市见义勇为人员奖励和保护条例](原文/北京市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810b20b5118) | 25 | [10](北京市见义勇为人员奖励和保护条例.lean#L11) · [18](北京市见义勇为人员奖励和保护条例.lean#L29) |
 | [北京市规章设定罚款限额规定](原文/北京市规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c2db92a98) | 5 | [2](北京市规章设定罚款限额规定.lean#L10) · [3](北京市规章设定罚款限额规定.lean#L28) · [4](北京市规章设定罚款限额规定.lean#L46) |
 | [北京市轨道交通运营安全条例](原文/北京市轨道交通运营安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128068bd34843) | 78 | [54](北京市轨道交通运营安全条例.lean#L13) · [55](北京市轨道交通运营安全条例.lean#L35) · [56](北京市轨道交通运营安全条例.lean#L52) · [57](北京市轨道交通运营安全条例.lean#L69) · [58](北京市轨道交通运营安全条例.lean#L86) · [59](北京市轨道交通运营安全条例.lean#L104) · [60](北京市轨道交通运营安全条例.lean#L131) · [61](北京市轨道交通运营安全条例.lean#L157) · [62](北京市轨道交通运营安全条例.lean#L183) · [63](北京市轨道交通运营安全条例.lean#L200) · [64](北京市轨道交通运营安全条例.lean#L226) · [65](北京市轨道交通运营安全条例.lean#L248) · [66](北京市轨道交通运营安全条例.lean#L270) · [67](北京市轨道交通运营安全条例.lean#L292) · [68](北京市轨道交通运营安全条例.lean#L309) · [69](北京市轨道交通运营安全条例.lean#L331) · [70](北京市轨道交通运营安全条例.lean#L359) · [71](北京市轨道交通运营安全条例.lean#L376) |
 | [北京市道路运输条例](原文/北京市道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c81fd159234bc) | 71 | [34](北京市道路运输条例.lean#L125) · [55](北京市道路运输条例.lean#L13) · [56](北京市道路运输条例.lean#L30) · [59](北京市道路运输条例.lean#L47) · [60](北京市道路运输条例.lean#L71) · [62](北京市道路运输条例.lean#L88) · [63](北京市道路运输条例.lean#L105) |
@@ -15575,62 +18029,11 @@ example : submissionConditionMet (.application false) = false := by decide
 | [北京市集体合同条例](原文/北京市集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167aaad7de22016) | 58 | [10](北京市集体合同条例.lean#L11) · [17](北京市集体合同条例.lean#L32) · [18](北京市集体合同条例.lean#L50) · [19](北京市集体合同条例.lean#L67) |
 | [北京市非机动车管理条例](原文/北京市非机动车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ae8b564019aed97bf5838b2) | 55 | [11](北京市非机动车管理条例.lean#L11) · [15](北京市非机动车管理条例.lean#L32) · [16](北京市非机动车管理条例.lean#L57) · [24](北京市非机动车管理条例.lean#L84) |
 | [北京市非物质文化遗产条例](原文/北京市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9692e8253016999f5c2896912) | 61 | [20](北京市非物质文化遗产条例.lean#L11) · [22](北京市非物质文化遗产条例.lean#L31) · [23](北京市非物质文化遗产条例.lean#L53) |
+| [北京经济技术开发区条例](原文/北京经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0164882eac9002eb) | 26 | [11](北京经济技术开发区条例.lean#L11) |
 | [中国（北京）自由贸易试验区条例](原文/中国（北京）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501801b5c531c1120) | 待核 | — |
 | [关于议案的若干暂行规定](原文/关于议案的若干暂行规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287672d4345e) | 待核 | — |
-| [北京国际科技创新中心建设条例](原文/北京国际科技创新中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb) | 76 | — |
-| [北京城市副中心条例](原文/北京城市副中心条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c9d18ff8136de) | 65 | — |
-| [北京市乡村振兴促进条例](原文/北京市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422) | 62 | — |
-| [北京市人大常委会组成人员守则](原文/北京市人大常委会组成人员守则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9db53967cc8) | 14 | — |
-| [北京市人民代表大会代表视察办法](原文/北京市人民代表大会代表视察办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f008e2d30) | 17 | — |
 | [北京市人民代表大会常务委员会关于北京市应税大气污染物和水污染物环境保护税适用税额的决定](原文/北京市人民代表大会常务委员会关于北京市应税大气污染物和水污染物环境保护税适用税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282cfd5c7026) | 待核 | — |
 | [北京市人民代表大会常务委员会关于北京市第十五届人民代表大会第二次会议召开时间的决定](原文/北京市人民代表大会常务委员会关于北京市第十五届人民代表大会第二次会议召开时间的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f82016998dd3d266823) | 待核 | — |
 | [北京市人民代表大会常务委员会关于北京市耕地占用税适用税额的决定](原文/北京市人民代表大会常务委员会关于北京市耕地占用税适用税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cf65c9d205499) | 待核 | — |
 | [北京市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定](原文/北京市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016999d692a36933) | 待核 | — |
-| [北京市人民防空条例](原文/北京市人民防空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280dd4aa4e42) | 50 | — |
-| [北京市保守国家秘密条例](原文/北京市保守国家秘密条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b839c017964c30df95172) | 41 | — |
-| [北京市信访条例](原文/北京市信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e505b2c8e) | 70 | — |
-| [北京市公路条例](原文/北京市公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875b92d339b) | 62 | — |
-| [北京市农村股份合作企业暂行条例](原文/北京市农村股份合作企业暂行条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7fe3416f7) | 62 | — |
-| [北京市出租汽车管理条例](原文/北京市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d53a22bb4) | 38 | — |
-| [北京市医院安全秩序管理规定](原文/北京市医院安全秩序管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172e54ed30719cc) | 31 | — |
 | [北京市反食品浪费规定](原文/北京市反食品浪费规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d2480179f9f347f902e2) | 待核 | — |
-| [北京市可再生能源开发利用条例](原文/北京市可再生能源开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965610cc093f7d) | 38 | — |
-| [北京市城市基础设施特许经营条例](原文/北京市城市基础设施特许经营条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280470ef4610) | 43 | — |
-| [北京市城市更新条例](原文/北京市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df3018624c3dad042bf) | 59 | — |
-| [北京市基本农田保护条例](原文/北京市基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d854f1174c) | 29 | — |
-| [北京市大型群众性活动安全管理条例](原文/北京市大型群众性活动安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ccd862b2e) | 43 | — |
-| [北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/北京市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0569bc359300d) | 56 | — |
-| [北京市实施《中华人民共和国农业技术推广法》办法](原文/北京市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648841c2856b8e) | 30 | — |
-| [北京市实施《中华人民共和国国家通用语言文字法》若干规定](原文/北京市实施《中华人民共和国国家通用语言文字法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280bdcb44c97) | 18 | — |
-| [北京市实施《中华人民共和国国防教育法》办法](原文/北京市实施《中华人民共和国国防教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810fe825169) | 33 | — |
-| [北京市实施《中华人民共和国妇女权益保障法》办法](原文/北京市实施《中华人民共和国妇女权益保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cc53d2b26) | 49 | — |
-| [北京市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/北京市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e43b52c81) | 25 | — |
-| [北京市实施《中华人民共和国档案法》办法](原文/北京市实施《中华人民共和国档案法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648848ad866b96) | 39 | — |
-| [北京市实施《中华人民共和国民办教育促进法》办法](原文/北京市实施《中华人民共和国民办教育促进法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f4d014fb3) | 42 | — |
-| [北京市实施《中华人民共和国气象法》办法](原文/北京市实施《中华人民共和国气象法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee5b451c07b0) | 44 | — |
-| [北京市实施《中华人民共和国渔业法》办法](原文/北京市实施《中华人民共和国渔业法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286efc9d2d2c) | 29 | — |
-| [北京市实施《中华人民共和国突发事件应对法》办法](原文/北京市实施《中华人民共和国突发事件应对法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811108e517d) | 68 | — |
-| [北京市实施《中华人民共和国红十字会法》办法](原文/北京市实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ceeef00ed7) | 16 | — |
-| [北京市实施《中华人民共和国职业教育法》办法](原文/北京市实施《中华人民共和国职业教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128041e3545bc) | 32 | — |
-| [北京市实施《中华人民共和国集会游行示威法》办法](原文/北京市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e6e4b91016e6e57a5960057) | 20 | — |
-| [北京市少数民族权益保障条例](原文/北京市少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a7e65224) | 41 | — |
-| [北京市建设工程质量条例](原文/北京市建设工程质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fafb053bde) | 106 | — |
-| [北京市数字经济促进条例](原文/北京市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a018634fb58021e67) | 58 | — |
-| [北京市殡葬管理条例](原文/北京市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b914c2a0d) | 41 | — |
-| [北京市民兵预备役工作条例](原文/北京市民兵预备役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f56854fbd) | 22 | — |
-| [北京市气象灾害防御条例](原文/北京市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f82016998ce77cf67fc) | 49 | — |
-| [北京市永定河保护条例](原文/北京市永定河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedbbd0a63cf5) | 69 | — |
-| [北京市测绘条例](原文/北京市测绘条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128106f9750ce) | 55 | — |
-| [北京市献血条例](原文/北京市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817db1b755017dbbd1aa8b1a74) | 49 | — |
-| [北京市生态涵养区生态保护和绿色发展条例](原文/北京市生态涵养区生态保护和绿色发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791bc99d017964b9440b255a) | 55 | — |
-| [北京市生活饮用水卫生监督管理条例](原文/北京市生活饮用水卫生监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f009362fd5) | 28 | — |
-| [北京市矿产资源管理条例](原文/北京市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e47252c85) | 37 | — |
-| [北京市禁止赌博条例](原文/北京市禁止赌博条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612877c03035b3) | 19 | — |
-| [北京市科学技术普及条例](原文/北京市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a0e9521c) | 43 | — |
-| [北京市突发公共卫生事件应急条例](原文/北京市突发公共卫生事件应急条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178685f400b1830) | 62 | — |
-| [北京市精神卫生条例](原文/北京市精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f523b4fb8) | 55 | — |
-| [北京市统计条例](原文/北京市统计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fc40e33d3d) | 39 | — |
-| [北京市老年人权益保障条例](原文/北京市老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7652a165d) | 45 | — |
-| [北京市街道办事处条例](原文/北京市街道办事处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1bed89c50cce) | 50 | — |
-| [北京市见义勇为人员奖励和保护条例](原文/北京市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810b20b5118) | 25 | — |
-| [北京经济技术开发区条例](原文/北京经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0164882eac9002eb) | 26 | — |

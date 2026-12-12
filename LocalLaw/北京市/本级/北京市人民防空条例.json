@@ -1,0 +1,17 @@
+{
+  "title": "北京市人民防空条例",
+  "authority": "北京市人民代表大会常务委员会",
+  "version": "2002年3月29日通过，2002年5月1日起施行",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161280dd4aa4e42",
+  "total": 50,
+  "articles": [
+    {
+      "number": 4,
+      "part": "全文",
+      "rule": "市和区、县政府应将自身负担的人民防空经费列入同级财政预算。",
+      "claim": "对政府已确定负担的经费，只有列入同级预算才满足本款预算要求。",
+      "theorem": "LocalLaw.北京市.人民防空.requiredExpenseNeedsSameLevelBudget",
+      "text": "第四条 市和区、县人民政府应当将负担的人民防空经费列入同级财政预算。\n\n有关单位应当按照国家和本市的规定负担人民防空费用。"
+    }
+  ]
+}

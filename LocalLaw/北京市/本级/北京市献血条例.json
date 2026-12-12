@@ -1,0 +1,33 @@
+{
+  "title": "北京市献血条例",
+  "authority": "北京市人民代表大会常务委员会",
+  "version": "2021年11月26日通过，2022年2月1日起施行",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081817db1b755017dbbd1aa8b1a74",
+  "total": 49,
+  "articles": [
+    {
+      "number": 23,
+      "part": "全文",
+      "rule": "单位应当为献血者参加献血提供便利，并可根据实际情况给予适当补贴、奖励。",
+      "claim": "仅判断单位提供便利的义务，即使给予补贴或奖励也须提供便利。",
+      "theorem": "LocalLaw.北京市.献血.subsidyOrRewardDoesNotReplaceConvenience",
+      "text": "第二十三条　单位应当为献血者参加献血提供便利条件，并可以根据实际情况给予适当补贴、奖励。"
+    },
+    {
+      "number": 29,
+      "part": "全文",
+      "rule": "市、区献血工作机构应依照同级政府年度计划制定本行政区域实施方案，明确时间进度安排和支持措施。",
+      "claim": "已制定的本行政区域实施方案须以同级政府年度计划为依据，并明确时间进度安排和支持措施。",
+      "theorem": "LocalLaw.北京市.献血.implementationPlanRequiresScheduleAndSupport",
+      "text": "第二十九条　市、区献血工作机构应当根据同级人民政府制定的献血工作年度计划，制定本行政区域的具体实施方案，明确献血动员组织等工作的时间进度安排和支持措施。"
+    },
+    {
+      "number": 30,
+      "part": "全文",
+      "rule": "国家机关、企事业单位、社会团体应明确负责献血动员组织的部门或人员，并每年至少开展一次相关活动。",
+      "claim": "适用单位在一年内合规须明确责任部门或人员并开展至少一次活动。",
+      "theorem": "LocalLaw.北京市.献血.annualMobilizationNeedsResponsiblePartyAndActivity",
+      "text": "第三十条　国家机关、企事业单位、社会团体应当明确负责献血动员组织工作的部门或者人员，每年至少开展一次献血动员组织活动。"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 from index import ROOT, ORDER, cn
+from numeric import BUNDLE, generate as generate_numeric
 from texts import filename, verify as verify_texts
 from check_amounts import verify as verify_amounts
 from check_deadlines import verify as verify_deadlines
@@ -77,6 +78,10 @@ def process():
     for file in sorted(Path('LocalLaw').rglob('*.json')):
         _,prov,level,title=file.with_suffix('').parts
         city=prov if level=='本级' else level
+        if title == BUNDLE:
+            require(prov == regions[city], file)
+            generate_numeric(file, city, inv, names, out, imports, module)
+            continue
         j=json.loads(file.read_text())
         require(prov==regions[city] and title==j['title'] and (city,title) in inv,file)
         require(j['authority'] in (city+'人民代表大会常务委员会',city+'人民代表大会'),file)
@@ -92,7 +97,7 @@ def process():
             require(0<k<=law['n'] and k not in law['model'] and name not in names,(file,k))
             text=article['text']
             require(text.startswith('第'+cn(k)+'条') and ''.join(text.split()) in ''.join(code.split()),(file,k,'原文不符'))
-            require(re.search(r"(?m)^theorem\s+"+re.escape(name.split('.')[-1])+r"\b",code),name)
+            require(re.search(r"(?m)^theorem\s+"+re.escape(name.split('.')[-1])+r'(?=\s|:|\()',code),name)
             names.add(name)
             line=next(i for i,t in enumerate(code.splitlines(),1) if text.splitlines()[0].strip() in t)
             excerpt=code.splitlines()[line-1:]
@@ -100,7 +105,9 @@ def process():
             require('theorem '+name.split('.')[-1] in excerpt,(file,k,'原文下缺少对应定理'))
             excerpts[(path,line)]=excerpt
             law['model'][k]=(path,text,article['part'],line)
-    require(set(Path('LocalLaw').rglob('*.lean'))-set(out)=={p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json')}|{Path('LocalLaw/Calendar.lean')},'发现孤立 Lean 文件')
+    handwritten = {p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json') if p.stem != BUNDLE}
+    shared = {Path('LocalLaw/Calendar.lean'), Path('LocalLaw/Numeric.lean')}
+    require(set(Path('LocalLaw').rglob('*.lean'))-set(out)==handwritten|shared,'发现孤立 Lean 文件')
     for f in Path('LocalLaw').rglob('*.lean'):
         require(not re.search(r'\b(sorry|admit|axiom|native_decide)\b',f.read_text()),f)
     out[Path('LocalLaw.lean')]=''.join('import '+m+'\n' for m in sorted(imports))
@@ -129,16 +136,21 @@ def process():
             a,b,c,d,e,f=stats([city])
             body=[f'# {city}地方性法规',f'[返回{prov}](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)',
                   f'候选 **{a} 件**。其中 {b} 件合计 **{c:,} 条**，{a-b} 件条数待核。已开始 {d} 件，含 {e} 条规则和 {f} 条施行日。','## 原文与 Lean 形式化']
+            if Path('LocalLaw',prov,folder,BUNDLE+'.lean') in out:
+                body.append('本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。')
             listing=['| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |\n|---|---|---:|---|']
             laws=sorted(grouped[city],key=lambda item:(not bool(item[1]['model']),'ver' not in item[1],item[0]))
             for title,law in laws:
                 src=law['source']
                 links=[]
-                if law['model']:
+                if any(v[0].stem != BUNDLE for v in law['model'].values()):
                     body.append(f'### [{title}]({src})')
                     body.append(law.get('ver','索引公布日 '+law['pub'])+'。')
                 for k,(path,text,part,line) in sorted(law['model'].items()):
                     link=f'{path.name}#L{line}'
+                    if path.stem == BUNDLE:
+                        links.append(f'[第 {k} 条 · {part}]({link})')
+                        continue
                     body.extend(['\n'.join(('> '+t).rstrip() for t in text.splitlines()),f'[第 {k} 条 · {part} · 查看 Lean 形式化]({link})'])
                     body.append('<details>\n<summary>展开本条 Lean 代码</summary>\n\n'+'```lean\n'+excerpts[(path,line)]+'\n```\n\n</details>')
                     links.append(f'[{k}]({link})')

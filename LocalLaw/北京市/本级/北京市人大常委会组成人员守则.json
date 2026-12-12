@@ -1,0 +1,17 @@
+{
+  "title": "北京市人大常委会组成人员守则",
+  "authority": "北京市人民代表大会常务委员会",
+  "version": "1993年9月16日通过，自通过之日起施行",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9db53967cc8",
+  "total": 14,
+  "articles": [
+    {
+      "number": 13,
+      "part": "全文",
+      "rule": "组成人员严重违反本守则，应向主任会议或常委会会议作出检查。",
+      "claim": "严重违规情形下，向两个会议中的任一会议作出检查即可满足本条的对象要求。",
+      "theorem": "LocalLaw.北京市.人大常委会组成人员守则.seriousViolationRequiresReview",
+      "text": "第十三条\n常委会组成人员严重违反本守则的，应当向主任会议或常委会会议作出检查。"
+    }
+  ]
+}

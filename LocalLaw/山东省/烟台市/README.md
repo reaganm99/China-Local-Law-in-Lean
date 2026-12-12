@@ -2,9 +2,11 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **27 件**。其中 26 件合计 **1,023 条**，1 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
+候选 **27 件**。其中 26 件合计 **1,023 条**，1 件条数待核。已开始 15 件，含 14 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。
 
 ### [烟台市停车管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a102fafd52d38)
 
@@ -68,29 +70,29 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [烟台市停车管理条例](原文/烟台市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a102fafd52d38) | 49 | [38](烟台市停车管理条例.lean#L16) |
+| [烟台市养犬管理条例](原文/烟台市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d2837d2017d36570fc33f08) | 32 | [第 25 条 · 期限余量](数值规则.lean#L11) |
+| [烟台市养老服务条例](原文/烟台市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cafb96e4f08b3) | 62 | [第 57 条 · 期限余量](数值规则.lean#L25) |
+| [烟台市城市供水条例](原文/烟台市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b6f72978f0e22) | 44 | [第 22 条 · 期限余量](数值规则.lean#L39) |
+| [烟台市安全生产监督管理条例](原文/烟台市安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183ea35db2f1223) | 42 | [第 37 条 · 罚款区间](数值规则.lean#L53) |
+| [烟台市山体保护条例](原文/烟台市山体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c4f3285530c) | 34 | [第 30 条 · 罚款区间](数值规则.lean#L66) |
+| [烟台市房屋使用安全管理条例](原文/烟台市房屋使用安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a01863534b74f26a5) | 50 | [第 31 条 · 期限余量](数值规则.lean#L79) |
 | [烟台市海上交通安全条例](原文/烟台市海上交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b356fe1980955) | 55 | [55](施行日期.lean#L1) |
+| [烟台市海岸带保护条例](原文/烟台市海岸带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c5ac0a85339) | 34 | [第 27 条 · 罚款区间](数值规则.lean#L93) |
+| [烟台市海洋牧场管理条例](原文/烟台市海洋牧场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f214a63017f24df89a81fe8) | 25 | [第 24 条 · 罚款区间](数值规则.lean#L108) |
+| [烟台市海洋生态环境保护条例](原文/烟台市海洋生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d3ff8b5eea) | 46 | [第 23 条 · 期限余量](数值规则.lean#L121) |
+| [烟台市海绵城市建设管理条例](原文/烟台市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b6f6e0fdd0d81) | 27 | [第 18 条 · 期限余量](数值规则.lean#L137) |
+| [烟台市燃放烟花爆竹管理条例](原文/烟台市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a71d8ac2662) | 19 | [第 16 条 · 罚款区间](数值规则.lean#L152) |
+| [烟台市节约用水条例](原文/烟台市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f7b154b752a3) | 38 | [第 35 条 · 罚款区间](数值规则.lean#L165) |
+| [烟台市饮用水水源保护条例](原文/烟台市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d7058c5ef6) | 26 | [第 21 条 · 罚款区间](数值规则.lean#L178) |
 | [烟台市优化营商环境条例](原文/烟台市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a5f6acd25d0) | 23 | — |
 | [烟台市全民阅读促进条例](原文/烟台市全民阅读促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016979f0406f635e) | 50 | — |
-| [烟台市养犬管理条例](原文/烟台市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d2837d2017d36570fc33f08) | 32 | — |
-| [烟台市养老服务条例](原文/烟台市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cafb96e4f08b3) | 62 | — |
 | [烟台市养马岛生态环境保护条例](原文/烟台市养马岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d644825ef4) | 26 | — |
 | [烟台市制定地方性法规条例](原文/烟台市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e793f026c3) | 68 | — |
-| [烟台市城市供水条例](原文/烟台市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b6f72978f0e22) | 44 | — |
-| [烟台市安全生产监督管理条例](原文/烟台市安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183ea35db2f1223) | 42 | — |
 | [烟台市客运出租汽车管理若干规定](原文/烟台市客运出租汽车管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019153d5e661040e) | 13 | — |
-| [烟台市山体保护条例](原文/烟台市山体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c4f3285530c) | 34 | — |
-| [烟台市房屋使用安全管理条例](原文/烟台市房屋使用安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a01863534b74f26a5) | 50 | — |
 | [烟台市数字经济促进条例](原文/烟台市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193f7b5454e5edf) | 62 | — |
 | [烟台市文明行为促进条例](原文/烟台市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d52bae5ef2) | 45 | — |
 | [烟台市森林防火条例](原文/烟台市森林防火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb3dca0b91) | 待核 | — |
 | [烟台市民营经济促进条例](原文/烟台市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017075bb7c147be0) | 30 | — |
-| [烟台市海岸带保护条例](原文/烟台市海岸带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c5ac0a85339) | 34 | — |
-| [烟台市海洋牧场管理条例](原文/烟台市海洋牧场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f214a63017f24df89a81fe8) | 25 | — |
-| [烟台市海洋生态环境保护条例](原文/烟台市海洋生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d3ff8b5eea) | 46 | — |
-| [烟台市海绵城市建设管理条例](原文/烟台市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b6f6e0fdd0d81) | 27 | — |
-| [烟台市燃放烟花爆竹管理条例](原文/烟台市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a71d8ac2662) | 19 | — |
 | [烟台市科技创新促进条例](原文/烟台市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198f58517892869) | 70 | — |
-| [烟台市节约用水条例](原文/烟台市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f7b154b752a3) | 38 | — |
 | [烟台市芝罘岛生态环境保护条例](原文/烟台市芝罘岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a023d7c924681e) | 25 | — |
-| [烟台市饮用水水源保护条例](原文/烟台市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d7058c5ef6) | 26 | — |
 | [烟台葡萄酒产区保护条例](原文/烟台葡萄酒产区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176b7fe16a84b5b) | 28 | — |

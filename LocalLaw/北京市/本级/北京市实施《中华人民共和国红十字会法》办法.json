@@ -1,0 +1,17 @@
+{
+  "title": "北京市实施《中华人民共和国红十字会法》办法",
+  "authority": "北京市人民代表大会常务委员会",
+  "version": "1994年10月19日通过，自公布之日起施行",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ceeef00ed7",
+  "total": 16,
+  "articles": [
+    {
+      "number": 14,
+      "part": "全文",
+      "rule": "各级红十字会应建立审查监督制度，并每年向理事会报告。",
+      "claim": "制度须涵盖经费收支、财产管理及所属福利单位经济活动，且每年均须向理事会报告。",
+      "theorem": "LocalLaw.北京市.实施红十字会法.welfareUnitsRequireCoverage",
+      "text": "第十四条\n各级红十字会应当建立经费收支、财产管理和所办社会福利单位经济活动的审查监督制度，并每年向理事会报告。"
+    }
+  ]
+}

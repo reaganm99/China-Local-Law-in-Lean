@@ -1,0 +1,17 @@
+{
+  "title": "北京经济技术开发区条例",
+  "authority": "北京市人民代表大会常务委员会",
+  "version": "1995年4月14日通过，1995年6月1日起施行",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0164882eac9002eb",
+  "total": 26,
+  "articles": [
+    {
+      "number": 11,
+      "part": "全文",
+      "rule": "本市有关部门在开发区设立分支机构，必须经开发区管委会同意并报市人民政府批准。",
+      "claim": "开发区管委会同意与市人民政府批准均是设立该分支机构的必要条件。",
+      "theorem": "LocalLaw.北京市.经济技术开发区.branchRequiresBothApprovals",
+      "text": "第十一条\n本市有关部门在开发区设立分支机构，必须经开发区管委会同意，并报市人民政府批准。"
+    }
+  ]
+}
