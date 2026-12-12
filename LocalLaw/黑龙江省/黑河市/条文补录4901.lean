@@ -1,0 +1,29 @@
+import LocalLaw.SeparateClauses
+
+/- 分别核对两段明示的义务或禁止，按原文各自的主体、应当或不得的行为作判断。
+同一单位可能兼具两种身份。逗号后紧接“不得”时沿用前段主体。不同分句的地域、资格、时点、行为限定和例外须分别核实。
+行为发生按肯定事实输入，禁止分句反向判断。仅一段已有结论时仍保留另一段的待核结果。
+自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.SeparateClauses
+
+/- 《黑河市网格化管理服务条例》
+https://flk.npc.gov.cn/detail?id=ff80818188321c0a01885623ccf45cda
+原文节选
+第二十七条（节选）　县（市、区）网格化管理服务机构应当统一网格员标志标识，发放工作证件，配备必要的工作设备，提供相应的工作条件。街道（乡镇）网格化管理服务机构应当对网格员进行入职前培训，网格员经培训合格方可持证上岗。
+两项义务分句核对
+-/
+def check_0b076f2f1946_27 : Rule :=
+  ⟨⟨"县（市、区）网格化管理服务机构", .must, "统一网格员标志标识，发放工作证件，配备必要的工作设备，提供相应的工作条件"⟩, ⟨"街道（乡镇）网格化管理服务机构", .must, "对网格员进行入职前培训，网格员经培训合格方可持证上岗"⟩⟩
+theorem rule_0b076f2f1946_27 (e : Evidence) :
+    review check_0b076f2f1946_27 e = (.satisfied, .satisfied) ↔
+      (e.applies true check_0b076f2f1946_27.first = .yes ∧ e.happened true check_0b076f2f1946_27.first = desired .must) ∧
+      (e.applies false check_0b076f2f1946_27.second = .yes ∧ e.happened false check_0b076f2f1946_27.second = desired .must) :=
+  both_iff check_0b076f2f1946_27 e
+example : tests check_0b076f2f1946_27 =
+    [.satisfied, .satisfied, .missing, .missing, .satisfied, .satisfied, .satisfied, .outside, .outside, .satisfied,
+     .pending, .satisfied, .pending, .satisfied, .satisfied, .pending, .satisfied, .pending] := by rfl
+
+end LocalLaw.Supplement
