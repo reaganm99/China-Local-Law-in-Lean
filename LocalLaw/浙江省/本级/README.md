@@ -2,7 +2,7 @@
 
 [返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **234 件**。其中 218 件合计 **9,781 条**，16 件条数待核。已开始 218 件，含 6957 条规则和 55 条施行日。
+候选 **234 件**。其中 218 件合计 **9,781 条**，16 件条数待核。已开始 218 件，含 7045 条规则和 55 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -10754,6 +10754,2309 @@ example : meetsQualityReviewDuties true true false true false = false := by deci
 
 </details>
 
+### [浙江省社会救助条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752ef812290682)
+
+索引公布日 2020-09-24，施行日 2020-09-24。
+
+> 第九条　对共同生活的家庭成员人均月收入低于当地最低生活保障标准，且符合当地最低生活保障家庭财产状况规定的家庭，给予最低生活保障。
+
+[第 9 条 · 最低生活保障资格 · 查看 Lean 形式化](浙江省社会救助条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 最低生活保障资格。共同生活家庭成员人均月收入必须严格低于当地标准，且家庭财产状况须符合当地规定 -/
+def basicAidEligible (income threshold : Nat) (propertyCompliant : Bool) : Prop :=
+  income < threshold ∧ propertyCompliant = true
+
+theorem ineligible_at_income_threshold (threshold : Nat) :
+    ¬ basicAidEligible threshold threshold true := by
+  intro h
+  exact (Nat.lt_irrefl threshold) h.1
+
+example : basicAidEligible 399 400 true := by unfold basicAidEligible; decide
+example : ¬ basicAidEligible 399 400 false := by unfold basicAidEligible; decide
+example : ¬ basicAidEligible 400 400 true := by unfold basicAidEligible; decide
+```
+
+</details>
+
+> 第三十九条　对临时救助对象，根据其困难程度和不同情形，分别给予以下救助：
+> （一）给予每人当地最低生活保障标准六倍以下的一次性基本生活救助；特别困难的，可以适当增加，但最高不超过当地最低生活保障标准的十二倍；
+> （二）因火灾等情形，救助对象住房损毁，无处居住的，根据需要给予临时安置，并参照自然灾害救助标准给予住房修建补助；
+> （三）县级以上人民政府规定的其他临时救助措施。
+> 临时救助的具体事项和标准，由县级以上人民政府确定、公布。
+
+[第 39 条 · 第一项一次性基本生活救助的每人上限 · 查看 Lean 形式化](浙江省社会救助条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项一次性基本生活救助的每人上限。一般上限为当地最低生活保障标准的六倍，特别困难时可增加至十二倍 -/
+def withinTemporaryAidCap (amount localStandard : Nat) (especiallyDifficult : Bool) : Prop :=
+  amount ≤ (if especiallyDifficult then 12 else 6) * localStandard
+
+theorem ordinary_temporary_aid_cap (amount localStandard : Nat)
+    (h : withinTemporaryAidCap amount localStandard false) :
+    amount ≤ 6 * localStandard := by
+  simpa [withinTemporaryAidCap] using h
+
+example : withinTemporaryAidCap 1200 100 true := by unfold withinTemporaryAidCap; decide
+example : ¬ withinTemporaryAidCap 1201 100 true := by unfold withinTemporaryAidCap; decide
+example : ¬ withinTemporaryAidCap 601 100 false := by unfold withinTemporaryAidCap; decide
+```
+
+</details>
+
+### [浙江省禁毒条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b91382e65489b)
+
+索引公布日 2025-11-26，施行日 2025-11-26。
+
+> 第十三条　教育、人力资源社会保障等部门应当将禁毒知识纳入各级各类学校的教育、教学内容，将毒品预防工作纳入平安校园、文明校园建设体系。
+> 各级各类学校应当按照国家和省有关规定，根据不同阶段学生的心理特点和毒品认知能力，开展禁毒宣传教育活动。
+> 中小学校应当按照教育大纲要求，将毒品预防专题教育纳入课程内容。教育主管部门应当将禁毒知识纳入中考考试范围。
+> 父母或者其他监护人应当依照《中华人民共和国家庭教育促进法》《中华人民共和国禁毒法》等法律、法规相关规定，对未成年人开展禁毒教育。
+
+[第 13 条 · 第三款中小学校课程与中考范围 · 查看 Lean 形式化](浙江省禁毒条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款中小学校课程与中考范围。中小学校按教育大纲纳入毒品预防专题教育，教育主管部门将禁毒知识纳入中考考试范围 -/
+def educationRequirementsMet (preventionInCurriculum knowledgeInExam : Bool) : Bool :=
+  preventionInCurriculum && knowledgeInExam
+
+theorem educationRequirementsAfterCurriculum (knowledgeInExam : Bool) :
+    educationRequirementsMet true knowledgeInExam = knowledgeInExam := by
+  cases knowledgeInExam <;> rfl
+
+example : educationRequirementsMet true true = true := by decide
+example : educationRequirementsMet true false = false := by decide
+```
+
+</details>
+
+> 第四十条　强制隔离戒毒场所、戒毒医疗机构、维持治疗机构、戒毒康复场所及其工作人员以及社区戒毒和社区康复工作人员，应当按照规定的治疗和康复技术规范开展戒毒医疗和康复服务，并尊重戒毒和康复人员的人格尊严，保护其个人隐私，不得侵害其合法权益。
+
+[第 40 条 · 戒毒与康复人员权益保护 · 查看 Lean 形式化](浙江省禁毒条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 戒毒与康复人员权益保护。服务机构及相关工作人员须尊重人格尊严、保护个人隐私且不得侵害合法权益 -/
+def rightsSafeguardsMet (dignity privacy noOtherInfringement : Bool) : Bool :=
+  dignity && privacy && noOtherInfringement
+
+theorem privacyAndDignityNecessary (dignity privacy noOtherInfringement : Bool)
+    (met : rightsSafeguardsMet dignity privacy noOtherInfringement = true) :
+    dignity = true ∧ privacy = true := by
+  cases dignity <;> cases privacy <;> cases noOtherInfringement <;> simp [rightsSafeguardsMet] at met ⊢
+
+example : rightsSafeguardsMet true true true = true := by decide
+example : rightsSafeguardsMet true false true = false := by decide
+```
+
+</details>
+
+### [浙江省科学技术普及条例](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0188dd3232934cf6)
+
+索引公布日 2023-05-26，施行日 2023-07-01。
+
+> 第二十五条　利用财政性资金建设的科技馆等科普设施应当向公众免费开放。
+> 利用财政性资金或者国有资本建设的重大科学工程、重点实验室、工程（技术）中心等科技创新基地，应当结合自身特色开发相应的科普功能，面向公众开展多种形式的科普活动。
+> 鼓励社会力量投资兴办的实验室等科技设施向公众开放，为科普活动提供服务；免费或者优惠开放的，县（市、区）人民政府可以给予适当补贴。
+
+[第 25 条 · 第一款 · 查看 Lean 形式化](浙江省科学技术普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。财政性资金建设的科普设施须向公众免费开放 -/
+def facilityOpeningSatisfied (scienceFacility fiscalConstruction publicOpening freeAdmission : Bool) : Bool :=
+  !(scienceFacility && fiscalConstruction) || (publicOpening && freeAdmission)
+
+theorem chargedAdmissionFails (publicOpening : Bool) :
+    facilityOpeningSatisfied true true publicOpening false = false := by
+  cases publicOpening <;> decide
+
+example : facilityOpeningSatisfied true true true true = true := by decide
+example : facilityOpeningSatisfied true true true false = false := by decide
+example : facilityOpeningSatisfied true true false true = false := by decide
+```
+
+</details>
+
+> 第三十九条　开展科普活动的组织、单位和个人应当对活动内容的科学性负责。
+> 科普作品涉及尚未形成学术共识或者没有定论的科学类内容和观点的，创作主体应当声明其最新研究状态。
+
+[第 39 条 · 第二款 · 查看 Lean 形式化](浙江省科学技术普及条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。科普作品涉及未有学术共识或未有定论的科学内容或观点时，创作主体须声明最新研究状态 -/
+def workDisclosureSatisfied (scienceContent noConsensus unsettled disclosedLatestStatus : Bool) : Bool :=
+  !(scienceContent && (noConsensus || unsettled)) || disclosedLatestStatus
+
+theorem unresolvedWithConsensusStillRequiresDisclosure (disclosed : Bool) :
+    workDisclosureSatisfied true false true disclosed = disclosed := by
+  cases disclosed <;> decide
+
+example : workDisclosureSatisfied true true false true = true := by decide
+example : workDisclosureSatisfied true true false false = false := by decide
+example : workDisclosureSatisfied true false false false = true := by decide
+```
+
+</details>
+
+### [浙江省科学技术进步条例](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b37a254631c3a)
+
+索引公布日 2023-09-28，施行日 2023-12-01。
+
+> 第十五条　省人民政府设立自然科学基金，资助开展基础研究、应用基础研究和前沿技术研究，支持科学技术人才培养和团队建设，增强原始创新能力和关键核心技术供给能力。
+> 设区的市人民政府、有条件的县（市、区）人民政府以及企业、行业协会等社会力量可以按照规定与省自然科学基金联合出资设立有关基金。
+
+[第 15 条 · 第二款联合设立基金 · 查看 Lean 形式化](浙江省科学技术进步条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款联合设立基金。设区的市政府、有条件的县级政府或所列社会力量，依规定与省自然科学基金联合出资，可以设立有关基金 -/
+inductive JointFundApplicant where
+  | prefectureCity
+  | county (qualified : Bool)
+  | socialParticipant
+
+def jointFundEligible (applicant : JointFundApplicant)
+    (followsRules cofundsWithProvince : Bool) : Bool :=
+  let qualifies := match applicant with
+    | .prefectureCity | .socialParticipant => true
+    | .county qualified => qualified
+  qualifies && followsRules && cofundsWithProvince
+
+theorem countyEligibilityControlsJointFund (qualified : Bool) :
+    jointFundEligible (.county qualified) true true = qualified := by
+  cases qualified <;> rfl
+
+example : jointFundEligible .prefectureCity true true = true := rfl
+example : jointFundEligible (.county false) true true = false := rfl
+example : jointFundEligible .socialParticipant true false = false := rfl
+```
+
+</details>
+
+> 第二十一条　利用财政性资金设立的应用类科技计划项目，应当在立项时约定项目承担者的科技成果转化义务和转化期限。项目承担者在约定期限内未实施转化且无正当理由的，项目主管部门可以将科技成果在技术市场信息网络等平台上予以发布，并可以按照有关规定以有偿或者无偿的方式许可他人实施。具体办法由省科学技术主管部门会同省有关部门制定。
+
+[第 21 条 · 主管部门发布转化成果的权限 · 查看 Lean 形式化](浙江省科学技术进步条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门发布转化成果的权限。财政性资金设立的应用类项目，承担者未在约定期限内实施转化且无正当理由时，主管部门可以发布成果 -/
+def transferPublicationPermitted (fiscallyFunded appliedProject missedTransferDeadline
+    justified : Bool) : Bool :=
+  fiscallyFunded && appliedProject && missedTransferDeadline && !justified
+
+theorem justificationBlocksPublication (fiscallyFunded appliedProject
+    missedTransferDeadline : Bool) :
+    transferPublicationPermitted fiscallyFunded appliedProject missedTransferDeadline true =
+      false := by
+  simp [transferPublicationPermitted]
+
+example : transferPublicationPermitted true true true false = true := rfl
+example : transferPublicationPermitted true true true true = false := rfl
+example : transferPublicationPermitted true false true false = false := rfl
+```
+
+</details>
+
+### [浙江省粮食安全保障条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c06363b12aeb)
+
+索引公布日 2018-11-30，施行日 2019-01-01。
+
+> 第九条　对粮食生产功能区实行最严格的保护制度，粮食生产功能区应当列入禁止建设区或者限制建设区。
+
+[第 9 条 · 粮食生产功能区划定 · 查看 Lean 形式化](浙江省粮食安全保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 粮食生产功能区划定。粮食生产功能区须列入禁建区或限建区 -/
+def functionalZoneZoningComplies (prohibitedConstruction restrictedConstruction : Bool) : Bool :=
+  prohibitedConstruction || restrictedConstruction
+
+theorem functionalZoneOutsideBothFails :
+    functionalZoneZoningComplies false false = false := rfl
+
+example : functionalZoneZoningComplies true false = true := rfl
+example : functionalZoneZoningComplies false false = false := rfl
+example : functionalZoneZoningComplies false true = true := rfl
+```
+
+</details>
+
+> 第三十三条　粮食批发市场应当执行粮食调控政策，履行粮食统计和信息报送等义务，接受县级以上人民政府粮食行政主管部门的监督管理。
+
+[第 33 条 · 粮食批发市场 · 查看 Lean 形式化](浙江省粮食安全保障条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 粮食批发市场。分别检验粮食调控、统计、信息报送以及县级以上粮食主管部门监督管理要求 -/
+def wholesaleMarketListedDutiesMet
+    (implementsPolicy keepsStatistics reportsInfo acceptsRequiredSupervision : Bool) : Bool :=
+  implementsPolicy && keepsStatistics && reportsInfo && acceptsRequiredSupervision
+
+theorem wholesaleMarketMissingReportFails
+    (implementsPolicy keepsStatistics acceptsRequiredSupervision : Bool) :
+    wholesaleMarketListedDutiesMet
+      implementsPolicy keepsStatistics false acceptsRequiredSupervision = false := by
+  simp [wholesaleMarketListedDutiesMet]
+
+example : wholesaleMarketListedDutiesMet true true true true = true := rfl
+example : wholesaleMarketListedDutiesMet true true true false = false := rfl
+```
+
+</details>
+
+### [浙江省精神卫生条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016e01fd8a530724)
+
+索引公布日 2019-09-27，施行日 2019-12-01。
+
+> 第五条　残疾人联合会依照法律、法规或者接受政府委托，动员社会力量，开展精神卫生工作。
+> 村（居）民委员会依照《中华人民共和国精神卫生法》和本条例规定开展精神卫生工作，并对所在地人民政府和有关部门开展精神卫生工作予以协助。
+> 工会、共产主义青年团、妇女联合会、红十字会、科学技术协会等团体，以及社会工作服务机构、慈善组织和志愿服务组织等社会组织，根据职责或者章程，依法开展精神卫生相关工作。
+
+[第 5 条 · 残疾人联合会动员社会力量所依凭的权限来源 · 查看 Lean 形式化](浙江省精神卫生条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 残疾人联合会动员社会力量所依凭的权限来源。法律法规依据和政府委托为并列来源 -/
+def hasFederationBasis (legalBasis entrusted : Bool) : Bool :=
+  legalBasis || entrusted
+
+theorem governmentEntrustmentSuffices (legalBasis : Bool) :
+    hasFederationBasis legalBasis true = true := by
+  cases legalBasis <;> decide
+
+example : hasFederationBasis true false = true := by decide
+example : hasFederationBasis false false = false := by decide
+```
+
+</details>
+
+> 第十三条　机关、团体、企业事业单位和其他组织应当创造有益于职工身心健康的工作环境，重视本单位职工的心理健康，加强心理健康教育和服务；对处于职业发展特定时期、在特殊岗位工作或者经历突发事件的职工，应当有针对性地开展心理援助。
+> 有条件的地方可以将心理健康评估纳入居民健康体检项目范围。城乡居民参加常规健康体检，可以自愿选择进行心理健康评估。
+
+[第 13 条 · 单位职工定向援助的适用情形 · 查看 Lean 形式化](浙江省精神卫生条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位职工定向援助的适用情形。职业发展特定时期、特殊岗位、经历突发事件是并列触发情形 -/
+def targetedAssistanceDue (specificStage specialPost experiencedEmergency : Bool) : Bool :=
+  specificStage || specialPost || experiencedEmergency
+
+theorem specialPostSuffices (specificStage experiencedEmergency : Bool) :
+    targetedAssistanceDue specificStage true experiencedEmergency = true := by
+  cases specificStage <;> cases experiencedEmergency <;> decide
+
+example : targetedAssistanceDue false false true = true := by decide
+example : targetedAssistanceDue false false false = false := by decide
+```
+
+</details>
+
+### [浙江省红十字会条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cd8e08235473d)
+
+索引公布日 2023-12-21，施行日 2024-03-01。
+
+> 第九条　本省行政区域内，承认中国红十字会章程并缴纳会费的中华人民共和国公民，可以自愿参加红十字会。
+> 企业事业单位及有关团体通过申请可以成为红十字会的团体会员。
+> 会员应当履行会员义务，并享有会员权利。
+
+[第 9 条 · 第一款个人会员 · 查看 Lean 形式化](浙江省红十字会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款个人会员。本省范围、中华人民共和国公民、承认章程、缴纳会费和自愿参加作为个人申请的条件 -/
+def individualMembershipAllowed (inProvince citizen acceptsCharter paidDues voluntary : Bool) : Bool :=
+  inProvince && citizen && acceptsCharter && paidDues && voluntary
+theorem noIndividualMembershipWithoutDues (inProvince citizen acceptsCharter voluntary : Bool) :
+    individualMembershipAllowed inProvince citizen acceptsCharter false voluntary = false := by
+  cases inProvince <;> cases citizen <;> cases acceptsCharter <;> rfl
+example : individualMembershipAllowed true true true true true = true := by decide
+example : individualMembershipAllowed true true false true true = false := by decide
+```
+
+</details>
+
+> 第四十四条　捐赠人有权查询、复制其捐赠财产管理、使用的有关资料，红十字会应当及时主动向捐赠人反馈有关情况。
+> 红十字会擅自违反募捐方案、捐赠人意愿或者捐赠协议约定的用途，滥用捐赠财产的，捐赠人有权要求其改正；拒不改正的，捐赠人可以向民政部门投诉、举报或者向人民法院提起诉讼。
+
+[第 44 条 · 第二款救济条件 · 查看 Lean 形式化](浙江省红十字会条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款救济条件。擅自偏离募捐方案、捐赠人意愿或者协议用途且滥用财产可要求改正，拒不改正时可投诉、举报或者起诉 -/
+def donorCorrectionAllowed (unauthorizedMisuse violatesPlan violatesIntent violatesAgreement : Bool) : Bool :=
+  unauthorizedMisuse && (violatesPlan || violatesIntent || violatesAgreement)
+def donorEscalationAllowed (unauthorizedMisuse violatesPlan violatesIntent violatesAgreement refusedCorrection : Bool) : Bool :=
+  donorCorrectionAllowed unauthorizedMisuse violatesPlan violatesIntent violatesAgreement && refusedCorrection
+theorem noEscalationWithoutRefusal (misuse plan intent agreement : Bool) :
+    donorEscalationAllowed misuse plan intent agreement false = false := by
+  simp [donorEscalationAllowed]
+example : donorEscalationAllowed true false true false true = true := by decide
+example : donorEscalationAllowed true false false false true = false := by decide
+```
+
+</details>
+
+### [浙江省红色资源保护传承条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f27e09c971f63)
+
+索引公布日 2024-03-29，施行日 2024-07-01。
+
+> 第十三条　省红色资源保护传承工作协调机制应当组织省文化广播电视和旅游（文物）、退役军人事务、住房城乡建设、档案等部门，根据红色资源重要程度，以及法律法规规定的分类分级保护要求，制定红色资源认定标准和办法。
+> 国家级和省级的文物、英雄烈士纪念设施等属于红色资源的，列入省级红色资源名录；市级和县级的文物、英雄烈士纪念设施等属于红色资源的，分别列入市级、县级红色资源名录，也可以根据红色资源重要程度列入上级红色资源名录。
+
+[第 13 条 · 第二款名录层级 · 查看 Lean 形式化](浙江省红色资源保护传承条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款名录层级。符合红色资源认定条件的各级对象应列入对应名录，市级和县级对象依重要程度可列入上级名录 -/
+inductive ResourceRank where
+  | national | provincial | municipal | county
+  deriving DecidableEq
+
+inductive RegisterRank where
+  | provincial | municipal | county
+  deriving DecidableEq
+
+def requiredRegister (rank : ResourceRank) : RegisterRank :=
+  match rank with
+  | .national | .provincial => .provincial
+  | .municipal => .municipal
+  | .county => .county
+
+def allowedHigherRegister (rank : ResourceRank) (importanceSupports : Bool)
+    (target : RegisterRank) : Bool :=
+  importanceSupports && (match rank, target with
+  | .municipal, .provincial | .county, .provincial | .county, .municipal => true
+  | _, _ => false)
+
+theorem importantCountyResourceListings :
+    requiredRegister .county = .county ∧
+    allowedHigherRegister .county true .provincial = true ∧
+    allowedHigherRegister .county true .municipal = true := by
+  exact ⟨rfl, rfl, rfl⟩
+
+example : requiredRegister .national = .provincial := rfl
+example : allowedHigherRegister .county false .municipal = false := rfl
+```
+
+</details>
+
+> 第二十六条　红色资源中不可移动文物、英雄烈士纪念设施和历史建筑，依法划定保护范围、建设控制地带，并采取相应保护措施。
+> 前款规定以外的其他不可移动红色资源，可以根据需要合理划定保护范围，并向社会公布。划定红色资源保护范围的，由县级以上人民政府根据红色资源等级分别划定。
+> 禁止侵占保护范围内的土地，污损、侵占、破坏相关设施，或者在保护范围内开展有损红色资源环境和氛围的活动。
+
+[第 26 条 · 第一、二款保护范围及建设控制地带 · 查看 Lean 形式化](浙江省红色资源保护传承条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一、二款保护范围及建设控制地带。三类红色资源依法划定保护范围和建设控制地带并采取保护措施，其他不可移动红色资源可按需要划定保护范围 -/
+inductive ImmovableResourceKind where
+  | culturalRelic | martyrMemorial | historicBuilding | otherRedResource
+
+structure MandatoryProtection where
+  delineateProtectionArea : Bool
+  delineateConstructionControlZone : Bool
+  takeProtectionMeasures : Bool
+
+def firstParagraphProtection (kind : ImmovableResourceKind) : MandatoryProtection :=
+  match kind with
+  | .culturalRelic | .martyrMemorial | .historicBuilding => ⟨true, true, true⟩
+  | .otherRedResource => ⟨false, false, false⟩
+
+def secondParagraphDelineation (kind : ImmovableResourceKind) (needed : Bool) : Bool :=
+  match kind with
+  | .otherRedResource => needed
+  | _ => false
+
+theorem otherImmovableUsesDiscretionaryBoundary (needed : Bool) :
+    firstParagraphProtection .otherRedResource = ⟨false, false, false⟩ ∧
+    secondParagraphDelineation .otherRedResource needed = needed :=
+  ⟨rfl, rfl⟩
+
+example : (firstParagraphProtection .historicBuilding).delineateConstructionControlZone = true :=
+  rfl
+example : secondParagraphDelineation .otherRedResource false = false := rfl
+```
+
+</details>
+
+### [浙江省统计工作监督管理条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178f78cd41742b1)
+
+索引公布日 2020-11-27，施行日 2020-11-27。
+
+> 第八条　统计工作监督管理的范围是：
+> （一）填报统计资料是否准确、及时、全面；
+> （二）制发统计调查表是否依法定程序经过审查、批准或备案；
+> （三）统计资料是否依法定权限统一管理；
+> （四）公布统计资料是否依法定程序经过核定和批准；
+> （五）管理、使用、公布统计资料是否符合保密规定；
+> （六）调动统计人员是否按国家规定征求统计机构和统计负责人意见或征得同意；
+> （七）统计机构和统计人员依法行使统计调查、统计报告和统计监督等职权是否受到妨碍；
+> （八）其他执行统计法律、法规的情况。
+
+[第 8 条 · 统计资料填报监督 · 查看 Lean 形式化](浙江省统计工作监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 统计资料填报监督。填报统计资料分别检查准确性、及时性和全面性 -/
+def filingChecksPass (accurate timely complete : Bool) : Bool :=
+  accurate && timely && complete
+
+theorem timelyAccurateButIncomplete : filingChecksPass true true false = false := by
+  rfl
+
+example : filingChecksPass true true true = true := by
+  rfl
+
+example : filingChecksPass true false true = false := by
+  rfl
+```
+
+</details>
+
+> 第十六条　对违反统计法律、法规，应当予以处分的人员，县级以上人民政府统计机构可以向有关部门、单位提出处分建议；有关部门、单位应当依法及时处理。
+
+[第 16 条 · 统计违法处分建议 · 查看 Lean 形式化](浙江省统计工作监督管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 统计违法处分建议。有统计违法且应予处分时，县级以上政府统计机构可以向有关部门、单位提出处分建议 -/
+def mayRecommendDiscipline
+    (countyLevelOrHigher statisticalViolation disciplineWarranted : Bool) : Bool :=
+  countyLevelOrHigher && statisticalViolation && disciplineWarranted
+
+theorem belowCountyCannotRecommend :
+    mayRecommendDiscipline false true true = false := by
+  rfl
+
+example : mayRecommendDiscipline true true true = true := by
+  rfl
+
+example : mayRecommendDiscipline true true false = false := by
+  rfl
+```
+
+</details>
+
+### [浙江省综合行政执法条例](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017da39736a22127)
+
+索引公布日 2021-11-25，施行日 2022-01-01。
+
+> 第十六条　行政执法机关行政处罚权依法纳入到综合行政执法范围或者交由乡镇人民政府、街道办事处行使的，该行政执法机关应当按照规定继续履行其他监督管理职责，并为综合行政执法部门或者乡镇人民政府、街道办事处开展行政执法活动提供专业技术、业务培训等方面的支持保障。
+
+[第 16 条 · 原机关持续履职及保障 · 查看 Lean 形式化](浙江省综合行政执法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 原机关持续履职及保障。行政处罚权依法纳入综合执法或下交乡镇街道的，均触发继续履行其他监管职责和向接收方提供支持的义务 -/
+def retainedDuties (integrated delegated : Bool) : Bool × Bool :=
+  (integrated || delegated, integrated || delegated)
+
+theorem transferDuties (integrated delegated : Bool) :
+    retainedDuties integrated delegated =
+      (if integrated = true ∨ delegated = true then (true, true) else (false, false)) := by
+  cases integrated <;> cases delegated <;> decide
+
+example : retainedDuties false true = (true, true) := by decide
+example : retainedDuties false false = (false, false) := by decide
+```
+
+</details>
+
+> 第三十六条　行政执法机关不依法履行行政执法相关法定职责或者协作义务的，其他有关行政执法机关可以向其提出书面建议，或者提请本级人民政府予以纠正。
+> 县级以上人民政府所属部门违反本条例规定，拒不履行行政执法协同职责的，由本级人民政府予以通报批评；乡镇人民政府和街道办事处违反本条例规定，拒不履行行政执法协同职责的，由县（市、区）人民政府予以通报批评。
+
+[第 36 条 · 第二款通报批评 · 查看 Lean 形式化](浙江省综合行政执法条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款通报批评。违反本条例并拒不履行协同职责时，所属部门由本级政府通报批评，乡镇街道由县级政府通报批评 -/
+inductive Actor36 where
+  | department | townshipOrSubdistrict
+  deriving DecidableEq
+
+inductive Authority36 where
+  | sameLevel | countyLevel
+  deriving DecidableEq
+
+def criticismBy (actor : Actor36) (breach refusal : Bool) : Option Authority36 :=
+  if breach && refusal then
+    match actor with
+    | .department => some .sameLevel
+    | .townshipOrSubdistrict => some .countyLevel
+  else none
+
+theorem criticismAuthority (breach refusal : Bool) :
+    criticismBy .department breach refusal = some .sameLevel ∧
+      criticismBy .townshipOrSubdistrict breach refusal = some .countyLevel ↔
+      breach = true ∧ refusal = true := by
+  cases breach <;> cases refusal <;> decide
+
+example : criticismBy .townshipOrSubdistrict true true = some .countyLevel := by decide
+example : criticismBy .department true false = none := by decide
+```
+
+</details>
+
+### [浙江省绿色低碳转型促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a064f170ea09b5)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第三十三条　倡导简约适度、绿色低碳、文明健康的生活理念和消费方式，鼓励将绿色低碳理念融入市民公约、村规民约、学生守则、团体章程等社会规范，营造崇尚生态文明的社会氛围。
+> 省发展改革主管部门应当依托一体化智能化公共数据平台，组织建设全省低碳生活智慧应用，开发低碳场景，建立个人碳账户和碳积分激励机制，引导全民践行低碳生活。
+
+[第 33 条 · 第二款低碳生活载体 · 查看 Lean 形式化](浙江省绿色低碳转型促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款低碳生活载体。对平台依托、应用建设、低碳场景、个人碳账户和碳积分分别核对。 -/
+def lowCarbonLifeMeasures (usesPublicDataPlatform buildsApp developsScenarios
+    establishesAccounts establishesIncentives : Bool) : Bool :=
+  usesPublicDataPlatform && buildsApp && developsScenarios &&
+    establishesAccounts && establishesIncentives
+
+theorem lowCarbonLifeRequiresIncentives
+    (usesPublicDataPlatform buildsApp developsScenarios establishesAccounts : Bool) :
+    lowCarbonLifeMeasures usesPublicDataPlatform buildsApp developsScenarios
+      establishesAccounts false = false := by
+  simp [lowCarbonLifeMeasures]
+
+example : lowCarbonLifeMeasures true true true true true = true := by decide
+example : lowCarbonLifeMeasures true true false true true = false := by decide
+```
+
+</details>
+
+> 第四十八条　本省推进长三角绿色金融数字化平台一体建设，增强绿色金融信息发布和共享、绿色金融评价、金融机构生态环境信息披露等功能，推动形成跨区域一体化绿色金融体系。
+> 发展改革、生态环境、经济和信息化、统计等部门应当加强协作，通过绿色低碳数智系统等渠道，整合企业碳排放、碳减排和低碳转型技术应用等相关信息，为金融机构开展绿色金融服务提供支撑。
+
+[第 48 条 · 第二款部门协作和信息整合 · 查看 Lean 形式化](浙江省绿色低碳转型促进条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款部门协作和信息整合。通过绿色低碳数智系统等渠道协作整合三类列举的企业信息。 -/
+def greenFinanceInformation (coordinates usesRelevantChannel integratesEmissions
+    integratesReductions integratesTechnologyUse : Bool) : Bool :=
+  coordinates && usesRelevantChannel && integratesEmissions &&
+    integratesReductions && integratesTechnologyUse
+
+theorem greenFinanceRequiresCoordination
+    (usesRelevantChannel integratesEmissions integratesReductions
+      integratesTechnologyUse : Bool) :
+    greenFinanceInformation false usesRelevantChannel integratesEmissions
+      integratesReductions integratesTechnologyUse = false := by
+  simp [greenFinanceInformation]
+
+example : greenFinanceInformation true true true true true = true := by decide
+example : greenFinanceInformation true true true true false = false := by decide
+```
+
+</details>
+
+### [浙江省绿色建筑条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529d2d9de0127)
+
+索引公布日 2020-09-24，施行日 2020-09-24。
+
+> 第七条　国土空间规划确定的城镇建设用地范围内新建民用建筑（农民自建住宅除外），应当按照一星级以上绿色建筑强制性标准进行建设。其中，国家机关办公建筑和政府投资或者以政府投资为主的其他公共建筑，应当按照二星级以上绿色建筑强制性标准进行建设；鼓励其他公共建筑和居住建筑按照二星级以上绿色建筑的技术要求进行建设。
+
+[第 7 条 · 新建民用建筑的强制性星级 · 查看 Lean 形式化](浙江省绿色建筑条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建民用建筑的强制性星级。在国土空间规划确定的城镇建设用地内，农民自建住宅除外。国家机关办公建筑和政府投资或以政府投资为主的其他公共建筑最低二星，其他符合条件的新建民用建筑最低一星。 -/
+def minimumGreenStars (urbanLand newCivil selfBuiltFarmHome stateOffice
+    governmentFundedPublic : Bool) : Option Nat :=
+  if urbanLand && newCivil && !selfBuiltFarmHome then
+    some (if stateOffice || governmentFundedPublic then 2 else 1)
+  else none
+
+theorem minimumStars_specialPublic (office funded : Bool)
+    (h : office || funded = true) :
+    minimumGreenStars true true false office funded = some 2 := by
+  cases office <;> cases funded <;> simp_all [minimumGreenStars]
+
+example : minimumGreenStars true true false false true = some 2 := by decide
+example : minimumGreenStars true true false false false = some 1 := by decide
+example : minimumGreenStars true true true false false = none := by decide
+```
+
+</details>
+
+> 第十八条　本章第八条至第十七条的规定，适用于国土空间规划确定的城镇建设用地范围内的新建民用建筑（农民自建住宅除外）。
+> 国土空间规划确定的城镇建设用地范围内既有民用建筑（农民自建住宅除外）扩建的，应当执行本章第七条、第十一条至第十七条的规定。
+> 国土空间规划确定的城镇建设用地范围内既有民用建筑（农民自建住宅除外）改建需要整体拆除围护结构的，应当按照一星级以上绿色建筑强制性标准进行改建，并执行本章第十一条至第十七条的规定。
+
+[第 18 条 · 既有民用建筑改建的适用条件 · 查看 Lean 形式化](浙江省绿色建筑条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有民用建筑改建的适用条件。国土空间规划确定的城镇建设用地范围内的既有民用建筑改建，如需整体拆除围护结构且不属于农民自建住宅，最低执行一星级强制性标准，并执行第十一条至第十七条。 -/
+def retrofitMeetsArticle18 (urbanLand existingCivilAlteration selfBuiltFarmHome
+    envelopeFullyRemoved oneStarStandard articles11To17 : Bool) : Bool :=
+  !(urbanLand && existingCivilAlteration && !selfBuiltFarmHome &&
+    envelopeFullyRemoved) || (oneStarStandard && articles11To17)
+
+theorem retrofitCompliance_requiresBoth (stars procedures : Bool) :
+    retrofitMeetsArticle18 true true false true stars procedures = true ↔
+      stars = true ∧ procedures = true := by
+  simp [retrofitMeetsArticle18]
+
+example : retrofitMeetsArticle18 true true false true true true = true := by decide
+example : retrofitMeetsArticle18 true true false true true false = false := by decide
+example : retrofitMeetsArticle18 true true false false false false = true := by decide
+```
+
+</details>
+
+### [浙江省职工基本养老保险条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c144f1b60)
+
+索引公布日 2008-05-30。
+
+> 第十五条　基本养老保险费应当以货币形式全额征缴，不得减免，不得以实物或者其他形式抵缴。
+
+[第 15 条 · 货币全额征缴 · 查看 Lean 形式化](浙江省职工基本养老保险条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 货币全额征缴。在缴费额已确定的情况下，核对货币实缴额以及有无减免或其他形式抵缴。 -/
+def fullMonetaryCollection (due paidInMoney : Nat)
+    (reduced otherOffset : Bool) : Prop :=
+  paidInMoney = due ∧ reduced = false ∧ otherOffset = false
+
+theorem shortPaymentFails {due paidInMoney : Nat} {reduced otherOffset : Bool}
+    (shortfall : paidInMoney < due) :
+    ¬ fullMonetaryCollection due paidInMoney reduced otherOffset := by
+  intro compliance
+  exact (Nat.ne_of_lt shortfall) compliance.1
+
+example : fullMonetaryCollection 100 100 false false := by
+  unfold fullMonetaryCollection
+  decide
+
+example : ¬ fullMonetaryCollection 100 100 false true := by
+  unfold fullMonetaryCollection
+  decide
+```
+
+</details>
+
+> 第二十六条　职工所在用人单位、城镇个体劳动者未按规定足额缴纳基本养老保险费期间，不计算个人缴费年限，欠缴部分不记个人账户，按规定补缴基本养老保险费及滞纳金后，应当补记个人账户，并计算个人缴费年限。
+
+[第 26 条 · 欠缴期间补记与年限计算 · 查看 Lean 形式化](浙江省职工基本养老保险条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 欠缴期间补记与年限计算。在原欠缴期间，按规定补齐养老保险费和滞纳金后，补记个人账户并计算个人缴费年限。 -/
+def creditForPeriod (originallyPaid contributionRecovered lateFeeRecovered : Bool) :
+    Bool :=
+  originallyPaid || (contributionRecovered && lateFeeRecovered)
+
+theorem arrearsWithoutLateFeeStayExcluded (contributionRecovered : Bool) :
+    creditForPeriod false contributionRecovered false = false := by
+  cases contributionRecovered <;> rfl
+
+example : creditForPeriod false true true = true := rfl
+example : creditForPeriod false true false = false := rfl
+```
+
+</details>
+
+### [浙江省航道管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176888db0911552)
+
+索引公布日 2020-11-27，施行日 2020-11-27。
+
+> 第十条　与航道通航条件有关的涉航建筑物（包括拦、跨（穿）、临航道建筑物）不符合航道规划等级的通航标准和技术规范的，县级以上人民政府应当按照航道规划明确改建或者重建的具体计划，并组织实施或者监督建筑物权属单位改建或者重建。
+> 桥梁等跨航道建筑物新建投入使用，替代原有不符合通航要求的建筑物功能后，原有建筑物应当及时拆除，拆除经费列入新建项目预算。
+
+[第 10 条 · 第十条两款的改建重建和拆除条件 · 查看 Lean 形式化](浙江省航道管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十条两款的改建重建和拆除条件。涉航建筑物与通航条件相关且不符合规划等级要求时，县级以上人民政府应明确改建或重建计划并组织实施或监督权属单位实施。新建跨航道建筑物投入使用并替代原有不合规建筑物功能后，原建筑物须及时拆除，拆除经费须列入新建项目预算。 -/
+def requiresRebuildingPlan (affectsNavigation meetsPlannedGrade : Bool) : Bool :=
+  affectsNavigation && !meetsPlannedGrade
+
+def requiresRemovalAndBudget
+    (newCrossingInUse replacesOldFunction oldMeetsNavigation : Bool) : Bool :=
+  newCrossingInUse && replacesOldFunction && !oldMeetsNavigation
+
+theorem removalAndBudgetIff (inUse replaced compliant : Bool) :
+    requiresRemovalAndBudget inUse replaced compliant = true ↔
+      inUse = true ∧ replaced = true ∧ compliant = false := by
+  cases inUse <;> cases replaced <;> cases compliant <;>
+    decide
+
+example : requiresRebuildingPlan true false = true := by decide
+example : requiresRemovalAndBudget true true false = true := by decide
+example : requiresRemovalAndBudget true false false = false := by decide
+```
+
+</details>
+
+> 第十三条　内河航道规划已明确提升航道等级，并且等级提升需要拓宽航道的，县级以上人民政府应当组织交通运输、自然资源、水行政等部门对航道需要拓宽的区域，根据规划等级的通航标准和技术规范要求划定航道建筑控制区的范围。
+> 在航道建筑控制区内，除必要的水工程、环境监测等设施外，不得规划、建设永久性建筑物（含构筑物）或者其他设施。
+
+[第 13 条 · 第十三条控制区划定及建设限制 · 查看 Lean 形式化](浙江省航道管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十三条控制区划定及建设限制。规划明确提升内河航道等级且需拓宽时，县级以上人民政府应组织有关部门按规划等级标准规范划定控制区。区内规划或建设永久性建筑物及其他设施时，排除必要的水工程、环境监测等设施。 -/
+def mustDelineateControlZone (plannedInlandUpgrade needsWidening : Bool) : Bool :=
+  plannedInlandUpgrade && needsWidening
+
+def prohibitedInControlZone
+    (inside planningOrBuilding coveredStructureOrFacility necessaryFacility : Bool) : Bool :=
+  inside && planningOrBuilding && coveredStructureOrFacility && !necessaryFacility
+
+theorem necessaryFacilityExcluded (inside work covered : Bool) :
+    prohibitedInControlZone inside work covered true = false := by
+  simp [prohibitedInControlZone]
+
+example : mustDelineateControlZone true false = false := by decide
+example : prohibitedInControlZone true true true false = true := by decide
+example : prohibitedInControlZone false true true false = false := by decide
+```
+
+</details>
+
+### [浙江省艾滋病防治条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017684388200039d)
+
+索引公布日 2020-11-27，施行日 2020-11-27。
+
+> 第四十一条　任何单位和个人不得歧视艾滋病病毒感染者和艾滋病病人及其亲属，不得侵犯、剥夺其依法享有的医疗卫生服务、劳动就业、社会保障、婚姻、学习和参加社会活动等权益。
+> 任何单位和个人应当依法为艾滋病病毒感染者和艾滋病病人保密。未经本人或者其监护人同意，任何单位和个人不得向社会公开其本人及其家属的姓名、住址、工作单位、肖像、病史资料以及其他可能推断出其具体身份的信息。
+
+[第 41 条 · 第一款的平等权益保障与第二款的身份信息公开限制 · 查看 Lean 形式化](浙江省艾滋病防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的平等权益保障与第二款的身份信息公开限制。禁止歧视及侵犯、剥夺依法享有的权益；本人和监护人均未同意时，禁止向社会公开可识别信息 -/
+def respectsArticle41 (discriminates harmsLawfulRights publiclyIdentifies
+    personConsents guardianConsents : Bool) : Prop :=
+  discriminates = false ∧ harmsLawfulRights = false ∧
+    ((personConsents = false ∧ guardianConsents = false) → publiclyIdentifies = false)
+
+theorem identity_disclosure_forbidden_without_consent
+    {discriminates harmsLawfulRights publiclyIdentifies personConsents guardianConsents : Bool}
+    (complies : respectsArticle41 discriminates harmsLawfulRights publiclyIdentifies
+      personConsents guardianConsents)
+    (personDeclines : personConsents = false) (guardianDeclines : guardianConsents = false) :
+    discriminates = false ∧ harmsLawfulRights = false ∧ publiclyIdentifies = false :=
+  ⟨complies.1, complies.2.1, complies.2.2 ⟨personDeclines, guardianDeclines⟩⟩
+
+example : respectsArticle41 false false false false false := by simp [respectsArticle41]
+example : ¬ respectsArticle41 false false true false false := by simp [respectsArticle41]
+```
+
+</details>
+
+> 第四十七条　对本省生活困难的艾滋病病毒感染者、艾滋病病人的未成年子女和感染艾滋病病毒的未成年人实行免费接受基础教育制度。
+> 教育主管部门应当对前款规定的对象，学前教育阶段免保育费，义务教育阶段免学杂费、课本作业本费、住宿费，高中教育阶段免学费、代管费和住宿费。
+
+[第 47 条 · 第二款所列适用对象按教育阶段的费用减免 · 查看 Lean 形式化](浙江省艾滋病防治条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款所列适用对象按教育阶段的费用减免。教育主管部门对前款对象分别免除学前保育费、义务教育三类费用及高中三类费用 -/
+inductive EducationStage where
+  | preschool | compulsory | highSchool
+
+inductive EducationFee where
+  | childcare | tuitionAndMiscellaneous | booksAndWorkbooks | accommodation | tuition | agencyFee
+
+def mustWaiveEducationFee (eligible : Bool) (stage : EducationStage)
+    (fee : EducationFee) : Bool :=
+  eligible && (match stage, fee with
+    | .preschool, .childcare => true
+    | .compulsory, .tuitionAndMiscellaneous | .compulsory, .booksAndWorkbooks
+    | .compulsory, .accommodation => true
+    | .highSchool, .tuition | .highSchool, .agencyFee | .highSchool, .accommodation => true
+    | _, _ => false)
+
+theorem compulsory_education_fees_are_waived {eligible : Bool}
+    (qualifies : eligible = true) :
+    mustWaiveEducationFee eligible .compulsory .tuitionAndMiscellaneous = true ∧
+    mustWaiveEducationFee eligible .compulsory .booksAndWorkbooks = true ∧
+    mustWaiveEducationFee eligible .compulsory .accommodation = true := by
+  subst eligible
+  decide
+
+example : mustWaiveEducationFee true .preschool .childcare = true := by decide
+example : mustWaiveEducationFee false .compulsory .accommodation = false := by decide
+```
+
+</details>
+
+### [浙江省蚕种管理条例](https://flk.npc.gov.cn/detail?id=ff808081752661b101752a1f8b4002e0)
+
+索引公布日 2020-09-24，施行日 2020-09-24。
+
+> 第二十条　县级以上人民政府根据实际需要划定蚕种生产保护区，加强蚕种生产的生态环境保护。
+> 在保护区范围内不得建设农药生产企业，不得建设排放氟、硫及其他危害蚕种生产的工业设施。
+
+[第 20 条 · 第二款 · 查看 Lean 形式化](浙江省蚕种管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。保护区内禁止建设农药生产企业或排放规定有害物质的工业设施 -/
+def prohibitedConstruction (protectedArea pesticideProducer harmfulIndustrialFacility : Bool) : Bool :=
+  protectedArea && (pesticideProducer || harmfulIndustrialFacility)
+
+theorem protectedAreaRestrictions :
+    prohibitedConstruction true true false = true ∧
+    prohibitedConstruction true false true = true := by decide
+
+example : prohibitedConstruction false true true = false := by decide
+example : prohibitedConstruction true false false = false := by decide
+```
+
+</details>
+
+> 第三十条　县级以上人民政府农业农村主管部门对许可事项实施监督检查时，发现蚕种生产者、经营者不具备本条例第十二条、第十三条规定的许可条件的，应当责令其限期整改。对逾期不整改或者整改后仍达不到要求的，由原发证机关吊销蚕种生产、经营许可证。
+
+[第 30 条 · 许可监督检查与整改 · 查看 Lean 形式化](浙江省蚕种管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 许可监督检查与整改。检查发现不具备法定许可条件的责令限期整改，逾期未整改或整改未达标由原发证机关吊销许可证 -/
+inductive CorrectionStatus where
+  | pending | overdue | stillNoncompliant | compliant
+  deriving DecidableEq
+
+inductive LicenseAction where
+  | noActionSpecified | orderCorrection | revokeByIssuer
+  deriving DecidableEq
+
+def licenseAction (foundMissingConditions : Bool) (correction : CorrectionStatus) : LicenseAction :=
+  if foundMissingConditions then
+    match correction with
+    | .pending => .orderCorrection
+    | .overdue | .stillNoncompliant => .revokeByIssuer
+    | .compliant => .noActionSpecified
+  else .noActionSpecified
+
+theorem failedCorrectionRequiresRevocation :
+    licenseAction true .overdue = .revokeByIssuer ∧
+    licenseAction true .stillNoncompliant = .revokeByIssuer := by decide
+
+example : licenseAction true .pending = .orderCorrection := by decide
+example : licenseAction true .compliant = .noActionSpecified := by decide
+example : licenseAction false .overdue = .noActionSpecified := by decide
+```
+
+</details>
+
+### [浙江省街道人大工作条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101709aa0b4652b69)
+
+索引公布日 2019-11-29，施行日 2020-01-01。
+
+> 第七条　人大街道工委由主任、副主任和若干名委员组成。人大街道工委应当配备专职主任；经济比较发达或者人口较多的街道，应当配备专职副主任。
+> 人大街道工委组成人员中应当有一定比例的县级人民代表大会代表。其中，主任应当依法推荐为县级人民代表大会代表的人选。
+> 人大街道工委主任、副主任和委员，由县级人民代表大会常务委员会任免。
+> 人大街道工委按照规定设立办事机构，办事机构可以与街道相关综合办事机构合署办公，并配备专职工作人员。
+
+[第 7 条 · 第一款专职主任和专职副主任的配备 · 查看 Lean 形式化](浙江省街道人大工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款专职主任和专职副主任的配备。主任须专职，经济比较发达或人口较多的街道还须配备专职副主任 -/
+def staffingMeetsRule (developed populous fullTimeChair fullTimeDeputy : Bool) : Prop :=
+  fullTimeChair = true ∧ ((developed = true ∨ populous = true) → fullTimeDeputy = true)
+
+theorem no_deputy_requires_neither_trigger (developed populous : Bool)
+    (h : staffingMeetsRule developed populous true false) :
+    developed = false ∧ populous = false := by
+  cases developed <;> cases populous <;> simp [staffingMeetsRule] at h ⊢
+
+example : staffingMeetsRule false true true true := by simp [staffingMeetsRule]
+example : ¬ staffingMeetsRule true false true false := by simp [staffingMeetsRule]
+example : ¬ staffingMeetsRule false false false true := by simp [staffingMeetsRule]
+```
+
+</details>
+
+> 第二十一条　人大街道工委干部的培养、选拔和任用应当纳入干部队伍建设总体规划。人大街道工委主任、副主任享受同一职务层次党政干部的同等待遇。
+> 县级人民代表大会常务委员会举行会议时，不是常务委员会组成人员的人大街道工委主任应当列席常务委员会会议。
+
+[第 21 条 · 第二款主任列席县级人大常委会会议 · 查看 Lean 形式化](浙江省街道人大工作条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款主任列席县级人大常委会会议。县级人大常委会举行会议且主任不是常委会组成人员时，须列席 -/
+def attendanceMeetsRule (countyCommitteeMeets committeeMember attends : Bool) : Prop :=
+  (countyCommitteeMeets = true ∧ committeeMember = false) → attends = true
+
+theorem absent_at_meeting_implies_committee_membership (committeeMember : Bool)
+    (h : attendanceMeetsRule true committeeMember false) : committeeMember = true := by
+  cases committeeMember <;> simp [attendanceMeetsRule] at h ⊢
+
+example : attendanceMeetsRule true false true := by simp [attendanceMeetsRule]
+example : ¬ attendanceMeetsRule true false false := by simp [attendanceMeetsRule]
+example : attendanceMeetsRule false false false := by simp [attendanceMeetsRule]
+```
+
+</details>
+
+### [浙江省见义勇为人员奖励和保障条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176843db29103b1)
+
+索引公布日 2020-11-27，施行日 2020-11-27。
+
+> 第十三条　表彰、奖励见义勇为人员应当公开进行，受表彰、奖励人员要求保密或者有关部门认为应当为其保密的除外。
+
+[第 13 条 · 表彰奖励的公开程序 · 查看 Lean 形式化](浙江省见义勇为人员奖励和保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰奖励的公开程序。获奖人要求保密或有关部门认定应保密时，不适用公开要求 -/
+def mustPublicizeAward (recipientRequestsPrivacy departmentRequiresPrivacy : Bool) : Bool :=
+  !(recipientRequestsPrivacy || departmentRequiresPrivacy)
+
+theorem awardPrivacyByDepartment (requestsPrivacy : Bool) :
+    mustPublicizeAward requestsPrivacy true = false := by
+  cases requestsPrivacy <;> decide
+
+example : mustPublicizeAward false false = true := by decide
+example : mustPublicizeAward true false = false := by decide
+```
+
+</details>
+
+> 第十九条　受到二等功以上奖励的见义勇为人员和见义勇为牺牲人员的配偶、子女，享有就业、入学等方面的优先待遇。
+
+[第 19 条 · 就业、入学等方面优先待遇的人员范围 · 查看 Lean 形式化](浙江省见义勇为人员奖励和保障条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 就业、入学等方面优先待遇的人员范围。奖励达二等功以上的见义勇为人员本人，以及见义勇为牺牲人员的配偶或子女，符合本条规定的范围 -/
+inductive RescuerRelationship where
+  | self | spouse | child | other
+
+def hasBraveryPriority (relationship : RescuerRelationship)
+    (rescuerDiedInAct secondClassOrHigher : Bool) : Bool :=
+  match relationship with
+  | .self => secondClassOrHigher
+  | .spouse | .child => rescuerDiedInAct
+  | .other => false
+
+theorem deceasedRescuerChildHasPriority (secondClassOrHigher : Bool) :
+    hasBraveryPriority .child true secondClassOrHigher = true := by
+  rfl
+
+example : hasBraveryPriority .self false true = true := by decide
+example : hasBraveryPriority .spouse false true = false := by decide
+```
+
+</details>
+
+### [浙江省计量监督管理条例](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b3e9161eb071d)
+
+索引公布日 2021-07-30，施行日 2021-07-30。
+
+> 第十八条　直接用于贸易结算的水表、电能表、燃气表，由供水、供电、供气单位在计量器具安装前申请首次强制检定，并按照规定期限更换计量器具。
+> 前款规定的计量器具的每批次首次强制检定的平均示值误差应当趋向零。
+
+[第 18 条 · 第一款安装前申请 · 查看 Lean 形式化](浙江省计量监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款安装前申请。直接用于贸易结算的水表、电能表和燃气表，由相应供给单位在安装前申请首次强制检定 -/
+inductive MeterKind where
+  | water | electricity | gas | other
+
+inductive UtilityKind where
+  | water | electricity | gas | other
+
+def requiresFirstVerificationBeforeInstallation
+    (kind : MeterKind) (supplier : UtilityKind) (directTradeSettlement : Bool) : Bool :=
+  directTradeSettlement && (match kind, supplier with
+    | .water, .water | .electricity, .electricity | .gas, .gas => true
+    | _, _ => false)
+
+theorem gas_meter_before_installation (directTradeSettlement : Bool) :
+    requiresFirstVerificationBeforeInstallation .gas .gas directTradeSettlement =
+      directTradeSettlement := by
+  cases directTradeSettlement <;> rfl
+
+example : requiresFirstVerificationBeforeInstallation .electricity .electricity true = true := rfl
+example : requiresFirstVerificationBeforeInstallation .water .water false = false := rfl
+example : requiresFirstVerificationBeforeInstallation .gas .water true = false := rfl
+```
+
+</details>
+
+> 第二十四条　计量校准机构提供计量校准服务，应当按照国家、省或者委托合同约定的计量校准规范进行，并向委托方出具计量校准报告。
+
+[第 24 条 · 机构提供计量校准服务的两项要求 · 查看 Lean 形式化](浙江省计量监督管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 机构提供计量校准服务的两项要求。国家、省或委托合同约定的计量校准规范至少符合一种，同时向委托方出具报告 -/
+def satisfiesCalibrationRequirements
+    (nationalStandard provincialStandard agreedStandard reportToClient : Bool) : Bool :=
+  (nationalStandard || provincialStandard || agreedStandard) && reportToClient
+
+theorem report_required_for_calibration (national provincial agreed : Bool) :
+    satisfiesCalibrationRequirements national provincial agreed false = false := by
+  simp [satisfiesCalibrationRequirements]
+
+example : satisfiesCalibrationRequirements false false true true = true := rfl
+example : satisfiesCalibrationRequirements false false false true = false := rfl
+example : satisfiesCalibrationRequirements true false false false = false := rfl
+```
+
+</details>
+
+### [浙江省违法建筑处置规定](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529d8aa02016d)
+
+索引公布日 2020-09-24，施行日 2020-09-24。
+
+> 第三条　本规定所称违法建筑，是指未依法取得规划许可或者未按照规划许可内容建设的建筑物和构筑物，以及超过规划许可期限未拆除的临时建筑物和构筑物，包括城镇开发边界内的违法建筑（以下简称城镇违法建筑）和城镇开发边界外的违法建筑（以下简称乡村违法建筑）。
+> 设区的市人民政府或者县（市）人民政府可以根据国土空间规划法律、法规，结合本行政区域国土空间规划的实施情况，制定违法建筑的具体认定标准；具体认定标准，应当向社会公布，并报上一级人民政府备案。
+
+[第 3 条 · 违法建筑认定和地域分类 · 查看 Lean 形式化](浙江省违法建筑处置规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法建筑认定和地域分类。区分一般规划许可瑕疵与逾期未拆的临时建筑，再按城镇开发边界分类 -/
+inductive UnlawfulStructureLocation where
+  | urban | rural
+  deriving DecidableEq
+
+def classifyStructure (hasPermit followsPermit temporary pastPermitTerm removed insideBoundary : Bool) :
+    Option UnlawfulStructureLocation :=
+  if !hasPermit || !followsPermit || (temporary && pastPermitTerm && !removed) then
+    some (if insideBoundary then .urban else .rural)
+  else none
+
+theorem expiredTemporaryOutsideIsRural :
+    classifyStructure true true true true false false = some .rural := rfl
+
+example : classifyStructure true true true true true false = none := rfl
+example : classifyStructure false false false false false true = some .urban := rfl
+```
+
+</details>
+
+> 第十八条　违法建筑当事人未在强制拆除公告载明的期限内搬离违法建筑内财物的，自然资源主管部门或者乡镇人民政府应当在公证机构公证或者无利害关系的第三方见证下，将财物登记造册，并运送他处存放，通知当事人领取。
+
+[第 18 条 · 财物逾期未搬离后的处置程序 · 查看 Lean 形式化](浙江省违法建筑处置规定.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财物逾期未搬离后的处置程序。建模公证或无利害关系第三方见证，以及登记、异地存放和通知领取这三个并列环节 -/
+def satisfiesPropertyHandling (missedDeadline notarized independentWitness inventoried storedElsewhere notified : Bool) : Bool :=
+  !missedDeadline || ((notarized || independentWitness) && inventoried && storedElsewhere && notified)
+
+theorem independentWitnessSufficesWithAllSteps :
+    satisfiesPropertyHandling true false true true true true = true := rfl
+
+example : satisfiesPropertyHandling true true false true true false = false := rfl
+example : satisfiesPropertyHandling false false false false false false = true := rfl
+```
+
+</details>
+
+### [浙江省道路运输条例](https://flk.npc.gov.cn/detail?id=ff8081818225750b01826831bad744f2)
+
+索引公布日 2022-07-29，施行日 2022-10-01。
+
+> 第五十四条　机动车驾驶员培训教练员应当符合国家和省规定的条件，按照统一的教学大纲规范教学，并遵守下列规定：
+> （一）如实填写教学日志以及培训记录；
+> （二）不得索要学员财物；
+> （三）不得酒后教学；
+> （四）不得将教练车辆交给与教学无关的人员驾驶；
+> （五）不得同时使用两辆以上教练车从事驾驶培训；
+> （六）不得使用非教练车辆从事驾驶培训；
+> （七）在操作教学期间不得离岗。
+
+[第 54 条 · 第五项同时使用教练车的数量限制 · 查看 Lean 形式化](浙江省道路运输条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五项同时使用教练车的数量限制。驾驶培训教练员同时使用两辆以上教练车从事驾驶培训，即触及本项禁止 -/
+def simultaneousTrainingProhibited (training : Bool) (cars : Nat) : Bool :=
+  training && decide (2 ≤ cars)
+
+theorem oneCarBelowThreshold (training : Bool) :
+    simultaneousTrainingProhibited training 1 = false := by
+  cases training <;> decide
+
+example : simultaneousTrainingProhibited true 2 = true := by decide
+example : simultaneousTrainingProhibited false 2 = false := by decide
+```
+
+</details>
+
+> 第六十一条　道路运输和道路运输相关业务经营者应当在经营许可证、车辆营运证期限届满前提出延续申请；期限届满未提出延续申请，经公告后仍不提出延续申请的，由原许可机关注销经营许可证、车辆营运证。
+
+[第 61 条 · 逾期未延续的注销条件 · 查看 Lean 形式化](浙江省道路运输条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 逾期未延续的注销条件。原许可机关注销须同时具备届满时未申请、已经公告、公告后仍未申请 -/
+def cancellationRequired (expiredWithoutRequest announced stillWithoutRequest : Bool) : Bool :=
+  expiredWithoutRequest && announced && stillWithoutRequest
+
+theorem noCancellationWithoutAnnouncement (expiredWithoutRequest stillWithoutRequest : Bool) :
+    cancellationRequired expiredWithoutRequest false stillWithoutRequest = false := by
+  cases expiredWithoutRequest <;> rfl
+
+example : cancellationRequired true true true = true := by decide
+example : cancellationRequired true true false = false := by decide
+```
+
+</details>
+
+### [浙江省鉴湖水域保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285fcf9d1ef9)
+
+索引公布日 2009-04-01。
+
+> 第二条　鉴湖水域的保护范围分特别保护区和一般保护区：
+> （一）特别保护区：东起绍兴市市区东跨湖桥，西至绍兴县湖塘西跨湖桥之间的鉴湖主体水域，及其南侧一千米、北侧五百米内的水域，以及西郭水厂取水口与柯桥水厂取水口上游一千米、下游五百米内的水域。
+> （二）一般保护区：南池江、坡塘江、娄宫江、漓渚江、秋湖江、项里江、型塘江、夏履江、西小江等鉴湖上游水域；特别保护区北侧边界至萧甬铁路之间的下游水域；绍兴市城市建成区和绍兴县人民政府所在地镇建成区范围内属于鉴湖水系除特别保护区外的河道水域。
+> 鉴湖水域沿岸的部分陆地列入一般保护区，其范围由省环境保护部门会同绍兴市人民政府和杭州市萧山区人民政府划定。
+
+[第 2 条 · 第一款第一项，两个水厂取水口周边水域 · 查看 Lean 形式化](浙江省鉴湖水域保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款第一项，两个水厂取水口周边水域。沿相应水道从取水口量起，上游不超过一千米或者下游不超过五百米的水域列入特别保护区 -/
+inductive IntakeDirection where
+  | upstream
+  | downstream
+
+def intakeWaterInSpecialZone (direction : IntakeDirection) (distanceMetres : Nat) : Prop :=
+  match direction with
+  | .upstream => distanceMetres ≤ 1000
+  | .downstream => distanceMetres ≤ 500
+
+theorem downstreamEligibleDistanceAlsoQualifiesUpstream (distanceMetres : Nat)
+    (downstreamEligible : intakeWaterInSpecialZone .downstream distanceMetres) :
+    intakeWaterInSpecialZone .upstream distanceMetres := by
+  change distanceMetres ≤ 500 at downstreamEligible
+  change distanceMetres ≤ 1000
+  exact Nat.le_trans downstreamEligible (by decide)
+
+example : intakeWaterInSpecialZone .upstream 1000 := by
+  unfold intakeWaterInSpecialZone
+  decide
+
+example : ¬ intakeWaterInSpecialZone .downstream 501 := by
+  unfold intakeWaterInSpecialZone
+  decide
+```
+
+</details>
+
+> 第三条　鉴湖特别保护区内的水质，应当达到国家规定的地面水环境质量标准的二类（含二类）水质以上标准；一般保护区内的水质应当达到国家规定的地面水环境质量标准的三类（含三类）水质以上标准。
+
+[第 3 条 · 两类保护区内水质标准 · 查看 Lean 形式化](浙江省鉴湖水域保护条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两类保护区内水质标准。将国家地面水环境质量标准按从优到劣排序，特别保护区须达到二类及以上，一般保护区须达到三类及以上 -/
+inductive ProtectionZone where
+  | special
+  | general
+
+inductive WaterQualityClass where
+  | classI
+  | classII
+  | classIII
+  | classIV
+  | classV
+  | worseThanClassV
+
+def meetsZoneWaterStandard (zone : ProtectionZone) (quality : WaterQualityClass) : Bool :=
+  match zone, quality with
+  | _, .classI | _, .classII | .general, .classIII => true
+  | _, _ => false
+
+theorem specialQualityMeetsGeneralStandard (quality : WaterQualityClass)
+    (meetsSpecial : meetsZoneWaterStandard .special quality = true) :
+    meetsZoneWaterStandard .general quality = true := by
+  cases quality <;> simp [meetsZoneWaterStandard] at *
+
+example : meetsZoneWaterStandard .special .classII = true := rfl
+example : meetsZoneWaterStandard .special .classIII = false := rfl
+example : meetsZoneWaterStandard .general .classIII = true := rfl
+```
+
+</details>
+
+### [浙江省钱塘江管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176893ce83809f9)
+
+索引公布日 2020-11-27，施行日 2020-11-27。
+
+> 第十一条　钱塘江河道建设、河口治理应当严格按照综合规划和河道建设规划、河口治理规划等专业规划实施。
+
+[第 11 条 · 钱塘江河道建设与河口治理 · 查看 Lean 形式化](浙江省钱塘江管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 钱塘江河道建设与河口治理。模型按工程类别选择对应专业规划，并同时核对综合规划 -/
+inductive QiantangWork where
+  | channelConstruction
+  | estuaryManagement
+
+def followsQiantangPlans (work : QiantangWork)
+    (comprehensive construction estuary : Prop) : Prop :=
+  comprehensive ∧
+    match work with
+    | .channelConstruction => construction
+    | .estuaryManagement => estuary
+
+theorem estuaryWorkRequiresBothPlans (comprehensive construction estuary : Prop)
+    (h : followsQiantangPlans .estuaryManagement comprehensive construction estuary) :
+    comprehensive ∧ estuary := h
+
+example : followsQiantangPlans .channelConstruction True True False :=
+  ⟨trivial, trivial⟩
+
+example : ¬ followsQiantangPlans .estuaryManagement True True False :=
+  fun h => h.2
+```
+
+</details>
+
+> 第二十一条　平湖金丝娘桥与慈溪庵东连线以外的钱塘江河口段，省水行政主管部门、省自然资源主管部门应当会同有关部门和有关设区的市、县(市、区)加强规划、科研和管理。
+
+[第 21 条 · 平湖金丝娘桥与慈溪庵东连线以外的钱塘江河口段 · 查看 Lean 形式化](浙江省钱塘江管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平湖金丝娘桥与慈溪庵东连线以外的钱塘江河口段。模型核对两个省级主管部门及有关部门、地方是否参与规划、科研和管理三项工作 -/
+structure EstuaryCoordination where
+  waterAuthority : Prop
+  naturalResourcesAuthority : Prop
+  relatedDepartments : Prop
+  relatedLocalGovernments : Prop
+  planning : Prop
+  research : Prop
+  management : Prop
+
+def outerEstuaryCoordination (outsideLine : Prop) (work : EstuaryCoordination) : Prop :=
+  outsideLine →
+    work.waterAuthority ∧ work.naturalResourcesAuthority ∧
+    work.relatedDepartments ∧ work.relatedLocalGovernments ∧
+    work.planning ∧ work.research ∧ work.management
+
+theorem outerEstuaryRequiresResearchAndManagement (work : EstuaryCoordination)
+    (outside : Prop) (hOutside : outside) (h : outerEstuaryCoordination outside work) :
+    work.research ∧ work.management :=
+  (h hOutside).2.2.2.2.2
+
+example : outerEstuaryCoordination True ⟨True, True, True, True, True, True, True⟩ :=
+  fun _ => ⟨trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
+
+example : ¬ outerEstuaryCoordination True ⟨True, True, True, False, True, True, True⟩ :=
+  fun h => (h trivial).2.2.2.1
+```
+
+</details>
+
+### [浙江省铁路安全管理条例](https://flk.npc.gov.cn/detail?id=ff808181813cac0801814290f2081693)
+
+索引公布日 2022-05-27，施行日 2022-07-01。
+
+> 第十条　铁路公安机关负责维护车站和列车内的治安秩序，并与地方公安机关共同负责维护铁路沿线的治安秩序。
+
+[第 10 条 · 治安秩序维护的责任划分 · 查看 Lean 形式化](浙江省铁路安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 治安秩序维护的责任划分。车站及列车内由铁路公安机关负责，铁路沿线由铁路公安机关和地方公安机关共同负责 -/
+inductive RailwayLocation where
+  | station | train | alongLine
+  deriving DecidableEq
+
+def railwayPoliceMaintain : RailwayLocation → Bool
+  | .station | .train | .alongLine => true
+
+def localPoliceShareMaintenance : RailwayLocation → Bool
+  | .station | .train => false
+  | .alongLine => true
+
+theorem localPoliceShareAlongLine (place : RailwayLocation) :
+    railwayPoliceMaintain place = true ∧
+      (localPoliceShareMaintenance place = true ↔ place = .alongLine) := by
+  cases place <;> decide
+
+example : railwayPoliceMaintain .train = true := by decide
+example : localPoliceShareMaintenance .station = false := by decide
+example : localPoliceShareMaintenance .alongLine = true := by decide
+```
+
+</details>
+
+> 第三十一条　设计开行时速一百二十公里以上列车的铁路，应当实行全封闭管理；设计开行时速一百二十公里以下列车的铁路重要区段、事故高发区段，应当实行封闭管理。
+
+[第 31 条 · 按设计开行时速及区段类型的封闭管理要求 · 查看 Lean 形式化](浙江省铁路安全管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 按设计开行时速及区段类型的封闭管理要求。时速一百二十公里以上触发全封闭管理；时速一百二十公里以下的重要区段或事故高发区段触发封闭管理，两个门槛均按字面含本数 -/
+def fullClosure (speedKph : Nat) : Bool :=
+  decide (120 ≤ speedKph)
+
+def sectionClosure (speedKph : Nat) (important accidentProne : Bool) : Bool :=
+  decide (speedKph ≤ 120) && (important || accidentProne)
+
+theorem closureAtBoundary (important accidentProne : Bool) :
+    fullClosure 120 = true ∧
+      sectionClosure 120 important accidentProne = (important || accidentProne) := by
+  cases important <;> cases accidentProne <;> decide
+
+example : fullClosure 119 = false := by decide
+example : sectionClosure 119 false true = true := by decide
+example : sectionClosure 121 true true = false := by decide
+```
+
+</details>
+
+### [浙江省防汛防台抗旱条例](https://flk.npc.gov.cn/detail?id=ff8081817a2e29f1017a32954046065d)
+
+索引公布日 2021-05-28，施行日 2021-07-01。
+
+> 第九条　村（居）民委员会协助当地人民政府做好下列防汛防台抗旱工作：
+> （一）开展防汛防台抗旱知识宣传和应急演练；
+> （二）传达预报、预警、转移、避灾等信息；
+> （三）按照规定储备防汛防台抗旱应急物资；
+> （四）组织群众自救互救；
+> （五）协助统计灾情、发放救灾物资；
+> （六）法律、法规和规章规定的其他职责。
+
+[第 9 条 · 第三项和第五项 · 查看 Lean 形式化](浙江省防汛防台抗旱条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项和第五项。村居民委员会协助当地政府的工作包括按规定储备应急物资以及协助统计灾情和发放救灾物资。 -/
+def completesSelectedAssistance (stockedAsRequired tallied distributed : Bool) : Bool :=
+  stockedAsRequired && tallied && distributed
+
+theorem suppliesAloneDoNotCompleteAssistance (distributed : Bool) :
+    completesSelectedAssistance true false distributed = false := by
+  rfl
+
+example : completesSelectedAssistance true true true = true := by decide
+example : completesSelectedAssistance true true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　应急响应期间，执行防汛防台抗旱抢险救援紧急任务的车辆实行优先通行，并按照国家有关规定免交车辆通行费用。具体办法由省应急管理部门会同省公安、交通运输等主管部门制定，经省人民政府批准后实施。
+
+[第 42 条 · 第一款 · 查看 Lean 形式化](浙江省防汛防台抗旱条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。应急响应期间执行防汛防台抗旱抢险救援紧急任务的车辆优先通行，免交通行费用还须符合国家有关规定。 -/
+def vehicleBenefits (responding urgentRescue meetsNationalWaiverRules : Bool) : Bool × Bool :=
+  let priority := responding && urgentRescue
+  (priority, priority && meetsNationalWaiverRules)
+
+theorem priorityDoesNotDependOnFeeWaiver :
+    vehicleBenefits true true false = (true, false) := by
+  rfl
+
+example : vehicleBenefits true true true = (true, true) := by decide
+example : vehicleBenefits false true true = (false, false) := by decide
+```
+
+</details>
+
+### [浙江省防震减灾条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d99fe1921ed8)
+
+索引公布日 2021-03-26，施行日 2021-03-26。
+
+> 第十五条　下列区域所在的市、县人民政府应当安排必要的经费和技术力量，组织制定地震小区划图：
+> （一）地震重点监视防御区内的城市、镇规划区；
+> （二）位于地震活动断层等复杂地质条件区域内的城市、镇规划区；
+> （三）需要开发利用但现有地震资料无法确定抗震设防要求的海岛、海域等区域。
+
+[第 15 条 · 市、县政府组织制定地震小区划图的适用区域 · 查看 Lean 形式化](浙江省防震减灾条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市、县政府组织制定地震小区划图的适用区域。前两项要求属于城市、镇规划区，第三项同时要求开发利用需求及地震资料不足 -/
+def requiresMicrozonation (urbanOrTownPlan priorityZone complexGeology
+    islandSeaOrSimilar developmentNeeded insufficientData : Bool) : Bool :=
+  (urbanOrTownPlan && (priorityZone || complexGeology)) ||
+    (islandSeaOrSimilar && developmentNeeded && insufficientData)
+
+theorem developmentAreaRequiresMicrozonation (priorityZone complexGeology : Bool) :
+    requiresMicrozonation false priorityZone complexGeology true true true = true := by
+  rfl
+
+example : requiresMicrozonation true false true false false false = true := by decide
+example : requiresMicrozonation false true true true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　不需要进行地震安全性评价的建设工程，按照地震动参数区划图或者地震小区划图确定抗震设防要求。其中，学校、幼儿园、养老院、医院、机场、车站、体育场馆、大型商场、大型娱乐场所等人员密集场所的建设工程，应当按照国家有关规定，在当地建筑抗震设防要求的基础上提高一档进行抗震设防。
+
+[第 18 条 · 无需地震安全性评价的人员密集场所工程 · 查看 Lean 形式化](浙江省防震减灾条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无需地震安全性评价的人员密集场所工程。在按区划图确定的当地抗震设防要求上提高一档 -/
+def mappedSeismicTier (requiresSafetyEvaluation crowdedVenue : Bool)
+    (localTier : Nat) : Option Nat :=
+  if requiresSafetyEvaluation then none
+  else if crowdedVenue then some (localTier + 1)
+  else some localTier
+
+theorem crowdedProjectRaisesTier (localTier : Nat) :
+    mappedSeismicTier false true localTier = some (localTier + 1) := by
+  rfl
+
+example : mappedSeismicTier false true 6 = some 7 := by decide
+example : mappedSeismicTier false false 6 = some 6 := by decide
+example : mappedSeismicTier true true 6 = none := by decide
+```
+
+</details>
+
+### [浙江省院前医疗急救条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a14e441cf3cfd)
+
+索引公布日 2025-09-26，施行日 2025-12-01。
+
+> 第三十九条　对本省行政区域内需要实施院前医疗急救的患者，因其身份不明确或者无力支付急救费用的，可以按照相关规定由疾病应急救助基金支付相应费用。
+> 鼓励红十字会和各类慈善组织等依法设立相关公益救助项目，对符合条件的患者进行救助。
+
+[第 39 条 · 第一款的应急救助费用 · 查看 Lean 形式化](浙江省院前医疗急救条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的应急救助费用。本省行政区域内需要院前医疗急救的患者，身份不明确或者无力支付急救费用，并符合相关规定时，可由基金支付相应费用。 -/
+def fundMayPay (inProvince needsPrehospitalCare identityUnknown unableToPay meetsRelatedRules : Bool) : Bool :=
+  inProvince && needsPrehospitalCare && (identityUnknown || unableToPay) && meetsRelatedRules
+
+theorem fundPaymentUnderOtherRequirements (identityUnknown unableToPay : Bool) :
+    fundMayPay true true identityUnknown unableToPay true = (identityUnknown || unableToPay) := by
+  cases identityUnknown <;> cases unableToPay <;> rfl
+
+example : fundMayPay true true true false true = true := rfl
+example : fundMayPay true true false true true = true := rfl
+example : fundMayPay false true true true true = false := rfl
+example : fundMayPay true true true true false = false := rfl
+```
+
+</details>
+
+> 第四十条　县级以上人民政府及有关部门对在院前医疗急救工作中做出突出贡献的单位和个人，按照有关规定给予表彰和奖励。
+> 社会公众实施紧急救护，符合见义勇为奖励条件的，按照有关规定给予表彰和奖励。
+
+[第 40 条 · 表彰和奖励的两条路径 · 查看 Lean 形式化](浙江省院前医疗急救条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰和奖励的两条路径。突出贡献的单位或个人可按有关规定得到表彰和奖励。社会公众实施紧急救护并符合见义勇为奖励条件的，按有关规定给予表彰和奖励。 -/
+def awardRequired (outstandingContribution publicEmergencyRescue qualifiesForBraveryAward
+    meetsRelatedRules : Bool) : Bool :=
+  (outstandingContribution || (publicEmergencyRescue && qualifiesForBraveryAward)) &&
+    meetsRelatedRules
+
+theorem publicRescueAwardRequiresBothConditions (publicEmergencyRescue qualifiesForBraveryAward : Bool) :
+    awardRequired false publicEmergencyRescue qualifiesForBraveryAward true =
+      (publicEmergencyRescue && qualifiesForBraveryAward) := by
+  cases publicEmergencyRescue <;> cases qualifiesForBraveryAward <;> rfl
+
+example : awardRequired true false false true = true := rfl
+example : awardRequired false true true true = true := rfl
+example : awardRequired false true false true = false := rfl
+```
+
+</details>
+
+### [浙江省集体合同条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859e7641948)
+
+索引公布日 2010-11-25。
+
+> 第五条　依法签订的集体合同对用人单位和全体劳动者具有约束力。
+> 用人单位与劳动者订立的劳动合同中的劳动条件和劳动报酬等标准，不得低于集体合同的规定。
+> 劳动者一方与用人单位订立的集体合同中约定的劳动条件等标准不得低于国家和当地人民政府规定的最低标准，劳动报酬标准应当高于当地人民政府规定的最低标准。
+
+[第 5 条 · 第三款的最低标准 · 查看 Lean 形式化](浙江省集体合同条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款的最低标准。集体合同劳动条件须同时达到国家和当地最低标准，报酬须严格高于当地最低标准 -/
+def collectiveStandardsMeetFloors (conditions nationalFloor localFloor wages localWageFloor : Nat) : Prop :=
+  nationalFloor ≤ conditions ∧ localFloor ≤ conditions ∧ localWageFloor < wages
+
+theorem collectiveStandardsRejectWageAtFloor (conditions nationalFloor localFloor floor : Nat) :
+    ¬ collectiveStandardsMeetFloors conditions nationalFloor localFloor floor floor :=
+  fun h => Nat.lt_irrefl floor h.2.2
+
+example : collectiveStandardsMeetFloors 10 8 10 16 15 := by
+  unfold collectiveStandardsMeetFloors
+  decide
+
+example : ¬ collectiveStandardsMeetFloors 10 11 10 16 15 := by
+  unfold collectiveStandardsMeetFloors
+  decide
+```
+
+</details>
+
+> 第三十条　集体合同期限为一至三年。期满或者双方约定的终止条件出现，即行终止。
+> 工资专项集体合同期限一般为一年，但工资集体协商的时间周期和次数可以根据用人单位和劳动者一方的实际情况确定。
+> 集体合同期满前九十日内，任何一方均可向对方提出重新签订或者续订的要求。
+
+[第 30 条 · 第三款的续订请求时间窗 · 查看 Lean 形式化](浙江省集体合同条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款的续订请求时间窗。以正整数表示距期满的日数，重新签订或续订请求须在期满前九十日内 -/
+def inRenewalRequestWindow (daysUntilExpiry : Nat) : Prop :=
+  0 < daysUntilExpiry ∧ daysUntilExpiry ≤ 90
+
+theorem renewalWindowBoundary :
+    inRenewalRequestWindow 90 ∧ ¬ inRenewalRequestWindow 91 := by
+  unfold inRenewalRequestWindow
+  decide
+
+example : inRenewalRequestWindow 1 := by
+  unfold inRenewalRequestWindow
+  decide
+
+example : ¬ inRenewalRequestWindow 0 := by
+  unfold inRenewalRequestWindow
+  decide
+```
+
+</details>
+
+### [浙江省非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f45809346e)
+
+索引公布日 2007-05-25。
+
+> 第十八条　符合下列条件的公民，可以申请或者被推荐为非物质文化遗产代表性传承人：
+> （一）掌握某项非物质文化遗产的表演艺术、传统工艺、制作技艺等表现形态；
+> （二）在一定区域内被公认具有代表性或者较大影响；
+> （三）积极开展传承活动，培养后继人才。
+
+[第 18 条 · 公民申请或被推荐 · 查看 Lean 形式化](浙江省非物质文化遗产保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公民申请或被推荐。须掌握相关表现形态，在一定区域被公认有代表性或较大影响，并积极传承和培养后继人才。 -/
+def citizenInheritorEligible (mastersForm recognizedRepresentative recognizedInfluential
+    transmits trainsSuccessors : Bool) : Bool :=
+  mastersForm && (recognizedRepresentative || recognizedInfluential) &&
+    transmits && trainsSuccessors
+
+theorem citizen_ineligible_without_successors
+    (mastery representative influence transmission : Bool) :
+    citizenInheritorEligible mastery representative influence transmission false = false := by
+  simp [citizenInheritorEligible]
+
+example : citizenInheritorEligible true false true true true = true := by decide
+example : citizenInheritorEligible true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　传统民间艺术特色鲜明，并具有广泛群众基础的区域，可以命名为民间文化艺术之乡。
+> 民间文化艺术之乡由省人民政府文化行政部门命名。
+
+[第 29 条 · 民间文化艺术之乡命名 · 查看 Lean 形式化](浙江省非物质文化遗产保护条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民间文化艺术之乡命名。传统民间艺术特色鲜明且群众基础广泛的区域，可以由省人民政府文化行政部门命名。 -/
+inductive FolkArtNamingAuthority where
+  | provincialCultureDepartment
+  | other
+
+def folkArtTownNamingPermitted (authority : FolkArtNamingAuthority)
+    (distinctiveArt broadPublicBase : Bool) : Bool :=
+  match authority with
+  | .provincialCultureDepartment => distinctiveArt && broadPublicBase
+  | .other => false
+
+theorem other_authority_cannot_name (distinctiveArt broadPublicBase : Bool) :
+    folkArtTownNamingPermitted .other distinctiveArt broadPublicBase = false := by
+  rfl
+
+example : folkArtTownNamingPermitted .provincialCultureDepartment true true = true := by decide
+example : folkArtTownNamingPermitted .provincialCultureDepartment true false = false := by decide
+```
+
+</details>
+
+### [浙江省预算审查监督条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f79a6c3821)
+
+索引公布日 2016-12-01。
+
+> 第十三条　预算草案初步方案应当重点说明下列内容：预算的编制原则、政策要求、收入来源和支出依据；重点支出、政府债务、对下级转移支付安排情况；重大专项资金和政府重大投资项目资金使用的绩效目标和实现措施。
+
+[第 13 条 · 重大专项资金和政府重大投资项目资金的绩效说明 · 查看 Lean 形式化](浙江省预算审查监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大专项资金和政府重大投资项目资金的绩效说明。预算草案初步方案应当说明这两类资金使用的绩效目标和实现措施 -/
+structure PerformanceDisclosure where
+  objective : Bool
+  measures : Bool
+
+def performanceDisclosureComplete
+    (specialFunds investmentFunds : PerformanceDisclosure) : Bool :=
+  specialFunds.objective && specialFunds.measures &&
+    investmentFunds.objective && investmentFunds.measures
+
+theorem investmentMeasuresRequired (specialFunds investmentFunds : PerformanceDisclosure)
+    (complete : performanceDisclosureComplete specialFunds investmentFunds = true) :
+    investmentFunds.measures = true := by
+  exact (Bool.and_eq_true_iff.mp complete).2
+
+example : performanceDisclosureComplete ⟨true, true⟩ ⟨true, true⟩ = true := by decide
+example : performanceDisclosureComplete ⟨true, true⟩ ⟨true, false⟩ = false := by decide
+```
+
+</details>
+
+> 第三十三条　决算草案应当与预算相对应，按照本级人民代表大会批准的预算所列科目编制，并按照预算数、调整预算数以及决算数分别列出。
+
+[第 33 条 · 决算草案编制及三类金额的列示 · 查看 Lean 形式化](浙江省预算审查监督条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 决算草案编制及三类金额的列示。决算草案应与预算对应，按本级人大批准的预算科目编制，并分别列出预算数、调整预算数和决算数 -/
+structure FinalAccountsDraft where
+  correspondsToBudget : Bool
+  usesApprovedBudgetItems : Bool
+  budgetListedSeparately : Bool
+  adjustedBudgetListedSeparately : Bool
+  finalAccountsListedSeparately : Bool
+
+def finalAccountsDraftComplete (draft : FinalAccountsDraft) : Bool :=
+  draft.correspondsToBudget && draft.usesApprovedBudgetItems &&
+    draft.budgetListedSeparately && draft.adjustedBudgetListedSeparately &&
+    draft.finalAccountsListedSeparately
+
+theorem adjustedBudgetMissingFails (draft : FinalAccountsDraft)
+    (missing : draft.adjustedBudgetListedSeparately = false) :
+    finalAccountsDraftComplete draft = false := by
+  simp [finalAccountsDraftComplete, missing]
+
+example : finalAccountsDraftComplete ⟨true, true, true, true, true⟩ = true := by decide
+example : finalAccountsDraftComplete ⟨true, true, true, false, true⟩ = false := by decide
+```
+
+</details>
+
+### [浙江省预防和制止家庭暴力条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f4f46d3519)
+
+索引公布日 2010-09-30。
+
+> 第十八条　家庭暴力受害人因客观原因不能或者不便向人民法院起诉的，妇女联合会、工会、共青团、残疾人联合会及老年人组织等应当为其向人民法院起诉提供支持和帮助。
+
+[第 18 条 · 起诉支持义务的触发条件 · 查看 Lean 形式化](浙江省预防和制止家庭暴力条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 起诉支持义务的触发条件。家庭暴力受害人因客观原因不能或者不便起诉时，有关组织应当提供起诉支持和帮助 -/
+def litigationSupport (victim objective unable inconvenient : Bool) : Bool :=
+  victim && objective && (unable || inconvenient)
+
+theorem litigationSupport_iff (victim objective unable inconvenient : Bool) :
+    litigationSupport victim objective unable inconvenient = true ↔
+      victim = true ∧ objective = true ∧ (unable = true ∨ inconvenient = true) := by
+  simp [litigationSupport, Bool.and_eq_true, Bool.or_eq_true, and_assoc]
+
+example : litigationSupport true true false true = true := by decide
+example : litigationSupport true false true true = false := by decide
+```
+
+</details>
+
+> 第二十一条　中小学校、幼儿园和其他教育机构，应当为遭受家庭暴力的未成年人提供保护和帮助；必要时，将有关情况及时告知相关单位、组织或者向公安机关报案。
+
+[第 21 条 · 教育机构对未成年受害人的保护帮助和必要时的告知或报案 · 查看 Lean 形式化](浙江省预防和制止家庭暴力条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育机构对未成年受害人的保护帮助和必要时的告知或报案。教育机构对未成年受害人负有保护和帮助义务，必要时及时告知相关单位、组织或者向公安机关报案 -/
+def educationalProtection (institution minor victim : Bool) : Bool :=
+  institution && minor && victim
+
+def educationalNotice (institution minor victim necessary : Bool) : Bool :=
+  educationalProtection institution minor victim && necessary
+
+theorem noticeImpliesEducationalProtection (institution minor victim necessary : Bool)
+    (notice : educationalNotice institution minor victim necessary = true) :
+    educationalProtection institution minor victim = true := by
+  simp only [educationalNotice, Bool.and_eq_true] at notice
+  exact notice.1
+
+example : educationalNotice true true true true = true := by decide
+example : educationalProtection true true true = true ∧
+    educationalNotice true true true false = false := by decide
+```
+
+</details>
+
+### [浙江省风景名胜区条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859fda6195c)
+
+索引公布日 2014-11-28。
+
+> 第四十六条　风景名胜区内的景物除按照规定禁止摄影、摄像的以外，应当允许游客摄影、摄像；任何单位和个人不得在景物周围圈占摄影、摄像位置，不得向自行摄影、摄像的游客收取费用。
+
+[第 46 条 · 景物周围摄影摄像 · 查看 Lean 形式化](浙江省风景名胜区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景物周围摄影摄像。没有依规定禁止摄影摄像时应允许游客拍摄，且圈占拍摄位置及向自行拍摄游客收费不因禁拍规定而获准 -/
+def photographyRuleSatisfied (designatedBan allowsCapture occupiesSpot chargesSelfCapture : Bool) : Bool :=
+  (designatedBan || allowsCapture) && !occupiesSpot && !chargesSelfCapture
+
+theorem designatedBanDoesNotPermitBlockingOrCharging (allowsCapture occupiesSpot chargesSelfCapture : Bool)
+    (h : photographyRuleSatisfied true allowsCapture occupiesSpot chargesSelfCapture = true) :
+    occupiesSpot = false ∧ chargesSelfCapture = false := by
+  cases occupiesSpot <;> cases chargesSelfCapture <;> simp_all [photographyRuleSatisfied]
+
+example : photographyRuleSatisfied false true false false = true := by decide
+example : photographyRuleSatisfied true false false true = false := by decide
+example : photographyRuleSatisfied false false false false = false := by decide
+```
+
+</details>
+
+> 第五十八条　本条例所称的重大建设项目，是指下列建设项目：
+> （一）国务院及其有关部门和省有关部门批准、核准的建设项目；
+> （二）索道、缆车；
+> （三）核心景区内用地面积或者建筑面积一千平方米以上的建设项目；
+> （四）风景名胜区详细规划编制范围内用地面积或者建筑面积三千平方米以上的建设项目；
+> （五）国家和省人民政府规定的或者风景名胜区总体规划确定的其他重大建设项目。
+
+[第 58 条 · 重大建设项目认定 · 查看 Lean 形式化](浙江省风景名胜区条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大建设项目认定。按条文列出的批准核准、索道缆车、核心景区面积、详细规划面积和其他规定或确定的情形认定 -/
+def isMajorScenicProject (approved cableTransport coreArea detailedPlanArea otherDesignated : Bool)
+    (landArea buildingArea : Nat) : Bool :=
+  approved || cableTransport ||
+    (coreArea && (decide (1000 ≤ landArea) || decide (1000 ≤ buildingArea))) ||
+    (detailedPlanArea && (decide (3000 ≤ landArea) || decide (3000 ≤ buildingArea))) ||
+    otherDesignated
+
+theorem coreAreaThresholdSuffices (approved cableTransport detailedPlanArea otherDesignated : Bool)
+    (landArea buildingArea : Nat) (h : 1000 ≤ landArea ∨ 1000 ≤ buildingArea) :
+    isMajorScenicProject approved cableTransport true detailedPlanArea otherDesignated landArea buildingArea = true := by
+  rcases h with land | building
+  · simp [isMajorScenicProject, land]
+  · simp [isMajorScenicProject, building]
+
+example : isMajorScenicProject false false true false false 999 1000 = true := by decide
+example : isMajorScenicProject false false false true false 2999 2999 = false := by decide
+```
+
+</details>
+
+### [浙江省食品安全数字化追溯规定](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b37a5994e1e21)
+
+索引公布日 2023-09-28，施行日 2024-01-01。
+
+> 第十五条　食品和食用农产品零售经营者、餐饮服务提供者应当在追溯食品、追溯食用农产品进货后二十四小时内，通过省食品安全追溯系统接收确认供货者推送的追溯信息。
+
+[第 15 条 · 进货后二十四小时内接收确认 · 查看 Lean 形式化](浙江省食品安全数字化追溯规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 进货后二十四小时内接收确认。食品和食用农产品零售经营者、餐饮服务提供者进货属于追溯范围的食品或食用农产品后，应在二十四小时内通过省系统接收确认供货者推送的信息。按进货后经过的秒数建模。 -/
+def receiptConfirmationCompliant
+    (coveredOperator traceablePurchase receivedAndConfirmed throughProvincialSystem : Bool)
+    (secondsSinceReceipt : Nat) : Bool :=
+  !(coveredOperator && traceablePurchase) ||
+    (receivedAndConfirmed && throughProvincialSystem && decide (secondsSinceReceipt ≤ 24 * 60 * 60))
+
+theorem offSystemConfirmationCannotFulfillDuty (secondsSinceReceipt : Nat) :
+    receiptConfirmationCompliant true true true false secondsSinceReceipt = false := by
+  simp [receiptConfirmationCompliant]
+
+example : receiptConfirmationCompliant true true true true 86400 = true := by decide
+example : receiptConfirmationCompliant true true true true 86401 = false := by decide
+example : receiptConfirmationCompliant true true false true 86400 = false := by decide
+```
+
+</details>
+
+> 第二十八条　本规定所称特大型餐饮服务经营者，是指加工经营场所使用面积超过三千平方米的餐饮服务经营者；大型餐饮服务经营者，是指加工经营场所使用面积在三千平方米以下超过五百平方米的餐饮服务经营者。
+> 本规定所称集体用餐配送单位，是指主要服务于集体用餐单位，根据其订购要求，集中加工、分送食品但不提供就餐场所的餐饮服务提供者。
+
+[第 28 条 · 第一款餐饮服务经营者的面积分类 · 查看 Lean 形式化](浙江省食品安全数字化追溯规定.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款餐饮服务经营者的面积分类。餐饮服务经营者的加工经营场所面积超过三千平方米为特大型，超过五百平方米且不超过三千平方米为大型。面积以平方米计，可以用分子和正分母表示非整数面积。 -/
+inductive CateringSize where
+  | large
+  | extraLarge
+  | belowLargeThreshold
+  deriving DecidableEq
+
+def cateringSize (squareMetresNumerator : Nat) (squareMetresDenominator : Nat)
+    (_positiveDenominator : 0 < squareMetresDenominator) : CateringSize :=
+  if 3000 * squareMetresDenominator < squareMetresNumerator then .extraLarge
+  else if 500 * squareMetresDenominator < squareMetresNumerator then .large
+  else .belowLargeThreshold
+
+theorem threeThousandSquareMetresIsLarge (denominator : Nat)
+    (positive : 0 < denominator) :
+    cateringSize (3000 * denominator) denominator positive = .large := by
+  have overFiveHundred : 500 * denominator < 3000 * denominator :=
+    Nat.mul_lt_mul_of_pos_right (by decide) positive
+  simp [cateringSize, overFiveHundred]
+
+example : cateringSize 500 1 (by decide) = .belowLargeThreshold := by decide
+example : cateringSize 1001 2 (by decide) = .large := by decide
+example : cateringSize 6001 2 (by decide) = .extraLarge := by decide
+```
+
+</details>
+
+### [浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定](https://flk.npc.gov.cn/detail?id=ff8081817b39d2f9017b3e84764f0690)
+
+索引公布日 2021-07-30，施行日 2021-07-30。
+
+> 第八条　食品安全监督管理部门对食品小作坊、小餐饮店、小食杂店和食品摊贩进行登记，对食品小作坊、小餐饮店、小食杂店发放登记证，对食品摊贩发放登记卡。实施登记，发放登记证、登记卡，不得收取费用。
+
+[第 8 条 · 分类登记和登记收费 · 查看 Lean 形式化](浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分类登记和登记收费。主管部门对小作坊、小餐饮店和小食杂店发登记证，对食品摊贩发登记卡，登记和发放均不收费 -/
+inductive FoodOperator where
+  | workshop | restaurant | grocery | vendor
+  deriving DecidableEq
+
+inductive RegistrationDocument where
+  | certificate | card
+  deriving DecidableEq
+
+def registrationFor (operator : FoodOperator) : RegistrationDocument × Nat :=
+  match operator with
+  | .workshop | .restaurant | .grocery => (.certificate, 0)
+  | .vendor => (.card, 0)
+
+theorem vendorRegistrationIsFree :
+    registrationFor .vendor = (.card, 0) := rfl
+
+example : registrationFor .workshop = (.certificate, 0) := rfl
+example : registrationFor .vendor ≠ (.certificate, 0) := by decide
+example : registrationFor .restaurant ≠ (.certificate, 1) := by decide
+```
+
+</details>
+
+> 第二十六条　对就餐人数在五十人以下的单位食堂的食品安全管理，适用有关小餐饮店的规定，依法需要取得食品经营许可证的学校、托幼机构、养老机构的食堂除外。
+
+[第 26 条 · 单位食堂适用小餐饮店规定 · 查看 Lean 形式化](浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位食堂适用小餐饮店规定。就餐人数在五十人以下的单位食堂适用小餐饮店规定，但依法需要取得食品经营许可证的学校、托幼机构、养老机构食堂除外 -/
+inductive CanteenInstitution where
+  | school | childcare | eldercare | other
+  deriving DecidableEq
+
+def appliesSmallRestaurantRules (diners : Nat) (institution : CanteenInstitution)
+    (licenseRequired : Bool) : Bool :=
+  decide (diners ≤ 50) &&
+    !(licenseRequired && decide (institution ≠ .other))
+
+theorem licensedCanteenAtThreshold (institution : CanteenInstitution) :
+    appliesSmallRestaurantRules 50 institution true = true ↔ institution = .other := by
+  cases institution <;> decide
+
+example : appliesSmallRestaurantRules 50 .school false = true := rfl
+example : appliesSmallRestaurantRules 50 .childcare true = false := rfl
+example : appliesSmallRestaurantRules 51 .other false = false := rfl
+```
+
+</details>
+
+### [浙江省饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0652bf7721bfb)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第十一条　设区的市、县（市）的饮用水水源地，由设区的市、县（市）水行政主管部门会同发展改革、生态环境、自然资源、住房城乡建设、疾病预防控制、交通运输等部门进行科学论证，提出意见，经本级人民政府同意后报省水行政主管部门确定；跨行政区域的，由相关人民政府协商后提出意见，报省水行政主管部门确定；协商不成的，由省水行政主管部门会同同级发展改革、生态环境、自然资源、住房城乡建设、疾病预防控制、交通运输等部门提出意见，报省人民政府批准。
+
+[第 11 条 · 全条的意见报送及决定机关 · 查看 Lean 形式化](浙江省饮用水水源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条的意见报送及决定机关。区分本行政区域、跨区域协商成功及协商不成三种路径 -/
+inductive SourceConsultation where
+  | withinJurisdiction
+  | crossRegionAgreed
+  | crossRegionUnresolved
+  deriving DecidableEq
+
+inductive SourceDecisionRoute where
+  | localConsentThenProvincialWaterDetermination
+  | agreedOpinionThenProvincialWaterDetermination
+  | jointProvincialOpinionThenGovernmentApproval
+  deriving DecidableEq
+
+def sourceDecisionRoute : SourceConsultation → SourceDecisionRoute
+  | .withinJurisdiction => .localConsentThenProvincialWaterDetermination
+  | .crossRegionAgreed => .agreedOpinionThenProvincialWaterDetermination
+  | .crossRegionUnresolved => .jointProvincialOpinionThenGovernmentApproval
+
+theorem failedConsultationRequiresProvincialApproval (consultation : SourceConsultation) :
+    sourceDecisionRoute consultation = .jointProvincialOpinionThenGovernmentApproval ↔
+      consultation = .crossRegionUnresolved := by
+  cases consultation <;> simp [sourceDecisionRoute]
+
+example : sourceDecisionRoute .crossRegionAgreed =
+    .agreedOpinionThenProvincialWaterDetermination := rfl
+example : sourceDecisionRoute .withinJurisdiction ≠
+    .jointProvincialOpinionThenGovernmentApproval := by decide
+```
+
+</details>
+
+> 第十四条　开采地下水作为饮用水水源的，应当遵守国家和省有关地下水保护和开采的规定，防止水体污染、水源枯竭和地面沉降、地面塌陷等地质灾害的发生。除发生特别严重干旱或者供水安全事故需要应急用水外，禁止开采深层承压地下水。
+
+[第 14 条 · 深层承压地下水开采的禁止及例外 · 查看 Lean 形式化](浙江省饮用水水源保护条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 深层承压地下水开采的禁止及例外。禁令例外需同时具有应急用水需求和特别严重干旱或供水安全事故之一 -/
+def deepConfinedExtractionProhibited
+    (exceptionalDrought supplySafetyIncident emergencyWaterNeeded : Bool) : Bool :=
+  !((exceptionalDrought || supplySafetyIncident) && emergencyWaterNeeded)
+
+theorem emergencyNeedAloneDoesNotLiftBan (emergencyWaterNeeded : Bool) :
+    deepConfinedExtractionProhibited false false emergencyWaterNeeded = true := by
+  cases emergencyWaterNeeded <;> rfl
+
+example : deepConfinedExtractionProhibited true false false = true := rfl
+example : deepConfinedExtractionProhibited false true true = false := rfl
+```
+
+</details>
+
+### [浙江省高新技术促进条例](https://flk.npc.gov.cn/detail?id=ff8081817c92df1f017ca1b765d97ad4)
+
+索引公布日 2021-09-30，施行日 2021-09-30。
+
+> 第三条　本条例所称的高新技术，是指科技含量高，应用性强，具有创新性、先导性等特征，能促进现有产业改造提升或者转化为新兴产业的技术。
+> 本条例所称的高新技术企业，是指按照国家规定认定并取得高新技术企业证书的企业。
+> 本条例所称的高新技术产业，是指具有知识密集、技术密集、高成长性等特征，能对国民经济和社会可持续发展产生重要作用的产业。
+
+[第 3 条 · 第二款 · 查看 Lean 形式化](浙江省高新技术促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。依国家规定认定并取得高新技术企业证书的企业，属于条例所称高新技术企业。 -/
+def HighTechEnterprise (recognizedUnderNationalRules holdsCertificate : Prop) : Prop :=
+  recognizedUnderNationalRules ∧ holdsCertificate
+
+theorem highTechEnterprise_iff (recognizedUnderNationalRules holdsCertificate : Prop) :
+    HighTechEnterprise recognizedUnderNationalRules holdsCertificate ↔
+      recognizedUnderNationalRules ∧ holdsCertificate :=
+  Iff.rfl
+
+example : HighTechEnterprise True True := ⟨trivial, trivial⟩
+
+example : ¬ HighTechEnterprise True False := fun enterprise => enterprise.2
+```
+
+</details>
+
+> 第十六条　在高新技术研究开发、成果转化和产业化发展中有突出贡献的高新技术企业人员，可以破格申报相应的专业技术职务资格的评审。
+
+[第 16 条 · 全条 · 查看 Lean 形式化](浙江省高新技术促进条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。高新技术企业人员在所列高新技术活动中有突出贡献，可破格申报相应的专业技术职务资格评审。 -/
+def MayApplyExceptionally
+    (highTechEnterprisePersonnel outstandingContributionInListedActivities : Prop) : Prop :=
+  highTechEnterprisePersonnel ∧ outstandingContributionInListedActivities
+
+theorem mayApplyExceptionally_of_contribution
+    {highTechEnterprisePersonnel outstandingContributionInListedActivities : Prop}
+    (personnel : highTechEnterprisePersonnel)
+    (contribution : outstandingContributionInListedActivities) :
+    MayApplyExceptionally highTechEnterprisePersonnel outstandingContributionInListedActivities :=
+  ⟨personnel, contribution⟩
+
+example : MayApplyExceptionally True True :=
+  mayApplyExceptionally_of_contribution trivial trivial
+
+example : ¬ MayApplyExceptionally False True := fun eligibility => eligibility.1
+```
+
+</details>
+
+### [浙江省高质量发展建设共同富裕示范区促进条例](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905d96ae655474)
+
+索引公布日 2024-05-31，施行日 2024-07-01。
+
+> 第三十九条　示范区建设应当健全为民办实事长效机制，按照城乡一体、全民覆盖、均衡发展、普惠共享的要求，增强公共服务均衡性和可及性，促进公共服务优质共享。
+
+[第 39 条 · 为民办实事长效机制的公共服务要求 · 查看 Lean 形式化](浙江省高质量发展建设共同富裕示范区促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 为民办实事长效机制的公共服务要求。四项公共服务要求均须纳入机制 -/
+def publicServiceRequirements (urbanRuralIntegration universalCoverage balancedDevelopment inclusiveSharing : Bool) : Bool :=
+  urbanRuralIntegration && universalCoverage && balancedDevelopment && inclusiveSharing
+
+theorem publicServiceIncludesSharing (a b c d : Bool)
+    (h : publicServiceRequirements a b c d = true) : d = true := by
+  cases d <;> simp [publicServiceRequirements] at h ⊢
+
+example : publicServiceRequirements true true true true = true := by decide
+example : publicServiceRequirements true true true false = false := by decide
+```
+
+</details>
+
+> 第六十八条　示范区建设应当坚持全过程人民民主，健全吸纳民意、汇集民智工作机制，完善民主民意表达平台和载体，保障人民知情权、表达权、参与权、监督权。
+
+[第 68 条 · 人民民主权利保障 · 查看 Lean 形式化](浙江省高质量发展建设共同富裕示范区促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人民民主权利保障。四项权利均列入保障范围 -/
+def democraticRightsProtected (informed expression participation oversight : Bool) : Bool :=
+  informed && expression && participation && oversight
+
+theorem democraticRightsIncludeOversight (a b c d : Bool)
+    (h : democraticRightsProtected a b c d = true) : d = true := by
+  cases d <;> simp [democraticRightsProtected] at h ⊢
+
+example : democraticRightsProtected true true true true = true := by decide
+example : democraticRightsProtected true false true true = false := by decide
+```
+
+</details>
+
+### [温州市民间融资管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f51da33543)
+
+索引公布日 2013-11-22。
+
+> 第二十四条　具备相应风险识别和承担能力，且自有金融资产三十万元以上的自然人或者净资产一百万元以上的企业和其他组织，为定向债券融资和定向集合资金的合格投资者。
+
+[第 24 条 · 定向债券融资和定向集合资金的合格投资者 · 查看 Lean 形式化](温州市民间融资管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 定向债券融资和定向集合资金的合格投资者。风险识别和承担能力须同时具备，自然人的自有金融资产门槛为三十万元，企业及其他组织的净资产门槛为一百万元 -/
+inductive Investor where
+  | individual (ownedFinancialAssets : Nat)
+  | enterpriseOrOtherOrganization (netAssets : Nat)
+
+def qualifiedInvestor (riskRecognition riskBearing : Prop) (investor : Investor) : Prop :=
+  riskRecognition ∧ riskBearing ∧
+    match investor with
+    | .individual assets => 300000 ≤ assets
+    | .enterpriseOrOtherOrganization assets => 1000000 ≤ assets
+
+theorem individual_at_threshold_requires_both_capabilities (recognition bearing : Prop) :
+    qualifiedInvestor recognition bearing (.individual 300000) ↔ recognition ∧ bearing := by
+  simp [qualifiedInvestor]
+
+example : qualifiedInvestor True True (.enterpriseOrOtherOrganization 1000000) :=
+  ⟨True.intro, True.intro, by decide⟩
+
+example : ¬ qualifiedInvestor True True (.individual 299999) := by
+  intro qualified
+  exact (by decide : ¬ 300000 ≤ 299999) qualified.2.2
+```
+
+</details>
+
+> 第四十二条　违反本条例第二十条、第二十二条规定，企业不符合规定要求进行定向债券融资或者定向集合资金募集的，由地方金融管理部门处所募集资金百分之一以上百分之五以下罚款，对已募集的资金，可以责令清退。
+
+[第 42 条 · 企业违规募集的罚款幅度 · 查看 Lean 形式化](温州市民间融资管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业违规募集的罚款幅度。企业不符合第二十条、第二十二条规定要求进行相应募集的，罚款为所募集资金的百分之一以上、百分之五以下 -/
+def fineWithinRange (raised fine : Nat) : Prop :=
+  raised ≤ 100 * fine ∧ 100 * fine ≤ 5 * raised
+
+theorem fine_bounds_for_one_hundred (fine : Nat) :
+    fineWithinRange 100 fine ↔ 1 ≤ fine ∧ fine ≤ 5 := by
+  unfold fineWithinRange
+  omega
+
+example : fineWithinRange 100 5 := by
+  unfold fineWithinRange
+  decide
+
+example : ¬ fineWithinRange 100 6 := by
+  unfold fineWithinRange
+  decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -10763,7 +13066,7 @@ example : meetsQualityReviewDuties true true false true false = false := by deci
 | [中国（浙江）自由贸易试验区条例](原文/中国（浙江）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98341017fd9d926851050) | 72 | [7](中国（浙江）自由贸易试验区条例.lean#L11) · [第 10 条 · 分项义务](条文补录301.lean#L14) · [11](中国（浙江）自由贸易试验区条例.lean#L27) · [第 12 条 · 加强工作](条文补录1701.lean#L12) · [第 13 条 · 周期办理](条文补录1201.lean#L13) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 18 条 · 分句条件义务](条文补录601.lean#L14) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 25 条 · 健全或完善事项](条文补录1601.lean#L12) · [第 26 条 · 条件许可行为](条文补录901.lean#L12) · [第 28 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 29 条 · 鼓励事项](条文补录1501.lean#L26) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 32 条 · 推进职责核对](条文补录2801.lean#L13) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L38) · [第 34 条 · 制定文件](条文补录1601.lean#L51) · [第 35 条 · 会同办理](条文补录1201.lean#L26) · [第 36 条 · 支持事项](条文补录1501.lean#L40) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 42 条 · 支持事项](条文补录1501.lean#L54) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 48 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 53 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 54 条 · 推动职责核对](条文补录2801.lean#L26) · [第 56 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 57 条 · 主体许可行为](条文补录901.lean#L25) · [第 58 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 59 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 60 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 61 条 · 支持事项](条文补录1501.lean#L68) · [第 62 条 · 阶段义务](条文补录501.lean#L15) · [第 63 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 64 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 65 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 66 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 67 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 68 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 69 条 · 健全或完善事项](条文补录1601.lean#L103) · [第 70 条 · 健全或完善事项](条文补录1601.lean#L116) · [第 71 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 72 条 · 施行日](条文补录001.lean#L14) |
 | [义乌国际贸易综合改革试验区条例](原文/义乌国际贸易综合改革试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101709aa34c0a2b8e) | 37 | [第 4 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 7 条 · 依规办理核对](条文补录3801.lean#L12) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 19 条 · 可选办理方式](条文补录3101.lean#L12) · [第 21 条 · 支持事项](条文补录1501.lean#L82) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 23 条 · 主体许可行为](条文补录901.lean#L38) · [第 24 条 · 条件授权分支核对](条文补录3701.lean#L12) · [25](义乌国际贸易综合改革试验区条例.lean#L11) · [第 28 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 30 条 · 鼓励事项](条文补录1501.lean#L96) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L129) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 35 条 · 健全或完善事项](条文补录1601.lean#L142) · [36](义乌国际贸易综合改革试验区条例.lean#L31) · [第 37 条 · 施行日](条文补录001.lean#L27) |
 | [浙江省“千万工程”条例](原文/浙江省“千万工程”条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f1972dfc3209) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L37) · [第 4 条 · 义务](行为规范002.lean#L229) · [8](浙江省“千万工程”条例.lean#L11) · [第 9 条 · 义务](行为规范002.lean#L233) · [第 10 条 · 分句条件义务](条文补录601.lean#L27) · [第 11 条 · 义务](行为规范002.lean#L237) · [第 12 条 · 比例下限](条文补录101.lean#L13) · [第 13 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [14](浙江省“千万工程”条例.lean#L31) · [第 17 条 · 办理依据核对](条文补录3801.lean#L26) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 20 条 · 义务](行为规范002.lean#L241) · [第 21 条 · 义务](行为规范002.lean#L245) · [第 22 条 · 鼓励事项](条文补录1501.lean#L110) · [第 23 条 · 义务](行为规范002.lean#L249) · [第 24 条 · 义务](行为规范002.lean#L253) · [第 25 条 · 义务](行为规范002.lean#L257) · [第 26 条 · 义务](行为规范002.lean#L261) · [第 28 条 · 义务](行为规范002.lean#L265) · [第 29 条 · 义务](行为规范002.lean#L269) · [第 30 条 · 义务](行为规范002.lean#L273) · [第 31 条 · 数量下限](条文补录101.lean#L32) · [第 32 条 · 义务](行为规范002.lean#L277) · [第 33 条 · 各级职责](条文补录701.lean#L14) · [第 35 条 · 鼓励事项](条文补录1501.lean#L124) · [第 36 条 · 许可条件与方式](条文补录2101.lean#L12) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 39 条 · 各级职责](条文补录701.lean#L27) · [第 40 条 · 并列两项任务](条文补录1101.lean#L13) · [第 41 条 · 义务](行为规范002.lean#L281) · [第 42 条 · 并列三项任务](条文补录1101.lean#L26) · [第 43 条 · 县级以上职责](条文补录701.lean#L40) · [第 44 条 · 义务](行为规范002.lean#L285) · [第 46 条 · 义务](行为规范002.lean#L289) · [第 48 条 · 义务](行为规范002.lean#L293) · [第 49 条 · 鼓励事项](条文补录1501.lean#L138) · [第 50 条 · 义务](行为规范002.lean#L297) · [第 51 条 · 义务](行为规范002.lean#L301) · [第 53 条 · 并列两项任务](条文补录1101.lean#L39) · [第 54 条 · 并列两项任务](条文补录1101.lean#L52) · [第 55 条 · 义务](行为规范002.lean#L305) · [第 56 条 · 义务](行为规范002.lean#L309) · [第 58 条 · 施行日](条文补录001.lean#L40) |
-| [浙江省专利条例](原文/浙江省专利条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f65b5736b2) | 52 | [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 3 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 义务](行为规范002.lean#L316) · [第 6 条 · 义务](行为规范002.lean#L320) · [第 7 条 · 义务](行为规范002.lean#L324) · [第 8 条 · 义务](行为规范002.lean#L328) · [第 9 条 · 义务](行为规范002.lean#L332) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L152) · [第 13 条 · 义务](行为规范002.lean#L336) · [第 14 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 比例下限](条文补录101.lean#L44) · [第 17 条 · 可选办理方式](条文补录3101.lean#L40) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 19 条 · 当时授权分支核对](条文补录3701.lean#L26) · [第 20 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [22](浙江省专利条例.lean#L11) · [第 23 条 · 条件许可行为](条文补录901.lean#L51) · [第 24 条 · 分项义务](条文补录301.lean#L70) · [第 25 条 · 期限余量](数值规则.lean#L11) · [第 26 条 · 数量上限](条文补录101.lean#L59) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 30 条 · 义务](行为规范002.lean#L340) · [第 32 条 · 条件许可行为](条文补录901.lean#L64) · [第 33 条 · 分句条件义务](条文补录601.lean#L40) · [第 34 条 · 工作日数余量](条文补录001.lean#L53) · [第 35 条 · 分句条件禁止](条文补录601.lean#L53) · [第 36 条 · 义务](行为规范002.lean#L344) · [37](浙江省专利条例.lean#L31) · [第 38 条 · 义务](行为规范002.lean#L348) · [第 39 条 · 义务](行为规范002.lean#L352) · [第 40 条 · 义务](行为规范002.lean#L356) · [第 42 条 · 义务](行为规范002.lean#L360) · [第 43 条 · 义务](行为规范002.lean#L364) · [第 44 条 · 法律行政法规转致](条文补录1001.lean#L13) · [第 45 条 · 罚款上限](条文补录101.lean#L71) · [第 46 条 · 倍数罚款](条文补录101.lean#L83) · [第 47 条 · 罚款区间](条文补录001.lean#L68) · [第 48 条 · 倍数罚款](条文补录101.lean#L97) · [第 50 条 · 履职行为行政处分核对](条文补录3401.lean#L12) |
+| [浙江省专利条例](原文/浙江省专利条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f65b5736b2) | 52 | [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 3 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 义务](行为规范002.lean#L316) · [第 6 条 · 义务](行为规范002.lean#L320) · [第 7 条 · 义务](行为规范002.lean#L324) · [第 8 条 · 义务](行为规范002.lean#L328) · [第 9 条 · 义务](行为规范002.lean#L332) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L152) · [第 13 条 · 义务](行为规范002.lean#L336) · [第 14 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 比例下限](条文补录101.lean#L44) · [第 17 条 · 可选办理方式](条文补录3101.lean#L40) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 19 条 · 当时授权分支核对](条文补录3701.lean#L26) · [第 20 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [第 21 条 · 两条可选路径核对](条文补录5301.lean#L11) · [22](浙江省专利条例.lean#L11) · [第 23 条 · 条件许可行为](条文补录901.lean#L51) · [第 24 条 · 分项义务](条文补录301.lean#L70) · [第 25 条 · 期限余量](数值规则.lean#L11) · [第 26 条 · 数量上限](条文补录101.lean#L59) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 30 条 · 义务](行为规范002.lean#L340) · [第 32 条 · 条件许可行为](条文补录901.lean#L64) · [第 33 条 · 分句条件义务](条文补录601.lean#L40) · [第 34 条 · 工作日数余量](条文补录001.lean#L53) · [第 35 条 · 分句条件禁止](条文补录601.lean#L53) · [第 36 条 · 义务](行为规范002.lean#L344) · [37](浙江省专利条例.lean#L31) · [第 38 条 · 义务](行为规范002.lean#L348) · [第 39 条 · 义务](行为规范002.lean#L352) · [第 40 条 · 义务](行为规范002.lean#L356) · [第 42 条 · 义务](行为规范002.lean#L360) · [第 43 条 · 义务](行为规范002.lean#L364) · [第 44 条 · 法律行政法规转致](条文补录1001.lean#L13) · [第 45 条 · 罚款上限](条文补录101.lean#L71) · [第 46 条 · 倍数罚款](条文补录101.lean#L83) · [第 47 条 · 罚款区间](条文补录001.lean#L68) · [第 48 条 · 倍数罚款](条文补录101.lean#L97) · [第 50 条 · 履职行为行政处分核对](条文补录3401.lean#L12) |
 | [浙江省中医药条例](原文/浙江省中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92e0b4017ca1d191ef0574) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L91) · [第 3 条 · 加强工作](条文补录1701.lean#L38) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 6 条 · 义务](行为规范002.lean#L371) · [第 7 条 · 义务](行为规范002.lean#L375) · [第 8 条 · 义务](行为规范002.lean#L379) · [9](浙江省中医药条例.lean#L11) · [第 10 条 · 义务](行为规范002.lean#L383) · [第 11 条 · 义务](行为规范002.lean#L387) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 14 条 · 义务](行为规范002.lean#L391) · [第 15 条 · 健全或完善事项](条文补录1601.lean#L155) · [第 18 条 · 义务](行为规范002.lean#L395) · [第 19 条 · 义务](行为规范002.lean#L399) · [第 20 条 · 并列四项任务](条文补录1101.lean#L65) · [第 21 条 · 义务](行为规范002.lean#L403) · [第 23 条 · 标准规范核对](条文补录1401.lean#L13) · [第 24 条 · 义务](行为规范002.lean#L407) · [25](浙江省中医药条例.lean#L27) · [第 26 条 · 义务](行为规范002.lean#L411) · [第 27 条 · 义务](行为规范002.lean#L415) · [第 28 条 · 并列三项任务](条文补录1101.lean#L78) · [第 29 条 · 义务](行为规范002.lean#L419) · [第 31 条 · 义务](行为规范002.lean#L423) · [第 32 条 · 义务](行为规范002.lean#L427) · [第 33 条 · 县级以上职责](条文补录701.lean#L66) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 35 条 · 义务](行为规范002.lean#L431) · [第 36 条 · 义务](行为规范002.lean#L435) · [第 37 条 · 义务](行为规范002.lean#L439) · [第 38 条 · 义务](行为规范002.lean#L443) · [第 39 条 · 义务](行为规范002.lean#L447) · [第 40 条 · 义务](行为规范002.lean#L451) · [第 43 条 · 义务](行为规范002.lean#L455) · [第 45 条 · 法律行政法规转致](条文补录1001.lean#L26) · [第 46 条 · 罚款区间](数值规则.lean#L24) |
 | [浙江省义务教育条例](原文/浙江省义务教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92ddac017ca1c5f53d7867) | 52 | [第 2 条 · 地域和事项](条文补录301.lean#L107) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L16) · [第 7 条 · 义务](行为规范001.lean#L20) · [第 8 条 · 义务](行为规范001.lean#L24) · [第 9 条 · 年满周岁](条文补录101.lean#L111) · [第 10 条 · 两项禁止](条文补录601.lean#L66) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 16 条 · 义务](行为规范001.lean#L28) · [第 17 条 · 县级以上职责](条文补录701.lean#L105) · [第 18 条 · 义务](行为规范001.lean#L32) · [第 19 条 · 并列义务](条文补录401.lean#L28) · [第 21 条 · 义务](行为规范001.lean#L36) · [第 22 条 · 县级以上职责](条文补录701.lean#L118) · [第 23 条 · 义务](行为规范001.lean#L40) · [第 24 条 · 义务](行为规范001.lean#L44) · [第 25 条 · 义务](行为规范001.lean#L48) · [第 26 条 · 并列两项任务](条文补录1101.lean#L91) · [第 28 条 · 义务](行为规范001.lean#L52) · [第 29 条 · 义务](行为规范001.lean#L56) · [第 30 条 · 义务](行为规范001.lean#L60) · [第 32 条 · 分句条件义务](条文补录601.lean#L92) · [第 34 条 · 义务](行为规范001.lean#L64) · [第 35 条 · 义务](行为规范001.lean#L68) · [第 36 条 · 义务](行为规范001.lean#L72) · [第 37 条 · 义务](行为规范001.lean#L76) · [第 38 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 39 条 · 义务](行为规范001.lean#L80) · [第 40 条 · 义务](行为规范001.lean#L84) · [第 41 条 · 义务](行为规范001.lean#L88) · [第 42 条 · 县级以上职责](条文补录701.lean#L131) · [第 43 条 · 两项禁止](条文补录601.lean#L105) · [第 44 条 · 义务](行为规范001.lean#L92) · [第 45 条 · 法律行政法规转致](条文补录1001.lean#L39) · [46](浙江省义务教育条例.lean#L11) · [47](浙江省义务教育条例.lean#L27) · [第 48 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 49 条 · 列举情形择一核对](条文补录4201.lean#L25) |
 | [浙江省乌溪江环境保护若干规定](原文/浙江省乌溪江环境保护若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e23fd1d5b) | 14 | [2](浙江省乌溪江环境保护若干规定.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L51) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 主体许可行为](条文补录901.lean#L77) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L39) · [9](浙江省乌溪江环境保护若干规定.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L99) · [第 12 条 · 并列行为核对](条文补录2301.lean#L12) |
@@ -10772,8 +13075,8 @@ example : meetsQualityReviewDuties true true false true false = false := by deci
 | [浙江省交通建设工程质量和安全生产管理条例](原文/浙江省交通建设工程质量和安全生产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017688904ab2157e) | 41 | [第 3 条 · 义务](行为规范002.lean#L608) · [第 4 条 · 县级以上职责](条文补录701.lean#L170) · [第 5 条 · 义务](行为规范002.lean#L612) · [第 6 条 · 规定要求核对](条文补录1401.lean#L26) · [第 7 条 · 分句条件义务](条文补录601.lean#L118) · [第 8 条 · 条件许可行为](条文补录901.lean#L129) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 11 条 · 条件义务](条文补录401.lean#L41) · [第 12 条 · 义务](行为规范002.lean#L616) · [第 13 条 · 两项禁止](条文补录601.lean#L131) · [第 14 条 · 并列行为核对](条文补录2301.lean#L26) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 17 条 · 条件义务](条文补录401.lean#L54) · [第 18 条 · 逐项分工核对](条文补录4301.lean#L12) · [第 19 条 · 分句条件义务](条文补录601.lean#L144) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L78) · [23](浙江省交通建设工程质量和安全生产管理条例.lean#L11) · [第 24 条 · 签署事项核对](条文补录3001.lean#L25) · [第 26 条 · 制定编制主体](条文补录2201.lean#L12) · [第 27 条 · 义务](行为规范002.lean#L620) · [第 28 条 · 主体权利行使](条文补录901.lean#L142) · [第 30 条 · 义务](行为规范002.lean#L624) · [第 31 条 · 分句条件义务](条文补录601.lean#L157) · [第 32 条 · 责任转致核对](条文补录3301.lean#L12) · [第 33 条 · 罚款区间](条文补录001.lean#L111) · [第 34 条 · 罚款区间](数值规则.lean#L51) · [第 35 条 · 罚款区间](条文补录001.lean#L135) · [36](浙江省交通建设工程质量和安全生产管理条例.lean#L31) · [第 37 条 · 任一情形](条文补录001.lean#L153) · [第 40 条 · 制定编制主体](条文补录2201.lean#L25) |
 | [浙江省产品质量监督条例](原文/浙江省产品质量监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612863cc7622ce) | 44 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 职责分工事项](条文补录801.lean#L71) · [第 4 条 · 县级以上职责](条文补录701.lean#L183) · [第 5 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 7 条 · 明示途径核对](条文补录2701.lean#L12) · [第 12 条 · 未办手续禁止分支](条文补录3501.lean#L27) · [第 13 条 · 条件禁止](条文补录401.lean#L67) · [14](浙江省产品质量监督条例.lean#L11) · [第 15 条 · 分句条件义务](条文补录601.lean#L170) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 21 条 · 期限余量](数值规则.lean#L64) · [第 22 条 · 数量上限](条文补录101.lean#L177) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 24 条 · 条件义务](条文补录401.lean#L80) · [第 25 条 · 义务与禁止](条文补录601.lean#L196) · [32](浙江省产品质量监督条例.lean#L27) · [第 37 条 · 罚款区间](条文补录001.lean#L170) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L52) |
 | [浙江省人口与计划生育条例](原文/浙江省人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017da3a2c55f2bc3) | 36 | [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 并列两项任务](条文补录1101.lean#L130) · [第 6 条 · 义务](行为规范001.lean#L106) · [第 7 条 · 义务](行为规范001.lean#L110) · [第 8 条 · 义务](行为规范001.lean#L114) · [第 9 条 · 职责分工事项](条文补录801.lean#L101) · [第 10 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 12 条 · 义务](行为规范001.lean#L118) · [第 13 条 · 可选办理方式](条文补录3101.lean#L82) · [第 14 条 · 义务](行为规范001.lean#L122) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 18 条 · 义务](行为规范001.lean#L126) · [第 19 条 · 义务](行为规范001.lean#L130) · [第 20 条 · 义务](行为规范001.lean#L134) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 23 条 · 义务](行为规范001.lean#L138) · [第 24 条 · 义务](行为规范001.lean#L142) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [27](浙江省人口与计划生育条例.lean#L11) · [第 28 条 · 年满周岁](条文补录101.lean#L190) · [29](浙江省人口与计划生育条例.lean#L30) · [第 30 条 · 条件义务](条文补录401.lean#L93) · [第 31 条 · 义务](行为规范001.lean#L146) · [第 32 条 · 主体许可行为](条文补录901.lean#L155) · [第 34 条 · 处罚转致核对](条文补录3301.lean#L26) |
-| [浙江省人民代表大会代表建议、批评和意见办理的规定](原文/浙江省人民代表大会代表建议、批评和意见办理的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c6c5fdc965289) | 44 | [第 5 条 · 义务](行为规范002.lean#L631) · [第 6 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 7 条 · 义务](行为规范002.lean#L635) · [第 8 条 · 禁止](行为规范002.lean#L639) · [第 9 条 · 义务](行为规范002.lean#L643) · [第 12 条 · 过半数](条文补录101.lean#L204) · [13](浙江省人民代表大会代表建议、批评和意见办理的规定.lean#L11) · [第 14 条 · 办理管理主体](条文补录2201.lean#L38) · [第 15 条 · 可选申请及提议](条文补录3101.lean#L96) · [第 16 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 17 条 · 义务](行为规范002.lean#L647) · [第 19 条 · 工作日数余量](条文补录001.lean#L183) · [20](浙江省人民代表大会代表建议、批评和意见办理的规定.lean#L26) · [第 21 条 · 工作日数余量](条文补录001.lean#L197) · [第 22 条 · 义务](行为规范002.lean#L651) · [第 23 条 · 义务](行为规范002.lean#L655) · [第 24 条 · 阶段义务](条文补录501.lean#L41) · [第 25 条 · 可选办理方式](条文补录3101.lean#L110) · [第 26 条 · 义务](行为规范002.lean#L659) · [第 27 条 · 义务](行为规范002.lean#L663) · [第 28 条 · 分句条件义务](条文补录601.lean#L209) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 30 条 · 通知告知要求](条文补录2401.lean#L11) · [第 31 条 · 期限余量](数值规则.lean#L78) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 33 条 · 报告报送要求](条文补录2401.lean#L24) · [第 34 条 · 义务](行为规范002.lean#L667) · [第 36 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 37 条 · 及时办理](条文补录1201.lean#L169) · [第 38 条 · 制定文件](条文补录1601.lean#L207) · [第 39 条 · 阶段义务](条文补录501.lean#L54) · [第 40 条 · 义务](行为规范002.lean#L671) · [第 42 条 · 公示公开要求](条文补录2401.lean#L37) · [第 44 条 · 施行日](条文补录001.lean#L212) |
-| [浙江省人民代表大会代表议案处理办法](原文/浙江省人民代表大会代表议案处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdf31a3f09) | 22 | [第 3 条 · 并列三项任务](条文补录1101.lean#L143) · [第 4 条 · 全部条件](条文补录001.lean#L225) · [7](浙江省人民代表大会代表议案处理办法.lean#L11) · [第 9 条 · 义务](行为规范002.lean#L678) · [第 11 条 · 明示途径核对](条文补录2701.lean#L25) · [第 14 条 · 文件送达要求](条文补录2401.lean#L50) · [15](浙江省人民代表大会代表议案处理办法.lean#L29) · [第 16 条 · 组织职责核对](条文补录2801.lean#L117) · [第 17 条 · 数量上限](条文补录101.lean#L219) · [第 18 条 · 条件许可行为](条文补录901.lean#L168) · [第 19 条 · 义务](行为规范002.lean#L682) · [第 20 条 · 文件送达要求](条文补录2401.lean#L63) · [第 21 条 · 分句条件义务](条文补录601.lean#L235) |
+| [浙江省人民代表大会代表建议、批评和意见办理的规定](原文/浙江省人民代表大会代表建议、批评和意见办理的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c6c5fdc965289) | 44 | [第 5 条 · 义务](行为规范002.lean#L631) · [第 6 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 7 条 · 义务](行为规范002.lean#L635) · [第 8 条 · 禁止](行为规范002.lean#L639) · [第 9 条 · 义务](行为规范002.lean#L643) · [第 12 条 · 过半数](条文补录101.lean#L204) · [13](浙江省人民代表大会代表建议、批评和意见办理的规定.lean#L11) · [第 14 条 · 办理管理主体](条文补录2201.lean#L38) · [第 15 条 · 可选申请及提议](条文补录3101.lean#L96) · [第 16 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 17 条 · 义务](行为规范002.lean#L647) · [第 19 条 · 工作日数余量](条文补录001.lean#L183) · [20](浙江省人民代表大会代表建议、批评和意见办理的规定.lean#L26) · [第 21 条 · 工作日数余量](条文补录001.lean#L197) · [第 22 条 · 义务](行为规范002.lean#L651) · [第 23 条 · 义务](行为规范002.lean#L655) · [第 24 条 · 阶段义务](条文补录501.lean#L41) · [第 25 条 · 可选办理方式](条文补录3101.lean#L110) · [第 26 条 · 义务](行为规范002.lean#L659) · [第 27 条 · 义务](行为规范002.lean#L663) · [第 28 条 · 分句条件义务](条文补录601.lean#L209) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 30 条 · 通知告知要求](条文补录2401.lean#L11) · [第 31 条 · 期限余量](数值规则.lean#L78) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 33 条 · 报告报送要求](条文补录2401.lean#L24) · [第 34 条 · 义务](行为规范002.lean#L667) · [第 35 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 36 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 37 条 · 及时办理](条文补录1201.lean#L169) · [第 38 条 · 制定文件](条文补录1601.lean#L207) · [第 39 条 · 阶段义务](条文补录501.lean#L54) · [第 40 条 · 义务](行为规范002.lean#L671) · [第 42 条 · 公示公开要求](条文补录2401.lean#L37) · [第 44 条 · 施行日](条文补录001.lean#L212) |
+| [浙江省人民代表大会代表议案处理办法](原文/浙江省人民代表大会代表议案处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdf31a3f09) | 22 | [第 3 条 · 并列三项任务](条文补录1101.lean#L143) · [第 4 条 · 全部条件](条文补录001.lean#L225) · [7](浙江省人民代表大会代表议案处理办法.lean#L11) · [第 9 条 · 义务](行为规范002.lean#L678) · [第 11 条 · 明示途径核对](条文补录2701.lean#L25) · [第 12 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 13 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 14 条 · 文件送达要求](条文补录2401.lean#L50) · [15](浙江省人民代表大会代表议案处理办法.lean#L29) · [第 16 条 · 组织职责核对](条文补录2801.lean#L117) · [第 17 条 · 数量上限](条文补录101.lean#L219) · [第 18 条 · 条件许可行为](条文补录901.lean#L168) · [第 19 条 · 义务](行为规范002.lean#L682) · [第 20 条 · 文件送达要求](条文补录2401.lean#L63) · [第 21 条 · 分句条件义务](条文补录601.lean#L235) |
 | [浙江省人民代表大会常务委员会任免国家机关工作人员条例](原文/浙江省人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a025ee2313740) | 31 | [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [6](浙江省人民代表大会常务委员会任免国家机关工作人员条例.lean#L11) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 10 条 · 书面方式](条文补录1201.lean#L182) · [第 11 条 · 阶段义务](条文补录501.lean#L67) · [第 12 条 · 并列行为核对](条文补录2301.lean#L40) · [第 13 条 · 决定审批主体](条文补录2201.lean#L51) · [第 14 条 · 文书及材料核对](条文补录3001.lean#L38) · [15](浙江省人民代表大会常务委员会任免国家机关工作人员条例.lean#L28) · [第 17 条 · 条件义务](条文补录401.lean#L106) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 19 条 · 决定审批主体](条文补录2201.lean#L64) · [第 22 条 · 并列两项任务](条文补录1101.lean#L156) · [第 24 条 · 可选办理方式](条文补录3101.lean#L124) · [25](浙江省人民代表大会常务委员会任免国家机关工作人员条例.lean#L44) · [第 29 条 · 条件义务](条文补录401.lean#L119) |
 | [浙江省人民代表大会常务委员会关于政府规章设定罚款限额的规定](原文/浙江省人民代表大会常务委员会关于政府规章设定罚款限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92df1f017ca1c03f327b2a) | 5 | [3](浙江省人民代表大会常务委员会关于政府规章设定罚款限额的规定.lean#L11) · [4](浙江省人民代表大会常务委员会关于政府规章设定罚款限额的规定.lean#L38) |
 | [浙江省人民代表大会常务委员会议事规则](原文/浙江省人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017684324215038b) | 47 | [第 3 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 4 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 5 条 · 过半数](条文补录101.lean#L230) · [第 6 条 · 决定审批主体](条文补录2201.lean#L77) · [第 7 条 · 直接负责事项](条文补录801.lean#L116) · [第 9 条 · 按时办理](条文补录1201.lean#L195) · [第 12 条 · 可选组织及规划](条文补录3101.lean#L138) · [13](浙江省人民代表大会常务委员会议事规则.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L153) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 17 条 · 分句条件义务](条文补录601.lean#L248) · [第 19 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L12) · [第 24 条 · 决定审批主体](条文补录2201.lean#L90) · [第 25 条 · 可选办理方式](条文补录3101.lean#L152) · [第 27 条 · 主体许可行为](条文补录901.lean#L181) · [第 28 条 · 条件许可行为](条文补录901.lean#L194) · [第 29 条 · 条件许可行为](条文补录901.lean#L207) · [第 30 条 · 可选决策程序](条文补录3101.lean#L166) · [第 31 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 32 条 · 条件许可行为](条文补录901.lean#L220) · [33](浙江省人民代表大会常务委员会议事规则.lean#L27) · [第 34 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 36 条 · 分句条件义务](条文补录601.lean#L261) · [第 37 条 · 阶段义务](条文补录501.lean#L80) · [第 38 条 · 条件许可行为](条文补录901.lean#L233) · [第 40 条 · 可选组织及规划](条文补录3101.lean#L180) · [第 41 条 · 主体许可行为](条文补录901.lean#L246) · [第 42 条 · 及时办理](条文补录1201.lean#L208) · [第 43 条 · 决定审批主体](条文补录2201.lean#L103) · [第 45 条 · 过半数](条文补录101.lean#L243) · [第 46 条 · 及时办理](条文补录1201.lean#L221) |
@@ -10809,14 +13112,14 @@ example : meetsQualityReviewDuties true true false true false = false := by deci
 | [浙江省华侨权益保护条例](原文/浙江省华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166af4753bd0887) | 35 | [第 3 条 · 原则适用核对](条文补录3801.lean#L138) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L867) · [第 5 条 · 义务](行为规范003.lean#L515) · [第 7 条 · 主体许可行为](条文补录901.lean#L662) · [第 8 条 · 条件授权分支核对](条文补录3701.lean#L180) · [第 9 条 · 可选议事与提交程序](条文补录3101.lean#L320) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L881) · [14](浙江省华侨权益保护条例.lean#L11) · [第 16 条 · 支持事项](条文补录1501.lean#L432) · [17](浙江省华侨权益保护条例.lean#L31) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L207) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L415) · [第 21 条 · 可选议事与提交程序](条文补录3101.lean#L334) · [第 22 条 · 阶段禁止](条文补录501.lean#L249) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L428) · [第 24 条 · 条件许可行为](条文补录901.lean#L675) · [第 26 条 · 并列依据核对](条文补录2301.lean#L166) · [第 27 条 · 可选议事与提交程序](条文补录3101.lean#L348) · [第 28 条 · 普遍禁止](条文补录701.lean#L638) · [第 29 条 · 可选申请及提议](条文补录3101.lean#L362) · [第 31 条 · 可选办理方式](条文补录3101.lean#L376) · [第 32 条 · 期限余量](数值规则.lean#L357) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L68) · [第 35 条 · 施行日](条文补录001.lean#L1215) |
 | [浙江省南麂列岛国家级海洋自然保护区管理条例](原文/浙江省南麂列岛国家级海洋自然保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288ff30a4690) | 24 | [2](浙江省南麂列岛国家级海洋自然保护区管理条例.lean#L11) · [第 3 条 · 并列义务](条文补录401.lean#L782) · [第 4 条 · 直接负责事项](条文补录801.lean#L326) · [5](浙江省南麂列岛国家级海洋自然保护区管理条例.lean#L31) · [第 7 条 · 组织实施主体](条文补录2201.lean#L311) · [第 8 条 · 条件义务](条文补录401.lean#L795) · [第 9 条 · 擅自行为限制](条文补录1301.lean#L221) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 13 条 · 登记备案要求](条文补录2401.lean#L180) · [第 14 条 · 义务](行为规范003.lean#L522) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L612) · [第 16 条 · 义务](行为规范003.lean#L526) · [第 17 条 · 分句条件义务](条文补录601.lean#L625) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 19 条 · 办理管理主体](条文补录2201.lean#L324) · [第 20 条 · 任一情形](条文补录001.lean#L1228) · [第 21 条 · 法律行政法规转致](条文补录1001.lean#L338) · [第 22 条 · 罚款区间](数值规则.lean#L373) · [第 23 条 · 罚款区间](条文补录001.lean#L1244) |
 | [浙江省历史文化名城名镇名村保护条例](原文/浙江省历史文化名城名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529d13df40126) | 52 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 5 条 · 县级以上职责](条文补录701.lean#L651) · [第 7 条 · 义务](行为规范003.lean#L533) · [第 8 条 · 各级职责](条文补录701.lean#L664) · [10](浙江省历史文化名城名镇名村保护条例.lean#L11) · [第 12 条 · 列举条件择一核对](条文补录4201.lean#L95) · [第 13 条 · 报告报送要求](条文补录2401.lean#L193) · [第 15 条 · 会同办理](条文补录1201.lean#L533) · [第 16 条 · 日数余量](条文补录001.lean#L1257) · [第 17 条 · 清单义务适用](条文补录2001.lean#L139) · [第 19 条 · 数量下限](条文补录101.lean#L667) · [第 20 条 · 阶段义务](条文补录501.lean#L262) · [第 21 条 · 义务](行为规范003.lean#L537) · [第 22 条 · 期限余量](数值规则.lean#L386) · [27](浙江省历史文化名城名镇名村保护条例.lean#L37) · [第 28 条 · 事前履责分支核对](条文补录3701.lean#L194) · [第 29 条 · 数量下限](条文补录101.lean#L680) · [第 30 条 · 条件义务](条文补录401.lean#L808) · [第 33 条 · 义务](行为规范003.lean#L541) · [第 34 条 · 并列行为核对](条文补录2301.lean#L180) · [第 36 条 · 会同办理](条文补录1201.lean#L546) · [第 39 条 · 鼓励事项](条文补录1501.lean#L446) · [第 41 条 · 条件义务](条文补录401.lean#L821) · [第 42 条 · 周期办理](条文补录1201.lean#L559) · [第 43 条 · 阶段义务](条文补录501.lean#L275) · [第 45 条 · 法律行政法规转致](条文补录1001.lean#L351) · [第 46 条 · 罚款区间](条文补录001.lean#L1271) · [第 47 条 · 罚款区间](条文补录001.lean#L1288) · [第 48 条 · 列举情形择一核对](条文补录4201.lean#L109) · [第 50 条 · 任一情形](条文补录001.lean#L1301) |
-| [浙江省县、乡两级人民代表大会代表选举实施细则](原文/浙江省县、乡两级人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fc8a0b9a48e5) | 62 | [第 8 条 · 条件许可行为](条文补录901.lean#L688) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L895) · [第 11 条 · 条件许可行为](条文补录901.lean#L701) · [第 12 条 · 条件义务](条文补录401.lean#L834) · [第 13 条 · 分项义务](条文补录301.lean#L658) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L638) · [第 15 条 · 数量上限](条文补录101.lean#L692) · [第 16 条 · 决定审批主体](条文补录2201.lean#L337) · [第 17 条 · 期限余量](数值规则.lean#L400) · [20](浙江省县、乡两级人民代表大会代表选举实施细则.lean#L11) · [第 22 条 · 条件授权分支核对](条文补录3701.lean#L208) · [第 25 条 · 年满周岁](条文补录101.lean#L706) · [29](浙江省县、乡两级人民代表大会代表选举实施细则.lean#L32) · [第 33 条 · 日数余量](条文补录001.lean#L1318) · [第 34 条 · 条件义务](条文补录401.lean#L847) · [第 35 条 · 义务与禁止](条文补录601.lean#L651) · [第 36 条 · 公告发布主体](条文补录2201.lean#L350) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 39 条 · 普遍禁止](条文补录701.lean#L677) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L441) · [第 41 条 · 分句条件义务](条文补录601.lean#L664) · [第 43 条 · 数量上限](条文补录101.lean#L717) · [第 46 条 · 普遍禁止](条文补录701.lean#L690) · [第 47 条 · 立即办理](条文补录1201.lean#L572) · [第 48 条 · 过半数](条文补录101.lean#L732) · [第 51 条 · 条件义务](条文补录401.lean#L860) · [第 53 条 · 禁止](行为规范003.lean#L548) · [第 54 条 · 行使条件与完整事项](条文补录2101.lean#L454) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L116) · [第 56 条 · 过半数](条文补录101.lean#L747) · [第 57 条 · 条件义务](条文补录401.lean#L873) · [第 59 条 · 数量下限](条文补录101.lean#L761) · [第 61 条 · 及时办理](条文补录1201.lean#L585) |
+| [浙江省县、乡两级人民代表大会代表选举实施细则](原文/浙江省县、乡两级人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fc8a0b9a48e5) | 62 | [第 8 条 · 条件许可行为](条文补录901.lean#L688) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L895) · [第 11 条 · 条件许可行为](条文补录901.lean#L701) · [第 12 条 · 条件义务](条文补录401.lean#L834) · [第 13 条 · 分项义务](条文补录301.lean#L658) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L638) · [第 15 条 · 数量上限](条文补录101.lean#L692) · [第 16 条 · 决定审批主体](条文补录2201.lean#L337) · [第 17 条 · 期限余量](数值规则.lean#L400) · [20](浙江省县、乡两级人民代表大会代表选举实施细则.lean#L11) · [第 22 条 · 条件授权分支核对](条文补录3701.lean#L208) · [第 25 条 · 年满周岁](条文补录101.lean#L706) · [29](浙江省县、乡两级人民代表大会代表选举实施细则.lean#L32) · [第 33 条 · 日数余量](条文补录001.lean#L1318) · [第 34 条 · 条件义务](条文补录401.lean#L847) · [第 35 条 · 义务与禁止](条文补录601.lean#L651) · [第 36 条 · 公告发布主体](条文补录2201.lean#L350) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 39 条 · 普遍禁止](条文补录701.lean#L677) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L441) · [第 41 条 · 分句条件义务](条文补录601.lean#L664) · [第 43 条 · 数量上限](条文补录101.lean#L717) · [第 46 条 · 普遍禁止](条文补录701.lean#L690) · [第 47 条 · 立即办理](条文补录1201.lean#L572) · [第 48 条 · 过半数](条文补录101.lean#L732) · [第 50 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 51 条 · 条件义务](条文补录401.lean#L860) · [第 53 条 · 禁止](行为规范003.lean#L548) · [第 54 条 · 行使条件与完整事项](条文补录2101.lean#L454) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L116) · [第 56 条 · 过半数](条文补录101.lean#L747) · [第 57 条 · 条件义务](条文补录401.lean#L873) · [第 59 条 · 数量下限](条文补录101.lean#L761) · [第 61 条 · 及时办理](条文补录1201.lean#L585) |
 | [浙江省县级以上人民政府行政执法监督条例](原文/浙江省县级以上人民政府行政执法监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183e4c289630eca) | 25 | [2](浙江省县级以上人民政府行政执法监督条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L341) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L207) · [第 7 条 · 义务](行为规范003.lean#L555) · [第 8 条 · 义务](行为规范003.lean#L559) · [9](浙江省县级以上人民政府行政执法监督条例.lean#L50) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L677) · [第 11 条 · 义务](行为规范003.lean#L563) · [第 12 条 · 义务](行为规范003.lean#L567) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L690) · [第 14 条 · 义务](行为规范003.lean#L571) · [第 15 条 · 如实提供](条文补录1201.lean#L598) · [第 17 条 · 日数余量](条文补录001.lean#L1332) · [第 18 条 · 期限余量](数值规则.lean#L414) · [第 19 条 · 义务](行为规范003.lean#L575) · [第 20 条 · 任一情形](条文补录001.lean#L1346) · [第 21 条 · 任一情形](条文补录001.lean#L1368) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L220) |
 | [浙江省反不正当竞争条例](原文/浙江省反不正当竞争条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182258144018267e95c7d5538) | 32 | [第 3 条 · 许可条件与完整事项](条文补录2101.lean#L467) · [第 4 条 · 县级以上职责](条文补录701.lean#L703) · [第 5 条 · 义务](行为规范003.lean#L582) · [第 6 条 · 义务](行为规范003.lean#L586) · [第 7 条 · 加强工作](条文补录1701.lean#L129) · [第 8 条 · 义务](行为规范003.lean#L590) · [第 10 条 · 普遍禁止](条文补录701.lean#L716) · [11](浙江省反不正当竞争条例.lean#L11) · [第 12 条 · 任一情形](条文补录001.lean#L1385) · [13](浙江省反不正当竞争条例.lean#L48) · [第 18 条 · 义务](行为规范003.lean#L594) · [第 19 条 · 义务](行为规范003.lean#L598) · [第 21 条 · 规定要求核对](条文补录1401.lean#L221) · [第 22 条 · 如实提供](条文补录1201.lean#L611) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 24 条 · 条件义务](条文补录401.lean#L886) · [第 25 条 · 法律行政法规转致](条文补录1001.lean#L364) · [第 27 条 · 罚款区间](条文补录001.lean#L1404) · [第 28 条 · 罚款区间](数值规则.lean#L428) · [第 29 条 · 罚款区间](条文补录001.lean#L1418) · [第 30 条 · 罚款区间](条文补录001.lean#L1431) · [第 31 条 · 任一情形](条文补录001.lean#L1444) |
 | [浙江省反走私综合治理规定](原文/浙江省反走私综合治理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016cd0c810ef1363) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L683) · [第 3 条 · 义务](行为规范003.lean#L605) · [第 4 条 · 义务](行为规范003.lean#L609) · [第 7 条 · 义务](行为规范003.lean#L613) · [第 8 条 · 数量下限](条文补录101.lean#L774) · [第 9 条 · 工作日数余量](条文补录001.lean#L1463) · [10](浙江省反走私综合治理规定.lean#L11) · [第 14 条 · 条件义务](条文补录401.lean#L899) · [第 17 条 · 罚款区间](数值规则.lean#L441) · [18](浙江省反走私综合治理规定.lean#L36) · [第 19 条 · 任一情形](条文补录001.lean#L1478) · [第 20 条 · 施行日](条文补录001.lean#L1496) |
 | [浙江省发展规划条例](原文/浙江省发展规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dcda7c9e928fd) | 45 | [第 2 条 · 地域和事项](条文补录301.lean#L699) · [第 5 条 · 义务](行为规范003.lean#L620) · [第 6 条 · 义务](行为规范003.lean#L624) · [第 7 条 · 制定编制主体](条文补录2201.lean#L363) · [第 9 条 · 义务](行为规范003.lean#L628) · [第 10 条 · 明确事项核对](条文补录3001.lean#L129) · [13](浙江省发展规划条例.lean#L11) · [第 14 条 · 分句条件禁止](条文补录601.lean#L703) · [第 15 条 · 明确事项核对](条文补录3001.lean#L142) · [第 16 条 · 征求职责核对](条文补录2801.lean#L273) · [第 17 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 18 条 · 健全或完善事项](条文补录1601.lean#L389) · [第 19 条 · 阶段义务](条文补录501.lean#L288) · [第 20 条 · 义务](行为规范003.lean#L632) · [第 21 条 · 另有规定转致核对](条文补录3301.lean#L82) · [第 22 条 · 阶段义务](条文补录501.lean#L301) · [第 23 条 · 期限余量](数值规则.lean#L455) · [第 24 条 · 分项义务](条文补录301.lean#L716) · [第 26 条 · 义务](行为规范003.lean#L636) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 29 条 · 直接负责事项](条文补录801.lean#L356) · [第 30 条 · 义务](行为规范003.lean#L640) · [第 31 条 · 义务](行为规范003.lean#L644) · [第 32 条 · 规划方案核对](条文补录1401.lean#L234) · [第 33 条 · 组织实施主体](条文补录2201.lean#L376) · [第 34 条 · 义务](行为规范003.lean#L648) · [第 35 条 · 条件下的两项义务](条文补录601.lean#L716) · [第 37 条 · 组织职责核对](条文补录2801.lean#L286) · [第 38 条 · 登记备案要求](条文补录2401.lean#L206) · [第 39 条 · 逐年办理](条文补录1201.lean#L624) · [第 40 条 · 义务](行为规范003.lean#L652) · [第 41 条 · 职责分工事项](条文补录801.lean#L371) · [43](浙江省发展规划条例.lean#L33) · [第 45 条 · 施行日](条文补录001.lean#L1509) |
 | [浙江省可再生能源开发利用促进条例](原文/浙江省可再生能源开发利用促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d8ae41e01d10) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L733) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 4 条 · 义务](行为规范003.lean#L659) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L729) · [第 6 条 · 义务](行为规范003.lean#L663) · [7](浙江省可再生能源开发利用促进条例.lean#L11) · [第 9 条 · 县级以上职责](条文补录701.lean#L742) · [第 10 条 · 阶段禁止](条文补录501.lean#L314) · [第 17 条 · 义务](行为规范003.lean#L667) · [第 18 条 · 义务](行为规范003.lean#L671) · [第 19 条 · 义务](行为规范003.lean#L675) · [第 20 条 · 义务](行为规范003.lean#L679) · [第 21 条 · 义务](行为规范003.lean#L683) · [第 22 条 · 鼓励事项](条文补录1501.lean#L460) · [第 23 条 · 义务](行为规范003.lean#L687) · [第 24 条 · 义务](行为规范003.lean#L691) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 26 条 · 鼓励事项](条文补录1501.lean#L474) · [31](浙江省可再生能源开发利用促进条例.lean#L29) · [第 32 条 · 条件许可行为](条文补录901.lean#L714) · [第 33 条 · 条件许可行为](条文补录901.lean#L727) · [第 34 条 · 条件义务](条文补录401.lean#L912) · [第 36 条 · 根据实际情况办理](条文补录1801.lean#L233) · [第 37 条 · 两类引用要求核对](条文补录5201.lean#L222) · [第 38 条 · 法律行政法规转致](条文补录1001.lean#L377) · [第 39 条 · 任一情形](条文补录001.lean#L1522) |
-| [浙江省台湾同胞投资保障条例](原文/浙江省台湾同胞投资保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d9abfa3a1f7e) | 30 | [第 2 条 · 条件授权分支核对](条文补录3701.lean#L236) · [第 3 条 · 义务](行为规范003.lean#L698) · [第 6 条 · 许可条件与依据](条文补录2101.lean#L480) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L909) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L923) · [第 9 条 · 政策表述与资格](条文补录1901.lean#L937) · [第 10 条 · 鼓励事项](条文补录1501.lean#L488) · [12](浙江省台湾同胞投资保障条例.lean#L11) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L951) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L965) · [第 15 条 · 义务](行为规范003.lean#L702) · [第 16 条 · 支持事项](条文补录1501.lean#L502) · [第 17 条 · 鼓励事项](条文补录1501.lean#L516) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L168) · [19](浙江省台湾同胞投资保障条例.lean#L29) · [第 20 条 · 分句条件义务](条文补录601.lean#L729) · [第 22 条 · 县级以上职责](条文补录701.lean#L755) · [第 23 条 · 可选办理方式](条文补录3101.lean#L390) · [第 24 条 · 条件许可行为](条文补录901.lean#L740) · [第 25 条 · 公示公开要求](条文补录2401.lean#L219) · [第 26 条 · 期限余量](数值规则.lean#L469) · [第 27 条 · 可选办理方式](条文补录3101.lean#L404) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L493) · [第 29 条 · 列举情形择一核对](条文补录4201.lean#L123) |
-| [浙江省司法鉴定管理条例](原文/浙江省司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f53a1c3563) | 52 | [第 5 条 · 统筹职责核对](条文补录2801.lean#L299) · [第 6 条 · 并列原则核对](条文补录1401.lean#L247) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 9 条 · 全部条件](条文补录001.lean#L1540) · [第 11 条 · 工作日数余量](条文补录001.lean#L1559) · [第 12 条 · 期限余量](数值规则.lean#L484) · [第 13 条 · 条件义务](条文补录401.lean#L925) · [第 14 条 · 分句条件义务](条文补录601.lean#L742) · [第 15 条 · 任一情形](条文补录001.lean#L1573) · [第 17 条 · 许可条件与依据](条文补录2101.lean#L506) · [第 19 条 · 办理程度核对](条文补录2501.lean#L130) · [第 20 条 · 义务](行为规范003.lean#L709) · [第 21 条 · 义务](行为规范003.lean#L713) · [第 22 条 · 义务](行为规范003.lean#L717) · [第 24 条 · 直接负责事项](条文补录801.lean#L386) · [第 25 条 · 义务](行为规范003.lean#L721) · [27](浙江省司法鉴定管理条例.lean#L11) · [第 29 条 · 分句条件义务](条文补录601.lean#L755) · [第 30 条 · 条件许可行为](条文补录901.lean#L753) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 32 条 · 条件义务](条文补录401.lean#L938) · [第 33 条 · 日数余量](条文补录001.lean#L1592) · [34](浙江省司法鉴定管理条例.lean#L26) · [第 35 条 · 日数余量](条文补录001.lean#L1612) · [第 36 条 · 列举情形之一](条文补录301.lean#L750) · [第 37 条 · 列举情形之一](条文补录301.lean#L775) · [第 38 条 · 条件履责分支核对](条文补录3701.lean#L250) · [第 39 条 · 阶段义务](条文补录501.lean#L327) · [第 41 条 · 通知告知要求](条文补录2401.lean#L232) · [第 43 条 · 倍数罚款](条文补录101.lean#L786) · [第 44 条 · 任一情形](条文补录001.lean#L1628) · [第 45 条 · 倍数罚款](条文补录101.lean#L800) · [第 47 条 · 倍数罚款](条文补录101.lean#L823) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L390) |
+| [浙江省台湾同胞投资保障条例](原文/浙江省台湾同胞投资保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d9abfa3a1f7e) | 30 | [第 2 条 · 条件授权分支核对](条文补录3701.lean#L236) · [第 3 条 · 义务](行为规范003.lean#L698) · [第 5 条 · 两条可选路径核对](条文补录5301.lean#L67) · [第 6 条 · 许可条件与依据](条文补录2101.lean#L480) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L909) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L923) · [第 9 条 · 政策表述与资格](条文补录1901.lean#L937) · [第 10 条 · 鼓励事项](条文补录1501.lean#L488) · [12](浙江省台湾同胞投资保障条例.lean#L11) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L951) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L965) · [第 15 条 · 义务](行为规范003.lean#L702) · [第 16 条 · 支持事项](条文补录1501.lean#L502) · [第 17 条 · 鼓励事项](条文补录1501.lean#L516) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L168) · [19](浙江省台湾同胞投资保障条例.lean#L29) · [第 20 条 · 分句条件义务](条文补录601.lean#L729) · [第 22 条 · 县级以上职责](条文补录701.lean#L755) · [第 23 条 · 可选办理方式](条文补录3101.lean#L390) · [第 24 条 · 条件许可行为](条文补录901.lean#L740) · [第 25 条 · 公示公开要求](条文补录2401.lean#L219) · [第 26 条 · 期限余量](数值规则.lean#L469) · [第 27 条 · 可选办理方式](条文补录3101.lean#L404) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L493) · [第 29 条 · 列举情形择一核对](条文补录4201.lean#L123) |
+| [浙江省司法鉴定管理条例](原文/浙江省司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f53a1c3563) | 52 | [第 5 条 · 统筹职责核对](条文补录2801.lean#L299) · [第 6 条 · 并列原则核对](条文补录1401.lean#L247) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 9 条 · 全部条件](条文补录001.lean#L1540) · [第 11 条 · 工作日数余量](条文补录001.lean#L1559) · [第 12 条 · 期限余量](数值规则.lean#L484) · [第 13 条 · 条件义务](条文补录401.lean#L925) · [第 14 条 · 分句条件义务](条文补录601.lean#L742) · [第 15 条 · 任一情形](条文补录001.lean#L1573) · [第 17 条 · 许可条件与依据](条文补录2101.lean#L506) · [第 19 条 · 办理程度核对](条文补录2501.lean#L130) · [第 20 条 · 义务](行为规范003.lean#L709) · [第 21 条 · 义务](行为规范003.lean#L713) · [第 22 条 · 义务](行为规范003.lean#L717) · [第 24 条 · 直接负责事项](条文补录801.lean#L386) · [第 25 条 · 义务](行为规范003.lean#L721) · [27](浙江省司法鉴定管理条例.lean#L11) · [第 29 条 · 分句条件义务](条文补录601.lean#L755) · [第 30 条 · 条件许可行为](条文补录901.lean#L753) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 32 条 · 条件义务](条文补录401.lean#L938) · [第 33 条 · 日数余量](条文补录001.lean#L1592) · [34](浙江省司法鉴定管理条例.lean#L26) · [第 35 条 · 日数余量](条文补录001.lean#L1612) · [第 36 条 · 列举情形之一](条文补录301.lean#L750) · [第 37 条 · 列举情形之一](条文补录301.lean#L775) · [第 38 条 · 条件履责分支核对](条文补录3701.lean#L250) · [第 39 条 · 阶段义务](条文补录501.lean#L327) · [第 41 条 · 通知告知要求](条文补录2401.lean#L232) · [第 43 条 · 倍数罚款](条文补录101.lean#L786) · [第 44 条 · 任一情形](条文补录001.lean#L1628) · [第 45 条 · 倍数罚款](条文补录101.lean#L800) · [第 46 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 47 条 · 倍数罚款](条文补录101.lean#L823) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L390) |
 | [浙江省各级人民代表大会常务委员会监督条例](原文/浙江省各级人民代表大会常务委员会监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197ce275f7d3c80) | 57 | [第 3 条 · 原则适用核对](条文补录3801.lean#L152) · [第 8 条 · 明确事项核对](条文补录3001.lean#L155) · [第 9 条 · 义务](行为规范003.lean#L728) · [第 10 条 · 逐年办理](条文补录1201.lean#L637) · [第 11 条 · 及时办理](条文补录1201.lean#L650) · [第 12 条 · 可选组织及规划](条文补录3101.lean#L418) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L519) · [第 14 条 · 日数余量](条文补录001.lean#L1644) · [第 15 条 · 条件许可行为](条文补录901.lean#L766) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L768) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L432) · [第 19 条 · 义务](行为规范003.lean#L732) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L446) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L264) · [第 24 条 · 条件义务](条文补录401.lean#L951) · [第 25 条 · 义务](行为规范003.lean#L736) · [第 26 条 · 义务](行为规范003.lean#L740) · [第 27 条 · 义务](行为规范003.lean#L744) · [第 29 条 · 条件许可行为](条文补录901.lean#L779) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L532) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L545) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 34 条 · 遵照依据核对](条文补录2701.lean#L194) · [第 35 条 · 及时办理](条文补录1201.lean#L663) · [第 36 条 · 义务](行为规范003.lean#L748) · [第 37 条 · 登记备案要求](条文补录2401.lean#L245) · [第 39 条 · 当时履责分支核对](条文补录3701.lean#L278) · [第 40 条 · 可选议事与提交程序](条文补录3101.lean#L460) · [第 41 条 · 主体许可行为](条文补录901.lean#L792) · [42](浙江省各级人民代表大会常务委员会监督条例.lean#L11) · [第 43 条 · 条件许可行为](条文补录901.lean#L805) · [第 46 条 · 阶段义务](条文补录501.lean#L340) · [第 47 条 · 期限余量](数值规则.lean#L497) · [第 48 条 · 说明与告知内容核对](条文补录3001.lean#L168) · [第 50 条 · 条件许可行为](条文补录901.lean#L818) · [52](浙江省各级人民代表大会常务委员会监督条例.lean#L27) · [第 55 条 · 可选委托、授权及邀请](条文补录3101.lean#L474) · [第 57 条 · 施行日](条文补录001.lean#L1660) |
 | [浙江省各级人民代表大会常务委员会讨论决定重大事项的规定](原文/浙江省各级人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a025f067460fa) | 22 | [第 6 条 · 报告报送要求](条文补录2401.lean#L258) · [第 7 条 · 义务](行为规范001.lean#L395) · [第 9 条 · 清单义务适用](条文补录2001.lean#L153) · [10](浙江省各级人民代表大会常务委员会讨论决定重大事项的规定.lean#L11) · [第 11 条 · 分句条件义务](条文补录601.lean#L781) · [14](浙江省各级人民代表大会常务委员会讨论决定重大事项的规定.lean#L28) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L143) · [第 16 条 · 报告报送要求](条文补录2401.lean#L271) · [第 18 条 · 条件许可行为](条文补录901.lean#L831) · [第 19 条 · 条件许可行为](条文补录901.lean#L844) · [第 20 条 · 并列公开核对](条文补录2301.lean#L194) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L558) |
 | [浙江省合同行为管理监督规定](原文/浙江省合同行为管理监督规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39cfd9017b3e95ae250763) | 24 | [第 3 条 · 阶段义务](条文补录501.lean#L353) · [第 4 条 · 义务](行为规范003.lean#L755) · [第 6 条 · 主体许可行为](条文补录901.lean#L857) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L488) · [第 8 条 · 日数余量](条文补录001.lean#L1673) · [第 9 条 · 条件授权分支核对](条文补录3701.lean#L292) · [第 10 条 · 条件义务](条文补录401.lean#L964) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L794) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 13 条 · 义务](行为规范003.lean#L759) · [第 14 条 · 条件许可行为](条文补录901.lean#L870) · [第 15 条 · 条件义务](条文补录401.lean#L977) · [第 16 条 · 分项禁止](条文补录301.lean#L795) · [17](浙江省合同行为管理监督规定.lean#L11) · [第 18 条 · 条件履责分支核对](条文补录3701.lean#L320) · [19](浙江省合同行为管理监督规定.lean#L29) · [第 20 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 21 条 · 限期指令核对](条文补录2601.lean#L54) · [第 22 条 · 罚款区间](数值规则.lean#L513) · [第 23 条 · 任一情形](条文补录001.lean#L1694) |
@@ -10825,19 +13128,19 @@ example : meetsQualityReviewDuties true true false true false = false := by deci
 | [浙江省国土空间规划条例](原文/浙江省国土空间规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601928dd3b0f91bac) | 82 | [第 2 条 · 地域和事项](条文补录301.lean#L833) · [第 4 条 · 义务](行为规范003.lean#L853) · [第 5 条 · 直接负责事项](条文补录801.lean#L431) · [第 6 条 · 义务](行为规范003.lean#L857) · [第 7 条 · 义务](行为规范003.lean#L861) · [第 8 条 · 普遍禁止](条文补录701.lean#L781) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L207) · [第 10 条 · 日数余量](条文补录001.lean#L1833) · [第 12 条 · 列举情形之一](条文补录301.lean#L851) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L571) · [15](浙江省国土空间规划条例.lean#L11) · [第 16 条 · 任一情形](条文补录001.lean#L1848) · [第 17 条 · 分句条件义务](条文补录601.lean#L859) · [第 18 条 · 组织实施主体](条文补录2201.lean#L389) · [第 19 条 · 条件许可行为](条文补录901.lean#L909) · [第 21 条 · 条件义务](条文补录401.lean#L1003) · [第 22 条 · 明确事项核对](条文补录3001.lean#L181) · [第 24 条 · 主体许可行为](条文补录901.lean#L922) · [第 25 条 · 条件义务](条文补录401.lean#L1016) · [第 26 条 · 并列行为核对](条文补录2301.lean#L208) · [第 29 条 · 条件义务](条文补录401.lean#L1029) · [第 30 条 · 两类引用要求核对](条文补录5201.lean#L267) · [第 32 条 · 办理程度核对](条文补录2501.lean#L169) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 35 条 · 组织活动](条文补录1701.lean#L142) · [第 36 条 · 并列两项任务](条文补录1101.lean#L377) · [第 37 条 · 条件义务](条文补录401.lean#L1042) · [第 38 条 · 分句条件义务](条文补录601.lean#L872) · [第 39 条 · 条件许可行为](条文补录901.lean#L935) · [第 40 条 · 条件许可行为](条文补录901.lean#L948) · [第 41 条 · 分句条件义务](条文补录601.lean#L885) · [第 43 条 · 工作日数余量](条文补录001.lean#L1866) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 49 条 · 并列依据核对](条文补录2301.lean#L222) · [50](浙江省国土空间规划条例.lean#L43) · [第 51 条 · 办理管理主体](条文补录2201.lean#L402) · [第 52 条 · 并列义务](条文补录401.lean#L1055) · [第 53 条 · 工作日数余量](条文补录001.lean#L1881) · [第 54 条 · 工作日数余量](条文补录001.lean#L1896) · [第 55 条 · 条件义务](条文补录401.lean#L1068) · [第 56 条 · 规定要求核对](条文补录1401.lean#L260) · [第 57 条 · 条件下的两项义务](条文补录601.lean#L898) · [第 58 条 · 条件义务](条文补录401.lean#L1081) · [第 59 条 · 数量上限](条文补录101.lean#L847) · [第 60 条 · 数量上限](条文补录101.lean#L860) · [第 61 条 · 单类引用要求核对](条文补录5201.lean#L282) · [第 62 条 · 条件禁止](条文补录401.lean#L1094) · [第 63 条 · 数量上限](条文补录101.lean#L874) · [第 64 条 · 义务](行为规范003.lean#L865) · [第 65 条 · 义务](行为规范003.lean#L869) · [第 66 条 · 加强工作](条文补录1701.lean#L155) · [第 67 条 · 及时办理](条文补录1201.lean#L715) · [第 68 条 · 会同办理](条文补录1201.lean#L728) · [第 70 条 · 加强工作](条文补录1701.lean#L168) · [第 71 条 · 法律行政法规转致](条文补录1001.lean#L416) · [第 72 条 · 任一情形](条文补录001.lean#L1911) · [第 73 条 · 责令事项核对](条文补录2601.lean#L68) · [第 76 条 · 罚款区间](条文补录001.lean#L1930) · [第 77 条 · 限期指令核对](条文补录2601.lean#L82) · [第 78 条 · 罚款区间](条文补录001.lean#L1943) · [第 79 条 · 数量下限](条文补录101.lean#L888) · [第 80 条 · 期限余量](数值规则.lean#L540) |
 | [浙江省国有土地上房屋征收与补偿条例](原文/浙江省国有土地上房屋征收与补偿条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175abd964a46fec) | 39 | [第 2 条 · 地域和事项](条文补录301.lean#L871) · [第 3 条 · 并列原则核对](条文补录1401.lean#L273) · [第 4 条 · 直接负责事项](条文补录801.lean#L446) · [第 5 条 · 主体许可行为](条文补录901.lean#L961) · [第 6 条 · 义务](行为规范003.lean#L876) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L911) · [第 8 条 · 事后履责分支核对](条文补录3701.lean#L334) · [第 9 条 · 阶段义务](条文补录501.lean#L379) · [第 10 条 · 分项义务](条文补录301.lean#L887) · [第 11 条 · 数量下限](条文补录101.lean#L900) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L220) · [13](浙江省国有土地上房屋征收与补偿条例.lean#L11) · [第 14 条 · 日数余量](条文补录001.lean#L1956) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L924) · [第 18 条 · 日数余量](条文补录001.lean#L1969) · [第 19 条 · 期限余量](数值规则.lean#L554) · [21](浙江省国有土地上房屋征收与补偿条例.lean#L27) · [第 22 条 · 制定编制主体](条文补录2201.lean#L415) · [第 23 条 · 阶段义务](条文补录501.lean#L392) · [第 24 条 · 条件义务](条文补录401.lean#L1107) · [第 28 条 · 条件义务](条文补录401.lean#L1120) · [第 29 条 · 日数余量](条文补录001.lean#L1985) · [第 31 条 · 比例下限](条文补录101.lean#L915) · [第 32 条 · 日数余量](条文补录001.lean#L2000) · [第 35 条 · 分句条件义务](条文补录601.lean#L937) · [第 37 条 · 列举情形择一核对](条文补录4201.lean#L137) |
 | [浙江省国防教育条例](原文/浙江省国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752eef14be0634) | 33 | [第 9 条 · 直接负责事项](条文补录801.lean#L461) · [第 10 条 · 乡镇和街道职责](条文补录701.lean#L794) · [第 11 条 · 办理程度核对](条文补录2501.lean#L182) · [第 13 条 · 主体许可行为](条文补录901.lean#L974) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 15 条 · 义务](行为规范003.lean#L883) · [第 18 条 · 义务](行为规范003.lean#L887) · [第 19 条 · 义务](行为规范003.lean#L891) · [第 21 条 · 义务](行为规范003.lean#L895) · [第 22 条 · 并列行为核对](条文补录2301.lean#L236) · [第 25 条 · 可选组织及规划](条文补录3101.lean#L502) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L586) · [28](浙江省国防教育条例.lean#L11) · [29](浙江省国防教育条例.lean#L38) · [第 30 条 · 条件义务](条文补录401.lean#L1133) · [第 31 条 · 任一情形](条文补录001.lean#L2014) · [第 32 条 · 责令事项核对](条文补录2601.lean#L96) |
-| [浙江省土地整治条例](原文/浙江省土地整治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb26e16e7ab6) | 41 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L166) · [第 3 条 · 并列原则核对](条文补录1401.lean#L286) · [第 5 条 · 直接负责事项](条文补录801.lean#L476) · [第 8 条 · 阶段义务](条文补录501.lean#L405) · [第 9 条 · 明确事项核对](条文补录3001.lean#L194) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L298) · [11](浙江省土地整治条例.lean#L11) · [第 12 条 · 日数余量](条文补录001.lean#L2032) · [第 13 条 · 分句条件义务](条文补录601.lean#L950) · [第 15 条 · 比例下限](条文补录101.lean#L930) · [第 16 条 · 清单义务适用](条文补录2001.lean#L181) · [第 17 条 · 期限余量](数值规则.lean#L569) · [第 19 条 · 阶段禁止](条文补录501.lean#L418) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L348) · [第 21 条 · 条件禁止](条文补录401.lean#L1146) · [第 22 条 · 组织实施主体](条文补录2201.lean#L428) · [第 23 条 · 数量下限](条文补录101.lean#L945) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L311) · [第 25 条 · 并列两项任务](条文补录1101.lean#L390) · [第 26 条 · 清单许可适用](条文补录2001.lean#L195) · [27](浙江省土地整治条例.lean#L35) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L233) · [第 29 条 · 分句条件义务](条文补录601.lean#L963) · [第 30 条 · 义务](行为规范003.lean#L902) · [第 31 条 · 义务](行为规范003.lean#L906) · [第 32 条 · 义务](行为规范003.lean#L910) · [第 33 条 · 禁止](行为规范003.lean#L914) · [第 34 条 · 法律行政法规转致](条文补录1001.lean#L429) · [第 35 条 · 列举情形之一](条文补录301.lean#L913) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L151) · [第 40 条 · 两类引用要求核对](条文补录5201.lean#L297) |
-| [浙江省土地监察条例](原文/浙江省土地监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c2a031b6e) | 40 | [第 3 条 · 直接负责事项](条文补录801.lean#L491) · [第 11 条 · 条件权利行使](条文补录901.lean#L987) · [19](浙江省土地监察条例.lean#L11) · [21](浙江省土地监察条例.lean#L28) · [第 24 条 · 条件权利行使](条文补录901.lean#L1000) · [第 26 条 · 期限余量](数值规则.lean#L582) · [第 28 条 · 数量下限](条文补录101.lean#L958) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L455) |
+| [浙江省土地整治条例](原文/浙江省土地整治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb26e16e7ab6) | 41 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L166) · [第 3 条 · 并列原则核对](条文补录1401.lean#L286) · [第 5 条 · 直接负责事项](条文补录801.lean#L476) · [第 8 条 · 阶段义务](条文补录501.lean#L405) · [第 9 条 · 明确事项核对](条文补录3001.lean#L194) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L298) · [11](浙江省土地整治条例.lean#L11) · [第 12 条 · 日数余量](条文补录001.lean#L2032) · [第 13 条 · 分句条件义务](条文补录601.lean#L950) · [第 15 条 · 比例下限](条文补录101.lean#L930) · [第 16 条 · 清单义务适用](条文补录2001.lean#L181) · [第 17 条 · 期限余量](数值规则.lean#L569) · [第 19 条 · 阶段禁止](条文补录501.lean#L418) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L348) · [第 21 条 · 条件禁止](条文补录401.lean#L1146) · [第 22 条 · 组织实施主体](条文补录2201.lean#L428) · [第 23 条 · 数量下限](条文补录101.lean#L945) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L311) · [第 25 条 · 并列两项任务](条文补录1101.lean#L390) · [第 26 条 · 清单许可适用](条文补录2001.lean#L195) · [27](浙江省土地整治条例.lean#L35) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L233) · [第 29 条 · 分句条件义务](条文补录601.lean#L963) · [第 30 条 · 义务](行为规范003.lean#L902) · [第 31 条 · 义务](行为规范003.lean#L906) · [第 32 条 · 义务](行为规范003.lean#L910) · [第 33 条 · 禁止](行为规范003.lean#L914) · [第 34 条 · 法律行政法规转致](条文补录1001.lean#L429) · [第 35 条 · 列举情形之一](条文补录301.lean#L913) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L151) · [第 37 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 40 条 · 两类引用要求核对](条文补录5201.lean#L297) |
+| [浙江省土地监察条例](原文/浙江省土地监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c2a031b6e) | 40 | [第 3 条 · 直接负责事项](条文补录801.lean#L491) · [第 11 条 · 条件权利行使](条文补录901.lean#L987) · [19](浙江省土地监察条例.lean#L11) · [21](浙江省土地监察条例.lean#L28) · [第 24 条 · 条件权利行使](条文补录901.lean#L1000) · [第 26 条 · 期限余量](数值规则.lean#L582) · [第 28 条 · 数量下限](条文补录101.lean#L958) · [第 32 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L455) |
 | [浙江省土地管理条例](原文/浙江省土地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92e0b4017ca1e4da4705d1) | 71 | [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L102) · [第 3 条 · 义务](行为规范003.lean#L921) · [第 4 条 · 直接负责事项](条文补录801.lean#L506) · [第 5 条 · 义务](行为规范003.lean#L925) · [第 6 条 · 义务](行为规范003.lean#L929) · [第 8 条 · 另有规定转致核对](条文补录3301.lean#L96) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 11 条 · 分项义务](条文补录301.lean#L935) · [第 12 条 · 组织实施主体](条文补录2201.lean#L441) · [第 15 条 · 另有规定转致核对](条文补录3301.lean#L110) · [第 16 条 · 义务](行为规范003.lean#L933) · [第 18 条 · 逐年办理](条文补录1201.lean#L741) · [第 19 条 · 分句条件义务](条文补录601.lean#L976) · [第 20 条 · 分句条件义务](条文补录601.lean#L989) · [第 21 条 · 分句条件义务](条文补录601.lean#L1002) · [第 22 条 · 县级以上职责](条文补录701.lean#L807) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 24 条 · 县级以上职责](条文补录701.lean#L820) · [第 25 条 · 制定编制主体](条文补录2201.lean#L454) · [第 26 条 · 义务](行为规范003.lean#L937) · [第 27 条 · 义务](行为规范003.lean#L941) · [第 28 条 · 义务](行为规范003.lean#L945) · [第 29 条 · 义务](行为规范003.lean#L949) · [第 30 条 · 义务](行为规范003.lean#L953) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L1015) · [第 33 条 · 依指定依据办理](条文补录1201.lean#L754) · [第 34 条 · 义务](行为规范003.lean#L957) · [第 35 条 · 条件义务](条文补录401.lean#L1159) · [第 36 条 · 义务](行为规范003.lean#L961) · [第 37 条 · 义务](行为规范003.lean#L965) · [第 38 条 · 条件义务](条文补录401.lean#L1172) · [第 39 条 · 规划方案核对](条文补录1401.lean#L299) · [第 40 条 · 义务](行为规范003.lean#L969) · [第 41 条 · 分句条件禁止](条文补录601.lean#L1028) · [第 42 条 · 条件义务](条文补录401.lean#L1185) · [第 43 条 · 主体许可行为](条文补录901.lean#L1013) · [第 44 条 · 条件义务](条文补录401.lean#L1198) · [第 45 条 · 数量下限](条文补录101.lean#L970) · [第 46 条 · 期限余量](数值规则.lean#L596) · [第 49 条 · 并列行为核对](条文补录2301.lean#L250) · [50](浙江省土地管理条例.lean#L11) · [第 51 条 · 遵照依据核对](条文补录2701.lean#L246) · [第 52 条 · 条件下的两项义务](条文补录601.lean#L1041) · [第 53 条 · 条件义务](条文补录401.lean#L1211) · [第 54 条 · 规定要求核对](条文补录1401.lean#L312) · [55](浙江省土地管理条例.lean#L26) · [第 56 条 · 义务](行为规范003.lean#L973) · [第 58 条 · 比例下限](条文补录101.lean#L983) · [第 60 条 · 县级以上职责](条文补录701.lean#L833) · [第 61 条 · 政策表述与事项](条文补录1901.lean#L993) · [第 65 条 · 义务](行为规范003.lean#L977) · [第 66 条 · 两类引用要求核对](条文补录5201.lean#L312) · [第 67 条 · 法律行政法规转致](条文补录1001.lean#L468) · [第 70 条 · 列举行为处分核对](条文补录3401.lean#L82) |
 | [浙江省地方立法条例](原文/浙江省地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818cfd7b15018d0aaaebe525ad) | 96 | [第 3 条 · 原则适用核对](条文补录3801.lean#L180) · [第 4 条 · 并列三项任务](条文补录1101.lean#L403) · [第 6 条 · 可选决策程序](条文补录3101.lean#L516) · [第 8 条 · 行使条件与依据](条文补录2101.lean#L584) · [第 10 条 · 条件义务](条文补录401.lean#L1224) · [第 11 条 · 办理管理主体](条文补录2201.lean#L467) · [第 12 条 · 条件义务](条文补录401.lean#L1237) · [第 13 条 · 行动时效性核对](条文补录2501.lean#L195) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L82) · [第 16 条 · 条件义务](条文补录401.lean#L1250) · [第 17 条 · 邀请职责核对](条文补录2801.lean#L351) · [第 18 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 19 条 · 派员职责核对](条文补录2801.lean#L364) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 23 条 · 可选议事与提交程序](条文补录3101.lean#L530) · [第 24 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L544) · [第 26 条 · 过半数](条文补录101.lean#L996) · [第 28 条 · 可选程序对象核对](条文补录2901.lean#L96) · [第 29 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 31 条 · 条件许可行为](条文补录901.lean#L1026) · [第 32 条 · 条件义务](条文补录401.lean#L1263) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L597) · [34](浙江省地方立法条例.lean#L11) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L68) · [36](浙江省地方立法条例.lean#L27) · [第 37 条 · 可选议事与提交程序](条文补录3101.lean#L558) · [第 38 条 · 派员职责核对](条文补录2801.lean#L377) · [第 39 条 · 分句条件义务](条文补录601.lean#L1054) · [第 40 条 · 数量下限](条文补录101.lean#L1009) · [第 41 条 · 报告报送要求](条文补录2401.lean#L284) · [第 43 条 · 条件义务](条文补录401.lean#L1276) · [第 44 条 · 事前授权分支核对](条文补录3701.lean#L362) · [第 45 条 · 过半数](条文补录101.lean#L1022) · [第 46 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 47 条 · 可选决策程序](条文补录3101.lean#L572) · [第 48 条 · 可选办理方式](条文补录3101.lean#L586) · [第 49 条 · 公告发布主体](条文补录2201.lean#L480) · [第 50 条 · 并列行为核对](条文补录2301.lean#L264) · [第 51 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 54 条 · 及时办理](条文补录1201.lean#L767) · [第 56 条 · 日数余量](条文补录001.lean#L2048) · [第 58 条 · 任一情形](条文补录001.lean#L2061) · [第 59 条 · 条件义务](条文补录401.lean#L1289) · [第 60 条 · 主体许可行为](条文补录901.lean#L1039) · [第 64 条 · 条件授权分支核对](条文补录3701.lean#L376) · [第 66 条 · 阶段义务](条文补录501.lean#L431) · [第 67 条 · 条件许可行为](条文补录901.lean#L1052) · [第 68 条 · 遵照依据核对](条文补录2701.lean#L259) · [第 69 条 · 决定审批主体](条文补录2201.lean#L493) · [第 72 条 · 义务](行为规范003.lean#L984) · [第 73 条 · 根据实际情况办理](条文补录1801.lean#L324) · [第 74 条 · 许可条件与完整事项](条文补录2101.lean#L610) · [第 76 条 · 过半数](条文补录101.lean#L1037) · [第 77 条 · 日数余量](条文补录001.lean#L2078) · [第 78 条 · 公告发布主体](条文补录2201.lean#L506) · [第 79 条 · 期限余量](数值规则.lean#L610) · [第 80 条 · 依指定依据办理](条文补录1201.lean#L780) · [第 88 条 · 可选程序对象核对](条文补录2901.lean#L110) · [第 89 条 · 决定审批主体](条文补录2201.lean#L519) · [第 91 条 · 过半数](条文补录101.lean#L1050) |
-| [浙江省地方金融条例](原文/浙江省地方金融条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017304ad0daf2317) | 52 | [第 2 条 · 另有规定转致核对](条文补录3301.lean#L124) · [第 3 条 · 并列原则核对](条文补录1401.lean#L325) · [第 4 条 · 并列六项任务](条文补录1101.lean#L416) · [第 6 条 · 义务](行为规范003.lean#L991) · [第 7 条 · 县级以上职责](条文补录701.lean#L846) · [第 8 条 · 并列原则核对](条文补录1401.lean#L338) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L793) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L441) · [第 11 条 · 义务](行为规范003.lean#L995) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L623) · [第 14 条 · 条件义务](条文补录401.lean#L1302) · [第 15 条 · 并列行为核对](条文补录2301.lean#L278) · [第 16 条 · 分句条件义务](条文补录601.lean#L1067) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L454) · [第 18 条 · 期限余量](数值规则.lean#L623) · [第 21 条 · 条件义务](条文补录401.lean#L1315) · [第 22 条 · 义务](行为规范003.lean#L999) · [第 23 条 · 义务](行为规范003.lean#L1003) · [第 24 条 · 分句条件义务](条文补录601.lean#L1080) · [第 25 条 · 另有规定转致核对](条文补录3301.lean#L138) · [27](浙江省地方金融条例.lean#L11) · [第 29 条 · 条件授权分支核对](条文补录3701.lean#L390) · [第 30 条 · 县级以上职责](条文补录701.lean#L859) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L337) · [第 34 条 · 义务](行为规范003.lean#L1007) · [第 35 条 · 并列六项任务](条文补录1101.lean#L429) · [第 36 条 · 县级以上职责](条文补录701.lean#L872) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1007) · [第 39 条 · 义务](行为规范003.lean#L1011) · [第 40 条 · 义务](行为规范003.lean#L1015) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1021) · [第 43 条 · 罚款区间](条文补录001.lean#L2093) · [第 44 条 · 罚款区间](条文补录001.lean#L2107) · [第 45 条 · 罚款区间](条文补录001.lean#L2122) · [第 46 条 · 罚款区间](条文补录001.lean#L2140) · [第 47 条 · 罚款区间](条文补录001.lean#L2153) · [第 48 条 · 罚款区间](条文补录001.lean#L2166) · [49](浙江省地方金融条例.lean#L29) · [第 52 条 · 施行日](条文补录001.lean#L2179) |
+| [浙江省地方金融条例](原文/浙江省地方金融条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017304ad0daf2317) | 52 | [第 2 条 · 另有规定转致核对](条文补录3301.lean#L124) · [第 3 条 · 并列原则核对](条文补录1401.lean#L325) · [第 4 条 · 并列六项任务](条文补录1101.lean#L416) · [第 6 条 · 义务](行为规范003.lean#L991) · [第 7 条 · 县级以上职责](条文补录701.lean#L846) · [第 8 条 · 并列原则核对](条文补录1401.lean#L338) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L793) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L441) · [第 11 条 · 义务](行为规范003.lean#L995) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L623) · [第 14 条 · 条件义务](条文补录401.lean#L1302) · [第 15 条 · 并列行为核对](条文补录2301.lean#L278) · [第 16 条 · 分句条件义务](条文补录601.lean#L1067) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L454) · [第 18 条 · 期限余量](数值规则.lean#L623) · [第 21 条 · 条件义务](条文补录401.lean#L1315) · [第 22 条 · 义务](行为规范003.lean#L999) · [第 23 条 · 义务](行为规范003.lean#L1003) · [第 24 条 · 分句条件义务](条文补录601.lean#L1080) · [第 25 条 · 另有规定转致核对](条文补录3301.lean#L138) · [27](浙江省地方金融条例.lean#L11) · [第 29 条 · 条件授权分支核对](条文补录3701.lean#L390) · [第 30 条 · 县级以上职责](条文补录701.lean#L859) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L337) · [第 34 条 · 义务](行为规范003.lean#L1007) · [第 35 条 · 并列六项任务](条文补录1101.lean#L429) · [第 36 条 · 县级以上职责](条文补录701.lean#L872) · [第 37 条 · 依法履行事项核对](条文补录5501.lean#L68) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1007) · [第 39 条 · 义务](行为规范003.lean#L1011) · [第 40 条 · 义务](行为规范003.lean#L1015) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1021) · [第 43 条 · 罚款区间](条文补录001.lean#L2093) · [第 44 条 · 罚款区间](条文补录001.lean#L2107) · [第 45 条 · 罚款区间](条文补录001.lean#L2122) · [第 46 条 · 罚款区间](条文补录001.lean#L2140) · [第 47 条 · 罚款区间](条文补录001.lean#L2153) · [第 48 条 · 罚款区间](条文补录001.lean#L2166) · [49](浙江省地方金融条例.lean#L29) · [第 52 条 · 施行日](条文补录001.lean#L2179) |
 | [浙江省地质灾害防治条例](原文/浙江省地质灾害防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f7bff33848) | 47 | [第 2 条 · 地域和事项](条文补录301.lean#L956) · [第 3 条 · 原则适用核对](条文补录3801.lean#L194) · [第 4 条 · 义务](行为规范003.lean#L1022) · [第 5 条 · 直接负责事项](条文补录801.lean#L521) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L350) · [第 7 条 · 义务](行为规范003.lean#L1026) · [第 8 条 · 义务](行为规范003.lean#L1030) · [第 9 条 · 义务](行为规范003.lean#L1034) · [第 10 条 · 义务](行为规范003.lean#L1038) · [第 11 条 · 办理程度核对](条文补录2501.lean#L208) · [第 13 条 · 义务](行为规范003.lean#L1042) · [第 14 条 · 分句条件义务](条文补录601.lean#L1093) · [第 15 条 · 义务](行为规范003.lean#L1046) · [第 16 条 · 义务](行为规范003.lean#L1050) · [18](浙江省地质灾害防治条例.lean#L11) · [第 20 条 · 义务](行为规范003.lean#L1054) · [第 21 条 · 义务](行为规范003.lean#L1058) · [22](浙江省地质灾害防治条例.lean#L47) · [第 24 条 · 县级以上职责](条文补录701.lean#L885) · [第 25 条 · 义务](行为规范003.lean#L1062) · [第 26 条 · 义务](行为规范003.lean#L1066) · [第 27 条 · 条件义务](条文补录401.lean#L1328) · [第 28 条 · 分句条件义务](条文补录601.lean#L1106) · [第 29 条 · 阶段禁止](条文补录501.lean#L444) · [第 30 条 · 分句条件义务](条文补录601.lean#L1119) · [第 31 条 · 义务](行为规范003.lean#L1070) · [第 32 条 · 协助职责核对](条文补录2801.lean#L390) · [第 33 条 · 分句条件义务](条文补录601.lean#L1132) · [第 34 条 · 条件义务](条文补录401.lean#L1341) · [第 35 条 · 并列义务](条文补录401.lean#L1354) · [第 36 条 · 分句条件义务](条文补录601.lean#L1145) · [第 37 条 · 鼓励事项](条文补录1501.lean#L600) · [第 38 条 · 公示公开要求](条文补录2401.lean#L297) · [第 39 条 · 义务](行为规范003.lean#L1074) · [第 41 条 · 条件义务](条文补录401.lean#L1367) · [第 42 条 · 法律法规转致](条文补录1001.lean#L481) · [第 43 条 · 列举行为行政处分核对](条文补录3401.lean#L96) · [第 44 条 · 罚款区间](数值规则.lean#L644) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L494) |
 | [浙江省城市市容和环境卫生管理条例](原文/浙江省城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a064ef3a70097b) | 47 | [2](浙江省城市市容和环境卫生管理条例.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L208) · [第 4 条 · 义务](行为规范003.lean#L1081) · [第 5 条 · 直接负责事项](条文补录801.lean#L536) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L403) · [第 9 条 · 标准规范核对](条文补录1401.lean#L351) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L806) · [第 11 条 · 罚款区间](条文补录001.lean#L2192) · [第 12 条 · 罚款区间](条文补录001.lean#L2207) · [第 13 条 · 罚款区间](条文补录001.lean#L2222) · [第 14 条 · 罚款区间](条文补录001.lean#L2237) · [第 16 条 · 禁止](行为规范003.lean#L1085) · [第 17 条 · 罚款区间](条文补录001.lean#L2252) · [第 18 条 · 罚款区间](条文补录001.lean#L2267) · [第 20 条 · 罚款区间](条文补录001.lean#L2285) · [第 21 条 · 罚款区间](条文补录001.lean#L2300) · [第 23 条 · 办理管理主体](条文补录2201.lean#L532) · [第 24 条 · 决定审批主体](条文补录2201.lean#L545) · [第 25 条 · 标准规范核对](条文补录1401.lean#L364) · [26](浙江省城市市容和环境卫生管理条例.lean#L28) · [第 27 条 · 义务](行为规范003.lean#L1089) · [第 28 条 · 罚款区间](条文补录001.lean#L2315) · [第 29 条 · 罚款区间](条文补录001.lean#L2331) · [第 30 条 · 罚款区间](数值规则.lean#L657) · [第 32 条 · 罚款区间](条文补录001.lean#L2347) · [第 33 条 · 罚款区间](条文补录001.lean#L2366) · [第 34 条 · 组织职责核对](条文补录2801.lean#L416) · [第 35 条 · 义务](行为规范003.lean#L1093) · [第 37 条 · 依明示要求办理](条文补录1801.lean#L363) · [第 38 条 · 罚款区间](条文补录001.lean#L2383) · [第 39 条 · 罚款区间](条文补录001.lean#L2399) · [第 40 条 · 分句条件义务](条文补录601.lean#L1158) · [第 41 条 · 阶段义务](条文补录501.lean#L457) · [第 42 条 · 行动合法性核对](条文补录2501.lean#L221) · [第 43 条 · 义务](行为规范003.lean#L1097) · [第 44 条 · 任一情形](条文补录001.lean#L2413) · [第 46 条 · 法律行政法规转致](条文补录1001.lean#L507) |
 | [浙江省城市景观风貌条例](原文/浙江省城市景观风貌条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529c82f9000e5) | 32 | [第 2 条 · 可选决策程序](条文补录3101.lean#L600) · [第 4 条 · 义务](行为规范003.lean#L1104) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L467) · [第 7 条 · 结合情形核对](条文补录2701.lean#L272) · [第 8 条 · 可选组织及规划](条文补录3101.lean#L614) · [第 9 条 · 组织实施主体](条文补录2201.lean#L558) · [第 10 条 · 组织职责核对](条文补录2801.lean#L429) · [第 11 条 · 期限余量](数值规则.lean#L672) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L285) · [第 14 条 · 阶段义务](条文补录501.lean#L470) · [第 16 条 · 条件义务](条文补录401.lean#L1380) · [第 17 条 · 条件义务](条文补录401.lean#L1393) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L636) · [第 19 条 · 阶段义务](条文补录501.lean#L483) · [20](浙江省城市景观风貌条例.lean#L11) · [第 21 条 · 义务接收对象核对](条文补录2901.lean#L124) · [第 22 条 · 阶段义务](条文补录501.lean#L496) · [第 23 条 · 分句条件义务](条文补录601.lean#L1171) · [24](浙江省城市景观风貌条例.lean#L26) · [第 25 条 · 政策表述与资格](条文补录1901.lean#L1035) · [第 26 条 · 法律行政法规转致](条文补录1001.lean#L520) · [第 27 条 · 履职行为处分核对](条文补录3401.lean#L110) · [第 28 条 · 罚款区间](条文补录001.lean#L2432) · [第 29 条 · 罚款区间](条文补录001.lean#L2445) · [第 30 条 · 罚款区间](条文补录001.lean#L2458) · [第 31 条 · 罚款区间](条文补录001.lean#L2471) |
-| [浙江省城镇社区更新条例](原文/浙江省城镇社区更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197ca53b4376247) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L974) · [第 4 条 · 义务](行为规范003.lean#L1111) · [第 5 条 · 义务](行为规范003.lean#L1115) · [第 7 条 · 会同办理](条文补录1201.lean#L819) · [8](浙江省城镇社区更新条例.lean#L11) · [第 9 条 · 协调关系核对](条文补录2701.lean#L298) · [第 10 条 · 明确事项核对](条文补录3001.lean#L207) · [第 11 条 · 组织职责核对](条文补录2801.lean#L442) · [第 12 条 · 行动优先性核对](条文补录2501.lean#L234) · [第 14 条 · 条件许可行为](条文补录901.lean#L1065) · [第 15 条 · 办理程度核对](条文补录2501.lean#L247) · [第 16 条 · 数量下限](条文补录101.lean#L1064) · [第 17 条 · 可选办理方式](条文补录3101.lean#L628) · [第 19 条 · 统筹职责核对](条文补录2801.lean#L455) · [第 21 条 · 加强工作力度核对](条文补录2801.lean#L468) · [第 22 条 · 统筹职责核对](条文补录2801.lean#L481) · [第 23 条 · 分句条件义务](条文补录601.lean#L1184) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L649) · [第 25 条 · 统筹职责核对](条文补录2801.lean#L494) · [第 26 条 · 两类引用要求核对](条文补录5201.lean#L327) · [第 27 条 · 义务](行为规范003.lean#L1119) · [第 28 条 · 条件义务](条文补录401.lean#L1406) · [29](浙江省城镇社区更新条例.lean#L32) · [第 30 条 · 条件许可行为](条文补录901.lean#L1078) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L404) · [第 33 条 · 条件权利行使](条文补录901.lean#L1091) · [第 34 条 · 义务](行为规范003.lean#L1123) · [第 35 条 · 鼓励事项](条文补录1501.lean#L614) · [第 36 条 · 加强工作](条文补录1701.lean#L181) · [第 37 条 · 义务](行为规范003.lean#L1127) · [第 38 条 · 义务](行为规范003.lean#L1131) · [第 39 条 · 履职行为处分核对](条文补录3401.lean#L124) · [第 40 条 · 施行日](条文补录001.lean#L2484) |
+| [浙江省城镇社区更新条例](原文/浙江省城镇社区更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197ca53b4376247) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L974) · [第 4 条 · 义务](行为规范003.lean#L1111) · [第 5 条 · 义务](行为规范003.lean#L1115) · [第 7 条 · 会同办理](条文补录1201.lean#L819) · [8](浙江省城镇社区更新条例.lean#L11) · [第 9 条 · 协调关系核对](条文补录2701.lean#L298) · [第 10 条 · 明确事项核对](条文补录3001.lean#L207) · [第 11 条 · 组织职责核对](条文补录2801.lean#L442) · [第 12 条 · 行动优先性核对](条文补录2501.lean#L234) · [第 13 条 · 依法办理主体核对](条文补录5501.lean#L82) · [第 14 条 · 条件许可行为](条文补录901.lean#L1065) · [第 15 条 · 办理程度核对](条文补录2501.lean#L247) · [第 16 条 · 数量下限](条文补录101.lean#L1064) · [第 17 条 · 可选办理方式](条文补录3101.lean#L628) · [第 19 条 · 统筹职责核对](条文补录2801.lean#L455) · [第 21 条 · 加强工作力度核对](条文补录2801.lean#L468) · [第 22 条 · 统筹职责核对](条文补录2801.lean#L481) · [第 23 条 · 分句条件义务](条文补录601.lean#L1184) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L649) · [第 25 条 · 统筹职责核对](条文补录2801.lean#L494) · [第 26 条 · 两类引用要求核对](条文补录5201.lean#L327) · [第 27 条 · 义务](行为规范003.lean#L1119) · [第 28 条 · 条件义务](条文补录401.lean#L1406) · [29](浙江省城镇社区更新条例.lean#L32) · [第 30 条 · 条件许可行为](条文补录901.lean#L1078) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L404) · [第 33 条 · 条件权利行使](条文补录901.lean#L1091) · [第 34 条 · 义务](行为规范003.lean#L1123) · [第 35 条 · 鼓励事项](条文补录1501.lean#L614) · [第 36 条 · 加强工作](条文补录1701.lean#L181) · [第 37 条 · 义务](行为规范003.lean#L1127) · [第 38 条 · 义务](行为规范003.lean#L1131) · [第 39 条 · 履职行为处分核对](条文补录3401.lean#L124) · [第 40 条 · 施行日](条文补录001.lean#L2484) |
 | [浙江省基本农田保护条例](原文/浙江省基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb136e2877b9) | 19 | [第 3 条 · 义务](行为规范003.lean#L1138) · [第 5 条 · 直接负责事项](条文补录801.lean#L551) · [第 6 条 · 分句条件义务](条文补录601.lean#L1197) · [7](浙江省基本农田保护条例.lean#L11) · [第 8 条 · 县级以上职责](条文补录701.lean#L898) · [第 9 条 · 条件义务](条文补录401.lean#L1419) · [第 10 条 · 县级以上职责](条文补录701.lean#L911) · [11](浙江省基本农田保护条例.lean#L35) · [第 12 条 · 条件义务](条文补录401.lean#L1432) · [第 13 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 14 条 · 条件义务](条文补录401.lean#L1445) · [第 15 条 · 义务](行为规范003.lean#L1142) · [第 16 条 · 任一情形](条文补录001.lean#L2497) · [第 17 条 · 罚款区间](数值规则.lean#L687) · [第 18 条 · 倍数罚款](条文补录101.lean#L1076) |
 | [浙江省大气污染防治条例](原文/浙江省大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a064e9cfb51769) | 64 | [第 2 条 · 地域和事项](条文补录301.lean#L991) · [第 3 条 · 加强工作](条文补录1701.lean#L194) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L507) · [第 5 条 · 义务](行为规范004.lean#L12) · [第 6 条 · 义务](行为规范004.lean#L16) · [第 7 条 · 义务](行为规范004.lean#L20) · [第 8 条 · 义务](行为规范004.lean#L24) · [第 9 条 · 职责分工事项](条文补录801.lean#L566) · [第 10 条 · 义务](行为规范004.lean#L28) · [第 12 条 · 并列义务](条文补录401.lean#L1458) · [第 13 条 · 义务](行为规范004.lean#L32) · [第 14 条 · 日数余量](条文补录001.lean#L2514) · [第 16 条 · 制定编制主体](条文补录2201.lean#L571) · [第 17 条 · 数量下限](条文补录101.lean#L1090) · [第 18 条 · 期限余量](数值规则.lean#L701) · [第 19 条 · 行动与明示依据核对](条文补录2501.lean#L260) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L480) · [第 23 条 · 义务](行为规范004.lean#L36) · [第 24 条 · 义务](行为规范004.lean#L40) · [第 25 条 · 义务](行为规范004.lean#L44) · [第 26 条 · 会同办理](条文补录1201.lean#L832) · [第 27 条 · 会同办理](条文补录1201.lean#L845) · [第 28 条 · 条件许可行为](条文补录901.lean#L1104) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L1049) · [第 30 条 · 规定要求核对](条文补录1401.lean#L377) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 32 条 · 分句条件义务](条文补录601.lean#L1210) · [第 33 条 · 义务](行为规范004.lean#L48) · [第 34 条 · 主体许可行为](条文补录901.lean#L1117) · [第 36 条 · 标准规范核对](条文补录1401.lean#L390) · [第 38 条 · 分句条件义务](条文补录601.lean#L1223) · [第 39 条 · 主体许可行为](条文补录901.lean#L1130) · [41](浙江省大气污染防治条例.lean#L11) · [第 42 条 · 加强工作](条文补录1701.lean#L207) · [43](浙江省大气污染防治条例.lean#L32) · [第 45 条 · 单类引用要求核对](条文补录5201.lean#L342) · [第 48 条 · 义务](行为规范004.lean#L52) · [第 50 条 · 义务](行为规范004.lean#L56) · [第 51 条 · 县级以上职责](条文补录701.lean#L924) · [第 52 条 · 分句条件义务](条文补录601.lean#L1236) · [第 55 条 · 法律行政法规转致](条文补录1001.lean#L533) · [第 56 条 · 罚款区间](条文补录001.lean#L2529) · [第 57 条 · 罚款区间](条文补录001.lean#L2542) · [第 58 条 · 罚款区间](条文补录001.lean#L2555) · [第 59 条 · 罚款区间](条文补录001.lean#L2568) · [第 60 条 · 罚款区间](条文补录001.lean#L2581) · [第 61 条 · 罚款区间](条文补录002.lean#L14) · [第 62 条 · 罚款区间](条文补录002.lean#L27) |
 | [浙江省大运河世界文化遗产保护条例](原文/浙江省大运河世界文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b1017529bdab010116) | 36 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L117) · [第 4 条 · 办理管理主体](条文补录2201.lean#L584) · [第 5 条 · 县级以上职责](条文补录701.lean#L937) · [第 6 条 · 义务](行为规范004.lean#L63) · [第 7 条 · 义务](行为规范004.lean#L67) · [第 8 条 · 规划方案核对](条文补录1401.lean#L403) · [第 11 条 · 行动与明示依据核对](条文补录2501.lean#L273) · [第 12 条 · 文书及材料核对](条文补录3001.lean#L220) · [13](浙江省大运河世界文化遗产保护条例.lean#L11) · [第 14 条 · 规划方案核对](条文补录1401.lean#L416) · [15](浙江省大运河世界文化遗产保护条例.lean#L27) · [第 16 条 · 义务](行为规范004.lean#L71) · [第 17 条 · 禁止行为](条文补录002.lean#L40) · [第 18 条 · 义务](行为规范004.lean#L75) · [第 19 条 · 义务](行为规范004.lean#L79) · [第 20 条 · 组织活动](条文补录1701.lean#L220) · [第 21 条 · 加强工作](条文补录1701.lean#L233) · [第 22 条 · 义务](行为规范004.lean#L83) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1063) · [第 24 条 · 义务](行为规范004.lean#L87) · [第 26 条 · 规定要求核对](条文补录1401.lean#L429) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1077) · [第 28 条 · 主体权利行使](条文补录901.lean#L1143) · [第 29 条 · 鼓励事项](条文补录1501.lean#L628) · [第 30 条 · 义务](行为规范004.lean#L91) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L418) · [第 32 条 · 法律行政法规转致](条文补录1001.lean#L546) · [第 33 条 · 罚款区间](条文补录002.lean#L57) · [第 34 条 · 罚款区间](数值规则.lean#L717) · [第 35 条 · 罚款区间](条文补录002.lean#L70) · [第 36 条 · 施行日](条文补录002.lean#L84) |
-| [浙江省失业保险条例](原文/浙江省失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182680ce0eb55e1) | 44 | [第 2 条 · 依规办理核对](条文补录3801.lean#L222) · [第 3 条 · 县级以上职责](条文补录701.lean#L950) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L376) · [第 8 条 · 制定编制主体](条文补录2201.lean#L597) · [9](浙江省失业保险条例.lean#L11) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L357) · [第 12 条 · 义务](行为规范004.lean#L98) · [第 14 条 · 义务](行为规范004.lean#L102) · [17](浙江省失业保险条例.lean#L40) · [第 19 条 · 条件义务](条文补录401.lean#L1471) · [第 20 条 · 义务](行为规范004.lean#L106) · [第 22 条 · 主体许可行为](条文补录901.lean#L1156) · [第 23 条 · 数量上限](条文补录101.lean#L1103) · [第 26 条 · 制定编制主体](条文补录2201.lean#L610) · [第 27 条 · 条件许可行为](条文补录901.lean#L1169) · [第 28 条 · 义务](行为规范004.lean#L110) · [第 29 条 · 期限余量](数值规则.lean#L730) · [第 30 条 · 条件许可行为](条文补录901.lean#L1182) · [第 31 条 · 日数余量](条文补录002.lean#L97) · [第 32 条 · 任一情形](条文补录002.lean#L111) · [第 33 条 · 分项义务](条文补录301.lean#L1007) · [第 34 条 · 分项义务](条文补录301.lean#L1029) · [第 35 条 · 义务与禁止](条文补录601.lean#L1249) · [第 37 条 · 行使条件与完整事项](条文补录2101.lean#L662) · [第 38 条 · 可选组织及规划](条文补录3101.lean#L642) · [第 41 条 · 倍数罚款](条文补录101.lean#L1117) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L165) |
+| [浙江省失业保险条例](原文/浙江省失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181822581440182680ce0eb55e1) | 44 | [第 2 条 · 依规办理核对](条文补录3801.lean#L222) · [第 3 条 · 县级以上职责](条文补录701.lean#L950) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L376) · [第 5 条 · 依法办理主体核对](条文补录5501.lean#L96) · [第 8 条 · 制定编制主体](条文补录2201.lean#L597) · [9](浙江省失业保险条例.lean#L11) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L357) · [第 12 条 · 义务](行为规范004.lean#L98) · [第 14 条 · 义务](行为规范004.lean#L102) · [17](浙江省失业保险条例.lean#L40) · [第 19 条 · 条件义务](条文补录401.lean#L1471) · [第 20 条 · 义务](行为规范004.lean#L106) · [第 22 条 · 主体许可行为](条文补录901.lean#L1156) · [第 23 条 · 数量上限](条文补录101.lean#L1103) · [第 26 条 · 制定编制主体](条文补录2201.lean#L610) · [第 27 条 · 条件许可行为](条文补录901.lean#L1169) · [第 28 条 · 义务](行为规范004.lean#L110) · [第 29 条 · 期限余量](数值规则.lean#L730) · [第 30 条 · 条件许可行为](条文补录901.lean#L1182) · [第 31 条 · 日数余量](条文补录002.lean#L97) · [第 32 条 · 任一情形](条文补录002.lean#L111) · [第 33 条 · 分项义务](条文补录301.lean#L1007) · [第 34 条 · 分项义务](条文补录301.lean#L1029) · [第 35 条 · 义务与禁止](条文补录601.lean#L1249) · [第 37 条 · 行使条件与完整事项](条文补录2101.lean#L662) · [第 38 条 · 可选组织及规划](条文补录3101.lean#L642) · [第 41 条 · 倍数罚款](条文补录101.lean#L1117) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L165) |
 | [浙江省妇女权益保障条例](原文/浙江省妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a060f8e4584485) | 49 | [第 4 条 · 义务](行为规范001.lean#L441) · [第 5 条 · 分项义务](条文补录301.lean#L1051) · [第 6 条 · 村居委员会职责](条文补录701.lean#L963) · [7](浙江省妇女权益保障条例.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L445) · [第 9 条 · 义务](行为规范001.lean#L449) · [第 10 条 · 比例下限](条文补录101.lean#L1132) · [11](浙江省妇女权益保障条例.lean#L29) · [第 12 条 · 明示途径核对](条文补录2701.lean#L311) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L1091) · [第 15 条 · 义务](行为规范001.lean#L453) · [第 16 条 · 分句条件义务](条文补录601.lean#L1262) · [第 18 条 · 及时办理](条文补录1201.lean#L858) · [第 19 条 · 义务](行为规范001.lean#L457) · [第 20 条 · 义务](行为规范001.lean#L461) · [第 21 条 · 并列行为核对](条文补录2301.lean#L292) · [第 22 条 · 义务](行为规范001.lean#L465) · [第 24 条 · 禁止](行为规范001.lean#L469) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L675) · [第 26 条 · 义务](行为规范001.lean#L473) · [第 27 条 · 县级以上职责](条文补录701.lean#L976) · [第 28 条 · 义务](行为规范001.lean#L477) · [第 30 条 · 义务](行为规范001.lean#L481) · [第 31 条 · 义务](行为规范001.lean#L485) · [第 32 条 · 义务](行为规范001.lean#L489) · [第 33 条 · 鼓励事项](条文补录1501.lean#L642) · [第 34 条 · 义务](行为规范001.lean#L493) · [第 35 条 · 义务](行为规范001.lean#L497) · [第 38 条 · 分句条件义务](条文补录601.lean#L1275) · [第 39 条 · 义务](行为规范001.lean#L501) · [第 41 条 · 义务](行为规范001.lean#L505) · [第 42 条 · 义务](行为规范001.lean#L509) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L493) · [第 44 条 · 义务](行为规范001.lean#L513) · [第 45 条 · 条件下的两项义务](条文补录601.lean#L1288) · [第 47 条 · 条件下的两项义务](条文补录601.lean#L1301) |
 | [浙江省婚假规定](原文/浙江省婚假规定.md) | [法源](https://www.haishu.gov.cn/art/2024/10/10/art_1229100495_59001611.html) | 9 | [3](浙江省婚假规定.lean#L11) · [6](浙江省婚假规定.lean#L33) |
 | [浙江省学前教育条例](原文/浙江省学前教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282bf0bf6ef9) | 58 | [第 2 条 · 未满周岁](条文补录101.lean#L1145) · [第 6 条 · 义务](行为规范004.lean#L117) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L656) · [第 9 条 · 义务](行为规范004.lean#L121) · [第 10 条 · 规定要求核对](条文补录1401.lean#L442) · [第 11 条 · 征求职责核对](条文补录2801.lean#L520) · [第 12 条 · 规定要求核对](条文补录1401.lean#L455) · [第 13 条 · 阶段义务](条文补录501.lean#L509) · [第 14 条 · 分句条件义务](条文补录601.lean#L1314) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L432) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L92) · [第 18 条 · 并列行为核对](条文补录2301.lean#L306) · [第 19 条 · 分句条件义务](条文补录601.lean#L1327) · [第 20 条 · 期限余量](数值规则.lean#L743) · [21](浙江省学前教育条例.lean#L11) · [第 22 条 · 条件义务](条文补录401.lean#L1484) · [第 24 条 · 义务与禁止](条文补录601.lean#L1340) · [第 25 条 · 县级以上职责](条文补录701.lean#L989) · [第 27 条 · 县级以上职责](条文补录701.lean#L1002) · [第 29 条 · 义务](行为规范004.lean#L125) · [第 30 条 · 规定要求核对](条文补录1401.lean#L468) · [第 31 条 · 明确事项核对](条文补录3001.lean#L233) · [第 32 条 · 阶段义务](条文补录501.lean#L522) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1105) · [第 37 条 · 条件义务](条文补录401.lean#L1497) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L506) · [第 39 条 · 比例下限](条文补录101.lean#L1157) · [第 40 条 · 义务](行为规范004.lean#L129) · [第 41 条 · 义务](行为规范004.lean#L133) · [第 42 条 · 义务](行为规范004.lean#L137) · [第 43 条 · 社会公开](条文补录1201.lean#L871) · [第 45 条 · 鼓励事项](条文补录1501.lean#L670) · [第 46 条 · 义务](行为规范004.lean#L141) · [第 47 条 · 义务](行为规范004.lean#L145) · [第 48 条 · 可选组织及规划](条文补录3101.lean#L656) · [第 49 条 · 并列义务](条文补录401.lean#L1510) · [第 50 条 · 根据实际情况办理](条文补录1801.lean#L389) · [第 51 条 · 加强工作](条文补录1701.lean#L246) · [第 52 条 · 阶段义务](条文补录501.lean#L535) · [第 53 条 · 法律行政法规转致](条文补录1001.lean#L559) · [第 55 条 · 罚款区间](条文补录002.lean#L130) · [第 56 条 · 任一情形](条文补录002.lean#L151) · [57](浙江省学前教育条例.lean#L42) · [第 58 条 · 施行日](条文补录002.lean#L170) |
@@ -10938,46 +13241,46 @@ example : meetsQualityReviewDuties true true false true false = false := by deci
 | [浙江省石油天然气管道建设和保护条例](原文/浙江省石油天然气管道建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d989bba61e70) | 51 | [2](浙江省石油天然气管道建设和保护条例.lean#L11) · [第 4 条 · 义务](行为规范007.lean#L122) · [第 5 条 · 县级以上职责](条文补录702.lean#L690) · [第 7 条 · 条件义务](条文补录402.lean#L1679) · [第 8 条 · 分句条件义务](条文补录602.lean#L1457) · [第 9 条 · 擅自行为限制](条文补录1301.lean#L1287) · [第 10 条 · 义务](行为规范007.lean#L126) · [第 11 条 · 规定要求核对](条文补录1401.lean#L1131) · [第 13 条 · 明示记载内容核对](条文补录3001.lean#L350) · [第 15 条 · 数量上限](条文补录102.lean#L264) · [16](浙江省石油天然气管道建设和保护条例.lean#L32) · [第 17 条 · 并列依据核对](条文补录2301.lean#L852) · [第 18 条 · 阶段义务](条文补录501.lean#L1263) · [第 19 条 · 条件禁止](条文补录402.lean#L1692) · [第 20 条 · 期限余量](数值规则.lean#L1835) · [第 22 条 · 义务](行为规范007.lean#L130) · [第 23 条 · 义务](行为规范007.lean#L134) · [第 24 条 · 义务](行为规范007.lean#L138) · [第 25 条 · 条件义务](条文补录402.lean#L1705) · [第 27 条 · 分句条件禁止](条文补录602.lean#L1470) · [第 29 条 · 提前量](条文补录102.lean#L284) · [第 32 条 · 条件义务](条文补录402.lean#L1718) · [第 34 条 · 义务](行为规范007.lean#L142) · [第 35 条 · 义务](行为规范007.lean#L146) · [第 36 条 · 义务](行为规范007.lean#L150) · [第 37 条 · 立即办理](条文补录1202.lean#L143) · [第 40 条 · 分句条件禁止](条文补录602.lean#L1483) · [第 41 条 · 法律行政法规转致](条文补录1001.lean#L1482) · [第 42 条 · 罚款区间](条文补录003.lean#L2464) · [第 44 条 · 罚款区间](条文补录003.lean#L2485) · [第 45 条 · 罚款区间](条文补录003.lean#L2498) · [第 46 条 · 罚款区间](条文补录003.lean#L2511) · [第 47 条 · 罚款区间](条文补录003.lean#L2524) · [第 49 条 · 任一情形](条文补录003.lean#L2539) |
 | [浙江省矿产资源管理条例](原文/浙江省矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285595b414fb) | 41 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L460) · [第 3 条 · 义务](行为规范007.lean#L157) · [第 4 条 · 规定要求核对](条文补录1401.lean#L1144) · [第 5 条 · 规划方案核对](条文补录1401.lean#L1157) · [第 7 条 · 县级以上职责](条文补录702.lean#L703) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L689) · [第 9 条 · 并列行为核对](条文补录2301.lean#L866) · [第 10 条 · 义务](行为规范007.lean#L161) · [第 11 条 · 报批后单项程序核对](条文补录4501.lean#L116) · [第 12 条 · 协调关系核对](条文补录2701.lean#L792) · [第 13 条 · 条件下的义务与禁止](条文补录602.lean#L1496) · [第 16 条 · 适应关系核对](条文补录2701.lean#L805) · [第 17 条 · 义务](行为规范007.lean#L165) · [第 18 条 · 义务](行为规范007.lean#L169) · [第 24 条 · 条件义务](条文补录402.lean#L1731) · [第 25 条 · 义务](行为规范007.lean#L173) · [第 26 条 · 分句条件义务](条文补录602.lean#L1509) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L1300) · [第 28 条 · 分句条件义务](条文补录602.lean#L1522) · [第 29 条 · 义务](行为规范007.lean#L177) · [30](浙江省矿产资源管理条例.lean#L11) · [第 31 条 · 义务](行为规范007.lean#L181) · [第 33 条 · 会同分工核对](条文补录4401.lean#L124) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1313) · [35](浙江省矿产资源管理条例.lean#L39) · [第 38 条 · 罚款上限](条文补录102.lean#L300) · [第 40 条 · 任一情形](条文补录003.lean#L2557) |
 | [浙江省社会养老服务促进条例](原文/浙江省社会养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92df1f017ca1c2c5d97b60) | 56 | [第 2 条 · 地域和事项](条文补录302.lean#L1065) · [第 3 条 · 依明示要求办理](条文补录1801.lean#L909) · [第 5 条 · 各级职责](条文补录702.lean#L716) · [第 6 条 · 县级以上职责](条文补录702.lean#L729) · [7](浙江省社会养老服务促进条例.lean#L11) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L922) · [第 9 条 · 直接负责事项](条文补录801.lean#L1106) · [第 10 条 · 义务](行为规范007.lean#L188) · [第 11 条 · 义务](行为规范007.lean#L192) · [第 12 条 · 鼓励事项](条文补录1501.lean#L1594) · [第 13 条 · 村居委员会职责](条文补录702.lean#L742) · [第 14 条 · 条件义务](条文补录402.lean#L1744) · [第 15 条 · 义务](行为规范007.lean#L196) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L1581) · [第 17 条 · 规划方案核对](条文补录1401.lean#L1170) · [第 19 条 · 义务](行为规范007.lean#L200) · [第 20 条 · 规定要求核对](条文补录1401.lean#L1183) · [第 21 条 · 义务](行为规范007.lean#L204) · [第 22 条 · 义务](行为规范007.lean#L208) · [第 23 条 · 义务](行为规范007.lean#L212) · [第 24 条 · 健全或完善事项](条文补录1601.lean#L1078) · [第 25 条 · 并列义务](条文补录402.lean#L1757) · [第 26 条 · 条件义务](条文补录402.lean#L1770) · [第 27 条 · 义务](行为规范007.lean#L216) · [第 29 条 · 并列两项任务](条文补录1101.lean#L1144) · [第 30 条 · 义务](行为规范007.lean#L220) · [第 32 条 · 义务](行为规范007.lean#L224) · [第 33 条 · 义务](行为规范007.lean#L228) · [第 34 条 · 义务](行为规范007.lean#L232) · [第 35 条 · 义务](行为规范007.lean#L236) · [第 36 条 · 义务](行为规范007.lean#L240) · [第 37 条 · 义务](行为规范007.lean#L244) · [第 38 条 · 义务](行为规范007.lean#L248) · [第 40 条 · 义务](行为规范007.lean#L252) · [第 41 条 · 义务](行为规范007.lean#L256) · [第 42 条 · 可选办理方式](条文补录3101.lean#L908) · [第 43 条 · 可选办理方式](条文补录3101.lean#L922) · [第 44 条 · 义务](行为规范007.lean#L260) · [第 45 条 · 义务](行为规范007.lean#L264) · [第 46 条 · 义务](行为规范007.lean#L268) · [47](浙江省社会养老服务促进条例.lean#L28) · [第 48 条 · 义务](行为规范007.lean#L272) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L1091) · [第 50 条 · 义务](行为规范007.lean#L276) · [第 52 条 · 法律行政法规转致](条文补录1001.lean#L1495) · [第 53 条 · 罚款区间](数值规则.lean#L1849) · [第 54 条 · 倍数罚款](条文补录102.lean#L311) · [第 55 条 · 任一情形](条文补录003.lean#L2576) |
+| [浙江省社会救助条例](原文/浙江省社会救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752ef812290682) | 63 | [第 4 条 · 县级以上职责](条文补录702.lean#L755) · [第 5 条 · 义务](行为规范007.lean#L283) · [第 6 条 · 乡镇和街道职责](条文补录702.lean#L768) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1608) · [9](浙江省社会救助条例.lean#L11) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L129) · [第 11 条 · 工作日数余量](条文补录004.lean#L14) · [第 13 条 · 可选申请及提议](条文补录3101.lean#L936) · [第 14 条 · 未满周岁](条文补录102.lean#L325) · [第 15 条 · 分句条件义务](条文补录602.lean#L1535) · [第 16 条 · 主体许可行为](条文补录902.lean#L259) · [第 20 条 · 并列义务](条文补录402.lean#L1783) · [第 24 条 · 义务](行为规范007.lean#L287) · [第 25 条 · 义务](行为规范007.lean#L291) · [第 27 条 · 许可条件与依据](条文补录2101.lean#L1091) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L372) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1595) · [第 31 条 · 阶段义务](条文补录501.lean#L1276) · [第 34 条 · 明示途径核对](条文补录2701.lean#L818) · [第 35 条 · 并列行为核对](条文补录2301.lean#L880) · [第 37 条 · 单类引用要求核对](条文补录5201.lean#L387) · [第 38 条 · 任一情形](条文补录004.lean#L29) · [39](浙江省社会救助条例.lean#L28) · [第 40 条 · 条件许可行为](条文补录902.lean#L272) · [第 42 条 · 两类引用要求核对](条文补录5201.lean#L402) · [第 43 条 · 鼓励事项](条文补录1501.lean#L1622) · [第 44 条 · 县级以上职责](条文补录702.lean#L781) · [第 45 条 · 义务](行为规范007.lean#L295) · [第 46 条 · 义务](行为规范007.lean#L299) · [第 47 条 · 义务](行为规范007.lean#L303) · [第 48 条 · 及时办理](条文补录1202.lean#L156) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L1104) · [第 50 条 · 义务](行为规范007.lean#L307) · [第 51 条 · 列举情形之一](条文补录302.lean#L1082) · [第 52 条 · 义务](行为规范007.lean#L311) · [第 53 条 · 阶段义务](条文补录501.lean#L1289) · [第 54 条 · 乡镇和街道职责](条文补录702.lean#L794) · [第 57 条 · 义务](行为规范007.lean#L315) · [第 58 条 · 期限余量](数值规则.lean#L1867) · [第 59 条 · 法律行政法规转致](条文补录1001.lean#L1508) · [第 60 条 · 列举情形择一核对](条文补录4201.lean#L431) · [第 62 条 · 许可条件与依据](条文补录2101.lean#L1104) |
+| [浙江省禁毒条例](原文/浙江省禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b91382e65489b) | 54 | [第 2 条 · 义务](行为规范007.lean#L322) · [第 3 条 · 分项义务](条文补录302.lean#L1103) · [第 5 条 · 义务](行为规范007.lean#L326) · [第 6 条 · 义务](行为规范007.lean#L330) · [第 7 条 · 义务](行为规范007.lean#L334) · [第 10 条 · 义务](行为规范007.lean#L338) · [第 11 条 · 义务](行为规范007.lean#L342) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L1117) · [13](浙江省禁毒条例.lean#L11) · [第 17 条 · 日数余量](条文补录004.lean#L46) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L1326) · [第 19 条 · 日数余量](条文补录004.lean#L63) · [第 20 条 · 义务](行为规范007.lean#L346) · [第 24 条 · 禁止](行为规范007.lean#L350) · [第 25 条 · 义务](行为规范007.lean#L354) · [第 26 条 · 义务](行为规范007.lean#L358) · [第 27 条 · 义务](行为规范007.lean#L362) · [第 28 条 · 条件许可行为](条文补录902.lean#L285) · [第 30 条 · 分句条件义务](条文补录602.lean#L1548) · [第 31 条 · 条件义务](条文补录402.lean#L1796) · [第 34 条 · 义务](行为规范007.lean#L366) · [第 35 条 · 期限余量](数值规则.lean#L1882) · [40](浙江省禁毒条例.lean#L29) · [第 41 条 · 义务](行为规范007.lean#L370) · [第 42 条 · 义务](行为规范007.lean#L374) · [第 43 条 · 分句条件义务](条文补录602.lean#L1561) · [第 44 条 · 许可条件与方式](条文补录2101.lean#L1117) · [第 45 条 · 乡镇和街道职责](条文补录702.lean#L807) · [第 46 条 · 法律行政法规转致](条文补录1001.lean#L1521) · [第 47 条 · 罚款区间](条文补录004.lean#L77) · [第 48 条 · 罚款区间](条文补录004.lean#L90) · [第 49 条 · 罚款区间](条文补录004.lean#L103) · [第 50 条 · 罚款区间](条文补录004.lean#L116) · [第 51 条 · 罚款区间](条文补录004.lean#L133) · [第 52 条 · 罚款区间](条文补录004.lean#L146) · [第 53 条 · 罚款区间](条文补录004.lean#L160) |
+| [浙江省科学技术普及条例](原文/浙江省科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0188dd3232934cf6) | 54 | [第 2 条 · 地域和事项](条文补录302.lean#L1126) · [第 4 条 · 义务](行为规范001.lean#L982) · [第 5 条 · 鼓励事项](条文补录1501.lean#L1636) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L935) · [第 7 条 · 义务](行为规范001.lean#L986) · [第 8 条 · 义务](行为规范001.lean#L990) · [第 9 条 · 义务](行为规范001.lean#L994) · [第 10 条 · 义务](行为规范001.lean#L998) · [第 11 条 · 义务](行为规范001.lean#L1002) · [第 12 条 · 义务](行为规范001.lean#L1006) · [第 13 条 · 义务](行为规范001.lean#L1010) · [第 14 条 · 义务](行为规范001.lean#L1014) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L948) · [第 16 条 · 并列三项任务](条文补录1101.lean#L1157) · [第 17 条 · 纳入或列入事项](条文补录1601.lean#L1130) · [第 18 条 · 行动与明示依据核对](条文补录2501.lean#L702) · [第 19 条 · 义务](行为规范001.lean#L1018) · [第 20 条 · 会同办理](条文补录1202.lean#L169) · [第 21 条 · 义务](行为规范001.lean#L1022) · [第 22 条 · 义务](行为规范001.lean#L1026) · [第 23 条 · 支持事项](条文补录1501.lean#L1650) · [第 24 条 · 义务](行为规范001.lean#L1030) · [25](浙江省科学技术普及条例.lean#L11) · [第 26 条 · 及时办理](条文补录1202.lean#L182) · [第 27 条 · 分句条件义务](条文补录602.lean#L1574) · [第 28 条 · 义务](行为规范001.lean#L1034) · [第 29 条 · 鼓励事项](条文补录1501.lean#L1664) · [第 30 条 · 县级以上职责](条文补录702.lean#L820) · [第 31 条 · 义务](行为规范001.lean#L1038) · [第 32 条 · 并列三项任务](条文补录1101.lean#L1170) · [第 33 条 · 义务](行为规范001.lean#L1042) · [第 34 条 · 明确事项核对](条文补录3001.lean#L363) · [第 35 条 · 结合特定情况办理](条文补录1801.lean#L961) · [第 36 条 · 许可条件与方式](条文补录2101.lean#L1130) · [第 37 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1609) · [39](浙江省科学技术普及条例.lean#L29) · [第 40 条 · 义务](行为规范001.lean#L1046) · [第 41 条 · 义务](行为规范001.lean#L1050) · [第 42 条 · 主体许可行为](条文补录902.lean#L298) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L1623) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L1678) · [第 46 条 · 义务](行为规范001.lean#L1054) · [第 47 条 · 义务](行为规范001.lean#L1058) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1637) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L1651) · [第 50 条 · 义务](行为规范001.lean#L1062) · [第 51 条 · 义务](行为规范001.lean#L1066) · [第 52 条 · 义务](行为规范001.lean#L1070) |
+| [浙江省科学技术进步条例](原文/浙江省科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b37a254631c3a) | 81 | [第 2 条 · 地域和事项](条文补录302.lean#L1143) · [第 4 条 · 义务](行为规范007.lean#L381) · [第 5 条 · 直接负责事项](条文补录801.lean#L1121) · [第 6 条 · 义务](行为规范007.lean#L385) · [第 9 条 · 县级以上职责](条文补录702.lean#L833) · [第 10 条 · 义务](行为规范007.lean#L389) · [第 11 条 · 会同办理](条文补录1202.lean#L195) · [第 12 条 · 义务](行为规范007.lean#L393) · [第 13 条 · 支持职责核对](条文补录2801.lean#L1001) · [第 14 条 · 义务](行为规范007.lean#L397) · [15](浙江省科学技术进步条例.lean#L11) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L1665) · [第 19 条 · 义务](行为规范007.lean#L401) · [第 20 条 · 义务](行为规范007.lean#L405) · [21](浙江省科学技术进步条例.lean#L37) · [第 22 条 · 义务](行为规范007.lean#L409) · [第 23 条 · 义务](行为规范007.lean#L413) · [第 24 条 · 遵照依据核对](条文补录2701.lean#L831) · [第 25 条 · 义务](行为规范007.lean#L417) · [第 26 条 · 义务](行为规范007.lean#L421) · [第 27 条 · 义务](行为规范007.lean#L425) · [第 28 条 · 并列两项任务](条文补录1101.lean#L1196) · [第 29 条 · 支持职责核对](条文补录2801.lean#L1014) · [第 30 条 · 义务](行为规范007.lean#L429) · [第 31 条 · 义务](行为规范007.lean#L433) · [第 32 条 · 义务](行为规范007.lean#L437) · [第 33 条 · 义务](行为规范007.lean#L441) · [第 34 条 · 单类引用要求核对](条文补录5201.lean#L417) · [第 36 条 · 义务](行为规范007.lean#L445) · [第 38 条 · 义务](行为规范007.lean#L449) · [第 39 条 · 根据实际情况办理](条文补录1801.lean#L974) · [第 40 条 · 义务](行为规范007.lean#L453) · [第 41 条 · 义务](行为规范007.lean#L457) · [第 42 条 · 义务](行为规范007.lean#L461) · [第 43 条 · 健全或完善事项](条文补录1601.lean#L1143) · [第 44 条 · 义务](行为规范007.lean#L465) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1679) · [第 48 条 · 义务](行为规范007.lean#L469) · [第 49 条 · 义务](行为规范007.lean#L473) · [第 50 条 · 义务](行为规范007.lean#L477) · [第 52 条 · 并列行为核对](条文补录2301.lean#L894) · [第 54 条 · 并列义务](条文补录402.lean#L1809) · [第 55 条 · 义务](行为规范007.lean#L481) · [第 56 条 · 遵照依据核对](条文补录2701.lean#L844) · [第 57 条 · 义务](行为规范007.lean#L485) · [第 58 条 · 义务](行为规范007.lean#L489) · [第 59 条 · 义务](行为规范007.lean#L493) · [第 61 条 · 义务](行为规范007.lean#L497) · [第 62 条 · 义务](行为规范007.lean#L501) · [第 63 条 · 义务](行为规范007.lean#L505) · [第 64 条 · 义务](行为规范007.lean#L509) · [第 65 条 · 政策表述与事项](条文补录1901.lean#L1693) · [第 66 条 · 支持事项](条文补录1501.lean#L1692) · [第 67 条 · 义务](行为规范007.lean#L513) · [第 68 条 · 义务](行为规范007.lean#L517) · [第 69 条 · 可选办理方式](条文补录3101.lean#L950) · [第 70 条 · 义务](行为规范007.lean#L521) · [第 71 条 · 义务](行为规范007.lean#L525) · [第 72 条 · 义务](行为规范007.lean#L529) · [第 73 条 · 义务](行为规范007.lean#L533) · [第 75 条 · 法律行政法规转致](条文补录1001.lean#L1534) · [第 76 条 · 履职行为处分核对](条文补录3401.lean#L334) · [第 77 条 · 列举情形之一](条文补录302.lean#L1159) · [第 78 条 · 任一情形](条文补录004.lean#L173) · [第 81 条 · 施行日](条文补录004.lean#L191) |
+| [浙江省粮食安全保障条例](原文/浙江省粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c06363b12aeb) | 56 | [第 2 条 · 地域和事项](条文补录302.lean#L1181) · [第 3 条 · 逐年办理](条文补录1202.lean#L208) · [第 4 条 · 直接负责事项](条文补录801.lean#L1136) · [第 5 条 · 乡镇和街道职责](条文补录702.lean#L846) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1209) · [第 7 条 · 义务](行为规范007.lean#L540) · [9](浙江省粮食安全保障条例.lean#L11) · [第 10 条 · 两项禁止](条文补录602.lean#L1587) · [第 12 条 · 义务](行为规范007.lean#L544) · [第 13 条 · 鼓励事项](条文补录1501.lean#L1706) · [第 14 条 · 义务](行为规范007.lean#L548) · [第 15 条 · 县级以上职责](条文补录702.lean#L859) · [第 16 条 · 义务](行为规范007.lean#L552) · [第 17 条 · 决定审批主体](条文补录2201.lean#L1052) · [第 18 条 · 义务](行为规范007.lean#L556) · [第 19 条 · 标准规范核对](条文补录1401.lean#L1196) · [第 20 条 · 阶段义务](条文补录501.lean#L1302) · [第 21 条 · 批准或同意等前提](条文补录501.lean#L1315) · [第 22 条 · 报批后两项程序核对](条文补录4501.lean#L142) · [第 23 条 · 义务](行为规范007.lean#L560) · [第 24 条 · 义务](行为规范007.lean#L564) · [第 25 条 · 分项义务](条文补录302.lean#L1199) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L857) · [第 29 条 · 分项禁止](条文补录302.lean#L1218) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1720) · [第 31 条 · 义务](行为规范007.lean#L568) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L1143) · [33](浙江省粮食安全保障条例.lean#L26) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L1156) · [第 35 条 · 义务](行为规范007.lean#L572) · [第 36 条 · 义务](行为规范007.lean#L576) · [第 37 条 · 义务](行为规范007.lean#L580) · [第 38 条 · 义务](行为规范007.lean#L584) · [第 39 条 · 可选决策程序](条文补录3101.lean#L964) · [第 40 条 · 义务](行为规范007.lean#L588) · [第 41 条 · 义务](行为规范007.lean#L592) · [第 42 条 · 制定编制主体](条文补录2201.lean#L1065) · [第 43 条 · 条件义务](条文补录402.lean#L1822) · [第 45 条 · 行动与明示依据核对](条文补录2501.lean#L715) · [第 46 条 · 义务](行为规范007.lean#L596) · [第 48 条 · 义务](行为规范007.lean#L600) · [第 49 条 · 义务](行为规范007.lean#L604) · [第 50 条 · 法律行政法规转致](条文补录1001.lean#L1547) · [第 51 条 · 任一情形](条文补录004.lean#L204) · [第 52 条 · 任一情形](条文补录004.lean#L221) · [第 53 条 · 罚款区间](数值规则.lean#L1895) · [第 56 条 · 施行日](条文补录004.lean#L241) |
+| [浙江省精神卫生条例](原文/浙江省精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016e01fd8a530724) | 30 | [第 2 条 · 地域和事项](条文补录302.lean#L1239) · [第 3 条 · 义务](行为规范007.lean#L611) · [第 4 条 · 职责分工事项](条文补录801.lean#L1151) · [5](浙江省精神卫生条例.lean#L11) · [第 6 条 · 义务](行为规范007.lean#L615) · [第 7 条 · 义务](行为规范007.lean#L619) · [第 8 条 · 义务](行为规范007.lean#L623) · [第 9 条 · 义务](行为规范007.lean#L627) · [第 10 条 · 义务](行为规范007.lean#L631) · [第 11 条 · 义务](行为规范007.lean#L635) · [第 12 条 · 义务](行为规范007.lean#L639) · [13](浙江省精神卫生条例.lean#L28) · [第 14 条 · 义务](行为规范007.lean#L643) · [第 15 条 · 县级以上职责](条文补录702.lean#L872) · [第 16 条 · 乡镇和街道职责](条文补录702.lean#L885) · [第 17 条 · 分句条件义务](条文补录602.lean#L1600) · [第 18 条 · 义务](行为规范007.lean#L647) · [第 19 条 · 义务](行为规范007.lean#L651) · [第 20 条 · 条件义务](条文补录403.lean#L15) · [第 21 条 · 义务](行为规范007.lean#L655) · [第 22 条 · 义务](行为规范007.lean#L659) · [第 23 条 · 义务](行为规范007.lean#L663) · [第 24 条 · 依指定依据办理](条文补录1202.lean#L221) · [第 26 条 · 分项义务](条文补录302.lean#L1255) · [第 27 条 · 明示途径核对](条文补录2701.lean#L870) · [第 28 条 · 县级以上职责](条文补录702.lean#L898) · [第 29 条 · 法律行政法规转致](条文补录1001.lean#L1560) · [第 30 条 · 施行日](条文补录004.lean#L254) |
+| [浙江省红十字会条例](原文/浙江省红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cd8e08235473d) | 50 | [第 2 条 · 地域和事项](条文补录302.lean#L1277) · [第 4 条 · 义务](行为规范001.lean#L1077) · [第 6 条 · 推动职责核对](条文补录2801.lean#L1027) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L1169) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L1040) · [9](浙江省红十字会条例.lean#L11) · [第 13 条 · 建立与健全事项](条文补录1601.lean#L1156) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L1169) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L1182) · [第 17 条 · 组织开展职责核对](条文补录2801.lean#L1053) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L1195) · [第 19 条 · 各级职责](条文补录702.lean#L911) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L1208) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L1066) · [第 23 条 · 普遍禁止](条文补录702.lean#L924) · [第 24 条 · 义务](行为规范001.lean#L1081) · [第 25 条 · 县级以上职责](条文补录702.lean#L937) · [第 26 条 · 一致关系核对](条文补录2701.lean#L883) · [第 27 条 · 义务](行为规范001.lean#L1085) · [第 28 条 · 义务](行为规范001.lean#L1089) · [第 29 条 · 义务](行为规范001.lean#L1093) · [第 30 条 · 义务](行为规范001.lean#L1097) · [第 31 条 · 义务](行为规范001.lean#L1101) · [第 33 条 · 义务](行为规范001.lean#L1105) · [第 34 条 · 县级以上职责](条文补录702.lean#L950) · [第 35 条 · 义务](行为规范001.lean#L1109) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1734) · [第 39 条 · 两项禁止](条文补录602.lean#L1613) · [第 41 条 · 周期办理](条文补录1202.lean#L234) · [第 42 条 · 并列行为核对](条文补录2301.lean#L908) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L1221) · [44](浙江省红十字会条例.lean#L26) · [第 45 条 · 周期办理](条文补录1202.lean#L247) · [第 47 条 · 法律行政法规转致](条文补录1001.lean#L1573) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L445) |
+| [浙江省红色资源保护传承条例](原文/浙江省红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f27e09c971f63) | 53 | [第 2 条 · 已有规定转致核对](条文补录3301.lean#L320) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L1339) · [第 7 条 · 两类引用要求核对](条文补录5201.lean#L432) · [第 9 条 · 义务](行为规范007.lean#L670) · [第 11 条 · 两项义务分句核对](条文补录4901.lean#L46) · [13](浙江省红色资源保护传承条例.lean#L11) · [第 14 条 · 义务](行为规范007.lean#L674) · [第 15 条 · 义务](行为规范007.lean#L678) · [第 16 条 · 普遍禁止](条文补录702.lean#L963) · [第 17 条 · 义务](行为规范007.lean#L682) · [第 18 条 · 阶段义务](条文补录501.lean#L1328) · [第 19 条 · 义务](行为规范007.lean#L686) · [第 20 条 · 条件义务](条文补录403.lean#L28) · [第 22 条 · 清单职责适用](条文补录2001.lean#L363) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L1352) · [第 25 条 · 分句条件义务](条文补录602.lean#L1626) · [26](浙江省红色资源保护传承条例.lean#L46) · [第 28 条 · 加强工作](条文补录1701.lean#L727) · [第 29 条 · 义务](行为规范007.lean#L690) · [第 30 条 · 义务](行为规范007.lean#L694) · [第 31 条 · 鼓励事项](条文补录1501.lean#L1748) · [第 35 条 · 鼓励事项](条文补录1501.lean#L1762) · [第 36 条 · 两项义务分句核对](条文补录4901.lean#L63) · [第 37 条 · 义务](行为规范007.lean#L698) · [第 38 条 · 各级职责](条文补录702.lean#L976) · [第 39 条 · 义务](行为规范007.lean#L702) · [第 40 条 · 义务](行为规范007.lean#L706) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1707) · [第 43 条 · 义务](行为规范007.lean#L710) · [第 44 条 · 义务](行为规范007.lean#L714) · [第 45 条 · 义务](行为规范007.lean#L718) · [第 46 条 · 义务](行为规范007.lean#L722) · [第 47 条 · 及时办理](条文补录1202.lean#L260) · [第 48 条 · 加强工作](条文补录1701.lean#L740) · [第 49 条 · 可选申请及提议](条文补录3101.lean#L978) · [第 50 条 · 法律行政法规转致](条文补录1001.lean#L1586) · [第 52 条 · 罚款区间](数值规则.lean#L1908) · [第 53 条 · 施行日](条文补录004.lean#L267) |
+| [浙江省统计工作监督管理条例](原文/浙江省统计工作监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178f78cd41742b1) | 17 | [第 4 条 · 义务](行为规范002.lean#L12) · [第 6 条 · 义务](行为规范002.lean#L16) · [8](浙江省统计工作监督管理条例.lean#L11) · [第 9 条 · 义务](行为规范002.lean#L20) · [第 10 条 · 义务](行为规范002.lean#L24) · [第 11 条 · 义务](行为规范002.lean#L28) · [第 12 条 · 阶段义务](条文补录501.lean#L1341) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L1182) · [第 14 条 · 法律行政法规转致](条文补录1001.lean#L1599) · [第 15 条 · 条件下的两项义务](条文补录602.lean#L1639) · [16](浙江省统计工作监督管理条例.lean#L36) |
+| [浙江省综合行政执法条例](原文/浙江省综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017da39736a22127) | 38 | [第 2 条 · 地域和事项](条文补录302.lean#L1293) · [第 5 条 · 义务](行为规范002.lean#L35) · [第 7 条 · 义务](行为规范002.lean#L39) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L896) · [第 9 条 · 编制文件](条文补录1601.lean#L1234) · [第 11 条 · 并列三项任务](条文补录1101.lean#L1222) · [第 12 条 · 清单职责适用](条文补录2001.lean#L377) · [第 13 条 · 列举情形之一](条文补录302.lean#L1310) · [第 14 条 · 制定文件](条文补录1601.lean#L1247) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L1260) · [16](浙江省综合行政执法条例.lean#L11) · [第 17 条 · 及时办理](条文补录1202.lean#L273) · [第 19 条 · 义务](行为规范002.lean#L43) · [第 20 条 · 义务](行为规范002.lean#L47) · [第 22 条 · 义务](行为规范002.lean#L51) · [第 23 条 · 义务](行为规范002.lean#L55) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L1195) · [第 25 条 · 义务](行为规范002.lean#L59) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L909) · [第 27 条 · 并列四项任务](条文补录1101.lean#L1235) · [第 28 条 · 依明示要求办理](条文补录1801.lean#L987) · [第 29 条 · 依规办理核对](条文补录3801.lean#L474) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1776) · [第 31 条 · 义务](行为规范002.lean#L63) · [第 32 条 · 义务](行为规范002.lean#L67) · [第 33 条 · 普遍禁止](条文补录702.lean#L989) · [第 34 条 · 义务](行为规范002.lean#L71) · [第 35 条 · 义务](行为规范002.lean#L75) · [36](浙江省综合行政执法条例.lean#L27) · [第 37 条 · 义务](行为规范002.lean#L79) |
+| [浙江省绿色低碳转型促进条例](原文/浙江省绿色低碳转型促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a064f170ea09b5) | 52 | [第 2 条 · 地域和事项](条文补录302.lean#L1330) · [第 4 条 · 义务](行为规范002.lean#L86) · [第 5 条 · 义务](行为规范002.lean#L90) · [第 6 条 · 加强工作](条文补录1701.lean#L753) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L447) · [第 9 条 · 逐项履行核对](条文补录4301.lean#L268) · [第 10 条 · 义务](行为规范002.lean#L94) · [第 11 条 · 行动与明示依据核对](条文补录2501.lean#L728) · [第 12 条 · 并列三项任务](条文补录1101.lean#L1248) · [第 13 条 · 义务](行为规范002.lean#L98) · [第 15 条 · 义务](行为规范002.lean#L102) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L922) · [第 19 条 · 义务](行为规范002.lean#L106) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L1000) · [第 21 条 · 义务](行为规范002.lean#L110) · [第 24 条 · 并列两项任务](条文补录1101.lean#L1261) · [第 25 条 · 鼓励事项](条文补录1501.lean#L1790) · [第 26 条 · 县级以上职责](条文补录702.lean#L1002) · [第 27 条 · 义务](行为规范002.lean#L114) · [第 28 条 · 依明示要求办理](条文补录1801.lean#L1013) · [第 29 条 · 并列六项任务](条文补录1101.lean#L1274) · [第 30 条 · 义务](行为规范002.lean#L118) · [第 31 条 · 县级以上职责](条文补录702.lean#L1015) · [第 32 条 · 义务](行为规范002.lean#L122) · [33](浙江省绿色低碳转型促进条例.lean#L11) · [第 34 条 · 义务](行为规范002.lean#L126) · [第 35 条 · 义务](行为规范002.lean#L130) · [第 36 条 · 依指定依据办理](条文补录1202.lean#L286) · [第 37 条 · 会同办理义务核对](条文补录4401.lean#L140) · [第 38 条 · 义务](行为规范002.lean#L134) · [第 39 条 · 加强工作](条文补录1701.lean#L766) · [第 40 条 · 义务](行为规范002.lean#L138) · [第 41 条 · 鼓励事项](条文补录1501.lean#L1804) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1721) · [第 43 条 · 会同办理义务核对](条文补录4401.lean#L156) · [第 44 条 · 义务](行为规范002.lean#L142) · [第 45 条 · 义务](行为规范002.lean#L146) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1735) · [第 47 条 · 鼓励事项](条文补录1501.lean#L1818) · [48](浙江省绿色低碳转型促进条例.lean#L31) · [第 49 条 · 义务](行为规范002.lean#L150) · [第 51 条 · 依明示要求办理](条文补录1801.lean#L1026) |
+| [浙江省绿色建筑条例](原文/浙江省绿色建筑条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529d2d9de0127) | 52 | [第 2 条 · 地域和事项](条文补录302.lean#L1346) · [第 3 条 · 义务](行为规范007.lean#L729) · [第 4 条 · 直接负责事项](条文补录801.lean#L1166) · [第 5 条 · 义务](行为规范007.lean#L733) · [7](浙江省绿色建筑条例.lean#L11) · [第 8 条 · 会同办理](条文补录1202.lean#L299) · [第 9 条 · 登记备案要求](条文补录2401.lean#L375) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L935) · [第 12 条 · 明确事项核对](条文补录3001.lean#L376) · [第 13 条 · 期限余量](数值规则.lean#L1921) · [第 14 条 · 分句条件禁止](条文补录602.lean#L1652) · [第 15 条 · 义务](行为规范007.lean#L737) · [第 16 条 · 条件禁止](条文补录403.lean#L41) · [第 17 条 · 条件义务](条文补录403.lean#L54) · [18](浙江省绿色建筑条例.lean#L31) · [第 20 条 · 分项义务](条文补录302.lean#L1364) · [第 22 条 · 义务](行为规范007.lean#L741) · [第 23 条 · 义务](行为规范007.lean#L745) · [第 24 条 · 义务](行为规范007.lean#L749) · [第 25 条 · 县级以上职责](条文补录702.lean#L1028) · [第 26 条 · 鼓励事项](条文补录1501.lean#L1832) · [第 29 条 · 依规办理核对](条文补录3801.lean#L488) · [第 30 条 · 推进职责核对](条文补录2801.lean#L1079) · [第 32 条 · 依指定依据办理](条文补录1202.lean#L312) · [第 33 条 · 义务](行为规范007.lean#L753) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L1749) · [第 35 条 · 鼓励与支持事项](条文补录1501.lean#L1846) · [第 37 条 · 县级以上职责](条文补录702.lean#L1041) · [第 39 条 · 鼓励事项](条文补录1501.lean#L1860) · [第 40 条 · 鼓励事项](条文补录1501.lean#L1874) · [第 41 条 · 标准规范核对](条文补录1401.lean#L1209) · [第 42 条 · 县级以上职责](条文补录702.lean#L1054) · [第 43 条 · 法律行政法规转致](条文补录1001.lean#L1612) · [第 44 条 · 罚款区间](条文补录004.lean#L280) · [第 45 条 · 任一情形](条文补录004.lean#L293) · [第 46 条 · 罚款区间](条文补录004.lean#L309) · [第 47 条 · 罚款区间](条文补录004.lean#L322) · [第 48 条 · 罚款区间](条文补录004.lean#L335) · [第 49 条 · 履职行为处分核对](条文补录3401.lean#L348) |
+| [浙江省职工基本养老保险条例](原文/浙江省职工基本养老保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c144f1b60) | 60 | [第 2 条 · 另有规定转致核对](条文补录3301.lean#L334) · [第 3 条 · 适应关系核对](条文补录2701.lean#L948) · [第 5 条 · 义务](行为规范007.lean#L760) · [第 6 条 · 直接负责事项](条文补录801.lean#L1181) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1888) · [第 9 条 · 决定审批主体](条文补录2201.lean#L1078) · [第 10 条 · 比例上限](条文补录102.lean#L338) · [第 11 条 · 许可条件与依据](条文补录2101.lean#L1208) · [第 12 条 · 日数余量](条文补录004.lean#L349) · [第 13 条 · 义务](行为规范007.lean#L764) · [15](浙江省职工基本养老保险条例.lean#L11) · [第 17 条 · 期限余量](数值规则.lean#L1936) · [第 18 条 · 制定编制主体](条文补录2201.lean#L1091) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L1365) · [第 21 条 · 按时办理](条文补录1202.lean#L325) · [26](浙江省职工基本养老保险条例.lean#L34) · [第 28 条 · 制定文件](条文补录1601.lean#L1273) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L1020) · [第 36 条 · 报批后单项程序核对](条文补录4501.lean#L155) · [第 39 条 · 分项义务](条文补录302.lean#L1384) · [第 40 条 · 分项义务](条文补录302.lean#L1406) · [第 41 条 · 分项义务](条文补录302.lean#L1428) · [第 42 条 · 义务](行为规范007.lean#L768) · [第 43 条 · 并列两项任务](条文补录1101.lean#L1287) · [第 45 条 · 禁止](行为规范007.lean#L772) · [第 46 条 · 义务与禁止](条文补录602.lean#L1665) · [第 47 条 · 行使条件与完整事项](条文补录2101.lean#L1221) · [第 48 条 · 义务](行为规范007.lean#L776) · [第 49 条 · 列举行为择一核对](条文补录4201.lean#L459) · [第 50 条 · 罚款区间](条文补录004.lean#L363) · [第 52 条 · 罚款区间](条文补录004.lean#L377) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1625) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L1638) · [第 55 条 · 日数余量](条文补录004.lean#L391) · [第 56 条 · 条件许可行为](条文补录902.lean#L311) · [第 57 条 · 许可条件与依据](条文补录2101.lean#L1234) · [第 58 条 · 单类引用要求核对](条文补录5201.lean#L462) |
+| [浙江省航道管理条例](原文/浙江省航道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176888db0911552) | 49 | [第 2 条 · 地域和事项](条文补录302.lean#L1448) · [第 3 条 · 县级以上职责](条文补录702.lean#L1067) · [第 4 条 · 行动与明示依据核对](条文补录2501.lean#L741) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L1378) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L961) · [第 7 条 · 明确事项核对](条文补录3001.lean#L389) · [第 8 条 · 公告发布主体](条文补录2201.lean#L1104) · [第 9 条 · 普遍禁止](条文补录702.lean#L1080) · [10](浙江省航道管理条例.lean#L11) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L974) · [第 12 条 · 义务](行为规范007.lean#L783) · [13](浙江省航道管理条例.lean#L34) · [第 15 条 · 条件义务](条文补录403.lean#L67) · [第 16 条 · 分句条件义务](条文补录602.lean#L1678) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L1247) · [第 18 条 · 条件义务](条文补录403.lean#L80) · [第 19 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 21 条 · 义务](行为规范007.lean#L787) · [第 22 条 · 及时办理](条文补录1202.lean#L338) · [第 23 条 · 阶段义务](条文补录501.lean#L1354) · [第 24 条 · 禁止行为](条文补录004.lean#L404) · [第 25 条 · 义务](行为规范007.lean#L791) · [第 26 条 · 条件义务](条文补录403.lean#L93) · [第 27 条 · 条件义务](条文补录403.lean#L106) · [第 29 条 · 条件禁令分支核对](条文补录3701.lean#L1034) · [第 30 条 · 数量上限](条文补录102.lean#L353) · [第 31 条 · 分句条件义务](条文补录602.lean#L1691) · [第 32 条 · 条件义务](条文补录403.lean#L119) · [第 33 条 · 及时办理](条文补录1202.lean#L351) · [第 34 条 · 条件义务](条文补录403.lean#L132) · [第 35 条 · 提前量](条文补录102.lean#L365) · [第 36 条 · 分句条件义务](条文补录602.lean#L1704) · [第 37 条 · 公示公开要求](条文补录2401.lean#L388) · [第 38 条 · 及时办理](条文补录1202.lean#L364) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L1260) · [第 40 条 · 法律行政法规转致](条文补录1001.lean#L1651) · [第 41 条 · 罚款区间](条文补录004.lean#L423) · [第 42 条 · 罚款区间](条文补录004.lean#L437) · [第 43 条 · 罚款区间](条文补录004.lean#L451) · [第 45 条 · 罚款区间](数值规则.lean#L1951) · [第 46 条 · 任一情形](条文补录004.lean#L464) |
+| [浙江省艾滋病防治条例](原文/浙江省艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017684388200039d) | 60 | [第 2 条 · 地域和事项](条文补录302.lean#L1465) · [第 4 条 · 义务](行为规范007.lean#L798) · [第 5 条 · 义务](行为规范007.lean#L802) · [第 6 条 · 协助职责核对](条文补录2801.lean#L1092) · [第 8 条 · 义务](行为规范007.lean#L806) · [第 9 条 · 义务](行为规范007.lean#L810) · [第 10 条 · 义务](行为规范007.lean#L814) · [第 11 条 · 义务](行为规范007.lean#L818) · [第 13 条 · 义务](行为规范007.lean#L822) · [第 14 条 · 乡镇和街道职责](条文补录702.lean#L1093) · [第 15 条 · 义务](行为规范007.lean#L826) · [第 16 条 · 义务](行为规范007.lean#L830) · [第 17 条 · 义务](行为规范007.lean#L834) · [第 19 条 · 县级以上职责](条文补录702.lean#L1106) · [第 20 条 · 分句条件义务](条文补录602.lean#L1717) · [第 26 条 · 义务](行为规范007.lean#L838) · [第 29 条 · 义务](行为规范007.lean#L842) · [第 33 条 · 义务](行为规范007.lean#L846) · [第 36 条 · 义务](行为规范007.lean#L850) · [41](浙江省艾滋病防治条例.lean#L11) · [第 44 条 · 义务](行为规范007.lean#L854) · [第 46 条 · 可选办理方式](条文补录3101.lean#L992) · [47](浙江省艾滋病防治条例.lean#L33) · [第 49 条 · 法律行政法规转致](条文补录1001.lean#L1664) · [第 51 条 · 罚款区间](数值规则.lean#L1964) · [第 53 条 · 罚款区间](条文补录004.lean#L481) · [第 54 条 · 罚款区间](条文补录004.lean#L495) |
+| [浙江省蚕种管理条例](原文/浙江省蚕种管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b101752a1f8b4002e0) | 35 | [第 3 条 · 义务](行为规范007.lean#L861) · [第 4 条 · 县级以上职责](条文补录702.lean#L1119) · [第 5 条 · 主体许可行为](条文补录902.lean#L324) · [第 6 条 · 义务](行为规范007.lean#L865) · [第 7 条 · 县级以上职责](条文补录702.lean#L1132) · [第 8 条 · 义务](行为规范007.lean#L869) · [第 10 条 · 条件禁止](条文补录403.lean#L145) · [第 12 条 · 全部条件](条文补录004.lean#L508) · [第 13 条 · 全部条件](条文补录004.lean#L527) · [第 14 条 · 期限余量](数值规则.lean#L1977) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1391) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1404) · [第 19 条 · 并列义务](条文补录403.lean#L158) · [20](浙江省蚕种管理条例.lean#L11) · [第 21 条 · 义务](行为规范007.lean#L873) · [第 23 条 · 义务](行为规范007.lean#L877) · [第 24 条 · 列举情形之一](条文补录302.lean#L1481) · [第 25 条 · 并列行为核对](条文补录2301.lean#L922) · [第 26 条 · 法律行政法规转致](条文补录1001.lean#L1677) · [第 27 条 · 罚款区间](条文补录004.lean#L543) · [第 28 条 · 罚款区间](条文补录004.lean#L558) · [第 29 条 · 罚款区间](条文补录004.lean#L577) · [30](浙江省蚕种管理条例.lean#L27) · [第 31 条 · 罚款区间](条文补录004.lean#L590) · [第 32 条 · 任一情形](条文补录004.lean#L603) · [第 33 条 · 任一情形](条文补录004.lean#L618) |
+| [浙江省街道人大工作条例](原文/浙江省街道人大工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101709aa0b4652b69) | 22 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L502) · [第 4 条 · 义务](行为规范007.lean#L884) · [第 5 条 · 并列行为核对](条文补录2301.lean#L936) · [第 6 条 · 义务](行为规范007.lean#L888) · [7](浙江省街道人大工作条例.lean#L11) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L1105) · [第 9 条 · 分项义务](条文补录302.lean#L1501) · [第 11 条 · 义务](行为规范007.lean#L892) · [第 12 条 · 阶段义务](条文补录501.lean#L1367) · [第 13 条 · 义务](行为规范007.lean#L896) · [第 14 条 · 并列行为核对](条文补录2301.lean#L950) · [第 15 条 · 阶段义务](条文补录501.lean#L1380) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L1006) · [21](浙江省街道人大工作条例.lean#L31) · [第 22 条 · 施行日](条文补录004.lean#L636) |
+| [浙江省见义勇为人员奖励和保障条例](原文/浙江省见义勇为人员奖励和保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176843db29103b1) | 23 | [第 2 条 · 地域和事项](条文补录302.lean#L1526) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L1039) · [第 5 条 · 义务](行为规范007.lean#L903) · [第 7 条 · 主体许可行为](条文补录902.lean#L337) · [第 8 条 · 分句条件义务](条文补录602.lean#L1730) · [第 9 条 · 任一情形](条文补录004.lean#L649) · [第 11 条 · 决定审批主体](条文补录2201.lean#L1117) · [13](浙江省见义勇为人员奖励和保障条例.lean#L11) · [第 14 条 · 主体许可行为](条文补录902.lean#L350) · [第 15 条 · 义务与禁止](条文补录602.lean#L1743) · [第 16 条 · 条件许可行为](条文补录902.lean#L363) · [第 17 条 · 条件义务](条文补录403.lean#L171) · [19](浙江省见义勇为人员奖励和保障条例.lean#L26) · [第 21 条 · 任一情形](条文补录004.lean#L667) |
+| [浙江省计量监督管理条例](原文/浙江省计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b3e9161eb071d) | 50 | [第 2 条 · 地域和事项](条文补录302.lean#L1543) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1222) · [第 4 条 · 层级职责核对](条文补录4701.lean#L118) · [第 5 条 · 义务](行为规范007.lean#L910) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L1902) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L477) · [第 9 条 · 全部条件](条文补录004.lean#L684) · [第 10 条 · 条件义务](条文补录403.lean#L184) · [第 13 条 · 禁止行为](条文补录004.lean#L702) · [第 14 条 · 分句条件禁止](条文补录602.lean#L1756) · [第 15 条 · 工作日数余量](条文补录004.lean#L722) · [第 16 条 · 义务](行为规范007.lean#L914) · [18](浙江省计量监督管理条例.lean#L11) · [第 19 条 · 期限余量](数值规则.lean#L1990) · [第 20 条 · 日数余量](条文补录004.lean#L741) · [第 22 条 · 工作日数余量](条文补录004.lean#L755) · [第 23 条 · 日数余量](条文补录004.lean#L770) · [24](浙江省计量监督管理条例.lean#L38) · [第 25 条 · 禁止行为](条文补录004.lean#L784) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1417) · [第 27 条 · 分句条件义务](条文补录602.lean#L1769) · [第 28 条 · 分句条件义务](条文补录602.lean#L1782) · [第 29 条 · 标准规范核对](条文补录1401.lean#L1235) · [第 32 条 · 行动合法性核对](条文补录2501.lean#L754) · [第 33 条 · 义务](行为规范007.lean#L918) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L1286) · [第 36 条 · 普遍禁止](条文补录702.lean#L1145) · [第 37 条 · 义务](行为规范007.lean#L922) · [第 38 条 · 工作日数余量](条文补录004.lean#L801) · [第 39 条 · 法律行政法规转致](条文补录1001.lean#L1690) · [第 40 条 · 罚款区间](条文补录004.lean#L815) · [第 41 条 · 罚款区间](条文补录004.lean#L832) · [第 42 条 · 罚款区间](条文补录004.lean#L845) · [第 43 条 · 罚款区间](条文补录004.lean#L860) · [第 44 条 · 罚款区间](条文补录004.lean#L873) · [第 45 条 · 罚款区间](条文补录004.lean#L891) · [第 46 条 · 罚款区间](条文补录004.lean#L904) · [第 47 条 · 任一情形](条文补录004.lean#L917) |
+| [浙江省违法建筑处置规定](原文/浙江省违法建筑处置规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529d8aa02016d) | 31 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L132) · [3](浙江省违法建筑处置规定.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L516) · [第 6 条 · 直接负责事项](条文补录801.lean#L1196) · [第 7 条 · 义务](行为规范007.lean#L929) · [第 8 条 · 主体权利行使](条文补录902.lean#L376) · [第 9 条 · 分句条件义务](条文补录602.lean#L1795) · [第 10 条 · 责令改正主体](条文补录2201.lean#L1130) · [第 11 条 · 任一情形](条文补录004.lean#L936) · [第 12 条 · 并列义务](条文补录403.lean#L197) · [第 14 条 · 分句条件义务](条文补录602.lean#L1808) · [第 15 条 · 分句条件义务](条文补录602.lean#L1821) · [第 16 条 · 条件许可行为](条文补录902.lean#L389) · [18](浙江省违法建筑处置规定.lean#L33) · [第 19 条 · 分句条件义务](条文补录603.lean#L14) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L1048) · [第 21 条 · 义务](行为规范007.lean#L933) · [第 22 条 · 义务](行为规范007.lean#L937) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1430) · [第 24 条 · 分句条件义务](条文补录603.lean#L27) · [第 25 条 · 任一情形](条文补录004.lean#L955) · [第 27 条 · 罚款区间](数值规则.lean#L2005) · [第 28 条 · 罚款区间](条文补录004.lean#L971) |
+| [浙江省道路运输条例](原文/浙江省道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b01826831bad744f2) | 84 | [第 2 条 · 地域和事项](条文补录302.lean#L1560) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1248) · [第 4 条 · 义务](行为规范007.lean#L944) · [第 5 条 · 县级以上职责](条文补录702.lean#L1158) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L1763) · [第 7 条 · 义务](行为规范007.lean#L948) · [第 8 条 · 提前量](条文补录102.lean#L379) · [第 9 条 · 先义务后禁止分句核对](条文补录4901.lean#L80) · [第 10 条 · 阶段义务](条文补录501.lean#L1393) · [第 12 条 · 条件下的义务与禁止](条文补录603.lean#L40) · [第 13 条 · 义务](行为规范007.lean#L952) · [第 14 条 · 全部条件](条文补录004.lean#L985) · [第 15 条 · 分项义务](条文补录302.lean#L1578) · [第 17 条 · 义务](行为规范007.lean#L956) · [第 18 条 · 条件下的两项义务](条文补录603.lean#L53) · [第 19 条 · 数量上限](条文补录102.lean#L392) · [第 20 条 · 条件义务](条文补录403.lean#L210) · [第 21 条 · 分项义务](条文补录302.lean#L1597) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L492) · [第 24 条 · 分项义务](条文补录302.lean#L1618) · [第 25 条 · 普遍禁止](条文补录702.lean#L1171) · [第 26 条 · 义务](行为规范007.lean#L960) · [第 27 条 · 阶段义务](条文补录501.lean#L1406) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L1777) · [第 29 条 · 公示公开要求](条文补录2401.lean#L401) · [第 30 条 · 义务](行为规范007.lean#L964) · [第 31 条 · 鼓励事项](条文补录1501.lean#L1916) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L1791) · [第 34 条 · 条件义务](条文补录403.lean#L223) · [第 35 条 · 普遍禁止](条文补录702.lean#L1184) · [第 36 条 · 鼓励事项](条文补录1501.lean#L1930) · [第 37 条 · 义务](行为规范007.lean#L968) · [第 39 条 · 义务](行为规范007.lean#L972) · [第 40 条 · 另有规定转致核对](条文补录3301.lean#L348) · [第 41 条 · 义务](行为规范007.lean#L976) · [第 43 条 · 鼓励事项](条文补录1501.lean#L1944) · [第 45 条 · 义务](行为规范007.lean#L980) · [第 46 条 · 义务](行为规范007.lean#L984) · [第 47 条 · 条件下的两项义务](条文补录603.lean#L66) · [第 49 条 · 分项义务](条文补录302.lean#L1641) · [第 51 条 · 依明示要求办理](条文补录1801.lean#L1052) · [第 52 条 · 义务](行为规范007.lean#L988) · [第 53 条 · 标准规范核对](条文补录1401.lean#L1261) · [54](浙江省道路运输条例.lean#L11) · [第 55 条 · 期限余量](数值规则.lean#L2018) · [第 56 条 · 义务](行为规范007.lean#L992) · [第 57 条 · 日数余量](条文补录004.lean#L1005) · [第 58 条 · 义务](行为规范007.lean#L996) · [第 59 条 · 法律行政法规转致](条文补录1001.lean#L1703) · [第 60 条 · 义务](行为规范007.lean#L1000) · [61](浙江省道路运输条例.lean#L33) · [第 64 条 · 分句条件义务](条文补录603.lean#L79) · [第 65 条 · 日数余量](条文补录004.lean#L1018) · [第 66 条 · 义务](行为规范007.lean#L1004) · [第 67 条 · 义务](行为规范007.lean#L1008) · [第 68 条 · 义务](行为规范007.lean#L1012) · [第 69 条 · 义务](行为规范007.lean#L1016) · [第 70 条 · 义务](行为规范007.lean#L1020) · [第 71 条 · 法律行政法规转致](条文补录1001.lean#L1716) · [第 72 条 · 罚款区间](条文补录004.lean#L1031) · [第 73 条 · 罚款区间](条文补录004.lean#L1045) · [第 74 条 · 罚款区间](条文补录004.lean#L1059) · [第 75 条 · 罚款区间](条文补录004.lean#L1072) · [第 76 条 · 罚款区间](条文补录004.lean#L1091) · [第 77 条 · 罚款区间](条文补录004.lean#L1109) · [第 78 条 · 罚款区间](条文补录004.lean#L1123) · [第 79 条 · 罚款区间](条文补录004.lean#L1136) · [第 81 条 · 任一情形](条文补录004.lean#L1154) · [第 83 条 · 条件履责分支核对](条文补录3701.lean#L1062) |
+| [浙江省鉴湖水域保护条例](原文/浙江省鉴湖水域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285fcf9d1ef9) | 19 | [2](浙江省鉴湖水域保护条例.lean#L11) · [3](浙江省鉴湖水域保护条例.lean#L43) · [第 4 条 · 并列义务](条文补录403.lean#L236) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L1443) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L987) · [第 8 条 · 并列行为核对](条文补录2301.lean#L964) · [第 9 条 · 立即办理](条文补录1202.lean#L377) · [第 10 条 · 分句条件义务](条文补录603.lean#L92) · [第 11 条 · 立即办理](条文补录1202.lean#L390) · [第 12 条 · 义务](行为规范002.lean#L157) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L1456) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1469) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L1076) · [第 16 条 · 奖励适用对象核对](条文补录4801.lean#L87) · [第 17 条 · 罚款上限](条文补录102.lean#L405) |
+| [浙江省钱塘江管理条例](原文/浙江省钱塘江管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176893ce83809f9) | 23 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L147) · [第 5 条 · 义务](行为规范002.lean#L164) · [第 6 条 · 县级以上职责](条文补录702.lean#L1197) · [第 7 条 · 清单职责适用](条文补录2001.lean#L391) · [第 9 条 · 规划方案核对](条文补录1401.lean#L1274) · [第 10 条 · 加强工作](条文补录1701.lean#L779) · [11](浙江省钱塘江管理条例.lean#L11) · [第 12 条 · 义务](行为规范002.lean#L168) · [第 13 条 · 分句条件义务](条文补录603.lean#L105) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L1118) · [第 15 条 · 条件义务](条文补录403.lean#L249) · [第 16 条 · 县级以上职责](条文补录702.lean#L1210) · [第 18 条 · 制定编制主体](条文补录2201.lean#L1143) · [第 19 条 · 法律法规转致](条文补录1001.lean#L1729) · [第 20 条 · 罚款上限](条文补录102.lean#L418) · [21](浙江省钱塘江管理条例.lean#L37) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L507) |
+| [浙江省铁路安全管理条例](原文/浙江省铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813cac0801814290f2081693) | 45 | [第 2 条 · 地域和事项](条文补录302.lean#L1660) · [第 5 条 · 义务](行为规范007.lean#L1027) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L1482) · [第 7 条 · 直接负责事项](条文补录801.lean#L1211) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L1299) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L1131) · [10](浙江省铁路安全管理条例.lean#L11) · [第 11 条 · 行动合法性核对](条文补录2501.lean#L767) · [第 12 条 · 分句条件义务](条文补录603.lean#L118) · [第 13 条 · 义务](行为规范007.lean#L1031) · [第 14 条 · 衔接关系核对](条文补录2701.lean#L1000) · [第 15 条 · 办理程度核对](条文补录2501.lean#L780) · [第 16 条 · 条件许可行为](条文补录902.lean#L402) · [第 17 条 · 义务](行为规范007.lean#L1035) · [第 18 条 · 编制文件](条文补录1601.lean#L1312) · [第 19 条 · 征求职责核对](条文补录2801.lean#L1144) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L793) · [第 21 条 · 规定要求核对](条文补录1401.lean#L1287) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L1090) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1495) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1508) · [第 25 条 · 并列行为核对](条文补录2301.lean#L978) · [第 26 条 · 分句条件义务](条文补录603.lean#L131) · [第 27 条 · 加强工作力度核对](条文补录2801.lean#L1157) · [第 28 条 · 条件义务](条文补录403.lean#L262) · [第 29 条 · 阶段义务](条文补录501.lean#L1419) · [第 30 条 · 依明示要求办理](条文补录1801.lean#L1065) · [31](浙江省铁路安全管理条例.lean#L36) · [第 32 条 · 义务](行为规范007.lean#L1039) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L1078) · [第 34 条 · 规定要求核对](条文补录1401.lean#L1300) · [第 35 条 · 加强工作](条文补录1701.lean#L792) · [第 36 条 · 建立与健全事项](条文补录1601.lean#L1325) · [第 37 条 · 并列两项任务](条文补录1101.lean#L1313) · [第 38 条 · 义务](行为规范007.lean#L1043) · [第 39 条 · 法律行政法规转致](条文补录1001.lean#L1742) · [第 40 条 · 罚款上限](条文补录102.lean#L429) · [第 41 条 · 罚款区间](条文补录004.lean#L1172) · [第 42 条 · 罚款区间](数值规则.lean#L2040) · [第 43 条 · 罚款上限](条文补录102.lean#L440) · [第 44 条 · 履职行为处分核对](条文补录3401.lean#L362) · [第 45 条 · 施行日](条文补录004.lean#L1185) |
+| [浙江省防汛防台抗旱条例](原文/浙江省防汛防台抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a2e29f1017a32954046065d) | 52 | [第 2 条 · 地域和事项](条文补录302.lean#L1677) · [第 4 条 · 义务](行为规范008.lean#L12) · [第 6 条 · 义务](行为规范008.lean#L16) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L1091) · [第 8 条 · 分项义务](条文补录302.lean#L1693) · [9](浙江省防汛防台抗旱条例.lean#L11) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L806) · [第 11 条 · 义务](行为规范008.lean#L20) · [第 12 条 · 义务](行为规范008.lean#L24) · [第 13 条 · 义务](行为规范008.lean#L28) · [第 14 条 · 义务](行为规范008.lean#L32) · [第 15 条 · 义务](行为规范008.lean#L36) · [第 16 条 · 义务](行为规范008.lean#L40) · [第 17 条 · 周期办理](条文补录1202.lean#L403) · [第 18 条 · 义务](行为规范008.lean#L44) · [第 19 条 · 义务](行为规范008.lean#L48) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L1104) · [第 21 条 · 义务](行为规范008.lean#L52) · [第 22 条 · 义务](行为规范008.lean#L56) · [第 23 条 · 事前履责分支核对](条文补录3701.lean#L1104) · [第 24 条 · 义务](行为规范008.lean#L60) · [第 25 条 · 义务](行为规范008.lean#L64) · [第 26 条 · 义务](行为规范008.lean#L68) · [第 27 条 · 并列两项任务](条文补录1101.lean#L1326) · [第 28 条 · 义务](行为规范008.lean#L72) · [第 29 条 · 义务](行为规范008.lean#L76) · [第 30 条 · 条件义务](条文补录403.lean#L275) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L1273) · [第 32 条 · 遵照依据核对](条文补录2701.lean#L1013) · [第 33 条 · 任一情形](条文补录004.lean#L1198) · [第 34 条 · 可选办理方式](条文补录3101.lean#L1020) · [第 35 条 · 义务](行为规范008.lean#L80) · [第 36 条 · 分句条件禁止](条文补录603.lean#L144) · [第 38 条 · 阶段义务](条文补录501.lean#L1432) · [第 39 条 · 义务](行为规范008.lean#L84) · [第 40 条 · 义务](行为规范008.lean#L88) · [第 41 条 · 许可条件与完整事项](条文补录2101.lean#L1286) · [42](浙江省防汛防台抗旱条例.lean#L32) · [第 43 条 · 及时办理](条文补录1202.lean#L416) · [第 44 条 · 义务](行为规范008.lean#L92) · [第 45 条 · 义务](行为规范008.lean#L96) · [第 47 条 · 条件下的两项义务](条文补录603.lean#L157) · [第 48 条 · 任一情形](条文补录004.lean#L1217) · [第 49 条 · 义务](行为规范008.lean#L100) · [第 50 条 · 法律行政法规转致](条文补录1001.lean#L1755) · [第 51 条 · 任一情形](条文补录004.lean#L1235) · [第 52 条 · 施行日](条文补录004.lean#L1256) |
+| [浙江省防震减灾条例](原文/浙江省防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d99fe1921ed8) | 38 | [第 2 条 · 地域和事项](条文补录302.lean#L1717) · [第 3 条 · 义务](行为规范008.lean#L107) · [第 4 条 · 直接负责事项](条文补录801.lean#L1226) · [第 5 条 · 义务](行为规范008.lean#L111) · [第 6 条 · 义务](行为规范008.lean#L115) · [第 7 条 · 义务](行为规范008.lean#L119) · [第 9 条 · 标准规范核对](条文补录1401.lean#L1313) · [第 10 条 · 义务](行为规范008.lean#L123) · [第 12 条 · 条件下的两项义务](条文补录603.lean#L170) · [第 14 条 · 义务](行为规范008.lean#L127) · [15](浙江省防震减灾条例.lean#L11) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L1026) · [18](浙江省防震减灾条例.lean#L31) · [第 19 条 · 条件下的两项禁止](条文补录603.lean#L183) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L1039) · [第 21 条 · 义务](行为规范008.lean#L131) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L819) · [第 23 条 · 义务](行为规范008.lean#L135) · [第 24 条 · 义务](行为规范008.lean#L139) · [第 25 条 · 县级以上职责](条文补录702.lean#L1223) · [第 26 条 · 义务](行为规范008.lean#L143) · [第 27 条 · 县级以上职责](条文补录702.lean#L1236) · [第 28 条 · 义务](行为规范008.lean#L147) · [第 29 条 · 禁止](行为规范008.lean#L151) · [第 32 条 · 阶段义务](条文补录501.lean#L1445) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L1117) · [第 34 条 · 法律行政法规转致](条文补录1001.lean#L1768) · [第 35 条 · 罚款区间](条文补录004.lean#L1269) · [第 36 条 · 罚款区间](数值规则.lean#L2053) · [第 37 条 · 任一情形](条文补录004.lean#L1282) |
+| [浙江省院前医疗急救条例](原文/浙江省院前医疗急救条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a14e441cf3cfd) | 47 | [第 2 条 · 地域和事项](条文补录302.lean#L1733) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1326) · [第 4 条 · 义务](行为规范008.lean#L158) · [第 5 条 · 直接负责事项](条文补录801.lean#L1241) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L1805) · [第 9 条 · 义务](行为规范008.lean#L162) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L1338) · [第 13 条 · 纳入或列入事项](条文补录1601.lean#L1351) · [第 14 条 · 义务](行为规范008.lean#L166) · [第 15 条 · 分项义务](条文补录302.lean#L1751) · [第 16 条 · 标准规范核对](条文补录1401.lean#L1339) · [第 17 条 · 义务](行为规范008.lean#L170) · [第 18 条 · 会同办理](条文补录1202.lean#L429) · [第 19 条 · 义务](行为规范008.lean#L174) · [第 21 条 · 义务](行为规范008.lean#L178) · [第 23 条 · 义务](行为规范008.lean#L182) · [第 25 条 · 义务](行为规范008.lean#L186) · [第 26 条 · 义务](行为规范008.lean#L190) · [第 27 条 · 鼓励事项](条文补录1501.lean#L1958) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L1364) · [第 29 条 · 乡镇和街道职责](条文补录702.lean#L1249) · [第 30 条 · 义务](行为规范008.lean#L194) · [第 32 条 · 根据实际情况办理](条文补录1801.lean#L1130) · [第 33 条 · 条件义务](条文补录403.lean#L288) · [第 35 条 · 支持事项](条文补录1502.lean#L12) · [第 36 条 · 义务](行为规范008.lean#L198) · [第 37 条 · 义务](行为规范008.lean#L202) · [第 38 条 · 分句条件义务](条文补录603.lean#L196) · [39](浙江省院前医疗急救条例.lean#L11) · [40](浙江省院前医疗急救条例.lean#L29) · [第 41 条 · 许可条件与依据](条文补录2101.lean#L1299) · [第 42 条 · 义务](行为规范008.lean#L206) · [第 43 条 · 法律行政法规转致](条文补录1001.lean#L1781) · [第 44 条 · 罚款区间](条文补录004.lean#L1299) · [第 45 条 · 罚款区间](数值规则.lean#L2066) · [第 47 条 · 施行日](条文补录004.lean#L1312) |
+| [浙江省集体合同条例](原文/浙江省集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859e7641948) | 47 | [第 2 条 · 地域和事项](条文补录302.lean#L1775) · [第 4 条 · 义务](行为规范008.lean#L213) · [5](浙江省集体合同条例.lean#L11) · [第 6 条 · 义务](行为规范008.lean#L217) · [第 7 条 · 工作日数余量](条文补录004.lean#L1325) · [第 8 条 · 制定编制主体](条文补录2201.lean#L1156) · [第 10 条 · 数量下限](条文补录102.lean#L451) · [第 11 条 · 主体权利行使](条文补录902.lean#L415) · [第 14 条 · 义务](行为规范008.lean#L221) · [第 15 条 · 分项义务](条文补录302.lean#L1791) · [第 16 条 · 并列行为核对](条文补录2301.lean#L992) · [第 17 条 · 条件义务](条文补录403.lean#L301) · [第 20 条 · 列举情形之一](条文补录302.lean#L1812) · [第 22 条 · 清单义务适用](条文补录2001.lean#L405) · [第 23 条 · 义务](行为规范008.lean#L225) · [第 24 条 · 工作日数余量](条文补录004.lean#L1338) · [第 29 条 · 可选议事与提交程序](条文补录3101.lean#L1034) · [30](浙江省集体合同条例.lean#L33) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L1118) · [第 32 条 · 列举情形之一](条文补录302.lean#L1831) · [第 33 条 · 工作日数余量](条文补录004.lean#L1353) · [第 34 条 · 日数余量](条文补录004.lean#L1366) · [第 35 条 · 期限余量](数值规则.lean#L2079) · [第 36 条 · 文书及材料核对](条文补录3001.lean#L402) · [第 37 条 · 义务](行为规范008.lean#L229) · [第 38 条 · 阶段义务](条文补录501.lean#L1458) · [第 39 条 · 日数余量](条文补录004.lean#L1379) · [第 40 条 · 可选申请及提议](条文补录3101.lean#L1048) · [第 41 条 · 并列义务](条文补录403.lean#L314) · [第 42 条 · 任一情形](条文补录004.lean#L1393) · [第 44 条 · 履职行为行政处分核对](条文补录3401.lean#L376) |
+| [浙江省非物质文化遗产保护条例](原文/浙江省非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f45809346e) | 48 | [第 2 条 · 地域和事项](条文补录302.lean#L1852) · [第 4 条 · 义务](行为规范008.lean#L236) · [第 5 条 · 依指定依据办理](条文补录1202.lean#L442) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L102) · [第 7 条 · 义务](行为规范008.lean#L240) · [第 9 条 · 义务](行为规范008.lean#L244) · [第 10 条 · 义务](行为规范008.lean#L248) · [第 11 条 · 听取职责核对](条文补录2801.lean#L1170) · [第 12 条 · 义务](行为规范008.lean#L252) · [第 13 条 · 制定文件](条文补录1601.lean#L1377) · [第 14 条 · 主体许可行为](条文补录902.lean#L428) · [第 15 条 · 单类引用要求核对](条文补录5201.lean#L522) · [第 16 条 · 并列义务](条文补录403.lean#L327) · [第 17 条 · 并列公开核对](条文补录2301.lean#L1006) · [18](浙江省非物质文化遗产保护条例.lean#L11) · [第 20 条 · 逐项权利核对](条文补录4301.lean#L284) · [第 21 条 · 分项义务](条文补录302.lean#L1876) · [第 22 条 · 可选办理方式](条文补录3101.lean#L1062) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1819) · [第 25 条 · 清单许可适用](条文补录2001.lean#L419) · [第 26 条 · 及时办理](条文补录1202.lean#L455) · [第 28 条 · 制定编制主体](条文补录2201.lean#L1169) · [29](浙江省非物质文化遗产保护条例.lean#L32) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1833) · [第 31 条 · 依指定依据办理](条文补录1202.lean#L468) · [第 33 条 · 两类引用要求核对](条文补录5201.lean#L537) · [第 34 条 · 义务](行为规范008.lean#L256) · [第 35 条 · 鼓励与支持事项](条文补录1502.lean#L26) · [第 36 条 · 鼓励与支持事项](条文补录1502.lean#L40) · [第 37 条 · 明示途径核对](条文补录2701.lean#L1052) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1847) · [第 41 条 · 法律行政法规转致](条文补录1001.lean#L1794) · [第 42 条 · 责令事项核对](条文补录2601.lean#L264) · [第 43 条 · 罚款区间](条文补录004.lean#L1412) · [第 44 条 · 罚款区间](条文补录004.lean#L1425) · [第 45 条 · 罚款区间](数值规则.lean#L2092) · [第 46 条 · 任一情形](条文补录004.lean#L1438) |
+| [浙江省预算审查监督条例](原文/浙江省预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f79a6c3821) | 44 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1352) · [第 4 条 · 并列三项任务](条文补录1101.lean#L1339) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L1312) · [第 6 条 · 主体许可行为](条文补录902.lean#L441) · [第 8 条 · 义务](行为规范002.lean#L175) · [第 9 条 · 分句条件义务](条文补录603.lean#L209) · [第 10 条 · 条件义务](条文补录403.lean#L340) · [第 11 条 · 期间履责分支核对](条文补录3701.lean#L1132) · [第 12 条 · 层级履行核对](条文补录4701.lean#L133) · [13](浙江省预算审查监督条例.lean#L11) · [第 14 条 · 阶段义务](条文补录501.lean#L1471) · [第 15 条 · 阶段义务](条文补录501.lean#L1484) · [第 16 条 · 报告报送要求](条文补录2401.lean#L414) · [第 17 条 · 阶段义务](条文补录501.lean#L1497) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L1076) · [第 19 条 · 条件许可行为](条文补录902.lean#L454) · [第 20 条 · 及时办理](条文补录1202.lean#L481) · [第 21 条 · 逐项履行核对](条文补录4301.lean#L300) · [第 22 条 · 义务](行为规范002.lean#L179) · [第 24 条 · 组织职责核对](条文补录2801.lean#L1183) · [第 25 条 · 可选申请及提议](条文补录3101.lean#L1090) · [第 26 条 · 义务](行为规范002.lean#L183) · [第 27 条 · 义务](行为规范002.lean#L187) · [第 28 条 · 说明与告知内容核对](条文补录3001.lean#L415) · [第 29 条 · 义务](行为规范002.lean#L191) · [第 30 条 · 清单义务适用](条文补录2001.lean#L433) · [第 31 条 · 条件履责分支核对](条文补录3701.lean#L1146) · [第 32 条 · 义务](行为规范002.lean#L195) · [33](浙江省预算审查监督条例.lean#L33) · [第 34 条 · 层级履行核对](条文补录4701.lean#L148) · [第 36 条 · 条件许可行为](条文补录902.lean#L467) · [第 37 条 · 义务](行为规范002.lean#L199) · [第 38 条 · 义务](行为规范002.lean#L203) · [第 39 条 · 主体许可行为](条文补录902.lean#L480) · [第 40 条 · 并列行为核对](条文补录2301.lean#L1020) · [第 41 条 · 义务](行为规范002.lean#L207) · [第 42 条 · 法律行政法规转致](条文补录1001.lean#L1807) |
+| [浙江省预防和制止家庭暴力条例](原文/浙江省预防和制止家庭暴力条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f4f46d3519) | 26 | [第 2 条 · 地域和事项](条文补录302.lean#L1895) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L1521) · [第 6 条 · 义务](行为规范002.lean#L214) · [第 8 条 · 乡镇和街道职责](条文补录702.lean#L1262) · [第 9 条 · 义务](行为规范002.lean#L218) · [第 10 条 · 村居委员会职责](条文补录702.lean#L1275) · [第 12 条 · 及时办理](条文补录1202.lean#L494) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L832) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L1160) · [第 17 条 · 及时办理](条文补录1202.lean#L507) · [18](浙江省预防和制止家庭暴力条例.lean#L11) · [第 20 条 · 阶段义务](条文补录501.lean#L1510) · [21](浙江省预防和制止家庭暴力条例.lean#L27) · [第 22 条 · 义务](行为规范002.lean#L222) · [第 23 条 · 鼓励与支持事项](条文补录1502.lean#L54) · [第 24 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L117) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L1820) |
+| [浙江省风景名胜区条例](原文/浙江省风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859fda6195c) | 60 | [第 2 条 · 地域和事项](条文补录302.lean#L1911) · [第 5 条 · 义务](行为规范008.lean#L263) · [第 6 条 · 直接负责事项](条文补录801.lean#L1256) · [第 7 条 · 义务](行为规范008.lean#L267) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L552) · [第 10 条 · 数量下限](条文补录102.lean#L466) · [第 11 条 · 及时办理](条文补录1202.lean#L520) · [第 12 条 · 规划方案核对](条文补录1401.lean#L1365) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L1143) · [第 14 条 · 规划方案核对](条文补录1401.lean#L1378) · [第 15 条 · 听取职责核对](条文补录2801.lean#L1196) · [第 16 条 · 明示途径核对](条文补录2701.lean#L1065) · [第 17 条 · 决定审批主体](条文补录2201.lean#L1182) · [第 18 条 · 条件禁止](条文补录403.lean#L353) · [第 19 条 · 条件义务](条文补录403.lean#L366) · [第 20 条 · 组织职责核对](条文补录2801.lean#L1209) · [第 21 条 · 义务](行为规范008.lean#L271) · [第 22 条 · 规划方案核对](条文补录1401.lean#L1391) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1534) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1547) · [第 25 条 · 条件义务](条文补录403.lean#L379) · [第 28 条 · 阶段义务](条文补录501.lean#L1523) · [第 29 条 · 分句条件义务](条文补录603.lean#L222) · [第 32 条 · 义务](行为规范008.lean#L275) · [第 33 条 · 禁止行为](条文补录004.lean#L1456) · [第 34 条 · 条件禁止](条文补录403.lean#L392) · [第 35 条 · 两项禁止](条文补录603.lean#L235) · [第 36 条 · 条件下的两项义务](条文补录603.lean#L248) · [第 39 条 · 逐年办理](条文补录1202.lean#L533) · [第 40 条 · 义务](行为规范008.lean#L279) · [第 41 条 · 义务](行为规范008.lean#L283) · [第 42 条 · 县级以上职责](条文补录702.lean#L1288) · [第 43 条 · 义务](行为规范008.lean#L287) · [第 44 条 · 义务](行为规范008.lean#L291) · [第 45 条 · 义务](行为规范008.lean#L295) · [46](浙江省风景名胜区条例.lean#L11) · [第 47 条 · 办理管理主体](条文补录2201.lean#L1195) · [第 49 条 · 两类引用要求核对](条文补录5201.lean#L567) · [第 50 条 · 主体许可行为](条文补录902.lean#L493) · [第 51 条 · 任一情形](条文补录004.lean#L1476) · [第 53 条 · 倍数罚款](条文补录102.lean#L479) · [第 54 条 · 罚款区间](条文补录004.lean#L1494) · [第 55 条 · 罚款区间](条文补录004.lean#L1508) · [第 56 条 · 罚款区间](条文补录004.lean#L1521) · [第 57 条 · 罚款区间](数值规则.lean#L2105) · [58](浙江省风景名胜区条例.lean#L28) |
+| [浙江省食品安全数字化追溯规定](原文/浙江省食品安全数字化追溯规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b37a5994e1e21) | 29 | [第 2 条 · 地域和事项](条文补录302.lean#L1927) · [第 3 条 · 义务](行为规范008.lean#L302) · [第 4 条 · 职责分工事项](条文补录801.lean#L1271) · [第 5 条 · 义务](行为规范008.lean#L306) · [第 6 条 · 并列行为核对](条文补录2301.lean#L1034) · [第 8 条 · 县级以上职责](条文补录702.lean#L1301) · [第 9 条 · 义务](行为规范008.lean#L310) · [第 12 条 · 义务](行为规范008.lean#L314) · [15](浙江省食品安全数字化追溯规定.lean#L11) · [第 17 条 · 鼓励事项](条文补录1502.lean#L68) · [第 18 条 · 数量下限](条文补录102.lean#L493) · [第 20 条 · 并列义务](条文补录403.lean#L405) · [第 22 条 · 县级以上职责](条文补录702.lean#L1314) · [第 23 条 · 并列义务](条文补录403.lean#L418) · [第 24 条 · 法律行政法规转致](条文补录1002.lean#L13) · [第 25 条 · 罚款区间](条文补录004.lean#L1534) · [第 26 条 · 罚款区间](数值规则.lean#L2118) · [28](浙江省食品安全数字化追溯规定.lean#L30) · [第 29 条 · 施行日](条文补录004.lean#L1547) |
+| [浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定](原文/浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d2f9017b3e84764f0690) | 28 | [第 2 条 · 地域和事项](条文补录303.lean#L14) · [第 4 条 · 协助职责核对](条文补录2801.lean#L1222) · [第 5 条 · 规定要求核对](条文补录1401.lean#L1404) · [第 6 条 · 义务](行为规范008.lean#L321) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L168) · [8](浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定.lean#L11) · [第 9 条 · 登记备案要求](条文补录2401.lean#L427) · [第 10 条 · 分项义务](条文补录303.lean#L36) · [第 11 条 · 明示记载内容核对](条文补录3001.lean#L428) · [第 13 条 · 分项义务](条文补录303.lean#L60) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1560) · [第 15 条 · 分项义务](条文补录303.lean#L79) · [第 16 条 · 并列行为核对](条文补录2301.lean#L1048) · [第 17 条 · 义务](行为规范008.lean#L325) · [第 19 条 · 主体权利行使](条文补录902.lean#L506) · [第 20 条 · 任一情形](条文补录004.lean#L1560) · [第 21 条 · 罚款区间](条文补录004.lean#L1575) · [第 22 条 · 罚款区间](数值规则.lean#L2131) · [第 23 条 · 罚款区间](条文补录004.lean#L1596) · [26](浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定.lean#L36) |
+| [浙江省饮用水水源保护条例](原文/浙江省饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0652bf7721bfb) | 42 | [第 2 条 · 地域和事项](条文补录303.lean#L104) · [第 3 条 · 义务](行为规范008.lean#L332) · [第 4 条 · 县级以上职责](条文补录702.lean#L1327) · [第 5 条 · 乡镇和街道职责](条文补录702.lean#L1340) · [第 6 条 · 义务](行为规范008.lean#L336) · [第 7 条 · 县级以上职责](条文补录702.lean#L1353) · [第 8 条 · 义务](行为规范008.lean#L340) · [第 9 条 · 义务](行为规范008.lean#L344) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L1174) · [11](浙江省饮用水水源保护条例.lean#L11) · [第 12 条 · 义务](行为规范008.lean#L348) · [第 13 条 · 县级以上职责](条文补录702.lean#L1366) · [14](浙江省饮用水水源保护条例.lean#L43) · [第 16 条 · 义务](行为规范008.lean#L352) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L1156) · [第 18 条 · 标准规范核对](条文补录1401.lean#L1417) · [第 19 条 · 制定编制主体](条文补录2201.lean#L1208) · [第 20 条 · 义务](行为规范008.lean#L356) · [第 21 条 · 分项禁止](条文补录303.lean#L122) · [第 22 条 · 分项禁止](条文补录303.lean#L142) · [第 23 条 · 分项禁止](条文补录303.lean#L165) · [第 24 条 · 分项禁止](条文补录303.lean#L185) · [第 25 条 · 行动与明示依据核对](条文补录2501.lean#L845) · [第 26 条 · 分句条件义务](条文补录603.lean#L261) · [第 27 条 · 义务](行为规范008.lean#L360) · [第 28 条 · 义务](行为规范008.lean#L364) · [第 29 条 · 义务](行为规范008.lean#L368) · [第 31 条 · 义务](行为规范008.lean#L372) · [第 32 条 · 义务](行为规范008.lean#L376) · [第 33 条 · 分句条件义务](条文补录603.lean#L274) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L1325) · [第 35 条 · 义务](行为规范008.lean#L380) · [第 36 条 · 分句条件义务](条文补录603.lean#L287) · [第 37 条 · 并列两项任务](条文补录1101.lean#L1352) · [第 38 条 · 义务](行为规范008.lean#L384) · [第 39 条 · 责任转致核对](条文补录3301.lean#L362) · [第 40 条 · 罚款区间](数值规则.lean#L2145) · [第 41 条 · 任一情形](条文补录004.lean#L1622) |
+| [浙江省高新技术促进条例](原文/浙江省高新技术促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92df1f017ca1b765d97ad4) | 31 | [第 2 条 · 地域和事项](条文补录303.lean#L208) · [3](浙江省高新技术促进条例.lean#L11) · [第 4 条 · 县级以上职责](条文补录702.lean#L1379) · [第 5 条 · 义务](行为规范008.lean#L391) · [第 6 条 · 县级以上职责](条文补录702.lean#L1392) · [第 7 条 · 义务](行为规范008.lean#L395) · [第 8 条 · 义务](行为规范008.lean#L399) · [第 9 条 · 义务](行为规范008.lean#L403) · [第 10 条 · 可选办理方式](条文补录3101.lean#L1104) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L582) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L597) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L1861) · [第 15 条 · 县级以上职责](条文补录702.lean#L1405) · [16](浙江省高新技术促进条例.lean#L30) · [第 17 条 · 义务](行为规范008.lean#L407) · [第 19 条 · 会同办理](条文补录1202.lean#L546) · [第 20 条 · 鼓励事项](条文补录1502.lean#L82) · [第 21 条 · 义务](行为规范008.lean#L411) · [第 22 条 · 义务](行为规范008.lean#L415) · [第 23 条 · 义务](行为规范008.lean#L419) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1875) · [第 25 条 · 可选办理方式](条文补录3101.lean#L1118) · [第 26 条 · 单类引用要求核对](条文补录5201.lean#L612) · [第 27 条 · 罚款区间](条文补录004.lean#L1640) · [第 28 条 · 罚款区间](数值规则.lean#L2160) · [第 30 条 · 履职行为处分核对](条文补录3401.lean#L390) |
+| [浙江省高质量发展建设共同富裕示范区促进条例](原文/浙江省高质量发展建设共同富裕示范区促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905d96ae655474) | 77 | [第 4 条 · 直接负责事项](条文补录801.lean#L1286) · [第 5 条 · 义务](行为规范008.lean#L426) · [第 6 条 · 县级以上职责](条文补录702.lean#L1418) · [第 10 条 · 义务](行为规范008.lean#L430) · [第 11 条 · 县级以上职责](条文补录702.lean#L1431) · [第 12 条 · 义务](行为规范008.lean#L434) · [第 13 条 · 义务](行为规范008.lean#L438) · [第 14 条 · 义务](行为规范008.lean#L442) · [第 15 条 · 义务](行为规范008.lean#L446) · [第 16 条 · 义务](行为规范008.lean#L450) · [第 17 条 · 并列两项任务](条文补录1101.lean#L1365) · [第 19 条 · 义务](行为规范008.lean#L454) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L1169) · [第 21 条 · 义务](行为规范008.lean#L458) · [第 22 条 · 义务](行为规范008.lean#L462) · [第 23 条 · 义务](行为规范008.lean#L466) · [第 24 条 · 义务](行为规范008.lean#L470) · [第 25 条 · 阶段义务](条文补录501.lean#L1536) · [第 26 条 · 义务](行为规范008.lean#L474) · [第 27 条 · 县级以上职责](条文补录702.lean#L1444) · [第 28 条 · 义务](行为规范008.lean#L478) · [第 29 条 · 义务](行为规范008.lean#L482) · [第 30 条 · 各级职责](条文补录702.lean#L1457) · [第 32 条 · 义务](行为规范008.lean#L486) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1889) · [第 34 条 · 义务](行为规范008.lean#L490) · [第 35 条 · 义务](行为规范008.lean#L494) · [第 36 条 · 义务](行为规范008.lean#L498) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L1903) · [第 38 条 · 义务](行为规范008.lean#L502) · [39](浙江省高质量发展建设共同富裕示范区促进条例.lean#L11) · [第 40 条 · 县级以上职责](条文补录702.lean#L1470) · [第 41 条 · 并列两项任务](条文补录1101.lean#L1378) · [第 42 条 · 义务](行为规范008.lean#L506) · [第 43 条 · 义务](行为规范008.lean#L510) · [第 44 条 · 义务](行为规范008.lean#L514) · [第 45 条 · 分句条件义务](条文补录603.lean#L300) · [第 48 条 · 加强工作力度核对](条文补录2801.lean#L1235) · [第 49 条 · 加强工作力度核对](条文补录2801.lean#L1248) · [第 50 条 · 义务](行为规范008.lean#L518) · [第 51 条 · 义务](行为规范008.lean#L522) · [第 54 条 · 层级履行核对](条文补录4701.lean#L163) · [第 55 条 · 制定文件](条文补录1601.lean#L1390) · [第 56 条 · 建立与健全事项](条文补录1601.lean#L1403) · [第 57 条 · 并列两项任务](条文补录1101.lean#L1391) · [第 59 条 · 义务](行为规范008.lean#L526) · [第 60 条 · 义务](行为规范008.lean#L530) · [第 61 条 · 并列三项任务](条文补录1101.lean#L1404) · [第 62 条 · 义务](行为规范008.lean#L534) · [第 63 条 · 推进职责核对](条文补录2801.lean#L1261) · [第 64 条 · 健全或完善事项](条文补录1601.lean#L1416) · [第 65 条 · 义务](行为规范008.lean#L538) · [第 66 条 · 各级职责](条文补录702.lean#L1483) · [第 67 条 · 义务](行为规范008.lean#L542) · [68](浙江省高质量发展建设共同富裕示范区促进条例.lean#L26) · [第 69 条 · 义务](行为规范008.lean#L546) · [第 70 条 · 义务](行为规范008.lean#L550) · [第 71 条 · 县级以上职责](条文补录702.lean#L1496) · [第 72 条 · 义务](行为规范008.lean#L554) · [第 73 条 · 义务](行为规范008.lean#L558) · [第 74 条 · 义务](行为规范008.lean#L562) · [第 75 条 · 政策表述与资格](条文补录1901.lean#L1917) · [第 76 条 · 并列两项任务](条文补录1101.lean#L1417) · [第 77 条 · 施行日](条文补录004.lean#L1654) |
+| [温州市民间融资管理条例](原文/温州市民间融资管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f51da33543) | 50 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1430) · [第 6 条 · 期限余量](数值规则.lean#L2173) · [第 7 条 · 日数余量](条文补录004.lean#L1667) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L1573) · [第 10 条 · 禁止](行为规范008.lean#L569) · [第 11 条 · 义务](行为规范008.lean#L573) · [第 12 条 · 条件义务](条文补录403.lean#L431) · [第 13 条 · 已有规定转致核对](条文补录3301.lean#L376) · [第 14 条 · 日数余量](条文补录004.lean#L1681) · [第 15 条 · 义务](行为规范008.lean#L577) · [第 16 条 · 条件义务](条文补录403.lean#L444) · [第 17 条 · 阶段义务](条文补录501.lean#L1549) · [第 19 条 · 数量上限](条文补录102.lean#L504) · [第 20 条 · 比例上限](条文补录102.lean#L515) · [第 21 条 · 数量上限](条文补录102.lean#L533) · [第 22 条 · 分项义务](条文补录303.lean#L224) · [第 23 条 · 数量上限](条文补录102.lean#L545) · [24](温州市民间融资管理条例.lean#L11) · [第 26 条 · 日数余量](条文补录004.lean#L1700) · [第 27 条 · 义务](行为规范008.lean#L581) · [第 28 条 · 义务](行为规范008.lean#L585) · [第 29 条 · 义务](行为规范008.lean#L589) · [第 31 条 · 义务](行为规范008.lean#L593) · [第 32 条 · 义务](行为规范008.lean#L597) · [第 34 条 · 周期办理](条文补录1202.lean#L559) · [第 35 条 · 条件义务](条文补录403.lean#L457) · [第 36 条 · 禁止](行为规范008.lean#L601) · [第 37 条 · 条件义务](条文补录403.lean#L470) · [第 38 条 · 义务](行为规范008.lean#L605) · [第 39 条 · 条件下的义务与禁止](条文补录603.lean#L313) · [第 40 条 · 法律行政法规转致](条文补录1002.lean#L26) · [第 41 条 · 罚款区间](条文补录004.lean#L1714) · [42](温州市民间融资管理条例.lean#L37) · [第 43 条 · 罚款区间](条文补录004.lean#L1730) · [第 44 条 · 罚款区间](条文补录004.lean#L1744) · [第 45 条 · 罚款区间](条文补录004.lean#L1757) · [第 46 条 · 罚款区间](条文补录004.lean#L1770) · [第 47 条 · 罚款区间](条文补录004.lean#L1783) · [第 48 条 · 任一情形](条文补录004.lean#L1796) · [第 49 条 · 可选组织及规划](条文补录3101.lean#L1132) |
 | [浙江省实施《中华人民共和国反恐怖主义法》办法](原文/浙江省实施《中华人民共和国反恐怖主义法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016a4cc217cc0336) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L1272) · [第 4 条 · 义务](行为规范004.lean#L385) · [第 10 条 · 义务](行为规范004.lean#L389) · [第 11 条 · 义务](行为规范004.lean#L393) · [第 12 条 · 义务](行为规范004.lean#L397) · [第 13 条 · 义务](行为规范004.lean#L401) · [第 14 条 · 加强工作](条文补录1701.lean#L298) · [第 17 条 · 义务](行为规范004.lean#L405) · [第 18 条 · 义务](行为规范004.lean#L409) · [第 20 条 · 义务](行为规范004.lean#L413) · [第 21 条 · 义务](行为规范004.lean#L417) · [第 25 条 · 登记备案要求](条文补录2401.lean#L310) · [第 28 条 · 义务](行为规范004.lean#L421) · [第 31 条 · 义务](行为规范004.lean#L425) · [第 34 条 · 义务](行为规范004.lean#L429) · [第 35 条 · 义务](行为规范004.lean#L433) · [第 42 条 · 法律行政法规转致](条文补录1001.lean#L598) · [第 43 条 · 罚款区间](数值规则.lean#L832) · [第 44 条 · 罚款区间](条文补录002.lean#L457) · [第 45 条 · 罚款区间](条文补录002.lean#L470) · [第 47 条 · 任一情形](条文补录002.lean#L483) · [第 48 条 · 施行日](条文补录002.lean#L501) |
 | [浙江省温州生态园保护管理条例](原文/浙江省温州生态园保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a064f1e0e109c5) | 52 | [第 2 条 · 地域和事项](条文补录302.lean#L698) · [第 4 条 · 义务](行为规范001.lean#L911) · [第 5 条 · 义务](行为规范001.lean#L915) · [第 6 条 · 加强工作](条文补录1701.lean#L662) · [第 9 条 · 逐项履行核对](条文补录4301.lean#L220) · [第 10 条 · 义务](行为规范001.lean#L919) · [第 11 条 · 行动与明示依据核对](条文补录2501.lean#L637) · [第 12 条 · 并列三项任务](条文补录1101.lean#L949) · [第 13 条 · 义务](行为规范001.lean#L923) · [第 15 条 · 义务](行为规范001.lean#L927) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L688) · [第 19 条 · 义务](行为规范001.lean#L931) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L831) · [第 21 条 · 义务](行为规范001.lean#L935) · [第 24 条 · 并列两项任务](条文补录1101.lean#L962) · [第 25 条 · 鼓励事项](条文补录1501.lean#L1412) · [第 26 条 · 县级以上职责](条文补录702.lean#L495) · [第 27 条 · 义务](行为规范001.lean#L939) · [第 28 条 · 依明示要求办理](条文补录1801.lean#L844) · [第 29 条 · 并列六项任务](条文补录1101.lean#L975) · [第 30 条 · 义务](行为规范001.lean#L943) · [第 31 条 · 县级以上职责](条文补录702.lean#L508) · [第 32 条 · 义务](行为规范001.lean#L947) · [第 34 条 · 义务](行为规范001.lean#L951) · [第 35 条 · 义务](行为规范001.lean#L955) · [第 36 条 · 依指定依据办理](条文补录1201.lean#L1781) · [第 37 条 · 会同办理义务核对](条文补录4401.lean#L76) · [第 38 条 · 义务](行为规范001.lean#L959) · [第 39 条 · 加强工作](条文补录1701.lean#L675) · [第 40 条 · 义务](行为规范001.lean#L963) · [第 41 条 · 鼓励事项](条文补录1501.lean#L1426) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1483) · [第 43 条 · 会同办理义务核对](条文补录4401.lean#L92) · [第 44 条 · 义务](行为规范001.lean#L967) · [第 45 条 · 义务](行为规范001.lean#L971) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1497) · [第 47 条 · 鼓励事项](条文补录1501.lean#L1440) · [第 49 条 · 义务](行为规范001.lean#L975) · [第 51 条 · 依明示要求办理](条文补录1801.lean#L857) |
-| [浙江省社会救助条例](原文/浙江省社会救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752ef812290682) | 63 | [第 4 条 · 县级以上职责](条文补录702.lean#L755) · [第 5 条 · 义务](行为规范007.lean#L283) · [第 6 条 · 乡镇和街道职责](条文补录702.lean#L768) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1608) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L129) · [第 11 条 · 工作日数余量](条文补录004.lean#L14) · [第 13 条 · 可选申请及提议](条文补录3101.lean#L936) · [第 14 条 · 未满周岁](条文补录102.lean#L325) · [第 15 条 · 分句条件义务](条文补录602.lean#L1535) · [第 16 条 · 主体许可行为](条文补录902.lean#L259) · [第 20 条 · 并列义务](条文补录402.lean#L1783) · [第 24 条 · 义务](行为规范007.lean#L287) · [第 25 条 · 义务](行为规范007.lean#L291) · [第 27 条 · 许可条件与依据](条文补录2101.lean#L1091) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L372) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1595) · [第 31 条 · 阶段义务](条文补录501.lean#L1276) · [第 34 条 · 明示途径核对](条文补录2701.lean#L818) · [第 35 条 · 并列行为核对](条文补录2301.lean#L880) · [第 37 条 · 单类引用要求核对](条文补录5201.lean#L387) · [第 38 条 · 任一情形](条文补录004.lean#L29) · [第 40 条 · 条件许可行为](条文补录902.lean#L272) · [第 42 条 · 两类引用要求核对](条文补录5201.lean#L402) · [第 43 条 · 鼓励事项](条文补录1501.lean#L1622) · [第 44 条 · 县级以上职责](条文补录702.lean#L781) · [第 45 条 · 义务](行为规范007.lean#L295) · [第 46 条 · 义务](行为规范007.lean#L299) · [第 47 条 · 义务](行为规范007.lean#L303) · [第 48 条 · 及时办理](条文补录1202.lean#L156) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L1104) · [第 50 条 · 义务](行为规范007.lean#L307) · [第 51 条 · 列举情形之一](条文补录302.lean#L1082) · [第 52 条 · 义务](行为规范007.lean#L311) · [第 53 条 · 阶段义务](条文补录501.lean#L1289) · [第 54 条 · 乡镇和街道职责](条文补录702.lean#L794) · [第 57 条 · 义务](行为规范007.lean#L315) · [第 58 条 · 期限余量](数值规则.lean#L1867) · [第 59 条 · 法律行政法规转致](条文补录1001.lean#L1508) · [第 60 条 · 列举情形择一核对](条文补录4201.lean#L431) · [第 62 条 · 许可条件与依据](条文补录2101.lean#L1104) |
-| [浙江省禁毒条例](原文/浙江省禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b91382e65489b) | 54 | [第 2 条 · 义务](行为规范007.lean#L322) · [第 3 条 · 分项义务](条文补录302.lean#L1103) · [第 5 条 · 义务](行为规范007.lean#L326) · [第 6 条 · 义务](行为规范007.lean#L330) · [第 7 条 · 义务](行为规范007.lean#L334) · [第 10 条 · 义务](行为规范007.lean#L338) · [第 11 条 · 义务](行为规范007.lean#L342) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L1117) · [第 17 条 · 日数余量](条文补录004.lean#L46) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L1326) · [第 19 条 · 日数余量](条文补录004.lean#L63) · [第 20 条 · 义务](行为规范007.lean#L346) · [第 24 条 · 禁止](行为规范007.lean#L350) · [第 25 条 · 义务](行为规范007.lean#L354) · [第 26 条 · 义务](行为规范007.lean#L358) · [第 27 条 · 义务](行为规范007.lean#L362) · [第 28 条 · 条件许可行为](条文补录902.lean#L285) · [第 30 条 · 分句条件义务](条文补录602.lean#L1548) · [第 31 条 · 条件义务](条文补录402.lean#L1796) · [第 34 条 · 义务](行为规范007.lean#L366) · [第 35 条 · 期限余量](数值规则.lean#L1882) · [第 41 条 · 义务](行为规范007.lean#L370) · [第 42 条 · 义务](行为规范007.lean#L374) · [第 43 条 · 分句条件义务](条文补录602.lean#L1561) · [第 44 条 · 许可条件与方式](条文补录2101.lean#L1117) · [第 45 条 · 乡镇和街道职责](条文补录702.lean#L807) · [第 46 条 · 法律行政法规转致](条文补录1001.lean#L1521) · [第 47 条 · 罚款区间](条文补录004.lean#L77) · [第 48 条 · 罚款区间](条文补录004.lean#L90) · [第 49 条 · 罚款区间](条文补录004.lean#L103) · [第 50 条 · 罚款区间](条文补录004.lean#L116) · [第 51 条 · 罚款区间](条文补录004.lean#L133) · [第 52 条 · 罚款区间](条文补录004.lean#L146) · [第 53 条 · 罚款区间](条文补录004.lean#L160) |
-| [浙江省科学技术普及条例](原文/浙江省科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0188dd3232934cf6) | 54 | [第 2 条 · 地域和事项](条文补录302.lean#L1126) · [第 4 条 · 义务](行为规范001.lean#L982) · [第 5 条 · 鼓励事项](条文补录1501.lean#L1636) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L935) · [第 7 条 · 义务](行为规范001.lean#L986) · [第 8 条 · 义务](行为规范001.lean#L990) · [第 9 条 · 义务](行为规范001.lean#L994) · [第 10 条 · 义务](行为规范001.lean#L998) · [第 11 条 · 义务](行为规范001.lean#L1002) · [第 12 条 · 义务](行为规范001.lean#L1006) · [第 13 条 · 义务](行为规范001.lean#L1010) · [第 14 条 · 义务](行为规范001.lean#L1014) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L948) · [第 16 条 · 并列三项任务](条文补录1101.lean#L1157) · [第 17 条 · 纳入或列入事项](条文补录1601.lean#L1130) · [第 18 条 · 行动与明示依据核对](条文补录2501.lean#L702) · [第 19 条 · 义务](行为规范001.lean#L1018) · [第 20 条 · 会同办理](条文补录1202.lean#L169) · [第 21 条 · 义务](行为规范001.lean#L1022) · [第 22 条 · 义务](行为规范001.lean#L1026) · [第 23 条 · 支持事项](条文补录1501.lean#L1650) · [第 24 条 · 义务](行为规范001.lean#L1030) · [第 26 条 · 及时办理](条文补录1202.lean#L182) · [第 27 条 · 分句条件义务](条文补录602.lean#L1574) · [第 28 条 · 义务](行为规范001.lean#L1034) · [第 29 条 · 鼓励事项](条文补录1501.lean#L1664) · [第 30 条 · 县级以上职责](条文补录702.lean#L820) · [第 31 条 · 义务](行为规范001.lean#L1038) · [第 32 条 · 并列三项任务](条文补录1101.lean#L1170) · [第 33 条 · 义务](行为规范001.lean#L1042) · [第 34 条 · 明确事项核对](条文补录3001.lean#L363) · [第 35 条 · 结合特定情况办理](条文补录1801.lean#L961) · [第 36 条 · 许可条件与方式](条文补录2101.lean#L1130) · [第 37 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1609) · [第 40 条 · 义务](行为规范001.lean#L1046) · [第 41 条 · 义务](行为规范001.lean#L1050) · [第 42 条 · 主体许可行为](条文补录902.lean#L298) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L1623) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L1678) · [第 46 条 · 义务](行为规范001.lean#L1054) · [第 47 条 · 义务](行为规范001.lean#L1058) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1637) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L1651) · [第 50 条 · 义务](行为规范001.lean#L1062) · [第 51 条 · 义务](行为规范001.lean#L1066) · [第 52 条 · 义务](行为规范001.lean#L1070) |
-| [浙江省科学技术进步条例](原文/浙江省科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b37a254631c3a) | 81 | [第 2 条 · 地域和事项](条文补录302.lean#L1143) · [第 4 条 · 义务](行为规范007.lean#L381) · [第 5 条 · 直接负责事项](条文补录801.lean#L1121) · [第 6 条 · 义务](行为规范007.lean#L385) · [第 9 条 · 县级以上职责](条文补录702.lean#L833) · [第 10 条 · 义务](行为规范007.lean#L389) · [第 11 条 · 会同办理](条文补录1202.lean#L195) · [第 12 条 · 义务](行为规范007.lean#L393) · [第 13 条 · 支持职责核对](条文补录2801.lean#L1001) · [第 14 条 · 义务](行为规范007.lean#L397) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L1665) · [第 19 条 · 义务](行为规范007.lean#L401) · [第 20 条 · 义务](行为规范007.lean#L405) · [第 22 条 · 义务](行为规范007.lean#L409) · [第 23 条 · 义务](行为规范007.lean#L413) · [第 24 条 · 遵照依据核对](条文补录2701.lean#L831) · [第 25 条 · 义务](行为规范007.lean#L417) · [第 26 条 · 义务](行为规范007.lean#L421) · [第 27 条 · 义务](行为规范007.lean#L425) · [第 28 条 · 并列两项任务](条文补录1101.lean#L1196) · [第 29 条 · 支持职责核对](条文补录2801.lean#L1014) · [第 30 条 · 义务](行为规范007.lean#L429) · [第 31 条 · 义务](行为规范007.lean#L433) · [第 32 条 · 义务](行为规范007.lean#L437) · [第 33 条 · 义务](行为规范007.lean#L441) · [第 34 条 · 单类引用要求核对](条文补录5201.lean#L417) · [第 36 条 · 义务](行为规范007.lean#L445) · [第 38 条 · 义务](行为规范007.lean#L449) · [第 39 条 · 根据实际情况办理](条文补录1801.lean#L974) · [第 40 条 · 义务](行为规范007.lean#L453) · [第 41 条 · 义务](行为规范007.lean#L457) · [第 42 条 · 义务](行为规范007.lean#L461) · [第 43 条 · 健全或完善事项](条文补录1601.lean#L1143) · [第 44 条 · 义务](行为规范007.lean#L465) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1679) · [第 48 条 · 义务](行为规范007.lean#L469) · [第 49 条 · 义务](行为规范007.lean#L473) · [第 50 条 · 义务](行为规范007.lean#L477) · [第 52 条 · 并列行为核对](条文补录2301.lean#L894) · [第 54 条 · 并列义务](条文补录402.lean#L1809) · [第 55 条 · 义务](行为规范007.lean#L481) · [第 56 条 · 遵照依据核对](条文补录2701.lean#L844) · [第 57 条 · 义务](行为规范007.lean#L485) · [第 58 条 · 义务](行为规范007.lean#L489) · [第 59 条 · 义务](行为规范007.lean#L493) · [第 61 条 · 义务](行为规范007.lean#L497) · [第 62 条 · 义务](行为规范007.lean#L501) · [第 63 条 · 义务](行为规范007.lean#L505) · [第 64 条 · 义务](行为规范007.lean#L509) · [第 65 条 · 政策表述与事项](条文补录1901.lean#L1693) · [第 66 条 · 支持事项](条文补录1501.lean#L1692) · [第 67 条 · 义务](行为规范007.lean#L513) · [第 68 条 · 义务](行为规范007.lean#L517) · [第 69 条 · 可选办理方式](条文补录3101.lean#L950) · [第 70 条 · 义务](行为规范007.lean#L521) · [第 71 条 · 义务](行为规范007.lean#L525) · [第 72 条 · 义务](行为规范007.lean#L529) · [第 73 条 · 义务](行为规范007.lean#L533) · [第 75 条 · 法律行政法规转致](条文补录1001.lean#L1534) · [第 76 条 · 履职行为处分核对](条文补录3401.lean#L334) · [第 77 条 · 列举情形之一](条文补录302.lean#L1159) · [第 78 条 · 任一情形](条文补录004.lean#L173) · [第 81 条 · 施行日](条文补录004.lean#L191) |
-| [浙江省粮食安全保障条例](原文/浙江省粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c06363b12aeb) | 56 | [第 2 条 · 地域和事项](条文补录302.lean#L1181) · [第 3 条 · 逐年办理](条文补录1202.lean#L208) · [第 4 条 · 直接负责事项](条文补录801.lean#L1136) · [第 5 条 · 乡镇和街道职责](条文补录702.lean#L846) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1209) · [第 7 条 · 义务](行为规范007.lean#L540) · [第 10 条 · 两项禁止](条文补录602.lean#L1587) · [第 12 条 · 义务](行为规范007.lean#L544) · [第 13 条 · 鼓励事项](条文补录1501.lean#L1706) · [第 14 条 · 义务](行为规范007.lean#L548) · [第 15 条 · 县级以上职责](条文补录702.lean#L859) · [第 16 条 · 义务](行为规范007.lean#L552) · [第 17 条 · 决定审批主体](条文补录2201.lean#L1052) · [第 18 条 · 义务](行为规范007.lean#L556) · [第 19 条 · 标准规范核对](条文补录1401.lean#L1196) · [第 20 条 · 阶段义务](条文补录501.lean#L1302) · [第 21 条 · 批准或同意等前提](条文补录501.lean#L1315) · [第 22 条 · 报批后两项程序核对](条文补录4501.lean#L142) · [第 23 条 · 义务](行为规范007.lean#L560) · [第 24 条 · 义务](行为规范007.lean#L564) · [第 25 条 · 分项义务](条文补录302.lean#L1199) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L857) · [第 29 条 · 分项禁止](条文补录302.lean#L1218) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1720) · [第 31 条 · 义务](行为规范007.lean#L568) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L1143) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L1156) · [第 35 条 · 义务](行为规范007.lean#L572) · [第 36 条 · 义务](行为规范007.lean#L576) · [第 37 条 · 义务](行为规范007.lean#L580) · [第 38 条 · 义务](行为规范007.lean#L584) · [第 39 条 · 可选决策程序](条文补录3101.lean#L964) · [第 40 条 · 义务](行为规范007.lean#L588) · [第 41 条 · 义务](行为规范007.lean#L592) · [第 42 条 · 制定编制主体](条文补录2201.lean#L1065) · [第 43 条 · 条件义务](条文补录402.lean#L1822) · [第 45 条 · 行动与明示依据核对](条文补录2501.lean#L715) · [第 46 条 · 义务](行为规范007.lean#L596) · [第 48 条 · 义务](行为规范007.lean#L600) · [第 49 条 · 义务](行为规范007.lean#L604) · [第 50 条 · 法律行政法规转致](条文补录1001.lean#L1547) · [第 51 条 · 任一情形](条文补录004.lean#L204) · [第 52 条 · 任一情形](条文补录004.lean#L221) · [第 53 条 · 罚款区间](数值规则.lean#L1895) · [第 56 条 · 施行日](条文补录004.lean#L241) |
-| [浙江省精神卫生条例](原文/浙江省精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016e01fd8a530724) | 30 | [第 2 条 · 地域和事项](条文补录302.lean#L1239) · [第 3 条 · 义务](行为规范007.lean#L611) · [第 4 条 · 职责分工事项](条文补录801.lean#L1151) · [第 6 条 · 义务](行为规范007.lean#L615) · [第 7 条 · 义务](行为规范007.lean#L619) · [第 8 条 · 义务](行为规范007.lean#L623) · [第 9 条 · 义务](行为规范007.lean#L627) · [第 10 条 · 义务](行为规范007.lean#L631) · [第 11 条 · 义务](行为规范007.lean#L635) · [第 12 条 · 义务](行为规范007.lean#L639) · [第 14 条 · 义务](行为规范007.lean#L643) · [第 15 条 · 县级以上职责](条文补录702.lean#L872) · [第 16 条 · 乡镇和街道职责](条文补录702.lean#L885) · [第 17 条 · 分句条件义务](条文补录602.lean#L1600) · [第 18 条 · 义务](行为规范007.lean#L647) · [第 19 条 · 义务](行为规范007.lean#L651) · [第 20 条 · 条件义务](条文补录403.lean#L15) · [第 21 条 · 义务](行为规范007.lean#L655) · [第 22 条 · 义务](行为规范007.lean#L659) · [第 23 条 · 义务](行为规范007.lean#L663) · [第 24 条 · 依指定依据办理](条文补录1202.lean#L221) · [第 26 条 · 分项义务](条文补录302.lean#L1255) · [第 27 条 · 明示途径核对](条文补录2701.lean#L870) · [第 28 条 · 县级以上职责](条文补录702.lean#L898) · [第 29 条 · 法律行政法规转致](条文补录1001.lean#L1560) · [第 30 条 · 施行日](条文补录004.lean#L254) |
-| [浙江省红十字会条例](原文/浙江省红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cd8e08235473d) | 50 | [第 2 条 · 地域和事项](条文补录302.lean#L1277) · [第 4 条 · 义务](行为规范001.lean#L1077) · [第 6 条 · 推动职责核对](条文补录2801.lean#L1027) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L1169) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L1040) · [第 13 条 · 建立与健全事项](条文补录1601.lean#L1156) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L1169) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L1182) · [第 17 条 · 组织开展职责核对](条文补录2801.lean#L1053) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L1195) · [第 19 条 · 各级职责](条文补录702.lean#L911) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L1208) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L1066) · [第 23 条 · 普遍禁止](条文补录702.lean#L924) · [第 24 条 · 义务](行为规范001.lean#L1081) · [第 25 条 · 县级以上职责](条文补录702.lean#L937) · [第 26 条 · 一致关系核对](条文补录2701.lean#L883) · [第 27 条 · 义务](行为规范001.lean#L1085) · [第 28 条 · 义务](行为规范001.lean#L1089) · [第 29 条 · 义务](行为规范001.lean#L1093) · [第 30 条 · 义务](行为规范001.lean#L1097) · [第 31 条 · 义务](行为规范001.lean#L1101) · [第 33 条 · 义务](行为规范001.lean#L1105) · [第 34 条 · 县级以上职责](条文补录702.lean#L950) · [第 35 条 · 义务](行为规范001.lean#L1109) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1734) · [第 39 条 · 两项禁止](条文补录602.lean#L1613) · [第 41 条 · 周期办理](条文补录1202.lean#L234) · [第 42 条 · 并列行为核对](条文补录2301.lean#L908) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L1221) · [第 45 条 · 周期办理](条文补录1202.lean#L247) · [第 47 条 · 法律行政法规转致](条文补录1001.lean#L1573) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L445) |
-| [浙江省红色资源保护传承条例](原文/浙江省红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f27e09c971f63) | 53 | [第 2 条 · 已有规定转致核对](条文补录3301.lean#L320) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L1339) · [第 7 条 · 两类引用要求核对](条文补录5201.lean#L432) · [第 9 条 · 义务](行为规范007.lean#L670) · [第 11 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 14 条 · 义务](行为规范007.lean#L674) · [第 15 条 · 义务](行为规范007.lean#L678) · [第 16 条 · 普遍禁止](条文补录702.lean#L963) · [第 17 条 · 义务](行为规范007.lean#L682) · [第 18 条 · 阶段义务](条文补录501.lean#L1328) · [第 19 条 · 义务](行为规范007.lean#L686) · [第 20 条 · 条件义务](条文补录403.lean#L28) · [第 22 条 · 清单职责适用](条文补录2001.lean#L363) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L1352) · [第 25 条 · 分句条件义务](条文补录602.lean#L1626) · [第 28 条 · 加强工作](条文补录1701.lean#L727) · [第 29 条 · 义务](行为规范007.lean#L690) · [第 30 条 · 义务](行为规范007.lean#L694) · [第 31 条 · 鼓励事项](条文补录1501.lean#L1748) · [第 35 条 · 鼓励事项](条文补录1501.lean#L1762) · [第 36 条 · 两项义务分句核对](条文补录4901.lean#L63) · [第 37 条 · 义务](行为规范007.lean#L698) · [第 38 条 · 各级职责](条文补录702.lean#L976) · [第 39 条 · 义务](行为规范007.lean#L702) · [第 40 条 · 义务](行为规范007.lean#L706) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1707) · [第 43 条 · 义务](行为规范007.lean#L710) · [第 44 条 · 义务](行为规范007.lean#L714) · [第 45 条 · 义务](行为规范007.lean#L718) · [第 46 条 · 义务](行为规范007.lean#L722) · [第 47 条 · 及时办理](条文补录1202.lean#L260) · [第 48 条 · 加强工作](条文补录1701.lean#L740) · [第 49 条 · 可选申请及提议](条文补录3101.lean#L978) · [第 50 条 · 法律行政法规转致](条文补录1001.lean#L1586) · [第 52 条 · 罚款区间](数值规则.lean#L1908) · [第 53 条 · 施行日](条文补录004.lean#L267) |
-| [浙江省统计工作监督管理条例](原文/浙江省统计工作监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178f78cd41742b1) | 17 | [第 4 条 · 义务](行为规范002.lean#L12) · [第 6 条 · 义务](行为规范002.lean#L16) · [第 9 条 · 义务](行为规范002.lean#L20) · [第 10 条 · 义务](行为规范002.lean#L24) · [第 11 条 · 义务](行为规范002.lean#L28) · [第 12 条 · 阶段义务](条文补录501.lean#L1341) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L1182) · [第 14 条 · 法律行政法规转致](条文补录1001.lean#L1599) · [第 15 条 · 条件下的两项义务](条文补录602.lean#L1639) |
-| [浙江省综合行政执法条例](原文/浙江省综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017da39736a22127) | 38 | [第 2 条 · 地域和事项](条文补录302.lean#L1293) · [第 5 条 · 义务](行为规范002.lean#L35) · [第 7 条 · 义务](行为规范002.lean#L39) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L896) · [第 9 条 · 编制文件](条文补录1601.lean#L1234) · [第 11 条 · 并列三项任务](条文补录1101.lean#L1222) · [第 12 条 · 清单职责适用](条文补录2001.lean#L377) · [第 13 条 · 列举情形之一](条文补录302.lean#L1310) · [第 14 条 · 制定文件](条文补录1601.lean#L1247) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L1260) · [第 17 条 · 及时办理](条文补录1202.lean#L273) · [第 19 条 · 义务](行为规范002.lean#L43) · [第 20 条 · 义务](行为规范002.lean#L47) · [第 22 条 · 义务](行为规范002.lean#L51) · [第 23 条 · 义务](行为规范002.lean#L55) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L1195) · [第 25 条 · 义务](行为规范002.lean#L59) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L909) · [第 27 条 · 并列四项任务](条文补录1101.lean#L1235) · [第 28 条 · 依明示要求办理](条文补录1801.lean#L987) · [第 29 条 · 依规办理核对](条文补录3801.lean#L474) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1776) · [第 31 条 · 义务](行为规范002.lean#L63) · [第 32 条 · 义务](行为规范002.lean#L67) · [第 33 条 · 普遍禁止](条文补录702.lean#L989) · [第 34 条 · 义务](行为规范002.lean#L71) · [第 35 条 · 义务](行为规范002.lean#L75) · [第 37 条 · 义务](行为规范002.lean#L79) |
-| [浙江省绿色低碳转型促进条例](原文/浙江省绿色低碳转型促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a064f170ea09b5) | 52 | [第 2 条 · 地域和事项](条文补录302.lean#L1330) · [第 4 条 · 义务](行为规范002.lean#L86) · [第 5 条 · 义务](行为规范002.lean#L90) · [第 6 条 · 加强工作](条文补录1701.lean#L753) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L447) · [第 9 条 · 逐项履行核对](条文补录4301.lean#L268) · [第 10 条 · 义务](行为规范002.lean#L94) · [第 11 条 · 行动与明示依据核对](条文补录2501.lean#L728) · [第 12 条 · 并列三项任务](条文补录1101.lean#L1248) · [第 13 条 · 义务](行为规范002.lean#L98) · [第 15 条 · 义务](行为规范002.lean#L102) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L922) · [第 19 条 · 义务](行为规范002.lean#L106) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L1000) · [第 21 条 · 义务](行为规范002.lean#L110) · [第 24 条 · 并列两项任务](条文补录1101.lean#L1261) · [第 25 条 · 鼓励事项](条文补录1501.lean#L1790) · [第 26 条 · 县级以上职责](条文补录702.lean#L1002) · [第 27 条 · 义务](行为规范002.lean#L114) · [第 28 条 · 依明示要求办理](条文补录1801.lean#L1013) · [第 29 条 · 并列六项任务](条文补录1101.lean#L1274) · [第 30 条 · 义务](行为规范002.lean#L118) · [第 31 条 · 县级以上职责](条文补录702.lean#L1015) · [第 32 条 · 义务](行为规范002.lean#L122) · [第 34 条 · 义务](行为规范002.lean#L126) · [第 35 条 · 义务](行为规范002.lean#L130) · [第 36 条 · 依指定依据办理](条文补录1202.lean#L286) · [第 37 条 · 会同办理义务核对](条文补录4401.lean#L140) · [第 38 条 · 义务](行为规范002.lean#L134) · [第 39 条 · 加强工作](条文补录1701.lean#L766) · [第 40 条 · 义务](行为规范002.lean#L138) · [第 41 条 · 鼓励事项](条文补录1501.lean#L1804) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1721) · [第 43 条 · 会同办理义务核对](条文补录4401.lean#L156) · [第 44 条 · 义务](行为规范002.lean#L142) · [第 45 条 · 义务](行为规范002.lean#L146) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1735) · [第 47 条 · 鼓励事项](条文补录1501.lean#L1818) · [第 49 条 · 义务](行为规范002.lean#L150) · [第 51 条 · 依明示要求办理](条文补录1801.lean#L1026) |
-| [浙江省绿色建筑条例](原文/浙江省绿色建筑条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529d2d9de0127) | 52 | [第 2 条 · 地域和事项](条文补录302.lean#L1346) · [第 3 条 · 义务](行为规范007.lean#L729) · [第 4 条 · 直接负责事项](条文补录801.lean#L1166) · [第 5 条 · 义务](行为规范007.lean#L733) · [第 8 条 · 会同办理](条文补录1202.lean#L299) · [第 9 条 · 登记备案要求](条文补录2401.lean#L375) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L935) · [第 12 条 · 明确事项核对](条文补录3001.lean#L376) · [第 13 条 · 期限余量](数值规则.lean#L1921) · [第 14 条 · 分句条件禁止](条文补录602.lean#L1652) · [第 15 条 · 义务](行为规范007.lean#L737) · [第 16 条 · 条件禁止](条文补录403.lean#L41) · [第 17 条 · 条件义务](条文补录403.lean#L54) · [第 20 条 · 分项义务](条文补录302.lean#L1364) · [第 22 条 · 义务](行为规范007.lean#L741) · [第 23 条 · 义务](行为规范007.lean#L745) · [第 24 条 · 义务](行为规范007.lean#L749) · [第 25 条 · 县级以上职责](条文补录702.lean#L1028) · [第 26 条 · 鼓励事项](条文补录1501.lean#L1832) · [第 29 条 · 依规办理核对](条文补录3801.lean#L488) · [第 30 条 · 推进职责核对](条文补录2801.lean#L1079) · [第 32 条 · 依指定依据办理](条文补录1202.lean#L312) · [第 33 条 · 义务](行为规范007.lean#L753) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L1749) · [第 35 条 · 鼓励与支持事项](条文补录1501.lean#L1846) · [第 37 条 · 县级以上职责](条文补录702.lean#L1041) · [第 39 条 · 鼓励事项](条文补录1501.lean#L1860) · [第 40 条 · 鼓励事项](条文补录1501.lean#L1874) · [第 41 条 · 标准规范核对](条文补录1401.lean#L1209) · [第 42 条 · 县级以上职责](条文补录702.lean#L1054) · [第 43 条 · 法律行政法规转致](条文补录1001.lean#L1612) · [第 44 条 · 罚款区间](条文补录004.lean#L280) · [第 45 条 · 任一情形](条文补录004.lean#L293) · [第 46 条 · 罚款区间](条文补录004.lean#L309) · [第 47 条 · 罚款区间](条文补录004.lean#L322) · [第 48 条 · 罚款区间](条文补录004.lean#L335) · [第 49 条 · 履职行为处分核对](条文补录3401.lean#L348) |
-| [浙江省职工基本养老保险条例](原文/浙江省职工基本养老保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c144f1b60) | 60 | [第 2 条 · 另有规定转致核对](条文补录3301.lean#L334) · [第 3 条 · 适应关系核对](条文补录2701.lean#L948) · [第 5 条 · 义务](行为规范007.lean#L760) · [第 6 条 · 直接负责事项](条文补录801.lean#L1181) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1888) · [第 9 条 · 决定审批主体](条文补录2201.lean#L1078) · [第 10 条 · 比例上限](条文补录102.lean#L338) · [第 11 条 · 许可条件与依据](条文补录2101.lean#L1208) · [第 12 条 · 日数余量](条文补录004.lean#L349) · [第 13 条 · 义务](行为规范007.lean#L764) · [第 17 条 · 期限余量](数值规则.lean#L1936) · [第 18 条 · 制定编制主体](条文补录2201.lean#L1091) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L1365) · [第 21 条 · 按时办理](条文补录1202.lean#L325) · [第 28 条 · 制定文件](条文补录1601.lean#L1273) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L1020) · [第 36 条 · 报批后单项程序核对](条文补录4501.lean#L155) · [第 39 条 · 分项义务](条文补录302.lean#L1384) · [第 40 条 · 分项义务](条文补录302.lean#L1406) · [第 41 条 · 分项义务](条文补录302.lean#L1428) · [第 42 条 · 义务](行为规范007.lean#L768) · [第 43 条 · 并列两项任务](条文补录1101.lean#L1287) · [第 45 条 · 禁止](行为规范007.lean#L772) · [第 46 条 · 义务与禁止](条文补录602.lean#L1665) · [第 47 条 · 行使条件与完整事项](条文补录2101.lean#L1221) · [第 48 条 · 义务](行为规范007.lean#L776) · [第 49 条 · 列举行为择一核对](条文补录4201.lean#L459) · [第 50 条 · 罚款区间](条文补录004.lean#L363) · [第 52 条 · 罚款区间](条文补录004.lean#L377) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1625) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L1638) · [第 55 条 · 日数余量](条文补录004.lean#L391) · [第 56 条 · 条件许可行为](条文补录902.lean#L311) · [第 57 条 · 许可条件与依据](条文补录2101.lean#L1234) · [第 58 条 · 单类引用要求核对](条文补录5201.lean#L462) |
-| [浙江省航道管理条例](原文/浙江省航道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176888db0911552) | 49 | [第 2 条 · 地域和事项](条文补录302.lean#L1448) · [第 3 条 · 县级以上职责](条文补录702.lean#L1067) · [第 4 条 · 行动与明示依据核对](条文补录2501.lean#L741) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L1378) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L961) · [第 7 条 · 明确事项核对](条文补录3001.lean#L389) · [第 8 条 · 公告发布主体](条文补录2201.lean#L1104) · [第 9 条 · 普遍禁止](条文补录702.lean#L1080) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L974) · [第 12 条 · 义务](行为规范007.lean#L783) · [第 15 条 · 条件义务](条文补录403.lean#L67) · [第 16 条 · 分句条件义务](条文补录602.lean#L1678) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L1247) · [第 18 条 · 条件义务](条文补录403.lean#L80) · [第 19 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 21 条 · 义务](行为规范007.lean#L787) · [第 22 条 · 及时办理](条文补录1202.lean#L338) · [第 23 条 · 阶段义务](条文补录501.lean#L1354) · [第 24 条 · 禁止行为](条文补录004.lean#L404) · [第 25 条 · 义务](行为规范007.lean#L791) · [第 26 条 · 条件义务](条文补录403.lean#L93) · [第 27 条 · 条件义务](条文补录403.lean#L106) · [第 29 条 · 条件禁令分支核对](条文补录3701.lean#L1034) · [第 30 条 · 数量上限](条文补录102.lean#L353) · [第 31 条 · 分句条件义务](条文补录602.lean#L1691) · [第 32 条 · 条件义务](条文补录403.lean#L119) · [第 33 条 · 及时办理](条文补录1202.lean#L351) · [第 34 条 · 条件义务](条文补录403.lean#L132) · [第 35 条 · 提前量](条文补录102.lean#L365) · [第 36 条 · 分句条件义务](条文补录602.lean#L1704) · [第 37 条 · 公示公开要求](条文补录2401.lean#L388) · [第 38 条 · 及时办理](条文补录1202.lean#L364) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L1260) · [第 40 条 · 法律行政法规转致](条文补录1001.lean#L1651) · [第 41 条 · 罚款区间](条文补录004.lean#L423) · [第 42 条 · 罚款区间](条文补录004.lean#L437) · [第 43 条 · 罚款区间](条文补录004.lean#L451) · [第 45 条 · 罚款区间](数值规则.lean#L1951) · [第 46 条 · 任一情形](条文补录004.lean#L464) |
-| [浙江省艾滋病防治条例](原文/浙江省艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017684388200039d) | 60 | [第 2 条 · 地域和事项](条文补录302.lean#L1465) · [第 4 条 · 义务](行为规范007.lean#L798) · [第 5 条 · 义务](行为规范007.lean#L802) · [第 6 条 · 协助职责核对](条文补录2801.lean#L1092) · [第 8 条 · 义务](行为规范007.lean#L806) · [第 9 条 · 义务](行为规范007.lean#L810) · [第 10 条 · 义务](行为规范007.lean#L814) · [第 11 条 · 义务](行为规范007.lean#L818) · [第 13 条 · 义务](行为规范007.lean#L822) · [第 14 条 · 乡镇和街道职责](条文补录702.lean#L1093) · [第 15 条 · 义务](行为规范007.lean#L826) · [第 16 条 · 义务](行为规范007.lean#L830) · [第 17 条 · 义务](行为规范007.lean#L834) · [第 19 条 · 县级以上职责](条文补录702.lean#L1106) · [第 20 条 · 分句条件义务](条文补录602.lean#L1717) · [第 26 条 · 义务](行为规范007.lean#L838) · [第 29 条 · 义务](行为规范007.lean#L842) · [第 33 条 · 义务](行为规范007.lean#L846) · [第 36 条 · 义务](行为规范007.lean#L850) · [第 44 条 · 义务](行为规范007.lean#L854) · [第 46 条 · 可选办理方式](条文补录3101.lean#L992) · [第 49 条 · 法律行政法规转致](条文补录1001.lean#L1664) · [第 51 条 · 罚款区间](数值规则.lean#L1964) · [第 53 条 · 罚款区间](条文补录004.lean#L481) · [第 54 条 · 罚款区间](条文补录004.lean#L495) |
-| [浙江省蚕种管理条例](原文/浙江省蚕种管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b101752a1f8b4002e0) | 35 | [第 3 条 · 义务](行为规范007.lean#L861) · [第 4 条 · 县级以上职责](条文补录702.lean#L1119) · [第 5 条 · 主体许可行为](条文补录902.lean#L324) · [第 6 条 · 义务](行为规范007.lean#L865) · [第 7 条 · 县级以上职责](条文补录702.lean#L1132) · [第 8 条 · 义务](行为规范007.lean#L869) · [第 10 条 · 条件禁止](条文补录403.lean#L145) · [第 12 条 · 全部条件](条文补录004.lean#L508) · [第 13 条 · 全部条件](条文补录004.lean#L527) · [第 14 条 · 期限余量](数值规则.lean#L1977) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1391) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1404) · [第 19 条 · 并列义务](条文补录403.lean#L158) · [第 21 条 · 义务](行为规范007.lean#L873) · [第 23 条 · 义务](行为规范007.lean#L877) · [第 24 条 · 列举情形之一](条文补录302.lean#L1481) · [第 25 条 · 并列行为核对](条文补录2301.lean#L922) · [第 26 条 · 法律行政法规转致](条文补录1001.lean#L1677) · [第 27 条 · 罚款区间](条文补录004.lean#L543) · [第 28 条 · 罚款区间](条文补录004.lean#L558) · [第 29 条 · 罚款区间](条文补录004.lean#L577) · [第 31 条 · 罚款区间](条文补录004.lean#L590) · [第 32 条 · 任一情形](条文补录004.lean#L603) · [第 33 条 · 任一情形](条文补录004.lean#L618) |
-| [浙江省街道人大工作条例](原文/浙江省街道人大工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101709aa0b4652b69) | 22 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L502) · [第 4 条 · 义务](行为规范007.lean#L884) · [第 5 条 · 并列行为核对](条文补录2301.lean#L936) · [第 6 条 · 义务](行为规范007.lean#L888) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L1105) · [第 9 条 · 分项义务](条文补录302.lean#L1501) · [第 11 条 · 义务](行为规范007.lean#L892) · [第 12 条 · 阶段义务](条文补录501.lean#L1367) · [第 13 条 · 义务](行为规范007.lean#L896) · [第 14 条 · 并列行为核对](条文补录2301.lean#L950) · [第 15 条 · 阶段义务](条文补录501.lean#L1380) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L1006) · [第 22 条 · 施行日](条文补录004.lean#L636) |
-| [浙江省见义勇为人员奖励和保障条例](原文/浙江省见义勇为人员奖励和保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176843db29103b1) | 23 | [第 2 条 · 地域和事项](条文补录302.lean#L1526) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L1039) · [第 5 条 · 义务](行为规范007.lean#L903) · [第 7 条 · 主体许可行为](条文补录902.lean#L337) · [第 8 条 · 分句条件义务](条文补录602.lean#L1730) · [第 9 条 · 任一情形](条文补录004.lean#L649) · [第 11 条 · 决定审批主体](条文补录2201.lean#L1117) · [第 14 条 · 主体许可行为](条文补录902.lean#L350) · [第 15 条 · 义务与禁止](条文补录602.lean#L1743) · [第 16 条 · 条件许可行为](条文补录902.lean#L363) · [第 17 条 · 条件义务](条文补录403.lean#L171) · [第 21 条 · 任一情形](条文补录004.lean#L667) |
-| [浙江省计量监督管理条例](原文/浙江省计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b3e9161eb071d) | 50 | [第 2 条 · 地域和事项](条文补录302.lean#L1543) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1222) · [第 4 条 · 层级职责核对](条文补录4701.lean#L118) · [第 5 条 · 义务](行为规范007.lean#L910) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L1902) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L477) · [第 9 条 · 全部条件](条文补录004.lean#L684) · [第 10 条 · 条件义务](条文补录403.lean#L184) · [第 13 条 · 禁止行为](条文补录004.lean#L702) · [第 14 条 · 分句条件禁止](条文补录602.lean#L1756) · [第 15 条 · 工作日数余量](条文补录004.lean#L722) · [第 16 条 · 义务](行为规范007.lean#L914) · [第 19 条 · 期限余量](数值规则.lean#L1990) · [第 20 条 · 日数余量](条文补录004.lean#L741) · [第 22 条 · 工作日数余量](条文补录004.lean#L755) · [第 23 条 · 日数余量](条文补录004.lean#L770) · [第 25 条 · 禁止行为](条文补录004.lean#L784) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1417) · [第 27 条 · 分句条件义务](条文补录602.lean#L1769) · [第 28 条 · 分句条件义务](条文补录602.lean#L1782) · [第 29 条 · 标准规范核对](条文补录1401.lean#L1235) · [第 32 条 · 行动合法性核对](条文补录2501.lean#L754) · [第 33 条 · 义务](行为规范007.lean#L918) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L1286) · [第 36 条 · 普遍禁止](条文补录702.lean#L1145) · [第 37 条 · 义务](行为规范007.lean#L922) · [第 38 条 · 工作日数余量](条文补录004.lean#L801) · [第 39 条 · 法律行政法规转致](条文补录1001.lean#L1690) · [第 40 条 · 罚款区间](条文补录004.lean#L815) · [第 41 条 · 罚款区间](条文补录004.lean#L832) · [第 42 条 · 罚款区间](条文补录004.lean#L845) · [第 43 条 · 罚款区间](条文补录004.lean#L860) · [第 44 条 · 罚款区间](条文补录004.lean#L873) · [第 45 条 · 罚款区间](条文补录004.lean#L891) · [第 46 条 · 罚款区间](条文补录004.lean#L904) · [第 47 条 · 任一情形](条文补录004.lean#L917) |
-| [浙江省违法建筑处置规定](原文/浙江省违法建筑处置规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017529d8aa02016d) | 31 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L132) · [第 4 条 · 原则适用核对](条文补录3801.lean#L516) · [第 6 条 · 直接负责事项](条文补录801.lean#L1196) · [第 7 条 · 义务](行为规范007.lean#L929) · [第 8 条 · 主体权利行使](条文补录902.lean#L376) · [第 9 条 · 分句条件义务](条文补录602.lean#L1795) · [第 10 条 · 责令改正主体](条文补录2201.lean#L1130) · [第 11 条 · 任一情形](条文补录004.lean#L936) · [第 12 条 · 并列义务](条文补录403.lean#L197) · [第 14 条 · 分句条件义务](条文补录602.lean#L1808) · [第 15 条 · 分句条件义务](条文补录602.lean#L1821) · [第 16 条 · 条件许可行为](条文补录902.lean#L389) · [第 19 条 · 分句条件义务](条文补录603.lean#L14) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L1048) · [第 21 条 · 义务](行为规范007.lean#L933) · [第 22 条 · 义务](行为规范007.lean#L937) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1430) · [第 24 条 · 分句条件义务](条文补录603.lean#L27) · [第 25 条 · 任一情形](条文补录004.lean#L955) · [第 27 条 · 罚款区间](数值规则.lean#L2005) · [第 28 条 · 罚款区间](条文补录004.lean#L971) |
-| [浙江省道路运输条例](原文/浙江省道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b01826831bad744f2) | 84 | [第 2 条 · 地域和事项](条文补录302.lean#L1560) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1248) · [第 4 条 · 义务](行为规范007.lean#L944) · [第 5 条 · 县级以上职责](条文补录702.lean#L1158) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L1763) · [第 7 条 · 义务](行为规范007.lean#L948) · [第 8 条 · 提前量](条文补录102.lean#L379) · [第 9 条 · 先义务后禁止分句核对](条文补录4901.lean#L80) · [第 10 条 · 阶段义务](条文补录501.lean#L1393) · [第 12 条 · 条件下的义务与禁止](条文补录603.lean#L40) · [第 13 条 · 义务](行为规范007.lean#L952) · [第 14 条 · 全部条件](条文补录004.lean#L985) · [第 15 条 · 分项义务](条文补录302.lean#L1578) · [第 17 条 · 义务](行为规范007.lean#L956) · [第 18 条 · 条件下的两项义务](条文补录603.lean#L53) · [第 19 条 · 数量上限](条文补录102.lean#L392) · [第 20 条 · 条件义务](条文补录403.lean#L210) · [第 21 条 · 分项义务](条文补录302.lean#L1597) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L492) · [第 24 条 · 分项义务](条文补录302.lean#L1618) · [第 25 条 · 普遍禁止](条文补录702.lean#L1171) · [第 26 条 · 义务](行为规范007.lean#L960) · [第 27 条 · 阶段义务](条文补录501.lean#L1406) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L1777) · [第 29 条 · 公示公开要求](条文补录2401.lean#L401) · [第 30 条 · 义务](行为规范007.lean#L964) · [第 31 条 · 鼓励事项](条文补录1501.lean#L1916) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L1791) · [第 34 条 · 条件义务](条文补录403.lean#L223) · [第 35 条 · 普遍禁止](条文补录702.lean#L1184) · [第 36 条 · 鼓励事项](条文补录1501.lean#L1930) · [第 37 条 · 义务](行为规范007.lean#L968) · [第 39 条 · 义务](行为规范007.lean#L972) · [第 40 条 · 另有规定转致核对](条文补录3301.lean#L348) · [第 41 条 · 义务](行为规范007.lean#L976) · [第 43 条 · 鼓励事项](条文补录1501.lean#L1944) · [第 45 条 · 义务](行为规范007.lean#L980) · [第 46 条 · 义务](行为规范007.lean#L984) · [第 47 条 · 条件下的两项义务](条文补录603.lean#L66) · [第 49 条 · 分项义务](条文补录302.lean#L1641) · [第 51 条 · 依明示要求办理](条文补录1801.lean#L1052) · [第 52 条 · 义务](行为规范007.lean#L988) · [第 53 条 · 标准规范核对](条文补录1401.lean#L1261) · [第 55 条 · 期限余量](数值规则.lean#L2018) · [第 56 条 · 义务](行为规范007.lean#L992) · [第 57 条 · 日数余量](条文补录004.lean#L1005) · [第 58 条 · 义务](行为规范007.lean#L996) · [第 59 条 · 法律行政法规转致](条文补录1001.lean#L1703) · [第 60 条 · 义务](行为规范007.lean#L1000) · [第 64 条 · 分句条件义务](条文补录603.lean#L79) · [第 65 条 · 日数余量](条文补录004.lean#L1018) · [第 66 条 · 义务](行为规范007.lean#L1004) · [第 67 条 · 义务](行为规范007.lean#L1008) · [第 68 条 · 义务](行为规范007.lean#L1012) · [第 69 条 · 义务](行为规范007.lean#L1016) · [第 70 条 · 义务](行为规范007.lean#L1020) · [第 71 条 · 法律行政法规转致](条文补录1001.lean#L1716) · [第 72 条 · 罚款区间](条文补录004.lean#L1031) · [第 73 条 · 罚款区间](条文补录004.lean#L1045) · [第 74 条 · 罚款区间](条文补录004.lean#L1059) · [第 75 条 · 罚款区间](条文补录004.lean#L1072) · [第 76 条 · 罚款区间](条文补录004.lean#L1091) · [第 77 条 · 罚款区间](条文补录004.lean#L1109) · [第 78 条 · 罚款区间](条文补录004.lean#L1123) · [第 79 条 · 罚款区间](条文补录004.lean#L1136) · [第 81 条 · 任一情形](条文补录004.lean#L1154) · [第 83 条 · 条件履责分支核对](条文补录3701.lean#L1062) |
-| [浙江省鉴湖水域保护条例](原文/浙江省鉴湖水域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285fcf9d1ef9) | 19 | [第 4 条 · 并列义务](条文补录403.lean#L236) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L1443) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L987) · [第 8 条 · 并列行为核对](条文补录2301.lean#L964) · [第 9 条 · 立即办理](条文补录1202.lean#L377) · [第 10 条 · 分句条件义务](条文补录603.lean#L92) · [第 11 条 · 立即办理](条文补录1202.lean#L390) · [第 12 条 · 义务](行为规范002.lean#L157) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L1456) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1469) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L1076) · [第 16 条 · 奖励适用对象核对](条文补录4801.lean#L87) · [第 17 条 · 罚款上限](条文补录102.lean#L405) |
-| [浙江省钱塘江管理条例](原文/浙江省钱塘江管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176893ce83809f9) | 23 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L147) · [第 5 条 · 义务](行为规范002.lean#L164) · [第 6 条 · 县级以上职责](条文补录702.lean#L1197) · [第 7 条 · 清单职责适用](条文补录2001.lean#L391) · [第 9 条 · 规划方案核对](条文补录1401.lean#L1274) · [第 10 条 · 加强工作](条文补录1701.lean#L779) · [第 12 条 · 义务](行为规范002.lean#L168) · [第 13 条 · 分句条件义务](条文补录603.lean#L105) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L1118) · [第 15 条 · 条件义务](条文补录403.lean#L249) · [第 16 条 · 县级以上职责](条文补录702.lean#L1210) · [第 18 条 · 制定编制主体](条文补录2201.lean#L1143) · [第 19 条 · 法律法规转致](条文补录1001.lean#L1729) · [第 20 条 · 罚款上限](条文补录102.lean#L418) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L507) |
-| [浙江省铁路安全管理条例](原文/浙江省铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813cac0801814290f2081693) | 45 | [第 2 条 · 地域和事项](条文补录302.lean#L1660) · [第 5 条 · 义务](行为规范007.lean#L1027) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L1482) · [第 7 条 · 直接负责事项](条文补录801.lean#L1211) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L1299) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L1131) · [第 11 条 · 行动合法性核对](条文补录2501.lean#L767) · [第 12 条 · 分句条件义务](条文补录603.lean#L118) · [第 13 条 · 义务](行为规范007.lean#L1031) · [第 14 条 · 衔接关系核对](条文补录2701.lean#L1000) · [第 15 条 · 办理程度核对](条文补录2501.lean#L780) · [第 16 条 · 条件许可行为](条文补录902.lean#L402) · [第 17 条 · 义务](行为规范007.lean#L1035) · [第 18 条 · 编制文件](条文补录1601.lean#L1312) · [第 19 条 · 征求职责核对](条文补录2801.lean#L1144) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L793) · [第 21 条 · 规定要求核对](条文补录1401.lean#L1287) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L1090) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1495) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1508) · [第 25 条 · 并列行为核对](条文补录2301.lean#L978) · [第 26 条 · 分句条件义务](条文补录603.lean#L131) · [第 27 条 · 加强工作力度核对](条文补录2801.lean#L1157) · [第 28 条 · 条件义务](条文补录403.lean#L262) · [第 29 条 · 阶段义务](条文补录501.lean#L1419) · [第 30 条 · 依明示要求办理](条文补录1801.lean#L1065) · [第 32 条 · 义务](行为规范007.lean#L1039) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L1078) · [第 34 条 · 规定要求核对](条文补录1401.lean#L1300) · [第 35 条 · 加强工作](条文补录1701.lean#L792) · [第 36 条 · 建立与健全事项](条文补录1601.lean#L1325) · [第 37 条 · 并列两项任务](条文补录1101.lean#L1313) · [第 38 条 · 义务](行为规范007.lean#L1043) · [第 39 条 · 法律行政法规转致](条文补录1001.lean#L1742) · [第 40 条 · 罚款上限](条文补录102.lean#L429) · [第 41 条 · 罚款区间](条文补录004.lean#L1172) · [第 42 条 · 罚款区间](数值规则.lean#L2040) · [第 43 条 · 罚款上限](条文补录102.lean#L440) · [第 44 条 · 履职行为处分核对](条文补录3401.lean#L362) · [第 45 条 · 施行日](条文补录004.lean#L1185) |
-| [浙江省防汛防台抗旱条例](原文/浙江省防汛防台抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a2e29f1017a32954046065d) | 52 | [第 2 条 · 地域和事项](条文补录302.lean#L1677) · [第 4 条 · 义务](行为规范008.lean#L12) · [第 6 条 · 义务](行为规范008.lean#L16) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L1091) · [第 8 条 · 分项义务](条文补录302.lean#L1693) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L806) · [第 11 条 · 义务](行为规范008.lean#L20) · [第 12 条 · 义务](行为规范008.lean#L24) · [第 13 条 · 义务](行为规范008.lean#L28) · [第 14 条 · 义务](行为规范008.lean#L32) · [第 15 条 · 义务](行为规范008.lean#L36) · [第 16 条 · 义务](行为规范008.lean#L40) · [第 17 条 · 周期办理](条文补录1202.lean#L403) · [第 18 条 · 义务](行为规范008.lean#L44) · [第 19 条 · 义务](行为规范008.lean#L48) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L1104) · [第 21 条 · 义务](行为规范008.lean#L52) · [第 22 条 · 义务](行为规范008.lean#L56) · [第 23 条 · 事前履责分支核对](条文补录3701.lean#L1104) · [第 24 条 · 义务](行为规范008.lean#L60) · [第 25 条 · 义务](行为规范008.lean#L64) · [第 26 条 · 义务](行为规范008.lean#L68) · [第 27 条 · 并列两项任务](条文补录1101.lean#L1326) · [第 28 条 · 义务](行为规范008.lean#L72) · [第 29 条 · 义务](行为规范008.lean#L76) · [第 30 条 · 条件义务](条文补录403.lean#L275) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L1273) · [第 32 条 · 遵照依据核对](条文补录2701.lean#L1013) · [第 33 条 · 任一情形](条文补录004.lean#L1198) · [第 34 条 · 可选办理方式](条文补录3101.lean#L1020) · [第 35 条 · 义务](行为规范008.lean#L80) · [第 36 条 · 分句条件禁止](条文补录603.lean#L144) · [第 38 条 · 阶段义务](条文补录501.lean#L1432) · [第 39 条 · 义务](行为规范008.lean#L84) · [第 40 条 · 义务](行为规范008.lean#L88) · [第 41 条 · 许可条件与完整事项](条文补录2101.lean#L1286) · [第 43 条 · 及时办理](条文补录1202.lean#L416) · [第 44 条 · 义务](行为规范008.lean#L92) · [第 45 条 · 义务](行为规范008.lean#L96) · [第 47 条 · 条件下的两项义务](条文补录603.lean#L157) · [第 48 条 · 任一情形](条文补录004.lean#L1217) · [第 49 条 · 义务](行为规范008.lean#L100) · [第 50 条 · 法律行政法规转致](条文补录1001.lean#L1755) · [第 51 条 · 任一情形](条文补录004.lean#L1235) · [第 52 条 · 施行日](条文补录004.lean#L1256) |
-| [浙江省防震减灾条例](原文/浙江省防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d99fe1921ed8) | 38 | [第 2 条 · 地域和事项](条文补录302.lean#L1717) · [第 3 条 · 义务](行为规范008.lean#L107) · [第 4 条 · 直接负责事项](条文补录801.lean#L1226) · [第 5 条 · 义务](行为规范008.lean#L111) · [第 6 条 · 义务](行为规范008.lean#L115) · [第 7 条 · 义务](行为规范008.lean#L119) · [第 9 条 · 标准规范核对](条文补录1401.lean#L1313) · [第 10 条 · 义务](行为规范008.lean#L123) · [第 12 条 · 条件下的两项义务](条文补录603.lean#L170) · [第 14 条 · 义务](行为规范008.lean#L127) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L1026) · [第 19 条 · 条件下的两项禁止](条文补录603.lean#L183) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L1039) · [第 21 条 · 义务](行为规范008.lean#L131) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L819) · [第 23 条 · 义务](行为规范008.lean#L135) · [第 24 条 · 义务](行为规范008.lean#L139) · [第 25 条 · 县级以上职责](条文补录702.lean#L1223) · [第 26 条 · 义务](行为规范008.lean#L143) · [第 27 条 · 县级以上职责](条文补录702.lean#L1236) · [第 28 条 · 义务](行为规范008.lean#L147) · [第 29 条 · 禁止](行为规范008.lean#L151) · [第 32 条 · 阶段义务](条文补录501.lean#L1445) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L1117) · [第 34 条 · 法律行政法规转致](条文补录1001.lean#L1768) · [第 35 条 · 罚款区间](条文补录004.lean#L1269) · [第 36 条 · 罚款区间](数值规则.lean#L2053) · [第 37 条 · 任一情形](条文补录004.lean#L1282) |
-| [浙江省院前医疗急救条例](原文/浙江省院前医疗急救条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a14e441cf3cfd) | 47 | [第 2 条 · 地域和事项](条文补录302.lean#L1733) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1326) · [第 4 条 · 义务](行为规范008.lean#L158) · [第 5 条 · 直接负责事项](条文补录801.lean#L1241) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L1805) · [第 9 条 · 义务](行为规范008.lean#L162) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L1338) · [第 13 条 · 纳入或列入事项](条文补录1601.lean#L1351) · [第 14 条 · 义务](行为规范008.lean#L166) · [第 15 条 · 分项义务](条文补录302.lean#L1751) · [第 16 条 · 标准规范核对](条文补录1401.lean#L1339) · [第 17 条 · 义务](行为规范008.lean#L170) · [第 18 条 · 会同办理](条文补录1202.lean#L429) · [第 19 条 · 义务](行为规范008.lean#L174) · [第 21 条 · 义务](行为规范008.lean#L178) · [第 23 条 · 义务](行为规范008.lean#L182) · [第 25 条 · 义务](行为规范008.lean#L186) · [第 26 条 · 义务](行为规范008.lean#L190) · [第 27 条 · 鼓励事项](条文补录1501.lean#L1958) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L1364) · [第 29 条 · 乡镇和街道职责](条文补录702.lean#L1249) · [第 30 条 · 义务](行为规范008.lean#L194) · [第 32 条 · 根据实际情况办理](条文补录1801.lean#L1130) · [第 33 条 · 条件义务](条文补录403.lean#L288) · [第 35 条 · 支持事项](条文补录1502.lean#L12) · [第 36 条 · 义务](行为规范008.lean#L198) · [第 37 条 · 义务](行为规范008.lean#L202) · [第 38 条 · 分句条件义务](条文补录603.lean#L196) · [第 41 条 · 许可条件与依据](条文补录2101.lean#L1299) · [第 42 条 · 义务](行为规范008.lean#L206) · [第 43 条 · 法律行政法规转致](条文补录1001.lean#L1781) · [第 44 条 · 罚款区间](条文补录004.lean#L1299) · [第 45 条 · 罚款区间](数值规则.lean#L2066) · [第 47 条 · 施行日](条文补录004.lean#L1312) |
-| [浙江省集体合同条例](原文/浙江省集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859e7641948) | 47 | [第 2 条 · 地域和事项](条文补录302.lean#L1775) · [第 4 条 · 义务](行为规范008.lean#L213) · [第 6 条 · 义务](行为规范008.lean#L217) · [第 7 条 · 工作日数余量](条文补录004.lean#L1325) · [第 8 条 · 制定编制主体](条文补录2201.lean#L1156) · [第 10 条 · 数量下限](条文补录102.lean#L451) · [第 11 条 · 主体权利行使](条文补录902.lean#L415) · [第 14 条 · 义务](行为规范008.lean#L221) · [第 15 条 · 分项义务](条文补录302.lean#L1791) · [第 16 条 · 并列行为核对](条文补录2301.lean#L992) · [第 17 条 · 条件义务](条文补录403.lean#L301) · [第 20 条 · 列举情形之一](条文补录302.lean#L1812) · [第 22 条 · 清单义务适用](条文补录2001.lean#L405) · [第 23 条 · 义务](行为规范008.lean#L225) · [第 24 条 · 工作日数余量](条文补录004.lean#L1338) · [第 29 条 · 可选议事与提交程序](条文补录3101.lean#L1034) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L1118) · [第 32 条 · 列举情形之一](条文补录302.lean#L1831) · [第 33 条 · 工作日数余量](条文补录004.lean#L1353) · [第 34 条 · 日数余量](条文补录004.lean#L1366) · [第 35 条 · 期限余量](数值规则.lean#L2079) · [第 36 条 · 文书及材料核对](条文补录3001.lean#L402) · [第 37 条 · 义务](行为规范008.lean#L229) · [第 38 条 · 阶段义务](条文补录501.lean#L1458) · [第 39 条 · 日数余量](条文补录004.lean#L1379) · [第 40 条 · 可选申请及提议](条文补录3101.lean#L1048) · [第 41 条 · 并列义务](条文补录403.lean#L314) · [第 42 条 · 任一情形](条文补录004.lean#L1393) · [第 44 条 · 履职行为行政处分核对](条文补录3401.lean#L376) |
-| [浙江省非物质文化遗产保护条例](原文/浙江省非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f45809346e) | 48 | [第 2 条 · 地域和事项](条文补录302.lean#L1852) · [第 4 条 · 义务](行为规范008.lean#L236) · [第 5 条 · 依指定依据办理](条文补录1202.lean#L442) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L102) · [第 7 条 · 义务](行为规范008.lean#L240) · [第 9 条 · 义务](行为规范008.lean#L244) · [第 10 条 · 义务](行为规范008.lean#L248) · [第 11 条 · 听取职责核对](条文补录2801.lean#L1170) · [第 12 条 · 义务](行为规范008.lean#L252) · [第 13 条 · 制定文件](条文补录1601.lean#L1377) · [第 14 条 · 主体许可行为](条文补录902.lean#L428) · [第 15 条 · 单类引用要求核对](条文补录5201.lean#L522) · [第 16 条 · 并列义务](条文补录403.lean#L327) · [第 17 条 · 并列公开核对](条文补录2301.lean#L1006) · [第 20 条 · 逐项权利核对](条文补录4301.lean#L284) · [第 21 条 · 分项义务](条文补录302.lean#L1876) · [第 22 条 · 可选办理方式](条文补录3101.lean#L1062) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1819) · [第 25 条 · 清单许可适用](条文补录2001.lean#L419) · [第 26 条 · 及时办理](条文补录1202.lean#L455) · [第 28 条 · 制定编制主体](条文补录2201.lean#L1169) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1833) · [第 31 条 · 依指定依据办理](条文补录1202.lean#L468) · [第 33 条 · 两类引用要求核对](条文补录5201.lean#L537) · [第 34 条 · 义务](行为规范008.lean#L256) · [第 35 条 · 鼓励与支持事项](条文补录1502.lean#L26) · [第 36 条 · 鼓励与支持事项](条文补录1502.lean#L40) · [第 37 条 · 明示途径核对](条文补录2701.lean#L1052) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1847) · [第 41 条 · 法律行政法规转致](条文补录1001.lean#L1794) · [第 42 条 · 责令事项核对](条文补录2601.lean#L264) · [第 43 条 · 罚款区间](条文补录004.lean#L1412) · [第 44 条 · 罚款区间](条文补录004.lean#L1425) · [第 45 条 · 罚款区间](数值规则.lean#L2092) · [第 46 条 · 任一情形](条文补录004.lean#L1438) |
-| [浙江省预算审查监督条例](原文/浙江省预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f79a6c3821) | 44 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1352) · [第 4 条 · 并列三项任务](条文补录1101.lean#L1339) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L1312) · [第 6 条 · 主体许可行为](条文补录902.lean#L441) · [第 8 条 · 义务](行为规范002.lean#L175) · [第 9 条 · 分句条件义务](条文补录603.lean#L209) · [第 10 条 · 条件义务](条文补录403.lean#L340) · [第 11 条 · 期间履责分支核对](条文补录3701.lean#L1132) · [第 12 条 · 层级履行核对](条文补录4701.lean#L133) · [第 14 条 · 阶段义务](条文补录501.lean#L1471) · [第 15 条 · 阶段义务](条文补录501.lean#L1484) · [第 16 条 · 报告报送要求](条文补录2401.lean#L414) · [第 17 条 · 阶段义务](条文补录501.lean#L1497) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L1076) · [第 19 条 · 条件许可行为](条文补录902.lean#L454) · [第 20 条 · 及时办理](条文补录1202.lean#L481) · [第 21 条 · 逐项履行核对](条文补录4301.lean#L300) · [第 22 条 · 义务](行为规范002.lean#L179) · [第 24 条 · 组织职责核对](条文补录2801.lean#L1183) · [第 25 条 · 可选申请及提议](条文补录3101.lean#L1090) · [第 26 条 · 义务](行为规范002.lean#L183) · [第 27 条 · 义务](行为规范002.lean#L187) · [第 28 条 · 说明与告知内容核对](条文补录3001.lean#L415) · [第 29 条 · 义务](行为规范002.lean#L191) · [第 30 条 · 清单义务适用](条文补录2001.lean#L433) · [第 31 条 · 条件履责分支核对](条文补录3701.lean#L1146) · [第 32 条 · 义务](行为规范002.lean#L195) · [第 34 条 · 层级履行核对](条文补录4701.lean#L148) · [第 36 条 · 条件许可行为](条文补录902.lean#L467) · [第 37 条 · 义务](行为规范002.lean#L199) · [第 38 条 · 义务](行为规范002.lean#L203) · [第 39 条 · 主体许可行为](条文补录902.lean#L480) · [第 40 条 · 并列行为核对](条文补录2301.lean#L1020) · [第 41 条 · 义务](行为规范002.lean#L207) · [第 42 条 · 法律行政法规转致](条文补录1001.lean#L1807) |
-| [浙江省预防和制止家庭暴力条例](原文/浙江省预防和制止家庭暴力条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f4f46d3519) | 26 | [第 2 条 · 地域和事项](条文补录302.lean#L1895) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L1521) · [第 6 条 · 义务](行为规范002.lean#L214) · [第 8 条 · 乡镇和街道职责](条文补录702.lean#L1262) · [第 9 条 · 义务](行为规范002.lean#L218) · [第 10 条 · 村居委员会职责](条文补录702.lean#L1275) · [第 12 条 · 及时办理](条文补录1202.lean#L494) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L832) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L1160) · [第 17 条 · 及时办理](条文补录1202.lean#L507) · [第 20 条 · 阶段义务](条文补录501.lean#L1510) · [第 22 条 · 义务](行为规范002.lean#L222) · [第 23 条 · 鼓励与支持事项](条文补录1502.lean#L54) · [第 24 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L117) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L1820) |
-| [浙江省风景名胜区条例](原文/浙江省风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859fda6195c) | 60 | [第 2 条 · 地域和事项](条文补录302.lean#L1911) · [第 5 条 · 义务](行为规范008.lean#L263) · [第 6 条 · 直接负责事项](条文补录801.lean#L1256) · [第 7 条 · 义务](行为规范008.lean#L267) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L552) · [第 10 条 · 数量下限](条文补录102.lean#L466) · [第 11 条 · 及时办理](条文补录1202.lean#L520) · [第 12 条 · 规划方案核对](条文补录1401.lean#L1365) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L1143) · [第 14 条 · 规划方案核对](条文补录1401.lean#L1378) · [第 15 条 · 听取职责核对](条文补录2801.lean#L1196) · [第 16 条 · 明示途径核对](条文补录2701.lean#L1065) · [第 17 条 · 决定审批主体](条文补录2201.lean#L1182) · [第 18 条 · 条件禁止](条文补录403.lean#L353) · [第 19 条 · 条件义务](条文补录403.lean#L366) · [第 20 条 · 组织职责核对](条文补录2801.lean#L1209) · [第 21 条 · 义务](行为规范008.lean#L271) · [第 22 条 · 规划方案核对](条文补录1401.lean#L1391) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1534) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1547) · [第 25 条 · 条件义务](条文补录403.lean#L379) · [第 28 条 · 阶段义务](条文补录501.lean#L1523) · [第 29 条 · 分句条件义务](条文补录603.lean#L222) · [第 32 条 · 义务](行为规范008.lean#L275) · [第 33 条 · 禁止行为](条文补录004.lean#L1456) · [第 34 条 · 条件禁止](条文补录403.lean#L392) · [第 35 条 · 两项禁止](条文补录603.lean#L235) · [第 36 条 · 条件下的两项义务](条文补录603.lean#L248) · [第 39 条 · 逐年办理](条文补录1202.lean#L533) · [第 40 条 · 义务](行为规范008.lean#L279) · [第 41 条 · 义务](行为规范008.lean#L283) · [第 42 条 · 县级以上职责](条文补录702.lean#L1288) · [第 43 条 · 义务](行为规范008.lean#L287) · [第 44 条 · 义务](行为规范008.lean#L291) · [第 45 条 · 义务](行为规范008.lean#L295) · [第 47 条 · 办理管理主体](条文补录2201.lean#L1195) · [第 49 条 · 两类引用要求核对](条文补录5201.lean#L567) · [第 50 条 · 主体许可行为](条文补录902.lean#L493) · [第 51 条 · 任一情形](条文补录004.lean#L1476) · [第 53 条 · 倍数罚款](条文补录102.lean#L479) · [第 54 条 · 罚款区间](条文补录004.lean#L1494) · [第 55 条 · 罚款区间](条文补录004.lean#L1508) · [第 56 条 · 罚款区间](条文补录004.lean#L1521) · [第 57 条 · 罚款区间](数值规则.lean#L2105) |
-| [浙江省食品安全数字化追溯规定](原文/浙江省食品安全数字化追溯规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b37a5994e1e21) | 29 | [第 2 条 · 地域和事项](条文补录302.lean#L1927) · [第 3 条 · 义务](行为规范008.lean#L302) · [第 4 条 · 职责分工事项](条文补录801.lean#L1271) · [第 5 条 · 义务](行为规范008.lean#L306) · [第 6 条 · 并列行为核对](条文补录2301.lean#L1034) · [第 8 条 · 县级以上职责](条文补录702.lean#L1301) · [第 9 条 · 义务](行为规范008.lean#L310) · [第 12 条 · 义务](行为规范008.lean#L314) · [第 17 条 · 鼓励事项](条文补录1502.lean#L68) · [第 18 条 · 数量下限](条文补录102.lean#L493) · [第 20 条 · 并列义务](条文补录403.lean#L405) · [第 22 条 · 县级以上职责](条文补录702.lean#L1314) · [第 23 条 · 并列义务](条文补录403.lean#L418) · [第 24 条 · 法律行政法规转致](条文补录1002.lean#L13) · [第 25 条 · 罚款区间](条文补录004.lean#L1534) · [第 26 条 · 罚款区间](数值规则.lean#L2118) · [第 29 条 · 施行日](条文补录004.lean#L1547) |
-| [浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定](原文/浙江省食品小作坊小餐饮店小食杂店和食品摊贩管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d2f9017b3e84764f0690) | 28 | [第 2 条 · 地域和事项](条文补录303.lean#L14) · [第 4 条 · 协助职责核对](条文补录2801.lean#L1222) · [第 5 条 · 规定要求核对](条文补录1401.lean#L1404) · [第 6 条 · 义务](行为规范008.lean#L321) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L168) · [第 9 条 · 登记备案要求](条文补录2401.lean#L427) · [第 10 条 · 分项义务](条文补录303.lean#L36) · [第 11 条 · 明示记载内容核对](条文补录3001.lean#L428) · [第 13 条 · 分项义务](条文补录303.lean#L60) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1560) · [第 15 条 · 分项义务](条文补录303.lean#L79) · [第 16 条 · 并列行为核对](条文补录2301.lean#L1048) · [第 17 条 · 义务](行为规范008.lean#L325) · [第 19 条 · 主体权利行使](条文补录902.lean#L506) · [第 20 条 · 任一情形](条文补录004.lean#L1560) · [第 21 条 · 罚款区间](条文补录004.lean#L1575) · [第 22 条 · 罚款区间](数值规则.lean#L2131) · [第 23 条 · 罚款区间](条文补录004.lean#L1596) |
-| [浙江省饮用水水源保护条例](原文/浙江省饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0652bf7721bfb) | 42 | [第 2 条 · 地域和事项](条文补录303.lean#L104) · [第 3 条 · 义务](行为规范008.lean#L332) · [第 4 条 · 县级以上职责](条文补录702.lean#L1327) · [第 5 条 · 乡镇和街道职责](条文补录702.lean#L1340) · [第 6 条 · 义务](行为规范008.lean#L336) · [第 7 条 · 县级以上职责](条文补录702.lean#L1353) · [第 8 条 · 义务](行为规范008.lean#L340) · [第 9 条 · 义务](行为规范008.lean#L344) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L1174) · [第 12 条 · 义务](行为规范008.lean#L348) · [第 13 条 · 县级以上职责](条文补录702.lean#L1366) · [第 16 条 · 义务](行为规范008.lean#L352) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L1156) · [第 18 条 · 标准规范核对](条文补录1401.lean#L1417) · [第 19 条 · 制定编制主体](条文补录2201.lean#L1208) · [第 20 条 · 义务](行为规范008.lean#L356) · [第 21 条 · 分项禁止](条文补录303.lean#L122) · [第 22 条 · 分项禁止](条文补录303.lean#L142) · [第 23 条 · 分项禁止](条文补录303.lean#L165) · [第 24 条 · 分项禁止](条文补录303.lean#L185) · [第 25 条 · 行动与明示依据核对](条文补录2501.lean#L845) · [第 26 条 · 分句条件义务](条文补录603.lean#L261) · [第 27 条 · 义务](行为规范008.lean#L360) · [第 28 条 · 义务](行为规范008.lean#L364) · [第 29 条 · 义务](行为规范008.lean#L368) · [第 31 条 · 义务](行为规范008.lean#L372) · [第 32 条 · 义务](行为规范008.lean#L376) · [第 33 条 · 分句条件义务](条文补录603.lean#L274) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L1325) · [第 35 条 · 义务](行为规范008.lean#L380) · [第 36 条 · 分句条件义务](条文补录603.lean#L287) · [第 37 条 · 并列两项任务](条文补录1101.lean#L1352) · [第 38 条 · 义务](行为规范008.lean#L384) · [第 39 条 · 责任转致核对](条文补录3301.lean#L362) · [第 40 条 · 罚款区间](数值规则.lean#L2145) · [第 41 条 · 任一情形](条文补录004.lean#L1622) |
-| [浙江省高新技术促进条例](原文/浙江省高新技术促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92df1f017ca1b765d97ad4) | 31 | [第 2 条 · 地域和事项](条文补录303.lean#L208) · [第 4 条 · 县级以上职责](条文补录702.lean#L1379) · [第 5 条 · 义务](行为规范008.lean#L391) · [第 6 条 · 县级以上职责](条文补录702.lean#L1392) · [第 7 条 · 义务](行为规范008.lean#L395) · [第 8 条 · 义务](行为规范008.lean#L399) · [第 9 条 · 义务](行为规范008.lean#L403) · [第 10 条 · 可选办理方式](条文补录3101.lean#L1104) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L582) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L597) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L1861) · [第 15 条 · 县级以上职责](条文补录702.lean#L1405) · [第 17 条 · 义务](行为规范008.lean#L407) · [第 19 条 · 会同办理](条文补录1202.lean#L546) · [第 20 条 · 鼓励事项](条文补录1502.lean#L82) · [第 21 条 · 义务](行为规范008.lean#L411) · [第 22 条 · 义务](行为规范008.lean#L415) · [第 23 条 · 义务](行为规范008.lean#L419) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1875) · [第 25 条 · 可选办理方式](条文补录3101.lean#L1118) · [第 26 条 · 单类引用要求核对](条文补录5201.lean#L612) · [第 27 条 · 罚款区间](条文补录004.lean#L1640) · [第 28 条 · 罚款区间](数值规则.lean#L2160) · [第 30 条 · 履职行为处分核对](条文补录3401.lean#L390) |
-| [浙江省高质量发展建设共同富裕示范区促进条例](原文/浙江省高质量发展建设共同富裕示范区促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905d96ae655474) | 77 | [第 4 条 · 直接负责事项](条文补录801.lean#L1286) · [第 5 条 · 义务](行为规范008.lean#L426) · [第 6 条 · 县级以上职责](条文补录702.lean#L1418) · [第 10 条 · 义务](行为规范008.lean#L430) · [第 11 条 · 县级以上职责](条文补录702.lean#L1431) · [第 12 条 · 义务](行为规范008.lean#L434) · [第 13 条 · 义务](行为规范008.lean#L438) · [第 14 条 · 义务](行为规范008.lean#L442) · [第 15 条 · 义务](行为规范008.lean#L446) · [第 16 条 · 义务](行为规范008.lean#L450) · [第 17 条 · 并列两项任务](条文补录1101.lean#L1365) · [第 19 条 · 义务](行为规范008.lean#L454) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L1169) · [第 21 条 · 义务](行为规范008.lean#L458) · [第 22 条 · 义务](行为规范008.lean#L462) · [第 23 条 · 义务](行为规范008.lean#L466) · [第 24 条 · 义务](行为规范008.lean#L470) · [第 25 条 · 阶段义务](条文补录501.lean#L1536) · [第 26 条 · 义务](行为规范008.lean#L474) · [第 27 条 · 县级以上职责](条文补录702.lean#L1444) · [第 28 条 · 义务](行为规范008.lean#L478) · [第 29 条 · 义务](行为规范008.lean#L482) · [第 30 条 · 各级职责](条文补录702.lean#L1457) · [第 32 条 · 义务](行为规范008.lean#L486) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1889) · [第 34 条 · 义务](行为规范008.lean#L490) · [第 35 条 · 义务](行为规范008.lean#L494) · [第 36 条 · 义务](行为规范008.lean#L498) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L1903) · [第 38 条 · 义务](行为规范008.lean#L502) · [第 40 条 · 县级以上职责](条文补录702.lean#L1470) · [第 41 条 · 并列两项任务](条文补录1101.lean#L1378) · [第 42 条 · 义务](行为规范008.lean#L506) · [第 43 条 · 义务](行为规范008.lean#L510) · [第 44 条 · 义务](行为规范008.lean#L514) · [第 45 条 · 分句条件义务](条文补录603.lean#L300) · [第 48 条 · 加强工作力度核对](条文补录2801.lean#L1235) · [第 49 条 · 加强工作力度核对](条文补录2801.lean#L1248) · [第 50 条 · 义务](行为规范008.lean#L518) · [第 51 条 · 义务](行为规范008.lean#L522) · [第 54 条 · 层级履行核对](条文补录4701.lean#L163) · [第 55 条 · 制定文件](条文补录1601.lean#L1390) · [第 56 条 · 建立与健全事项](条文补录1601.lean#L1403) · [第 57 条 · 并列两项任务](条文补录1101.lean#L1391) · [第 59 条 · 义务](行为规范008.lean#L526) · [第 60 条 · 义务](行为规范008.lean#L530) · [第 61 条 · 并列三项任务](条文补录1101.lean#L1404) · [第 62 条 · 义务](行为规范008.lean#L534) · [第 63 条 · 推进职责核对](条文补录2801.lean#L1261) · [第 64 条 · 健全或完善事项](条文补录1601.lean#L1416) · [第 65 条 · 义务](行为规范008.lean#L538) · [第 66 条 · 各级职责](条文补录702.lean#L1483) · [第 67 条 · 义务](行为规范008.lean#L542) · [第 69 条 · 义务](行为规范008.lean#L546) · [第 70 条 · 义务](行为规范008.lean#L550) · [第 71 条 · 县级以上职责](条文补录702.lean#L1496) · [第 72 条 · 义务](行为规范008.lean#L554) · [第 73 条 · 义务](行为规范008.lean#L558) · [第 74 条 · 义务](行为规范008.lean#L562) · [第 75 条 · 政策表述与资格](条文补录1901.lean#L1917) · [第 76 条 · 并列两项任务](条文补录1101.lean#L1417) · [第 77 条 · 施行日](条文补录004.lean#L1654) |
-| [温州市民间融资管理条例](原文/温州市民间融资管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f51da33543) | 50 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1430) · [第 6 条 · 期限余量](数值规则.lean#L2173) · [第 7 条 · 日数余量](条文补录004.lean#L1667) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L1573) · [第 10 条 · 禁止](行为规范008.lean#L569) · [第 11 条 · 义务](行为规范008.lean#L573) · [第 12 条 · 条件义务](条文补录403.lean#L431) · [第 13 条 · 已有规定转致核对](条文补录3301.lean#L376) · [第 14 条 · 日数余量](条文补录004.lean#L1681) · [第 15 条 · 义务](行为规范008.lean#L577) · [第 16 条 · 条件义务](条文补录403.lean#L444) · [第 17 条 · 阶段义务](条文补录501.lean#L1549) · [第 19 条 · 数量上限](条文补录102.lean#L504) · [第 20 条 · 比例上限](条文补录102.lean#L515) · [第 21 条 · 数量上限](条文补录102.lean#L533) · [第 22 条 · 分项义务](条文补录303.lean#L224) · [第 23 条 · 数量上限](条文补录102.lean#L545) · [第 26 条 · 日数余量](条文补录004.lean#L1700) · [第 27 条 · 义务](行为规范008.lean#L581) · [第 28 条 · 义务](行为规范008.lean#L585) · [第 29 条 · 义务](行为规范008.lean#L589) · [第 31 条 · 义务](行为规范008.lean#L593) · [第 32 条 · 义务](行为规范008.lean#L597) · [第 34 条 · 周期办理](条文补录1202.lean#L559) · [第 35 条 · 条件义务](条文补录403.lean#L457) · [第 36 条 · 禁止](行为规范008.lean#L601) · [第 37 条 · 条件义务](条文补录403.lean#L470) · [第 38 条 · 义务](行为规范008.lean#L605) · [第 39 条 · 条件下的义务与禁止](条文补录603.lean#L313) · [第 40 条 · 法律行政法规转致](条文补录1002.lean#L26) · [第 41 条 · 罚款区间](条文补录004.lean#L1714) · [第 43 条 · 罚款区间](条文补录004.lean#L1730) · [第 44 条 · 罚款区间](条文补录004.lean#L1744) · [第 45 条 · 罚款区间](条文补录004.lean#L1757) · [第 46 条 · 罚款区间](条文补录004.lean#L1770) · [第 47 条 · 罚款区间](条文补录004.lean#L1783) · [第 48 条 · 任一情形](条文补录004.lean#L1796) · [第 49 条 · 可选组织及规划](条文补录3101.lean#L1132) |
 | [关于加强海洋幼鱼资源保护促进浙江渔场修复振兴的决定](原文/关于加强海洋幼鱼资源保护促进浙江渔场修复振兴的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a016812ed63d00165) | 待核 | — |
 | [浙江省人民代表大会常务委员会关于促进全面深化改革再创体制机制新优势的决定](原文/浙江省人民代表大会常务委员会关于促进全面深化改革再创体制机制新优势的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f5b91435f3) | 待核 | — |
 | [浙江省人民代表大会常务委员会关于保障和促进建设美丽浙江创造美好生活的决定](原文/浙江省人民代表大会常务委员会关于保障和促进建设美丽浙江创造美好生活的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f5ad1a35e5) | 待核 | — |
