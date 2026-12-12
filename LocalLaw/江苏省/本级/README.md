@@ -2,7 +2,7 @@
 
 [返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **250 件**。其中 240 件合计 **12,427 条**，10 件条数待核。已开始 240 件，含 7011 条规则和 40 条施行日。
+候选 **250 件**。其中 240 件合计 **12,427 条**，10 件条数待核。已开始 240 件，含 7230 条规则和 40 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -2174,6 +2174,2049 @@ example : mayApplyForInvestmentLegalAid true false false false = false := by dec
 
 </details>
 
+### [江苏省保障和促进宜兴陶瓷高质量发展条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c93f57c77346c)
+
+索引公布日 2026-01-20，施行日 2026-06-01。
+
+> 第八条　宜兴陶瓷生产经营主体应当依照法律、法规和相关标准从事生产、加工、销售等生产经营活动，落实安全生产责任。
+> 宜兴陶瓷生产经营主体应当遵守社会公德、商业道德，诚实守信、公平竞争，保障消费者合法权益；不得对陶瓷制品的性能、功能、质量、类别、来源、销售状况、用户评价、交易信息、经营数据等相关信息作虚假或者引人误解的商业宣传，欺骗、误导公众。
+
+[第 8 条 · 第二款商业宣传禁令 · 查看 Lean 形式化](江苏省保障和促进宜兴陶瓷高质量发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款商业宣传禁令。判断宜兴陶瓷生产经营主体对陶瓷制品相关信息实施的商业宣传是否触及本款禁令。 -/
+def prohibitedCeramicPromotion
+    (operator relatedInfo commercialPromotion falseInfo misleading : Bool) : Bool :=
+  operator && relatedInfo && commercialPromotion && (falseInfo || misleading)
+
+theorem misleadingPromotionIsProhibited (falseInfo : Bool) :
+    prohibitedCeramicPromotion true true true falseInfo true = true := by
+  cases falseInfo <;> decide
+
+example : prohibitedCeramicPromotion true true true true false = true := by decide
+example : prohibitedCeramicPromotion true true true false false = false := by decide
+```
+
+</details>
+
+> 第十二条　无锡市、宜兴市人民政府应当对宜兴陶瓷文化资源相对集中、特色鲜明、保持完整的历史文化街区、传统村落、特色产业集聚区、生产展陈场景等特定区域，实行区域性整体保护，制定保护措施，在政策优惠、资金投入、基础设施建设等方面给予支持和保障。
+
+[第 12 条 · 区域性整体保护 · 查看 Lean 形式化](江苏省保障和促进宜兴陶瓷高质量发展条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域性整体保护。判断无锡市、宜兴市人民政府对特定区域实行整体保护的条文条件。 -/
+def requiresRegionalProtection
+    (responsibleCity specificArea concentrated distinctive intact : Bool) : Bool :=
+  responsibleCity && specificArea && concentrated && distinctive && intact
+
+theorem integrityIsRequiredForRegionalProtection (intact : Bool) :
+    requiresRegionalProtection true true true true intact = intact := by
+  cases intact <;> decide
+
+example : requiresRegionalProtection true true true true true = true := by decide
+example : requiresRegionalProtection true true true false true = false := by decide
+```
+
+</details>
+
+### [江苏省信访条例](https://flk.npc.gov.cn/detail?id=ff8081817b63b679017b76003ac82279)
+
+索引公布日 2021-07-29，施行日 2021-10-01。
+
+> 第二十八条　人民政府信访工作机构收到信访事项，应当录入信访信息系统，在七个工作日内按照下列方式处理：
+> （一）属于本级人民政府及其工作部门职责范围的信访事项，转送有权处理的行政机关；
+> （二）属于下级人民政府及其工作部门职责范围的信访事项，转送下级信访工作机构或者直接转送有权处理的行政机关；
+> （三）属于其他国家机关职责范围的信访事项，转送有关国家机关。
+> 对重要信访事项，可以直接交办有权处理的国家机关。
+
+[第 28 条 · 收到信访事项后的常规转送 · 查看 Lean 形式化](江苏省信访条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收到信访事项后的常规转送。录入系统，依事项所属职责在七个工作日内转送。重要事项另有直接交办权限。 -/
+inductive PetitionJurisdiction where
+  | sameLevel | lowerLevel | otherStateBody
+
+inductive PetitionDestination where
+  | competentAdministrativeBody | lowerLevelPetitionOffice | relevantStateBody
+
+def ordinaryPetitionReferral (jurisdiction : PetitionJurisdiction)
+    (destination : PetitionDestination) (recorded : Bool) (workdays : Nat) : Prop :=
+  recorded = true ∧ workdays ≤ 7 ∧
+    match jurisdiction, destination with
+    | .sameLevel, .competentAdministrativeBody => True
+    | .lowerLevel, .lowerLevelPetitionOffice => True
+    | .lowerLevel, .competentAdministrativeBody => True
+    | .otherStateBody, .relevantStateBody => True
+    | _, _ => False
+
+theorem lowerLevelDirectReferral (recorded : Bool) (workdays : Nat) :
+    ordinaryPetitionReferral .lowerLevel .competentAdministrativeBody recorded workdays ↔
+      recorded = true ∧ workdays ≤ 7 := by
+  simp [ordinaryPetitionReferral]
+
+example : ordinaryPetitionReferral .lowerLevel .competentAdministrativeBody true 7 := by
+  unfold ordinaryPetitionReferral
+  decide
+
+example : ¬ ordinaryPetitionReferral .lowerLevel .lowerLevelPetitionOffice true 8 := by
+  unfold ordinaryPetitionReferral
+  decide
+```
+
+</details>
+
+> 第三十七条　国家机关办理申诉、求决类信访事项，应当调查核实，作出处理意见，并书面答复信访人。
+> 请求事实清楚，符合法律、法规、规章、政策或者其他有关规定的，予以支持。作出支持信访请求意见的国家机关，应当督促有关机关或者单位限期执行。
+
+[第 37 条 · 申诉、求决类信访事项处理 · 查看 Lean 形式化](江苏省信访条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申诉、求决类信访事项处理。调查核实、作出处理意见并书面答复。事实清楚且符合有关规定时应予支持，支持请求后须督促限期执行。 -/
+def petitionDisposition (investigated opinionIssued writtenReply factsClear compliant
+    supported executionFollowup : Bool) : Prop :=
+  investigated = true ∧ opinionIssued = true ∧ writtenReply = true ∧
+    (factsClear = true → compliant = true → supported = true) ∧
+    (supported = true → executionFollowup = true)
+
+theorem supportRequiresExecutionFollowup
+    (investigated opinionIssued writtenReply factsClear compliant supported executionFollowup : Bool)
+    (disposition : petitionDisposition investigated opinionIssued writtenReply factsClear compliant
+      supported executionFollowup)
+    (issuedSupport : supported = true) : executionFollowup = true :=
+  disposition.2.2.2.2 issuedSupport
+
+example : petitionDisposition true true true true true true true := by
+  simp [petitionDisposition]
+
+example : ¬ petitionDisposition true true true true true true false := by
+  simp [petitionDisposition]
+```
+
+</details>
+
+### [江苏省全民义务植树条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd25b062899)
+
+索引公布日 2018-11-23，施行日 2018-11-23。
+
+> 第二条　本条例适用于本省行政区域内的机关、团体、企业事业单位（以下简称各单位）和适龄公民进行的义务植树活动。
+> 驻本省境内的人民解放军和武警部队，依据国务院和中央军委的有关规定参加全民义务植树活动。
+
+[第 2 条 · 一般适用范围 · 查看 Lean 形式化](江苏省全民义务植树条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般适用范围。以位于本省行政区域内、活动属于义务植树、主体属于列举单位或适龄公民为条件。驻苏部队的专门规则另按原文所指规定执行。 -/
+inductive Actor where
+  | agency | association | enterprise | publicInstitution | citizen (eligibleAge : Bool) | other
+
+def listedActor : Actor → Bool
+  | .agency | .association | .enterprise | .publicInstitution => true
+  | .citizen eligibleAge => eligibleAge
+  | .other => false
+
+def ordinaryScope (inProvince voluntaryPlanting : Bool) (actor : Actor) : Bool :=
+  inProvince && voluntaryPlanting && listedActor actor
+
+theorem ordinary_scope_of_eligible_actor (actor : Actor) (h : listedActor actor = true) :
+    ordinaryScope true true actor = true := by
+  simpa [ordinaryScope] using h
+
+example : ordinaryScope true true (.citizen true) = true := by decide
+example : ordinaryScope true true (.citizen false) = false := by decide
+example : ordinaryScope false true .agency = false := by decide
+```
+
+</details>
+
+> 第十五条　在义务植树工作中做出显著成绩的，由县级以上人民政府或者绿化委员会给予表彰和奖励。
+
+[第 15 条 · 表彰奖励 · 查看 Lean 形式化](江苏省全民义务植树条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰奖励。义务植树工作中成绩显著时，由县级以上人民政府或者绿化委员会给予表彰和奖励。 -/
+inductive AwardBody where
+  | government (countyLevelOrAbove : Bool) | greeningCommittee | other
+
+def authorizedAwardBody : AwardBody → Bool
+  | .government countyLevelOrAbove => countyLevelOrAbove
+  | .greeningCommittee => true
+  | .other => false
+
+def recognitionCondition (distinguished : Bool) (body : AwardBody) : Bool :=
+  distinguished && authorizedAwardBody body
+
+theorem committee_recognition_of_distinction (distinguished : Bool) :
+    recognitionCondition distinguished .greeningCommittee = distinguished := by
+  cases distinguished <;> rfl
+
+example : recognitionCondition true (.government true) = true := by decide
+example : recognitionCondition true (.government false) = false := by decide
+example : recognitionCondition false .greeningCommittee = false := by decide
+```
+
+</details>
+
+### [江苏省全民健身条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b124b7a81)
+
+索引公布日 2010-09-29。
+
+> 第十七条　全民健身设施应当全年向社会开放，并公布开放时间。在法定节假日和学校寒暑假期间应当延长开放时间，并增设适应学生特点的全民健身项目。
+> 不需要增加投入和专门服务的公益性全民健身设施，应当免费开放；需要消耗水、电、气或者器材有损耗的，可以适当收费，但不得以营利为目的。收费标准由省物价部门会同有关部门共同制定。
+> 收费的全民健身设施应当对学生、老年人、残疾人、军人实行优惠。
+
+[第 17 条 · 公益性全民健身设施免费开放 · 查看 Lean 形式化](江苏省全民健身条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公益性全民健身设施免费开放。公益性设施不需增加投入且不需专门服务的，应当免费开放。 -/
+def FreeOpeningRequired (publicBenefit extraInvestment specializedService : Bool) : Prop :=
+  publicBenefit = true ∧ extraInvestment = false ∧ specializedService = false
+
+theorem freeOpeningConditions {publicBenefit extraInvestment specializedService : Bool}
+    (h : FreeOpeningRequired publicBenefit extraInvestment specializedService) :
+    extraInvestment = false ∧ specializedService = false := h.2
+
+example : FreeOpeningRequired true false false := by
+  unfold FreeOpeningRequired
+  decide
+example : ¬ FreeOpeningRequired true false true := by
+  unfold FreeOpeningRequired
+  decide
+```
+
+</details>
+
+> 第十九条　学校的体育健身场地应当在法定节假日和学校寒暑假期间向学生开放。在不影响教学和学校安全的情况下，学校的体育健身场地应当向社会开放。
+
+[第 19 条 · 学校体育健身场地对学生的开放 · 查看 Lean 形式化](江苏省全民健身条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校体育健身场地对学生的开放。学校体育健身场地应在法定节假日或学校寒暑假期间向学生开放。 -/
+def StudentOpeningRequired (schoolFitnessSite statutoryHoliday winterBreak summerBreak : Bool) : Prop :=
+  schoolFitnessSite = true ∧
+    (statutoryHoliday = true ∨ winterBreak = true ∨ summerBreak = true)
+
+theorem winterBreakRequiresOpening :
+    StudentOpeningRequired true false true false :=
+  ⟨rfl, Or.inr (Or.inl rfl)⟩
+
+example : StudentOpeningRequired true true false false := by
+  unfold StudentOpeningRequired
+  decide
+example : ¬ StudentOpeningRequired true false false false := by
+  unfold StudentOpeningRequired
+  decide
+```
+
+</details>
+
+### [江苏省公共交通治安管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017efb597245684e)
+
+索引公布日 2022-01-14，施行日 2022-05-01。
+
+> 第四条　县级以上地方人民政府应当加强对本行政区域内公共交通治安管理工作的领导，统筹推进城乡公共交通治安防控体系建设，将应当由政府承担的公共交通治安管理经费列入本级财政预算。
+
+[第 4 条 · 第四条的财政预算义务 · 查看 Lean 形式化](江苏省公共交通治安管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四条的财政预算义务。县级以上地方人民政府应将应由政府承担的相关管理经费列入本级财政预算。 -/
+def transitBudgetApplies (countyLevelOrAbove governmentBears : Bool) : Bool :=
+  countyLevelOrAbove && governmentBears
+
+theorem transitBudgetApplies_iff (countyLevelOrAbove governmentBears : Bool) :
+    transitBudgetApplies countyLevelOrAbove governmentBears = true ↔
+      countyLevelOrAbove = true ∧ governmentBears = true := by
+  simp [transitBudgetApplies]
+
+example : transitBudgetApplies true true = true := rfl
+example : transitBudgetApplies true false = false := rfl
+```
+
+</details>
+
+> 第二十六条　乘客乘坐公共交通工具时，不得抢占、霸占为老年人、残疾人、孕妇、携带婴幼儿乘客等设置的专座，或者以其他方式扰乱公共交通工具内的秩序。
+
+[第 26 条 · 第二十六条的专座保护 · 查看 Lean 形式化](江苏省公共交通治安管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十六条的专座保护。乘客乘坐公共交通工具期间，不得抢占或霸占为有关乘客群体设置的专座。 -/
+def prioritySeatProhibited (riding prioritySeat seizing occupying : Bool) : Bool :=
+  riding && prioritySeat && (seizing || occupying)
+
+theorem prioritySeatProhibited_iff (riding prioritySeat seizing occupying : Bool) :
+    prioritySeatProhibited riding prioritySeat seizing occupying = true ↔
+      (riding = true ∧ prioritySeat = true) ∧ (seizing = true ∨ occupying = true) := by
+  simp [prioritySeatProhibited]
+
+example : prioritySeatProhibited true true false true = true := rfl
+example : prioritySeatProhibited true false true false = false := rfl
+```
+
+</details>
+
+### [江苏省公共图书馆条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a5203554d1bb5)
+
+索引公布日 2025-09-30，施行日 2025-12-01。
+
+> 第十一条　政府设立的公共图书馆应当位于人口相对集中、环境相对安静、交通便利的区域。馆舍选址、设计方案应当经过科学论证，并征集社会公众意见。
+
+[第 11 条 · 政府设立的公共图书馆的馆舍选址和设计方案 · 查看 Lean 形式化](江苏省公共图书馆条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府设立的公共图书馆的馆舍选址和设计方案。选址须兼具人口相对集中、环境相对安静、交通便利三项条件，馆舍选址及设计方案均须经过科学论证并征集公众意见。 -/
+def SiteAndDesignComply
+    (populationConcentrated quiet transportConvenient siteReviewed
+     siteConsulted designReviewed designConsulted : Bool) : Prop :=
+  populationConcentrated = true ∧ quiet = true ∧ transportConvenient = true ∧
+    siteReviewed = true ∧ siteConsulted = true ∧ designReviewed = true ∧
+    designConsulted = true
+
+theorem siteReviewRequiresDesignConsultation
+    {populationConcentrated quiet transportConvenient siteReviewed
+     siteConsulted designReviewed designConsulted : Bool}
+    (h : SiteAndDesignComply populationConcentrated quiet transportConvenient siteReviewed
+      siteConsulted designReviewed designConsulted) : designConsulted = true :=
+  h.2.2.2.2.2.2
+
+example : SiteAndDesignComply true true true true true true true := by
+  unfold SiteAndDesignComply
+  decide
+example : ¬ SiteAndDesignComply true true true true true true false := by
+  unfold SiteAndDesignComply
+  decide
+```
+
+</details>
+
+> 第四十六条　读者应当遵守公共图书馆下列规定：
+> （一）遵守文明行为规范，不得扰乱公共图书馆秩序、影响其他读者；
+> （二）爱护公共图书馆的文献信息和设施设备，合法利用文献信息；
+> （三）妥善保管借阅的文献信息并按照规定期限归还；
+> （四）遵守相关法律、法规和公共图书馆的相关规定。
+> 对破坏公共图书馆文献信息、设施设备，或者扰乱公共图书馆秩序的，公共图书馆工作人员有权予以劝阻、制止；经劝阻、制止无效的，公共图书馆可以停止为其提供服务。
+
+[第 46 条 · 公共图书馆因损坏资源设施或扰乱秩序停止向该读者提供服务的条件 · 查看 Lean 形式化](江苏省公共图书馆条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共图书馆因损坏资源设施或扰乱秩序停止向该读者提供服务的条件。对破坏文献信息、设施设备或者扰乱秩序的读者，经劝阻、制止无效，公共图书馆可以停止提供服务。 -/
+def MaySuspendLibraryService
+    (damagesResources damagesFacilities disruptsOrder interventionFailed : Bool) : Prop :=
+  (damagesResources = true ∨ damagesFacilities = true ∨ disruptsOrder = true) ∧
+    interventionFailed = true
+
+theorem suspensionRequiresFailedIntervention
+    {damagesResources damagesFacilities disruptsOrder interventionFailed : Bool}
+    (h : MaySuspendLibraryService damagesResources damagesFacilities disruptsOrder
+      interventionFailed) : interventionFailed = true :=
+  h.2
+
+example : MaySuspendLibraryService false false true true := by
+  unfold MaySuspendLibraryService
+  decide
+example : ¬ MaySuspendLibraryService true false false false := by
+  unfold MaySuspendLibraryService
+  decide
+```
+
+</details>
+
+### [江苏省公共场所治安管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a520ccf131ff8)
+
+索引公布日 2025-09-30，施行日 2025-09-30。
+
+> 第六条　在公共场所活动的人员，应当遵守国家法律、法规，协助公安机关和有关部门维护公共场所治安秩序。
+> 制止、举报公共场所中违法犯罪活动的行为，受法律保护。
+
+[第 6 条 · 公共场所行为的法律保护 · 查看 Lean 形式化](江苏省公共场所治安管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共场所行为的法律保护。在公共场所制止或者举报违法犯罪活动的行为受法律保护。 -/
+def publicPlaceConductProtected (isPublicPlace stops reports : Bool) : Bool :=
+  isPublicPlace && (stops || reports)
+
+theorem publicPlaceReportProtected (stops : Bool) :
+    publicPlaceConductProtected true stops true = true := by
+  cases stops <;> decide
+
+example : publicPlaceConductProtected true true false = true := by decide
+example : publicPlaceConductProtected true false false = false := by decide
+```
+
+</details>
+
+> 第二十二条　有关部门应当相互配合、互通信息，发现公共场所有违法行为，依法属于其他职能部门查处范围的，应当及时通报相关职能部门。
+
+[第 22 条 · 部门之间的一般行政通报义务 · 查看 Lean 形式化](江苏省公共场所治安管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部门之间的一般行政通报义务。有关部门发现公共场所有违法行为且依法属于其他职能部门查处范围时，须及时通报相关职能部门。 -/
+def departmentReferralRequired (foundPublicPlaceViolation otherDepartmentHasJurisdiction : Bool) : Bool :=
+  foundPublicPlaceViolation && otherDepartmentHasJurisdiction
+
+theorem referralRequiredWhenBothConditionsHold :
+    departmentReferralRequired true true = true := by decide
+
+example : departmentReferralRequired true true = true := by decide
+example : departmentReferralRequired true false = false := by decide
+```
+
+</details>
+
+### [江苏省公共文化服务促进条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c99cb30a7a)
+
+索引公布日 2015-12-04。
+
+> 第二十八条　公共文化设施的建设用地，依法纳入土地利用总体规划和城乡规划，按照节约集约原则，依据法定程序审批。
+> 因特殊情况需要调整公共文化设施建设预留地的，应当依法调整城乡规划，并依照前款规定重新确定建设预留地，重新确定的公共文化设施建设预留地不得少于原有面积。
+> 新建、改建、扩建居民住宅区，应当按照国家和省有关规定，规划和建设配套的公共文化设施。
+
+[第 28 条 · 公共文化设施建设预留地调整 · 查看 Lean 形式化](江苏省公共文化服务促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共文化设施建设预留地调整。特殊情况需要调整时依法调整城乡规划，依法重新确定预留地且不得减少面积。 -/
+def compliesWithReserveAdjustment (specialNeed lawfulPlanChange lawfulRedesignation : Bool)
+    (originalArea revisedArea : Nat) : Bool :=
+  specialNeed && lawfulPlanChange && lawfulRedesignation && decide (originalArea ≤ revisedArea)
+
+theorem adjustment_preserves_reserved_area {specialNeed lawfulPlanChange lawfulRedesignation : Bool}
+    {originalArea revisedArea : Nat}
+    (h : compliesWithReserveAdjustment specialNeed lawfulPlanChange lawfulRedesignation originalArea revisedArea = true) :
+    originalArea ≤ revisedArea := by
+  simp [compliesWithReserveAdjustment] at h
+  exact h.2
+
+example : compliesWithReserveAdjustment true true true 100 100 = true := by decide
+example : compliesWithReserveAdjustment true true true 100 99 = false := by decide
+example : compliesWithReserveAdjustment true false true 100 101 = false := by decide
+```
+
+</details>
+
+> 第四十五条　县级以上地方人民政府牵头建立由文化等有关部门参加的公共文化服务体系建设协调机制，协调推进公共文化服务政策、标准的制定、实施和考核，统筹实施公共文化服务重大工程，推动基层公共文化资源共建共享，促进公共文化服务均等化发展。
+
+[第 45 条 · 公共文化服务体系建设协调机制 · 查看 Lean 形式化](江苏省公共文化服务促进条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共文化服务体系建设协调机制。县级以上地方人民政府牵头建立协调机制，文化等有关部门参加。 -/
+def hasRequiredCultureCoordination (ledByCountyOrHigherLocalGovernment cultureDepartmentParticipates : Bool) : Bool :=
+  ledByCountyOrHigherLocalGovernment && cultureDepartmentParticipates
+
+theorem coordination_requires_culture_department {governmentLead cultureDepartmentParticipates : Bool}
+    (h : hasRequiredCultureCoordination governmentLead cultureDepartmentParticipates = true) :
+    cultureDepartmentParticipates = true := by
+  simp [hasRequiredCultureCoordination] at h
+  exact h.2
+
+example : hasRequiredCultureCoordination true true = true := by decide
+example : hasRequiredCultureCoordination true false = false := by decide
+example : hasRequiredCultureCoordination false true = false := by decide
+```
+
+</details>
+
+### [江苏省公共法律服务条例](https://flk.npc.gov.cn/detail?id=ff808181842c283a018431e85f821539)
+
+索引公布日 2022-09-29，施行日 2022-12-01。
+
+> 第九条　地方各级人民政府、有关部门和单位，人民法院、人民检察院，应当开展公共法律服务宣传，提高公民、法人和其他组织对公共法律服务的知晓率。
+> 新闻媒体应当开展公共法律服务公益宣传，加强舆论引导和监督。
+
+[第 9 条 · 公共法律服务宣传 · 查看 Lean 形式化](江苏省公共法律服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共法律服务宣传。区分一般宣传和新闻媒体公益宣传 -/
+inductive PublicityActor where
+  | localGovernment | relevantBody | court | procuratorate | newsMedia
+
+def publicityCompliant (actor : PublicityActor)
+    (raisesAwareness servesPublicInterest guidesOpinion providesOversight : Bool) : Bool :=
+  match actor with
+  | .newsMedia => servesPublicInterest && guidesOpinion && providesOversight
+  | _ => raisesAwareness
+
+theorem media_publicity_requires_guidance_and_oversight
+    (raisesAwareness servesPublicInterest : Bool) :
+    publicityCompliant .newsMedia raisesAwareness servesPublicInterest true false = false ∧
+    publicityCompliant .newsMedia raisesAwareness servesPublicInterest false true = false := by
+  simp [publicityCompliant]
+
+example : publicityCompliant .court true false false false = true := rfl
+example : publicityCompliant .newsMedia true false true true = false := rfl
+```
+
+</details>
+
+> 第二十三条　县（市、区）人民政府应当为村（居）配备法律顾问。村（居）法律顾问根据需求提供法治宣传教育、法律咨询、矛盾纠纷化解等服务，提供法律援助指引和多元化专业化公共法律服务指引。
+
+[第 23 条 · 基层法律顾问服务 · 查看 Lean 形式化](江苏省公共法律服务条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层法律顾问服务。县级相应政府为村居配备法律顾问，顾问根据需求提供服务及指引 -/
+structure CounselDemand where
+  legalEducation : Bool
+  legalConsultation : Bool
+  disputeResolution : Bool
+  legalAidReferral : Bool
+  specializedPublicServiceReferral : Bool
+
+def villageCounselCompliant (appointed : Bool) (needed provided : CounselDemand) : Bool :=
+  appointed &&
+  (!needed.legalEducation || provided.legalEducation) &&
+  (!needed.legalConsultation || provided.legalConsultation) &&
+  (!needed.disputeResolution || provided.disputeResolution) &&
+  (!needed.legalAidReferral || provided.legalAidReferral) &&
+  (!needed.specializedPublicServiceReferral || provided.specializedPublicServiceReferral)
+
+theorem appointment_alone_does_not_satisfy_unmet_referral (needed provided : CounselDemand)
+    (hNeeded : needed.legalAidReferral = true) (hMissing : provided.legalAidReferral = false) :
+    villageCounselCompliant true needed provided = false := by
+  simp [villageCounselCompliant, hNeeded, hMissing]
+
+example : villageCounselCompliant true ⟨false, true, false, false, false⟩
+    ⟨false, true, false, false, false⟩ = true := rfl
+example : villageCounselCompliant false ⟨false, false, false, false, false⟩
+    ⟨false, false, false, false, false⟩ = false := rfl
+```
+
+</details>
+
+### [江苏省公证条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c887f60967)
+
+索引公布日 2011-09-23。
+
+> 第十条　因不可抗力或者其他正当理由，执业区域范围内的公证机构无法受理或者办理公证业务的，设区的市人民政府司法行政部门可以明确由符合条件的其他公证机构办理；公证业务跨设区的市行政区域的，由省人民政府司法行政部门予以明确。
+
+[第 10 条 · 公证业务指定办理 · 查看 Lean 形式化](江苏省公证条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公证业务指定办理。原辖区机构因不可抗力或者其他正当理由无法受理或办理时，按是否跨市确定指定办理的司法行政层级。 -/
+inductive DesignatingLevel where
+  | city | province
+  deriving DecidableEq
+
+def designatingLevel (unable forceMajeure otherJustification crossCity : Bool) :
+    Option DesignatingLevel :=
+  if unable && (forceMajeure || otherJustification) then
+    if crossCity then some .province else some .city
+  else none
+
+theorem crossCityUsesProvince (forceMajeure otherJustification : Bool)
+    (reason : (forceMajeure || otherJustification) = true) :
+    designatingLevel true forceMajeure otherJustification true = some .province := by
+  cases forceMajeure <;> cases otherJustification <;> simp_all [designatingLevel]
+
+example : designatingLevel true true false false = some .city := by decide
+example : designatingLevel true false false true = none := by decide
+```
+
+</details>
+
+> 第十六条　自然人、法人或者其他组织申请办理公证，可以向住所地、经常居住地、行为地或者事实发生地的公证机构提出。
+> 申请办理涉及不动产的公证，应当向不动产所在地的公证机构提出；申请办理涉及不动产的委托、声明、赠与、遗嘱的公证，可以适用前款规定。
+> 申请办理公证的当事人应当向公证机构如实说明申请公证事项的有关情况，提供真实、合法、充分的证明材料。
+
+[第 16 条 · 公证申请地点 · 查看 Lean 形式化](江苏省公证条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公证申请地点。用四类一般联系地点和不动产所在地表达可申请地点，委托、声明、赠与、遗嘱涉及不动产时可适用一般规则。 -/
+def validApplicationLocation (realEstate exception atSitus domicile habitualResidence
+    actLocation factLocation : Bool) : Bool :=
+  let ordinaryLocation := domicile || habitualResidence || actLocation || factLocation
+  if realEstate then atSitus || (exception && ordinaryLocation) else ordinaryLocation
+
+theorem ordinaryRealEstateRequiresSitus (domicile habitualResidence actLocation factLocation : Bool) :
+    validApplicationLocation true false false domicile habitualResidence actLocation factLocation =
+      false := by
+  rfl
+
+example : validApplicationLocation true true false false true false false = true := by decide
+example : validApplicationLocation false false true false false false false = false := by decide
+```
+
+</details>
+
+### [江苏省公路条例](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c8baca3b7c)
+
+索引公布日 2025-05-30，施行日 2025-05-30。
+
+> 第二十四条　公路工程保修期和保修范围由合同约定，在保修期和保修范围内发生因施工原因造成的质量问题的，施工单位应当履行保修义务，并对造成的损失依法承担赔偿责任。
+
+[第 24 条 · 公路工程保修与赔偿 · 查看 Lean 形式化](江苏省公路条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公路工程保修与赔偿。以合同约定的保修期间、范围和施工原因共同限定保修；施工单位对造成的损失依法承担赔偿责任。 -/
+def mustRepair (withinPeriod withinScope causedByConstruction : Bool) : Bool :=
+  withinPeriod && withinScope && causedByConstruction
+
+def mustCompensate (withinPeriod withinScope causedByConstruction causedLoss : Bool) : Bool :=
+  mustRepair withinPeriod withinScope causedByConstruction && causedLoss
+
+theorem warrantyAndCompensation (p s c : Bool) (h : mustRepair p s c = true) :
+    mustCompensate p s c true = true := by
+  simp [mustCompensate, h]
+
+example : mustCompensate true true true true = true := by decide
+example : mustCompensate true true true false = false := by decide
+example : mustRepair true false true = false := by decide
+```
+
+</details>
+
+> 第五十七条　公路经营企业投资建设公路取得公路收费权或者依法受让公路收费权，应当与有关交通运输主管部门签订协议。协议中不得承诺投资收益回报率，交通运输主管部门或者其授权的机构不得为投资者融资提供担保。
+
+[第 57 条 · 公路收费权取得及协议 · 查看 Lean 形式化](江苏省公路条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公路收费权取得及协议。投资建设取得收费权或者依法受让收费权时应签订协议，协议不得承诺投资收益回报率，主管部门及其授权机构不得提供融资担保。 -/
+def observesTollRightRules (obtainedByConstruction lawfullyTransferred agreement promisesReturn providesGuarantee : Bool) : Bool :=
+  (!(obtainedByConstruction || lawfullyTransferred) || (agreement && !promisesReturn)) &&
+    !providesGuarantee
+
+theorem acquisitionRequiresAgreement (construction transfer promises guarantee : Bool)
+    (h : (construction || transfer) = true) :
+    observesTollRightRules construction transfer false promises guarantee = false := by
+  simp [observesTollRightRules, h]
+
+example : observesTollRightRules false true true false false = true := by decide
+example : observesTollRightRules true false true true false = false := by decide
+example : observesTollRightRules true false true false true = false := by decide
+```
+
+</details>
+
+### [江苏省养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184312e43670f0a)
+
+索引公布日 2022-09-29，施行日 2022-12-01。
+
+> 第八条　赡养人应当履行对老年人经济上供养、生活上照料和精神上慰藉的义务，关心老年人健康，照顾老年人的特殊需要。扶养人应当依法对老年人履行扶养义务。
+> 家庭应当树立优良家风，弘扬孝亲敬老传统美德。家庭成员应当尊重、照料和关心老年人。
+
+[第 8 条 · 赡养义务 · 查看 Lean 形式化](江苏省养老服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 赡养义务。赡养人应当履行经济供养、生活照料和精神慰藉义务。 -/
+def supportDutiesMet (economic daily emotional : Bool) : Bool :=
+  economic && daily && emotional
+
+theorem supportIncludesAllThree (economic daily emotional : Bool) :
+    supportDutiesMet economic daily emotional = true ↔
+      economic = true ∧ daily = true ∧ emotional = true := by
+  cases economic <;> cases daily <;> cases emotional <;> decide
+
+example : supportDutiesMet true true true = true := by decide
+example : supportDutiesMet true true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　县级以上地方人民政府应当采取措施，引导社会力量利用自身资源、发挥自身优势开展居家社区养老服务：
+> （一）鼓励社会力量利用居住区附近闲置设施开展养老服务；
+> （二）鼓励从事家政、物业等服务的市场主体发挥自身贴近居民生活的优势，为老年人提供多样化养老服务；
+> （三）鼓励国家机关、人民团体、企业事业单位和社会组织开放所属就餐、文化、娱乐、健身等场所，为老年人提供相应服务。
+
+[第 34 条 · 开放所属场所 · 查看 Lean 形式化](江苏省养老服务条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开放所属场所。县级以上地方人民政府应当引导社会力量开展居家社区养老服务，其中包括鼓励所列主体开放所属场所并为老年人提供相应服务。 -/
+def venueMeasure (listedEntity ownVenueOpened correspondingServiceForOlderPeople : Bool) : Bool :=
+  listedEntity && ownVenueOpened && correspondingServiceForOlderPeople
+
+theorem venueMeasureRequiresAllConditions (listedEntity ownVenueOpened correspondingServiceForOlderPeople : Bool) :
+    venueMeasure listedEntity ownVenueOpened correspondingServiceForOlderPeople = true ↔
+      listedEntity = true ∧ ownVenueOpened = true ∧ correspondingServiceForOlderPeople = true := by
+  cases listedEntity <;> cases ownVenueOpened <;> cases correspondingServiceForOlderPeople <;> decide
+
+example : venueMeasure true true true = true := by decide
+example : venueMeasure true true false = false := by decide
+```
+
+</details>
+
+### [江苏省内河水域船舶污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bb997a41604)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第二条　在本省内河水域（不含长江水域）航行、停泊、作业的船舶以及从事船舶修造、拆解、装卸等与内河水域环境有关作业活动的单位或者个人，应当遵守本条例。
+
+[第 2 条 · 江苏省内河水域船舶及相关作业主体 · 查看 Lean 形式化](江苏省内河水域船舶污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 江苏省内河水域船舶及相关作业主体。非长江的本省内河范围内，航行、停泊或作业的船舶，以及从事与该水域环境有关作业的单位或个人适用本条例。 -/
+def coveredByInlandRule (inProvinceInland onYangtze : Bool)
+    (vesselNavigating vesselMoored vesselOperating : Bool)
+    (unitOrIndividual environmentRelatedWork : Bool) : Bool :=
+  inProvinceInland && !onYangtze &&
+    (vesselNavigating || vesselMoored || vesselOperating ||
+      (unitOrIndividual && environmentRelatedWork))
+
+theorem yangtze_excluded (inland navigation moored operating unit work : Bool) :
+    coveredByInlandRule inland true navigation moored operating unit work = false := by
+  cases inland <;> rfl
+
+example : coveredByInlandRule true false false true false false false = true := rfl
+example : coveredByInlandRule true false false false false true true = true := rfl
+example : coveredByInlandRule true false false false false true false = false := rfl
+example : coveredByInlandRule true true true false false false false = false := rfl
+```
+
+</details>
+
+> 第六条　交通运输主管部门、海事管理机构应当加强船舶污染防治法律、法规和本条例的宣传，在航道沿岸设置宣传设施，免费发放宣传资料；加大监督检查力度，贯彻处罚与教育相结合的原则，增强船员等水上作业人员的污染防治意识。
+> 交通运输主管部门、海事管理机构、市容环卫管理部门应当建立健全内河水域船舶污染防治的行政执法责任制度，依法行政，文明执法，加强服务，公布举报电话、信箱或者电子邮件地址，受理对船舶污染行为的举报，并及时予以处理。
+
+[第 6 条 · 交通运输、海事和市容环卫管理部门的举报办理 · 查看 Lean 形式化](江苏省内河水域船舶污染防治条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交通运输、海事和市容环卫管理部门的举报办理。第二款的举报办理要求包括至少公开一种联系渠道、受理举报并及时处理。 -/
+def reportingDutiesMet (phone mailbox email accepted timely : Bool) : Bool :=
+  (phone || mailbox || email) && accepted && timely
+
+theorem late_handling_fails (phone mailbox email : Bool) :
+    reportingDutiesMet phone mailbox email true false = false := by
+  cases phone <;> cases mailbox <;> cases email <;> rfl
+
+example : reportingDutiesMet false false true true true = true := rfl
+example : reportingDutiesMet false false false true true = false := rfl
+example : reportingDutiesMet true false false false true = false := rfl
+```
+
+</details>
+
+### [江苏省农业机械安全监督管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4c962059f)
+
+索引公布日 2013-09-27。
+
+> 第二十六条　拖拉机驾驶培训实行社会化。拖拉机驾驶培训机构应当具备国家规定的与其培训活动相适应的场地、设备、人员、规章制度等条件，取得省农业机械化主管部门颁发的驾驶培训资格证书，方可从事相关培训活动。
+
+[第 26 条 · 拖拉机驾驶培训机构的行政资格 · 查看 Lean 形式化](江苏省农业机械安全监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拖拉机驾驶培训机构的行政资格。核对机构场地、设备、人员、制度等国家规定条件及省级驾驶培训资格证书。 -/
+def trainingQualified (venue equipment staff rules otherConditions certificate : Bool) : Bool :=
+  venue && equipment && staff && rules && otherConditions && certificate
+
+theorem certificate_required_for_training_qualification
+    (venue equipment staff rules otherConditions : Bool) :
+    trainingQualified venue equipment staff rules otherConditions false = false := by
+  simp [trainingQualified]
+
+example : trainingQualified true true true true true true = true := rfl
+example : trainingQualified true true false true true true = false := rfl
+```
+
+</details>
+
+> 第三十四条　农业机械事故应当由两名以上农业机械事故处理人员处理；无人员伤亡或者直接经济损失一千元以下的农业机械事故，可以由一名农业机械事故处理人员处理。
+
+[第 34 条 · 事故处理人员配备 · 查看 Lean 形式化](江苏省农业机械安全监督管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 事故处理人员配备。通常至少配备两名处理人员。无人伤亡或直接经济损失符合条文所列金额条件时，可由一名处理。金额条件作为外部判定输入。 -/
+def handlerCountAllowed (noInjuryOrDeath lossMeetsThreshold : Bool) (handlers : Nat) : Bool :=
+  decide (2 ≤ handlers) ||
+    (decide (handlers = 1) && (noInjuryOrDeath || lossMeetsThreshold))
+
+theorem one_handler_requires_exception (noInjuryOrDeath lossMeetsThreshold : Bool) :
+    handlerCountAllowed noInjuryOrDeath lossMeetsThreshold 1 =
+      (noInjuryOrDeath || lossMeetsThreshold) := by
+  simp [handlerCountAllowed]
+
+example : handlerCountAllowed false true 1 = true := rfl
+example : handlerCountAllowed false false 1 = false := rfl
+example : handlerCountAllowed false false 2 = true := rfl
+```
+
+</details>
+
+### [江苏省农业机械管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c3c41eb50eab)
+
+索引公布日 2025-05-30，施行日 2025-05-30。
+
+> 第十一条　农业机械科研、推广、培训和安全监理所需事业经费，列入地方各级人民政府财政预算。
+> 农业机械科研、推广、培训和安全生产设施基本建设项目列入地方各级人民政府的基本建设计划。
+
+[第 11 条 · 地方财政预算与基本建设计划 · 查看 Lean 形式化](江苏省农业机械管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方财政预算与基本建设计划。分别建模科研、推广和培训的事业经费与基本建设项目 -/
+inductive CivilProgram where
+  | research | extension | training
+
+inductive ProgramItem where
+  | operatingExpense | capitalProject
+
+inductive LocalPlan where
+  | fiscalBudget | capitalPlan
+  deriving DecidableEq
+
+def allocation (_program : CivilProgram) : ProgramItem → LocalPlan
+  | .operatingExpense => .fiscalBudget
+  | .capitalProject => .capitalPlan
+
+theorem research_and_training_allocation :
+    allocation .research .operatingExpense = .fiscalBudget ∧
+    allocation .training .capitalProject = .capitalPlan := by decide
+
+example : allocation .extension .capitalProject = .capitalPlan := by decide
+example : allocation .extension .capitalProject ≠ .fiscalBudget := by decide
+```
+
+</details>
+
+> 第四十条　违反本条例第七条规定推广农业机械产品，造成农业生产损失或者其他损失的，应当依法赔偿损失。
+
+[第 40 条 · 推广违规导致损失的赔偿 · 查看 Lean 形式化](江苏省农业机械管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 推广违规导致损失的赔偿。采用第七条违规为外部事实，并区分农业生产损失及其他损失 -/
+def compensationDue (violatesArticle7 agriculturalLoss otherLoss : Bool) : Bool :=
+  violatesArticle7 && (agriculturalLoss || otherLoss)
+
+theorem compensation_for_either_loss (other : Bool) :
+    compensationDue true true other = true ∧ compensationDue true other true = true := by
+  cases other <;> decide
+
+example : compensationDue true false true = true := by decide
+example : compensationDue false true true = false := by decide
+```
+
+</details>
+
+### [江苏省农业生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bbe2aaf393e)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第二条　在本省行政区域内从事对农业生态环境有影响活动的单位和个人，必须遵守本条例。
+
+[第 2 条 · 本省行政区域内有影响活动的单位和个人 · 查看 Lean 形式化](江苏省农业生态环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本省行政区域内有影响活动的单位和个人。将活动所在地及活动是否影响农业生态环境作为适用条件。 -/
+def subjectMustComply (insideProvince activityAffectsEnvironment : Bool) : Bool :=
+  insideProvince && activityAffectsEnvironment
+
+theorem regionalObligationConditions (insideProvince activityAffectsEnvironment : Bool) :
+    subjectMustComply insideProvince activityAffectsEnvironment = true ↔
+      insideProvince = true ∧ activityAffectsEnvironment = true := by
+  cases insideProvince <;> cases activityAffectsEnvironment <;> decide
+
+example : subjectMustComply true true = true := by decide
+example : subjectMustComply false true = false := by decide
+```
+
+</details>
+
+> 第三十五条　对违反本条例其他规定的行为，有关法律、法规规定应当给予行政处罚的，依照有关法律、法规的规定执行。
+
+[第 35 条 · 违反本条例其他规定的行为与行政处罚依据 · 查看 Lean 形式化](江苏省农业生态环境保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反本条例其他规定的行为与行政处罚依据。其他条款违法并且有关法律或者法规规定应予行政处罚的，适用有关规定。 -/
+def applyExternalPenalty (otherProvisionViolated penaltyRequiredByLaw
+    penaltyRequiredByRegulation : Bool) : Bool :=
+  otherProvisionViolated && (penaltyRequiredByLaw || penaltyRequiredByRegulation)
+
+theorem noExternalPenaltyWithoutLegalBasis (otherProvisionViolated : Bool) :
+    applyExternalPenalty otherProvisionViolated false false = false := by
+  cases otherProvisionViolated <;> decide
+
+example : applyExternalPenalty true false true = true := by decide
+example : applyExternalPenalty false true true = false := by decide
+```
+
+</details>
+
+### [江苏省农业综合开发管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0bb53ae0cc5)
+
+索引公布日 2018-03-28，施行日 2018-05-01。
+
+> 第二十条　农业综合开发财政资金应当按照国家和省农业综合开发主管部门规定的使用范围和财务、会计制度进行管理，实行专人管理、专账核算、专款专用。
+> 农业综合开发财政资金的使用实行县级报账制。
+
+[第 20 条 · 财政资金管理及报账 · 查看 Lean 形式化](江苏省农业综合开发管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政资金管理及报账。资金须遵守规定的使用范围和财务、会计制度，并落实三项专门管理要求及县级报账。 -/
+def FundAdministration (scope finance accounting dedicatedStaff separateAccounts earmarked countyClaims : Prop) : Prop :=
+  scope ∧ finance ∧ accounting ∧ dedicatedStaff ∧ separateAccounts ∧ earmarked ∧ countyClaims
+
+theorem fundAdministrationNeedsAccountsAndCountyClaims
+    {scope finance accounting dedicatedStaff separateAccounts earmarked countyClaims : Prop}
+    (h : FundAdministration scope finance accounting dedicatedStaff separateAccounts earmarked countyClaims) :
+    separateAccounts ∧ countyClaims :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+example : FundAdministration True True True True True True True := by
+  unfold FundAdministration
+  decide
+
+example : ¬ FundAdministration True True True True True True False := by
+  unfold FundAdministration
+  decide
+```
+
+</details>
+
+> 第二十二条　农业综合开发项目竣工后，由开发县审计机关，或者由农业综合开发主管部门通过政府采购随机选择具有相应资质的中介机构，对项目资金使用情况进行审计。
+> 开发县农业综合开发主管部门应当将下一年度需要由审计机关进行竣工审计的农业综合开发项目提前函告同级审计机关，由审计机关依法安排年度审计项目计划及时予以审计。
+
+[第 22 条 · 竣工后项目资金使用审计的承办方式 · 查看 Lean 形式化](江苏省农业综合开发管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工后项目资金使用审计的承办方式。开发县审计机关可以承办，也可以由主管部门通过政府采购随机选择有相应资质的中介机构承办。 -/
+def CompletionAuditRoute
+    (countyAudit authoritySelection procurement randomSelection qualified : Prop) : Prop :=
+  countyAudit ∨ (authoritySelection ∧ procurement ∧ randomSelection ∧ qualified)
+
+theorem intermediaryAuditNeedsAllSelectionConditions
+    {countyAudit authoritySelection procurement randomSelection qualified : Prop}
+    (h : CompletionAuditRoute countyAudit authoritySelection procurement randomSelection qualified)
+    (noCountyAudit : ¬ countyAudit) :
+    authoritySelection ∧ procurement ∧ randomSelection ∧ qualified :=
+  h.resolve_left noCountyAudit
+
+example : CompletionAuditRoute False True True True True := by
+  unfold CompletionAuditRoute
+  decide
+
+example : ¬ CompletionAuditRoute False True True False True := by
+  unfold CompletionAuditRoute
+  decide
+```
+
+</details>
+
+### [江苏省农产品质量安全条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97ced31e29c5)
+
+索引公布日 2026-02-06，施行日 2026-05-01。
+
+> 第五十五条　省农业农村主管部门、市场监管部门依法制定行政处罚裁量基准，规范行使行政处罚裁量权。行政处罚裁量基准应当向社会公布。
+
+[第 55 条 · 省级裁量基准制定与公布 · 查看 Lean 形式化](江苏省农产品质量安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省级裁量基准制定与公布。省农业农村主管部门和市场监管部门依法制定行政处罚裁量基准；裁量基准应向社会公布。 -/
+def benchmarkRequirementsMet (lawfullyEstablished publiclyDisclosed : Bool) : Bool :=
+  lawfullyEstablished && publiclyDisclosed
+
+theorem internalCirculationInsufficient (lawfullyEstablished : Bool) :
+    benchmarkRequirementsMet lawfullyEstablished false = false := by
+  cases lawfullyEstablished <;> rfl
+
+example : benchmarkRequirementsMet true true = true := rfl
+example : benchmarkRequirementsMet false true = false := rfl
+```
+
+</details>
+
+> 第五十七条　上级人民政府应当督促下级人民政府履行农产品质量安全职责，对农产品质量安全责任落实不力、问题突出的地区，可以对其人民政府主要负责人进行责任约谈。
+
+[第 57 条 · 上级政府责任约谈 · 查看 Lean 形式化](江苏省农产品质量安全条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 上级政府责任约谈。地区责任落实不力且问题突出时，上级政府可以约谈该地区政府主要负责人。 -/
+def mayInterviewPrincipal (weakImplementation prominentProblems : Bool) : Bool :=
+  weakImplementation && prominentProblems
+
+theorem interviewRequiresBothConditions (weakImplementation prominentProblems : Bool)
+    (eligible : mayInterviewPrincipal weakImplementation prominentProblems = true) :
+    weakImplementation = true ∧ prominentProblems = true := by
+  cases weakImplementation <;> cases prominentProblems <;> simp_all [mayInterviewPrincipal]
+
+example : mayInterviewPrincipal true true = true := rfl
+example : mayInterviewPrincipal true false = false := rfl
+```
+
+</details>
+
+### [江苏省农村公路条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101712a46a2ed3f60)
+
+索引公布日 2020-03-03，施行日 2020-06-01。
+
+> 第十二条　农村公路规划包括县道规划、乡道规划、村道规划。村道规划和乡道规划可以合并编制。
+> 县道规划、乡道规划的编制和批准，按照有关法律、法规规定执行。
+> 村道规划由乡镇人民政府编制，县（市、区）交通运输主管部门提供技术指导，报县（市、区）人民政府批准，并报设区的市交通运输主管部门备案。编制村道规划，应当征求村民委员会和村民意见。
+> 经批准的村道规划需要修改的，由原编制机关提出修改方案，并按照原程序批准和备案。
+
+[第 12 条 · 经批准的村道规划修改 · 查看 Lean 形式化](江苏省农村公路条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经批准的村道规划修改。原编制机关提出修改方案，沿用原程序批准和备案。 -/
+def VillageRoadPlanAmendment
+    (proposedByOriginalBody approvedUnderOriginalProcedure
+      filedUnderOriginalProcedure : Bool) : Prop :=
+  proposedByOriginalBody = true ∧ approvedUnderOriginalProcedure = true ∧
+    filedUnderOriginalProcedure = true
+
+theorem villageRoadPlanAmendment_iff (proposed approved filed : Bool) :
+    VillageRoadPlanAmendment proposed approved filed ↔
+      (proposed && approved && filed) = true := by
+  cases proposed <;> cases approved <;> cases filed <;>
+    simp [VillageRoadPlanAmendment]
+
+example : VillageRoadPlanAmendment true true true := by
+  simp [VillageRoadPlanAmendment]
+
+example : ¬ VillageRoadPlanAmendment true true false := by
+  simp [VillageRoadPlanAmendment]
+```
+
+</details>
+
+> 第十五条　县（市、区）人民政府应当确定农村公路两侧自边沟（截水沟、坡脚护坡道、隔离栅，下同）外缘起向外不少于一米范围的公路用地，并向社会公告。
+> 村道的用地范围因客观原因不能符合前款规定标准的，由乡镇人民政府提出方案报县（市、区）人民政府确定，并向社会公告。
+
+[第 15 条 · 农村公路用地范围及公告 · 查看 Lean 形式化](江苏省农村公路条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村公路用地范围及公告。通常从边沟外缘向外不少于一米并公告。村道因客观原因达不到该标准时，由乡镇政府提出方案，报县级政府确定并公告。 -/
+def RuralRoadLandScope (widthCm : Nat)
+    (countyDetermined publiclyAnnounced villageRoad objectiveObstacle
+      townshipProposed : Bool) : Prop :=
+  countyDetermined = true ∧ publiclyAnnounced = true ∧
+    (100 ≤ widthCm ∨
+      (villageRoad = true ∧ objectiveObstacle = true ∧ townshipProposed = true))
+
+theorem shortRuralRoadLand_iff (widthCm : Nat) (short : widthCm < 100)
+    (villageRoad objectiveObstacle townshipProposed : Bool) :
+    RuralRoadLandScope widthCm true true villageRoad objectiveObstacle townshipProposed ↔
+      villageRoad = true ∧ objectiveObstacle = true ∧ townshipProposed = true := by
+  simp [RuralRoadLandScope, Nat.not_le_of_lt short]
+
+example : RuralRoadLandScope 100 true true false false false := by
+  simp [RuralRoadLandScope]
+
+example : ¬ RuralRoadLandScope 99 true true true true false := by
+  simp [RuralRoadLandScope]
+
+example : RuralRoadLandScope 99 true true true true true := by
+  simp [RuralRoadLandScope]
+```
+
+</details>
+
+### [江苏省农村土地承包经营权保护条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176d16f242e5782)
+
+索引公布日 2020-11-27，施行日 2020-11-27。
+
+> 第十三条　承包期内，妇女结婚，在新居住地未取得承包地的，发包方不得收回其原承包地；妇女离婚或者丧偶，仍在原居住地生活或者不在原居住地生活但在新居住地未取得承包地的，发包方不得收回其原承包地。
+> 因结婚男方到女方家落户的，适用前款规定。
+
+[第 13 条 · 第十三条 · 查看 Lean 形式化](江苏省农村土地承包经营权保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十三条。承包期内，结婚后在新居住地未取得承包地，或者离婚、丧偶后仍在原居住地生活或在新居住地未取得承包地，触发原承包地不得收回规则。规定适用的妇女及因结婚到女方家落户的男方纳入主体范围 -/
+inductive HouseholdChange where
+  | marriage
+  | divorceOrWidowhood
+  deriving DecidableEq
+
+def originalLandProtected (inTerm coveredPerson : Bool) (change : HouseholdChange)
+    (livesAtOriginalResidence obtainedLandAtNewResidence : Bool) : Bool :=
+  inTerm && coveredPerson && (match change with
+    | .marriage => !obtainedLandAtNewResidence
+    | .divorceOrWidowhood => livesAtOriginalResidence || !obtainedLandAtNewResidence)
+
+theorem originalLandProtectedAfterSeparationAtOriginalResidence (obtained : Bool) :
+    originalLandProtected true true .divorceOrWidowhood true obtained = true := rfl
+
+example : originalLandProtected true true .marriage false false = true := by decide
+example : originalLandProtected true true .divorceOrWidowhood false true = false := by decide
+example : originalLandProtected false true .divorceOrWidowhood true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　确有生活困难的农户发生土地承包经营纠纷需要代理的，可以向其住所地的法律援助机构申请法律援助，有关的法律援助机构应当依法为其提供法律援助。
+> 对确有生活困难的农村土地承包纠纷案件当事人，人民法院、农村土地承包仲裁委员会应当根据其申请，缓收、减收或者免收案件受理费和其他诉讼、仲裁费用。
+
+[第 34 条 · 第三十四条 · 查看 Lean 形式化](江苏省农村土地承包经营权保护条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十四条。确有生活困难的农户因土地承包经营纠纷需要代理的，可向住所地法律援助机构申请。确有生活困难的农村土地承包纠纷当事人提出申请时，法院或仲裁委员会应缓收、减收或免收案件受理费及其他相关费用 -/
+def mayApplyForLandDisputeLegalAid (farmingHousehold financialHardship
+    landContractDispute needsRepresentation : Bool) : Bool :=
+  farmingHousehold && financialHardship && landContractDispute && needsRepresentation
+
+def mustDeferReduceOrWaiveLandDisputeFees (ruralLandContractDisputeParty
+    financialHardship requested : Bool) : Bool :=
+  ruralLandContractDisputeParty && financialHardship && requested
+
+theorem feeAccommodationForHardshipPartyRequiresApplication (requested : Bool) :
+    mustDeferReduceOrWaiveLandDisputeFees true true requested = requested := rfl
+
+example : mayApplyForLandDisputeLegalAid true true true true = true := by decide
+example : mayApplyForLandDisputeLegalAid true true true false = false := by decide
+example : mustDeferReduceOrWaiveLandDisputeFees true true true = true := by decide
+example : mustDeferReduceOrWaiveLandDisputeFees true false true = false := by decide
+```
+
+</details>
+
+### [江苏省农村扶贫开发条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c644350714)
+
+索引公布日 2015-01-16。
+
+> 第十三条　县级以上地方人民政府对低收入农户相对集中和经济薄弱村较多的地区，可以作为扶贫开发重点区域，统筹各类涉农资金和社会帮扶资源，实行重点帮扶和连片开发。
+
+[第 13 条 · 重点区域确定权限 · 查看 Lean 形式化](江苏省农村扶贫开发条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点区域确定权限。县级以上地方人民政府对低收入农户相对集中且经济薄弱村较多的地区，可以将其作为扶贫开发重点区域。 -/
+def priorityAreaPermission (localGovAtOrAboveCounty lowIncomeConcentrated manyEconomicallyWeakVillages : Bool) : Bool :=
+  localGovAtOrAboveCounty && lowIncomeConcentrated && manyEconomicallyWeakVillages
+
+theorem priorityAreaPermitted (localGovAtOrAboveCounty lowIncomeConcentrated manyEconomicallyWeakVillages : Bool) :
+    priorityAreaPermission localGovAtOrAboveCounty lowIncomeConcentrated manyEconomicallyWeakVillages = true ↔
+      localGovAtOrAboveCounty = true ∧ lowIncomeConcentrated = true ∧ manyEconomicallyWeakVillages = true := by
+  cases localGovAtOrAboveCounty <;> cases lowIncomeConcentrated <;>
+    cases manyEconomicallyWeakVillages <;> decide
+
+example : priorityAreaPermission true true true = true := by decide
+example : priorityAreaPermission true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　县级以上地方人民政府应当建立农村扶贫开发资金管理机制，实行统一管理，专款专用，任何单位和个人不得截留、挪用或者侵占。
+
+[第 23 条 · 扶贫开发资金管理与使用 · 查看 Lean 形式化](江苏省农村扶贫开发条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 扶贫开发资金管理与使用。农村扶贫开发资金实行统一管理、专款专用，禁止截留、挪用和侵占。 -/
+def fundHandlingCompliant (unified earmarked withheld diverted appropriated : Bool) : Bool :=
+  unified && earmarked && !withheld && !diverted && !appropriated
+
+theorem fundHandlingMeetsRequirements (unified earmarked withheld diverted appropriated : Bool) :
+    fundHandlingCompliant unified earmarked withheld diverted appropriated = true ↔
+      unified = true ∧ earmarked = true ∧ withheld = false ∧ diverted = false ∧ appropriated = false := by
+  cases unified <;> cases earmarked <;> cases withheld <;> cases diverted <;>
+    cases appropriated <;> decide
+
+example : fundHandlingCompliant true true false false false = true := by decide
+example : fundHandlingCompliant true true false true false = false := by decide
+```
+
+</details>
+
+### [江苏省农村水利条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176d0784e0c4754)
+
+索引公布日 2020-11-27，施行日 2021-02-01。
+
+> 第十五条　对验收合格的农村水利工程设施，县（市、区）人民政府水行政、农业农村等主管部门应当组织造册存档、移交相关工程资料，落实管护责任主体。
+
+[第 15 条 · 验收合格的农村水利工程设施 · 查看 Lean 形式化](江苏省农村水利条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 验收合格的农村水利工程设施。验收合格时，相关主管部门须组织造册存档、移交工程资料并落实管护责任主体。 -/
+def afterAcceptance (accepted filed transferred caretakerAssigned : Bool) : Bool :=
+  !accepted || (filed && transferred && caretakerAssigned)
+
+theorem acceptedProjectRequiresAllHandoverSteps (filed transferred caretakerAssigned : Bool)
+    (h : afterAcceptance true filed transferred caretakerAssigned = true) :
+    filed = true ∧ transferred = true ∧ caretakerAssigned = true := by
+  cases filed <;> cases transferred <;> cases caretakerAssigned <;> simp_all [afterAcceptance]
+
+example : afterAcceptance true true true true = true := rfl
+example : afterAcceptance true true false true = false := rfl
+```
+
+</details>
+
+> 第三十条　农田灌溉用水实行有偿使用、分类定价和计量收费制度。
+> 农田灌溉用水价格按照价格管理权限实行分级管理，供水价格应当达到运行维护成本水平。大中型灌区骨干工程农田灌溉用水价格实行政府定价；大中型灌区末级渠系和小型灌区农田灌溉用水价格实行政府定价或者由供需双方协商定价。
+
+[第 30 条 · 不同灌区工程的农业灌溉供水定价 · 查看 Lean 形式化](江苏省农村水利条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 不同灌区工程的农业灌溉供水定价。大中型灌区骨干工程实行政府定价，末级渠系和小型灌区可以政府定价或供需双方协商定价。供水价格应达到运行维护成本。 -/
+inductive IrrigationFacility where
+  | largeOrMediumBackbone
+  | largeOrMediumTerminal
+  | smallDistrict
+
+inductive IrrigationPricing where
+  | government
+  | mutualAgreement
+
+def irrigationPricingAllowed (facility : IrrigationFacility) (pricing : IrrigationPricing)
+    (tariff cost : Nat) : Prop :=
+  cost ≤ tariff ∧
+    match facility with
+    | .largeOrMediumBackbone => pricing = .government
+    | .largeOrMediumTerminal | .smallDistrict => True
+
+theorem backbonePricingRequiresGovernmentAndCostCoverage (pricing : IrrigationPricing)
+    (tariff cost : Nat)
+    (h : irrigationPricingAllowed .largeOrMediumBackbone pricing tariff cost) :
+    pricing = .government ∧ cost ≤ tariff :=
+  ⟨h.2, h.1⟩
+
+example : irrigationPricingAllowed .smallDistrict .mutualAgreement 20 20 := by
+  unfold irrigationPricingAllowed
+  decide
+example : ¬ irrigationPricingAllowed .largeOrMediumBackbone .mutualAgreement 20 20 := by
+  intro h
+  cases h.2
+example : ¬ irrigationPricingAllowed .largeOrMediumTerminal .government 19 20 := by
+  unfold irrigationPricingAllowed
+  decide
+```
+
+</details>
+
+### [江苏省农村集体资产管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01645f4357f27f33)
+
+索引公布日 2018-05-31，施行日 2018-10-01。
+
+> 第三十七条　农村集体经济组织只能开设一个基本存款账户，用于办理日常转账结算和现金收付；除土地补偿费专门账户外，不得开设其他专用或者临时账户，禁止多头开户。
+> 乡镇有关机构代理两个以上农村集体经济组织会计业务的，应当以农村集体经济组织为独立会计核算主体，分设银行账户。
+
+[第 37 条 · 基本存款账户与其他账户 · 查看 Lean 形式化](江苏省农村集体资产管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基本存款账户与其他账户。基本账户至多一个，专用或临时账户仅建模土地补偿费专门账户例外。 -/
+def accountsWithinLimits (basic otherSpecialOrTemporary : Nat) : Bool :=
+  decide (basic ≤ 1) && decide (otherSpecialOrTemporary = 0)
+
+theorem accountLimitsUnderBasicCap {basic other : Nat} (h : basic ≤ 1) :
+    accountsWithinLimits basic other = true ↔ other = 0 := by
+  simp [accountsWithinLimits, h]
+
+example : accountsWithinLimits 1 0 = true := by decide
+example : accountsWithinLimits 1 1 = false := by decide
+example : accountsWithinLimits 2 0 = false := by decide
+```
+
+</details>
+
+> 第四十五条　折股量化到农村集体经济组织成员的农村集体资产股份，作为成员参与集体收益分配的依据。
+> 农村集体资产股份可以在本集体经济组织成员之间转让，也可以由本集体经济组织赎回，但不得向本集体经济组织成员之外的人员转让。
+> 农村集体资产股份可以依法继承。本集体经济组织成员之外的人员通过继承取得股份的，不享有表决权，但章程另有规定的除外。
+
+[第 45 条 · 组织外继承人表决权 · 查看 Lean 形式化](江苏省农村集体资产管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织外继承人表决权。已依法继承股份的组织外人员，表决权受章程例外支配。 -/
+def outsideHeirHasVotingRight (lawfullyInherited charterException : Bool) : Bool :=
+  lawfullyInherited && charterException
+
+theorem outsideHeirVotingException (charterException : Bool) :
+    outsideHeirHasVotingRight true charterException = charterException := by
+  rfl
+
+example : outsideHeirHasVotingRight true true = true := by decide
+example : outsideHeirHasVotingRight true false = false := by decide
+```
+
+</details>
+
+### [江苏省农民专业合作社条例](https://flk.npc.gov.cn/detail?id=ff8081817ca2554e017ca609f54408e0)
+
+索引公布日 2021-03-31，施行日 2021-07-01。
+
+> 第十七条　农民专业合作社可分配盈余依法按照成员与本社的交易量（额）比例返还的，返还总额不得低于可分配盈余的百分之六十。
+> 具体分配办法按照章程规定或者经成员大会决议确定。
+
+[第 17 条 · 可分配盈余按交易量（额）比例返还 · 查看 Lean 形式化](江苏省农民专业合作社条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 可分配盈余按交易量（额）比例返还。返还总额至少为可分配盈余的百分之六十，具体分配办法由章程或成员大会决议确定。 -/
+def surplusReturn (surplus returned : Nat) (inCharter byResolution : Bool) : Prop :=
+  3 * surplus ≤ 5 * returned ∧ (inCharter = true ∨ byResolution = true)
+
+theorem resolutionMeetsSurplusReturn (surplus returned : Nat)
+    (minimum : 3 * surplus ≤ 5 * returned) :
+    surplusReturn surplus returned false true :=
+  ⟨minimum, Or.inr rfl⟩
+
+example : surplusReturn 100 60 false true := by unfold surplusReturn; decide
+example : ¬ surplusReturn 100 59 true true := by unfold surplusReturn; decide
+example : ¬ surplusReturn 100 60 false false := by unfold surplusReturn; decide
+```
+
+</details>
+
+> 第十八条　农民专业合作社接受财政直接补助和他人捐赠形成的财产，应当用于农民专业合作社的建设和发展。
+> 财政直接补助和他人捐赠形成的财产应当按照成员数平均量化为每个成员的份额，分别记入成员账户；成员退社的，量化份额应当在会计年度终了时重新平均量化到本社其余成员，并记入成员账户。
+> 农民专业合作社接受财政直接补助形成的财产，在解散、破产清算时，不得作为可分配剩余资产分配给成员，具体处置办法按照国家有关规定执行。
+
+[第 18 条 · 合作社解散或破产清算时的剩余资产分配 · 查看 Lean 形式化](江苏省农民专业合作社条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 合作社解散或破产清算时的剩余资产分配。财政直接补助形成的财产不得作为可分配剩余资产分配给成员。 -/
+def subsidyDistributionBarred
+    (fromDirectFiscalSubsidy dissolving bankruptcyLiquidation : Bool) : Prop :=
+  fromDirectFiscalSubsidy = true ∧ (dissolving = true ∨ bankruptcyLiquidation = true)
+
+theorem dissolutionBarsSubsidyDistribution (bankruptcyLiquidation : Bool) :
+    subsidyDistributionBarred true true bankruptcyLiquidation :=
+  ⟨rfl, Or.inl rfl⟩
+
+example : subsidyDistributionBarred true false true := by
+  unfold subsidyDistributionBarred
+  decide
+example : ¬ subsidyDistributionBarred true false false := by
+  unfold subsidyDistributionBarred
+  decide
+```
+
+</details>
+
+### [江苏省制定和批准地方性法规条例](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dc59da2e2017e)
+
+索引公布日 2024-01-26，施行日 2024-03-01。
+
+> 第二十六条　省人民代表大会代表十人以上联名，可以向省人民代表大会提出地方性法规案，由主席团决定是否列入会议议程，或者先交有关专门委员会审议、提出是否列入会议议程的意见，再决定是否列入会议议程。
+> 专门委员会审议时，可以邀请提案人列席会议，发表意见；根据需要，可以要求有关机关、组织派有关负责人说明情况。
+
+[第 26 条 · 省人大代表联名提出地方性法规案 · 查看 Lean 形式化](江苏省制定和批准地方性法规条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省人大代表联名提出地方性法规案。省人大代表联名人数至少十人时可提出法规案；是否列入议程仍由主席团决定。 -/
+def meetsJointProposalThreshold (delegateCount : Nat) : Prop :=
+  10 ≤ delegateCount
+
+theorem tenDelegatesMeetJointProposalThreshold : meetsJointProposalThreshold 10 := by
+  unfold meetsJointProposalThreshold
+  decide
+
+example : meetsJointProposalThreshold 12 := by
+  unfold meetsJointProposalThreshold
+  decide
+
+example : ¬ meetsJointProposalThreshold 9 := by
+  unfold meetsJointProposalThreshold
+  decide
+```
+
+</details>
+
+> 第五十九条　列入常务委员会会议审议的地方性法规案，因各方面对制定该法规的必要性、可行性等重大问题存在较大意见分歧搁置审议满一年的，或者因暂不付表决经过一年没有再次列入常务委员会会议议程审议的，主任会议可以决定终止审议，并向常务委员会报告；必要时，主任会议也可以决定延期审议。
+
+[第 59 条 · 常委会审议的地方性法规案终止审议条件 · 查看 Lean 形式化](江苏省制定和批准地方性法规条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常委会审议的地方性法规案终止审议条件。重大问题存在较大分歧且搁置满一年，或因暂不付表决经过一年仍未再次列入会议议程时，主任会议可以决定终止审议。按已满年数计算。 -/
+def mayTerminateReview
+    (shelvedForMajorDisagreement voteDeferred relisted : Bool)
+    (elapsedYears : Nat) : Prop :=
+  1 ≤ elapsedYears ∧
+    (shelvedForMajorDisagreement = true ∨ (voteDeferred = true ∧ relisted = false))
+
+theorem unlistedDeferredVoteAllowsTermination :
+    mayTerminateReview false true false 1 := by
+  unfold mayTerminateReview
+  decide
+
+example : mayTerminateReview true false false 1 := by
+  unfold mayTerminateReview
+  decide
+
+example : ¬ mayTerminateReview true false false 0 := by
+  unfold mayTerminateReview
+  decide
+
+example : ¬ mayTerminateReview false true true 1 := by
+  unfold mayTerminateReview
+  decide
+```
+
+</details>
+
+### [江苏省动物防疫条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b78215b182c)
+
+索引公布日 2025-03-27，施行日 2025-03-27。
+
+> 第六条　支持保险机构开展动物疫病保险业务，鼓励动物饲养场和农村散养户参加动物疫病保险。
+> 保险机构应当依据本省农业保险政策，落实动物养殖业保险措施，并依据保险合同及时赔偿动物饲养场和农村散养户承保范围内的损失。
+
+[第 6 条 · 农业保险赔付 · 查看 Lean 形式化](江苏省动物防疫条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业保险赔付。保险机构按照省农业保险政策落实措施，并及时赔付合同承保的损失。 -/
+def insuranceDutiesMet (policyImplemented coveredLoss timelyPayment : Bool) : Bool :=
+  policyImplemented && (!coveredLoss || timelyPayment)
+
+theorem coveredLossRequiresTimelyPayment (implemented paid : Bool) :
+    insuranceDutiesMet implemented true paid = (implemented && paid) := by
+  cases implemented <;> cases paid <;> decide
+
+example : insuranceDutiesMet true true true = true := by decide
+example : insuranceDutiesMet true true false = false := by decide
+example : insuranceDutiesMet true false false = true := by decide
+```
+
+</details>
+
+> 第二十三条　省人民政府批准设立的临时性动物卫生监督检查站作为省外动物进入本省境内的指定通道。运载动物进入本省，应当凭有效检疫证明以及检疫标识，经指定通道接受动物卫生监督检查站查证、验物和消毒。运载的动物在取得通道检查签章后，方可进入本省。检查站所需经费纳入财政预算。
+> 未经指定通道检查、消毒、签章的动物，不得运入本省。任何单位和个人不得接收未经指定通道检查签章运入本省的动物。
+
+[第 23 条 · 检查站财政预算 · 查看 Lean 形式化](江苏省动物防疫条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 检查站财政预算。第一款规定，省人民政府批准设立的临时性动物卫生监督检查站所需经费应纳入财政预算。 -/
+def stationBudgetCompliant (temporary provincialApproval requiredExpense budgeted : Bool) : Bool :=
+  !(temporary && provincialApproval && requiredExpense) || budgeted
+
+theorem approvedStationNeedsBudget (budgeted : Bool) :
+    stationBudgetCompliant true true true budgeted = budgeted := by
+  cases budgeted <;> decide
+
+example : stationBudgetCompliant true true true true = true := by decide
+example : stationBudgetCompliant true true true false = false := by decide
+example : stationBudgetCompliant true true false false = true := by decide
+```
+
+</details>
+
+### [江苏省劳动合同条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283c39577ba8)
+
+索引公布日 2013-01-15。
+
+> 第十七条　按照用人单位与劳动者的约定，劳动合同期满后自动续延的，视为双方连续订立劳动合同。
+> 用人单位与劳动者协商延长劳动合同期限，累计超过六个月的，视为双方连续订立劳动合同。
+
+[第 17 条 · 劳动合同连续订立的认定 · 查看 Lean 形式化](江苏省劳动合同条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 劳动合同连续订立的认定。约定期满自动续延，或者协商延长期限累计超过六个月，均视为连续订立。 -/
+def DeemedContinuous (automaticRenewal : Prop) (agreedExtensionMonths : Nat) : Prop :=
+  automaticRenewal ∨ 6 < agreedExtensionMonths
+
+theorem sixMonthsAloneIsInsufficient {automaticRenewal : Prop}
+    (noRenewal : ¬ automaticRenewal) : ¬ DeemedContinuous automaticRenewal 6 := by
+  intro qualifies
+  rcases qualifies with renewed | extended
+  · exact noRenewal renewed
+  · exact (by decide : ¬ 6 < 6) extended
+
+example : DeemedContinuous False 7 := Or.inr (by decide)
+example : ¬ DeemedContinuous False 6 := sixMonthsAloneIsInsufficient (by decide)
+```
+
+</details>
+
+> 第三十二条　用人单位依法选择额外支付劳动者一个月工资解除劳动合同的，其额外支付的工资应当按照该劳动者上一个月的工资标准确定。上一个月工资不能反映正常工资水平的，按照劳动者在劳动合同解除前十二个月的月平均工资确定；不满十二个月的，按照实际月平均工资确定。月平均工资低于当地最低工资标准的，按照最低工资标准确定。
+
+[第 32 条 · 额外支付一个月工资时的标准 · 查看 Lean 形式化](江苏省劳动合同条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 额外支付一个月工资时的标准。上月工资能反映正常工资水平时取上月工资，否则取相应期间月平均工资与当地最低工资的较高值。实际平均工资作为输入。 -/
+def ExtraMonthWage (lastMonthRepresentative : Bool)
+    (lastMonth applicableAverage localMinimum : Nat) : Nat :=
+  if lastMonthRepresentative then lastMonth else max applicableAverage localMinimum
+
+theorem minimumAppliesBelowFloor (lastMonth applicableAverage localMinimum : Nat)
+    (below : applicableAverage < localMinimum) :
+    ExtraMonthWage false lastMonth applicableAverage localMinimum = localMinimum := by
+  simp [ExtraMonthWage, Nat.max_eq_right (Nat.le_of_lt below)]
+
+example : ExtraMonthWage false 3000 1700 2000 = 2000 := by decide
+example : ExtraMonthWage false 3000 2500 2000 ≠ 2000 := by decide
+```
+
+</details>
+
+### [江苏省医疗保障条例](https://flk.npc.gov.cn/detail?id=ff80818186548a9001865834f2916ab1)
+
+索引公布日 2023-01-19，施行日 2023-06-01。
+
+> 第十七条　职工依法办理退休手续、参加职工基本医疗保险的灵活就业人员达到国家规定的退休年龄时，参加职工基本医疗保险累计缴费年限（包含按照国家规定认可的视同缴费年限和实际缴费年限）男性满二十五年、女性满二十年的，按照规定享受退休人员基本医疗保险待遇；未达到规定年限的，可以继续按月缴费至规定年限后享受退休人员基本医疗保险待遇，继续缴费期间享受在职职工基本医疗保险待遇，也可以按照规定一次性缴纳至规定年限后享受退休人员基本医疗保险待遇。
+
+[第 17 条 · 职工基本医疗保险退休待遇的缴费年限条件 · 查看 Lean 形式化](江苏省医疗保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职工基本医疗保险退休待遇的缴费年限条件。男性累计缴费满二十五年、女性满二十年，实际与认可的视同缴费年限合并计算。 -/
+def retirementContributionThreshold (male : Bool) : Nat :=
+  if male then 25 else 20
+
+def retirementInsuranceEligible (retirementCondition male : Bool) (actualYears creditedYears : Nat) : Bool :=
+  retirementCondition && decide (retirementContributionThreshold male ≤ actualYears + creditedYears)
+
+theorem retirementEligibilityAtContributionThreshold (male : Bool) (actualYears creditedYears : Nat)
+    (h : retirementContributionThreshold male ≤ actualYears + creditedYears) :
+    retirementInsuranceEligible true male actualYears creditedYears = true := by
+  simp [retirementInsuranceEligible, h]
+
+example : retirementInsuranceEligible true true 21 4 = true := by decide
+example : retirementInsuranceEligible true false 19 0 = false := by decide
+example : retirementInsuranceEligible false false 20 1 = false := by decide
+```
+
+</details>
+
+> 第五十四条　医疗保障行政部门、医疗保障经办机构应当会同有关部门，在各级政务服务中心设立医疗保障服务窗口，提供一站式医疗保障公共服务；建立乡镇（街道）、村（社区）基层医疗保障公共服务站点，提供便利可及的医疗保障公共服务。
+> 医疗保障公共服务应当推行新型服务方式，运用互联网、大数据、人工智能等数字技术，实现服务事项网上办理；同步提供传统服务方式，加强适老化和无障碍设施建设，满足多样化办事需求。
+
+[第 54 条 · 公共服务办理渠道 · 查看 Lean 形式化](江苏省医疗保障条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共服务办理渠道。本条第二款要求实现网上办理，同时提供传统服务方式。 -/
+def hasRequiredServiceChannels (online traditional : Bool) : Bool :=
+  online && traditional
+
+theorem onlineServiceWithoutTraditionalFails (online : Bool) :
+    hasRequiredServiceChannels online false = false := by
+  simp [hasRequiredServiceChannels]
+
+example : hasRequiredServiceChannels true true = true := by decide
+example : hasRequiredServiceChannels true false = false := by decide
+```
+
+</details>
+
+### [江苏省医疗纠纷预防与处理条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b7bd0fd185d)
+
+索引公布日 2025-03-27，施行日 2025-03-27。
+
+> 第三十七条　医患双方协商、调解不成，或者就和解、调解协议的内容、履行发生争议的，患方当事人可以依法向人民法院提起诉讼。患方当事人也可以在医疗纠纷发生后直接向人民法院提起诉讼。
+
+[第 37 条 · 患方当事人提起诉讼的途径 · 查看 Lean 形式化](江苏省医疗纠纷预防与处理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 患方当事人提起诉讼的途径。区分纠纷发生后直接起诉与协商、调解不成或协议争议后的起诉。 -/
+def mayBringSuit (disputeOccurred settlementFailed agreementDisputed : Bool) : Bool :=
+  disputeOccurred || settlementFailed || agreementDisputed
+
+theorem directSuitAvailable (settlementFailed agreementDisputed : Bool) :
+    mayBringSuit true settlementFailed agreementDisputed = true := by
+  rfl
+
+example : mayBringSuit true false false = true := by decide
+example : mayBringSuit false false false = false := by decide
+```
+
+</details>
+
+> 第五十二条　推行医疗责任保险制度的，医疗机构应当与承保机构签订保险合同明确具体权利义务，并按照保险合同的约定向承保机构支付保险费，保险费按照规定计入成本。
+
+[第 52 条 · 推行责任保险制度时的合同和费用 · 查看 Lean 形式化](江苏省医疗纠纷预防与处理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 推行责任保险制度时的合同和费用。推行责任保险制度时，应签订明确权利义务的合同，按约付费并依规计入成本。 -/
+def meetsInsuranceDuties (schemeApplies contractSpecifiesRightsAndDuties
+    premiumPaidAsAgreed premiumRecordedAsCost : Bool) : Bool :=
+  !schemeApplies ||
+    (contractSpecifiesRightsAndDuties && premiumPaidAsAgreed && premiumRecordedAsCost)
+
+theorem premiumPaymentRequired (contractSpecifiesRightsAndDuties premiumRecordedAsCost : Bool) :
+    meetsInsuranceDuties true contractSpecifiesRightsAndDuties false premiumRecordedAsCost =
+      false := by
+  cases contractSpecifiesRightsAndDuties <;> rfl
+
+example : meetsInsuranceDuties true true true true = true := by decide
+example : meetsInsuranceDuties true true true false = false := by decide
+```
+
+</details>
+
+### [江苏省华侨捐赠条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d0f82d10a4)
+
+索引公布日 2000-03-03，施行日 2000-04-01。
+
+> 第十六条　对华侨捐赠的外汇或者人民币，受赠人应当按照用途，在所在地有关银行专户储存，专款专用。
+
+[第 16 条 · 捐赠资金管理 · 查看 Lean 形式化](江苏省华侨捐赠条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 捐赠资金管理。华侨捐赠的外汇或人民币须按用途在所在地有关银行专户储存，并专款专用。 -/
+def article16FundsCompliant (foreignCurrency renminbi localSpecialAccount dedicatedUse : Bool) : Bool :=
+  !(foreignCurrency || renminbi) || (localSpecialAccount && dedicatedUse)
+
+theorem segregatedDonationFunds (foreignCurrency renminbi : Bool) :
+    article16FundsCompliant foreignCurrency renminbi true true = true := by
+  simp [article16FundsCompliant]
+
+example : article16FundsCompliant true false true true = true := by decide
+example : article16FundsCompliant false true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　受赠人未征得捐赠人的许可，擅自改变捐赠财产的性质、用途的，由县级以上地方人民政府有关部门责令改正，给予警告。拒不改正的，经征求捐赠人的意见，由县级以上地方人民政府将捐赠财产交由与其宗旨相同或者相似的公益性社会团体、公益性非营利的事业单位使用和管理。
+
+[第 23 条 · 拒不改正后的捐赠财产移交 · 查看 Lean 形式化](江苏省华侨捐赠条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拒不改正后的捐赠财产移交。未经许可擅自改变捐赠财产性质或用途、拒不改正且征求捐赠人意见后，财产交由宗旨相同或相似的公益性社会团体或公益性非营利事业单位管理和使用。 -/
+def article23Transfer (changedNature changedUse permission refusedCorrection consulted
+    samePurpose similarPurpose publicInterestGroup nonprofitPublicInstitution : Bool) : Bool :=
+  (changedNature || changedUse) && !permission && refusedCorrection && consulted &&
+    (samePurpose || similarPurpose) && (publicInterestGroup || nonprofitPublicInstitution)
+
+theorem transferRequiresDonorConsultation (nature use permission refused same similar group institution : Bool) :
+    article23Transfer nature use permission refused false same similar group institution = false := by
+  simp [article23Transfer]
+
+example : article23Transfer false true false true true false true true false = true := by decide
+example : article23Transfer true false true true true true false false true = false := by decide
+```
+
+</details>
+
+### [江苏省历史文化名城名镇保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283890247808)
+
+索引公布日 2010-09-29。
+
+> 第十八条　编制历史文化名城、名镇和历史文化保护区保护规划，应当向社会公布，广泛征求专家、学者和社会公众以及有关部门的意见，进行科学论证。必要时，可以召开听证会。
+
+[第 18 条 · 保护规划的编制程序 · 查看 Lean 形式化](江苏省历史文化名城名镇保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护规划的编制程序。编制保护规划应公开并广泛征求专家学者、公众和有关部门意见，并进行科学论证。必要时可以听证。 -/
+def planningProcedureMet (published experts publicInput departments assessment : Bool) : Bool :=
+  published && experts && publicInput && departments && assessment
+
+theorem publicConsultationRequired (published experts departments assessment : Bool) :
+    planningProcedureMet published experts false departments assessment = false := by
+  cases published <;> cases experts <;> rfl
+
+example : planningProcedureMet true true true true true = true := by decide
+example : planningProcedureMet true true true false true = false := by decide
+```
+
+</details>
+
+> 第二十条　经依法批准的历史文化名城、名镇和历史文化保护区保护规划不得擅自修改；确需修改的，保护规划的组织编制机关应当向原审批机关提出专题报告，经同意后，方可编制修改方案。修改后的保护规划，应当按照原审批程序报送审批。
+
+[第 20 条 · 已依法批准的保护规划修改 · 查看 Lean 形式化](江苏省历史文化名城名镇保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已依法批准的保护规划修改。组织编制机关仅在确需修改、向原审批机关作专题报告并获同意后，方可编制修改方案。修改后仍按原审批程序报送。 -/
+def canDraftPlanRevision (necessary reported agreed : Bool) : Bool :=
+  necessary && reported && agreed
+
+def planRevisionProcedureMet (necessary reported agreed originalProcess : Bool) : Bool :=
+  canDraftPlanRevision necessary reported agreed && originalProcess
+
+theorem originalApprovalRequired :
+    canDraftPlanRevision true true false = false := by decide
+
+example : planRevisionProcedureMet true true true true = true := by decide
+example : planRevisionProcedureMet true true true false = false := by decide
+```
+
+</details>
+
+### [江苏省反家庭暴力条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c22c9f4492f)
+
+索引公布日 2025-01-14，施行日 2025-01-14。
+
+> 第三十八条　人民法院审理涉及家庭暴力的案件，应当安排具有婚姻家庭或者反家庭暴力专业知识的审判人员审理。
+> 当事人申请或者人民法院认为必要时，人民法院可以委托家事调查员对家庭暴力案件进行调查或者签发律师调查令进行取证。
+
+[第 38 条 · 第二款家事调查与调查令程序 · 查看 Lean 形式化](江苏省反家庭暴力条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款家事调查与调查令程序。当事人提出申请或者法院认为必要，法院可以委托家事调查员调查或者签发律师调查令取证。 -/
+def familyInquiryAvailable (partyRequested courtDeemsNecessary : Bool) : Bool :=
+  partyRequested || courtDeemsNecessary
+
+theorem family_inquiry_when_court_deems_necessary (partyRequested : Bool) :
+    familyInquiryAvailable partyRequested true = true := by
+  cases partyRequested <;> rfl
+
+example : familyInquiryAvailable true false = true := rfl
+example : familyInquiryAvailable false false = false := rfl
+```
+
+</details>
+
+> 第五十二条　有关部门、单位不履行反家庭暴力工作职责，致使社会公共利益受到侵害的，人民检察院可以依法提起公益诉讼。
+
+[第 52 条 · 公益诉讼的职责及利益条件 · 查看 Lean 形式化](江苏省反家庭暴力条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公益诉讼的职责及利益条件。有关部门或单位未履行工作职责并因此损害社会公共利益时，检察院可以依法提起公益诉讼。 -/
+def publicInterestSuitConditions (dutyUnfulfilled resultingPublicHarm : Bool) : Bool :=
+  dutyUnfulfilled && resultingPublicHarm
+
+theorem public_interest_suit_requires_resulting_harm (dutyUnfulfilled : Bool) :
+    publicInterestSuitConditions dutyUnfulfilled false = false := by
+  cases dutyUnfulfilled <;> rfl
+
+example : publicInterestSuitConditions true true = true := rfl
+example : publicInterestSuitConditions true false = false := rfl
+```
+
+</details>
+
+### [江苏省发展规划条例](https://flk.npc.gov.cn/detail?id=ff8081819150458d01919d50d12e3bfd)
+
+索引公布日 2024-07-31，施行日 2024-11-01。
+
+> 第十一条　发展规划由县级以上地方人民政府组织编制，发展改革部门会同有关部门负责拟订发展规划草案。
+> 重点专项规划由县级以上地方人民政府组织编制，有关部门负责拟订专项规划草案。一般专项规划由有关部门依据职责组织编制；涉及多个部门职责的，由本级人民政府确定的部门组织编制。
+> 区域规划由所涉及行政区域的共同上级人民政府组织编制，上级人民政府有关部门会同区域内有关人民政府负责拟订区域规划草案。
+
+[第 11 条 · 一般专项规划组织编制 · 查看 Lean 形式化](江苏省发展规划条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般专项规划组织编制。一般专项规划由有关部门依据职责组织编制，涉及多个部门职责时由本级政府确定部门。 -/
+def generalSpecialPlanOrganizerComplies
+    (multipleDepartments withinDuties designatedByGovernment : Bool) : Bool :=
+  if multipleDepartments then designatedByGovernment else withinDuties
+
+theorem crossDepartmentPlanRequiresDesignation (withinDuties designatedByGovernment : Bool)
+    (h : generalSpecialPlanOrganizerComplies true withinDuties designatedByGovernment = true) :
+    designatedByGovernment = true := h
+
+example : generalSpecialPlanOrganizerComplies true false true = true := by decide
+example : generalSpecialPlanOrganizerComplies true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　发展规划经批准后，规划编制机关应当根据规划实施要求，明确责任分工，确定序时进度，落实具体措施。
+
+[第 21 条 · 发展规划批准后的实施准备 · 查看 Lean 形式化](江苏省发展规划条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 发展规划批准后的实施准备。规划编制机关依实施要求明确责任分工、确定序时进度并落实具体措施。 -/
+def implementationPreparationComplies
+    (approved responsibilities schedule measures : Bool) : Prop :=
+  approved = true →
+    responsibilities = true ∧ schedule = true ∧ measures = true
+
+theorem approvedPlanRequiresAllPreparations
+    {approved responsibilities schedule measures : Bool}
+    (h : implementationPreparationComplies approved responsibilities schedule measures)
+    (approval : approved = true) :
+    responsibilities = true ∧ schedule = true ∧ measures = true :=
+  h approval
+
+example : implementationPreparationComplies true true true true := by
+  unfold implementationPreparationComplies
+  decide
+example : ¬ implementationPreparationComplies true true true false := by
+  unfold implementationPreparationComplies
+  decide
+```
+
+</details>
+
+### [江苏省发展高新技术条例](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc99cefc148c3)
+
+索引公布日 2021-09-29，施行日 2021-09-29。
+
+> 第十六条　高新技术企业的资格认定和有效期按照国家有关规定执行。
+> 高新技术企业应当在期满前三个月内提出复审申请，不提出复审申请或者复审不合格的，其高新技术企业资格到期失效。
+
+[第 16 条 · 期满复审 · 查看 Lean 形式化](江苏省发展高新技术条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 期满复审。高新技术企业未申请复审或者复审不合格，资格于期满时失效。 -/
+def losesQualificationAtExpiry (termEnded reviewRequested reviewPassed : Bool) : Bool :=
+  termEnded && (!reviewRequested || !reviewPassed)
+
+theorem expiryWithoutApplication (reviewPassed : Bool) :
+    losesQualificationAtExpiry true false reviewPassed = true := by
+  cases reviewPassed <;> decide
+
+example : losesQualificationAtExpiry true true false = true := by decide
+example : losesQualificationAtExpiry true true true = false := by decide
+example : losesQualificationAtExpiry false false false = false := by decide
+```
+
+</details>
+
+> 第四十二条　采用股份制形式的高新技术企业，可以将对发展高新技术及其产业化作出突出贡献的科技人员的奖励，按照国家有关规定折算为股份或者出资比例，受奖励人依据其所持股份或者出资比例分享收益。
+> 前款所称奖励性质的股份或者出资比例总额最高可以达到企业净资产中无形资产的百分之三十。有关事项应当载入公司章程。
+
+[第 42 条 · 奖励折股 · 查看 Lean 形式化](江苏省发展高新技术条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 奖励折股。股份制高新技术企业对有突出贡献的科技人员奖励折股或者折算出资，须符合国家规定，奖励总额不得超过净资产中无形资产的百分之三十，并应将有关事项载入章程。 -/
+def meetsEquityAwardConditions (jointStock distinguished nationalRules charterRecorded : Bool)
+    (award intangibleAssets : Nat) : Prop :=
+  jointStock = true ∧ distinguished = true ∧ nationalRules = true ∧
+    charterRecorded = true ∧ 100 * award ≤ 30 * intangibleAssets
+
+theorem awardAtThirtyPercentMaximum (assets : Nat) :
+    meetsEquityAwardConditions true true true true (30 * assets) (100 * assets) := by
+  refine ⟨rfl, rfl, rfl, rfl, ?_⟩
+  rw [← Nat.mul_assoc, ← Nat.mul_assoc]
+  exact Nat.le_refl _
+
+example : meetsEquityAwardConditions true true true true 30 100 := by
+  unfold meetsEquityAwardConditions
+  decide
+
+example : ¬ meetsEquityAwardConditions true true true true 31 100 := by
+  unfold meetsEquityAwardConditions
+  decide
+```
+
+</details>
+
+### [江苏省司法鉴定管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e76b192696)
+
+索引公布日 2016-12-02，施行日 2017-05-01。
+
+> 第十条　个人申请从事司法鉴定业务的，应当品行良好，遵守法律、法规和社会公德，并具备下列条件之一：
+> （一）具有与所申请从事的司法鉴定业务相关的高级专业技术职称；
+> （二）具有与所申请从事的司法鉴定业务相关的专业执业资格或者高等院校相关专业本科以上学历，从事相关工作五年以上；
+> （三）具有与所申请从事的司法鉴定业务相关工作十年以上经历，具有较强的专业技能。
+
+[第 10 条 · 个人申请资格 · 查看 Lean 形式化](江苏省司法鉴定管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 个人申请资格。品行和守法要求之外，满足职称、五年从业路径或十年技能路径之一。 -/
+def personalEligibility (goodConduct compliant senior licensed degree skilled : Bool)
+    (years : Nat) : Bool :=
+  goodConduct && compliant &&
+    (senior || ((licensed || degree) && decide (5 ≤ years)) ||
+      (decide (10 ≤ years) && skilled))
+
+theorem qualificationWithFiveYears (senior degree skilled : Bool) (years : Nat)
+    (h : 5 ≤ years) :
+    personalEligibility true true senior true degree skilled years = true := by
+  simp [personalEligibility, h]
+
+example : personalEligibility true true false false true false 5 = true := by decide
+example : personalEligibility true true false true false false 4 = false := by decide
+example : personalEligibility false true true false false true 10 = false := by decide
+```
+
+</details>
+
+> 第四十一条　案件当事人或者其他利害关系人对鉴定人、鉴定机构的下列行为，可以向司法行政部门投诉：
+> （一）超出登记的业务范围从事司法鉴定活动；
+> （二）违反司法鉴定程序规则和技术规范；
+> （三）因不负责任给当事人合法权益造成损失；
+> （四）鉴定机构无正当理由拒绝接受司法鉴定委托；
+> （五）鉴定人经人民法院通知，无正当理由拒绝出庭作证；
+> （六）鉴定人故意作出虚假鉴定；
+> （七）违反司法鉴定管理规定的其他行为。
+
+[第 41 条 · 超出登记范围的投诉 · 查看 Lean 形式化](江苏省司法鉴定管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 超出登记范围的投诉。案件当事人或其他利害关系人可向司法行政部门投诉超出登记范围的鉴定活动。 -/
+def mayComplainOutsideScope (caseParty interestedPerson appraisalActivity outsideScope : Bool) :
+    Bool :=
+  (caseParty || interestedPerson) && appraisalActivity && outsideScope
+
+theorem partyMayComplainOutsideScope (interestedPerson : Bool) :
+    mayComplainOutsideScope true interestedPerson true true = true := by
+  simp [mayComplainOutsideScope]
+
+example : mayComplainOutsideScope false true true true = true := by decide
+example : mayComplainOutsideScope false false true true = false := by decide
+example : mayComplainOutsideScope true false true false = false := by decide
+```
+
+</details>
+
 ### [江苏省各级人民代表大会常务委员会人事任免工作条例](https://flk.npc.gov.cn/detail?id=ff80818182d99bf60182edd716782e40)
 
 索引公布日 2022-07-29，施行日 2022-07-29。
@@ -2240,6 +4283,115 @@ theorem eleven_of_twenty_passes : meetsPersonnelVoteThreshold 11 20 = true := by
 
 example : meetsPersonnelVoteThreshold 10 20 = false := by decide
 example : meetsPersonnelVoteThreshold 5 9 = true := by decide
+```
+
+</details>
+
+### [江苏省各级人民代表大会常务委员会规范性文件备案审查条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760194168c3da86639)
+
+索引公布日 2024-11-28，施行日 2025-07-01。
+
+> 第十六条　国家机关、社会团体、企业事业组织和公民对本条例第十条、第十一条所列规范性文件，可以向接收备案的人民代表大会常务委员会提出审查建议。
+> 审查建议应当包括建议审查的规范性文件名称、建议审查的事项和理由。
+> 审查建议应当书面提出，注明审查建议提出人的基本信息、联系方式。审查建议可以以公文、信函等方式提出，也可以通过备案审查信息平台提出。
+
+[第 16 条 · 审查建议的书面材料 · 查看 Lean 形式化](江苏省各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审查建议的书面材料。书面建议须载明文件名称、审查事项、理由、提出人基本信息和联系方式。 -/
+def completeReviewSuggestion (written namesDocument statesIssue givesReasons identifiesProposer providesContact : Bool) : Bool :=
+  written && namesDocument && statesIssue && givesReasons && identifiesProposer && providesContact
+
+theorem reviewSuggestionWithoutReasons (written namesDocument statesIssue identifiesProposer providesContact : Bool) :
+    completeReviewSuggestion written namesDocument statesIssue false identifiesProposer providesContact = false := by
+  simp [completeReviewSuggestion]
+
+example : completeReviewSuggestion true true true true true true = true := rfl
+example : completeReviewSuggestion true true true true true false = false := rfl
+```
+
+</details>
+
+> 第三十六条　对备案登记的规范性文件和接收登记的审查建议，应当自登记之日起三个月内完成审查研究工作，提出审查研究意见；有特殊情况的，经备案审查工作机构负责人同意，可以延长一个月。
+
+[第 36 条 · 审查研究期限 · 查看 Lean 形式化](江苏省各级人民代表大会常务委员会规范性文件备案审查条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审查研究期限。登记后通常为三个月，特殊情况经备案审查工作机构负责人同意可延长一个月。 -/
+def permittedReviewMonths (specialCircumstances headAgrees : Bool) : Nat :=
+  if specialCircumstances && headAgrees then 4 else 3
+
+theorem reviewPeriodWithoutApproval (specialCircumstances : Bool) :
+    permittedReviewMonths specialCircumstances false = 3 := by
+  simp [permittedReviewMonths]
+
+example : permittedReviewMonths true true = 4 := rfl
+example : permittedReviewMonths false true = 3 := rfl
+```
+
+</details>
+
+### [江苏省各级人民代表大会选举实施细则](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee4bf9a65c31)
+
+索引公布日 2026-05-27，施行日 2026-05-27。
+
+> 第十九条　设区的市和县级人民代表大会应选上一级人民代表大会代表的名额，由根据人口数计算确定的名额数、相同的地区基本名额数和其他应选名额数构成。根据人口数计算确定的名额数原则上不低于代表名额总数的三分之二，相同的地区基本名额数一般占代表名额总数的百分之十至十五，其他应选名额数原则上不超过代表名额总数的百分之二十。
+> 县、乡两级人民代表大会代表名额按人口数分配。
+
+[第 19 条 · 设区的市和县级人大应选上一级人大代表的名额构成 · 查看 Lean 形式化](江苏省各级人民代表大会选举实施细则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设区的市和县级人大应选上一级人大代表的名额构成。名额分为按人口计算、地区基本和其他三类，并规定原则上适用的比例。 -/
+def StandardSeatAllocation (total population regional other : Nat) : Prop :=
+  0 < total ∧ population + regional + other = total ∧
+  2 * total ≤ 3 * population ∧ 10 * total ≤ 100 * regional ∧
+  100 * regional ≤ 15 * total ∧ 100 * other ≤ 20 * total
+
+theorem standardSeatAllocation : StandardSeatAllocation 60 42 6 12 := by
+  unfold StandardSeatAllocation
+  decide
+
+example : ¬ StandardSeatAllocation 60 41 6 13 := by
+  unfold StandardSeatAllocation
+  decide
+
+example : ¬ StandardSeatAllocation 60 44 5 11 := by
+  unfold StandardSeatAllocation
+  decide
+```
+
+</details>
+
+> 第五十二条　各级人民代表大会代表的选举，一律采取无记名投票的方法。选举人对于代表候选人可以投赞成票，可以投反对票，也可以投弃权票；表示反对的，可以另选他人。
+> 选民或者代表如果是文盲或者因残疾不能写选票的，可以委托除代表候选人之外的他所信任的人代写，代写人应当按照委托人的意愿代写。
+
+[第 52 条 · 选民或者代表委托代写选票 · 查看 Lean 形式化](江苏省各级人民代表大会选举实施细则.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 选民或者代表委托代写选票。文盲或者因残疾不能写选票的人可以委托信任的非候选人代写。 -/
+def CanDelegateBallotWriting (illiterate unableDueToDisability trusted candidate : Bool) :
+    Bool :=
+  (illiterate || unableDueToDisability) && trusted && !candidate
+
+theorem candidateCannotWriteBallot (illiterate : Bool) :
+    CanDelegateBallotWriting illiterate true true true = false := by
+  cases illiterate <;> decide
+
+example : CanDelegateBallotWriting true false true false = true := by decide
+example : CanDelegateBallotWriting false false true false = false := by decide
+example : CanDelegateBallotWriting false true false false = false := by decide
 ```
 
 </details>
@@ -2982,6 +5134,1652 @@ example : sitePostingRequired false false true = false := by decide
 
 </details>
 
+### [江苏省城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb784813906)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第二条　本省行政区域内城市市容和环境卫生（以下简称市容环卫）管理及其相关活动，适用本条例。
+> 依照本条例实施市容环卫管理的区域范围，包括设市城市和县城的建成区，以及设区的市、县（市）人民政府决定实施市容环卫管理的建制镇和集镇的建成区。具体范围由设区的市、县（市）人民政府根据人民群众生产生活需要和城镇化进程确定，并向社会公布。
+
+[第 2 条 · 市容环卫管理区域 · 查看 Lean 形式化](江苏省城市市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市容环卫管理区域。判断本省建成区是否符合第二款列举的区域类别条件。 -/
+def includedSanitationArea
+    (inProvince builtUp cityOrCountySeat townOrMarketTown governmentDecision : Bool) : Bool :=
+  inProvince && builtUp && (cityOrCountySeat || (townOrMarketTown && governmentDecision))
+
+theorem townBuiltUpAreaNeedsGovernmentDecision (governmentDecision : Bool) :
+    includedSanitationArea true true false true governmentDecision = governmentDecision := by
+  cases governmentDecision <;> decide
+
+example : includedSanitationArea true true true false false = true := by decide
+example : includedSanitationArea true false false true true = false := by decide
+```
+
+</details>
+
+> 第九条　市容环卫责任人应当保持责任区内地面干净、立面整洁、设施完好，具体要求由设区的市人民政府制定并向社会公布。
+> 市容环卫责任人对责任区内损害市容环卫的行为，应当予以劝阻、制止；劝阻、制止无效的，向所在地城市管理等有关部门或者乡镇人民政府报告。
+
+[第 9 条 · 劝阻制止无效后的报告 · 查看 Lean 形式化](江苏省城市市容和环境卫生管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 劝阻制止无效后的报告。判断市容环卫责任人向所在地有权部门或者乡镇人民政府报告的条件。 -/
+def requiresSanitationReport
+    (responsiblePerson withinArea harmfulConduct interventionFailed : Bool) : Bool :=
+  responsiblePerson && withinArea && harmfulConduct && interventionFailed
+
+theorem failedInterventionRequiresReporting (interventionFailed : Bool) :
+    requiresSanitationReport true true true interventionFailed = interventionFailed := by
+  cases interventionFailed <;> decide
+
+example : requiresSanitationReport true true true true = true := by decide
+example : requiresSanitationReport true false true true = false := by decide
+```
+
+</details>
+
+### [江苏省城市房地产交易管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176d13b783256f0)
+
+索引公布日 2020-11-27，施行日 2020-11-27。
+
+> 第二十条　房地产抵押，是指抵押人以其合法的房地产，以不转移占有的方式向抵押权人提供担保的行为。
+> 合法拥有的房地产、在建工程以及预购的商品房，可以设定抵押权。
+> 以在建工程、预购的商品房设定抵押权，所担保的债权仅限于建造该工程、购买该商品房的贷款。但已以自有资金付清该工程全部建造款、该商品房全部购房款的不在此限。
+
+[第 20 条 · 在建工程及预购商品房抵押的债权限缩 · 查看 Lean 形式化](江苏省城市房地产交易管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 在建工程及预购商品房抵押的债权限缩。在建工程或预购商品房所担保债权限于相应的建造或购买贷款，以自有资金付清全部价款时为例外。 -/
+inductive SpecialMortgageCollateral where
+  | constructionProject | presoldHome
+
+inductive MortgageDebtPurpose where
+  | buildThatProject | purchaseThatHome | other
+  deriving DecidableEq
+
+def satisfiesMortgageDebtLimit (collateral : SpecialMortgageCollateral)
+    (purpose : MortgageDebtPurpose) (fullyPaidWithOwnFunds : Bool) : Prop :=
+  fullyPaidWithOwnFunds = true ∨
+    purpose = match collateral with
+    | .constructionProject => .buildThatProject
+    | .presoldHome => .purchaseThatHome
+
+theorem unpaidProjectRequiresConstructionLoan (purpose : MortgageDebtPurpose) :
+    satisfiesMortgageDebtLimit .constructionProject purpose false ↔
+      purpose = .buildThatProject := by
+  simp [satisfiesMortgageDebtLimit]
+
+example : satisfiesMortgageDebtLimit .presoldHome .other true := by
+  unfold satisfiesMortgageDebtLimit
+  decide
+
+example : ¬ satisfiesMortgageDebtLimit .presoldHome .buildThatProject false := by
+  unfold satisfiesMortgageDebtLimit
+  decide
+```
+
+</details>
+
+> 第三十一条　公有住房和廉租房租金按照国家和省有关规定执行，其他房屋租金由租赁双方协商议定。
+> 以营利为目的，房屋所有权人将以划拨方式取得使用权的国有土地上建设的房屋出租的，应当按照国务院的规定将租金中所含土地收益上缴国家。
+
+[第 31 条 · 租金所含土地收益的上缴条件 · 查看 Lean 形式化](江苏省城市房地产交易管理条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 租金所含土地收益的上缴条件。房屋所有权人为营利出租建在以划拨方式取得使用权的国有土地上的房屋，应依规定将租金所含土地收益上缴国家。 -/
+def mustRemitRentLandProceeds (ownerLeasesHome forProfit stateOwnedLand
+    landUseAcquiredByAllocation : Bool) : Prop :=
+  ownerLeasesHome = true ∧ forProfit = true ∧ stateOwnedLand = true ∧
+    landUseAcquiredByAllocation = true
+
+theorem nonAllocatedLandDoesNotTriggerRemittance (ownerLeasesHome forProfit stateOwnedLand : Bool) :
+    ¬ mustRemitRentLandProceeds ownerLeasesHome forProfit stateOwnedLand false := by
+  simp [mustRemitRentLandProceeds]
+
+example : mustRemitRentLandProceeds true true true true := by
+  unfold mustRemitRentLandProceeds
+  decide
+
+example : ¬ mustRemitRentLandProceeds true false true true := by
+  unfold mustRemitRentLandProceeds
+  decide
+```
+
+</details>
+
+### [江苏省城市绿化管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3cd42890ace)
+
+索引公布日 2025-05-30，施行日 2025-05-30。
+
+> 第十四条　城市新建、扩建、改建工程项目和住宅区开发项目，需要绿化的，其基本建设投资中应当包括配套的绿化建设投资，并统一安排绿化工程施工，在不迟于主体工程建成后的第一个绿化季节完成绿化任务。
+
+[第 14 条 · 配套绿化投资和工期 · 查看 Lean 形式化](江苏省城市绿化管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 配套绿化投资和工期。新建、扩建、改建工程及住宅区开发项目需要绿化的，应在基本建设投资中包含配套绿化投资，统一安排施工，并至迟在主体工程建成后的第一个绿化季节完成。 -/
+def article14Compliance
+    (coveredProject needsGreening includesInvestment coordinated meetsDeadline : Bool) : Bool :=
+  !(coveredProject && needsGreening) || (includesInvestment && coordinated && meetsDeadline)
+
+theorem missing_investment_fails (coordinated meetsDeadline : Bool) :
+    article14Compliance true true false coordinated meetsDeadline = false := rfl
+
+example : article14Compliance true true true true true = true := by decide
+example : article14Compliance true true true true false = false := by decide
+example : article14Compliance true false false false false = true := by decide
+```
+
+</details>
+
+> 第十九条　在城市公共绿地内开设商业服务摊点的，必须持市场监督管理部门核发的营业执照，在公共绿地管理单位指定地点从事经营活动，并遵守公共绿地和市场监督管理的规定。
+
+[第 19 条 · 公共绿地商业服务摊点 · 查看 Lean 形式化](江苏省城市绿化管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共绿地商业服务摊点。持市场监督管理部门核发的营业执照，在公共绿地管理单位指定地点经营，并遵守公共绿地与市场监督管理规定。 -/
+def stallCompliance (licensed designatedSite followsGreenSpaceRules followsMarketRules : Bool) :
+    Bool :=
+  licensed && designatedSite && followsGreenSpaceRules && followsMarketRules
+
+theorem designated_site_required (designatedSite : Bool) :
+    stallCompliance true designatedSite true true = designatedSite := by
+  cases designatedSite <;> rfl
+
+example : stallCompliance true true true true = true := by decide
+example : stallCompliance true false true true = false := by decide
+example : stallCompliance true true true false = false := by decide
+```
+
+</details>
+
+### [江苏省基层卫生条例](https://flk.npc.gov.cn/detail?id=ff80818188c8adb8018928ed0c49496a)
+
+索引公布日 2023-05-31，施行日 2023-09-01。
+
+> 第四十五条　县级以上地方人民政府应当根据基层医疗卫生机构发展建设规划，对政府举办的基层医疗卫生机构的基本建设和设备购置等发展建设支出给予足额安排；按照规定落实基本公共卫生服务和基本药物制度财政投入政策，并建立与经济社会发展相适应的调节机制，保障符合规定的人员经费、离退休人员费用以及人员培训和招聘等费用。
+> 县级以上地方人民政府应当对基层医疗卫生机构承担的突发公共卫生事件处置任务，按照服务成本核定后给予补助。
+
+[第 45 条 · 政府举办的基层医疗卫生机构发展建设经费 · 查看 Lean 形式化](江苏省基层卫生条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府举办的基层医疗卫生机构发展建设经费。县级以上地方人民政府根据发展建设规划，对政府举办机构的基本建设和设备购置等发展建设支出给予足额安排。 -/
+def FullDevelopmentFundingRequired (countyLevelOrAbove governmentFounded developmentExpenditure : Bool) : Prop :=
+  countyLevelOrAbove = true ∧ governmentFounded = true ∧ developmentExpenditure = true
+
+theorem developmentFundingConditions {countyLevelOrAbove governmentFounded developmentExpenditure : Bool}
+    (h : FullDevelopmentFundingRequired countyLevelOrAbove governmentFounded developmentExpenditure) :
+    governmentFounded = true ∧ developmentExpenditure = true := h.2
+
+example : FullDevelopmentFundingRequired true true true := by
+  unfold FullDevelopmentFundingRequired
+  decide
+example : ¬ FullDevelopmentFundingRequired true false true := by
+  unfold FullDevelopmentFundingRequired
+  decide
+```
+
+</details>
+
+> 第五十一条　县（市、区）卫生健康部门应当建立健全基层医疗卫生机构绩效评估制度，组织对政府举办的基层医疗卫生机构服务质量、医疗技术、药品和医用设备使用等情况进行评估，评估结果依法向社会公开，并作为核定基层医疗卫生机构绩效工资总量、主要负责人绩效工资或者薪酬的重要依据。
+> 推行社区卫生服务中心和社区卫生服务站、乡镇卫生院和村卫生室的机构、业务、人员、药械、财务、绩效考核等一体化管理。
+
+[第 51 条 · 政府举办机构绩效评估结果的公开和工资核定用途 · 查看 Lean 形式化](江苏省基层卫生条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府举办机构绩效评估结果的公开和工资核定用途。县（市、区）卫生健康部门组织对政府举办机构的绩效评估，评估结果依法公开，并作为绩效工资总量及主要负责人绩效工资或者薪酬核定的重要依据。 -/
+def AssessmentResultHandled
+    (publishAccordingToLaw useForPayrollTotal useForPrincipalCompensation : Prop) : Prop :=
+  publishAccordingToLaw ∧ useForPayrollTotal ∧ useForPrincipalCompensation
+
+theorem assessmentResultsRequireDisclosureAndUse {publishAccordingToLaw useForPayrollTotal useForPrincipalCompensation : Prop}
+    (h : AssessmentResultHandled publishAccordingToLaw useForPayrollTotal useForPrincipalCompensation) :
+    publishAccordingToLaw ∧ useForPrincipalCompensation := ⟨h.1, h.2.2⟩
+
+example : AssessmentResultHandled True True True := by
+  unfold AssessmentResultHandled
+  decide
+example : ¬ AssessmentResultHandled True False True := by
+  unfold AssessmentResultHandled
+  decide
+```
+
+</details>
+
+### [江苏省基本农田保护条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612839ffa37969)
+
+索引公布日 2010-09-29。
+
+> 第四条　基本农田保护区内的土地，除法律规定属于国家所有即全民所有的以外，属于乡（镇）或村农民集体所有。农业生产经营组织和农田承包经营者有权在不违背国家有关法律、法规和本条例规定的前提下，自主经营并按规定获取收益，同时必须履行法定的义务，服从土地管理部门和农业有关行政主管部门的指导、监督和管理。
+
+[第 4 条 · 第四条第二句的经营与收益权益 · 查看 Lean 形式化](江苏省基本农田保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四条第二句的经营与收益权益。农业生产经营组织或农田承包经营者在遵守适用法律法规及本条例的前提下，有权自主经营并按规定获取收益。 -/
+def farmlandOperatingRights (agriculturalOrganization contractor complies : Bool) : Bool :=
+  (agriculturalOrganization || contractor) && complies
+
+theorem farmlandOperatingRights_iff (agriculturalOrganization contractor complies : Bool) :
+    farmlandOperatingRights agriculturalOrganization contractor complies = true ↔
+      (agriculturalOrganization = true ∨ contractor = true) ∧ complies = true := by
+  simp [farmlandOperatingRights]
+
+example : farmlandOperatingRights false true true = true := rfl
+example : farmlandOperatingRights true false false = false := rfl
+```
+
+</details>
+
+> 第七条　对基本农田建设、保护和管理作出显著贡献的单位和个人，由县级以上地方人民政府给予奖励和表彰。
+> 一切单位和个人都有保护基本农田的义务，对侵占、破坏基本农田以及其他违反本条例的行为有检举、控告的权利。
+
+[第 7 条 · 第七条第一款的奖励表彰 · 查看 Lean 形式化](江苏省基本农田保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第七条第一款的奖励表彰。县级以上地方人民政府对基本农田建设、保护和管理作出显著贡献的单位和个人给予奖励和表彰。 -/
+def farmlandCommendationEligible (unit individual significantFarmlandContribution : Bool) : Bool :=
+  (unit || individual) && significantFarmlandContribution
+
+theorem farmlandCommendationEligible_iff (unit individual significantFarmlandContribution : Bool) :
+    farmlandCommendationEligible unit individual significantFarmlandContribution = true ↔
+      (unit = true ∨ individual = true) ∧ significantFarmlandContribution = true := by
+  simp [farmlandCommendationEligible]
+
+example : farmlandCommendationEligible true false true = true := rfl
+example : farmlandCommendationEligible false true false = false := rfl
+```
+
+</details>
+
+### [江苏省大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bb2cad515db)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第七条　省人民政府对国家大气环境质量标准和大气污染物排放标准中未作规定的项目，可以制定地方标准；对国家大气环境质量标准和大气污染物排放标准中已作规定的项目，可以根据本省实际情况制定严于国家标准的地方标准。地方大气环境质量标准和地方大气污染物排放标准应当报国务院生态环境主管部门备案。
+
+[第 7 条 · 江苏省人民政府制定地方大气环境质量标准和大气污染物排放标准的条件及备案 · 查看 Lean 形式化](江苏省大气污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 江苏省人民政府制定地方大气环境质量标准和大气污染物排放标准的条件及备案。国家标准未规定的项目可制定地方标准；已有规定的项目须根据本省实际情况制定更严格的地方标准；地方标准须向国务院生态环境主管部门备案。 -/
+def LocalStandardComplies
+    (nationallyRegulated reflectsProvincialConditions stricter filed : Bool) : Prop :=
+  (nationallyRegulated = false ∨
+    (reflectsProvincialConditions = true ∧ stricter = true)) ∧ filed = true
+
+theorem nationallyRegulatedItemRequiresStricterLocalStandard
+    {nationallyRegulated reflectsProvincialConditions stricter filed : Bool}
+    (hNational : nationallyRegulated = true)
+    (h : LocalStandardComplies nationallyRegulated reflectsProvincialConditions stricter filed) :
+    stricter = true := by
+  rcases h.1 with hUnregulated | hLocal
+  · rw [hNational] at hUnregulated
+    contradiction
+  · exact hLocal.2
+
+example : LocalStandardComplies false false false true := by
+  unfold LocalStandardComplies
+  decide
+example : ¬ LocalStandardComplies true true false true := by
+  unfold LocalStandardComplies
+  decide
+```
+
+</details>
+
+> 第四十三条　设区的市、县（市）人民政府可以根据大气污染防治的需要和经济社会发展规划、城市规划，合理控制燃油机动车保有量，限制市区燃油摩托车的保有量。
+> 采取控制燃油机动车保有量的措施，应当公开征求公众的意见，经同级人民代表大会常务委员会审议，并在实施三十日以前向社会公告。
+
+[第 43 条 · 设区的市、县（市）人民政府实施燃油机动车保有量控制措施的程序 · 查看 Lean 形式化](江苏省大气污染防治条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设区的市、县（市）人民政府实施燃油机动车保有量控制措施的程序。采取控制措施须公开征求公众意见，经同级人大常委会审议，并至少提前三十日向社会公告。 -/
+def VehicleControlProcedureComplies
+    (publicConsulted standingCommitteeReviewed publiclyAnnounced : Bool)
+    (daysOfNotice : Nat) : Prop :=
+  publicConsulted = true ∧ standingCommitteeReviewed = true ∧
+    publiclyAnnounced = true ∧ 30 ≤ daysOfNotice
+
+theorem vehicleControlRequiresThirtyDayNotice
+    {publicConsulted standingCommitteeReviewed publiclyAnnounced : Bool} {daysOfNotice : Nat}
+    (h : VehicleControlProcedureComplies publicConsulted standingCommitteeReviewed
+      publiclyAnnounced daysOfNotice) : 30 ≤ daysOfNotice :=
+  h.2.2.2
+
+example : VehicleControlProcedureComplies true true true 30 := by
+  unfold VehicleControlProcedureComplies
+  decide
+example : ¬ VehicleControlProcedureComplies true true true 29 := by
+  unfold VehicleControlProcedureComplies
+  decide
+```
+
+</details>
+
+### [江苏省太湖水污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb03cd3b4dae)
+
+索引公布日 2021-09-29，施行日 2021-09-29。
+
+> 第九条　太湖流域的一切单位和个人，应当遵守本条例，并有权对污染和破坏水环境的行为进行检举、控告。
+> 在太湖流域水污染防治工作中作出显著成绩的单位和个人，由县级以上地方人民政府或者有关部门给予表彰和奖励。
+
+[第 9 条 · 显著贡献的表彰和奖励 · 查看 Lean 形式化](江苏省太湖水污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 显著贡献的表彰和奖励。单位和个人在太湖流域水污染防治工作中作出显著成绩，由县级以上地方人民政府或者有关部门给予表彰和奖励。 -/
+inductive AwardSubject where
+  | organization
+  | individual
+  | other
+
+def basinAwardEligible (subject : AwardSubject) (basinPrevention significant : Bool) : Bool :=
+  match subject with
+  | .organization | .individual => basinPrevention && significant
+  | .other => false
+
+theorem significantContributionQualifies (subject : AwardSubject) :
+    basinAwardEligible subject true true = (match subject with
+      | .organization | .individual => true
+      | .other => false) := by
+  cases subject <;> decide
+
+example : basinAwardEligible .individual true true = true := by decide
+example : basinAwardEligible .organization true false = false := by decide
+```
+
+</details>
+
+> 第十五条　省生态环境主管部门应当会同水利部门科学规划、合理设定太湖流域水环境质量监测点位（断面），制定水环境和污染监控系统建设计划，在日供水一万吨以上水厂所在的饮用水水源地、主要出入湖河道和市、县（市、区）行政交界断面，设立水质自动监控系统，定期组织水质状况监测、评价，并报告省人民政府，通报有关地方人民政府和省有关部门。自动监控系统所需的建设、运行、维护经费，列入各级部门预算。
+
+[第 15 条 · 自动监控系统经费的部门预算归属 · 查看 Lean 形式化](江苏省太湖水污染防治条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自动监控系统经费的部门预算归属。该系统所需的建设、运行和维护经费列入各级部门预算。 -/
+inductive SystemExpense where
+  | construction
+  | operation
+  | maintenance
+  | other
+
+def includeInDepartmentBudget (expense : SystemExpense) (requiredForSystem : Bool) : Bool :=
+  match expense with
+  | .construction | .operation | .maintenance => requiredForSystem
+  | .other => false
+
+theorem requiredOperatingCostsBudgeted :
+    includeInDepartmentBudget .operation true = true := by decide
+
+example : includeInDepartmentBudget .maintenance true = true := by decide
+example : includeInDepartmentBudget .construction false = false := by decide
+```
+
+</details>
+
+### [江苏省太湖风景名胜区条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c5f7d306c6)
+
+索引公布日 2007-03-30，施行日 2007-06-01。
+
+> 第十九条　在太湖风景名胜区内从事风景名胜区管理法律、行政法规禁止范围以外的建设活动，投资额在一千万元以上或者占地面积五千平方米以上的建设项目以及在核心景区建设的项目，经省管理机构审核后，依照有关法律、法规办理审批手续；其他建设项目经市、县管理机构审核后，依照有关法律、法规办理审批手续。市、县管理机构办理审核的建设项目应当报省管理机构备案。
+> 前款规定建设项目的具体标准，因情况变化需要调整的，由省人民政府决定。
+
+[第 19 条 · 太湖风景名胜区非禁止建设项目的审核分工 · 查看 Lean 形式化](江苏省太湖风景名胜区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 太湖风景名胜区非禁止建设项目的审核分工。现行条文列明投资、用地或核心景区任一触发省管理机构审核，否则由市、县审核并报省备案。 -/
+inductive TaihuConstructionRoute where
+  | outsideRule
+  | provincialReview
+  | localReviewAndProvincialFiling
+  deriving DecidableEq
+
+def taihuConstructionReview (insideScenicArea permitted coreArea : Bool)
+    (investmentYuan areaSquareMetres : Nat) : TaihuConstructionRoute :=
+  if insideScenicArea && permitted then
+    if coreArea || decide (10000000 ≤ investmentYuan) || decide (5000 ≤ areaSquareMetres) then
+      .provincialReview
+    else .localReviewAndProvincialFiling
+  else .outsideRule
+
+theorem core_project_requires_provincial_review (investmentYuan areaSquareMetres : Nat) :
+    taihuConstructionReview true true true investmentYuan areaSquareMetres = .provincialReview := by
+  simp [taihuConstructionReview]
+
+example : taihuConstructionReview true true false 10000000 4999 = .provincialReview := by decide
+example : taihuConstructionReview true true false 9999999 5000 = .provincialReview := by decide
+example : taihuConstructionReview true true false 9999999 4999 = .localReviewAndProvincialFiling := by decide
+example : taihuConstructionReview true false true 10000000 5000 = .outsideRule := by decide
+```
+
+</details>
+
+> 第二十七条　在太湖风景名胜区内，已建博物馆、保管所或者辟为参观游览场所的国有文物保护单位，不得作为企业资产经营。对涉及不可移动文物的工程项目，应当依据文物保护法律、法规办理审批手续。
+> 太湖风景名胜区内设立宗教活动场所，应当依照有关法律、法规办理审批手续。
+
+[第 27 条 · 太湖风景名胜区国有文物保护单位的企业资产经营 · 查看 Lean 形式化](江苏省太湖风景名胜区条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 太湖风景名胜区国有文物保护单位的企业资产经营。景区内已建博物馆、保管所或者已辟为参观游览场所的国有文物保护单位，禁止作为企业资产经营。 -/
+def prohibitedHeritageAssetOperation (insideScenicArea stateOwnedProtectedUnit museum
+    repository openForVisiting : Bool) : Bool :=
+  insideScenicArea && stateOwnedProtectedUnit && (museum || repository || openForVisiting)
+
+theorem museum_triggers_asset_operation_ban (repository openForVisiting : Bool) :
+    prohibitedHeritageAssetOperation true true true repository openForVisiting = true := by
+  simp [prohibitedHeritageAssetOperation]
+
+example : prohibitedHeritageAssetOperation true true false false true = true := by decide
+example : prohibitedHeritageAssetOperation true false false false true = false := by decide
+example : prohibitedHeritageAssetOperation true true false false false = false := by decide
+```
+
+</details>
+
+### [江苏省奖励和保护见义勇为人员条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167df32362d40a9)
+
+索引公布日 2018-11-23，施行日 2019-01-01。
+
+> 第二十一条　国家机关、企业事业单位、人民团体和其他社会组织按照规定可以对本系统、本单位的见义勇为人员给予除见义勇为称号以外的奖励。
+> 工会、共青团、妇联等人民团体可以根据见义勇为人员的事迹，授予“五一劳动奖章”“青年五四奖章”“三八红旗手”等称号。
+
+[第 21 条 · 系统或单位奖励 · 查看 Lean 形式化](江苏省奖励和保护见义勇为人员条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 系统或单位奖励。列明类型的单位依规定可奖励本系统或本单位人员，并排除见义勇为称号这一奖励类型 -/
+inductive OrganizationAward where
+  | braveryTitle | otherAward
+
+def organizationAwardPermitted (sameSystem sameUnit followsRules : Bool)
+    (award : OrganizationAward) : Bool :=
+  (sameSystem || sameUnit) && followsRules && (match award with
+    | .braveryTitle => false
+    | .otherAward => true)
+
+theorem own_organization_cannot_use_general_award_for_title
+    (sameSystem sameUnit followsRules : Bool) :
+    organizationAwardPermitted sameSystem sameUnit followsRules .braveryTitle = false := by
+  simp [organizationAwardPermitted]
+
+example : organizationAwardPermitted false true true .otherAward = true := rfl
+example : organizationAwardPermitted false false true .otherAward = false := rfl
+```
+
+</details>
+
+> 第三十五条　住房城乡建设部门应当按照有关规定帮助符合住房保障条件的见义勇为人员家庭解决住房困难，对符合住房保障条件的见义勇为人员家庭，优先配租、配售保障性住房；对见义勇为人员家庭符合城市棚户区、农村危房改造条件的，优先安置、安排。
+
+[第 35 条 · 家庭住房保障 · 查看 Lean 形式化](江苏省奖励和保护见义勇为人员条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 家庭住房保障。符合住房保障条件的家庭优先配租或配售，符合城市棚户区或农村危房改造条件的家庭优先安置或安排 -/
+inductive HousingPriority where
+  | allocation | renovation
+
+def receivesHousingPriority (recognizedFamily housingEligible urbanEligible ruralEligible : Bool) :
+    HousingPriority → Bool
+  | .allocation => recognizedFamily && housingEligible
+  | .renovation => recognizedFamily && (urbanEligible || ruralEligible)
+
+theorem rural_renovation_qualifies_for_priority (housingEligible urbanEligible : Bool) :
+    receivesHousingPriority true housingEligible urbanEligible true .renovation = true := by
+  simp [receivesHousingPriority]
+
+example : receivesHousingPriority true true false false .allocation = true := rfl
+example : receivesHousingPriority true true false false .renovation = false := rfl
+```
+
+</details>
+
+### [江苏省妇女权益保障条例](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f36ecf976597)
+
+索引公布日 2025-07-30，施行日 2025-10-01。
+
+> 第二十九条　教育、人力资源社会保障等有关部门和学校、用人单位应当执行国家有关规定，保障妇女在入学、升学、授予学位、派出留学、就业指导和服务等方面享有与男子平等的权利。
+> 学校在录取学生时，除国家规定的特殊专业外，不得以性别为由拒绝录取女性或者提高对女性的录取标准。
+
+[第 29 条 · 学校录取中的性别限制 · 查看 Lean 形式化](江苏省妇女权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校录取中的性别限制。除国家规定的特殊专业外，学校不得以性别为由拒绝录取女性或者提高录取标准。 -/
+def prohibitedAdmissionTreatment (nationalSpecialMajor sexBased refusal higherStandard : Bool) :
+    Bool :=
+  !nationalSpecialMajor && sexBased && (refusal || higherStandard)
+
+theorem sexBasedHigherStandardProhibited (refusal : Bool) :
+    prohibitedAdmissionTreatment false true refusal true = true := by
+  cases refusal <;> decide
+
+example : prohibitedAdmissionTreatment false true true false = true := by decide
+example : prohibitedAdmissionTreatment true true true false = false := by decide
+```
+
+</details>
+
+> 第四十四条　农村集体经济组织章程、村民自治章程、村规民约，农村集体经济组织成员大会、成员代表大会、村民委员会、村民会议、村民代表会议的决定以及其他涉及村民利益事项的决定，不得以妇女未婚、结婚、离婚、丧偶、户无男性等为由，侵害妇女在农村集体经济组织中的各项权益。
+> 农村集体经济组织不得因妇女离婚、丧偶，取消其农村集体经济组织成员身份。妇女结婚，未取得其他农村集体经济组织成员身份的，原农村集体经济组织不得取消其成员身份。
+
+[第 44 条 · 农村集体经济组织成员身份 · 查看 Lean 形式化](江苏省妇女权益保障条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村集体经济组织成员身份。对以离婚或丧偶为由取消成员身份，以及以结婚为由取消尚未取得其他组织成员身份的妇女成员身份，规定禁止。 -/
+inductive MembershipCancellationGround where
+  | divorce | widowhood | marriage | other
+
+def cancellationProhibitedOnGround (ground : MembershipCancellationGround)
+    (otherMembership : Bool) : Bool :=
+  match ground with
+  | .divorce | .widowhood => true
+  | .marriage => !otherMembership
+  | .other => false
+
+theorem marriageWithoutOtherMembershipProtected :
+    cancellationProhibitedOnGround .marriage false = true := by
+  rfl
+
+example : cancellationProhibitedOnGround .widowhood true = true := by decide
+example : cancellationProhibitedOnGround .marriage true = false := by decide
+```
+
+</details>
+
+### [江苏省学生体质健康促进条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b720953e2465a)
+
+索引公布日 2025-11-27，施行日 2025-11-27。
+
+> 第十条　学校应当根据国家和省有关规定，将体育课和课外体育活动列入学校的教学计划，不得削减或者挤占体育课时。
+> 体育课和课外体育活动应当加强学生身体素质和体能练习，并以室外活动为主。
+
+[第 10 条 · 学校体育教学计划和课时 · 查看 Lean 形式化](江苏省学生体质健康促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校体育教学计划和课时。学校须将体育课及课外体育活动纳入教学计划，且不得削减或挤占体育课时。 -/
+def followsPlanAndHoursRule (classesPlanned extracurricularPlanned reducedHours displacedHours : Bool) : Bool :=
+  classesPlanned && extracurricularPlanned && !reducedHours && !displacedHours
+
+theorem plannedClassesStillProtected (reduced : Bool) :
+    followsPlanAndHoursRule true true reduced true = false := by
+  simp [followsPlanAndHoursRule]
+
+example : followsPlanAndHoursRule true true false false = true := by decide
+example : followsPlanAndHoursRule true false false false = false := by decide
+example : followsPlanAndHoursRule true true true false = false := by decide
+```
+
+</details>
+
+> 第三十七条　共青团、妇联、工会应当协助政府及其有关部门做好学生体质健康促进工作。
+> 青少年活动中心、少年宫、妇女儿童中心等机构，应当把开展青少年体育活动作为重要内容。
+
+[第 37 条 · 群团组织协助及活动机构职责 · 查看 Lean 形式化](江苏省学生体质健康促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 群团组织协助及活动机构职责。共青团、妇联、工会承担协助职责，青少年活动中心、少年宫、妇女儿童中心等机构应将青少年体育活动作为重要内容。 -/
+def meetsParticipationDuties (massOrganization activityInstitution assists prioritizesSports : Bool) : Bool :=
+  (!massOrganization || assists) && (!activityInstitution || prioritizesSports)
+
+theorem bothRolesRequireBothDuties (assists prioritizes : Bool) :
+    meetsParticipationDuties true true assists prioritizes = (assists && prioritizes) := by
+  simp [meetsParticipationDuties]
+
+example : meetsParticipationDuties false true false true = true := by decide
+example : meetsParticipationDuties false true true false = false := by decide
+example : meetsParticipationDuties true false false true = false := by decide
+```
+
+</details>
+
+### [江苏省安全生产条例](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bb03311b48a8)
+
+索引公布日 2023-03-30，施行日 2023-07-01。
+
+> 第九条　工会依法对安全生产工作进行监督，参与生产安全事故调查，提出保障安全生产的建议，维护职工在安全生产方面的合法权益。
+> 生产经营单位的工会依法组织职工参加本单位安全生产工作的民主管理和民主监督，生产经营单位制定或者修改安全生产规章制度、作出有关安全生产的决定，应当听取工会的意见。未组建工会的生产经营单位，由职工和其他从业人员的代表参与本单位安全生产工作的民主管理和民主监督。
+
+[第 9 条 · 工会意见与职工参与 · 查看 Lean 形式化](江苏省安全生产条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工会意见与职工参与。制定、修改相关规章制度或者作出相关决定时应听取工会意见。未组建工会时，由职工和其他从业人员的代表参与民主管理和民主监督。 -/
+def mustHearUnion (hasUnion makesRule revisesRule makesDecision : Bool) : Bool :=
+  hasUnion && (makesRule || revisesRule || makesDecision)
+
+def representativesParticipate (hasUnion : Bool) : Bool :=
+  !hasUnion
+
+theorem unionOpinionTriggers (hasUnion makesRule revisesRule makesDecision : Bool) :
+    mustHearUnion hasUnion makesRule revisesRule makesDecision = true ↔
+      hasUnion = true ∧ (makesRule = true ∨ revisesRule = true ∨ makesDecision = true) := by
+  cases hasUnion <;> cases makesRule <;> cases revisesRule <;> cases makesDecision <;> decide
+
+example : mustHearUnion true false true false = true := by decide
+example : mustHearUnion false true false false = false ∧ representativesParticipate false = true := by decide
+```
+
+</details>
+
+> 第五十八条　人民检察院在履行职责中发现负有安全生产监督管理职责的部门违法行使职权或者未依法履行职责，致使国家利益或者社会公共利益受到侵害的，应当提出检察建议，督促其依法履行职责；拒不履行职责的，人民检察院依法向人民法院提起行政公益诉讼。
+
+[第 58 条 · 检察建议与行政公益诉讼 · 查看 Lean 形式化](江苏省安全生产条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 检察建议与行政公益诉讼。履职中发现监管部门违法行权或未依法履职并致规定利益受损时应提出检察建议；拒不履职的，依法提起行政公益诉讼。 -/
+def recommendationRequired (foundInDuties unlawfulExercise failureToPerform injuryFromConduct : Bool) : Bool :=
+  foundInDuties && (unlawfulExercise || failureToPerform) && injuryFromConduct
+
+def publicInterestSuitRequired
+    (foundInDuties unlawfulExercise failureToPerform injuryFromConduct refusesAfterRecommendation : Bool) : Bool :=
+  recommendationRequired foundInDuties unlawfulExercise failureToPerform injuryFromConduct &&
+    refusesAfterRecommendation
+
+theorem publicInterestSuitRequiresRefusal
+    (foundInDuties unlawfulExercise failureToPerform injuryFromConduct refusesAfterRecommendation : Bool) :
+    publicInterestSuitRequired foundInDuties unlawfulExercise failureToPerform injuryFromConduct refusesAfterRecommendation = true ↔
+      recommendationRequired foundInDuties unlawfulExercise failureToPerform injuryFromConduct = true ∧
+        refusesAfterRecommendation = true := by
+  unfold publicInterestSuitRequired
+  simp
+
+example : publicInterestSuitRequired true false true true true = true := by decide
+example : recommendationRequired true true false true = true ∧
+    publicInterestSuitRequired true true false true false = false := by decide
+```
+
+</details>
+
+### [江苏省宗教事务条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101705b2e196f6796)
+
+索引公布日 2019-11-29，施行日 2020-03-01。
+
+> 第二十五条　风景名胜区等旅游景区内有宗教活动场所的，景区管理机构或者经营者应当为宗教活动场所开展正常宗教活动提供便利条件，并按照国家有关规定对下列人员免收门票：
+> （一）该宗教活动场所的宗教教职人员和工作人员；
+> （二）信仰该宗教活动场所所属宗教的非本场所宗教教职人员；
+> （三）信仰该宗教活动场所所属宗教，举行过入教仪式并持有效证件的信教公民。
+
+[第 25 条 · 内设宗教活动场所的旅游景区门票 · 查看 Lean 形式化](江苏省宗教事务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 内设宗教活动场所的旅游景区门票。按国家有关规定，免票人员包括本场所教职人员和工作人员、信仰相同宗教的非本场所教职人员，以及信仰相同宗教且举行过入教仪式并持有效证件的信教公民。 -/
+def exemptFromAdmission (scenicSiteHasVenue ownClergy ownStaff : Bool)
+    (sameFaith outsideClergy believingCitizen initiated validDocument : Bool) : Bool :=
+  scenicSiteHasVenue &&
+    (ownClergy || ownStaff ||
+      (sameFaith && (outsideClergy || (believingCitizen && initiated && validDocument))))
+
+theorem admission_third_category_requires_document :
+    exemptFromAdmission true false false true false true true false = false := rfl
+
+example : exemptFromAdmission true false true false false false false false = true := rfl
+example : exemptFromAdmission true false false true true false false false = true := rfl
+example : exemptFromAdmission true false false true false true true true = true := rfl
+example : exemptFromAdmission true false false true false true false true = false := rfl
+```
+
+</details>
+
+> 第四十五条　宗教团体、宗教院校、宗教活动场所应当按照银行结算账户管理规定，向银行业金融机构申请开立单位银行结算账户。各项收入应当存入本单位银行结算账户，禁止存入其他组织和个人的账户。
+> 经批准筹备设立、尚未登记的宗教活动场所，可以向银行业金融机构申请开立临时存款账户。
+
+[第 45 条 · 宗教活动场所申请临时存款账户 · 查看 Lean 形式化](江苏省宗教事务条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宗教活动场所申请临时存款账户。经批准筹备设立而尚未登记的宗教活动场所，可以向银行业金融机构申请开立临时存款账户。 -/
+def mayApplyForTemporaryAccount (religiousVenue approvedPreparation registered : Bool) :
+    Bool :=
+  religiousVenue && approvedPreparation && !registered
+
+theorem registered_venue_outside_temporary_account_rule (venue approved : Bool) :
+    mayApplyForTemporaryAccount venue approved true = false := by
+  cases venue <;> cases approved <;> rfl
+
+example : mayApplyForTemporaryAccount true true false = true := rfl
+example : mayApplyForTemporaryAccount true false false = false := rfl
+example : mayApplyForTemporaryAccount true true true = false := rfl
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国义务教育法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaeb73d570bc)
+
+索引公布日 2019-03-29，施行日 2019-05-01。
+
+> 第十一条　流动人口的适龄子女在居住地接受义务教育的，由其父母或者其他监护人按照居住地县级教育行政部门的规定申请就读，居住地县级教育行政部门应当统筹解决。
+> 前款所称流动人口，是指离开户籍所在地的县 (市、区)，以工作、生活为目的的人员，不包括在设区的市的行政区域内区与区之间异地居住的人员。
+
+[第 11 条 · 流动人口适龄子女在居住地申请义务教育 · 查看 Lean 形式化](江苏省实施《中华人民共和国义务教育法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 流动人口适龄子女在居住地申请义务教育。判断是否离开户籍地县级行政区域，是否以工作或生活为目的，并排除同一设区市内区与区之间的异地居住。申请由监护人按居住地规定提出。 -/
+def residenceCoordinationRequired
+    (leftHomeCounty workOrLiving sameCityInterdistrict schoolAge guardianAppliedInOrder : Bool) : Bool :=
+  leftHomeCounty && workOrLiving && !sameCityInterdistrict && schoolAge &&
+    guardianAppliedInOrder
+
+theorem within_city_district_move_excluded
+    (leftHomeCounty workOrLiving schoolAge guardianAppliedInOrder : Bool) :
+    residenceCoordinationRequired leftHomeCounty workOrLiving true schoolAge
+      guardianAppliedInOrder = false := by
+  simp [residenceCoordinationRequired]
+
+example : residenceCoordinationRequired true true false true true = true := rfl
+example : residenceCoordinationRequired true true true true true = false := rfl
+```
+
+</details>
+
+> 第四十一条　省人民政府制定不低于国家标准的学生人均公用经费基准定额标准和校舍维修改造经费基准定额标准。学生人均公用经费和校舍维修改造经费定额，由设区的市、县（市、区）人民政府财政部门会同同级教育行政部门根据国家和省规定的标准确定。
+> 特殊教育学校（班）的学生人均公用经费标准应当高于普通学校学生人均公用经费标准。
+
+[第 41 条 · 省级经费基准及特殊教育公用经费标准 · 查看 Lean 形式化](江苏省实施《中华人民共和国义务教育法》办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省级经费基准及特殊教育公用经费标准。两项省级基准均不得低于相应国家标准，特殊教育学校或班的人均公用经费标准须严格高于普通学校。 -/
+def fundingStandardsMeetArticle (nationalStudent provincialStudent nationalBuilding
+    provincialBuilding regularStudent specialStudent : Nat) : Bool :=
+  decide (nationalStudent ≤ provincialStudent) &&
+    decide (nationalBuilding ≤ provincialBuilding) && decide (regularStudent < specialStudent)
+
+theorem equal_special_and_regular_standards_insufficient
+    (nationalStudent provincialStudent nationalBuilding provincialBuilding regularStudent : Nat) :
+    fundingStandardsMeetArticle nationalStudent provincialStudent nationalBuilding
+      provincialBuilding regularStudent regularStudent = false := by
+  simp [fundingStandardsMeetArticle]
+
+example : fundingStandardsMeetArticle 10 10 20 20 10 11 = true := rfl
+example : fundingStandardsMeetArticle 10 10 20 20 10 10 = false := rfl
+example : fundingStandardsMeetArticle 10 10 20 19 10 11 = false := rfl
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国人民防空法》办法](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3ca799d3ba4)
+
+索引公布日 2025-05-30，施行日 2025-05-30。
+
+> 第二十九条　人民防空经费是进行人民防空战备建设的专项经费，由国家和社会共同负担，人防主管部门统筹管理，接受上级政府人防主管部门和同级审计、财政、市场监督管理等部门的监督。
+> 县级以上地方人民政府负担的人民防空建设经费，应当列入同级财政预算，主要用于指挥工程、通信设施建设与管理和重大演习保障等。
+> 社会负担的人民防空经费包括：
+> （一）结合城市新建民用建筑修建防空地下室的经费或者易地建设费；
+> （二）维护本单位人民防空工程的经费；
+> （三）国家和省人民政府规定应当由社会负担的其他人民防空经费。
+
+[第 29 条 · 地方政府负担的经费列入财政预算 · 查看 Lean 形式化](江苏省实施《中华人民共和国人民防空法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方政府负担的经费列入财政预算。仅建模县级以上地方政府所负担份额的预算归属 -/
+inductive LocalBudgetLevel where
+  | township | county | municipal | provincial
+
+def sameLevelBudgetDue (level : LocalBudgetLevel) (fundedByLocalGovernment : Bool) : Bool :=
+  match level with
+  | .township => false
+  | .county | .municipal | .provincial => fundedByLocalGovernment
+
+theorem local_share_budget (funded : Bool) :
+    sameLevelBudgetDue .county funded = funded ∧
+    sameLevelBudgetDue .municipal funded = funded ∧
+    sameLevelBudgetDue .provincial funded = funded := by
+  cases funded <;> decide
+
+example : sameLevelBudgetDue .county true = true := by decide
+example : sameLevelBudgetDue .county false = false := by decide
+example : sameLevelBudgetDue .township true = false := by decide
+```
+
+</details>
+
+> 第三十一条　人防主管部门负责人民防空国有资产的专业管理，接受上级人防部门的监督。其中经同级人民政府授权，用于经营的人民防空国有资产还应当接受同级国有资产管理机构的监督。
+
+[第 31 条 · 经营性国有资产的追加监督 · 查看 Lean 形式化](江苏省实施《中华人民共和国人民防空法》办法.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营性国有资产的追加监督。对经同级政府授权且用于经营的资产叠加同级国资管理机构监督 -/
+inductive AssetSupervisor where
+  | higherCompetentDepartment | peerStateAssetAgency
+
+def assetOversight (peerGovernmentAuthorized usedForBusiness : Bool) : AssetSupervisor → Bool
+  | .higherCompetentDepartment => true
+  | .peerStateAssetAgency => peerGovernmentAuthorized && usedForBusiness
+
+theorem asset_oversight_requirements (authorized business : Bool) :
+    assetOversight authorized business .higherCompetentDepartment = true ∧
+    (assetOversight authorized business .peerStateAssetAgency = true ↔
+      authorized = true ∧ business = true) := by
+  cases authorized <;> cases business <;> decide
+
+example : assetOversight true true .peerStateAssetAgency = true := by decide
+example : assetOversight false true .peerStateAssetAgency = false := by decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国传染病防治法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612835fe0475e3)
+
+索引公布日 1997-07-31。
+
+> 第三十六条　传染病管理监督员、传染病管理检查员因工作调动或者其他原因停聘、解聘，其有关证件必须交回原发证机关，有关传染病防治监督管理材料、档案全部交回所在单位或者移交接任者。
+
+[第 36 条 · 停聘或解聘后的证件交回和档案移交 · 查看 Lean 形式化](江苏省实施《中华人民共和国传染病防治法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 停聘或解聘后的证件交回和档案移交。以是否停聘、解聘为触发条件。证件须交回原发证机关，材料档案须全部交回所在单位或者移交接任者。 -/
+def separationHandoverComplies (appointmentSuspended appointmentEnded
+    credentialReturnedToIssuer allFilesReturnedToUnit allFilesHandedToSuccessor : Bool) : Bool :=
+  !(appointmentSuspended || appointmentEnded) ||
+    (credentialReturnedToIssuer && (allFilesReturnedToUnit || allFilesHandedToSuccessor))
+
+theorem separationRequiresCredentialReturn (returnedToUnit handedToSuccessor : Bool) :
+    separationHandoverComplies true false false returnedToUnit handedToSuccessor = false := by
+  rfl
+
+example : separationHandoverComplies false true true false true = true := by decide
+example : separationHandoverComplies true false true false false = false := by decide
+```
+
+</details>
+
+> 第四十二条　经营、销售境外旧服装的，由县级以上政府工商行政管理部门没收旧服装和违法所得，可并处旧服装等值百分之二十的罚款，责令停业整顿或者吊销营业执照。没收的旧服装应当集中销毁。
+
+[第 42 条 · 经营或销售境外旧服装所涉拟并处罚款金额 · 查看 Lean 形式化](江苏省实施《中华人民共和国传染病防治法》办法.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营或销售境外旧服装所涉拟并处罚款金额。以旧服装总价值为计价基础，拟并处罚款时金额为该价值的百分之二十。使用非负有理数的自然数分子表示金额，分母固定为五。 -/
+def matchesAdditionalFine (operates sells : Bool) (clothingValue fineFifths : Nat) : Prop :=
+  (operates = true ∨ sells = true) ∧ fineFifths = clothingValue
+
+theorem additionalFineIsOneFifthOfValue (operates sells : Bool)
+    (clothingValue fineFifths : Nat)
+    (eligibility : matchesAdditionalFine operates sells clothingValue fineFifths) :
+    fineFifths = clothingValue :=
+  eligibility.2
+
+example : matchesAdditionalFine false true 103 103 := by
+  unfold matchesAdditionalFine
+  decide
+example : ¬ matchesAdditionalFine true false 103 100 := by
+  unfold matchesAdditionalFine
+  decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c93fb9d090f19)
+
+索引公布日 2026-01-20，施行日 2026-01-20。
+
+> 第九条　代表按照人民代表大会会议日程，参加大会全体会议、代表团全体会议、小组会议，审议列入会议议程的各项议案、报告和其他议题。
+> 代表可以被推选或者受邀请列席主席团会议、专门委员会会议，发表意见。
+> 代表要求在大会全体会议上发言的，应当在会前向大会秘书处报名，由大会执行主席安排发言。在大会全体会议上临时要求发言的，经大会执行主席同意始得发言。
+> 代表应当围绕会议议题发表意见，遵守议事规则。
+
+[第 9 条 · 大会全体会议发言程序 · 查看 Lean 形式化](江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 大会全体会议发言程序。会前提出发言要求的须向大会秘书处报名并由执行主席安排，会上临时提出的须经执行主席同意。 -/
+def PlenarySpeakingProcedure
+    (registeredBeforeMeeting chairScheduled requestedDuringMeeting chairConsented : Prop) : Prop :=
+  (registeredBeforeMeeting ∧ chairScheduled) ∨ (requestedDuringMeeting ∧ chairConsented)
+
+theorem withoutConsentNeedsAdvanceRegistration
+    {registeredBeforeMeeting chairScheduled requestedDuringMeeting chairConsented : Prop}
+    (h : PlenarySpeakingProcedure registeredBeforeMeeting chairScheduled requestedDuringMeeting chairConsented)
+    (noConsent : ¬ chairConsented) : registeredBeforeMeeting ∧ chairScheduled :=
+  h.resolve_right (fun temporary => noConsent temporary.2)
+
+example : PlenarySpeakingProcedure False False True True := by
+  unfold PlenarySpeakingProcedure
+  decide
+
+example : ¬ PlenarySpeakingProcedure True False True False := by
+  unfold PlenarySpeakingProcedure
+  decide
+```
+
+</details>
+
+> 第二十五条　省、设区的市人民代表大会代表开展闭会期间的活动，一般在原选举单位的行政区域内进行；根据履职需要和本级人民代表大会常务委员会的安排，也可以在本行政区域内跨原选举单位进行视察、开展专题调研活动。
+
+[第 25 条 · 省和设区的市人大代表跨原选举单位活动 · 查看 Lean 形式化](江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省和设区的市人大代表跨原选举单位活动。闭会期间跨原选举单位进行视察或专题调研须有履职需要、本级常委会安排，并在本行政区域内进行。 -/
+def CrossElectoralUnitActivity
+    (insideJurisdiction dutyNeed arranged inspection targetedResearch : Prop) : Prop :=
+  insideJurisdiction ∧ dutyNeed ∧ arranged ∧ (inspection ∨ targetedResearch)
+
+theorem crossElectoralUnitNeedsDutyAndArrangement
+    {insideJurisdiction dutyNeed arranged inspection targetedResearch : Prop}
+    (h : CrossElectoralUnitActivity insideJurisdiction dutyNeed arranged inspection targetedResearch) :
+    dutyNeed ∧ arranged :=
+  ⟨h.2.1, h.2.2.1⟩
+
+example : CrossElectoralUnitActivity True True True False True := by
+  unfold CrossElectoralUnitActivity
+  decide
+
+example : ¬ CrossElectoralUnitActivity True True False True False := by
+  unfold CrossElectoralUnitActivity
+  decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国农业技术推广法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818233258ca)
+
+索引公布日 2017-01-18，施行日 2017-05-01。
+
+> 第十三条　地方各级国家农业技术推广机构的专业技术人员应当具有相应的专业技术水平，符合岗位职责要求。
+> 除国家另有规定外，地方各级国家农业技术推广机构新聘用人员应当面向社会公开招聘。招聘的专业技术人员应当具有有关专业大专以上学历。
+
+[第 13 条 · 推广机构公开招聘及学历条件 · 查看 Lean 形式化](江苏省实施《中华人民共和国农业技术推广法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 推广机构公开招聘及学历条件。地方各级国家农业技术推广机构新聘人员，除国家另有规定外应公开招聘；招聘的专业技术人员须具有有关专业大专以上学历。 -/
+def recruitmentRequirementsMet
+    (nationalException publicRecruitment professionalRole relevantCollegeDegree : Bool) : Bool :=
+  (nationalException || publicRecruitment) && (!professionalRole || relevantCollegeDegree)
+
+theorem recruitmentExceptionRetainsEducation (publicRecruitment relevantCollegeDegree : Bool) :
+    recruitmentRequirementsMet true publicRecruitment true relevantCollegeDegree =
+      relevantCollegeDegree := rfl
+
+example : recruitmentRequirementsMet false true true true = true := rfl
+example : recruitmentRequirementsMet false false true true = false := rfl
+example : recruitmentRequirementsMet true false true false = false := rfl
+```
+
+</details>
+
+> 第二十九条　地方各级人民政府应当按照下列途径筹集农业技术推广专项资金，实行专款专用：
+> （一）财政拨款；
+> （二）农业发展基金中提取一定比例的资金；
+> （三）各类组织提供的贷款、捐赠等。
+> 省级财政对重大农业技术推广给予补助。
+
+[第 29 条 · 专项资金筹集渠道与专款专用 · 查看 Lean 形式化](江苏省实施《中华人民共和国农业技术推广法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项资金筹集渠道与专款专用。财政拨款、农业发展基金按比例提取、各类组织贷款或捐赠等为列明的筹资途径，资金实行专款专用。 -/
+inductive FundingChannel where
+  | budgetAppropriation
+  | agriculturalFundShare
+  | organizationalFinancing
+  | other
+
+def listedChannelWithDedicatedUse (channel : FundingChannel) (dedicatedUse : Bool) : Bool :=
+  match channel with
+  | .budgetAppropriation | .agriculturalFundShare | .organizationalFinancing => dedicatedUse
+  | .other => false
+
+theorem diversionFailsDedicatedUse (channel : FundingChannel) :
+    listedChannelWithDedicatedUse channel false = false := by
+  cases channel <;> rfl
+
+example : listedChannelWithDedicatedUse .budgetAppropriation true = true := rfl
+example : listedChannelWithDedicatedUse .agriculturalFundShare false = false := rfl
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国反不正当竞争法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128432296029b)
+
+索引公布日 2012-01-12。
+
+> 第六条　经营者不得擅自使用他人的企业名称或者姓名以及代表他人的企业名称或者姓名的文字、图形、代号，引人误认为是他人的商品。
+
+[第 6 条 · 经营者擅用他人名称、姓名或其标识 · 查看 Lean 形式化](江苏省实施《中华人民共和国反不正当竞争法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营者擅用他人名称、姓名或其标识。禁止擅用他人企业名称或姓名及其代表性文字、图形或代号，引人误认商品来源。 -/
+def ProhibitedIdentifierUse
+    (operator usedOthersNameOrIdentifier authorized misidentifiedGoods : Bool) : Prop :=
+  operator = true ∧ usedOthersNameOrIdentifier = true ∧
+    authorized = false ∧ misidentifiedGoods = true
+
+theorem authorizedIdentifierUse (operator used misidentified : Bool) :
+    ¬ ProhibitedIdentifierUse operator used true misidentified := by
+  simp [ProhibitedIdentifierUse]
+
+example : ProhibitedIdentifierUse true true false true := by
+  simp [ProhibitedIdentifierUse]
+
+example : ¬ ProhibitedIdentifierUse true true false false := by
+  simp [ProhibitedIdentifierUse]
+```
+
+</details>
+
+> 第十三条　经营者不得片面就商品的质量、性能、价格、交易条件等与其他经营者的同类商品作对比宣传，以损害竞争对手的商业信誉、商品声誉。
+
+[第 13 条 · 同类商品的片面对比宣传 · 查看 Lean 形式化](江苏省实施《中华人民共和国反不正当竞争法》办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同类商品的片面对比宣传。经营者不得通过片面对比宣传损害竞争对手的商业信誉或商品声誉。 -/
+def ProhibitedComparison
+    (operator comparedSameKindInAdvertising oneSided
+      businessReputationHarmed productReputationHarmed : Bool) : Prop :=
+  operator = true ∧ comparedSameKindInAdvertising = true ∧ oneSided = true ∧
+    (businessReputationHarmed = true ∨ productReputationHarmed = true)
+
+theorem oneSidedComparisonHarm_iff (businessHarm productHarm : Bool) :
+    ProhibitedComparison true true true businessHarm productHarm ↔
+      (businessHarm || productHarm) = true := by
+  cases businessHarm <;> cases productHarm <;> simp [ProhibitedComparison]
+
+example : ProhibitedComparison true true true false true := by
+  simp [ProhibitedComparison]
+
+example : ¬ ProhibitedComparison true true false true true := by
+  simp [ProhibitedComparison]
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国国家通用语言文字法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c83baf091d)
+
+索引公布日 2006-01-12，施行日 2006-03-01。
+
+> 第十二条　提倡公共服务行业从业人员使用普通话。其中以普通话为工作语言的直接面向公众服务的从事播音、解说、话务、导游等特定工作的人员应当达到普通话二级水平。
+> 国家行业主管部门对有关公共服务行业从业人员普通话等级标准有规定的，从其规定。
+
+[第 12 条 · 第十二条第二、三句 · 查看 Lean 形式化](江苏省实施《中华人民共和国国家通用语言文字法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十二条第二、三句。以普通话为工作语言、直接面向公众服务并从事条文所列等特定工作的公共服务人员应达到二级。国家行业主管部门有等级标准时，适用其规定 -/
+inductive PutonghuaStandard where
+  | levelTwo
+  | nationalIndustryStandard
+  deriving DecidableEq
+
+def requiredPublicServicePutonghuaStandard (publicServiceEmployee putonghuaWorkingLanguage
+    servesPublicDirectly specifiedWork nationalStandardApplies : Bool) :
+    Option PutonghuaStandard :=
+  if publicServiceEmployee && nationalStandardApplies then some .nationalIndustryStandard
+  else if publicServiceEmployee && putonghuaWorkingLanguage && servesPublicDirectly && specifiedWork
+    then some .levelTwo
+  else none
+
+theorem nationalIndustryStandardTakesPrecedence (workLang servesPublic specifiedWork : Bool) :
+    requiredPublicServicePutonghuaStandard true workLang servesPublic specifiedWork true =
+      some .nationalIndustryStandard := rfl
+
+example : requiredPublicServicePutonghuaStandard true true true true false =
+    some .levelTwo := by decide
+example : requiredPublicServicePutonghuaStandard true true false true false = none := by decide
+```
+
+</details>
+
+> 第二十二条　县级以上地方语言文字工作部门和其他有关部门及其工作人员滥用职权或者不履行监督管理职责的，由所在单位或者上级主管部门对直接负责的主管人员和其他直接责任人员给予行政处分。
+
+[第 22 条 · 第二十二条 · 查看 Lean 形式化](江苏省实施《中华人民共和国国家通用语言文字法》办法.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十二条。县级以上地方语言文字工作部门或其他有关部门及其工作人员滥用职权或不履行监督管理职责时，所在单位或上级主管部门对直接负责的主管人员和其他直接责任人员给予行政处分 -/
+def mustImposeLanguageAdministrationDiscipline (coveredDepartmentOrStaff abuseOfPower
+    failureToSupervise directlyResponsible : Bool) : Bool :=
+  coveredDepartmentOrStaff && (abuseOfPower || failureToSupervise) && directlyResponsible
+
+theorem disciplineTriggeredByFailureToSupervise (abuseOfPower : Bool) :
+    mustImposeLanguageAdministrationDiscipline true abuseOfPower true true = true := by
+  cases abuseOfPower <;> decide
+
+example : mustImposeLanguageAdministrationDiscipline true true false true = true := by decide
+example : mustImposeLanguageAdministrationDiscipline true true true false = false := by decide
+example : mustImposeLanguageAdministrationDiscipline true false false true = false := by decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国工会法》办法](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3c9d09c0a94)
+
+索引公布日 2025-05-30，施行日 2025-05-30。
+
+> 第十一条　工会委员会由会员大会或者会员代表大会民主选举产生。企业法定代表人、主要行政负责人、合伙人以及他们的近亲属不得作为本企业工会委员会成员的人选，分管劳动、工资、人事的企业负责人不宜兼任工会主席、副主席。
+> 工会主席、副主席实行任期制，可以连选连任。上级工会可以推荐基层工会主席候选人。
+
+[第 11 条 · 本企业工会委员会人选资格限制 · 查看 Lean 形式化](江苏省实施《中华人民共和国工会法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本企业工会委员会人选资格限制。企业法定代表人、主要行政负责人、合伙人以及他们的近亲属不得作为本企业工会委员会成员人选。 -/
+def barredFromEnterpriseUnionCommittee (legalRepresentative chiefAdministrator partner closeRelativeOfAny : Bool) : Bool :=
+  legalRepresentative || chiefAdministrator || partner || closeRelativeOfAny
+
+theorem candidateExclusionApplies (legalRepresentative chiefAdministrator partner closeRelativeOfAny : Bool) :
+    barredFromEnterpriseUnionCommittee legalRepresentative chiefAdministrator partner closeRelativeOfAny = true ↔
+      legalRepresentative = true ∨ chiefAdministrator = true ∨ partner = true ∨ closeRelativeOfAny = true := by
+  cases legalRepresentative <;> cases chiefAdministrator <;> cases partner <;>
+    cases closeRelativeOfAny <;> decide
+
+example : barredFromEnterpriseUnionCommittee false false false true = true := by decide
+example : barredFromEnterpriseUnionCommittee false false false false = false := by decide
+```
+
+</details>
+
+> 第三十二条　用人单位少拨缴或者拖延拨缴工会经费的，基层工会或者上级工会应当及时催缴，经催缴无效的，从欠缴之日起按照国家有关规定加收滞纳金。
+
+[第 32 条 · 工会经费催缴和滞纳金 · 查看 Lean 形式化](江苏省实施《中华人民共和国工会法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工会经费催缴和滞纳金。用人单位少拨缴或拖延拨缴工会经费时，基层工会或上级工会应及时催缴。催缴无效的，按国家规定从欠缴之日起加收滞纳金。 -/
+def unionDuesCollectionRequired (underpaid delayed : Bool) : Bool :=
+  underpaid || delayed
+
+def unionDuesLateFeeApplies (underpaid delayed collectionFailed : Bool) : Bool :=
+  unionDuesCollectionRequired underpaid delayed && collectionFailed
+
+theorem lateFeeRequiresFailedCollection (underpaid delayed collectionFailed : Bool) :
+    unionDuesLateFeeApplies underpaid delayed collectionFailed = true ↔
+      (underpaid = true ∨ delayed = true) ∧ collectionFailed = true := by
+  cases underpaid <;> cases delayed <;> cases collectionFailed <;> decide
+
+example : unionDuesLateFeeApplies false true true = true := by decide
+example : unionDuesLateFeeApplies true false false = false := by decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国归侨侨眷权益保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128382aee77a3)
+
+索引公布日 2002-12-19。
+
+> 第四条　归侨、侨眷的身份，由户籍所在地县级或者县级以上人民政府侨务部门审核认定。必要时，可以由我国驻外国的代表机关、领事机关或者归国华侨联合会提供协助。
+> 华侨、归侨死亡后，其国内眷属依法确认的侨眷身份不变。
+> 同华侨、归侨有五年以上扶养关系的其他亲属，在申请认定侨眷身份时仍保持扶养关系的，其侨眷身份，经公证机关出具扶养公证后审核认定。
+
+[第 4 条 · 其他亲属依据扶养关系申请侨眷身份认定 · 查看 Lean 形式化](江苏省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他亲属依据扶养关系申请侨眷身份认定。与华侨或归侨有五年以上扶养关系、申请时仍保持该关系且取得扶养公证的其他亲属，可依本款进入审核认定。 -/
+def kinshipSupportReview (years : Nat) (stillSupported notarized : Bool) : Prop :=
+  5 ≤ years ∧ stillSupported = true ∧ notarized = true
+
+theorem kinshipReviewRequiresContinuingNotarizedSupport (years : Nat)
+    (stillSupported notarized : Bool)
+    (h : kinshipSupportReview years stillSupported notarized) :
+    notarized = true ∧ stillSupported = true ∧ 5 ≤ years :=
+  ⟨h.2.2, h.2.1, h.1⟩
+
+example : kinshipSupportReview 5 true true := by
+  unfold kinshipSupportReview
+  decide
+example : ¬ kinshipSupportReview 4 true true := by
+  unfold kinshipSupportReview
+  decide
+example : ¬ kinshipSupportReview 8 false true := by
+  unfold kinshipSupportReview
+  decide
+```
+
+</details>
+
+> 第十二条　归侨、侨眷职工依照本省规定享受住房租金补贴和住房补贴。用人单位应当在同等条件下优先帮助归侨、侨眷职工解决住房困难。
+> 归侨、侨眷职工出境定居，原在本省购买的房产权属不变；在职期间个人账户的住房公积金和未领取的住房补贴本息余额，应当准予一次性提取；租住公有住房的，其配偶及直系亲属凡同住一年以上者，可以继续承租，并在实行房改出售时，按照当地房改政策购买。
+
+[第 12 条 · 出境定居的归侨、侨眷职工家庭续租公有住房 · 查看 Lean 形式化](江苏省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 出境定居的归侨、侨眷职工家庭续租公有住房。职工租住公有住房并出境定居时，与其同住一年以上的配偶或直系亲属可以继续承租。 -/
+inductive HouseholdRelation where
+  | spouse
+  | directRelative
+  | otherRelative
+
+def canContinuePublicTenancy (publicRental settledAbroad : Bool) (cohabitationMonths : Nat)
+    (relation : HouseholdRelation) : Prop :=
+  publicRental = true ∧ settledAbroad = true ∧ 12 ≤ cohabitationMonths ∧
+    match relation with
+    | .spouse | .directRelative => True
+    | .otherRelative => False
+
+theorem continuedTenancyRequiresQualifyingRelative (publicRental settledAbroad : Bool)
+    (cohabitationMonths : Nat) (relation : HouseholdRelation)
+    (h : canContinuePublicTenancy publicRental settledAbroad cohabitationMonths relation) :
+    publicRental = true ∧ settledAbroad = true ∧ 12 ≤ cohabitationMonths ∧
+      (relation = .spouse ∨ relation = .directRelative) := by
+  refine ⟨h.1, h.2.1, h.2.2.1, ?_⟩
+  cases relation
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+  · exact False.elim h.2.2.2
+
+example : canContinuePublicTenancy true true 12 .spouse := by
+  unfold canContinuePublicTenancy
+  decide
+example : ¬ canContinuePublicTenancy true true 11 .directRelative := by
+  unfold canContinuePublicTenancy
+  decide
+example : ¬ canContinuePublicTenancy true true 24 .otherRelative := by
+  unfold canContinuePublicTenancy
+  decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国教师法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b59da7ac7)
+
+国家库快照版本 4028abcc612777930161283b59da7ac7。
+
+> 第二十条　为了保证教师有一定时间总结教学经验，开展学术交流和研究，中小学特级教师和有条件的高等学校教学任务较重的副教授以上的教师，实行学术休假制度。
+
+[第 20 条 · 学术休假适用范围 · 查看 Lean 形式化](江苏省实施《中华人民共和国教师法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学术休假适用范围。特级中小学教师适用，高校教师须同时满足学校具备条件、教学任务较重及副教授以上。 -/
+def academicLeaveApplies
+    (schoolSpecialGrade eligibleUniversity heavyTeaching associateProfessorOrHigher : Bool) : Bool :=
+  schoolSpecialGrade || (eligibleUniversity && heavyTeaching && associateProfessorOrHigher)
+
+theorem higherEducationLeaveConditions (eligible heavy rank : Bool) :
+    academicLeaveApplies false eligible heavy rank = true ↔
+      eligible = true ∧ heavy = true ∧ rank = true := by
+  simp [academicLeaveApplies, Bool.and_eq_true, and_assoc]
+
+example : academicLeaveApplies false true true true = true := by decide
+example : academicLeaveApplies false true false true = false := by decide
+```
+
+</details>
+
+> 第三十二条　教龄满三十年的教师或者教龄满二十五年实行五十五周岁退休的女教师，其退休金可以补足到本人退休前原工资的百分之百。
+
+[第 32 条 · 退休金补足资格 · 查看 Lean 形式化](江苏省实施《中华人民共和国教师法》办法.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 退休金补足资格。教龄满三十年，或者女教师教龄满二十五年且实行五十五周岁退休，可以补足。 -/
+def pensionTopUpEligible (years : Nat) (female retiresAtFiftyFive : Bool) : Bool :=
+  decide (30 ≤ years) || (female && retiresAtFiftyFive && decide (25 ≤ years))
+
+theorem pensionTopUpBelowThirtyYears {years : Nat} (h : years < 30)
+    (female retiresAtFiftyFive : Bool) :
+    pensionTopUpEligible years female retiresAtFiftyFive = true ↔
+      female = true ∧ retiresAtFiftyFive = true ∧ 25 ≤ years := by
+  simp [pensionTopUpEligible, Nat.not_le.mpr h, Bool.and_eq_true, and_assoc]
+
+example : pensionTopUpEligible 25 true true = true := by decide
+example : pensionTopUpEligible 25 true false = false := by decide
+example : pensionTopUpEligible 30 false false = true := by decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国村民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee47ffbc01ac)
+
+索引公布日 2026-05-27，施行日 2026-05-27。
+
+> 第十四条　村可以设立村民代表会议。村民代表会议由村民代表、村民委员会成员组成。村民代表应当占村民代表会议组成人员的五分之四以上，妇女村民代表应当占村民代表会议组成人员的三分之一以上。
+> 村民代表会议经村民会议授权，行使本办法第十二条第二款除第二项、第三项规定以外的职权，讨论决定本办法第十三条第一款规定的事项。
+> 村民会议授权村民代表会议行使的职权和讨论决定的事项，可以在村民自治章程或者村民会议决定中明确。
+
+[第 14 条 · 村民代表会议的组成人员比例 · 查看 Lean 形式化](江苏省实施《中华人民共和国村民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民代表会议的组成人员比例。村民代表至少占组成人员的五分之四，妇女村民代表至少占组成人员的三分之一。 -/
+def representativeMeetingRatios (total representatives womenRepresentatives : Nat) : Prop :=
+  0 < total ∧ 4 * total ≤ 5 * representatives ∧ total ≤ 3 * womenRepresentatives
+
+theorem womenBelowThresholdFailsComposition (total representatives womenRepresentatives : Nat)
+    (below : 3 * womenRepresentatives < total) :
+    ¬ representativeMeetingRatios total representatives womenRepresentatives :=
+  fun ratios => (Nat.not_le_of_lt below) ratios.2.2
+
+example : representativeMeetingRatios 15 12 5 := by
+  unfold representativeMeetingRatios
+  decide
+example : ¬ representativeMeetingRatios 15 12 4 := by
+  unfold representativeMeetingRatios
+  decide
+```
+
+</details>
+
+> 第十八条　村民委员会可以根据本村的规模、村民的居住状况、集体土地所有权关系等分设若干村民小组。
+> 村民小组的设立、撤销、范围调整，由村民委员会提出，经村民会议或者村民代表会议讨论同意，报乡镇人民政府和县（市、区）基层群众自治指导监督部门、民政部门备案。村民小组的撤销、范围调整，应当先经相关村民小组会议讨论同意。
+
+[第 18 条 · 村民小组的设立、撤销或范围调整 · 查看 Lean 形式化](江苏省实施《中华人民共和国村民委员会组织法》办法.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民小组的设立、撤销或范围调整。由村民委员会提出，经村民会议或村民代表会议同意并报三类机关备案；撤销或范围调整还须事先经相关村民小组会议同意。 -/
+def groupChangeProcedure (removingOrAdjusting proposed villageConsent representativeConsent
+    townshipFiled supervisionFiled civilAffairsFiled priorGroupConsent : Bool) : Prop :=
+  proposed = true ∧ (villageConsent = true ∨ representativeConsent = true) ∧
+    townshipFiled = true ∧ supervisionFiled = true ∧ civilAffairsFiled = true ∧
+    (removingOrAdjusting = false ∨ priorGroupConsent = true)
+
+theorem removalOrAdjustmentRequiresPriorConsent
+    (proposed villageConsent representativeConsent townshipFiled supervisionFiled
+      civilAffairsFiled priorGroupConsent : Bool)
+    (procedure : groupChangeProcedure true proposed villageConsent representativeConsent
+      townshipFiled supervisionFiled civilAffairsFiled priorGroupConsent) :
+    priorGroupConsent = true := by
+  rcases procedure.2.2.2.2.2 with impossible | consent
+  · cases impossible
+  · exact consent
+
+example : groupChangeProcedure false true false true true true true false := by
+  unfold groupChangeProcedure
+  decide
+example : ¬ groupChangeProcedure true true false true true true true false := by
+  unfold groupChangeProcedure
+  decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国森林法》办法](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bbf264a4832)
+
+索引公布日 2026-07-31，施行日 2026-08-15。
+
+> 第九条　森林资源属于国家所有，法律规定属于集体所有的除外。
+> 林地和林地上的森林、林木的所有权、使用权，由县级以上地方人民政府不动产登记机构按照不动产登记法律、法规登记。
+
+[第 9 条 · 森林资源国家所有及法定集体所有例外 · 查看 Lean 形式化](江苏省实施《中华人民共和国森林法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 森林资源国家所有及法定集体所有例外。森林资源原则上为国家所有；法律规定属于集体所有时适用例外。 -/
+inductive ForestResourceOwner where
+  | state
+  | collective
+  deriving DecidableEq
+
+def forestResourceOwner (statutoryCollectiveOwnership : Bool) : ForestResourceOwner :=
+  if statutoryCollectiveOwnership then .collective else .state
+
+theorem collectiveOwnershipFollowsStatutoryException :
+    forestResourceOwner true = .collective := rfl
+
+example : forestResourceOwner false = .state := rfl
+example : forestResourceOwner true ≠ .state := by decide
+```
+
+</details>
+
+> 第二十四条　森林、林木、林地依法转让、出租，作价入股或者作为合资、合作造林、经营林木的出资、合作条件的，应当进行森林资源资产评估。林业主管部门应当依法加强森林资源资产使用的监督管理工作。
+> 对利用国有林场森林资源开发旅游项目的，项目审批机关在审批前应当征求林业主管部门的意见。
+
+[第 24 条 · 森林资源资产评估适用情形 · 查看 Lean 形式化](江苏省实施《中华人民共和国森林法》办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 森林资源资产评估适用情形。森林、林木、林地依法转让、出租、作价入股或作为合资合作造林、经营林木的出资或合作条件，应进行森林资源资产评估。 -/
+def requiresForestAssetValuation
+    (lawfulTransfer lawfulLease equityContribution jointContributionOrCondition : Bool) :
+    Bool :=
+  lawfulTransfer || lawfulLease || equityContribution || jointContributionOrCondition
+
+theorem lawfulLeaseRequiresForestAssetValuation (transfer equity joint : Bool) :
+    requiresForestAssetValuation transfer true equity joint = true := by
+  simp [requiresForestAssetValuation]
+
+example : requiresForestAssetValuation false false true false = true := rfl
+example : requiresForestAssetValuation false false false true = true := rfl
+example : requiresForestAssetValuation false false false false = false := rfl
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国母婴保健法》办法](https://flk.npc.gov.cn/detail?id=ff8081818180929401818f73ab237679)
+
+索引公布日 2022-05-31，施行日 2022-05-31。
+
+> 第十九条　机关、企业事业单位、社会组织以及有雇工的个体工商户（以下简称用人单位）应当按照国家有关规定，为女职工孕产期保健提供必要的条件和保障。人力资源社会保障部门应当监督用人单位依法履行维护女职工健康权益的义务。
+
+[第 19 条 · 女职工孕产期劳动权益 · 查看 Lean 形式化](江苏省实施《中华人民共和国母婴保健法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 女职工孕产期劳动权益。机关、企业事业单位、社会组织和有雇工的个体工商户应依国家规定提供必要的条件和保障。 -/
+inductive Employer where
+  | publicOrgan | enterpriseOrInstitution | socialOrganization | individualBusiness (hasEmployees : Bool)
+
+def coveredEmployer : Employer → Bool
+  | .individualBusiness hasEmployees => hasEmployees
+  | _ => true
+
+def employmentProtectionMet (employer : Employer) (pregnancyOrMaternity conditions protections : Bool) : Bool :=
+  !(coveredEmployer employer && pregnancyOrMaternity) || (conditions && protections)
+
+theorem individualEmployerMustProvideBoth (conditions protections : Bool) :
+    employmentProtectionMet (.individualBusiness true) true conditions protections =
+      (conditions && protections) := by
+  cases conditions <;> cases protections <;> decide
+
+example : employmentProtectionMet .publicOrgan true true true = true := by decide
+example : employmentProtectionMet .socialOrganization true true false = false := by decide
+example : employmentProtectionMet (.individualBusiness false) true false false = true := by decide
+```
+
+</details>
+
+> 第三十三条　县级以上地方人民政府不得以租赁、合作、组建医疗集团等形式改变妇幼保健计划生育服务机构的独立法人资格和所有权性质，不得以其他名称进行执业登记。设区的市、县（市、区）妇幼保健计划生育服务机构变更应当告知省卫生健康行政部门。
+
+[第 33 条 · 机构变更行政告知 · 查看 Lean 形式化](江苏省实施《中华人民共和国母婴保健法》办法.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 机构变更行政告知。设区的市、县（市、区）妇幼保健计划生育服务机构发生变更，应告知省卫生健康行政部门。 -/
+inductive ServiceLevel where
+  | province | districtDividedCity | county
+
+def changeNoticeMet (level : ServiceLevel) (changed notifiedProvince : Bool) : Bool :=
+  match level with
+  | .province => true
+  | .districtDividedCity | .county => !changed || notifiedProvince
+
+theorem changesAtBothLocalLevelsRequireNotice (notified : Bool) :
+    changeNoticeMet .districtDividedCity true notified = notified ∧
+      changeNoticeMet .county true notified = notified := by
+  cases notified <;> decide
+
+example : changeNoticeMet .districtDividedCity true true = true := by decide
+example : changeNoticeMet .county true false = false := by decide
+example : changeNoticeMet .county false false = true := by decide
+```
+
+</details>
+
+### [江苏省实施《中华人民共和国集会游行示威法》办法](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f2655b8450a40)
+
+索引公布日 2004-04-16，施行日 2004-05-01。
+
+> 第六条　举行集会、游行、示威必须向主管机关提出申请并获得许可。依照《中华人民共和国集会游行示威法》第七条规定不需申请的除外。
+
+[第 6 条 · 活动申请和许可的一般条件 · 查看 Lean 形式化](江苏省实施《中华人民共和国集会游行示威法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 活动申请和许可的一般条件。依法免于申请的活动满足本条程序条件，其余活动须同时提出申请并获得许可。 -/
+def ApplicationCondition (exempt applied permitted : Prop) : Prop :=
+  exempt ∨ (applied ∧ permitted)
+
+theorem withoutApplicationNeedsExemption (exempt permitted : Prop) :
+    ApplicationCondition exempt False permitted ↔ exempt := by
+  simp [ApplicationCondition]
+
+example : ApplicationCondition True False False := Or.inl True.intro
+example : ¬ ApplicationCondition False True False := by
+  simp [ApplicationCondition]
+```
+
+</details>
+
+> 第八条　举行集会、游行、示威，必须有负责人，负责人为两人以上的，应当确定一人为主要负责人。
+
+[第 8 条 · 活动负责人及主要负责人 · 查看 Lean 形式化](江苏省实施《中华人民共和国集会游行示威法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 活动负责人及主要负责人。须有负责人，负责人达到两人时须确定一人为主要负责人。 -/
+def LeadershipCondition (leaders designatedPrincipals : Nat) : Prop :=
+  0 < leaders ∧ (2 ≤ leaders → designatedPrincipals = 1)
+
+theorem multipleLeadersWithOnePrincipal (leaders : Nat)
+    (multiple : 2 ≤ leaders) : LeadershipCondition leaders 1 :=
+  ⟨Nat.lt_of_lt_of_le (by decide : 0 < 2) multiple, fun _ => rfl⟩
+
+example : LeadershipCondition 2 1 := multipleLeadersWithOnePrincipal 2 (by decide)
+example : ¬ LeadershipCondition 2 0 := by
+  unfold LeadershipCondition
+  decide
+```
+
+</details>
+
 ### [江苏省实施宪法宣誓制度办法](https://flk.npc.gov.cn/detail?id=ff80818182d99e0b0182edd3d0573a96)
 
 索引公布日 2022-07-29，施行日 2022-07-29。
@@ -3059,6 +6857,314 @@ example : appointmentOath .other true true = ⟨false, false, false⟩ := by dec
 
 </details>
 
+### [江苏省家庭农场促进条例](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b6ea47fc206ea)
+
+索引公布日 2023-09-27，施行日 2024-01-01。
+
+> 第九条　土地经营权流转的方式、期限、价款以及相关投资补偿、违约责任、期满续约等具体内容，由流转双方依法平等协商确定并签订土地经营权流转合同。
+> 农业农村部门应当推广使用国家和省发布的土地经营权流转合同示范文本。
+
+[第 9 条 · 土地经营权流转双方确定具体内容的程序 · 查看 Lean 形式化](江苏省家庭农场促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 土地经营权流转双方确定具体内容的程序。双方依法平等协商确定具体内容并签订流转合同。 -/
+def transferProcedureComplete (agreedByLawfulEqualNegotiation signedContract : Bool) : Bool :=
+  agreedByLawfulEqualNegotiation && signedContract
+
+theorem unsignedTransferProcedureIncomplete (agreedByLawfulEqualNegotiation : Bool) :
+    transferProcedureComplete agreedByLawfulEqualNegotiation false = false := by
+  simp [transferProcedureComplete]
+
+example : transferProcedureComplete true true = true := by decide
+example : transferProcedureComplete true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　家庭农场按照规定享受税收、有关行政事业性收费减免的优惠政策。
+> 税务等有关部门应当为家庭农场办理涉税、减费事项提供便利。
+
+[第 28 条 · 家庭农场税收与有关行政事业性收费减免 · 查看 Lean 形式化](江苏省家庭农场促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 家庭农场税收与有关行政事业性收费减免。两类优惠分别以适用规定为依据。 -/
+def familyFarmRelief (meetsTaxRules meetsFeeRules : Bool) : Bool × Bool :=
+  (meetsTaxRules, meetsFeeRules)
+
+theorem feeReliefFollowsApplicableRules (meetsTaxRules : Bool) :
+    (familyFarmRelief meetsTaxRules true).2 = true := by rfl
+
+example : familyFarmRelief true false = (true, false) := by decide
+example : familyFarmRelief false true = (false, true) := by decide
+```
+
+</details>
+
+### [江苏省家庭教育促进条例](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3cb7c573bb5)
+
+索引公布日 2025-05-30，施行日 2025-05-30。
+
+> 第九条　父母或者其他监护人是实施家庭教育的主体和直接责任人，应当履行家庭教育义务，共同生活的具有完全民事行为能力的其他家庭成员应当予以协助。
+> 父母或者其他监护人应当加强自身道德修养，增强法治观念，树立正确的家庭教育理念，掌握必备的家庭教育知识和科学的家庭教育方法，提高家庭教育能力。
+
+[第 9 条 · 其他家庭成员的协助义务 · 查看 Lean 形式化](江苏省家庭教育促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他家庭成员的协助义务。共同生活且具有完全民事行为能力的其他家庭成员负有协助义务。 -/
+def owesFamilyEducationAssistance (livesTogether hasFullCivilCapacity : Bool) : Bool :=
+  livesTogether && hasFullCivilCapacity
+
+theorem cohabitationRequiredForAssistance (hasFullCivilCapacity : Bool) :
+    owesFamilyEducationAssistance false hasFullCivilCapacity = false := by
+  rfl
+
+example : owesFamilyEducationAssistance true true = true := by decide
+example : owesFamilyEducationAssistance true false = false := by decide
+```
+
+</details>
+
+> 第三十条　父母或者其他监护人未按照要求参加学校家庭教育指导活动的，幼儿园、中小学、中等职业学校应当及时与其联系和沟通，对开展家庭教育有困难的，提供必要的指导和帮助。
+
+[第 30 条 · 学校联系监护人及提供指导帮助 · 查看 Lean 形式化](江苏省家庭教育促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校联系监护人及提供指导帮助。在规定的学校范围内，未按要求参加活动触发及时联系沟通，有家庭教育困难时提供必要指导和帮助。 -/
+def schoolFamilyEducationDuties
+    (coveredSchool missedRequiredActivity needsHelp : Bool) : Bool × Bool :=
+  (coveredSchool && missedRequiredActivity,
+    coveredSchool && missedRequiredActivity && needsHelp)
+
+theorem bothSchoolDutiesApply :
+    schoolFamilyEducationDuties true true true = (true, true) := by
+  rfl
+
+example : schoolFamilyEducationDuties true true false = (true, false) := by decide
+example : schoolFamilyEducationDuties false true true = (false, false) := by decide
+```
+
+</details>
+
+### [江苏省对台经济文化交流合作促进条例](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c612883b5a)
+
+索引公布日 2025-05-30，施行日 2025-05-30。
+
+> 第九条　鼓励台湾同胞依法在本省投资。台湾同胞投资可以举办台湾同胞投资企业，也可以采用法律、行政法规或者国务院规定的其他投资形式。
+> 台湾同胞投资应当符合国家和本省产业政策规定，依法进入除市场准入负面清单和国家规定实施特别管理措施以外的行业、领域。
+
+[第 9 条 · 投资行业及领域准入 · 查看 Lean 形式化](江苏省对台经济文化交流合作促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投资行业及领域准入。台湾同胞在本省投资须符合国家及本省产业政策，并依法进入市场准入负面清单及国家特别管理措施范围以外的行业、领域。 -/
+def article9GeneralAccess (nationalPolicy provincialPolicy lawfulEntry negativeList specialMeasures : Bool) : Bool :=
+  nationalPolicy && provincialPolicy && lawfulEntry && !negativeList && !specialMeasures
+
+theorem specialMeasuresExcludeGeneralAccess (national provincial lawful listed : Bool) :
+    article9GeneralAccess national provincial lawful listed true = false := by
+  simp [article9GeneralAccess]
+
+example : article9GeneralAccess true true true false false = true := by decide
+example : article9GeneralAccess true true true true false = false := by decide
+```
+
+</details>
+
+> 第四十四条　持有居住证的台湾同胞可以按照居住地的规定与居住地居民同等享受购房、住房保障待遇。
+
+[第 44 条 · 同等购房和住房保障待遇 · 查看 Lean 形式化](江苏省对台经济文化交流合作促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同等购房和住房保障待遇。持有居住证的台湾同胞按照居住地规定同等享受购房或住房保障待遇。 -/
+def article44EqualTreatment (taiwanCompatriot holdsPermit meetsLocalRules : Bool) : Bool :=
+  taiwanCompatriot && holdsPermit && meetsLocalRules
+
+theorem housingTreatmentRequiresLocalRules (isCompatriot holdsPermit : Bool) :
+    article44EqualTreatment isCompatriot holdsPermit false = false := by
+  simp [article44EqualTreatment]
+
+example : article44EqualTreatment true true true = true := by decide
+example : article44EqualTreatment true false true = false := by decide
+```
+
+</details>
+
+### [江苏省就业促进条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017f005b55a117e9)
+
+索引公布日 2022-01-23，施行日 2022-05-01。
+
+> 第十六条　县级以上地方人民政府建立公共投资和重大项目带动就业的评估机制，在规划编制、投资审批、资金安排、项目管理时，把增加就业岗位和优化人力资源配置作为评价项目的重要指标。在审批政府投资项目和重大基础设施项目、申请和安排财政资金时，同等条件下优先安排就业带动能力强和就业质量高的项目。
+
+[第 16 条 · 同等条件下项目安排的就业优先 · 查看 Lean 形式化](江苏省就业促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同等条件下项目安排的就业优先。在条文列明的项目审批和财政资金安排情形下，同等条件下优先安排就业带动能力强且就业质量高的项目。 -/
+def qualifiesForEmploymentPriority (covered comparable strongJobs qualityJobs : Bool) : Bool :=
+  covered && comparable && strongJobs && qualityJobs
+
+theorem employmentQualityRequired :
+    qualifiesForEmploymentPriority true true true false = false := by decide
+
+example : qualifiesForEmploymentPriority true true true true = true := by decide
+example : qualifiesForEmploymentPriority true false true true = false := by decide
+```
+
+</details>
+
+> 第四十八条　国家机关、事业单位和国有企业招用人员，不得将毕业院校、国（境）外学习经历、学习方式（全日制和非全日制）等作为限制性条件，国家另有规定的除外。
+> 经过国家学历学位认证的留学回国高校毕业生，同等享受本省给予高校毕业生的就业创业政策。
+
+[第 48 条 · 特定主体招聘条件及留学回国毕业生政策 · 查看 Lean 形式化](江苏省就业促进条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特定主体招聘条件及留学回国毕业生政策。国家机关、事业单位和国有企业招聘不得将列举的学习经历等设为限制性条件，国家另有规定的除外。留学回国高校毕业生经国家学历学位认证，同等享受省高校毕业生就业创业政策。 -/
+def hiringRestrictionProhibited (coveredEmployer listedRestriction nationalException : Bool) : Bool :=
+  coveredEmployer && listedRestriction && !nationalException
+
+def equalGraduatePolicyApplies (returningGraduate credentialCertified : Bool) : Bool :=
+  returningGraduate && credentialCertified
+
+theorem listedRestrictionProhibited :
+    hiringRestrictionProhibited true true false = true := by decide
+
+example : hiringRestrictionProhibited true true true = false := by decide
+example : equalGraduatePolicyApplies true true = true := by decide
+example : equalGraduatePolicyApplies true false = false := by decide
+```
+
+</details>
+
+### [江苏省工会劳动法律监督条例](https://flk.npc.gov.cn/detail?id=ff80808174a08a160174bf4111d71108)
+
+索引公布日 2020-07-31，施行日 2020-07-31。
+
+> 第十四条　用人单位应当保障劳动法律监督组织成员履行职责所需的工作条件。劳动法律监督组织成员履行职责需要占用工作时间的，用人单位应当同意，并不得以占用工作时间等为由扣减其工资福利。
+> 劳动法律监督组织成员在任期内，用人单位不得无故调动其工作岗位、降低职级、免除职务或者解除劳动合同；其劳动合同期限短于任期的，自动延长至任期期满，但是个人有严重违反劳动纪律或者规章制度等行为、退休或者本人不愿延长的除外。
+
+[第 14 条 · 第二款劳动合同自动延长条件 · 查看 Lean 形式化](江苏省工会劳动法律监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款劳动合同自动延长条件。合同短于任期且无本款例外时，劳动合同自动延长至任期期满。例外包括严重违反劳动纪律或规章制度等行为、退休或本人不愿延长。 -/
+def automaticExtension
+    (contractEnd termEnd : Nat) (seriousMisconduct retiring declines : Bool) : Bool :=
+  decide (contractEnd < termEnd) && !seriousMisconduct && !retiring && !declines
+
+theorem refusal_precludes_automatic_extension (contractEnd termEnd : Nat)
+    (seriousMisconduct retiring : Bool) :
+    automaticExtension contractEnd termEnd seriousMisconduct retiring true = false := by
+  simp [automaticExtension]
+
+example : automaticExtension 3 5 false false false = true := rfl
+example : automaticExtension 3 5 false true false = false := rfl
+example : automaticExtension 5 5 false false false = false := rfl
+```
+
+</details>
+
+> 第二十二条　用人单位违反集体合同，侵犯职工劳动权益的，工会可以依法要求用人单位纠正、承担责任；因履行集体合同发生争议，经协商解决不成的，工会可以依法申请仲裁、提起诉讼。
+
+[第 22 条 · 集体合同履行争议中的仲裁和诉讼条件 · 查看 Lean 形式化](江苏省工会劳动法律监督条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集体合同履行争议中的仲裁和诉讼条件。因履行集体合同发生争议，经协商解决不成，工会可以依法申请仲裁或提起诉讼。 -/
+def collectiveDisputeRecourse (performanceDispute negotiationsFailed : Bool) : Bool :=
+  performanceDispute && negotiationsFailed
+
+theorem collective_dispute_requires_failed_negotiations (performanceDispute : Bool) :
+    collectiveDisputeRecourse performanceDispute false = false := by
+  cases performanceDispute <;> rfl
+
+example : collectiveDisputeRecourse true true = true := rfl
+example : collectiveDisputeRecourse true false = false := rfl
+```
+
+</details>
+
+### [江苏省工资支付条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee46da3b019a)
+
+索引公布日 2026-05-27，施行日 2026-05-27。
+
+> 第十一条　实行计件工资制的，用人单位确定、调整劳动定额或者计件报酬标准应当遵循科学合理的原则；确定、调整的劳动定额应当使本单位同岗位百分之九十以上劳动者在法定工作时间内能够完成。
+
+[第 11 条 · 计件工资制下劳动定额的可完成比例 · 查看 Lean 形式化](江苏省工资支付条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计件工资制下劳动定额的可完成比例。以同岗位劳动者总人数和在法定工作时间内能够完成定额的人数，检查百分之九十的下限。 -/
+def pieceworkQuotaMeetsThreshold (workers ableToFinish : Nat) : Bool :=
+  decide (0 < workers ∧ ableToFinish ≤ workers ∧ 90 * workers ≤ 100 * ableToFinish)
+
+theorem pieceworkQuotaAcceptsExactThreshold (workers ableToFinish : Nat)
+    (hWorkers : 0 < workers) (hCount : ableToFinish ≤ workers)
+    (hExact : 100 * ableToFinish = 90 * workers) :
+    pieceworkQuotaMeetsThreshold workers ableToFinish = true := by
+  unfold pieceworkQuotaMeetsThreshold
+  exact decide_eq_true ⟨hWorkers, hCount, Nat.le_of_eq hExact.symm⟩
+
+example : pieceworkQuotaMeetsThreshold 10 9 = true := by decide
+example : pieceworkQuotaMeetsThreshold 100 89 = false := by decide
+```
+
+</details>
+
+> 第三十七条　用人单位按照劳动合同约定或者经与劳动者协商一致指派劳动者到其他单位（以下称实际用人单位）工作，实际用人单位克扣、无故拖欠劳动者工资的，由用人单位承担对劳动者的义务，实际用人单位承担连带责任。
+
+[第 37 条 · 指派到其他单位工作的欠薪责任 · 查看 Lean 形式化](江苏省工资支付条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 指派到其他单位工作的欠薪责任。指派有劳动合同约定或经劳动者同意，且实际用人单位克扣或无故拖欠工资时，原用人单位承担义务，实际用人单位承担连带责任。 -/
+def wageAssignmentLiability
+    (contractAgreed workerConsented withheldWages delayedWithoutCause : Bool) :
+    Bool × Bool :=
+  let applies := (contractAgreed || workerConsented) &&
+    (withheldWages || delayedWithoutCause)
+  (applies, applies)
+
+theorem wageAssignmentLiabilityForContractualAssignment (workerConsented withheldWages : Bool) :
+    wageAssignmentLiability true workerConsented withheldWages true = (true, true) := by
+  cases withheldWages <;> rfl
+
+example : wageAssignmentLiability false true true false = (true, true) := by decide
+example : wageAssignmentLiability false false true true = (false, false) := by decide
+example : wageAssignmentLiability true false false false = (false, false) := by decide
+```
+
+</details>
+
 ### [江苏省市辖区、不设区的市人民代表大会常务委员会街道工作委员会工作条例](https://flk.npc.gov.cn/detail?id=ff80818182d99e0b0182edd897593ac4)
 
 索引公布日 2022-07-29，施行日 2022-07-29。
@@ -3126,6 +7232,269 @@ theorem memberDoesNotTriggerAttendance (committeeMeeting : Bool) :
 
 example : chairRequiredToAttend true false = true := rfl
 example : chairRequiredToAttend false false = false := rfl
+```
+
+</details>
+
+### [江苏省广告条例](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168abe434380a63)
+
+索引公布日 2019-01-11，施行日 2019-03-01。
+
+> 第三十六条　广告主、广告经营者、广告发布者的合法权益受法律保护，任何单位和个人不得侵犯。
+> 任何单位和个人不得擅自占用、拆除经批准设置的户外广告设施，不得涂改、污损、遮盖户外广告。依法拆除有效期内的户外广告设施的，应当给予补偿。
+
+[第 36 条 · 拆除户外广告设施的补偿 · 查看 Lean 形式化](江苏省广告条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拆除户外广告设施的补偿。依法拆除且设施尚处有效期内时，应当补偿。 -/
+def outdoorAdCompensationRequired (lawfulRemoval withinValidTerm : Bool) : Bool :=
+  lawfulRemoval && withinValidTerm
+
+theorem lawfulRemovalDuringValidTermRequiresCompensation
+    {lawfulRemoval withinValidTerm : Bool}
+    (lawful : lawfulRemoval = true) (validTerm : withinValidTerm = true) :
+    outdoorAdCompensationRequired lawfulRemoval withinValidTerm = true := by
+  simp [outdoorAdCompensationRequired, lawful, validTerm]
+
+example : outdoorAdCompensationRequired true true = true := by decide
+example : outdoorAdCompensationRequired true false = false := by decide
+```
+
+</details>
+
+> 第三十九条　编制户外广告设置规划，应当规划一定比例的公益广告专用设施。
+> 利用公共空间、公共设施设置户外广告设施的，有关部门、单位在进行招标、拍卖或者协议出让户外广告设施经营权时，应当将发布一定数量、时长或者比例的公益广告作为条件。
+
+[第 39 条 · 公共资源户外广告设施经营权出让 · 查看 Lean 形式化](江苏省广告条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共资源户外广告设施经营权出让。利用公共空间或公共设施设置户外广告设施，经招标、拍卖或协议出让经营权时，须附数量、时长或比例条件。 -/
+inductive OutdoorAdTransferMethod where
+  | tender
+  | auction
+  | agreement
+  | other
+
+def publicInterestAdConditionComplies
+    (publicSpace publicFacility : Bool) (method : OutdoorAdTransferMethod)
+    (quantity duration proportion : Bool) : Prop :=
+  (publicSpace = true ∨ publicFacility = true) →
+    match method with
+    | .tender | .auction | .agreement =>
+        quantity = true ∨ duration = true ∨ proportion = true
+    | .other => True
+
+theorem publicResourceAuctionRequiresPublicInterestCondition
+    {publicSpace publicFacility quantity duration proportion : Bool}
+    (h : publicInterestAdConditionComplies
+        publicSpace publicFacility .auction quantity duration proportion)
+    (publicResource : publicSpace = true ∨ publicFacility = true) :
+    quantity = true ∨ duration = true ∨ proportion = true :=
+  h publicResource
+
+example : publicInterestAdConditionComplies true false .tender false true false := by
+  unfold publicInterestAdConditionComplies
+  decide
+example : ¬ publicInterestAdConditionComplies false true .agreement false false false := by
+  unfold publicInterestAdConditionComplies
+  decide
+```
+
+</details>
+
+### [江苏省广播电视管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161c5a59f3305d7)
+
+索引公布日 2018-01-24，施行日 2018-05-01。
+
+> 第十七条　新建、改建、扩建住宅区以及公共设施，应当按照国家和省有关规定，规划和建设配套的广播电视播出传输覆盖设施，并与主体工程同时施工和验收。
+> 没有广播电视配套设施的已建住宅区、办公楼、商住楼及其他建筑物，需要接入广播电视信号的，应当按照规定标准进行广播电视配套设施建设。
+
+[第 17 条 · 既有建筑广播电视配套设施 · 查看 Lean 形式化](江苏省广播电视管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有建筑广播电视配套设施。既有建筑没有配套设施且需要接入广播电视信号时，应当依规定标准建设配套设施。 -/
+def mustInstallBroadcastFacilities (existing hasFacilities needsSignal : Bool) : Bool :=
+  existing && !hasFacilities && needsSignal
+
+theorem existingFacilitiesExcludeRetrofit (needsSignal : Bool) :
+    mustInstallBroadcastFacilities true true needsSignal = false := by
+  cases needsSignal <;> decide
+
+example : mustInstallBroadcastFacilities true false true = true := by decide
+example : mustInstallBroadcastFacilities true false false = false := by decide
+```
+
+</details>
+
+> 第二十四条　信息网络传播视听节目服务单位应当履行对用户的承诺，保护用户信息，不得进行虚假宣传或者误导用户，不得做出对用户不公平不合理的规定。
+> 信息网络传播视听节目服务单位提供有偿服务时，应当以显著方式公布所提供服务的种类、范围、资费标准和时限，并告知用户中止或者取消服务的条件和方式。
+
+[第 24 条 · 有偿视听服务告知 · 查看 Lean 形式化](江苏省广播电视管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有偿视听服务告知。信息网络传播视听节目服务单位提供有偿服务时，须显著公布种类、范围、资费和时限，并告知中止或取消条件及方式。 -/
+def meetsPaidServiceDisclosure (paid typesShown scopeShown ratesShown durationShown
+    exitConditionsNotified exitMethodsNotified : Bool) : Bool :=
+  !paid || (typesShown && scopeShown && ratesShown && durationShown &&
+    exitConditionsNotified && exitMethodsNotified)
+
+theorem paidServiceWithoutPublishedRates :
+    meetsPaidServiceDisclosure true true true false true true true = false := by decide
+
+example : meetsPaidServiceDisclosure true true true true true true true = true := by decide
+example : meetsPaidServiceDisclosure true true true true true true false = false := by decide
+```
+
+</details>
+
+### [江苏省建筑市场管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283556577552)
+
+索引公布日 2004-08-20。
+
+> 第九条　工程项目发包时，发包人应当有相应的资金或者资金来源已经落实。发包人发包时应当提供开户银行出具的到位资金证明、付款保函或者其他第三方出具的担保证明。
+
+[第 9 条 · 项目发包资金证明 · 查看 Lean 形式化](江苏省建筑市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 项目发包资金证明。有相应资金或资金来源已落实，同时须提供到位资金证明、付款保函或第三方担保证明之一。 -/
+def awardFundingCompliant (hasFunds securedSource bankProof paymentGuarantee thirdPartyProof :
+    Bool) : Bool :=
+  (hasFunds || securedSource) && (bankProof || paymentGuarantee || thirdPartyProof)
+
+theorem securedFundingWithPaymentGuarantee (hasFunds bankProof thirdPartyProof : Bool) :
+    awardFundingCompliant hasFunds true bankProof true thirdPartyProof = true := by
+  simp [awardFundingCompliant]
+
+example : awardFundingCompliant true false false false true = true := by decide
+example : awardFundingCompliant true false false false false = false := by decide
+example : awardFundingCompliant false false true false false = false := by decide
+```
+
+</details>
+
+> 第三十五条　发包人应当按照合同的约定及时进行工程结算，支付价款；合同对结算期限和价款支付没有约定的，承包人应当在单位工程验收后一个月内编制完成结算书，发包人应当在接到承包人结算书之日起三个月内完成审核工作，并办理完毕工程结算。
+> 支付工程价款，应当使用税务部门监制的江苏省工程建设专用发票。
+
+[第 35 条 · 无合同约定时的工程结算期限 · 查看 Lean 形式化](江苏省建筑市场管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无合同约定时的工程结算期限。本条默认期限适用于合同对结算期限和价款支付均未约定的情形。以相应起算点后的月数记录两个动作的完成时间。 -/
+def defaultSettlementTimely (noContractTerms : Bool)
+    (statementMonths afterReceiptMonths : Nat) : Bool :=
+  noContractTerms && decide (statementMonths ≤ 1) && decide (afterReceiptMonths ≤ 3)
+
+theorem defaultSettlementDeadlinesMet (statementMonths afterReceiptMonths : Nat)
+    (statementOnTime : statementMonths ≤ 1) (reviewOnTime : afterReceiptMonths ≤ 3) :
+    defaultSettlementTimely true statementMonths afterReceiptMonths = true := by
+  simp [defaultSettlementTimely, statementOnTime, reviewOnTime]
+
+example : defaultSettlementTimely true 1 3 = true := by decide
+example : defaultSettlementTimely true 2 3 = false := by decide
+example : defaultSettlementTimely true 1 4 = false := by decide
+```
+
+</details>
+
+### [江苏省开发区条例](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161c5aad95e059e)
+
+索引公布日 2018-01-24，施行日 2018-05-01。
+
+> 第十条　对利用现有工业用地新建厂房或者改造原有厂房、增加容积率的，不增收土地出让价款。
+> 经批准后允许工业用地使用权人按照有关规定对土地进行重大产业项目再开发，涉及原划拨土地使用权转让需补办出让手续的，可以采取规定方式办理并按照市场价格缴纳土地出让价款。
+
+[第 10 条 · 厂房建设或改造不增收土地出让价款 · 查看 Lean 形式化](江苏省开发区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 厂房建设或改造不增收土地出让价款。利用现有工业用地新建或改造厂房，并增加容积率，不增收土地出让价款。 -/
+def qualifiesForNoAdditionalPremium (existingIndustrialLand buildsFactory renovatesFactory increasesRatio : Bool) : Bool :=
+  existingIndustrialLand && (buildsFactory || renovatesFactory) && increasesRatio
+
+theorem unchangedDensityDoesNotQualify (existingIndustrialLand buildsFactory renovatesFactory : Bool) :
+    qualifiesForNoAdditionalPremium existingIndustrialLand buildsFactory renovatesFactory false = false := by
+  simp [qualifiesForNoAdditionalPremium]
+
+example : qualifiesForNoAdditionalPremium true false true true = true := rfl
+example : qualifiesForNoAdditionalPremium false true false true = false := rfl
+```
+
+</details>
+
+> 第三十四条　开发区管理机构对权限范围内的审批事项，应当简化审批流程，推行一个窗口受理、集中办理、限时办结，为企业、投资创业者提供一站式、代办制等优质、便捷服务。
+> 开发区管理机构对受理的权限范围外的审批事项，负责统一向审批部门转报。
+> 开发区可以经批准成立集中审批机构，集中承办审批事项。
+
+[第 34 条 · 受理审批事项的办理路径 · 查看 Lean 形式化](江苏省开发区条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 受理审批事项的办理路径。管理机构对权限内事项简化审批流程，对已受理的权限外事项统一转报。 -/
+inductive ApprovalRoute where
+  | streamlined
+  | forward
+  deriving DecidableEq
+
+def approvalRoute (accepted withinAuthority : Bool) : Option ApprovalRoute :=
+  if accepted then
+    some (if withinAuthority then .streamlined else .forward)
+  else none
+
+theorem acceptedApplicationHasProcessingRoute (withinAuthority : Bool) :
+    approvalRoute true withinAuthority = some .streamlined ∨
+      approvalRoute true withinAuthority = some .forward := by
+  cases withinAuthority <;> simp [approvalRoute]
+
+example : approvalRoute true false = some .forward := rfl
+example : approvalRoute false false = none := rfl
+```
+
+</details>
+
+### [江苏省征兵工作条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b71e80f844306)
+
+索引公布日 2025-11-27，施行日 2026-01-01。
+
+> 第十三条　应征公民参加体格检查、政治考核、役前教育，其所在单位按正常出勤对待，不得以此为由扣减其工资、奖金以及各种福利、补贴等，或者解除劳动关系。
+
+[第 13 条 · 应征公民所在单位的劳动权益保障 · 查看 Lean 形式化](江苏省征兵工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应征公民所在单位的劳动权益保障。因参加本条所列事项，所在单位按正常出勤对待，不得以此扣减待遇或者解除劳动关系。 -/
+def AttendanceTreatmentComplies (coveredAttendance normalAttendance
+    reducedBenefits terminatedEmployment : Bool) : Bool :=
+  !coveredAttendance || (normalAttendance && !reducedBenefits && !terminatedEmployment)
+
+theorem reducedBenefitsViolateAttendanceProtection :
+    AttendanceTreatmentComplies true true true false = false := by decide
+
+example : AttendanceTreatmentComplies true true false false = true := by decide
+example : AttendanceTreatmentComplies true false false false = false := by decide
+example : AttendanceTreatmentComplies true true false true = false := by decide
 ```
 
 </details>
@@ -3289,14 +7658,14 @@ example : driverAge 16 ∧ ¬ minorPassengerRule 16 1 := by
 | [江苏省交通建设工程质量和安全生产监督管理条例](原文/江苏省交通建设工程质量和安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da018431e3551f0fda) | 53 | [第 2 条 · 地域和事项](条文补录301.lean#L247) · [第 4 条 · 义务](行为规范003.lean#L274) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 8 条 · 义务](行为规范003.lean#L278) · [第 9 条 · 规定要求核对](条文补录1401.lean#L78) · [10](江苏省交通建设工程质量和安全生产监督管理条例.lean#L11) · [第 11 条 · 义务](行为规范003.lean#L282) · [第 13 条 · 义务](行为规范003.lean#L286) · [第 14 条 · 义务](行为规范003.lean#L290) · [第 15 条 · 义务](行为规范003.lean#L294) · [第 16 条 · 并列义务](条文补录401.lean#L67) · [第 20 条 · 分句条件义务](条文补录601.lean#L92) · [第 24 条 · 两项禁止](条文补录601.lean#L105) · [第 25 条 · 条件义务](条文补录401.lean#L80) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 29 条 · 义务](行为规范003.lean#L298) · [第 32 条 · 清单职责适用](条文补录2001.lean#L55) · [第 33 条 · 分句条件义务](条文补录601.lean#L118) · [第 34 条 · 义务](行为规范003.lean#L302) · [第 36 条 · 期限余量](数值规则.lean#L109) · [37](江苏省交通建设工程质量和安全生产监督管理条例.lean#L29) · [第 38 条 · 日数余量](条文补录001.lean#L279) · [第 39 条 · 日数余量](条文补录001.lean#L293) · [第 40 条 · 义务](行为规范003.lean#L306) · [第 41 条 · 义务](行为规范003.lean#L310) · [第 42 条 · 义务](行为规范003.lean#L314) · [第 43 条 · 法律行政法规转致](条文补录1001.lean#L104) · [第 44 条 · 罚款区间](条文补录001.lean#L307) · [第 45 条 · 罚款区间](条文补录001.lean#L320) · [第 46 条 · 罚款区间](条文补录001.lean#L333) · [第 47 条 · 罚款区间](条文补录001.lean#L346) · [第 48 条 · 罚款区间](条文补录001.lean#L363) · [第 49 条 · 罚款区间](条文补录001.lean#L376) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L117) |
 | [江苏省产业技术研究院发展促进条例](原文/江苏省产业技术研究院发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194165b28ac5714) | 32 | [第 5 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 7 条 · 分项义务](条文补录301.lean#L265) · [第 8 条 · 分项义务](条文补录301.lean#L288) · [第 10 条 · 分项义务](条文补录301.lean#L311) · [第 12 条 · 支持事项](条文补录1501.lean#L390) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [16](江苏省产业技术研究院发展促进条例.lean#L11) · [第 17 条 · 鼓励事项](条文补录1501.lean#L404) · [第 27 条 · 县级以上职责](条文补录701.lean#L144) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L103) · [30](江苏省产业技术研究院发展促进条例.lean#L27) · [第 32 条 · 施行日](条文补录001.lean#L389) |
 | [江苏省人力资源市场条例](原文/江苏省人力资源市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967b6ec6a447d5) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L332) · [第 5 条 · 义务](行为规范003.lean#L321) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 义务](行为规范003.lean#L325) · [第 9 条 · 义务](行为规范003.lean#L329) · [第 10 条 · 义务](行为规范003.lean#L333) · [第 11 条 · 义务](行为规范003.lean#L337) · [第 12 条 · 义务](行为规范003.lean#L341) · [第 13 条 · 义务](行为规范003.lean#L345) · [第 18 条 · 义务](行为规范003.lean#L349) · [20](江苏省人力资源市场条例.lean#L11) · [第 21 条 · 义务](行为规范003.lean#L353) · [第 22 条 · 并列三项任务](条文补录1101.lean#L195) · [第 23 条 · 义务](行为规范003.lean#L357) · [第 25 条 · 义务](行为规范003.lean#L361) · [第 26 条 · 县级以上职责](条文补录701.lean#L157) · [第 27 条 · 义务](行为规范003.lean#L365) · [第 28 条 · 义务](行为规范003.lean#L369) · [第 29 条 · 义务](行为规范003.lean#L373) · [第 30 条 · 义务](行为规范003.lean#L377) · [第 31 条 · 鼓励事项](条文补录1501.lean#L418) · [第 32 条 · 如实提供](条文补录1201.lean#L182) · [第 33 条 · 义务与禁止](条文补录601.lean#L131) · [第 34 条 · 分句条件义务](条文补录601.lean#L144) · [35](江苏省人力资源市场条例.lean#L26) · [第 36 条 · 义务](行为规范003.lean#L381) · [第 37 条 · 未满周岁](条文补录101.lean#L58) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 39 条 · 规定要求核对](条文补录1401.lean#L91) · [第 40 条 · 并列两项任务](条文补录1101.lean#L208) · [第 41 条 · 义务](行为规范003.lean#L385) · [第 43 条 · 义务](行为规范003.lean#L389) · [第 44 条 · 义务](行为规范003.lean#L393) · [第 45 条 · 义务](行为规范003.lean#L397) · [第 46 条 · 义务](行为规范003.lean#L401) · [第 47 条 · 义务](行为规范003.lean#L405) · [第 49 条 · 法律法规转致](条文补录1001.lean#L130) · [第 50 条 · 施行日](条文补录001.lean#L402) |
-| [江苏省人口与计划生育条例](原文/江苏省人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017cc5c625bc3449) | 47 | [第 3 条 · 县级以上职责](条文补录701.lean#L170) · [第 4 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 8 条 · 义务](行为规范003.lean#L412) · [第 10 条 · 直接负责事项](条文补录801.lean#L116) · [第 12 条 · 组织开展活动](条文补录1701.lean#L25) · [第 14 条 · 义务](行为规范003.lean#L416) · [18](江苏省人口与计划生育条例.lean#L11) · [第 24 条 · 数量下限](条文补录101.lean#L83) · [第 26 条 · 义务](行为规范003.lean#L420) · [第 27 条 · 义务](行为规范003.lean#L424) · [第 28 条 · 义务](行为规范003.lean#L428) · [第 29 条 · 义务](行为规范003.lean#L432) · [第 30 条 · 县级以上职责](条文补录701.lean#L183) · [31](江苏省人口与计划生育条例.lean#L36) · [第 33 条 · 义务](行为规范003.lean#L436) · [第 43 条 · 罚款区间](数值规则.lean#L123) |
-| [江苏省人民代表大会专门委员会工作条例（试行）](原文/江苏省人民代表大会专门委员会工作条例（试行）.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c86a170949) | 37 | [9](江苏省人民代表大会专门委员会工作条例（试行）.lean#L11) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L91) · [13](江苏省人民代表大会专门委员会工作条例（试行）.lean#L28) · [30](江苏省人民代表大会专门委员会工作条例（试行）.lean#L44) · [31](江苏省人民代表大会专门委员会工作条例（试行）.lean#L58) · [第 35 条 · 条件许可行为](条文补录901.lean#L116) |
-| [江苏省人民代表大会代表建议、批评和意见处理办法](原文/江苏省人民代表大会代表建议、批评和意见处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99e0b0182edd685dd3aad) | 27 | [第 5 条 · 义务](行为规范003.lean#L443) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L157) · [8](江苏省人民代表大会代表建议、批评和意见处理办法.lean#L11) · [第 10 条 · 主体许可行为](条文补录901.lean#L129) · [第 12 条 · 任一情形](条文补录001.lean#L415) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 15 条 · 义务](行为规范003.lean#L447) · [第 16 条 · 义务](行为规范003.lean#L451) · [第 17 条 · 条件义务](条文补录401.lean#L106) · [18](江苏省人民代表大会代表建议、批评和意见处理办法.lean#L26) · [第 20 条 · 数量上限](条文补录101.lean#L97) · [第 21 条 · 并列两项任务](条文补录1101.lean#L221) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 23 条 · 主体许可行为](条文补录901.lean#L142) · [第 24 条 · 分句条件义务](条文补录601.lean#L170) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L143) |
+| [江苏省人口与计划生育条例](原文/江苏省人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017cc5c625bc3449) | 47 | [第 3 条 · 县级以上职责](条文补录701.lean#L170) · [第 4 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 8 条 · 义务](行为规范003.lean#L412) · [第 10 条 · 直接负责事项](条文补录801.lean#L116) · [第 12 条 · 组织开展活动](条文补录1701.lean#L25) · [第 14 条 · 义务](行为规范003.lean#L416) · [18](江苏省人口与计划生育条例.lean#L11) · [第 20 条 · 制定编制主体](条文补录2201.lean#L12) · [第 24 条 · 数量下限](条文补录101.lean#L83) · [第 26 条 · 义务](行为规范003.lean#L420) · [第 27 条 · 义务](行为规范003.lean#L424) · [第 28 条 · 义务](行为规范003.lean#L428) · [第 29 条 · 义务](行为规范003.lean#L432) · [第 30 条 · 县级以上职责](条文补录701.lean#L183) · [31](江苏省人口与计划生育条例.lean#L36) · [第 33 条 · 义务](行为规范003.lean#L436) · [第 40 条 · 办理管理主体](条文补录2201.lean#L25) · [第 43 条 · 罚款区间](数值规则.lean#L123) |
+| [江苏省人民代表大会专门委员会工作条例（试行）](原文/江苏省人民代表大会专门委员会工作条例（试行）.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c86a170949) | 37 | [第 2 条 · 决定审批主体](条文补录2201.lean#L38) · [9](江苏省人民代表大会专门委员会工作条例（试行）.lean#L11) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 12 条 · 决定审批主体](条文补录2201.lean#L51) · [13](江苏省人民代表大会专门委员会工作条例（试行）.lean#L28) · [30](江苏省人民代表大会专门委员会工作条例（试行）.lean#L44) · [31](江苏省人民代表大会专门委员会工作条例（试行）.lean#L58) · [第 35 条 · 条件许可行为](条文补录901.lean#L116) |
+| [江苏省人民代表大会代表建议、批评和意见处理办法](原文/江苏省人民代表大会代表建议、批评和意见处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99e0b0182edd685dd3aad) | 27 | [第 5 条 · 义务](行为规范003.lean#L443) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L157) · [8](江苏省人民代表大会代表建议、批评和意见处理办法.lean#L11) · [第 10 条 · 主体许可行为](条文补录901.lean#L129) · [第 11 条 · 办理管理主体](条文补录2201.lean#L64) · [第 12 条 · 任一情形](条文补录001.lean#L415) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 15 条 · 义务](行为规范003.lean#L447) · [第 16 条 · 义务](行为规范003.lean#L451) · [第 17 条 · 条件义务](条文补录401.lean#L106) · [18](江苏省人民代表大会代表建议、批评和意见处理办法.lean#L26) · [第 20 条 · 数量上限](条文补录101.lean#L97) · [第 21 条 · 并列两项任务](条文补录1101.lean#L221) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 23 条 · 主体许可行为](条文补录901.lean#L142) · [第 24 条 · 分句条件义务](条文补录601.lean#L170) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L143) |
 | [江苏省人民代表大会代表议案处理办法](原文/江苏省人民代表大会代表议案处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901954159a9052821) | 22 | [2](江苏省人民代表大会代表议案处理办法.lean#L11) · [第 5 条 · 分句条件义务](条文补录601.lean#L183) · [第 6 条 · 义务](行为规范001.lean#L336) · [第 9 条 · 条件许可行为](条文补录901.lean#L155) · [第 10 条 · 条件许可行为](条文补录901.lean#L168) · [第 11 条 · 阶段义务](条文补录501.lean#L67) · [第 18 条 · 阶段义务](条文补录501.lean#L80) · [第 19 条 · 并列义务](条文补录401.lean#L119) · [21](江苏省人民代表大会代表议案处理办法.lean#L31) |
 | [江苏省人民代表大会常务委员会联系省人民代表大会代表办法](原文/江苏省人民代表大会常务委员会联系省人民代表大会代表办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128349cd574a7) | 20 | [第 3 条 · 直接负责事项](条文补录801.lean#L131) · [5](江苏省人民代表大会常务委员会联系省人民代表大会代表办法.lean#L11) · [第 7 条 · 条件许可行为](条文补录901.lean#L181) · [第 12 条 · 组织活动](条文补录1701.lean#L38) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 14 条 · 义务](行为规范001.lean#L343) · [第 15 条 · 直接负责事项](条文补录801.lean#L146) · [第 18 条 · 条件许可行为](条文补录901.lean#L194) · [19](江苏省人民代表大会常务委员会联系省人民代表大会代表办法.lean#L26) |
-| [江苏省人民代表大会常务委员会议事规则](原文/江苏省人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99bf60182edb71e8c2d2e) | 68 | [第 6 条 · 条件许可行为](条文补录901.lean#L207) · [第 10 条 · 过半数](条文补录101.lean#L108) · [第 16 条 · 条件义务](条文补录401.lean#L132) · [第 17 条 · 义务](行为规范003.lean#L458) · [第 20 条 · 分句条件义务](条文补录601.lean#L209) · [21](江苏省人民代表大会常务委员会议事规则.lean#L11) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 29 条 · 条件许可行为](条文补录901.lean#L220) · [第 38 条 · 条件许可行为](条文补录901.lean#L233) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [44](江苏省人民代表大会常务委员会议事规则.lean#L31) · [第 46 条 · 条件义务](条文补录401.lean#L145) · [第 51 条 · 义务](行为规范003.lean#L462) · [第 52 条 · 过半数](条文补录101.lean#L122) · [第 55 条 · 过半数](条文补录101.lean#L136) · [第 56 条 · 过半数](条文补录101.lean#L149) · [第 58 条 · 日数余量](条文补录001.lean#L432) · [第 62 条 · 期限余量](数值规则.lean#L137) · [第 63 条 · 义务](行为规范003.lean#L466) · [第 64 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 67 条 · 义务](行为规范003.lean#L470) |
-| [江苏省人民代表大会议事规则](原文/江苏省人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f00564f886c92) | 68 | [5](江苏省人民代表大会议事规则.lean#L11) · [第 7 条 · 比例下限](条文补录101.lean#L163) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 13 条 · 过半数](条文补录101.lean#L176) · [第 15 条 · 过半数](条文补录101.lean#L190) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 22 条 · 义务](行为规范001.lean#L350) · [第 23 条 · 条件义务](条文补录401.lean#L158) · [第 31 条 · 及时办理](条文补录1201.lean#L195) · [第 32 条 · 数量下限](条文补录101.lean#L205) · [第 40 条 · 及时办理](条文补录1201.lean#L208) · [第 44 条 · 如实提供](条文补录1201.lean#L221) · [第 45 条 · 数量下限](条文补录101.lean#L217) · [第 49 条 · 阶段义务](条文补录501.lean#L93) · [第 53 条 · 条件许可行为](条文补录901.lean#L246) · [第 54 条 · 分句条件义务](条文补录601.lean#L222) · [55](江苏省人民代表大会议事规则.lean#L33) · [第 56 条 · 条件义务](条文补录401.lean#L171) · [第 58 条 · 主体许可行为](条文补录901.lean#L259) · [第 59 条 · 条件义务](条文补录401.lean#L184) · [第 60 条 · 义务](行为规范001.lean#L354) · [第 65 条 · 过半数](条文补录101.lean#L229) |
-| [江苏省人民调解条例](原文/江苏省人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3ed8004d6) | 44 | [第 4 条 · 分项义务](条文补录301.lean#L348) · [第 5 条 · 义务](行为规范003.lean#L477) · [第 6 条 · 义务](行为规范003.lean#L481) · [第 11 条 · 村居委员会职责](条文补录701.lean#L196) · [第 15 条 · 日数余量](条文补录001.lean#L445) · [第 16 条 · 义务](行为规范003.lean#L485) · [18](江苏省人民调解条例.lean#L11) · [第 19 条 · 任一情形](条文补录001.lean#L460) · [第 27 条 · 清单义务适用](条文补录2001.lean#L69) · [第 30 条 · 建立或设立事项](条文补录1601.lean#L129) · [31](江苏省人民调解条例.lean#L40) · [第 32 条 · 工作日数余量](条文补录001.lean#L480) · [第 34 条 · 阶段义务](条文补录501.lean#L106) · [第 36 条 · 期限余量](数值规则.lean#L150) · [第 37 条 · 阶段义务](条文补录501.lean#L119) · [第 38 条 · 义务](行为规范003.lean#L489) · [第 39 条 · 义务](行为规范003.lean#L493) · [第 40 条 · 义务](行为规范003.lean#L497) |
+| [江苏省人民代表大会常务委员会议事规则](原文/江苏省人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99bf60182edb71e8c2d2e) | 68 | [第 6 条 · 条件许可行为](条文补录901.lean#L207) · [第 10 条 · 过半数](条文补录101.lean#L108) · [第 15 条 · 决定审批主体](条文补录2201.lean#L77) · [第 16 条 · 条件义务](条文补录401.lean#L132) · [第 17 条 · 义务](行为规范003.lean#L458) · [第 20 条 · 分句条件义务](条文补录601.lean#L209) · [21](江苏省人民代表大会常务委员会议事规则.lean#L11) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 29 条 · 条件许可行为](条文补录901.lean#L220) · [第 34 条 · 决定审批主体](条文补录2201.lean#L90) · [第 38 条 · 条件许可行为](条文补录901.lean#L233) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [44](江苏省人民代表大会常务委员会议事规则.lean#L31) · [第 46 条 · 条件义务](条文补录401.lean#L145) · [第 49 条 · 决定审批主体](条文补录2201.lean#L103) · [第 51 条 · 义务](行为规范003.lean#L462) · [第 52 条 · 过半数](条文补录101.lean#L122) · [第 55 条 · 过半数](条文补录101.lean#L136) · [第 56 条 · 过半数](条文补录101.lean#L149) · [第 58 条 · 日数余量](条文补录001.lean#L432) · [第 62 条 · 期限余量](数值规则.lean#L137) · [第 63 条 · 义务](行为规范003.lean#L466) · [第 64 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 67 条 · 义务](行为规范003.lean#L470) |
+| [江苏省人民代表大会议事规则](原文/江苏省人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f00564f886c92) | 68 | [5](江苏省人民代表大会议事规则.lean#L11) · [第 7 条 · 比例下限](条文补录101.lean#L163) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 13 条 · 过半数](条文补录101.lean#L176) · [第 15 条 · 过半数](条文补录101.lean#L190) · [第 18 条 · 决定审批主体](条文补录2201.lean#L116) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 22 条 · 义务](行为规范001.lean#L350) · [第 23 条 · 条件义务](条文补录401.lean#L158) · [第 31 条 · 及时办理](条文补录1201.lean#L195) · [第 32 条 · 数量下限](条文补录101.lean#L205) · [第 40 条 · 及时办理](条文补录1201.lean#L208) · [第 44 条 · 如实提供](条文补录1201.lean#L221) · [第 45 条 · 数量下限](条文补录101.lean#L217) · [第 48 条 · 组织实施主体](条文补录2201.lean#L129) · [第 49 条 · 阶段义务](条文补录501.lean#L93) · [第 53 条 · 条件许可行为](条文补录901.lean#L246) · [第 54 条 · 分句条件义务](条文补录601.lean#L222) · [55](江苏省人民代表大会议事规则.lean#L33) · [第 56 条 · 条件义务](条文补录401.lean#L171) · [第 58 条 · 主体许可行为](条文补录901.lean#L259) · [第 59 条 · 条件义务](条文补录401.lean#L184) · [第 60 条 · 义务](行为规范001.lean#L354) · [第 65 条 · 过半数](条文补录101.lean#L229) |
+| [江苏省人民调解条例](原文/江苏省人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3ed8004d6) | 44 | [第 4 条 · 分项义务](条文补录301.lean#L348) · [第 5 条 · 义务](行为规范003.lean#L477) · [第 6 条 · 义务](行为规范003.lean#L481) · [第 11 条 · 村居委员会职责](条文补录701.lean#L196) · [第 15 条 · 日数余量](条文补录001.lean#L445) · [第 16 条 · 义务](行为规范003.lean#L485) · [第 17 条 · 制定编制主体](条文补录2201.lean#L142) · [18](江苏省人民调解条例.lean#L11) · [第 19 条 · 任一情形](条文补录001.lean#L460) · [第 27 条 · 清单义务适用](条文补录2001.lean#L69) · [第 30 条 · 建立或设立事项](条文补录1601.lean#L129) · [31](江苏省人民调解条例.lean#L40) · [第 32 条 · 工作日数余量](条文补录001.lean#L480) · [第 34 条 · 阶段义务](条文补录501.lean#L106) · [第 36 条 · 期限余量](数值规则.lean#L150) · [第 37 条 · 阶段义务](条文补录501.lean#L119) · [第 38 条 · 义务](行为规范003.lean#L489) · [第 39 条 · 义务](行为规范003.lean#L493) · [第 40 条 · 义务](行为规范003.lean#L497) |
 | [江苏省企业事业单位内部治安保卫条例](原文/江苏省企业事业单位内部治安保卫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb329e8d52e1) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L366) · [第 4 条 · 义务](行为规范003.lean#L504) · [6](江苏省企业事业单位内部治安保卫条例.lean#L11) · [第 7 条 · 工作日数余量](条文补录001.lean#L494) · [第 9 条 · 义务](行为规范003.lean#L508) · [第 10 条 · 义务](行为规范003.lean#L512) · [第 12 条 · 数量下限](条文补录101.lean#L243) · [第 13 条 · 义务](行为规范003.lean#L516) · [第 14 条 · 义务](行为规范003.lean#L520) · [第 16 条 · 义务](行为规范003.lean#L524) · [第 17 条 · 期限余量](数值规则.lean#L164) · [第 18 条 · 年满周岁](条文补录101.lean#L256) · [19](江苏省企业事业单位内部治安保卫条例.lean#L26) · [第 20 条 · 分项义务](条文补录301.lean#L382) · [第 21 条 · 禁止行为](条文补录001.lean#L521) · [第 22 条 · 义务](行为规范003.lean#L528) · [第 23 条 · 标准规范核对](条文补录1401.lean#L104) · [第 24 条 · 分项义务](条文补录301.lean#L404) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 27 条 · 数量上限](条文补录101.lean#L267) · [第 28 条 · 数量上限](条文补录101.lean#L278) · [第 29 条 · 条件义务](条文补录401.lean#L197) · [第 30 条 · 条件义务](条文补录401.lean#L210) · [第 31 条 · 任一情形](条文补录001.lean#L542) · [第 32 条 · 任一情形](条文补录001.lean#L563) · [第 33 条 · 罚款区间](条文补录001.lean#L580) · [第 34 条 · 罚款区间](条文补录001.lean#L593) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 39 条 · 义务](行为规范003.lean#L532) |
 | [江苏省企业技术进步条例](原文/江苏省企业技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c84ec10931) | 35 | [第 4 条 · 义务](行为规范001.lean#L361) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 义务](行为规范001.lean#L365) · [第 8 条 · 义务](行为规范001.lean#L369) · [第 10 条 · 县级以上职责](条文补录701.lean#L209) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 13 条 · 义务](行为规范001.lean#L373) · [19](江苏省企业技术进步条例.lean#L11) · [21](江苏省企业技术进步条例.lean#L37) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 26 条 · 义务](行为规范001.lean#L377) · [第 29 条 · 主体许可行为](条文补录901.lean#L272) · [第 30 条 · 义务](行为规范001.lean#L381) · [第 31 条 · 义务](行为规范001.lean#L385) · [第 32 条 · 义务](行为规范001.lean#L389) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L182) |
 | [江苏省企业民主管理条例](原文/江苏省企业民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174a08a160174bf44d58f1141) | 33 | [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 5 条 · 义务](行为规范003.lean#L539) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 9 条 · 数量下限](条文补录101.lean#L289) · [第 10 条 · 义务](行为规范003.lean#L543) · [11](江苏省企业民主管理条例.lean#L11) · [12](江苏省企业民主管理条例.lean#L34) · [第 13 条 · 过半数](条文补录101.lean#L306) · [第 23 条 · 义务](行为规范003.lean#L547) · [第 24 条 · 分项义务](条文补录301.lean#L422) · [第 25 条 · 阶段义务](条文补录501.lean#L132) · [第 26 条 · 义务](行为规范003.lean#L551) · [第 28 条 · 罚款区间](数值规则.lean#L179) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L195) |
@@ -3310,7 +7679,44 @@ example : driverAge 16 ∧ ¬ minorPassengerRule 16 1 := by
 | [江苏省保护和促进华侨投资条例](原文/江苏省保护和促进华侨投资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d0e6c91094) | 34 | [第 3 条 · 普遍禁止](条文补录701.lean#L365) · [第 4 条 · 义务](行为规范003.lean#L789) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L671) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L312) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L685) · [第 15 条 · 义务](行为规范003.lean#L793) · [第 16 条 · 鼓励事项](条文补录1501.lean#L614) · [第 19 条 · 条件许可行为](条文补录901.lean#L350) · [第 22 条 · 条件许可行为](条文补录901.lean#L363) · [23](江苏省保护和促进华侨投资条例.lean#L11) · [26](江苏省保护和促进华侨投资条例.lean#L32) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 28 条 · 期限余量](数值规则.lean#L224) · [第 29 条 · 鼓励事项](条文补录1501.lean#L628) |
 | [江苏省保护和促进台湾同胞投资条例](原文/江苏省保护和促进台湾同胞投资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967b799f2e4856) | 33 | [第 3 条 · 普遍禁止](条文补录701.lean#L378) · [第 4 条 · 义务](行为规范003.lean#L800) · [8](江苏省保护和促进台湾同胞投资条例.lean#L11) · [第 11 条 · 规定要求核对](条文补录1401.lean#L169) · [第 12 条 · 义务](行为规范003.lean#L804) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L699) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L713) · [第 16 条 · 主体许可行为](条文补录901.lean#L376) · [23](江苏省保护和促进台湾同胞投资条例.lean#L26) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 25 条 · 义务](行为规范003.lean#L808) · [第 26 条 · 义务](行为规范003.lean#L812) · [第 27 条 · 期限余量](数值规则.lean#L239) · [第 31 条 · 列举情形之一](条文补录301.lean#L516) |
 | [江苏省保护和促进香港澳门投资条例](原文/江苏省保护和促进香港澳门投资条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967b7aa0dc4868) | 53 | [第 5 条 · 义务](行为规范001.lean#L415) · [第 10 条 · 鼓励事项](条文补录1501.lean#L642) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L727) · [第 13 条 · 政策表述与资格](条文补录1901.lean#L741) · [第 14 条 · 鼓励事项](条文补录1501.lean#L656) · [第 16 条 · 主体许可行为](条文补录901.lean#L389) · [第 17 条 · 主体许可行为](条文补录901.lean#L402) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L755) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L769) · [第 21 条 · 鼓励事项](条文补录1501.lean#L670) · [第 22 条 · 鼓励事项](条文补录1501.lean#L684) · [23](江苏省保护和促进香港澳门投资条例.lean#L11) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L783) · [第 25 条 · 义务](行为规范001.lean#L419) · [第 27 条 · 鼓励事项](条文补录1501.lean#L698) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L797) · [第 34 条 · 义务与禁止](条文补录601.lean#L326) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 38 条 · 主体许可行为](条文补录901.lean#L415) · [第 39 条 · 鼓励事项](条文补录1501.lean#L712) · [第 40 条 · 义务](行为规范001.lean#L423) · [第 43 条 · 条件许可行为](条文补录901.lean#L428) · [45](江苏省保护和促进香港澳门投资条例.lean#L32) · [第 46 条 · 义务](行为规范001.lean#L427) · [第 47 条 · 义务](行为规范001.lean#L431) · [第 48 条 · 主体许可行为](条文补录901.lean#L441) · [第 49 条 · 条件许可行为](条文补录901.lean#L454) |
-| [江苏省各级人民代表大会常务委员会人事任免工作条例](原文/江苏省各级人民代表大会常务委员会人事任免工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99bf60182edd716782e40) | 42 | [第 14 条 · 条件禁止](条文补录401.lean#L847) · [15](江苏省各级人民代表大会常务委员会人事任免工作条例.lean#L11) · [17](江苏省各级人民代表大会常务委员会人事任免工作条例.lean#L25) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1119) · [第 20 条 · 条件许可行为](条文补录901.lean#L857) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L598) · [35](江苏省各级人民代表大会常务委员会人事任免工作条例.lean#L42) · [第 36 条 · 书面方式](条文补录1201.lean#L871) · [第 37 条 · 加强工作](条文补录1701.lean#L311) |
+| [江苏省保障和促进宜兴陶瓷高质量发展条例](原文/江苏省保障和促进宜兴陶瓷高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c93f57c77346c) | 40 | [第 4 条 · 并列原则核对](条文补录1401.lean#L182) · [第 5 条 · 加强工作](条文补录1701.lean#L77) · [第 6 条 · 并列两项任务](条文补录1101.lean#L299) · [8](江苏省保障和促进宜兴陶瓷高质量发展条例.lean#L11) · [第 9 条 · 分句条件义务](条文补录601.lean#L352) · [第 10 条 · 义务](行为规范003.lean#L819) · [第 11 条 · 分句条件义务](条文补录601.lean#L365) · [12](江苏省保障和促进宜兴陶瓷高质量发展条例.lean#L28) · [第 13 条 · 并列两项任务](条文补录1101.lean#L312) · [第 14 条 · 并列两项任务](条文补录1101.lean#L325) · [第 15 条 · 并列两项任务](条文补录1101.lean#L338) · [第 16 条 · 鼓励事项](条文补录1501.lean#L726) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L811) · [第 18 条 · 加强工作](条文补录1701.lean#L90) · [第 19 条 · 义务](行为规范003.lean#L823) · [第 20 条 · 并列三项任务](条文补录1101.lean#L351) · [第 22 条 · 并列两项任务](条文补录1101.lean#L364) · [第 24 条 · 并列三项任务](条文补录1101.lean#L377) · [第 25 条 · 加强工作](条文补录1701.lean#L103) · [第 27 条 · 并列四项任务](条文补录1101.lean#L390) · [第 29 条 · 普遍禁止](条文补录701.lean#L391) · [第 30 条 · 义务](行为规范003.lean#L827) · [第 36 条 · 义务](行为规范003.lean#L831) · [第 37 条 · 并列两项任务](条文补录1101.lean#L403) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 40 条 · 施行日](条文补录001.lean#L709) |
+| [江苏省信访条例](原文/江苏省信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b63b679017b76003ac82279) | 73 | [第 5 条 · 义务](行为规范003.lean#L838) · [第 6 条 · 义务](行为规范003.lean#L842) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 8 条 · 义务](行为规范003.lean#L846) · [第 9 条 · 两项禁止](条文补录601.lean#L378) · [第 12 条 · 义务](行为规范003.lean#L850) · [第 17 条 · 义务](行为规范003.lean#L854) · [第 19 条 · 义务](行为规范003.lean#L858) · [第 20 条 · 义务](行为规范003.lean#L862) · [第 22 条 · 义务](行为规范003.lean#L866) · [第 24 条 · 数量上限](条文补录101.lean#L390) · [第 26 条 · 条件义务](条文补录401.lean#L288) · [第 27 条 · 期限余量](数值规则.lean#L252) · [28](江苏省信访条例.lean#L11) · [第 29 条 · 工作日数余量](条文补录001.lean#L722) · [第 34 条 · 条件义务](条文补录401.lean#L301) · [37](江苏省信访条例.lean#L49) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L325) · [第 40 条 · 日数余量](条文补录001.lean#L739) · [第 41 条 · 工作日数余量](条文补录001.lean#L753) · [第 42 条 · 日数余量](条文补录001.lean#L770) · [第 44 条 · 任一情形](条文补录001.lean#L785) · [第 45 条 · 任一情形](条文补录001.lean#L803) · [第 46 条 · 义务](行为规范003.lean#L870) · [第 48 条 · 任一情形](条文补录001.lean#L821) · [第 51 条 · 义务](行为规范003.lean#L874) · [第 52 条 · 义务](行为规范003.lean#L878) · [第 53 条 · 义务](行为规范003.lean#L882) · [第 54 条 · 义务](行为规范003.lean#L886) · [第 55 条 · 义务](行为规范003.lean#L890) · [第 56 条 · 日数余量](条文补录001.lean#L838) · [第 57 条 · 日数余量](条文补录001.lean#L852) · [第 60 条 · 分项禁止](条文补录301.lean#L536) · [第 65 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 66 条 · 及时办理](条文补录1201.lean#L338) · [第 70 条 · 刑事责任分支](条文补录1001.lean#L234) |
+| [江苏省全民义务植树条例](原文/江苏省全民义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd25b062899) | 19 | [2](江苏省全民义务植树条例.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L438) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 义务](行为规范001.lean#L442) · [第 7 条 · 年满周岁](条文补录101.lean#L404) · [第 8 条 · 义务](行为规范001.lean#L446) · [第 9 条 · 义务](行为规范001.lean#L450) · [第 10 条 · 义务](行为规范001.lean#L454) · [第 11 条 · 义务](行为规范001.lean#L458) · [15](江苏省全民义务植树条例.lean#L36) · [第 16 条 · 年满周岁](条文补录101.lean#L417) |
+| [江苏省全民健身条例](原文/江苏省全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b124b7a81) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L562) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L404) · [第 5 条 · 义务](行为规范001.lean#L465) · [第 6 条 · 义务](行为规范001.lean#L469) · [第 10 条 · 义务](行为规范001.lean#L473) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 12 条 · 义务](行为规范001.lean#L477) · [第 14 条 · 义务](行为规范001.lean#L481) · [第 15 条 · 鼓励事项](条文补录1501.lean#L740) · [第 16 条 · 标准规范核对](条文补录1401.lean#L195) · [17](江苏省全民健身条例.lean#L11) · [19](江苏省全民健身条例.lean#L32) · [第 20 条 · 鼓励事项](条文补录1501.lean#L754) · [第 21 条 · 禁止](行为规范001.lean#L485) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 23 条 · 义务](行为规范001.lean#L489) · [第 24 条 · 义务](行为规范001.lean#L493) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L247) |
+| [江苏省公共交通治安管理条例](原文/江苏省公共交通治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017efb597245684e) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L579) · [4](江苏省公共交通治安管理条例.lean#L11) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 6 条 · 义务](行为规范003.lean#L897) · [第 8 条 · 义务](行为规范003.lean#L901) · [第 11 条 · 义务](行为规范003.lean#L905) · [第 12 条 · 分句条件义务](条文补录601.lean#L404) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 14 条 · 数量下限](条文补录101.lean#L429) · [第 16 条 · 义务](行为规范003.lean#L909) · [第 17 条 · 义务](行为规范003.lean#L913) · [第 18 条 · 义务](行为规范003.lean#L917) · [第 20 条 · 分句条件义务](条文补录601.lean#L417) · [第 21 条 · 分句条件义务](条文补录601.lean#L430) · [第 25 条 · 分句条件义务](条文补录601.lean#L443) · [26](江苏省公共交通治安管理条例.lean#L27) · [第 28 条 · 分项禁止](条文补录301.lean#L596) · [第 29 条 · 义务](行为规范003.lean#L921) · [第 33 条 · 阶段义务](条文补录501.lean#L145) · [第 35 条 · 义务](行为规范003.lean#L925) · [第 36 条 · 条件义务](条文补录401.lean#L314) · [第 37 条 · 义务](行为规范003.lean#L929) · [第 38 条 · 义务](行为规范003.lean#L933) · [第 42 条 · 罚款区间](条文补录001.lean#L866) · [第 43 条 · 罚款区间](条文补录001.lean#L883) · [第 44 条 · 罚款区间](条文补录001.lean#L896) · [第 45 条 · 罚款区间](数值规则.lean#L265) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L273) |
+| [江苏省公共图书馆条例](原文/江苏省公共图书馆条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a5203554d1bb5) | 49 | [第 2 条 · 地域和事项](条文补录301.lean#L620) · [第 4 条 · 义务](行为规范003.lean#L940) · [第 5 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 义务](行为规范003.lean#L944) · [第 8 条 · 义务](行为规范003.lean#L948) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 10 条 · 义务](行为规范003.lean#L952) · [11](江苏省公共图书馆条例.lean#L11) · [第 12 条 · 标准规范核对](条文补录1401.lean#L208) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L825) · [第 15 条 · 政策表述与资格](条文补录1901.lean#L839) · [第 17 条 · 两项禁止](条文补录601.lean#L456) · [第 18 条 · 规定要求核对](条文补录1401.lean#L221) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L853) · [第 20 条 · 条件许可行为](条文补录901.lean#L467) · [第 21 条 · 期限余量](数值规则.lean#L278) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L867) · [第 23 条 · 周期办理](条文补录1201.lean#L351) · [第 26 条 · 条件义务](条文补录401.lean#L327) · [第 27 条 · 数量下限](条文补录101.lean#L440) · [第 28 条 · 支持事项](条文补录1501.lean#L768) · [第 30 条 · 政策表述与资格](条文补录1901.lean#L881) · [第 31 条 · 加强工作](条文补录1701.lean#L116) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L895) · [第 35 条 · 支持事项](条文补录1501.lean#L782) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L909) · [第 37 条 · 鼓励事项](条文补录1501.lean#L796) · [第 38 条 · 义务](行为规范003.lean#L956) · [第 39 条 · 义务](行为规范003.lean#L960) · [第 40 条 · 义务](行为规范003.lean#L964) · [第 41 条 · 鼓励事项](条文补录1501.lean#L810) · [第 42 条 · 义务](行为规范003.lean#L968) · [第 43 条 · 周期办理](条文补录1201.lean#L364) · [第 45 条 · 规定要求核对](条文补录1401.lean#L234) · [46](江苏省公共图书馆条例.lean#L37) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 48 条 · 法律法规转致](条文补录1001.lean#L299) · [第 49 条 · 施行日](条文补录001.lean#L909) |
+| [江苏省公共场所治安管理条例](原文/江苏省公共场所治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a520ccf131ff8) | 28 | [第 4 条 · 义务](行为规范003.lean#L975) · [第 5 条 · 义务](行为规范003.lean#L979) · [6](江苏省公共场所治安管理条例.lean#L11) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 11 条 · 分项义务](条文补录301.lean#L638) · [第 12 条 · 全部条件](条文补录001.lean#L922) · [第 13 条 · 分项义务](条文补录301.lean#L659) · [第 14 条 · 义务](行为规范003.lean#L983) · [第 15 条 · 日数余量](条文补录001.lean#L940) · [第 16 条 · 工作日数余量](条文补录001.lean#L953) · [第 17 条 · 工作日数余量](条文补录001.lean#L970) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 19 条 · 义务](行为规范003.lean#L987) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 21 条 · 义务](行为规范003.lean#L991) · [22](江苏省公共场所治安管理条例.lean#L27) · [第 23 条 · 法律行政法规转致](条文补录1001.lean#L312) · [第 24 条 · 罚款区间](数值规则.lean#L293) · [第 26 条 · 罚款区间](条文补录001.lean#L983) |
+| [江苏省公共文化服务促进条例](原文/江苏省公共文化服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c99cb30a7a) | 60 | [第 2 条 · 地域和事项](条文补录301.lean#L678) · [第 5 条 · 义务](行为规范001.lean#L500) · [第 7 条 · 直接负责事项](条文补录801.lean#L251) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L824) · [第 10 条 · 义务](行为规范001.lean#L504) · [第 11 条 · 义务](行为规范001.lean#L508) · [第 12 条 · 免费办理](条文补录1201.lean#L377) · [第 13 条 · 义务](行为规范001.lean#L512) · [第 14 条 · 鼓励事项](条文补录1501.lean#L838) · [第 15 条 · 无偿办理](条文补录1201.lean#L390) · [第 16 条 · 义务](行为规范001.lean#L516) · [第 17 条 · 义务](行为规范001.lean#L520) · [第 18 条 · 义务](行为规范001.lean#L524) · [第 20 条 · 义务](行为规范001.lean#L528) · [第 22 条 · 义务](行为规范001.lean#L532) · [第 23 条 · 义务](行为规范001.lean#L536) · [第 24 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 26 条 · 义务](行为规范001.lean#L540) · [第 27 条 · 义务](行为规范001.lean#L544) · [28](江苏省公共文化服务促进条例.lean#L11) · [第 29 条 · 义务](行为规范001.lean#L548) · [第 30 条 · 提前量](条文补录101.lean#L457) · [第 31 条 · 普遍禁止](条文补录701.lean#L417) · [第 32 条 · 义务](行为规范001.lean#L552) · [第 33 条 · 两项禁止](条文补录601.lean#L482) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L923) · [第 35 条 · 各级职责](条文补录701.lean#L430) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L937) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L951) · [第 40 条 · 各级职责](条文补录701.lean#L443) · [第 41 条 · 义务](行为规范001.lean#L556) · [第 42 条 · 会同办理](条文补录1201.lean#L403) · [第 44 条 · 直接负责事项](条文补录801.lean#L266) · [45](江苏省公共文化服务促进条例.lean#L33) · [第 46 条 · 义务](行为规范001.lean#L560) · [第 47 条 · 义务](行为规范001.lean#L564) · [第 48 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 50 条 · 义务](行为规范001.lean#L568) · [第 51 条 · 义务](行为规范001.lean#L572) · [第 52 条 · 义务](行为规范001.lean#L576) · [第 53 条 · 义务](行为规范001.lean#L580) · [第 56 条 · 倍数罚款](条文补录101.lean#L468) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L351) |
+| [江苏省公共法律服务条例](原文/江苏省公共法律服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a018431e85f821539) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L694) · [第 4 条 · 义务](行为规范001.lean#L587) · [第 5 条 · 职责分工事项](条文补录801.lean#L281) · [第 7 条 · 并列两项任务](条文补录1101.lean#L416) · [9](江苏省公共法律服务条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L591) · [第 12 条 · 义务](行为规范001.lean#L595) · [第 14 条 · 义务](行为规范001.lean#L599) · [第 15 条 · 义务](行为规范001.lean#L603) · [第 17 条 · 义务](行为规范001.lean#L607) · [第 19 条 · 标准规范核对](条文补录1401.lean#L247) · [第 20 条 · 义务](行为规范001.lean#L611) · [第 21 条 · 义务](行为规范001.lean#L615) · [第 22 条 · 各级职责](条文补录701.lean#L456) · [23](江苏省公共法律服务条例.lean#L35) · [第 24 条 · 各级职责](条文补录701.lean#L469) · [第 25 条 · 会同办理](条文补录1201.lean#L416) · [第 31 条 · 义务](行为规范001.lean#L619) · [第 32 条 · 县级以上职责](条文补录701.lean#L482) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L965) · [第 35 条 · 义务](行为规范001.lean#L623) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 37 条 · 义务](行为规范001.lean#L627) · [第 38 条 · 义务](行为规范001.lean#L631) · [第 39 条 · 义务](行为规范001.lean#L635) · [第 40 条 · 鼓励事项](条文补录1501.lean#L852) · [第 41 条 · 鼓励事项](条文补录1501.lean#L866) · [第 43 条 · 义务](行为规范001.lean#L639) · [第 44 条 · 义务](行为规范001.lean#L643) · [第 45 条 · 义务](行为规范001.lean#L647) · [第 46 条 · 义务](行为规范001.lean#L651) · [第 47 条 · 义务](行为规范001.lean#L655) · [第 48 条 · 法律法规转致](条文补录1001.lean#L364) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L377) |
+| [江苏省公证条例](原文/江苏省公证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c887f60967) | 48 | [第 3 条 · 法律行政法规转致](条文补录1001.lean#L390) · [第 6 条 · 职责分工事项](条文补录801.lean#L296) · [第 7 条 · 义务](行为规范003.lean#L998) · [第 8 条 · 义务](行为规范003.lean#L1002) · [第 9 条 · 条件义务](条文补录401.lean#L340) · [10](江苏省公证条例.lean#L11) · [第 11 条 · 分句条件义务](条文补录601.lean#L495) · [第 12 条 · 义务](行为规范003.lean#L1006) · [16](江苏省公证条例.lean#L34) · [第 17 条 · 义务](行为规范003.lean#L1010) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L508) · [第 19 条 · 期限余量](数值规则.lean#L307) · [第 20 条 · 数量上限](条文补录101.lean#L482) · [第 21 条 · 列举情形之一](条文补录301.lean#L711) · [第 22 条 · 规定要求核对](条文补录1401.lean#L260) · [第 26 条 · 阶段义务](条文补录501.lean#L158) · [第 28 条 · 工作日数余量](条文补录001.lean#L1000) · [第 32 条 · 主体许可行为](条文补录901.lean#L480) · [第 33 条 · 义务](行为规范003.lean#L1014) · [第 35 条 · 义务](行为规范003.lean#L1018) · [第 36 条 · 义务](行为规范003.lean#L1022) · [第 37 条 · 义务](行为规范003.lean#L1026) · [第 39 条 · 书面方式](条文补录1201.lean#L429) · [第 40 条 · 义务](行为规范003.lean#L1030) · [第 41 条 · 义务](行为规范003.lean#L1034) · [第 42 条 · 义务](行为规范003.lean#L1038) · [第 44 条 · 条件义务](条文补录401.lean#L353) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L416) |
+| [江苏省公路条例](原文/江苏省公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c8baca3b7c) | 78 | [第 3 条 · 各级职责](条文补录701.lean#L495) · [第 4 条 · 职责分工事项](条文补录801.lean#L311) · [第 6 条 · 义务](行为规范003.lean#L1045) · [第 7 条 · 禁止](行为规范003.lean#L1049) · [第 8 条 · 规划方案核对](条文补录1401.lean#L273) · [第 10 条 · 规划方案核对](条文补录1401.lean#L286) · [第 12 条 · 义务](行为规范003.lean#L1053) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 15 条 · 分句条件禁止](条文补录601.lean#L521) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 17 条 · 分句条件义务](条文补录601.lean#L534) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 20 条 · 义务](行为规范003.lean#L1057) · [第 21 条 · 加强工作](条文补录1701.lean#L129) · [第 22 条 · 阶段义务](条文补录501.lean#L171) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L547) · [24](江苏省公路条例.lean#L11) · [第 27 条 · 分句条件义务](条文补录601.lean#L560) · [第 28 条 · 条件义务](条文补录401.lean#L366) · [第 30 条 · 条件义务](条文补录401.lean#L379) · [第 31 条 · 及时办理](条文补录1201.lean#L442) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 33 条 · 义务](行为规范003.lean#L1061) · [第 34 条 · 期限余量](数值规则.lean#L321) · [第 35 条 · 数量下限](条文补录101.lean#L493) · [第 37 条 · 分项禁止](条文补录301.lean#L730) · [第 38 条 · 数量下限](条文补录101.lean#L506) · [第 40 条 · 加强工作](条文补录1701.lean#L142) · [第 41 条 · 阶段义务](条文补录501.lean#L184) · [第 42 条 · 规定要求核对](条文补录1401.lean#L299) · [第 43 条 · 义务](行为规范003.lean#L1065) · [第 45 条 · 义务](行为规范003.lean#L1069) · [第 46 条 · 条件义务](条文补录401.lean#L392) · [第 47 条 · 数量下限](条文补录101.lean#L519) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 50 条 · 条件下的义务与禁止](条文补录601.lean#L573) · [第 52 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 53 条 · 会同办理](条文补录1201.lean#L455) · [第 54 条 · 义务](行为规范003.lean#L1073) · [第 55 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 56 条 · 规定要求核对](条文补录1401.lean#L312) · [57](江苏省公路条例.lean#L30) · [第 58 条 · 数量上限](条文补录101.lean#L531) · [第 61 条 · 普遍禁止](条文补录701.lean#L508) · [第 63 条 · 罚款区间](条文补录001.lean#L1018) · [第 64 条 · 罚款区间](条文补录001.lean#L1031) · [第 65 条 · 罚款区间](条文补录001.lean#L1049) · [第 66 条 · 罚款区间](条文补录001.lean#L1062) · [第 67 条 · 罚款区间](条文补录001.lean#L1075) · [第 68 条 · 分句条件义务](条文补录601.lean#L586) · [第 70 条 · 罚款区间](条文补录001.lean#L1089) · [第 71 条 · 罚款区间](条文补录001.lean#L1103) · [第 74 条 · 条件许可行为](条文补录901.lean#L493) · [第 75 条 · 条件义务](条文补录401.lean#L405) · [第 76 条 · 刑事责任分支](条文补录1001.lean#L429) |
+| [江苏省养老服务条例](原文/江苏省养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184312e43670f0a) | 86 | [第 2 条 · 地域和事项](条文补录301.lean#L752) · [第 5 条 · 义务](行为规范004.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L326) · [第 7 条 · 支持事项](条文补录1501.lean#L880) · [8](江苏省养老服务条例.lean#L11) · [第 9 条 · 义务](行为规范004.lean#L16) · [第 10 条 · 并列四项任务](条文补录1101.lean#L429) · [第 12 条 · 加强工作](条文补录1701.lean#L155) · [第 13 条 · 义务](行为规范004.lean#L20) · [第 14 条 · 加强工作](条文补录1701.lean#L168) · [第 15 条 · 义务](行为规范004.lean#L24) · [第 16 条 · 乡镇和街道职责](条文补录701.lean#L521) · [第 18 条 · 义务](行为规范004.lean#L28) · [第 19 条 · 义务](行为规范004.lean#L32) · [第 20 条 · 义务](行为规范004.lean#L36) · [第 21 条 · 义务](行为规范004.lean#L40) · [第 22 条 · 分句条件义务](条文补录601.lean#L599) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L979) · [第 26 条 · 并列两项任务](条文补录1101.lean#L442) · [第 27 条 · 义务](行为规范004.lean#L44) · [第 28 条 · 义务](行为规范004.lean#L48) · [第 30 条 · 义务](行为规范004.lean#L52) · [第 31 条 · 依指定依据办理](条文补录1201.lean#L468) · [第 32 条 · 普遍禁止](条文补录701.lean#L534) · [第 33 条 · 乡镇和街道职责](条文补录701.lean#L547) · [34](江苏省养老服务条例.lean#L28) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L993) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 37 条 · 并列两项任务](条文补录1101.lean#L455) · [第 38 条 · 义务](行为规范004.lean#L56) · [第 39 条 · 义务](行为规范004.lean#L60) · [第 40 条 · 阶段义务](条文补录501.lean#L197) · [第 41 条 · 义务](行为规范004.lean#L64) · [第 42 条 · 并列两项任务](条文补录1101.lean#L468) · [第 43 条 · 义务](行为规范004.lean#L68) · [第 44 条 · 义务](行为规范004.lean#L72) · [第 45 条 · 义务](行为规范004.lean#L76) · [第 46 条 · 义务](行为规范004.lean#L80) · [第 47 条 · 日数余量](条文补录001.lean#L1118) · [第 48 条 · 提前量](条文补录101.lean#L544) · [第 49 条 · 义务](行为规范004.lean#L84) · [第 51 条 · 并列义务](条文补录401.lean#L418) · [第 52 条 · 主体许可行为](条文补录901.lean#L506) · [第 55 条 · 义务](行为规范004.lean#L88) · [第 56 条 · 并列两项任务](条文补录1101.lean#L481) · [第 57 条 · 义务](行为规范004.lean#L92) · [第 58 条 · 义务](行为规范004.lean#L96) · [第 59 条 · 鼓励事项](条文补录1501.lean#L894) · [第 60 条 · 县级以上职责](条文补录701.lean#L560) · [第 62 条 · 政策表述与事项](条文补录1901.lean#L1007) · [第 64 条 · 县级以上职责](条文补录701.lean#L573) · [第 65 条 · 并列义务](条文补录401.lean#L431) · [第 66 条 · 义务](行为规范004.lean#L100) · [第 68 条 · 义务](行为规范004.lean#L104) · [第 69 条 · 义务](行为规范004.lean#L108) · [第 70 条 · 义务](行为规范004.lean#L112) · [第 71 条 · 义务](行为规范004.lean#L116) · [第 73 条 · 义务](行为规范004.lean#L120) · [第 74 条 · 义务](行为规范004.lean#L124) · [第 75 条 · 义务](行为规范004.lean#L128) · [第 76 条 · 义务](行为规范004.lean#L132) · [第 77 条 · 义务](行为规范004.lean#L136) · [第 79 条 · 法律行政法规转致](条文补录1001.lean#L442) · [第 80 条 · 罚款区间](数值规则.lean#L335) · [第 81 条 · 罚款区间](条文补录001.lean#L1134) · [第 82 条 · 罚款区间](条文补录001.lean#L1153) · [第 83 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 84 条 · 刑事责任分支](条文补录1001.lean#L468) |
+| [江苏省内河水域船舶污染防治条例](原文/江苏省内河水域船舶污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bb997a41604) | 36 | [2](江苏省内河水域船舶污染防治条例.lean#L11) · [第 3 条 · 义务](行为规范004.lean#L143) · [6](江苏省内河水域船舶污染防治条例.lean#L32) · [第 7 条 · 规定要求核对](条文补录1401.lean#L325) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 12 条 · 分句条件义务](条文补录601.lean#L612) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 20 条 · 会同办理](条文补录1201.lean#L481) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L625) · [第 26 条 · 条件义务](条文补录401.lean#L444) · [第 27 条 · 条件下的义务与禁止](条文补录601.lean#L638) · [第 28 条 · 法律法规转致](条文补录1001.lean#L481) · [第 29 条 · 罚款区间](条文补录001.lean#L1166) · [第 30 条 · 罚款区间](条文补录001.lean#L1181) · [第 31 条 · 罚款区间](数值规则.lean#L348) · [第 32 条 · 罚款区间](条文补录001.lean#L1194) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L494) |
+| [江苏省农业机械安全监督管理条例](原文/江苏省农业机械安全监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4c962059f) | 42 | [第 4 条 · 义务](行为规范004.lean#L150) · [第 5 条 · 职责分工事项](条文补录801.lean#L341) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L908) · [第 7 条 · 义务](行为规范004.lean#L154) · [第 8 条 · 分句条件义务](条文补录601.lean#L651) · [第 9 条 · 数量下限](条文补录101.lean#L555) · [第 10 条 · 数量下限](条文补录101.lean#L568) · [第 11 条 · 条件义务](条文补录401.lean#L457) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L664) · [第 13 条 · 义务](行为规范004.lean#L158) · [第 14 条 · 数量下限](条文补录101.lean#L581) · [第 15 条 · 阶段义务](条文补录501.lean#L210) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 17 条 · 义务](行为规范004.lean#L162) · [第 19 条 · 义务](行为规范004.lean#L166) · [第 21 条 · 义务](行为规范004.lean#L170) · [第 23 条 · 未满周岁](条文补录101.lean#L594) · [第 25 条 · 依指定依据办理](条文补录1201.lean#L494) · [26](江苏省农业机械安全监督管理条例.lean#L11) · [第 27 条 · 义务](行为规范004.lean#L174) · [第 28 条 · 义务](行为规范004.lean#L178) · [第 29 条 · 及时办理](条文补录1201.lean#L507) · [第 30 条 · 条件义务](条文补录401.lean#L470) · [第 31 条 · 并列两项任务](条文补录1101.lean#L494) · [第 32 条 · 义务](行为规范004.lean#L182) · [34](江苏省农业机械安全监督管理条例.lean#L27) · [第 35 条 · 条件义务](条文补录401.lean#L483) · [第 36 条 · 及时办理](条文补录1201.lean#L520) · [第 37 条 · 罚款区间](数值规则.lean#L361) · [第 38 条 · 罚款区间](条文补录001.lean#L1207) · [第 39 条 · 罚款区间](条文补录001.lean#L1220) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L507) |
+| [江苏省农业机械管理条例](原文/江苏省农业机械管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c3c41eb50eab) | 44 | [第 3 条 · 地域和事项](条文补录301.lean#L769) · [第 4 条 · 县级以上职责](条文补录701.lean#L586) · [第 5 条 · 加强工作](条文补录1701.lean#L181) · [第 6 条 · 义务](行为规范004.lean#L189) · [第 8 条 · 义务](行为规范004.lean#L193) · [第 10 条 · 加强工作](条文补录1701.lean#L194) · [11](江苏省农业机械管理条例.lean#L11) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 14 条 · 义务](行为规范004.lean#L197) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 19 条 · 免费办理](条文补录1201.lean#L533) · [第 20 条 · 义务](行为规范004.lean#L201) · [第 21 条 · 直接负责事项](条文补录801.lean#L356) · [第 22 条 · 任一情形](条文补录001.lean#L1233) · [第 24 条 · 义务](行为规范004.lean#L205) · [第 27 条 · 规定要求核对](条文补录1401.lean#L338) · [第 29 条 · 鼓励事项](条文补录1501.lean#L922) · [第 30 条 · 全部条件](条文补录001.lean#L1251) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 33 条 · 义务](行为规范004.lean#L209) · [第 34 条 · 并列两项任务](条文补录1101.lean#L507) · [第 35 条 · 义务](行为规范004.lean#L213) · [第 36 条 · 义务](行为规范004.lean#L217) · [第 37 条 · 义务](行为规范004.lean#L221) · [第 38 条 · 并列三项任务](条文补录1101.lean#L520) · [第 39 条 · 免费办理](条文补录1201.lean#L546) · [40](江苏省农业机械管理条例.lean#L38) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 42 条 · 倍数罚款](条文补录101.lean#L605) |
+| [江苏省农业生态环境保护条例](原文/江苏省农业生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bbe2aaf393e) | 40 | [2](江苏省农业生态环境保护条例.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L662) · [第 6 条 · 义务](行为规范001.lean#L666) · [第 9 条 · 义务](行为规范001.lean#L670) · [第 11 条 · 义务](行为规范001.lean#L674) · [第 12 条 · 义务](行为规范001.lean#L678) · [第 13 条 · 义务](行为规范001.lean#L682) · [第 14 条 · 义务](行为规范001.lean#L686) · [第 15 条 · 义务](行为规范001.lean#L690) · [第 17 条 · 义务](行为规范001.lean#L694) · [第 18 条 · 各级职责](条文补录701.lean#L599) · [第 19 条 · 及时办理](条文补录1201.lean#L559) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 23 条 · 义务](行为规范001.lean#L698) · [第 24 条 · 义务](行为规范001.lean#L702) · [第 25 条 · 加强工作](条文补录1701.lean#L207) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 27 条 · 条件义务](条文补录401.lean#L496) · [第 30 条 · 义务](行为规范001.lean#L706) · [第 31 条 · 如实提供](条文补录1201.lean#L572) · [第 32 条 · 立即办理](条文补录1201.lean#L585) · [35](江苏省农业生态环境保护条例.lean#L27) · [第 36 条 · 条件许可行为](条文补录901.lean#L519) · [第 37 条 · 条件许可行为](条文补录901.lean#L532) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L533) |
+| [江苏省农业综合开发管理条例](原文/江苏省农业综合开发管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0bb53ae0cc5) | 33 | [第 2 条 · 地域和事项](条文补录301.lean#L785) · [第 5 条 · 加强工作](条文补录1701.lean#L220) · [第 6 条 · 职责分工事项](条文补录801.lean#L371) · [第 7 条 · 义务](行为规范004.lean#L228) · [第 9 条 · 全部条件](条文补录001.lean#L1269) · [第 10 条 · 全部条件](条文补录001.lean#L1287) · [第 11 条 · 全部条件](条文补录001.lean#L1306) · [第 13 条 · 义务](行为规范004.lean#L232) · [第 14 条 · 依指定依据办理](条文补录1201.lean#L598) · [第 15 条 · 阶段义务](条文补录501.lean#L223) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 19 条 · 义务](行为规范004.lean#L236) · [20](江苏省农业综合开发管理条例.lean#L11) · [22](江苏省农业综合开发管理条例.lean#L34) · [第 25 条 · 并列三项任务](条文补录1101.lean#L533) · [第 27 条 · 义务](行为规范004.lean#L240) · [第 29 条 · 罚款区间](数值规则.lean#L374) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L559) |
+| [江苏省农产品质量安全条例](原文/江苏省农产品质量安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97ced31e29c5) | 64 | [第 2 条 · 条件义务](条文补录401.lean#L509) · [第 4 条 · 县级以上职责](条文补录701.lean#L612) · [第 5 条 · 直接负责事项](条文补录801.lean#L386) · [第 6 条 · 义务](行为规范004.lean#L247) · [第 7 条 · 义务](行为规范004.lean#L251) · [第 8 条 · 义务](行为规范004.lean#L255) · [第 9 条 · 各级职责](条文补录701.lean#L625) · [第 11 条 · 义务](行为规范004.lean#L259) · [第 12 条 · 义务](行为规范004.lean#L263) · [第 14 条 · 分句条件义务](条文补录601.lean#L677) · [第 15 条 · 义务](行为规范004.lean#L267) · [第 16 条 · 义务](行为规范004.lean#L271) · [第 17 条 · 县级以上职责](条文补录701.lean#L638) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L611) · [第 21 条 · 义务](行为规范004.lean#L275) · [第 22 条 · 义务](行为规范004.lean#L279) · [第 24 条 · 条件义务](条文补录401.lean#L522) · [第 25 条 · 义务](行为规范004.lean#L283) · [第 26 条 · 义务](行为规范004.lean#L287) · [第 27 条 · 分句条件义务](条文补录601.lean#L690) · [第 28 条 · 并列三项任务](条文补录1101.lean#L546) · [第 29 条 · 禁止行为](条文补录001.lean#L1324) · [第 30 条 · 义务](行为规范004.lean#L291) · [第 31 条 · 县级以上职责](条文补录701.lean#L651) · [第 32 条 · 义务](行为规范004.lean#L295) · [第 33 条 · 规定要求核对](条文补录1401.lean#L351) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L703) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L1021) · [第 36 条 · 分句条件义务](条文补录601.lean#L716) · [第 37 条 · 普遍禁止](条文补录701.lean#L664) · [第 38 条 · 各级职责](条文补录701.lean#L677) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L298) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1035) · [第 42 条 · 条件义务](条文补录401.lean#L535) · [第 44 条 · 义务](行为规范004.lean#L299) · [第 45 条 · 立即办理](条文补录1201.lean#L624) · [第 47 条 · 义务](行为规范004.lean#L303) · [第 48 条 · 义务](行为规范004.lean#L307) · [第 49 条 · 义务与禁止](条文补录601.lean#L729) · [第 51 条 · 义务](行为规范004.lean#L311) · [第 52 条 · 义务](行为规范004.lean#L315) · [第 53 条 · 义务](行为规范004.lean#L319) · [第 54 条 · 义务](行为规范004.lean#L323) · [55](江苏省农产品质量安全条例.lean#L11) · [第 56 条 · 主体权利行使](条文补录901.lean#L545) · [57](江苏省农产品质量安全条例.lean#L26) · [第 58 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 59 条 · 法律法规转致](条文补录1001.lean#L572) · [第 60 条 · 罚款区间](条文补录001.lean#L1347) · [第 61 条 · 罚款区间](数值规则.lean#L387) · [第 62 条 · 罚款区间](条文补录001.lean#L1360) |
+| [江苏省农村公路条例](原文/江苏省农村公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101712a46a2ed3f60) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L802) · [第 4 条 · 义务](行为规范004.lean#L330) · [第 5 条 · 职责分工事项](条文补录801.lean#L401) · [第 7 条 · 县级以上职责](条文补录701.lean#L690) · [第 8 条 · 县级以上职责](条文补录701.lean#L703) · [第 9 条 · 义务](行为规范004.lean#L334) · [第 11 条 · 规划方案核对](条文补录1401.lean#L364) · [12](江苏省农村公路条例.lean#L11) · [15](江苏省农村公路条例.lean#L37) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 19 条 · 鼓励事项](条文补录1501.lean#L936) · [第 20 条 · 义务](行为规范004.lean#L338) · [第 21 条 · 分句条件义务](条文补录601.lean#L742) · [第 22 条 · 分句条件义务](条文补录601.lean#L755) · [第 24 条 · 并列两项任务](条文补录1101.lean#L559) · [第 26 条 · 条件义务](条文补录401.lean#L548) · [第 27 条 · 分项禁止](条文补录301.lean#L819) · [第 29 条 · 并列三项任务](条文补录1101.lean#L572) · [第 32 条 · 义务](行为规范004.lean#L342) · [第 34 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 37 条 · 并列三项任务](条文补录1101.lean#L585) · [第 38 条 · 周期办理](条文补录1201.lean#L637) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 42 条 · 并列五项任务](条文补录1101.lean#L598) · [第 43 条 · 县级以上职责](条文补录701.lean#L716) · [第 44 条 · 义务](行为规范004.lean#L346) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1049) · [第 47 条 · 结合特定情况办理](条文补录1801.lean#L194) · [第 48 条 · 县级以上职责](条文补录701.lean#L729) · [第 49 条 · 罚款区间](条文补录001.lean#L1377) · [第 50 条 · 罚款区间](条文补录001.lean#L1390) · [第 51 条 · 罚款区间](条文补录001.lean#L1404) · [第 52 条 · 罚款区间](数值规则.lean#L400) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L585) |
+| [江苏省农村土地承包经营权保护条例](原文/江苏省农村土地承包经营权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176d16f242e5782) | 39 | [第 3 条 · 普遍禁止](条文补录701.lean#L742) · [第 5 条 · 规定要求核对](条文补录1401.lean#L377) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 7 条 · 直接负责事项](条文补录801.lean#L416) · [第 8 条 · 义务与禁止](条文补录601.lean#L768) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L468) · [13](江苏省农村土地承包经营权保护条例.lean#L11) · [第 15 条 · 两项禁止](条文补录601.lean#L781) · [第 16 条 · 数量上限](条文补录101.lean#L620) · [第 17 条 · 条件许可行为](条文补录901.lean#L558) · [第 19 条 · 条件义务](条文补录401.lean#L561) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 21 条 · 分句条件义务](条文补录601.lean#L794) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 23 条 · 义务](行为规范004.lean#L353) · [第 24 条 · 义务](行为规范004.lean#L357) · [第 26 条 · 义务](行为规范004.lean#L361) · [第 27 条 · 条件义务](条文补录401.lean#L574) · [第 30 条 · 条件下的两项禁止](条文补录601.lean#L807) · [第 31 条 · 分句条件义务](条文补录601.lean#L820) · [第 32 条 · 期限余量](数值规则.lean#L414) · [34](江苏省农村土地承包经营权保护条例.lean#L35) |
+| [江苏省农村扶贫开发条例](原文/江苏省农村扶贫开发条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c644350714) | 32 | [第 2 条 · 地域和事项](条文补录301.lean#L845) · [第 5 条 · 义务](行为规范004.lean#L368) · [第 6 条 · 义务](行为规范004.lean#L372) · [第 7 条 · 义务](行为规范004.lean#L376) · [第 9 条 · 期限余量](数值规则.lean#L429) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 11 条 · 义务](行为规范004.lean#L380) · [第 12 条 · 义务](行为规范004.lean#L384) · [13](江苏省农村扶贫开发条例.lean#L11) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 15 条 · 义务](行为规范004.lean#L388) · [第 17 条 · 义务](行为规范004.lean#L392) · [第 18 条 · 义务](行为规范004.lean#L396) · [第 20 条 · 义务](行为规范004.lean#L400) · [第 22 条 · 义务](行为规范004.lean#L404) · [23](江苏省农村扶贫开发条例.lean#L28) · [第 25 条 · 义务](行为规范004.lean#L408) · [第 26 条 · 义务](行为规范004.lean#L412) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L624) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L637) |
+| [江苏省农村水利条例](原文/江苏省农村水利条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176d0784e0c4754) | 62 | [第 2 条 · 地域和事项](条文补录301.lean#L862) · [第 4 条 · 义务](行为规范004.lean#L419) · [第 5 条 · 职责分工事项](条文补录801.lean#L431) · [第 6 条 · 主体权利行使](条文补录901.lean#L571) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L833) · [第 8 条 · 主体许可行为](条文补录901.lean#L584) · [第 9 条 · 阶段义务](条文补录501.lean#L236) · [第 10 条 · 阶段义务](条文补录501.lean#L249) · [第 12 条 · 规划方案核对](条文补录1401.lean#L390) · [第 13 条 · 义务](行为规范004.lean#L423) · [15](江苏省农村水利条例.lean#L11) · [第 16 条 · 并列三项任务](条文补录1101.lean#L611) · [第 18 条 · 组织开展活动](条文补录1701.lean#L233) · [第 19 条 · 职责分工事项](条文补录801.lean#L446) · [第 20 条 · 并列三项任务](条文补录1101.lean#L624) · [第 21 条 · 义务](行为规范004.lean#L427) · [第 22 条 · 义务](行为规范004.lean#L431) · [第 24 条 · 主体许可行为](条文补录901.lean#L597) · [第 25 条 · 义务](行为规范004.lean#L435) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 27 条 · 政策表述与方式](条文补录1901.lean#L1063) · [第 28 条 · 义务](行为规范004.lean#L439) · [第 29 条 · 县级以上职责](条文补录701.lean#L755) · [30](江苏省农村水利条例.lean#L27) · [第 32 条 · 禁止](行为规范004.lean#L443) · [第 33 条 · 义务](行为规范004.lean#L447) · [第 36 条 · 条件义务](条文补录401.lean#L587) · [第 37 条 · 分句条件义务](条文补录601.lean#L846) · [第 38 条 · 普遍禁止](条文补录701.lean#L768) · [第 39 条 · 义务](行为规范004.lean#L451) · [第 40 条 · 分句条件义务](条文补录601.lean#L859) · [第 41 条 · 政策表述与资格](条文补录1901.lean#L1077) · [第 43 条 · 义务](行为规范004.lean#L455) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L1091) · [第 45 条 · 并列两项任务](条文补录1101.lean#L637) · [第 46 条 · 制定文件](条文补录1601.lean#L337) · [第 47 条 · 县级以上职责](条文补录701.lean#L781) · [第 49 条 · 义务](行为规范004.lean#L459) · [第 50 条 · 义务](行为规范004.lean#L463) · [第 52 条 · 义务](行为规范004.lean#L467) · [第 53 条 · 并列三项任务](条文补录1101.lean#L650) · [第 54 条 · 义务](行为规范004.lean#L471) · [第 55 条 · 加强工作](条文补录1701.lean#L246) · [第 57 条 · 罚款区间](数值规则.lean#L448) · [第 58 条 · 罚款区间](条文补录001.lean#L1421) |
+| [江苏省农村集体资产管理条例](原文/江苏省农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01645f4357f27f33) | 63 | [第 2 条 · 地域和事项](条文补录301.lean#L879) · [第 5 条 · 县级以上职责](条文补录701.lean#L794) · [第 8 条 · 分项义务](条文补录301.lean#L897) · [第 9 条 · 义务](行为规范004.lean#L478) · [第 12 条 · 比例下限](条文补录101.lean#L632) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 19 条 · 义务](行为规范004.lean#L482) · [第 20 条 · 规定要求核对](条文补录1401.lean#L403) · [第 22 条 · 义务](行为规范004.lean#L486) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 24 条 · 条件许可行为](条文补录901.lean#L610) · [第 26 条 · 义务](行为规范004.lean#L490) · [第 29 条 · 义务](行为规范004.lean#L494) · [第 31 条 · 加强工作](条文补录1701.lean#L259) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L350) · [第 33 条 · 任一情形](条文补录001.lean#L1434) · [第 34 条 · 数量下限](条文补录101.lean#L647) · [第 35 条 · 义务](行为规范004.lean#L498) · [37](江苏省农村集体资产管理条例.lean#L11) · [第 38 条 · 期限余量](数值规则.lean#L461) · [第 39 条 · 义务](行为规范004.lean#L502) · [第 40 条 · 义务](行为规范004.lean#L506) · [第 42 条 · 工作日数余量](条文补录001.lean#L1452) · [45](江苏省农村集体资产管理条例.lean#L28) · [第 46 条 · 法律行政法规转致](条文补录1001.lean#L650) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1105) · [第 50 条 · 直接负责事项](条文补录801.lean#L461) · [第 51 条 · 义务](行为规范004.lean#L510) · [第 52 条 · 义务](行为规范004.lean#L514) · [第 56 条 · 义务](行为规范004.lean#L518) · [第 57 条 · 法律行政法规转致](条文补录1001.lean#L663) · [第 58 条 · 条件许可行为](条文补录901.lean#L623) · [第 62 条 · 法律行政法规转致](条文补录1001.lean#L676) |
+| [江苏省农民专业合作社条例](原文/江苏省农民专业合作社条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca2554e017ca609f54408e0) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L926) · [第 4 条 · 普遍禁止](条文补录701.lean#L807) · [第 5 条 · 义务](行为规范001.lean#L713) · [第 9 条 · 条件义务](条文补录401.lean#L600) · [第 10 条 · 义务](行为规范001.lean#L717) · [第 11 条 · 规定要求核对](条文补录1401.lean#L416) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L1119) · [第 15 条 · 条件许可行为](条文补录901.lean#L636) · [17](江苏省农民专业合作社条例.lean#L11) · [18](江苏省农民专业合作社条例.lean#L29) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 21 条 · 条件义务](条文补录401.lean#L613) · [第 22 条 · 义务](行为规范001.lean#L721) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1133) · [第 24 条 · 义务](行为规范001.lean#L725) · [第 25 条 · 鼓励事项](条文补录1501.lean#L950) · [第 26 条 · 义务](行为规范001.lean#L729) · [第 27 条 · 义务](行为规范001.lean#L733) · [第 28 条 · 义务](行为规范001.lean#L737) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L1147) · [第 30 条 · 义务](行为规范001.lean#L741) · [第 31 条 · 义务](行为规范001.lean#L745) · [第 34 条 · 义务](行为规范001.lean#L749) · [第 35 条 · 鼓励事项](条文补录1501.lean#L964) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1161) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L1175) · [第 39 条 · 义务](行为规范001.lean#L753) · [第 40 条 · 义务](行为规范001.lean#L757) · [第 41 条 · 义务](行为规范001.lean#L761) · [第 42 条 · 列举情形之一](条文补录301.lean#L943) · [第 44 条 · 支持事项](条文补录1501.lean#L978) · [第 46 条 · 条件许可行为](条文补录901.lean#L649) |
+| [江苏省制定和批准地方性法规条例](原文/江苏省制定和批准地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dc59da2e2017e) | 92 | [第 14 条 · 分句条件义务](条文补录601.lean#L872) · [第 15 条 · 加强工作](条文补录1701.lean#L272) · [第 16 条 · 日数余量](条文补录001.lean#L1467) · [26](江苏省制定和批准地方性法规条例.lean#L11) · [第 27 条 · 数量下限](条文补录101.lean#L659) · [第 35 条 · 过半数](条文补录101.lean#L672) · [第 38 条 · 条件许可行为](条文补录901.lean#L662) · [第 39 条 · 条件义务](条文补录401.lean#L626) · [第 42 条 · 阶段义务](条文补录501.lean#L262) · [第 48 条 · 条件义务](条文补录401.lean#L639) · [第 51 条 · 分句条件义务](条文补录601.lean#L885) · [第 52 条 · 数量下限](条文补录101.lean#L685) · [第 56 条 · 过半数](条文补录101.lean#L698) · [59](江苏省制定和批准地方性法规条例.lean#L32) · [第 61 条 · 阶段义务](条文补录501.lean#L275) · [第 66 条 · 书面方式](条文补录1201.lean#L650) · [第 70 条 · 期限余量](数值规则.lean#L477) · [第 71 条 · 日数余量](条文补录001.lean#L1481) · [第 73 条 · 过半数](条文补录101.lean#L711) · [第 74 条 · 日数余量](条文补录001.lean#L1494) · [第 80 条 · 数量下限](条文补录101.lean#L727) · [第 84 条 · 加强工作](条文补录1701.lean#L285) · [第 85 条 · 义务](行为规范004.lean#L525) · [第 86 条 · 条件义务](条文补录401.lean#L652) · [第 89 条 · 阶段义务](条文补录501.lean#L288) · [第 90 条 · 主体许可行为](条文补录901.lean#L675) · [第 91 条 · 及时办理](条文补录1201.lean#L663) |
+| [江苏省动物防疫条例](原文/江苏省动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b78215b182c) | 49 | [第 3 条 · 义务](行为规范004.lean#L532) · [第 5 条 · 义务](行为规范004.lean#L536) · [6](江苏省动物防疫条例.lean#L11) · [第 8 条 · 义务](行为规范004.lean#L540) · [第 9 条 · 义务](行为规范004.lean#L544) · [第 10 条 · 义务](行为规范004.lean#L548) · [第 12 条 · 义务](行为规范004.lean#L552) · [第 15 条 · 义务](行为规范004.lean#L556) · [第 20 条 · 分项义务](条文补录301.lean#L962) · [23](江苏省动物防疫条例.lean#L28) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L676) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 33 条 · 义务](行为规范004.lean#L560) · [第 35 条 · 依指定依据办理](条文补录1201.lean#L689) · [第 37 条 · 义务](行为规范004.lean#L564) · [第 38 条 · 罚款区间](条文补录001.lean#L1508) · [第 39 条 · 罚款区间](条文补录001.lean#L1521) · [第 40 条 · 罚款区间](条文补录001.lean#L1534) · [第 42 条 · 罚款区间](条文补录001.lean#L1548) · [第 43 条 · 罚款区间](条文补录001.lean#L1561) · [第 44 条 · 罚款区间](条文补录001.lean#L1574) · [第 45 条 · 罚款区间](数值规则.lean#L493) · [第 46 条 · 罚款区间](条文补录001.lean#L1588) · [第 47 条 · 罚款区间](条文补录001.lean#L1601) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L689) |
+| [江苏省劳动合同条例](原文/江苏省劳动合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283c39577ba8) | 60 | [第 4 条 · 义务与禁止](条文补录601.lean#L898) · [第 5 条 · 义务](行为规范004.lean#L571) · [第 10 条 · 义务](行为规范004.lean#L575) · [第 11 条 · 如实提供](条文补录1201.lean#L702) · [第 12 条 · 期限余量](数值规则.lean#L506) · [第 16 条 · 书面方式](条文补录1201.lean#L715) · [17](江苏省劳动合同条例.lean#L11) · [第 20 条 · 义务](行为规范004.lean#L579) · [第 21 条 · 义务](行为规范004.lean#L583) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L911) · [第 24 条 · 条件义务](条文补录401.lean#L665) · [第 27 条 · 数量上限](条文补录101.lean#L740) · [第 28 条 · 数量上限](条文补录101.lean#L752) · [第 29 条 · 日数余量](条文补录001.lean#L1614) · [第 30 条 · 列举情形之一](条文补录301.lean#L984) · [32](江苏省劳动合同条例.lean#L30) · [第 37 条 · 义务](行为规范004.lean#L587) · [第 38 条 · 条件义务](条文补录401.lean#L678) · [第 39 条 · 义务](行为规范004.lean#L591) · [第 40 条 · 阶段义务](条文补录501.lean#L301) · [第 41 条 · 数量上限](条文补录101.lean#L765) · [第 43 条 · 义务](行为规范004.lean#L595) · [第 44 条 · 义务](行为规范004.lean#L599) · [第 45 条 · 义务](行为规范004.lean#L603) · [第 46 条 · 义务](行为规范004.lean#L607) · [第 47 条 · 义务](行为规范004.lean#L611) · [第 48 条 · 义务](行为规范004.lean#L615) · [第 49 条 · 职责分工事项](条文补录801.lean#L476) · [第 51 条 · 周期办理](条文补录1201.lean#L728) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L702) · [第 57 条 · 分句条件义务](条文补录601.lean#L924) · [第 58 条 · 分句条件义务](条文补录601.lean#L937) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L715) |
+| [江苏省医疗保障条例](原文/江苏省医疗保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186548a9001865834f2916ab1) | 83 | [第 2 条 · 地域和事项](条文补录301.lean#L1005) · [第 6 条 · 义务](行为规范004.lean#L622) · [第 7 条 · 县级以上职责](条文补录701.lean#L820) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 9 条 · 并列三项任务](条文补录1101.lean#L663) · [第 10 条 · 两项禁止](条文补录601.lean#L950) · [第 12 条 · 期限余量](数值规则.lean#L521) · [第 13 条 · 条件义务](条文补录401.lean#L691) · [第 14 条 · 条件义务](条文补录401.lean#L704) · [第 15 条 · 数量上限](条文补录101.lean#L777) · [17](江苏省医疗保障条例.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L717) · [第 24 条 · 义务](行为规范004.lean#L626) · [第 25 条 · 义务](行为规范004.lean#L630) · [第 27 条 · 义务](行为规范004.lean#L634) · [第 28 条 · 鼓励事项](条文补录1501.lean#L992) · [第 29 条 · 鼓励事项](条文补录1501.lean#L1006) · [第 30 条 · 支持事项](条文补录1501.lean#L1020) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 34 条 · 标准规范核对](条文补录1401.lean#L429) · [第 38 条 · 条件权利行使](条文补录901.lean#L688) · [第 40 条 · 义务](行为规范004.lean#L638) · [第 41 条 · 及时办理](条文补录1201.lean#L741) · [第 42 条 · 阶段义务](条文补录501.lean#L314) · [第 43 条 · 义务](行为规范004.lean#L642) · [第 44 条 · 义务](行为规范004.lean#L646) · [第 45 条 · 分项禁止](条文补录301.lean#L1021) · [第 47 条 · 义务](行为规范004.lean#L650) · [第 48 条 · 禁止](行为规范004.lean#L654) · [第 51 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 52 条 · 并列四项任务](条文补录1101.lean#L676) · [54](江苏省医疗保障条例.lean#L31) · [第 55 条 · 义务](行为规范004.lean#L658) · [第 56 条 · 条件许可行为](条文补录901.lean#L701) · [第 58 条 · 义务](行为规范004.lean#L662) · [第 60 条 · 义务](行为规范004.lean#L666) · [第 61 条 · 义务](行为规范004.lean#L670) · [第 63 条 · 义务](行为规范004.lean#L674) · [第 64 条 · 主体权利行使](条文补录901.lean#L714) · [第 65 条 · 条件许可行为](条文补录901.lean#L727) · [第 66 条 · 条件义务](条文补录401.lean#L730) · [第 67 条 · 义务](行为规范004.lean#L678) · [第 68 条 · 义务](行为规范004.lean#L682) · [第 69 条 · 法律行政法规转致](条文补录1001.lean#L728) · [第 72 条 · 罚款区间](条文补录001.lean#L1628) · [第 73 条 · 倍数罚款](条文补录101.lean#L791) · [第 74 条 · 罚款区间](条文补录001.lean#L1643) · [第 75 条 · 倍数罚款](条文补录101.lean#L814) · [第 77 条 · 倍数罚款](条文补录101.lean#L833) · [第 78 条 · 倍数罚款](条文补录101.lean#L854) |
+| [江苏省医疗纠纷预防与处理条例](原文/江苏省医疗纠纷预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b7bd0fd185d) | 66 | [第 2 条 · 地域和事项](条文补录301.lean#L1043) · [第 4 条 · 义务](行为规范004.lean#L689) · [第 5 条 · 义务](行为规范004.lean#L693) · [第 7 条 · 义务](行为规范004.lean#L697) · [第 8 条 · 义务](行为规范004.lean#L701) · [第 9 条 · 加强工作](条文补录1701.lean#L298) · [第 10 条 · 义务](行为规范004.lean#L705) · [第 11 条 · 规定要求核对](条文补录1401.lean#L442) · [第 12 条 · 义务](行为规范004.lean#L709) · [第 13 条 · 义务](行为规范004.lean#L713) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L963) · [第 15 条 · 禁止行为](条文补录001.lean#L1664) · [第 16 条 · 分项义务](条文补录301.lean#L1060) · [第 18 条 · 阶段义务](条文补录501.lean#L327) · [第 19 条 · 义务](行为规范004.lean#L717) · [第 20 条 · 义务](行为规范004.lean#L721) · [第 21 条 · 义务](行为规范004.lean#L725) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L976) · [第 23 条 · 条件义务](条文补录401.lean#L743) · [第 26 条 · 数量上限](条文补录101.lean#L869) · [第 31 条 · 义务](行为规范004.lean#L729) · [第 33 条 · 义务](行为规范004.lean#L733) · [第 35 条 · 数量上限](条文补录101.lean#L882) · [第 36 条 · 条件禁止](条文补录401.lean#L756) · [37](江苏省医疗纠纷预防与处理条例.lean#L11) · [第 40 条 · 条件许可行为](条文补录901.lean#L740) · [第 43 条 · 条件许可行为](条文补录901.lean#L753) · [第 44 条 · 数量下限](条文补录101.lean#L898) · [第 45 条 · 条件许可行为](条文补录901.lean#L766) · [第 47 条 · 主体许可行为](条文补录901.lean#L779) · [第 51 条 · 义务](行为规范004.lean#L737) · [52](江苏省医疗纠纷预防与处理条例.lean#L26) · [第 53 条 · 条件义务](条文补录401.lean#L769) · [第 55 条 · 义务](行为规范004.lean#L741) · [第 56 条 · 鼓励事项](条文补录1501.lean#L1034) · [第 57 条 · 义务](行为规范004.lean#L745) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L741) · [第 62 条 · 刑事责任分支](条文补录1001.lean#L754) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L767) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L780) |
+| [江苏省华侨捐赠条例](原文/江苏省华侨捐赠条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d0f82d10a4) | 29 | [第 5 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 6 条 · 义务](行为规范004.lean#L752) · [第 7 条 · 职责分工事项](条文补录801.lean#L491) · [第 13 条 · 日数余量](条文补录001.lean#L1682) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L989) · [16](江苏省华侨捐赠条例.lean#L11) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 18 条 · 及时办理](条文补录1201.lean#L754) · [第 19 条 · 分句条件义务](条文补录601.lean#L1002) · [第 21 条 · 逐年办理](条文补录1201.lean#L767) · [23](江苏省华侨捐赠条例.lean#L26) · [第 24 条 · 罚款区间](数值规则.lean#L536) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L793) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L806) · [第 29 条 · 施行日](条文补录001.lean#L1696) |
+| [江苏省历史文化名城名镇保护条例](原文/江苏省历史文化名城名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283890247808) | 44 | [第 2 条 · 地域和事项](条文补录301.lean#L1083) · [第 4 条 · 并列原则核对](条文补录1401.lean#L455) · [第 11 条 · 全部条件](条文补录001.lean#L1709) · [第 14 条 · 分句条件义务](条文补录601.lean#L1015) · [第 17 条 · 各级职责](条文补录701.lean#L833) · [18](江苏省历史文化名城名镇保护条例.lean#L11) · [第 19 条 · 分句条件义务](条文补录601.lean#L1028) · [20](江苏省历史文化名城名镇保护条例.lean#L26) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 23 条 · 规划方案核对](条文补录1401.lean#L468) · [第 24 条 · 阶段义务](条文补录501.lean#L340) · [第 26 条 · 条件下的义务与禁止](条文补录601.lean#L1041) · [第 33 条 · 并列两项任务](条文补录1101.lean#L689) · [第 35 条 · 禁止行为](条文补录001.lean#L1725) · [第 40 条 · 罚款区间](数值规则.lean#L549) · [第 41 条 · 罚款区间](条文补录001.lean#L1745) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L819) |
+| [江苏省反家庭暴力条例](原文/江苏省反家庭暴力条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c22c9f4492f) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L1102) · [第 5 条 · 条件义务](条文补录401.lean#L782) · [第 6 条 · 义务](行为规范004.lean#L759) · [第 7 条 · 分项义务](条文补录301.lean#L1118) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L1048) · [第 10 条 · 义务](行为规范004.lean#L763) · [第 11 条 · 并列两项任务](条文补录1101.lean#L702) · [第 14 条 · 义务](行为规范004.lean#L767) · [第 16 条 · 乡镇和街道职责](条文补录701.lean#L846) · [第 17 条 · 义务](行为规范004.lean#L771) · [第 19 条 · 义务](行为规范004.lean#L775) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L1189) · [第 22 条 · 义务](行为规范004.lean#L779) · [第 26 条 · 及时办理](条文补录1201.lean#L780) · [第 27 条 · 任一情形](条文补录001.lean#L1759) · [第 29 条 · 义务](行为规范004.lean#L783) · [第 30 条 · 及时办理](条文补录1201.lean#L793) · [第 31 条 · 阶段义务](条文补录501.lean#L353) · [第 34 条 · 及时办理](条文补录1201.lean#L806) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L1062) · [38](江苏省反家庭暴力条例.lean#L11) · [第 39 条 · 主体许可行为](条文补录901.lean#L792) · [第 47 条 · 义务](行为规范004.lean#L787) · [第 48 条 · 条件许可行为](条文补录901.lean#L805) · [第 50 条 · 罚款上限](条文补录101.lean#L909) · [52](江苏省反家庭暴力条例.lean#L27) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L832) |
+| [江苏省发展规划条例](原文/江苏省发展规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d01919d50d12e3bfd) | 36 | [第 2 条 · 地域和事项](条文补录301.lean#L1156) · [第 5 条 · 义务](行为规范004.lean#L794) · [第 6 条 · 会同办理](条文补录1201.lean#L832) · [第 7 条 · 分项义务](条文补录301.lean#L1173) · [第 9 条 · 分项义务](条文补录301.lean#L1195) · [11](江苏省发展规划条例.lean#L11) · [第 13 条 · 分句条件禁止](条文补录601.lean#L1054) · [第 15 条 · 分句条件义务](条文补录601.lean#L1067) · [第 17 条 · 分项义务](条文补录301.lean#L1217) · [第 18 条 · 工作日数余量](条文补录001.lean#L1777) · [第 20 条 · 期限余量](数值规则.lean#L563) · [21](江苏省发展规划条例.lean#L29) · [第 22 条 · 义务](行为规范004.lean#L798) · [第 23 条 · 规划方案核对](条文补录1401.lean#L481) · [第 24 条 · 义务](行为规范004.lean#L802) · [第 26 条 · 会同办理](条文补录1201.lean#L845) · [第 27 条 · 义务](行为规范004.lean#L806) · [第 29 条 · 列举情形之一](条文补录301.lean#L1236) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L858) · [第 36 条 · 施行日](条文补录001.lean#L1793) |
+| [江苏省发展高新技术条例](原文/江苏省发展高新技术条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc99cefc148c3) | 49 | [第 3 条 · 义务](行为规范004.lean#L813) · [第 4 条 · 职责分工事项](条文补录801.lean#L506) · [第 5 条 · 地域和事项](条文补录301.lean#L1260) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 11 条 · 义务](行为规范004.lean#L817) · [第 12 条 · 义务](行为规范004.lean#L821) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1076) · [16](江苏省发展高新技术条例.lean#L11) · [第 18 条 · 义务](行为规范004.lean#L825) · [第 20 条 · 鼓励事项](条文补录1501.lean#L1090) · [第 21 条 · 义务](行为规范004.lean#L829) · [第 22 条 · 义务](行为规范004.lean#L833) · [第 23 条 · 义务](行为规范004.lean#L837) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1203) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L402) · [第 33 条 · 义务](行为规范004.lean#L841) · [第 34 条 · 义务](行为规范004.lean#L845) · [第 36 条 · 义务](行为规范004.lean#L849) · [第 37 条 · 逐年办理](条文补录1201.lean#L858) · [第 38 条 · 义务](行为规范004.lean#L853) · [第 39 条 · 根据实际情况办理](条文补录1801.lean#L259) · [第 40 条 · 义务](行为规范004.lean#L857) · [第 41 条 · 义务](行为规范004.lean#L861) · [42](江苏省发展高新技术条例.lean#L28) · [第 44 条 · 罚款区间](数值规则.lean#L577) · [第 46 条 · 司法机关追究分支](条文补录1001.lean#L871) · [第 47 条 · 条件许可行为](条文补录901.lean#L818) |
+| [江苏省司法鉴定管理条例](原文/江苏省司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e76b192696) | 53 | [第 2 条 · 法律法规转致](条文补录1001.lean#L884) · [第 4 条 · 并列原则核对](条文补录1401.lean#L494) · [第 5 条 · 条件义务](条文补录401.lean#L795) · [第 8 条 · 主体许可行为](条文补录901.lean#L831) · [第 9 条 · 分句条件禁止](条文补录601.lean#L1080) · [10](江苏省司法鉴定管理条例.lean#L11) · [第 11 条 · 任一情形](条文补录001.lean#L1806) · [第 14 条 · 条件义务](条文补录401.lean#L808) · [第 16 条 · 任一情形](条文补录001.lean#L1824) · [第 18 条 · 义务](行为规范004.lean#L868) · [第 20 条 · 分句条件义务](条文补录601.lean#L1093) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 22 条 · 任一情形](条文补录001.lean#L1841) · [第 26 条 · 任一情形](条文补录001.lean#L1860) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 29 条 · 工作日数余量](条文补录001.lean#L1877) · [第 30 条 · 列举情形之一](条文补录301.lean#L1276) · [第 31 条 · 列举情形之一](条文补录301.lean#L1295) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L1106) · [第 33 条 · 数量下限](条文补录101.lean#L921) · [第 34 条 · 条件义务](条文补录401.lean#L821) · [第 36 条 · 条件义务](条文补录401.lean#L834) · [第 37 条 · 义务](行为规范004.lean#L872) · [第 39 条 · 义务](行为规范004.lean#L876) · [第 40 条 · 义务](行为规范004.lean#L880) · [41](江苏省司法鉴定管理条例.lean#L34) · [第 42 条 · 任一情形](条文补录001.lean#L1893) · [第 43 条 · 日数余量](条文补录001.lean#L1911) · [第 44 条 · 义务](行为规范004.lean#L884) · [第 45 条 · 罚款区间](数值规则.lean#L590) · [第 46 条 · 任一情形](条文补录001.lean#L1925) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L897) · [第 49 条 · 条件许可行为](条文补录901.lean#L844) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L910) |
+| [江苏省各级人民代表大会常务委员会人事任免工作条例](原文/江苏省各级人民代表大会常务委员会人事任免工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99bf60182edd716782e40) | 42 | [第 14 条 · 条件禁止](条文补录401.lean#L847) · [15](江苏省各级人民代表大会常务委员会人事任免工作条例.lean#L11) · [17](江苏省各级人民代表大会常务委员会人事任免工作条例.lean#L25) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1119) · [第 20 条 · 条件许可行为](条文补录901.lean#L857) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 31 条 · 决定审批主体](条文补录2201.lean#L155) · [35](江苏省各级人民代表大会常务委员会人事任免工作条例.lean#L42) · [第 36 条 · 书面方式](条文补录1201.lean#L871) · [第 37 条 · 加强工作](条文补录1701.lean#L311) |
+| [江苏省各级人民代表大会常务委员会规范性文件备案审查条例](原文/江苏省各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194168c3da86639) | 57 | [第 6 条 · 义务](行为规范004.lean#L891) · [第 8 条 · 义务](行为规范004.lean#L895) · [第 9 条 · 义务](行为规范004.lean#L899) · [第 13 条 · 日数余量](条文补录001.lean#L1948) · [第 14 条 · 工作日数余量](条文补录001.lean#L1963) · [第 15 条 · 义务](行为规范004.lean#L903) · [16](江苏省各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11) · [第 17 条 · 工作日数余量](条文补录001.lean#L1978) · [第 18 条 · 期限余量](数值规则.lean#L603) · [第 19 条 · 工作日数余量](条文补录001.lean#L1992) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1132) · [第 24 条 · 条件许可行为](条文补录901.lean#L870) · [第 25 条 · 任一情形](条文补录001.lean#L2011) · [第 30 条 · 义务](行为规范004.lean#L907) · [第 31 条 · 并列义务](条文补录401.lean#L860) · [36](江苏省各级人民代表大会常务委员会规范性文件备案审查条例.lean#L28) · [第 40 条 · 日数余量](条文补录001.lean#L2030) · [第 43 条 · 分句条件义务](条文补录601.lean#L1145) · [第 44 条 · 分句条件义务](条文补录601.lean#L1158) · [第 46 条 · 义务](行为规范004.lean#L911) · [第 47 条 · 义务](行为规范004.lean#L915) · [第 48 条 · 义务](行为规范004.lean#L919) · [第 50 条 · 义务](行为规范004.lean#L923) · [第 53 条 · 义务](行为规范004.lean#L927) · [第 54 条 · 义务](行为规范004.lean#L931) · [第 57 条 · 施行日](条文补录001.lean#L2043) |
+| [江苏省各级人民代表大会选举实施细则](原文/江苏省各级人民代表大会选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee4bf9a65c31) | 73 | [第 4 条 · 年满周岁](条文补录101.lean#L937) · [第 16 条 · 数量上限](条文补录101.lean#L949) · [19](江苏省各级人民代表大会选举实施细则.lean#L11) · [第 20 条 · 日数余量](条文补录001.lean#L2056) · [第 23 条 · 条件许可行为](条文补录901.lean#L883) · [第 24 条 · 条件许可行为](条文补录901.lean#L896) · [第 27 条 · 年满周岁](条文补录101.lean#L965) · [第 28 条 · 义务](行为规范004.lean#L938) · [第 34 条 · 条件义务](条文补录401.lean#L873) · [第 35 条 · 条件义务](条文补录401.lean#L886) · [第 40 条 · 如实提供](条文补录1201.lean#L884) · [第 41 条 · 条件义务](条文补录401.lean#L899) · [第 44 条 · 数量下限](条文补录101.lean#L977) · [第 45 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 46 条 · 普遍禁止](条文补录701.lean#L859) · [第 49 条 · 期限余量](数值规则.lean#L616) · [第 50 条 · 数量上限](条文补录101.lean#L991) · [第 51 条 · 数量下限](条文补录101.lean#L1005) · [52](江苏省各级人民代表大会选举实施细则.lean#L34) · [第 58 条 · 禁止](行为规范004.lean#L942) · [第 59 条 · 主体权利行使](条文补录901.lean#L909) · [第 60 条 · 条件义务](条文补录401.lean#L912) · [第 63 条 · 条件许可行为](条文补录901.lean#L922) · [第 67 条 · 条件许可行为](条文补录901.lean#L935) · [第 72 条 · 及时办理](条文补录1201.lean#L897) |
 | [江苏省哲学社会科学促进条例](原文/江苏省哲学社会科学促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c2bb9e721bf) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L1316) · [第 4 条 · 义务](行为规范001.lean#L783) · [第 8 条 · 加强工作](条文补录1701.lean#L324) · [第 11 条 · 县级以上职责](条文补录701.lean#L872) · [第 12 条 · 并列四项任务](条文补录1101.lean#L741) · [第 13 条 · 义务](行为规范001.lean#L787) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L1217) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L1231) · [第 19 条 · 支持事项](条文补录1501.lean#L1104) · [第 20 条 · 鼓励事项](条文补录1501.lean#L1118) · [第 21 条 · 义务](行为规范001.lean#L791) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L1245) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1259) · [第 24 条 · 义务](行为规范001.lean#L795) · [第 25 条 · 义务](行为规范001.lean#L799) · [第 26 条 · 义务](行为规范001.lean#L803) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L1132) · [第 28 条 · 鼓励事项](条文补录1501.lean#L1146) · [第 29 条 · 义务](行为规范001.lean#L807) · [第 30 条 · 义务](行为规范001.lean#L811) · [第 31 条 · 免费办理](条文补录1201.lean#L910) · [第 32 条 · 义务](行为规范001.lean#L815) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L272) · [第 34 条 · 义务](行为规范001.lean#L819) · [第 35 条 · 并列原则核对](条文补录1401.lean#L507) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L285) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L1273) · [第 39 条 · 义务](行为规范001.lean#L823) · [第 41 条 · 建立与健全事项](条文补录1601.lean#L415) · [42](江苏省哲学社会科学促进条例.lean#L11) · [44](江苏省哲学社会科学促进条例.lean#L33) · [第 45 条 · 条件许可行为](条文补录901.lean#L948) |
 | [江苏省固体废物污染环境防治条例](原文/江苏省固体废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bb553dc47f7) | 84 | [第 3 条 · 并列原则核对](条文补录1401.lean#L520) · [第 4 条 · 县级以上职责](条文补录701.lean#L885) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L1160) · [7](江苏省固体废物污染环境防治条例.lean#L11) · [第 8 条 · 义务](行为规范004.lean#L949) · [第 9 条 · 义务](行为规范004.lean#L953) · [第 11 条 · 县级以上职责](条文补录701.lean#L898) · [12](江苏省固体废物污染环境防治条例.lean#L28) · [第 13 条 · 条件义务](条文补录401.lean#L925) · [第 14 条 · 两项禁止](条文补录601.lean#L1171) · [第 15 条 · 如实提供](条文补录1201.lean#L923) · [第 16 条 · 义务](行为规范004.lean#L957) · [第 18 条 · 义务](行为规范004.lean#L961) · [第 19 条 · 阶段义务](条文补录501.lean#L366) · [第 20 条 · 义务](行为规范004.lean#L965) · [第 22 条 · 条件许可行为](条文补录901.lean#L961) · [第 23 条 · 规定要求核对](条文补录1401.lean#L533) · [第 24 条 · 并列义务](条文补录401.lean#L938) · [第 25 条 · 鼓励事项](条文补录1501.lean#L1174) · [第 26 条 · 县级以上职责](条文补录701.lean#L911) · [第 27 条 · 义务](行为规范004.lean#L969) · [第 28 条 · 义务](行为规范004.lean#L973) · [第 29 条 · 义务](行为规范004.lean#L977) · [第 32 条 · 分句条件义务](条文补录601.lean#L1184) · [第 33 条 · 义务](行为规范004.lean#L981) · [第 34 条 · 义务](行为规范004.lean#L985) · [第 35 条 · 义务](行为规范004.lean#L989) · [第 37 条 · 义务](行为规范004.lean#L993) · [第 38 条 · 义务](行为规范004.lean#L997) · [第 39 条 · 职责分工事项](条文补录801.lean#L521) · [第 40 条 · 义务](行为规范004.lean#L1001) · [第 41 条 · 义务](行为规范004.lean#L1005) · [第 42 条 · 及时办理](条文补录1201.lean#L936) · [第 43 条 · 禁止](行为规范004.lean#L1009) · [第 44 条 · 县级以上职责](条文补录701.lean#L924) · [第 45 条 · 并列义务](条文补录401.lean#L951) · [第 46 条 · 义务](行为规范004.lean#L1013) · [第 47 条 · 条件义务](条文补录401.lean#L964) · [第 48 条 · 义务](行为规范004.lean#L1017) · [第 49 条 · 义务](行为规范004.lean#L1021) · [第 50 条 · 鼓励事项](条文补录1501.lean#L1188) · [第 52 条 · 义务](行为规范004.lean#L1025) · [第 53 条 · 县级以上职责](条文补录701.lean#L937) · [第 54 条 · 并列三项任务](条文补录1101.lean#L754) · [第 55 条 · 并列两项任务](条文补录1101.lean#L767) · [第 56 条 · 政策表述与事项](条文补录1901.lean#L1287) · [第 58 条 · 政策表述与事项](条文补录1901.lean#L1301) · [第 59 条 · 义务](行为规范004.lean#L1029) · [第 60 条 · 依明示要求办理](条文补录1801.lean#L298) · [第 61 条 · 条件义务](条文补录401.lean#L977) · [第 62 条 · 组织活动](条文补录1701.lean#L337) · [第 64 条 · 条件禁止](条文补录401.lean#L990) · [第 65 条 · 义务](行为规范004.lean#L1033) · [第 66 条 · 义务](行为规范004.lean#L1037) · [第 67 条 · 依指定依据办理](条文补录1201.lean#L949) · [第 68 条 · 依指定依据办理](条文补录1201.lean#L962) · [第 69 条 · 义务](行为规范004.lean#L1041) · [第 71 条 · 条件义务](条文补录401.lean#L1003) · [第 72 条 · 条件下的两项义务](条文补录601.lean#L1197) · [第 73 条 · 依明示要求办理](条文补录1801.lean#L311) · [第 74 条 · 条件义务](条文补录401.lean#L1016) · [第 75 条 · 义务](行为规范004.lean#L1045) · [第 76 条 · 义务](行为规范004.lean#L1049) · [第 77 条 · 义务](行为规范004.lean#L1053) · [第 78 条 · 义务](行为规范004.lean#L1057) · [第 79 条 · 法律法规转致](条文补录1001.lean#L923) · [第 81 条 · 倍数罚款](条文补录101.lean#L1019) · [第 82 条 · 罚款区间](条文补录001.lean#L2071) · [第 83 条 · 罚款区间](数值规则.lean#L629) |
 | [江苏省国防教育条例](原文/江苏省国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee4c8e9202ce) | 37 | [第 6 条 · 分项义务](条文补录301.lean#L1332) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 9 条 · 义务](行为规范004.lean#L1064) · [第 11 条 · 村居委员会职责](条文补录701.lean#L950) · [第 12 条 · 并列两项任务](条文补录1101.lean#L780) · [第 13 条 · 纳入或列入事项](条文补录1601.lean#L441) · [第 14 条 · 义务](行为规范004.lean#L1068) · [15](江苏省国防教育条例.lean#L11) · [第 19 条 · 义务](行为规范004.lean#L1072) · [第 24 条 · 义务](行为规范004.lean#L1076) · [第 25 条 · 鼓励事项](条文补录1501.lean#L1202) · [第 26 条 · 义务](行为规范004.lean#L1080) · [第 29 条 · 义务](行为规范004.lean#L1084) · [第 31 条 · 分句条件义务](条文补录601.lean#L1210) · [32](江苏省国防教育条例.lean#L34) · [第 36 条 · 任一情形](条文补录001.lean#L2084) |
@@ -3323,86 +7729,49 @@ example : driverAge 16 ∧ ¬ minorPassengerRule 16 1 := by
 | [江苏省地质环境保护条例](原文/江苏省地质环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174a08a160174bf2d022f105e) | 46 | [第 2 条 · 地域和事项](条文补录301.lean#L1458) · [第 5 条 · 义务](行为规范005.lean#L323) · [第 6 条 · 直接负责事项](条文补录801.lean#L596) · [第 7 条 · 义务](行为规范005.lean#L327) · [第 8 条 · 义务](行为规范005.lean#L331) · [9](江苏省地质环境保护条例.lean#L11) · [第 11 条 · 普遍禁止](条文补录701.lean#L1041) · [第 12 条 · 义务](行为规范005.lean#L335) · [第 13 条 · 直接负责事项](条文补录801.lean#L611) · [第 14 条 · 阶段义务](条文补录501.lean#L457) · [第 15 条 · 义务](行为规范005.lean#L339) · [第 16 条 · 义务](行为规范005.lean#L343) · [第 17 条 · 县级以上职责](条文补录701.lean#L1054) · [第 18 条 · 立即办理](条文补录1201.lean#L1092) · [第 19 条 · 县级以上职责](条文补录701.lean#L1067) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L650) · [第 22 条 · 条件义务](条文补录401.lean#L1211) · [26](江苏省地质环境保护条例.lean#L36) · [第 27 条 · 立即办理](条文补录1201.lean#L1105) · [第 28 条 · 规定要求核对](条文补录1401.lean#L624) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L663) · [第 34 条 · 阶段义务](条文补录501.lean#L470) · [第 36 条 · 普遍禁止](条文补录701.lean#L1080) · [第 40 条 · 罚款区间](条文补录001.lean#L2279) · [第 41 条 · 罚款区间](数值规则.lean#L708) · [第 42 条 · 罚款区间](条文补录001.lean#L2292) · [第 43 条 · 任一情形](条文补录001.lean#L2305) · [第 44 条 · 罚款区间](条文补录001.lean#L2321) |
 | [江苏省城乡供水管理条例](原文/江苏省城乡供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb8c5393907) | 54 | [第 2 条 · 地域和事项](条文补录301.lean#L1474) · [第 4 条 · 义务](行为规范005.lean#L350) · [第 5 条 · 职责分工事项](条文补录801.lean#L626) · [第 6 条 · 义务](行为规范005.lean#L354) · [第 8 条 · 义务](行为规范005.lean#L358) · [10](江苏省城乡供水管理条例.lean#L11) · [第 16 条 · 条件义务](条文补录401.lean#L1224) · [第 17 条 · 标准规范核对](条文补录1401.lean#L637) · [第 18 条 · 条件义务](条文补录401.lean#L1237) · [第 19 条 · 县级以上职责](条文补录701.lean#L1093) · [第 20 条 · 义务](行为规范005.lean#L362) · [第 21 条 · 并列两项任务](条文补录1101.lean#L832) · [第 22 条 · 义务](行为规范005.lean#L366) · [第 24 条 · 义务](行为规范005.lean#L370) · [第 25 条 · 义务](行为规范005.lean#L374) · [第 26 条 · 义务](行为规范005.lean#L378) · [第 27 条 · 义务](行为规范005.lean#L382) · [第 31 条 · 义务](行为规范005.lean#L386) · [第 32 条 · 义务](行为规范005.lean#L390) · [第 33 条 · 义务](行为规范005.lean#L394) · [第 34 条 · 义务](行为规范005.lean#L398) · [第 35 条 · 义务](行为规范005.lean#L402) · [第 36 条 · 义务](行为规范005.lean#L406) · [第 37 条 · 义务](行为规范005.lean#L410) · [第 38 条 · 并列原则核对](条文补录1401.lean#L650) · [第 39 条 · 义务](行为规范005.lean#L414) · [第 40 条 · 义务](行为规范005.lean#L418) · [第 41 条 · 日数余量](条文补录001.lean#L2334) · [第 42 条 · 擅自行为限制](条文补录1301.lean#L676) · [第 44 条 · 直接禁止行为](条文补录1301.lean#L689) · [46](江苏省城乡供水管理条例.lean#L27) · [第 47 条 · 直接禁止行为](条文补录1301.lean#L702) · [第 49 条 · 法律行政法规转致](条文补录1001.lean#L1040) · [第 50 条 · 罚款区间](数值规则.lean#L721) · [第 51 条 · 罚款区间](条文补录001.lean#L2347) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L1053) |
 | [江苏省城乡规划条例](原文/江苏省城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba6f154f668d) | 65 | [第 2 条 · 地域和事项](条文补录301.lean#L1490) · [第 3 条 · 义务](行为规范005.lean#L425) · [第 4 条 · 职责分工事项](条文补录801.lean#L641) · [第 9 条 · 分项义务](条文补录301.lean#L1508) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L337) · [第 11 条 · 阶段义务](条文补录501.lean#L483) · [第 12 条 · 阶段义务](条文补录501.lean#L496) · [第 13 条 · 分句条件义务](条文补录601.lean#L1483) · [第 14 条 · 主体许可行为](条文补录901.lean#L1039) · [第 15 条 · 阶段义务](条文补录501.lean#L509) · [第 16 条 · 编制文件](条文补录1601.lean#L506) · [第 18 条 · 分句条件义务](条文补录601.lean#L1496) · [第 19 条 · 阶段义务](条文补录501.lean#L522) · [第 20 条 · 数量下限](条文补录101.lean#L1115) · [第 21 条 · 并列义务](条文补录401.lean#L1250) · [第 22 条 · 列举情形之一](条文补录301.lean#L1531) · [第 24 条 · 鼓励事项](条文补录1501.lean#L1314) · [第 25 条 · 普遍禁止](条文补录701.lean#L1106) · [第 30 条 · 两项禁止](条文补录601.lean#L1509) · [第 31 条 · 分项义务](条文补录301.lean#L1553) · [32](江苏省城乡规划条例.lean#L11) · [第 33 条 · 数量下限](条文补录101.lean#L1128) · [第 34 条 · 条件义务](条文补录401.lean#L1263) · [第 35 条 · 分句条件禁止](条文补录601.lean#L1522) · [第 36 条 · 条件禁止](条文补录401.lean#L1276) · [第 37 条 · 数量上限](条文补录101.lean#L1144) · [第 38 条 · 分句条件义务](条文补录601.lean#L1535) · [第 39 条 · 分项义务](条文补录301.lean#L1574) · [第 40 条 · 数量下限](条文补录101.lean#L1157) · [第 41 条 · 条件义务](条文补录401.lean#L1289) · [第 43 条 · 期限余量](数值规则.lean#L736) · [第 44 条 · 工作日数余量](条文补录001.lean#L2366) · [第 47 条 · 数量上限](条文补录101.lean#L1173) · [第 48 条 · 条件禁止](条文补录401.lean#L1302) · [第 50 条 · 条件义务](条文补录401.lean#L1315) · [第 51 条 · 加强工作](条文补录1701.lean#L415) · [第 52 条 · 义务](行为规范005.lean#L429) · [54](江苏省城乡规划条例.lean#L37) · [第 55 条 · 及时办理](条文补录1201.lean#L1118) · [第 56 条 · 条件义务](条文补录401.lean#L1328) · [第 61 条 · 倍数罚款](条文补录101.lean#L1185) · [第 64 条 · 罚款区间](条文补录001.lean#L2379) |
-| [江苏省实施宪法宣誓制度办法](原文/江苏省实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99e0b0182edd3d0573a96) | 10 | [2](江苏省实施宪法宣誓制度办法.lean#L11) · [6](江苏省实施宪法宣誓制度办法.lean#L42) |
+| [江苏省城市市容和环境卫生管理条例](原文/江苏省城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb784813906) | 72 | [2](江苏省城市市容和环境卫生管理条例.lean#L11) · [第 4 条 · 义务](行为规范005.lean#L436) · [第 5 条 · 职责分工事项](条文补录801.lean#L656) · [第 6 条 · 普遍义务](条文补录701.lean#L1119) · [9](江苏省城市市容和环境卫生管理条例.lean#L28) · [第 11 条 · 标准规范核对](条文补录1401.lean#L663) · [第 12 条 · 分项义务](条文补录301.lean#L1596) · [第 13 条 · 条件义务](条文补录401.lean#L1341) · [第 14 条 · 分项义务](条文补录301.lean#L1616) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1328) · [第 16 条 · 分句条件义务](条文补录601.lean#L1548) · [第 17 条 · 立即办理](条文补录1201.lean#L1131) · [第 18 条 · 禁止](行为规范005.lean#L440) · [第 19 条 · 两项禁止](条文补录601.lean#L1561) · [第 21 条 · 条件义务](条文补录401.lean#L1354) · [第 22 条 · 鼓励事项](条文补录1501.lean#L1342) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L1574) · [第 25 条 · 禁止](行为规范005.lean#L444) · [第 26 条 · 并列原则核对](条文补录1401.lean#L676) · [第 27 条 · 并列两项任务](条文补录1101.lean#L845) · [第 29 条 · 义务](行为规范005.lean#L448) · [第 31 条 · 及时办理](条文补录1201.lean#L1144) · [第 33 条 · 义务](行为规范005.lean#L452) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1356) · [第 38 条 · 并列义务](条文补录401.lean#L1367) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L1157) · [第 40 条 · 规定要求核对](条文补录1401.lean#L689) · [第 41 条 · 条件义务](条文补录401.lean#L1380) · [第 42 条 · 义务与禁止](条文补录601.lean#L1587) · [第 43 条 · 及时办理](条文补录1201.lean#L1170) · [第 45 条 · 分项义务](条文补录301.lean#L1636) · [第 46 条 · 鼓励事项](条文补录1501.lean#L1370) · [第 47 条 · 义务](行为规范005.lean#L456) · [第 48 条 · 村居委员会职责](条文补录701.lean#L1132) · [第 49 条 · 加强工作](条文补录1701.lean#L428) · [第 50 条 · 义务](行为规范005.lean#L460) · [第 52 条 · 义务](行为规范005.lean#L464) · [第 54 条 · 义务](行为规范005.lean#L468) · [第 55 条 · 并列五项任务](条文补录1101.lean#L858) · [第 58 条 · 分项禁止](条文补录301.lean#L1661) · [第 59 条 · 义务](行为规范005.lean#L472) · [第 60 条 · 义务](行为规范005.lean#L476) · [第 61 条 · 法律行政法规转致](条文补录1001.lean#L1066) · [第 62 条 · 罚款区间](数值规则.lean#L750) · [第 63 条 · 罚款区间](条文补录001.lean#L2392) · [第 64 条 · 罚款区间](条文补录001.lean#L2416) · [第 65 条 · 罚款区间](条文补录001.lean#L2436) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L1079) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L1092) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L1105) |
+| [江苏省城市房地产交易管理条例](原文/江苏省城市房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176d13b783256f0) | 45 | [第 4 条 · 并列原则核对](条文补录1401.lean#L702) · [第 5 条 · 职责分工事项](条文补录801.lean#L671) · [第 7 条 · 主体权利行使](条文补录901.lean#L1052) · [第 8 条 · 义务](行为规范005.lean#L483) · [第 12 条 · 分项义务](条文补录301.lean#L1683) · [第 13 条 · 日数余量](条文补录001.lean#L2454) · [第 14 条 · 日数余量](条文补录001.lean#L2474) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1600) · [20](江苏省城市房地产交易管理条例.lean#L11) · [第 22 条 · 工作日数余量](条文补录001.lean#L2488) · [第 24 条 · 分项义务](条文补录301.lean#L1707) · [第 27 条 · 日数余量](条文补录001.lean#L2504) · [第 29 条 · 任一情形](条文补录001.lean#L2517) · [31](江苏省城市房地产交易管理条例.lean#L45) · [第 32 条 · 日数余量](条文补录001.lean#L2536) · [第 35 条 · 期限余量](数值规则.lean#L763) · [第 36 条 · 禁止行为](条文补录001.lean#L2549) · [第 37 条 · 条件义务](条文补录401.lean#L1393) · [第 38 条 · 义务](行为规范005.lean#L487) · [第 40 条 · 罚款区间](条文补录001.lean#L2568) · [第 41 条 · 罚款区间](条文补录001.lean#L2581) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L1118) |
+| [江苏省城市绿化管理条例](原文/江苏省城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3cd42890ace) | 26 | [第 3 条 · 直接负责事项](条文补录801.lean#L686) · [第 4 条 · 义务](行为规范005.lean#L494) · [第 5 条 · 依指定依据办理](条文补录1201.lean#L1183) · [第 6 条 · 义务](行为规范005.lean#L498) · [第 7 条 · 分项义务](条文补录301.lean#L1725) · [第 11 条 · 擅自行为限制](条文补录1301.lean#L715) · [14](江苏省城市绿化管理条例.lean#L11) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1613) · [19](江苏省城市绿化管理条例.lean#L27) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L1196) · [第 22 条 · 条件义务](条文补录401.lean#L1406) · [第 23 条 · 倍数罚款](条文补录101.lean#L1202) · [第 24 条 · 罚款区间](数值规则.lean#L777) · [第 25 条 · 罚款区间](条文补录001.lean#L2594) |
+| [江苏省基层卫生条例](原文/江苏省基层卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb8018928ed0c49496a) | 60 | [第 2 条 · 地域和事项](条文补录301.lean#L1748) · [第 4 条 · 义务](行为规范005.lean#L505) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L1145) · [第 6 条 · 义务](行为规范005.lean#L509) · [第 7 条 · 义务](行为规范005.lean#L513) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L1371) · [第 10 条 · 义务](行为规范005.lean#L517) · [第 11 条 · 义务](行为规范005.lean#L521) · [第 12 条 · 义务](行为规范005.lean#L525) · [第 13 条 · 义务](行为规范005.lean#L529) · [第 14 条 · 义务](行为规范005.lean#L533) · [第 17 条 · 义务](行为规范005.lean#L537) · [第 18 条 · 义务](行为规范005.lean#L541) · [第 19 条 · 义务](行为规范005.lean#L545) · [第 20 条 · 义务](行为规范005.lean#L549) · [第 21 条 · 义务](行为规范005.lean#L553) · [第 22 条 · 义务](行为规范005.lean#L557) · [第 24 条 · 义务](行为规范005.lean#L561) · [第 25 条 · 义务](行为规范005.lean#L565) · [第 26 条 · 义务](行为规范005.lean#L569) · [第 29 条 · 义务](行为规范005.lean#L573) · [第 30 条 · 义务](行为规范005.lean#L577) · [第 31 条 · 并列两项任务](条文补录1101.lean#L871) · [第 32 条 · 义务](行为规范005.lean#L581) · [第 33 条 · 支持事项](条文补录1501.lean#L1384) · [第 35 条 · 义务](行为规范005.lean#L585) · [第 36 条 · 义务](行为规范005.lean#L589) · [第 37 条 · 义务](行为规范005.lean#L593) · [第 38 条 · 条件许可行为](条文补录901.lean#L1065) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L519) · [第 41 条 · 义务](行为规范005.lean#L597) · [第 42 条 · 义务](行为规范005.lean#L601) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L532) · [第 44 条 · 年满周岁](条文补录101.lean#L1219) · [45](江苏省基层卫生条例.lean#L11) · [第 46 条 · 条件义务](条文补录401.lean#L1419) · [第 47 条 · 义务](行为规范005.lean#L605) · [第 48 条 · 纳入或列入事项](条文补录1601.lean#L545) · [第 49 条 · 义务](行为规范005.lean#L609) · [51](江苏省基层卫生条例.lean#L31) · [第 52 条 · 义务](行为规范005.lean#L613) · [第 53 条 · 义务](行为规范005.lean#L617) · [第 54 条 · 立即办理](条文补录1201.lean#L1209) · [第 55 条 · 法律行政法规转致](条文补录1001.lean#L1131) · [第 56 条 · 罚款区间](数值规则.lean#L790) · [第 58 条 · 罚款区间](条文补录001.lean#L2607) |
+| [江苏省基本农田保护条例](原文/江苏省基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612839ffa37969) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L1765) · [4](江苏省基本农田保护条例.lean#L11) · [第 5 条 · 义务](行为规范005.lean#L624) · [第 6 条 · 直接负责事项](条文补录801.lean#L701) · [7](江苏省基本农田保护条例.lean#L27) · [第 11 条 · 义务](行为规范005.lean#L628) · [第 12 条 · 义务](行为规范005.lean#L632) · [第 13 条 · 义务](行为规范005.lean#L636) · [第 15 条 · 义务](行为规范005.lean#L640) · [第 16 条 · 义务](行为规范005.lean#L644) · [第 17 条 · 各级职责](条文补录701.lean#L1158) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1626) · [第 19 条 · 条件义务](条文补录401.lean#L1432) · [第 21 条 · 禁止行为](条文补录001.lean#L2625) · [第 23 条 · 义务](行为规范005.lean#L648) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L350) · [第 26 条 · 义务](行为规范005.lean#L652) · [第 27 条 · 罚款上限](条文补录101.lean#L1232) · [第 31 条 · 倍数罚款](条文补录101.lean#L1243) · [第 34 条 · 罚款区间](数值规则.lean#L803) · [第 36 条 · 条件许可行为](条文补录901.lean#L1078) · [第 37 条 · 司法机关追究分支](条文补录1001.lean#L1144) · [第 38 条 · 司法机关追究分支](条文补录1001.lean#L1157) |
+| [江苏省大气污染防治条例](原文/江苏省大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bb2cad515db) | 87 | [第 2 条 · 地域和事项](条文补录301.lean#L1781) · [第 5 条 · 职责分工事项](条文补录801.lean#L716) · [第 6 条 · 义务](行为规范005.lean#L659) · [7](江苏省大气污染防治条例.lean#L11) · [第 8 条 · 义务](行为规范005.lean#L663) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L728) · [第 13 条 · 义务](行为规范005.lean#L667) · [第 15 条 · 义务](行为规范005.lean#L671) · [第 16 条 · 县级以上职责](条文补录701.lean#L1171) · [第 17 条 · 义务](行为规范005.lean#L675) · [第 20 条 · 义务](行为规范005.lean#L679) · [第 21 条 · 义务](行为规范005.lean#L683) · [第 22 条 · 分句条件义务](条文补录601.lean#L1639) · [第 24 条 · 条件权利行使](条文补录901.lean#L1091) · [第 25 条 · 县级以上职责](条文补录701.lean#L1184) · [第 28 条 · 条件义务](条文补录401.lean#L1445) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L741) · [第 31 条 · 并列义务](条文补录401.lean#L1458) · [第 34 条 · 义务](行为规范005.lean#L687) · [第 35 条 · 依指定依据办理](条文补录1201.lean#L1222) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L754) · [第 37 条 · 社会公开](条文补录1201.lean#L1235) · [第 39 条 · 普遍禁止](条文补录701.lean#L1197) · [第 40 条 · 义务](行为规范005.lean#L691) · [第 41 条 · 义务](行为规范005.lean#L695) · [第 42 条 · 义务](行为规范005.lean#L699) · [43](江苏省大气污染防治条例.lean#L38) · [第 46 条 · 直接负责事项](条文补录801.lean#L731) · [第 47 条 · 分句条件义务](条文补录601.lean#L1652) · [第 48 条 · 并列三项任务](条文补录1101.lean#L884) · [第 49 条 · 及时办理](条文补录1201.lean#L1248) · [第 50 条 · 义务](行为规范005.lean#L703) · [第 52 条 · 及时办理](条文补录1201.lean#L1261) · [第 53 条 · 及时办理](条文补录1201.lean#L1274) · [第 55 条 · 并列三项任务](条文补录1101.lean#L897) · [第 59 条 · 义务](行为规范005.lean#L707) · [第 60 条 · 直接禁止行为](条文补录1301.lean#L767) · [第 61 条 · 义务](行为规范005.lean#L711) · [第 62 条 · 直接禁止行为](条文补录1301.lean#L780) · [第 65 条 · 义务](行为规范005.lean#L715) · [第 66 条 · 义务](行为规范005.lean#L719) · [第 69 条 · 义务](行为规范005.lean#L723) · [第 70 条 · 县级以上职责](条文补录701.lean#L1210) · [第 73 条 · 法律行政法规转致](条文补录1001.lean#L1170) · [第 74 条 · 罚款区间](条文补录001.lean#L2642) · [第 75 条 · 罚款区间](条文补录002.lean#L14) · [第 76 条 · 任一情形](条文补录002.lean#L27) · [第 77 条 · 罚款区间](条文补录002.lean#L42) · [第 79 条 · 罚款区间](数值规则.lean#L816) · [第 80 条 · 罚款区间](条文补录002.lean#L55) · [第 82 条 · 罚款区间](条文补录002.lean#L68) · [第 83 条 · 罚款区间](条文补录002.lean#L86) · [第 85 条 · 条件许可行为](条文补录901.lean#L1104) |
+| [江苏省太湖水污染防治条例](原文/江苏省太湖水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb03cd3b4dae) | 67 | [第 3 条 · 义务](行为规范005.lean#L730) · [第 4 条 · 义务](行为规范005.lean#L734) · [第 7 条 · 义务](行为规范005.lean#L738) · [第 8 条 · 并列三项任务](条文补录1101.lean#L910) · [9](江苏省太湖水污染防治条例.lean#L11) · [第 10 条 · 规划方案核对](条文补录1401.lean#L715) · [第 13 条 · 主体许可行为](条文补录901.lean#L1117) · [第 14 条 · 及时办理](条文补录1201.lean#L1287) · [15](江苏省太湖水污染防治条例.lean#L36) · [第 17 条 · 分句条件禁止](条文补录601.lean#L1665) · [第 18 条 · 条件义务](条文补录401.lean#L1471) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L363) · [第 22 条 · 分句条件禁止](条文补录601.lean#L1678) · [第 24 条 · 条件义务](条文补录401.lean#L1484) · [第 25 条 · 加强工作](条文补录1701.lean#L441) · [第 27 条 · 分句条件义务](条文补录601.lean#L1691) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L558) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L793) · [第 31 条 · 义务](行为规范005.lean#L742) · [第 33 条 · 义务](行为规范005.lean#L746) · [第 35 条 · 条件义务](条文补录401.lean#L1497) · [第 36 条 · 组织活动](条文补录1701.lean#L454) · [第 37 条 · 义务](行为规范005.lean#L750) · [第 38 条 · 及时办理](条文补录1201.lean#L1300) · [第 40 条 · 加强工作](条文补录1701.lean#L467) · [第 44 条 · 分项禁止](条文补录301.lean#L1797) · [第 45 条 · 禁止行为](条文补录002.lean#L99) · [第 47 条 · 义务](行为规范005.lean#L754) · [第 48 条 · 依明示要求办理](条文补录1801.lean#L376) · [第 49 条 · 条件下的两项义务](条文补录601.lean#L1704) · [第 50 条 · 义务](行为规范005.lean#L758) · [第 51 条 · 立即办理](条文补录1201.lean#L1313) · [第 52 条 · 义务](行为规范005.lean#L762) · [第 55 条 · 罚款上限](条文补录101.lean#L1257) · [第 56 条 · 罚款区间](条文补录002.lean#L116) · [第 58 条 · 罚款区间](条文补录002.lean#L130) · [第 59 条 · 罚款区间](条文补录002.lean#L143) · [第 60 条 · 罚款区间](条文补录002.lean#L156) · [第 62 条 · 罚款区间](数值规则.lean#L829) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L1183) · [第 66 条 · 规定要求核对](条文补录1401.lean#L728) |
+| [江苏省太湖风景名胜区条例](原文/江苏省太湖风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c5f7d306c6) | 40 | [第 5 条 · 直接负责事项](条文补录801.lean#L746) · [第 9 条 · 规划方案核对](条文补录1401.lean#L741) · [第 11 条 · 会同办理](条文补录1201.lean#L1326) · [第 12 条 · 义务](行为规范005.lean#L769) · [第 13 条 · 义务](行为规范005.lean#L773) · [第 14 条 · 义务](行为规范005.lean#L777) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L806) · [19](江苏省太湖风景名胜区条例.lean#L11) · [第 22 条 · 制定文件](条文补录1601.lean#L571) · [第 23 条 · 周期办理](条文补录1201.lean#L1339) · [第 24 条 · 义务](行为规范005.lean#L781) · [第 25 条 · 分句条件义务](条文补录601.lean#L1717) · [第 26 条 · 法律行政法规转致](条文补录1001.lean#L1196) · [27](江苏省太湖风景名胜区条例.lean#L40) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L819) · [第 29 条 · 并列四项任务](条文补录1101.lean#L923) · [第 30 条 · 义务](行为规范005.lean#L785) · [第 33 条 · 罚款区间](条文补录002.lean#L169) · [第 34 条 · 罚款区间](数值规则.lean#L842) · [第 35 条 · 罚款区间](条文补录002.lean#L186) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L1209) · [第 38 条 · 罚款区间](条文补录002.lean#L199) · [第 39 条 · 条件许可行为](条文补录901.lean#L1130) · [第 40 条 · 施行日](条文补录002.lean#L212) |
+| [江苏省奖励和保护见义勇为人员条例](原文/江苏省奖励和保护见义勇为人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167df32362d40a9) | 50 | [第 7 条 · 加强工作](条文补录1701.lean#L480) · [第 8 条 · 鼓励事项](条文补录1501.lean#L1398) · [第 9 条 · 义务](行为规范005.lean#L792) · [第 10 条 · 任一情形](条文补录002.lean#L225) · [第 11 条 · 分句条件义务](条文补录601.lean#L1730) · [第 13 条 · 期限余量](数值规则.lean#L855) · [第 16 条 · 及时办理](条文补录1201.lean#L1352) · [21](江苏省奖励和保护见义勇为人员条例.lean#L11) · [第 23 条 · 义务](行为规范005.lean#L796) · [第 28 条 · 分句条件义务](条文补录601.lean#L1743) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1412) · [第 32 条 · 义务](行为规范005.lean#L800) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L832) · [35](江苏省奖励和保护见义勇为人员条例.lean#L34) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1426) · [第 38 条 · 条件义务](条文补录401.lean#L1510) · [第 40 条 · 义务](行为规范005.lean#L804) · [第 41 条 · 普遍禁止](条文补录701.lean#L1223) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L845) · [第 43 条 · 鼓励事项](条文补录1501.lean#L1440) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1222) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L1235) |
+| [江苏省妇女权益保障条例](原文/江苏省妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f36ecf976597) | 65 | [第 3 条 · 各级职责](条文补录701.lean#L1236) · [第 8 条 · 义务](行为规范005.lean#L811) · [第 10 条 · 比例下限](条文补录101.lean#L1268) · [第 13 条 · 鼓励事项](条文补录1501.lean#L1454) · [第 14 条 · 各级职责](条文补录701.lean#L1249) · [第 15 条 · 义务](行为规范005.lean#L815) · [第 16 条 · 分句条件义务](条文补录601.lean#L1756) · [第 17 条 · 分项禁止](条文补录301.lean#L1819) · [第 18 条 · 分项禁止](条文补录301.lean#L1839) · [第 19 条 · 条件许可行为](条文补录901.lean#L1143) · [第 20 条 · 并列义务](条文补录401.lean#L1523) · [第 21 条 · 义务](行为规范005.lean#L819) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 24 条 · 及时办理](条文补录1201.lean#L1365) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L1468) · [第 27 条 · 阶段义务](条文补录501.lean#L535) · [29](江苏省妇女权益保障条例.lean#L11) · [第 30 条 · 根据实际情况办理](条文补录1801.lean#L389) · [第 31 条 · 义务](行为规范005.lean#L823) · [第 32 条 · 义务](行为规范005.lean#L827) · [第 34 条 · 阶段义务](条文补录501.lean#L548) · [第 36 条 · 义务](行为规范005.lean#L831) · [第 37 条 · 并列两项任务](条文补录1101.lean#L936) · [第 39 条 · 义务](行为规范005.lean#L835) · [第 40 条 · 义务](行为规范005.lean#L839) · [第 41 条 · 各级职责](条文补录701.lean#L1262) · [第 42 条 · 条件义务](条文补录401.lean#L1536) · [44](江苏省妇女权益保障条例.lean#L28) · [第 46 条 · 开展活动](条文补录1701.lean#L493) · [第 47 条 · 普遍禁止](条文补录701.lean#L1275) · [第 48 条 · 条件义务](条文补录401.lean#L1549) · [第 50 条 · 条件权利行使](条文补录901.lean#L1156) · [第 51 条 · 纳入或列入事项](条文补录1601.lean#L597) · [第 52 条 · 及时办理](条文补录1201.lean#L1378) · [第 53 条 · 条件下的两项义务](条文补录601.lean#L1769) · [第 54 条 · 鼓励事项](条文补录1501.lean#L1482) · [第 55 条 · 分句条件义务](条文补录601.lean#L1782) · [第 56 条 · 条件许可行为](条文补录901.lean#L1169) · [第 58 条 · 义务](行为规范005.lean#L843) · [第 59 条 · 条件许可行为](条文补录901.lean#L1182) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L1248) · [第 65 条 · 施行日](条文补录002.lean#L243) |
+| [江苏省学生体质健康促进条例](原文/江苏省学生体质健康促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b720953e2465a) | 44 | [第 3 条 · 义务](行为规范005.lean#L850) · [第 4 条 · 职责分工事项](条文补录801.lean#L761) · [第 6 条 · 义务](行为规范005.lean#L854) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1496) · [第 8 条 · 义务](行为规范005.lean#L858) · [第 9 条 · 义务](行为规范005.lean#L862) · [10](江苏省学生体质健康促进条例.lean#L11) · [第 12 条 · 义务](行为规范005.lean#L866) · [第 13 条 · 义务](行为规范005.lean#L870) · [第 16 条 · 义务](行为规范005.lean#L874) · [第 17 条 · 义务](行为规范005.lean#L878) · [第 18 条 · 义务](行为规范005.lean#L882) · [第 20 条 · 义务](行为规范005.lean#L886) · [第 21 条 · 义务](行为规范005.lean#L890) · [第 23 条 · 义务](行为规范005.lean#L894) · [第 25 条 · 义务](行为规范005.lean#L898) · [第 26 条 · 义务](行为规范005.lean#L902) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L1795) · [第 28 条 · 并列两项任务](条文补录1101.lean#L949) · [第 29 条 · 义务](行为规范005.lean#L906) · [第 30 条 · 义务](行为规范005.lean#L910) · [第 31 条 · 义务](行为规范005.lean#L914) · [第 32 条 · 义务](行为规范005.lean#L918) · [第 33 条 · 义务](行为规范005.lean#L922) · [第 34 条 · 义务](行为规范005.lean#L926) · [第 36 条 · 义务](行为规范005.lean#L930) · [37](江苏省学生体质健康促进条例.lean#L28) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L1385) · [第 40 条 · 义务](行为规范005.lean#L934) · [第 43 条 · 任一情形](条文补录002.lean#L256) |
+| [江苏省安全生产条例](原文/江苏省安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bb03311b48a8) | 77 | [第 5 条 · 加强工作](条文补录1701.lean#L506) · [第 7 条 · 县级以上职责](条文补录701.lean#L1288) · [第 8 条 · 各级职责](条文补录701.lean#L1301) · [9](江苏省安全生产条例.lean#L11) · [第 10 条 · 鼓励事项](条文补录1501.lean#L1510) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L610) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L623) · [第 15 条 · 分项义务](条文补录301.lean#L1859) · [第 17 条 · 分项义务](条文补录301.lean#L1879) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L1391) · [第 22 条 · 分句条件义务](条文补录601.lean#L1808) · [第 25 条 · 义务](行为规范005.lean#L941) · [第 26 条 · 制定文件](条文补录1601.lean#L636) · [第 27 条 · 义务](行为规范005.lean#L945) · [第 28 条 · 义务](行为规范005.lean#L949) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L1821) · [第 31 条 · 鼓励事项](条文补录1501.lean#L1524) · [第 32 条 · 义务](行为规范005.lean#L953) · [第 33 条 · 义务](行为规范005.lean#L957) · [第 34 条 · 分句条件义务](条文补录602.lean#L14) · [第 36 条 · 义务](行为规范005.lean#L961) · [第 41 条 · 义务](行为规范005.lean#L965) · [第 43 条 · 义务](行为规范005.lean#L969) · [第 44 条 · 乡镇和街道职责](条文补录701.lean#L1314) · [第 47 条 · 义务](行为规范005.lean#L973) · [第 48 条 · 义务](行为规范005.lean#L977) · [第 49 条 · 义务](行为规范005.lean#L981) · [第 51 条 · 义务](行为规范005.lean#L985) · [第 52 条 · 义务](行为规范005.lean#L989) · [第 53 条 · 县级以上职责](条文补录701.lean#L1327) · [第 54 条 · 义务](行为规范005.lean#L993) · [第 55 条 · 义务](行为规范005.lean#L997) · [第 56 条 · 义务](行为规范005.lean#L1001) · [58](江苏省安全生产条例.lean#L31) · [第 59 条 · 义务](行为规范005.lean#L1005) · [第 60 条 · 制定文件](条文补录1601.lean#L649) · [第 61 条 · 义务](行为规范005.lean#L1009) · [第 62 条 · 义务](行为规范005.lean#L1013) · [第 63 条 · 依指定依据办理](条文补录1201.lean#L1404) · [第 64 条 · 义务](行为规范005.lean#L1017) · [第 65 条 · 义务](行为规范005.lean#L1021) · [第 66 条 · 法律法规转致](条文补录1001.lean#L1261) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L1274) · [第 68 条 · 罚款区间](数值规则.lean#L870) · [第 69 条 · 罚款区间](条文补录002.lean#L273) · [第 70 条 · 罚款区间](条文补录002.lean#L286) · [第 71 条 · 罚款区间](条文补录002.lean#L299) · [第 72 条 · 罚款区间](条文补录002.lean#L312) · [第 73 条 · 罚款区间](条文补录002.lean#L325) · [第 74 条 · 罚款区间](条文补录002.lean#L342) |
+| [江苏省宗教事务条例](原文/江苏省宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101705b2e196f6796) | 70 | [第 2 条 · 两项禁止](条文补录602.lean#L27) · [第 6 条 · 义务](行为规范005.lean#L1028) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L1417) · [第 8 条 · 义务](行为规范005.lean#L1032) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 10 条 · 义务](行为规范005.lean#L1036) · [第 11 条 · 义务](行为规范005.lean#L1040) · [第 12 条 · 期限余量](数值规则.lean#L883) · [第 13 条 · 义务](行为规范005.lean#L1044) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1430) · [第 17 条 · 数量上限](条文补录101.lean#L1284) · [第 18 条 · 日数余量](条文补录002.lean#L355) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L675) · [第 21 条 · 立即办理](条文补录1201.lean#L1443) · [第 22 条 · 阶段义务](条文补录501.lean#L561) · [第 24 条 · 条件义务](条文补录401.lean#L1562) · [25](江苏省宗教事务条例.lean#L11) · [第 26 条 · 数量下限](条文补录101.lean#L1296) · [第 27 条 · 分句条件义务](条文补录602.lean#L40) · [第 31 条 · 日数余量](条文补录002.lean#L378) · [第 32 条 · 任一情形](条文补录002.lean#L393) · [第 35 条 · 两项禁止](条文补录602.lean#L53) · [第 37 条 · 普遍禁止](条文补录701.lean#L1340) · [第 38 条 · 依指定依据办理](条文补录1201.lean#L1456) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L858) · [第 41 条 · 条件义务](条文补录401.lean#L1575) · [第 42 条 · 并列义务](条文补录401.lean#L1588) · [45](江苏省宗教事务条例.lean#L33) · [第 46 条 · 义务](行为规范005.lean#L1048) · [第 49 条 · 禁止](行为规范005.lean#L1052) · [第 50 条 · 直接禁止行为](条文补录1301.lean#L871) · [第 51 条 · 依指定依据办理](条文补录1201.lean#L1469) · [第 56 条 · 义务](行为规范005.lean#L1056) · [第 57 条 · 义务](行为规范005.lean#L1060) · [第 58 条 · 义务](行为规范005.lean#L1064) · [第 59 条 · 分项义务](条文补录301.lean#L1898) · [第 61 条 · 义务](行为规范005.lean#L1068) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L1287) · [第 65 条 · 罚款区间](条文补录002.lean#L409) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L1300) |
+| [江苏省实施《中华人民共和国义务教育法》办法](原文/江苏省实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaeb73d570bc) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L1920) · [第 3 条 · 各级职责](条文补录701.lean#L1353) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L1366) · [第 6 条 · 义务](行为规范001.lean#L830) · [第 7 条 · 义务](行为规范001.lean#L834) · [第 8 条 · 年满周岁](条文补录101.lean#L1313) · [第 9 条 · 义务](行为规范001.lean#L838) · [11](江苏省实施《中华人民共和国义务教育法》办法.lean#L11) · [第 12 条 · 两项禁止](条文补录602.lean#L66) · [第 13 条 · 条件义务](条文补录401.lean#L1601) · [第 14 条 · 义务](行为规范001.lean#L842) · [第 15 条 · 义务](行为规范001.lean#L846) · [第 16 条 · 条件禁止](条文补录401.lean#L1614) · [第 17 条 · 义务](行为规范001.lean#L850) · [第 18 条 · 义务](行为规范001.lean#L854) · [第 19 条 · 义务](行为规范001.lean#L858) · [第 20 条 · 义务](行为规范001.lean#L862) · [第 23 条 · 义务](行为规范001.lean#L866) · [第 24 条 · 义务](行为规范001.lean#L870) · [第 25 条 · 义务](行为规范001.lean#L874) · [第 26 条 · 分句条件义务](条文补录602.lean#L79) · [第 27 条 · 义务与禁止](条文补录602.lean#L92) · [第 28 条 · 义务](行为规范001.lean#L878) · [第 29 条 · 县级以上职责](条文补录701.lean#L1379) · [第 30 条 · 并列两项任务](条文补录1101.lean#L962) · [第 32 条 · 两项禁止](条文补录602.lean#L105) · [第 33 条 · 普遍禁止](条文补录701.lean#L1392) · [第 34 条 · 义务](行为规范001.lean#L882) · [第 36 条 · 义务](行为规范001.lean#L886) · [第 37 条 · 普遍禁止](条文补录701.lean#L1405) · [第 39 条 · 县级以上职责](条文补录701.lean#L1418) · [41](江苏省实施《中华人民共和国义务教育法》办法.lean#L31) · [第 42 条 · 义务](行为规范001.lean#L890) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L1399) · [第 45 条 · 两项禁止](条文补录602.lean#L118) · [第 49 条 · 条件许可行为](条文补录901.lean#L1195) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L1313) |
+| [江苏省实施《中华人民共和国人民防空法》办法](原文/江苏省实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3ca799d3ba4) | 39 | [第 2 条 · 县级以上职责](条文补录701.lean#L1431) · [第 7 条 · 县级以上职责](条文补录701.lean#L1444) · [第 8 条 · 义务](行为规范005.lean#L1075) · [第 9 条 · 并列义务](条文补录401.lean#L1627) · [第 13 条 · 期限余量](数值规则.lean#L897) · [第 16 条 · 义务](行为规范005.lean#L1079) · [第 19 条 · 义务](行为规范005.lean#L1083) · [第 20 条 · 逐年办理](条文补录1201.lean#L1482) · [第 24 条 · 义务](行为规范005.lean#L1087) · [第 28 条 · 义务](行为规范005.lean#L1091) · [29](江苏省实施《中华人民共和国人民防空法》办法.lean#L11) · [第 30 条 · 条件义务](条文补录401.lean#L1640) · [31](江苏省实施《中华人民共和国人民防空法》办法.lean#L39) · [第 32 条 · 义务](行为规范005.lean#L1095) · [第 33 条 · 条件下的两项义务](条文补录602.lean#L131) · [第 37 条 · 条件许可行为](条文补录901.lean#L1208) · [第 38 条 · 主体许可行为](条文补录901.lean#L1221) |
+| [江苏省实施《中华人民共和国传染病防治法》办法](原文/江苏省实施《中华人民共和国传染病防治法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612835fe0475e3) | 45 | [第 7 条 · 并列义务](条文补录401.lean#L1653) · [第 8 条 · 义务](行为规范005.lean#L1102) · [第 9 条 · 义务](行为规范005.lean#L1106) · [第 14 条 · 条件禁止](条文补录401.lean#L1666) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L884) · [第 20 条 · 义务](行为规范005.lean#L1110) · [第 22 条 · 阶段义务](条文补录501.lean#L574) · [第 30 条 · 须事先办理手续](条文补录1301.lean#L897) · [36](江苏省实施《中华人民共和国传染病防治法》办法.lean#L11) · [第 38 条 · 罚款区间](条文补录002.lean#L422) · [第 39 条 · 罚款区间](数值规则.lean#L913) · [第 41 条 · 罚款区间](条文补录002.lean#L436) · [42](江苏省实施《中华人民共和国传染病防治法》办法.lean#L28) · [第 44 条 · 罚款区间](条文补录002.lean#L453) |
+| [江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c93fb9d090f19) | 50 | [第 6 条 · 并列三项任务](条文补录1101.lean#L975) · [第 8 条 · 义务](行为规范001.lean#L897) · [9](江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11) · [第 11 条 · 条件许可行为](条文补录901.lean#L1234) · [第 14 条 · 条件权利行使](条文补录901.lean#L1247) · [第 15 条 · 条件权利行使](条文补录901.lean#L1260) · [第 16 条 · 条件权利行使](条文补录901.lean#L1273) · [第 18 条 · 条件权利行使](条文补录901.lean#L1286) · [第 20 条 · 主体许可行为](条文补录901.lean#L1299) · [第 21 条 · 数量下限](条文补录101.lean#L1327) · [第 22 条 · 主体许可行为](条文补录901.lean#L1312) · [25](江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L37) · [第 26 条 · 主体许可行为](条文补录901.lean#L1325) · [第 27 条 · 条件权利行使](条文补录901.lean#L1338) · [第 29 条 · 立即办理](条文补录1201.lean#L1495) · [第 34 条 · 健全或完善事项](条文补录1601.lean#L688) · [第 39 条 · 义务](行为规范001.lean#L901) · [第 42 条 · 条件下的两项义务](条文补录602.lean#L144) · [第 46 条 · 义务](行为规范001.lean#L905) · [第 48 条 · 及时办理](条文补录1201.lean#L1508) |
+| [江苏省实施《中华人民共和国农业技术推广法》办法](原文/江苏省实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818233258ca) | 42 | [第 5 条 · 义务](行为规范006.lean#L12) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L910) · [13](江苏省实施《中华人民共和国农业技术推广法》办法.lean#L11) · [第 14 条 · 义务](行为规范006.lean#L16) · [第 15 条 · 分项义务](条文补录301.lean#L1936) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L1413) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L1427) · [第 19 条 · 义务](行为规范006.lean#L20) · [第 22 条 · 义务](行为规范006.lean#L24) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1441) · [第 27 条 · 县级以上职责](条文补录701.lean#L1457) · [第 28 条 · 义务](行为规范006.lean#L28) · [29](江苏省实施《中华人民共和国农业技术推广法》办法.lean#L29) · [第 30 条 · 义务](行为规范006.lean#L32) · [第 32 条 · 禁止](行为规范006.lean#L36) · [第 34 条 · 并列三项任务](条文补录1101.lean#L988) · [第 35 条 · 鼓励与支持事项](条文补录1501.lean#L1538) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L1326) · [第 42 条 · 施行日](条文补录002.lean#L466) |
+| [江苏省实施《中华人民共和国反不正当竞争法》办法](原文/江苏省实施《中华人民共和国反不正当竞争法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128432296029b) | 34 | [第 3 条 · 义务](行为规范006.lean#L43) · [第 4 条 · 直接负责事项](条文补录801.lean#L776) · [6](江苏省实施《中华人民共和国反不正当竞争法》办法.lean#L11) · [第 10 条 · 禁止](行为规范006.lean#L47) · [第 11 条 · 普遍禁止](条文补录701.lean#L1470) · [13](江苏省实施《中华人民共和国反不正当竞争法》办法.lean#L31) · [第 17 条 · 如实提供](条文补录1201.lean#L1521) · [第 18 条 · 日数余量](条文补录002.lean#L479) · [第 19 条 · 义务](行为规范006.lean#L51) · [第 21 条 · 倍数罚款](条文补录101.lean#L1341) · [第 22 条 · 倍数罚款](条文补录101.lean#L1356) · [第 23 条 · 倍数罚款](条文补录101.lean#L1370) · [第 24 条 · 罚款区间](条文补录002.lean#L492) · [第 25 条 · 罚款区间](条文补录002.lean#L505) · [第 26 条 · 罚款区间](数值规则.lean#L927) · [第 27 条 · 倍数罚款](条文补录101.lean#L1384) · [第 28 条 · 条件义务](条文补录401.lean#L1679) · [第 32 条 · 条件许可行为](条文补录901.lean#L1351) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L1339) |
+| [江苏省实施《中华人民共和国国家通用语言文字法》办法](原文/江苏省实施《中华人民共和国国家通用语言文字法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c83baf091d) | 23 | [第 3 条 · 各级职责](条文补录701.lean#L1483) · [第 4 条 · 义务](行为规范006.lean#L58) · [第 5 条 · 义务](行为规范006.lean#L62) · [第 6 条 · 标准规范核对](条文补录1401.lean#L754) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L701) · [第 9 条 · 标准规范核对](条文补录1401.lean#L767) · [第 11 条 · 年满周岁](条文补录101.lean#L1398) · [12](江苏省实施《中华人民共和国国家通用语言文字法》办法.lean#L11) · [第 14 条 · 分项义务](条文补录302.lean#L14) · [第 17 条 · 及时办理](条文补录1201.lean#L1534) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L1547) · [第 20 条 · 法律法规转致](条文补录1001.lean#L1352) · [第 21 条 · 分句条件义务](条文补录602.lean#L157) · [22](江苏省实施《中华人民共和国国家通用语言文字法》办法.lean#L38) · [第 23 条 · 施行日](条文补录002.lean#L518) |
+| [江苏省实施《中华人民共和国工会法》办法](原文/江苏省实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3c9d09c0a94) | 45 | [第 4 条 · 县级以上职责](条文补录701.lean#L1496) · [第 7 条 · 主体许可行为](条文补录901.lean#L1364) · [第 10 条 · 分句条件义务](条文补录602.lean#L170) · [11](江苏省实施《中华人民共和国工会法》办法.lean#L11) · [第 13 条 · 并列义务](条文补录401.lean#L1692) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L714) · [第 20 条 · 期限余量](数值规则.lean#L940) · [第 22 条 · 并列两项任务](条文补录1101.lean#L1001) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L1560) · [第 26 条 · 阶段义务](条文补录501.lean#L587) · [第 27 条 · 义务](行为规范006.lean#L69) · [第 30 条 · 数量上限](条文补录101.lean#L1414) · [32](江苏省实施《中华人民共和国工会法》办法.lean#L29) · [第 34 条 · 分句条件义务](条文补录602.lean#L183) · [第 35 条 · 条件义务](条文补录401.lean#L1705) · [第 39 条 · 任一情形](条文补录002.lean#L531) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L1365) |
+| [江苏省实施《中华人民共和国归侨侨眷权益保护法》办法](原文/江苏省实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128382aee77a3) | 28 | [第 2 条 · 义务](行为规范001.lean#L912) · [4](江苏省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11) · [第 6 条 · 各级职责](条文补录701.lean#L1509) · [12](江苏省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L37) · [第 16 条 · 条件下的两项禁止](条文补录602.lean#L196) · [第 19 条 · 阶段禁止](条文补录501.lean#L600) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L923) · [第 26 条 · 条件义务](条文补录401.lean#L1718) |
+| [江苏省实施《中华人民共和国教师法》办法](原文/江苏省实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b59da7ac7) | 40 | [第 3 条 · 义务](行为规范001.lean#L919) · [第 5 条 · 义务](行为规范001.lean#L923) · [第 6 条 · 义务](行为规范001.lean#L927) · [第 9 条 · 禁止](行为规范001.lean#L931) · [第 10 条 · 阶段义务](条文补录501.lean#L613) · [第 12 条 · 县级以上职责](条文补录701.lean#L1522) · [第 13 条 · 根据实际情况办理](条文补录1801.lean#L402) · [第 14 条 · 数量下限](条文补录101.lean#L1427) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L626) · [第 16 条 · 义务](行为规范001.lean#L935) · [第 17 条 · 制定文件](条文补录1601.lean#L727) · [20](江苏省实施《中华人民共和国教师法》办法.lean#L11) · [第 22 条 · 义务](行为规范001.lean#L939) · [第 28 条 · 义务](行为规范001.lean#L943) · [第 31 条 · 义务](行为规范001.lean#L947) · [32](江苏省实施《中华人民共和国教师法》办法.lean#L28) |
+| [江苏省实施《中华人民共和国村民委员会组织法》办法](原文/江苏省实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee47ffbc01ac) | 40 | [第 8 条 · 义务](行为规范006.lean#L76) · [第 10 条 · 义务](行为规范006.lean#L80) · [14](江苏省实施《中华人民共和国村民委员会组织法》办法.lean#L11) · [第 15 条 · 比例下限](条文补录101.lean#L1439) · [第 16 条 · 义务](行为规范006.lean#L84) · [第 17 条 · 过半数](条文补录101.lean#L1454) · [18](江苏省实施《中华人民共和国村民委员会组织法》办法.lean#L33) · [第 19 条 · 年满周岁](条文补录101.lean#L1469) · [第 20 条 · 期限余量](数值规则.lean#L954) · [第 21 条 · 分项义务](条文补录302.lean#L33) · [第 22 条 · 年满周岁](条文补录101.lean#L1481) · [第 23 条 · 及时办理](条文补录1201.lean#L1573) · [第 24 条 · 分句条件义务](条文补录602.lean#L209) · [第 25 条 · 义务](行为规范006.lean#L88) · [第 26 条 · 并列义务](条文补录401.lean#L1731) · [第 27 条 · 条件义务](条文补录401.lean#L1744) · [第 31 条 · 普遍禁止](条文补录701.lean#L1535) · [第 32 条 · 义务](行为规范006.lean#L92) · [第 33 条 · 各级职责](条文补录701.lean#L1548) · [第 34 条 · 县级以上职责](条文补录701.lean#L1561) |
+| [江苏省实施《中华人民共和国森林法》办法](原文/江苏省实施《中华人民共和国森林法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bbf264a4832) | 39 | [第 4 条 · 并列两项任务](条文补录1101.lean#L1014) · [第 5 条 · 各级职责](条文补录701.lean#L1574) · [第 6 条 · 义务](行为规范006.lean#L99) · [第 8 条 · 义务](行为规范006.lean#L103) · [9](江苏省实施《中华人民共和国森林法》办法.lean#L11) · [第 12 条 · 期限余量](数值规则.lean#L968) · [第 13 条 · 义务](行为规范006.lean#L107) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1586) · [第 18 条 · 并列两项任务](条文补录1101.lean#L1027) · [第 21 条 · 条件禁止](条文补录401.lean#L1757) · [第 22 条 · 阶段义务](条文补录501.lean#L639) · [第 23 条 · 条件义务](条文补录401.lean#L1770) · [24](江苏省实施《中华人民共和国森林法》办法.lean#L31) · [第 26 条 · 各级职责](条文补录701.lean#L1587) · [第 28 条 · 分句条件禁止](条文补录602.lean#L222) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L936) · [第 31 条 · 义务](行为规范006.lean#L111) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L415) · [第 33 条 · 日数余量](条文补录002.lean#L548) · [第 34 条 · 法律法规转致](条文补录1001.lean#L1378) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L1391) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L1404) |
+| [江苏省实施《中华人民共和国母婴保健法》办法](原文/江苏省实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180929401818f73ab237679) | 47 | [第 2 条 · 地域和事项](条文补录302.lean#L53) · [第 4 条 · 义务](行为规范006.lean#L118) · [第 5 条 · 职责分工事项](条文补录801.lean#L791) · [第 6 条 · 任一情形](条文补录002.lean#L566) · [第 7 条 · 各级职责](条文补录701.lean#L1600) · [第 12 条 · 义务](行为规范006.lean#L122) · [第 13 条 · 义务](行为规范006.lean#L126) · [第 15 条 · 义务](行为规范006.lean#L130) · [第 16 条 · 义务](行为规范006.lean#L134) · [19](江苏省实施《中华人民共和国母婴保健法》办法.lean#L11) · [第 21 条 · 义务](行为规范006.lean#L138) · [第 22 条 · 义务](行为规范006.lean#L142) · [第 23 条 · 义务](行为规范006.lean#L146) · [第 24 条 · 义务](行为规范006.lean#L150) · [第 25 条 · 义务](行为规范006.lean#L154) · [第 28 条 · 未满周岁](条文补录101.lean#L1493) · [第 29 条 · 义务](行为规范006.lean#L158) · [第 30 条 · 义务](行为规范006.lean#L162) · [33](江苏省实施《中华人民共和国母婴保健法》办法.lean#L35) · [第 34 条 · 义务](行为规范006.lean#L166) · [第 35 条 · 义务](行为规范006.lean#L170) · [第 36 条 · 义务](行为规范006.lean#L174) · [第 41 条 · 罚款区间](数值规则.lean#L984) · [第 42 条 · 罚款上限](条文补录101.lean#L1505) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1417) |
+| [江苏省实施《中华人民共和国集会游行示威法》办法](原文/江苏省实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f2655b8450a40) | 28 | [6](江苏省实施《中华人民共和国集会游行示威法》办法.lean#L11) · [第 7 条 · 禁止](行为规范006.lean#L181) · [8](江苏省实施《中华人民共和国集会游行示威法》办法.lean#L27) · [第 9 条 · 分句条件义务](条文补录602.lean#L235) · [第 10 条 · 立即办理](条文补录1201.lean#L1599) · [第 12 条 · 任一情形](条文补录002.lean#L582) · [第 13 条 · 任一情形](条文补录002.lean#L602) · [第 14 条 · 条件许可行为](条文补录901.lean#L1377) · [第 15 条 · 条件许可行为](条文补录901.lean#L1390) · [第 17 条 · 任一情形](条文补录002.lean#L619) · [第 21 条 · 任一情形](条文补录002.lean#L636) · [第 26 条 · 须事先取得批准](条文补录1301.lean#L949) |
+| [江苏省实施宪法宣誓制度办法](原文/江苏省实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99e0b0182edd3d0573a96) | 10 | [2](江苏省实施宪法宣誓制度办法.lean#L11) · [第 4 条 · 组织实施主体](条文补录2201.lean#L168) · [第 5 条 · 组织实施主体](条文补录2201.lean#L181) · [6](江苏省实施宪法宣誓制度办法.lean#L42) · [第 7 条 · 组织实施主体](条文补录2201.lean#L194) · [第 8 条 · 组织实施主体](条文补录2201.lean#L207) |
+| [江苏省家庭农场促进条例](原文/江苏省家庭农场促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b6ea47fc206ea) | 40 | [第 2 条 · 地域和事项](条文补录302.lean#L69) · [第 3 条 · 义务](行为规范006.lean#L188) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1040) · [第 6 条 · 鼓励事项](条文补录1501.lean#L1552) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1566) · [第 8 条 · 义务](行为规范006.lean#L192) · [9](江苏省家庭农场促进条例.lean#L11) · [第 10 条 · 义务](行为规范006.lean#L196) · [第 11 条 · 义务](行为规范006.lean#L200) · [第 12 条 · 义务](行为规范006.lean#L204) · [第 14 条 · 义务](行为规范006.lean#L208) · [第 15 条 · 义务](行为规范006.lean#L212) · [第 16 条 · 义务](行为规范006.lean#L216) · [第 17 条 · 义务](行为规范006.lean#L220) · [第 18 条 · 义务](行为规范006.lean#L224) · [第 19 条 · 义务](行为规范006.lean#L228) · [第 20 条 · 义务](行为规范006.lean#L232) · [第 21 条 · 义务](行为规范006.lean#L236) · [第 22 条 · 鼓励事项](条文补录1501.lean#L1580) · [第 23 条 · 鼓励事项](条文补录1501.lean#L1594) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1455) · [第 25 条 · 义务](行为规范006.lean#L240) · [第 26 条 · 并列两项任务](条文补录1101.lean#L1053) · [第 27 条 · 鼓励事项](条文补录1501.lean#L1608) · [28](江苏省家庭农场促进条例.lean#L27) · [第 29 条 · 义务](行为规范006.lean#L244) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1622) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L1469) · [第 33 条 · 义务](行为规范006.lean#L248) · [第 34 条 · 义务](行为规范006.lean#L252) · [第 35 条 · 义务](行为规范006.lean#L256) · [第 36 条 · 义务](行为规范006.lean#L260) · [第 37 条 · 阶段义务](条文补录501.lean#L652) · [第 38 条 · 分项禁止](条文补录302.lean#L86) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1430) · [第 40 条 · 施行日](条文补录002.lean#L653) |
+| [江苏省家庭教育促进条例](原文/江苏省家庭教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3cb7c573bb5) | 48 | [第 2 条 · 地域和事项](条文补录302.lean#L108) · [第 5 条 · 义务](行为规范001.lean#L954) · [第 6 条 · 直接负责事项](条文补录801.lean#L806) · [9](江苏省家庭教育促进条例.lean#L11) · [第 13 条 · 分项义务](条文补录302.lean#L124) · [第 16 条 · 县级以上职责](条文补录701.lean#L1613) · [第 17 条 · 义务](行为规范001.lean#L958) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L1636) · [第 19 条 · 义务](行为规范001.lean#L962) · [第 20 条 · 义务](行为规范001.lean#L966) · [第 21 条 · 分项义务](条文补录302.lean#L144) · [第 22 条 · 义务](行为规范001.lean#L970) · [第 23 条 · 义务](行为规范001.lean#L974) · [第 24 条 · 并列两项任务](条文补录1101.lean#L1066) · [第 25 条 · 乡镇和街道职责](条文补录701.lean#L1626) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L962) · [30](江苏省家庭教育促进条例.lean#L27) · [第 31 条 · 及时办理](条文补录1201.lean#L1612) · [第 32 条 · 及时办理](条文补录1201.lean#L1625) · [第 33 条 · 鼓励事项](条文补录1501.lean#L1650) · [第 34 条 · 义务](行为规范001.lean#L978) · [第 35 条 · 义务](行为规范001.lean#L982) · [第 37 条 · 义务](行为规范001.lean#L986) · [第 38 条 · 鼓励事项](条文补录1501.lean#L1664) · [第 40 条 · 鼓励事项](条文补录1501.lean#L1678) · [第 42 条 · 及时办理](条文补录1201.lean#L1638) · [第 44 条 · 条件许可行为](条文补录901.lean#L1403) |
+| [江苏省对台经济文化交流合作促进条例](原文/江苏省对台经济文化交流合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c612883b5a) | 45 | [第 5 条 · 义务](行为规范001.lean#L993) · [第 7 条 · 支持事项](条文补录1501.lean#L1692) · [9](江苏省对台经济文化交流合作促进条例.lean#L11) · [第 12 条 · 鼓励事项](条文补录1501.lean#L1706) · [第 14 条 · 鼓励事项](条文补录1501.lean#L1720) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1734) · [第 17 条 · 鼓励事项](条文补录1501.lean#L1748) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L1483) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L1497) · [第 21 条 · 主体许可行为](条文补录901.lean#L1416) · [第 22 条 · 主体许可行为](条文补录901.lean#L1429) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1511) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1525) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1539) · [第 26 条 · 主体许可行为](条文补录901.lean#L1442) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1553) · [第 28 条 · 鼓励事项](条文补录1501.lean#L1762) · [第 29 条 · 支持事项](条文补录1501.lean#L1776) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1567) · [第 31 条 · 支持事项](条文补录1501.lean#L1790) · [第 32 条 · 支持事项](条文补录1501.lean#L1804) · [第 33 条 · 鼓励事项](条文补录1501.lean#L1818) · [第 34 条 · 主体许可行为](条文补录901.lean#L1455) · [第 37 条 · 条件许可行为](条文补录901.lean#L1468) · [第 38 条 · 支持事项](条文补录1501.lean#L1832) · [第 39 条 · 鼓励事项](条文补录1501.lean#L1846) · [44](江苏省对台经济文化交流合作促进条例.lean#L27) |
+| [江苏省就业促进条例](原文/江苏省就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017f005b55a117e9) | 90 | [第 2 条 · 地域和事项](条文补录302.lean#L163) · [第 4 条 · 鼓励事项](条文补录1501.lean#L1860) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L428) · [第 6 条 · 义务](行为规范006.lean#L267) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L1639) · [第 9 条 · 义务](行为规范006.lean#L271) · [第 10 条 · 义务](行为规范006.lean#L275) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L1581) · [第 13 条 · 县级以上职责](条文补录701.lean#L1652) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L1595) · [第 15 条 · 义务](行为规范006.lean#L279) · [16](江苏省就业促进条例.lean#L11) · [第 18 条 · 义务](行为规范006.lean#L283) · [第 19 条 · 义务](行为规范006.lean#L287) · [第 21 条 · 义务](行为规范006.lean#L291) · [第 22 条 · 义务](行为规范006.lean#L295) · [第 23 条 · 义务](行为规范006.lean#L299) · [第 24 条 · 义务](行为规范006.lean#L303) · [第 25 条 · 义务](行为规范006.lean#L307) · [第 26 条 · 义务](行为规范006.lean#L311) · [第 27 条 · 义务](行为规范006.lean#L315) · [第 28 条 · 义务](行为规范006.lean#L319) · [第 29 条 · 义务](行为规范006.lean#L323) · [第 30 条 · 义务](行为规范006.lean#L327) · [第 31 条 · 义务](行为规范006.lean#L331) · [第 33 条 · 义务](行为规范006.lean#L335) · [第 34 条 · 义务](行为规范006.lean#L339) · [第 35 条 · 义务](行为规范006.lean#L343) · [第 36 条 · 依指定依据办理](条文补录1201.lean#L1651) · [第 37 条 · 义务](行为规范006.lean#L347) · [第 38 条 · 义务](行为规范006.lean#L351) · [第 39 条 · 义务](行为规范006.lean#L355) · [第 40 条 · 义务](行为规范006.lean#L359) · [第 41 条 · 义务](行为规范006.lean#L363) · [第 45 条 · 依明示要求办理](条文补录1801.lean#L441) · [第 47 条 · 直接禁止行为](条文补录1301.lean#L975) · [48](江苏省就业促进条例.lean#L25) · [第 50 条 · 义务](行为规范006.lean#L367) · [第 51 条 · 义务](行为规范006.lean#L371) · [第 53 条 · 义务](行为规范006.lean#L375) · [第 54 条 · 主体许可行为](条文补录901.lean#L1481) · [第 55 条 · 禁止行为](条文补录002.lean#L666) · [第 56 条 · 义务](行为规范006.lean#L379) · [第 57 条 · 县级以上职责](条文补录701.lean#L1665) · [第 58 条 · 义务](行为规范006.lean#L383) · [第 59 条 · 县级以上职责](条文补录701.lean#L1678) · [第 60 条 · 义务](行为规范006.lean#L387) · [第 61 条 · 义务](行为规范006.lean#L391) · [第 62 条 · 义务](行为规范006.lean#L395) · [第 64 条 · 义务](行为规范006.lean#L399) · [第 65 条 · 义务](行为规范006.lean#L403) · [第 66 条 · 建立与健全事项](条文补录1601.lean#L740) · [第 67 条 · 政策表述与事项](条文补录1901.lean#L1609) · [第 68 条 · 县级以上职责](条文补录701.lean#L1691) · [第 69 条 · 义务](行为规范006.lean#L407) · [第 70 条 · 义务](行为规范006.lean#L411) · [第 71 条 · 义务](行为规范006.lean#L415) · [第 73 条 · 义务](行为规范006.lean#L419) · [第 74 条 · 义务](行为规范006.lean#L423) · [第 75 条 · 义务](行为规范006.lean#L427) · [第 77 条 · 分句条件义务](条文补录602.lean#L248) · [第 78 条 · 义务](行为规范006.lean#L431) · [第 79 条 · 义务](行为规范006.lean#L435) · [第 80 条 · 义务](行为规范006.lean#L439) · [第 81 条 · 县级以上职责](条文补录701.lean#L1704) · [第 82 条 · 义务](行为规范006.lean#L443) · [第 83 条 · 建立或设立事项](条文补录1601.lean#L753) · [第 85 条 · 刑事责任分支](条文补录1001.lean#L1443) · [第 87 条 · 罚款区间](条文补录002.lean#L685) · [第 88 条 · 罚款区间](数值规则.lean#L997) · [第 89 条 · 刑事责任分支](条文补录1001.lean#L1456) |
+| [江苏省工会劳动法律监督条例](原文/江苏省工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174a08a160174bf4111d71108) | 33 | [第 5 条 · 义务](行为规范006.lean#L450) · [第 8 条 · 条件许可行为](条文补录901.lean#L1494) · [第 9 条 · 分项义务](条文补录302.lean#L179) · [第 10 条 · 分项义务](条文补录302.lean#L199) · [第 12 条 · 义务](行为规范006.lean#L454) · [14](江苏省工会劳动法律监督条例.lean#L11) · [第 17 条 · 分句条件义务](条文补录602.lean#L261) · [第 20 条 · 工作日数余量](条文补录002.lean#L698) · [22](江苏省工会劳动法律监督条例.lean#L30) · [第 23 条 · 工作日数余量](条文补录002.lean#L712) · [第 24 条 · 阶段义务](条文补录501.lean#L665) · [第 25 条 · 义务](行为规范006.lean#L458) · [第 28 条 · 罚款区间](数值规则.lean#L1010) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L1469) |
+| [江苏省工资支付条例](原文/江苏省工资支付条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee46da3b019a) | 65 | [第 2 条 · 规定要求核对](条文补录1401.lean#L780) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L766) · [第 7 条 · 分项义务](条文补录302.lean#L219) · [11](江苏省工资支付条例.lean#L11) · [第 13 条 · 义务](行为规范006.lean#L465) · [第 17 条 · 义务](行为规范006.lean#L469) · [第 18 条 · 义务](行为规范006.lean#L473) · [第 19 条 · 工作日数余量](条文补录002.lean#L726) · [第 20 条 · 数量上限](条文补录101.lean#L1521) · [第 26 条 · 任一情形](条文补录002.lean#L740) · [第 29 条 · 阶段义务](条文补录501.lean#L678) · [第 31 条 · 分句条件义务](条文补录602.lean#L274) · [第 36 条 · 期限余量](数值规则.lean#L1026) · [37](江苏省工资支付条例.lean#L29) · [第 39 条 · 日数余量](条文补录002.lean#L756) · [第 40 条 · 条件义务](条文补录401.lean#L1783) · [第 43 条 · 义务](行为规范006.lean#L477) · [第 44 条 · 日数余量](条文补录002.lean#L770) · [第 45 条 · 并列两项任务](条文补录1101.lean#L1079) · [第 46 条 · 义务](行为规范006.lean#L481) · [第 48 条 · 及时办理](条文补录1201.lean#L1664) · [第 49 条 · 任一情形](条文补录002.lean#L784) · [第 52 条 · 分句条件义务](条文补录602.lean#L287) · [第 54 条 · 罚款区间](条文补录002.lean#L803) · [第 55 条 · 条件许可行为](条文补录901.lean#L1507) · [第 56 条 · 罚款区间](条文补录002.lean#L817) · [第 57 条 · 罚款区间](条文补录002.lean#L830) · [第 58 条 · 罚款区间](条文补录002.lean#L843) · [第 59 条 · 任一情形](条文补录002.lean#L856) · [第 64 条 · 条件义务](条文补录401.lean#L1796) |
 | [江苏省市辖区、不设区的市人民代表大会常务委员会街道工作委员会工作条例](原文/江苏省市辖区、不设区的市人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99e0b0182edd897593ac4) | 19 | [第 3 条 · 分项义务](条文补录302.lean#L239) · [第 4 条 · 清单职责适用](条文补录2001.lean#L83) · [6](江苏省市辖区、不设区的市人民代表大会常务委员会街道工作委员会工作条例.lean#L11) · [9](江苏省市辖区、不设区的市人民代表大会常务委员会街道工作委员会工作条例.lean#L27) · [第 11 条 · 分句条件义务](条文补录602.lean#L300) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L779) · [第 13 条 · 主体许可行为](条文补录901.lean#L1520) · [16](江苏省市辖区、不设区的市人民代表大会常务委员会街道工作委员会工作条例.lean#L41) |
-| [江苏省水利工程管理条例](原文/江苏省水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bbbaa7f1621) | 35 | [第 2 条 · 地域和事项](条文补录302.lean#L1006) · [7](江苏省水利工程管理条例.lean#L11) · [15](江苏省水利工程管理条例.lean#L24) · [第 16 条 · 条件义务](条文补录402.lean#L938) · [第 21 条 · 擅自行为限制](条文补录1301.lean#L1235) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L1248) · [第 24 条 · 条件义务](条文补录402.lean#L951) · [第 29 条 · 法律法规转致](条文补录1002.lean#L130) · [第 30 条 · 刑事责任分支](条文补录1002.lean#L143) · [第 31 条 · 条件许可行为](条文补录901.lean#L1780) · [32](江苏省水利工程管理条例.lean#L41) · [第 33 条 · 刑事责任分支](条文补录1002.lean#L156) |
+| [江苏省广告条例](原文/江苏省广告条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168abe434380a63) | 62 | [第 3 条 · 义务](行为规范006.lean#L488) · [第 4 条 · 职责分工事项](条文补录801.lean#L821) · [第 8 条 · 规定要求核对](条文补录1401.lean#L793) · [第 9 条 · 规定要求核对](条文补录1401.lean#L806) · [第 11 条 · 任一情形](条文补录002.lean#L873) · [第 16 条 · 规定要求核对](条文补录1401.lean#L819) · [第 18 条 · 分项义务](条文补录302.lean#L260) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L792) · [第 25 条 · 条件义务](条文补录401.lean#L1809) · [第 26 条 · 条件下的两项义务](条文补录602.lean#L313) · [第 28 条 · 义务](行为规范006.lean#L492) · [第 29 条 · 任一情形](条文补录002.lean#L894) · [第 30 条 · 条件禁止](条文补录401.lean#L1822) · [第 31 条 · 及时办理](条文补录1201.lean#L1677) · [第 32 条 · 义务](行为规范006.lean#L496) · [第 33 条 · 义务](行为规范006.lean#L500) · [第 34 条 · 主体许可行为](条文补录901.lean#L1533) · [第 35 条 · 主体许可行为](条文补录901.lean#L1546) · [36](江苏省广告条例.lean#L11) · [第 37 条 · 义务](行为规范006.lean#L504) · [第 38 条 · 鼓励事项](条文补录1501.lean#L1874) · [39](江苏省广告条例.lean#L29) · [第 40 条 · 条件义务](条文补录402.lean#L15) · [第 42 条 · 分项义务](条文补录302.lean#L281) · [第 43 条 · 分项义务](条文补录302.lean#L301) · [第 44 条 · 工作日数余量](条文补录002.lean#L915) · [第 46 条 · 工作日数余量](条文补录002.lean#L929) · [第 47 条 · 阶段义务](条文补录501.lean#L691) · [第 49 条 · 义务](行为规范006.lean#L508) · [第 50 条 · 建立或设立事项](条文补录1601.lean#L805) · [第 51 条 · 条件义务](条文补录402.lean#L28) · [第 56 条 · 罚款区间](数值规则.lean#L1039) · [第 57 条 · 罚款区间](条文补录002.lean#L944) · [第 58 条 · 罚款区间](条文补录002.lean#L957) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L1482) |
+| [江苏省广播电视管理条例](原文/江苏省广播电视管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161c5a59f3305d7) | 54 | [第 2 条 · 地域和事项](条文补录302.lean#L319) · [第 3 条 · 义务](行为规范006.lean#L515) · [第 4 条 · 直接负责事项](条文补录801.lean#L836) · [第 5 条 · 义务](行为规范006.lean#L519) · [第 6 条 · 义务](行为规范006.lean#L523) · [第 9 条 · 规定要求核对](条文补录1401.lean#L832) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L988) · [第 13 条 · 义务](行为规范006.lean#L527) · [第 14 条 · 依指定依据办理](条文补录1201.lean#L1690) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L704) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1703) · [17](江苏省广播电视管理条例.lean#L11) · [第 18 条 · 条件义务](条文补录402.lean#L41) · [第 20 条 · 条件义务](条文补录402.lean#L54) · [第 21 条 · 义务](行为规范006.lean#L531) · [第 22 条 · 禁止](行为规范006.lean#L535) · [24](江苏省广播电视管理条例.lean#L27) · [第 25 条 · 日数余量](条文补录002.lean#L970) · [第 26 条 · 义务](行为规范006.lean#L539) · [第 27 条 · 数量下限](条文补录101.lean#L1536) · [第 32 条 · 并列两项任务](条文补录1101.lean#L1092) · [第 33 条 · 立即办理](条文补录1201.lean#L1716) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L1729) · [第 37 条 · 直接负责事项](条文补录801.lean#L851) · [第 38 条 · 依指定依据办理](条文补录1201.lean#L1742) · [第 39 条 · 义务](行为规范006.lean#L543) · [第 40 条 · 义务](行为规范006.lean#L547) · [第 41 条 · 义务](行为规范006.lean#L551) · [第 42 条 · 法律行政法规转致](条文补录1001.lean#L1495) · [第 43 条 · 罚款区间](数值规则.lean#L1052) · [第 44 条 · 罚款区间](条文补录002.lean#L984) · [第 45 条 · 罚款区间](条文补录002.lean#L997) · [第 46 条 · 罚款区间](条文补录002.lean#L1010) · [第 47 条 · 罚款区间](条文补录002.lean#L1023) · [第 48 条 · 罚款区间](条文补录002.lean#L1036) · [第 49 条 · 罚款区间](条文补录002.lean#L1050) · [第 50 条 · 罚款区间](条文补录002.lean#L1066) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L1508) |
+| [江苏省建筑市场管理条例](原文/江苏省建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283556577552) | 55 | [第 3 条 · 县级以上职责](条文补录701.lean#L1717) · [第 5 条 · 职责分工事项](条文补录801.lean#L866) · [第 6 条 · 两项禁止](条文补录602.lean#L326) · [第 8 条 · 分句条件义务](条文补录602.lean#L339) · [9](江苏省建筑市场管理条例.lean#L11) · [第 12 条 · 分项禁止](条文补录302.lean#L335) · [第 13 条 · 任一情形](条文补录002.lean#L1079) · [第 14 条 · 任一情形](条文补录002.lean#L1097) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L1755) · [第 17 条 · 阶段义务](条文补录501.lean#L717) · [第 20 条 · 阶段义务](条文补录501.lean#L730) · [第 21 条 · 分项禁止](条文补录302.lean#L362) · [第 22 条 · 义务与禁止](条文补录602.lean#L352) · [第 24 条 · 分项禁止](条文补录302.lean#L386) · [第 25 条 · 阶段禁止](条文补录501.lean#L743) · [第 28 条 · 分句条件义务](条文补录602.lean#L365) · [第 30 条 · 义务](行为规范006.lean#L558) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L1001) · [35](江苏省建筑市场管理条例.lean#L28) · [第 38 条 · 义务](行为规范006.lean#L562) · [第 39 条 · 义务](行为规范006.lean#L566) · [第 40 条 · 义务](行为规范006.lean#L570) · [第 42 条 · 义务](行为规范006.lean#L574) · [第 44 条 · 禁止](行为规范006.lean#L578) · [第 45 条 · 义务](行为规范006.lean#L582) · [第 48 条 · 罚款区间](数值规则.lean#L1065) · [第 50 条 · 罚款区间](条文补录002.lean#L1116) · [第 52 条 · 罚款区间](条文补录002.lean#L1129) · [第 53 条 · 司法机关追究分支](条文补录1001.lean#L1521) · [第 54 条 · 条件许可行为](条文补录901.lean#L1559) |
+| [江苏省开发区条例](原文/江苏省开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161c5aad95e059e) | 44 | [第 2 条 · 地域和事项](条文补录302.lean#L406) · [第 4 条 · 职责分工事项](条文补录801.lean#L881) · [第 5 条 · 规划方案核对](条文补录1401.lean#L845) · [第 6 条 · 义务](行为规范001.lean#L1000) · [第 7 条 · 义务](行为规范001.lean#L1004) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L1888) · [10](江苏省开发区条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L1008) · [第 12 条 · 条件义务](条文补录402.lean#L67) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L454) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L818) · [第 16 条 · 鼓励事项](条文补录1501.lean#L1902) · [第 18 条 · 条件下的两项义务](条文补录602.lean#L378) · [第 19 条 · 义务](行为规范001.lean#L1012) · [第 21 条 · 义务](行为规范001.lean#L1016) · [第 22 条 · 支持事项](条文补录1501.lean#L1916) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1623) · [第 26 条 · 义务](行为规范001.lean#L1020) · [第 27 条 · 义务](行为规范001.lean#L1024) · [第 29 条 · 义务](行为规范001.lean#L1028) · [第 30 条 · 义务](行为规范001.lean#L1032) · [第 31 条 · 义务](行为规范001.lean#L1036) · [第 32 条 · 支持事项](条文补录1501.lean#L1930) · [第 33 条 · 并列两项任务](条文补录1101.lean#L1105) · [34](江苏省开发区条例.lean#L27) · [第 35 条 · 义务](行为规范001.lean#L1040) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1637) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1944) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L831) · [第 40 条 · 禁止](行为规范001.lean#L1044) · [第 41 条 · 义务](行为规范001.lean#L1048) · [第 42 条 · 禁止](行为规范001.lean#L1052) |
+| [江苏省征兵工作条例](原文/江苏省征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b71e80f844306) | 34 | [第 4 条 · 义务](行为规范006.lean#L589) · [第 7 条 · 义务](行为规范006.lean#L593) · [第 9 条 · 年满周岁](条文补录101.lean#L1547) · [第 11 条 · 阶段义务](条文补录501.lean#L756) · [13](江苏省征兵工作条例.lean#L11) · [第 14 条 · 数量下限](条文补录101.lean#L1559) · [第 15 条 · 阶段义务](条文补录501.lean#L769) · [第 19 条 · 比例下限](条文补录101.lean#L1572) · [第 23 条 · 义务](行为规范006.lean#L597) · [第 24 条 · 义务](行为规范006.lean#L601) · [第 25 条 · 义务与禁止](条文补录602.lean#L391) · [第 26 条 · 义务](行为规范006.lean#L605) · [第 27 条 · 法律法规转致](条文补录1001.lean#L1534) · [第 28 条 · 罚款区间](数值规则.lean#L1078) · [第 29 条 · 罚款区间](条文补录002.lean#L1142) · [第 30 条 · 罚款区间](条文补录002.lean#L1156) · [第 31 条 · 罚款区间](条文补录002.lean#L1172) · [第 34 条 · 施行日](条文补录002.lean#L1190) |
+| [江苏省水利工程管理条例](原文/江苏省水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bbbaa7f1621) | 35 | [第 2 条 · 地域和事项](条文补录302.lean#L1006) · [7](江苏省水利工程管理条例.lean#L11) · [第 10 条 · 办理管理主体](条文补录2201.lean#L285) · [第 12 条 · 办理管理主体](条文补录2201.lean#L298) · [第 13 条 · 办理管理主体](条文补录2201.lean#L311) · [15](江苏省水利工程管理条例.lean#L24) · [第 16 条 · 条件义务](条文补录402.lean#L938) · [第 21 条 · 擅自行为限制](条文补录1301.lean#L1235) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L1248) · [第 24 条 · 条件义务](条文补录402.lean#L951) · [第 27 条 · 制定编制主体](条文补录2201.lean#L324) · [第 29 条 · 法律法规转致](条文补录1002.lean#L130) · [第 30 条 · 刑事责任分支](条文补录1002.lean#L143) · [第 31 条 · 条件许可行为](条文补录901.lean#L1780) · [32](江苏省水利工程管理条例.lean#L41) · [第 33 条 · 刑事责任分支](条文补录1002.lean#L156) |
 | [江苏省电动自行车管理条例](原文/江苏省电动自行车管理条例.md) | [法源](https://www.jsrd.gov.cn/qwfb/sjfg/202005/t20200515_1221158.shtml) | 46 | [20](江苏省电动自行车管理条例.lean#L11) · [21](江苏省电动自行车管理条例.lean#L32) |
-| [江苏省保障和促进宜兴陶瓷高质量发展条例](原文/江苏省保障和促进宜兴陶瓷高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c93f57c77346c) | 40 | [第 4 条 · 并列原则核对](条文补录1401.lean#L182) · [第 5 条 · 加强工作](条文补录1701.lean#L77) · [第 6 条 · 并列两项任务](条文补录1101.lean#L299) · [第 9 条 · 分句条件义务](条文补录601.lean#L352) · [第 10 条 · 义务](行为规范003.lean#L819) · [第 11 条 · 分句条件义务](条文补录601.lean#L365) · [第 13 条 · 并列两项任务](条文补录1101.lean#L312) · [第 14 条 · 并列两项任务](条文补录1101.lean#L325) · [第 15 条 · 并列两项任务](条文补录1101.lean#L338) · [第 16 条 · 鼓励事项](条文补录1501.lean#L726) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L811) · [第 18 条 · 加强工作](条文补录1701.lean#L90) · [第 19 条 · 义务](行为规范003.lean#L823) · [第 20 条 · 并列三项任务](条文补录1101.lean#L351) · [第 22 条 · 并列两项任务](条文补录1101.lean#L364) · [第 24 条 · 并列三项任务](条文补录1101.lean#L377) · [第 25 条 · 加强工作](条文补录1701.lean#L103) · [第 27 条 · 并列四项任务](条文补录1101.lean#L390) · [第 29 条 · 普遍禁止](条文补录701.lean#L391) · [第 30 条 · 义务](行为规范003.lean#L827) · [第 36 条 · 义务](行为规范003.lean#L831) · [第 37 条 · 并列两项任务](条文补录1101.lean#L403) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 40 条 · 施行日](条文补录001.lean#L709) |
-| [江苏省信访条例](原文/江苏省信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b63b679017b76003ac82279) | 73 | [第 5 条 · 义务](行为规范003.lean#L838) · [第 6 条 · 义务](行为规范003.lean#L842) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 8 条 · 义务](行为规范003.lean#L846) · [第 9 条 · 两项禁止](条文补录601.lean#L378) · [第 12 条 · 义务](行为规范003.lean#L850) · [第 17 条 · 义务](行为规范003.lean#L854) · [第 19 条 · 义务](行为规范003.lean#L858) · [第 20 条 · 义务](行为规范003.lean#L862) · [第 22 条 · 义务](行为规范003.lean#L866) · [第 24 条 · 数量上限](条文补录101.lean#L390) · [第 26 条 · 条件义务](条文补录401.lean#L288) · [第 27 条 · 期限余量](数值规则.lean#L252) · [第 29 条 · 工作日数余量](条文补录001.lean#L722) · [第 34 条 · 条件义务](条文补录401.lean#L301) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L325) · [第 40 条 · 日数余量](条文补录001.lean#L739) · [第 41 条 · 工作日数余量](条文补录001.lean#L753) · [第 42 条 · 日数余量](条文补录001.lean#L770) · [第 44 条 · 任一情形](条文补录001.lean#L785) · [第 45 条 · 任一情形](条文补录001.lean#L803) · [第 46 条 · 义务](行为规范003.lean#L870) · [第 48 条 · 任一情形](条文补录001.lean#L821) · [第 51 条 · 义务](行为规范003.lean#L874) · [第 52 条 · 义务](行为规范003.lean#L878) · [第 53 条 · 义务](行为规范003.lean#L882) · [第 54 条 · 义务](行为规范003.lean#L886) · [第 55 条 · 义务](行为规范003.lean#L890) · [第 56 条 · 日数余量](条文补录001.lean#L838) · [第 57 条 · 日数余量](条文补录001.lean#L852) · [第 60 条 · 分项禁止](条文补录301.lean#L536) · [第 65 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 66 条 · 及时办理](条文补录1201.lean#L338) · [第 70 条 · 刑事责任分支](条文补录1001.lean#L234) |
-| [江苏省全民义务植树条例](原文/江苏省全民义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd25b062899) | 19 | [第 4 条 · 义务](行为规范001.lean#L438) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 义务](行为规范001.lean#L442) · [第 7 条 · 年满周岁](条文补录101.lean#L404) · [第 8 条 · 义务](行为规范001.lean#L446) · [第 9 条 · 义务](行为规范001.lean#L450) · [第 10 条 · 义务](行为规范001.lean#L454) · [第 11 条 · 义务](行为规范001.lean#L458) · [第 16 条 · 年满周岁](条文补录101.lean#L417) |
-| [江苏省全民健身条例](原文/江苏省全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b124b7a81) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L562) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L404) · [第 5 条 · 义务](行为规范001.lean#L465) · [第 6 条 · 义务](行为规范001.lean#L469) · [第 10 条 · 义务](行为规范001.lean#L473) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 12 条 · 义务](行为规范001.lean#L477) · [第 14 条 · 义务](行为规范001.lean#L481) · [第 15 条 · 鼓励事项](条文补录1501.lean#L740) · [第 16 条 · 标准规范核对](条文补录1401.lean#L195) · [第 20 条 · 鼓励事项](条文补录1501.lean#L754) · [第 21 条 · 禁止](行为规范001.lean#L485) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 23 条 · 义务](行为规范001.lean#L489) · [第 24 条 · 义务](行为规范001.lean#L493) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L247) |
-| [江苏省公共交通治安管理条例](原文/江苏省公共交通治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017efb597245684e) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L579) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 6 条 · 义务](行为规范003.lean#L897) · [第 8 条 · 义务](行为规范003.lean#L901) · [第 11 条 · 义务](行为规范003.lean#L905) · [第 12 条 · 分句条件义务](条文补录601.lean#L404) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 14 条 · 数量下限](条文补录101.lean#L429) · [第 16 条 · 义务](行为规范003.lean#L909) · [第 17 条 · 义务](行为规范003.lean#L913) · [第 18 条 · 义务](行为规范003.lean#L917) · [第 20 条 · 分句条件义务](条文补录601.lean#L417) · [第 21 条 · 分句条件义务](条文补录601.lean#L430) · [第 25 条 · 分句条件义务](条文补录601.lean#L443) · [第 28 条 · 分项禁止](条文补录301.lean#L596) · [第 29 条 · 义务](行为规范003.lean#L921) · [第 33 条 · 阶段义务](条文补录501.lean#L145) · [第 35 条 · 义务](行为规范003.lean#L925) · [第 36 条 · 条件义务](条文补录401.lean#L314) · [第 37 条 · 义务](行为规范003.lean#L929) · [第 38 条 · 义务](行为规范003.lean#L933) · [第 42 条 · 罚款区间](条文补录001.lean#L866) · [第 43 条 · 罚款区间](条文补录001.lean#L883) · [第 44 条 · 罚款区间](条文补录001.lean#L896) · [第 45 条 · 罚款区间](数值规则.lean#L265) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L273) |
-| [江苏省公共图书馆条例](原文/江苏省公共图书馆条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a5203554d1bb5) | 49 | [第 2 条 · 地域和事项](条文补录301.lean#L620) · [第 4 条 · 义务](行为规范003.lean#L940) · [第 5 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 义务](行为规范003.lean#L944) · [第 8 条 · 义务](行为规范003.lean#L948) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 10 条 · 义务](行为规范003.lean#L952) · [第 12 条 · 标准规范核对](条文补录1401.lean#L208) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L825) · [第 15 条 · 政策表述与资格](条文补录1901.lean#L839) · [第 17 条 · 两项禁止](条文补录601.lean#L456) · [第 18 条 · 规定要求核对](条文补录1401.lean#L221) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L853) · [第 20 条 · 条件许可行为](条文补录901.lean#L467) · [第 21 条 · 期限余量](数值规则.lean#L278) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L867) · [第 23 条 · 周期办理](条文补录1201.lean#L351) · [第 26 条 · 条件义务](条文补录401.lean#L327) · [第 27 条 · 数量下限](条文补录101.lean#L440) · [第 28 条 · 支持事项](条文补录1501.lean#L768) · [第 30 条 · 政策表述与资格](条文补录1901.lean#L881) · [第 31 条 · 加强工作](条文补录1701.lean#L116) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L895) · [第 35 条 · 支持事项](条文补录1501.lean#L782) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L909) · [第 37 条 · 鼓励事项](条文补录1501.lean#L796) · [第 38 条 · 义务](行为规范003.lean#L956) · [第 39 条 · 义务](行为规范003.lean#L960) · [第 40 条 · 义务](行为规范003.lean#L964) · [第 41 条 · 鼓励事项](条文补录1501.lean#L810) · [第 42 条 · 义务](行为规范003.lean#L968) · [第 43 条 · 周期办理](条文补录1201.lean#L364) · [第 45 条 · 规定要求核对](条文补录1401.lean#L234) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 48 条 · 法律法规转致](条文补录1001.lean#L299) · [第 49 条 · 施行日](条文补录001.lean#L909) |
-| [江苏省公共场所治安管理条例](原文/江苏省公共场所治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a520ccf131ff8) | 28 | [第 4 条 · 义务](行为规范003.lean#L975) · [第 5 条 · 义务](行为规范003.lean#L979) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 11 条 · 分项义务](条文补录301.lean#L638) · [第 12 条 · 全部条件](条文补录001.lean#L922) · [第 13 条 · 分项义务](条文补录301.lean#L659) · [第 14 条 · 义务](行为规范003.lean#L983) · [第 15 条 · 日数余量](条文补录001.lean#L940) · [第 16 条 · 工作日数余量](条文补录001.lean#L953) · [第 17 条 · 工作日数余量](条文补录001.lean#L970) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 19 条 · 义务](行为规范003.lean#L987) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 21 条 · 义务](行为规范003.lean#L991) · [第 23 条 · 法律行政法规转致](条文补录1001.lean#L312) · [第 24 条 · 罚款区间](数值规则.lean#L293) · [第 26 条 · 罚款区间](条文补录001.lean#L983) |
-| [江苏省公共文化服务促进条例](原文/江苏省公共文化服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c99cb30a7a) | 60 | [第 2 条 · 地域和事项](条文补录301.lean#L678) · [第 5 条 · 义务](行为规范001.lean#L500) · [第 7 条 · 直接负责事项](条文补录801.lean#L251) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L824) · [第 10 条 · 义务](行为规范001.lean#L504) · [第 11 条 · 义务](行为规范001.lean#L508) · [第 12 条 · 免费办理](条文补录1201.lean#L377) · [第 13 条 · 义务](行为规范001.lean#L512) · [第 14 条 · 鼓励事项](条文补录1501.lean#L838) · [第 15 条 · 无偿办理](条文补录1201.lean#L390) · [第 16 条 · 义务](行为规范001.lean#L516) · [第 17 条 · 义务](行为规范001.lean#L520) · [第 18 条 · 义务](行为规范001.lean#L524) · [第 20 条 · 义务](行为规范001.lean#L528) · [第 22 条 · 义务](行为规范001.lean#L532) · [第 23 条 · 义务](行为规范001.lean#L536) · [第 24 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 26 条 · 义务](行为规范001.lean#L540) · [第 27 条 · 义务](行为规范001.lean#L544) · [第 29 条 · 义务](行为规范001.lean#L548) · [第 30 条 · 提前量](条文补录101.lean#L457) · [第 31 条 · 普遍禁止](条文补录701.lean#L417) · [第 32 条 · 义务](行为规范001.lean#L552) · [第 33 条 · 两项禁止](条文补录601.lean#L482) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L923) · [第 35 条 · 各级职责](条文补录701.lean#L430) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L937) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L951) · [第 40 条 · 各级职责](条文补录701.lean#L443) · [第 41 条 · 义务](行为规范001.lean#L556) · [第 42 条 · 会同办理](条文补录1201.lean#L403) · [第 44 条 · 直接负责事项](条文补录801.lean#L266) · [第 46 条 · 义务](行为规范001.lean#L560) · [第 47 条 · 义务](行为规范001.lean#L564) · [第 48 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 50 条 · 义务](行为规范001.lean#L568) · [第 51 条 · 义务](行为规范001.lean#L572) · [第 52 条 · 义务](行为规范001.lean#L576) · [第 53 条 · 义务](行为规范001.lean#L580) · [第 56 条 · 倍数罚款](条文补录101.lean#L468) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L351) |
-| [江苏省公共法律服务条例](原文/江苏省公共法律服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a018431e85f821539) | 50 | [第 2 条 · 地域和事项](条文补录301.lean#L694) · [第 4 条 · 义务](行为规范001.lean#L587) · [第 5 条 · 职责分工事项](条文补录801.lean#L281) · [第 7 条 · 并列两项任务](条文补录1101.lean#L416) · [第 11 条 · 义务](行为规范001.lean#L591) · [第 12 条 · 义务](行为规范001.lean#L595) · [第 14 条 · 义务](行为规范001.lean#L599) · [第 15 条 · 义务](行为规范001.lean#L603) · [第 17 条 · 义务](行为规范001.lean#L607) · [第 19 条 · 标准规范核对](条文补录1401.lean#L247) · [第 20 条 · 义务](行为规范001.lean#L611) · [第 21 条 · 义务](行为规范001.lean#L615) · [第 22 条 · 各级职责](条文补录701.lean#L456) · [第 24 条 · 各级职责](条文补录701.lean#L469) · [第 25 条 · 会同办理](条文补录1201.lean#L416) · [第 31 条 · 义务](行为规范001.lean#L619) · [第 32 条 · 县级以上职责](条文补录701.lean#L482) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L965) · [第 35 条 · 义务](行为规范001.lean#L623) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 37 条 · 义务](行为规范001.lean#L627) · [第 38 条 · 义务](行为规范001.lean#L631) · [第 39 条 · 义务](行为规范001.lean#L635) · [第 40 条 · 鼓励事项](条文补录1501.lean#L852) · [第 41 条 · 鼓励事项](条文补录1501.lean#L866) · [第 43 条 · 义务](行为规范001.lean#L639) · [第 44 条 · 义务](行为规范001.lean#L643) · [第 45 条 · 义务](行为规范001.lean#L647) · [第 46 条 · 义务](行为规范001.lean#L651) · [第 47 条 · 义务](行为规范001.lean#L655) · [第 48 条 · 法律法规转致](条文补录1001.lean#L364) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L377) |
-| [江苏省公证条例](原文/江苏省公证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c887f60967) | 48 | [第 3 条 · 法律行政法规转致](条文补录1001.lean#L390) · [第 6 条 · 职责分工事项](条文补录801.lean#L296) · [第 7 条 · 义务](行为规范003.lean#L998) · [第 8 条 · 义务](行为规范003.lean#L1002) · [第 9 条 · 条件义务](条文补录401.lean#L340) · [第 11 条 · 分句条件义务](条文补录601.lean#L495) · [第 12 条 · 义务](行为规范003.lean#L1006) · [第 17 条 · 义务](行为规范003.lean#L1010) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L508) · [第 19 条 · 期限余量](数值规则.lean#L307) · [第 20 条 · 数量上限](条文补录101.lean#L482) · [第 21 条 · 列举情形之一](条文补录301.lean#L711) · [第 22 条 · 规定要求核对](条文补录1401.lean#L260) · [第 26 条 · 阶段义务](条文补录501.lean#L158) · [第 28 条 · 工作日数余量](条文补录001.lean#L1000) · [第 32 条 · 主体许可行为](条文补录901.lean#L480) · [第 33 条 · 义务](行为规范003.lean#L1014) · [第 35 条 · 义务](行为规范003.lean#L1018) · [第 36 条 · 义务](行为规范003.lean#L1022) · [第 37 条 · 义务](行为规范003.lean#L1026) · [第 39 条 · 书面方式](条文补录1201.lean#L429) · [第 40 条 · 义务](行为规范003.lean#L1030) · [第 41 条 · 义务](行为规范003.lean#L1034) · [第 42 条 · 义务](行为规范003.lean#L1038) · [第 44 条 · 条件义务](条文补录401.lean#L353) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L416) |
-| [江苏省公路条例](原文/江苏省公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c8baca3b7c) | 78 | [第 3 条 · 各级职责](条文补录701.lean#L495) · [第 4 条 · 职责分工事项](条文补录801.lean#L311) · [第 6 条 · 义务](行为规范003.lean#L1045) · [第 7 条 · 禁止](行为规范003.lean#L1049) · [第 8 条 · 规划方案核对](条文补录1401.lean#L273) · [第 10 条 · 规划方案核对](条文补录1401.lean#L286) · [第 12 条 · 义务](行为规范003.lean#L1053) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 15 条 · 分句条件禁止](条文补录601.lean#L521) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 17 条 · 分句条件义务](条文补录601.lean#L534) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 20 条 · 义务](行为规范003.lean#L1057) · [第 21 条 · 加强工作](条文补录1701.lean#L129) · [第 22 条 · 阶段义务](条文补录501.lean#L171) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L547) · [第 27 条 · 分句条件义务](条文补录601.lean#L560) · [第 28 条 · 条件义务](条文补录401.lean#L366) · [第 30 条 · 条件义务](条文补录401.lean#L379) · [第 31 条 · 及时办理](条文补录1201.lean#L442) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 33 条 · 义务](行为规范003.lean#L1061) · [第 34 条 · 期限余量](数值规则.lean#L321) · [第 35 条 · 数量下限](条文补录101.lean#L493) · [第 37 条 · 分项禁止](条文补录301.lean#L730) · [第 38 条 · 数量下限](条文补录101.lean#L506) · [第 40 条 · 加强工作](条文补录1701.lean#L142) · [第 41 条 · 阶段义务](条文补录501.lean#L184) · [第 42 条 · 规定要求核对](条文补录1401.lean#L299) · [第 43 条 · 义务](行为规范003.lean#L1065) · [第 45 条 · 义务](行为规范003.lean#L1069) · [第 46 条 · 条件义务](条文补录401.lean#L392) · [第 47 条 · 数量下限](条文补录101.lean#L519) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 50 条 · 条件下的义务与禁止](条文补录601.lean#L573) · [第 52 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 53 条 · 会同办理](条文补录1201.lean#L455) · [第 54 条 · 义务](行为规范003.lean#L1073) · [第 55 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 56 条 · 规定要求核对](条文补录1401.lean#L312) · [第 58 条 · 数量上限](条文补录101.lean#L531) · [第 61 条 · 普遍禁止](条文补录701.lean#L508) · [第 63 条 · 罚款区间](条文补录001.lean#L1018) · [第 64 条 · 罚款区间](条文补录001.lean#L1031) · [第 65 条 · 罚款区间](条文补录001.lean#L1049) · [第 66 条 · 罚款区间](条文补录001.lean#L1062) · [第 67 条 · 罚款区间](条文补录001.lean#L1075) · [第 68 条 · 分句条件义务](条文补录601.lean#L586) · [第 70 条 · 罚款区间](条文补录001.lean#L1089) · [第 71 条 · 罚款区间](条文补录001.lean#L1103) · [第 74 条 · 条件许可行为](条文补录901.lean#L493) · [第 75 条 · 条件义务](条文补录401.lean#L405) · [第 76 条 · 刑事责任分支](条文补录1001.lean#L429) |
-| [江苏省养老服务条例](原文/江苏省养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184312e43670f0a) | 86 | [第 2 条 · 地域和事项](条文补录301.lean#L752) · [第 5 条 · 义务](行为规范004.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L326) · [第 7 条 · 支持事项](条文补录1501.lean#L880) · [第 9 条 · 义务](行为规范004.lean#L16) · [第 10 条 · 并列四项任务](条文补录1101.lean#L429) · [第 12 条 · 加强工作](条文补录1701.lean#L155) · [第 13 条 · 义务](行为规范004.lean#L20) · [第 14 条 · 加强工作](条文补录1701.lean#L168) · [第 15 条 · 义务](行为规范004.lean#L24) · [第 16 条 · 乡镇和街道职责](条文补录701.lean#L521) · [第 18 条 · 义务](行为规范004.lean#L28) · [第 19 条 · 义务](行为规范004.lean#L32) · [第 20 条 · 义务](行为规范004.lean#L36) · [第 21 条 · 义务](行为规范004.lean#L40) · [第 22 条 · 分句条件义务](条文补录601.lean#L599) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L979) · [第 26 条 · 并列两项任务](条文补录1101.lean#L442) · [第 27 条 · 义务](行为规范004.lean#L44) · [第 28 条 · 义务](行为规范004.lean#L48) · [第 30 条 · 义务](行为规范004.lean#L52) · [第 31 条 · 依指定依据办理](条文补录1201.lean#L468) · [第 32 条 · 普遍禁止](条文补录701.lean#L534) · [第 33 条 · 乡镇和街道职责](条文补录701.lean#L547) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L993) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 37 条 · 并列两项任务](条文补录1101.lean#L455) · [第 38 条 · 义务](行为规范004.lean#L56) · [第 39 条 · 义务](行为规范004.lean#L60) · [第 40 条 · 阶段义务](条文补录501.lean#L197) · [第 41 条 · 义务](行为规范004.lean#L64) · [第 42 条 · 并列两项任务](条文补录1101.lean#L468) · [第 43 条 · 义务](行为规范004.lean#L68) · [第 44 条 · 义务](行为规范004.lean#L72) · [第 45 条 · 义务](行为规范004.lean#L76) · [第 46 条 · 义务](行为规范004.lean#L80) · [第 47 条 · 日数余量](条文补录001.lean#L1118) · [第 48 条 · 提前量](条文补录101.lean#L544) · [第 49 条 · 义务](行为规范004.lean#L84) · [第 51 条 · 并列义务](条文补录401.lean#L418) · [第 52 条 · 主体许可行为](条文补录901.lean#L506) · [第 55 条 · 义务](行为规范004.lean#L88) · [第 56 条 · 并列两项任务](条文补录1101.lean#L481) · [第 57 条 · 义务](行为规范004.lean#L92) · [第 58 条 · 义务](行为规范004.lean#L96) · [第 59 条 · 鼓励事项](条文补录1501.lean#L894) · [第 60 条 · 县级以上职责](条文补录701.lean#L560) · [第 62 条 · 政策表述与事项](条文补录1901.lean#L1007) · [第 64 条 · 县级以上职责](条文补录701.lean#L573) · [第 65 条 · 并列义务](条文补录401.lean#L431) · [第 66 条 · 义务](行为规范004.lean#L100) · [第 68 条 · 义务](行为规范004.lean#L104) · [第 69 条 · 义务](行为规范004.lean#L108) · [第 70 条 · 义务](行为规范004.lean#L112) · [第 71 条 · 义务](行为规范004.lean#L116) · [第 73 条 · 义务](行为规范004.lean#L120) · [第 74 条 · 义务](行为规范004.lean#L124) · [第 75 条 · 义务](行为规范004.lean#L128) · [第 76 条 · 义务](行为规范004.lean#L132) · [第 77 条 · 义务](行为规范004.lean#L136) · [第 79 条 · 法律行政法规转致](条文补录1001.lean#L442) · [第 80 条 · 罚款区间](数值规则.lean#L335) · [第 81 条 · 罚款区间](条文补录001.lean#L1134) · [第 82 条 · 罚款区间](条文补录001.lean#L1153) · [第 83 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 84 条 · 刑事责任分支](条文补录1001.lean#L468) |
-| [江苏省内河水域船舶污染防治条例](原文/江苏省内河水域船舶污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bb997a41604) | 36 | [第 3 条 · 义务](行为规范004.lean#L143) · [第 7 条 · 规定要求核对](条文补录1401.lean#L325) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 12 条 · 分句条件义务](条文补录601.lean#L612) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 20 条 · 会同办理](条文补录1201.lean#L481) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L625) · [第 26 条 · 条件义务](条文补录401.lean#L444) · [第 27 条 · 条件下的义务与禁止](条文补录601.lean#L638) · [第 28 条 · 法律法规转致](条文补录1001.lean#L481) · [第 29 条 · 罚款区间](条文补录001.lean#L1166) · [第 30 条 · 罚款区间](条文补录001.lean#L1181) · [第 31 条 · 罚款区间](数值规则.lean#L348) · [第 32 条 · 罚款区间](条文补录001.lean#L1194) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L494) |
-| [江苏省农业机械安全监督管理条例](原文/江苏省农业机械安全监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4c962059f) | 42 | [第 4 条 · 义务](行为规范004.lean#L150) · [第 5 条 · 职责分工事项](条文补录801.lean#L341) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L908) · [第 7 条 · 义务](行为规范004.lean#L154) · [第 8 条 · 分句条件义务](条文补录601.lean#L651) · [第 9 条 · 数量下限](条文补录101.lean#L555) · [第 10 条 · 数量下限](条文补录101.lean#L568) · [第 11 条 · 条件义务](条文补录401.lean#L457) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L664) · [第 13 条 · 义务](行为规范004.lean#L158) · [第 14 条 · 数量下限](条文补录101.lean#L581) · [第 15 条 · 阶段义务](条文补录501.lean#L210) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 17 条 · 义务](行为规范004.lean#L162) · [第 19 条 · 义务](行为规范004.lean#L166) · [第 21 条 · 义务](行为规范004.lean#L170) · [第 23 条 · 未满周岁](条文补录101.lean#L594) · [第 25 条 · 依指定依据办理](条文补录1201.lean#L494) · [第 27 条 · 义务](行为规范004.lean#L174) · [第 28 条 · 义务](行为规范004.lean#L178) · [第 29 条 · 及时办理](条文补录1201.lean#L507) · [第 30 条 · 条件义务](条文补录401.lean#L470) · [第 31 条 · 并列两项任务](条文补录1101.lean#L494) · [第 32 条 · 义务](行为规范004.lean#L182) · [第 35 条 · 条件义务](条文补录401.lean#L483) · [第 36 条 · 及时办理](条文补录1201.lean#L520) · [第 37 条 · 罚款区间](数值规则.lean#L361) · [第 38 条 · 罚款区间](条文补录001.lean#L1207) · [第 39 条 · 罚款区间](条文补录001.lean#L1220) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L507) |
-| [江苏省农业机械管理条例](原文/江苏省农业机械管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c3c41eb50eab) | 44 | [第 3 条 · 地域和事项](条文补录301.lean#L769) · [第 4 条 · 县级以上职责](条文补录701.lean#L586) · [第 5 条 · 加强工作](条文补录1701.lean#L181) · [第 6 条 · 义务](行为规范004.lean#L189) · [第 8 条 · 义务](行为规范004.lean#L193) · [第 10 条 · 加强工作](条文补录1701.lean#L194) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 14 条 · 义务](行为规范004.lean#L197) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 19 条 · 免费办理](条文补录1201.lean#L533) · [第 20 条 · 义务](行为规范004.lean#L201) · [第 21 条 · 直接负责事项](条文补录801.lean#L356) · [第 22 条 · 任一情形](条文补录001.lean#L1233) · [第 24 条 · 义务](行为规范004.lean#L205) · [第 27 条 · 规定要求核对](条文补录1401.lean#L338) · [第 29 条 · 鼓励事项](条文补录1501.lean#L922) · [第 30 条 · 全部条件](条文补录001.lean#L1251) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 33 条 · 义务](行为规范004.lean#L209) · [第 34 条 · 并列两项任务](条文补录1101.lean#L507) · [第 35 条 · 义务](行为规范004.lean#L213) · [第 36 条 · 义务](行为规范004.lean#L217) · [第 37 条 · 义务](行为规范004.lean#L221) · [第 38 条 · 并列三项任务](条文补录1101.lean#L520) · [第 39 条 · 免费办理](条文补录1201.lean#L546) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 42 条 · 倍数罚款](条文补录101.lean#L605) |
-| [江苏省农业生态环境保护条例](原文/江苏省农业生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bbe2aaf393e) | 40 | [第 4 条 · 义务](行为规范001.lean#L662) · [第 6 条 · 义务](行为规范001.lean#L666) · [第 9 条 · 义务](行为规范001.lean#L670) · [第 11 条 · 义务](行为规范001.lean#L674) · [第 12 条 · 义务](行为规范001.lean#L678) · [第 13 条 · 义务](行为规范001.lean#L682) · [第 14 条 · 义务](行为规范001.lean#L686) · [第 15 条 · 义务](行为规范001.lean#L690) · [第 17 条 · 义务](行为规范001.lean#L694) · [第 18 条 · 各级职责](条文补录701.lean#L599) · [第 19 条 · 及时办理](条文补录1201.lean#L559) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 23 条 · 义务](行为规范001.lean#L698) · [第 24 条 · 义务](行为规范001.lean#L702) · [第 25 条 · 加强工作](条文补录1701.lean#L207) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 27 条 · 条件义务](条文补录401.lean#L496) · [第 30 条 · 义务](行为规范001.lean#L706) · [第 31 条 · 如实提供](条文补录1201.lean#L572) · [第 32 条 · 立即办理](条文补录1201.lean#L585) · [第 36 条 · 条件许可行为](条文补录901.lean#L519) · [第 37 条 · 条件许可行为](条文补录901.lean#L532) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L533) |
-| [江苏省农业综合开发管理条例](原文/江苏省农业综合开发管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0bb53ae0cc5) | 33 | [第 2 条 · 地域和事项](条文补录301.lean#L785) · [第 5 条 · 加强工作](条文补录1701.lean#L220) · [第 6 条 · 职责分工事项](条文补录801.lean#L371) · [第 7 条 · 义务](行为规范004.lean#L228) · [第 9 条 · 全部条件](条文补录001.lean#L1269) · [第 10 条 · 全部条件](条文补录001.lean#L1287) · [第 11 条 · 全部条件](条文补录001.lean#L1306) · [第 13 条 · 义务](行为规范004.lean#L232) · [第 14 条 · 依指定依据办理](条文补录1201.lean#L598) · [第 15 条 · 阶段义务](条文补录501.lean#L223) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 19 条 · 义务](行为规范004.lean#L236) · [第 25 条 · 并列三项任务](条文补录1101.lean#L533) · [第 27 条 · 义务](行为规范004.lean#L240) · [第 29 条 · 罚款区间](数值规则.lean#L374) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L559) |
-| [江苏省农产品质量安全条例](原文/江苏省农产品质量安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97ced31e29c5) | 64 | [第 2 条 · 条件义务](条文补录401.lean#L509) · [第 4 条 · 县级以上职责](条文补录701.lean#L612) · [第 5 条 · 直接负责事项](条文补录801.lean#L386) · [第 6 条 · 义务](行为规范004.lean#L247) · [第 7 条 · 义务](行为规范004.lean#L251) · [第 8 条 · 义务](行为规范004.lean#L255) · [第 9 条 · 各级职责](条文补录701.lean#L625) · [第 11 条 · 义务](行为规范004.lean#L259) · [第 12 条 · 义务](行为规范004.lean#L263) · [第 14 条 · 分句条件义务](条文补录601.lean#L677) · [第 15 条 · 义务](行为规范004.lean#L267) · [第 16 条 · 义务](行为规范004.lean#L271) · [第 17 条 · 县级以上职责](条文补录701.lean#L638) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L611) · [第 21 条 · 义务](行为规范004.lean#L275) · [第 22 条 · 义务](行为规范004.lean#L279) · [第 24 条 · 条件义务](条文补录401.lean#L522) · [第 25 条 · 义务](行为规范004.lean#L283) · [第 26 条 · 义务](行为规范004.lean#L287) · [第 27 条 · 分句条件义务](条文补录601.lean#L690) · [第 28 条 · 并列三项任务](条文补录1101.lean#L546) · [第 29 条 · 禁止行为](条文补录001.lean#L1324) · [第 30 条 · 义务](行为规范004.lean#L291) · [第 31 条 · 县级以上职责](条文补录701.lean#L651) · [第 32 条 · 义务](行为规范004.lean#L295) · [第 33 条 · 规定要求核对](条文补录1401.lean#L351) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L703) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L1021) · [第 36 条 · 分句条件义务](条文补录601.lean#L716) · [第 37 条 · 普遍禁止](条文补录701.lean#L664) · [第 38 条 · 各级职责](条文补录701.lean#L677) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L298) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1035) · [第 42 条 · 条件义务](条文补录401.lean#L535) · [第 44 条 · 义务](行为规范004.lean#L299) · [第 45 条 · 立即办理](条文补录1201.lean#L624) · [第 47 条 · 义务](行为规范004.lean#L303) · [第 48 条 · 义务](行为规范004.lean#L307) · [第 49 条 · 义务与禁止](条文补录601.lean#L729) · [第 51 条 · 义务](行为规范004.lean#L311) · [第 52 条 · 义务](行为规范004.lean#L315) · [第 53 条 · 义务](行为规范004.lean#L319) · [第 54 条 · 义务](行为规范004.lean#L323) · [第 56 条 · 主体权利行使](条文补录901.lean#L545) · [第 58 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 59 条 · 法律法规转致](条文补录1001.lean#L572) · [第 60 条 · 罚款区间](条文补录001.lean#L1347) · [第 61 条 · 罚款区间](数值规则.lean#L387) · [第 62 条 · 罚款区间](条文补录001.lean#L1360) |
-| [江苏省农村公路条例](原文/江苏省农村公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101712a46a2ed3f60) | 58 | [第 2 条 · 地域和事项](条文补录301.lean#L802) · [第 4 条 · 义务](行为规范004.lean#L330) · [第 5 条 · 职责分工事项](条文补录801.lean#L401) · [第 7 条 · 县级以上职责](条文补录701.lean#L690) · [第 8 条 · 县级以上职责](条文补录701.lean#L703) · [第 9 条 · 义务](行为规范004.lean#L334) · [第 11 条 · 规划方案核对](条文补录1401.lean#L364) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 19 条 · 鼓励事项](条文补录1501.lean#L936) · [第 20 条 · 义务](行为规范004.lean#L338) · [第 21 条 · 分句条件义务](条文补录601.lean#L742) · [第 22 条 · 分句条件义务](条文补录601.lean#L755) · [第 24 条 · 并列两项任务](条文补录1101.lean#L559) · [第 26 条 · 条件义务](条文补录401.lean#L548) · [第 27 条 · 分项禁止](条文补录301.lean#L819) · [第 29 条 · 并列三项任务](条文补录1101.lean#L572) · [第 32 条 · 义务](行为规范004.lean#L342) · [第 34 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 37 条 · 并列三项任务](条文补录1101.lean#L585) · [第 38 条 · 周期办理](条文补录1201.lean#L637) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 42 条 · 并列五项任务](条文补录1101.lean#L598) · [第 43 条 · 县级以上职责](条文补录701.lean#L716) · [第 44 条 · 义务](行为规范004.lean#L346) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1049) · [第 47 条 · 结合特定情况办理](条文补录1801.lean#L194) · [第 48 条 · 县级以上职责](条文补录701.lean#L729) · [第 49 条 · 罚款区间](条文补录001.lean#L1377) · [第 50 条 · 罚款区间](条文补录001.lean#L1390) · [第 51 条 · 罚款区间](条文补录001.lean#L1404) · [第 52 条 · 罚款区间](数值规则.lean#L400) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L585) |
-| [江苏省农村土地承包经营权保护条例](原文/江苏省农村土地承包经营权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176d16f242e5782) | 39 | [第 3 条 · 普遍禁止](条文补录701.lean#L742) · [第 5 条 · 规定要求核对](条文补录1401.lean#L377) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 7 条 · 直接负责事项](条文补录801.lean#L416) · [第 8 条 · 义务与禁止](条文补录601.lean#L768) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 15 条 · 两项禁止](条文补录601.lean#L781) · [第 16 条 · 数量上限](条文补录101.lean#L620) · [第 17 条 · 条件许可行为](条文补录901.lean#L558) · [第 19 条 · 条件义务](条文补录401.lean#L561) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 21 条 · 分句条件义务](条文补录601.lean#L794) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 23 条 · 义务](行为规范004.lean#L353) · [第 24 条 · 义务](行为规范004.lean#L357) · [第 26 条 · 义务](行为规范004.lean#L361) · [第 27 条 · 条件义务](条文补录401.lean#L574) · [第 30 条 · 条件下的两项禁止](条文补录601.lean#L807) · [第 31 条 · 分句条件义务](条文补录601.lean#L820) · [第 32 条 · 期限余量](数值规则.lean#L414) |
-| [江苏省农村扶贫开发条例](原文/江苏省农村扶贫开发条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c644350714) | 32 | [第 2 条 · 地域和事项](条文补录301.lean#L845) · [第 5 条 · 义务](行为规范004.lean#L368) · [第 6 条 · 义务](行为规范004.lean#L372) · [第 7 条 · 义务](行为规范004.lean#L376) · [第 9 条 · 期限余量](数值规则.lean#L429) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 11 条 · 义务](行为规范004.lean#L380) · [第 12 条 · 义务](行为规范004.lean#L384) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 15 条 · 义务](行为规范004.lean#L388) · [第 17 条 · 义务](行为规范004.lean#L392) · [第 18 条 · 义务](行为规范004.lean#L396) · [第 20 条 · 义务](行为规范004.lean#L400) · [第 22 条 · 义务](行为规范004.lean#L404) · [第 25 条 · 义务](行为规范004.lean#L408) · [第 26 条 · 义务](行为规范004.lean#L412) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L624) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L637) |
-| [江苏省农村水利条例](原文/江苏省农村水利条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176d0784e0c4754) | 62 | [第 2 条 · 地域和事项](条文补录301.lean#L862) · [第 4 条 · 义务](行为规范004.lean#L419) · [第 5 条 · 职责分工事项](条文补录801.lean#L431) · [第 6 条 · 主体权利行使](条文补录901.lean#L571) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L833) · [第 8 条 · 主体许可行为](条文补录901.lean#L584) · [第 9 条 · 阶段义务](条文补录501.lean#L236) · [第 10 条 · 阶段义务](条文补录501.lean#L249) · [第 12 条 · 规划方案核对](条文补录1401.lean#L390) · [第 13 条 · 义务](行为规范004.lean#L423) · [第 16 条 · 并列三项任务](条文补录1101.lean#L611) · [第 18 条 · 组织开展活动](条文补录1701.lean#L233) · [第 19 条 · 职责分工事项](条文补录801.lean#L446) · [第 20 条 · 并列三项任务](条文补录1101.lean#L624) · [第 21 条 · 义务](行为规范004.lean#L427) · [第 22 条 · 义务](行为规范004.lean#L431) · [第 24 条 · 主体许可行为](条文补录901.lean#L597) · [第 25 条 · 义务](行为规范004.lean#L435) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 27 条 · 政策表述与方式](条文补录1901.lean#L1063) · [第 28 条 · 义务](行为规范004.lean#L439) · [第 29 条 · 县级以上职责](条文补录701.lean#L755) · [第 32 条 · 禁止](行为规范004.lean#L443) · [第 33 条 · 义务](行为规范004.lean#L447) · [第 36 条 · 条件义务](条文补录401.lean#L587) · [第 37 条 · 分句条件义务](条文补录601.lean#L846) · [第 38 条 · 普遍禁止](条文补录701.lean#L768) · [第 39 条 · 义务](行为规范004.lean#L451) · [第 40 条 · 分句条件义务](条文补录601.lean#L859) · [第 41 条 · 政策表述与资格](条文补录1901.lean#L1077) · [第 43 条 · 义务](行为规范004.lean#L455) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L1091) · [第 45 条 · 并列两项任务](条文补录1101.lean#L637) · [第 46 条 · 制定文件](条文补录1601.lean#L337) · [第 47 条 · 县级以上职责](条文补录701.lean#L781) · [第 49 条 · 义务](行为规范004.lean#L459) · [第 50 条 · 义务](行为规范004.lean#L463) · [第 52 条 · 义务](行为规范004.lean#L467) · [第 53 条 · 并列三项任务](条文补录1101.lean#L650) · [第 54 条 · 义务](行为规范004.lean#L471) · [第 55 条 · 加强工作](条文补录1701.lean#L246) · [第 57 条 · 罚款区间](数值规则.lean#L448) · [第 58 条 · 罚款区间](条文补录001.lean#L1421) |
-| [江苏省农村集体资产管理条例](原文/江苏省农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01645f4357f27f33) | 63 | [第 2 条 · 地域和事项](条文补录301.lean#L879) · [第 5 条 · 县级以上职责](条文补录701.lean#L794) · [第 8 条 · 分项义务](条文补录301.lean#L897) · [第 9 条 · 义务](行为规范004.lean#L478) · [第 12 条 · 比例下限](条文补录101.lean#L632) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 19 条 · 义务](行为规范004.lean#L482) · [第 20 条 · 规定要求核对](条文补录1401.lean#L403) · [第 22 条 · 义务](行为规范004.lean#L486) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 24 条 · 条件许可行为](条文补录901.lean#L610) · [第 26 条 · 义务](行为规范004.lean#L490) · [第 29 条 · 义务](行为规范004.lean#L494) · [第 31 条 · 加强工作](条文补录1701.lean#L259) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L350) · [第 33 条 · 任一情形](条文补录001.lean#L1434) · [第 34 条 · 数量下限](条文补录101.lean#L647) · [第 35 条 · 义务](行为规范004.lean#L498) · [第 38 条 · 期限余量](数值规则.lean#L461) · [第 39 条 · 义务](行为规范004.lean#L502) · [第 40 条 · 义务](行为规范004.lean#L506) · [第 42 条 · 工作日数余量](条文补录001.lean#L1452) · [第 46 条 · 法律行政法规转致](条文补录1001.lean#L650) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1105) · [第 50 条 · 直接负责事项](条文补录801.lean#L461) · [第 51 条 · 义务](行为规范004.lean#L510) · [第 52 条 · 义务](行为规范004.lean#L514) · [第 56 条 · 义务](行为规范004.lean#L518) · [第 57 条 · 法律行政法规转致](条文补录1001.lean#L663) · [第 58 条 · 条件许可行为](条文补录901.lean#L623) · [第 62 条 · 法律行政法规转致](条文补录1001.lean#L676) |
-| [江苏省农民专业合作社条例](原文/江苏省农民专业合作社条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca2554e017ca609f54408e0) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L926) · [第 4 条 · 普遍禁止](条文补录701.lean#L807) · [第 5 条 · 义务](行为规范001.lean#L713) · [第 9 条 · 条件义务](条文补录401.lean#L600) · [第 10 条 · 义务](行为规范001.lean#L717) · [第 11 条 · 规定要求核对](条文补录1401.lean#L416) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L1119) · [第 15 条 · 条件许可行为](条文补录901.lean#L636) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 21 条 · 条件义务](条文补录401.lean#L613) · [第 22 条 · 义务](行为规范001.lean#L721) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1133) · [第 24 条 · 义务](行为规范001.lean#L725) · [第 25 条 · 鼓励事项](条文补录1501.lean#L950) · [第 26 条 · 义务](行为规范001.lean#L729) · [第 27 条 · 义务](行为规范001.lean#L733) · [第 28 条 · 义务](行为规范001.lean#L737) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L1147) · [第 30 条 · 义务](行为规范001.lean#L741) · [第 31 条 · 义务](行为规范001.lean#L745) · [第 34 条 · 义务](行为规范001.lean#L749) · [第 35 条 · 鼓励事项](条文补录1501.lean#L964) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1161) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L1175) · [第 39 条 · 义务](行为规范001.lean#L753) · [第 40 条 · 义务](行为规范001.lean#L757) · [第 41 条 · 义务](行为规范001.lean#L761) · [第 42 条 · 列举情形之一](条文补录301.lean#L943) · [第 44 条 · 支持事项](条文补录1501.lean#L978) · [第 46 条 · 条件许可行为](条文补录901.lean#L649) |
-| [江苏省制定和批准地方性法规条例](原文/江苏省制定和批准地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dc59da2e2017e) | 92 | [第 14 条 · 分句条件义务](条文补录601.lean#L872) · [第 15 条 · 加强工作](条文补录1701.lean#L272) · [第 16 条 · 日数余量](条文补录001.lean#L1467) · [第 27 条 · 数量下限](条文补录101.lean#L659) · [第 35 条 · 过半数](条文补录101.lean#L672) · [第 38 条 · 条件许可行为](条文补录901.lean#L662) · [第 39 条 · 条件义务](条文补录401.lean#L626) · [第 42 条 · 阶段义务](条文补录501.lean#L262) · [第 48 条 · 条件义务](条文补录401.lean#L639) · [第 51 条 · 分句条件义务](条文补录601.lean#L885) · [第 52 条 · 数量下限](条文补录101.lean#L685) · [第 56 条 · 过半数](条文补录101.lean#L698) · [第 61 条 · 阶段义务](条文补录501.lean#L275) · [第 66 条 · 书面方式](条文补录1201.lean#L650) · [第 70 条 · 期限余量](数值规则.lean#L477) · [第 71 条 · 日数余量](条文补录001.lean#L1481) · [第 73 条 · 过半数](条文补录101.lean#L711) · [第 74 条 · 日数余量](条文补录001.lean#L1494) · [第 80 条 · 数量下限](条文补录101.lean#L727) · [第 84 条 · 加强工作](条文补录1701.lean#L285) · [第 85 条 · 义务](行为规范004.lean#L525) · [第 86 条 · 条件义务](条文补录401.lean#L652) · [第 89 条 · 阶段义务](条文补录501.lean#L288) · [第 90 条 · 主体许可行为](条文补录901.lean#L675) · [第 91 条 · 及时办理](条文补录1201.lean#L663) |
-| [江苏省动物防疫条例](原文/江苏省动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b78215b182c) | 49 | [第 3 条 · 义务](行为规范004.lean#L532) · [第 5 条 · 义务](行为规范004.lean#L536) · [第 8 条 · 义务](行为规范004.lean#L540) · [第 9 条 · 义务](行为规范004.lean#L544) · [第 10 条 · 义务](行为规范004.lean#L548) · [第 12 条 · 义务](行为规范004.lean#L552) · [第 15 条 · 义务](行为规范004.lean#L556) · [第 20 条 · 分项义务](条文补录301.lean#L962) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L676) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 33 条 · 义务](行为规范004.lean#L560) · [第 35 条 · 依指定依据办理](条文补录1201.lean#L689) · [第 37 条 · 义务](行为规范004.lean#L564) · [第 38 条 · 罚款区间](条文补录001.lean#L1508) · [第 39 条 · 罚款区间](条文补录001.lean#L1521) · [第 40 条 · 罚款区间](条文补录001.lean#L1534) · [第 42 条 · 罚款区间](条文补录001.lean#L1548) · [第 43 条 · 罚款区间](条文补录001.lean#L1561) · [第 44 条 · 罚款区间](条文补录001.lean#L1574) · [第 45 条 · 罚款区间](数值规则.lean#L493) · [第 46 条 · 罚款区间](条文补录001.lean#L1588) · [第 47 条 · 罚款区间](条文补录001.lean#L1601) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L689) |
-| [江苏省劳动合同条例](原文/江苏省劳动合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283c39577ba8) | 60 | [第 4 条 · 义务与禁止](条文补录601.lean#L898) · [第 5 条 · 义务](行为规范004.lean#L571) · [第 10 条 · 义务](行为规范004.lean#L575) · [第 11 条 · 如实提供](条文补录1201.lean#L702) · [第 12 条 · 期限余量](数值规则.lean#L506) · [第 16 条 · 书面方式](条文补录1201.lean#L715) · [第 20 条 · 义务](行为规范004.lean#L579) · [第 21 条 · 义务](行为规范004.lean#L583) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L911) · [第 24 条 · 条件义务](条文补录401.lean#L665) · [第 27 条 · 数量上限](条文补录101.lean#L740) · [第 28 条 · 数量上限](条文补录101.lean#L752) · [第 29 条 · 日数余量](条文补录001.lean#L1614) · [第 30 条 · 列举情形之一](条文补录301.lean#L984) · [第 37 条 · 义务](行为规范004.lean#L587) · [第 38 条 · 条件义务](条文补录401.lean#L678) · [第 39 条 · 义务](行为规范004.lean#L591) · [第 40 条 · 阶段义务](条文补录501.lean#L301) · [第 41 条 · 数量上限](条文补录101.lean#L765) · [第 43 条 · 义务](行为规范004.lean#L595) · [第 44 条 · 义务](行为规范004.lean#L599) · [第 45 条 · 义务](行为规范004.lean#L603) · [第 46 条 · 义务](行为规范004.lean#L607) · [第 47 条 · 义务](行为规范004.lean#L611) · [第 48 条 · 义务](行为规范004.lean#L615) · [第 49 条 · 职责分工事项](条文补录801.lean#L476) · [第 51 条 · 周期办理](条文补录1201.lean#L728) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L702) · [第 57 条 · 分句条件义务](条文补录601.lean#L924) · [第 58 条 · 分句条件义务](条文补录601.lean#L937) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L715) |
-| [江苏省医疗保障条例](原文/江苏省医疗保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186548a9001865834f2916ab1) | 83 | [第 2 条 · 地域和事项](条文补录301.lean#L1005) · [第 6 条 · 义务](行为规范004.lean#L622) · [第 7 条 · 县级以上职责](条文补录701.lean#L820) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 9 条 · 并列三项任务](条文补录1101.lean#L663) · [第 10 条 · 两项禁止](条文补录601.lean#L950) · [第 12 条 · 期限余量](数值规则.lean#L521) · [第 13 条 · 条件义务](条文补录401.lean#L691) · [第 14 条 · 条件义务](条文补录401.lean#L704) · [第 15 条 · 数量上限](条文补录101.lean#L777) · [第 19 条 · 条件义务](条文补录401.lean#L717) · [第 24 条 · 义务](行为规范004.lean#L626) · [第 25 条 · 义务](行为规范004.lean#L630) · [第 27 条 · 义务](行为规范004.lean#L634) · [第 28 条 · 鼓励事项](条文补录1501.lean#L992) · [第 29 条 · 鼓励事项](条文补录1501.lean#L1006) · [第 30 条 · 支持事项](条文补录1501.lean#L1020) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 34 条 · 标准规范核对](条文补录1401.lean#L429) · [第 38 条 · 条件权利行使](条文补录901.lean#L688) · [第 40 条 · 义务](行为规范004.lean#L638) · [第 41 条 · 及时办理](条文补录1201.lean#L741) · [第 42 条 · 阶段义务](条文补录501.lean#L314) · [第 43 条 · 义务](行为规范004.lean#L642) · [第 44 条 · 义务](行为规范004.lean#L646) · [第 45 条 · 分项禁止](条文补录301.lean#L1021) · [第 47 条 · 义务](行为规范004.lean#L650) · [第 48 条 · 禁止](行为规范004.lean#L654) · [第 51 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 52 条 · 并列四项任务](条文补录1101.lean#L676) · [第 55 条 · 义务](行为规范004.lean#L658) · [第 56 条 · 条件许可行为](条文补录901.lean#L701) · [第 58 条 · 义务](行为规范004.lean#L662) · [第 60 条 · 义务](行为规范004.lean#L666) · [第 61 条 · 义务](行为规范004.lean#L670) · [第 63 条 · 义务](行为规范004.lean#L674) · [第 64 条 · 主体权利行使](条文补录901.lean#L714) · [第 65 条 · 条件许可行为](条文补录901.lean#L727) · [第 66 条 · 条件义务](条文补录401.lean#L730) · [第 67 条 · 义务](行为规范004.lean#L678) · [第 68 条 · 义务](行为规范004.lean#L682) · [第 69 条 · 法律行政法规转致](条文补录1001.lean#L728) · [第 72 条 · 罚款区间](条文补录001.lean#L1628) · [第 73 条 · 倍数罚款](条文补录101.lean#L791) · [第 74 条 · 罚款区间](条文补录001.lean#L1643) · [第 75 条 · 倍数罚款](条文补录101.lean#L814) · [第 77 条 · 倍数罚款](条文补录101.lean#L833) · [第 78 条 · 倍数罚款](条文补录101.lean#L854) |
-| [江苏省医疗纠纷预防与处理条例](原文/江苏省医疗纠纷预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b7bd0fd185d) | 66 | [第 2 条 · 地域和事项](条文补录301.lean#L1043) · [第 4 条 · 义务](行为规范004.lean#L689) · [第 5 条 · 义务](行为规范004.lean#L693) · [第 7 条 · 义务](行为规范004.lean#L697) · [第 8 条 · 义务](行为规范004.lean#L701) · [第 9 条 · 加强工作](条文补录1701.lean#L298) · [第 10 条 · 义务](行为规范004.lean#L705) · [第 11 条 · 规定要求核对](条文补录1401.lean#L442) · [第 12 条 · 义务](行为规范004.lean#L709) · [第 13 条 · 义务](行为规范004.lean#L713) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L963) · [第 15 条 · 禁止行为](条文补录001.lean#L1664) · [第 16 条 · 分项义务](条文补录301.lean#L1060) · [第 18 条 · 阶段义务](条文补录501.lean#L327) · [第 19 条 · 义务](行为规范004.lean#L717) · [第 20 条 · 义务](行为规范004.lean#L721) · [第 21 条 · 义务](行为规范004.lean#L725) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L976) · [第 23 条 · 条件义务](条文补录401.lean#L743) · [第 26 条 · 数量上限](条文补录101.lean#L869) · [第 31 条 · 义务](行为规范004.lean#L729) · [第 33 条 · 义务](行为规范004.lean#L733) · [第 35 条 · 数量上限](条文补录101.lean#L882) · [第 36 条 · 条件禁止](条文补录401.lean#L756) · [第 40 条 · 条件许可行为](条文补录901.lean#L740) · [第 43 条 · 条件许可行为](条文补录901.lean#L753) · [第 44 条 · 数量下限](条文补录101.lean#L898) · [第 45 条 · 条件许可行为](条文补录901.lean#L766) · [第 47 条 · 主体许可行为](条文补录901.lean#L779) · [第 51 条 · 义务](行为规范004.lean#L737) · [第 53 条 · 条件义务](条文补录401.lean#L769) · [第 55 条 · 义务](行为规范004.lean#L741) · [第 56 条 · 鼓励事项](条文补录1501.lean#L1034) · [第 57 条 · 义务](行为规范004.lean#L745) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L741) · [第 62 条 · 刑事责任分支](条文补录1001.lean#L754) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L767) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L780) |
-| [江苏省华侨捐赠条例](原文/江苏省华侨捐赠条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d0f82d10a4) | 29 | [第 5 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 6 条 · 义务](行为规范004.lean#L752) · [第 7 条 · 职责分工事项](条文补录801.lean#L491) · [第 13 条 · 日数余量](条文补录001.lean#L1682) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L989) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 18 条 · 及时办理](条文补录1201.lean#L754) · [第 19 条 · 分句条件义务](条文补录601.lean#L1002) · [第 21 条 · 逐年办理](条文补录1201.lean#L767) · [第 24 条 · 罚款区间](数值规则.lean#L536) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L793) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L806) · [第 29 条 · 施行日](条文补录001.lean#L1696) |
-| [江苏省历史文化名城名镇保护条例](原文/江苏省历史文化名城名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283890247808) | 44 | [第 2 条 · 地域和事项](条文补录301.lean#L1083) · [第 4 条 · 并列原则核对](条文补录1401.lean#L455) · [第 11 条 · 全部条件](条文补录001.lean#L1709) · [第 14 条 · 分句条件义务](条文补录601.lean#L1015) · [第 17 条 · 各级职责](条文补录701.lean#L833) · [第 19 条 · 分句条件义务](条文补录601.lean#L1028) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 23 条 · 规划方案核对](条文补录1401.lean#L468) · [第 24 条 · 阶段义务](条文补录501.lean#L340) · [第 26 条 · 条件下的义务与禁止](条文补录601.lean#L1041) · [第 33 条 · 并列两项任务](条文补录1101.lean#L689) · [第 35 条 · 禁止行为](条文补录001.lean#L1725) · [第 40 条 · 罚款区间](数值规则.lean#L549) · [第 41 条 · 罚款区间](条文补录001.lean#L1745) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L819) |
-| [江苏省反家庭暴力条例](原文/江苏省反家庭暴力条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c22c9f4492f) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L1102) · [第 5 条 · 条件义务](条文补录401.lean#L782) · [第 6 条 · 义务](行为规范004.lean#L759) · [第 7 条 · 分项义务](条文补录301.lean#L1118) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L1048) · [第 10 条 · 义务](行为规范004.lean#L763) · [第 11 条 · 并列两项任务](条文补录1101.lean#L702) · [第 14 条 · 义务](行为规范004.lean#L767) · [第 16 条 · 乡镇和街道职责](条文补录701.lean#L846) · [第 17 条 · 义务](行为规范004.lean#L771) · [第 19 条 · 义务](行为规范004.lean#L775) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L1189) · [第 22 条 · 义务](行为规范004.lean#L779) · [第 26 条 · 及时办理](条文补录1201.lean#L780) · [第 27 条 · 任一情形](条文补录001.lean#L1759) · [第 29 条 · 义务](行为规范004.lean#L783) · [第 30 条 · 及时办理](条文补录1201.lean#L793) · [第 31 条 · 阶段义务](条文补录501.lean#L353) · [第 34 条 · 及时办理](条文补录1201.lean#L806) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L1062) · [第 39 条 · 主体许可行为](条文补录901.lean#L792) · [第 47 条 · 义务](行为规范004.lean#L787) · [第 48 条 · 条件许可行为](条文补录901.lean#L805) · [第 50 条 · 罚款上限](条文补录101.lean#L909) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L832) |
 | [江苏省反间谍安全防范工作条例](原文/江苏省反间谍安全防范工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101712a40ca2e3ee6) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L1139) · [第 4 条 · 义务](行为规范001.lean#L768) · [第 5 条 · 会同办理](条文补录1201.lean#L819) · [第 9 条 · 并列两项任务](条文补录1101.lean#L715) · [第 11 条 · 并列四项任务](条文补录1101.lean#L728) · [第 12 条 · 义务](行为规范001.lean#L772) · [第 15 条 · 义务](行为规范001.lean#L776) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L845) |
-| [江苏省发展规划条例](原文/江苏省发展规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d01919d50d12e3bfd) | 36 | [第 2 条 · 地域和事项](条文补录301.lean#L1156) · [第 5 条 · 义务](行为规范004.lean#L794) · [第 6 条 · 会同办理](条文补录1201.lean#L832) · [第 7 条 · 分项义务](条文补录301.lean#L1173) · [第 9 条 · 分项义务](条文补录301.lean#L1195) · [第 13 条 · 分句条件禁止](条文补录601.lean#L1054) · [第 15 条 · 分句条件义务](条文补录601.lean#L1067) · [第 17 条 · 分项义务](条文补录301.lean#L1217) · [第 18 条 · 工作日数余量](条文补录001.lean#L1777) · [第 20 条 · 期限余量](数值规则.lean#L563) · [第 22 条 · 义务](行为规范004.lean#L798) · [第 23 条 · 规划方案核对](条文补录1401.lean#L481) · [第 24 条 · 义务](行为规范004.lean#L802) · [第 26 条 · 会同办理](条文补录1201.lean#L845) · [第 27 条 · 义务](行为规范004.lean#L806) · [第 29 条 · 列举情形之一](条文补录301.lean#L1236) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L858) · [第 36 条 · 施行日](条文补录001.lean#L1793) |
-| [江苏省发展高新技术条例](原文/江苏省发展高新技术条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc99cefc148c3) | 49 | [第 3 条 · 义务](行为规范004.lean#L813) · [第 4 条 · 职责分工事项](条文补录801.lean#L506) · [第 5 条 · 地域和事项](条文补录301.lean#L1260) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 11 条 · 义务](行为规范004.lean#L817) · [第 12 条 · 义务](行为规范004.lean#L821) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1076) · [第 18 条 · 义务](行为规范004.lean#L825) · [第 20 条 · 鼓励事项](条文补录1501.lean#L1090) · [第 21 条 · 义务](行为规范004.lean#L829) · [第 22 条 · 义务](行为规范004.lean#L833) · [第 23 条 · 义务](行为规范004.lean#L837) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1203) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L402) · [第 33 条 · 义务](行为规范004.lean#L841) · [第 34 条 · 义务](行为规范004.lean#L845) · [第 36 条 · 义务](行为规范004.lean#L849) · [第 37 条 · 逐年办理](条文补录1201.lean#L858) · [第 38 条 · 义务](行为规范004.lean#L853) · [第 39 条 · 根据实际情况办理](条文补录1801.lean#L259) · [第 40 条 · 义务](行为规范004.lean#L857) · [第 41 条 · 义务](行为规范004.lean#L861) · [第 44 条 · 罚款区间](数值规则.lean#L577) · [第 46 条 · 司法机关追究分支](条文补录1001.lean#L871) · [第 47 条 · 条件许可行为](条文补录901.lean#L818) |
-| [江苏省司法鉴定管理条例](原文/江苏省司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e76b192696) | 53 | [第 2 条 · 法律法规转致](条文补录1001.lean#L884) · [第 4 条 · 并列原则核对](条文补录1401.lean#L494) · [第 5 条 · 条件义务](条文补录401.lean#L795) · [第 8 条 · 主体许可行为](条文补录901.lean#L831) · [第 9 条 · 分句条件禁止](条文补录601.lean#L1080) · [第 11 条 · 任一情形](条文补录001.lean#L1806) · [第 14 条 · 条件义务](条文补录401.lean#L808) · [第 16 条 · 任一情形](条文补录001.lean#L1824) · [第 18 条 · 义务](行为规范004.lean#L868) · [第 20 条 · 分句条件义务](条文补录601.lean#L1093) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 22 条 · 任一情形](条文补录001.lean#L1841) · [第 26 条 · 任一情形](条文补录001.lean#L1860) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 29 条 · 工作日数余量](条文补录001.lean#L1877) · [第 30 条 · 列举情形之一](条文补录301.lean#L1276) · [第 31 条 · 列举情形之一](条文补录301.lean#L1295) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L1106) · [第 33 条 · 数量下限](条文补录101.lean#L921) · [第 34 条 · 条件义务](条文补录401.lean#L821) · [第 36 条 · 条件义务](条文补录401.lean#L834) · [第 37 条 · 义务](行为规范004.lean#L872) · [第 39 条 · 义务](行为规范004.lean#L876) · [第 40 条 · 义务](行为规范004.lean#L880) · [第 42 条 · 任一情形](条文补录001.lean#L1893) · [第 43 条 · 日数余量](条文补录001.lean#L1911) · [第 44 条 · 义务](行为规范004.lean#L884) · [第 45 条 · 罚款区间](数值规则.lean#L590) · [第 46 条 · 任一情形](条文补录001.lean#L1925) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L897) · [第 49 条 · 条件许可行为](条文补录901.lean#L844) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L910) |
-| [江苏省各级人民代表大会常务委员会规范性文件备案审查条例](原文/江苏省各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194168c3da86639) | 57 | [第 6 条 · 义务](行为规范004.lean#L891) · [第 8 条 · 义务](行为规范004.lean#L895) · [第 9 条 · 义务](行为规范004.lean#L899) · [第 13 条 · 日数余量](条文补录001.lean#L1948) · [第 14 条 · 工作日数余量](条文补录001.lean#L1963) · [第 15 条 · 义务](行为规范004.lean#L903) · [第 17 条 · 工作日数余量](条文补录001.lean#L1978) · [第 18 条 · 期限余量](数值规则.lean#L603) · [第 19 条 · 工作日数余量](条文补录001.lean#L1992) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1132) · [第 24 条 · 条件许可行为](条文补录901.lean#L870) · [第 25 条 · 任一情形](条文补录001.lean#L2011) · [第 30 条 · 义务](行为规范004.lean#L907) · [第 31 条 · 并列义务](条文补录401.lean#L860) · [第 40 条 · 日数余量](条文补录001.lean#L2030) · [第 43 条 · 分句条件义务](条文补录601.lean#L1145) · [第 44 条 · 分句条件义务](条文补录601.lean#L1158) · [第 46 条 · 义务](行为规范004.lean#L911) · [第 47 条 · 义务](行为规范004.lean#L915) · [第 48 条 · 义务](行为规范004.lean#L919) · [第 50 条 · 义务](行为规范004.lean#L923) · [第 53 条 · 义务](行为规范004.lean#L927) · [第 54 条 · 义务](行为规范004.lean#L931) · [第 57 条 · 施行日](条文补录001.lean#L2043) |
-| [江苏省各级人民代表大会选举实施细则](原文/江苏省各级人民代表大会选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee4bf9a65c31) | 73 | [第 4 条 · 年满周岁](条文补录101.lean#L937) · [第 16 条 · 数量上限](条文补录101.lean#L949) · [第 20 条 · 日数余量](条文补录001.lean#L2056) · [第 23 条 · 条件许可行为](条文补录901.lean#L883) · [第 24 条 · 条件许可行为](条文补录901.lean#L896) · [第 27 条 · 年满周岁](条文补录101.lean#L965) · [第 28 条 · 义务](行为规范004.lean#L938) · [第 34 条 · 条件义务](条文补录401.lean#L873) · [第 35 条 · 条件义务](条文补录401.lean#L886) · [第 40 条 · 如实提供](条文补录1201.lean#L884) · [第 41 条 · 条件义务](条文补录401.lean#L899) · [第 44 条 · 数量下限](条文补录101.lean#L977) · [第 45 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 46 条 · 普遍禁止](条文补录701.lean#L859) · [第 49 条 · 期限余量](数值规则.lean#L616) · [第 50 条 · 数量上限](条文补录101.lean#L991) · [第 51 条 · 数量下限](条文补录101.lean#L1005) · [第 58 条 · 禁止](行为规范004.lean#L942) · [第 59 条 · 主体权利行使](条文补录901.lean#L909) · [第 60 条 · 条件义务](条文补录401.lean#L912) · [第 63 条 · 条件许可行为](条文补录901.lean#L922) · [第 67 条 · 条件许可行为](条文补录901.lean#L935) · [第 72 条 · 及时办理](条文补录1201.lean#L897) |
-| [江苏省城市市容和环境卫生管理条例](原文/江苏省城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb784813906) | 72 | [第 4 条 · 义务](行为规范005.lean#L436) · [第 5 条 · 职责分工事项](条文补录801.lean#L656) · [第 6 条 · 普遍义务](条文补录701.lean#L1119) · [第 11 条 · 标准规范核对](条文补录1401.lean#L663) · [第 12 条 · 分项义务](条文补录301.lean#L1596) · [第 13 条 · 条件义务](条文补录401.lean#L1341) · [第 14 条 · 分项义务](条文补录301.lean#L1616) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1328) · [第 16 条 · 分句条件义务](条文补录601.lean#L1548) · [第 17 条 · 立即办理](条文补录1201.lean#L1131) · [第 18 条 · 禁止](行为规范005.lean#L440) · [第 19 条 · 两项禁止](条文补录601.lean#L1561) · [第 21 条 · 条件义务](条文补录401.lean#L1354) · [第 22 条 · 鼓励事项](条文补录1501.lean#L1342) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L1574) · [第 25 条 · 禁止](行为规范005.lean#L444) · [第 26 条 · 并列原则核对](条文补录1401.lean#L676) · [第 27 条 · 并列两项任务](条文补录1101.lean#L845) · [第 29 条 · 义务](行为规范005.lean#L448) · [第 31 条 · 及时办理](条文补录1201.lean#L1144) · [第 33 条 · 义务](行为规范005.lean#L452) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1356) · [第 38 条 · 并列义务](条文补录401.lean#L1367) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L1157) · [第 40 条 · 规定要求核对](条文补录1401.lean#L689) · [第 41 条 · 条件义务](条文补录401.lean#L1380) · [第 42 条 · 义务与禁止](条文补录601.lean#L1587) · [第 43 条 · 及时办理](条文补录1201.lean#L1170) · [第 45 条 · 分项义务](条文补录301.lean#L1636) · [第 46 条 · 鼓励事项](条文补录1501.lean#L1370) · [第 47 条 · 义务](行为规范005.lean#L456) · [第 48 条 · 村居委员会职责](条文补录701.lean#L1132) · [第 49 条 · 加强工作](条文补录1701.lean#L428) · [第 50 条 · 义务](行为规范005.lean#L460) · [第 52 条 · 义务](行为规范005.lean#L464) · [第 54 条 · 义务](行为规范005.lean#L468) · [第 55 条 · 并列五项任务](条文补录1101.lean#L858) · [第 58 条 · 分项禁止](条文补录301.lean#L1661) · [第 59 条 · 义务](行为规范005.lean#L472) · [第 60 条 · 义务](行为规范005.lean#L476) · [第 61 条 · 法律行政法规转致](条文补录1001.lean#L1066) · [第 62 条 · 罚款区间](数值规则.lean#L750) · [第 63 条 · 罚款区间](条文补录001.lean#L2392) · [第 64 条 · 罚款区间](条文补录001.lean#L2416) · [第 65 条 · 罚款区间](条文补录001.lean#L2436) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L1079) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L1092) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L1105) |
-| [江苏省城市房地产交易管理条例](原文/江苏省城市房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176d13b783256f0) | 45 | [第 4 条 · 并列原则核对](条文补录1401.lean#L702) · [第 5 条 · 职责分工事项](条文补录801.lean#L671) · [第 7 条 · 主体权利行使](条文补录901.lean#L1052) · [第 8 条 · 义务](行为规范005.lean#L483) · [第 12 条 · 分项义务](条文补录301.lean#L1683) · [第 13 条 · 日数余量](条文补录001.lean#L2454) · [第 14 条 · 日数余量](条文补录001.lean#L2474) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1600) · [第 22 条 · 工作日数余量](条文补录001.lean#L2488) · [第 24 条 · 分项义务](条文补录301.lean#L1707) · [第 27 条 · 日数余量](条文补录001.lean#L2504) · [第 29 条 · 任一情形](条文补录001.lean#L2517) · [第 32 条 · 日数余量](条文补录001.lean#L2536) · [第 35 条 · 期限余量](数值规则.lean#L763) · [第 36 条 · 禁止行为](条文补录001.lean#L2549) · [第 37 条 · 条件义务](条文补录401.lean#L1393) · [第 38 条 · 义务](行为规范005.lean#L487) · [第 40 条 · 罚款区间](条文补录001.lean#L2568) · [第 41 条 · 罚款区间](条文补录001.lean#L2581) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L1118) |
-| [江苏省城市绿化管理条例](原文/江苏省城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3cd42890ace) | 26 | [第 3 条 · 直接负责事项](条文补录801.lean#L686) · [第 4 条 · 义务](行为规范005.lean#L494) · [第 5 条 · 依指定依据办理](条文补录1201.lean#L1183) · [第 6 条 · 义务](行为规范005.lean#L498) · [第 7 条 · 分项义务](条文补录301.lean#L1725) · [第 11 条 · 擅自行为限制](条文补录1301.lean#L715) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1613) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L1196) · [第 22 条 · 条件义务](条文补录401.lean#L1406) · [第 23 条 · 倍数罚款](条文补录101.lean#L1202) · [第 24 条 · 罚款区间](数值规则.lean#L777) · [第 25 条 · 罚款区间](条文补录001.lean#L2594) |
-| [江苏省基层卫生条例](原文/江苏省基层卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb8018928ed0c49496a) | 60 | [第 2 条 · 地域和事项](条文补录301.lean#L1748) · [第 4 条 · 义务](行为规范005.lean#L505) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L1145) · [第 6 条 · 义务](行为规范005.lean#L509) · [第 7 条 · 义务](行为规范005.lean#L513) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L1371) · [第 10 条 · 义务](行为规范005.lean#L517) · [第 11 条 · 义务](行为规范005.lean#L521) · [第 12 条 · 义务](行为规范005.lean#L525) · [第 13 条 · 义务](行为规范005.lean#L529) · [第 14 条 · 义务](行为规范005.lean#L533) · [第 17 条 · 义务](行为规范005.lean#L537) · [第 18 条 · 义务](行为规范005.lean#L541) · [第 19 条 · 义务](行为规范005.lean#L545) · [第 20 条 · 义务](行为规范005.lean#L549) · [第 21 条 · 义务](行为规范005.lean#L553) · [第 22 条 · 义务](行为规范005.lean#L557) · [第 24 条 · 义务](行为规范005.lean#L561) · [第 25 条 · 义务](行为规范005.lean#L565) · [第 26 条 · 义务](行为规范005.lean#L569) · [第 29 条 · 义务](行为规范005.lean#L573) · [第 30 条 · 义务](行为规范005.lean#L577) · [第 31 条 · 并列两项任务](条文补录1101.lean#L871) · [第 32 条 · 义务](行为规范005.lean#L581) · [第 33 条 · 支持事项](条文补录1501.lean#L1384) · [第 35 条 · 义务](行为规范005.lean#L585) · [第 36 条 · 义务](行为规范005.lean#L589) · [第 37 条 · 义务](行为规范005.lean#L593) · [第 38 条 · 条件许可行为](条文补录901.lean#L1065) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L519) · [第 41 条 · 义务](行为规范005.lean#L597) · [第 42 条 · 义务](行为规范005.lean#L601) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L532) · [第 44 条 · 年满周岁](条文补录101.lean#L1219) · [第 46 条 · 条件义务](条文补录401.lean#L1419) · [第 47 条 · 义务](行为规范005.lean#L605) · [第 48 条 · 纳入或列入事项](条文补录1601.lean#L545) · [第 49 条 · 义务](行为规范005.lean#L609) · [第 52 条 · 义务](行为规范005.lean#L613) · [第 53 条 · 义务](行为规范005.lean#L617) · [第 54 条 · 立即办理](条文补录1201.lean#L1209) · [第 55 条 · 法律行政法规转致](条文补录1001.lean#L1131) · [第 56 条 · 罚款区间](数值规则.lean#L790) · [第 58 条 · 罚款区间](条文补录001.lean#L2607) |
-| [江苏省基本农田保护条例](原文/江苏省基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612839ffa37969) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L1765) · [第 5 条 · 义务](行为规范005.lean#L624) · [第 6 条 · 直接负责事项](条文补录801.lean#L701) · [第 11 条 · 义务](行为规范005.lean#L628) · [第 12 条 · 义务](行为规范005.lean#L632) · [第 13 条 · 义务](行为规范005.lean#L636) · [第 15 条 · 义务](行为规范005.lean#L640) · [第 16 条 · 义务](行为规范005.lean#L644) · [第 17 条 · 各级职责](条文补录701.lean#L1158) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1626) · [第 19 条 · 条件义务](条文补录401.lean#L1432) · [第 21 条 · 禁止行为](条文补录001.lean#L2625) · [第 23 条 · 义务](行为规范005.lean#L648) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L350) · [第 26 条 · 义务](行为规范005.lean#L652) · [第 27 条 · 罚款上限](条文补录101.lean#L1232) · [第 31 条 · 倍数罚款](条文补录101.lean#L1243) · [第 34 条 · 罚款区间](数值规则.lean#L803) · [第 36 条 · 条件许可行为](条文补录901.lean#L1078) · [第 37 条 · 司法机关追究分支](条文补录1001.lean#L1144) · [第 38 条 · 司法机关追究分支](条文补录1001.lean#L1157) |
-| [江苏省大气污染防治条例](原文/江苏省大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bb2cad515db) | 87 | [第 2 条 · 地域和事项](条文补录301.lean#L1781) · [第 5 条 · 职责分工事项](条文补录801.lean#L716) · [第 6 条 · 义务](行为规范005.lean#L659) · [第 8 条 · 义务](行为规范005.lean#L663) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L728) · [第 13 条 · 义务](行为规范005.lean#L667) · [第 15 条 · 义务](行为规范005.lean#L671) · [第 16 条 · 县级以上职责](条文补录701.lean#L1171) · [第 17 条 · 义务](行为规范005.lean#L675) · [第 20 条 · 义务](行为规范005.lean#L679) · [第 21 条 · 义务](行为规范005.lean#L683) · [第 22 条 · 分句条件义务](条文补录601.lean#L1639) · [第 24 条 · 条件权利行使](条文补录901.lean#L1091) · [第 25 条 · 县级以上职责](条文补录701.lean#L1184) · [第 28 条 · 条件义务](条文补录401.lean#L1445) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L741) · [第 31 条 · 并列义务](条文补录401.lean#L1458) · [第 34 条 · 义务](行为规范005.lean#L687) · [第 35 条 · 依指定依据办理](条文补录1201.lean#L1222) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L754) · [第 37 条 · 社会公开](条文补录1201.lean#L1235) · [第 39 条 · 普遍禁止](条文补录701.lean#L1197) · [第 40 条 · 义务](行为规范005.lean#L691) · [第 41 条 · 义务](行为规范005.lean#L695) · [第 42 条 · 义务](行为规范005.lean#L699) · [第 46 条 · 直接负责事项](条文补录801.lean#L731) · [第 47 条 · 分句条件义务](条文补录601.lean#L1652) · [第 48 条 · 并列三项任务](条文补录1101.lean#L884) · [第 49 条 · 及时办理](条文补录1201.lean#L1248) · [第 50 条 · 义务](行为规范005.lean#L703) · [第 52 条 · 及时办理](条文补录1201.lean#L1261) · [第 53 条 · 及时办理](条文补录1201.lean#L1274) · [第 55 条 · 并列三项任务](条文补录1101.lean#L897) · [第 59 条 · 义务](行为规范005.lean#L707) · [第 60 条 · 直接禁止行为](条文补录1301.lean#L767) · [第 61 条 · 义务](行为规范005.lean#L711) · [第 62 条 · 直接禁止行为](条文补录1301.lean#L780) · [第 65 条 · 义务](行为规范005.lean#L715) · [第 66 条 · 义务](行为规范005.lean#L719) · [第 69 条 · 义务](行为规范005.lean#L723) · [第 70 条 · 县级以上职责](条文补录701.lean#L1210) · [第 73 条 · 法律行政法规转致](条文补录1001.lean#L1170) · [第 74 条 · 罚款区间](条文补录001.lean#L2642) · [第 75 条 · 罚款区间](条文补录002.lean#L14) · [第 76 条 · 任一情形](条文补录002.lean#L27) · [第 77 条 · 罚款区间](条文补录002.lean#L42) · [第 79 条 · 罚款区间](数值规则.lean#L816) · [第 80 条 · 罚款区间](条文补录002.lean#L55) · [第 82 条 · 罚款区间](条文补录002.lean#L68) · [第 83 条 · 罚款区间](条文补录002.lean#L86) · [第 85 条 · 条件许可行为](条文补录901.lean#L1104) |
-| [江苏省太湖水污染防治条例](原文/江苏省太湖水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb03cd3b4dae) | 67 | [第 3 条 · 义务](行为规范005.lean#L730) · [第 4 条 · 义务](行为规范005.lean#L734) · [第 7 条 · 义务](行为规范005.lean#L738) · [第 8 条 · 并列三项任务](条文补录1101.lean#L910) · [第 10 条 · 规划方案核对](条文补录1401.lean#L715) · [第 13 条 · 主体许可行为](条文补录901.lean#L1117) · [第 14 条 · 及时办理](条文补录1201.lean#L1287) · [第 17 条 · 分句条件禁止](条文补录601.lean#L1665) · [第 18 条 · 条件义务](条文补录401.lean#L1471) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L363) · [第 22 条 · 分句条件禁止](条文补录601.lean#L1678) · [第 24 条 · 条件义务](条文补录401.lean#L1484) · [第 25 条 · 加强工作](条文补录1701.lean#L441) · [第 27 条 · 分句条件义务](条文补录601.lean#L1691) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L558) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L793) · [第 31 条 · 义务](行为规范005.lean#L742) · [第 33 条 · 义务](行为规范005.lean#L746) · [第 35 条 · 条件义务](条文补录401.lean#L1497) · [第 36 条 · 组织活动](条文补录1701.lean#L454) · [第 37 条 · 义务](行为规范005.lean#L750) · [第 38 条 · 及时办理](条文补录1201.lean#L1300) · [第 40 条 · 加强工作](条文补录1701.lean#L467) · [第 44 条 · 分项禁止](条文补录301.lean#L1797) · [第 45 条 · 禁止行为](条文补录002.lean#L99) · [第 47 条 · 义务](行为规范005.lean#L754) · [第 48 条 · 依明示要求办理](条文补录1801.lean#L376) · [第 49 条 · 条件下的两项义务](条文补录601.lean#L1704) · [第 50 条 · 义务](行为规范005.lean#L758) · [第 51 条 · 立即办理](条文补录1201.lean#L1313) · [第 52 条 · 义务](行为规范005.lean#L762) · [第 55 条 · 罚款上限](条文补录101.lean#L1257) · [第 56 条 · 罚款区间](条文补录002.lean#L116) · [第 58 条 · 罚款区间](条文补录002.lean#L130) · [第 59 条 · 罚款区间](条文补录002.lean#L143) · [第 60 条 · 罚款区间](条文补录002.lean#L156) · [第 62 条 · 罚款区间](数值规则.lean#L829) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L1183) · [第 66 条 · 规定要求核对](条文补录1401.lean#L728) |
-| [江苏省太湖风景名胜区条例](原文/江苏省太湖风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c5f7d306c6) | 40 | [第 5 条 · 直接负责事项](条文补录801.lean#L746) · [第 9 条 · 规划方案核对](条文补录1401.lean#L741) · [第 11 条 · 会同办理](条文补录1201.lean#L1326) · [第 12 条 · 义务](行为规范005.lean#L769) · [第 13 条 · 义务](行为规范005.lean#L773) · [第 14 条 · 义务](行为规范005.lean#L777) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L806) · [第 22 条 · 制定文件](条文补录1601.lean#L571) · [第 23 条 · 周期办理](条文补录1201.lean#L1339) · [第 24 条 · 义务](行为规范005.lean#L781) · [第 25 条 · 分句条件义务](条文补录601.lean#L1717) · [第 26 条 · 法律行政法规转致](条文补录1001.lean#L1196) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L819) · [第 29 条 · 并列四项任务](条文补录1101.lean#L923) · [第 30 条 · 义务](行为规范005.lean#L785) · [第 33 条 · 罚款区间](条文补录002.lean#L169) · [第 34 条 · 罚款区间](数值规则.lean#L842) · [第 35 条 · 罚款区间](条文补录002.lean#L186) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L1209) · [第 38 条 · 罚款区间](条文补录002.lean#L199) · [第 39 条 · 条件许可行为](条文补录901.lean#L1130) · [第 40 条 · 施行日](条文补录002.lean#L212) |
-| [江苏省奖励和保护见义勇为人员条例](原文/江苏省奖励和保护见义勇为人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167df32362d40a9) | 50 | [第 7 条 · 加强工作](条文补录1701.lean#L480) · [第 8 条 · 鼓励事项](条文补录1501.lean#L1398) · [第 9 条 · 义务](行为规范005.lean#L792) · [第 10 条 · 任一情形](条文补录002.lean#L225) · [第 11 条 · 分句条件义务](条文补录601.lean#L1730) · [第 13 条 · 期限余量](数值规则.lean#L855) · [第 16 条 · 及时办理](条文补录1201.lean#L1352) · [第 23 条 · 义务](行为规范005.lean#L796) · [第 28 条 · 分句条件义务](条文补录601.lean#L1743) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1412) · [第 32 条 · 义务](行为规范005.lean#L800) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L832) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1426) · [第 38 条 · 条件义务](条文补录401.lean#L1510) · [第 40 条 · 义务](行为规范005.lean#L804) · [第 41 条 · 普遍禁止](条文补录701.lean#L1223) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L845) · [第 43 条 · 鼓励事项](条文补录1501.lean#L1440) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1222) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L1235) |
-| [江苏省妇女权益保障条例](原文/江苏省妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f36ecf976597) | 65 | [第 3 条 · 各级职责](条文补录701.lean#L1236) · [第 8 条 · 义务](行为规范005.lean#L811) · [第 10 条 · 比例下限](条文补录101.lean#L1268) · [第 13 条 · 鼓励事项](条文补录1501.lean#L1454) · [第 14 条 · 各级职责](条文补录701.lean#L1249) · [第 15 条 · 义务](行为规范005.lean#L815) · [第 16 条 · 分句条件义务](条文补录601.lean#L1756) · [第 17 条 · 分项禁止](条文补录301.lean#L1819) · [第 18 条 · 分项禁止](条文补录301.lean#L1839) · [第 19 条 · 条件许可行为](条文补录901.lean#L1143) · [第 20 条 · 并列义务](条文补录401.lean#L1523) · [第 21 条 · 义务](行为规范005.lean#L819) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 24 条 · 及时办理](条文补录1201.lean#L1365) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L1468) · [第 27 条 · 阶段义务](条文补录501.lean#L535) · [第 30 条 · 根据实际情况办理](条文补录1801.lean#L389) · [第 31 条 · 义务](行为规范005.lean#L823) · [第 32 条 · 义务](行为规范005.lean#L827) · [第 34 条 · 阶段义务](条文补录501.lean#L548) · [第 36 条 · 义务](行为规范005.lean#L831) · [第 37 条 · 并列两项任务](条文补录1101.lean#L936) · [第 39 条 · 义务](行为规范005.lean#L835) · [第 40 条 · 义务](行为规范005.lean#L839) · [第 41 条 · 各级职责](条文补录701.lean#L1262) · [第 42 条 · 条件义务](条文补录401.lean#L1536) · [第 46 条 · 开展活动](条文补录1701.lean#L493) · [第 47 条 · 普遍禁止](条文补录701.lean#L1275) · [第 48 条 · 条件义务](条文补录401.lean#L1549) · [第 50 条 · 条件权利行使](条文补录901.lean#L1156) · [第 51 条 · 纳入或列入事项](条文补录1601.lean#L597) · [第 52 条 · 及时办理](条文补录1201.lean#L1378) · [第 53 条 · 条件下的两项义务](条文补录601.lean#L1769) · [第 54 条 · 鼓励事项](条文补录1501.lean#L1482) · [第 55 条 · 分句条件义务](条文补录601.lean#L1782) · [第 56 条 · 条件许可行为](条文补录901.lean#L1169) · [第 58 条 · 义务](行为规范005.lean#L843) · [第 59 条 · 条件许可行为](条文补录901.lean#L1182) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L1248) · [第 65 条 · 施行日](条文补录002.lean#L243) |
-| [江苏省学生体质健康促进条例](原文/江苏省学生体质健康促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b720953e2465a) | 44 | [第 3 条 · 义务](行为规范005.lean#L850) · [第 4 条 · 职责分工事项](条文补录801.lean#L761) · [第 6 条 · 义务](行为规范005.lean#L854) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1496) · [第 8 条 · 义务](行为规范005.lean#L858) · [第 9 条 · 义务](行为规范005.lean#L862) · [第 12 条 · 义务](行为规范005.lean#L866) · [第 13 条 · 义务](行为规范005.lean#L870) · [第 16 条 · 义务](行为规范005.lean#L874) · [第 17 条 · 义务](行为规范005.lean#L878) · [第 18 条 · 义务](行为规范005.lean#L882) · [第 20 条 · 义务](行为规范005.lean#L886) · [第 21 条 · 义务](行为规范005.lean#L890) · [第 23 条 · 义务](行为规范005.lean#L894) · [第 25 条 · 义务](行为规范005.lean#L898) · [第 26 条 · 义务](行为规范005.lean#L902) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L1795) · [第 28 条 · 并列两项任务](条文补录1101.lean#L949) · [第 29 条 · 义务](行为规范005.lean#L906) · [第 30 条 · 义务](行为规范005.lean#L910) · [第 31 条 · 义务](行为规范005.lean#L914) · [第 32 条 · 义务](行为规范005.lean#L918) · [第 33 条 · 义务](行为规范005.lean#L922) · [第 34 条 · 义务](行为规范005.lean#L926) · [第 36 条 · 义务](行为规范005.lean#L930) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L1385) · [第 40 条 · 义务](行为规范005.lean#L934) · [第 43 条 · 任一情形](条文补录002.lean#L256) |
-| [江苏省安全生产条例](原文/江苏省安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bb03311b48a8) | 77 | [第 5 条 · 加强工作](条文补录1701.lean#L506) · [第 7 条 · 县级以上职责](条文补录701.lean#L1288) · [第 8 条 · 各级职责](条文补录701.lean#L1301) · [第 10 条 · 鼓励事项](条文补录1501.lean#L1510) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L610) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L623) · [第 15 条 · 分项义务](条文补录301.lean#L1859) · [第 17 条 · 分项义务](条文补录301.lean#L1879) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L1391) · [第 22 条 · 分句条件义务](条文补录601.lean#L1808) · [第 25 条 · 义务](行为规范005.lean#L941) · [第 26 条 · 制定文件](条文补录1601.lean#L636) · [第 27 条 · 义务](行为规范005.lean#L945) · [第 28 条 · 义务](行为规范005.lean#L949) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L1821) · [第 31 条 · 鼓励事项](条文补录1501.lean#L1524) · [第 32 条 · 义务](行为规范005.lean#L953) · [第 33 条 · 义务](行为规范005.lean#L957) · [第 34 条 · 分句条件义务](条文补录602.lean#L14) · [第 36 条 · 义务](行为规范005.lean#L961) · [第 41 条 · 义务](行为规范005.lean#L965) · [第 43 条 · 义务](行为规范005.lean#L969) · [第 44 条 · 乡镇和街道职责](条文补录701.lean#L1314) · [第 47 条 · 义务](行为规范005.lean#L973) · [第 48 条 · 义务](行为规范005.lean#L977) · [第 49 条 · 义务](行为规范005.lean#L981) · [第 51 条 · 义务](行为规范005.lean#L985) · [第 52 条 · 义务](行为规范005.lean#L989) · [第 53 条 · 县级以上职责](条文补录701.lean#L1327) · [第 54 条 · 义务](行为规范005.lean#L993) · [第 55 条 · 义务](行为规范005.lean#L997) · [第 56 条 · 义务](行为规范005.lean#L1001) · [第 59 条 · 义务](行为规范005.lean#L1005) · [第 60 条 · 制定文件](条文补录1601.lean#L649) · [第 61 条 · 义务](行为规范005.lean#L1009) · [第 62 条 · 义务](行为规范005.lean#L1013) · [第 63 条 · 依指定依据办理](条文补录1201.lean#L1404) · [第 64 条 · 义务](行为规范005.lean#L1017) · [第 65 条 · 义务](行为规范005.lean#L1021) · [第 66 条 · 法律法规转致](条文补录1001.lean#L1261) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L1274) · [第 68 条 · 罚款区间](数值规则.lean#L870) · [第 69 条 · 罚款区间](条文补录002.lean#L273) · [第 70 条 · 罚款区间](条文补录002.lean#L286) · [第 71 条 · 罚款区间](条文补录002.lean#L299) · [第 72 条 · 罚款区间](条文补录002.lean#L312) · [第 73 条 · 罚款区间](条文补录002.lean#L325) · [第 74 条 · 罚款区间](条文补录002.lean#L342) |
-| [江苏省宗教事务条例](原文/江苏省宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101705b2e196f6796) | 70 | [第 2 条 · 两项禁止](条文补录602.lean#L27) · [第 6 条 · 义务](行为规范005.lean#L1028) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L1417) · [第 8 条 · 义务](行为规范005.lean#L1032) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 10 条 · 义务](行为规范005.lean#L1036) · [第 11 条 · 义务](行为规范005.lean#L1040) · [第 12 条 · 期限余量](数值规则.lean#L883) · [第 13 条 · 义务](行为规范005.lean#L1044) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1430) · [第 17 条 · 数量上限](条文补录101.lean#L1284) · [第 18 条 · 日数余量](条文补录002.lean#L355) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L675) · [第 21 条 · 立即办理](条文补录1201.lean#L1443) · [第 22 条 · 阶段义务](条文补录501.lean#L561) · [第 24 条 · 条件义务](条文补录401.lean#L1562) · [第 26 条 · 数量下限](条文补录101.lean#L1296) · [第 27 条 · 分句条件义务](条文补录602.lean#L40) · [第 31 条 · 日数余量](条文补录002.lean#L378) · [第 32 条 · 任一情形](条文补录002.lean#L393) · [第 35 条 · 两项禁止](条文补录602.lean#L53) · [第 37 条 · 普遍禁止](条文补录701.lean#L1340) · [第 38 条 · 依指定依据办理](条文补录1201.lean#L1456) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L858) · [第 41 条 · 条件义务](条文补录401.lean#L1575) · [第 42 条 · 并列义务](条文补录401.lean#L1588) · [第 46 条 · 义务](行为规范005.lean#L1048) · [第 49 条 · 禁止](行为规范005.lean#L1052) · [第 50 条 · 直接禁止行为](条文补录1301.lean#L871) · [第 51 条 · 依指定依据办理](条文补录1201.lean#L1469) · [第 56 条 · 义务](行为规范005.lean#L1056) · [第 57 条 · 义务](行为规范005.lean#L1060) · [第 58 条 · 义务](行为规范005.lean#L1064) · [第 59 条 · 分项义务](条文补录301.lean#L1898) · [第 61 条 · 义务](行为规范005.lean#L1068) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L1287) · [第 65 条 · 罚款区间](条文补录002.lean#L409) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L1300) |
-| [江苏省实施《中华人民共和国义务教育法》办法](原文/江苏省实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaeb73d570bc) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L1920) · [第 3 条 · 各级职责](条文补录701.lean#L1353) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L1366) · [第 6 条 · 义务](行为规范001.lean#L830) · [第 7 条 · 义务](行为规范001.lean#L834) · [第 8 条 · 年满周岁](条文补录101.lean#L1313) · [第 9 条 · 义务](行为规范001.lean#L838) · [第 12 条 · 两项禁止](条文补录602.lean#L66) · [第 13 条 · 条件义务](条文补录401.lean#L1601) · [第 14 条 · 义务](行为规范001.lean#L842) · [第 15 条 · 义务](行为规范001.lean#L846) · [第 16 条 · 条件禁止](条文补录401.lean#L1614) · [第 17 条 · 义务](行为规范001.lean#L850) · [第 18 条 · 义务](行为规范001.lean#L854) · [第 19 条 · 义务](行为规范001.lean#L858) · [第 20 条 · 义务](行为规范001.lean#L862) · [第 23 条 · 义务](行为规范001.lean#L866) · [第 24 条 · 义务](行为规范001.lean#L870) · [第 25 条 · 义务](行为规范001.lean#L874) · [第 26 条 · 分句条件义务](条文补录602.lean#L79) · [第 27 条 · 义务与禁止](条文补录602.lean#L92) · [第 28 条 · 义务](行为规范001.lean#L878) · [第 29 条 · 县级以上职责](条文补录701.lean#L1379) · [第 30 条 · 并列两项任务](条文补录1101.lean#L962) · [第 32 条 · 两项禁止](条文补录602.lean#L105) · [第 33 条 · 普遍禁止](条文补录701.lean#L1392) · [第 34 条 · 义务](行为规范001.lean#L882) · [第 36 条 · 义务](行为规范001.lean#L886) · [第 37 条 · 普遍禁止](条文补录701.lean#L1405) · [第 39 条 · 县级以上职责](条文补录701.lean#L1418) · [第 42 条 · 义务](行为规范001.lean#L890) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L1399) · [第 45 条 · 两项禁止](条文补录602.lean#L118) · [第 49 条 · 条件许可行为](条文补录901.lean#L1195) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L1313) |
-| [江苏省实施《中华人民共和国人民防空法》办法](原文/江苏省实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3ca799d3ba4) | 39 | [第 2 条 · 县级以上职责](条文补录701.lean#L1431) · [第 7 条 · 县级以上职责](条文补录701.lean#L1444) · [第 8 条 · 义务](行为规范005.lean#L1075) · [第 9 条 · 并列义务](条文补录401.lean#L1627) · [第 13 条 · 期限余量](数值规则.lean#L897) · [第 16 条 · 义务](行为规范005.lean#L1079) · [第 19 条 · 义务](行为规范005.lean#L1083) · [第 20 条 · 逐年办理](条文补录1201.lean#L1482) · [第 24 条 · 义务](行为规范005.lean#L1087) · [第 28 条 · 义务](行为规范005.lean#L1091) · [第 30 条 · 条件义务](条文补录401.lean#L1640) · [第 32 条 · 义务](行为规范005.lean#L1095) · [第 33 条 · 条件下的两项义务](条文补录602.lean#L131) · [第 37 条 · 条件许可行为](条文补录901.lean#L1208) · [第 38 条 · 主体许可行为](条文补录901.lean#L1221) |
-| [江苏省实施《中华人民共和国传染病防治法》办法](原文/江苏省实施《中华人民共和国传染病防治法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612835fe0475e3) | 45 | [第 7 条 · 并列义务](条文补录401.lean#L1653) · [第 8 条 · 义务](行为规范005.lean#L1102) · [第 9 条 · 义务](行为规范005.lean#L1106) · [第 14 条 · 条件禁止](条文补录401.lean#L1666) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L884) · [第 20 条 · 义务](行为规范005.lean#L1110) · [第 22 条 · 阶段义务](条文补录501.lean#L574) · [第 30 条 · 须事先办理手续](条文补录1301.lean#L897) · [第 38 条 · 罚款区间](条文补录002.lean#L422) · [第 39 条 · 罚款区间](数值规则.lean#L913) · [第 41 条 · 罚款区间](条文补录002.lean#L436) · [第 44 条 · 罚款区间](条文补录002.lean#L453) |
-| [江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/江苏省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c93fb9d090f19) | 50 | [第 6 条 · 并列三项任务](条文补录1101.lean#L975) · [第 8 条 · 义务](行为规范001.lean#L897) · [第 11 条 · 条件许可行为](条文补录901.lean#L1234) · [第 14 条 · 条件权利行使](条文补录901.lean#L1247) · [第 15 条 · 条件权利行使](条文补录901.lean#L1260) · [第 16 条 · 条件权利行使](条文补录901.lean#L1273) · [第 18 条 · 条件权利行使](条文补录901.lean#L1286) · [第 20 条 · 主体许可行为](条文补录901.lean#L1299) · [第 21 条 · 数量下限](条文补录101.lean#L1327) · [第 22 条 · 主体许可行为](条文补录901.lean#L1312) · [第 26 条 · 主体许可行为](条文补录901.lean#L1325) · [第 27 条 · 条件权利行使](条文补录901.lean#L1338) · [第 29 条 · 立即办理](条文补录1201.lean#L1495) · [第 34 条 · 健全或完善事项](条文补录1601.lean#L688) · [第 39 条 · 义务](行为规范001.lean#L901) · [第 42 条 · 条件下的两项义务](条文补录602.lean#L144) · [第 46 条 · 义务](行为规范001.lean#L905) · [第 48 条 · 及时办理](条文补录1201.lean#L1508) |
-| [江苏省实施《中华人民共和国农业技术推广法》办法](原文/江苏省实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818233258ca) | 42 | [第 5 条 · 义务](行为规范006.lean#L12) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L910) · [第 14 条 · 义务](行为规范006.lean#L16) · [第 15 条 · 分项义务](条文补录301.lean#L1936) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L1413) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L1427) · [第 19 条 · 义务](行为规范006.lean#L20) · [第 22 条 · 义务](行为规范006.lean#L24) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1441) · [第 27 条 · 县级以上职责](条文补录701.lean#L1457) · [第 28 条 · 义务](行为规范006.lean#L28) · [第 30 条 · 义务](行为规范006.lean#L32) · [第 32 条 · 禁止](行为规范006.lean#L36) · [第 34 条 · 并列三项任务](条文补录1101.lean#L988) · [第 35 条 · 鼓励与支持事项](条文补录1501.lean#L1538) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L1326) · [第 42 条 · 施行日](条文补录002.lean#L466) |
-| [江苏省实施《中华人民共和国反不正当竞争法》办法](原文/江苏省实施《中华人民共和国反不正当竞争法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128432296029b) | 34 | [第 3 条 · 义务](行为规范006.lean#L43) · [第 4 条 · 直接负责事项](条文补录801.lean#L776) · [第 10 条 · 禁止](行为规范006.lean#L47) · [第 11 条 · 普遍禁止](条文补录701.lean#L1470) · [第 17 条 · 如实提供](条文补录1201.lean#L1521) · [第 18 条 · 日数余量](条文补录002.lean#L479) · [第 19 条 · 义务](行为规范006.lean#L51) · [第 21 条 · 倍数罚款](条文补录101.lean#L1341) · [第 22 条 · 倍数罚款](条文补录101.lean#L1356) · [第 23 条 · 倍数罚款](条文补录101.lean#L1370) · [第 24 条 · 罚款区间](条文补录002.lean#L492) · [第 25 条 · 罚款区间](条文补录002.lean#L505) · [第 26 条 · 罚款区间](数值规则.lean#L927) · [第 27 条 · 倍数罚款](条文补录101.lean#L1384) · [第 28 条 · 条件义务](条文补录401.lean#L1679) · [第 32 条 · 条件许可行为](条文补录901.lean#L1351) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L1339) |
-| [江苏省实施《中华人民共和国国家通用语言文字法》办法](原文/江苏省实施《中华人民共和国国家通用语言文字法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c83baf091d) | 23 | [第 3 条 · 各级职责](条文补录701.lean#L1483) · [第 4 条 · 义务](行为规范006.lean#L58) · [第 5 条 · 义务](行为规范006.lean#L62) · [第 6 条 · 标准规范核对](条文补录1401.lean#L754) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L701) · [第 9 条 · 标准规范核对](条文补录1401.lean#L767) · [第 11 条 · 年满周岁](条文补录101.lean#L1398) · [第 14 条 · 分项义务](条文补录302.lean#L14) · [第 17 条 · 及时办理](条文补录1201.lean#L1534) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L1547) · [第 20 条 · 法律法规转致](条文补录1001.lean#L1352) · [第 21 条 · 分句条件义务](条文补录602.lean#L157) · [第 23 条 · 施行日](条文补录002.lean#L518) |
-| [江苏省实施《中华人民共和国工会法》办法](原文/江苏省实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3c9d09c0a94) | 45 | [第 4 条 · 县级以上职责](条文补录701.lean#L1496) · [第 7 条 · 主体许可行为](条文补录901.lean#L1364) · [第 10 条 · 分句条件义务](条文补录602.lean#L170) · [第 13 条 · 并列义务](条文补录401.lean#L1692) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L714) · [第 20 条 · 期限余量](数值规则.lean#L940) · [第 22 条 · 并列两项任务](条文补录1101.lean#L1001) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L1560) · [第 26 条 · 阶段义务](条文补录501.lean#L587) · [第 27 条 · 义务](行为规范006.lean#L69) · [第 30 条 · 数量上限](条文补录101.lean#L1414) · [第 34 条 · 分句条件义务](条文补录602.lean#L183) · [第 35 条 · 条件义务](条文补录401.lean#L1705) · [第 39 条 · 任一情形](条文补录002.lean#L531) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L1365) |
-| [江苏省实施《中华人民共和国归侨侨眷权益保护法》办法](原文/江苏省实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128382aee77a3) | 28 | [第 2 条 · 义务](行为规范001.lean#L912) · [第 6 条 · 各级职责](条文补录701.lean#L1509) · [第 16 条 · 条件下的两项禁止](条文补录602.lean#L196) · [第 19 条 · 阶段禁止](条文补录501.lean#L600) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L923) · [第 26 条 · 条件义务](条文补录401.lean#L1718) |
-| [江苏省实施《中华人民共和国教师法》办法](原文/江苏省实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283b59da7ac7) | 40 | [第 3 条 · 义务](行为规范001.lean#L919) · [第 5 条 · 义务](行为规范001.lean#L923) · [第 6 条 · 义务](行为规范001.lean#L927) · [第 9 条 · 禁止](行为规范001.lean#L931) · [第 10 条 · 阶段义务](条文补录501.lean#L613) · [第 12 条 · 县级以上职责](条文补录701.lean#L1522) · [第 13 条 · 根据实际情况办理](条文补录1801.lean#L402) · [第 14 条 · 数量下限](条文补录101.lean#L1427) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L626) · [第 16 条 · 义务](行为规范001.lean#L935) · [第 17 条 · 制定文件](条文补录1601.lean#L727) · [第 22 条 · 义务](行为规范001.lean#L939) · [第 28 条 · 义务](行为规范001.lean#L943) · [第 31 条 · 义务](行为规范001.lean#L947) |
-| [江苏省实施《中华人民共和国村民委员会组织法》办法](原文/江苏省实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee47ffbc01ac) | 40 | [第 8 条 · 义务](行为规范006.lean#L76) · [第 10 条 · 义务](行为规范006.lean#L80) · [第 15 条 · 比例下限](条文补录101.lean#L1439) · [第 16 条 · 义务](行为规范006.lean#L84) · [第 17 条 · 过半数](条文补录101.lean#L1454) · [第 19 条 · 年满周岁](条文补录101.lean#L1469) · [第 20 条 · 期限余量](数值规则.lean#L954) · [第 21 条 · 分项义务](条文补录302.lean#L33) · [第 22 条 · 年满周岁](条文补录101.lean#L1481) · [第 23 条 · 及时办理](条文补录1201.lean#L1573) · [第 24 条 · 分句条件义务](条文补录602.lean#L209) · [第 25 条 · 义务](行为规范006.lean#L88) · [第 26 条 · 并列义务](条文补录401.lean#L1731) · [第 27 条 · 条件义务](条文补录401.lean#L1744) · [第 31 条 · 普遍禁止](条文补录701.lean#L1535) · [第 32 条 · 义务](行为规范006.lean#L92) · [第 33 条 · 各级职责](条文补录701.lean#L1548) · [第 34 条 · 县级以上职责](条文补录701.lean#L1561) |
-| [江苏省实施《中华人民共和国森林法》办法](原文/江苏省实施《中华人民共和国森林法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bbf264a4832) | 39 | [第 4 条 · 并列两项任务](条文补录1101.lean#L1014) · [第 5 条 · 各级职责](条文补录701.lean#L1574) · [第 6 条 · 义务](行为规范006.lean#L99) · [第 8 条 · 义务](行为规范006.lean#L103) · [第 12 条 · 期限余量](数值规则.lean#L968) · [第 13 条 · 义务](行为规范006.lean#L107) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1586) · [第 18 条 · 并列两项任务](条文补录1101.lean#L1027) · [第 21 条 · 条件禁止](条文补录401.lean#L1757) · [第 22 条 · 阶段义务](条文补录501.lean#L639) · [第 23 条 · 条件义务](条文补录401.lean#L1770) · [第 26 条 · 各级职责](条文补录701.lean#L1587) · [第 28 条 · 分句条件禁止](条文补录602.lean#L222) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L936) · [第 31 条 · 义务](行为规范006.lean#L111) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L415) · [第 33 条 · 日数余量](条文补录002.lean#L548) · [第 34 条 · 法律法规转致](条文补录1001.lean#L1378) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L1391) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L1404) |
-| [江苏省实施《中华人民共和国母婴保健法》办法](原文/江苏省实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180929401818f73ab237679) | 47 | [第 2 条 · 地域和事项](条文补录302.lean#L53) · [第 4 条 · 义务](行为规范006.lean#L118) · [第 5 条 · 职责分工事项](条文补录801.lean#L791) · [第 6 条 · 任一情形](条文补录002.lean#L566) · [第 7 条 · 各级职责](条文补录701.lean#L1600) · [第 12 条 · 义务](行为规范006.lean#L122) · [第 13 条 · 义务](行为规范006.lean#L126) · [第 15 条 · 义务](行为规范006.lean#L130) · [第 16 条 · 义务](行为规范006.lean#L134) · [第 21 条 · 义务](行为规范006.lean#L138) · [第 22 条 · 义务](行为规范006.lean#L142) · [第 23 条 · 义务](行为规范006.lean#L146) · [第 24 条 · 义务](行为规范006.lean#L150) · [第 25 条 · 义务](行为规范006.lean#L154) · [第 28 条 · 未满周岁](条文补录101.lean#L1493) · [第 29 条 · 义务](行为规范006.lean#L158) · [第 30 条 · 义务](行为规范006.lean#L162) · [第 34 条 · 义务](行为规范006.lean#L166) · [第 35 条 · 义务](行为规范006.lean#L170) · [第 36 条 · 义务](行为规范006.lean#L174) · [第 41 条 · 罚款区间](数值规则.lean#L984) · [第 42 条 · 罚款上限](条文补录101.lean#L1505) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1417) |
-| [江苏省实施《中华人民共和国集会游行示威法》办法](原文/江苏省实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f2655b8450a40) | 28 | [第 7 条 · 禁止](行为规范006.lean#L181) · [第 9 条 · 分句条件义务](条文补录602.lean#L235) · [第 10 条 · 立即办理](条文补录1201.lean#L1599) · [第 12 条 · 任一情形](条文补录002.lean#L582) · [第 13 条 · 任一情形](条文补录002.lean#L602) · [第 14 条 · 条件许可行为](条文补录901.lean#L1377) · [第 15 条 · 条件许可行为](条文补录901.lean#L1390) · [第 17 条 · 任一情形](条文补录002.lean#L619) · [第 21 条 · 任一情形](条文补录002.lean#L636) · [第 26 条 · 须事先取得批准](条文补录1301.lean#L949) |
-| [江苏省家庭农场促进条例](原文/江苏省家庭农场促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b6ea47fc206ea) | 40 | [第 2 条 · 地域和事项](条文补录302.lean#L69) · [第 3 条 · 义务](行为规范006.lean#L188) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1040) · [第 6 条 · 鼓励事项](条文补录1501.lean#L1552) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1566) · [第 8 条 · 义务](行为规范006.lean#L192) · [第 10 条 · 义务](行为规范006.lean#L196) · [第 11 条 · 义务](行为规范006.lean#L200) · [第 12 条 · 义务](行为规范006.lean#L204) · [第 14 条 · 义务](行为规范006.lean#L208) · [第 15 条 · 义务](行为规范006.lean#L212) · [第 16 条 · 义务](行为规范006.lean#L216) · [第 17 条 · 义务](行为规范006.lean#L220) · [第 18 条 · 义务](行为规范006.lean#L224) · [第 19 条 · 义务](行为规范006.lean#L228) · [第 20 条 · 义务](行为规范006.lean#L232) · [第 21 条 · 义务](行为规范006.lean#L236) · [第 22 条 · 鼓励事项](条文补录1501.lean#L1580) · [第 23 条 · 鼓励事项](条文补录1501.lean#L1594) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1455) · [第 25 条 · 义务](行为规范006.lean#L240) · [第 26 条 · 并列两项任务](条文补录1101.lean#L1053) · [第 27 条 · 鼓励事项](条文补录1501.lean#L1608) · [第 29 条 · 义务](行为规范006.lean#L244) · [第 30 条 · 鼓励事项](条文补录1501.lean#L1622) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L1469) · [第 33 条 · 义务](行为规范006.lean#L248) · [第 34 条 · 义务](行为规范006.lean#L252) · [第 35 条 · 义务](行为规范006.lean#L256) · [第 36 条 · 义务](行为规范006.lean#L260) · [第 37 条 · 阶段义务](条文补录501.lean#L652) · [第 38 条 · 分项禁止](条文补录302.lean#L86) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1430) · [第 40 条 · 施行日](条文补录002.lean#L653) |
-| [江苏省家庭教育促进条例](原文/江苏省家庭教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3cb7c573bb5) | 48 | [第 2 条 · 地域和事项](条文补录302.lean#L108) · [第 5 条 · 义务](行为规范001.lean#L954) · [第 6 条 · 直接负责事项](条文补录801.lean#L806) · [第 13 条 · 分项义务](条文补录302.lean#L124) · [第 16 条 · 县级以上职责](条文补录701.lean#L1613) · [第 17 条 · 义务](行为规范001.lean#L958) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L1636) · [第 19 条 · 义务](行为规范001.lean#L962) · [第 20 条 · 义务](行为规范001.lean#L966) · [第 21 条 · 分项义务](条文补录302.lean#L144) · [第 22 条 · 义务](行为规范001.lean#L970) · [第 23 条 · 义务](行为规范001.lean#L974) · [第 24 条 · 并列两项任务](条文补录1101.lean#L1066) · [第 25 条 · 乡镇和街道职责](条文补录701.lean#L1626) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L962) · [第 31 条 · 及时办理](条文补录1201.lean#L1612) · [第 32 条 · 及时办理](条文补录1201.lean#L1625) · [第 33 条 · 鼓励事项](条文补录1501.lean#L1650) · [第 34 条 · 义务](行为规范001.lean#L978) · [第 35 条 · 义务](行为规范001.lean#L982) · [第 37 条 · 义务](行为规范001.lean#L986) · [第 38 条 · 鼓励事项](条文补录1501.lean#L1664) · [第 40 条 · 鼓励事项](条文补录1501.lean#L1678) · [第 42 条 · 及时办理](条文补录1201.lean#L1638) · [第 44 条 · 条件许可行为](条文补录901.lean#L1403) |
-| [江苏省对台经济文化交流合作促进条例](原文/江苏省对台经济文化交流合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c612883b5a) | 45 | [第 5 条 · 义务](行为规范001.lean#L993) · [第 7 条 · 支持事项](条文补录1501.lean#L1692) · [第 12 条 · 鼓励事项](条文补录1501.lean#L1706) · [第 14 条 · 鼓励事项](条文补录1501.lean#L1720) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1734) · [第 17 条 · 鼓励事项](条文补录1501.lean#L1748) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L1483) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L1497) · [第 21 条 · 主体许可行为](条文补录901.lean#L1416) · [第 22 条 · 主体许可行为](条文补录901.lean#L1429) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1511) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L1525) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1539) · [第 26 条 · 主体许可行为](条文补录901.lean#L1442) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1553) · [第 28 条 · 鼓励事项](条文补录1501.lean#L1762) · [第 29 条 · 支持事项](条文补录1501.lean#L1776) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1567) · [第 31 条 · 支持事项](条文补录1501.lean#L1790) · [第 32 条 · 支持事项](条文补录1501.lean#L1804) · [第 33 条 · 鼓励事项](条文补录1501.lean#L1818) · [第 34 条 · 主体许可行为](条文补录901.lean#L1455) · [第 37 条 · 条件许可行为](条文补录901.lean#L1468) · [第 38 条 · 支持事项](条文补录1501.lean#L1832) · [第 39 条 · 鼓励事项](条文补录1501.lean#L1846) |
-| [江苏省就业促进条例](原文/江苏省就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017f005b55a117e9) | 90 | [第 2 条 · 地域和事项](条文补录302.lean#L163) · [第 4 条 · 鼓励事项](条文补录1501.lean#L1860) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L428) · [第 6 条 · 义务](行为规范006.lean#L267) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L1639) · [第 9 条 · 义务](行为规范006.lean#L271) · [第 10 条 · 义务](行为规范006.lean#L275) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L1581) · [第 13 条 · 县级以上职责](条文补录701.lean#L1652) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L1595) · [第 15 条 · 义务](行为规范006.lean#L279) · [第 18 条 · 义务](行为规范006.lean#L283) · [第 19 条 · 义务](行为规范006.lean#L287) · [第 21 条 · 义务](行为规范006.lean#L291) · [第 22 条 · 义务](行为规范006.lean#L295) · [第 23 条 · 义务](行为规范006.lean#L299) · [第 24 条 · 义务](行为规范006.lean#L303) · [第 25 条 · 义务](行为规范006.lean#L307) · [第 26 条 · 义务](行为规范006.lean#L311) · [第 27 条 · 义务](行为规范006.lean#L315) · [第 28 条 · 义务](行为规范006.lean#L319) · [第 29 条 · 义务](行为规范006.lean#L323) · [第 30 条 · 义务](行为规范006.lean#L327) · [第 31 条 · 义务](行为规范006.lean#L331) · [第 33 条 · 义务](行为规范006.lean#L335) · [第 34 条 · 义务](行为规范006.lean#L339) · [第 35 条 · 义务](行为规范006.lean#L343) · [第 36 条 · 依指定依据办理](条文补录1201.lean#L1651) · [第 37 条 · 义务](行为规范006.lean#L347) · [第 38 条 · 义务](行为规范006.lean#L351) · [第 39 条 · 义务](行为规范006.lean#L355) · [第 40 条 · 义务](行为规范006.lean#L359) · [第 41 条 · 义务](行为规范006.lean#L363) · [第 45 条 · 依明示要求办理](条文补录1801.lean#L441) · [第 47 条 · 直接禁止行为](条文补录1301.lean#L975) · [第 50 条 · 义务](行为规范006.lean#L367) · [第 51 条 · 义务](行为规范006.lean#L371) · [第 53 条 · 义务](行为规范006.lean#L375) · [第 54 条 · 主体许可行为](条文补录901.lean#L1481) · [第 55 条 · 禁止行为](条文补录002.lean#L666) · [第 56 条 · 义务](行为规范006.lean#L379) · [第 57 条 · 县级以上职责](条文补录701.lean#L1665) · [第 58 条 · 义务](行为规范006.lean#L383) · [第 59 条 · 县级以上职责](条文补录701.lean#L1678) · [第 60 条 · 义务](行为规范006.lean#L387) · [第 61 条 · 义务](行为规范006.lean#L391) · [第 62 条 · 义务](行为规范006.lean#L395) · [第 64 条 · 义务](行为规范006.lean#L399) · [第 65 条 · 义务](行为规范006.lean#L403) · [第 66 条 · 建立与健全事项](条文补录1601.lean#L740) · [第 67 条 · 政策表述与事项](条文补录1901.lean#L1609) · [第 68 条 · 县级以上职责](条文补录701.lean#L1691) · [第 69 条 · 义务](行为规范006.lean#L407) · [第 70 条 · 义务](行为规范006.lean#L411) · [第 71 条 · 义务](行为规范006.lean#L415) · [第 73 条 · 义务](行为规范006.lean#L419) · [第 74 条 · 义务](行为规范006.lean#L423) · [第 75 条 · 义务](行为规范006.lean#L427) · [第 77 条 · 分句条件义务](条文补录602.lean#L248) · [第 78 条 · 义务](行为规范006.lean#L431) · [第 79 条 · 义务](行为规范006.lean#L435) · [第 80 条 · 义务](行为规范006.lean#L439) · [第 81 条 · 县级以上职责](条文补录701.lean#L1704) · [第 82 条 · 义务](行为规范006.lean#L443) · [第 83 条 · 建立或设立事项](条文补录1601.lean#L753) · [第 85 条 · 刑事责任分支](条文补录1001.lean#L1443) · [第 87 条 · 罚款区间](条文补录002.lean#L685) · [第 88 条 · 罚款区间](数值规则.lean#L997) · [第 89 条 · 刑事责任分支](条文补录1001.lean#L1456) |
-| [江苏省工会劳动法律监督条例](原文/江苏省工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174a08a160174bf4111d71108) | 33 | [第 5 条 · 义务](行为规范006.lean#L450) · [第 8 条 · 条件许可行为](条文补录901.lean#L1494) · [第 9 条 · 分项义务](条文补录302.lean#L179) · [第 10 条 · 分项义务](条文补录302.lean#L199) · [第 12 条 · 义务](行为规范006.lean#L454) · [第 17 条 · 分句条件义务](条文补录602.lean#L261) · [第 20 条 · 工作日数余量](条文补录002.lean#L698) · [第 23 条 · 工作日数余量](条文补录002.lean#L712) · [第 24 条 · 阶段义务](条文补录501.lean#L665) · [第 25 条 · 义务](行为规范006.lean#L458) · [第 28 条 · 罚款区间](数值规则.lean#L1010) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L1469) |
-| [江苏省工资支付条例](原文/江苏省工资支付条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019eee46da3b019a) | 65 | [第 2 条 · 规定要求核对](条文补录1401.lean#L780) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L766) · [第 7 条 · 分项义务](条文补录302.lean#L219) · [第 13 条 · 义务](行为规范006.lean#L465) · [第 17 条 · 义务](行为规范006.lean#L469) · [第 18 条 · 义务](行为规范006.lean#L473) · [第 19 条 · 工作日数余量](条文补录002.lean#L726) · [第 20 条 · 数量上限](条文补录101.lean#L1521) · [第 26 条 · 任一情形](条文补录002.lean#L740) · [第 29 条 · 阶段义务](条文补录501.lean#L678) · [第 31 条 · 分句条件义务](条文补录602.lean#L274) · [第 36 条 · 期限余量](数值规则.lean#L1026) · [第 39 条 · 日数余量](条文补录002.lean#L756) · [第 40 条 · 条件义务](条文补录401.lean#L1783) · [第 43 条 · 义务](行为规范006.lean#L477) · [第 44 条 · 日数余量](条文补录002.lean#L770) · [第 45 条 · 并列两项任务](条文补录1101.lean#L1079) · [第 46 条 · 义务](行为规范006.lean#L481) · [第 48 条 · 及时办理](条文补录1201.lean#L1664) · [第 49 条 · 任一情形](条文补录002.lean#L784) · [第 52 条 · 分句条件义务](条文补录602.lean#L287) · [第 54 条 · 罚款区间](条文补录002.lean#L803) · [第 55 条 · 条件许可行为](条文补录901.lean#L1507) · [第 56 条 · 罚款区间](条文补录002.lean#L817) · [第 57 条 · 罚款区间](条文补录002.lean#L830) · [第 58 条 · 罚款区间](条文补录002.lean#L843) · [第 59 条 · 任一情形](条文补录002.lean#L856) · [第 64 条 · 条件义务](条文补录401.lean#L1796) |
-| [江苏省广告条例](原文/江苏省广告条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168abe434380a63) | 62 | [第 3 条 · 义务](行为规范006.lean#L488) · [第 4 条 · 职责分工事项](条文补录801.lean#L821) · [第 8 条 · 规定要求核对](条文补录1401.lean#L793) · [第 9 条 · 规定要求核对](条文补录1401.lean#L806) · [第 11 条 · 任一情形](条文补录002.lean#L873) · [第 16 条 · 规定要求核对](条文补录1401.lean#L819) · [第 18 条 · 分项义务](条文补录302.lean#L260) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L792) · [第 25 条 · 条件义务](条文补录401.lean#L1809) · [第 26 条 · 条件下的两项义务](条文补录602.lean#L313) · [第 28 条 · 义务](行为规范006.lean#L492) · [第 29 条 · 任一情形](条文补录002.lean#L894) · [第 30 条 · 条件禁止](条文补录401.lean#L1822) · [第 31 条 · 及时办理](条文补录1201.lean#L1677) · [第 32 条 · 义务](行为规范006.lean#L496) · [第 33 条 · 义务](行为规范006.lean#L500) · [第 34 条 · 主体许可行为](条文补录901.lean#L1533) · [第 35 条 · 主体许可行为](条文补录901.lean#L1546) · [第 37 条 · 义务](行为规范006.lean#L504) · [第 38 条 · 鼓励事项](条文补录1501.lean#L1874) · [第 40 条 · 条件义务](条文补录402.lean#L15) · [第 42 条 · 分项义务](条文补录302.lean#L281) · [第 43 条 · 分项义务](条文补录302.lean#L301) · [第 44 条 · 工作日数余量](条文补录002.lean#L915) · [第 46 条 · 工作日数余量](条文补录002.lean#L929) · [第 47 条 · 阶段义务](条文补录501.lean#L691) · [第 49 条 · 义务](行为规范006.lean#L508) · [第 50 条 · 建立或设立事项](条文补录1601.lean#L805) · [第 51 条 · 条件义务](条文补录402.lean#L28) · [第 56 条 · 罚款区间](数值规则.lean#L1039) · [第 57 条 · 罚款区间](条文补录002.lean#L944) · [第 58 条 · 罚款区间](条文补录002.lean#L957) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L1482) |
-| [江苏省广播电视管理条例](原文/江苏省广播电视管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161c5a59f3305d7) | 54 | [第 2 条 · 地域和事项](条文补录302.lean#L319) · [第 3 条 · 义务](行为规范006.lean#L515) · [第 4 条 · 直接负责事项](条文补录801.lean#L836) · [第 5 条 · 义务](行为规范006.lean#L519) · [第 6 条 · 义务](行为规范006.lean#L523) · [第 9 条 · 规定要求核对](条文补录1401.lean#L832) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L988) · [第 13 条 · 义务](行为规范006.lean#L527) · [第 14 条 · 依指定依据办理](条文补录1201.lean#L1690) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L704) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1703) · [第 18 条 · 条件义务](条文补录402.lean#L41) · [第 20 条 · 条件义务](条文补录402.lean#L54) · [第 21 条 · 义务](行为规范006.lean#L531) · [第 22 条 · 禁止](行为规范006.lean#L535) · [第 25 条 · 日数余量](条文补录002.lean#L970) · [第 26 条 · 义务](行为规范006.lean#L539) · [第 27 条 · 数量下限](条文补录101.lean#L1536) · [第 32 条 · 并列两项任务](条文补录1101.lean#L1092) · [第 33 条 · 立即办理](条文补录1201.lean#L1716) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L1729) · [第 37 条 · 直接负责事项](条文补录801.lean#L851) · [第 38 条 · 依指定依据办理](条文补录1201.lean#L1742) · [第 39 条 · 义务](行为规范006.lean#L543) · [第 40 条 · 义务](行为规范006.lean#L547) · [第 41 条 · 义务](行为规范006.lean#L551) · [第 42 条 · 法律行政法规转致](条文补录1001.lean#L1495) · [第 43 条 · 罚款区间](数值规则.lean#L1052) · [第 44 条 · 罚款区间](条文补录002.lean#L984) · [第 45 条 · 罚款区间](条文补录002.lean#L997) · [第 46 条 · 罚款区间](条文补录002.lean#L1010) · [第 47 条 · 罚款区间](条文补录002.lean#L1023) · [第 48 条 · 罚款区间](条文补录002.lean#L1036) · [第 49 条 · 罚款区间](条文补录002.lean#L1050) · [第 50 条 · 罚款区间](条文补录002.lean#L1066) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L1508) |
-| [江苏省建筑市场管理条例](原文/江苏省建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283556577552) | 55 | [第 3 条 · 县级以上职责](条文补录701.lean#L1717) · [第 5 条 · 职责分工事项](条文补录801.lean#L866) · [第 6 条 · 两项禁止](条文补录602.lean#L326) · [第 8 条 · 分句条件义务](条文补录602.lean#L339) · [第 12 条 · 分项禁止](条文补录302.lean#L335) · [第 13 条 · 任一情形](条文补录002.lean#L1079) · [第 14 条 · 任一情形](条文补录002.lean#L1097) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L1755) · [第 17 条 · 阶段义务](条文补录501.lean#L717) · [第 20 条 · 阶段义务](条文补录501.lean#L730) · [第 21 条 · 分项禁止](条文补录302.lean#L362) · [第 22 条 · 义务与禁止](条文补录602.lean#L352) · [第 24 条 · 分项禁止](条文补录302.lean#L386) · [第 25 条 · 阶段禁止](条文补录501.lean#L743) · [第 28 条 · 分句条件义务](条文补录602.lean#L365) · [第 30 条 · 义务](行为规范006.lean#L558) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L1001) · [第 38 条 · 义务](行为规范006.lean#L562) · [第 39 条 · 义务](行为规范006.lean#L566) · [第 40 条 · 义务](行为规范006.lean#L570) · [第 42 条 · 义务](行为规范006.lean#L574) · [第 44 条 · 禁止](行为规范006.lean#L578) · [第 45 条 · 义务](行为规范006.lean#L582) · [第 48 条 · 罚款区间](数值规则.lean#L1065) · [第 50 条 · 罚款区间](条文补录002.lean#L1116) · [第 52 条 · 罚款区间](条文补录002.lean#L1129) · [第 53 条 · 司法机关追究分支](条文补录1001.lean#L1521) · [第 54 条 · 条件许可行为](条文补录901.lean#L1559) |
-| [江苏省开发区条例](原文/江苏省开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161c5aad95e059e) | 44 | [第 2 条 · 地域和事项](条文补录302.lean#L406) · [第 4 条 · 职责分工事项](条文补录801.lean#L881) · [第 5 条 · 规划方案核对](条文补录1401.lean#L845) · [第 6 条 · 义务](行为规范001.lean#L1000) · [第 7 条 · 义务](行为规范001.lean#L1004) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L1888) · [第 11 条 · 义务](行为规范001.lean#L1008) · [第 12 条 · 条件义务](条文补录402.lean#L67) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L454) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L818) · [第 16 条 · 鼓励事项](条文补录1501.lean#L1902) · [第 18 条 · 条件下的两项义务](条文补录602.lean#L378) · [第 19 条 · 义务](行为规范001.lean#L1012) · [第 21 条 · 义务](行为规范001.lean#L1016) · [第 22 条 · 支持事项](条文补录1501.lean#L1916) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1623) · [第 26 条 · 义务](行为规范001.lean#L1020) · [第 27 条 · 义务](行为规范001.lean#L1024) · [第 29 条 · 义务](行为规范001.lean#L1028) · [第 30 条 · 义务](行为规范001.lean#L1032) · [第 31 条 · 义务](行为规范001.lean#L1036) · [第 32 条 · 支持事项](条文补录1501.lean#L1930) · [第 33 条 · 并列两项任务](条文补录1101.lean#L1105) · [第 35 条 · 义务](行为规范001.lean#L1040) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1637) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1944) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L831) · [第 40 条 · 禁止](行为规范001.lean#L1044) · [第 41 条 · 义务](行为规范001.lean#L1048) · [第 42 条 · 禁止](行为规范001.lean#L1052) |
-| [江苏省征兵工作条例](原文/江苏省征兵工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b71e80f844306) | 34 | [第 4 条 · 义务](行为规范006.lean#L589) · [第 7 条 · 义务](行为规范006.lean#L593) · [第 9 条 · 年满周岁](条文补录101.lean#L1547) · [第 11 条 · 阶段义务](条文补录501.lean#L756) · [第 14 条 · 数量下限](条文补录101.lean#L1559) · [第 15 条 · 阶段义务](条文补录501.lean#L769) · [第 19 条 · 比例下限](条文补录101.lean#L1572) · [第 23 条 · 义务](行为规范006.lean#L597) · [第 24 条 · 义务](行为规范006.lean#L601) · [第 25 条 · 义务与禁止](条文补录602.lean#L391) · [第 26 条 · 义务](行为规范006.lean#L605) · [第 27 条 · 法律法规转致](条文补录1001.lean#L1534) · [第 28 条 · 罚款区间](数值规则.lean#L1078) · [第 29 条 · 罚款区间](条文补录002.lean#L1142) · [第 30 条 · 罚款区间](条文补录002.lean#L1156) · [第 31 条 · 罚款区间](条文补录002.lean#L1172) · [第 34 条 · 施行日](条文补录002.lean#L1190) |
 | [江苏省循环经济促进条例](原文/江苏省循环经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc9c9c8cf4b99) | 61 | [第 4 条 · 县级以上职责](条文补录701.lean#L1730) · [第 6 条 · 义务](行为规范006.lean#L612) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L467) · [第 8 条 · 条件下的两项义务](条文补录602.lean#L404) · [第 10 条 · 义务](行为规范006.lean#L616) · [第 11 条 · 义务](行为规范006.lean#L620) · [第 13 条 · 义务](行为规范006.lean#L624) · [第 15 条 · 义务](行为规范006.lean#L628) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1014) · [第 18 条 · 义务](行为规范006.lean#L632) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L1651) · [第 20 条 · 鼓励事项](条文补录1501.lean#L1958) · [第 22 条 · 规划方案核对](条文补录1401.lean#L858) · [第 23 条 · 义务](行为规范006.lean#L636) · [第 24 条 · 义务](行为规范006.lean#L640) · [第 25 条 · 规定要求核对](条文补录1401.lean#L871) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1027) · [第 28 条 · 义务](行为规范006.lean#L644) · [第 29 条 · 义务](行为规范006.lean#L648) · [第 30 条 · 义务](行为规范006.lean#L652) · [第 31 条 · 鼓励事项](条文补录1502.lean#L12) · [第 32 条 · 并列两项任务](条文补录1101.lean#L1118) · [第 33 条 · 义务](行为规范006.lean#L656) · [第 34 条 · 义务](行为规范006.lean#L660) · [第 35 条 · 分句条件义务](条文补录602.lean#L417) · [第 37 条 · 义务](行为规范006.lean#L664) · [第 38 条 · 义务](行为规范006.lean#L668) · [第 39 条 · 义务](行为规范006.lean#L672) · [第 40 条 · 鼓励事项](条文补录1502.lean#L26) · [第 41 条 · 条件义务](条文补录402.lean#L80) · [第 42 条 · 鼓励事项](条文补录1502.lean#L40) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L844) · [第 44 条 · 鼓励事项](条文补录1502.lean#L54) · [第 45 条 · 义务](行为规范006.lean#L676) · [第 46 条 · 义务](行为规范006.lean#L680) · [第 47 条 · 义务](行为规范006.lean#L684) · [第 48 条 · 义务](行为规范006.lean#L688) · [第 49 条 · 义务](行为规范006.lean#L692) · [第 50 条 · 支持事项](条文补录1502.lean#L68) · [第 51 条 · 条件义务](条文补录402.lean#L93) · [第 52 条 · 义务](行为规范006.lean#L696) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1547) · [第 58 条 · 罚款区间](条文补录002.lean#L1203) · [第 59 条 · 罚款区间](条文补录002.lean#L1216) · [第 60 条 · 罚款区间](数值规则.lean#L1091) |
 | [江苏省志愿服务条例](原文/江苏省志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c501777f5a90f7026c) | 55 | [第 5 条 · 义务](行为规范001.lean#L1059) · [第 6 条 · 义务](行为规范001.lean#L1063) · [第 9 条 · 鼓励与支持事项](条文补录1502.lean#L82) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L1040) · [第 11 条 · 普遍禁止](条文补录701.lean#L1743) · [第 13 条 · 分项义务](条文补录302.lean#L423) · [第 14 条 · 主体许可行为](条文补录901.lean#L1572) · [第 15 条 · 分项义务](条文补录302.lean#L445) · [第 16 条 · 义务](行为规范001.lean#L1067) · [第 17 条 · 义务](行为规范001.lean#L1071) · [第 18 条 · 主体许可行为](条文补录901.lean#L1585) · [第 20 条 · 普遍禁止](条文补录701.lean#L1756) · [第 23 条 · 义务](行为规范001.lean#L1075) · [第 24 条 · 义务](行为规范001.lean#L1079) · [第 25 条 · 会同办理](条文补录1201.lean#L1768) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1053) · [第 27 条 · 及时办理](条文补录1201.lean#L1781) · [第 28 条 · 主体许可行为](条文补录901.lean#L1598) · [第 32 条 · 鼓励事项](条文补录1502.lean#L96) · [第 33 条 · 义务](行为规范001.lean#L1083) · [第 34 条 · 义务](行为规范001.lean#L1087) · [第 35 条 · 鼓励与支持事项](条文补录1502.lean#L110) · [第 36 条 · 主体许可行为](条文补录901.lean#L1611) · [第 37 条 · 阶段义务](条文补录501.lean#L782) · [第 39 条 · 主体许可行为](条文补录901.lean#L1624) · [第 40 条 · 鼓励事项](条文补录1502.lean#L124) · [第 41 条 · 鼓励事项](条文补录1502.lean#L138) · [第 42 条 · 分句条件义务](条文补录602.lean#L430) · [第 46 条 · 法律行政法规转致](条文补录1001.lean#L1560) · [第 51 条 · 义务](行为规范001.lean#L1091) · [第 54 条 · 许可条件与完整事项](条文补录2101.lean#L207) |
 | [江苏省惩治生产销售假冒伪劣商品行为条例](原文/江苏省惩治生产销售假冒伪劣商品行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccadd0e934bf1) | 34 | [第 2 条 · 地域和事项](条文补录302.lean#L470) · [第 3 条 · 义务](行为规范006.lean#L703) · [第 6 条 · 任一情形](条文补录002.lean#L1230) · [第 7 条 · 任一情形](条文补录002.lean#L1254) · [第 8 条 · 任一情形](条文补录002.lean#L1272) · [第 12 条 · 普遍禁止](条文补录701.lean#L1769) · [第 13 条 · 日数余量](条文补录002.lean#L1292) · [第 14 条 · 条件义务](条文补录402.lean#L106) · [第 15 条 · 期限余量](数值规则.lean#L1104) · [第 16 条 · 日数余量](条文补录002.lean#L1305) · [第 17 条 · 分句条件义务](条文补录602.lean#L443) · [第 18 条 · 义务](行为规范006.lean#L707) · [第 20 条 · 罚款区间](条文补录002.lean#L1318) · [第 21 条 · 罚款区间](条文补录002.lean#L1332) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L1573) · [第 32 条 · 条件许可行为](条文补录901.lean#L1637) |
@@ -3411,8 +7780,8 @@ example : driverAge 16 ∧ ¬ minorPassengerRule 16 1 := by
 | [江苏省收费公路管理条例](原文/江苏省收费公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3c9382e0a8e) | 59 | [第 2 条 · 地域和事项](条文补录302.lean#L522) · [第 3 条 · 义务](行为规范006.lean#L737) · [第 5 条 · 县级以上职责](条文补录701.lean#L1795) · [第 6 条 · 义务](行为规范006.lean#L741) · [第 7 条 · 条件义务](条文补录402.lean#L184) · [第 12 条 · 数量上限](条文补录101.lean#L1626) · [第 13 条 · 义务](行为规范006.lean#L745) · [第 14 条 · 条件义务](条文补录402.lean#L197) · [第 15 条 · 制定文件](条文补录1601.lean#L857) · [第 16 条 · 条件义务](条文补录402.lean#L210) · [第 18 条 · 书面方式](条文补录1202.lean#L26) · [第 21 条 · 义务](行为规范006.lean#L749) · [第 22 条 · 条件下的两项义务](条文补录602.lean#L521) · [第 26 条 · 两项禁止](条文补录602.lean#L534) · [第 28 条 · 分句条件义务](条文补录602.lean#L547) · [第 33 条 · 阶段义务](条文补录501.lean#L795) · [第 34 条 · 分句条件义务](条文补录602.lean#L560) · [第 36 条 · 义务](行为规范006.lean#L753) · [第 37 条 · 提前量](条文补录101.lean#L1637) · [第 38 条 · 条件义务](条文补录402.lean#L223) · [第 39 条 · 义务](行为规范006.lean#L757) · [第 40 条 · 条件许可行为](条文补录901.lean#L1663) · [第 41 条 · 职责分工事项](条文补录801.lean#L896) · [第 42 条 · 及时办理](条文补录1202.lean#L39) · [第 44 条 · 义务](行为规范006.lean#L761) · [第 45 条 · 义务](行为规范006.lean#L765) · [第 46 条 · 条件义务](条文补录402.lean#L236) · [第 47 条 · 并列五项任务](条文补录1101.lean#L1144) · [第 48 条 · 主体权利行使](条文补录901.lean#L1676) · [第 49 条 · 罚款区间](数值规则.lean#L1130) · [第 50 条 · 罚款区间](条文补录002.lean#L1599) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L1625) · [第 52 条 · 罚款区间](条文补录002.lean#L1612) · [第 53 条 · 罚款区间](条文补录002.lean#L1625) · [第 55 条 · 罚款区间](条文补录002.lean#L1638) · [第 58 条 · 数量上限](条文补录101.lean#L1649) |
 | [江苏省教育督导条例](原文/江苏省教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017efb6276b56e17) | 37 | [第 4 条 · 义务](行为规范006.lean#L772) · [第 5 条 · 鼓励与支持事项](条文补录1502.lean#L180) · [第 6 条 · 义务](行为规范006.lean#L776) · [第 7 条 · 分项义务](条文补录302.lean#L541) · [第 8 条 · 分项义务](条文补录302.lean#L561) · [第 10 条 · 义务](行为规范006.lean#L780) · [第 11 条 · 全部条件](条文补录002.lean#L1651) · [第 12 条 · 列举情形之一](条文补录302.lean#L581) · [第 15 条 · 义务](行为规范006.lean#L784) · [第 19 条 · 义务](行为规范006.lean#L788) · [第 22 条 · 依指定依据办理](条文补录1202.lean#L52) · [第 23 条 · 期限余量](数值规则.lean#L1143) · [第 25 条 · 义务](行为规范006.lean#L792) · [第 26 条 · 数量下限](条文补录101.lean#L1664) · [第 27 条 · 义务](行为规范006.lean#L796) · [第 28 条 · 分句条件义务](条文补录602.lean#L573) · [第 29 条 · 义务](行为规范006.lean#L800) · [第 32 条 · 列举情形之一](条文补录302.lean#L603) · [第 33 条 · 任一情形](条文补录002.lean#L1670) · [第 34 条 · 并列义务](条文补录402.lean#L249) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L1638) |
 | [江苏省数字经济促进条例](原文/江苏省数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c23eb232052) | 85 | [第 2 条 · 地域和事项](条文补录302.lean#L627) · [第 4 条 · 义务](行为规范002.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L911) · [第 6 条 · 义务](行为规范002.lean#L16) · [第 7 条 · 鼓励与支持事项](条文补录1502.lean#L194) · [第 8 条 · 义务](行为规范002.lean#L20) · [第 10 条 · 义务](行为规范002.lean#L24) · [第 11 条 · 义务](行为规范002.lean#L28) · [第 12 条 · 县级以上职责](条文补录701.lean#L1808) · [第 15 条 · 义务](行为规范002.lean#L32) · [第 16 条 · 义务](行为规范002.lean#L36) · [第 18 条 · 义务](行为规范002.lean#L40) · [第 20 条 · 义务](行为规范002.lean#L44) · [第 21 条 · 义务](行为规范002.lean#L48) · [第 22 条 · 政策表述与资格](条文补录1901.lean#L1721) · [第 23 条 · 义务](行为规范002.lean#L52) · [第 24 条 · 义务](行为规范002.lean#L56) · [第 25 条 · 义务](行为规范002.lean#L60) · [第 26 条 · 条件义务](条文补录402.lean#L262) · [第 27 条 · 义务](行为规范002.lean#L64) · [第 29 条 · 县级以上职责](条文补录701.lean#L1821) · [第 31 条 · 并列三项任务](条文补录1101.lean#L1157) · [第 32 条 · 义务](行为规范002.lean#L68) · [第 33 条 · 县级以上职责](条文补录702.lean#L14) · [第 34 条 · 义务](行为规范002.lean#L72) · [第 35 条 · 鼓励事项](条文补录1502.lean#L208) · [第 36 条 · 义务](行为规范002.lean#L76) · [第 37 条 · 义务](行为规范002.lean#L80) · [第 38 条 · 义务](行为规范002.lean#L84) · [第 39 条 · 并列四项任务](条文补录1101.lean#L1170) · [第 40 条 · 义务](行为规范002.lean#L88) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1735) · [第 42 条 · 义务](行为规范002.lean#L92) · [第 43 条 · 义务](行为规范002.lean#L96) · [第 44 条 · 义务](行为规范002.lean#L100) · [第 45 条 · 义务](行为规范002.lean#L104) · [第 46 条 · 义务](行为规范002.lean#L108) · [第 47 条 · 义务](行为规范002.lean#L112) · [第 49 条 · 义务](行为规范002.lean#L116) · [第 50 条 · 义务](行为规范002.lean#L120) · [第 51 条 · 义务](行为规范002.lean#L124) · [第 52 条 · 义务](行为规范002.lean#L128) · [第 53 条 · 并列六项任务](条文补录1101.lean#L1183) · [第 54 条 · 义务](行为规范002.lean#L132) · [第 55 条 · 县级以上职责](条文补录702.lean#L27) · [第 56 条 · 义务](行为规范002.lean#L136) · [第 57 条 · 义务](行为规范002.lean#L140) · [第 58 条 · 义务](行为规范002.lean#L144) · [第 59 条 · 义务](行为规范002.lean#L148) · [第 60 条 · 义务](行为规范002.lean#L152) · [第 61 条 · 义务](行为规范002.lean#L156) · [第 62 条 · 义务](行为规范002.lean#L160) · [第 65 条 · 直接禁止行为](条文补录1301.lean#L1118) · [第 66 条 · 并列三项任务](条文补录1101.lean#L1196) · [第 67 条 · 政策表述与事项](条文补录1901.lean#L1749) · [第 68 条 · 政策表述与事项](条文补录1901.lean#L1763) · [第 69 条 · 义务](行为规范002.lean#L164) · [第 70 条 · 县级以上职责](条文补录702.lean#L40) · [第 71 条 · 义务](行为规范002.lean#L168) · [第 72 条 · 政策表述与事项](条文补录1901.lean#L1777) · [第 73 条 · 义务](行为规范002.lean#L172) · [第 75 条 · 义务](行为规范002.lean#L176) · [第 76 条 · 义务](行为规范002.lean#L180) · [第 77 条 · 义务](行为规范002.lean#L184) · [第 78 条 · 义务](行为规范002.lean#L188) · [第 79 条 · 义务](行为规范002.lean#L192) · [第 80 条 · 义务](行为规范002.lean#L196) · [第 81 条 · 义务](行为规范002.lean#L200) |
-| [江苏省数据条例](原文/江苏省数据条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195415f3e4813cb) | 79 | [第 2 条 · 地域和事项](条文补录302.lean#L644) · [第 5 条 · 义务](行为规范006.lean#L807) · [第 6 条 · 直接负责事项](条文补录801.lean#L926) · [第 13 条 · 阶段义务](条文补录501.lean#L808) · [第 15 条 · 条件义务](条文补录402.lean#L275) · [第 19 条 · 条件禁止](条文补录402.lean#L288) · [第 21 条 · 分句条件义务](条文补录602.lean#L586) · [第 22 条 · 制定文件](条文补录1601.lean#L870) · [第 25 条 · 义务](行为规范006.lean#L811) · [第 26 条 · 县级以上职责](条文补录702.lean#L53) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1791) · [第 28 条 · 义务](行为规范006.lean#L815) · [第 29 条 · 义务](行为规范006.lean#L819) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1805) · [第 31 条 · 职责分工事项](条文补录801.lean#L941) · [第 32 条 · 会同办理](条文补录1202.lean#L65) · [第 35 条 · 会同办理](条文补录1202.lean#L78) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1819) · [第 38 条 · 任一情形](条文补录002.lean#L1691) · [第 40 条 · 鼓励事项](条文补录1502.lean#L222) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1833) · [第 44 条 · 并列三项任务](条文补录1101.lean#L1209) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L1847) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1861) · [第 49 条 · 鼓励事项](条文补录1502.lean#L236) · [第 51 条 · 许可条件与方式](条文补录2101.lean#L220) · [第 52 条 · 政策表述与事项](条文补录1901.lean#L1875) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L1889) · [第 54 条 · 并列四项任务](条文补录1101.lean#L1222) · [第 55 条 · 各级职责](条文补录702.lean#L66) · [第 56 条 · 并列两项任务](条文补录1101.lean#L1235) · [第 57 条 · 县级以上职责](条文补录702.lean#L79) · [第 58 条 · 各级职责](条文补录702.lean#L92) · [第 59 条 · 政策表述与事项](条文补录1901.lean#L1903) · [第 60 条 · 各级职责](条文补录702.lean#L105) · [第 62 条 · 依指定依据办理](条文补录1202.lean#L91) · [第 63 条 · 依明示要求办理](条文补录1801.lean#L480) · [第 65 条 · 支持事项](条文补录1502.lean#L250) · [第 66 条 · 并列六项任务](条文补录1101.lean#L1248) · [第 67 条 · 义务](行为规范006.lean#L823) · [第 68 条 · 支持事项](条文补录1502.lean#L264) · [第 69 条 · 县级以上职责](条文补录702.lean#L118) · [第 70 条 · 健全或完善事项](条文补录1601.lean#L883) · [第 71 条 · 义务](行为规范006.lean#L827) · [第 72 条 · 县级以上职责](条文补录702.lean#L131) · [第 73 条 · 义务](行为规范006.lean#L831) · [第 75 条 · 法律法规转致](条文补录1001.lean#L1651) · [第 78 条 · 刑事责任分支](条文补录1001.lean#L1664) · [第 79 条 · 施行日](条文补录002.lean#L1707) |
-| [江苏省文物保护条例](原文/江苏省文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a520b7f9e1c09) | 42 | [第 2 条 · 地域和事项](条文补录302.lean#L660) · [第 3 条 · 职责分工事项](条文补录801.lean#L956) · [第 4 条 · 鼓励事项](条文补录1502.lean#L278) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L493) · [第 8 条 · 义务](行为规范006.lean#L838) · [第 10 条 · 条件义务](条文补录402.lean#L301) · [第 13 条 · 日数余量](条文补录002.lean#L1720) · [第 14 条 · 条件义务](条文补录402.lean#L314) · [第 20 条 · 日数余量](条文补录002.lean#L1733) · [第 21 条 · 日数余量](条文补录002.lean#L1748) · [第 24 条 · 日数余量](条文补录002.lean#L1762) · [第 26 条 · 日数余量](条文补录002.lean#L1776) · [第 28 条 · 主体许可行为](条文补录901.lean#L1689) · [第 32 条 · 依指定依据办理](条文补录1202.lean#L104) · [第 34 条 · 义务](行为规范006.lean#L842) · [第 35 条 · 义务](行为规范006.lean#L846) · [第 38 条 · 法律行政法规转致](条文补录1001.lean#L1677) · [第 39 条 · 罚款区间](条文补录002.lean#L1789) · [第 40 条 · 罚款区间](数值规则.lean#L1165) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L1690) |
+| [江苏省数据条例](原文/江苏省数据条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195415f3e4813cb) | 79 | [第 2 条 · 地域和事项](条文补录302.lean#L644) · [第 5 条 · 义务](行为规范006.lean#L807) · [第 6 条 · 直接负责事项](条文补录801.lean#L926) · [第 13 条 · 阶段义务](条文补录501.lean#L808) · [第 15 条 · 条件义务](条文补录402.lean#L275) · [第 19 条 · 条件禁止](条文补录402.lean#L288) · [第 20 条 · 制定编制主体](条文补录2201.lean#L220) · [第 21 条 · 分句条件义务](条文补录602.lean#L586) · [第 22 条 · 制定文件](条文补录1601.lean#L870) · [第 25 条 · 义务](行为规范006.lean#L811) · [第 26 条 · 县级以上职责](条文补录702.lean#L53) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1791) · [第 28 条 · 义务](行为规范006.lean#L815) · [第 29 条 · 义务](行为规范006.lean#L819) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1805) · [第 31 条 · 职责分工事项](条文补录801.lean#L941) · [第 32 条 · 会同办理](条文补录1202.lean#L65) · [第 35 条 · 会同办理](条文补录1202.lean#L78) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1819) · [第 38 条 · 任一情形](条文补录002.lean#L1691) · [第 40 条 · 鼓励事项](条文补录1502.lean#L222) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1833) · [第 44 条 · 并列三项任务](条文补录1101.lean#L1209) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L1847) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1861) · [第 49 条 · 鼓励事项](条文补录1502.lean#L236) · [第 51 条 · 许可条件与方式](条文补录2101.lean#L220) · [第 52 条 · 政策表述与事项](条文补录1901.lean#L1875) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L1889) · [第 54 条 · 并列四项任务](条文补录1101.lean#L1222) · [第 55 条 · 各级职责](条文补录702.lean#L66) · [第 56 条 · 并列两项任务](条文补录1101.lean#L1235) · [第 57 条 · 县级以上职责](条文补录702.lean#L79) · [第 58 条 · 各级职责](条文补录702.lean#L92) · [第 59 条 · 政策表述与事项](条文补录1901.lean#L1903) · [第 60 条 · 各级职责](条文补录702.lean#L105) · [第 62 条 · 依指定依据办理](条文补录1202.lean#L91) · [第 63 条 · 依明示要求办理](条文补录1801.lean#L480) · [第 65 条 · 支持事项](条文补录1502.lean#L250) · [第 66 条 · 并列六项任务](条文补录1101.lean#L1248) · [第 67 条 · 义务](行为规范006.lean#L823) · [第 68 条 · 支持事项](条文补录1502.lean#L264) · [第 69 条 · 县级以上职责](条文补录702.lean#L118) · [第 70 条 · 健全或完善事项](条文补录1601.lean#L883) · [第 71 条 · 义务](行为规范006.lean#L827) · [第 72 条 · 县级以上职责](条文补录702.lean#L131) · [第 73 条 · 义务](行为规范006.lean#L831) · [第 75 条 · 法律法规转致](条文补录1001.lean#L1651) · [第 78 条 · 刑事责任分支](条文补录1001.lean#L1664) · [第 79 条 · 施行日](条文补录002.lean#L1707) |
+| [江苏省文物保护条例](原文/江苏省文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a520b7f9e1c09) | 42 | [第 2 条 · 地域和事项](条文补录302.lean#L660) · [第 3 条 · 职责分工事项](条文补录801.lean#L956) · [第 4 条 · 鼓励事项](条文补录1502.lean#L278) · [第 6 条 · 组织实施主体](条文补录2201.lean#L233) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L493) · [第 8 条 · 义务](行为规范006.lean#L838) · [第 10 条 · 条件义务](条文补录402.lean#L301) · [第 13 条 · 日数余量](条文补录002.lean#L1720) · [第 14 条 · 条件义务](条文补录402.lean#L314) · [第 20 条 · 日数余量](条文补录002.lean#L1733) · [第 21 条 · 日数余量](条文补录002.lean#L1748) · [第 24 条 · 日数余量](条文补录002.lean#L1762) · [第 26 条 · 日数余量](条文补录002.lean#L1776) · [第 28 条 · 主体许可行为](条文补录901.lean#L1689) · [第 32 条 · 依指定依据办理](条文补录1202.lean#L104) · [第 34 条 · 义务](行为规范006.lean#L842) · [第 35 条 · 义务](行为规范006.lean#L846) · [第 38 条 · 法律行政法规转致](条文补录1001.lean#L1677) · [第 39 条 · 罚款区间](条文补录002.lean#L1789) · [第 40 条 · 罚款区间](数值规则.lean#L1165) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L1690) |
 | [江苏省旅游条例](原文/江苏省旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c5093105dd) | 76 | [第 2 条 · 地域和事项](条文补录302.lean#L676) · [第 4 条 · 义务](行为规范006.lean#L853) · [第 5 条 · 县级以上职责](条文补录702.lean#L144) · [第 6 条 · 加强工作](条文补录1701.lean#L519) · [第 7 条 · 义务](行为规范006.lean#L857) · [第 8 条 · 义务](行为规范006.lean#L861) · [第 9 条 · 规划方案核对](条文补录1401.lean#L910) · [第 11 条 · 规划方案核对](条文补录1401.lean#L923) · [第 12 条 · 条件义务](条文补录402.lean#L327) · [第 13 条 · 并列原则核对](条文补录1401.lean#L936) · [第 14 条 · 义务](行为规范006.lean#L865) · [第 15 条 · 义务](行为规范006.lean#L869) · [第 16 条 · 义务](行为规范006.lean#L873) · [第 17 条 · 义务](行为规范006.lean#L877) · [第 18 条 · 义务](行为规范006.lean#L881) · [第 19 条 · 义务](行为规范006.lean#L885) · [第 20 条 · 义务](行为规范006.lean#L889) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L896) · [第 22 条 · 义务](行为规范006.lean#L893) · [第 23 条 · 义务](行为规范006.lean#L897) · [第 24 条 · 义务](行为规范006.lean#L901) · [第 25 条 · 义务](行为规范006.lean#L905) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L1917) · [第 27 条 · 义务](行为规范006.lean#L909) · [第 30 条 · 义务](行为规范006.lean#L913) · [第 31 条 · 义务](行为规范006.lean#L917) · [第 32 条 · 义务](行为规范006.lean#L921) · [第 33 条 · 义务](行为规范006.lean#L925) · [第 34 条 · 义务](行为规范006.lean#L929) · [第 35 条 · 义务](行为规范006.lean#L933) · [第 36 条 · 义务](行为规范006.lean#L937) · [第 37 条 · 许可条件与方式](条文补录2101.lean#L233) · [第 40 条 · 分项义务](条文补录302.lean#L692) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L1131) · [第 43 条 · 条件义务](条文补录402.lean#L340) · [第 45 条 · 阶段义务](条文补录501.lean#L821) · [第 46 条 · 条件义务](条文补录402.lean#L353) · [第 47 条 · 条件义务](条文补录402.lean#L366) · [第 48 条 · 条件义务](条文补录402.lean#L379) · [第 50 条 · 分项义务](条文补录302.lean#L714) · [第 51 条 · 义务](行为规范006.lean#L941) · [第 53 条 · 义务](行为规范006.lean#L945) · [第 54 条 · 义务](行为规范006.lean#L949) · [第 55 条 · 禁止行为](条文补录002.lean#L1802) · [第 56 条 · 义务](行为规范006.lean#L953) · [第 58 条 · 义务](行为规范006.lean#L957) · [第 59 条 · 分句条件义务](条文补录602.lean#L599) · [第 60 条 · 义务](行为规范006.lean#L961) · [第 61 条 · 规定要求核对](条文补录1401.lean#L949) · [第 62 条 · 义务](行为规范006.lean#L965) · [第 63 条 · 义务](行为规范006.lean#L969) · [第 64 条 · 县级以上职责](条文补录702.lean#L157) · [第 66 条 · 义务](行为规范006.lean#L973) · [第 67 条 · 义务](行为规范006.lean#L977) · [第 68 条 · 工作日数余量](条文补录002.lean#L1822) · [第 70 条 · 罚款区间](数值规则.lean#L1178) · [第 71 条 · 罚款区间](条文补录002.lean#L1837) · [第 72 条 · 罚款区间](条文补录002.lean#L1850) · [第 73 条 · 罚款区间](条文补录002.lean#L1865) · [第 74 条 · 刑事责任分支](条文补录1001.lean#L1703) |
 | [江苏省无线电管理条例](原文/江苏省无线电管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee3570bd5a4c) | 44 | [第 4 条 · 义务](行为规范006.lean#L984) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1261) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L506) · [第 12 条 · 两项禁止](条文补录602.lean#L612) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L1931) · [第 14 条 · 规定要求核对](条文补录1401.lean#L962) · [第 15 条 · 并列三项任务](条文补录1101.lean#L1274) · [第 16 条 · 条件义务](条文补录402.lean#L392) · [第 18 条 · 普遍禁止](条文补录702.lean#L170) · [第 19 条 · 禁止](行为规范006.lean#L988) · [第 20 条 · 分句条件义务](条文补录602.lean#L625) · [第 21 条 · 清单职责适用](条文补录2001.lean#L125) · [第 27 条 · 并列四项任务](条文补录1101.lean#L1287) · [第 29 条 · 义务](行为规范006.lean#L992) · [第 31 条 · 加强工作](条文补录1701.lean#L532) · [第 32 条 · 义务](行为规范006.lean#L996) · [第 34 条 · 加强工作](条文补录1701.lean#L545) · [第 37 条 · 法律法规转致](条文补录1001.lean#L1716) · [第 38 条 · 罚款区间](数值规则.lean#L1191) · [第 39 条 · 罚款区间](条文补录002.lean#L1878) · [第 40 条 · 罚款区间](条文补录002.lean#L1891) · [第 41 条 · 罚款区间](条文补录002.lean#L1904) · [第 42 条 · 主体许可行为](条文补录901.lean#L1702) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L1729) · [第 44 条 · 施行日](条文补录002.lean#L1917) |
 | [江苏省未成年人保护条例](原文/江苏省未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c69c04076a) | 61 | [第 2 条 · 未满周岁](条文补录101.lean#L1676) · [第 4 条 · 义务](行为规范006.lean#L1003) · [第 5 条 · 乡镇和街道职责](条文补录702.lean#L183) · [第 12 条 · 条件义务](条文补录402.lean#L405) · [第 13 条 · 禁止行为](条文补录002.lean#L1930) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1144) · [第 17 条 · 义务](行为规范006.lean#L1007) · [第 18 条 · 规定要求核对](条文补录1401.lean#L975) · [第 19 条 · 义务](行为规范006.lean#L1011) · [第 20 条 · 义务](行为规范006.lean#L1015) · [第 21 条 · 义务](行为规范006.lean#L1019) · [第 22 条 · 义务](行为规范006.lean#L1023) · [第 23 条 · 义务](行为规范006.lean#L1027) · [第 24 条 · 如实提供](条文补录1202.lean#L117) · [第 25 条 · 分项义务](条文补录302.lean#L735) · [第 27 条 · 县级以上职责](条文补录702.lean#L196) · [第 28 条 · 义务](行为规范006.lean#L1031) · [第 29 条 · 义务](行为规范006.lean#L1035) · [第 30 条 · 义务](行为规范006.lean#L1039) · [第 31 条 · 条件义务](条文补录402.lean#L418) · [第 32 条 · 并列义务](条文补录402.lean#L431) · [第 33 条 · 义务](行为规范006.lean#L1043) · [第 34 条 · 加强工作](条文补录1701.lean#L558) · [第 35 条 · 义务](行为规范006.lean#L1047) · [第 38 条 · 鼓励事项](条文补录1502.lean#L292) · [第 39 条 · 周期办理](条文补录1202.lean#L130) · [第 40 条 · 条件义务](条文补录402.lean#L444) · [第 41 条 · 两项禁止](条文补录602.lean#L638) · [第 42 条 · 阶段义务](条文补录501.lean#L834) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L1945) · [第 45 条 · 条件权利行使](条文补录901.lean#L1715) · [第 48 条 · 义务](行为规范006.lean#L1051) · [第 49 条 · 义务与禁止](条文补录602.lean#L651) · [第 50 条 · 及时办理](条文补录1202.lean#L143) · [第 51 条 · 条件义务](条文补录402.lean#L457) · [第 52 条 · 义务](行为规范006.lean#L1055) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L1742) · [第 57 条 · 罚款区间](数值规则.lean#L1204) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L1755) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L1768) |
@@ -3420,44 +7789,44 @@ example : driverAge 16 ∧ ¬ minorPassengerRule 16 1 := by
 | [江苏省机动车维修管理条例](原文/江苏省机动车维修管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb366aee5314) | 36 | [第 3 条 · 直接负责事项](条文补录801.lean#L971) · [第 4 条 · 并列原则核对](条文补录1401.lean#L988) · [第 5 条 · 条件义务](条文补录402.lean#L535) · [第 6 条 · 条件下的两项义务](条文补录602.lean#L690) · [第 7 条 · 期限余量](数值规则.lean#L1232) · [第 8 条 · 条件义务](条文补录402.lean#L548) · [第 9 条 · 义务](行为规范006.lean#L1105) · [第 10 条 · 义务](行为规范006.lean#L1109) · [第 12 条 · 普遍禁止](条文补录702.lean#L209) · [第 13 条 · 条件许可行为](条文补录901.lean#L1741) · [第 15 条 · 分句条件义务](条文补录602.lean#L703) · [第 17 条 · 及时办理](条文补录1202.lean#L195) · [第 18 条 · 义务](行为规范006.lean#L1113) · [第 19 条 · 条件义务](条文补录402.lean#L561) · [第 20 条 · 阶段义务](条文补录501.lean#L847) · [第 21 条 · 义务](行为规范006.lean#L1117) · [第 22 条 · 义务](行为规范006.lean#L1121) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L909) · [第 25 条 · 主体许可行为](条文补录901.lean#L1754) · [第 26 条 · 义务](行为规范006.lean#L1125) · [第 27 条 · 义务](行为规范006.lean#L1129) · [第 30 条 · 罚款区间](条文补录002.lean#L2030) · [第 33 条 · 罚款区间](条文补录002.lean#L2043) · [第 35 条 · 罚款区间](条文补录002.lean#L2056) |
 | [江苏省村民委员会选举办法](原文/江苏省村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee475d17029b) | 52 | [第 3 条 · 普遍禁止](条文补录702.lean#L222) · [第 4 条 · 数量上限](条文补录101.lean#L1687) · [第 6 条 · 职责分工事项](条文补录801.lean#L986) · [第 7 条 · 清单职责适用](条文补录2001.lean#L139) · [第 9 条 · 义务](行为规范007.lean#L12) · [第 10 条 · 分项义务](条文补录302.lean#L800) · [第 11 条 · 清单义务适用](条文补录2001.lean#L153) · [第 12 条 · 年满周岁](条文补录101.lean#L1700) · [第 13 条 · 条件禁止](条文补录402.lean#L574) · [第 14 条 · 日数余量](条文补录002.lean#L2069) · [第 15 条 · 条件义务](条文补录402.lean#L587) · [第 16 条 · 过半数](条文补录101.lean#L1712) · [第 17 条 · 分句条件禁止](条文补录602.lean#L716) · [第 18 条 · 日数余量](条文补录002.lean#L2083) · [第 19 条 · 分句条件义务](条文补录602.lean#L729) · [第 20 条 · 义务](行为规范007.lean#L16) · [第 25 条 · 数量上限](条文补录101.lean#L1726) · [第 28 条 · 列举情形之一](条文补录302.lean#L827) · [第 29 条 · 任一情形](条文补录002.lean#L2096) · [第 31 条 · 日数余量](条文补录002.lean#L2118) · [第 32 条 · 条件义务](条文补录402.lean#L600) · [第 35 条 · 日数余量](条文补录002.lean#L2133) · [第 36 条 · 任一情形](条文补录002.lean#L2147) · [第 37 条 · 义务](行为规范007.lean#L20) · [第 40 条 · 期限余量](数值规则.lean#L1245) · [第 41 条 · 列举情形之一](条文补录302.lean#L848) · [第 42 条 · 过半数](条文补录101.lean#L1738) · [第 43 条 · 条件义务](条文补录402.lean#L613) · [第 46 条 · 义务](行为规范007.lean#L24) · [第 47 条 · 义务](行为规范007.lean#L28) · [第 49 条 · 任一情形](条文补录002.lean#L2166) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1781) |
 | [江苏省林业有害生物防治条例](原文/江苏省林业有害生物防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192b2f2fcc90746) | 69 | [第 4 条 · 义务](行为规范007.lean#L35) · [第 8 条 · 义务](行为规范007.lean#L39) · [第 9 条 · 义务](行为规范007.lean#L43) · [第 10 条 · 普遍禁止](条文补录702.lean#L235) · [第 12 条 · 义务](行为规范007.lean#L47) · [第 13 条 · 义务](行为规范007.lean#L51) · [第 14 条 · 义务](行为规范007.lean#L55) · [第 15 条 · 义务](行为规范007.lean#L59) · [第 16 条 · 义务](行为规范007.lean#L63) · [第 17 条 · 义务](行为规范007.lean#L67) · [第 19 条 · 义务](行为规范007.lean#L71) · [第 20 条 · 义务](行为规范007.lean#L75) · [第 22 条 · 义务](行为规范007.lean#L79) · [第 23 条 · 条件义务](条文补录402.lean#L626) · [第 26 条 · 条件义务](条文补录402.lean#L639) · [第 30 条 · 条件义务](条文补录402.lean#L652) · [第 34 条 · 义务](行为规范007.lean#L83) · [第 37 条 · 分项义务](条文补录302.lean#L868) · [第 39 条 · 条件义务](条文补录402.lean#L665) · [第 40 条 · 分句条件义务](条文补录602.lean#L742) · [第 43 条 · 义务](行为规范007.lean#L87) · [第 46 条 · 义务](行为规范007.lean#L91) · [第 47 条 · 义务](行为规范007.lean#L95) · [第 51 条 · 义务](行为规范007.lean#L99) · [第 53 条 · 主体许可行为](条文补录901.lean#L1767) · [第 55 条 · 条件义务](条文补录402.lean#L678) · [第 56 条 · 禁止](行为规范007.lean#L103) · [第 58 条 · 法律行政法规转致](条文补录1001.lean#L1794) · [第 59 条 · 罚款区间](条文补录002.lean#L2182) · [第 60 条 · 任一情形](条文补录002.lean#L2195) · [第 61 条 · 罚款区间](条文补录002.lean#L2211) · [第 62 条 · 罚款区间](数值规则.lean#L1258) · [第 63 条 · 罚款区间](条文补录002.lean#L2224) · [第 64 条 · 罚款区间](条文补录002.lean#L2237) · [第 65 条 · 罚款区间](条文补录002.lean#L2250) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L1807) · [第 69 条 · 施行日](条文补录002.lean#L2263) |
-| [江苏省核事故预防和应急管理条例](原文/江苏省核事故预防和应急管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e5012a2409) | 40 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1001) · [第 4 条 · 义务](行为规范002.lean#L207) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L1170) · [第 10 条 · 义务](行为规范002.lean#L211) · [第 11 条 · 依指定依据办理](条文补录1202.lean#L208) · [第 12 条 · 义务](行为规范002.lean#L215) · [第 13 条 · 义务](行为规范002.lean#L219) · [第 14 条 · 义务](行为规范002.lean#L223) · [第 16 条 · 义务](行为规范002.lean#L227) · [第 17 条 · 义务](行为规范002.lean#L231) · [第 21 条 · 义务](行为规范002.lean#L235) · [第 24 条 · 制定文件](条文补录1601.lean#L922) · [第 25 条 · 义务](行为规范002.lean#L239) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L259) · [第 35 条 · 阶段义务](条文补录501.lean#L860) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L1820) |
+| [江苏省核事故预防和应急管理条例](原文/江苏省核事故预防和应急管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e5012a2409) | 40 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1001) · [第 4 条 · 义务](行为规范002.lean#L207) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L1170) · [第 8 条 · 办理管理主体](条文补录2201.lean#L246) · [第 10 条 · 义务](行为规范002.lean#L211) · [第 11 条 · 依指定依据办理](条文补录1202.lean#L208) · [第 12 条 · 义务](行为规范002.lean#L215) · [第 13 条 · 义务](行为规范002.lean#L219) · [第 14 条 · 义务](行为规范002.lean#L223) · [第 16 条 · 义务](行为规范002.lean#L227) · [第 17 条 · 义务](行为规范002.lean#L231) · [第 21 条 · 义务](行为规范002.lean#L235) · [第 24 条 · 制定文件](条文补录1601.lean#L922) · [第 25 条 · 义务](行为规范002.lean#L239) · [第 26 条 · 办理管理主体](条文补录2201.lean#L259) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L259) · [第 35 条 · 阶段义务](条文补录501.lean#L860) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L1820) |
 | [江苏省档案管理条例](原文/江苏省档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c709b03b6d) | 32 | [第 2 条 · 地域和事项](条文补录302.lean#L892) · [第 4 条 · 加强工作](条文补录1701.lean#L571) · [第 6 条 · 分项义务](条文补录302.lean#L909) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L519) · [第 8 条 · 义务](行为规范002.lean#L246) · [第 11 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L935) · [第 23 条 · 周期办理](条文补录1202.lean#L221) · [第 26 条 · 清单许可适用](条文补录2001.lean#L167) · [第 27 条 · 依指定依据办理](条文补录1202.lean#L234) |
 | [江苏省检验检测条例](原文/江苏省检验检测条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a51ed98ec0c08) | 55 | [第 4 条 · 规定要求核对](条文补录1401.lean#L1014) · [第 5 条 · 加强工作](条文补录1701.lean#L584) · [第 7 条 · 义务](行为规范007.lean#L110) · [第 9 条 · 义务](行为规范007.lean#L114) · [第 10 条 · 义务](行为规范007.lean#L118) · [第 11 条 · 条件下的两项义务](条文补录602.lean#L755) · [第 12 条 · 分句条件义务](条文补录602.lean#L768) · [第 13 条 · 条件义务](条文补录402.lean#L691) · [第 14 条 · 义务](行为规范007.lean#L122) · [第 15 条 · 数量下限](条文补录101.lean#L1753) · [第 17 条 · 义务](行为规范007.lean#L126) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L1183) · [第 23 条 · 义务](行为规范007.lean#L130) · [第 24 条 · 禁止行为](条文补录002.lean#L2276) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1196) · [第 26 条 · 立即办理](条文补录1202.lean#L247) · [第 27 条 · 条件义务](条文补录402.lean#L704) · [第 29 条 · 会同办理](条文补录1202.lean#L260) · [第 30 条 · 义务](行为规范007.lean#L134) · [第 31 条 · 义务](行为规范007.lean#L138) · [第 33 条 · 义务](行为规范007.lean#L142) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L272) · [第 35 条 · 条件下的两项义务](条文补录602.lean#L781) · [第 36 条 · 义务](行为规范007.lean#L146) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L13) · [第 39 条 · 政策表述与事项](条文补录1902.lean#L27) · [第 40 条 · 鼓励事项](条文补录1502.lean#L334) · [第 41 条 · 义务](行为规范007.lean#L150) · [第 42 条 · 支持事项](条文补录1502.lean#L348) · [第 43 条 · 县级以上职责](条文补录702.lean#L248) · [第 46 条 · 罚款区间](数值规则.lean#L1271) · [第 47 条 · 罚款区间](条文补录002.lean#L2292) · [第 48 条 · 罚款区间](条文补录002.lean#L2305) · [第 49 条 · 罚款区间](条文补录002.lean#L2319) · [第 50 条 · 罚款区间](条文补录002.lean#L2332) · [第 51 条 · 罚款区间](条文补录002.lean#L2348) · [第 52 条 · 任一情形](条文补录002.lean#L2361) · [第 53 条 · 罚款区间](条文补录002.lean#L2377) · [第 54 条 · 刑事责任分支](条文补录1002.lean#L13) · [第 55 条 · 施行日](条文补录002.lean#L2390) |
 | [江苏省残疾人保障条例](原文/江苏省残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967b81693c48bb) | 67 | [第 2 条 · 直接禁止行为](条文补录1301.lean#L1209) · [第 3 条 · 义务](行为规范007.lean#L157) · [第 4 条 · 县级以上职责](条文补录702.lean#L261) · [第 5 条 · 义务](行为规范007.lean#L161) · [第 8 条 · 鼓励事项](条文补录1502.lean#L362) · [第 11 条 · 义务](行为规范007.lean#L165) · [第 12 条 · 义务](行为规范007.lean#L169) · [第 13 条 · 制定文件](条文补录1601.lean#L948) · [第 14 条 · 义务](行为规范007.lean#L173) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L961) · [第 16 条 · 义务](行为规范007.lean#L177) · [第 17 条 · 义务](行为规范007.lean#L181) · [第 18 条 · 义务](行为规范007.lean#L185) · [第 19 条 · 义务](行为规范007.lean#L189) · [第 20 条 · 鼓励与支持事项](条文补录1502.lean#L376) · [第 21 条 · 义务](行为规范007.lean#L193) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L974) · [第 23 条 · 义务](行为规范007.lean#L197) · [第 25 条 · 义务](行为规范007.lean#L201) · [第 27 条 · 义务](行为规范007.lean#L205) · [第 28 条 · 义务](行为规范007.lean#L209) · [第 29 条 · 义务](行为规范007.lean#L213) · [第 30 条 · 义务](行为规范007.lean#L217) · [第 31 条 · 义务](行为规范007.lean#L221) · [第 32 条 · 义务](行为规范007.lean#L225) · [第 33 条 · 义务](行为规范007.lean#L229) · [第 34 条 · 条件义务](条文补录402.lean#L717) · [第 36 条 · 义务](行为规范007.lean#L233) · [第 37 条 · 义务](行为规范007.lean#L237) · [第 38 条 · 鼓励与支持事项](条文补录1502.lean#L390) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L987) · [第 40 条 · 义务](行为规范007.lean#L241) · [第 42 条 · 义务](行为规范007.lean#L245) · [第 45 条 · 义务](行为规范007.lean#L249) · [第 46 条 · 免费办理](条文补录1202.lean#L273) · [第 47 条 · 义务](行为规范007.lean#L253) · [第 48 条 · 义务](行为规范007.lean#L257) · [第 50 条 · 义务](行为规范007.lean#L261) · [第 51 条 · 比例下限](条文补录101.lean#L1764) · [第 52 条 · 县级以上职责](条文补录702.lean#L274) · [第 53 条 · 支持事项](条文补录1502.lean#L404) · [第 54 条 · 义务](行为规范007.lean#L265) · [第 55 条 · 标准规范核对](条文补录1401.lean#L1027) · [第 56 条 · 义务](行为规范007.lean#L269) · [第 57 条 · 分句条件义务](条文补录602.lean#L794) · [第 58 条 · 禁止](行为规范007.lean#L273) · [第 60 条 · 健全或完善事项](条文补录1601.lean#L1000) · [第 61 条 · 数量下限](条文补录101.lean#L1777) · [第 62 条 · 任一情形](条文补录002.lean#L2403) · [第 64 条 · 刑事责任分支](条文补录1002.lean#L26) · [第 66 条 · 刑事责任分支](条文补录1002.lean#L39) |
-| [江苏省殡葬管理条例](原文/江苏省殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca258e9017ca6d0db560d7c) | 54 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1040) · [第 4 条 · 义务](行为规范007.lean#L280) · [第 5 条 · 直接负责事项](条文补录801.lean#L1001) · [第 6 条 · 条件义务](条文补录402.lean#L730) · [第 7 条 · 义务](行为规范007.lean#L284) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L532) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L545) · [第 11 条 · 义务](行为规范007.lean#L288) · [第 12 条 · 条件禁止](条文补录402.lean#L743) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L1222) · [第 14 条 · 条件义务](条文补录402.lean#L756) · [第 15 条 · 分句条件义务](条文补录602.lean#L807) · [第 17 条 · 及时办理](条文补录1202.lean#L286) · [第 19 条 · 日数余量](条文补录002.lean#L2422) · [第 20 条 · 数量上限](条文补录101.lean#L1791) · [第 22 条 · 期限余量](数值规则.lean#L1284) · [第 24 条 · 条件义务](条文补录402.lean#L769) · [第 28 条 · 并列义务](条文补录402.lean#L782) · [第 29 条 · 义务](行为规范007.lean#L292) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L285) · [第 32 条 · 会同办理](条文补录1202.lean#L299) · [第 34 条 · 义务](行为规范007.lean#L296) · [第 35 条 · 义务](行为规范007.lean#L300) · [第 36 条 · 并列原则核对](条文补录1401.lean#L1053) · [第 37 条 · 鼓励事项](条文补录1502.lean#L418) · [第 39 条 · 规定要求核对](条文补录1401.lean#L1066) · [第 41 条 · 义务](行为规范007.lean#L304) · [第 42 条 · 义务](行为规范007.lean#L308) · [第 43 条 · 义务](行为规范007.lean#L312) · [第 44 条 · 逐年办理](条文补录1202.lean#L312) · [第 45 条 · 清单许可适用](条文补录2001.lean#L181) · [第 46 条 · 阶段义务](条文补录501.lean#L873) · [第 48 条 · 罚款区间](条文补录002.lean#L2435) · [第 49 条 · 罚款区间](条文补录002.lean#L2448) · [第 50 条 · 倍数罚款](条文补录101.lean#L1803) · [第 52 条 · 罚款区间](条文补录002.lean#L2461) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L52) |
+| [江苏省殡葬管理条例](原文/江苏省殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ca258e9017ca6d0db560d7c) | 54 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1040) · [第 4 条 · 义务](行为规范007.lean#L280) · [第 5 条 · 直接负责事项](条文补录801.lean#L1001) · [第 6 条 · 条件义务](条文补录402.lean#L730) · [第 7 条 · 义务](行为规范007.lean#L284) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L532) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L545) · [第 11 条 · 义务](行为规范007.lean#L288) · [第 12 条 · 条件禁止](条文补录402.lean#L743) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L1222) · [第 14 条 · 条件义务](条文补录402.lean#L756) · [第 15 条 · 分句条件义务](条文补录602.lean#L807) · [第 17 条 · 及时办理](条文补录1202.lean#L286) · [第 19 条 · 日数余量](条文补录002.lean#L2422) · [第 20 条 · 数量上限](条文补录101.lean#L1791) · [第 22 条 · 期限余量](数值规则.lean#L1284) · [第 24 条 · 条件义务](条文补录402.lean#L769) · [第 26 条 · 制定编制主体](条文补录2201.lean#L272) · [第 28 条 · 并列义务](条文补录402.lean#L782) · [第 29 条 · 义务](行为规范007.lean#L292) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L285) · [第 32 条 · 会同办理](条文补录1202.lean#L299) · [第 34 条 · 义务](行为规范007.lean#L296) · [第 35 条 · 义务](行为规范007.lean#L300) · [第 36 条 · 并列原则核对](条文补录1401.lean#L1053) · [第 37 条 · 鼓励事项](条文补录1502.lean#L418) · [第 39 条 · 规定要求核对](条文补录1401.lean#L1066) · [第 41 条 · 义务](行为规范007.lean#L304) · [第 42 条 · 义务](行为规范007.lean#L308) · [第 43 条 · 义务](行为规范007.lean#L312) · [第 44 条 · 逐年办理](条文补录1202.lean#L312) · [第 45 条 · 清单许可适用](条文补录2001.lean#L181) · [第 46 条 · 阶段义务](条文补录501.lean#L873) · [第 48 条 · 罚款区间](条文补录002.lean#L2435) · [第 49 条 · 罚款区间](条文补录002.lean#L2448) · [第 50 条 · 倍数罚款](条文补录101.lean#L1803) · [第 52 条 · 罚款区间](条文补录002.lean#L2461) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L52) |
 | [江苏省民兵预备役工作条例](原文/江苏省民兵预备役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c87a6b095a) | 37 | [第 5 条 · 义务](行为规范007.lean#L319) · [第 21 条 · 数量下限](条文补录101.lean#L1821) · [第 25 条 · 义务](行为规范007.lean#L323) · [第 32 条 · 罚款区间](条文补录002.lean#L2474) · [第 33 条 · 罚款区间](数值规则.lean#L1298) · [第 35 条 · 刑事责任分支](条文补录1002.lean#L65) · [第 37 条 · 施行日](条文补录002.lean#L2487) |
 | [江苏省民用航空条例](原文/江苏省民用航空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825f0a06862) | 66 | [第 4 条 · 义务](行为规范007.lean#L330) · [第 5 条 · 职责分工事项](条文补录801.lean#L1016) · [第 6 条 · 义务](行为规范007.lean#L334) · [第 7 条 · 鼓励与支持事项](条文补录1502.lean#L432) · [第 8 条 · 规定要求核对](条文补录1401.lean#L1079) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L1013) · [第 11 条 · 普遍禁止](条文补录702.lean#L287) · [第 13 条 · 义务](行为规范007.lean#L338) · [第 14 条 · 义务](行为规范007.lean#L342) · [第 16 条 · 义务](行为规范007.lean#L346) · [第 17 条 · 义务](行为规范007.lean#L350) · [第 18 条 · 禁止行为](条文补录002.lean#L2500) · [第 19 条 · 义务](行为规范007.lean#L354) · [第 20 条 · 条件义务](条文补录402.lean#L795) · [第 21 条 · 分句条件义务](条文补录602.lean#L820) · [第 22 条 · 义务](行为规范007.lean#L358) · [第 25 条 · 规定要求核对](条文补录1401.lean#L1092) · [第 26 条 · 义务](行为规范007.lean#L362) · [第 28 条 · 条件义务](条文补录402.lean#L808) · [第 29 条 · 书面方式](条文补录1202.lean#L325) · [第 32 条 · 禁止行为](条文补录002.lean#L2522) · [第 33 条 · 立即办理](条文补录1202.lean#L338) · [第 34 条 · 并列义务](条文补录402.lean#L821) · [第 35 条 · 义务与禁止](条文补录602.lean#L833) · [第 36 条 · 义务](行为规范007.lean#L366) · [第 38 条 · 依指定依据办理](条文补录1202.lean#L351) · [第 39 条 · 政策表述与资格](条文补录1902.lean#L41) · [第 40 条 · 支持事项](条文补录1502.lean#L446) · [第 41 条 · 义务](行为规范007.lean#L370) · [第 42 条 · 义务](行为规范007.lean#L374) · [第 45 条 · 义务](行为规范007.lean#L378) · [第 46 条 · 义务](行为规范007.lean#L382) · [第 47 条 · 根据实际情况办理](条文补录1801.lean#L558) · [第 48 条 · 政策表述与事项](条文补录1902.lean#L55) · [第 49 条 · 义务](行为规范007.lean#L386) · [第 50 条 · 阶段义务](条文补录501.lean#L886) · [第 51 条 · 义务](行为规范007.lean#L390) · [第 52 条 · 并列五项任务](条文补录1101.lean#L1313) · [第 53 条 · 鼓励事项](条文补录1502.lean#L460) · [第 54 条 · 县级以上职责](条文补录702.lean#L300) · [第 56 条 · 县级以上职责](条文补录702.lean#L313) · [第 57 条 · 鼓励事项](条文补录1502.lean#L474) · [第 58 条 · 政策表述与事项](条文补录1902.lean#L69) · [第 60 条 · 罚款区间](数值规则.lean#L1311) · [第 61 条 · 阶段义务](条文补录501.lean#L899) · [第 63 条 · 刑事责任分支](条文补录1002.lean#L78) |
 | [江苏省民营经济促进条例](原文/江苏省民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c97c7c12638b6) | 75 | [第 2 条 · 地域和事项](条文补录302.lean#L930) · [第 4 条 · 义务](行为规范007.lean#L397) · [第 5 条 · 直接负责事项](条文补录801.lean#L1031) · [第 6 条 · 义务](行为规范007.lean#L401) · [第 8 条 · 县级以上职责](条文补录702.lean#L326) · [第 11 条 · 两项禁止](条文补录602.lean#L846) · [第 12 条 · 义务](行为规范007.lean#L405) · [第 14 条 · 义务](行为规范007.lean#L409) · [第 19 条 · 义务](行为规范007.lean#L413) · [第 20 条 · 义务](行为规范007.lean#L417) · [第 21 条 · 义务](行为规范007.lean#L421) · [第 22 条 · 义务](行为规范007.lean#L425) · [第 23 条 · 并列四项任务](条文补录1101.lean#L1326) · [第 25 条 · 义务](行为规范007.lean#L429) · [第 26 条 · 义务](行为规范007.lean#L433) · [第 27 条 · 义务](行为规范007.lean#L437) · [第 28 条 · 义务](行为规范007.lean#L441) · [第 29 条 · 义务](行为规范007.lean#L445) · [第 30 条 · 义务](行为规范007.lean#L449) · [第 31 条 · 义务](行为规范007.lean#L453) · [第 32 条 · 义务](行为规范007.lean#L457) · [第 35 条 · 义务](行为规范007.lean#L461) · [第 36 条 · 政策表述与事项](条文补录1902.lean#L83) · [第 37 条 · 政策表述与事项](条文补录1902.lean#L97) · [第 38 条 · 义务](行为规范007.lean#L465) · [第 39 条 · 义务](行为规范007.lean#L469) · [第 41 条 · 义务](行为规范007.lean#L473) · [第 43 条 · 健全或完善事项](条文补录1601.lean#L1026) · [第 44 条 · 义务](行为规范007.lean#L477) · [第 46 条 · 建立或设立事项](条文补录1601.lean#L1039) · [第 50 条 · 义务](行为规范007.lean#L481) · [第 52 条 · 分句条件禁止](条文补录602.lean#L859) · [第 54 条 · 义务](行为规范007.lean#L485) · [第 55 条 · 义务](行为规范007.lean#L489) · [第 56 条 · 期限余量](数值规则.lean#L1326) · [第 57 条 · 义务](行为规范007.lean#L493) · [第 61 条 · 禁止](行为规范007.lean#L497) · [第 64 条 · 及时办理](条文补录1202.lean#L364) · [第 66 条 · 义务与禁止](条文补录602.lean#L872) · [第 67 条 · 县级以上职责](条文补录702.lean#L339) · [第 68 条 · 义务](行为规范007.lean#L501) · [第 69 条 · 条件禁止](条文补录402.lean#L834) · [第 71 条 · 分句条件义务](条文补录602.lean#L885) · [第 72 条 · 条件义务](条文补录402.lean#L847) · [第 73 条 · 义务](行为规范007.lean#L505) · [第 75 条 · 施行日](条文补录002.lean#L2540) |
 | [江苏省气候资源保护和开发利用条例](原文/江苏省气候资源保护和开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128807b623a18) | 37 | [第 3 条 · 义务](行为规范007.lean#L512) · [第 4 条 · 县级以上职责](条文补录702.lean#L352) · [第 7 条 · 义务](行为规范007.lean#L516) · [第 9 条 · 分句条件禁止](条文补录602.lean#L898) · [第 10 条 · 规定要求核对](条文补录1401.lean#L1105) · [第 11 条 · 义务](行为规范007.lean#L520) · [第 12 条 · 义务](行为规范007.lean#L524) · [第 13 条 · 义务](行为规范007.lean#L528) · [第 15 条 · 义务](行为规范007.lean#L532) · [第 20 条 · 并列义务](条文补录402.lean#L860) · [第 23 条 · 义务](行为规范007.lean#L536) · [第 24 条 · 县级以上职责](条文补录702.lean#L365) · [第 25 条 · 义务](行为规范007.lean#L540) · [第 26 条 · 义务](行为规范007.lean#L544) · [第 27 条 · 条件义务](条文补录402.lean#L873) · [第 29 条 · 县级以上职责](条文补录702.lean#L378) · [第 30 条 · 政策表述与事项](条文补录1902.lean#L111) · [第 32 条 · 义务](行为规范007.lean#L548) · [第 33 条 · 罚款区间](条文补录002.lean#L2553) · [第 34 条 · 罚款区间](数值规则.lean#L1340) · [第 35 条 · 刑事责任分支](条文补录1002.lean#L91) |
 | [江苏省气象灾害防御条例](原文/江苏省气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017cc9bf5f5740e7) | 45 | [第 5 条 · 义务](行为规范007.lean#L555) · [第 6 条 · 义务](行为规范007.lean#L559) · [第 7 条 · 义务](行为规范007.lean#L563) · [第 8 条 · 义务](行为规范007.lean#L567) · [第 10 条 · 义务](行为规范007.lean#L571) · [第 11 条 · 义务](行为规范007.lean#L575) · [第 12 条 · 义务](行为规范007.lean#L579) · [第 13 条 · 义务](行为规范007.lean#L583) · [第 14 条 · 义务](行为规范007.lean#L587) · [第 15 条 · 义务](行为规范007.lean#L591) · [第 17 条 · 鼓励事项](条文补录1502.lean#L488) · [第 18 条 · 义务](行为规范007.lean#L595) · [第 19 条 · 义务](行为规范007.lean#L599) · [第 21 条 · 条件义务](条文补录402.lean#L886) · [第 22 条 · 义务](行为规范007.lean#L603) · [第 23 条 · 分句条件义务](条文补录602.lean#L911) · [第 26 条 · 阶段义务](条文补录501.lean#L912) · [第 27 条 · 义务](行为规范007.lean#L607) · [第 30 条 · 义务](行为规范007.lean#L611) · [第 32 条 · 义务](行为规范007.lean#L615) · [第 33 条 · 义务](行为规范007.lean#L619) · [第 34 条 · 义务](行为规范007.lean#L623) · [第 36 条 · 义务](行为规范007.lean#L627) · [第 37 条 · 数量下限](条文补录101.lean#L1834) · [第 38 条 · 罚款区间](条文补录003.lean#L14) · [第 39 条 · 罚款区间](条文补录003.lean#L27) · [第 41 条 · 任一情形](条文补录003.lean#L40) · [第 42 条 · 罚款区间](数值规则.lean#L1353) |
 | [江苏省水上搜寻救助条例](原文/江苏省水上搜寻救助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb76de0bcd) | 45 | [第 2 条 · 地域和事项](条文补录302.lean#L946) · [第 5 条 · 义务](行为规范007.lean#L634) · [第 10 条 · 义务](行为规范007.lean#L638) · [第 11 条 · 分项义务](条文补录302.lean#L963) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L1052) · [第 13 条 · 分项义务](条文补录302.lean#L985) · [第 15 条 · 义务](行为规范007.lean#L642) · [第 16 条 · 鼓励事项](条文补录1502.lean#L502) · [第 18 条 · 条件义务](条文补录402.lean#L899) · [第 20 条 · 义务](行为规范007.lean#L646) · [第 21 条 · 普遍禁止](条文补录702.lean#L391) · [第 23 条 · 条件义务](条文补录402.lean#L912) · [第 24 条 · 立即办理](条文补录1202.lean#L377) · [第 27 条 · 立即办理](条文补录1202.lean#L390) · [第 28 条 · 普遍禁止](条文补录702.lean#L404) · [第 30 条 · 分句条件义务](条文补录602.lean#L924) · [第 31 条 · 及时办理](条文补录1202.lean#L403) · [第 32 条 · 分句条件义务](条文补录602.lean#L937) · [第 34 条 · 条件义务](条文补录402.lean#L925) · [第 35 条 · 普遍禁止](条文补录702.lean#L417) · [第 36 条 · 义务](行为规范007.lean#L650) · [第 37 条 · 刑事责任分支](条文补录1002.lean#L104) · [第 38 条 · 任一情形](条文补录003.lean#L56) · [第 39 条 · 罚款区间](数值规则.lean#L1366) · [第 40 条 · 刑事责任分支](条文补录1002.lean#L117) · [第 45 条 · 施行日](条文补录003.lean#L75) |
-| [江苏省水土保持条例](原文/江苏省水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017ccac97cda546a) | 37 | [第 4 条 · 义务](行为规范007.lean#L657) · [第 5 条 · 乡镇和街道职责](条文补录702.lean#L430) · [第 6 条 · 义务](行为规范007.lean#L661) · [第 8 条 · 义务](行为规范007.lean#L665) · [第 9 条 · 义务](行为规范007.lean#L669) · [第 10 条 · 数量下限](条文补录101.lean#L1847) · [第 12 条 · 义务](行为规范007.lean#L673) · [第 13 条 · 条件义务](条文补录402.lean#L964) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1261) · [第 16 条 · 义务](行为规范007.lean#L677) · [第 21 条 · 条件义务](条文补录402.lean#L977) · [第 22 条 · 义务](行为规范007.lean#L681) · [第 24 条 · 规定要求核对](条文补录1401.lean#L1118) · [第 25 条 · 义务](行为规范007.lean#L685) · [第 27 条 · 条件义务](条文补录402.lean#L990) · [第 28 条 · 义务](行为规范007.lean#L689) · [第 30 条 · 义务](行为规范007.lean#L693) · [第 32 条 · 普遍禁止](条文补录702.lean#L443) · [第 33 条 · 义务](行为规范007.lean#L697) · [第 34 条 · 罚款区间](数值规则.lean#L1385) · [第 35 条 · 罚款区间](条文补录003.lean#L88) · [第 36 条 · 任一情形](条文补录003.lean#L101) |
+| [江苏省水土保持条例](原文/江苏省水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017ccac97cda546a) | 37 | [第 4 条 · 义务](行为规范007.lean#L657) · [第 5 条 · 乡镇和街道职责](条文补录702.lean#L430) · [第 6 条 · 义务](行为规范007.lean#L661) · [第 7 条 · 公告发布主体](条文补录2201.lean#L337) · [第 8 条 · 义务](行为规范007.lean#L665) · [第 9 条 · 义务](行为规范007.lean#L669) · [第 10 条 · 数量下限](条文补录101.lean#L1847) · [第 12 条 · 义务](行为规范007.lean#L673) · [第 13 条 · 条件义务](条文补录402.lean#L964) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1261) · [第 16 条 · 义务](行为规范007.lean#L677) · [第 21 条 · 条件义务](条文补录402.lean#L977) · [第 22 条 · 义务](行为规范007.lean#L681) · [第 24 条 · 规定要求核对](条文补录1401.lean#L1118) · [第 25 条 · 义务](行为规范007.lean#L685) · [第 27 条 · 条件义务](条文补录402.lean#L990) · [第 28 条 · 义务](行为规范007.lean#L689) · [第 30 条 · 义务](行为规范007.lean#L693) · [第 32 条 · 普遍禁止](条文补录702.lean#L443) · [第 33 条 · 义务](行为规范007.lean#L697) · [第 34 条 · 罚款区间](数值规则.lean#L1385) · [第 35 条 · 罚款区间](条文补录003.lean#L88) · [第 36 条 · 任一情形](条文补录003.lean#L101) |
 | [江苏省水域治安管理条例](原文/江苏省水域治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282cb3346fd8) | 45 | [第 2 条 · 地域和事项](条文补录302.lean#L1022) · [第 3 条 · 义务](行为规范007.lean#L704) · [第 5 条 · 职责分工事项](条文补录801.lean#L1046) · [第 6 条 · 义务](行为规范007.lean#L708) · [第 7 条 · 义务](行为规范007.lean#L712) · [第 8 条 · 义务](行为规范007.lean#L716) · [第 9 条 · 义务](行为规范007.lean#L720) · [第 13 条 · 条件禁止](条文补录402.lean#L1003) · [第 17 条 · 义务](行为规范007.lean#L724) · [第 18 条 · 数量下限](条文补录101.lean#L1859) · [第 20 条 · 义务](行为规范007.lean#L728) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L1065) · [第 26 条 · 义务](行为规范007.lean#L732) · [第 27 条 · 义务](行为规范007.lean#L736) · [第 29 条 · 条件许可行为](条文补录901.lean#L1793) · [第 30 条 · 列举情形之一](条文补录302.lean#L1038) · [第 33 条 · 禁止行为](条文补录003.lean#L121) · [第 36 条 · 罚款区间](条文补录003.lean#L144) · [第 37 条 · 罚款区间](条文补录003.lean#L158) · [第 38 条 · 罚款区间](条文补录003.lean#L172) · [第 39 条 · 罚款区间](条文补录003.lean#L186) · [第 40 条 · 罚款区间](数值规则.lean#L1398) · [第 41 条 · 罚款区间](条文补录003.lean#L199) |
-| [江苏省水库管理条例](原文/江苏省水库管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb08f01441a3) | 46 | [第 3 条 · 各级职责](条文补录702.lean#L456) · [第 4 条 · 县级以上职责](条文补录702.lean#L469) · [第 5 条 · 规划方案核对](条文补录1401.lean#L1131) · [第 10 条 · 条件义务](条文补录402.lean#L1016) · [第 11 条 · 加强工作](条文补录1701.lean#L597) · [第 12 条 · 义务](行为规范007.lean#L743) · [第 13 条 · 并列义务](条文补录402.lean#L1029) · [第 15 条 · 直接负责事项](条文补录801.lean#L1061) · [第 17 条 · 任一情形](条文补录003.lean#L213) · [第 18 条 · 任一情形](条文补录003.lean#L229) · [第 19 条 · 及时办理](条文补录1202.lean#L416) · [第 20 条 · 阶段义务](条文补录501.lean#L925) · [第 22 条 · 并列义务](条文补录402.lean#L1042) · [第 24 条 · 并列义务](条文补录402.lean#L1055) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1274) · [第 28 条 · 数量上限](条文补录101.lean#L1870) · [第 29 条 · 义务](行为规范007.lean#L747) · [第 30 条 · 义务](行为规范007.lean#L751) · [第 31 条 · 义务](行为规范007.lean#L755) · [第 32 条 · 义务](行为规范007.lean#L759) · [第 34 条 · 义务](行为规范007.lean#L763) · [第 36 条 · 义务](行为规范007.lean#L767) · [第 38 条 · 加强工作](条文补录1701.lean#L610) · [第 39 条 · 规定要求核对](条文补录1401.lean#L1144) · [第 40 条 · 法律法规转致](条文补录1002.lean#L169) · [第 41 条 · 罚款区间](数值规则.lean#L1411) · [第 42 条 · 任一情形](条文补录003.lean#L246) |
-| [江苏省水文条例](原文/江苏省水文条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e84a144d9) | 35 | [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1078) · [第 5 条 · 义务](行为规范007.lean#L774) · [第 6 条 · 义务](行为规范007.lean#L778) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L571) · [第 8 条 · 条件义务](条文补录402.lean#L1068) · [第 10 条 · 分项义务](条文补录302.lean#L1059) · [第 11 条 · 阶段义务](条文补录501.lean#L938) · [第 12 条 · 两项禁止](条文补录602.lean#L950) · [第 13 条 · 义务](行为规范007.lean#L782) · [第 14 条 · 并列两项任务](条文补录1101.lean#L1339) · [第 15 条 · 并列两项任务](条文补录1101.lean#L1352) · [第 16 条 · 义务](行为规范007.lean#L786) · [第 17 条 · 义务](行为规范007.lean#L790) · [第 18 条 · 依指定依据办理](条文补录1202.lean#L429) · [第 19 条 · 普遍禁止](条文补录702.lean#L482) · [第 20 条 · 义务](行为规范007.lean#L794) · [第 25 条 · 条件义务](条文补录402.lean#L1081) · [第 27 条 · 两项禁止](条文补录602.lean#L963) · [第 29 条 · 义务](行为规范007.lean#L798) · [第 31 条 · 依指定依据办理](条文补录1202.lean#L442) · [第 33 条 · 罚款区间](数值规则.lean#L1427) · [第 34 条 · 罚款区间](条文补录003.lean#L265) |
-| [江苏省水污染防治条例](原文/江苏省水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb032da389a) | 84 | [第 4 条 · 义务](行为规范007.lean#L805) · [第 5 条 · 职责分工事项](条文补录801.lean#L1076) · [第 6 条 · 义务](行为规范007.lean#L809) · [第 8 条 · 规定要求核对](条文补录1401.lean#L1157) · [第 9 条 · 义务](行为规范007.lean#L813) · [第 10 条 · 各级职责](条文补录702.lean#L495) · [第 11 条 · 义务](行为规范007.lean#L817) · [第 12 条 · 义务](行为规范007.lean#L821) · [第 13 条 · 条件义务](条文补录402.lean#L1094) · [第 16 条 · 条件义务](条文补录402.lean#L1107) · [第 18 条 · 分句条件义务](条文补录602.lean#L976) · [第 20 条 · 义务](行为规范007.lean#L825) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L1287) · [第 22 条 · 分句条件义务](条文补录602.lean#L989) · [第 23 条 · 义务](行为规范007.lean#L829) · [第 24 条 · 分句条件义务](条文补录602.lean#L1002) · [第 25 条 · 条件义务](条文补录402.lean#L1120) · [第 26 条 · 分句条件义务](条文补录602.lean#L1015) · [第 27 条 · 义务](行为规范007.lean#L833) · [第 29 条 · 义务](行为规范007.lean#L837) · [第 30 条 · 义务](行为规范007.lean#L841) · [第 31 条 · 义务](行为规范007.lean#L845) · [第 33 条 · 条件义务](条文补录402.lean#L1133) · [第 34 条 · 义务](行为规范007.lean#L849) · [第 39 条 · 义务](行为规范007.lean#L853) · [第 40 条 · 义务](行为规范007.lean#L857) · [第 41 条 · 义务](行为规范007.lean#L861) · [第 42 条 · 义务](行为规范007.lean#L865) · [第 43 条 · 条件义务](条文补录402.lean#L1146) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L1300) · [第 47 条 · 分句条件义务](条文补录602.lean#L1028) · [第 48 条 · 鼓励事项](条文补录1502.lean#L516) · [第 51 条 · 并列两项任务](条文补录1101.lean#L1365) · [第 52 条 · 义务](行为规范007.lean#L869) · [第 53 条 · 义务](行为规范007.lean#L873) · [第 54 条 · 义务](行为规范007.lean#L877) · [第 55 条 · 组织开展活动](条文补录1701.lean#L623) · [第 57 条 · 义务](行为规范007.lean#L881) · [第 58 条 · 规定要求核对](条文补录1401.lean#L1170) · [第 59 条 · 义务](行为规范007.lean#L885) · [第 60 条 · 义务](行为规范007.lean#L889) · [第 61 条 · 义务](行为规范007.lean#L893) · [第 64 条 · 依指定依据办理](条文补录1202.lean#L455) · [第 66 条 · 加强工作](条文补录1701.lean#L636) · [第 67 条 · 义务](行为规范007.lean#L897) · [第 70 条 · 义务](行为规范007.lean#L901) · [第 71 条 · 义务](行为规范007.lean#L905) · [第 73 条 · 义务](行为规范007.lean#L909) · [第 74 条 · 条件下的两项义务](条文补录602.lean#L1041) · [第 75 条 · 条件义务](条文补录402.lean#L1159) · [第 77 条 · 罚款区间](数值规则.lean#L1443) · [第 78 条 · 罚款区间](条文补录003.lean#L282) · [第 79 条 · 罚款区间](条文补录003.lean#L295) · [第 80 条 · 罚款区间](条文补录003.lean#L308) · [第 81 条 · 条件义务](条文补录402.lean#L1172) · [第 82 条 · 刑事责任分支](条文补录1002.lean#L182) · [第 83 条 · 规定要求核对](条文补录1401.lean#L1183) |
-| [江苏省水资源管理条例](原文/江苏省水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c1bdca547ef) | 50 | [第 4 条 · 义务](行为规范007.lean#L916) · [第 5 条 · 直接负责事项](条文补录801.lean#L1091) · [第 11 条 · 鼓励事项](条文补录1502.lean#L530) · [第 15 条 · 义务](行为规范007.lean#L920) · [第 16 条 · 条件下的两项禁止](条文补录602.lean#L1054) · [第 17 条 · 条件义务](条文补录402.lean#L1185) · [第 19 条 · 义务](行为规范007.lean#L924) · [第 20 条 · 并列义务](条文补录402.lean#L1198) · [第 21 条 · 义务](行为规范007.lean#L928) · [第 22 条 · 义务](行为规范007.lean#L932) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1313) · [第 25 条 · 义务](行为规范007.lean#L936) · [第 26 条 · 义务](行为规范007.lean#L940) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L1326) · [第 31 条 · 义务](行为规范007.lean#L944) · [第 32 条 · 主体权利行使](条文补录901.lean#L1806) · [第 33 条 · 义务](行为规范007.lean#L948) · [第 37 条 · 并列三项任务](条文补录1101.lean#L1378) · [第 38 条 · 擅自行为限制](条文补录1301.lean#L1339) · [第 39 条 · 义务](行为规范007.lean#L952) · [第 41 条 · 依指定依据办理](条文补录1202.lean#L468) · [第 42 条 · 法律法规转致](条文补录1002.lean#L195) · [第 45 条 · 罚款区间](数值规则.lean#L1456) · [第 47 条 · 罚款区间](条文补录003.lean#L321) · [第 48 条 · 罚款区间](条文补录003.lean#L337) |
-| [江苏省水路交通运输条例](原文/江苏省水路交通运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b7f46801885) | 76 | [第 2 条 · 地域和事项](条文补录302.lean#L1080) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1196) · [第 4 条 · 义务](行为规范007.lean#L959) · [第 6 条 · 义务](行为规范007.lean#L963) · [第 7 条 · 义务](行为规范007.lean#L967) · [第 9 条 · 规划方案核对](条文补录1401.lean#L1209) · [第 10 条 · 县级以上职责](条文补录702.lean#L508) · [第 14 条 · 义务](行为规范007.lean#L971) · [第 15 条 · 义务](行为规范007.lean#L975) · [第 18 条 · 数量上限](条文补录101.lean#L1882) · [第 19 条 · 义务](行为规范007.lean#L979) · [第 20 条 · 义务](行为规范007.lean#L983) · [第 24 条 · 规定要求核对](条文补录1401.lean#L1222) · [第 27 条 · 义务](行为规范007.lean#L987) · [第 28 条 · 依指定依据办理](条文补录1202.lean#L481) · [第 29 条 · 禁止行为](条文补录003.lean#L350) · [第 30 条 · 禁止行为](条文补录003.lean#L371) · [第 31 条 · 任一情形](条文补录003.lean#L391) · [第 35 条 · 依指定依据办理](条文补录1202.lean#L494) · [第 37 条 · 义务](行为规范007.lean#L991) · [第 38 条 · 并列两项任务](条文补录1101.lean#L1391) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L584) · [第 40 条 · 任一情形](条文补录003.lean#L407) · [第 41 条 · 义务](行为规范007.lean#L995) · [第 42 条 · 依明示要求办理](条文补录1801.lean#L597) · [第 44 条 · 义务](行为规范007.lean#L999) · [第 47 条 · 分句条件义务](条文补录602.lean#L1067) · [第 49 条 · 禁止行为](条文补录003.lean#L426) · [第 50 条 · 分句条件禁止](条文补录602.lean#L1080) · [第 51 条 · 日数余量](条文补录003.lean#L448) · [第 53 条 · 并列三项任务](条文补录1101.lean#L1404) · [第 55 条 · 政策表述与事项](条文补录1902.lean#L125) · [第 56 条 · 义务](行为规范007.lean#L1003) · [第 57 条 · 义务](行为规范007.lean#L1007) · [第 58 条 · 义务](行为规范007.lean#L1011) · [第 60 条 · 义务](行为规范007.lean#L1015) · [第 63 条 · 义务](行为规范007.lean#L1019) · [第 66 条 · 义务](行为规范007.lean#L1023) · [第 67 条 · 义务](行为规范007.lean#L1027) · [第 68 条 · 罚款区间](条文补录003.lean#L462) · [第 69 条 · 任一情形](条文补录003.lean#L483) · [第 70 条 · 罚款区间](数值规则.lean#L1469) |
+| [江苏省水库管理条例](原文/江苏省水库管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb08f01441a3) | 46 | [第 3 条 · 各级职责](条文补录702.lean#L456) · [第 4 条 · 县级以上职责](条文补录702.lean#L469) · [第 5 条 · 规划方案核对](条文补录1401.lean#L1131) · [第 7 条 · 办理管理主体](条文补录2201.lean#L350) · [第 9 条 · 决定审批主体](条文补录2201.lean#L363) · [第 10 条 · 条件义务](条文补录402.lean#L1016) · [第 11 条 · 加强工作](条文补录1701.lean#L597) · [第 12 条 · 义务](行为规范007.lean#L743) · [第 13 条 · 并列义务](条文补录402.lean#L1029) · [第 15 条 · 直接负责事项](条文补录801.lean#L1061) · [第 17 条 · 任一情形](条文补录003.lean#L213) · [第 18 条 · 任一情形](条文补录003.lean#L229) · [第 19 条 · 及时办理](条文补录1202.lean#L416) · [第 20 条 · 阶段义务](条文补录501.lean#L925) · [第 22 条 · 并列义务](条文补录402.lean#L1042) · [第 24 条 · 并列义务](条文补录402.lean#L1055) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1274) · [第 28 条 · 数量上限](条文补录101.lean#L1870) · [第 29 条 · 义务](行为规范007.lean#L747) · [第 30 条 · 义务](行为规范007.lean#L751) · [第 31 条 · 义务](行为规范007.lean#L755) · [第 32 条 · 义务](行为规范007.lean#L759) · [第 34 条 · 义务](行为规范007.lean#L763) · [第 36 条 · 义务](行为规范007.lean#L767) · [第 38 条 · 加强工作](条文补录1701.lean#L610) · [第 39 条 · 规定要求核对](条文补录1401.lean#L1144) · [第 40 条 · 法律法规转致](条文补录1002.lean#L169) · [第 41 条 · 罚款区间](数值规则.lean#L1411) · [第 42 条 · 任一情形](条文补录003.lean#L246) |
+| [江苏省水文条例](原文/江苏省水文条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e84a144d9) | 35 | [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1078) · [第 5 条 · 义务](行为规范007.lean#L774) · [第 6 条 · 义务](行为规范007.lean#L778) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L571) · [第 8 条 · 条件义务](条文补录402.lean#L1068) · [第 9 条 · 决定审批主体](条文补录2201.lean#L376) · [第 10 条 · 分项义务](条文补录302.lean#L1059) · [第 11 条 · 阶段义务](条文补录501.lean#L938) · [第 12 条 · 两项禁止](条文补录602.lean#L950) · [第 13 条 · 义务](行为规范007.lean#L782) · [第 14 条 · 并列两项任务](条文补录1101.lean#L1339) · [第 15 条 · 并列两项任务](条文补录1101.lean#L1352) · [第 16 条 · 义务](行为规范007.lean#L786) · [第 17 条 · 义务](行为规范007.lean#L790) · [第 18 条 · 依指定依据办理](条文补录1202.lean#L429) · [第 19 条 · 普遍禁止](条文补录702.lean#L482) · [第 20 条 · 义务](行为规范007.lean#L794) · [第 22 条 · 组织实施主体](条文补录2201.lean#L389) · [第 25 条 · 条件义务](条文补录402.lean#L1081) · [第 27 条 · 两项禁止](条文补录602.lean#L963) · [第 29 条 · 义务](行为规范007.lean#L798) · [第 31 条 · 依指定依据办理](条文补录1202.lean#L442) · [第 33 条 · 罚款区间](数值规则.lean#L1427) · [第 34 条 · 罚款区间](条文补录003.lean#L265) |
+| [江苏省水污染防治条例](原文/江苏省水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb032da389a) | 84 | [第 4 条 · 义务](行为规范007.lean#L805) · [第 5 条 · 职责分工事项](条文补录801.lean#L1076) · [第 6 条 · 义务](行为规范007.lean#L809) · [第 8 条 · 规定要求核对](条文补录1401.lean#L1157) · [第 9 条 · 义务](行为规范007.lean#L813) · [第 10 条 · 各级职责](条文补录702.lean#L495) · [第 11 条 · 义务](行为规范007.lean#L817) · [第 12 条 · 义务](行为规范007.lean#L821) · [第 13 条 · 条件义务](条文补录402.lean#L1094) · [第 16 条 · 条件义务](条文补录402.lean#L1107) · [第 18 条 · 分句条件义务](条文补录602.lean#L976) · [第 20 条 · 义务](行为规范007.lean#L825) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L1287) · [第 22 条 · 分句条件义务](条文补录602.lean#L989) · [第 23 条 · 义务](行为规范007.lean#L829) · [第 24 条 · 分句条件义务](条文补录602.lean#L1002) · [第 25 条 · 条件义务](条文补录402.lean#L1120) · [第 26 条 · 分句条件义务](条文补录602.lean#L1015) · [第 27 条 · 义务](行为规范007.lean#L833) · [第 29 条 · 义务](行为规范007.lean#L837) · [第 30 条 · 义务](行为规范007.lean#L841) · [第 31 条 · 义务](行为规范007.lean#L845) · [第 33 条 · 条件义务](条文补录402.lean#L1133) · [第 34 条 · 义务](行为规范007.lean#L849) · [第 39 条 · 义务](行为规范007.lean#L853) · [第 40 条 · 义务](行为规范007.lean#L857) · [第 41 条 · 义务](行为规范007.lean#L861) · [第 42 条 · 义务](行为规范007.lean#L865) · [第 43 条 · 条件义务](条文补录402.lean#L1146) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L1300) · [第 47 条 · 分句条件义务](条文补录602.lean#L1028) · [第 48 条 · 鼓励事项](条文补录1502.lean#L516) · [第 51 条 · 并列两项任务](条文补录1101.lean#L1365) · [第 52 条 · 义务](行为规范007.lean#L869) · [第 53 条 · 义务](行为规范007.lean#L873) · [第 54 条 · 义务](行为规范007.lean#L877) · [第 55 条 · 组织开展活动](条文补录1701.lean#L623) · [第 57 条 · 义务](行为规范007.lean#L881) · [第 58 条 · 规定要求核对](条文补录1401.lean#L1170) · [第 59 条 · 义务](行为规范007.lean#L885) · [第 60 条 · 义务](行为规范007.lean#L889) · [第 61 条 · 义务](行为规范007.lean#L893) · [第 64 条 · 依指定依据办理](条文补录1202.lean#L455) · [第 66 条 · 加强工作](条文补录1701.lean#L636) · [第 67 条 · 义务](行为规范007.lean#L897) · [第 69 条 · 制定编制主体](条文补录2201.lean#L402) · [第 70 条 · 义务](行为规范007.lean#L901) · [第 71 条 · 义务](行为规范007.lean#L905) · [第 73 条 · 义务](行为规范007.lean#L909) · [第 74 条 · 条件下的两项义务](条文补录602.lean#L1041) · [第 75 条 · 条件义务](条文补录402.lean#L1159) · [第 77 条 · 罚款区间](数值规则.lean#L1443) · [第 78 条 · 罚款区间](条文补录003.lean#L282) · [第 79 条 · 罚款区间](条文补录003.lean#L295) · [第 80 条 · 罚款区间](条文补录003.lean#L308) · [第 81 条 · 条件义务](条文补录402.lean#L1172) · [第 82 条 · 刑事责任分支](条文补录1002.lean#L182) · [第 83 条 · 规定要求核对](条文补录1401.lean#L1183) |
+| [江苏省水资源管理条例](原文/江苏省水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c1bdca547ef) | 50 | [第 4 条 · 义务](行为规范007.lean#L916) · [第 5 条 · 直接负责事项](条文补录801.lean#L1091) · [第 6 条 · 办理管理主体](条文补录2201.lean#L415) · [第 11 条 · 鼓励事项](条文补录1502.lean#L530) · [第 14 条 · 组织实施主体](条文补录2201.lean#L428) · [第 15 条 · 义务](行为规范007.lean#L920) · [第 16 条 · 条件下的两项禁止](条文补录602.lean#L1054) · [第 17 条 · 条件义务](条文补录402.lean#L1185) · [第 19 条 · 义务](行为规范007.lean#L924) · [第 20 条 · 并列义务](条文补录402.lean#L1198) · [第 21 条 · 义务](行为规范007.lean#L928) · [第 22 条 · 义务](行为规范007.lean#L932) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1313) · [第 25 条 · 义务](行为规范007.lean#L936) · [第 26 条 · 义务](行为规范007.lean#L940) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L1326) · [第 31 条 · 义务](行为规范007.lean#L944) · [第 32 条 · 主体权利行使](条文补录901.lean#L1806) · [第 33 条 · 义务](行为规范007.lean#L948) · [第 37 条 · 并列三项任务](条文补录1101.lean#L1378) · [第 38 条 · 擅自行为限制](条文补录1301.lean#L1339) · [第 39 条 · 义务](行为规范007.lean#L952) · [第 40 条 · 办理管理主体](条文补录2201.lean#L441) · [第 41 条 · 依指定依据办理](条文补录1202.lean#L468) · [第 42 条 · 法律法规转致](条文补录1002.lean#L195) · [第 45 条 · 罚款区间](数值规则.lean#L1456) · [第 47 条 · 罚款区间](条文补录003.lean#L321) · [第 48 条 · 罚款区间](条文补录003.lean#L337) |
+| [江苏省水路交通运输条例](原文/江苏省水路交通运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b7f46801885) | 76 | [第 2 条 · 地域和事项](条文补录302.lean#L1080) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1196) · [第 4 条 · 义务](行为规范007.lean#L959) · [第 6 条 · 义务](行为规范007.lean#L963) · [第 7 条 · 义务](行为规范007.lean#L967) · [第 9 条 · 规划方案核对](条文补录1401.lean#L1209) · [第 10 条 · 县级以上职责](条文补录702.lean#L508) · [第 12 条 · 办理管理主体](条文补录2201.lean#L454) · [第 14 条 · 义务](行为规范007.lean#L971) · [第 15 条 · 义务](行为规范007.lean#L975) · [第 18 条 · 数量上限](条文补录101.lean#L1882) · [第 19 条 · 义务](行为规范007.lean#L979) · [第 20 条 · 义务](行为规范007.lean#L983) · [第 22 条 · 办理管理主体](条文补录2201.lean#L467) · [第 24 条 · 规定要求核对](条文补录1401.lean#L1222) · [第 27 条 · 义务](行为规范007.lean#L987) · [第 28 条 · 依指定依据办理](条文补录1202.lean#L481) · [第 29 条 · 禁止行为](条文补录003.lean#L350) · [第 30 条 · 禁止行为](条文补录003.lean#L371) · [第 31 条 · 任一情形](条文补录003.lean#L391) · [第 35 条 · 依指定依据办理](条文补录1202.lean#L494) · [第 37 条 · 义务](行为规范007.lean#L991) · [第 38 条 · 并列两项任务](条文补录1101.lean#L1391) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L584) · [第 40 条 · 任一情形](条文补录003.lean#L407) · [第 41 条 · 义务](行为规范007.lean#L995) · [第 42 条 · 依明示要求办理](条文补录1801.lean#L597) · [第 44 条 · 义务](行为规范007.lean#L999) · [第 45 条 · 组织实施主体](条文补录2201.lean#L480) · [第 47 条 · 分句条件义务](条文补录602.lean#L1067) · [第 49 条 · 禁止行为](条文补录003.lean#L426) · [第 50 条 · 分句条件禁止](条文补录602.lean#L1080) · [第 51 条 · 日数余量](条文补录003.lean#L448) · [第 53 条 · 并列三项任务](条文补录1101.lean#L1404) · [第 55 条 · 政策表述与事项](条文补录1902.lean#L125) · [第 56 条 · 义务](行为规范007.lean#L1003) · [第 57 条 · 义务](行为规范007.lean#L1007) · [第 58 条 · 义务](行为规范007.lean#L1011) · [第 60 条 · 义务](行为规范007.lean#L1015) · [第 63 条 · 义务](行为规范007.lean#L1019) · [第 66 条 · 义务](行为规范007.lean#L1023) · [第 67 条 · 义务](行为规范007.lean#L1027) · [第 68 条 · 罚款区间](条文补录003.lean#L462) · [第 69 条 · 任一情形](条文补录003.lean#L483) · [第 70 条 · 罚款区间](数值规则.lean#L1469) |
 | [江苏省河道管理条例](原文/江苏省河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bbd183d1626) | 58 | [第 2 条 · 地域和事项](条文补录302.lean#L1097) · [第 4 条 · 义务](行为规范007.lean#L1034) · [第 5 条 · 职责分工事项](条文补录801.lean#L1106) · [第 6 条 · 乡镇和街道职责](条文补录702.lean#L521) · [第 8 条 · 主体权利行使](条文补录901.lean#L1819) · [第 11 条 · 义务](行为规范007.lean#L1038) · [第 12 条 · 依指定依据办理](条文补录1202.lean#L507) · [第 13 条 · 义务](行为规范007.lean#L1042) · [第 14 条 · 义务](行为规范007.lean#L1046) · [第 15 条 · 义务](行为规范007.lean#L1050) · [第 16 条 · 义务](行为规范007.lean#L1054) · [第 17 条 · 义务](行为规范007.lean#L1058) · [第 18 条 · 义务](行为规范007.lean#L1062) · [第 19 条 · 条件下的两项义务](条文补录602.lean#L1093) · [第 20 条 · 义务](行为规范007.lean#L1066) · [第 21 条 · 义务](行为规范007.lean#L1070) · [第 22 条 · 义务](行为规范007.lean#L1074) · [第 23 条 · 义务](行为规范007.lean#L1078) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1352) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1365) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L1378) · [第 29 条 · 义务](行为规范007.lean#L1082) · [第 31 条 · 条件义务](条文补录402.lean#L1211) · [第 32 条 · 条件义务](条文补录402.lean#L1224) · [第 36 条 · 规划方案核对](条文补录1401.lean#L1235) · [第 38 条 · 义务](行为规范007.lean#L1086) · [第 39 条 · 直接负责事项](条文补录801.lean#L1121) · [第 40 条 · 许可条件与依据](条文补录2101.lean#L298) · [第 41 条 · 分句条件义务](条文补录602.lean#L1106) · [第 42 条 · 条件义务](条文补录402.lean#L1237) · [第 44 条 · 依指定依据办理](条文补录1202.lean#L520) · [第 45 条 · 直接禁止行为](条文补录1301.lean#L1391) · [第 47 条 · 罚款区间](数值规则.lean#L1483) · [第 48 条 · 罚款区间](条文补录003.lean#L502) · [第 49 条 · 罚款区间](条文补录003.lean#L516) · [第 50 条 · 罚款区间](条文补录003.lean#L530) · [第 51 条 · 罚款区间](条文补录003.lean#L544) · [第 52 条 · 罚款区间](条文补录003.lean#L557) · [第 53 条 · 罚款区间](条文补录003.lean#L570) · [第 54 条 · 罚款区间](条文补录003.lean#L586) · [第 55 条 · 罚款区间](条文补录003.lean#L602) |
 | [江苏省法律援助条例](原文/江苏省法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192b2f7ae1a077c) | 50 | [第 2 条 · 地域和事项](条文补录302.lean#L1113) · [第 4 条 · 义务](行为规范008.lean#L12) · [第 8 条 · 政策表述与事项](条文补录1902.lean#L139) · [第 9 条 · 义务](行为规范008.lean#L16) · [第 11 条 · 义务](行为规范008.lean#L20) · [第 14 条 · 会同办理](条文补录1202.lean#L533) · [第 15 条 · 义务](行为规范008.lean#L24) · [第 20 条 · 任一情形](条文补录003.lean#L616) · [第 21 条 · 分句条件义务](条文补录602.lean#L1119) · [第 23 条 · 义务](行为规范008.lean#L28) · [第 25 条 · 主体许可行为](条文补录902.lean#L12) · [第 28 条 · 分句条件义务](条文补录602.lean#L1132) · [第 30 条 · 任一情形](条文补录003.lean#L634) · [第 31 条 · 期限余量](数值规则.lean#L1496) · [第 32 条 · 及时办理](条文补录1202.lean#L546) · [第 33 条 · 阶段禁止](条文补录501.lean#L951) · [第 34 条 · 义务](行为规范008.lean#L32) · [第 35 条 · 日数余量](条文补录003.lean#L650) · [第 36 条 · 义务](行为规范008.lean#L36) · [第 37 条 · 义务](行为规范008.lean#L40) · [第 39 条 · 义务](行为规范008.lean#L44) · [第 40 条 · 条件义务](条文补录402.lean#L1250) · [第 43 条 · 义务](行为规范008.lean#L48) · [第 44 条 · 建立或设立事项](条文补录1601.lean#L1091) · [第 45 条 · 建立或设立事项](条文补录1601.lean#L1104) · [第 46 条 · 义务](行为规范008.lean#L52) · [第 49 条 · 刑事责任分支](条文补录1002.lean#L208) · [第 50 条 · 施行日](条文补录003.lean#L664) |
 | [江苏省洪泽湖保护条例](原文/江苏省洪泽湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bbae774391a) | 56 | [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1117) · [第 6 条 · 义务](行为规范008.lean#L59) · [第 7 条 · 鼓励与支持事项](条文补录1502.lean#L544) · [第 8 条 · 义务](行为规范008.lean#L63) · [第 11 条 · 义务](行为规范008.lean#L67) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L610) · [第 14 条 · 分项禁止](条文补录302.lean#L1130) · [第 15 条 · 义务](行为规范008.lean#L71) · [第 16 条 · 义务](行为规范008.lean#L75) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1404) · [第 18 条 · 规划方案核对](条文补录1401.lean#L1248) · [第 19 条 · 直接负责事项](条文补录801.lean#L1136) · [第 20 条 · 义务](行为规范008.lean#L79) · [第 21 条 · 并列义务](条文补录402.lean#L1263) · [第 23 条 · 义务](行为规范008.lean#L83) · [第 24 条 · 义务](行为规范008.lean#L87) · [第 25 条 · 义务](行为规范008.lean#L91) · [第 27 条 · 条件义务](条文补录402.lean#L1276) · [第 28 条 · 义务](行为规范008.lean#L95) · [第 29 条 · 义务](行为规范008.lean#L99) · [第 30 条 · 义务](行为规范008.lean#L103) · [第 32 条 · 义务](行为规范008.lean#L107) · [第 34 条 · 许可条件与依据](条文补录2101.lean#L311) · [第 35 条 · 组织开展活动](条文补录1701.lean#L649) · [第 36 条 · 许可条件与依据](条文补录2101.lean#L324) · [第 37 条 · 义务](行为规范008.lean#L111) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L1417) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L1430) · [第 40 条 · 义务](行为规范008.lean#L115) · [第 41 条 · 义务](行为规范008.lean#L119) · [第 42 条 · 义务](行为规范008.lean#L123) · [第 43 条 · 义务](行为规范008.lean#L127) · [第 44 条 · 义务](行为规范008.lean#L131) · [第 45 条 · 加强工作](条文补录1701.lean#L662) · [第 46 条 · 根据实际情况办理](条文补录1801.lean#L623) · [第 47 条 · 义务](行为规范008.lean#L135) · [第 48 条 · 义务](行为规范008.lean#L139) · [第 49 条 · 法律法规转致](条文补录1002.lean#L221) · [第 50 条 · 刑事责任分支](条文补录1002.lean#L234) · [第 51 条 · 罚款区间](数值规则.lean#L1509) · [第 53 条 · 义务](行为规范008.lean#L143) |
-| [江苏省测绘地理信息条例](原文/江苏省测绘地理信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161c5a7de120594) | 64 | [第 3 条 · 义务](行为规范008.lean#L150) · [第 5 条 · 义务](行为规范008.lean#L154) · [第 6 条 · 直接负责事项](条文补录801.lean#L1151) · [第 7 条 · 并列义务](条文补录402.lean#L1289) · [第 8 条 · 义务](行为规范008.lean#L158) · [第 9 条 · 义务](行为规范008.lean#L162) · [第 12 条 · 条件义务](条文补录402.lean#L1302) · [第 13 条 · 义务](行为规范008.lean#L166) · [第 14 条 · 条件义务](条文补录402.lean#L1315) · [第 16 条 · 条件义务](条文补录402.lean#L1328) · [第 19 条 · 条件义务](条文补录402.lean#L1341) · [第 20 条 · 条件义务](条文补录402.lean#L1354) · [第 22 条 · 条件下的两项义务](条文补录602.lean#L1145) · [第 23 条 · 规定要求核对](条文补录1401.lean#L1261) · [第 25 条 · 义务](行为规范008.lean#L170) · [第 27 条 · 加强工作](条文补录1701.lean#L675) · [第 28 条 · 依指定依据办理](条文补录1202.lean#L559) · [第 29 条 · 义务](行为规范008.lean#L174) · [第 30 条 · 分句条件义务](条文补录602.lean#L1158) · [第 31 条 · 工作日数余量](条文补录003.lean#L677) · [第 32 条 · 义务](行为规范008.lean#L178) · [第 34 条 · 义务](行为规范008.lean#L182) · [第 35 条 · 义务](行为规范008.lean#L186) · [第 36 条 · 组织活动](条文补录1701.lean#L688) · [第 37 条 · 并列义务](条文补录402.lean#L1367) · [第 38 条 · 禁止](行为规范008.lean#L190) · [第 40 条 · 义务](行为规范008.lean#L194) · [第 41 条 · 义务](行为规范008.lean#L198) · [第 43 条 · 义务](行为规范008.lean#L202) · [第 44 条 · 分句条件义务](条文补录602.lean#L1171) · [第 45 条 · 义务](行为规范008.lean#L206) · [第 48 条 · 禁止](行为规范008.lean#L210) · [第 49 条 · 条件义务](条文补录402.lean#L1380) · [第 50 条 · 工作日数余量](条文补录003.lean#L691) · [第 51 条 · 义务](行为规范008.lean#L214) · [第 52 条 · 义务](行为规范008.lean#L218) · [第 53 条 · 逐年办理](条文补录1202.lean#L572) · [第 54 条 · 义务](行为规范008.lean#L222) · [第 55 条 · 义务](行为规范008.lean#L226) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L1130) · [第 57 条 · 刑事责任分支](条文补录1002.lean#L247) · [第 58 条 · 罚款区间](数值规则.lean#L1524) · [第 59 条 · 罚款区间](条文补录003.lean#L704) · [第 60 条 · 罚款区间](条文补录003.lean#L717) |
+| [江苏省测绘地理信息条例](原文/江苏省测绘地理信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161c5a7de120594) | 64 | [第 3 条 · 义务](行为规范008.lean#L150) · [第 5 条 · 义务](行为规范008.lean#L154) · [第 6 条 · 直接负责事项](条文补录801.lean#L1151) · [第 7 条 · 并列义务](条文补录402.lean#L1289) · [第 8 条 · 义务](行为规范008.lean#L158) · [第 9 条 · 义务](行为规范008.lean#L162) · [第 12 条 · 条件义务](条文补录402.lean#L1302) · [第 13 条 · 义务](行为规范008.lean#L166) · [第 14 条 · 条件义务](条文补录402.lean#L1315) · [第 16 条 · 条件义务](条文补录402.lean#L1328) · [第 19 条 · 条件义务](条文补录402.lean#L1341) · [第 20 条 · 条件义务](条文补录402.lean#L1354) · [第 22 条 · 条件下的两项义务](条文补录602.lean#L1145) · [第 23 条 · 规定要求核对](条文补录1401.lean#L1261) · [第 25 条 · 义务](行为规范008.lean#L170) · [第 27 条 · 加强工作](条文补录1701.lean#L675) · [第 28 条 · 依指定依据办理](条文补录1202.lean#L559) · [第 29 条 · 义务](行为规范008.lean#L174) · [第 30 条 · 分句条件义务](条文补录602.lean#L1158) · [第 31 条 · 工作日数余量](条文补录003.lean#L677) · [第 32 条 · 义务](行为规范008.lean#L178) · [第 34 条 · 义务](行为规范008.lean#L182) · [第 35 条 · 义务](行为规范008.lean#L186) · [第 36 条 · 组织活动](条文补录1701.lean#L688) · [第 37 条 · 并列义务](条文补录402.lean#L1367) · [第 38 条 · 禁止](行为规范008.lean#L190) · [第 40 条 · 义务](行为规范008.lean#L194) · [第 41 条 · 义务](行为规范008.lean#L198) · [第 43 条 · 义务](行为规范008.lean#L202) · [第 44 条 · 分句条件义务](条文补录602.lean#L1171) · [第 45 条 · 义务](行为规范008.lean#L206) · [第 46 条 · 组织实施主体](条文补录2201.lean#L493) · [第 48 条 · 禁止](行为规范008.lean#L210) · [第 49 条 · 条件义务](条文补录402.lean#L1380) · [第 50 条 · 工作日数余量](条文补录003.lean#L691) · [第 51 条 · 义务](行为规范008.lean#L214) · [第 52 条 · 义务](行为规范008.lean#L218) · [第 53 条 · 逐年办理](条文补录1202.lean#L572) · [第 54 条 · 义务](行为规范008.lean#L222) · [第 55 条 · 义务](行为规范008.lean#L226) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L1130) · [第 57 条 · 刑事责任分支](条文补录1002.lean#L247) · [第 58 条 · 罚款区间](数值规则.lean#L1524) · [第 59 条 · 罚款区间](条文补录003.lean#L704) · [第 60 条 · 罚款区间](条文补录003.lean#L717) |
 | [江苏省海域使用管理条例](原文/江苏省海域使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176d160256f48a5) | 44 | [第 5 条 · 并列三项任务](条文补录1101.lean#L1417) · [第 7 条 · 义务](行为规范008.lean#L233) · [第 10 条 · 期限余量](数值规则.lean#L1537) · [第 11 条 · 义务](行为规范008.lean#L237) · [第 16 条 · 工作日数余量](条文补录003.lean#L730) · [第 18 条 · 义务](行为规范008.lean#L241) · [第 25 条 · 条件禁止](条文补录402.lean#L1393) · [第 27 条 · 加强工作](条文补录1701.lean#L701) · [第 29 条 · 分项义务](条文补录302.lean#L1153) · [第 30 条 · 规定要求核对](条文补录1401.lean#L1274) · [第 33 条 · 阶段义务](条文补录501.lean#L964) · [第 34 条 · 义务](行为规范008.lean#L245) · [第 36 条 · 倍数罚款](条文补录101.lean#L1896) · [第 38 条 · 倍数罚款](条文补录101.lean#L1910) · [第 39 条 · 罚款区间](条文补录003.lean#L745) · [第 40 条 · 分句条件义务](条文补录602.lean#L1184) |
-| [江苏省海洋环境保护条例](原文/江苏省海洋环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb249bb38d0) | 38 | [第 4 条 · 义务](行为规范008.lean#L252) · [第 5 条 · 条件义务](条文补录402.lean#L1406) · [第 6 条 · 逐年办理](条文补录1202.lean#L585) · [第 7 条 · 并列两项任务](条文补录1101.lean#L1430) · [第 8 条 · 义务](行为规范008.lean#L256) · [第 10 条 · 义务](行为规范008.lean#L260) · [第 11 条 · 义务](行为规范008.lean#L264) · [第 12 条 · 义务](行为规范008.lean#L268) · [第 13 条 · 义务](行为规范008.lean#L272) · [第 14 条 · 义务](行为规范008.lean#L276) · [第 16 条 · 义务](行为规范008.lean#L280) · [第 18 条 · 义务](行为规范008.lean#L284) · [第 19 条 · 分句条件义务](条文补录602.lean#L1197) · [第 20 条 · 义务](行为规范008.lean#L288) · [第 21 条 · 条件下的两项义务](条文补录602.lean#L1210) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1443) · [第 25 条 · 义务](行为规范008.lean#L292) · [第 33 条 · 法律行政法规转致](条文补录1002.lean#L260) · [第 34 条 · 罚款区间](条文补录003.lean#L758) · [第 35 条 · 罚款区间](条文补录003.lean#L771) · [第 36 条 · 罚款区间](数值规则.lean#L1552) |
+| [江苏省海洋环境保护条例](原文/江苏省海洋环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb249bb38d0) | 38 | [第 4 条 · 义务](行为规范008.lean#L252) · [第 5 条 · 条件义务](条文补录402.lean#L1406) · [第 6 条 · 逐年办理](条文补录1202.lean#L585) · [第 7 条 · 并列两项任务](条文补录1101.lean#L1430) · [第 8 条 · 义务](行为规范008.lean#L256) · [第 10 条 · 义务](行为规范008.lean#L260) · [第 11 条 · 义务](行为规范008.lean#L264) · [第 12 条 · 义务](行为规范008.lean#L268) · [第 13 条 · 义务](行为规范008.lean#L272) · [第 14 条 · 义务](行为规范008.lean#L276) · [第 16 条 · 义务](行为规范008.lean#L280) · [第 18 条 · 义务](行为规范008.lean#L284) · [第 19 条 · 分句条件义务](条文补录602.lean#L1197) · [第 20 条 · 义务](行为规范008.lean#L288) · [第 21 条 · 条件下的两项义务](条文补录602.lean#L1210) · [第 22 条 · 办理管理主体](条文补录2201.lean#L506) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1443) · [第 25 条 · 义务](行为规范008.lean#L292) · [第 33 条 · 法律行政法规转致](条文补录1002.lean#L260) · [第 34 条 · 罚款区间](条文补录003.lean#L758) · [第 35 条 · 罚款区间](条文补录003.lean#L771) · [第 36 条 · 罚款区间](数值规则.lean#L1552) |
 | [江苏省海洋经济促进条例](原文/江苏省海洋经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016a6731f94606e9) | 52 | [第 7 条 · 县级以上职责](条文补录702.lean#L534) · [第 8 条 · 健全或完善事项](条文补录1601.lean#L1143) · [第 10 条 · 义务](行为规范002.lean#L253) · [第 11 条 · 鼓励与支持事项](条文补录1502.lean#L558) · [第 14 条 · 政策表述与事项](条文补录1902.lean#L153) · [第 15 条 · 义务](行为规范002.lean#L257) · [第 16 条 · 义务](行为规范002.lean#L261) · [第 18 条 · 义务](行为规范002.lean#L265) · [第 19 条 · 义务](行为规范002.lean#L269) · [第 20 条 · 义务](行为规范002.lean#L273) · [第 23 条 · 义务](行为规范002.lean#L277) · [第 25 条 · 义务](行为规范002.lean#L281) · [第 26 条 · 义务](行为规范002.lean#L285) · [第 27 条 · 义务](行为规范002.lean#L289) · [第 28 条 · 义务](行为规范002.lean#L293) · [第 31 条 · 义务](行为规范002.lean#L297) · [第 34 条 · 纳入或列入事项](条文补录1601.lean#L1156) · [第 35 条 · 义务](行为规范002.lean#L301) · [第 38 条 · 义务](行为规范002.lean#L305) · [第 39 条 · 鼓励事项](条文补录1502.lean#L572) · [第 41 条 · 义务](行为规范002.lean#L309) · [第 42 条 · 义务](行为规范002.lean#L313) · [第 44 条 · 支持事项](条文补录1502.lean#L586) · [第 47 条 · 义务](行为规范002.lean#L317) · [第 48 条 · 义务](行为规范002.lean#L321) · [第 49 条 · 义务](行为规范002.lean#L325) · [第 50 条 · 并列四项任务](条文补录1101.lean#L1443) · [第 51 条 · 义务](行为规范002.lean#L329) |
 | [江苏省消费者权益保护条例](原文/江苏省消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a520c49ed0d11) | 66 | [第 4 条 · 并列三项任务](条文补录1101.lean#L1456) · [第 5 条 · 主体权利行使](条文补录902.lean#L25) · [第 7 条 · 分句条件义务](条文补录602.lean#L1223) · [第 9 条 · 及时办理](条文补录1202.lean#L598) · [第 12 条 · 条件下的两项义务](条文补录602.lean#L1236) · [第 13 条 · 阶段义务](条文补录501.lean#L977) · [第 14 条 · 条件许可行为](条文补录902.lean#L38) · [第 15 条 · 分句条件义务](条文补录602.lean#L1249) · [第 16 条 · 规定要求核对](条文补录1401.lean#L1287) · [第 17 条 · 立即办理](条文补录1202.lean#L611) · [第 19 条 · 数量下限](条文补录101.lean#L1927) · [第 20 条 · 期限余量](数值规则.lean#L1565) · [第 23 条 · 任一情形](条文补录003.lean#L784) · [第 24 条 · 任一情形](条文补录003.lean#L804) · [第 25 条 · 任一情形](条文补录003.lean#L824) · [第 27 条 · 条件义务](条文补录402.lean#L1419) · [第 28 条 · 日数余量](条文补录003.lean#L843) · [第 31 条 · 日数余量](条文补录003.lean#L859) · [第 33 条 · 分句条件义务](条文补录602.lean#L1262) · [第 34 条 · 阶段义务](条文补录501.lean#L990) · [第 35 条 · 义务](行为规范008.lean#L299) · [第 36 条 · 义务](行为规范008.lean#L303) · [第 37 条 · 义务](行为规范008.lean#L307) · [第 39 条 · 数量下限](条文补录101.lean#L1939) · [第 41 条 · 条件下的两项义务](条文补录602.lean#L1275) · [第 42 条 · 任一情形](条文补录003.lean#L874) · [第 43 条 · 条件权利行使](条文补录902.lean#L51) · [第 45 条 · 义务](行为规范008.lean#L311) · [第 46 条 · 并列三项任务](条文补录1101.lean#L1469) · [第 48 条 · 义务](行为规范008.lean#L315) · [第 52 条 · 分项义务](条文补录302.lean#L1177) · [第 53 条 · 主体许可行为](条文补录902.lean#L64) · [第 54 条 · 工作日数余量](条文补录003.lean#L892) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L337) · [第 56 条 · 鼓励事项](条文补录1502.lean#L600) · [第 57 条 · 工作日数余量](条文补录003.lean#L906) · [第 58 条 · 工作日数余量](条文补录003.lean#L919) · [第 59 条 · 法律转致](条文补录1002.lean#L273) · [第 61 条 · 罚款区间](条文补录003.lean#L933) · [第 62 条 · 罚款区间](条文补录003.lean#L949) · [第 63 条 · 罚款区间](条文补录003.lean#L962) · [第 64 条 · 刑事责任分支](条文补录1002.lean#L286) |
-| [江苏省消防条例](原文/江苏省消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5d91018653f61bbd4f61) | 94 | [第 2 条 · 地域和事项](条文补录302.lean#L1198) · [第 4 条 · 直接负责事项](条文补录801.lean#L1166) · [第 5 条 · 义务](行为规范008.lean#L322) · [第 6 条 · 普遍义务](条文补录702.lean#L547) · [第 12 条 · 分项义务](条文补录302.lean#L1214) · [第 16 条 · 各级职责](条文补录702.lean#L560) · [第 18 条 · 分项义务](条文补录302.lean#L1234) · [第 20 条 · 清单义务适用](条文补录2001.lean#L195) · [第 21 条 · 义务](行为规范008.lean#L326) · [第 24 条 · 义务](行为规范008.lean#L330) · [第 28 条 · 标准规范核对](条文补录1401.lean#L1300) · [第 29 条 · 条件义务](条文补录402.lean#L1432) · [第 30 条 · 条件义务](条文补录402.lean#L1445) · [第 31 条 · 义务](行为规范008.lean#L334) · [第 32 条 · 乡镇和街道职责](条文补录702.lean#L573) · [第 35 条 · 规定要求核对](条文补录1401.lean#L1313) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L350) · [第 38 条 · 县级以上职责](条文补录702.lean#L586) · [第 40 条 · 条件义务](条文补录402.lean#L1458) · [第 42 条 · 及时办理](条文补录1202.lean#L624) · [第 43 条 · 分句条件义务](条文补录602.lean#L1288) · [第 45 条 · 阶段义务](条文补录501.lean#L1003) · [第 50 条 · 分句条件义务](条文补录602.lean#L1301) · [第 51 条 · 义务](行为规范008.lean#L338) · [第 52 条 · 规定要求核对](条文补录1401.lean#L1326) · [第 53 条 · 直接禁止行为](条文补录1301.lean#L1456) · [第 55 条 · 义务](行为规范008.lean#L342) · [第 56 条 · 周期办理](条文补录1202.lean#L637) · [第 58 条 · 义务](行为规范008.lean#L346) · [第 60 条 · 义务](行为规范008.lean#L350) · [第 61 条 · 并列两项任务](条文补录1101.lean#L1482) · [第 62 条 · 义务](行为规范008.lean#L354) · [第 63 条 · 建立或设立事项](条文补录1601.lean#L1169) · [第 64 条 · 义务](行为规范008.lean#L358) · [第 65 条 · 立即办理](条文补录1202.lean#L650) · [第 66 条 · 阶段义务](条文补录501.lean#L1016) · [第 68 条 · 分句条件义务](条文补录602.lean#L1314) · [第 69 条 · 义务](行为规范008.lean#L362) · [第 70 条 · 数量下限](条文补录101.lean#L1952) · [第 74 条 · 义务](行为规范008.lean#L366) · [第 76 条 · 法律行政法规转致](条文补录1002.lean#L299) · [第 77 条 · 罚款区间](条文补录003.lean#L979) · [第 78 条 · 罚款区间](条文补录003.lean#L992) · [第 79 条 · 罚款区间](条文补录003.lean#L1006) · [第 80 条 · 罚款区间](条文补录003.lean#L1019) · [第 82 条 · 罚款区间](条文补录003.lean#L1032) · [第 83 条 · 罚款区间](条文补录003.lean#L1045) · [第 84 条 · 罚款区间](条文补录003.lean#L1061) · [第 85 条 · 罚款区间](条文补录003.lean#L1074) · [第 86 条 · 罚款区间](数值规则.lean#L1578) · [第 87 条 · 罚款区间](条文补录003.lean#L1087) · [第 88 条 · 罚款区间](条文补录003.lean#L1100) · [第 89 条 · 罚款区间](条文补录003.lean#L1113) · [第 90 条 · 刑事责任分支](条文补录1002.lean#L312) · [第 91 条 · 列举情形之一](条文补录302.lean#L1254) |
-| [江苏省渔业港口和渔业船舶管理条例](原文/江苏省渔业港口和渔业船舶管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee403f840242) | 53 | [第 3 条 · 县级以上职责](条文补录702.lean#L599) · [第 4 条 · 义务](行为规范008.lean#L373) · [第 6 条 · 义务](行为规范008.lean#L377) · [第 7 条 · 规划方案核对](条文补录1401.lean#L1339) · [第 9 条 · 鼓励事项](条文补录1502.lean#L614) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L363) · [第 11 条 · 义务](行为规范008.lean#L381) · [第 14 条 · 禁止](行为规范008.lean#L385) · [第 18 条 · 义务](行为规范008.lean#L389) · [第 19 条 · 义务](行为规范008.lean#L393) · [第 20 条 · 条件义务](条文补录402.lean#L1471) · [第 21 条 · 义务](行为规范008.lean#L397) · [第 25 条 · 义务](行为规范008.lean#L401) · [第 27 条 · 义务](行为规范008.lean#L405) · [第 31 条 · 条件义务](条文补录402.lean#L1484) · [第 32 条 · 义务](行为规范008.lean#L409) · [第 35 条 · 日数余量](条文补录003.lean#L1126) · [第 37 条 · 义务](行为规范008.lean#L413) · [第 38 条 · 条件义务](条文补录402.lean#L1497) · [第 39 条 · 两项禁止](条文补录602.lean#L1327) · [第 40 条 · 义务](行为规范008.lean#L417) · [第 41 条 · 条件下的两项义务](条文补录602.lean#L1340) · [第 42 条 · 义务](行为规范008.lean#L421) · [第 43 条 · 法律法规转致](条文补录1002.lean#L325) · [第 44 条 · 罚款区间](条文补录003.lean#L1145) · [第 45 条 · 罚款区间](条文补录003.lean#L1158) · [第 46 条 · 罚款区间](条文补录003.lean#L1171) · [第 47 条 · 罚款区间](条文补录003.lean#L1184) · [第 48 条 · 罚款区间](数值规则.lean#L1591) · [第 50 条 · 罚款区间](条文补录003.lean#L1197) |
-| [江苏省渔业管理条例](原文/江苏省渔业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee3fa133023a) | 47 | [第 3 条 · 义务](行为规范008.lean#L428) · [第 4 条 · 职责分工事项](条文补录801.lean#L1181) · [第 5 条 · 义务](行为规范008.lean#L432) · [第 7 条 · 分项义务](条文补录302.lean#L1275) · [第 8 条 · 分句条件义务](条文补录602.lean#L1353) · [第 10 条 · 义务](行为规范008.lean#L436) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L1469) · [第 12 条 · 阶段义务](条文补录501.lean#L1029) · [第 13 条 · 任一情形](条文补录003.lean#L1210) · [第 14 条 · 条件许可行为](条文补录902.lean#L77) · [第 18 条 · 分句条件义务](条文补录602.lean#L1366) · [第 23 条 · 任一情形](条文补录003.lean#L1228) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1482) · [第 28 条 · 义务](行为规范008.lean#L440) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L1495) · [第 30 条 · 阶段义务](条文补录501.lean#L1042) · [第 31 条 · 县级以上职责](条文补录702.lean#L612) · [第 32 条 · 并列四项任务](条文补录1101.lean#L1495) · [第 33 条 · 条件禁止](条文补录402.lean#L1510) · [第 34 条 · 并列两项任务](条文补录1101.lean#L1508) · [第 35 条 · 义务](行为规范008.lean#L444) · [第 37 条 · 罚款区间](条文补录003.lean#L1245) · [第 38 条 · 倍数罚款](条文补录101.lean#L1964) · [第 39 条 · 罚款区间](数值规则.lean#L1604) · [第 42 条 · 罚款上限](条文补录101.lean#L1978) · [第 43 条 · 罚款区间](条文补录003.lean#L1258) · [第 45 条 · 条件许可行为](条文补录902.lean#L90) · [第 46 条 · 刑事责任分支](条文补录1002.lean#L338) |
+| [江苏省消防条例](原文/江苏省消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5d91018653f61bbd4f61) | 94 | [第 2 条 · 地域和事项](条文补录302.lean#L1198) · [第 4 条 · 直接负责事项](条文补录801.lean#L1166) · [第 5 条 · 义务](行为规范008.lean#L322) · [第 6 条 · 普遍义务](条文补录702.lean#L547) · [第 12 条 · 分项义务](条文补录302.lean#L1214) · [第 16 条 · 各级职责](条文补录702.lean#L560) · [第 18 条 · 分项义务](条文补录302.lean#L1234) · [第 20 条 · 清单义务适用](条文补录2001.lean#L195) · [第 21 条 · 义务](行为规范008.lean#L326) · [第 24 条 · 义务](行为规范008.lean#L330) · [第 28 条 · 标准规范核对](条文补录1401.lean#L1300) · [第 29 条 · 条件义务](条文补录402.lean#L1432) · [第 30 条 · 条件义务](条文补录402.lean#L1445) · [第 31 条 · 义务](行为规范008.lean#L334) · [第 32 条 · 乡镇和街道职责](条文补录702.lean#L573) · [第 35 条 · 规定要求核对](条文补录1401.lean#L1313) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L350) · [第 38 条 · 县级以上职责](条文补录702.lean#L586) · [第 40 条 · 条件义务](条文补录402.lean#L1458) · [第 42 条 · 及时办理](条文补录1202.lean#L624) · [第 43 条 · 分句条件义务](条文补录602.lean#L1288) · [第 45 条 · 阶段义务](条文补录501.lean#L1003) · [第 50 条 · 分句条件义务](条文补录602.lean#L1301) · [第 51 条 · 义务](行为规范008.lean#L338) · [第 52 条 · 规定要求核对](条文补录1401.lean#L1326) · [第 53 条 · 直接禁止行为](条文补录1301.lean#L1456) · [第 55 条 · 义务](行为规范008.lean#L342) · [第 56 条 · 周期办理](条文补录1202.lean#L637) · [第 58 条 · 义务](行为规范008.lean#L346) · [第 60 条 · 义务](行为规范008.lean#L350) · [第 61 条 · 并列两项任务](条文补录1101.lean#L1482) · [第 62 条 · 义务](行为规范008.lean#L354) · [第 63 条 · 建立或设立事项](条文补录1601.lean#L1169) · [第 64 条 · 义务](行为规范008.lean#L358) · [第 65 条 · 立即办理](条文补录1202.lean#L650) · [第 66 条 · 阶段义务](条文补录501.lean#L1016) · [第 67 条 · 办理管理主体](条文补录2201.lean#L519) · [第 68 条 · 分句条件义务](条文补录602.lean#L1314) · [第 69 条 · 义务](行为规范008.lean#L362) · [第 70 条 · 数量下限](条文补录101.lean#L1952) · [第 73 条 · 制定编制主体](条文补录2201.lean#L532) · [第 74 条 · 义务](行为规范008.lean#L366) · [第 76 条 · 法律行政法规转致](条文补录1002.lean#L299) · [第 77 条 · 罚款区间](条文补录003.lean#L979) · [第 78 条 · 罚款区间](条文补录003.lean#L992) · [第 79 条 · 罚款区间](条文补录003.lean#L1006) · [第 80 条 · 罚款区间](条文补录003.lean#L1019) · [第 82 条 · 罚款区间](条文补录003.lean#L1032) · [第 83 条 · 罚款区间](条文补录003.lean#L1045) · [第 84 条 · 罚款区间](条文补录003.lean#L1061) · [第 85 条 · 罚款区间](条文补录003.lean#L1074) · [第 86 条 · 罚款区间](数值规则.lean#L1578) · [第 87 条 · 罚款区间](条文补录003.lean#L1087) · [第 88 条 · 罚款区间](条文补录003.lean#L1100) · [第 89 条 · 罚款区间](条文补录003.lean#L1113) · [第 90 条 · 刑事责任分支](条文补录1002.lean#L312) · [第 91 条 · 列举情形之一](条文补录302.lean#L1254) |
+| [江苏省渔业港口和渔业船舶管理条例](原文/江苏省渔业港口和渔业船舶管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee403f840242) | 53 | [第 3 条 · 县级以上职责](条文补录702.lean#L599) · [第 4 条 · 义务](行为规范008.lean#L373) · [第 6 条 · 义务](行为规范008.lean#L377) · [第 7 条 · 规划方案核对](条文补录1401.lean#L1339) · [第 9 条 · 鼓励事项](条文补录1502.lean#L614) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L363) · [第 11 条 · 义务](行为规范008.lean#L381) · [第 13 条 · 制定编制主体](条文补录2201.lean#L545) · [第 14 条 · 禁止](行为规范008.lean#L385) · [第 18 条 · 义务](行为规范008.lean#L389) · [第 19 条 · 义务](行为规范008.lean#L393) · [第 20 条 · 条件义务](条文补录402.lean#L1471) · [第 21 条 · 义务](行为规范008.lean#L397) · [第 25 条 · 义务](行为规范008.lean#L401) · [第 27 条 · 义务](行为规范008.lean#L405) · [第 31 条 · 条件义务](条文补录402.lean#L1484) · [第 32 条 · 义务](行为规范008.lean#L409) · [第 35 条 · 日数余量](条文补录003.lean#L1126) · [第 37 条 · 义务](行为规范008.lean#L413) · [第 38 条 · 条件义务](条文补录402.lean#L1497) · [第 39 条 · 两项禁止](条文补录602.lean#L1327) · [第 40 条 · 义务](行为规范008.lean#L417) · [第 41 条 · 条件下的两项义务](条文补录602.lean#L1340) · [第 42 条 · 义务](行为规范008.lean#L421) · [第 43 条 · 法律法规转致](条文补录1002.lean#L325) · [第 44 条 · 罚款区间](条文补录003.lean#L1145) · [第 45 条 · 罚款区间](条文补录003.lean#L1158) · [第 46 条 · 罚款区间](条文补录003.lean#L1171) · [第 47 条 · 罚款区间](条文补录003.lean#L1184) · [第 48 条 · 罚款区间](数值规则.lean#L1591) · [第 50 条 · 罚款区间](条文补录003.lean#L1197) |
+| [江苏省渔业管理条例](原文/江苏省渔业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eee3fa133023a) | 47 | [第 3 条 · 义务](行为规范008.lean#L428) · [第 4 条 · 职责分工事项](条文补录801.lean#L1181) · [第 5 条 · 义务](行为规范008.lean#L432) · [第 7 条 · 分项义务](条文补录302.lean#L1275) · [第 8 条 · 分句条件义务](条文补录602.lean#L1353) · [第 10 条 · 义务](行为规范008.lean#L436) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L1469) · [第 12 条 · 阶段义务](条文补录501.lean#L1029) · [第 13 条 · 任一情形](条文补录003.lean#L1210) · [第 14 条 · 条件许可行为](条文补录902.lean#L77) · [第 15 条 · 制定编制主体](条文补录2201.lean#L558) · [第 18 条 · 分句条件义务](条文补录602.lean#L1366) · [第 23 条 · 任一情形](条文补录003.lean#L1228) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1482) · [第 28 条 · 义务](行为规范008.lean#L440) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L1495) · [第 30 条 · 阶段义务](条文补录501.lean#L1042) · [第 31 条 · 县级以上职责](条文补录702.lean#L612) · [第 32 条 · 并列四项任务](条文补录1101.lean#L1495) · [第 33 条 · 条件禁止](条文补录402.lean#L1510) · [第 34 条 · 并列两项任务](条文补录1101.lean#L1508) · [第 35 条 · 义务](行为规范008.lean#L444) · [第 37 条 · 罚款区间](条文补录003.lean#L1245) · [第 38 条 · 倍数罚款](条文补录101.lean#L1964) · [第 39 条 · 罚款区间](数值规则.lean#L1604) · [第 42 条 · 罚款上限](条文补录101.lean#L1978) · [第 43 条 · 罚款区间](条文补录003.lean#L1258) · [第 45 条 · 条件许可行为](条文补录902.lean#L90) · [第 46 条 · 刑事责任分支](条文补录1002.lean#L338) |
 | [江苏省湖泊保护条例](原文/江苏省湖泊保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bba3b1a1606) | 24 | [第 2 条 · 纳入或列入事项](条文补录1601.lean#L1182) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1352) · [第 4 条 · 义务](行为规范002.lean#L336) · [第 5 条 · 县级以上职责](条文补录702.lean#L625) · [第 7 条 · 并列义务](条文补录402.lean#L1523) · [第 8 条 · 会同办理](条文补录1202.lean#L663) · [第 10 条 · 义务](行为规范002.lean#L340) · [第 12 条 · 分项禁止](条文补录302.lean#L1295) · [第 13 条 · 义务](行为规范002.lean#L344) · [第 14 条 · 规划方案核对](条文补录1401.lean#L1365) · [第 15 条 · 及时办理](条文补录1202.lean#L676) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1508) · [第 17 条 · 条件下的两项禁止](条文补录602.lean#L1379) · [第 18 条 · 义务](行为规范002.lean#L348) · [第 19 条 · 义务](行为规范002.lean#L352) · [第 20 条 · 义务](行为规范002.lean#L356) |
-| [江苏省湿地保护条例](原文/江苏省湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bc67bb04853) | 56 | [第 2 条 · 数量上限](条文补录101.lean#L1989) · [第 7 条 · 并列三项任务](条文补录1101.lean#L1521) · [第 8 条 · 鼓励与支持事项](条文补录1502.lean#L628) · [第 9 条 · 义务](行为规范008.lean#L451) · [第 10 条 · 各级职责](条文补录702.lean#L638) · [第 11 条 · 义务](行为规范008.lean#L455) · [第 12 条 · 义务](行为规范008.lean#L459) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L376) · [第 16 条 · 义务](行为规范008.lean#L463) · [第 18 条 · 条件义务](条文补录402.lean#L1536) · [第 19 条 · 工作日数余量](条文补录003.lean#L1272) · [第 20 条 · 条件义务](条文补录402.lean#L1549) · [第 21 条 · 数量上限](条文补录101.lean#L2002) · [第 22 条 · 义务](行为规范008.lean#L467) · [第 23 条 · 县级以上职责](条文补录702.lean#L651) · [第 24 条 · 条件许可行为](条文补录902.lean#L103) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L167) · [第 27 条 · 条件下的两项义务](条文补录602.lean#L1392) · [第 28 条 · 加强工作](条文补录1701.lean#L714) · [第 29 条 · 义务](行为规范008.lean#L471) · [第 30 条 · 各级职责](条文补录702.lean#L664) · [第 31 条 · 义务](行为规范008.lean#L475) · [第 32 条 · 立即办理](条文补录1202.lean#L689) · [第 33 条 · 鼓励事项](条文补录1502.lean#L642) · [第 34 条 · 义务](行为规范008.lean#L479) · [第 35 条 · 义务](行为规范008.lean#L483) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L636) · [第 37 条 · 义务](行为规范008.lean#L487) · [第 38 条 · 主体许可行为](条文补录902.lean#L116) · [第 39 条 · 义务](行为规范008.lean#L491) · [第 41 条 · 义务](行为规范008.lean#L495) · [第 42 条 · 义务](行为规范008.lean#L499) · [第 43 条 · 义务](行为规范008.lean#L503) · [第 45 条 · 义务](行为规范008.lean#L507) · [第 46 条 · 义务](行为规范008.lean#L511) · [第 48 条 · 法律行政法规转致](条文补录1002.lean#L351) · [第 49 条 · 罚款区间](条文补录003.lean#L1289) · [第 50 条 · 罚款区间](数值规则.lean#L1621) · [第 54 条 · 条件许可行为](条文补录902.lean#L129) · [第 55 条 · 刑事责任分支](条文补录1002.lean#L364) |
-| [江苏省燃气管理条例](原文/江苏省燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c29103a4a11) | 67 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1378) · [第 4 条 · 义务](行为规范008.lean#L518) · [第 7 条 · 义务](行为规范008.lean#L522) · [第 8 条 · 义务](行为规范008.lean#L526) · [第 9 条 · 义务](行为规范008.lean#L530) · [第 10 条 · 义务](行为规范008.lean#L534) · [第 13 条 · 规定要求核对](条文补录1401.lean#L1391) · [第 14 条 · 依指定依据办理](条文补录1202.lean#L702) · [第 16 条 · 期限余量](数值规则.lean#L1634) · [第 19 条 · 阶段义务](条文补录501.lean#L1055) · [第 20 条 · 清单义务适用](条文补录2001.lean#L209) · [第 21 条 · 分项义务](条文补录302.lean#L1314) · [第 22 条 · 列举情形之一](条文补录302.lean#L1337) · [第 23 条 · 分项义务](条文补录302.lean#L1358) · [第 24 条 · 义务与禁止](条文补录602.lean#L1405) · [第 25 条 · 县级以上职责](条文补录702.lean#L677) · [第 26 条 · 分项义务](条文补录302.lean#L1381) · [第 28 条 · 义务](行为规范008.lean#L538) · [第 29 条 · 义务](行为规范008.lean#L542) · [第 30 条 · 提前量](条文补录101.lean#L2015) · [第 31 条 · 规定要求核对](条文补录1401.lean#L1404) · [第 32 条 · 义务](行为规范008.lean#L546) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1521) · [第 35 条 · 建立与健全事项](条文补录1601.lean#L1195) · [第 36 条 · 鼓励事项](条文补录1502.lean#L656) · [第 37 条 · 分项禁止](条文补录302.lean#L1400) · [第 38 条 · 条件下的两项义务](条文补录602.lean#L1418) · [第 41 条 · 并列义务](条文补录402.lean#L1562) · [第 42 条 · 分句条件义务](条文补录602.lean#L1431) · [第 43 条 · 阶段义务](条文补录501.lean#L1068) · [第 44 条 · 义务](行为规范008.lean#L550) · [第 45 条 · 义务](行为规范008.lean#L554) · [第 46 条 · 工作日数余量](条文补录003.lean#L1302) · [第 47 条 · 条件义务](条文补录402.lean#L1575) · [第 48 条 · 条件下的两项义务](条文补录602.lean#L1444) · [第 49 条 · 义务](行为规范008.lean#L558) · [第 50 条 · 义务](行为规范008.lean#L562) · [第 52 条 · 立即办理](条文补录1202.lean#L715) · [第 53 条 · 加强工作](条文补录1701.lean#L727) · [第 54 条 · 义务](行为规范008.lean#L566) · [第 55 条 · 义务](行为规范008.lean#L570) · [第 57 条 · 条件下的两项义务](条文补录602.lean#L1457) · [第 58 条 · 义务](行为规范008.lean#L574) · [第 59 条 · 日数余量](条文补录003.lean#L1315) · [第 60 条 · 罚款区间](条文补录003.lean#L1329) · [第 61 条 · 罚款区间](条文补录003.lean#L1342) · [第 62 条 · 罚款区间](条文补录003.lean#L1356) · [第 63 条 · 罚款上限](条文补录101.lean#L2027) · [第 64 条 · 罚款区间](条文补录003.lean#L1369) |
+| [江苏省湿地保护条例](原文/江苏省湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bc67bb04853) | 56 | [第 2 条 · 数量上限](条文补录101.lean#L1989) · [第 7 条 · 并列三项任务](条文补录1101.lean#L1521) · [第 8 条 · 鼓励与支持事项](条文补录1502.lean#L628) · [第 9 条 · 义务](行为规范008.lean#L451) · [第 10 条 · 各级职责](条文补录702.lean#L638) · [第 11 条 · 义务](行为规范008.lean#L455) · [第 12 条 · 义务](行为规范008.lean#L459) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L376) · [第 14 条 · 制定编制主体](条文补录2201.lean#L571) · [第 16 条 · 义务](行为规范008.lean#L463) · [第 18 条 · 条件义务](条文补录402.lean#L1536) · [第 19 条 · 工作日数余量](条文补录003.lean#L1272) · [第 20 条 · 条件义务](条文补录402.lean#L1549) · [第 21 条 · 数量上限](条文补录101.lean#L2002) · [第 22 条 · 义务](行为规范008.lean#L467) · [第 23 条 · 县级以上职责](条文补录702.lean#L651) · [第 24 条 · 条件许可行为](条文补录902.lean#L103) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L167) · [第 27 条 · 条件下的两项义务](条文补录602.lean#L1392) · [第 28 条 · 加强工作](条文补录1701.lean#L714) · [第 29 条 · 义务](行为规范008.lean#L471) · [第 30 条 · 各级职责](条文补录702.lean#L664) · [第 31 条 · 义务](行为规范008.lean#L475) · [第 32 条 · 立即办理](条文补录1202.lean#L689) · [第 33 条 · 鼓励事项](条文补录1502.lean#L642) · [第 34 条 · 义务](行为规范008.lean#L479) · [第 35 条 · 义务](行为规范008.lean#L483) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L636) · [第 37 条 · 义务](行为规范008.lean#L487) · [第 38 条 · 主体许可行为](条文补录902.lean#L116) · [第 39 条 · 义务](行为规范008.lean#L491) · [第 41 条 · 义务](行为规范008.lean#L495) · [第 42 条 · 义务](行为规范008.lean#L499) · [第 43 条 · 义务](行为规范008.lean#L503) · [第 45 条 · 义务](行为规范008.lean#L507) · [第 46 条 · 义务](行为规范008.lean#L511) · [第 48 条 · 法律行政法规转致](条文补录1002.lean#L351) · [第 49 条 · 罚款区间](条文补录003.lean#L1289) · [第 50 条 · 罚款区间](数值规则.lean#L1621) · [第 54 条 · 条件许可行为](条文补录902.lean#L129) · [第 55 条 · 刑事责任分支](条文补录1002.lean#L364) |
+| [江苏省燃气管理条例](原文/江苏省燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c29103a4a11) | 67 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1378) · [第 4 条 · 义务](行为规范008.lean#L518) · [第 7 条 · 义务](行为规范008.lean#L522) · [第 8 条 · 义务](行为规范008.lean#L526) · [第 9 条 · 义务](行为规范008.lean#L530) · [第 10 条 · 义务](行为规范008.lean#L534) · [第 13 条 · 规定要求核对](条文补录1401.lean#L1391) · [第 14 条 · 依指定依据办理](条文补录1202.lean#L702) · [第 16 条 · 期限余量](数值规则.lean#L1634) · [第 18 条 · 办理管理主体](条文补录2201.lean#L584) · [第 19 条 · 阶段义务](条文补录501.lean#L1055) · [第 20 条 · 清单义务适用](条文补录2001.lean#L209) · [第 21 条 · 分项义务](条文补录302.lean#L1314) · [第 22 条 · 列举情形之一](条文补录302.lean#L1337) · [第 23 条 · 分项义务](条文补录302.lean#L1358) · [第 24 条 · 义务与禁止](条文补录602.lean#L1405) · [第 25 条 · 县级以上职责](条文补录702.lean#L677) · [第 26 条 · 分项义务](条文补录302.lean#L1381) · [第 28 条 · 义务](行为规范008.lean#L538) · [第 29 条 · 义务](行为规范008.lean#L542) · [第 30 条 · 提前量](条文补录101.lean#L2015) · [第 31 条 · 规定要求核对](条文补录1401.lean#L1404) · [第 32 条 · 义务](行为规范008.lean#L546) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1521) · [第 35 条 · 建立与健全事项](条文补录1601.lean#L1195) · [第 36 条 · 鼓励事项](条文补录1502.lean#L656) · [第 37 条 · 分项禁止](条文补录302.lean#L1400) · [第 38 条 · 条件下的两项义务](条文补录602.lean#L1418) · [第 41 条 · 并列义务](条文补录402.lean#L1562) · [第 42 条 · 分句条件义务](条文补录602.lean#L1431) · [第 43 条 · 阶段义务](条文补录501.lean#L1068) · [第 44 条 · 义务](行为规范008.lean#L550) · [第 45 条 · 义务](行为规范008.lean#L554) · [第 46 条 · 工作日数余量](条文补录003.lean#L1302) · [第 47 条 · 条件义务](条文补录402.lean#L1575) · [第 48 条 · 条件下的两项义务](条文补录602.lean#L1444) · [第 49 条 · 义务](行为规范008.lean#L558) · [第 50 条 · 义务](行为规范008.lean#L562) · [第 52 条 · 立即办理](条文补录1202.lean#L715) · [第 53 条 · 加强工作](条文补录1701.lean#L727) · [第 54 条 · 义务](行为规范008.lean#L566) · [第 55 条 · 义务](行为规范008.lean#L570) · [第 57 条 · 条件下的两项义务](条文补录602.lean#L1457) · [第 58 条 · 义务](行为规范008.lean#L574) · [第 59 条 · 日数余量](条文补录003.lean#L1315) · [第 60 条 · 罚款区间](条文补录003.lean#L1329) · [第 61 条 · 罚款区间](条文补录003.lean#L1342) · [第 62 条 · 罚款区间](条文补录003.lean#L1356) · [第 63 条 · 罚款上限](条文补录101.lean#L2027) · [第 64 条 · 罚款区间](条文补录003.lean#L1369) |
 | [江苏省爱国卫生条例](原文/江苏省爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6ee1707c3) | 59 | [第 2 条 · 地域和事项](条文补录302.lean#L1427) · [第 7 条 · 乡镇和街道职责](条文补录702.lean#L690) · [第 10 条 · 义务](行为规范008.lean#L581) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L1208) · [第 12 条 · 义务](行为规范008.lean#L585) · [第 14 条 · 义务](行为规范008.lean#L589) · [第 15 条 · 义务](行为规范008.lean#L593) · [第 16 条 · 义务](行为规范008.lean#L597) · [第 18 条 · 义务](行为规范008.lean#L601) · [第 19 条 · 义务](行为规范008.lean#L605) · [第 20 条 · 义务](行为规范008.lean#L609) · [第 21 条 · 义务](行为规范008.lean#L613) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L649) · [第 23 条 · 义务](行为规范008.lean#L617) · [第 24 条 · 义务](行为规范008.lean#L621) · [第 27 条 · 义务](行为规范008.lean#L625) · [第 28 条 · 结合特定情况办理](条文补录1801.lean#L662) · [第 31 条 · 职责分工事项](条文补录801.lean#L1196) · [第 32 条 · 周期办理](条文补录1202.lean#L728) · [第 34 条 · 清单义务适用](条文补录2001.lean#L223) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L1534) · [第 37 条 · 分句条件义务](条文补录602.lean#L1470) · [第 39 条 · 根据实际情况办理](条文补录1801.lean#L675) · [第 40 条 · 村居委员会职责](条文补录702.lean#L703) · [第 41 条 · 义务](行为规范008.lean#L629) · [第 43 条 · 并列义务](条文补录402.lean#L1588) · [第 47 条 · 期限余量](数值规则.lean#L1647) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L1221) · [第 50 条 · 社会公开](条文补录1202.lean#L741) · [第 52 条 · 阶段义务](条文补录501.lean#L1081) · [第 53 条 · 义务](行为规范008.lean#L633) · [第 54 条 · 罚款区间](条文补录003.lean#L1383) · [第 56 条 · 罚款区间](条文补录003.lean#L1396) · [第 57 条 · 罚款区间](条文补录003.lean#L1420) · [第 58 条 · 刑事责任分支](条文补录1002.lean#L377) |
-| [江苏省物业管理条例](原文/江苏省物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb1bc36f505e) | 95 | [第 2 条 · 地域和事项](条文补录302.lean#L1444) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1234) · [第 5 条 · 义务](行为规范008.lean#L640) · [第 6 条 · 义务](行为规范008.lean#L644) · [第 7 条 · 阶段义务](条文补录501.lean#L1094) · [第 8 条 · 条件下的两项义务](条文补录602.lean#L1483) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L1247) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L389) · [第 15 条 · 日数余量](条文补录003.lean#L1437) · [第 16 条 · 日数余量](条文补录003.lean#L1451) · [第 17 条 · 日数余量](条文补录003.lean#L1466) · [第 19 条 · 并列义务](条文补录402.lean#L1601) · [第 20 条 · 主体许可行为](条文补录902.lean#L142) · [第 22 条 · 日数余量](条文补录003.lean#L1487) · [第 26 条 · 书面方式](条文补录1202.lean#L754) · [第 28 条 · 分项义务](条文补录302.lean#L1461) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L1260) · [第 36 条 · 条件义务](条文补录402.lean#L1614) · [第 37 条 · 分句条件义务](条文补录602.lean#L1496) · [第 39 条 · 义务](行为规范008.lean#L648) · [第 40 条 · 阶段义务](条文补录501.lean#L1107) · [第 41 条 · 日数余量](条文补录003.lean#L1505) · [第 42 条 · 日数余量](条文补录003.lean#L1526) · [第 44 条 · 期限余量](数值规则.lean#L1661) · [第 46 条 · 义务](行为规范008.lean#L652) · [第 47 条 · 义务](行为规范008.lean#L656) · [第 48 条 · 义务](行为规范008.lean#L660) · [第 49 条 · 并列义务](条文补录402.lean#L1627) · [第 50 条 · 条件下的两项义务](条文补录602.lean#L1509) · [第 51 条 · 数量上限](条文补录101.lean#L2038) · [第 52 条 · 义务](行为规范008.lean#L664) · [第 55 条 · 提前量](条文补录101.lean#L2051) · [第 56 条 · 提前量](条文补录101.lean#L2063) · [第 57 条 · 日数余量](条文补录003.lean#L1540) · [第 59 条 · 义务](行为规范008.lean#L668) · [第 63 条 · 数量上限](条文补录101.lean#L2077) · [第 65 条 · 条件义务](条文补录402.lean#L1640) · [第 67 条 · 数量上限](条文补录101.lean#L2091) · [第 68 条 · 分项禁止](条文补录302.lean#L1481) · [第 70 条 · 业主参与及四分之三同意](条文补录201.lean#L13) · [第 71 条 · 条件义务](条文补录402.lean#L1653) · [第 73 条 · 义务](行为规范008.lean#L672) · [第 74 条 · 条件义务](条文补录402.lean#L1666) · [第 78 条 · 分句条件义务](条文补录602.lean#L1522) · [第 79 条 · 工作日数余量](条文补录003.lean#L1559) · [第 84 条 · 罚款区间](条文补录003.lean#L1574) · [第 85 条 · 条件许可行为](条文补录902.lean#L155) · [第 86 条 · 罚款区间](条文补录003.lean#L1587) · [第 88 条 · 罚款区间](条文补录003.lean#L1600) · [第 89 条 · 罚款区间](条文补录003.lean#L1616) · [第 90 条 · 罚款区间](条文补录003.lean#L1630) |
+| [江苏省物业管理条例](原文/江苏省物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb1bc36f505e) | 95 | [第 2 条 · 地域和事项](条文补录302.lean#L1444) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1234) · [第 5 条 · 义务](行为规范008.lean#L640) · [第 6 条 · 义务](行为规范008.lean#L644) · [第 7 条 · 阶段义务](条文补录501.lean#L1094) · [第 8 条 · 条件下的两项义务](条文补录602.lean#L1483) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L1247) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L389) · [第 15 条 · 日数余量](条文补录003.lean#L1437) · [第 16 条 · 日数余量](条文补录003.lean#L1451) · [第 17 条 · 日数余量](条文补录003.lean#L1466) · [第 19 条 · 并列义务](条文补录402.lean#L1601) · [第 20 条 · 主体许可行为](条文补录902.lean#L142) · [第 22 条 · 日数余量](条文补录003.lean#L1487) · [第 26 条 · 书面方式](条文补录1202.lean#L754) · [第 28 条 · 分项义务](条文补录302.lean#L1461) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L1260) · [第 35 条 · 制定编制主体](条文补录2201.lean#L597) · [第 36 条 · 条件义务](条文补录402.lean#L1614) · [第 37 条 · 分句条件义务](条文补录602.lean#L1496) · [第 39 条 · 义务](行为规范008.lean#L648) · [第 40 条 · 阶段义务](条文补录501.lean#L1107) · [第 41 条 · 日数余量](条文补录003.lean#L1505) · [第 42 条 · 日数余量](条文补录003.lean#L1526) · [第 44 条 · 期限余量](数值规则.lean#L1661) · [第 46 条 · 义务](行为规范008.lean#L652) · [第 47 条 · 义务](行为规范008.lean#L656) · [第 48 条 · 义务](行为规范008.lean#L660) · [第 49 条 · 并列义务](条文补录402.lean#L1627) · [第 50 条 · 条件下的两项义务](条文补录602.lean#L1509) · [第 51 条 · 数量上限](条文补录101.lean#L2038) · [第 52 条 · 义务](行为规范008.lean#L664) · [第 55 条 · 提前量](条文补录101.lean#L2051) · [第 56 条 · 提前量](条文补录101.lean#L2063) · [第 57 条 · 日数余量](条文补录003.lean#L1540) · [第 59 条 · 义务](行为规范008.lean#L668) · [第 63 条 · 数量上限](条文补录101.lean#L2077) · [第 65 条 · 条件义务](条文补录402.lean#L1640) · [第 67 条 · 数量上限](条文补录101.lean#L2091) · [第 68 条 · 分项禁止](条文补录302.lean#L1481) · [第 70 条 · 业主参与及四分之三同意](条文补录201.lean#L13) · [第 71 条 · 条件义务](条文补录402.lean#L1653) · [第 72 条 · 办理管理主体](条文补录2201.lean#L610) · [第 73 条 · 义务](行为规范008.lean#L672) · [第 74 条 · 条件义务](条文补录402.lean#L1666) · [第 78 条 · 分句条件义务](条文补录602.lean#L1522) · [第 79 条 · 工作日数余量](条文补录003.lean#L1559) · [第 84 条 · 罚款区间](条文补录003.lean#L1574) · [第 85 条 · 条件许可行为](条文补录902.lean#L155) · [第 86 条 · 罚款区间](条文补录003.lean#L1587) · [第 88 条 · 罚款区间](条文补录003.lean#L1600) · [第 89 条 · 罚款区间](条文补录003.lean#L1616) · [第 90 条 · 罚款区间](条文补录003.lean#L1630) |
 | [江苏省特种设备安全条例](原文/江苏省特种设备安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a36c0026c0348) | 49 | [第 2 条 · 地域和事项](条文补录302.lean#L1509) · [第 4 条 · 义务](行为规范008.lean#L679) · [第 5 条 · 直接负责事项](条文补录801.lean#L1211) · [第 8 条 · 义务](行为规范008.lean#L683) · [第 10 条 · 条件义务](条文补录402.lean#L1679) · [第 13 条 · 分项义务](条文补录302.lean#L1526) · [第 14 条 · 条件义务](条文补录402.lean#L1692) · [第 17 条 · 工作日数余量](条文补录003.lean#L1643) · [第 18 条 · 主体许可行为](条文补录902.lean#L168) · [第 19 条 · 条件许可行为](条文补录902.lean#L181) · [第 20 条 · 规定要求核对](条文补录1401.lean#L1417) · [第 22 条 · 义务与禁止](条文补录602.lean#L1535) · [第 23 条 · 义务](行为规范008.lean#L687) · [第 24 条 · 义务](行为规范008.lean#L691) · [第 30 条 · 义务](行为规范008.lean#L695) · [第 34 条 · 义务](行为规范008.lean#L699) · [第 35 条 · 任一情形](条文补录003.lean#L1656) · [第 36 条 · 任一情形](条文补录003.lean#L1674) · [第 38 条 · 义务](行为规范008.lean#L703) · [第 40 条 · 法律行政法规转致](条文补录1002.lean#L390) · [第 41 条 · 罚款区间](条文补录003.lean#L1690) · [第 42 条 · 罚款区间](条文补录003.lean#L1703) · [第 43 条 · 任一情形](条文补录003.lean#L1716) · [第 44 条 · 罚款区间](数值规则.lean#L1675) · [第 45 条 · 罚款区间](条文补录003.lean#L1732) · [第 47 条 · 罚款区间](条文补录003.lean#L1747) · [第 48 条 · 罚款区间](条文补录003.lean#L1760) |
 | [江苏省献血条例](原文/江苏省献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a36aa622b02b9) | 40 | [第 3 条 · 义务](行为规范008.lean#L710) · [第 5 条 · 职责分工事项](条文补录801.lean#L1226) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L688) · [第 8 条 · 乡镇和街道职责](条文补录702.lean#L716) · [第 12 条 · 义务](行为规范008.lean#L714) · [第 13 条 · 条件禁止](条文补录402.lean#L1705) · [第 14 条 · 义务](行为规范008.lean#L718) · [第 15 条 · 鼓励事项](条文补录1502.lean#L670) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1547) · [第 18 条 · 义务](行为规范008.lean#L722) · [第 19 条 · 义务](行为规范008.lean#L726) · [第 21 条 · 义务](行为规范008.lean#L730) · [第 26 条 · 分句条件义务](条文补录602.lean#L1548) · [第 30 条 · 鼓励事项](条文补录1502.lean#L684) · [第 33 条 · 罚款区间](条文补录003.lean#L1773) · [第 34 条 · 罚款区间](数值规则.lean#L1688) · [第 35 条 · 任一情形](条文补录003.lean#L1787) · [第 36 条 · 罚款区间](条文补录003.lean#L1802) · [第 38 条 · 刑事责任分支](条文补录1002.lean#L403) |
-| [江苏省生产经营单位安全风险管理条例](原文/江苏省生产经营单位安全风险管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181905e69170190729eeef53bcc) | 29 | [第 4 条 · 义务](行为规范008.lean#L737) · [第 5 条 · 职责分工事项](条文补录801.lean#L1241) · [第 8 条 · 义务](行为规范008.lean#L741) · [第 9 条 · 义务](行为规范008.lean#L745) · [第 10 条 · 条件下的义务与禁止](条文补录602.lean#L1561) · [第 11 条 · 规定要求核对](条文补录1401.lean#L1430) · [第 12 条 · 列举情形之一](条文补录302.lean#L1545) · [第 16 条 · 义务](行为规范008.lean#L749) · [第 17 条 · 义务](行为规范008.lean#L753) · [第 20 条 · 义务](行为规范008.lean#L757) · [第 21 条 · 义务](行为规范008.lean#L761) · [第 22 条 · 义务](行为规范008.lean#L765) · [第 23 条 · 加强工作](条文补录1701.lean#L740) · [第 24 条 · 罚款区间](条文补录003.lean#L1818) · [第 25 条 · 罚款区间](条文补录003.lean#L1836) · [第 26 条 · 罚款区间](数值规则.lean#L1701) · [第 29 条 · 施行日](条文补录003.lean#L1849) |
-| [江苏省生态公益林条例](原文/江苏省生态公益林条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ab0d47a25) | 35 | [第 3 条 · 法律法规转致](条文补录1002.lean#L416) · [第 5 条 · 直接负责事项](条文补录801.lean#L1256) · [第 9 条 · 条件义务](条文补录402.lean#L1718) · [第 15 条 · 分句条件义务](条文补录602.lean#L1574) · [第 16 条 · 鼓励事项](条文补录1502.lean#L698) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L701) · [第 23 条 · 条件义务](条文补录402.lean#L1731) · [第 24 条 · 条件义务](条文补录402.lean#L1744) · [第 26 条 · 义务](行为规范002.lean#L363) · [第 28 条 · 义务](行为规范002.lean#L367) · [第 31 条 · 倍数罚款](条文补录101.lean#L2104) · [第 32 条 · 倍数罚款](条文补录101.lean#L2118) |
+| [江苏省生产经营单位安全风险管理条例](原文/江苏省生产经营单位安全风险管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181905e69170190729eeef53bcc) | 29 | [第 4 条 · 义务](行为规范008.lean#L737) · [第 5 条 · 职责分工事项](条文补录801.lean#L1241) · [第 8 条 · 义务](行为规范008.lean#L741) · [第 9 条 · 义务](行为规范008.lean#L745) · [第 10 条 · 条件下的义务与禁止](条文补录602.lean#L1561) · [第 11 条 · 规定要求核对](条文补录1401.lean#L1430) · [第 12 条 · 列举情形之一](条文补录302.lean#L1545) · [第 16 条 · 义务](行为规范008.lean#L749) · [第 17 条 · 义务](行为规范008.lean#L753) · [第 20 条 · 义务](行为规范008.lean#L757) · [第 21 条 · 义务](行为规范008.lean#L761) · [第 22 条 · 义务](行为规范008.lean#L765) · [第 23 条 · 加强工作](条文补录1701.lean#L740) · [第 24 条 · 罚款区间](条文补录003.lean#L1818) · [第 25 条 · 罚款区间](条文补录003.lean#L1836) · [第 26 条 · 罚款区间](数值规则.lean#L1701) · [第 28 条 · 制定编制主体](条文补录2201.lean#L623) · [第 29 条 · 施行日](条文补录003.lean#L1849) |
+| [江苏省生态公益林条例](原文/江苏省生态公益林条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ab0d47a25) | 35 | [第 3 条 · 法律法规转致](条文补录1002.lean#L416) · [第 5 条 · 直接负责事项](条文补录801.lean#L1256) · [第 9 条 · 条件义务](条文补录402.lean#L1718) · [第 10 条 · 决定审批主体](条文补录2201.lean#L636) · [第 11 条 · 组织实施主体](条文补录2201.lean#L649) · [第 15 条 · 分句条件义务](条文补录602.lean#L1574) · [第 16 条 · 鼓励事项](条文补录1502.lean#L698) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L701) · [第 23 条 · 条件义务](条文补录402.lean#L1731) · [第 24 条 · 条件义务](条文补录402.lean#L1744) · [第 26 条 · 义务](行为规范002.lean#L363) · [第 28 条 · 义务](行为规范002.lean#L367) · [第 31 条 · 倍数罚款](条文补录101.lean#L2104) · [第 32 条 · 倍数罚款](条文补录101.lean#L2118) |
 | [江苏省生态环境保护条例](原文/江苏省生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06ba78e1b1563) | 87 | [第 4 条 · 各级职责](条文补录702.lean#L729) · [第 5 条 · 义务](行为规范008.lean#L772) · [第 6 条 · 并列义务](条文补录402.lean#L1757) · [第 7 条 · 鼓励事项](条文补录1502.lean#L712) · [第 8 条 · 依指定依据办理](条文补录1202.lean#L767) · [第 9 条 · 义务](行为规范008.lean#L776) · [第 11 条 · 义务](行为规范008.lean#L780) · [第 13 条 · 义务](行为规范008.lean#L784) · [第 15 条 · 县级以上职责](条文补录702.lean#L742) · [第 20 条 · 义务](行为规范008.lean#L788) · [第 22 条 · 义务](行为规范008.lean#L792) · [第 25 条 · 义务](行为规范008.lean#L796) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L1273) · [第 28 条 · 逐年办理](条文补录1202.lean#L780) · [第 29 条 · 鼓励与支持事项](条文补录1502.lean#L726) · [第 30 条 · 清单义务适用](条文补录2001.lean#L237) · [第 31 条 · 阶段义务](条文补录501.lean#L1120) · [第 32 条 · 义务](行为规范008.lean#L800) · [第 33 条 · 义务](行为规范008.lean#L804) · [第 34 条 · 义务](行为规范008.lean#L808) · [第 35 条 · 义务](行为规范008.lean#L812) · [第 36 条 · 义务](行为规范008.lean#L816) · [第 37 条 · 义务](行为规范008.lean#L820) · [第 38 条 · 义务](行为规范008.lean#L824) · [第 39 条 · 义务](行为规范008.lean#L828) · [第 41 条 · 义务](行为规范008.lean#L832) · [第 42 条 · 编制文件](条文补录1601.lean#L1286) · [第 43 条 · 县级以上职责](条文补录702.lean#L755) · [第 46 条 · 鼓励事项](条文补录1502.lean#L740) · [第 47 条 · 并列三项任务](条文补录1101.lean#L1534) · [第 53 条 · 分句条件禁止](条文补录602.lean#L1587) · [第 54 条 · 会同办理](条文补录1202.lean#L793) · [第 55 条 · 县级以上职责](条文补录702.lean#L768) · [第 56 条 · 依明示要求办理](条文补录1801.lean#L714) · [第 58 条 · 数量下限](条文补录101.lean#L2132) · [第 59 条 · 依指定依据办理](条文补录1202.lean#L806) · [第 60 条 · 清单禁止适用](条文补录2001.lean#L251) · [第 61 条 · 条件义务](条文补录402.lean#L1770) · [第 62 条 · 义务](行为规范008.lean#L836) · [第 63 条 · 加强工作](条文补录1701.lean#L753) · [第 64 条 · 义务](行为规范008.lean#L840) · [第 65 条 · 会同办理](条文补录1202.lean#L819) · [第 66 条 · 鼓励事项](条文补录1502.lean#L754) · [第 67 条 · 直接禁止行为](条文补录1301.lean#L1560) · [第 68 条 · 工作日数余量](条文补录003.lean#L1862) · [第 69 条 · 政策表述与事项](条文补录1902.lean#L181) · [第 70 条 · 义务](行为规范008.lean#L844) · [第 71 条 · 义务](行为规范008.lean#L848) · [第 72 条 · 鼓励与支持事项](条文补录1502.lean#L768) · [第 73 条 · 并列四项任务](条文补录1101.lean#L1547) · [第 74 条 · 义务](行为规范008.lean#L852) · [第 75 条 · 并列义务](条文补录402.lean#L1783) · [第 76 条 · 直接禁止行为](条文补录1301.lean#L1573) · [第 77 条 · 义务](行为规范008.lean#L856) · [第 78 条 · 义务](行为规范008.lean#L860) · [第 80 条 · 义务](行为规范008.lean#L864) · [第 81 条 · 法律法规转致](条文补录1002.lean#L429) · [第 82 条 · 罚款区间](数值规则.lean#L1714) · [第 83 条 · 罚款区间](条文补录003.lean#L1877) · [第 84 条 · 罚款区间](条文补录003.lean#L1890) · [第 86 条 · 刑事责任分支](条文补录1002.lean#L442) |
 | [江苏省生活饮用水卫生监督条例](原文/江苏省生活饮用水卫生监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192b2eb9c0f72d6) | 39 | [第 2 条 · 地域和事项](条文补录302.lean#L1565) · [第 5 条 · 义务](行为规范008.lean#L871) · [第 6 条 · 直接负责事项](条文补录801.lean#L1271) · [第 7 条 · 义务](行为规范008.lean#L875) · [第 8 条 · 义务](行为规范008.lean#L879) · [第 9 条 · 义务](行为规范008.lean#L883) · [第 11 条 · 分项义务](条文补录302.lean#L1581) · [第 14 条 · 规定要求核对](条文补录1401.lean#L1443) · [第 15 条 · 义务](行为规范008.lean#L887) · [第 19 条 · 义务与禁止](条文补录602.lean#L1600) · [第 22 条 · 义务](行为规范008.lean#L891) · [第 23 条 · 义务](行为规范008.lean#L895) · [第 27 条 · 并列三项任务](条文补录1101.lean#L1560) · [第 28 条 · 条件许可行为](条文补录902.lean#L194) · [第 30 条 · 义务](行为规范008.lean#L899) · [第 31 条 · 法律行政法规转致](条文补录1002.lean#L455) · [第 32 条 · 刑事责任分支](条文补录1002.lean#L468) · [第 33 条 · 任一情形](条文补录003.lean#L1904) · [第 34 条 · 任一情形](条文补录003.lean#L1920) · [第 35 条 · 罚款区间](数值规则.lean#L1727) · [第 36 条 · 罚款区间](条文补录003.lean#L1936) · [第 39 条 · 施行日](条文补录003.lean#L1950) |
 | [江苏省生物多样性保护条例](原文/江苏省生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06baf2d1815a3) | 54 | [第 4 条 · 义务](行为规范002.lean#L374) · [第 5 条 · 职责分工事项](条文补录801.lean#L1286) · [第 6 条 · 义务](行为规范002.lean#L378) · [第 7 条 · 义务](行为规范002.lean#L382) · [第 14 条 · 义务](行为规范002.lean#L386) · [第 15 条 · 义务](行为规范002.lean#L390) · [第 16 条 · 义务](行为规范002.lean#L394) · [第 17 条 · 义务](行为规范002.lean#L398) · [第 18 条 · 义务](行为规范002.lean#L402) · [第 19 条 · 义务](行为规范002.lean#L406) · [第 20 条 · 会同办理](条文补录1202.lean#L832) · [第 24 条 · 义务](行为规范002.lean#L410) · [第 25 条 · 县级以上职责](条文补录702.lean#L781) · [第 27 条 · 及时办理](条文补录1202.lean#L845) · [第 28 条 · 会同办理](条文补录1202.lean#L858) · [第 29 条 · 提前量](条文补录101.lean#L2143) · [第 30 条 · 义务](行为规范002.lean#L414) · [第 31 条 · 义务](行为规范002.lean#L418) · [第 33 条 · 义务](行为规范002.lean#L422) · [第 34 条 · 义务](行为规范002.lean#L426) · [第 35 条 · 义务](行为规范002.lean#L430) · [第 37 条 · 义务](行为规范002.lean#L434) · [第 38 条 · 义务](行为规范002.lean#L438) · [第 40 条 · 县级以上职责](条文补录702.lean#L794) · [第 41 条 · 义务](行为规范002.lean#L442) · [第 43 条 · 县级以上职责](条文补录702.lean#L807) · [第 44 条 · 义务](行为规范002.lean#L446) · [第 45 条 · 义务](行为规范002.lean#L450) · [第 46 条 · 义务](行为规范002.lean#L454) · [第 47 条 · 纳入或列入事项](条文补录1601.lean#L1299) · [第 48 条 · 分句条件义务](条文补录602.lean#L1613) · [第 50 条 · 县级以上职责](条文补录702.lean#L820) · [第 51 条 · 并列两项任务](条文补录1101.lean#L1573) · [第 52 条 · 法律法规转致](条文补录1002.lean#L481) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L494) |
@@ -3468,44 +7837,44 @@ example : driverAge 16 ∧ ¬ minorPassengerRule 16 1 := by
 | [江苏省社会信用条例](原文/江苏省社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c237e762036) | 73 | [第 5 条 · 并列原则核对](条文补录1401.lean#L1495) · [第 6 条 · 义务](行为规范009.lean#L12) · [第 10 条 · 义务与禁止](条文补录602.lean#L1717) · [第 11 条 · 县级以上职责](条文补录702.lean#L872) · [第 12 条 · 义务](行为规范009.lean#L16) · [第 13 条 · 义务](行为规范009.lean#L20) · [第 14 条 · 义务](行为规范009.lean#L24) · [第 15 条 · 义务](行为规范009.lean#L28) · [第 16 条 · 义务](行为规范009.lean#L32) · [第 18 条 · 义务](行为规范009.lean#L36) · [第 19 条 · 分项义务](条文补录302.lean#L1691) · [第 20 条 · 分项义务](条文补录302.lean#L1713) · [第 22 条 · 义务](行为规范009.lean#L40) · [第 23 条 · 义务](行为规范009.lean#L44) · [第 24 条 · 鼓励事项](条文补录1502.lean#L880) · [第 26 条 · 义务](行为规范009.lean#L48) · [第 28 条 · 条件许可行为](条文补录902.lean#L272) · [第 31 条 · 分句条件义务](条文补录602.lean#L1730) · [第 32 条 · 条件义务](条文补录402.lean#L1822) · [第 33 条 · 许可条件与依据](条文补录2101.lean#L467) · [第 34 条 · 义务](行为规范009.lean#L52) · [第 37 条 · 义务](行为规范009.lean#L56) · [第 38 条 · 县级以上职责](条文补录702.lean#L885) · [第 39 条 · 并列三项任务](条文补录1101.lean#L1599) · [第 41 条 · 及时办理](条文补录1202.lean#L936) · [第 42 条 · 并列原则核对](条文补录1401.lean#L1508) · [第 43 条 · 并列四项任务](条文补录1101.lean#L1612) · [第 47 条 · 直接禁止行为](条文补录1301.lean#L1599) · [第 48 条 · 义务](行为规范009.lean#L60) · [第 49 条 · 政策表述与事项](条文补录1902.lean#L279) · [第 50 条 · 义务](行为规范009.lean#L64) · [第 51 条 · 义务](行为规范009.lean#L68) · [第 52 条 · 鼓励事项](条文补录1502.lean#L894) · [第 53 条 · 政策表述与事项](条文补录1902.lean#L293) · [第 54 条 · 并列原则核对](条文补录1401.lean#L1521) · [第 55 条 · 并列两项任务](条文补录1101.lean#L1625) · [第 56 条 · 义务](行为规范009.lean#L72) · [第 57 条 · 政策表述与事项](条文补录1902.lean#L307) · [第 58 条 · 义务](行为规范009.lean#L76) · [第 60 条 · 建立与健全事项](条文补录1601.lean#L1390) · [第 61 条 · 禁止行为](条文补录003.lean#L2055) · [第 64 条 · 条件义务](条文补录403.lean#L15) · [第 65 条 · 期限余量](数值规则.lean#L1784) · [第 66 条 · 条件义务](条文补录403.lean#L28) · [第 67 条 · 条件下的两项义务](条文补录602.lean#L1743) · [第 70 条 · 罚款区间](条文补录003.lean#L2073) · [第 71 条 · 条件许可行为](条文补录902.lean#L285) |
 | [江苏省社会治安综合治理条例](原文/江苏省社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b0cdeb1d01687) | 35 | [第 5 条 · 义务](行为规范002.lean#L512) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L1403) · [第 13 条 · 义务](行为规范002.lean#L516) · [第 14 条 · 义务](行为规范002.lean#L520) · [第 15 条 · 义务](行为规范002.lean#L524) · [第 17 条 · 义务](行为规范002.lean#L528) · [第 18 条 · 义务](行为规范002.lean#L532) · [第 19 条 · 义务](行为规范002.lean#L536) · [第 22 条 · 义务](行为规范002.lean#L540) · [第 23 条 · 村居委员会职责](条文补录702.lean#L898) · [第 24 条 · 并列三项任务](条文补录1101.lean#L1638) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1612) · [第 27 条 · 义务](行为规范002.lean#L544) · [第 30 条 · 条件义务](条文补录403.lean#L41) |
 | [江苏省社会科学普及促进条例](原文/江苏省社会科学普及促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c5735e0648) | 35 | [第 2 条 · 地域和事项](条文补录302.lean#L1735) · [第 4 条 · 政策表述与事项](条文补录1902.lean#L321) · [第 5 条 · 普遍禁止](条文补录702.lean#L911) · [第 6 条 · 义务](行为规范002.lean#L551) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L1416) · [第 9 条 · 分项义务](条文补录302.lean#L1752) · [第 14 条 · 阶段义务](条文补录501.lean#L1185) · [第 15 条 · 义务](行为规范002.lean#L555) · [第 16 条 · 义务](行为规范002.lean#L559) · [第 17 条 · 加强工作](条文补录1701.lean#L792) · [第 18 条 · 加强工作](条文补录1701.lean#L805) · [第 20 条 · 义务](行为规范002.lean#L563) · [第 21 条 · 阶段义务](条文补录501.lean#L1198) · [第 22 条 · 县级以上职责](条文补录702.lean#L924) · [第 23 条 · 义务](行为规范002.lean#L567) · [第 26 条 · 主体许可行为](条文补录902.lean#L298) · [第 28 条 · 义务](行为规范002.lean#L571) · [第 29 条 · 义务](行为规范002.lean#L575) · [第 30 条 · 义务](行为规范002.lean#L579) · [第 31 条 · 刑事责任分支](条文补录1002.lean#L559) · [第 33 条 · 刑事责任分支](条文补录1002.lean#L572) · [第 34 条 · 刑事责任分支](条文补录1002.lean#L585) |
-| [江苏省社区矫正工作条例](原文/江苏省社区矫正工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b6e9b0880069d) | 55 | [第 6 条 · 职责分工事项](条文补录801.lean#L1376) · [第 7 条 · 义务](行为规范009.lean#L83) · [第 10 条 · 义务](行为规范009.lean#L87) · [第 11 条 · 义务](行为规范009.lean#L91) · [第 13 条 · 义务](行为规范009.lean#L95) · [第 15 条 · 并列两项任务](条文补录1101.lean#L1651) · [第 16 条 · 义务](行为规范009.lean#L99) · [第 17 条 · 阶段义务](条文补录501.lean#L1211) · [第 18 条 · 义务](行为规范009.lean#L103) · [第 19 条 · 期限余量](数值规则.lean#L1797) · [第 20 条 · 阶段义务](条文补录501.lean#L1224) · [第 21 条 · 义务](行为规范009.lean#L107) · [第 22 条 · 义务](行为规范009.lean#L111) · [第 24 条 · 分句条件义务](条文补录602.lean#L1756) · [第 25 条 · 义务](行为规范009.lean#L115) · [第 26 条 · 许可条件与依据](条文补录2101.lean#L480) · [第 27 条 · 并列义务](条文补录403.lean#L54) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L493) · [第 29 条 · 义务](行为规范009.lean#L119) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L506) · [第 32 条 · 主体许可行为](条文补录902.lean#L311) · [第 35 条 · 义务](行为规范009.lean#L123) · [第 36 条 · 义务](行为规范009.lean#L127) · [第 37 条 · 各级职责](条文补录702.lean#L937) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L727) · [第 40 条 · 义务](行为规范009.lean#L131) · [第 41 条 · 义务](行为规范009.lean#L135) · [第 42 条 · 并列两项任务](条文补录1101.lean#L1664) · [第 44 条 · 义务](行为规范009.lean#L139) · [第 45 条 · 各级职责](条文补录702.lean#L950) · [第 46 条 · 义务](行为规范009.lean#L143) · [第 47 条 · 义务](行为规范009.lean#L147) · [第 48 条 · 分句条件义务](条文补录602.lean#L1769) · [第 49 条 · 义务](行为规范009.lean#L151) · [第 50 条 · 法律法规转致](条文补录1002.lean#L598) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L611) · [第 55 条 · 施行日](条文补录003.lean#L2094) |
-| [江苏省禁毒条例](原文/江苏省禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb086c0c74f8) | 60 | [第 6 条 · 义务](行为规范009.lean#L158) · [第 7 条 · 鼓励事项](条文补录1502.lean#L908) · [第 9 条 · 鼓励与支持事项](条文补录1502.lean#L922) · [第 10 条 · 义务](行为规范009.lean#L162) · [第 11 条 · 义务](行为规范009.lean#L166) · [第 13 条 · 义务](行为规范009.lean#L170) · [第 14 条 · 并列两项任务](条文补录1101.lean#L1677) · [第 15 条 · 义务](行为规范009.lean#L174) · [第 16 条 · 数量下限](条文补录102.lean#L53) · [第 21 条 · 日数余量](条文补录003.lean#L2107) · [第 22 条 · 日数余量](条文补录003.lean#L2120) · [第 23 条 · 数量下限](条文补录102.lean#L64) · [第 24 条 · 义务](行为规范009.lean#L178) · [第 26 条 · 期限余量](数值规则.lean#L1811) · [第 29 条 · 依指定依据办理](条文补录1202.lean#L949) · [第 31 条 · 日数余量](条文补录003.lean#L2133) · [第 32 条 · 日数余量](条文补录003.lean#L2148) · [第 33 条 · 条件许可行为](条文补录902.lean#L324) · [第 35 条 · 义务](行为规范009.lean#L182) · [第 39 条 · 数量上限](条文补录102.lean#L76) · [第 42 条 · 义务](行为规范009.lean#L186) · [第 43 条 · 义务](行为规范009.lean#L190) · [第 44 条 · 义务](行为规范009.lean#L194) · [第 46 条 · 义务](行为规范009.lean#L198) · [第 49 条 · 义务](行为规范009.lean#L202) · [第 51 条 · 主体许可行为](条文补录902.lean#L337) · [第 52 条 · 罚款区间](条文补录003.lean#L2162) · [第 53 条 · 罚款区间](条文补录003.lean#L2177) · [第 55 条 · 罚款区间](条文补录003.lean#L2190) · [第 56 条 · 罚款区间](条文补录003.lean#L2203) · [第 58 条 · 刑事责任分支](条文补录1002.lean#L624) |
+| [江苏省社区矫正工作条例](原文/江苏省社区矫正工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b6e9b0880069d) | 55 | [第 6 条 · 职责分工事项](条文补录801.lean#L1376) · [第 7 条 · 义务](行为规范009.lean#L83) · [第 9 条 · 制定编制主体](条文补录2201.lean#L662) · [第 10 条 · 义务](行为规范009.lean#L87) · [第 11 条 · 义务](行为规范009.lean#L91) · [第 13 条 · 义务](行为规范009.lean#L95) · [第 15 条 · 并列两项任务](条文补录1101.lean#L1651) · [第 16 条 · 义务](行为规范009.lean#L99) · [第 17 条 · 阶段义务](条文补录501.lean#L1211) · [第 18 条 · 义务](行为规范009.lean#L103) · [第 19 条 · 期限余量](数值规则.lean#L1797) · [第 20 条 · 阶段义务](条文补录501.lean#L1224) · [第 21 条 · 义务](行为规范009.lean#L107) · [第 22 条 · 义务](行为规范009.lean#L111) · [第 24 条 · 分句条件义务](条文补录602.lean#L1756) · [第 25 条 · 义务](行为规范009.lean#L115) · [第 26 条 · 许可条件与依据](条文补录2101.lean#L480) · [第 27 条 · 并列义务](条文补录403.lean#L54) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L493) · [第 29 条 · 义务](行为规范009.lean#L119) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L506) · [第 32 条 · 主体许可行为](条文补录902.lean#L311) · [第 34 条 · 制定编制主体](条文补录2201.lean#L675) · [第 35 条 · 义务](行为规范009.lean#L123) · [第 36 条 · 义务](行为规范009.lean#L127) · [第 37 条 · 各级职责](条文补录702.lean#L937) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L727) · [第 40 条 · 义务](行为规范009.lean#L131) · [第 41 条 · 义务](行为规范009.lean#L135) · [第 42 条 · 并列两项任务](条文补录1101.lean#L1664) · [第 44 条 · 义务](行为规范009.lean#L139) · [第 45 条 · 各级职责](条文补录702.lean#L950) · [第 46 条 · 义务](行为规范009.lean#L143) · [第 47 条 · 义务](行为规范009.lean#L147) · [第 48 条 · 分句条件义务](条文补录602.lean#L1769) · [第 49 条 · 义务](行为规范009.lean#L151) · [第 50 条 · 法律法规转致](条文补录1002.lean#L598) · [第 51 条 · 责令改正主体](条文补录2201.lean#L688) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L611) · [第 55 条 · 施行日](条文补录003.lean#L2094) |
+| [江苏省禁毒条例](原文/江苏省禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb086c0c74f8) | 60 | [第 6 条 · 义务](行为规范009.lean#L158) · [第 7 条 · 鼓励事项](条文补录1502.lean#L908) · [第 9 条 · 鼓励与支持事项](条文补录1502.lean#L922) · [第 10 条 · 义务](行为规范009.lean#L162) · [第 11 条 · 义务](行为规范009.lean#L166) · [第 13 条 · 义务](行为规范009.lean#L170) · [第 14 条 · 并列两项任务](条文补录1101.lean#L1677) · [第 15 条 · 义务](行为规范009.lean#L174) · [第 16 条 · 数量下限](条文补录102.lean#L53) · [第 21 条 · 日数余量](条文补录003.lean#L2107) · [第 22 条 · 日数余量](条文补录003.lean#L2120) · [第 23 条 · 数量下限](条文补录102.lean#L64) · [第 24 条 · 义务](行为规范009.lean#L178) · [第 26 条 · 期限余量](数值规则.lean#L1811) · [第 29 条 · 依指定依据办理](条文补录1202.lean#L949) · [第 31 条 · 日数余量](条文补录003.lean#L2133) · [第 32 条 · 日数余量](条文补录003.lean#L2148) · [第 33 条 · 条件许可行为](条文补录902.lean#L324) · [第 34 条 · 办理管理主体](条文补录2201.lean#L701) · [第 35 条 · 义务](行为规范009.lean#L182) · [第 39 条 · 数量上限](条文补录102.lean#L76) · [第 42 条 · 义务](行为规范009.lean#L186) · [第 43 条 · 义务](行为规范009.lean#L190) · [第 44 条 · 义务](行为规范009.lean#L194) · [第 46 条 · 义务](行为规范009.lean#L198) · [第 49 条 · 义务](行为规范009.lean#L202) · [第 51 条 · 主体许可行为](条文补录902.lean#L337) · [第 52 条 · 罚款区间](条文补录003.lean#L2162) · [第 53 条 · 罚款区间](条文补录003.lean#L2177) · [第 55 条 · 罚款区间](条文补录003.lean#L2190) · [第 56 条 · 罚款区间](条文补录003.lean#L2203) · [第 58 条 · 刑事责任分支](条文补录1002.lean#L624) |
 | [江苏省种子条例](原文/江苏省种子条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101705afe58826701) | 53 | [第 2 条 · 地域和事项](条文补录302.lean#L1773) · [第 3 条 · 义务](行为规范009.lean#L209) · [第 4 条 · 义务](行为规范009.lean#L213) · [第 5 条 · 义务](行为规范009.lean#L217) · [第 6 条 · 标准规范核对](条文补录1401.lean#L1534) · [第 7 条 · 分句条件义务](条文补录602.lean#L1782) · [第 8 条 · 加强工作](条文补录1701.lean#L818) · [第 9 条 · 加强工作](条文补录1701.lean#L831) · [第 11 条 · 条件义务](条文补录403.lean#L67) · [第 12 条 · 分句条件义务](条文补录602.lean#L1795) · [第 15 条 · 县级以上职责](条文补录702.lean#L963) · [第 16 条 · 条件义务](条文补录403.lean#L80) · [第 18 条 · 列举情形之一](条文补录302.lean#L1790) · [第 20 条 · 依指定依据办理](条文补录1202.lean#L962) · [第 22 条 · 县级以上职责](条文补录702.lean#L976) · [第 24 条 · 条件义务](条文补录403.lean#L93) · [第 25 条 · 条件义务](条文补录403.lean#L106) · [第 26 条 · 义务](行为规范009.lean#L221) · [第 30 条 · 条件义务](条文补录403.lean#L119) · [第 32 条 · 义务](行为规范009.lean#L225) · [第 33 条 · 县级以上职责](条文补录702.lean#L989) · [第 34 条 · 主体许可行为](条文补录902.lean#L350) · [第 36 条 · 条件许可行为](条文补录902.lean#L363) · [第 37 条 · 条件许可行为](条文补录902.lean#L376) · [第 39 条 · 义务](行为规范009.lean#L229) · [第 41 条 · 义务](行为规范009.lean#L233) · [第 42 条 · 义务](行为规范009.lean#L237) · [第 43 条 · 义务](行为规范009.lean#L241) · [第 44 条 · 县级以上职责](条文补录702.lean#L1002) · [第 45 条 · 清单义务适用](条文补录2001.lean#L307) · [第 47 条 · 罚款区间](数值规则.lean#L1824) · [第 49 条 · 罚款区间](条文补录003.lean#L2217) |
 | [江苏省科学技术普及条例](原文/江苏省科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283a797a79f1) | 42 | [第 4 条 · 直接禁止行为](条文补录1301.lean#L1625) · [第 5 条 · 义务](行为规范002.lean#L586) · [第 7 条 · 地域和事项](条文补录302.lean#L1811) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L740) · [第 10 条 · 结合特定情况办理](条文补录1801.lean#L753) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L1429) · [第 19 条 · 加强工作](条文补录1701.lean#L844) · [第 20 条 · 结合特定情况办理](条文补录1801.lean#L766) · [第 21 条 · 义务](行为规范002.lean#L590) · [第 22 条 · 义务](行为规范002.lean#L594) · [第 23 条 · 义务](行为规范002.lean#L598) · [第 24 条 · 义务](行为规范002.lean#L602) · [第 28 条 · 义务](行为规范002.lean#L606) · [第 30 条 · 县级以上职责](条文补录702.lean#L1015) · [第 32 条 · 义务](行为规范002.lean#L610) · [第 34 条 · 义务](行为规范002.lean#L614) · [第 36 条 · 义务](行为规范002.lean#L618) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L519) · [第 41 条 · 刑事责任分支](条文补录1002.lean#L637) |
 | [江苏省科学技术进步条例](原文/江苏省科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5d91018653febf5f4fd2) | 89 | [第 2 条 · 地域和事项](条文补录302.lean#L1827) · [第 4 条 · 政策表述与事项](条文补录1902.lean#L335) · [第 7 条 · 加强工作](条文补录1701.lean#L857) · [第 9 条 · 义务](行为规范002.lean#L625) · [第 11 条 · 义务](行为规范002.lean#L629) · [第 12 条 · 义务](行为规范002.lean#L633) · [第 14 条 · 政策表述与事项](条文补录1902.lean#L349) · [第 15 条 · 义务](行为规范002.lean#L637) · [第 16 条 · 义务](行为规范002.lean#L641) · [第 18 条 · 义务](行为规范002.lean#L645) · [第 19 条 · 政策表述与事项](条文补录1902.lean#L363) · [第 21 条 · 比例下限](条文补录102.lean#L87) · [第 23 条 · 义务](行为规范002.lean#L649) · [第 24 条 · 义务](行为规范002.lean#L653) · [第 25 条 · 义务](行为规范002.lean#L657) · [第 27 条 · 政策表述与事项](条文补录1902.lean#L377) · [第 28 条 · 义务](行为规范002.lean#L661) · [第 29 条 · 义务](行为规范002.lean#L665) · [第 33 条 · 义务](行为规范002.lean#L669) · [第 34 条 · 义务](行为规范002.lean#L673) · [第 36 条 · 义务](行为规范002.lean#L677) · [第 37 条 · 政策表述与事项](条文补录1902.lean#L391) · [第 38 条 · 义务](行为规范002.lean#L681) · [第 39 条 · 县级以上职责](条文补录702.lean#L1028) · [第 40 条 · 加强工作](条文补录1701.lean#L870) · [第 41 条 · 义务](行为规范002.lean#L685) · [第 42 条 · 义务](行为规范002.lean#L689) · [第 43 条 · 鼓励事项](条文补录1502.lean#L936) · [第 45 条 · 义务](行为规范002.lean#L693) · [第 46 条 · 义务](行为规范002.lean#L697) · [第 47 条 · 鼓励事项](条文补录1502.lean#L950) · [第 48 条 · 义务](行为规范002.lean#L701) · [第 49 条 · 义务](行为规范002.lean#L705) · [第 50 条 · 义务](行为规范002.lean#L709) · [第 51 条 · 义务](行为规范002.lean#L713) · [第 55 条 · 义务](行为规范002.lean#L717) · [第 56 条 · 支持事项](条文补录1502.lean#L964) · [第 58 条 · 政策表述与资格](条文补录1902.lean#L405) · [第 59 条 · 政策表述与事项](条文补录1902.lean#L419) · [第 60 条 · 政策表述与事项](条文补录1902.lean#L433) · [第 61 条 · 义务](行为规范002.lean#L721) · [第 62 条 · 鼓励与支持事项](条文补录1502.lean#L978) · [第 63 条 · 支持事项](条文补录1502.lean#L992) · [第 64 条 · 义务](行为规范002.lean#L725) · [第 65 条 · 义务](行为规范002.lean#L729) · [第 66 条 · 义务](行为规范002.lean#L733) · [第 68 条 · 鼓励与支持事项](条文补录1502.lean#L1006) · [第 69 条 · 义务](行为规范002.lean#L737) · [第 71 条 · 义务](行为规范002.lean#L741) · [第 73 条 · 义务](行为规范002.lean#L745) · [第 75 条 · 普遍禁止](条文补录702.lean#L1041) · [第 76 条 · 义务](行为规范002.lean#L749) · [第 77 条 · 义务](行为规范002.lean#L753) · [第 79 条 · 义务](行为规范002.lean#L757) · [第 80 条 · 健全或完善事项](条文补录1601.lean#L1442) · [第 81 条 · 义务](行为规范002.lean#L761) · [第 83 条 · 规定要求核对](条文补录1401.lean#L1547) · [第 87 条 · 列举情形之一](条文补录302.lean#L1843) |
-| [江苏省粮食流通条例](原文/江苏省粮食流通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c26e57f2101) | 63 | [第 2 条 · 地域和事项](条文补录302.lean#L1864) · [第 4 条 · 义务](行为规范009.lean#L248) · [第 5 条 · 职责分工事项](条文补录801.lean#L1391) · [第 6 条 · 义务](行为规范009.lean#L252) · [第 7 条 · 义务](行为规范009.lean#L256) · [第 8 条 · 县级以上职责](条文补录702.lean#L1054) · [第 11 条 · 分项义务](条文补录302.lean#L1882) · [第 12 条 · 分项义务](条文补录302.lean#L1901) · [第 14 条 · 规定要求核对](条文补录1401.lean#L1560) · [第 15 条 · 分项义务](条文补录302.lean#L1919) · [第 16 条 · 禁止行为](条文补录003.lean#L2231) · [第 19 条 · 条件义务](条文补录403.lean#L132) · [第 20 条 · 义务](行为规范009.lean#L260) · [第 21 条 · 义务](行为规范009.lean#L264) · [第 22 条 · 义务](行为规范009.lean#L268) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1638) · [第 25 条 · 义务](行为规范009.lean#L272) · [第 27 条 · 义务](行为规范009.lean#L276) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L532) · [第 29 条 · 义务](行为规范009.lean#L280) · [第 31 条 · 支持事项](条文补录1502.lean#L1020) · [第 32 条 · 义务](行为规范009.lean#L284) · [第 33 条 · 义务](行为规范009.lean#L288) · [第 34 条 · 义务](行为规范009.lean#L292) · [第 35 条 · 义务](行为规范009.lean#L296) · [第 36 条 · 政策表述与事项](条文补录1902.lean#L447) · [第 37 条 · 政策表述与事项](条文补录1902.lean#L461) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L475) · [第 39 条 · 条件义务](条文补录403.lean#L145) · [第 40 条 · 义务](行为规范009.lean#L300) · [第 41 条 · 义务](行为规范009.lean#L304) · [第 42 条 · 义务](行为规范009.lean#L308) · [第 44 条 · 条件义务](条文补录403.lean#L158) · [第 46 条 · 义务](行为规范009.lean#L312) · [第 47 条 · 义务](行为规范009.lean#L316) · [第 51 条 · 分项义务](条文补录302.lean#L1937) · [第 54 条 · 义务](行为规范009.lean#L320) · [第 55 条 · 刑事责任分支](条文补录1002.lean#L650) · [第 56 条 · 罚款区间](数值规则.lean#L1837) · [第 57 条 · 罚款区间](条文补录003.lean#L2254) · [第 58 条 · 罚款区间](条文补录003.lean#L2267) · [第 59 条 · 罚款区间](条文补录003.lean#L2280) · [第 60 条 · 罚款区间](条文补录003.lean#L2293) |
+| [江苏省粮食流通条例](原文/江苏省粮食流通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c26e57f2101) | 63 | [第 2 条 · 地域和事项](条文补录302.lean#L1864) · [第 4 条 · 义务](行为规范009.lean#L248) · [第 5 条 · 职责分工事项](条文补录801.lean#L1391) · [第 6 条 · 义务](行为规范009.lean#L252) · [第 7 条 · 义务](行为规范009.lean#L256) · [第 8 条 · 县级以上职责](条文补录702.lean#L1054) · [第 11 条 · 分项义务](条文补录302.lean#L1882) · [第 12 条 · 分项义务](条文补录302.lean#L1901) · [第 14 条 · 规定要求核对](条文补录1401.lean#L1560) · [第 15 条 · 分项义务](条文补录302.lean#L1919) · [第 16 条 · 禁止行为](条文补录003.lean#L2231) · [第 19 条 · 条件义务](条文补录403.lean#L132) · [第 20 条 · 义务](行为规范009.lean#L260) · [第 21 条 · 义务](行为规范009.lean#L264) · [第 22 条 · 义务](行为规范009.lean#L268) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1638) · [第 25 条 · 义务](行为规范009.lean#L272) · [第 26 条 · 办理管理主体](条文补录2201.lean#L714) · [第 27 条 · 义务](行为规范009.lean#L276) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L532) · [第 29 条 · 义务](行为规范009.lean#L280) · [第 31 条 · 支持事项](条文补录1502.lean#L1020) · [第 32 条 · 义务](行为规范009.lean#L284) · [第 33 条 · 义务](行为规范009.lean#L288) · [第 34 条 · 义务](行为规范009.lean#L292) · [第 35 条 · 义务](行为规范009.lean#L296) · [第 36 条 · 政策表述与事项](条文补录1902.lean#L447) · [第 37 条 · 政策表述与事项](条文补录1902.lean#L461) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L475) · [第 39 条 · 条件义务](条文补录403.lean#L145) · [第 40 条 · 义务](行为规范009.lean#L300) · [第 41 条 · 义务](行为规范009.lean#L304) · [第 42 条 · 义务](行为规范009.lean#L308) · [第 44 条 · 条件义务](条文补录403.lean#L158) · [第 46 条 · 义务](行为规范009.lean#L312) · [第 47 条 · 义务](行为规范009.lean#L316) · [第 51 条 · 分项义务](条文补录302.lean#L1937) · [第 54 条 · 义务](行为规范009.lean#L320) · [第 55 条 · 刑事责任分支](条文补录1002.lean#L650) · [第 56 条 · 罚款区间](数值规则.lean#L1837) · [第 57 条 · 罚款区间](条文补录003.lean#L2254) · [第 58 条 · 罚款区间](条文补录003.lean#L2267) · [第 59 条 · 罚款区间](条文补录003.lean#L2280) · [第 60 条 · 罚款区间](条文补录003.lean#L2293) |
 | [江苏省精神卫生条例](原文/江苏省精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a12d01818f69ba6e0058) | 61 | [第 2 条 · 地域和事项](条文补录302.lean#L1957) · [第 4 条 · 普遍禁止](条文补录702.lean#L1067) · [第 6 条 · 直接负责事项](条文补录801.lean#L1406) · [第 8 条 · 政策表述与事项](条文补录1902.lean#L489) · [第 9 条 · 并列三项任务](条文补录1101.lean#L1690) · [第 11 条 · 义务](行为规范009.lean#L327) · [第 12 条 · 义务](行为规范009.lean#L331) · [第 13 条 · 义务](行为规范009.lean#L335) · [第 14 条 · 阶段义务](条文补录501.lean#L1237) · [第 15 条 · 义务](行为规范009.lean#L339) · [第 16 条 · 鼓励事项](条文补录1502.lean#L1034) · [第 17 条 · 义务](行为规范009.lean#L343) · [第 18 条 · 各级职责](条文补录702.lean#L1080) · [第 20 条 · 条件义务](条文补录403.lean#L171) · [第 21 条 · 义务](行为规范009.lean#L347) · [第 22 条 · 义务](行为规范009.lean#L351) · [第 25 条 · 条件下的两项义务](条文补录602.lean#L1808) · [第 27 条 · 任一情形](条文补录003.lean#L2306) · [第 28 条 · 义务](行为规范009.lean#L355) · [第 29 条 · 义务](行为规范009.lean#L359) · [第 30 条 · 义务](行为规范009.lean#L363) · [第 33 条 · 义务](行为规范009.lean#L367) · [第 34 条 · 分项义务](条文补录302.lean#L1973) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L1455) · [第 36 条 · 义务](行为规范009.lean#L371) · [第 37 条 · 义务](行为规范009.lean#L375) · [第 38 条 · 义务](行为规范009.lean#L379) · [第 39 条 · 义务](行为规范009.lean#L383) · [第 40 条 · 义务](行为规范009.lean#L387) · [第 41 条 · 依明示要求办理](条文补录1801.lean#L779) · [第 42 条 · 及时办理](条文补录1202.lean#L975) · [第 43 条 · 并列义务](条文补录403.lean#L184) · [第 46 条 · 义务](行为规范009.lean#L391) · [第 47 条 · 义务](行为规范009.lean#L395) · [第 48 条 · 鼓励事项](条文补录1502.lean#L1048) · [第 50 条 · 义务](行为规范009.lean#L399) · [第 51 条 · 义务](行为规范009.lean#L403) · [第 52 条 · 义务](行为规范009.lean#L407) · [第 53 条 · 县级以上职责](条文补录702.lean#L1093) · [第 54 条 · 义务](行为规范009.lean#L411) · [第 55 条 · 县级以上职责](条文补录702.lean#L1106) · [第 56 条 · 分句条件义务](条文补录602.lean#L1821) · [第 57 条 · 刑事责任分支](条文补录1002.lean#L663) |
 | [江苏省红十字会条例](原文/江苏省红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc5ae95203886) | 58 | [第 2 条 · 地域和事项](条文补录303.lean#L14) · [第 4 条 · 义务](行为规范002.lean#L768) · [第 8 条 · 义务](行为规范002.lean#L772) · [第 14 条 · 依指定依据办理](条文补录1202.lean#L988) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L1468) · [第 22 条 · 义务](行为规范002.lean#L776) · [第 24 条 · 清单许可适用](条文补录2001.lean#L321) · [第 26 条 · 条件义务](条文补录403.lean#L197) · [第 27 条 · 分句条件义务](条文补录603.lean#L14) · [第 29 条 · 禁止](行为规范002.lean#L780) · [第 30 条 · 义务](行为规范002.lean#L784) · [第 31 条 · 义务](行为规范002.lean#L788) · [第 32 条 · 义务](行为规范002.lean#L792) · [第 33 条 · 义务](行为规范002.lean#L796) · [第 34 条 · 义务](行为规范002.lean#L800) · [第 35 条 · 义务](行为规范002.lean#L804) · [第 36 条 · 县级以上职责](条文补录702.lean#L1119) · [第 37 条 · 义务](行为规范002.lean#L808) · [第 38 条 · 义务](行为规范002.lean#L812) · [第 43 条 · 须事先办理手续](条文补录1301.lean#L1651) · [第 45 条 · 义务](行为规范002.lean#L816) · [第 46 条 · 义务](行为规范002.lean#L820) · [第 47 条 · 健全或完善事项](条文补录1601.lean#L1481) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L1494) · [第 49 条 · 依明示要求办理](条文补录1801.lean#L792) · [第 51 条 · 建立与健全事项](条文补录1601.lean#L1507) · [第 52 条 · 及时办理](条文补录1202.lean#L1001) · [第 53 条 · 及时办理](条文补录1202.lean#L1014) · [第 56 条 · 刑事责任分支](条文补录1002.lean#L676) |
-| [江苏省红色资源保护利用条例](原文/江苏省红色资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dc4165a521a35) | 54 | [第 6 条 · 直接负责事项](条文补录801.lean#L1421) · [第 7 条 · 直接负责事项](条文补录801.lean#L1436) · [第 8 条 · 鼓励与支持事项](条文补录1502.lean#L1062) · [第 10 条 · 义务](行为规范009.lean#L418) · [第 11 条 · 数量下限](条文补录102.lean#L101) · [第 13 条 · 义务](行为规范009.lean#L422) · [第 14 条 · 许可条件与依据](条文补录2101.lean#L545) · [第 15 条 · 义务](行为规范009.lean#L426) · [第 16 条 · 禁止行为](条文补录003.lean#L2322) · [第 19 条 · 及时办理](条文补录1202.lean#L1027) · [第 20 条 · 依指定依据办理](条文补录1202.lean#L1040) · [第 21 条 · 条件义务](条文补录403.lean#L210) · [第 22 条 · 标准规范核对](条文补录1401.lean#L1573) · [第 23 条 · 县级以上职责](条文补录702.lean#L1132) · [第 26 条 · 条件义务](条文补录403.lean#L223) · [第 27 条 · 鼓励事项](条文补录1502.lean#L1076) · [第 32 条 · 鼓励事项](条文补录1502.lean#L1090) · [第 33 条 · 鼓励事项](条文补录1502.lean#L1104) · [第 34 条 · 义务](行为规范009.lean#L430) · [第 36 条 · 鼓励事项](条文补录1502.lean#L1118) · [第 37 条 · 义务](行为规范009.lean#L434) · [第 39 条 · 义务](行为规范009.lean#L438) · [第 40 条 · 政策表述与事项](条文补录1902.lean#L503) · [第 41 条 · 义务](行为规范009.lean#L442) · [第 42 条 · 鼓励事项](条文补录1502.lean#L1132) · [第 44 条 · 义务](行为规范009.lean#L446) · [第 45 条 · 义务](行为规范009.lean#L450) · [第 48 条 · 义务](行为规范009.lean#L454) · [第 50 条 · 阶段义务](条文补录501.lean#L1250) · [第 52 条 · 刑事责任分支](条文补录1002.lean#L689) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L702) · [第 54 条 · 施行日](条文补录003.lean#L2340) |
+| [江苏省红色资源保护利用条例](原文/江苏省红色资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dc4165a521a35) | 54 | [第 6 条 · 直接负责事项](条文补录801.lean#L1421) · [第 7 条 · 直接负责事项](条文补录801.lean#L1436) · [第 8 条 · 鼓励与支持事项](条文补录1502.lean#L1062) · [第 9 条 · 制定编制主体](条文补录2201.lean#L727) · [第 10 条 · 义务](行为规范009.lean#L418) · [第 11 条 · 数量下限](条文补录102.lean#L101) · [第 13 条 · 义务](行为规范009.lean#L422) · [第 14 条 · 许可条件与依据](条文补录2101.lean#L545) · [第 15 条 · 义务](行为规范009.lean#L426) · [第 16 条 · 禁止行为](条文补录003.lean#L2322) · [第 19 条 · 及时办理](条文补录1202.lean#L1027) · [第 20 条 · 依指定依据办理](条文补录1202.lean#L1040) · [第 21 条 · 条件义务](条文补录403.lean#L210) · [第 22 条 · 标准规范核对](条文补录1401.lean#L1573) · [第 23 条 · 县级以上职责](条文补录702.lean#L1132) · [第 26 条 · 条件义务](条文补录403.lean#L223) · [第 27 条 · 鼓励事项](条文补录1502.lean#L1076) · [第 32 条 · 鼓励事项](条文补录1502.lean#L1090) · [第 33 条 · 鼓励事项](条文补录1502.lean#L1104) · [第 34 条 · 义务](行为规范009.lean#L430) · [第 36 条 · 鼓励事项](条文补录1502.lean#L1118) · [第 37 条 · 义务](行为规范009.lean#L434) · [第 39 条 · 义务](行为规范009.lean#L438) · [第 40 条 · 政策表述与事项](条文补录1902.lean#L503) · [第 41 条 · 义务](行为规范009.lean#L442) · [第 42 条 · 鼓励事项](条文补录1502.lean#L1132) · [第 44 条 · 义务](行为规范009.lean#L446) · [第 45 条 · 义务](行为规范009.lean#L450) · [第 48 条 · 义务](行为规范009.lean#L454) · [第 50 条 · 阶段义务](条文补录501.lean#L1250) · [第 52 条 · 刑事责任分支](条文补录1002.lean#L689) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L702) · [第 54 条 · 施行日](条文补录003.lean#L2340) |
 | [江苏省统计条例](原文/江苏省统计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a199ac5d7f7701) | 49 | [第 2 条 · 地域和事项](条文补录303.lean#L30) · [第 3 条 · 义务](行为规范009.lean#L461) · [第 4 条 · 普遍禁止](条文补录702.lean#L1145) · [第 5 条 · 直接负责事项](条文补录801.lean#L1451) · [第 6 条 · 义务](行为规范009.lean#L465) · [第 7 条 · 义务](行为规范009.lean#L469) · [第 8 条 · 义务](行为规范009.lean#L473) · [第 9 条 · 县级以上职责](条文补录702.lean#L1158) · [第 10 条 · 条件义务](条文补录403.lean#L236) · [第 12 条 · 条件禁止](条文补录403.lean#L249) · [第 13 条 · 义务](行为规范009.lean#L477) · [第 15 条 · 任一情形](条文补录003.lean#L2353) · [第 16 条 · 条件义务](条文补录403.lean#L262) · [第 17 条 · 分项禁止](条文补录303.lean#L46) · [第 18 条 · 义务](行为规范009.lean#L481) · [第 19 条 · 许可条件与依据](条文补录2101.lean#L558) · [第 23 条 · 及时办理](条文补录1202.lean#L1053) · [第 26 条 · 任一情形](条文补录003.lean#L2371) · [第 27 条 · 禁止](行为规范009.lean#L485) · [第 29 条 · 期限余量](数值规则.lean#L1850) · [第 35 条 · 并列两项任务](条文补录1101.lean#L1703) · [第 36 条 · 义务](行为规范009.lean#L489) · [第 37 条 · 义务](行为规范009.lean#L493) · [第 38 条 · 义务](行为规范009.lean#L497) · [第 39 条 · 义务](行为规范009.lean#L501) · [第 40 条 · 分句条件义务](条文补录603.lean#L27) · [第 42 条 · 罚款区间](条文补录003.lean#L2389) · [第 44 条 · 罚款区间](条文补录003.lean#L2402) · [第 45 条 · 罚款区间](条文补录003.lean#L2415) · [第 47 条 · 任一情形](条文补录003.lean#L2433) |
-| [江苏省绿色建筑发展条例](原文/江苏省绿色建筑发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c288b012159) | 62 | [第 2 条 · 地域和事项](条文补录303.lean#L69) · [第 3 条 · 义务](行为规范009.lean#L508) · [第 4 条 · 义务](行为规范009.lean#L512) · [第 5 条 · 直接负责事项](条文补录801.lean#L1466) · [第 7 条 · 义务](行为规范009.lean#L516) · [第 10 条 · 县级以上职责](条文补录702.lean#L1171) · [第 12 条 · 条件下的两项义务](条文补录603.lean#L40) · [第 13 条 · 义务](行为规范009.lean#L520) · [第 14 条 · 阶段义务](条文补录501.lean#L1263) · [第 15 条 · 工作日数余量](条文补录003.lean#L2448) · [第 17 条 · 阶段义务](条文补录501.lean#L1276) · [第 19 条 · 标准规范核对](条文补录1401.lean#L1586) · [第 20 条 · 义务](行为规范009.lean#L524) · [第 21 条 · 义务](行为规范009.lean#L528) · [第 22 条 · 义务](行为规范009.lean#L532) · [第 23 条 · 条件禁止](条文补录403.lean#L275) · [第 24 条 · 条件禁止](条文补录403.lean#L288) · [第 25 条 · 义务](行为规范009.lean#L536) · [第 26 条 · 分项义务](条文补录303.lean#L87) · [第 27 条 · 分句条件义务](条文补录603.lean#L53) · [第 29 条 · 义务](行为规范009.lean#L540) · [第 30 条 · 条件义务](条文补录403.lean#L301) · [第 31 条 · 义务](行为规范009.lean#L544) · [第 33 条 · 县级以上职责](条文补录702.lean#L1184) · [第 40 条 · 义务](行为规范009.lean#L548) · [第 41 条 · 义务](行为规范009.lean#L552) · [第 44 条 · 及时办理](条文补录1202.lean#L1066) · [第 45 条 · 政策表述与事项](条文补录1902.lean#L517) · [第 47 条 · 条件许可行为](条文补录902.lean#L389) · [第 48 条 · 鼓励事项](条文补录1502.lean#L1146) · [第 49 条 · 鼓励事项](条文补录1502.lean#L1160) · [第 50 条 · 政策表述与事项](条文补录1902.lean#L531) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L1520) · [第 52 条 · 刑事责任分支](条文补录1002.lean#L715) · [第 53 条 · 任一情形](条文补录003.lean#L2461) · [第 54 条 · 罚款区间](条文补录003.lean#L2477) · [第 55 条 · 任一情形](条文补录003.lean#L2490) · [第 56 条 · 罚款区间](数值规则.lean#L1863) · [第 57 条 · 罚款区间](条文补录003.lean#L2505) |
+| [江苏省绿色建筑发展条例](原文/江苏省绿色建筑发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c288b012159) | 62 | [第 2 条 · 地域和事项](条文补录303.lean#L69) · [第 3 条 · 义务](行为规范009.lean#L508) · [第 4 条 · 义务](行为规范009.lean#L512) · [第 5 条 · 直接负责事项](条文补录801.lean#L1466) · [第 6 条 · 制定编制主体](条文补录2201.lean#L740) · [第 7 条 · 义务](行为规范009.lean#L516) · [第 10 条 · 县级以上职责](条文补录702.lean#L1171) · [第 12 条 · 条件下的两项义务](条文补录603.lean#L40) · [第 13 条 · 义务](行为规范009.lean#L520) · [第 14 条 · 阶段义务](条文补录501.lean#L1263) · [第 15 条 · 工作日数余量](条文补录003.lean#L2448) · [第 17 条 · 阶段义务](条文补录501.lean#L1276) · [第 19 条 · 标准规范核对](条文补录1401.lean#L1586) · [第 20 条 · 义务](行为规范009.lean#L524) · [第 21 条 · 义务](行为规范009.lean#L528) · [第 22 条 · 义务](行为规范009.lean#L532) · [第 23 条 · 条件禁止](条文补录403.lean#L275) · [第 24 条 · 条件禁止](条文补录403.lean#L288) · [第 25 条 · 义务](行为规范009.lean#L536) · [第 26 条 · 分项义务](条文补录303.lean#L87) · [第 27 条 · 分句条件义务](条文补录603.lean#L53) · [第 29 条 · 义务](行为规范009.lean#L540) · [第 30 条 · 条件义务](条文补录403.lean#L301) · [第 31 条 · 义务](行为规范009.lean#L544) · [第 33 条 · 县级以上职责](条文补录702.lean#L1184) · [第 40 条 · 义务](行为规范009.lean#L548) · [第 41 条 · 义务](行为规范009.lean#L552) · [第 44 条 · 及时办理](条文补录1202.lean#L1066) · [第 45 条 · 政策表述与事项](条文补录1902.lean#L517) · [第 47 条 · 条件许可行为](条文补录902.lean#L389) · [第 48 条 · 鼓励事项](条文补录1502.lean#L1146) · [第 49 条 · 鼓励事项](条文补录1502.lean#L1160) · [第 50 条 · 政策表述与事项](条文补录1902.lean#L531) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L1520) · [第 52 条 · 刑事责任分支](条文补录1002.lean#L715) · [第 53 条 · 任一情形](条文补录003.lean#L2461) · [第 54 条 · 罚款区间](条文补录003.lean#L2477) · [第 55 条 · 任一情形](条文补录003.lean#L2490) · [第 56 条 · 罚款区间](数值规则.lean#L1863) · [第 57 条 · 罚款区间](条文补录003.lean#L2505) |
 | [江苏省老年人权益保障条例](原文/江苏省老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c21dae01fc7) | 54 | [第 4 条 · 义务](行为规范002.lean#L827) · [第 5 条 · 县级以上职责](条文补录702.lean#L1197) · [第 6 条 · 村居委员会职责](条文补录702.lean#L1210) · [第 9 条 · 义务](行为规范002.lean#L831) · [第 10 条 · 义务](行为规范002.lean#L835) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L1664) · [第 19 条 · 义务](行为规范002.lean#L839) · [第 20 条 · 义务](行为规范002.lean#L843) · [第 21 条 · 条件义务](条文补录403.lean#L314) · [第 22 条 · 义务](行为规范002.lean#L847) · [第 23 条 · 县级以上职责](条文补录702.lean#L1223) · [第 25 条 · 义务](行为规范002.lean#L851) · [第 26 条 · 条件义务](条文补录403.lean#L327) · [第 27 条 · 义务](行为规范002.lean#L855) · [第 28 条 · 未满周岁](条文补录102.lean#L114) · [第 29 条 · 义务](行为规范002.lean#L859) · [第 32 条 · 义务](行为规范002.lean#L863) · [第 34 条 · 根据实际情况办理](条文补录1801.lean#L805) · [第 35 条 · 政策表述与事项](条文补录1902.lean#L545) · [第 36 条 · 义务](行为规范002.lean#L867) · [第 37 条 · 并列两项任务](条文补录1101.lean#L1716) · [第 38 条 · 须事先取得批准](条文补录1301.lean#L1677) · [第 39 条 · 义务](行为规范002.lean#L871) · [第 40 条 · 义务](行为规范002.lean#L875) · [第 41 条 · 县级以上职责](条文补录702.lean#L1236) · [第 43 条 · 鼓励事项](条文补录1502.lean#L1174) · [第 44 条 · 义务](行为规范002.lean#L879) · [第 45 条 · 义务](行为规范002.lean#L883) · [第 47 条 · 义务与禁止](条文补录603.lean#L66) · [第 49 条 · 刑事责任分支](条文补录1002.lean#L728) · [第 51 条 · 刑事责任分支](条文补录1002.lean#L741) · [第 53 条 · 刑事责任分支](条文补录1002.lean#L754) |
 | [江苏省耕地质量管理条例](原文/江苏省耕地质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc99dd0ceb) | 37 | [第 2 条 · 地域和事项](条文补录303.lean#L107) · [第 4 条 · 义务](行为规范009.lean#L559) · [第 5 条 · 县级以上职责](条文补录702.lean#L1249) · [第 6 条 · 义务](行为规范009.lean#L563) · [第 7 条 · 义务](行为规范009.lean#L567) · [第 9 条 · 义务](行为规范009.lean#L571) · [第 10 条 · 义务](行为规范009.lean#L575) · [第 11 条 · 义务](行为规范009.lean#L579) · [第 12 条 · 并列义务](条文补录403.lean#L340) · [第 13 条 · 县级以上职责](条文补录702.lean#L1262) · [第 14 条 · 义务](行为规范009.lean#L583) · [第 16 条 · 并列两项任务](条文补录1101.lean#L1729) · [第 17 条 · 分句条件义务](条文补录603.lean#L79) · [第 18 条 · 条件义务](条文补录403.lean#L353) · [第 19 条 · 县级以上职责](条文补录702.lean#L1275) · [第 20 条 · 会同办理](条文补录1202.lean#L1079) · [第 21 条 · 标准规范核对](条文补录1401.lean#L1599) · [第 22 条 · 义务](行为规范009.lean#L587) · [第 24 条 · 义务](行为规范009.lean#L591) · [第 25 条 · 义务](行为规范009.lean#L595) · [第 26 条 · 义务](行为规范009.lean#L599) · [第 27 条 · 义务](行为规范009.lean#L603) · [第 28 条 · 义务](行为规范009.lean#L607) · [第 29 条 · 并列义务](条文补录403.lean#L366) · [第 30 条 · 禁止](行为规范009.lean#L611) · [第 31 条 · 条件下的义务与禁止](条文补录603.lean#L92) · [第 32 条 · 罚款区间](条文补录003.lean#L2519) · [第 33 条 · 罚款区间](数值规则.lean#L1876) · [第 34 条 · 刑事责任分支](条文补录1002.lean#L767) · [第 35 条 · 罚款区间](条文补录003.lean#L2532) · [第 36 条 · 刑事责任分支](条文补录1002.lean#L780) |
-| [江苏省职业教育校企合作促进条例](原文/江苏省职业教育校企合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016a67bf710406a4) | 47 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1612) · [第 4 条 · 主体许可行为](条文补录902.lean#L402) · [第 5 条 · 义务](行为规范002.lean#L890) · [第 7 条 · 义务](行为规范002.lean#L894) · [第 9 条 · 主体许可行为](条文补录902.lean#L415) · [第 10 条 · 主体许可行为](条文补录902.lean#L428) · [第 11 条 · 主体许可行为](条文补录902.lean#L441) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L571) · [第 13 条 · 主体许可行为](条文补录902.lean#L454) · [第 14 条 · 数量下限](条文补录102.lean#L128) · [第 15 条 · 义务](行为规范002.lean#L898) · [第 16 条 · 鼓励事项](条文补录1502.lean#L1188) · [第 17 条 · 数量上限](条文补录102.lean#L141) · [第 18 条 · 义务](行为规范002.lean#L902) · [第 20 条 · 鼓励事项](条文补录1502.lean#L1202) · [第 21 条 · 义务](行为规范002.lean#L906) · [第 22 条 · 鼓励事项](条文补录1502.lean#L1216) · [第 24 条 · 义务](行为规范002.lean#L910) · [第 25 条 · 义务](行为规范002.lean#L914) · [第 26 条 · 比例下限](条文补录102.lean#L153) · [第 30 条 · 鼓励事项](条文补录1502.lean#L1230) · [第 33 条 · 政策表述与事项](条文补录1902.lean#L559) · [第 34 条 · 义务](行为规范002.lean#L918) · [第 36 条 · 义务](行为规范002.lean#L922) · [第 37 条 · 义务](行为规范002.lean#L926) · [第 38 条 · 义务](行为规范002.lean#L930) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L1533) · [第 41 条 · 并列两项任务](条文补录1101.lean#L1742) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L584) · [第 43 条 · 义务](行为规范002.lean#L934) · [第 44 条 · 直接禁止行为](条文补录1301.lean#L1690) · [第 45 条 · 刑事责任分支](条文补录1002.lean#L793) |
+| [江苏省职业教育校企合作促进条例](原文/江苏省职业教育校企合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016a67bf710406a4) | 47 | [第 3 条 · 并列原则核对](条文补录1401.lean#L1612) · [第 4 条 · 主体许可行为](条文补录902.lean#L402) · [第 5 条 · 义务](行为规范002.lean#L890) · [第 7 条 · 义务](行为规范002.lean#L894) · [第 9 条 · 主体许可行为](条文补录902.lean#L415) · [第 10 条 · 主体许可行为](条文补录902.lean#L428) · [第 11 条 · 主体许可行为](条文补录902.lean#L441) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L571) · [第 13 条 · 主体许可行为](条文补录902.lean#L454) · [第 14 条 · 数量下限](条文补录102.lean#L128) · [第 15 条 · 义务](行为规范002.lean#L898) · [第 16 条 · 鼓励事项](条文补录1502.lean#L1188) · [第 17 条 · 数量上限](条文补录102.lean#L141) · [第 18 条 · 义务](行为规范002.lean#L902) · [第 20 条 · 鼓励事项](条文补录1502.lean#L1202) · [第 21 条 · 义务](行为规范002.lean#L906) · [第 22 条 · 鼓励事项](条文补录1502.lean#L1216) · [第 23 条 · 制定编制主体](条文补录2201.lean#L753) · [第 24 条 · 义务](行为规范002.lean#L910) · [第 25 条 · 义务](行为规范002.lean#L914) · [第 26 条 · 比例下限](条文补录102.lean#L153) · [第 30 条 · 鼓励事项](条文补录1502.lean#L1230) · [第 33 条 · 政策表述与事项](条文补录1902.lean#L559) · [第 34 条 · 义务](行为规范002.lean#L918) · [第 36 条 · 义务](行为规范002.lean#L922) · [第 37 条 · 义务](行为规范002.lean#L926) · [第 38 条 · 义务](行为规范002.lean#L930) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L1533) · [第 41 条 · 并列两项任务](条文补录1101.lean#L1742) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L584) · [第 43 条 · 义务](行为规范002.lean#L934) · [第 44 条 · 直接禁止行为](条文补录1301.lean#L1690) · [第 45 条 · 刑事责任分支](条文补录1002.lean#L793) |
 | [江苏省职业病防治条例](原文/江苏省职业病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dc41bd557678f) | 43 | [第 2 条 · 地域和事项](条文补录303.lean#L124) · [第 5 条 · 义务](行为规范009.lean#L618) · [第 7 条 · 直接负责事项](条文补录801.lean#L1481) · [第 8 条 · 县级以上职责](条文补录702.lean#L1288) · [第 10 条 · 并列三项任务](条文补录1101.lean#L1755) · [第 12 条 · 义务](行为规范009.lean#L622) · [第 13 条 · 义务](行为规范009.lean#L626) · [第 17 条 · 义务](行为规范009.lean#L630) · [第 19 条 · 及时办理](条文补录1202.lean#L1092) · [第 21 条 · 义务](行为规范009.lean#L634) · [第 22 条 · 义务](行为规范009.lean#L638) · [第 23 条 · 阶段义务](条文补录501.lean#L1289) · [第 24 条 · 分句条件义务](条文补录603.lean#L105) · [第 25 条 · 条件义务](条文补录403.lean#L379) · [第 26 条 · 义务](行为规范009.lean#L642) · [第 27 条 · 条件禁止](条文补录403.lean#L392) · [第 28 条 · 日数余量](条文补录003.lean#L2545) · [第 32 条 · 义务](行为规范009.lean#L646) · [第 33 条 · 义务](行为规范009.lean#L650) · [第 35 条 · 义务](行为规范009.lean#L654) · [第 36 条 · 义务](行为规范009.lean#L658) · [第 38 条 · 义务](行为规范009.lean#L662) · [第 39 条 · 义务](行为规范009.lean#L666) · [第 40 条 · 期限余量](数值规则.lean#L1889) · [第 41 条 · 罚款区间](条文补录004.lean#L14) · [第 42 条 · 法律行政法规转致](条文补录1002.lean#L806) · [第 43 条 · 施行日](条文补录004.lean#L27) |
 | [江苏省艾滋病防治条例](原文/江苏省艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d0b0ce1063) | 40 | [第 2 条 · 地域和事项](条文补录303.lean#L141) · [第 4 条 · 县级以上职责](条文补录702.lean#L1301) · [第 8 条 · 义务](行为规范009.lean#L673) · [第 9 条 · 义务](行为规范009.lean#L677) · [第 14 条 · 义务](行为规范009.lean#L681) · [第 16 条 · 义务](行为规范009.lean#L685) · [第 22 条 · 义务](行为规范009.lean#L689) · [第 23 条 · 义务](行为规范009.lean#L693) · [第 24 条 · 义务](行为规范009.lean#L697) · [第 25 条 · 直接负责事项](条文补录801.lean#L1496) · [第 26 条 · 义务](行为规范009.lean#L701) · [第 29 条 · 禁止](行为规范009.lean#L705) · [第 33 条 · 罚款区间](数值规则.lean#L1905) · [第 34 条 · 刑事责任分支](条文补录1002.lean#L819) · [第 35 条 · 罚款区间](条文补录004.lean#L40) |
-| [江苏省节约用水条例](原文/江苏省节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901953c2981ec6299) | 46 | [第 2 条 · 地域和事项](条文补录303.lean#L157) · [第 4 条 · 义务](行为规范009.lean#L712) · [第 6 条 · 义务](行为规范009.lean#L716) · [第 7 条 · 义务](行为规范009.lean#L720) · [第 8 条 · 县级以上职责](条文补录702.lean#L1314) · [第 10 条 · 工作日数余量](条文补录004.lean#L53) · [第 11 条 · 县级以上职责](条文补录702.lean#L1327) · [第 13 条 · 条件下的两项义务](条文补录603.lean#L118) · [第 15 条 · 义务](行为规范009.lean#L724) · [第 16 条 · 义务](行为规范009.lean#L728) · [第 17 条 · 分句条件义务](条文补录603.lean#L131) · [第 18 条 · 义务](行为规范009.lean#L732) · [第 19 条 · 义务](行为规范009.lean#L736) · [第 20 条 · 义务](行为规范009.lean#L740) · [第 21 条 · 义务](行为规范009.lean#L744) · [第 25 条 · 条件义务](条文补录403.lean#L405) · [第 27 条 · 分句条件义务](条文补录603.lean#L144) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L1703) · [第 29 条 · 义务](行为规范009.lean#L748) · [第 30 条 · 义务](行为规范009.lean#L752) · [第 31 条 · 鼓励事项](条文补录1502.lean#L1244) · [第 33 条 · 阶段义务](条文补录501.lean#L1302) · [第 34 条 · 义务](行为规范009.lean#L756) · [第 35 条 · 义务](行为规范009.lean#L760) · [第 36 条 · 义务](行为规范009.lean#L764) · [第 37 条 · 义务](行为规范009.lean#L768) · [第 38 条 · 任一情形](条文补录004.lean#L68) · [第 39 条 · 罚款区间](条文补录004.lean#L87) · [第 40 条 · 罚款区间](条文补录004.lean#L100) · [第 41 条 · 罚款区间](条文补录004.lean#L113) · [第 42 条 · 罚款区间](数值规则.lean#L1918) · [第 43 条 · 罚款区间](条文补录004.lean#L126) · [第 44 条 · 刑事责任分支](条文补录1002.lean#L832) |
+| [江苏省节约用水条例](原文/江苏省节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901953c2981ec6299) | 46 | [第 2 条 · 地域和事项](条文补录303.lean#L157) · [第 4 条 · 义务](行为规范009.lean#L712) · [第 6 条 · 义务](行为规范009.lean#L716) · [第 7 条 · 义务](行为规范009.lean#L720) · [第 8 条 · 县级以上职责](条文补录702.lean#L1314) · [第 9 条 · 制定编制主体](条文补录2201.lean#L766) · [第 10 条 · 工作日数余量](条文补录004.lean#L53) · [第 11 条 · 县级以上职责](条文补录702.lean#L1327) · [第 13 条 · 条件下的两项义务](条文补录603.lean#L118) · [第 15 条 · 义务](行为规范009.lean#L724) · [第 16 条 · 义务](行为规范009.lean#L728) · [第 17 条 · 分句条件义务](条文补录603.lean#L131) · [第 18 条 · 义务](行为规范009.lean#L732) · [第 19 条 · 义务](行为规范009.lean#L736) · [第 20 条 · 义务](行为规范009.lean#L740) · [第 21 条 · 义务](行为规范009.lean#L744) · [第 25 条 · 条件义务](条文补录403.lean#L405) · [第 27 条 · 分句条件义务](条文补录603.lean#L144) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L1703) · [第 29 条 · 义务](行为规范009.lean#L748) · [第 30 条 · 义务](行为规范009.lean#L752) · [第 31 条 · 鼓励事项](条文补录1502.lean#L1244) · [第 33 条 · 阶段义务](条文补录501.lean#L1302) · [第 34 条 · 义务](行为规范009.lean#L756) · [第 35 条 · 义务](行为规范009.lean#L760) · [第 36 条 · 义务](行为规范009.lean#L764) · [第 37 条 · 义务](行为规范009.lean#L768) · [第 38 条 · 任一情形](条文补录004.lean#L68) · [第 39 条 · 罚款区间](条文补录004.lean#L87) · [第 40 条 · 罚款区间](条文补录004.lean#L100) · [第 41 条 · 罚款区间](条文补录004.lean#L113) · [第 42 条 · 罚款区间](数值规则.lean#L1918) · [第 43 条 · 罚款区间](条文补录004.lean#L126) · [第 44 条 · 刑事责任分支](条文补录1002.lean#L832) |
 | [江苏省节约能源条例](原文/江苏省节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017ccaeaee704d2c) | 54 | [第 2 条 · 地域和事项](条文补录303.lean#L173) · [第 4 条 · 县级以上职责](条文补录702.lean#L1340) · [第 5 条 · 县级以上职责](条文补录702.lean#L1353) · [第 6 条 · 义务](行为规范009.lean#L775) · [第 7 条 · 义务](行为规范009.lean#L779) · [第 8 条 · 义务](行为规范009.lean#L783) · [第 9 条 · 义务](行为规范009.lean#L787) · [第 10 条 · 义务](行为规范009.lean#L791) · [第 11 条 · 义务](行为规范009.lean#L795) · [第 12 条 · 义务](行为规范009.lean#L799) · [第 13 条 · 义务](行为规范009.lean#L803) · [第 14 条 · 义务](行为规范009.lean#L807) · [第 15 条 · 义务与禁止](条文补录603.lean#L157) · [第 16 条 · 义务](行为规范009.lean#L811) · [第 18 条 · 义务](行为规范009.lean#L815) · [第 20 条 · 义务](行为规范009.lean#L819) · [第 22 条 · 义务](行为规范009.lean#L823) · [第 24 条 · 义务](行为规范009.lean#L827) · [第 25 条 · 义务](行为规范009.lean#L831) · [第 26 条 · 义务](行为规范009.lean#L835) · [第 27 条 · 鼓励事项](条文补录1502.lean#L1258) · [第 28 条 · 鼓励与支持事项](条文补录1502.lean#L1272) · [第 29 条 · 义务](行为规范009.lean#L839) · [第 30 条 · 义务](行为规范009.lean#L843) · [第 31 条 · 义务](行为规范009.lean#L847) · [第 33 条 · 义务](行为规范009.lean#L851) · [第 34 条 · 义务](行为规范009.lean#L855) · [第 35 条 · 义务](行为规范009.lean#L859) · [第 36 条 · 义务](行为规范009.lean#L863) · [第 37 条 · 义务](行为规范009.lean#L867) · [第 38 条 · 义务](行为规范009.lean#L871) · [第 39 条 · 禁止行为](条文补录004.lean#L139) · [第 40 条 · 义务](行为规范009.lean#L875) · [第 41 条 · 会同办理](条文补录1202.lean#L1105) · [第 42 条 · 义务](行为规范009.lean#L879) · [第 43 条 · 政策表述与事项](条文补录1902.lean#L573) · [第 44 条 · 义务](行为规范009.lean#L883) · [第 46 条 · 义务](行为规范009.lean#L887) · [第 48 条 · 义务](行为规范009.lean#L891) · [第 51 条 · 罚款区间](数值规则.lean#L1931) · [第 52 条 · 罚款区间](条文补录004.lean#L156) |
 | [江苏省行业协会条例](原文/江苏省行业协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c7d36d3b73) | 34 | [第 2 条 · 地域和事项](条文补录303.lean#L189) · [第 5 条 · 义务](行为规范009.lean#L898) · [第 6 条 · 义务](行为规范009.lean#L902) · [第 7 条 · 直接负责事项](条文补录801.lean#L1511) · [第 9 条 · 义务](行为规范009.lean#L906) · [第 10 条 · 义务](行为规范009.lean#L910) · [第 12 条 · 主体许可行为](条文补录902.lean#L467) · [第 15 条 · 主体许可行为](条文补录902.lean#L480) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1716) · [第 18 条 · 禁止行为](条文补录004.lean#L169) · [第 19 条 · 条件许可行为](条文补录902.lean#L493) · [第 20 条 · 义务](行为规范009.lean#L914) · [第 21 条 · 条件义务](条文补录403.lean#L418) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L1729) · [第 24 条 · 条件义务](条文补录403.lean#L431) · [第 25 条 · 比例下限](条文补录102.lean#L168) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L1546) · [第 27 条 · 义务](行为规范009.lean#L918) · [第 28 条 · 义务](行为规范009.lean#L922) · [第 31 条 · 刑事责任分支](条文补录1002.lean#L845) · [第 32 条 · 刑事责任分支](条文补录1002.lean#L858) |
 | [江苏省行政程序条例](原文/江苏省行政程序条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182d99bf60182edacac912ca8) | 166 | [第 3 条 · 义务](行为规范009.lean#L929) · [第 4 条 · 义务](行为规范009.lean#L933) · [第 5 条 · 义务](行为规范009.lean#L937) · [第 7 条 · 义务](行为规范009.lean#L941) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L1742) · [第 9 条 · 行使条件与完整事项](条文补录2101.lean#L597) · [第 10 条 · 义务](行为规范009.lean#L945) · [第 11 条 · 条件义务](条文补录403.lean#L444) · [第 16 条 · 分项义务](条文补录303.lean#L205) · [第 22 条 · 条件义务](条文补录403.lean#L457) · [第 24 条 · 及时办理](条文补录1202.lean#L1118) · [第 26 条 · 加强工作](条文补录1701.lean#L883) · [第 27 条 · 条件许可行为](条文补录902.lean#L506) · [第 28 条 · 列举情形之一](条文补录303.lean#L225) · [第 29 条 · 条件义务](条文补录403.lean#L470) · [第 30 条 · 任一情形](条文补录004.lean#L189) · [第 31 条 · 列举情形之一](条文补录303.lean#L246) · [第 34 条 · 分项义务](条文补录303.lean#L264) · [第 35 条 · 条件义务](条文补录403.lean#L483) · [第 38 条 · 任一情形](条文补录004.lean#L205) · [第 39 条 · 条件义务](条文补录403.lean#L496) · [第 40 条 · 条件下的两项义务](条文补录603.lean#L170) · [第 42 条 · 义务](行为规范009.lean#L949) · [第 43 条 · 分句条件义务](条文补录603.lean#L183) · [第 47 条 · 分句条件禁止](条文补录603.lean#L196) · [第 50 条 · 条件义务](条文补录403.lean#L509) · [第 52 条 · 列举情形之一](条文补录303.lean#L286) · [第 53 条 · 日数余量](条文补录004.lean#L221) · [第 54 条 · 分句条件义务](条文补录603.lean#L209) · [第 55 条 · 分句条件义务](条文补录603.lean#L222) · [第 57 条 · 许可条件与完整事项](条文补录2101.lean#L610) · [第 59 条 · 条件义务](条文补录403.lean#L522) · [第 61 条 · 列举情形之一](条文补录303.lean#L307) · [第 62 条 · 列举情形之一](条文补录303.lean#L329) · [第 63 条 · 分句条件义务](条文补录603.lean#L235) · [第 64 条 · 列举情形之一](条文补录303.lean#L354) · [第 65 条 · 列举情形之一](条文补录303.lean#L374) · [第 67 条 · 依明示要求办理](条文补录1801.lean#L818) · [第 68 条 · 分句条件禁止](条文补录603.lean#L248) · [第 71 条 · 义务](行为规范009.lean#L953) · [第 75 条 · 阶段义务](条文补录501.lean#L1315) · [第 76 条 · 并列义务](条文补录403.lean#L535) · [第 77 条 · 分句条件义务](条文补录603.lean#L261) · [第 79 条 · 义务](行为规范009.lean#L957) · [第 84 条 · 义务](行为规范009.lean#L961) · [第 86 条 · 直接禁止行为](条文补录1301.lean#L1755) · [第 91 条 · 分句条件义务](条文补录603.lean#L274) · [第 92 条 · 提前量](条文补录102.lean#L181) · [第 93 条 · 条件下的两项义务](条文补录603.lean#L287) · [第 97 条 · 阶段义务](条文补录501.lean#L1328) · [第 101 条 · 及时办理](条文补录1202.lean#L1131) · [第 104 条 · 义务](行为规范009.lean#L965) · [第 107 条 · 条件义务](条文补录403.lean#L548) · [第 108 条 · 义务](行为规范009.lean#L969) · [第 110 条 · 义务](行为规范009.lean#L973) · [第 112 条 · 清单许可适用](条文补录2001.lean#L335) · [第 113 条 · 条件义务](条文补录403.lean#L561) · [第 118 条 · 并列原则核对](条文补录1401.lean#L1625) · [第 126 条 · 义务](行为规范009.lean#L977) · [第 128 条 · 条件下的两项义务](条文补录603.lean#L300) · [第 129 条 · 列举情形之一](条文补录303.lean#L393) · [第 134 条 · 条件许可行为](条文补录902.lean#L519) · [第 136 条 · 分句条件义务](条文补录603.lean#L313) · [第 137 条 · 条件许可行为](条文补录902.lean#L532) · [第 139 条 · 条件义务](条文补录403.lean#L574) · [第 143 条 · 日数余量](条文补录004.lean#L234) · [第 144 条 · 条件许可行为](条文补录902.lean#L545) · [第 145 条 · 期限余量](数值规则.lean#L1944) · [第 147 条 · 条件许可行为](条文补录902.lean#L558) · [第 149 条 · 义务](行为规范009.lean#L981) · [第 150 条 · 义务](行为规范009.lean#L985) · [第 151 条 · 日数余量](条文补录004.lean#L249) · [第 154 条 · 义务](行为规范009.lean#L989) · [第 155 条 · 主体权利行使](条文补录902.lean#L571) · [第 156 条 · 清单义务适用](条文补录2001.lean#L349) · [第 157 条 · 条件义务](条文补录403.lean#L587) · [第 158 条 · 条件义务](条文补录403.lean#L600) · [第 159 条 · 任一情形](条文补录004.lean#L263) · [第 160 条 · 义务](行为规范009.lean#L993) · [第 161 条 · 县级以上职责](条文补录702.lean#L1366) · [第 162 条 · 条件义务](条文补录403.lean#L613) · [第 163 条 · 刑事责任分支](条文补录1002.lean#L871) |
 | [江苏省财会监督条例](原文/江苏省财会监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c93ef10d00c72) | 45 | [第 4 条 · 县级以上职责](条文补录702.lean#L1379) · [第 6 条 · 并列三项任务](条文补录1101.lean#L1768) · [第 9 条 · 并列义务](条文补录403.lean#L626) · [第 13 条 · 加强工作](条文补录1701.lean#L896) · [第 19 条 · 编制文件](条文补录1601.lean#L1559) · [第 20 条 · 日数余量](条文补录004.lean#L280) · [第 22 条 · 数量下限](条文补录102.lean#L192) · [第 23 条 · 工作日数余量](条文补录004.lean#L299) · [第 24 条 · 条件许可行为](条文补录902.lean#L584) · [第 25 条 · 义务](行为规范009.lean#L1000) · [第 26 条 · 义务](行为规范009.lean#L1004) · [第 29 条 · 义务](行为规范009.lean#L1008) · [第 30 条 · 义务](行为规范009.lean#L1012) · [第 31 条 · 义务](行为规范009.lean#L1016) · [第 32 条 · 义务](行为规范009.lean#L1020) · [第 33 条 · 禁止行为](条文补录004.lean#L312) · [第 35 条 · 及时办理](条文补录1202.lean#L1144) · [第 40 条 · 法律法规转致](条文补录1002.lean#L884) · [第 41 条 · 罚款区间](条文补录004.lean#L331) · [第 42 条 · 罚款区间](数值规则.lean#L1957) · [第 44 条 · 刑事责任分支](条文补录1002.lean#L897) · [第 45 条 · 施行日](条文补录004.lean#L348) |
-| [江苏省贸易计量监督管理条例](原文/江苏省贸易计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c2469312074) | 38 | [第 5 条 · 义务](行为规范009.lean#L1027) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L831) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L1768) · [第 12 条 · 分句条件义务](条文补录603.lean#L326) · [第 14 条 · 条件义务](条文补录403.lean#L639) · [第 20 条 · 义务](行为规范009.lean#L1031) · [第 21 条 · 义务](行为规范009.lean#L1035) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1781) · [第 26 条 · 数量下限](条文补录102.lean#L203) · [第 27 条 · 分句条件义务](条文补录603.lean#L339) · [第 28 条 · 罚款上限](条文补录102.lean#L214) · [第 29 条 · 罚款上限](条文补录102.lean#L225) · [第 30 条 · 罚款区间](数值规则.lean#L1970) · [第 31 条 · 倍数罚款](条文补录102.lean#L236) · [第 32 条 · 倍数罚款](条文补录102.lean#L250) · [第 33 条 · 罚款上限](条文补录102.lean#L264) · [第 37 条 · 条件许可行为](条文补录902.lean#L597) |
+| [江苏省贸易计量监督管理条例](原文/江苏省贸易计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601953c2469312074) | 38 | [第 5 条 · 义务](行为规范009.lean#L1027) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L831) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L1768) · [第 12 条 · 分句条件义务](条文补录603.lean#L326) · [第 14 条 · 条件义务](条文补录403.lean#L639) · [第 20 条 · 义务](行为规范009.lean#L1031) · [第 21 条 · 义务](行为规范009.lean#L1035) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1781) · [第 26 条 · 数量下限](条文补录102.lean#L203) · [第 27 条 · 分句条件义务](条文补录603.lean#L339) · [第 28 条 · 罚款上限](条文补录102.lean#L214) · [第 29 条 · 罚款上限](条文补录102.lean#L225) · [第 30 条 · 罚款区间](数值规则.lean#L1970) · [第 31 条 · 倍数罚款](条文补录102.lean#L236) · [第 32 条 · 倍数罚款](条文补录102.lean#L250) · [第 33 条 · 罚款上限](条文补录102.lean#L264) · [第 35 条 · 组织实施主体](条文补录2201.lean#L779) · [第 37 条 · 条件许可行为](条文补录902.lean#L597) |
 | [江苏省软件产业促进条例](原文/江苏省软件产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953b1bcbdc3413) | 52 | [第 2 条 · 地域和事项](条文补录303.lean#L413) · [第 4 条 · 义务](行为规范009.lean#L1042) · [第 5 条 · 职责分工事项](条文补录801.lean#L1526) · [第 6 条 · 义务](行为规范009.lean#L1046) · [第 8 条 · 义务](行为规范009.lean#L1050) · [第 10 条 · 县级以上职责](条文补录702.lean#L1392) · [第 11 条 · 县级以上职责](条文补录702.lean#L1405) · [第 12 条 · 政策表述与事项](条文补录1902.lean#L587) · [第 14 条 · 支持事项](条文补录1502.lean#L1286) · [第 15 条 · 政策表述与事项](条文补录1902.lean#L601) · [第 16 条 · 各级职责](条文补录702.lean#L1418) · [第 17 条 · 鼓励事项](条文补录1502.lean#L1300) · [第 19 条 · 政策表述与事项](条文补录1902.lean#L615) · [第 21 条 · 义务](行为规范009.lean#L1054) · [第 24 条 · 义务](行为规范009.lean#L1058) · [第 25 条 · 义务](行为规范009.lean#L1062) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L629) · [第 27 条 · 鼓励事项](条文补录1502.lean#L1314) · [第 28 条 · 支持事项](条文补录1502.lean#L1328) · [第 30 条 · 政策表述与事项](条文补录1902.lean#L643) · [第 31 条 · 县级以上职责](条文补录702.lean#L1431) · [第 33 条 · 义务](行为规范009.lean#L1066) · [第 34 条 · 并列两项任务](条文补录1101.lean#L1781) · [第 36 条 · 义务](行为规范009.lean#L1070) · [第 38 条 · 义务](行为规范009.lean#L1074) · [第 39 条 · 政策表述与事项](条文补录1902.lean#L657) · [第 41 条 · 根据实际情况办理](条文补录1801.lean#L844) · [第 42 条 · 支持事项](条文补录1502.lean#L1342) · [第 45 条 · 许可条件与依据](条文补录2101.lean#L623) · [第 46 条 · 分句条件义务](条文补录603.lean#L352) · [第 47 条 · 义务](行为规范009.lean#L1078) · [第 48 条 · 义务](行为规范009.lean#L1082) · [第 50 条 · 支持事项](条文补录1502.lean#L1356) · [第 51 条 · 法律行政法规转致](条文补录1002.lean#L910) · [第 52 条 · 施行日](条文补录004.lean#L361) |
 | [江苏省辐射污染防治条例](原文/江苏省辐射污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb6d4c13901) | 44 | [第 2 条 · 地域和事项](条文补录303.lean#L430) · [第 3 条 · 义务](行为规范009.lean#L1089) · [第 4 条 · 职责分工事项](条文补录801.lean#L1541) · [第 5 条 · 义务](行为规范009.lean#L1093) · [第 8 条 · 并列义务](条文补录403.lean#L652) · [第 12 条 · 日数余量](条文补录004.lean#L374) · [第 14 条 · 日数余量](条文补录004.lean#L388) · [第 18 条 · 义务](行为规范009.lean#L1097) · [第 19 条 · 义务](行为规范009.lean#L1101) · [第 25 条 · 义务](行为规范009.lean#L1105) · [第 29 条 · 条件义务](条文补录403.lean#L665) · [第 32 条 · 阶段义务](条文补录501.lean#L1341) · [第 34 条 · 法律行政法规转致](条文补录1002.lean#L923) · [第 36 条 · 罚款区间](数值规则.lean#L1983) · [第 37 条 · 罚款区间](条文补录004.lean#L403) · [第 38 条 · 罚款区间](条文补录004.lean#L416) · [第 40 条 · 任一情形](条文补录004.lean#L429) · [第 41 条 · 罚款区间](条文补录004.lean#L444) |
 | [江苏省通榆河水污染防治条例](原文/江苏省通榆河水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b9cdd6514fb) | 48 | [第 3 条 · 标准规范核对](条文补录1401.lean#L1638) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1572) · [第 6 条 · 义务](行为规范010.lean#L12) · [第 8 条 · 周期办理](条文补录1202.lean#L1157) · [第 9 条 · 鼓励与支持事项](条文补录1502.lean#L1370) · [第 10 条 · 组织开展活动](条文补录1701.lean#L909) · [第 11 条 · 义务](行为规范010.lean#L16) · [第 12 条 · 周期办理](条文补录1202.lean#L1170) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L857) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1794) · [第 22 条 · 义务](行为规范010.lean#L20) · [第 25 条 · 义务](行为规范010.lean#L24) · [第 26 条 · 立即办理](条文补录1202.lean#L1183) · [第 27 条 · 并列义务](条文补录403.lean#L678) · [第 28 条 · 义务](行为规范010.lean#L28) · [第 29 条 · 义务](行为规范010.lean#L32) · [第 33 条 · 加强工作](条文补录1701.lean#L922) · [第 34 条 · 规定要求核对](条文补录1401.lean#L1651) · [第 35 条 · 分项禁止](条文补录303.lean#L447) · [第 36 条 · 义务](行为规范010.lean#L36) · [第 37 条 · 规划方案核对](条文补录1401.lean#L1664) · [第 39 条 · 义务](行为规范010.lean#L40) · [第 41 条 · 义务](行为规范010.lean#L44) · [第 42 条 · 义务](行为规范010.lean#L48) · [第 43 条 · 法律法规转致](条文补录1002.lean#L936) · [第 44 条 · 罚款区间](条文补录004.lean#L457) · [第 45 条 · 罚款区间](数值规则.lean#L1996) · [第 47 条 · 刑事责任分支](条文补录1002.lean#L949) |
 | [江苏省道路交通安全条例](原文/江苏省道路交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a24f073b103fe) | 89 | [第 4 条 · 乡镇和街道职责](条文补录702.lean#L1444) · [第 5 条 · 义务](行为规范010.lean#L55) · [第 6 条 · 条件许可行为](条文补录902.lean#L610) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L1585) · [第 10 条 · 义务](行为规范010.lean#L59) · [第 11 条 · 义务](行为规范010.lean#L63) · [第 13 条 · 义务](行为规范010.lean#L67) · [第 14 条 · 依指定依据办理](条文补录1202.lean#L1196) · [第 15 条 · 标准规范核对](条文补录1401.lean#L1677) · [第 16 条 · 依指定依据办理](条文补录1202.lean#L1209) · [第 17 条 · 禁止](行为规范010.lean#L71) · [第 19 条 · 两项禁止](条文补录603.lean#L365) · [第 20 条 · 条件义务](条文补录403.lean#L691) · [第 21 条 · 义务](行为规范010.lean#L75) · [第 22 条 · 并列三项任务](条文补录1101.lean#L1794) · [第 24 条 · 分句条件禁止](条文补录603.lean#L378) · [第 27 条 · 条件义务](条文补录403.lean#L704) · [第 28 条 · 普遍禁止](条文补录702.lean#L1457) · [第 30 条 · 列举情形之一](条文补录303.lean#L473) · [第 31 条 · 未满周岁](条文补录102.lean#L275) · [第 32 条 · 年满周岁](条文补录102.lean#L288) · [第 33 条 · 鼓励事项](条文补录1502.lean#L1384) · [第 34 条 · 义务](行为规范010.lean#L79) · [第 35 条 · 义务](行为规范010.lean#L83) · [第 36 条 · 提前量](条文补录102.lean#L301) · [第 37 条 · 义务](行为规范010.lean#L87) · [第 39 条 · 条件义务](条文补录403.lean#L717) · [第 41 条 · 鼓励事项](条文补录1502.lean#L1398) · [第 42 条 · 条件许可行为](条文补录902.lean#L623) · [第 44 条 · 分句条件义务](条文补录603.lean#L391) · [第 45 条 · 数量下限](条文补录102.lean#L313) · [第 46 条 · 义务](行为规范010.lean#L91) · [第 48 条 · 阶段义务](条文补录501.lean#L1354) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L1807) · [第 50 条 · 分项义务](条文补录303.lean#L496) · [第 51 条 · 阶段义务](条文补录501.lean#L1367) · [第 52 条 · 数量上限](条文补录102.lean#L328) · [第 57 条 · 直接禁止行为](条文补录1301.lean#L1820) · [第 58 条 · 条件义务](条文补录403.lean#L730) · [第 60 条 · 数量下限](条文补录102.lean#L341) · [第 61 条 · 义务](行为规范010.lean#L95) · [第 62 条 · 立即办理](条文补录1202.lean#L1222) · [第 64 条 · 列举情形之一](条文补录303.lean#L517) · [第 65 条 · 义务与禁止](条文补录603.lean#L404) · [第 66 条 · 及时办理](条文补录1202.lean#L1235) · [第 69 条 · 义务](行为规范010.lean#L99) · [第 70 条 · 义务](行为规范010.lean#L103) · [第 71 条 · 义务](行为规范010.lean#L107) · [第 72 条 · 义务](行为规范010.lean#L111) · [第 73 条 · 条件义务](条文补录403.lean#L743) · [第 75 条 · 期限余量](数值规则.lean#L2012) · [第 76 条 · 义务](行为规范010.lean#L115) · [第 77 条 · 会同办理](条文补录1202.lean#L1248) · [第 78 条 · 法律行政法规转致](条文补录1002.lean#L962) · [第 80 条 · 条件许可行为](条文补录902.lean#L636) · [第 86 条 · 刑事责任分支](条文补录1002.lean#L975) · [第 89 条 · 施行日](条文补录004.lean#L471) |
 | [江苏省道路运输条例](原文/江苏省道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181905e691701907296f8973b89) | 74 | [第 3 条 · 普遍禁止](条文补录702.lean#L1470) · [第 4 条 · 并列原则核对](条文补录1401.lean#L1690) · [第 5 条 · 义务](行为规范010.lean#L122) · [第 6 条 · 直接负责事项](条文补录801.lean#L1556) · [第 7 条 · 义务](行为规范010.lean#L126) · [第 8 条 · 义务](行为规范010.lean#L130) · [第 9 条 · 鼓励事项](条文补录1502.lean#L1412) · [第 10 条 · 义务](行为规范010.lean#L134) · [第 11 条 · 义务](行为规范010.lean#L138) · [第 12 条 · 提前量](条文补录102.lean#L352) · [第 13 条 · 义务](行为规范010.lean#L142) · [第 15 条 · 禁止行为](条文补录004.lean#L484) · [第 16 条 · 义务](行为规范010.lean#L146) · [第 17 条 · 义务](行为规范010.lean#L150) · [第 18 条 · 数量上限](条文补录102.lean#L365) · [第 19 条 · 条件义务](条文补录403.lean#L756) · [第 21 条 · 依指定依据办理](条文补录1202.lean#L1261) · [第 25 条 · 义务](行为规范010.lean#L154) · [第 26 条 · 条件义务](条文补录403.lean#L769) · [第 27 条 · 提前量](条文补录102.lean#L376) · [第 28 条 · 条件义务](条文补录403.lean#L782) · [第 30 条 · 并列两项任务](条文补录1101.lean#L1807) · [第 31 条 · 阶段义务](条文补录501.lean#L1380) · [第 32 条 · 条件义务](条文补录403.lean#L795) · [第 33 条 · 义务](行为规范010.lean#L158) · [第 34 条 · 禁止](行为规范010.lean#L162) · [第 36 条 · 规定要求核对](条文补录1401.lean#L1703) · [第 37 条 · 条件义务](条文补录403.lean#L808) · [第 39 条 · 义务](行为规范010.lean#L166) · [第 40 条 · 义务](行为规范010.lean#L170) · [第 41 条 · 鼓励事项](条文补录1502.lean#L1426) · [第 42 条 · 提前量](条文补录102.lean#L388) · [第 44 条 · 县级以上职责](条文补录702.lean#L1483) · [第 45 条 · 义务](行为规范010.lean#L174) · [第 47 条 · 义务](行为规范010.lean#L178) · [第 48 条 · 义务](行为规范010.lean#L182) · [第 49 条 · 义务](行为规范010.lean#L186) · [第 50 条 · 直接负责事项](条文补录801.lean#L1571) · [第 51 条 · 义务](行为规范010.lean#L190) · [第 52 条 · 义务](行为规范010.lean#L194) · [第 53 条 · 义务](行为规范010.lean#L198) · [第 54 条 · 规定要求核对](条文补录1401.lean#L1716) · [第 55 条 · 分句条件禁止](条文补录603.lean#L417) · [第 56 条 · 鼓励事项](条文补录1502.lean#L1440) · [第 57 条 · 规定要求核对](条文补录1401.lean#L1729) · [第 60 条 · 义务](行为规范010.lean#L202) · [第 61 条 · 义务](行为规范010.lean#L206) · [第 62 条 · 建立与健全事项](条文补录1601.lean#L1598) · [第 63 条 · 义务](行为规范010.lean#L210) · [第 64 条 · 义务](行为规范010.lean#L214) · [第 65 条 · 依指定依据办理](条文补录1202.lean#L1274) · [第 67 条 · 义务](行为规范010.lean#L218) · [第 68 条 · 义务](行为规范010.lean#L222) · [第 69 条 · 法律行政法规转致](条文补录1002.lean#L988) · [第 70 条 · 罚款区间](条文补录004.lean#L501) · [第 71 条 · 罚款区间](数值规则.lean#L2026) · [第 72 条 · 罚款区间](条文补录004.lean#L515) · [第 73 条 · 刑事责任分支](条文补录1002.lean#L1001) · [第 74 条 · 施行日](条文补录004.lean#L528) |
-| [江苏省邮政条例](原文/江苏省邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c3c853c10eec) | 65 | [第 2 条 · 地域和事项](条文补录303.lean#L539) · [第 3 条 · 各级职责](条文补录702.lean#L1496) · [第 5 条 · 职责分工事项](条文补录801.lean#L1586) · [第 9 条 · 义务](行为规范010.lean#L229) · [第 11 条 · 直接禁止行为](条文补录1302.lean#L13) · [第 12 条 · 政策表述与事项](条文补录1902.lean#L671) · [第 14 条 · 义务](行为规范010.lean#L233) · [第 15 条 · 条件下的义务与禁止](条文补录603.lean#L430) · [第 17 条 · 条件义务](条文补录403.lean#L821) · [第 18 条 · 义务](行为规范010.lean#L237) · [第 19 条 · 期限余量](数值规则.lean#L2039) · [第 20 条 · 任一情形](条文补录004.lean#L541) · [第 21 条 · 条件义务](条文补录403.lean#L834) · [第 22 条 · 条件义务](条文补录403.lean#L847) · [第 25 条 · 日数余量](条文补录004.lean#L559) · [第 26 条 · 禁止行为](条文补录004.lean#L574) · [第 27 条 · 分句条件义务](条文补录603.lean#L443) · [第 30 条 · 禁止行为](条文补录004.lean#L598) · [第 31 条 · 禁止行为](条文补录004.lean#L615) · [第 32 条 · 提前量](条文补录102.lean#L400) · [第 33 条 · 条件义务](条文补录403.lean#L860) · [第 34 条 · 规定要求核对](条文补录1401.lean#L1742) · [第 36 条 · 鼓励事项](条文补录1502.lean#L1454) · [第 38 条 · 条件下的两项义务](条文补录603.lean#L456) · [第 40 条 · 政策表述与事项](条文补录1902.lean#L685) · [第 44 条 · 建立或设立事项](条文补录1601.lean#L1611) · [第 47 条 · 阶段义务](条文补录501.lean#L1393) · [第 49 条 · 并列义务](条文补录403.lean#L873) · [第 50 条 · 义务](行为规范010.lean#L241) · [第 51 条 · 义务](行为规范010.lean#L245) · [第 54 条 · 罚款区间](条文补录004.lean#L633) · [第 55 条 · 罚款区间](条文补录004.lean#L646) · [第 56 条 · 罚款区间](条文补录004.lean#L659) · [第 57 条 · 罚款区间](条文补录004.lean#L674) · [第 58 条 · 刑事责任分支](条文补录1002.lean#L1014) · [第 59 条 · 罚款区间](条文补录004.lean#L687) · [第 60 条 · 罚款区间](条文补录004.lean#L700) · [第 62 条 · 罚款区间](条文补录004.lean#L713) · [第 63 条 · 罚款区间](条文补录004.lean#L726) · [第 64 条 · 刑事责任分支](条文补录1002.lean#L1027) |
-| [江苏省野生动物保护条例](原文/江苏省野生动物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bc55f8a164b) | 39 | [第 6 条 · 县级以上职责](条文补录702.lean#L1509) · [第 9 条 · 并列两项任务](条文补录1101.lean#L1820) · [第 10 条 · 义务](行为规范010.lean#L252) · [第 11 条 · 义务](行为规范010.lean#L256) · [第 13 条 · 义务](行为规范010.lean#L260) · [第 14 条 · 普遍禁止](条文补录702.lean#L1522) · [第 16 条 · 及时办理](条文补录1202.lean#L1287) · [第 17 条 · 条件义务](条文补录403.lean#L886) · [第 18 条 · 义务](行为规范010.lean#L264) · [第 19 条 · 义务](行为规范010.lean#L268) · [第 22 条 · 列举情形之一](条文补录303.lean#L555) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L1624) · [第 35 条 · 罚款区间](数值规则.lean#L2054) · [第 36 条 · 罚款区间](条文补录004.lean#L739) · [第 37 条 · 倍数罚款](条文补录102.lean#L412) · [第 38 条 · 刑事责任分支](条文补录1002.lean#L1040) |
+| [江苏省邮政条例](原文/江苏省邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c3c853c10eec) | 65 | [第 2 条 · 地域和事项](条文补录303.lean#L539) · [第 3 条 · 各级职责](条文补录702.lean#L1496) · [第 5 条 · 职责分工事项](条文补录801.lean#L1586) · [第 9 条 · 义务](行为规范010.lean#L229) · [第 11 条 · 直接禁止行为](条文补录1302.lean#L13) · [第 12 条 · 政策表述与事项](条文补录1902.lean#L671) · [第 13 条 · 办理管理主体](条文补录2201.lean#L792) · [第 14 条 · 义务](行为规范010.lean#L233) · [第 15 条 · 条件下的义务与禁止](条文补录603.lean#L430) · [第 17 条 · 条件义务](条文补录403.lean#L821) · [第 18 条 · 义务](行为规范010.lean#L237) · [第 19 条 · 期限余量](数值规则.lean#L2039) · [第 20 条 · 任一情形](条文补录004.lean#L541) · [第 21 条 · 条件义务](条文补录403.lean#L834) · [第 22 条 · 条件义务](条文补录403.lean#L847) · [第 25 条 · 日数余量](条文补录004.lean#L559) · [第 26 条 · 禁止行为](条文补录004.lean#L574) · [第 27 条 · 分句条件义务](条文补录603.lean#L443) · [第 30 条 · 禁止行为](条文补录004.lean#L598) · [第 31 条 · 禁止行为](条文补录004.lean#L615) · [第 32 条 · 提前量](条文补录102.lean#L400) · [第 33 条 · 条件义务](条文补录403.lean#L860) · [第 34 条 · 规定要求核对](条文补录1401.lean#L1742) · [第 36 条 · 鼓励事项](条文补录1502.lean#L1454) · [第 38 条 · 条件下的两项义务](条文补录603.lean#L456) · [第 40 条 · 政策表述与事项](条文补录1902.lean#L685) · [第 44 条 · 建立或设立事项](条文补录1601.lean#L1611) · [第 47 条 · 阶段义务](条文补录501.lean#L1393) · [第 49 条 · 并列义务](条文补录403.lean#L873) · [第 50 条 · 义务](行为规范010.lean#L241) · [第 51 条 · 义务](行为规范010.lean#L245) · [第 54 条 · 罚款区间](条文补录004.lean#L633) · [第 55 条 · 罚款区间](条文补录004.lean#L646) · [第 56 条 · 罚款区间](条文补录004.lean#L659) · [第 57 条 · 罚款区间](条文补录004.lean#L674) · [第 58 条 · 刑事责任分支](条文补录1002.lean#L1014) · [第 59 条 · 罚款区间](条文补录004.lean#L687) · [第 60 条 · 罚款区间](条文补录004.lean#L700) · [第 62 条 · 罚款区间](条文补录004.lean#L713) · [第 63 条 · 罚款区间](条文补录004.lean#L726) · [第 64 条 · 刑事责任分支](条文补录1002.lean#L1027) |
+| [江苏省野生动物保护条例](原文/江苏省野生动物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bc55f8a164b) | 39 | [第 6 条 · 县级以上职责](条文补录702.lean#L1509) · [第 9 条 · 并列两项任务](条文补录1101.lean#L1820) · [第 10 条 · 义务](行为规范010.lean#L252) · [第 11 条 · 义务](行为规范010.lean#L256) · [第 13 条 · 义务](行为规范010.lean#L260) · [第 14 条 · 普遍禁止](条文补录702.lean#L1522) · [第 15 条 · 组织实施主体](条文补录2201.lean#L805) · [第 16 条 · 及时办理](条文补录1202.lean#L1287) · [第 17 条 · 条件义务](条文补录403.lean#L886) · [第 18 条 · 义务](行为规范010.lean#L264) · [第 19 条 · 义务](行为规范010.lean#L268) · [第 22 条 · 列举情形之一](条文补录303.lean#L555) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L1624) · [第 35 条 · 罚款区间](数值规则.lean#L2054) · [第 36 条 · 罚款区间](条文补录004.lean#L739) · [第 37 条 · 倍数罚款](条文补录102.lean#L412) · [第 38 条 · 刑事责任分支](条文补录1002.lean#L1040) |
 | [江苏省铁路安全管理条例](原文/江苏省铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a1df89122be) | 64 | [第 2 条 · 地域和事项](条文补录303.lean#L579) · [第 4 条 · 职责分工事项](条文补录801.lean#L1601) · [第 5 条 · 义务](行为规范010.lean#L275) · [第 6 条 · 职责分工事项](条文补录801.lean#L1616) · [第 8 条 · 加强工作](条文补录1701.lean#L935) · [第 9 条 · 职责分工事项](条文补录801.lean#L1631) · [第 11 条 · 分句条件义务](条文补录603.lean#L469) · [第 12 条 · 规划方案核对](条文补录1401.lean#L1755) · [第 14 条 · 义务](行为规范010.lean#L279) · [第 15 条 · 义务](行为规范010.lean#L283) · [第 17 条 · 分句条件义务](条文补录603.lean#L482) · [第 19 条 · 依指定依据办理](条文补录1202.lean#L1300) · [第 20 条 · 依指定依据办理](条文补录1202.lean#L1313) · [第 22 条 · 普遍禁止](条文补录702.lean#L1535) · [第 23 条 · 条件下的两项义务](条文补录603.lean#L495) · [第 28 条 · 义务](行为规范010.lean#L287) · [第 29 条 · 普遍禁止](条文补录702.lean#L1548) · [第 30 条 · 条件下的两项义务](条文补录603.lean#L508) · [第 31 条 · 分句条件义务](条文补录603.lean#L521) · [第 32 条 · 义务](行为规范010.lean#L291) · [第 33 条 · 条件义务](条文补录403.lean#L899) · [第 34 条 · 义务](行为规范010.lean#L295) · [第 36 条 · 义务](行为规范010.lean#L299) · [第 37 条 · 义务](行为规范010.lean#L303) · [第 40 条 · 义务](行为规范010.lean#L307) · [第 42 条 · 义务](行为规范010.lean#L311) · [第 44 条 · 并列三项任务](条文补录1102.lean#L13) · [第 46 条 · 规定要求核对](条文补录1401.lean#L1768) · [第 47 条 · 禁止行为](条文补录004.lean#L752) · [第 48 条 · 条件义务](条文补录403.lean#L912) · [第 49 条 · 义务](行为规范010.lean#L315) · [第 51 条 · 加强工作](条文补录1701.lean#L948) · [第 53 条 · 义务](行为规范010.lean#L319) · [第 55 条 · 义务](行为规范010.lean#L323) · [第 56 条 · 义务](行为规范010.lean#L327) · [第 57 条 · 法律行政法规转致](条文补录1002.lean#L1053) · [第 58 条 · 罚款区间](条文补录004.lean#L769) · [第 59 条 · 罚款区间](条文补录004.lean#L782) · [第 60 条 · 罚款区间](条文补录004.lean#L795) · [第 61 条 · 罚款区间](数值规则.lean#L2067) · [第 62 条 · 刑事责任分支](条文补录1002.lean#L1066) |
-| [江苏省长江水污染防治条例](原文/江苏省长江水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb0edf338ad) | 46 | [第 2 条 · 地域和事项](条文补录303.lean#L595) · [第 3 条 · 义务](行为规范002.lean#L941) · [第 4 条 · 职责分工事项](条文补录801.lean#L1646) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1637) · [第 6 条 · 义务](行为规范002.lean#L945) · [第 7 条 · 义务](行为规范002.lean#L949) · [第 8 条 · 周期办理](条文补录1202.lean#L1326) · [第 11 条 · 条件义务](条文补录403.lean#L925) · [第 13 条 · 义务](行为规范002.lean#L953) · [第 14 条 · 义务](行为规范002.lean#L957) · [第 15 条 · 义务](行为规范002.lean#L961) · [第 17 条 · 义务](行为规范002.lean#L965) · [第 18 条 · 义务](行为规范002.lean#L969) · [第 21 条 · 主体许可行为](条文补录902.lean#L649) · [第 24 条 · 义务](行为规范002.lean#L973) · [第 26 条 · 直接禁止行为](条文补录1302.lean#L26) · [第 27 条 · 义务](行为规范002.lean#L977) · [第 28 条 · 义务](行为规范002.lean#L981) · [第 29 条 · 义务](行为规范002.lean#L985) · [第 30 条 · 义务](行为规范002.lean#L989) · [第 31 条 · 规定要求核对](条文补录1401.lean#L1781) · [第 35 条 · 义务](行为规范002.lean#L993) · [第 36 条 · 义务](行为规范002.lean#L997) · [第 37 条 · 加强工作](条文补录1701.lean#L961) · [第 38 条 · 义务](行为规范002.lean#L1001) · [第 39 条 · 条件义务](条文补录403.lean#L938) · [第 40 条 · 直接负责事项](条文补录801.lean#L1661) · [第 41 条 · 义务](行为规范002.lean#L1005) · [第 42 条 · 法律法规转致](条文补录1002.lean#L1079) · [第 43 条 · 刑事责任分支](条文补录1002.lean#L1092) |
+| [江苏省长江水污染防治条例](原文/江苏省长江水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb0edf338ad) | 46 | [第 2 条 · 地域和事项](条文补录303.lean#L595) · [第 3 条 · 义务](行为规范002.lean#L941) · [第 4 条 · 职责分工事项](条文补录801.lean#L1646) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1637) · [第 6 条 · 义务](行为规范002.lean#L945) · [第 7 条 · 义务](行为规范002.lean#L949) · [第 8 条 · 周期办理](条文补录1202.lean#L1326) · [第 11 条 · 条件义务](条文补录403.lean#L925) · [第 13 条 · 义务](行为规范002.lean#L953) · [第 14 条 · 义务](行为规范002.lean#L957) · [第 15 条 · 义务](行为规范002.lean#L961) · [第 17 条 · 义务](行为规范002.lean#L965) · [第 18 条 · 义务](行为规范002.lean#L969) · [第 19 条 · 组织实施主体](条文补录2201.lean#L818) · [第 21 条 · 主体许可行为](条文补录902.lean#L649) · [第 24 条 · 义务](行为规范002.lean#L973) · [第 26 条 · 直接禁止行为](条文补录1302.lean#L26) · [第 27 条 · 义务](行为规范002.lean#L977) · [第 28 条 · 义务](行为规范002.lean#L981) · [第 29 条 · 义务](行为规范002.lean#L985) · [第 30 条 · 义务](行为规范002.lean#L989) · [第 31 条 · 规定要求核对](条文补录1401.lean#L1781) · [第 35 条 · 义务](行为规范002.lean#L993) · [第 36 条 · 义务](行为规范002.lean#L997) · [第 37 条 · 加强工作](条文补录1701.lean#L961) · [第 38 条 · 义务](行为规范002.lean#L1001) · [第 39 条 · 条件义务](条文补录403.lean#L938) · [第 40 条 · 直接负责事项](条文补录801.lean#L1661) · [第 41 条 · 义务](行为规范002.lean#L1005) · [第 42 条 · 法律法规转致](条文补录1002.lean#L1079) · [第 43 条 · 刑事责任分支](条文补录1002.lean#L1092) |
 | [江苏省长江船舶污染防治条例](原文/江苏省长江船舶污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bc764374857) | 70 | [第 4 条 · 义务](行为规范010.lean#L334) · [第 5 条 · 职责分工事项](条文补录801.lean#L1676) · [第 6 条 · 义务](行为规范010.lean#L338) · [第 7 条 · 主体权利行使](条文补录902.lean#L662) · [第 11 条 · 数量下限](条文补录102.lean#L426) · [第 13 条 · 建立与健全事项](条文补录1601.lean#L1650) · [第 14 条 · 义务](行为规范010.lean#L342) · [第 15 条 · 加强工作](条文补录1701.lean#L974) · [第 16 条 · 义务](行为规范010.lean#L346) · [第 17 条 · 直接禁止行为](条文补录1302.lean#L39) · [第 18 条 · 政策表述与事项](条文补录1902.lean#L699) · [第 19 条 · 义务](行为规范010.lean#L350) · [第 21 条 · 直接禁止行为](条文补录1302.lean#L52) · [第 24 条 · 条件义务](条文补录403.lean#L951) · [第 25 条 · 阶段禁止](条文补录501.lean#L1406) · [第 26 条 · 直接禁止行为](条文补录1302.lean#L65) · [第 27 条 · 鼓励事项](条文补录1502.lean#L1468) · [第 28 条 · 直接禁止行为](条文补录1302.lean#L78) · [第 32 条 · 条件义务](条文补录403.lean#L964) · [第 35 条 · 直接禁止行为](条文补录1302.lean#L91) · [第 36 条 · 规定要求核对](条文补录1401.lean#L1794) · [第 39 条 · 义务](行为规范010.lean#L354) · [第 41 条 · 条件义务](条文补录403.lean#L977) · [第 42 条 · 义务](行为规范010.lean#L358) · [第 43 条 · 条件义务](条文补录403.lean#L990) · [第 45 条 · 义务](行为规范010.lean#L362) · [第 46 条 · 依明示要求办理](条文补录1801.lean#L870) · [第 47 条 · 立即办理](条文补录1202.lean#L1339) · [第 48 条 · 条件义务](条文补录403.lean#L1003) · [第 49 条 · 许可条件与完整事项](条文补录2101.lean#L636) · [第 54 条 · 建立或设立事项](条文补录1601.lean#L1663) · [第 55 条 · 法律行政法规转致](条文补录1002.lean#L1105) · [第 56 条 · 罚款区间](条文补录004.lean#L808) · [第 57 条 · 罚款区间](条文补录004.lean#L822) · [第 58 条 · 罚款区间](条文补录004.lean#L835) · [第 59 条 · 罚款区间](数值规则.lean#L2080) · [第 60 条 · 罚款区间](条文补录004.lean#L848) · [第 61 条 · 任一情形](条文补录004.lean#L861) · [第 62 条 · 罚款区间](条文补录004.lean#L877) · [第 63 条 · 罚款区间](条文补录004.lean#L891) · [第 64 条 · 罚款区间](条文补录004.lean#L904) · [第 65 条 · 罚款区间](条文补录004.lean#L917) · [第 67 条 · 刑事责任分支](条文补录1002.lean#L1118) |
-| [江苏省防洪条例](原文/江苏省防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bbc37603934) | 46 | [第 3 条 · 义务](行为规范010.lean#L369) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L1676) · [第 14 条 · 规划方案核对](条文补录1401.lean#L1807) · [第 15 条 · 分句条件义务](条文补录603.lean#L534) · [第 20 条 · 依指定依据办理](条文补录1202.lean#L1352) · [第 21 条 · 阶段义务](条文补录501.lean#L1419) · [第 23 条 · 义务](行为规范010.lean#L373) · [第 25 条 · 义务](行为规范010.lean#L377) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L883) · [第 28 条 · 阶段义务](条文补录501.lean#L1432) · [第 29 条 · 阶段义务](条文补录501.lean#L1445) · [第 34 条 · 义务](行为规范010.lean#L381) · [第 35 条 · 加强工作](条文补录1701.lean#L987) · [第 38 条 · 县级以上职责](条文补录702.lean#L1561) · [第 40 条 · 罚款区间](数值规则.lean#L2093) · [第 42 条 · 刑事责任分支](条文补录1002.lean#L1131) · [第 43 条 · 条件许可行为](条文补录902.lean#L675) |
+| [江苏省防洪条例](原文/江苏省防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bbc37603934) | 46 | [第 3 条 · 义务](行为规范010.lean#L369) · [第 5 条 · 办理管理主体](条文补录2201.lean#L831) · [第 7 条 · 决定审批主体](条文补录2201.lean#L844) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L1676) · [第 11 条 · 制定编制主体](条文补录2201.lean#L857) · [第 14 条 · 规划方案核对](条文补录1401.lean#L1807) · [第 15 条 · 分句条件义务](条文补录603.lean#L534) · [第 20 条 · 依指定依据办理](条文补录1202.lean#L1352) · [第 21 条 · 阶段义务](条文补录501.lean#L1419) · [第 23 条 · 义务](行为规范010.lean#L373) · [第 25 条 · 义务](行为规范010.lean#L377) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L883) · [第 28 条 · 阶段义务](条文补录501.lean#L1432) · [第 29 条 · 阶段义务](条文补录501.lean#L1445) · [第 34 条 · 义务](行为规范010.lean#L381) · [第 35 条 · 加强工作](条文补录1701.lean#L987) · [第 38 条 · 县级以上职责](条文补录702.lean#L1561) · [第 40 条 · 罚款区间](数值规则.lean#L2093) · [第 42 条 · 刑事责任分支](条文补录1002.lean#L1131) · [第 43 条 · 条件许可行为](条文补录902.lean#L675) |
 | [江苏省防震减灾条例](原文/江苏省防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612892517e48f1) | 56 | [第 2 条 · 地域和事项](条文补录303.lean#L611) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1689) · [第 5 条 · 义务](行为规范010.lean#L388) · [第 7 条 · 义务](行为规范010.lean#L392) · [第 8 条 · 鼓励与支持事项](条文补录1502.lean#L1482) · [第 9 条 · 义务](行为规范010.lean#L396) · [第 10 条 · 义务](行为规范010.lean#L400) · [第 11 条 · 依指定依据办理](条文补录1202.lean#L1365) · [第 12 条 · 义务](行为规范010.lean#L404) · [第 14 条 · 依指定依据办理](条文补录1202.lean#L1378) · [第 18 条 · 普遍禁止](条文补录702.lean#L1574) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L896) · [第 25 条 · 并列义务](条文补录403.lean#L1016) · [第 26 条 · 义务](行为规范010.lean#L408) · [第 28 条 · 条件下的两项禁止](条文补录603.lean#L547) · [第 29 条 · 义务](行为规范010.lean#L412) · [第 31 条 · 义务](行为规范010.lean#L416) · [第 32 条 · 鼓励事项](条文补录1502.lean#L1496) · [第 33 条 · 义务](行为规范010.lean#L420) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L1702) · [第 36 条 · 逐年办理](条文补录1202.lean#L1391) · [第 37 条 · 义务](行为规范010.lean#L424) · [第 39 条 · 直接负责事项](条文补录801.lean#L1691) · [第 41 条 · 义务](行为规范010.lean#L428) · [第 42 条 · 义务](行为规范010.lean#L432) · [第 43 条 · 依明示要求办理](条文补录1801.lean#L909) · [第 44 条 · 义务](行为规范010.lean#L436) · [第 45 条 · 加强工作](条文补录1701.lean#L1000) · [第 46 条 · 依明示要求办理](条文补录1801.lean#L922) · [第 47 条 · 义务](行为规范010.lean#L440) · [第 48 条 · 县级以上职责](条文补录702.lean#L1587) · [第 49 条 · 县级以上职责](条文补录702.lean#L1600) · [第 50 条 · 义务](行为规范010.lean#L444) · [第 51 条 · 任一情形](条文补录004.lean#L930) · [第 52 条 · 罚款区间](条文补录004.lean#L947) · [第 53 条 · 罚款区间](数值规则.lean#L2106) |
 | [江苏省院前医疗急救条例](原文/江苏省院前医疗急救条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501804af30c916634) | 18 | [第 2 条 · 地域和事项](条文补录303.lean#L627) · [第 3 条 · 县级以上职责](条文补录702.lean#L1613) · [第 5 条 · 义务](行为规范002.lean#L1012) · [第 6 条 · 普遍禁止](条文补录702.lean#L1626) · [第 8 条 · 数量下限](条文补录102.lean#L438) · [第 14 条 · 政策表述与事项](条文补录1902.lean#L713) · [第 17 条 · 刑事责任分支](条文补录1002.lean#L1144) |
-| [江苏省集体协商条例](原文/江苏省集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5e45018653e0c67f43bf) | 59 | [第 2 条 · 地域和事项](条文补录303.lean#L644) · [第 3 条 · 义务](行为规范010.lean#L451) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L1715) · [第 7 条 · 义务](行为规范010.lean#L455) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L649) · [第 13 条 · 任一情形](条文补录004.lean#L961) · [第 14 条 · 条件许可行为](条文补录902.lean#L688) · [第 15 条 · 日数余量](条文补录004.lean#L979) · [第 16 条 · 数量上限](条文补录102.lean#L452) · [第 18 条 · 日数余量](条文补录004.lean#L995) · [第 19 条 · 日数余量](条文补录004.lean#L1010) · [第 20 条 · 主体许可行为](条文补录902.lean#L701) · [第 21 条 · 条件义务](条文补录403.lean#L1029) · [第 22 条 · 义务与禁止](条文补录603.lean#L560) · [第 24 条 · 日数余量](条文补录004.lean#L1023) · [第 25 条 · 直接禁止行为](条文补录1302.lean#L104) · [第 26 条 · 过半数](条文补录102.lean#L464) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L662) · [第 29 条 · 分项义务](条文补录303.lean#L660) · [第 32 条 · 列举情形之一](条文补录303.lean#L682) · [第 35 条 · 日数余量](条文补录004.lean#L1038) · [第 36 条 · 期限余量](数值规则.lean#L2119) · [第 37 条 · 日数余量](条文补录004.lean#L1052) · [第 38 条 · 条件许可行为](条文补录902.lean#L714) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L675) · [第 44 条 · 日数余量](条文补录004.lean#L1072) · [第 46 条 · 义务](行为规范010.lean#L459) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L1728) · [第 49 条 · 周期办理](条文补录1202.lean#L1404) · [第 51 条 · 日数余量](条文补录004.lean#L1086) · [第 53 条 · 条件许可行为](条文补录902.lean#L727) · [第 54 条 · 刑事责任分支](条文补录1002.lean#L1157) · [第 55 条 · 罚款区间](条文补录004.lean#L1100) · [第 56 条 · 刑事责任分支](条文补录1002.lean#L1170) · [第 57 条 · 刑事责任分支](条文补录1002.lean#L1183) |
-| [江苏省非物质文化遗产保护条例](原文/江苏省非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612836de547662) | 59 | [第 2 条 · 地域和事项](条文补录303.lean#L703) · [第 5 条 · 义务](行为规范010.lean#L466) · [第 6 条 · 直接负责事项](条文补录801.lean#L1706) · [第 7 条 · 鼓励与支持事项](条文补录1502.lean#L1510) · [第 10 条 · 期限余量](数值规则.lean#L2132) · [第 11 条 · 条件义务](条文补录403.lean#L1042) · [第 13 条 · 及时办理](条文补录1202.lean#L1417) · [第 15 条 · 义务](行为规范010.lean#L470) · [第 16 条 · 主体许可行为](条文补录902.lean#L740) · [第 17 条 · 分项义务](条文补录303.lean#L719) · [第 19 条 · 义务](行为规范010.lean#L474) · [第 20 条 · 日数余量](条文补录004.lean#L1121) · [第 26 条 · 全部条件](条文补录004.lean#L1135) · [第 27 条 · 分项义务](条文补录303.lean#L738) · [第 31 条 · 清单义务适用](条文补录2001.lean#L363) · [第 32 条 · 义务](行为规范010.lean#L478) · [第 36 条 · 义务](行为规范010.lean#L482) · [第 37 条 · 鼓励与支持事项](条文补录1502.lean#L1524) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L727) · [第 40 条 · 鼓励与支持事项](条文补录1502.lean#L1538) · [第 41 条 · 普遍禁止](条文补录702.lean#L1639) · [第 43 条 · 依指定依据办理](条文补录1202.lean#L1430) · [第 45 条 · 义务](行为规范010.lean#L486) · [第 46 条 · 义务](行为规范010.lean#L490) · [第 47 条 · 县级以上职责](条文补录702.lean#L1652) · [第 48 条 · 义务](行为规范010.lean#L494) · [第 50 条 · 政策表述与事项](条文补录1902.lean#L741) · [第 51 条 · 条件义务](条文补录403.lean#L1055) · [第 52 条 · 县级以上职责](条文补录702.lean#L1665) · [第 53 条 · 义务](行为规范010.lean#L498) · [第 54 条 · 分句条件义务](条文补录603.lean#L573) · [第 55 条 · 罚款区间](条文补录004.lean#L1151) · [第 57 条 · 罚款区间](条文补录004.lean#L1164) |
-| [江苏省非税收入管理条例](原文/江苏省非税收入管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c278e7f49e3) | 39 | [第 4 条 · 并列原则核对](条文补录1401.lean#L1820) · [第 5 条 · 义务](行为规范010.lean#L505) · [第 7 条 · 并列原则核对](条文补录1402.lean#L13) · [第 9 条 · 分句条件禁止](条文补录603.lean#L586) · [第 10 条 · 义务与禁止](条文补录603.lean#L599) · [第 11 条 · 分项义务](条文补录303.lean#L757) · [第 14 条 · 义务](行为规范010.lean#L509) · [第 15 条 · 义务](行为规范010.lean#L513) · [第 16 条 · 义务](行为规范010.lean#L517) · [第 17 条 · 及时办理](条文补录1202.lean#L1443) · [第 18 条 · 批准或同意等前提](条文补录501.lean#L1458) · [第 19 条 · 直接禁止行为](条文补录1302.lean#L117) · [第 20 条 · 义务](行为规范010.lean#L521) · [第 23 条 · 擅自行为限制](条文补录1302.lean#L130) · [第 24 条 · 直接禁止行为](条文补录1302.lean#L143) · [第 25 条 · 列举情形之一](条文补录303.lean#L777) · [第 28 条 · 义务](行为规范010.lean#L525) · [第 29 条 · 义务](行为规范010.lean#L529) · [第 30 条 · 义务](行为规范010.lean#L533) · [第 31 条 · 义务](行为规范010.lean#L537) · [第 32 条 · 义务](行为规范010.lean#L541) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L1741) · [第 34 条 · 主体权利行使](条文补录902.lean#L753) · [第 37 条 · 任一情形](条文补录004.lean#L1177) |
+| [江苏省集体协商条例](原文/江苏省集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5e45018653e0c67f43bf) | 59 | [第 2 条 · 地域和事项](条文补录303.lean#L644) · [第 3 条 · 义务](行为规范010.lean#L451) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L1715) · [第 7 条 · 义务](行为规范010.lean#L455) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L649) · [第 13 条 · 任一情形](条文补录004.lean#L961) · [第 14 条 · 条件许可行为](条文补录902.lean#L688) · [第 15 条 · 日数余量](条文补录004.lean#L979) · [第 16 条 · 数量上限](条文补录102.lean#L452) · [第 18 条 · 日数余量](条文补录004.lean#L995) · [第 19 条 · 日数余量](条文补录004.lean#L1010) · [第 20 条 · 主体许可行为](条文补录902.lean#L701) · [第 21 条 · 条件义务](条文补录403.lean#L1029) · [第 22 条 · 义务与禁止](条文补录603.lean#L560) · [第 24 条 · 日数余量](条文补录004.lean#L1023) · [第 25 条 · 直接禁止行为](条文补录1302.lean#L104) · [第 26 条 · 过半数](条文补录102.lean#L464) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L662) · [第 29 条 · 分项义务](条文补录303.lean#L660) · [第 32 条 · 列举情形之一](条文补录303.lean#L682) · [第 35 条 · 日数余量](条文补录004.lean#L1038) · [第 36 条 · 期限余量](数值规则.lean#L2119) · [第 37 条 · 日数余量](条文补录004.lean#L1052) · [第 38 条 · 条件许可行为](条文补录902.lean#L714) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L675) · [第 41 条 · 组织实施主体](条文补录2201.lean#L870) · [第 44 条 · 日数余量](条文补录004.lean#L1072) · [第 46 条 · 义务](行为规范010.lean#L459) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L1728) · [第 49 条 · 周期办理](条文补录1202.lean#L1404) · [第 51 条 · 日数余量](条文补录004.lean#L1086) · [第 53 条 · 条件许可行为](条文补录902.lean#L727) · [第 54 条 · 刑事责任分支](条文补录1002.lean#L1157) · [第 55 条 · 罚款区间](条文补录004.lean#L1100) · [第 56 条 · 刑事责任分支](条文补录1002.lean#L1170) · [第 57 条 · 刑事责任分支](条文补录1002.lean#L1183) |
+| [江苏省非物质文化遗产保护条例](原文/江苏省非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612836de547662) | 59 | [第 2 条 · 地域和事项](条文补录303.lean#L703) · [第 5 条 · 义务](行为规范010.lean#L466) · [第 6 条 · 直接负责事项](条文补录801.lean#L1706) · [第 7 条 · 鼓励与支持事项](条文补录1502.lean#L1510) · [第 10 条 · 期限余量](数值规则.lean#L2132) · [第 11 条 · 条件义务](条文补录403.lean#L1042) · [第 13 条 · 及时办理](条文补录1202.lean#L1417) · [第 15 条 · 义务](行为规范010.lean#L470) · [第 16 条 · 主体许可行为](条文补录902.lean#L740) · [第 17 条 · 分项义务](条文补录303.lean#L719) · [第 19 条 · 义务](行为规范010.lean#L474) · [第 20 条 · 日数余量](条文补录004.lean#L1121) · [第 26 条 · 全部条件](条文补录004.lean#L1135) · [第 27 条 · 分项义务](条文补录303.lean#L738) · [第 31 条 · 清单义务适用](条文补录2001.lean#L363) · [第 32 条 · 义务](行为规范010.lean#L478) · [第 33 条 · 决定审批主体](条文补录2201.lean#L883) · [第 36 条 · 义务](行为规范010.lean#L482) · [第 37 条 · 鼓励与支持事项](条文补录1502.lean#L1524) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L727) · [第 40 条 · 鼓励与支持事项](条文补录1502.lean#L1538) · [第 41 条 · 普遍禁止](条文补录702.lean#L1639) · [第 43 条 · 依指定依据办理](条文补录1202.lean#L1430) · [第 45 条 · 义务](行为规范010.lean#L486) · [第 46 条 · 义务](行为规范010.lean#L490) · [第 47 条 · 县级以上职责](条文补录702.lean#L1652) · [第 48 条 · 义务](行为规范010.lean#L494) · [第 50 条 · 政策表述与事项](条文补录1902.lean#L741) · [第 51 条 · 条件义务](条文补录403.lean#L1055) · [第 52 条 · 县级以上职责](条文补录702.lean#L1665) · [第 53 条 · 义务](行为规范010.lean#L498) · [第 54 条 · 分句条件义务](条文补录603.lean#L573) · [第 55 条 · 罚款区间](条文补录004.lean#L1151) · [第 57 条 · 罚款区间](条文补录004.lean#L1164) |
+| [江苏省非税收入管理条例](原文/江苏省非税收入管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c278e7f49e3) | 39 | [第 3 条 · 公告发布主体](条文补录2201.lean#L896) · [第 4 条 · 并列原则核对](条文补录1401.lean#L1820) · [第 5 条 · 义务](行为规范010.lean#L505) · [第 7 条 · 并列原则核对](条文补录1402.lean#L13) · [第 9 条 · 分句条件禁止](条文补录603.lean#L586) · [第 10 条 · 义务与禁止](条文补录603.lean#L599) · [第 11 条 · 分项义务](条文补录303.lean#L757) · [第 14 条 · 义务](行为规范010.lean#L509) · [第 15 条 · 义务](行为规范010.lean#L513) · [第 16 条 · 义务](行为规范010.lean#L517) · [第 17 条 · 及时办理](条文补录1202.lean#L1443) · [第 18 条 · 批准或同意等前提](条文补录501.lean#L1458) · [第 19 条 · 直接禁止行为](条文补录1302.lean#L117) · [第 20 条 · 义务](行为规范010.lean#L521) · [第 23 条 · 擅自行为限制](条文补录1302.lean#L130) · [第 24 条 · 直接禁止行为](条文补录1302.lean#L143) · [第 25 条 · 列举情形之一](条文补录303.lean#L777) · [第 28 条 · 义务](行为规范010.lean#L525) · [第 29 条 · 义务](行为规范010.lean#L529) · [第 30 条 · 义务](行为规范010.lean#L533) · [第 31 条 · 义务](行为规范010.lean#L537) · [第 32 条 · 义务](行为规范010.lean#L541) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L1741) · [第 34 条 · 主体权利行使](条文补录902.lean#L753) · [第 37 条 · 任一情形](条文补录004.lean#L1177) |
 | [江苏省预防化解矛盾纠纷条例](原文/江苏省预防化解矛盾纠纷条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3baea9809ad) | 50 | [第 2 条 · 地域和事项](条文补录303.lean#L798) · [第 4 条 · 分项义务](条文补录303.lean#L814) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L1754) · [第 6 条 · 义务](行为规范010.lean#L548) · [第 7 条 · 职责分工事项](条文补录801.lean#L1721) · [第 8 条 · 义务](行为规范010.lean#L552) · [第 9 条 · 并列四项任务](条文补录1102.lean#L26) · [第 10 条 · 并列两项任务](条文补录1102.lean#L39) · [第 13 条 · 义务](行为规范010.lean#L556) · [第 14 条 · 义务](行为规范010.lean#L560) · [第 15 条 · 义务](行为规范010.lean#L564) · [第 19 条 · 义务](行为规范010.lean#L568) · [第 20 条 · 义务](行为规范010.lean#L572) · [第 21 条 · 义务](行为规范010.lean#L576) · [第 22 条 · 清单许可适用](条文补录2001.lean#L377) · [第 24 条 · 义务](行为规范010.lean#L580) · [第 25 条 · 义务](行为规范010.lean#L584) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L755) · [第 27 条 · 政策表述与事项](条文补录1902.lean#L769) · [第 28 条 · 主体许可行为](条文补录902.lean#L766) · [第 29 条 · 条件义务](条文补录403.lean#L1068) · [第 30 条 · 分句条件义务](条文补录603.lean#L612) · [第 31 条 · 条件许可行为](条文补录902.lean#L779) · [第 32 条 · 鼓励事项](条文补录1502.lean#L1552) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L688) · [第 35 条 · 鼓励事项](条文补录1502.lean#L1566) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L701) · [第 41 条 · 义务](行为规范010.lean#L588) · [第 43 条 · 义务](行为规范010.lean#L592) · [第 44 条 · 依指定依据办理](条文补录1202.lean#L1456) · [第 45 条 · 义务](行为规范010.lean#L596) · [第 46 条 · 周期办理](条文补录1202.lean#L1469) · [第 47 条 · 义务](行为规范010.lean#L600) · [第 50 条 · 施行日](条文补录004.lean#L1194) |
 | [江苏省预防未成年人犯罪条例](原文/江苏省预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d01919d55d8b23c1d) | 53 | [第 2 条 · 地域和事项](条文补录303.lean#L835) · [第 5 条 · 分项义务](条文补录303.lean#L851) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L1767) · [第 11 条 · 及时办理](条文补录1202.lean#L1482) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L1780) · [第 13 条 · 义务](行为规范010.lean#L607) · [第 14 条 · 义务](行为规范010.lean#L611) · [第 15 条 · 义务](行为规范010.lean#L615) · [第 17 条 · 义务](行为规范010.lean#L619) · [第 18 条 · 义务](行为规范010.lean#L623) · [第 20 条 · 条件义务](条文补录403.lean#L1081) · [第 22 条 · 及时办理](条文补录1202.lean#L1495) · [第 24 条 · 条件义务](条文补录403.lean#L1094) · [第 25 条 · 条件下的两项义务](条文补录603.lean#L625) · [第 28 条 · 任一情形](条文补录004.lean#L1207) · [第 31 条 · 条件义务](条文补录403.lean#L1107) · [第 33 条 · 年满周岁](条文补录102.lean#L479) · [第 37 条 · 义务](行为规范010.lean#L627) · [第 39 条 · 义务](行为规范010.lean#L631) · [第 42 条 · 分句条件义务](条文补录603.lean#L638) · [第 43 条 · 鼓励与支持事项](条文补录1502.lean#L1580) · [第 44 条 · 义务](行为规范010.lean#L635) · [第 45 条 · 许可条件与完整事项](条文补录2101.lean#L714) · [第 46 条 · 并列三项任务](条文补录1102.lean#L52) · [第 49 条 · 及时办理](条文补录1202.lean#L1508) · [第 52 条 · 刑事责任分支](条文补录1002.lean#L1196) · [第 53 条 · 施行日](条文补录004.lean#L1224) |
 | [江苏省风景名胜区管理条例](原文/江苏省风景名胜区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c3caee6c0aa6) | 34 | [第 3 条 · 地域和事项](条文补录303.lean#L874) · [第 5 条 · 义务](行为规范010.lean#L642) · [第 12 条 · 条件下的两项义务](条文补录603.lean#L651) · [第 13 条 · 义务](行为规范010.lean#L646) · [第 16 条 · 规划方案核对](条文补录1402.lean#L26) · [第 25 条 · 直接禁止行为](条文补录1302.lean#L156) · [第 30 条 · 罚款区间](条文补录004.lean#L1237) · [第 31 条 · 罚款区间](数值规则.lean#L2146) · [第 32 条 · 任一情形](条文补录004.lean#L1250) · [第 33 条 · 罚款区间](条文补录004.lean#L1266) |
@@ -3513,7 +7882,7 @@ example : driverAge 16 ∧ ¬ minorPassengerRule 16 1 := by
 | [江苏省食品小作坊和食品摊贩管理条例](原文/江苏省食品小作坊和食品摊贩管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967b7dcc354893) | 53 | [第 4 条 · 各级职责](条文补录702.lean#L1704) · [第 5 条 · 职责分工事项](条文补录801.lean#L1751) · [第 6 条 · 村居委员会职责](条文补录702.lean#L1717) · [第 7 条 · 主体权利行使](条文补录902.lean#L805) · [第 8 条 · 鼓励事项](条文补录1502.lean#L1622) · [第 9 条 · 义务](行为规范010.lean#L716) · [第 10 条 · 分项义务](条文补录303.lean#L933) · [第 11 条 · 义务](行为规范010.lean#L720) · [第 12 条 · 分句条件义务](条文补录603.lean#L755) · [第 14 条 · 义务](行为规范010.lean#L724) · [第 15 条 · 分项义务](条文补录303.lean#L952) · [第 16 条 · 数量下限](条文补录102.lean#L543) · [第 18 条 · 分句条件义务](条文补录603.lean#L768) · [第 19 条 · 禁止行为](条文补录004.lean#L1406) · [第 20 条 · 条件义务](条文补录403.lean#L1185) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L727) · [第 24 条 · 乡镇和街道职责](条文补录702.lean#L1730) · [第 25 条 · 乡镇和街道职责](条文补录702.lean#L1743) · [第 27 条 · 分项义务](条文补录303.lean#L976) · [第 28 条 · 禁止行为](条文补录004.lean#L1431) · [第 29 条 · 鼓励事项](条文补录1502.lean#L1636) · [第 30 条 · 义务](行为规范010.lean#L728) · [第 32 条 · 义务](行为规范010.lean#L732) · [第 33 条 · 标准规范核对](条文补录1402.lean#L52) · [第 34 条 · 义务](行为规范010.lean#L736) · [第 35 条 · 条件义务](条文补录403.lean#L1198) · [第 36 条 · 义务](行为规范010.lean#L740) · [第 37 条 · 义务](行为规范010.lean#L744) · [第 38 条 · 乡镇和街道职责](条文补录702.lean#L1756) · [第 39 条 · 义务](行为规范010.lean#L748) · [第 40 条 · 县级以上职责](条文补录702.lean#L1769) · [第 41 条 · 罚款区间](条文补录004.lean#L1447) · [第 42 条 · 罚款区间](条文补录004.lean#L1460) · [第 43 条 · 罚款区间](条文补录004.lean#L1473) · [第 44 条 · 罚款区间](条文补录004.lean#L1486) · [第 45 条 · 罚款区间](数值规则.lean#L2174) · [第 46 条 · 罚款区间](条文补录004.lean#L1499) · [第 52 条 · 刑事责任分支](条文补录1002.lean#L1235) |
 | [江苏省高速公路条例](原文/江苏省高速公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a520a40511bf3) | 67 | [第 4 条 · 职责分工事项](条文补录801.lean#L1766) · [第 8 条 · 义务](行为规范010.lean#L755) · [第 10 条 · 依指定依据办理](条文补录1202.lean#L1534) · [第 11 条 · 分句条件义务](条文补录603.lean#L781) · [第 13 条 · 义务](行为规范010.lean#L759) · [第 14 条 · 分句条件义务](条文补录603.lean#L794) · [第 15 条 · 分句条件义务](条文补录603.lean#L807) · [第 16 条 · 义务](行为规范010.lean#L763) · [第 17 条 · 条件义务](条文补录403.lean#L1211) · [第 18 条 · 加强工作](条文补录1701.lean#L1013) · [第 20 条 · 直接禁止行为](条文补录1302.lean#L169) · [第 21 条 · 分句条件义务](条文补录603.lean#L820) · [第 26 条 · 主体许可行为](条文补录902.lean#L818) · [第 27 条 · 条件义务](条文补录403.lean#L1224) · [第 28 条 · 条件下的两项义务](条文补录603.lean#L833) · [第 32 条 · 阶段义务](条文补录501.lean#L1471) · [第 40 条 · 及时办理](条文补录1202.lean#L1547) · [第 41 条 · 直接负责事项](条文补录801.lean#L1781) · [第 43 条 · 义务](行为规范010.lean#L767) · [第 44 条 · 阶段义务](条文补录501.lean#L1484) · [第 47 条 · 义务](行为规范010.lean#L771) · [第 48 条 · 制定文件](条文补录1601.lean#L1793) · [第 50 条 · 条件义务](条文补录403.lean#L1237) · [第 51 条 · 普遍禁止](条文补录702.lean#L1782) · [第 52 条 · 义务](行为规范010.lean#L775) · [第 54 条 · 罚款上限](条文补录102.lean#L555) · [第 55 条 · 罚款区间](条文补录004.lean#L1512) · [第 56 条 · 罚款区间](条文补录004.lean#L1525) · [第 57 条 · 罚款上限](条文补录102.lean#L567) · [第 58 条 · 罚款上限](条文补录102.lean#L578) · [第 59 条 · 条件义务](条文补录403.lean#L1250) · [第 60 条 · 任一情形](条文补录004.lean#L1538) · [第 62 条 · 罚款区间](数值规则.lean#L2187) · [第 63 条 · 罚款区间](条文补录004.lean#L1560) · [第 65 条 · 义务](行为规范010.lean#L779) |
 | [江苏省高速公路灭火与应急救援条例](原文/江苏省高速公路灭火与应急救援条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a24f8ed671438) | 16 | [第 2 条 · 地域和事项](条文补录303.lean#L997) · [第 4 条 · 并列四项任务](条文补录1102.lean#L91) · [第 5 条 · 立即办理](条文补录1202.lean#L1560) · [第 6 条 · 阶段义务](条文补录501.lean#L1497) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L1806) · [第 9 条 · 分句条件义务](条文补录603.lean#L846) · [第 13 条 · 直接负责事项](条文补录801.lean#L1796) · [第 16 条 · 施行日](条文补录004.lean#L1573) |
-| [苏南国家自主创新示范区条例](原文/苏南国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f24147294) | 64 | [第 4 条 · 建立与健全事项](条文补录1601.lean#L1819) · [第 5 条 · 义务](行为规范002.lean#L1019) · [第 11 条 · 义务](行为规范002.lean#L1023) · [第 13 条 · 规划方案核对](条文补录1402.lean#L65) · [第 14 条 · 义务](行为规范002.lean#L1027) · [第 15 条 · 直接禁止行为](条文补录1302.lean#L182) · [第 16 条 · 义务](行为规范002.lean#L1031) · [第 17 条 · 许可条件与方式](条文补录2101.lean#L740) · [第 20 条 · 支持事项](条文补录1502.lean#L1650) · [第 21 条 · 支持事项](条文补录1502.lean#L1664) · [第 22 条 · 主体许可行为](条文补录902.lean#L831) · [第 23 条 · 主体许可行为](条文补录902.lean#L844) · [第 25 条 · 政策表述与事项](条文补录1902.lean#L783) · [第 26 条 · 义务](行为规范002.lean#L1035) · [第 27 条 · 比例下限](条文补录102.lean#L589) · [第 29 条 · 义务](行为规范002.lean#L1039) · [第 31 条 · 政策表述与事项](条文补录1902.lean#L797) · [第 34 条 · 支持事项](条文补录1502.lean#L1678) · [第 35 条 · 义务](行为规范002.lean#L1043) · [第 36 条 · 鼓励事项](条文补录1502.lean#L1692) · [第 38 条 · 主体许可行为](条文补录902.lean#L857) · [第 40 条 · 鼓励事项](条文补录1502.lean#L1706) · [第 41 条 · 许可条件与方式](条文补录2101.lean#L753) · [第 42 条 · 义务](行为规范002.lean#L1047) · [第 44 条 · 义务](行为规范002.lean#L1051) · [第 45 条 · 鼓励事项](条文补录1502.lean#L1720) · [第 46 条 · 政策表述与事项](条文补录1902.lean#L811) · [第 47 条 · 鼓励事项](条文补录1502.lean#L1734) · [第 48 条 · 支持事项](条文补录1502.lean#L1748) · [第 51 条 · 支持事项](条文补录1502.lean#L1762) · [第 52 条 · 支持事项](条文补录1502.lean#L1776) · [第 54 条 · 并列三项任务](条文补录1102.lean#L104) · [第 57 条 · 义务](行为规范002.lean#L1055) · [第 58 条 · 义务](行为规范002.lean#L1059) · [第 60 条 · 义务](行为规范002.lean#L1063) · [第 61 条 · 义务](行为规范002.lean#L1067) · [第 62 条 · 条件许可行为](条文补录902.lean#L870) |
+| [苏南国家自主创新示范区条例](原文/苏南国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f24147294) | 64 | [第 4 条 · 建立与健全事项](条文补录1601.lean#L1819) · [第 5 条 · 义务](行为规范002.lean#L1019) · [第 8 条 · 组织实施主体](条文补录2201.lean#L909) · [第 11 条 · 义务](行为规范002.lean#L1023) · [第 13 条 · 规划方案核对](条文补录1402.lean#L65) · [第 14 条 · 义务](行为规范002.lean#L1027) · [第 15 条 · 直接禁止行为](条文补录1302.lean#L182) · [第 16 条 · 义务](行为规范002.lean#L1031) · [第 17 条 · 许可条件与方式](条文补录2101.lean#L740) · [第 20 条 · 支持事项](条文补录1502.lean#L1650) · [第 21 条 · 支持事项](条文补录1502.lean#L1664) · [第 22 条 · 主体许可行为](条文补录902.lean#L831) · [第 23 条 · 主体许可行为](条文补录902.lean#L844) · [第 25 条 · 政策表述与事项](条文补录1902.lean#L783) · [第 26 条 · 义务](行为规范002.lean#L1035) · [第 27 条 · 比例下限](条文补录102.lean#L589) · [第 29 条 · 义务](行为规范002.lean#L1039) · [第 31 条 · 政策表述与事项](条文补录1902.lean#L797) · [第 34 条 · 支持事项](条文补录1502.lean#L1678) · [第 35 条 · 义务](行为规范002.lean#L1043) · [第 36 条 · 鼓励事项](条文补录1502.lean#L1692) · [第 38 条 · 主体许可行为](条文补录902.lean#L857) · [第 40 条 · 鼓励事项](条文补录1502.lean#L1706) · [第 41 条 · 许可条件与方式](条文补录2101.lean#L753) · [第 42 条 · 义务](行为规范002.lean#L1047) · [第 44 条 · 义务](行为规范002.lean#L1051) · [第 45 条 · 鼓励事项](条文补录1502.lean#L1720) · [第 46 条 · 政策表述与事项](条文补录1902.lean#L811) · [第 47 条 · 鼓励事项](条文补录1502.lean#L1734) · [第 48 条 · 支持事项](条文补录1502.lean#L1748) · [第 51 条 · 支持事项](条文补录1502.lean#L1762) · [第 52 条 · 支持事项](条文补录1502.lean#L1776) · [第 54 条 · 并列三项任务](条文补录1102.lean#L104) · [第 57 条 · 义务](行为规范002.lean#L1055) · [第 58 条 · 义务](行为规范002.lean#L1059) · [第 60 条 · 义务](行为规范002.lean#L1063) · [第 61 条 · 义务](行为规范002.lean#L1067) · [第 62 条 · 条件许可行为](条文补录902.lean#L870) |
 | [江苏省人民代表大会常务委员会关于停止执行《江苏省法律援助条例》等8件地方性法规中若干行政许可事项有关规定的决定](原文/江苏省人民代表大会常务委员会关于停止执行《江苏省法律援助条例》等8件地方性法规中若干行政许可事项有关规定的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d0b5201067) | 待核 | — |
 | [江苏省人民代表大会常务委员会关于停止执行《江苏省环境保护条例》第四十四条处罚权限规定的决定](原文/江苏省人民代表大会常务委员会关于停止执行《江苏省环境保护条例》第四十四条处罚权限规定的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d0e0901090) | 待核 | — |
 | [江苏省人民代表大会常务委员会关于加强人民法院执行工作的决定](原文/江苏省人民代表大会常务委员会关于加强人民法院执行工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01953c1e0b334855) | 待核 | — |
