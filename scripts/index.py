@@ -16,7 +16,21 @@ def cn(x):
     b,y = divmod(x,100)
     return NUM[b]+'百'+(('零' if y<10 else '一' if y<20 else '')+cn(y) if y else '')
 ORDERED = {cn(i):i for i in range(1,1000)}
-LABEL = re.compile(r'(?m)^[ \t>*\u3000\ufeff#\u200b]*第[ \t\u3000]*([零一二三四五六七八九十百 \t\u3000]+?)条(?!之)')
+BASE_LABEL = re.compile(r'(?m)^[ \t>*\u3000\ufeff#\u200b]*第[ \t\u3000]*([零一二三四五六七八九十百 \t\u3000]+?)条(?!之)')
+LABEL = re.compile(r'(?m)^[ \t>*\u3000\ufeff#\u200b\u00a0\ue004]*第[ \t\u3000]*([零一二三四五六七八九十百 \t\u3000]+?)条(?!之)')
+# 这四份已核对的快照，部分条号前使用不换行空格或私用区排版字符。
+# 保留其他待核快照的排除状态，避免仅因放宽空白匹配就扩大统计范围。
+CHECKED_LAYOUTS = {
+    'ff8080816eb1afb8016eba96f55868ac', '4028abcc612777930161288213443b2f',
+    '4028abcc6127779301612842311b01b4', 'ff8081817fbb5c82017fd50637634907',
+}
+
+def inventory_marks(key, text):
+    marks = list((LABEL if key in CHECKED_LAYOUTS else BASE_LABEL).finditer(text))
+    # 多条共用一行的文档若只识别出第一条，不作为单条法规登记。
+    if len(marks) == 1 and re.search('第二条',text[marks[0].end():]):
+        return []
+    return marks
 BEGINS = re.compile(r'本(?:条例|规定|办法|规则)自(\d{4})年(\d{1,2})月(\d{1,2})日起施行。')
 def region(r):
     return re.split('人大|人民代表大会',r['zdjgName'])[0].strip()
@@ -42,7 +56,7 @@ def make(root):
         if not match: continue
         key=base64.b64decode(unquote(match[1])).decode()
         if key not in ids: continue
-        tags=list(LABEL.finditer(s))
+        tags=inventory_marks(key,s)
         ns=[ORDERED.get(''.join(m[1].split()),0) for m in tags]
         # 逐一核对 1..N，避免将条内引用或目录重复计入。
         if not ns or ns != list(range(1,len(ns)+1)): continue

@@ -1,0 +1,17 @@
+{
+  "title": "天津市国防教育条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 1991-01-29",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc9d5f0cef",
+  "total": 19,
+  "articles": [
+    {
+      "number": 6,
+      "part": "公民的适用范围",
+      "rule": "本市行政区域内年满六周岁的公民处于该条规定的适用范围",
+      "claim": "本市行政区域内已满五周岁但尚未满六周岁的公民不满足年龄条件",
+      "theorem": "LocalLaw.«天津市».«天津市国防教育条例».fiveYearsOldOutsideScope",
+      "text": "第六条　本条例适用于本市行政区域的国家机关、武装力量、社会团体、企业事业单位、居民委员会、村民委员会以及年满六周岁以上的公民。"
+    }
+  ]
+}

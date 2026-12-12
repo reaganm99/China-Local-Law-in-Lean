@@ -2,13 +2,2098 @@
 
 [返回天津市](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **236 件**。其中 221 件合计 **10,138 条**，15 件条数待核。已开始 155 件，含 718 条规则和 40 条施行日。
+候选 **236 件**。其中 220 件合计 **10,162 条**，16 件条数待核。已开始 220 件，含 1921 条规则和 40 条施行日。
 
 ## 原文与 Lean 形式化
 
 本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。
 
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
+
+“义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [中国（天津）自由贸易试验区条例](https://flk.npc.gov.cn/detail?id=ff8081818364da140183cb0c674e6ffe)
+
+索引公布日 2022-09-27，施行日 2022-09-27。
+
+> 第二十九条　在自贸试验区内注册的快递物流企业符合规定条件的，经市邮政管理部门批准，可以从事国际快递业务经营。
+> 自贸试验区支持经营国际快递业务的企业通过自营、合资、并购和联盟等方式拓展国际寄递物流网络，增强服务跨境电商能力。
+
+[第 29 条 · 第一款国际快递业务经营 · 查看 Lean 形式化](中国（天津）自由贸易试验区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款国际快递业务经营。对自贸试验区内注册的快递物流企业，经营许可条件包括符合规定条件并经市邮政管理部门批准 -/
+def internationalExpressConditions (zoneRegistration prescribedConditions postalApproval : Bool) : Bool :=
+  zoneRegistration && prescribedConditions && postalApproval
+
+theorem internationalExpressAfterApproval (approved : Bool) :
+    internationalExpressConditions true true approved = approved := by
+  cases approved <;> rfl
+
+example : internationalExpressConditions true true true = true := rfl
+example : internationalExpressConditions true false true = false := rfl
+```
+
+</details>
+
+### [天津国家自主创新示范区条例](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ec8e3282235)
+
+索引公布日 2021-11-29，施行日 2021-11-29。
+
+> 第九条　市人民政府及其职能部门应当支持示范区自主发展，除依法应当由市人民政府管理或者需要全市统筹的重大事项以外，可以将市级管理权限授权或者委托管委会行使。具体事项由市人民政府规定。
+> 除法律、行政法规规定实行垂直领导的以外，市级行政管理部门不向示范区派出机构。
+
+[第 9 条 · 第一款市级管理权限的授权或者委托 · 查看 Lean 形式化](天津国家自主创新示范区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款市级管理权限的授权或者委托。在市人民政府规定的具体事项中，依法由市人民政府管理的事项及需要全市统筹的重大事项不适用此授权或委托规则 -/
+def mayDelegateCityPower (listed cityMustManage majorCitywideCoordination : Bool) : Bool :=
+  listed && !(cityMustManage || majorCitywideCoordination)
+
+theorem delegationBlockedByEitherException (listed cityMustManage majorCitywideCoordination : Bool)
+    (h : (cityMustManage || majorCitywideCoordination) = true) :
+    mayDelegateCityPower listed cityMustManage majorCitywideCoordination = false := by
+  unfold mayDelegateCityPower
+  rw [h]
+  cases listed <;> decide
+
+example : mayDelegateCityPower true false false = true := by decide
+example : mayDelegateCityPower true false true = false := by decide
+example : mayDelegateCityPower false false false = false := by decide
+```
+
+</details>
+
+### [天津市专利促进条例](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199d21b2f4c6224)
+
+索引公布日 2025-09-24，施行日 2025-11-01。
+
+> 第十八条　本市建立专利合规性承诺制度。单位或者个人申请政府资金、参评政府奖项等活动涉及专利的，应当以书面形式作出相关产品、服务或者项目不侵犯他人专利权的承诺，并约定违背承诺的责任。
+> 鼓励市场主体在交易、投资、合作等市场活动中作出不侵犯他人专利权的承诺。
+
+[第 18 条 · 第一款政府资金申请与政府奖项参评 · 查看 Lean 形式化](天津市专利促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款政府资金申请与政府奖项参评。活动涉及专利时，需提交书面不侵权承诺并约定违约责任 -/
+def commitmentCheck (funding award patent written liability : Bool) : Bool :=
+  !((funding || award) && patent) || (written && liability)
+
+theorem missingLiabilityFails (funding award : Bool)
+    (covered : (funding || award) = true) :
+    commitmentCheck funding award true true false = false := by
+  simp [commitmentCheck, covered]
+
+example : commitmentCheck true false true true true = true := by decide
+example : commitmentCheck false true true true false = false := by decide
+example : commitmentCheck false true false false false = true := by decide
+```
+
+</details>
+
+### [天津市中医药条例](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c73d560972242)
+
+索引公布日 2021-09-27，施行日 2021-11-01。
+
+> 第五十二条　开展下列与中医药有关的评审、评估、鉴定活动时，应当成立中医药评审、评估、鉴定的专门组织，或者有中医药专家参与：
+> （一）纳入基本医疗保险药品和诊疗项目目录的中药药品、中医诊疗技术评选；
+> （二）中医医疗服务收费项目和价格标准的制定、调整；
+> （三）中医药专业技术职务任职资格评审；
+> （四）中医药医疗、教学、科研机构评审、评估；
+> （五）中医药科研项目评审、成果鉴定；
+> （六）其他与中医药评审、评估、鉴定有关的活动。
+
+[第 52 条 · 第五十二条列举活动的组织要求 · 查看 Lean 形式化](天津市中医药条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五十二条列举活动的组织要求。开展条文所列活动，须成立相应专门组织或者有中医药专家参与。 -/
+def reviewOrganizationSatisfied (listedActivity hasPanel hasExpert : Prop) : Prop :=
+  listedActivity → hasPanel ∨ hasExpert
+
+theorem listedReviewWithoutPanelRequiresExpert {listedActivity hasPanel hasExpert : Prop}
+    (satisfied : reviewOrganizationSatisfied listedActivity hasPanel hasExpert)
+    (listed : listedActivity) (noPanel : ¬ hasPanel) : hasExpert :=
+  (satisfied listed).resolve_left noPanel
+
+example : reviewOrganizationSatisfied True False True := by
+  intro _
+  exact Or.inr trivial
+
+example : ¬ reviewOrganizationSatisfied True False False := by
+  intro satisfied
+  exact (satisfied trivial).elim id id
+```
+
+</details>
+
+### [天津市义务植树条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bcb44b2f7d)
+
+索引公布日 2010-09-25，施行日 2010-09-25。
+
+> 第四条　本条例所称适龄公民，是指年满11岁至60岁的男性公民和年满11岁至55岁的女性公民。但丧失劳动能力的除外。
+
+[第 4 条 · 适龄公民的年龄界限和劳动能力例外 · 查看 Lean 形式化](天津市义务植树条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适龄公民的年龄界限和劳动能力例外。使用周岁及劳动能力状态判断，男性上限六十周岁、女性五十五周岁。 -/
+def treePlantingAgeEligible (age : Nat) (male lostWorkCapacity : Bool) : Prop :=
+  lostWorkCapacity = false ∧ 11 ≤ age ∧ age ≤ (if male then 60 else 55)
+
+theorem female_over_upper_age_ineligible (age : Nat) (lostWorkCapacity : Bool)
+    (above : 55 < age) : ¬ treePlantingAgeEligible age false lostWorkCapacity := by
+  intro eligible
+  have upper : age ≤ 55 := eligible.2.2
+  omega
+
+example : treePlantingAgeEligible 60 true false := by
+  unfold treePlantingAgeEligible
+  decide
+
+example : ¬ treePlantingAgeEligible 55 false true := by
+  unfold treePlantingAgeEligible
+  decide
+```
+
+</details>
+
+> 第二十四条　不完成下达的义务植树任务，又拒不缴纳绿化费的单位，由义务植树主管部门处以应缴绿化费数额三倍以下罚款。
+
+[第 24 条 · 单位未完成义务植树任务且拒缴绿化费的罚款上限 · 查看 Lean 形式化](天津市义务植树条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位未完成义务植树任务且拒缴绿化费的罚款上限。同时核对任务完成和拒缴状态，并以应缴费的三倍限定罚款。 -/
+def plantingFineWithinArticle (completed refusesPayment : Bool) (fee fine : Nat) : Prop :=
+  completed = false ∧ refusesPayment = true ∧ fine ≤ 3 * fee
+
+theorem fine_above_three_times_fee_excluded (completed refusesPayment : Bool)
+    (fee fine : Nat) (above : 3 * fee < fine) :
+    ¬ plantingFineWithinArticle completed refusesPayment fee fine := by
+  intro admissible
+  exact Nat.not_lt_of_ge admissible.2.2 above
+
+example : plantingFineWithinArticle false true 100 300 := by
+  unfold plantingFineWithinArticle
+  decide
+
+example : ¬ plantingFineWithinArticle false false 100 200 := by
+  unfold plantingFineWithinArticle
+  decide
+```
+
+</details>
+
+### [天津市乡、民族乡、镇人民代表大会工作若干规定](https://flk.npc.gov.cn/detail?id=ff808181927f0931019348cf93627d2b)
+
+索引公布日 2024-09-27，施行日 2024-09-27。
+
+> 第七条　乡、民族乡、镇人民代表大会会议有三分之二以上的代表出席，始得举行。
+
+[第 7 条 · 举行会议的出席门槛 · 查看 Lean 形式化](天津市乡、民族乡、镇人民代表大会工作若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举行会议的出席门槛。实际出席的代表人数须达到代表总数的三分之二，以乘法表达整数比较。 -/
+def meetsAttendanceQuorum (present total : Nat) : Prop := total * 2 ≤ present * 3
+
+theorem quorumForMultipleOfThree (present groups : Nat) :
+    meetsAttendanceQuorum present (groups * 3) ↔ groups * 2 ≤ present := by
+  unfold meetsAttendanceQuorum
+  omega
+
+example : meetsAttendanceQuorum 14 21 := by
+  unfold meetsAttendanceQuorum
+  decide
+example : ¬ meetsAttendanceQuorum 14 22 := by
+  unfold meetsAttendanceQuorum
+  decide
+```
+
+</details>
+
+> 第十二条　乡、民族乡、镇人民代表大会主席团由五人至十一人组成。
+> 乡、民族乡、镇的人民代表大会主席团成员不得担任国家行政机关的职务；如果担任国家行政机关的职务，必须向本级人民代表大会辞去主席团成员的职务。
+
+[第 12 条 · 主席团人数及成员兼职限制 · 查看 Lean 形式化](天津市乡、民族乡、镇人民代表大会工作若干规定.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主席团人数及成员兼职限制。主席团由五至十一人组成，成员不得担任国家行政机关职务。 -/
+def presidiumCompositionComplies (members : Nat) (hasAdministrativeOfficer : Bool) : Prop :=
+  5 ≤ members ∧ members ≤ 11 ∧ hasAdministrativeOfficer = false
+
+theorem administrativeOfficePreventsCompliance (members : Nat) :
+    ¬ presidiumCompositionComplies members true := by
+  simp [presidiumCompositionComplies]
+
+example : presidiumCompositionComplies 11 false := by
+  unfold presidiumCompositionComplies
+  decide
+example : ¬ presidiumCompositionComplies 12 false := by
+  unfold presidiumCompositionComplies
+  decide
+example : ¬ presidiumCompositionComplies 5 true := by
+  unfold presidiumCompositionComplies
+  decide
+```
+
+</details>
+
+### [天津市乡村振兴促进条例](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c790cc9d66537)
+
+索引公布日 2021-09-27，施行日 2021-11-01。
+
+> 第三十八条　市和区人民政府应当统筹城乡环境治理。禁止违法将污染环境、破坏生态的产业、企业向农村转移。禁止违法将城镇垃圾、工业固体废物、未经达标处理的城镇污水等向农业农村转移。禁止向农用地排放重金属或者其他有毒有害物质含量超标的污水、污泥以及可能造成土壤污染的清淤底泥、尾矿、矿渣等；禁止将有毒有害废物用作肥料或者用于造田和土地复垦。
+
+[第 38 条 · 向农用地排放超标污水、污泥的禁止规定 · 查看 Lean 形式化](天津市乡村振兴促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向农用地排放超标污水、污泥的禁止规定。向农用地排放的污水或者污泥，重金属或其他有毒有害物质含量超标即触发该项禁止 -/
+inductive DischargeMaterial where
+  | wastewater | sludge | other
+  deriving DecidableEq
+
+def article38DischargeForbidden (ontoAgriculturalLand : Bool)
+    (material : DischargeMaterial) (heavyMetalExcess toxicExcess : Bool) : Prop :=
+  ontoAgriculturalLand = true ∧
+    (material = .wastewater ∨ material = .sludge) ∧
+    (heavyMetalExcess = true ∨ toxicExcess = true)
+
+theorem sludgeDischargeForbiddenOnEitherExcess (heavyMetalExcess toxicExcess : Bool)
+    (excess : heavyMetalExcess = true ∨ toxicExcess = true) :
+    article38DischargeForbidden true .sludge heavyMetalExcess toxicExcess :=
+  ⟨rfl, Or.inr rfl, excess⟩
+
+example : article38DischargeForbidden true .wastewater false true := by
+  unfold article38DischargeForbidden
+  decide
+
+example : ¬ article38DischargeForbidden false .sludge true true := by
+  unfold article38DischargeForbidden
+  decide
+
+example : ¬ article38DischargeForbidden true .sludge false false := by
+  unfold article38DischargeForbidden
+  decide
+```
+
+</details>
+
+### [天津市人体器官捐献条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78a741684)
+
+索引公布日 2012-12-24，施行日 2013-03-01。
+
+> 第十二条　市红十字会及其委托的区县红十字会是人体器官捐献的登记机构。
+> 人体器官捐献登记机构应当将其联系地址、联系方式等信息向社会公布。
+
+[第 12 条 · 第一款登记机构认定 · 查看 Lean 形式化](天津市人体器官捐献条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款登记机构认定。市红十字会和经其委托的区县红十字会均属于登记机构。 -/
+inductive RedCrossOffice where
+  | municipal
+  | districtOrCounty
+  | other
+  deriving DecidableEq
+
+def isRegistrationOffice (office : RedCrossOffice) (delegated : Bool) : Bool :=
+  match office with
+  | .municipal => true
+  | .districtOrCounty => delegated
+  | .other => false
+
+theorem registrationOfficeWithoutDelegation (office : RedCrossOffice) :
+    isRegistrationOffice office false = true ↔ office = .municipal := by
+  cases office <;> decide
+
+example : isRegistrationOffice .districtOrCounty true = true := rfl
+example : isRegistrationOffice .districtOrCounty false = false := rfl
+example : isRegistrationOffice .other true = false := rfl
+```
+
+</details>
+
+### [天津市人口与计划生育条例](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e5bbc4a1a8f)
+
+索引公布日 2021-11-29，施行日 2021-11-29。
+
+> 第十八条　依法办理结婚登记的公民，享受婚假十日。
+> 符合法律、法规规定生育子女的夫妻，女方在享受国家规定的生育假（产假）的基础上增加生育假（产假）六十日，男方享受十五日的陪产假。
+> 符合法律、法规规定生育子女的夫妻，在子女三周岁以下期间，用人单位每年给予夫妻双方各十日的育儿假。
+> 农村居民符合法律、法规规定生育子女的，由所在乡、镇人民政府、街道办事处、居民委员会、村民委员会根据实际情况给予奖励。
+
+[第 18 条 · 第三款年度育儿假 · 查看 Lean 形式化](天津市人口与计划生育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款年度育儿假。符合法规规定生育且子女未满三周岁时，夫妻双方每人每年十日。 -/
+def annualChildcareLeavePerParent (qualifyingBirth : Bool) (childAgeYears : Nat) : Nat :=
+  if qualifyingBirth && childAgeYears < 3 then 10 else 0
+
+theorem noAnnualChildcareLeaveAtThree : annualChildcareLeavePerParent true 3 = 0 := by
+  decide
+
+example : annualChildcareLeavePerParent true 2 = 10 := by decide
+example : annualChildcareLeavePerParent false 2 = 0 := by decide
+```
+
+</details>
+
+> 第二十六条　六十周岁以上的老年人患病住院的，其子女所在单位应当支持护理照料，给予独生子女每年累计二十日、非独生子女每年累计十日的护理假。
+
+[第 26 条 · 按年龄、住院及独生子女身份判断年度护理假 · 查看 Lean 形式化](天津市人口与计划生育条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 按年龄、住院及独生子女身份判断年度护理假。年满六十周岁的老年人患病住院时，独生子女每年累计二十日，非独生子女累计十日。 -/
+def annualCareLeave (parentAgeYears : Nat) (hospitalizedForIllness onlyChild : Bool) : Nat :=
+  if parentAgeYears >= 60 && hospitalizedForIllness then
+    if onlyChild then 20 else 10
+  else 0
+
+theorem onlyChildReceivesTenMoreCareDays :
+    annualCareLeave 60 true true = annualCareLeave 60 true false + 10 := by
+  decide
+
+example : annualCareLeave 70 true false = 10 := by decide
+example : annualCareLeave 59 true true = 0 := by decide
+example : annualCareLeave 70 false true = 0 := by decide
+```
+
+</details>
+
+### [天津市人工影响天气管理条例](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8ec045fe215f)
+
+索引公布日 2021-11-29，施行日 2021-11-29。
+
+> 第六条　市和有农业的区人民政府应当将人工影响天气工作纳入本区域国民经济和社会发展规划和计划，人工影响天气工作所需经费应当列入同级财政预算。
+
+[第 6 条 · 规划、计划和同级预算 · 查看 Lean 形式化](天津市人工影响天气管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划、计划和同级预算。市人民政府和有农业的区人民政府须将有关工作纳入规划和计划，并将工作经费纳入同级财政预算。 -/
+inductive Government where
+  | city
+  | district (hasAgriculture : Bool)
+
+def weatherFundingReview (government : Government)
+    (inDevelopmentPlan inDevelopmentProgram inSameLevelBudget : Bool) : Option Bool :=
+  match government with
+  | .district false => none
+  | _ => some (inDevelopmentPlan && inDevelopmentProgram && inSameLevelBudget)
+
+theorem agriculturalDistrictMissingBudget (inPlan inProgram : Bool) :
+    weatherFundingReview (.district true) inPlan inProgram false = some false := by
+  cases inPlan <;> cases inProgram <;> rfl
+
+example : weatherFundingReview .city true true true = some true := by decide
+example : weatherFundingReview (.district true) true false true = some false := by decide
+example : weatherFundingReview (.district false) false false false = none := by decide
+```
+
+</details>
+
+### [天津市人才发展促进条例](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d72fff0ec10dd)
+
+索引公布日 2024-01-26，施行日 2024-03-01。
+
+> 第五十二条　本市健全完善流动人员人事档案管理服务体系，促进人才资源顺畅有序流动。
+> 公共人力资源服务机构和经市人力资源和社会保障部门授权的单位应当免费为流动人员提供人事档案基本公共服务。
+
+[第 52 条 · 第二款的流动人员人事档案基本公共服务 · 查看 Lean 形式化](天津市人才发展促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的流动人员人事档案基本公共服务。服务对象为流动人员、事项为人事档案基本公共服务，且提供方为公共人力资源服务机构或经市人力资源和社会保障部门授权的单位时，应当免费提供。 -/
+def mustProvideFreeArchiveService
+    (mobileWorker basicArchiveService publicAgency cityAuthorized : Bool) : Bool :=
+  mobileWorker && basicArchiveService && (publicAgency || cityAuthorized)
+
+theorem authorizedUnitMustProvideFreeArchiveService (publicAgency : Bool) :
+    mustProvideFreeArchiveService true true publicAgency true = true := by
+  cases publicAgency <;> decide
+
+example : mustProvideFreeArchiveService true true true false = true := by decide
+example : mustProvideFreeArchiveService true true false false = false := by decide
+example : mustProvideFreeArchiveService true false true true = false := by decide
+```
+
+</details>
+
+### [天津市人民代表大会常务委员会人事任免办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbe413ee2e03)
+
+索引公布日 2017-12-22，施行日 2017-12-22。
+
+> 第二十二条　市人大常委会表决人事任免案，采用无记名方式，可以使用电子表决器。表决撤职案应当采用无记名投票方式。
+> 市人大常委会表决人事任免案，以全体组成人员的过半数通过。
+> 表决结果由会议主持人当场宣布。
+
+[第 22 条 · 表决的通过票数 · 查看 Lean 形式化](天津市人民代表大会常务委员会人事任免办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表决的通过票数。赞成票以全体组成人员为基数计算，须严格超过一半 -/
+def article22EnoughVotes (total affirmative : Nat) : Prop :=
+  total < 2 * affirmative
+
+theorem exactlyHalfInsufficient (half : Nat) :
+    ¬ article22EnoughVotes (half + half) half := by
+  unfold article22EnoughVotes
+  omega
+
+example : article22EnoughVotes 41 21 := by
+  unfold article22EnoughVotes
+  decide
+example : ¬ article22EnoughVotes 40 20 := by
+  unfold article22EnoughVotes
+  decide
+```
+
+</details>
+
+### [天津市人民代表大会常务委员会公示地方性法规案办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c7ed2c08cb)
+
+索引公布日 2014-07-25。
+
+> 第三条　对市人大常委会主任会议决定列入市人大常委会会议议程的地方性法规案，市人大常委会有关工作机构应当及时在天津市人大常委会门户网站上公示法规草案全文，公开征求社会意见。
+> 对不宜提前公开的法规草案，市人大常委会主任会议可以决定暂缓公示。
+
+[第 3 条 · 第三条门户网站公示 · 查看 Lean 形式化](天津市人民代表大会常务委员会公示地方性法规案办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三条门户网站公示。已列入会议议程的法规案应当及时公示草案全文，主任会议决定暂缓公示时除外。 -/
+def publishFullDraftPromptly (listed deferredByChairMeeting : Bool) : Bool :=
+  listed && !deferredByChairMeeting
+
+theorem listed_without_immediate_publication_has_deferral (deferred : Bool)
+    (h : publishFullDraftPromptly true deferred = false) : deferred = true := by
+  cases deferred <;> simp_all [publishFullDraftPromptly]
+
+example : publishFullDraftPromptly true false = true := by decide
+example : publishFullDraftPromptly true true = false := by decide
+```
+
+</details>
+
+> 第四条　下列地方性法规案，经主任会议决定，还应当通过《天津日报》、《今晚报》、北方网等新闻媒体向社会公示法规草案，公开征求意见：
+> (一)涉及全市经济、社会发展重大问题的；
+> (二)对公民、法人或者其他组织权利义务有重大影响的；
+> (三)社会普遍关注的；
+> (四)其他需要广泛听取各方面意见的。
+> 按照前款规定公示法规草案，由市人大常委会办公厅发布公告，公开征求意见时间一般为十天。
+
+[第 4 条 · 第四条第一款新闻媒体公示 · 查看 Lean 形式化](天津市人民代表大会常务委员会公示地方性法规案办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四条第一款新闻媒体公示。主任会议决定且草案符合四类情形之一时，还应通过新闻媒体向社会公示。 -/
+def publishViaNewsMedia
+    (chairDecision citywideImportance majorRightsImpact broadConcern broadInputNeeded : Bool) : Bool :=
+  chairDecision && (citywideImportance || majorRightsImpact || broadConcern || broadInputNeeded)
+
+theorem public_concern_requires_chair_decision
+    (chairDecision citywideImportance majorRightsImpact broadInputNeeded : Bool) :
+    publishViaNewsMedia chairDecision citywideImportance majorRightsImpact true broadInputNeeded =
+      chairDecision := by
+  simp [publishViaNewsMedia]
+
+example : publishViaNewsMedia true false true false false = true := by decide
+example : publishViaNewsMedia false true true true true = false := by decide
+```
+
+</details>
+
+### [天津市人民代表大会常务委员会执法检查办法](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198a7ec59300013)
+
+索引公布日 2025-07-30，施行日 2025-07-30。
+
+> 第二十六条　市人大常委会分组会议审议执法检查报告时，法律、法规或者相关法律制度实施主管机关应当派人到会，听取意见，回答询问。
+> 市人大常委会全体会议、联组会议审议执法检查报告时，法律、法规或者相关法律制度实施主管机关的负责人应当到会听取意见，回答询问。
+
+[第 26 条 · 市人大常委会审议执法检查报告时实施主管机关的到会要求 · 查看 Lean 形式化](天津市人民代表大会常务委员会执法检查办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人大常委会审议执法检查报告时实施主管机关的到会要求。分组会议要求派人到会。全体会议和联组会议要求负责人到会。到会人员均须听取意见并回答询问。 -/
+inductive ReviewMeeting where
+  | group | plenary | joint
+
+inductive Attendee where
+  | absent | delegate | head
+
+def attendanceMeetsArticle26 (meeting : ReviewMeeting) (attendee : Attendee)
+    (heardComments answeredQuestions : Bool) : Bool :=
+  let acceptedRole :=
+    match meeting, attendee with
+    | _, .head => true
+    | .group, .delegate => true
+    | _, _ => false
+  acceptedRole && heardComments && answeredQuestions
+
+theorem delegateSufficesOnlyForGroup :
+    attendanceMeetsArticle26 .group .delegate true true = true ∧
+    attendanceMeetsArticle26 .plenary .delegate true true = false ∧
+    attendanceMeetsArticle26 .joint .delegate true true = false := by decide
+
+example : attendanceMeetsArticle26 .joint .head true true = true := by decide
+example : attendanceMeetsArticle26 .group .delegate true false = false := by decide
+```
+
+</details>
+
+### [天津市人民代表大会常务委员会联系市人民代表大会代表办法](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7d936420fbd)
+
+索引公布日 2025-07-30，施行日 2025-07-30。
+
+> 第十条　常务委员会应当建立健全常务委员会组成人员联系代表制度。
+> 常务委员会组成人员每人重点联系三至六名基层代表，每年至少开展一次同代表面对面交流活动，听取代表的意见和建议，并做好代表意见和建议的反馈工作。
+> 常务委员会组成人员应当通过走访、座谈、调研、信函、电话等方式，加强同代表的联系。
+> 常务委员会办事机构、工作机构应当做好常务委员会组成人员联系代表的相关服务工作。
+
+[第 10 条 · 常委会组成人员每年联系代表的数量、面对面交流及反馈要求 · 查看 Lean 形式化](天津市人民代表大会常务委员会联系市人民代表大会代表办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常委会组成人员每年联系代表的数量、面对面交流及反馈要求。重点联系三至六名基层代表，每年至少开展一次面对面交流，并做好意见建议反馈。 -/
+def memberContactMeetsRequirements (representatives exchanges : Nat) (feedback : Bool) : Bool :=
+  decide (3 ≤ representatives ∧ representatives ≤ 6 ∧ 1 ≤ exchanges) && feedback
+
+theorem sevenRepresentativesExceedsRange (exchanges : Nat) (feedback : Bool) :
+    memberContactMeetsRequirements 7 exchanges feedback = false := by
+  simp [memberContactMeetsRequirements]
+
+example : memberContactMeetsRequirements 3 1 true = true := by decide
+example : memberContactMeetsRequirements 6 0 true = false := by decide
+example : memberContactMeetsRequirements 6 1 false = false := by decide
+```
+
+</details>
+
+### [天津市人民代表大会常务委员会讨论、决定重大事项的规定](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01683590ee2e0852)
+
+索引公布日 2018-07-25，施行日 2018-07-25。
+
+> 第十条　提请市人大常委会讨论、决定重大事项的议案，应当在常委会会议举行的十五日以前提出。法律法规另有规定的，从其规定。
+> 提请市人大常委会讨论、决定重大事项的议案，应当包括以下内容：
+> （一）基本情况；
+> （二）必要性、可行性说明；
+> （三）法律、法规和政策依据；
+> （四）需要解决的主要问题和解决方案；
+> （五）其他有关资料。
+
+[第 10 条 · 第十条第一款一般提出期限与第二款议案内容 · 查看 Lean 形式化](天津市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十条第一款一般提出期限与第二款议案内容。法律法规另有期限规定时，由外部给出按该规定判断的结果。通常期限按距会议至少十五日判断。议案内容需同时具备五项。 -/
+structure ProposalMaterials where
+  background : Bool
+  necessityAndFeasibility : Bool
+  legalAndPolicyBasis : Bool
+  issuesAndSolutions : Bool
+  otherRelevantMaterials : Bool
+
+def materialsComplete (materials : ProposalMaterials) : Bool :=
+  materials.background && materials.necessityAndFeasibility &&
+    materials.legalAndPolicyBasis && materials.issuesAndSolutions &&
+    materials.otherRelevantMaterials
+
+def meetsSubmissionRequirements
+    (daysBeforeMeeting : Nat) (specialDeadlineMet : Option Bool)
+    (materials : ProposalMaterials) : Bool :=
+  specialDeadlineMet.getD (decide (15 ≤ daysBeforeMeeting)) &&
+    materialsComplete materials
+
+theorem ordinarySubmissionWithCompleteMaterials
+    (daysBeforeMeeting : Nat) (materials : ProposalMaterials)
+    (complete : materialsComplete materials = true) :
+    meetsSubmissionRequirements daysBeforeMeeting none materials = true ↔
+      15 ≤ daysBeforeMeeting := by
+  simp [meetsSubmissionRequirements, complete]
+
+example : meetsSubmissionRequirements 15 none ⟨true, true, true, true, true⟩ = true := by decide
+example : meetsSubmissionRequirements 14 none ⟨true, true, true, true, true⟩ = false := by decide
+example : meetsSubmissionRequirements 10 (some true) ⟨true, true, true, true, true⟩ = true := by decide
+example : meetsSubmissionRequirements 20 none ⟨true, true, true, false, true⟩ = false := by decide
+```
+
+</details>
+
+### [天津市人民代表大会议事规则](https://flk.npc.gov.cn/detail?id=ff8081817f072383017f0b61343e289a)
+
+索引公布日 2022-02-14，施行日 2022-02-14。
+
+> 第十四条　主席团主持市人民代表大会会议。主席团人数最多不超过市人民代表大会代表总数的十分之一。主席团的决定，由主席团全体成员的过半数通过。
+
+[第 14 条 · 主席团规模与决定的票数门槛 · 查看 Lean 形式化](天津市人民代表大会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主席团规模与决定的票数门槛。主席团人数至多为代表总数的十分之一，决定须经主席团全体成员过半数通过 -/
+def presidiumRule (delegates members yesVotes : Nat) : Prop :=
+  10 * members ≤ delegates ∧ 2 * yesVotes > members
+
+theorem halfVotesInsufficient {delegates members yesVotes : Nat}
+    (half : 2 * yesVotes = members) :
+    ¬ presidiumRule delegates members yesVotes := by
+  intro compliance
+  exact (Nat.ne_of_gt compliance.2) half
+
+example : presidiumRule 100 10 6 := by unfold presidiumRule; decide
+example : ¬ presidiumRule 100 11 11 := by unfold presidiumRule; decide
+```
+
+</details>
+
+### [天津市企业职工民主管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b0c3ee2f14)
+
+索引公布日 2010-09-25，施行日 2010-09-25。
+
+> 第十一条　职工民主管理会议一般每半年召开一次。三分之一以上职工或者企业工会提议，经与企业协商，可以临时召开职工民主管理会议；企业也可以提议临时召开职工民主管理会议。
+
+[第 11 条 · 职工或企业工会提议的临时会议 · 查看 Lean 形式化](天津市企业职工民主管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职工或企业工会提议的临时会议。职工提议达到三分之一或企业工会提议时，还须经与企业协商。 -/
+def temporaryMeetingByWorkersOrUnion
+    (employees proposing : Nat) (unionProposed consulted : Bool) : Bool :=
+  ((decide (0 < employees ∧ employees ≤ 3 * proposing)) || unionProposed) && consulted
+
+theorem noTemporaryMeetingWithoutConsultation (employees proposing : Nat)
+    (unionProposed : Bool) :
+    temporaryMeetingByWorkersOrUnion employees proposing unionProposed false = false := by
+  simp [temporaryMeetingByWorkersOrUnion]
+
+example : temporaryMeetingByWorkersOrUnion 30 10 false true = true := by decide
+example : temporaryMeetingByWorkersOrUnion 30 9 false true = false := by decide
+example : temporaryMeetingByWorkersOrUnion 30 0 true true = true := by decide
+```
+
+</details>
+
+> 第十六条　职工董事、职工监事通过职工大会、职工代表大会或者其他形式民主选举产生，应当经全体职工过半数或者全体职工代表过半数同意。工会主席、副主席可以作为职工董事、职工监事的候选人。
+> 职工董事、职工监事的罢免案，由五分之一以上的职工或者五分之一以上的职工代表联名提出，经全体职工过半数或者全体职工代表过半数同意，方可罢免。
+> 职工董事、职工监事出缺的，应当在三个月内按照程序补选。
+
+[第 16 条 · 罢免案的联名提案和表决门槛 · 查看 Lean 形式化](天津市企业职工民主管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 罢免案的联名提案和表决门槛。全体职工或全体职工代表各为一组，任一组联名达到五分之一即可提出罢免案，任一组过半数同意方可罢免。 -/
+def passesRemovalThresholds
+    (employees delegates employeeSigners delegateSigners employeeVotes delegateVotes : Nat) : Prop :=
+  ((0 < employees ∧ employees ≤ 5 * employeeSigners) ∨
+    (0 < delegates ∧ delegates ≤ 5 * delegateSigners)) ∧
+  (employees < 2 * employeeVotes ∨ delegates < 2 * delegateVotes)
+
+theorem exactHalfInsufficientWithoutDelegateMajority
+    (employees delegates employeeSigners delegateSigners employeeVotes delegateVotes : Nat)
+    (half : 2 * employeeVotes = employees) (noMajority : 2 * delegateVotes ≤ delegates) :
+    ¬ passesRemovalThresholds employees delegates employeeSigners delegateSigners
+      employeeVotes delegateVotes := by
+  intro passed
+  rcases passed.2 with employeeMajority | delegateMajority
+  · omega
+  · omega
+
+example : passesRemovalThresholds 100 30 20 0 0 16 := by
+  unfold passesRemovalThresholds
+  decide
+
+example : ¬ passesRemovalThresholds 100 30 20 0 50 15 := by
+  unfold passesRemovalThresholds
+  decide
+```
+
+</details>
+
+### [天津市优化营商环境条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c8a2a994d3fa8)
+
+索引公布日 2019-07-31，施行日 2019-09-01。
+
+> 第二十五条　工业和信息化、财政等部门应当按照规定清理规范涉企保证金，及时向社会公布涉企保证金目录清单，并实行动态管理。
+> 除国家另有规定的以外，任何单位不得收取目录清单之外的涉企保证金。涉企保证金已经取消的、逾期未返还或者超额收取的，应当及时清退返还。
+> 本市推行以银行保函替代现金缴纳保证金。对于信用记录良好的企业，可以按照规定降低保证金比例或者分期收缴。
+
+[第 25 条 · 目录外涉企保证金与国家例外 · 查看 Lean 形式化](天津市优化营商环境条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 目录外涉企保证金与国家例外。目录外保证金原则上不得收取，国家另有规定的除外 -/
+def depositCollectionProhibited (listed nationalException : Bool) : Bool :=
+  !listed && !nationalException
+
+theorem unlistedDepositProhibitedWithoutNationalException (nationalException : Bool) :
+    depositCollectionProhibited false nationalException = !nationalException := by
+  simp [depositCollectionProhibited]
+
+example : depositCollectionProhibited false false = true := by decide
+example : depositCollectionProhibited false true = false := by decide
+```
+
+</details>
+
+> 第七十一条　在优化营商环境工作中推进改革、探索试验、敢于担当，但未能实现预期目标或者出现偏差失误，其工作未违反法律、法规中的禁止性、义务性规定，符合国家和本市确定的改革方向，决策程序符合规定，未谋取私利且未损害公共利益的，按照有关规定对其不作负面评价，免除相关责任。
+
+[第 71 条 · 改革试验未达预期或偏差失误的责任处理 · 查看 Lean 形式化](天津市优化营商环境条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 改革试验未达预期或偏差失误的责任处理。方向、程序、禁止性及义务性规定、私利和公共利益条件均符合时，按规定不作负面评价并免除相关责任 -/
+def reformProtectionApplies
+    (missedTarget mistake legalCompliance reformDirection procedure privateGain publicHarm : Bool) :
+    Bool :=
+  (missedTarget || mistake) && legalCompliance && reformDirection && procedure &&
+    !privateGain && !publicHarm
+
+theorem privateGainPrecludesReformProtection
+    (missedTarget mistake legalCompliance reformDirection procedure publicHarm : Bool) :
+    reformProtectionApplies missedTarget mistake legalCompliance reformDirection procedure
+      true publicHarm = false := by
+  simp [reformProtectionApplies]
+
+example : reformProtectionApplies false true true true true false false = true := by decide
+example : reformProtectionApplies true false true true true false true = false := by decide
+```
+
+</details>
+
+### [天津市促进中小企业发展条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6249d06f1)
+
+索引公布日 2014-05-23。
+
+> 第十三条　小型微型企业在创办期和创业辅导期从事鼓励类行业需要贷款担保的，政府出资的中小企业融资性担保机构应当按照规定优先提供担保。
+
+[第 13 条 · 小型微型企业创业贷款担保 · 查看 Lean 形式化](天津市促进中小企业发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 小型微型企业创业贷款担保。对政府出资的中小企业融资性担保机构，建模小微企业在规定创业阶段从事鼓励类行业并需要贷款担保时的优先担保条件。 -/
+def priorityGuarantee (smallOrMicro startup guidance encouraged needsGuarantee : Bool) : Bool :=
+  smallOrMicro && (startup || guidance) && encouraged && needsGuarantee
+
+theorem priorityDuringStartupOrGuidance (startup guidance : Bool) :
+    priorityGuarantee true startup guidance true true = (startup || guidance) := by
+  cases startup <;> cases guidance <;> rfl
+
+example : priorityGuarantee true false true true true = true := by decide
+example : priorityGuarantee true true false false true = false := by decide
+```
+
+</details>
+
+> 第五十条　任何单位和个人不得利用职权或者职权影响强制或者变相强制中小企业订购报刊图书或者参加考核、评比、达标、研讨、培训等活动。但法律法规规章另有规定的除外。
+
+[第 50 条 · 利用职权或职权影响强制中小企业订购或参加活动 · 查看 Lean 形式化](天津市促进中小企业发展条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 利用职权或职权影响强制中小企业订购或参加活动。将定向强制行为与法律法规规章另有规定的例外一并建模。 -/
+def coercionProhibited (usesAuthority coerces ordering coveredActivity separateRule : Bool) : Bool :=
+  usesAuthority && coerces && (ordering || coveredActivity) && !separateRule
+
+theorem separateRuleOverridesGeneralProhibition (usesAuthority coerces ordering coveredActivity : Bool) :
+    coercionProhibited usesAuthority coerces ordering coveredActivity true = false := by
+  simp [coercionProhibited]
+
+example : coercionProhibited true true false true false = true := by decide
+example : coercionProhibited true true false true true = false := by decide
+```
+
+</details>
+
+### [天津市促进商业发展若干规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c635f10704)
+
+索引公布日 2013-07-23，施行日 2013-09-01。
+
+> 第八条　市商务行政管理部门会同城乡规划行政管理部门，根据城市总体规划、土地利用总体规划和本市商业发展专项规划，组织编制全市商业布局规划，经市人民政府批准后实施。
+> 各区县人民政府应当依据全市商业布局规划确定本区域的实施规划，并与控制性详细规划相互衔接。
+
+[第 8 条 · 第一款全市商业布局规划 · 查看 Lean 形式化](天津市促进商业发展若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款全市商业布局规划。规划组织编制以三项规划为依据，由市商务行政管理部门会同城乡规划行政管理部门组织编制，经市人民政府批准后实施 -/
+def layoutImplementationConditions (jointPreparation cityPlan landPlan commercePlan cityApproval : Bool) : Bool :=
+  jointPreparation && cityPlan && landPlan && commercePlan && cityApproval
+
+theorem cityApprovalCompletesLayoutConditions (approved : Bool) :
+    layoutImplementationConditions true true true true approved = approved := by
+  cases approved <;> rfl
+
+example : layoutImplementationConditions true true true true true = true := rfl
+example : layoutImplementationConditions true true false true true = false := rfl
+```
+
+</details>
+
+### [天津市促进天开高教科创园发展条例](https://flk.npc.gov.cn/detail?id=ff808181907351a5019111fc108e1bc2)
+
+索引公布日 2024-07-30，施行日 2024-07-30。
+
+> 第二十六条　鼓励高等学校、科研院所将财政资金支持形成、超过三年无正当理由未实施的专利，依据国家规定在信息平台发布，支持向天开高教科创园等开放许可。
+> 鼓励高等学校、科研院所将专利进行阶段性免费许可，探索先试用、后付费等方式，面向天开高教科创园企业转化，促进存量专利加快转化。
+
+[第 26 条 · 第一款信息平台发布的鼓励范围 · 查看 Lean 形式化](天津市促进天开高教科创园发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款信息平台发布的鼓励范围。以月为单位，超过三十六个月无正当理由未实施的财政资金支持专利，且由高等学校或科研院所依国家规定发布，符合该项鼓励条件 -/
+def patentPublicationEncouraged (researchOrHigherEd fiscallySupported
+    unjustifiedNonuse followsNationalRules : Bool) (monthsWithoutImplementation : Nat) : Bool :=
+  researchOrHigherEd && fiscallySupported && unjustifiedNonuse && followsNationalRules &&
+    decide (36 < monthsWithoutImplementation)
+
+theorem exactlyThreeYearsInsufficient (institution funding nonuse rules : Bool) :
+    patentPublicationEncouraged institution funding nonuse rules 36 = false := by
+  simp [patentPublicationEncouraged]
+
+example : patentPublicationEncouraged true true true true 37 = true := by decide
+example : patentPublicationEncouraged true true false true 37 = false := by decide
+example : patentPublicationEncouraged true true true true 36 = false := by decide
+```
+
+</details>
+
+### [天津市促进智能制造发展条例](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c049ed0298)
+
+索引公布日 2021-09-27，施行日 2021-11-01。
+
+> 第六条　市工业和信息化部门应当组织编制本市智能制造发展规划，明确智能制造发展的总体目标、主要任务、工作重点和保障措施，报市人民政府批准后实施。
+> 区人民政府可以组织编制本行政区域智能制造发展规划，并与本市智能制造发展规划相衔接。
+
+[第 6 条 · 第一款市级智能制造发展规划 · 查看 Lean 形式化](天津市促进智能制造发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款市级智能制造发展规划。规划应明确总体目标、主要任务、工作重点和保障措施，实施前须经市人民政府批准 -/
+def implementationCheck (goals tasks priorities safeguards approved : Bool) : Bool :=
+  goals && tasks && priorities && safeguards && approved
+
+theorem approvalRequired (goals tasks priorities safeguards : Bool) :
+    implementationCheck goals tasks priorities safeguards false = false := by
+  simp [implementationCheck]
+
+example : implementationCheck true true true true true = true := by decide
+example : implementationCheck true true true false true = false := by decide
+```
+
+</details>
+
+### [天津市促进海水淡化产业发展若干规定](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e6c008bee6910)
+
+索引公布日 2022-01-07，施行日 2022-03-01。
+
+> 第十三条　本市推动海水淡化水生产企业为工业企业点对点供水。
+> 市和相关区人民政府应当在沿海区域规划建设海水淡化工程，推动工业园区规模化应用海水淡化水。
+> 鼓励沿海区域新建、改建、扩建高耗水建设项目优先使用海水淡化水。
+
+[第 13 条 · 第三款沿海高耗水项目用水鼓励 · 查看 Lean 形式化](天津市促进海水淡化产业发展若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款沿海高耗水项目用水鼓励。沿海区域新建、改建或者扩建的高耗水建设项目受到优先使用海水淡化水的鼓励。 -/
+def priorityUseEncouraged (coastal waterIntensive newBuild reconstruction expansion : Prop) : Prop :=
+  coastal ∧ waterIntensive ∧ (newBuild ∨ reconstruction ∨ expansion)
+
+theorem coastalWaterIntensiveExpansionCovered {coastal waterIntensive newBuild reconstruction expansion : Prop}
+    (atCoast : coastal) (highDemand : waterIntensive) (isExpansion : expansion) :
+    priorityUseEncouraged coastal waterIntensive newBuild reconstruction expansion :=
+  ⟨atCoast, highDemand, Or.inr (Or.inr isExpansion)⟩
+
+example : priorityUseEncouraged True True False True False :=
+  ⟨trivial, trivial, Or.inr (Or.inl trivial)⟩
+
+example : ¬ priorityUseEncouraged True False True False False := by
+  intro covered
+  exact covered.2.1
+```
+
+</details>
+
+### [天津市促进精神文明建设条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c5e79fa63291)
+
+索引公布日 2018-11-21，施行日 2019-01-01。
+
+> 第四十七条　获得国家或者市级精神文明表彰的人员，市、区人民政府应当将其纳入政府公共就业服务范围，对符合就业困难条件的优先纳入就业援助。
+> 鼓励用人单位在招聘招录时，同等条件下优先聘用录用获得精神文明表彰的人员。申请在本市落户的予以加分奖励。
+
+[第 47 条 · 精神文明表彰后的公共就业服务和优先援助 · 查看 Lean 形式化](天津市促进精神文明建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 精神文明表彰后的公共就业服务和优先援助。国家级或市级表彰触发公共就业服务，优先就业援助另须符合就业困难条件。 -/
+def publicEmploymentServiceRequired (nationalAward cityAward : Bool) : Prop :=
+  nationalAward = true ∨ cityAward = true
+
+def priorityEmploymentAidRequired (nationalAward cityAward employmentHardship : Bool) : Prop :=
+  publicEmploymentServiceRequired nationalAward cityAward ∧ employmentHardship = true
+
+theorem priority_aid_requires_service_and_hardship (nationalAward cityAward employmentHardship : Bool)
+    (priority : priorityEmploymentAidRequired nationalAward cityAward employmentHardship) :
+    (nationalAward = true ∨ cityAward = true) ∧ employmentHardship = true := by
+  exact ⟨priority.1, priority.2⟩
+
+example : priorityEmploymentAidRequired false true true := by
+  unfold priorityEmploymentAidRequired publicEmploymentServiceRequired
+  decide
+
+example : ¬ priorityEmploymentAidRequired true false false := by
+  unfold priorityEmploymentAidRequired publicEmploymentServiceRequired
+  decide
+```
+
+</details>
+
+### [天津市全民健身条例](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585ca3aa415ee)
+
+索引公布日 2022-12-01，施行日 2023-01-01。
+
+> 第二十七条　市和区人民政府应当将本行政区域内公共体育场地设施的建设纳入本级国民经济和社会发展规划、国土空间规划，未经法定程序不得变更。
+> 市和区人民政府及规划资源部门应当按照国家有关规定将公共体育场地设施建设预留地纳入国土空间规划。任何单位或者个人不得侵占公共体育场地设施建设预留地或者改变其用途。因特殊情况需要调整公共体育场地设施建设预留地的，应当依法调整国土空间规划，以不少于原有面积的标准重新确定。
+
+[第 27 条 · 公共体育场地设施建设预留地的特殊调整 · 查看 Lean 形式化](天津市全民健身条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共体育场地设施建设预留地的特殊调整。特殊情况需要调整时，应依法调整国土空间规划，重新确定的面积不得少于原有面积。 -/
+def reservedLandAdjustmentComplies (specialNeed planningUpdatedLawfully : Bool)
+    (originalArea replacementArea : Nat) : Prop :=
+  specialNeed = true ∧ planningUpdatedLawfully = true ∧ originalArea ≤ replacementArea
+
+theorem smallerAreaFailsAdjustment (originalArea replacementArea : Nat)
+    (h : replacementArea < originalArea) :
+    ¬ reservedLandAdjustmentComplies true true originalArea replacementArea := by
+  intro complies
+  exact (Nat.not_le_of_gt h) complies.2.2
+
+example : reservedLandAdjustmentComplies true true 100 100 := by
+  unfold reservedLandAdjustmentComplies
+  decide
+example : ¬ reservedLandAdjustmentComplies true true 100 99 := by
+  unfold reservedLandAdjustmentComplies
+  decide
+example : ¬ reservedLandAdjustmentComplies true false 100 101 := by
+  unfold reservedLandAdjustmentComplies
+  decide
+```
+
+</details>
+
+> 第三十条　公共体育场地设施应当根据其功能、特点，按照国家和本市有关规定向公众免费或者低收费开放。公共体育场地设施管理单位应当公开向社会开放的办法，因维修等原因暂停开放的，应当提前七日向公众公示。
+> 向社会开放的公共体育场地设施管理单位应当对未成年人、老年人、残疾人等实行优惠。
+> 鼓励公共体育场地设施免费向学校开放使用，为学校举办体育运动会提供服务保障。
+
+[第 30 条 · 因维修等原因暂停开放的公示期限 · 查看 Lean 形式化](天津市全民健身条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 因维修等原因暂停开放的公示期限。公共体育场地设施因维修等原因暂停开放，管理单位应至少提前七日向公众公示。 -/
+def suspensionNoticeComplies (suspendsForMaintenanceOrSimilar publiclyAnnounced : Bool)
+    (daysBefore : Nat) : Prop :=
+  suspendsForMaintenanceOrSimilar = true → publiclyAnnounced = true ∧ 7 ≤ daysBefore
+
+theorem sixDaysNoticeFallsShort (publiclyAnnounced : Bool) :
+    ¬ suspensionNoticeComplies true publiclyAnnounced 6 := by
+  intro complies
+  exact (by decide : ¬ 7 ≤ 6) (complies rfl).2
+
+example : suspensionNoticeComplies true true 7 := by
+  unfold suspensionNoticeComplies
+  decide
+example : ¬ suspensionNoticeComplies true false 8 := by
+  unfold suspensionNoticeComplies
+  decide
+```
+
+</details>
+
+### [天津市公共文化服务保障与促进条例](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166a55e84f906dc)
+
+索引公布日 2018-09-29，施行日 2018-11-01。
+
+> 第五十二条　本市鼓励通过捐赠等方式设立公共文化服务基金，专门用于公共文化服务。自然人、法人和非法人组织按照国家和本市有关规定捐赠财产用于公共文化服务的，依法享受税收优惠。
+> 捐赠人对于捐赠的公共文化设施可以留名纪念。捐赠人单独捐赠或者主要由捐赠人出资建设的公共文化设施，可以由捐赠人提出名称建议，文化等主管部门按照本市有关规定办理。
+
+[第 52 条 · 第二款名称建议 · 查看 Lean 形式化](天津市公共文化服务保障与促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款名称建议。捐赠人可以就其单独捐赠或主要由其出资建设的公共文化设施提出名称建议 -/
+def article52MayProposeName (publicCulturalFacility soleDonation mainConstructionFunder : Bool) : Prop :=
+  publicCulturalFacility = true ∧ (soleDonation = true ∨ mainConstructionFunder = true)
+
+theorem namingProposalAllowedByEitherFundingRoute :
+    article52MayProposeName true true false ∧ article52MayProposeName true false true :=
+  ⟨⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inr rfl⟩⟩
+
+example : article52MayProposeName true true false := by
+  unfold article52MayProposeName
+  decide
+
+example : ¬ article52MayProposeName true false false := by
+  unfold article52MayProposeName
+  decide
+
+example : ¬ article52MayProposeName false true true := by
+  unfold article52MayProposeName
+  decide
+```
+
+</details>
+
+### [天津市农民专业合作社促进条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c407a404ee)
+
+索引公布日 2014-07-25。
+
+> 第九条　在本市承租土地、水面等从事农业生产的本市非农业户籍人员、非本市户籍人员，凭本人身份证和土地承包经营权证、承租合同或者村民委员会出具的承租证明，可以申请加入、设立农民专业合作社，并计入农民成员比例。
+
+[第 9 条 · 承租从事农业生产人员的申请条件 · 查看 Lean 形式化](天津市农民专业合作社促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 承租从事农业生产人员的申请条件。适用本市非农业户籍和非本市户籍人员。要求在本市承租并从事农业生产、持本人身份证，并具备三类证明之一。 -/
+inductive ApplicantRegistration where
+  | localAgricultural
+  | localNonAgricultural
+  | nonLocal
+
+def mayApplyUnderArticle9 (registration : ApplicantRegistration)
+    (leasesLocally conductsAgriculture hasIdentityCard hasContractRightCertificate
+      hasLease hasVillageCommitteeProof : Bool) : Bool :=
+  let eligibleRegistration :=
+    match registration with
+    | .localAgricultural => false
+    | .localNonAgricultural | .nonLocal => true
+  eligibleRegistration && leasesLocally && conductsAgriculture && hasIdentityCard &&
+    (hasContractRightCertificate || hasLease || hasVillageCommitteeProof)
+
+theorem noApplicationWithoutLeaseEvidence (registration : ApplicantRegistration)
+    (leasesLocally conductsAgriculture hasIdentityCard : Bool) :
+    mayApplyUnderArticle9 registration leasesLocally conductsAgriculture hasIdentityCard
+      false false false = false := by
+  simp [mayApplyUnderArticle9]
+
+example : mayApplyUnderArticle9 .nonLocal true true true false true false = true := rfl
+example : mayApplyUnderArticle9 .localNonAgricultural true true false false true false = false := rfl
+```
+
+</details>
+
+> 第十四条　农民专业合作社盈余分配办法，由其章程规定。
+> 按照成员与本社交易量（额）分配的，返还比例不得低于可分配盈余的百分之六十。理事长及主要管理人员可以按照本社年度经营状况及其贡献情况，由成员大会（成员代表大会）决定其分配额或者适当提高其分配额。
+> 以土地承包经营权为主要出资方式，实行集约化、规模化生产经营的农民专业合作社，以及其他与成员没有产品或者服务交易的农民专业合作社，可以按照成员出资比例分配盈余。
+
+[第 14 条 · 第二款按交易量或交易额分配时的返还比例 · 查看 Lean 形式化](天津市农民专业合作社促进条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款按交易量或交易额分配时的返还比例。以同一单位表示可分配盈余和返还额，用整数乘积比较百分之六十下限。 -/
+def meetsTransactionReturnMinimum (distributable returned : Nat) : Prop :=
+  3 * distributable ≤ 5 * returned
+
+theorem sixtyPercentBoundary (units : Nat) :
+    meetsTransactionReturnMinimum (5 * units) (3 * units) := by
+  unfold meetsTransactionReturnMinimum
+  omega
+
+example : meetsTransactionReturnMinimum 100 60 := by
+  unfold meetsTransactionReturnMinimum
+  decide
+
+example : ¬ meetsTransactionReturnMinimum 100 59 := by
+  unfold meetsTransactionReturnMinimum
+  decide
+```
+
+</details>
+
+### [天津市制定规章设定罚款限额规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc368e0c87)
+
+索引公布日 1996-10-16。
+
+> 第二条　在尚未制定法律、法规的情况下，市人民政府制定规章需要设定罚款的，其罚款限额按照下列规定执行：
+> （一）对非经营活动中违反行政管理秩序的行为设定罚款不得超过1000元；
+> （二）对经营活动中违反行政管理秩序的行为设定罚款，有违法所得的，不得超过30000元；无违法所得的，不得超过10000元。
+
+[第 2 条 · 法律、法规尚未制定时市政府规章罚款上限 · 查看 Lean 形式化](天津市制定规章设定罚款限额规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法律、法规尚未制定时市政府规章罚款上限。非经营行为上限一千元，经营行为无违法所得上限一万元，有违法所得上限三万元。 -/
+def fineCapYuan (commercial hasUnlawfulProceeds : Bool) : Nat :=
+  if commercial then
+    if hasUnlawfulProceeds then 30000 else 10000
+  else 1000
+
+def fineWithinCap (commercial hasUnlawfulProceeds : Bool) (amountYuan : Nat) : Prop :=
+  amountYuan ≤ fineCapYuan commercial hasUnlawfulProceeds
+
+theorem commercialFineWithoutProceedsHasTenThousandCap (amountYuan : Nat) :
+    fineWithinCap true false amountYuan ↔ amountYuan ≤ 10000 := by
+  rfl
+
+example : fineWithinCap true true 30000 := by unfold fineWithinCap fineCapYuan; decide
+example : ¬ fineWithinCap true false 10001 := by unfold fineWithinCap fineCapYuan; decide
+example : ¬ fineWithinCap false true 1001 := by unfold fineWithinCap fineCapYuan; decide
+```
+
+</details>
+
+### [天津市区人民代表大会常务委员会街道工作委员会工作条例](https://flk.npc.gov.cn/detail?id=ff80818182257d3201829023a7455dc5)
+
+索引公布日 2022-07-27，施行日 2022-07-27。
+
+> 第八条　人大街道工委由主任、副主任和委员组成，由区人大常委会任免。人大街道工委主任、副主任不得同时担任国家行政机关、监察机关、审判机关、检察机关的职务。
+> 人大街道工委设主任一人，副主任一人。主任不是区人大代表的，应当依法推荐为区人大代表的人选。
+> 人大街道工委设委员三至五人，由街道辖区内的区人大代表担任。
+
+[第 8 条 · 第二、三款的组成人数 · 查看 Lean 形式化](天津市区人民代表大会常务委员会街道工作委员会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二、三款的组成人数。街道工委设主任、副主任各一人，另设委员三至五人。 -/
+def staffingNumbers (directors deputies members : Nat) : Prop :=
+  directors = 1 ∧ deputies = 1 ∧ 3 ≤ members ∧ members ≤ 5
+
+theorem staffTotalBounds {directors deputies members : Nat}
+    (h : staffingNumbers directors deputies members) :
+    5 ≤ directors + deputies + members ∧ directors + deputies + members ≤ 7 := by
+  rcases h with ⟨hd, hv, hl, hu⟩
+  omega
+
+example : staffingNumbers 1 1 3 := by unfold staffingNumbers; decide
+example : ¬ staffingNumbers 1 1 6 := by unfold staffingNumbers; decide
+```
+
+</details>
+
+> 第十一条　人大街道工委应当定期召开工委会议。工委会议应当有过半数的人大街道工委组成人员出席。
+> 人大街道工委年度工作计划、相关工作报告以及其他重要工作事项，应当经工委会议讨论通过。工委会议讨论通过有关事项，应当经全体组成人员的过半数同意。
+
+[第 11 条 · 会议出席及重要事项表决人数 · 查看 Lean 形式化](天津市区人民代表大会常务委员会街道工作委员会工作条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议出席及重要事项表决人数。会议须有全体组成人员的过半数出席，相关重要事项须获全体组成人员的过半数同意。 -/
+def exceedsHalf (total counted : Nat) : Prop :=
+  counted ≤ total ∧ total < 2 * counted
+
+def meetsDiscussionThresholds (total present votesFor : Nat) : Prop :=
+  exceedsHalf total present ∧ votesFor ≤ present ∧ exceedsHalf total votesFor
+
+theorem sevenMembersThreeVotes :
+    exceedsHalf 7 4 ∧ ¬ meetsDiscussionThresholds 7 4 3 := by
+  unfold meetsDiscussionThresholds exceedsHalf
+  decide
+
+example : meetsDiscussionThresholds 7 4 4 := by
+  unfold meetsDiscussionThresholds exceedsHalf
+  decide
+
+example : ¬ meetsDiscussionThresholds 6 3 3 := by
+  unfold meetsDiscussionThresholds exceedsHalf
+  decide
+```
+
+</details>
+
+### [天津市医院安全秩序管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2521411b7)
+
+索引公布日 2017-01-09，施行日 2017-03-01。
+
+> 第十七条　医院应当在显要位置设置就医流程指导图和导诊标识，提供导诊服务，方便患者就诊。当候诊患者过多、等候时间过长时，医院应当采取措施及时疏导。
+
+[第 17 条 · 末句所列候诊疏导义务 · 查看 Lean 形式化](天津市医院安全秩序管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 末句所列候诊疏导义务。医院在候诊患者过多且等候时间过长时，应当采取措施及时疏导。两个条件的事实判断均作为输入。 -/
+def waitingAreaGuidanceRequired (tooManyWaiting waitTooLong : Bool) : Bool :=
+  tooManyWaiting && waitTooLong
+
+theorem waitingTimeConditionIsNecessary (tooManyWaiting : Bool) :
+    waitingAreaGuidanceRequired tooManyWaiting false = false := by
+  cases tooManyWaiting <;> decide
+
+example : waitingAreaGuidanceRequired true true = true := by decide
+example : waitingAreaGuidanceRequired false true = false := by decide
+example : waitingAreaGuidanceRequired true false = false := by decide
+```
+
+</details>
+
+### [天津市国防教育条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc9d5f0cef)
+
+索引公布日 1991-01-29。
+
+> 第六条　本条例适用于本市行政区域的国家机关、武装力量、社会团体、企业事业单位、居民委员会、村民委员会以及年满六周岁以上的公民。
+
+[第 6 条 · 公民的适用范围 · 查看 Lean 形式化](天津市国防教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公民的适用范围。本市行政区域内年满六周岁的公民处于该条规定的适用范围 -/
+def article6CitizenCovered (inTianjin : Bool) (ageInYears : Nat) : Prop :=
+  inTianjin = true ∧ 6 ≤ ageInYears
+
+theorem fiveYearsOldOutsideScope :
+    ¬ article6CitizenCovered true 5 := by
+  unfold article6CitizenCovered
+  decide
+
+example : article6CitizenCovered true 6 := by
+  unfold article6CitizenCovered
+  decide
+
+example : ¬ article6CitizenCovered false 18 := by
+  unfold article6CitizenCovered
+  decide
+```
+
+</details>
+
+### [天津市城镇企业职工养老保险条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef89a2ae42ea5)
+
+索引公布日 2010-09-25，施行日 2010-09-25。
+
+> 第十二条　用人单位在办理工商登记注册手续之日起三十日内，必须向养老保险基金经办机构办理养老保险登记，并按照规定缴纳基本养老保险费。用人单位终止或者变更与养老保险有关事项时，应当在终止或者变更之日起三十日内，向原受理登记的养老保险基金经办机构办理注销或者变更手续。
+> 用人单位与职工建立或者终止劳动关系时，应当及时向养老保险基金经办机构办理职工增减登记。
+
+[第 12 条 · 第十二条第一款登记时限 · 查看 Lean 形式化](天津市城镇企业职工养老保险条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十二条第一款登记时限。工商登记后办理初始登记，终止或变更有关事项后向原受理机构办理相应手续，均适用三十日界限。 -/
+inductive RegistrationEvent where
+  | initial
+  | termination
+  | change
+
+def registrationComplies (event : RegistrationEvent) (elapsedDays : Nat)
+    (filedWithInsuranceAgency filedWithOriginalAgency : Bool) : Bool :=
+  decide (elapsedDays ≤ 30) && filedWithInsuranceAgency &&
+    (match event with
+     | .initial => true
+     | .termination | .change => filedWithOriginalAgency)
+
+theorem day_thirty_requires_original_agency (event : RegistrationEvent)
+    (h : event ≠ .initial) (atAgency : Bool) :
+    registrationComplies event 30 atAgency false = false := by
+  cases event <;> simp_all [registrationComplies]
+
+example : registrationComplies .initial 30 true false = true := by decide
+example : registrationComplies .change 30 true false = false := by decide
+example : registrationComplies .termination 31 true true = false := by decide
+```
+
+</details>
+
+### [天津市学校安全条例](https://flk.npc.gov.cn/detail?id=ff808081752661b101752add86eb049a)
+
+索引公布日 2020-09-25，施行日 2020-09-25。
+
+> 第十九条　提供学生住宿的学校应当建立健全宿舍管理制度，配备专职人员负责学生宿舍管理，落实值班、巡查责任。提供的宿舍必须符合国家有关规定，并根据男生、女生的不同特点加强对宿舍的安全管理。
+
+[第 19 条 · 学校提供学生住宿时的宿舍管理与住宿条件 · 查看 Lean 形式化](天津市学校安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校提供学生住宿时的宿舍管理与住宿条件。提供住宿的学校须建立健全宿舍管理制度，配备专职管理人员，落实值班和巡查责任，保证宿舍符合国家有关规定，并根据男生、女生的不同特点加强安全管理。 -/
+def dormitoryRequirementsMet (providesHousing hasRules hasDedicatedStaff
+    hasDutyCoverage hasPatrol meetsNationalRules tailoredManagement : Bool) : Bool :=
+  !providesHousing ||
+    (hasRules && hasDedicatedStaff && hasDutyCoverage && hasPatrol &&
+      meetsNationalRules && tailoredManagement)
+
+theorem missingPatrolFails (rules staff duty national tailored : Bool) :
+    dormitoryRequirementsMet true rules staff duty false national tailored = false := by
+  cases rules <;> cases staff <;> cases duty <;> rfl
+
+example : dormitoryRequirementsMet true true true true true true true = true := by decide
+example : dormitoryRequirementsMet true true false true true true true = false := by decide
+example : dormitoryRequirementsMet false false false false false false false = true := by decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国义务教育法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838a2617819)
+
+索引公布日 2012-11-22。
+
+> 第十七条　撤并义务教育学校，区、县人民政府应当制定撤并方案，进行论证、公示后，报市人民政府批准。
+> 撤并义务教育学校，应当符合学校设置规划的基本要求。
+
+[第 17 条 · 区、县人民政府撤并义务教育学校的程序和规划要求 · 查看 Lean 形式化](天津市实施《中华人民共和国义务教育法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区、县人民政府撤并义务教育学校的程序和规划要求。区、县人民政府须制定方案，经论证、公示后报市政府批准，撤并须符合学校设置规划。 -/
+def schoolMergerMeetsRequirements
+    (hasPlan reviewedBeforeSubmission publicizedBeforeSubmission approved conformsToPlanning : Bool) : Bool :=
+  hasPlan && reviewedBeforeSubmission && publicizedBeforeSubmission && approved && conformsToPlanning
+
+theorem schoolMergerRequiresPlanningConformity
+    (hasPlan reviewed publicized approved : Bool) :
+    schoolMergerMeetsRequirements hasPlan reviewed publicized approved false = false := by
+  simp [schoolMergerMeetsRequirements]
+
+example : schoolMergerMeetsRequirements true true true true true = true := by decide
+example : schoolMergerMeetsRequirements true true false true true = false := by decide
+```
+
+</details>
+
+> 第四十四条　市人民政府应当按照国家有关规定制定本市学校学生人均公用经费标准并逐步提高。
+> 特殊教育学校（班）学生人均公用经费标准应当高于普通学校学生人均公用经费标准。
+
+[第 44 条 · 特殊教育学校或班与普通学校的学生人均公用经费标准比较 · 查看 Lean 形式化](天津市实施《中华人民共和国义务教育法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特殊教育学校或班与普通学校的学生人均公用经费标准比较。特殊教育学校或班的学生人均公用经费标准必须高于普通学校的标准。 -/
+def specialEducationFundingMeetsRequirement (special ordinary : Nat) : Bool :=
+  decide (ordinary < special)
+
+theorem equalFundingStandardsFail (standard : Nat) :
+    specialEducationFundingMeetsRequirement standard standard = false := by
+  simp [specialEducationFundingMeetsRequirement]
+
+example : specialEducationFundingMeetsRequirement 1001 1000 = true := by decide
+example : specialEducationFundingMeetsRequirement 1000 1000 = false := by decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国人民防空法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff4227664a9)
+
+索引公布日 2018-12-14，施行日 2018-12-14。
+
+> 第七条　市和区人民政府应当把人民防空经费列入本级财政预算，并根据人民防空建设需要和国民经济发展水平增长，进行相应调整。
+> 依法承担人民防空任务的组织，应当按照国家和本市的有关规定负担相应的人民防空费用。
+> 人民防空主管部门对人民防空经费，必须专款专用，并接受财政和审计部门的监督。
+
+[第 7 条 · 第七条第三款经费使用和监督 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第七条第三款经费使用和监督。人民防空主管部门应将人民防空经费专款专用，并接受财政部门和审计部门监督。 -/
+def meetsFundControls
+    (dedicatedUse fiscalOversight auditOversight : Bool) : Bool :=
+  dedicatedUse && fiscalOversight && auditOversight
+
+theorem missingAuditOversightFails (dedicatedUse fiscalOversight : Bool) :
+    meetsFundControls dedicatedUse fiscalOversight false = false := by
+  simp [meetsFundControls]
+
+example : meetsFundControls true true true = true := by decide
+example : meetsFundControls true true false = false := by decide
+example : meetsFundControls false true true = false := by decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198a7ef76cc001d)
+
+索引公布日 2025-07-30，施行日 2025-07-30。
+
+> 第三十条　市、区和乡、民族乡、镇的人民代表大会五分之一以上的代表，有权提议临时召集本级人民代表大会会议。
+
+[第 30 条 · 代表提议临时召集本级会议的比例门槛 · 查看 Lean 形式化](天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表提议临时召集本级会议的比例门槛。各级人大代表达到本级代表总数五分之一即满足联名人数要求 -/
+def canProposeSpecialSession (total sponsors : Nat) : Prop :=
+  total ≤ 5 * sponsors
+
+theorem exactFifthQualifies (sponsors : Nat) :
+    canProposeSpecialSession (5 * sponsors) sponsors := Nat.le_refl _
+
+example : canProposeSpecialSession 101 21 := by unfold canProposeSpecialSession; decide
+example : ¬ canProposeSpecialSession 101 20 := by unfold canProposeSpecialSession; decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国农业技术推广法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283cf2f37c6a)
+
+索引公布日 2016-12-15。
+
+> 第十四条　各级国家农业技术推广机构的岗位设置应当以专业技术岗位为主。市国家农业技术推广机构的专业技术岗位不得低于机构岗位总量的百分之八十，区国家农业技术推广机构的专业技术岗位不得低于机构岗位总量的百分之八十五，乡镇国家农业技术推广机构的岗位应当全部为专业技术岗位。
+> 各级国家农业技术推广机构应当根据农业生产实际需要配备相关专业人员，并保持各专业人员的合理比例。
+
+[第 14 条 · 国家农业技术推广机构专业技术岗位比例 · 查看 Lean 形式化](天津市实施《中华人民共和国农业技术推广法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家农业技术推广机构专业技术岗位比例。市级不少于八成，区级不少于百分之八十五，乡镇全部为专业技术岗位。 -/
+inductive ExtensionLevel where
+  | municipal
+  | district
+  | township
+
+def professionalPositionThreshold (level : ExtensionLevel) (professional total : Nat) : Prop :=
+  match level with
+  | .municipal => 80 * total ≤ 100 * professional
+  | .district => 85 * total ≤ 100 * professional
+  | .township => professional = total
+
+theorem districtThresholdImpliesMunicipalThreshold (professional total : Nat)
+    (district : professionalPositionThreshold .district professional total) :
+    professionalPositionThreshold .municipal professional total := by
+  unfold professionalPositionThreshold at district ⊢
+  omega
+
+example : professionalPositionThreshold .district 17 20 := by
+  unfold professionalPositionThreshold
+  decide
+
+example : ¬ professionalPositionThreshold .district 16 20 := by
+  unfold professionalPositionThreshold
+  decide
+
+example : ¬ professionalPositionThreshold .township 19 20 := by
+  unfold professionalPositionThreshold
+  decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国城市居民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba4852d46451)
+
+索引公布日 2019-05-30，施行日 2019-05-30。
+
+> 第十条　居民委员会由主任、副主任和委员共五至九人组成。
+> 多民族居住地区的居民委员会中，应当有人数较少的民族的成员。
+
+[第 10 条 · 居民委员会人数和多民族地区代表要求 · 查看 Lean 形式化](天津市实施《中华人民共和国城市居民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居民委员会人数和多民族地区代表要求。主任、副主任和委员共五至九人，多民族居住地区还须有人数较少的民族的成员 -/
+def committeeCompositionCompliant
+    (members : Nat) (multiethnicArea hasLessNumerousEthnicMember : Bool) : Bool :=
+  decide (5 ≤ members ∧ members ≤ 9) &&
+    (!multiethnicArea || hasLessNumerousEthnicMember)
+
+theorem minorityMembershipRequiredInMultiethnicArea (members : Nat) :
+    committeeCompositionCompliant members true false = false := by
+  simp [committeeCompositionCompliant]
+
+example : committeeCompositionCompliant 5 true true = true := by decide
+example : committeeCompositionCompliant 9 true false = false := by decide
+example : committeeCompositionCompliant 10 false false = false := by decide
+```
+
+</details>
+
+> 第十四条　居民委员会组成人员的候选人，可以由居民委员会换届选举工作领导小组推荐，也可以由选民十人以上、户代表五人以上或者居民小组代表三人以上联合提名。对所提候选人应反复酝酿协商，根据较多数选民的意愿，确定正式候选人。正式候选人名单应当在选举日前张榜公布。
+
+[第 14 条 · 候选人的推荐与联合提名 · 查看 Lean 形式化](天津市实施《中华人民共和国城市居民委员会组织法》办法.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 候选人的推荐与联合提名。换届选举工作领导小组推荐，或者由十名选民、五名户代表、三名居民小组代表中任一种达到最低人数联合提名 -/
+def candidateProposed (leadershipRecommendation : Bool)
+    (voters householdDelegates groupDelegates : Nat) : Bool :=
+  leadershipRecommendation ||
+    decide (10 ≤ voters ∨ 5 ≤ householdDelegates ∨ 3 ≤ groupDelegates)
+
+theorem subthresholdCountsRequireLeadershipRecommendation
+    (voters householdDelegates groupDelegates : Nat)
+    (voterCount : voters < 10) (householdCount : householdDelegates < 5)
+    (groupCount : groupDelegates < 3) :
+    candidateProposed false voters householdDelegates groupDelegates = false := by
+  simp [candidateProposed, Nat.not_le.mpr voterCount, Nat.not_le.mpr householdCount,
+    Nat.not_le.mpr groupCount]
+
+example : candidateProposed false 0 0 3 = true := by decide
+example : candidateProposed false 9 4 2 = false := by decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国归侨侨眷权益保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e82327dff)
+
+索引公布日 2012-09-11。
+
+> 第四条　归侨身份由市人民政府负责侨务工作的机构根据本人申请审核认定；侨眷身份由其常住户口所在地的区、县人民政府负责侨务工作的机构根据本人申请审核认定。
+> 同华侨、归侨有五年以上扶养关系的其他亲属，在申请确认侨眷身份时，应当提供由公证机构出具的具有五年以上扶养关系且仍保持扶养关系的证明。
+
+[第 4 条 · 以扶养关系为依据申请确认侨眷身份的其他亲属 · 查看 Lean 形式化](天津市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 以扶养关系为依据申请确认侨眷身份的其他亲属。核验公证机构出具、五年以上和仍保持扶养关系三项证明条件。 -/
+def supportProofSufficient (years : Nat) (issuedByNotary ongoing : Bool) : Bool :=
+  decide (5 ≤ years) && issuedByNotary && ongoing
+
+theorem fiveYearsMeetsDurationThreshold (issuedByNotary ongoing : Bool) :
+    supportProofSufficient 5 issuedByNotary ongoing = (issuedByNotary && ongoing) := by
+  rfl
+
+example : supportProofSufficient 5 true true = true := by decide
+example : supportProofSufficient 4 true true = false := by decide
+example : supportProofSufficient 8 true false = false := by decide
+```
+
+</details>
+
+> 第十一条　归侨、侨眷境外亲友向本市捐赠财产的，市和区、县人民政府负责侨务工作的机构应捐赠人的请求协助办理有关入境手续，为捐赠人实施捐赠项目提供帮助，并依法对捐赠财产的使用与管理进行监督。
+> 受赠人应当依法使用和管理受赠财产，并按照本市有关规定将受赠财产的使用和管理措施，报送市或者区、县人民政府负责侨务工作的机构备案。
+> 改变捐赠财产用途的，受赠人应当征得捐赠人同意。
+
+[第 11 条 · 归侨、侨眷境外亲友向本市捐赠财产的用途变更 · 查看 Lean 形式化](天津市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 归侨、侨眷境外亲友向本市捐赠财产的用途变更。本条所涉财产发生用途变更时，受赠人应征得捐赠人同意。 -/
+def donationUseChangeComplies (coveredDonation changesUse donorConsents : Bool) : Bool :=
+  !(coveredDonation && changesUse) || donorConsents
+
+theorem missingConsentForCoveredChange (changesUse : Bool) :
+    donationUseChangeComplies true changesUse false = !changesUse := by
+  cases changesUse <;> rfl
+
+example : donationUseChangeComplies true true true = true := by decide
+example : donationUseChangeComplies true true false = false := by decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国村民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba96f55868ac)
+
+索引公布日 2019-05-30，施行日 2019-05-30。
+
+> 第十五条　村民代表会议有三分之二以上组成人员参加方可举行，所作决定应当经到会人员的过半数同意。
+>   村民代表会议决定的事项，应当及时向村民公布。
+
+[第 15 条 · 第一款村民代表会议 · 查看 Lean 形式化](天津市实施《中华人民共和国村民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款村民代表会议。参会组成人数至少达到全体组成人数的三分之二且同意票超过到会人数的一半时，满足会议举行及决定的两个比例门槛 -/
+def representativeDecisionThresholds (members present votesFor : Nat) : Prop :=
+  2 * members ≤ 3 * present ∧ present < 2 * votesFor
+
+theorem decisionFailsWithoutQuorum (members present votesFor : Nat)
+    (belowQuorum : 3 * present < 2 * members) :
+    ¬ representativeDecisionThresholds members present votesFor := by
+  intro thresholds
+  exact (Nat.not_le_of_gt belowQuorum) thresholds.1
+
+example : representativeDecisionThresholds 30 20 11 := by
+  unfold representativeDecisionThresholds
+  decide
+
+example : ¬ representativeDecisionThresholds 30 20 10 := by
+  unfold representativeDecisionThresholds
+  decide
+```
+
+</details>
+
+### [天津市实施《中华人民共和国老年人权益保障法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cd22a70d59)
+
+索引公布日 1998-11-24。
+
+> 第十五条　各级人民政府根据条件，可以在参观、游览、乘坐公共交通工具等方面，对老年人给予优待和照顾。
+> 七十周岁以上的老年人，凭本人的《居民身份证》，游览公园免收门票费（不包括园内门票）；观看日场电影享受半费优待。
+
+[第 15 条 · 第二款游园门票与日场电影优待 · 查看 Lean 形式化](天津市实施《中华人民共和国老年人权益保障法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款游园门票与日场电影优待。年满七十周岁且凭本人居民身份证时，公园入园门票免收，日场电影半费，园内门票不在免收范围 -/
+inductive Activity where
+  | parkAdmission | internalParkTicket | daytimeFilm
+  deriving DecidableEq
+
+inductive TicketBenefit where
+  | freeAdmission | halfPrice | noBenefit
+  deriving DecidableEq
+
+def ticketBenefit (age : Nat) (ownResidentId : Bool) (activity : Activity) : TicketBenefit :=
+  if decide (70 ≤ age) && ownResidentId then
+    match activity with
+    | .parkAdmission => .freeAdmission
+    | .daytimeFilm => .halfPrice
+    | .internalParkTicket => .noBenefit
+  else .noBenefit
+
+theorem internalParkTicketExcluded (age : Nat) (ownResidentId : Bool) :
+    ticketBenefit age ownResidentId .internalParkTicket = .noBenefit := by
+  unfold ticketBenefit
+  split <;> rfl
+
+example : ticketBenefit 70 true .parkAdmission = .freeAdmission := by decide
+example : ticketBenefit 70 true .daytimeFilm = .halfPrice := by decide
+example : ticketBenefit 69 true .parkAdmission = .noBenefit := by decide
+example : ticketBenefit 71 false .daytimeFilm = .noBenefit := by decide
+```
+
+</details>
+
+### [天津市实施宪法宣誓制度办法](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01630078beff3cc9)
+
+索引公布日 2018-03-29，施行日 2018-03-29。
+
+> 第九条　宣誓仪式根据情况，可以采取单独宣誓或者集体宣誓的形式。单独宣誓时，宣誓人应当左手抚按《中华人民共和国宪法》，右手举拳，诵读誓词。集体宣誓时，由一人领誓，领誓人左手抚按《中华人民共和国宪法》，右手举拳，领诵誓词；其他宣誓人整齐排列，右手举拳，跟诵誓词。
+> 宣誓场所应当庄重、严肃，悬挂中华人民共和国国旗或者国徽。
+> 举行宣誓仪式，在场人员应当肃立，举止庄重，奏唱中华人民共和国国歌。
+> 负责组织宣誓仪式的机关，可以根据本办法并结合实际情况，对具体事项作出规定。
+
+[第 9 条 · 第一款集体宣誓 · 查看 Lean 形式化](天津市实施宪法宣誓制度办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款集体宣誓。集体宣誓须由一人领誓，领誓人与其他宣誓人分别依规定完成动作和诵读 -/
+def collectiveOathCheck (leaders : Nat)
+    (leaderLeftOnConstitution leaderRightFist leaderRecites
+      othersInOrder othersRightFist othersRepeat : Bool) : Bool :=
+  (leaders == 1) && leaderLeftOnConstitution && leaderRightFist && leaderRecites &&
+    othersInOrder && othersRightFist && othersRepeat
+
+theorem twoLeadersFail :
+    collectiveOathCheck 2 true true true true true true = false := by decide
+
+example : collectiveOathCheck 1 true true true true true true = true := by decide
+example : collectiveOathCheck 1 true true true true true false = false := by decide
+```
+
+</details>
+
+### [天津市家庭医生签约服务若干规定](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585a095061538)
+
+索引公布日 2022-12-01，施行日 2023-01-01。
+
+> 第七条　家庭医生团队应当由家庭医生、护理人员和公共卫生人员组成，并可以根据居民健康需求和签约服务内容，选配具备相应资质的其他人员作为成员。
+> 家庭医生团队原则上由家庭医生担任团队负责人。
+
+[第 7 条 · 第一款家庭医生团队的人员组成 · 查看 Lean 形式化](天津市家庭医生签约服务若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款家庭医生团队的人员组成。团队应当配备家庭医生、护理人员和公共卫生人员。选配的其他人员须具有相应资质。 -/
+def teamCompositionSatisfied (hasDoctor hasNurse hasPublicHealth selectedExtras extrasQualified : Prop) : Prop :=
+  hasDoctor ∧ hasNurse ∧ hasPublicHealth ∧ (selectedExtras → extrasQualified)
+
+theorem optionalStaffCannotReplacePublicHealthStaff
+    {hasDoctor hasNurse hasPublicHealth selectedExtras extrasQualified : Prop}
+    (noPublicHealth : ¬ hasPublicHealth) :
+    ¬ teamCompositionSatisfied hasDoctor hasNurse hasPublicHealth selectedExtras extrasQualified := by
+  intro satisfied
+  exact noPublicHealth satisfied.2.2.1
+
+example : teamCompositionSatisfied True True True False False :=
+  ⟨trivial, trivial, trivial, False.elim⟩
+
+example : ¬ teamCompositionSatisfied True True True True False := by
+  intro satisfied
+  exact satisfied.2.2.2 trivial
+```
+
+</details>
+
+### [天津市少数民族权益保障规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78e4f1688)
+
+索引公布日 2013-11-07。
+
+> 第十条　少数民族人口占全村总人口百分之三十以上的村，经村民会议讨论通过，并经所在乡、镇人民政府同意后，报区、县人民政府认定为民族村，并报市民族事务工作部门备案。
+
+[第 10 条 · 民族村报请区县政府认定的前置条件 · 查看 Lean 形式化](天津市少数民族权益保障规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民族村报请区县政府认定的前置条件。按人口比例、村民会议通过及所在乡镇政府同意判断报请认定的前置条件。 -/
+def canSubmitEthnicVillageRecognition (minorityPopulation totalPopulation : Nat)
+    (assemblyApproved townshipAgreed : Bool) : Prop :=
+  0 < totalPopulation ∧ minorityPopulation ≤ totalPopulation ∧
+    30 * totalPopulation ≤ 100 * minorityPopulation ∧
+    assemblyApproved = true ∧ townshipAgreed = true
+
+theorem village_submission_requires_township_consent (minorityPopulation totalPopulation : Nat)
+    (assemblyApproved : Bool) :
+    ¬ canSubmitEthnicVillageRecognition minorityPopulation totalPopulation assemblyApproved false := by
+  intro eligible
+  have consent : false = true := eligible.2.2.2.2
+  contradiction
+
+example : canSubmitEthnicVillageRecognition 30 100 true true := by
+  unfold canSubmitEthnicVillageRecognition
+  decide
+
+example : ¬ canSubmitEthnicVillageRecognition 29 100 true true := by
+  unfold canSubmitEthnicVillageRecognition
+  decide
+```
+
+</details>
+
+### [天津市市场主体登记管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e6c10eaea0429)
+
+索引公布日 2022-01-07，施行日 2022-03-01。
+
+> 第九条　市场主体只能登记一个住所或者主要经营场所。
+> 本市市场主体在住所或者主要经营场所外有多个符合规定的实际经营场所，可以自主选择在登记地或者其他实际经营场所所在地的市场监督管理部门申报多址信息，免于设立分支机构。国家和本市另有规定的除外。
+
+[第 9 条 · 多址信息申报的分支机构豁免 · 查看 Lean 形式化](天津市市场主体登记管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 多址信息申报的分支机构豁免。本市市场主体在登记的住所或主要经营场所之外有两个以上符合规定的实际经营场所时，可选择登记地或其他实际经营场所所在地申报，国家或本市另有规定的情形除外。 -/
+inductive MultiSiteFilingOffice where
+  | registrationPlace
+  | otherOperatingPlace
+  | elsewhere
+  deriving DecidableEq
+
+def canFileWithoutSettingUpBranches (localEntity specialProvision : Bool)
+    (qualifyingAdditionalSites : Nat) (office : MultiSiteFilingOffice) : Prop :=
+  localEntity = true ∧ 2 ≤ qualifyingAdditionalSites ∧
+    (office = .registrationPlace ∨ office = .otherOperatingPlace) ∧ specialProvision = false
+
+theorem specialProvisionPrecludesBranchExemption (localEntity : Bool)
+    (sites : Nat) (office : MultiSiteFilingOffice) :
+    ¬ canFileWithoutSettingUpBranches localEntity true sites office := by
+  simp [canFileWithoutSettingUpBranches]
+
+example : canFileWithoutSettingUpBranches true false 2 .otherOperatingPlace := by
+  unfold canFileWithoutSettingUpBranches
+  decide
+example : ¬ canFileWithoutSettingUpBranches true false 1 .registrationPlace := by
+  unfold canFileWithoutSettingUpBranches
+  decide
+example : ¬ canFileWithoutSettingUpBranches true false 3 .elsewhere := by
+  unfold canFileWithoutSettingUpBranches
+  decide
+```
+
+</details>
+
+### [天津市平安建设条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019e874243ee4e44)
+
+索引公布日 2026-05-22，施行日 2026-05-22。
+
+> 第二十条　鼓励公民积极参与平安建设，对平安建设工作提出意见和建议。
+> 各级人民政府、有关部门应当拓宽公民参与平安建设工作的渠道，搭建多种形式的参与平台，健全服务诉求处理机制，对于公民反映的诉求和意见建议，应当及时受理并反馈。
+
+[第 20 条 · 第二款公民诉求和意见建议的办理 · 查看 Lean 形式化](天津市平安建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款公民诉求和意见建议的办理。对公民反映的诉求或意见建议，相关政府或部门应当及时受理并反馈 -/
+inductive CitizenSubmission where
+  | request | suggestion | other
+  deriving DecidableEq
+
+def article20HandlingCompliant (fromCitizen : Bool) (submission : CitizenSubmission)
+    (timelyAcceptance timelyFeedback : Bool) : Prop :=
+  (fromCitizen = true ∧ (submission = .request ∨ submission = .suggestion)) →
+    timelyAcceptance = true ∧ timelyFeedback = true
+
+theorem citizenSuggestionRequiresFeedbackInAdditionToAcceptance :
+    ¬ article20HandlingCompliant true .suggestion true false := by
+  intro handling
+  have feedback := (handling ⟨rfl, Or.inr rfl⟩).2
+  cases feedback
+
+example : article20HandlingCompliant true .request true true := by
+  unfold article20HandlingCompliant
+  decide
+
+example : ¬ article20HandlingCompliant true .request false true := by
+  unfold article20HandlingCompliant
+  decide
+
+example : article20HandlingCompliant false .request false false := by
+  unfold article20HandlingCompliant
+  decide
+```
+
+</details>
+
+### [天津市志愿服务条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f333372a4)
+
+索引公布日 2017-11-28，施行日 2017-12-01。
+
+> 第九条　鼓励和支持志愿者依法开展志愿服务活动。
+> 志愿者应当具有相应的民事行为能力。限制民事行为能力的志愿者，经其监护人同意，可以参加符合其年龄、智力、身心状况的志愿服务活动。
+
+[第 9 条 · 第二款限制民事行为能力的志愿者 · 查看 Lean 形式化](天津市志愿服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款限制民事行为能力的志愿者。参加该项活动须获监护人同意，并符合其年龄、智力和身心状况。 -/
+def mayParticipateWithLimitedCapacity
+    (guardianConsent suitableAge suitableIntellect suitableWellbeing : Bool) : Bool :=
+  guardianConsent && suitableAge && suitableIntellect && suitableWellbeing
+
+theorem guardianConsentRequired (suitableAge suitableIntellect suitableWellbeing : Bool) :
+    mayParticipateWithLimitedCapacity false suitableAge suitableIntellect suitableWellbeing =
+      false := rfl
+
+example : mayParticipateWithLimitedCapacity true true true true = true := rfl
+example : mayParticipateWithLimitedCapacity true true false true = false := rfl
+```
+
+</details>
+
+> 第十三条　志愿服务组织可以采取社会团体、社会服务机构、基金会等组织形式，依法向市或者区登记审批部门登记，并接受民政部门监督管理。
+> 不具备独立登记条件的，可以向依法登记的志愿服务组织申请成为其团体会员或者分支机构，也可以向所在地乡镇人民政府、街道办事处备案成为社区的志愿服务组织。
+
+[第 13 条 · 第二款不具备独立登记条件的组织 · 查看 Lean 形式化](天津市志愿服务条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款不具备独立登记条件的组织。可向依法登记的志愿服务组织申请团体会员或分支机构，也可向所在地乡镇政府或街道办事处备案。 -/
+inductive OrganizationRoute where
+  | groupMembership (hostRegistered : Bool)
+  | branch (hostRegistered : Bool)
+  | communityFiling (localTownshipOrSubdistrict : Bool)
+
+def routeAvailableWithoutIndependentRegistration (route : OrganizationRoute) : Bool :=
+  match route with
+  | .groupMembership hostRegistered | .branch hostRegistered => hostRegistered
+  | .communityFiling localTownshipOrSubdistrict => localTownshipOrSubdistrict
+
+theorem unregisteredHostCannotAcceptBranch :
+    routeAvailableWithoutIndependentRegistration (.branch false) = false := rfl
+
+example : routeAvailableWithoutIndependentRegistration (.groupMembership true) = true := rfl
+example : routeAvailableWithoutIndependentRegistration (.communityFiling true) = true := rfl
+example : routeAvailableWithoutIndependentRegistration (.communityFiling false) = false := rfl
+```
+
+</details>
+
+### [天津市推进京津冀社会保障卡一卡通规定](https://flk.npc.gov.cn/detail?id=ff80818192289516019275bcdec9700a)
+
+索引公布日 2024-09-27，施行日 2024-09-27。
+
+> 第八条　本市与北京市、河北省共同编制京津冀一卡通应用项目清单并实行动态调整，及时向社会公布。
+> 应用项目清单应当包括应用事项、业务场景说明、应用场所、用卡形式等内容。
+
+[第 8 条 · 应用项目清单列明的四类内容 · 查看 Lean 形式化](天津市推进京津冀社会保障卡一卡通规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应用项目清单列明的四类内容。应用项目清单列明应用事项、业务场景说明、应用场所及用卡形式。 -/
+def hasRequiredListContents (applicationItem scenarioDescription venue cardForm : Bool) : Bool :=
+  applicationItem && scenarioDescription && venue && cardForm
+
+theorem missingCardFormFailsListRequirements :
+    hasRequiredListContents true true true false = false := by
+  decide
+
+example : hasRequiredListContents true true true true = true := by decide
+example : hasRequiredListContents true false true true = false := by decide
+```
+
+</details>
+
+> 第十三条　京津冀社会保障卡持卡人可以凭社会保障卡，在纳入应用项目清单的图书馆、博物馆、旅游景区、公园等文化和旅游场所入馆借阅、入馆参观、入园游览。
+
+[第 13 条 · 凭卡进入列入清单的文化、旅游场所办理所述活动 · 查看 Lean 形式化](天津市推进京津冀社会保障卡一卡通规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 凭卡进入列入清单的文化、旅游场所办理所述活动。京津冀社会保障卡持卡人可以凭卡在列入清单的文化和旅游场所入馆借阅、参观或者入园游览。 -/
+def meetsCulturalCardAccessConditions (regionalCardPresented venueListed : Bool) : Bool :=
+  regionalCardPresented && venueListed
+
+theorem unlistedVenueFailsCardAccessConditions (regionalCardPresented : Bool) :
+    meetsCulturalCardAccessConditions regionalCardPresented false = false := by
+  cases regionalCardPresented <;> decide
+
+example : meetsCulturalCardAccessConditions true true = true := by decide
+example : meetsCulturalCardAccessConditions false true = false := by decide
+```
+
+</details>
+
+### [天津市推进北方国际航运枢纽建设条例](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a32be6f24a5)
+
+索引公布日 2021-07-30，施行日 2021-09-01。
+
+> 第二十四条　港口经营人应当优先采用清洁化生产方式，优化用能结构，推动电能、风能、氢能等清洁能源应用，完善生产作业流程，提高大宗散货作业清洁化水平。
+> 新建、改建、扩建码头工程应当同步设计、建设岸基供电设施，已建码头按照规定逐步实施岸基供电设施改造。油气化工码头除外。
+> 本市采取措施推动靠港船舶按照规定使用岸电，提升船舶靠港岸电使用率。
+
+[第 24 条 · 第二款的岸基供电设施 · 查看 Lean 形式化](天津市推进北方国际航运枢纽建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的岸基供电设施。普通码头的新建、改建及扩建工程须同步设计、建设岸基供电设施，已建码头按规定逐步改造；油气化工码头除外。 -/
+inductive TerminalProject where
+  | newBuild
+  | reconstruction
+  | expansion
+  | existing
+
+inductive ShorePowerRequirement where
+  | concurrentDesignAndConstruction
+  | gradualRetrofit
+  deriving DecidableEq
+
+def shorePowerRequirement (oilGasChemical : Bool) (project : TerminalProject) :
+    Option ShorePowerRequirement :=
+  match oilGasChemical, project with
+  | true, _ => none
+  | false, .existing => some .gradualRetrofit
+  | false, _ => some .concurrentDesignAndConstruction
+
+theorem specialTerminalExcepted (project : TerminalProject) :
+    shorePowerRequirement true project = none := by
+  cases project <;> rfl
+
+example : shorePowerRequirement false .expansion = some .concurrentDesignAndConstruction := by
+  decide
+example : shorePowerRequirement false .existing ≠ some .concurrentDesignAndConstruction := by
+  decide
+```
+
+</details>
 
 ### [天津市文明行为促进条例](https://www.tjftz.gov.cn/contents/7221/383822.html)
 
@@ -72,245 +2157,796 @@ example : funeralFine 99999 200000 ∧ funeralFine 100000 200000 ∧
 
 </details>
 
+### [天津市旅游促进条例](https://flk.npc.gov.cn/detail?id=ff80818182257d32018290930ba55edf)
+
+索引公布日 2022-07-27，施行日 2022-09-01。
+
+> 第四十二条　本市实行景区、宾馆饭店、旅行社、旅游民宿质量标准等级评定制度，对提出评定申请的经营者，按照有关规定予以评定并公布。
+> 取得质量标准等级的景区、宾馆饭店、旅行社、旅游民宿，其提供的设施和服务不得低于相应标准；未取得质量标准等级的，不得使用相关质量等级的称谓和标识。
+> 对已取得质量标准等级的单位，应当定期复核并公布。
+
+[第 42 条 · 第二款所列四类经营者的设施服务标准及等级称谓、标识 · 查看 Lean 形式化](天津市旅游促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款所列四类经营者的设施服务标准及等级称谓、标识。已取得等级的经营者所提供的设施与服务均须达到相应标准；未取得等级的经营者不得使用相关等级称谓或标识。 -/
+def compliesWithRatingRule
+    (hasRating facilitiesMeetStandard serviceMeetsStandard usesTitle usesMark : Bool) : Bool :=
+  if hasRating then
+    facilitiesMeetStandard && serviceMeetsStandard
+  else
+    !usesTitle && !usesMark
+
+theorem substandardServiceFailsRatingRule (usesTitle usesMark : Bool) :
+    compliesWithRatingRule true true false usesTitle usesMark = false := by
+  rfl
+
+example : compliesWithRatingRule true true true true true = true := by decide
+example : compliesWithRatingRule false false false false false = true := by decide
+example : compliesWithRatingRule false true true false true = false := by decide
+```
+
+</details>
+
+### [天津市档案条例](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a7d4a1820628)
+
+索引公布日 2025-07-30，施行日 2025-09-01。
+
+> 第三十三条　经开放审核到期不宜开放的档案，由国家档案馆报同级档案主管部门同意，可以延期向社会开放。
+> 延期向社会开放档案的具体标准和范围，由国家档案馆结合职责权限和馆藏档案实际，会同档案形成单位或者移交单位依法依规确定。
+
+[第 33 条 · 国家档案馆延期开放的条件 · 查看 Lean 形式化](天津市档案条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家档案馆延期开放的条件。国家档案馆经开放审核认定档案到期不宜开放并报经同级档案主管部门同意后，可以延期开放 -/
+def article33MayDefer (unsuitableOnReview approvedByPeerAuthority : Bool) : Bool :=
+  unsuitableOnReview && approvedByPeerAuthority
+
+theorem reviewWithoutConsentInsufficient (unsuitableOnReview : Bool) :
+    article33MayDefer unsuitableOnReview false = false := by
+  cases unsuitableOnReview <;> rfl
+
+example : article33MayDefer true true = true := rfl
+example : article33MayDefer false true = false := rfl
+example : article33MayDefer true false = false := rfl
+```
+
+</details>
+
+### [天津市残疾人保障条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cabda10b2f)
+
+索引公布日 2012-02-22，施行日 2012-05-01。
+
+> 第二十七条　本市行政区域内的机关、团体、企业事业单位和民办非企业单位应当按不低于本单位在职职工总数百分之一点五的比例安排残疾人就业。
+> 安排残疾人就业达不到规定比例的，应当说明情况、做出安置计划，并依法缴纳残疾人就业保障金。
+> 残疾人就业保障金的征收、管理、使用和监督，按照国家和本市有关规定执行。
+
+[第 27 条 · 第二十七条前两款就业比例与未达标义务 · 查看 Lean 形式化](天津市残疾人保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十七条前两款就业比例与未达标义务。对条文所列本市单位，以整数交叉相乘检验百分之一点五的最低比例。未达标须说明情况、作出安置计划并依法缴纳保障金。 -/
+def meetsEmploymentShare (total employedWithDisabilities : Nat) : Prop :=
+  3 * total ≤ 200 * employedWithDisabilities
+
+def owesShortfallActions (total employedWithDisabilities : Nat) : Prop :=
+  ¬ meetsEmploymentShare total employedWithDisabilities
+
+theorem two_hundred_staff_requires_three (employedWithDisabilities : Nat) :
+    owesShortfallActions 200 employedWithDisabilities ↔ employedWithDisabilities < 3 := by
+  unfold owesShortfallActions meetsEmploymentShare
+  omega
+
+example : meetsEmploymentShare 200 3 := by unfold meetsEmploymentShare; decide
+example : owesShortfallActions 200 2 := by unfold owesShortfallActions meetsEmploymentShare; decide
+```
+
+</details>
+
+> 第三十二条　公园、展览馆、博物馆、文化馆、纪念馆、图书馆、体育馆等公共文化体育设施和旅游景点，应当对残疾人免费开放。
+> 城乡公共体育健身场所应当配置适合残疾人身心特点的健身康复器材。
+> 残疾人持有效证件免费乘坐市内公共汽车、地铁等公共交通工具。
+
+[第 32 条 · 第三十二条第三款市内公共交通 · 查看 Lean 形式化](天津市残疾人保障条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十二条第三款市内公共交通。残疾人持有效证件免费乘坐市内公共交通工具。 -/
+def qualifiesForFreeCityTransit (hasDisability hasValidDocument isCityPublicTransit : Bool) : Bool :=
+  hasDisability && hasValidDocument && isCityPublicTransit
+
+theorem free_ride_requires_valid_document (hasDisability hasValidDocument : Bool)
+    (h : qualifiesForFreeCityTransit hasDisability hasValidDocument true = true) :
+    hasValidDocument = true := by
+  simp [qualifiesForFreeCityTransit] at h
+  exact h.2
+
+example : qualifiesForFreeCityTransit true true true = true := by decide
+example : qualifiesForFreeCityTransit true false true = false := by decide
+```
+
+</details>
+
+### [天津市法治宣传教育条例](https://flk.npc.gov.cn/detail?id=ff8081818996dba40189aaccee435966)
+
+索引公布日 2023-07-27，施行日 2023-09-01。
+
+> 第九条　市和区法治宣传教育主管部门应当会同有关部门拟订本行政区域的法治宣传教育规划，按照有关规定报请批准后组织实施，并向社会公开。
+> 拟订法治宣传教育规划应当深入开展调查研究，通过多种途径和方式广泛听取各方面的意见和建议，明确法治宣传教育的重点对象和主要内容，提升法治宣传教育规划的科学化、法治化、规范化水平。
+> 法治宣传教育主管部门应当会同有关部门按照法治宣传教育规划制定年度法治宣传教育计划，并组织实施。
+
+[第 9 条 · 市和区法治宣传教育主管部门组织实施和公开规划的程序 · 查看 Lean 形式化](天津市法治宣传教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市和区法治宣传教育主管部门组织实施和公开规划的程序。本模型检验主管部门与有关部门共同拟订规划，开展调查研究并广泛听取意见和建议，经报请批准后组织实施并向社会公开的要求。 -/
+def planningProcedureMet (jointDraft researched broadConsultation : Bool)
+    (approvalStep implementationStep : Nat) (madePublic : Bool) : Bool :=
+  jointDraft && researched && broadConsultation &&
+    decide (approvalStep < implementationStep) && madePublic
+
+theorem approvalMustPrecedeImplementation (approvalStep implementationStep : Nat)
+    (h : implementationStep ≤ approvalStep) :
+    planningProcedureMet true true true approvalStep implementationStep true = false := by
+  simp [planningProcedureMet, Nat.not_lt.mpr h]
+
+example : planningProcedureMet true true true 1 2 true = true := by decide
+example : planningProcedureMet true true true 2 2 true = false := by decide
+example : planningProcedureMet true true false 1 2 true = false := by decide
+```
+
+</details>
+
+### [天津市测绘条例](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7ceda650e27)
+
+索引公布日 2025-07-30，施行日 2025-09-01。
+
+> 第三十二条　向社会公开主要表现地在本市行政区域范围内的地图，应当报送市规划资源部门审核。景区图、街区图、地铁线路图等内容简单的地图除外。
+
+[第 32 条 · 须报市规划资源部门审核的公开地图及简单地图例外 · 查看 Lean 形式化](天津市测绘条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 须报市规划资源部门审核的公开地图及简单地图例外。向社会公开且主要表现地在天津市行政区域范围内的地图须报审，内容简单的地图可适用例外。 -/
+def municipalMapReviewRequired (publiclyReleased primarilyInTianjin simpleContent : Bool) : Bool :=
+  publiclyReleased && primarilyInTianjin && !simpleContent
+
+theorem simpleMapIsExempt (publiclyReleased primarilyInTianjin : Bool) :
+    municipalMapReviewRequired publiclyReleased primarilyInTianjin true = false := by
+  simp [municipalMapReviewRequired]
+
+example : municipalMapReviewRequired true true false = true := by decide
+example : municipalMapReviewRequired true true true = false := by decide
+example : municipalMapReviewRequired true false false = false := by decide
+```
+
+</details>
+
+### [天津市生态文明教育促进条例](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda22f1ec5cf7)
+
+索引公布日 2026-07-30，施行日 2026-08-15。
+
+> 第十一条　企业事业单位和其他生产经营者应当将生态文明教育纳入年度工作计划或者工作安排，结合自身特点，安排对从业人员的生态文明相关法律法规、政策标准等教育。
+> 实行排污许可重点管理的企业事业单位和其他生产经营者的负责人、管理人员、环境保护设施操作人员，每年接受生态环境教育培训的时间不得少于八学时。
+> 违反生态文明相关法律法规受到行政处罚的单位，其负责人及相关责任人员应当接受执法部门相应的法律法规等教育。
+
+[第 11 条 · 第十一条第二款年度生态环境教育培训最低学时 · 查看 Lean 形式化](天津市生态文明教育促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十一条第二款年度生态环境教育培训最低学时。实行排污许可重点管理的单位和其他生产经营者，其负责人、管理人员和环境保护设施操作人员每年需至少接受八学时培训。模型只检查本款的最低学时要求。 -/
+inductive TrainingRole where
+  | personInCharge
+  | manager
+  | environmentalFacilityOperator
+  | other
+
+def coveredTrainingRole : TrainingRole → Bool
+  | .personInCharge | .manager | .environmentalFacilityOperator => true
+  | .other => false
+
+def satisfiesAnnualMinimum
+    (subjectToKeyPermitManagement : Bool) (role : TrainingRole) (hours : Nat) : Bool :=
+  !(subjectToKeyPermitManagement && coveredTrainingRole role) || decide (8 ≤ hours)
+
+theorem coveredOperatorMeetsMinimumIff (hours : Nat) :
+    satisfiesAnnualMinimum true .environmentalFacilityOperator hours = true ↔
+      8 ≤ hours := by
+  simp [satisfiesAnnualMinimum, coveredTrainingRole]
+
+example : satisfiesAnnualMinimum true .manager 8 = true := by decide
+example : satisfiesAnnualMinimum true .personInCharge 7 = false := by decide
+example : satisfiesAnnualMinimum false .manager 0 = true := by decide
+example : satisfiesAnnualMinimum true .other 0 = true := by decide
+```
+
+</details>
+
+### [天津市矛盾纠纷多元化解条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e8736db9645d6)
+
+索引公布日 2026-05-22，施行日 2026-05-22。
+
+> 第四十条　行政复议机关应当依法健全优化行政复议受理、审查、决定工作机制，加强行政复议规范化、信息化、专业化建设。
+> 行政复议机关可以按照自愿、合法的原则对依法可以调解的案件进行调解。经调解达成协议的，行政复议机关应当制作行政复议调解书；调解未达成协议或者调解书生效前一方反悔的，行政复议机关应当及时作出行政复议决定。
+
+[第 40 条 · 行政复议调解后的文书和决定 · 查看 Lean 形式化](天津市矛盾纠纷多元化解条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政复议调解后的文书和决定。达成协议应制作调解书，未达成协议或生效前一方反悔应及时作出复议决定 -/
+def reviewMediationDuties (agreement withdrawalBeforeEffect : Bool) : Bool × Bool :=
+  (agreement, !agreement || withdrawalBeforeEffect)
+
+theorem withdrawalRequiresDecision (agreement : Bool) :
+    (reviewMediationDuties agreement true).2 = true := by
+  cases agreement <;> decide
+
+example : reviewMediationDuties true false = (true, false) := by decide
+example : reviewMediationDuties false false = (false, true) := by decide
+example : reviewMediationDuties true true = (true, true) := by decide
+```
+
+</details>
+
+### [天津市突发事件应对条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a156a6a14a3ce3)
+
+索引公布日 2026-09-23，施行日 2026-11-01。
+
+> 第六十二条　市和区人民政府及其有关部门为应对突发事件的紧急需要，可以依法征用单位或者个人的房屋、设备、设施、场地、交通工具和其他财产。
+> 被征用的财产在使用完毕或者突发事件应急处置工作结束后，应当及时返还。财产被征用或者征用后毁损、灭失的，应当按照有关规定给予公平、合理的补偿。
+
+[第 62 条 · 被征用财产的返还和补偿 · 查看 Lean 形式化](天津市突发事件应对条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 被征用财产的返还和补偿。财产一经征用即产生补偿要求，使用完毕或应急处置结束时还应及时返还。 -/
+def requisitionObligations
+    (requisitioned useEnded responseEnded : Bool) : Bool × Bool :=
+  (requisitioned && (useEnded || responseEnded), requisitioned)
+
+theorem responseEndRequiresReturnAndCompensation (useEnded : Bool) :
+    requisitionObligations true useEnded true = (true, true) := by
+  simp [requisitionObligations]
+
+example : requisitionObligations true true false = (true, true) := by decide
+example : requisitionObligations true false false = (false, true) := by decide
+example : requisitionObligations false false true = (false, false) := by decide
+```
+
+</details>
+
+### [天津市突发公共卫生事件应急管理办法](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172b757aff20183)
+
+索引公布日 2020-05-18，施行日 2020-05-18。
+
+> 第十二条　突发公共卫生事件发生后，卫生健康主管部门应当立即组织专家和专业技术机构，对突发公共卫生事件的原因、性质、影响范围、危害程度和发展趋势等进行综合分析、评估，判断突发公共卫生事件的类型，按照国家规定确认突发公共卫生事件级别，并向本级人民政府提出启动突发公共卫生事件应急预案的建议。
+> 在全市范围内或者跨区启动应急预案，由市人民政府决定；在单个区范围内启动应急预案，由区人民政府决定，向市人民政府和市卫生健康主管部门报告后实施。
+
+[第 12 条 · 应急预案启动决定与单区报告程序 · 查看 Lean 形式化](天津市突发公共卫生事件应急管理办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应急预案启动决定与单区报告程序。全市或跨区由市政府决定，单区由区政府决定并向市政府和市卫生健康主管部门报告后实施 -/
+inductive ActivationScope where
+  | citywide
+  | crossDistrict
+  | singleDistrict
+
+def activationProcedureSatisfied (scope : ActivationScope)
+    (municipalDecision districtDecision reportedToMunicipality reportedToMunicipalHealth : Bool) :
+    Bool :=
+  match scope with
+  | .citywide | .crossDistrict => municipalDecision
+  | .singleDistrict => districtDecision && reportedToMunicipality && reportedToMunicipalHealth
+
+theorem singleDistrictRequiresReportToMunicipalHealthAuthority
+    (municipalDecision districtDecision reportedToMunicipality : Bool) :
+    activationProcedureSatisfied .singleDistrict municipalDecision districtDecision
+      reportedToMunicipality false = false := by
+  simp [activationProcedureSatisfied]
+
+example : activationProcedureSatisfied .singleDistrict false true true true = true := by decide
+example : activationProcedureSatisfied .singleDistrict false true true false = false := by decide
+example : activationProcedureSatisfied .crossDistrict false true true true = false := by decide
+```
+
+</details>
+
+### [天津市网络安全和信息化条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d763ae3b028eb)
+
+索引公布日 2026-03-27，施行日 2026-05-01。
+
+> 第二十四条　利用网络处理个人信息应当遵循合法、正当、必要和诚信原则，不得通过误导、欺诈、胁迫等方式处理个人信息。
+> 处理个人信息应当具有明确、合理的目的，并应当与处理目的直接相关，采取对个人权益影响最小的方式。收集个人信息，应当限于实现处理目的的最小范围，不得过度收集个人信息。
+> 除法律、行政法规另有规定外，处理个人信息应当取得个人同意。法律、行政法规规定处理个人信息应当取得个人单独同意或者书面同意的，从其规定。
+
+[第 24 条 · 利用网络处理个人信息的同意要求 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 利用网络处理个人信息的同意要求。分别建模一般同意、单独同意、书面同意及法律或行政法规另定免同意的情形。 -/
+inductive ConsentRequirement where
+  | ordinary
+  | separate
+  | written
+  | exempt
+
+def consentSatisfied (requirement : ConsentRequirement)
+    (ordinary separate written : Bool) : Bool :=
+  match requirement with
+  | .ordinary => ordinary
+  | .separate => separate
+  | .written => written
+  | .exempt => true
+
+theorem writtenRequirementDependsOnWrittenConsent (ordinary separate written : Bool) :
+    consentSatisfied .written ordinary separate written = written := by
+  rfl
+
+example : consentSatisfied .written false false true = true := by decide
+example : consentSatisfied .written true true false = false := by decide
+example : consentSatisfied .exempt false false false = true := by decide
+```
+
+</details>
+
+> 第四十九条　本市建立网络安全和信息化专家咨询制度。网络安全和信息化的重大决策、规划编制、标准制定、重大项目建设，应当经过专家论证或者听取专家咨询意见。
+
+[第 49 条 · 网络安全和信息化专家咨询程序 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 网络安全和信息化专家咨询程序。对重大决策、规划编制、标准制定或重大项目建设，可以通过专家论证或听取专家咨询意见满足本条程序。 -/
+def expertProcedureSatisfied (majorDecision planning standards majorProject reviewed consulted : Bool) : Bool :=
+  !(majorDecision || planning || standards || majorProject) || reviewed || consulted
+
+theorem consultationSufficesWithoutExpertReview
+    (majorDecision standards majorProject consulted : Bool) :
+    expertProcedureSatisfied majorDecision true standards majorProject false consulted = consulted := by
+  cases majorDecision <;> rfl
+
+example : expertProcedureSatisfied false false true false false true = true := by decide
+example : expertProcedureSatisfied false false true false false false = false := by decide
+```
+
+</details>
+
+### [天津市老年人教育条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c66ced0738)
+
+索引公布日 2002-07-18。
+
+> 第六条　老年人教育工作的重点在社区、在基层。
+> 各街道、乡、镇及有条件的居民委员会、村民委员会应当有老年人学校。
+> 各街道、乡、镇及居民委员会、村民委员会应当举办各种形式的老年人文化、体育等教育活动。
+
+[第 6 条 · 第二、三款基层教育 · 查看 Lean 形式化](天津市老年人教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二、三款基层教育。街道、乡、镇应当有老年人学校，居委会、村委会在有条件时也负有此义务；条文所列各类主体均应当举办教育活动 -/
+inductive CommunityBody where
+  | subdistrict
+  | township
+  | town
+  | residentsCommittee
+  | villagersCommittee
+
+def communityEducationDuties (body : CommunityBody) (hasCapacity : Bool) : Bool × Bool :=
+  let schoolRequired := match body with
+    | .subdistrict | .township | .town => true
+    | .residentsCommittee | .villagersCommittee => hasCapacity
+  (schoolRequired, true)
+
+theorem committeeCapacityDeterminesSchoolDuty (hasCapacity : Bool) :
+    communityEducationDuties .residentsCommittee hasCapacity = (hasCapacity, true) ∧
+    communityEducationDuties .villagersCommittee hasCapacity = (hasCapacity, true) :=
+  ⟨rfl, rfl⟩
+
+example : communityEducationDuties .town false = (true, true) := rfl
+example : communityEducationDuties .villagersCommittee false = (false, true) := rfl
+```
+
+</details>
+
+### [天津市蓄滞洪区管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bb95f72f72)
+
+索引公布日 2010-09-25，施行日 2010-09-25。
+
+> 第二十七条　当事人对行政处罚决定不服的，可以依法申请行政复议或者向人民法院提起行政诉讼。当事人逾期不申请复议，也不起诉，又不履行处罚决定的，由作出处罚决定的机关申请人民法院强制执行。
+
+[第 27 条 · 逾期后向人民法院申请强制执行 · 查看 Lean 形式化](天津市蓄滞洪区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 逾期后向人民法院申请强制执行。处罚决定涉及的有关期限均已届满，当事人未申请复议、未起诉且未履行时，由作出决定的机关申请强制执行 -/
+def mustApplyForJudicialEnforcement (deadlinesExpired reviewRequested sued performed : Bool) : Bool :=
+  deadlinesExpired && !(reviewRequested || sued || performed)
+
+theorem performancePrecludesApplication (deadlinesExpired reviewRequested sued : Bool) :
+    mustApplyForJudicialEnforcement deadlinesExpired reviewRequested sued true = false := by
+  simp [mustApplyForJudicialEnforcement]
+
+example : mustApplyForJudicialEnforcement true false false false = true := by decide
+example : mustApplyForJudicialEnforcement true true false false = false := by decide
+example : mustApplyForJudicialEnforcement false false false false = false := by decide
+```
+
+</details>
+
+### [天津市院前医疗急救服务条例](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a36fdbf24cb)
+
+索引公布日 2021-07-30，施行日 2021-09-01。
+
+> 第二十三条　院前医疗急救病历由院前医疗急救机构按照医疗机构病历管理规定管理，保存时间按照门（急）诊病历管理规定执行。
+> 院前医疗急救呼叫电话录音、派车记录等资料应当至少保存三年。
+
+[第 23 条 · 第二款呼叫录音及派车记录等资料保存期限 · 查看 Lean 形式化](天津市院前医疗急救服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款呼叫录音及派车记录等资料保存期限。院前医疗急救呼叫电话录音、派车记录等资料应当至少保存三年。 -/
+def dispatchRecordMinimumMet (yearsRetained : Nat) : Prop :=
+  3 ≤ yearsRetained
+
+theorem threeYearsSatisfiesDispatchRecordMinimum : dispatchRecordMinimumMet 3 := by
+  unfold dispatchRecordMinimumMet
+  decide
+
+example : dispatchRecordMinimumMet 4 := by
+  unfold dispatchRecordMinimumMet
+  decide
+
+example : ¬ dispatchRecordMinimumMet 2 := by
+  unfold dispatchRecordMinimumMet
+  decide
+```
+
+</details>
+
+### [天津市预算审查监督条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5f80d38325c)
+
+索引公布日 2018-11-21，施行日 2019-01-01。
+
+> 第三十七条　市、区人民代表大会及其常务委员会，乡镇人民代表大会，在作出批准预算、预算调整、决算的决议之日起二十日内，应当向社会公开相关的决议。
+> 经市、区人民代表大会及其常务委员会批准的预算、预算调整、决算、预算执行情况的报告及报表，应当在批准之日起二十日内由本级人民政府财政部门向社会公开；经乡镇人民代表大会批准的预算、预算调整、决算、预算执行情况的报告及报表，应当在批准之日起二十日内由本级人民政府向社会公开。
+
+[第 37 条 · 经批准的预算等报告及报表的社会公开 · 查看 Lean 形式化](天津市预算审查监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经批准的预算等报告及报表的社会公开。区分市区财政部门与乡镇人民政府的公开责任主体，并检查获批准后是否在二十日内公开。 -/
+def approvedBudgetMaterialsDisclosedOnTime
+    (cityOrDistrict byFinanceDepartment byTownshipGovernment : Bool) (elapsedDays : Nat) : Prop :=
+  elapsedDays ≤ 20 ∧
+    ((cityOrDistrict = true ∧ byFinanceDepartment = true) ∨
+      (cityOrDistrict = false ∧ byTownshipGovernment = true))
+
+theorem finance_department_disclosure_requires_city_or_district (cityOrDistrict : Bool)
+    (elapsedDays : Nat)
+    (disclosed : approvedBudgetMaterialsDisclosedOnTime cityOrDistrict true false elapsedDays) :
+    cityOrDistrict = true := by
+  rcases disclosed.2 with city | township
+  · exact city.1
+  · have impossible : false = true := township.2
+    contradiction
+
+example : approvedBudgetMaterialsDisclosedOnTime false false true 20 := by
+  unfold approvedBudgetMaterialsDisclosedOnTime
+  decide
+
+example : ¬ approvedBudgetMaterialsDisclosedOnTime true true false 21 := by
+  unfold approvedBudgetMaterialsDisclosedOnTime
+  decide
+```
+
+</details>
+
+### [天津新技术产业园区管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcdd97223bbb)
+
+索引公布日 2016-03-30，施行日 2016-03-30。
+
+> 第二十条　初审合格的高新技术企业经营期满一年的，应当向园区管委会提出认定申请。经园区管委会审核，符合本条例第十七条规定的，即认定为高新技术企业，发给高新技术企业认定证书，并批准其正式享受本条例规定的优惠待遇。经审核不合格的企业，不得享受本条例规定的优惠待遇，并由税务部门追缴该企业已被减免的税款。
+
+[第 20 条 · 初审合格企业的认定申请时点 · 查看 Lean 形式化](天津新技术产业园区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 初审合格企业的认定申请时点。初审合格的高新技术企业经营期满一年后，应向园区管委会提出认定申请。 -/
+def recognitionApplicationRequired (passedPreliminaryReview : Bool)
+    (completedOperatingYears : Nat) : Prop :=
+  passedPreliminaryReview = true ∧ 1 ≤ completedOperatingYears
+
+theorem recognitionApplicationAtCompletedYear (years : Nat) :
+    recognitionApplicationRequired true years ↔ 1 ≤ years := by
+  simp [recognitionApplicationRequired]
+
+example : recognitionApplicationRequired true 1 := by
+  unfold recognitionApplicationRequired
+  decide
+example : ¬ recognitionApplicationRequired true 0 := by
+  unfold recognitionApplicationRequired
+  decide
+example : ¬ recognitionApplicationRequired false 2 := by
+  unfold recognitionApplicationRequired
+  decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [中国（天津）自由贸易试验区条例](原文/中国（天津）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183cb0c674e6ffe) | 68 | [29](中国（天津）自由贸易试验区条例.lean#L11) |
+| [天津国家自主创新示范区条例](原文/天津国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ec8e3282235) | 41 | [9](天津国家自主创新示范区条例.lean#L11) |
+| [天津市专利促进条例](原文/天津市专利促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199d21b2f4c6224) | 35 | [18](天津市专利促进条例.lean#L11) |
+| [天津市中医药条例](原文/天津市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c73d560972242) | 59 | [52](天津市中医药条例.lean#L11) |
+| [天津市义务植树条例](原文/天津市义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bcb44b2f7d) | 28 | [4](天津市义务植树条例.lean#L11) · [24](天津市义务植树条例.lean#L33) |
+| [天津市乡、民族乡、镇人民代表大会工作若干规定](原文/天津市乡、民族乡、镇人民代表大会工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019348cf93627d2b) | 20 | [7](天津市乡、民族乡、镇人民代表大会工作若干规定.lean#L11) · [12](天津市乡、民族乡、镇人民代表大会工作若干规定.lean#L30) |
+| [天津市乡村振兴促进条例](原文/天津市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c790cc9d66537) | 70 | [38](天津市乡村振兴促进条例.lean#L11) |
+| [天津市人体器官捐献条例](原文/天津市人体器官捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78a741684) | 31 | [12](天津市人体器官捐献条例.lean#L11) |
+| [天津市人口与计划生育条例](原文/天津市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e5bbc4a1a8f) | 42 | [18](天津市人口与计划生育条例.lean#L11) · [26](天津市人口与计划生育条例.lean#L28) |
+| [天津市人工影响天气管理条例](原文/天津市人工影响天气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8ec045fe215f) | 26 | [6](天津市人工影响天气管理条例.lean#L11) |
+| [天津市人才发展促进条例](原文/天津市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d72fff0ec10dd) | 61 | [52](天津市人才发展促进条例.lean#L11) |
+| [天津市人民代表大会常务委员会人事任免办法](原文/天津市人民代表大会常务委员会人事任免办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbe413ee2e03) | 29 | [22](天津市人民代表大会常务委员会人事任免办法.lean#L11) |
+| [天津市人民代表大会常务委员会公示地方性法规案办法](原文/天津市人民代表大会常务委员会公示地方性法规案办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c7ed2c08cb) | 12 | [3](天津市人民代表大会常务委员会公示地方性法规案办法.lean#L11) · [4](天津市人民代表大会常务委员会公示地方性法规案办法.lean#L27) |
+| [天津市人民代表大会常务委员会执法检查办法](原文/天津市人民代表大会常务委员会执法检查办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198a7ec59300013) | 38 | [26](天津市人民代表大会常务委员会执法检查办法.lean#L11) |
+| [天津市人民代表大会常务委员会联系市人民代表大会代表办法](原文/天津市人民代表大会常务委员会联系市人民代表大会代表办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7d936420fbd) | 15 | [10](天津市人民代表大会常务委员会联系市人民代表大会代表办法.lean#L11) |
+| [天津市人民代表大会常务委员会讨论、决定重大事项的规定](原文/天津市人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01683590ee2e0852) | 21 | [10](天津市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L11) |
+| [天津市人民代表大会议事规则](原文/天津市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f072383017f0b61343e289a) | 75 | [14](天津市人民代表大会议事规则.lean#L11) |
+| [天津市企业职工民主管理条例](原文/天津市企业职工民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b0c3ee2f14) | 24 | [11](天津市企业职工民主管理条例.lean#L11) · [16](天津市企业职工民主管理条例.lean#L29) |
+| [天津市优化营商环境条例](原文/天津市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c8a2a994d3fa8) | 73 | [25](天津市优化营商环境条例.lean#L11) · [71](天津市优化营商环境条例.lean#L28) |
+| [天津市促进中小企业发展条例](原文/天津市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6249d06f1) | 53 | [13](天津市促进中小企业发展条例.lean#L11) · [50](天津市促进中小企业发展条例.lean#L26) |
+| [天津市促进商业发展若干规定](原文/天津市促进商业发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c635f10704) | 35 | [8](天津市促进商业发展若干规定.lean#L11) |
+| [天津市促进天开高教科创园发展条例](原文/天津市促进天开高教科创园发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019111fc108e1bc2) | 53 | [26](天津市促进天开高教科创园发展条例.lean#L11) |
+| [天津市促进智能制造发展条例](原文/天津市促进智能制造发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c049ed0298) | 37 | [6](天津市促进智能制造发展条例.lean#L11) |
+| [天津市促进海水淡化产业发展若干规定](原文/天津市促进海水淡化产业发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e6c008bee6910) | 22 | [13](天津市促进海水淡化产业发展若干规定.lean#L11) |
+| [天津市促进精神文明建设条例](原文/天津市促进精神文明建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c5e79fa63291) | 54 | [47](天津市促进精神文明建设条例.lean#L11) |
+| [天津市全民健身条例](原文/天津市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585ca3aa415ee) | 50 | [27](天津市全民健身条例.lean#L11) · [30](天津市全民健身条例.lean#L37) |
+| [天津市公共文化服务保障与促进条例](原文/天津市公共文化服务保障与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166a55e84f906dc) | 58 | [52](天津市公共文化服务保障与促进条例.lean#L11) |
+| [天津市农民专业合作社促进条例](原文/天津市农民专业合作社促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c407a404ee) | 40 | [9](天津市农民专业合作社促进条例.lean#L11) · [14](天津市农民专业合作社促进条例.lean#L40) |
+| [天津市制定规章设定罚款限额规定](原文/天津市制定规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc368e0c87) | 5 | [2](天津市制定规章设定罚款限额规定.lean#L11) |
+| [天津市区人民代表大会常务委员会街道工作委员会工作条例](原文/天津市区人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d3201829023a7455dc5) | 24 | [8](天津市区人民代表大会常务委员会街道工作委员会工作条例.lean#L11) · [11](天津市区人民代表大会常务委员会街道工作委员会工作条例.lean#L30) |
+| [天津市医院安全秩序管理条例](原文/天津市医院安全秩序管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2521411b7) | 29 | [17](天津市医院安全秩序管理条例.lean#L11) |
+| [天津市国防教育条例](原文/天津市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc9d5f0cef) | 19 | [6](天津市国防教育条例.lean#L11) |
+| [天津市城镇企业职工养老保险条例](原文/天津市城镇企业职工养老保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef89a2ae42ea5) | 42 | [12](天津市城镇企业职工养老保险条例.lean#L11) |
+| [天津市学校安全条例](原文/天津市学校安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b101752add86eb049a) | 50 | [19](天津市学校安全条例.lean#L11) |
+| [天津市实施《中华人民共和国义务教育法》办法](原文/天津市实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838a2617819) | 54 | [17](天津市实施《中华人民共和国义务教育法》办法.lean#L11) · [44](天津市实施《中华人民共和国义务教育法》办法.lean#L29) |
+| [天津市实施《中华人民共和国人民防空法》办法](原文/天津市实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff4227664a9) | 38 | [7](天津市实施《中华人民共和国人民防空法》办法.lean#L11) |
+| [天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198a7ef76cc001d) | 61 | [30](天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11) |
+| [天津市实施《中华人民共和国农业技术推广法》办法](原文/天津市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283cf2f37c6a) | 41 | [14](天津市实施《中华人民共和国农业技术推广法》办法.lean#L11) |
+| [天津市实施《中华人民共和国城市居民委员会组织法》办法](原文/天津市实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba4852d46451) | 28 | [10](天津市实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) · [14](天津市实施《中华人民共和国城市居民委员会组织法》办法.lean#L30) |
+| [天津市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/天津市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e82327dff) | 26 | [4](天津市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11) · [11](天津市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L28) |
+| [天津市实施《中华人民共和国村民委员会组织法》办法](原文/天津市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba96f55868ac) | 26 | [15](天津市实施《中华人民共和国村民委员会组织法》办法.lean#L11) |
+| [天津市实施《中华人民共和国老年人权益保障法》办法](原文/天津市实施《中华人民共和国老年人权益保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cd22a70d59) | 21 | [15](天津市实施《中华人民共和国老年人权益保障法》办法.lean#L11) |
+| [天津市实施宪法宣誓制度办法](原文/天津市实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01630078beff3cc9) | 10 | [9](天津市实施宪法宣誓制度办法.lean#L11) |
+| [天津市家庭医生签约服务若干规定](原文/天津市家庭医生签约服务若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585a095061538) | 19 | [7](天津市家庭医生签约服务若干规定.lean#L11) |
+| [天津市少数民族权益保障规定](原文/天津市少数民族权益保障规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78e4f1688) | 29 | [10](天津市少数民族权益保障规定.lean#L11) |
+| [天津市市场主体登记管理若干规定](原文/天津市市场主体登记管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e6c10eaea0429) | 19 | [9](天津市市场主体登记管理若干规定.lean#L11) |
+| [天津市平安建设条例](原文/天津市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019e874243ee4e44) | 66 | [20](天津市平安建设条例.lean#L11) |
+| [天津市志愿服务条例](原文/天津市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f333372a4) | 45 | [9](天津市志愿服务条例.lean#L11) · [13](天津市志愿服务条例.lean#L28) |
+| [天津市推进京津冀社会保障卡一卡通规定](原文/天津市推进京津冀社会保障卡一卡通规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289516019275bcdec9700a) | 26 | [8](天津市推进京津冀社会保障卡一卡通规定.lean#L11) · [13](天津市推进京津冀社会保障卡一卡通规定.lean#L27) |
+| [天津市推进北方国际航运枢纽建设条例](原文/天津市推进北方国际航运枢纽建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a32be6f24a5) | 47 | [24](天津市推进北方国际航运枢纽建设条例.lean#L11) |
 | [天津市文明行为促进条例](原文/天津市文明行为促进条例.md) | [法源](https://www.tjftz.gov.cn/contents/7221/383822.html) | 81 | [58](天津市文明行为促进条例.lean#L11) · [73](天津市文明行为促进条例.lean#L37) |
-| [天津市不动产登记条例](原文/天津市不动产登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaccbfdc6b2c) | 80 | [第 10 条 · 任一情形](条文补录001.lean#L14) · [第 16 条 · 任一情形](条文补录001.lean#L34) · [第 18 条 · 期限余量](数值规则.lean#L11) · [第 32 条 · 日数余量](条文补录001.lean#L51) · [第 45 条 · 任一情形](条文补录001.lean#L65) · [第 57 条 · 任一情形](条文补录001.lean#L85) · [第 62 条 · 日数余量](条文补录001.lean#L102) · [第 64 条 · 日数余量](条文补录001.lean#L116) · [第 69 条 · 工作日数余量](条文补录001.lean#L129) · [第 71 条 · 罚款区间](条文补录001.lean#L142) |
-| [天津市专业技术人员和管理人员继续教育条例](原文/天津市专业技术人员和管理人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c7296b0800) | 24 | [第 17 条 · 期限余量](数值规则.lean#L25) · [第 21 条 · 任一情形](条文补录001.lean#L155) |
-| [天津市产品质量监督条例](原文/天津市产品质量监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd219872877) | 30 | [第 6 条 · 任一情形](条文补录001.lean#L173) · [第 7 条 · 任一情形](条文补录001.lean#L193) · [第 16 条 · 日数余量](条文补录001.lean#L213) · [第 17 条 · 日数余量](条文补录001.lean#L229) · [第 18 条 · 罚款区间](数值规则.lean#L38) · [第 19 条 · 罚款区间](条文补录001.lean#L242) · [第 21 条 · 罚款区间](条文补录001.lean#L255) · [第 22 条 · 罚款区间](条文补录001.lean#L268) · [第 23 条 · 罚款区间](条文补录001.lean#L281) · [第 24 条 · 罚款区间](条文补录001.lean#L295) · [第 25 条 · 罚款区间](条文补录001.lean#L308) · [第 26 条 · 罚款区间](条文补录001.lean#L321) |
-| [天津市人民代表大会代表建议、批评和意见工作条例](原文/天津市人民代表大会代表建议、批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e6d1acd) | 38 | [第 15 条 · 期限余量](数值规则.lean#L51) · [第 16 条 · 日数余量](条文补录001.lean#L334) |
-| [天津市人民代表大会代表议案条例](原文/天津市人民代表大会代表议案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e351aca) | 25 | [第 4 条 · 全部条件](条文补录001.lean#L348) · [第 16 条 · 期限余量](数值规则.lean#L65) |
+| [天津市旅游促进条例](原文/天津市旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d32018290930ba55edf) | 56 | [42](天津市旅游促进条例.lean#L11) |
+| [天津市档案条例](原文/天津市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a7d4a1820628) | 54 | [33](天津市档案条例.lean#L11) |
+| [天津市残疾人保障条例](原文/天津市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cabda10b2f) | 43 | [27](天津市残疾人保障条例.lean#L11) · [32](天津市残疾人保障条例.lean#L32) |
+| [天津市法治宣传教育条例](原文/天津市法治宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dba40189aaccee435966) | 36 | [9](天津市法治宣传教育条例.lean#L11) |
+| [天津市测绘条例](原文/天津市测绘条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7ceda650e27) | 41 | [32](天津市测绘条例.lean#L11) |
+| [天津市生态文明教育促进条例](原文/天津市生态文明教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda22f1ec5cf7) | 25 | [11](天津市生态文明教育促进条例.lean#L11) |
+| [天津市矛盾纠纷多元化解条例](原文/天津市矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e8736db9645d6) | 51 | [40](天津市矛盾纠纷多元化解条例.lean#L11) |
+| [天津市突发事件应对条例](原文/天津市突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a156a6a14a3ce3) | 76 | [62](天津市突发事件应对条例.lean#L11) |
+| [天津市突发公共卫生事件应急管理办法](原文/天津市突发公共卫生事件应急管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172b757aff20183) | 28 | [12](天津市突发公共卫生事件应急管理办法.lean#L11) |
+| [天津市网络安全和信息化条例](原文/天津市网络安全和信息化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d763ae3b028eb) | 53 | [24](天津市网络安全和信息化条例.lean#L11) · [49](天津市网络安全和信息化条例.lean#L40) |
+| [天津市老年人教育条例](原文/天津市老年人教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c66ced0738) | 12 | [6](天津市老年人教育条例.lean#L11) |
+| [天津市蓄滞洪区管理条例](原文/天津市蓄滞洪区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bb95f72f72) | 29 | [27](天津市蓄滞洪区管理条例.lean#L11) |
+| [天津市院前医疗急救服务条例](原文/天津市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a36fdbf24cb) | 51 | [23](天津市院前医疗急救服务条例.lean#L11) |
+| [天津市预算审查监督条例](原文/天津市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5f80d38325c) | 41 | [37](天津市预算审查监督条例.lean#L11) |
+| [天津新技术产业园区管理条例](原文/天津新技术产业园区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcdd97223bbb) | 40 | [20](天津新技术产业园区管理条例.lean#L11) |
+| [天津市不动产登记条例](原文/天津市不动产登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaccbfdc6b2c) | 80 | [第 10 条 · 任一情形](条文补录001.lean#L14) · [第 16 条 · 任一情形](条文补录001.lean#L34) · [第 18 条 · 期限余量](数值规则.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L16) · [第 32 条 · 日数余量](条文补录001.lean#L51) · [第 45 条 · 任一情形](条文补录001.lean#L65) · [第 57 条 · 任一情形](条文补录001.lean#L85) · [第 62 条 · 日数余量](条文补录001.lean#L102) · [第 64 条 · 日数余量](条文补录001.lean#L116) · [第 69 条 · 工作日数余量](条文补录001.lean#L129) · [第 71 条 · 罚款区间](条文补录001.lean#L142) |
+| [天津市专业技术人员和管理人员继续教育条例](原文/天津市专业技术人员和管理人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c7296b0800) | 24 | [第 5 条 · 义务](行为规范001.lean#L23) · [第 13 条 · 义务](行为规范001.lean#L27) · [第 16 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 期限余量](数值规则.lean#L25) · [第 21 条 · 任一情形](条文补录001.lean#L155) |
+| [天津市产品质量监督条例](原文/天津市产品质量监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd219872877) | 30 | [第 3 条 · 义务](行为规范001.lean#L38) · [第 6 条 · 任一情形](条文补录001.lean#L173) · [第 7 条 · 任一情形](条文补录001.lean#L193) · [第 16 条 · 日数余量](条文补录001.lean#L213) · [第 17 条 · 日数余量](条文补录001.lean#L229) · [第 18 条 · 罚款区间](数值规则.lean#L38) · [第 19 条 · 罚款区间](条文补录001.lean#L242) · [第 21 条 · 罚款区间](条文补录001.lean#L255) · [第 22 条 · 罚款区间](条文补录001.lean#L268) · [第 23 条 · 罚款区间](条文补录001.lean#L281) · [第 24 条 · 罚款区间](条文补录001.lean#L295) · [第 25 条 · 罚款区间](条文补录001.lean#L308) · [第 26 条 · 罚款区间](条文补录001.lean#L321) |
+| [天津市人民代表大会代表建议、批评和意见工作条例](原文/天津市人民代表大会代表建议、批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e6d1acd) | 38 | [第 3 条 · 义务](行为规范001.lean#L45) · [第 4 条 · 义务](行为规范001.lean#L49) · [第 15 条 · 期限余量](数值规则.lean#L51) · [第 16 条 · 日数余量](条文补录001.lean#L334) · [第 26 条 · 义务](行为规范001.lean#L53) · [第 28 条 · 义务](行为规范001.lean#L57) |
+| [天津市人民代表大会代表议案条例](原文/天津市人民代表大会代表议案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e351aca) | 25 | [第 4 条 · 全部条件](条文补录001.lean#L348) · [第 8 条 · 义务](行为规范001.lean#L64) · [第 16 条 · 期限余量](数值规则.lean#L65) |
 | [天津市人民代表大会常务委员会和区人民代表大会常务委员会听取和审议专项工作报告办法](原文/天津市人民代表大会常务委员会和区人民代表大会常务委员会听取和审议专项工作报告办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7e65095118c) | 21 | [第 10 条 · 期限余量](数值规则.lean#L79) · [第 14 条 · 日数余量](条文补录001.lean#L364) |
-| [天津市人民代表大会常务委员会和区人民代表大会常务委员会规范性文件备案审查条例](原文/天津市人民代表大会常务委员会和区人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289187019275c3a1320958) | 55 | [第 12 条 · 日数余量](条文补录001.lean#L378) · [第 13 条 · 日数余量](条文补录001.lean#L394) · [第 20 条 · 日数余量](条文补录001.lean#L409) · [第 21 条 · 任一情形](条文补录001.lean#L423) · [第 24 条 · 日数余量](条文补录001.lean#L442) · [第 25 条 · 工作日数余量](条文补录001.lean#L456) · [第 26 条 · 日数余量](条文补录001.lean#L472) · [第 34 条 · 期限余量](数值规则.lean#L92) · [第 37 条 · 日数余量](条文补录001.lean#L491) · [第 49 条 · 日数余量](条文补录001.lean#L505) |
-| [天津市企业工资集体协商条例](原文/天津市企业工资集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c415c804fa) | 33 | [第 17 条 · 工作日数余量](条文补录001.lean#L521) · [第 27 条 · 期限余量](数值规则.lean#L106) · [第 29 条 · 任一情形](条文补录001.lean#L535) |
-| [天津市住房公积金管理条例](原文/天津市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d6d4b43d2) | 57 | [第 12 条 · 日数余量](条文补录001.lean#L552) · [第 13 条 · 日数余量](条文补录001.lean#L567) · [第 15 条 · 日数余量](条文补录001.lean#L581) · [第 19 条 · 日数余量](条文补录001.lean#L594) · [第 32 条 · 期限余量](数值规则.lean#L120) · [第 42 条 · 日数余量](条文补录001.lean#L608) · [第 47 条 · 罚款区间](条文补录001.lean#L622) · [第 49 条 · 罚款区间](条文补录001.lean#L635) |
-| [天津市供热用热条例](原文/天津市供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec02b8e586f64) | 45 | [第 21 条 · 任一情形](条文补录001.lean#L648) · [第 39 条 · 罚款区间](条文补录001.lean#L665) · [第 40 条 · 罚款区间](条文补录001.lean#L680) · [第 41 条 · 罚款区间](数值规则.lean#L134) · [第 42 条 · 罚款区间](条文补录001.lean#L698) |
-| [天津市供电用电条例](原文/天津市供电用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752a4be9b8036f) | 52 | [第 17 条 · 日数余量](条文补录001.lean#L711) · [第 18 条 · 禁止行为](条文补录001.lean#L725) · [第 28 条 · 期限余量](数值规则.lean#L150) · [第 40 条 · 禁止行为](条文补录001.lean#L743) · [第 45 条 · 罚款区间](条文补录001.lean#L761) · [第 46 条 · 罚款区间](条文补录001.lean#L774) · [第 48 条 · 罚款区间](条文补录001.lean#L787) |
-| [天津市促进会展业发展条例](原文/天津市促进会展业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192797037a11097) | 41 | [第 41 条 · 施行日](条文补录001.lean#L800) |
-| [天津市促进大数据发展应用条例](原文/天津市促进大数据发展应用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167ee680a6e49d3) | 57 | [第 17 条 · 工作日数余量](条文补录001.lean#L813) · [第 23 条 · 期限余量](数值规则.lean#L163) · [第 57 条 · 施行日](条文补录001.lean#L827) |
-| [天津市促进智能网联汽车发展条例](原文/天津市促进智能网联汽车发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad9400b019ae84088b23c6f) | 43 | [第 43 条 · 施行日](条文补录001.lean#L840) |
-| [天津市促进科技成果转化条例](原文/天津市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ea884aa2085) | 49 | [第 30 条 · 任一情形](条文补录001.lean#L853) · [第 42 条 · 禁止行为](条文补录001.lean#L871) |
-| [天津市全民阅读促进条例](原文/天津市全民阅读促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661829cb383e) | 34 | [第 34 条 · 施行日](条文补录001.lean#L891) |
-| [天津市公共交通治安管理条例](原文/天津市公共交通治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ce3737c5a) | 25 | [第 5 条 · 日数余量](条文补录001.lean#L904) · [第 17 条 · 罚款区间](条文补录001.lean#L918) · [第 18 条 · 罚款区间](条文补录001.lean#L932) · [第 19 条 · 罚款区间](数值规则.lean#L177) |
-| [天津市公共消防设施管理条例](原文/天津市公共消防设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922895160192799bd23478c6) | 42 | [第 20 条 · 工作日数余量](条文补录001.lean#L945) · [第 39 条 · 罚款区间](数值规则.lean#L190) · [第 42 条 · 施行日](条文补录001.lean#L959) |
-| [天津市公共电信基础设施建设和保护条例](原文/天津市公共电信基础设施建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f2b2c729c) | 29 | [第 22 条 · 禁止行为](条文补录001.lean#L972) · [第 25 条 · 罚款区间](条文补录001.lean#L990) · [第 26 条 · 罚款区间](条文补录001.lean#L1003) · [第 27 条 · 罚款区间](数值规则.lean#L208) |
-| [天津市公园条例](原文/天津市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6fd7f07d3) | 37 | [第 31 条 · 罚款区间](数值规则.lean#L221) · [第 32 条 · 罚款区间](条文补录001.lean#L1021) |
-| [天津市公安机关警务辅助人员管理条例](原文/天津市公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ec07182f34) | 29 | [第 8 条 · 全部条件](条文补录001.lean#L1037) · [第 10 条 · 任一情形](条文补录001.lean#L1056) · [第 17 条 · 任一情形](条文补录001.lean#L1073) |
-| [天津市公路管理条例](原文/天津市公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016835beb3b10891) | 60 | [第 30 条 · 期限余量](数值规则.lean#L234) · [第 56 条 · 罚款区间](条文补录001.lean#L1091) |
+| [天津市人民代表大会常务委员会和区人民代表大会常务委员会规范性文件备案审查条例](原文/天津市人民代表大会常务委员会和区人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289187019275c3a1320958) | 55 | [第 8 条 · 义务](行为规范001.lean#L71) · [第 12 条 · 日数余量](条文补录001.lean#L378) · [第 13 条 · 日数余量](条文补录001.lean#L394) · [第 20 条 · 日数余量](条文补录001.lean#L409) · [第 21 条 · 任一情形](条文补录001.lean#L423) · [第 23 条 · 义务](行为规范001.lean#L75) · [第 24 条 · 日数余量](条文补录001.lean#L442) · [第 25 条 · 工作日数余量](条文补录001.lean#L456) · [第 26 条 · 日数余量](条文补录001.lean#L472) · [第 34 条 · 期限余量](数值规则.lean#L92) · [第 37 条 · 日数余量](条文补录001.lean#L491) · [第 49 条 · 日数余量](条文补录001.lean#L505) · [第 50 条 · 义务](行为规范001.lean#L79) |
+| [天津市企业工资集体协商条例](原文/天津市企业工资集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c415c804fa) | 33 | [第 6 条 · 义务](行为规范001.lean#L86) · [第 13 条 · 义务](行为规范001.lean#L90) · [第 17 条 · 工作日数余量](条文补录001.lean#L521) · [第 27 条 · 期限余量](数值规则.lean#L106) · [第 29 条 · 任一情形](条文补录001.lean#L535) |
+| [天津市住房公积金管理条例](原文/天津市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d6d4b43d2) | 57 | [第 4 条 · 义务](行为规范001.lean#L97) · [第 10 条 · 义务](行为规范001.lean#L101) · [第 12 条 · 日数余量](条文补录001.lean#L552) · [第 13 条 · 日数余量](条文补录001.lean#L567) · [第 14 条 · 义务](行为规范001.lean#L105) · [第 15 条 · 日数余量](条文补录001.lean#L581) · [第 19 条 · 日数余量](条文补录001.lean#L594) · [第 21 条 · 义务](行为规范001.lean#L109) · [第 32 条 · 期限余量](数值规则.lean#L120) · [第 37 条 · 义务](行为规范001.lean#L113) · [第 42 条 · 日数余量](条文补录001.lean#L608) · [第 47 条 · 罚款区间](条文补录001.lean#L622) · [第 49 条 · 罚款区间](条文补录001.lean#L635) |
+| [天津市供热用热条例](原文/天津市供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec02b8e586f64) | 45 | [第 7 条 · 义务](行为规范001.lean#L120) · [第 21 条 · 任一情形](条文补录001.lean#L648) · [第 23 条 · 义务](行为规范001.lean#L124) · [第 26 条 · 义务](行为规范001.lean#L128) · [第 31 条 · 义务](行为规范001.lean#L132) · [第 39 条 · 罚款区间](条文补录001.lean#L665) · [第 40 条 · 罚款区间](条文补录001.lean#L680) · [第 41 条 · 罚款区间](数值规则.lean#L134) · [第 42 条 · 罚款区间](条文补录001.lean#L698) |
+| [天津市供电用电条例](原文/天津市供电用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752a4be9b8036f) | 52 | [第 5 条 · 义务](行为规范001.lean#L139) · [第 8 条 · 义务](行为规范001.lean#L143) · [第 13 条 · 义务](行为规范001.lean#L147) · [第 15 条 · 义务](行为规范001.lean#L151) · [第 17 条 · 日数余量](条文补录001.lean#L711) · [第 18 条 · 禁止行为](条文补录001.lean#L725) · [第 24 条 · 义务](行为规范001.lean#L155) · [第 28 条 · 期限余量](数值规则.lean#L150) · [第 34 条 · 义务](行为规范001.lean#L159) · [第 35 条 · 义务](行为规范001.lean#L163) · [第 37 条 · 义务](行为规范001.lean#L167) · [第 39 条 · 义务](行为规范001.lean#L171) · [第 40 条 · 禁止行为](条文补录001.lean#L743) · [第 45 条 · 罚款区间](条文补录001.lean#L761) · [第 46 条 · 罚款区间](条文补录001.lean#L774) · [第 48 条 · 罚款区间](条文补录001.lean#L787) |
+| [天津市促进会展业发展条例](原文/天津市促进会展业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192797037a11097) | 41 | [第 4 条 · 义务](行为规范001.lean#L178) · [第 7 条 · 义务](行为规范001.lean#L182) · [第 8 条 · 义务](行为规范001.lean#L186) · [第 9 条 · 义务](行为规范001.lean#L190) · [第 10 条 · 义务](行为规范001.lean#L194) · [第 12 条 · 义务](行为规范001.lean#L198) · [第 15 条 · 义务](行为规范001.lean#L202) · [第 16 条 · 义务](行为规范001.lean#L206) · [第 17 条 · 义务](行为规范001.lean#L210) · [第 18 条 · 义务](行为规范001.lean#L214) · [第 20 条 · 义务](行为规范001.lean#L218) · [第 22 条 · 义务](行为规范001.lean#L222) · [第 26 条 · 义务](行为规范001.lean#L226) · [第 27 条 · 义务](行为规范001.lean#L230) · [第 31 条 · 义务](行为规范001.lean#L234) · [第 32 条 · 义务](行为规范001.lean#L238) · [第 33 条 · 义务](行为规范001.lean#L242) · [第 37 条 · 义务](行为规范001.lean#L246) · [第 38 条 · 义务](行为规范001.lean#L250) · [第 39 条 · 义务](行为规范001.lean#L254) · [第 41 条 · 施行日](条文补录001.lean#L800) |
+| [天津市促进大数据发展应用条例](原文/天津市促进大数据发展应用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167ee680a6e49d3) | 57 | [第 6 条 · 义务](行为规范001.lean#L261) · [第 11 条 · 义务](行为规范001.lean#L265) · [第 12 条 · 义务](行为规范001.lean#L269) · [第 14 条 · 义务](行为规范001.lean#L273) · [第 17 条 · 工作日数余量](条文补录001.lean#L813) · [第 20 条 · 义务](行为规范001.lean#L277) · [第 23 条 · 期限余量](数值规则.lean#L163) · [第 24 条 · 义务](行为规范001.lean#L281) · [第 31 条 · 义务](行为规范001.lean#L285) · [第 32 条 · 义务](行为规范001.lean#L289) · [第 33 条 · 义务](行为规范001.lean#L293) · [第 34 条 · 义务](行为规范001.lean#L297) · [第 35 条 · 义务](行为规范001.lean#L301) · [第 36 条 · 义务](行为规范001.lean#L305) · [第 37 条 · 义务](行为规范001.lean#L309) · [第 38 条 · 义务](行为规范001.lean#L313) · [第 40 条 · 义务](行为规范001.lean#L317) · [第 41 条 · 义务](行为规范001.lean#L321) · [第 45 条 · 义务](行为规范001.lean#L325) · [第 48 条 · 义务](行为规范001.lean#L329) · [第 49 条 · 义务](行为规范001.lean#L333) · [第 57 条 · 施行日](条文补录001.lean#L827) |
+| [天津市促进智能网联汽车发展条例](原文/天津市促进智能网联汽车发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad9400b019ae84088b23c6f) | 43 | [第 4 条 · 义务](行为规范001.lean#L340) · [第 14 条 · 义务](行为规范001.lean#L344) · [第 15 条 · 义务](行为规范001.lean#L348) · [第 16 条 · 义务](行为规范001.lean#L352) · [第 17 条 · 义务](行为规范001.lean#L356) · [第 19 条 · 义务](行为规范001.lean#L360) · [第 21 条 · 义务](行为规范001.lean#L364) · [第 25 条 · 义务](行为规范001.lean#L368) · [第 35 条 · 义务](行为规范001.lean#L372) · [第 43 条 · 施行日](条文补录001.lean#L840) |
+| [天津市促进科技成果转化条例](原文/天津市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ea884aa2085) | 49 | [第 4 条 · 义务](行为规范001.lean#L379) · [第 7 条 · 义务](行为规范001.lean#L383) · [第 8 条 · 义务](行为规范001.lean#L387) · [第 30 条 · 任一情形](条文补录001.lean#L853) · [第 42 条 · 禁止行为](条文补录001.lean#L871) |
+| [天津市全民阅读促进条例](原文/天津市全民阅读促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661829cb383e) | 34 | [第 4 条 · 义务](行为规范001.lean#L394) · [第 8 条 · 义务](行为规范001.lean#L398) · [第 9 条 · 义务](行为规范001.lean#L402) · [第 10 条 · 义务](行为规范001.lean#L406) · [第 11 条 · 义务](行为规范001.lean#L410) · [第 13 条 · 义务](行为规范001.lean#L414) · [第 15 条 · 义务](行为规范001.lean#L418) · [第 16 条 · 义务](行为规范001.lean#L422) · [第 28 条 · 义务](行为规范001.lean#L426) · [第 29 条 · 义务](行为规范001.lean#L430) · [第 34 条 · 施行日](条文补录001.lean#L891) |
+| [天津市公共交通治安管理条例](原文/天津市公共交通治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ce3737c5a) | 25 | [第 5 条 · 日数余量](条文补录001.lean#L904) · [第 6 条 · 义务](行为规范001.lean#L437) · [第 17 条 · 罚款区间](条文补录001.lean#L918) · [第 18 条 · 罚款区间](条文补录001.lean#L932) · [第 19 条 · 罚款区间](数值规则.lean#L177) |
+| [天津市公共消防设施管理条例](原文/天津市公共消防设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922895160192799bd23478c6) | 42 | [第 3 条 · 义务](行为规范001.lean#L444) · [第 12 条 · 义务](行为规范001.lean#L448) · [第 16 条 · 义务](行为规范001.lean#L452) · [第 17 条 · 义务](行为规范001.lean#L456) · [第 20 条 · 工作日数余量](条文补录001.lean#L945) · [第 22 条 · 义务](行为规范001.lean#L460) · [第 26 条 · 义务](行为规范001.lean#L464) · [第 27 条 · 义务](行为规范001.lean#L468) · [第 39 条 · 罚款区间](数值规则.lean#L190) · [第 42 条 · 施行日](条文补录001.lean#L959) |
+| [天津市公共电信基础设施建设和保护条例](原文/天津市公共电信基础设施建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f2b2c729c) | 29 | [第 4 条 · 义务](行为规范001.lean#L475) · [第 10 条 · 义务](行为规范001.lean#L479) · [第 22 条 · 禁止行为](条文补录001.lean#L972) · [第 25 条 · 罚款区间](条文补录001.lean#L990) · [第 26 条 · 罚款区间](条文补录001.lean#L1003) · [第 27 条 · 罚款区间](数值规则.lean#L208) |
+| [天津市公园条例](原文/天津市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6fd7f07d3) | 37 | [第 4 条 · 义务](行为规范001.lean#L486) · [第 8 条 · 义务](行为规范001.lean#L490) · [第 19 条 · 义务](行为规范001.lean#L494) · [第 31 条 · 罚款区间](数值规则.lean#L221) · [第 32 条 · 罚款区间](条文补录001.lean#L1021) |
+| [天津市公安机关警务辅助人员管理条例](原文/天津市公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ec07182f34) | 29 | [第 4 条 · 义务](行为规范001.lean#L501) · [第 6 条 · 义务](行为规范001.lean#L505) · [第 7 条 · 义务](行为规范001.lean#L509) · [第 8 条 · 全部条件](条文补录001.lean#L1037) · [第 10 条 · 任一情形](条文补录001.lean#L1056) · [第 13 条 · 义务](行为规范001.lean#L513) · [第 14 条 · 义务](行为规范001.lean#L517) · [第 17 条 · 任一情形](条文补录001.lean#L1073) · [第 23 条 · 义务](行为规范001.lean#L521) |
+| [天津市公路管理条例](原文/天津市公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016835beb3b10891) | 60 | [第 4 条 · 义务](行为规范001.lean#L528) · [第 14 条 · 禁止](行为规范001.lean#L532) · [第 21 条 · 义务](行为规范001.lean#L536) · [第 22 条 · 义务](行为规范001.lean#L540) · [第 26 条 · 义务](行为规范001.lean#L544) · [第 30 条 · 期限余量](数值规则.lean#L234) · [第 47 条 · 义务](行为规范001.lean#L548) · [第 53 条 · 义务](行为规范001.lean#L552) · [第 56 条 · 罚款区间](条文补录001.lean#L1091) |
 | [天津市养犬管理条例](原文/天津市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d003f30fd1) | 34 | [第 8 条 · 全部条件](条文补录001.lean#L1105) · [第 9 条 · 全部条件](条文补录001.lean#L1121) · [第 13 条 · 日数余量](条文补录001.lean#L1137) · [第 17 条 · 日数余量](条文补录001.lean#L1152) · [第 21 条 · 期限余量](数值规则.lean#L248) · [第 26 条 · 罚款区间](条文补录001.lean#L1168) · [第 27 条 · 罚款区间](条文补录001.lean#L1181) · [第 28 条 · 罚款区间](条文补录001.lean#L1195) · [第 29 条 · 罚款区间](条文补录001.lean#L1208) · [第 30 条 · 罚款区间](条文补录001.lean#L1221) · [第 31 条 · 罚款区间](条文补录001.lean#L1235) |
-| [天津市养老服务促进条例](原文/天津市养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7cbadb628c) | 54 | [第 54 条 · 施行日](条文补录001.lean#L1248) |
-| [天津市农业机械化促进条例](原文/天津市农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcae57063176c) | 54 | [第 39 条 · 工作日数余量](条文补录001.lean#L1261) · [第 40 条 · 工作日数余量](条文补录001.lean#L1275) · [第 48 条 · 罚款区间](条文补录001.lean#L1288) · [第 49 条 · 罚款区间](数值规则.lean#L261) · [第 50 条 · 罚款区间](条文补录001.lean#L1302) |
-| [天津市农村集体资产管理条例](原文/天津市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a9fe1a2f09) | 29 | [第 11 条 · 任一情形](条文补录001.lean#L1315) · [第 21 条 · 期限余量](数值规则.lean#L274) |
-| [天津市农民教育培训条例](原文/天津市农民教育培训条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf2aa20f0d) | 24 | [第 21 条 · 罚款区间](数值规则.lean#L287) |
-| [天津市农药管理条例](原文/天津市农药管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc097369329b) | 52 | [第 10 条 · 工作日数余量](条文补录001.lean#L1334) · [第 18 条 · 全部条件](条文补录001.lean#L1347) · [第 40 条 · 罚款区间](数值规则.lean#L305) · [第 41 条 · 罚款区间](条文补录001.lean#L1365) · [第 42 条 · 罚款区间](条文补录001.lean#L1378) · [第 44 条 · 罚款区间](条文补录001.lean#L1391) · [第 46 条 · 罚款区间](条文补录001.lean#L1404) · [第 47 条 · 罚款区间](条文补录001.lean#L1417) · [第 48 条 · 罚款区间](条文补录001.lean#L1430) |
-| [天津市制定地方性法规听证办法](原文/天津市制定地方性法规听证办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128384d1877c6) | 24 | [第 4 条 · 任一情形](条文补录001.lean#L1444) · [第 20 条 · 期限余量](数值规则.lean#L318) |
-| [天津市动物防疫条例](原文/天津市动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4ecb842580) | 75 | [第 65 条 · 罚款区间](条文补录001.lean#L1460) · [第 66 条 · 罚款区间](条文补录001.lean#L1473) · [第 67 条 · 罚款区间](条文补录001.lean#L1487) · [第 68 条 · 罚款区间](数值规则.lean#L336) · [第 69 条 · 罚款区间](条文补录001.lean#L1501) · [第 70 条 · 罚款区间](条文补录001.lean#L1514) · [第 71 条 · 罚款区间](条文补录001.lean#L1528) · [第 72 条 · 罚款区间](条文补录001.lean#L1541) · [第 73 条 · 罚款区间](条文补录001.lean#L1561) · [第 75 条 · 施行日](条文补录001.lean#L1579) |
-| [天津市劳动和社会保障监察条例](原文/天津市劳动和社会保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a56b812ef3) | 32 | [第 18 条 · 日数余量](条文补录001.lean#L1592) · [第 20 条 · 期限余量](数值规则.lean#L349) · [第 24 条 · 罚款区间](条文补录001.lean#L1609) · [第 25 条 · 罚款区间](条文补录001.lean#L1622) · [第 26 条 · 罚款区间](条文补录001.lean#L1635) · [第 27 条 · 罚款区间](条文补录001.lean#L1651) · [第 29 条 · 罚款区间](条文补录001.lean#L1665) |
+| [天津市养老服务促进条例](原文/天津市养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7cbadb628c) | 54 | [第 4 条 · 义务](行为规范001.lean#L559) · [第 10 条 · 义务](行为规范001.lean#L563) · [第 13 条 · 义务](行为规范001.lean#L567) · [第 16 条 · 义务](行为规范001.lean#L571) · [第 17 条 · 义务](行为规范001.lean#L575) · [第 18 条 · 义务](行为规范001.lean#L579) · [第 25 条 · 义务](行为规范001.lean#L583) · [第 30 条 · 义务](行为规范001.lean#L587) · [第 33 条 · 义务](行为规范001.lean#L591) · [第 35 条 · 义务](行为规范001.lean#L595) · [第 41 条 · 义务](行为规范001.lean#L599) · [第 44 条 · 义务](行为规范001.lean#L603) · [第 54 条 · 施行日](条文补录001.lean#L1248) |
+| [天津市农业机械化促进条例](原文/天津市农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcae57063176c) | 54 | [第 3 条 · 义务](行为规范001.lean#L610) · [第 7 条 · 义务](行为规范001.lean#L614) · [第 11 条 · 义务](行为规范001.lean#L618) · [第 12 条 · 义务](行为规范001.lean#L622) · [第 13 条 · 义务](行为规范001.lean#L626) · [第 18 条 · 义务](行为规范001.lean#L630) · [第 22 条 · 义务](行为规范001.lean#L634) · [第 24 条 · 义务](行为规范001.lean#L638) · [第 26 条 · 义务](行为规范001.lean#L642) · [第 27 条 · 义务](行为规范001.lean#L646) · [第 28 条 · 义务](行为规范001.lean#L650) · [第 33 条 · 义务](行为规范001.lean#L654) · [第 38 条 · 义务](行为规范001.lean#L658) · [第 39 条 · 工作日数余量](条文补录001.lean#L1261) · [第 40 条 · 工作日数余量](条文补录001.lean#L1275) · [第 43 条 · 义务](行为规范001.lean#L662) · [第 44 条 · 义务](行为规范001.lean#L666) · [第 48 条 · 罚款区间](条文补录001.lean#L1288) · [第 49 条 · 罚款区间](数值规则.lean#L261) · [第 50 条 · 罚款区间](条文补录001.lean#L1302) |
+| [天津市农村集体资产管理条例](原文/天津市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a9fe1a2f09) | 29 | [第 11 条 · 任一情形](条文补录001.lean#L1315) · [第 12 条 · 义务](行为规范001.lean#L673) · [第 13 条 · 义务](行为规范001.lean#L677) · [第 14 条 · 义务](行为规范001.lean#L681) · [第 16 条 · 义务](行为规范001.lean#L685) · [第 19 条 · 义务](行为规范001.lean#L689) · [第 21 条 · 期限余量](数值规则.lean#L274) |
+| [天津市农民教育培训条例](原文/天津市农民教育培训条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf2aa20f0d) | 24 | [第 8 条 · 义务](行为规范001.lean#L696) · [第 13 条 · 义务](行为规范001.lean#L700) · [第 19 条 · 义务](行为规范001.lean#L704) · [第 21 条 · 罚款区间](数值规则.lean#L287) |
+| [天津市农药管理条例](原文/天津市农药管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc097369329b) | 52 | [第 3 条 · 义务](行为规范001.lean#L711) · [第 6 条 · 义务](行为规范001.lean#L715) · [第 10 条 · 工作日数余量](条文补录001.lean#L1334) · [第 13 条 · 义务](行为规范001.lean#L719) · [第 15 条 · 义务](行为规范001.lean#L723) · [第 18 条 · 全部条件](条文补录001.lean#L1347) · [第 22 条 · 义务](行为规范001.lean#L727) · [第 25 条 · 义务](行为规范001.lean#L731) · [第 33 条 · 义务](行为规范001.lean#L735) · [第 34 条 · 义务](行为规范001.lean#L739) · [第 39 条 · 义务](行为规范001.lean#L743) · [第 40 条 · 罚款区间](数值规则.lean#L305) · [第 41 条 · 罚款区间](条文补录001.lean#L1365) · [第 42 条 · 罚款区间](条文补录001.lean#L1378) · [第 44 条 · 罚款区间](条文补录001.lean#L1391) · [第 46 条 · 罚款区间](条文补录001.lean#L1404) · [第 47 条 · 罚款区间](条文补录001.lean#L1417) · [第 48 条 · 罚款区间](条文补录001.lean#L1430) |
+| [天津市制定地方性法规听证办法](原文/天津市制定地方性法规听证办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128384d1877c6) | 24 | [第 4 条 · 任一情形](条文补录001.lean#L1444) · [第 10 条 · 义务](行为规范001.lean#L750) · [第 18 条 · 义务](行为规范001.lean#L754) · [第 20 条 · 期限余量](数值规则.lean#L318) |
+| [天津市动物防疫条例](原文/天津市动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4ecb842580) | 75 | [第 4 条 · 义务](行为规范001.lean#L761) · [第 12 条 · 义务](行为规范001.lean#L765) · [第 20 条 · 义务](行为规范001.lean#L769) · [第 21 条 · 义务](行为规范001.lean#L773) · [第 28 条 · 义务](行为规范001.lean#L777) · [第 30 条 · 义务](行为规范001.lean#L781) · [第 31 条 · 义务](行为规范001.lean#L785) · [第 35 条 · 禁止](行为规范001.lean#L789) · [第 37 条 · 义务](行为规范001.lean#L793) · [第 47 条 · 义务](行为规范001.lean#L797) · [第 52 条 · 义务](行为规范001.lean#L801) · [第 55 条 · 义务](行为规范001.lean#L805) · [第 57 条 · 义务](行为规范001.lean#L809) · [第 65 条 · 罚款区间](条文补录001.lean#L1460) · [第 66 条 · 罚款区间](条文补录001.lean#L1473) · [第 67 条 · 罚款区间](条文补录001.lean#L1487) · [第 68 条 · 罚款区间](数值规则.lean#L336) · [第 69 条 · 罚款区间](条文补录001.lean#L1501) · [第 70 条 · 罚款区间](条文补录001.lean#L1514) · [第 71 条 · 罚款区间](条文补录001.lean#L1528) · [第 72 条 · 罚款区间](条文补录001.lean#L1541) · [第 73 条 · 罚款区间](条文补录001.lean#L1561) · [第 75 条 · 施行日](条文补录001.lean#L1579) |
+| [天津市劳动和社会保障监察条例](原文/天津市劳动和社会保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a56b812ef3) | 32 | [第 17 条 · 义务](行为规范001.lean#L816) · [第 18 条 · 日数余量](条文补录001.lean#L1592) · [第 20 条 · 期限余量](数值规则.lean#L349) · [第 24 条 · 罚款区间](条文补录001.lean#L1609) · [第 25 条 · 罚款区间](条文补录001.lean#L1622) · [第 26 条 · 罚款区间](条文补录001.lean#L1635) · [第 27 条 · 罚款区间](条文补录001.lean#L1651) · [第 29 条 · 罚款区间](条文补录001.lean#L1665) |
 | [天津市区级以下人民代表大会代表选举实施细则](原文/天津市区级以下人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d7647694e4f1d) | 64 | [第 17 条 · 日数余量](条文补录001.lean#L1683) · [第 31 条 · 期限余量](数值规则.lean#L362) |
-| [天津市医疗纠纷处置条例](原文/天津市医疗纠纷处置条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c419a604fe) | 40 | [第 19 条 · 期限余量](数值规则.lean#L375) · [第 24 条 · 工作日数余量](条文补录001.lean#L1697) · [第 35 条 · 任一情形](条文补录001.lean#L1710) |
-| [天津市华侨权益保护条例](原文/天津市华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585bf79401a16) | 35 | [第 35 条 · 施行日](条文补录001.lean#L1728) |
-| [天津市历史文化名城保护条例](原文/天津市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a156974ced439f) | 50 | [第 50 条 · 施行日](条文补录001.lean#L1741) |
-| [天津市历史风貌建筑保护条例](原文/天津市历史风貌建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebffaec346638) | 49 | [第 24 条 · 禁止行为](条文补录001.lean#L1754) · [第 41 条 · 罚款区间](条文补录001.lean#L1776) · [第 42 条 · 罚款区间](条文补录001.lean#L1791) · [第 44 条 · 罚款区间](数值规则.lean#L388) · [第 45 条 · 罚款区间](条文补录001.lean#L1804) |
-| [天津市反食品浪费若干规定](原文/天津市反食品浪费若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a3dc5eb2617) | 34 | [第 31 条 · 罚款区间](条文补录001.lean#L1817) · [第 32 条 · 罚款区间](条文补录001.lean#L1831) · [第 33 条 · 罚款区间](数值规则.lean#L401) |
-| [天津市司法鉴定管理条例](原文/天津市司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ea09712f1e) | 46 | [第 12 条 · 任一情形](条文补录001.lean#L1844) · [第 15 条 · 任一情形](条文补录001.lean#L1863) · [第 16 条 · 任一情形](条文补录001.lean#L1880) · [第 26 条 · 任一情形](条文补录001.lean#L1898) · [第 37 条 · 任一情形](条文补录001.lean#L1917) · [第 41 条 · 罚款区间](数值规则.lean#L414) |
-| [天津市商品房管理条例](原文/天津市商品房管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef80c3e4d2dd4) | 44 | [第 9 条 · 期限余量](数值规则.lean#L427) · [第 11 条 · 工作日数余量](条文补录001.lean#L1936) · [第 14 条 · 日数余量](条文补录001.lean#L1955) · [第 17 条 · 工作日数余量](条文补录001.lean#L1970) · [第 22 条 · 日数余量](条文补录001.lean#L1991) · [第 34 条 · 日数余量](条文补录001.lean#L2005) · [第 35 条 · 日数余量](条文补录001.lean#L2018) · [第 37 条 · 任一情形](条文补录001.lean#L2038) · [第 38 条 · 任一情形](条文补录001.lean#L2055) · [第 41 条 · 罚款区间](条文补录001.lean#L2073) |
-| [天津市图书报刊管理条例](原文/天津市图书报刊管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcca493b3b8a) | 38 | [第 6 条 · 日数余量](条文补录001.lean#L2086) · [第 13 条 · 日数余量](条文补录001.lean#L2102) · [第 19 条 · 日数余量](条文补录001.lean#L2119) · [第 25 条 · 期限余量](数值规则.lean#L441) · [第 28 条 · 日数余量](条文补录001.lean#L2134) · [第 30 条 · 日数余量](条文补录001.lean#L2148) |
-| [天津市土地管理条例](原文/天津市土地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8e9144b21d00) | 81 | [第 16 条 · 日数余量](条文补录001.lean#L2163) · [第 40 条 · 期限余量](数值规则.lean#L456) · [第 43 条 · 日数余量](条文补录001.lean#L2177) · [第 74 条 · 罚款区间](条文补录001.lean#L2192) · [第 75 条 · 罚款区间](条文补录001.lean#L2206) · [第 78 条 · 日数余量](条文补录001.lean#L2219) |
-| [天津市土壤污染防治条例](原文/天津市土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcadc4da116f8) | 59 | [第 41 条 · 任一情形](条文补录001.lean#L2232) · [第 56 条 · 罚款区间](条文补录001.lean#L2248) · [第 57 条 · 罚款区间](数值规则.lean#L470) |
-| [天津市地下空间规划管理条例](原文/天津市地下空间规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff09a0a63d6) | 53 | [第 46 条 · 罚款区间](条文补录001.lean#L2267) · [第 47 条 · 罚款区间](数值规则.lean#L483) |
-| [天津市地名管理条例](原文/天津市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835a607e108e0) | 32 | [第 13 条 · 工作日数余量](条文补录001.lean#L2284) · [第 18 条 · 任一情形](条文补录001.lean#L2299) · [第 26 条 · 期限余量](数值规则.lean#L496) · [第 30 条 · 罚款区间](条文补录001.lean#L2316) |
-| [天津市地方性法规制定条例](原文/天津市地方性法规制定条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ada9fbf018b1c5c49b37e03) | 69 | [第 43 条 · 任一情形](条文补录001.lean#L2334) |
-| [天津市地方金融监督管理条例](原文/天津市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7e829db52567) | 44 | [第 36 条 · 罚款区间](数值规则.lean#L509) · [第 37 条 · 罚款区间](条文补录001.lean#L2349) · [第 38 条 · 罚款区间](条文补录001.lean#L2362) · [第 39 条 · 罚款区间](条文补录001.lean#L2375) · [第 40 条 · 罚款区间](条文补录001.lean#L2390) |
-| [天津市城乡规划条例](原文/天津市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebac83c216a7f) | 89 | [第 15 条 · 工作日数余量](条文补录001.lean#L2403) · [第 30 条 · 任一情形](条文补录001.lean#L2418) · [第 46 条 · 工作日数余量](条文补录001.lean#L2435) · [第 47 条 · 期限余量](数值规则.lean#L522) · [第 53 条 · 工作日数余量](条文补录001.lean#L2449) · [第 65 条 · 工作日数余量](条文补录001.lean#L2469) · [第 67 条 · 日数余量](条文补录001.lean#L2484) · [第 74 条 · 任一情形](条文补录001.lean#L2497) · [第 78 条 · 罚款区间](条文补录001.lean#L2513) · [第 79 条 · 罚款区间](条文补录001.lean#L2526) · [第 80 条 · 罚款区间](条文补录001.lean#L2539) · [第 81 条 · 罚款区间](条文补录001.lean#L2553) · [第 85 条 · 罚款区间](条文补录001.lean#L2566) |
-| [天津市城市供水用水条例](原文/天津市城市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4633a0256a) | 61 | [第 54 条 · 罚款区间](数值规则.lean#L535) · [第 55 条 · 罚款区间](条文补录002.lean#L14) · [第 56 条 · 任一情形](条文补录002.lean#L32) · [第 57 条 · 罚款区间](条文补录002.lean#L49) · [第 58 条 · 罚款区间](条文补录002.lean#L68) |
-| [天津市城市更新条例](原文/天津市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93ff5019ae84adbe23ab5) | 44 | [第 44 条 · 施行日](条文补录002.lean#L86) |
-| [天津市城市道路管理条例](原文/天津市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8990c302e9a) | 51 | [第 22 条 · 禁止行为](条文补录002.lean#L99) · [第 31 条 · 日数余量](条文补录002.lean#L123) · [第 34 条 · 禁止行为](条文补录002.lean#L136) · [第 38 条 · 罚款区间](条文补录002.lean#L157) · [第 39 条 · 罚款区间](条文补录002.lean#L170) · [第 40 条 · 罚款区间](条文补录002.lean#L183) · [第 41 条 · 罚款区间](数值规则.lean#L551) · [第 42 条 · 罚款区间](条文补录002.lean#L196) · [第 43 条 · 罚款区间](条文补录002.lean#L209) |
-| [天津市城镇排水和再生水利用管理条例](原文/天津市城镇排水和再生水利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1a9db5470a) | 72 | [第 17 条 · 日数余量](条文补录002.lean#L222) · [第 25 条 · 日数余量](条文补录002.lean#L236) · [第 57 条 · 罚款区间](条文补录002.lean#L250) · [第 58 条 · 罚款区间](条文补录002.lean#L263) · [第 59 条 · 罚款区间](条文补录002.lean#L277) · [第 61 条 · 罚款区间](条文补录002.lean#L290) · [第 62 条 · 罚款区间](条文补录002.lean#L303) · [第 64 条 · 罚款区间](数值规则.lean#L564) · [第 65 条 · 罚款区间](条文补录002.lean#L317) · [第 66 条 · 罚款区间](条文补录002.lean#L330) · [第 67 条 · 罚款区间](条文补录002.lean#L343) · [第 68 条 · 罚款区间](条文补录002.lean#L356) · [第 69 条 · 罚款区间](条文补录002.lean#L369) |
-| [天津市基因和细胞产业促进条例](原文/天津市基因和细胞产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dd3d0189aac3d3ef5681) | 63 | [第 63 条 · 施行日](条文补录002.lean#L385) |
-| [天津市基本农田保护条例](原文/天津市基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a2acf62edd) | 35 | [第 22 条 · 禁止行为](条文补录002.lean#L398) · [第 29 条 · 任一情形](条文补录002.lean#L415) |
-| [天津市基本医疗保险条例](原文/天津市基本医疗保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcaeae7b917b8) | 52 | [第 10 条 · 期限余量](数值规则.lean#L577) · [第 49 条 · 任一情形](条文补录002.lean#L432) |
-| [天津市大气污染防治条例](原文/天津市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752ad5daa3046b) | 97 | [第 19 条 · 日数余量](条文补录002.lean#L450) · [第 77 条 · 罚款区间](条文补录002.lean#L464) · [第 78 条 · 罚款区间](条文补录002.lean#L479) · [第 79 条 · 罚款区间](条文补录002.lean#L492) · [第 80 条 · 罚款区间](条文补录002.lean#L507) · [第 81 条 · 罚款区间](条文补录002.lean#L520) · [第 83 条 · 罚款区间](条文补录002.lean#L533) · [第 84 条 · 罚款区间](条文补录002.lean#L548) · [第 85 条 · 罚款区间](条文补录002.lean#L564) · [第 86 条 · 罚款区间](条文补录002.lean#L579) · [第 87 条 · 罚款区间](条文补录002.lean#L592) · [第 88 条 · 罚款区间](条文补录002.lean#L610) · [第 90 条 · 罚款区间](条文补录002.lean#L627) · [第 92 条 · 期限余量](数值规则.lean#L592) |
-| [天津市大运河文化遗产保护传承利用条例](原文/天津市大运河文化遗产保护传承利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601948d1f98200706) | 52 | [第 17 条 · 期限余量](数值规则.lean#L605) · [第 52 条 · 施行日](条文补录002.lean#L640) |
-| [天津市失业保险条例](原文/天津市失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad264c46bd7) | 30 | [第 6 条 · 日数余量](条文补录002.lean#L653) · [第 15 条 · 期限余量](数值规则.lean#L620) · [第 16 条 · 日数余量](条文补录002.lean#L668) · [第 17 条 · 工作日数余量](条文补录002.lean#L682) · [第 21 条 · 任一情形](条文补录002.lean#L695) · [第 22 条 · 罚款区间](条文补录002.lean#L714) |
-| [天津市妇女权益保障条例](原文/天津市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199d21f9c946099) | 61 | [第 18 条 · 禁止行为](条文补录002.lean#L727) · [第 61 条 · 施行日](条文补录002.lean#L743) |
-| [天津市学前教育条例](原文/天津市学前教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753099f8ed03b8) | 46 | [第 40 条 · 罚款区间](数值规则.lean#L633) |
-| [天津市安全技术防范管理条例](原文/天津市安全技术防范管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe09a6d5fd3) | 22 | [第 6 条 · 期限余量](数值规则.lean#L649) · [第 10 条 · 禁止行为](条文补录002.lean#L756) · [第 12 条 · 日数余量](条文补录002.lean#L773) · [第 15 条 · 罚款区间](条文补录002.lean#L786) · [第 16 条 · 罚款区间](条文补录002.lean#L799) · [第 17 条 · 罚款区间](条文补录002.lean#L812) · [第 18 条 · 罚款区间](条文补录002.lean#L825) · [第 19 条 · 罚款区间](条文补录002.lean#L838) |
-| [天津市安全生产条例](原文/天津市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c019279ba0c5f5017) | 72 | [第 64 条 · 日数余量](条文补录002.lean#L851) · [第 66 条 · 罚款区间](条文补录002.lean#L866) · [第 67 条 · 罚款区间](条文补录002.lean#L879) · [第 68 条 · 罚款区间](数值规则.lean#L663) · [第 69 条 · 罚款区间](条文补录002.lean#L892) · [第 72 条 · 施行日](条文补录002.lean#L905) |
-| [天津市宗教事务条例](原文/天津市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174057aeb164dcf) | 64 | [第 7 条 · 日数余量](条文补录002.lean#L918) · [第 9 条 · 期限余量](数值规则.lean#L676) · [第 13 条 · 日数余量](条文补录002.lean#L932) · [第 16 条 · 日数余量](条文补录002.lean#L947) · [第 28 条 · 任一情形](条文补录002.lean#L960) · [第 30 条 · 日数余量](条文补录002.lean#L976) · [第 33 条 · 日数余量](条文补录002.lean#L990) · [第 59 条 · 罚款区间](条文补录002.lean#L1005) · [第 60 条 · 罚款区间](条文补录002.lean#L1018) |
-| [天津市实施《中华人民共和国反不正当竞争法》办法](原文/天津市实施《中华人民共和国反不正当竞争法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef91ed5913717) | 36 | [第 17 条 · 任一情形](条文补录002.lean#L1031) · [第 24 条 · 罚款区间](条文补录002.lean#L1049) · [第 26 条 · 罚款区间](条文补录002.lean#L1063) · [第 27 条 · 罚款区间](条文补录002.lean#L1076) · [第 29 条 · 罚款区间](条文补录002.lean#L1089) · [第 30 条 · 罚款区间](条文补录002.lean#L1102) · [第 31 条 · 罚款区间](数值规则.lean#L689) |
-| [天津市实施《中华人民共和国台湾同胞投资保护法》办法](原文/天津市实施《中华人民共和国台湾同胞投资保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198a7f1afaf0076) | 21 | [第 19 条 · 期限余量](数值规则.lean#L702) |
-| [天津市实施《中华人民共和国国防动员法》办法](原文/天津市实施《中华人民共和国国防动员法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d5fe6314ff) | 46 | [第 44 条 · 罚款区间](数值规则.lean#L716) |
-| [天津市实施《中华人民共和国工会法》办法](原文/天津市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289187019275c78834096c) | 46 | [第 43 条 · 任一情形](条文补录002.lean#L1115) · [第 46 条 · 施行日](条文补录002.lean#L1132) |
-| [天津市实施《中华人民共和国森林法》办法](原文/天津市实施《中华人民共和国森林法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b939e82f5c) | 51 | [第 35 条 · 期限余量](数值规则.lean#L734) |
-| [天津市实施《中华人民共和国母婴保健法》办法](原文/天津市实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d4f1043b4) | 41 | [第 19 条 · 任一情形](条文补录002.lean#L1145) · [第 29 条 · 日数余量](条文补录002.lean#L1162) · [第 30 条 · 期限余量](数值规则.lean#L751) · [第 37 条 · 罚款区间](条文补录002.lean#L1176) |
-| [天津市实施《中华人民共和国水土保持法》办法](原文/天津市实施《中华人民共和国水土保持法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf2eaa43417f) | 28 | [第 25 条 · 罚款区间](数值规则.lean#L765) · [第 26 条 · 罚款区间](条文补录002.lean#L1189) · [第 27 条 · 罚款区间](条文补录002.lean#L1202) |
-| [天津市实施《中华人民共和国水法》办法](原文/天津市实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a4a37f5265e) | 49 | [第 29 条 · 禁止行为](条文补录002.lean#L1215) · [第 32 条 · 全部条件](条文补录002.lean#L1234) · [第 35 条 · 罚款区间](条文补录002.lean#L1252) · [第 36 条 · 罚款区间](数值规则.lean#L778) · [第 38 条 · 罚款区间](条文补录002.lean#L1265) · [第 39 条 · 罚款区间](条文补录002.lean#L1279) · [第 40 条 · 罚款区间](条文补录002.lean#L1293) · [第 41 条 · 罚款区间](条文补录002.lean#L1307) · [第 42 条 · 罚款区间](条文补录002.lean#L1321) · [第 43 条 · 罚款区间](条文补录002.lean#L1335) · [第 44 条 · 罚款区间](条文补录002.lean#L1348) |
-| [天津市实施《中华人民共和国种子法》办法](原文/天津市实施《中华人民共和国种子法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d4016835a14e09080a) | 51 | [第 46 条 · 罚款区间](条文补录002.lean#L1362) · [第 47 条 · 罚款区间](数值规则.lean#L791) |
+| [天津市医疗纠纷处置条例](原文/天津市医疗纠纷处置条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c419a604fe) | 40 | [第 6 条 · 义务](行为规范001.lean#L823) · [第 13 条 · 义务](行为规范001.lean#L827) · [第 14 条 · 义务](行为规范001.lean#L831) · [第 19 条 · 期限余量](数值规则.lean#L375) · [第 24 条 · 工作日数余量](条文补录001.lean#L1697) · [第 28 条 · 义务](行为规范001.lean#L835) · [第 32 条 · 义务](行为规范001.lean#L839) · [第 35 条 · 任一情形](条文补录001.lean#L1710) |
+| [天津市华侨权益保护条例](原文/天津市华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585bf79401a16) | 35 | [第 5 条 · 义务](行为规范001.lean#L846) · [第 28 条 · 义务](行为规范001.lean#L850) · [第 31 条 · 义务](行为规范001.lean#L854) · [第 35 条 · 施行日](条文补录001.lean#L1728) |
+| [天津市历史文化名城保护条例](原文/天津市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a156974ced439f) | 50 | [第 4 条 · 义务](行为规范001.lean#L861) · [第 8 条 · 义务](行为规范001.lean#L865) · [第 21 条 · 义务](行为规范001.lean#L869) · [第 29 条 · 义务](行为规范001.lean#L873) · [第 30 条 · 义务](行为规范001.lean#L877) · [第 35 条 · 义务](行为规范001.lean#L881) · [第 41 条 · 义务](行为规范001.lean#L885) · [第 44 条 · 义务](行为规范001.lean#L889) · [第 45 条 · 义务](行为规范001.lean#L893) · [第 50 条 · 施行日](条文补录001.lean#L1741) |
+| [天津市历史风貌建筑保护条例](原文/天津市历史风貌建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebffaec346638) | 49 | [第 5 条 · 义务](行为规范001.lean#L900) · [第 24 条 · 禁止行为](条文补录001.lean#L1754) · [第 31 条 · 义务](行为规范001.lean#L904) · [第 35 条 · 义务](行为规范001.lean#L908) · [第 36 条 · 义务](行为规范001.lean#L912) · [第 37 条 · 义务](行为规范001.lean#L916) · [第 41 条 · 罚款区间](条文补录001.lean#L1776) · [第 42 条 · 罚款区间](条文补录001.lean#L1791) · [第 44 条 · 罚款区间](数值规则.lean#L388) · [第 45 条 · 罚款区间](条文补录001.lean#L1804) |
+| [天津市反食品浪费若干规定](原文/天津市反食品浪费若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a3dc5eb2617) | 34 | [第 4 条 · 义务](行为规范001.lean#L923) · [第 7 条 · 义务](行为规范001.lean#L927) · [第 8 条 · 义务](行为规范001.lean#L931) · [第 14 条 · 义务](行为规范001.lean#L935) · [第 19 条 · 义务](行为规范001.lean#L939) · [第 31 条 · 罚款区间](条文补录001.lean#L1817) · [第 32 条 · 罚款区间](条文补录001.lean#L1831) · [第 33 条 · 罚款区间](数值规则.lean#L401) |
+| [天津市司法鉴定管理条例](原文/天津市司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ea09712f1e) | 46 | [第 8 条 · 义务](行为规范001.lean#L946) · [第 12 条 · 任一情形](条文补录001.lean#L1844) · [第 15 条 · 任一情形](条文补录001.lean#L1863) · [第 16 条 · 任一情形](条文补录001.lean#L1880) · [第 21 条 · 义务](行为规范001.lean#L950) · [第 22 条 · 义务](行为规范001.lean#L954) · [第 23 条 · 禁止](行为规范001.lean#L958) · [第 26 条 · 任一情形](条文补录001.lean#L1898) · [第 37 条 · 任一情形](条文补录001.lean#L1917) · [第 41 条 · 罚款区间](数值规则.lean#L414) |
+| [天津市商品房管理条例](原文/天津市商品房管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef80c3e4d2dd4) | 44 | [第 8 条 · 义务](行为规范001.lean#L965) · [第 9 条 · 期限余量](数值规则.lean#L427) · [第 11 条 · 工作日数余量](条文补录001.lean#L1936) · [第 13 条 · 义务](行为规范001.lean#L969) · [第 14 条 · 日数余量](条文补录001.lean#L1955) · [第 17 条 · 工作日数余量](条文补录001.lean#L1970) · [第 22 条 · 日数余量](条文补录001.lean#L1991) · [第 34 条 · 日数余量](条文补录001.lean#L2005) · [第 35 条 · 日数余量](条文补录001.lean#L2018) · [第 37 条 · 任一情形](条文补录001.lean#L2038) · [第 38 条 · 任一情形](条文补录001.lean#L2055) · [第 41 条 · 罚款区间](条文补录001.lean#L2073) |
+| [天津市图书报刊管理条例](原文/天津市图书报刊管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcca493b3b8a) | 38 | [第 4 条 · 义务](行为规范001.lean#L976) · [第 6 条 · 日数余量](条文补录001.lean#L2086) · [第 13 条 · 日数余量](条文补录001.lean#L2102) · [第 19 条 · 日数余量](条文补录001.lean#L2119) · [第 25 条 · 期限余量](数值规则.lean#L441) · [第 28 条 · 日数余量](条文补录001.lean#L2134) · [第 30 条 · 日数余量](条文补录001.lean#L2148) |
+| [天津市土地管理条例](原文/天津市土地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8e9144b21d00) | 81 | [第 4 条 · 义务](行为规范001.lean#L983) · [第 10 条 · 义务](行为规范001.lean#L987) · [第 13 条 · 义务](行为规范001.lean#L991) · [第 14 条 · 义务](行为规范001.lean#L995) · [第 16 条 · 日数余量](条文补录001.lean#L2163) · [第 20 条 · 义务](行为规范001.lean#L999) · [第 23 条 · 义务](行为规范001.lean#L1003) · [第 26 条 · 义务](行为规范001.lean#L1007) · [第 33 条 · 义务](行为规范001.lean#L1011) · [第 34 条 · 义务](行为规范001.lean#L1015) · [第 39 条 · 义务](行为规范001.lean#L1019) · [第 40 条 · 期限余量](数值规则.lean#L456) · [第 43 条 · 日数余量](条文补录001.lean#L2177) · [第 67 条 · 义务](行为规范001.lean#L1023) · [第 68 条 · 义务](行为规范001.lean#L1027) · [第 74 条 · 罚款区间](条文补录001.lean#L2192) · [第 75 条 · 罚款区间](条文补录001.lean#L2206) · [第 78 条 · 日数余量](条文补录001.lean#L2219) |
+| [天津市土壤污染防治条例](原文/天津市土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcadc4da116f8) | 59 | [第 4 条 · 义务](行为规范001.lean#L1034) · [第 7 条 · 义务](行为规范001.lean#L1038) · [第 11 条 · 义务](行为规范001.lean#L1042) · [第 15 条 · 义务](行为规范001.lean#L1046) · [第 18 条 · 义务](行为规范001.lean#L1050) · [第 25 条 · 义务](行为规范001.lean#L1054) · [第 34 条 · 义务](行为规范001.lean#L1058) · [第 41 条 · 任一情形](条文补录001.lean#L2232) · [第 48 条 · 义务](行为规范001.lean#L1062) · [第 50 条 · 义务](行为规范001.lean#L1066) · [第 56 条 · 罚款区间](条文补录001.lean#L2248) · [第 57 条 · 罚款区间](数值规则.lean#L470) |
+| [天津市地下空间规划管理条例](原文/天津市地下空间规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff09a0a63d6) | 53 | [第 17 条 · 义务](行为规范001.lean#L1073) · [第 18 条 · 义务](行为规范001.lean#L1077) · [第 36 条 · 义务](行为规范001.lean#L1081) · [第 46 条 · 罚款区间](条文补录001.lean#L2267) · [第 47 条 · 罚款区间](数值规则.lean#L483) |
+| [天津市地名管理条例](原文/天津市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835a607e108e0) | 32 | [第 4 条 · 义务](行为规范001.lean#L1088) · [第 7 条 · 义务](行为规范001.lean#L1092) · [第 13 条 · 工作日数余量](条文补录001.lean#L2284) · [第 18 条 · 任一情形](条文补录001.lean#L2299) · [第 24 条 · 义务](行为规范001.lean#L1096) · [第 26 条 · 期限余量](数值规则.lean#L496) · [第 30 条 · 罚款区间](条文补录001.lean#L2316) |
+| [天津市地方性法规制定条例](原文/天津市地方性法规制定条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ada9fbf018b1c5c49b37e03) | 69 | [第 35 条 · 义务](行为规范001.lean#L1103) · [第 43 条 · 任一情形](条文补录001.lean#L2334) · [第 65 条 · 义务](行为规范001.lean#L1107) |
+| [天津市地方金融监督管理条例](原文/天津市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7e829db52567) | 44 | [第 4 条 · 义务](行为规范001.lean#L1114) · [第 12 条 · 义务](行为规范001.lean#L1118) · [第 13 条 · 义务](行为规范001.lean#L1122) · [第 19 条 · 义务](行为规范001.lean#L1126) · [第 22 条 · 义务](行为规范001.lean#L1130) · [第 23 条 · 义务](行为规范001.lean#L1134) · [第 25 条 · 义务](行为规范001.lean#L1138) · [第 26 条 · 义务](行为规范001.lean#L1142) · [第 27 条 · 义务](行为规范001.lean#L1146) · [第 28 条 · 义务](行为规范001.lean#L1150) · [第 30 条 · 义务](行为规范001.lean#L1154) · [第 31 条 · 义务](行为规范001.lean#L1158) · [第 36 条 · 罚款区间](数值规则.lean#L509) · [第 37 条 · 罚款区间](条文补录001.lean#L2349) · [第 38 条 · 罚款区间](条文补录001.lean#L2362) · [第 39 条 · 罚款区间](条文补录001.lean#L2375) · [第 40 条 · 罚款区间](条文补录001.lean#L2390) |
+| [天津市城乡规划条例](原文/天津市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebac83c216a7f) | 89 | [第 15 条 · 工作日数余量](条文补录001.lean#L2403) · [第 16 条 · 义务](行为规范001.lean#L1165) · [第 30 条 · 任一情形](条文补录001.lean#L2418) · [第 41 条 · 义务](行为规范001.lean#L1169) · [第 46 条 · 工作日数余量](条文补录001.lean#L2435) · [第 47 条 · 期限余量](数值规则.lean#L522) · [第 53 条 · 工作日数余量](条文补录001.lean#L2449) · [第 65 条 · 工作日数余量](条文补录001.lean#L2469) · [第 67 条 · 日数余量](条文补录001.lean#L2484) · [第 69 条 · 义务](行为规范001.lean#L1173) · [第 74 条 · 任一情形](条文补录001.lean#L2497) · [第 78 条 · 罚款区间](条文补录001.lean#L2513) · [第 79 条 · 罚款区间](条文补录001.lean#L2526) · [第 80 条 · 罚款区间](条文补录001.lean#L2539) · [第 81 条 · 罚款区间](条文补录001.lean#L2553) · [第 85 条 · 罚款区间](条文补录001.lean#L2566) |
+| [天津市城市供水用水条例](原文/天津市城市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4633a0256a) | 61 | [第 5 条 · 义务](行为规范002.lean#L12) · [第 8 条 · 义务](行为规范002.lean#L16) · [第 15 条 · 义务](行为规范002.lean#L20) · [第 16 条 · 义务](行为规范002.lean#L24) · [第 17 条 · 义务](行为规范002.lean#L28) · [第 18 条 · 义务](行为规范002.lean#L32) · [第 28 条 · 义务](行为规范002.lean#L36) · [第 30 条 · 义务](行为规范002.lean#L40) · [第 31 条 · 义务](行为规范002.lean#L44) · [第 36 条 · 禁止](行为规范002.lean#L48) · [第 41 条 · 义务](行为规范002.lean#L52) · [第 43 条 · 义务](行为规范002.lean#L56) · [第 48 条 · 义务](行为规范002.lean#L60) · [第 51 条 · 义务](行为规范002.lean#L64) · [第 54 条 · 罚款区间](数值规则.lean#L535) · [第 55 条 · 罚款区间](条文补录002.lean#L14) · [第 56 条 · 任一情形](条文补录002.lean#L32) · [第 57 条 · 罚款区间](条文补录002.lean#L49) · [第 58 条 · 罚款区间](条文补录002.lean#L68) |
+| [天津市城市更新条例](原文/天津市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93ff5019ae84adbe23ab5) | 44 | [第 5 条 · 义务](行为规范002.lean#L71) · [第 13 条 · 义务](行为规范002.lean#L75) · [第 31 条 · 义务](行为规范002.lean#L79) · [第 32 条 · 义务](行为规范002.lean#L83) · [第 40 条 · 义务](行为规范002.lean#L87) · [第 44 条 · 施行日](条文补录002.lean#L86) |
+| [天津市城市道路管理条例](原文/天津市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8990c302e9a) | 51 | [第 15 条 · 义务](行为规范002.lean#L94) · [第 22 条 · 禁止行为](条文补录002.lean#L99) · [第 31 条 · 日数余量](条文补录002.lean#L123) · [第 34 条 · 禁止行为](条文补录002.lean#L136) · [第 38 条 · 罚款区间](条文补录002.lean#L157) · [第 39 条 · 罚款区间](条文补录002.lean#L170) · [第 40 条 · 罚款区间](条文补录002.lean#L183) · [第 41 条 · 罚款区间](数值规则.lean#L551) · [第 42 条 · 罚款区间](条文补录002.lean#L196) · [第 43 条 · 罚款区间](条文补录002.lean#L209) |
+| [天津市城镇排水和再生水利用管理条例](原文/天津市城镇排水和再生水利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1a9db5470a) | 72 | [第 4 条 · 义务](行为规范002.lean#L101) · [第 7 条 · 义务](行为规范002.lean#L105) · [第 11 条 · 义务](行为规范002.lean#L109) · [第 12 条 · 义务](行为规范002.lean#L113) · [第 17 条 · 日数余量](条文补录002.lean#L222) · [第 18 条 · 义务](行为规范002.lean#L117) · [第 25 条 · 日数余量](条文补录002.lean#L236) · [第 26 条 · 义务](行为规范002.lean#L121) · [第 27 条 · 义务](行为规范002.lean#L125) · [第 28 条 · 义务](行为规范002.lean#L129) · [第 29 条 · 义务](行为规范002.lean#L133) · [第 34 条 · 义务](行为规范002.lean#L137) · [第 36 条 · 义务](行为规范002.lean#L141) · [第 40 条 · 义务](行为规范002.lean#L145) · [第 47 条 · 义务](行为规范002.lean#L149) · [第 54 条 · 义务](行为规范002.lean#L153) · [第 57 条 · 罚款区间](条文补录002.lean#L250) · [第 58 条 · 罚款区间](条文补录002.lean#L263) · [第 59 条 · 罚款区间](条文补录002.lean#L277) · [第 61 条 · 罚款区间](条文补录002.lean#L290) · [第 62 条 · 罚款区间](条文补录002.lean#L303) · [第 64 条 · 罚款区间](数值规则.lean#L564) · [第 65 条 · 罚款区间](条文补录002.lean#L317) · [第 66 条 · 罚款区间](条文补录002.lean#L330) · [第 67 条 · 罚款区间](条文补录002.lean#L343) · [第 68 条 · 罚款区间](条文补录002.lean#L356) · [第 69 条 · 罚款区间](条文补录002.lean#L369) |
+| [天津市基因和细胞产业促进条例](原文/天津市基因和细胞产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dd3d0189aac3d3ef5681) | 63 | [第 4 条 · 义务](行为规范002.lean#L160) · [第 16 条 · 义务](行为规范002.lean#L164) · [第 37 条 · 义务](行为规范002.lean#L168) · [第 38 条 · 义务](行为规范002.lean#L172) · [第 42 条 · 义务](行为规范002.lean#L176) · [第 45 条 · 义务](行为规范002.lean#L180) · [第 47 条 · 义务](行为规范002.lean#L184) · [第 48 条 · 义务](行为规范002.lean#L188) · [第 50 条 · 义务](行为规范002.lean#L192) · [第 51 条 · 义务](行为规范002.lean#L196) · [第 61 条 · 义务](行为规范002.lean#L200) · [第 63 条 · 施行日](条文补录002.lean#L385) |
+| [天津市基本农田保护条例](原文/天津市基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a2acf62edd) | 35 | [第 4 条 · 义务](行为规范002.lean#L207) · [第 6 条 · 义务](行为规范002.lean#L211) · [第 15 条 · 义务](行为规范002.lean#L215) · [第 22 条 · 禁止行为](条文补录002.lean#L398) · [第 23 条 · 义务](行为规范002.lean#L219) · [第 24 条 · 义务](行为规范002.lean#L223) · [第 25 条 · 义务](行为规范002.lean#L227) · [第 29 条 · 任一情形](条文补录002.lean#L415) |
+| [天津市基本医疗保险条例](原文/天津市基本医疗保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcaeae7b917b8) | 52 | [第 4 条 · 义务](行为规范002.lean#L234) · [第 7 条 · 义务](行为规范002.lean#L238) · [第 10 条 · 期限余量](数值规则.lean#L577) · [第 28 条 · 义务](行为规范002.lean#L242) · [第 29 条 · 义务](行为规范002.lean#L246) · [第 32 条 · 义务](行为规范002.lean#L250) · [第 39 条 · 义务](行为规范002.lean#L254) · [第 45 条 · 义务](行为规范002.lean#L258) · [第 49 条 · 任一情形](条文补录002.lean#L432) |
+| [天津市大气污染防治条例](原文/天津市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752ad5daa3046b) | 97 | [第 4 条 · 义务](行为规范002.lean#L265) · [第 9 条 · 义务](行为规范002.lean#L269) · [第 10 条 · 义务](行为规范002.lean#L273) · [第 19 条 · 日数余量](条文补录002.lean#L450) · [第 32 条 · 义务](行为规范002.lean#L277) · [第 37 条 · 义务](行为规范002.lean#L281) · [第 38 条 · 义务](行为规范002.lean#L285) · [第 50 条 · 义务](行为规范002.lean#L289) · [第 55 条 · 义务](行为规范002.lean#L293) · [第 70 条 · 义务](行为规范002.lean#L297) · [第 71 条 · 义务](行为规范002.lean#L301) · [第 72 条 · 义务](行为规范002.lean#L305) · [第 73 条 · 义务](行为规范002.lean#L309) · [第 77 条 · 罚款区间](条文补录002.lean#L464) · [第 78 条 · 罚款区间](条文补录002.lean#L479) · [第 79 条 · 罚款区间](条文补录002.lean#L492) · [第 80 条 · 罚款区间](条文补录002.lean#L507) · [第 81 条 · 罚款区间](条文补录002.lean#L520) · [第 83 条 · 罚款区间](条文补录002.lean#L533) · [第 84 条 · 罚款区间](条文补录002.lean#L548) · [第 85 条 · 罚款区间](条文补录002.lean#L564) · [第 86 条 · 罚款区间](条文补录002.lean#L579) · [第 87 条 · 罚款区间](条文补录002.lean#L592) · [第 88 条 · 罚款区间](条文补录002.lean#L610) · [第 90 条 · 罚款区间](条文补录002.lean#L627) · [第 92 条 · 期限余量](数值规则.lean#L592) |
+| [天津市大运河文化遗产保护传承利用条例](原文/天津市大运河文化遗产保护传承利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601948d1f98200706) | 52 | [第 4 条 · 义务](行为规范002.lean#L316) · [第 10 条 · 义务](行为规范002.lean#L320) · [第 11 条 · 义务](行为规范002.lean#L324) · [第 12 条 · 义务](行为规范002.lean#L328) · [第 17 条 · 期限余量](数值规则.lean#L605) · [第 18 条 · 义务](行为规范002.lean#L332) · [第 19 条 · 义务](行为规范002.lean#L336) · [第 20 条 · 义务](行为规范002.lean#L340) · [第 21 条 · 义务](行为规范002.lean#L344) · [第 26 条 · 义务](行为规范002.lean#L348) · [第 27 条 · 义务](行为规范002.lean#L352) · [第 30 条 · 义务](行为规范002.lean#L356) · [第 31 条 · 义务](行为规范002.lean#L360) · [第 33 条 · 义务](行为规范002.lean#L364) · [第 34 条 · 义务](行为规范002.lean#L368) · [第 36 条 · 义务](行为规范002.lean#L372) · [第 41 条 · 义务](行为规范002.lean#L376) · [第 44 条 · 义务](行为规范002.lean#L380) · [第 47 条 · 义务](行为规范002.lean#L384) · [第 52 条 · 施行日](条文补录002.lean#L640) |
+| [天津市失业保险条例](原文/天津市失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad264c46bd7) | 30 | [第 6 条 · 日数余量](条文补录002.lean#L653) · [第 7 条 · 义务](行为规范002.lean#L391) · [第 8 条 · 义务](行为规范002.lean#L395) · [第 11 条 · 义务](行为规范002.lean#L399) · [第 15 条 · 期限余量](数值规则.lean#L620) · [第 16 条 · 日数余量](条文补录002.lean#L668) · [第 17 条 · 工作日数余量](条文补录002.lean#L682) · [第 21 条 · 任一情形](条文补录002.lean#L695) · [第 22 条 · 罚款区间](条文补录002.lean#L714) |
+| [天津市妇女权益保障条例](原文/天津市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199d21f9c946099) | 61 | [第 18 条 · 禁止行为](条文补录002.lean#L727) · [第 24 条 · 义务](行为规范002.lean#L406) · [第 28 条 · 义务](行为规范002.lean#L410) · [第 32 条 · 义务](行为规范002.lean#L414) · [第 35 条 · 义务](行为规范002.lean#L418) · [第 40 条 · 禁止](行为规范002.lean#L422) · [第 41 条 · 义务](行为规范002.lean#L426) · [第 42 条 · 义务](行为规范002.lean#L430) · [第 44 条 · 义务](行为规范002.lean#L434) · [第 52 条 · 义务](行为规范002.lean#L438) · [第 54 条 · 义务](行为规范002.lean#L442) · [第 61 条 · 施行日](条文补录002.lean#L743) |
+| [天津市学前教育条例](原文/天津市学前教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753099f8ed03b8) | 46 | [第 5 条 · 义务](行为规范002.lean#L449) · [第 24 条 · 义务](行为规范002.lean#L453) · [第 25 条 · 义务](行为规范002.lean#L457) · [第 27 条 · 义务](行为规范002.lean#L461) · [第 28 条 · 义务](行为规范002.lean#L465) · [第 29 条 · 义务](行为规范002.lean#L469) · [第 37 条 · 义务](行为规范002.lean#L473) · [第 38 条 · 义务](行为规范002.lean#L477) · [第 40 条 · 罚款区间](数值规则.lean#L633) |
+| [天津市安全技术防范管理条例](原文/天津市安全技术防范管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe09a6d5fd3) | 22 | [第 5 条 · 义务](行为规范002.lean#L484) · [第 6 条 · 期限余量](数值规则.lean#L649) · [第 7 条 · 义务](行为规范002.lean#L488) · [第 10 条 · 禁止行为](条文补录002.lean#L756) · [第 11 条 · 义务](行为规范002.lean#L492) · [第 12 条 · 日数余量](条文补录002.lean#L773) · [第 14 条 · 禁止](行为规范002.lean#L496) · [第 15 条 · 罚款区间](条文补录002.lean#L786) · [第 16 条 · 罚款区间](条文补录002.lean#L799) · [第 17 条 · 罚款区间](条文补录002.lean#L812) · [第 18 条 · 罚款区间](条文补录002.lean#L825) · [第 19 条 · 罚款区间](条文补录002.lean#L838) |
+| [天津市安全生产条例](原文/天津市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c019279ba0c5f5017) | 72 | [第 5 条 · 义务](行为规范002.lean#L503) · [第 7 条 · 义务](行为规范002.lean#L507) · [第 10 条 · 义务](行为规范002.lean#L511) · [第 11 条 · 义务](行为规范002.lean#L515) · [第 12 条 · 义务](行为规范002.lean#L519) · [第 17 条 · 义务](行为规范002.lean#L523) · [第 19 条 · 义务](行为规范002.lean#L527) · [第 21 条 · 义务](行为规范002.lean#L531) · [第 24 条 · 义务](行为规范002.lean#L535) · [第 25 条 · 义务](行为规范002.lean#L539) · [第 28 条 · 义务](行为规范002.lean#L543) · [第 30 条 · 禁止](行为规范002.lean#L547) · [第 34 条 · 义务](行为规范002.lean#L551) · [第 35 条 · 义务](行为规范002.lean#L555) · [第 37 条 · 义务](行为规范002.lean#L559) · [第 44 条 · 义务](行为规范002.lean#L563) · [第 45 条 · 义务](行为规范002.lean#L567) · [第 46 条 · 义务](行为规范002.lean#L571) · [第 47 条 · 义务](行为规范002.lean#L575) · [第 48 条 · 义务](行为规范002.lean#L579) · [第 49 条 · 义务](行为规范002.lean#L583) · [第 50 条 · 义务](行为规范002.lean#L587) · [第 51 条 · 义务](行为规范002.lean#L591) · [第 53 条 · 义务](行为规范002.lean#L595) · [第 54 条 · 义务](行为规范002.lean#L599) · [第 57 条 · 义务](行为规范002.lean#L603) · [第 64 条 · 日数余量](条文补录002.lean#L851) · [第 66 条 · 罚款区间](条文补录002.lean#L866) · [第 67 条 · 罚款区间](条文补录002.lean#L879) · [第 68 条 · 罚款区间](数值规则.lean#L663) · [第 69 条 · 罚款区间](条文补录002.lean#L892) · [第 72 条 · 施行日](条文补录002.lean#L905) |
+| [天津市宗教事务条例](原文/天津市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174057aeb164dcf) | 64 | [第 7 条 · 日数余量](条文补录002.lean#L918) · [第 9 条 · 期限余量](数值规则.lean#L676) · [第 13 条 · 日数余量](条文补录002.lean#L932) · [第 16 条 · 日数余量](条文补录002.lean#L947) · [第 22 条 · 义务](行为规范002.lean#L610) · [第 28 条 · 任一情形](条文补录002.lean#L960) · [第 30 条 · 日数余量](条文补录002.lean#L976) · [第 33 条 · 日数余量](条文补录002.lean#L990) · [第 59 条 · 罚款区间](条文补录002.lean#L1005) · [第 60 条 · 罚款区间](条文补录002.lean#L1018) |
+| [天津市实施《中华人民共和国反不正当竞争法》办法](原文/天津市实施《中华人民共和国反不正当竞争法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef91ed5913717) | 36 | [第 4 条 · 义务](行为规范002.lean#L617) · [第 12 条 · 禁止](行为规范002.lean#L621) · [第 15 条 · 禁止](行为规范002.lean#L625) · [第 17 条 · 任一情形](条文补录002.lean#L1031) · [第 24 条 · 罚款区间](条文补录002.lean#L1049) · [第 26 条 · 罚款区间](条文补录002.lean#L1063) · [第 27 条 · 罚款区间](条文补录002.lean#L1076) · [第 29 条 · 罚款区间](条文补录002.lean#L1089) · [第 30 条 · 罚款区间](条文补录002.lean#L1102) · [第 31 条 · 罚款区间](数值规则.lean#L689) |
+| [天津市实施《中华人民共和国台湾同胞投资保护法》办法](原文/天津市实施《中华人民共和国台湾同胞投资保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198a7f1afaf0076) | 21 | [第 3 条 · 义务](行为规范002.lean#L632) · [第 19 条 · 期限余量](数值规则.lean#L702) |
+| [天津市实施《中华人民共和国国防动员法》办法](原文/天津市实施《中华人民共和国国防动员法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d5fe6314ff) | 46 | [第 4 条 · 义务](行为规范002.lean#L639) · [第 28 条 · 义务](行为规范002.lean#L643) · [第 31 条 · 义务](行为规范002.lean#L647) · [第 39 条 · 义务](行为规范002.lean#L651) · [第 44 条 · 罚款区间](数值规则.lean#L716) |
+| [天津市实施《中华人民共和国工会法》办法](原文/天津市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289187019275c78834096c) | 46 | [第 10 条 · 义务](行为规范002.lean#L658) · [第 16 条 · 义务](行为规范002.lean#L662) · [第 39 条 · 义务](行为规范002.lean#L666) · [第 43 条 · 任一情形](条文补录002.lean#L1115) · [第 46 条 · 施行日](条文补录002.lean#L1132) |
+| [天津市实施《中华人民共和国森林法》办法](原文/天津市实施《中华人民共和国森林法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b939e82f5c) | 51 | [第 4 条 · 义务](行为规范002.lean#L673) · [第 14 条 · 义务](行为规范002.lean#L677) · [第 24 条 · 义务](行为规范002.lean#L681) · [第 25 条 · 义务](行为规范002.lean#L685) · [第 35 条 · 期限余量](数值规则.lean#L734) |
+| [天津市实施《中华人民共和国母婴保健法》办法](原文/天津市实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d4f1043b4) | 41 | [第 3 条 · 义务](行为规范002.lean#L692) · [第 19 条 · 任一情形](条文补录002.lean#L1145) · [第 26 条 · 义务](行为规范002.lean#L696) · [第 29 条 · 日数余量](条文补录002.lean#L1162) · [第 30 条 · 期限余量](数值规则.lean#L751) · [第 37 条 · 罚款区间](条文补录002.lean#L1176) |
+| [天津市实施《中华人民共和国水土保持法》办法](原文/天津市实施《中华人民共和国水土保持法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf2eaa43417f) | 28 | [第 4 条 · 义务](行为规范002.lean#L703) · [第 5 条 · 义务](行为规范002.lean#L707) · [第 7 条 · 义务](行为规范002.lean#L711) · [第 10 条 · 义务](行为规范002.lean#L715) · [第 12 条 · 义务](行为规范002.lean#L719) · [第 23 条 · 义务](行为规范002.lean#L723) · [第 25 条 · 罚款区间](数值规则.lean#L765) · [第 26 条 · 罚款区间](条文补录002.lean#L1189) · [第 27 条 · 罚款区间](条文补录002.lean#L1202) |
+| [天津市实施《中华人民共和国水法》办法](原文/天津市实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a4a37f5265e) | 49 | [第 4 条 · 义务](行为规范002.lean#L730) · [第 6 条 · 义务](行为规范002.lean#L734) · [第 7 条 · 义务](行为规范002.lean#L738) · [第 13 条 · 义务](行为规范002.lean#L742) · [第 16 条 · 义务](行为规范002.lean#L746) · [第 19 条 · 义务](行为规范002.lean#L750) · [第 21 条 · 义务](行为规范002.lean#L754) · [第 29 条 · 禁止行为](条文补录002.lean#L1215) · [第 32 条 · 全部条件](条文补录002.lean#L1234) · [第 35 条 · 罚款区间](条文补录002.lean#L1252) · [第 36 条 · 罚款区间](数值规则.lean#L778) · [第 38 条 · 罚款区间](条文补录002.lean#L1265) · [第 39 条 · 罚款区间](条文补录002.lean#L1279) · [第 40 条 · 罚款区间](条文补录002.lean#L1293) · [第 41 条 · 罚款区间](条文补录002.lean#L1307) · [第 42 条 · 罚款区间](条文补录002.lean#L1321) · [第 43 条 · 罚款区间](条文补录002.lean#L1335) · [第 44 条 · 罚款区间](条文补录002.lean#L1348) |
+| [天津市实施《中华人民共和国种子法》办法](原文/天津市实施《中华人民共和国种子法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d4016835a14e09080a) | 51 | [第 4 条 · 义务](行为规范002.lean#L761) · [第 5 条 · 义务](行为规范002.lean#L765) · [第 6 条 · 义务](行为规范002.lean#L769) · [第 29 条 · 义务](行为规范002.lean#L773) · [第 32 条 · 义务](行为规范002.lean#L777) · [第 46 条 · 罚款区间](条文补录002.lean#L1362) · [第 47 条 · 罚款区间](数值规则.lean#L791) |
 | [天津市实施《中华人民共和国集会游行示威法》办法](原文/天津市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc2a9e0c7a) | 34 | [第 13 条 · 日数余量](条文补录002.lean#L1375) · [第 16 条 · 任一情形](条文补录002.lean#L1389) · [第 17 条 · 日数余量](条文补录002.lean#L1406) · [第 18 条 · 期限余量](数值规则.lean#L804) |
-| [天津市审计监督条例](原文/天津市审计监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dc2e241af8) | 34 | [第 22 条 · 工作日数余量](条文补录002.lean#L1419) · [第 24 条 · 日数余量](条文补录002.lean#L1433) · [第 27 条 · 期限余量](数值规则.lean#L817) · [第 28 条 · 工作日数余量](条文补录002.lean#L1446) · [第 29 条 · 日数余量](条文补录002.lean#L1460) |
-| [天津市客运公共交通管理条例](原文/天津市客运公共交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4200e0506) | 46 | [第 21 条 · 全部条件](条文补录002.lean#L1473) · [第 25 条 · 期限余量](数值规则.lean#L830) · [第 34 条 · 禁止行为](条文补录002.lean#L1490) · [第 38 条 · 工作日数余量](条文补录002.lean#L1508) · [第 39 条 · 罚款区间](条文补录002.lean#L1522) · [第 40 条 · 罚款区间](条文补录002.lean#L1535) · [第 41 条 · 罚款区间](条文补录002.lean#L1549) · [第 42 条 · 罚款区间](条文补录002.lean#L1562) · [第 43 条 · 罚款区间](条文补录002.lean#L1575) |
-| [天津市客运出租汽车管理条例](原文/天津市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc0dae3f3386) | 38 | [第 25 条 · 日数余量](条文补录002.lean#L1588) · [第 30 条 · 罚款区间](条文补录002.lean#L1603) · [第 31 条 · 罚款区间](条文补录002.lean#L1617) · [第 32 条 · 罚款区间](数值规则.lean#L844) |
-| [天津市家庭教育促进条例](原文/天津市家庭教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dba40189b036c3a87c12) | 51 | [第 51 条 · 施行日](条文补录002.lean#L1631) |
-| [天津市就业促进条例](原文/天津市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf5cf3514dca) | 38 | [第 19 条 · 期限余量](数值规则.lean#L857) · [第 22 条 · 日数余量](条文补录002.lean#L1644) · [第 24 条 · 禁止行为](条文补录002.lean#L1658) · [第 36 条 · 罚款区间](条文补录002.lean#L1680) |
-| [天津市工会劳动法律监督条例](原文/天津市工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401763c62cf1956d9) | 33 | [第 14 条 · 工作日数余量](条文补录002.lean#L1696) · [第 15 条 · 日数余量](条文补录002.lean#L1710) · [第 19 条 · 期限余量](数值规则.lean#L872) · [第 21 条 · 日数余量](条文补录002.lean#L1723) · [第 33 条 · 施行日](条文补录002.lean#L1737) |
-| [天津市市容和环境卫生管理条例](原文/天津市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d763f9dab684e) | 78 | [第 13 条 · 罚款区间](条文补录002.lean#L1750) · [第 16 条 · 日数余量](条文补录002.lean#L1766) · [第 17 条 · 罚款区间](条文补录002.lean#L1781) · [第 18 条 · 罚款区间](条文补录002.lean#L1796) · [第 23 条 · 罚款区间](条文补录002.lean#L1810) · [第 25 条 · 罚款区间](条文补录002.lean#L1824) · [第 27 条 · 期限余量](数值规则.lean#L885) · [第 30 条 · 罚款区间](条文补录002.lean#L1839) · [第 31 条 · 罚款区间](条文补录002.lean#L1854) · [第 32 条 · 罚款区间](条文补录002.lean#L1870) · [第 34 条 · 罚款区间](条文补录002.lean#L1895) · [第 35 条 · 罚款区间](条文补录002.lean#L1913) · [第 36 条 · 罚款区间](条文补录002.lean#L1930) · [第 38 条 · 罚款区间](条文补录002.lean#L1949) · [第 39 条 · 罚款区间](条文补录002.lean#L1965) · [第 40 条 · 罚款区间](条文补录002.lean#L1979) · [第 41 条 · 罚款区间](条文补录002.lean#L1993) · [第 44 条 · 罚款区间](条文补录002.lean#L2009) · [第 52 条 · 罚款区间](条文补录002.lean#L2030) |
-| [天津市建筑市场管理条例](原文/天津市建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec02fdc8770c0) | 55 | [第 15 条 · 禁止行为](条文补录002.lean#L2043) · [第 18 条 · 期限余量](数值规则.lean#L899) · [第 34 条 · 日数余量](条文补录002.lean#L2062) · [第 41 条 · 罚款区间](条文补录002.lean#L2077) · [第 44 条 · 罚款区间](条文补录002.lean#L2091) · [第 47 条 · 罚款区间](条文补录002.lean#L2104) · [第 48 条 · 罚款区间](条文补录002.lean#L2117) · [第 49 条 · 罚款区间](条文补录002.lean#L2130) · [第 51 条 · 罚款区间](条文补录002.lean#L2143) |
-| [天津市建筑节约能源条例](原文/天津市建筑节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0350571720e) | 58 | [第 50 条 · 工作日数余量](条文补录002.lean#L2156) · [第 51 条 · 罚款区间](条文补录002.lean#L2169) · [第 53 条 · 罚款区间](条文补录002.lean#L2182) · [第 54 条 · 罚款区间](条文补录002.lean#L2199) · [第 55 条 · 罚款区间](条文补录002.lean#L2212) · [第 56 条 · 罚款区间](数值规则.lean#L912) |
-| [天津市建设工程施工安全管理条例](原文/天津市建设工程施工安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0410ed5748e) | 59 | [第 10 条 · 期限余量](数值规则.lean#L925) · [第 37 条 · 任一情形](条文补录002.lean#L2225) · [第 45 条 · 工作日数余量](条文补录002.lean#L2241) · [第 47 条 · 罚款区间](条文补录002.lean#L2254) · [第 48 条 · 罚款区间](条文补录002.lean#L2272) · [第 49 条 · 罚款区间](条文补录002.lean#L2289) · [第 50 条 · 罚款区间](条文补录002.lean#L2305) · [第 51 条 · 任一情形](条文补录002.lean#L2318) · [第 52 条 · 罚款区间](条文补录002.lean#L2334) · [第 53 条 · 罚款区间](条文补录002.lean#L2347) |
-| [天津市建设工程质量管理条例](原文/天津市建设工程质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c94cee0a2b) | 50 | [第 21 条 · 期限余量](数值规则.lean#L944) · [第 22 条 · 日数余量](条文补录002.lean#L2360) · [第 34 条 · 工作日数余量](条文补录002.lean#L2373) · [第 35 条 · 罚款区间](条文补录002.lean#L2386) · [第 36 条 · 任一情形](条文补录002.lean#L2404) · [第 38 条 · 罚款区间](条文补录002.lean#L2420) · [第 39 条 · 罚款区间](条文补录002.lean#L2433) · [第 40 条 · 罚款区间](条文补录002.lean#L2450) · [第 41 条 · 罚款区间](条文补录002.lean#L2464) · [第 42 条 · 罚款区间](条文补录002.lean#L2477) · [第 43 条 · 罚款区间](条文补录002.lean#L2490) · [第 44 条 · 罚款区间](条文补录003.lean#L14) |
-| [天津市征兵工作若干规定](原文/天津市征兵工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f1fae9cb07ac) | 35 | [第 29 条 · 罚款区间](数值规则.lean#L964) · [第 30 条 · 罚款区间](条文补录003.lean#L28) · [第 31 条 · 罚款区间](条文补录003.lean#L42) · [第 35 条 · 施行日](条文补录003.lean#L55) |
-| [天津市房地产交易管理条例](原文/天津市房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612839758c78ee) | 45 | [第 12 条 · 期限余量](数值规则.lean#L977) · [第 23 条 · 工作日数余量](条文补录003.lean#L68) · [第 25 条 · 日数余量](条文补录003.lean#L83) · [第 26 条 · 日数余量](条文补录003.lean#L97) · [第 32 条 · 禁止行为](条文补录003.lean#L111) · [第 34 条 · 罚款区间](条文补录003.lean#L131) · [第 36 条 · 罚款区间](条文补录003.lean#L144) · [第 37 条 · 罚款区间](条文补录003.lean#L157) |
-| [天津市房屋安全使用管理条例](原文/天津市房屋安全使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8ff415134c2) | 38 | [第 5 条 · 禁止行为](条文补录003.lean#L174) · [第 30 条 · 罚款区间](条文补录003.lean#L193) · [第 31 条 · 罚款区间](数值规则.lean#L990) · [第 32 条 · 罚款区间](条文补录003.lean#L210) · [第 34 条 · 罚款区间](条文补录003.lean#L223) |
-| [天津市招标投标条例](原文/天津市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cfff600fcd) | 48 | [第 17 条 · 全部条件](条文补录003.lean#L236) · [第 18 条 · 全部条件](条文补录003.lean#L254) · [第 31 条 · 任一情形](条文补录003.lean#L273) · [第 34 条 · 日数余量](条文补录003.lean#L290) · [第 35 条 · 日数余量](条文补录003.lean#L304) · [第 39 条 · 期限余量](数值规则.lean#L1003) · [第 41 条 · 工作日数余量](条文补录003.lean#L324) · [第 42 条 · 日数余量](条文补录003.lean#L338) · [第 44 条 · 罚款区间](条文补录003.lean#L354) · [第 45 条 · 罚款区间](条文补录003.lean#L373) |
-| [天津市拥军优属条例](原文/天津市拥军优属条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae853e9a53a03) | 36 | [第 36 条 · 施行日](条文补录003.lean#L393) |
-| [天津市控制吸烟条例](原文/天津市控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf10800ef5) | 27 | [第 22 条 · 任一情形](条文补录003.lean#L406) · [第 24 条 · 罚款区间](数值规则.lean#L1017) · [第 25 条 · 任一情形](条文补录003.lean#L423) |
-| [天津市政府投资管理条例](原文/天津市政府投资管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c8a35e13f3fc5) | 56 | [第 27 条 · 全部条件](条文补录003.lean#L439) · [第 50 条 · 任一情形](条文补录003.lean#L455) · [第 51 条 · 任一情形](条文补录003.lean#L473) · [第 52 条 · 任一情形](条文补录003.lean#L489) |
+| [天津市审计监督条例](原文/天津市审计监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dc2e241af8) | 34 | [第 9 条 · 义务](行为规范002.lean#L784) · [第 19 条 · 义务](行为规范002.lean#L788) · [第 22 条 · 工作日数余量](条文补录002.lean#L1419) · [第 24 条 · 日数余量](条文补录002.lean#L1433) · [第 27 条 · 期限余量](数值规则.lean#L817) · [第 28 条 · 工作日数余量](条文补录002.lean#L1446) · [第 29 条 · 日数余量](条文补录002.lean#L1460) |
+| [天津市客运公共交通管理条例](原文/天津市客运公共交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4200e0506) | 46 | [第 4 条 · 义务](行为规范002.lean#L795) · [第 6 条 · 义务](行为规范002.lean#L799) · [第 7 条 · 义务](行为规范002.lean#L803) · [第 8 条 · 义务](行为规范002.lean#L807) · [第 9 条 · 义务](行为规范002.lean#L811) · [第 17 条 · 义务](行为规范002.lean#L815) · [第 18 条 · 义务](行为规范002.lean#L819) · [第 21 条 · 全部条件](条文补录002.lean#L1473) · [第 25 条 · 期限余量](数值规则.lean#L830) · [第 30 条 · 义务](行为规范002.lean#L823) · [第 34 条 · 禁止行为](条文补录002.lean#L1490) · [第 35 条 · 义务](行为规范002.lean#L827) · [第 36 条 · 义务](行为规范002.lean#L831) · [第 38 条 · 工作日数余量](条文补录002.lean#L1508) · [第 39 条 · 罚款区间](条文补录002.lean#L1522) · [第 40 条 · 罚款区间](条文补录002.lean#L1535) · [第 41 条 · 罚款区间](条文补录002.lean#L1549) · [第 42 条 · 罚款区间](条文补录002.lean#L1562) · [第 43 条 · 罚款区间](条文补录002.lean#L1575) |
+| [天津市客运出租汽车管理条例](原文/天津市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc0dae3f3386) | 38 | [第 9 条 · 义务](行为规范002.lean#L838) · [第 23 条 · 义务](行为规范002.lean#L842) · [第 25 条 · 日数余量](条文补录002.lean#L1588) · [第 30 条 · 罚款区间](条文补录002.lean#L1603) · [第 31 条 · 罚款区间](条文补录002.lean#L1617) · [第 32 条 · 罚款区间](数值规则.lean#L844) |
+| [天津市家庭教育促进条例](原文/天津市家庭教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dba40189b036c3a87c12) | 51 | [第 9 条 · 义务](行为规范002.lean#L849) · [第 20 条 · 义务](行为规范002.lean#L853) · [第 21 条 · 义务](行为规范002.lean#L857) · [第 22 条 · 义务](行为规范002.lean#L861) · [第 23 条 · 义务](行为规范002.lean#L865) · [第 24 条 · 义务](行为规范002.lean#L869) · [第 25 条 · 义务](行为规范002.lean#L873) · [第 51 条 · 施行日](条文补录002.lean#L1631) |
+| [天津市就业促进条例](原文/天津市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf5cf3514dca) | 38 | [第 3 条 · 义务](行为规范002.lean#L880) · [第 6 条 · 义务](行为规范002.lean#L884) · [第 7 条 · 义务](行为规范002.lean#L888) · [第 15 条 · 义务](行为规范002.lean#L892) · [第 16 条 · 义务](行为规范002.lean#L896) · [第 17 条 · 义务](行为规范002.lean#L900) · [第 18 条 · 义务](行为规范002.lean#L904) · [第 19 条 · 期限余量](数值规则.lean#L857) · [第 22 条 · 日数余量](条文补录002.lean#L1644) · [第 23 条 · 义务](行为规范002.lean#L908) · [第 24 条 · 禁止行为](条文补录002.lean#L1658) · [第 26 条 · 义务](行为规范002.lean#L912) · [第 27 条 · 义务](行为规范002.lean#L916) · [第 29 条 · 义务](行为规范002.lean#L920) · [第 36 条 · 罚款区间](条文补录002.lean#L1680) |
+| [天津市工会劳动法律监督条例](原文/天津市工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401763c62cf1956d9) | 33 | [第 5 条 · 义务](行为规范002.lean#L927) · [第 6 条 · 义务](行为规范002.lean#L931) · [第 7 条 · 义务](行为规范002.lean#L935) · [第 14 条 · 工作日数余量](条文补录002.lean#L1696) · [第 15 条 · 日数余量](条文补录002.lean#L1710) · [第 19 条 · 期限余量](数值规则.lean#L872) · [第 21 条 · 日数余量](条文补录002.lean#L1723) · [第 22 条 · 义务](行为规范002.lean#L939) · [第 26 条 · 义务](行为规范002.lean#L943) · [第 33 条 · 施行日](条文补录002.lean#L1737) |
+| [天津市市容和环境卫生管理条例](原文/天津市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d763f9dab684e) | 78 | [第 4 条 · 义务](行为规范002.lean#L950) · [第 8 条 · 义务](行为规范002.lean#L954) · [第 9 条 · 义务](行为规范002.lean#L958) · [第 10 条 · 义务](行为规范002.lean#L962) · [第 12 条 · 义务](行为规范002.lean#L966) · [第 13 条 · 罚款区间](条文补录002.lean#L1750) · [第 16 条 · 日数余量](条文补录002.lean#L1766) · [第 17 条 · 罚款区间](条文补录002.lean#L1781) · [第 18 条 · 罚款区间](条文补录002.lean#L1796) · [第 23 条 · 罚款区间](条文补录002.lean#L1810) · [第 25 条 · 罚款区间](条文补录002.lean#L1824) · [第 27 条 · 期限余量](数值规则.lean#L885) · [第 30 条 · 罚款区间](条文补录002.lean#L1839) · [第 31 条 · 罚款区间](条文补录002.lean#L1854) · [第 32 条 · 罚款区间](条文补录002.lean#L1870) · [第 34 条 · 罚款区间](条文补录002.lean#L1895) · [第 35 条 · 罚款区间](条文补录002.lean#L1913) · [第 36 条 · 罚款区间](条文补录002.lean#L1930) · [第 38 条 · 罚款区间](条文补录002.lean#L1949) · [第 39 条 · 罚款区间](条文补录002.lean#L1965) · [第 40 条 · 罚款区间](条文补录002.lean#L1979) · [第 41 条 · 罚款区间](条文补录002.lean#L1993) · [第 44 条 · 罚款区间](条文补录002.lean#L2009) · [第 47 条 · 义务](行为规范002.lean#L970) · [第 52 条 · 罚款区间](条文补录002.lean#L2030) · [第 53 条 · 义务](行为规范002.lean#L974) · [第 54 条 · 义务](行为规范002.lean#L978) · [第 56 条 · 义务](行为规范002.lean#L982) · [第 59 条 · 义务](行为规范002.lean#L986) · [第 70 条 · 义务](行为规范002.lean#L990) · [第 71 条 · 义务](行为规范002.lean#L994) · [第 72 条 · 义务](行为规范002.lean#L998) · [第 74 条 · 义务](行为规范002.lean#L1002) |
+| [天津市建筑市场管理条例](原文/天津市建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec02fdc8770c0) | 55 | [第 12 条 · 义务](行为规范002.lean#L1009) · [第 15 条 · 禁止行为](条文补录002.lean#L2043) · [第 18 条 · 期限余量](数值规则.lean#L899) · [第 24 条 · 义务](行为规范002.lean#L1013) · [第 28 条 · 义务](行为规范002.lean#L1017) · [第 34 条 · 日数余量](条文补录002.lean#L2062) · [第 40 条 · 义务](行为规范002.lean#L1021) · [第 41 条 · 罚款区间](条文补录002.lean#L2077) · [第 44 条 · 罚款区间](条文补录002.lean#L2091) · [第 47 条 · 罚款区间](条文补录002.lean#L2104) · [第 48 条 · 罚款区间](条文补录002.lean#L2117) · [第 49 条 · 罚款区间](条文补录002.lean#L2130) · [第 51 条 · 罚款区间](条文补录002.lean#L2143) |
+| [天津市建筑节约能源条例](原文/天津市建筑节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0350571720e) | 58 | [第 8 条 · 义务](行为规范002.lean#L1028) · [第 12 条 · 义务](行为规范002.lean#L1032) · [第 15 条 · 义务](行为规范002.lean#L1036) · [第 18 条 · 义务](行为规范002.lean#L1040) · [第 19 条 · 义务](行为规范002.lean#L1044) · [第 44 条 · 义务](行为规范002.lean#L1048) · [第 46 条 · 义务](行为规范002.lean#L1052) · [第 50 条 · 工作日数余量](条文补录002.lean#L2156) · [第 51 条 · 罚款区间](条文补录002.lean#L2169) · [第 53 条 · 罚款区间](条文补录002.lean#L2182) · [第 54 条 · 罚款区间](条文补录002.lean#L2199) · [第 55 条 · 罚款区间](条文补录002.lean#L2212) · [第 56 条 · 罚款区间](数值规则.lean#L912) |
+| [天津市建设工程施工安全管理条例](原文/天津市建设工程施工安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0410ed5748e) | 59 | [第 8 条 · 禁止](行为规范002.lean#L1059) · [第 10 条 · 期限余量](数值规则.lean#L925) · [第 12 条 · 义务](行为规范002.lean#L1063) · [第 14 条 · 义务](行为规范002.lean#L1067) · [第 20 条 · 义务](行为规范002.lean#L1071) · [第 21 条 · 义务](行为规范002.lean#L1075) · [第 23 条 · 义务](行为规范002.lean#L1079) · [第 24 条 · 义务](行为规范002.lean#L1083) · [第 25 条 · 义务](行为规范002.lean#L1087) · [第 28 条 · 义务](行为规范002.lean#L1091) · [第 31 条 · 义务](行为规范002.lean#L1095) · [第 35 条 · 义务](行为规范002.lean#L1099) · [第 37 条 · 任一情形](条文补录002.lean#L2225) · [第 41 条 · 义务](行为规范002.lean#L1103) · [第 45 条 · 工作日数余量](条文补录002.lean#L2241) · [第 46 条 · 义务](行为规范002.lean#L1107) · [第 47 条 · 罚款区间](条文补录002.lean#L2254) · [第 48 条 · 罚款区间](条文补录002.lean#L2272) · [第 49 条 · 罚款区间](条文补录002.lean#L2289) · [第 50 条 · 罚款区间](条文补录002.lean#L2305) · [第 51 条 · 任一情形](条文补录002.lean#L2318) · [第 52 条 · 罚款区间](条文补录002.lean#L2334) · [第 53 条 · 罚款区间](条文补录002.lean#L2347) |
+| [天津市建设工程质量管理条例](原文/天津市建设工程质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c94cee0a2b) | 50 | [第 7 条 · 义务](行为规范002.lean#L1114) · [第 8 条 · 义务](行为规范002.lean#L1118) · [第 10 条 · 义务](行为规范002.lean#L1122) · [第 11 条 · 义务](行为规范002.lean#L1126) · [第 13 条 · 义务](行为规范002.lean#L1130) · [第 16 条 · 义务](行为规范002.lean#L1134) · [第 18 条 · 义务](行为规范002.lean#L1138) · [第 21 条 · 期限余量](数值规则.lean#L944) · [第 22 条 · 日数余量](条文补录002.lean#L2360) · [第 34 条 · 工作日数余量](条文补录002.lean#L2373) · [第 35 条 · 罚款区间](条文补录002.lean#L2386) · [第 36 条 · 任一情形](条文补录002.lean#L2404) · [第 38 条 · 罚款区间](条文补录002.lean#L2420) · [第 39 条 · 罚款区间](条文补录002.lean#L2433) · [第 40 条 · 罚款区间](条文补录002.lean#L2450) · [第 41 条 · 罚款区间](条文补录002.lean#L2464) · [第 42 条 · 罚款区间](条文补录002.lean#L2477) · [第 43 条 · 罚款区间](条文补录002.lean#L2490) · [第 44 条 · 罚款区间](条文补录003.lean#L14) |
+| [天津市征兵工作若干规定](原文/天津市征兵工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f1fae9cb07ac) | 35 | [第 8 条 · 义务](行为规范002.lean#L1145) · [第 10 条 · 义务](行为规范002.lean#L1149) · [第 13 条 · 义务](行为规范002.lean#L1153) · [第 29 条 · 罚款区间](数值规则.lean#L964) · [第 30 条 · 罚款区间](条文补录003.lean#L28) · [第 31 条 · 罚款区间](条文补录003.lean#L42) · [第 35 条 · 施行日](条文补录003.lean#L55) |
+| [天津市房地产交易管理条例](原文/天津市房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612839758c78ee) | 45 | [第 5 条 · 义务](行为规范003.lean#L12) · [第 8 条 · 义务](行为规范003.lean#L16) · [第 12 条 · 期限余量](数值规则.lean#L977) · [第 17 条 · 义务](行为规范003.lean#L20) · [第 23 条 · 工作日数余量](条文补录003.lean#L68) · [第 24 条 · 义务](行为规范003.lean#L24) · [第 25 条 · 日数余量](条文补录003.lean#L83) · [第 26 条 · 日数余量](条文补录003.lean#L97) · [第 28 条 · 义务](行为规范003.lean#L28) · [第 31 条 · 义务](行为规范003.lean#L32) · [第 32 条 · 禁止行为](条文补录003.lean#L111) · [第 34 条 · 罚款区间](条文补录003.lean#L131) · [第 36 条 · 罚款区间](条文补录003.lean#L144) · [第 37 条 · 罚款区间](条文补录003.lean#L157) |
+| [天津市房屋安全使用管理条例](原文/天津市房屋安全使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8ff415134c2) | 38 | [第 5 条 · 禁止行为](条文补录003.lean#L174) · [第 24 条 · 义务](行为规范003.lean#L39) · [第 30 条 · 罚款区间](条文补录003.lean#L193) · [第 31 条 · 罚款区间](数值规则.lean#L990) · [第 32 条 · 罚款区间](条文补录003.lean#L210) · [第 34 条 · 罚款区间](条文补录003.lean#L223) |
+| [天津市招标投标条例](原文/天津市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cfff600fcd) | 48 | [第 17 条 · 全部条件](条文补录003.lean#L236) · [第 18 条 · 全部条件](条文补录003.lean#L254) · [第 31 条 · 任一情形](条文补录003.lean#L273) · [第 32 条 · 义务](行为规范003.lean#L46) · [第 34 条 · 日数余量](条文补录003.lean#L290) · [第 35 条 · 日数余量](条文补录003.lean#L304) · [第 36 条 · 义务](行为规范003.lean#L50) · [第 39 条 · 期限余量](数值规则.lean#L1003) · [第 41 条 · 工作日数余量](条文补录003.lean#L324) · [第 42 条 · 日数余量](条文补录003.lean#L338) · [第 44 条 · 罚款区间](条文补录003.lean#L354) · [第 45 条 · 罚款区间](条文补录003.lean#L373) |
+| [天津市拥军优属条例](原文/天津市拥军优属条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae853e9a53a03) | 36 | [第 4 条 · 义务](行为规范003.lean#L57) · [第 8 条 · 义务](行为规范003.lean#L61) · [第 10 条 · 义务](行为规范003.lean#L65) · [第 11 条 · 义务](行为规范003.lean#L69) · [第 12 条 · 义务](行为规范003.lean#L73) · [第 18 条 · 义务](行为规范003.lean#L77) · [第 19 条 · 义务](行为规范003.lean#L81) · [第 22 条 · 义务](行为规范003.lean#L85) · [第 24 条 · 义务](行为规范003.lean#L89) · [第 26 条 · 义务](行为规范003.lean#L93) · [第 32 条 · 义务](行为规范003.lean#L97) · [第 36 条 · 施行日](条文补录003.lean#L393) |
+| [天津市控制吸烟条例](原文/天津市控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf10800ef5) | 27 | [第 14 条 · 义务](行为规范003.lean#L104) · [第 18 条 · 义务](行为规范003.lean#L108) · [第 20 条 · 义务](行为规范003.lean#L112) · [第 22 条 · 任一情形](条文补录003.lean#L406) · [第 24 条 · 罚款区间](数值规则.lean#L1017) · [第 25 条 · 任一情形](条文补录003.lean#L423) |
+| [天津市政府投资管理条例](原文/天津市政府投资管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c8a35e13f3fc5) | 56 | [第 6 条 · 义务](行为规范003.lean#L119) · [第 8 条 · 义务](行为规范003.lean#L123) · [第 10 条 · 义务](行为规范003.lean#L127) · [第 12 条 · 义务](行为规范003.lean#L131) · [第 20 条 · 义务](行为规范003.lean#L135) · [第 24 条 · 义务](行为规范003.lean#L139) · [第 27 条 · 全部条件](条文补录003.lean#L439) · [第 30 条 · 义务](行为规范003.lean#L143) · [第 39 条 · 义务](行为规范003.lean#L147) · [第 40 条 · 义务](行为规范003.lean#L151) · [第 42 条 · 义务](行为规范003.lean#L155) · [第 50 条 · 任一情形](条文补录003.lean#L455) · [第 51 条 · 任一情形](条文补录003.lean#L473) · [第 52 条 · 任一情形](条文补录003.lean#L489) |
 | [天津市教育督导条例](原文/天津市教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8eacbcbc20c5) | 22 | [第 16 条 · 日数余量](条文补录003.lean#L508) · [第 17 条 · 期限余量](数值规则.lean#L1030) |
-| [天津市文物保护条例](原文/天津市文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127da83d71969) | 41 | [第 31 条 · 罚款区间](条文补录003.lean#L524) · [第 33 条 · 任一情形](条文补录003.lean#L537) · [第 34 条 · 罚款区间](条文补录003.lean#L552) · [第 35 条 · 罚款区间](条文补录003.lean#L565) · [第 36 条 · 罚款区间](数值规则.lean#L1045) · [第 38 条 · 罚款区间](条文补录003.lean#L578) |
-| [天津市无线电管理条例](原文/天津市无线电管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d8b729cb56c0) | 36 | [第 33 条 · 罚款区间](条文补录003.lean#L591) · [第 34 条 · 罚款区间](数值规则.lean#L1058) · [第 36 条 · 施行日](条文补录003.lean#L604) |
-| [天津市未成年人保护条例](原文/天津市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183cb2c50a8441c) | 79 | [第 79 条 · 施行日](条文补录003.lean#L617) |
-| [天津市机动车和非道路移动机械排放污染防治条例](原文/天津市机动车和非道路移动机械排放污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703e2f34c5574d) | 54 | [第 45 条 · 任一情形](条文补录003.lean#L630) · [第 46 条 · 任一情形](条文补录003.lean#L645) · [第 47 条 · 罚款区间](条文补录003.lean#L664) · [第 49 条 · 任一情形](条文补录003.lean#L677) · [第 50 条 · 罚款区间](数值规则.lean#L1071) · [第 54 条 · 施行日](条文补录003.lean#L692) |
+| [天津市文物保护条例](原文/天津市文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127da83d71969) | 41 | [第 5 条 · 义务](行为规范003.lean#L162) · [第 10 条 · 义务](行为规范003.lean#L166) · [第 17 条 · 义务](行为规范003.lean#L170) · [第 21 条 · 义务](行为规范003.lean#L174) · [第 31 条 · 罚款区间](条文补录003.lean#L524) · [第 33 条 · 任一情形](条文补录003.lean#L537) · [第 34 条 · 罚款区间](条文补录003.lean#L552) · [第 35 条 · 罚款区间](条文补录003.lean#L565) · [第 36 条 · 罚款区间](数值规则.lean#L1045) · [第 38 条 · 罚款区间](条文补录003.lean#L578) |
+| [天津市无线电管理条例](原文/天津市无线电管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d8b729cb56c0) | 36 | [第 4 条 · 义务](行为规范003.lean#L181) · [第 6 条 · 义务](行为规范003.lean#L185) · [第 12 条 · 义务](行为规范003.lean#L189) · [第 20 条 · 义务](行为规范003.lean#L193) · [第 21 条 · 义务](行为规范003.lean#L197) · [第 30 条 · 义务](行为规范003.lean#L201) · [第 33 条 · 罚款区间](条文补录003.lean#L591) · [第 34 条 · 罚款区间](数值规则.lean#L1058) · [第 36 条 · 施行日](条文补录003.lean#L604) |
+| [天津市未成年人保护条例](原文/天津市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183cb2c50a8441c) | 79 | [第 4 条 · 义务](行为规范003.lean#L208) · [第 19 条 · 义务](行为规范003.lean#L212) · [第 24 条 · 义务](行为规范003.lean#L216) · [第 25 条 · 义务](行为规范003.lean#L220) · [第 28 条 · 义务](行为规范003.lean#L224) · [第 31 条 · 义务](行为规范003.lean#L228) · [第 33 条 · 义务](行为规范003.lean#L232) · [第 64 条 · 义务](行为规范003.lean#L236) · [第 65 条 · 义务](行为规范003.lean#L240) · [第 66 条 · 义务](行为规范003.lean#L244) · [第 67 条 · 义务](行为规范003.lean#L248) · [第 68 条 · 义务](行为规范003.lean#L252) · [第 69 条 · 义务](行为规范003.lean#L256) · [第 70 条 · 义务](行为规范003.lean#L260) · [第 71 条 · 义务](行为规范003.lean#L264) · [第 72 条 · 义务](行为规范003.lean#L268) · [第 79 条 · 施行日](条文补录003.lean#L617) |
+| [天津市机动车和非道路移动机械排放污染防治条例](原文/天津市机动车和非道路移动机械排放污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703e2f34c5574d) | 54 | [第 4 条 · 义务](行为规范003.lean#L275) · [第 7 条 · 义务](行为规范003.lean#L279) · [第 23 条 · 义务](行为规范003.lean#L283) · [第 30 条 · 义务](行为规范003.lean#L287) · [第 35 条 · 义务](行为规范003.lean#L291) · [第 36 条 · 义务](行为规范003.lean#L295) · [第 39 条 · 义务](行为规范003.lean#L299) · [第 45 条 · 任一情形](条文补录003.lean#L630) · [第 46 条 · 任一情形](条文补录003.lean#L645) · [第 47 条 · 罚款区间](条文补录003.lean#L664) · [第 49 条 · 任一情形](条文补录003.lean#L677) · [第 50 条 · 罚款区间](数值规则.lean#L1071) · [第 54 条 · 施行日](条文补录003.lean#L692) |
 | [天津市村民委员会选举办法](原文/天津市村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebab3414c69b6) | 51 | [第 17 条 · 日数余量](条文补录003.lean#L705) · [第 33 条 · 日数余量](条文补录003.lean#L719) · [第 37 条 · 日数余量](条文补录003.lean#L734) · [第 38 条 · 日数余量](条文补录003.lean#L750) · [第 43 条 · 任一情形](条文补录003.lean#L765) · [第 45 条 · 期限余量](数值规则.lean#L1084) · [第 47 条 · 任一情形](条文补录003.lean#L781) |
-| [天津市标准化条例](原文/天津市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01849e38d1302340) | 37 | [第 16 条 · 日数余量](条文补录003.lean#L799) · [第 17 条 · 期限余量](数值规则.lean#L1097) · [第 18 条 · 任一情形](条文补录003.lean#L813) |
-| [天津市植物保护条例](原文/天津市植物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc03683931ac) | 37 | [第 28 条 · 罚款区间](条文补录003.lean#L832) · [第 29 条 · 罚款区间](数值规则.lean#L1111) · [第 30 条 · 罚款区间](条文补录003.lean#L845) · [第 31 条 · 罚款区间](条文补录003.lean#L858) · [第 32 条 · 罚款区间](条文补录003.lean#L874) |
-| [天津市殡葬管理条例](原文/天津市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe877416244) | 44 | [第 31 条 · 罚款区间](条文补录003.lean#L887) · [第 32 条 · 罚款区间](条文补录003.lean#L901) · [第 33 条 · 罚款区间](条文补录003.lean#L914) · [第 37 条 · 罚款区间](数值规则.lean#L1124) |
-| [天津市民办教育促进条例](原文/天津市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dcefbe1bb5) | 54 | [第 49 条 · 罚款区间](条文补录003.lean#L928) · [第 51 条 · 罚款区间](数值规则.lean#L1137) |
-| [天津市民营经济促进条例](原文/天津市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae83b31f03814) | 82 | [第 78 条 · 任一情形](条文补录003.lean#L941) · [第 82 条 · 施行日](条文补录003.lean#L965) |
-| [天津市气候资源保护和开发利用条例](原文/天津市气候资源保护和开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d019111fff831348a) | 42 | [第 38 条 · 罚款区间](数值规则.lean#L1150) · [第 40 条 · 任一情形](条文补录003.lean#L978) · [第 42 条 · 施行日](条文补录003.lean#L995) |
-| [天津市气象条例](原文/天津市气象条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4cd7305a3) | 26 | [第 18 条 · 期限余量](数值规则.lean#L1163) · [第 22 条 · 罚款区间](条文补录003.lean#L1008) |
-| [天津市气象灾害防御条例](原文/天津市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d10a7210b4) | 32 | [第 30 条 · 罚款区间](数值规则.lean#L1178) |
-| [天津市水污染防治条例](原文/天津市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753091910c0391) | 99 | [第 29 条 · 禁止行为](条文补录003.lean#L1023) · [第 39 条 · 禁止行为](条文补录003.lean#L1046) · [第 70 条 · 罚款区间](条文补录003.lean#L1061) · [第 71 条 · 罚款区间](条文补录003.lean#L1075) · [第 74 条 · 任一情形](条文补录003.lean#L1088) · [第 75 条 · 罚款区间](条文补录003.lean#L1103) · [第 76 条 · 罚款区间](条文补录003.lean#L1119) · [第 77 条 · 罚款区间](条文补录003.lean#L1132) · [第 78 条 · 罚款区间](条文补录003.lean#L1146) · [第 79 条 · 罚款区间](条文补录003.lean#L1163) · [第 80 条 · 罚款区间](条文补录003.lean#L1178) · [第 81 条 · 罚款区间](条文补录003.lean#L1191) · [第 82 条 · 罚款区间](条文补录003.lean#L1204) · [第 83 条 · 罚款区间](条文补录003.lean#L1217) · [第 84 条 · 罚款区间](条文补录003.lean#L1237) · [第 86 条 · 罚款区间](条文补录003.lean#L1250) · [第 87 条 · 罚款区间](条文补录003.lean#L1263) · [第 89 条 · 罚款区间](条文补录003.lean#L1276) · [第 91 条 · 任一情形](条文补录003.lean#L1290) · [第 92 条 · 期限余量](数值规则.lean#L1194) · [第 95 条 · 任一情形](条文补录003.lean#L1307) |
-| [天津市永定河保护条例](原文/天津市永定河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae84ef45739b0) | 63 | [第 63 条 · 施行日](条文补录003.lean#L1324) |
-| [天津市河道管理条例](原文/天津市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf27ba30401e) | 51 | [第 17 条 · 禁止行为](条文补录003.lean#L1337) · [第 37 条 · 罚款区间](条文补录003.lean#L1360) · [第 38 条 · 罚款区间](条文补录003.lean#L1376) · [第 39 条 · 罚款区间](条文补录003.lean#L1393) · [第 40 条 · 任一情形](条文补录003.lean#L1406) · [第 41 条 · 罚款区间](条文补录003.lean#L1422) · [第 42 条 · 罚款区间](条文补录003.lean#L1440) · [第 43 条 · 罚款区间](条文补录003.lean#L1453) · [第 44 条 · 罚款区间](条文补录003.lean#L1466) · [第 45 条 · 罚款区间](条文补录003.lean#L1480) · [第 46 条 · 罚款区间](条文补录003.lean#L1493) · [第 47 条 · 罚款区间](数值规则.lean#L1207) · [第 48 条 · 罚款区间](条文补录003.lean#L1506) |
-| [天津市沿海边防治安管理条例](原文/天津市沿海边防治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c484fd055c) | 32 | [第 10 条 · 任一情形](条文补录003.lean#L1521) · [第 11 条 · 日数余量](条文补录003.lean#L1539) · [第 13 条 · 期限余量](数值规则.lean#L1220) · [第 22 条 · 罚款区间](条文补录003.lean#L1553) · [第 23 条 · 罚款区间](条文补录003.lean#L1570) · [第 24 条 · 罚款区间](条文补录003.lean#L1583) · [第 25 条 · 罚款区间](条文补录003.lean#L1596) · [第 26 条 · 罚款区间](条文补录003.lean#L1609) · [第 27 条 · 任一情形](条文补录003.lean#L1622) · [第 28 条 · 罚款区间](条文补录003.lean#L1639) |
-| [天津市法律援助若干规定](原文/天津市法律援助若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c01927a6fbd835392) | 42 | [第 19 条 · 任一情形](条文补录003.lean#L1652) · [第 23 条 · 日数余量](条文补录003.lean#L1671) · [第 30 条 · 期限余量](数值规则.lean#L1233) · [第 42 条 · 施行日](条文补录003.lean#L1686) |
-| [天津市海域使用管理条例](原文/天津市海域使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e8798ec6c4bac) | 40 | [第 13 条 · 期限余量](数值规则.lean#L1248) · [第 15 条 · 任一情形](条文补录003.lean#L1699) · [第 17 条 · 日数余量](条文补录003.lean#L1718) · [第 21 条 · 任一情形](条文补录003.lean#L1733) · [第 27 条 · 日数余量](条文补录003.lean#L1749) · [第 34 条 · 罚款区间](条文补录003.lean#L1762) · [第 37 条 · 罚款区间](条文补录003.lean#L1775) |
-| [天津市消费者权益保护条例](原文/天津市消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbcc0bf826c2) | 61 | [第 20 条 · 日数余量](条文补录003.lean#L1788) · [第 23 条 · 日数余量](条文补录003.lean#L1801) · [第 41 条 · 日数余量](条文补录003.lean#L1815) · [第 42 条 · 工作日数余量](条文补录003.lean#L1828) · [第 51 条 · 罚款区间](条文补录003.lean#L1844) · [第 52 条 · 罚款区间](条文补录003.lean#L1857) · [第 53 条 · 罚款区间](条文补录003.lean#L1870) · [第 55 条 · 罚款区间](数值规则.lean#L1261) · [第 56 条 · 罚款区间](条文补录003.lean#L1883) |
-| [天津市消防条例](原文/天津市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c7c7d9e8f0369) | 60 | [第 55 条 · 罚款区间](条文补录003.lean#L1896) · [第 56 条 · 罚款区间](条文补录003.lean#L1909) · [第 57 条 · 罚款区间](数值规则.lean#L1274) · [第 60 条 · 施行日](条文补录003.lean#L1922) |
-| [天津市渔业管理条例](原文/天津市渔业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf5556064b45) | 53 | [第 6 条 · 工作日数余量](条文补录003.lean#L1935) · [第 11 条 · 期限余量](数值规则.lean#L1287) · [第 38 条 · 罚款区间](条文补录003.lean#L1951) · [第 44 条 · 罚款区间](条文补录003.lean#L1964) · [第 45 条 · 罚款区间](条文补录003.lean#L1977) · [第 46 条 · 罚款区间](条文补录003.lean#L1990) · [第 47 条 · 罚款区间](条文补录003.lean#L2003) |
-| [天津市湿地保护条例](原文/天津市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661ed1ae3880) | 50 | [第 28 条 · 禁止行为](条文补录003.lean#L2016) · [第 46 条 · 罚款区间](数值规则.lean#L1306) · [第 47 条 · 罚款区间](条文补录003.lean#L2034) · [第 50 条 · 施行日](条文补录003.lean#L2047) |
-| [天津市燃气管理条例](原文/天津市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8e7d2a181ceb) | 69 | [第 15 条 · 期限余量](数值规则.lean#L1319) · [第 19 条 · 工作日数余量](条文补录003.lean#L2060) · [第 28 条 · 禁止行为](条文补录003.lean#L2081) · [第 33 条 · 工作日数余量](条文补录003.lean#L2101) · [第 34 条 · 禁止行为](条文补录003.lean#L2116) · [第 35 条 · 禁止行为](条文补录003.lean#L2138) · [第 59 条 · 罚款区间](条文补录003.lean#L2154) · [第 60 条 · 罚款区间](条文补录003.lean#L2167) · [第 61 条 · 任一情形](条文补录003.lean#L2180) · [第 62 条 · 罚款区间](条文补录003.lean#L2198) · [第 63 条 · 任一情形](条文补录003.lean#L2211) · [第 64 条 · 罚款区间](条文补录003.lean#L2228) · [第 65 条 · 罚款区间](条文补录003.lean#L2242) · [第 66 条 · 罚款区间](条文补录003.lean#L2255) · [第 67 条 · 罚款区间](条文补录003.lean#L2268) |
-| [天津市爱国卫生工作条例](原文/天津市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf7c76925275) | 45 | [第 40 条 · 罚款区间](数值规则.lean#L1333) |
-| [天津市物业管理条例](原文/天津市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8eb6da6420dc) | 75 | [第 14 条 · 任一情形](条文补录003.lean#L2281) · [第 26 条 · 日数余量](条文补录003.lean#L2296) · [第 27 条 · 日数余量](条文补录003.lean#L2320) · [第 30 条 · 日数余量](条文补录003.lean#L2338) · [第 42 条 · 日数余量](条文补录003.lean#L2352) · [第 44 条 · 期限余量](数值规则.lean#L1351) · [第 55 条 · 日数余量](条文补录003.lean#L2367) · [第 59 条 · 日数余量](条文补录003.lean#L2391) · [第 68 条 · 罚款区间](条文补录003.lean#L2410) |
-| [天津市特种设备安全条例](原文/天津市特种设备安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9ef35ed07c9) | 69 | [第 17 条 · 日数余量](条文补录003.lean#L2427) · [第 25 条 · 日数余量](条文补录003.lean#L2441) · [第 33 条 · 日数余量](条文补录003.lean#L2455) · [第 43 条 · 期限余量](数值规则.lean#L1369) · [第 45 条 · 工作日数余量](条文补录003.lean#L2472) · [第 59 条 · 罚款区间](条文补录003.lean#L2488) · [第 60 条 · 罚款区间](条文补录003.lean#L2502) · [第 61 条 · 罚款区间](条文补录003.lean#L2515) · [第 62 条 · 罚款区间](条文补录003.lean#L2530) · [第 63 条 · 罚款区间](条文补录003.lean#L2543) · [第 65 条 · 罚款区间](条文补录003.lean#L2556) · [第 66 条 · 罚款区间](条文补录003.lean#L2569) |
-| [天津市献血条例](原文/天津市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c730940808) | 40 | [第 21 条 · 禁止行为](条文补录004.lean#L14) · [第 31 条 · 罚款区间](条文补录004.lean#L33) · [第 32 条 · 罚款区间](条文补录004.lean#L49) · [第 33 条 · 罚款区间](数值规则.lean#L1382) |
-| [天津市生态环境保护条例](原文/天津市生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96888241901689e3c27340665) | 84 | [第 53 条 · 期限余量](数值规则.lean#L1395) · [第 74 条 · 罚款区间](条文补录004.lean#L64) · [第 75 条 · 罚款区间](条文补录004.lean#L77) · [第 76 条 · 罚款区间](条文补录004.lean#L90) · [第 77 条 · 罚款区间](条文补录004.lean#L103) · [第 78 条 · 罚款区间](条文补录004.lean#L121) · [第 80 条 · 罚款区间](条文补录004.lean#L134) · [第 81 条 · 罚款区间](条文补录004.lean#L147) |
-| [天津市生活垃圾管理条例](原文/天津市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda22702c5cee) | 74 | [第 60 条 · 任一情形](条文补录004.lean#L161) · [第 61 条 · 罚款区间](数值规则.lean#L1409) · [第 62 条 · 罚款区间](条文补录004.lean#L179) · [第 63 条 · 罚款区间](条文补录004.lean#L192) · [第 65 条 · 罚款区间](条文补录004.lean#L205) · [第 66 条 · 罚款区间](条文补录004.lean#L220) · [第 67 条 · 罚款区间](条文补录004.lean#L233) · [第 68 条 · 罚款区间](条文补录004.lean#L248) · [第 69 条 · 罚款区间](条文补录004.lean#L261) · [第 70 条 · 罚款区间](条文补录004.lean#L275) |
-| [天津市电力设施保护条例](原文/天津市电力设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c98bdc0a6a) | 35 | [第 25 条 · 日数余量](条文补录004.lean#L288) · [第 29 条 · 罚款区间](条文补录004.lean#L304) · [第 30 条 · 罚款区间](数值规则.lean#L1422) |
-| [天津市畜牧条例](原文/天津市畜牧条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad6673e6cce) | 48 | [第 8 条 · 期限余量](数值规则.lean#L1435) · [第 13 条 · 日数余量](条文补录004.lean#L317) · [第 39 条 · 罚款区间](条文补录004.lean#L331) · [第 40 条 · 罚款区间](条文补录004.lean#L344) · [第 41 条 · 罚款区间](条文补录004.lean#L357) · [第 44 条 · 罚款区间](条文补录004.lean#L370) |
-| [天津市知识产权保护条例](原文/天津市知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81e6ec662f0b) | 58 | [第 31 条 · 禁止行为](条文补录004.lean#L384) · [第 44 条 · 罚款区间](条文补录004.lean#L402) · [第 45 条 · 罚款区间](条文补录004.lean#L416) · [第 46 条 · 罚款区间](条文补录004.lean#L430) · [第 49 条 · 罚款区间](数值规则.lean#L1449) · [第 50 条 · 罚款区间](条文补录004.lean#L443) |
-| [天津市石油天然气管道保护条例](原文/天津市石油天然气管道保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c84ba00df5) | 43 | [第 19 条 · 禁止行为](条文补录004.lean#L456) · [第 21 条 · 禁止行为](条文补录004.lean#L474) · [第 36 条 · 罚款区间](条文补录004.lean#L490) · [第 37 条 · 罚款区间](条文补录004.lean#L510) · [第 38 条 · 罚款区间](数值规则.lean#L1462) · [第 39 条 · 罚款区间](条文补录004.lean#L523) · [第 40 条 · 任一情形](条文补录004.lean#L541) |
-| [天津市矿产资源管理条例](原文/天津市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec005a147689b) | 41 | [第 23 条 · 日数余量](条文补录004.lean#L559) · [第 30 条 · 期限余量](数值规则.lean#L1475) |
-| [天津市碳达峰碳中和促进条例](原文/天津市碳达峰碳中和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fda23b4a7445c) | 82 | [第 73 条 · 罚款区间](条文补录004.lean#L574) · [第 74 条 · 罚款区间](条文补录004.lean#L587) · [第 76 条 · 罚款区间](条文补录004.lean#L604) · [第 77 条 · 罚款区间](条文补录004.lean#L618) · [第 78 条 · 罚款区间](条文补录004.lean#L634) · [第 79 条 · 罚款区间](数值规则.lean#L1488) |
-| [天津市社会信用条例](原文/天津市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401763c75f84e571f) | 66 | [第 41 条 · 期限余量](数值规则.lean#L1501) · [第 63 条 · 罚款区间](条文补录004.lean#L648) · [第 64 条 · 罚款区间](条文补录004.lean#L661) · [第 66 条 · 施行日](条文补录004.lean#L674) |
-| [天津市禁毒条例](原文/天津市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282da5a270ef) | 45 | [第 42 条 · 罚款区间](数值规则.lean#L1516) |
-| [天津市科学技术进步促进条例](原文/天津市科学技术进步促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb760185859d092f1531) | 68 | [第 68 条 · 施行日](条文补录004.lean#L687) |
-| [天津市粮食安全保障条例](原文/天津市粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a143f20f9717f2) | 74 | [第 74 条 · 施行日](条文补录004.lean#L700) |
-| [天津市红色资源保护与传承条例](原文/天津市红色资源保护与传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e6aa46c1afc) | 48 | [第 43 条 · 罚款区间](数值规则.lean#L1529) |
-| [天津市统计管理条例](原文/天津市统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8ba819e2f67) | 37 | [第 15 条 · 期限余量](数值规则.lean#L1543) · [第 29 条 · 罚款区间](条文补录004.lean#L713) · [第 31 条 · 罚款区间](条文补录004.lean#L731) |
-| [天津市绿化条例](原文/天津市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1fc1384755) | 69 | [第 24 条 · 日数余量](条文补录004.lean#L744) · [第 47 条 · 禁止行为](条文补录004.lean#L758) · [第 49 条 · 日数余量](条文补录004.lean#L780) · [第 52 条 · 禁止行为](条文补录004.lean#L793) · [第 57 条 · 罚款区间](数值规则.lean#L1557) · [第 59 条 · 罚款区间](条文补录004.lean#L813) · [第 64 条 · 罚款区间](条文补录004.lean#L826) |
-| [天津市绿色生态屏障管控地区管理若干规定](原文/天津市绿色生态屏障管控地区管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda2051835cd1) | 30 | [第 22 条 · 罚款区间](条文补录004.lean#L839) · [第 23 条 · 罚款区间](数值规则.lean#L1570) · [第 26 条 · 罚款区间](条文补录004.lean#L852) · [第 27 条 · 罚款区间](条文补录004.lean#L866) |
-| [天津市职业教育产教融合促进条例](原文/天津市职业教育产教融合促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72fb38400eb0) | 44 | [第 44 条 · 施行日](条文补录004.lean#L879) |
-| [天津市职业教育条例](原文/天津市职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c66137c5137b3) | 60 | [第 60 条 · 施行日](条文补录004.lean#L892) |
-| [天津市肥料管理条例](原文/天津市肥料管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cddae60ddd) | 48 | [第 10 条 · 工作日数余量](条文补录004.lean#L905) · [第 36 条 · 罚款区间](条文补录004.lean#L918) · [第 37 条 · 罚款区间](条文补录004.lean#L931) · [第 41 条 · 罚款区间](数值规则.lean#L1583) · [第 42 条 · 罚款区间](条文补录004.lean#L944) · [第 43 条 · 罚款区间](条文补录004.lean#L957) |
-| [天津市节约用水条例](原文/天津市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a435dcf263f) | 60 | [第 13 条 · 日数余量](条文补录004.lean#L970) · [第 51 条 · 罚款区间](条文补录004.lean#L984) · [第 52 条 · 罚款区间](条文补录004.lean#L999) · [第 53 条 · 罚款区间](条文补录004.lean#L1012) · [第 55 条 · 罚款区间](数值规则.lean#L1596) · [第 56 条 · 罚款区间](条文补录004.lean#L1030) · [第 57 条 · 罚款区间](条文补录004.lean#L1043) · [第 58 条 · 罚款区间](条文补录004.lean#L1056) |
-| [天津市节约能源条例](原文/天津市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127da9e0c1981) | 66 | [第 61 条 · 罚款区间](条文补录004.lean#L1069) · [第 62 条 · 罚款区间](数值规则.lean#L1609) · [第 63 条 · 罚款区间](条文补录004.lean#L1082) |
-| [天津市见义勇为人员奖励和保护条例](原文/天津市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835c4ef1908fa) | 36 | [第 9 条 · 任一情形](条文补录004.lean#L1095) |
-| [天津市计量管理条例](原文/天津市计量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf0ca7953bfe) | 46 | [第 38 条 · 罚款区间](条文补录004.lean#L1113) · [第 40 条 · 罚款区间](数值规则.lean#L1622) |
-| [天津市轨道交通运营安全条例](原文/天津市轨道交通运营安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb760185859a1ad7151d) | 51 | [第 20 条 · 禁止行为](条文补录004.lean#L1126) · [第 32 条 · 禁止行为](条文补录004.lean#L1145) · [第 41 条 · 罚款区间](条文补录004.lean#L1170) · [第 42 条 · 罚款区间](数值规则.lean#L1635) · [第 43 条 · 罚款区间](条文补录004.lean#L1183) · [第 44 条 · 罚款区间](条文补录004.lean#L1196) · [第 45 条 · 罚款区间](条文补录004.lean#L1209) · [第 46 条 · 罚款区间](条文补录004.lean#L1233) · [第 47 条 · 罚款区间](条文补录004.lean#L1246) · [第 48 条 · 任一情形](条文补录004.lean#L1259) |
-| [天津市道路交通安全若干规定](原文/天津市道路交通安全若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7045886257) | 68 | [第 57 条 · 罚款区间](条文补录004.lean#L1274) · [第 58 条 · 任一情形](条文补录004.lean#L1292) · [第 59 条 · 任一情形](条文补录004.lean#L1307) · [第 62 条 · 罚款区间](数值规则.lean#L1648) · [第 63 条 · 罚款区间](条文补录004.lean#L1324) · [第 64 条 · 罚款区间](条文补录004.lean#L1338) · [第 65 条 · 罚款区间](条文补录004.lean#L1352) |
-| [天津市道路运输条例](原文/天津市道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72f66b0e0e7d) | 64 | [第 51 条 · 日数余量](条文补录004.lean#L1366) · [第 56 条 · 罚款区间](条文补录004.lean#L1379) · [第 57 条 · 罚款区间](条文补录004.lean#L1392) · [第 58 条 · 罚款区间](条文补录004.lean#L1405) · [第 59 条 · 罚款区间](数值规则.lean#L1661) · [第 60 条 · 罚款区间](条文补录004.lean#L1421) · [第 61 条 · 罚款区间](条文补录004.lean#L1434) · [第 64 条 · 施行日](条文补录004.lean#L1450) |
-| [天津市野生动物保护条例](原文/天津市野生动物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d8cb8bd95753) | 41 | [第 38 条 · 罚款区间](数值规则.lean#L1674) · [第 41 条 · 施行日](条文补录004.lean#L1463) |
-| [天津市长城保护条例](原文/天津市长城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda07a1a35bd2) | 36 | [第 36 条 · 施行日](条文补录004.lean#L1476) |
-| [天津市防洪抗旱条例](原文/天津市防洪抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb9cac621c9e) | 46 | [第 42 条 · 罚款区间](条文补录004.lean#L1489) · [第 43 条 · 罚款区间](数值规则.lean#L1687) |
-| [天津市非物质文化遗产保护条例](原文/天津市非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167ee796aec4aed) | 51 | [第 8 条 · 日数余量](条文补录004.lean#L1502) · [第 9 条 · 日数余量](条文补录004.lean#L1517) · [第 10 条 · 禁止行为](条文补录004.lean#L1531) · [第 13 条 · 全部条件](条文补录004.lean#L1547) · [第 18 条 · 期限余量](数值规则.lean#L1700) |
-| [天津市预防和治理校园欺凌若干规定](原文/天津市预防和治理校园欺凌若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5d4a40931c6) | 43 | [第 30 条 · 期限余量](数值规则.lean#L1713) · [第 31 条 · 日数余量](条文补录004.lean#L1564) |
-| [天津市预防未成年人犯罪条例](原文/天津市预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183cb30145059a0) | 56 | [第 35 条 · 任一情形](条文补录004.lean#L1578) · [第 56 条 · 施行日](条文补录004.lean#L1595) |
-| [天津市食品安全条例](原文/天津市食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c660e621058d0) | 94 | [第 33 条 · 禁止行为](条文补录004.lean#L1608) · [第 38 条 · 期限余量](数值规则.lean#L1727) · [第 53 条 · 全部条件](条文补录004.lean#L1628) · [第 55 条 · 全部条件](条文补录004.lean#L1645) · [第 62 条 · 工作日数余量](条文补录004.lean#L1661) · [第 86 条 · 罚款区间](条文补录004.lean#L1674) · [第 87 条 · 罚款区间](条文补录004.lean#L1688) · [第 88 条 · 罚款区间](条文补录004.lean#L1701) · [第 89 条 · 罚款区间](条文补录004.lean#L1715) · [第 90 条 · 罚款区间](条文补录004.lean#L1730) · [第 94 条 · 施行日](条文补录004.lean#L1744) |
-| [天津港口条例](原文/天津港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199d214da205fec) | 37 | [第 37 条 · 施行日](条文补录004.lean#L1757) |
-| [天津滨海新区条例](原文/天津滨海新区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae8471aaf3918) | 54 | [第 54 条 · 施行日](条文补录004.lean#L1770) |
-| [中国（天津）自由贸易试验区条例](原文/中国（天津）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183cb0c674e6ffe) | 68 | — |
-| [天津国家自主创新示范区条例](原文/天津国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ec8e3282235) | 41 | — |
-| [天津市专利促进条例](原文/天津市专利促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199d21b2f4c6224) | 35 | — |
-| [天津市中医药条例](原文/天津市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c73d560972242) | 59 | — |
-| [天津市义务植树条例](原文/天津市义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bcb44b2f7d) | 28 | — |
-| [天津市乡、民族乡、镇人民代表大会工作若干规定](原文/天津市乡、民族乡、镇人民代表大会工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019348cf93627d2b) | 20 | — |
-| [天津市乡村振兴促进条例](原文/天津市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c790cc9d66537) | 70 | — |
-| [天津市人体器官捐献条例](原文/天津市人体器官捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78a741684) | 31 | — |
-| [天津市人口与计划生育条例](原文/天津市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e5bbc4a1a8f) | 42 | — |
-| [天津市人工影响天气管理条例](原文/天津市人工影响天气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8ec045fe215f) | 26 | — |
-| [天津市人才发展促进条例](原文/天津市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d72fff0ec10dd) | 61 | — |
+| [天津市标准化条例](原文/天津市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01849e38d1302340) | 37 | [第 4 条 · 义务](行为规范003.lean#L306) · [第 5 条 · 义务](行为规范003.lean#L310) · [第 14 条 · 义务](行为规范003.lean#L314) · [第 15 条 · 义务](行为规范003.lean#L318) · [第 16 条 · 日数余量](条文补录003.lean#L799) · [第 17 条 · 期限余量](数值规则.lean#L1097) · [第 18 条 · 任一情形](条文补录003.lean#L813) · [第 27 条 · 义务](行为规范003.lean#L322) · [第 29 条 · 义务](行为规范003.lean#L326) · [第 31 条 · 义务](行为规范003.lean#L330) · [第 34 条 · 义务](行为规范003.lean#L334) |
+| [天津市植物保护条例](原文/天津市植物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc03683931ac) | 37 | [第 5 条 · 义务](行为规范003.lean#L341) · [第 7 条 · 义务](行为规范003.lean#L345) · [第 12 条 · 义务](行为规范003.lean#L349) · [第 13 条 · 义务](行为规范003.lean#L353) · [第 16 条 · 义务](行为规范003.lean#L357) · [第 18 条 · 义务](行为规范003.lean#L361) · [第 21 条 · 义务](行为规范003.lean#L365) · [第 23 条 · 义务](行为规范003.lean#L369) · [第 28 条 · 罚款区间](条文补录003.lean#L832) · [第 29 条 · 罚款区间](数值规则.lean#L1111) · [第 30 条 · 罚款区间](条文补录003.lean#L845) · [第 31 条 · 罚款区间](条文补录003.lean#L858) · [第 32 条 · 罚款区间](条文补录003.lean#L874) |
+| [天津市殡葬管理条例](原文/天津市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe877416244) | 44 | [第 3 条 · 义务](行为规范003.lean#L376) · [第 7 条 · 义务](行为规范003.lean#L380) · [第 27 条 · 义务](行为规范003.lean#L384) · [第 31 条 · 罚款区间](条文补录003.lean#L887) · [第 32 条 · 罚款区间](条文补录003.lean#L901) · [第 33 条 · 罚款区间](条文补录003.lean#L914) · [第 37 条 · 罚款区间](数值规则.lean#L1124) |
+| [天津市民办教育促进条例](原文/天津市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dcefbe1bb5) | 54 | [第 7 条 · 义务](行为规范003.lean#L391) · [第 9 条 · 义务](行为规范003.lean#L395) · [第 24 条 · 义务](行为规范003.lean#L399) · [第 27 条 · 义务](行为规范003.lean#L403) · [第 33 条 · 义务](行为规范003.lean#L407) · [第 49 条 · 罚款区间](条文补录003.lean#L928) · [第 51 条 · 罚款区间](数值规则.lean#L1137) |
+| [天津市民营经济促进条例](原文/天津市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae83b31f03814) | 82 | [第 5 条 · 义务](行为规范003.lean#L414) · [第 7 条 · 义务](行为规范003.lean#L418) · [第 13 条 · 义务](行为规范003.lean#L422) · [第 16 条 · 义务](行为规范003.lean#L426) · [第 18 条 · 义务](行为规范003.lean#L430) · [第 19 条 · 义务](行为规范003.lean#L434) · [第 20 条 · 义务](行为规范003.lean#L438) · [第 25 条 · 义务](行为规范003.lean#L442) · [第 29 条 · 义务](行为规范003.lean#L446) · [第 32 条 · 义务](行为规范003.lean#L450) · [第 44 条 · 义务](行为规范003.lean#L454) · [第 50 条 · 义务](行为规范003.lean#L458) · [第 66 条 · 义务](行为规范003.lean#L462) · [第 68 条 · 义务](行为规范003.lean#L466) · [第 78 条 · 任一情形](条文补录003.lean#L941) · [第 82 条 · 施行日](条文补录003.lean#L965) |
+| [天津市气候资源保护和开发利用条例](原文/天津市气候资源保护和开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d019111fff831348a) | 42 | [第 4 条 · 义务](行为规范003.lean#L473) · [第 6 条 · 义务](行为规范003.lean#L477) · [第 10 条 · 义务](行为规范003.lean#L481) · [第 14 条 · 义务](行为规范003.lean#L485) · [第 15 条 · 义务](行为规范003.lean#L489) · [第 16 条 · 义务](行为规范003.lean#L493) · [第 17 条 · 义务](行为规范003.lean#L497) · [第 19 条 · 义务](行为规范003.lean#L501) · [第 20 条 · 义务](行为规范003.lean#L505) · [第 22 条 · 义务](行为规范003.lean#L509) · [第 23 条 · 义务](行为规范003.lean#L513) · [第 26 条 · 义务](行为规范003.lean#L517) · [第 28 条 · 义务](行为规范003.lean#L521) · [第 29 条 · 义务](行为规范003.lean#L525) · [第 31 条 · 义务](行为规范003.lean#L529) · [第 32 条 · 义务](行为规范003.lean#L533) · [第 33 条 · 义务](行为规范003.lean#L537) · [第 34 条 · 义务](行为规范003.lean#L541) · [第 36 条 · 义务](行为规范003.lean#L545) · [第 38 条 · 罚款区间](数值规则.lean#L1150) · [第 40 条 · 任一情形](条文补录003.lean#L978) · [第 42 条 · 施行日](条文补录003.lean#L995) |
+| [天津市气象条例](原文/天津市气象条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4cd7305a3) | 26 | [第 14 条 · 义务](行为规范003.lean#L552) · [第 18 条 · 期限余量](数值规则.lean#L1163) · [第 22 条 · 罚款区间](条文补录003.lean#L1008) |
+| [天津市气象灾害防御条例](原文/天津市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d10a7210b4) | 32 | [第 7 条 · 义务](行为规范003.lean#L559) · [第 17 条 · 义务](行为规范003.lean#L563) · [第 19 条 · 义务](行为规范003.lean#L567) · [第 21 条 · 义务](行为规范003.lean#L571) · [第 30 条 · 罚款区间](数值规则.lean#L1178) |
+| [天津市水污染防治条例](原文/天津市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753091910c0391) | 99 | [第 5 条 · 义务](行为规范003.lean#L578) · [第 10 条 · 义务](行为规范003.lean#L582) · [第 11 条 · 义务](行为规范003.lean#L586) · [第 18 条 · 义务](行为规范003.lean#L590) · [第 26 条 · 义务](行为规范003.lean#L594) · [第 27 条 · 义务](行为规范003.lean#L598) · [第 29 条 · 禁止行为](条文补录003.lean#L1023) · [第 39 条 · 禁止行为](条文补录003.lean#L1046) · [第 40 条 · 义务](行为规范003.lean#L602) · [第 46 条 · 义务](行为规范003.lean#L606) · [第 48 条 · 禁止](行为规范003.lean#L610) · [第 50 条 · 义务](行为规范003.lean#L614) · [第 54 条 · 义务](行为规范003.lean#L618) · [第 56 条 · 义务](行为规范003.lean#L622) · [第 57 条 · 义务](行为规范003.lean#L626) · [第 62 条 · 义务](行为规范003.lean#L630) · [第 70 条 · 罚款区间](条文补录003.lean#L1061) · [第 71 条 · 罚款区间](条文补录003.lean#L1075) · [第 74 条 · 任一情形](条文补录003.lean#L1088) · [第 75 条 · 罚款区间](条文补录003.lean#L1103) · [第 76 条 · 罚款区间](条文补录003.lean#L1119) · [第 77 条 · 罚款区间](条文补录003.lean#L1132) · [第 78 条 · 罚款区间](条文补录003.lean#L1146) · [第 79 条 · 罚款区间](条文补录003.lean#L1163) · [第 80 条 · 罚款区间](条文补录003.lean#L1178) · [第 81 条 · 罚款区间](条文补录003.lean#L1191) · [第 82 条 · 罚款区间](条文补录003.lean#L1204) · [第 83 条 · 罚款区间](条文补录003.lean#L1217) · [第 84 条 · 罚款区间](条文补录003.lean#L1237) · [第 86 条 · 罚款区间](条文补录003.lean#L1250) · [第 87 条 · 罚款区间](条文补录003.lean#L1263) · [第 89 条 · 罚款区间](条文补录003.lean#L1276) · [第 91 条 · 任一情形](条文补录003.lean#L1290) · [第 92 条 · 期限余量](数值规则.lean#L1194) · [第 95 条 · 任一情形](条文补录003.lean#L1307) · [第 96 条 · 义务](行为规范003.lean#L634) |
+| [天津市永定河保护条例](原文/天津市永定河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae84ef45739b0) | 63 | [第 5 条 · 义务](行为规范003.lean#L641) · [第 8 条 · 义务](行为规范003.lean#L645) · [第 11 条 · 义务](行为规范003.lean#L649) · [第 12 条 · 义务](行为规范003.lean#L653) · [第 13 条 · 义务](行为规范003.lean#L657) · [第 14 条 · 义务](行为规范003.lean#L661) · [第 15 条 · 义务](行为规范003.lean#L665) · [第 16 条 · 义务](行为规范003.lean#L669) · [第 17 条 · 义务](行为规范003.lean#L673) · [第 21 条 · 义务](行为规范003.lean#L677) · [第 23 条 · 义务](行为规范003.lean#L681) · [第 26 条 · 义务](行为规范003.lean#L685) · [第 31 条 · 义务](行为规范003.lean#L689) · [第 32 条 · 义务](行为规范003.lean#L693) · [第 33 条 · 义务](行为规范003.lean#L697) · [第 39 条 · 义务](行为规范003.lean#L701) · [第 40 条 · 义务](行为规范003.lean#L705) · [第 41 条 · 义务](行为规范003.lean#L709) · [第 42 条 · 义务](行为规范003.lean#L713) · [第 45 条 · 义务](行为规范003.lean#L717) · [第 46 条 · 义务](行为规范003.lean#L721) · [第 49 条 · 义务](行为规范003.lean#L725) · [第 50 条 · 义务](行为规范003.lean#L729) · [第 51 条 · 义务](行为规范003.lean#L733) · [第 59 条 · 义务](行为规范003.lean#L737) · [第 63 条 · 施行日](条文补录003.lean#L1324) |
+| [天津市河道管理条例](原文/天津市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf27ba30401e) | 51 | [第 4 条 · 义务](行为规范003.lean#L744) · [第 17 条 · 禁止行为](条文补录003.lean#L1337) · [第 26 条 · 义务](行为规范003.lean#L748) · [第 29 条 · 义务](行为规范003.lean#L752) · [第 37 条 · 罚款区间](条文补录003.lean#L1360) · [第 38 条 · 罚款区间](条文补录003.lean#L1376) · [第 39 条 · 罚款区间](条文补录003.lean#L1393) · [第 40 条 · 任一情形](条文补录003.lean#L1406) · [第 41 条 · 罚款区间](条文补录003.lean#L1422) · [第 42 条 · 罚款区间](条文补录003.lean#L1440) · [第 43 条 · 罚款区间](条文补录003.lean#L1453) · [第 44 条 · 罚款区间](条文补录003.lean#L1466) · [第 45 条 · 罚款区间](条文补录003.lean#L1480) · [第 46 条 · 罚款区间](条文补录003.lean#L1493) · [第 47 条 · 罚款区间](数值规则.lean#L1207) · [第 48 条 · 罚款区间](条文补录003.lean#L1506) |
+| [天津市沿海边防治安管理条例](原文/天津市沿海边防治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c484fd055c) | 32 | [第 3 条 · 义务](行为规范003.lean#L759) · [第 4 条 · 义务](行为规范003.lean#L763) · [第 6 条 · 义务](行为规范003.lean#L767) · [第 10 条 · 任一情形](条文补录003.lean#L1521) · [第 11 条 · 日数余量](条文补录003.lean#L1539) · [第 13 条 · 期限余量](数值规则.lean#L1220) · [第 22 条 · 罚款区间](条文补录003.lean#L1553) · [第 23 条 · 罚款区间](条文补录003.lean#L1570) · [第 24 条 · 罚款区间](条文补录003.lean#L1583) · [第 25 条 · 罚款区间](条文补录003.lean#L1596) · [第 26 条 · 罚款区间](条文补录003.lean#L1609) · [第 27 条 · 任一情形](条文补录003.lean#L1622) · [第 28 条 · 罚款区间](条文补录003.lean#L1639) |
+| [天津市法律援助若干规定](原文/天津市法律援助若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c01927a6fbd835392) | 42 | [第 4 条 · 义务](行为规范003.lean#L774) · [第 6 条 · 义务](行为规范003.lean#L778) · [第 8 条 · 义务](行为规范003.lean#L782) · [第 10 条 · 义务](行为规范003.lean#L786) · [第 19 条 · 任一情形](条文补录003.lean#L1652) · [第 23 条 · 日数余量](条文补录003.lean#L1671) · [第 30 条 · 期限余量](数值规则.lean#L1233) · [第 31 条 · 义务](行为规范003.lean#L790) · [第 34 条 · 义务](行为规范003.lean#L794) · [第 42 条 · 施行日](条文补录003.lean#L1686) |
+| [天津市海域使用管理条例](原文/天津市海域使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e8798ec6c4bac) | 40 | [第 6 条 · 义务](行为规范003.lean#L801) · [第 7 条 · 义务](行为规范003.lean#L805) · [第 13 条 · 期限余量](数值规则.lean#L1248) · [第 15 条 · 任一情形](条文补录003.lean#L1699) · [第 17 条 · 日数余量](条文补录003.lean#L1718) · [第 21 条 · 任一情形](条文补录003.lean#L1733) · [第 23 条 · 禁止](行为规范003.lean#L809) · [第 27 条 · 日数余量](条文补录003.lean#L1749) · [第 34 条 · 罚款区间](条文补录003.lean#L1762) · [第 37 条 · 罚款区间](条文补录003.lean#L1775) |
+| [天津市消费者权益保护条例](原文/天津市消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbcc0bf826c2) | 61 | [第 20 条 · 日数余量](条文补录003.lean#L1788) · [第 23 条 · 日数余量](条文补录003.lean#L1801) · [第 32 条 · 义务](行为规范003.lean#L816) · [第 33 条 · 义务](行为规范003.lean#L820) · [第 37 条 · 义务](行为规范003.lean#L824) · [第 40 条 · 义务](行为规范003.lean#L828) · [第 41 条 · 日数余量](条文补录003.lean#L1815) · [第 42 条 · 工作日数余量](条文补录003.lean#L1828) · [第 51 条 · 罚款区间](条文补录003.lean#L1844) · [第 52 条 · 罚款区间](条文补录003.lean#L1857) · [第 53 条 · 罚款区间](条文补录003.lean#L1870) · [第 55 条 · 罚款区间](数值规则.lean#L1261) · [第 56 条 · 罚款区间](条文补录003.lean#L1883) |
+| [天津市消防条例](原文/天津市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c7c7d9e8f0369) | 60 | [第 7 条 · 义务](行为规范003.lean#L835) · [第 11 条 · 义务](行为规范003.lean#L839) · [第 14 条 · 义务](行为规范003.lean#L843) · [第 17 条 · 义务](行为规范003.lean#L847) · [第 18 条 · 义务](行为规范003.lean#L851) · [第 21 条 · 义务](行为规范003.lean#L855) · [第 26 条 · 义务](行为规范003.lean#L859) · [第 31 条 · 义务](行为规范003.lean#L863) · [第 36 条 · 义务](行为规范003.lean#L867) · [第 40 条 · 义务](行为规范003.lean#L871) · [第 47 条 · 义务](行为规范003.lean#L875) · [第 51 条 · 义务](行为规范003.lean#L879) · [第 55 条 · 罚款区间](条文补录003.lean#L1896) · [第 56 条 · 罚款区间](条文补录003.lean#L1909) · [第 57 条 · 罚款区间](数值规则.lean#L1274) · [第 60 条 · 施行日](条文补录003.lean#L1922) |
+| [天津市渔业管理条例](原文/天津市渔业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf5556064b45) | 53 | [第 5 条 · 义务](行为规范003.lean#L886) · [第 6 条 · 工作日数余量](条文补录003.lean#L1935) · [第 11 条 · 期限余量](数值规则.lean#L1287) · [第 14 条 · 义务](行为规范003.lean#L890) · [第 26 条 · 义务](行为规范003.lean#L894) · [第 30 条 · 义务](行为规范003.lean#L898) · [第 33 条 · 义务](行为规范003.lean#L902) · [第 38 条 · 罚款区间](条文补录003.lean#L1951) · [第 44 条 · 罚款区间](条文补录003.lean#L1964) · [第 45 条 · 罚款区间](条文补录003.lean#L1977) · [第 46 条 · 罚款区间](条文补录003.lean#L1990) · [第 47 条 · 罚款区间](条文补录003.lean#L2003) |
+| [天津市湿地保护条例](原文/天津市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661ed1ae3880) | 50 | [第 4 条 · 义务](行为规范003.lean#L909) · [第 6 条 · 义务](行为规范003.lean#L913) · [第 10 条 · 义务](行为规范003.lean#L917) · [第 14 条 · 义务](行为规范003.lean#L921) · [第 15 条 · 义务](行为规范003.lean#L925) · [第 21 条 · 义务](行为规范003.lean#L929) · [第 25 条 · 义务](行为规范003.lean#L933) · [第 28 条 · 禁止行为](条文补录003.lean#L2016) · [第 29 条 · 义务](行为规范003.lean#L937) · [第 30 条 · 义务](行为规范003.lean#L941) · [第 31 条 · 义务](行为规范003.lean#L945) · [第 32 条 · 义务](行为规范003.lean#L949) · [第 35 条 · 义务](行为规范003.lean#L953) · [第 42 条 · 义务](行为规范003.lean#L957) · [第 46 条 · 罚款区间](数值规则.lean#L1306) · [第 47 条 · 罚款区间](条文补录003.lean#L2034) · [第 50 条 · 施行日](条文补录003.lean#L2047) |
+| [天津市燃气管理条例](原文/天津市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8e7d2a181ceb) | 69 | [第 4 条 · 义务](行为规范003.lean#L964) · [第 7 条 · 义务](行为规范003.lean#L968) · [第 9 条 · 义务](行为规范003.lean#L972) · [第 10 条 · 义务](行为规范003.lean#L976) · [第 15 条 · 期限余量](数值规则.lean#L1319) · [第 17 条 · 义务](行为规范003.lean#L980) · [第 19 条 · 工作日数余量](条文补录003.lean#L2060) · [第 20 条 · 义务](行为规范003.lean#L984) · [第 21 条 · 义务](行为规范003.lean#L988) · [第 22 条 · 义务](行为规范003.lean#L992) · [第 28 条 · 禁止行为](条文补录003.lean#L2081) · [第 29 条 · 义务](行为规范003.lean#L996) · [第 33 条 · 工作日数余量](条文补录003.lean#L2101) · [第 34 条 · 禁止行为](条文补录003.lean#L2116) · [第 35 条 · 禁止行为](条文补录003.lean#L2138) · [第 39 条 · 义务](行为规范003.lean#L1000) · [第 40 条 · 义务](行为规范003.lean#L1004) · [第 48 条 · 义务](行为规范003.lean#L1008) · [第 52 条 · 义务](行为规范003.lean#L1012) · [第 53 条 · 义务](行为规范003.lean#L1016) · [第 59 条 · 罚款区间](条文补录003.lean#L2154) · [第 60 条 · 罚款区间](条文补录003.lean#L2167) · [第 61 条 · 任一情形](条文补录003.lean#L2180) · [第 62 条 · 罚款区间](条文补录003.lean#L2198) · [第 63 条 · 任一情形](条文补录003.lean#L2211) · [第 64 条 · 罚款区间](条文补录003.lean#L2228) · [第 65 条 · 罚款区间](条文补录003.lean#L2242) · [第 66 条 · 罚款区间](条文补录003.lean#L2255) · [第 67 条 · 罚款区间](条文补录003.lean#L2268) |
+| [天津市爱国卫生工作条例](原文/天津市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf7c76925275) | 45 | [第 7 条 · 义务](行为规范003.lean#L1023) · [第 11 条 · 义务](行为规范003.lean#L1027) · [第 13 条 · 义务](行为规范003.lean#L1031) · [第 14 条 · 义务](行为规范003.lean#L1035) · [第 25 条 · 义务](行为规范003.lean#L1039) · [第 27 条 · 义务](行为规范003.lean#L1043) · [第 40 条 · 罚款区间](数值规则.lean#L1333) |
+| [天津市物业管理条例](原文/天津市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8eb6da6420dc) | 75 | [第 14 条 · 任一情形](条文补录003.lean#L2281) · [第 26 条 · 日数余量](条文补录003.lean#L2296) · [第 27 条 · 日数余量](条文补录003.lean#L2320) · [第 30 条 · 日数余量](条文补录003.lean#L2338) · [第 34 条 · 义务](行为规范003.lean#L1050) · [第 37 条 · 义务](行为规范003.lean#L1054) · [第 42 条 · 日数余量](条文补录003.lean#L2352) · [第 44 条 · 期限余量](数值规则.lean#L1351) · [第 55 条 · 日数余量](条文补录003.lean#L2367) · [第 57 条 · 义务](行为规范003.lean#L1058) · [第 59 条 · 日数余量](条文补录003.lean#L2391) · [第 68 条 · 罚款区间](条文补录003.lean#L2410) |
+| [天津市特种设备安全条例](原文/天津市特种设备安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9ef35ed07c9) | 69 | [第 4 条 · 义务](行为规范003.lean#L1065) · [第 6 条 · 义务](行为规范003.lean#L1069) · [第 17 条 · 日数余量](条文补录003.lean#L2427) · [第 25 条 · 日数余量](条文补录003.lean#L2441) · [第 30 条 · 义务](行为规范003.lean#L1073) · [第 31 条 · 义务](行为规范003.lean#L1077) · [第 33 条 · 日数余量](条文补录003.lean#L2455) · [第 38 条 · 义务](行为规范003.lean#L1081) · [第 43 条 · 期限余量](数值规则.lean#L1369) · [第 45 条 · 工作日数余量](条文补录003.lean#L2472) · [第 49 条 · 义务](行为规范003.lean#L1085) · [第 50 条 · 义务](行为规范003.lean#L1089) · [第 59 条 · 罚款区间](条文补录003.lean#L2488) · [第 60 条 · 罚款区间](条文补录003.lean#L2502) · [第 61 条 · 罚款区间](条文补录003.lean#L2515) · [第 62 条 · 罚款区间](条文补录003.lean#L2530) · [第 63 条 · 罚款区间](条文补录003.lean#L2543) · [第 65 条 · 罚款区间](条文补录003.lean#L2556) · [第 66 条 · 罚款区间](条文补录003.lean#L2569) |
+| [天津市献血条例](原文/天津市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c730940808) | 40 | [第 4 条 · 义务](行为规范003.lean#L1096) · [第 15 条 · 义务](行为规范003.lean#L1100) · [第 21 条 · 禁止行为](条文补录004.lean#L14) · [第 26 条 · 义务](行为规范003.lean#L1104) · [第 30 条 · 义务](行为规范003.lean#L1108) · [第 31 条 · 罚款区间](条文补录004.lean#L33) · [第 32 条 · 罚款区间](条文补录004.lean#L49) · [第 33 条 · 罚款区间](数值规则.lean#L1382) |
+| [天津市生态环境保护条例](原文/天津市生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96888241901689e3c27340665) | 84 | [第 5 条 · 义务](行为规范004.lean#L12) · [第 7 条 · 义务](行为规范004.lean#L16) · [第 9 条 · 义务](行为规范004.lean#L20) · [第 11 条 · 义务](行为规范004.lean#L24) · [第 12 条 · 义务](行为规范004.lean#L28) · [第 13 条 · 义务](行为规范004.lean#L32) · [第 27 条 · 义务](行为规范004.lean#L36) · [第 37 条 · 义务](行为规范004.lean#L40) · [第 38 条 · 义务](行为规范004.lean#L44) · [第 40 条 · 义务](行为规范004.lean#L48) · [第 48 条 · 义务](行为规范004.lean#L52) · [第 49 条 · 义务](行为规范004.lean#L56) · [第 51 条 · 义务](行为规范004.lean#L60) · [第 53 条 · 期限余量](数值规则.lean#L1395) · [第 54 条 · 义务](行为规范004.lean#L64) · [第 60 条 · 义务](行为规范004.lean#L68) · [第 63 条 · 义务](行为规范004.lean#L72) · [第 64 条 · 义务](行为规范004.lean#L76) · [第 68 条 · 义务](行为规范004.lean#L80) · [第 74 条 · 罚款区间](条文补录004.lean#L64) · [第 75 条 · 罚款区间](条文补录004.lean#L77) · [第 76 条 · 罚款区间](条文补录004.lean#L90) · [第 77 条 · 罚款区间](条文补录004.lean#L103) · [第 78 条 · 罚款区间](条文补录004.lean#L121) · [第 80 条 · 罚款区间](条文补录004.lean#L134) · [第 81 条 · 罚款区间](条文补录004.lean#L147) |
+| [天津市生活垃圾管理条例](原文/天津市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda22702c5cee) | 74 | [第 4 条 · 义务](行为规范004.lean#L87) · [第 6 条 · 义务](行为规范004.lean#L91) · [第 10 条 · 义务](行为规范004.lean#L95) · [第 11 条 · 义务](行为规范004.lean#L99) · [第 12 条 · 义务](行为规范004.lean#L103) · [第 14 条 · 禁止](行为规范004.lean#L107) · [第 15 条 · 义务](行为规范004.lean#L111) · [第 16 条 · 义务](行为规范004.lean#L115) · [第 22 条 · 义务](行为规范004.lean#L119) · [第 23 条 · 义务](行为规范004.lean#L123) · [第 31 条 · 义务](行为规范004.lean#L127) · [第 36 条 · 义务](行为规范004.lean#L131) · [第 37 条 · 义务](行为规范004.lean#L135) · [第 40 条 · 义务](行为规范004.lean#L139) · [第 41 条 · 义务](行为规范004.lean#L143) · [第 44 条 · 义务](行为规范004.lean#L147) · [第 45 条 · 义务](行为规范004.lean#L151) · [第 52 条 · 义务](行为规范004.lean#L155) · [第 53 条 · 义务](行为规范004.lean#L159) · [第 54 条 · 义务](行为规范004.lean#L163) · [第 55 条 · 义务](行为规范004.lean#L167) · [第 58 条 · 义务](行为规范004.lean#L171) · [第 59 条 · 义务](行为规范004.lean#L175) · [第 60 条 · 任一情形](条文补录004.lean#L161) · [第 61 条 · 罚款区间](数值规则.lean#L1409) · [第 62 条 · 罚款区间](条文补录004.lean#L179) · [第 63 条 · 罚款区间](条文补录004.lean#L192) · [第 65 条 · 罚款区间](条文补录004.lean#L205) · [第 66 条 · 罚款区间](条文补录004.lean#L220) · [第 67 条 · 罚款区间](条文补录004.lean#L233) · [第 68 条 · 罚款区间](条文补录004.lean#L248) · [第 69 条 · 罚款区间](条文补录004.lean#L261) · [第 70 条 · 罚款区间](条文补录004.lean#L275) |
+| [天津市电力设施保护条例](原文/天津市电力设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c98bdc0a6a) | 35 | [第 4 条 · 义务](行为规范004.lean#L182) · [第 12 条 · 禁止](行为规范004.lean#L186) · [第 20 条 · 义务](行为规范004.lean#L190) · [第 25 条 · 日数余量](条文补录004.lean#L288) · [第 26 条 · 义务](行为规范004.lean#L194) · [第 28 条 · 义务](行为规范004.lean#L198) · [第 29 条 · 罚款区间](条文补录004.lean#L304) · [第 30 条 · 罚款区间](数值规则.lean#L1422) |
+| [天津市畜牧条例](原文/天津市畜牧条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad6673e6cce) | 48 | [第 4 条 · 义务](行为规范004.lean#L205) · [第 8 条 · 期限余量](数值规则.lean#L1435) · [第 13 条 · 日数余量](条文补录004.lean#L317) · [第 22 条 · 义务](行为规范004.lean#L209) · [第 32 条 · 义务](行为规范004.lean#L213) · [第 36 条 · 义务](行为规范004.lean#L217) · [第 39 条 · 罚款区间](条文补录004.lean#L331) · [第 40 条 · 罚款区间](条文补录004.lean#L344) · [第 41 条 · 罚款区间](条文补录004.lean#L357) · [第 44 条 · 罚款区间](条文补录004.lean#L370) |
+| [天津市知识产权保护条例](原文/天津市知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81e6ec662f0b) | 58 | [第 4 条 · 义务](行为规范004.lean#L224) · [第 6 条 · 义务](行为规范004.lean#L228) · [第 11 条 · 义务](行为规范004.lean#L232) · [第 12 条 · 义务](行为规范004.lean#L236) · [第 13 条 · 义务](行为规范004.lean#L240) · [第 14 条 · 义务](行为规范004.lean#L244) · [第 15 条 · 义务](行为规范004.lean#L248) · [第 16 条 · 义务](行为规范004.lean#L252) · [第 17 条 · 义务](行为规范004.lean#L256) · [第 19 条 · 义务](行为规范004.lean#L260) · [第 20 条 · 义务](行为规范004.lean#L264) · [第 22 条 · 义务](行为规范004.lean#L268) · [第 26 条 · 义务](行为规范004.lean#L272) · [第 27 条 · 义务](行为规范004.lean#L276) · [第 31 条 · 禁止行为](条文补录004.lean#L384) · [第 41 条 · 义务](行为规范004.lean#L280) · [第 44 条 · 罚款区间](条文补录004.lean#L402) · [第 45 条 · 罚款区间](条文补录004.lean#L416) · [第 46 条 · 罚款区间](条文补录004.lean#L430) · [第 49 条 · 罚款区间](数值规则.lean#L1449) · [第 50 条 · 罚款区间](条文补录004.lean#L443) |
+| [天津市石油天然气管道保护条例](原文/天津市石油天然气管道保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c84ba00df5) | 43 | [第 5 条 · 义务](行为规范004.lean#L287) · [第 8 条 · 义务](行为规范004.lean#L291) · [第 9 条 · 禁止](行为规范004.lean#L295) · [第 10 条 · 义务](行为规范004.lean#L299) · [第 14 条 · 义务](行为规范004.lean#L303) · [第 16 条 · 义务](行为规范004.lean#L307) · [第 17 条 · 义务](行为规范004.lean#L311) · [第 19 条 · 禁止行为](条文补录004.lean#L456) · [第 21 条 · 禁止行为](条文补录004.lean#L474) · [第 28 条 · 义务](行为规范004.lean#L315) · [第 34 条 · 义务](行为规范004.lean#L319) · [第 36 条 · 罚款区间](条文补录004.lean#L490) · [第 37 条 · 罚款区间](条文补录004.lean#L510) · [第 38 条 · 罚款区间](数值规则.lean#L1462) · [第 39 条 · 罚款区间](条文补录004.lean#L523) · [第 40 条 · 任一情形](条文补录004.lean#L541) |
+| [天津市矿产资源管理条例](原文/天津市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec005a147689b) | 41 | [第 5 条 · 义务](行为规范004.lean#L326) · [第 10 条 · 义务](行为规范004.lean#L330) · [第 12 条 · 义务](行为规范004.lean#L334) · [第 23 条 · 日数余量](条文补录004.lean#L559) · [第 27 条 · 义务](行为规范004.lean#L338) · [第 30 条 · 期限余量](数值规则.lean#L1475) |
+| [天津市碳达峰碳中和促进条例](原文/天津市碳达峰碳中和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fda23b4a7445c) | 82 | [第 7 条 · 义务](行为规范004.lean#L345) · [第 11 条 · 义务](行为规范004.lean#L349) · [第 14 条 · 义务](行为规范004.lean#L353) · [第 16 条 · 义务](行为规范004.lean#L357) · [第 21 条 · 义务](行为规范004.lean#L361) · [第 22 条 · 义务](行为规范004.lean#L365) · [第 27 条 · 义务](行为规范004.lean#L369) · [第 33 条 · 义务](行为规范004.lean#L373) · [第 42 条 · 义务](行为规范004.lean#L377) · [第 50 条 · 义务](行为规范004.lean#L381) · [第 59 条 · 义务](行为规范004.lean#L385) · [第 66 条 · 义务](行为规范004.lean#L389) · [第 70 条 · 义务](行为规范004.lean#L393) · [第 73 条 · 罚款区间](条文补录004.lean#L574) · [第 74 条 · 罚款区间](条文补录004.lean#L587) · [第 76 条 · 罚款区间](条文补录004.lean#L604) · [第 77 条 · 罚款区间](条文补录004.lean#L618) · [第 78 条 · 罚款区间](条文补录004.lean#L634) · [第 79 条 · 罚款区间](数值规则.lean#L1488) |
+| [天津市社会信用条例](原文/天津市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401763c75f84e571f) | 66 | [第 5 条 · 义务](行为规范004.lean#L400) · [第 13 条 · 义务](行为规范004.lean#L404) · [第 18 条 · 义务](行为规范004.lean#L408) · [第 33 条 · 义务](行为规范004.lean#L412) · [第 36 条 · 义务](行为规范004.lean#L416) · [第 41 条 · 期限余量](数值规则.lean#L1501) · [第 47 条 · 义务](行为规范004.lean#L420) · [第 50 条 · 义务](行为规范004.lean#L424) · [第 54 条 · 义务](行为规范004.lean#L428) · [第 55 条 · 义务](行为规范004.lean#L432) · [第 56 条 · 义务](行为规范004.lean#L436) · [第 59 条 · 义务](行为规范004.lean#L440) · [第 63 条 · 罚款区间](条文补录004.lean#L648) · [第 64 条 · 罚款区间](条文补录004.lean#L661) · [第 66 条 · 施行日](条文补录004.lean#L674) |
+| [天津市禁毒条例](原文/天津市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282da5a270ef) | 45 | [第 8 条 · 义务](行为规范004.lean#L447) · [第 13 条 · 义务](行为规范004.lean#L451) · [第 14 条 · 义务](行为规范004.lean#L455) · [第 17 条 · 义务](行为规范004.lean#L459) · [第 25 条 · 义务](行为规范004.lean#L463) · [第 26 条 · 禁止](行为规范004.lean#L467) · [第 40 条 · 义务](行为规范004.lean#L471) · [第 42 条 · 罚款区间](数值规则.lean#L1516) |
+| [天津市科学技术进步促进条例](原文/天津市科学技术进步促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb760185859d092f1531) | 68 | [第 15 条 · 义务](行为规范004.lean#L478) · [第 44 条 · 义务](行为规范004.lean#L482) · [第 45 条 · 义务](行为规范004.lean#L486) · [第 60 条 · 义务](行为规范004.lean#L490) · [第 68 条 · 施行日](条文补录004.lean#L687) |
+| [天津市粮食安全保障条例](原文/天津市粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a143f20f9717f2) | 74 | [第 6 条 · 义务](行为规范004.lean#L497) · [第 9 条 · 义务](行为规范004.lean#L501) · [第 18 条 · 义务](行为规范004.lean#L505) · [第 19 条 · 义务](行为规范004.lean#L509) · [第 20 条 · 义务](行为规范004.lean#L513) · [第 21 条 · 义务](行为规范004.lean#L517) · [第 22 条 · 义务](行为规范004.lean#L521) · [第 23 条 · 义务](行为规范004.lean#L525) · [第 24 条 · 义务](行为规范004.lean#L529) · [第 25 条 · 义务](行为规范004.lean#L533) · [第 26 条 · 义务](行为规范004.lean#L537) · [第 27 条 · 义务](行为规范004.lean#L541) · [第 28 条 · 义务](行为规范004.lean#L545) · [第 30 条 · 义务](行为规范004.lean#L549) · [第 33 条 · 义务](行为规范004.lean#L553) · [第 36 条 · 义务](行为规范004.lean#L557) · [第 37 条 · 义务](行为规范004.lean#L561) · [第 38 条 · 义务](行为规范004.lean#L565) · [第 39 条 · 义务](行为规范004.lean#L569) · [第 43 条 · 义务](行为规范004.lean#L573) · [第 47 条 · 义务](行为规范004.lean#L577) · [第 53 条 · 义务](行为规范004.lean#L581) · [第 58 条 · 义务](行为规范004.lean#L585) · [第 64 条 · 义务](行为规范004.lean#L589) · [第 65 条 · 义务](行为规范004.lean#L593) · [第 67 条 · 义务](行为规范004.lean#L597) · [第 68 条 · 义务](行为规范004.lean#L601) · [第 74 条 · 施行日](条文补录004.lean#L700) |
+| [天津市红色资源保护与传承条例](原文/天津市红色资源保护与传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e6aa46c1afc) | 48 | [第 28 条 · 义务](行为规范004.lean#L608) · [第 30 条 · 义务](行为规范004.lean#L612) · [第 36 条 · 义务](行为规范004.lean#L616) · [第 37 条 · 义务](行为规范004.lean#L620) · [第 43 条 · 罚款区间](数值规则.lean#L1529) |
+| [天津市统计管理条例](原文/天津市统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8ba819e2f67) | 37 | [第 3 条 · 义务](行为规范004.lean#L627) · [第 7 条 · 义务](行为规范004.lean#L631) · [第 12 条 · 义务](行为规范004.lean#L635) · [第 13 条 · 义务](行为规范004.lean#L639) · [第 15 条 · 期限余量](数值规则.lean#L1543) · [第 29 条 · 罚款区间](条文补录004.lean#L713) · [第 31 条 · 罚款区间](条文补录004.lean#L731) |
+| [天津市绿化条例](原文/天津市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1fc1384755) | 69 | [第 4 条 · 义务](行为规范004.lean#L646) · [第 10 条 · 义务](行为规范004.lean#L650) · [第 13 条 · 禁止](行为规范004.lean#L654) · [第 14 条 · 义务](行为规范004.lean#L658) · [第 19 条 · 义务](行为规范004.lean#L662) · [第 24 条 · 日数余量](条文补录004.lean#L744) · [第 38 条 · 禁止](行为规范004.lean#L666) · [第 41 条 · 禁止](行为规范004.lean#L670) · [第 47 条 · 禁止行为](条文补录004.lean#L758) · [第 49 条 · 日数余量](条文补录004.lean#L780) · [第 52 条 · 禁止行为](条文补录004.lean#L793) · [第 53 条 · 义务](行为规范004.lean#L674) · [第 57 条 · 罚款区间](数值规则.lean#L1557) · [第 59 条 · 罚款区间](条文补录004.lean#L813) · [第 64 条 · 罚款区间](条文补录004.lean#L826) |
+| [天津市绿色生态屏障管控地区管理若干规定](原文/天津市绿色生态屏障管控地区管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda2051835cd1) | 30 | [第 4 条 · 义务](行为规范004.lean#L681) · [第 18 条 · 义务](行为规范004.lean#L685) · [第 20 条 · 义务](行为规范004.lean#L689) · [第 21 条 · 义务](行为规范004.lean#L693) · [第 22 条 · 罚款区间](条文补录004.lean#L839) · [第 23 条 · 罚款区间](数值规则.lean#L1570) · [第 26 条 · 罚款区间](条文补录004.lean#L852) · [第 27 条 · 罚款区间](条文补录004.lean#L866) |
+| [天津市职业教育产教融合促进条例](原文/天津市职业教育产教融合促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72fb38400eb0) | 44 | [第 8 条 · 义务](行为规范004.lean#L700) · [第 9 条 · 义务](行为规范004.lean#L704) · [第 11 条 · 义务](行为规范004.lean#L708) · [第 12 条 · 义务](行为规范004.lean#L712) · [第 13 条 · 义务](行为规范004.lean#L716) · [第 14 条 · 义务](行为规范004.lean#L720) · [第 18 条 · 义务](行为规范004.lean#L724) · [第 19 条 · 义务](行为规范004.lean#L728) · [第 22 条 · 义务](行为规范004.lean#L732) · [第 23 条 · 义务](行为规范004.lean#L736) · [第 29 条 · 义务](行为规范004.lean#L740) · [第 35 条 · 义务](行为规范004.lean#L744) · [第 36 条 · 义务](行为规范004.lean#L748) · [第 37 条 · 义务](行为规范004.lean#L752) · [第 44 条 · 施行日](条文补录004.lean#L879) |
+| [天津市职业教育条例](原文/天津市职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c66137c5137b3) | 60 | [第 6 条 · 义务](行为规范004.lean#L759) · [第 18 条 · 义务](行为规范004.lean#L763) · [第 19 条 · 义务](行为规范004.lean#L767) · [第 20 条 · 义务](行为规范004.lean#L771) · [第 25 条 · 义务](行为规范004.lean#L775) · [第 28 条 · 义务](行为规范004.lean#L779) · [第 29 条 · 义务](行为规范004.lean#L783) · [第 33 条 · 义务](行为规范004.lean#L787) · [第 34 条 · 义务](行为规范004.lean#L791) · [第 36 条 · 义务](行为规范004.lean#L795) · [第 40 条 · 义务](行为规范004.lean#L799) · [第 50 条 · 义务](行为规范004.lean#L803) · [第 56 条 · 义务](行为规范004.lean#L807) · [第 60 条 · 施行日](条文补录004.lean#L892) |
+| [天津市肥料管理条例](原文/天津市肥料管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cddae60ddd) | 48 | [第 10 条 · 工作日数余量](条文补录004.lean#L905) · [第 16 条 · 义务](行为规范004.lean#L814) · [第 23 条 · 义务](行为规范004.lean#L818) · [第 24 条 · 义务](行为规范004.lean#L822) · [第 29 条 · 义务](行为规范004.lean#L826) · [第 30 条 · 义务](行为规范004.lean#L830) · [第 31 条 · 义务](行为规范004.lean#L834) · [第 35 条 · 禁止](行为规范004.lean#L838) · [第 36 条 · 罚款区间](条文补录004.lean#L918) · [第 37 条 · 罚款区间](条文补录004.lean#L931) · [第 41 条 · 罚款区间](数值规则.lean#L1583) · [第 42 条 · 罚款区间](条文补录004.lean#L944) · [第 43 条 · 罚款区间](条文补录004.lean#L957) |
+| [天津市节约用水条例](原文/天津市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a435dcf263f) | 60 | [第 3 条 · 义务](行为规范004.lean#L845) · [第 13 条 · 日数余量](条文补录004.lean#L970) · [第 15 条 · 义务](行为规范004.lean#L849) · [第 16 条 · 义务](行为规范004.lean#L853) · [第 19 条 · 义务](行为规范004.lean#L857) · [第 22 条 · 义务](行为规范004.lean#L861) · [第 29 条 · 义务](行为规范004.lean#L865) · [第 30 条 · 义务](行为规范004.lean#L869) · [第 32 条 · 义务](行为规范004.lean#L873) · [第 36 条 · 义务](行为规范004.lean#L877) · [第 37 条 · 义务](行为规范004.lean#L881) · [第 44 条 · 义务](行为规范004.lean#L885) · [第 45 条 · 义务](行为规范004.lean#L889) · [第 51 条 · 罚款区间](条文补录004.lean#L984) · [第 52 条 · 罚款区间](条文补录004.lean#L999) · [第 53 条 · 罚款区间](条文补录004.lean#L1012) · [第 55 条 · 罚款区间](数值规则.lean#L1596) · [第 56 条 · 罚款区间](条文补录004.lean#L1030) · [第 57 条 · 罚款区间](条文补录004.lean#L1043) · [第 58 条 · 罚款区间](条文补录004.lean#L1056) |
+| [天津市节约能源条例](原文/天津市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127da9e0c1981) | 66 | [第 28 条 · 义务](行为规范004.lean#L896) · [第 30 条 · 义务](行为规范004.lean#L900) · [第 32 条 · 义务](行为规范004.lean#L904) · [第 45 条 · 义务](行为规范004.lean#L908) · [第 46 条 · 义务](行为规范004.lean#L912) · [第 47 条 · 义务](行为规范004.lean#L916) · [第 48 条 · 义务](行为规范004.lean#L920) · [第 50 条 · 义务](行为规范004.lean#L924) · [第 61 条 · 罚款区间](条文补录004.lean#L1069) · [第 62 条 · 罚款区间](数值规则.lean#L1609) · [第 63 条 · 罚款区间](条文补录004.lean#L1082) |
+| [天津市见义勇为人员奖励和保护条例](原文/天津市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835c4ef1908fa) | 36 | [第 9 条 · 任一情形](条文补录004.lean#L1095) · [第 21 条 · 义务](行为规范004.lean#L931) |
+| [天津市计量管理条例](原文/天津市计量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf0ca7953bfe) | 46 | [第 4 条 · 义务](行为规范004.lean#L938) · [第 12 条 · 义务](行为规范004.lean#L942) · [第 26 条 · 义务](行为规范004.lean#L946) · [第 38 条 · 罚款区间](条文补录004.lean#L1113) · [第 40 条 · 罚款区间](数值规则.lean#L1622) |
+| [天津市轨道交通运营安全条例](原文/天津市轨道交通运营安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb760185859a1ad7151d) | 51 | [第 4 条 · 义务](行为规范004.lean#L953) · [第 5 条 · 义务](行为规范004.lean#L957) · [第 7 条 · 义务](行为规范004.lean#L961) · [第 20 条 · 禁止行为](条文补录004.lean#L1126) · [第 21 条 · 义务](行为规范004.lean#L965) · [第 22 条 · 义务](行为规范004.lean#L969) · [第 24 条 · 义务](行为规范004.lean#L973) · [第 25 条 · 义务](行为规范004.lean#L977) · [第 27 条 · 义务](行为规范004.lean#L981) · [第 29 条 · 义务](行为规范004.lean#L985) · [第 32 条 · 禁止行为](条文补录004.lean#L1145) · [第 33 条 · 义务](行为规范004.lean#L989) · [第 34 条 · 义务](行为规范004.lean#L993) · [第 35 条 · 义务](行为规范004.lean#L997) · [第 39 条 · 义务](行为规范004.lean#L1001) · [第 40 条 · 义务](行为规范004.lean#L1005) · [第 41 条 · 罚款区间](条文补录004.lean#L1170) · [第 42 条 · 罚款区间](数值规则.lean#L1635) · [第 43 条 · 罚款区间](条文补录004.lean#L1183) · [第 44 条 · 罚款区间](条文补录004.lean#L1196) · [第 45 条 · 罚款区间](条文补录004.lean#L1209) · [第 46 条 · 罚款区间](条文补录004.lean#L1233) · [第 47 条 · 罚款区间](条文补录004.lean#L1246) · [第 48 条 · 任一情形](条文补录004.lean#L1259) |
+| [天津市道路交通安全若干规定](原文/天津市道路交通安全若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7045886257) | 68 | [第 4 条 · 义务](行为规范004.lean#L1012) · [第 7 条 · 义务](行为规范004.lean#L1016) · [第 9 条 · 义务](行为规范004.lean#L1020) · [第 11 条 · 义务](行为规范004.lean#L1024) · [第 12 条 · 义务](行为规范004.lean#L1028) · [第 13 条 · 义务](行为规范004.lean#L1032) · [第 14 条 · 义务](行为规范004.lean#L1036) · [第 22 条 · 义务](行为规范004.lean#L1040) · [第 23 条 · 义务](行为规范004.lean#L1044) · [第 30 条 · 义务](行为规范004.lean#L1048) · [第 52 条 · 义务](行为规范004.lean#L1052) · [第 57 条 · 罚款区间](条文补录004.lean#L1274) · [第 58 条 · 任一情形](条文补录004.lean#L1292) · [第 59 条 · 任一情形](条文补录004.lean#L1307) · [第 62 条 · 罚款区间](数值规则.lean#L1648) · [第 63 条 · 罚款区间](条文补录004.lean#L1324) · [第 64 条 · 罚款区间](条文补录004.lean#L1338) · [第 65 条 · 罚款区间](条文补录004.lean#L1352) |
+| [天津市道路运输条例](原文/天津市道路运输条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72f66b0e0e7d) | 64 | [第 4 条 · 义务](行为规范005.lean#L12) · [第 6 条 · 义务](行为规范005.lean#L16) · [第 8 条 · 义务](行为规范005.lean#L20) · [第 12 条 · 义务](行为规范005.lean#L24) · [第 16 条 · 义务](行为规范005.lean#L28) · [第 17 条 · 义务](行为规范005.lean#L32) · [第 23 条 · 义务](行为规范005.lean#L36) · [第 26 条 · 义务](行为规范005.lean#L40) · [第 31 条 · 义务](行为规范005.lean#L44) · [第 32 条 · 义务](行为规范005.lean#L48) · [第 37 条 · 义务](行为规范005.lean#L52) · [第 39 条 · 义务](行为规范005.lean#L56) · [第 40 条 · 义务](行为规范005.lean#L60) · [第 42 条 · 义务](行为规范005.lean#L64) · [第 43 条 · 义务](行为规范005.lean#L68) · [第 44 条 · 义务](行为规范005.lean#L72) · [第 46 条 · 义务](行为规范005.lean#L76) · [第 49 条 · 义务](行为规范005.lean#L80) · [第 51 条 · 日数余量](条文补录004.lean#L1366) · [第 53 条 · 义务](行为规范005.lean#L84) · [第 56 条 · 罚款区间](条文补录004.lean#L1379) · [第 57 条 · 罚款区间](条文补录004.lean#L1392) · [第 58 条 · 罚款区间](条文补录004.lean#L1405) · [第 59 条 · 罚款区间](数值规则.lean#L1661) · [第 60 条 · 罚款区间](条文补录004.lean#L1421) · [第 61 条 · 罚款区间](条文补录004.lean#L1434) · [第 64 条 · 施行日](条文补录004.lean#L1450) |
+| [天津市野生动物保护条例](原文/天津市野生动物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d8cb8bd95753) | 41 | [第 4 条 · 义务](行为规范005.lean#L91) · [第 8 条 · 义务](行为规范005.lean#L95) · [第 13 条 · 义务](行为规范005.lean#L99) · [第 15 条 · 义务](行为规范005.lean#L103) · [第 16 条 · 禁止](行为规范005.lean#L107) · [第 17 条 · 义务](行为规范005.lean#L111) · [第 21 条 · 义务](行为规范005.lean#L115) · [第 22 条 · 义务](行为规范005.lean#L119) · [第 32 条 · 义务](行为规范005.lean#L123) · [第 33 条 · 义务](行为规范005.lean#L127) · [第 38 条 · 罚款区间](数值规则.lean#L1674) · [第 41 条 · 施行日](条文补录004.lean#L1463) |
+| [天津市长城保护条例](原文/天津市长城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda07a1a35bd2) | 36 | [第 4 条 · 义务](行为规范005.lean#L134) · [第 11 条 · 义务](行为规范005.lean#L138) · [第 12 条 · 义务](行为规范005.lean#L142) · [第 13 条 · 义务](行为规范005.lean#L146) · [第 14 条 · 义务](行为规范005.lean#L150) · [第 18 条 · 义务](行为规范005.lean#L154) · [第 19 条 · 义务](行为规范005.lean#L158) · [第 22 条 · 义务](行为规范005.lean#L162) · [第 26 条 · 义务](行为规范005.lean#L166) · [第 31 条 · 义务](行为规范005.lean#L170) · [第 32 条 · 义务](行为规范005.lean#L174) · [第 34 条 · 义务](行为规范005.lean#L178) · [第 36 条 · 施行日](条文补录004.lean#L1476) |
+| [天津市防洪抗旱条例](原文/天津市防洪抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb9cac621c9e) | 46 | [第 4 条 · 义务](行为规范005.lean#L185) · [第 12 条 · 义务](行为规范005.lean#L189) · [第 14 条 · 义务](行为规范005.lean#L193) · [第 16 条 · 义务](行为规范005.lean#L197) · [第 20 条 · 义务](行为规范005.lean#L201) · [第 21 条 · 义务](行为规范005.lean#L205) · [第 24 条 · 义务](行为规范005.lean#L209) · [第 30 条 · 义务](行为规范005.lean#L213) · [第 38 条 · 义务](行为规范005.lean#L217) · [第 39 条 · 义务](行为规范005.lean#L221) · [第 41 条 · 义务](行为规范005.lean#L225) · [第 42 条 · 罚款区间](条文补录004.lean#L1489) · [第 43 条 · 罚款区间](数值规则.lean#L1687) |
+| [天津市非物质文化遗产保护条例](原文/天津市非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167ee796aec4aed) | 51 | [第 8 条 · 日数余量](条文补录004.lean#L1502) · [第 9 条 · 日数余量](条文补录004.lean#L1517) · [第 10 条 · 禁止行为](条文补录004.lean#L1531) · [第 13 条 · 全部条件](条文补录004.lean#L1547) · [第 15 条 · 义务](行为规范005.lean#L232) · [第 17 条 · 义务](行为规范005.lean#L236) · [第 18 条 · 期限余量](数值规则.lean#L1700) · [第 25 条 · 义务](行为规范005.lean#L240) · [第 26 条 · 义务](行为规范005.lean#L244) · [第 30 条 · 义务](行为规范005.lean#L248) · [第 32 条 · 义务](行为规范005.lean#L252) · [第 35 条 · 义务](行为规范005.lean#L256) · [第 38 条 · 义务](行为规范005.lean#L260) · [第 39 条 · 义务](行为规范005.lean#L264) · [第 40 条 · 义务](行为规范005.lean#L268) · [第 41 条 · 义务](行为规范005.lean#L272) · [第 44 条 · 义务](行为规范005.lean#L276) |
+| [天津市预防和治理校园欺凌若干规定](原文/天津市预防和治理校园欺凌若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5d4a40931c6) | 43 | [第 11 条 · 义务](行为规范005.lean#L283) · [第 12 条 · 义务](行为规范005.lean#L287) · [第 13 条 · 义务](行为规范005.lean#L291) · [第 14 条 · 义务](行为规范005.lean#L295) · [第 16 条 · 义务](行为规范005.lean#L299) · [第 17 条 · 义务](行为规范005.lean#L303) · [第 21 条 · 义务](行为规范005.lean#L307) · [第 22 条 · 义务](行为规范005.lean#L311) · [第 30 条 · 期限余量](数值规则.lean#L1713) · [第 31 条 · 日数余量](条文补录004.lean#L1564) |
+| [天津市预防未成年人犯罪条例](原文/天津市预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183cb30145059a0) | 56 | [第 14 条 · 义务](行为规范005.lean#L318) · [第 16 条 · 义务](行为规范005.lean#L322) · [第 23 条 · 义务](行为规范005.lean#L326) · [第 33 条 · 义务](行为规范005.lean#L330) · [第 35 条 · 任一情形](条文补录004.lean#L1578) · [第 38 条 · 义务](行为规范005.lean#L334) · [第 39 条 · 义务](行为规范005.lean#L338) · [第 56 条 · 施行日](条文补录004.lean#L1595) |
+| [天津市食品安全条例](原文/天津市食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c660e621058d0) | 94 | [第 8 条 · 义务](行为规范005.lean#L345) · [第 10 条 · 义务](行为规范005.lean#L349) · [第 14 条 · 义务](行为规范005.lean#L353) · [第 17 条 · 禁止](行为规范005.lean#L357) · [第 18 条 · 义务](行为规范005.lean#L361) · [第 20 条 · 义务](行为规范005.lean#L365) · [第 22 条 · 义务](行为规范005.lean#L369) · [第 28 条 · 义务](行为规范005.lean#L373) · [第 30 条 · 义务](行为规范005.lean#L377) · [第 33 条 · 禁止行为](条文补录004.lean#L1608) · [第 34 条 · 义务](行为规范005.lean#L381) · [第 38 条 · 期限余量](数值规则.lean#L1727) · [第 40 条 · 义务](行为规范005.lean#L385) · [第 42 条 · 义务](行为规范005.lean#L389) · [第 47 条 · 义务](行为规范005.lean#L393) · [第 53 条 · 全部条件](条文补录004.lean#L1628) · [第 55 条 · 全部条件](条文补录004.lean#L1645) · [第 62 条 · 工作日数余量](条文补录004.lean#L1661) · [第 64 条 · 义务](行为规范005.lean#L397) · [第 65 条 · 义务](行为规范005.lean#L401) · [第 67 条 · 义务](行为规范005.lean#L405) · [第 69 条 · 义务](行为规范005.lean#L409) · [第 70 条 · 义务](行为规范005.lean#L413) · [第 74 条 · 义务](行为规范005.lean#L417) · [第 86 条 · 罚款区间](条文补录004.lean#L1674) · [第 87 条 · 罚款区间](条文补录004.lean#L1688) · [第 88 条 · 罚款区间](条文补录004.lean#L1701) · [第 89 条 · 罚款区间](条文补录004.lean#L1715) · [第 90 条 · 罚款区间](条文补录004.lean#L1730) · [第 94 条 · 施行日](条文补录004.lean#L1744) |
+| [天津港口条例](原文/天津港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199d214da205fec) | 37 | [第 5 条 · 义务](行为规范005.lean#L424) · [第 20 条 · 义务](行为规范005.lean#L428) · [第 30 条 · 义务](行为规范005.lean#L432) · [第 37 条 · 施行日](条文补录004.lean#L1757) |
+| [天津滨海新区条例](原文/天津滨海新区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae8471aaf3918) | 54 | [第 9 条 · 义务](行为规范005.lean#L439) · [第 10 条 · 义务](行为规范005.lean#L443) · [第 13 条 · 义务](行为规范005.lean#L447) · [第 14 条 · 义务](行为规范005.lean#L451) · [第 15 条 · 义务](行为规范005.lean#L455) · [第 16 条 · 义务](行为规范005.lean#L459) · [第 43 条 · 义务](行为规范005.lean#L463) · [第 52 条 · 义务](行为规范005.lean#L467) · [第 54 条 · 施行日](条文补录004.lean#L1770) |
 | [天津市人民代表大会关于农作物秸秆综合利用和露天禁烧的决定](原文/天津市人民代表大会关于农作物秸秆综合利用和露天禁烧的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec87f72c41) | 待核 | — |
-| [天津市人民代表大会常务委员会人事任免办法](原文/天津市人民代表大会常务委员会人事任免办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbe413ee2e03) | 29 | — |
-| [天津市人民代表大会常务委员会公示地方性法规案办法](原文/天津市人民代表大会常务委员会公示地方性法规案办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c7ed2c08cb) | 12 | — |
 | [天津市人民代表大会常务委员会关于促进和保障新时代滨海新区高质量发展的决定](原文/天津市人民代表大会常务委员会关于促进和保障新时代滨海新区高质量发展的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96e213d25016e4030af4e0247) | 待核 | — |
 | [天津市人民代表大会常务委员会关于加强新时代检察机关法律监督工作的决定](原文/天津市人民代表大会常务委员会关于加强新时代检察机关法律监督工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c662bda7702ae) | 待核 | — |
 | [天津市人民代表大会常务委员会关于天津市应税大气污染物和水污染物具体适用环境保护税税额的决定](原文/天津市人民代表大会常务委员会关于天津市应税大气污染物和水污染物具体适用环境保护税税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612827201c69d0) | 待核 | — |
 | [天津市人民代表大会常务委员会关于天津市耕地占用税具体适用税额的决定](原文/天津市人民代表大会常务委员会关于天津市耕地占用税具体适用税额的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b7e951b6925ec) | 待核 | — |
 | [天津市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定](原文/天津市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c6033c6d32fa) | 待核 | — |
 | [天津市人民代表大会常务委员会关于鼓励促进改革创新的决定](原文/天津市人民代表大会常务委员会关于鼓励促进改革创新的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127da9a0a197d) | 待核 | — |
-| [天津市人民代表大会常务委员会执法检查办法](原文/天津市人民代表大会常务委员会执法检查办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198a7ec59300013) | 38 | — |
-| [天津市人民代表大会常务委员会联系市人民代表大会代表办法](原文/天津市人民代表大会常务委员会联系市人民代表大会代表办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7d936420fbd) | 15 | — |
-| [天津市人民代表大会常务委员会讨论、决定重大事项的规定](原文/天津市人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01683590ee2e0852) | 21 | — |
-| [天津市人民代表大会议事规则](原文/天津市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f072383017f0b61343e289a) | 75 | — |
-| [天津市企业职工民主管理条例](原文/天津市企业职工民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b0c3ee2f14) | 24 | — |
-| [天津市优化营商环境条例](原文/天津市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c8a2a994d3fa8) | 73 | — |
-| [天津市促进中小企业发展条例](原文/天津市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6249d06f1) | 53 | — |
-| [天津市促进商业发展若干规定](原文/天津市促进商业发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c635f10704) | 35 | — |
-| [天津市促进天开高教科创园发展条例](原文/天津市促进天开高教科创园发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019111fc108e1bc2) | 53 | — |
-| [天津市促进智能制造发展条例](原文/天津市促进智能制造发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c049ed0298) | 37 | — |
-| [天津市促进海水淡化产业发展若干规定](原文/天津市促进海水淡化产业发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e6c008bee6910) | 22 | — |
-| [天津市促进精神文明建设条例](原文/天津市促进精神文明建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c5e79fa63291) | 54 | — |
-| [天津市全民健身条例](原文/天津市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585ca3aa415ee) | 50 | — |
-| [天津市公共文化服务保障与促进条例](原文/天津市公共文化服务保障与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166a55e84f906dc) | 58 | — |
-| [天津市农民专业合作社促进条例](原文/天津市农民专业合作社促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c407a404ee) | 40 | — |
-| [天津市制定规章设定罚款限额规定](原文/天津市制定规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc368e0c87) | 5 | — |
-| [天津市区人民代表大会常务委员会街道工作委员会工作条例](原文/天津市区人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d3201829023a7455dc5) | 24 | — |
-| [天津市医院安全秩序管理条例](原文/天津市医院安全秩序管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2521411b7) | 29 | — |
-| [天津市国防教育条例](原文/天津市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc9d5f0cef) | 19 | — |
 | [天津市地方粮食储备管理条例](原文/天津市地方粮食储备管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2ae250179e933f4e26356) | 待核 | — |
-| [天津市城镇企业职工养老保险条例](原文/天津市城镇企业职工养老保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef89a2ae42ea5) | 42 | — |
-| [天津市学校安全条例](原文/天津市学校安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b101752add86eb049a) | 50 | — |
-| [天津市实施《中华人民共和国义务教育法》办法](原文/天津市实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838a2617819) | 54 | — |
-| [天津市实施《中华人民共和国人民防空法》办法](原文/天津市实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff4227664a9) | 38 | — |
-| [天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198a7ef76cc001d) | 61 | — |
-| [天津市实施《中华人民共和国农业技术推广法》办法](原文/天津市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283cf2f37c6a) | 41 | — |
-| [天津市实施《中华人民共和国城市居民委员会组织法》办法](原文/天津市实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba4852d46451) | 28 | — |
-| [天津市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/天津市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e82327dff) | 26 | — |
-| [天津市实施《中华人民共和国村民委员会组织法》办法](原文/天津市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba96f55868ac) | 1 | — |
 | [天津市实施《中华人民共和国红十字会法》办法](原文/天津市实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2ae250179e945114563ff) | 待核 | — |
-| [天津市实施《中华人民共和国老年人权益保障法》办法](原文/天津市实施《中华人民共和国老年人权益保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cd22a70d59) | 21 | — |
-| [天津市实施宪法宣誓制度办法](原文/天津市实施宪法宣誓制度办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01630078beff3cc9) | 10 | — |
-| [天津市家庭医生签约服务若干规定](原文/天津市家庭医生签约服务若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585a095061538) | 19 | — |
-| [天津市少数民族权益保障规定](原文/天津市少数民族权益保障规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78e4f1688) | 29 | — |
-| [天津市市场主体登记管理若干规定](原文/天津市市场主体登记管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e6c10eaea0429) | 19 | — |
-| [天津市平安建设条例](原文/天津市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019e874243ee4e44) | 66 | — |
-| [天津市志愿服务条例](原文/天津市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f333372a4) | 45 | — |
-| [天津市推进京津冀社会保障卡一卡通规定](原文/天津市推进京津冀社会保障卡一卡通规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289516019275bcdec9700a) | 26 | — |
-| [天津市推进北方国际航运枢纽建设条例](原文/天津市推进北方国际航运枢纽建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a32be6f24a5) | 47 | — |
-| [天津市旅游促进条例](原文/天津市旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d32018290930ba55edf) | 56 | — |
-| [天津市档案条例](原文/天津市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a7d4a1820628) | 54 | — |
-| [天津市残疾人保障条例](原文/天津市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cabda10b2f) | 43 | — |
-| [天津市法治宣传教育条例](原文/天津市法治宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dba40189aaccee435966) | 36 | — |
-| [天津市测绘条例](原文/天津市测绘条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7ceda650e27) | 41 | — |
-| [天津市生态文明教育促进条例](原文/天津市生态文明教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda22f1ec5cf7) | 25 | — |
 | [天津市电子出版物管理条例](原文/天津市电子出版物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c64fb70720) | 待核 | — |
-| [天津市矛盾纠纷多元化解条例](原文/天津市矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e8736db9645d6) | 51 | — |
 | [天津市科学技术普及条例](原文/天津市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8e60444d197f) | 待核 | — |
-| [天津市突发事件应对条例](原文/天津市突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a156a6a14a3ce3) | 76 | — |
-| [天津市突发公共卫生事件应急管理办法](原文/天津市突发公共卫生事件应急管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172b757aff20183) | 28 | — |
-| [天津市网络安全和信息化条例](原文/天津市网络安全和信息化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d763ae3b028eb) | 53 | — |
 | [天津市网络虚假信息治理若干规定](原文/天津市网络虚假信息治理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401763c5df2fc56b3) | 待核 | — |
-| [天津市老年人教育条例](原文/天津市老年人教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c66ced0738) | 12 | — |
-| [天津市蓄滞洪区管理条例](原文/天津市蓄滞洪区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bb95f72f72) | 29 | — |
 | [天津市街道办事处条例](原文/天津市街道办事处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b101752a1d225402c9) | 待核 | — |
-| [天津市防震减灾条例](原文/天津市防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017530a559fc08f6) | 1 | — |
-| [天津市院前医疗急救服务条例](原文/天津市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a36fdbf24cb) | 51 | — |
-| [天津市预算审查监督条例](原文/天津市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5f80d38325c) | 41 | — |
-| [天津新技术产业园区管理条例](原文/天津新技术产业园区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcdd97223bbb) | 40 | — |
+| [天津市防震减灾条例](原文/天津市防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017530a559fc08f6) | 待核 | — |
 | [天津港保税区条例](原文/天津港保税区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb12a99a75b34) | 待核 | — |
 | [天津经济技术开发区条例](原文/天津经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb135ceba5d3e) | 待核 | — |

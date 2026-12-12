@@ -7,10 +7,11 @@ from index import ROOT, ORDER, cn
 from numeric import BUNDLE, generate as generate_numeric
 from articles import PREFIX, generate as generate_articles
 from article_index import INDEX, build as build_index
+from duties import PREFIX as DUTY, generate as generate_duties
 from concurrent.futures import ThreadPoolExecutor
 
 def batch(path):
-    return path.stem == BUNDLE or path.stem.startswith(PREFIX)
+    return path.stem == BUNDLE or path.stem.startswith((PREFIX,DUTY))
 
 from texts import filename, verify as verify_texts
 from check_amounts import verify as verify_amounts
@@ -85,6 +86,10 @@ def process():
     for file in sorted(Path('LocalLaw').rglob('*.json')):
         _,prov,level,title=file.with_suffix('').parts
         city=prov if level=='本级' else level
+        if title.startswith(DUTY):
+            require(prov == regions[city], file)
+            generate_duties(file, city, inv, ids, names, out, imports, module)
+            continue
         if title.startswith(PREFIX):
             require(prov == regions[city], file)
             generate_articles(file, city, inv, ids, names, out, imports, module)
@@ -117,7 +122,7 @@ def process():
             excerpts[(path,line)]=excerpt
             law['model'][k]=(path,text,article['part'],line)
     handwritten = {p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json') if not batch(p)}
-    shared = {Path('LocalLaw/Calendar.lean'), Path('LocalLaw/Numeric.lean')}
+    shared = {Path('LocalLaw/Calendar.lean'), Path('LocalLaw/Numeric.lean'), Path('LocalLaw/Duty.lean')}
     require(set(Path('LocalLaw').rglob('*.lean'))-set(out)==handwritten|shared,'发现孤立 Lean 文件')
     for f in Path('LocalLaw').rglob('*.lean'):
         require(not re.search(r'\b(sorry|admit|axiom|native_decide)\b',f.read_text()),f)
@@ -151,6 +156,8 @@ def process():
                 body.append('本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。')
             if Path('LocalLaw',prov,folder,PREFIX+'001.lean') in out:
                 body.append('补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。')
+            if Path('LocalLaw',prov,folder,DUTY+'001.lean') in out:
+                body.append('“义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。')
             listing=['| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |\n|---|---|---:|---|']
             laws=sorted(grouped[city],key=lambda item:(not bool(item[1]['model']),'ver' not in item[1],item[0]))
             for title,law in laws:

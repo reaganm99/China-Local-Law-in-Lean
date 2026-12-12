@@ -2,13 +2,618 @@
 
 [返回重庆市](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **232 件**。其中 224 件合计 **10,616 条**，8 件条数待核。已开始 194 件，含 900 条规则和 79 条施行日。
+候选 **232 件**。其中 224 件合计 **10,616 条**，8 件条数待核。已开始 224 件，含 2063 条规则和 79 条施行日。
 
 ## 原文与 Lean 形式化
 
 本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。
 
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
+
+“义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [重庆市专业技术人员继续教育条例](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199cd25238152ea)
+
+索引公布日 2025-07-31，施行日 2025-07-31。
+
+> 第六条　专业技术人员接受继续教育，享受下列权利：
+> （一）每年接受继续教育的累计时间应当符合国家有关规定；
+> （二）接受继续教育期间享受与本单位在岗工作人员同等的工资、福利待遇，但是与本单位另有约定的除外；
+> （三）有权就侵害其接受继续教育权利的行为向人力资源和社会保障部门或者行业主管部门提出申诉或者申请仲裁。
+
+[第 6 条 · 第二项工资和福利待遇 · 查看 Lean 形式化](重庆市专业技术人员继续教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项工资和福利待遇。单位另有约定时适用例外。 -/
+def payBenefitsRule (otherAgreement equalPay equalBenefits : Bool) : Bool :=
+  otherAgreement || (equalPay && equalBenefits)
+theorem equalTreatmentWithoutAgreement (pay benefits : Bool) :
+    payBenefitsRule false pay benefits = (pay && benefits) := rfl
+example : payBenefitsRule true false false = true := by decide
+example : payBenefitsRule false true false = false := by decide
+```
+
+</details>
+
+> 第十条　普通高等院校、经教育行政主管部门批准登记的各类职业教育机构，可以在其专业范围内从事继续教育活动。其他单位设立从事专业技术人员继续教育专门机构的，应当经教育行政主管部门会同人力资源和社会保障部门审批。
+
+[第 10 条 · 两类机构的从事条件 · 查看 Lean 形式化](重庆市专业技术人员继续教育条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两类机构的从事条件。高校或获教育部门批准登记的职教机构限在专业范围内从事，其他单位设立专门机构须联合审批。 -/
+def regularProvider (university registeredVocational inScope : Bool) : Bool :=
+  (university || registeredVocational) && inScope
+
+def specializedInstitutionApproved (educationApproval humanResourcesApproval : Bool) : Bool :=
+  educationApproval && humanResourcesApproval
+theorem registeredVocationalWithinScope (university : Bool) :
+    regularProvider university true true = true := by cases university <;> decide
+example : regularProvider true false false = false := by decide
+example : specializedInstitutionApproved true true = true := by decide
+example : specializedInstitutionApproved true false = false := by decide
+```
+
+</details>
+
+> 第十二条　专业技术人员应当在接受完继续教育后，凭有关证书或者证明文件，向所在单位或者代理其人事档案的人才交流机构申请记载。
+
+[第 12 条 · 申请记载所需材料和受理主体 · 查看 Lean 形式化](重庆市专业技术人员继续教育条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申请记载所需材料和受理主体。教育完成后，凭证书或证明文件向单位或代理档案的人才交流机构申请。 -/
+def recordApplication (completed certificate proof unit archiveAgent : Bool) : Bool :=
+  completed && (certificate || proof) && (unit || archiveAgent)
+theorem completionRequired (certificate proof unit agent : Bool) :
+    recordApplication false certificate proof unit agent = false := rfl
+example : recordApplication true false true false true = true := by decide
+example : recordApplication true true false false false = false := by decide
+```
+
+</details>
+
+> 第十六条　企、事业单位的继续教育经费按照国家会计制度和财务管理的规定在职工教育经费中支付。职工继续教育经费的比例不得低于职工工资总额的1.5％。
+> 继续教育经费实行专款专用，不得截留、侵占、挪用。
+
+[第 16 条 · 经费最低比例和专款专用 · 查看 Lean 形式化](重庆市专业技术人员继续教育条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经费最低比例和专款专用。最低比例为工资总额的1.5%，并禁止截留、侵占和挪用。金额以同一最小单位表示。 -/
+def fundingMinimum (fund wages : Nat) : Bool :=
+  decide (3 * wages ≤ 200 * fund)
+
+def earmarkedFunding (withheld seized diverted : Bool) : Bool :=
+  !(withheld || seized || diverted)
+theorem exactFundingThreshold (fund wages : Nat) (h : 3 * wages = 200 * fund) :
+    fundingMinimum fund wages = true := by
+  simp [fundingMinimum, h]
+example : fundingMinimum 15 1000 = true := by decide
+example : fundingMinimum 14 1000 = false := by decide
+example : earmarkedFunding false true false = false := by decide
+```
+
+</details>
+
+### [重庆市乡村振兴促进条例](https://flk.npc.gov.cn/detail?id=ff8081818225750b01827c235399073b)
+
+索引公布日 2022-07-22，施行日 2022-09-01。
+
+> 第十七条　各级人民政府应当推进农村土地整理和农用地科学安全利用，推进高标准农田建设和农田宜机化改造，优先支持适应丘陵山区的农业机械科研开发、应用推广，推进主要农作物生产机械化，加强农田水利等基础设施建设，提高防汛抗旱能力，改善农业生产条件。
+> 在高标准农田建设中新增的耕地作为占补平衡补充耕地指标在市域内调剂，所得收益用于高标准农田建设。
+
+[第 17 条 · 高标准农田新增耕地指标调剂和收益用途 · 查看 Lean 形式化](重庆市乡村振兴促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高标准农田新增耕地指标调剂和收益用途。在高标准农田建设中新增的耕地作为占补平衡补充耕地指标在市域内调剂，所得收益用于高标准农田建设。 -/
+def farmlandAdjustment (highStandard newFromProject withinCity proceedsForConstruction : Bool) : Bool :=
+  highStandard && newFromProject && withinCity && proceedsForConstruction
+
+theorem farmlandAdjustmentChecks (h n c p : Bool) :
+    farmlandAdjustment h n c p = true ↔ h = true ∧ n = true ∧ c = true ∧ p = true := by
+  cases h <;> cases n <;> cases c <;> cases p <;> decide
+
+example : farmlandAdjustment true true true true = true := rfl
+example : farmlandAdjustment true true false true = false := rfl
+example : farmlandAdjustment true true true false = false := rfl
+```
+
+</details>
+
+> 第六十二条　市、区县（自治县）人民政府应当优化城乡土地资源配置，保障乡村产业、公共服务设施和农民住宅等方面的合理用地需求，建设用地指标应当向乡村发展倾斜，探索灵活多样的供地新方式，提高土地使用效率。
+> 支持集体经济组织及其成员通过自营、出租、入股、合作等方式盘活闲置宅基地和房屋，因地制宜发展乡村产业。
+
+[第 62 条 · 闲置宅基地和房屋盘活支持 · 查看 Lean 形式化](重庆市乡村振兴促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 闲置宅基地和房屋盘活支持。支持集体经济组织及其成员通过自营、出租、入股、合作等方式盘活闲置宅基地和房屋。模型覆盖其中明列方式。 -/
+inductive ReuseMethod where
+  | selfOperate | lease | contributeShares | cooperate | other
+  deriving DecidableEq
+
+def listedIdleReuse (collective member idle : Bool) (method : ReuseMethod) : Bool :=
+  (collective || member) && idle && decide (method ≠ .other)
+
+theorem memberIdleReuse (method : ReuseMethod) :
+    listedIdleReuse false true true method = true ↔ method ≠ .other := by
+  cases method <;> decide
+
+example : listedIdleReuse true false true .contributeShares = true := rfl
+example : listedIdleReuse false true false .lease = false := rfl
+example : listedIdleReuse false false true .cooperate = false := rfl
+```
+
+</details>
+
+> 第六十三条　经国土空间规划确定为工业、商业等经营性用途并依法登记的集体经营性建设用地，土地所有权人可以依法通过出让、出租等方式交由单位或者个人使用，优先用于发展集体所有制经济和乡村产业。
+
+[第 63 条 · 集体经营性建设用地交由他人使用 · 查看 Lean 形式化](重庆市乡村振兴促进条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集体经营性建设用地交由他人使用。规划确定为经营性用途并依法登记的集体经营性建设用地，可由土地所有权人依法出让或出租等。 -/
+def qualifiesForTransfer (collectiveCommercial planned registered owner lawfulMethod : Bool) : Bool :=
+  collectiveCommercial && planned && registered && owner && lawfulMethod
+
+theorem registrationRequiredForTransfer (land plan reg owner method : Bool)
+    (h : qualifiesForTransfer land plan reg owner method = true) : reg = true := by
+  cases land <;> cases plan <;> cases reg <;> cases owner <;> cases method <;> simp_all [qualifiesForTransfer]
+
+example : qualifiesForTransfer true true true true true = true := rfl
+example : qualifiesForTransfer true false true true true = false := rfl
+example : qualifiesForTransfer true true false true true = false := rfl
+```
+
+</details>
+
+### [重庆市乡镇人民代表大会工作条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853eab11379)
+
+索引公布日 2016-03-31。
+
+> 第八条　乡、民族乡、镇人民代表大会会议一般每年举行两次，其中的一次会议应当安排听取和审议专项工作报告等议题。每次会议不少于一天，有选举事项时，会期适当增加。会议文件应当提前送达与会代表。
+> 经过五分之一以上代表提议，可以临时召集乡、民族乡、镇人民代表大会会议。
+
+[第 8 条 · 临时会议代表提议门槛 · 查看 Lean 形式化](重庆市乡镇人民代表大会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时会议代表提议门槛。提议代表达到全体代表五分之一即可满足提议门槛。 -/
+def temporaryMeetingProposal (total proposers : Nat) : Prop :=
+  total ≤ 5 * proposers
+
+theorem temporaryProposalOfFifteen (proposers : Nat) :
+    temporaryMeetingProposal 15 proposers ↔ 3 ≤ proposers := by
+  unfold temporaryMeetingProposal
+  omega
+
+example : temporaryMeetingProposal 15 3 := by
+  unfold temporaryMeetingProposal
+  decide
+example : ¬ temporaryMeetingProposal 15 2 := by
+  unfold temporaryMeetingProposal
+  decide
+```
+
+</details>
+
+> 第二十二条　乡、民族乡、镇人民代表大会主席、副主席，乡长、副乡长，镇长、副镇长的候选人，由本级人民代表大会主席团或者代表十人以上书面联名提出。
+> 主席团提名的候选人人数，每一代表与其他代表联合提名的候选人人数，均不得超过应选名额。
+> 提名人应当如实介绍所提名的候选人的情况。
+
+[第 22 条 · 候选人书面联名提名和名额上限 · 查看 Lean 形式化](重庆市乡镇人民代表大会工作条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 候选人书面联名提名和名额上限。主席团可以提名，代表提名须十人以上书面联名，两种方式均受应选名额限制。 -/
+def nominationMeetsRequirements (byPresidium writtenJointly : Bool)
+    (signers candidates seats : Nat) : Prop :=
+  (byPresidium = true ∨ (writtenJointly = true ∧ 10 ≤ signers)) ∧ candidates ≤ seats
+
+theorem jointNominationAtSeatLimit (signers seats : Nat) (enough : 10 ≤ signers) :
+    nominationMeetsRequirements false true signers seats seats :=
+  ⟨Or.inr ⟨rfl, enough⟩, Nat.le_refl seats⟩
+
+example : nominationMeetsRequirements true false 0 2 2 := by
+  unfold nominationMeetsRequirements
+  decide
+example : ¬ nominationMeetsRequirements false true 9 2 2 := by
+  unfold nominationMeetsRequirements
+  decide
+example : ¬ nominationMeetsRequirements true false 0 3 2 := by
+  unfold nominationMeetsRequirements
+  decide
+```
+
+</details>
+
+> 第二十四条　选举采用无记名投票方式。代表对确定的候选人，可以投赞成票，可以投反对票，可以依照选举办法的规定另选他人，也可以弃权。
+> 每次选举所收回的选票数，等于或者少于发出的选票数的选举有效，多于发出的选票数的选举无效。
+> 每一选票所选的人数，等于或者少于规定应选名额的有效，多于应选名额的作废。
+
+[第 24 条 · 收回票数与单票选择人数 · 查看 Lean 形式化](重庆市乡镇人民代表大会工作条例.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收回票数与单票选择人数。分别检查收回票数是否超过发出票数，以及单票所选人数是否超过应选名额。 -/
+def electionCountValid (issued returned : Nat) : Prop := returned ≤ issued
+
+def individualBallotValid (seats selected : Nat) : Prop := selected ≤ seats
+
+theorem ballotCountsAtLimits (issued seats : Nat) :
+    electionCountValid issued issued ∧ individualBallotValid seats seats :=
+  ⟨Nat.le_refl issued, Nat.le_refl seats⟩
+
+example : electionCountValid 20 19 ∧ individualBallotValid 3 2 := by
+  unfold electionCountValid individualBallotValid
+  decide
+example : ¬ electionCountValid 20 21 := by
+  unfold electionCountValid
+  decide
+example : ¬ individualBallotValid 3 4 := by
+  unfold individualBallotValid
+  decide
+```
+
+</details>
+
+> 第三十四条　乡、民族乡、镇人民代表大会主席团每个季度至少召开一次会议。主席团会议必须有全体成员的过半数出席，始得举行。主席团的决议和决定，以全体成员的过半数通过。
+> 主席团召开会议时，根据需要，可以邀请本行政区域内的各级人民代表大会部分代表和有关单位负责人列席。
+
+[第 34 条 · 主席团会议和决议决定的票数 · 查看 Lean 形式化](重庆市乡镇人民代表大会工作条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主席团会议和决议决定的票数。出席人数和赞成人数均须分别超过全体成员半数。 -/
+def presidiumDecisionThresholds (members present affirmative : Nat) : Prop :=
+  members < 2 * present ∧ members < 2 * affirmative
+
+theorem halfAttendanceInsufficient (half : Nat) :
+    ¬ presidiumDecisionThresholds (2 * half) half half := by
+  unfold presidiumDecisionThresholds
+  omega
+
+example : presidiumDecisionThresholds 8 6 5 := by
+  unfold presidiumDecisionThresholds
+  decide
+example : ¬ presidiumDecisionThresholds 8 6 4 := by
+  unfold presidiumDecisionThresholds
+  decide
+```
+
+</details>
+
+### [重庆市人民代表大会常务委员会讨论决定重大事项的规定](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf701669a1f56f90670)
+
+索引公布日 2018-09-29，施行日 2018-10-01。
+
+> 第八条　提请市人大常委会讨论决定的重大事项的议案、报告，应当包括以下内容：
+> （一）重大事项的基本情况；
+> （二）讨论决定重大事项的必要性、可行性的说明；
+> （三）与重大事项有关的法律、法规、政策依据及决策参考资料；
+> （四）需要解决的主要问题；
+> （五）解决方案及社会稳定风险评估报告。
+> 法律、法规对议案、报告的内容有规定的，适用其规定。
+
+[第 8 条 · 议案和报告内容 · 查看 Lean 形式化](重庆市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 议案和报告内容。法律、法规另有内容规定时适用其规定，否则适用本条列举的内容要求。 -/
+def majorMatterContentOk (special specialOk basic necessityFeasibility basis problems solution risk : Bool) : Bool :=
+  if special then specialOk else basic && necessityFeasibility && basis && problems && solution && risk
+
+theorem specialContentRuleControls (specialOk basic necessityFeasibility basis problems solution risk : Bool) :
+    majorMatterContentOk true specialOk basic necessityFeasibility basis problems solution risk = specialOk := rfl
+
+example : majorMatterContentOk true true false false false false false false = true := by decide
+example : majorMatterContentOk false true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第九条　市人大常委会讨论决定重大事项前，主任会议可以组织市人大常委会组成人员、人大代表视察或者调查研究，也可以要求市人民代表大会有关专门委员会或者市人大常委会工作机构开展调查研究。
+> 调查研究结束后应当提出报告，印发市人大常委会组成人员和提议案人。
+> 对专业性、技术性较强的重大事项，应当组织专家、智库、专业机构进行深入论证和评估，或者要求有关国家机关进行补充论证。
+
+[第 9 条 · 专业技术论证 · 查看 Lean 形式化](重庆市人民代表大会常务委员会讨论决定重大事项的规定.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专业技术论证。对专业性或技术性较强的事项，组织专业力量深入论证和评估，或者要求有关国家机关补充论证。 -/
+def specialistReviewOk (strongSpecialization strongTechnicality expertReviewAndAssessment supplementaryRequest : Bool) : Bool :=
+  !(strongSpecialization || strongTechnicality) || expertReviewAndAssessment || supplementaryRequest
+
+theorem supplementaryReviewSuffices (strongSpecialization strongTechnicality expertReviewAndAssessment : Bool) :
+    specialistReviewOk strongSpecialization strongTechnicality expertReviewAndAssessment true = true := by
+  simp [specialistReviewOk]
+
+example : specialistReviewOk true false true false = true := by decide
+example : specialistReviewOk false true false false = false := by decide
+```
+
+</details>
+
+> 第十一条　市人大常委会讨论决定重大事项，应当广泛听取社会公众意见。
+> 对存在重大意见分歧或者涉及利益关系重大调整的重大事项，应当召开听证会听取各方面意见。
+> 对社会关注度高的重大事项、重大决策，应当公开相关信息、进行解释说明，根据需要可以通过网络、报刊等媒体向社会公开征求意见。
+
+[第 11 条 · 公众听证与信息公开 · 查看 Lean 形式化](重庆市人民代表大会常务委员会讨论决定重大事项的规定.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公众听证与信息公开。重大意见分歧或重大利益关系调整均触发听证，社会关注度高则另须公开信息并解释说明。 -/
+def publicParticipationOk (majorDisagreement majorInterestChange highPublicInterest hearing disclosure explanation : Bool) : Bool :=
+  (!(majorDisagreement || majorInterestChange) || hearing) &&
+  (!highPublicInterest || (disclosure && explanation))
+
+theorem controversialHighInterestRequiresBoth (change hearing disclosure explanation : Bool) :
+    publicParticipationOk true change true hearing disclosure explanation =
+      (hearing && (disclosure && explanation)) := by
+  simp [publicParticipationOk]
+
+example : publicParticipationOk false true false true false false = true := by decide
+example : publicParticipationOk true false true true true false = false := by decide
+```
+
+</details>
+
+### [重庆市人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff8081818793d852018797641cb5152f)
+
+索引公布日 2023-03-30，施行日 2023-03-30。
+
+> 第十二条　常委会会议须有常委会全体组成人员的过半数出席，始得举行。
+> 遇有特殊情况，经主任会议决定，常委会组成人员可以通过网络视频等方式出席会议。
+
+[第 12 条 · 会议出席 · 查看 Lean 形式化](重庆市人民代表大会常务委员会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议出席。举行会议要求出席人数超过全体成员半数。特殊情况下，主任会议决定后可通过视频等方式出席。 -/
+def hasMeetingQuorum (total present : Nat) : Bool :=
+  decide (total < 2 * present)
+
+def remoteAttendanceAllowed (specialCase chairDecision : Bool) : Bool :=
+  specialCase && chairDecision
+
+theorem halfInsufficientDespiteRemotePermission (n : Nat) :
+    remoteAttendanceAllowed true true = true ∧ hasMeetingQuorum (2 * n) n = false := by
+  simp [remoteAttendanceAllowed, hasMeetingQuorum]
+
+example : hasMeetingQuorum 10 6 = true := by decide
+example : hasMeetingQuorum 10 5 = false := by decide
+example : remoteAttendanceAllowed true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　常委会组成人员五人以上联名，可以向常委会提出属于常委会职权范围内的议案，由主任会议决定是否提请常委会会议审议，或者先交市人大有关专门委员会审议，提出报告，再决定是否提请常委会会议审议。
+> 不提请常委会会议审议的议案，主任会议应当向常委会会议报告，或者向提议案人说明。
+
+[第 22 条 · 联名提案与未提请时的处理 · 查看 Lean 形式化](重庆市人民代表大会常务委员会议事规则.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 联名提案与未提请时的处理。五名以上组成人员可联名提出职权范围内的议案。未提请审议的，主任会议应报告常委会会议或向提案人说明。 -/
+def jointMotionAllowed (members : Nat) (withinPowers : Bool) : Bool :=
+  decide (5 ≤ members) && withinPowers
+
+def motionDispositionCompliant (referred reported explained : Bool) : Bool :=
+  referred || reported || explained
+
+theorem unreferredMotionRequiresExplanationWithoutReport (explained : Bool)
+    (h : motionDispositionCompliant false false explained = true) : explained = true := by
+  simpa [motionDispositionCompliant] using h
+
+example : jointMotionAllowed 5 true = true := by decide
+example : jointMotionAllowed 4 true = false := by decide
+example : jointMotionAllowed 5 false = false := by decide
+example : motionDispositionCompliant false true false = true := by decide
+example : motionDispositionCompliant false false false = false := by decide
+```
+
+</details>
+
+> 第三十一条　常委会根据年度工作计划和需要听取专项工作报告、计划执行情况报告、预算执行情况报告、审计工作报告、执法检查报告、备案审查工作情况报告等各类报告。
+> 市人民政府、市监察委员会、市高级人民法院、市人民检察院应当在常委会举行会议二十日前，由其办事机构将报告先送交有关专门委员会或者常委会有关工作机构征求意见，有关专门委员会或者常委会有关工作机构可以提出意见；修改后的报告，在常委会举行会议十日前送交常委会。
+
+[第 31 条 · 指定机关工作报告的两阶段提交 · 查看 Lean 形式化](重庆市人民代表大会常务委员会议事规则.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 指定机关工作报告的两阶段提交。有关办事机构至少提前二十日向相应机构送征求意见稿，修改稿至少提前十日送常委会。 -/
+def reportDeadlinesMet (consultationLead finalLead : Nat) : Bool :=
+  decide (20 ≤ consultationLead) && decide (10 ≤ finalLead)
+
+theorem finalDeadlineDoesNotCureLateConsultation (days : Nat) (h : days < 20) :
+    reportDeadlinesMet days 10 = false := by
+  simp [reportDeadlinesMet, Nat.not_le_of_lt h]
+
+example : reportDeadlinesMet 20 10 = true := by decide
+example : reportDeadlinesMet 19 10 = false := by decide
+example : reportDeadlinesMet 20 9 = false := by decide
+```
+
+</details>
+
+> 第四十三条　常委会组成人员和列席会议人员，在常委会全体会议、分组会议和联组会议上的发言应当围绕议题进行。
+> 在全体会议和联组会议上的发言，不超过十分钟；在分组会议上，第一次发言不超过十五分钟，第二次对同一问题的发言不超过十分钟。经会议主持人同意的，可以延长发言时间。
+> 在常委会会议上的发言，由工作人员记录，经发言人核对签字后，编印会议简报并存档。会议简报可以为纸质版，也可以为电子版。
+
+[第 43 条 · 发言议题及明定的发言时长 · 查看 Lean 形式化](重庆市人民代表大会常务委员会议事规则.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 发言议题及明定的发言时长。全体会议和联组会议发言至多十分钟，分组会议首次发言至多十五分钟、第二次对同一问题发言至多十分钟。主持人同意可延长适用的时限，发言仍应围绕议题。 -/
+inductive TimedSpeechKind where
+  | plenary | jointGroup | firstInGroup | secondOnSameIssueInGroup
+
+def speechLimit : TimedSpeechKind → Nat
+  | .firstInGroup => 15
+  | .plenary | .jointGroup | .secondOnSameIssueInGroup => 10
+
+def timedSpeechCompliant (kind : TimedSpeechKind) (minutes : Nat)
+    (onTopic chairApprovedExtension : Bool) : Bool :=
+  onTopic && (decide (minutes ≤ speechLimit kind) || chairApprovedExtension)
+
+theorem extensionDoesNotWaiveRelevance (kind : TimedSpeechKind) (minutes : Nat) :
+    timedSpeechCompliant kind minutes false true = false := by
+  simp [timedSpeechCompliant]
+
+example : timedSpeechCompliant .firstInGroup 15 true false = true := by decide
+example : timedSpeechCompliant .secondOnSameIssueInGroup 11 true false = false := by decide
+example : timedSpeechCompliant .jointGroup 11 true true = true := by decide
+```
+
+</details>
+
+### [重庆市促进科技成果转化条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280858f74a4d)
+
+索引公布日 1999-07-29。
+
+> 第十一条　按照国家有关规定，金融机构应当在信贷方面支持科技成果转化，增加用于科技成果转化的贷款。
+> 金融机构对符合贷款条件的重大科技成果转化项目，应优先予以安排，并可在贷款利率上给予优惠。
+
+[第 11 条 · 重大科技成果转化项目的信贷安排 · 查看 Lean 形式化](重庆市促进科技成果转化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大科技成果转化项目的信贷安排。对符合贷款条件的重大科技成果转化项目优先安排，并可给予贷款利率优惠。 -/
+def priorityCredit (major eligible : Bool) : Bool := major && eligible
+
+theorem priorityCredit_requires_both (major eligible : Bool) :
+    priorityCredit major eligible = true ↔ major = true ∧ eligible = true := by
+  simp [priorityCredit]
+
+example : priorityCredit true true = true := by decide
+example : priorityCredit true false = false := by decide
+example : priorityCredit false true = false := by decide
+```
+
+</details>
+
+> 第十二条　科研机构、高等学校及其科技人员可以采取多种方式转化高新技术成果，创办高新技术企业。以高新技术成果出资、入股的，高新技术成果的作价金额可达到公司或企业注册资本的百分之三十五，合作各方另有约定的，从其约定。
+
+[第 12 条 · 以高新技术成果出资或入股的作价 · 查看 Lean 形式化](重庆市促进科技成果转化条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 以高新技术成果出资或入股的作价。未另行约定时以注册资本的百分之三十五为上限，另有约定时按约定判断。 -/
+def contributionWithinLimit (valuation capital : Nat) (agreementCompliance : Option Bool) : Bool :=
+  match agreementCompliance with
+  | some complies => complies
+  | none => decide (100 * valuation ≤ 35 * capital)
+
+theorem defaultContribution_accepts_exact_limit (valuation capital : Nat)
+    (exactLimit : 100 * valuation = 35 * capital) :
+    contributionWithinLimit valuation capital none = true := by
+  simp [contributionWithinLimit, exactLimit]
+
+example : contributionWithinLimit 35 100 none = true := by decide
+example : contributionWithinLimit 36 100 none = false := by decide
+example : contributionWithinLimit 36 100 (some true) = true := by decide
+example : contributionWithinLimit 30 100 (some false) = false := by decide
+```
+
+</details>
+
+> 第十三条　科技成果完成单位将其职务科技成果转让给他人实施的，单位应当从转让该项职务科技成果所取得的净收入中，按照不低于百分之二十的比例提取资金，对完成该项科技成果及其转让做出重要贡献的人员给予一次性奖励。
+
+[第 13 条 · 职务科技成果转让的一次性奖励 · 查看 Lean 形式化](重庆市促进科技成果转化条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职务科技成果转让的一次性奖励。完成单位转让职务科技成果供他人实施时，应从转让净收入按不低于百分之二十提取资金，向完成及转让作出重要贡献的人员给付一次性奖励。 -/
+def transferAwardComplies (netIncome extracted : Nat)
+    (importantContribution oneTime : Bool) : Bool :=
+  decide (20 * netIncome ≤ 100 * extracted) && importantContribution && oneTime
+
+theorem transferAward_accepts_exact_minimum (netIncome extracted : Nat)
+    (exactMinimum : 20 * netIncome = 100 * extracted) :
+    transferAwardComplies netIncome extracted true true = true := by
+  simp [transferAwardComplies, exactMinimum]
+
+example : transferAwardComplies 100 20 true true = true := by decide
+example : transferAwardComplies 100 19 true true = false := by decide
+example : transferAwardComplies 100 20 true false = false := by decide
+```
+
+</details>
+
+> 第十五条　科技成果实施转化成功投产后，成果实施单位应当连续三至五年，每年从实施该项科技成果的净收入中按照不低于百分之五的比例提取资金，对在实施过程中做出重要贡献的管理决策人给予奖励。其奖励总额超过该实施转化项目年净收入百分之二十的，由该单位职工代表大会或相应组织讨论决定。年净收入由税务部门核定。
+
+[第 15 条 · 科技成果成功转化投产后的管理决策人奖励 · 查看 Lean 形式化](重庆市促进科技成果转化条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科技成果成功转化投产后的管理决策人奖励。连续三至五年按年提取至少净收入的百分之五奖励作出重要贡献的管理决策人；超过年净收入百分之二十时须由职工代表大会或相应组织讨论决定。 -/
+def validAwardDuration (years : Nat) : Bool := decide (3 ≤ years ∧ years ≤ 5)
+
+def annualAwardComplies (assessedIncome reward : Nat) (assemblyDecided : Bool) : Bool :=
+  decide (5 * assessedIncome ≤ 100 * reward) &&
+    (decide (100 * reward ≤ 20 * assessedIncome) || assemblyDecided)
+
+theorem annualAward_exact_twenty_percent (assessedIncome reward : Nat)
+    (exactThreshold : 100 * reward = 20 * assessedIncome) :
+    annualAwardComplies assessedIncome reward false = true := by
+  have minimum : 5 * assessedIncome ≤ 20 * assessedIncome :=
+    Nat.mul_le_mul_right assessedIncome (by decide)
+  simp [annualAwardComplies, exactThreshold, minimum]
+
+example : (validAwardDuration 3 && annualAwardComplies 100 5 false) = true := by decide
+example : (validAwardDuration 6 && annualAwardComplies 100 5 false) = false := by decide
+example : annualAwardComplies 100 21 false = false := by decide
+example : annualAwardComplies 100 21 true = true := by decide
+```
+
+</details>
 
 ### [重庆市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad51e5e5d57)
 
@@ -81,241 +686,2895 @@ example : violation .key true (some 151) := by simp [violation]
 
 </details>
 
+### [重庆市农村初级卫生保健条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128184a6558f9)
+
+索引公布日 1998-08-01。
+
+> 第四条　各级人民政府应当将农村初级卫生保健工作纳入国民经济和社会发展计划，组织有关单位共同完成农村初级卫生保健任务。
+> 县级以上人民政府卫生行政部门负责本行政区域农村初级卫生保健的组织实施和监督检查工作，其他有关部门负责本部门职责范围内的农村初级卫生保健工作。
+
+[第 4 条 · 政府计划与组织职责 · 查看 Lean 形式化](重庆市农村初级卫生保健条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府计划与组织职责。将初级卫生保健工作纳入发展计划并组织有关单位共同完成任务 -/
+def governmentPlanning (inPlan organized : Bool) : Bool :=
+  inPlan && organized
+
+theorem governmentPlanningRequiresBoth (inPlan organized : Bool)
+    (h : governmentPlanning inPlan organized = true) :
+    inPlan = true ∧ organized = true := by
+  simpa [governmentPlanning] using h
+
+example : governmentPlanning true true = true := by decide
+example : governmentPlanning true false = false := by decide
+```
+
+</details>
+
+> 第九条　健全完善县、乡、村三级医疗预防保健网。按国家有关规定设立的农村医疗卫生保健机构应承担农村初级卫生保健的服务任务。
+> 区县（自治县）人民政府应当将农村医疗卫生机构的基本建设纳入当地城乡建设总体规划。全市防疫站、妇幼保健所、乡（镇）卫生院应达到国家和市卫生行政部门规定的有关标准。
+> 乡级医疗卫生机构的基本建设所需经费由乡级财政列入预算。市和区县（自治县）人民政府应当安排专项资金，用于补助农村医疗卫生机构的基本建设。
+
+[第 9 条 · 乡级基本建设预算及两级专项资金 · 查看 Lean 形式化](重庆市农村初级卫生保健条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡级基本建设预算及两级专项资金。乡级财政列预算，市和区县政府分别安排专项资金补助农村医疗卫生机构基本建设 -/
+def constructionFunding (townBudget cityFund countyFund : Bool) : Bool :=
+  townBudget && cityFund && countyFund
+
+theorem constructionFundingRequiresAllLevels (townBudget cityFund countyFund : Bool) :
+    constructionFunding townBudget cityFund countyFund = true ↔
+      townBudget = true ∧ cityFund = true ∧ countyFund = true := by
+  cases townBudget <;> cases cityFund <;> cases countyFund <;> decide
+
+example : constructionFunding true true true = true := by decide
+example : constructionFunding true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　有关部门不履行本条例规定的职责，由上级主管机关或所在地人民政府责令其改正，拒不改正的，对其主管人员和直接责任人员分别追究行政责任；构成犯罪的，依法追究刑事责任。
+
+[第 24 条 · 不履职的责令改正与拒不改正的行政追责 · 查看 Lean 形式化](重庆市农村初级卫生保健条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 不履职的责令改正与拒不改正的行政追责。有关部门不履行法定职责时责令改正，拒不改正时追究主管人员和直接责任人员的行政责任 -/
+def orderCorrection (failedDuty : Bool) : Bool := failedDuty
+
+def administrativeAccountability (failedDuty refusedCorrection : Bool) : Bool :=
+  failedDuty && refusedCorrection
+
+theorem correctionWithoutRefusal :
+    orderCorrection true = true ∧ administrativeAccountability true false = false := by
+  decide
+
+example : administrativeAccountability true true = true := by decide
+example : administrativeAccountability true false = false := by decide
+```
+
+</details>
+
+### [重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fc846d3d82)
+
+索引公布日 2016-07-29。
+
+> 第四条　人大街道工委设主任一人，副主任一人，委员三人至五人。主任、副主任、委员由区县（自治县）人民代表大会常务委员会任免。主任一般从区县（自治县）人民代表大会代表中提名。
+> 人大街道工委主任、副主任和委员不得担任国家行政机关、审判机关和检察机关的职务；如果担任上述职务，应当辞去人大街道工委的职务。
+
+[第 4 条 · 街道人大工委组成人员席位 · 查看 Lean 形式化](重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 街道人大工委组成人员席位。主任和副主任各一人，委员三至五人。 -/
+def membershipCounts (chair deputy members : Nat) : Prop :=
+  chair = 1 ∧ deputy = 1 ∧ 3 ≤ members ∧ members ≤ 5
+
+theorem membershipBounds (chair deputy members : Nat)
+    (h : membershipCounts chair deputy members) : 3 ≤ members ∧ members ≤ 5 :=
+  h.2.2
+
+example : membershipCounts 1 1 3 := by unfold membershipCounts; decide
+example : ¬ membershipCounts 1 1 6 := by unfold membershipCounts; decide
+```
+
+</details>
+
+> 第六条　人大街道工委每个季度至少举行一次会议。人大街道工委举行会议时，可以邀请本辖区的代表、区县（自治县）人民代表大会专门委员会、常务委员会办事机构或者工作机构、街道办事处和区县（自治县）有关国家机关派驻街道工作机构的负责人参加。
+> 街道办事处和区县（自治县）国家机关派驻街道工作机构召开重要会议时，应当邀请人大街道工委主任或者副主任参加，听取其意见和对有关工作的建议。
+
+[第 6 条 · 季度开会频次和重要会议的邀请 · 查看 Lean 形式化](重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 季度开会频次和重要会议的邀请。人大街道工委每季至少开会一次。街道办或区县国家机关派驻街道工作机构召开重要会议时，应邀请主任或副主任并听取意见和建议。 -/
+def meetingDuties (meetings : Nat)
+    (coveredImportantMeeting invitedChair invitedDeputy heardAdvice : Prop) : Prop :=
+  1 ≤ meetings ∧
+    (coveredImportantMeeting → (invitedChair ∨ invitedDeputy) ∧ heardAdvice)
+
+theorem quarterlyMeetingMinimum (meetings : Nat)
+    (covered chair deputy advice : Prop)
+    (h : meetingDuties meetings covered chair deputy advice) : 1 ≤ meetings :=
+  h.1
+
+example : meetingDuties 1 True False True True := by unfold meetingDuties; decide
+example : ¬ meetingDuties 1 True False False True := by unfold meetingDuties; decide
+```
+
+</details>
+
+> 第七条　人大街道工委组织本辖区的区县（自治县）人民代表大会代表听取专项工作报告和开展执法检查、专项工作评议提出的建议、意见，交由街道办事处或者区县（自治县）国家机关派驻街道工作机构研究处理。建议、意见的研究处理情况，街道办事处、区县（自治县）国家机关派驻街道工作机构应当书面报送人大街道工委，由人大街道工委向本辖区的区县（自治县）人民代表大会代表通报。
+
+[第 7 条 · 代表意见处理与反馈 · 查看 Lean 形式化](重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表意见处理与反馈。指定活动中提出的意见交由街道办或区县国家机关派驻街道工作机构研究处理，处理情况书面报工委，再由工委通报辖区代表。 -/
+def feedbackProcess (studiedByStreetOffice studiedByPostedOffice
+    reportedInWriting notifiedLocalDeputies : Prop) : Prop :=
+  (studiedByStreetOffice ∨ studiedByPostedOffice) ∧
+    reportedInWriting ∧ notifiedLocalDeputies
+
+theorem writtenReportAndNotice (street posted written notified : Prop)
+    (h : feedbackProcess street posted written notified) : written ∧ notified :=
+  h.2
+
+example : feedbackProcess False True True True := by unfold feedbackProcess; decide
+example : ¬ feedbackProcess True False False True := by unfold feedbackProcess; decide
+```
+
+</details>
+
+### [重庆市台湾同胞投资促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760193ba2703867f11)
+
+索引公布日 2024-11-28，施行日 2025-01-01。
+
+> 第十八条　经有关金融监管部门批准，台湾地区金融机构可以在本市设立银行或者非银行金融机构。
+> 台湾地区金融机构和企业可以按照国家有关规定在本市设立或者参与设立小额贷款公司、融资担保公司和融资租赁公司等地方金融组织。
+
+[第 18 条 · 第一款银行或非银行金融机构 · 查看 Lean 形式化](重庆市台湾同胞投资促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款银行或非银行金融机构。台湾地区金融机构在本市设立所列机构须经有关金融监管部门批准。 -/
+inductive FinancialKind where
+  | bank
+  | nonBank
+
+def meetsEstablishmentConditions (taiwanInstitution inCity approved : Bool)
+    (_kind : FinancialKind) : Bool :=
+  taiwanInstitution && inCity && approved
+
+theorem noApprovalBlocksBothKinds (taiwanInstitution inCity : Bool) (kind : FinancialKind) :
+    meetsEstablishmentConditions taiwanInstitution inCity false kind = false := by
+  cases taiwanInstitution <;> cases inCity <;> rfl
+
+example : meetsEstablishmentConditions true true true .bank = true := rfl
+example : meetsEstablishmentConditions true true false .nonBank = false := rfl
+```
+
+</details>
+
+> 第二十二条　对台湾同胞投资者的投资不实行国有化和征收；在特殊情况下，根据社会公共利益的需要，对台湾同胞投资者的投资可以依照法律程序实行征收，并给予相应的补偿。
+> 补偿标准以该投资在政府作出征收决定时的市场价值计算，台湾同胞投资者可以依法选择产权调换或者货币补偿，货币补偿款以及按照合理利率计算的利息可以依法兑换外汇、汇回台湾或者汇往境外。
+
+[第 22 条 · 第一款特殊情形征收 · 查看 Lean 形式化](重庆市台湾同胞投资促进条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款特殊情形征收。特殊情况、社会公共利益需要、法定程序和相应补偿均须具备。 -/
+def meetsExpropriationException (special publicNeed legalProcedure compensated : Bool) : Bool :=
+  special && publicNeed && legalProcedure && compensated
+
+theorem noPublicNeedBlocksExpropriation (special legalProcedure compensated : Bool) :
+    meetsExpropriationException special false legalProcedure compensated = false := by
+  cases special <;> rfl
+
+example : meetsExpropriationException true true true true = true := rfl
+example : meetsExpropriationException true true true false = false := rfl
+```
+
+</details>
+
+> 第二十三条　市、区县（自治县）人民政府及其有关部门向台湾同胞投资者依法作出的政策承诺，以及在招商引资、政府与社会资本合作等活动中与台湾同胞投资者依法签订的协议，不得违约毁约；因违约毁约侵犯台湾同胞投资者合法权益的，依法承担法律责任。
+> 因国家利益、社会公共利益或者其他法定事由确需改变政府承诺或者协议约定的，应当依照法定权限和程序进行，并对台湾同胞投资者因此受到的损失依法予以补偿。
+
+[第 23 条 · 第二款改变政府承诺或协议约定 · 查看 Lean 形式化](重庆市台湾同胞投资促进条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款改变政府承诺或协议约定。法定事由可来自国家利益、社会公共利益或其他法定事由，且须确需改变并遵守法定权限和程序。 -/
+def meetsChangeConditions (national publicInterest otherLegal necessary authority procedure : Bool) : Bool :=
+  (national || publicInterest || otherLegal) && necessary && authority && procedure
+
+theorem missingProcedureBlocksChange (necessary authority : Bool) :
+    meetsChangeConditions true true true necessary authority false = false := by
+  cases necessary <;> cases authority <;> rfl
+
+example : meetsChangeConditions false false true true true true = true := rfl
+example : meetsChangeConditions true false false false true true = false := rfl
+```
+
+</details>
+
+> 第三十条　市人民政府台商投诉协调中心负责受理台湾同胞投资者的投诉并且根据有关规定履行职责。台湾同胞投资者的重大投诉事项，或者需要多个部门共同处理的投诉事项，可以由市人民政府台商投诉协调中心提请市人民政府协调处理。
+> 司法机关、行政复议机构与台湾事务办事机构建立台湾同胞投资者案件诉调、复调对接机制。
+> 推动本市与其他地区加强区域协作，建立健全台湾同胞投资者投诉信息互通机制和重大投诉纠纷事项通报协调机制。
+
+[第 30 条 · 第一款提请市政府协调 · 查看 Lean 形式化](重庆市台湾同胞投资促进条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款提请市政府协调。重大投诉或需要多部门共同处理的投诉均可提请市政府协调。 -/
+def meetsReferralThreshold (major multipleDepartments : Bool) : Bool :=
+  major || multipleDepartments
+
+theorem majorComplaintQualifies (multipleDepartments : Bool) :
+    meetsReferralThreshold true multipleDepartments = true := rfl
+
+example : meetsReferralThreshold false true = true := rfl
+example : meetsReferralThreshold false false = false := rfl
+```
+
+</details>
+
+### [重庆市各级人民代表大会常务委员会人事任免工作条例](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181ad5a94a56962)
+
+索引公布日 2022-06-10，施行日 2022-06-10。
+
+> 第十四条　由人大常委会决定任命、任命、批准任命的国家机关工作人员，工作机构撤销或任职期间去世的，其职务自然终止，不办理免职手续。上述情况应当报人大常委会备案，并由人大常委会予以公告。
+
+[第 14 条 · 人大常委会任命人员自然终止职务 · 查看 Lean 形式化](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人大常委会任命人员自然终止职务。机构撤销或任职期间去世，职务自然终止并须备案和公告。 -/
+def article14NaturalTermination (institutionAbolished diedInOffice : Bool) : Bool :=
+  institutionAbolished || diedInOffice
+
+def article14FilingAndAnnouncementRequired (institutionAbolished diedInOffice : Bool) : Bool :=
+  article14NaturalTermination institutionAbolished diedInOffice
+
+theorem deathTriggersTerminationAndReporting (institutionAbolished : Bool) :
+    article14NaturalTermination institutionAbolished true = true ∧
+    article14FilingAndAnnouncementRequired institutionAbolished true = true := by
+  cases institutionAbolished <;> decide
+
+example : article14NaturalTermination true false = true := by decide
+example : article14FilingAndAnnouncementRequired false false = false := by decide
+```
+
+</details>
+
+> 第十六条　凡提请人大常委会决定任命、任命的国家机关工作人员，必须具备法律规定和国家有关规定的任职资格，必须通过由本级人大常委会人事任免工作机构组织的法律知识考试，考试成绩在本届内有效。
+> 不具有任职资格、考试不及格并经补考仍不及格者，不得提请人大常委会会议审议。
+
+[第 16 条 · 决定任命和任命的任职资格与考试 · 查看 Lean 形式化](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 决定任命和任命的任职资格与考试。任职资格和本届有效的法律知识考试成绩均为提请审议的条件，考试可经补考及格。 -/
+def article16MeetsRequirements
+    (qualified currentTerm initialPass retakePass : Bool) : Bool :=
+  qualified && currentTerm && (initialPass || retakePass)
+
+theorem passingExamCannotReplaceQualification :
+    article16MeetsRequirements false true true false = false := by decide
+
+example : article16MeetsRequirements true true false true = true := by decide
+example : article16MeetsRequirements true false true false = false := by decide
+```
+
+</details>
+
+> 第十七条　凡提请本级人大常委会审议的任免案，提名人应当在人大常委会举行会议的七日前向人大常委会提出。特殊情况不能按期提出的，应当向人大常委会主任会议说明。
+> 任免案应当附说明、被提名人的考核材料或者简介等。
+> 提请决定任命、任命、批准任命新设机构的国家机关工作人员，应当附有权机关批准设立该机构的文件。
+
+[第 17 条 · 任免案提交期限与随附材料 · 查看 Lean 形式化](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 任免案提交期限与随附材料。提名人须提前七日提交，特殊情况不能按期提出时向主任会议说明；任免案附说明和考核材料或简介，新设机构的任命还须附批准设立文件。 -/
+def article17MeetsSubmissionRequirements (daysBeforeMeeting : Nat)
+    (exceptionExplained statement assessment biography newInstitution approval : Bool) : Bool :=
+  (decide (7 ≤ daysBeforeMeeting) || exceptionExplained) && statement &&
+    (assessment || biography) && (!newInstitution || approval)
+
+theorem newInstitutionNeedsEstablishmentApproval (daysBeforeMeeting : Nat) :
+    article17MeetsSubmissionRequirements daysBeforeMeeting false true true false true false =
+      false := by
+  simp [article17MeetsSubmissionRequirements]
+
+example : article17MeetsSubmissionRequirements 6 true true false true true true = true := by decide
+example : article17MeetsSubmissionRequirements 6 false true true false false false = false := by decide
+```
+
+</details>
+
+> 第二十二条　人大常委会会议表决任免案、撤销职务案、接受辞职等，一般采用无记名逐人表决方式；经主任会议决定，也可以采用合并表决方式。
+> 人大常委会组成人员对被提名人和辞职人员可以赞成，可以反对，也可以弃权。被提名人和辞职人员必须获得人大常委会组成人员过半数赞成，始得通过。表决结果由会议主持人当场宣布。
+
+[第 22 条 · 被提名人和辞职人员的表决门槛 · 查看 Lean 形式化](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 被提名人和辞职人员的表决门槛。被提名人和辞职人员须获得人大常委会组成人员过半数赞成。 -/
+def article22VotePasses (memberCount yesVotes : Nat) : Bool :=
+  decide (memberCount < 2 * yesVotes)
+
+theorem exactlyHalfDoesNotPass (yesVotes : Nat) :
+    article22VotePasses (2 * yesVotes) yesVotes = false := by
+  simp [article22VotePasses]
+
+example : article22VotePasses 11 6 = true := by decide
+example : article22VotePasses 11 5 = false := by decide
+```
+
+</details>
+
+> 第三十条　撤销职务案，分别由本级人大常委会主任会议、人民政府、监察委员会、人民法院、人民检察院提出或者本级人大常委会五分之一以上的组成人员书面联名提出。
+
+[第 30 条 · 撤销职务案的提出主体和联名门槛 · 查看 Lean 形式化](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 撤销职务案的提出主体和联名门槛。主任会议及列明的四类国家机关可以提出，常委会组成人员须以书面方式五分之一以上联名提出。 -/
+def article30ProperProposer
+    (listedBody writtenJointProposal : Bool) (memberCount signers : Nat) : Bool :=
+  listedBody || (writtenJointProposal && decide (memberCount ≤ 5 * signers))
+
+theorem writtenJointProposalAtOneFifthQualifies (signers : Nat) :
+    article30ProperProposer false true (5 * signers) signers = true := by
+  simp [article30ProperProposer]
+
+example : article30ProperProposer true false 26 0 = true := by decide
+example : article30ProperProposer false true 26 5 = false := by decide
+example : article30ProperProposer false false 25 5 = false := by decide
+```
+
+</details>
+
+### [重庆市国家教育考试条例](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199cd2018da5022)
+
+索引公布日 2025-07-31，施行日 2025-07-31。
+
+> 第七条　报考人员应当按照教育考试机构公布的时间、地点和方式报名，并提交报考条件所要求的有效证件和其他书面证明材料。
+> 任何单位和个人不得为考生提供虚假证明材料。
+
+[第 7 条 · 报考人员的报名要求 · 查看 Lean 形式化](重庆市国家教育考试条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报考人员的报名要求。依公布的时间、地点和方式报名，并提交所要求的有效证件及其他书面证明材料。 -/
+def registrationMeetsRequirements
+    (onTime atPublishedPlace byPublishedMethod validCredentials writtenProof : Bool) : Bool :=
+  onTime && atPublishedPlace && byPublishedMethod && validCredentials && writtenProof
+
+theorem registration_missing_credentials (t p m w : Bool) :
+    registrationMeetsRequirements t p m false w = false := by
+  cases t <;> cases p <;> cases m <;> rfl
+
+example : registrationMeetsRequirements true true true true true = true := by decide
+example : registrationMeetsRequirements true true false true true = false := by decide
+```
+
+</details>
+
+> 第十二条　普通高等学校入学考试实行入闱命题，试题应当同时命制正题和副题。
+> 其他国家教育考试可以实行题库命题。
+
+[第 12 条 · 普通高等学校入学考试的命题 · 查看 Lean 形式化](重庆市国家教育考试条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 普通高等学校入学考试的命题。同时实行入闱命题并命制正题与副题。 -/
+def entranceExamQuestionSettingMeetsRequirements
+    (closedSetting mainQuestions backupQuestions : Bool) : Bool :=
+  closedSetting && mainQuestions && backupQuestions
+
+theorem entrance_exam_requires_backup (closedSetting mainQuestions : Bool) :
+    entranceExamQuestionSettingMeetsRequirements closedSetting mainQuestions false = false := by
+  cases closedSetting <;> cases mainQuestions <;> rfl
+
+example : entranceExamQuestionSettingMeetsRequirements true true true = true := by decide
+example : entranceExamQuestionSettingMeetsRequirements false true true = false := by decide
+```
+
+</details>
+
+> 第二十二条　国家教育考试应当在规定的时间内统一进行。
+> 因不可抗力致使国家教育考试不能按时进行，需要延迟考试时间的，由市教育考试机构报国家教育考试管理部门批准后实施。
+> 考生应当按照规定时间进入和离开考场。
+
+[第 22 条 · 因不可抗力不能按时进行的国家教育考试 · 查看 Lean 形式化](重庆市国家教育考试条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 因不可抗力不能按时进行的国家教育考试。确需延迟时，由市教育考试机构报国家教育考试管理部门批准后实施。 -/
+def forceMajeurePostponementMayProceed
+    (forceMajeurePreventsTimelyExam postponementNeeded
+      reportedByMunicipalExamAgency approvedByNationalExamAuthority : Bool) : Bool :=
+  forceMajeurePreventsTimelyExam && postponementNeeded &&
+    reportedByMunicipalExamAgency && approvedByNationalExamAuthority
+
+theorem postponement_requires_national_approval (f n r : Bool) :
+    forceMajeurePostponementMayProceed f n r false = false := by
+  cases f <;> cases n <;> cases r <;> rfl
+
+example : forceMajeurePostponementMayProceed true true true true = true := by decide
+example : forceMajeurePostponementMayProceed true true true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　评卷工作结束后，教育考试机构应当在规定时间内向考生公布考试成绩，并告知申请成绩复核的时间、方式和程序。
+> 复核考试成绩的内容和方式按照国家规定执行，并不得收取任何费用。
+
+[第 29 条 · 国家教育考试成绩复核 · 查看 Lean 形式化](重庆市国家教育考试条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家教育考试成绩复核。复核内容和方式按国家规定执行，且不收取任何费用。 -/
+def scoreReviewMeetsRequirements
+    (contentFollowsNationalRules methodFollowsNationalRules : Bool) (fee : Nat) : Bool :=
+  contentFollowsNationalRules && methodFollowsNationalRules && (fee == 0)
+
+theorem positive_fee_violates_score_review_requirements (c m : Bool) (fee : Nat) :
+    scoreReviewMeetsRequirements c m (fee + 1) = false := by
+  cases c <;> cases m <;> rfl
+
+example : scoreReviewMeetsRequirements true true 0 = true := by decide
+example : scoreReviewMeetsRequirements true true 1 = false := by decide
+```
+
+</details>
+
+> 第三十条　加分应当根据国家和市的有关规定，加分的依据和范围应当在填报志愿前六十日公告。对符合加分条件的考生应当公示，未经公示的不得加分。
+
+[第 30 条 · 国家教育考试考生个人加分 · 查看 Lean 形式化](重庆市国家教育考试条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家教育考试考生个人加分。个人加分须符合国家和市规定，且符合条件的考生须经公示。 -/
+def candidateMayReceiveBonus
+    (meetsNationalRules meetsMunicipalRules candidatePublicized : Bool) : Bool :=
+  meetsNationalRules && meetsMunicipalRules && candidatePublicized
+
+theorem no_bonus_without_candidate_publicity (n m : Bool) :
+    candidateMayReceiveBonus n m false = false := by
+  cases n <;> cases m <;> rfl
+
+example : candidateMayReceiveBonus true true true = true := by decide
+example : candidateMayReceiveBonus true true false = false := by decide
+```
+
+</details>
+
+### [重庆市国防教育条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128091c424b06)
+
+索引公布日 2010-11-25。
+
+> 第十条　教育部门应当把国防教育列入教育工作规划和计划，加强对学校国防教育的指导、监督和检查考核。
+
+[第 10 条 · 教育部门对学校国防教育的规划和管理职责 · 查看 Lean 形式化](重庆市国防教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育部门对学校国防教育的规划和管理职责。教育部门应将国防教育纳入教育工作规划和计划，并加强指导、监督、检查考核。 -/
+def educationDepartmentMeetsDuties
+    (inStrategy inPlan guidance supervision inspectionAssessment : Bool) : Bool :=
+  inStrategy && inPlan && guidance && supervision && inspectionAssessment
+
+theorem educationDepartmentRequiresAllItems
+    (inStrategy inPlan guidance supervision inspectionAssessment : Bool) :
+    educationDepartmentMeetsDuties inStrategy inPlan guidance supervision inspectionAssessment = true ↔
+      inStrategy = true ∧ inPlan = true ∧ guidance = true ∧ supervision = true ∧
+      inspectionAssessment = true := by
+  simp [educationDepartmentMeetsDuties, and_assoc]
+
+example : educationDepartmentMeetsDuties true true true true true = true := by decide
+example : educationDepartmentMeetsDuties true true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　广播电台、电视台、报刊等媒体和政府网站应当开设国防教育节目或者栏目，进行普及国防知识的公益宣传。
+
+[第 15 条 · 媒体及政府网站的公益宣传 · 查看 Lean 形式化](重庆市国防教育条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 媒体及政府网站的公益宣传。适用主体应开设节目或栏目，并据此开展普及国防知识的公益宣传。 -/
+def publicEducationMeetsDuty (program column publicInterestEducation : Bool) : Bool :=
+  (program || column) && publicInterestEducation
+
+theorem publicEducationRequiresAnOutlet (program column publicInterestEducation : Bool) :
+    publicEducationMeetsDuty program column publicInterestEducation = true ↔
+      (program = true ∨ column = true) ∧ publicInterestEducation = true := by
+  simp [publicEducationMeetsDuty]
+
+example : publicEducationMeetsDuty false true true = true := by decide
+example : publicEducationMeetsDuty true true false = false := by decide
+```
+
+</details>
+
+> 第二十条　学校的国防教育是全民国防教育的基础，是素质教育的重要内容。
+> 学校应当把国防教育纳入工作和教学计划，保证国防教育的质量和效果。
+
+[第 20 条 · 学校工作和教学计划及教育质量、效果 · 查看 Lean 形式化](重庆市国防教育条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校工作和教学计划及教育质量、效果。学校应将国防教育纳入工作计划和教学计划，并保证质量和效果。 -/
+def schoolEducationMeetsDuties
+    (inWorkPlan inTeachingPlan quality effectiveness : Bool) : Bool :=
+  inWorkPlan && inTeachingPlan && quality && effectiveness
+
+theorem schoolPlanningStillRequiresEffectiveness (effectiveness : Bool) :
+    schoolEducationMeetsDuties true true true effectiveness = effectiveness := by
+  rfl
+
+example : schoolEducationMeetsDuties true true true true = true := by decide
+example : schoolEducationMeetsDuties true false true true = false := by decide
+```
+
+</details>
+
+> 第二十六条　市、区县（自治县）人民政府应当将国防教育工作纳入国民经济和社会发展规划和计划，将国防教育经费列入同级年度财政预算安排，并随着国民经济和社会的发展逐步增加。
+
+[第 26 条 · 市、区县（自治县）政府的发展规划和年度财政预算安排 · 查看 Lean 形式化](重庆市国防教育条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市、区县（自治县）政府的发展规划和年度财政预算安排。政府应纳入发展规划及计划，经费纳入同级年度财政预算，并随经济社会发展逐步增加。 -/
+def educationFundingMeetsDuties
+    (inDevelopmentStrategy inDevelopmentPlan inAnnualBudget increasesWithDevelopment : Bool) : Bool :=
+  inDevelopmentStrategy && inDevelopmentPlan && inAnnualBudget && increasesWithDevelopment
+
+theorem developmentPlanningStillRequiresAnnualBudget (inAnnualBudget : Bool) :
+    educationFundingMeetsDuties true true inAnnualBudget true = inAnnualBudget := by
+  cases inAnnualBudget <;> rfl
+
+example : educationFundingMeetsDuties true true true true = true := by decide
+example : educationFundingMeetsDuties true true false true = false := by decide
+```
+
+</details>
+
+### [重庆市实施《中华人民共和国农业技术推广法》办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbdae5fb2bab)
+
+索引公布日 2016-09-29，施行日 2016-09-29。
+
+> 第十五条　国家农业技术推广机构中专业技术人员的比重应不低于百分之八十。其专业技术人员，应当具有中等以上有关专业学历，或者经县级以上农业技术推广行政部门培训考核，达到相应的专业技术水平。
+> 乡、镇农业技术推广机构招聘人员，应选聘具有农民助理技师以上职称的人员。
+> 村农业技术推广人员，应具有农民技术员以上的职称。
+
+[第 15 条 · 国家农业技术推广机构的人员结构和专业资格 · 查看 Lean 形式化](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家农业技术推广机构的人员结构和专业资格。专业技术人员比例至少百分之八十，个人须有中等以上有关专业学历，或经县级以上主管部门培训考核达到相应技术水平。 -/
+def StaffQualifications (relevantDiploma countyTraining passedAssessment : Bool) : Prop :=
+  relevantDiploma = true ∨ (countyTraining = true ∧ passedAssessment = true)
+
+def StaffingRequirements (technical total : Nat) (allTechnicalStaffQualified : Bool) : Prop :=
+  0 < total ∧ technical ≤ total ∧ 4 * total ≤ 5 * technical ∧
+    allTechnicalStaffQualified = true
+
+theorem staffing_meets_eighty_percent {technical total : Nat} {qualified : Bool}
+    (h : StaffingRequirements technical total qualified) :
+    4 * total ≤ 5 * technical := h.2.2.1
+
+example : StaffingRequirements 8 10 true := by
+  unfold StaffingRequirements
+  decide
+
+example : ¬ StaffingRequirements 7 10 true := by
+  unfold StaffingRequirements
+  decide
+```
+
+</details>
+
+> 第十七条　国家农业技术推广机构应当建立试验、示范基地，具备必备的仪器设备、服务设施和培训场所等。企业、事业单位和社会团体、个人从事农业技术推广工作的，必须具备相应的设施、设备和资金。
+
+[第 17 条 · 企业、事业单位、社会团体及个人从事农业技术推广 · 查看 Lean 形式化](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业、事业单位、社会团体及个人从事农业技术推广。须同时具备相应设施、设备和资金。 -/
+def HasPromotionResources (facilities equipment funding : Bool) : Prop :=
+  facilities = true ∧ equipment = true ∧ funding = true
+
+theorem resources_include_equipment_and_funding {facilities equipment funding : Bool}
+    (h : HasPromotionResources facilities equipment funding) :
+    equipment = true ∧ funding = true := h.2
+
+example : HasPromotionResources true true true := by
+  unfold HasPromotionResources
+  decide
+
+example : ¬ HasPromotionResources true true false := by
+  unfold HasPromotionResources
+  decide
+```
+
+</details>
+
+> 第二十条　市、区县（自治县）农业技术推广行政部门组织设立农业新技术审定委员会，负责本行政区域内的农业新技术和引进技术的审定。农业新技术审定的具体办法，由市农业技术推广行政部门制定。
+> 审定通过的农业新技术，由市、区县（自治县）农业技术推广行政部门公布。未经审定通过和公布的农业技术，不得推广。
+
+[第 20 条 · 农业新技术推广的审定与公布 · 查看 Lean 形式化](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业新技术推广的审定与公布。农业新技术须经审定通过并由有权主管部门公布才满足本条推广门槛。 -/
+def MeetsPublicationRequirement (approved publishedByAuthority : Bool) : Prop :=
+  approved = true ∧ publishedByAuthority = true
+
+theorem unpublished_technology_fails_requirement {approved : Bool} :
+    ¬ MeetsPublicationRequirement approved false :=
+  fun h => Bool.noConfusion h.2
+
+example : MeetsPublicationRequirement true true := by
+  unfold MeetsPublicationRequirement
+  decide
+
+example : ¬ MeetsPublicationRequirement false true := by
+  unfold MeetsPublicationRequirement
+  decide
+```
+
+</details>
+
+> 第二十一条　国家农业技术推广机构向农业劳动者推广农业技术，除本条第二款规定外，实行无偿服务。
+> 农业技术推广机构、农业科研单位、有关院校以及科技人员，以技术转让、技术服务、技术承包、技术入股等形式提供农业技术的，可以实行有偿服务，其合法收入受法律保护。实行有偿服务的农业技术推广，当事人各方应当订立合同，约定各自的权利和义务。
+
+[第 21 条 · 国家农业技术推广机构向农业劳动者提供有偿技术推广 · 查看 Lean 形式化](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家农业技术推广机构向农业劳动者提供有偿技术推广。有偿服务须属于第二款列举等形式并订立合同约定各方权利义务。 -/
+def MeetsPaidPromotionConditions (coveredService contractAllocatesRightsAndDuties : Bool) : Prop :=
+  coveredService = true ∧ contractAllocatesRightsAndDuties = true
+
+theorem paid_promotion_requires_contract {covered : Bool} :
+    ¬ MeetsPaidPromotionConditions covered false :=
+  fun h => Bool.noConfusion h.2
+
+example : MeetsPaidPromotionConditions true true := by
+  unfold MeetsPaidPromotionConditions
+  decide
+
+example : ¬ MeetsPaidPromotionConditions true false := by
+  unfold MeetsPaidPromotionConditions
+  decide
+```
+
+</details>
+
+> 第三十四条　违反本办法第二十条规定，推广未经审定通过的农业新技术和引进技术的，由市、区县（自治县）农业技术推广行政部门责令立即停止，没收违法所得，可以并处违法所得二至五倍的罚款，造成损失的，依法承担赔偿责任。
+
+[第 34 条 · 推广未经审定通过的农业新技术和引进技术 · 查看 Lean 形式化](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 推广未经审定通过的农业新技术和引进技术。责令立即停止并没收违法所得，可并处违法所得二至五倍罚款，造成损失的依法赔偿。 -/
+def FineWithinRange (unlawfulProceeds fine : Nat) : Prop :=
+  2 * unlawfulProceeds ≤ fine ∧ fine ≤ 5 * unlawfulProceeds
+
+theorem optional_fine_has_minimum {proceeds fine : Nat}
+    (h : FineWithinRange proceeds fine) : 2 * proceeds ≤ fine := h.1
+
+example : FineWithinRange 100 500 := by
+  unfold FineWithinRange
+  decide
+
+example : ¬ FineWithinRange 100 501 := by
+  unfold FineWithinRange
+  decide
+```
+
+</details>
+
+### [重庆市实施《中华人民共和国国家通用语言文字法》办法](https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b23b2005a)
+
+国家库快照版本 4028855b61cc679a0161cc7b23b2005a。
+
+> 第五条　国家机关工作人员在会议、接受媒体采访等面向公众的发言及公务活动中，应当使用普通话。
+> 国家机关、社会团体和企事业单位的名称牌、标牌、指示牌、电子屏幕、标语、公文、印章等应当使用规范汉字。
+
+[第 5 条 · 第五条第一款 · 查看 Lean 形式化](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五条第一款。国家机关工作人员面向公众发言或在公务活动中应当使用普通话 -/
+def mandarinForOfficialSpeech (official publicSpeech onOfficialDuty : Bool) : Bool :=
+  official && (publicSpeech || onOfficialDuty)
+
+theorem officialSpeechRequirement (publicSpeech onOfficialDuty : Bool) :
+    mandarinForOfficialSpeech true publicSpeech onOfficialDuty =
+      (publicSpeech || onOfficialDuty) := by
+  rfl
+
+example : mandarinForOfficialSpeech true false true = true := by decide
+example : mandarinForOfficialSpeech false true true = false := by decide
+example : mandarinForOfficialSpeech true false false = false := by decide
+```
+
+</details>
+
+> 第八条　以汉语文出版的各类图书、报纸、期刊、电子和网络出版物、音像制品等出版物的报头（名）、刊名、封皮、内文、广告等应当使用规范汉字，音像制品、有声的电子和网络出版物等应当使用普通话。
+> 新闻出版部门应当将国家通用语言文字的使用情况作为出版物编校质量考评和检查的内容，作为评选优秀出版物的重要条件,但符合本办法第二条第二款、第三款规定的出版物除外。
+
+[第 8 条 · 第八条第二款 · 查看 Lean 形式化](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第八条第二款。出版物语言文字使用通常纳入编校质量考评检查和优秀出版物评选，符合第二条第二款或第三款的出版物除外 -/
+def assessPublicationLanguage (minorityLanguageException otherArticleTwoException : Bool) :
+    Bool :=
+  !(minorityLanguageException || otherArticleTwoException)
+
+theorem publicationException (minority other : Bool) :
+    assessPublicationLanguage minority other = false ↔ minority = true ∨ other = true := by
+  cases minority <;> cases other <;> decide
+
+example : assessPublicationLanguage false false = true := by decide
+example : assessPublicationLanguage true false = false := by decide
+example : assessPublicationLanguage false true = false := by decide
+```
+
+</details>
+
+> 第十条　鼓励公民使用普通话，努力提高普通话水平。1954年1月1日以后出生的下列人员，其普通话水平应当逐步达到相应的等级标准：
+> （一）国家机关工作人员的普通话达到三级甲等水平；
+> （二）学校、幼儿园及其他教育机构的教师的普通话达到二级以上水平，其中语文教师和对外汉语教学教师的普通话达到二级甲等水平，担任普通话教学的教师普通话达到一级水平；
+> （三）广播电视播出机构的播音员、节目主持人和影视话剧演员的普通话达到一级水平，其中市级电台、电视台播音员和节目主持人的普通话达到一级甲等水平；
+> （四）公共服务行业中的播音员、解说员、导游员、话务员等岗位人员的普通话达到二级水平；
+> （五）大学、中等职业学校学生毕业时的普通话达到三级甲等以上水平，其中教师教育类汉语言文学专业学生毕业时的普通话达到二级甲等水平，教师教育类其他专业学生以及非教师教育类与口语表达密切相关的专业的学生，毕业时的普通话达到二级水平。
+
+[第 10 条 · 第十条第二、三项 · 查看 Lean 形式化](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十条第二、三项。1954年1月1日以后出生的教育机构教师及相关广电影视人员逐步达到对应等级 -/
+inductive LanguageRole where
+  | generalTeacher | chineseTeacher | chineseAsForeignLanguageTeacher | mandarinTeacher
+  | broadcasterHostOrActor | municipalBroadcasterOrHost
+  deriving DecidableEq
+
+inductive GradeTarget where
+  | levelTwoOrAbove | levelTwoA | levelOne | levelOneA
+  deriving DecidableEq
+
+def mandarinGradeTarget (birthDateYYYYMMDD : Nat) (role : LanguageRole) :
+    Option GradeTarget :=
+  if birthDateYYYYMMDD > 19540101 then
+    some (match role with
+      | .generalTeacher => .levelTwoOrAbove
+      | .chineseTeacher | .chineseAsForeignLanguageTeacher => .levelTwoA
+      | .mandarinTeacher | .broadcasterHostOrActor => .levelOne
+      | .municipalBroadcasterOrHost => .levelOneA)
+  else none
+
+theorem mandarinGradeAfterCutoff (date : Nat) (later : date > 19540101) :
+    mandarinGradeTarget date .municipalBroadcasterOrHost = some .levelOneA ∧
+    mandarinGradeTarget date .broadcasterHostOrActor = some .levelOne := by
+  simp [mandarinGradeTarget, later]
+
+example : mandarinGradeTarget 19540102 .chineseTeacher = some .levelTwoA := by decide
+example : mandarinGradeTarget 19540101 .chineseTeacher = none := by decide
+example : mandarinGradeTarget 19750521 .mandarinTeacher = some .levelOne := by decide
+```
+
+</details>
+
+> 第十四条　违反本办法第五条、第六条第一款和第二款、第七条、第八条第一款和第九条第二款规定的，属于单位责任的，由语言文字工作部门责令改正；拒不改正的，予以通报批评。属于个人责任的，由其所在单位予以批评教育；拒不改正的，由其所在单位作出处理。
+> 违反本办法第十一条第一款规定的，由民政部门责令改正；拒不改正的，依据有关法律、法规进行处理。
+> 违反本办法第十二条规定的，由工商部门责令改正；拒不改正的，依据有关法律、法规进行处理。
+> 违反本办法第十三条规定的，由质量技术监督部门责令改正。
+
+[第 14 条 · 第十四条第一款 · 查看 Lean 形式化](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十四条第一款。所列违规按单位责任或个人责任分别确定纠正或教育措施，拒不改正时分别适用后续措施 -/
+inductive LanguageProvision where
+  | articleFive | articleSixFirstOrSecond | articleSeven | articleEightFirst
+  | articleNineSecond | other
+  deriving DecidableEq
+
+inductive LanguageEnforcement where
+  | orderCorrection | publicCriticism | educationByEmployer | actionByEmployer
+  deriving DecidableEq
+
+def listedViolationMeasure (provision : LanguageProvision) (unitResponsible refuses : Bool) :
+    Option LanguageEnforcement :=
+  match provision with
+  | .other => none
+  | _ =>
+    match unitResponsible, refuses with
+    | true, false => some .orderCorrection
+    | true, true => some .publicCriticism
+    | false, false => some .educationByEmployer
+    | false, true => some .actionByEmployer
+
+theorem listedViolationRefusal (provision : LanguageProvision) (listed : provision ≠ .other) :
+    listedViolationMeasure provision true true = some .publicCriticism ∧
+    listedViolationMeasure provision false true = some .actionByEmployer := by
+  cases provision <;> simp_all [listedViolationMeasure]
+
+example : listedViolationMeasure .articleNineSecond true false = some .orderCorrection := by decide
+example : listedViolationMeasure .other true true = none := by decide
+example : listedViolationMeasure .articleSixFirstOrSecond false true = some .actionByEmployer := by decide
+```
+
+</details>
+
+### [重庆市实施《中华人民共和国教师法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612819dea05ac9)
+
+索引公布日 2000-07-29。
+
+> 第七条　按照国家规定，实行教师资格制度。
+> 教师资格的取得和认定、丧失和撤销按照教师法、《教师资格条例》的有关规定办理。
+> 逐步开展面向社会认定教师资格的工作，拓宽教师来源渠道。
+> 取得教师资格的人员首次任教时，应当有试用期，其时间不超过一年，但国家另有规定的除外。
+
+[第 7 条 · 首次任教的试用期 · 查看 Lean 形式化](重庆市实施《中华人民共和国教师法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 首次任教的试用期。取得教师资格且首次任教时，在国家无另行规定的情形下，应设置不超过一年的试用期。 -/
+def passesOrdinaryProbationCheck
+    (qualified firstAppointment nationalException : Bool) (months : Option Nat) : Bool :=
+  if qualified && firstAppointment && !nationalException then
+    match months with
+    | some duration => decide (duration ≤ 12)
+    | none => false
+  else true
+
+theorem oneYearProbationFitsOrdinaryRule :
+    passesOrdinaryProbationCheck true true false (some 12) = true := by decide
+
+example : passesOrdinaryProbationCheck true true false (some 13) = false := by decide
+example : passesOrdinaryProbationCheck true true false none = false := by decide
+example : passesOrdinaryProbationCheck true true true (some 13) = true := by decide
+```
+
+</details>
+
+> 第八条　学校逐步实行教师聘任制。聘任教师遵循公开、公正、公平、竞争、择优的原则，由学校和教师签订聘任合同，明确规定双方的权利、义务和教师应享受的待遇。
+> 中小学校和中等专业学校经县以上教育行政部门或者其主管部门审批，可面向社会公开招聘教师；高等学校依法自主聘任教师。
+
+[第 8 条 · 中小学校和中等专业学校的公开招聘 · 查看 Lean 形式化](重庆市实施《中华人民共和国教师法》办法.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中小学校和中等专业学校的公开招聘。相关学校经县级以上教育行政部门或其主管部门审批，可以面向社会公开招聘教师。 -/
+inductive PublicRecruitmentSchool where
+  | primaryOrSecondary
+  | secondarySpecialized
+  | other
+
+def mayRecruitPubliclyUnderParagraph (school : PublicRecruitmentSchool)
+    (countyOrHigherEducationApproval competentDepartmentApproval : Bool) : Bool :=
+  match school with
+  | .primaryOrSecondary | .secondarySpecialized =>
+      countyOrHigherEducationApproval || competentDepartmentApproval
+  | .other => false
+
+theorem competentDepartmentApprovalSuffices :
+    mayRecruitPubliclyUnderParagraph .secondarySpecialized false true = true := by decide
+
+example : mayRecruitPubliclyUnderParagraph .primaryOrSecondary true false = true := by decide
+example : mayRecruitPubliclyUnderParagraph .primaryOrSecondary false false = false := by decide
+example : mayRecruitPubliclyUnderParagraph .other true true = false := by decide
+```
+
+</details>
+
+> 第十二条　各级人民政府和有关行政部门应当定期对优秀教师给予表彰和奖励。
+> 对从事学校教育、教学工作满三十年的教职工，由市人民政府授予荣誉证书。
+> 各级人民政府应当支持和鼓励社会组织或者个人向依法成立的奖励教师的基金组织捐助资金，对教师进行奖励。
+
+[第 12 条 · 市人民政府授予荣誉证书 · 查看 Lean 形式化](重庆市实施《中华人民共和国教师法》办法.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人民政府授予荣誉证书。从事学校教育、教学工作满三十年的教职工，由市人民政府授予荣誉证书。 -/
+def qualifiesForMunicipalHonorCertificate
+    (schoolStaff : Bool) (schoolEducationTeachingYears : Nat) : Bool :=
+  schoolStaff && decide (30 ≤ schoolEducationTeachingYears)
+
+theorem thirtyYearsQualifyForHonorCertificate :
+    qualifiesForMunicipalHonorCertificate true 30 = true := by decide
+
+example : qualifiesForMunicipalHonorCertificate true 31 = true := by decide
+example : qualifiesForMunicipalHonorCertificate true 29 = false := by decide
+example : qualifiesForMunicipalHonorCertificate false 30 = false := by decide
+```
+
+</details>
+
+> 第十七条　各级人民政府应当按时足额发放教师退休金。
+> 教龄男满三十年，女满二十五年的中小学教师享受百分之百的退休金待遇；有条件的其他学校也可以对退休教师有原有退休金的基础上给予补贴。
+
+[第 17 条 · 中小学教师百分之百退休金待遇 · 查看 Lean 形式化](重庆市实施《中华人民共和国教师法》办法.lean#L77)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中小学教师百分之百退休金待遇。中小学教师教龄男满三十年、女满二十五年时，享受百分之百的退休金待遇。 -/
+inductive PensionTeachingThreshold where
+  | male
+  | female
+
+def qualifiesForFullTeacherPension (primaryOrSecondaryTeacher : Bool)
+    (threshold : PensionTeachingThreshold) (teachingYears : Nat) : Bool :=
+  let minimumYears := match threshold with
+    | .male => 30
+    | .female => 25
+  primaryOrSecondaryTeacher && decide (minimumYears ≤ teachingYears)
+
+theorem twentyFiveYearsDistinguishesPensionThresholds :
+    qualifiesForFullTeacherPension true .female 25 = true ∧
+    qualifiesForFullTeacherPension true .male 25 = false := by decide
+
+example : qualifiesForFullTeacherPension true .male 30 = true := by decide
+example : qualifiesForFullTeacherPension true .female 24 = false := by decide
+example : qualifiesForFullTeacherPension false .female 30 = false := by decide
+```
+
+</details>
+
+> 第二十条　教师对学校侵犯其合法权益的行为，或者对学校作出的处理不服，可以向市或区县（自治县）教育行政部门提出申诉。教育行政部门应当在接到申诉的三十日内作出处理。
+> 教师对人民政府有关行政部门侵犯其合法权益的行为，可以向同级人民政府或者上一级人民政府有关行政部门提出申诉，同级人民政府或者上一级人民政府有关行政部门应当在三十日内作出处理。属于行政复议、行政诉讼受案范围的，可以依法申请行政复议或提起行政诉讼。
+
+[第 20 条 · 针对学校行为或处理的教师申诉及教育行政部门处理期限 · 查看 Lean 形式化](重庆市实施《中华人民共和国教师法》办法.lean#L102)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 针对学校行为或处理的教师申诉及教育行政部门处理期限。教师因学校侵犯其合法权益或不服学校作出的处理，可以向市或区县（自治县）教育行政部门申诉。教育行政部门应当在接到申诉后三十日内作出处理。 -/
+def schoolAppealMeetsGrounds
+    (teacher schoolInfringesRights disputesSchoolDecision : Bool) : Bool :=
+  teacher && (schoolInfringesRights || disputesSchoolDecision)
+
+def schoolAppealProcessedWithinDeadline (daysSinceReceipt : Nat) : Bool :=
+  decide (daysSinceReceipt ≤ 30)
+
+theorem schoolAppealProcessedOnDayThirty :
+    schoolAppealMeetsGrounds true false true = true ∧
+    schoolAppealProcessedWithinDeadline 30 = true := by decide
+
+example : schoolAppealMeetsGrounds true true false = true := by decide
+example : schoolAppealMeetsGrounds true false false = false := by decide
+example : schoolAppealProcessedWithinDeadline 31 = false := by decide
+```
+
+</details>
+
+### [重庆市实施《中华人民共和国职业教育法》办法](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b072096c64140)
+
+索引公布日 2025-11-28，施行日 2026-05-01。
+
+> 第七条　支持职业学校建立健全专业动态调整机制，将产业需求、市场供求、就业情况作为学校设置调整学科专业、确定培养规模的重要依据。
+> 市教育部门应当优化专业设置程序，支持职业学校依法自主设置、调整专业。中等职业学校可以开设职业教育专业目录以外的专业，并按照规定备案；高等职业学校依照相关规定自主设置和调整高职专业，自主论证设置专业方向。
+
+[第 7 条 · 第二款中等职业学校开设目录外专业的备案要求 · 查看 Lean 形式化](重庆市实施《中华人民共和国职业教育法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款中等职业学校开设目录外专业的备案要求。以是否为中等职业学校及拟开设专业是否在目录外识别该款备案场景。 -/
+def catalogExternalProgramFiling (secondarySchool outsideCatalog : Bool) : Bool :=
+  secondarySchool && outsideCatalog
+
+theorem catalogExternalProgramRequiresFiling :
+    catalogExternalProgramFiling true true = true := rfl
+
+example : catalogExternalProgramFiling true true = true := rfl
+example : catalogExternalProgramFiling true false = false := rfl
+example : catalogExternalProgramFiling false true = false := rfl
+```
+
+</details>
+
+> 第十一条　市教育部门应当会同有关部门推动不同层次职业教育有效贯通，建立不同层次职业教育专业设置、课程体系和培养方案衔接机制。推动中等职业学校与高等职业学校、应用型普通本科学校在培养周期长、技能要求高的专业领域开展五年制、七年制等人才贯通培养。
+
+[第 11 条 · 长周期高技能领域开展五年制或七年制贯通培养的列举情形 · 查看 Lean 形式化](重庆市实施《中华人民共和国职业教育法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 长周期高技能领域开展五年制或七年制贯通培养的列举情形。仅对条文明列的五年制、七年制方案建模，核对合作学校和专业条件。 -/
+def listedIntegratedTraining
+    (secondarySchool higherVocational appliedUndergraduate longCycle highSkill : Bool)
+    (years : Nat) : Bool :=
+  secondarySchool && (higherVocational || appliedUndergraduate) && longCycle &&
+    highSkill && (years == 5 || years == 7)
+
+theorem integratedTrainingSupportsListedYears (years : Nat)
+    (h : years = 5 ∨ years = 7) :
+    listedIntegratedTraining true false true true true years = true := by
+  rcases h with rfl | rfl <;> rfl
+
+example : listedIntegratedTraining true true false true true 5 = true := rfl
+example : listedIntegratedTraining true false true true true 7 = true := rfl
+example : listedIntegratedTraining true true false true false 5 = false := rfl
+```
+
+</details>
+
+> 第二十三条　教育、人力资源社会保障等有关部门应当畅通供需信息渠道、整合各类资源，鼓励和支持职业学校开展社会服务。
+> 支持有条件的职业学校独立举办或者联合企业、农村集体经济组织、行业协会等共同举办社区学院、田间学校、夜校、培训机构等，鼓励优质职业学校利用办学资源服务终身教育。
+
+[第 23 条 · 第二款支持有条件的职业学校举办所列社会服务机构 · 查看 Lean 形式化](重庆市实施《中华人民共和国职业教育法》办法.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款支持有条件的职业学校举办所列社会服务机构。以符合举办条件、属于列举机构类型为前提，涵盖独立举办和与所列主体联合举办。 -/
+def listedCommunityEducationSupport
+    (eligibleSchool listedInstitution independent listedPartner : Bool) : Bool :=
+  eligibleSchool && listedInstitution && (independent || listedPartner)
+
+theorem listedCommunityEducationModesSupported (independent listedPartner : Bool)
+    (h : independent = true ∨ listedPartner = true) :
+    listedCommunityEducationSupport true true independent listedPartner = true := by
+  rcases h with h | h
+  · simp [listedCommunityEducationSupport, h]
+  · simp [listedCommunityEducationSupport, h]
+
+example : listedCommunityEducationSupport true true true false = true := rfl
+example : listedCommunityEducationSupport true true false true = true := rfl
+example : listedCommunityEducationSupport false true true false = false := rfl
+```
+
+</details>
+
+> 第二十九条　职业学校、职业培训机构开展校企合作、提供社会服务或者以实习实训为目的举办企业、开展经营活动取得的收入，依法可以用于改善办学条件、支付劳动报酬、作为绩效工资来源或者奖励、资助、救助学生等。
+
+[第 29 条 · 条文明列的收入来源及用途 · 查看 Lean 形式化](重庆市实施《中华人民共和国职业教育法》办法.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条文明列的收入来源及用途。核对主体类型、依法使用、收入的列举来源和列举用途，将为实习实训举办企业、经营活动单列。 -/
+def listedIncomeUse
+    (eligibleInstitution lawfulUse cooperation socialService trainingBusiness listedPurpose : Bool) :
+    Bool :=
+  eligibleInstitution && lawfulUse && (cooperation || socialService || trainingBusiness) &&
+    listedPurpose
+
+theorem cooperationOrServiceIncomeMayFundListedUse (cooperation socialService : Bool)
+    (h : cooperation = true ∨ socialService = true) :
+    listedIncomeUse true true cooperation socialService false true = true := by
+  rcases h with h | h
+  · simp [listedIncomeUse, h]
+  · simp [listedIncomeUse, h]
+
+example : listedIncomeUse true true false false true true = true := rfl
+example : listedIncomeUse true true false false false true = false := rfl
+example : listedIncomeUse true false true false false true = false := rfl
+```
+
+</details>
+
+### [重庆市实施《长江三峡工程建设移民条例》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862b44821be)
+
+索引公布日 2011-11-29。
+
+> 第十二条　具备从事个体经营条件的农村移民，经本人申请，村、组同意，乡（镇）人民政府或街道办事处审查，区县（自治县）移民行政部门批准后，可以自谋职业，生产安置费发给移民本人。
+
+[第 12 条 · 农村移民自谋职业 · 查看 Lean 形式化](重庆市实施《长江三峡工程建设移民条例》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村移民自谋职业。具备个体经营条件的农村移民须本人申请，取得村和组同意，经乡镇政府或街道办事处审查，并由区县移民行政部门批准。 -/
+def selfEmployment (rural qualified applied villageConsent groupConsent localReviewed countyApproved : Bool) : Bool :=
+  rural && qualified && applied && villageConsent && groupConsent && localReviewed && countyApproved
+
+theorem selfEmploymentRequiresGroupConsent (rural qualified applied villageConsent localReviewed countyApproved : Bool) :
+    selfEmployment rural qualified applied villageConsent false localReviewed countyApproved = false := by
+  simp [selfEmployment]
+
+example : selfEmployment true true true true true true true = true := by decide
+example : selfEmployment true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　因三峡工程建设移民迁建，土地被征用并在二、三产业安置或自谋职业的农村移民，经本人书面申请，由有关区县（自治县）人民政府批准，可以转为非农业户口。当地公安机关应依法办理相关手续。
+
+[第 13 条 · 农村移民转为非农业户口的条文条件 · 查看 Lean 形式化](重庆市实施《长江三峡工程建设移民条例》办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村移民转为非农业户口的条文条件。因工程移民迁建而被征地的农村移民，在二、三产业安置或者自谋职业，并经本人书面申请及区县政府批准，可以转为非农业户口。 -/
+def householdConversion (rural engineeringTaking industryPlacement selfEmployed writtenApplication countyApproved : Bool) : Bool :=
+  rural && engineeringTaking && (industryPlacement || selfEmployed) && writtenApplication && countyApproved
+
+theorem selfEmploymentSatisfiesPlacementAlternative (industryPlacement : Bool) :
+    householdConversion true true industryPlacement true true true = true := by
+  cases industryPlacement <;> decide
+
+example : householdConversion true true true false true true = true := by decide
+example : householdConversion true true false true false true = false := by decide
+```
+
+</details>
+
+> 第二十一条　三峡工程建设移民迁建用地按照规划批准的规模审批、划拨并依法办理土地权属变更登记手续。在完成移民迁建任务前，移民迁建用地不得转让，不得用于非移民项目。
+> 移民迁建征地补偿费标准按照国家移民行政部门的规定执行。
+
+[第 21 条 · 移民迁建用地完成任务前的用途限制 · 查看 Lean 形式化](重庆市实施《长江三峡工程建设移民条例》办法.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 移民迁建用地完成任务前的用途限制。完成移民迁建任务前，移民迁建用地不得转让或用于非移民项目。 -/
+def prohibitedLandAction (completed transfer nonResettlementUse : Bool) : Bool :=
+  !completed && (transfer || nonResettlementUse)
+
+theorem transferOrNonResettlementUseProhibitedBeforeCompletion (transfer nonResettlementUse : Bool) :
+    prohibitedLandAction false transfer nonResettlementUse = (transfer || nonResettlementUse) := by
+  rfl
+
+example : prohibitedLandAction false false true = true := by decide
+example : prohibitedLandAction true true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　城镇迁建项目和专业设施复建项目应当在验收合格后的六个月内办理固定资产移交并完备移交手续。
+> 迁建城镇的各种市政设施和公用设施，由区县（自治县）人民政府负责组织新城建设管理委员会（指挥部）或移民行政部门移交给相关行业主管部门或单位管理。
+> 由业主或行业主管部门负责复建的各类专业设施工程，按国家规定程序直接转为固定资产管理。
+> 移民行政部门应对移交的各类移民工程项目与迁建业主单位或主管部门签订淹没迁建（复建）补偿销号合同。
+
+[第 24 条 · 城镇迁建和专业设施复建项目的固定资产移交 · 查看 Lean 形式化](重庆市实施《长江三峡工程建设移民条例》办法.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城镇迁建和专业设施复建项目的固定资产移交。适用项目应在验收合格后六个月内办理固定资产移交并完备手续。模型按自验收起已经过的月数判断。 -/
+def handoverCompliant (elapsedMonths : Nat) (handoverDone proceduresComplete : Bool) : Bool :=
+  decide (elapsedMonths ≤ 6) && handoverDone && proceduresComplete
+
+theorem sixMonthHandoverBoundary : handoverCompliant 6 true true = true := by decide
+
+example : handoverCompliant 4 true true = true := by decide
+example : handoverCompliant 7 true true = false := by decide
+example : handoverCompliant 6 true false = false := by decide
+```
+
+</details>
+
+> 第六十四条　已经搬迁并得到补偿和安置后，不及时办理销号手续的，移民行政部门或有关部门在送达办理销号通知七日后，移民仍不办理销号手续的，可以作出销号决定。
+> 拖延或拒绝领取移民补偿金的，移民行政部门或有关部门可以将补偿金以应领移民迁建单位或移民的名义存入法定的金融机构，并可办理销号手续。
+
+[第 64 条 · 主管部门依通知作出补偿销号决定的条件 · 查看 Lean 形式化](重庆市实施《长江三峡工程建设移民条例》办法.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门依通知作出补偿销号决定的条件。已经搬迁、获补偿且获安置的移民，送达办理销号通知七日后仍未办理时，有关部门可以作出销号决定。日数取通知送达后已届满的完整日数。 -/
+def cancellationDecision (moved compensated resettled noticeServed stillUnprocessed : Bool)
+    (elapsedDays : Nat) : Bool :=
+  moved && compensated && resettled && noticeServed && stillUnprocessed && decide (7 ≤ elapsedDays)
+
+theorem sixDaysInsufficientForCancellation : cancellationDecision true true true true true 6 = false := by decide
+
+example : cancellationDecision true true true true true 8 = true := by decide
+example : cancellationDecision true true true false true 10 = false := by decide
+```
+
+</details>
+
+### [重庆市家庭教育促进条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9235339d2)
+
+索引公布日 2016-05-27。
+
+> 第十三条　父母应当与未成年子女共同生活，依法履行监护职责。
+> 父母未与未成年子女共同生活的，应当履行以下义务：
+> （一）委托有监护能力的其他成年人或者机构教育未成年子女；
+> （二）通过各种方式与未成年子女及其他监护人和学校联系交流，了解掌握未成年子女的生活、学习和心理状况，定期与未成年子女团聚；
+> （三）法律、法规规定的其他义务。
+
+[第 13 条 · 父母与未成年子女分居时的具体义务 · 查看 Lean 形式化](重庆市家庭教育促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 父母与未成年子女分居时的具体义务。分居时须落实合格委托，保持与子女、其他监护人和学校的联系，了解生活学习心理状况，并定期团聚。 -/
+def separatedParentDuties (qualifiedDelegate childContact guardianContact schoolContact
+    knowsSituation regularReunion : Bool) : Bool :=
+  qualifiedDelegate && childContact && guardianContact && schoolContact &&
+    knowsSituation && regularReunion
+
+theorem separatedParentsNeedReunion (delegate child guardian school situation : Bool) :
+    separatedParentDuties delegate child guardian school situation false = false := by
+  simp [separatedParentDuties]
+
+example : separatedParentDuties true true true true true true = true := by decide
+example : separatedParentDuties true true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　中小学、幼儿园应当定期开展家庭教育指导与交流活动。
+> 中小学、幼儿园应当成立家长委员会、家长学校，向家长提供家庭教育咨询和辅导。
+> 中小学的家长学校每学期应当开展两次以上家庭教育活动。幼儿园的家长学校每学期应当开展三次以上家庭教育活动。
+
+[第 22 条 · 中小学和幼儿园家长学校的每学期家庭教育活动次数 · 查看 Lean 形式化](重庆市家庭教育促进条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中小学和幼儿园家长学校的每学期家庭教育活动次数。中小学家长学校每学期至少两次，幼儿园家长学校每学期至少三次。 -/
+def parentSchoolActivityMinimum (kindergarten : Bool) : Nat :=
+  if kindergarten then 3 else 2
+
+def parentSchoolActivityCountMet (kindergarten : Bool) (activities : Nat) : Prop :=
+  parentSchoolActivityMinimum kindergarten ≤ activities
+
+theorem threeActivitiesSatisfyBothMinimums (kindergarten : Bool) :
+    parentSchoolActivityCountMet kindergarten 3 := by
+  cases kindergarten <;> unfold parentSchoolActivityCountMet <;> decide
+
+example : parentSchoolActivityCountMet false 2 := by unfold parentSchoolActivityCountMet; decide
+example : ¬ parentSchoolActivityCountMet true 2 := by unfold parentSchoolActivityCountMet; decide
+```
+
+</details>
+
+> 第二十三条　父母或者其他监护人未按照要求参加学校家庭教育活动的，学校应当及时与其联系和沟通。
+> 未成年人在学校有违纪、违法或者其他不良、不当行为的，学校应当及时告知其父母或者其他监护人。无法告知父母或者其他监护人或者告知后仍不履行家庭教育责任的，学校应当向其所在的单位或者村（居）民委员会通报情况。
+> 父母或者其他监护人履行家庭教育职责有困难的，学校应当及时提供家庭教育指导和帮助。
+
+[第 23 条 · 校内出现所列行为后的通报条件 · 查看 Lean 形式化](重庆市家庭教育促进条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 校内出现所列行为后的通报条件。未成年人在学校有违纪、违法或其他不良不当行为，无法告知父母或者其他监护人，或告知后仍不履责的，学校须向相关单位或者村（居）民委员会通报。 -/
+def schoolFurtherReportRequired (schoolMisconduct canNotify dutiesAfterNotice : Bool) : Bool :=
+  schoolMisconduct && (!canNotify || !dutiesAfterNotice)
+
+theorem guardianPerformancePreventsFurtherReport (schoolMisconduct : Bool) :
+    schoolFurtherReportRequired schoolMisconduct true true = false := by
+  simp [schoolFurtherReportRequired]
+
+example : schoolFurtherReportRequired true false false = true := by decide
+example : schoolFurtherReportRequired true true false = true := by decide
+example : schoolFurtherReportRequired true true true = false := by decide
+example : schoolFurtherReportRequired false false false = false := by decide
+```
+
+</details>
+
+> 第三十六条　市、区县（自治县）人民政府及有关行政部门可以向社会组织购买家庭教育公共服务。购买家庭教育公共服务可以在同等条件下优先选择社会工作服务机构和志愿服务组织作为承接主体。
+
+[第 36 条 · 购买家庭教育公共服务时的优先选择 · 查看 Lean 形式化](重庆市家庭教育促进条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 购买家庭教育公共服务时的优先选择。在同等条件下，可以优先选择社会工作服务机构或志愿服务组织。 -/
+def familyServicePurchasePreference (equalConditions socialWorkAgency volunteerOrganization : Bool) : Bool :=
+  equalConditions && (socialWorkAgency || volunteerOrganization)
+
+theorem unequalConditionsExcludePreference (socialWorkAgency volunteerOrganization : Bool) :
+    familyServicePurchasePreference false socialWorkAgency volunteerOrganization = false := by
+  rfl
+
+example : familyServicePurchasePreference true false true = true := by decide
+example : familyServicePurchasePreference true true false = true := by decide
+example : familyServicePurchasePreference true false false = false := by decide
+```
+
+</details>
+
+### [重庆市工会条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876d2a934be)
+
+索引公布日 2011-11-29。
+
+> 第七条　本市的单位应当依法建立工会。单位建立的工会为基层工会。
+> 上级工会应当对下级工会的建立予以帮助、指导。新建单位应当在成立一年内依法建立工会。逾期未建立工会的，上一级工会应当发出建立工会意见书。
+> 单位应当为建立工会提供必要的条件。
+
+[第 7 条 · 新建单位逾期未建立工会 · 查看 Lean 形式化](重庆市工会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建单位逾期未建立工会。新建单位成立一年内应依法建立工会，逾期仍未建立时，上一级工会应发出建立工会意见书。 -/
+def establishmentOpinionRequired (pastOneYear unionEstablished : Bool) : Bool :=
+  pastOneYear && !unionEstablished
+
+theorem opinion_required_after_deadline :
+    establishmentOpinionRequired true false = true := by decide
+
+example : establishmentOpinionRequired false false = false := by decide
+example : establishmentOpinionRequired true true = false := by decide
+```
+
+</details>
+
+> 第十三条　市和区县（自治县）总工会及其产业工会或工作委员会的专职工作人员，参照公务员制度管理，其编制由地方总工会与编制主管部门协商确定。
+> 单位有职工二百人以上的，应当配备专职工会工作人员；不足二百人的，可以配备专职或兼职工会工作人员。
+
+[第 13 条 · 单位职工人数与专职工会工作人员配备 · 查看 Lean 形式化](重庆市工会条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位职工人数与专职工会工作人员配备。职工达到二百人的单位应配备专职工会工作人员。 -/
+def fullTimeUnionStaffRequired (employeeCount : Nat) : Prop :=
+  200 ≤ employeeCount
+
+theorem full_time_threshold (originalCount newCount : Nat)
+    (originalRequirement : fullTimeUnionStaffRequired originalCount)
+    (increased : originalCount ≤ newCount) : fullTimeUnionStaffRequired newCount := by
+  exact Nat.le_trans originalRequirement increased
+
+example : fullTimeUnionStaffRequired 200 := by unfold fullTimeUnionStaffRequired; decide
+example : ¬ fullTimeUnionStaffRequired 199 := by unfold fullTimeUnionStaffRequired; decide
+```
+
+</details>
+
+> 第十四条　工会主席、副主席和经费审查委员会主任以及女职工委员会主任任期未满时，非因工作需要不得调动其工作。确需调动的，应当征得本级工会委员会和上一级工会的同意。罢免工会主席、副主席必须召开会员大会或者会员代表大会讨论，非经会员大会全体会员或者会员代表大会全体代表过半数通过，不得罢免。
+
+[第 14 条 · 工会主席、副主席罢免的会议程序与表决 · 查看 Lean 形式化](重庆市工会条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工会主席、副主席罢免的会议程序与表决。罢免须在会员大会或会员代表大会讨论并取得全体会员或全体代表过半数同意。 -/
+def removalVoteSatisfiesRequirements (discussedAtAssembly : Bool)
+    (totalMembers affirmativeVotes : Nat) : Prop :=
+  discussedAtAssembly = true ∧ totalMembers < 2 * affirmativeVotes
+
+theorem half_votes_not_enough (votes : Nat) :
+    ¬ removalVoteSatisfiesRequirements true (2 * votes) votes := by
+  intro requirements
+  exact (Nat.lt_irrefl _) requirements.2
+
+example : removalVoteSatisfiesRequirements true 50 26 := by
+  unfold removalVoteSatisfiesRequirements
+  decide
+example : ¬ removalVoteSatisfiesRequirements false 50 26 := by
+  unfold removalVoteSatisfiesRequirements
+  decide
+```
+
+</details>
+
+> 第十六条　基层工会专职主席、副主席或者委员自任职之日起，其劳动（聘用）合同期限自动延长，延长期限相当于其任职期限。其任期届满，不再担任工会职务时，其劳动（聘用）合同剩余期限继续履行，单位应当安排其从事原工作，或安排与原工作相当的工作。但达到法定退休年龄，或本人提出不延长合同期限除外。
+> 非专职主席、副主席或者委员自任职之日起，其尚未履行的劳动（聘用）合同期限短于任期的，劳动（聘用）合同期限自动延长至任期期满。
+
+[第 16 条 · 基层工会非专职主席、副主席及委员的劳动（聘用）合同 · 查看 Lean 形式化](重庆市工会条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层工会非专职主席、副主席及委员的劳动（聘用）合同。自任职起，尚未履行的合同期限短于任期时，合同自动延长至任期期满。 -/
+def partTimeOfficerContractDuration (remainingContractDuration termDuration : Nat) : Nat :=
+  max remainingContractDuration termDuration
+
+theorem short_contract_extended_to_term (remainingContractDuration termDuration : Nat)
+    (shorter : remainingContractDuration < termDuration) :
+    partTimeOfficerContractDuration remainingContractDuration termDuration = termDuration := by
+  unfold partTimeOfficerContractDuration
+  exact Nat.max_eq_right (Nat.le_of_lt shorter)
+
+example : partTimeOfficerContractDuration 6 36 = 36 := by decide
+example : partTimeOfficerContractDuration 40 36 = 40 := by decide
+```
+
+</details>
+
+> 第四十五条　单位逾期未交、少交工会经费或工会筹备金的，所在单位工会或者上一级工会应当向其发出催交通知书，限期拨缴。逾期未缴纳的，按欠缴金额每日千分之五加收滞纳金，但滞纳金不得超过欠款本金。单位仍不缴纳的，基层工会或者上一级工会可以依法向人民法院申请支付令；单位在法定期限内不提出书面异议又拒不执行支付令的，工会可以依法申请人民法院强制执行。
+
+[第 45 条 · 欠缴工会经费或筹备金的滞纳金上限 · 查看 Lean 形式化](重庆市工会条例.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 欠缴工会经费或筹备金的滞纳金上限。催交通知书指定的期限届满仍未缴纳的，按欠缴金额每日千分之五加收滞纳金，最高为欠款本金。 -/
+def lateFeeInThousandths (principal overdueDays : Nat) : Nat :=
+  min (principal * overdueDays * 5) (principal * 1000)
+
+theorem late_fee_capped_at_principal (principal overdueDays : Nat) :
+    lateFeeInThousandths principal overdueDays ≤ principal * 1000 := by
+  unfold lateFeeInThousandths
+  exact Nat.min_le_right _ _
+
+example : lateFeeInThousandths 100 3 = 1500 := by decide
+example : lateFeeInThousandths 100 250 = 100000 := by decide
+```
+
+</details>
+
+### [重庆市平安建设条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b210c186f5f69)
+
+索引公布日 2025-11-28，施行日 2026-01-01。
+
+> 第七条　市、区县（自治县）人民政府应当履行本行政区域内的平安建设管理职责，将平安建设工作纳入国民经济和社会发展规划，将所需经费纳入本级财政预算，加强基础设施、人员和装备保障。
+> 市、区县（自治县）人民政府有关部门应当履行行业领域平安建设管理职责。
+> 乡镇人民政府、街道办事处应当明确专门机构和人员负责辖区平安建设工作，加强风险隐患排查化解、社会治安防控、突发事件应急处置等工作。
+
+[第 7 条 · 第一款，市、区县（自治县）人民政府 · 查看 Lean 形式化](重庆市平安建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款，市、区县（自治县）人民政府。将工作纳入发展规划、将经费纳入本级预算，并加强基础设施、人员和装备保障。 -/
+def localPlanningComplete (inPlan inBudget infrastructure personnel equipment : Bool) : Bool :=
+  inPlan && inBudget && infrastructure && personnel && equipment
+
+theorem localPlanningRequiresPlanAndBudget
+    (inPlan inBudget infrastructure personnel equipment : Bool)
+    (h : localPlanningComplete inPlan inBudget infrastructure personnel equipment = true) :
+    inPlan = true ∧ inBudget = true := by
+  cases inPlan <;> cases inBudget <;> simp_all [localPlanningComplete]
+
+example : localPlanningComplete true true true true true = true := by decide
+example : localPlanningComplete true false true true true = false := by decide
+```
+
+</details>
+
+> 第九条　村民委员会、居民委员会应当在乡镇人民政府、街道办事处指导下，建立健全村、社区平安建设联防联控等工作制度，推动将平安建设相关内容纳入村规民约、居民公约，组织引导村民、居民参与平安建设活动，促进自治、法治、德治相结合。
+
+[第 9 条 · 村民委员会、居民委员会的社区工作 · 查看 Lean 形式化](重庆市平安建设条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民委员会、居民委员会的社区工作。在乡镇人民政府、街道办事处指导下建立健全相关制度，推动相关内容入规约，组织引导居民参与。 -/
+def communityWorkComplete (guided systems incorporation participation : Bool) : Bool :=
+  guided && systems && incorporation && participation
+
+theorem communityWorkIncludesBothParticipationSteps
+    (guided systems incorporation participation : Bool)
+    (h : communityWorkComplete guided systems incorporation participation = true) :
+    incorporation = true ∧ participation = true := by
+  cases incorporation <;> cases participation <;> simp_all [communityWorkComplete]
+
+example : communityWorkComplete true true true true = true := by decide
+example : communityWorkComplete true true true false = false := by decide
+```
+
+</details>
+
+> 第四十七条　平安建设统筹协调机构应当建立健全平安建设目标体系和评价体系，可以委托第三方机构开展安全感调查，平安建设相关评价结果纳入对领导班子和领导干部的综合考核评价。对平安建设成绩突出的单位按照规定给予表扬。
+
+[第 47 条 · 平安建设统筹协调机构的体系建设及综合考核评价 · 查看 Lean 形式化](重庆市平安建设条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平安建设统筹协调机构的体系建设及综合考核评价。应建立健全目标体系和评价体系，相关评价结果纳入对领导班子和领导干部的综合考核评价，可以委托第三方机构开展安全感调查。 -/
+def evaluationDutiesComplete
+    (goalSystem evaluationSystem leadershipAssessment cadreAssessment _thirdPartySurvey : Bool) : Bool :=
+  goalSystem && evaluationSystem && leadershipAssessment && cadreAssessment
+
+theorem thirdPartySurveyIsOptional
+    (goalSystem evaluationSystem leadershipAssessment cadreAssessment : Bool) :
+    evaluationDutiesComplete goalSystem evaluationSystem leadershipAssessment cadreAssessment false =
+      evaluationDutiesComplete goalSystem evaluationSystem leadershipAssessment cadreAssessment true := by
+  rfl
+
+example : evaluationDutiesComplete true true true true false = true := by decide
+example : evaluationDutiesComplete true true true false true = false := by decide
+```
+
+</details>
+
+> 第四十九条　各级人民代表大会常务委员会依法加强对平安建设工作的监督。
+> 任何单位、组织和个人发现平安建设工作中存在突出问题或者重大风险隐患的，有权向平安建设统筹协调机构及其成员单位反映，相关部门和单位应当及时研究处理并反馈处理情况。
+> 有关部门和单位开展平安建设工作应当主动接受新闻媒体的舆论监督和公众的社会监督。
+
+[第 49 条 · 第二款，反映事项及相关部门和单位的处理反馈 · 查看 Lean 形式化](重庆市平安建设条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，反映事项及相关部门和单位的处理反馈。发现突出问题或者重大风险隐患，可向平安建设统筹协调机构及其成员单位反映，相关部门和单位应当及时研究处理并反馈处理情况。 -/
+def reportDutiesSatisfied
+    (prominentProblem majorRisk sentToListedRecipient timelyHandled feedback : Bool) : Bool :=
+  !(sentToListedRecipient && (prominentProblem || majorRisk)) || (timelyHandled && feedback)
+
+theorem qualifiedReportsRequireHandlingAndFeedback
+    (prominentProblem majorRisk timelyHandled feedback : Bool)
+    (qualifies : (prominentProblem || majorRisk) = true)
+    (h : reportDutiesSatisfied prominentProblem majorRisk true timelyHandled feedback = true) :
+    timelyHandled = true ∧ feedback = true := by
+  cases timelyHandled <;> cases feedback <;> simp_all [reportDutiesSatisfied]
+
+example : reportDutiesSatisfied false true true true true = true := by decide
+example : reportDutiesSatisfied true false true true false = false := by decide
+example : reportDutiesSatisfied false false true false false = true := by decide
+```
+
+</details>
+
+### [重庆市慈善条例](https://flk.npc.gov.cn/detail?id=ff80818182257d32018281baf9452d84)
+
+索引公布日 2022-07-22，施行日 2022-09-01。
+
+> 第十条　慈善组织通过互联网开展公开募捐的，应当在国务院民政部门指定的信息平台发布公开募捐信息，并可以同时在其网站、移动客户端等网络平台发布公开募捐信息。
+> 鼓励慈善组织运用大数据、云计算、区块链等技术，创新慈善活动载体，开发网络慈善项目，增强慈善募捐能力。
+> 市、区县（自治县）民政部门应当依法加强对慈善组织利用互联网平台发布公开募捐信息的监督管理。
+
+[第 10 条 · 互联网公开募捐信息发布 · 查看 Lean 形式化](重庆市慈善条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 互联网公开募捐信息发布。必须在指定平台发布，同时可在组织自己的网站或客户端等发布。 -/
+def onlinePublication (designatedPlatform _ownPlatform : Bool) : Bool :=
+  designatedPlatform
+theorem ownPlatformInsufficient : onlinePublication false true = false := rfl
+example : onlinePublication true false = true := by decide
+example : onlinePublication false false = false := by decide
+```
+
+</details>
+
+> 第十四条　慈善组织应当按照募捐方案或者捐赠协议依法使用捐赠财产。
+> 慈善组织确需变更募捐方案规定的捐赠财产用途的，应当报民政部门备案。
+> 慈善组织确需变更捐赠协议约定的捐赠财产用途的，应当事先征得捐赠人的同意；无法联系到捐赠人的，应当将变更捐赠财产用途等信息在全国慈善信息公开平台上公告，公告时间不得少于六十日。捐赠财产有保质期限要求的，视情况缩短公告时间。
+
+[第 14 条 · 确需变更捐赠财产用途 · 查看 Lean 形式化](重庆市慈善条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 确需变更捐赠财产用途。募捐方案变更须备案。协议变更须事先取得同意，无法联系时须在全国平台公告至少六十日，有保质期限要求时可视情况缩短。 -/
+def planChange (filed : Bool) : Bool := filed
+
+def agreementChange (priorConsent unreachable nationalNotice shortenedForShelfLife : Bool)
+    (days : Nat) : Bool :=
+  priorConsent || (unreachable && nationalNotice &&
+    (decide (60 ≤ days) || shortenedForShelfLife))
+theorem ordinaryNoticeThreshold (days : Nat) :
+    agreementChange false true true false days = decide (60 ≤ days) := by
+  simp [agreementChange]
+example : agreementChange false true true false 60 = true := by decide
+example : agreementChange false true true false 59 = false := by decide
+example : agreementChange false true true true 45 = true := by decide
+```
+
+</details>
+
+> 第十六条　慈善组织应当合理设计慈善项目，科学控制运行成本，优化管理和监督流程。对已完成的慈善项目可以委托第三方专业机构或者自行组织开展项目评估，评估结果应当在慈善组织年度工作报告中载明，并向社会公开。
+> 民政部门可以对前款规定的慈善项目开展评估。
+
+[第 16 条 · 已完成慈善项目的评估结果 · 查看 Lean 形式化](重庆市慈善条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已完成慈善项目的评估结果。可以委托第三方或自行评估。评估结果应载入年度工作报告并向社会公开。 -/
+def assessmentDisclosure (assessed annualReport publicDisclosure : Bool) : Bool :=
+  !assessed || (annualReport && publicDisclosure)
+theorem reportAloneInsufficient :
+    assessmentDisclosure true true false = false := rfl
+example : assessmentDisclosure true true true = true := by decide
+example : assessmentDisclosure true false true = false := by decide
+example : assessmentDisclosure false false false = true := by decide
+```
+
+</details>
+
+> 第十九条　慈善组织应当在全国慈善信息公开平台依法公布基本信息、年度工作报告和财务会计报告、公开募捐情况、慈善项目有关情况、慈善信托有关情况、重大资产变动及投资、重大交换交易及资金往来、关联交易行为以及法律法规要求公开的其他信息。信息公开不得侵犯国家秘密、商业秘密和个人隐私。具有公开募捐资格的慈善组织的财务会计报告须经审计。
+> 具有公开募捐资格的慈善组织应当通过全国慈善信息公开平台定期向社会公开募捐情况和慈善项目实施情况。
+
+[第 19 条 · 公开募捐资格组织的附加披露事项 · 查看 Lean 形式化](重庆市慈善条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公开募捐资格组织的附加披露事项。具有公开募捐资格的慈善组织须审计财务会计报告，并通过全国平台定期公开募捐和项目实施情况。 -/
+def additionalDisclosure (qualified audited fundraisingUpdates projectUpdates : Bool) : Bool :=
+  !qualified || (audited && fundraisingUpdates && projectUpdates)
+theorem qualifiedDisclosureRequirements (fundraising projects : Bool) :
+    additionalDisclosure true true fundraising projects = (fundraising && projects) := rfl
+example : additionalDisclosure true true true true = true := by decide
+example : additionalDisclosure true false true true = false := by decide
+```
+
+</details>
+
+> 第二十五条　经受益人同意，捐赠人对其捐赠的慈善项目可以冠名纪念，法律法规规定需要批准的，适用其规定。
+> 捐赠人可以与受益人、接受捐赠的慈善组织等依法签订书面协议，对冠名捐赠的设立和取消条件、方式、期限等作出约定。
+
+[第 25 条 · 冠名纪念的同意和审批 · 查看 Lean 形式化](重庆市慈善条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 冠名纪念的同意和审批。受益人同意是冠名纪念的条件，法律法规规定须批准时还应获批准。 -/
+def commemorativeNaming (consent approvalRequired approved : Bool) : Bool :=
+  consent && (!approvalRequired || approved)
+theorem approvalWhenRequired (approved : Bool) :
+    commemorativeNaming true true approved = approved := rfl
+example : commemorativeNaming true false false = true := by decide
+example : commemorativeNaming false true true = false := by decide
+```
+
+</details>
+
+### [重庆市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b428b6202725)
+
+索引公布日 2021-01-25，施行日 2021-03-01。
+
+> 第二十六条　村、社区、单位、行业等可以在民主协商的基础上制定村规民约、居民公约、管理规约等文明行为自律自治规范。市、区县（自治县）精神文明建设委员会办事机构应当给予指导。
+> 自律自治规范对文明行为有规定的，单位和个人应当遵守，但违反法律、法规和公序良俗的除外。
+
+[第 26 条 · 文明行为自律自治规范的遵守义务 · 查看 Lean 形式化](重庆市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文明行为自律自治规范的遵守义务。自律自治规范对文明行为有规定时，单位和个人应遵守，违反法律、法规和公序良俗的除外。 -/
+def mustObserveLocalRule (governs conflictsLaw conflictsRegulation conflictsPublicOrder : Bool) : Bool :=
+  governs && !(conflictsLaw || conflictsRegulation || conflictsPublicOrder)
+
+theorem complianceDependsOnValidRule (g l r p : Bool) :
+    mustObserveLocalRule g l r p = true ↔ g = true ∧ l = false ∧ r = false ∧ p = false := by
+  cases g <;> cases l <;> cases r <;> cases p <;> decide
+
+example : mustObserveLocalRule true false false false = true := rfl
+example : mustObserveLocalRule true false true false = false := rfl
+example : mustObserveLocalRule true false false true = false := rfl
+```
+
+</details>
+
+> 第三十六条　在公共服务场所实施不文明行为，扰乱公共服务秩序的，公共服务单位应当予以制止。行为人无正当理由继续实施的，公共服务单位可以暂时停止为其提供服务。
+
+[第 36 条 · 公共服务单位暂时停止服务 · 查看 Lean 形式化](重庆市文明行为促进条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共服务单位暂时停止服务。在公共服务场所实施不文明行为并扰乱公共服务秩序，公共服务单位应制止。行为人无正当理由继续实施时，可暂时停止服务。 -/
+def mustIntervene (publicServicePlace uncivil disruptsService : Bool) : Bool :=
+  publicServicePlace && uncivil && disruptsService
+
+def mayPauseService (publicServicePlace uncivil disruptsService continues justified : Bool) : Bool :=
+  mustIntervene publicServicePlace uncivil disruptsService && continues && !justified
+
+theorem justifiedContinuationBarsSuspension (venue behavior disorder continues : Bool) :
+    mayPauseService venue behavior disorder continues true = false := by
+  simp [mayPauseService]
+
+example : mayPauseService true true true true false = true := rfl
+example : mayPauseService true true false true false = false := rfl
+example : mayPauseService true true true false false = false := rfl
+```
+
+</details>
+
+> 第五十六条　不文明行为应当受到行政处罚但情节轻微，行为人自愿申请参加并完成公益服务的，依法从轻、减轻或者不予行政处罚。
+> 参加公益服务的具体办法，由市人民政府制定。
+
+[第 56 条 · 完成公益服务后的行政处罚处理 · 查看 Lean 形式化](重庆市文明行为促进条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 完成公益服务后的行政处罚处理。不文明行为原应受行政处罚且情节轻微，行为人自愿申请并完成公益服务时，依法从轻、减轻或者不予行政处罚。 -/
+def qualifiesForCommunityServiceDisposition (punishable minor voluntary applied completed : Bool) : Bool :=
+  punishable && minor && voluntary && applied && completed
+
+theorem voluntaryCompletionRequired (p m v a c : Bool)
+    (h : qualifiesForCommunityServiceDisposition p m v a c = true) :
+    v = true ∧ a = true ∧ c = true := by
+  cases p <;> cases m <;> cases v <;> cases a <;> cases c <;>
+    simp_all [qualifiesForCommunityServiceDisposition]
+
+example : qualifiesForCommunityServiceDisposition true true true true true = true := rfl
+example : qualifiesForCommunityServiceDisposition true true true true false = false := rfl
+example : qualifiesForCommunityServiceDisposition true false true true true = false := rfl
+```
+
+</details>
+
+> 第五十七条　行为人多次故意实施不文明行为，或者故意实施不文明行为并造成恶劣社会影响，或者教唆、诱骗未成年人实施不文明行为的，可以将其违法实施行为的情况纳入不文明行为记录。
+> 不文明行为记录可以送达行为人工作单位或者其住所地、经常居住地村（居）民委员会。受送达的单位、组织应当对行为人进行批评教育，并向记录机关及时反馈。
+> 不文明行为记录的认定标准、程序、异议申诉和退出机制等具体办法，由市人民政府制定。
+
+[第 57 条 · 不文明行为记录的纳入条件 · 查看 Lean 形式化](重庆市文明行为促进条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 不文明行为记录的纳入条件。多次故意实施、故意实施并造成恶劣社会影响、教唆或诱骗未成年人实施，均为可能纳入违法行为记录的事由。 -/
+def mayRecord (unlawful repeated intentional severeImpact inducedMinor : Bool) : Bool :=
+  unlawful && ((intentional && (repeated || severeImpact)) || inducedMinor)
+
+theorem recordingWithoutIntent (u r s m : Bool) :
+    mayRecord u r false s m = true ↔ u = true ∧ m = true := by
+  cases u <;> cases m <;> simp [mayRecord]
+
+example : mayRecord true true true false false = true := rfl
+example : mayRecord true false true true false = true := rfl
+example : mayRecord true true false true false = false := rfl
+```
+
+</details>
+
+### [重庆市林地保护管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05acd887412ae)
+
+索引公布日 2026-07-30，施行日 2026-08-15。
+
+> 第十二条　林地经营单位经林地所有权单位同意，可以将边远交错的林地与相邻单位的林地或其他土地相互调换。调换国有林地的，应取得当地区县（自治县、市）林业主管部门同意。林地调换单位凭调换协议书向有关部门办理权属变更手续。
+
+[第 12 条 · 边远交错林地相互调换的同意条件 · 查看 Lean 形式化](重庆市林地保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 边远交错林地相互调换的同意条件。林地经营单位与相邻单位调换边远交错林地须经所有权单位同意，国有林地还须经当地林业主管部门同意。 -/
+def exchangeConsentsMet (stateOwned ownerConsent forestryConsent : Bool) : Bool :=
+  ownerConsent && (!stateOwned || forestryConsent)
+
+theorem stateForestExchangeNeedsForestryConsent (forestryConsent : Bool) :
+    exchangeConsentsMet true true forestryConsent = forestryConsent := by
+  cases forestryConsent <;> rfl
+
+example : exchangeConsentsMet false true false = true := by decide
+example : exchangeConsentsMet true true false = false := by decide
+example : exchangeConsentsMet false false true = false := by decide
+```
+
+</details>
+
+> 第十三条　林地所有权或使用权争议，由当事人依法协商解决，协商不成的，按以下规定处理：
+> （一）国有林地之间、国有林地与集体林地之间的权属争议，由所在区县（自治县、市）人民政府处理；跨区县（自治县、市）的，报市人民政府处理；
+> （二）集体林地的权属争议，由乡（民族乡、镇）人民政府调处；协调不成的，报区县（自治县、市）人民政府处理；跨区县（自治县、市）的，报市人民政府处理。
+
+[第 13 条 · 林地权属争议处理机关 · 查看 Lean 形式化](重庆市林地保护管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 林地权属争议处理机关。先由当事人协商，协商不成时跨区县的报市政府，区县内涉及国有林地的由区县政府处理，纯集体林地先由乡镇政府调处，调处不成再报区县政府。 -/
+inductive ForestDisputeRoute where
+  | negotiated | township | district | municipality
+  deriving DecidableEq
+
+def forestDisputeRoute (negotiated crossDistrict involvesStateLand
+    townshipMediationFailed : Bool) : ForestDisputeRoute :=
+  if negotiated then .negotiated
+  else if crossDistrict then .municipality
+  else if involvesStateLand || townshipMediationFailed then .district
+  else .township
+
+theorem failedTownshipMediationGoesToDistrict :
+    forestDisputeRoute false false false true = .district := rfl
+
+example : forestDisputeRoute false false false false = .township := by decide
+example : forestDisputeRoute false true false true ≠ .district := by decide
+example : forestDisputeRoute false false true false = .district := by decide
+```
+
+</details>
+
+> 第十六条　林业主管部门负责编制林地的保护和利用规划，经上一级林业主管部门审查，报同级人民政府批准。
+> 林地的保护和利用规划，应当与土地利用总体规划相协调；在城市规划区的林地规划，应当符合城市总体规划的要求。
+> 林地的保护和利用规划的变更，须经原批准机关同意。
+
+[第 16 条 · 林地保护利用规划的程序和规划衔接 · 查看 Lean 形式化](重庆市林地保护管理条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 林地保护利用规划的程序和规划衔接。须经上一级林业主管部门审查并报同级政府批准，且与土地利用总体规划协调。位于城市规划区的还须符合城市总体规划，变更须经原批准机关同意。 -/
+def forestPlanRequirements (reviewed approved coordinated inUrbanArea
+    conformsToUrbanPlan amended originalAuthorityConsents : Bool) : Bool :=
+  reviewed && approved && coordinated && (!inUrbanArea || conformsToUrbanPlan) &&
+    (!amended || originalAuthorityConsents)
+
+theorem urbanPlanningAmendmentNeedsBoth (conforms consents : Bool) :
+    forestPlanRequirements true true true true conforms true consents =
+      (conforms && consents) := by
+  cases conforms <;> cases consents <;> rfl
+
+example : forestPlanRequirements true true true false false false false = true := by decide
+example : forestPlanRequirements true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　经批准征收、征用的林地，从正式交付之日起，六个月未破土动工的，视为荒芜土地，凡造成荒芜林地的单位和个人，应当交纳土地荒芜费。
+
+[第 24 条 · 已获批准征收征用林地的荒芜认定 · 查看 Lean 形式化](重庆市林地保护管理条例.lean#L72)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已获批准征收征用林地的荒芜认定。获批林地从正式交付起满六个月而未破土动工的，视为荒芜土地。 -/
+def deemedFallow (approved startedWork : Bool) (monthsSinceHandover : Nat) : Bool :=
+  approved && !startedWork && decide (6 ≤ monthsSinceHandover)
+
+theorem fallowAtSixMonths (startedWork : Bool) :
+    deemedFallow true startedWork 6 = !startedWork := by
+  cases startedWork <;> rfl
+
+example : deemedFallow true false 7 = true := by decide
+example : deemedFallow true false 5 = false := by decide
+example : deemedFallow false false 9 = false := by decide
+```
+
+</details>
+
+### [重庆市标准化条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de117b05b2b21)
+
+索引公布日 2021-11-25，施行日 2022-03-01。
+
+> 第十一条　为满足地方自然条件、风俗习惯等特殊技术要求，市标准化行政主管部门可以在农业、工业、服务业以及社会事业等领域制定地方标准。
+> 对暂不具备制定地方标准条件，又需要统一技术要求的，市标准化行政主管部门可以组织制定地方标准化指导性技术文件。地方标准化指导性技术文件有效期最长不超过五年，制定程序适用本条例规定的地方标准制定程序。
+
+[第 11 条 · 地方标准化指导性技术文件 · 查看 Lean 形式化](重庆市标准化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方标准化指导性技术文件。暂不具备制定地方标准条件且需要统一技术要求时，可以制定指导性技术文件，期限最长五年，并适用地方标准制定程序。 -/
+def technicalGuidanceOk (readyForStandard mustUnify followsStandardProcedure : Bool) (years : Nat) : Bool :=
+  !readyForStandard && mustUnify && followsStandardProcedure && decide (years ≤ 5)
+
+theorem guidanceOverFiveYearsFails (years : Nat) (h : 5 < years) :
+    technicalGuidanceOk false true true years = false := by
+  simp [technicalGuidanceOk, Nat.not_le_of_lt h]
+
+example : technicalGuidanceOk false true true 5 = true := by decide
+example : technicalGuidanceOk false true true 6 = false := by decide
+example : technicalGuidanceOk true true true 5 = false := by decide
+```
+
+</details>
+
+> 第十三条　市标准化行政主管部门应当每年公开征集地方标准立项建议。市有关行政主管部门应当按照市标准化行政主管部门征集地方标准立项建议的要求，汇总研究本部门、本行业的立项建议并向市标准化行政主管部门提出地方标准立项申请。市标准化行政主管部门应当组织开展立项论证，编制地方标准制定计划，并向社会公布。
+> 为保障重大公共利益或者应对突发事件，需要及时出台地方标准的，可以快速立项，优先制定。
+
+[第 13 条 · 地方标准快速立项 · 查看 Lean 形式化](重庆市标准化条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方标准快速立项。为保障重大公共利益或应对突发事件而需要及时出台地方标准时，可以快速立项、优先制定。 -/
+def fastTrackEligible (majorPublicInterest emergency urgent : Bool) : Bool :=
+  urgent && (majorPublicInterest || emergency)
+
+theorem fastTrackRequiresUrgency (majorPublicInterest emergency : Bool) :
+    fastTrackEligible majorPublicInterest emergency false = false := by
+  simp [fastTrackEligible]
+
+example : fastTrackEligible true false true = true := by decide
+example : fastTrackEligible false true false = false := by decide
+example : fastTrackEligible false false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　市标准化行政主管部门应当根据地方标准信息反馈和评估情况组织对地方标准进行复审，复审周期不超过五年。市有关行政主管部门应当在本部门、本行业地方标准复审周期届满前六个月内将复审报告送市标准化行政主管部门。
+> 市标准化行政主管部门应当根据复审报告作出地方标准继续有效、修订或者废止的复审结论，对继续有效和需要废止的，应当及时公告；对需要修订的，应当及时组织修订。
+
+[第 24 条 · 地方标准复审结论 · 查看 Lean 形式化](重庆市标准化条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方标准复审结论。继续有效或废止的结论应及时公告，需要修订的结论应及时组织修订。 -/
+inductive ReviewOutcome where
+  | retained
+  | revised
+  | repealed
+
+def reviewFollowUpOk (outcome : ReviewOutcome) (promptAnnouncement promptRevision : Bool) : Bool :=
+  match outcome with
+  | .retained => promptAnnouncement
+  | .revised => promptRevision
+  | .repealed => promptAnnouncement
+
+theorem revisionRequiresTimelyOrganization (announcement revision : Bool) :
+    reviewFollowUpOk .revised announcement revision = revision := rfl
+
+example : reviewFollowUpOk .repealed true false = true := by decide
+example : reviewFollowUpOk .revised true false = false := by decide
+example : reviewFollowUpOk .revised false true = true := by decide
+```
+
+</details>
+
+> 第二十六条　企业应当公开其执行的产品或者服务标准的编号和名称；企业执行自行制定的企业标准的，应当通过标准信息公共服务平台公开产品、服务的功能指标，产品的性能指标，产品抽样方法、检验方法及判定规则。
+> 企业应当按照其自我声明公开的执行标准组织生产经营活动，其生产的产品、提供的服务应当符合执行标准的技术要求。
+
+[第 26 条 · 企业执行标准公开 · 查看 Lean 形式化](重庆市标准化条例.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业执行标准公开。企业均应公开执行标准的编号和名称，执行自行制定的企业标准时还应在规定平台公开适用的指标和方法。 -/
+def productStandardDisclosureOk (ownStandard number name viaPlatform functions performance sampling inspection decisionRules : Bool) : Bool :=
+  number && name &&
+    (!ownStandard || (viaPlatform && functions && performance && sampling && inspection && decisionRules))
+
+theorem ownProductStandardNeedsSampling :
+    productStandardDisclosureOk true true true true true true false true true = false := by decide
+
+example : productStandardDisclosureOk true true true true true true true true true = true := by decide
+example : productStandardDisclosureOk false true true false false false false false false = true := by decide
+example : productStandardDisclosureOk true true true false true true true true true = false := by decide
+```
+
+</details>
+
+### [重庆市档案条例](https://flk.npc.gov.cn/detail?id=ff808181971b89730197435eace90ee9)
+
+索引公布日 2025-05-29，施行日 2025-07-01。
+
+> 第十六条　机关、团体、企业事业单位和其他组织应当加强建设项目档案、科学技术研究档案的收集、整理和归档，按照规定进行档案验收、鉴定，并向有关档案馆或者单位移交档案。
+> 市、区县（自治县）重点建设项目、重大科学技术研究项目，有关主管部门或者单位应当自通过验收、鉴定之日起六个月内，将档案管理情况向同级档案主管部门报告。
+
+[第 16 条 · 重点建设及重大科研项目的档案报告 · 查看 Lean 形式化](重庆市档案条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点建设及重大科研项目的档案报告。市、区县重点建设项目或重大科技研究项目通过验收、鉴定后，有关主管部门或者单位须在六个月内向同级档案主管部门报告档案管理情况。 -/
+def specialProjectReportDue (keyConstruction majorResearch passedReview : Bool) : Bool :=
+  (keyConstruction || majorResearch) && passedReview
+
+def specialProjectReportCompliant (sameLevel : Bool) (monthsElapsed : Nat) : Bool :=
+  sameLevel && decide (monthsElapsed ≤ 6)
+
+theorem keyProjectReportFailsAfterSixMonths (months : Nat) (h : 6 < months) :
+    specialProjectReportDue true false true = true ∧
+      specialProjectReportCompliant true months = false := by
+  simp [specialProjectReportDue, specialProjectReportCompliant, Nat.not_le_of_lt h]
+
+example : specialProjectReportCompliant true 6 = true := by decide
+example : specialProjectReportCompliant true 7 = false := by decide
+example : specialProjectReportDue false true false = false := by decide
+example : specialProjectReportCompliant false 6 = false := by decide
+```
+
+</details>
+
+> 第二十条　机关、团体、企业事业单位和其他组织应当定期对本单位保管的保管期限届满的档案进行鉴定，形成鉴定工作报告。
+> 经鉴定仍需继续保存的档案，应当重新划定保管期限并作出标注。经鉴定需要销毁的档案，应当按照国家有关规定予以销毁。
+> 禁止篡改、损毁、伪造档案。禁止擅自销毁档案。
+
+[第 20 条 · 鉴定后继续保存 · 查看 Lean 形式化](重庆市档案条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 鉴定后继续保存。经鉴定仍需保存的档案，应同时重新划定保管期限并作出标注。 -/
+def continuedRetentionCompliant (newPeriodSet marked : Bool) : Bool :=
+  newPeriodSet && marked
+
+theorem redeterminedRetentionStillRequiresMarking (marked : Bool)
+    (h : continuedRetentionCompliant true marked = true) : marked = true := by
+  simpa [continuedRetentionCompliant] using h
+
+example : continuedRetentionCompliant true true = true := by decide
+example : continuedRetentionCompliant true false = false := by decide
+example : continuedRetentionCompliant false true = false := by decide
+```
+
+</details>
+
+> 第二十三条　地方国家档案馆应当创新档案利用服务形式，提高档案利用服务质量，为馆藏档案利用提供快捷便利的服务。机关、团体、企业事业单位和其他组织应当发挥主体作用，对保存的档案依法有序进行开发利用。
+> 向档案馆移交、捐献、寄存档案的单位和个人，可以优先利用该档案，并可以对该档案中不宜向社会开放的部分提出限制利用的意见，档案馆应当予以支持，提供便利。
+
+[第 23 条 · 档案提供者的优先利用及限制意见 · 查看 Lean 形式化](重庆市档案条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案提供者的优先利用及限制意见。移交、捐献或寄存档案的人可以优先利用同一档案，并可对其中不宜开放的部分提出限制利用意见。 -/
+def archiveUsePriority (transferred donated deposited : Bool) : Bool :=
+  transferred || donated || deposited
+
+def maySuggestRestrictedUse (transferred donated deposited unsuitableForOpening : Bool) : Bool :=
+  archiveUsePriority transferred donated deposited && unsuitableForOpening
+
+theorem priorityDoesNotAloneQualifyForRestriction (transferred donated deposited : Bool) :
+    maySuggestRestrictedUse transferred donated deposited false = false := by
+  simp [maySuggestRestrictedUse]
+
+example : maySuggestRestrictedUse false true false true = true := by decide
+example : maySuggestRestrictedUse false false true false = false := by decide
+example : maySuggestRestrictedUse false false false true = false := by decide
+```
+
+</details>
+
+> 第二十五条　公布属于国家所有的档案应当符合法律法规的规定，未经档案馆或者有关机关同意，任何单位和个人无权公布。
+
+[第 25 条 · 国家所有档案的公布条件 · 查看 Lean 形式化](重庆市档案条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家所有档案的公布条件。公布国家所有档案须符合法律法规规定，并取得档案馆或者有关机关同意。 -/
+def stateArchivePublicationConditions (lawful archiveConsent authorityConsent : Bool) : Bool :=
+  lawful && (archiveConsent || authorityConsent)
+
+theorem archiveConsentDoesNotReplaceLegalCompliance (authorityConsent : Bool) :
+    stateArchivePublicationConditions false true authorityConsent = false := by
+  simp [stateArchivePublicationConditions]
+
+example : stateArchivePublicationConditions true false true = true := by decide
+example : stateArchivePublicationConditions true false false = false := by decide
+example : stateArchivePublicationConditions false true false = false := by decide
+```
+
+</details>
+
+### [重庆市科学技术协会条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b22c729a5)
+
+索引公布日 2010-07-30。
+
+> 第五条　市和区县（自治县）科协由同级自然科学、技术科学、工程技术及相关学科的学会、协会、研究会（以下简称学会）和下一级科协组成。科协是上述同级学会的业务主管单位，上级科协对下级科协进行业务指导。
+
+[第 5 条 · 市和区县科协对学会及下一级科协的业务关系 · 查看 Lean 形式化](重庆市科学技术协会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市和区县科协对学会及下一级科协的业务关系。业务主管关系对应同级学会，业务指导关系对应下级科协。 -/
+def associationRelations (sameLevelSociety nextLevelAssociation : Bool) : Bool × Bool :=
+  (sameLevelSociety, nextLevelAssociation)
+
+def associationMember (sameLevelSociety nextLevelAssociation : Bool) : Bool :=
+  sameLevelSociety || nextLevelAssociation
+
+theorem associationRelations_of_membership (sameLevelSociety nextLevelAssociation : Bool) :
+    associationMember sameLevelSociety nextLevelAssociation = true ↔
+      (associationRelations sameLevelSociety nextLevelAssociation).1 = true ∨
+      (associationRelations sameLevelSociety nextLevelAssociation).2 = true := by
+  simp [associationMember, associationRelations]
+
+example : associationRelations true false = (true, false) := by decide
+example : associationMember false true = true := by decide
+example : associationMember false false = false := by decide
+```
+
+</details>
+
+> 第十四条　市和区县（自治县）科协的行政、事业、基建和学术交流、科普经费列入同级财政预算。科协科普经费的财政预算，应按辖区内总人口年0.1元以上安排，并随财政经常性收入的增长幅度逐年增加。
+> 科协的经费必须专款专用，管好用好，依法接受审计、财政监督。
+
+[第 14 条 · 科普经费最低预算和经费用途 · 查看 Lean 形式化](重庆市科学技术协会条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普经费最低预算和经费用途。同级财政科普经费预算按辖区人口每人每年至少十分钱安排，并随财政经常性收入增长幅度逐年增加；经费专款专用并依法接受审计和财政监督。 -/
+def scienceBudgetComplies (population fundingInFen : Nat)
+    (growthMet earmarked audited fiscallySupervised : Bool) : Bool :=
+  decide (10 * population ≤ fundingInFen) && growthMet && earmarked && audited &&
+    fiscallySupervised
+
+theorem budgetGrowth_is_required (population fundingInFen : Nat)
+    (earmarked audited fiscallySupervised : Bool) :
+    scienceBudgetComplies population fundingInFen false earmarked audited fiscallySupervised =
+      false := by
+  simp [scienceBudgetComplies]
+
+example : scienceBudgetComplies 100 1000 true true true true = true := by decide
+example : scienceBudgetComplies 100 999 true true true true = false := by decide
+example : scienceBudgetComplies 100 1000 true true false true = false := by decide
+```
+
+</details>
+
+> 第二十一条　科协、学会及其事业单位的资产、经费和其它合法收入，任何组织和个人不得侵占、挪用和任意调拨，不得随意改变其隶属关系。
+
+[第 21 条 · 科协、学会及其事业单位财产与隶属关系的保护 · 查看 Lean 形式化](重庆市科学技术协会条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科协、学会及其事业单位财产与隶属关系的保护。分别禁止侵占、挪用、任意调拨财产或收入及随意改变隶属关系。 -/
+def protectedPropertyViolation (seized misused arbitrarilyTransferred arbitraryAffiliationChange : Bool) :
+    Bool :=
+  seized || misused || arbitrarilyTransferred || arbitraryAffiliationChange
+
+theorem protectedProperty_any_prohibited_act
+    (seized misused arbitrarilyTransferred arbitraryAffiliationChange : Bool) :
+    protectedPropertyViolation seized misused arbitrarilyTransferred arbitraryAffiliationChange =
+      true ↔
+      ((seized = true ∨ misused = true) ∨ arbitrarilyTransferred = true) ∨
+        arbitraryAffiliationChange = true := by
+  simp [protectedPropertyViolation]
+
+example : protectedPropertyViolation false false false true = true := by decide
+example : protectedPropertyViolation false false false false = false := by decide
+```
+
+</details>
+
+### [重庆市科学技术普及条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818435d58f0)
+
+索引公布日 2008-12-03。
+
+> 第九条　市、区县（自治县）人民政府应当建立健全由科学技术行政部门和其他有关部门以及社会团体参加的科普工作联席会议制度。科普工作联席会议负责审议科普工作规划和年度计划，统筹协调、研究解决科普工作中的重大问题。
+
+[第 9 条 · 联席会议的参加主体 · 查看 Lean 形式化](重庆市科学技术普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 联席会议的参加主体。科学技术行政部门、其他有关部门和社会团体参加科普工作联席会议 -/
+def jointMeetingParticipants (scienceAgency otherAgencies socialGroups : Bool) : Bool :=
+  scienceAgency && otherAgencies && socialGroups
+
+theorem jointMeetingRequiresAllParticipants (scienceAgency otherAgencies socialGroups : Bool) :
+    jointMeetingParticipants scienceAgency otherAgencies socialGroups = true ↔
+      scienceAgency = true ∧ otherAgencies = true ∧ socialGroups = true := by
+  cases scienceAgency <;> cases otherAgencies <;> cases socialGroups <;> decide
+
+example : jointMeetingParticipants true true true = true := by decide
+example : jointMeetingParticipants true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　市、区县（自治县）人民政府应当将科普经费列入同级财政预算，其年增长幅度应当高于当年同级财政经常性收入的增长幅度。
+> 市人民政府应当对贫困地区和少数民族地区的科普经费予以扶持。
+> 市、区县（自治县）人民政府有关部门应当安排一定的经费用于开展科普活动。
+
+[第 24 条 · 同级科普财政预算及年增长幅度 · 查看 Lean 形式化](重庆市科学技术普及条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同级科普财政预算及年增长幅度。科普经费列入同级财政预算，年增长幅度严格高于当年同级财政经常性收入的增长幅度 -/
+def budgetRequirement (included : Bool) (scienceGrowth revenueGrowth : Int) : Bool :=
+  included && decide (revenueGrowth < scienceGrowth)
+
+theorem equalGrowthFailsBudgetRequirement (included : Bool) (growth : Int) :
+    budgetRequirement included growth growth = false := by
+  simp [budgetRequirement]
+
+example : budgetRequirement true 4 3 = true := by decide
+example : budgetRequirement true 3 3 = false := by decide
+```
+
+</details>
+
+> 第二十五条　科普设施建设应当纳入城乡总体规划、土地利用总体规划和投资计划。
+
+[第 25 条 · 科普设施建设规划与投资计划 · 查看 Lean 形式化](重庆市科学技术普及条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普设施建设规划与投资计划。设施建设应同时纳入城乡总体规划、土地利用总体规划和投资计划 -/
+def facilityPlanning (urbanRural landUse investment : Bool) : Bool :=
+  urbanRural && landUse && investment
+
+theorem facilityPlanningNeedsInvestmentPlan (urbanRural landUse investment : Bool)
+    (h : facilityPlanning urbanRural landUse investment = true) : investment = true := by
+  cases investment <;> simp_all [facilityPlanning]
+
+example : facilityPlanning true true true = true := by decide
+example : facilityPlanning true true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　擅自拆除、挤占或者挪用财政投资建设的科普设施的，由有关主管部门责令恢复原状或者限期改正，有违法所得的，没收其违法所得；对负有直接责任的主管人员和其他直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任。
+
+[第 32 条 · 科普设施违规处置时的违法所得没收 · 查看 Lean 形式化](重庆市科学技术普及条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普设施违规处置时的违法所得没收。擅自拆除、挤占或者挪用财政投资建设的科普设施，且有违法所得的，没收违法所得 -/
+def facilityProceedsConfiscation
+    (publicFunding unauthorized removed occupied diverted proceeds : Bool) : Bool :=
+  publicFunding && unauthorized && (removed || occupied || diverted) && proceeds
+
+theorem confiscationRequiresProceedsAndConduct
+    (publicFunding unauthorized removed occupied diverted proceeds : Bool)
+    (h : facilityProceedsConfiscation publicFunding unauthorized removed occupied diverted proceeds = true) :
+    proceeds = true ∧ (removed = true ∨ occupied = true ∨ diverted = true) := by
+  simp only [facilityProceedsConfiscation, Bool.and_eq_true, Bool.or_eq_true] at h
+  exact ⟨h.2, h.1.2.elim (fun h' => h'.elim Or.inl (fun hm => Or.inr (Or.inl hm)))
+    (fun hd => Or.inr (Or.inr hd))⟩
+
+example : facilityProceedsConfiscation true true false true false true = true := by decide
+example : facilityProceedsConfiscation true true false true false false = false := by decide
+```
+
+</details>
+
+### [重庆市科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff8081818093af5c0180ca682da12299)
+
+索引公布日 2021-11-25，施行日 2022-03-01。
+
+> 第十七条　本市建立以企业为主体，高等学校、科学技术研究开发机构、科技服务机构和科学技术人员共同参与的科技成果转化体系，促进科技成果转化。
+> 对高等学校、科学技术研究开发机构、国有企业开展创新能力评价，应当把科技成果转化绩效作为核心要求。
+
+[第 17 条 · 创新能力评价中成果转化绩效的地位 · 查看 Lean 形式化](重庆市科技创新促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 创新能力评价中成果转化绩效的地位。对高等学校、科研开发机构、国有企业开展创新能力评价时，应将成果转化绩效作为核心要求。 -/
+def evaluationRule (innovationEvaluation university researchInstitution
+    stateEnterprise conversionIsCore : Prop) : Prop :=
+  innovationEvaluation → (university ∨ researchInstitution ∨ stateEnterprise) →
+    conversionIsCore
+
+theorem stateEnterpriseEvaluation (uni inst state core : Prop)
+    (h : evaluationRule True uni inst state core) (hs : state) : core :=
+  h trivial (Or.inr (Or.inr hs))
+
+example : evaluationRule True True False False True := by unfold evaluationRule; decide
+example : ¬ evaluationRule True False False True False := by unfold evaluationRule; decide
+```
+
+</details>
+
+> 第二十二条　市科学技术行政部门应当会同有关部门统筹大型科学仪器、设备的购置工作，对利用财政性资金购置的大型科学仪器、设备开展查重和联合评议；建立科技资源网络平台，完善科技资源的开放共享及其管理考核机制。
+> 利用财政性资金购置、建设科技资源的管理单位应当建立其所管理的科技资源的共享使用制度，并向社会公开共享使用制度和使用情况。
+
+[第 22 条 · 财政出资购置大型科学仪器设备的审查 · 查看 Lean 形式化](重庆市科技创新促进条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政出资购置大型科学仪器设备的审查。利用财政性资金购置大型科学仪器设备时，应查重并开展联合评议。 -/
+def purchaseReview (publicFunding largeScientificEquipment
+    checkedDuplication jointReview : Prop) : Prop :=
+  publicFunding → largeScientificEquipment → checkedDuplication ∧ jointReview
+
+theorem reviewsForPublicPurchase (duplication joint : Prop)
+    (h : purchaseReview True True duplication joint) : duplication ∧ joint :=
+  h trivial trivial
+
+example : purchaseReview True True True True := by unfold purchaseReview; decide
+example : ¬ purchaseReview True True True False := by unfold purchaseReview; decide
+```
+
+</details>
+
+> 第二十七条　企业研发活动享受下列优惠：
+> （一）企业研发费用按照国家有关规定在税前列支并加计扣除；
+> （二）用于研究开发的仪器、设备可以按照国家有关规定加速折旧；
+> （三）建有研发准备金制度且有实际研发投入的企业，可以根据其上一年度实际研发投入金额按照规定获得一定比例的财政性资金补助；
+> （四）法律法规规定的其他优惠。
+
+[第 27 条 · 研发投入财政补助 · 查看 Lean 形式化](重庆市科技创新促进条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 研发投入财政补助。就第三项财政补助而言，企业须建有研发准备金制度且实际投入研发，并依有关规定按上年度研发投入计算补助。 -/
+def researchSubsidyConditions (reserveSystem actualResearchInvestment
+    applicableRequirementsMet : Prop) : Prop :=
+  reserveSystem ∧ actualResearchInvestment ∧ applicableRequirementsMet
+
+theorem missingResearchReserve (reserve investment prescribed : Prop)
+    (h : ¬ reserve) : ¬ researchSubsidyConditions reserve investment prescribed :=
+  fun qualifies => h qualifies.1
+
+example : researchSubsidyConditions True True True := by unfold researchSubsidyConditions; decide
+example : ¬ researchSubsidyConditions True False True := by unfold researchSubsidyConditions; decide
+```
+
+</details>
+
+> 第三十三条　市科学技术行政部门以及其他有关部门应当建立科学技术研究开发机构年度评价与周期评价相结合的综合评价机制，根据科学技术研究开发机构性质、从事科研活动类型，分类建立评价指标和评价方式。
+> 综合评价结果应当作为财政性资金支持、科技计划项目承担、科技人才推荐、科技创新基地建设、绩效工资总量核定的重要依据。
+
+[第 33 条 · 科研开发机构综合评价 · 查看 Lean 形式化](重庆市科技创新促进条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科研开发机构综合评价。综合评价结合年度评价和周期评价，按机构性质和科研活动类型分类建立指标及方式。 -/
+def comprehensiveEvaluation (annual periodic classifiedIndicators classifiedMethods : Prop) : Prop :=
+  annual ∧ periodic ∧ classifiedIndicators ∧ classifiedMethods
+
+theorem annualEvaluationAlone (indicators methods : Prop) :
+    ¬ comprehensiveEvaluation True False indicators methods :=
+  fun h => h.2.1
+
+example : comprehensiveEvaluation True True True True := by unfold comprehensiveEvaluation; decide
+example : ¬ comprehensiveEvaluation True True False True := by unfold comprehensiveEvaluation; decide
+```
+
+</details>
+
+### [重庆市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081819014efb40190489e7f5c520a)
+
+索引公布日 2024-05-30，施行日 2024-05-30。
+
+> 第十二条　城市绿化应保持历史特征和自然风貌，提倡立体绿化和家庭绿化，讲究绿化艺术。城市园林绿化用地面积占城市建设用地面积的规划指标，新开发区不得低于百分之三十，旧城改造区不得低于百分之二十五。
+
+[第 12 条 · 新开发区和旧城改造区规划指标 · 查看 Lean 形式化](重庆市绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新开发区和旧城改造区规划指标。新开发区园林绿化占比至少百分之三十，旧城改造区至少百分之二十五。 -/
+def meetsGreenSpaceMinimum (newArea : Bool) (percent : Nat) : Prop :=
+  (if newArea then 30 else 25) ≤ percent
+
+theorem intermediateShareMeetsOldAreaMinimum (percent : Nat)
+    (oldMinimum : 25 ≤ percent) (belowNewMinimum : percent < 30) :
+    meetsGreenSpaceMinimum false percent ∧ ¬ meetsGreenSpaceMinimum true percent :=
+  ⟨oldMinimum, Nat.not_le_of_gt belowNewMinimum⟩
+
+example : meetsGreenSpaceMinimum true 30 := by unfold meetsGreenSpaceMinimum; decide
+example : ¬ meetsGreenSpaceMinimum false 24 := by unfold meetsGreenSpaceMinimum; decide
+```
+
+</details>
+
+> 第二十四条　任何单位和个人不得擅自占用林地、园林绿地和苗圃。确需占用的，须经有关主管机关同意，依法办理占地手续，并按规定给予补偿。因用地造成树木损毁的，应向树木所有者赔偿损失。
+> 经批准在林地内取土、采石、开挖、堆积物品等需要临时使用林地的，临时使用林地期满后一年内，用地单位或者个人应当依法恢复植被和林业生产条件。
+
+[第 24 条 · 第一款确需占用绿化用地 · 查看 Lean 形式化](重庆市绿化条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款确需占用绿化用地。确需占用时须经主管机关同意、依法办理占地手续，并按规定给予补偿。 -/
+def meetsOccupationConditions (necessary consent procedure compensation : Bool) : Bool :=
+  necessary && consent && procedure && compensation
+
+theorem missingCompensationBlocksOccupation :
+    meetsOccupationConditions true true true false = false := rfl
+
+example : meetsOccupationConditions true true true true = true := rfl
+example : meetsOccupationConditions true false true true = false := rfl
+```
+
+</details>
+
+> 第二十七条　违反本条例第二十五条的规定，擅自批准砍伐古树名木和天然原生珍贵树木的，追缴树木或其变卖所得，对擅自批准砍伐的人员处以一千元以下罚款，对擅自批准砍伐的单位处以五万元以下罚款。
+
+[第 27 条 · 擅自批准砍伐的罚款上限 · 查看 Lean 形式化](重庆市绿化条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 擅自批准砍伐的罚款上限。对适用本条的擅自批准行为，人员罚款上限为一千元，单位为五万元。 -/
+def withinFineCap (organization : Bool) (amount : Nat) : Prop :=
+  amount ≤ (if organization then 50000 else 1000)
+
+theorem unitMaximumExceedsIndividualMaximum :
+    withinFineCap true 50000 ∧ ¬ withinFineCap false 50000 := by
+  unfold withinFineCap
+  decide
+
+example : withinFineCap false 1000 := by unfold withinFineCap; decide
+example : ¬ withinFineCap true 50001 := by unfold withinFineCap; decide
+```
+
+</details>
+
+### [重庆市高等级公路管线工程建设管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612878272635ff)
+
+索引公布日 2010-07-30。
+
+> 第五条　市和区县（自治县）人民政府制定国民经济和社会发展计划，应当根据城市规划，合理安排有关管线工程和高等级公路的同步建设。
+> 因使用单位的原因不能与高等级公路同步建设的管线工程，可由高等级公路建设单位与有关使用单位签订委托建设协议后筹资预建，予以有偿出租或者转让。
+> 在已经预建有管线通道的同一走向上，规划管理部门不得审批同步管线工程项目。
+
+[第 5 条 · 管线预建和同走向审批限制 · 查看 Lean 形式化](重庆市高等级公路管线工程建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管线预建和同走向审批限制。因使用单位原因不能同步建设的，可以在签订委托建设协议后筹资预建；同一走向已有预建通道的，不得审批同步项目。 -/
+def article5CanPrebuild (userCausedDelay agreementSigned : Bool) : Bool :=
+  userCausedDelay && agreementSigned
+
+def article5ApprovalBarred (synchronous existingPrebuiltChannel sameAlignment : Bool) : Bool :=
+  synchronous && existingPrebuiltChannel && sameAlignment
+
+theorem prebuiltSameAlignmentBarsSynchronousApproval :
+    article5ApprovalBarred true true true = true := by decide
+
+example : article5ApprovalBarred true true false = false := by decide
+example : article5CanPrebuild true true = true := by decide
+example : article5CanPrebuild true false = false := by decide
+```
+
+</details>
+
+> 第八条　与高等级公路同步建设的管线工程，其土建工程项目，由管线建设单位委托高等级公路建设单位统一设计；也可由管线建设单位自行设计，但应当与高等级公路工程设计协调一致，有关的技术设计资料，由高速公路建设单位审核确认。
+> 各种管线土建工程作为高等级公路工程的组成部分，应当纳入高等级公路工程统一组织招标、施工监理。
+
+[第 8 条 · 同步建设管线土建工程 · 查看 Lean 形式化](重庆市高等级公路管线工程建设管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同步建设管线土建工程。管线土建工程可以委托统一设计或者在满足协调和审核要求时自行设计，两种方式均须纳入统一招标及施工监理。 -/
+def article8MeetsRequirements
+    (delegatedDesign coordinated reviewed unifiedTender unifiedSupervision : Bool) : Bool :=
+  (delegatedDesign || (coordinated && reviewed)) && unifiedTender && unifiedSupervision
+
+theorem selfDesignWithoutReviewFails (coordinated : Bool) :
+    article8MeetsRequirements false coordinated false true true = false := by
+  simp [article8MeetsRequirements]
+
+example : article8MeetsRequirements false true true true true = true := by decide
+example : article8MeetsRequirements true false false true false = false := by decide
+```
+
+</details>
+
+> 第十条　对未报管线建设计划不能安排与高等级公路同步建设的管线工程，不得在高等级公路用地范围内建设。
+
+[第 10 条 · 未报建设计划的非同步管线 · 查看 Lean 形式化](重庆市高等级公路管线工程建设管理条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未报建设计划的非同步管线。因未报管线建设计划而无法安排同步建设的工程，不得在高等级公路用地范围内建设。 -/
+def article10ConstructionBarred
+    (unscheduledDueToUnreportedPlan withinHighwayLand : Bool) : Bool :=
+  unscheduledDueToUnreportedPlan && withinHighwayLand
+
+theorem barDependsOnHighwayLand (withinHighwayLand : Bool) :
+    article10ConstructionBarred true withinHighwayLand = withinHighwayLand := rfl
+
+example : article10ConstructionBarred true true = true := by decide
+example : article10ConstructionBarred true false = false := by decide
+example : article10ConstructionBarred false true = false := by decide
+```
+
+</details>
+
+> 第十二条　在已竣工的高等级公路两侧规划控制红线范围内建设地下管线工程的，按以下规定办理：
+> （一）涉及公路用地范围内的，向市公路主管部门申报，并报经市人民政府批准；
+> （二）不涉及公路用地范围内的，由市规划管理部门征得市公路主管部门同意后批准；
+> 只需横跨高速公路用地范围的，经市公路主管部门同意后，由市规划管理部门批准。
+
+[第 12 条 · 竣工公路规划红线内地下管线审批 · 查看 Lean 形式化](重庆市高等级公路管线工程建设管理条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工公路规划红线内地下管线审批。涉及公路用地的通常走市公路主管部门申报及市政府批准路径，不涉及用地或仅横跨高速公路用地的走市公路主管部门同意及市规划管理部门批准路径。 -/
+def article12ApprovalComplete
+    (highwayLand mereExpresswayCrossing highwayFiling governmentApproval
+      highwayConsent planningApproval : Bool) : Bool :=
+  if mereExpresswayCrossing || !highwayLand then highwayConsent && planningApproval
+  else highwayFiling && governmentApproval
+
+theorem mereCrossingUsesPlanningApproval (highwayFiling governmentApproval : Bool) :
+    article12ApprovalComplete true true highwayFiling governmentApproval true true = true := rfl
+
+example : article12ApprovalComplete true false true true false false = true := by decide
+example : article12ApprovalComplete true false false false true true = false := by decide
+example : article12ApprovalComplete false false false false true true = true := by decide
+```
+
+</details>
+
+> 第十四条　对涉及已竣工高等级公路用地范围内的管线工程，管线建设单位必须于工程施工前向市公路主管部门办理以下手续：
+> （一）就开挖工程与复原工程所需的时间及其他有关事项与公路路政管理机构达成书面协议，并缴纳路产损失赔偿费；
+> （二）持路政管理机构出具的路产损失赔偿费证明。向市公路主管部门申请核发公路开挖许可证；
+> （三）在管线工程放线后，由市公路主管部门会同市规划管理部门共同验线后才能施工。
+
+[第 14 条 · 竣工高等级公路用地内管线开工手续 · 查看 Lean 形式化](重庆市高等级公路管线工程建设管理条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工高等级公路用地内管线开工手续。涉及已竣工高等级公路用地的工程须有书面协议，缴纳路产损失赔偿费，持缴费证明申请开挖许可证，并在放线后经两个市级部门共同验线后方可施工。 -/
+def article14PreconstructionRequirements
+    (writtenAgreement compensationPaid permitAppliedWithProof jointCheckAfterSettingOut : Bool) :
+    Bool :=
+  writtenAgreement && compensationPaid && permitAppliedWithProof && jointCheckAfterSettingOut
+
+theorem jointLineCheckRequiredBeforeConstruction :
+    article14PreconstructionRequirements true true true false = false := by decide
+
+example : article14PreconstructionRequirements true true true true = true := by decide
+example : article14PreconstructionRequirements true false true true = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [重庆市养犬管理条例](原文/重庆市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad51e5e5d57) | 49 | [第 11 条 · 日数余量](条文补录001.lean#L1432) · [第 15 条 · 日数余量](条文补录001.lean#L1447) · [16](重庆市养犬管理条例.lean#L14) · [第 17 条 · 日数余量](条文补录001.lean#L1462) · [第 19 条 · 工作日数余量](条文补录001.lean#L1477) · [第 21 条 · 日数余量](条文补录001.lean#L1492) · [第 22 条 · 日数余量](条文补录001.lean#L1505) · [第 23 条 · 日数余量](条文补录001.lean#L1522) · [26](重庆市养犬管理条例.lean#L35) · [第 34 条 · 日数余量](条文补录001.lean#L1536) · [第 38 条 · 罚款区间](条文补录001.lean#L1551) · [第 40 条 · 罚款区间](条文补录001.lean#L1564) · [第 41 条 · 罚款区间](条文补录001.lean#L1578) · [第 42 条 · 罚款区间](条文补录001.lean#L1591) · [第 43 条 · 罚款区间](条文补录001.lean#L1608) · [第 46 条 · 任一情形](条文补录001.lean#L1624) |
-| [中国（重庆）自由贸易试验区条例](原文/中国（重庆）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dd257baec4887) | 56 | [第 56 条 · 施行日](条文补录001.lean#L14) |
-| [重庆市专利促进与保护条例](原文/重庆市专利促进与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189d986877e5f66) | 43 | [第 23 条 · 工作日数余量](条文补录001.lean#L27) · [第 39 条 · 罚款区间](数值规则.lean#L11) · [第 43 条 · 施行日](条文补录001.lean#L42) |
-| [重庆市中医药条例](原文/重庆市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de0f8c1612a29) | 62 | [第 19 条 · 期限余量](数值规则.lean#L24) · [第 57 条 · 罚款区间](条文补录001.lean#L55) |
-| [重庆市中小企业促进条例](原文/重庆市中小企业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee4cc9e822fb3) | 59 | [第 20 条 · 期限余量](数值规则.lean#L38) · [第 54 条 · 工作日数余量](条文补录001.lean#L68) · [第 59 条 · 施行日](条文补录001.lean#L82) |
-| [重庆市义务教育条例](原文/重庆市义务教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281514db55c1) | 66 | [第 64 条 · 罚款区间](数值规则.lean#L53) |
-| [重庆市产品质量条例](原文/重庆市产品质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fcdd813dd8) | 53 | [第 16 条 · 禁止行为](条文补录001.lean#L95) · [第 31 条 · 期限余量](数值规则.lean#L66) · [第 45 条 · 罚款区间](条文补录001.lean#L115) · [第 46 条 · 罚款区间](条文补录001.lean#L128) · [第 47 条 · 罚款区间](条文补录001.lean#L141) · [第 49 条 · 罚款区间](条文补录001.lean#L154) · [第 50 条 · 罚款区间](条文补录001.lean#L167) · [第 51 条 · 罚款区间](条文补录001.lean#L180) |
-| [重庆市人力资源市场条例](原文/重庆市人力资源市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173d6459a5d2e8c) | 50 | [第 23 条 · 全部条件](条文补录001.lean#L194) · [第 24 条 · 日数余量](条文补录001.lean#L212) · [第 25 条 · 日数余量](条文补录001.lean#L225) · [第 29 条 · 禁止行为](条文补录001.lean#L246) · [第 39 条 · 期限余量](数值规则.lean#L82) · [第 40 条 · 工作日数余量](条文补录001.lean#L266) · [第 42 条 · 罚款区间](条文补录001.lean#L279) · [第 43 条 · 罚款区间](条文补录001.lean#L292) · [第 45 条 · 罚款区间](条文补录001.lean#L305) · [第 46 条 · 罚款区间](条文补录001.lean#L319) · [第 48 条 · 任一情形](条文补录001.lean#L332) |
-| [重庆市人口与计划生育条例](原文/重庆市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de10e7acd2b0a) | 44 | [第 25 条 · 日数余量](条文补录001.lean#L351) · [第 38 条 · 罚款区间](条文补录001.lean#L367) · [第 39 条 · 罚款区间](数值规则.lean#L95) |
-| [重庆市人民代表大会代表建议批评和意见工作条例](原文/重庆市人民代表大会代表建议批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612820c870626c) | 40 | [第 13 条 · 工作日数余量](条文补录001.lean#L383) · [第 16 条 · 工作日数余量](条文补录001.lean#L398) · [第 18 条 · 期限余量](数值规则.lean#L110) · [第 20 条 · 工作日数余量](条文补录001.lean#L411) · [第 27 条 · 工作日数余量](条文补录001.lean#L425) · [第 28 条 · 工作日数余量](条文补录001.lean#L439) · [第 38 条 · 任一情形](条文补录001.lean#L453) |
-| [重庆市人民代表大会代表议案工作条例](原文/重庆市人民代表大会代表议案工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181800c690181805ee30c0720) | 33 | [第 20 条 · 期限余量](数值规则.lean#L123) · [第 21 条 · 工作日数余量](条文补录001.lean#L472) |
+| [重庆市专业技术人员继续教育条例](原文/重庆市专业技术人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199cd25238152ea) | 20 | [6](重庆市专业技术人员继续教育条例.lean#L11) · [10](重庆市专业技术人员继续教育条例.lean#L26) · [12](重庆市专业技术人员继续教育条例.lean#L42) · [16](重庆市专业技术人员继续教育条例.lean#L54) |
+| [重庆市乡村振兴促进条例](原文/重庆市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b01827c235399073b) | 70 | [17](重庆市乡村振兴促进条例.lean#L11) · [62](重庆市乡村振兴促进条例.lean#L28) · [63](重庆市乡村振兴促进条例.lean#L49) |
+| [重庆市乡镇人民代表大会工作条例](原文/重庆市乡镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853eab11379) | 52 | [8](重庆市乡镇人民代表大会工作条例.lean#L11) · [22](重庆市乡镇人民代表大会工作条例.lean#L32) · [24](重庆市乡镇人民代表大会工作条例.lean#L57) · [34](重庆市乡镇人民代表大会工作条例.lean#L82) |
+| [重庆市人民代表大会常务委员会讨论决定重大事项的规定](原文/重庆市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf701669a1f56f90670) | 17 | [8](重庆市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11) · [9](重庆市人民代表大会常务委员会讨论决定重大事项的规定.lean#L31) · [11](重庆市人民代表大会常务委员会讨论决定重大事项的规定.lean#L48) |
+| [重庆市人民代表大会常务委员会议事规则](原文/重庆市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d852018797641cb5152f) | 49 | [12](重庆市人民代表大会常务委员会议事规则.lean#L11) · [22](重庆市人民代表大会常务委员会议事规则.lean#L31) · [31](重庆市人民代表大会常务委员会议事规则.lean#L53) · [43](重庆市人民代表大会常务委员会议事规则.lean#L70) |
+| [重庆市促进科技成果转化条例](原文/重庆市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280858f74a4d) | 25 | [11](重庆市促进科技成果转化条例.lean#L11) · [12](重庆市促进科技成果转化条例.lean#L27) · [13](重庆市促进科技成果转化条例.lean#L47) · [15](重庆市促进科技成果转化条例.lean#L65) |
+| [重庆市养犬管理条例](原文/重庆市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad51e5e5d57) | 49 | [第 11 条 · 日数余量](条文补录001.lean#L1432) · [第 15 条 · 日数余量](条文补录001.lean#L1447) · [16](重庆市养犬管理条例.lean#L14) · [第 17 条 · 日数余量](条文补录001.lean#L1462) · [第 19 条 · 工作日数余量](条文补录001.lean#L1477) · [第 21 条 · 日数余量](条文补录001.lean#L1492) · [第 22 条 · 日数余量](条文补录001.lean#L1505) · [第 23 条 · 日数余量](条文补录001.lean#L1522) · [26](重庆市养犬管理条例.lean#L35) · [第 33 条 · 义务](行为规范001.lean#L616) · [第 34 条 · 日数余量](条文补录001.lean#L1536) · [第 38 条 · 罚款区间](条文补录001.lean#L1551) · [第 40 条 · 罚款区间](条文补录001.lean#L1564) · [第 41 条 · 罚款区间](条文补录001.lean#L1578) · [第 42 条 · 罚款区间](条文补录001.lean#L1591) · [第 43 条 · 罚款区间](条文补录001.lean#L1608) · [第 46 条 · 任一情形](条文补录001.lean#L1624) |
+| [重庆市农村初级卫生保健条例](原文/重庆市农村初级卫生保健条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128184a6558f9) | 27 | [4](重庆市农村初级卫生保健条例.lean#L11) · [9](重庆市农村初级卫生保健条例.lean#L28) · [24](重庆市农村初级卫生保健条例.lean#L46) |
+| [重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例](原文/重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fc846d3d82) | 12 | [4](重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.lean#L11) · [6](重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.lean#L27) · [7](重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.lean#L46) |
+| [重庆市台湾同胞投资促进条例](原文/重庆市台湾同胞投资促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193ba2703867f11) | 31 | [18](重庆市台湾同胞投资促进条例.lean#L11) · [22](重庆市台湾同胞投资促进条例.lean#L32) · [23](重庆市台湾同胞投资促进条例.lean#L48) · [30](重庆市台湾同胞投资促进条例.lean#L64) |
+| [重庆市各级人民代表大会常务委员会人事任免工作条例](原文/重庆市各级人民代表大会常务委员会人事任免工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181ad5a94a56962) | 37 | [14](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L11) · [16](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L30) · [17](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L46) · [22](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L66) · [30](重庆市各级人民代表大会常务委员会人事任免工作条例.lean#L82) |
+| [重庆市国家教育考试条例](原文/重庆市国家教育考试条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199cd2018da5022) | 43 | [7](重庆市国家教育考试条例.lean#L11) · [12](重庆市国家教育考试条例.lean#L28) · [22](重庆市国家教育考试条例.lean#L45) · [29](重庆市国家教育考试条例.lean#L65) · [30](重庆市国家教育考试条例.lean#L82) |
+| [重庆市国防教育条例](原文/重庆市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128091c424b06) | 37 | [10](重庆市国防教育条例.lean#L11) · [15](重庆市国防教育条例.lean#L30) · [20](重庆市国防教育条例.lean#L46) · [26](重庆市国防教育条例.lean#L63) |
+| [重庆市实施《中华人民共和国农业技术推广法》办法](原文/重庆市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbdae5fb2bab) | 40 | [15](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L11) · [17](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L37) · [20](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L57) · [21](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L78) · [34](重庆市实施《中华人民共和国农业技术推广法》办法.lean#L99) |
+| [重庆市实施《中华人民共和国国家通用语言文字法》办法](原文/重庆市实施《中华人民共和国国家通用语言文字法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b23b2005a) | 16 | [5](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L11) · [8](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L29) · [10](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L47) · [14](重庆市实施《中华人民共和国国家通用语言文字法》办法.lean#L85) |
+| [重庆市实施《中华人民共和国教师法》办法](原文/重庆市实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612819dea05ac9) | 24 | [7](重庆市实施《中华人民共和国教师法》办法.lean#L11) · [8](重庆市实施《中华人民共和国教师法》办法.lean#L34) · [12](重庆市实施《中华人民共和国教师法》办法.lean#L59) · [17](重庆市实施《中华人民共和国教师法》办法.lean#L77) · [20](重庆市实施《中华人民共和国教师法》办法.lean#L102) |
+| [重庆市实施《中华人民共和国职业教育法》办法](原文/重庆市实施《中华人民共和国职业教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b072096c64140) | 33 | [7](重庆市实施《中华人民共和国职业教育法》办法.lean#L11) · [11](重庆市实施《中华人民共和国职业教育法》办法.lean#L27) · [23](重庆市实施《中华人民共和国职业教育法》办法.lean#L47) · [29](重庆市实施《中华人民共和国职业教育法》办法.lean#L68) |
+| [重庆市实施《长江三峡工程建设移民条例》办法](原文/重庆市实施《长江三峡工程建设移民条例》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862b44821be) | 71 | [12](重庆市实施《长江三峡工程建设移民条例》办法.lean#L11) · [13](重庆市实施《长江三峡工程建设移民条例》办法.lean#L26) · [21](重庆市实施《长江三峡工程建设移民条例》办法.lean#L41) · [24](重庆市实施《长江三峡工程建设移民条例》办法.lean#L57) · [64](重庆市实施《长江三峡工程建设移民条例》办法.lean#L74) |
+| [重庆市家庭教育促进条例](原文/重庆市家庭教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9235339d2) | 44 | [13](重庆市家庭教育促进条例.lean#L11) · [22](重庆市家庭教育促进条例.lean#L32) · [23](重庆市家庭教育促进条例.lean#L52) · [36](重庆市家庭教育促进条例.lean#L71) |
+| [重庆市工会条例](原文/重庆市工会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876d2a934be) | 49 | [7](重庆市工会条例.lean#L11) · [13](重庆市工会条例.lean#L27) · [14](重庆市工会条例.lean#L44) · [16](重庆市工会条例.lean#L65) · [45](重庆市工会条例.lean#L83) |
+| [重庆市平安建设条例](原文/重庆市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b210c186f5f69) | 54 | [7](重庆市平安建设条例.lean#L11) · [9](重庆市平安建设条例.lean#L30) · [47](重庆市平安建设条例.lean#L47) · [49](重庆市平安建设条例.lean#L65) |
+| [重庆市慈善条例](原文/重庆市慈善条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d32018281baf9452d84) | 33 | [10](重庆市慈善条例.lean#L11) · [14](重庆市慈善条例.lean#L24) · [16](重庆市慈善条例.lean#L44) · [19](重庆市慈善条例.lean#L58) · [25](重庆市慈善条例.lean#L71) |
+| [重庆市文明行为促进条例](原文/重庆市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b428b6202725) | 61 | [26](重庆市文明行为促进条例.lean#L11) · [36](重庆市文明行为促进条例.lean#L28) · [56](重庆市文明行为促进条例.lean#L47) · [57](重庆市文明行为促进条例.lean#L66) |
+| [重庆市林地保护管理条例](原文/重庆市林地保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05acd887412ae) | 29 | [12](重庆市林地保护管理条例.lean#L11) · [13](重庆市林地保护管理条例.lean#L27) · [16](重庆市林地保护管理条例.lean#L52) · [24](重庆市林地保护管理条例.lean#L72) |
+| [重庆市标准化条例](原文/重庆市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de117b05b2b21) | 44 | [11](重庆市标准化条例.lean#L11) · [13](重庆市标准化条例.lean#L28) · [24](重庆市标准化条例.lean#L45) · [26](重庆市标准化条例.lean#L69) |
+| [重庆市档案条例](原文/重庆市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197435eace90ee9) | 50 | [16](重庆市档案条例.lean#L11) · [20](重庆市档案条例.lean#L33) · [23](重庆市档案条例.lean#L51) · [25](重庆市档案条例.lean#L71) |
+| [重庆市科学技术协会条例](原文/重庆市科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b22c729a5) | 24 | [5](重庆市科学技术协会条例.lean#L11) · [14](重庆市科学技术协会条例.lean#L32) · [21](重庆市科学技术协会条例.lean#L53) |
+| [重庆市科学技术普及条例](原文/重庆市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818435d58f0) | 33 | [9](重庆市科学技术普及条例.lean#L11) · [24](重庆市科学技术普及条例.lean#L27) · [25](重庆市科学技术普及条例.lean#L44) · [32](重庆市科学技术普及条例.lean#L59) |
+| [重庆市科技创新促进条例](原文/重庆市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818093af5c0180ca682da12299) | 71 | [17](重庆市科技创新促进条例.lean#L11) · [22](重庆市科技创新促进条例.lean#L29) · [27](重庆市科技创新促进条例.lean#L46) · [33](重庆市科技创新促进条例.lean#L66) |
+| [重庆市绿化条例](原文/重庆市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb40190489e7f5c520a) | 33 | [12](重庆市绿化条例.lean#L11) · [24](重庆市绿化条例.lean#L27) · [27](重庆市绿化条例.lean#L42) |
+| [重庆市高等级公路管线工程建设管理条例](原文/重庆市高等级公路管线工程建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612878272635ff) | 21 | [5](重庆市高等级公路管线工程建设管理条例.lean#L11) · [8](重庆市高等级公路管线工程建设管理条例.lean#L31) · [10](重庆市高等级公路管线工程建设管理条例.lean#L48) · [12](重庆市高等级公路管线工程建设管理条例.lean#L64) · [14](重庆市高等级公路管线工程建设管理条例.lean#L85) |
+| [中国（重庆）自由贸易试验区条例](原文/中国（重庆）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dd257baec4887) | 56 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 56 条 · 施行日](条文补录001.lean#L14) |
+| [重庆市专利促进与保护条例](原文/重庆市专利促进与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189d986877e5f66) | 43 | [第 7 条 · 义务](行为规范001.lean#L19) · [第 12 条 · 义务](行为规范001.lean#L23) · [第 19 条 · 禁止](行为规范001.lean#L27) · [第 20 条 · 义务](行为规范001.lean#L31) · [第 23 条 · 工作日数余量](条文补录001.lean#L27) · [第 31 条 · 义务](行为规范001.lean#L35) · [第 33 条 · 义务](行为规范001.lean#L39) · [第 35 条 · 义务](行为规范001.lean#L43) · [第 37 条 · 义务](行为规范001.lean#L47) · [第 39 条 · 罚款区间](数值规则.lean#L11) · [第 43 条 · 施行日](条文补录001.lean#L42) |
+| [重庆市中医药条例](原文/重庆市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de0f8c1612a29) | 62 | [第 6 条 · 义务](行为规范001.lean#L54) · [第 17 条 · 义务](行为规范001.lean#L58) · [第 18 条 · 义务](行为规范001.lean#L62) · [第 19 条 · 期限余量](数值规则.lean#L24) · [第 26 条 · 义务](行为规范001.lean#L66) · [第 31 条 · 义务](行为规范001.lean#L70) · [第 40 条 · 义务](行为规范001.lean#L74) · [第 45 条 · 义务](行为规范001.lean#L78) · [第 52 条 · 义务](行为规范001.lean#L82) · [第 53 条 · 义务](行为规范001.lean#L86) · [第 57 条 · 罚款区间](条文补录001.lean#L55) |
+| [重庆市中小企业促进条例](原文/重庆市中小企业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee4cc9e822fb3) | 59 | [第 9 条 · 义务](行为规范001.lean#L93) · [第 14 条 · 义务](行为规范001.lean#L97) · [第 16 条 · 义务](行为规范001.lean#L101) · [第 20 条 · 期限余量](数值规则.lean#L38) · [第 32 条 · 义务](行为规范001.lean#L105) · [第 35 条 · 义务](行为规范001.lean#L109) · [第 36 条 · 义务](行为规范001.lean#L113) · [第 47 条 · 义务](行为规范001.lean#L117) · [第 48 条 · 义务](行为规范001.lean#L121) · [第 54 条 · 工作日数余量](条文补录001.lean#L68) · [第 57 条 · 义务](行为规范001.lean#L125) · [第 59 条 · 施行日](条文补录001.lean#L82) |
+| [重庆市义务教育条例](原文/重庆市义务教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281514db55c1) | 66 | [第 5 条 · 义务](行为规范001.lean#L132) · [第 15 条 · 禁止](行为规范001.lean#L136) · [第 22 条 · 义务](行为规范001.lean#L140) · [第 25 条 · 义务](行为规范001.lean#L144) · [第 27 条 · 义务](行为规范001.lean#L148) · [第 36 条 · 义务](行为规范001.lean#L152) · [第 39 条 · 义务](行为规范001.lean#L156) · [第 41 条 · 义务](行为规范001.lean#L160) · [第 43 条 · 义务](行为规范001.lean#L164) · [第 44 条 · 义务](行为规范001.lean#L168) · [第 45 条 · 义务](行为规范001.lean#L172) · [第 46 条 · 义务](行为规范001.lean#L176) · [第 47 条 · 义务](行为规范001.lean#L180) · [第 48 条 · 义务](行为规范001.lean#L184) · [第 54 条 · 义务](行为规范001.lean#L188) · [第 58 条 · 义务](行为规范001.lean#L192) · [第 64 条 · 罚款区间](数值规则.lean#L53) |
+| [重庆市产品质量条例](原文/重庆市产品质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fcdd813dd8) | 53 | [第 6 条 · 义务](行为规范001.lean#L199) · [第 16 条 · 禁止行为](条文补录001.lean#L95) · [第 20 条 · 义务](行为规范001.lean#L203) · [第 21 条 · 义务](行为规范001.lean#L207) · [第 29 条 · 义务](行为规范001.lean#L211) · [第 31 条 · 期限余量](数值规则.lean#L66) · [第 34 条 · 义务](行为规范001.lean#L215) · [第 45 条 · 罚款区间](条文补录001.lean#L115) · [第 46 条 · 罚款区间](条文补录001.lean#L128) · [第 47 条 · 罚款区间](条文补录001.lean#L141) · [第 49 条 · 罚款区间](条文补录001.lean#L154) · [第 50 条 · 罚款区间](条文补录001.lean#L167) · [第 51 条 · 罚款区间](条文补录001.lean#L180) |
+| [重庆市人力资源市场条例](原文/重庆市人力资源市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420173d6459a5d2e8c) | 50 | [第 7 条 · 义务](行为规范001.lean#L222) · [第 8 条 · 义务](行为规范001.lean#L226) · [第 20 条 · 义务](行为规范001.lean#L230) · [第 23 条 · 全部条件](条文补录001.lean#L194) · [第 24 条 · 日数余量](条文补录001.lean#L212) · [第 25 条 · 日数余量](条文补录001.lean#L225) · [第 26 条 · 义务](行为规范001.lean#L234) · [第 29 条 · 禁止行为](条文补录001.lean#L246) · [第 39 条 · 期限余量](数值规则.lean#L82) · [第 40 条 · 工作日数余量](条文补录001.lean#L266) · [第 42 条 · 罚款区间](条文补录001.lean#L279) · [第 43 条 · 罚款区间](条文补录001.lean#L292) · [第 45 条 · 罚款区间](条文补录001.lean#L305) · [第 46 条 · 罚款区间](条文补录001.lean#L319) · [第 48 条 · 任一情形](条文补录001.lean#L332) |
+| [重庆市人口与计划生育条例](原文/重庆市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de10e7acd2b0a) | 44 | [第 6 条 · 义务](行为规范001.lean#L241) · [第 22 条 · 义务](行为规范001.lean#L245) · [第 25 条 · 日数余量](条文补录001.lean#L351) · [第 33 条 · 义务](行为规范001.lean#L249) · [第 38 条 · 罚款区间](条文补录001.lean#L367) · [第 39 条 · 罚款区间](数值规则.lean#L95) |
+| [重庆市人民代表大会代表建议批评和意见工作条例](原文/重庆市人民代表大会代表建议批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612820c870626c) | 40 | [第 5 条 · 义务](行为规范001.lean#L256) · [第 13 条 · 工作日数余量](条文补录001.lean#L383) · [第 16 条 · 工作日数余量](条文补录001.lean#L398) · [第 18 条 · 期限余量](数值规则.lean#L110) · [第 19 条 · 义务](行为规范001.lean#L260) · [第 20 条 · 工作日数余量](条文补录001.lean#L411) · [第 26 条 · 义务](行为规范001.lean#L264) · [第 27 条 · 工作日数余量](条文补录001.lean#L425) · [第 28 条 · 工作日数余量](条文补录001.lean#L439) · [第 30 条 · 义务](行为规范001.lean#L268) · [第 38 条 · 任一情形](条文补录001.lean#L453) |
+| [重庆市人民代表大会代表议案工作条例](原文/重庆市人民代表大会代表议案工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181800c690181805ee30c0720) | 33 | [第 13 条 · 义务](行为规范001.lean#L275) · [第 20 条 · 期限余量](数值规则.lean#L123) · [第 21 条 · 工作日数余量](条文补录001.lean#L472) |
 | [重庆市人民代表大会常务委员会关于市人民政府规章设定罚款限额的规定](原文/重庆市人民代表大会常务委员会关于市人民政府规章设定罚款限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdb4fd3ec0) | 7 | [第 7 条 · 施行日](条文补录001.lean#L486) |
-| [重庆市人民代表大会议事规则](原文/重庆市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd986250180504d17aa36c5) | 79 | [第 37 条 · 期限余量](数值规则.lean#L136) |
-| [重庆市人民调解条例](原文/重庆市人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280115c24284) | 34 | [第 29 条 · 期限余量](数值规则.lean#L150) · [第 34 条 · 施行日](条文补录001.lean#L499) |
-| [重庆市人民防空条例](原文/重庆市人民防空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286962b12800) | 47 | [第 27 条 · 禁止行为](条文补录001.lean#L512) · [第 42 条 · 罚款区间](条文补录001.lean#L531) · [第 43 条 · 罚款区间](数值规则.lean#L163) |
-| [重庆市优化营商环境条例](原文/重庆市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178ca1542267f8d) | 80 | [第 18 条 · 期限余量](数值规则.lean#L182) · [第 75 条 · 日数余量](条文补录001.lean#L554) · [第 80 条 · 施行日](条文补录001.lean#L569) |
-| [重庆市供用电条例](原文/重庆市供用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f42bba343e) | 61 | [第 29 条 · 期限余量](数值规则.lean#L197) · [第 32 条 · 工作日数余量](条文补录001.lean#L582) · [第 39 条 · 工作日数余量](条文补录001.lean#L596) · [第 47 条 · 任一情形](条文补录001.lean#L610) · [第 51 条 · 罚款区间](条文补录001.lean#L629) · [第 53 条 · 罚款区间](条文补录001.lean#L643) · [第 57 条 · 罚款区间](条文补录001.lean#L656) · [第 61 条 · 施行日](条文补录001.lean#L669) |
-| [重庆市供销合作社条例](原文/重庆市供销合作社条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019399a4f2d92736) | 18 | [第 18 条 · 施行日](条文补录001.lean#L682) |
-| [重庆市促进开放条例](原文/重庆市促进开放条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128063ca947ee) | 49 | [第 49 条 · 施行日](条文补录001.lean#L695) |
-| [重庆市信访条例](原文/重庆市信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172ca6ee70f0a57) | 63 | [第 31 条 · 日数余量](条文补录001.lean#L708) · [第 32 条 · 期限余量](数值规则.lean#L211) · [第 34 条 · 日数余量](条文补录001.lean#L726) · [第 35 条 · 日数余量](条文补录001.lean#L741) · [第 40 条 · 任一情形](条文补录001.lean#L759) · [第 41 条 · 任一情形](条文补录001.lean#L776) · [第 50 条 · 日数余量](条文补录001.lean#L793) · [第 54 条 · 禁止行为](条文补录001.lean#L815) |
-| [重庆市停车管理条例](原文/重庆市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019647f8d0e71540) | 56 | [第 21 条 · 日数余量](条文补录001.lean#L836) · [第 31 条 · 日数余量](条文补录001.lean#L853) · [第 32 条 · 工作日数余量](条文补录001.lean#L872) · [第 46 条 · 罚款区间](条文补录001.lean#L885) · [第 47 条 · 罚款区间](条文补录001.lean#L904) · [第 48 条 · 罚款区间](条文补录001.lean#L922) · [第 49 条 · 罚款区间](数值规则.lean#L224) · [第 50 条 · 罚款区间](条文补录001.lean#L935) · [第 52 条 · 罚款区间](条文补录001.lean#L951) · [第 56 条 · 施行日](条文补录001.lean#L964) |
-| [重庆市全民健身条例](原文/重庆市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c990bc963472) | 43 | [第 41 条 · 罚款区间](数值规则.lean#L237) |
+| [重庆市人民代表大会议事规则](原文/重庆市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd986250180504d17aa36c5) | 79 | [第 7 条 · 义务](行为规范001.lean#L282) · [第 37 条 · 期限余量](数值规则.lean#L136) · [第 66 条 · 义务](行为规范001.lean#L286) |
+| [重庆市人民调解条例](原文/重庆市人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280115c24284) | 34 | [第 13 条 · 义务](行为规范001.lean#L293) · [第 29 条 · 期限余量](数值规则.lean#L150) · [第 34 条 · 施行日](条文补录001.lean#L499) |
+| [重庆市人民防空条例](原文/重庆市人民防空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286962b12800) | 47 | [第 3 条 · 义务](行为规范001.lean#L300) · [第 27 条 · 禁止行为](条文补录001.lean#L512) · [第 35 条 · 义务](行为规范001.lean#L304) · [第 36 条 · 义务](行为规范001.lean#L308) · [第 42 条 · 罚款区间](条文补录001.lean#L531) · [第 43 条 · 罚款区间](数值规则.lean#L163) |
+| [重庆市优化营商环境条例](原文/重庆市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178ca1542267f8d) | 80 | [第 18 条 · 期限余量](数值规则.lean#L182) · [第 23 条 · 义务](行为规范001.lean#L315) · [第 27 条 · 义务](行为规范001.lean#L319) · [第 40 条 · 义务](行为规范001.lean#L323) · [第 50 条 · 义务](行为规范001.lean#L327) · [第 54 条 · 义务](行为规范001.lean#L331) · [第 61 条 · 义务](行为规范001.lean#L335) · [第 64 条 · 义务](行为规范001.lean#L339) · [第 71 条 · 义务](行为规范001.lean#L343) · [第 75 条 · 日数余量](条文补录001.lean#L554) · [第 80 条 · 施行日](条文补录001.lean#L569) |
+| [重庆市供用电条例](原文/重庆市供用电条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f42bba343e) | 61 | [第 8 条 · 义务](行为规范001.lean#L350) · [第 9 条 · 禁止](行为规范001.lean#L354) · [第 11 条 · 义务](行为规范001.lean#L358) · [第 22 条 · 禁止](行为规范001.lean#L362) · [第 28 条 · 义务](行为规范001.lean#L366) · [第 29 条 · 期限余量](数值规则.lean#L197) · [第 32 条 · 工作日数余量](条文补录001.lean#L582) · [第 33 条 · 义务](行为规范001.lean#L370) · [第 36 条 · 义务](行为规范001.lean#L374) · [第 38 条 · 禁止](行为规范001.lean#L378) · [第 39 条 · 工作日数余量](条文补录001.lean#L596) · [第 44 条 · 义务](行为规范001.lean#L382) · [第 46 条 · 义务](行为规范001.lean#L386) · [第 47 条 · 任一情形](条文补录001.lean#L610) · [第 51 条 · 罚款区间](条文补录001.lean#L629) · [第 53 条 · 罚款区间](条文补录001.lean#L643) · [第 57 条 · 罚款区间](条文补录001.lean#L656) · [第 61 条 · 施行日](条文补录001.lean#L669) |
+| [重庆市供销合作社条例](原文/重庆市供销合作社条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019399a4f2d92736) | 18 | [第 15 条 · 义务](行为规范001.lean#L393) · [第 18 条 · 施行日](条文补录001.lean#L682) |
+| [重庆市促进开放条例](原文/重庆市促进开放条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128063ca947ee) | 49 | [第 9 条 · 义务](行为规范001.lean#L400) · [第 10 条 · 义务](行为规范001.lean#L404) · [第 12 条 · 义务](行为规范001.lean#L408) · [第 13 条 · 义务](行为规范001.lean#L412) · [第 33 条 · 义务](行为规范001.lean#L416) · [第 34 条 · 义务](行为规范001.lean#L420) · [第 45 条 · 义务](行为规范001.lean#L424) · [第 49 条 · 施行日](条文补录001.lean#L695) |
+| [重庆市信访条例](原文/重庆市信访条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172ca6ee70f0a57) | 63 | [第 5 条 · 义务](行为规范001.lean#L431) · [第 6 条 · 义务](行为规范001.lean#L435) · [第 10 条 · 义务](行为规范001.lean#L439) · [第 11 条 · 义务](行为规范001.lean#L443) · [第 20 条 · 义务](行为规范001.lean#L447) · [第 31 条 · 日数余量](条文补录001.lean#L708) · [第 32 条 · 期限余量](数值规则.lean#L211) · [第 34 条 · 日数余量](条文补录001.lean#L726) · [第 35 条 · 日数余量](条文补录001.lean#L741) · [第 40 条 · 任一情形](条文补录001.lean#L759) · [第 41 条 · 任一情形](条文补录001.lean#L776) · [第 50 条 · 日数余量](条文补录001.lean#L793) · [第 54 条 · 禁止行为](条文补录001.lean#L815) |
+| [重庆市停车管理条例](原文/重庆市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019647f8d0e71540) | 56 | [第 6 条 · 义务](行为规范001.lean#L454) · [第 9 条 · 义务](行为规范001.lean#L458) · [第 11 条 · 义务](行为规范001.lean#L462) · [第 14 条 · 义务](行为规范001.lean#L466) · [第 21 条 · 日数余量](条文补录001.lean#L836) · [第 22 条 · 义务](行为规范001.lean#L470) · [第 31 条 · 日数余量](条文补录001.lean#L853) · [第 32 条 · 工作日数余量](条文补录001.lean#L872) · [第 34 条 · 义务](行为规范001.lean#L474) · [第 46 条 · 罚款区间](条文补录001.lean#L885) · [第 47 条 · 罚款区间](条文补录001.lean#L904) · [第 48 条 · 罚款区间](条文补录001.lean#L922) · [第 49 条 · 罚款区间](数值规则.lean#L224) · [第 50 条 · 罚款区间](条文补录001.lean#L935) · [第 52 条 · 罚款区间](条文补录001.lean#L951) · [第 56 条 · 施行日](条文补录001.lean#L964) |
+| [重庆市全民健身条例](原文/重庆市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c990bc963472) | 43 | [第 13 条 · 义务](行为规范001.lean#L481) · [第 16 条 · 义务](行为规范001.lean#L485) · [第 18 条 · 义务](行为规范001.lean#L489) · [第 25 条 · 义务](行为规范001.lean#L493) · [第 41 条 · 罚款区间](数值规则.lean#L237) |
 | [重庆市公共场所控制吸烟条例](原文/重庆市公共场所控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175549c5e5021f4) | 25 | [第 13 条 · 禁止行为](条文补录001.lean#L977) · [第 20 条 · 罚款区间](条文补录001.lean#L994) · [第 21 条 · 罚款区间](数值规则.lean#L253) · [第 23 条 · 罚款区间](条文补录001.lean#L1008) · [第 25 条 · 施行日](条文补录001.lean#L1022) |
-| [重庆市公共汽车客运条例](原文/重庆市公共汽车客运条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05abcf0cc4d46) | 66 | [第 21 条 · 全部条件](条文补录001.lean#L1035) · [第 22 条 · 期限余量](数值规则.lean#L266) · [第 46 条 · 禁止行为](条文补录001.lean#L1054) · [第 50 条 · 日数余量](条文补录001.lean#L1072) · [第 51 条 · 罚款区间](条文补录001.lean#L1086) · [第 52 条 · 罚款区间](条文补录001.lean#L1099) · [第 53 条 · 罚款区间](条文补录001.lean#L1114) · [第 54 条 · 罚款区间](条文补录001.lean#L1127) · [第 55 条 · 罚款区间](条文补录001.lean#L1140) · [第 56 条 · 罚款区间](条文补录001.lean#L1153) · [第 57 条 · 罚款区间](条文补录001.lean#L1166) · [第 58 条 · 罚款区间](条文补录001.lean#L1179) · [第 59 条 · 罚款区间](条文补录001.lean#L1193) · [第 60 条 · 罚款区间](条文补录001.lean#L1206) · [第 61 条 · 罚款区间](条文补录001.lean#L1220) |
-| [重庆市公园管理条例](原文/重庆市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05abdff9f4d60) | 35 | [第 30 条 · 禁止行为](条文补录001.lean#L1237) · [第 31 条 · 罚款区间](条文补录001.lean#L1259) · [第 32 条 · 罚款区间](数值规则.lean#L280) |
-| [重庆市公安机关警务辅助人员条例](原文/重庆市公安机关警务辅助人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b53bcc1017b5c6f1b590e16) | 44 | [第 10 条 · 任一情形](条文补录001.lean#L1272) · [第 21 条 · 禁止行为](条文补录001.lean#L1291) · [第 41 条 · 罚款区间](数值规则.lean#L293) |
-| [重庆市公路管理条例](原文/重庆市公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05abdb6a8116d) | 74 | [第 31 条 · 禁止行为](条文补录001.lean#L1315) · [第 59 条 · 罚款区间](条文补录001.lean#L1333) · [第 61 条 · 任一情形](条文补录001.lean#L1346) · [第 64 条 · 罚款区间](条文补录001.lean#L1367) · [第 66 条 · 罚款区间](条文补录001.lean#L1381) · [第 67 条 · 罚款区间](条文补录001.lean#L1403) · [第 68 条 · 日数余量](条文补录001.lean#L1416) · [第 71 条 · 期限余量](数值规则.lean#L306) |
-| [重庆市养老服务条例](原文/重庆市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019ed9a5f99d504d) | 71 | [第 67 条 · 罚款区间](条文补录001.lean#L1641) · [第 69 条 · 罚款区间](数值规则.lean#L320) · [第 71 条 · 施行日](条文补录001.lean#L1655) |
-| [重庆市军事设施保护条例](原文/重庆市军事设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ef1e8ef850f43) | 28 | [第 28 条 · 施行日](条文补录001.lean#L1668) |
-| [重庆市农业机械化促进条例](原文/重庆市农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1380a4fe0148) | 42 | [第 38 条 · 罚款区间](数值规则.lean#L333) |
-| [重庆市农村公路条例](原文/重庆市农村公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d751405a559c6) | 32 | [第 32 条 · 施行日](条文补录001.lean#L1681) |
-| [重庆市农村集体资产管理条例](原文/重庆市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d751a5f4d5a60) | 31 | [第 14 条 · 日数余量](条文补录001.lean#L1694) · [第 29 条 · 罚款区间](数值规则.lean#L346) · [第 31 条 · 施行日](条文补录001.lean#L1710) |
-| [重庆市动物防疫条例](原文/重庆市动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b4ac2e73e0669) | 46 | [第 43 条 · 罚款区间](数值规则.lean#L359) · [第 44 条 · 罚款区间](条文补录001.lean#L1723) · [第 45 条 · 罚款区间](条文补录001.lean#L1736) · [第 46 条 · 施行日](条文补录001.lean#L1749) |
-| [重庆市劳动保障监察条例](原文/重庆市劳动保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d5add4f064d) | 47 | [第 22 条 · 工作日数余量](条文补录001.lean#L1762) · [第 25 条 · 期限余量](数值规则.lean#L372) · [第 30 条 · 工作日数余量](条文补录001.lean#L1777) · [第 31 条 · 工作日数余量](条文补录001.lean#L1790) · [第 32 条 · 工作日数余量](条文补录001.lean#L1813) · [第 33 条 · 工作日数余量](条文补录001.lean#L1834) · [第 36 条 · 任一情形](条文补录001.lean#L1850) · [第 38 条 · 任一情形](条文补录001.lean#L1867) · [第 39 条 · 日数余量](条文补录001.lean#L1886) · [第 41 条 · 罚款区间](条文补录001.lean#L1900) · [第 44 条 · 罚款区间](条文补录001.lean#L1913) |
-| [重庆市医疗机构管理条例](原文/重庆市医疗机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da01842d50795f050f) | 71 | [第 12 条 · 期限余量](数值规则.lean#L386) · [第 13 条 · 工作日数余量](条文补录001.lean#L1926) · [第 19 条 · 工作日数余量](条文补录001.lean#L1940) · [第 24 条 · 工作日数余量](条文补录001.lean#L1954) · [第 26 条 · 工作日数余量](条文补录001.lean#L1967) · [第 45 条 · 禁止行为](条文补录001.lean#L1981) · [第 53 条 · 任一情形](条文补录001.lean#L2002) · [第 56 条 · 工作日数余量](条文补录001.lean#L2019) · [第 61 条 · 罚款区间](条文补录001.lean#L2035) · [第 63 条 · 罚款区间](条文补录001.lean#L2048) · [第 65 条 · 罚款区间](条文补录001.lean#L2061) · [第 67 条 · 罚款区间](条文补录001.lean#L2074) |
-| [重庆市单位内部治安保卫工作条例](原文/重庆市单位内部治安保卫工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5e270199cd1e8d4d4d43) | 18 | [第 7 条 · 全部条件](条文补录001.lean#L2088) · [第 15 条 · 罚款区间](数值规则.lean#L399) |
+| [重庆市公共汽车客运条例](原文/重庆市公共汽车客运条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05abcf0cc4d46) | 66 | [第 10 条 · 义务](行为规范001.lean#L500) · [第 15 条 · 义务](行为规范001.lean#L504) · [第 21 条 · 全部条件](条文补录001.lean#L1035) · [第 22 条 · 期限余量](数值规则.lean#L266) · [第 24 条 · 义务](行为规范001.lean#L508) · [第 26 条 · 义务](行为规范001.lean#L512) · [第 43 条 · 义务](行为规范001.lean#L516) · [第 44 条 · 义务](行为规范001.lean#L520) · [第 46 条 · 禁止行为](条文补录001.lean#L1054) · [第 47 条 · 义务](行为规范001.lean#L524) · [第 49 条 · 义务](行为规范001.lean#L528) · [第 50 条 · 日数余量](条文补录001.lean#L1072) · [第 51 条 · 罚款区间](条文补录001.lean#L1086) · [第 52 条 · 罚款区间](条文补录001.lean#L1099) · [第 53 条 · 罚款区间](条文补录001.lean#L1114) · [第 54 条 · 罚款区间](条文补录001.lean#L1127) · [第 55 条 · 罚款区间](条文补录001.lean#L1140) · [第 56 条 · 罚款区间](条文补录001.lean#L1153) · [第 57 条 · 罚款区间](条文补录001.lean#L1166) · [第 58 条 · 罚款区间](条文补录001.lean#L1179) · [第 59 条 · 罚款区间](条文补录001.lean#L1193) · [第 60 条 · 罚款区间](条文补录001.lean#L1206) · [第 61 条 · 罚款区间](条文补录001.lean#L1220) |
+| [重庆市公园管理条例](原文/重庆市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05abdff9f4d60) | 35 | [第 4 条 · 义务](行为规范001.lean#L535) · [第 7 条 · 义务](行为规范001.lean#L539) · [第 12 条 · 义务](行为规范001.lean#L543) · [第 30 条 · 禁止行为](条文补录001.lean#L1237) · [第 31 条 · 罚款区间](条文补录001.lean#L1259) · [第 32 条 · 罚款区间](数值规则.lean#L280) |
+| [重庆市公安机关警务辅助人员条例](原文/重庆市公安机关警务辅助人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b53bcc1017b5c6f1b590e16) | 44 | [第 10 条 · 任一情形](条文补录001.lean#L1272) · [第 21 条 · 禁止行为](条文补录001.lean#L1291) · [第 26 条 · 义务](行为规范001.lean#L550) · [第 31 条 · 义务](行为规范001.lean#L554) · [第 32 条 · 义务](行为规范001.lean#L558) · [第 33 条 · 义务](行为规范001.lean#L562) · [第 34 条 · 义务](行为规范001.lean#L566) · [第 35 条 · 义务](行为规范001.lean#L570) · [第 41 条 · 罚款区间](数值规则.lean#L293) |
+| [重庆市公路管理条例](原文/重庆市公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05abdb6a8116d) | 74 | [第 6 条 · 义务](行为规范001.lean#L577) · [第 10 条 · 义务](行为规范001.lean#L581) · [第 16 条 · 义务](行为规范001.lean#L585) · [第 21 条 · 义务](行为规范001.lean#L589) · [第 29 条 · 禁止](行为规范001.lean#L593) · [第 31 条 · 禁止行为](条文补录001.lean#L1315) · [第 40 条 · 义务](行为规范001.lean#L597) · [第 50 条 · 义务](行为规范001.lean#L601) · [第 55 条 · 义务](行为规范001.lean#L605) · [第 58 条 · 义务](行为规范001.lean#L609) · [第 59 条 · 罚款区间](条文补录001.lean#L1333) · [第 61 条 · 任一情形](条文补录001.lean#L1346) · [第 64 条 · 罚款区间](条文补录001.lean#L1367) · [第 66 条 · 罚款区间](条文补录001.lean#L1381) · [第 67 条 · 罚款区间](条文补录001.lean#L1403) · [第 68 条 · 日数余量](条文补录001.lean#L1416) · [第 71 条 · 期限余量](数值规则.lean#L306) |
+| [重庆市养老服务条例](原文/重庆市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019ed9a5f99d504d) | 71 | [第 16 条 · 义务](行为规范001.lean#L623) · [第 18 条 · 义务](行为规范001.lean#L627) · [第 36 条 · 义务](行为规范001.lean#L631) · [第 38 条 · 义务](行为规范001.lean#L635) · [第 41 条 · 义务](行为规范001.lean#L639) · [第 46 条 · 义务](行为规范001.lean#L643) · [第 48 条 · 义务](行为规范001.lean#L647) · [第 49 条 · 禁止](行为规范001.lean#L651) · [第 58 条 · 义务](行为规范001.lean#L655) · [第 60 条 · 禁止](行为规范001.lean#L659) · [第 62 条 · 义务](行为规范001.lean#L663) · [第 63 条 · 义务](行为规范001.lean#L667) · [第 64 条 · 义务](行为规范001.lean#L671) · [第 65 条 · 义务](行为规范001.lean#L675) · [第 67 条 · 罚款区间](条文补录001.lean#L1641) · [第 69 条 · 罚款区间](数值规则.lean#L320) · [第 71 条 · 施行日](条文补录001.lean#L1655) |
+| [重庆市军事设施保护条例](原文/重庆市军事设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ef1e8ef850f43) | 28 | [第 8 条 · 义务](行为规范001.lean#L682) · [第 19 条 · 义务](行为规范001.lean#L686) · [第 21 条 · 义务](行为规范001.lean#L690) · [第 22 条 · 禁止](行为规范001.lean#L694) · [第 28 条 · 施行日](条文补录001.lean#L1668) |
+| [重庆市农业机械化促进条例](原文/重庆市农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1380a4fe0148) | 42 | [第 13 条 · 义务](行为规范001.lean#L701) · [第 14 条 · 义务](行为规范001.lean#L705) · [第 38 条 · 罚款区间](数值规则.lean#L333) |
+| [重庆市农村公路条例](原文/重庆市农村公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d751405a559c6) | 32 | [第 9 条 · 禁止](行为规范001.lean#L712) · [第 12 条 · 义务](行为规范001.lean#L716) · [第 19 条 · 义务](行为规范001.lean#L720) · [第 21 条 · 义务](行为规范001.lean#L724) · [第 24 条 · 义务](行为规范001.lean#L728) · [第 26 条 · 义务](行为规范001.lean#L732) · [第 28 条 · 义务](行为规范001.lean#L736) · [第 29 条 · 义务](行为规范001.lean#L740) · [第 30 条 · 义务](行为规范001.lean#L744) · [第 32 条 · 施行日](条文补录001.lean#L1681) |
+| [重庆市农村集体资产管理条例](原文/重庆市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d751a5f4d5a60) | 31 | [第 4 条 · 义务](行为规范001.lean#L751) · [第 6 条 · 义务](行为规范001.lean#L755) · [第 9 条 · 义务](行为规范001.lean#L759) · [第 14 条 · 日数余量](条文补录001.lean#L1694) · [第 17 条 · 义务](行为规范001.lean#L763) · [第 18 条 · 义务](行为规范001.lean#L767) · [第 22 条 · 义务](行为规范001.lean#L771) · [第 23 条 · 义务](行为规范001.lean#L775) · [第 24 条 · 义务](行为规范001.lean#L779) · [第 29 条 · 罚款区间](数值规则.lean#L346) · [第 31 条 · 施行日](条文补录001.lean#L1710) |
+| [重庆市动物防疫条例](原文/重庆市动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b4ac2e73e0669) | 46 | [第 11 条 · 义务](行为规范001.lean#L786) · [第 24 条 · 义务](行为规范001.lean#L790) · [第 27 条 · 义务](行为规范001.lean#L794) · [第 36 条 · 义务](行为规范001.lean#L798) · [第 43 条 · 罚款区间](数值规则.lean#L359) · [第 44 条 · 罚款区间](条文补录001.lean#L1723) · [第 45 条 · 罚款区间](条文补录001.lean#L1736) · [第 46 条 · 施行日](条文补录001.lean#L1749) |
+| [重庆市劳动保障监察条例](原文/重庆市劳动保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d5add4f064d) | 47 | [第 10 条 · 义务](行为规范001.lean#L805) · [第 11 条 · 义务](行为规范001.lean#L809) · [第 20 条 · 义务](行为规范001.lean#L813) · [第 22 条 · 工作日数余量](条文补录001.lean#L1762) · [第 25 条 · 期限余量](数值规则.lean#L372) · [第 30 条 · 工作日数余量](条文补录001.lean#L1777) · [第 31 条 · 工作日数余量](条文补录001.lean#L1790) · [第 32 条 · 工作日数余量](条文补录001.lean#L1813) · [第 33 条 · 工作日数余量](条文补录001.lean#L1834) · [第 36 条 · 任一情形](条文补录001.lean#L1850) · [第 38 条 · 任一情形](条文补录001.lean#L1867) · [第 39 条 · 日数余量](条文补录001.lean#L1886) · [第 41 条 · 罚款区间](条文补录001.lean#L1900) · [第 44 条 · 罚款区间](条文补录001.lean#L1913) |
+| [重庆市医疗机构管理条例](原文/重庆市医疗机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da01842d50795f050f) | 71 | [第 12 条 · 期限余量](数值规则.lean#L386) · [第 13 条 · 工作日数余量](条文补录001.lean#L1926) · [第 14 条 · 义务](行为规范001.lean#L820) · [第 18 条 · 义务](行为规范001.lean#L824) · [第 19 条 · 工作日数余量](条文补录001.lean#L1940) · [第 24 条 · 工作日数余量](条文补录001.lean#L1954) · [第 26 条 · 工作日数余量](条文补录001.lean#L1967) · [第 27 条 · 义务](行为规范001.lean#L828) · [第 31 条 · 义务](行为规范001.lean#L832) · [第 32 条 · 义务](行为规范001.lean#L836) · [第 33 条 · 义务](行为规范001.lean#L840) · [第 35 条 · 义务](行为规范001.lean#L844) · [第 36 条 · 义务](行为规范001.lean#L848) · [第 39 条 · 义务](行为规范001.lean#L852) · [第 40 条 · 义务](行为规范001.lean#L856) · [第 41 条 · 义务](行为规范001.lean#L860) · [第 44 条 · 义务](行为规范001.lean#L864) · [第 45 条 · 禁止行为](条文补录001.lean#L1981) · [第 53 条 · 任一情形](条文补录001.lean#L2002) · [第 55 条 · 义务](行为规范001.lean#L868) · [第 56 条 · 工作日数余量](条文补录001.lean#L2019) · [第 57 条 · 义务](行为规范001.lean#L872) · [第 58 条 · 义务](行为规范001.lean#L876) · [第 59 条 · 义务](行为规范001.lean#L880) · [第 61 条 · 罚款区间](条文补录001.lean#L2035) · [第 63 条 · 罚款区间](条文补录001.lean#L2048) · [第 65 条 · 罚款区间](条文补录001.lean#L2061) · [第 67 条 · 罚款区间](条文补录001.lean#L2074) |
+| [重庆市单位内部治安保卫工作条例](原文/重庆市单位内部治安保卫工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5e270199cd1e8d4d4d43) | 18 | [第 6 条 · 义务](行为规范001.lean#L887) · [第 7 条 · 全部条件](条文补录001.lean#L2088) · [第 8 条 · 义务](行为规范001.lean#L891) · [第 12 条 · 义务](行为规范001.lean#L895) · [第 13 条 · 义务](行为规范001.lean#L899) · [第 15 条 · 罚款区间](数值规则.lean#L399) |
 | [重庆市厂务公开条例](原文/重庆市厂务公开条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875f33133d4) | 15 | [第 11 条 · 日数余量](条文补录001.lean#L2105) · [第 13 条 · 期限余量](数值规则.lean#L412) |
-| [重庆市历史文化名城名镇名村保护条例](原文/重庆市历史文化名城名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165407afdde0294) | 65 | [第 29 条 · 工作日数余量](条文补录001.lean#L2119) · [第 55 条 · 期限余量](数值规则.lean#L425) · [第 60 条 · 罚款区间](条文补录001.lean#L2137) · [第 61 条 · 罚款区间](条文补录001.lean#L2150) · [第 63 条 · 罚款区间](条文补录001.lean#L2163) · [第 65 条 · 施行日](条文补录001.lean#L2176) |
-| [重庆市反不正当竞争条例](原文/重庆市反不正当竞争条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181841cea5701841d7c62aa01c2) | 43 | [第 37 条 · 罚款区间](数值规则.lean#L439) · [第 38 条 · 罚款区间](条文补录001.lean#L2189) · [第 39 条 · 罚款区间](条文补录001.lean#L2202) · [第 42 条 · 罚款区间](条文补录001.lean#L2215) · [第 43 条 · 施行日](条文补录001.lean#L2228) |
-| [重庆市反间谍工作条例](原文/重庆市反间谍工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189d98dafb25fb8) | 29 | [第 12 条 · 任一情形](条文补录001.lean#L2241) · [第 18 条 · 期限余量](数值规则.lean#L452) · [第 26 条 · 任一情形](条文补录001.lean#L2259) · [第 29 条 · 施行日](条文补录001.lean#L2277) |
-| [重庆市司法鉴定条例](原文/重庆市司法鉴定条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b4ab61f7e43e2) | 56 | [第 10 条 · 任一情形](条文补录001.lean#L2290) · [第 11 条 · 工作日数余量](条文补录001.lean#L2308) · [第 14 条 · 日数余量](条文补录001.lean#L2322) · [第 15 条 · 任一情形](条文补录001.lean#L2337) · [第 16 条 · 任一情形](条文补录001.lean#L2356) · [第 25 条 · 期限余量](数值规则.lean#L465) · [第 34 条 · 工作日数余量](条文补录001.lean#L2377) · [第 49 条 · 罚款区间](条文补录001.lean#L2392) · [第 50 条 · 罚款区间](条文补录001.lean#L2418) · [第 52 条 · 任一情形](条文补录001.lean#L2440) · [第 56 条 · 施行日](条文补录001.lean#L2457) |
-| [重庆市各级人民代表大会常务委员会规范性文件备案审查条例](原文/重庆市各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee5ccf3403752) | 65 | [第 11 条 · 期限余量](数值规则.lean#L478) · [第 14 条 · 日数余量](条文补录001.lean#L2470) · [第 15 条 · 日数余量](条文补录001.lean#L2485) · [第 20 条 · 日数余量](条文补录001.lean#L2499) · [第 21 条 · 任一情形](条文补录001.lean#L2514) · [第 27 条 · 工作日数余量](条文补录001.lean#L2533) · [第 28 条 · 日数余量](条文补录001.lean#L2547) · [第 29 条 · 工作日数余量](条文补录001.lean#L2561) · [第 30 条 · 日数余量](条文补录001.lean#L2576) · [第 38 条 · 日数余量](条文补录001.lean#L2595) · [第 40 条 · 日数余量](条文补录001.lean#L2609) · [第 50 条 · 日数余量](条文补录002.lean#L14) · [第 65 条 · 施行日](条文补录002.lean#L30) |
-| [重庆市哲学社会科学发展促进条例](原文/重庆市哲学社会科学发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197436207ed163f) | 32 | [第 32 条 · 施行日](条文补录002.lean#L43) |
-| [重庆市国有土地上房屋征收与补偿条例](原文/重庆市国有土地上房屋征收与补偿条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de131d0170b50) | 54 | [第 15 条 · 工作日数余量](条文补录002.lean#L56) · [第 25 条 · 日数余量](条文补录002.lean#L74) · [第 33 条 · 期限余量](数值规则.lean#L491) · [第 34 条 · 日数余量](条文补录002.lean#L89) |
-| [重庆市国防动员条例](原文/重庆市国防动员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f5731f35a7) | 49 | [第 46 条 · 罚款区间](条文补录002.lean#L104) · [第 47 条 · 罚款区间](数值规则.lean#L505) |
-| [重庆市土地房屋权属登记条例](原文/重庆市土地房屋权属登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179efd7561d7786) | 99 | [第 60 条 · 日数余量](条文补录002.lean#L122) · [第 69 条 · 日数余量](条文补录002.lean#L135) · [第 78 条 · 任一情形](条文补录002.lean#L150) · [第 82 条 · 工作日数余量](条文补录002.lean#L166) · [第 84 条 · 期限余量](数值规则.lean#L519) |
-| [重庆市土地管理条例](原文/重庆市土地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501918c7f30217e34) | 72 | [第 25 条 · 工作日数余量](条文补录002.lean#L180) · [第 31 条 · 任一情形](条文补录002.lean#L196) · [第 39 条 · 期限余量](数值规则.lean#L536) · [第 72 条 · 施行日](条文补录002.lean#L213) |
-| [重庆市地名管理条例](原文/重庆市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b018281be31cd2b57) | 34 | [第 17 条 · 日数余量](条文补录002.lean#L226) · [第 18 条 · 日数余量](条文补录002.lean#L243) · [第 25 条 · 期限余量](数值规则.lean#L550) · [第 26 条 · 日数余量](条文补录002.lean#L257) |
-| [重庆市地方立法条例](原文/重庆市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d68fdd1964c30) | 86 | [第 61 条 · 期限余量](数值规则.lean#L563) · [第 77 条 · 日数余量](条文补录002.lean#L271) · [第 86 条 · 施行日](条文补录002.lean#L285) |
-| [重庆市地方金融条例](原文/重庆市地方金融条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b075860833a9f) | 51 | [第 11 条 · 期限余量](数值规则.lean#L576) · [第 43 条 · 罚款区间](条文补录002.lean#L298) · [第 44 条 · 罚款区间](条文补录002.lean#L312) · [第 45 条 · 罚款区间](条文补录002.lean#L326) · [第 46 条 · 罚款区间](条文补录002.lean#L339) · [第 47 条 · 罚款区间](条文补录002.lean#L353) · [第 48 条 · 罚款区间](条文补录002.lean#L366) · [第 51 条 · 施行日](条文补录002.lean#L379) |
-| [重庆市地质灾害防治条例](原文/重庆市地质灾害防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172ca743fe309ee) | 55 | [第 49 条 · 罚款区间](条文补录002.lean#L392) · [第 50 条 · 罚款区间](数值规则.lean#L602) · [第 51 条 · 罚款区间](条文补录002.lean#L407) · [第 55 条 · 施行日](条文补录002.lean#L420) |
+| [重庆市历史文化名城名镇名村保护条例](原文/重庆市历史文化名城名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165407afdde0294) | 65 | [第 9 条 · 义务](行为规范001.lean#L906) · [第 18 条 · 义务](行为规范001.lean#L910) · [第 19 条 · 义务](行为规范001.lean#L914) · [第 27 条 · 义务](行为规范001.lean#L918) · [第 29 条 · 工作日数余量](条文补录001.lean#L2119) · [第 32 条 · 义务](行为规范001.lean#L922) · [第 42 条 · 义务](行为规范001.lean#L926) · [第 43 条 · 义务](行为规范001.lean#L930) · [第 45 条 · 义务](行为规范001.lean#L934) · [第 51 条 · 义务](行为规范001.lean#L938) · [第 55 条 · 期限余量](数值规则.lean#L425) · [第 60 条 · 罚款区间](条文补录001.lean#L2137) · [第 61 条 · 罚款区间](条文补录001.lean#L2150) · [第 63 条 · 罚款区间](条文补录001.lean#L2163) · [第 65 条 · 施行日](条文补录001.lean#L2176) |
+| [重庆市反不正当竞争条例](原文/重庆市反不正当竞争条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181841cea5701841d7c62aa01c2) | 43 | [第 7 条 · 禁止](行为规范001.lean#L945) · [第 22 条 · 义务](行为规范001.lean#L949) · [第 23 条 · 义务](行为规范001.lean#L953) · [第 24 条 · 义务](行为规范001.lean#L957) · [第 27 条 · 义务](行为规范001.lean#L961) · [第 28 条 · 义务](行为规范001.lean#L965) · [第 32 条 · 义务](行为规范001.lean#L969) · [第 33 条 · 义务](行为规范001.lean#L973) · [第 37 条 · 罚款区间](数值规则.lean#L439) · [第 38 条 · 罚款区间](条文补录001.lean#L2189) · [第 39 条 · 罚款区间](条文补录001.lean#L2202) · [第 42 条 · 罚款区间](条文补录001.lean#L2215) · [第 43 条 · 施行日](条文补录001.lean#L2228) |
+| [重庆市反间谍工作条例](原文/重庆市反间谍工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189d98dafb25fb8) | 29 | [第 6 条 · 义务](行为规范001.lean#L980) · [第 8 条 · 义务](行为规范001.lean#L984) · [第 9 条 · 义务](行为规范001.lean#L988) · [第 12 条 · 任一情形](条文补录001.lean#L2241) · [第 18 条 · 期限余量](数值规则.lean#L452) · [第 23 条 · 义务](行为规范001.lean#L992) · [第 26 条 · 任一情形](条文补录001.lean#L2259) · [第 29 条 · 施行日](条文补录001.lean#L2277) |
+| [重庆市司法鉴定条例](原文/重庆市司法鉴定条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b4ab61f7e43e2) | 56 | [第 10 条 · 任一情形](条文补录001.lean#L2290) · [第 11 条 · 工作日数余量](条文补录001.lean#L2308) · [第 13 条 · 义务](行为规范001.lean#L999) · [第 14 条 · 日数余量](条文补录001.lean#L2322) · [第 15 条 · 任一情形](条文补录001.lean#L2337) · [第 16 条 · 任一情形](条文补录001.lean#L2356) · [第 24 条 · 义务](行为规范001.lean#L1003) · [第 25 条 · 期限余量](数值规则.lean#L465) · [第 34 条 · 工作日数余量](条文补录001.lean#L2377) · [第 39 条 · 义务](行为规范001.lean#L1007) · [第 43 条 · 义务](行为规范001.lean#L1011) · [第 47 条 · 义务](行为规范001.lean#L1015) · [第 49 条 · 罚款区间](条文补录001.lean#L2392) · [第 50 条 · 罚款区间](条文补录001.lean#L2418) · [第 52 条 · 任一情形](条文补录001.lean#L2440) · [第 56 条 · 施行日](条文补录001.lean#L2457) |
+| [重庆市各级人民代表大会常务委员会规范性文件备案审查条例](原文/重庆市各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee5ccf3403752) | 65 | [第 8 条 · 义务](行为规范001.lean#L1022) · [第 11 条 · 期限余量](数值规则.lean#L478) · [第 14 条 · 日数余量](条文补录001.lean#L2470) · [第 15 条 · 日数余量](条文补录001.lean#L2485) · [第 20 条 · 日数余量](条文补录001.lean#L2499) · [第 21 条 · 任一情形](条文补录001.lean#L2514) · [第 23 条 · 义务](行为规范001.lean#L1026) · [第 27 条 · 工作日数余量](条文补录001.lean#L2533) · [第 28 条 · 日数余量](条文补录001.lean#L2547) · [第 29 条 · 工作日数余量](条文补录001.lean#L2561) · [第 30 条 · 日数余量](条文补录001.lean#L2576) · [第 38 条 · 日数余量](条文补录001.lean#L2595) · [第 40 条 · 日数余量](条文补录001.lean#L2609) · [第 50 条 · 日数余量](条文补录002.lean#L14) · [第 52 条 · 义务](行为规范001.lean#L1030) · [第 54 条 · 义务](行为规范001.lean#L1034) · [第 65 条 · 施行日](条文补录002.lean#L30) |
+| [重庆市哲学社会科学发展促进条例](原文/重庆市哲学社会科学发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197436207ed163f) | 32 | [第 8 条 · 义务](行为规范001.lean#L1041) · [第 11 条 · 义务](行为规范001.lean#L1045) · [第 13 条 · 义务](行为规范001.lean#L1049) · [第 14 条 · 义务](行为规范001.lean#L1053) · [第 15 条 · 义务](行为规范001.lean#L1057) · [第 16 条 · 义务](行为规范001.lean#L1061) · [第 17 条 · 义务](行为规范001.lean#L1065) · [第 22 条 · 义务](行为规范001.lean#L1069) · [第 25 条 · 义务](行为规范001.lean#L1073) · [第 32 条 · 施行日](条文补录002.lean#L43) |
+| [重庆市国有土地上房屋征收与补偿条例](原文/重庆市国有土地上房屋征收与补偿条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de131d0170b50) | 54 | [第 11 条 · 义务](行为规范001.lean#L1080) · [第 15 条 · 工作日数余量](条文补录002.lean#L56) · [第 24 条 · 义务](行为规范001.lean#L1084) · [第 25 条 · 日数余量](条文补录002.lean#L74) · [第 29 条 · 义务](行为规范001.lean#L1088) · [第 33 条 · 期限余量](数值规则.lean#L491) · [第 34 条 · 日数余量](条文补录002.lean#L89) |
+| [重庆市国防动员条例](原文/重庆市国防动员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f5731f35a7) | 49 | [第 5 条 · 义务](行为规范001.lean#L1095) · [第 30 条 · 义务](行为规范001.lean#L1099) · [第 33 条 · 义务](行为规范001.lean#L1103) · [第 46 条 · 罚款区间](条文补录002.lean#L104) · [第 47 条 · 罚款区间](数值规则.lean#L505) |
+| [重庆市土地房屋权属登记条例](原文/重庆市土地房屋权属登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179efd7561d7786) | 99 | [第 7 条 · 义务](行为规范001.lean#L1110) · [第 8 条 · 义务](行为规范001.lean#L1114) · [第 26 条 · 义务](行为规范001.lean#L1118) · [第 60 条 · 日数余量](条文补录002.lean#L122) · [第 69 条 · 日数余量](条文补录002.lean#L135) · [第 71 条 · 义务](行为规范001.lean#L1122) · [第 78 条 · 任一情形](条文补录002.lean#L150) · [第 82 条 · 工作日数余量](条文补录002.lean#L166) · [第 84 条 · 期限余量](数值规则.lean#L519) |
+| [重庆市土地管理条例](原文/重庆市土地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501918c7f30217e34) | 72 | [第 6 条 · 义务](行为规范001.lean#L1129) · [第 7 条 · 义务](行为规范001.lean#L1133) · [第 11 条 · 义务](行为规范001.lean#L1137) · [第 13 条 · 义务](行为规范001.lean#L1141) · [第 14 条 · 义务](行为规范001.lean#L1145) · [第 16 条 · 义务](行为规范001.lean#L1149) · [第 22 条 · 义务](行为规范001.lean#L1153) · [第 24 条 · 义务](行为规范001.lean#L1157) · [第 25 条 · 工作日数余量](条文补录002.lean#L180) · [第 26 条 · 义务](行为规范001.lean#L1161) · [第 31 条 · 任一情形](条文补录002.lean#L196) · [第 37 条 · 义务](行为规范001.lean#L1165) · [第 39 条 · 期限余量](数值规则.lean#L536) · [第 49 条 · 义务](行为规范001.lean#L1169) · [第 57 条 · 义务](行为规范001.lean#L1173) · [第 68 条 · 义务](行为规范001.lean#L1177) · [第 72 条 · 施行日](条文补录002.lean#L213) |
+| [重庆市地名管理条例](原文/重庆市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b018281be31cd2b57) | 34 | [第 11 条 · 义务](行为规范002.lean#L12) · [第 15 条 · 义务](行为规范002.lean#L16) · [第 17 条 · 日数余量](条文补录002.lean#L226) · [第 18 条 · 日数余量](条文补录002.lean#L243) · [第 25 条 · 期限余量](数值规则.lean#L550) · [第 26 条 · 日数余量](条文补录002.lean#L257) · [第 30 条 · 义务](行为规范002.lean#L20) · [第 32 条 · 义务](行为规范002.lean#L24) |
+| [重庆市地方立法条例](原文/重庆市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d68fdd1964c30) | 86 | [第 61 条 · 期限余量](数值规则.lean#L563) · [第 77 条 · 日数余量](条文补录002.lean#L271) · [第 79 条 · 义务](行为规范002.lean#L31) · [第 86 条 · 施行日](条文补录002.lean#L285) |
+| [重庆市地方金融条例](原文/重庆市地方金融条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b075860833a9f) | 51 | [第 4 条 · 义务](行为规范002.lean#L38) · [第 6 条 · 义务](行为规范002.lean#L42) · [第 7 条 · 义务](行为规范002.lean#L46) · [第 11 条 · 期限余量](数值规则.lean#L576) · [第 12 条 · 义务](行为规范002.lean#L50) · [第 15 条 · 义务](行为规范002.lean#L54) · [第 16 条 · 义务](行为规范002.lean#L58) · [第 18 条 · 义务](行为规范002.lean#L62) · [第 19 条 · 义务](行为规范002.lean#L66) · [第 20 条 · 义务](行为规范002.lean#L70) · [第 22 条 · 义务](行为规范002.lean#L74) · [第 24 条 · 义务](行为规范002.lean#L78) · [第 41 条 · 义务](行为规范002.lean#L82) · [第 43 条 · 罚款区间](条文补录002.lean#L298) · [第 44 条 · 罚款区间](条文补录002.lean#L312) · [第 45 条 · 罚款区间](条文补录002.lean#L326) · [第 46 条 · 罚款区间](条文补录002.lean#L339) · [第 47 条 · 罚款区间](条文补录002.lean#L353) · [第 48 条 · 罚款区间](条文补录002.lean#L366) · [第 51 条 · 施行日](条文补录002.lean#L379) |
+| [重庆市地质灾害防治条例](原文/重庆市地质灾害防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172ca743fe309ee) | 55 | [第 10 条 · 义务](行为规范002.lean#L89) · [第 15 条 · 义务](行为规范002.lean#L93) · [第 20 条 · 义务](行为规范002.lean#L97) · [第 25 条 · 义务](行为规范002.lean#L101) · [第 31 条 · 义务](行为规范002.lean#L105) · [第 46 条 · 禁止](行为规范002.lean#L109) · [第 49 条 · 罚款区间](条文补录002.lean#L392) · [第 50 条 · 罚款区间](数值规则.lean#L602) · [第 51 条 · 罚款区间](条文补录002.lean#L407) · [第 55 条 · 施行日](条文补录002.lean#L420) |
 | [重庆市城乡居民最低生活保障条例](原文/重庆市城乡居民最低生活保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e50181d84) | 39 | [第 19 条 · 期限余量](数值规则.lean#L615) · [第 37 条 · 罚款区间](条文补录002.lean#L433) · [第 39 条 · 施行日](条文补录002.lean#L447) |
-| [重庆市城乡规划条例](原文/重庆市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba31a0406238) | 98 | [第 46 条 · 工作日数余量](条文补录002.lean#L460) · [第 47 条 · 工作日数余量](条文补录002.lean#L481) · [第 48 条 · 工作日数余量](条文补录002.lean#L499) · [第 55 条 · 期限余量](数值规则.lean#L629) · [第 58 条 · 工作日数余量](条文补录002.lean#L520) · [第 59 条 · 工作日数余量](条文补录002.lean#L540) · [第 66 条 · 工作日数余量](条文补录002.lean#L558) · [第 69 条 · 工作日数余量](条文补录002.lean#L575) · [第 87 条 · 罚款区间](条文补录002.lean#L592) · [第 89 条 · 罚款区间](条文补录002.lean#L610) · [第 95 条 · 工作日数余量](条文补录002.lean#L624) |
-| [重庆市城市供水节水条例](原文/重庆市城市供水节水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182a9c7af0182b029ea5c21fb) | 58 | [第 30 条 · 工作日数余量](条文补录002.lean#L639) · [第 50 条 · 任一情形](条文补录002.lean#L652) · [第 51 条 · 罚款区间](条文补录002.lean#L670) · [第 52 条 · 罚款区间](数值规则.lean#L646) · [第 53 条 · 罚款区间](条文补录002.lean#L687) · [第 54 条 · 任一情形](条文补录002.lean#L702) |
-| [重庆市城市园林绿化条例](原文/重庆市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d52f0179f9fe5e21051a) | 58 | [第 31 条 · 工作日数余量](条文补录002.lean#L718) · [第 45 条 · 禁止行为](条文补录002.lean#L735) · [第 50 条 · 罚款区间](条文补录002.lean#L754) · [第 54 条 · 罚款区间](条文补录002.lean#L770) · [第 55 条 · 罚款区间](数值规则.lean#L661) · [第 56 条 · 罚款区间](条文补录002.lean#L783) |
-| [重庆市城市房地产开发经营管理条例](原文/重庆市城市房地产开发经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ab639165af4) | 45 | [第 16 条 · 日数余量](条文补录002.lean#L796) · [第 25 条 · 全部条件](条文补录002.lean#L811) · [第 26 条 · 期限余量](数值规则.lean#L674) · [第 27 条 · 全部条件](条文补录002.lean#L828) · [第 28 条 · 日数余量](条文补录002.lean#L846) · [第 36 条 · 罚款区间](条文补录002.lean#L860) · [第 37 条 · 罚款区间](条文补录002.lean#L873) · [第 38 条 · 罚款区间](条文补录002.lean#L886) · [第 39 条 · 罚款区间](条文补录002.lean#L900) · [第 40 条 · 任一情形](条文补录002.lean#L914) · [第 41 条 · 罚款区间](条文补录002.lean#L930) · [第 42 条 · 罚款区间](条文补录002.lean#L943) |
-| [重庆市城市管线条例](原文/重庆市城市管线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b05fb1e222254) | 52 | [第 46 条 · 罚款区间](条文补录002.lean#L956) · [第 47 条 · 罚款区间](条文补录002.lean#L969) · [第 48 条 · 罚款区间](数值规则.lean#L688) · [第 49 条 · 罚款区间](条文补录002.lean#L982) · [第 50 条 · 罚款区间](条文补录002.lean#L997) · [第 52 条 · 施行日](条文补录002.lean#L1010) |
-| [重庆市城镇房地产交易管理条例](原文/重庆市城镇房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f0166a7927287) | 73 | [第 11 条 · 工作日数余量](条文补录002.lean#L1023) · [第 15 条 · 期限余量](数值规则.lean#L701) · [第 17 条 · 日数余量](条文补录002.lean#L1037) · [第 19 条 · 日数余量](条文补录002.lean#L1050) · [第 20 条 · 日数余量](条文补录002.lean#L1067) · [第 22 条 · 日数余量](条文补录002.lean#L1081) · [第 26 条 · 日数余量](条文补录002.lean#L1096) · [第 27 条 · 禁止行为](条文补录002.lean#L1111) · [第 33 条 · 任一情形](条文补录002.lean#L1127) · [第 37 条 · 日数余量](条文补录002.lean#L1147) · [第 43 条 · 日数余量](条文补录002.lean#L1161) · [第 49 条 · 禁止行为](条文补录002.lean#L1181) · [第 58 条 · 罚款区间](条文补录002.lean#L1202) · [第 61 条 · 罚款区间](条文补录002.lean#L1218) · [第 62 条 · 任一情形](条文补录002.lean#L1231) · [第 65 条 · 罚款区间](条文补录002.lean#L1247) · [第 66 条 · 罚款区间](条文补录002.lean#L1260) |
-| [重庆市基层法律服务条例](原文/重庆市基层法律服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba387fd56334) | 51 | [第 9 条 · 日数余量](条文补录002.lean#L1273) · [第 29 条 · 日数余量](条文补录002.lean#L1286) · [第 30 条 · 期限余量](数值规则.lean#L715) |
-| [重庆市大气污染防治条例](原文/重庆市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05aba6caa4d0a) | 88 | [第 67 条 · 罚款区间](条文补录002.lean#L1299) · [第 68 条 · 罚款区间](条文补录002.lean#L1312) · [第 69 条 · 罚款区间](条文补录002.lean#L1325) · [第 70 条 · 罚款区间](条文补录002.lean#L1338) · [第 71 条 · 罚款区间](条文补录002.lean#L1356) · [第 72 条 · 罚款区间](条文补录002.lean#L1372) · [第 74 条 · 罚款区间](条文补录002.lean#L1386) · [第 76 条 · 罚款区间](条文补录002.lean#L1399) · [第 77 条 · 罚款区间](数值规则.lean#L729) · [第 78 条 · 罚款区间](条文补录002.lean#L1413) · [第 79 条 · 罚款区间](条文补录002.lean#L1426) · [第 81 条 · 罚款区间](条文补录002.lean#L1439) · [第 82 条 · 罚款区间](条文补录002.lean#L1453) · [第 83 条 · 罚款区间](条文补录002.lean#L1469) |
-| [重庆市大综合一体化行政执法条例](原文/重庆市大综合一体化行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193999e47e526e1) | 27 | [第 27 条 · 施行日](条文补录002.lean#L1484) |
-| [重庆市大足石刻保护条例](原文/重庆市大足石刻保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c0c24e0185c3a374ae132a) | 38 | [第 18 条 · 禁止行为](条文补录002.lean#L1497) · [第 31 条 · 罚款区间](条文补录002.lean#L1516) · [第 32 条 · 罚款区间](条文补录002.lean#L1535) · [第 33 条 · 罚款区间](条文补录002.lean#L1552) · [第 34 条 · 罚款区间](数值规则.lean#L742) |
-| [重庆市天然气管理条例](原文/重庆市天然气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b730ba8d7235e) | 65 | [第 20 条 · 期限余量](数值规则.lean#L755) · [第 21 条 · 全部条件](条文补录002.lean#L1565) · [第 34 条 · 禁止行为](条文补录002.lean#L1584) · [第 39 条 · 禁止行为](条文补录002.lean#L1606) · [第 44 条 · 工作日数余量](条文补录002.lean#L1627) · [第 54 条 · 日数余量](条文补录002.lean#L1642) · [第 56 条 · 罚款区间](条文补录002.lean#L1656) · [第 57 条 · 罚款区间](条文补录002.lean#L1670) · [第 58 条 · 罚款区间](条文补录002.lean#L1689) · [第 59 条 · 罚款区间](条文补录002.lean#L1702) · [第 60 条 · 罚款区间](条文补录002.lean#L1718) · [第 61 条 · 罚款区间](条文补录002.lean#L1736) |
-| [重庆市失业保险条例](原文/重庆市失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286bb1392a26) | 46 | [第 12 条 · 期限余量](数值规则.lean#L769) · [第 21 条 · 工作日数余量](条文补录002.lean#L1753) · [第 31 条 · 罚款区间](条文补录002.lean#L1767) · [第 32 条 · 罚款区间](条文补录002.lean#L1780) · [第 33 条 · 罚款区间](条文补录002.lean#L1796) |
-| [重庆市妇女权益保障条例](原文/重庆市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128652db72412) | 58 | [第 58 条 · 施行日](条文补录002.lean#L1809) |
-| [重庆市安全生产条例](原文/重庆市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ee4bd34a45efe) | 67 | [第 56 条 · 期限余量](数值规则.lean#L784) · [第 59 条 · 罚款区间](条文补录002.lean#L1822) · [第 62 条 · 罚款区间](条文补录002.lean#L1835) · [第 67 条 · 施行日](条文补录002.lean#L1860) |
-| [重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c45e6c22f5a22) | 76 | [第 76 条 · 施行日](条文补录002.lean#L1873) |
-| [重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则](原文/重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178ca0a1ebc7ee7) | 65 | [第 16 条 · 期限余量](数值规则.lean#L802) · [第 31 条 · 日数余量](条文补录002.lean#L1886) |
-| [重庆市实施《中华人民共和国公共文化服务保障法》办法](原文/重庆市实施《中华人民共和国公共文化服务保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172b60315840008) | 53 | [第 53 条 · 施行日](条文补录002.lean#L1899) |
+| [重庆市城乡规划条例](原文/重庆市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba31a0406238) | 98 | [第 9 条 · 义务](行为规范002.lean#L116) · [第 12 条 · 义务](行为规范002.lean#L120) · [第 21 条 · 义务](行为规范002.lean#L124) · [第 32 条 · 义务](行为规范002.lean#L128) · [第 38 条 · 义务](行为规范002.lean#L132) · [第 46 条 · 工作日数余量](条文补录002.lean#L460) · [第 47 条 · 工作日数余量](条文补录002.lean#L481) · [第 48 条 · 工作日数余量](条文补录002.lean#L499) · [第 55 条 · 期限余量](数值规则.lean#L629) · [第 58 条 · 工作日数余量](条文补录002.lean#L520) · [第 59 条 · 工作日数余量](条文补录002.lean#L540) · [第 66 条 · 工作日数余量](条文补录002.lean#L558) · [第 68 条 · 义务](行为规范002.lean#L136) · [第 69 条 · 工作日数余量](条文补录002.lean#L575) · [第 70 条 · 义务](行为规范002.lean#L140) · [第 71 条 · 义务](行为规范002.lean#L144) · [第 72 条 · 义务](行为规范002.lean#L148) · [第 78 条 · 义务](行为规范002.lean#L152) · [第 79 条 · 义务](行为规范002.lean#L156) · [第 87 条 · 罚款区间](条文补录002.lean#L592) · [第 89 条 · 罚款区间](条文补录002.lean#L610) · [第 95 条 · 工作日数余量](条文补录002.lean#L624) |
+| [重庆市城市供水节水条例](原文/重庆市城市供水节水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182a9c7af0182b029ea5c21fb) | 58 | [第 7 条 · 义务](行为规范002.lean#L163) · [第 8 条 · 义务](行为规范002.lean#L167) · [第 9 条 · 义务](行为规范002.lean#L171) · [第 15 条 · 义务](行为规范002.lean#L175) · [第 16 条 · 义务](行为规范002.lean#L179) · [第 17 条 · 义务](行为规范002.lean#L183) · [第 18 条 · 义务](行为规范002.lean#L187) · [第 23 条 · 义务](行为规范002.lean#L191) · [第 24 条 · 义务](行为规范002.lean#L195) · [第 25 条 · 义务](行为规范002.lean#L199) · [第 26 条 · 义务](行为规范002.lean#L203) · [第 27 条 · 义务](行为规范002.lean#L207) · [第 30 条 · 工作日数余量](条文补录002.lean#L639) · [第 33 条 · 义务](行为规范002.lean#L211) · [第 34 条 · 义务](行为规范002.lean#L215) · [第 35 条 · 义务](行为规范002.lean#L219) · [第 37 条 · 义务](行为规范002.lean#L223) · [第 38 条 · 义务](行为规范002.lean#L227) · [第 41 条 · 义务](行为规范002.lean#L231) · [第 42 条 · 义务](行为规范002.lean#L235) · [第 44 条 · 义务](行为规范002.lean#L239) · [第 50 条 · 任一情形](条文补录002.lean#L652) · [第 51 条 · 罚款区间](条文补录002.lean#L670) · [第 52 条 · 罚款区间](数值规则.lean#L646) · [第 53 条 · 罚款区间](条文补录002.lean#L687) · [第 54 条 · 任一情形](条文补录002.lean#L702) |
+| [重庆市城市园林绿化条例](原文/重庆市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179f5d52f0179f9fe5e21051a) | 58 | [第 6 条 · 义务](行为规范002.lean#L246) · [第 7 条 · 义务](行为规范002.lean#L250) · [第 10 条 · 义务](行为规范002.lean#L254) · [第 13 条 · 义务](行为规范002.lean#L258) · [第 17 条 · 义务](行为规范002.lean#L262) · [第 27 条 · 义务](行为规范002.lean#L266) · [第 29 条 · 义务](行为规范002.lean#L270) · [第 31 条 · 工作日数余量](条文补录002.lean#L718) · [第 37 条 · 义务](行为规范002.lean#L274) · [第 39 条 · 义务](行为规范002.lean#L278) · [第 43 条 · 义务](行为规范002.lean#L282) · [第 45 条 · 禁止行为](条文补录002.lean#L735) · [第 50 条 · 罚款区间](条文补录002.lean#L754) · [第 54 条 · 罚款区间](条文补录002.lean#L770) · [第 55 条 · 罚款区间](数值规则.lean#L661) · [第 56 条 · 罚款区间](条文补录002.lean#L783) |
+| [重庆市城市房地产开发经营管理条例](原文/重庆市城市房地产开发经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ab639165af4) | 45 | [第 15 条 · 义务](行为规范002.lean#L289) · [第 16 条 · 日数余量](条文补录002.lean#L796) · [第 17 条 · 义务](行为规范002.lean#L293) · [第 25 条 · 全部条件](条文补录002.lean#L811) · [第 26 条 · 期限余量](数值规则.lean#L674) · [第 27 条 · 全部条件](条文补录002.lean#L828) · [第 28 条 · 日数余量](条文补录002.lean#L846) · [第 30 条 · 义务](行为规范002.lean#L297) · [第 32 条 · 义务](行为规范002.lean#L301) · [第 33 条 · 义务](行为规范002.lean#L305) · [第 34 条 · 义务](行为规范002.lean#L309) · [第 36 条 · 罚款区间](条文补录002.lean#L860) · [第 37 条 · 罚款区间](条文补录002.lean#L873) · [第 38 条 · 罚款区间](条文补录002.lean#L886) · [第 39 条 · 罚款区间](条文补录002.lean#L900) · [第 40 条 · 任一情形](条文补录002.lean#L914) · [第 41 条 · 罚款区间](条文补录002.lean#L930) · [第 42 条 · 罚款区间](条文补录002.lean#L943) |
+| [重庆市城市管线条例](原文/重庆市城市管线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b05fb1e222254) | 52 | [第 7 条 · 义务](行为规范002.lean#L316) · [第 10 条 · 义务](行为规范002.lean#L320) · [第 12 条 · 义务](行为规范002.lean#L324) · [第 14 条 · 义务](行为规范002.lean#L328) · [第 19 条 · 义务](行为规范002.lean#L332) · [第 31 条 · 义务](行为规范002.lean#L336) · [第 32 条 · 义务](行为规范002.lean#L340) · [第 34 条 · 义务](行为规范002.lean#L344) · [第 46 条 · 罚款区间](条文补录002.lean#L956) · [第 47 条 · 罚款区间](条文补录002.lean#L969) · [第 48 条 · 罚款区间](数值规则.lean#L688) · [第 49 条 · 罚款区间](条文补录002.lean#L982) · [第 50 条 · 罚款区间](条文补录002.lean#L997) · [第 52 条 · 施行日](条文补录002.lean#L1010) |
+| [重庆市城镇房地产交易管理条例](原文/重庆市城镇房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f0166a7927287) | 73 | [第 5 条 · 义务](行为规范002.lean#L351) · [第 8 条 · 义务](行为规范002.lean#L355) · [第 11 条 · 工作日数余量](条文补录002.lean#L1023) · [第 15 条 · 期限余量](数值规则.lean#L701) · [第 17 条 · 日数余量](条文补录002.lean#L1037) · [第 19 条 · 日数余量](条文补录002.lean#L1050) · [第 20 条 · 日数余量](条文补录002.lean#L1067) · [第 22 条 · 日数余量](条文补录002.lean#L1081) · [第 26 条 · 日数余量](条文补录002.lean#L1096) · [第 27 条 · 禁止行为](条文补录002.lean#L1111) · [第 33 条 · 任一情形](条文补录002.lean#L1127) · [第 37 条 · 日数余量](条文补录002.lean#L1147) · [第 41 条 · 义务](行为规范002.lean#L359) · [第 43 条 · 日数余量](条文补录002.lean#L1161) · [第 49 条 · 禁止行为](条文补录002.lean#L1181) · [第 52 条 · 义务](行为规范002.lean#L363) · [第 58 条 · 罚款区间](条文补录002.lean#L1202) · [第 61 条 · 罚款区间](条文补录002.lean#L1218) · [第 62 条 · 任一情形](条文补录002.lean#L1231) · [第 65 条 · 罚款区间](条文补录002.lean#L1247) · [第 66 条 · 罚款区间](条文补录002.lean#L1260) |
+| [重庆市基层法律服务条例](原文/重庆市基层法律服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba387fd56334) | 51 | [第 9 条 · 日数余量](条文补录002.lean#L1273) · [第 29 条 · 日数余量](条文补录002.lean#L1286) · [第 30 条 · 期限余量](数值规则.lean#L715) · [第 36 条 · 义务](行为规范002.lean#L370) |
+| [重庆市大气污染防治条例](原文/重庆市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05aba6caa4d0a) | 88 | [第 8 条 · 义务](行为规范002.lean#L377) · [第 20 条 · 义务](行为规范002.lean#L381) · [第 21 条 · 义务](行为规范002.lean#L385) · [第 25 条 · 义务](行为规范002.lean#L389) · [第 36 条 · 禁止](行为规范002.lean#L393) · [第 44 条 · 义务](行为规范002.lean#L397) · [第 52 条 · 义务](行为规范002.lean#L401) · [第 64 条 · 义务](行为规范002.lean#L405) · [第 67 条 · 罚款区间](条文补录002.lean#L1299) · [第 68 条 · 罚款区间](条文补录002.lean#L1312) · [第 69 条 · 罚款区间](条文补录002.lean#L1325) · [第 70 条 · 罚款区间](条文补录002.lean#L1338) · [第 71 条 · 罚款区间](条文补录002.lean#L1356) · [第 72 条 · 罚款区间](条文补录002.lean#L1372) · [第 74 条 · 罚款区间](条文补录002.lean#L1386) · [第 76 条 · 罚款区间](条文补录002.lean#L1399) · [第 77 条 · 罚款区间](数值规则.lean#L729) · [第 78 条 · 罚款区间](条文补录002.lean#L1413) · [第 79 条 · 罚款区间](条文补录002.lean#L1426) · [第 81 条 · 罚款区间](条文补录002.lean#L1439) · [第 82 条 · 罚款区间](条文补录002.lean#L1453) · [第 83 条 · 罚款区间](条文补录002.lean#L1469) |
+| [重庆市大综合一体化行政执法条例](原文/重庆市大综合一体化行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193999e47e526e1) | 27 | [第 6 条 · 义务](行为规范002.lean#L412) · [第 7 条 · 义务](行为规范002.lean#L416) · [第 8 条 · 义务](行为规范002.lean#L420) · [第 10 条 · 义务](行为规范002.lean#L424) · [第 15 条 · 义务](行为规范002.lean#L428) · [第 20 条 · 义务](行为规范002.lean#L432) · [第 23 条 · 义务](行为规范002.lean#L436) · [第 24 条 · 义务](行为规范002.lean#L440) · [第 27 条 · 施行日](条文补录002.lean#L1484) |
+| [重庆市大足石刻保护条例](原文/重庆市大足石刻保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c0c24e0185c3a374ae132a) | 38 | [第 4 条 · 义务](行为规范002.lean#L447) · [第 8 条 · 义务](行为规范002.lean#L451) · [第 9 条 · 义务](行为规范002.lean#L455) · [第 12 条 · 义务](行为规范002.lean#L459) · [第 15 条 · 义务](行为规范002.lean#L463) · [第 16 条 · 义务](行为规范002.lean#L467) · [第 17 条 · 义务](行为规范002.lean#L471) · [第 18 条 · 禁止行为](条文补录002.lean#L1497) · [第 21 条 · 义务](行为规范002.lean#L475) · [第 26 条 · 义务](行为规范002.lean#L479) · [第 31 条 · 罚款区间](条文补录002.lean#L1516) · [第 32 条 · 罚款区间](条文补录002.lean#L1535) · [第 33 条 · 罚款区间](条文补录002.lean#L1552) · [第 34 条 · 罚款区间](数值规则.lean#L742) |
+| [重庆市天然气管理条例](原文/重庆市天然气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b730ba8d7235e) | 65 | [第 5 条 · 义务](行为规范002.lean#L486) · [第 6 条 · 义务](行为规范002.lean#L490) · [第 8 条 · 义务](行为规范002.lean#L494) · [第 20 条 · 期限余量](数值规则.lean#L755) · [第 21 条 · 全部条件](条文补录002.lean#L1565) · [第 26 条 · 义务](行为规范002.lean#L498) · [第 29 条 · 义务](行为规范002.lean#L502) · [第 30 条 · 义务](行为规范002.lean#L506) · [第 31 条 · 义务](行为规范002.lean#L510) · [第 33 条 · 义务](行为规范002.lean#L514) · [第 34 条 · 禁止行为](条文补录002.lean#L1584) · [第 35 条 · 义务](行为规范002.lean#L518) · [第 39 条 · 禁止行为](条文补录002.lean#L1606) · [第 44 条 · 工作日数余量](条文补录002.lean#L1627) · [第 45 条 · 义务](行为规范002.lean#L522) · [第 46 条 · 义务](行为规范002.lean#L526) · [第 50 条 · 义务](行为规范002.lean#L530) · [第 52 条 · 义务](行为规范002.lean#L534) · [第 54 条 · 日数余量](条文补录002.lean#L1642) · [第 56 条 · 罚款区间](条文补录002.lean#L1656) · [第 57 条 · 罚款区间](条文补录002.lean#L1670) · [第 58 条 · 罚款区间](条文补录002.lean#L1689) · [第 59 条 · 罚款区间](条文补录002.lean#L1702) · [第 60 条 · 罚款区间](条文补录002.lean#L1718) · [第 61 条 · 罚款区间](条文补录002.lean#L1736) |
+| [重庆市失业保险条例](原文/重庆市失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286bb1392a26) | 46 | [第 6 条 · 义务](行为规范002.lean#L541) · [第 8 条 · 义务](行为规范002.lean#L545) · [第 11 条 · 义务](行为规范002.lean#L549) · [第 12 条 · 期限余量](数值规则.lean#L769) · [第 21 条 · 工作日数余量](条文补录002.lean#L1753) · [第 31 条 · 罚款区间](条文补录002.lean#L1767) · [第 32 条 · 罚款区间](条文补录002.lean#L1780) · [第 33 条 · 罚款区间](条文补录002.lean#L1796) |
+| [重庆市妇女权益保障条例](原文/重庆市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128652db72412) | 58 | [第 16 条 · 义务](行为规范002.lean#L556) · [第 18 条 · 义务](行为规范002.lean#L560) · [第 22 条 · 义务](行为规范002.lean#L564) · [第 23 条 · 义务](行为规范002.lean#L568) · [第 24 条 · 义务](行为规范002.lean#L572) · [第 25 条 · 义务](行为规范002.lean#L576) · [第 30 条 · 义务](行为规范002.lean#L580) · [第 58 条 · 施行日](条文补录002.lean#L1809) |
+| [重庆市安全生产条例](原文/重庆市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ee4bd34a45efe) | 67 | [第 9 条 · 义务](行为规范002.lean#L587) · [第 10 条 · 义务](行为规范002.lean#L591) · [第 12 条 · 义务](行为规范002.lean#L595) · [第 13 条 · 义务](行为规范002.lean#L599) · [第 22 条 · 义务](行为规范002.lean#L603) · [第 23 条 · 义务](行为规范002.lean#L607) · [第 24 条 · 义务](行为规范002.lean#L611) · [第 25 条 · 义务](行为规范002.lean#L615) · [第 33 条 · 义务](行为规范002.lean#L619) · [第 36 条 · 禁止](行为规范002.lean#L623) · [第 41 条 · 义务](行为规范002.lean#L627) · [第 45 条 · 义务](行为规范002.lean#L631) · [第 48 条 · 义务](行为规范002.lean#L635) · [第 50 条 · 义务](行为规范002.lean#L639) · [第 54 条 · 义务](行为规范002.lean#L643) · [第 56 条 · 期限余量](数值规则.lean#L784) · [第 59 条 · 罚款区间](条文补录002.lean#L1822) · [第 62 条 · 罚款区间](条文补录002.lean#L1835) · [第 64 条 · 义务](行为规范002.lean#L647) · [第 67 条 · 施行日](条文补录002.lean#L1860) |
+| [重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c45e6c22f5a22) | 76 | [第 5 条 · 义务](行为规范002.lean#L654) · [第 6 条 · 义务](行为规范002.lean#L658) · [第 14 条 · 义务](行为规范002.lean#L662) · [第 67 条 · 义务](行为规范002.lean#L666) · [第 69 条 · 义务](行为规范002.lean#L670) · [第 70 条 · 义务](行为规范002.lean#L674) · [第 76 条 · 施行日](条文补录002.lean#L1873) |
+| [重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则](原文/重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178ca0a1ebc7ee7) | 65 | [第 16 条 · 期限余量](数值规则.lean#L802) · [第 31 条 · 日数余量](条文补录002.lean#L1886) · [第 41 条 · 义务](行为规范002.lean#L681) · [第 52 条 · 禁止](行为规范002.lean#L685) |
+| [重庆市实施《中华人民共和国公共文化服务保障法》办法](原文/重庆市实施《中华人民共和国公共文化服务保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172b60315840008) | 53 | [第 5 条 · 义务](行为规范002.lean#L692) · [第 7 条 · 义务](行为规范002.lean#L696) · [第 8 条 · 义务](行为规范002.lean#L700) · [第 16 条 · 义务](行为规范002.lean#L704) · [第 19 条 · 义务](行为规范002.lean#L708) · [第 20 条 · 义务](行为规范002.lean#L712) · [第 23 条 · 义务](行为规范002.lean#L716) · [第 28 条 · 义务](行为规范002.lean#L720) · [第 34 条 · 义务](行为规范002.lean#L724) · [第 36 条 · 义务](行为规范002.lean#L728) · [第 37 条 · 义务](行为规范002.lean#L732) · [第 42 条 · 义务](行为规范002.lean#L736) · [第 45 条 · 义务](行为规范002.lean#L740) · [第 53 条 · 施行日](条文补录002.lean#L1899) |
 | [重庆市实施《中华人民共和国农村土地承包法》办法](原文/重庆市实施《中华人民共和国农村土地承包法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92e0b4017ca23d366a07e5) | 36 | [第 12 条 · 任一情形](条文补录002.lean#L1912) · [第 17 条 · 期限余量](数值规则.lean#L816) · [第 18 条 · 日数余量](条文补录002.lean#L1931) · [第 31 条 · 任一情形](条文补录002.lean#L1944) · [第 32 条 · 日数余量](条文补录002.lean#L1963) |
-| [重庆市实施《中华人民共和国农民专业合作社法》办法](原文/重庆市实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183ba5826b5657d) | 34 | [第 15 条 · 期限余量](数值规则.lean#L829) · [第 34 条 · 施行日](条文补录002.lean#L1978) |
-| [重庆市实施《中华人民共和国反家庭暴力法》办法](原文/重庆市实施《中华人民共和国反家庭暴力法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e019172d314cb6ba0) | 45 | [第 26 条 · 任一情形](条文补录002.lean#L1991) · [第 28 条 · 期限余量](数值规则.lean#L842) |
-| [重庆市实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](原文/重庆市实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d752818ee5b63) | 90 | [第 38 条 · 期限余量](数值规则.lean#L856) · [第 62 条 · 日数余量](条文补录002.lean#L2010) · [第 73 条 · 日数余量](条文补录002.lean#L2023) · [第 86 条 · 任一情形](条文补录002.lean#L2038) · [第 89 条 · 日数余量](条文补录002.lean#L2060) · [第 90 条 · 施行日](条文补录002.lean#L2073) |
+| [重庆市实施《中华人民共和国农民专业合作社法》办法](原文/重庆市实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183ba5826b5657d) | 34 | [第 5 条 · 义务](行为规范002.lean#L747) · [第 6 条 · 义务](行为规范002.lean#L751) · [第 15 条 · 期限余量](数值规则.lean#L829) · [第 21 条 · 义务](行为规范002.lean#L755) · [第 23 条 · 义务](行为规范002.lean#L759) · [第 34 条 · 施行日](条文补录002.lean#L1978) |
+| [重庆市实施《中华人民共和国反家庭暴力法》办法](原文/重庆市实施《中华人民共和国反家庭暴力法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e019172d314cb6ba0) | 45 | [第 13 条 · 义务](行为规范002.lean#L766) · [第 14 条 · 义务](行为规范002.lean#L770) · [第 15 条 · 义务](行为规范002.lean#L774) · [第 18 条 · 义务](行为规范002.lean#L778) · [第 26 条 · 任一情形](条文补录002.lean#L1991) · [第 27 条 · 义务](行为规范002.lean#L782) · [第 28 条 · 期限余量](数值规则.lean#L842) |
+| [重庆市实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](原文/重庆市实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d752818ee5b63) | 90 | [第 26 条 · 义务](行为规范002.lean#L789) · [第 38 条 · 期限余量](数值规则.lean#L856) · [第 62 条 · 日数余量](条文补录002.lean#L2010) · [第 73 条 · 日数余量](条文补录002.lean#L2023) · [第 86 条 · 任一情形](条文补录002.lean#L2038) · [第 89 条 · 日数余量](条文补录002.lean#L2060) · [第 90 条 · 施行日](条文补录002.lean#L2073) |
 | [重庆市实施《中华人民共和国国家赔偿法》办法](原文/重庆市实施《中华人民共和国国家赔偿法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285868bc17bd) | 65 | [第 19 条 · 任一情形](条文补录002.lean#L2086) · [第 24 条 · 日数余量](条文补录002.lean#L2103) · [第 25 条 · 期限余量](数值规则.lean#L870) · [第 26 条 · 日数余量](条文补录002.lean#L2118) · [第 39 条 · 日数余量](条文补录002.lean#L2131) · [第 50 条 · 日数余量](条文补录002.lean#L2145) · [第 51 条 · 工作日数余量](条文补录002.lean#L2161) · [第 53 条 · 日数余量](条文补录002.lean#L2182) · [第 58 条 · 日数余量](条文补录002.lean#L2195) · [第 60 条 · 日数余量](条文补录002.lean#L2210) · [第 65 条 · 施行日](条文补录002.lean#L2224) |
-| [重庆市实施《中华人民共和国国旗法》办法](原文/重庆市实施《中华人民共和国国旗法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017673c7f4180798) | 26 | [第 17 条 · 禁止行为](条文补录002.lean#L2237) · [第 20 条 · 罚款区间](数值规则.lean#L884) · [第 22 条 · 罚款区间](条文补录002.lean#L2255) · [第 23 条 · 罚款区间](条文补录002.lean#L2268) |
-| [重庆市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/重庆市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612874543f323e) | 30 | [第 25 条 · 期限余量](数值规则.lean#L897) · [第 30 条 · 施行日](条文补录002.lean#L2283) |
-| [重庆市实施《中华人民共和国文物保护法》办法](原文/重庆市实施《中华人民共和国文物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbc289d224ea) | 31 | [第 14 条 · 期限余量](数值规则.lean#L911) |
-| [重庆市实施《中华人民共和国村民委员会组织法》办法](原文/重庆市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f23f71e57) | 44 | [第 12 条 · 日数余量](条文补录002.lean#L2296) · [第 14 条 · 日数余量](条文补录002.lean#L2310) · [第 30 条 · 日数余量](条文补录002.lean#L2327) · [第 31 条 · 日数余量](条文补录002.lean#L2340) · [第 32 条 · 期限余量](数值规则.lean#L924) · [第 35 条 · 日数余量](条文补录002.lean#L2354) · [第 36 条 · 日数余量](条文补录002.lean#L2368) · [第 37 条 · 日数余量](条文补录002.lean#L2385) · [第 40 条 · 日数余量](条文补录002.lean#L2402) · [第 42 条 · 任一情形](条文补录002.lean#L2422) · [第 44 条 · 施行日](条文补录002.lean#L2438) |
-| [重庆市实施《中华人民共和国母婴保健法》办法](原文/重庆市实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb5e002208d5) | 47 | [第 13 条 · 期限余量](数值规则.lean#L939) · [第 16 条 · 任一情形](条文补录002.lean#L2451) |
-| [重庆市实施《中华人民共和国民族区域自治法》办法](原文/重庆市实施《中华人民共和国民族区域自治法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f41b5f3428) | 43 | [第 43 条 · 施行日](条文补录002.lean#L2471) |
-| [重庆市实施《中华人民共和国水土保持法》办法](原文/重庆市实施《中华人民共和国水土保持法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb4c26a20384) | 43 | [第 40 条 · 罚款区间](数值规则.lean#L953) |
-| [重庆市实施《中华人民共和国渔业法》办法](原文/重庆市实施《中华人民共和国渔业法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f019048a36de75b73) | 43 | [第 8 条 · 期限余量](数值规则.lean#L966) · [第 35 条 · 任一情形](条文补录002.lean#L2484) · [第 36 条 · 罚款区间](条文补录002.lean#L2505) · [第 37 条 · 罚款区间](条文补录002.lean#L2526) · [第 38 条 · 罚款区间](条文补录002.lean#L2546) |
+| [重庆市实施《中华人民共和国国旗法》办法](原文/重庆市实施《中华人民共和国国旗法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017673c7f4180798) | 26 | [第 5 条 · 义务](行为规范002.lean#L796) · [第 17 条 · 禁止行为](条文补录002.lean#L2237) · [第 19 条 · 义务](行为规范002.lean#L800) · [第 20 条 · 罚款区间](数值规则.lean#L884) · [第 22 条 · 罚款区间](条文补录002.lean#L2255) · [第 23 条 · 罚款区间](条文补录002.lean#L2268) |
+| [重庆市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/重庆市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612874543f323e) | 30 | [第 4 条 · 义务](行为规范002.lean#L807) · [第 8 条 · 义务](行为规范002.lean#L811) · [第 18 条 · 义务](行为规范002.lean#L815) · [第 25 条 · 期限余量](数值规则.lean#L897) · [第 30 条 · 施行日](条文补录002.lean#L2283) |
+| [重庆市实施《中华人民共和国文物保护法》办法](原文/重庆市实施《中华人民共和国文物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbc289d224ea) | 31 | [第 4 条 · 义务](行为规范002.lean#L822) · [第 6 条 · 义务](行为规范002.lean#L826) · [第 8 条 · 义务](行为规范002.lean#L830) · [第 13 条 · 义务](行为规范002.lean#L834) · [第 14 条 · 期限余量](数值规则.lean#L911) · [第 17 条 · 义务](行为规范002.lean#L838) · [第 22 条 · 义务](行为规范002.lean#L842) |
+| [重庆市实施《中华人民共和国村民委员会组织法》办法](原文/重庆市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f23f71e57) | 44 | [第 12 条 · 日数余量](条文补录002.lean#L2296) · [第 13 条 · 义务](行为规范002.lean#L849) · [第 14 条 · 日数余量](条文补录002.lean#L2310) · [第 30 条 · 日数余量](条文补录002.lean#L2327) · [第 31 条 · 日数余量](条文补录002.lean#L2340) · [第 32 条 · 期限余量](数值规则.lean#L924) · [第 35 条 · 日数余量](条文补录002.lean#L2354) · [第 36 条 · 日数余量](条文补录002.lean#L2368) · [第 37 条 · 日数余量](条文补录002.lean#L2385) · [第 38 条 · 义务](行为规范002.lean#L853) · [第 40 条 · 日数余量](条文补录002.lean#L2402) · [第 42 条 · 任一情形](条文补录002.lean#L2422) · [第 44 条 · 施行日](条文补录002.lean#L2438) |
+| [重庆市实施《中华人民共和国母婴保健法》办法](原文/重庆市实施《中华人民共和国母婴保健法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb5e002208d5) | 47 | [第 8 条 · 义务](行为规范002.lean#L860) · [第 11 条 · 义务](行为规范002.lean#L864) · [第 13 条 · 期限余量](数值规则.lean#L939) · [第 16 条 · 任一情形](条文补录002.lean#L2451) · [第 29 条 · 义务](行为规范002.lean#L868) |
+| [重庆市实施《中华人民共和国民族区域自治法》办法](原文/重庆市实施《中华人民共和国民族区域自治法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f41b5f3428) | 43 | [第 4 条 · 义务](行为规范002.lean#L875) · [第 5 条 · 义务](行为规范002.lean#L879) · [第 8 条 · 义务](行为规范002.lean#L883) · [第 9 条 · 义务](行为规范002.lean#L887) · [第 11 条 · 义务](行为规范002.lean#L891) · [第 13 条 · 义务](行为规范002.lean#L895) · [第 14 条 · 义务](行为规范002.lean#L899) · [第 16 条 · 义务](行为规范002.lean#L903) · [第 18 条 · 义务](行为规范002.lean#L907) · [第 19 条 · 义务](行为规范002.lean#L911) · [第 20 条 · 义务](行为规范002.lean#L915) · [第 21 条 · 义务](行为规范002.lean#L919) · [第 25 条 · 义务](行为规范002.lean#L923) · [第 26 条 · 义务](行为规范002.lean#L927) · [第 27 条 · 义务](行为规范002.lean#L931) · [第 28 条 · 义务](行为规范002.lean#L935) · [第 29 条 · 义务](行为规范002.lean#L939) · [第 30 条 · 义务](行为规范002.lean#L943) · [第 31 条 · 义务](行为规范002.lean#L947) · [第 33 条 · 义务](行为规范002.lean#L951) · [第 34 条 · 义务](行为规范002.lean#L955) · [第 36 条 · 义务](行为规范002.lean#L959) · [第 37 条 · 义务](行为规范002.lean#L963) · [第 39 条 · 义务](行为规范002.lean#L967) · [第 43 条 · 施行日](条文补录002.lean#L2471) |
+| [重庆市实施《中华人民共和国水土保持法》办法](原文/重庆市实施《中华人民共和国水土保持法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb4c26a20384) | 43 | [第 9 条 · 义务](行为规范002.lean#L974) · [第 10 条 · 义务](行为规范002.lean#L978) · [第 29 条 · 义务](行为规范002.lean#L982) · [第 30 条 · 义务](行为规范002.lean#L986) · [第 40 条 · 罚款区间](数值规则.lean#L953) |
+| [重庆市实施《中华人民共和国渔业法》办法](原文/重庆市实施《中华人民共和国渔业法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f019048a36de75b73) | 43 | [第 5 条 · 禁止](行为规范002.lean#L993) · [第 8 条 · 期限余量](数值规则.lean#L966) · [第 19 条 · 义务](行为规范002.lean#L997) · [第 21 条 · 义务](行为规范002.lean#L1001) · [第 24 条 · 义务](行为规范002.lean#L1005) · [第 35 条 · 任一情形](条文补录002.lean#L2484) · [第 36 条 · 罚款区间](条文补录002.lean#L2505) · [第 37 条 · 罚款区间](条文补录002.lean#L2526) · [第 38 条 · 罚款区间](条文补录002.lean#L2546) |
 | [重庆市实施《中华人民共和国红十字会法》办法](原文/重庆市实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744764a84b063e) | 30 | [第 21 条 · 期限余量](数值规则.lean#L981) · [第 30 条 · 施行日](条文补录002.lean#L2559) |
-| [重庆市实施《中华人民共和国集会游行示威法》办法](原文/重庆市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286608f124db) | 24 | [第 10 条 · 期限余量](数值规则.lean#L998) · [第 13 条 · 任一情形](条文补录002.lean#L2572) |
-| [重庆市审计条例](原文/重庆市审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b47344b4f79d7) | 51 | [第 12 条 · 禁止行为](条文补录002.lean#L2589) · [第 32 条 · 期限余量](数值规则.lean#L1011) · [第 47 条 · 任一情形](条文补录002.lean#L2608) |
+| [重庆市实施《中华人民共和国集会游行示威法》办法](原文/重庆市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286608f124db) | 24 | [第 3 条 · 义务](行为规范002.lean#L1012) · [第 10 条 · 期限余量](数值规则.lean#L998) · [第 13 条 · 任一情形](条文补录002.lean#L2572) |
+| [重庆市审计条例](原文/重庆市审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b47344b4f79d7) | 51 | [第 7 条 · 义务](行为规范002.lean#L1019) · [第 11 条 · 义务](行为规范002.lean#L1023) · [第 12 条 · 禁止行为](条文补录002.lean#L2589) · [第 13 条 · 义务](行为规范002.lean#L1027) · [第 16 条 · 义务](行为规范002.lean#L1031) · [第 20 条 · 义务](行为规范002.lean#L1035) · [第 21 条 · 义务](行为规范002.lean#L1039) · [第 32 条 · 期限余量](数值规则.lean#L1011) · [第 35 条 · 义务](行为规范002.lean#L1043) · [第 36 条 · 义务](行为规范002.lean#L1047) · [第 37 条 · 义务](行为规范002.lean#L1051) · [第 41 条 · 义务](行为规范002.lean#L1055) · [第 42 条 · 义务](行为规范002.lean#L1059) · [第 45 条 · 义务](行为规范002.lean#L1063) · [第 47 条 · 任一情形](条文补录002.lean#L2608) |
 | [重庆市宪法宣誓实施办法](原文/重庆市宪法宣誓实施办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf7016699f10ca7064e) | 13 | [第 9 条 · 期限余量](数值规则.lean#L1027) · [第 13 条 · 施行日](条文补录003.lean#L14) |
-| [重庆市就业促进条例](原文/重庆市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05ac81da71244) | 52 | [第 30 条 · 日数余量](条文补录003.lean#L27) · [第 48 条 · 罚款区间](数值规则.lean#L1042) |
-| [重庆市居民委员会选举办法](原文/重庆市居民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b0752d89a38fe) | 56 | [第 18 条 · 日数余量](条文补录003.lean#L41) · [第 21 条 · 日数余量](条文补录003.lean#L55) · [第 31 条 · 日数余量](条文补录003.lean#L71) · [第 33 条 · 日数余量](条文补录003.lean#L85) · [第 34 条 · 任一情形](条文补录003.lean#L99) · [第 35 条 · 日数余量](条文补录003.lean#L120) · [第 36 条 · 日数余量](条文补录003.lean#L134) · [第 37 条 · 日数余量](条文补录003.lean#L148) · [第 40 条 · 日数余量](条文补录003.lean#L162) · [第 43 条 · 任一情形](条文补录003.lean#L179) · [第 44 条 · 日数余量](条文补录003.lean#L195) · [第 45 条 · 任一情形](条文补录003.lean#L211) · [第 46 条 · 期限余量](数值规则.lean#L1057) · [第 47 条 · 日数余量](条文补录003.lean#L228) · [第 48 条 · 日数余量](条文补录003.lean#L244) · [第 56 条 · 施行日](条文补录003.lean#L257) |
-| [重庆市川剧保护传承条例](原文/重庆市川剧保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019172dc98ce541b) | 32 | [第 32 条 · 施行日](条文补录003.lean#L270) |
-| [重庆市工业设计促进条例](原文/重庆市工业设计促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01929d17294542e8) | 25 | [第 25 条 · 施行日](条文补录003.lean#L283) |
-| [重庆市市容环境卫生管理条例](原文/重庆市市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05ad46bcc4f48) | 76 | [第 18 条 · 罚款区间](条文补录003.lean#L296) · [第 20 条 · 罚款区间](条文补录003.lean#L313) · [第 21 条 · 罚款区间](条文补录003.lean#L327) · [第 23 条 · 罚款区间](条文补录003.lean#L341) · [第 24 条 · 罚款区间](条文补录003.lean#L355) · [第 25 条 · 罚款区间](条文补录003.lean#L369) · [第 26 条 · 罚款区间](条文补录003.lean#L383) · [第 30 条 · 罚款区间](条文补录003.lean#L397) · [第 31 条 · 罚款区间](条文补录003.lean#L411) · [第 32 条 · 罚款区间](条文补录003.lean#L426) · [第 36 条 · 罚款区间](条文补录003.lean#L441) · [第 37 条 · 罚款区间](条文补录003.lean#L455) · [第 38 条 · 罚款区间](条文补录003.lean#L469) · [第 43 条 · 罚款区间](条文补录003.lean#L488) · [第 45 条 · 罚款区间](条文补录003.lean#L508) · [第 49 条 · 罚款区间](条文补录003.lean#L522) · [第 51 条 · 罚款区间](条文补录003.lean#L537) · [第 52 条 · 罚款区间](条文补录003.lean#L552) · [第 53 条 · 罚款区间](条文补录003.lean#L567) · [第 59 条 · 期限余量](数值规则.lean#L1070) · [第 60 条 · 罚款区间](条文补录003.lean#L582) · [第 61 条 · 罚款区间](条文补录003.lean#L596) · [第 62 条 · 罚款区间](条文补录003.lean#L609) · [第 63 条 · 罚款区间](条文补录003.lean#L623) · [第 65 条 · 罚款区间](条文补录003.lean#L637) |
-| [重庆市市政设施管理条例](原文/重庆市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199cd22da1452bc) | 62 | [第 46 条 · 期限余量](数值规则.lean#L1088) · [第 50 条 · 禁止行为](条文补录003.lean#L654) · [第 55 条 · 罚款区间](条文补录003.lean#L674) |
-| [重庆市建筑管理条例](原文/重庆市建筑管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5e270199cd2195d04d61) | 64 | [第 8 条 · 期限余量](数值规则.lean#L1102) · [第 13 条 · 日数余量](条文补录003.lean#L694) · [第 55 条 · 全部条件](条文补录003.lean#L708) · [第 60 条 · 罚款区间](条文补录003.lean#L727) · [第 61 条 · 罚款区间](条文补录003.lean#L751) |
-| [重庆市建筑节能条例](原文/重庆市建筑节能条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d5c4ab60652) | 42 | [第 18 条 · 日数余量](条文补录003.lean#L771) · [第 35 条 · 任一情形](条文补录003.lean#L786) · [第 36 条 · 任一情形](条文补录003.lean#L809) · [第 38 条 · 罚款区间](数值规则.lean#L1122) |
-| [重庆市建设工程勘察设计管理条例](原文/重庆市建设工程勘察设计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d5ef9660565) | 49 | [第 7 条 · 工作日数余量](条文补录003.lean#L825) · [第 12 条 · 工作日数余量](条文补录003.lean#L840) · [第 19 条 · 期限余量](数值规则.lean#L1135) · [第 20 条 · 日数余量](条文补录003.lean#L855) · [第 32 条 · 工作日数余量](条文补录003.lean#L868) · [第 35 条 · 工作日数余量](条文补录003.lean#L882) · [第 42 条 · 罚款区间](条文补录003.lean#L896) · [第 43 条 · 罚款区间](条文补录003.lean#L909) · [第 44 条 · 罚款区间](条文补录003.lean#L925) |
-| [重庆市开发区条例](原文/重庆市开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194d9422f593fcb) | 56 | [第 56 条 · 施行日](条文补录003.lean#L938) |
-| [重庆市志愿服务条例](原文/重庆市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199cd24006a5047) | 41 | [第 21 条 · 任一情形](条文补录003.lean#L951) |
-| [重庆市惩治拐卖妇女儿童条例](原文/重庆市惩治拐卖妇女儿童条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128752c7b3313) | 24 | [第 9 条 · 罚款区间](数值规则.lean#L1149) · [第 10 条 · 罚款区间](条文补录003.lean#L971) · [第 11 条 · 罚款区间](条文补录003.lean#L985) · [第 23 条 · 日数余量](条文补录003.lean#L998) |
+| [重庆市就业促进条例](原文/重庆市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05ac81da71244) | 52 | [第 27 条 · 义务](行为规范002.lean#L1070) · [第 29 条 · 义务](行为规范002.lean#L1074) · [第 30 条 · 日数余量](条文补录003.lean#L27) · [第 35 条 · 义务](行为规范002.lean#L1078) · [第 40 条 · 义务](行为规范002.lean#L1082) · [第 42 条 · 义务](行为规范002.lean#L1086) · [第 43 条 · 义务](行为规范002.lean#L1090) · [第 45 条 · 义务](行为规范002.lean#L1094) · [第 48 条 · 罚款区间](数值规则.lean#L1042) · [第 51 条 · 义务](行为规范002.lean#L1098) |
+| [重庆市居民委员会选举办法](原文/重庆市居民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b0752d89a38fe) | 56 | [第 18 条 · 日数余量](条文补录003.lean#L41) · [第 21 条 · 日数余量](条文补录003.lean#L55) · [第 22 条 · 义务](行为规范002.lean#L1105) · [第 31 条 · 日数余量](条文补录003.lean#L71) · [第 33 条 · 日数余量](条文补录003.lean#L85) · [第 34 条 · 任一情形](条文补录003.lean#L99) · [第 35 条 · 日数余量](条文补录003.lean#L120) · [第 36 条 · 日数余量](条文补录003.lean#L134) · [第 37 条 · 日数余量](条文补录003.lean#L148) · [第 40 条 · 日数余量](条文补录003.lean#L162) · [第 41 条 · 义务](行为规范002.lean#L1109) · [第 43 条 · 任一情形](条文补录003.lean#L179) · [第 44 条 · 日数余量](条文补录003.lean#L195) · [第 45 条 · 任一情形](条文补录003.lean#L211) · [第 46 条 · 期限余量](数值规则.lean#L1057) · [第 47 条 · 日数余量](条文补录003.lean#L228) · [第 48 条 · 日数余量](条文补录003.lean#L244) · [第 56 条 · 施行日](条文补录003.lean#L257) |
+| [重庆市川剧保护传承条例](原文/重庆市川剧保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019172dc98ce541b) | 32 | [第 5 条 · 义务](行为规范002.lean#L1116) · [第 9 条 · 义务](行为规范002.lean#L1120) · [第 15 条 · 义务](行为规范002.lean#L1124) · [第 18 条 · 义务](行为规范002.lean#L1128) · [第 26 条 · 义务](行为规范002.lean#L1132) · [第 28 条 · 义务](行为规范002.lean#L1136) · [第 32 条 · 施行日](条文补录003.lean#L270) |
+| [重庆市工业设计促进条例](原文/重庆市工业设计促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01929d17294542e8) | 25 | [第 7 条 · 义务](行为规范002.lean#L1143) · [第 25 条 · 施行日](条文补录003.lean#L283) |
+| [重庆市市容环境卫生管理条例](原文/重庆市市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05ad46bcc4f48) | 76 | [第 6 条 · 义务](行为规范003.lean#L12) · [第 18 条 · 罚款区间](条文补录003.lean#L296) · [第 20 条 · 罚款区间](条文补录003.lean#L313) · [第 21 条 · 罚款区间](条文补录003.lean#L327) · [第 23 条 · 罚款区间](条文补录003.lean#L341) · [第 24 条 · 罚款区间](条文补录003.lean#L355) · [第 25 条 · 罚款区间](条文补录003.lean#L369) · [第 26 条 · 罚款区间](条文补录003.lean#L383) · [第 27 条 · 义务](行为规范003.lean#L16) · [第 30 条 · 罚款区间](条文补录003.lean#L397) · [第 31 条 · 罚款区间](条文补录003.lean#L411) · [第 32 条 · 罚款区间](条文补录003.lean#L426) · [第 34 条 · 义务](行为规范003.lean#L20) · [第 36 条 · 罚款区间](条文补录003.lean#L441) · [第 37 条 · 罚款区间](条文补录003.lean#L455) · [第 38 条 · 罚款区间](条文补录003.lean#L469) · [第 40 条 · 义务](行为规范003.lean#L24) · [第 43 条 · 罚款区间](条文补录003.lean#L488) · [第 45 条 · 罚款区间](条文补录003.lean#L508) · [第 47 条 · 义务](行为规范003.lean#L28) · [第 49 条 · 罚款区间](条文补录003.lean#L522) · [第 51 条 · 罚款区间](条文补录003.lean#L537) · [第 52 条 · 罚款区间](条文补录003.lean#L552) · [第 53 条 · 罚款区间](条文补录003.lean#L567) · [第 59 条 · 期限余量](数值规则.lean#L1070) · [第 60 条 · 罚款区间](条文补录003.lean#L582) · [第 61 条 · 罚款区间](条文补录003.lean#L596) · [第 62 条 · 罚款区间](条文补录003.lean#L609) · [第 63 条 · 罚款区间](条文补录003.lean#L623) · [第 65 条 · 罚款区间](条文补录003.lean#L637) · [第 66 条 · 义务](行为规范003.lean#L32) · [第 67 条 · 义务](行为规范003.lean#L36) · [第 68 条 · 义务](行为规范003.lean#L40) · [第 71 条 · 义务](行为规范003.lean#L44) · [第 72 条 · 义务](行为规范003.lean#L48) |
+| [重庆市市政设施管理条例](原文/重庆市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199cd22da1452bc) | 62 | [第 6 条 · 义务](行为规范003.lean#L55) · [第 17 条 · 义务](行为规范003.lean#L59) · [第 19 条 · 义务](行为规范003.lean#L63) · [第 32 条 · 义务](行为规范003.lean#L67) · [第 33 条 · 义务](行为规范003.lean#L71) · [第 46 条 · 期限余量](数值规则.lean#L1088) · [第 50 条 · 禁止行为](条文补录003.lean#L654) · [第 54 条 · 义务](行为规范003.lean#L75) · [第 55 条 · 罚款区间](条文补录003.lean#L674) · [第 60 条 · 义务](行为规范003.lean#L79) |
+| [重庆市建筑管理条例](原文/重庆市建筑管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5e270199cd2195d04d61) | 64 | [第 8 条 · 期限余量](数值规则.lean#L1102) · [第 9 条 · 义务](行为规范003.lean#L86) · [第 13 条 · 日数余量](条文补录003.lean#L694) · [第 19 条 · 义务](行为规范003.lean#L90) · [第 24 条 · 义务](行为规范003.lean#L94) · [第 25 条 · 禁止](行为规范003.lean#L98) · [第 28 条 · 义务](行为规范003.lean#L102) · [第 37 条 · 义务](行为规范003.lean#L106) · [第 49 条 · 义务](行为规范003.lean#L110) · [第 55 条 · 全部条件](条文补录003.lean#L708) · [第 60 条 · 罚款区间](条文补录003.lean#L727) · [第 61 条 · 罚款区间](条文补录003.lean#L751) |
+| [重庆市建筑节能条例](原文/重庆市建筑节能条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d5c4ab60652) | 42 | [第 7 条 · 义务](行为规范003.lean#L117) · [第 17 条 · 义务](行为规范003.lean#L121) · [第 18 条 · 日数余量](条文补录003.lean#L771) · [第 20 条 · 义务](行为规范003.lean#L125) · [第 35 条 · 任一情形](条文补录003.lean#L786) · [第 36 条 · 任一情形](条文补录003.lean#L809) · [第 38 条 · 罚款区间](数值规则.lean#L1122) |
+| [重庆市建设工程勘察设计管理条例](原文/重庆市建设工程勘察设计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d5ef9660565) | 49 | [第 7 条 · 工作日数余量](条文补录003.lean#L825) · [第 9 条 · 义务](行为规范003.lean#L132) · [第 12 条 · 工作日数余量](条文补录003.lean#L840) · [第 19 条 · 期限余量](数值规则.lean#L1135) · [第 20 条 · 日数余量](条文补录003.lean#L855) · [第 32 条 · 工作日数余量](条文补录003.lean#L868) · [第 35 条 · 工作日数余量](条文补录003.lean#L882) · [第 37 条 · 禁止](行为规范003.lean#L136) · [第 42 条 · 罚款区间](条文补录003.lean#L896) · [第 43 条 · 罚款区间](条文补录003.lean#L909) · [第 44 条 · 罚款区间](条文补录003.lean#L925) |
+| [重庆市开发区条例](原文/重庆市开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194d9422f593fcb) | 56 | [第 13 条 · 义务](行为规范003.lean#L143) · [第 22 条 · 义务](行为规范003.lean#L147) · [第 23 条 · 义务](行为规范003.lean#L151) · [第 56 条 · 施行日](条文补录003.lean#L938) |
+| [重庆市志愿服务条例](原文/重庆市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199cd24006a5047) | 41 | [第 14 条 · 义务](行为规范003.lean#L158) · [第 17 条 · 义务](行为规范003.lean#L162) · [第 21 条 · 任一情形](条文补录003.lean#L951) · [第 32 条 · 义务](行为规范003.lean#L166) · [第 34 条 · 义务](行为规范003.lean#L170) |
+| [重庆市惩治拐卖妇女儿童条例](原文/重庆市惩治拐卖妇女儿童条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128752c7b3313) | 24 | [第 4 条 · 义务](行为规范003.lean#L177) · [第 9 条 · 罚款区间](数值规则.lean#L1149) · [第 10 条 · 罚款区间](条文补录003.lean#L971) · [第 11 条 · 罚款区间](条文补录003.lean#L985) · [第 23 条 · 日数余量](条文补录003.lean#L998) |
 | [重庆市户外广告管理条例](原文/重庆市户外广告管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d622cc5067f) | 38 | [第 9 条 · 工作日数余量](条文补录003.lean#L1011) · [第 14 条 · 工作日数余量](条文补录003.lean#L1025) · [第 17 条 · 日数余量](条文补录003.lean#L1040) · [第 25 条 · 期限余量](数值规则.lean#L1168) · [第 29 条 · 罚款区间](条文补录003.lean#L1055) · [第 30 条 · 罚款区间](条文补录003.lean#L1074) |
-| [重庆市技术市场条例](原文/重庆市技术市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f11611e42) | 36 | [第 13 条 · 禁止行为](条文补录003.lean#L1089) |
-| [重庆市招标投标条例](原文/重庆市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01974365460f1f43) | 81 | [第 17 条 · 禁止行为](条文补录003.lean#L1108) · [第 28 条 · 任一情形](条文补录003.lean#L1132) · [第 29 条 · 任一情形](条文补录003.lean#L1150) · [第 30 条 · 任一情形](条文补录003.lean#L1170) · [第 34 条 · 任一情形](条文补录003.lean#L1189) · [第 35 条 · 任一情形](条文补录003.lean#L1208) · [第 38 条 · 禁止行为](条文补录003.lean#L1225) · [第 48 条 · 日数余量](条文补录003.lean#L1248) · [第 49 条 · 日数余量](条文补录003.lean#L1263) · [第 58 条 · 期限余量](数值规则.lean#L1182) · [第 65 条 · 禁止行为](条文补录003.lean#L1277) · [第 67 条 · 任一情形](条文补录003.lean#L1298) · [第 68 条 · 任一情形](条文补录003.lean#L1317) · [第 73 条 · 罚款区间](条文补录003.lean#L1335) · [第 74 条 · 罚款区间](条文补录003.lean#L1352) · [第 76 条 · 罚款区间](条文补录003.lean#L1365) · [第 78 条 · 罚款区间](条文补录003.lean#L1379) · [第 81 条 · 施行日](条文补录003.lean#L1393) |
-| [重庆市推进科技创新中心建设条例](原文/重庆市推进科技创新中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019ff47068af51fc) | 25 | [第 25 条 · 施行日](条文补录003.lean#L1406) |
-| [重庆市教育督导条例](原文/重庆市教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280fcba1503a) | 39 | [第 26 条 · 日数余量](条文补录003.lean#L1419) · [第 27 条 · 日数余量](条文补录003.lean#L1435) · [第 28 条 · 期限余量](数值规则.lean#L1196) · [第 39 条 · 施行日](条文补录003.lean#L1450) |
-| [重庆市散居少数民族权益保障条例](原文/重庆市散居少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128762272340a) | 39 | [第 35 条 · 罚款区间](数值规则.lean#L1211) · [第 36 条 · 罚款区间](条文补录003.lean#L1463) |
-| [重庆市数字经济促进条例](原文/重庆市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d901dc3a84734) | 53 | [第 53 条 · 施行日](条文补录003.lean#L1476) |
-| [重庆市数据安全管理条例](原文/重庆市数据安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a64019fff226fd740f4) | 45 | [第 19 条 · 禁止行为](条文补录003.lean#L1489) · [第 21 条 · 期限余量](数值规则.lean#L1224) · [第 45 条 · 施行日](条文补录003.lean#L1506) |
-| [重庆市旅游条例](原文/重庆市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da01842d59f6580576) | 76 | [第 35 条 · 禁止行为](条文补录003.lean#L1519) · [第 51 条 · 禁止行为](条文补录003.lean#L1541) · [第 65 条 · 工作日数余量](条文补录003.lean#L1561) · [第 68 条 · 罚款区间](条文补录003.lean#L1575) · [第 69 条 · 罚款区间](条文补录003.lean#L1591) · [第 70 条 · 罚款区间](数值规则.lean#L1244) · [第 71 条 · 罚款区间](条文补录003.lean#L1604) · [第 72 条 · 罚款区间](条文补录003.lean#L1617) · [第 73 条 · 任一情形](条文补录003.lean#L1630) |
-| [重庆市智能网联汽车发展促进条例](原文/重庆市智能网联汽车发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a14368a6bf5df7) | 47 | [第 25 条 · 全部条件](条文补录003.lean#L1647) · [第 26 条 · 全部条件](条文补录003.lean#L1665) · [第 47 条 · 施行日](条文补录003.lean#L1682) |
-| [重庆市未成年人保护条例](原文/重庆市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128761d993405) | 66 | [第 54 条 · 罚款区间](数值规则.lean#L1257) · [第 57 条 · 罚款区间](条文补录003.lean#L1695) · [第 58 条 · 罚款区间](条文补录003.lean#L1708) · [第 61 条 · 罚款区间](条文补录003.lean#L1724) |
-| [重庆市村民委员会选举办法](原文/重庆市村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b11c7aec901ce) | 58 | [第 19 条 · 日数余量](条文补录003.lean#L1738) · [第 23 条 · 日数余量](条文补录003.lean#L1752) · [第 33 条 · 日数余量](条文补录003.lean#L1767) · [第 35 条 · 日数余量](条文补录003.lean#L1781) · [第 36 条 · 任一情形](条文补录003.lean#L1795) · [第 37 条 · 日数余量](条文补录003.lean#L1816) · [第 38 条 · 日数余量](条文补录003.lean#L1830) · [第 39 条 · 日数余量](条文补录003.lean#L1843) · [第 42 条 · 日数余量](条文补录003.lean#L1856) · [第 45 条 · 任一情形](条文补录003.lean#L1872) · [第 46 条 · 日数余量](条文补录003.lean#L1888) · [第 47 条 · 任一情形](条文补录003.lean#L1904) · [第 48 条 · 期限余量](数值规则.lean#L1270) · [第 49 条 · 日数余量](条文补录003.lean#L1921) · [第 50 条 · 日数余量](条文补录003.lean#L1938) · [第 58 条 · 施行日](条文补录003.lean#L1951) |
-| [重庆市村镇供水条例](原文/重庆市村镇供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ab9cee55b4e) | 57 | [第 49 条 · 任一情形](条文补录003.lean#L1964) · [第 50 条 · 罚款区间](条文补录003.lean#L1981) · [第 51 条 · 任一情形](条文补录003.lean#L1999) · [第 52 条 · 罚款区间](数值规则.lean#L1283) |
-| [重庆市村镇规划建设管理条例](原文/重庆市村镇规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f44bb2d6b) | 54 | [第 18 条 · 期限余量](数值规则.lean#L1300) · [第 19 条 · 工作日数余量](条文补录003.lean#L2016) · [第 48 条 · 任一情形](条文补录003.lean#L2036) |
+| [重庆市技术市场条例](原文/重庆市技术市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f11611e42) | 36 | [第 6 条 · 义务](行为规范003.lean#L184) · [第 13 条 · 禁止行为](条文补录003.lean#L1089) · [第 25 条 · 义务](行为规范003.lean#L188) |
+| [重庆市招标投标条例](原文/重庆市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01974365460f1f43) | 81 | [第 8 条 · 义务](行为规范003.lean#L195) · [第 16 条 · 义务](行为规范003.lean#L199) · [第 17 条 · 禁止行为](条文补录003.lean#L1108) · [第 28 条 · 任一情形](条文补录003.lean#L1132) · [第 29 条 · 任一情形](条文补录003.lean#L1150) · [第 30 条 · 任一情形](条文补录003.lean#L1170) · [第 34 条 · 任一情形](条文补录003.lean#L1189) · [第 35 条 · 任一情形](条文补录003.lean#L1208) · [第 38 条 · 禁止行为](条文补录003.lean#L1225) · [第 48 条 · 日数余量](条文补录003.lean#L1248) · [第 49 条 · 日数余量](条文补录003.lean#L1263) · [第 58 条 · 期限余量](数值规则.lean#L1182) · [第 65 条 · 禁止行为](条文补录003.lean#L1277) · [第 67 条 · 任一情形](条文补录003.lean#L1298) · [第 68 条 · 任一情形](条文补录003.lean#L1317) · [第 70 条 · 义务](行为规范003.lean#L203) · [第 73 条 · 罚款区间](条文补录003.lean#L1335) · [第 74 条 · 罚款区间](条文补录003.lean#L1352) · [第 76 条 · 罚款区间](条文补录003.lean#L1365) · [第 78 条 · 罚款区间](条文补录003.lean#L1379) · [第 81 条 · 施行日](条文补录003.lean#L1393) |
+| [重庆市推进科技创新中心建设条例](原文/重庆市推进科技创新中心建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019ff47068af51fc) | 25 | [第 4 条 · 义务](行为规范003.lean#L210) · [第 9 条 · 义务](行为规范003.lean#L214) · [第 10 条 · 义务](行为规范003.lean#L218) · [第 11 条 · 义务](行为规范003.lean#L222) · [第 13 条 · 义务](行为规范003.lean#L226) · [第 14 条 · 义务](行为规范003.lean#L230) · [第 25 条 · 施行日](条文补录003.lean#L1406) |
+| [重庆市教育督导条例](原文/重庆市教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280fcba1503a) | 39 | [第 21 条 · 义务](行为规范003.lean#L237) · [第 24 条 · 义务](行为规范003.lean#L241) · [第 26 条 · 日数余量](条文补录003.lean#L1419) · [第 27 条 · 日数余量](条文补录003.lean#L1435) · [第 28 条 · 期限余量](数值规则.lean#L1196) · [第 30 条 · 义务](行为规范003.lean#L245) · [第 32 条 · 义务](行为规范003.lean#L249) · [第 34 条 · 义务](行为规范003.lean#L253) · [第 39 条 · 施行日](条文补录003.lean#L1450) |
+| [重庆市散居少数民族权益保障条例](原文/重庆市散居少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128762272340a) | 39 | [第 4 条 · 义务](行为规范003.lean#L260) · [第 9 条 · 义务](行为规范003.lean#L264) · [第 10 条 · 义务](行为规范003.lean#L268) · [第 21 条 · 义务](行为规范003.lean#L272) · [第 22 条 · 义务](行为规范003.lean#L276) · [第 27 条 · 义务](行为规范003.lean#L280) · [第 33 条 · 义务](行为规范003.lean#L284) · [第 35 条 · 罚款区间](数值规则.lean#L1211) · [第 36 条 · 罚款区间](条文补录003.lean#L1463) |
+| [重庆市数字经济促进条例](原文/重庆市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d901dc3a84734) | 53 | [第 11 条 · 义务](行为规范003.lean#L291) · [第 14 条 · 义务](行为规范003.lean#L295) · [第 23 条 · 义务](行为规范003.lean#L299) · [第 25 条 · 义务](行为规范003.lean#L303) · [第 29 条 · 义务](行为规范003.lean#L307) · [第 30 条 · 义务](行为规范003.lean#L311) · [第 31 条 · 义务](行为规范003.lean#L315) · [第 34 条 · 义务](行为规范003.lean#L319) · [第 35 条 · 义务](行为规范003.lean#L323) · [第 53 条 · 施行日](条文补录003.lean#L1476) |
+| [重庆市数据安全管理条例](原文/重庆市数据安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a64019fff226fd740f4) | 45 | [第 19 条 · 禁止行为](条文补录003.lean#L1489) · [第 21 条 · 期限余量](数值规则.lean#L1224) · [第 26 条 · 义务](行为规范003.lean#L330) · [第 45 条 · 施行日](条文补录003.lean#L1506) |
+| [重庆市旅游条例](原文/重庆市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da01842d59f6580576) | 76 | [第 6 条 · 义务](行为规范003.lean#L337) · [第 13 条 · 义务](行为规范003.lean#L341) · [第 27 条 · 义务](行为规范003.lean#L345) · [第 34 条 · 义务](行为规范003.lean#L349) · [第 35 条 · 禁止行为](条文补录003.lean#L1519) · [第 45 条 · 义务](行为规范003.lean#L353) · [第 51 条 · 禁止行为](条文补录003.lean#L1541) · [第 52 条 · 义务](行为规范003.lean#L357) · [第 65 条 · 工作日数余量](条文补录003.lean#L1561) · [第 68 条 · 罚款区间](条文补录003.lean#L1575) · [第 69 条 · 罚款区间](条文补录003.lean#L1591) · [第 70 条 · 罚款区间](数值规则.lean#L1244) · [第 71 条 · 罚款区间](条文补录003.lean#L1604) · [第 72 条 · 罚款区间](条文补录003.lean#L1617) · [第 73 条 · 任一情形](条文补录003.lean#L1630) |
+| [重庆市智能网联汽车发展促进条例](原文/重庆市智能网联汽车发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a14368a6bf5df7) | 47 | [第 4 条 · 义务](行为规范003.lean#L364) · [第 6 条 · 义务](行为规范003.lean#L368) · [第 7 条 · 义务](行为规范003.lean#L372) · [第 9 条 · 义务](行为规范003.lean#L376) · [第 17 条 · 义务](行为规范003.lean#L380) · [第 24 条 · 义务](行为规范003.lean#L384) · [第 25 条 · 全部条件](条文补录003.lean#L1647) · [第 26 条 · 全部条件](条文补录003.lean#L1665) · [第 34 条 · 义务](行为规范003.lean#L388) · [第 47 条 · 施行日](条文补录003.lean#L1682) |
+| [重庆市未成年人保护条例](原文/重庆市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128761d993405) | 66 | [第 18 条 · 义务](行为规范003.lean#L395) · [第 19 条 · 义务](行为规范003.lean#L399) · [第 20 条 · 义务](行为规范003.lean#L403) · [第 22 条 · 义务](行为规范003.lean#L407) · [第 26 条 · 义务](行为规范003.lean#L411) · [第 27 条 · 义务](行为规范003.lean#L415) · [第 30 条 · 义务](行为规范003.lean#L419) · [第 31 条 · 义务](行为规范003.lean#L423) · [第 38 条 · 义务](行为规范003.lean#L427) · [第 40 条 · 禁止](行为规范003.lean#L431) · [第 49 条 · 义务](行为规范003.lean#L435) · [第 54 条 · 罚款区间](数值规则.lean#L1257) · [第 57 条 · 罚款区间](条文补录003.lean#L1695) · [第 58 条 · 罚款区间](条文补录003.lean#L1708) · [第 61 条 · 罚款区间](条文补录003.lean#L1724) |
+| [重庆市村民委员会选举办法](原文/重庆市村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b11c7aec901ce) | 58 | [第 19 条 · 日数余量](条文补录003.lean#L1738) · [第 23 条 · 日数余量](条文补录003.lean#L1752) · [第 24 条 · 义务](行为规范003.lean#L442) · [第 33 条 · 日数余量](条文补录003.lean#L1767) · [第 35 条 · 日数余量](条文补录003.lean#L1781) · [第 36 条 · 任一情形](条文补录003.lean#L1795) · [第 37 条 · 日数余量](条文补录003.lean#L1816) · [第 38 条 · 日数余量](条文补录003.lean#L1830) · [第 39 条 · 日数余量](条文补录003.lean#L1843) · [第 42 条 · 日数余量](条文补录003.lean#L1856) · [第 43 条 · 义务](行为规范003.lean#L446) · [第 45 条 · 任一情形](条文补录003.lean#L1872) · [第 46 条 · 日数余量](条文补录003.lean#L1888) · [第 47 条 · 任一情形](条文补录003.lean#L1904) · [第 48 条 · 期限余量](数值规则.lean#L1270) · [第 49 条 · 日数余量](条文补录003.lean#L1921) · [第 50 条 · 日数余量](条文补录003.lean#L1938) · [第 58 条 · 施行日](条文补录003.lean#L1951) |
+| [重庆市村镇供水条例](原文/重庆市村镇供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ab9cee55b4e) | 57 | [第 6 条 · 义务](行为规范003.lean#L453) · [第 17 条 · 义务](行为规范003.lean#L457) · [第 19 条 · 义务](行为规范003.lean#L461) · [第 20 条 · 义务](行为规范003.lean#L465) · [第 28 条 · 义务](行为规范003.lean#L469) · [第 32 条 · 义务](行为规范003.lean#L473) · [第 49 条 · 任一情形](条文补录003.lean#L1964) · [第 50 条 · 罚款区间](条文补录003.lean#L1981) · [第 51 条 · 任一情形](条文补录003.lean#L1999) · [第 52 条 · 罚款区间](数值规则.lean#L1283) · [第 55 条 · 义务](行为规范003.lean#L477) |
+| [重庆市村镇规划建设管理条例](原文/重庆市村镇规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f44bb2d6b) | 54 | [第 8 条 · 义务](行为规范003.lean#L484) · [第 16 条 · 义务](行为规范003.lean#L488) · [第 18 条 · 期限余量](数值规则.lean#L1300) · [第 19 条 · 工作日数余量](条文补录003.lean#L2016) · [第 28 条 · 义务](行为规范003.lean#L492) · [第 31 条 · 义务](行为规范003.lean#L496) · [第 33 条 · 义务](行为规范003.lean#L500) · [第 34 条 · 义务](行为规范003.lean#L504) · [第 35 条 · 义务](行为规范003.lean#L508) · [第 36 条 · 义务](行为规范003.lean#L512) · [第 37 条 · 义务](行为规范003.lean#L516) · [第 40 条 · 义务](行为规范003.lean#L520) · [第 41 条 · 义务](行为规范003.lean#L524) · [第 45 条 · 义务](行为规范003.lean#L528) · [第 46 条 · 义务](行为规范003.lean#L532) · [第 48 条 · 任一情形](条文补录003.lean#L2036) |
 | [重庆市查禁赌博条例](原文/重庆市查禁赌博条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285ed6821e09) | 21 | [第 7 条 · 罚款区间](条文补录003.lean#L2052) · [第 8 条 · 罚款区间](数值规则.lean#L1316) · [第 9 条 · 任一情形](条文补录003.lean#L2065) · [第 10 条 · 罚款区间](条文补录003.lean#L2080) · [第 11 条 · 任一情形](条文补录003.lean#L2094) |
-| [重庆市森林防火条例](原文/重庆市森林防火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb72cee30f00) | 50 | [第 7 条 · 任一情形](条文补录003.lean#L2111) · [第 44 条 · 任一情形](条文补录003.lean#L2129) · [第 45 条 · 罚款区间](条文补录003.lean#L2146) · [第 46 条 · 罚款区间](数值规则.lean#L1332) |
-| [重庆市植物检疫条例](原文/重庆市植物检疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167a6da320b1f35) | 35 | [第 21 条 · 任一情形](条文补录003.lean#L2159) · [第 22 条 · 期限余量](数值规则.lean#L1345) · [第 30 条 · 罚款区间](条文补录003.lean#L2175) · [第 31 条 · 罚款区间](条文补录003.lean#L2188) · [第 32 条 · 罚款区间](条文补录003.lean#L2201) |
-| [重庆市残疾人保障条例](原文/重庆市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128277c076a3a) | 52 | [第 44 条 · 日数余量](条文补录003.lean#L2214) · [第 47 条 · 罚款区间](条文补录003.lean#L2228) · [第 48 条 · 罚款区间](数值规则.lean#L1360) |
-| [重庆市殡葬管理条例](原文/重庆市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d65dcda05a4) | 34 | [第 25 条 · 罚款区间](数值规则.lean#L1373) · [第 26 条 · 罚款区间](条文补录003.lean#L2242) · [第 28 条 · 罚款区间](条文补录003.lean#L2257) |
-| [重庆市民兵预备役工作条例](原文/重庆市民兵预备役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05acda9da5ccc) | 39 | [第 32 条 · 罚款区间](条文补录003.lean#L2270) · [第 33 条 · 罚款区间](数值规则.lean#L1386) · [第 35 条 · 罚款区间](条文补录003.lean#L2283) |
-| [重庆市民用航空条例](原文/重庆市民用航空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167a6d5f1ea1f26) | 60 | [第 18 条 · 日数余量](条文补录003.lean#L2297) · [第 21 条 · 禁止行为](条文补录003.lean#L2311) · [第 24 条 · 期限余量](数值规则.lean#L1399) |
-| [重庆市民营经济促进条例](原文/重庆市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d902d8d0b4857) | 61 | [第 61 条 · 施行日](条文补录003.lean#L2336) |
-| [重庆市气象条例](原文/重庆市气象条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb76ff3b109a) | 24 | [第 20 条 · 罚款区间](数值规则.lean#L1413) |
-| [重庆市气象灾害防御条例](原文/重庆市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288bf199428d) | 44 | [第 40 条 · 罚款区间](条文补录003.lean#L2349) · [第 41 条 · 罚款区间](数值规则.lean#L1431) · [第 44 条 · 施行日](条文补录003.lean#L2364) |
-| [重庆市水上交通安全管理条例](原文/重庆市水上交通安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d54bac4053e) | 49 | [第 15 条 · 禁止行为](条文补录003.lean#L2377) · [第 34 条 · 日数余量](条文补录003.lean#L2396) · [第 35 条 · 日数余量](条文补录003.lean#L2410) · [第 38 条 · 罚款区间](条文补录003.lean#L2423) · [第 39 条 · 罚款区间](条文补录003.lean#L2443) · [第 40 条 · 罚款区间](数值规则.lean#L1446) · [第 41 条 · 罚款区间](条文补录003.lean#L2458) · [第 42 条 · 罚款区间](条文补录003.lean#L2471) · [第 43 条 · 罚款区间](条文补录003.lean#L2486) |
-| [重庆市水域治安管理条例](原文/重庆市水域治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d50188dcd012b83157) | 43 | [第 28 条 · 任一情形](条文补录003.lean#L2499) · [第 32 条 · 禁止行为](条文补录003.lean#L2517) · [第 35 条 · 罚款区间](条文补录003.lean#L2537) · [第 36 条 · 罚款区间](条文补录003.lean#L2551) · [第 37 条 · 罚款区间](数值规则.lean#L1459) · [第 38 条 · 罚款区间](条文补录003.lean#L2565) · [第 39 条 · 罚款区间](条文补录003.lean#L2579) |
-| [重庆市水文条例](原文/重庆市水文条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb3f0b670056) | 40 | [第 35 条 · 罚款区间](数值规则.lean#L1472) · [第 36 条 · 罚款区间](条文补录003.lean#L2595) · [第 37 条 · 罚款区间](条文补录003.lean#L2608) |
-| [重庆市水污染防治条例](原文/重庆市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad4cadc5d4e) | 70 | [第 52 条 · 禁止行为](条文补录003.lean#L2621) · [第 60 条 · 罚款区间](条文补录003.lean#L2638) · [第 61 条 · 罚款区间](条文补录004.lean#L14) · [第 62 条 · 罚款区间](条文补录004.lean#L31) · [第 63 条 · 罚款区间](条文补录004.lean#L49) · [第 64 条 · 罚款区间](条文补录004.lean#L62) · [第 65 条 · 任一情形](条文补录004.lean#L78) · [第 66 条 · 罚款区间](数值规则.lean#L1485) |
-| [重庆市水资源管理条例](原文/重庆市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793dad60187976d360f1b78) | 45 | [第 18 条 · 禁止行为](条文补录004.lean#L97) · [第 39 条 · 罚款区间](条文补录004.lean#L116) · [第 40 条 · 罚款区间](数值规则.lean#L1498) · [第 42 条 · 罚款区间](条文补录004.lean#L129) |
-| [重庆市水路运输管理条例](原文/重庆市水路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199e0c3a7e40e77) | 44 | [第 18 条 · 工作日数余量](条文补录004.lean#L144) · [第 20 条 · 期限余量](数值规则.lean#L1513) · [第 23 条 · 日数余量](条文补录004.lean#L158) · [第 28 条 · 禁止行为](条文补录004.lean#L172) · [第 40 条 · 罚款区间](条文补录004.lean#L189) · [第 41 条 · 罚款区间](条文补录004.lean#L202) · [第 42 条 · 罚款区间](条文补录004.lean#L215) · [第 43 条 · 罚款区间](条文补录004.lean#L228) · [第 44 条 · 施行日](条文补录004.lean#L241) |
-| [重庆市河道管理条例](原文/重庆市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d635b7c0681) | 42 | [第 35 条 · 罚款区间](条文补录004.lean#L254) · [第 36 条 · 罚款区间](条文补录004.lean#L267) · [第 37 条 · 罚款区间](数值规则.lean#L1527) · [第 38 条 · 罚款区间](条文补录004.lean#L280) · [第 39 条 · 罚款区间](条文补录004.lean#L293) |
-| [重庆市河长制条例](原文/重庆市河长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017674285dae7a57) | 35 | [第 35 条 · 施行日](条文补录004.lean#L312) |
-| [重庆市法律援助条例](原文/重庆市法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b20616af124e) | 19 | [第 11 条 · 任一情形](条文补录004.lean#L325) · [第 14 条 · 期限余量](数值规则.lean#L1540) · [第 19 条 · 施行日](条文补录004.lean#L347) |
-| [重庆市测绘地理信息条例](原文/重庆市测绘地理信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ee5031602480) | 60 | [第 54 条 · 罚款区间](条文补录004.lean#L360) · [第 56 条 · 罚款区间](数值规则.lean#L1553) |
-| [重庆市消费者权益保护条例](原文/重庆市消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128174be657e0) | 62 | [第 31 条 · 禁止行为](条文补录004.lean#L374) · [第 36 条 · 期限余量](数值规则.lean#L1566) · [第 37 条 · 日数余量](条文补录004.lean#L391) · [第 51 条 · 罚款区间](条文补录004.lean#L407) · [第 62 条 · 施行日](条文补录004.lean#L420) |
-| [重庆市消防条例](原文/重庆市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee4c662602f52) | 78 | [第 28 条 · 期限余量](数值规则.lean#L1580) · [第 31 条 · 工作日数余量](条文补录004.lean#L433) · [第 36 条 · 工作日数余量](条文补录004.lean#L448) · [第 68 条 · 罚款区间](条文补录004.lean#L463) · [第 69 条 · 罚款区间](条文补录004.lean#L478) · [第 71 条 · 罚款区间](条文补录004.lean#L492) · [第 72 条 · 罚款区间](条文补录004.lean#L505) · [第 73 条 · 罚款区间](条文补录004.lean#L518) · [第 75 条 · 罚款区间](条文补录004.lean#L531) · [第 78 条 · 施行日](条文补录004.lean#L544) |
+| [重庆市森林防火条例](原文/重庆市森林防火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb72cee30f00) | 50 | [第 5 条 · 义务](行为规范003.lean#L539) · [第 7 条 · 任一情形](条文补录003.lean#L2111) · [第 8 条 · 义务](行为规范003.lean#L543) · [第 13 条 · 义务](行为规范003.lean#L547) · [第 22 条 · 义务](行为规范003.lean#L551) · [第 44 条 · 任一情形](条文补录003.lean#L2129) · [第 45 条 · 罚款区间](条文补录003.lean#L2146) · [第 46 条 · 罚款区间](数值规则.lean#L1332) |
+| [重庆市植物检疫条例](原文/重庆市植物检疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167a6da320b1f35) | 35 | [第 20 条 · 义务](行为规范003.lean#L558) · [第 21 条 · 任一情形](条文补录003.lean#L2159) · [第 22 条 · 期限余量](数值规则.lean#L1345) · [第 30 条 · 罚款区间](条文补录003.lean#L2175) · [第 31 条 · 罚款区间](条文补录003.lean#L2188) · [第 32 条 · 罚款区间](条文补录003.lean#L2201) |
+| [重庆市残疾人保障条例](原文/重庆市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128277c076a3a) | 52 | [第 10 条 · 义务](行为规范003.lean#L565) · [第 13 条 · 义务](行为规范003.lean#L569) · [第 20 条 · 义务](行为规范003.lean#L573) · [第 41 条 · 义务](行为规范003.lean#L577) · [第 42 条 · 义务](行为规范003.lean#L581) · [第 44 条 · 日数余量](条文补录003.lean#L2214) · [第 47 条 · 罚款区间](条文补录003.lean#L2228) · [第 48 条 · 罚款区间](数值规则.lean#L1360) |
+| [重庆市殡葬管理条例](原文/重庆市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d65dcda05a4) | 34 | [第 22 条 · 义务](行为规范003.lean#L588) · [第 25 条 · 罚款区间](数值规则.lean#L1373) · [第 26 条 · 罚款区间](条文补录003.lean#L2242) · [第 28 条 · 罚款区间](条文补录003.lean#L2257) |
+| [重庆市民兵预备役工作条例](原文/重庆市民兵预备役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05acda9da5ccc) | 39 | [第 4 条 · 义务](行为规范003.lean#L595) · [第 32 条 · 罚款区间](条文补录003.lean#L2270) · [第 33 条 · 罚款区间](数值规则.lean#L1386) · [第 35 条 · 罚款区间](条文补录003.lean#L2283) |
+| [重庆市民用航空条例](原文/重庆市民用航空条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167a6d5f1ea1f26) | 60 | [第 4 条 · 义务](行为规范003.lean#L602) · [第 8 条 · 义务](行为规范003.lean#L606) · [第 13 条 · 义务](行为规范003.lean#L610) · [第 14 条 · 义务](行为规范003.lean#L614) · [第 15 条 · 义务](行为规范003.lean#L618) · [第 16 条 · 义务](行为规范003.lean#L622) · [第 17 条 · 义务](行为规范003.lean#L626) · [第 18 条 · 日数余量](条文补录003.lean#L2297) · [第 21 条 · 禁止行为](条文补录003.lean#L2311) · [第 24 条 · 期限余量](数值规则.lean#L1399) · [第 31 条 · 义务](行为规范003.lean#L630) · [第 40 条 · 义务](行为规范003.lean#L634) · [第 41 条 · 义务](行为规范003.lean#L638) · [第 46 条 · 义务](行为规范003.lean#L642) · [第 49 条 · 义务](行为规范003.lean#L646) |
+| [重庆市民营经济促进条例](原文/重庆市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d902d8d0b4857) | 61 | [第 7 条 · 义务](行为规范003.lean#L653) · [第 18 条 · 义务](行为规范003.lean#L657) · [第 35 条 · 义务](行为规范003.lean#L661) · [第 37 条 · 义务](行为规范003.lean#L665) · [第 44 条 · 义务](行为规范003.lean#L669) · [第 47 条 · 义务](行为规范003.lean#L673) · [第 53 条 · 义务](行为规范003.lean#L677) · [第 61 条 · 施行日](条文补录003.lean#L2336) |
+| [重庆市气象条例](原文/重庆市气象条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb76ff3b109a) | 24 | [第 4 条 · 义务](行为规范003.lean#L684) · [第 13 条 · 义务](行为规范003.lean#L688) · [第 14 条 · 义务](行为规范003.lean#L692) · [第 15 条 · 义务](行为规范003.lean#L696) · [第 20 条 · 罚款区间](数值规则.lean#L1413) |
+| [重庆市气象灾害防御条例](原文/重庆市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288bf199428d) | 44 | [第 7 条 · 义务](行为规范003.lean#L703) · [第 8 条 · 义务](行为规范003.lean#L707) · [第 14 条 · 义务](行为规范003.lean#L711) · [第 23 条 · 义务](行为规范003.lean#L715) · [第 26 条 · 义务](行为规范003.lean#L719) · [第 27 条 · 义务](行为规范003.lean#L723) · [第 28 条 · 义务](行为规范003.lean#L727) · [第 29 条 · 义务](行为规范003.lean#L731) · [第 31 条 · 义务](行为规范003.lean#L735) · [第 32 条 · 义务](行为规范003.lean#L739) · [第 33 条 · 义务](行为规范003.lean#L743) · [第 37 条 · 义务](行为规范003.lean#L747) · [第 40 条 · 罚款区间](条文补录003.lean#L2349) · [第 41 条 · 罚款区间](数值规则.lean#L1431) · [第 44 条 · 施行日](条文补录003.lean#L2364) |
+| [重庆市水上交通安全管理条例](原文/重庆市水上交通安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d54bac4053e) | 49 | [第 10 条 · 义务](行为规范003.lean#L754) · [第 14 条 · 义务](行为规范003.lean#L758) · [第 15 条 · 禁止行为](条文补录003.lean#L2377) · [第 23 条 · 义务](行为规范003.lean#L762) · [第 28 条 · 义务](行为规范003.lean#L766) · [第 34 条 · 日数余量](条文补录003.lean#L2396) · [第 35 条 · 日数余量](条文补录003.lean#L2410) · [第 38 条 · 罚款区间](条文补录003.lean#L2423) · [第 39 条 · 罚款区间](条文补录003.lean#L2443) · [第 40 条 · 罚款区间](数值规则.lean#L1446) · [第 41 条 · 罚款区间](条文补录003.lean#L2458) · [第 42 条 · 罚款区间](条文补录003.lean#L2471) · [第 43 条 · 罚款区间](条文补录003.lean#L2486) |
+| [重庆市水域治安管理条例](原文/重庆市水域治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d50188dcd012b83157) | 43 | [第 6 条 · 义务](行为规范003.lean#L773) · [第 9 条 · 义务](行为规范003.lean#L777) · [第 11 条 · 义务](行为规范003.lean#L781) · [第 19 条 · 义务](行为规范003.lean#L785) · [第 28 条 · 任一情形](条文补录003.lean#L2499) · [第 32 条 · 禁止行为](条文补录003.lean#L2517) · [第 35 条 · 罚款区间](条文补录003.lean#L2537) · [第 36 条 · 罚款区间](条文补录003.lean#L2551) · [第 37 条 · 罚款区间](数值规则.lean#L1459) · [第 38 条 · 罚款区间](条文补录003.lean#L2565) · [第 39 条 · 罚款区间](条文补录003.lean#L2579) |
+| [重庆市水文条例](原文/重庆市水文条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb3f0b670056) | 40 | [第 15 条 · 义务](行为规范003.lean#L792) · [第 17 条 · 义务](行为规范003.lean#L796) · [第 25 条 · 义务](行为规范003.lean#L800) · [第 35 条 · 罚款区间](数值规则.lean#L1472) · [第 36 条 · 罚款区间](条文补录003.lean#L2595) · [第 37 条 · 罚款区间](条文补录003.lean#L2608) |
+| [重庆市水污染防治条例](原文/重庆市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad4cadc5d4e) | 70 | [第 9 条 · 义务](行为规范003.lean#L807) · [第 13 条 · 义务](行为规范003.lean#L811) · [第 17 条 · 义务](行为规范003.lean#L815) · [第 18 条 · 义务](行为规范003.lean#L819) · [第 21 条 · 义务](行为规范003.lean#L823) · [第 52 条 · 禁止行为](条文补录003.lean#L2621) · [第 57 条 · 义务](行为规范003.lean#L827) · [第 60 条 · 罚款区间](条文补录003.lean#L2638) · [第 61 条 · 罚款区间](条文补录004.lean#L14) · [第 62 条 · 罚款区间](条文补录004.lean#L31) · [第 63 条 · 罚款区间](条文补录004.lean#L49) · [第 64 条 · 罚款区间](条文补录004.lean#L62) · [第 65 条 · 任一情形](条文补录004.lean#L78) · [第 66 条 · 罚款区间](数值规则.lean#L1485) |
+| [重庆市水资源管理条例](原文/重庆市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793dad60187976d360f1b78) | 45 | [第 9 条 · 义务](行为规范003.lean#L834) · [第 18 条 · 禁止行为](条文补录004.lean#L97) · [第 20 条 · 义务](行为规范003.lean#L838) · [第 27 条 · 义务](行为规范003.lean#L842) · [第 34 条 · 义务](行为规范003.lean#L846) · [第 39 条 · 罚款区间](条文补录004.lean#L116) · [第 40 条 · 罚款区间](数值规则.lean#L1498) · [第 42 条 · 罚款区间](条文补录004.lean#L129) |
+| [重庆市水路运输管理条例](原文/重庆市水路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199e0c3a7e40e77) | 44 | [第 5 条 · 义务](行为规范003.lean#L853) · [第 6 条 · 义务](行为规范003.lean#L857) · [第 10 条 · 义务](行为规范003.lean#L861) · [第 11 条 · 义务](行为规范003.lean#L865) · [第 18 条 · 工作日数余量](条文补录004.lean#L144) · [第 20 条 · 期限余量](数值规则.lean#L1513) · [第 22 条 · 义务](行为规范003.lean#L869) · [第 23 条 · 日数余量](条文补录004.lean#L158) · [第 24 条 · 义务](行为规范003.lean#L873) · [第 25 条 · 义务](行为规范003.lean#L877) · [第 26 条 · 义务](行为规范003.lean#L881) · [第 27 条 · 义务](行为规范003.lean#L885) · [第 28 条 · 禁止行为](条文补录004.lean#L172) · [第 40 条 · 罚款区间](条文补录004.lean#L189) · [第 41 条 · 罚款区间](条文补录004.lean#L202) · [第 42 条 · 罚款区间](条文补录004.lean#L215) · [第 43 条 · 罚款区间](条文补录004.lean#L228) · [第 44 条 · 施行日](条文补录004.lean#L241) |
+| [重庆市河道管理条例](原文/重庆市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d635b7c0681) | 42 | [第 12 条 · 义务](行为规范003.lean#L892) · [第 16 条 · 义务](行为规范003.lean#L896) · [第 35 条 · 罚款区间](条文补录004.lean#L254) · [第 36 条 · 罚款区间](条文补录004.lean#L267) · [第 37 条 · 罚款区间](数值规则.lean#L1527) · [第 38 条 · 罚款区间](条文补录004.lean#L280) · [第 39 条 · 罚款区间](条文补录004.lean#L293) |
+| [重庆市河长制条例](原文/重庆市河长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017674285dae7a57) | 35 | [第 6 条 · 义务](行为规范003.lean#L903) · [第 26 条 · 义务](行为规范003.lean#L907) · [第 35 条 · 施行日](条文补录004.lean#L312) |
+| [重庆市法律援助条例](原文/重庆市法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b20616af124e) | 19 | [第 11 条 · 任一情形](条文补录004.lean#L325) · [第 14 条 · 期限余量](数值规则.lean#L1540) · [第 15 条 · 义务](行为规范003.lean#L914) · [第 19 条 · 施行日](条文补录004.lean#L347) |
+| [重庆市测绘地理信息条例](原文/重庆市测绘地理信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ee5031602480) | 60 | [第 7 条 · 义务](行为规范003.lean#L921) · [第 33 条 · 义务](行为规范003.lean#L925) · [第 34 条 · 义务](行为规范003.lean#L929) · [第 37 条 · 义务](行为规范003.lean#L933) · [第 38 条 · 义务](行为规范003.lean#L937) · [第 43 条 · 义务](行为规范003.lean#L941) · [第 45 条 · 义务](行为规范003.lean#L945) · [第 48 条 · 义务](行为规范003.lean#L949) · [第 49 条 · 义务](行为规范003.lean#L953) · [第 50 条 · 义务](行为规范003.lean#L957) · [第 51 条 · 义务](行为规范003.lean#L961) · [第 52 条 · 义务](行为规范003.lean#L965) · [第 54 条 · 罚款区间](条文补录004.lean#L360) · [第 56 条 · 罚款区间](数值规则.lean#L1553) |
+| [重庆市消费者权益保护条例](原文/重庆市消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128174be657e0) | 62 | [第 6 条 · 义务](行为规范003.lean#L972) · [第 7 条 · 义务](行为规范003.lean#L976) · [第 31 条 · 禁止行为](条文补录004.lean#L374) · [第 36 条 · 期限余量](数值规则.lean#L1566) · [第 37 条 · 日数余量](条文补录004.lean#L391) · [第 51 条 · 罚款区间](条文补录004.lean#L407) · [第 62 条 · 施行日](条文补录004.lean#L420) |
+| [重庆市消防条例](原文/重庆市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee4c662602f52) | 78 | [第 10 条 · 义务](行为规范003.lean#L983) · [第 12 条 · 义务](行为规范003.lean#L987) · [第 21 条 · 义务](行为规范003.lean#L991) · [第 28 条 · 期限余量](数值规则.lean#L1580) · [第 31 条 · 工作日数余量](条文补录004.lean#L433) · [第 36 条 · 工作日数余量](条文补录004.lean#L448) · [第 38 条 · 义务](行为规范003.lean#L995) · [第 41 条 · 义务](行为规范003.lean#L999) · [第 45 条 · 义务](行为规范003.lean#L1003) · [第 47 条 · 义务](行为规范003.lean#L1007) · [第 48 条 · 义务](行为规范003.lean#L1011) · [第 49 条 · 义务](行为规范003.lean#L1015) · [第 68 条 · 罚款区间](条文补录004.lean#L463) · [第 69 条 · 罚款区间](条文补录004.lean#L478) · [第 71 条 · 罚款区间](条文补录004.lean#L492) · [第 72 条 · 罚款区间](条文补录004.lean#L505) · [第 73 条 · 罚款区间](条文补录004.lean#L518) · [第 75 条 · 罚款区间](条文补录004.lean#L531) · [第 78 条 · 施行日](条文补录004.lean#L544) |
 | [重庆市涉案财物价格认定条例](原文/重庆市涉案财物价格认定条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05ad2c1d54f24) | 34 | [第 7 条 · 禁止行为](条文补录004.lean#L557) · [第 8 条 · 禁止行为](条文补录004.lean#L577) · [第 13 条 · 期限余量](数值规则.lean#L1594) · [第 14 条 · 任一情形](条文补录004.lean#L595) · [第 22 条 · 任一情形](条文补录004.lean#L613) · [第 25 条 · 日数余量](条文补录004.lean#L628) · [第 27 条 · 日数余量](条文补录004.lean#L641) · [第 28 条 · 任一情形](条文补录004.lean#L656) |
-| [重庆市液化石油气经营管理条例](原文/重庆市液化石油气经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d52b09f0528) | 42 | [第 9 条 · 期限余量](数值规则.lean#L1608) · [第 13 条 · 工作日数余量](条文补录004.lean#L671) · [第 31 条 · 罚款区间](条文补录004.lean#L686) · [第 32 条 · 罚款区间](条文补录004.lean#L701) · [第 33 条 · 罚款区间](条文补录004.lean#L714) · [第 34 条 · 罚款区间](条文补录004.lean#L727) · [第 35 条 · 罚款区间](条文补录004.lean#L740) · [第 36 条 · 罚款区间](条文补录004.lean#L755) · [第 38 条 · 任一情形](条文补录004.lean#L768) |
-| [重庆市港口条例](原文/重庆市港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ce44a2b46) | 35 | [第 14 条 · 工作日数余量](条文补录004.lean#L784) · [第 16 条 · 禁止行为](条文补录004.lean#L798) · [第 19 条 · 禁止行为](条文补录004.lean#L816) · [第 26 条 · 禁止行为](条文补录004.lean#L834) · [第 27 条 · 罚款区间](条文补录004.lean#L854) · [第 28 条 · 罚款区间](条文补录004.lean#L871) · [第 29 条 · 罚款区间](数值规则.lean#L1625) · [第 30 条 · 罚款区间](条文补录004.lean#L884) |
-| [重庆市湿地保护条例](原文/重庆市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05ad3ff074f40) | 35 | [第 25 条 · 全部条件](条文补录004.lean#L897) · [第 27 条 · 禁止行为](条文补录004.lean#L913) · [第 31 条 · 罚款区间](条文补录004.lean#L931) · [第 32 条 · 罚款区间](数值规则.lean#L1638) · [第 33 条 · 罚款区间](条文补录004.lean#L944) |
-| [重庆市烟草专卖管理条例](原文/重庆市烟草专卖管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d53a870061d) | 41 | [第 29 条 · 罚款区间](条文补录004.lean#L958) · [第 30 条 · 罚款区间](数值规则.lean#L1651) · [第 31 条 · 罚款区间](条文补录004.lean#L971) · [第 33 条 · 罚款区间](条文补录004.lean#L985) · [第 34 条 · 罚款区间](条文补录004.lean#L1001) · [第 36 条 · 罚款区间](条文补录004.lean#L1015) |
-| [重庆市燃放烟花爆竹管理条例](原文/重庆市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05ad1f12f4f01) | 21 | [第 16 条 · 罚款区间](数值规则.lean#L1664) · [第 17 条 · 罚款区间](条文补录004.lean#L1028) · [第 18 条 · 罚款区间](条文补录004.lean#L1043) |
-| [重庆市爱国卫生条例](原文/重庆市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817444257d8) | 37 | [第 14 条 · 禁止行为](条文补录004.lean#L1056) · [第 18 条 · 工作日数余量](条文补录004.lean#L1073) · [第 29 条 · 罚款区间](条文补录004.lean#L1086) · [第 31 条 · 罚款区间](数值规则.lean#L1677) |
-| [重庆市物业管理条例](原文/重庆市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a019048a445871312) | 112 | [第 10 条 · 日数余量](条文补录004.lean#L1099) · [第 17 条 · 日数余量](条文补录004.lean#L1113) · [第 19 条 · 日数余量](条文补录004.lean#L1129) · [第 24 条 · 日数余量](条文补录004.lean#L1145) · [第 27 条 · 日数余量](条文补录004.lean#L1164) · [第 32 条 · 期限余量](数值规则.lean#L1690) · [第 34 条 · 任一情形](条文补录004.lean#L1184) · [第 35 条 · 日数余量](条文补录004.lean#L1203) · [第 38 条 · 日数余量](条文补录004.lean#L1217) · [第 41 条 · 日数余量](条文补录004.lean#L1237) · [第 45 条 · 日数余量](条文补录004.lean#L1252) · [第 50 条 · 日数余量](条文补录004.lean#L1266) · [第 57 条 · 日数余量](条文补录004.lean#L1286) · [第 82 条 · 日数余量](条文补录004.lean#L1301) · [第 92 条 · 日数余量](条文补录004.lean#L1314) · [第 100 条 · 罚款区间](条文补录004.lean#L1327) · [第 101 条 · 罚款区间](条文补录004.lean#L1347) |
-| [重庆市特种设备安全条例](原文/重庆市特种设备安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a235994f76b52) | 70 | [第 16 条 · 日数余量](条文补录004.lean#L1368) · [第 22 条 · 日数余量](条文补录004.lean#L1383) · [第 41 条 · 禁止行为](条文补录004.lean#L1397) · [第 49 条 · 罚款区间](条文补录004.lean#L1416) · [第 50 条 · 罚款区间](条文补录004.lean#L1431) · [第 51 条 · 罚款区间](条文补录004.lean#L1445) · [第 52 条 · 罚款区间](条文补录004.lean#L1458) · [第 53 条 · 罚款区间](条文补录004.lean#L1472) · [第 54 条 · 罚款区间](条文补录004.lean#L1485) · [第 55 条 · 罚款区间](条文补录004.lean#L1498) · [第 56 条 · 罚款区间](条文补录004.lean#L1511) · [第 57 条 · 罚款区间](条文补录004.lean#L1524) · [第 58 条 · 罚款区间](条文补录004.lean#L1537) · [第 60 条 · 罚款区间](数值规则.lean#L1703) · [第 61 条 · 罚款区间](条文补录004.lean#L1550) · [第 62 条 · 罚款区间](条文补录004.lean#L1563) · [第 63 条 · 罚款区间](条文补录004.lean#L1576) · [第 64 条 · 罚款区间](条文补录004.lean#L1590) · [第 65 条 · 罚款区间](条文补录004.lean#L1605) · [第 66 条 · 罚款区间](条文补录004.lean#L1618) · [第 67 条 · 罚款区间](条文补录004.lean#L1631) |
-| [重庆市献血条例](原文/重庆市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288c8b1442fd) | 44 | [第 17 条 · 期限余量](数值规则.lean#L1716) · [第 38 条 · 罚款区间](条文补录004.lean#L1644) · [第 39 条 · 罚款区间](条文补录004.lean#L1657) · [第 41 条 · 罚款区间](条文补录004.lean#L1670) |
-| [重庆市环境保护条例](原文/重庆市环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05ac7e19e123d) | 102 | [第 17 条 · 日数余量](条文补录004.lean#L1683) · [第 19 条 · 日数余量](条文补录004.lean#L1699) · [第 39 条 · 期限余量](数值规则.lean#L1732) · [第 42 条 · 任一情形](条文补录004.lean#L1716) · [第 67 条 · 日数余量](条文补录004.lean#L1732) · [第 68 条 · 日数余量](条文补录004.lean#L1746) · [第 72 条 · 日数余量](条文补录004.lean#L1760) · [第 90 条 · 罚款区间](条文补录004.lean#L1774) · [第 91 条 · 罚款区间](条文补录004.lean#L1790) · [第 92 条 · 罚款区间](条文补录004.lean#L1806) · [第 93 条 · 罚款区间](条文补录004.lean#L1819) · [第 94 条 · 罚款区间](条文补录004.lean#L1836) · [第 95 条 · 任一情形](条文补录004.lean#L1850) |
-| [重庆市生态文明宣传教育条例](原文/重庆市生态文明宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198c5519501179b) | 34 | [第 34 条 · 施行日](条文补录004.lean#L1867) |
-| [重庆市生活垃圾管理条例](原文/重庆市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad397eb5d2d) | 69 | [第 58 条 · 罚款区间](条文补录004.lean#L1880) · [第 59 条 · 罚款区间](条文补录004.lean#L1893) · [第 60 条 · 罚款区间](条文补录004.lean#L1907) · [第 61 条 · 罚款区间](条文补录004.lean#L1920) · [第 62 条 · 罚款区间](数值规则.lean#L1747) · [第 63 条 · 罚款区间](条文补录004.lean#L1934) · [第 64 条 · 任一情形](条文补录004.lean#L1947) · [第 65 条 · 罚款区间](条文补录004.lean#L1963) · [第 66 条 · 任一情形](条文补录004.lean#L1976) |
-| [重庆市电信条例](原文/重庆市电信条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb7a92d91215) | 33 | [第 17 条 · 期限余量](数值规则.lean#L1760) · [第 20 条 · 工作日数余量](条文补录004.lean#L1991) · [第 25 条 · 日数余量](条文补录004.lean#L2005) · [第 26 条 · 工作日数余量](条文补录004.lean#L2022) · [第 27 条 · 任一情形](条文补录004.lean#L2039) · [第 28 条 · 罚款区间](条文补录004.lean#L2056) · [第 29 条 · 罚款区间](条文补录004.lean#L2070) · [第 30 条 · 罚款区间](条文补录004.lean#L2086) · [第 31 条 · 罚款区间](条文补录004.lean#L2103) |
+| [重庆市液化石油气经营管理条例](原文/重庆市液化石油气经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d52b09f0528) | 42 | [第 7 条 · 义务](行为规范003.lean#L1022) · [第 9 条 · 期限余量](数值规则.lean#L1608) · [第 13 条 · 工作日数余量](条文补录004.lean#L671) · [第 19 条 · 义务](行为规范003.lean#L1026) · [第 21 条 · 义务](行为规范003.lean#L1030) · [第 22 条 · 义务](行为规范003.lean#L1034) · [第 26 条 · 义务](行为规范003.lean#L1038) · [第 27 条 · 义务](行为规范003.lean#L1042) · [第 31 条 · 罚款区间](条文补录004.lean#L686) · [第 32 条 · 罚款区间](条文补录004.lean#L701) · [第 33 条 · 罚款区间](条文补录004.lean#L714) · [第 34 条 · 罚款区间](条文补录004.lean#L727) · [第 35 条 · 罚款区间](条文补录004.lean#L740) · [第 36 条 · 罚款区间](条文补录004.lean#L755) · [第 38 条 · 任一情形](条文补录004.lean#L768) |
+| [重庆市港口条例](原文/重庆市港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ce44a2b46) | 35 | [第 10 条 · 义务](行为规范003.lean#L1049) · [第 14 条 · 工作日数余量](条文补录004.lean#L784) · [第 16 条 · 禁止行为](条文补录004.lean#L798) · [第 19 条 · 禁止行为](条文补录004.lean#L816) · [第 22 条 · 义务](行为规范003.lean#L1053) · [第 26 条 · 禁止行为](条文补录004.lean#L834) · [第 27 条 · 罚款区间](条文补录004.lean#L854) · [第 28 条 · 罚款区间](条文补录004.lean#L871) · [第 29 条 · 罚款区间](数值规则.lean#L1625) · [第 30 条 · 罚款区间](条文补录004.lean#L884) |
+| [重庆市湿地保护条例](原文/重庆市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05ad3ff074f40) | 35 | [第 9 条 · 义务](行为规范003.lean#L1060) · [第 11 条 · 义务](行为规范003.lean#L1064) · [第 12 条 · 义务](行为规范003.lean#L1068) · [第 20 条 · 义务](行为规范003.lean#L1072) · [第 25 条 · 全部条件](条文补录004.lean#L897) · [第 26 条 · 义务](行为规范003.lean#L1076) · [第 27 条 · 禁止行为](条文补录004.lean#L913) · [第 31 条 · 罚款区间](条文补录004.lean#L931) · [第 32 条 · 罚款区间](数值规则.lean#L1638) · [第 33 条 · 罚款区间](条文补录004.lean#L944) |
+| [重庆市烟草专卖管理条例](原文/重庆市烟草专卖管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d53a870061d) | 41 | [第 7 条 · 义务](行为规范003.lean#L1083) · [第 27 条 · 禁止](行为规范003.lean#L1087) · [第 29 条 · 罚款区间](条文补录004.lean#L958) · [第 30 条 · 罚款区间](数值规则.lean#L1651) · [第 31 条 · 罚款区间](条文补录004.lean#L971) · [第 33 条 · 罚款区间](条文补录004.lean#L985) · [第 34 条 · 罚款区间](条文补录004.lean#L1001) · [第 36 条 · 罚款区间](条文补录004.lean#L1015) |
+| [重庆市燃放烟花爆竹管理条例](原文/重庆市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05ad1f12f4f01) | 21 | [第 4 条 · 义务](行为规范003.lean#L1094) · [第 16 条 · 罚款区间](数值规则.lean#L1664) · [第 17 条 · 罚款区间](条文补录004.lean#L1028) · [第 18 条 · 罚款区间](条文补录004.lean#L1043) |
+| [重庆市爱国卫生条例](原文/重庆市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817444257d8) | 37 | [第 14 条 · 禁止行为](条文补录004.lean#L1056) · [第 18 条 · 工作日数余量](条文补录004.lean#L1073) · [第 27 条 · 禁止](行为规范003.lean#L1101) · [第 29 条 · 罚款区间](条文补录004.lean#L1086) · [第 31 条 · 罚款区间](数值规则.lean#L1677) |
+| [重庆市物业管理条例](原文/重庆市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a019048a445871312) | 112 | [第 6 条 · 义务](行为规范003.lean#L1108) · [第 10 条 · 日数余量](条文补录004.lean#L1099) · [第 17 条 · 日数余量](条文补录004.lean#L1113) · [第 19 条 · 日数余量](条文补录004.lean#L1129) · [第 24 条 · 日数余量](条文补录004.lean#L1145) · [第 27 条 · 日数余量](条文补录004.lean#L1164) · [第 29 条 · 义务](行为规范003.lean#L1112) · [第 32 条 · 期限余量](数值规则.lean#L1690) · [第 34 条 · 任一情形](条文补录004.lean#L1184) · [第 35 条 · 日数余量](条文补录004.lean#L1203) · [第 36 条 · 义务](行为规范003.lean#L1116) · [第 38 条 · 日数余量](条文补录004.lean#L1217) · [第 41 条 · 日数余量](条文补录004.lean#L1237) · [第 43 条 · 义务](行为规范003.lean#L1120) · [第 45 条 · 日数余量](条文补录004.lean#L1252) · [第 46 条 · 义务](行为规范003.lean#L1124) · [第 48 条 · 义务](行为规范003.lean#L1128) · [第 50 条 · 日数余量](条文补录004.lean#L1266) · [第 54 条 · 义务](行为规范003.lean#L1132) · [第 57 条 · 日数余量](条文补录004.lean#L1286) · [第 59 条 · 义务](行为规范003.lean#L1136) · [第 63 条 · 义务](行为规范003.lean#L1140) · [第 64 条 · 义务](行为规范003.lean#L1144) · [第 82 条 · 日数余量](条文补录004.lean#L1301) · [第 92 条 · 日数余量](条文补录004.lean#L1314) · [第 99 条 · 义务](行为规范003.lean#L1148) · [第 100 条 · 罚款区间](条文补录004.lean#L1327) · [第 101 条 · 罚款区间](条文补录004.lean#L1347) |
+| [重庆市特种设备安全条例](原文/重庆市特种设备安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a235994f76b52) | 70 | [第 6 条 · 义务](行为规范003.lean#L1155) · [第 16 条 · 日数余量](条文补录004.lean#L1368) · [第 17 条 · 义务](行为规范003.lean#L1159) · [第 20 条 · 义务](行为规范003.lean#L1163) · [第 22 条 · 日数余量](条文补录004.lean#L1383) · [第 33 条 · 义务](行为规范003.lean#L1167) · [第 40 条 · 义务](行为规范003.lean#L1171) · [第 41 条 · 禁止行为](条文补录004.lean#L1397) · [第 45 条 · 义务](行为规范003.lean#L1175) · [第 49 条 · 罚款区间](条文补录004.lean#L1416) · [第 50 条 · 罚款区间](条文补录004.lean#L1431) · [第 51 条 · 罚款区间](条文补录004.lean#L1445) · [第 52 条 · 罚款区间](条文补录004.lean#L1458) · [第 53 条 · 罚款区间](条文补录004.lean#L1472) · [第 54 条 · 罚款区间](条文补录004.lean#L1485) · [第 55 条 · 罚款区间](条文补录004.lean#L1498) · [第 56 条 · 罚款区间](条文补录004.lean#L1511) · [第 57 条 · 罚款区间](条文补录004.lean#L1524) · [第 58 条 · 罚款区间](条文补录004.lean#L1537) · [第 60 条 · 罚款区间](数值规则.lean#L1703) · [第 61 条 · 罚款区间](条文补录004.lean#L1550) · [第 62 条 · 罚款区间](条文补录004.lean#L1563) · [第 63 条 · 罚款区间](条文补录004.lean#L1576) · [第 64 条 · 罚款区间](条文补录004.lean#L1590) · [第 65 条 · 罚款区间](条文补录004.lean#L1605) · [第 66 条 · 罚款区间](条文补录004.lean#L1618) · [第 67 条 · 罚款区间](条文补录004.lean#L1631) |
+| [重庆市献血条例](原文/重庆市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288c8b1442fd) | 44 | [第 11 条 · 义务](行为规范003.lean#L1182) · [第 17 条 · 期限余量](数值规则.lean#L1716) · [第 20 条 · 义务](行为规范003.lean#L1186) · [第 21 条 · 义务](行为规范003.lean#L1190) · [第 26 条 · 义务](行为规范003.lean#L1194) · [第 32 条 · 义务](行为规范003.lean#L1198) · [第 38 条 · 罚款区间](条文补录004.lean#L1644) · [第 39 条 · 罚款区间](条文补录004.lean#L1657) · [第 41 条 · 罚款区间](条文补录004.lean#L1670) |
+| [重庆市环境保护条例](原文/重庆市环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05ac7e19e123d) | 102 | [第 4 条 · 义务](行为规范004.lean#L12) · [第 8 条 · 义务](行为规范004.lean#L16) · [第 9 条 · 义务](行为规范004.lean#L20) · [第 11 条 · 义务](行为规范004.lean#L24) · [第 15 条 · 义务](行为规范004.lean#L28) · [第 17 条 · 日数余量](条文补录004.lean#L1683) · [第 19 条 · 日数余量](条文补录004.lean#L1699) · [第 28 条 · 义务](行为规范004.lean#L32) · [第 33 条 · 义务](行为规范004.lean#L36) · [第 34 条 · 义务](行为规范004.lean#L40) · [第 35 条 · 义务](行为规范004.lean#L44) · [第 39 条 · 期限余量](数值规则.lean#L1732) · [第 42 条 · 任一情形](条文补录004.lean#L1716) · [第 43 条 · 义务](行为规范004.lean#L48) · [第 48 条 · 义务](行为规范004.lean#L52) · [第 49 条 · 义务](行为规范004.lean#L56) · [第 65 条 · 义务](行为规范004.lean#L60) · [第 67 条 · 日数余量](条文补录004.lean#L1732) · [第 68 条 · 日数余量](条文补录004.lean#L1746) · [第 70 条 · 义务](行为规范004.lean#L64) · [第 71 条 · 义务](行为规范004.lean#L68) · [第 72 条 · 日数余量](条文补录004.lean#L1760) · [第 89 条 · 义务](行为规范004.lean#L72) · [第 90 条 · 罚款区间](条文补录004.lean#L1774) · [第 91 条 · 罚款区间](条文补录004.lean#L1790) · [第 92 条 · 罚款区间](条文补录004.lean#L1806) · [第 93 条 · 罚款区间](条文补录004.lean#L1819) · [第 94 条 · 罚款区间](条文补录004.lean#L1836) · [第 95 条 · 任一情形](条文补录004.lean#L1850) |
+| [重庆市生态文明宣传教育条例](原文/重庆市生态文明宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198c5519501179b) | 34 | [第 13 条 · 义务](行为规范004.lean#L79) · [第 17 条 · 义务](行为规范004.lean#L83) · [第 18 条 · 义务](行为规范004.lean#L87) · [第 19 条 · 义务](行为规范004.lean#L91) · [第 20 条 · 义务](行为规范004.lean#L95) · [第 22 条 · 义务](行为规范004.lean#L99) · [第 28 条 · 义务](行为规范004.lean#L103) · [第 31 条 · 义务](行为规范004.lean#L107) · [第 34 条 · 施行日](条文补录004.lean#L1867) |
+| [重庆市生活垃圾管理条例](原文/重庆市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad397eb5d2d) | 69 | [第 4 条 · 义务](行为规范004.lean#L114) · [第 14 条 · 义务](行为规范004.lean#L118) · [第 24 条 · 禁止](行为规范004.lean#L122) · [第 29 条 · 义务](行为规范004.lean#L126) · [第 41 条 · 义务](行为规范004.lean#L130) · [第 42 条 · 义务](行为规范004.lean#L134) · [第 44 条 · 义务](行为规范004.lean#L138) · [第 50 条 · 义务](行为规范004.lean#L142) · [第 51 条 · 义务](行为规范004.lean#L146) · [第 58 条 · 罚款区间](条文补录004.lean#L1880) · [第 59 条 · 罚款区间](条文补录004.lean#L1893) · [第 60 条 · 罚款区间](条文补录004.lean#L1907) · [第 61 条 · 罚款区间](条文补录004.lean#L1920) · [第 62 条 · 罚款区间](数值规则.lean#L1747) · [第 63 条 · 罚款区间](条文补录004.lean#L1934) · [第 64 条 · 任一情形](条文补录004.lean#L1947) · [第 65 条 · 罚款区间](条文补录004.lean#L1963) · [第 66 条 · 任一情形](条文补录004.lean#L1976) |
+| [重庆市电信条例](原文/重庆市电信条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb7a92d91215) | 33 | [第 9 条 · 义务](行为规范004.lean#L153) · [第 11 条 · 禁止](行为规范004.lean#L157) · [第 17 条 · 期限余量](数值规则.lean#L1760) · [第 20 条 · 工作日数余量](条文补录004.lean#L1991) · [第 22 条 · 义务](行为规范004.lean#L161) · [第 23 条 · 义务](行为规范004.lean#L165) · [第 24 条 · 义务](行为规范004.lean#L169) · [第 25 条 · 日数余量](条文补录004.lean#L2005) · [第 26 条 · 工作日数余量](条文补录004.lean#L2022) · [第 27 条 · 任一情形](条文补录004.lean#L2039) · [第 28 条 · 罚款区间](条文补录004.lean#L2056) · [第 29 条 · 罚款区间](条文补录004.lean#L2070) · [第 30 条 · 罚款区间](条文补录004.lean#L2086) · [第 31 条 · 罚款区间](条文补录004.lean#L2103) |
 | [重庆市电动自行车充换电设施安全管理规定](原文/重庆市电动自行车充换电设施安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01960fa3e55e3807) | 19 | [第 13 条 · 禁止行为](条文补录004.lean#L2116) · [第 19 条 · 施行日](条文补录004.lean#L2134) |
-| [重庆市矛盾纠纷多元化解促进条例](原文/重庆市矛盾纠纷多元化解促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ee5c812d3652a) | 40 | [第 40 条 · 施行日](条文补录004.lean#L2147) |
-| [重庆市知识产权保护和促进条例](原文/重庆市知识产权保护和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa019938a83e260c51) | 55 | [第 55 条 · 施行日](条文补录004.lean#L2160) |
-| [重庆市矿产资源管理条例](原文/重庆市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172c116454706c3) | 62 | [第 12 条 · 日数余量](条文补录004.lean#L2173) · [第 15 条 · 任一情形](条文补录004.lean#L2186) · [第 19 条 · 任一情形](条文补录004.lean#L2203) · [第 26 条 · 期限余量](数值规则.lean#L1774) · [第 27 条 · 任一情形](条文补录004.lean#L2220) · [第 29 条 · 任一情形](条文补录004.lean#L2237) · [第 33 条 · 全部条件](条文补录004.lean#L2252) · [第 36 条 · 日数余量](条文补录004.lean#L2269) · [第 59 条 · 罚款区间](条文补录004.lean#L2283) · [第 62 条 · 施行日](条文补录004.lean#L2296) |
-| [重庆市社会保障卡一卡通条例](原文/重庆市社会保障卡一卡通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601929d1c99785736) | 23 | [第 23 条 · 施行日](条文补录004.lean#L2309) |
-| [重庆市社会信用条例](原文/重庆市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a389099017a40c76662085b) | 57 | [第 40 条 · 期限余量](数值规则.lean#L1787) · [第 55 条 · 罚款区间](条文补录004.lean#L2322) · [第 57 条 · 施行日](条文补录004.lean#L2336) |
-| [重庆市禁止非法增加企业负担条例](原文/重庆市禁止非法增加企业负担条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612871505d2f65) | 37 | [第 24 条 · 工作日数余量](条文补录004.lean#L2349) · [第 25 条 · 期限余量](数值规则.lean#L1805) · [第 27 条 · 工作日数余量](条文补录004.lean#L2363) |
-| [重庆市禁毒条例](原文/重庆市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612865fef424d3) | 60 | [第 22 条 · 日数余量](条文补录004.lean#L2378) · [第 29 条 · 工作日数余量](条文补录004.lean#L2392) · [第 30 条 · 日数余量](条文补录004.lean#L2407) · [第 31 条 · 工作日数余量](条文补录004.lean#L2422) · [第 36 条 · 期限余量](数值规则.lean#L1818) · [第 49 条 · 罚款区间](条文补录004.lean#L2437) · [第 50 条 · 罚款区间](条文补录004.lean#L2450) · [第 53 条 · 罚款区间](条文补录004.lean#L2464) · [第 54 条 · 罚款区间](条文补录004.lean#L2477) · [第 56 条 · 罚款区间](条文补录004.lean#L2490) · [第 57 条 · 罚款区间](条文补录004.lean#L2503) · [第 58 条 · 罚款区间](条文补录004.lean#L2517) |
-| [重庆市种子条例](原文/重庆市种子条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d751ed49d5ad5) | 34 | [第 34 条 · 施行日](条文补录005.lean#L14) |
-| [重庆市突发事件应对条例](原文/重庆市突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a14364fa7e6627) | 68 | [第 68 条 · 施行日](条文补录005.lean#L27) |
-| [重庆市精神卫生条例](原文/重庆市精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193ce6725550a38) | 55 | [第 55 条 · 施行日](条文补录005.lean#L40) |
-| [重庆市红色资源保护传承规定](原文/重庆市红色资源保护传承规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182258144018281b75148538e) | 26 | [第 22 条 · 罚款区间](数值规则.lean#L1833) · [第 23 条 · 罚款区间](条文补录005.lean#L53) |
-| [重庆市统计管理条例](原文/重庆市统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbaf9c5820a5) | 47 | [第 20 条 · 禁止行为](条文补录005.lean#L67) · [第 43 条 · 罚款区间](数值规则.lean#L1849) |
-| [重庆市老年人权益保障条例](原文/重庆市老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f0d16a7e4151) | 69 | [第 43 条 · 期限余量](数值规则.lean#L1863) |
-| [重庆市职工权益保障条例](原文/重庆市职工权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d4e953205e5) | 60 | [第 9 条 · 日数余量](条文补录005.lean#L83) · [第 11 条 · 任一情形](条文补录005.lean#L96) · [第 14 条 · 日数余量](条文补录005.lean#L111) · [第 21 条 · 日数余量](条文补录005.lean#L126) · [第 22 条 · 期限余量](数值规则.lean#L1878) · [第 25 条 · 工作日数余量](条文补录005.lean#L140) · [第 43 条 · 日数余量](条文补录005.lean#L155) · [第 44 条 · 工作日数余量](条文补录005.lean#L169) · [第 49 条 · 罚款区间](条文补录005.lean#L183) · [第 54 条 · 罚款区间](条文补录005.lean#L197) · [第 56 条 · 罚款区间](条文补录005.lean#L210) |
+| [重庆市矛盾纠纷多元化解促进条例](原文/重庆市矛盾纠纷多元化解促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ee5c812d3652a) | 40 | [第 13 条 · 义务](行为规范004.lean#L176) · [第 14 条 · 义务](行为规范004.lean#L180) · [第 30 条 · 义务](行为规范004.lean#L184) · [第 36 条 · 义务](行为规范004.lean#L188) · [第 40 条 · 施行日](条文补录004.lean#L2147) |
+| [重庆市知识产权保护和促进条例](原文/重庆市知识产权保护和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa019938a83e260c51) | 55 | [第 6 条 · 义务](行为规范004.lean#L195) · [第 13 条 · 义务](行为规范004.lean#L199) · [第 17 条 · 义务](行为规范004.lean#L203) · [第 20 条 · 义务](行为规范004.lean#L207) · [第 21 条 · 义务](行为规范004.lean#L211) · [第 23 条 · 义务](行为规范004.lean#L215) · [第 26 条 · 义务](行为规范004.lean#L219) · [第 29 条 · 义务](行为规范004.lean#L223) · [第 30 条 · 义务](行为规范004.lean#L227) · [第 32 条 · 义务](行为规范004.lean#L231) · [第 44 条 · 义务](行为规范004.lean#L235) · [第 45 条 · 义务](行为规范004.lean#L239) · [第 46 条 · 义务](行为规范004.lean#L243) · [第 47 条 · 义务](行为规范004.lean#L247) · [第 51 条 · 义务](行为规范004.lean#L251) · [第 52 条 · 义务](行为规范004.lean#L255) · [第 53 条 · 义务](行为规范004.lean#L259) · [第 55 条 · 施行日](条文补录004.lean#L2160) |
+| [重庆市矿产资源管理条例](原文/重庆市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172c116454706c3) | 62 | [第 12 条 · 日数余量](条文补录004.lean#L2173) · [第 13 条 · 义务](行为规范004.lean#L266) · [第 15 条 · 任一情形](条文补录004.lean#L2186) · [第 16 条 · 义务](行为规范004.lean#L270) · [第 19 条 · 任一情形](条文补录004.lean#L2203) · [第 21 条 · 义务](行为规范004.lean#L274) · [第 26 条 · 期限余量](数值规则.lean#L1774) · [第 27 条 · 任一情形](条文补录004.lean#L2220) · [第 29 条 · 任一情形](条文补录004.lean#L2237) · [第 32 条 · 义务](行为规范004.lean#L278) · [第 33 条 · 全部条件](条文补录004.lean#L2252) · [第 36 条 · 日数余量](条文补录004.lean#L2269) · [第 42 条 · 义务](行为规范004.lean#L282) · [第 43 条 · 义务](行为规范004.lean#L286) · [第 44 条 · 义务](行为规范004.lean#L290) · [第 45 条 · 义务](行为规范004.lean#L294) · [第 59 条 · 罚款区间](条文补录004.lean#L2283) · [第 62 条 · 施行日](条文补录004.lean#L2296) |
+| [重庆市社会保障卡一卡通条例](原文/重庆市社会保障卡一卡通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601929d1c99785736) | 23 | [第 6 条 · 义务](行为规范004.lean#L301) · [第 19 条 · 义务](行为规范004.lean#L305) · [第 20 条 · 义务](行为规范004.lean#L309) · [第 23 条 · 施行日](条文补录004.lean#L2309) |
+| [重庆市社会信用条例](原文/重庆市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a389099017a40c76662085b) | 57 | [第 7 条 · 义务](行为规范004.lean#L316) · [第 20 条 · 义务](行为规范004.lean#L320) · [第 22 条 · 义务](行为规范004.lean#L324) · [第 40 条 · 期限余量](数值规则.lean#L1787) · [第 55 条 · 罚款区间](条文补录004.lean#L2322) · [第 57 条 · 施行日](条文补录004.lean#L2336) |
+| [重庆市禁止非法增加企业负担条例](原文/重庆市禁止非法增加企业负担条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612871505d2f65) | 37 | [第 12 条 · 禁止](行为规范004.lean#L331) · [第 21 条 · 义务](行为规范004.lean#L335) · [第 24 条 · 工作日数余量](条文补录004.lean#L2349) · [第 25 条 · 期限余量](数值规则.lean#L1805) · [第 27 条 · 工作日数余量](条文补录004.lean#L2363) |
+| [重庆市禁毒条例](原文/重庆市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612865fef424d3) | 60 | [第 9 条 · 义务](行为规范004.lean#L342) · [第 22 条 · 日数余量](条文补录004.lean#L2378) · [第 29 条 · 工作日数余量](条文补录004.lean#L2392) · [第 30 条 · 日数余量](条文补录004.lean#L2407) · [第 31 条 · 工作日数余量](条文补录004.lean#L2422) · [第 36 条 · 期限余量](数值规则.lean#L1818) · [第 49 条 · 罚款区间](条文补录004.lean#L2437) · [第 50 条 · 罚款区间](条文补录004.lean#L2450) · [第 53 条 · 罚款区间](条文补录004.lean#L2464) · [第 54 条 · 罚款区间](条文补录004.lean#L2477) · [第 56 条 · 罚款区间](条文补录004.lean#L2490) · [第 57 条 · 罚款区间](条文补录004.lean#L2503) · [第 58 条 · 罚款区间](条文补录004.lean#L2517) |
+| [重庆市种子条例](原文/重庆市种子条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d751ed49d5ad5) | 34 | [第 3 条 · 义务](行为规范004.lean#L349) · [第 6 条 · 义务](行为规范004.lean#L353) · [第 34 条 · 施行日](条文补录005.lean#L14) |
+| [重庆市突发事件应对条例](原文/重庆市突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a14364fa7e6627) | 68 | [第 7 条 · 义务](行为规范004.lean#L360) · [第 49 条 · 义务](行为规范004.lean#L364) · [第 68 条 · 施行日](条文补录005.lean#L27) |
+| [重庆市精神卫生条例](原文/重庆市精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193ce6725550a38) | 55 | [第 9 条 · 义务](行为规范004.lean#L371) · [第 15 条 · 义务](行为规范004.lean#L375) · [第 17 条 · 义务](行为规范004.lean#L379) · [第 18 条 · 义务](行为规范004.lean#L383) · [第 19 条 · 义务](行为规范004.lean#L387) · [第 21 条 · 义务](行为规范004.lean#L391) · [第 22 条 · 义务](行为规范004.lean#L395) · [第 31 条 · 义务](行为规范004.lean#L399) · [第 34 条 · 义务](行为规范004.lean#L403) · [第 35 条 · 义务](行为规范004.lean#L407) · [第 41 条 · 义务](行为规范004.lean#L411) · [第 47 条 · 义务](行为规范004.lean#L415) · [第 55 条 · 施行日](条文补录005.lean#L40) |
+| [重庆市红色资源保护传承规定](原文/重庆市红色资源保护传承规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182258144018281b75148538e) | 26 | [第 7 条 · 义务](行为规范004.lean#L422) · [第 20 条 · 义务](行为规范004.lean#L426) · [第 22 条 · 罚款区间](数值规则.lean#L1833) · [第 23 条 · 罚款区间](条文补录005.lean#L53) |
+| [重庆市统计管理条例](原文/重庆市统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbaf9c5820a5) | 47 | [第 3 条 · 义务](行为规范004.lean#L433) · [第 17 条 · 义务](行为规范004.lean#L437) · [第 20 条 · 禁止行为](条文补录005.lean#L67) · [第 27 条 · 义务](行为规范004.lean#L441) · [第 43 条 · 罚款区间](数值规则.lean#L1849) |
+| [重庆市老年人权益保障条例](原文/重庆市老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f0d16a7e4151) | 69 | [第 33 条 · 禁止](行为规范004.lean#L448) · [第 40 条 · 义务](行为规范004.lean#L452) · [第 42 条 · 义务](行为规范004.lean#L456) · [第 43 条 · 期限余量](数值规则.lean#L1863) · [第 45 条 · 义务](行为规范004.lean#L460) · [第 47 条 · 义务](行为规范004.lean#L464) · [第 51 条 · 义务](行为规范004.lean#L468) · [第 61 条 · 义务](行为规范004.lean#L472) |
+| [重庆市职工权益保障条例](原文/重庆市职工权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d4e953205e5) | 60 | [第 6 条 · 义务](行为规范004.lean#L479) · [第 9 条 · 日数余量](条文补录005.lean#L83) · [第 10 条 · 禁止](行为规范004.lean#L483) · [第 11 条 · 任一情形](条文补录005.lean#L96) · [第 14 条 · 日数余量](条文补录005.lean#L111) · [第 20 条 · 义务](行为规范004.lean#L487) · [第 21 条 · 日数余量](条文补录005.lean#L126) · [第 22 条 · 期限余量](数值规则.lean#L1878) · [第 25 条 · 工作日数余量](条文补录005.lean#L140) · [第 27 条 · 义务](行为规范004.lean#L491) · [第 28 条 · 义务](行为规范004.lean#L495) · [第 33 条 · 义务](行为规范004.lean#L499) · [第 36 条 · 禁止](行为规范004.lean#L503) · [第 39 条 · 义务](行为规范004.lean#L507) · [第 40 条 · 义务](行为规范004.lean#L511) · [第 43 条 · 日数余量](条文补录005.lean#L155) · [第 44 条 · 工作日数余量](条文补录005.lean#L169) · [第 49 条 · 罚款区间](条文补录005.lean#L183) · [第 54 条 · 罚款区间](条文补录005.lean#L197) · [第 56 条 · 罚款区间](条文补录005.lean#L210) |
 | [重庆市自然灾害避险人员转移条例](原文/重庆市自然灾害避险人员转移条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019ff46b646e51e2) | 30 | [第 30 条 · 施行日](条文补录005.lean#L224) |
-| [重庆市航道管理条例](原文/重庆市航道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b69d5e7cf2abb) | 46 | [第 22 条 · 工作日数余量](条文补录005.lean#L237) · [第 42 条 · 罚款区间](条文补录005.lean#L251) · [第 43 条 · 罚款区间](数值规则.lean#L1892) · [第 44 条 · 罚款区间](条文补录005.lean#L264) · [第 46 条 · 施行日](条文补录005.lean#L277) |
-| [重庆市船舶污染防治条例](原文/重庆市船舶污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101929d419af64f8d) | 38 | [第 32 条 · 罚款区间](条文补录005.lean#L290) · [第 33 条 · 罚款区间](数值规则.lean#L1907) · [第 34 条 · 罚款区间](条文补录005.lean#L303) · [第 35 条 · 罚款区间](条文补录005.lean#L316) · [第 38 条 · 施行日](条文补录005.lean#L329) |
-| [重庆市艾滋病防治条例](原文/重庆市艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a15dada51c0e54) | 51 | [第 47 条 · 任一情形](条文补录005.lean#L342) · [第 48 条 · 罚款区间](数值规则.lean#L1920) |
-| [重庆市节约能源条例](原文/重庆市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016daa8bb57330ed) | 41 | [第 36 条 · 罚款区间](数值规则.lean#L1933) |
+| [重庆市航道管理条例](原文/重庆市航道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b69d5e7cf2abb) | 46 | [第 14 条 · 义务](行为规范004.lean#L518) · [第 20 条 · 禁止](行为规范004.lean#L522) · [第 21 条 · 义务](行为规范004.lean#L526) · [第 22 条 · 工作日数余量](条文补录005.lean#L237) · [第 27 条 · 义务](行为规范004.lean#L530) · [第 28 条 · 义务](行为规范004.lean#L534) · [第 31 条 · 义务](行为规范004.lean#L538) · [第 37 条 · 义务](行为规范004.lean#L542) · [第 41 条 · 义务](行为规范004.lean#L546) · [第 42 条 · 罚款区间](条文补录005.lean#L251) · [第 43 条 · 罚款区间](数值规则.lean#L1892) · [第 44 条 · 罚款区间](条文补录005.lean#L264) · [第 46 条 · 施行日](条文补录005.lean#L277) |
+| [重庆市船舶污染防治条例](原文/重庆市船舶污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101929d419af64f8d) | 38 | [第 18 条 · 义务](行为规范004.lean#L553) · [第 22 条 · 义务](行为规范004.lean#L557) · [第 31 条 · 义务](行为规范004.lean#L561) · [第 32 条 · 罚款区间](条文补录005.lean#L290) · [第 33 条 · 罚款区间](数值规则.lean#L1907) · [第 34 条 · 罚款区间](条文补录005.lean#L303) · [第 35 条 · 罚款区间](条文补录005.lean#L316) · [第 38 条 · 施行日](条文补录005.lean#L329) |
+| [重庆市艾滋病防治条例](原文/重庆市艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a15dada51c0e54) | 51 | [第 19 条 · 义务](行为规范004.lean#L568) · [第 21 条 · 义务](行为规范004.lean#L572) · [第 24 条 · 义务](行为规范004.lean#L576) · [第 26 条 · 义务](行为规范004.lean#L580) · [第 29 条 · 义务](行为规范004.lean#L584) · [第 47 条 · 任一情形](条文补录005.lean#L342) · [第 48 条 · 罚款区间](数值规则.lean#L1920) |
+| [重庆市节约能源条例](原文/重庆市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016daa8bb57330ed) | 41 | [第 12 条 · 义务](行为规范004.lean#L591) · [第 13 条 · 义务](行为规范004.lean#L595) · [第 15 条 · 义务](行为规范004.lean#L599) · [第 17 条 · 义务](行为规范004.lean#L603) · [第 19 条 · 义务](行为规范004.lean#L607) · [第 23 条 · 义务](行为规范004.lean#L611) · [第 24 条 · 义务](行为规范004.lean#L615) · [第 36 条 · 罚款区间](数值规则.lean#L1933) |
 | [重庆市蚕种管理条例](原文/重庆市蚕种管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128696d962809) | 45 | [第 37 条 · 任一情形](条文补录005.lean#L358) · [第 42 条 · 罚款区间](数值规则.lean#L1946) |
-| [重庆市行政事业性收费管理条例](原文/重庆市行政事业性收费管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a019048a229811302) | 42 | [第 12 条 · 日数余量](条文补录005.lean#L375) · [第 13 条 · 日数余量](条文补录005.lean#L389) · [第 23 条 · 任一情形](条文补录005.lean#L403) · [第 33 条 · 日数余量](条文补录005.lean#L420) · [第 35 条 · 罚款区间](数值规则.lean#L1959) |
-| [重庆市行政执法监督条例](原文/重庆市行政执法监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875e49733c7) | 25 | [第 21 条 · 期限余量](数值规则.lean#L1972) |
-| [重庆市行政执法责任制条例](原文/重庆市行政执法责任制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b527f1aa8) | 23 | [第 13 条 · 期限余量](数值规则.lean#L1987) |
-| [重庆市见义勇为人员奖励和保护条例](原文/重庆市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178e92a539f2f61) | 45 | [第 11 条 · 工作日数余量](条文补录005.lean#L435) · [第 13 条 · 期限余量](数值规则.lean#L2001) |
-| [重庆市规范性文件管理条例](原文/重庆市规范性文件管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d7523ab185b37) | 41 | [第 7 条 · 日数余量](条文补录005.lean#L450) · [第 31 条 · 任一情形](条文补录005.lean#L465) · [第 35 条 · 期限余量](数值规则.lean#L2015) · [第 41 条 · 施行日](条文补录005.lean#L482) |
+| [重庆市行政事业性收费管理条例](原文/重庆市行政事业性收费管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a019048a229811302) | 42 | [第 12 条 · 日数余量](条文补录005.lean#L375) · [第 13 条 · 日数余量](条文补录005.lean#L389) · [第 23 条 · 任一情形](条文补录005.lean#L403) · [第 32 条 · 义务](行为规范004.lean#L622) · [第 33 条 · 日数余量](条文补录005.lean#L420) · [第 35 条 · 罚款区间](数值规则.lean#L1959) |
+| [重庆市行政执法监督条例](原文/重庆市行政执法监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612875e49733c7) | 25 | [第 21 条 · 期限余量](数值规则.lean#L1972) · [第 24 条 · 义务](行为规范004.lean#L629) |
+| [重庆市行政执法责任制条例](原文/重庆市行政执法责任制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285b527f1aa8) | 23 | [第 11 条 · 义务](行为规范004.lean#L636) · [第 13 条 · 期限余量](数值规则.lean#L1987) |
+| [重庆市见义勇为人员奖励和保护条例](原文/重庆市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178e92a539f2f61) | 45 | [第 11 条 · 工作日数余量](条文补录005.lean#L435) · [第 12 条 · 义务](行为规范004.lean#L643) · [第 13 条 · 期限余量](数值规则.lean#L2001) · [第 14 条 · 义务](行为规范004.lean#L647) |
+| [重庆市规范性文件管理条例](原文/重庆市规范性文件管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d7523ab185b37) | 41 | [第 4 条 · 义务](行为规范004.lean#L654) · [第 5 条 · 义务](行为规范004.lean#L658) · [第 7 条 · 日数余量](条文补录005.lean#L450) · [第 10 条 · 义务](行为规范004.lean#L662) · [第 14 条 · 义务](行为规范004.lean#L666) · [第 25 条 · 义务](行为规范004.lean#L670) · [第 28 条 · 义务](行为规范004.lean#L674) · [第 31 条 · 任一情形](条文补录005.lean#L465) · [第 34 条 · 义务](行为规范004.lean#L678) · [第 35 条 · 期限余量](数值规则.lean#L2015) · [第 36 条 · 义务](行为规范004.lean#L682) · [第 37 条 · 义务](行为规范004.lean#L686) · [第 41 条 · 施行日](条文补录005.lean#L482) |
 | [重庆市计算机信息系统安全保护条例](原文/重庆市计算机信息系统安全保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d5fc4f80570) | 26 | [第 14 条 · 日数余量](条文补录005.lean#L495) · [第 18 条 · 罚款区间](数值规则.lean#L2031) · [第 19 条 · 任一情形](条文补录005.lean#L509) · [第 20 条 · 罚款区间](条文补录005.lean#L525) |
-| [重庆市计量监督管理条例](原文/重庆市计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb6354020aab) | 48 | [第 11 条 · 禁止行为](条文补录005.lean#L538) · [第 14 条 · 禁止行为](条文补录005.lean#L556) · [第 18 条 · 日数余量](条文补录005.lean#L572) · [第 38 条 · 罚款区间](条文补录005.lean#L585) · [第 41 条 · 罚款区间](数值规则.lean#L2048) · [第 42 条 · 罚款区间](条文补录005.lean#L602) |
-| [重庆市轨道交通条例](原文/重庆市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05ac09f1f1192) | 69 | [第 48 条 · 禁止行为](条文补录005.lean#L619) · [第 49 条 · 禁止行为](条文补录005.lean#L637) · [第 58 条 · 工作日数余量](条文补录005.lean#L661) · [第 62 条 · 罚款区间](数值规则.lean#L2061) · [第 63 条 · 罚款区间](条文补录005.lean#L681) · [第 66 条 · 罚款区间](条文补录005.lean#L696) |
-| [重庆市道路交通安全条例](原文/重庆市道路交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128670ced25d0) | 94 | [第 10 条 · 期限余量](数值规则.lean#L2077) · [第 19 条 · 任一情形](条文补录005.lean#L713) · [第 24 条 · 日数余量](条文补录005.lean#L729) · [第 33 条 · 日数余量](条文补录005.lean#L743) · [第 65 条 · 日数余量](条文补录005.lean#L757) · [第 77 条 · 罚款区间](条文补录005.lean#L771) · [第 78 条 · 罚款区间](条文补录005.lean#L785) · [第 79 条 · 任一情形](条文补录005.lean#L798) · [第 80 条 · 罚款区间](条文补录005.lean#L815) · [第 81 条 · 罚款区间](条文补录005.lean#L828) · [第 82 条 · 罚款区间](条文补录005.lean#L853) · [第 83 条 · 罚款区间](条文补录005.lean#L866) · [第 84 条 · 任一情形](条文补录005.lean#L884) · [第 85 条 · 罚款区间](条文补录005.lean#L904) · [第 87 条 · 罚款区间](条文补录005.lean#L922) · [第 88 条 · 日数余量](条文补录005.lean#L936) · [第 89 条 · 日数余量](条文补录005.lean#L949) |
-| [重庆市道路运输管理条例](原文/重庆市道路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05abc89b1115b) | 96 | [第 13 条 · 全部条件](条文补录005.lean#L963) · [第 19 条 · 日数余量](条文补录005.lean#L982) · [第 40 条 · 禁止行为](条文补录005.lean#L995) · [第 43 条 · 禁止行为](条文补录005.lean#L1014) · [第 44 条 · 禁止行为](条文补录005.lean#L1031) · [第 51 条 · 工作日数余量](条文补录005.lean#L1048) · [第 70 条 · 日数余量](条文补录005.lean#L1062) · [第 71 条 · 罚款区间](条文补录005.lean#L1076) · [第 72 条 · 任一情形](条文补录005.lean#L1092) · [第 73 条 · 罚款区间](条文补录005.lean#L1107) · [第 75 条 · 任一情形](条文补录005.lean#L1122) · [第 76 条 · 罚款区间](条文补录005.lean#L1139) · [第 77 条 · 任一情形](条文补录005.lean#L1158) · [第 78 条 · 任一情形](条文补录005.lean#L1180) · [第 79 条 · 罚款区间](条文补录005.lean#L1195) · [第 80 条 · 任一情形](条文补录005.lean#L1208) · [第 81 条 · 罚款区间](条文补录005.lean#L1223) · [第 82 条 · 罚款区间](条文补录005.lean#L1236) · [第 83 条 · 罚款区间](条文补录005.lean#L1254) · [第 84 条 · 罚款区间](条文补录005.lean#L1267) · [第 85 条 · 罚款区间](条文补录005.lean#L1284) · [第 86 条 · 任一情形](条文补录005.lean#L1297) · [第 87 条 · 罚款区间](数值规则.lean#L2090) |
-| [重庆市遗体和人体器官捐献条例](原文/重庆市遗体和人体器官捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad5741e5d5a) | 50 | [第 15 条 · 任一情形](条文补录005.lean#L1312) · [第 20 条 · 工作日数余量](条文补录005.lean#L1328) · [第 28 条 · 工作日数余量](条文补录005.lean#L1341) · [第 46 条 · 罚款区间](数值规则.lean#L2103) |
-| [重庆市邮政条例](原文/重庆市邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0188dcd599484874) | 65 | [第 14 条 · 日数余量](条文补录005.lean#L1354) · [第 25 条 · 日数余量](条文补录005.lean#L1368) · [第 26 条 · 日数余量](条文补录005.lean#L1382) · [第 47 条 · 日数余量](条文补录005.lean#L1396) · [第 54 条 · 期限余量](数值规则.lean#L2116) · [第 56 条 · 罚款区间](条文补录005.lean#L1409) · [第 57 条 · 罚款区间](条文补录005.lean#L1422) · [第 58 条 · 罚款区间](条文补录005.lean#L1435) · [第 59 条 · 罚款区间](条文补录005.lean#L1451) · [第 60 条 · 罚款区间](条文补录005.lean#L1466) |
-| [重庆市野生动物保护规定](原文/重庆市野生动物保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab8019fff2bd2e3309d) | 30 | [第 18 条 · 禁止行为](条文补录005.lean#L1479) · [第 25 条 · 罚款区间](条文补录005.lean#L1496) · [第 26 条 · 罚款区间](数值规则.lean#L2130) · [第 27 条 · 罚款区间](条文补录005.lean#L1512) · [第 30 条 · 施行日](条文补录005.lean#L1528) |
-| [重庆市铁路安全管理条例](原文/重庆市铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98341017ffddfc0a0325d) | 58 | [第 51 条 · 罚款区间](条文补录005.lean#L1541) · [第 53 条 · 罚款区间](数值规则.lean#L2143) · [第 58 条 · 施行日](条文补录005.lean#L1555) |
-| [重庆市长江防护林体系管理条例](原文/重庆市长江防护林体系管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b498afd561f02) | 44 | [第 38 条 · 罚款区间](数值规则.lean#L2156) |
-| [重庆市防汛抗旱条例](原文/重庆市防汛抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb3ad8247fbb) | 57 | [第 51 条 · 罚款区间](条文补录005.lean#L1568) · [第 52 条 · 罚款区间](数值规则.lean#L2169) · [第 53 条 · 罚款区间](条文补录005.lean#L1583) |
-| [重庆市防震减灾条例](原文/重庆市防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128542d7b13b6) | 37 | [第 33 条 · 罚款区间](条文补录005.lean#L1597) · [第 34 条 · 罚款区间](条文补录005.lean#L1610) · [第 35 条 · 罚款区间](数值规则.lean#L2182) · [第 37 条 · 施行日](条文补录005.lean#L1623) |
-| [重庆市集体合同条例](原文/重庆市集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128552fd01498) | 58 | [第 19 条 · 日数余量](条文补录005.lean#L1636) · [第 28 条 · 日数余量](条文补录005.lean#L1650) · [第 29 条 · 期限余量](数值规则.lean#L2195) · [第 33 条 · 任一情形](条文补录005.lean#L1666) · [第 48 条 · 日数余量](条文补录005.lean#L1684) · [第 49 条 · 日数余量](条文补录005.lean#L1699) · [第 50 条 · 罚款区间](条文补录005.lean#L1712) · [第 52 条 · 罚款区间](条文补录005.lean#L1730) |
-| [重庆市青年创业促进条例](原文/重庆市青年创业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed9acb5e92831) | 28 | [第 28 条 · 施行日](条文补录005.lean#L1747) |
-| [重庆市非物质文化遗产条例](原文/重庆市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128085d234a52) | 41 | [第 11 条 · 期限余量](数值规则.lean#L2208) |
+| [重庆市计量监督管理条例](原文/重庆市计量监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb6354020aab) | 48 | [第 5 条 · 义务](行为规范004.lean#L693) · [第 11 条 · 禁止行为](条文补录005.lean#L538) · [第 14 条 · 禁止行为](条文补录005.lean#L556) · [第 18 条 · 日数余量](条文补录005.lean#L572) · [第 36 条 · 义务](行为规范004.lean#L697) · [第 38 条 · 罚款区间](条文补录005.lean#L585) · [第 41 条 · 罚款区间](数值规则.lean#L2048) · [第 42 条 · 罚款区间](条文补录005.lean#L602) |
+| [重庆市轨道交通条例](原文/重庆市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05ac09f1f1192) | 69 | [第 4 条 · 义务](行为规范004.lean#L704) · [第 8 条 · 义务](行为规范004.lean#L708) · [第 9 条 · 义务](行为规范004.lean#L712) · [第 11 条 · 义务](行为规范004.lean#L716) · [第 17 条 · 义务](行为规范004.lean#L720) · [第 25 条 · 义务](行为规范004.lean#L724) · [第 30 条 · 义务](行为规范004.lean#L728) · [第 31 条 · 义务](行为规范004.lean#L732) · [第 32 条 · 义务](行为规范004.lean#L736) · [第 33 条 · 义务](行为规范004.lean#L740) · [第 34 条 · 义务](行为规范004.lean#L744) · [第 35 条 · 义务](行为规范004.lean#L748) · [第 36 条 · 义务](行为规范004.lean#L752) · [第 38 条 · 义务](行为规范004.lean#L756) · [第 40 条 · 义务](行为规范004.lean#L760) · [第 44 条 · 义务](行为规范004.lean#L764) · [第 45 条 · 义务](行为规范004.lean#L768) · [第 48 条 · 禁止行为](条文补录005.lean#L619) · [第 49 条 · 禁止行为](条文补录005.lean#L637) · [第 51 条 · 义务](行为规范004.lean#L772) · [第 52 条 · 义务](行为规范004.lean#L776) · [第 58 条 · 工作日数余量](条文补录005.lean#L661) · [第 62 条 · 罚款区间](数值规则.lean#L2061) · [第 63 条 · 罚款区间](条文补录005.lean#L681) · [第 66 条 · 罚款区间](条文补录005.lean#L696) |
+| [重庆市道路交通安全条例](原文/重庆市道路交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128670ced25d0) | 94 | [第 4 条 · 义务](行为规范004.lean#L783) · [第 10 条 · 期限余量](数值规则.lean#L2077) · [第 19 条 · 任一情形](条文补录005.lean#L713) · [第 24 条 · 日数余量](条文补录005.lean#L729) · [第 25 条 · 禁止](行为规范004.lean#L787) · [第 26 条 · 义务](行为规范004.lean#L791) · [第 27 条 · 义务](行为规范004.lean#L795) · [第 33 条 · 日数余量](条文补录005.lean#L743) · [第 35 条 · 禁止](行为规范004.lean#L799) · [第 57 条 · 义务](行为规范004.lean#L803) · [第 61 条 · 义务](行为规范004.lean#L807) · [第 63 条 · 义务](行为规范004.lean#L811) · [第 65 条 · 日数余量](条文补录005.lean#L757) · [第 69 条 · 义务](行为规范004.lean#L815) · [第 70 条 · 义务](行为规范004.lean#L819) · [第 73 条 · 义务](行为规范004.lean#L823) · [第 77 条 · 罚款区间](条文补录005.lean#L771) · [第 78 条 · 罚款区间](条文补录005.lean#L785) · [第 79 条 · 任一情形](条文补录005.lean#L798) · [第 80 条 · 罚款区间](条文补录005.lean#L815) · [第 81 条 · 罚款区间](条文补录005.lean#L828) · [第 82 条 · 罚款区间](条文补录005.lean#L853) · [第 83 条 · 罚款区间](条文补录005.lean#L866) · [第 84 条 · 任一情形](条文补录005.lean#L884) · [第 85 条 · 罚款区间](条文补录005.lean#L904) · [第 87 条 · 罚款区间](条文补录005.lean#L922) · [第 88 条 · 日数余量](条文补录005.lean#L936) · [第 89 条 · 日数余量](条文补录005.lean#L949) |
+| [重庆市道路运输管理条例](原文/重庆市道路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05abc89b1115b) | 96 | [第 7 条 · 义务](行为规范004.lean#L830) · [第 13 条 · 全部条件](条文补录005.lean#L963) · [第 19 条 · 日数余量](条文补录005.lean#L982) · [第 36 条 · 义务](行为规范004.lean#L834) · [第 38 条 · 义务](行为规范004.lean#L838) · [第 39 条 · 义务](行为规范004.lean#L842) · [第 40 条 · 禁止行为](条文补录005.lean#L995) · [第 41 条 · 义务](行为规范004.lean#L846) · [第 42 条 · 义务](行为规范004.lean#L850) · [第 43 条 · 禁止行为](条文补录005.lean#L1014) · [第 44 条 · 禁止行为](条文补录005.lean#L1031) · [第 45 条 · 义务](行为规范004.lean#L854) · [第 51 条 · 工作日数余量](条文补录005.lean#L1048) · [第 54 条 · 义务](行为规范004.lean#L858) · [第 55 条 · 义务](行为规范004.lean#L862) · [第 60 条 · 义务](行为规范004.lean#L866) · [第 64 条 · 义务](行为规范004.lean#L870) · [第 70 条 · 日数余量](条文补录005.lean#L1062) · [第 71 条 · 罚款区间](条文补录005.lean#L1076) · [第 72 条 · 任一情形](条文补录005.lean#L1092) · [第 73 条 · 罚款区间](条文补录005.lean#L1107) · [第 75 条 · 任一情形](条文补录005.lean#L1122) · [第 76 条 · 罚款区间](条文补录005.lean#L1139) · [第 77 条 · 任一情形](条文补录005.lean#L1158) · [第 78 条 · 任一情形](条文补录005.lean#L1180) · [第 79 条 · 罚款区间](条文补录005.lean#L1195) · [第 80 条 · 任一情形](条文补录005.lean#L1208) · [第 81 条 · 罚款区间](条文补录005.lean#L1223) · [第 82 条 · 罚款区间](条文补录005.lean#L1236) · [第 83 条 · 罚款区间](条文补录005.lean#L1254) · [第 84 条 · 罚款区间](条文补录005.lean#L1267) · [第 85 条 · 罚款区间](条文补录005.lean#L1284) · [第 86 条 · 任一情形](条文补录005.lean#L1297) · [第 87 条 · 罚款区间](数值规则.lean#L2090) |
+| [重庆市遗体和人体器官捐献条例](原文/重庆市遗体和人体器官捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad5741e5d5a) | 50 | [第 15 条 · 任一情形](条文补录005.lean#L1312) · [第 20 条 · 工作日数余量](条文补录005.lean#L1328) · [第 24 条 · 义务](行为规范004.lean#L877) · [第 25 条 · 义务](行为规范004.lean#L881) · [第 28 条 · 工作日数余量](条文补录005.lean#L1341) · [第 31 条 · 义务](行为规范004.lean#L885) · [第 33 条 · 义务](行为规范004.lean#L889) · [第 38 条 · 义务](行为规范004.lean#L893) · [第 46 条 · 罚款区间](数值规则.lean#L2103) |
+| [重庆市邮政条例](原文/重庆市邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0188dcd599484874) | 65 | [第 9 条 · 义务](行为规范004.lean#L900) · [第 14 条 · 日数余量](条文补录005.lean#L1354) · [第 16 条 · 义务](行为规范004.lean#L904) · [第 23 条 · 义务](行为规范004.lean#L908) · [第 25 条 · 日数余量](条文补录005.lean#L1368) · [第 26 条 · 日数余量](条文补录005.lean#L1382) · [第 28 条 · 义务](行为规范004.lean#L912) · [第 29 条 · 义务](行为规范004.lean#L916) · [第 31 条 · 义务](行为规范004.lean#L920) · [第 32 条 · 义务](行为规范004.lean#L924) · [第 47 条 · 日数余量](条文补录005.lean#L1396) · [第 50 条 · 义务](行为规范004.lean#L928) · [第 54 条 · 期限余量](数值规则.lean#L2116) · [第 55 条 · 义务](行为规范004.lean#L932) · [第 56 条 · 罚款区间](条文补录005.lean#L1409) · [第 57 条 · 罚款区间](条文补录005.lean#L1422) · [第 58 条 · 罚款区间](条文补录005.lean#L1435) · [第 59 条 · 罚款区间](条文补录005.lean#L1451) · [第 60 条 · 罚款区间](条文补录005.lean#L1466) |
+| [重庆市野生动物保护规定](原文/重庆市野生动物保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab8019fff2bd2e3309d) | 30 | [第 7 条 · 义务](行为规范004.lean#L939) · [第 18 条 · 禁止行为](条文补录005.lean#L1479) · [第 22 条 · 义务](行为规范004.lean#L943) · [第 25 条 · 罚款区间](条文补录005.lean#L1496) · [第 26 条 · 罚款区间](数值规则.lean#L2130) · [第 27 条 · 罚款区间](条文补录005.lean#L1512) · [第 30 条 · 施行日](条文补录005.lean#L1528) |
+| [重庆市铁路安全管理条例](原文/重庆市铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98341017ffddfc0a0325d) | 58 | [第 11 条 · 义务](行为规范004.lean#L950) · [第 12 条 · 义务](行为规范004.lean#L954) · [第 28 条 · 义务](行为规范004.lean#L958) · [第 30 条 · 义务](行为规范004.lean#L962) · [第 32 条 · 义务](行为规范004.lean#L966) · [第 35 条 · 义务](行为规范004.lean#L970) · [第 40 条 · 义务](行为规范004.lean#L974) · [第 43 条 · 义务](行为规范004.lean#L978) · [第 44 条 · 义务](行为规范004.lean#L982) · [第 46 条 · 义务](行为规范004.lean#L986) · [第 51 条 · 罚款区间](条文补录005.lean#L1541) · [第 53 条 · 罚款区间](数值规则.lean#L2143) · [第 58 条 · 施行日](条文补录005.lean#L1555) |
+| [重庆市长江防护林体系管理条例](原文/重庆市长江防护林体系管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b498afd561f02) | 44 | [第 10 条 · 义务](行为规范004.lean#L993) · [第 20 条 · 义务](行为规范004.lean#L997) · [第 38 条 · 罚款区间](数值规则.lean#L2156) |
+| [重庆市防汛抗旱条例](原文/重庆市防汛抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb3ad8247fbb) | 57 | [第 11 条 · 义务](行为规范004.lean#L1004) · [第 45 条 · 义务](行为规范004.lean#L1008) · [第 51 条 · 罚款区间](条文补录005.lean#L1568) · [第 52 条 · 罚款区间](数值规则.lean#L2169) · [第 53 条 · 罚款区间](条文补录005.lean#L1583) |
+| [重庆市防震减灾条例](原文/重庆市防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128542d7b13b6) | 37 | [第 9 条 · 义务](行为规范004.lean#L1015) · [第 11 条 · 义务](行为规范004.lean#L1019) · [第 15 条 · 义务](行为规范004.lean#L1023) · [第 16 条 · 义务](行为规范004.lean#L1027) · [第 22 条 · 义务](行为规范004.lean#L1031) · [第 24 条 · 义务](行为规范004.lean#L1035) · [第 26 条 · 义务](行为规范004.lean#L1039) · [第 29 条 · 义务](行为规范004.lean#L1043) · [第 33 条 · 罚款区间](条文补录005.lean#L1597) · [第 34 条 · 罚款区间](条文补录005.lean#L1610) · [第 35 条 · 罚款区间](数值规则.lean#L2182) · [第 37 条 · 施行日](条文补录005.lean#L1623) |
+| [重庆市集体合同条例](原文/重庆市集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128552fd01498) | 58 | [第 3 条 · 义务](行为规范004.lean#L1050) · [第 14 条 · 义务](行为规范004.lean#L1054) · [第 16 条 · 义务](行为规范004.lean#L1058) · [第 19 条 · 日数余量](条文补录005.lean#L1636) · [第 20 条 · 义务](行为规范004.lean#L1062) · [第 25 条 · 义务](行为规范004.lean#L1066) · [第 27 条 · 义务](行为规范004.lean#L1070) · [第 28 条 · 日数余量](条文补录005.lean#L1650) · [第 29 条 · 期限余量](数值规则.lean#L2195) · [第 33 条 · 任一情形](条文补录005.lean#L1666) · [第 45 条 · 义务](行为规范004.lean#L1074) · [第 48 条 · 日数余量](条文补录005.lean#L1684) · [第 49 条 · 日数余量](条文补录005.lean#L1699) · [第 50 条 · 罚款区间](条文补录005.lean#L1712) · [第 52 条 · 罚款区间](条文补录005.lean#L1730) |
+| [重庆市青年创业促进条例](原文/重庆市青年创业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed9acb5e92831) | 28 | [第 25 条 · 义务](行为规范004.lean#L1081) · [第 28 条 · 施行日](条文补录005.lean#L1747) |
+| [重庆市非物质文化遗产条例](原文/重庆市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128085d234a52) | 41 | [第 11 条 · 期限余量](数值规则.lean#L2208) · [第 16 条 · 义务](行为规范004.lean#L1088) · [第 28 条 · 义务](行为规范004.lean#L1092) · [第 33 条 · 义务](行为规范004.lean#L1096) |
 | [重庆市预算审查监督条例](原文/重庆市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f1df4431ad) | 44 | [第 16 条 · 日数余量](条文补录005.lean#L1760) · [第 20 条 · 日数余量](条文补录005.lean#L1776) · [第 28 条 · 期限余量](数值规则.lean#L2222) · [第 33 条 · 日数余量](条文补录005.lean#L1789) |
-| [重庆市预防未成年人犯罪条例](原文/重庆市预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019ff47326b03423) | 58 | [第 35 条 · 任一情形](条文补录005.lean#L1804) · [第 58 条 · 施行日](条文补录005.lean#L1821) |
-| [重庆市风景名胜区条例](原文/重庆市风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d64279f059a) | 46 | [第 26 条 · 禁止行为](条文补录005.lean#L1834) · [第 42 条 · 罚款区间](数值规则.lean#L2236) |
-| [重庆市食品生产加工小作坊和食品摊贩管理条例](原文/重庆市食品生产加工小作坊和食品摊贩管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fb49cf3c37) | 62 | [第 8 条 · 全部条件](条文补录005.lean#L1854) · [第 9 条 · 期限余量](数值规则.lean#L2253) · [第 10 条 · 日数余量](条文补录005.lean#L1872) · [第 26 条 · 日数余量](条文补录005.lean#L1888) · [第 46 条 · 罚款区间](条文补录005.lean#L1905) · [第 47 条 · 罚款区间](条文补录005.lean#L1918) · [第 48 条 · 罚款区间](条文补录005.lean#L1932) · [第 49 条 · 罚款区间](条文补录005.lean#L1945) · [第 50 条 · 罚款区间](条文补录005.lean#L1958) · [第 51 条 · 罚款区间](条文补录005.lean#L1972) · [第 52 条 · 罚款区间](条文补录005.lean#L1985) · [第 53 条 · 罚款区间](条文补录005.lean#L1998) · [第 54 条 · 罚款区间](条文补录005.lean#L2018) · [第 55 条 · 罚款区间](条文补录005.lean#L2041) · [第 56 条 · 罚款区间](条文补录005.lean#L2060) · [第 57 条 · 罚款区间](条文补录005.lean#L2081) |
-| [重庆火锅产业发展促进条例](原文/重庆火锅产业发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d9027e98647ce) | 28 | [第 28 条 · 施行日](条文补录005.lean#L2094) |
-| [重庆市专业技术人员继续教育条例](原文/重庆市专业技术人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199cd25238152ea) | 20 | — |
-| [重庆市乡村振兴促进条例](原文/重庆市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225750b01827c235399073b) | 70 | — |
-| [重庆市乡镇人民代表大会工作条例](原文/重庆市乡镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853eab11379) | 52 | — |
+| [重庆市预防未成年人犯罪条例](原文/重庆市预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019ff47326b03423) | 58 | [第 16 条 · 义务](行为规范004.lean#L1103) · [第 17 条 · 义务](行为规范004.lean#L1107) · [第 18 条 · 义务](行为规范004.lean#L1111) · [第 19 条 · 义务](行为规范004.lean#L1115) · [第 21 条 · 禁止](行为规范004.lean#L1119) · [第 29 条 · 义务](行为规范004.lean#L1123) · [第 35 条 · 任一情形](条文补录005.lean#L1804) · [第 37 条 · 义务](行为规范004.lean#L1127) · [第 38 条 · 义务](行为规范004.lean#L1131) · [第 45 条 · 义务](行为规范004.lean#L1135) · [第 58 条 · 施行日](条文补录005.lean#L1821) |
+| [重庆市风景名胜区条例](原文/重庆市风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842d64279f059a) | 46 | [第 4 条 · 义务](行为规范004.lean#L1142) · [第 23 条 · 义务](行为规范004.lean#L1146) · [第 26 条 · 禁止行为](条文补录005.lean#L1834) · [第 33 条 · 义务](行为规范004.lean#L1150) · [第 36 条 · 义务](行为规范004.lean#L1154) · [第 42 条 · 罚款区间](数值规则.lean#L2236) |
+| [重庆市食品生产加工小作坊和食品摊贩管理条例](原文/重庆市食品生产加工小作坊和食品摊贩管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fb49cf3c37) | 62 | [第 8 条 · 全部条件](条文补录005.lean#L1854) · [第 9 条 · 期限余量](数值规则.lean#L2253) · [第 10 条 · 日数余量](条文补录005.lean#L1872) · [第 24 条 · 义务](行为规范004.lean#L1161) · [第 26 条 · 日数余量](条文补录005.lean#L1888) · [第 35 条 · 义务](行为规范004.lean#L1165) · [第 36 条 · 义务](行为规范004.lean#L1169) · [第 39 条 · 义务](行为规范004.lean#L1173) · [第 42 条 · 义务](行为规范004.lean#L1177) · [第 46 条 · 罚款区间](条文补录005.lean#L1905) · [第 47 条 · 罚款区间](条文补录005.lean#L1918) · [第 48 条 · 罚款区间](条文补录005.lean#L1932) · [第 49 条 · 罚款区间](条文补录005.lean#L1945) · [第 50 条 · 罚款区间](条文补录005.lean#L1958) · [第 51 条 · 罚款区间](条文补录005.lean#L1972) · [第 52 条 · 罚款区间](条文补录005.lean#L1985) · [第 53 条 · 罚款区间](条文补录005.lean#L1998) · [第 54 条 · 罚款区间](条文补录005.lean#L2018) · [第 55 条 · 罚款区间](条文补录005.lean#L2041) · [第 56 条 · 罚款区间](条文补录005.lean#L2060) · [第 57 条 · 罚款区间](条文补录005.lean#L2081) |
+| [重庆火锅产业发展促进条例](原文/重庆火锅产业发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d9027e98647ce) | 28 | [第 5 条 · 义务](行为规范005.lean#L12) · [第 6 条 · 义务](行为规范005.lean#L16) · [第 15 条 · 义务](行为规范005.lean#L20) · [第 18 条 · 义务](行为规范005.lean#L24) · [第 27 条 · 义务](行为规范005.lean#L28) · [第 28 条 · 施行日](条文补录005.lean#L2094) |
 | [重庆市人民代表大会常务委员会关于依法全力开展新冠肺炎疫情防控工作的决定](原文/重庆市人民代表大会常务委员会关于依法全力开展新冠肺炎疫情防控工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170be415b5172e4) | 待核 | — |
 | [重庆市人民代表大会常务委员会关于保障和促进统筹城乡综合配套改革试验工作的决定](原文/重庆市人民代表大会常务委员会关于保障和促进统筹城乡综合配套改革试验工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fb70e23c5a) | 待核 | — |
 | [重庆市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整有关问题的决定](原文/重庆市人民代表大会常务委员会关于市人民政府机构改革涉及地方性法规规定的行政机关职责调整有关问题的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae13016705afe65b1406) | 待核 | — |
 | [重庆市人民代表大会常务委员会关于黔江区享受有关民族优惠政策的决定](原文/重庆市人民代表大会常务委员会关于黔江区享受有关民族优惠政策的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612800734d41c7) | 待核 | — |
-| [重庆市人民代表大会常务委员会讨论决定重大事项的规定](原文/重庆市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf701669a1f56f90670) | 17 | — |
-| [重庆市人民代表大会常务委员会议事规则](原文/重庆市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d852018797641cb5152f) | 49 | — |
-| [重庆市促进科技成果转化条例](原文/重庆市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280858f74a4d) | 25 | — |
-| [重庆市农村初级卫生保健条例](原文/重庆市农村初级卫生保健条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128184a6558f9) | 27 | — |
-| [重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例](原文/重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fc846d3d82) | 12 | — |
-| [重庆市台湾同胞投资促进条例](原文/重庆市台湾同胞投资促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193ba2703867f11) | 31 | — |
-| [重庆市各级人民代表大会常务委员会人事任免工作条例](原文/重庆市各级人民代表大会常务委员会人事任免工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181ad5a94a56962) | 37 | — |
 | [重庆市合同格式条款监督条例](原文/重庆市合同格式条款监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128798afd36bd) | 待核 | — |
-| [重庆市国家教育考试条例](原文/重庆市国家教育考试条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199cd2018da5022) | 43 | — |
-| [重庆市国防教育条例](原文/重庆市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128091c424b06) | 37 | — |
 | [重庆市宗教事务条例](原文/重庆市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b72e0322022c3) | 待核 | — |
-| [重庆市实施《中华人民共和国农业技术推广法》办法](原文/重庆市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbdae5fb2bab) | 40 | — |
-| [重庆市实施《中华人民共和国国家通用语言文字法》办法](原文/重庆市实施《中华人民共和国国家通用语言文字法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b23b2005a) | 16 | — |
-| [重庆市实施《中华人民共和国教师法》办法](原文/重庆市实施《中华人民共和国教师法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612819dea05ac9) | 24 | — |
-| [重庆市实施《中华人民共和国职业教育法》办法](原文/重庆市实施《中华人民共和国职业教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b072096c64140) | 33 | — |
-| [重庆市实施《长江三峡工程建设移民条例》办法](原文/重庆市实施《长江三峡工程建设移民条例》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862b44821be) | 71 | — |
-| [重庆市家庭教育促进条例](原文/重庆市家庭教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9235339d2) | 44 | — |
-| [重庆市工会条例](原文/重庆市工会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876d2a934be) | 49 | — |
-| [重庆市平安建设条例](原文/重庆市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b210c186f5f69) | 54 | — |
-| [重庆市慈善条例](原文/重庆市慈善条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d32018281baf9452d84) | 33 | — |
 | [重庆市数据条例](原文/重庆市数据条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98341017ffcc722391725) | 待核 | — |
-| [重庆市文明行为促进条例](原文/重庆市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b428b6202725) | 61 | — |
-| [重庆市林地保护管理条例](原文/重庆市林地保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05acd887412ae) | 29 | — |
-| [重庆市标准化条例](原文/重庆市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de117b05b2b21) | 44 | — |
-| [重庆市档案条例](原文/重庆市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197435eace90ee9) | 50 | — |
 | [重庆市水利工程管理条例](原文/重庆市水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01842d5686b40630) | 待核 | — |
-| [重庆市科学技术协会条例](原文/重庆市科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b22c729a5) | 24 | — |
-| [重庆市科学技术普及条例](原文/重庆市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818435d58f0) | 33 | — |
-| [重庆市科技创新促进条例](原文/重庆市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818093af5c0180ca682da12299) | 71 | — |
-| [重庆市绿化条例](原文/重庆市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb40190489e7f5c520a) | 33 | — |
-| [重庆市高等级公路管线工程建设管理条例](原文/重庆市高等级公路管线工程建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612878272635ff) | 21 | — |
