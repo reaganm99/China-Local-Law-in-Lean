@@ -2,7 +2,7 @@
 
 [返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **29 件**。其中 29 件合计 **1,272 条**，0 件条数待核。已开始 29 件，含 772 条规则和 11 条施行日。
+候选 **29 件**。其中 29 件合计 **1,272 条**，0 件条数待核。已开始 29 件，含 780 条规则和 11 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -45,6 +45,262 @@ example : meets 50 1 ∧ ¬ meets 51 1 ∧ meets 51 2 := by unfold meets; decide
 
 </details>
 
+### [宿迁市电子商务产业发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b330010b1a71)
+
+索引公布日 2024-10-08，施行日 2025-01-01。
+
+> 第二十二条　市、县（区）人民政府及其有关部门应当根据产业特色和资源禀赋，引导各类电子商务业态集聚发展，明确电子商务产业核心区和电子商务特色辐射区，推动电子商务产业跨区域合作，实现资源共享、优势互补、共同发展。
+
+[第 22 条 · 政府及有关部门推动电子商务集聚发展 · 查看 Lean 形式化](宿迁市电子商务产业发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府及有关部门推动电子商务集聚发展。依据产业特色和资源禀赋，分别开展业态集聚引导、核心区和特色辐射区明确、跨区域合作推动 -/
+def clusteringMeasuresMet
+    (guidedClustering definedCoreArea definedRadiationArea promotedCrossRegionalCooperation : Bool) :
+    Bool :=
+  guidedClustering && definedCoreArea && definedRadiationArea && promotedCrossRegionalCooperation
+
+theorem crossRegionalCooperationRequired
+    (guidedClustering definedCoreArea definedRadiationArea : Bool)
+    (met : clusteringMeasuresMet guidedClustering definedCoreArea definedRadiationArea false = true) :
+    False := by
+  simp [clusteringMeasuresMet] at met
+
+example : clusteringMeasuresMet true true true true = true := by decide
+example : clusteringMeasuresMet true true true false = false := by decide
+example : clusteringMeasuresMet true true false true = false := by decide
+```
+
+</details>
+
+> 第三十七条　电子商务经营者、快递物流企业应当落实生态环境保护责任，优化物品包装，减少包装物的使用，优先采用可重复使用、易回收利用的包装物，积极回收利用包装物。
+
+[第 37 条 · 电子商务经营者和快递物流企业的包装措施 · 查看 Lean 形式化](宿迁市电子商务产业发展条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 电子商务经营者和快递物流企业的包装措施。本条列出优化包装、减少包装物使用、优先采用可重复使用且易回收利用的包装物、积极回收利用等措施 -/
+def packagingMeasuresMet
+    (optimizedPackaging reducedPackaging prioritizedReusableRecyclable activelyRecycled : Bool) :
+    Bool :=
+  optimizedPackaging && reducedPackaging && prioritizedReusableRecyclable && activelyRecycled
+
+theorem packagingReductionRequired
+    (optimizedPackaging prioritizedReusableRecyclable activelyRecycled : Bool)
+    (met : packagingMeasuresMet optimizedPackaging false prioritizedReusableRecyclable activelyRecycled = true) :
+    False := by
+  simp [packagingMeasuresMet] at met
+
+example : packagingMeasuresMet true true true true = true := by decide
+example : packagingMeasuresMet true false true true = false := by decide
+example : packagingMeasuresMet true true true false = false := by decide
+```
+
+</details>
+
+### [宿迁市社会信用条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0acaf98929ad)
+
+索引公布日 2021-12-13，施行日 2022-01-01。
+
+> 第二十三条　依法公开的公共信用信息，由公共信用信息工作机构通过公共信用信息共享平台、政府门户网站等向社会公开。
+> 公共信用信息提供单位可以通过自身的信息系统向社会公示应当依法公开的本行业、本领域公共信用信息。
+> 依法公开自然人的个人信息，应当进行脱敏处理，并采取安全保护措施。法律、行政法规和司法解释另有规定的除外。
+
+[第 23 条 · 公开自然人个人信息的保护措施 · 查看 Lean 形式化](宿迁市社会信用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公开自然人个人信息的保护措施。本条通常要求脱敏和安全保护，法律、行政法规或司法解释另有规定时转由其规定处理。 -/
+def meetsDefaultPublicDisclosureSafeguards (lawfullyPublic naturalPersonInfo
+    contraryProvision desensitized hasSafetyMeasures : Bool) : Bool :=
+  !(lawfullyPublic && naturalPersonInfo && !contraryProvision) || (desensitized && hasSafetyMeasures)
+
+theorem ordinaryDisclosureRequiresBothSafeguards (desensitized hasSafetyMeasures : Bool)
+    (meets : meetsDefaultPublicDisclosureSafeguards true true false desensitized hasSafetyMeasures = true) :
+    desensitized = true ∧ hasSafetyMeasures = true := by
+  simpa [meetsDefaultPublicDisclosureSafeguards] using meets
+
+example : meetsDefaultPublicDisclosureSafeguards true true false true true = true := by decide
+example : meetsDefaultPublicDisclosureSafeguards true true false true false = false := by decide
+```
+
+</details>
+
+> 第五十三条　经社会信用主体和公共信用信息提供单位授权，公共信用信息工作机构可以向符合规定条件的社会信用服务机构提供公共信用信息。
+
+[第 53 条 · 向信用服务机构提供公共信用信息 · 查看 Lean 形式化](宿迁市社会信用条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向信用服务机构提供公共信用信息。工作机构提供信息须有信用主体与信息提供单位的授权，接收机构须符合规定条件。 -/
+def mayProvidePublicCreditInformation (subjectAuthorization providerAuthorization
+    recipientEligible : Bool) : Bool :=
+  subjectAuthorization && providerAuthorization && recipientEligible
+
+theorem provisionRequiresBothAuthorizationsAndEligibility
+    (subject provider recipient : Bool)
+    (allowed : mayProvidePublicCreditInformation subject provider recipient = true) :
+    subject = true ∧ provider = true ∧ recipient = true := by
+  simp [mayProvidePublicCreditInformation] at allowed
+  exact ⟨allowed.1.1, allowed.1.2, allowed.2⟩
+
+example : mayProvidePublicCreditInformation true true true = true := by decide
+example : mayProvidePublicCreditInformation true false true = false := by decide
+```
+
+</details>
+
+### [宿迁市窨井盖安全管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a571236992287)
+
+索引公布日 2025-10-13，施行日 2026-01-01。
+
+> 第十条　窨井盖设置应当符合科学设计、合理布设的原则。新建、改建、扩建管线工程的窨井盖设施应当与管线工程同步设计、同步施工、同步验收。
+
+[第 10 条 · 管线工程的窨井盖设施同步要求 · 查看 Lean 形式化](宿迁市窨井盖安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管线工程的窨井盖设施同步要求。新建、改建、扩建管线工程须在设计、施工、验收三个环节同步 -/
+inductive PipelineProject where
+  | newConstruction | reconstruction | expansion | other
+
+def manholeCoverTimingSatisfied (project : PipelineProject)
+    (designTogether constructionTogether acceptanceTogether : Bool) : Bool :=
+  match project with
+  | .newConstruction | .reconstruction | .expansion =>
+    designTogether && constructionTogether && acceptanceTogether
+  | .other => true
+
+theorem acceptanceRequiredForPipelineProject (project : PipelineProject)
+    (h : project ≠ .other) (designTogether constructionTogether : Bool) :
+    manholeCoverTimingSatisfied project designTogether constructionTogether false = false := by
+  cases project <;> simp_all [manholeCoverTimingSatisfied]
+
+example : manholeCoverTimingSatisfied .expansion true true true = true := by decide
+example : manholeCoverTimingSatisfied .reconstruction true false true = false := by decide
+```
+
+</details>
+
+> 第十九条　当出现直接危及人身安全的紧急情况时，窨井盖维护管理责任主体未能按照本条例第十八条的规定进行处置的，窨井盖所在地镇人民政府、街道办事处应当先行应急处置，所需费用由窨井盖维护管理责任主体承担。
+> 应急抢修涉及占用或者挖掘城市道路的，窨井盖维护管理责任主体向住房和城乡建设部门、公安交通管理部门报告后可以先行施工，再依法补办批准手续。
+
+[第 19 条 · 第一款先行应急处置及费用承担 · 查看 Lean 形式化](宿迁市窨井盖安全管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款先行应急处置及费用承担。直接危及人身安全的紧急情况中，维护管理责任主体未按第十八条处置时，属地镇政府或街道办先行处置，维护管理责任主体承担费用 -/
+def localEmergencyResponseRequired (directThreatEmergency article18ResponseMissing : Prop) :
+    Prop :=
+  directThreatEmergency ∧ article18ResponseMissing
+
+def responsiblePartyBearsEmergencyCosts
+    (directThreatEmergency article18ResponseMissing : Prop) : Prop :=
+  localEmergencyResponseRequired directThreatEmergency article18ResponseMissing
+
+theorem emergencyResponseAndCosts (directThreatEmergency article18ResponseMissing : Prop)
+    (hEmergency : directThreatEmergency) (hMissing : article18ResponseMissing) :
+    localEmergencyResponseRequired directThreatEmergency article18ResponseMissing ∧
+      responsiblePartyBearsEmergencyCosts directThreatEmergency article18ResponseMissing :=
+  ⟨⟨hEmergency, hMissing⟩, ⟨hEmergency, hMissing⟩⟩
+
+example : localEmergencyResponseRequired True True := by
+  unfold localEmergencyResponseRequired
+  decide
+
+example : ¬ responsiblePartyBearsEmergencyCosts True False := by
+  unfold responsiblePartyBearsEmergencyCosts localEmergencyResponseRequired
+  decide
+```
+
+</details>
+
+### [宿迁市骆马湖水环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0850947c937ab)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第二条　本条例适用于本市骆马湖水环境保护区域内的水污染防治、水生态修复以及水环境监督管理等活动。
+> 前款所称骆马湖水环境保护区域（以下简称骆马湖区域），包括骆马湖水体、湖中岛、湖滩地、堤防及护堤地、中运河宿迁船闸至皂河船闸段南堤与骆马湖南岸的围合区（以下简称骆马湖湖区）及其东岸汇水区。骆马湖保护区域的界桩和标识牌由市人民政府设置，并向社会公布。
+> 法律、法规对骆马湖水环境保护另有规定的，适用其规定。
+
+[第 2 条 · 保护区域内的条例适用 · 查看 Lean 形式化](宿迁市骆马湖水环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护区域内的条例适用。对保护区域内的水污染防治、水生态修复和水环境监督管理，法律、法规另有规定的适用其规定 -/
+inductive LakeLocation where
+  | waterBody | island | lakeBeach | embankmentAndProtectionLand | enclosedArea | easternCatchment
+  | outside
+  deriving DecidableEq
+
+inductive LakeActivity where
+  | pollutionControl | ecologicalRestoration | environmentalSupervision | other
+  deriving DecidableEq
+
+inductive LakeRuleScope where
+  | ordinance | specialProvision | unclassified
+  deriving DecidableEq
+
+def lakeRuleScope (location : LakeLocation) (activity : LakeActivity)
+    (hasSpecialProvision : Bool) : LakeRuleScope :=
+  if location = .outside ∨ activity = .other then .unclassified
+  else if hasSpecialProvision then .specialProvision
+  else .ordinance
+
+theorem restorationSpecialRule {location : LakeLocation}
+    (inside : location ≠ .outside) :
+    lakeRuleScope location .ecologicalRestoration true = .specialProvision := by
+  simp [lakeRuleScope, inside]
+
+example : lakeRuleScope .easternCatchment .pollutionControl false = .ordinance := by decide
+example : lakeRuleScope .island .environmentalSupervision true = .specialProvision := by decide
+example : lakeRuleScope .outside .pollutionControl false = .unclassified := by decide
+```
+
+</details>
+
+> 第十条　骆马湖区域内的产业布局应当符合水环境质量改善目标，不得超过生态系统和资源环境的承载能力。
+> 市人民政府组织生态环境等部门根据省下达的重点水污染物排放总量控制指标，结合骆马湖区域水环境质量改善目标，制定并组织实施重点水污染物排放总量控制指标的分解方案和削减计划，督促相关企业事业单位遵守分解落实到本单位的重点污染物排放总量控制指标。
+
+[第 10 条 · 骆马湖区域产业布局 · 查看 Lean 形式化](宿迁市骆马湖水环境保护条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 骆马湖区域产业布局。布局须符合水环境质量改善目标并且不超过生态系统和资源环境各自的承载能力 -/
+def lakeIndustrialLayoutComplies
+    (meetsWaterQualityGoal withinEcosystemCapacity withinResourceEnvironmentCapacity : Bool) :
+    Bool :=
+  meetsWaterQualityGoal && withinEcosystemCapacity && withinResourceEnvironmentCapacity
+
+theorem industrialLayoutRequirements (goal ecosystem resources : Bool) :
+    lakeIndustrialLayoutComplies goal ecosystem resources = true ↔
+      goal = true ∧ ecosystem = true ∧ resources = true := by
+  simp [lakeIndustrialLayoutComplies, Bool.and_eq_true, and_assoc]
+
+example : lakeIndustrialLayoutComplies true true true = true := by decide
+example : lakeIndustrialLayoutComplies true false true = false := by decide
+example : lakeIndustrialLayoutComplies true true false = false := by decide
+```
+
+</details>
+
 ### [宿迁市湿地保护条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee74e0b25ed3)
 
 索引公布日 2026-06-03。
@@ -77,6 +333,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [宿迁市机动车停车场管理条例](原文/宿迁市机动车停车场管理条例.md) | [法源](https://www.jsrd.gov.cn/qwfb/d_sjfg/202009/t20200930_1191554.shtml) | 51 | [34](宿迁市机动车停车场管理条例.lean#L15) |
+| [宿迁市电子商务产业发展条例](原文/宿迁市电子商务产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b330010b1a71) | 43 | [第 2 条 · 地域和事项](条文补录301.lean#L790) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 5 条 · 直接负责事项](条文补录801.lean#L251) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 7 条 · 义务](行为规范001.lean#L560) · [第 8 条 · 义务](行为规范001.lean#L564) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 10 条 · 并列三项任务](条文补录1101.lean#L403) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 12 条 · 并列两项任务](条文补录1101.lean#L416) · [第 13 条 · 义务](行为规范001.lean#L568) · [第 14 条 · 并列两项任务](条文补录1101.lean#L429) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 16 条 · 并列两项任务](条文补录1101.lean#L442) · [第 17 条 · 鼓励事项](条文补录1501.lean#L320) · [第 18 条 · 并列两项任务](条文补录1101.lean#L455) · [第 19 条 · 支持事项](条文补录1501.lean#L334) · [第 20 条 · 并列三项任务](条文补录1101.lean#L468) · [第 21 条 · 义务](行为规范001.lean#L572) · [22](宿迁市电子商务产业发展条例.lean#L11) · [第 23 条 · 义务](行为规范001.lean#L576) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 27 条 · 各级职责](条文补录701.lean#L131) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 29 条 · 并列四项任务](条文补录1101.lean#L481) · [第 30 条 · 并列三项任务](条文补录1101.lean#L494) · [第 31 条 · 义务](行为规范001.lean#L580) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 33 条 · 义务](行为规范001.lean#L584) · [第 34 条 · 义务](行为规范001.lean#L588) · [第 35 条 · 分句条件义务](条文补录601.lean#L300) · [第 36 条 · 义务](行为规范001.lean#L592) · [37](宿迁市电子商务产业发展条例.lean#L31) · [第 38 条 · 并列两项任务](条文补录1101.lean#L507) · [第 39 条 · 义务](行为规范001.lean#L596) · [第 40 条 · 义务](行为规范001.lean#L600) · [第 41 条 · 推动职责核对](条文补录2801.lean#L156) · [第 42 条 · 并列三项任务](条文补录1101.lean#L520) · [第 43 条 · 施行日](条文补录001.lean#L1580) |
+| [宿迁市社会信用条例](原文/宿迁市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0acaf98929ad) | 58 | [第 4 条 · 并列原则核对](条文补录1401.lean#L117) · [第 5 条 · 义务](行为规范001.lean#L607) · [第 6 条 · 加强工作](条文补录1701.lean#L207) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 14 条 · 条件义务](条文补录401.lean#L496) · [第 16 条 · 义务](行为规范001.lean#L611) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 18 条 · 义务](行为规范001.lean#L615) · [第 21 条 · 鼓励事项](条文补录1501.lean#L348) · [23](宿迁市社会信用条例.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L619) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 28 条 · 主体许可行为](条文补录901.lean#L155) · [第 30 条 · 分句条件义务](条文补录601.lean#L313) · [第 31 条 · 条件义务](条文补录401.lean#L509) · [第 32 条 · 义务](行为规范001.lean#L623) · [第 34 条 · 征求职责核对](条文补录2801.lean#L169) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 37 条 · 鼓励事项](条文补录1501.lean#L362) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 39 条 · 禁止行为](条文补录001.lean#L1593) · [第 42 条 · 条件义务](条文补录401.lean#L522) · [第 44 条 · 条件义务](条文补录401.lean#L535) · [第 45 条 · 期限余量](数值规则.lean#L272) · [第 46 条 · 条件义务](条文补录401.lean#L548) · [第 47 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 48 条 · 条件义务](条文补录401.lean#L561) · [第 49 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 51 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 52 条 · 义务](行为规范001.lean#L627) · [53](宿迁市社会信用条例.lean#L30) · [第 54 条 · 义务](行为规范001.lean#L631) |
+| [宿迁市窨井盖安全管理条例](原文/宿迁市窨井盖安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a571236992287) | 25 | [第 4 条 · 并列三项任务](条文补录1101.lean#L533) · [第 5 条 · 职责分工事项](条文补录801.lean#L266) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 7 条 · 义务](行为规范001.lean#L638) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L182) · [10](宿迁市窨井盖安全管理条例.lean#L11) · [第 11 条 · 条件义务](条文补录401.lean#L574) · [第 12 条 · 阶段义务](条文补录501.lean#L210) · [第 13 条 · 阶段义务](条文补录501.lean#L223) · [第 14 条 · 义务](行为规范001.lean#L642) · [第 15 条 · 分项义务](条文补录301.lean#L807) · [第 16 条 · 禁止行为](条文补录001.lean#L1611) · [第 18 条 · 日数余量](条文补录001.lean#L1630) · [19](宿迁市窨井盖安全管理条例.lean#L34) · [第 20 条 · 期限余量](数值规则.lean#L285) · [第 21 条 · 罚款上限](条文补录101.lean#L295) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 25 条 · 施行日](条文补录001.lean#L1646) |
+| [宿迁市骆马湖水环境保护条例](原文/宿迁市骆马湖水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0850947c937ab) | 42 | [2](宿迁市骆马湖水环境保护条例.lean#L11) · [第 4 条 · 鼓励事项](条文补录1501.lean#L376) · [第 5 条 · 直接负责事项](条文补录801.lean#L281) · [第 7 条 · 义务](行为规范001.lean#L649) · [第 8 条 · 并列两项任务](条文补录1101.lean#L546) · [10](宿迁市骆马湖水环境保护条例.lean#L46) · [第 11 条 · 规划方案核对](条文补录1401.lean#L130) · [第 12 条 · 及时办理](条文补录1201.lean#L208) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 14 条 · 义务](行为规范001.lean#L653) · [第 15 条 · 义务](行为规范001.lean#L657) · [第 16 条 · 分项禁止](条文补录301.lean#L829) · [第 17 条 · 义务](行为规范001.lean#L661) · [第 18 条 · 义务](行为规范001.lean#L665) · [第 19 条 · 义务](行为规范001.lean#L669) · [第 20 条 · 义务](行为规范001.lean#L673) · [第 21 条 · 义务](行为规范001.lean#L677) · [第 22 条 · 义务](行为规范001.lean#L681) · [第 23 条 · 义务](行为规范001.lean#L685) · [第 24 条 · 义务](行为规范001.lean#L689) · [第 25 条 · 义务](行为规范001.lean#L693) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 27 条 · 规定要求核对](条文补录1401.lean#L143) · [第 28 条 · 会同办理](条文补录1201.lean#L221) · [第 30 条 · 义务](行为规范001.lean#L697) · [第 32 条 · 义务](行为规范001.lean#L701) · [第 33 条 · 义务](行为规范001.lean#L705) · [第 38 条 · 罚款区间](条文补录001.lean#L1659) · [第 39 条 · 罚款区间](数值规则.lean#L298) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L455) |
 | [宿迁市产业工人服务条例](原文/宿迁市产业工人服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dc5663eda3b3d) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L86) · [第 7 条 · 义务](行为规范001.lean#L90) · [第 8 条 · 并列两项任务](条文补录1101.lean#L13) · [第 9 条 · 加强工作](条文补录1701.lean#L12) · [第 10 条 · 比例下限](条文补录101.lean#L13) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 13 条 · 义务](行为规范001.lean#L94) · [第 15 条 · 主体许可行为](条文补录901.lean#L12) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 19 条 · 义务](行为规范001.lean#L98) · [第 20 条 · 义务](行为规范001.lean#L102) · [第 21 条 · 义务](行为规范001.lean#L106) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 23 条 · 条件义务](条文补录401.lean#L28) · [第 24 条 · 并列义务](条文补录401.lean#L41) · [第 25 条 · 鼓励事项](条文补录1501.lean#L26) · [第 26 条 · 条件义务](条文补录401.lean#L54) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 28 条 · 听取职责核对](条文补录2801.lean#L13) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 31 条 · 义务与禁止](条文补录601.lean#L14) · [第 32 条 · 义务](行为规范001.lean#L110) · [第 33 条 · 义务](行为规范001.lean#L114) · [第 36 条 · 条件义务](条文补录401.lean#L67) · [第 38 条 · 义务](行为规范001.lean#L118) · [第 39 条 · 义务](行为规范001.lean#L122) · [第 40 条 · 施行日](条文补录001.lean#L14) |
 | [宿迁市优化涉企行政检查条例](原文/宿迁市优化涉企行政检查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b739ff3b604a4) | 20 | [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 7 条 · 制定文件](条文补录1601.lean#L12) · [第 8 条 · 分句条件义务](条文补录601.lean#L27) · [第 10 条 · 分项义务](条文补录301.lean#L31) · [第 13 条 · 分句条件义务](条文补录601.lean#L40) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 20 条 · 施行日](条文补录001.lean#L27) |
 | [宿迁市住宅物业管理条例](原文/宿迁市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a571755613266) | 87 | [第 2 条 · 地域和事项](条文补录301.lean#L51) · [第 3 条 · 加强工作](条文补录1701.lean#L25) · [第 4 条 · 村居委员会职责](条文补录701.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L129) · [第 8 条 · 条件许可行为](条文补录901.lean#L25) · [第 9 条 · 数量下限](条文补录101.lean#L27) · [第 10 条 · 分句条件义务](条文补录601.lean#L66) · [第 11 条 · 公示公开要求](条文补录2401.lean#L11) · [第 13 条 · 分项义务](条文补录301.lean#L68) · [第 14 条 · 列举情形之一](条文补录301.lean#L89) · [第 15 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 19 条 · 日数余量](条文补录001.lean#L40) · [第 20 条 · 加强工作](条文补录1701.lean#L38) · [第 22 条 · 日数余量](条文补录001.lean#L54) · [第 23 条 · 义务](行为规范001.lean#L133) · [第 24 条 · 任一情形](条文补录001.lean#L69) · [第 25 条 · 比例下限](条文补录101.lean#L38) · [第 26 条 · 日数余量](条文补录001.lean#L85) · [第 28 条 · 义务](行为规范001.lean#L137) · [第 29 条 · 任一情形](条文补录001.lean#L99) · [第 30 条 · 日数余量](条文补录001.lean#L116) · [第 34 条 · 清单职责适用](条文补录2001.lean#L13) · [第 35 条 · 阶段义务](条文补录501.lean#L15) · [第 37 条 · 日数余量](条文补录001.lean#L134) · [第 38 条 · 办理程度核对](条文补录2501.lean#L13) · [第 39 条 · 日数余量](条文补录001.lean#L148) · [第 42 条 · 条件义务](条文补录401.lean#L80) · [第 43 条 · 并列两项任务](条文补录1101.lean#L26) · [第 44 条 · 义务](行为规范001.lean#L141) · [第 46 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 49 条 · 禁止行为](条文补录001.lean#L161) · [第 51 条 · 义务](行为规范001.lean#L145) · [第 52 条 · 期限余量](数值规则.lean#L11) · [第 53 条 · 主体许可行为](条文补录901.lean#L38) · [第 54 条 · 及时办理](条文补录1201.lean#L13) · [第 55 条 · 提前量](条文补录101.lean#L53) · [第 58 条 · 义务](行为规范001.lean#L149) · [第 59 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 60 条 · 义务](行为规范001.lean#L153) · [第 62 条 · 制定编制主体](条文补录2201.lean#L12) · [第 63 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 64 条 · 分项禁止](条文补录301.lean#L110) · [第 65 条 · 数量上限](条文补录101.lean#L66) · [第 66 条 · 并列两项任务](条文补录1101.lean#L39) · [第 67 条 · 义务](行为规范001.lean#L157) · [第 70 条 · 工作日数余量](条文补录001.lean#L183) · [第 71 条 · 阶段义务](条文补录501.lean#L28) · [第 72 条 · 罚款区间](条文补录001.lean#L204) · [第 73 条 · 罚款区间](条文补录001.lean#L217) · [第 74 条 · 罚款区间](条文补录001.lean#L230) · [第 76 条 · 罚款区间](条文补录001.lean#L243) · [第 77 条 · 罚款区间](条文补录001.lean#L256) · [第 78 条 · 罚款区间](条文补录001.lean#L271) · [第 80 条 · 限期指令核对](条文补录2601.lean#L12) · [第 82 条 · 列举情形之一](条文补录301.lean#L142) · [第 83 条 · 列举情形之一](条文补录301.lean#L161) · [第 84 条 · 刑事责任分支](条文补录1001.lean#L13) |
@@ -101,7 +361,3 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [宿迁市消防条例](原文/宿迁市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b739ad4d70456) | 52 | [第 4 条 · 分项义务](条文补录301.lean#L685) · [第 8 条 · 义务](行为规范001.lean#L471) · [第 9 条 · 普遍义务](条文补录701.lean#L105) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 13 条 · 并列义务](条文补录401.lean#L431) · [第 14 条 · 阶段义务](条文补录501.lean#L184) · [第 15 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 23 条 · 清单义务适用](条文补录2001.lean#L125) · [第 29 条 · 清单义务适用](条文补录2001.lean#L139) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 33 条 · 数量下限](条文补录101.lean#L271) · [第 34 条 · 并列两项任务](条文补录1101.lean#L377) · [第 35 条 · 义务](行为规范001.lean#L475) · [第 36 条 · 鼓励事项](条文补录1501.lean#L250) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 38 条 · 分项禁止](条文补录301.lean#L706) · [第 39 条 · 义务](行为规范001.lean#L479) · [第 40 条 · 条件义务](条文补录401.lean#L444) · [第 43 条 · 条件义务](条文补录401.lean#L457) · [第 45 条 · 分句条件义务](条文补录601.lean#L261) · [第 46 条 · 义务](行为规范001.lean#L483) · [第 48 条 · 法律法规转致](条文补录1001.lean#L364) · [第 49 条 · 罚款区间](数值规则.lean#L246) · [第 50 条 · 罚款区间](条文补录001.lean#L1486) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 52 条 · 施行日](条文补录001.lean#L1499) |
 | [宿迁市湿地保护条例](原文/宿迁市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eee74e0b25ed3) | 33 | [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 7 条 · 义务](行为规范001.lean#L490) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 11 条 · 义务](行为规范001.lean#L494) · [第 14 条 · 普遍禁止](条文补录701.lean#L118) · [第 15 条 · 工作日数余量](条文补录001.lean#L1512) · [第 16 条 · 数量上限](条文补录101.lean#L283) · [第 17 条 · 主体许可行为](条文补录901.lean#L116) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 19 条 · 义务](行为规范001.lean#L498) · [第 20 条 · 义务](行为规范001.lean#L502) · [第 21 条 · 义务](行为规范001.lean#L506) · [第 22 条 · 阶段义务](条文补录501.lean#L197) · [第 23 条 · 制定编制主体](条文补录2201.lean#L103) · [第 24 条 · 并列行为核对](条文补录2301.lean#L54) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 26 条 · 义务](行为规范001.lean#L510) · [第 27 条 · 义务](行为规范001.lean#L514) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 29 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 30 条 · 法律法规转致](条文补录1001.lean#L390) · [第 31 条 · 罚款区间](条文补录001.lean#L1528) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L403) · [33](施行日期.lean#L1) |
 | [宿迁市生活垃圾分类管理条例](原文/宿迁市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0850aa9302b27) | 45 | [第 2 条 · 地域和事项](条文补录301.lean#L730) · [第 4 条 · 主体许可行为](条文补录901.lean#L129) · [第 6 条 · 鼓励事项](条文补录1501.lean#L278) · [第 7 条 · 直接负责事项](条文补录801.lean#L236) · [第 8 条 · 义务](行为规范001.lean#L521) · [第 9 条 · 支持事项](条文补录1501.lean#L292) · [第 10 条 · 义务](行为规范001.lean#L525) · [第 12 条 · 义务](行为规范001.lean#L529) · [第 13 条 · 并列义务](条文补录401.lean#L470) · [第 14 条 · 分句条件义务](条文补录601.lean#L287) · [第 15 条 · 禁止](行为规范001.lean#L533) · [第 16 条 · 并列两项任务](条文补录1101.lean#L390) · [第 18 条 · 适应关系核对](条文补录2701.lean#L142) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 21 条 · 义务](行为规范001.lean#L537) · [第 22 条 · 义务](行为规范001.lean#L541) · [第 25 条 · 分项义务](条文补录301.lean#L746) · [第 29 条 · 分项义务](条文补录301.lean#L769) · [第 30 条 · 条件义务](条文补录401.lean#L483) · [第 31 条 · 义务](行为规范001.lean#L545) · [第 32 条 · 鼓励事项](条文补录1501.lean#L306) · [第 33 条 · 加强工作](条文补录1701.lean#L194) · [第 34 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 35 条 · 义务](行为规范001.lean#L549) · [第 36 条 · 义务](行为规范001.lean#L553) · [第 38 条 · 主体权利行使](条文补录901.lean#L142) · [第 40 条 · 罚款区间](条文补录001.lean#L1541) · [第 41 条 · 罚款区间](条文补录001.lean#L1554) · [第 42 条 · 罚款区间](条文补录001.lean#L1567) · [第 43 条 · 罚款区间](数值规则.lean#L259) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L416) |
-| [宿迁市电子商务产业发展条例](原文/宿迁市电子商务产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b330010b1a71) | 43 | [第 2 条 · 地域和事项](条文补录301.lean#L790) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 5 条 · 直接负责事项](条文补录801.lean#L251) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 7 条 · 义务](行为规范001.lean#L560) · [第 8 条 · 义务](行为规范001.lean#L564) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 10 条 · 并列三项任务](条文补录1101.lean#L403) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 12 条 · 并列两项任务](条文补录1101.lean#L416) · [第 13 条 · 义务](行为规范001.lean#L568) · [第 14 条 · 并列两项任务](条文补录1101.lean#L429) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 16 条 · 并列两项任务](条文补录1101.lean#L442) · [第 17 条 · 鼓励事项](条文补录1501.lean#L320) · [第 18 条 · 并列两项任务](条文补录1101.lean#L455) · [第 19 条 · 支持事项](条文补录1501.lean#L334) · [第 20 条 · 并列三项任务](条文补录1101.lean#L468) · [第 21 条 · 义务](行为规范001.lean#L572) · [第 23 条 · 义务](行为规范001.lean#L576) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 27 条 · 各级职责](条文补录701.lean#L131) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 29 条 · 并列四项任务](条文补录1101.lean#L481) · [第 30 条 · 并列三项任务](条文补录1101.lean#L494) · [第 31 条 · 义务](行为规范001.lean#L580) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 33 条 · 义务](行为规范001.lean#L584) · [第 34 条 · 义务](行为规范001.lean#L588) · [第 35 条 · 分句条件义务](条文补录601.lean#L300) · [第 36 条 · 义务](行为规范001.lean#L592) · [第 38 条 · 并列两项任务](条文补录1101.lean#L507) · [第 39 条 · 义务](行为规范001.lean#L596) · [第 40 条 · 义务](行为规范001.lean#L600) · [第 41 条 · 推动职责核对](条文补录2801.lean#L156) · [第 42 条 · 并列三项任务](条文补录1101.lean#L520) · [第 43 条 · 施行日](条文补录001.lean#L1580) |
-| [宿迁市社会信用条例](原文/宿迁市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0acaf98929ad) | 58 | [第 4 条 · 并列原则核对](条文补录1401.lean#L117) · [第 5 条 · 义务](行为规范001.lean#L607) · [第 6 条 · 加强工作](条文补录1701.lean#L207) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 14 条 · 条件义务](条文补录401.lean#L496) · [第 16 条 · 义务](行为规范001.lean#L611) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 18 条 · 义务](行为规范001.lean#L615) · [第 21 条 · 鼓励事项](条文补录1501.lean#L348) · [第 25 条 · 义务](行为规范001.lean#L619) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 28 条 · 主体许可行为](条文补录901.lean#L155) · [第 30 条 · 分句条件义务](条文补录601.lean#L313) · [第 31 条 · 条件义务](条文补录401.lean#L509) · [第 32 条 · 义务](行为规范001.lean#L623) · [第 34 条 · 征求职责核对](条文补录2801.lean#L169) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 37 条 · 鼓励事项](条文补录1501.lean#L362) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 39 条 · 禁止行为](条文补录001.lean#L1593) · [第 42 条 · 条件义务](条文补录401.lean#L522) · [第 44 条 · 条件义务](条文补录401.lean#L535) · [第 45 条 · 期限余量](数值规则.lean#L272) · [第 46 条 · 条件义务](条文补录401.lean#L548) · [第 47 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 48 条 · 条件义务](条文补录401.lean#L561) · [第 49 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 51 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 52 条 · 义务](行为规范001.lean#L627) · [第 54 条 · 义务](行为规范001.lean#L631) |
-| [宿迁市窨井盖安全管理条例](原文/宿迁市窨井盖安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a571236992287) | 25 | [第 4 条 · 并列三项任务](条文补录1101.lean#L533) · [第 5 条 · 职责分工事项](条文补录801.lean#L266) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 7 条 · 义务](行为规范001.lean#L638) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L182) · [第 11 条 · 条件义务](条文补录401.lean#L574) · [第 12 条 · 阶段义务](条文补录501.lean#L210) · [第 13 条 · 阶段义务](条文补录501.lean#L223) · [第 14 条 · 义务](行为规范001.lean#L642) · [第 15 条 · 分项义务](条文补录301.lean#L807) · [第 16 条 · 禁止行为](条文补录001.lean#L1611) · [第 18 条 · 日数余量](条文补录001.lean#L1630) · [第 20 条 · 期限余量](数值规则.lean#L285) · [第 21 条 · 罚款上限](条文补录101.lean#L295) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 25 条 · 施行日](条文补录001.lean#L1646) |
-| [宿迁市骆马湖水环境保护条例](原文/宿迁市骆马湖水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0850947c937ab) | 42 | [第 4 条 · 鼓励事项](条文补录1501.lean#L376) · [第 5 条 · 直接负责事项](条文补录801.lean#L281) · [第 7 条 · 义务](行为规范001.lean#L649) · [第 8 条 · 并列两项任务](条文补录1101.lean#L546) · [第 11 条 · 规划方案核对](条文补录1401.lean#L130) · [第 12 条 · 及时办理](条文补录1201.lean#L208) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 14 条 · 义务](行为规范001.lean#L653) · [第 15 条 · 义务](行为规范001.lean#L657) · [第 16 条 · 分项禁止](条文补录301.lean#L829) · [第 17 条 · 义务](行为规范001.lean#L661) · [第 18 条 · 义务](行为规范001.lean#L665) · [第 19 条 · 义务](行为规范001.lean#L669) · [第 20 条 · 义务](行为规范001.lean#L673) · [第 21 条 · 义务](行为规范001.lean#L677) · [第 22 条 · 义务](行为规范001.lean#L681) · [第 23 条 · 义务](行为规范001.lean#L685) · [第 24 条 · 义务](行为规范001.lean#L689) · [第 25 条 · 义务](行为规范001.lean#L693) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 27 条 · 规定要求核对](条文补录1401.lean#L143) · [第 28 条 · 会同办理](条文补录1201.lean#L221) · [第 30 条 · 义务](行为规范001.lean#L697) · [第 32 条 · 义务](行为规范001.lean#L701) · [第 33 条 · 义务](行为规范001.lean#L705) · [第 38 条 · 罚款区间](条文补录001.lean#L1659) · [第 39 条 · 罚款区间](数值规则.lean#L298) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L455) |

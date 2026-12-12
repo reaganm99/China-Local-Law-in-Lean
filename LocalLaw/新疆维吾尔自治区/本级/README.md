@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **210 件**。其中 174 件合计 **7,136 条**，36 件条数待核。已开始 171 件，含 583 条规则和 3 条施行日。
+候选 **210 件**。其中 174 件合计 **7,136 条**，36 件条数待核。已开始 173 件，含 594 条规则和 3 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -6056,6 +6056,68 @@ example : settlementTimely (some 5) 4 = true := by decide
 
 </details>
 
+### [新疆维吾尔自治区志愿服务条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d71edddb02e2d)
+
+国家库快照版本 2c90e5b96c128b4c016d71edddb02e2d，2009年3月27日通过的归档文本，机关简称按题头和会议说明核对。
+
+> 第十条　志愿者组织安排志愿者从事志愿服务，有下列情形之一的，志愿者组织与志愿者、志愿者组织与志愿服务对象之间应当签订书面协议：
+> （一）对人身安全、身心健康有较高风险的；
+> （二）连续三个月以上专职服务的；
+> （三）为大型社会活动提供志愿服务的；
+> （四）组织志愿者在本行政区域以外开展志愿服务活动的；
+> （五）涉及外籍人员的；
+> （六）任何一方要求签订书面协议的。
+
+[第 10 条 · 书面协议触发条件 · 查看 Lean 形式化](新疆维吾尔自治区志愿服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 书面协议触发条件。对组织安排的服务逐项判断六个触发条件，专职服务按连续月数计算。 -/
+def writtenAgreementsRequired (organized highRisk fullTime majorEvent outsideRegion
+    foreignPersonnel anyPartyRequests : Bool) (continuousMonths : Nat) : Bool :=
+  organized && (highRisk || (fullTime && decide (3 ≤ continuousMonths)) ||
+    majorEvent || outsideRegion || foreignPersonnel || anyPartyRequests)
+
+theorem threeMonthsFullTimeTriggersAgreement (risk event outside foreign requests : Bool)
+    (months : Nat) (duration : 3 ≤ months) :
+    writtenAgreementsRequired true risk true event outside foreign requests months = true := by
+  simp [writtenAgreementsRequired, duration]
+
+example : writtenAgreementsRequired true false false false false false true 0 = true := by decide
+example : writtenAgreementsRequired true false true false false false false 2 = false := by decide
+```
+
+</details>
+
+> 第十三条　未满18周岁的志愿者应当征得监护人的同意后，参加与其年龄、身心状况相适应的志愿服务。
+
+[第 13 条 · 未成年志愿者的参与条件 · 查看 Lean 形式化](新疆维吾尔自治区志愿服务条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未成年志愿者的参与条件。未满十八周岁时同时核验监护人同意和年龄、身心状况的适配性。 -/
+def meetsMinorParticipationConditions (age : Nat) (guardianConsent ageSuitable
+    physicalMentalSuitable : Bool) : Bool :=
+  decide (18 ≤ age) || (guardianConsent && ageSuitable && physicalMentalSuitable)
+
+theorem minorParticipationRequiresAllConditions (age : Nat) (minor : age < 18)
+    (consent ageSuitable healthSuitable : Bool)
+    (meets : meetsMinorParticipationConditions age consent ageSuitable healthSuitable = true) :
+    consent = true ∧ ageSuitable = true ∧ healthSuitable = true := by
+  have underAge : ¬ 18 ≤ age := Nat.not_le_of_gt minor
+  simp [meetsMinorParticipationConditions, underAge] at meets
+  exact ⟨meets.1.1, meets.1.2, meets.2⟩
+
+example : meetsMinorParticipationConditions 17 true true true = true := by decide
+example : meetsMinorParticipationConditions 17 true true false = false := by decide
+```
+
+</details>
+
 ### [新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6ce997516185)
 
 国家库快照版本 2c90e5ba6a291d8f016d6ce997516185。
@@ -7947,6 +8009,70 @@ example : releaseProcedureComplete true false false = false := by decide
 
 </details>
 
+### [新疆维吾尔自治区维吾尔木卡姆艺术保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d7ae9246862d2)
+
+施行日 2010-10-01，2010年7月28日通过的归档文本，机关简称按题头和会议说明核对。
+
+> 第十五条　在木卡姆艺术表现形态丰富完整、特色鲜明、有广泛群众基础的特定区域，可以设立木卡姆艺术生态保护区，实行整体性保护。
+
+[第 15 条 · 生态保护区设立条件 · 查看 Lean 形式化](新疆维吾尔自治区维吾尔木卡姆艺术保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 生态保护区设立条件。以丰富完整、特色鲜明和广泛群众基础三个事实为设立条件 -/
+def ecologicalZoneEligible (richAndComplete distinctive broadPublicSupport : Bool) : Bool :=
+  richAndComplete && distinctive && broadPublicSupport
+
+theorem noEcologicalZoneWithoutPublicSupport (richAndComplete distinctive : Bool) :
+    ecologicalZoneEligible richAndComplete distinctive false = false := by
+  simp [ecologicalZoneEligible]
+
+example : ecologicalZoneEligible true true true = true := by decide
+example : ecologicalZoneEligible true false true = false := by decide
+```
+
+</details>
+
+> 第二十一条　违反本条例第十九条第一款规定的，由县级以上人民政府文化行政主管部门处以5000元以上50000元以下罚款；有违法所得的，没收违法所得；造成损失的，依法承担民事赔偿责任；构成犯罪的，依法追究刑事责任。
+
+[第 21 条 · 违反第十九条第一款的罚款及没收 · 查看 Lean 形式化](新疆维吾尔自治区维吾尔木卡姆艺术保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反第十九条第一款的罚款及没收。罚款范围含上下限，有违法所得时另行没收 -/
+def article21FineWithinRange (violatesArticle19Paragraph1 : Prop) (fineYuan : Nat) : Prop :=
+  violatesArticle19Paragraph1 ∧ 5000 ≤ fineYuan ∧ fineYuan ≤ 50000
+
+def article21ConfiscationRequired (violatesArticle19Paragraph1 hasIllegalProceeds : Prop) :
+    Prop :=
+  violatesArticle19Paragraph1 ∧ hasIllegalProceeds
+
+theorem fineAndConfiscationWithIllegalProceeds (violation proceeds : Prop) (fineYuan : Nat)
+    (hViolation : violation) (hProceeds : proceeds)
+    (hMinimum : 5000 ≤ fineYuan) (hMaximum : fineYuan ≤ 50000) :
+    article21FineWithinRange violation fineYuan ∧
+      article21ConfiscationRequired violation proceeds :=
+  ⟨⟨hViolation, hMinimum, hMaximum⟩, ⟨hViolation, hProceeds⟩⟩
+
+example : article21FineWithinRange True 5000 := by
+  unfold article21FineWithinRange
+  decide
+
+example : ¬ article21FineWithinRange True 50001 := by
+  unfold article21FineWithinRange
+  decide
+
+example : ¬ article21ConfiscationRequired True False := by
+  unfold article21ConfiscationRequired
+  decide
+```
+
+</details>
+
 ### [新疆维吾尔自治区网络文明建设条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a6de5e5ce75e0)
 
 索引公布日 2025-10-15，施行日 2026-01-01。
@@ -9308,6 +9434,7 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区平原天然林保护条例](原文/新疆维吾尔自治区平原天然林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f1017511c4f97e2b32) | 36 | [7](新疆维吾尔自治区平原天然林保护条例.lean#L11) · [11](新疆维吾尔自治区平原天然林保护条例.lean#L27) |
 | [新疆维吾尔自治区平安建设条例](原文/新疆维吾尔自治区平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c7465f4883e60) | 58 | [44](新疆维吾尔自治区平安建设条例.lean#L11) · [55](新疆维吾尔自治区平安建设条例.lean#L26) |
 | [新疆维吾尔自治区建筑市场管理条例](原文/新疆维吾尔自治区建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a7b39e77b16e1) | 44 | [8](新疆维吾尔自治区建筑市场管理条例.lean#L11) · [28](新疆维吾尔自治区建筑市场管理条例.lean#L28) |
+| [新疆维吾尔自治区志愿服务条例](原文/新疆维吾尔自治区志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d71edddb02e2d) | 37 | [10](新疆维吾尔自治区志愿服务条例.lean#L11) · [13](新疆维吾尔自治区志愿服务条例.lean#L35) |
 | [新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定](原文/新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6ce997516185) | 5 | [2](新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定.lean#L11) · [3](新疆维吾尔自治区执行《中华人民共和国收养法》的补充规定.lean#L25) |
 | [新疆维吾尔自治区数据条例](原文/新疆维吾尔自治区数据条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019637e68e440227) | 64 | [11](新疆维吾尔自治区数据条例.lean#L11) · [22](新疆维吾尔自治区数据条例.lean#L31) |
 | [新疆维吾尔自治区旅游促进条例](原文/新疆维吾尔自治区旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa812017a2c927ee43b10) | 64 | [11](新疆维吾尔自治区旅游促进条例.lean#L11) · [21](新疆维吾尔自治区旅游促进条例.lean#L27) |
@@ -9341,6 +9468,7 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区粮食安全保障条例](原文/新疆维吾尔自治区粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611415a234dda) | 56 | [23](新疆维吾尔自治区粮食安全保障条例.lean#L11) · [27](新疆维吾尔自治区粮食安全保障条例.lean#L30) |
 | [新疆维吾尔自治区红十字会条例](原文/新疆维吾尔自治区红十字会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c56dce2223d4c) | 15 | [12](新疆维吾尔自治区红十字会条例.lean#L11) · [13](新疆维吾尔自治区红十字会条例.lean#L28) |
 | [新疆维吾尔自治区统计管理条例](原文/新疆维吾尔自治区统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3167c2691529) | 29 | [5](新疆维吾尔自治区统计管理条例.lean#L11) · [11](新疆维吾尔自治区统计管理条例.lean#L32) |
+| [新疆维吾尔自治区维吾尔木卡姆艺术保护条例](原文/新疆维吾尔自治区维吾尔木卡姆艺术保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d7ae9246862d2) | 26 | [15](新疆维吾尔自治区维吾尔木卡姆艺术保护条例.lean#L11) · [21](新疆维吾尔自治区维吾尔木卡姆艺术保护条例.lean#L26) |
 | [新疆维吾尔自治区网络文明建设条例](原文/新疆维吾尔自治区网络文明建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a6de5e5ce75e0) | 33 | [11](新疆维吾尔自治区网络文明建设条例.lean#L11) · [21](新疆维吾尔自治区网络文明建设条例.lean#L27) |
 | [新疆维吾尔自治区老年人权益保障条例](原文/新疆维吾尔自治区老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818345d258018353df5ec2122b) | 47 | [14](新疆维吾尔自治区老年人权益保障条例.lean#L11) · [24](新疆维吾尔自治区老年人权益保障条例.lean#L32) |
 | [新疆维吾尔自治区职工代表大会条例](原文/新疆维吾尔自治区职工代表大会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a7b39db3f16da) | 42 | [17](新疆维吾尔自治区职工代表大会条例.lean#L11) · [30](新疆维吾尔自治区职工代表大会条例.lean#L33) |
@@ -9365,8 +9493,8 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [石河子经济技术开发区管理条例](原文/石河子经济技术开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d716647002d96) | 30 | [13](石河子经济技术开发区管理条例.lean#L11) · [23](石河子经济技术开发区管理条例.lean#L27) |
 | [阿拉尔经济技术开发区条例](原文/阿拉尔经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d804fc6062ec4) | 26 | [10](阿拉尔经济技术开发区条例.lean#L11) · [19](阿拉尔经济技术开发区条例.lean#L26) |
 | [新疆维吾尔自治区乡村振兴促进条例](原文/新疆维吾尔自治区乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f909685265ec7) | 62 | [第 4 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L114) · [第 7 条 · 义务](行为规范001.lean#L118) · [第 9 条 · 衔接关系核对](条文补录2701.lean#L25) · [第 10 条 · 义务](行为规范001.lean#L122) · [第 11 条 · 义务](行为规范001.lean#L126) · [第 12 条 · 义务](行为规范001.lean#L130) · [第 13 条 · 义务](行为规范001.lean#L134) · [第 15 条 · 义务](行为规范001.lean#L138) · [第 16 条 · 义务](行为规范001.lean#L142) · [第 17 条 · 义务](行为规范001.lean#L146) · [第 18 条 · 义务](行为规范001.lean#L150) · [第 19 条 · 义务](行为规范001.lean#L154) · [第 20 条 · 义务](行为规范001.lean#L158) · [第 21 条 · 义务](行为规范001.lean#L162) · [第 23 条 · 义务](行为规范001.lean#L166) · [第 24 条 · 义务](行为规范001.lean#L170) · [第 25 条 · 义务](行为规范001.lean#L174) · [第 26 条 · 义务](行为规范001.lean#L178) · [第 27 条 · 义务](行为规范001.lean#L182) · [第 29 条 · 义务](行为规范001.lean#L186) · [第 30 条 · 义务](行为规范001.lean#L190) · [第 31 条 · 义务](行为规范001.lean#L194) · [第 32 条 · 义务](行为规范001.lean#L198) · [第 33 条 · 义务](行为规范001.lean#L202) · [第 34 条 · 义务](行为规范001.lean#L206) · [第 35 条 · 义务](行为规范001.lean#L210) · [第 36 条 · 义务](行为规范001.lean#L214) · [第 37 条 · 义务](行为规范001.lean#L218) · [第 38 条 · 各级职责](条文补录701.lean#L14) · [第 39 条 · 并列三项任务](条文补录1101.lean#L13) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 41 条 · 义务](行为规范001.lean#L222) · [第 42 条 · 义务](行为规范001.lean#L226) · [第 43 条 · 义务](行为规范001.lean#L230) · [第 44 条 · 义务](行为规范001.lean#L234) · [第 45 条 · 义务](行为规范001.lean#L238) · [第 46 条 · 义务](行为规范001.lean#L242) · [第 47 条 · 义务](行为规范001.lean#L246) · [第 48 条 · 义务](行为规范001.lean#L250) · [第 49 条 · 义务](行为规范001.lean#L254) · [第 50 条 · 义务](行为规范001.lean#L258) · [第 52 条 · 义务](行为规范001.lean#L262) · [第 53 条 · 义务](行为规范001.lean#L266) · [第 54 条 · 义务](行为规范001.lean#L270) · [第 56 条 · 义务](行为规范001.lean#L274) · [第 57 条 · 办理程度核对](条文补录2501.lean#L13) · [第 58 条 · 县级以上职责](条文补录701.lean#L27) · [第 59 条 · 周期办理](条文补录1201.lean#L13) · [第 62 条 · 施行日](条文补录001.lean#L14) |
-| [新疆维吾尔自治区人民代表大会及其常务委员会立法条例](原文/新疆维吾尔自治区人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eb51618dd5f28) | 78 | [第 9 条 · 并列两项任务](条文补录1101.lean#L26) · [第 11 条 · 明示途径核对](条文补录2701.lean#L38) · [第 13 条 · 组织职责核对](条文补录2801.lean#L13) · [第 16 条 · 行使条件与依据](条文补录2101.lean#L12) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 27 条 · 报告报送要求](条文补录2401.lean#L11) · [第 31 条 · 分句条件义务](条文补录601.lean#L14) · [第 32 条 · 分句条件义务](条文补录601.lean#L27) · [第 35 条 · 决定审批主体](条文补录2201.lean#L12) · [第 36 条 · 决定审批主体](条文补录2201.lean#L25) · [第 37 条 · 决定审批主体](条文补录2201.lean#L38) · [第 39 条 · 条件义务](条文补录401.lean#L15) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 43 条 · 数量下限](条文补录101.lean#L13) · [第 54 条 · 义务](行为规范001.lean#L281) · [第 56 条 · 征求职责核对](条文补录2801.lean#L26) · [第 57 条 · 清单义务适用](条文补录2001.lean#L13) · [第 58 条 · 制定编制主体](条文补录2201.lean#L51) · [第 61 条 · 期限余量](数值规则.lean#L11) · [第 63 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 64 条 · 报告报送要求](条文补录2401.lean#L24) · [第 68 条 · 过半数](条文补录101.lean#L24) · [第 69 条 · 及时办理](条文补录1201.lean#L26) · [第 70 条 · 义务](行为规范001.lean#L285) · [第 72 条 · 条件许可行为](条文补录901.lean#L12) · [第 73 条 · 日数余量](条文补录001.lean#L27) |
-| [新疆维吾尔自治区人民代表大会议事规则](原文/新疆维吾尔自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818727bc1701875b21f78325d1) | 62 | [第 4 条 · 决定审批主体](条文补录2201.lean#L64) · [第 6 条 · 比例下限](条文补录101.lean#L37) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 10 条 · 组织职责核对](条文补录2801.lean#L39) · [第 11 条 · 过半数](条文补录101.lean#L50) · [第 13 条 · 过半数](条文补录101.lean#L64) · [第 14 条 · 报告报送要求](条文补录2401.lean#L37) · [第 15 条 · 决定审批主体](条文补录2201.lean#L77) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 18 条 · 条件义务](条文补录401.lean#L41) · [第 19 条 · 条件许可行为](条文补录901.lean#L25) · [第 20 条 · 决定审批主体](条文补录2201.lean#L90) · [第 21 条 · 办理程度核对](条文补录2501.lean#L39) · [第 32 条 · 并列行为核对](条文补录2301.lean#L12) · [第 33 条 · 数量上限](条文补录101.lean#L79) · [第 41 条 · 阶段义务](条文补录501.lean#L15) · [第 44 条 · 登记备案要求](条文补录2401.lean#L50) · [第 45 条 · 条件义务](条文补录401.lean#L54) · [第 50 条 · 条件义务](条文补录401.lean#L67) · [第 52 条 · 主体许可行为](条文补录901.lean#L38) · [第 53 条 · 条件义务](条文补录401.lean#L80) · [第 54 条 · 义务](行为规范001.lean#L12) · [第 59 条 · 过半数](条文补录101.lean#L90) · [第 61 条 · 行使条件与完整事项](条文补录2101.lean#L77) |
+| [新疆维吾尔自治区人民代表大会及其常务委员会立法条例](原文/新疆维吾尔自治区人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eb51618dd5f28) | 78 | [第 9 条 · 并列两项任务](条文补录1101.lean#L26) · [第 11 条 · 明示途径核对](条文补录2701.lean#L38) · [第 13 条 · 组织职责核对](条文补录2801.lean#L13) · [第 16 条 · 行使条件与依据](条文补录2101.lean#L12) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 27 条 · 报告报送要求](条文补录2401.lean#L11) · [第 31 条 · 分句条件义务](条文补录601.lean#L14) · [第 32 条 · 分句条件义务](条文补录601.lean#L27) · [第 35 条 · 决定审批主体](条文补录2201.lean#L12) · [第 36 条 · 决定审批主体](条文补录2201.lean#L25) · [第 37 条 · 决定审批主体](条文补录2201.lean#L38) · [第 39 条 · 条件义务](条文补录401.lean#L15) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 43 条 · 数量下限](条文补录101.lean#L13) · [第 49 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 54 条 · 义务](行为规范001.lean#L281) · [第 56 条 · 征求职责核对](条文补录2801.lean#L26) · [第 57 条 · 清单义务适用](条文补录2001.lean#L13) · [第 58 条 · 制定编制主体](条文补录2201.lean#L51) · [第 61 条 · 期限余量](数值规则.lean#L11) · [第 63 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 64 条 · 报告报送要求](条文补录2401.lean#L24) · [第 68 条 · 过半数](条文补录101.lean#L24) · [第 69 条 · 及时办理](条文补录1201.lean#L26) · [第 70 条 · 义务](行为规范001.lean#L285) · [第 72 条 · 条件许可行为](条文补录901.lean#L12) · [第 73 条 · 日数余量](条文补录001.lean#L27) |
+| [新疆维吾尔自治区人民代表大会议事规则](原文/新疆维吾尔自治区人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818727bc1701875b21f78325d1) | 62 | [第 4 条 · 决定审批主体](条文补录2201.lean#L64) · [第 6 条 · 比例下限](条文补录101.lean#L37) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 10 条 · 组织职责核对](条文补录2801.lean#L39) · [第 11 条 · 过半数](条文补录101.lean#L50) · [第 13 条 · 过半数](条文补录101.lean#L64) · [第 14 条 · 报告报送要求](条文补录2401.lean#L37) · [第 15 条 · 决定审批主体](条文补录2201.lean#L77) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 18 条 · 条件义务](条文补录401.lean#L41) · [第 19 条 · 条件许可行为](条文补录901.lean#L25) · [第 20 条 · 决定审批主体](条文补录2201.lean#L90) · [第 21 条 · 办理程度核对](条文补录2501.lean#L39) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 24 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 32 条 · 并列行为核对](条文补录2301.lean#L12) · [第 33 条 · 数量上限](条文补录101.lean#L79) · [第 36 条 · 义务接收对象核对](条文补录2901.lean#L54) · [第 41 条 · 阶段义务](条文补录501.lean#L15) · [第 43 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 44 条 · 登记备案要求](条文补录2401.lean#L50) · [第 45 条 · 条件义务](条文补录401.lean#L54) · [第 49 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 50 条 · 条件义务](条文补录401.lean#L67) · [第 52 条 · 主体许可行为](条文补录901.lean#L38) · [第 53 条 · 条件义务](条文补录401.lean#L80) · [第 54 条 · 义务](行为规范001.lean#L12) · [第 59 条 · 过半数](条文补录101.lean#L90) · [第 61 条 · 行使条件与完整事项](条文补录2101.lean#L77) |
 | [新疆维吾尔自治区执行中华人民共和国婚姻法的补充规定](原文/新疆维吾尔自治区执行中华人民共和国婚姻法的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d6bb20f612c55) | 11 | [第 4 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 10 条 · 许可条件与依据](条文补录2101.lean#L90) |
 | [新疆维吾尔自治区民族团结进步模范区创建条例](原文/新疆维吾尔自治区民族团结进步模范区创建条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178345fe2774b42) | 63 | [第 8 条 · 禁止](行为规范001.lean#L292) · [第 9 条 · 义务](行为规范001.lean#L296) · [第 10 条 · 义务](行为规范001.lean#L300) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 12 条 · 义务](行为规范001.lean#L304) · [第 13 条 · 义务](行为规范001.lean#L308) · [第 14 条 · 义务](行为规范001.lean#L312) · [第 15 条 · 义务](行为规范001.lean#L316) · [第 16 条 · 义务](行为规范001.lean#L320) · [第 17 条 · 义务](行为规范001.lean#L324) · [第 18 条 · 义务](行为规范001.lean#L328) · [第 19 条 · 义务](行为规范001.lean#L332) · [第 20 条 · 义务](行为规范001.lean#L336) · [第 21 条 · 义务](行为规范001.lean#L340) · [第 22 条 · 义务](行为规范001.lean#L344) · [第 23 条 · 义务](行为规范001.lean#L348) · [第 24 条 · 推进职责核对](条文补录2801.lean#L52) · [第 25 条 · 义务](行为规范001.lean#L352) · [第 26 条 · 义务](行为规范001.lean#L356) · [第 27 条 · 直接负责事项](条文补录801.lean#L11) · [第 30 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 31 条 · 义务](行为规范001.lean#L360) · [第 34 条 · 办理程度核对](条文补录2501.lean#L52) · [第 35 条 · 义务](行为规范001.lean#L364) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 41 条 · 鼓励支持职责核对](条文补录2801.lean#L78) · [第 42 条 · 义务](行为规范001.lean#L368) · [第 43 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 44 条 · 义务](行为规范001.lean#L372) · [第 45 条 · 义务](行为规范001.lean#L376) · [第 46 条 · 义务](行为规范001.lean#L380) · [第 47 条 · 全部条件](条文补录001.lean#L40) · [第 48 条 · 全部条件](条文补录001.lean#L65) · [第 49 条 · 条件义务](条文补录401.lean#L93) · [第 50 条 · 制定编制主体](条文补录2201.lean#L103) · [第 54 条 · 义务](行为规范001.lean#L384) · [第 55 条 · 义务](行为规范001.lean#L388) · [第 56 条 · 义务](行为规范001.lean#L392) · [第 57 条 · 义务](行为规范001.lean#L396) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 63 条 · 施行日](条文补录001.lean#L86) |
 | [新疆维吾尔自治区矛盾纠纷多元化解条例](原文/新疆维吾尔自治区矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194a6016b041f5a) | 52 | [第 6 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L403) · [第 11 条 · 推动职责核对](条文补录2801.lean#L104) · [第 12 条 · 并列三项任务](条文补录1101.lean#L39) · [第 13 条 · 义务](行为规范001.lean#L407) · [第 14 条 · 义务](行为规范001.lean#L411) · [第 15 条 · 义务](行为规范001.lean#L415) · [第 16 条 · 义务](行为规范001.lean#L419) · [第 17 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 19 条 · 义务](行为规范001.lean#L423) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 21 条 · 并列三项任务](条文补录1101.lean#L52) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 23 条 · 各级职责](条文补录701.lean#L53) · [第 24 条 · 义务](行为规范001.lean#L427) · [第 25 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 26 条 · 义务](行为规范001.lean#L431) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 35 条 · 条件许可行为](条文补录901.lean#L51) · [第 39 条 · 条件义务](条文补录401.lean#L106) · [第 41 条 · 义务](行为规范001.lean#L435) · [第 42 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L439) · [第 44 条 · 义务](行为规范001.lean#L443) · [第 45 条 · 推动职责核对](条文补录2801.lean#L130) · [第 46 条 · 并列四项任务](条文补录1101.lean#L65) · [第 47 条 · 义务](行为规范001.lean#L447) · [第 49 条 · 义务](行为规范001.lean#L451) · [第 52 条 · 施行日](条文补录001.lean#L99) |
@@ -9401,7 +9529,6 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区人民代表大会常务委员会关于规章设定行政罚款处罚限额的规定](原文/新疆维吾尔自治区人民代表大会常务委员会关于规章设定行政罚款处罚限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016da99b45066487) | 待核 | — |
 | [新疆维吾尔自治区农村集体经济审计条例](原文/新疆维吾尔自治区农村集体经济审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d7c5fb177630f) | 待核 | — |
 | [新疆维吾尔自治区实施《中华人民共和国残疾人保障法》办法](原文/新疆维吾尔自治区实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128735d7e3153) | 待核 | — |
-| [新疆维吾尔自治区志愿服务条例](原文/新疆维吾尔自治区志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d71edddb02e2d) | 37 | — |
 | [新疆维吾尔自治区电话和互联网用户真实身份信息登记管理条例](原文/新疆维吾尔自治区电话和互联网用户真实身份信息登记管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282598b067ff) | 待核 | — |
 | [新疆维吾尔自治区第五届人民代表大会第五次会议关于大会议案工作的决定](原文/新疆维吾尔自治区第五届人民代表大会第五次会议关于大会议案工作的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f3210b4661762) | 待核 | — |
 | [新疆维吾尔自治区第五届人民代表大会第五次会议关于新疆维吾尔自治区第六届人民代表大会代表名额和选举问题的决议](原文/新疆维吾尔自治区第五届人民代表大会第五次会议关于新疆维吾尔自治区第六届人民代表大会代表名额和选举问题的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016da96b901d6457) | 待核 | — |
@@ -9409,6 +9536,5 @@ example : operationChangeCompliant false false true true false = false := rfl
 | [新疆维吾尔自治区第六届人民代表大会第六次会议关于代表提出议案及其审议程序的决定](原文/新疆维吾尔自治区第六届人民代表大会第六次会议关于代表提出议案及其审议程序的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f320af111174a) | 待核 | — |
 | [新疆维吾尔自治区第六届人民代表大会第六次会议关于新疆维吾尔自治区第七届人民代表大会代表名额和选举问题的决议](原文/新疆维吾尔自治区第六届人民代表大会第六次会议关于新疆维吾尔自治区第七届人民代表大会代表名额和选举问题的决议.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016da9932c2d6478) | 待核 | — |
 | [新疆维吾尔自治区第十二届人民代表大会常务委员会关于加强自身建设、提高工作水平的决定](原文/新疆维吾尔自治区第十二届人民代表大会常务委员会关于加强自身建设、提高工作水平的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f320dfd0b1755) | 待核 | — |
-| [新疆维吾尔自治区维吾尔木卡姆艺术保护条例](原文/新疆维吾尔自治区维吾尔木卡姆艺术保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d7ae9246862d2) | 26 | — |
 | [新疆维吾尔自治区语言文字工作条例](原文/新疆维吾尔自治区语言文字工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288789573ee9) | 待核 | — |
 | [新疆维吾尔自治区非物质文化遗产保护条例](原文/新疆维吾尔自治区非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d71decdf02df6) | 待核 | — |
