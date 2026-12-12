@@ -2,7 +2,7 @@
 
 [返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 9 件，含 21 条规则和 2 条施行日。
+候选 **17 件**。其中 17 件合计 **408 条**，0 件条数待核。已开始 10 件，含 26 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -353,6 +353,55 @@ example : complaintHandlingSatisfied true true false = false := by decide
 
 </details>
 
+### [湘西土家族苗族自治州生物多样性保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77fd4c5261a)
+
+索引公布日 2020-08-07，施行日 2020-10-01。
+
+> 第七条　州、县（市）人民政府应当将生物多样性保护内容纳入国民经济社会发展规划和国土空间规划，组织相关部门编制生物多样性保护规划或者行动计划，并公布实施。
+
+[第 7 条 · 州、县（市）人民政府的保护规划职责 · 查看 Lean 形式化](湘西土家族苗族自治州生物多样性保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州、县（市）人民政府的保护规划职责。保护内容纳入两类规划，组织编制保护规划或行动计划，并公布实施。 -/
+def planningDutyMet (inDevelopmentPlan inSpatialPlan protectionPlan actionPlan publishedImplemented : Bool) : Bool :=
+  inDevelopmentPlan && inSpatialPlan && (protectionPlan || actionPlan) && publishedImplemented
+
+theorem actionPlanSatisfiesPlanningDuty :
+    planningDutyMet true true false true true = true := by decide
+
+example : planningDutyMet true true true false true = true := by decide
+example : planningDutyMet true false true true true = false := by decide
+example : planningDutyMet true true true false false = false := by decide
+```
+
+</details>
+
+> 第十九条　州人民政府应当按照权限和程序划定生物多样性保护优先区域、生态保护红线，并向社会公布。
+> 生物多样性保护优先区域、生态保护红线的调整应当以加强保护为目的，并按规定报批。
+
+[第 19 条 · 保护优先区域和生态保护红线的调整 · 查看 Lean 形式化](湘西土家族苗族自治州生物多样性保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护优先区域和生态保护红线的调整。调整以加强保护为目的，并按规定报批。 -/
+def adjustmentRequirementsMet (strengthensProtection submittedForApproval : Bool) : Bool :=
+  strengthensProtection && submittedForApproval
+
+theorem adjustmentRequiresSubmissionForApproval (strengthensProtection : Bool) :
+    adjustmentRequirementsMet strengthensProtection false = false := by
+  cases strengthensProtection <;> rfl
+
+example : adjustmentRequirementsMet true true = true := by decide
+example : adjustmentRequirementsMet false true = false := by decide
+```
+
+</details>
+
 ### [湘西土家族苗族自治州白云山国家级自然保护区条例](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb018634297cba1235)
 
 索引公布日 2016-12-12，施行日 2017-01-01。
@@ -518,15 +567,15 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [湘西土家族苗族自治州文明行为促进条例](原文/湘西土家族苗族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018586410fb51f08) | 39 | [16](湘西土家族苗族自治州文明行为促进条例.lean#L11) · [17](湘西土家族苗族自治州文明行为促进条例.lean#L32) |
 | [湘西土家族苗族自治州浦市历史文化名镇保护管理条例](原文/湘西土家族苗族自治州浦市历史文化名镇保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01685b12284f0ff8) | 35 | [17](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L11) · [19](湘西土家族苗族自治州浦市历史文化名镇保护管理条例.lean#L45) |
 | [湘西土家族苗族自治州爱国卫生工作若干规定](原文/湘西土家族苗族自治州爱国卫生工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b71eebed2812) | 13 | [5](湘西土家族苗族自治州爱国卫生工作若干规定.lean#L11) · [11](湘西土家族苗族自治州爱国卫生工作若干规定.lean#L27) |
+| [湘西土家族苗族自治州生物多样性保护条例](原文/湘西土家族苗族自治州生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77fd4c5261a) | 27 | [7](湘西土家族苗族自治州生物多样性保护条例.lean#L11) · [19](湘西土家族苗族自治州生物多样性保护条例.lean#L26) |
 | [湘西土家族苗族自治州白云山国家级自然保护区条例](原文/湘西土家族苗族自治州白云山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb018634297cba1235) | 23 | [14](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L11) · [15](湘西土家族苗族自治州白云山国家级自然保护区条例.lean#L27) |
 | [湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例](原文/湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019a96211437452f) | 17 | [4](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L11) · [7](湘西土家族苗族自治州芙蓉镇历史文化名镇保护条例.lean#L27) |
-| [湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例](原文/湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77b323c25f3) | 51 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 数量下限](条文补录101.lean#L26) · [第 32 条 · 过半数](条文补录101.lean#L37) · [第 34 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 日数余量](条文补录001.lean#L14) · [第 38 条 · 日数余量](条文补录001.lean#L29) · [第 51 条 · 施行日](条文补录001.lean#L42) |
+| [湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例](原文/湘西土家族苗族自治州人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77b323c25f3) | 51 | [第 6 条 · 义务](行为规范001.lean#L12) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 28 条 · 数量下限](条文补录101.lean#L26) · [第 32 条 · 过半数](条文补录101.lean#L37) · [第 34 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 日数余量](条文补录001.lean#L14) · [第 38 条 · 日数余量](条文补录001.lean#L29) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 51 条 · 施行日](条文补录001.lean#L42) |
 | [湘西土家族苗族自治州物业管理若干规定](原文/湘西土家族苗族自治州物业管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230fa1019c4181157f358c) | 21 | [21](施行日期.lean#L1) |
 | [湘西世界地质公园保护条例](原文/湘西世界地质公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b881b6cfa785c) | 20 | — |
 | [湘西土家族苗族自治州农村集体经济促进和管理条例](原文/湘西土家族苗族自治州农村集体经济促进和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401828fd3444e1069) | 36 | — |
 | [湘西土家族苗族自治州平安建设条例](原文/湘西土家族苗族自治州平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def527b018df2d1cd4d3e52) | 13 | — |
 | [湘西土家族苗族自治州气象灾害防御条例](原文/湘西土家族苗族自治州气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef) | 35 | — |
-| [湘西土家族苗族自治州生物多样性保护条例](原文/湘西土家族苗族自治州生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a77fd4c5261a) | 27 | — |
 | [湘西土家族苗族自治州花垣县矿山生态修复条例](原文/湘西土家族苗族自治州花垣县矿山生态修复条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601951d8cc9f65b42) | 12 | — |
 | [湘西土家族苗族自治州边城历史文化名镇保护条例](原文/湘西土家族苗族自治州边城历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9) | 31 | — |
 | [湘西土家族苗族自治州野外用火管理若干规定](原文/湘西土家族苗族自治州野外用火管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449d3ef041060) | 11 | — |

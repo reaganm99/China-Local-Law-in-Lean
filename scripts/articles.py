@@ -13,6 +13,7 @@ from numeric import FINE, DAYS, ANCHOR, value
 import limits
 import owners
 import criteria
+import conditional
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -151,6 +152,8 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in conditional.KINDS:
+        return conditional
     if kind in criteria.KINDS:
         return criteria
     if kind in owners.KINDS.values():
@@ -193,9 +196,14 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文\n{text}\n{label} · 「{quote}」\n-/\n'
-        make_code = model.render if model else render
-        segment += make_code(tag,kind,values)+'\n\n'
+        if model is conditional:
+            text = '第'+cn(k)+'条（节选）　'+quote
+            segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
+            segment += conditional.render_clause(tag,kind,quote)+'\n\n'
+        else:
+            segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文\n{text}\n{label} · 「{quote}」\n-/\n'
+            make_code = model.render if model else render
+            segment += make_code(tag,kind,values)+'\n\n'
         if segment.count('/-')!=1 or segment.count('-/')!=1:
             raise ValueError((uid,k))
         law['model'][k] = (path,text,label,line)
