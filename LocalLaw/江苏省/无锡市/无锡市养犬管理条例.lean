@@ -1,0 +1,68 @@
+import Std
+
+/- 《无锡市养犬管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2010-12-11，施行日 2008-03-01
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612888fea34003
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市养犬管理条例»
+
+/- 原文
+第九条　市、不设区的市、区人民政府和新区管理委员会根据需要，可以在重大节假日和重大活动期间，划定禁止遛犬的区域和时间段，并向社会公告。
+居民委员会、村民委员会、住宅小区业主委员会，可以在本居住区设定禁止遛犬的区域和时间段，并予以公示。
+-/
+
+/- 禁止遛犬区域和时段的公告与公示。有权人民政府或新区管理委员会根据需要在重大节假日或重大活动期间作出划定时应向社会公告，居住区有权组织在本居住区作出设定时应公示 -/
+def requiresPublicAnnouncement
+    (authorizedPublicAuthority needed majorHoliday majorEvent designated : Bool) : Bool :=
+  authorizedPublicAuthority && needed && (majorHoliday || majorEvent) && designated
+
+def requiresResidentialPosting
+    (authorizedResidentialCommittee withinOwnResidentialArea designated : Bool) : Bool :=
+  authorizedResidentialCommittee && withinOwnResidentialArea && designated
+
+theorem dogWalkingRestrictionsDisclosureConditions
+    (authority needed holiday event publicDesignation committee ownArea residentialDesignation : Bool) :
+    (requiresPublicAnnouncement authority needed holiday event publicDesignation = true ↔
+      authority = true ∧ needed = true ∧ (holiday = true ∨ event = true) ∧
+        publicDesignation = true) ∧
+    (requiresResidentialPosting committee ownArea residentialDesignation = true ↔
+      committee = true ∧ ownArea = true ∧ residentialDesignation = true) := by
+  simp [requiresPublicAnnouncement, requiresResidentialPosting, and_assoc]
+
+example : requiresPublicAnnouncement true true false true true = true ∧
+    requiresResidentialPosting true true true = true := by decide
+example : requiresPublicAnnouncement true true true false false = false ∧
+    requiresResidentialPosting true false true = false := by decide
+
+/- 原文
+第十八条　养犬人应当缴纳管理服务费。具体标准由市人民政府制定，报省物价、财政部门批准。
+养犬管理服务费由公安部门征收，集中上缴国库，纳入财政预算管理。
+犬只免疫费按照省物价、财政部门批准的标准执行。
+-/
+
+/- 管理服务费标准与征收入库。市人民政府制定具体标准并报省物价及财政部门批准，公安部门征收费用并集中上缴国库，纳入财政预算管理 -/
+def managementFeeStandardStepsComplete
+    (setByCityGovernment approvedByProvincialPriceDepartment
+      approvedByProvincialFinanceDepartment : Bool) : Bool :=
+  setByCityGovernment && approvedByProvincialPriceDepartment &&
+    approvedByProvincialFinanceDepartment
+
+def managementFeeRevenueStepsComplete
+    (collectedByPolice paidCentrallyIntoTreasury includedInFiscalBudget : Bool) : Bool :=
+  collectedByPolice && paidCentrallyIntoTreasury && includedInFiscalBudget
+
+theorem dogManagementFeeAdministrationConditions
+    (city price finance police treasury budget : Bool) :
+    (managementFeeStandardStepsComplete city price finance = true ↔
+      city = true ∧ price = true ∧ finance = true) ∧
+    (managementFeeRevenueStepsComplete police treasury budget = true ↔
+      police = true ∧ treasury = true ∧ budget = true) := by
+  simp [managementFeeStandardStepsComplete, managementFeeRevenueStepsComplete, and_assoc]
+
+example : managementFeeStandardStepsComplete true true true = true ∧
+    managementFeeRevenueStepsComplete true true true = true := by decide
+example : managementFeeStandardStepsComplete true true false = false ∧
+    managementFeeRevenueStepsComplete true false true = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市养犬管理条例»
