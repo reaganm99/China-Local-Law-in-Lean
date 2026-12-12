@@ -1,5 +1,1233 @@
 import Std
 
+/-
+《保山市乡村清洁条例》 · 2021年11月29日公布，2022年1月1日施行
+https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dc15fcb435a5a
+-/
+
+namespace LocalLaw.«云南省».«保山市».«保山市乡村清洁条例»
+
+/- 原文 · 第十八条
+第十八条　任何单位和个人不得侵占、破坏乡村清洁设施，不得阻止、妨碍乡村清洁设施的建设或者运行。
+-/
+
+structure Conduct where
+  occupiesFacility : Bool
+  damagesFacility : Bool
+  stopsConstruction : Bool
+  obstructsConstruction : Bool
+  stopsOperation : Bool
+  obstructsOperation : Bool
+
+/-- 输入对象是本条例适用范围内的乡村清洁设施。 -/
+def prohibited (conduct : Conduct) : Bool :=
+  conduct.occupiesFacility || conduct.damagesFacility ||
+  conduct.stopsConstruction || conduct.obstructsConstruction ||
+  conduct.stopsOperation || conduct.obstructsOperation
+
+theorem obstructingConstructionAloneIsProhibited (conduct : Conduct)
+    (h : conduct.obstructsConstruction = true) : prohibited conduct = true := by
+  simp [prohibited, h]
+
+example : prohibited ⟨false, false, false, true, false, false⟩ = true := by decide
+example : prohibited ⟨false, false, false, false, false, true⟩ = true := by decide
+example : prohibited ⟨false, false, false, false, false, false⟩ = false := by decide
+
+end LocalLaw.«云南省».«保山市».«保山市乡村清洁条例»
+
+/- 《德宏傣族景颇族自治州非物质文化遗产保护条例》
+国家库镜像公布日 2022-04-02，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff8081817fd9834101802760b72372b0
+本级代表性传承人每人每年传承经费补助不低于上一级代表性传承人补助经费的 50%。仅核对该项比例。
+-/
+
+namespace LocalLaw.«云南省».«德宏傣族景颇族自治州».«传承经费补助比例»
+
+/- 原文 · 第三十条（全文）
+第三十条　自治州、县（市）人民政府应当补助本级非物质文化遗产代表性传承人传承经费每人每年不低于上一级代表性传承人补助经费的50%；对因生活确有困难而无法正常开展传承活动的代表性传承人，适当给予生活补助。
+非物质文化遗产代表性传承人因年老、疾病等丧失传承能力，难以履行传承义务者，经文化和旅游行政主管部门核实后，继续保留相关待遇。
+-/
+
+/-- reference 为上一级补助金额。不对资格、经费核定方法或生活补助作判断。 -/
+def meetsShare (reference paid : Nat) : Prop := reference * 50 ≤ paid * 100
+
+theorem minimum_rounded_up (reference paid : Nat) :
+    meetsShare reference paid ↔ (reference * 50 + 99) / 100 ≤ paid := by
+  unfold meetsShare
+  omega
+
+example : meetsShare 100 50 := by unfold meetsShare; decide
+example : ¬ meetsShare 101 50 := by unfold meetsShare; decide
+example : meetsShare 101 51 := by unfold meetsShare; decide
+
+end LocalLaw.«云南省».«德宏傣族景颇族自治州».«传承经费补助比例»
+
+/- 《怒江傈僳族自治州非物质文化遗产保护条例》
+国家库镜像公布日 2020-10-29，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d43017590d732005d11
+州级代表性传承人每人每年传承经费补助不低于省级代表性传承人补助经费的 60%。仅核对该项比例。
+-/
+
+namespace LocalLaw.«云南省».«怒江傈僳族自治州».«传承经费补助比例»
+
+/- 原文 · 第三十七条（全文）
+第三十七条　州、县（市）人民政府要履行非物质文化遗产代表性项目和代表性传承人的保护和管理职责。
+州人民政府应当补助州级非物质文化遗产代表性项目的代表性传承人传承经费每人每年不低于省级代表性传承人补助经费的60%。对因生活确有困难而无法正常开展传承活动的代表性传承人，适当给予生活补助。
+县（市）级代表性传承人的传承补助标准由本级人民政府参照执行。
+非物质文化遗产代表性项目的代表性传承人因年老、疾病等而丧失传承能力，难以履行传承义务者，经文化行政主管部门核实后，重新认定该项目的代表性传承人，原代表性传承人继续保留有关待遇。
+-/
+
+/-- reference 为省级补助金额。不对资格、经费核定方法或生活补助作判断。 -/
+def meetsShare (reference paid : Nat) : Prop := reference * 60 ≤ paid * 100
+
+theorem minimum_rounded_up (reference paid : Nat) :
+    meetsShare reference paid ↔ (reference * 60 + 99) / 100 ≤ paid := by
+  unfold meetsShare
+  omega
+
+example : meetsShare 100 60 := by unfold meetsShare; decide
+example : ¬ meetsShare 101 60 := by unfold meetsShare; decide
+example : meetsShare 101 61 := by unfold meetsShare; decide
+
+end LocalLaw.«云南省».«怒江傈僳族自治州».«传承经费补助比例»
+
+/-
+《普洱市古茶树资源保护条例》 · 2018年4月3日公布，2018年7月1日施行
+https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01630b1612b03ef9
+-/
+
+namespace LocalLaw.«云南省».«普洱市».«普洱市古茶树资源保护条例»
+
+/- 原文 · 第十五条
+第十五条　单位或者个人在古茶树资源保护范围内依法建设建筑物、构筑物或者其他工程，在进行项目规划、设计、施工时，应当对古茶树资源采取避让或者保护措施。
+-/
+
+structure Measures where
+  avoidance : Bool
+  protection : Bool
+
+def takesMeasure (measures : Measures) : Bool :=
+  measures.avoidance || measures.protection
+
+/-- 输入为在保护范围内依法建设的项目，各阶段分别判断。 -/
+def meetsArticleFifteen (planning design construction : Measures) : Bool :=
+  takesMeasure planning && takesMeasure design && takesMeasure construction
+
+theorem missingDesignMeasuresFails (planning construction : Measures) :
+    meetsArticleFifteen planning ⟨false, false⟩ construction = false := by
+  simp [meetsArticleFifteen, takesMeasure]
+
+example : meetsArticleFifteen ⟨true, false⟩ ⟨false, true⟩ ⟨true, true⟩ = true := by decide
+example : meetsArticleFifteen ⟨true, true⟩ ⟨false, false⟩ ⟨true, true⟩ = false := by decide
+
+end LocalLaw.«云南省».«普洱市».«普洱市古茶树资源保护条例»
+
+/-
+《玉溪市易门铜矿国家工业遗产保护和利用条例》 · 2024年11月29日公布，2025年5月1日施行
+https://flk.npc.gov.cn/detail?id=ff808181927f127601939b04197d2baa
+-/
+
+namespace LocalLaw.«云南省».«玉溪市».«玉溪市易门铜矿国家工业遗产保护和利用条例»
+
+/- 原文 · 第十条（节选，含引导语及第一项）
+第十条　禁止下列破坏或者损害工业遗产的行为：
+（一）损坏或者擅自移动、拆除工业遗产标志和其他工业遗产保护设施；
+-/
+
+inductive Action where
+  | damage | move | remove
+
+/-- 输入对象已确定为工业遗产标志或其他工业遗产保护设施。 -/
+def prohibitedUnderItemOne (action : Action) (authorized : Bool) : Bool :=
+  match action with
+  | .damage => true
+  | .move | .remove => !authorized
+
+theorem movementOrRemovalRequiresAuthorization (authorized : Bool) :
+    (prohibitedUnderItemOne .move authorized = true ↔ authorized = false) ∧
+    (prohibitedUnderItemOne .remove authorized = true ↔ authorized = false) ∧
+    prohibitedUnderItemOne .damage authorized = true := by
+  cases authorized <;> decide
+
+example : prohibitedUnderItemOne .move true = false := by decide
+example : prohibitedUnderItemOne .remove false = true := by decide
+example : prohibitedUnderItemOne .damage true = true := by decide
+
+end LocalLaw.«云南省».«玉溪市».«玉溪市易门铜矿国家工业遗产保护和利用条例»
+
+/- 《迪庆藏族自治州非物质文化遗产保护条例》
+国家库镜像公布日 2023-08-09，施行日 2023-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a3ee590470249
+本级代表性传承人每人每年传承经费补助不低于上一级代表性传承人补助经费的 50%。仅核对该项比例。
+-/
+
+namespace LocalLaw.«云南省».«迪庆藏族自治州».«传承经费补助比例»
+
+/- 原文 · 第三十三条（全文）
+第三十三条　自治州、县（市）人民政府补助本级代表性传承人传承经费应当每人每年不低于上一级代表性传承人补助经费的50%；对因生活确有困难而无法正常开展传承活动的代表性传承人，适当给予生活补助。
+-/
+
+/-- reference 为上一级补助金额。不对资格、经费核定方法或生活补助作判断。 -/
+def meetsShare (reference paid : Nat) : Prop := reference * 50 ≤ paid * 100
+
+theorem minimum_rounded_up (reference paid : Nat) :
+    meetsShare reference paid ↔ (reference * 50 + 99) / 100 ≤ paid := by
+  unfold meetsShare
+  omega
+
+example : meetsShare 100 50 := by unfold meetsShare; decide
+example : ¬ meetsShare 101 50 := by unfold meetsShare; decide
+example : meetsShare 101 51 := by unfold meetsShare; decide
+
+end LocalLaw.«云南省».«迪庆藏族自治州».«传承经费补助比例»
+
+/- 《四平市市区住宅小区物业管理监督规定》
+国家库镜像公布日 2021-11-30，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e7b6d9df74932
+物业管理机构、街道办事处及居民委员会每半年至少进行一次物业服务巡查。
+-/
+
+namespace LocalLaw.«吉林省».«四平市».«物业服务巡查»
+
+/- 原文 · 第十三条（全文）
+第十三条　建立健全物业管理监督机制：
+（一）实行物业服务备案制度。物业服务人应当自物业服务合同签订之日起十五日内，将物业服务合同报送街道办事处备案；街道办事处发现合同违反法律法规规定的，应当告知物业服务人和业主委员会；
+（二）实行物业服务巡查制度。物业管理机构、街道办事处及居民委员会每半年至少进行一次巡查，发现物业服务不及时、不到位等问题的及时通知物业服务人，并督促其整改；
+（三）实行物业违法投诉举报制度。相关主管部门应当在物业管理区域内显著位置公布联系单位、投诉举报电话，按照规定受理、调查投诉举报，并将处理结果答复投诉人、举报人；
+（四）实行物业服务满意度测评制度。市、区住房和城乡建设主管部门应当定期开展物业服务人满意度调查和测评，将结果向社会公示并纳入物业服务信用档案。
+-/
+
+/-- 以半年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«吉林省».«四平市».«物业服务巡查»
+
+/- 《安庆市住宅小区物业管理条例》
+国家库镜像公布日 2024-01-09，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d1f6bb03f22c7
+物业服务企业每年至少公示一次物业费收支、代收费用及公共收益收支等情况。
+-/
+
+namespace LocalLaw.«安徽省».«安庆市».«物业收支公示»
+
+/- 原文 · 第二十三条（全文）
+第二十三条　物业服务企业应当在物业管理区域内显著位置公开并及时更新下列事项：
+（一）物业服务企业的营业执照、项目负责人的基本情况、联系方式以及物业服务投诉电话；
+（二）物业服务内容和标准、收费标准和方式等；
+（三）物业管理区域内车位、车库的出售和出租情况；
+（四）电梯、消防等设施设备技术服务机构名称、资质、联系方式、维护方案和应急处置方案等；
+（五）法律、法规规定应当公开的其他事项。
+物业服务企业每年至少公示一次物业费收支、代收费用及公共收益收支等情况。业主对公示内容有异议的，物业服务企业应当及时答复，经核查确认有误的，应当及时纠正。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«安徽省».«安庆市».«物业收支公示»
+
+/- 《宿州市非物质文化遗产保护规定》
+国家库镜像公布日 2021-10-20，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817d283644017d2b57c461040b
+评估合格的市级、县级代表性传承人每年传习补助下限分别为三千元和二千元。
+-/
+
+namespace LocalLaw.«安徽省».«宿州市».«传习补助下限»
+
+/- 原文 · 第六条（全文）
+第六条　代表性项目保护单位、代表性传承人依照法律、法规规定享有权利、履行保护职责或者义务；未按照规定履行保护职责或者义务的，由文化和旅游部门责令改正，对拒不改正的依法取消其资格，并重新认定该项目保护单位、代表性传承人。
+市、县（区）人民政府文化和旅游部门应当定期对代表性项目保护单位和代表性传承人履行保护职责或者义务情况进行评估，并向社会公开评估结果。
+市级代表性传承人传承情况经评估合格的，由市人民政府每年给予不低于三千元的传习补助；县级代表性传承人传承情况经评估合格的，由县（区）人民政府每年给予不低于二千元的传习补助。传习补助的具体标准由市、县（区）人民政府确定，并适时调整。
+-/
+
+/-- 未评估合格时本项不返回法定下限。具体补助标准另定。 -/
+def minimum (qualified municipal : Bool) : Option Nat :=
+  if qualified then some (if municipal then 3000 else 2000) else none
+
+def reaches (municipal : Bool) (yuan : Nat) : Prop :=
+  ∃ n, minimum true municipal = some n ∧ n ≤ yuan
+
+theorem level_difference (yuan : Nat) :
+    (reaches false yuan ∧ ¬ reaches true yuan) ↔ 2000 ≤ yuan ∧ yuan ≤ 2999 := by
+  simp [reaches, minimum]
+  omega
+
+example : minimum false true = none := by decide
+example : minimum true false = some 2000 := by decide
+example : minimum true true = some 3000 := by decide
+
+end LocalLaw.«安徽省».«宿州市».«传习补助下限»
+
+/- 《滁州市住宅小区物业管理条例》
+国家库镜像公布日 2024-06-20，施行日 2024-10-01
+https://flk.npc.gov.cn/detail?id=ff808181907351a5019081b6508934ff
+物业服务人对第一款第四项至第六项所列信息每年至少公示一次，公示期不得少于 30 天。
+-/
+
+namespace LocalLaw.«安徽省».«滁州市».«年度公示期限»
+
+/- 原文 · 第二十一条（全文）
+第二十一条　物业服务人应当在物业管理区域内显著位置公开下列信息：
+（一）物业服务人的营业执照、服务咨询投诉电话，项目负责人基本信息、联系方式；
+（二）物业服务内容和标准，收费项目、标准和方式；
+（三）电梯、消防、二次供水、监控安防等专业设施设备日常维修保养单位的名称、资质、联系方式、维修保养记录和应急处置措施等；
+（四）公共能耗总量、明细及分摊费用情况；
+（五）物业共用部位、共用设施设备、公共车位、共用车库经营所得收益和支出情况；
+（六）专项维修资金使用情况；
+（七）法律、法规规定和物业服务合同约定应当公示的其他信息。
+前款第一项至第三项应当常年公示并及时更新；第四项至第六项应当每年至少公示一次，公示期不得少于三十天。业主对公示内容有异议的，物业服务人应当予以答复。
+-/
+
+/-- 考察适用项目在一个年度中只安排一次公示的情形。none 表示没有公示。 -/
+def meetsRequirement (notice : Option Nat) : Bool :=
+  match notice with
+  | none => false
+  | some days => decide (30 ≤ days)
+
+theorem first_sufficient_duration (days : Nat) :
+    (meetsRequirement (some days) = false ∧
+      meetsRequirement (some (days + 1)) = true) ↔ days + 1 = 30 := by
+  simp [meetsRequirement]
+  omega
+
+example : meetsRequirement none = false := by decide
+example : meetsRequirement (some 29) = false := by decide
+example : meetsRequirement (some 30) = true := by decide
+
+end LocalLaw.«安徽省».«滁州市».«年度公示期限»
+
+/- 《阜阳市城镇燃气管理条例》
+国家库镜像公布日 2020-11-02，施行日 2020-12-01
+https://flk.npc.gov.cn/detail?id=ff80808175265dd401761ce1f7183fff
+管道燃气经营企业对燃气用户设施每年至少检查两次。
+-/
+
+namespace LocalLaw.«安徽省».«阜阳市».«用户设施检查»
+
+/- 原文 · 第十九条（全文）
+第十九条　管道燃气经营企业除遵守本条例第十八条规定外，还应当遵守下列规定：
+（一）按照燃气发展规划和燃气用户需求，制定并实施中长期发展规划和年度经营计划；
+（二）履行普遍服务的义务，向社会公布管道燃气安装、改装条件；
+（三）对燃气用户设施每年至少检查两次，发现安全隐患的，应当及时处理；发现用户违反安全用气规定的，应当予以劝告，不听劝告的，应当向燃气管理、应急管理等有关部门报告；
+（四）因施工、检修等原因确需对用户进行降压或者暂停供气的，应当提前四十八小时通知燃气用户并公告；因突发事故降压或者暂停供气的，应当及时采取紧急措施，通知燃气用户并报告燃气管理部门。引起停止供气的原因消除后，应当尽快恢复供气，恢复供气前应当及时通知燃气用户，恢复供气应当在八时至二十时之间进行。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 2 ≤ count
+
+def shortfall (count : Nat) : Nat := 2 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 2 := by decide
+example : ¬ meetsMinimum 1 := by unfold meetsMinimum; decide
+example : meetsMinimum 2 := by unfold meetsMinimum; decide
+example : shortfall 3 = 0 := by decide
+
+end LocalLaw.«安徽省».«阜阳市».«用户设施检查»
+
+/- 《济宁市古树名木保护条例》
+国家库镜像公布日 2019-06-05，施行日 2019-07-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016bac552dbd2ab0
+古树名木主管部门每年至少组织一次古树名木检查。
+-/
+
+namespace LocalLaw.«山东省».«济宁市».«古树名木检查»
+
+/- 原文 · 第十六条（全文）
+第十六条　古树名木主管部门应当加强对古树名木养护技术规范的宣传和培训，指导养护人按照养护技术规范对古树名木进行养护，无偿提供技术服务。
+古树名木主管部门应当加强对日常养护工作的巡查和监督检查，实行定期监测，组织对古树名木的专业养护和管理，对古树名木每年至少组织一次检查，发现病虫害或者其他生长异常情况时，应当及时救治和复壮。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«山东省».«济宁市».«古树名木检查»
+
+/- 《吕梁市住宅物业管理条例》
+国家库镜像公布日 2024-11-27，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f093101941a42995561c8
+物业服务人对第一款第四项、第五项所列信息每年至少公示一次，公示期不得少于 60 天。
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«年度公示期限»
+
+/- 原文 · 第三十八条（全文）
+第三十八条　物业服务人应当在物业服务区域的显著位置公示下列信息：
+（一）物业服务人营业执照、项目负责人基本情况、联系方式、物业服务投诉电话；
+（二）物业服务合同约定的服务内容、服务标准、收费项目、收费标准、收费方式等；
+（三）电梯、消防、监控安防、电力等专业设施设备日常维修保养单位的名称、资质、联系方式和应急处置措施等；
+（四）由物业服务人经营、管理的物业共有部分、共用设施设备的经营与收益情况；
+（五）住宅专项维修资金的使用情况；
+（六）其他依照法律、法规和物业服务合同、管理规约应当公布的信息。
+前款第一项至第三项信息应当长期公示并及时更新；第四项、第五项信息应当每年至少公示一次，公示时间不得少于六十日。
+-/
+
+/-- 考察适用项目在一个年度中只安排一次公示的情形。none 表示没有公示。 -/
+def meetsRequirement (notice : Option Nat) : Bool :=
+  match notice with
+  | none => false
+  | some days => decide (60 ≤ days)
+
+theorem first_sufficient_duration (days : Nat) :
+    (meetsRequirement (some days) = false ∧
+      meetsRequirement (some (days + 1)) = true) ↔ days + 1 = 60 := by
+  simp [meetsRequirement]
+  omega
+
+example : meetsRequirement none = false := by decide
+example : meetsRequirement (some 59) = false := by decide
+example : meetsRequirement (some 60) = true := by decide
+
+end LocalLaw.«山西省».«吕梁市».«年度公示期限»
+
+/- 《深圳市停车场规划建设和机动车停放管理条例》
+国家库镜像公布日 2019-08-22，施行日 2019-08-22
+https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018e88ed5ab86455
+市公安交管部门对临时停放路段每年至少评估一次。
+-/
+
+namespace LocalLaw.«广东省».«深圳市».«临时停放路段评估»
+
+/- 原文 · 第三十条（全文）
+第三十条　市公安交管部门应当根据道路临时停放方案，设置机动车道路临时停放路段。
+为保障道路机动车正常行驶，市公安交管部门应当对临时停放路段每年至少评估一次，并根据道路交通状况、周边停车场增设情况，减少已有的道路临时停车位或者提出增加道路临时停车位的建议。
+道路临时停放路段在交通繁忙时应当禁止停放机动车。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«广东省».«深圳市».«临时停放路段评估»
+
+/-
+《宜春市城区农贸市场管理条例》
+制定机关：宜春市人民代表大会常务委员会
+版本：2022年10月28日通过，2022年11月25日江西省人大常委会批准，2022年12月7日公布，2023年1月1日施行
+https://flk.npc.gov.cn/detail?id=ff808181857bbb7601857befbd30014a
+-/
+
+namespace LocalLaw.«江西省».«宜春市».«农贸市场管理»
+
+/- 原文 · 第九条 · 第（三）项（节录）
+第九条（节录）
+（三）按照步行十五分钟便民生活圈、服务半径一千至一千五百米的标准规划建设，新建农贸市场经营面积不少于一千平方米。
+-/
+
+/- 只核对本项中的经营面积门槛。用有理数记录平方米，可表示不足整平方米的面积。
+步行生活圈、服务半径及其他选址条件另行核对。 -/
+def MeetsOperatingAreaRequirement (isNew : Bool) (squareMetres : Rat) : Prop :=
+  isNew = true → 1000 ≤ squareMetres
+
+theorem new_market_meets_area_requirement (squareMetres : Rat) :
+    MeetsOperatingAreaRequirement true squareMetres ↔ 1000 ≤ squareMetres := by
+  simp [MeetsOperatingAreaRequirement]
+
+example : MeetsOperatingAreaRequirement true 1000 := by
+  rw [new_market_meets_area_requirement]
+  decide
+example : ¬ MeetsOperatingAreaRequirement true (1999 / 2) := by
+  rw [new_market_meets_area_requirement]
+  decide +kernel
+example : MeetsOperatingAreaRequirement false (1999 / 2) := by
+  simp [MeetsOperatingAreaRequirement]
+
+end LocalLaw.«江西省».«宜春市».«农贸市场管理»
+
+/-
+《新余市颐养之家条例》
+制定机关：新余市人民代表大会常务委员会
+版本：2021年5月7日通过，2021年6月2日江西省人大常委会批准，2021年6月15日公布，2021年7月1日施行
+https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f52be348c3fa7
+-/
+
+namespace LocalLaw.«江西省».«新余市».«颐养之家»
+
+/- 原文 · 第十二条 · 第二句（节录）
+第十二条（节录）
+没有配置电梯的，所在楼层不能高于二层。
+-/
+
+/- 输入是设施所在的楼层编号。这里只核对未配置电梯时的楼层上限，
+条文第一句的出入、活动、通风、采光和消防安全条件仍需另行审查。 -/
+def MeetsFloorRequirement (hasElevator : Bool) (floor : Int) : Prop :=
+  hasElevator = false → floor ≤ 2
+
+theorem without_elevator_meets_floor_requirement (floor : Int) :
+    MeetsFloorRequirement false floor ↔ floor ≤ 2 := by
+  simp [MeetsFloorRequirement]
+
+example : MeetsFloorRequirement false 2 := by
+  rw [without_elevator_meets_floor_requirement]
+  decide
+example : ¬ MeetsFloorRequirement false 3 := by
+  rw [without_elevator_meets_floor_requirement]
+  decide
+example : MeetsFloorRequirement true 3 := by simp [MeetsFloorRequirement]
+
+end LocalLaw.«江西省».«新余市».«颐养之家»
+
+/-
+《“景德镇制”陶瓷保护条例》
+制定机关：景德镇市人民代表大会常务委员会
+版本：2023年11月23日通过，2024年3月26日江西省人大常委会批准，2024年4月3日公布，2024年5月1日施行
+https://flk.npc.gov.cn/detail?id=ff8081818f9594d6018fa9ae9518140a
+-/
+
+namespace LocalLaw.«江西省».«景德镇市».«景德镇制陶瓷保护»
+
+/- 原文 · 第十五条 · 第三款（节录）
+第十五条（节录）
+陶瓷生产主体申请使用“景德镇制”地理标志证明商标的，应当同时申请使用“景德镇制”陶瓷专用标识。
+-/
+
+/- 假定申请人为本条例所涉陶瓷生产主体。记录同一次提交是否包含两项使用申请。
+只核对是否同时申请，申请资格、手续及许可结果另行审查。 -/
+structure Filing where
+  requestsCertificationMark : Bool
+  requestsSpecialLabel : Bool
+
+def MeetsConcurrentApplicationRequirement (filing : Filing) : Prop :=
+  filing.requestsCertificationMark = true → filing.requestsSpecialLabel = true
+
+theorem trademark_application_requires_concurrent_label_application
+    (filing : Filing) (h : filing.requestsCertificationMark = true) :
+    MeetsConcurrentApplicationRequirement filing ↔ filing.requestsSpecialLabel = true := by
+  simp [MeetsConcurrentApplicationRequirement, h]
+
+example : MeetsConcurrentApplicationRequirement ⟨true, true⟩ := by
+  simp [MeetsConcurrentApplicationRequirement]
+example : ¬ MeetsConcurrentApplicationRequirement ⟨true, false⟩ := by
+  simp [MeetsConcurrentApplicationRequirement]
+example : MeetsConcurrentApplicationRequirement ⟨false, false⟩ := by
+  simp [MeetsConcurrentApplicationRequirement]
+
+end LocalLaw.«江西省».«景德镇市».«景德镇制陶瓷保护»
+
+/-
+《三门峡市古树名木保护条例》 · 2025-12-25公布，自2026-03-01施行
+制定机关　三门峡市人民代表大会常务委员会
+https://flk.npc.gov.cn/detail?id=ff8081819b697249019bb118c21b4197
+-/
+
+namespace LocalLaw.«河南省».«三门峡市».«三门峡市古树名木保护条例»
+
+/- 原文 · 第九条（全文）
+第九条　对古树按照下列标准实行分级保护：
+（一）树龄五百年以上的，实行一级保护；
+（二）树龄三百年以上不满五百年的，实行二级保护；
+（三）树龄一百年以上不满三百年的，实行三级保护。
+对名木均实行一级保护，不受树龄限制。
+-/
+
+inductive ProtectionLevel where
+  | first
+  | second
+  | third
+  deriving DecidableEq
+
+-- 适用于已认定的名木，以及评定树龄等级的非名木树木。
+-- excludedForestTree 表示属于第三条所排除的人工培育、以生产木材为主要目的的
+-- 商品林中的树木；该排除条件仅用于判断古树，不用于判断名木。
+def protectionLevel (age : Nat) (notable excludedForestTree : Bool) :
+    Option ProtectionLevel :=
+  if notable then some .first
+  else if excludedForestTree then none
+  else if 500 ≤ age then some .first
+  else if 300 ≤ age then some .second
+  else if 100 ≤ age then some .third
+  else none
+
+theorem notableTreeAlwaysFirstLevel (age : Nat) (excludedForestTree : Bool) :
+    protectionLevel age true excludedForestTree = some .first := by
+  simp [protectionLevel]
+
+example : protectionLevel 99 false false = none := by decide
+example : protectionLevel 100 false false = some .third := by decide
+example : protectionLevel 299 false false = some .third := by decide
+example : protectionLevel 300 false false = some .second := by decide
+example : protectionLevel 499 false false = some .second := by decide
+example : protectionLevel 500 false false = some .first := by decide
+example : protectionLevel 500 false true = none := by decide
+example : protectionLevel 25 true false = some .first := by decide
+
+end LocalLaw.«河南省».«三门峡市».«三门峡市古树名木保护条例»
+
+/-
+《开封市中小学校幼儿园规划建设条例》 · 2019-10-28公布，自2020-01-01施行
+制定机关　开封市人民代表大会常务委员会
+https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f8967c6813456
+-/
+
+namespace LocalLaw.«河南省».«开封市».«开封市中小学校幼儿园规划建设条例»
+
+/- 原文 · 第二十六条（全文）
+第二十六条　配建中小学校、幼儿园应当与住宅建设项目同时办理规划、土地、建设等审批手续，与住宅建设项目同步设计、同步施工、同步验收、同步交付使用。分期建设的住宅建设项目，配建中小学校、幼儿园应当与首期住宅建设项目同步设计、同步施工、同步验收、同步交付使用。
+-/
+
+-- 已确定条例适用且项目须配建。布尔值表示对应审批或建设环节是否同步。
+structure Alignment where
+  design : Bool
+  construction : Bool
+  acceptance : Bool
+  delivery : Bool
+
+def aligned (phase : Alignment) : Prop :=
+  phase.design = true ∧ phase.construction = true ∧
+    phase.acceptance = true ∧ phase.delivery = true
+
+-- wholeOrFirst 在分期项目中取首期，在其余项目中取住宅建设项目整体。
+def meetsSyncRule (approvalsTogether : Bool) (wholeOrFirst : Alignment) : Prop :=
+  approvalsTogether = true ∧ aligned wholeOrFirst
+
+theorem laterPhaseCannotReplaceFirst (approvalsTogether : Bool)
+    (first later : Alignment) (h : ¬ aligned first) (_ : aligned later) :
+    ¬ meetsSyncRule approvalsTogether first :=
+  fun compliant => h compliant.2
+
+example : meetsSyncRule true ⟨true, true, true, true⟩ := by
+  simp [meetsSyncRule, aligned]
+
+example : ¬ meetsSyncRule false ⟨true, true, true, true⟩ := by
+  simp [meetsSyncRule]
+
+example : ¬ meetsSyncRule true ⟨true, true, true, false⟩ := by
+  apply laterPhaseCannotReplaceFirst true _ ⟨true, true, true, true⟩ <;>
+    simp [aligned]
+
+end LocalLaw.«河南省».«开封市».«开封市中小学校幼儿园规划建设条例»
+
+/-
+《许昌市政务服务条例》 · 2025-10-20公布，自2026-01-01施行
+制定机关　许昌市人民代表大会常务委员会
+https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a6b56a67a4f42
+-/
+
+namespace LocalLaw.«河南省».«许昌市».«许昌市政务服务条例»
+
+/- 原文 · 第三十一条（全文）
+第三十一条　除法律、法规另有规定外，政务服务部门办理政务服务事项不得收取任何费用。依法需要收取费用的，政务服务部门应当公开收费依据和标准，提供现金、银行卡、电子支付等多元化支付方式，并出具合法收费凭证。
+-/
+
+-- 对适用本条的政务服务，charge 表示实际收费。
+-- 其余命题分别表示法律或法规规定需要收费、收费依据和标准均已公开、
+-- 已提供多元支付方式、已出具合法收费凭证。
+def meetsFeeRule (charge legalBasis published multiplePayments lawfulReceipt : Prop) : Prop :=
+  charge → legalBasis ∧ published ∧ multiplePayments ∧ lawfulReceipt
+
+theorem chargeRequiresLegalBasis
+    {charge legalBasis published multiplePayments lawfulReceipt : Prop}
+    (compliant : meetsFeeRule charge legalBasis published multiplePayments lawfulReceipt)
+    (charged : charge) : legalBasis :=
+  (compliant charged).1
+
+example : meetsFeeRule False False False False False := by simp [meetsFeeRule]
+example : meetsFeeRule True True True True True := by simp [meetsFeeRule]
+example : ¬ meetsFeeRule True True True True False := by simp [meetsFeeRule]
+example : ¬ meetsFeeRule True False True True True :=
+  fun compliant => chargeRequiresLegalBasis compliant True.intro
+
+end LocalLaw.«河南省».«许昌市».«许昌市政务服务条例»
+
+/-
+《荆州市中心城区机动车停车条例》 · 2021年10月27日荆州市人大常委会通过，2021年11月26日湖北省人大常委会批准，2022年1月1日公布，2022年3月1日施行
+https://flk.npc.gov.cn/detail?id=ff8081817e581772017e66c77b286614
+-/
+
+/- 原文 · 第二十五条
+第二十五条　有下列情形之一的，应当免收机动车停车服务费：
+（一）停车时间不足三十分钟的车辆；
+（二）执行任务的军车、警车、消防车、救护车、救灾抢险车、邮递车、环卫车、市政设施维护维修车、殡葬车、救助管理车等；
+（三）在市人民政府批准的免费时段和场所停放的车辆；
+（四）根据有关法律、法规规定，应当免收停车服务费的车辆。
+-/
+
+namespace LocalLaw.«湖北省».«荆州市».«机动车停车»
+
+/- 假定停车位于中心城区且属于本条例适用范围。时长按秒比较，
+   避免将不足三十分钟与恰满三十分钟混同。其余免收事由由事实输入给出。 -/
+def mustWaiveFee (durationSeconds : Nat) (qualifyingVehicleOnDuty
+    governmentApprovedFreeTimeAndPlace otherwiseExemptByLaw : Bool) : Bool :=
+  decide (durationSeconds < 30 * 60) || qualifyingVehicleOnDuty ||
+    governmentApprovedFreeTimeAndPlace || otherwiseExemptByLaw
+
+theorem exemptionWithoutOtherGrounds (durationSeconds : Nat) :
+    mustWaiveFee durationSeconds false false false = true ↔
+      durationSeconds < 30 * 60 := by
+  simp [mustWaiveFee]
+
+example : mustWaiveFee 1799 false false false = true := by decide
+example : mustWaiveFee 1800 false false false = false := by decide
+example : mustWaiveFee 1800 true false false = true := by decide
+
+end LocalLaw.«湖北省».«荆州市».«机动车停车»
+
+/-
+《襄阳市非物质文化遗产保护条例》 · 2021年10月21日襄阳市人大常委会通过，2021年11月26日湖北省人大常委会批准，2021年12月20日公布，2022年5月1日施行
+https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e08fc416b1eca
+-/
+
+/- 原文 · 第九条
+第九条　对列入国家、省、市、县级非物质文化遗产代表性项目名录的项目，制定并落实项目保护专项规划，实行分级保护：
+（一）对国家级、省级非物质文化遗产代表性项目实行重点保护，设立专题展示场所或者博物馆，为代表性传承人设立工作室，并对其授徒传艺给予补贴。
+（二）对市级、县级非物质文化遗产代表性项目，设立综合性或专题类展示场馆，为代表性传承人开展传承、展示活动提供便利条件。
+-/
+
+namespace LocalLaw.«湖北省».«襄阳市».«非物质文化遗产保护»
+
+/- 输入为已经列入代表性项目名录的项目级别。展示场所、博物馆与场馆
+   分别按条文第（一）项和第（二）项的要求表示。 -/
+inductive Level where
+  | national | provincial | municipal | county
+
+structure Measures where
+  formulateAndImplementProjectPlan : Bool
+  provideSpecialVenueOrMuseum : Bool
+  establishStudio : Bool
+  subsidizeApprenticeTraining : Bool
+  provideGeneralOrSpecialVenue : Bool
+  facilitateTransmissionAndDisplay : Bool
+
+def requiredMeasures : Level → Measures
+  | .national | .provincial => ⟨true, true, true, true, false, false⟩
+  | .municipal | .county => ⟨true, false, false, false, true, true⟩
+
+theorem protectionByLevel (level : Level) :
+    (requiredMeasures level).formulateAndImplementProjectPlan = true ∧
+      (match level with
+      | .national | .provincial =>
+        (requiredMeasures level).provideSpecialVenueOrMuseum = true ∧
+        (requiredMeasures level).establishStudio = true ∧
+        (requiredMeasures level).subsidizeApprenticeTraining = true
+      | .municipal | .county =>
+        (requiredMeasures level).provideGeneralOrSpecialVenue = true ∧
+        (requiredMeasures level).facilitateTransmissionAndDisplay = true) := by
+  cases level <;> decide
+
+example : (requiredMeasures .provincial).establishStudio = true := by decide
+example : (requiredMeasures .municipal).establishStudio = false := by decide
+example : (requiredMeasures .county).facilitateTransmissionAndDisplay = true := by decide
+
+end LocalLaw.«湖北省».«襄阳市».«非物质文化遗产保护»
+
+/-
+《黄石市养犬管理条例》 · 2022年10月26日黄石市人大常委会通过，2022年11月25日湖北省人大常委会批准，2022年12月28日公布，2023年3月1日施行
+https://flk.npc.gov.cn/detail?id=ff808181842c261c01857a74b5d622e9
+-/
+
+/- 原文 · 第二十一条（节选）
+第二十一条　携犬出户，应当遵守下列规定：
+（一）由完全民事行为能力人牵领，为犬只佩戴犬只识别牌，束长度不超过1.5米的犬链（绳）；遇到行人、车辆，提前收紧犬链（绳），主动避让；
+-/
+
+namespace LocalLaw.«湖北省».«黄石市».«养犬管理»
+
+/- 假定属于条例适用范围的一般携犬出户。以毫米表示犬链（绳）长度，
+   输入为实际使用的犬链（绳）。本模型只检验第二十一条第一款第（一）项。 -/
+def meetsFirstItem (lengthMillimeters : Nat)
+    (handlerHasFullCivilCapacity wearingTag meetsEncounterDuties : Bool) : Bool :=
+  handlerHasFullCivilCapacity && wearingTag && decide (lengthMillimeters ≤ 1500) &&
+    meetsEncounterDuties
+
+/- meetsEncounterDuties 表示未遇行人、车辆，或已提前收紧犬链（绳）并主动避让。 -/
+theorem leashAtLimit (handlerHasFullCivilCapacity wearingTag meetsEncounterDuties : Bool) :
+    meetsFirstItem 1500 handlerHasFullCivilCapacity wearingTag meetsEncounterDuties =
+      (handlerHasFullCivilCapacity && wearingTag && meetsEncounterDuties) := by
+  simp [meetsFirstItem]
+
+example : meetsFirstItem 1501 true true true = false := by decide
+example : meetsFirstItem 1500 true true true = true := by decide
+example : meetsFirstItem 1500 true true false = false := by decide
+
+end LocalLaw.«湖北省».«黄石市».«养犬管理»
+
+/-
+《岳阳市养犬管理条例》 · 2024-09-30公布，自2024-12-01施行
+https://flk.npc.gov.cn/detail?id=ff808181927f12760192b71973602792&fileId=&type=&title=%E5%B2%B3%E9%98%B3%E5%B8%82%E5%85%BB%E7%8A%AC%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B
+-/
+
+namespace LocalLaw.«湖南省».«岳阳市».«岳阳市养犬管理条例»
+
+/- 原文 · 节选
+第九条　重点管理区内的养犬人携犬只外出时，应当遵守下列规定：
+（三）不得携犬只乘坐大型公共交通工具，乘坐出租类汽车等小型公共交通工具时，应当经驾驶人、同乘人员同意；
+-/
+
+-- 前提是该犬只及携犬活动适用本项。此处只判断本项的乘车约束。
+inductive Transit where
+  | largePublic
+  | smallPublic
+
+def meetsTransitRule (vehicle : Transit) (driverConsents allOtherPassengersConsent : Bool) :
+    Prop :=
+  match vehicle with
+  | .largePublic => False
+  | .smallPublic => driverConsents = true ∧ allOtherPassengersConsent = true
+
+theorem smallTransitRequiresConsent (driverConsents allOtherPassengersConsent : Bool) :
+    meetsTransitRule .smallPublic driverConsents allOtherPassengersConsent ↔
+      driverConsents = true ∧ allOtherPassengersConsent = true := by
+  rfl
+
+example : meetsTransitRule .smallPublic true true := ⟨rfl, rfl⟩
+example : ¬ meetsTransitRule .smallPublic true false := by
+  simp [meetsTransitRule]
+example : ¬ meetsTransitRule .largePublic true true := by
+  simp [meetsTransitRule]
+
+end LocalLaw.«湖南省».«岳阳市».«岳阳市养犬管理条例»
+
+/-
+《株洲市城市养犬管理条例》 · 2020-12-08公布，自2021-05-01施行
+https://flk.npc.gov.cn/detail2.html?ZmY4MDgwODE3NmY0ZGYzNzAxNzZmOTdhYWMzYzA0Yzg%3D
+-/
+
+namespace LocalLaw.«湖南省».«株洲市».«株洲市城市养犬管理条例»
+
+/- 原文 · 节选
+第七条 养犬人或者犬只管理人携犬出户后应当遵守下列规范：
+（一）用两米以下的犬绳牵领犬只。不得以犬只不咬人等为由放任犬只近距离接触他人。在楼道、电梯以及其他拥挤场合收紧犬绳贴身携犬或者怀抱犬只。
+-/
+
+-- 按毫米计量。仅形式化第一项的犬绳长度要求，“以下”含本数。
+def meetsLeashLength (lengthMm : Nat) : Prop := lengthMm ≤ 2000
+
+theorem leashOverLimit (lengthMm : Nat) (h : 2000 < lengthMm) :
+    ¬ meetsLeashLength lengthMm := by
+  exact Nat.not_le_of_gt h
+
+example : meetsLeashLength 1999 := by
+  unfold meetsLeashLength
+  decide
+example : meetsLeashLength 2000 := by
+  unfold meetsLeashLength
+  decide
+example : ¬ meetsLeashLength 2001 := by
+  exact leashOverLimit 2001 (by decide)
+
+end LocalLaw.«湖南省».«株洲市».«株洲市城市养犬管理条例»
+
+/-
+《衡阳市养犬管理若干规定》 · 2026-06-25公布，自2026-11-01施行
+https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019f1159b8d31b60&fileId=&type=&title=%E8%A1%A1%E9%98%B3%E5%B8%82%E5%85%BB%E7%8A%AC%E7%AE%A1%E7%90%86%E8%8B%A5%E5%B9%B2%E8%A7%84%E5%AE%9A
+-/
+
+namespace LocalLaw.«湖南省».«衡阳市».«衡阳市养犬管理若干规定»
+
+/- 原文 · 节选
+第五条　重点管理区实行养犬登记制度。重点管理区内居民养犬，每户限养一只。本规定施行前已经依法办理登记，超过限养数量的犬只，可以继续饲养。
+-/
+
+-- 在重点管理区内，仅判断拟继续饲养犬只的数量限制。
+-- isExcess 表示该犬只属于超额犬只，priorRegistration 表示施行前依法登记。
+def mayKeepUnderLimit (isExcess priorRegistration : Bool) : Prop :=
+  isExcess = false ∨ priorRegistration = true
+
+theorem excessDogRequiresPriorRegistration (priorRegistration : Bool) :
+    mayKeepUnderLimit true priorRegistration ↔ priorRegistration = true := by
+  simp [mayKeepUnderLimit]
+
+example : mayKeepUnderLimit false false := Or.inl rfl
+example : mayKeepUnderLimit true true := Or.inr rfl
+example : ¬ mayKeepUnderLimit true false := by
+  simp [mayKeepUnderLimit]
+
+end LocalLaw.«湖南省».«衡阳市».«衡阳市养犬管理若干规定»
+
+/- 《甘肃省临夏回族自治州物业管理条例》
+国家库镜像公布日 2025-04-10，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c
+利用业主共有部分产生的收入每年至少向业主公开一次。
+-/
+
+namespace LocalLaw.«甘肃省».«临夏回族自治州».«共有收入公开»
+
+/- 原文 · 第三十五条（全文）
+第三十五条　建设单位或者物业服务人利用业主的共有部分产生的收入，在扣除合理成本之后，属于业主共有。
+利用物业共用部位、共用设施设备进行经营的，应当在征得相关业主、业主大会、物业服务人的同意后，按照规定办理有关手续。业主所得收益应当主要用于补充专项维修资金，也可以按照业主大会的决定使用。
+利用业主共有部分产生的收入，应当向业主公开，且每年不得少于一次。
+任何单位和个人不得挪用、侵占利用业主共有部分产生的收入。利用业主共有部分产生的收入由建设单位或者物业服务人代管的，应当单独列账，接受业主、业主委员会的监督。由业主委员会自行管理的，应当接受业主、居（村）民委员会的监督。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«甘肃省».«临夏回族自治州».«共有收入公开»
+
+/-
+《抚顺市噪声污染防治条例》 · 2024年12月13日公布，2025年3月1日施行
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019469d156f16d6e
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«噪声污染防治»
+
+/- 原文 · 第二十二条（全条）
+第二十二条　禁止在噪声敏感建筑物集中区域从事采用机械方式切割、加工金属、石材、木材等产生噪声严重干扰他人正常生活、工作和学习的经营活动。
+-/
+
+/- 输入已经认定为条文所列机械切割、加工的经营活动。
+是否位于集中区域、噪声是否严重干扰他人，由事实认定提供。 -/
+def prohibited (inSensitiveArea seriouslyDisruptiveNoise : Bool) : Bool :=
+  inSensitiveArea && seriouslyDisruptiveNoise
+
+theorem prohibition_iff (inSensitiveArea seriouslyDisruptiveNoise : Bool) :
+    prohibited inSensitiveArea seriouslyDisruptiveNoise = true ↔
+      inSensitiveArea = true ∧ seriouslyDisruptiveNoise = true := by
+  cases inSensitiveArea <;> simp [prohibited]
+
+example : prohibited true true = true := by decide
+example : prohibited false true = false := by decide
+example : prohibited true false = false := by decide
+
+end LocalLaw.«辽宁省».«抚顺市».«噪声污染防治»
+
+/- 《朝阳市气象灾害防御条例》
+国家库镜像公布日 2025-12-09，施行日 2026-02-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697249019ba0b3d2875491
+市、县（市）区人民政府、有关部门每年至少组织一次有针对性的气象灾害隐患专项排查。
+-/
+
+namespace LocalLaw.«辽宁省».«朝阳市».«气象灾害专项排查»
+
+/- 原文 · 第十四条（全文）
+第十四条　本市建立气象灾害隐患定期排查制度。
+市、县（市）区人民政府、有关部门应当结合本行政区域的气象灾害种类和特点，每年至少组织开展一次有针对性的气象灾害隐患专项排查，并采取科学有效措施进行隐患治理，避免和减轻气象灾害的影响。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«辽宁省».«朝阳市».«气象灾害专项排查»
+
+/- 《辽阳市学前教育条例》
+国家库镜像公布日 2019-05-15，施行日 2019-05-15
+https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016dd935ea377eb5
+幼儿园教职工每年至少进行一次健康检查。
+-/
+
+namespace LocalLaw.«辽宁省».«辽阳市».«教职工年度健康检查»
+
+/- 原文 · 第十七条（全文）
+第十七条　幼儿园应当按照幼儿园教职工配备标准配备保育教育人员。
+幼儿园教职工应当具备国家和省、市规定的任职条件或者取得相应的职业资格。
+幼儿园教职工应当经具备资质的医疗卫生机构健康检查，取得健康合格证后，方可上岗。
+幼儿园教职工每年应当至少进行一次健康检查。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«辽宁省».«辽阳市».«教职工年度健康检查»
+
+/- 《铁岭市物业管理条例》
+国家库镜像公布日 2024-06-12，施行日 2024-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819150415e0191a7598d390c35
+业主委员会每年至少召开一次会议，不涉及提议触发的另行开会要求。
+-/
+
+namespace LocalLaw.«辽宁省».«铁岭市».«业主委员会会议»
+
+/- 原文 · 第三十八条（全文）
+第三十八条　业主委员会会议由主任召集和主持，主任因故不能履行职责，可以委托副主任召集。
+三分之一以上业主委员会委员提议或者业主委员会主任认为有必要的，应当召开业主委员会会议。业主委员会会议每年至少召开一次。
+召开业主委员会会议，应当有过半数委员出席。业主委员会作出决定应当经全体委员半数以上同意。
+业主委员会的决定应当自决定作出之日起三日内，在物业管理区域内显著位置进行不少于七日的公告。
+业主委员会委员不能委托代理人参加会议。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«辽宁省».«铁岭市».«业主委员会会议»
+
+/-
+《锦州市电动自行车管理条例》 · 2024年第二次修正，2024年10月29日公布，2025年2月1日施行
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193523d104d7306
+-/
+
+namespace LocalLaw.«辽宁省».«锦州市».«电动自行车管理»
+
+/- 原文 · 第十八条（全条）
+第十八条　违反本条例第十二条第二项规定，在道路上行驶的电动自行车的驾驶人、乘车人不规范佩戴安全头盔的，由公安机关交通管理部门责令改正，给予教育；拒不改正的，处二十元罚款。
+违反第十二条第九项规定，在道路上驾驶电动自行车以手持方式使用电话的，由公安机关交通管理部门处三十元罚款。
+-/
+
+/- 对象为电动自行车驾驶人或乘车人。这里只判断第一款的处理分支。 -/
+inductive HelmetOutcome where
+  | noHelmetMeasure
+  | correctionAndEducation
+  | fine (yuan : Nat)
+  deriving DecidableEq
+
+def helmetOutcome (onRoad properlyWorn refusedCorrection : Bool) : HelmetOutcome :=
+  if onRoad && !properlyWorn then
+    if refusedCorrection then .fine 20 else .correctionAndEducation
+  else
+    .noHelmetMeasure
+
+theorem fine_twenty_iff (onRoad properlyWorn refusedCorrection : Bool) :
+    helmetOutcome onRoad properlyWorn refusedCorrection = .fine 20 ↔
+      onRoad = true ∧ properlyWorn = false ∧ refusedCorrection = true := by
+  cases onRoad <;> cases properlyWorn <;> cases refusedCorrection <;> decide
+
+example : helmetOutcome true false false = .correctionAndEducation := by decide
+example : helmetOutcome true false true = .fine 20 := by decide
+example : helmetOutcome true true false = .noHelmetMeasure := by decide
+example : helmetOutcome false false true = .noHelmetMeasure := by decide
+
+end LocalLaw.«辽宁省».«锦州市».«电动自行车管理»
+
+/-
+《鞍山市城市供热条例》 · 2024年5月20日公布，2024年7月1日施行
+https://flk.npc.gov.cn/detail?id=ff8081818fe2c50201900a50b5f40f43
+-/
+
+namespace LocalLaw.«辽宁省».«鞍山市».«城市供热»
+
+/- 原文 · 第十二条（全条）
+第十二条　在供热期内，除不可抗力和用户的原因外，供热单位应当保证住宅用户的卧室、起居室（厅）昼夜温度不低于十八摄氏度，其他部位的温度应当符合设计规范标准要求。
+非住宅供用热双方对供热运行期限、温度标准另有约定的，从其约定，但约定应当符合国家标准和规范。
+-/
+
+/- 只考察住宅的卧室和起居室。室温以十分之一摄氏度为单位。
+单次读数达到最低温度并不能证明昼夜达标。 -/
+def belowMinimum (heatingSeason forceMajeure userCause : Bool) (temperature : Int) : Prop :=
+  heatingSeason = true ∧ forceMajeure = false ∧ userCause = false ∧ ¬ (180 ≤ temperature)
+
+theorem below_minimum_iff (heatingSeason forceMajeure userCause : Bool) (temperature : Int) :
+    belowMinimum heatingSeason forceMajeure userCause temperature ↔
+      heatingSeason = true ∧ forceMajeure = false ∧ userCause = false ∧ temperature < 180 := by
+  simp [belowMinimum]
+
+example : belowMinimum true false false 179 := by simp [belowMinimum]
+example : ¬ belowMinimum true false false 180 := by simp [belowMinimum]
+example : ¬ belowMinimum true true false 179 := by simp [belowMinimum]
+example : ¬ belowMinimum true false true 179 := by simp [belowMinimum]
+example : ¬ belowMinimum false false false 179 := by simp [belowMinimum]
+
+end LocalLaw.«辽宁省».«鞍山市».«城市供热»
+
+/- 《海东市爱国卫生工作条例》
+国家库镜像公布日 2023-10-30，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018bae52c9c438ed
+本条所列组织每月至少开展一次周末卫生活动。
+-/
+
+namespace LocalLaw.«青海省».«海东市».«周末卫生活动»
+
+/- 原文 · 第十五条（全文）
+第十五条　本市行政区域内的机关、团体、驻军部队、学校、企事业单位和其他组织每月至少开展一次周末卫生活动。
+-/
+
+/-- 以一个自然月为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«青海省».«海东市».«周末卫生活动»
+
+/- 《七台河市文明行为促进条例》
+国家库镜像公布日 2020-12-29，施行日 2021-03-05
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370177052f97731f4f
+全市各类学校每年至少开展一次条文所列主题教育活动。
+-/
+
+namespace LocalLaw.«黑龙江省».«七台河市».«学校主题教育»
+
+/- 原文 · 第十条（全文）
+第十条　全市各类学校每年至少开展一次"抗联精神、矿工精神、冠军精神"主题教育活动。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«黑龙江省».«七台河市».«学校主题教育»
+
+/- 《佳木斯市城市机动车停车条例》
+国家库镜像公布日 2024-11-06，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193667583f11b73
+公安机关交通管理部门和城市管理综合执法部门每年至少开展一次道路停车泊位评估。
+-/
+
+namespace LocalLaw.«黑龙江省».«佳木斯市».«道路停车泊位评估»
+
+/- 原文 · 第十九条（全文）
+第十九条　道路停车泊位位置和数量的设置规划应当由公安机关交通管理部门和城市管理综合执法部门依照各自管理权限，根据城市道路状况、区域停车需求、车辆通行条件和道路承载能力进行编制，依法履行相关法定程序后公布实施。
+公安机关交通管理部门和城市管理综合执法部门应当对道路停车泊位每年开展至少一次的评估工作，根据道路交通条件和道路停车需求变化等情况及时对道路停车泊位进行调整，并向社会公示。
+有下列情形之一的，应当撤除或者调整道路停车泊位：
+（一）道路交通状况发生变化，已影响车辆、行人正常通行的；
+（二）道路周边的公共停车场已能满足机动车停车需要的；
+（三）道路状态发生变化不适合停放车辆的；
+（四）应当撤除或者调整道路停车泊位的其他情形。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«黑龙江省».«佳木斯市».«道路停车泊位评估»
+
+/- 《绥化市机动车停车管理条例》
+国家库镜像公布日 2023-11-15，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818bd2739d018bf0b058ac73a3
+依法取得居民住宅小区规划外停车位经营管理资格的人每年至少向业主大会、业主委员会报告一次。
+-/
+
+namespace LocalLaw.«黑龙江省».«绥化市».«停车经营报告»
+
+/- 原文 · 第十六条（全文）
+第十六条　居民住宅小区内，在不影响消防安全、道路通行的前提下，依照《中华人民共和国民法典》第二百七十八条规定，经业主大会同意后，可以在业主共有的道路或者其他场地上施划停车位，供业主有偿或者无偿使用。收取费用的，计费方式、收费标准、收益分配和管理等事项由业主大会决定。利用业主共有部分产生的停车服务收入，在扣除合理成本后，属于业主共有。
+依法取得居民住宅小区规划外停车位经营管理资格的人应当以合理的方式向业主公开停车位经营、收益以及收益分配等情况，且每年不少于一次向业主大会、业主委员会报告，并及时答复业主提出的询问。
+-/
+
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+
+end LocalLaw.«黑龙江省».«绥化市».«停车经营报告»
+
 /-!
 《丽江市旅游条例》 · 2021年12月28日通过，2022年1月17日云南省人大常委会批准，2022年1月25日公布
 https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea530a5577ea3
