@@ -1,10 +1,40 @@
 # 海东市地方性法规
 
-[返回青海省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回青海省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 14 件合计 **650 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **14 件**。其中 14 件合计 **650 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [海东市爱国卫生工作条例](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018bae52c9c438ed)
+
+国家库镜像公布日 2023-10-30，施行日 2024-01-01。
+
+> 第十五条　本市行政区域内的机关、团体、驻军部队、学校、企事业单位和其他组织每月至少开展一次周末卫生活动。
+
+[第 15 条 · 周末卫生活动 · 查看 Lean 形式化](海东市爱国卫生工作条例.lean#L12)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 以一个自然月为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+```
+
+</details>
 
 ### [海东市乡村旅游条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019f07312d950458)
 
@@ -14,23 +44,40 @@
 
 [第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260701 day
+
+theorem boundary : ¬ started 20260630 ∧ started 20260701 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [海东市乡村旅游条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019f07312d950458) | 37 | [37](施行日期.lean#L1) |
-| [海东市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2d2f96c63583) | 60 | — |
-| [海东市全民义务植树条例](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f31a49bc615db) | 25 | — |
-| [海东市地质灾害预防和治理条例](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198efb686555ab4) | 30 | — |
-| [海东市城市地下综合管廊管理条例](https://flk.npc.gov.cn/detail?id=ff808181864a5e4501864d83b4040738) | 41 | — |
-| [海东市城市管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2681d76309aa) | 79 | — |
-| [海东市基层社会治理促进条例](https://flk.npc.gov.cn/detail?id=ff80818185c9665f0185cd726e881d36) | 52 | — |
-| [海东市平安建设条例](https://flk.npc.gov.cn/detail?id=ff808181922891870192702454e37586) | 51 | — |
-| [海东市河湟文化保护条例](https://flk.npc.gov.cn/detail?id=ff8081817b5e8676017b625be65d084d) | 58 | — |
-| [海东市爱国卫生工作条例](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018bae52c9c438ed) | 38 | — |
-| [海东市移风易俗促进条例](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173bc5f79d624c1) | 40 | — |
-| [海东市绿色宜居城市建设促进条例](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f31aa6dec1609) | 51 | — |
-| [海东市美丽乡村建设条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176881f017905f9) | 57 | — |
-| [海东市高原特色农作物种质资源保护条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f0199f11bac6c2383) | 31 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [海东市爱国卫生工作条例](原文/海东市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018bae52c9c438ed) | 38 | [15](海东市爱国卫生工作条例.lean#L12) |
+| [海东市乡村旅游条例](原文/海东市乡村旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019f07312d950458) | 37 | [37](施行日期.lean#L1) |
+| [海东市人民代表大会及其常务委员会立法条例](原文/海东市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2d2f96c63583) | 60 | — |
+| [海东市全民义务植树条例](原文/海东市全民义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f31a49bc615db) | 25 | — |
+| [海东市地质灾害预防和治理条例](原文/海东市地质灾害预防和治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198efb686555ab4) | 30 | — |
+| [海东市城市地下综合管廊管理条例](原文/海东市城市地下综合管廊管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5e4501864d83b4040738) | 41 | — |
+| [海东市城市管理条例](原文/海东市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2681d76309aa) | 79 | — |
+| [海东市基层社会治理促进条例](原文/海东市基层社会治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c9665f0185cd726e881d36) | 52 | — |
+| [海东市平安建设条例](原文/海东市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922891870192702454e37586) | 51 | — |
+| [海东市河湟文化保护条例](原文/海东市河湟文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b5e8676017b625be65d084d) | 58 | — |
+| [海东市移风易俗促进条例](原文/海东市移风易俗促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173bc5f79d624c1) | 40 | — |
+| [海东市绿色宜居城市建设促进条例](原文/海东市绿色宜居城市建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f31aa6dec1609) | 51 | — |
+| [海东市美丽乡村建设条例](原文/海东市美丽乡村建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176881f017905f9) | 57 | — |
+| [海东市高原特色农作物种质资源保护条例](原文/海东市高原特色农作物种质资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f0199f11bac6c2383) | 31 | — |

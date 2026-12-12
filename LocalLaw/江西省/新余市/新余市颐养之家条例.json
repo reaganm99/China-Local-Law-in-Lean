@@ -1,0 +1,17 @@
+{
+  "title": "新余市颐养之家条例",
+  "authority": "新余市人民代表大会常务委员会",
+  "version": "2021年5月7日通过，2021年6月2日江西省人大常委会批准，2021年6月15日公布，2021年7月1日施行",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f52be348c3fa7",
+  "total": 30,
+  "articles": [
+    {
+      "number": 12,
+      "part": "第二句（节录）",
+      "rule": "未配置电梯的颐养之家设施所在楼层不得高于二层。",
+      "claim": "未配置电梯时，设施设在二层符合本句的楼层要求，自三层起不符合。",
+      "theorem": "LocalLaw.江西省.新余市.颐养之家.without_elevator_meets_floor_requirement",
+      "text": "第十二条（节录）\n没有配置电梯的，所在楼层不能高于二层。"
+    }
+  ]
+}

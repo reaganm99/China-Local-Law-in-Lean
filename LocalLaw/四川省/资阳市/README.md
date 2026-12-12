@@ -1,10 +1,42 @@
 # 资阳市地方性法规
 
-[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **505 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **12 件**。其中 12 件合计 **505 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [资阳市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760196616e57b444f6)
+
+按索引 2025-04-08 公布版本，2025-04-08 施行。
+
+> 第六十条　列入常务委员会会议议程的地方性法规案，应当在常务委员会会议后将地方性法规草案及起草、修改说明等向社会公布，征求意见。但是经主任会议决定不公布的除外。
+> 向社会公布征求意见的时间一般不少于三十日。征求意见的情况应当向社会通报。
+
+[第 60 条 · 公开征求意见的一般期限和不公布例外 · 查看 Lean 形式化](资阳市人民代表大会及其常务委员会立法条例.lean#L13)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 仅当已满足适用前提、没有主任会议不公布的决定、适用通常期限时，
+返回距一般三十日标准尚差的天数。none 表示本计算不适用。 -/
+def remaining (inScope nonPublic ordinary : Bool) (days : Nat) : Option Nat :=
+  if inScope && !nonPublic && ordinary then some (30 - days) else none
+
+/-- 达到一般日数标准，不能单独据此推出整个程序合法。 -/
+theorem threshold (scope exempt normal : Bool) (days : Nat) :
+    remaining scope exempt normal days = some 0 ↔
+      scope = true ∧ exempt = false ∧ normal = true ∧ 30 ≤ days := by
+  cases scope <;> cases exempt <;> cases normal <;> simp [remaining] <;> omega
+
+example : remaining true false true 29 = some 1 := by decide
+example : remaining true false true 30 = some 0 := by decide
+example : remaining true true true 30 = none := by decide
+example : remaining true false false 29 = none := by decide
+```
+
+</details>
 
 ### [资阳市村级河湖长制条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ed9e426d651d3)
 
@@ -14,21 +46,38 @@
 
 [第 23 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260901 day
+
+theorem boundary : ¬ started 20260831 ∧ started 20260901 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [资阳市村级河湖长制条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ed9e426d651d3) | 23 | [23](施行日期.lean#L1) |
-| [资阳市中心城区山体保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0478d896e075c) | 29 | — |
-| [资阳市中心城区市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0478d4b1a3875) | 43 | — |
-| [资阳市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760196616e57b444f6) | 81 | — |
-| [资阳市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2691c57c3174) | 58 | — |
-| [资阳市农贸市场管理条例](https://flk.npc.gov.cn/detail?id=ff80818191d616940191df012c261d0f) | 30 | — |
-| [资阳市城区建筑垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0478d269c7958) | 36 | — |
-| [资阳市城区机动车停车条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175643fae9a33d2) | 31 | — |
-| [资阳市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0478cf3c5794a) | 57 | — |
-| [资阳市安岳石刻保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167ee8ca2ef4b6d) | 33 | — |
-| [资阳市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0478d6ce77976) | 34 | — |
-| [资阳市物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181844230ec01855cc8662a66fd) | 50 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [资阳市人民代表大会及其常务委员会立法条例](原文/资阳市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196616e57b444f6) | 81 | [60](资阳市人民代表大会及其常务委员会立法条例.lean#L13) |
+| [资阳市村级河湖长制条例](原文/资阳市村级河湖长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ed9e426d651d3) | 23 | [23](施行日期.lean#L1) |
+| [资阳市中心城区山体保护条例](原文/资阳市中心城区山体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0478d896e075c) | 29 | — |
+| [资阳市中心城区市容和环境卫生管理条例](原文/资阳市中心城区市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0478d4b1a3875) | 43 | — |
+| [资阳市优化营商环境条例](原文/资阳市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2691c57c3174) | 58 | — |
+| [资阳市农贸市场管理条例](原文/资阳市农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d616940191df012c261d0f) | 30 | — |
+| [资阳市城区建筑垃圾管理条例](原文/资阳市城区建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0478d269c7958) | 36 | — |
+| [资阳市城区机动车停车条例](原文/资阳市城区机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175643fae9a33d2) | 31 | — |
+| [资阳市大气污染防治条例](原文/资阳市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0478cf3c5794a) | 57 | — |
+| [资阳市安岳石刻保护条例](原文/资阳市安岳石刻保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167ee8ca2ef4b6d) | 33 | — |
+| [资阳市文明行为促进条例](原文/资阳市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0478d6ce77976) | 34 | — |
+| [资阳市物业管理条例](原文/资阳市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01855cc8662a66fd) | 50 | — |

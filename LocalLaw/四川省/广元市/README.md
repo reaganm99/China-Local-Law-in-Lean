@@ -1,10 +1,38 @@
 # 广元市地方性法规
 
-[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **471 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **11 件**。其中 11 件合计 **471 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [广元市剑门蜀道保护条例](https://flk.npc.gov.cn/detail?id=ff8081817d5567ce017d7555c2661cd3)
+
+国家库索引 2021-10-08 公布，2022-01-01 施行。
+
+> 第十八条　对剑门蜀道遗存的修复修缮应遵循不改变原状、最小干预的原则，禁止任何组织和个人擅自对剑门蜀道遗存进行修复或修缮。
+
+[第 18 条 · 全条 · 查看 Lean 形式化](广元市剑门蜀道保护条例.lean#L12)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用于剑门蜀道遗存的修复或修缮。由事实认定是否擅自进行及是否遵循两项原则。 -/
+def meetsArticle18 (unauthorized preservesOriginal minimalIntervention : Bool) : Bool :=
+  !unauthorized && preservesOriginal && minimalIntervention
+
+theorem unauthorized_fails (preservesOriginal minimalIntervention : Bool) :
+    meetsArticle18 true preservesOriginal minimalIntervention = false := by
+  simp [meetsArticle18]
+
+example : meetsArticle18 true true true = false := by decide
+example : meetsArticle18 false true false = false := by decide
+example : meetsArticle18 false false true = false := by decide
+example : meetsArticle18 false true true = true := by decide
+```
+
+</details>
 
 ### [广元市皇泽寺和千佛崖摩崖造像保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b2b7a338534f2)
 
@@ -14,20 +42,37 @@
 
 [第 32 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260101 day
+
+theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [广元市皇泽寺和千佛崖摩崖造像保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b2b7a338534f2) | 32 | [32](施行日期.lean#L1) |
-| [广元市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965cf261bb7f52) | 61 | — |
-| [广元市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c0010d457cc4) | 50 | — |
-| [广元市剑门蜀道保护条例](https://flk.npc.gov.cn/detail?id=ff8081817d5567ce017d7555c2661cd3) | 36 | — |
-| [广元市城市园林绿化条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b320e5de1974) | 40 | — |
-| [广元市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e6675b93f94) | 57 | — |
-| [广元市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0427205ce606f) | 32 | — |
-| [广元市海绵城市建设管理条例](https://flk.npc.gov.cn/detail?id=ff8081818ba41cb4018ba77c766f0b1f) | 34 | — |
-| [广元市白龙湖亭子湖保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0427203e753e3) | 43 | — |
-| [广元市红色革命遗址遗迹保护条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301769287848f211e) | 41 | — |
-| [广元市饮用水水源地保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a13e6aa760650e) | 45 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [广元市剑门蜀道保护条例](原文/广元市剑门蜀道保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d5567ce017d7555c2661cd3) | 36 | [18](广元市剑门蜀道保护条例.lean#L12) |
+| [广元市皇泽寺和千佛崖摩崖造像保护条例](原文/广元市皇泽寺和千佛崖摩崖造像保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b2b7a338534f2) | 32 | [32](施行日期.lean#L1) |
+| [广元市人民代表大会及其常务委员会立法条例](原文/广元市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965cf261bb7f52) | 61 | — |
+| [广元市优化营商环境条例](原文/广元市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c0010d457cc4) | 50 | — |
+| [广元市城市园林绿化条例](原文/广元市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b320e5de1974) | 40 | — |
+| [广元市城市市容和环境卫生管理条例](原文/广元市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e6675b93f94) | 57 | — |
+| [广元市文明行为促进条例](原文/广元市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0427205ce606f) | 32 | — |
+| [广元市海绵城市建设管理条例](原文/广元市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba41cb4018ba77c766f0b1f) | 34 | — |
+| [广元市白龙湖亭子湖保护条例](原文/广元市白龙湖亭子湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0427203e753e3) | 43 | — |
+| [广元市红色革命遗址遗迹保护条例](原文/广元市红色革命遗址遗迹保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301769287848f211e) | 41 | — |
+| [广元市饮用水水源地保护条例](原文/广元市饮用水水源地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a13e6aa760650e) | 45 | — |

@@ -1,10 +1,52 @@
 # 九江市地方性法规
 
-[返回江西省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回江西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **13 件**。其中 13 件合计 **498 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **13 件**。其中 13 件合计 **498 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [九江市历史建筑保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d4df830de5dc3)
+
+2019年5月28日通过，2019年7月26日江西省人大常委会批准，2019年8月15日公布。
+
+> 第十三条  市、县（市）人民政府应当及时向社会公布历史建筑名录，并自公布之日起三十个工作日内，在历史建筑显著位置设置保护标志，建立档案。
+
+[第 13 条 · 全文 · 查看 Lean 形式化](九江市历史建筑保护条例.lean#L16)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+def meetsPublicationAndProtectionRequirements (publishedPromptly markerVisible : Bool)
+    (markerWorkdays archiveWorkdays : Nat) : Prop :=
+  publishedPromptly = true ∧ markerVisible = true ∧ markerWorkdays ≤ 30 ∧ archiveWorkdays ≤ 30
+
+theorem marker_after_thirty_workdays_precludes_compliance (publishedPromptly markerVisible : Bool)
+    (markerWorkdays archiveWorkdays : Nat) (late : 30 < markerWorkdays) :
+    ¬ meetsPublicationAndProtectionRequirements publishedPromptly markerVisible markerWorkdays
+      archiveWorkdays := by
+  intro meets
+  exact Nat.not_lt_of_ge meets.2.2.1 late
+
+example : meetsPublicationAndProtectionRequirements true true 30 30 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+
+example : ¬ meetsPublicationAndProtectionRequirements true true 31 30 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+
+example : ¬ meetsPublicationAndProtectionRequirements true true 30 31 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+
+example : ¬ meetsPublicationAndProtectionRequirements true false 30 30 := by
+  unfold meetsPublicationAndProtectionRequirements
+  decide
+```
+
+</details>
 
 ### [九江市固体废物污染环境防治条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b588bf2e31309)
 
@@ -14,22 +56,39 @@
 
 [第 25 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260501 day
+
+theorem boundary : ¬ started 20260430 ∧ started 20260501 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [九江市固体废物污染环境防治条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b588bf2e31309) | 25 | [25](施行日期.lean#L1) |
-| [九江市历史建筑保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d4df830de5dc3) | 30 | — |
-| [九江市城区烟花爆竹燃放管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168a7ac538a0906) | 18 | — |
-| [九江市城市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310194a06e1af93bae) | 21 | — |
-| [九江市城市居住区配套设施管理条例](https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d207b1ff12118) | 33 | — |
-| [九江市城市市容管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162f573eb313bd5) | 66 | — |
-| [九江市城市湖泊保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba688825240168a79f375608b4) | 31 | — |
-| [九江市城市绿化管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310194a19f956844bf) | 28 | — |
-| [九江市城市道路通行管理条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc1cee1a008ae) | 53 | — |
-| [九江市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740b10591b5694) | 51 | — |
-| [九江市水利工程管理条例](https://flk.npc.gov.cn/detail?id=ff80818190734f1d01909b7113bd3db3) | 30 | — |
-| [九江市物业管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a903d265f94) | 53 | — |
-| [九江市立法条例](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101630b90d1bd28cc) | 59 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [九江市历史建筑保护条例](原文/九江市历史建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d4df830de5dc3) | 30 | [13](九江市历史建筑保护条例.lean#L16) |
+| [九江市固体废物污染环境防治条例](原文/九江市固体废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b588bf2e31309) | 25 | [25](施行日期.lean#L1) |
+| [九江市城区烟花爆竹燃放管理条例](原文/九江市城区烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168a7ac538a0906) | 18 | — |
+| [九江市城市养犬管理条例](原文/九江市城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194a06e1af93bae) | 21 | — |
+| [九江市城市居住区配套设施管理条例](原文/九江市城市居住区配套设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d207b1ff12118) | 33 | — |
+| [九江市城市市容管理条例](原文/九江市城市市容管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162f573eb313bd5) | 66 | — |
+| [九江市城市湖泊保护条例](原文/九江市城市湖泊保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba688825240168a79f375608b4) | 31 | — |
+| [九江市城市绿化管理条例](原文/九江市城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194a19f956844bf) | 28 | — |
+| [九江市城市道路通行管理条例](原文/九江市城市道路通行管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc1cee1a008ae) | 53 | — |
+| [九江市文明行为促进条例](原文/九江市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740b10591b5694) | 51 | — |
+| [九江市水利工程管理条例](原文/九江市水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d01909b7113bd3db3) | 30 | — |
+| [九江市物业管理条例](原文/九江市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a903d265f94) | 53 | — |
+| [九江市立法条例](原文/九江市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101630b90d1bd28cc) | 59 | — |

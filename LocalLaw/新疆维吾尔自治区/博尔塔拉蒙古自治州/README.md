@@ -1,10 +1,42 @@
 # 博尔塔拉蒙古自治州地方性法规
 
-[返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **437 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **12 件**。其中 12 件合计 **437 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181968021090196ce7c2f191952)
+
+按索引 2025-04-17 公布版本，2025-05-01 施行。
+
+> 第三十七条　列入常务委员会会议议程的法规案，应当在常务委员会会议后将法规草案及其说明等向社会公布，征求意见，但是经主任会议决定不公布的除外。向社会公布征求意见的时间一般不少于三十日。征求意见的情况应当向社会通报。
+> 常务委员会工作机构应当收集整理分组审议的意见和各方面提出的意见以及其他有关资料，送法制委员会和有关的专门委员会，并根据需要，印发常务委员会会议。
+
+[第 37 条 · 公开征求意见的一般期限和不公布例外 · 查看 Lean 形式化](博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例.lean#L13)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 仅当已满足适用前提、没有主任会议不公布的决定、适用通常期限时，
+返回距一般三十日标准尚差的天数。none 表示本计算不适用。 -/
+def remaining (inScope nonPublic ordinary : Bool) (days : Nat) : Option Nat :=
+  if inScope && !nonPublic && ordinary then some (30 - days) else none
+
+/-- 达到一般日数标准，不能单独据此推出整个程序合法。 -/
+theorem threshold (scope exempt normal : Bool) (days : Nat) :
+    remaining scope exempt normal days = some 0 ↔
+      scope = true ∧ exempt = false ∧ normal = true ∧ 30 ≤ days := by
+  cases scope <;> cases exempt <;> cases normal <;> simp [remaining] <;> omega
+
+example : remaining true false true 29 = some 1 := by decide
+example : remaining true false true 30 = some 0 := by decide
+example : remaining true true true 30 = none := by decide
+example : remaining true false false 29 = none := by decide
+```
+
+</details>
 
 ### [博尔塔拉蒙古自治州达勒特古城遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f)
 
@@ -14,21 +46,38 @@
 
 [第 31 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261101 day
+
+theorem boundary : ¬ started 20261031 ∧ started 20261101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [博尔塔拉蒙古自治州达勒特古城遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f) | 31 | [31](施行日期.lean#L1) |
-| [博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181968021090196ce7c2f191952) | 56 | — |
-| [博尔塔拉蒙古自治州人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f3aa973782e91) | 50 | — |
-| [博尔塔拉蒙古自治州农田防护林保护条例](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611591b824f47) | 28 | — |
-| [博尔塔拉蒙古自治州冷水鱼产业促进条例](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bae07a0d1156) | 18 | — |
-| [博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017699a5cd431f5a) | 41 | — |
-| [博尔塔拉蒙古自治州康养旅游促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019541949b2c7480) | 28 | — |
-| [博尔塔拉蒙古自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd405e5060806) | 40 | — |
-| [博尔塔拉蒙古自治州精河枸杞产业促进条例](https://flk.npc.gov.cn/detail?id=ff80818186024df301861150f7de6af6) | 46 | — |
-| [博尔塔拉蒙古自治州语言文字工作管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ea482865b6d39) | 28 | — |
-| [博尔塔拉蒙古自治州赛里木湖保护条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc6d79fe212d) | 41 | — |
-| [博尔塔拉蒙古自治州阿拉山口综合保税区管理条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe8da06244) | 30 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例](原文/博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196ce7c2f191952) | 56 | [37](博尔塔拉蒙古自治州人民代表大会及其常务委员会立法条例.lean#L13) |
+| [博尔塔拉蒙古自治州达勒特古城遗址保护条例](原文/博尔塔拉蒙古自治州达勒特古城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9d3edf4308f) | 31 | [31](施行日期.lean#L1) |
+| [博尔塔拉蒙古自治州人民代表大会常务委员会议事规则](原文/博尔塔拉蒙古自治州人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f3aa973782e91) | 50 | — |
+| [博尔塔拉蒙古自治州农田防护林保护条例](原文/博尔塔拉蒙古自治州农田防护林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024e96018611591b824f47) | 28 | — |
+| [博尔塔拉蒙古自治州冷水鱼产业促进条例](原文/博尔塔拉蒙古自治州冷水鱼产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bae07a0d1156) | 18 | — |
+| [博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例](原文/博尔塔拉蒙古自治州博尔塔拉河流域生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017699a5cd431f5a) | 41 | — |
+| [博尔塔拉蒙古自治州康养旅游促进条例](原文/博尔塔拉蒙古自治州康养旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019541949b2c7480) | 28 | — |
+| [博尔塔拉蒙古自治州文明行为促进条例](原文/博尔塔拉蒙古自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd405e5060806) | 40 | — |
+| [博尔塔拉蒙古自治州精河枸杞产业促进条例](原文/博尔塔拉蒙古自治州精河枸杞产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024df301861150f7de6af6) | 46 | — |
+| [博尔塔拉蒙古自治州语言文字工作管理条例](原文/博尔塔拉蒙古自治州语言文字工作管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ea482865b6d39) | 28 | — |
+| [博尔塔拉蒙古自治州赛里木湖保护条例](原文/博尔塔拉蒙古自治州赛里木湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc6d79fe212d) | 41 | — |
+| [博尔塔拉蒙古自治州阿拉山口综合保税区管理条例](原文/博尔塔拉蒙古自治州阿拉山口综合保税区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe8da06244) | 30 | — |

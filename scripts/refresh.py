@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 from index import ROOT, ORDER, cn
+from texts import filename, verify as verify_texts
 os.chdir(ROOT)
 def require(test, msg):
     if not test: raise ValueError(msg)
@@ -55,6 +56,7 @@ def load():
 def process():
     regions,inv,ids=load()
     out,imports,names={},set(),set()
+    excerpts={}
     dates=set()
     for city,uid,iso,article in readcsv('commencement'):
         law=inv[ids[uid]]
@@ -65,6 +67,7 @@ def process():
         dates.add(city)
         path=Path('LocalLaw',regions[city],city,'施行日期.lean')
         out[path]=date_model(city,title,uid,day,article)
+        excerpts[(path,1)]=out[path].split('-/',1)[1].split('namespace ',1)[1].split('\n',1)[1].split('\nend ')[0].strip()
         imports.add(module(path))
         names.add(lean_name(['LocalLaw',city,'Commencement','boundary']))
         law['model'][law['n']]=(path,article,'施行日',1)
@@ -90,6 +93,10 @@ def process():
             require(re.search(r"(?m)^theorem\s+"+re.escape(name.split('.')[-1])+r"\b",code),name)
             names.add(name)
             line=next(i for i,t in enumerate(code.splitlines(),1) if text.splitlines()[0].strip() in t)
+            excerpt=code.splitlines()[line-1:]
+            excerpt='\n'.join(excerpt).split('-/',1)[1].split('/- 原文',1)[0].split('\nend ')[0].strip()
+            require('theorem '+name.split('.')[-1] in excerpt,(file,k,'原文下缺少对应定理'))
+            excerpts[(path,line)]=excerpt
             law['model'][k]=(path,text,article['part'],line)
     require(set(Path('LocalLaw').rglob('*.lean'))-set(out)=={p.with_suffix('.lean') for p in Path('LocalLaw').rglob('*.json')}|{Path('LocalLaw/Calendar.lean')},'发现孤立 Lean 文件')
     for f in Path('LocalLaw').rglob('*.lean'):
@@ -118,9 +125,9 @@ def process():
             folder='本级' if prov==city else city
             sub.append(f'| [{prov+"本级" if prov==city else city}]({folder}/) | '+cols([city]))
             a,b,c,d,e,f=stats([city])
-            body=[f'# {city}地方性法规',f'[返回{prov}](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)',
+            body=[f'# {city}地方性法规',f'[返回{prov}](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)',
                   f'候选 **{a} 件**。其中 {b} 件合计 **{c:,} 条**，{a-b} 件条数待核。已开始 {d} 件，含 {e} 条规则和 {f} 条施行日。','## 原文与 Lean 形式化']
-            listing=['| 法规及法源 | 可计条数 | 已形式化条号 |\n|---|---:|---|']
+            listing=['| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |\n|---|---|---:|---|']
             laws=sorted(grouped[city],key=lambda item:(not bool(item[1]['model']),'ver' not in item[1],item[0]))
             for title,law in laws:
                 src=law['source']
@@ -130,11 +137,13 @@ def process():
                     body.append(law.get('ver','索引公布日 '+law['pub'])+'。')
                 for k,(path,text,part,line) in sorted(law['model'].items()):
                     link=f'{path.name}#L{line}'
-                    body.extend(['\n'.join('> '+t for t in text.splitlines()),f'[第 {k} 条 · {part} · 查看 Lean 形式化]({link})'])
+                    body.extend(['\n'.join(('> '+t).rstrip() for t in text.splitlines()),f'[第 {k} 条 · {part} · 查看 Lean 形式化]({link})'])
+                    body.append('<details>\n<summary>展开本条 Lean 代码</summary>\n\n'+'```lean\n'+excerpts[(path,line)]+'\n```\n\n</details>')
                     links.append(f'[{k}]({link})')
                 count=law['n'] or '待核'
-                listing.append(f'| [{title}]({src}) | {count} | {" · ".join(links) or "—"} |')
-            body.extend(['## 法规目录','此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。','\n'.join(listing)])
+                local_link='原文/'+filename(title).replace(' ', '%20').replace('(', '%28').replace(')', '%29')
+                listing.append(f'| [{title}]({local_link}) | [法源]({src}) | {count} | {" · ".join(links) or "—"} |')
+            body.extend(['## 法规目录','点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。','\n'.join(listing)])
             out[Path('LocalLaw',prov,folder,'README.md')]='\n\n'.join(body)+'\n'
         sub.append('| **合计** | '+cols(cities))
         out[Path('LocalLaw',prov,'README.md')]='\n\n'.join(sub[:2])+'\n\n'+'\n'.join(sub[2:])+'\n'
@@ -149,11 +158,12 @@ def process():
         return f'`{cells.ljust(12,"░")}` {x:,} / {y:,}（{100*x/y:.2f}%）'
     progress=f'''| 项目 | 进度 |
 |---|---|
+| 已保存原文的法规（按清单） | {bar(len(ids),a)} |
 | 省级本级已有规则 | {bar(started,31)} |
 | 市、州已有样例 | {bar(f,323)} |
-| 市、州已做施行日以外的规则 | {bar(n,323)} |
-| 已开始的法规 | {bar(d,a)} |
-| 已形式化的条号 | {bar(e+f,c)} |
+| 已有具体规则的市州（不含仅有施行日期的地区） | {bar(n,323)} |
+| 至少有一条 Lean 形式化的法规 | {bar(d,a)} |
+| 已有 Lean 形式化的条号 | {bar(e+f,c)} |
 
 **{e+f:,} 个条号**中，{e:,} 条涉及具体规则，{f:,} 条只处理施行日期。候选目录共 {a:,} 件，其中 {b:,} 件可计 {c:,} 条，另有 {a-b:,} 件待核条数。一个条号中只要有一项规则完成就计一次。'''
     out[Path('README.md')]=Path('scripts/home.md').read_text().replace('{{progress}}',progress).replace('{{regions}}','\n'.join(table))
@@ -164,6 +174,7 @@ def main():
     ap.add_argument('--check',action='store_true')
     ap.add_argument('--verify',action='store_true')
     args=ap.parse_args()
+    verify_texts()
     out,names=process()
     for p,text in out.items():
         if p.is_file() and p.read_text()==text: continue

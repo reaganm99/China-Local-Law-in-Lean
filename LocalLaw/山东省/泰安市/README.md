@@ -1,10 +1,41 @@
 # 泰安市地方性法规
 
-[返回山东省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **20 件**。其中 20 件合计 **794 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **20 件**。其中 20 件合计 **794 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [泰安市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff808181907351a50190ca0f32855538)
+
+按索引 2024-06-05 公布版本，2024-06-05 施行。
+
+> 第四十三条　列入常务委员会会议议程的地方性法规案，应当在常务委员会会议第一次审议后将地方性法规草案及其说明等向社会公布，征求意见，经主任会议决定不公布的除外。向社会公布征求意见的时间一般不少于三十日。
+
+[第 43 条 · 公开征求意见的一般期限和不公布例外 · 查看 Lean 形式化](泰安市制定地方性法规条例.lean#L13)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 仅当已满足适用前提、没有主任会议不公布的决定、适用通常期限时，
+返回距一般三十日标准尚差的天数。none 表示本计算不适用。 -/
+def remaining (inScope nonPublic ordinary : Bool) (days : Nat) : Option Nat :=
+  if inScope && !nonPublic && ordinary then some (30 - days) else none
+
+/-- 达到一般日数标准，不能单独据此推出整个程序合法。 -/
+theorem threshold (scope exempt normal : Bool) (days : Nat) :
+    remaining scope exempt normal days = some 0 ↔
+      scope = true ∧ exempt = false ∧ normal = true ∧ 30 ≤ days := by
+  cases scope <;> cases exempt <;> cases normal <;> simp [remaining] <;> omega
+
+example : remaining true false true 29 = some 1 := by decide
+example : remaining true false true 30 = some 0 := by decide
+example : remaining true true true 30 = none := by decide
+example : remaining true false false 29 = none := by decide
+```
+
+</details>
 
 ### [泰安市大运河文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023ff67fd5f91)
 
@@ -14,29 +45,46 @@
 
 [第 35 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261001 day
+
+theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [泰安市大运河文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023ff67fd5f91) | 35 | [35](施行日期.lean#L1) |
-| [泰安市供热条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176b7de38ee49e0) | 53 | — |
-| [泰安市停车管理条例](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb0186352f581d269e) | 40 | — |
-| [泰安市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff80818182b5a31a0182c4509b8113b3) | 40 | — |
-| [泰安市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff808181907351a50190ca0f32855538) | 63 | — |
-| [泰安市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff808081713927d1017186e51e0c613d) | 44 | — |
-| [泰安市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a023f854047d3b) | 39 | — |
-| [泰安市大汶口文化遗址保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195131dc8431df8) | 32 | — |
-| [泰安市居家和社区养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192c1b9318e6678) | 49 | — |
-| [泰安市志愿服务促进条例](https://flk.npc.gov.cn/detail?id=ff8081817f214a63017f24d4d74c1f82) | 34 | — |
-| [泰安市户外广告设施和招牌设置管理条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170373bc5054fa9) | 41 | — |
-| [泰安市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a023fa1be77d4b) | 48 | — |
-| [泰安市新型工业化促进条例](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189fc9ece214331) | 38 | — |
-| [泰安市暴雨灾害预警与响应条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cafaecc523120) | 36 | — |
-| [泰安市水资源保护管理条例](https://flk.npc.gov.cn/detail?id=ff808181869cda400186a121f0267391) | 31 | — |
-| [泰安市汶阳田保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b357ce4c90c8b) | 27 | — |
-| [泰安市烟花爆竹燃放管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685fff7b8312ee) | 23 | — |
-| [泰安市献血条例](https://flk.npc.gov.cn/detail?id=ff8081817b5e8b6b017b6293a8d10a38) | 28 | — |
-| [泰安市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a023f9545c68a4) | 48 | — |
-| [泰山风景名胜区生态保护条例](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161db626a930cad) | 45 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [泰安市制定地方性法规条例](原文/泰安市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a50190ca0f32855538) | 63 | [43](泰安市制定地方性法规条例.lean#L13) |
+| [泰安市大运河文化遗产保护条例](原文/泰安市大运河文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023ff67fd5f91) | 35 | [35](施行日期.lean#L1) |
+| [泰安市供热条例](原文/泰安市供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176b7de38ee49e0) | 53 | — |
+| [泰安市停车管理条例](原文/泰安市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb0186352f581d269e) | 40 | — |
+| [泰安市养犬管理条例](原文/泰安市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182b5a31a0182c4509b8113b3) | 40 | — |
+| [泰安市城市绿化条例](原文/泰安市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081713927d1017186e51e0c613d) | 44 | — |
+| [泰安市大气污染防治条例](原文/泰安市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a023f854047d3b) | 39 | — |
+| [泰安市大汶口文化遗址保护条例](原文/泰安市大汶口文化遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195131dc8431df8) | 32 | — |
+| [泰安市居家和社区养老服务条例](原文/泰安市居家和社区养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192c1b9318e6678) | 49 | — |
+| [泰安市志愿服务促进条例](原文/泰安市志愿服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f214a63017f24d4d74c1f82) | 34 | — |
+| [泰安市户外广告设施和招牌设置管理条例](原文/泰安市户外广告设施和招牌设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170373bc5054fa9) | 41 | — |
+| [泰安市文明行为促进条例](原文/泰安市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a023fa1be77d4b) | 48 | — |
+| [泰安市新型工业化促进条例](原文/泰安市新型工业化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189fc9ece214331) | 38 | — |
+| [泰安市暴雨灾害预警与响应条例](原文/泰安市暴雨灾害预警与响应条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cafaecc523120) | 36 | — |
+| [泰安市水资源保护管理条例](原文/泰安市水资源保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181869cda400186a121f0267391) | 31 | — |
+| [泰安市汶阳田保护条例](原文/泰安市汶阳田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b357ce4c90c8b) | 27 | — |
+| [泰安市烟花爆竹燃放管理条例](原文/泰安市烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685fff7b8312ee) | 23 | — |
+| [泰安市献血条例](原文/泰安市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b5e8b6b017b6293a8d10a38) | 28 | — |
+| [泰安市生活垃圾分类管理条例](原文/泰安市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a023f9545c68a4) | 48 | — |
+| [泰山风景名胜区生态保护条例](原文/泰山风景名胜区生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161db626a930cad) | 45 | — |

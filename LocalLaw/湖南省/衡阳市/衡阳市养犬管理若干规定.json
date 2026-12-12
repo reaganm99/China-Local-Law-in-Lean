@@ -1,0 +1,17 @@
+{
+  "title": "衡阳市养犬管理若干规定",
+  "authority": "衡阳市人民代表大会常务委员会",
+  "version": "2026-06-25公布，自2026-11-01施行",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019f1159b8d31b60&fileId=&type=&title=%E8%A1%A1%E9%98%B3%E5%B8%82%E5%85%BB%E7%8A%AC%E7%AE%A1%E7%90%86%E8%8B%A5%E5%B9%B2%E8%A7%84%E5%AE%9A",
+  "total": 13,
+  "articles": [
+    {
+      "number": 5,
+      "part": "第一款",
+      "rule": "重点管理区内居民每户限养一只，施行前已依法登记的超额犬只可以继续饲养。",
+      "claim": "在重点管理区内居民继续饲养犬只的情形下，超额犬只满足本款数量规则须在施行前已依法登记。",
+      "theorem": "LocalLaw.«湖南省».«衡阳市».«衡阳市养犬管理若干规定».excessDogRequiresPriorRegistration",
+      "text": "第五条　重点管理区实行养犬登记制度。重点管理区内居民养犬，每户限养一只。本规定施行前已经依法办理登记，超过限养数量的犬只，可以继续饲养。"
+    }
+  ]
+}

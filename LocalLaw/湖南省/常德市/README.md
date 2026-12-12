@@ -1,10 +1,41 @@
 # 常德市地方性法规
 
-[返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **13 件**。其中 13 件合计 **307 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **13 件**。其中 13 件合计 **307 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [常德市人民代表大会及其常务委员会制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a962b063a5208)
+
+按索引 2025-10-15 公布版本，2025-10-15 施行。
+
+> 第二十七条　列入常务委员会会议议程的地方性法规案，常务委员会法制工作委员会应当在常务委员会会议后将地方性法规草案及其起草、修改的说明等通过常德人大网向社会公布，广泛征求意见，但是经主任会议决定不公布的除外。向社会公布征求意见的时间一般不少于三十日。征求意见的情况应当向社会通报。
+
+[第 27 条 · 公开征求意见的一般期限和不公布例外 · 查看 Lean 形式化](常德市人民代表大会及其常务委员会制定地方性法规条例.lean#L13)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 仅当已满足适用前提、没有主任会议不公布的决定、适用通常期限时，
+返回距一般三十日标准尚差的天数。none 表示本计算不适用。 -/
+def remaining (inScope nonPublic ordinary : Bool) (days : Nat) : Option Nat :=
+  if inScope && !nonPublic && ordinary then some (30 - days) else none
+
+/-- 达到一般日数标准，不能单独据此推出整个程序合法。 -/
+theorem threshold (scope exempt normal : Bool) (days : Nat) :
+    remaining scope exempt normal days = some 0 ↔
+      scope = true ∧ exempt = false ∧ normal = true ∧ 30 ≤ days := by
+  cases scope <;> cases exempt <;> cases normal <;> simp [remaining] <;> omega
+
+example : remaining true false true 29 = some 1 := by decide
+example : remaining true false true 30 = some 0 := by decide
+example : remaining true true true 30 = none := by decide
+example : remaining true false false 29 = none := by decide
+```
+
+</details>
 
 ### [常德市住宅小区物业服务监督若干规定](https://flk.npc.gov.cn/detail?id=ff808181968021090196a4765291575a)
 
@@ -14,22 +45,39 @@
 
 [第 12 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20250601 day
+
+theorem boundary : ¬ started 20250531 ∧ started 20250601 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [常德市住宅小区物业服务监督若干规定](https://flk.npc.gov.cn/detail?id=ff808181968021090196a4765291575a) | 12 | [12](施行日期.lean#L1) |
-| [常德市人民代表大会及其常务委员会制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a962b063a5208) | 51 | — |
-| [常德市住宅小区电动车充电安全管理规定](https://flk.npc.gov.cn/detail?id=ff808181831d241801833ef3ca444afc) | 5 | — |
-| [常德市促进合成生物制造产业发展若干规定](https://flk.npc.gov.cn/detail?id=ff80818199855c3201998f9ab966142f) | 19 | — |
-| [常德市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0fa2996a3904) | 22 | — |
-| [常德市农村村民住房建设管理条例](https://flk.npc.gov.cn/detail?id=ff80808176f4de080176f95fb1990382) | 37 | — |
-| [常德市城市河湖环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0610792580516) | 33 | — |
-| [常德市大气污染防治若干规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0610709ce45f0) | 23 | — |
-| [常德市平安建设网格化服务管理条例](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b4b0841324814) | 10 | — |
-| [常德市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0f9db85c397f) | 25 | — |
-| [常德市生活垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff808181831d241801833ef715ee50ce) | 35 | — |
-| [常德市西洞庭湖国际重要湿地保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a061075dde050f) | 23 | — |
-| [常德市饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff808181869cd8610187031c7ea425ee) | 12 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [常德市人民代表大会及其常务委员会制定地方性法规条例](原文/常德市人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a962b063a5208) | 51 | [27](常德市人民代表大会及其常务委员会制定地方性法规条例.lean#L13) |
+| [常德市住宅小区物业服务监督若干规定](原文/常德市住宅小区物业服务监督若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196a4765291575a) | 12 | [12](施行日期.lean#L1) |
+| [常德市住宅小区电动车充电安全管理规定](原文/常德市住宅小区电动车充电安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181831d241801833ef3ca444afc) | 5 | — |
+| [常德市促进合成生物制造产业发展若干规定](原文/常德市促进合成生物制造产业发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199855c3201998f9ab966142f) | 19 | — |
+| [常德市养犬管理条例](原文/常德市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0fa2996a3904) | 22 | — |
+| [常德市农村村民住房建设管理条例](原文/常德市农村村民住房建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4de080176f95fb1990382) | 37 | — |
+| [常德市城市河湖环境保护条例](原文/常德市城市河湖环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0610792580516) | 33 | — |
+| [常德市大气污染防治若干规定](原文/常德市大气污染防治若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0610709ce45f0) | 23 | — |
+| [常德市平安建设网格化服务管理条例](原文/常德市平安建设网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b4b0841324814) | 10 | — |
+| [常德市文明行为促进条例](原文/常德市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0f9db85c397f) | 25 | — |
+| [常德市生活垃圾管理条例](原文/常德市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181831d241801833ef715ee50ce) | 35 | — |
+| [常德市西洞庭湖国际重要湿地保护条例](原文/常德市西洞庭湖国际重要湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a061075dde050f) | 23 | — |
+| [常德市饮用水水源保护条例](原文/常德市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181869cd8610187031c7ea425ee) | 12 | — |

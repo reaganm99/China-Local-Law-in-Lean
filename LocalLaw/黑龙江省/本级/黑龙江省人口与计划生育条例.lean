@@ -21,13 +21,6 @@ namespace LocalLaw.«黑龙江省».«婚育假期»
 -/
 def quota (screened : Bool) : Nat := if screened then 15 + 10 else 15
 
-/- 原文 · 第四十九条（全文）
-第四十九条　本条例所称农村居民是指户籍所在地在乡村的人员。
-本条例第二章规定的生育子女数是指夫妻双方共同生育、送养子女的存活数。
-本条例假期所称的“日”，除产假以外，均指工作日，不含法定休假日。
--/
-def counted (scheduled overlap : Nat) : Nat := scheduled - overlap
-
 theorem both_cases_iff (days : Nat) :
     (∀ screened, quota screened ≤ days) ↔ 25 ≤ days := by
   constructor
@@ -35,6 +28,13 @@ theorem both_cases_iff (days : Nat) :
     exact h true
   · intro h screened
     cases screened <;> simp [quota] <;> omega
+
+/- 原文 · 第四十九条（全文）
+第四十九条　本条例所称农村居民是指户籍所在地在乡村的人员。
+本条例第二章规定的生育子女数是指夫妻双方共同生育、送养子女的存活数。
+本条例假期所称的“日”，除产假以外，均指工作日，不含法定休假日。
+-/
+def counted (scheduled overlap : Nat) : Nat := scheduled - overlap
 
 theorem holiday_iff (screened : Bool) (overlap : Nat) :
     counted (quota screened) overlap < quota screened ↔ 0 < overlap := by

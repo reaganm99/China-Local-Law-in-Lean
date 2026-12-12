@@ -1,6 +1,6 @@
 # 台州市地方性法规
 
-[返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
 候选 **23 件**。其中 23 件合计 **842 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
@@ -15,6 +15,26 @@
 
 [第 24 条 · 第二款首句 · 查看 Lean 形式化](台州市城乡规划条例.lean#L14)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+def fits (floors heightCm : Nat) (excavated : Prop) : Prop :=
+  floors ≤ 3 ∧ heightCm ≤ 1200 ∧ ¬ excavated
+
+theorem excavationMatters (floors heightCm : Nat) (excavated : Prop)
+    (hf : floors ≤ 3) (hh : heightCm ≤ 1200) :
+    fits floors heightCm excavated ↔ ¬ excavated := by
+  simp [fits, hf, hh]
+
+example : fits 3 1200 False := by simp [fits]
+example : ¬ fits 3 1200 True := by simp [fits]
+example : ¬ fits 3 1201 False := by simp [fits]
+example : ¬ fits 4 1100 False := by simp [fits]
+```
+
+</details>
+
 ### [台州市母婴设施建设管理规定](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b9207dac04bb9)
 
 索引公布日 2025-12-11。
@@ -23,32 +43,49 @@
 
 [第 18 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260101 day
+
+theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [台州市城乡规划条例](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=54976) | 50 | [24](台州市城乡规划条例.lean#L14) |
-| [台州市母婴设施建设管理规定](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b9207dac04bb9) | 18 | [18](施行日期.lean#L1) |
-| [台州市企业信用促进条例](https://flk.npc.gov.cn/detail?id=ff80808171b9f1300171c565239e0827) | 35 | — |
-| [台州市传统村落保护和利用条例](https://flk.npc.gov.cn/detail?id=2c90e5ba688825240168e5a5b7c50d4a) | 39 | — |
-| [台州市促进乡村片区组团发展规定](https://flk.npc.gov.cn/detail?id=ff808181927f12760196579a5d246baf) | 22 | — |
-| [台州市共富工坊建设管理规定](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cd8baec20468c) | 23 | — |
-| [台州市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de15e00ac2f64) | 47 | — |
-| [台州市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810849a50e6) | 58 | — |
-| [台州市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810880750ea) | 52 | — |
-| [台州市城市更新条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01931a7fc4bd4679) | 37 | — |
-| [台州市城市轨道交通条例](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449c4ff030fc6) | 53 | — |
-| [台州市小微企业普惠金融服务促进条例](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018900d1668a3a46) | 42 | — |
-| [台州市居住出租房屋安全管理规定](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a6d46233307b2) | 28 | — |
-| [台州市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081817fd98341017ffdb6eb422918) | 48 | — |
-| [台州市提高技术工人待遇扩大中等收入群体 若干规定](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f2cd8fdbb5213) | 17 | — |
-| [台州市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80808174bf92f101751add57073005) | 36 | — |
-| [台州市浙东唐诗之路文化资源保护和利用条例](https://flk.npc.gov.cn/detail?id=ff80818187c29b5001881ea69c405751) | 34 | — |
-| [台州市海洋塑料废弃物治理规定](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198e0574de82928) | 27 | — |
-| [台州市物业管理条例](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dce11a3f83c5c) | 59 | — |
-| [台州市电梯安全管理规定](https://flk.npc.gov.cn/detail?id=2c90e5b96165a7f1016168d003f000c2) | 36 | — |
-| [台州市职业教育校企合作促进条例](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018bd0e2eb723bef) | 25 | — |
-| [台州市长潭水库饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff8081819073506301907c9d646d5cf3) | 28 | — |
-| [台州府城墙保护条例](https://flk.npc.gov.cn/detail?id=ff8081817c92ddac017ca1a9c0b17707) | 28 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [台州市城乡规划条例](原文/台州市城乡规划条例.md) | [法源](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=54976) | 50 | [24](台州市城乡规划条例.lean#L14) |
+| [台州市母婴设施建设管理规定](原文/台州市母婴设施建设管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b9207dac04bb9) | 18 | [18](施行日期.lean#L1) |
+| [台州市企业信用促进条例](原文/台州市企业信用促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171b9f1300171c565239e0827) | 35 | — |
+| [台州市传统村落保护和利用条例](原文/台州市传统村落保护和利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba688825240168e5a5b7c50d4a) | 39 | — |
+| [台州市促进乡村片区组团发展规定](原文/台州市促进乡村片区组团发展规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196579a5d246baf) | 22 | — |
+| [台州市共富工坊建设管理规定](原文/台州市共富工坊建设管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cd8baec20468c) | 23 | — |
+| [台州市养犬管理条例](原文/台州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de15e00ac2f64) | 47 | — |
+| [台州市制定地方性法规条例](原文/台州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810849a50e6) | 58 | — |
+| [台州市城市市容和环境卫生管理条例](原文/台州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810880750ea) | 52 | — |
+| [台州市城市更新条例](原文/台州市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01931a7fc4bd4679) | 37 | — |
+| [台州市城市轨道交通条例](原文/台州市城市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449c4ff030fc6) | 53 | — |
+| [台州市小微企业普惠金融服务促进条例](原文/台州市小微企业普惠金融服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018900d1668a3a46) | 42 | — |
+| [台州市居住出租房屋安全管理规定](原文/台州市居住出租房屋安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a6d46233307b2) | 28 | — |
+| [台州市居家养老服务条例](原文/台州市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98341017ffdb6eb422918) | 48 | — |
+| [台州市提高技术工人待遇扩大中等收入群体 若干规定](原文/台州市提高技术工人待遇扩大中等收入群体%20若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f2cd8fdbb5213) | 17 | — |
+| [台州市文明行为促进条例](原文/台州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f101751add57073005) | 36 | — |
+| [台州市浙东唐诗之路文化资源保护和利用条例](原文/台州市浙东唐诗之路文化资源保护和利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b5001881ea69c405751) | 34 | — |
+| [台州市海洋塑料废弃物治理规定](原文/台州市海洋塑料废弃物治理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198e0574de82928) | 27 | — |
+| [台州市物业管理条例](原文/台州市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dce11a3f83c5c) | 59 | — |
+| [台州市电梯安全管理规定](原文/台州市电梯安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96165a7f1016168d003f000c2) | 36 | — |
+| [台州市职业教育校企合作促进条例](原文/台州市职业教育校企合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018bd0e2eb723bef) | 25 | — |
+| [台州市长潭水库饮用水水源保护条例](原文/台州市长潭水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301907c9d646d5cf3) | 28 | — |
+| [台州府城墙保护条例](原文/台州府城墙保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92ddac017ca1a9c0b17707) | 28 | — |

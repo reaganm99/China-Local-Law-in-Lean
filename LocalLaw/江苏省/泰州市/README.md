@@ -1,6 +1,6 @@
 # 泰州市地方性法规
 
-[返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
 候选 **22 件**。其中 22 件合计 **970 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
@@ -17,6 +17,38 @@
 
 [第 22 条 · 第三款 · 查看 Lean 形式化](泰州市托育服务条例.lean#L16)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive Basis where
+  | hourly (hours : Nat)
+  | periodic (months : Nat)
+  | term
+
+def withinLimit (kindergarten : Bool) : Basis → Prop
+  | .hourly hours => hours ≤ 60
+  | .periodic months => months ≤ 3
+  | .term => kindergarten = true
+
+def meets (agreed kindergarten : Bool) (basis : Basis) : Prop :=
+  agreed = true ∧ withinLimit kindergarten basis
+
+theorem payment_iff (agreed kindergarten : Bool) (h m : Nat) :
+    (60 < h → ¬ meets agreed kindergarten (.hourly h)) ∧
+    (3 < m → ¬ meets agreed kindergarten (.periodic m)) ∧
+    (meets agreed kindergarten .term ↔ agreed = true ∧ kindergarten = true) := by
+  simp [meets, withinLimit]
+  omega
+
+example : meets true false (.hourly 60) ∧ meets true false (.periodic 3) := by
+  simp [meets, withinLimit]
+example : ¬ meets true false .term ∧ ¬ meets false true .term ∧ meets true true .term := by
+  simp [meets, withinLimit]
+```
+
+</details>
+
 ### [泰州市知识产权促进和保护条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97bb20d427ca)
 
 索引公布日 2026-01-26。
@@ -25,31 +57,48 @@
 
 [第 37 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260301 day
+
+theorem boundary : ¬ started 20260228 ∧ started 20260301 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [泰州市托育服务条例](https://tzrd.taizhou.gov.cn/dflf/dfxfgtl/art/2024/art_69c5b2908f2c4c7d890fb881eea8c0c8.html) | 46 | [22](泰州市托育服务条例.lean#L16) |
-| [泰州市知识产权促进和保护条例](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97bb20d427ca) | 37 | [37](施行日期.lean#L1) |
-| [泰州市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601967be706871d6f) | 59 | — |
-| [泰州市住宅物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c4b5ea7e42c9) | 67 | — |
-| [泰州市全民健身条例](https://flk.npc.gov.cn/detail?id=ff808181857bc62f018585396669132e) | 47 | — |
-| [泰州市养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b73968b770412) | 53 | — |
-| [泰州市农业面源污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98ec307f07) | 39 | — |
-| [泰州市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61f1d4535e7c) | 78 | — |
-| [泰州市历史文化名城名镇保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e01672444421) | 55 | — |
-| [泰州市垛田保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98a5a27f00) | 30 | — |
-| [泰州市城市快速路管理条例](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dc561d3aa3a5b) | 17 | — |
-| [泰州市市区烟花爆竹燃放管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a9935067f0a) | 22 | — |
-| [泰州市房屋安全管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce81320e79) | 48 | — |
-| [泰州市文明行为条例](https://flk.npc.gov.cn/detail?id=ff808181907351a5019076221d8c0566) | 54 | — |
-| [泰州市标准化条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703ccd492855b8) | 43 | — |
-| [泰州市水环境保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf52ff0f39) | 40 | — |
-| [泰州市河长制工作条例](https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cc62c90fa3c26) | 33 | — |
-| [泰州市消防条例](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb3df3b8439f) | 40 | — |
-| [泰州市献血条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0ac244372932) | 35 | — |
-| [泰州市电力保护条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a5708594131b0) | 43 | — |
-| [泰州市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d8f12b4708c) | 39 | — |
-| [泰州市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084fe1dbf36dc) | 45 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [泰州市托育服务条例](原文/泰州市托育服务条例.md) | [法源](https://tzrd.taizhou.gov.cn/dflf/dfxfgtl/art/2024/art_69c5b2908f2c4c7d890fb881eea8c0c8.html) | 46 | [22](泰州市托育服务条例.lean#L16) |
+| [泰州市知识产权促进和保护条例](原文/泰州市知识产权促进和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97bb20d427ca) | 37 | [37](施行日期.lean#L1) |
+| [泰州市优化营商环境条例](原文/泰州市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967be706871d6f) | 59 | — |
+| [泰州市住宅物业管理条例](原文/泰州市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c4b5ea7e42c9) | 67 | — |
+| [泰州市全民健身条例](原文/泰州市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bc62f018585396669132e) | 47 | — |
+| [泰州市养老服务条例](原文/泰州市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b73968b770412) | 53 | — |
+| [泰州市农业面源污染防治条例](原文/泰州市农业面源污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98ec307f07) | 39 | — |
+| [泰州市制定地方性法规条例](原文/泰州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61f1d4535e7c) | 78 | — |
+| [泰州市历史文化名城名镇保护条例](原文/泰州市历史文化名城名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e01672444421) | 55 | — |
+| [泰州市垛田保护条例](原文/泰州市垛田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98a5a27f00) | 30 | — |
+| [泰州市城市快速路管理条例](原文/泰州市城市快速路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dc561d3aa3a5b) | 17 | — |
+| [泰州市市区烟花爆竹燃放管理条例](原文/泰州市市区烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a9935067f0a) | 22 | — |
+| [泰州市房屋安全管理条例](原文/泰州市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce81320e79) | 48 | — |
+| [泰州市文明行为条例](原文/泰州市文明行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019076221d8c0566) | 54 | — |
+| [泰州市标准化条例](原文/泰州市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703ccd492855b8) | 43 | — |
+| [泰州市水环境保护条例](原文/泰州市水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf52ff0f39) | 40 | — |
+| [泰州市河长制工作条例](原文/泰州市河长制工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cc62c90fa3c26) | 33 | — |
+| [泰州市消防条例](原文/泰州市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb3df3b8439f) | 40 | — |
+| [泰州市献血条例](原文/泰州市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0ac244372932) | 35 | — |
+| [泰州市电力保护条例](原文/泰州市电力保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a5708594131b0) | 43 | — |
+| [泰州市电梯安全管理条例](原文/泰州市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d8f12b4708c) | 39 | — |
+| [泰州市绿化条例](原文/泰州市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084fe1dbf36dc) | 45 | — |

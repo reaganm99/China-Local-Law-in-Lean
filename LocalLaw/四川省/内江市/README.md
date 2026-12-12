@@ -1,10 +1,41 @@
 # 内江市地方性法规
 
-[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **375 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **11 件**。其中 11 件合计 **375 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [内江市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965d0be4ef001c)
+
+按索引 2025-04-03 公布版本，2025-04-03 施行。
+
+> 第四十七条　列入常务委员会会议议程的地方性法规案，应当在常务委员会会议后将法规草案及其起草、修改说明等向社会公布，征求意见，但是经主任会议决定不公布的除外。向社会公布征求意见的时间一般不少于三十日。征求意见的情况应当向社会通报。
+
+[第 47 条 · 公开征求意见的一般期限和不公布例外 · 查看 Lean 形式化](内江市人民代表大会及其常务委员会立法条例.lean#L13)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 仅当已满足适用前提、没有主任会议不公布的决定、适用通常期限时，
+返回距一般三十日标准尚差的天数。none 表示本计算不适用。 -/
+def remaining (inScope nonPublic ordinary : Bool) (days : Nat) : Option Nat :=
+  if inScope && !nonPublic && ordinary then some (30 - days) else none
+
+/-- 达到一般日数标准，不能单独据此推出整个程序合法。 -/
+theorem threshold (scope exempt normal : Bool) (days : Nat) :
+    remaining scope exempt normal days = some 0 ↔
+      scope = true ∧ exempt = false ∧ normal = true ∧ 30 ≤ days := by
+  cases scope <;> cases exempt <;> cases normal <;> simp [remaining] <;> omega
+
+example : remaining true false true 29 = some 1 := by decide
+example : remaining true false true 30 = some 0 := by decide
+example : remaining true true true 30 = none := by decide
+example : remaining true false false 29 = none := by decide
+```
+
+</details>
 
 ### [内江市石窟石刻保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0428e4d130f47)
 
@@ -14,20 +45,37 @@
 
 [第 28 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261001 day
+
+theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [内江市石窟石刻保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0428e4d130f47) | 28 | [28](施行日期.lean#L1) |
-| [内江市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965d0be4ef001c) | 74 | — |
-| [内江市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b7ecc6d32a8) | 36 | — |
-| [内江市城区农贸市场管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01940626334620d9) | 26 | — |
-| [内江市城市园林绿化条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167ee72e2974ab9) | 23 | — |
-| [内江市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01e4053153a1) | 34 | — |
-| [内江市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dda84c36d2000) | 28 | — |
-| [内江市海绵城市建设管理条例](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01890b941e896b42) | 29 | — |
-| [内江市甜城湖保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0429757a4551d) | 31 | — |
-| [内江市生活垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0429757370f67) | 35 | — |
-| [内江市违法建设治理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176929b609e2209) | 31 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [内江市人民代表大会及其常务委员会立法条例](原文/内江市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965d0be4ef001c) | 74 | [47](内江市人民代表大会及其常务委员会立法条例.lean#L13) |
+| [内江市石窟石刻保护条例](原文/内江市石窟石刻保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0428e4d130f47) | 28 | [28](施行日期.lean#L1) |
+| [内江市优化营商环境条例](原文/内江市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b7ecc6d32a8) | 36 | — |
+| [内江市城区农贸市场管理条例](原文/内江市城区农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01940626334620d9) | 26 | — |
+| [内江市城市园林绿化条例](原文/内江市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167ee72e2974ab9) | 23 | — |
+| [内江市城市市容和环境卫生管理条例](原文/内江市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01e4053153a1) | 34 | — |
+| [内江市文明行为促进条例](原文/内江市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dda84c36d2000) | 28 | — |
+| [内江市海绵城市建设管理条例](原文/内江市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01890b941e896b42) | 29 | — |
+| [内江市甜城湖保护条例](原文/内江市甜城湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0429757a4551d) | 31 | — |
+| [内江市生活垃圾管理条例](原文/内江市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0429757370f67) | 35 | — |
+| [内江市违法建设治理条例](原文/内江市违法建设治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176929b609e2209) | 31 | — |

@@ -1,6 +1,6 @@
 # 舟山市地方性法规
 
-[返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
 候选 **19 件**。其中 18 件合计 **740 条**，1 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
@@ -15,6 +15,27 @@
 
 [第 29 条 · 第一款中的到场时限 · 查看 Lean 形式化](舟山市电梯安全管理条例.lean#L11)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十九条第一款。不可抗力由外部认定。起点已确定，seconds 为到场实施救援
+所用的整数秒数。只判断是否超出本款的到场时限，不判断其他救援、值班及报告义务。
+原文对照 https://www.zstj.org.cn/page136?article_id=513 -/
+def late (report dispatch forceMajeure : Prop) (seconds : Nat) : Prop :=
+  (report ∨ dispatch) ∧ ¬ forceMajeure ∧ 30 * 60 < seconds
+
+theorem dispatchAlone (forceMajeure : Prop) (seconds : Nat) :
+    late False True forceMajeure seconds ↔ ¬ forceMajeure ∧ 1800 < seconds := by
+  simp [late]
+
+example : late False True False 1801 := by simp [late]
+example : ¬ late False True False 1800 := by simp [late]
+example : ¬ late False True True 1801 := by simp [late]
+```
+
+</details>
+
 ### [舟山市海岛民宿业促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b4697d610a0)
 
 索引公布日 2026-08-11。
@@ -23,28 +44,45 @@
 
 [第 19 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261001 day
+
+theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [舟山市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2cd1e3e6336a) | 49 | [29](舟山市电梯安全管理条例.lean#L11) |
-| [舟山市海岛民宿业促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b4697d610a0) | 19 | [19](施行日期.lean#L1) |
-| [舟山市人民代表大会常务委员会关于暂时停止实施海钓经营许可的决定](https://flk.npc.gov.cn/detail?id=ff808081713927d10171823938a65ae4) | 待核 | — |
-| [舟山市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e114b985c58) | 50 | — |
-| [舟山市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905e118f7b573d) | 63 | — |
-| [舟山市国家级海洋特别保护区管理条例](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181b8cc427469f4) | 46 | — |
-| [舟山市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b751ee2364a) | 43 | — |
-| [舟山市客运出租汽车管理条例](https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dce16afc23094) | 32 | — |
-| [舟山市居家养老服务促进条例](https://flk.npc.gov.cn/detail?id=ff8081817b9fa115017bbe0b42be7f0c) | 53 | — |
-| [舟山市户外广告和招牌设置管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401683c0fef040943) | 41 | — |
-| [舟山市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e1d3c1343) | 41 | — |
-| [舟山市普陀山风景名胜区条例](https://flk.npc.gov.cn/detail?id=ff8081818364da14018419aae65810bd) | 43 | — |
-| [舟山市港口船舶污染物管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b7d8319369c) | 41 | — |
-| [舟山市烟花爆竹经营燃放管理规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e4416134b) | 17 | — |
-| [舟山市物业管理条例](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905e10d84b572d) | 69 | — |
-| [舟山市瓶装燃气运输与配送管理规定](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e0cb4e35bfc) | 27 | — |
-| [舟山市科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170c77600aa6619) | 47 | — |
-| [舟山市网格化服务管理条例](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e577d9f15599) | 46 | — |
-| [舟山市陆源污水间接排放海洋管理规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7dd9271340) | 13 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [舟山市电梯安全管理条例](原文/舟山市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2cd1e3e6336a) | 49 | [29](舟山市电梯安全管理条例.lean#L11) |
+| [舟山市海岛民宿业促进条例](原文/舟山市海岛民宿业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b4697d610a0) | 19 | [19](施行日期.lean#L1) |
+| [舟山市人民代表大会常务委员会关于暂时停止实施海钓经营许可的决定](原文/舟山市人民代表大会常务委员会关于暂时停止实施海钓经营许可的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081713927d10171823938a65ae4) | 待核 | — |
+| [舟山市养犬管理条例](原文/舟山市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e114b985c58) | 50 | — |
+| [舟山市制定地方性法规条例](原文/舟山市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905e118f7b573d) | 63 | — |
+| [舟山市国家级海洋特别保护区管理条例](原文/舟山市国家级海洋特别保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181b8cc427469f4) | 46 | — |
+| [舟山市城市绿化条例](原文/舟山市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b751ee2364a) | 43 | — |
+| [舟山市客运出租汽车管理条例](原文/舟山市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dce16afc23094) | 32 | — |
+| [舟山市居家养老服务促进条例](原文/舟山市居家养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b9fa115017bbe0b42be7f0c) | 53 | — |
+| [舟山市户外广告和招牌设置管理条例](原文/舟山市户外广告和招牌设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401683c0fef040943) | 41 | — |
+| [舟山市文明行为促进条例](原文/舟山市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e1d3c1343) | 41 | — |
+| [舟山市普陀山风景名胜区条例](原文/舟山市普陀山风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da14018419aae65810bd) | 43 | — |
+| [舟山市港口船舶污染物管理条例](原文/舟山市港口船舶污染物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b7d8319369c) | 41 | — |
+| [舟山市烟花爆竹经营燃放管理规定](原文/舟山市烟花爆竹经营燃放管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e4416134b) | 17 | — |
+| [舟山市物业管理条例](原文/舟山市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905e10d84b572d) | 69 | — |
+| [舟山市瓶装燃气运输与配送管理规定](原文/舟山市瓶装燃气运输与配送管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e0cb4e35bfc) | 27 | — |
+| [舟山市科技创新促进条例](原文/舟山市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170c77600aa6619) | 47 | — |
+| [舟山市网格化服务管理条例](原文/舟山市网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e577d9f15599) | 46 | — |
+| [舟山市陆源污水间接排放海洋管理规定](原文/舟山市陆源污水间接排放海洋管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7dd9271340) | 13 | — |

@@ -1,10 +1,43 @@
 # 临夏回族自治州地方性法规
 
-[返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **7 件**。其中 7 件合计 **327 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **7 件**。其中 7 件合计 **327 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [甘肃省临夏回族自治州物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c)
+
+国家库镜像公布日 2025-04-10，施行日 2025-05-01。
+
+> 第三十五条　建设单位或者物业服务人利用业主的共有部分产生的收入，在扣除合理成本之后，属于业主共有。
+> 利用物业共用部位、共用设施设备进行经营的，应当在征得相关业主、业主大会、物业服务人的同意后，按照规定办理有关手续。业主所得收益应当主要用于补充专项维修资金，也可以按照业主大会的决定使用。
+> 利用业主共有部分产生的收入，应当向业主公开，且每年不得少于一次。
+> 任何单位和个人不得挪用、侵占利用业主共有部分产生的收入。利用业主共有部分产生的收入由建设单位或者物业服务人代管的，应当单独列账，接受业主、业主委员会的监督。由业主委员会自行管理的，应当接受业主、居（村）民委员会的监督。
+
+[第 35 条 · 共有收入公开 · 查看 Lean 形式化](甘肃省临夏回族自治州物业管理条例.lean#L12)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 以一年为周期，仅统计对同一适用对象符合本条要求的次数。 -/
+def meetsMinimum (count : Nat) : Prop := 1 ≤ count
+
+def shortfall (count : Nat) : Nat := 1 - count
+
+theorem enough_after_adding (done extra : Nat) :
+    meetsMinimum (done + extra) ↔ shortfall done ≤ extra := by
+  unfold meetsMinimum shortfall
+  omega
+
+example : shortfall 0 = 1 := by decide
+example : ¬ meetsMinimum 0 := by unfold meetsMinimum; decide
+example : meetsMinimum 1 := by unfold meetsMinimum; decide
+example : shortfall 2 = 0 := by decide
+```
+
+</details>
 
 ### [临夏回族自治州黄河文化保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0)
 
@@ -14,16 +47,33 @@
 
 [第 55 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261201 day
+
+theorem boundary : ¬ started 20261130 ∧ started 20261201 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [临夏回族自治州黄河文化保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0) | 55 | [55](施行日期.lean#L1) |
-| [临夏回族自治州供热用热条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f74b7a3624e34) | 35 | — |
-| [临夏回族自治州养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dc5bdfa56140) | 49 | — |
-| [临夏回族自治州古树名木保护管理条例](https://flk.npc.gov.cn/detail?id=ff8081817af6e6cd017b04570f4a07f1) | 40 | — |
-| [临夏回族自治州城市机动车停车管理条例](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b723a9576cea) | 41 | — |
-| [甘肃省临夏回族自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f6f96f135093e) | 49 | — |
-| [甘肃省临夏回族自治州物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c) | 58 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [甘肃省临夏回族自治州物业管理条例](原文/甘肃省临夏回族自治州物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c) | 58 | [35](甘肃省临夏回族自治州物业管理条例.lean#L12) |
+| [临夏回族自治州黄河文化保护条例](原文/临夏回族自治州黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a578d3273ec0) | 55 | [55](施行日期.lean#L1) |
+| [临夏回族自治州供热用热条例](原文/临夏回族自治州供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f74b7a3624e34) | 35 | — |
+| [临夏回族自治州养犬管理条例](原文/临夏回族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dc5bdfa56140) | 49 | — |
+| [临夏回族自治州古树名木保护管理条例](原文/临夏回族自治州古树名木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817af6e6cd017b04570f4a07f1) | 40 | — |
+| [临夏回族自治州城市机动车停车管理条例](原文/临夏回族自治州城市机动车停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b723a9576cea) | 41 | — |
+| [甘肃省临夏回族自治州人民代表大会及其常务委员会立法条例](原文/甘肃省临夏回族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f6f96f135093e) | 49 | — |

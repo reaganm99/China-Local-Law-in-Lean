@@ -1,10 +1,48 @@
 # 岳阳市地方性法规
 
-[返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **16 件**。其中 16 件合计 **463 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **16 件**。其中 16 件合计 **463 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [岳阳市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b71973602792&fileId=&type=&title=%E5%B2%B3%E9%98%B3%E5%B8%82%E5%85%BB%E7%8A%AC%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B)
+
+2024-09-30公布，自2024-12-01施行。
+
+> 第九条　重点管理区内的养犬人携犬只外出时，应当遵守下列规定：
+> （三）不得携犬只乘坐大型公共交通工具，乘坐出租类汽车等小型公共交通工具时，应当经驾驶人、同乘人员同意；
+
+[第 9 条 · 第三项（含条首） · 查看 Lean 形式化](岳阳市养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 前提是该犬只及携犬活动适用本项。此处只判断本项的乘车约束。
+inductive Transit where
+  | largePublic
+  | smallPublic
+
+def meetsTransitRule (vehicle : Transit) (driverConsents allOtherPassengersConsent : Bool) :
+    Prop :=
+  match vehicle with
+  | .largePublic => False
+  | .smallPublic => driverConsents = true ∧ allOtherPassengersConsent = true
+
+theorem smallTransitRequiresConsent (driverConsents allOtherPassengersConsent : Bool) :
+    meetsTransitRule .smallPublic driverConsents allOtherPassengersConsent ↔
+      driverConsents = true ∧ allOtherPassengersConsent = true := by
+  rfl
+
+example : meetsTransitRule .smallPublic true true := ⟨rfl, rfl⟩
+example : ¬ meetsTransitRule .smallPublic true false := by
+  simp [meetsTransitRule]
+example : ¬ meetsTransitRule .largePublic true true := by
+  simp [meetsTransitRule]
+```
+
+</details>
 
 ### [岳阳市城市地下管线管理条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d66ed102131dc)
 
@@ -14,25 +52,42 @@
 
 [第 34 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260501 day
+
+theorem boundary : ¬ started 20260430 ∧ started 20260501 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [岳阳市城市地下管线管理条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d66ed102131dc) | 34 | [34](施行日期.lean#L1) |
-| [岳阳历史文化名城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019a963bec754ac2) | 37 | — |
-| [岳阳市东洞庭湖国家级自然保护区条例](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe92016928cb55c4011c) | 41 | — |
-| [岳阳市人民代表大会及其常务委员会制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449045ae90af2) | 53 | — |
-| [岳阳市住宅物业管理若干规定](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196a4871a6d3b1f) | 15 | — |
-| [岳阳市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b71973602792) | 15 | — |
-| [岳阳市农村村民住房建设管理条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a963bec9e52cb) | 33 | — |
-| [岳阳市危险货物道路运输站场管理规定](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a963bed1052ce) | 10 | — |
-| [岳阳市城市规划区山体水体保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0a4587a2e6ddd) | 28 | — |
-| [岳阳市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018de49f3bed10d5) | 26 | — |
-| [岳阳市扬尘污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a963bec8552c8) | 38 | — |
-| [岳阳市政府投资建设领域反铺张浪费规定](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0fa56f183931) | 12 | — |
-| [岳阳市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019a963becf24ace) | 43 | — |
-| [岳阳市机动车停车条例](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d31014da21790) | 41 | — |
-| [岳阳市樟树港辣椒保护条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b87d719a26b7c) | 15 | — |
-| [岳阳市铁山水库饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b84e338d95652) | 22 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [岳阳市养犬管理条例](原文/岳阳市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b71973602792&fileId=&type=&title=%E5%B2%B3%E9%98%B3%E5%B8%82%E5%85%BB%E7%8A%AC%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B) | 15 | [9](岳阳市养犬管理条例.lean#L11) |
+| [岳阳市城市地下管线管理条例](原文/岳阳市城市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d66ed102131dc) | 34 | [34](施行日期.lean#L1) |
+| [岳阳历史文化名城保护条例](原文/岳阳历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019a963bec754ac2) | 37 | — |
+| [岳阳市东洞庭湖国家级自然保护区条例](原文/岳阳市东洞庭湖国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96927fe92016928cb55c4011c) | 41 | — |
+| [岳阳市人民代表大会及其常务委员会制定地方性法规条例](原文/岳阳市人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019449045ae90af2) | 53 | — |
+| [岳阳市住宅物业管理若干规定](原文/岳阳市住宅物业管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196a4871a6d3b1f) | 15 | — |
+| [岳阳市农村村民住房建设管理条例](原文/岳阳市农村村民住房建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a963bec9e52cb) | 33 | — |
+| [岳阳市危险货物道路运输站场管理规定](原文/岳阳市危险货物道路运输站场管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a963bed1052ce) | 10 | — |
+| [岳阳市城市规划区山体水体保护条例](原文/岳阳市城市规划区山体水体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0a4587a2e6ddd) | 28 | — |
+| [岳阳市居家养老服务条例](原文/岳阳市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018de49f3bed10d5) | 26 | — |
+| [岳阳市扬尘污染防治条例](原文/岳阳市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a963bec8552c8) | 38 | — |
+| [岳阳市政府投资建设领域反铺张浪费规定](原文/岳阳市政府投资建设领域反铺张浪费规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0fa56f183931) | 12 | — |
+| [岳阳市文明行为促进条例](原文/岳阳市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019a963becf24ace) | 43 | — |
+| [岳阳市机动车停车条例](原文/岳阳市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d31014da21790) | 41 | — |
+| [岳阳市樟树港辣椒保护条例](原文/岳阳市樟树港辣椒保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b87d719a26b7c) | 15 | — |
+| [岳阳市铁山水库饮用水水源保护条例](原文/岳阳市铁山水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b84e338d95652) | 22 | — |

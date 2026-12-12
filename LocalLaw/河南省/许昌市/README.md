@@ -1,10 +1,43 @@
 # 许昌市地方性法规
 
-[返回河南省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **15 件**。其中 15 件合计 **552 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **15 件**。其中 15 件合计 **552 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [许昌市政务服务条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a6b56a67a4f42)
+
+2025-10-20公布，自2026-01-01施行。
+
+> 第三十一条　除法律、法规另有规定外，政务服务部门办理政务服务事项不得收取任何费用。依法需要收取费用的，政务服务部门应当公开收费依据和标准，提供现金、银行卡、电子支付等多元化支付方式，并出具合法收费凭证。
+
+[第 31 条 · 全条 · 查看 Lean 形式化](许昌市政务服务条例.lean#L12)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 对适用本条的政务服务，charge 表示实际收费。
+-- 其余命题分别表示法律或法规规定需要收费、收费依据和标准均已公开、
+-- 已提供多元支付方式、已出具合法收费凭证。
+def meetsFeeRule (charge legalBasis published multiplePayments lawfulReceipt : Prop) : Prop :=
+  charge → legalBasis ∧ published ∧ multiplePayments ∧ lawfulReceipt
+
+theorem chargeRequiresLegalBasis
+    {charge legalBasis published multiplePayments lawfulReceipt : Prop}
+    (compliant : meetsFeeRule charge legalBasis published multiplePayments lawfulReceipt)
+    (charged : charge) : legalBasis :=
+  (compliant charged).1
+
+example : meetsFeeRule False False False False False := by simp [meetsFeeRule]
+example : meetsFeeRule True True True True True := by simp [meetsFeeRule]
+example : ¬ meetsFeeRule True True True True False := by simp [meetsFeeRule]
+example : ¬ meetsFeeRule True False True True True :=
+  fun compliant => chargeRequiresLegalBasis compliant True.intro
+```
+
+</details>
 
 ### [许昌市电动车停放充电消防安全规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f8078452529)
 
@@ -14,24 +47,41 @@
 
 [第 19 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20261001 day
+
+theorem boundary : ¬ started 20260930 ∧ started 20261001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [许昌市电动车停放充电消防安全规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f8078452529) | 19 | [19](施行日期.lean#L1) |
-| [许昌市中心城区河湖水系保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f58626555d2) | 46 | — |
-| [许昌市城乡规划条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b9cc971603837) | 52 | — |
-| [许昌市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f5c6d142473) | 54 | — |
-| [许昌市城市建筑垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f6891105646) | 30 | — |
-| [许昌市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f6cd8ec5671) | 37 | — |
-| [许昌市居民住宅区消防安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9f6018383260f775232) | 42 | — |
-| [许昌市政务服务条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a6b56a67a4f42) | 42 | — |
-| [许昌市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198efa09e7c58ed) | 37 | — |
-| [许昌市机动车和非道路移动机械排气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f55a3be55b8) | 29 | — |
-| [许昌市科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff8081817d4c44fc017d50970d660be6) | 27 | — |
-| [许昌市贾鲁河保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06f5a688d470c) | 30 | — |
-| [许昌市钧瓷文化保护和发展条例](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190a0aa54d860e3) | 37 | — |
-| [许昌市集中供热条例](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197ab0e30175bd9) | 42 | — |
-| [许昌市餐厨垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06f6afb044768) | 28 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [许昌市政务服务条例](原文/许昌市政务服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a6b56a67a4f42) | 42 | [31](许昌市政务服务条例.lean#L12) |
+| [许昌市电动车停放充电消防安全规定](原文/许昌市电动车停放充电消防安全规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f8078452529) | 19 | [19](施行日期.lean#L1) |
+| [许昌市中心城区河湖水系保护条例](原文/许昌市中心城区河湖水系保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f58626555d2) | 46 | — |
+| [许昌市城乡规划条例](原文/许昌市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019b9cc971603837) | 52 | — |
+| [许昌市城市市容和环境卫生管理条例](原文/许昌市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f5c6d142473) | 54 | — |
+| [许昌市城市建筑垃圾管理条例](原文/许昌市城市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f6891105646) | 30 | — |
+| [许昌市城市绿化条例](原文/许昌市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f6cd8ec5671) | 37 | — |
+| [许昌市居民住宅区消防安全管理条例](原文/许昌市居民住宅区消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f6018383260f775232) | 42 | — |
+| [许昌市文明行为促进条例](原文/许昌市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198efa09e7c58ed) | 37 | — |
+| [许昌市机动车和非道路移动机械排气污染防治条例](原文/许昌市机动车和非道路移动机械排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f55a3be55b8) | 29 | — |
+| [许昌市科技创新促进条例](原文/许昌市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d4c44fc017d50970d660be6) | 27 | — |
+| [许昌市贾鲁河保护条例](原文/许昌市贾鲁河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06f5a688d470c) | 30 | — |
+| [许昌市钧瓷文化保护和发展条例](原文/许昌市钧瓷文化保护和发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190a0aa54d860e3) | 37 | — |
+| [许昌市集中供热条例](原文/许昌市集中供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197ab0e30175bd9) | 42 | — |
+| [许昌市餐厨垃圾管理条例](原文/许昌市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06f6afb044768) | 28 | — |

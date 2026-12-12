@@ -1,10 +1,47 @@
 # 荆州市地方性法规
 
-[返回湖北省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回湖北省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **451 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **11 件**。其中 11 件合计 **451 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [荆州市中心城区机动车停车条例](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e66c77b286614)
+
+2021年10月27日荆州市人大常委会通过，2021年11月26日湖北省人大常委会批准，2022年1月1日公布，2022年3月1日施行。
+
+> 第二十五条　有下列情形之一的，应当免收机动车停车服务费：
+> （一）停车时间不足三十分钟的车辆；
+> （二）执行任务的军车、警车、消防车、救护车、救灾抢险车、邮递车、环卫车、市政设施维护维修车、殡葬车、救助管理车等；
+> （三）在市人民政府批准的免费时段和场所停放的车辆；
+> （四）根据有关法律、法规规定，应当免收停车服务费的车辆。
+
+[第 25 条 · 全条 · 查看 Lean 形式化](荆州市中心城区机动车停车条例.lean#L9)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+namespace LocalLaw.«湖北省».«荆州市».«机动车停车»
+
+/- 假定停车位于中心城区且属于本条例适用范围。时长按秒比较，
+   避免将不足三十分钟与恰满三十分钟混同。其余免收事由由事实输入给出。 -/
+def mustWaiveFee (durationSeconds : Nat) (qualifyingVehicleOnDuty
+    governmentApprovedFreeTimeAndPlace otherwiseExemptByLaw : Bool) : Bool :=
+  decide (durationSeconds < 30 * 60) || qualifyingVehicleOnDuty ||
+    governmentApprovedFreeTimeAndPlace || otherwiseExemptByLaw
+
+theorem exemptionWithoutOtherGrounds (durationSeconds : Nat) :
+    mustWaiveFee durationSeconds false false false = true ↔
+      durationSeconds < 30 * 60 := by
+  simp [mustWaiveFee]
+
+example : mustWaiveFee 1799 false false false = true := by decide
+example : mustWaiveFee 1800 false false false = false := by decide
+example : mustWaiveFee 1800 true false false = true := by decide
+```
+
+</details>
 
 ### [荆州市电动自行车管理条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c01857a6235f72216)
 
@@ -14,20 +51,37 @@
 
 [第 36 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20230301 day
+
+theorem boundary : ¬ started 20230228 ∧ started 20230301 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [荆州市电动自行车管理条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c01857a6235f72216) | 36 | [36](施行日期.lean#L1) |
-| [荆州古城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0475832b7033d) | 39 | — |
-| [荆州市中心城区机动车停车条例](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e66c77b286614) | 41 | — |
-| [荆州市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0476132a775c2) | 66 | — |
-| [荆州市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0475974670378) | 35 | — |
-| [荆州市扬尘污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a047593cdc754c) | 33 | — |
-| [荆州市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a04758fe2f7540) | 42 | — |
-| [荆州市沮漳河流域保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a04758c2610350) | 53 | — |
-| [荆州市湘鄂西苏区革命遗存保护条例](https://flk.npc.gov.cn/detail?id=ff808081774c7a3d01774cd714be0048) | 36 | — |
-| [荆州市长湖保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a04759ad6b7557) | 46 | — |
-| [荆州市餐饮服务业油烟污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a047585b0b0346) | 24 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [荆州市中心城区机动车停车条例](原文/荆州市中心城区机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e66c77b286614) | 41 | [25](荆州市中心城区机动车停车条例.lean#L9) |
+| [荆州市电动自行车管理条例](原文/荆州市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01857a6235f72216) | 36 | [36](施行日期.lean#L1) |
+| [荆州古城保护条例](原文/荆州古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0475832b7033d) | 39 | — |
+| [荆州市人民代表大会及其常务委员会立法条例](原文/荆州市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0476132a775c2) | 66 | — |
+| [荆州市养犬管理条例](原文/荆州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0475974670378) | 35 | — |
+| [荆州市扬尘污染防治条例](原文/荆州市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a047593cdc754c) | 33 | — |
+| [荆州市文明行为促进条例](原文/荆州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a04758fe2f7540) | 42 | — |
+| [荆州市沮漳河流域保护条例](原文/荆州市沮漳河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a04758c2610350) | 53 | — |
+| [荆州市湘鄂西苏区革命遗存保护条例](原文/荆州市湘鄂西苏区革命遗存保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081774c7a3d01774cd714be0048) | 36 | — |
+| [荆州市长湖保护条例](原文/荆州市长湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a04759ad6b7557) | 46 | — |
+| [荆州市餐饮服务业油烟污染防治条例](原文/荆州市餐饮服务业油烟污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a047585b0b0346) | 24 | — |

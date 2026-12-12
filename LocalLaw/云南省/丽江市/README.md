@@ -1,10 +1,44 @@
 # 丽江市地方性法规
 
-[返回云南省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **9 件**。其中 8 件合计 **315 条**，1 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **9 件**。其中 8 件合计 **315 条**，1 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [丽江市旅游条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea530a5577ea3)
+
+2021年12月28日通过，2022年1月17日云南省人大常委会批准，2022年1月25日公布。
+
+> 第二十四条
+> 旅行社组织、接待旅游者，不得指定具体购物场所。经双方协商一致或者旅游者要求，且不影响其他旅游者行程安排的，可以安排旅游者自愿购物。
+
+[第 24 条 · 全文 · 查看 Lean 形式化](丽江市旅游条例.lean#L14)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+def compliesWithVenueRule (designatesSpecificVenue : Bool) : Prop :=
+  designatesSpecificVenue = false
+
+def mayArrangeVoluntaryShopping (agreed requested affectsOtherItineraries : Bool) : Prop :=
+  (agreed = true ∨ requested = true) ∧ affectsOtherItineraries = false
+
+theorem itinerary_impact_precludes_voluntary_shopping (agreed requested : Bool) :
+    ¬ mayArrangeVoluntaryShopping agreed requested true := by
+  intro permitted
+  cases permitted.2
+
+example : compliesWithVenueRule false := by unfold compliesWithVenueRule; decide
+example : ¬ compliesWithVenueRule true := by unfold compliesWithVenueRule; decide
+example : mayArrangeVoluntaryShopping true false false := by unfold mayArrangeVoluntaryShopping; decide
+example : mayArrangeVoluntaryShopping false true false := by unfold mayArrangeVoluntaryShopping; decide
+example : ¬ mayArrangeVoluntaryShopping false false false := by unfold mayArrangeVoluntaryShopping; decide
+example : ¬ mayArrangeVoluntaryShopping false true true := by unfold mayArrangeVoluntaryShopping; decide
+```
+
+</details>
 
 ### [丽江市漾弓江流域水生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff808181987f0d790198981dfd7b0bdc)
 
@@ -14,18 +48,35 @@
 
 [第 29 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20251001 day
+
+theorem boundary : ¬ started 20250930 ∧ started 20251001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [丽江市漾弓江流域水生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff808181987f0d790198981dfd7b0bdc) | 29 | [29](施行日期.lean#L1) |
-| [丽江市乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dc163a17f5a72) | 21 | — |
-| [丽江市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760196604083d133da) | 63 | — |
-| [丽江市人民代表大会常务委员会关于加强丽江市中心城区建筑风貌管控的决定](https://flk.npc.gov.cn/detail?id=ff80818188d322d50189050804fc38cf) | 待核 | — |
-| [丽江市城市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c9ea261c42411) | 44 | — |
-| [丽江市城市管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e865c71ea) | 47 | — |
-| [丽江市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80808174915f3601749f096cd505d5) | 36 | — |
-| [丽江市旅游条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea530a5577ea3) | 38 | — |
-| [丽江市集中式饮用水水源地保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176641d07c16d70) | 37 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [丽江市旅游条例](原文/丽江市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea530a5577ea3) | 38 | [24](丽江市旅游条例.lean#L14) |
+| [丽江市漾弓江流域水生态环境保护条例](原文/丽江市漾弓江流域水生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181987f0d790198981dfd7b0bdc) | 29 | [29](施行日期.lean#L1) |
+| [丽江市乡村清洁条例](原文/丽江市乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dc163a17f5a72) | 21 | — |
+| [丽江市人民代表大会及其常务委员会立法条例](原文/丽江市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196604083d133da) | 63 | — |
+| [丽江市人民代表大会常务委员会关于加强丽江市中心城区建筑风貌管控的决定](原文/丽江市人民代表大会常务委员会关于加强丽江市中心城区建筑风貌管控的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d50189050804fc38cf) | 待核 | — |
+| [丽江市城市生活垃圾分类管理条例](原文/丽江市城市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c9ea261c42411) | 44 | — |
+| [丽江市城市管理条例](原文/丽江市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e865c71ea) | 47 | — |
+| [丽江市文明行为促进条例](原文/丽江市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174915f3601749f096cd505d5) | 36 | — |
+| [丽江市集中式饮用水水源地保护条例](原文/丽江市集中式饮用水水源地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176641d07c16d70) | 37 | — |

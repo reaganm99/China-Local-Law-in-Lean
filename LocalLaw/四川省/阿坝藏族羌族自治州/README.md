@@ -1,10 +1,40 @@
 # 阿坝藏族羌族自治州地方性法规
 
-[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **269 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **6 件**。其中 6 件合计 **269 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [阿坝藏族羌族自治州藏语言文字条例](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834)
+
+国家库索引 2018-08-06 公布，2018-09-01 施行。
+
+> 第十三条　自治州自治条例、单行条例、地方性法规、规章以及重要文告、决议、决定、命令等的发布，应当同时规范使用藏文和国家通用文字。
+
+[第 13 条 · 全条 · 查看 Lean 形式化](阿坝藏族羌族自治州藏语言文字条例.lean#L12)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 输入为第十三条所列文件在条例适用范围内的一次发布。第二条规定，藏语言文字
+的使用、管理在自治州辖区内适用，茂县和民族乡除外。两个输入分别表示此次发布
+是否规范使用相应文字。 -/
+def meetsArticle13 (standardTibetan standardNationalScript : Bool) : Bool :=
+  standardTibetan && standardNationalScript
+
+theorem both_required (standardTibetan standardNationalScript : Bool) :
+    meetsArticle13 standardTibetan standardNationalScript = true ↔
+      standardTibetan = true ∧ standardNationalScript = true := by
+  simp [meetsArticle13]
+
+example : meetsArticle13 true false = false := by decide
+example : meetsArticle13 false true = false := by decide
+example : meetsArticle13 true true = true := by decide
+```
+
+</details>
 
 ### [阿坝藏族羌族自治州红色资源保护传承条例](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0)
 
@@ -14,15 +44,32 @@
 
 [第 47 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20230601 day
+
+theorem boundary : ¬ started 20230531 ∧ started 20230601 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [阿坝藏族羌族自治州红色资源保护传承条例](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0) | 47 | [47](施行日期.lean#L1) |
-| [阿坝藏族羌族自治州文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ccecf0438d3) | 36 | — |
-| [阿坝藏族羌族自治州文物保护条例](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017350764a184d8e) | 33 | — |
-| [阿坝藏族羌族自治州森林草原防灭火条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fe143ab15526) | 52 | — |
-| [阿坝藏族羌族自治州立法条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016435fd957774ff) | 61 | — |
-| [阿坝藏族羌族自治州藏语言文字条例](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834) | 40 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [阿坝藏族羌族自治州藏语言文字条例](原文/阿坝藏族羌族自治州藏语言文字条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834) | 40 | [13](阿坝藏族羌族自治州藏语言文字条例.lean#L12) |
+| [阿坝藏族羌族自治州红色资源保护传承条例](原文/阿坝藏族羌族自治州红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bc7ee3b455f0) | 47 | [47](施行日期.lean#L1) |
+| [阿坝藏族羌族自治州文明行为促进条例](原文/阿坝藏族羌族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855ccecf0438d3) | 36 | — |
+| [阿坝藏族羌族自治州文物保护条例](原文/阿坝藏族羌族自治州文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017350764a184d8e) | 33 | — |
+| [阿坝藏族羌族自治州森林草原防灭火条例](原文/阿坝藏族羌族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fe143ab15526) | 52 | — |
+| [阿坝藏族羌族自治州立法条例](原文/阿坝藏族羌族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a016435fd957774ff) | 61 | — |

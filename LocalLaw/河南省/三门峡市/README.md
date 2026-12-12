@@ -1,34 +1,97 @@
 # 三门峡市地方性法规
 
-[返回河南省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **430 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **12 件**。其中 12 件合计 **430 条**，0 件条数待核。已开始 1 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
 ### [三门峡市古树名木保护条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bb118c21b4197)
 
-索引公布日 2025-12-25。
+2025-12-25公布，自2026-03-01施行。
+
+> 第九条　对古树按照下列标准实行分级保护：
+> （一）树龄五百年以上的，实行一级保护；
+> （二）树龄三百年以上不满五百年的，实行二级保护；
+> （三）树龄一百年以上不满三百年的，实行三级保护。
+> 对名木均实行一级保护，不受树龄限制。
+
+[第 9 条 · 全条 · 查看 Lean 形式化](三门峡市古树名木保护条例.lean#L12)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+inductive ProtectionLevel where
+  | first
+  | second
+  | third
+  deriving DecidableEq
+
+-- 适用于已认定的名木，以及评定树龄等级的非名木树木。
+-- excludedForestTree 表示属于第三条所排除的人工培育、以生产木材为主要目的的
+-- 商品林中的树木；该排除条件仅用于判断古树，不用于判断名木。
+def protectionLevel (age : Nat) (notable excludedForestTree : Bool) :
+    Option ProtectionLevel :=
+  if notable then some .first
+  else if excludedForestTree then none
+  else if 500 ≤ age then some .first
+  else if 300 ≤ age then some .second
+  else if 100 ≤ age then some .third
+  else none
+
+theorem notableTreeAlwaysFirstLevel (age : Nat) (excludedForestTree : Bool) :
+    protectionLevel age true excludedForestTree = some .first := by
+  simp [protectionLevel]
+
+example : protectionLevel 99 false false = none := by decide
+example : protectionLevel 100 false false = some .third := by decide
+example : protectionLevel 299 false false = some .third := by decide
+example : protectionLevel 300 false false = some .second := by decide
+example : protectionLevel 499 false false = some .second := by decide
+example : protectionLevel 500 false false = some .first := by decide
+example : protectionLevel 500 false true = none := by decide
+example : protectionLevel 25 true false = some .first := by decide
+```
+
+</details>
 
 > 第二十九条　本条例自2026年3月1日起施行。
 
 [第 29 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260301 day
+
+theorem boundary : ¬ started 20260228 ∧ started 20260301 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [三门峡市古树名木保护条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bb118c21b4197) | 29 | [29](施行日期.lean#L1) |
-| [三门峡市仰韶文化遗址保护条例](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018bb1ba7b314ae5) | 32 | — |
-| [三门峡市传统村落保护条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a6b52ea8762fa) | 26 | — |
-| [三门峡市城市环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0804fb1a31ace) | 47 | — |
-| [三门峡市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0804ee9fb1ac5) | 50 | — |
-| [三门峡市居家社区养老服务促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01945d715b7a32bc) | 39 | — |
-| [三门峡市山体保护条例](https://flk.npc.gov.cn/detail?id=ff8081817d4c44ae017d509beb270c7b) | 35 | — |
-| [三门峡市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0804181b21a1a) | 42 | — |
-| [三门峡市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819150458d019197fd460c2a5b) | 29 | — |
-| [三门峡市白天鹅及其栖息地保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0805036c30e6b) | 39 | — |
-| [三门峡市红色资源保护利用条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184ec4d1d3f5a5f) | 32 | — |
-| [河南小秦岭国家级自然保护区条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a080509e080e6c) | 30 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [三门峡市古树名木保护条例](原文/三门峡市古树名木保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bb118c21b4197) | 29 | [9](三门峡市古树名木保护条例.lean#L12) · [29](施行日期.lean#L1) |
+| [三门峡市仰韶文化遗址保护条例](原文/三门峡市仰韶文化遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018bb1ba7b314ae5) | 32 | — |
+| [三门峡市传统村落保护条例](原文/三门峡市传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a6b52ea8762fa) | 26 | — |
+| [三门峡市城市环境卫生管理条例](原文/三门峡市城市环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0804fb1a31ace) | 47 | — |
+| [三门峡市大气污染防治条例](原文/三门峡市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0804ee9fb1ac5) | 50 | — |
+| [三门峡市居家社区养老服务促进条例](原文/三门峡市居家社区养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01945d715b7a32bc) | 39 | — |
+| [三门峡市山体保护条例](原文/三门峡市山体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d4c44ae017d509beb270c7b) | 35 | — |
+| [三门峡市文明行为促进条例](原文/三门峡市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0804181b21a1a) | 42 | — |
+| [三门峡市电梯安全管理条例](原文/三门峡市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019197fd460c2a5b) | 29 | — |
+| [三门峡市白天鹅及其栖息地保护条例](原文/三门峡市白天鹅及其栖息地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0805036c30e6b) | 39 | — |
+| [三门峡市红色资源保护利用条例](原文/三门峡市红色资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184ec4d1d3f5a5f) | 32 | — |
+| [河南小秦岭国家级自然保护区条例](原文/河南小秦岭国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a080509e080e6c) | 30 | — |

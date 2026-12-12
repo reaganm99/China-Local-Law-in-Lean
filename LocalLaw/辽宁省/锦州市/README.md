@@ -1,10 +1,49 @@
 # 锦州市地方性法规
 
-[返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [统计口径](../../../SCOPE.md)
+[返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **13 件**。其中 13 件合计 **324 条**，0 件条数待核。已开始 1 件，含 0 条规则和 1 条施行日。
+候选 **13 件**。其中 13 件合计 **324 条**，0 件条数待核。已开始 2 件，含 1 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
+
+### [锦州市电动自行车管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193523d104d7306)
+
+2024年第二次修正，2024年10月29日公布，2025年2月1日施行。
+
+> 第十八条　违反本条例第十二条第二项规定，在道路上行驶的电动自行车的驾驶人、乘车人不规范佩戴安全头盔的，由公安机关交通管理部门责令改正，给予教育；拒不改正的，处二十元罚款。
+> 违反第十二条第九项规定，在道路上驾驶电动自行车以手持方式使用电话的，由公安机关交通管理部门处三十元罚款。
+
+[第 18 条 · 第一款 · 查看 Lean 形式化](锦州市电动自行车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 对象为电动自行车驾驶人或乘车人。这里只判断第一款的处理分支。 -/
+inductive HelmetOutcome where
+  | noHelmetMeasure
+  | correctionAndEducation
+  | fine (yuan : Nat)
+  deriving DecidableEq
+
+def helmetOutcome (onRoad properlyWorn refusedCorrection : Bool) : HelmetOutcome :=
+  if onRoad && !properlyWorn then
+    if refusedCorrection then .fine 20 else .correctionAndEducation
+  else
+    .noHelmetMeasure
+
+theorem fine_twenty_iff (onRoad properlyWorn refusedCorrection : Bool) :
+    helmetOutcome onRoad properlyWorn refusedCorrection = .fine 20 ↔
+      onRoad = true ∧ properlyWorn = false ∧ refusedCorrection = true := by
+  cases onRoad <;> cases properlyWorn <;> cases refusedCorrection <;> decide
+
+example : helmetOutcome true false false = .correctionAndEducation := by decide
+example : helmetOutcome true false true = .fine 20 := by decide
+example : helmetOutcome true true false = .noHelmetMeasure := by decide
+example : helmetOutcome false false true = .noHelmetMeasure := by decide
+```
+
+</details>
 
 ### [锦州市森林防火条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019469e09da86dda)
 
@@ -14,22 +53,39 @@
 
 [第 24 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
 
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20250201 day
+
+theorem boundary : ¬ started 20250131 ∧ started 20250201 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ## 法规目录
 
-此表用于选题。未逐件核定效力，条数待核的文本不计入条文分母。
+点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
-| 法规及法源 | 可计条数 | 已形式化条号 |
-|---|---:|---|
-| [锦州市森林防火条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019469e09da86dda) | 24 | [24](施行日期.lean#L1) |
-| [锦州市人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5a5e62435a7) | 74 | — |
-| [锦州市城市公园管理条例](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfb65b890af9) | 23 | — |
-| [锦州市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018591bad9452697) | 22 | — |
-| [锦州市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9e01a779cb) | 20 | — |
-| [锦州市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9eed8779db) | 20 | — |
-| [锦州市海岸带保护与利用管理条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019abe188ae960db) | 21 | — |
-| [锦州市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0bd9efd157d2b) | 15 | — |
-| [锦州市电动自行车管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193523d104d7306) | 23 | — |
-| [锦州市畜禽养殖污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9f08dd79dc) | 21 | — |
-| [锦州市红色资源保护与传承条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cf84e93c81f2f) | 31 | — |
-| [锦州市违法建设治理规定](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d36578a3635a7) | 9 | — |
-| [锦州市锦凌水库饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfbc1beb0b2e) | 21 | — |
+| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
+|---|---|---:|---|
+| [锦州市电动自行车管理条例](原文/锦州市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193523d104d7306) | 23 | [18](锦州市电动自行车管理条例.lean#L11) |
+| [锦州市森林防火条例](原文/锦州市森林防火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019469e09da86dda) | 24 | [24](施行日期.lean#L1) |
+| [锦州市人民代表大会及其常务委员会立法条例](原文/锦州市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5a5e62435a7) | 74 | — |
+| [锦州市城市公园管理条例](原文/锦州市城市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfb65b890af9) | 23 | — |
+| [锦州市城市市容和环境卫生管理条例](原文/锦州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018591bad9452697) | 22 | — |
+| [锦州市大气污染防治条例](原文/锦州市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9e01a779cb) | 20 | — |
+| [锦州市文明行为促进条例](原文/锦州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9eed8779db) | 20 | — |
+| [锦州市海岸带保护与利用管理条例](原文/锦州市海岸带保护与利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019abe188ae960db) | 21 | — |
+| [锦州市生活垃圾分类管理条例](原文/锦州市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0bd9efd157d2b) | 15 | — |
+| [锦州市畜禽养殖污染防治条例](原文/锦州市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9f08dd79dc) | 21 | — |
+| [锦州市红色资源保护与传承条例](原文/锦州市红色资源保护与传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cf84e93c81f2f) | 31 | — |
+| [锦州市违法建设治理规定](原文/锦州市违法建设治理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d36578a3635a7) | 9 | — |
+| [锦州市锦凌水库饮用水水源保护条例](原文/锦州市锦凌水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfbc1beb0b2e) | 21 | — |
