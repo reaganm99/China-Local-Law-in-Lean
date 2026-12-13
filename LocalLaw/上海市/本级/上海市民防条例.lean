@@ -124,3 +124,36 @@ example : requiresCivilDefenceConsultation true false = false := rfl
 example : requiresCivilDefenceConsultation false true = false := rfl
 
 end LocalLaw.«上海市».«本级».«上海市民防条例»
+
+
+/- 《上海市民防条例》
+上海市人民代表大会常务委员会 · 索引公布日 2018-12-20，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb0a2b9d7551
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市民防条例».Extra17
+
+/- 原文
+第十七条　民防通信、防空警报设施必须保持良好使用状态。
+通信、广播、电视系统战时必须优先传递、发放防空警报信号。
+-/
+
+/- 第十七条两类设施的状态要求。只核对已查明用途和状态的单个设施，是否属于两类法定对象之一且未保持良好使用状态。类别、状态由外部给定，不涉及设施的技术条件。 -/
+def conditionMissing (communications warning good : Bool) : Bool :=
+  (communications || warning) && !good
+
+theorem goodConditionExcludesBreach (communications warning : Bool) :
+    conditionMissing communications warning true = false := by
+  simp [conditionMissing]
+
+theorem conditionMissingIff (communications warning good : Bool) :
+    conditionMissing communications warning good = true ↔
+      (communications = true ∨ warning = true) ∧ good = false := by
+  simp [conditionMissing]
+
+example : conditionMissing true false false = true := by decide
+example : conditionMissing false true false = true := by decide
+example : conditionMissing true true true = false := by decide
+example : conditionMissing false false false = false := by decide
+
+end LocalLaw.«上海市».«本级».«上海市民防条例».Extra17

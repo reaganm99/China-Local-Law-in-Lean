@@ -1891,6 +1891,8 @@ import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录46408»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录46409»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录46410»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4701»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录47101»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录47102»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4801»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4901»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录5001»

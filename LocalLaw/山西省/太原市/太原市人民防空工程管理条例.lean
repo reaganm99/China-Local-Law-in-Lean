@@ -247,3 +247,42 @@ example : cancelDesignQualification false true = true := by decide
 example : cancelDesignQualification false false = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市人民防空工程管理条例».Extra1
+
+
+/- 《太原市人民防空工程管理条例》
+太原市人民代表大会常务委员会 · 施行日 2011-09-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128171d8857b5
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市人民防空工程管理条例».Extra14
+
+/- 原文
+第十四条　地下空间开发利用的工程项目，按照不低于地下建筑总面积的百分之十五修建防护级别为六级以上的防空地下室。
+-/
+
+/- 第十四条配建面积比例和项目范围。仅比较地下空间开发利用项目中符合条文要求的配建面积与地下建筑总面积。两项均按相同面积单位的非负整数输入，合格面积归属与等级由外部认定。总面积须为正，合格部分不超过总面积。未命中可能是数据无效、项目不适用或比例不足。 -/
+def meetsAreaShare (withinScope : Bool) (total eligible : Nat) : Bool :=
+  withinScope && decide (0 < total ∧ eligible ≤ total ∧ 15 * total ≤ 100 * eligible)
+
+theorem meetsAreaShareIff (total eligible : Nat) (positive : 0 < total)
+    (bounded : eligible ≤ total) :
+    meetsAreaShare true total eligible = true ↔ 3 * total ≤ 20 * eligible := by
+  simp only [meetsAreaShare, Bool.true_and, decide_eq_true_eq]
+  omega
+
+theorem moreEligibleArea (total prior current : Nat)
+    (passes : meetsAreaShare true total prior = true)
+    (larger : prior ≤ current) (bounded : current ≤ total) :
+    meetsAreaShare true total current = true := by
+  simp only [meetsAreaShare, Bool.true_and, decide_eq_true_eq] at passes ⊢
+  omega
+
+example : meetsAreaShare true 100 15 = true := by decide
+example : meetsAreaShare true 100 14 = false := by decide
+example : meetsAreaShare true 101 15 = false := by decide
+example : meetsAreaShare true 101 16 = true := by decide
+example : meetsAreaShare true 0 0 = false := by decide
+example : meetsAreaShare true 10 11 = false := by decide
+example : meetsAreaShare false 100 15 = false := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市人民防空工程管理条例».Extra14
