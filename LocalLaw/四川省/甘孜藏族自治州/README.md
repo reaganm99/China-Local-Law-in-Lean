@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **232 条**，0 件条数待核。已开始 6 件，含 163 条规则和 5 条施行日。
+候选 **6 件**。其中 6 件合计 **232 条**，0 件条数待核。已开始 6 件，含 174 条规则和 5 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -93,6 +93,156 @@ theorem relocation_requires_owner_consent (outside item finding : Bool) :
 
 example : protectiveRelocationAllowed true true true true = true := rfl
 example : protectiveRelocationAllowed true true false true = false := rfl
+```
+
+</details>
+
+### [甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0173503d56c04cd7)
+
+索引公布日 2020-06-23，施行日 2020-09-01。
+
+> 第一条　为了规范河道采砂行为，保障河道防洪和涉河工程安全，维护河道河势稳定，保护河道生态环境，根据《中华人民共和国民族区域自治法》《中华人民共和国河道管理条例》《四川省河道采砂管理条例》《甘孜藏族自治州自治条例》等法律法规的规定，结合甘孜藏族自治州（以下简称自治州）实际，制定本补充规定。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。规制秩序、保障防洪和涉河工程安全、维持河势稳定及保护河道生态 -/
+inductive SandMiningPurpose where
+  | regulateMining | floodSafety | projectSafety | channelStability | ecology
+  deriving DecidableEq
+
+def statedMiningPurposes : List SandMiningPurpose :=
+  [.regulateMining, .floodSafety, .projectSafety, .channelStability, .ecology]
+
+theorem safetyAndStabilityAreSeparatePurposes :
+    SandMiningPurpose.floodSafety ∈ statedMiningPurposes ∧
+    SandMiningPurpose.projectSafety ∈ statedMiningPurposes ∧
+    SandMiningPurpose.channelStability ∈ statedMiningPurposes ∧
+    SandMiningPurpose.projectSafety ≠ SandMiningPurpose.channelStability := by decide
+
+example : SandMiningPurpose.ecology ∈ statedMiningPurposes := by decide
+example : statedMiningPurposes ≠ [.regulateMining] := by decide
+```
+
+</details>
+
+> 第二条　在自治州行政区域内从事河道采砂及其管理活动，适用本补充规定。
+> 本补充规定所称河道，包括天然水道、人工水道、湖泊、水库、行洪区、蓄洪区、滞洪区等。
+
+[第 2 条 · 地域和事项 · 查看 Lean 形式化](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域和事项。适用于州行政区域内河道采砂及管理活动，河道定义所列类别为例示 -/
+inductive SandMiningActivity where
+  | extraction | administration | unrelated
+  deriving DecidableEq
+
+inductive NamedWaterBody where
+  | naturalChannel | artificialChannel | lake | reservoir
+  | floodConveyance | floodStorage | floodDetention
+  deriving DecidableEq
+
+def listedWaterBodies : List NamedWaterBody :=
+  [.naturalChannel, .artificialChannel, .lake, .reservoir,
+   .floodConveyance, .floodStorage, .floodDetention]
+
+def supplementApplies (withinPrefecture riverActivity : Bool)
+    (activity : SandMiningActivity) : Bool :=
+  withinPrefecture && riverActivity && decide (activity ≠ .unrelated)
+
+theorem managementInAutonomousPrefectureCovered :
+    supplementApplies true true .administration = true := by decide
+
+example : supplementApplies false true .administration = false := by decide
+example : supplementApplies true false .extraction = false := by decide
+example : NamedWaterBody.floodDetention ∈ listedWaterBodies := by decide
+```
+
+</details>
+
+> 第二十一条　自治州、县（市）人民政府水行政主管部门履行河道采砂管理工作职责所需经费，由同级地方财政通过一般公共预算安排予以保障。
+
+[第 21 条 · 经费保障 · 查看 Lean 形式化](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经费保障。自治州或者县（市）水行政主管部门履行河道采砂管理职责的经费由同级地方财政通过一般公共预算安排 -/
+inductive WaterAuthorityLevel where
+  | prefecture | countyOrCity
+  deriving DecidableEq
+
+inductive SandMiningBudget where
+  | generalPublic | other
+  deriving DecidableEq
+
+def hasRequiredFundingRoute
+    (authority treasury : WaterAuthorityLevel) (budget : SandMiningBudget) : Bool :=
+  decide (authority = treasury ∧ budget = .generalPublic)
+
+theorem eachWaterAuthorityUsesItsOwnLevelBudget (level : WaterAuthorityLevel) :
+    hasRequiredFundingRoute level level .generalPublic = true := by
+  cases level <;> decide
+
+example : hasRequiredFundingRoute .countyOrCity .prefecture .generalPublic = false := by decide
+example : hasRequiredFundingRoute .prefecture .prefecture .other = false := by decide
+```
+
+</details>
+
+> 第二十二条　河道采砂监督管理部门及其工作人员不履行河道采砂监管职责，造成生态环境损害的，按照有关规定追究责任。
+
+[第 22 条 · 监管失职责任 · 查看 Lean 形式化](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L86)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监管失职责任。监督管理部门或其工作人员不履行监管职责并造成生态环境损害，按有关规定追责 -/
+inductive SandMiningActor where
+  | supervisoryDepartment | supervisoryStaff | other
+  deriving DecidableEq
+
+def triggersSandMiningAccountability (actor : SandMiningActor)
+    (failedDuty causedEcologicalDamage : Bool) : Bool :=
+  decide (actor ≠ .other) && failedDuty && causedEcologicalDamage
+
+theorem supervisoryFailureCausingEcologicalDamageTriggersAccountability :
+    triggersSandMiningAccountability .supervisoryDepartment true true = true ∧
+    triggersSandMiningAccountability .supervisoryStaff true true = true := by decide
+
+example : triggersSandMiningAccountability .supervisoryStaff true false = false := by decide
+example : triggersSandMiningAccountability .other true true = false := by decide
+```
+
+</details>
+
+> 第二十八条　本补充规定自2020年9月1日起施行。
+
+[第 28 条 · 施行起点 · 查看 Lean 形式化](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行起点。2020年9月1日起施行 -/
+def reachedSandMiningCommencement (year month day : Nat) : Bool :=
+  decide (2020 < year ∨
+    year = 2020 ∧ (9 < month ∨ month = 9 ∧ 1 ≤ day))
+
+theorem sandMiningSupplementCommencementBoundary :
+    reachedSandMiningCommencement 2020 9 1 = true ∧
+    reachedSandMiningCommencement 2020 8 31 = false := by decide
+
+example : reachedSandMiningCommencement 2020 9 1 = true := by decide
+example : reachedSandMiningCommencement 2020 8 31 = false := by decide
 ```
 
 </details>
@@ -276,8 +426,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [甘孜藏族自治州人民代表大会及其常务委员会立法条例](原文/甘孜藏族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965ce0a5a27f10) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L16) · [第 8 条 · 主体许可行为](条文补录901.lean#L12) · [第 9 条 · 并列行为核对](条文补录2301.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L20) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 12 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 13 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 15 条 · 并列行为核对](条文补录2301.lean#L26) · [第 16 条 · 条件义务](条文补录401.lean#L28) · [第 17 条 · 条件义务](条文补录401.lean#L41) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 22 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 23 条 · 并列行为核对](条文补录2301.lean#L40) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 25 条 · 过半数](条文补录101.lean#L13) · [第 26 条 · 条件义务](条文补录401.lean#L54) · [第 27 条 · 日数余量](条文补录001.lean#L14) · [第 28 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 29 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 30 条 · 明确事项核对](条文补录3001.lean#L25) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 35 条 · 阶段义务](条文补录501.lean#L15) · [第 36 条 · 报告报送要求](条文补录2401.lean#L11) · [37](甘孜藏族自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 38 条 · 过半数](条文补录101.lean#L26) · [第 39 条 · 可选决策程序](条文补录3101.lean#L54) · [第 40 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 41 条 · 可选决策程序](条文补录3101.lean#L68) · [第 42 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 44 条 · 主体许可行为](条文补录901.lean#L25) · [第 45 条 · 阶段义务](条文补录501.lean#L28) · [第 46 条 · 条件义务](条文补录401.lean#L67) · [第 47 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 48 条 · 施行日](条文补录14201.lean#L14) |
-| [甘孜藏族自治州传统村落保护与利用条例](原文/甘孜藏族自治州传统村落保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da1401837cb43418582f) | 40 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14012.lean#L11) · [第 2 条 · 完整前件与适用依据分支](条文补录14009.lean#L11) · [第 3 条 · 并列工作原则逐项记录](条文补录14024.lean#L12) · [第 4 条 · 机构身份与职责记录](条文补录14020.lean#L10) · [第 5 条 · 指定主体实际经办的核对](条文补录14019.lean#L10) · [第 6 条 · 列举前两项归类核对](条文补录14015.lean#L11) · [第 8 条 · 适用语境与行使权利](条文补录14029.lean#L11) · [第 9 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [第 10 条 · 适用语境与履行义务](条文补录14029.lean#L28) · [第 11 条 · 指定主体实际经办的核对](条文补录14019.lean#L44) · [第 12 条 · 择一事由的触发](条文补录14013.lean#L12) · [第 13 条 · 机构身份与应办事项记录](条文补录14020.lean#L28) · [第 14 条 · 按项核对办理要求](条文补录14016.lean#L12) · [15](甘孜藏族自治州传统村落保护与利用条例.lean#L11) · [第 16 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 17 条 · 列举事项的分项归属](条文补录14013.lean#L29) · [第 18 条 · 会同办理](条文补录14025.lean#L13) · [19](甘孜藏族自治州传统村落保护与利用条例.lean#L31) · [第 20 条 · 同句分段核对义务与义务](条文补录14021.lean#L12) · [第 23 条 · 指定事件之前的办理记录](条文补录14014.lean#L10) · [第 24 条 · 完整前件与指定办理分支](条文补录14009.lean#L28) · [第 27 条 · 适用语境与履行义务](条文补录14029.lean#L45) · [第 28 条 · 同一义务下的连续要求记录](条文补录14002.lean#L28) · [第 29 条 · 同一义务下的连续要求记录](条文补录14002.lean#L45) · [第 31 条 · 适用语境与履行义务](条文补录14029.lean#L62) · [第 33 条 · 工作措施与目标分列核对](条文补录14023.lean#L12) · [第 35 条 · 完整前件与可选分支](条文补录14009.lean#L45) · [第 36 条 · 同一义务下的连续要求记录](条文补录14002.lean#L62) · [第 37 条 · 同一义务下的连续要求记录](条文补录14002.lean#L79) · [第 38 条 · 列举行为择一核对](条文补录14004.lean#L11) · [第 39 条 · 刑事责任分支](条文补录14027.lean#L13) · [第 40 条 · 施行日](条文补录14201.lean#L31) |
+| [甘孜藏族自治州传统村落保护与利用条例](原文/甘孜藏族自治州传统村落保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da1401837cb43418582f) | 40 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14012.lean#L11) · [第 2 条 · 完整前件与适用依据分支](条文补录14009.lean#L11) · [第 3 条 · 并列工作原则逐项记录](条文补录14024.lean#L12) · [第 4 条 · 机构身份与职责记录](条文补录14020.lean#L10) · [第 5 条 · 指定主体实际经办的核对](条文补录14019.lean#L10) · [第 6 条 · 列举前两项归类核对](条文补录14015.lean#L11) · [第 8 条 · 适用语境与行使权利](条文补录14029.lean#L11) · [第 9 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [第 10 条 · 适用语境与履行义务](条文补录14029.lean#L28) · [第 11 条 · 指定主体实际经办的核对](条文补录14019.lean#L44) · [第 12 条 · 择一事由的触发](条文补录14013.lean#L12) · [第 13 条 · 机构身份与应办事项记录](条文补录14020.lean#L28) · [第 14 条 · 按项核对办理要求](条文补录14016.lean#L12) · [15](甘孜藏族自治州传统村落保护与利用条例.lean#L11) · [第 16 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 17 条 · 列举事项的分项归属](条文补录14013.lean#L29) · [第 18 条 · 会同办理](条文补录14025.lean#L13) · [19](甘孜藏族自治州传统村落保护与利用条例.lean#L31) · [第 20 条 · 同句分段核对义务与义务](条文补录14021.lean#L12) · [第 23 条 · 指定事件之前的办理记录](条文补录14014.lean#L10) · [第 24 条 · 完整前件与指定办理分支](条文补录14009.lean#L28) · [第 26 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 27 条 · 适用语境与履行义务](条文补录14029.lean#L45) · [第 28 条 · 同一义务下的连续要求记录](条文补录14002.lean#L28) · [第 29 条 · 同一义务下的连续要求记录](条文补录14002.lean#L45) · [第 31 条 · 适用语境与履行义务](条文补录14029.lean#L62) · [第 33 条 · 工作措施与目标分列核对](条文补录14023.lean#L12) · [第 35 条 · 完整前件与可选分支](条文补录14009.lean#L45) · [第 36 条 · 同一义务下的连续要求记录](条文补录14002.lean#L62) · [第 37 条 · 同一义务下的连续要求记录](条文补录14002.lean#L79) · [第 38 条 · 列举行为择一核对](条文补录14004.lean#L11) · [第 39 条 · 刑事责任分支](条文补录14027.lean#L13) · [第 40 条 · 施行日](条文补录14201.lean#L31) |
+| [甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定](原文/甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0173503d56c04cd7) | 28 | [1](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L11) · [2](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L32) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 4 条 · 分项义务](条文补录301.lean#L36) · [第 5 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 6 条 · 办理程度核对](条文补录2501.lean#L13) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 9 条 · 全部条件](条文补录001.lean#L30) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 11 条 · 禁止行为](条文补录001.lean#L49) · [第 12 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 13 条 · 编制文件](条文补录1601.lean#L12) · [第 14 条 · 条件义务](条文补录401.lean#L80) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 19 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 20 条 · 主体许可行为](条文补录901.lean#L38) · [21](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L62) · [22](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L86) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 25 条 · 责令停止事项核对](条文补录8901.lean#L26) · [第 26 条 · 责令改正事项核对](条文补录8901.lean#L41) · [第 27 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [28](甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.lean#L106) |
 | [甘孜藏族自治州文明行为促进条例](原文/甘孜藏族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ca57ec40405cc) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14012.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14028.lean#L11) · [第 3 条 · 协同原则与两端核对](条文补录14022.lean#L11) · [第 4 条 · 机构身份与职责记录](条文补录14020.lean#L46) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L64) · [第 6 条 · 机构身份与应办事项记录](条文补录14020.lean#L82) · [第 19 条 · 适用语境与履行义务](条文补录14029.lean#L79) · [第 20 条 · 机构身份与应办事项记录](条文补录14020.lean#L100) · [第 21 条 · 机构身份与应办事项记录](条文补录14020.lean#L118) · [22](甘孜藏族自治州文明行为促进条例.lean#L11) · [第 23 条 · 职责清单中适用项目的记录](条文补录14013.lean#L46) · [第 24 条 · 指定主体实际经办的核对](条文补录14019.lean#L61) · [第 25 条 · 同一义务下的连续要求记录](条文补录14002.lean#L96) · [第 29 条 · 适用语境与履行义务](条文补录14029.lean#L96) · [第 30 条 · 同一义务下的连续要求记录](条文补录14002.lean#L113) · [31](甘孜藏族自治州文明行为促进条例.lean#L26) · [第 32 条 · 处理依据转引核对](条文补录14010.lean#L11) · [第 33 条 · 处分对象与直接责任核对](条文补录14011.lean#L11) · [第 34 条 · 施行日](条文补录14201.lean#L45) |
-| [甘孜藏族自治州森林草原防灭火条例](原文/甘孜藏族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b33f75092454) | 53 | [4](甘孜藏族自治州森林草原防灭火条例.lean#L11) · [5](甘孜藏族自治州森林草原防灭火条例.lean#L27) · [第 6 条 · 正向行为及其限定核对](条文补录14026.lean#L12) · [第 10 条 · 指定主体实际经办的核对](条文补录14019.lean#L78) · [第 11 条 · 列举前两项分别核对](条文补录14015.lean#L28) · [第 14 条 · 适用语境与履行义务](条文补录14029.lean#L113) · [第 17 条 · 适用语境与选择办理](条文补录14029.lean#L130) · [第 18 条 · 适用语境与履行义务](条文补录14029.lean#L147) · [第 21 条 · 适用语境与履行义务](条文补录14029.lean#L164) · [第 23 条 · 完整前件与应办分支](条文补录14009.lean#L62) · [第 24 条 · 公示公开要求](条文补录14008.lean#L11) · [第 25 条 · 适用语境与履行义务](条文补录14029.lean#L181) · [第 28 条 · 适用语境与选择办理](条文补录14029.lean#L198) · [第 30 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 31 条 · 同一义务下的连续要求记录](条文补录14002.lean#L130) · [第 32 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 40 条 · 实际情况和需要核对](条文补录14001.lean#L11) · [第 42 条 · 适用语境与履行义务](条文补录14029.lean#L215) · [第 49 条 · 同版引条前件](条文补录14007.lean#L12) · [第 50 条 · 责令事项及前提核对](条文补录14010.lean#L29) · [第 51 条 · 追责前提及认定核对](条文补录14010.lean#L47) · [第 52 条 · 转引依据与办理记录](条文补录14018.lean#L10) · [第 53 条 · 施行日](条文补录14201.lean#L59) |
-| [甘孜藏族自治州饮用水水源保护条例](原文/甘孜藏族自治州饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b8fcba0337b) | 29 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14012.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14028.lean#L26) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14017.lean#L12) · [第 4 条 · 适用语境与履行义务](条文补录14029.lean#L232) · [5](甘孜藏族自治州饮用水水源保护条例.lean#L11) · [第 6 条 · 对字限定与同案行为核对](条文补录14006.lean#L11) · [第 7 条 · 职责清单中适用项目的记录](条文补录14013.lean#L63) · [第 9 条 · 对字限定与同案行为核对](条文补录14006.lean#L26) · [第 10 条 · 转引依据与办理记录](条文补录14018.lean#L26) · [第 11 条 · 适用语境与履行义务](条文补录14029.lean#L249) · [第 12 条 · 适用语境与履行义务](条文补录14029.lean#L266) · [14](甘孜藏族自治州饮用水水源保护条例.lean#L27) · [第 15 条 · 同一义务下的连续要求记录](条文补录14002.lean#L147) · [第 16 条 · 适用语境与履行义务](条文补录14029.lean#L283) · [第 17 条 · 完整前件与应办分支](条文补录14009.lean#L79) · [第 19 条 · 加强工作](条文补录14003.lean#L12) · [第 20 条 · 指定事件之后的办理记录](条文补录14014.lean#L26) · [第 22 条 · 适用语境与选择办理](条文补录14029.lean#L300) · [第 23 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 24 条 · 单项禁止记录核对](条文补录14005.lean#L12) · [第 26 条 · 处理依据转引核对](条文补录14010.lean#L65) · [第 27 条 · 责令事项及前提核对](条文补录14010.lean#L83) · [第 28 条 · 责令事项及前提核对](条文补录14010.lean#L101) · [29](施行日期.lean#L1) |
-| [甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定](原文/甘孜藏族自治州实施《四川省河道采砂管理条例》的补充规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0173503d56c04cd7) | 28 | [第 3 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 4 条 · 分项义务](条文补录301.lean#L36) · [第 5 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 6 条 · 办理程度核对](条文补录2501.lean#L13) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 9 条 · 全部条件](条文补录001.lean#L30) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 11 条 · 禁止行为](条文补录001.lean#L49) · [第 12 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 13 条 · 编制文件](条文补录1601.lean#L12) · [第 14 条 · 条件义务](条文补录401.lean#L80) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 19 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 20 条 · 主体许可行为](条文补录901.lean#L38) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 25 条 · 责令停止事项核对](条文补录8901.lean#L26) · [第 26 条 · 责令改正事项核对](条文补录8901.lean#L41) · [第 27 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) |
+| [甘孜藏族自治州森林草原防灭火条例](原文/甘孜藏族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b33f75092454) | 53 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [4](甘孜藏族自治州森林草原防灭火条例.lean#L11) · [5](甘孜藏族自治州森林草原防灭火条例.lean#L27) · [第 6 条 · 正向行为及其限定核对](条文补录14026.lean#L12) · [第 10 条 · 指定主体实际经办的核对](条文补录14019.lean#L78) · [第 11 条 · 列举前两项分别核对](条文补录14015.lean#L28) · [第 14 条 · 适用语境与履行义务](条文补录14029.lean#L113) · [第 16 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 17 条 · 适用语境与选择办理](条文补录14029.lean#L130) · [第 18 条 · 适用语境与履行义务](条文补录14029.lean#L147) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 21 条 · 适用语境与履行义务](条文补录14029.lean#L164) · [第 23 条 · 完整前件与应办分支](条文补录14009.lean#L62) · [第 24 条 · 公示公开要求](条文补录14008.lean#L11) · [第 25 条 · 适用语境与履行义务](条文补录14029.lean#L181) · [第 28 条 · 适用语境与选择办理](条文补录14029.lean#L198) · [第 30 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 31 条 · 同一义务下的连续要求记录](条文补录14002.lean#L130) · [第 32 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 40 条 · 实际情况和需要核对](条文补录14001.lean#L11) · [第 42 条 · 适用语境与履行义务](条文补录14029.lean#L215) · [第 43 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 49 条 · 同版引条前件](条文补录14007.lean#L12) · [第 50 条 · 责令事项及前提核对](条文补录14010.lean#L29) · [第 51 条 · 追责前提及认定核对](条文补录14010.lean#L47) · [第 52 条 · 转引依据与办理记录](条文补录14018.lean#L10) · [第 53 条 · 施行日](条文补录14201.lean#L59) |
+| [甘孜藏族自治州饮用水水源保护条例](原文/甘孜藏族自治州饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b2b8fcba0337b) | 29 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14012.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14028.lean#L26) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14017.lean#L12) · [第 4 条 · 适用语境与履行义务](条文补录14029.lean#L232) · [5](甘孜藏族自治州饮用水水源保护条例.lean#L11) · [第 6 条 · 对字限定与同案行为核对](条文补录14006.lean#L11) · [第 7 条 · 职责清单中适用项目的记录](条文补录14013.lean#L63) · [第 9 条 · 对字限定与同案行为核对](条文补录14006.lean#L26) · [第 10 条 · 转引依据与办理记录](条文补录14018.lean#L26) · [第 11 条 · 适用语境与履行义务](条文补录14029.lean#L249) · [第 12 条 · 适用语境与履行义务](条文补录14029.lean#L266) · [14](甘孜藏族自治州饮用水水源保护条例.lean#L27) · [第 15 条 · 同一义务下的连续要求记录](条文补录14002.lean#L147) · [第 16 条 · 适用语境与履行义务](条文补录14029.lean#L283) · [第 17 条 · 完整前件与应办分支](条文补录14009.lean#L79) · [第 19 条 · 加强工作](条文补录14003.lean#L12) · [第 20 条 · 指定事件之后的办理记录](条文补录14014.lean#L26) · [第 21 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 22 条 · 适用语境与选择办理](条文补录14029.lean#L300) · [第 23 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 24 条 · 单项禁止记录核对](条文补录14005.lean#L12) · [第 26 条 · 处理依据转引核对](条文补录14010.lean#L65) · [第 27 条 · 责令事项及前提核对](条文补录14010.lean#L83) · [第 28 条 · 责令事项及前提核对](条文补录14010.lean#L101) · [29](施行日期.lean#L1) |

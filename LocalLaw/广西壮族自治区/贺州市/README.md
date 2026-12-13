@@ -2,7 +2,7 @@
 
 [返回广西壮族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 14 件合计 **509 条**，0 件条数待核。已开始 14 件，含 432 条规则和 11 条施行日。
+候选 **14 件**。其中 14 件合计 **509 条**，0 件条数待核。已开始 14 件，含 457 条规则和 13 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,475 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [贺州市城市地下管线管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c4752458e7000)
+
+索引公布日 2023-10-08，施行日 2023-11-01。
+
+> 第二条　本条例适用于本市城市规划区内地下管线的规划、建设、运行维护以及档案信息管理等活动。
+> 企事业单位、居民住宅区等用地红线范围内自用的生产生活地下管线，国防工业、军事和铁路专用地下管线的管理，依照有关法律、法规执行。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](贺州市城市地下管线管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。城市规划区内的有关地下管线管理活动原则上适用本条例，自用及依法另管的专用管线除外 -/
+def pipelineRegulationApplies (inPlanningArea listedActivity privateUseInsidePlot specialPurpose : Bool) : Bool :=
+  inPlanningArea && listedActivity && !privateUseInsidePlot && !specialPurpose
+
+theorem privatePlotPipelineOutsideGeneralScope (area activity special : Bool) : pipelineRegulationApplies area activity true special = false := by
+  simp [pipelineRegulationApplies]
+
+example : pipelineRegulationApplies true true false false = true := by decide
+example : pipelineRegulationApplies true true true false = false := by decide
+```
+
+</details>
+
+> 第三条　本条例所称地下管线，是指建设于城市地下的供水、排水、燃气、热力、电力、通信、交通信号、广播电视、公共视频监控、工业等管线及其附属设施，包括用于集中敷设地下管线的综合管廊。
+
+[第 3 条 · 术语范围 · 查看 Lean 形式化](贺州市城市地下管线管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 术语范围。城市地下的列举管线、附属设施和用于集中敷设的综合管廊纳入地下管线定义 -/
+def isUrbanUndergroundPipeline (urbanUnderground listedLine accessory corridorForConsolidatedLaying : Bool) : Bool :=
+  urbanUnderground && (listedLine || accessory || corridorForConsolidatedLaying)
+
+theorem consolidatedCorridorCountsAsPipeline (line accessory : Bool) : isUrbanUndergroundPipeline true line accessory true = true := by
+  simp [isUrbanUndergroundPipeline]
+
+example : isUrbanUndergroundPipeline true false true false = true := by decide
+example : isUrbanUndergroundPipeline true false false false = false := by decide
+```
+
+</details>
+
+> 第三十一条　管线单位负责所属地下管线的运行维护，履行以下职责：
+> （一）按照有关规定和标准设置安全技术防范设施，定期进行地下管线运行状态评估，严格执行安全技术规程；
+> （二）对地下管线进行日常巡查和定期维护，做好巡查和维护记录，发现地下管线及其附属设施破损、老化、缺失的，应当及时修复或者更新，消除安全隐患；
+> （三）对地下管线安全风险较大的区段和场所进行重点监测监控；
+> （四）按照应急预案要求，定期开展应急演练；发生管线事故后，按照预案组织实施抢修，并向地下管线行业主管部门和其他有关部门报告；
+> （五）法律、法规规定的其他职责。
+> 地下管线工程项目移交完成之前，除另有约定外，由地下管线工程建设单位负责维护管理。
+
+[第 31 条 · 移交前维护管理 · 查看 Lean 形式化](贺州市城市地下管线管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 移交前维护管理。工程移交完成前由建设单位负责维护管理，有另行约定时适用约定 -/
+def constructionUnitMaintainsBeforeHandover (handoverComplete alternativeAgreement : Bool) : Bool :=
+  !handoverComplete && !alternativeAgreement
+
+theorem maintenanceDefaultsToConstructionUnit  : constructionUnitMaintainsBeforeHandover false false = true := by
+  decide
+
+example : constructionUnitMaintainsBeforeHandover false false = true := by decide
+example : constructionUnitMaintainsBeforeHandover false true = false := by decide
+```
+
+</details>
+
+### [贺州市立法条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0225f447869ba)
+
+索引公布日 2026-08-06，施行日 2026-08-06。
+
+> 第二条　本市地方性法规的制定、修改、废止和解释适用本条例。
+
+[第 2 条 · 条例适用范围 · 查看 Lean 形式化](贺州市立法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条例适用范围。本市地方性法规的制定、修改、废止和解释适用本条例 -/
+def localLegislativeProcedureApplies (cityLocalRegulation enact amend repeal interpret : Bool) : Bool :=
+  cityLocalRegulation && (enact || amend || repeal || interpret)
+
+theorem localInterpretationWithinScope (enact amend repeal : Bool) : localLegislativeProcedureApplies true enact amend repeal true = true := by
+  simp [localLegislativeProcedureApplies]
+
+example : localLegislativeProcedureApplies true false false false true = true := by decide
+example : localLegislativeProcedureApplies false true true true true = false := by decide
+```
+
+</details>
+
+> 第八条　在市人民代表大会闭会期间，常务委员会可以对市人民代表大会制定的地方性法规进行部分补充和修改，但是不得同该地方性法规的基本原则相抵触。
+
+[第 8 条 · 闭会期间修改权限 · 查看 Lean 形式化](贺州市立法条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 闭会期间修改权限。闭会期间部分补充修改市人民代表大会制定的法规不得抵触基本原则 -/
+def standingCommitteeMayPartiallyAmend (inRecess enactedByCityCongress partialChange conflictsWithPrinciples : Bool) : Bool :=
+  inRecess && enactedByCityCongress && partialChange && !conflictsWithPrinciples
+
+theorem conflictBarsRecessAmendment (recess enacted partialChange : Bool) : standingCommitteeMayPartiallyAmend recess enacted partialChange true = false := by
+  simp [standingCommitteeMayPartiallyAmend]
+
+example : standingCommitteeMayPartiallyAmend true true true false = true := by decide
+example : standingCommitteeMayPartiallyAmend true true true true = false := by decide
+```
+
+</details>
+
+> 第二十三条　向市人民代表大会提出的法规案，在市人民代表大会闭会期间，可以先向常务委员会提出，经常务委员会会议依照本条例第四章规定的有关程序审议后，决定提请市人民代表大会审议的，由常务委员会向大会全体会议作说明，或者由提案人向大会全体会议作说明。
+> 常务委员会依照前款规定审议法规案，应当通过多种形式征求市人民代表大会代表的意见，并将有关情况予以反馈。
+
+[第 23 条 · 法规案前置审议 · 查看 Lean 形式化](贺州市立法条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规案前置审议。闭会期间先交常务委员会，依程序审议并决定提请时由常委会或提案人向大会全体说明，审议中须多形式征求代表意见并反馈 -/
+def recessBillReviewDuties (initiallyPresentedDuringRecess chapterFourReview submittedToCongress : Bool) : Bool × Bool :=
+  (initiallyPresentedDuringRecess && chapterFourReview, initiallyPresentedDuringRecess && chapterFourReview && submittedToCongress)
+
+theorem reviewAndReferralTriggerBothDuties  : recessBillReviewDuties true true true = (true, true) := by
+  decide
+
+example : recessBillReviewDuties true true true = (true, true) := by decide
+example : recessBillReviewDuties true true false = (true, false) := by decide
+```
+
+</details>
+
+> 第五十条　常务委员会会议表决未获通过的法规案，如果提案人认为必须制定该法规，可以按照本条例规定的程序重新提出，由主任会议决定是否列入会议议程。
+
+[第 50 条 · 法规案重新提出 · 查看 Lean 形式化](贺州市立法条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规案重新提出。未获通过而提案人认为必须制定的可依程序重新提出，由主任会议决定是否列入议程 -/
+def resubmittedBillAgendaDecision (failedStandingCommitteeVote proposerFindsNecessary resubmittedByProcedure : Bool) : Bool :=
+  failedStandingCommitteeVote && proposerFindsNecessary && resubmittedByProcedure
+
+theorem qualifyingResubmissionGoesToChairs  : resubmittedBillAgendaDecision true true true = true := by
+  decide
+
+example : resubmittedBillAgendaDecision true true true = true := by decide
+example : resubmittedBillAgendaDecision true true false = false := by decide
+```
+
+</details>
+
+> 第五十七条　市人民政府、市监察委员会、市中级人民法院、市人民检察院、市人民代表大会各专门委员会，县（区）人民代表大会常务委员会可以书面向市人民代表大会常务委员会提出地方性法规解释的要求。
+
+[第 57 条 · 提出解释要求 · 查看 Lean 形式化](贺州市立法条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 提出解释要求。列举机关可以书面向市人民代表大会常务委员会提出解释要求 -/
+def qualifyingInterpretationRequest (listedInstitution inWriting addressedToStandingCommittee : Bool) : Bool :=
+  listedInstitution && inWriting && addressedToStandingCommittee
+
+theorem oralInterpretationRequestFailsWrittenCondition (institution addressee : Bool) : qualifyingInterpretationRequest institution false addressee = false := by
+  simp [qualifyingInterpretationRequest]
+
+example : qualifyingInterpretationRequest true true true = true := by decide
+example : qualifyingInterpretationRequest true false true = false := by decide
+```
+
+</details>
+
+> 第五十八条　对地方性法规解释的要求，需要进行解释的，由常务委员会法制工作机构会同有关的专门委员会研究拟订地方性法规解释草案，由主任会议决定列入常务委员会会议议程。
+> 不需要进行解释的，由常务委员会法制工作机构研究拟定不予解释的意见，由主任会议决定答复要求人。
+
+[第 58 条 · 解释要求的办理 · 查看 Lean 形式化](贺州市立法条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 解释要求的办理。需要解释时联合拟订草案并决定列入常委会议程，无需解释时拟定不予解释意见并决定答复 -/
+def interpretationRequestProcedure (requestReceived interpretationNeeded : Bool) : Bool × Bool :=
+  (requestReceived && interpretationNeeded, requestReceived && !interpretationNeeded)
+
+theorem unneededInterpretationUsesReplyProcedure  : interpretationRequestProcedure true false = (false, true) := by
+  decide
+
+example : interpretationRequestProcedure true true = (true, false) := by decide
+example : interpretationRequestProcedure true false = (false, true) := by decide
+```
+
+</details>
+
+> 第六十一条　地方性法规解释与该法规具有同等效力。
+
+[第 61 条 · 法规解释效力 · 查看 Lean 形式化](贺州市立法条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规解释效力。以被解释法规的效力表示该法规解释的效力 -/
+def regulationAndInterpretationEffect (regulationEffect : Nat) : Nat × Nat :=
+  (regulationEffect, regulationEffect)
+
+theorem interpretationEffectMatchesRegulation (effect : Nat) : (regulationAndInterpretationEffect effect).2 = (regulationAndInterpretationEffect effect).1 := by
+  rfl
+
+example : regulationAndInterpretationEffect 3 = (3, 3) := by decide
+example : regulationAndInterpretationEffect 3 ≠ (3, 2) := by decide
+```
+
+</details>
+
+> 第七十一条　本条例自公布之日起施行。
+
+[第 71 条 · 施行时间 · 查看 Lean 形式化](贺州市立法条例.lean#L111)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行时间。以同一时间尺度比较日期，本条例自公布之日起施行 -/
+def legislationRegulationInForce (publicationDay day : Nat) : Bool :=
+  decide (publicationDay ≤ day)
+
+theorem regulationStartsOnPublicationDay (day : Nat) : legislationRegulationInForce day day = true := by
+  simp [legislationRegulationInForce]
+
+example : legislationRegulationInForce 10 10 = true := by decide
+example : legislationRegulationInForce 10 9 = false := by decide
+```
+
+</details>
+
+### [贺州市违法建设防控和查处条例](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187f09ab1870bc6)
+
+索引公布日 2023-04-13，施行日 2023-06-01。
+
+> 第三条　本条例所称违法建设，是指违反国土空间规划或者城乡规划管理有关法律法规规定的下列情形：
+> （一）未取得建设工程规划许可证或者未按照建设工程规划许可证的规定进行建设的；
+> （二）未取得乡村建设规划许可证或者未按照乡村建设规划许可证的规定进行建设的；
+> （三）未经批准进行临时建设、未按照批准内容进行临时建设或者临时建（构）筑物超过批准的使用期限不拆除的。
+
+[第 3 条 · 违法建设认定 · 查看 Lean 形式化](贺州市违法建设防控和查处条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法建设认定。违反规划管理规定且属于工程许可、乡村许可或临时建设的列举情形 -/
+def unlawfulConstruction (violatesPlanning constructionPermitDefect ruralPermitDefect temporaryUnapproved temporaryDeviates temporaryRetainedBeyondTerm : Bool) : Bool :=
+  violatesPlanning && (constructionPermitDefect || ruralPermitDefect || temporaryUnapproved || temporaryDeviates || temporaryRetainedBeyondTerm)
+
+theorem unapprovedTemporaryConstructionWithinDefinition (construction rural deviates retained : Bool) : unlawfulConstruction true construction rural true deviates retained = true := by
+  simp [unlawfulConstruction]
+
+example : unlawfulConstruction true false false false false true = true := by decide
+example : unlawfulConstruction true false false false false false = false := by decide
+```
+
+</details>
+
+> 第八条　下列部门和单位，应当依法履行违法建设防控和查处的协助职责：
+> （一）自然资源部门对建筑物、构筑物是否在城乡规划区范围内、是否取得建设工程规划许可证或者是否按照建设工程规划许可证实施建设进行核实；
+> （二）住房和城乡建设部门对未取得建设工程规划许可证的建设项目不得核发施工许可证，对违法建设不得进行建设工程竣工验收备案；
+> （三）市场监督管理、生态环境保护、文化广电和旅游、应急管理、公安等部门，对以违法建设作为注册住所或者生产经营场所申请办理相关证照、登记或者备案手续的，应当将违法建设情形告知申请人，及时进行风险提示，并按照有关法律法规的规定处理；
+> （四）不动产登记机构对违法建设依法不予办理不动产权属登记；
+> （五）公安机关依照法定职责协助查处违法建设，及时制止和依法处理以暴力、威胁或者其他方法阻碍执行公务的违法犯罪行为，必要时依法实行交通管制、现场管制。
+> 相关部门在履行职责过程中，发现违法建设的，应当将违法建设的相关情况及时书面告知防控查处机关，由防控查处机关依法处理。
+
+[第 8 条 · 协助职责中的发证、备案和告知 · 查看 Lean 形式化](贺州市违法建设防控和查处条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 协助职责中的发证、备案和告知。住建部门不得为无工程规划许可证项目核发施工许可证及为违法建设办理竣工验收备案，履职发现违法建设须及时书面告知 -/
+def constructionEnforcementAssistance (housingDepartment lacksPlanningPermit unlawfulConstruction foundInCourseOfDuties : Bool) : Bool × Bool × Bool :=
+  (housingDepartment && lacksPlanningPermit, housingDepartment && unlawfulConstruction, foundInCourseOfDuties && unlawfulConstruction)
+
+theorem discoveryOnDutyTriggersWrittenNotice (housing permit : Bool) : (constructionEnforcementAssistance housing permit true true).2.2 = true := by
+  rfl
+
+example : constructionEnforcementAssistance true true true true = (true, true, true) := by decide
+example : constructionEnforcementAssistance true true true false = (true, true, false) := by decide
+```
+
+</details>
+
+### [贺州市销售燃放烟花爆竹管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ccd1cd15d0362)
+
+索引公布日 2023-12-07，施行日 2023-12-15。
+
+> 第一条　为了加强烟花爆竹销售、燃放管理，保障公共安全和人身、财产安全，减少大气污染，改善环境质量，根据《中华人民共和国大气污染防治法》《烟花爆竹安全管理条例》等法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](贺州市销售燃放烟花爆竹管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。分别记录治理、公共及人身财产安全和环境方面的目的 -/
+def fireworksPurposeCoverage (management publicSafety personalSafety propertySafety reduceAirPollution improveEnvironment : Bool) : Bool :=
+  management && publicSafety && personalSafety && propertySafety && reduceAirPollution && improveEnvironment
+
+theorem purposeMissingPollutionReduction (a b c d e : Bool) : fireworksPurposeCoverage a b c d false e = false := by
+  simp [fireworksPurposeCoverage]
+
+example : fireworksPurposeCoverage true true true true true true = true := by decide
+example : fireworksPurposeCoverage true true true true false true = false := by decide
+```
+
+</details>
+
+> 第三条　烟花爆竹的销售、燃放管理，遵循严格管控、综合治理、尊重民俗、合理引导的原则，鼓励不燃放或者少燃放烟花爆竹，倡导使用电子鞭炮、礼花筒等安全、环保的替代性产品，减少环境污染。
+
+[第 3 条 · 管理原则 · 查看 Lean 形式化](贺州市销售燃放烟花爆竹管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。以严格管控、综合治理、尊重民俗和合理引导共同描述管理原则 -/
+def followsFireworksManagementPrinciples
+    (strictControl coordinatedGovernance respectsCustoms reasonableGuidance : Bool) : Bool :=
+  strictControl && coordinatedGovernance && respectsCustoms && reasonableGuidance
+
+theorem managementPrinciplesRequireRespectForCustoms (strict coordinated guidance : Bool) :
+    followsFireworksManagementPrinciples strict coordinated false guidance = false := by
+  simp [followsFireworksManagementPrinciples]
+
+example : followsFireworksManagementPrinciples true true true true = true := by decide
+example : followsFireworksManagementPrinciples true true false true = false := by decide
+```
+
+</details>
+
+> 第六条　市、县（区）人民政府应急、公安、市场监管等有关行政主管部门以及乡镇人民政府、街道办事处，应当建立健全监督检查制度，加强对烟花爆竹销售、燃放的日常检查。
+> 市、县（区）人民政府应急、公安、市场监管等有关行政主管部门应当建立健全烟花爆竹销售、燃放管理执法信息互通共享机制，及时通报相关行政执法信息和行政管理信息；根据需要可以组织开展烟花爆竹销售、燃放管理重大专项执法行动。
+
+[第 6 条 · 监督检查与执法信息共享 · 查看 Lean 形式化](贺州市销售燃放烟花爆竹管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督检查与执法信息共享。有关主管部门和乡镇政府、街道办事处均负日常检查职责，信息共享义务另由有关主管部门承担 -/
+def fireworksAdministrativeDuties (competentDepartment townOrSubdistrict : Bool) : Bool × Bool :=
+  (competentDepartment || townOrSubdistrict, competentDepartment)
+
+theorem townHasDailyInspectionDuty (department : Bool) : (fireworksAdministrativeDuties department true).1 = true := by
+  simp [fireworksAdministrativeDuties]
+
+example : fireworksAdministrativeDuties true false = (true, true) := by decide
+example : fireworksAdministrativeDuties false true = (true, false) := by decide
+```
+
+</details>
+
+> 第十二条　市、县（区）人民政府应当向社会公告禁止燃放烟花爆竹、限制燃放烟花爆竹的区域和时间。
+> 市、县（区）人民政府可以根据国家、自治区有关规定和本地实际情况对禁止燃放烟花爆竹的区域、限制燃放烟花爆竹的区域和时间进行调整，并向社会公布。
+
+[第 12 条 · 公告义务 · 查看 Lean 形式化](贺州市销售燃放烟花爆竹管理条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公告义务。市级和县区级政府负区域与时间的公告义务，作出调整后也须公布 -/
+def fireworksPublicationDuties (cityGovernment districtOrCountyGovernment hasAdjusted : Bool) : Bool × Bool :=
+  (cityGovernment || districtOrCountyGovernment, (cityGovernment || districtOrCountyGovernment) && hasAdjusted)
+
+theorem districtAdjustmentMustBePublished (city : Bool) : fireworksPublicationDuties city true true = (true, true) := by
+  simp [fireworksPublicationDuties]
+
+example : fireworksPublicationDuties false true true = (true, true) := by decide
+example : fireworksPublicationDuties true false false = (true, false) := by decide
+```
+
+</details>
+
+> 第十四条　在重污染天气预警期间，本市行政区域内禁止燃放烟花爆竹。
+> 市人民政府应当及时发布重污染天气预警信息，并提示公众在此期间不得燃放烟花爆竹。
+> 污染天气预警期间需要禁止燃放烟花爆竹的，由市、县（区）人民政府决定，并向社会公告。
+
+[第 14 条 · 预警信息公开 · 查看 Lean 形式化](贺州市销售燃放烟花爆竹管理条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预警信息公开。重污染天气预警期间市政府须及时发布预警并提示公众遵守禁放要求，政府决定禁放时向社会公告 -/
+def pollutionWarningCommunicationDuties (heavyPollutionWarning governmentBanDecision : Bool) :
+    Bool × Bool × Bool :=
+  (heavyPollutionWarning, heavyPollutionWarning, governmentBanDecision)
+
+theorem heavyPollutionWarningRequiresPublicationAndReminder (decision : Bool) :
+    pollutionWarningCommunicationDuties true decision = (true, true, decision) := by
+  rfl
+
+example : pollutionWarningCommunicationDuties true true = (true, true, true) := by decide
+example : pollutionWarningCommunicationDuties false true = (false, false, true) := by decide
+```
+
+</details>
+
+> 第二十一条　鼓励村（居）民委员会和业主委员会依法将燃放烟花爆竹的相关内容纳入村规民约、居民公约、管理规约。
+> 在禁止燃放烟花爆竹的区域、地点以外，村（居）民委员会和业主委员会可以召集村民会议、居民会议、业主大会，就本居住区域燃放烟花爆竹有关事项依法制定规约，约定本村（社区）、住宅小区内允许或者禁止燃放烟花爆竹的区域、地点和时间，并组织监督实施。
+
+[第 21 条 · 基层自治规约 · 查看 Lean 形式化](贺州市销售燃放烟花爆竹管理条例.lean#L89)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层自治规约。鼓励有关委员会依法将相关事项纳入规约，禁放区域地点以外可召集相应会议依法制定居住区域规约 -/
+def mayConveneMeetingForLocalFireworksRules
+    (listedCommittee outsideProhibitedAreasAndPlaces : Bool) : Bool :=
+  listedCommittee && outsideProhibitedAreasAndPlaces
+
+theorem localRuleMeetingAuthorityRequiresOutsideProhibitedArea (listedCommittee : Bool) :
+    mayConveneMeetingForLocalFireworksRules listedCommittee false = false := by
+  simp [mayConveneMeetingForLocalFireworksRules]
+
+example : mayConveneMeetingForLocalFireworksRules true true = true := by decide
+example : mayConveneMeetingForLocalFireworksRules true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　市、县（区）人民政府应急部门、公安部门以及其他有关行政管理部门的工作人员，在烟花爆竹管理工作中有下列行为之一的，责令改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任：
+> （一）不依法发放行政许可证的；
+> （二）不受理、不及时调查处理举报的；
+> （三）不依法查处违法销售、燃放烟花爆竹的行为的；
+> （四）其他滥用职权、玩忽职守、徇私舞弊的行为。
+
+[第 29 条 · 工作人员责任 · 查看 Lean 形式化](贺州市销售燃放烟花爆竹管理条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工作人员责任。列举行为触发责令改正，情节严重及构成犯罪时分别依法承担相应责任 -/
+def fireworksOfficialAccountability (listedMisconduct serious constitutesCrime : Bool) : Bool × Bool × Bool :=
+  (listedMisconduct, listedMisconduct && serious, listedMisconduct && constitutesCrime)
+
+theorem seriousMisconductRequiresCorrectionAndDiscipline (crime : Bool) : fireworksOfficialAccountability true true crime = (true, true, crime) := by
+  rfl
+
+example : fireworksOfficialAccountability true true true = (true, true, true) := by decide
+example : fireworksOfficialAccountability true false false = (true, false, false) := by decide
+```
+
+</details>
 
 ### [贺州市城市养犬管理规定](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dbdaabbe00ddd)
 
@@ -43,17 +512,17 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [贺州市停车场建设和管理条例](原文/贺州市停车场建设和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01680c7123d0009a) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 义务](行为规范001.lean#L20) · [第 12 条 · 义务](行为规范001.lean#L24) · [第 13 条 · 规划方案核对](条文补录1401.lean#L26) · [第 14 条 · 分句条件禁止](条文补录601.lean#L14) · [第 15 条 · 分句条件义务](条文补录601.lean#L27) · [第 16 条 · 办理程度核对](条文补录2501.lean#L13) · [第 17 条 · 条件禁止](条文补录401.lean#L15) · [第 18 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L12) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 20 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 22 条 · 规定要求核对](条文补录1401.lean#L39) · [第 24 条 · 义务](行为规范001.lean#L28) · [第 27 条 · 分项义务](条文补录301.lean#L14) · [第 28 条 · 会同分工核对](条文补录4401.lean#L12) · [第 29 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 31 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 32 条 · 数量下限](条文补录101.lean#L13) · [第 33 条 · 分项义务](条文补录301.lean#L34) · [第 35 条 · 可选行为记录](条文补录9901.lean#L12) · [第 36 条 · 义务](行为规范001.lean#L32) · [第 37 条 · 条件许可行为](条文补录901.lean#L12) · [第 40 条 · 分句条件义务](条文补录601.lean#L53) · [第 42 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 43 条 · 分项义务](条文补录301.lean#L53) · [第 45 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 46 条 · 法律法规转致](条文补录1001.lean#L13) · [第 48 条 · 罚款区间](数值规则.lean#L11) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 51 条 · 参照执行与事项核对](条文补录8501.lean#L25) |
+| [贺州市城市地下管线管理条例](原文/贺州市城市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c4752458e7000) | 51 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [2](贺州市城市地下管线管理条例.lean#L11) · [3](贺州市城市地下管线管理条例.lean#L26) · [第 4 条 · 并列原则核对](条文补录1401.lean#L104) · [第 5 条 · 义务](行为规范001.lean#L76) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 9 条 · 主体权利行使](条文补录901.lean#L38) · [第 10 条 · 义务](行为规范001.lean#L80) · [第 11 条 · 分句条件义务](条文补录601.lean#L144) · [第 12 条 · 义务与禁止](条文补录601.lean#L157) · [第 13 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 16 条 · 分句条件义务](条文补录601.lean#L170) · [第 17 条 · 阶段义务](条文补录501.lean#L41) · [第 18 条 · 工作日数余量](条文补录001.lean#L279) · [第 19 条 · 事项发生阶段核对](条文补录7001.lean#L41) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 22 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 23 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 24 条 · 条件义务](条文补录401.lean#L80) · [第 25 条 · 列举情形之一](条文补录301.lean#L168) · [第 26 条 · 分项义务](条文补录301.lean#L188) · [第 27 条 · 分项义务](条文补录301.lean#L208) · [第 28 条 · 分句条件义务](条文补录601.lean#L183) · [第 29 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 30 条 · 并列两项任务](条文补录1101.lean#L26) · [31](贺州市城市地下管线管理条例.lean#L40) · [第 32 条 · 分句条件义务](条文补录601.lean#L196) · [第 33 条 · 期限余量](数值规则.lean#L50) · [第 34 条 · 并列行为核对](条文补录2301.lean#L26) · [第 35 条 · 禁止行为](条文补录001.lean#L293) · [第 36 条 · 义务](行为规范001.lean#L84) · [第 37 条 · 义务](行为规范001.lean#L88) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 39 条 · 组织开展活动](条文补录1701.lean#L38) · [第 40 条 · 义务](行为规范001.lean#L92) · [第 41 条 · 法律法规转致](条文补录1001.lean#L91) · [第 42 条 · 罚款区间](条文补录001.lean#L311) · [第 43 条 · 罚款区间](条文补录001.lean#L324) · [第 44 条 · 罚款区间](条文补录001.lean#L338) · [第 45 条 · 罚款区间](条文补录001.lean#L351) · [第 46 条 · 罚款区间](条文补录001.lean#L364) · [第 47 条 · 限期指令核对](条文补录2601.lean#L12) · [第 48 条 · 罚款区间](条文补录001.lean#L377) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 50 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 51 条 · 施行日](条文补录001.lean#L390) |
+| [贺州市立法条例](原文/贺州市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0225f447869ba) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [2](贺州市立法条例.lean#L11) · [第 3 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 4 条 · 义务](行为规范001.lean#L169) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 7 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [8](贺州市立法条例.lean#L25) · [第 9 条 · 义务](行为规范001.lean#L173) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 11 条 · 制定编制主体](条文补录2201.lean#L38) · [第 12 条 · 义务](行为规范001.lean#L177) · [第 13 条 · 义务](行为规范001.lean#L181) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 15 条 · 条件义务](条文补录401.lean#L132) · [第 16 条 · 办理管理主体](条文补录2201.lean#L51) · [第 17 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 18 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 19 条 · 事项发生阶段核对](条文补录7001.lean#L71) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 21 条 · 组织职责核对](条文补录2801.lean#L26) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [23](贺州市立法条例.lean#L39) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 25 条 · 派员职责核对](条文补录2801.lean#L39) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 28 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 29 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 31 条 · 过半数](条文补录101.lean#L106) · [第 32 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 33 条 · 决定审批主体](条文补录2201.lean#L64) · [第 34 条 · 条件义务](条文补录401.lean#L145) · [第 35 条 · 日数余量](条文补录001.lean#L609) · [第 36 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 37 条 · 主体许可行为](条文补录901.lean#L51) · [第 38 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 39 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 40 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 41 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 42 条 · 条件义务](条文补录401.lean#L158) · [第 43 条 · 数量下限](条文补录101.lean#L119) · [第 44 条 · 事前授权分支核对](条文补录3701.lean#L82) · [第 45 条 · 并列行为核对](条文补录2301.lean#L40) · [第 46 条 · 过半数](条文补录101.lean#L134) · [第 47 条 · 可选决策程序](条文补录3101.lean#L26) · [第 48 条 · 可选办理方式](条文补录3101.lean#L40) · [第 49 条 · 会议议程入口核对](条文补录5101.lean#L68) · [50](贺州市立法条例.lean#L54) · [第 51 条 · 决定审批主体](条文补录2201.lean#L77) · [第 52 条 · 可选决策程序](条文补录3101.lean#L54) · [第 53 条 · 期限余量](数值规则.lean#L92) · [第 54 条 · 条件义务](条文补录401.lean#L171) · [第 55 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 56 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [57](贺州市立法条例.lean#L68) · [58](贺州市立法条例.lean#L82) · [第 59 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 60 条 · 过半数](条文补录101.lean#L147) · [61](贺州市立法条例.lean#L97) · [第 62 条 · 阶段义务](条文补录501.lean#L106) · [第 63 条 · 条件义务](条文补录401.lean#L184) · [第 64 条 · 日数余量](条文补录001.lean#L623) · [第 65 条 · 条件许可行为](条文补录901.lean#L64) · [第 66 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 67 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 68 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 69 条 · 加强工作](条文补录1701.lean#L90) · [第 70 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [71](贺州市立法条例.lean#L111) |
+| [贺州市违法建设防控和查处条例](原文/贺州市违法建设防控和查处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187f09ab1870bc6) | 24 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [3](贺州市违法建设防控和查处条例.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 7 条 · 组织开展活动](条文补录1701.lean#L103) · [8](贺州市违法建设防控和查处条例.lean#L28) · [第 9 条 · 条件义务](条文补录401.lean#L197) · [第 10 条 · 工作日数余量](条文补录001.lean#L636) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 12 条 · 主体权利行使](条文补录901.lean#L77) · [第 13 条 · 期限余量](数值规则.lean#L106) · [第 14 条 · 数量下限](条文补录101.lean#L161) · [第 15 条 · 条件许可行为](条文补录901.lean#L90) · [第 16 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L210) · [第 18 条 · 层级履行核对](条文补录4701.lean#L13) · [第 19 条 · 罚款区间](条文补录001.lean#L653) · [第 20 条 · 罚款区间](条文补录001.lean#L666) · [第 21 条 · 罚款区间](条文补录001.lean#L679) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 23 条 · 责任转致核对](条文补录3301.lean#L54) · [第 24 条 · 施行日](条文补录14201.lean#L42) |
+| [贺州市销售燃放烟花爆竹管理条例](原文/贺州市销售燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ccd1cd15d0362) | 30 | [1](贺州市销售燃放烟花爆竹管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L263) · [3](贺州市销售燃放烟花爆竹管理条例.lean#L25) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 5 条 · 职责分工事项](条文补录801.lean#L161) · [6](贺州市销售燃放烟花爆竹管理条例.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L188) · [12](贺州市销售燃放烟花爆竹管理条例.lean#L56) · [14](贺州市销售燃放烟花爆竹管理条例.lean#L71) · [第 18 条 · 禁止行为](条文补录001.lean#L692) · [第 19 条 · 条件义务](条文补录401.lean#L223) · [21](贺州市销售燃放烟花爆竹管理条例.lean#L89) · [第 22 条 · 分句条件义务](条文补录601.lean#L274) · [第 23 条 · 分句条件义务](条文补录601.lean#L287) · [第 24 条 · 及时办理](条文补录1201.lean#L91) · [第 25 条 · 法律法规转致](条文补录1001.lean#L182) · [第 26 条 · 罚款区间](条文补录001.lean#L709) · [第 27 条 · 罚款区间](数值规则.lean#L119) · [第 28 条 · 罚款区间](条文补录001.lean#L722) · [29](贺州市销售燃放烟花爆竹管理条例.lean#L106) · [第 30 条 · 施行日](条文补录001.lean#L735) |
+| [贺州市停车场建设和管理条例](原文/贺州市停车场建设和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01680c7123d0009a) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 义务](行为规范001.lean#L20) · [第 12 条 · 义务](行为规范001.lean#L24) · [第 13 条 · 规划方案核对](条文补录1401.lean#L26) · [第 14 条 · 分句条件禁止](条文补录601.lean#L14) · [第 15 条 · 分句条件义务](条文补录601.lean#L27) · [第 16 条 · 办理程度核对](条文补录2501.lean#L13) · [第 17 条 · 条件禁止](条文补录401.lean#L15) · [第 18 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L12) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 20 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 22 条 · 规定要求核对](条文补录1401.lean#L39) · [第 24 条 · 义务](行为规范001.lean#L28) · [第 26 条 · 适用语境与禁止行为](条文补录14402.lean#L11) · [第 27 条 · 分项义务](条文补录301.lean#L14) · [第 28 条 · 会同分工核对](条文补录4401.lean#L12) · [第 29 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 31 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 32 条 · 数量下限](条文补录101.lean#L13) · [第 33 条 · 分项义务](条文补录301.lean#L34) · [第 35 条 · 可选行为记录](条文补录9901.lean#L12) · [第 36 条 · 义务](行为规范001.lean#L32) · [第 37 条 · 条件许可行为](条文补录901.lean#L12) · [第 38 条 · 适用语境与禁止行为](条文补录14402.lean#L28) · [第 39 条 · 适用语境与履行义务](条文补录14402.lean#L45) · [第 40 条 · 分句条件义务](条文补录601.lean#L53) · [第 42 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 43 条 · 分项义务](条文补录301.lean#L53) · [第 45 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 46 条 · 法律法规转致](条文补录1001.lean#L13) · [第 48 条 · 罚款区间](数值规则.lean#L11) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 51 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 52 条 · 施行日](条文补录14401.lean#L14) |
 | [贺州市农贸市场管理条例](原文/贺州市农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb6d20a144b3e) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L71) · [第 3 条 · 直接负责事项](条文补录801.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 制定文件](条文补录1601.lean#L12) · [第 6 条 · 分句条件义务](条文补录601.lean#L66) · [第 7 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 8 条 · 标准规范核对](条文补录1401.lean#L52) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 10 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 11 条 · 日数余量](条文补录001.lean#L14) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 14 条 · 条件禁止](条文补录401.lean#L28) · [第 15 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 16 条 · 提前量](条文补录101.lean#L25) · [第 17 条 · 分句条件义务](条文补录601.lean#L79) · [第 18 条 · 义务](行为规范001.lean#L39) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 22 条 · 义务](行为规范001.lean#L43) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 24 条 · 禁止](行为规范001.lean#L47) · [第 25 条 · 提前量](条文补录101.lean#L38) · [第 26 条 · 法律法规转致](条文补录1001.lean#L39) · [第 27 条 · 罚款区间](条文补录001.lean#L28) · [第 28 条 · 罚款区间](条文补录001.lean#L41) · [第 29 条 · 罚款区间](条文补录001.lean#L60) · [第 30 条 · 罚款区间](数值规则.lean#L24) · [第 31 条 · 罚款上限](条文补录101.lean#L49) · [第 32 条 · 罚款区间](条文补录001.lean#L75) · [第 33 条 · 罚款区间](条文补录001.lean#L88) · [第 36 条 · 施行日](条文补录14201.lean#L14) |
 | [贺州市历史文化街区和历史建筑保护条例](原文/贺州市历史文化街区和历史建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f531af52b6b8e) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L65) · [第 5 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 职责分工事项](条文补录801.lean#L56) · [第 7 条 · 并列行为核对](条文补录2301.lean#L12) · [第 8 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 9 条 · 组织开展活动](条文补录1701.lean#L25) · [第 10 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 11 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 13 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 14 条 · 阶段义务](条文补录501.lean#L15) · [第 15 条 · 日数余量](条文补录001.lean#L101) · [第 16 条 · 禁止](行为规范001.lean#L54) · [第 17 条 · 普遍禁止](条文补录701.lean#L14) · [第 18 条 · 数量下限](条文补录101.lean#L60) · [第 19 条 · 规划方案核对](条文补录1401.lean#L78) · [第 20 条 · 分项义务](条文补录301.lean#L87) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 22 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 26 条 · 条件义务](条文补录401.lean#L41) · [第 27 条 · 条件义务](条文补录401.lean#L54) · [第 28 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 29 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 30 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 31 条 · 义务](行为规范001.lean#L58) · [第 33 条 · 义务](行为规范001.lean#L62) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 35 条 · 立即办理](条文补录1201.lean#L26) · [第 36 条 · 分句条件义务](条文补录601.lean#L105) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 39 条 · 阶段义务](条文补录501.lean#L28) · [第 40 条 · 规划方案核对](条文补录1401.lean#L91) · [第 41 条 · 法律法规转致](条文补录1001.lean#L52) · [第 42 条 · 罚款区间](条文补录001.lean#L118) · [第 43 条 · 罚款区间](数值规则.lean#L37) · [第 44 条 · 罚款区间](条文补录001.lean#L131) · [第 45 条 · 罚款区间](条文补录001.lean#L144) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 47 条 · 施行日](条文补录14201.lean#L28) |
 | [贺州市城市养犬管理规定](原文/贺州市城市养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dbdaabbe00ddd) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 主体许可行为](条文补录901.lean#L25) · [第 6 条 · 社会公开](条文补录1201.lean#L39) · [第 7 条 · 日数余量](条文补录001.lean#L157) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 9 条 · 日数余量](条文补录001.lean#L171) · [第 10 条 · 日数余量](条文补录001.lean#L188) · [第 11 条 · 全部条件](条文补录001.lean#L203) · [第 12 条 · 分项义务](条文补录301.lean#L105) · [第 13 条 · 任一情形](条文补录001.lean#L219) · [第 14 条 · 周期办理](条文补录1201.lean#L52) · [第 15 条 · 义务](行为规范001.lean#L69) · [第 16 条 · 分项义务](条文补录301.lean#L124) · [第 17 条 · 分项义务](条文补录301.lean#L146) · [第 18 条 · 按项核对明列禁止](条文补录9301.lean#L46) · [第 20 条 · 鼓励事项](条文补录1501.lean#L26) · [第 21 条 · 法律法规转致](条文补录1001.lean#L78) · [第 23 条 · 罚款区间](条文补录001.lean#L237) · [第 24 条 · 任一情形](条文补录001.lean#L250) · [第 25 条 · 罚款区间](条文补录001.lean#L266) · [26](施行日期.lean#L1) |
-| [贺州市城市地下管线管理条例](原文/贺州市城市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c4752458e7000) | 51 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 4 条 · 并列原则核对](条文补录1401.lean#L104) · [第 5 条 · 义务](行为规范001.lean#L76) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 9 条 · 主体权利行使](条文补录901.lean#L38) · [第 10 条 · 义务](行为规范001.lean#L80) · [第 11 条 · 分句条件义务](条文补录601.lean#L144) · [第 12 条 · 义务与禁止](条文补录601.lean#L157) · [第 13 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 16 条 · 分句条件义务](条文补录601.lean#L170) · [第 17 条 · 阶段义务](条文补录501.lean#L41) · [第 18 条 · 工作日数余量](条文补录001.lean#L279) · [第 19 条 · 事项发生阶段核对](条文补录7001.lean#L41) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 22 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 23 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 24 条 · 条件义务](条文补录401.lean#L80) · [第 25 条 · 列举情形之一](条文补录301.lean#L168) · [第 26 条 · 分项义务](条文补录301.lean#L188) · [第 27 条 · 分项义务](条文补录301.lean#L208) · [第 28 条 · 分句条件义务](条文补录601.lean#L183) · [第 29 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 30 条 · 并列两项任务](条文补录1101.lean#L26) · [第 32 条 · 分句条件义务](条文补录601.lean#L196) · [第 33 条 · 期限余量](数值规则.lean#L50) · [第 34 条 · 并列行为核对](条文补录2301.lean#L26) · [第 35 条 · 禁止行为](条文补录001.lean#L293) · [第 36 条 · 义务](行为规范001.lean#L84) · [第 37 条 · 义务](行为规范001.lean#L88) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 39 条 · 组织开展活动](条文补录1701.lean#L38) · [第 40 条 · 义务](行为规范001.lean#L92) · [第 41 条 · 法律法规转致](条文补录1001.lean#L91) · [第 42 条 · 罚款区间](条文补录001.lean#L311) · [第 43 条 · 罚款区间](条文补录001.lean#L324) · [第 44 条 · 罚款区间](条文补录001.lean#L338) · [第 45 条 · 罚款区间](条文补录001.lean#L351) · [第 46 条 · 罚款区间](条文补录001.lean#L364) · [第 47 条 · 限期指令核对](条文补录2601.lean#L12) · [第 48 条 · 罚款区间](条文补录001.lean#L377) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 50 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 51 条 · 施行日](条文补录001.lean#L390) |
 | [贺州市城市绿化条例](原文/贺州市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178436c34445fd6) | 39 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L51) · [第 6 条 · 义务](行为规范001.lean#L99) · [第 7 条 · 义务](行为规范001.lean#L103) · [第 8 条 · 规定要求核对](条文补录1401.lean#L117) · [第 9 条 · 比例下限](条文补录101.lean#L74) · [第 10 条 · 义务](行为规范001.lean#L107) · [第 11 条 · 比例下限](条文补录101.lean#L87) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 14 条 · 分句条件义务](条文补录601.lean#L222) · [第 15 条 · 条件义务](条文补录401.lean#L93) · [第 16 条 · 加强工作](条文补录1701.lean#L64) · [第 17 条 · 阶段义务](条文补录501.lean#L67) · [第 18 条 · 义务](行为规范001.lean#L111) · [第 21 条 · 禁止](行为规范001.lean#L115) · [第 22 条 · 禁止](行为规范001.lean#L119) · [第 23 条 · 工作日数余量](条文补录001.lean#L403) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 25 条 · 禁止](行为规范001.lean#L123) · [第 26 条 · 办理管理主体](条文补录2201.lean#L12) · [第 27 条 · 条件义务](条文补录401.lean#L106) · [第 28 条 · 义务](行为规范001.lean#L127) · [第 29 条 · 禁止行为](条文补录001.lean#L423) · [第 30 条 · 义务](行为规范001.lean#L131) · [第 31 条 · 义务](行为规范001.lean#L135) · [第 32 条 · 日数余量](条文补录001.lean#L442) · [第 33 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 34 条 · 罚款区间](条文补录001.lean#L456) · [第 35 条 · 任一情形](条文补录001.lean#L469) · [第 36 条 · 罚款区间](数值规则.lean#L64) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 38 条 · 可选参照与事项核对](条文补录8501.lean#L53) · [第 39 条 · 施行日](条文补录001.lean#L486) |
-| [贺州市户外广告设置管理条例](原文/贺州市户外广告设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195b7c9deab7437) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 并列两项任务](条文补录1101.lean#L39) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 条件义务](条文补录401.lean#L119) · [第 8 条 · 任一情形](条文补录001.lean#L499) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 10 条 · 批准或同意等前提](条文补录501.lean#L80) · [第 11 条 · 工作日数余量](条文补录001.lean#L517) · [第 12 条 · 期限余量](数值规则.lean#L77) · [第 13 条 · 立即办理](条文补录1201.lean#L65) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 15 条 · 法律法规转致](条文补录1001.lean#L130) · [第 16 条 · 罚款区间](条文补录001.lean#L531) · [第 17 条 · 罚款区间](条文补录001.lean#L544) · [第 18 条 · 罚款区间](条文补录001.lean#L557) · [第 19 条 · 施行日](条文补录001.lean#L570) |
+| [贺州市户外广告设置管理条例](原文/贺州市户外广告设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195b7c9deab7437) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 并列两项任务](条文补录1101.lean#L39) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 7 条 · 条件义务](条文补录401.lean#L119) · [第 8 条 · 任一情形](条文补录001.lean#L499) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 10 条 · 批准或同意等前提](条文补录501.lean#L80) · [第 11 条 · 工作日数余量](条文补录001.lean#L517) · [第 12 条 · 期限余量](数值规则.lean#L77) · [第 13 条 · 立即办理](条文补录1201.lean#L65) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 15 条 · 法律法规转致](条文补录1001.lean#L130) · [第 16 条 · 罚款区间](条文补录001.lean#L531) · [第 17 条 · 罚款区间](条文补录001.lean#L544) · [第 18 条 · 罚款区间](条文补录001.lean#L557) · [第 19 条 · 施行日](条文补录001.lean#L570) |
 | [贺州市碳酸钙产业发展促进条例](原文/贺州市碳酸钙产业发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b684063e22a5b) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L228) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L142) · [第 7 条 · 义务](行为规范001.lean#L146) · [第 8 条 · 义务](行为规范001.lean#L150) · [第 9 条 · 条件下的义务与禁止](条文补录601.lean#L235) · [第 10 条 · 义务](行为规范001.lean#L154) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 12 条 · 加强工作](条文补录1701.lean#L77) · [第 13 条 · 并列四项任务](条文补录1101.lean#L52) · [第 14 条 · 并列两项任务](条文补录1101.lean#L65) · [第 16 条 · 义务](行为规范001.lean#L158) · [第 17 条 · 并列两项任务](条文补录1101.lean#L78) · [第 18 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 21 条 · 义务](行为规范001.lean#L162) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 23 条 · 会同办理](条文补录1201.lean#L78) · [第 24 条 · 并列两项任务](条文补录1101.lean#L91) · [第 25 条 · 施行日](条文补录001.lean#L583) |
 | [贺州市秸秆露天禁烧和综合利用条例](原文/贺州市秸秆露天禁烧和综合利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c56cd0621006d) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L245) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 8 条 · 并列行动分别核对](条文补录6001.lean#L40) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 10 条 · 奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 12 条 · 许可条件与依据](条文补录2101.lean#L12) · [第 13 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 16 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 17 条 · 并列三项任务](条文补录1101.lean#L104) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 19 条 · 并列两项任务](条文补录1101.lean#L117) · [第 20 条 · 并列三项任务](条文补录1101.lean#L130) · [第 21 条 · 并列两项任务](条文补录1101.lean#L143) · [第 22 条 · 并列两项任务](条文补录1101.lean#L156) · [第 23 条 · 制定编制主体](条文补录2201.lean#L25) · [第 24 条 · 法律法规转致](条文补录1001.lean#L143) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 26 条 · 施行日](条文补录001.lean#L596) |
-| [贺州市立法条例](原文/贺州市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0225f447869ba) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 3 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 4 条 · 义务](行为规范001.lean#L169) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 7 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 9 条 · 义务](行为规范001.lean#L173) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 11 条 · 制定编制主体](条文补录2201.lean#L38) · [第 12 条 · 义务](行为规范001.lean#L177) · [第 13 条 · 义务](行为规范001.lean#L181) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 15 条 · 条件义务](条文补录401.lean#L132) · [第 16 条 · 办理管理主体](条文补录2201.lean#L51) · [第 17 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 18 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 19 条 · 事项发生阶段核对](条文补录7001.lean#L71) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 21 条 · 组织职责核对](条文补录2801.lean#L26) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 25 条 · 派员职责核对](条文补录2801.lean#L39) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 28 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 29 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 31 条 · 过半数](条文补录101.lean#L106) · [第 32 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 33 条 · 决定审批主体](条文补录2201.lean#L64) · [第 34 条 · 条件义务](条文补录401.lean#L145) · [第 35 条 · 日数余量](条文补录001.lean#L609) · [第 36 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 37 条 · 主体许可行为](条文补录901.lean#L51) · [第 38 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 39 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 40 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 41 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 42 条 · 条件义务](条文补录401.lean#L158) · [第 43 条 · 数量下限](条文补录101.lean#L119) · [第 44 条 · 事前授权分支核对](条文补录3701.lean#L82) · [第 45 条 · 并列行为核对](条文补录2301.lean#L40) · [第 46 条 · 过半数](条文补录101.lean#L134) · [第 47 条 · 可选决策程序](条文补录3101.lean#L26) · [第 48 条 · 可选办理方式](条文补录3101.lean#L40) · [第 49 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 51 条 · 决定审批主体](条文补录2201.lean#L77) · [第 52 条 · 可选决策程序](条文补录3101.lean#L54) · [第 53 条 · 期限余量](数值规则.lean#L92) · [第 54 条 · 条件义务](条文补录401.lean#L171) · [第 55 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 56 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 59 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 60 条 · 过半数](条文补录101.lean#L147) · [第 62 条 · 阶段义务](条文补录501.lean#L106) · [第 63 条 · 条件义务](条文补录401.lean#L184) · [第 64 条 · 日数余量](条文补录001.lean#L623) · [第 65 条 · 条件许可行为](条文补录901.lean#L64) · [第 66 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 67 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 68 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 69 条 · 加强工作](条文补录1701.lean#L90) · [第 70 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) |
-| [贺州市违法建设防控和查处条例](原文/贺州市违法建设防控和查处条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187f09ab1870bc6) | 24 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 7 条 · 组织开展活动](条文补录1701.lean#L103) · [第 9 条 · 条件义务](条文补录401.lean#L197) · [第 10 条 · 工作日数余量](条文补录001.lean#L636) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 12 条 · 主体权利行使](条文补录901.lean#L77) · [第 13 条 · 期限余量](数值规则.lean#L106) · [第 14 条 · 数量下限](条文补录101.lean#L161) · [第 15 条 · 条件许可行为](条文补录901.lean#L90) · [第 16 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L210) · [第 18 条 · 层级履行核对](条文补录4701.lean#L13) · [第 19 条 · 罚款区间](条文补录001.lean#L653) · [第 20 条 · 罚款区间](条文补录001.lean#L666) · [第 21 条 · 罚款区间](条文补录001.lean#L679) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 23 条 · 责任转致核对](条文补录3301.lean#L54) · [第 24 条 · 施行日](条文补录14201.lean#L42) |
-| [贺州市销售燃放烟花爆竹管理条例](原文/贺州市销售燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ccd1cd15d0362) | 30 | [第 2 条 · 地域和事项](条文补录301.lean#L263) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 5 条 · 职责分工事项](条文补录801.lean#L161) · [第 7 条 · 义务](行为规范001.lean#L188) · [第 18 条 · 禁止行为](条文补录001.lean#L692) · [第 19 条 · 条件义务](条文补录401.lean#L223) · [第 22 条 · 分句条件义务](条文补录601.lean#L274) · [第 23 条 · 分句条件义务](条文补录601.lean#L287) · [第 24 条 · 及时办理](条文补录1201.lean#L91) · [第 25 条 · 法律法规转致](条文补录1001.lean#L182) · [第 26 条 · 罚款区间](条文补录001.lean#L709) · [第 27 条 · 罚款区间](数值规则.lean#L119) · [第 28 条 · 罚款区间](条文补录001.lean#L722) · [第 30 条 · 施行日](条文补录001.lean#L735) |
-| [贺州市黄姚古镇保护条例](原文/贺州市黄姚古镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01638a6402e24ac5) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 并列原则核对](条文补录1401.lean#L143) · [第 5 条 · 分项义务](条文补录301.lean#L279) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L195) · [第 9 条 · 义务](行为规范001.lean#L199) · [第 10 条 · 数量上限](条文补录101.lean#L172) · [第 11 条 · 数量上限](条文补录101.lean#L191) · [第 12 条 · 数量上限](条文补录101.lean#L206) · [第 13 条 · 并列义务](条文补录401.lean#L236) · [第 14 条 · 规划方案核对](条文补录1401.lean#L156) · [第 15 条 · 及时办理](条文补录1201.lean#L104) · [第 16 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 17 条 · 禁止行为](条文补录001.lean#L748) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 19 条 · 义务](行为规范001.lean#L203) · [第 20 条 · 加强工作](条文补录1701.lean#L116) · [第 21 条 · 协调关系核对](条文补录2701.lean#L38) · [第 22 条 · 分项义务](条文补录301.lean#L303) · [第 23 条 · 标准规范核对](条文补录1401.lean#L169) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 27 条 · 义务](行为规范001.lean#L207) · [第 28 条 · 按项核对政策支持](条文补录9301.lean#L80) · [第 29 条 · 法律法规转致](条文补录1001.lean#L195) · [第 30 条 · 罚款区间](条文补录001.lean#L772) · [第 31 条 · 罚款区间](条文补录001.lean#L785) · [第 32 条 · 罚款区间](条文补录001.lean#L798) · [第 33 条 · 罚款区间](条文补录001.lean#L811) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 35 条 · 罚款区间](条文补录001.lean#L824) · [第 37 条 · 罚款区间](条文补录001.lean#L837) · [第 38 条 · 罚款区间](条文补录001.lean#L851) · [第 39 条 · 罚款区间](条文补录001.lean#L865) · [第 40 条 · 罚款区间](条文补录001.lean#L878) · [第 41 条 · 罚款区间](数值规则.lean#L132) · [第 42 条 · 任一情形](条文补录001.lean#L891) · [第 43 条 · 转引依据与办理记录](条文补录13501.lean#L42) |
+| [贺州市黄姚古镇保护条例](原文/贺州市黄姚古镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01638a6402e24ac5) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 并列原则核对](条文补录1401.lean#L143) · [第 5 条 · 分项义务](条文补录301.lean#L279) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L195) · [第 9 条 · 义务](行为规范001.lean#L199) · [第 10 条 · 数量上限](条文补录101.lean#L172) · [第 11 条 · 数量上限](条文补录101.lean#L191) · [第 12 条 · 数量上限](条文补录101.lean#L206) · [第 13 条 · 并列义务](条文补录401.lean#L236) · [第 14 条 · 规划方案核对](条文补录1401.lean#L156) · [第 15 条 · 及时办理](条文补录1201.lean#L104) · [第 16 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 17 条 · 禁止行为](条文补录001.lean#L748) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 19 条 · 义务](行为规范001.lean#L203) · [第 20 条 · 加强工作](条文补录1701.lean#L116) · [第 21 条 · 协调关系核对](条文补录2701.lean#L38) · [第 22 条 · 分项义务](条文补录301.lean#L303) · [第 23 条 · 标准规范核对](条文补录1401.lean#L169) · [第 25 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 27 条 · 义务](行为规范001.lean#L207) · [第 28 条 · 按项核对政策支持](条文补录9301.lean#L80) · [第 29 条 · 法律法规转致](条文补录1001.lean#L195) · [第 30 条 · 罚款区间](条文补录001.lean#L772) · [第 31 条 · 罚款区间](条文补录001.lean#L785) · [第 32 条 · 罚款区间](条文补录001.lean#L798) · [第 33 条 · 罚款区间](条文补录001.lean#L811) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 35 条 · 罚款区间](条文补录001.lean#L824) · [第 37 条 · 罚款区间](条文补录001.lean#L837) · [第 38 条 · 罚款区间](条文补录001.lean#L851) · [第 39 条 · 罚款区间](条文补录001.lean#L865) · [第 40 条 · 罚款区间](条文补录001.lean#L878) · [第 41 条 · 罚款区间](数值规则.lean#L132) · [第 42 条 · 任一情形](条文补录001.lean#L891) · [第 43 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [第 44 条 · 施行日](条文补录14401.lean#L28) |
 | [贺州市龟石水库饮用水水源保护规定](原文/贺州市龟石水库饮用水水源保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197bfed45be7b9f) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 3 条 · 并列两项任务](条文补录1101.lean#L169) · [第 4 条 · 职责分工事项](条文补录801.lean#L176) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 鼓励事项](条文补录1501.lean#L54) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 9 条 · 分项禁止](条文补录301.lean#L323) · [第 10 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 12 条 · 规定要求核对](条文补录1401.lean#L182) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 14 条 · 直接负责事项](条文补录801.lean#L206) · [第 15 条 · 标准规范核对](条文补录1401.lean#L195) · [第 16 条 · 及时办理](条文补录1201.lean#L117) · [第 17 条 · 法律法规转致](条文补录1001.lean#L208) · [第 18 条 · 罚款区间](数值规则.lean#L145) · [第 19 条 · 施行日](条文补录001.lean#L909) |

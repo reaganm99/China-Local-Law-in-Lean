@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **221 条**，0 件条数待核。已开始 6 件，含 163 条规则和 4 条施行日。
+候选 **6 件**。其中 6 件合计 **221 条**，0 件条数待核。已开始 6 件，含 174 条规则和 4 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -66,6 +66,295 @@ theorem transportControlsRequireTechnicalConformity
 
 example : wasteControlsCompliant .store true true true true = true := by decide
 example : wasteControlsCompliant .treat true true true false = false := by decide
+```
+
+</details>
+
+### [文山壮族苗族自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965b2b85066610)
+
+索引公布日 2025-03-28，施行日 2025-03-28。
+
+> 第二条　自治州地方性法规、自治条例和单行条例（以下统称法规）的制定、修改和废止，适用本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。自治州三类法规的制定、修改、废止适用本条例 -/
+inductive LegislativeInstrument
+  | localRegulation | autonomyRegulation | singleRegulation | other
+  deriving DecidableEq
+
+inductive LegislativeAction
+  | enact | amend | repeal | interpret
+  deriving DecidableEq
+
+def appliesToRegulationWork (instrument : LegislativeInstrument) (action : LegislativeAction) : Bool :=
+  (instrument != .other) && (action != .interpret)
+
+theorem singleRegulationRepealCovered :
+    appliesToRegulationWork .singleRegulation .repeal = true := by decide
+
+example : appliesToRegulationWork .autonomyRegulation .amend = true := by decide
+example : appliesToRegulationWork .other .enact = false := by decide
+```
+
+</details>
+
+> 第八条　自治州人民代表大会专门委员会、常务委员会工作委员会（以下统称有关委员会）依法行使审议、研究法规案的职权。
+> 自治州地方性法规相关立法工作由自治州人民代表大会法制委员会（以下简称法制委员会）、常务委员会法制工作委员会（以下简称法制工作委员会）负责，自治条例、单行条例相关立法工作由自治州人民代表大会民族外事侨务委员会（以下简称民族外事侨务委员会）负责。
+
+[第 8 条 · 审议研究职权与立法分工 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审议研究职权与立法分工。有关委员会依法行使审议研究职权，立法工作按法规类别分工 -/
+inductive Committee
+  | legalAffairsCommittee | legalWorkCommittee | ethnicForeignOverseasCommittee
+  deriving DecidableEq
+
+def mayReviewOrStudyProposal (prefectureCongressSpecialCommittee standingCommitteeWorkCommittee : Bool) : Bool :=
+  prefectureCongressSpecialCommittee || standingCommitteeWorkCommittee
+
+def assignedLegislativeWork : LegislativeInstrument → List Committee
+  | .localRegulation => [.legalAffairsCommittee, .legalWorkCommittee]
+  | .autonomyRegulation | .singleRegulation => [.ethnicForeignOverseasCommittee]
+  | .other => []
+
+theorem autonomyAndSingleAssignedToEthnicCommittee :
+    assignedLegislativeWork .autonomyRegulation = [.ethnicForeignOverseasCommittee] ∧
+    assignedLegislativeWork .singleRegulation = [.ethnicForeignOverseasCommittee] := by decide
+
+example : assignedLegislativeWork .localRegulation = [.legalAffairsCommittee, .legalWorkCommittee] := by decide
+example : Committee.ethnicForeignOverseasCommittee ∉ assignedLegislativeWork .localRegulation := by decide
+example : mayReviewOrStudyProposal false true = true := by decide
+example : mayReviewOrStudyProposal false false = false := by decide
+```
+
+</details>
+
+> 第九条　常务委员会通过立法规划和年度立法计划等形式，加强对立法工作的统筹安排，未列入年度立法计划的法规项目，一般不列入常务委员会会议议程。
+
+[第 9 条 · 立法统筹与议程默认规则 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法统筹与议程默认规则。常委会通过立法规划和年度立法计划等形式统筹立法，未入年度计划的项目通常不列入会议议程 -/
+inductive CoordinationForm
+  | legislativeProgram | annualLegislativePlan
+  deriving DecidableEq
+
+def specifiedCoordinationForms : List CoordinationForm :=
+  [.legislativeProgram, .annualLegislativePlan]
+
+def ordinaryAgendaOmission (includedInAnnualPlan exceptionalCase : Bool) : Bool :=
+  !includedInAnnualPlan && !exceptionalCase
+
+theorem unplannedProjectNormallyOmitted :
+    ordinaryAgendaOmission false false = true := by decide
+
+example : CoordinationForm.annualLegislativePlan ∈ specifiedCoordinationForms := by decide
+example : ordinaryAgendaOmission true false = false := by decide
+example : ordinaryAgendaOmission false true = false := by decide
+```
+
+</details>
+
+> 第三十条　常务委员会会议审议地方性法规案时，会议工作人员应当全面、准确地记录分组会议审议的意见，由常务委员会工作机构整理后，形成简报，发送常务委员会会议并分送法制委员会、法制工作委员会及其他有关委员会。
+
+[第 30 条 · 分组审议简报 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分组审议简报。工作人员全面准确记录，常委会工作机构整理成简报，发送会议并分送所列委员会 -/
+structure ReviewBriefing where
+  recordedCompletelyByMeetingStaff : Bool
+  recordedAccuratelyByMeetingStaff : Bool
+  compiledByStandingCommitteeOffice : Bool
+  sentToStandingCommitteeMeeting : Bool
+  copiedToLegalAffairsCommittee : Bool
+  copiedToLegalWorkCommittee : Bool
+  copiedToOtherRelevantCommittees : Bool
+
+def briefingMeetsArticle30 (reviewingLocalBill : Bool) (briefing : ReviewBriefing) : Bool :=
+  !reviewingLocalBill ||
+    (briefing.recordedCompletelyByMeetingStaff && briefing.recordedAccuratelyByMeetingStaff &&
+      briefing.compiledByStandingCommitteeOffice && briefing.sentToStandingCommitteeMeeting &&
+      briefing.copiedToLegalAffairsCommittee && briefing.copiedToLegalWorkCommittee &&
+      briefing.copiedToOtherRelevantCommittees)
+
+theorem legalWorkCommitteeRequiredForBriefing (briefing : ReviewBriefing)
+    (omitted : briefing.copiedToLegalWorkCommittee = false) :
+    briefingMeetsArticle30 true briefing = false := by
+  simp [briefingMeetsArticle30, omitted]
+
+example : briefingMeetsArticle30 true ⟨true, true, true, true, true, true, true⟩ = true := by decide
+example : briefingMeetsArticle30 true ⟨true, true, false, true, true, true, true⟩ = false := by decide
+```
+
+</details>
+
+> 第三十九条　常务委员会会议对地方性法规案进行第三次审议或者多次审议时，由法制委员会作法规草案修改情况的报告，由分组会议对地方性法规草案修改稿进行审议。
+
+[第 39 条 · 第三次及以后审议 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L111)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三次及以后审议。第三次或以后审议地方性法规案时，法制委员会作修改情况报告，分组审议地方性法规草案修改稿 -/
+def laterReviewMeetsArticle39
+    (localBill : Bool) (reviewNumber : Nat)
+    (legalCommitteeReportsAmendments groupsReviewRevisedDraft : Bool) : Bool :=
+  !(localBill && decide (3 ≤ reviewNumber)) ||
+    (legalCommitteeReportsAmendments && groupsReviewRevisedDraft)
+
+theorem thirdReviewRequiresBothSteps (report groupReview : Bool) :
+    laterReviewMeetsArticle39 true 3 report groupReview = (report && groupReview) := rfl
+
+example : laterReviewMeetsArticle39 true 4 true true = true := by decide
+example : laterReviewMeetsArticle39 true 3 true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　报请批准的法规，省人民代表大会常务委员会审议、审查后退回修改的，由法制委员会、民族外事侨务委员会或者有关委员会根据省人民代表大会常务委员会提出的修改意见进行审议、修改，提出报告，经主任会议决定，由自治州人民代表大会或者常务委员会审议通过后，重新报请批准。
+
+[第 42 条 · 退回修改及重新报批 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L128)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 退回修改及重新报批。省人大常委会退回修改后，由指定委员会依意见审议修改并报告，经主任会议决定，州人大或常委会审议通过后重新报批 -/
+inductive RevisionCommittee
+  | legalAffairs | ethnicForeignOverseas | otherRelevant | other
+  deriving DecidableEq
+
+inductive PrefectureAdoptingBody
+  | congress | standingCommittee | other
+  deriving DecidableEq
+
+structure ReturnedRegulationRoute where
+  committee : RevisionCommittee
+  adopter : PrefectureAdoptingBody
+  followedProvincialComments : Bool
+  reviewAndRevision : Nat
+  report : Nat
+  directorsDecision : Nat
+  prefectureAdoption : Nat
+  resubmission : Nat
+
+def returnedRegulationRoute (route : ReturnedRegulationRoute) : Prop :=
+  route.committee ≠ .other ∧ route.adopter ≠ .other ∧
+  route.followedProvincialComments = true ∧ route.reviewAndRevision < route.report ∧
+  route.report < route.directorsDecision ∧ route.directorsDecision < route.prefectureAdoption ∧
+  route.prefectureAdoption < route.resubmission
+
+theorem approvalPrecedesResubmission (route : ReturnedRegulationRoute)
+    (valid : returnedRegulationRoute route) :
+    route.directorsDecision < route.prefectureAdoption ∧
+    route.prefectureAdoption < route.resubmission :=
+  valid.2.2.2.2.2
+
+example : returnedRegulationRoute ⟨.legalAffairs, .congress, true, 1, 2, 3, 4, 5⟩ := by
+  unfold returnedRegulationRoute
+  decide
+
+example : ¬ returnedRegulationRoute ⟨.otherRelevant, .standingCommittee, true, 1, 2, 3, 5, 4⟩ := by
+  unfold returnedRegulationRoute
+  decide
+```
+
+</details>
+
+> 第四十五条　自治州人民代表大会及其常务委员会通过法规的解释权属于常务委员会。常务委员会对法规的解释同法规具有同等效力。
+
+[第 45 条 · 法规解释权及效力 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L171)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规解释权及效力。州人大及其常委会通过的法规由常委会解释，常委会的解释同法规具有同等效力 -/
+def sameEffectAsRegulation (adopter interpreter : PrefectureAdoptingBody) : Bool :=
+  (adopter != .other) && (interpreter == .standingCommittee)
+
+theorem standingCommitteeInterpretationOfCongressRegulationHasEqualEffect :
+    sameEffectAsRegulation .congress .standingCommittee = true := by decide
+
+example : sameEffectAsRegulation .standingCommittee .standingCommittee = true := by decide
+example : sameEffectAsRegulation .standingCommittee .congress = false := by decide
+```
+
+</details>
+
+> 第五十二条　自治州人民代表大会及其常务委员会根据区域协调发展的需要，可以会同有关设区的市、自治州人民代表大会及其常务委员会建立区域协同立法工作机制，协同制定地方性法规，在本州行政区域或者有关区域内实施。
+
+[第 52 条 · 区域协同立法 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L185)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域协同立法。州人大及其常委会可根据区域协调发展需要，会同有关设区的市或自治州相应机关建立机制，协同制定地方性法规并在规定区域实施 -/
+inductive RegionalPartner
+  | relevantDistrictedCityCongressOrStandingCommittee
+  | relevantAutonomousPrefectureCongressOrStandingCommittee
+  | other
+  deriving DecidableEq
+
+inductive RegionalImplementation
+  | thisPrefecture | relevantRegion | other
+  deriving DecidableEq
+
+def mayUseRegionalLegislativeMechanism (actor : PrefectureAdoptingBody)
+    (regionalDevelopmentNeed : Bool) (partner : RegionalPartner)
+    (instrument : LegislativeInstrument) (implementation : RegionalImplementation) : Bool :=
+  (actor != .other) && regionalDevelopmentNeed && (partner != .other) &&
+    (instrument == .localRegulation) && (implementation != .other)
+
+theorem eligibleRegionalCollaborationPermitted :
+    mayUseRegionalLegislativeMechanism .congress true
+      .relevantDistrictedCityCongressOrStandingCommittee .localRegulation .relevantRegion = true := by
+  decide
+
+example : mayUseRegionalLegislativeMechanism .standingCommittee true
+    .relevantAutonomousPrefectureCongressOrStandingCommittee .localRegulation .thisPrefecture = true := by decide
+example : mayUseRegionalLegislativeMechanism .congress false
+    .relevantDistrictedCityCongressOrStandingCommittee .localRegulation .relevantRegion = false := by decide
+```
+
+</details>
+
+> 第五十六条　本条例自公布之日起施行。
+
+[第 56 条 · 施行日期 · 查看 Lean 形式化](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L216)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日期。档案公布日为2025年3月28日，条例自该日起施行 -/
+def commencementDate : Nat := 20250328
+
+def onOrAfterCommencement (dateYYYYMMDD : Nat) : Bool :=
+  decide (commencementDate ≤ dateYYYYMMDD)
+
+theorem publicationDateStartsCommencement :
+    onOrAfterCommencement 20250328 = true ∧ onOrAfterCommencement 20250327 = false := by
+  decide
+
+example : onOrAfterCommencement 20250328 = true := by decide
+example : onOrAfterCommencement 20250327 = false := by decide
 ```
 
 </details>
@@ -372,8 +661,8 @@ example : boundaryRiverProcedureSatisfied true false = false := by decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [文山壮族苗族自治州乡村清洁条例](原文/文山壮族苗族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c90c4c78830d8) | 21 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录14003.lean#L11) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L10) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L28) · [第 6 条 · 适用语境与履行义务](条文补录14028.lean#L11) · [第 7 条 · 机构身份与职责记录](条文补录14020.lean#L46) · [第 8 条 · 列举前两项归类核对](条文补录14014.lean#L11) · [9](文山壮族苗族自治州乡村清洁条例.lean#L11) · [第 10 条 · 明示办理依据和办理记录](条文补录14005.lean#L12) · [第 11 条 · 明示办理依据和办理记录](条文补录14005.lean#L29) · [第 12 条 · 指定主体实际经办的核对](条文补录14019.lean#L10) · [13](文山壮族苗族自治州乡村清洁条例.lean#L27) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L64) · [第 19 条 · 处理依据转引核对](条文补录14009.lean#L11) · [第 21 条 · 施行日](条文补录14201.lean#L14) |
-| [文山壮族苗族自治州养老服务促进条例](原文/文山壮族苗族自治州养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760195f9902d6b310b) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L28) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L82) · [第 5 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [第 6 条 · 工作措施与目标分列核对](条文补录14022.lean#L12) · [第 7 条 · 机构身份与应办事项记录](条文补录14020.lean#L100) · [第 8 条 · 适用语境与履行义务](条文补录14028.lean#L45) · [第 9 条 · 机构身份与应办事项记录](条文补录14020.lean#L118) · [第 10 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 11 条 · 适用语境与履行义务](条文补录14028.lean#L62) · [第 12 条 · 指定事件之后的办理记录](条文补录14013.lean#L10) · [第 13 条 · 转引依据与办理记录](条文补录14017.lean#L10) · [第 14 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 15 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 16 条 · 同句分段核对禁止与禁止](条文补录14021.lean#L12) · [第 17 条 · 机构身份与应办事项记录](条文补录14020.lean#L190) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L208) · [第 19 条 · 同句分段核对义务与义务](条文补录14021.lean#L30) · [第 20 条 · 机构身份与应办事项记录](条文补录14020.lean#L226) · [第 22 条 · 工作措施与目标分列核对](条文补录14022.lean#L31) · [第 23 条 · 按项核对政策支持](条文补录14015.lean#L12) · [24](文山壮族苗族自治州养老服务促进条例.lean#L11) · [25](文山壮族苗族自治州养老服务促进条例.lean#L42) · [第 26 条 · 机构身份与应办事项记录](条文补录14020.lean#L244) · [第 28 条 · 列举禁令的行为命中](条文补录14012.lean#L12) · [第 29 条 · 机构身份与应办事项记录](条文补录14020.lean#L262) · [第 30 条 · 适用语境与履行义务](条文补录14028.lean#L79) · [第 35 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 36 条 · 机构身份与应办事项记录](条文补录14020.lean#L280) · [第 37 条 · 机构身份与应办事项记录](条文补录14020.lean#L298) · [第 38 条 · 机构身份与应办事项记录](条文补录14020.lean#L316) · [第 40 条 · 工作措施与目标分列核对](条文补录14022.lean#L50) · [第 41 条 · 机构身份与应办事项记录](条文补录14020.lean#L334) · [第 42 条 · 机构身份与应办事项记录](条文补录14020.lean#L352) · [第 43 条 · 机构身份与应办事项记录](条文补录14020.lean#L370) · [第 44 条 · 处分对象及认定核对](条文补录14009.lean#L29) · [第 45 条 · 刑事责任分支](条文补录14026.lean#L13) · [第 46 条 · 处理依据转引核对](条文补录14009.lean#L47) · [第 47 条 · 施行日](条文补录14201.lean#L28) |
+| [文山壮族苗族自治州人民代表大会及其常务委员会立法条例](原文/文山壮族苗族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965b2b85066610) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [8](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L33) · [9](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L60) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 可选办理方式](条文补录3101.lean#L54) · [30](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L82) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [39](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L111) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 41 条 · 期限余量](数值规则.lean#L11) · [42](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L128) · [第 43 条 · 日数余量](条文补录001.lean#L14) · [第 44 条 · 日数余量](条文补录001.lean#L28) · [45](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L171) · [第 46 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 50 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [52](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L185) · [第 53 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 54 条 · 义务](行为规范001.lean#L16) · [第 55 条 · 义务](行为规范001.lean#L20) · [56](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L216) |
+| [文山壮族苗族自治州养老服务促进条例](原文/文山壮族苗族自治州养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760195f9902d6b310b) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L28) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L82) · [第 5 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [第 6 条 · 工作措施与目标分列核对](条文补录14022.lean#L12) · [第 7 条 · 机构身份与应办事项记录](条文补录14020.lean#L100) · [第 8 条 · 适用语境与履行义务](条文补录14028.lean#L45) · [第 9 条 · 机构身份与应办事项记录](条文补录14020.lean#L118) · [第 10 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 11 条 · 适用语境与履行义务](条文补录14028.lean#L62) · [第 12 条 · 指定事件之后的办理记录](条文补录14013.lean#L10) · [第 13 条 · 转引依据与办理记录](条文补录14017.lean#L10) · [第 14 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 15 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 16 条 · 同句分段核对禁止与禁止](条文补录14021.lean#L12) · [第 17 条 · 机构身份与应办事项记录](条文补录14020.lean#L190) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L208) · [第 19 条 · 同句分段核对义务与义务](条文补录14021.lean#L30) · [第 20 条 · 机构身份与应办事项记录](条文补录14020.lean#L226) · [第 22 条 · 工作措施与目标分列核对](条文补录14022.lean#L31) · [第 23 条 · 按项核对政策支持](条文补录14015.lean#L12) · [24](文山壮族苗族自治州养老服务促进条例.lean#L11) · [25](文山壮族苗族自治州养老服务促进条例.lean#L42) · [第 26 条 · 机构身份与应办事项记录](条文补录14020.lean#L244) · [第 28 条 · 列举禁令的行为命中](条文补录14012.lean#L12) · [第 29 条 · 机构身份与应办事项记录](条文补录14020.lean#L262) · [第 30 条 · 适用语境与履行义务](条文补录14028.lean#L79) · [第 32 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 35 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 36 条 · 机构身份与应办事项记录](条文补录14020.lean#L280) · [第 37 条 · 机构身份与应办事项记录](条文补录14020.lean#L298) · [第 38 条 · 机构身份与应办事项记录](条文补录14020.lean#L316) · [第 39 条 · 完整前件与适用依据分支](条文补录14801.lean#L11) · [第 40 条 · 工作措施与目标分列核对](条文补录14022.lean#L50) · [第 41 条 · 机构身份与应办事项记录](条文补录14020.lean#L334) · [第 42 条 · 机构身份与应办事项记录](条文补录14020.lean#L352) · [第 43 条 · 机构身份与应办事项记录](条文补录14020.lean#L370) · [第 44 条 · 处分对象及认定核对](条文补录14009.lean#L29) · [第 45 条 · 刑事责任分支](条文补录14026.lean#L13) · [第 46 条 · 处理依据转引核对](条文补录14009.lean#L47) · [第 47 条 · 施行日](条文补录14201.lean#L28) |
 | [文山壮族苗族自治州城市养犬管理条例](原文/文山壮族苗族自治州城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97) | 30 | [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L96) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L388) · [第 6 条 · 明列经办方与办理记录](条文补录14001.lean#L12) · [第 7 条 · 同句分段核对义务与义务](条文补录14021.lean#L48) · [第 8 条 · 机构身份与应办事项记录](条文补录14020.lean#L406) · [第 10 条 · 两处明示条件及对应事项核对](条文补录14007.lean#L12) · [11](文山壮族苗族自治州城市养犬管理条例.lean#L11) · [12](文山壮族苗族自治州城市养犬管理条例.lean#L37) · [第 13 条 · 完整前件与应办分支](条文补录14008.lean#L11) · [第 15 条 · 逐项要求的履行记录](条文补录14012.lean#L29) · [第 21 条 · 指定主体实际经办的核对](条文补录14019.lean#L44) · [第 23 条 · 明示承办与办理环节](条文补录14004.lean#L10) · [第 25 条 · 应为事项正反记录核对](条文补录14006.lean#L12) · [第 28 条 · 处分对象及认定核对](条文补录14009.lean#L65) · [第 29 条 · 处理依据转引核对](条文补录14009.lean#L83) · [30](施行日期.lean#L1) |
 | [文山壮族苗族自治州文明行为促进条例](原文/文山壮族苗族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857a980f7a6647) | 33 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L26) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14016.lean#L12) · [第 5 条 · 机构身份与职责记录](条文补录14020.lean#L424) · [第 6 条 · 机构身份与应办事项记录](条文补录14020.lean#L442) · [第 7 条 · 机构身份与应办事项记录](条文补录14020.lean#L460) · [第 8 条 · 机构身份与应办事项记录](条文补录14020.lean#L478) · [第 9 条 · 适用语境与履行义务](条文补录14028.lean#L113) · [第 14 条 · 列举事项的分项归属](条文补录14012.lean#L46) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L496) · [第 19 条 · 机构身份与应办事项记录](条文补录14020.lean#L514) · [第 20 条 · 正向行为及其限定核对](条文补录14024.lean#L12) · [21](文山壮族苗族自治州文明行为促进条例.lean#L11) · [第 22 条 · 同一义务下的连续要求记录](条文补录14002.lean#L28) · [第 23 条 · 机构身份与应办事项记录](条文补录14020.lean#L532) · [第 24 条 · 正向行为及其限定核对](条文补录14024.lean#L28) · [第 25 条 · 适用语境与履行义务](条文补录14028.lean#L130) · [第 26 条 · 机构身份与应办事项记录](条文补录14020.lean#L550) · [第 27 条 · 机构身份与可选事项记录](条文补录14020.lean#L568) · [28](文山壮族苗族自治州文明行为促进条例.lean#L34) · [第 29 条 · 社会公开](条文补录14023.lean#L13) · [第 30 条 · 处理依据转引核对](条文补录14009.lean#L101) · [第 31 条 · 刑事责任分支](条文补录14026.lean#L26) · [第 32 条 · 处分对象及认定核对](条文补录14009.lean#L119) · [第 33 条 · 施行日](条文补录14201.lean#L42) |
 | [文山壮族苗族自治州河道管理条例](原文/文山壮族苗族自治州河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857ad126be671c) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L65) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14016.lean#L30) · [第 3 条 · 同一义务下的连续要求记录](条文补录14002.lean#L45) · [第 4 条 · 指定主体实际经办的核对](条文补录14019.lean#L61) · [第 5 条 · 主语或事项与履行记录](条文补录14010.lean#L12) · [第 6 条 · 列举前两项归类核对](条文补录14014.lean#L28) · [第 8 条 · 适用语境与履行义务](条文补录14028.lean#L147) · [第 9 条 · 适用语境与履行义务](条文补录14028.lean#L164) · [第 10 条 · 指定主体实际经办的核对](条文补录14019.lean#L78) · [第 11 条 · 同句分段核对义务与义务](条文补录14021.lean#L66) · [第 12 条 · 适用语境与禁止行为](条文补录14028.lean#L181) · [第 14 条 · 制度运行与推行核对](条文补录14018.lean#L11) · [15](文山壮族苗族自治州河道管理条例.lean#L11) · [第 18 条 · 同一义务下的连续要求记录](条文补录14002.lean#L62) · [第 19 条 · 完整前件与应办分支](条文补录14008.lean#L28) · [第 20 条 · 指定主体实际经办的核对](条文补录14019.lean#L95) · [第 22 条 · 适用语境与履行义务](条文补录14028.lean#L198) · [第 23 条 · 适用语境与履行义务](条文补录14028.lean#L215) · [第 24 条 · 完整前件与应办分支](条文补录14008.lean#L45) · [第 25 条 · 两处明示条件及对应事项核对](条文补录14007.lean#L30) · [第 27 条 · 适用语境与履行义务](条文补录14028.lean#L232) · [28](文山壮族苗族自治州河道管理条例.lean#L28) · [第 29 条 · 刑事责任分支](条文补录14026.lean#L39) · [第 33 条 · 责令事项核对](条文补录14025.lean#L12) |
-| [文山壮族苗族自治州人民代表大会及其常务委员会立法条例](原文/文山壮族苗族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965b2b85066610) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 可选办理方式](条文补录3101.lean#L54) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 41 条 · 期限余量](数值规则.lean#L11) · [第 43 条 · 日数余量](条文补录001.lean#L14) · [第 44 条 · 日数余量](条文补录001.lean#L28) · [第 46 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 50 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [第 53 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 54 条 · 义务](行为规范001.lean#L16) · [第 55 条 · 义务](行为规范001.lean#L20) |

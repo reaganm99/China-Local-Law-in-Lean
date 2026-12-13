@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **204 条**，0 件条数待核。已开始 5 件，含 160 条规则和 4 条施行日。
+候选 **5 件**。其中 5 件合计 **204 条**，0 件条数待核。已开始 5 件，含 169 条规则和 4 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,185 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601965af428887d5b)
+
+索引公布日 2025-04-01，施行日 2025-04-01。
+
+> 第二条　自治州地方性法规、自治条例和单行条例（以下统称法规）的制定、修改和废止，适用本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。以法规类别和处理动作判断适用范围 -/
+inductive Instrument where
+  | localRegulation | autonomyRegulation | separateRegulation | other
+inductive LegislativeAct where
+  | enact | amend | repeal | explain
+def coveredByArticleTwo : Instrument → LegislativeAct → Bool
+  | .other, _ | _, .explain => false
+  | _, _ => true
+theorem autonomyRegulationRepealCovered : coveredByArticleTwo .autonomyRegulation .repeal = true := rfl
+example : coveredByArticleTwo .separateRegulation .amend = true := rfl
+example : coveredByArticleTwo .other .enact = false := rfl
+```
+
+</details>
+
+> 第八条　自治州人民代表大会专门委员会、常务委员会工作委员会（以下统称有关委员会）依法行使审议、研究法规案的职权。
+
+[第 8 条 · 有关委员会职权 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关委员会职权。自治州人大专门委员会、常委会工作委员会依法有权审议、研究法规案 -/
+inductive Committee where
+  | special | working | other
+inductive BillReviewAct where
+  | deliberate | study
+def committeeMayHandleBill : Committee → BillReviewAct → Bool → Bool
+  | .special, _, lawful | .working, _, lawful => lawful
+  | .other, _, _ => false
+theorem workingCommitteeMayStudy : committeeMayHandleBill .working .study true = true := rfl
+example : committeeMayHandleBill .special .deliberate true = true := rfl
+example : committeeMayHandleBill .working .deliberate false = false := rfl
+```
+
+</details>
+
+> 第三十九条　常务委员会会议对地方性法规案进行第三次审议或者多次审议时，由法制委员会作地方性法规草案修改情况的报告，由分组会议对地方性法规草案修改稿进行审议。
+
+[第 39 条 · 三次或多次审议 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 三次或多次审议。常委会审议第三次及以后须由法制委员会作修改情况报告并由分组会议审议修改稿 -/
+def laterReviewRequirements (reviewNumber : Nat) : Bool × Bool :=
+  if 3 ≤ reviewNumber then (true, true) else (false, false)
+theorem thirdReviewRequiresReportAndGroupReview : laterReviewRequirements 3 = (true, true) := by decide
+example : laterReviewRequirements 4 = (true, true) := by decide
+example : laterReviewRequirements 2 = (false, false) := by decide
+```
+
+</details>
+
+> 第四十一条　常务委员会会议审议地方性法规案时，会议工作人员应当全面、准确地记录分组会议审议的意见，由常务委员会工作机构整理后，形成简报，发送常务委员会会议并分送法制委员会、法制工作委员会及其他有关委员会。
+
+[第 41 条 · 分组审议意见简报 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分组审议意见简报。工作人员全面准确记录，工作机构整理后发送会议并分送有关委员会 -/
+def briefingProcedure (complete accurate organized toSession toLegal toLegalAffairs toOtherRelevant : Bool) : Bool :=
+  complete && accurate && organized && toSession && toLegal && toLegalAffairs && toOtherRelevant
+theorem missingLegalAffairsWorkingCommitteeFails :
+    briefingProcedure true true true true true false true = false := rfl
+example : briefingProcedure true true true true true true true = true := rfl
+example : briefingProcedure true false true true true true true = false := rfl
+```
+
+</details>
+
+> 第四十四条　报请批准的法规，云南省人民代表大会常务委员会审议、审查后退回修改的，由法制委员会、民族外事侨务委员会或者有关委员会根据云南省人民代表大会常务委员会提出的修改意见进行审议、修改，提出报告，经主任会议决定，由自治州人民代表大会或者常务委员会审议通过后，重新报请批准。
+
+[第 44 条 · 退回修改后重新报批 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 退回修改后重新报批。列明的委员会依省常委会修改意见审议修改并报告，经主任会议决定后由州人大或常委会审议通过再报批 -/
+inductive RevisingCommittee where
+  | legal | ethnicForeignOverseas | otherRelevant | unrelated
+def resubmissionReady (committee : RevisingCommittee)
+    (reviewedAndRevisedPerComments report directorsDecision assemblyPass standingPass : Bool) : Bool :=
+  let authorized := match committee with
+    | .unrelated => false
+    | _ => true
+  authorized && reviewedAndRevisedPerComments && report && directorsDecision && (assemblyPass || standingPass)
+theorem standingCommitteePassageSuffices :
+    resubmissionReady .legal true true true false true = true := rfl
+example : resubmissionReady .ethnicForeignOverseas true true true true false = true := rfl
+example : resubmissionReady .otherRelevant true true false true false = false := rfl
+```
+
+</details>
+
+> 第四十七条　自治州人民代表大会及其常务委员会制定的法规的解释权属于常务委员会。常务委员会对法规的解释同法规具有同等效力。
+
+[第 47 条 · 解释机关与效力 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L84)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 解释机关与效力。州常委会解释州人大及其常委会制定的法规，该解释与法规同等效力 -/
+inductive Organ where
+  | prefecturalAssembly | prefecturalStandingCommittee | other
+def interpretationHasEqualForce (enactor interpreter : Organ) : Bool :=
+  match enactor, interpreter with
+  | .prefecturalAssembly, .prefecturalStandingCommittee
+  | .prefecturalStandingCommittee, .prefecturalStandingCommittee => true
+  | _, _ => false
+theorem standingCommitteeInterpretationHasEqualForce :
+    interpretationHasEqualForce .prefecturalAssembly .prefecturalStandingCommittee = true := rfl
+example : interpretationHasEqualForce .prefecturalStandingCommittee .prefecturalStandingCommittee = true := rfl
+example : interpretationHasEqualForce .prefecturalAssembly .prefecturalAssembly = false := rfl
+```
+
+</details>
+
+> 第五十四条　自治州人民代表大会及其常务委员会根据区域协调发展的需要，可以会同有关设区的市、自治州人民代表大会及其常务委员会建立区域协同立法工作机制，协同制定地方性法规，在本州行政区域或者有关区域内实施。
+
+[第 54 条 · 区域协同立法 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L101)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域协同立法。根据区域协调发展需要与有关设区市或自治州人大及其常委会协同制定地方性法规 -/
+inductive Partner where
+  | relevantDistrictedCity | relevantAutonomousPrefecture | other
+inductive Region where
+  | ownPrefecture | relevantRegion | other
+def regionalLegislationPermitted (need : Bool) (partner : Partner) (region : Region) : Bool :=
+  match partner, region with
+  | .other, _ | _, .other => false
+  | _, _ => need
+theorem relevantRegionPermitted :
+    regionalLegislationPermitted true .relevantAutonomousPrefecture .relevantRegion = true := rfl
+example : regionalLegislationPermitted true .relevantDistrictedCity .ownPrefecture = true := rfl
+example : regionalLegislationPermitted false .relevantDistrictedCity .ownPrefecture = false := rfl
+```
+
+</details>
+
+> 第五十八条　本条例自公布之日起施行。
+
+[第 58 条 · 施行起点 · 查看 Lean 形式化](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L119)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行起点。法规档案所载公布日为2025年4月1日，条例自该日起施行 -/
+def commencementReached (dateYYYYMMDD : Nat) : Bool :=
+  decide (20250401 ≤ dateYYYYMMDD)
+theorem publicationDayStartsApplication : commencementReached 20250401 = true := by decide
+example : commencementReached 20250402 = true := by decide
+example : commencementReached 20250331 = false := by decide
+```
+
+</details>
 
 ### [红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a6ab001805)
 
@@ -256,8 +435,8 @@ example : surveyCompliant true true true = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例](原文/红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965af428887d5b) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [8](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L27) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 13 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 14 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 15 条 · 并列行为核对](条文补录2301.lean#L12) · [第 16 条 · 可选行为记录](条文补录9901.lean#L12) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 19 条 · 派员职责核对](条文补录2801.lean#L13) · [第 20 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 22 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 24 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 26 条 · 报告报送要求](条文补录2401.lean#L11) · [第 27 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 29 条 · 可选决策程序](条文补录3101.lean#L26) · [第 30 条 · 可选办理方式](条文补录3101.lean#L40) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [39](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L43) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L68) · [41](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L54) · [第 42 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 43 条 · 期限余量](数值规则.lean#L11) · [44](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L66) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L29) · [47](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L84) · [第 48 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 49 条 · 条件义务](条文补录401.lean#L28) · [第 50 条 · 数量下限](条文补录101.lean#L39) · [第 51 条 · 义务](行为规范001.lean#L16) · [第 52 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 53 条 · 主体许可行为](条文补录901.lean#L25) · [54](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L101) · [第 55 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 56 条 · 义务](行为规范001.lean#L20) · [第 57 条 · 义务](行为规范001.lean#L24) · [58](红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.lean#L119) |
 | [红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例](原文/红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a6ab001805) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L11) · [第 3 条 · 主语或事项与履行记录](条文补录14009.lean#L12) · [第 5 条 · 明列经办方与办理记录](条文补录14001.lean#L12) · [第 6 条 · 并列工作原则逐项记录](条文补录14022.lean#L12) · [第 7 条 · 机构身份与应办事项记录](条文补录14018.lean#L10) · [第 9 条 · 机构身份与应办事项记录](条文补录14018.lean#L28) · [第 10 条 · 单位及个人监督权核对](条文补录14026.lean#L11) · [第 11 条 · 同句分段核对义务与义务](条文补录14019.lean#L12) · [12](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L11) · [13](红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例.lean#L29) · [第 14 条 · 适用语境与履行义务](条文补录14028.lean#L11) · [第 15 条 · 适用语境与履行义务](条文补录14028.lean#L28) · [第 18 条 · 正向行为及其限定核对](条文补录14024.lean#L12) · [第 19 条 · 正向行为及其限定核对](条文补录14024.lean#L28) · [第 20 条 · 正向行为及其限定核对](条文补录14024.lean#L44) · [第 21 条 · 机构身份与应办事项记录](条文补录14018.lean#L46) · [第 22 条 · 机构身份与应办事项记录](条文补录14018.lean#L64) · [第 23 条 · 机构身份与应办事项记录](条文补录14018.lean#L82) · [第 24 条 · 适用语境与履行义务](条文补录14028.lean#L45) · [第 25 条 · 单项禁止记录核对](条文补录14004.lean#L12) · [第 26 条 · 指定主体作出决定的核对](条文补录14016.lean#L10) · [第 29 条 · 处罚条件及认定核对](条文补录14006.lean#L11) · [第 32 条 · 处罚条件及认定核对](条文补录14006.lean#L29) · [第 33 条 · 处分对象及认定核对](条文补录14006.lean#L47) · [第 34 条 · 施行日](条文补录14201.lean#L14) |
-| [红河哈尼族彝族自治州留守儿童关爱保护条例](原文/红河哈尼族彝族自治州留守儿童关爱保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录14003.lean#L11) · [第 4 条 · 适用语境与履行义务](条文补录14028.lean#L62) · [第 5 条 · 机构身份与职责记录](条文补录14018.lean#L100) · [第 7 条 · 适用语境与履行义务](条文补录14028.lean#L79) · [9](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L11) · [第 10 条 · 适用语境与履行义务](条文补录14028.lean#L96) · [第 12 条 · 工作措施与目标分列核对](条文补录14020.lean#L12) · [第 13 条 · 适用语境与履行义务](条文补录14028.lean#L113) · [第 16 条 · 同一义务下的连续要求记录](条文补录14003.lean#L28) · [第 17 条 · 适用语境与选择办理](条文补录14028.lean#L130) · [第 18 条 · 机构身份与应办事项记录](条文补录14018.lean#L118) · [第 19 条 · 机构身份与应办事项记录](条文补录14018.lean#L136) · [第 20 条 · 机构身份与应办事项记录](条文补录14018.lean#L154) · [21](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L29) · [第 22 条 · 正向行为及其限定核对](条文补录14024.lean#L60) · [第 23 条 · 同一义务下的连续要求记录](条文补录14003.lean#L45) · [第 26 条 · 机构身份与应办事项记录](条文补录14018.lean#L172) · [第 28 条 · 适用语境与选择办理](条文补录14028.lean#L147) · [第 30 条 · 处分对象与直接责任核对](条文补录14007.lean#L11) · [第 31 条 · 刑事责任分支](条文补录14025.lean#L13) · [第 32 条 · 处理依据转引核对](条文补录14006.lean#L65) · [第 33 条 · 转引依据与办理记录](条文补录14014.lean#L10) · [34](施行日期.lean#L1) |
+| [红河哈尼族彝族自治州留守儿童关爱保护条例](原文/红河哈尼族彝族自治州留守儿童关爱保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181987f0d79019898266eba0cca) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录14003.lean#L11) · [第 4 条 · 适用语境与履行义务](条文补录14028.lean#L62) · [第 5 条 · 机构身份与职责记录](条文补录14018.lean#L100) · [第 7 条 · 适用语境与履行义务](条文补录14028.lean#L79) · [9](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L11) · [第 10 条 · 适用语境与履行义务](条文补录14028.lean#L96) · [第 12 条 · 工作措施与目标分列核对](条文补录14020.lean#L12) · [第 13 条 · 适用语境与履行义务](条文补录14028.lean#L113) · [第 16 条 · 同一义务下的连续要求记录](条文补录14003.lean#L28) · [第 17 条 · 适用语境与选择办理](条文补录14028.lean#L130) · [第 18 条 · 机构身份与应办事项记录](条文补录14018.lean#L118) · [第 19 条 · 机构身份与应办事项记录](条文补录14018.lean#L136) · [第 20 条 · 机构身份与应办事项记录](条文补录14018.lean#L154) · [21](红河哈尼族彝族自治州留守儿童关爱保护条例.lean#L29) · [第 22 条 · 正向行为及其限定核对](条文补录14024.lean#L60) · [第 23 条 · 同一义务下的连续要求记录](条文补录14003.lean#L45) · [第 26 条 · 机构身份与应办事项记录](条文补录14018.lean#L172) · [第 27 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 28 条 · 适用语境与选择办理](条文补录14028.lean#L147) · [第 30 条 · 处分对象与直接责任核对](条文补录14007.lean#L11) · [第 31 条 · 刑事责任分支](条文补录14025.lean#L13) · [第 32 条 · 处理依据转引核对](条文补录14006.lean#L65) · [第 33 条 · 转引依据与办理记录](条文补录14014.lean#L10) · [34](施行日期.lean#L1) |
 | [红河哈尼族彝族自治州蒙自城市管理条例](原文/红河哈尼族彝族自治州蒙自城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019655dfe8a84600) | 48 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L26) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L164) · [第 4 条 · 机构身份与应办事项记录](条文补录14018.lean#L190) · [第 5 条 · 指定主体实际经办的核对](条文补录14016.lean#L27) · [第 6 条 · 机构身份与权利行使记录](条文补录14018.lean#L208) · [第 7 条 · 同一义务下的连续要求记录](条文补录14003.lean#L62) · [第 8 条 · 机构身份与应办事项记录](条文补录14018.lean#L226) · [第 9 条 · 同句分段核对禁止与义务](条文补录14019.lean#L30) · [第 10 条 · 并列主体的禁止行为](条文补录14023.lean#L11) · [第 11 条 · 机构身份与应办事项记录](条文补录14018.lean#L244) · [第 12 条 · 机构身份与应办事项记录](条文补录14018.lean#L262) · [第 13 条 · 机构身份与应办事项记录](条文补录14018.lean#L280) · [第 14 条 · 制度建立和完善分项核对](条文补录14015.lean#L11) · [15](红河哈尼族彝族自治州蒙自城市管理条例.lean#L11) · [第 16 条 · 适用语境与禁止行为](条文补录14028.lean#L181) · [第 17 条 · 逐项要求的履行记录](条文补录14011.lean#L12) · [第 18 条 · 同句分段核对义务与义务](条文补录14019.lean#L48) · [第 19 条 · 适用语境与履行义务](条文补录14028.lean#L198) · [第 20 条 · 同句分段核对义务与禁止](条文补录14019.lean#L66) · [第 21 条 · 主语或事项与履行记录](条文补录14009.lean#L30) · [第 22 条 · 并列主体的禁止行为](条文补录14023.lean#L26) · [第 23 条 · 限定方式与履行义务](条文补录14028.lean#L215) · [24](红河哈尼族彝族自治州蒙自城市管理条例.lean#L29) · [第 25 条 · 机构身份与应办事项记录](条文补录14018.lean#L298) · [第 27 条 · 适用语境与履行义务](条文补录14028.lean#L232) · [第 28 条 · 单项政策用词核对](条文补录14021.lean#L10) · [第 29 条 · 同一义务下的连续要求记录](条文补录14003.lean#L79) · [第 30 条 · 机构身份与职责记录](条文补录14018.lean#L316) · [第 31 条 · 逐项禁止与行为发生核对](条文补录14017.lean#L12) · [第 32 条 · 适用语境与履行义务](条文补录14028.lean#L249) · [第 35 条 · 适用语境与履行义务](条文补录14028.lean#L266) · [第 36 条 · 机构身份与可选事项记录](条文补录14018.lean#L334) · [第 37 条 · 机构身份与应办事项记录](条文补录14018.lean#L352) · [第 39 条 · 适用语境与选择办理](条文补录14028.lean#L283) · [第 44 条 · 分工和事项分别核对](条文补录14008.lean#L10) · [第 45 条 · 刑事责任分支](条文补录14025.lean#L26) · [第 46 条 · 处分对象及认定核对](条文补录14006.lean#L83) · [第 47 条 · 指定主体实际经办的核对](条文补录14016.lean#L44) · [第 48 条 · 施行日](条文补录14201.lean#L28) |
 | [红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例](原文/红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165839cfbe10d49) | 30 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L65) · [第 3 条 · 地域边界与适用事项比对](条文补录14027.lean#L41) · [第 5 条 · 明列依据与办理记录核对](条文补录14002.lean#L11) · [第 6 条 · 指定主体实际经办的核对](条文补录14016.lean#L61) · [第 7 条 · 适用语境与选择办理](条文补录14028.lean#L300) · [第 8 条 · 列举前两项分别核对](条文补录14012.lean#L11) · [第 9 条 · 逐项要求的履行记录](条文补录14011.lean#L29) · [11](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L11) · [第 12 条 · 机构身份与可选事项记录](条文补录14018.lean#L370) · [第 15 条 · 机构身份与应办事项记录](条文补录14018.lean#L388) · [第 16 条 · 机构身份与应办事项记录](条文补录14018.lean#L406) · [第 17 条 · 机构身份与应办事项记录](条文补录14018.lean#L424) · [第 18 条 · 列举事项的分项归属](条文补录14011.lean#L46) · [第 19 条 · 列明手段与对应事项核对](条文补录14013.lean#L11) · [21](红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例.lean#L30) · [第 22 条 · 机构身份与应办事项记录](条文补录14018.lean#L442) · [第 23 条 · 机构身份与应办事项记录](条文补录14018.lean#L460) · [第 24 条 · 正向行为及其限定核对](条文补录14024.lean#L76) · [第 25 条 · 机构身份与应办事项记录](条文补录14018.lean#L478) · [第 26 条 · 机构身份与应办事项记录](条文补录14018.lean#L496) · [第 27 条 · 两处明示条件及对应事项核对](条文补录14005.lean#L12) · [第 28 条 · 刑事责任分支](条文补录14025.lean#L39) · [第 29 条 · 刑事责任分支](条文补录14025.lean#L52) · [第 30 条 · 施行日](条文补录14201.lean#L42) |
-| [红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例](原文/红河哈尼族彝族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965af428887d5b) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 12 条 · 阶段义务](条文补录501.lean#L15) · [第 13 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 14 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 15 条 · 并列行为核对](条文补录2301.lean#L12) · [第 16 条 · 可选行为记录](条文补录9901.lean#L12) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 19 条 · 派员职责核对](条文补录2801.lean#L13) · [第 20 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 22 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 23 条 · 过半数](条文补录101.lean#L13) · [第 24 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 26 条 · 报告报送要求](条文补录2401.lean#L11) · [第 27 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 29 条 · 可选决策程序](条文补录3101.lean#L26) · [第 30 条 · 可选办理方式](条文补录3101.lean#L40) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 42 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L29) · [第 48 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 49 条 · 条件义务](条文补录401.lean#L28) · [第 50 条 · 数量下限](条文补录101.lean#L39) · [第 51 条 · 义务](行为规范001.lean#L16) · [第 52 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 53 条 · 主体许可行为](条文补录901.lean#L25) · [第 55 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 56 条 · 义务](行为规范001.lean#L20) · [第 57 条 · 义务](行为规范001.lean#L24) |

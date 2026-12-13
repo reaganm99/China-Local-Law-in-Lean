@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **319 条**，0 件条数待核。已开始 10 件，含 258 条规则和 9 条施行日。
+候选 **10 件**。其中 10 件合计 **319 条**，0 件条数待核。已开始 10 件，含 271 条规则和 9 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -110,6 +110,259 @@ theorem missingAcceptanceFailsGreenCoordination (planning design : Bool) :
 
 example : greenCoordination true true true = true := by decide
 example : greenCoordination true false true = false := by decide
+```
+
+</details>
+
+### [德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196602a760f0a42)
+
+索引公布日 2025-03-31，施行日 2025-03-31。
+
+> 第二条　自治州地方性法规、自治条例和单行条例（以下统称法规）的制定、修改和废止，适用本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。自治州三类法规的制定、修改和废止均适用本条例 -/
+inductive LegislationKind where
+  | localRegulation | autonomyRegulation | singleRegulation | other
+
+inductive LegislationAction where
+  | enact | amend | repeal | other
+
+def legislationInScope (prefectural : Bool) (kind : LegislationKind)
+    (action : LegislationAction) : Bool :=
+  prefectural && (match kind with
+    | .localRegulation | .autonomyRegulation | .singleRegulation => true
+    | .other => false) && (match action with
+    | .enact | .amend | .repeal => true
+    | .other => false)
+
+theorem repealOfSingleRegulationCovered :
+    legislationInScope true .singleRegulation .repeal = true := rfl
+
+example : legislationInScope true .autonomyRegulation .amend = true := rfl
+example : legislationInScope false .singleRegulation .enact = false := rfl
+```
+
+</details>
+
+> 第八条　自治州人民代表大会专门委员会、常务委员会工作委员会（以下统称有关委员会）依法行使审议、研究法规案的职权。
+
+[第 8 条 · 有关委员会的职权 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关委员会的职权。人大专门委员会与常委会工作委员会依法审议、研究法规案 -/
+inductive CommitteeKind where
+  | assemblySpecial | standingWorking | other
+
+inductive BillFunction where
+  | deliberate | research | approve
+
+def billFunctionAuthorized (kind : CommitteeKind) (action : BillFunction)
+    (lawful : Bool) : Bool :=
+  match kind, action with
+  | .assemblySpecial, .deliberate | .assemblySpecial, .research
+  | .standingWorking, .deliberate | .standingWorking, .research => lawful
+  | _, _ => false
+
+theorem bothCommitteesMayDeliberate :
+    billFunctionAuthorized .assemblySpecial .deliberate true = true ∧
+    billFunctionAuthorized .standingWorking .deliberate true = true := by decide
+
+example : billFunctionAuthorized .standingWorking .research true = true := rfl
+example : billFunctionAuthorized .assemblySpecial .approve true = false := rfl
+```
+
+</details>
+
+> 第三十一条　常务委员会会议审议地方性法规案时，会议工作人员应当全面、准确地记录会议审议的意见，由常务委员会工作机构整理后，形成简报，发送常务委员会会议并分送法制和监察司法委员会、法制工作委员会及其他有关委员会。
+
+[第 31 条 · 审议意见记录与简报分送 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审议意见记录与简报分送。会议工作人员全面准确记录意见，工作机构整理成简报并向条文所列会议和委员会发送 -/
+structure DeliberationBrief where
+  completeStaffRecord : Bool
+  accurateStaffRecord : Bool
+  briefPreparedByWorkingBody : Bool
+  sentToStandingMeeting : Bool
+  sentToLegalAndSupervisoryJudicialCommittee : Bool
+  sentToLegislativeAffairsWorkingCommittee : Bool
+  sentToOtherRelevantCommittees : Bool
+
+def satisfiesBriefDuty (standingMeetingReviewsLocalBill : Bool) (brief : DeliberationBrief) : Bool :=
+  !standingMeetingReviewsLocalBill ||
+    (brief.completeStaffRecord && brief.accurateStaffRecord &&
+     brief.briefPreparedByWorkingBody && brief.sentToStandingMeeting &&
+     brief.sentToLegalAndSupervisoryJudicialCommittee &&
+     brief.sentToLegislativeAffairsWorkingCommittee && brief.sentToOtherRelevantCommittees)
+
+theorem missedRelevantCommitteesFail (brief : DeliberationBrief)
+    (missed : brief.sentToOtherRelevantCommittees = false) :
+    satisfiesBriefDuty true brief = false := by
+  simp [satisfiesBriefDuty, missed]
+
+example : satisfiesBriefDuty true ⟨true, true, true, true, true, true, true⟩ = true := rfl
+example : satisfiesBriefDuty true ⟨true, false, true, true, true, true, true⟩ = false := rfl
+```
+
+</details>
+
+> 第四十条　常务委员会会议对地方性法规案进行第三次审议或者多次审议时，由法制和监察司法委员会作地方性法规草案修改情况的报告，由常务委员会会议对地方性法规草案修改稿进行审议。
+
+[第 40 条 · 第三次及以后审议 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三次及以后审议。常委会第三次或以后审议地方性法规案时，法制和监察司法委员会作修改情况报告，常委会会议审议修改稿 -/
+def satisfiesLaterReading (standingReviewsLocalBill : Bool) (reading : Nat)
+    (revisionReportByLegalAndSupervisoryJudicialCommittee reviewedRevisedDraft : Bool) : Bool :=
+  !(standingReviewsLocalBill && decide (3 ≤ reading)) ||
+    (revisionReportByLegalAndSupervisoryJudicialCommittee && reviewedRevisedDraft)
+
+theorem thirdReadingRequiresReport (reviewed : Bool) :
+    satisfiesLaterReading true 3 false reviewed = false := rfl
+
+example : satisfiesLaterReading true 4 true true = true := rfl
+example : satisfiesLaterReading true 4 true false = false := rfl
+```
+
+</details>
+
+> 第四十四条　报请批准的法规，省人民代表大会常务委员会审议、审查后退回修改的，由法制和监察司法委员会或者有关委员会根据省人民代表大会常务委员会提出的修改意见进行审议、修改，提出报告，经主任会议决定，由自治州人民代表大会或者常务委员会审议通过后，重新报请批准。
+
+[第 44 条 · 退回修改后重新报批 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 退回修改后重新报批。省常委会退回修改的法规，经指定委员会依意见审议修改并报告、主任会议决定和州级机关审议通过后重新报批 -/
+structure ReturnedBillProcedure where
+  revisedByLegalAndSupervisoryJudicialCommittee : Bool
+  revisedByOtherRelevantCommittee : Bool
+  followedProvincialComments : Bool
+  revisionReportSubmitted : Bool
+  chairMeetingDecided : Bool
+  passedByPrefecturalAssembly : Bool
+  passedByPrefecturalStandingCommittee : Bool
+
+def readyToResubmit (returnedAfterProvincialReview : Bool) (steps : ReturnedBillProcedure) : Bool :=
+  returnedAfterProvincialReview &&
+    (steps.revisedByLegalAndSupervisoryJudicialCommittee || steps.revisedByOtherRelevantCommittee) &&
+    steps.followedProvincialComments && steps.revisionReportSubmitted && steps.chairMeetingDecided &&
+    (steps.passedByPrefecturalAssembly || steps.passedByPrefecturalStandingCommittee)
+
+theorem resubmissionRequiresPrefecturalPassage (steps : ReturnedBillProcedure)
+    (assembly : steps.passedByPrefecturalAssembly = false)
+    (standing : steps.passedByPrefecturalStandingCommittee = false) :
+    readyToResubmit true steps = false := by
+  simp [readyToResubmit, assembly, standing]
+
+example : readyToResubmit true ⟨false, true, true, true, true, false, true⟩ = true := rfl
+example : readyToResubmit true ⟨true, false, true, true, false, true, false⟩ = false := rfl
+```
+
+</details>
+
+> 第四十八条　自治州人民代表大会及其常务委员会制定的法规解释权属于常务委员会。常务委员会对法规的解释同法规具有同等效力。
+
+[第 48 条 · 解释机关与解释效力 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L135)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 解释机关与解释效力。州人大及其常委会制定的法规由州人大常委会解释，常委会解释与法规同等效力 -/
+inductive LegislativeBody where
+  | prefecturalAssembly | prefecturalStandingCommittee | other
+
+inductive InterpretationEffect where
+  | equivalentToRegulation | outsideArticle
+
+def interpretationEffect (enactor interpreter : LegislativeBody) : InterpretationEffect :=
+  match enactor, interpreter with
+  | .prefecturalAssembly, .prefecturalStandingCommittee
+  | .prefecturalStandingCommittee, .prefecturalStandingCommittee => .equivalentToRegulation
+  | _, _ => .outsideArticle
+
+theorem standingInterpretationHasEqualEffect :
+    interpretationEffect .prefecturalAssembly .prefecturalStandingCommittee =
+      .equivalentToRegulation := rfl
+
+example : interpretationEffect .prefecturalStandingCommittee .prefecturalStandingCommittee =
+    .equivalentToRegulation := rfl
+example : interpretationEffect .prefecturalAssembly .prefecturalAssembly =
+    .outsideArticle := rfl
+```
+
+</details>
+
+> 第五十五条　自治州人民代表大会及其常务委员会根据区域协调发展的需要，可以会同有关设区的市、自治州人民代表大会及其常务委员会建立区域协同立法工作机制，协同制定地方性法规，在本州行政区域或者有关区域内实施。
+
+[第 55 条 · 区域协同立法 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L161)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域协同立法。州人大及其常委会因区域协调发展需要，可与有关设区的市、自治州人大及其常委会协同制定地方性法规，并在本州或有关区域实施 -/
+inductive RegionalPartner where
+  | cityWithDistricts | autonomousPrefecture | other
+
+inductive ImplementationArea where
+  | thisPrefecture | relevantRegion | other
+
+def regionalLegislationAuthorized (need eligibleLegislatures relevantPartner localRegulation : Bool)
+    (partner : RegionalPartner) (area : ImplementationArea) : Bool :=
+  need && eligibleLegislatures && relevantPartner && localRegulation &&
+    (match partner with
+     | .cityWithDistricts | .autonomousPrefecture => true
+     | .other => false) &&
+    (match area with
+     | .thisPrefecture | .relevantRegion => true
+     | .other => false)
+
+theorem regionalCooperationRequiresDevelopmentNeed (eligible relevant localRegulation : Bool)
+    (partner : RegionalPartner) (area : ImplementationArea) :
+    regionalLegislationAuthorized false eligible relevant localRegulation partner area = false := rfl
+
+example : regionalLegislationAuthorized true true true true .cityWithDistricts .relevantRegion = true := rfl
+example : regionalLegislationAuthorized true true true true .autonomousPrefecture .other = false := rfl
+```
+
+</details>
+
+> 第六十一条　本条例自公布之日起施行。
+
+[第 61 条 · 施行起点 · 查看 Lean 形式化](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L189)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行起点。本归档版本自索引所列公布日2025年3月31日起施行 -/
+def dehongLegislationCommencement (calendarDate : Nat) : Bool :=
+  decide (20250331 ≤ calendarDate)
+
+theorem publicationDateBoundary :
+    dehongLegislationCommencement 20250331 = true ∧
+    dehongLegislationCommencement 20250330 = false := by decide
+
+example : dehongLegislationCommencement 20250401 = true := rfl
+example : dehongLegislationCommencement 20250329 = false := rfl
 ```
 
 </details>
@@ -525,13 +778,13 @@ example : meetsShare 101 51 := by unfold meetsShare; decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [德宏傣族景颇族自治州乡村清洁条例](原文/德宏傣族景颇族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a0f71217ce) | 31 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14015.lean#L12) · [第 4 条 · 职责清单中适用项目的记录](条文补录14011.lean#L12) · [第 5 条 · 职责清单中适用项目的记录](条文补录14011.lean#L29) · [第 6 条 · 职责清单中适用项目的记录](条文补录14011.lean#L46) · [第 8 条 · 适用语境与履行义务](条文补录14032.lean#L11) · [第 9 条 · 适用语境与履行义务](条文补录14032.lean#L28) · [10](德宏傣族景颇族自治州乡村清洁条例.lean#L11) · [第 11 条 · 转引依据与办理记录](条文补录14016.lean#L10) · [第 12 条 · 机构身份与应办事项记录](条文补录14019.lean#L10) · [第 13 条 · 应为事项正反记录核对](条文补录14006.lean#L12) · [第 15 条 · 转引依据与办理记录](条文补录14016.lean#L26) · [第 16 条 · 转引依据与办理记录](条文补录14016.lean#L42) · [17](德宏傣族景颇族自治州乡村清洁条例.lean#L27) · [第 18 条 · 同句分段核对义务与义务](条文补录14021.lean#L12) · [第 20 条 · 两项措施逐项核对](条文补录14023.lean#L12) · [第 22 条 · 适用语境与履行义务](条文补录14032.lean#L45) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L11) · [第 25 条 · 机构身份与应办事项记录](条文补录14019.lean#L28) · [第 26 条 · 履行时间限定核对](条文补录14002.lean#L10) · [第 27 条 · 同一义务下的连续要求记录](条文补录14001.lean#L28) · [第 28 条 · 处理依据转引核对](条文补录14008.lean#L11) · [第 29 条 · 处分对象及认定核对](条文补录14008.lean#L29) · [第 30 条 · 转引依据与办理记录](条文补录14016.lean#L58) · [第 31 条 · 施行日](条文补录14201.lean#L14) |
-| [德宏傣族景颇族自治州乡村绿化条例](原文/德宏傣族景颇族自治州乡村绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b457e7d0f686d) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L29) · [第 3 条 · 主语或事项与履行记录](条文补录14009.lean#L12) · [第 4 条 · 机构身份与职责记录](条文补录14019.lean#L46) · [第 5 条 · 机构身份与应办事项记录](条文补录14019.lean#L64) · [第 6 条 · 同一义务下的连续要求记录](条文补录14001.lean#L45) · [第 7 条 · 适用语境与履行义务](条文补录14032.lean#L62) · [8](德宏傣族景颇族自治州乡村绿化条例.lean#L11) · [第 11 条 · 指定主体实际经办的核对](条文补录14017.lean#L10) · [第 12 条 · 同一义务下的连续要求记录](条文补录14001.lean#L62) · [第 13 条 · 适用语境与履行义务](条文补录14032.lean#L79) · [14](德宏傣族景颇族自治州乡村绿化条例.lean#L29) · [第 15 条 · 机构身份与应办事项记录](条文补录14019.lean#L82) · [第 16 条 · 完整前件与指定办理分支](条文补录14007.lean#L11) · [第 17 条 · 指定主体实际经办的核对](条文补录14017.lean#L27) · [第 20 条 · 转引依据与办理记录](条文补录14016.lean#L74) · [第 21 条 · 处分对象及认定核对](条文补录14008.lean#L47) · [第 22 条 · 责令事项及前提核对](条文补录14008.lean#L65) · [第 23 条 · 处理依据转引核对](条文补录14008.lean#L83) · [第 24 条 · 施行日](条文补录14201.lean#L28) |
+| [德宏傣族景颇族自治州乡村清洁条例](原文/德宏傣族景颇族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a0f71217ce) | 31 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14015.lean#L12) · [第 4 条 · 职责清单中适用项目的记录](条文补录14011.lean#L12) · [第 5 条 · 职责清单中适用项目的记录](条文补录14011.lean#L29) · [第 6 条 · 职责清单中适用项目的记录](条文补录14011.lean#L46) · [第 8 条 · 适用语境与履行义务](条文补录14032.lean#L11) · [第 9 条 · 适用语境与履行义务](条文补录14032.lean#L28) · [10](德宏傣族景颇族自治州乡村清洁条例.lean#L11) · [第 11 条 · 转引依据与办理记录](条文补录14016.lean#L10) · [第 12 条 · 机构身份与应办事项记录](条文补录14019.lean#L10) · [第 13 条 · 应为事项正反记录核对](条文补录14006.lean#L12) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 15 条 · 转引依据与办理记录](条文补录14016.lean#L26) · [第 16 条 · 转引依据与办理记录](条文补录14016.lean#L42) · [17](德宏傣族景颇族自治州乡村清洁条例.lean#L27) · [第 18 条 · 同句分段核对义务与义务](条文补录14021.lean#L12) · [第 20 条 · 两项措施逐项核对](条文补录14023.lean#L12) · [第 22 条 · 适用语境与履行义务](条文补录14032.lean#L45) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L11) · [第 25 条 · 机构身份与应办事项记录](条文补录14019.lean#L28) · [第 26 条 · 履行时间限定核对](条文补录14002.lean#L10) · [第 27 条 · 同一义务下的连续要求记录](条文补录14001.lean#L28) · [第 28 条 · 处理依据转引核对](条文补录14008.lean#L11) · [第 29 条 · 处分对象及认定核对](条文补录14008.lean#L29) · [第 30 条 · 转引依据与办理记录](条文补录14016.lean#L58) · [第 31 条 · 施行日](条文补录14201.lean#L14) |
+| [德宏傣族景颇族自治州乡村绿化条例](原文/德宏傣族景颇族自治州乡村绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b457e7d0f686d) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L29) · [第 3 条 · 主语或事项与履行记录](条文补录14009.lean#L12) · [第 4 条 · 机构身份与职责记录](条文补录14019.lean#L46) · [第 5 条 · 机构身份与应办事项记录](条文补录14019.lean#L64) · [第 6 条 · 同一义务下的连续要求记录](条文补录14001.lean#L45) · [第 7 条 · 适用语境与履行义务](条文补录14032.lean#L62) · [8](德宏傣族景颇族自治州乡村绿化条例.lean#L11) · [第 11 条 · 指定主体实际经办的核对](条文补录14017.lean#L10) · [第 12 条 · 同一义务下的连续要求记录](条文补录14001.lean#L62) · [第 13 条 · 适用语境与履行义务](条文补录14032.lean#L79) · [14](德宏傣族景颇族自治州乡村绿化条例.lean#L29) · [第 15 条 · 机构身份与应办事项记录](条文补录14019.lean#L82) · [第 16 条 · 完整前件与指定办理分支](条文补录14007.lean#L11) · [第 17 条 · 指定主体实际经办的核对](条文补录14017.lean#L27) · [第 18 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 20 条 · 转引依据与办理记录](条文补录14016.lean#L74) · [第 21 条 · 处分对象及认定核对](条文补录14008.lean#L47) · [第 22 条 · 责令事项及前提核对](条文补录14008.lean#L65) · [第 23 条 · 处理依据转引核对](条文补录14008.lean#L83) · [第 24 条 · 施行日](条文补录14201.lean#L28) |
+| [德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例](原文/德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196602a760f0a42) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [8](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L36) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 决定审批主体](条文补录2201.lean#L12) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 15 条 · 并列行为核对](条文补录2301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 24 条 · 过半数](条文补录101.lean#L13) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 29 条 · 可选行为记录](条文补录9901.lean#L12) · [第 30 条 · 可选办理方式](条文补录3101.lean#L54) · [31](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L61) · [第 32 条 · 派员职责核对](条文补录2801.lean#L26) · [第 33 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 34 条 · 阶段义务](条文补录501.lean#L28) · [第 35 条 · 条件义务](条文补录401.lean#L15) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 38 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 39 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [40](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L90) · [第 41 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 42 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [44](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L106) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L28) · [第 47 条 · 报告报送要求](条文补录2401.lean#L24) · [48](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L135) · [第 49 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 50 条 · 条件义务](条文补录401.lean#L28) · [第 51 条 · 数量下限](条文补录101.lean#L39) · [第 52 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 53 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 54 条 · 主体许可行为](条文补录901.lean#L25) · [55](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L161) · [第 56 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 57 条 · 登记备案要求](条文补录2401.lean#L37) · [第 58 条 · 义务](行为规范001.lean#L16) · [第 59 条 · 义务](行为规范001.lean#L20) · [第 60 条 · 义务](行为规范001.lean#L24) · [61](德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.lean#L189) |
 | [德宏傣族景颇族自治州养犬管理条例](原文/德宏傣族景颇族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192700706c536d9) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L47) · [第 3 条 · 直接禁止行为](条文补录14030.lean#L13) · [第 5 条 · 适用语境与履行义务](条文补录14032.lean#L96) · [第 6 条 · 同一义务下的连续要求记录](条文补录14001.lean#L79) · [第 7 条 · 登记备案要求](条文补录14005.lean#L11) · [8](德宏傣族景颇族自治州养犬管理条例.lean#L11) · [第 9 条 · 完整前件与应办分支](条文补录14007.lean#L28) · [11](德宏傣族景颇族自治州养犬管理条例.lean#L36) · [第 14 条 · 应为事项正反记录核对](条文补录14006.lean#L32) · [第 15 条 · 并列主体的行为义务](条文补录14026.lean#L11) · [第 17 条 · 逐项要求的履行记录](条文补录14011.lean#L63) · [第 18 条 · 完整前件与应办分支](条文补录14007.lean#L45) · [第 22 条 · 条件许可行为](条文补录14022.lean#L12) · [第 23 条 · 完整前件与适用依据分支](条文补录14007.lean#L62) · [第 24 条 · 施行日](条文补录14201.lean#L42) |
-| [德宏傣族景颇族自治州城乡网格化服务管理条例](原文/德宏傣族景颇族自治州城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0720aa9a4143) | 32 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L65) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14032.lean#L113) · [第 4 条 · 机构身份与应办事项记录](条文补录14019.lean#L100) · [第 5 条 · 同一义务下的连续要求记录](条文补录14001.lean#L96) · [第 7 条 · 工作措施与目标分列核对](条文补录14023.lean#L31) · [第 8 条 · 同一义务下的连续要求记录](条文补录14001.lean#L113) · [第 9 条 · 可选行为记录](条文补录14020.lean#L12) · [第 10 条 · 机构身份与应办事项记录](条文补录14019.lean#L118) · [第 11 条 · 同一义务下的连续要求记录](条文补录14001.lean#L130) · [第 12 条 · 机构身份与应办事项记录](条文补录14019.lean#L136) · [第 13 条 · 指定主体实际经办的核对](条文补录14017.lean#L44) · [第 14 条 · 适用语境与选择办理](条文补录14032.lean#L130) · [第 18 条 · 适用语境与履行义务](条文补录14032.lean#L147) · [19](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L11) · [第 20 条 · 同一义务下的连续要求记录](条文补录14001.lean#L147) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L164) · [第 22 条 · 明示并列义务同案核对](条文补录14014.lean#L11) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L164) · [24](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L28) · [第 25 条 · 同句分段核对义务与可选行为](条文补录14021.lean#L30) · [第 26 条 · 机构身份与应办事项记录](条文补录14019.lean#L154) · [第 29 条 · 处分对象及认定核对](条文补录14008.lean#L101) · [第 30 条 · 处理依据转引核对](条文补录14008.lean#L119) · [第 31 条 · 刑事责任分支](条文补录14028.lean#L13) · [第 32 条 · 施行日](条文补录14201.lean#L56) |
+| [德宏傣族景颇族自治州城乡网格化服务管理条例](原文/德宏傣族景颇族自治州城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0720aa9a4143) | 32 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L65) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14032.lean#L113) · [第 4 条 · 机构身份与应办事项记录](条文补录14019.lean#L100) · [第 5 条 · 同一义务下的连续要求记录](条文补录14001.lean#L96) · [第 6 条 · 工作措施与目标分列核对](条文补录14801.lean#L12) · [第 7 条 · 工作措施与目标分列核对](条文补录14023.lean#L31) · [第 8 条 · 同一义务下的连续要求记录](条文补录14001.lean#L113) · [第 9 条 · 可选行为记录](条文补录14020.lean#L12) · [第 10 条 · 机构身份与应办事项记录](条文补录14019.lean#L118) · [第 11 条 · 同一义务下的连续要求记录](条文补录14001.lean#L130) · [第 12 条 · 机构身份与应办事项记录](条文补录14019.lean#L136) · [第 13 条 · 指定主体实际经办的核对](条文补录14017.lean#L44) · [第 14 条 · 适用语境与选择办理](条文补录14032.lean#L130) · [第 18 条 · 适用语境与履行义务](条文补录14032.lean#L147) · [19](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L11) · [第 20 条 · 同一义务下的连续要求记录](条文补录14001.lean#L147) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L164) · [第 22 条 · 明示并列义务同案核对](条文补录14014.lean#L11) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L164) · [24](德宏傣族景颇族自治州城乡网格化服务管理条例.lean#L28) · [第 25 条 · 同句分段核对义务与可选行为](条文补录14021.lean#L30) · [第 26 条 · 机构身份与应办事项记录](条文补录14019.lean#L154) · [第 27 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 29 条 · 处分对象及认定核对](条文补录14008.lean#L101) · [第 30 条 · 处理依据转引核对](条文补录14008.lean#L119) · [第 31 条 · 刑事责任分支](条文补录14028.lean#L13) · [第 32 条 · 施行日](条文补录14201.lean#L56) |
 | [德宏傣族景颇族自治州文明行为促进条例](原文/德宏傣族景颇族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195f98085096510) | 32 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L83) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L26) · [第 3 条 · 并列工作原则逐项记录](条文补录14025.lean#L12) · [第 4 条 · 机构身份与应办事项记录](条文补录14019.lean#L172) · [第 5 条 · 机构身份与应办事项记录](条文补录14019.lean#L190) · [第 6 条 · 适用语境与履行义务](条文补录14032.lean#L181) · [第 7 条 · 逐年活动月份核对](条文补录14004.lean#L11) · [第 8 条 · 适用语境与履行义务](条文补录14032.lean#L198) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L215) · [第 12 条 · 两项措施逐项核对](条文补录14023.lean#L50) · [第 13 条 · 机构身份与应办事项记录](条文补录14019.lean#L208) · [第 14 条 · 同一义务下的连续要求记录](条文补录14001.lean#L181) · [第 15 条 · 指定主体共同办理的核对](条文补录14017.lean#L61) · [第 16 条 · 适用语境与履行义务](条文补录14032.lean#L232) · [18](德宏傣族景颇族自治州文明行为促进条例.lean#L11) · [第 19 条 · 适用语境与选择办理](条文补录14032.lean#L249) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L266) · [21](德宏傣族景颇族自治州文明行为促进条例.lean#L28) · [第 22 条 · 适用语境与履行义务](条文补录14032.lean#L283) · [第 23 条 · 列举事项的分项归属](条文补录14011.lean#L80) · [第 24 条 · 列举事项的分项归属](条文补录14011.lean#L97) · [第 27 条 · 列举事项的分项归属](条文补录14011.lean#L114) · [第 28 条 · 列举事项的分项归属](条文补录14011.lean#L131) · [第 29 条 · 处理依据转引核对](条文补录14008.lean#L137) · [第 30 条 · 刑事责任分支](条文补录14028.lean#L26) · [第 31 条 · 处分对象及认定核对](条文补录14008.lean#L155) · [第 32 条 · 施行日](条文补录14201.lean#L70) |
-| [德宏傣族景颇族自治州法治乡村条例](原文/德宏傣族景颇族自治州法治乡村条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0717a494400d) | 37 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L101) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L41) · [第 3 条 · 同一义务下的连续要求记录](条文补录14001.lean#L198) · [第 4 条 · 适用语境与履行义务](条文补录14032.lean#L300) · [第 5 条 · 指定主体实际经办的核对](条文补录14017.lean#L78) · [第 6 条 · 机构身份与职责记录](条文补录14019.lean#L226) · [第 7 条 · 两项政策用词核对](条文补录14024.lean#L10) · [第 8 条 · 参照事件与行动次序核对](条文补录14018.lean#L11) · [第 9 条 · 同一义务下的连续要求记录](条文补录14001.lean#L215) · [第 10 条 · 适用语境与履行义务](条文补录14032.lean#L317) · [11](德宏傣族景颇族自治州法治乡村条例.lean#L11) · [第 12 条 · 机构身份与职责记录](条文补录14019.lean#L244) · [第 13 条 · 机构身份与应办事项记录](条文补录14019.lean#L262) · [第 14 条 · 机构身份与应办事项记录](条文补录14019.lean#L280) · [第 15 条 · 按项核对可选方式](条文补录14013.lean#L12) · [第 16 条 · 机构身份与应办事项记录](条文补录14019.lean#L298) · [第 17 条 · 同句分段核对可选行为与可选行为](条文补录14021.lean#L48) · [第 18 条 · 机构身份与应办事项记录](条文补录14019.lean#L316) · [19](德宏傣族景颇族自治州法治乡村条例.lean#L34) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L334) · [第 21 条 · 同一义务下的连续要求记录](条文补录14001.lean#L232) · [第 22 条 · 机构身份与应办事项记录](条文补录14019.lean#L334) · [第 23 条 · 指定主体实际经办的核对](条文补录14017.lean#L95) · [第 24 条 · 同一义务下的连续要求记录](条文补录14001.lean#L249) · [第 25 条 · 同一义务下的连续要求记录](条文补录14001.lean#L266) · [第 26 条 · 同一义务下的连续要求记录](条文补录14001.lean#L283) · [第 27 条 · 机构身份与可选事项记录](条文补录14019.lean#L352) · [第 28 条 · 适用语境与履行义务](条文补录14032.lean#L351) · [第 31 条 · 指定主体实际经办的核对](条文补录14017.lean#L112) · [第 32 条 · 适用语境与履行义务](条文补录14032.lean#L368) · [第 33 条 · 机构身份与应办事项记录](条文补录14019.lean#L370) · [第 34 条 · 处分对象及认定核对](条文补录14008.lean#L173) · [第 35 条 · 处理依据转引核对](条文补录14008.lean#L191) · [第 36 条 · 参照依据与可比性记录](条文补录14016.lean#L90) · [37](施行日期.lean#L1) |
+| [德宏傣族景颇族自治州法治乡村条例](原文/德宏傣族景颇族自治州法治乡村条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b0717a494400d) | 37 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L101) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L41) · [第 3 条 · 同一义务下的连续要求记录](条文补录14001.lean#L198) · [第 4 条 · 适用语境与履行义务](条文补录14032.lean#L300) · [第 5 条 · 指定主体实际经办的核对](条文补录14017.lean#L78) · [第 6 条 · 机构身份与职责记录](条文补录14019.lean#L226) · [第 7 条 · 两项政策用词核对](条文补录14024.lean#L10) · [第 8 条 · 参照事件与行动次序核对](条文补录14018.lean#L11) · [第 9 条 · 同一义务下的连续要求记录](条文补录14001.lean#L215) · [第 10 条 · 适用语境与履行义务](条文补录14032.lean#L317) · [11](德宏傣族景颇族自治州法治乡村条例.lean#L11) · [第 12 条 · 机构身份与职责记录](条文补录14019.lean#L244) · [第 13 条 · 机构身份与应办事项记录](条文补录14019.lean#L262) · [第 14 条 · 机构身份与应办事项记录](条文补录14019.lean#L280) · [第 15 条 · 按项核对可选方式](条文补录14013.lean#L12) · [第 16 条 · 机构身份与应办事项记录](条文补录14019.lean#L298) · [第 17 条 · 同句分段核对可选行为与可选行为](条文补录14021.lean#L48) · [第 18 条 · 机构身份与应办事项记录](条文补录14019.lean#L316) · [19](德宏傣族景颇族自治州法治乡村条例.lean#L34) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L334) · [第 21 条 · 同一义务下的连续要求记录](条文补录14001.lean#L232) · [第 22 条 · 机构身份与应办事项记录](条文补录14019.lean#L334) · [第 23 条 · 指定主体实际经办的核对](条文补录14017.lean#L95) · [第 24 条 · 同一义务下的连续要求记录](条文补录14001.lean#L249) · [第 25 条 · 同一义务下的连续要求记录](条文补录14001.lean#L266) · [第 26 条 · 同一义务下的连续要求记录](条文补录14001.lean#L283) · [第 27 条 · 机构身份与可选事项记录](条文补录14019.lean#L352) · [第 28 条 · 适用语境与履行义务](条文补录14032.lean#L351) · [第 29 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 31 条 · 指定主体实际经办的核对](条文补录14017.lean#L112) · [第 32 条 · 适用语境与履行义务](条文补录14032.lean#L368) · [第 33 条 · 机构身份与应办事项记录](条文补录14019.lean#L370) · [第 34 条 · 处分对象及认定核对](条文补录14008.lean#L173) · [第 35 条 · 处理依据转引核对](条文补录14008.lean#L191) · [第 36 条 · 参照依据与可比性记录](条文补录14016.lean#L90) · [37](施行日期.lean#L1) |
 | [德宏傣族景颇族自治州芒市城中田园保护条例](原文/德宏傣族景颇族自治州芒市城中田园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd986250180274f5ae17c86) | 22 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L119) · [第 2 条 · 适用语境与履行义务](条文补录14032.lean#L385) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14015.lean#L30) · [第 5 条 · 并列工作原则逐项记录](条文补录14025.lean#L29) · [第 6 条 · 机构身份与应办事项记录](条文补录14019.lean#L388) · [第 7 条 · 适用语境与履行义务](条文补录14032.lean#L402) · [第 8 条 · 适用语境与履行义务](条文补录14032.lean#L419) · [第 9 条 · 工作措施与目标分列核对](条文补录14023.lean#L69) · [第 10 条 · 同一义务下的连续要求记录](条文补录14001.lean#L300) · [11](德宏傣族景颇族自治州芒市城中田园保护条例.lean#L11) · [第 12 条 · 指定主体实际经办的核对](条文补录14017.lean#L129) · [第 13 条 · 同一义务下的连续要求记录](条文补录14001.lean#L317) · [第 14 条 · 主语或事项与履行记录](条文补录14009.lean#L30) · [第 15 条 · 适用语境与选择办理](条文补录14032.lean#L436) · [第 16 条 · 机构身份与应办事项记录](条文补录14019.lean#L406) · [18](德宏傣族景颇族自治州芒市城中田园保护条例.lean#L29) · [第 20 条 · 处分对象及认定核对](条文补录14008.lean#L209) · [第 21 条 · 处理依据转引核对](条文补录14008.lean#L227) · [第 22 条 · 施行日](条文补录14201.lean#L84) |
 | [德宏傣族景颇族自治州野生鸟类保护条例](原文/德宏傣族景颇族自治州野生鸟类保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ec5b24a530a54) | 19 | [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L56) · [第 6 条 · 机构身份与职责记录](条文补录14019.lean#L424) · [8](德宏傣族景颇族自治州野生鸟类保护条例.lean#L11) · [第 9 条 · 机构身份与应办事项记录](条文补录14019.lean#L442) · [第 10 条 · 机构身份与应办事项记录](条文补录14019.lean#L460) · [第 11 条 · 组织开展活动](条文补录14003.lean#L12) · [第 12 条 · 工作措施与目标分列核对](条文补录14023.lean#L88) · [第 13 条 · 单位及个人监督权核对](条文补录14029.lean#L11) · [第 14 条 · 主语或事项与履行记录](条文补录14009.lean#L48) · [第 15 条 · 适用语境与履行义务](条文补录14032.lean#L453) · [第 16 条 · 处分对象及认定核对](条文补录14008.lean#L245) · [17](德宏傣族景颇族自治州野生鸟类保护条例.lean#L36) · [第 18 条 · 处理依据转引核对](条文补录14008.lean#L263) · [第 19 条 · 施行日](条文补录14201.lean#L98) |
 | [德宏傣族景颇族自治州非物质文化遗产保护条例](原文/德宏傣族景颇族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101802760b72372b0) | 37 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L137) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L71) · [第 4 条 · 适用语境与履行义务](条文补录14032.lean#L470) · [第 5 条 · 适用语境与履行义务](条文补录14032.lean#L487) · [第 6 条 · 机构身份与应办事项记录](条文补录14019.lean#L478) · [第 7 条 · 主语或事项与履行记录](条文补录14009.lean#L66) · [第 8 条 · 两项措施逐项核对](条文补录14023.lean#L107) · [第 9 条 · 机构身份与可选事项记录](条文补录14019.lean#L496) · [第 10 条 · 机构身份与应办事项记录](条文补录14019.lean#L514) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L504) · [第 14 条 · 同一义务下的连续要求记录](条文补录14001.lean#L334) · [第 15 条 · 适用语境与履行义务](条文补录14032.lean#L521) · [第 16 条 · 指定主体实际经办的核对](条文补录14017.lean#L146) · [第 17 条 · 指定事件之后的办理记录](条文补录14012.lean#L10) · [第 18 条 · 适用语境与履行义务](条文补录14032.lean#L538) · [第 19 条 · 机构身份与可选事项记录](条文补录14019.lean#L532) · [第 20 条 · 机构身份与应办事项记录](条文补录14019.lean#L550) · [第 21 条 · 同一义务下的连续要求记录](条文补录14001.lean#L351) · [第 22 条 · 完整前件与可选分支](条文补录14007.lean#L79) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L368) · [第 24 条 · 同一义务下的连续要求记录](条文补录14001.lean#L385) · [第 25 条 · 两项措施逐项核对](条文补录14023.lean#L126) · [第 26 条 · 同句分段核对义务与禁止](条文补录14021.lean#L66) · [第 27 条 · 适用语境与履行义务](条文补录14032.lean#L555) · [第 28 条 · 指定主体实际经办的核对](条文补录14017.lean#L163) · [第 29 条 · 适用语境与履行义务](条文补录14032.lean#L572) · [30](德宏傣族景颇族自治州非物质文化遗产保护条例.lean#L12) · [第 31 条 · 正向行为及其限定核对](条文补录14027.lean#L12) · [第 32 条 · 同一义务下的连续要求记录](条文补录14001.lean#L402) · [第 33 条 · 处分对象及认定核对](条文补录14008.lean#L281) · [第 34 条 · 刑事责任分支](条文补录14028.lean#L39) · [第 35 条 · 完整前件与适用依据分支](条文补录14007.lean#L96) · [第 36 条 · 转引依据与办理记录](条文补录14016.lean#L106) · [第 37 条 · 施行日](条文补录14201.lean#L112) |
-| [德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例](原文/德宏傣族景颇族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196602a760f0a42) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 决定审批主体](条文补录2201.lean#L12) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 15 条 · 并列行为核对](条文补录2301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 24 条 · 过半数](条文补录101.lean#L13) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 29 条 · 可选行为记录](条文补录9901.lean#L12) · [第 30 条 · 可选办理方式](条文补录3101.lean#L54) · [第 32 条 · 派员职责核对](条文补录2801.lean#L26) · [第 33 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 34 条 · 阶段义务](条文补录501.lean#L28) · [第 35 条 · 条件义务](条文补录401.lean#L15) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 38 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 39 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 41 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 42 条 · 过半数](条文补录101.lean#L26) · [第 43 条 · 期限余量](数值规则.lean#L11) · [第 45 条 · 日数余量](条文补录001.lean#L14) · [第 46 条 · 日数余量](条文补录001.lean#L28) · [第 47 条 · 报告报送要求](条文补录2401.lean#L24) · [第 49 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 50 条 · 条件义务](条文补录401.lean#L28) · [第 51 条 · 数量下限](条文补录101.lean#L39) · [第 52 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 53 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 54 条 · 主体许可行为](条文补录901.lean#L25) · [第 56 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 57 条 · 登记备案要求](条文补录2401.lean#L37) · [第 58 条 · 义务](行为规范001.lean#L16) · [第 59 条 · 义务](行为规范001.lean#L20) · [第 60 条 · 义务](行为规范001.lean#L24) |

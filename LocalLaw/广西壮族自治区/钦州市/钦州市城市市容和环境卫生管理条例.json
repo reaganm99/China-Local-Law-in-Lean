@@ -1,0 +1,73 @@
+{
+  "title": "钦州市城市市容和环境卫生管理条例",
+  "authority": "钦州市人民代表大会常务委员会",
+  "version": "索引公布日 2019-04-09，施行日 2019-07-01",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016ade82b44f0ef9",
+  "total": 61,
+  "articles": [
+    {
+      "number": 3,
+      "part": "管理基本原则",
+      "rule": "城市市容和环境卫生工作兼顾统一领导、属地负责、专业管理、公众参与。",
+      "claim": "publicParticipationRequiredRule true true true false = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».publicParticipationRequired",
+      "text": "第三条　城市市容和环境卫生工作实行统一领导、属地负责、专业管理、公众参与的原则。"
+    },
+    {
+      "number": 11,
+      "part": "刻画涂写和宣传品",
+      "rule": "禁止在所列城市表面刻画、涂写以及擅自张挂、张贴宣传品。",
+      "claim": "authorizedPostingOutsideBanRule true false false false true true = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».authorizedPostingOutsideBan",
+      "text": "第十一条　禁止在城市建（构）筑物、地面或者杆柱、线缆、护栏、路牌、变压器等设施上刻画、涂写以及擅自张挂、张贴宣传品等。"
+    },
+    {
+      "number": 14,
+      "part": "公共设施及时处理",
+      "rule": "公共场所设施缺损或废弃时所有权人或管理人应及时清理、修复或更换。",
+      "claim": "damagedFacilityRequiresTimelyActionRule true true false true false false false true false = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».damagedFacilityRequiresTimelyAction",
+      "text": "第十四条　设在城市道路和其他公共场所上的各类管、线、杆、箱、亭、体育健身器械、城市雕塑等设施，出现缺损、废弃的，所有权人或者管理人应当及时清理、修复或者更换。\n任何单位和个人不得在前款规定的设施上晾晒、吊挂物品。"
+    },
+    {
+      "number": 19,
+      "part": "道路照明故障或残缺",
+      "rule": "所有权人或经营管理者须及时修复或更换故障或残缺的道路照明设施。",
+      "claim": "lateLightingRepairFailsRule true false true true false false true false = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».lateLightingRepairFails",
+      "text": "第十九条　道路照明设施的所有权人或者经营管理者应当加强照明设施的日常维护管理，确保使用安全、整洁美观，出现故障或者残缺的，应当及时修复或者更换。"
+    },
+    {
+      "number": 25,
+      "part": "垃圾清运及容器保洁",
+      "rule": "主管部门或专业单位应安排定时清运、每日清理和及时清洗消毒垃圾容器。",
+      "claim": "dailyCollectionAloneInsufficientRule true false true true false false = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».dailyCollectionAloneInsufficient",
+      "text": "第二十五条　市容和环境卫生行政主管部门或者环境卫生专业单位应当安排环境卫生作业人员定时清运垃圾、及时清洗消毒垃圾容器，做到每日清理垃圾，逐步做到垃圾的无害化处理和综合利用。"
+    },
+    {
+      "number": 32,
+      "part": "物业服务企业制止权",
+      "rule": "住宅物业可制止小区公共区域所列行为，随意停车项须妨碍消防通道和道路畅通。",
+      "claim": "arbitraryParkingWithoutObstructionInsufficientRule true true false false false true false false = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».arbitraryParkingWithoutObstructionInsufficient",
+      "text": "第三十二条　住宅小区物业服务企业有权制止小区公共区域内的下列行为：\n（一）乱扔垃圾、乱排污水；\n（二）乱张贴、乱刻画、乱涂写、乱悬挂、乱堆放、乱搭盖；\n（三）损坏公共照明、绿地等共用配套设施；\n（四）随意停放车辆，妨碍消防通道和道路畅通；\n（五）擅自摆摊设点。"
+    },
+    {
+      "number": 58,
+      "part": "第三卫生间的设立目的",
+      "rule": "第三卫生间供异性人士陪同不能自理的亲属使用。",
+      "claim": "thirdRestroomRequiresAssistancePurposeRule true true true false true = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».thirdRestroomRequiresAssistancePurpose",
+      "text": "第五十八条　第三卫生间是指为方便异性人士陪同不能自理的亲属使用厕所而设立的卫生间。"
+    },
+    {
+      "number": 61,
+      "part": "实施日期",
+      "rule": "以年月日编码的日期比较，判断条例是否已施行。",
+      "claim": "dayBeforeCommencementInactiveRule 20190630 = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市城市市容和环境卫生管理条例».dayBeforeCommencementInactive",
+      "text": "第六十一条　本条例自2019年7月1日起施行。\n- 8 -\n- 7 -"
+    }
+  ]
+}

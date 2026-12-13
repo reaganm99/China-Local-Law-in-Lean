@@ -602,6 +602,32 @@ def family(kind):
     return None
 
 
+def independent_sentences(text):
+    # 在原始条号下截取完整句子，不连接不同段落。保留全部限定和列举。
+    number, body = text.split('　', 1)
+    plain = re.sub(r'[\s\u200b\ufeff]', '', body)
+    if re.search(r'另有规定|但是|不在此限|除外|除非|另有约定|其他规定的|有下列|下列情形|依照前款|不适用|前项|不受前款', plain):
+        return
+    for sentence in plain.split('。')[:-1]:
+        sentence = sentence.lstrip('\\\ue004')
+        if not 6 <= len(sentence) <= 650 or plain.count(sentence + '。') != 1:
+            continue
+        if re.search(r'[\ue000-\uf8ff\\]|[（(][一二三四五六七八九十]+[)）]|^第.+[项章节]|前款|前条|以上各款|上述|前述|该款|本款|本条第|前两款|本条规定的|前一款|前面|前项|上款', sentence):
+            continue
+        if re.match(r'^(?:其|这|该|但|并|或|且|又|还|同时|其中|其他|对上述|由此|上述|在此|为此|因此|以上|以下|同一|依此|如此|对此|属于前|不符合前|违反前|按照前|不属于前|此外)', sentence):
+            continue
+        yield number + '　' + sentence + '。'
+
+
+def match_sentence(model, text, record):
+    # 只认原文完整句中同一规则解析出的原片段及全部参数。
+    if not hasattr(model, 'render_clause'):
+        return
+    for part in independent_sentences(text):
+        if record[1] in part.split('　', 1)[1] and model.select(part) == record:
+            return record
+
+
 def generate(file, city, inv, ids, names, out, imports, module):
     prov = file.parts[1]
     records = json.loads(file.read_text())
@@ -625,10 +651,18 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError((file,'不同类别的模型需分卷保存'))
         if kind in ('公布起施行', '原文指定施行日'):
             found = commencement_fragment(text) if k == len(marks) else None
+        elif model is scoped_acts and kind in scoped_acts.ADMIN_KINDS:
+            found = scoped_acts.admin_select(independent_sentences(text))
+        elif model is office_remits and kind in office_remits.PUBLIC_KINDS:
+            found = office_remits.public_select(independent_sentences(text))
+        elif model is enactment_purpose and kind == enactment_purpose.COMPOUND:
+            found = enactment_purpose.compound_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:
             found = model.select(text) if model else choose(text,law['eff'],k==len(marks))
+        if found is None and model is not None and model is not criteria:
+            found = match_sentence(model,text,[kind,quote,values])
         if found != [kind,quote,values]:
             raise ValueError((uid,k,'建模片段与原文不一致'))
         tag = hashlib.sha256(uid.encode()).hexdigest()[:12]+'_'+str(k)

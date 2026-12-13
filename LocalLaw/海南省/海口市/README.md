@@ -2,7 +2,7 @@
 
 [返回海南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **53 件**。其中 52 件合计 **2,073 条**，1 件条数待核。已开始 52 件，含 1670 条规则和 47 条施行日。
+候选 **53 件**。其中 52 件合计 **2,073 条**，1 件条数待核。已开始 52 件，含 1770 条规则和 49 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -57,6 +57,150 @@ theorem submissionTimely_beforeMeeting (submissionDay meetingDay : Nat)
 
 example : submissionTimely 20 30 := by unfold submissionTimely; decide
 example : ¬ submissionTimely 21 30 := by unfold submissionTimely; decide
+```
+
+</details>
+
+### [海口市人民代表大会议事规则](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018eeee414760f85)
+
+索引公布日 2024-03-26，施行日 2024-03-26。
+
+> 第一条　根据《中华人民共和国宪法》和《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》等有关法律规定，结合市人民代表大会的实践经验，制定本规则。
+
+[第 1 条 · 所列行政规则 · 查看 Lean 形式化](海口市人民代表大会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。制定依据包括宪法及有关法律，并结合大会实践经验 -/
+def rulesBasisRecorded (constitution relevantLaws assemblyExperience : Bool) : Bool := constitution && relevantLaws && assemblyExperience
+
+theorem rulesBasisRecordedDecision (constitution relevantLaws assemblyExperience : Bool) :
+    rulesBasisRecorded constitution relevantLaws assemblyExperience = (constitution && relevantLaws && assemblyExperience) := rfl
+
+example : rulesBasisRecorded true true true = true := by decide
+example : rulesBasisRecorded true true false = false := by decide
+```
+
+</details>
+
+> 第二条　市人民代表大会坚持以马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导，坚持党的领导、人民当家作主、依法治国有机统一，实行民主集中制原则，依法集体行使职权。
+
+[第 2 条 · 所列行政规则 · 查看 Lean 形式化](海口市人民代表大会议事规则.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。依法集体行使职权，实行民主集中制，坚持三者有机统一 -/
+def exerciseOfAssemblyPowers (unifiedPrinciples democraticCentralism lawful collective : Bool) : Bool := unifiedPrinciples && democraticCentralism && lawful && collective
+
+theorem exerciseOfAssemblyPowersDecision (unifiedPrinciples democraticCentralism lawful collective : Bool) :
+    exerciseOfAssemblyPowers unifiedPrinciples democraticCentralism lawful collective = (unifiedPrinciples && democraticCentralism && lawful && collective) := rfl
+
+example : exerciseOfAssemblyPowers true true true true = true := by decide
+example : exerciseOfAssemblyPowers true true true false = false := by decide
+```
+
+</details>
+
+> 第三条　市人民代表大会坚持以人民为中心，坚持和发展全过程人民民主，始终同人民保持密切联系，倾听人民的意见和建议，为人民服务，对人民负责，受人民监督。
+
+[第 3 条 · 所列行政规则 · 查看 Lean 形式化](海口市人民代表大会议事规则.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。大会坚持全过程人民民主，联系群众、听取意见、服务人民、对人民负责并受监督 -/
+def assemblyPublicAccountability (wholeProcess contact listens serves accountable supervised : Bool) : Bool := wholeProcess && contact && listens && serves && accountable && supervised
+
+theorem assemblyPublicAccountabilityDecision (wholeProcess contact listens serves accountable supervised : Bool) :
+    assemblyPublicAccountability wholeProcess contact listens serves accountable supervised = (wholeProcess && contact && listens && serves && accountable && supervised) := rfl
+
+example : assemblyPublicAccountability true true true true true true = true := by decide
+example : assemblyPublicAccountability true true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十七条　审议和票决民生实事项目办法，另行规定。
+
+[第 37 条 · 所列行政规则 · 查看 Lean 形式化](海口市人民代表大会议事规则.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。民生实事项目的审议及票决办法均另行规定 -/
+def livelihoodMethodsSeparate (separateDeliberation separateVoting : Bool) : Bool := separateDeliberation && separateVoting
+
+theorem livelihoodMethodsSeparateDecision (separateDeliberation separateVoting : Bool) :
+    livelihoodMethodsSeparate separateDeliberation separateVoting = (separateDeliberation && separateVoting) := rfl
+
+example : livelihoodMethodsSeparate true true = true := by decide
+example : livelihoodMethodsSeparate true false = false := by decide
+```
+
+</details>
+
+> 第四十三条　罢免案由主席团交各代表团审议后，提请全体会议表决；或者由主席团提议，经全体会议决定，组织调查委员会调查，由市人民代表大会下次会议根据调查委员会的报告审议决定。
+
+[第 43 条 · 所列行政规则 · 查看 Lean 形式化](海口市人民代表大会议事规则.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。罢免案可经各代表团审议后提交全体会议表决，或依主席团提议和全体会议决定调查并由下次会议依据报告审议决定 -/
+def removalMotionRoute (referredToDelegations plenaryVote presidiumProposes plenaryDecides investigated nextMeetingUsesReport : Bool) : Bool := (referredToDelegations && plenaryVote) || (presidiumProposes && plenaryDecides && investigated && nextMeetingUsesReport)
+
+theorem removalMotionRouteDecision (referredToDelegations plenaryVote presidiumProposes plenaryDecides investigated nextMeetingUsesReport : Bool) :
+    removalMotionRoute referredToDelegations plenaryVote presidiumProposes plenaryDecides investigated nextMeetingUsesReport = ((referredToDelegations && plenaryVote) || (presidiumProposes && plenaryDecides && investigated && nextMeetingUsesReport)) := rfl
+
+example : removalMotionRoute false false true true true true = true := by decide
+example : removalMotionRoute false false true true true false = false := by decide
+```
+
+</details>
+
+> 第五十三条　在主席团对质询案作出处理决定前，提案人要求撤回的，对该质询案的审议即行终止。
+
+[第 53 条 · 所列行政规则 · 查看 Lean 形式化](海口市人民代表大会议事规则.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。提案人在主席团作出处理决定前要求撤回质询案，审议即行终止 -/
+def endsInquiryDeliberation (beforeDecision proposerRequestsWithdrawal : Bool) : Bool := beforeDecision && proposerRequestsWithdrawal
+
+theorem endsInquiryDeliberationDecision (beforeDecision proposerRequestsWithdrawal : Bool) :
+    endsInquiryDeliberation beforeDecision proposerRequestsWithdrawal = (beforeDecision && proposerRequestsWithdrawal) := rfl
+
+example : endsInquiryDeliberation true true = true := by decide
+example : endsInquiryDeliberation false true = false := by decide
+```
+
+</details>
+
+> 第五十八条　市人民代表大会或者常务委员会认为必要时，可以不公布调查情况和材料。
+
+[第 58 条 · 所列行政规则 · 查看 Lean 形式化](海口市人民代表大会议事规则.lean#L89)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。市人代会或者常委会认为必要时，可以不公布调查情况和材料 -/
+def mayWithholdInvestigationMaterial (assemblyFindsNecessary committeeFindsNecessary : Bool) : Bool := assemblyFindsNecessary || committeeFindsNecessary
+
+theorem mayWithholdInvestigationMaterialDecision (assemblyFindsNecessary committeeFindsNecessary : Bool) :
+    mayWithholdInvestigationMaterial assemblyFindsNecessary committeeFindsNecessary = (assemblyFindsNecessary || committeeFindsNecessary) := rfl
+
+example : mayWithholdInvestigationMaterial false true = true := by decide
+example : mayWithholdInvestigationMaterial false false = false := by decide
 ```
 
 </details>
@@ -147,6 +291,603 @@ example : mustReapplyForDrainagePermit true false = false := by decide
 
 </details>
 
+### [海口市城市环境卫生管理办法](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401682cfd8b66060f)
+
+索引公布日 2018-12-10，施行日 2018-12-10。
+
+> 第一条　为加强本市城市环境卫生管理，维护城市的整洁，保障人体健康，根据国家有关法律、法规的规定，结合本市实际，制定本办法。\
+
+[第 1 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。制定考虑本市实际和国家法律法规，目的包括加强管理、维护整洁和保障健康 -/
+def sanitationPurposeAndBasis (nationalBasis localCircumstances management cleanliness health : Bool) : Bool := nationalBasis && localCircumstances && management && cleanliness && health
+
+theorem sanitationPurposeAndBasisDecision (nationalBasis localCircumstances management cleanliness health : Bool) :
+    sanitationPurposeAndBasis nationalBasis localCircumstances management cleanliness health = (nationalBasis && localCircumstances && management && cleanliness && health) := rfl
+
+example : sanitationPurposeAndBasis true true true true true = true := by decide
+example : sanitationPurposeAndBasis true false true true true = false := by decide
+```
+
+</details>
+
+> 第二条　本办法适用于本市城市建成区范围内所有单位、居民和过往人员。\
+
+[第 2 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。适用对象为城市建成区内的单位、居民及过往人员 -/
+def coveredBySanitationMeasures (inBuiltUpArea unit resident passerby : Bool) : Bool := inBuiltUpArea && (unit || resident || passerby)
+
+theorem coveredBySanitationMeasuresDecision (inBuiltUpArea unit resident passerby : Bool) :
+    coveredBySanitationMeasures inBuiltUpArea unit resident passerby = (inBuiltUpArea && (unit || resident || passerby)) := rfl
+
+example : coveredBySanitationMeasures true false false true = true := by decide
+example : coveredBySanitationMeasures false true true true = false := by decide
+```
+
+</details>
+
+> 第三条　城市环境卫生管理工作，实行统一领导、分级负责和社会监督相结合的原则。\
+
+[第 3 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。管理兼采统一领导、分级负责、社会监督 -/
+def sanitationPrinciples (unified leadershipByLevel publicOversight : Bool) : Bool := unified && leadershipByLevel && publicOversight
+
+theorem sanitationPrinciplesDecision (unified leadershipByLevel publicOversight : Bool) :
+    sanitationPrinciples unified leadershipByLevel publicOversight = (unified && leadershipByLevel && publicOversight) := rfl
+
+example : sanitationPrinciples true true true = true := by decide
+example : sanitationPrinciples true true false = false := by decide
+```
+
+</details>
+
+> 第五条　市环境卫生行政管理部门是本市环境卫生工作的主管部门。\
+> 区人民政府的环境卫生行政管理部门负责本行政区域的环境卫生工作。\
+> 各单位必须服从所在区环境卫生行政管理部门对环境卫生的管理，搞好本单位的环境卫生工作。\
+> 市、区人民政府规划、公安、工商、园林、城建、房管、城管、卫生、环保等行政管理部门，根据各自的职责协助管理城市环境卫生。\
+
+[第 5 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。单位须服从所在区管理并搞好本单位环卫 -/
+def unitSanitationDuty (followsDistrictManagement maintainsOwnSanitation : Bool) : Bool := followsDistrictManagement && maintainsOwnSanitation
+
+theorem unitSanitationDutyDecision (followsDistrictManagement maintainsOwnSanitation : Bool) :
+    unitSanitationDuty followsDistrictManagement maintainsOwnSanitation = (followsDistrictManagement && maintainsOwnSanitation) := rfl
+
+example : unitSanitationDuty true true = true := by decide
+example : unitSanitationDuty true false = false := by decide
+```
+
+</details>
+
+> 第六条　任何单位和个人应当维护环境卫生，尊重环境卫生工作人员的劳动，不得阻碍环境卫生工作人员履行公务。\
+
+[第 6 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。维护环境卫生、尊重环卫劳动且不得阻碍环卫公务 -/
+def publicSanitationDuty (maintainsSanitation respectsLabor obstructsDuty : Bool) : Bool := maintainsSanitation && respectsLabor && !obstructsDuty
+
+theorem publicSanitationDutyDecision (maintainsSanitation respectsLabor obstructsDuty : Bool) :
+    publicSanitationDuty maintainsSanitation respectsLabor obstructsDuty = (maintainsSanitation && respectsLabor && !obstructsDuty) := rfl
+
+example : publicSanitationDuty true true false = true := by decide
+example : publicSanitationDuty true true true = false := by decide
+```
+
+</details>
+
+> 第八条　市、区人民政府城市环境卫生专业队伍负责主要街道、广场、桥梁以及公共厕所、公共垃圾容器等的清扫保洁工作。\
+> 居民区、街巷、开发区由街道办事处、居民委员会以及开发区物业管理部门组织专人分片负责清扫保洁。\
+> 机场、车站、码头、公园、文化娱乐活动中心等公共场所，由各自管理部门负责清扫保洁。\
+> 集贸市场由其管理单位负责清扫保洁。
+> 各种摊点，由从业者负责清扫保洁。\
+> 机关、团体、部队、企事业单位、个体经营户和住户应执行门前卫生、绿化、秩序责任制，搞好责任区内的清洁卫生，积极参加消灭蚊蝇孳生地等环境卫生活动。并对门前乱吐、乱丢、乱贴、乱摆卖等行为进行批评监督。\
+> 在城市建成区水域行驶或者停泊的各类船舶应当依照港口卫生管理有关规定处理船上的垃圾、粪便。城市建成区的海域（包括滩涂）、江河、湖泊、排洪沟等水体的保洁，由市环境卫生行政管理部门负责。\
+
+[第 8 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。环卫专业队伍负责主要街道、广场、桥梁、公共厕所及公共垃圾容器的清扫保洁 -/
+def professionalCrewCleaning (mainStreet square bridge publicToilet publicWasteContainer : Bool) : Bool := mainStreet || square || bridge || publicToilet || publicWasteContainer
+
+theorem professionalCrewCleaningDecision (mainStreet square bridge publicToilet publicWasteContainer : Bool) :
+    professionalCrewCleaning mainStreet square bridge publicToilet publicWasteContainer = (mainStreet || square || bridge || publicToilet || publicWasteContainer) := rfl
+
+example : professionalCrewCleaning false false true false false = true := by decide
+example : professionalCrewCleaning false false false false false = false := by decide
+```
+
+</details>
+
+> 第十一条　市、区环境卫生行政管理部门应当及时清运城市生活垃圾和公共厕所的粪便。街道、人行道、小巷和公共厕所应当在每日七时前普遍清扫一次，专人巡回保洁。对公共厕所定时冲洗，经常保持清洁。
+> 违反前款规定，责令限期改正；逾期不改正的，对负责清扫保洁的单位或者责任人处二百元以上五百元以下的罚款。\
+
+[第 11 条 · 定量条件 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 定量条件。经责令限期改正且逾期未改正，处二百至五百元罚款，指示值一表示该前提成立 -/
+def sanitationCorrectionFine (overdueUncorrected amount : Nat) : Prop := overdueUncorrected = 1 ∧ 200 ≤ amount ∧ amount ≤ 500
+
+theorem sanitationCorrectionFineConditions (overdueUncorrected amount : Nat) :
+    sanitationCorrectionFine overdueUncorrected amount ↔ overdueUncorrected = 1 ∧ 200 ≤ amount ∧ amount ≤ 500 := Iff.rfl
+
+example : sanitationCorrectionFine 1 500 := by unfold sanitationCorrectionFine; decide
+example : ¬ sanitationCorrectionFine 0 500 := by unfold sanitationCorrectionFine; decide
+```
+
+</details>
+
+> 第十二条　进入城市建成区的各种陆路交通工具，应当保持整洁，装载物不得沿途洒漏，污染街道。\
+> 违反前款规定的，依照《[中华人民共和国固体废物污染环境防治法](javascript:SLC(56444,0))》的有关规定予以处罚。\
+
+[第 12 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。在建成区内，陆路交通工具须保持整洁，装载物不得沿途洒漏污染街道 -/
+def roadVehicleSanitation (inBuiltUpArea clean spilledPollutingLoad : Bool) : Bool := !inBuiltUpArea || (clean && !spilledPollutingLoad)
+
+theorem roadVehicleSanitationDecision (inBuiltUpArea clean spilledPollutingLoad : Bool) :
+    roadVehicleSanitation inBuiltUpArea clean spilledPollutingLoad = (!inBuiltUpArea || (clean && !spilledPollutingLoad)) := rfl
+
+example : roadVehicleSanitation true true false = true := by decide
+example : roadVehicleSanitation true true true = false := by decide
+```
+
+</details>
+
+> 第十四条　清疏沟渠和下水道的污泥必须当日清运。\
+> 违反前款规定，责令清运，并处二百元以上一千元以下的罚款。\
+
+[第 14 条 · 定量条件 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L126)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 定量条件。沟渠和下水道清疏污泥当天未清运时责令清运并罚二百至一千元 -/
+def delayedSludgeFine (daysAfterDredging amount : Nat) : Prop := 0 < daysAfterDredging ∧ 200 ≤ amount ∧ amount ≤ 1000
+
+theorem delayedSludgeFineConditions (daysAfterDredging amount : Nat) :
+    delayedSludgeFine daysAfterDredging amount ↔ 0 < daysAfterDredging ∧ 200 ≤ amount ∧ amount ≤ 1000 := Iff.rfl
+
+example : delayedSludgeFine 1 200 := by unfold delayedSludgeFine; decide
+example : ¬ delayedSludgeFine 0 200 := by unfold delayedSludgeFine; decide
+```
+
+</details>
+
+> 第十五条　农贸市场、工业品市场和夜市必须建立卫生制度，设专人清扫场地，营业产生的垃圾须当日清运，不准堆积或者倒入居民生活垃圾桶内。\
+> 违反前款规定，责令责任单位或者直接负责人清扫干净，并处一百元以上五百元以下罚款。\
+
+[第 15 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L140)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。市场应有卫生制度、专人清扫、当日清运营业垃圾，并不得堆积或倒入居民生活垃圾桶 -/
+def marketSanitation (policy designatedCleaner sameDay hauledIntoResidentialBin piledUp : Bool) : Bool := policy && designatedCleaner && sameDay && !hauledIntoResidentialBin && !piledUp
+
+theorem marketSanitationDecision (policy designatedCleaner sameDay hauledIntoResidentialBin piledUp : Bool) :
+    marketSanitation policy designatedCleaner sameDay hauledIntoResidentialBin piledUp = (policy && designatedCleaner && sameDay && !hauledIntoResidentialBin && !piledUp) := rfl
+
+example : marketSanitation true true true false false = true := by decide
+example : marketSanitation true true true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　下水道、沙井口、污水沟等设施应当保持完好畅通。禁止任何单位和住户将污水排放到道路上。\
+> 污水沟等设施有损坏或者堵塞的，主管部门或者业权人必须及时修复和疏浚。将污水排放到道路上的，依照《[中华人民共和国固体废物污染环境防治法](javascript:SLC(56444,0))》的有关规定予以处罚。\
+
+[第 16 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L154)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。排水设施损坏或堵塞，主管部门或业权人须及时修复、疏浚 -/
+def drainageRepairRequired (damaged blocked : Bool) : Bool := damaged || blocked
+
+theorem drainageRepairRequiredDecision (damaged blocked : Bool) :
+    drainageRepairRequired damaged blocked = (damaged || blocked) := rfl
+
+example : drainageRepairRequired false true = true := by decide
+example : drainageRepairRequired false false = false := by decide
+```
+
+</details>
+
+> 第十八条　城市环境卫生设施工程竣工后，建设单位应当依法组织竣工验收，并在竣工验收后三个月内，依法向市建设和环境卫生行政管理部门报送建设工程项目档案。未经验收或者验收不合格的，不得交付使用。\
+
+[第 18 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L168)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。城市环境卫生工程须经验收合格方可交用 -/
+def mayDeliverSanitationFacility (accepted passed : Bool) : Bool := accepted && passed
+
+theorem mayDeliverSanitationFacilityDecision (accepted passed : Bool) :
+    mayDeliverSanitationFacility accepted passed = (accepted && passed) := rfl
+
+example : mayDeliverSanitationFacility true true = true := by decide
+example : mayDeliverSanitationFacility true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　任何单位和个人不得擅自拆除、迁移、毁损、停用公共环境卫生设施或者改变其用途。
+> 违反前款规定的，责令恢复原状或者赔偿损失，处二千元以上二万元以下的罚款。\
+
+[第 22 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L181)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。未经授权，禁止拆除、迁移、毁损、停用公共环卫设施或者改变其用途 -/
+def unauthorizedFacilityInterference (authorized demolished moved damaged deactivated repurposed : Bool) : Bool := !authorized && (demolished || moved || damaged || deactivated || repurposed)
+
+theorem unauthorizedFacilityInterferenceDecision (authorized demolished moved damaged deactivated repurposed : Bool) :
+    unauthorizedFacilityInterference authorized demolished moved damaged deactivated repurposed = (!authorized && (demolished || moved || damaged || deactivated || repurposed)) := rfl
+
+example : unauthorizedFacilityInterference false false false false true false = true := by decide
+example : unauthorizedFacilityInterference true false false false true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　产生城市生活垃圾的单位和个人，应当按照城市人民政府确定的生活垃圾处理费收费标准和有关规定缴纳城市生活垃圾处理费。
+> 违反前款规定的，责令限期改正，逾期不改正的，对单位处应交城市生活垃圾处理费三倍以下且不超过三万元的罚款；对个人处应交城市生活垃圾处理费三倍以下且不超过一千元的罚款。\
+
+[第 23 条 · 定量条件 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L195)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 定量条件。逾期不改正罚款不得超应缴费三倍，并同时受单位三万元、个人一千元的上限约束，单位指示值一，个人零 -/
+def overdueSanitationFeeFine (overdueUncorrected unit fee amount : Nat) : Prop := overdueUncorrected = 1 ∧ (unit = 0 ∨ unit = 1) ∧ amount ≤ 3 * fee ∧ amount ≤ (if unit = 1 then 30000 else 1000)
+
+theorem overdueSanitationFeeFineConditions (overdueUncorrected unit fee amount : Nat) :
+    overdueSanitationFeeFine overdueUncorrected unit fee amount ↔ overdueUncorrected = 1 ∧ (unit = 0 ∨ unit = 1) ∧ amount ≤ 3 * fee ∧ amount ≤ (if unit = 1 then 30000 else 1000) := Iff.rfl
+
+example : overdueSanitationFeeFine 1 1 20000 30000 := by unfold overdueSanitationFeeFine; decide
+example : ¬ overdueSanitationFeeFine 1 0 20000 1001 := by unfold overdueSanitationFeeFine; decide
+```
+
+</details>
+
+> 第二十四条　城市环境卫生行政管理部门设置卫生监察机构和监督电话、监督信箱，接受有关城市环境卫生管理事务的投诉、检举和控告，依法处理违反本办法的行为。\
+
+[第 24 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L209)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。行政管理部门设卫生监察机构、监督电话和监督信箱 -/
+def sanitationOversightChannels (inspectionBody hotline mailbox : Bool) : Bool := inspectionBody && hotline && mailbox
+
+theorem sanitationOversightChannelsDecision (inspectionBody hotline mailbox : Bool) :
+    sanitationOversightChannels inspectionBody hotline mailbox = (inspectionBody && hotline && mailbox) := rfl
+
+example : sanitationOversightChannels true true true = true := by decide
+example : sanitationOversightChannels true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　本办法规定的行政处罚，由市、区环境卫生行政管理部门依法执行；根据国务院相对集中行政处罚权的规定已经确定集中由综合行政执法部门处理的，从其规定。\
+
+[第 25 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L222)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。市区环卫行政部门依法执行，处罚权已确定集中时依集中规定处理 -/
+def sanitationDepartmentHandlesPenalty (isMunicipalOrDistrict alreadyCentralized : Bool) : Bool := isMunicipalOrDistrict && !alreadyCentralized
+
+theorem sanitationDepartmentHandlesPenaltyDecision (isMunicipalOrDistrict alreadyCentralized : Bool) :
+    sanitationDepartmentHandlesPenalty isMunicipalOrDistrict alreadyCentralized = (isMunicipalOrDistrict && !alreadyCentralized) := rfl
+
+example : sanitationDepartmentHandlesPenalty true false = true := by decide
+example : sanitationDepartmentHandlesPenalty true true = false := by decide
+```
+
+</details>
+
+> 第二十七条　环境卫生管理人员玩忽职守、滥用职权、徇私舞弊的，由其所在单位或者上级主管机关给予行政处分；构成犯罪的，由司法机关依法追究刑事责任。\
+
+[第 27 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L235)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。环卫管理人员玩忽职守、滥用职权或徇私舞弊，由所在单位或上级主管机关处分 -/
+def staffAdministrativeDiscipline (neglect abuse favoritism : Bool) : Bool := neglect || abuse || favoritism
+
+theorem staffAdministrativeDisciplineDecision (neglect abuse favoritism : Bool) :
+    staffAdministrativeDiscipline neglect abuse favoritism = (neglect || abuse || favoritism) := rfl
+
+example : staffAdministrativeDiscipline false true false = true := by decide
+example : staffAdministrativeDiscipline false false false = false := by decide
+```
+
+</details>
+
+> 第二十八条　本办法的具体应用问题由海口市人民政府负责解释。\
+
+[第 28 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L248)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。本办法的具体应用问题由海口市人民政府解释 -/
+def mayInterpretApplication (haikouMunicipalGovernment specificApplicationIssue : Bool) : Bool := haikouMunicipalGovernment && specificApplicationIssue
+
+theorem mayInterpretApplicationDecision (haikouMunicipalGovernment specificApplicationIssue : Bool) :
+    mayInterpretApplication haikouMunicipalGovernment specificApplicationIssue = (haikouMunicipalGovernment && specificApplicationIssue) := rfl
+
+example : mayInterpretApplication true true = true := by decide
+example : mayInterpretApplication false true = false := by decide
+```
+
+</details>
+
+> 第二十九条　本办法自公布之日起施行。
+
+[第 29 条 · 定量条件 · 查看 Lean 形式化](海口市城市环境卫生管理办法.lean#L261)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 定量条件。本办法从公布日开始施行 -/
+def sanitationMeasuresEffective (publicationDay observedDay : Nat) : Prop := publicationDay ≤ observedDay
+
+theorem sanitationMeasuresEffectiveConditions (publicationDay observedDay : Nat) :
+    sanitationMeasuresEffective publicationDay observedDay ↔ publicationDay ≤ observedDay := Iff.rfl
+
+example : sanitationMeasuresEffective 10 10 := by unfold sanitationMeasuresEffective; decide
+example : ¬ sanitationMeasuresEffective 10 9 := by unfold sanitationMeasuresEffective; decide
+```
+
+</details>
+
+### [海口市城市管理综合行政执法条例](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e96678ebd42a3)
+
+索引公布日 2021-12-13，施行日 2021-12-13。
+
+> 第一条　为规范城市管理综合行政执法行为，促进依法行政，保护公民、法人和其他组织的合法权益，根据《中华人民共和国行政处罚法》、《中华人民共和国行政强制法》等有关法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市管理综合行政执法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。根据有关法律法规并结合本地实际，制定条例以规范综合执法、促进依法行政并保护合法权益 -/
+def enforcementOrdinancePurpose (statutoryBasis localCircumstances regulatesEnforcement lawfulAdministration protectsRights : Bool) : Bool := statutoryBasis && localCircumstances && regulatesEnforcement && lawfulAdministration && protectsRights
+
+theorem enforcementOrdinancePurposeDecision (statutoryBasis localCircumstances regulatesEnforcement lawfulAdministration protectsRights : Bool) :
+    enforcementOrdinancePurpose statutoryBasis localCircumstances regulatesEnforcement lawfulAdministration protectsRights = (statutoryBasis && localCircumstances && regulatesEnforcement && lawfulAdministration && protectsRights) := rfl
+
+example : enforcementOrdinancePurpose true true true true true = true := by decide
+example : enforcementOrdinancePurpose true true true true false = false := by decide
+```
+
+</details>
+
+> 第四条　市城市管理综合行政执法部门（以下简称市综合执法部门）负责本条例的组织实施，统筹、协调、指导、监督、考核全市综合执法工作。
+> 区城市管理综合行政执法部门（以下简称区综合执法部门）负责本辖区内综合执法工作，并可以根据省人民政府的有关规定和辖区工作需要在镇、街道派驻综合执法机构，履行综合执法的具体职责。
+
+[第 4 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市管理综合行政执法条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。区综合执法部门可根据省政府规定和辖区工作需要在镇街派驻执法机构 -/
+def districtMayAssignEnforcementOffice (underProvincialRules districtWorkRequires townOrSubdistrict : Bool) : Bool := underProvincialRules && districtWorkRequires && townOrSubdistrict
+
+theorem districtMayAssignEnforcementOfficeDecision (underProvincialRules districtWorkRequires townOrSubdistrict : Bool) :
+    districtMayAssignEnforcementOffice underProvincialRules districtWorkRequires townOrSubdistrict = (underProvincialRules && districtWorkRequires && townOrSubdistrict) := rfl
+
+example : districtMayAssignEnforcementOffice true true true = true := by decide
+example : districtMayAssignEnforcementOffice true false true = false := by decide
+```
+
+</details>
+
+> 第九条　鼓励社会公众参与城市管理，及时发现和报告各类城市管理违法行为，倡导城市管理志愿服务。
+
+[第 9 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市管理综合行政执法条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。鼓励公众参与城市管理、及时报告违法行为，倡导志愿服务 -/
+def encouragedPublicParticipation (participates promptlyReports volunteers : Bool) : Bool := participates || promptlyReports || volunteers
+
+theorem encouragedPublicParticipationDecision (participates promptlyReports volunteers : Bool) :
+    encouragedPublicParticipation participates promptlyReports volunteers = (participates || promptlyReports || volunteers) := rfl
+
+example : encouragedPublicParticipation false true false = true := by decide
+example : encouragedPublicParticipation false false false = false := by decide
+```
+
+</details>
+
+> 第十一条　在综合执法范围内的行政处罚权及相关的行政强制措施，有关行政管理部门不再行使；有关行政管理部门法定的其他行政管理和监督职责，应当继续履行。
+
+[第 11 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市管理综合行政执法条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。原主管部门继续履行综合执法权划转之外的法定管理及监督职责 -/
+def departmentRetainsOtherLegalDuty (transferredEnforcementPower otherStatutoryDuty : Bool) : Bool := !transferredEnforcementPower && otherStatutoryDuty
+
+theorem departmentRetainsOtherLegalDutyDecision (transferredEnforcementPower otherStatutoryDuty : Bool) :
+    departmentRetainsOtherLegalDuty transferredEnforcementPower otherStatutoryDuty = (!transferredEnforcementPower && otherStatutoryDuty) := rfl
+
+example : departmentRetainsOtherLegalDuty false true = true := by decide
+example : departmentRetainsOtherLegalDuty true true = false := by decide
+```
+
+</details>
+
+> 第二十八条　当事人未按照规定履行行政处罚决定的，综合执法部门可以依法采取下列措施：
+> （一）逾期不缴纳罚款的，每日按罚款数额的百分之三加处罚款，加处罚款的数额不得超出原罚款数额；
+> （二）根据法律规定，将查封、扣押的财物拍卖或者依法处理抵缴罚款；
+> （三）当事人确有经济困难无法缴纳罚款的，经当事人申请和综合执法部门批准，可以暂缓或者分期缴纳；
+> （四）通知社会保险、保障性住房、市场监管、金融监管、公共征信等机构将当事人违法信息录入公共信用信息服务平台；
+> （五）根据法律规定，采取其他行政强制执行方式；
+> （六）依照《中华人民共和国行政强制法》的规定申请人民法院强制执行。
+> 综合执法部门批准延期、分期缴纳罚款的，申请人民法院强制执行的期限，自暂缓或者分期缴纳罚款期限结束之日起计算。
+
+[第 28 条 · 定量条件 · 查看 Lean 形式化](海口市城市管理综合行政执法条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 定量条件。罚款逾期每日加收原罚款的百分之三，以原额为上限，结果用分计 -/
+def lateFineInHundredthsOfYuan (originalYuan lateDays surchargeFen : Nat) : Prop := 0 < lateDays ∧ surchargeFen = min (100 * originalYuan) (3 * originalYuan * lateDays)
+
+theorem lateFineInHundredthsOfYuanConditions (originalYuan lateDays surchargeFen : Nat) :
+    lateFineInHundredthsOfYuan originalYuan lateDays surchargeFen ↔ 0 < lateDays ∧ surchargeFen = min (100 * originalYuan) (3 * originalYuan * lateDays) := Iff.rfl
+
+example : lateFineInHundredthsOfYuan 100 40 10000 := by unfold lateFineInHundredthsOfYuan; decide
+example : ¬ lateFineInHundredthsOfYuan 100 40 12000 := by unfold lateFineInHundredthsOfYuan; decide
+```
+
+</details>
+
+> 第三十八条　市综合执法部门发现区综合执法部门有不当或者违法的具体行政行为，应当责令改正或者撤销，发现其不履行执法职责的，应当责令改正或者依法查处。
+
+[第 38 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市管理综合行政执法条例.lean#L84)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。区执法行为不当、违法或未履行执法职责，市级执法部门有纠正职责 -/
+def cityMustRespondToDistrictFault (improperAct illegalAct omittedDuty : Bool) : Bool := improperAct || illegalAct || omittedDuty
+
+theorem cityMustRespondToDistrictFaultDecision (improperAct illegalAct omittedDuty : Bool) :
+    cityMustRespondToDistrictFault improperAct illegalAct omittedDuty = (improperAct || illegalAct || omittedDuty) := rfl
+
+example : cityMustRespondToDistrictFault false false true = true := by decide
+example : cityMustRespondToDistrictFault false false false = false := by decide
+```
+
+</details>
+
+> 第三十九条　有关行政管理部门发现同级综合执法部门有违法、不履行法定职责等行为，或者综合执法部门发现同级有关行政管理部门有不配合综合执法、不履行法定职责等行为，应当向对方提出书面改正建议，提请同级人民政府或者上级行政管理部门予以纠正。
+
+[第 39 条 · 所列行政规则 · 查看 Lean 形式化](海口市城市管理综合行政执法条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。同级部门发现条例列举的违法、欠缺配合或不履责时提出书面改正建议并提请纠正 -/
+def peerCorrectionRequestRequired (sameLevel oversightTrigger : Bool) : Bool := sameLevel && oversightTrigger
+
+theorem peerCorrectionRequestRequiredDecision (sameLevel oversightTrigger : Bool) :
+    peerCorrectionRequestRequired sameLevel oversightTrigger = (sameLevel && oversightTrigger) := rfl
+
+example : peerCorrectionRequestRequired true true = true := by decide
+example : peerCorrectionRequestRequired false true = false := by decide
+```
+
+</details>
+
+### [海口市湿地保护若干规定](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166af766e670880)
+
+索引公布日 2018-10-10，施行日 2018-11-01。
+
+> 第一条　为了加强湿地保护，维护和改善湿地生态功能和生物多样性，促进湿地资源的可持续利用，推进生态文明建设，根据《中华人民共和国环境保护法》《海南省湿地保护条例》等有关法律、法规，结合本市实际，制定本规定。
+
+[第 1 条 · 所列行政规则 · 查看 Lean 形式化](海口市湿地保护若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。结合地方情况并依据有关法规制定规定，以保护湿地、维护和改善生态功能及生物多样性、促进可持续利用和生态文明建设 -/
+def wetlandProtectionBasisAndPurposes (legalBasis localCircumstances protection ecologicalFunction biodiversity sustainability ecologicalCivilization : Bool) : Bool := legalBasis && localCircumstances && protection && ecologicalFunction && biodiversity && sustainability && ecologicalCivilization
+
+theorem wetlandProtectionBasisAndPurposesDecision (legalBasis localCircumstances protection ecologicalFunction biodiversity sustainability ecologicalCivilization : Bool) :
+    wetlandProtectionBasisAndPurposes legalBasis localCircumstances protection ecologicalFunction biodiversity sustainability ecologicalCivilization = (legalBasis && localCircumstances && protection && ecologicalFunction && biodiversity && sustainability && ecologicalCivilization) := rfl
+
+example : wetlandProtectionBasisAndPurposes true true true true true true true = true := by decide
+example : wetlandProtectionBasisAndPurposes true true true true true false true = false := by decide
+```
+
+</details>
+
+> 第十二条　自然景观优美、生物种群丰富、人文景观集中，具有科普宣传教育意义的一般湿地，可以建立市级湿地公园。
+> 禁止单位和个人擅自命名、挂牌市级湿地公园。
+
+[第 12 条 · 所列行政规则 · 查看 Lean 形式化](海口市湿地保护若干规定.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列行政规则。一般湿地满足自然景观、生物种群、人文景观及科普意义条件时可建立市级湿地公园 -/
+def eligibleMunicipalWetlandPark (generalWetland scenic richSpecies concentratedCulturalLandscapes educational : Bool) : Bool := generalWetland && scenic && richSpecies && concentratedCulturalLandscapes && educational
+
+theorem eligibleMunicipalWetlandParkDecision (generalWetland scenic richSpecies concentratedCulturalLandscapes educational : Bool) :
+    eligibleMunicipalWetlandPark generalWetland scenic richSpecies concentratedCulturalLandscapes educational = (generalWetland && scenic && richSpecies && concentratedCulturalLandscapes && educational) := rfl
+
+example : eligibleMunicipalWetlandPark true true true true true = true := by decide
+example : eligibleMunicipalWetlandPark true true true false true = false := by decide
+```
+
+</details>
+
 ### [海口市促进会展业发展条例](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e2a2a22121f48)
 
 索引公布日 2026-04-09。
@@ -179,16 +920,19 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [海口市人民代表大会常务委员会讨论决定重大事项办法](原文/海口市人民代表大会常务委员会讨论决定重大事项办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a085acb7823d9d) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 报告报送要求](条文补录2401.lean#L11) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L29) · [6](海口市人民代表大会常务委员会讨论决定重大事项办法.lean#L11) · [第 7 条 · 清单义务适用](条文补录2001.lean#L13) · [第 8 条 · 按项核对办理规定](条文补录9301.lean#L46) · [9](海口市人民代表大会常务委员会讨论决定重大事项办法.lean#L26) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 12 条 · 办理场合与履行记录](条文补录10701.lean#L12) · [第 13 条 · 条件许可行为](条文补录901.lean#L12) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 15 条 · 可选手段及所属事项核对](条文补录9001.lean#L26) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 可选行为记录](条文补录9901.lean#L12) · [第 18 条 · 施行日](条文补录14201.lean#L42) |
+| [海口市人民代表大会议事规则](原文/海口市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018eeee414760f85) | 67 | [1](海口市人民代表大会议事规则.lean#L11) · [2](海口市人民代表大会议事规则.lean#L24) · [3](海口市人民代表大会议事规则.lean#L37) · [第 4 条 · 可选决策程序](条文补录3101.lean#L40) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 比例下限](条文补录101.lean#L13) · [第 7 条 · 清单义务适用](条文补录2001.lean#L27) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 10 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 11 条 · 组织职责核对](条文补录2801.lean#L13) · [第 12 条 · 过半数](条文补录101.lean#L26) · [第 13 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 14 条 · 过半数](条文补录101.lean#L42) · [第 15 条 · 按项核对审议与决定事项](条文补录9301.lean#L63) · [第 16 条 · 报告报送要求](条文补录2401.lean#L24) · [第 17 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 21 条 · 办理程度核对](条文补录2501.lean#L26) · [第 22 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 23 条 · 条件许可行为](条文补录901.lean#L25) · [第 24 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 28 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 29 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 30 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 32 条 · 条件许可行为](条文补录901.lean#L38) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 34 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 35 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 36 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [37](海口市人民代表大会议事规则.lean#L50) · [第 38 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 39 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 41 条 · 组织实施主体](条文补录2201.lean#L38) · [第 42 条 · 明示记载内容核对](条文补录3001.lean#L12) · [43](海口市人民代表大会议事规则.lean#L63) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 46 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 47 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 48 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 49 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 50 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 51 条 · 分句条件义务](条文补录601.lean#L14) · [第 52 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [53](海口市人民代表大会议事规则.lean#L76) · [第 54 条 · 可选事项正反记录核对](条文补录9701.lean#L92) · [第 55 条 · 主体许可行为](条文补录901.lean#L51) · [第 56 条 · 条件义务](条文补录401.lean#L28) · [第 57 条 · 义务](行为规范001.lean#L16) · [58](海口市人民代表大会议事规则.lean#L89) · [第 59 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 60 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 61 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 62 条 · 过半数](条文补录101.lean#L55) · [第 63 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 64 条 · 公告发布主体](条文补录2201.lean#L51) · [第 65 条 · 及时办理](条文补录1201.lean#L26) · [第 66 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 67 条 · 施行日](条文补录14201.lean#L56) |
 | [海口市公园条例](原文/海口市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d9e2664017dbd7bf740550a) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 7 条 · 鼓励事项](条文补录1501.lean#L40) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 工作日数余量](条文补录001.lean#L120) · [第 10 条 · 会同办理](条文补录1201.lean#L52) · [第 11 条 · 数量上限](条文补录101.lean#L70) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [13](海口市公园条例.lean#L15) · [第 14 条 · 办理程度核对](条文补录2501.lean#L39) · [第 15 条 · 阶段义务](条文补录501.lean#L28) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L54) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 24 条 · 工作日数余量](条文补录001.lean#L136) · [第 25 条 · 条件义务](条文补录401.lean#L67) · [第 26 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 27 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 28 条 · 义务](行为规范001.lean#L185) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 32 条 · 清单义务适用](条文补录2001.lean#L41) · [第 33 条 · 清单义务适用](条文补录2001.lean#L55) · [第 36 条 · 适用语境与选择办理](条文补录13801.lean#L11) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 39 条 · 提前量](条文补录101.lean#L82) · [第 41 条 · 禁止](行为规范001.lean#L189) · [第 42 条 · 条件义务](条文补录401.lean#L80) · [第 43 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 44 条 · 禁止行为](条文补录001.lean#L155) · [第 45 条 · 罚款区间](条文补录001.lean#L179) · [第 46 条 · 罚款区间](条文补录001.lean#L192) · [第 47 条 · 罚款区间](条文补录001.lean#L205) · [第 48 条 · 罚款区间](条文补录001.lean#L218) · [第 49 条 · 罚款区间](条文补录001.lean#L231) · [第 51 条 · 任一情形](条文补录001.lean#L249) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 54 条 · 同一记录可选事项核对](条文补录6701.lean#L59) · [第 55 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 56 条 · 施行日](条文补录14201.lean#L73) |
-| [海口市城市供水排水节约用水管理条例](原文/海口市城市供水排水节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801682d02e37706bb) | 86 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 5 条 · 义务](行为规范001.lean#L23) · [第 15 条 · 禁止](行为规范001.lean#L27) · [第 20 条 · 义务](行为规范001.lean#L31) · [第 21 条 · 义务](行为规范001.lean#L35) · [第 24 条 · 义务](行为规范001.lean#L39) · [29](海口市城市供水排水节约用水管理条例.lean#L11) · [48](海口市城市供水排水节约用水管理条例.lean#L29) · [第 56 条 · 义务](行为规范001.lean#L43) · [第 57 条 · 义务](行为规范001.lean#L47) · [第 62 条 · 义务](行为规范001.lean#L51) · [第 68 条 · 义务](行为规范001.lean#L55) · [第 69 条 · 义务](行为规范001.lean#L59) · [第 70 条 · 义务](行为规范001.lean#L63) · [第 81 条 · 处分对象及认定核对](条文补录13701.lean#L101) · [第 86 条 · 施行日](条文补录14201.lean#L171) |
+| [海口市城市供水排水节约用水管理条例](原文/海口市城市供水排水节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801682d02e37706bb) | 86 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域边界与适用事项比对](条文补录14822.lean#L11) · [第 3 条 · 机构身份与可选事项记录](条文补录14814.lean#L28) · [第 4 条 · 同一义务下的连续要求记录](条文补录14801.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L23) · [第 6 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 7 条 · 适用语境与履行义务](条文补录14823.lean#L11) · [第 8 条 · 并列工作原则逐项记录](条文补录14817.lean#L12) · [第 9 条 · 适用语境与禁止行为](条文补录14823.lean#L28) · [第 10 条 · 同句分段核对义务与义务](条文补录14816.lean#L12) · [第 11 条 · 转引依据与办理记录](条文补录14810.lean#L10) · [第 12 条 · 主语或事项与履行记录](条文补录14807.lean#L12) · [第 13 条 · 适用语境与履行义务](条文补录14823.lean#L45) · [第 14 条 · 指定事件之后的办理记录](条文补录14808.lean#L10) · [第 15 条 · 禁止](行为规范001.lean#L27) · [第 17 条 · 报请批准或通过与结果记录](条文补录14819.lean#L13) · [第 18 条 · 制度运行与推行核对](条文补录14811.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L31) · [第 21 条 · 义务](行为规范001.lean#L35) · [第 23 条 · 完整前件与应办分支](条文补录14804.lean#L11) · [第 24 条 · 义务](行为规范001.lean#L39) · [第 25 条 · 同句分段核对义务与禁止](条文补录14816.lean#L30) · [第 28 条 · 并列工作原则逐项记录](条文补录14817.lean#L29) · [29](海口市城市供水排水节约用水管理条例.lean#L11) · [第 30 条 · 同句分段核对义务与可选行为](条文补录14816.lean#L48) · [第 31 条 · 适用语境与履行义务](条文补录14823.lean#L62) · [第 32 条 · 同句分段核对可选行为与义务](条文补录14816.lean#L66) · [第 33 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 35 条 · 机构身份与职责记录](条文补录14814.lean#L46) · [第 36 条 · 指定事件之后的办理记录](条文补录14808.lean#L26) · [第 39 条 · 适用语境与履行义务](条文补录14823.lean#L79) · [第 40 条 · 适用语境与履行义务](条文补录14823.lean#L96) · [第 41 条 · 限定方式与履行义务](条文补录14823.lean#L113) · [第 44 条 · 制度运行与推行核对](条文补录14811.lean#L26) · [第 46 条 · 机构身份与应办事项记录](条文补录14814.lean#L64) · [48](海口市城市供水排水节约用水管理条例.lean#L29) · [第 51 条 · 指定主体实际经办的核对](条文补录14813.lean#L10) · [第 52 条 · 同句分段核对义务与禁止](条文补录14816.lean#L84) · [第 53 条 · 主语或事项与履行记录](条文补录14807.lean#L30) · [第 54 条 · 单项禁止记录核对](条文补录14802.lean#L12) · [第 56 条 · 义务](行为规范001.lean#L43) · [第 57 条 · 义务](行为规范001.lean#L47) · [第 58 条 · 适用语境与履行义务](条文补录14823.lean#L130) · [第 59 条 · 必经手续要求](条文补录14803.lean#L13) · [第 60 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 61 条 · 机构身份与应办事项记录](条文补录14814.lean#L82) · [第 62 条 · 义务](行为规范001.lean#L51) · [第 63 条 · 制度运行与推行核对](条文补录14811.lean#L41) · [第 64 条 · 可选行为记录](条文补录14815.lean#L12) · [第 65 条 · 适用语境与履行义务](条文补录14823.lean#L147) · [第 66 条 · 直接禁止行为](条文补录14821.lean#L13) · [第 67 条 · 主语或事项与履行记录](条文补录14807.lean#L48) · [第 68 条 · 义务](行为规范001.lean#L55) · [第 69 条 · 义务](行为规范001.lean#L59) · [第 70 条 · 义务](行为规范001.lean#L63) · [第 71 条 · 责令事项及前提核对](条文补录14805.lean#L11) · [第 72 条 · 责令事项及前提核对](条文补录14805.lean#L29) · [第 73 条 · 责令改正事项核对](条文补录14806.lean#L11) · [第 77 条 · 责令事项及前提核对](条文补录14805.lean#L47) · [第 78 条 · 刑事责任分支](条文补录14820.lean#L13) · [第 79 条 · 责令事项及前提核对](条文补录14805.lean#L65) · [第 81 条 · 处分对象及认定核对](条文补录13701.lean#L101) · [第 84 条 · 追责前提及认定核对](条文补录14805.lean#L83) · [第 86 条 · 施行日](条文补录14201.lean#L171) |
+| [海口市城市环境卫生管理办法](原文/海口市城市环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401682cfd8b66060f) | 29 | [1](海口市城市环境卫生管理办法.lean#L11) · [2](海口市城市环境卫生管理办法.lean#L24) · [3](海口市城市环境卫生管理办法.lean#L37) · [第 4 条 · 义务](行为规范001.lean#L70) · [5](海口市城市环境卫生管理办法.lean#L50) · [6](海口市城市环境卫生管理办法.lean#L66) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [8](海口市城市环境卫生管理办法.lean#L79) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L143) · [11](海口市城市环境卫生管理办法.lean#L98) · [12](海口市城市环境卫生管理办法.lean#L112) · [14](海口市城市环境卫生管理办法.lean#L126) · [15](海口市城市环境卫生管理办法.lean#L140) · [16](海口市城市环境卫生管理办法.lean#L154) · [18](海口市城市环境卫生管理办法.lean#L168) · [第 20 条 · 义务](行为规范001.lean#L74) · [第 21 条 · 义务](行为规范001.lean#L78) · [22](海口市城市环境卫生管理办法.lean#L181) · [23](海口市城市环境卫生管理办法.lean#L195) · [24](海口市城市环境卫生管理办法.lean#L209) · [25](海口市城市环境卫生管理办法.lean#L222) · [27](海口市城市环境卫生管理办法.lean#L235) · [28](海口市城市环境卫生管理办法.lean#L248) · [29](海口市城市环境卫生管理办法.lean#L261) |
+| [海口市城市管理综合行政执法条例](原文/海口市城市管理综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e96678ebd42a3) | 47 | [1](海口市城市管理综合行政执法条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L324) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [4](海口市城市管理综合行政执法条例.lean#L24) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 7 条 · 义务](行为规范001.lean#L378) · [第 8 条 · 配合职责核对](条文补录2801.lean#L65) · [9](海口市城市管理综合行政执法条例.lean#L38) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L250) · [11](海口市城市管理综合行政执法条例.lean#L51) · [第 12 条 · 完整前件与指定办理分支](条文补录13201.lean#L28) · [第 13 条 · 义务](行为规范001.lean#L382) · [第 14 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 15 条 · 分句条件禁止](条文补录601.lean#L196) · [第 16 条 · 数量下限](条文补录101.lean#L251) · [第 17 条 · 义务](行为规范001.lean#L386) · [第 18 条 · 义务](行为规范001.lean#L390) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 20 条 · 分句条件义务](条文补录601.lean#L222) · [第 21 条 · 日数余量](条文补录001.lean#L1574) · [第 22 条 · 条件许可行为](条文补录901.lean#L129) · [第 23 条 · 及时办理](条文补录1201.lean#L130) · [第 24 条 · 条件义务](条文补录401.lean#L275) · [第 25 条 · 日数余量](条文补录001.lean#L1592) · [第 26 条 · 义务](行为规范001.lean#L394) · [第 27 条 · 分句条件义务](条文补录601.lean#L235) · [28](海口市城市管理综合行政执法条例.lean#L64) · [第 29 条 · 并列两项任务](条文补录1101.lean#L182) · [第 30 条 · 日数余量](条文补录001.lean#L1606) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 32 条 · 期限余量](数值规则.lean#L187) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 34 条 · 义务](行为规范001.lean#L398) · [第 35 条 · 及时办理](条文补录1201.lean#L143) · [第 36 条 · 加强工作](条文补录1701.lean#L38) · [第 37 条 · 义务](行为规范001.lean#L402) · [38](海口市城市管理综合行政执法条例.lean#L84) · [39](海口市城市管理综合行政执法条例.lean#L97) · [第 40 条 · 义务](行为规范001.lean#L406) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 42 条 · 条件义务](条文补录401.lean#L288) · [第 43 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 44 条 · 列举情形择一核对](条文补录4201.lean#L95) · [第 45 条 · 任一情形](条文补录001.lean#L1624) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 47 条 · 施行日](条文补录14201.lean#L213) |
+| [海口市湿地保护若干规定](原文/海口市湿地保护若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166af766e670880) | 30 | [1](海口市湿地保护若干规定.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L524) · [第 3 条 · 数量上限](条文补录101.lean#L362) · [第 4 条 · 并列行动分别核对](条文补录6001.lean#L85) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 6 条 · 直接负责事项](条文补录801.lean#L401) · [第 7 条 · 义务](行为规范001.lean#L734) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 9 条 · 义务](行为规范001.lean#L738) · [第 10 条 · 义务与禁止](条文补录601.lean#L495) · [第 11 条 · 普遍禁止](条文补录701.lean#L92) · [12](海口市湿地保护若干规定.lean#L24) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 14 条 · 批准或同意等前提](条文补录501.lean#L314) · [第 15 条 · 义务](行为规范001.lean#L742) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 17 条 · 义务](行为规范001.lean#L746) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 20 条 · 参照事件与行动次序核对](条文补录8201.lean#L56) · [第 22 条 · 义务](行为规范001.lean#L750) · [第 23 条 · 义务](行为规范001.lean#L754) · [第 24 条 · 义务](行为规范001.lean#L758) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 26 条 · 罚款区间](数值规则.lean#L376) · [第 27 条 · 罚款区间](条文补录001.lean#L2474) · [第 28 条 · 完整前件与适用依据分支](条文补录13201.lean#L62) · [第 29 条 · 办理管理主体](条文补录2201.lean#L324) · [第 30 条 · 施行日](条文补录001.lean#L2488) |
 | [海口市万绿园保护管理规定](原文/海口市万绿园保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817db1b755017dbd81d4122142) | 13 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L112) · [第 5 条 · 罚款区间](条文补录001.lean#L14) · [第 6 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 7 条 · 罚款区间](数值规则.lean#L11) · [第 8 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 9 条 · 分项禁止](条文补录301.lean#L14) · [第 10 条 · 罚款区间](条文补录001.lean#L29) · [第 11 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 12 条 · 办理管理主体](条文补录2201.lean#L12) · [第 13 条 · 施行日](条文补录14201.lean#L14) |
 | [海口市人民代表大会代表建议、批评和意见办理规定](原文/海口市人民代表大会代表建议、批评和意见办理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198d0db71937b0e) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 3 条 · 并列行为核对](条文补录2301.lean#L12) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 5 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 6 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 7 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 8 条 · 直接负责事项](条文补录801.lean#L26) · [第 9 条 · 期限余量](数值规则.lean#L25) · [第 11 条 · 日数余量](条文补录001.lean#L46) · [第 12 条 · 义务](行为规范001.lean#L119) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 15 条 · 及时办理](条文补录1201.lean#L13) · [第 16 条 · 条件义务](条文补录401.lean#L15) · [第 17 条 · 义务](行为规范001.lean#L123) · [第 19 条 · 日数余量](条文补录001.lean#L60) · [第 21 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L12) · [第 22 条 · 阶段义务](条文补录501.lean#L15) · [第 24 条 · 义务](行为规范001.lean#L127) · [第 25 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 26 条 · 办理管理主体](条文补录2201.lean#L25) · [第 27 条 · 并列三项任务](条文补录1101.lean#L13) · [第 28 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 29 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 30 条 · 施行日](条文补录14201.lean#L28) |
-| [海口市人民代表大会议事规则](原文/海口市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018eeee414760f85) | 67 | [第 4 条 · 可选决策程序](条文补录3101.lean#L40) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 比例下限](条文补录101.lean#L13) · [第 7 条 · 清单义务适用](条文补录2001.lean#L27) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 10 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 11 条 · 组织职责核对](条文补录2801.lean#L13) · [第 12 条 · 过半数](条文补录101.lean#L26) · [第 13 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 14 条 · 过半数](条文补录101.lean#L42) · [第 15 条 · 按项核对审议与决定事项](条文补录9301.lean#L63) · [第 16 条 · 报告报送要求](条文补录2401.lean#L24) · [第 17 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 21 条 · 办理程度核对](条文补录2501.lean#L26) · [第 22 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 23 条 · 条件许可行为](条文补录901.lean#L25) · [第 24 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 28 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 29 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 30 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 32 条 · 条件许可行为](条文补录901.lean#L38) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 34 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 35 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 36 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 38 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 39 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 41 条 · 组织实施主体](条文补录2201.lean#L38) · [第 42 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 46 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 47 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 48 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 49 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 50 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 51 条 · 分句条件义务](条文补录601.lean#L14) · [第 52 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 54 条 · 可选事项正反记录核对](条文补录9701.lean#L92) · [第 55 条 · 主体许可行为](条文补录901.lean#L51) · [第 56 条 · 条件义务](条文补录401.lean#L28) · [第 57 条 · 义务](行为规范001.lean#L16) · [第 59 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 60 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 61 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 62 条 · 过半数](条文补录101.lean#L55) · [第 63 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 64 条 · 公告发布主体](条文补录2201.lean#L51) · [第 65 条 · 及时办理](条文补录1201.lean#L26) · [第 66 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 67 条 · 施行日](条文补录14201.lean#L56) |
 | [海口市传统村落保护规定](原文/海口市传统村落保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c018488ce70d454f3) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L41) · [第 5 条 · 分项义务](条文补录301.lean#L54) · [第 6 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 7 条 · 主体许可行为](条文补录901.lean#L64) · [第 8 条 · 规划方案核对](条文补录1401.lean#L13) · [第 9 条 · 并列两项任务](条文补录1101.lean#L26) · [第 10 条 · 规划方案核对](条文补录1401.lean#L26) · [第 11 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 12 条 · 禁止行为](条文补录001.lean#L74) · [第 13 条 · 普遍禁止](条文补录701.lean#L14) · [第 14 条 · 并列两项任务](条文补录1101.lean#L39) · [第 15 条 · 并列五项任务](条文补录1101.lean#L52) · [第 16 条 · 会同办理](条文补录1201.lean#L39) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 18 条 · 并列两项任务](条文补录1101.lean#L65) · [第 19 条 · 并列三项任务](条文补录1101.lean#L78) · [第 20 条 · 鼓励事项](条文补录1501.lean#L12) · [第 21 条 · 罚款区间](条文补录001.lean#L93) · [第 22 条 · 罚款区间](数值规则.lean#L39) · [第 23 条 · 列举行为处分核对](条文补录3401.lean#L26) · [第 25 条 · 施行日](条文补录001.lean#L107) |
-| [海口市促进会展业发展条例](原文/海口市促进会展业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e2a2a22121f48) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L75) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 5 条 · 义务](行为规范001.lean#L134) · [第 6 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 义务](行为规范001.lean#L138) · [第 9 条 · 义务](行为规范001.lean#L142) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L146) · [第 13 条 · 义务](行为规范001.lean#L150) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 20 条 · 义务](行为规范001.lean#L154) · [第 21 条 · 义务](行为规范001.lean#L158) · [第 22 条 · 鼓励事项](条文补录1501.lean#L26) · [第 23 条 · 义务](行为规范001.lean#L162) · [第 25 条 · 义务](行为规范001.lean#L166) · [第 26 条 · 义务](行为规范001.lean#L170) · [第 27 条 · 分项禁止](条文补录301.lean#L92) · [第 28 条 · 并列义务](条文补录401.lean#L41) · [第 29 条 · 义务](行为规范001.lean#L174) · [第 30 条 · 义务](行为规范001.lean#L178) · [第 31 条 · 责任转致核对](条文补录3301.lean#L12) · [32](施行日期.lean#L1) |
-| [海口市养犬管理条例](原文/海口市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176888b79460748) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L196) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 16 条 · 日数余量](条文补录001.lean#L268) · [第 18 条 · 清单义务适用](条文补录2001.lean#L69) · [第 20 条 · 工作日数余量](条文补录001.lean#L283) · [第 21 条 · 任一情形](条文补录001.lean#L298) · [第 24 条 · 日数余量](条文补录001.lean#L318) · [第 25 条 · 期限余量](数值规则.lean#L52) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 28 条 · 分项义务](条文补录301.lean#L113) · [第 29 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 30 条 · 清单义务适用](条文补录2001.lean#L83) · [第 31 条 · 立即办理](条文补录1201.lean#L78) · [第 32 条 · 义务](行为规范001.lean#L200) · [第 34 条 · 工作日数余量](条文补录001.lean#L334) · [第 35 条 · 义务](行为规范001.lean#L204) · [第 36 条 · 义务](行为规范001.lean#L208) · [第 39 条 · 罚款区间](条文补录001.lean#L349) · [第 41 条 · 罚款区间](条文补录001.lean#L363) · [第 45 条 · 罚款区间](条文补录001.lean#L376) · [第 46 条 · 罚款区间](条文补录001.lean#L390) · [第 47 条 · 罚款区间](条文补录001.lean#L403) · [第 48 条 · 任一情形](条文补录001.lean#L416) · [第 49 条 · 罚款区间](条文补录001.lean#L432) · [第 50 条 · 罚款区间](条文补录001.lean#L450) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L106) |
-| [海口市农村人居环境整治规定](原文/海口市农村人居环境整治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c9b11816b49ca) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 结合关系核对](条文补录2701.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L215) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 义务](行为规范001.lean#L219) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 11 条 · 义务](行为规范001.lean#L223) · [第 12 条 · 义务](行为规范001.lean#L227) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 14 条 · 鼓励事项](条文补录1501.lean#L54) · [第 15 条 · 并列两项任务](条文补录1101.lean#L91) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 17 条 · 义务](行为规范001.lean#L231) · [第 18 条 · 并列两项任务](条文补录1101.lean#L104) · [第 19 条 · 办理程度核对](条文补录2501.lean#L65) · [第 20 条 · 清单禁止适用](条文补录2001.lean#L97) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 23 条 · 罚款区间](条文补录001.lean#L463) · [第 24 条 · 罚款区间](数值规则.lean#L65) · [第 26 条 · 施行日](条文补录001.lean#L476) |
-| [海口市出租汽车客运管理条例](原文/海口市出租汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f96962dba) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L39) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 10 条 · 全部条件](条文补录001.lean#L489) · [第 11 条 · 全部条件](条文补录001.lean#L509) · [第 12 条 · 全部条件](条文补录001.lean#L527) · [第 13 条 · 义务](行为规范001.lean#L238) · [第 14 条 · 义务](行为规范001.lean#L242) · [第 15 条 · 清单义务适用](条文补录2001.lean#L111) · [第 16 条 · 期限余量](数值规则.lean#L78) · [第 17 条 · 将字限定与同案行为核对](条文补录8101.lean#L26) · [第 18 条 · 数量上限](条文补录101.lean#L95) · [第 19 条 · 日数余量](条文补录001.lean#L548) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 21 条 · 备案报送路径与载明机关](条文补录7801.lean#L25) · [第 22 条 · 义务接收对象核对](条文补录2901.lean#L68) · [第 23 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 24 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 25 条 · 分项义务](条文补录301.lean#L135) · [第 26 条 · 为字限定与同案行为核对](条文补录8101.lean#L41) · [第 27 条 · 分项义务](条文补录301.lean#L158) · [第 28 条 · 两项禁止](条文补录601.lean#L53) · [第 29 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L246) · [第 32 条 · 义务](行为规范001.lean#L250) · [第 33 条 · 阶段义务](条文补录501.lean#L41) · [第 34 条 · 义务](行为规范001.lean#L254) · [第 38 条 · 日数余量](条文补录001.lean#L566) · [第 39 条 · 公示公开要求](条文补录2401.lean#L37) · [第 40 条 · 罚款区间](条文补录001.lean#L582) · [第 41 条 · 罚款区间](条文补录001.lean#L596) · [第 42 条 · 罚款区间](条文补录001.lean#L611) · [第 43 条 · 罚款区间](条文补录001.lean#L624) · [第 44 条 · 罚款区间](条文补录001.lean#L637) · [第 45 条 · 罚款区间](条文补录001.lean#L653) · [第 46 条 · 罚款区间](条文补录001.lean#L667) · [第 47 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 50 条 · 施行日](条文补录14201.lean#L87) |
+| [海口市促进会展业发展条例](原文/海口市促进会展业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e2a2a22121f48) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L75) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 5 条 · 义务](行为规范001.lean#L134) · [第 6 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 义务](行为规范001.lean#L138) · [第 9 条 · 义务](行为规范001.lean#L142) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L146) · [第 13 条 · 义务](行为规范001.lean#L150) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 20 条 · 义务](行为规范001.lean#L154) · [第 21 条 · 义务](行为规范001.lean#L158) · [第 22 条 · 鼓励事项](条文补录1501.lean#L26) · [第 23 条 · 义务](行为规范001.lean#L162) · [第 24 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L166) · [第 26 条 · 义务](行为规范001.lean#L170) · [第 27 条 · 分项禁止](条文补录301.lean#L92) · [第 28 条 · 并列义务](条文补录401.lean#L41) · [第 29 条 · 义务](行为规范001.lean#L174) · [第 30 条 · 义务](行为规范001.lean#L178) · [第 31 条 · 责任转致核对](条文补录3301.lean#L12) · [32](施行日期.lean#L1) |
+| [海口市养犬管理条例](原文/海口市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176888b79460748) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 适用语境与履行义务](条文补录14402.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L196) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 9 条 · 适用语境与选择办理](条文补录14402.lean#L28) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 16 条 · 日数余量](条文补录001.lean#L268) · [第 18 条 · 清单义务适用](条文补录2001.lean#L69) · [第 20 条 · 工作日数余量](条文补录001.lean#L283) · [第 21 条 · 任一情形](条文补录001.lean#L298) · [第 24 条 · 日数余量](条文补录001.lean#L318) · [第 25 条 · 期限余量](数值规则.lean#L52) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 28 条 · 分项义务](条文补录301.lean#L113) · [第 29 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 30 条 · 清单义务适用](条文补录2001.lean#L83) · [第 31 条 · 立即办理](条文补录1201.lean#L78) · [第 32 条 · 义务](行为规范001.lean#L200) · [第 34 条 · 工作日数余量](条文补录001.lean#L334) · [第 35 条 · 义务](行为规范001.lean#L204) · [第 36 条 · 义务](行为规范001.lean#L208) · [第 39 条 · 罚款区间](条文补录001.lean#L349) · [第 41 条 · 罚款区间](条文补录001.lean#L363) · [第 45 条 · 罚款区间](条文补录001.lean#L376) · [第 46 条 · 罚款区间](条文补录001.lean#L390) · [第 47 条 · 罚款区间](条文补录001.lean#L403) · [第 48 条 · 任一情形](条文补录001.lean#L416) · [第 49 条 · 罚款区间](条文补录001.lean#L432) · [第 50 条 · 罚款区间](条文补录001.lean#L450) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L106) |
+| [海口市农村人居环境整治规定](原文/海口市农村人居环境整治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c9b11816b49ca) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 结合关系核对](条文补录2701.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L215) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 义务](行为规范001.lean#L219) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 10 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L223) · [第 12 条 · 义务](行为规范001.lean#L227) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 14 条 · 鼓励事项](条文补录1501.lean#L54) · [第 15 条 · 并列两项任务](条文补录1101.lean#L91) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 17 条 · 义务](行为规范001.lean#L231) · [第 18 条 · 并列两项任务](条文补录1101.lean#L104) · [第 19 条 · 办理程度核对](条文补录2501.lean#L65) · [第 20 条 · 清单禁止适用](条文补录2001.lean#L97) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 23 条 · 罚款区间](条文补录001.lean#L463) · [第 24 条 · 罚款区间](数值规则.lean#L65) · [第 26 条 · 施行日](条文补录001.lean#L476) |
+| [海口市出租汽车客运管理条例](原文/海口市出租汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f96962dba) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L39) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 8 条 · 机构身份与可选事项记录](条文补录14814.lean#L10) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 10 条 · 全部条件](条文补录001.lean#L489) · [第 11 条 · 全部条件](条文补录001.lean#L509) · [第 12 条 · 全部条件](条文补录001.lean#L527) · [第 13 条 · 义务](行为规范001.lean#L238) · [第 14 条 · 义务](行为规范001.lean#L242) · [第 15 条 · 清单义务适用](条文补录2001.lean#L111) · [第 16 条 · 期限余量](数值规则.lean#L78) · [第 17 条 · 将字限定与同案行为核对](条文补录8101.lean#L26) · [第 18 条 · 数量上限](条文补录101.lean#L95) · [第 19 条 · 日数余量](条文补录001.lean#L548) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 21 条 · 备案报送路径与载明机关](条文补录7801.lean#L25) · [第 22 条 · 义务接收对象核对](条文补录2901.lean#L68) · [第 23 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 24 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 25 条 · 分项义务](条文补录301.lean#L135) · [第 26 条 · 为字限定与同案行为核对](条文补录8101.lean#L41) · [第 27 条 · 分项义务](条文补录301.lean#L158) · [第 28 条 · 两项禁止](条文补录601.lean#L53) · [第 29 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L246) · [第 32 条 · 义务](行为规范001.lean#L250) · [第 33 条 · 阶段义务](条文补录501.lean#L41) · [第 34 条 · 义务](行为规范001.lean#L254) · [第 38 条 · 日数余量](条文补录001.lean#L566) · [第 39 条 · 公示公开要求](条文补录2401.lean#L37) · [第 40 条 · 罚款区间](条文补录001.lean#L582) · [第 41 条 · 罚款区间](条文补录001.lean#L596) · [第 42 条 · 罚款区间](条文补录001.lean#L611) · [第 43 条 · 罚款区间](条文补录001.lean#L624) · [第 44 条 · 罚款区间](条文补录001.lean#L637) · [第 45 条 · 罚款区间](条文补录001.lean#L653) · [第 46 条 · 罚款区间](条文补录001.lean#L667) · [第 47 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 50 条 · 施行日](条文补录14201.lean#L87) |
 | [海口市制定地方性法规条例](原文/海口市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282722bc69d4) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 5 条 · 结合情形核对](条文补录2701.lean#L25) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 7 条 · 义务](行为规范001.lean#L261) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 10 条 · 编制文件](条文补录1601.lean#L77) · [第 11 条 · 办理程度核对](条文补录2501.lean#L78) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 13 条 · 主体许可行为](条文补录901.lean#L77) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L82) · [第 17 条 · 条件义务](条文补录401.lean#L93) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L96) · [第 21 条 · 条件义务](条文补录401.lean#L106) · [第 23 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 28 条 · 过半数](条文补录101.lean#L109) · [第 29 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 31 条 · 决定审批主体](条文补录2201.lean#L64) · [第 32 条 · 阶段义务](条文补录501.lean#L54) · [第 33 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 34 条 · 决定审批主体](条文补录2201.lean#L77) · [第 35 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 36 条 · 决定审批主体](条文补录2201.lean#L90) · [第 37 条 · 可选办理方式](条文补录3101.lean#L110) · [第 38 条 · 议程及表决前阶段核对](条文补录5101.lean#L68) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L82) · [第 41 条 · 数量下限](条文补录101.lean#L122) · [第 42 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 43 条 · 报告报送要求](条文补录2401.lean#L50) · [第 44 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 45 条 · 期限余量](数值规则.lean#L93) · [第 46 条 · 制定编制主体](条文补录2201.lean#L103) · [第 47 条 · 登记备案要求](条文补录2401.lean#L63) · [第 48 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 49 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 50 条 · 决定审批主体](条文补录2201.lean#L116) · [第 51 条 · 所据情况和办理记录](条文补录10901.lean#L63) · [第 52 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 54 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 55 条 · 并列行为核对](条文补录2301.lean#L40) · [第 56 条 · 条件义务](条文补录401.lean#L119) · [第 57 条 · 条件义务](条文补录401.lean#L132) · [第 58 条 · 主体许可行为](条文补录901.lean#L90) · [第 59 条 · 并列两项任务](条文补录1101.lean#L117) · [第 60 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 61 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 62 条 · 施行日](条文补录14201.lean#L101) |
 | [海口市历史文化名城保护条例](原文/海口市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191b300e82363e3) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 鼓励事项](条文补录1501.lean#L68) · [第 6 条 · 并列义务](条文补录401.lean#L145) · [第 7 条 · 义务](行为规范001.lean#L268) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L272) · [第 10 条 · 分项义务](条文补录301.lean#L184) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 12 条 · 义务](行为规范001.lean#L276) · [第 13 条 · 办理程度核对](条文补录2501.lean#L91) · [第 14 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 15 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 17 条 · 普遍禁止](条文补录701.lean#L27) · [第 18 条 · 规划方案核对](条文补录1401.lean#L65) · [第 19 条 · 选项和选项分句分别核对](条文补录10301.lean#L28) · [第 22 条 · 制定编制主体](条文补录2201.lean#L129) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 24 条 · 并列五项任务](条文补录1101.lean#L130) · [第 25 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 26 条 · 义务](行为规范001.lean#L280) · [第 27 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 29 条 · 分项禁止](条文补录301.lean#L204) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 32 条 · 普遍禁止](条文补录701.lean#L40) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 35 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 37 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 38 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 39 条 · 明示途径核对](条文补录2701.lean#L51) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 42 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 43 条 · 普遍禁止](条文补录701.lean#L53) · [第 44 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 45 条 · 清单义务适用](条文补录2001.lean#L125) · [第 46 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 47 条 · 并列两项任务](条文补录1101.lean#L143) · [第 48 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 49 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 50 条 · 责令事项核对](条文补录2601.lean#L12) · [第 51 条 · 罚款区间](条文补录001.lean#L680) · [第 52 条 · 罚款区间](条文补录001.lean#L693) · [第 53 条 · 罚款区间](条文补录001.lean#L709) · [第 54 条 · 罚款区间](条文补录001.lean#L724) · [第 55 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 56 条 · 罚款区间](数值规则.lean#L106) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 59 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 60 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 61 条 · 施行日](条文补录14201.lean#L115) |
 | [海口市古树名木保护管理规定](原文/海口市古树名木保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f85814ff1) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 6 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 7 条 · 义务](行为规范001.lean#L287) · [第 8 条 · 鼓励事项](条文补录1501.lean#L96) · [第 9 条 · 并列四项任务](条文补录1101.lean#L156) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L291) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 18 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 19 条 · 条件义务](条文补录401.lean#L158) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 22 条 · 义务](行为规范001.lean#L295) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 24 条 · 条件禁止](条文补录401.lean#L171) · [第 25 条 · 罚款区间](条文补录001.lean#L737) · [第 26 条 · 罚款区间](条文补录001.lean#L751) · [第 27 条 · 罚款区间](条文补录001.lean#L767) · [第 28 条 · 罚款区间](数值规则.lean#L119) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 30 条 · 条件许可行为](条文补录901.lean#L103) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 32 条 · 办理管理主体](条文补录2201.lean#L142) · [第 33 条 · 施行日](条文补录14201.lean#L129) |
@@ -196,8 +940,6 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [海口市城乡规划条例](原文/海口市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280def044e5f) | 88 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L242) · [第 3 条 · 结合特定情况办理](条文补录1801.lean#L64) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 6 条 · 职责分工事项](条文补录801.lean#L131) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 8 条 · 普遍义务](条文补录701.lean#L66) · [第 9 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 10 条 · 日数余量](条文补录001.lean#L824) · [第 11 条 · 办理管理主体](条文补录2201.lean#L155) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 13 条 · 日数余量](条文补录001.lean#L837) · [第 14 条 · 通知告知要求](条文补录2401.lean#L76) · [第 16 条 · 日数余量](条文补录001.lean#L851) · [第 17 条 · 法律法规转致](条文补录1001.lean#L78) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 20 条 · 日数余量](条文补录001.lean#L865) · [第 22 条 · 组织实施主体](条文补录2201.lean#L168) · [第 23 条 · 阶段义务](条文补录501.lean#L67) · [第 24 条 · 数量下限](条文补录101.lean#L133) · [第 25 条 · 阶段义务](条文补录501.lean#L80) · [第 26 条 · 义务](行为规范001.lean#L317) · [第 27 条 · 义务](行为规范001.lean#L321) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 31 条 · 组织职责核对](条文补录2801.lean#L52) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 33 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 34 条 · 工作日数余量](条文补录001.lean#L879) · [第 35 条 · 工作日数余量](条文补录001.lean#L892) · [第 36 条 · 工作日数余量](条文补录001.lean#L906) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 38 条 · 擅自行为限制](条文补录1301.lean#L91) · [第 39 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 40 条 · 条件下的义务与禁止](条文补录601.lean#L105) · [第 41 条 · 参照事件与行动次序核对](条文补录8201.lean#L26) · [第 42 条 · 分句条件义务](条文补录601.lean#L118) · [第 43 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 44 条 · 工作日数余量](条文补录001.lean#L924) · [第 45 条 · 工作日数余量](条文补录001.lean#L947) · [第 46 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 48 条 · 数量上限](条文补录101.lean#L146) · [第 49 条 · 数量上限](条文补录101.lean#L159) · [第 50 条 · 工作日数余量](条文补录001.lean#L962) · [第 52 条 · 义务](行为规范001.lean#L325) · [第 53 条 · 工作日数余量](条文补录001.lean#L977) · [第 54 条 · 条件下的两项禁止](条文补录601.lean#L131) · [第 55 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 56 条 · 分句条件义务](条文补录601.lean#L144) · [第 57 条 · 阶段义务](条文补录501.lean#L93) · [第 58 条 · 并列行为核对](条文补录2301.lean#L54) · [第 59 条 · 任一情形](条文补录001.lean#L992) · [第 60 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 61 条 · 任一情形](条文补录001.lean#L1010) · [第 62 条 · 条件义务](条文补录401.lean#L197) · [第 63 条 · 任一情形](条文补录001.lean#L1026) · [第 64 条 · 条件义务](条文补录401.lean#L210) · [第 65 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 66 条 · 履行时间限定核对](条文补录6201.lean#L42) · [第 67 条 · 条件义务](条文补录401.lean#L223) · [第 68 条 · 直接负责事项](条文补录801.lean#L146) · [第 69 条 · 及时办理](条文补录1201.lean#L104) · [第 70 条 · 行使条件与完整事项](条文补录2101.lean#L77) · [第 71 条 · 并列公开核对](条文补录2301.lean#L68) · [第 72 条 · 倍数罚款](条文补录101.lean#L170) · [第 73 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 74 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 75 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 76 条 · 任一情形](条文补录001.lean#L1042) · [第 77 条 · 任一情形](条文补录001.lean#L1068) · [第 78 条 · 责令事项核对](条文补录2601.lean#L26) · [第 79 条 · 罚款区间](条文补录001.lean#L1084) · [第 80 条 · 罚款区间](条文补录001.lean#L1097) · [第 81 条 · 罚款区间](条文补录001.lean#L1111) · [第 82 条 · 完整前件与应办分支](条文补录13201.lean#L11) · [第 83 条 · 期限余量](数值规则.lean#L147) · [第 84 条 · 司法机关追究分支](条文补录1001.lean#L91) · [第 85 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 86 条 · 数量上限](条文补录101.lean#L188) · [第 87 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 88 条 · 施行日](条文补录14201.lean#L157) |
 | [海口市城市公共交通客运管理条例](原文/海口市城市公共交通客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cff4f2b5e) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L57) · [第 3 条 · 职责分工事项](条文补录801.lean#L161) · [第 4 条 · 并列原则核对](条文补录1401.lean#L78) · [第 5 条 · 办理程度核对](条文补录2501.lean#L143) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 7 条 · 并列两项任务](条文补录1101.lean#L169) · [第 8 条 · 义务](行为规范001.lean#L332) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 10 条 · 义务](行为规范001.lean#L336) · [第 11 条 · 条件义务](条文补录401.lean#L236) · [第 12 条 · 义务](行为规范001.lean#L340) · [第 13 条 · 任一情形](条文补录001.lean#L1124) · [第 14 条 · 阶段义务](条文补录501.lean#L106) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L104) · [第 16 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 17 条 · 义务](行为规范001.lean#L344) · [第 18 条 · 规定要求核对](条文补录1401.lean#L91) · [第 19 条 · 禁止](行为规范001.lean#L348) · [第 20 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 21 条 · 清单义务适用](条文补录2001.lean#L139) · [第 22 条 · 义务](行为规范001.lean#L352) · [第 23 条 · 义务](行为规范001.lean#L356) · [第 24 条 · 日数余量](条文补录001.lean#L1139) · [第 25 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 26 条 · 并列禁止记录核对](条文补录10101.lean#L52) · [第 27 条 · 数量上限](条文补录101.lean#L203) · [第 28 条 · 数量上限](条文补录101.lean#L216) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 30 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 31 条 · 分项义务](条文补录301.lean#L260) · [第 32 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 33 条 · 未满周岁](条文补录101.lean#L227) · [第 34 条 · 分句条件义务](条文补录601.lean#L170) · [第 35 条 · 分项义务](条文补录301.lean#L282) · [第 37 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 38 条 · 提前量](条文补录101.lean#L240) · [第 39 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 41 条 · 及时办理](条文补录1201.lean#L117) · [第 42 条 · 日数余量](条文补录001.lean#L1160) · [第 43 条 · 义务](行为规范001.lean#L360) · [第 44 条 · 义务](行为规范001.lean#L364) · [第 45 条 · 罚款区间](条文补录001.lean#L1173) · [第 46 条 · 罚款区间](条文补录001.lean#L1186) · [第 47 条 · 罚款区间](条文补录001.lean#L1199) · [第 48 条 · 罚款区间](条文补录001.lean#L1212) · [第 49 条 · 罚款区间](条文补录001.lean#L1227) · [第 50 条 · 罚款区间](条文补录001.lean#L1244) · [第 51 条 · 罚款区间](条文补录001.lean#L1257) · [第 52 条 · 罚款区间](条文补录001.lean#L1270) · [第 53 条 · 罚款区间](数值规则.lean#L160) · [第 54 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 56 条 · 施行日](条文补录14201.lean#L185) |
 | [海口市城市容貌管理若干规定](原文/海口市城市容貌管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018489f794e0198c) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 4 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 6 条 · 期限余量](数值规则.lean#L173) · [第 7 条 · 日数余量](条文补录001.lean#L1283) · [第 8 条 · 罚款区间](条文补录001.lean#L1298) · [第 9 条 · 罚款区间](条文补录001.lean#L1312) · [第 10 条 · 分句条件义务](条文补录601.lean#L183) · [第 11 条 · 罚款区间](条文补录001.lean#L1328) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 13 条 · 罚款区间](条文补录001.lean#L1341) · [第 14 条 · 罚款区间](条文补录001.lean#L1355) · [第 15 条 · 罚款区间](条文补录001.lean#L1368) · [第 16 条 · 罚款区间](条文补录001.lean#L1382) · [第 17 条 · 罚款区间](条文补录001.lean#L1396) · [第 18 条 · 罚款区间](条文补录001.lean#L1410) · [第 19 条 · 罚款区间](条文补录001.lean#L1424) · [第 20 条 · 条件义务](条文补录401.lean#L249) · [第 21 条 · 罚款区间](条文补录001.lean#L1438) · [第 22 条 · 条件义务](条文补录401.lean#L262) · [第 23 条 · 全部条件](条文补录001.lean#L1452) · [第 24 条 · 批准或同意等前提](条文补录501.lean#L119) · [第 25 条 · 工作日数余量](条文补录001.lean#L1469) · [第 26 条 · 罚款区间](条文补录001.lean#L1484) · [第 27 条 · 分项义务](条文补录301.lean#L303) · [第 28 条 · 罚款区间](条文补录001.lean#L1499) · [第 29 条 · 罚款区间](条文补录001.lean#L1516) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 31 条 · 罚款区间](条文补录001.lean#L1529) · [第 32 条 · 罚款区间](条文补录001.lean#L1547) · [第 33 条 · 条件许可行为](条文补录901.lean#L116) · [第 34 条 · 罚款区间](条文补录001.lean#L1560) · [第 35 条 · 义务](行为规范001.lean#L371) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [第 39 条 · 许可条件与依据](条文补录2101.lean#L90) · [第 40 条 · 办理管理主体](条文补录2201.lean#L181) · [第 41 条 · 施行日](条文补录14201.lean#L199) |
-| [海口市城市环境卫生管理办法](原文/海口市城市环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401682cfd8b66060f) | 29 | [第 4 条 · 义务](行为规范001.lean#L70) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 20 条 · 义务](行为规范001.lean#L74) · [第 21 条 · 义务](行为规范001.lean#L78) |
-| [海口市城市管理综合行政执法条例](原文/海口市城市管理综合行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e96678ebd42a3) | 47 | [第 2 条 · 地域和事项](条文补录301.lean#L324) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 7 条 · 义务](行为规范001.lean#L378) · [第 8 条 · 配合职责核对](条文补录2801.lean#L65) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L250) · [第 12 条 · 完整前件与指定办理分支](条文补录13201.lean#L28) · [第 13 条 · 义务](行为规范001.lean#L382) · [第 14 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 15 条 · 分句条件禁止](条文补录601.lean#L196) · [第 16 条 · 数量下限](条文补录101.lean#L251) · [第 17 条 · 义务](行为规范001.lean#L386) · [第 18 条 · 义务](行为规范001.lean#L390) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 20 条 · 分句条件义务](条文补录601.lean#L222) · [第 21 条 · 日数余量](条文补录001.lean#L1574) · [第 22 条 · 条件许可行为](条文补录901.lean#L129) · [第 23 条 · 及时办理](条文补录1201.lean#L130) · [第 24 条 · 条件义务](条文补录401.lean#L275) · [第 25 条 · 日数余量](条文补录001.lean#L1592) · [第 26 条 · 义务](行为规范001.lean#L394) · [第 27 条 · 分句条件义务](条文补录601.lean#L235) · [第 29 条 · 并列两项任务](条文补录1101.lean#L182) · [第 30 条 · 日数余量](条文补录001.lean#L1606) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 32 条 · 期限余量](数值规则.lean#L187) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 34 条 · 义务](行为规范001.lean#L398) · [第 35 条 · 及时办理](条文补录1201.lean#L143) · [第 36 条 · 加强工作](条文补录1701.lean#L38) · [第 37 条 · 义务](行为规范001.lean#L402) · [第 40 条 · 义务](行为规范001.lean#L406) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 42 条 · 条件义务](条文补录401.lean#L288) · [第 43 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 44 条 · 列举情形择一核对](条文补录4201.lean#L95) · [第 45 条 · 任一情形](条文补录001.lean#L1624) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 47 条 · 施行日](条文补录14201.lean#L213) |
 | [海口市城市绿线管理办法](原文/海口市城市绿线管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280fd8095042) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 职责分工事项](条文补录801.lean#L191) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 6 条 · 期限余量](数值规则.lean#L203) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 8 条 · 工作日数余量](条文补录001.lean#L1642) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 12 条 · 义务](行为规范001.lean#L413) · [第 13 条 · 工作日数余量](条文补录001.lean#L1656) · [第 14 条 · 条件义务](条文补录401.lean#L301) · [第 15 条 · 义务](行为规范001.lean#L417) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 18 条 · 禁止](行为规范001.lean#L421) · [第 19 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 21 条 · 并列公开核对](条文补录2301.lean#L82) · [第 22 条 · 列举情形择一核对](条文补录4201.lean#L109) · [第 23 条 · 责令停止事项核对](条文补录8901.lean#L11) · [第 24 条 · 罚款区间](条文补录001.lean#L1675) · [第 26 条 · 办理管理主体](条文补录2201.lean#L194) · [第 27 条 · 施行日](条文补录14201.lean#L227) |
 | [海口市城市黄线管理办法](原文/海口市城市黄线管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282c660a6f80) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L341) · [第 4 条 · 职责分工事项](条文补录801.lean#L206) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 6 条 · 期限余量](数值规则.lean#L216) · [第 7 条 · 并列行为核对](条文补录2301.lean#L96) · [第 8 条 · 分项义务](条文补录301.lean#L357) · [第 10 条 · 规划方案核对](条文补录1401.lean#L104) · [第 11 条 · 禁止](行为规范001.lean#L428) · [第 12 条 · 义务](行为规范001.lean#L432) · [第 13 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 15 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 16 条 · 列举情形择一核对](条文补录4201.lean#L123) · [第 17 条 · 限期指令核对](条文补录2601.lean#L40) · [第 18 条 · 责令事项及前提核对](条文补录13701.lean#L119) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 20 条 · 处理依据转引核对](条文补录13701.lean#L137) · [第 21 条 · 办理管理主体](条文补录2201.lean#L207) · [第 22 条 · 施行日](条文补录001.lean#L1688) |
 | [海口市城镇园林绿化条例](原文/海口市城镇园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dbd74d8076093) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 并列原则核对](条文补录1401.lean#L117) · [第 8 条 · 义务](行为规范001.lean#L439) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 10 条 · 义务](行为规范001.lean#L443) · [第 11 条 · 义务](行为规范001.lean#L447) · [第 12 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 13 条 · 比例下限](条文补录101.lean#L263) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 15 条 · 义务](行为规范001.lean#L451) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 19 条 · 并列两项任务](条文补录1101.lean#L195) · [第 20 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [第 21 条 · 两项禁止](条文补录601.lean#L248) · [第 22 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L140) · [第 23 条 · 阶段义务](条文补录501.lean#L132) · [第 24 条 · 按项核对办理规定](条文补录9301.lean#L165) · [第 25 条 · 数量下限](条文补录101.lean#L282) · [第 26 条 · 按项核对办理规定](条文补录9301.lean#L182) · [第 27 条 · 任一情形](条文补录001.lean#L1701) · [第 28 条 · 数量下限](条文补录101.lean#L294) · [第 29 条 · 义务与禁止](条文补录601.lean#L261) · [第 30 条 · 禁止行为](条文补录001.lean#L1721) · [第 31 条 · 工作日数余量](条文补录001.lean#L1745) · [第 32 条 · 按项核对办理规定](条文补录9301.lean#L199) · [第 33 条 · 义务](行为规范001.lean#L455) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 35 条 · 制定文件](条文补录1601.lean#L207) · [第 36 条 · 加强工作](条文补录1701.lean#L51) · [第 37 条 · 主体许可行为](条文补录901.lean#L142) · [第 39 条 · 罚款区间](条文补录001.lean#L1760) · [第 40 条 · 罚款区间](数值规则.lean#L231) · [第 41 条 · 罚款区间](条文补录001.lean#L1773) · [第 42 条 · 处罚条件及认定核对](条文补录13701.lean#L155) · [第 43 条 · 责令事项核对](条文补录2601.lean#L54) · [第 44 条 · 罚款区间](条文补录001.lean#L1786) · [第 45 条 · 罚款区间](条文补录001.lean#L1803) · [第 46 条 · 罚款区间](条文补录001.lean#L1816) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 48 条 · 责令改正事项核对](条文补录8901.lean#L26) · [第 49 条 · 列举情形择一核对](条文补录4201.lean#L137) · [第 50 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 51 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L282) · [第 54 条 · 施行日](条文补录14201.lean#L241) |
@@ -205,29 +947,28 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [海口市市政设施管理条例](原文/海口市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b5180b0fd53c1) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L72) · [第 3 条 · 直接负责事项](条文补录801.lean#L251) · [第 4 条 · 并列两项任务](条文补录1101.lean#L208) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 8 条 · 鼓励事项](条文补录1501.lean#L138) · [第 9 条 · 条件义务](条文补录401.lean#L314) · [第 10 条 · 决定审批主体](条文补录2201.lean#L220) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 12 条 · 义务](行为规范001.lean#L462) · [第 13 条 · 义务](行为规范001.lean#L466) · [第 15 条 · 分句条件义务](条文补录601.lean#L274) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 17 条 · 条件义务](条文补录401.lean#L327) · [第 18 条 · 标准规范核对](条文补录1401.lean#L130) · [第 19 条 · 并列行为核对](条文补录2301.lean#L110) · [第 20 条 · 条件禁止](条文补录401.lean#L340) · [第 21 条 · 条件义务](条文补录401.lean#L353) · [第 22 条 · 义务接收对象核对](条文补录2901.lean#L110) · [第 23 条 · 阶段义务](条文补录501.lean#L158) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L287) · [第 26 条 · 条件义务](条文补录401.lean#L366) · [第 27 条 · 条件义务](条文补录401.lean#L379) · [第 28 条 · 禁止行为](条文补录001.lean#L1829) · [第 30 条 · 日数余量](条文补录001.lean#L1849) · [第 31 条 · 日数余量](条文补录001.lean#L1867) · [第 32 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 33 条 · 适用语境与选择办理](条文补录13801.lean#L28) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 35 条 · 阶段义务](条文补录501.lean#L171) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 37 条 · 会同办理](条文补录1201.lean#L182) · [第 38 条 · 条件义务](条文补录401.lean#L392) · [第 39 条 · 标准规范核对](条文补录1401.lean#L143) · [第 41 条 · 义务](行为规范001.lean#L470) · [第 42 条 · 禁止行为](条文补录001.lean#L1887) · [第 43 条 · 期限余量](数值规则.lean#L244) · [第 44 条 · 分句条件义务](条文补录601.lean#L313) · [第 45 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 47 条 · 直接负责事项](条文补录801.lean#L266) · [第 48 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 49 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 50 条 · 禁止行为](条文补录001.lean#L1906) · [第 51 条 · 必经手续要求](条文补录3501.lean#L27) · [第 52 条 · 及时办理](条文补录1201.lean#L195) · [第 53 条 · 罚款区间](条文补录001.lean#L1927) · [第 54 条 · 罚款区间](条文补录001.lean#L1940) · [第 55 条 · 罚款上限](条文补录101.lean#L309) · [第 56 条 · 罚款区间](条文补录001.lean#L1953) · [第 57 条 · 罚款区间](条文补录001.lean#L1972) · [第 58 条 · 完整前件与适用依据分支](条文补录13201.lean#L45) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 60 条 · 施行日](条文补录001.lean#L1990) |
 | [海口市志愿服务条例](原文/海口市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b9d32f674292e) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 5 条 · 直接负责事项](条文补录801.lean#L281) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 7 条 · 义务](行为规范001.lean#L477) · [第 8 条 · 鼓励事项](条文补录1501.lean#L152) · [第 9 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 10 条 · 可选行为记录](条文补录9901.lean#L31) · [第 11 条 · 条件义务](条文补录401.lean#L405) · [第 12 条 · 逐项权利核对](条文补录4301.lean#L44) · [第 13 条 · 分项义务](条文补录301.lean#L399) · [第 14 条 · 定义的属类与限定语核对](条文补录7301.lean#L101) · [第 15 条 · 义务](行为规范001.lean#L481) · [第 17 条 · 分项义务](条文补录301.lean#L419) · [第 18 条 · 义务限定核对·行为方式](条文补录10001.lean#L54) · [第 19 条 · 义务](行为规范001.lean#L485) · [第 20 条 · 条件下的两项禁止](条文补录601.lean#L339) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L103) · [第 22 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 24 条 · 并列义务](条文补录401.lean#L418) · [第 25 条 · 择一事由和适用性核对](条文补录7901.lean#L28) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 28 条 · 可选办理方式](条文补录3101.lean#L138) · [第 29 条 · 鼓励事项](条文补录1501.lean#L166) · [第 30 条 · 加强工作](条文补录1701.lean#L64) · [第 31 条 · 可选办理方式](条文补录3101.lean#L152) · [第 32 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 33 条 · 义务](行为规范001.lean#L489) · [第 34 条 · 制定编制主体](条文补录2201.lean#L233) · [第 35 条 · 主体许可行为](条文补录901.lean#L168) · [第 36 条 · 鼓励事项](条文补录1501.lean#L180) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 39 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L151) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L298) · [第 44 条 · 施行日](条文补录001.lean#L2003) |
 | [海口市房地产中介服务管理办法](原文/海口市房地产中介服务管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b1e3847018b26a28b4e15b7) | 37 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 3 条 · 并列原则核对](条文补录1401.lean#L156) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 7 条 · 清单义务适用](条文补录2001.lean#L153) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L352) · [第 9 条 · 日数余量](条文补录001.lean#L2016) · [第 10 条 · 期限余量](数值规则.lean#L265) · [第 11 条 · 工作日数余量](条文补录001.lean#L2034) · [第 12 条 · 公示公开要求](条文补录2401.lean#L89) · [第 13 条 · 任一情形](条文补录001.lean#L2048) · [第 14 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 15 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 16 条 · 禁止行为与对象同案核对](条文补录7601.lean#L172) · [第 17 条 · 禁止行为](条文补录001.lean#L2067) · [第 18 条 · 按项核对办理要求](条文补录9301.lean#L216) · [第 19 条 · 同句分段核对禁止与禁止](条文补录13001.lean#L30) · [第 20 条 · 办理程度核对](条文补录2501.lean#L169) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L259) · [第 22 条 · 禁止行为](条文补录001.lean#L2082) · [第 23 条 · 义务](行为规范001.lean#L496) · [第 24 条 · 义务](行为规范001.lean#L500) · [第 25 条 · 义务](行为规范001.lean#L504) · [第 26 条 · 义务](行为规范001.lean#L508) · [第 27 条 · 义务](行为规范001.lean#L512) · [第 28 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 29 条 · 罚款区间](条文补录001.lean#L2105) · [第 30 条 · 罚款区间](条文补录001.lean#L2120) · [第 31 条 · 罚款区间](条文补录001.lean#L2133) · [第 32 条 · 罚款区间](条文补录001.lean#L2146) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L173) · [第 34 条 · 条件许可行为](条文补录901.lean#L181) · [第 35 条 · 列举行为处分核对](条文补录3401.lean#L54) · [第 36 条 · 办理管理主体](条文补录2201.lean#L246) · [第 37 条 · 施行日](条文补录14201.lean#L269) |
-| [海口市房屋安全管理条例](原文/海口市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280da8374e18) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 4 条 · 职责分工事项](条文补录801.lean#L311) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 6 条 · 义务](行为规范001.lean#L519) · [第 7 条 · 职责分工事项](条文补录801.lean#L326) · [第 8 条 · 分句条件义务](条文补录601.lean#L365) · [第 10 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 13 条 · 条件义务](条文补录401.lean#L431) · [第 14 条 · 分项禁止](条文补录301.lean#L441) · [第 15 条 · 及时办理](条文补录1201.lean#L208) · [第 17 条 · 条件义务](条文补录401.lean#L444) · [第 18 条 · 条件义务](条文补录401.lean#L457) · [第 19 条 · 清单义务适用](条文补录2001.lean#L167) · [第 20 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 21 条 · 义务](行为规范001.lean#L523) · [第 22 条 · 条件下的义务与禁止](条文补录601.lean#L378) · [第 23 条 · 阶段义务](条文补录501.lean#L184) · [第 24 条 · 两项禁止](条文补录601.lean#L391) · [第 26 条 · 义务](行为规范001.lean#L527) · [第 27 条 · 期限余量](数值规则.lean#L278) · [第 29 条 · 条件义务](条文补录401.lean#L470) · [第 30 条 · 日数余量](条文补录001.lean#L2159) · [第 31 条 · 及时办理](条文补录1201.lean#L221) · [第 33 条 · 阶段禁止](条文补录501.lean#L197) · [第 34 条 · 阶段义务](条文补录501.lean#L210) · [第 35 条 · 条件许可行为](条文补录901.lean#L194) · [第 37 条 · 鼓励事项](条文补录1501.lean#L194) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 39 条 · 数量下限](条文补录101.lean#L321) · [第 40 条 · 分句条件义务](条文补录601.lean#L404) · [第 42 条 · 阶段义务](条文补录501.lean#L223) · [第 43 条 · 义务](行为规范001.lean#L531) · [第 44 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 46 条 · 义务](行为规范001.lean#L535) · [第 47 条 · 分句条件义务](条文补录601.lean#L417) · [第 49 条 · 及时办理](条文补录1201.lean#L234) · [第 50 条 · 加强工作](条文补录1701.lean#L77) · [第 51 条 · 义务](行为规范001.lean#L539) · [第 52 条 · 阶段义务](条文补录501.lean#L236) · [第 53 条 · 立即办理](条文补录1201.lean#L247) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 56 条 · 罚款区间](条文补录001.lean#L2173) · [第 57 条 · 罚款区间](条文补录001.lean#L2186) · [第 58 条 · 罚款区间](条文补录001.lean#L2199) · [第 59 条 · 罚款区间](条文补录001.lean#L2212) · [第 60 条 · 罚款区间](条文补录001.lean#L2226) · [第 61 条 · 罚款区间](条文补录001.lean#L2242) · [第 62 条 · 罚款区间](条文补录001.lean#L2255) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 66 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 67 条 · 明示承办与办理环节](条文补录6501.lean#L314) |
+| [海口市房屋安全管理条例](原文/海口市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280da8374e18) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 4 条 · 职责分工事项](条文补录801.lean#L311) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 6 条 · 义务](行为规范001.lean#L519) · [第 7 条 · 职责分工事项](条文补录801.lean#L326) · [第 8 条 · 分句条件义务](条文补录601.lean#L365) · [第 10 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 11 条 · 办理事项与权限核对](条文补录14812.lean#L12) · [第 12 条 · 依法办理主体核对](条文补录14809.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L431) · [第 14 条 · 分项禁止](条文补录301.lean#L441) · [第 15 条 · 及时办理](条文补录1201.lean#L208) · [第 17 条 · 条件义务](条文补录401.lean#L444) · [第 18 条 · 条件义务](条文补录401.lean#L457) · [第 19 条 · 清单义务适用](条文补录2001.lean#L167) · [第 20 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 21 条 · 义务](行为规范001.lean#L523) · [第 22 条 · 条件下的义务与禁止](条文补录601.lean#L378) · [第 23 条 · 阶段义务](条文补录501.lean#L184) · [第 24 条 · 两项禁止](条文补录601.lean#L391) · [第 26 条 · 义务](行为规范001.lean#L527) · [第 27 条 · 期限余量](数值规则.lean#L278) · [第 28 条 · 完整前件与可选分支](条文补录14804.lean#L28) · [第 29 条 · 条件义务](条文补录401.lean#L470) · [第 30 条 · 日数余量](条文补录001.lean#L2159) · [第 31 条 · 及时办理](条文补录1201.lean#L221) · [第 33 条 · 阶段禁止](条文补录501.lean#L197) · [第 34 条 · 阶段义务](条文补录501.lean#L210) · [第 35 条 · 条件许可行为](条文补录901.lean#L194) · [第 36 条 · 机构身份与应办事项记录](条文补录14814.lean#L100) · [第 37 条 · 鼓励事项](条文补录1501.lean#L194) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 39 条 · 数量下限](条文补录101.lean#L321) · [第 40 条 · 分句条件义务](条文补录601.lean#L404) · [第 42 条 · 阶段义务](条文补录501.lean#L223) · [第 43 条 · 义务](行为规范001.lean#L531) · [第 44 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 45 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 46 条 · 义务](行为规范001.lean#L535) · [第 47 条 · 分句条件义务](条文补录601.lean#L417) · [第 49 条 · 及时办理](条文补录1201.lean#L234) · [第 50 条 · 加强工作](条文补录1701.lean#L77) · [第 51 条 · 义务](行为规范001.lean#L539) · [第 52 条 · 阶段义务](条文补录501.lean#L236) · [第 53 条 · 立即办理](条文补录1201.lean#L247) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 56 条 · 罚款区间](条文补录001.lean#L2173) · [第 57 条 · 罚款区间](条文补录001.lean#L2186) · [第 58 条 · 罚款区间](条文补录001.lean#L2199) · [第 59 条 · 罚款区间](条文补录001.lean#L2212) · [第 60 条 · 罚款区间](条文补录001.lean#L2226) · [第 61 条 · 罚款区间](条文补录001.lean#L2242) · [第 62 条 · 罚款区间](条文补录001.lean#L2255) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 66 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 67 条 · 明示承办与办理环节](条文补录6501.lean#L314) · [第 68 条 · 施行日](条文补录14401.lean#L14) |
 | [海口市房屋租赁管理条例](原文/海口市房屋租赁管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec018489fe6ebb76eb) | 37 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L116) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 并列两项任务](条文补录1101.lean#L221) · [第 6 条 · 职责分工事项](条文补录801.lean#L341) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 8 条 · 义务](行为规范001.lean#L546) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 10 条 · 任一情形](条文补录001.lean#L2271) · [第 11 条 · 条件义务](条文补录401.lean#L483) · [第 12 条 · 分项义务](条文补录301.lean#L463) · [第 13 条 · 分项义务](条文补录301.lean#L485) · [第 14 条 · 规定要求核对](条文补录1401.lean#L169) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 17 条 · 期限余量](数值规则.lean#L292) · [第 18 条 · 报告报送要求](条文补录2401.lean#L102) · [第 19 条 · 工作日数余量](条文补录001.lean#L2288) · [第 21 条 · 条件许可行为](条文补录901.lean#L207) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 23 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 24 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 27 条 · 并列义务](条文补录401.lean#L496) · [第 28 条 · 阶段义务](条文补录501.lean#L249) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 30 条 · 罚款区间](条文补录001.lean#L2305) · [第 31 条 · 罚款上限](条文补录101.lean#L334) · [第 32 条 · 罚款区间](条文补录001.lean#L2318) · [第 33 条 · 罚款区间](条文补录001.lean#L2331) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 35 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L330) · [第 37 条 · 施行日](条文补录14201.lean#L283) |
 | [海口市扬尘污染防治办法](原文/海口市扬尘污染防治办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9834101803a66ab424a23) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 5 条 · 及时办理](条文补录1201.lean#L260) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 7 条 · 并列行为核对](条文补录2301.lean#L124) · [第 8 条 · 义务](行为规范001.lean#L553) · [第 9 条 · 鼓励事项](条文补录1501.lean#L208) · [第 10 条 · 明确事项核对](条文补录3001.lean#L51) · [第 11 条 · 并列三项任务](条文补录1101.lean#L234) · [第 12 条 · 阶段义务](条文补录501.lean#L262) · [第 13 条 · 条件义务](条文补录401.lean#L509) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 18 条 · 条件义务](条文补录401.lean#L522) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 20 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 21 条 · 分句条件义务](条文补录601.lean#L430) · [第 22 条 · 义务](行为规范001.lean#L557) · [第 23 条 · 义务](行为规范001.lean#L561) · [第 24 条 · 制定文件](条文补录1601.lean#L298) · [第 25 条 · 按项核对办理规定](条文补录9301.lean#L233) · [第 26 条 · 办理依据核对](条文补录3801.lean#L40) · [第 27 条 · 并列行为核对](条文补录2301.lean#L138) · [第 28 条 · 主体许可行为](条文补录901.lean#L220) · [第 29 条 · 义务](行为规范001.lean#L565) · [第 30 条 · 罚款区间](条文补录001.lean#L2344) · [第 31 条 · 罚款区间](数值规则.lean#L308) · [第 32 条 · 罚款区间](条文补录001.lean#L2360) · [第 33 条 · 罚款区间](条文补录001.lean#L2376) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 37 条 · 参照执行与事项核对](条文补录8501.lean#L109) · [第 38 条 · 办理管理主体](条文补录2201.lean#L259) · [第 39 条 · 施行日](条文补录14201.lean#L297) |
 | [海口市智慧城市促进条例](原文/海口市智慧城市促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9846017e96635f344ad2) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L87) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 并列四项任务](条文补录1101.lean#L247) · [第 5 条 · 直接负责事项](条文补录801.lean#L356) · [第 6 条 · 推进职责核对](条文补录2801.lean#L91) · [第 7 条 · 并列三项任务](条文补录1101.lean#L260) · [第 8 条 · 义务](行为规范001.lean#L572) · [第 9 条 · 义务](行为规范001.lean#L576) · [第 10 条 · 直接负责事项](条文补录801.lean#L371) · [第 12 条 · 义务](行为规范001.lean#L580) · [第 13 条 · 义务](行为规范001.lean#L584) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 15 条 · 义务](行为规范001.lean#L588) · [第 16 条 · 并列两项任务](条文补录1101.lean#L273) · [第 17 条 · 义务](行为规范001.lean#L592) · [第 18 条 · 义务](行为规范001.lean#L596) · [第 19 条 · 义务](行为规范001.lean#L600) · [第 20 条 · 层级履行核对](条文补录4701.lean#L13) · [第 21 条 · 并列四项任务](条文补录1101.lean#L286) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 23 条 · 并列三项任务](条文补录1101.lean#L299) · [第 24 条 · 并列四项任务](条文补录1101.lean#L312) · [第 26 条 · 义务](行为规范001.lean#L604) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 28 条 · 并列五项任务](条文补录1101.lean#L325) · [第 30 条 · 并列三项任务](条文补录1101.lean#L338) · [第 31 条 · 推动职责核对](条文补录2801.lean#L104) · [第 33 条 · 并列四项任务](条文补录1101.lean#L351) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 35 条 · 并列两项任务](条文补录1101.lean#L364) · [第 36 条 · 推进职责核对](条文补录2801.lean#L117) · [第 37 条 · 并列三项任务](条文补录1101.lean#L377) · [第 38 条 · 并列三项任务](条文补录1101.lean#L390) · [第 39 条 · 义务](行为规范001.lean#L608) · [第 40 条 · 并列三项任务](条文补录1101.lean#L403) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 42 条 · 施行日](条文补录001.lean#L2389) |
 | [海口市民办教育促进和管理办法](原文/海口市民办教育促进和管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f706860e5) | 38 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 3 条 · 义务](行为规范001.lean#L615) · [第 4 条 · 义务](行为规范001.lean#L619) · [第 6 条 · 义务](行为规范001.lean#L623) · [第 7 条 · 组织职责核对](条文补录2801.lean#L130) · [第 8 条 · 数量下限](条文补录101.lean#L345) · [第 9 条 · 期限余量](数值规则.lean#L321) · [第 10 条 · 可选行为记录](条文补录9901.lean#L50) · [第 11 条 · 义务](行为规范001.lean#L627) · [第 12 条 · 义务](行为规范001.lean#L631) · [第 13 条 · 并列两项任务](条文补录1101.lean#L416) · [第 14 条 · 条件许可行为](条文补录901.lean#L233) · [第 15 条 · 分句条件义务](条文补录601.lean#L443) · [第 16 条 · 登记备案要求](条文补录2401.lean#L115) · [第 17 条 · 规定要求核对](条文补录1401.lean#L182) · [第 18 条 · 分句条件义务](条文补录601.lean#L456) · [第 19 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 21 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 23 条 · 义务](行为规范001.lean#L635) · [第 24 条 · 可选决策程序](条文补录3101.lean#L166) · [第 25 条 · 加强工作](条文补录1701.lean#L90) · [第 26 条 · 纳入或列入事项](条文补录1601.lean#L311) · [第 27 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 29 条 · 义务](行为规范001.lean#L639) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 31 条 · 可选办理方式](条文补录3101.lean#L180) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 33 条 · 责令改正主体](条文补录2201.lean#L272) · [第 34 条 · 条件义务](条文补录401.lean#L535) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 36 条 · 处理依据转引核对](条文补录13701.lean#L191) · [第 37 条 · 办理管理主体](条文补录2201.lean#L285) · [第 38 条 · 施行日](条文补录14201.lean#L311) |
 | [海口市江东新区生态环境保护条例](原文/海口市江东新区生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b63b895017b8081c6676a65) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 4 条 · 义务](行为规范001.lean#L646) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 6 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 8 条 · 义务](行为规范001.lean#L650) · [第 9 条 · 义务](行为规范001.lean#L654) · [第 10 条 · 义务](行为规范001.lean#L658) · [第 11 条 · 义务](行为规范001.lean#L662) · [第 12 条 · 义务](行为规范001.lean#L666) · [第 13 条 · 行动优先性核对](条文补录2501.lean#L182) · [第 14 条 · 义务](行为规范001.lean#L670) · [第 15 条 · 义务](行为规范001.lean#L674) · [第 16 条 · 义务](行为规范001.lean#L678) · [第 17 条 · 义务](行为规范001.lean#L682) · [第 18 条 · 义务](行为规范001.lean#L686) · [第 19 条 · 禁止行为](条文补录001.lean#L2402) · [第 20 条 · 义务](行为规范001.lean#L690) · [第 21 条 · 公示公开要求](条文补录2401.lean#L128) · [第 22 条 · 义务](行为规范001.lean#L694) · [第 23 条 · 处理依据转引核对](条文补录13701.lean#L209) · [第 24 条 · 罚款区间](数值规则.lean#L335) · [第 25 条 · 罚款区间](条文补录001.lean#L2422) · [第 26 条 · 处理依据转引核对](条文补录13701.lean#L227) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 29 条 · 施行日](条文补录001.lean#L2435) |
 | [海口市法律援助若干规定](原文/海口市法律援助若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ee4e22b49310e) | 14 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 阶段义务](条文补录501.lean#L275) · [第 4 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 5 条 · 条件许可行为](条文补录901.lean#L246) · [第 6 条 · 登记备案要求](条文补录2401.lean#L141) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 8 条 · 期限余量](数值规则.lean#L348) · [第 9 条 · 分句条件义务](条文补录601.lean#L469) · [第 10 条 · 依法履行事项核对](条文补录5501.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L701) · [第 13 条 · 责令改正事项核对](条文补录8901.lean#L41) · [第 14 条 · 施行日](条文补录14201.lean#L325) |
-| [海口市消防条例](原文/海口市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b3e18d271ebb) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域和事项](条文补录301.lean#L508) · [第 3 条 · 职责分工事项](条文补录801.lean#L386) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L337) · [第 6 条 · 并列三项任务](条文补录1101.lean#L429) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 8 条 · 阶段义务](条文补录501.lean#L288) · [第 9 条 · 鼓励事项](条文补录1501.lean#L222) · [第 11 条 · 并列义务](条文补录401.lean#L548) · [第 12 条 · 规定要求核对](条文补录1401.lean#L195) · [第 13 条 · 阶段义务](条文补录501.lean#L301) · [第 16 条 · 鼓励事项](条文补录1501.lean#L236) · [第 19 条 · 根据实际情况办理](条文补录1801.lean#L194) · [第 20 条 · 主体许可行为](条文补录901.lean#L259) · [第 22 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 23 条 · 规定要求核对](条文补录1401.lean#L208) · [第 24 条 · 规定要求核对](条文补录1401.lean#L221) · [第 28 条 · 条件义务](条文补录401.lean#L561) · [第 29 条 · 办理管理主体](条文补录2201.lean#L298) · [第 32 条 · 义务](行为规范001.lean#L708) · [第 33 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 34 条 · 条件许可行为](条文补录901.lean#L272) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 37 条 · 罚款区间](数值规则.lean#L361) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 39 条 · 施行日](条文补录001.lean#L2448) |
+| [海口市消防条例](原文/海口市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b3e18d271ebb) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域和事项](条文补录301.lean#L508) · [第 3 条 · 职责分工事项](条文补录801.lean#L386) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L337) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 6 条 · 并列三项任务](条文补录1101.lean#L429) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 8 条 · 阶段义务](条文补录501.lean#L288) · [第 9 条 · 鼓励事项](条文补录1501.lean#L222) · [第 11 条 · 并列义务](条文补录401.lean#L548) · [第 12 条 · 规定要求核对](条文补录1401.lean#L195) · [第 13 条 · 阶段义务](条文补录501.lean#L301) · [第 16 条 · 鼓励事项](条文补录1501.lean#L236) · [第 19 条 · 根据实际情况办理](条文补录1801.lean#L194) · [第 20 条 · 主体许可行为](条文补录901.lean#L259) · [第 22 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 23 条 · 规定要求核对](条文补录1401.lean#L208) · [第 24 条 · 规定要求核对](条文补录1401.lean#L221) · [第 28 条 · 条件义务](条文补录401.lean#L561) · [第 29 条 · 办理管理主体](条文补录2201.lean#L298) · [第 32 条 · 义务](行为规范001.lean#L708) · [第 33 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 34 条 · 条件许可行为](条文补录901.lean#L272) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 37 条 · 罚款区间](数值规则.lean#L361) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 39 条 · 施行日](条文补录001.lean#L2448) |
 | [海口市湾长制规定](原文/海口市湾长制规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dece86b434c0f) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 明确事项核对](条文补录3001.lean#L64) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L350) · [第 6 条 · 按项核对办理规定](条文补录9301.lean#L250) · [第 8 条 · 义务](行为规范001.lean#L715) · [第 9 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 10 条 · 公示公开要求](条文补录2401.lean#L154) · [第 11 条 · 周期办理](条文补录1201.lean#L273) · [第 12 条 · 组织职责核对](条文补录2801.lean#L143) · [第 13 条 · 并列方式核对](条文补录2301.lean#L152) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L482) · [第 15 条 · 条件义务](条文补录401.lean#L574) · [第 16 条 · 条件与行为同案核对](条文补录8201.lean#L41) · [第 17 条 · 并列依据核对](条文补录2301.lean#L166) · [第 18 条 · 义务](行为规范001.lean#L719) · [第 19 条 · 义务](行为规范001.lean#L723) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 22 条 · 义务](行为规范001.lean#L727) · [第 23 条 · 按项核对择一事由](条文补录9301.lean#L267) · [第 24 条 · 办理管理主体](条文补录2201.lean#L311) · [第 25 条 · 施行日](条文补录001.lean#L2461) |
-| [海口市湿地保护若干规定](原文/海口市湿地保护若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166af766e670880) | 30 | [第 2 条 · 地域和事项](条文补录301.lean#L524) · [第 3 条 · 数量上限](条文补录101.lean#L362) · [第 4 条 · 并列行动分别核对](条文补录6001.lean#L85) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 6 条 · 直接负责事项](条文补录801.lean#L401) · [第 7 条 · 义务](行为规范001.lean#L734) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 9 条 · 义务](行为规范001.lean#L738) · [第 10 条 · 义务与禁止](条文补录601.lean#L495) · [第 11 条 · 普遍禁止](条文补录701.lean#L92) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 14 条 · 批准或同意等前提](条文补录501.lean#L314) · [第 15 条 · 义务](行为规范001.lean#L742) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 17 条 · 义务](行为规范001.lean#L746) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 20 条 · 参照事件与行动次序核对](条文补录8201.lean#L56) · [第 22 条 · 义务](行为规范001.lean#L750) · [第 23 条 · 义务](行为规范001.lean#L754) · [第 24 条 · 义务](行为规范001.lean#L758) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 26 条 · 罚款区间](数值规则.lean#L376) · [第 27 条 · 罚款区间](条文补录001.lean#L2474) · [第 28 条 · 完整前件与适用依据分支](条文补录13201.lean#L62) · [第 29 条 · 办理管理主体](条文补录2201.lean#L324) · [第 30 条 · 施行日](条文补录001.lean#L2488) |
-| [海口市烟花爆竹管理若干规定](原文/海口市烟花爆竹管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017688821c1f14f3) | 24 | [第 2 条 · 地域和事项](条文补录301.lean#L540) · [第 3 条 · 直接负责事项](条文补录801.lean#L416) · [第 5 条 · 并列两项任务](条文补录1101.lean#L442) · [第 9 条 · 条件义务](条文补录401.lean#L587) · [第 13 条 · 条件义务](条文补录401.lean#L600) · [第 16 条 · 罚款区间](条文补录001.lean#L2501) · [第 17 条 · 罚款区间](数值规则.lean#L389) · [第 18 条 · 罚款区间](条文补录001.lean#L2514) · [第 19 条 · 罚款区间](条文补录001.lean#L2528) · [第 20 条 · 罚款区间](条文补录001.lean#L2541) · [第 21 条 · 处理依据转引核对](条文补录13701.lean#L245) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 23 条 · 办理管理主体](条文补录2201.lean#L337) |
+| [海口市烟花爆竹管理若干规定](原文/海口市烟花爆竹管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017688821c1f14f3) | 24 | [第 2 条 · 地域和事项](条文补录301.lean#L540) · [第 3 条 · 直接负责事项](条文补录801.lean#L416) · [第 5 条 · 并列两项任务](条文补录1101.lean#L442) · [第 9 条 · 条件义务](条文补录401.lean#L587) · [第 13 条 · 条件义务](条文补录401.lean#L600) · [第 16 条 · 罚款区间](条文补录001.lean#L2501) · [第 17 条 · 罚款区间](数值规则.lean#L389) · [第 18 条 · 罚款区间](条文补录001.lean#L2514) · [第 19 条 · 罚款区间](条文补录001.lean#L2528) · [第 20 条 · 罚款区间](条文补录001.lean#L2541) · [第 21 条 · 处理依据转引核对](条文补录13701.lean#L245) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 23 条 · 办理管理主体](条文补录2201.lean#L337) · [第 24 条 · 施行日](条文补录14401.lean#L28) |
 | [海口市燃气管理条例](原文/海口市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fcb562b84ae5) | 35 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L556) · [第 4 条 · 直接负责事项](条文补录801.lean#L431) · [第 5 条 · 会同办理](条文补录1201.lean#L286) · [第 6 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 8 条 · 分项义务](条文补录301.lean#L572) · [第 9 条 · 条件义务](条文补录401.lean#L613) · [第 10 条 · 日数余量](条文补录001.lean#L2554) · [第 11 条 · 分项禁止](条文补录301.lean#L593) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L195) · [第 13 条 · 义务](行为规范001.lean#L765) · [第 14 条 · 提前量](条文补录101.lean#L373) · [第 15 条 · 义务](行为规范001.lean#L769) · [第 16 条 · 并列行为核对](条文补录2301.lean#L180) · [第 18 条 · 期限余量](数值规则.lean#L402) · [第 19 条 · 禁止行为](条文补录001.lean#L2572) · [第 20 条 · 义务](行为规范001.lean#L773) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 23 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 24 条 · 义务](行为规范001.lean#L777) · [第 25 条 · 义务](行为规范001.lean#L781) · [第 26 条 · 禁止行为](条文补录001.lean#L2596) · [第 27 条 · 普遍禁止](条文补录701.lean#L105) · [第 28 条 · 条件义务](条文补录401.lean#L626) · [第 29 条 · 条件权利行使](条文补录901.lean#L285) · [第 30 条 · 处理依据转引核对](条文补录13701.lean#L263) · [第 31 条 · 罚款区间](条文补录002.lean#L14) · [第 32 条 · 列举行为行政处分核对](条文补录3401.lean#L68) · [第 33 条 · 条件许可行为](条文补录901.lean#L298) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L346) · [第 35 条 · 施行日](条文补录14201.lean#L339) |
 | [海口市爱国卫生管理办法](原文/海口市爱国卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fd35d13e3d) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 5 条 · 义务](行为规范001.lean#L788) · [第 6 条 · 明示途径核对](条文补录2701.lean#L116) · [第 7 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 8 条 · 鼓励事项](条文补录1501.lean#L250) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 10 条 · 决定审批主体](条文补录2201.lean#L350) · [第 11 条 · 分项义务](条文补录301.lean#L619) · [第 13 条 · 村居委员会职责](条文补录701.lean#L118) · [第 14 条 · 义务](行为规范001.lean#L792) · [第 15 条 · 组织开展活动](条文补录1701.lean#L103) · [第 16 条 · 并列三项任务](条文补录1101.lean#L455) · [第 17 条 · 义务](行为规范001.lean#L796) · [第 18 条 · 并列行动分别核对](条文补录6001.lean#L115) · [第 19 条 · 义务](行为规范001.lean#L800) · [第 20 条 · 结合特定情况办理](条文补录1801.lean#L207) · [第 21 条 · 组织开展职责核对](条文补录2801.lean#L156) · [第 22 条 · 列举禁令的行为命中](条文补录12801.lean#L46) · [第 23 条 · 制定编制主体](条文补录2201.lean#L363) · [第 24 条 · 组织开展活动](条文补录1701.lean#L116) · [第 25 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 26 条 · 层级履行核对](条文补录4701.lean#L43) · [第 27 条 · 并列五项任务](条文补录1101.lean#L468) · [第 28 条 · 数量下限](条文补录101.lean#L386) · [第 29 条 · 标准规范核对](条文补录1401.lean#L234) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 32 条 · 分句条件义务](条文补录601.lean#L508) · [第 33 条 · 办理管理主体](条文补录2201.lean#L376) · [第 34 条 · 必经手续要求](条文补录3501.lean#L41) · [第 35 条 · 禁止行为](条文补录002.lean#L27) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L389) · [第 38 条 · 及时办理](条文补录1201.lean#L299) · [第 39 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 41 条 · 阶段义务](条文补录501.lean#L327) · [第 42 条 · 依指定依据办理](条文补录1201.lean#L312) · [第 45 条 · 罚款区间](条文补录002.lean#L48) · [第 46 条 · 罚款区间](数值规则.lean#L415) · [第 47 条 · 罚款区间](条文补录002.lean#L62) · [第 48 条 · 罚款区间](条文补录002.lean#L77) · [第 49 条 · 罚款区间](条文补录002.lean#L93) · [第 51 条 · 罚款区间](条文补录002.lean#L106) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 54 条 · 办理管理主体](条文补录2201.lean#L389) · [第 55 条 · 施行日](条文补录14201.lean#L356) |
-| [海口市生活垃圾分类管理办法](原文/海口市生活垃圾分类管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501803a6cf17258e3) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L151) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L415) · [第 5 条 · 并列义务](条文补录401.lean#L639) · [第 6 条 · 职责分工事项](条文补录801.lean#L446) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 8 条 · 并列两项任务](条文补录1101.lean#L481) · [第 9 条 · 鼓励事项](条文补录1501.lean#L264) · [第 10 条 · 层级履行核对](条文补录4701.lean#L58) · [第 11 条 · 义务](行为规范001.lean#L807) · [第 12 条 · 义务](行为规范001.lean#L811) · [第 13 条 · 义务](行为规范001.lean#L815) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L247) · [第 17 条 · 并列两项任务](条文补录1101.lean#L494) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L284) · [第 19 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 20 条 · 义务](行为规范001.lean#L819) · [第 21 条 · 鼓励事项](条文补录1501.lean#L278) · [第 22 条 · 义务](行为规范001.lean#L823) · [第 23 条 · 分句条件义务](条文补录601.lean#L521) · [第 24 条 · 数量上限](条文补录101.lean#L398) · [第 26 条 · 清单义务适用](条文补录2001.lean#L181) · [第 27 条 · 建立与健全事项](条文补录1601.lean#L441) · [第 28 条 · 并列义务](条文补录401.lean#L652) · [第 29 条 · 义务](行为规范001.lean#L827) · [第 30 条 · 义务](行为规范001.lean#L831) · [第 31 条 · 并列行为核对](条文补录2301.lean#L194) · [第 32 条 · 主体许可行为](条文补录901.lean#L311) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 34 条 · 罚款区间](数值规则.lean#L428) · [第 35 条 · 责令事项核对](条文补录2601.lean#L68) · [第 36 条 · 罚款区间](条文补录002.lean#L122) · [第 37 条 · 罚款区间](条文补录002.lean#L135) · [第 39 条 · 参照执行与事项核对](条文补录8501.lean#L165) · [第 40 条 · 办理管理主体](条文补录2201.lean#L402) · [第 41 条 · 施行日](条文补录14201.lean#L370) |
-| [海口市电动自行车管理办法](原文/海口市电动自行车管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f9b112dbe) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 地域和事项](条文补录301.lean#L640) · [第 3 条 · 义务](行为规范001.lean#L838) · [第 4 条 · 直接负责事项](条文补录801.lean#L461) · [第 5 条 · 标准规范核对](条文补录1401.lean#L247) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 8 条 · 及时办理](条文补录1201.lean#L325) · [第 9 条 · 日数余量](条文补录002.lean#L148) · [第 10 条 · 条件义务](条文补录401.lean#L665) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 12 条 · 分项禁止](条文补录301.lean#L658) · [第 14 条 · 日数余量](条文补录002.lean#L162) · [第 15 条 · 许可条件与依据](条文补录2101.lean#L129) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L362) · [第 17 条 · 期限余量](数值规则.lean#L441) · [第 18 条 · 禁止](行为规范001.lean#L842) · [第 20 条 · 工作日数余量](条文补录002.lean#L182) · [第 21 条 · 工作日数余量](条文补录002.lean#L198) · [第 22 条 · 工作日数余量](条文补录002.lean#L214) · [第 23 条 · 任一情形](条文补录002.lean#L227) · [第 25 条 · 阶段义务](条文补录501.lean#L340) · [第 26 条 · 义务](行为规范001.lean#L846) · [第 27 条 · 义务](行为规范001.lean#L850) · [第 28 条 · 条件许可行为](条文补录901.lean#L324) · [第 29 条 · 义务](行为规范001.lean#L854) · [第 30 条 · 禁止](行为规范001.lean#L858) · [第 31 条 · 另有规定转致核对](条文补录3301.lean#L68) · [第 33 条 · 义务](行为规范001.lean#L862) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 35 条 · 并列行动分别核对](条文补录6001.lean#L130) · [第 36 条 · 主语或事项与履行记录](条文补录10701.lean#L246) · [第 37 条 · 年满周岁](条文补录101.lean#L416) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 39 条 · 同案履行及禁止核对](条文补录6001.lean#L145) · [第 40 条 · 条件许可行为](条文补录901.lean#L337) · [第 41 条 · 同版引条前件](条文补录10201.lean#L12) · [第 42 条 · 处罚条件及认定核对](条文补录13701.lean#L281) · [第 44 条 · 罚款区间](条文补录002.lean#L243) · [第 45 条 · 罚款区间](条文补录002.lean#L257) · [第 46 条 · 罚款区间](条文补录002.lean#L271) · [第 47 条 · 处罚条件及认定核对](条文补录13701.lean#L299) · [第 48 条 · 同版引款前件](条文补录10201.lean#L30) · [第 49 条 · 处罚条件及认定核对](条文补录13701.lean#L317) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L335) · [第 52 条 · 罚款区间](条文补录002.lean#L284) · [第 53 条 · 处罚条件及认定核对](条文补录13701.lean#L353) · [第 56 条 · 条件许可行为](条文补录901.lean#L350) · [第 58 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 59 条 · 办理管理主体](条文补录2201.lean#L415) · [第 60 条 · 施行日](条文补录14201.lean#L384) |
-| [海口市电梯安全管理若干规定](原文/海口市电梯安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016304dbea9d2693) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L179) · [第 3 条 · 加强工作](条文补录1701.lean#L129) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 5 条 · 义务](行为规范001.lean#L869) · [第 6 条 · 义务](行为规范001.lean#L873) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L877) · [第 10 条 · 日数余量](条文补录002.lean#L297) · [第 11 条 · 数量下限](条文补录101.lean#L437) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 13 条 · 义务](行为规范001.lean#L881) · [第 14 条 · 分项禁止](条文补录301.lean#L677) · [第 15 条 · 义务](行为规范001.lean#L885) · [第 16 条 · 分项义务](条文补录301.lean#L703) · [第 17 条 · 期限余量](数值规则.lean#L456) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 19 条 · 许可条件与依据](条文补录2101.lean#L142) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 21 条 · 义务](行为规范001.lean#L889) · [第 23 条 · 义务](行为规范001.lean#L893) · [第 24 条 · 义务](行为规范001.lean#L897) · [第 25 条 · 主体许可行为](条文补录901.lean#L363) · [第 26 条 · 罚款区间](条文补录002.lean#L311) · [第 27 条 · 罚款区间](条文补录002.lean#L326) · [第 28 条 · 罚款区间](条文补录002.lean#L342) · [第 29 条 · 罚款区间](条文补录002.lean#L355) · [第 30 条 · 罚款区间](条文补录002.lean#L368) · [第 31 条 · 罚款区间](条文补录002.lean#L383) · [第 32 条 · 罚款区间](条文补录002.lean#L396) · [第 33 条 · 罚款区间](条文补录002.lean#L409) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 36 条 · 办理管理主体](条文补录2201.lean#L428) · [第 37 条 · 施行日](条文补录002.lean#L424) |
+| [海口市生活垃圾分类管理办法](原文/海口市生活垃圾分类管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501803a6cf17258e3) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L151) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L415) · [第 5 条 · 并列义务](条文补录401.lean#L639) · [第 6 条 · 职责分工事项](条文补录801.lean#L446) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 8 条 · 并列两项任务](条文补录1101.lean#L481) · [第 9 条 · 鼓励事项](条文补录1501.lean#L264) · [第 10 条 · 层级履行核对](条文补录4701.lean#L58) · [第 11 条 · 义务](行为规范001.lean#L807) · [第 12 条 · 义务](行为规范001.lean#L811) · [第 13 条 · 义务](行为规范001.lean#L815) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L247) · [第 16 条 · 经准许或通过后的事项时序](条文补录14818.lean#L12) · [第 17 条 · 并列两项任务](条文补录1101.lean#L494) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L284) · [第 19 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 20 条 · 义务](行为规范001.lean#L819) · [第 21 条 · 鼓励事项](条文补录1501.lean#L278) · [第 22 条 · 义务](行为规范001.lean#L823) · [第 23 条 · 分句条件义务](条文补录601.lean#L521) · [第 24 条 · 数量上限](条文补录101.lean#L398) · [第 26 条 · 清单义务适用](条文补录2001.lean#L181) · [第 27 条 · 建立与健全事项](条文补录1601.lean#L441) · [第 28 条 · 并列义务](条文补录401.lean#L652) · [第 29 条 · 义务](行为规范001.lean#L827) · [第 30 条 · 义务](行为规范001.lean#L831) · [第 31 条 · 并列行为核对](条文补录2301.lean#L194) · [第 32 条 · 主体许可行为](条文补录901.lean#L311) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 34 条 · 罚款区间](数值规则.lean#L428) · [第 35 条 · 责令事项核对](条文补录2601.lean#L68) · [第 36 条 · 罚款区间](条文补录002.lean#L122) · [第 37 条 · 罚款区间](条文补录002.lean#L135) · [第 39 条 · 参照执行与事项核对](条文补录8501.lean#L165) · [第 40 条 · 办理管理主体](条文补录2201.lean#L402) · [第 41 条 · 施行日](条文补录14201.lean#L370) |
+| [海口市电动自行车管理办法](原文/海口市电动自行车管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f9b112dbe) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 地域和事项](条文补录301.lean#L640) · [第 3 条 · 义务](行为规范001.lean#L838) · [第 4 条 · 直接负责事项](条文补录801.lean#L461) · [第 5 条 · 标准规范核对](条文补录1401.lean#L247) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 8 条 · 及时办理](条文补录1201.lean#L325) · [第 9 条 · 日数余量](条文补录002.lean#L148) · [第 10 条 · 条件义务](条文补录401.lean#L665) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 12 条 · 分项禁止](条文补录301.lean#L658) · [第 14 条 · 日数余量](条文补录002.lean#L162) · [第 15 条 · 许可条件与依据](条文补录2101.lean#L129) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L362) · [第 17 条 · 期限余量](数值规则.lean#L441) · [第 18 条 · 禁止](行为规范001.lean#L842) · [第 20 条 · 工作日数余量](条文补录002.lean#L182) · [第 21 条 · 工作日数余量](条文补录002.lean#L198) · [第 22 条 · 工作日数余量](条文补录002.lean#L214) · [第 23 条 · 任一情形](条文补录002.lean#L227) · [第 24 条 · 完整前件与适用依据分支](条文补录14804.lean#L45) · [第 25 条 · 阶段义务](条文补录501.lean#L340) · [第 26 条 · 义务](行为规范001.lean#L846) · [第 27 条 · 义务](行为规范001.lean#L850) · [第 28 条 · 条件许可行为](条文补录901.lean#L324) · [第 29 条 · 义务](行为规范001.lean#L854) · [第 30 条 · 禁止](行为规范001.lean#L858) · [第 31 条 · 另有规定转致核对](条文补录3301.lean#L68) · [第 33 条 · 义务](行为规范001.lean#L862) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 35 条 · 并列行动分别核对](条文补录6001.lean#L130) · [第 36 条 · 主语或事项与履行记录](条文补录10701.lean#L246) · [第 37 条 · 年满周岁](条文补录101.lean#L416) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 39 条 · 同案履行及禁止核对](条文补录6001.lean#L145) · [第 40 条 · 条件许可行为](条文补录901.lean#L337) · [第 41 条 · 同版引条前件](条文补录10201.lean#L12) · [第 42 条 · 处罚条件及认定核对](条文补录13701.lean#L281) · [第 44 条 · 罚款区间](条文补录002.lean#L243) · [第 45 条 · 罚款区间](条文补录002.lean#L257) · [第 46 条 · 罚款区间](条文补录002.lean#L271) · [第 47 条 · 处罚条件及认定核对](条文补录13701.lean#L299) · [第 48 条 · 同版引款前件](条文补录10201.lean#L30) · [第 49 条 · 处罚条件及认定核对](条文补录13701.lean#L317) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L335) · [第 52 条 · 罚款区间](条文补录002.lean#L284) · [第 53 条 · 处罚条件及认定核对](条文补录13701.lean#L353) · [第 56 条 · 条件许可行为](条文补录901.lean#L350) · [第 58 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 59 条 · 办理管理主体](条文补录2201.lean#L415) · [第 60 条 · 施行日](条文补录14201.lean#L384) |
+| [海口市电梯安全管理若干规定](原文/海口市电梯安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016304dbea9d2693) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L179) · [第 3 条 · 加强工作](条文补录1701.lean#L129) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 5 条 · 义务](行为规范001.lean#L869) · [第 6 条 · 义务](行为规范001.lean#L873) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L877) · [第 9 条 · 直接禁止行为](条文补录14821.lean#L26) · [第 10 条 · 日数余量](条文补录002.lean#L297) · [第 11 条 · 数量下限](条文补录101.lean#L437) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 13 条 · 义务](行为规范001.lean#L881) · [第 14 条 · 分项禁止](条文补录301.lean#L677) · [第 15 条 · 义务](行为规范001.lean#L885) · [第 16 条 · 分项义务](条文补录301.lean#L703) · [第 17 条 · 期限余量](数值规则.lean#L456) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 19 条 · 许可条件与依据](条文补录2101.lean#L142) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 21 条 · 义务](行为规范001.lean#L889) · [第 23 条 · 义务](行为规范001.lean#L893) · [第 24 条 · 义务](行为规范001.lean#L897) · [第 25 条 · 主体许可行为](条文补录901.lean#L363) · [第 26 条 · 罚款区间](条文补录002.lean#L311) · [第 27 条 · 罚款区间](条文补录002.lean#L326) · [第 28 条 · 罚款区间](条文补录002.lean#L342) · [第 29 条 · 罚款区间](条文补录002.lean#L355) · [第 30 条 · 罚款区间](条文补录002.lean#L368) · [第 31 条 · 罚款区间](条文补录002.lean#L383) · [第 32 条 · 罚款区间](条文补录002.lean#L396) · [第 33 条 · 罚款区间](条文补录002.lean#L409) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 36 条 · 办理管理主体](条文补录2201.lean#L428) · [第 37 条 · 施行日](条文补录002.lean#L424) |
 | [海口市病媒生物预防控制管理办法](原文/海口市病媒生物预防控制管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01850fd61e4706a9) | 40 | [第 5 条 · 分项义务](条文补录301.lean#L726) · [第 6 条 · 直接负责事项](条文补录801.lean#L476) · [第 8 条 · 并列义务](条文补录401.lean#L678) · [第 10 条 · 主体权利行使](条文补录901.lean#L376) · [第 16 条 · 分项义务](条文补录301.lean#L748) · [第 24 条 · 条件许可行为](条文补录901.lean#L389) · [第 25 条 · 期限余量](数值规则.lean#L469) · [第 28 条 · 社会公开](条文补录1201.lean#L338) · [第 30 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 33 条 · 工作日数余量](条文补录002.lean#L437) · [第 35 条 · 罚款区间](条文补录002.lean#L450) · [第 36 条 · 罚款区间](条文补录002.lean#L467) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 39 条 · 办理管理主体](条文补录2201.lean#L441) |
 | [海口市社区居民委员会服务场所建设保障办法](原文/海口市社区居民委员会服务场所建设保障办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c62144ce2) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L476) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L193) · [第 3 条 · 并列原则核对](条文补录1401.lean#L260) · [第 4 条 · 加强工作](条文补录1701.lean#L142) · [第 5 条 · 义务](行为规范001.lean#L904) · [第 6 条 · 条件义务](条文补录401.lean#L691) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 8 条 · 分句条件义务](条文补录601.lean#L547) · [第 9 条 · 条件义务](条文补录401.lean#L704) · [第 10 条 · 任一情形](条文补录002.lean#L480) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 12 条 · 阶段义务](条文补录501.lean#L353) · [第 13 条 · 分句条件义务](条文补录601.lean#L560) · [第 14 条 · 条件禁止](条文补录401.lean#L717) · [第 15 条 · 义务](行为规范001.lean#L908) · [第 16 条 · 鼓励事项](条文补录1501.lean#L292) · [第 17 条 · 义务](行为规范001.lean#L912) · [第 18 条 · 未办手续禁止分支](条文补录3501.lean#L55) · [第 19 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 20 条 · 追责前提及认定核对](条文补录13701.lean#L371) · [第 21 条 · 参照执行与事项核对](条文补录8501.lean#L207) · [第 22 条 · 办理管理主体](条文补录2201.lean#L454) · [第 23 条 · 施行日](条文补录14201.lean#L398) |
-| [海口市科学技术普及条例](原文/海口市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281148a951ba) | 50 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L770) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L75) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 5 条 · 加强工作](条文补录1701.lean#L155) · [第 7 条 · 协助职责核对](条文补录2801.lean#L169) · [第 8 条 · 义务](行为规范001.lean#L919) · [第 9 条 · 义务](行为规范001.lean#L923) · [第 10 条 · 根据实际情况办理](条文补录1801.lean#L233) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 12 条 · 办理程度核对](条文补录2501.lean#L208) · [第 13 条 · 义务](行为规范001.lean#L927) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L264) · [第 16 条 · 鼓励事项](条文补录1501.lean#L306) · [第 17 条 · 明示途径核对](条文补录2701.lean#L155) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 19 条 · 组织职责核对](条文补录2801.lean#L182) · [第 20 条 · 义务](行为规范001.lean#L931) · [第 21 条 · 义务](行为规范001.lean#L935) · [第 22 条 · 并列行为核对](条文补录2301.lean#L208) · [第 23 条 · 村居委员会职责](条文补录701.lean#L131) · [第 24 条 · 在字限定与同案行为核对](条文补录8101.lean#L56) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 29 条 · 逐年办理](条文补录1201.lean#L351) · [第 30 条 · 并列两项任务](条文补录1101.lean#L507) · [第 31 条 · 清单权利适用](条文补录2001.lean#L195) · [第 32 条 · 禁止行为](条文补录002.lean#L495) · [第 33 条 · 鼓励事项](条文补录1501.lean#L320) · [第 34 条 · 条件许可行为](条文补录901.lean#L402) · [第 35 条 · 纳入或列入事项](条文补录1601.lean#L454) · [第 36 条 · 普遍禁止](条文补录701.lean#L144) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 38 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 44 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 50 条 · 施行日](条文补录14201.lean#L412) |
-| [海口市科技创新促进条例](原文/海口市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193ddccc1a40e4c) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L491) · [第 2 条 · 地域和事项](条文补录301.lean#L787) · [第 4 条 · 并列五项任务](条文补录1101.lean#L520) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 8 条 · 义务](行为规范001.lean#L942) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L467) · [第 10 条 · 支持事项](条文补录1501.lean#L334) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L348) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 16 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 18 条 · 期限余量](数值规则.lean#L482) · [第 19 条 · 比例下限](条文补录101.lean#L460) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L480) · [第 21 条 · 鼓励事项](条文补录1501.lean#L362) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L493) · [第 27 条 · 并列四项任务](条文补录1101.lean#L533) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 29 条 · 并列三项任务](条文补录1101.lean#L546) · [第 30 条 · 层级履行核对](条文补录4701.lean#L73) · [第 31 条 · 事项发生阶段核对](条文补录7001.lean#L86) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 33 条 · 施行日](条文补录002.lean#L513) |
+| [海口市科学技术普及条例](原文/海口市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281148a951ba) | 50 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L770) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L75) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 5 条 · 加强工作](条文补录1701.lean#L155) · [第 7 条 · 协助职责核对](条文补录2801.lean#L169) · [第 8 条 · 义务](行为规范001.lean#L919) · [第 9 条 · 义务](行为规范001.lean#L923) · [第 10 条 · 根据实际情况办理](条文补录1801.lean#L233) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 12 条 · 办理程度核对](条文补录2501.lean#L208) · [第 13 条 · 义务](行为规范001.lean#L927) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L264) · [第 16 条 · 鼓励事项](条文补录1501.lean#L306) · [第 17 条 · 明示途径核对](条文补录2701.lean#L155) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 19 条 · 组织职责核对](条文补录2801.lean#L182) · [第 20 条 · 义务](行为规范001.lean#L931) · [第 21 条 · 义务](行为规范001.lean#L935) · [第 22 条 · 并列行为核对](条文补录2301.lean#L208) · [第 23 条 · 村居委员会职责](条文补录701.lean#L131) · [第 24 条 · 在字限定与同案行为核对](条文补录8101.lean#L56) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 29 条 · 逐年办理](条文补录1201.lean#L351) · [第 30 条 · 并列两项任务](条文补录1101.lean#L507) · [第 31 条 · 清单权利适用](条文补录2001.lean#L195) · [第 32 条 · 禁止行为](条文补录002.lean#L495) · [第 33 条 · 鼓励事项](条文补录1501.lean#L320) · [第 34 条 · 条件许可行为](条文补录901.lean#L402) · [第 35 条 · 纳入或列入事项](条文补录1601.lean#L454) · [第 36 条 · 普遍禁止](条文补录701.lean#L144) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 38 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 42 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 44 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 50 条 · 施行日](条文补录14201.lean#L412) |
+| [海口市科技创新促进条例](原文/海口市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193ddccc1a40e4c) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L491) · [第 2 条 · 地域和事项](条文补录301.lean#L787) · [第 4 条 · 并列五项任务](条文补录1101.lean#L520) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 8 条 · 义务](行为规范001.lean#L942) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L467) · [第 10 条 · 支持事项](条文补录1501.lean#L334) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L348) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 16 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 18 条 · 期限余量](数值规则.lean#L482) · [第 19 条 · 比例下限](条文补录101.lean#L460) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L480) · [第 21 条 · 鼓励事项](条文补录1501.lean#L362) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L493) · [第 26 条 · 机构身份与应办事项记录](条文补录14814.lean#L118) · [第 27 条 · 并列四项任务](条文补录1101.lean#L533) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 29 条 · 并列三项任务](条文补录1101.lean#L546) · [第 30 条 · 层级履行核对](条文补录4701.lean#L73) · [第 31 条 · 事项发生阶段核对](条文补录7001.lean#L86) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 33 条 · 施行日](条文补录002.lean#L513) |
 | [海口市美舍河保护管理规定](原文/海口市美舍河保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b2a256e22) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [第 3 条 · 并列义务](条文补录401.lean#L730) · [第 4 条 · 组织职责核对](条文补录2801.lean#L195) · [第 5 条 · 义务](行为规范001.lean#L949) · [第 6 条 · 直接负责事项](条文补录801.lean#L491) · [第 7 条 · 义务](行为规范001.lean#L953) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 9 条 · 规定要求核对](条文补录1401.lean#L273) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 11 条 · 加强工作](条文补录1701.lean#L168) · [第 12 条 · 禁止行为与对象同案核对](条文补录7601.lean#L252) · [第 14 条 · 义务](行为规范001.lean#L957) · [第 15 条 · 义务](行为规范001.lean#L961) · [第 16 条 · 普遍义务](条文补录701.lean#L157) · [第 17 条 · 禁止行为](条文补录002.lean#L526) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L506) · [第 19 条 · 制定文件](条文补录1601.lean#L519) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 21 条 · 罚款区间](数值规则.lean#L497) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 24 条 · 办理管理主体](条文补录2201.lean#L467) · [第 25 条 · 施行日](条文补录002.lean#L551) |
 | [海口市防控和处置违法建筑若干规定](原文/海口市防控和处置违法建筑若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280df4624e63) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L521) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L117) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L84) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 5 条 · 直接负责事项](条文补录801.lean#L506) · [第 6 条 · 直接负责事项](条文补录801.lean#L521) · [第 7 条 · 并列两项任务](条文补录1101.lean#L559) · [第 8 条 · 适用语境与行使权利](条文补录13801.lean#L79) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L532) · [第 10 条 · 同案两步履行核对](条文补录6001.lean#L160) · [第 11 条 · 期限余量](数值规则.lean#L516) · [第 13 条 · 条件义务](条文补录401.lean#L743) · [第 14 条 · 条件许可行为](条文补录901.lean#L415) · [第 16 条 · 列举情形择一核对](条文补录4201.lean#L165) · [第 17 条 · 列举情形之一](条文补录301.lean#L803) · [第 18 条 · 阶段义务](条文补录501.lean#L366) · [第 19 条 · 提前量](条文补录101.lean#L477) · [第 20 条 · 罚款区间](条文补录002.lean#L564) · [第 22 条 · 制定编制主体](条文补录2201.lean#L480) · [第 23 条 · 数量下限](条文补录101.lean#L490) · [第 24 条 · 任一情形](条文补录002.lean#L577) · [第 25 条 · 阶段义务](条文补录501.lean#L379) · [第 26 条 · 罚款区间](条文补录002.lean#L593) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L394) · [第 29 条 · 办理管理主体](条文补录2201.lean#L493) · [第 30 条 · 施行日](条文补录14201.lean#L426) |
 | [海口市非物质文化遗产保护规定](原文/海口市非物质文化遗产保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2ac2cdce1d82) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 完整前件与适用依据分支](条文补录13201.lean#L79) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L545) · [第 5 条 · 直接负责事项](条文补录801.lean#L536) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 7 条 · 义务](行为规范001.lean#L968) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L558) · [第 9 条 · 主体许可行为](条文补录901.lean#L428) · [第 10 条 · 义务](行为规范001.lean#L972) · [第 11 条 · 义务](行为规范001.lean#L976) · [第 12 条 · 禁止](行为规范001.lean#L980) · [第 13 条 · 义务](行为规范001.lean#L984) · [第 14 条 · 会同办理](条文补录1201.lean#L364) · [第 15 条 · 义务](行为规范001.lean#L988) · [第 16 条 · 义务](行为规范001.lean#L992) · [第 17 条 · 支持事项](条文补录1501.lean#L376) · [第 18 条 · 义务](行为规范001.lean#L996) · [第 19 条 · 鼓励事项](条文补录1501.lean#L390) · [第 20 条 · 并列三项任务](条文补录1101.lean#L572) · [第 21 条 · 鼓励事项](条文补录1501.lean#L404) · [第 22 条 · 可选组织及规划](条文补录3101.lean#L194) · [第 23 条 · 明示途径核对](条文补录2701.lean#L168) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 25 条 · 建立或设立事项](条文补录1601.lean#L571) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 27 条 · 施行日](条文补录002.lean#L607) |
 | [海口市革命历史文化保护传承条例](原文/海口市革命历史文化保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019665add2053d7a) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L82) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 5 条 · 依规办理核对](条文补录3801.lean#L54) · [第 6 条 · 列明手段与对应事项核对](条文补录9001.lean#L71) · [第 7 条 · 义务](行为规范001.lean#L1003) · [第 8 条 · 期限余量](数值规则.lean#L533) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 11 条 · 义务](行为规范001.lean#L1007) · [第 12 条 · 条件义务](条文补录401.lean#L756) · [第 13 条 · 禁止行为](条文补录002.lean#L620) · [第 14 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 15 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 16 条 · 分项义务](条文补录301.lean#L822) · [第 17 条 · 条件义务](条文补录401.lean#L769) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 20 条 · 免费办理](条文补录1201.lean#L377) · [第 21 条 · 义务](行为规范001.lean#L1011) · [第 22 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 25 条 · 责任转致核对](条文补录3301.lean#L96) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 27 条 · 施行日](条文补录002.lean#L640) |
-| [海口市龙塘饮用水水源保护规定](原文/海口市龙塘饮用水水源保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801682cea087a0696) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L566) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L235) · [第 3 条 · 义务](行为规范001.lean#L1018) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L221) · [第 6 条 · 层级权限核对](条文补录4701.lean#L88) · [第 7 条 · 义务](行为规范001.lean#L1022) · [第 8 条 · 层级履行核对](条文补录4701.lean#L103) · [第 9 条 · 分项义务](条文补录301.lean#L842) · [第 10 条 · 分项禁止](条文补录301.lean#L859) · [第 11 条 · 分项禁止](条文补录301.lean#L882) · [第 12 条 · 分项禁止](条文补录301.lean#L907) · [第 13 条 · 义务](行为规范001.lean#L1026) · [第 14 条 · 层级履行核对](条文补录4701.lean#L118) · [第 15 条 · 义务](行为规范001.lean#L1030) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L390) · [第 18 条 · 义务](行为规范001.lean#L1034) · [第 19 条 · 义务](行为规范001.lean#L1038) · [第 20 条 · 加强工作](条文补录1701.lean#L181) · [第 21 条 · 加强工作](条文补录1701.lean#L194) · [第 22 条 · 并列两项任务](条文补录1101.lean#L585) · [第 23 条 · 办理程度核对](条文补录2501.lean#L234) · [第 24 条 · 义务](行为规范001.lean#L1042) · [第 25 条 · 完整前件与适用依据分支](条文补录13201.lean#L96) · [第 26 条 · 罚款区间](数值规则.lean#L546) · [第 27 条 · 罚款区间](条文补录002.lean#L653) · [第 28 条 · 罚款区间](条文补录002.lean#L667) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L389) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 31 条 · 列举行为处分核对](条文补录3401.lean#L82) · [第 32 条 · 办理管理主体](条文补录2201.lean#L506) · [第 33 条 · 施行日](条文补录14201.lean#L440) |
+| [海口市龙塘饮用水水源保护规定](原文/海口市龙塘饮用水水源保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801682cea087a0696) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L566) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L235) · [第 3 条 · 义务](行为规范001.lean#L1018) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L221) · [第 5 条 · 机构身份与职责记录](条文补录14814.lean#L136) · [第 6 条 · 层级权限核对](条文补录4701.lean#L88) · [第 7 条 · 义务](行为规范001.lean#L1022) · [第 8 条 · 层级履行核对](条文补录4701.lean#L103) · [第 9 条 · 分项义务](条文补录301.lean#L842) · [第 10 条 · 分项禁止](条文补录301.lean#L859) · [第 11 条 · 分项禁止](条文补录301.lean#L882) · [第 12 条 · 分项禁止](条文补录301.lean#L907) · [第 13 条 · 义务](行为规范001.lean#L1026) · [第 14 条 · 层级履行核对](条文补录4701.lean#L118) · [第 15 条 · 义务](行为规范001.lean#L1030) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L390) · [第 18 条 · 义务](行为规范001.lean#L1034) · [第 19 条 · 义务](行为规范001.lean#L1038) · [第 20 条 · 加强工作](条文补录1701.lean#L181) · [第 21 条 · 加强工作](条文补录1701.lean#L194) · [第 22 条 · 并列两项任务](条文补录1101.lean#L585) · [第 23 条 · 办理程度核对](条文补录2501.lean#L234) · [第 24 条 · 义务](行为规范001.lean#L1042) · [第 25 条 · 完整前件与适用依据分支](条文补录13201.lean#L96) · [第 26 条 · 罚款区间](数值规则.lean#L546) · [第 27 条 · 罚款区间](条文补录002.lean#L653) · [第 28 条 · 罚款区间](条文补录002.lean#L667) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L389) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 31 条 · 列举行为处分核对](条文补录3401.lean#L82) · [第 32 条 · 办理管理主体](条文补录2201.lean#L506) · [第 33 条 · 施行日](条文补录14201.lean#L440) |
 | [海口市社会医疗机构管理办法](原文/海口市社会医疗机构管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c59cb4cd9) | 待核 | — |

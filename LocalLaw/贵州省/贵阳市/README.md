@@ -2,7 +2,7 @@
 
 [返回贵州省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **71 件**。其中 70 件合计 **2,349 条**，1 件条数待核。已开始 70 件，含 1988 条规则和 61 条施行日。
+候选 **71 件**。其中 70 件合计 **2,349 条**，1 件条数待核。已开始 70 件，含 2039 条规则和 65 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,166 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [贵阳市人民防空工程建设管理办法](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d0f4d77970)
+
+索引公布日 2021-06-07，施行日 2021-06-07。
+
+> 第一条　为加强人民防空工程（以下简称人防工程）的建设、维护和管理，保证平时和战时的有效使用，充分发挥战备、社会、经济效益，根据国家有关法律、法规的规定，结合本市实际，制定本办法。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。加强工程建设维护和管理，保证有效使用并发挥所列效益 -/
+def civilDefencePurpose (constructionMaintenanceManagement effectiveUse benefits : Bool) : Bool :=
+  constructionMaintenanceManagement && effectiveUse && benefits
+theorem civilDefencePurposeComplete : civilDefencePurpose true true true = true := by decide
+example : civilDefencePurpose true true true = true := by decide
+example : civilDefencePurpose false true true = false := by decide
+```
+
+</details>
+
+> 第四条　本市人防工程的建设、维护、管理和使用，在县级以上人民政府领导下，由有管理权限的人民防空主管部门负责。
+
+[第 4 条 · 主管体制 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L22)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管体制。县级以上政府领导，由有管理权限的主管部门负责 -/
+def competentDepartment (countyLevelOrAboveLeadership civilDefenceDepartmentHasJurisdiction : Bool) : Bool :=
+  countyLevelOrAboveLeadership && civilDefenceDepartmentHasJurisdiction
+theorem competentDepartmentTrue (countyLevelOrAboveLeadership civilDefenceDepartmentHasJurisdiction : Bool) :
+    competentDepartment countyLevelOrAboveLeadership civilDefenceDepartmentHasJurisdiction = true ↔ countyLevelOrAboveLeadership = true ∧ civilDefenceDepartmentHasJurisdiction = true := by
+  simp [competentDepartment]
+example : competentDepartment true true = true := by decide
+example : competentDepartment true false = false := by decide
+```
+
+</details>
+
+> 第五条　公安、发展改革、住房城乡建设、自然资源和规划、城市管理、市场监管、税务、卫生健康、电力、邮政、电信、金融等主管部门，应当按照有关规定积极配合人民防空主管部门做好人防工程的建设、维护、管理和使用工作。
+
+[第 5 条 · 主管部门配合 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门配合。列举部门按有关规定配合主管部门工作 -/
+def departmentCooperation (listedDepartment accordingToRules : Bool) : Bool :=
+  listedDepartment && accordingToRules
+theorem departmentCooperationTrue (listedDepartment accordingToRules : Bool) :
+    departmentCooperation listedDepartment accordingToRules = true ↔ listedDepartment = true ∧ accordingToRules = true := by
+  simp [departmentCooperation]
+example : departmentCooperation true true = true := by decide
+example : departmentCooperation false true = false := by decide
+```
+
+</details>
+
+> 第六条　在人防工程建设、维护、管理和使用中做出显著成绩的单位和个人，县级以上人民政府及其人民防空主管部门应当给予表彰和奖励。
+
+[第 6 条 · 表彰奖励 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰奖励。县级以上政府及其主管部门应奖励取得显著成绩的单位个人 -/
+def civilDefenceAward (organizationOrIndividual significantAchievement : Bool) : Bool :=
+  organizationOrIndividual && significantAchievement
+theorem civilDefenceAwardTrue (organizationOrIndividual significantAchievement : Bool) :
+    civilDefenceAward organizationOrIndividual significantAchievement = true ↔ organizationOrIndividual = true ∧ significantAchievement = true := by
+  simp [civilDefenceAward]
+example : civilDefenceAward true true = true := by decide
+example : civilDefenceAward true false = false := by decide
+```
+
+</details>
+
+> 第三十三条　违反本办法的单位和个人，由人民防空主管部门向其送达"违章通知书"，限期改正，逾期不改者，依法给予行政处罚。
+
+[第 33 条 · 违章通知及处罚 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违章通知及处罚。由主管部门送达通知限期改正，逾期不改依法予以行政处罚 -/
+def lateCorrectionPenalty (noticeServed correctionOverdue : Bool) : Bool :=
+  noticeServed && correctionOverdue
+theorem lateCorrectionPenaltyTrue (noticeServed correctionOverdue : Bool) :
+    lateCorrectionPenalty noticeServed correctionOverdue = true ↔ noticeServed = true ∧ correctionOverdue = true := by
+  simp [lateCorrectionPenalty]
+example : lateCorrectionPenalty true true = true := by decide
+example : lateCorrectionPenalty true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　人防工程管理人员玩忽职守，滥用职权，徇私舞弊，泄露秘密，贪污受贿，挪用易地建设费和使用费，情节轻微的，由其所在单位或者有关机关批评教育、依法给予处分。
+
+[第 34 条 · 轻微情节处分 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 轻微情节处分。管理人员有列举行为，情节轻微时由所在单位或有关机关批评教育并依法处分 -/
+def minorMisconductDiscipline (managementStaff listedMisconduct minorCircumstances : Bool) : Bool :=
+  managementStaff && listedMisconduct && minorCircumstances
+theorem minorMisconductDisciplineTrue (managementStaff listedMisconduct minorCircumstances : Bool) :
+    minorMisconductDiscipline managementStaff listedMisconduct minorCircumstances = true ↔ managementStaff = true ∧ listedMisconduct = true ∧ minorCircumstances = true := by
+  simp [minorMisconductDiscipline, and_assoc]
+example : minorMisconductDiscipline true true true = true := by decide
+example : minorMisconductDiscipline true true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　本办法规定的易地建设费，由人民防空主管部门按照财政、物价部门核定的标准收取，专款专用。人民防空主管部门依照本办法规定实施的罚款上缴财政。
+
+[第 35 条 · 费用收取和用途 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 费用收取和用途。主管部门按核定标准收取易地建设费，专款专用 -/
+def dedicatedFees (competentDepartment approvedRates dedicatedUse : Bool) : Bool :=
+  competentDepartment && approvedRates && dedicatedUse
+theorem dedicatedFeesTrue (competentDepartment approvedRates dedicatedUse : Bool) :
+    dedicatedFees competentDepartment approvedRates dedicatedUse = true ↔ competentDepartment = true ∧ approvedRates = true ∧ dedicatedUse = true := by
+  simp [dedicatedFees, and_assoc]
+example : dedicatedFees true true true = true := by decide
+example : dedicatedFees true false true = false := by decide
+```
+
+</details>
+
+> 第三十七条　本办法自公布之日起施行。本市原发布的有关规定，凡与本办法不一致的，一律以本办法为准。
+
+[第 37 条 · 施行日期 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日期。条文以公布日为施行日，按档案公布日2021年6月7日 -/
+def civilDefenceStarts (day : Nat) : Bool := decide (20210607 ≤ day)
+theorem civilDefenceStartsBoundary (day : Nat) : civilDefenceStarts day = true ↔ 20210607 ≤ day := by
+  simp [civilDefenceStarts]
+example : civilDefenceStarts 20210607 = true := by decide
+example : civilDefenceStarts 20210606 = false := by decide
+```
+
+</details>
 
 ### [贵阳市停车场条例](https://flk.npc.gov.cn/detail?id=ff80818187c2962001880894b12d5774)
 
@@ -41,6 +201,691 @@ example : durationExempt true 900 := by unfold durationExempt; decide
 example : ¬ durationExempt true 901 := by unfold durationExempt; decide
 example : durationExempt false 1800 := by unfold durationExempt; decide
 example : ¬ durationExempt false 1801 := by unfold durationExempt; decide
+```
+
+</details>
+
+### [贵阳市健康医疗大数据应用发展条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d4510f76a0)
+
+索引公布日 2021-06-07，施行日 2021-06-07。
+
+> 第一条　为了满足人民群众健康医疗需求，加强和规范健康医疗大数据应用发展，整合、扩大健康医疗资源供给，提升健康医疗服务质量和效率，培育健康医疗大数据应用发展新业态，根据有关法律、法规规定，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。满足健康医疗需求，规范应用发展，整合和扩大供给，提高质量和效率，培育新业态 -/
+def healthDataPurpose (meetNeeds governApplications resourceSupply serviceQualityEfficiency newBusinessForms : Bool) : Bool :=
+  meetNeeds && governApplications && resourceSupply && serviceQualityEfficiency && newBusinessForms
+theorem healthDataPurposeComplete : healthDataPurpose true true true true true = true := by decide
+example : healthDataPurpose true true true true true = true := by decide
+example : healthDataPurpose false true true true true = false := by decide
+```
+
+</details>
+
+> 第二条　本市行政区域内信息系统接入市级全民健康信息平台（以下简称"市级平台"）的卫生健康机构、健康医疗服务企业等，从事健康医疗大数据应用发展活动，适用本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L22)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。本市内系统接入市级平台的相关机构企业开展应用发展活动适用 -/
+def healthDataApplies (inCity connected dataApplicationDevelopment : Bool) : Bool :=
+  inCity && connected && dataApplicationDevelopment
+theorem healthDataAppliesTrue (inCity connected dataApplicationDevelopment : Bool) :
+    healthDataApplies inCity connected dataApplicationDevelopment = true ↔ inCity = true ∧ connected = true ∧ dataApplicationDevelopment = true := by
+  simp [healthDataApplies, and_assoc]
+example : healthDataApplies true true true = true := by decide
+example : healthDataApplies true false true = false := by decide
+```
+
+</details>
+
+> 第九条　市级及市级以下公办卫生健康机构、国有健康医疗服务企业应当按照国家和地方相关目录、标准，采集公共卫生、计划生育、健康服务、医疗服务、医疗保障、药品供应、医疗器械、应急指挥、健康管理和综合管理等健康医疗数据，建设、改造、管理和维护自身信息系统，并与市级平台互联互通。
+> 鼓励前款以外的卫生健康机构和健康医疗服务企业等按照国家和地方标准采集健康医疗数据，建设、改造自身信息系统，接入市级平台。
+
+[第 9 条 · 平台互联义务的主体 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平台互联义务的主体。市级及以下公办卫生健康机构、国有健康医疗服务企业应与市级平台互联互通 -/
+def mandatorySystemLink (publicHealthInstitution stateOwnedHealthEnterprise atOrBelowCityLevel : Bool) : Bool :=
+  (publicHealthInstitution || stateOwnedHealthEnterprise) && atOrBelowCityLevel
+theorem mandatorySystemLinkTrue (publicHealthInstitution stateOwnedHealthEnterprise atOrBelowCityLevel : Bool) :
+    mandatorySystemLink publicHealthInstitution stateOwnedHealthEnterprise atOrBelowCityLevel = true ↔ (publicHealthInstitution = true ∨ stateOwnedHealthEnterprise = true) ∧ atOrBelowCityLevel = true := by
+  simp [mandatorySystemLink]
+example : mandatorySystemLink false true true = true := by decide
+example : mandatorySystemLink true false false = false := by decide
+```
+
+</details>
+
+> 第二十六条　卫生健康等有关主管部门、卫生健康机构和健康医疗服务企业应当根据《中华人民共和国网络安全法》《贵阳市大数据安全管理条例》等法律、法规的规定，建立、完善安全管理制度，落实安全责任、操作规程和技术规范，保障数据安全，保护个人隐私。
+
+[第 26 条 · 制度责任和保护要求 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制度责任和保护要求。建立完善管理制度并落实责任、规程和规范，保障数据安全和个人隐私 -/
+def governanceMeasures (managementSystem securityResponsibility operatingRules technicalStandards dataSecurity privacy : Bool) : Bool :=
+  managementSystem && securityResponsibility && operatingRules && technicalStandards && dataSecurity && privacy
+theorem governanceMeasuresTrue (managementSystem securityResponsibility operatingRules technicalStandards dataSecurity privacy : Bool) :
+    governanceMeasures managementSystem securityResponsibility operatingRules technicalStandards dataSecurity privacy = true ↔ managementSystem = true ∧ securityResponsibility = true ∧ operatingRules = true ∧ technicalStandards = true ∧ dataSecurity = true ∧ privacy = true := by
+  simp [governanceMeasures, and_assoc]
+example : governanceMeasures true true true true true true = true := by decide
+example : governanceMeasures true true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　公办卫生健康机构、国有健康医疗服务企业及其从业人员违反本条例规定，有下列情形之一的，由卫生健康主管部门责令限期整改；拒不改正的，由其主管部门或者有关机关对直接负责的主管人员和其他直接责任人员依法予以处理：
+> （一）未履行信息系统建设、改造、管理和维护义务，或者未将信息系统与市级平台互联互通的；
+> （二）未按照国家和地方相关标准采集数据的；
+> （三）未按照规定采集居民身份证号或者其他有效身份证明作为电子病历、电子处方等健康医疗数据标识的；
+> （四）未将业务活动产生的健康医疗数据汇聚、存储到市级平台的；
+> （五）未对健康医疗数据进行更新，实行动态管理的。
+> 其他卫生健康机构、健康医疗服务企业及其从业人员违反前款第三项、第四项、第五项规定的，由卫生健康主管部门责令限期改正。
+> 本条规定的行为，本市无管理权限的，报请有管理权限的省级有关部门依法处理。
+
+[第 27 条 · 限期整改或改正 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限期整改或改正。本市有管理权限时公办或国有主体适用五项违规，其他主体适用第三至第五项 -/
+def localRectification (cityHasAuthority publicOrStateOwned anyListedViolation violationInItemsThreeToFive : Bool) : Bool :=
+  cityHasAuthority && ((publicOrStateOwned && anyListedViolation) || violationInItemsThreeToFive)
+theorem localRectificationTrue (cityHasAuthority publicOrStateOwned anyListedViolation violationInItemsThreeToFive : Bool) :
+    localRectification cityHasAuthority publicOrStateOwned anyListedViolation violationInItemsThreeToFive = true ↔ cityHasAuthority = true ∧ ((publicOrStateOwned = true ∧ anyListedViolation = true) ∨ violationInItemsThreeToFive = true) := by
+  simp [localRectification]
+example : localRectification true false true true = true := by decide
+example : localRectification true false true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　有关部门及其工作人员违反本条例规定，有下列情形之一的，由其上级主管部门或者有关机关责令改正；拒不改正的，对直接负责的主管人员和其他直接责任人员依法予以处理：
+> （一）未公布投诉举报方式等信息，或者未登记、处理和回复投诉举报的；
+> （二）未履行市级平台管理、运行和维护义务的；
+> （三）未对健康医疗数据进行更新，实行动态管理的；
+> （四）未组织建立覆盖全人口的居民电子健康档案的；
+> （五）未按照规定组织实施精准健康扶贫的；
+> （六）未履行实时监测或者全过程监督职责的；
+> （七）其他未履行健康医疗大数据管理、服务职责的。
+
+[第 28 条 · 拒不改正后的责任处理 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拒不改正后的责任处理。部门及其工作人员有列举违规，经责令仍拒不改正，依法处理直接责任人员 -/
+def healthDataDiscipline (listedNonperformance refusedCorrection : Bool) : Bool :=
+  listedNonperformance && refusedCorrection
+theorem healthDataDisciplineTrue (listedNonperformance refusedCorrection : Bool) :
+    healthDataDiscipline listedNonperformance refusedCorrection = true ↔ listedNonperformance = true ∧ refusedCorrection = true := by
+  simp [healthDataDiscipline]
+example : healthDataDiscipline true true = true := by decide
+example : healthDataDiscipline true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　违反本条例规定，法律、法规有处罚规定的,从其规定。
+
+[第 29 条 · 处罚规则衔接 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L102)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚规则衔接。违反本条例且法律法规已有处罚规定时从其规定 -/
+def externalPenaltyApplies (violatedRegulation penaltyByLawOrRegulation : Bool) : Bool :=
+  violatedRegulation && penaltyByLawOrRegulation
+theorem externalPenaltyAppliesTrue (violatedRegulation penaltyByLawOrRegulation : Bool) :
+    externalPenaltyApplies violatedRegulation penaltyByLawOrRegulation = true ↔ violatedRegulation = true ∧ penaltyByLawOrRegulation = true := by
+  simp [externalPenaltyApplies]
+example : externalPenaltyApplies true true = true := by decide
+example : externalPenaltyApplies true false = false := by decide
+```
+
+</details>
+
+> 第三十条　本条例所称健康医疗数据，主要包括卫生健康等有关主管部门、卫生健康机构、健康医疗服务企业依法履行职责和提供服务过程中产生的医疗服务、公共卫生、健康管理等方面的数据。
+> 本条例所称卫生健康机构，是指依照《医疗机构管理条例》的规定取得《医疗机构执业许可证》的机构和从事疾病预防控制、采供血、卫生监督等活动的机构。
+
+[第 30 条 · 卫生健康机构定义 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L115)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 卫生健康机构定义。执业许可机构及从事疾控、采供血、卫生监督等活动的机构 -/
+def healthInstitution (licensedMedicalInstitution diseaseControl bloodCollectionSupply healthSupervision : Bool) : Bool :=
+  licensedMedicalInstitution || diseaseControl || bloodCollectionSupply || healthSupervision
+theorem healthInstitutionTrue (licensedMedicalInstitution diseaseControl bloodCollectionSupply healthSupervision : Bool) :
+    healthInstitution licensedMedicalInstitution diseaseControl bloodCollectionSupply healthSupervision = true ↔ licensedMedicalInstitution = true ∨ diseaseControl = true ∨ bloodCollectionSupply = true ∨ healthSupervision = true := by
+  simp [healthInstitution, or_assoc]
+example : healthInstitution false false false true = true := by decide
+example : healthInstitution false false false false = false := by decide
+```
+
+</details>
+
+> 第三十一条　本条例自2019年1月1日起施行。
+
+[第 31 条 · 施行日期 · 查看 Lean 形式化](贵阳市健康医疗大数据应用发展条例.lean#L129)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日期。条文载明自2019年1月1日起施行 -/
+def healthDataStarts (day : Nat) : Bool := decide (20190101 ≤ day)
+theorem healthDataStartsBoundary (day : Nat) : healthDataStarts day = true ↔ 20190101 ≤ day := by
+  simp [healthDataStarts]
+example : healthDataStarts 20190101 = true := by decide
+example : healthDataStarts 20181231 = false := by decide
+```
+
+</details>
+
+### [贵阳市医疗急救条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801784451609e6320)
+
+索引公布日 2020-12-10，施行日 2021-01-01。
+
+> 第一条　为了加强和规范医疗急救活动，提高医疗急救的能力和水平，保障公众的生命安全和身体健康，根据有关法律、法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。加强和规范医疗急救，提高能力水平，保障生命安全和身体健康 -/
+def emergencyPurpose (regulateCare improveCapacity protectLifeHealth : Bool) : Bool :=
+  regulateCare && improveCapacity && protectLifeHealth
+theorem emergencyPurposeComplete : emergencyPurpose true true true = true := by decide
+example : emergencyPurpose true true true = true := by decide
+example : emergencyPurpose false true true = false := by decide
+```
+
+</details>
+
+> 第二条　本条例适用于本市行政区域内医疗急救体系的建设和医疗急救活动的开展以及相应的管理工作。
+> 本条例所称医疗急救，是指由专门的医疗机构或者具有一定急救能力的社会组织、人员对突发急、危、重症患者（以下统称患者）施行的紧急救治活动。医疗急救包括院前医疗急救、院内医疗急救和社会急救。
+> 本条例所称院前医疗急救，是指由急救中心和医疗机构按照统一的指挥调度指令，于患者被送达医疗机构之前，在现场和运送途中对其施行的紧急救治活动。
+> 本条例所称院内医疗急救，是指由医疗机构在其内部急诊或者其他科室对患者施行的紧急救治活动。
+> 本条例所称社会急救，是指由具有一定急救能力的社会组织或者人员在医疗机构以外的现场或者在将患者送往医疗机构的途中，采用心肺复苏、止血、包扎、固定、搬运等基础操作，对患者施行的紧急救治活动。
+
+[第 2 条 · 适用范围首款 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L22)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围首款。本市医疗急救体系建设、活动开展及相应管理适用 -/
+def emergencyScope (inCity systemDevelopment emergencyActivity relatedManagement : Bool) : Bool :=
+  inCity && (systemDevelopment || emergencyActivity || relatedManagement)
+theorem emergencyScopeTrue (inCity systemDevelopment emergencyActivity relatedManagement : Bool) :
+    emergencyScope inCity systemDevelopment emergencyActivity relatedManagement = true ↔ inCity = true ∧ (systemDevelopment = true ∨ emergencyActivity = true ∨ relatedManagement = true) := by
+  simp [emergencyScope, or_assoc]
+example : emergencyScope true false false true = true := by decide
+example : emergencyScope false true true true = false := by decide
+```
+
+</details>
+
+> 第三条　医疗急救应当贯彻以人民健康为中心的理念，坚持生命至上、救急就近、规范高效的原则，建立政府主导、统筹规划、统一管理、社会协同的机制。
+
+[第 3 条 · 治理机制 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 治理机制。建立政府主导、统筹规划、统一管理、社会协同的机制 -/
+def emergencyGovernance (governmentLeadership coordinatedPlanning unifiedManagement communityCooperation : Bool) : Bool :=
+  governmentLeadership && coordinatedPlanning && unifiedManagement && communityCooperation
+theorem emergencyGovernanceTrue (governmentLeadership coordinatedPlanning unifiedManagement communityCooperation : Bool) :
+    emergencyGovernance governmentLeadership coordinatedPlanning unifiedManagement communityCooperation = true ↔ governmentLeadership = true ∧ coordinatedPlanning = true ∧ unifiedManagement = true ∧ communityCooperation = true := by
+  simp [emergencyGovernance, and_assoc]
+example : emergencyGovernance true true true true = true := by decide
+example : emergencyGovernance true false true true = false := by decide
+```
+
+</details>
+
+> 第九条　对在医疗急救工作中有突出贡献的单位和个人，按照国家和省的有关规定给予表彰和奖励。
+
+[第 9 条 · 表彰奖励 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰奖励。按国家和省规定表彰奖励突出贡献的单位和个人 -/
+def emergencyAward (outstandingContribution compliesNationalProvincialRules : Bool) : Bool :=
+  outstandingContribution && compliesNationalProvincialRules
+theorem emergencyAwardTrue (outstandingContribution compliesNationalProvincialRules : Bool) :
+    emergencyAward outstandingContribution compliesNationalProvincialRules = true ↔ outstandingContribution = true ∧ compliesNationalProvincialRules = true := by
+  simp [emergencyAward]
+example : emergencyAward true true = true := by decide
+example : emergencyAward true false = false := by decide
+```
+
+</details>
+
+> 第十一条　市卫生健康主管部门组织编制医疗急救网络规划，应当根据卫生健康事业发展规划，综合考虑区域服务人口、服务半径、地理环境、交通状况、医疗急救需求、医疗机构现状等因素，并报市人民政府批准后向社会公布。
+
+[第 11 条 · 规划公开程序 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划公开程序。市卫生健康主管部门组织编制规划，报市政府批准后向社会公布 -/
+def emergencyPlanPublication (compiledByCityHealthAuthority cityGovernmentApproved : Bool) : Bool :=
+  compiledByCityHealthAuthority && cityGovernmentApproved
+theorem emergencyPlanPublicationTrue (compiledByCityHealthAuthority cityGovernmentApproved : Bool) :
+    emergencyPlanPublication compiledByCityHealthAuthority cityGovernmentApproved = true ↔ compiledByCityHealthAuthority = true ∧ cityGovernmentApproved = true := by
+  simp [emergencyPlanPublication]
+example : emergencyPlanPublication true true = true := by decide
+example : emergencyPlanPublication true false = false := by decide
+```
+
+</details>
+
+> 第十二条　医疗急救网络由下列机构组成：
+> （一）市急救中心、县级急救中心；
+> （二）本市行政区域内的省级公立医疗机构；
+> （三）市、县级公立综合医疗机构；
+> （四）符合条件的公立专科医疗机构和社区、乡（镇）、企业医疗机构。
+> 鼓励符合条件的非公立医疗机构加入医疗急救网络。
+> 加入医疗急救网络的医疗机构（以下简称急救网络医疗机构）的条件由市卫生健康主管部门规定，并向社会公布。
+
+[第 12 条 · 鼓励社会机构加入 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 鼓励社会机构加入。鼓励符合条件的非公立医疗机构加入急救网络 -/
+def eligibleNonpublicNetwork (nonpublicInstitution meetsPublishedConditions : Bool) : Bool :=
+  nonpublicInstitution && meetsPublishedConditions
+theorem eligibleNonpublicNetworkTrue (nonpublicInstitution meetsPublishedConditions : Bool) :
+    eligibleNonpublicNetwork nonpublicInstitution meetsPublishedConditions = true ↔ nonpublicInstitution = true ∧ meetsPublishedConditions = true := by
+  simp [eligibleNonpublicNetwork]
+example : eligibleNonpublicNetwork true true = true := by decide
+example : eligibleNonpublicNetwork true false = false := by decide
+```
+
+</details>
+
+> 第十三条　市急救中心应当承担下列医疗急救任务：
+> （一）设立"120"医疗急救呼叫电话，每天24小时值班；
+> （二）负责全市院前医疗急救的统一指挥调度；
+> （三）收集、处理和储存医疗急救信息；
+> （四）划分急救网络医疗机构急救范围，制定急救预案和方案；
+> （五）组织、协调急救网络医疗机构对患者实施紧急救治；
+> （六）开展重大社会活动院前医疗急救保障和突发事件紧急医学救援工作；
+> （七）开展对医疗急救人员的培训和医疗急救科研工作；
+> （八）法律、法规和市卫生健康主管部门明确的其他职责。
+> 县级急救中心按照职责负责本行政区域内医疗急救的相关工作。
+
+[第 13 条 · 县级中心职责 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级中心职责。县级急救中心按职责负责本行政区域相关工作 -/
+def countyEmergencyResponsibility (countyCenter withinCounty withinAssignedDuties : Bool) : Bool :=
+  countyCenter && withinCounty && withinAssignedDuties
+theorem countyEmergencyResponsibilityTrue (countyCenter withinCounty withinAssignedDuties : Bool) :
+    countyEmergencyResponsibility countyCenter withinCounty withinAssignedDuties = true ↔ countyCenter = true ∧ withinCounty = true ∧ withinAssignedDuties = true := by
+  simp [countyEmergencyResponsibility, and_assoc]
+example : countyEmergencyResponsibility true true true = true := by decide
+example : countyEmergencyResponsibility true false true = false := by decide
+```
+
+</details>
+
+> 第十六条　从事院前医疗急救的医师、护士应当依法取得执业资格，接受市急救中心组织的医疗急救知识与技能培训，并经考核合格。
+> 执业助理医师可以在执业医师现场或者远程指导下从事院前医疗急救工作。
+
+[第 16 条 · 首款人员资格 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L119)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 首款人员资格。院前急救医师护士依法取得执业资格，接受指定培训并通过考核 -/
+def licensedAndTrained (professionalQualification cityCenterTraining passedAssessment : Bool) : Bool :=
+  professionalQualification && cityCenterTraining && passedAssessment
+theorem licensedAndTrainedTrue (professionalQualification cityCenterTraining passedAssessment : Bool) :
+    licensedAndTrained professionalQualification cityCenterTraining passedAssessment = true ↔ professionalQualification = true ∧ cityCenterTraining = true ∧ passedAssessment = true := by
+  simp [licensedAndTrained, and_assoc]
+example : licensedAndTrained true true true = true := by decide
+example : licensedAndTrained true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　急救网络医疗机构应当按照院内急诊分级救治规定，根据患者伤病情紧急和严重程度决定救治先后次序，并按照先救治、后收费的原则对患者进行规范化救治，不得拒绝、推诿或者拖延。
+
+[第 22 条 · 收费顺序 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L133)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收费顺序。急救网络医疗机构遵循先救治后收费 -/
+def emergencyBillingSequence (networkInstitution treatmentBeforeBilling : Bool) : Bool :=
+  networkInstitution && treatmentBeforeBilling
+theorem emergencyBillingSequenceTrue (networkInstitution treatmentBeforeBilling : Bool) :
+    emergencyBillingSequence networkInstitution treatmentBeforeBilling = true ↔ networkInstitution = true ∧ treatmentBeforeBilling = true := by
+  simp [emergencyBillingSequence]
+example : emergencyBillingSequence true true = true := by decide
+example : emergencyBillingSequence true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　本市医疗保险参保人在急救网络医疗机构急诊科室或者留观区接受救治后住院治疗的，在急诊科室或者留观区符合规定的救治费用应当纳入该次住院费用和医疗保险报销范围。
+> 接受医疗急救的患者应当按照规定缴纳医疗急救费用。
+
+[第 23 条 · 医保费用归并 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L146)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 医保费用归并。本市参保人在网络机构急诊或留观救治后住院，符合规定的费用纳入该次住院费用及医保 -/
+def insuredEmergencyCosts (cityInsured emergencyOrObservation laterHospitalized eligibleExpense : Bool) : Bool :=
+  cityInsured && emergencyOrObservation && laterHospitalized && eligibleExpense
+theorem insuredEmergencyCostsTrue (cityInsured emergencyOrObservation laterHospitalized eligibleExpense : Bool) :
+    insuredEmergencyCosts cityInsured emergencyOrObservation laterHospitalized eligibleExpense = true ↔ cityInsured = true ∧ emergencyOrObservation = true ∧ laterHospitalized = true ∧ eligibleExpense = true := by
+  simp [insuredEmergencyCosts, and_assoc]
+example : insuredEmergencyCosts true true true true = true := by decide
+example : insuredEmergencyCosts true true false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　对生活无着的流浪乞讨、无法查明身份或者身份明确但无力支付医疗急救费用的患者，相关费用按照规定由流浪乞讨人员救助补助资金、疾病应急救助基金或者道路交通事故社会救助基金支付。
+> 前款规定的患者经医疗急救符合出院条件的，由急救网络医疗机构告知所在地民政、卫生健康主管部门，民政、卫生健康主管部门应当自接到告知之时起24小时内与急救网络医疗机构办理出院、移交手续，或者协调、督促相关主管部门、监护人、赡养人、扶养人等办理出院手续。
+
+[第 24 条 · 救助资金支付对象 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L160)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 救助资金支付对象。符合列举的患者类别时相关费用由适用救助资金支付 -/
+def emergencyFundCandidates (homelessBeggar identityUnknown identifiedUnableToPay : Bool) : Bool :=
+  homelessBeggar || identityUnknown || identifiedUnableToPay
+theorem emergencyFundCandidatesTrue (homelessBeggar identityUnknown identifiedUnableToPay : Bool) :
+    emergencyFundCandidates homelessBeggar identityUnknown identifiedUnableToPay = true ↔ homelessBeggar = true ∨ identityUnknown = true ∨ identifiedUnableToPay = true := by
+  simp [emergencyFundCandidates, or_assoc]
+example : emergencyFundCandidates false false true = true := by decide
+example : emergencyFundCandidates false false false = false := by decide
+```
+
+</details>
+
+> 第二十五条　机关、团体、企业、事业单位应当按照下列规定组织本单位人员，经红十字会、急救网络医疗机构或者其他具备急救培训能力的组织培训合格：
+> （一）人数不满50人的，每2年至少组织1人参加培训；
+> （二）人数在50人以上200人以下的，每年至少组织1人参加培训；
+> （三）人数超过200人的，每超过100人每年至少增加1人参加培训。
+> 人民警察、学校体育教师和校医、消防救援队员、保安人员、导游和公共交通车辆的驾驶员、乘务员等应当参加急救培训。
+
+[第 25 条 · 首款第二项 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L174)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 首款第二项。人数50至200人的单位每年至少组织1人参加培训 -/
+def annualTrainingMidrange (sizeAtLeastFifty sizeAtMostTwoHundred atLeastOneTrainee : Bool) : Bool :=
+  sizeAtLeastFifty && sizeAtMostTwoHundred && atLeastOneTrainee
+theorem annualTrainingMidrangeTrue (sizeAtLeastFifty sizeAtMostTwoHundred atLeastOneTrainee : Bool) :
+    annualTrainingMidrange sizeAtLeastFifty sizeAtMostTwoHundred atLeastOneTrainee = true ↔ sizeAtLeastFifty = true ∧ sizeAtMostTwoHundred = true ∧ atLeastOneTrainee = true := by
+  simp [annualTrainingMidrange, and_assoc]
+example : annualTrainingMidrange true true true = true := by decide
+example : annualTrainingMidrange true true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　倡导公众发现他人有医疗急救需要时，立即拨打"120"急救电话。
+> 在医疗急救人员到达前，鼓励现场具备医疗急救知识与技能的人员实施紧急救助，并可以拨打"120"急救电话要求提供指导。
+> 公共交通车辆营运途中，车内有需要医疗急救的患者时，驾驶员和乘务员应当优先运送该患者。
+
+[第 27 条 · 优先运送 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L191)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 优先运送。公交车辆运营途中，车内急救患者由驾驶员和乘务员优先运送 -/
+def priorityTransport (publicTransportInService patientOnBoardNeedsEmergency : Bool) : Bool :=
+  publicTransportInService && patientOnBoardNeedsEmergency
+theorem priorityTransportTrue (publicTransportInService patientOnBoardNeedsEmergency : Bool) :
+    priorityTransport publicTransportInService patientOnBoardNeedsEmergency = true ↔ publicTransportInService = true ∧ patientOnBoardNeedsEmergency = true := by
+  simp [priorityTransport]
+example : priorityTransport true true = true := by decide
+example : priorityTransport true false = false := by decide
+```
+
+</details>
+
+> 第三十条　县级以上人民政府应当将由财政资金投入的下列事项所需经费列入本级财政预算：
+> （一）急救中心及其指挥调度系统的建设和运行；
+> （二）公立急救网络医疗机构的建设和运营；
+> （三）院前急救车辆及车载设备、器械的配置、维护和更新；
+> （四）常规急救药品和创伤急救、传染病防控、化学中毒、核辐射等的相关急救物资的储备；
+> （五）医疗急救知识与技能的宣传教育、培训、考核和评估；
+> （六）重大社会活动医疗急救保障和突发事件紧急医学救援；
+> （七）其他医疗急救事项。
+> 县级以上人民政府对承担院前医疗急救任务的急救网络医疗机构，应当根据其每年完成急救任务的工作量给予补助。
+> 县级以上人民政府可以根据医疗急救体系建设需要向社会购买医疗急救服务。
+
+[第 30 条 · 财政预算归列 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L206)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政预算归列。县级以上政府将由财政投入的所列事项经费列入本级预算 -/
+def emergencyBudget (countyLevelOrAbove fundedByPublicFunds listedBudgetItem : Bool) : Bool :=
+  countyLevelOrAbove && fundedByPublicFunds && listedBudgetItem
+theorem emergencyBudgetTrue (countyLevelOrAbove fundedByPublicFunds listedBudgetItem : Bool) :
+    emergencyBudget countyLevelOrAbove fundedByPublicFunds listedBudgetItem = true ↔ countyLevelOrAbove = true ∧ fundedByPublicFunds = true ∧ listedBudgetItem = true := by
+  simp [emergencyBudget, and_assoc]
+example : emergencyBudget true true true = true := by decide
+example : emergencyBudget true false true = false := by decide
+```
+
+</details>
+
+> 第三十七条　执行院前医疗急救任务的急救车辆享有下列权利：
+> （一）依法使用警报器和标志灯具；
+> （二）在确保安全的前提下，不受行驶路线、行驶方向、行驶速度和信号灯的限制；
+> （三）在禁停区域或者路段临时停放；
+> （四）免交停车场停车费，优先通过收费公路、桥梁。
+> 公安交通主管部门应当采用信息化和现场指挥等措施，优先保障执行医疗急救任务的车辆和人员迅速通行。
+> 其他车辆和行人遇到执行医疗急救任务的车辆和人员时应当主动让行，因让行导致违反交通规则的行为，经公安交通主管部门查证属实的，免予处罚；不按规定让行的，由公安交通主管部门依法处理。
+
+[第 37 条 · 让行免罚 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L228)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 让行免罚。因让行造成交通违规且经主管部门查证，免予处罚 -/
+def yieldingPenaltyException (ruleBreachDueToYielding verifiedByTrafficAuthority : Bool) : Bool :=
+  ruleBreachDueToYielding && verifiedByTrafficAuthority
+theorem yieldingPenaltyExceptionTrue (ruleBreachDueToYielding verifiedByTrafficAuthority : Bool) :
+    yieldingPenaltyException ruleBreachDueToYielding verifiedByTrafficAuthority = true ↔ ruleBreachDueToYielding = true ∧ verifiedByTrafficAuthority = true := by
+  simp [yieldingPenaltyException]
+example : yieldingPenaltyException true true = true := by decide
+example : yieldingPenaltyException true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　各级人民政府及其有关主管部门、急救中心、公立网络医疗机构的工作人员在医疗急救中不履行本条例规定职责，或者有其他玩忽职守、滥用职权、徇私舞弊尚不构成犯罪的，由有关机关对直接负责的主管人员和其他直接责任人员依法给予处分。
+
+[第 42 条 · 处分条件 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L247)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处分条件。列举人员失职等行为尚不构成犯罪时，直接责任人员由有关机关依法处分 -/
+def emergencyDiscipline (coveredStaff misconduct belowCriminalThreshold directResponsibility : Bool) : Bool :=
+  coveredStaff && misconduct && belowCriminalThreshold && directResponsibility
+theorem emergencyDisciplineTrue (coveredStaff misconduct belowCriminalThreshold directResponsibility : Bool) :
+    emergencyDiscipline coveredStaff misconduct belowCriminalThreshold directResponsibility = true ↔ coveredStaff = true ∧ misconduct = true ∧ belowCriminalThreshold = true ∧ directResponsibility = true := by
+  simp [emergencyDiscipline, and_assoc]
+example : emergencyDiscipline true true true true = true := by decide
+example : emergencyDiscipline true true false true = false := by decide
+```
+
+</details>
+
+> 第四十三条　本条例自2021年1月1日起施行。2002年8月22日贵阳市第十届人民代表大会常务委员会第四十次会议通过，2002年9月29日贵州省第九届人民代表大会常务委员会第三十一次会议批准的《贵阳市社会急救医疗管理办法》同时废止。
+
+[第 43 条 · 施行日期 · 查看 Lean 形式化](贵阳市医疗急救条例.lean#L260)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日期。本条例自2021年1月1日起施行，旧办法同日废止 -/
+def emergencyStarts (day : Nat) : Bool := decide (20210101 ≤ day)
+theorem emergencyStartsBoundary (day : Nat) : emergencyStarts day = true ↔ 20210101 ≤ day := by
+  simp [emergencyStarts]
+example : emergencyStarts 20210101 = true := by decide
+example : emergencyStarts 20201231 = false := by decide
+```
+
+</details>
+
+### [贵阳市城市市容和环境卫生管理办法](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0655d0d150ef2)
+
+索引公布日 2026-08-07，施行日 2026-08-15。
+
+> 第一条　根据国务院《城市市容和环境卫生管理条例》以及有关法律、法规的规定，结合本市实际，制定本办法。
+
+[第 1 条 · 制定依据 · 查看 Lean 形式化](贵阳市城市市容和环境卫生管理办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定依据。以国务院条例及有关法律法规为依据，并结合本市实际 -/
+def formulationBasis (stateRegulation otherLegalBasis localConditions : Bool) : Bool :=
+  stateRegulation && otherLegalBasis && localConditions
+theorem formulationBasisTrue (stateRegulation otherLegalBasis localConditions : Bool) :
+    formulationBasis stateRegulation otherLegalBasis localConditions = true ↔ stateRegulation = true ∧ otherLegalBasis = true ∧ localConditions = true := by
+  simp [formulationBasis, and_assoc]
+example : formulationBasis true true true = true := by decide
+example : formulationBasis true true false = false := by decide
+```
+
+</details>
+
+> 第二条　南明、云岩、观山湖等中心城区，其他县级人民政府所在地的城镇，以及县级以上人民政府确定的区域内，适用本办法。
+
+[第 2 条 · 适用区域 · 查看 Lean 形式化](贵阳市城市市容和环境卫生管理办法.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用区域。适用中心城区、其他县级政府所在地城镇及县级以上政府确定区域 -/
+def withinScope (centralDistrict countySeatTown designatedArea : Bool) : Bool :=
+  centralDistrict || countySeatTown || designatedArea
+theorem withinScopeTrue (centralDistrict countySeatTown designatedArea : Bool) :
+    withinScope centralDistrict countySeatTown designatedArea = true ↔ centralDistrict = true ∨ countySeatTown = true ∨ designatedArea = true := by
+  simp [withinScope, or_assoc]
+example : withinScope false false true = true := by decide
+example : withinScope false false false = false := by decide
+```
+
+</details>
+
+> 第十九条　禁止在设有禁止吸烟标志的公共场所吸烟。
+
+[第 19 条 · 禁止吸烟 · 查看 Lean 形式化](贵阳市城市市容和环境卫生管理办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止吸烟。公共场所设禁烟标志时禁止吸烟 -/
+def smokingProhibited (publicPlace noSmokingSign : Bool) : Bool :=
+  publicPlace && noSmokingSign
+theorem smokingProhibitedTrue (publicPlace noSmokingSign : Bool) :
+    smokingProhibited publicPlace noSmokingSign = true ↔ publicPlace = true ∧ noSmokingSign = true := by
+  simp [smokingProhibited]
+example : smokingProhibited true true = true := by decide
+example : smokingProhibited true false = false := by decide
+```
+
+</details>
+
+> 第二十条　逐步实行生活垃圾分类投放、分类收集、分类运输、分类处置以及综合利用。
+
+[第 20 条 · 逐步推进的目标 · 查看 Lean 形式化](贵阳市城市市容和环境卫生管理办法.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 逐步推进的目标。生活垃圾分类投放、收集、运输、处置与综合利用 -/
+def classifiedWasteGoal (placement collection transport disposal reuse : Bool) : Bool :=
+  placement && collection && transport && disposal && reuse
+theorem classifiedWasteGoalTrue (placement collection transport disposal reuse : Bool) :
+    classifiedWasteGoal placement collection transport disposal reuse = true ↔ placement = true ∧ collection = true ∧ transport = true ∧ disposal = true ∧ reuse = true := by
+  simp [classifiedWasteGoal, and_assoc]
+example : classifiedWasteGoal true true true true true = true := by decide
+example : classifiedWasteGoal true true true false true = false := by decide
+```
+
+</details>
+
+> 第三十三条　本办法所称的建筑垃圾是指：
+> （一）建设、施工单位新建、改建、扩建以及拆除建筑物、构筑物、管网等产生的弃土、弃料以及其他废弃物；
+> （二）居民装修房屋等施工产生的弃土、弃料以及其他废弃物。
+
+[第 33 条 · 建筑垃圾定义 · 查看 Lean 形式化](贵阳市城市市容和环境卫生管理办法.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建筑垃圾定义。建设施工项目废物及居民房屋装修等施工废物均属建筑垃圾 -/
+def constructionWaste (constructionProjectWaste residentRenovationWaste : Bool) : Bool :=
+  constructionProjectWaste || residentRenovationWaste
+theorem constructionWasteTrue (constructionProjectWaste residentRenovationWaste : Bool) :
+    constructionWaste constructionProjectWaste residentRenovationWaste = true ↔ constructionProjectWaste = true ∨ residentRenovationWaste = true := by
+  simp [constructionWaste]
+example : constructionWaste false true = true := by decide
+example : constructionWaste false false = false := by decide
 ```
 
 </details>
@@ -76,39 +921,39 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [贵阳市停车场条例](原文/贵阳市停车场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001880894b12d5774) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 3 条 · 分项义务](条文补录301.lean#L162) · [第 4 条 · 分项义务](条文补录301.lean#L183) · [第 5 条 · 义务](行为规范001.lean#L366) · [第 6 条 · 义务](行为规范001.lean#L370) · [第 8 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L374) · [第 10 条 · 逐项权限核对](条文补录4301.lean#L28) · [第 11 条 · 义务](行为规范001.lean#L378) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 13 条 · 日数余量](条文补录001.lean#L184) · [第 14 条 · 数量下限](条文补录101.lean#L24) · [第 15 条 · 分项义务](条文补录301.lean#L203) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L46) · [17](贵阳市停车场条例.lean#L15) · [第 18 条 · 政策表述与资格](条文补录1901.lean#L55) · [第 19 条 · 禁止行为](条文补录001.lean#L200) · [第 20 条 · 义务](行为规范001.lean#L382) · [第 21 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 22 条 · 条件义务](条文补录401.lean#L80) · [第 23 条 · 并列公开核对](条文补录2301.lean#L40) · [第 24 条 · 日数余量](条文补录001.lean#L219) · [第 25 条 · 罚款区间](条文补录001.lean#L239) · [第 26 条 · 罚款区间](条文补录001.lean#L252) · [第 27 条 · 罚款区间](条文补录001.lean#L278) · [第 28 条 · 罚款区间](条文补录001.lean#L291) · [第 29 条 · 处分对象及认定核对](条文补录13701.lean#L47) · [第 30 条 · 法律法规转致](条文补录1001.lean#L26) · [第 31 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L304) |
+| [贵阳市人民防空工程建设管理办法](原文/贵阳市人民防空工程建设管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d0f4d77970) | 37 | [1](贵阳市人民防空工程建设管理办法.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L70) · [4](贵阳市人民防空工程建设管理办法.lean#L22) · [5](贵阳市人民防空工程建设管理办法.lean#L35) · [6](贵阳市人民防空工程建设管理办法.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L297) · [第 8 条 · 义务](行为规范001.lean#L301) · [第 9 条 · 组织实施主体](条文补录2201.lean#L25) · [第 10 条 · 周期办理](条文补录1201.lean#L26) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 13 条 · 数量下限](条文补录101.lean#L13) · [第 14 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 16 条 · 义务](行为规范001.lean#L305) · [第 17 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [第 21 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 31 条 · 罚款区间](数值规则.lean#L33) · [33](贵阳市人民防空工程建设管理办法.lean#L61) · [34](贵阳市人民防空工程建设管理办法.lean#L74) · [35](贵阳市人民防空工程建设管理办法.lean#L87) · [第 36 条 · 主体许可行为](条文补录901.lean#L25) · [37](贵阳市人民防空工程建设管理办法.lean#L100) |
+| [贵阳市停车场条例](原文/贵阳市停车场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001880894b12d5774) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 3 条 · 分项义务](条文补录301.lean#L162) · [第 4 条 · 分项义务](条文补录301.lean#L183) · [第 5 条 · 义务](行为规范001.lean#L366) · [第 6 条 · 义务](行为规范001.lean#L370) · [第 7 条 · 同句分段核对可选行为与义务](条文补录14806.lean#L12) · [第 8 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L374) · [第 10 条 · 逐项权限核对](条文补录4301.lean#L28) · [第 11 条 · 义务](行为规范001.lean#L378) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 13 条 · 日数余量](条文补录001.lean#L184) · [第 14 条 · 数量下限](条文补录101.lean#L24) · [第 15 条 · 分项义务](条文补录301.lean#L203) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L46) · [17](贵阳市停车场条例.lean#L15) · [第 18 条 · 政策表述与资格](条文补录1901.lean#L55) · [第 19 条 · 禁止行为](条文补录001.lean#L200) · [第 20 条 · 义务](行为规范001.lean#L382) · [第 21 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 22 条 · 条件义务](条文补录401.lean#L80) · [第 23 条 · 并列公开核对](条文补录2301.lean#L40) · [第 24 条 · 日数余量](条文补录001.lean#L219) · [第 25 条 · 罚款区间](条文补录001.lean#L239) · [第 26 条 · 罚款区间](条文补录001.lean#L252) · [第 27 条 · 罚款区间](条文补录001.lean#L278) · [第 28 条 · 罚款区间](条文补录001.lean#L291) · [第 29 条 · 处分对象及认定核对](条文补录13701.lean#L47) · [第 30 条 · 法律法规转致](条文补录1001.lean#L26) · [第 31 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L304) |
+| [贵阳市健康医疗大数据应用发展条例](原文/贵阳市健康医疗大数据应用发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d4510f76a0) | 31 | [1](贵阳市健康医疗大数据应用发展条例.lean#L11) · [2](贵阳市健康医疗大数据应用发展条例.lean#L22) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L19) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 主体权利行使](条文补录901.lean#L51) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [9](贵阳市健康医疗大数据应用发展条例.lean#L35) · [第 10 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L23) · [第 14 条 · 义务](行为规范001.lean#L27) · [第 15 条 · 义务](行为规范001.lean#L31) · [第 16 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 18 条 · 义务](行为规范001.lean#L39) · [第 19 条 · 义务](行为规范001.lean#L43) · [第 20 条 · 职责分工事项](条文补录801.lean#L56) · [第 21 条 · 义务](行为规范001.lean#L47) · [第 22 条 · 义务](行为规范001.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L55) · [第 24 条 · 鼓励事项](条文补录1501.lean#L82) · [第 25 条 · 加强工作力度核对](条文补录2801.lean#L13) · [26](贵阳市健康医疗大数据应用发展条例.lean#L49) · [27](贵阳市健康医疗大数据应用发展条例.lean#L62) · [28](贵阳市健康医疗大数据应用发展条例.lean#L82) · [29](贵阳市健康医疗大数据应用发展条例.lean#L102) · [30](贵阳市健康医疗大数据应用发展条例.lean#L115) · [31](贵阳市健康医疗大数据应用发展条例.lean#L129) |
+| [贵阳市医疗急救条例](原文/贵阳市医疗急救条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801784451609e6320) | 43 | [1](贵阳市医疗急救条例.lean#L11) · [2](贵阳市医疗急救条例.lean#L22) · [3](贵阳市医疗急救条例.lean#L39) · [第 4 条 · 县级以上职责](条文补录701.lean#L66) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L484) · [第 7 条 · 村居委员会职责](条文补录701.lean#L79) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L125) · [9](贵阳市医疗急救条例.lean#L52) · [第 10 条 · 工作日数余量](条文补录001.lean#L597) · [11](贵阳市医疗急救条例.lean#L65) · [12](贵阳市医疗急救条例.lean#L78) · [13](贵阳市医疗急救条例.lean#L97) · [第 14 条 · 数量下限](条文补录101.lean#L90) · [第 15 条 · 分项义务](条文补录301.lean#L390) · [16](贵阳市医疗急救条例.lean#L119) · [第 18 条 · 阶段义务](条文补录501.lean#L80) · [第 19 条 · 分句条件义务](条文补录601.lean#L92) · [第 21 条 · 阶段义务](条文补录501.lean#L93) · [22](贵阳市医疗急救条例.lean#L133) · [23](贵阳市医疗急救条例.lean#L146) · [24](贵阳市医疗急救条例.lean#L160) · [25](贵阳市医疗急救条例.lean#L174) · [第 26 条 · 义务](行为规范001.lean#L488) · [27](贵阳市医疗急救条例.lean#L191) · [第 28 条 · 条件义务](条文补录401.lean#L93) · [第 29 条 · 义务](行为规范001.lean#L492) · [30](贵阳市医疗急救条例.lean#L206) · [第 31 条 · 加强工作](条文补录1701.lean#L25) · [第 32 条 · 义务](行为规范001.lean#L496) · [第 33 条 · 义务](行为规范001.lean#L500) · [第 34 条 · 义务](行为规范001.lean#L504) · [第 35 条 · 义务](行为规范001.lean#L508) · [第 36 条 · 义务](行为规范001.lean#L512) · [37](贵阳市医疗急救条例.lean#L228) · [第 38 条 · 禁止行为](条文补录001.lean#L611) · [第 39 条 · 罚款区间](数值规则.lean#L133) · [第 40 条 · 罚款区间](条文补录001.lean#L630) · [第 41 条 · 法律法规转致](条文补录1001.lean#L78) · [42](贵阳市医疗急救条例.lean#L247) · [43](贵阳市医疗急救条例.lean#L260) |
+| [贵阳市城市市容和环境卫生管理办法](原文/贵阳市城市市容和环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0655d0d150ef2) | 34 | [1](贵阳市城市市容和环境卫生管理办法.lean#L11) · [2](贵阳市城市市容和环境卫生管理办法.lean#L24) · [第 3 条 · 分工和明示地域核对](条文补录6801.lean#L40) · [第 4 条 · 义务](行为规范001.lean#L619) · [第 5 条 · 义务](行为规范001.lean#L623) · [第 6 条 · 义务](行为规范001.lean#L627) · [第 7 条 · 日数余量](条文补录001.lean#L925) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 公示公开要求](条文补录2401.lean#L89) · [第 10 条 · 清单禁止适用](条文补录2001.lean#L181) · [第 11 条 · 义务](行为规范001.lean#L631) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 13 条 · 日数余量](条文补录001.lean#L940) · [第 14 条 · 分项义务](条文补录301.lean#L685) · [第 15 条 · 分项义务](条文补录301.lean#L708) · [第 16 条 · 日数余量](条文补录001.lean#L957) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 18 条 · 条件许可行为](条文补录901.lean#L116) · [19](贵阳市城市市容和环境卫生管理办法.lean#L37) · [20](贵阳市城市市容和环境卫生管理办法.lean#L50) · [第 21 条 · 义务](行为规范001.lean#L635) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 23 条 · 依规办理核对](条文补录3801.lean#L54) · [第 24 条 · 分项义务](条文补录301.lean#L728) · [第 25 条 · 期限余量](数值规则.lean#L218) · [第 26 条 · 条件义务](条文补录401.lean#L301) · [第 27 条 · 罚款区间](条文补录001.lean#L970) · [第 28 条 · 罚款区间](条文补录001.lean#L983) · [第 29 条 · 罚款区间](条文补录001.lean#L1000) · [第 30 条 · 任一情形](条文补录001.lean#L1013) · [第 31 条 · 罚款区间](条文补录001.lean#L1033) · [第 32 条 · 任一情形](条文补录001.lean#L1046) · [33](贵阳市城市市容和环境卫生管理办法.lean#L63) · [第 34 条 · 施行日](条文补录14201.lean#L213) |
 | [贵阳市产业工人队伍服务促进条例](原文/贵阳市产业工人队伍服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a060d399bd0189) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L243) · [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L247) · [第 7 条 · 义务](行为规范001.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L255) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 11 条 · 逐年办理](条文补录1201.lean#L13) · [第 12 条 · 义务](行为规范001.lean#L259) · [第 13 条 · 义务](行为规范001.lean#L263) · [第 14 条 · 支持事项](条文补录1501.lean#L26) · [第 15 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 并列行为核对](条文补录2301.lean#L12) · [第 17 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 18 条 · 义务](行为规范001.lean#L267) · [第 19 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L271) · [第 22 条 · 义务](行为规范001.lean#L275) · [第 23 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 24 条 · 施行日](条文补录001.lean#L14) |
-| [贵阳市人民代表大会常务委员会讨论决定重大事项规定](原文/贵阳市人民代表大会常务委员会讨论决定重大事项规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288abb2f4173) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 5 条 · 条件义务](条文补录401.lean#L28) · [第 6 条 · 可选行为及其限定核对](条文补录7601.lean#L12) · [第 7 条 · 禁止事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 按项核对可选方式](条文补录9301.lean#L29) · [第 9 条 · 决定审批主体](条文补录2201.lean#L12) · [第 10 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 11 条 · 期限余量](数值规则.lean#L11) · [第 12 条 · 可选办理方式](条文补录3101.lean#L12) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 14 条 · 工作日数余量](条文补录001.lean#L27) · [第 15 条 · 书面办理要求核对](条文补录5801.lean#L10) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 17 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 20 条 · 施行日](条文补录14201.lean#L14) |
+| [贵阳市人民代表大会常务委员会讨论决定重大事项规定](原文/贵阳市人民代表大会常务委员会讨论决定重大事项规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288abb2f4173) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录14802.lean#L11) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 5 条 · 条件义务](条文补录401.lean#L28) · [第 6 条 · 可选行为及其限定核对](条文补录7601.lean#L12) · [第 7 条 · 禁止事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 按项核对可选方式](条文补录9301.lean#L29) · [第 9 条 · 决定审批主体](条文补录2201.lean#L12) · [第 10 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 11 条 · 期限余量](数值规则.lean#L11) · [第 12 条 · 可选办理方式](条文补录3101.lean#L12) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 14 条 · 工作日数余量](条文补录001.lean#L27) · [第 15 条 · 书面办理要求核对](条文补录5801.lean#L10) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 17 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 20 条 · 施行日](条文补录14201.lean#L14) |
 | [贵阳市人民调解条例](原文/贵阳市人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d2603f713f) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L282) · [第 7 条 · 义务](行为规范001.lean#L286) · [第 9 条 · 义务](行为规范001.lean#L290) · [第 10 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 13 条 · 禁止行为](条文补录001.lean#L42) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 18 条 · 可选事项明示除外核对](条文补录8601.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L41) · [第 20 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 21 条 · 清单义务适用](条文补录2001.lean#L13) · [第 22 条 · 可选事项明示除外核对](条文补录8601.lean#L29) · [第 23 条 · 可选办理方式](条文补录3101.lean#L26) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 25 条 · 条件许可行为](条文补录901.lean#L12) · [第 27 条 · 分项义务](条文补录301.lean#L30) · [第 28 条 · 分项义务](条文补录301.lean#L50) · [第 29 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 30 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L12) · [第 31 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 33 条 · 施行日](条文补录14201.lean#L28) |
-| [贵阳市人民防空工程建设管理办法](原文/贵阳市人民防空工程建设管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d0f4d77970) | 37 | [第 2 条 · 地域和事项](条文补录301.lean#L70) · [第 7 条 · 义务](行为规范001.lean#L297) · [第 8 条 · 义务](行为规范001.lean#L301) · [第 9 条 · 组织实施主体](条文补录2201.lean#L25) · [第 10 条 · 周期办理](条文补录1201.lean#L26) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 13 条 · 数量下限](条文补录101.lean#L13) · [第 14 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 16 条 · 义务](行为规范001.lean#L305) · [第 17 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [第 21 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 31 条 · 罚款区间](数值规则.lean#L33) · [第 36 条 · 主体许可行为](条文补录901.lean#L25) |
 | [贵阳市住房租赁管理条例](原文/贵阳市住房租赁管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c2a96db3410) | 38 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L312) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L316) · [第 8 条 · 分项义务](条文补录301.lean#L86) · [第 10 条 · 任一情形](条文补录001.lean#L60) · [第 11 条 · 鼓励事项](条文补录1501.lean#L40) · [第 12 条 · 日数余量](条文补录001.lean#L77) · [第 13 条 · 期限余量](数值规则.lean#L51) · [第 14 条 · 分项义务](条文补录301.lean#L106) · [第 15 条 · 分项义务](条文补录301.lean#L127) · [第 16 条 · 日数余量](条文补录001.lean#L92) · [第 17 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 21 条 · 办理管理主体](条文补录2201.lean#L38) · [第 22 条 · 并列行为核对](条文补录2301.lean#L26) · [第 23 条 · 工作日数余量](条文补录001.lean#L106) · [第 25 条 · 禁止](行为规范001.lean#L320) · [第 26 条 · 义务](行为规范001.lean#L324) · [第 27 条 · 义务](行为规范001.lean#L328) · [第 28 条 · 义务](行为规范001.lean#L332) · [第 29 条 · 义务](行为规范001.lean#L336) · [第 30 条 · 义务](行为规范001.lean#L340) · [第 31 条 · 并列两项任务](条文补录1101.lean#L13) · [第 32 条 · 及时办理](条文补录1201.lean#L39) · [第 33 条 · 罚款区间](条文补录001.lean#L121) · [第 34 条 · 罚款区间](条文补录001.lean#L137) · [第 35 条 · 罚款区间](条文补录001.lean#L153) · [第 36 条 · 处分对象及认定核对](条文补录13701.lean#L11) · [第 37 条 · 法律法规转致](条文补录1001.lean#L13) · [第 38 条 · 施行日](条文补录14201.lean#L42) |
 | [贵阳市促进旅游业发展办法](原文/贵阳市促进旅游业发展办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d20e047661) | 20 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 2 条 · 地域和事项](条文补录301.lean#L146) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 4 条 · 义务](行为规范001.lean#L347) · [第 5 条 · 清单义务适用](条文补录2001.lean#L27) · [第 7 条 · 义务](行为规范001.lean#L351) · [第 8 条 · 义务](行为规范001.lean#L355) · [第 9 条 · 阶段义务](条文补录501.lean#L15) · [第 10 条 · 规划方案核对](条文补录1401.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L359) · [第 12 条 · 鼓励事项](条文补录1501.lean#L54) · [第 13 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 16 条 · 条件许可行为](条文补录901.lean#L38) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 18 条 · 制定文件](条文补录1601.lean#L12) · [第 19 条 · 任一情形](条文补录001.lean#L168) · [第 20 条 · 施行日](条文补录14201.lean#L56) |
 | [贵阳市保护中学小学教育用地规定](原文/贵阳市保护中学小学教育用地规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d122e0797a) | 13 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 分句条件义务](条文补录601.lean#L27) · [第 6 条 · 禁止](行为规范001.lean#L12) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 8 条 · 阶段义务](条文补录501.lean#L28) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 10 条 · 并列义务](条文补录401.lean#L67) · [第 11 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 12 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 13 条 · 施行日](条文补录14201.lean#L70) |
-| [贵阳市健康医疗大数据应用发展条例](原文/贵阳市健康医疗大数据应用发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d4510f76a0) | 31 | [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L19) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 主体权利行使](条文补录901.lean#L51) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 10 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L23) · [第 14 条 · 义务](行为规范001.lean#L27) · [第 15 条 · 义务](行为规范001.lean#L31) · [第 16 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 18 条 · 义务](行为规范001.lean#L39) · [第 19 条 · 义务](行为规范001.lean#L43) · [第 20 条 · 职责分工事项](条文补录801.lean#L56) · [第 21 条 · 义务](行为规范001.lean#L47) · [第 22 条 · 义务](行为规范001.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L55) · [第 24 条 · 鼓励事项](条文补录1501.lean#L82) · [第 25 条 · 加强工作力度核对](条文补录2801.lean#L13) |
 | [贵阳市公园和绿化广场管理办法](原文/贵阳市公园和绿化广场管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0655d9d561d85) | 29 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 2 条 · 并列原则分项复核](条文补录5901.lean#L26) · [第 3 条 · 地域和事项](条文补录301.lean#L225) · [第 4 条 · 授权范围和办理记录](条文补录10901.lean#L29) · [第 5 条 · 义务](行为规范001.lean#L389) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 义务](行为规范001.lean#L393) · [第 8 条 · 义务](行为规范001.lean#L397) · [第 9 条 · 清单义务适用](条文补录2001.lean#L41) · [第 10 条 · 周期办理](条文补录1201.lean#L52) · [第 11 条 · 社会公开](条文补录1201.lean#L65) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 13 条 · 公示公开要求](条文补录2401.lean#L11) · [第 14 条 · 分项义务](条文补录301.lean#L241) · [第 15 条 · 清单义务适用](条文补录2001.lean#L55) · [第 16 条 · 规划方案核对](条文补录1401.lean#L39) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 18 条 · 分项禁止](条文补录301.lean#L262) · [第 19 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 20 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 21 条 · 罚款区间](条文补录001.lean#L317) · [第 22 条 · 罚款区间](条文补录001.lean#L330) · [第 23 条 · 罚款区间](数值规则.lean#L65) · [第 24 条 · 罚款区间](条文补录001.lean#L344) · [第 25 条 · 罚款区间](条文补录001.lean#L357) · [第 26 条 · 罚款区间](条文补录001.lean#L370) · [第 27 条 · 处分对象及认定核对](条文补录13701.lean#L65) · [第 29 条 · 施行日](条文补录14201.lean#L87) |
 | [贵阳市农村公路养护管理条例](原文/贵阳市农村公路养护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b871f65c75c0d) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 5 条 · 义务](行为规范001.lean#L404) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 8 条 · 组织实施主体](条文补录2201.lean#L51) · [第 9 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 10 条 · 及时办理](条文补录1201.lean#L78) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 13 条 · 条件许可行为](条文补录901.lean#L64) · [第 14 条 · 可选办理方式](条文补录3101.lean#L54) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 16 条 · 清单义务适用](条文补录2001.lean#L69) · [第 17 条 · 义务](行为规范001.lean#L408) · [第 18 条 · 义务](行为规范001.lean#L412) · [第 19 条 · 义务](行为规范001.lean#L416) · [第 20 条 · 义务](行为规范001.lean#L420) · [第 21 条 · 分句条件义务](条文补录601.lean#L40) · [第 22 条 · 义务](行为规范001.lean#L424) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 24 条 · 义务](行为规范001.lean#L428) · [第 25 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 26 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 27 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 28 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 29 条 · 罚款区间](数值规则.lean#L78) · [第 30 条 · 处分对象及认定核对](条文补录13701.lean#L83) · [第 31 条 · 法律法规转致](条文补录1001.lean#L39) · [第 32 条 · 施行日](条文补录14201.lean#L101) |
 | [贵阳市农村村民住宅建设管理条例](原文/贵阳市农村村民住宅建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190805f008965ef) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L286) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 并列四项任务](条文补录1101.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 并列两项任务](条文补录1101.lean#L39) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 8 条 · 统筹职责核对](条文补录2801.lean#L26) · [第 9 条 · 规划方案核对](条文补录1401.lean#L65) · [第 10 条 · 分项义务](条文补录301.lean#L303) · [第 11 条 · 办理管理主体](条文补录2201.lean#L64) · [第 12 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 13 条 · 分项义务](条文补录301.lean#L325) · [第 14 条 · 工作日数余量](条文补录001.lean#L386) · [第 15 条 · 工作日数余量](条文补录001.lean#L400) · [第 16 条 · 任一情形](条文补录001.lean#L417) · [第 17 条 · 分句条件义务](条文补录601.lean#L53) · [第 18 条 · 日数余量](条文补录001.lean#L438) · [第 19 条 · 数量上限](条文补录101.lean#L53) · [第 20 条 · 期限余量](数值规则.lean#L92) · [第 22 条 · 义务](行为规范001.lean#L435) · [第 23 条 · 日数余量](条文补录001.lean#L452) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 25 条 · 可选行为及其限定核对](条文补录7601.lean#L44) · [第 26 条 · 义务](行为规范001.lean#L439) · [第 27 条 · 义务](行为规范001.lean#L443) · [第 28 条 · 义务](行为规范001.lean#L447) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 30 条 · 处分对象及认定核对](条文补录13701.lean#L101) · [第 31 条 · 法律法规转致](条文补录1001.lean#L52) · [第 32 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 33 条 · 施行日](条文补录001.lean#L466) |
 | [贵阳市农村生活垃圾治理条例](原文/贵阳市农村生活垃圾治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06560c71f0f0d) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 4 条 · 义务](行为规范001.lean#L454) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 村居委员会职责](条文补录701.lean#L27) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L458) · [第 10 条 · 村居委员会职责](条文补录701.lean#L40) · [第 11 条 · 直接负责事项](条文补录801.lean#L101) · [第 12 条 · 义务](行为规范001.lean#L462) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 15 条 · 分项义务](条文补录301.lean#L346) · [第 16 条 · 义务](行为规范001.lean#L466) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 18 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 19 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 20 条 · 主体许可行为](条文补录901.lean#L77) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 22 条 · 罚款区间](条文补录001.lean#L479) · [第 23 条 · 罚款区间](数值规则.lean#L107) · [第 24 条 · 罚款区间](条文补录001.lean#L492) · [第 25 条 · 法律法规转致](条文补录1001.lean#L65) · [第 26 条 · 施行日](条文补录14201.lean#L115) |
 | [贵阳市劳动保障监察条例](原文/贵阳市劳动保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d277db766c) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 授权范围和办理记录](条文补录10901.lean#L63) · [第 4 条 · 义务](行为规范001.lean#L473) · [第 5 条 · 义务](行为规范001.lean#L477) · [第 6 条 · 本级或同级预算列入核对](条文补录12101.lean#L11) · [第 7 条 · 组织及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 分项义务](条文补录301.lean#L371) · [第 9 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 11 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 12 条 · 列举事项的分项归属](条文补录12801.lean#L80) · [第 13 条 · 列举事项的分项归属](条文补录12801.lean#L97) · [第 14 条 · 列举事项的分项归属](条文补录12801.lean#L114) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 16 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 17 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 18 条 · 禁止行为](条文补录001.lean#L511) · [第 20 条 · 数量下限](条文补录101.lean#L65) · [第 21 条 · 分句条件义务](条文补录601.lean#L79) · [第 22 条 · 通知告知要求](条文补录2401.lean#L24) · [第 23 条 · 工作日数余量](条文补录001.lean#L529) · [第 24 条 · 任一情形](条文补录001.lean#L542) · [第 25 条 · 阶段义务](条文补录501.lean#L67) · [第 26 条 · 责令事项核对](条文补录2601.lean#L12) · [第 27 条 · 责令改正主体](条文补录2201.lean#L77) · [第 28 条 · 倍数罚款](条文补录101.lean#L76) · [第 29 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 31 条 · 责令事项核对](条文补录2601.lean#L26) · [第 32 条 · 罚款区间](条文补录001.lean#L563) · [第 33 条 · 任一情形](条文补录001.lean#L581) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 35 条 · 罚款区间](数值规则.lean#L120) · [第 36 条 · 备选经办方的同案记录](条文补录12401.lean#L27) · [第 37 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 38 条 · 处理依据转引核对](条文补录13701.lean#L119) · [第 39 条 · 施行日](条文补录14201.lean#L129) |
-| [贵阳市医疗急救条例](原文/贵阳市医疗急救条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801784451609e6320) | 43 | [第 4 条 · 县级以上职责](条文补录701.lean#L66) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L484) · [第 7 条 · 村居委员会职责](条文补录701.lean#L79) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 10 条 · 工作日数余量](条文补录001.lean#L597) · [第 14 条 · 数量下限](条文补录101.lean#L90) · [第 15 条 · 分项义务](条文补录301.lean#L390) · [第 18 条 · 阶段义务](条文补录501.lean#L80) · [第 19 条 · 分句条件义务](条文补录601.lean#L92) · [第 21 条 · 阶段义务](条文补录501.lean#L93) · [第 26 条 · 义务](行为规范001.lean#L488) · [第 28 条 · 条件义务](条文补录401.lean#L93) · [第 29 条 · 义务](行为规范001.lean#L492) · [第 31 条 · 加强工作](条文补录1701.lean#L25) · [第 32 条 · 义务](行为规范001.lean#L496) · [第 33 条 · 义务](行为规范001.lean#L500) · [第 34 条 · 义务](行为规范001.lean#L504) · [第 35 条 · 义务](行为规范001.lean#L508) · [第 36 条 · 义务](行为规范001.lean#L512) · [第 38 条 · 禁止行为](条文补录001.lean#L611) · [第 39 条 · 罚款区间](数值规则.lean#L133) · [第 40 条 · 罚款区间](条文补录001.lean#L630) · [第 41 条 · 法律法规转致](条文补录1001.lean#L78) |
 | [贵阳市南明河保护规定](原文/贵阳市南明河保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a8dd278ae29ee) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 4 条 · 分项义务](条文补录301.lean#L415) · [第 5 条 · 分项义务](条文补录301.lean#L435) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 义务](行为规范001.lean#L519) · [第 8 条 · 义务](行为规范001.lean#L523) · [第 9 条 · 义务](行为规范001.lean#L527) · [第 10 条 · 义务](行为规范001.lean#L531) · [第 11 条 · 义务](行为规范001.lean#L535) · [第 12 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 13 条 · 将字限定与同案行为核对](条文补录8101.lean#L26) · [第 14 条 · 并列行为核对](条文补录2301.lean#L54) · [第 15 条 · 义务](行为规范001.lean#L539) · [第 16 条 · 义务](行为规范001.lean#L543) · [第 17 条 · 义务](行为规范001.lean#L547) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 19 条 · 条件义务](条文补录401.lean#L106) · [第 20 条 · 义务](行为规范001.lean#L551) · [第 21 条 · 义务](行为规范001.lean#L555) · [第 22 条 · 分项禁止](条文补录301.lean#L453) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 25 条 · 义务](行为规范001.lean#L559) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 27 条 · 县级以上职责](条文补录701.lean#L92) · [第 28 条 · 阶段义务](条文补录501.lean#L106) · [第 29 条 · 义务](行为规范001.lean#L563) · [第 30 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 31 条 · 义务](行为规范001.lean#L567) · [第 32 条 · 罚款区间](数值规则.lean#L146) · [第 33 条 · 罚款区间](条文补录001.lean#L646) · [第 34 条 · 法律法规转致](条文补录1001.lean#L91) · [第 35 条 · 施行日](条文补录14201.lean#L143) |
 | [贵阳市地下空间开发利用条例](原文/贵阳市地下空间开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017eee6c98f937d4) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 5 条 · 分项义务](条文补录301.lean#L474) · [第 6 条 · 直接负责事项](条文补录801.lean#L146) · [第 7 条 · 义务](行为规范001.lean#L62) · [第 8 条 · 明确事项核对](条文补录3001.lean#L25) · [第 9 条 · 明确事项核对](条文补录3001.lean#L38) · [第 10 条 · 条件义务](条文补录401.lean#L119) · [第 11 条 · 义务](行为规范001.lean#L66) · [第 12 条 · 义务](行为规范001.lean#L70) · [第 13 条 · 分句条件义务](条文补录601.lean#L105) · [第 14 条 · 按项核对择一事由](条文补录9301.lean#L63) · [第 15 条 · 义务](行为规范001.lean#L74) · [第 16 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 18 条 · 分句条件义务](条文补录601.lean#L118) · [第 19 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 20 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 21 条 · 阶段义务](条文补录501.lean#L119) · [第 22 条 · 鼓励事项](条文补录1501.lean#L96) · [第 23 条 · 前件与履行记录](条文补录10701.lean#L84) · [第 24 条 · 可选办理方式](条文补录3101.lean#L68) · [第 25 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 28 条 · 分项义务](条文补录301.lean#L495) · [第 29 条 · 义务](行为规范001.lean#L78) · [第 30 条 · 义务](行为规范001.lean#L82) · [第 31 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 32 条 · 义务](行为规范001.lean#L86) · [第 33 条 · 会同办理](条文补录1201.lean#L91) · [第 34 条 · 条件义务](条文补录401.lean#L132) · [第 35 条 · 处分对象及认定核对](条文补录13701.lean#L137) |
 | [贵阳市地方立法条例](原文/贵阳市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b36f2891279) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 3 条 · 清单义务适用](条文补录2001.lean#L83) · [第 4 条 · 按项核对可选方式](条文补录9301.lean#L80) · [第 5 条 · 本级或同级预算列入核对](条文补录12101.lean#L27) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 7 条 · 社会公开](条文补录1201.lean#L104) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 10 条 · 条件义务](条文补录401.lean#L145) · [第 11 条 · 决定审批主体](条文补录2201.lean#L90) · [第 12 条 · 清单许可适用](条文补录2001.lean#L97) · [第 13 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 16 条 · 条件义务](条文补录401.lean#L158) · [第 17 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 18 条 · 决定审批主体](条文补录2201.lean#L103) · [第 21 条 · 过半数](条文补录101.lean#L102) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 24 条 · 条件义务](条文补录401.lean#L171) · [第 25 条 · 过半数](条文补录101.lean#L115) · [第 26 条 · 决定审批主体](条文补录2201.lean#L116) · [第 27 条 · 决定审批主体](条文补录2201.lean#L129) · [第 28 条 · 可选办理方式](条文补录3101.lean#L96) · [第 29 条 · 邀请职责核对](条文补录2801.lean#L78) · [第 30 条 · 数量下限](条文补录101.lean#L130) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 32 条 · 条件义务](条文补录401.lean#L184) · [第 33 条 · 报告报送要求](条文补录2401.lean#L37) · [第 34 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 35 条 · 主体许可行为](条文补录901.lean#L90) · [第 36 条 · 过半数](条文补录101.lean#L143) · [第 37 条 · 日数余量](条文补录001.lean#L660) · [第 38 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 39 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 40 条 · 主体许可行为](条文补录901.lean#L103) · [第 41 条 · 条件义务](条文补录401.lean#L197) · [第 42 条 · 阶段义务](条文补录501.lean#L132) · [第 43 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 44 条 · 派员职责核对](条文补录2801.lean#L91) · [第 45 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 47 条 · 日数余量](条文补录001.lean#L674) · [第 48 条 · 条件义务](条文补录401.lean#L210) · [第 49 条 · 列举情形之一](条文补录301.lean#L516) · [第 50 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 51 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 52 条 · 所据情况和办理记录](条文补录10901.lean#L80) · [第 53 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 54 条 · 期限余量](数值规则.lean#L162) · [第 55 条 · 选项和选项分句分别核对](条文补录10301.lean#L44) · [第 56 条 · 可选申请及提议](条文补录3101.lean#L110) · [第 58 条 · 通知告知要求](条文补录2401.lean#L50) · [第 59 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 60 条 · 清单许可适用](条文补录2001.lean#L111) · [第 61 条 · 施行日](条文补录14201.lean#L157) |
 | [贵阳市城乡规划条例](原文/贵阳市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282040f761d2) | 46 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 3 条 · 清单义务适用](条文补录2001.lean#L125) · [第 4 条 · 协同职责核对](条文补录2801.lean#L104) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L112) · [第 6 条 · 普遍义务](条文补录701.lean#L105) · [第 7 条 · 义务](行为规范001.lean#L574) · [第 8 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 9 条 · 组织实施主体](条文补录2201.lean#L142) · [第 10 条 · 制定编制主体](条文补录2201.lean#L155) · [第 11 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 12 条 · 组织实施主体](条文补录2201.lean#L168) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 14 条 · 条件义务](条文补录401.lean#L223) · [第 15 条 · 条件义务](条文补录401.lean#L236) · [第 16 条 · 择一事由的触发](条文补录12801.lean#L131) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 18 条 · 义务](行为规范001.lean#L578) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 20 条 · 并列原则核对](条文补录1401.lean#L78) · [第 21 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 22 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 24 条 · 分项义务](条文补录301.lean#L536) · [第 25 条 · 事后履责分支核对](条文补录3701.lean#L40) · [第 26 条 · 规划方案核对](条文补录1401.lean#L91) · [第 27 条 · 清单义务适用](条文补录2001.lean#L139) · [第 28 条 · 报告报送要求](条文补录2401.lean#L63) · [第 29 条 · 期限余量](数值规则.lean#L175) · [第 30 条 · 阶段义务](条文补录501.lean#L145) · [第 31 条 · 条件义务](条文补录401.lean#L249) · [第 32 条 · 条件下的义务与禁止](条文补录601.lean#L157) · [第 33 条 · 条件义务](条文补录401.lean#L262) · [第 34 条 · 并列两项任务](条文补录1101.lean#L52) · [第 36 条 · 条件义务](条文补录401.lean#L275) · [第 37 条 · 日数余量](条文补录001.lean#L690) · [第 38 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 39 条 · 日数余量](条文补录001.lean#L704) · [第 40 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 41 条 · 罚款区间](条文补录001.lean#L718) · [第 42 条 · 责令事项核对](条文补录2601.lean#L40) · [第 43 条 · 数量下限](条文补录101.lean#L157) · [第 44 条 · 处理依据转引核对](条文补录13701.lean#L155) · [第 45 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 46 条 · 施行日](条文补录14201.lean#L171) |
 | [贵阳市城市供水用水规定](原文/贵阳市城市供水用水规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d3100b7166) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 可选参照与事项核对](条文补录8501.lean#L53) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L585) · [第 5 条 · 职责分工事项](条文补录801.lean#L161) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 7 条 · 义务](行为规范001.lean#L589) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 9 条 · 条件义务](条文补录401.lean#L288) · [第 10 条 · 提前量](条文补录101.lean#L168) · [第 11 条 · 分项义务](条文补录301.lean#L558) · [第 12 条 · 登记备案要求](条文补录2401.lean#L76) · [第 13 条 · 义务](行为规范001.lean#L593) · [第 14 条 · 禁止行为](条文补录001.lean#L731) · [第 15 条 · 阶段义务](条文补录501.lean#L158) · [第 16 条 · 期限余量](数值规则.lean#L189) · [第 17 条 · 办理管理主体](条文补录2201.lean#L181) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 20 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [第 21 条 · 分项禁止](条文补录301.lean#L577) · [第 22 条 · 罚款区间](条文补录001.lean#L750) · [第 23 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 24 条 · 罚款区间](条文补录001.lean#L769) · [第 25 条 · 罚款区间](条文补录001.lean#L785) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 27 条 · 任一情形](条文补录001.lean#L805) · [第 28 条 · 施行日](条文补录14201.lean#L185) |
 | [贵阳市城市公共客运管理条例](原文/贵阳市城市公共客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d193027132) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 6 条 · 义务](行为规范001.lean#L600) · [第 7 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 8 条 · 分句条件义务](条文补录601.lean#L170) · [第 10 条 · 依规办理核对](条文补录3801.lean#L40) · [第 11 条 · 义务](行为规范001.lean#L604) · [第 12 条 · 分项义务](条文补录301.lean#L600) · [第 13 条 · 义务](行为规范001.lean#L608) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 15 条 · 分项义务](条文补录301.lean#L621) · [第 16 条 · 分项义务](条文补录301.lean#L644) · [第 17 条 · 分项义务](条文补录301.lean#L665) · [第 18 条 · 任一情形](条文补录001.lean#L822) · [第 19 条 · 任一情形](条文补录001.lean#L840) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 21 条 · 期限余量](数值规则.lean#L202) · [第 22 条 · 周期办理](条文补录1201.lean#L117) · [第 23 条 · 义务](行为规范001.lean#L612) · [第 24 条 · 清单禁止适用](条文补录2001.lean#L153) · [第 25 条 · 清单禁止适用](条文补录2001.lean#L167) · [第 26 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 27 条 · 处分对象及认定核对](条文补录13701.lean#L173) · [第 28 条 · 倍数罚款](条文补录101.lean#L188) · [第 29 条 · 罚款区间](条文补录001.lean#L858) · [第 30 条 · 罚款区间](条文补录001.lean#L872) · [第 31 条 · 罚款区间](条文补录001.lean#L885) · [第 32 条 · 罚款区间](条文补录001.lean#L899) · [第 33 条 · 罚款区间](条文补录001.lean#L912) · [第 34 条 · 分项释义同一对象核对](条文补录9201.lean#L26) · [第 35 条 · 施行日](条文补录14201.lean#L199) |
-| [贵阳市城市市容和环境卫生管理办法](原文/贵阳市城市市容和环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0655d0d150ef2) | 34 | [第 3 条 · 分工和明示地域核对](条文补录6801.lean#L40) · [第 4 条 · 义务](行为规范001.lean#L619) · [第 5 条 · 义务](行为规范001.lean#L623) · [第 6 条 · 义务](行为规范001.lean#L627) · [第 7 条 · 日数余量](条文补录001.lean#L925) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 公示公开要求](条文补录2401.lean#L89) · [第 10 条 · 清单禁止适用](条文补录2001.lean#L181) · [第 11 条 · 义务](行为规范001.lean#L631) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 13 条 · 日数余量](条文补录001.lean#L940) · [第 14 条 · 分项义务](条文补录301.lean#L685) · [第 15 条 · 分项义务](条文补录301.lean#L708) · [第 16 条 · 日数余量](条文补录001.lean#L957) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 18 条 · 条件许可行为](条文补录901.lean#L116) · [第 21 条 · 义务](行为规范001.lean#L635) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 23 条 · 依规办理核对](条文补录3801.lean#L54) · [第 24 条 · 分项义务](条文补录301.lean#L728) · [第 25 条 · 期限余量](数值规则.lean#L218) · [第 26 条 · 条件义务](条文补录401.lean#L301) · [第 27 条 · 罚款区间](条文补录001.lean#L970) · [第 28 条 · 罚款区间](条文补录001.lean#L983) · [第 29 条 · 罚款区间](条文补录001.lean#L1000) · [第 30 条 · 任一情形](条文补录001.lean#L1013) · [第 31 条 · 罚款区间](条文补录001.lean#L1033) · [第 32 条 · 任一情形](条文补录001.lean#L1046) · [第 34 条 · 施行日](条文补录14201.lean#L213) |
 | [贵阳市城市节约用水管理条例](原文/贵阳市城市节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0655b69f31d64) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L68) · [第 3 条 · 各级职责](条文补录701.lean#L118) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L55) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L642) · [第 9 条 · 义务](行为规范001.lean#L646) · [第 10 条 · 可选决策程序](条文补录3101.lean#L124) · [第 11 条 · 条件义务](条文补录401.lean#L314) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 13 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 14 条 · 并列时效核对](条文补录2301.lean#L68) · [第 15 条 · 义务](行为规范001.lean#L650) · [第 16 条 · 义务](行为规范001.lean#L654) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 19 条 · 制定编制主体](条文补录2201.lean#L194) · [第 20 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 21 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 22 条 · 条件义务](条文补录401.lean#L327) · [第 23 条 · 阶段义务](条文补录501.lean#L171) · [第 24 条 · 义务限定核对·用途限定](条文补录10001.lean#L54) · [第 25 条 · 罚款区间](数值规则.lean#L235) · [第 27 条 · 办理程度核对](条文补录2501.lean#L65) · [第 28 条 · 处分对象及认定核对](条文补录13701.lean#L191) · [第 29 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 30 条 · 施行日](条文补录14201.lean#L227) |
-| [贵阳市城市轨道交通条例](原文/贵阳市城市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a17c294f2d7dba) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L748) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L661) · [第 6 条 · 明示办理依据和办理记录](条文补录10901.lean#L97) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 9 条 · 并列两项任务](条文补录1101.lean#L65) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 11 条 · 分句条件义务](条文补录601.lean#L196) · [第 12 条 · 义务](行为规范001.lean#L665) · [第 13 条 · 义务](行为规范001.lean#L669) · [第 14 条 · 义务](行为规范001.lean#L673) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 18 条 · 条件许可行为](条文补录901.lean#L129) · [第 20 条 · 会同分工核对](条文补录4401.lean#L12) · [第 22 条 · 分项义务](条文补录301.lean#L764) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 25 条 · 分项禁止](条文补录301.lean#L781) · [第 26 条 · 分项义务](条文补录301.lean#L811) · [第 27 条 · 义务](行为规范001.lean#L677) · [第 28 条 · 义务](行为规范001.lean#L681) · [第 29 条 · 义务](行为规范001.lean#L685) · [第 30 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 31 条 · 义务](行为规范001.lean#L689) · [第 32 条 · 义务与禁止](条文补录601.lean#L235) · [第 33 条 · 分句条件义务](条文补录601.lean#L248) · [第 34 条 · 条件义务](条文补录401.lean#L340) · [第 36 条 · 及时办理](条文补录1201.lean#L130) · [第 37 条 · 期限余量](数值规则.lean#L255) · [第 39 条 · 组织实施主体](条文补录2201.lean#L207) · [第 40 条 · 行动优先性核对](条文补录2501.lean#L78) · [第 41 条 · 通过字限定与同案行为核对](条文补录8101.lean#L56) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 43 条 · 并列行为核对](条文补录2301.lean#L82) · [第 44 条 · 制定文件](条文补录1601.lean#L51) · [第 45 条 · 义务](行为规范001.lean#L693) · [第 46 条 · 及时办理](条文补录1201.lean#L143) · [第 47 条 · 及时办理](条文补录1201.lean#L156) · [第 48 条 · 罚款区间](条文补录001.lean#L1066) · [第 49 条 · 罚款区间](条文补录001.lean#L1079) · [第 50 条 · 任一情形](条文补录001.lean#L1093) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L209) · [第 52 条 · 同版引款前件](条文补录10201.lean#L12) · [第 53 条 · 罚款区间](条文补录001.lean#L1110) · [第 55 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 56 条 · 法律法规转致](条文补录1001.lean#L104) · [第 57 条 · 施行日](条文补录14201.lean#L244) |
-| [贵阳市城镇养犬管理条例](原文/贵阳市城镇养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d019077e192171a01) | 49 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 义务](行为规范001.lean#L700) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 9 条 · 义务](行为规范001.lean#L704) · [第 10 条 · 分项义务](条文补录301.lean#L834) · [第 11 条 · 分项义务](条文补录301.lean#L856) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 13 条 · 分项义务](条文补录301.lean#L879) · [第 14 条 · 直接负责事项](条文补录801.lean#L176) · [第 15 条 · 分项义务](条文补录301.lean#L898) · [第 16 条 · 并列两项任务](条文补录1101.lean#L78) · [第 18 条 · 日数余量](条文补录001.lean#L1123) · [第 19 条 · 阶段义务](条文补录501.lean#L184) · [第 22 条 · 义务](行为规范001.lean#L708) · [第 23 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 24 条 · 期限余量](数值规则.lean#L269) · [第 25 条 · 任一情形](条文补录001.lean#L1141) · [第 26 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 27 条 · 分项义务](条文补录301.lean#L918) · [第 28 条 · 分项义务](条文补录301.lean#L939) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 30 条 · 分句条件义务](条文补录601.lean#L274) · [第 31 条 · 条件许可行为](条文补录901.lean#L142) · [第 32 条 · 鼓励事项](条文补录1501.lean#L110) · [第 34 条 · 分项义务](条文补录301.lean#L962) · [第 35 条 · 义务](行为规范001.lean#L712) · [第 36 条 · 日数余量](条文补录001.lean#L1159) · [第 37 条 · 鼓励事项](条文补录1501.lean#L124) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 39 条 · 罚款区间](条文补录001.lean#L1180) · [第 40 条 · 罚款区间](条文补录001.lean#L1197) · [第 41 条 · 罚款区间](条文补录001.lean#L1213) · [第 42 条 · 罚款区间](条文补录001.lean#L1235) · [第 43 条 · 罚款区间](条文补录001.lean#L1248) · [第 44 条 · 罚款区间](条文补录001.lean#L1263) · [第 45 条 · 罚款区间](条文补录001.lean#L1280) · [第 47 条 · 处分对象及认定核对](条文补录13701.lean#L227) · [第 48 条 · 法律法规转致](条文补录1001.lean#L117) · [第 49 条 · 施行日](条文补录14201.lean#L258) |
-| [贵阳市城镇居住区配套养老服务设施建设管理规定](原文/贵阳市城镇居住区配套养老服务设施建设管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ee4db93d90b75) | 15 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 3 条 · 分项义务](条文补录301.lean#L984) · [第 4 条 · 义务](行为规范001.lean#L719) · [第 5 条 · 义务](行为规范001.lean#L723) · [第 6 条 · 阶段义务](条文补录501.lean#L197) · [第 7 条 · 条件义务](条文补录401.lean#L353) · [第 8 条 · 分项义务](条文补录301.lean#L1005) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 10 条 · 条件义务](条文补录401.lean#L366) · [第 11 条 · 分句条件义务](条文补录601.lean#L287) · [第 12 条 · 条件义务](条文补录401.lean#L379) · [第 13 条 · 义务](行为规范001.lean#L727) · [第 14 条 · 义务](行为规范001.lean#L731) · [第 15 条 · 施行日](条文补录001.lean#L1293) |
+| [贵阳市城市轨道交通条例](原文/贵阳市城市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a17c294f2d7dba) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L748) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L661) · [第 6 条 · 明示办理依据和办理记录](条文补录10901.lean#L97) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 9 条 · 并列两项任务](条文补录1101.lean#L65) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 11 条 · 分句条件义务](条文补录601.lean#L196) · [第 12 条 · 义务](行为规范001.lean#L665) · [第 13 条 · 义务](行为规范001.lean#L669) · [第 14 条 · 义务](行为规范001.lean#L673) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 18 条 · 条件许可行为](条文补录901.lean#L129) · [第 20 条 · 会同分工核对](条文补录4401.lean#L12) · [第 22 条 · 分项义务](条文补录301.lean#L764) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 25 条 · 分项禁止](条文补录301.lean#L781) · [第 26 条 · 分项义务](条文补录301.lean#L811) · [第 27 条 · 义务](行为规范001.lean#L677) · [第 28 条 · 义务](行为规范001.lean#L681) · [第 29 条 · 义务](行为规范001.lean#L685) · [第 30 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 31 条 · 义务](行为规范001.lean#L689) · [第 32 条 · 义务与禁止](条文补录601.lean#L235) · [第 33 条 · 分句条件义务](条文补录601.lean#L248) · [第 34 条 · 条件义务](条文补录401.lean#L340) · [第 36 条 · 及时办理](条文补录1201.lean#L130) · [第 37 条 · 期限余量](数值规则.lean#L255) · [第 38 条 · 报请批准或通过与结果记录](条文补录14807.lean#L13) · [第 39 条 · 组织实施主体](条文补录2201.lean#L207) · [第 40 条 · 行动优先性核对](条文补录2501.lean#L78) · [第 41 条 · 通过字限定与同案行为核对](条文补录8101.lean#L56) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 43 条 · 并列行为核对](条文补录2301.lean#L82) · [第 44 条 · 制定文件](条文补录1601.lean#L51) · [第 45 条 · 义务](行为规范001.lean#L693) · [第 46 条 · 及时办理](条文补录1201.lean#L143) · [第 47 条 · 及时办理](条文补录1201.lean#L156) · [第 48 条 · 罚款区间](条文补录001.lean#L1066) · [第 49 条 · 罚款区间](条文补录001.lean#L1079) · [第 50 条 · 任一情形](条文补录001.lean#L1093) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L209) · [第 52 条 · 同版引款前件](条文补录10201.lean#L12) · [第 53 条 · 罚款区间](条文补录001.lean#L1110) · [第 55 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 56 条 · 法律法规转致](条文补录1001.lean#L104) · [第 57 条 · 施行日](条文补录14201.lean#L244) |
+| [贵阳市城镇养犬管理条例](原文/贵阳市城镇养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d019077e192171a01) | 49 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 义务](行为规范001.lean#L700) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 9 条 · 义务](行为规范001.lean#L704) · [第 10 条 · 分项义务](条文补录301.lean#L834) · [第 11 条 · 分项义务](条文补录301.lean#L856) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 13 条 · 分项义务](条文补录301.lean#L879) · [第 14 条 · 直接负责事项](条文补录801.lean#L176) · [第 15 条 · 分项义务](条文补录301.lean#L898) · [第 16 条 · 并列两项任务](条文补录1101.lean#L78) · [第 18 条 · 日数余量](条文补录001.lean#L1123) · [第 19 条 · 阶段义务](条文补录501.lean#L184) · [第 20 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 21 条 · 完整前件与应办分支](条文补录14804.lean#L11) · [第 22 条 · 义务](行为规范001.lean#L708) · [第 23 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 24 条 · 期限余量](数值规则.lean#L269) · [第 25 条 · 任一情形](条文补录001.lean#L1141) · [第 26 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 27 条 · 分项义务](条文补录301.lean#L918) · [第 28 条 · 分项义务](条文补录301.lean#L939) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 30 条 · 分句条件义务](条文补录601.lean#L274) · [第 31 条 · 条件许可行为](条文补录901.lean#L142) · [第 32 条 · 鼓励事项](条文补录1501.lean#L110) · [第 34 条 · 分项义务](条文补录301.lean#L962) · [第 35 条 · 义务](行为规范001.lean#L712) · [第 36 条 · 日数余量](条文补录001.lean#L1159) · [第 37 条 · 鼓励事项](条文补录1501.lean#L124) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 39 条 · 罚款区间](条文补录001.lean#L1180) · [第 40 条 · 罚款区间](条文补录001.lean#L1197) · [第 41 条 · 罚款区间](条文补录001.lean#L1213) · [第 42 条 · 罚款区间](条文补录001.lean#L1235) · [第 43 条 · 罚款区间](条文补录001.lean#L1248) · [第 44 条 · 罚款区间](条文补录001.lean#L1263) · [第 45 条 · 罚款区间](条文补录001.lean#L1280) · [第 47 条 · 处分对象及认定核对](条文补录13701.lean#L227) · [第 48 条 · 法律法规转致](条文补录1001.lean#L117) · [第 49 条 · 施行日](条文补录14201.lean#L258) |
+| [贵阳市城镇居住区配套养老服务设施建设管理规定](原文/贵阳市城镇居住区配套养老服务设施建设管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ee4db93d90b75) | 15 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 直接适用与事项核对](条文补录14802.lean#L25) · [第 3 条 · 分项义务](条文补录301.lean#L984) · [第 4 条 · 义务](行为规范001.lean#L719) · [第 5 条 · 义务](行为规范001.lean#L723) · [第 6 条 · 阶段义务](条文补录501.lean#L197) · [第 7 条 · 条件义务](条文补录401.lean#L353) · [第 8 条 · 分项义务](条文补录301.lean#L1005) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 10 条 · 条件义务](条文补录401.lean#L366) · [第 11 条 · 分句条件义务](条文补录601.lean#L287) · [第 12 条 · 条件义务](条文补录401.lean#L379) · [第 13 条 · 义务](行为规范001.lean#L727) · [第 14 条 · 义务](行为规范001.lean#L731) · [第 15 条 · 施行日](条文补录001.lean#L1293) |
 | [贵阳市城镇生活垃圾分类管理条例](原文/贵阳市城镇生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a065602dfa6626) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 村居委员会职责](条文补录701.lean#L131) · [第 4 条 · 并列义务](条文补录401.lean#L392) · [第 5 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L72) · [第 6 条 · 主体许可行为](条文补录901.lean#L155) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 8 条 · 义务](行为规范001.lean#L738) · [第 9 条 · 条件义务](条文补录401.lean#L405) · [第 10 条 · 鼓励事项](条文补录1501.lean#L138) · [第 11 条 · 条件义务](条文补录401.lean#L418) · [第 12 条 · 阶段义务](条文补录501.lean#L210) · [第 13 条 · 义务](行为规范001.lean#L742) · [第 14 条 · 结合情形核对](条文补录2701.lean#L64) · [第 15 条 · 加强工作](条文补录1701.lean#L38) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 18 条 · 鼓励事项](条文补录1501.lean#L152) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 20 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 21 条 · 义务](行为规范001.lean#L746) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 23 条 · 分项义务](条文补录301.lean#L1028) · [第 24 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 26 条 · 分项义务](条文补录301.lean#L1049) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 29 条 · 条件义务](条文补录401.lean#L431) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 31 条 · 条件义务](条文补录401.lean#L444) · [第 32 条 · 分项义务](条文补录301.lean#L1071) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L313) · [第 34 条 · 条件义务](条文补录401.lean#L457) · [第 35 条 · 义务](行为规范001.lean#L750) · [第 36 条 · 义务](行为规范001.lean#L754) · [第 37 条 · 并列义务](条文补录401.lean#L470) · [第 38 条 · 义务](行为规范001.lean#L758) · [第 39 条 · 并列两项任务](条文补录1101.lean#L91) · [第 40 条 · 阶段义务](条文补录501.lean#L223) · [第 41 条 · 义务](行为规范001.lean#L762) · [第 42 条 · 罚款区间](条文补录001.lean#L1306) · [第 43 条 · 罚款区间](条文补录001.lean#L1320) · [第 44 条 · 罚款区间](数值规则.lean#L282) · [第 45 条 · 罚款区间](条文补录001.lean#L1340) · [第 46 条 · 罚款区间](条文补录001.lean#L1361) · [第 47 条 · 任一情形](条文补录001.lean#L1382) · [第 48 条 · 法律法规转致](条文补录1001.lean#L130) · [第 49 条 · 处分对象及认定核对](条文补录13701.lean#L245) · [第 51 条 · 施行日](条文补录14201.lean#L272) |
-| [贵阳市大数据安全管理条例](原文/贵阳市大数据安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d46ced7a0a) | 37 | [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L129) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L769) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L146) · [第 9 条 · 义务](行为规范001.lean#L773) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L777) · [第 12 条 · 义务](行为规范001.lean#L781) · [第 13 条 · 义务](行为规范001.lean#L785) · [第 14 条 · 义务](行为规范001.lean#L789) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 17 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L793) · [第 20 条 · 义务](行为规范001.lean#L797) · [第 21 条 · 阶段义务](条文补录501.lean#L236) · [第 22 条 · 并列两项任务](条文补录1101.lean#L104) · [第 23 条 · 义务](行为规范001.lean#L801) · [第 24 条 · 义务](行为规范001.lean#L805) · [第 25 条 · 及时办理](条文补录1201.lean#L169) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 27 条 · 义务](行为规范001.lean#L809) · [第 28 条 · 义务](行为规范001.lean#L813) · [第 29 条 · 义务](行为规范001.lean#L817) · [第 30 条 · 义务](行为规范001.lean#L821) · [第 31 条 · 义务](行为规范001.lean#L825) · [第 32 条 · 并列义务](条文补录401.lean#L483) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 34 条 · 罚款区间](数值规则.lean#L295) · [第 36 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 37 条 · 施行日](条文补录14201.lean#L286) |
+| [贵阳市大数据安全管理条例](原文/贵阳市大数据安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d46ced7a0a) | 37 | [第 2 条 · 地域边界与适用事项比对](条文补录14808.lean#L11) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L129) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L769) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L146) · [第 9 条 · 义务](行为规范001.lean#L773) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L777) · [第 12 条 · 义务](行为规范001.lean#L781) · [第 13 条 · 义务](行为规范001.lean#L785) · [第 14 条 · 义务](行为规范001.lean#L789) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 17 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L793) · [第 20 条 · 义务](行为规范001.lean#L797) · [第 21 条 · 阶段义务](条文补录501.lean#L236) · [第 22 条 · 并列两项任务](条文补录1101.lean#L104) · [第 23 条 · 义务](行为规范001.lean#L801) · [第 24 条 · 义务](行为规范001.lean#L805) · [第 25 条 · 及时办理](条文补录1201.lean#L169) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 27 条 · 义务](行为规范001.lean#L809) · [第 28 条 · 义务](行为规范001.lean#L813) · [第 29 条 · 义务](行为规范001.lean#L817) · [第 30 条 · 义务](行为规范001.lean#L821) · [第 31 条 · 义务](行为规范001.lean#L825) · [第 32 条 · 并列义务](条文补录401.lean#L483) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 34 条 · 罚款区间](数值规则.lean#L295) · [第 36 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 37 条 · 施行日](条文补录14201.lean#L286) |
 | [贵阳市大气污染防治办法](原文/贵阳市大气污染防治办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0655ed8bd6615) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L1094) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L163) · [第 4 条 · 县级以上职责](条文补录701.lean#L157) · [第 5 条 · 义务](行为规范001.lean#L832) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L166) · [第 7 条 · 义务](行为规范001.lean#L836) · [第 8 条 · 义务](行为规范001.lean#L840) · [第 9 条 · 义务](行为规范001.lean#L844) · [第 10 条 · 义务](行为规范001.lean#L848) · [第 11 条 · 义务](行为规范001.lean#L852) · [第 12 条 · 并列公开核对](条文补录2301.lean#L96) · [第 13 条 · 义务](行为规范001.lean#L856) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 15 条 · 并列行为核对](条文补录2301.lean#L110) · [第 16 条 · 义务](行为规范001.lean#L860) · [第 18 条 · 义务](行为规范001.lean#L864) · [第 19 条 · 义务](行为规范001.lean#L868) · [第 20 条 · 义务](行为规范001.lean#L872) · [第 21 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 22 条 · 数量下限](条文补录101.lean#L202) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 24 条 · 分项义务](条文补录301.lean#L1110) · [第 25 条 · 分项义务](条文补录301.lean#L1128) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 27 条 · 义务](行为规范001.lean#L876) · [第 28 条 · 标准规范核对](条文补录1401.lean#L104) · [第 29 条 · 标准规范核对](条文补录1401.lean#L117) · [第 30 条 · 义务限定核对·原则要求](条文补录10001.lean#L75) · [第 31 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 32 条 · 通知告知要求](条文补录2401.lean#L102) · [第 33 条 · 分项义务](条文补录301.lean#L1152) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 35 条 · 罚款区间](数值规则.lean#L308) · [第 36 条 · 任一情形](条文补录001.lean#L1397) · [第 37 条 · 罚款区间](条文补录001.lean#L1412) · [第 38 条 · 罚款区间](条文补录001.lean#L1428) · [第 39 条 · 责令事项及前提核对](条文补录13701.lean#L263) · [第 40 条 · 任一情形](条文补录001.lean#L1449) · [第 41 条 · 责令事项核对](条文补录2601.lean#L54) · [第 42 条 · 罚款区间](条文补录001.lean#L1464) · [第 43 条 · 罚款区间](条文补录001.lean#L1480) · [第 44 条 · 法律法规转致](条文补录1001.lean#L143) · [第 46 条 · 施行日](条文补录14201.lean#L300) |
 | [贵阳市实施《中华人民共和国国家通用语言文字法》办法](原文/贵阳市实施《中华人民共和国国家通用语言文字法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d158ef798b) | 17 | [第 2 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 3 条 · 义务](行为规范001.lean#L93) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 5 条 · 义务](行为规范001.lean#L97) · [第 7 条 · 可选办理方式](条文补录3101.lean#L138) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 10 条 · 并列三项任务](条文补录1101.lean#L117) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 12 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 15 条 · 另有规定例外核对](条文补录8001.lean#L56) · [第 16 条 · 处理依据转引核对](条文补录13701.lean#L281) · [第 17 条 · 施行日](条文补录14201.lean#L314) |
-| [贵阳市市政设施管理办法](原文/贵阳市市政设施管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d109d07103) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 5 条 · 标准规范核对](条文补录1401.lean#L130) · [第 6 条 · 义务](行为规范001.lean#L883) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 8 条 · 直接负责事项](条文补录801.lean#L206) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 10 条 · 参加职责核对](条文补录2801.lean#L117) · [第 11 条 · 义务](行为规范001.lean#L887) · [第 12 条 · 义务](行为规范001.lean#L891) · [第 13 条 · 条件义务](条文补录401.lean#L496) · [第 14 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 15 条 · 期限余量](数值规则.lean#L321) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 17 条 · 禁止行为](条文补录001.lean#L1493) · [第 19 条 · 分项义务](条文补录301.lean#L1172) · [第 22 条 · 并列行为核对](条文补录2301.lean#L124) · [第 23 条 · 分项义务](条文补录301.lean#L1191) · [第 26 条 · 必经手续要求](条文补录3501.lean#L13) · [第 27 条 · 立即办理](条文补录1201.lean#L182) · [第 28 条 · 禁止行为](条文补录001.lean#L1517) · [第 29 条 · 清单义务适用](条文补录2001.lean#L195) · [第 31 条 · 事项发生阶段核对](条文补录7001.lean#L41) · [第 32 条 · 阶段禁止](条文补录501.lean#L249) · [第 33 条 · 禁止行为](条文补录001.lean#L1537) · [第 34 条 · 必经手续要求](条文补录3501.lean#L27) · [第 35 条 · 及时办理](条文补录1201.lean#L195) · [第 37 条 · 罚款区间](条文补录001.lean#L1555) · [第 38 条 · 罚款区间](条文补录001.lean#L1571) · [第 40 条 · 履职行为处分核对](条文补录3401.lean#L26) |
+| [贵阳市市政设施管理办法](原文/贵阳市市政设施管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d109d07103) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 5 条 · 标准规范核对](条文补录1401.lean#L130) · [第 6 条 · 义务](行为规范001.lean#L883) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 8 条 · 直接负责事项](条文补录801.lean#L206) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 10 条 · 参加职责核对](条文补录2801.lean#L117) · [第 11 条 · 义务](行为规范001.lean#L887) · [第 12 条 · 义务](行为规范001.lean#L891) · [第 13 条 · 条件义务](条文补录401.lean#L496) · [第 14 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 15 条 · 期限余量](数值规则.lean#L321) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 17 条 · 禁止行为](条文补录001.lean#L1493) · [第 18 条 · 在字限定与同案行为核对](条文补录14803.lean#L11) · [第 19 条 · 分项义务](条文补录301.lean#L1172) · [第 22 条 · 并列行为核对](条文补录2301.lean#L124) · [第 23 条 · 分项义务](条文补录301.lean#L1191) · [第 26 条 · 必经手续要求](条文补录3501.lean#L13) · [第 27 条 · 立即办理](条文补录1201.lean#L182) · [第 28 条 · 禁止行为](条文补录001.lean#L1517) · [第 29 条 · 清单义务适用](条文补录2001.lean#L195) · [第 31 条 · 事项发生阶段核对](条文补录7001.lean#L41) · [第 32 条 · 阶段禁止](条文补录501.lean#L249) · [第 33 条 · 禁止行为](条文补录001.lean#L1537) · [第 34 条 · 必经手续要求](条文补录3501.lean#L27) · [第 35 条 · 及时办理](条文补录1201.lean#L195) · [第 37 条 · 罚款区间](条文补录001.lean#L1555) · [第 38 条 · 罚款区间](条文补录001.lean#L1571) · [第 40 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 41 条 · 施行日](条文补录14401.lean#L14) |
 | [贵阳市建设工程安全生产管理规定](原文/贵阳市建设工程安全生产管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d24397713e) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 3 条 · 分工和明示地域核对](条文补录6801.lean#L70) · [第 4 条 · 义务](行为规范001.lean#L898) · [第 5 条 · 报告报送要求](条文补录2401.lean#L115) · [第 6 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 7 条 · 工作日数余量](条文补录001.lean#L1589) · [第 8 条 · 义务](行为规范001.lean#L902) · [第 10 条 · 分句条件义务](条文补录601.lean#L339) · [第 11 条 · 义务](行为规范001.lean#L906) · [第 12 条 · 条件禁止](条文补录401.lean#L509) · [第 13 条 · 工作日数余量](条文补录001.lean#L1603) · [第 14 条 · 规定要求核对](条文补录1401.lean#L143) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 17 条 · 及时办理](条文补录1201.lean#L208) · [第 18 条 · 期限余量](数值规则.lean#L336) · [第 19 条 · 义务](行为规范001.lean#L910) · [第 20 条 · 数量下限](条文补录101.lean#L223) · [第 21 条 · 义务](行为规范001.lean#L914) · [第 22 条 · 条件义务](条文补录401.lean#L522) · [第 23 条 · 罚款区间](条文补录001.lean#L1620) · [第 24 条 · 罚款区间](条文补录001.lean#L1636) · [第 25 条 · 罚款区间](条文补录001.lean#L1651) · [第 26 条 · 罚款区间](条文补录001.lean#L1664) · [第 27 条 · 罚款区间](条文补录001.lean#L1680) · [第 28 条 · 处分对象及认定核对](条文补录13701.lean#L299) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L317) · [第 30 条 · 排除适用与事项核对](条文补录8501.lean#L109) · [第 31 条 · 施行日](条文补录14201.lean#L328) |
-| [贵阳市建设工程抗震管理办法](原文/贵阳市建设工程抗震管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d377cf7178) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L1212) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 义务](行为规范001.lean#L921) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 8 条 · 条件义务](条文补录401.lean#L535) · [第 9 条 · 标准规范核对](条文补录1401.lean#L156) · [第 11 条 · 阶段义务](条文补录501.lean#L262) · [第 12 条 · 义务限定核对·依据或标准](条文补录10001.lean#L96) · [第 13 条 · 规划方案核对](条文补录1401.lean#L169) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 15 条 · 义务](行为规范001.lean#L925) · [第 16 条 · 政策表述与资格](条文补录1901.lean#L223) · [第 17 条 · 义务](行为规范001.lean#L929) · [第 18 条 · 并列义务](条文补录401.lean#L548) · [第 19 条 · 义务](行为规范001.lean#L933) · [第 20 条 · 分项义务](条文补录301.lean#L1230) · [第 21 条 · 义务](行为规范001.lean#L937) · [第 22 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 23 条 · 并列义务](条文补录401.lean#L561) · [第 24 条 · 罚款区间](数值规则.lean#L352) · [第 25 条 · 罚款区间](条文补录001.lean#L1693) · [第 26 条 · 罚款区间](条文补录001.lean#L1706) · [第 27 条 · 赔偿和致损归属核对](条文补录13701.lean#L335) · [第 28 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 29 条 · 处分对象及认定核对](条文补录13701.lean#L353) · [第 31 条 · 施行日](条文补录14201.lean#L342) |
+| [贵阳市建设工程抗震管理办法](原文/贵阳市建设工程抗震管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d377cf7178) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L1212) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 义务](行为规范001.lean#L921) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 7 条 · 转引依据与办理记录](条文补录14805.lean#L10) · [第 8 条 · 条件义务](条文补录401.lean#L535) · [第 9 条 · 标准规范核对](条文补录1401.lean#L156) · [第 11 条 · 阶段义务](条文补录501.lean#L262) · [第 12 条 · 义务限定核对·依据或标准](条文补录10001.lean#L96) · [第 13 条 · 规划方案核对](条文补录1401.lean#L169) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 15 条 · 义务](行为规范001.lean#L925) · [第 16 条 · 政策表述与资格](条文补录1901.lean#L223) · [第 17 条 · 义务](行为规范001.lean#L929) · [第 18 条 · 并列义务](条文补录401.lean#L548) · [第 19 条 · 义务](行为规范001.lean#L933) · [第 20 条 · 分项义务](条文补录301.lean#L1230) · [第 21 条 · 义务](行为规范001.lean#L937) · [第 22 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 23 条 · 并列义务](条文补录401.lean#L561) · [第 24 条 · 罚款区间](数值规则.lean#L352) · [第 25 条 · 罚款区间](条文补录001.lean#L1693) · [第 26 条 · 罚款区间](条文补录001.lean#L1706) · [第 27 条 · 赔偿和致损归属核对](条文补录13701.lean#L335) · [第 28 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 29 条 · 处分对象及认定核对](条文补录13701.lean#L353) · [第 31 条 · 施行日](条文补录14201.lean#L342) |
 | [贵阳市建设生态文明城市条例](原文/贵阳市建设生态文明城市条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0655e389b1d8f) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L96) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L92) · [第 5 条 · 分项义务](条文补录301.lean#L1250) · [第 6 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 并列两项任务](条文补录1101.lean#L130) · [第 8 条 · 义务](行为规范001.lean#L944) · [第 9 条 · 明确事项核对](条文补录3001.lean#L51) · [第 10 条 · 义务](行为规范001.lean#L948) · [第 11 条 · 明确事项核对](条文补录3001.lean#L64) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 13 条 · 义务](行为规范001.lean#L952) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 17 条 · 义务和义务分句分别核对](条文补录10301.lean#L76) · [第 20 条 · 义务](行为规范001.lean#L956) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 23 条 · 禁止行为](条文补录001.lean#L1719) · [第 26 条 · 履行方式限定核对](条文补录6201.lean#L42) · [第 27 条 · 义务](行为规范001.lean#L960) · [第 28 条 · 制定编制主体](条文补录2201.lean#L220) · [第 29 条 · 可选办理方式](条文补录3101.lean#L152) · [第 30 条 · 制定编制主体](条文补录2201.lean#L233) · [第 31 条 · 义务](行为规范001.lean#L964) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 33 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 35 条 · 并列两项任务](条文补录1101.lean#L143) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 37 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 38 条 · 义务](行为规范001.lean#L968) · [第 40 条 · 及时办理](条文补录1201.lean#L221) · [第 41 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 42 条 · 任一情形](条文补录001.lean#L1740) · [第 43 条 · 罚款区间](条文补录001.lean#L1762) · [第 44 条 · 完整前件与可选分支](条文补录13201.lean#L45) · [第 45 条 · 罚款区间](条文补录001.lean#L1783) · [第 46 条 · 罚款区间](数值规则.lean#L365) · [第 48 条 · 施行日](条文补录14201.lean#L356) |
 | [贵阳市志愿服务保障规定](原文/贵阳市志愿服务保障规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193bf2835796cbe) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L1272) · [第 3 条 · 义务](行为规范001.lean#L975) · [第 4 条 · 义务](行为规范001.lean#L979) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 7 条 · 义务](行为规范001.lean#L983) · [第 8 条 · 义务](行为规范001.lean#L987) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 11 条 · 并列行为核对](条文补录2301.lean#L138) · [第 12 条 · 任一情形](条文补录001.lean#L1798) · [第 13 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 14 条 · 分句条件义务](条文补录601.lean#L352) · [第 16 条 · 义务](行为规范001.lean#L991) · [第 17 条 · 条件禁止](条文补录401.lean#L574) · [第 18 条 · 施行日](条文补录001.lean#L1818) |
 | [贵阳市房屋专项维修资金管理条例](原文/贵阳市房屋专项维修资金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cf14f69c10522) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L251) · [第 5 条 · 办理程度核对](条文补录2501.lean#L104) · [第 6 条 · 按项核对办理规定](条文补录9301.lean#L199) · [第 7 条 · 按项核对办理规定](条文补录9301.lean#L216) · [第 8 条 · 条件义务](条文补录401.lean#L587) · [第 9 条 · 可选行为记录](条文补录9901.lean#L12) · [第 10 条 · 制定编制主体](条文补录2201.lean#L246) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 13 条 · 数量下限](条文补录101.lean#L234) · [第 14 条 · 日数余量](条文补录001.lean#L1831) · [第 15 条 · 任一情形](条文补录001.lean#L1854) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 18 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 20 条 · 条件义务](条文补录401.lean#L600) · [第 21 条 · 工作日数余量](条文补录001.lean#L1870) · [第 22 条 · 日数余量](条文补录001.lean#L1891) · [第 23 条 · 任一情形](条文补录001.lean#L1908) · [第 24 条 · 完整前件与适用依据分支](条文补录13201.lean#L62) · [第 26 条 · 期限余量](数值规则.lean#L378) · [第 27 条 · 列举禁令的行为命中](条文补录12801.lean#L148) · [第 29 条 · 义务](行为规范001.lean#L998) · [第 30 条 · 义务与禁止](条文补录601.lean#L365) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 32 条 · 义务](行为规范001.lean#L1002) · [第 33 条 · 条件义务](条文补录401.lean#L613) · [第 34 条 · 限期指令核对](条文补录2601.lean#L68) · [第 35 条 · 罚款区间](条文补录001.lean#L1927) · [第 36 条 · 倍数罚款](条文补录101.lean#L257) · [第 37 条 · 法律法规转致](条文补录1001.lean#L156) · [第 38 条 · 处分对象及认定核对](条文补录13701.lean#L371) · [第 39 条 · 施行日](条文补录001.lean#L1940) |
@@ -117,21 +962,21 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [贵阳市推进文明城市建设规定](原文/贵阳市推进文明城市建设规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301978238d1410406) | 23 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L1368) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 5 条 · 分项义务](条文补录301.lean#L1385) · [第 6 条 · 义务](行为规范001.lean#L104) · [第 7 条 · 义务](行为规范001.lean#L108) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 9 条 · 义务](行为规范001.lean#L112) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 11 条 · 明列依据与可选行为核对](条文补录7401.lean#L71) · [第 12 条 · 义务](行为规范001.lean#L116) · [第 13 条 · 县级以上职责](条文补录701.lean#L170) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 15 条 · 义务](行为规范001.lean#L120) · [第 16 条 · 分句条件义务](条文补录601.lean#L378) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L166) · [第 19 条 · 条件授权分支核对](条文补录3701.lean#L124) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L260) · [第 22 条 · 处分对象及认定核对](条文补录13701.lean#L407) · [第 23 条 · 施行日](条文补录14201.lean#L398) |
 | [贵阳市政府投资项目管理条例](原文/贵阳市政府投资项目管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a17eb5b0c) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 分项义务](条文补录301.lean#L1406) · [第 4 条 · 职责分工事项](条文补录801.lean#L281) · [第 5 条 · 分项义务](条文补录301.lean#L1427) · [第 6 条 · 书面方式](条文补录1201.lean#L273) · [第 7 条 · 事后履责分支核对](条文补录3701.lean#L138) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 9 条 · 条件义务](条文补录401.lean#L639) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 11 条 · 决定审批主体](条文补录2201.lean#L272) · [第 13 条 · 义务](行为规范001.lean#L1035) · [第 14 条 · 义务](行为规范001.lean#L1039) · [第 15 条 · 条件义务](条文补录401.lean#L652) · [第 16 条 · 义务](行为规范001.lean#L1043) · [第 17 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 20 条 · 日数余量](条文补录001.lean#L1972) · [第 21 条 · 期限余量](数值规则.lean#L422) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 24 条 · 另有规定例外核对](条文补录8001.lean#L71) · [第 25 条 · 公示公开要求](条文补录2401.lean#L128) · [第 26 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 27 条 · 任一情形](条文补录001.lean#L1991) · [第 28 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 29 条 · 任一情形](条文补录001.lean#L2009) · [第 33 条 · 施行日](条文补录14201.lean#L412) |
 | [贵阳市政府数据共享开放条例](原文/贵阳市政府数据共享开放条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d40e7279f2) | 33 | [第 2 条 · 地域和事项](条文补录301.lean#L1446) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 义务](行为规范001.lean#L1050) · [第 6 条 · 义务](行为规范001.lean#L1054) · [第 7 条 · 鼓励事项](条文补录1501.lean#L180) · [第 8 条 · 普遍禁止](条文补录701.lean#L183) · [第 9 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L1058) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 12 条 · 义务](行为规范001.lean#L1062) · [第 13 条 · 日数余量](条文补录001.lean#L2030) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 15 条 · 期限余量](数值规则.lean#L435) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L246) · [第 19 条 · 义务](行为规范001.lean#L1066) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L264) · [第 21 条 · 日数余量](条文补录001.lean#L2045) · [第 22 条 · 义务](行为规范001.lean#L1070) · [第 23 条 · 义务](行为规范001.lean#L1074) · [第 25 条 · 义务](行为规范001.lean#L1078) · [第 26 条 · 义务](行为规范001.lean#L1082) · [第 27 条 · 义务](行为规范001.lean#L1086) · [第 28 条 · 周期办理](条文补录1201.lean#L286) · [第 29 条 · 并列义务](条文补录401.lean#L665) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 32 条 · 可选参照与事项核对](条文补录8501.lean#L123) · [第 33 条 · 施行日](条文补录14201.lean#L426) |
-| [贵阳市数字经济促进条例](原文/贵阳市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c490df3363e) | 50 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1465) · [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 义务](行为规范002.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 义务](行为规范002.lean#L16) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 8 条 · 义务](行为规范002.lean#L20) · [第 9 条 · 义务](行为规范002.lean#L24) · [第 10 条 · 义务](行为规范002.lean#L28) · [第 11 条 · 义务](行为规范002.lean#L32) · [第 12 条 · 义务](行为规范002.lean#L36) · [第 13 条 · 义务](行为规范002.lean#L40) · [第 14 条 · 义务](行为规范002.lean#L44) · [第 15 条 · 义务](行为规范002.lean#L48) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 19 条 · 并列两项任务](条文补录1101.lean#L156) · [第 20 条 · 义务](行为规范002.lean#L52) · [第 21 条 · 义务](行为规范002.lean#L56) · [第 22 条 · 义务](行为规范002.lean#L60) · [第 23 条 · 义务](行为规范002.lean#L64) · [第 24 条 · 义务](行为规范002.lean#L68) · [第 25 条 · 义务](行为规范002.lean#L72) · [第 26 条 · 义务](行为规范002.lean#L76) · [第 27 条 · 义务](行为规范002.lean#L80) · [第 30 条 · 义务](行为规范002.lean#L84) · [第 31 条 · 义务](行为规范002.lean#L88) · [第 32 条 · 义务](行为规范002.lean#L92) · [第 33 条 · 义务](行为规范002.lean#L96) · [第 34 条 · 义务](行为规范002.lean#L100) · [第 35 条 · 义务](行为规范002.lean#L104) · [第 36 条 · 义务](行为规范002.lean#L108) · [第 37 条 · 义务](行为规范002.lean#L112) · [第 38 条 · 义务](行为规范002.lean#L116) · [第 39 条 · 推动职责核对](条文补录2801.lean#L130) · [第 40 条 · 义务](行为规范002.lean#L120) · [第 41 条 · 义务](行为规范002.lean#L124) · [第 42 条 · 义务](行为规范002.lean#L128) · [第 43 条 · 义务](行为规范002.lean#L132) · [第 44 条 · 义务](行为规范002.lean#L136) · [第 45 条 · 义务](行为规范002.lean#L140) · [第 46 条 · 义务](行为规范002.lean#L144) · [第 47 条 · 义务](行为规范002.lean#L148) · [第 48 条 · 义务](行为规范002.lean#L152) · [第 49 条 · 义务](行为规范002.lean#L156) · [50](施行日期.lean#L1) |
+| [贵阳市数字经济促进条例](原文/贵阳市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c490df3363e) | 50 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1465) · [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 义务](行为规范002.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 义务](行为规范002.lean#L16) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 8 条 · 义务](行为规范002.lean#L20) · [第 9 条 · 义务](行为规范002.lean#L24) · [第 10 条 · 义务](行为规范002.lean#L28) · [第 11 条 · 义务](行为规范002.lean#L32) · [第 12 条 · 义务](行为规范002.lean#L36) · [第 13 条 · 义务](行为规范002.lean#L40) · [第 14 条 · 义务](行为规范002.lean#L44) · [第 15 条 · 义务](行为规范002.lean#L48) · [第 16 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 19 条 · 并列两项任务](条文补录1101.lean#L156) · [第 20 条 · 义务](行为规范002.lean#L52) · [第 21 条 · 义务](行为规范002.lean#L56) · [第 22 条 · 义务](行为规范002.lean#L60) · [第 23 条 · 义务](行为规范002.lean#L64) · [第 24 条 · 义务](行为规范002.lean#L68) · [第 25 条 · 义务](行为规范002.lean#L72) · [第 26 条 · 义务](行为规范002.lean#L76) · [第 27 条 · 义务](行为规范002.lean#L80) · [第 30 条 · 义务](行为规范002.lean#L84) · [第 31 条 · 义务](行为规范002.lean#L88) · [第 32 条 · 义务](行为规范002.lean#L92) · [第 33 条 · 义务](行为规范002.lean#L96) · [第 34 条 · 义务](行为规范002.lean#L100) · [第 35 条 · 义务](行为规范002.lean#L104) · [第 36 条 · 义务](行为规范002.lean#L108) · [第 37 条 · 义务](行为规范002.lean#L112) · [第 38 条 · 义务](行为规范002.lean#L116) · [第 39 条 · 推动职责核对](条文补录2801.lean#L130) · [第 40 条 · 义务](行为规范002.lean#L120) · [第 41 条 · 义务](行为规范002.lean#L124) · [第 42 条 · 义务](行为规范002.lean#L128) · [第 43 条 · 义务](行为规范002.lean#L132) · [第 44 条 · 义务](行为规范002.lean#L136) · [第 45 条 · 义务](行为规范002.lean#L140) · [第 46 条 · 义务](行为规范002.lean#L144) · [第 47 条 · 义务](行为规范002.lean#L148) · [第 48 条 · 义务](行为规范002.lean#L152) · [第 49 条 · 义务](行为规范002.lean#L156) · [50](施行日期.lean#L1) |
 | [贵阳市档案管理规定](原文/贵阳市档案管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d13fdd797c) | 18 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 3 条 · 义务](行为规范002.lean#L163) · [第 4 条 · 分项义务](条文补录301.lean#L1482) · [第 5 条 · 清单义务适用](条文补录2001.lean#L209) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 7 条 · 阶段义务](条文补录501.lean#L288) · [第 9 条 · 期限余量](数值规则.lean#L450) · [第 11 条 · 及时办理](条文补录1201.lean#L299) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L233) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 14 条 · 签署事项核对](条文补录3001.lean#L77) · [第 15 条 · 分项义务](条文补录301.lean#L1502) · [第 16 条 · 书面方式](条文补录1201.lean#L312) · [第 17 条 · 处罚条件及认定核对](条文补录13701.lean#L425) · [第 18 条 · 施行日](条文补录14201.lean#L440) |
 | [贵阳市残疾人保障规定](原文/贵阳市残疾人保障规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d390777690) | 24 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L138) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L110) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 4 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 5 条 · 义务](行为规范002.lean#L170) · [第 6 条 · 义务](行为规范002.lean#L174) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 8 条 · 免费办理](条文补录1201.lean#L325) · [第 9 条 · 并列义务](条文补录401.lean#L678) · [第 10 条 · 分句条件义务](条文补录601.lean#L391) · [第 11 条 · 县级以上职责](条文补录701.lean#L209) · [第 12 条 · 逐年办理](条文补录1201.lean#L338) · [第 13 条 · 义务](行为规范002.lean#L178) · [第 15 条 · 义务](行为规范002.lean#L182) · [第 17 条 · 并列原则核对](条文补录1401.lean#L195) · [第 18 条 · 条件义务](条文补录401.lean#L691) · [第 19 条 · 征求职责核对](条文补录2801.lean#L143) · [第 21 条 · 罚款区间](数值规则.lean#L465) · [第 22 条 · 任一情形](条文补录001.lean#L2059) · [第 24 条 · 施行日](条文补录14201.lean#L454) |
 | [贵阳市殡葬管理办法](原文/贵阳市殡葬管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d3db6479ed) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 3 条 · 原则适用核对](条文补录3801.lean#L124) · [第 4 条 · 义务](行为规范002.lean#L189) · [第 6 条 · 明示办理依据和办理记录](条文补录10901.lean#L114) · [第 7 条 · 明示途径核对](条文补录2701.lean#L142) · [第 8 条 · 义务](行为规范002.lean#L193) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 10 条 · 擅自行为限制](条文补录1301.lean#L182) · [第 11 条 · 决定审批主体](条文补录2201.lean#L285) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 14 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 15 条 · 按项核对办理规定](条文补录9301.lean#L250) · [第 16 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L30) · [第 17 条 · 另有规定例外核对](条文补录8001.lean#L101) · [第 18 条 · 条件义务](条文补录401.lean#L704) · [第 20 条 · 数量上限](条文补录101.lean#L285) · [第 21 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 22 条 · 数量上限](条文补录101.lean#L298) · [第 23 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 24 条 · 义务](行为规范002.lean#L197) · [第 25 条 · 义务](行为规范002.lean#L201) · [第 26 条 · 义务](行为规范002.lean#L205) · [第 27 条 · 义务](行为规范002.lean#L209) · [第 28 条 · 制定编制主体](条文补录2201.lean#L298) · [第 29 条 · 限期指令核对](条文补录2601.lean#L82) · [第 30 条 · 罚款区间](条文补录001.lean#L2080) · [第 31 条 · 罚款区间](条文补录001.lean#L2094) · [第 32 条 · 罚款区间](数值规则.lean#L479) · [第 33 条 · 罚款区间](条文补录001.lean#L2108) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 36 条 · 同版引条前件](条文补录10201.lean#L30) · [第 37 条 · 罚款区间](条文补录001.lean#L2122) · [第 38 条 · 处分对象及认定核对](条文补录13701.lean#L443) · [第 39 条 · 施行日](条文补录14201.lean#L468) |
 | [贵阳市民用建筑节能条例](原文/贵阳市民用建筑节能条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d35b3a716f) | 44 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L156) · [第 2 条 · 地域和事项](条文补录301.lean#L1523) · [第 3 条 · 直接负责事项](条文补录801.lean#L326) · [第 4 条 · 分项义务](条文补录301.lean#L1541) · [第 5 条 · 义务](行为规范002.lean#L216) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 7 条 · 办理程度核对](条文补录2501.lean#L130) · [第 8 条 · 鼓励事项](条文补录1501.lean#L194) · [第 9 条 · 条件义务](条文补录401.lean#L717) · [第 10 条 · 义务](行为规范002.lean#L220) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 12 条 · 鼓励事项](条文补录1501.lean#L208) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 14 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 15 条 · 周期办理](条文补录1201.lean#L351) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L300) · [第 17 条 · 条件义务](条文补录401.lean#L730) · [第 18 条 · 阶段义务](条文补录501.lean#L301) · [第 19 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 20 条 · 义务](行为规范002.lean#L224) · [第 21 条 · 义务](行为规范002.lean#L228) · [第 22 条 · 义务](行为规范002.lean#L232) · [第 23 条 · 义务](行为规范002.lean#L236) · [第 24 条 · 义务](行为规范002.lean#L240) · [第 25 条 · 义务](行为规范002.lean#L244) · [第 26 条 · 义务](行为规范002.lean#L248) · [第 27 条 · 条件禁止](条文补录401.lean#L743) · [第 28 条 · 义务](行为规范002.lean#L252) · [第 29 条 · 义务](行为规范002.lean#L256) · [第 30 条 · 履行方式限定核对](条文补录6201.lean#L58) · [第 31 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 32 条 · 阶段义务](条文补录501.lean#L314) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 35 条 · 义务](行为规范002.lean#L260) · [第 36 条 · 依指定依据办理](条文补录1201.lean#L364) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 38 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 39 条 · 任一情形](条文补录001.lean#L2135) · [第 40 条 · 罚款区间](数值规则.lean#L492) · [第 41 条 · 限期指令核对](条文补录2601.lean#L96) · [第 42 条 · 处理依据转引核对](条文补录13701.lean#L461) · [第 43 条 · 分项释义同一对象核对](条文补录9201.lean#L56) · [第 44 条 · 施行日](条文补录14201.lean#L482) |
 | [贵阳市水库管理办法](原文/贵阳市水库管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec08fae330273) | 28 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L102) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 4 条 · 直接负责事项](条文补录801.lean#L341) · [第 5 条 · 义务](行为规范002.lean#L267) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 8 条 · 条件禁止](条文补录401.lean#L756) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L318) · [第 10 条 · 分项义务](条文补录301.lean#L1563) · [第 11 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L267) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 14 条 · 清单义务适用](条文补录2001.lean#L223) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L251) · [第 16 条 · 条件义务](条文补录401.lean#L769) · [第 17 条 · 与字限定与同案行为核对](条文补录8101.lean#L86) · [第 18 条 · 阶段义务](条文补录501.lean#L327) · [第 19 条 · 并列两项任务](条文补录1101.lean#L169) · [第 21 条 · 禁止行为](条文补录001.lean#L2150) · [第 22 条 · 分句条件禁止](条文补录601.lean#L404) · [第 23 条 · 罚款区间](条文补录001.lean#L2168) · [第 24 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 25 条 · 罚款区间](数值规则.lean#L505) · [第 26 条 · 罚款区间](条文补录001.lean#L2181) · [第 27 条 · 罚款区间](条文补录001.lean#L2200) |
-| [贵阳市消防条例](原文/贵阳市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec018488c0f8457283) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L138) · [第 4 条 · 直接负责事项](条文补录801.lean#L356) · [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 6 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 7 条 · 分项义务](条文补录301.lean#L1584) · [第 8 条 · 直接负责事项](条文补录801.lean#L371) · [第 9 条 · 分项义务](条文补录301.lean#L1610) · [第 10 条 · 分项义务](条文补录301.lean#L1631) · [第 11 条 · 分项义务](条文补录301.lean#L1652) · [第 14 条 · 分项义务](条文补录301.lean#L1671) · [第 15 条 · 分项义务](条文补录301.lean#L1690) · [第 17 条 · 标准规范核对](条文补录1401.lean#L208) · [第 19 条 · 条件下的两项禁止](条文补录601.lean#L417) · [第 23 条 · 期限余量](数值规则.lean#L518) · [第 24 条 · 任一情形](条文补录001.lean#L2213) · [第 26 条 · 任一情形](条文补录001.lean#L2230) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 30 条 · 义务](行为规范002.lean#L274) · [第 31 条 · 义务](行为规范002.lean#L278) · [第 33 条 · 立即办理](条文补录1201.lean#L377) · [第 35 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L48) · [第 36 条 · 罚款区间](条文补录001.lean#L2247) · [第 37 条 · 任一情形](条文补录001.lean#L2260) · [第 38 条 · 罚款区间](条文补录001.lean#L2277) · [第 39 条 · 罚款区间](条文补录001.lean#L2290) · [第 40 条 · 罚款区间](条文补录001.lean#L2303) · [第 41 条 · 罚款区间](条文补录001.lean#L2316) · [第 42 条 · 罚款区间](条文补录001.lean#L2329) |
+| [贵阳市消防条例](原文/贵阳市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec018488c0f8457283) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L138) · [第 4 条 · 直接负责事项](条文补录801.lean#L356) · [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 6 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 7 条 · 分项义务](条文补录301.lean#L1584) · [第 8 条 · 直接负责事项](条文补录801.lean#L371) · [第 9 条 · 分项义务](条文补录301.lean#L1610) · [第 10 条 · 分项义务](条文补录301.lean#L1631) · [第 11 条 · 分项义务](条文补录301.lean#L1652) · [第 14 条 · 分项义务](条文补录301.lean#L1671) · [第 15 条 · 分项义务](条文补录301.lean#L1690) · [第 17 条 · 标准规范核对](条文补录1401.lean#L208) · [第 19 条 · 条件下的两项禁止](条文补录601.lean#L417) · [第 23 条 · 期限余量](数值规则.lean#L518) · [第 24 条 · 任一情形](条文补录001.lean#L2213) · [第 26 条 · 任一情形](条文补录001.lean#L2230) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 30 条 · 义务](行为规范002.lean#L274) · [第 31 条 · 义务](行为规范002.lean#L278) · [第 33 条 · 立即办理](条文补录1201.lean#L377) · [第 34 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 35 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L48) · [第 36 条 · 罚款区间](条文补录001.lean#L2247) · [第 37 条 · 任一情形](条文补录001.lean#L2260) · [第 38 条 · 罚款区间](条文补录001.lean#L2277) · [第 39 条 · 罚款区间](条文补录001.lean#L2290) · [第 40 条 · 罚款区间](条文补录001.lean#L2303) · [第 41 条 · 罚款区间](条文补录001.lean#L2316) · [第 42 条 · 罚款区间](条文补录001.lean#L2329) · [第 47 条 · 施行日](条文补录14401.lean#L31) |
 | [贵阳市湿地公园保护管理规定](原文/贵阳市湿地公园保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0bf4c8f0de3) | 35 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L117) · [第 2 条 · 地域和事项](条文补录301.lean#L1709) · [第 3 条 · 并列原则核对](条文补录1401.lean#L221) · [第 4 条 · 义务](行为规范002.lean#L285) · [第 5 条 · 直接负责事项](条文补录801.lean#L386) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 7 条 · 规划方案核对](条文补录1401.lean#L234) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L132) · [第 10 条 · 义务](行为规范002.lean#L289) · [第 11 条 · 事后履责分支核对](条文补录3701.lean#L152) · [第 12 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 13 条 · 分项义务](条文补录301.lean#L1726) · [第 14 条 · 义务](行为规范002.lean#L293) · [第 15 条 · 可选行为记录](条文补录9901.lean#L31) · [第 16 条 · 决定审批主体](条文补录2201.lean#L311) · [第 17 条 · 并列行为核对](条文补录2301.lean#L152) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 21 条 · 禁止行为](条文补录001.lean#L2342) · [第 22 条 · 及时办理](条文补录1201.lean#L390) · [第 23 条 · 义务](行为规范002.lean#L297) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L221) · [第 25 条 · 明示同意或批准门槛核对](条文补录6901.lean#L25) · [第 26 条 · 必经手续要求](条文补录3501.lean#L41) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 28 条 · 义务](行为规范002.lean#L301) · [第 29 条 · 罚款区间](条文补录001.lean#L2364) · [第 30 条 · 罚款区间](条文补录001.lean#L2380) · [第 31 条 · 罚款区间](条文补录001.lean#L2394) · [第 32 条 · 罚款区间](数值规则.lean#L532) · [第 33 条 · 处罚条件及认定核对](条文补录13701.lean#L479) · [第 34 条 · 履职行为行政处分核对](条文补录3401.lean#L54) · [第 35 条 · 施行日](条文补录14201.lean#L496) |
-| [贵阳市烟花爆竹安全管理办法](原文/贵阳市烟花爆竹安全管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d1f6a379a1) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L1749) · [第 3 条 · 县级以上职责](条文补录701.lean#L222) · [第 4 条 · 直接负责事项](条文补录801.lean#L401) · [第 6 条 · 条件义务](条文补录401.lean#L782) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L403) · [第 10 条 · 分项义务](条文补录301.lean#L1765) · [第 12 条 · 条件义务](条文补录401.lean#L795) · [第 15 条 · 分项义务](条文补录301.lean#L1786) · [第 16 条 · 分项义务](条文补录301.lean#L1806) · [第 17 条 · 罚款区间](条文补录001.lean#L2407) · [第 19 条 · 罚款区间](条文补录001.lean#L2420) · [第 20 条 · 罚款区间](条文补录001.lean#L2434) · [第 21 条 · 罚款区间](条文补录001.lean#L2447) · [第 22 条 · 罚款区间](条文补录001.lean#L2460) · [第 23 条 · 罚款区间](数值规则.lean#L545) · [第 24 条 · 罚款区间](条文补录001.lean#L2473) · [第 25 条 · 条件义务](条文补录401.lean#L808) |
+| [贵阳市烟花爆竹安全管理办法](原文/贵阳市烟花爆竹安全管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d1f6a379a1) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L1749) · [第 3 条 · 县级以上职责](条文补录701.lean#L222) · [第 4 条 · 直接负责事项](条文补录801.lean#L401) · [第 6 条 · 条件义务](条文补录401.lean#L782) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L403) · [第 10 条 · 分项义务](条文补录301.lean#L1765) · [第 12 条 · 条件义务](条文补录401.lean#L795) · [第 15 条 · 分项义务](条文补录301.lean#L1786) · [第 16 条 · 分项义务](条文补录301.lean#L1806) · [第 17 条 · 罚款区间](条文补录001.lean#L2407) · [第 19 条 · 罚款区间](条文补录001.lean#L2420) · [第 20 条 · 罚款区间](条文补录001.lean#L2434) · [第 21 条 · 罚款区间](条文补录001.lean#L2447) · [第 22 条 · 罚款区间](条文补录001.lean#L2460) · [第 23 条 · 罚款区间](数值规则.lean#L545) · [第 24 条 · 罚款区间](条文补录001.lean#L2473) · [第 25 条 · 条件义务](条文补录401.lean#L808) · [第 27 条 · 施行日](条文补录14401.lean#L45) |
 | [贵阳市燃气管理条例](原文/贵阳市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d2b63a79c2) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域和事项](条文补录301.lean#L1830) · [第 3 条 · 并列原则核对](条文补录1401.lean#L247) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L197) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 6 条 · 义务](行为规范002.lean#L308) · [第 7 条 · 规划方案核对](条文补录1401.lean#L260) · [第 8 条 · 义务接收对象核对](条文补录2901.lean#L54) · [第 9 条 · 工作日数余量](条文补录001.lean#L2486) · [第 10 条 · 义务](行为规范002.lean#L312) · [第 11 条 · 义务](行为规范002.lean#L316) · [第 13 条 · 阶段义务](条文补录501.lean#L340) · [第 14 条 · 禁止](行为规范002.lean#L320) · [第 15 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 16 条 · 并列义务](条文补录401.lean#L821) · [第 17 条 · 期限余量](数值规则.lean#L558) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L336) · [第 20 条 · 条件义务](条文补录401.lean#L834) · [第 22 条 · 工作日数余量](条文补录001.lean#L2500) · [第 23 条 · 禁止行为](条文补录001.lean#L2513) · [第 25 条 · 禁止行为](条文补录001.lean#L2530) · [第 27 条 · 日数余量](条文补录001.lean#L2549) · [第 28 条 · 条件义务](条文补录401.lean#L847) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 30 条 · 义务](行为规范002.lean#L324) · [第 31 条 · 义务](行为规范002.lean#L328) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L166) · [第 33 条 · 可选办理方式](条文补录3101.lean#L180) · [第 34 条 · 罚款区间](条文补录001.lean#L2563) · [第 35 条 · 罚款上限](条文补录101.lean#L310) · [第 36 条 · 罚款区间](条文补录001.lean#L2576) · [第 37 条 · 罚款区间](条文补录001.lean#L2590) · [第 38 条 · 罚款区间](条文补录001.lean#L2603) · [第 39 条 · 罚款区间](条文补录001.lean#L2616) · [第 40 条 · 罚款区间](条文补录001.lean#L2629) · [第 41 条 · 罚款区间](条文补录001.lean#L2642) · [第 42 条 · 罚款区间](条文补录001.lean#L2655) · [第 43 条 · 罚款区间](条文补录001.lean#L2668) · [第 44 条 · 罚款区间](条文补录001.lean#L2681) · [第 45 条 · 罚款区间](条文补录002.lean#L14) · [第 46 条 · 任一情形](条文补录002.lean#L27) · [第 47 条 · 处理依据转引核对](条文补录13701.lean#L497) · [第 48 条 · 分项释义同一对象核对](条文补录9201.lean#L71) · [第 49 条 · 施行日](条文补录14201.lean#L510) |
 | [贵阳市物业管理规定](原文/贵阳市物业管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128892bcc4020) | 19 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L151) · [第 3 条 · 直接负责事项](条文补录801.lean#L416) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 5 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 6 条 · 义务](行为规范002.lean#L335) · [第 7 条 · 组织实施主体](条文补录2201.lean#L324) · [第 8 条 · 按项核对办理规定](条文补录9301.lean#L284) · [第 9 条 · 可选行为及其限定核对](条文补录7601.lean#L300) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 11 条 · 期限余量](数值规则.lean#L571) · [第 12 条 · 通知告知要求](条文补录2401.lean#L141) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L354) · [第 14 条 · 阶段禁止](条文补录501.lean#L353) · [第 15 条 · 分句条件禁止](条文补录601.lean#L430) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L267) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L147) · [第 18 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 19 条 · 施行日](条文补录14201.lean#L524) |
 | [贵阳市环城林带建设保护办法](原文/贵阳市环城林带建设保护办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0655c2e181d7f) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 3 条 · 公告发布主体](条文补录2201.lean#L337) · [第 4 条 · 直接负责事项](条文补录801.lean#L431) · [第 5 条 · 义务](行为规范002.lean#L342) · [第 6 条 · 鼓励事项](条文补录1501.lean#L236) · [第 7 条 · 条件义务](条文补录401.lean#L860) · [第 8 条 · 普遍禁止](条文补录701.lean#L235) · [第 9 条 · 条件许可行为](条文补录901.lean#L168) · [第 10 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L66) · [第 11 条 · 可选办理方式](条文补录3101.lean#L194) · [第 12 条 · 行动优先性核对](条文补录2501.lean#L143) · [第 13 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 14 条 · 义务](行为规范002.lean#L346) · [第 15 条 · 及时办理](条文补录1201.lean#L416) · [第 17 条 · 禁止行为](条文补录002.lean#L45) · [第 18 条 · 处理依据转引核对](条文补录13701.lean#L515) · [第 19 条 · 施行日](条文补录14201.lean#L538) |
 | [贵阳市生态公益林补偿办法](原文/贵阳市生态公益林补偿办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d1d6367659) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L56) · [第 5 条 · 直接负责事项](条文补录801.lean#L446) · [第 6 条 · 义务](行为规范001.lean#L127) · [第 7 条 · 义务](行为规范001.lean#L131) · [第 8 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 9 条 · 清单义务适用](条文补录2001.lean#L237) · [第 10 条 · 制定编制主体](条文补录2201.lean#L350) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 12 条 · 普遍禁止](条文补录701.lean#L248) · [第 13 条 · 义务](行为规范001.lean#L135) · [第 14 条 · 加强工作](条文补录1701.lean#L51) · [第 15 条 · 处分对象及认定核对](条文补录13701.lean#L533) · [第 16 条 · 处分对象及认定核对](条文补录13701.lean#L551) · [第 17 条 · 施行日](条文补录14201.lean#L552) |
 | [贵阳市社区工作条例](原文/贵阳市社区工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281e508f5f9f) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 地域和事项](条文补录301.lean#L1846) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L283) · [第 4 条 · 义务](行为规范001.lean#L142) · [第 5 条 · 直接负责事项](条文补录801.lean#L461) · [第 6 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 11 条 · 义务](行为规范001.lean#L146) · [第 12 条 · 义务](行为规范001.lean#L150) · [第 13 条 · 义务](行为规范001.lean#L154) · [第 14 条 · 分项义务](条文补录301.lean#L1863) · [第 15 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 16 条 · 制定编制主体](条文补录2201.lean#L363) · [第 17 条 · 制定编制主体](条文补录2201.lean#L376) · [第 18 条 · 制定文件](条文补录1601.lean#L142) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L301) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L372) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 22 条 · 鼓励事项](条文补录1501.lean#L250) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 24 条 · 周期办理](条文补录1201.lean#L429) · [第 25 条 · 县级以上职责](条文补录701.lean#L261) · [第 26 条 · 义务](行为规范001.lean#L158) · [第 27 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 28 条 · 同一记录可选事项核对](条文补录6701.lean#L299) · [第 29 条 · 县级以上职责](条文补录701.lean#L274) · [第 30 条 · 义务](行为规范001.lean#L162) · [第 31 条 · 依指定依据办理](条文补录1201.lean#L442) · [第 33 条 · 实际情况和需要核对](条文补录7401.lean#L86) · [第 34 条 · 义务](行为规范001.lean#L166) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 36 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 37 条 · 义务](行为规范001.lean#L170) · [第 38 条 · 县级以上职责](条文补录701.lean#L287) · [第 39 条 · 义务](行为规范001.lean#L174) · [第 40 条 · 义务](行为规范001.lean#L178) · [第 41 条 · 建立与健全事项](条文补录1601.lean#L155) · [第 42 条 · 义务](行为规范001.lean#L182) · [第 43 条 · 义务](行为规范001.lean#L186) · [第 44 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 45 条 · 处理依据转引核对](条文补录13701.lean#L569) · [第 46 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 47 条 · 施行日](条文补录14201.lean#L566) |
-| [贵阳市社区戒毒康复条例](原文/贵阳市社区戒毒康复条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d3f429769e) | 50 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L174) · [第 2 条 · 地域和事项](条文补录301.lean#L1883) · [第 4 条 · 义务](行为规范002.lean#L353) · [第 5 条 · 并列义务](条文补录401.lean#L873) · [第 8 条 · 分项义务](条文补录301.lean#L1901) · [第 9 条 · 分项义务](条文补录301.lean#L1922) · [第 10 条 · 分项义务](条文补录301.lean#L1943) · [第 11 条 · 分项义务](条文补录301.lean#L1962) · [第 12 条 · 分项义务](条文补录301.lean#L1980) · [第 13 条 · 分项义务](条文补录301.lean#L1998) · [第 14 条 · 并列两项任务](条文补录1101.lean#L182) · [第 15 条 · 义务](行为规范002.lean#L357) · [第 16 条 · 义务](行为规范002.lean#L361) · [第 18 条 · 组织职责核对](条文补录2801.lean#L169) · [第 20 条 · 结合因素核对](条文补录3801.lean#L152) · [第 21 条 · 及时办理](条文补录1201.lean#L455) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L443) · [第 25 条 · 日数余量](条文补录002.lean#L68) · [第 26 条 · 分句条件义务](条文补录601.lean#L456) · [第 28 条 · 分句条件义务](条文补录601.lean#L469) · [第 29 条 · 日数余量](条文补录002.lean#L81) · [第 32 条 · 及时办理](条文补录1201.lean#L468) · [第 37 条 · 期限余量](数值规则.lean#L586) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 40 条 · 义务](行为规范002.lean#L365) · [第 41 条 · 县级以上职责](条文补录701.lean#L300) · [第 42 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 46 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 47 条 · 义务](行为规范002.lean#L369) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L95) |
+| [贵阳市社区戒毒康复条例](原文/贵阳市社区戒毒康复条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d3f429769e) | 50 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L174) · [第 2 条 · 地域和事项](条文补录301.lean#L1883) · [第 4 条 · 义务](行为规范002.lean#L353) · [第 5 条 · 并列义务](条文补录401.lean#L873) · [第 8 条 · 分项义务](条文补录301.lean#L1901) · [第 9 条 · 分项义务](条文补录301.lean#L1922) · [第 10 条 · 分项义务](条文补录301.lean#L1943) · [第 11 条 · 分项义务](条文补录301.lean#L1962) · [第 12 条 · 分项义务](条文补录301.lean#L1980) · [第 13 条 · 分项义务](条文补录301.lean#L1998) · [第 14 条 · 并列两项任务](条文补录1101.lean#L182) · [第 15 条 · 义务](行为规范002.lean#L357) · [第 16 条 · 义务](行为规范002.lean#L361) · [第 18 条 · 组织职责核对](条文补录2801.lean#L169) · [第 20 条 · 结合因素核对](条文补录3801.lean#L152) · [第 21 条 · 及时办理](条文补录1201.lean#L455) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L443) · [第 25 条 · 日数余量](条文补录002.lean#L68) · [第 26 条 · 分句条件义务](条文补录601.lean#L456) · [第 28 条 · 分句条件义务](条文补录601.lean#L469) · [第 29 条 · 日数余量](条文补录002.lean#L81) · [第 32 条 · 及时办理](条文补录1201.lean#L468) · [第 37 条 · 期限余量](数值规则.lean#L586) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 40 条 · 义务](行为规范002.lean#L365) · [第 41 条 · 县级以上职责](条文补录701.lean#L300) · [第 42 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 46 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 47 条 · 义务](行为规范002.lean#L369) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L95) · [第 50 条 · 施行日](条文补录14401.lean#L59) |
 | [贵阳市禁止选择性终止妊娠规定](原文/贵阳市禁止选择性终止妊娠规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec07d1c207f93) | 18 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L162) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L166) · [第 3 条 · 直接负责事项](条文补录801.lean#L476) · [第 5 条 · 适用语境与禁止行为](条文补录13801.lean#L45) · [第 6 条 · 禁止行为](条文补录002.lean#L95) · [第 10 条 · 前件与履行记录](条文补录10701.lean#L390) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 12 条 · 罚款区间](数值规则.lean#L602) · [第 13 条 · 罚款区间](条文补录002.lean#L112) · [第 14 条 · 同版引条前件](条文补录10201.lean#L48) · [第 15 条 · 处分对象及认定核对](条文补录13701.lean#L587) · [第 18 条 · 施行日](条文补录14201.lean#L580) |
 | [贵阳市科学技术普及条例](原文/贵阳市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d2f8c17163) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 3 条 · 地域和事项](条文补录301.lean#L2017) · [第 4 条 · 义务限定核对·原则要求](条文补录10001.lean#L117) · [第 5 条 · 禁止](行为规范001.lean#L193) · [第 6 条 · 义务](行为规范001.lean#L197) · [第 7 条 · 义务](行为规范001.lean#L201) · [第 8 条 · 乡镇和街道职责](条文补录701.lean#L313) · [第 9 条 · 支持事项](条文补录1501.lean#L278) · [第 10 条 · 结合特定情况办理](条文补录1801.lean#L116) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 12 条 · 义务](行为规范001.lean#L205) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L315) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L408) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 17 条 · 结合特定情况办理](条文补录1801.lean#L129) · [第 18 条 · 义务](行为规范001.lean#L209) · [第 19 条 · 义务](行为规范001.lean#L213) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 21 条 · 明示途径核对](条文补录2701.lean#L181) · [第 22 条 · 义务](行为规范001.lean#L217) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 24 条 · 义务和禁令分句分别核对](条文补录10301.lean#L108) · [第 25 条 · 义务](行为规范001.lean#L221) · [第 26 条 · 普遍禁止](条文补录701.lean#L326) · [第 27 条 · 义务](行为规范001.lean#L225) · [第 28 条 · 单类引用要求核对](条文补录5201.lean#L177) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 30 条 · 责令事项及前提核对](条文补录13701.lean#L605) · [第 31 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 32 条 · 履职行为处分核对](条文补录3401.lean#L68) · [第 33 条 · 施行日](条文补录14201.lean#L594) |
 | [贵阳市科技创新促进条例](原文/贵阳市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197b0e612f90208) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 地域和事项](条文补录302.lean#L14) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L426) · [第 4 条 · 义务](行为规范002.lean#L376) · [第 5 条 · 直接负责事项](条文补录801.lean#L491) · [第 6 条 · 义务](行为规范002.lean#L380) · [第 7 条 · 义务](行为规范002.lean#L384) · [第 8 条 · 义务](行为规范002.lean#L388) · [第 9 条 · 义务](行为规范002.lean#L392) · [第 10 条 · 义务](行为规范002.lean#L396) · [第 11 条 · 义务](行为规范002.lean#L400) · [第 12 条 · 义务](行为规范002.lean#L404) · [第 13 条 · 义务](行为规范002.lean#L408) · [第 14 条 · 义务](行为规范002.lean#L412) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L292) · [第 18 条 · 义务](行为规范002.lean#L416) · [第 19 条 · 义务](行为规范002.lean#L420) · [第 20 条 · 义务](行为规范002.lean#L424) · [第 21 条 · 义务](行为规范002.lean#L428) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 25 条 · 义务](行为规范002.lean#L432) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [第 27 条 · 义务](行为规范002.lean#L436) · [第 28 条 · 义务](行为规范002.lean#L440) · [第 30 条 · 义务](行为规范002.lean#L444) · [第 31 条 · 义务](行为规范002.lean#L448) · [第 32 条 · 义务](行为规范002.lean#L452) · [第 33 条 · 并列行为核对](条文补录2301.lean#L166) · [第 35 条 · 义务](行为规范002.lean#L456) · [第 36 条 · 义务](行为规范002.lean#L460) · [第 37 条 · 义务](行为规范002.lean#L464) · [第 38 条 · 义务](行为规范002.lean#L468) · [第 39 条 · 义务](行为规范002.lean#L472) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L444) · [第 44 条 · 义务](行为规范002.lean#L476) · [第 45 条 · 义务](行为规范002.lean#L480) · [第 46 条 · 施行日](条文补录002.lean#L127) |
@@ -139,7 +984,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [贵阳市统计监督管理规定](原文/贵阳市统计监督管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d3ae6d7692) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L476) · [第 2 条 · 地域和事项](条文补录302.lean#L46) · [第 3 条 · 直接负责事项](条文补录801.lean#L521) · [第 4 条 · 义务](行为规范002.lean#L566) · [第 5 条 · 义务](行为规范002.lean#L570) · [第 6 条 · 义务](行为规范002.lean#L574) · [第 7 条 · 阶段义务](条文补录501.lean#L379) · [第 9 条 · 任一情形](条文补录002.lean#L153) · [第 10 条 · 任一情形](条文补录002.lean#L170) · [第 11 条 · 数量下限](条文补录101.lean#L321) · [第 12 条 · 禁止行为](条文补录002.lean#L187) · [第 13 条 · 义务](行为规范002.lean#L578) · [第 14 条 · 列举情形择一核对](条文补录4201.lean#L109) · [第 15 条 · 罚款区间](数值规则.lean#L615) · [第 17 条 · 施行日](条文补录14201.lean#L608) |
 | [贵阳市绿化条例](原文/贵阳市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a17c2777e37da8) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L491) · [第 2 条 · 地域和事项](条文补录302.lean#L62) · [第 3 条 · 县级以上职责](条文补录701.lean#L339) · [第 4 条 · 直接负责事项](条文补录801.lean#L536) · [第 5 条 · 义务](行为规范002.lean#L585) · [第 6 条 · 鼓励事项](条文补录1501.lean#L348) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L182) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 9 条 · 制定编制主体](条文补录2201.lean#L389) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 14 条 · 加强工作](条文补录1701.lean#L64) · [第 15 条 · 分项义务](条文补录302.lean#L80) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 17 条 · 并列行为核对](条文补录2301.lean#L180) · [第 18 条 · 通知告知要求](条文补录2401.lean#L154) · [第 19 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 20 条 · 条件义务](条文补录401.lean#L886) · [第 21 条 · 义务](行为规范002.lean#L589) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L335) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 24 条 · 禁止行为](条文补录002.lean#L204) · [第 25 条 · 擅自行为限制](条文补录1301.lean#L260) · [第 26 条 · 分句条件义务](条文补录601.lean#L482) · [第 27 条 · 期限余量](数值规则.lean#L632) · [第 28 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 29 条 · 义务](行为规范002.lean#L593) · [第 30 条 · 并列三项任务](条文补录1101.lean#L195) · [第 31 条 · 县级以上职责](条文补录701.lean#L352) · [第 32 条 · 条件许可行为](条文补录901.lean#L181) · [第 33 条 · 罚款区间](条文补录002.lean#L222) · [第 34 条 · 罚款区间](条文补录002.lean#L237) · [第 35 条 · 倍数罚款](条文补录101.lean#L332) · [第 36 条 · 处罚条件及认定核对](条文补录13701.lean#L623) · [第 37 条 · 处分对象及认定核对](条文补录13701.lean#L641) · [第 38 条 · 施行日](条文补录14201.lean#L622) |
 | [贵阳市街道办事处工作条例](原文/贵阳市街道办事处工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183b6c3981f0ce1) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L116) · [第 3 条 · 义务](行为规范002.lean#L600) · [第 4 条 · 及时办理](条文补录1201.lean#L481) · [第 5 条 · 促进职责核对](条文补录2801.lean#L195) · [第 6 条 · 按明文援引核对办理](条文补录9401.lean#L107) · [第 8 条 · 清单职权适用](条文补录2001.lean#L251) · [第 9 条 · 批准或同意等前提](条文补录501.lean#L392) · [第 10 条 · 条件义务](条文补录401.lean#L899) · [第 11 条 · 公示公开要求](条文补录2401.lean#L167) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 13 条 · 登记备案要求](条文补录2401.lean#L180) · [第 14 条 · 许可条件与方式](条文补录2101.lean#L181) · [第 15 条 · 义务](行为规范002.lean#L604) · [第 16 条 · 配合职责核对](条文补录2801.lean#L208) · [第 17 条 · 并列行为核对](条文补录2301.lean#L194) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L331) · [第 21 条 · 办理程度核对](条文补录2501.lean#L156) · [第 22 条 · 推进职责核对](条文补录2801.lean#L221) · [第 24 条 · 办理程度核对](条文补录2501.lean#L169) · [第 25 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 27 条 · 征求职责核对](条文补录2801.lean#L247) · [第 28 条 · 并列行为核对](条文补录2301.lean#L208) · [第 29 条 · 通知告知要求](条文补录2401.lean#L193) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L347) · [第 31 条 · 分项义务](条文补录302.lean#L103) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 33 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L112) · [第 34 条 · 可选行为逐份记录核对](条文补录9101.lean#L120) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 36 条 · 条件义务](条文补录401.lean#L912) · [第 37 条 · 行动合法性核对](条文补录2501.lean#L182) · [第 38 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L132) · [第 39 条 · 义务](行为规范002.lean#L608) · [第 40 条 · 义务](行为规范002.lean#L612) · [第 41 条 · 义务](行为规范002.lean#L616) · [第 42 条 · 义务](行为规范002.lean#L620) · [第 43 条 · 义务](行为规范002.lean#L624) · [第 44 条 · 义务](行为规范002.lean#L628) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 46 条 · 义务](行为规范002.lean#L632) · [第 47 条 · 条件义务](条文补录401.lean#L925) · [第 48 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 49 条 · 责令事项及前提核对](条文补录13701.lean#L659) · [第 51 条 · 施行日](条文补录002.lean#L250) |
-| [贵阳市违法建设查处规定](原文/贵阳市违法建设查处规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d50188f01454d04fed) | 23 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L210) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L165) · [第 4 条 · 直接负责事项](条文补录801.lean#L551) · [第 5 条 · 义务](行为规范002.lean#L639) · [第 6 条 · 义务](行为规范002.lean#L643) · [第 7 条 · 阶段义务](条文补录501.lean#L405) · [第 8 条 · 逐项履行和适用性核对](条文补录7901.lean#L29) · [第 9 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 11 条 · 列举事项的分项归属](条文补录12801.lean#L165) · [第 12 条 · 公示公开要求](条文补录2401.lean#L206) · [第 14 条 · 条件许可行为](条文补录901.lean#L194) · [第 16 条 · 数量下限](条文补录101.lean#L346) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 18 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 19 条 · 罚款区间](数值规则.lean#L646) · [第 20 条 · 罚款区间](条文补录002.lean#L263) · [第 21 条 · 任一情形](条文补录002.lean#L280) · [第 22 条 · 处罚转致核对](条文补录3301.lean#L26) · [第 23 条 · 施行日](条文补录002.lean#L297) |
+| [贵阳市违法建设查处规定](原文/贵阳市违法建设查处规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d50188f01454d04fed) | 23 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L210) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L165) · [第 4 条 · 直接负责事项](条文补录801.lean#L551) · [第 5 条 · 义务](行为规范002.lean#L639) · [第 6 条 · 义务](行为规范002.lean#L643) · [第 7 条 · 阶段义务](条文补录501.lean#L405) · [第 8 条 · 逐项履行和适用性核对](条文补录7901.lean#L29) · [第 9 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 11 条 · 列举事项的分项归属](条文补录12801.lean#L165) · [第 12 条 · 公示公开要求](条文补录2401.lean#L206) · [第 14 条 · 条件许可行为](条文补录901.lean#L194) · [第 15 条 · 同一记录办理事项核对](条文补录14801.lean#L11) · [第 16 条 · 数量下限](条文补录101.lean#L346) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 18 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 19 条 · 罚款区间](数值规则.lean#L646) · [第 20 条 · 罚款区间](条文补录002.lean#L263) · [第 21 条 · 任一情形](条文补录002.lean#L280) · [第 22 条 · 处罚转致核对](条文补录3301.lean#L26) · [第 23 条 · 施行日](条文补录002.lean#L297) |
 | [贵阳市道路交通安全条例](原文/贵阳市道路交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017eee64fd7a7f4f) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L521) · [第 2 条 · 地域和事项](条文补录302.lean#L125) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L131) · [第 4 条 · 分项义务](条文补录302.lean#L141) · [第 5 条 · 直接负责事项](条文补录801.lean#L566) · [第 6 条 · 义务](行为规范002.lean#L650) · [第 7 条 · 并列三项任务](条文补录1101.lean#L208) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 9 条 · 义务](行为规范002.lean#L654) · [第 10 条 · 阶段义务](条文补录501.lean#L418) · [第 12 条 · 条件义务](条文补录401.lean#L938) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L432) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L495) · [第 17 条 · 履行方式限定核对](条文补录6201.lean#L74) · [第 18 条 · 及时办理](条文补录1201.lean#L494) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L130) · [第 20 条 · 义务](行为规范002.lean#L658) · [第 21 条 · 适用语境与禁止行为](条文补录13801.lean#L62) · [第 22 条 · 期限余量](数值规则.lean#L661) · [第 23 条 · 条件义务](条文补录401.lean#L951) · [第 24 条 · 任一情形](条文补录002.lean#L310) · [第 27 条 · 公示公开要求](条文补录2401.lean#L219) · [第 30 条 · 周期办理](条文补录1201.lean#L507) · [第 32 条 · 分句条件义务](条文补录601.lean#L508) · [第 33 条 · 未满周岁](条文补录101.lean#L358) · [第 35 条 · 阶段义务](条文补录501.lean#L431) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 38 条 · 分项义务](条文补录302.lean#L162) · [第 39 条 · 法律法规转致](条文补录1001.lean#L169) · [第 40 条 · 义务](行为规范002.lean#L662) · [第 42 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 43 条 · 义务](行为规范002.lean#L666) · [第 44 条 · 义务](行为规范002.lean#L670) · [第 45 条 · 义务](行为规范002.lean#L674) · [第 46 条 · 义务](行为规范002.lean#L678) · [第 47 条 · 义务](行为规范002.lean#L682) · [第 48 条 · 条件义务](条文补录401.lean#L964) · [第 50 条 · 数量下限](条文补录101.lean#L381) · [第 51 条 · 日数余量](条文补录002.lean#L331) · [第 52 条 · 义务](行为规范002.lean#L686) · [第 55 条 · 罚款区间](条文补录002.lean#L346) · [第 57 条 · 罚款区间](条文补录002.lean#L361) · [第 58 条 · 未满周岁](条文补录101.lean#L393) · [第 59 条 · 任一情形](条文补录002.lean#L384) · [第 60 条 · 条件义务](条文补录401.lean#L977) · [第 61 条 · 处分对象及认定核对](条文补录13701.lean#L677) · [第 62 条 · 分项释义同一对象核对](条文补录9201.lean#L86) · [第 63 条 · 施行日](条文补录14201.lean#L636) |
 | [贵阳市阿哈水库水资源环境保护条例](原文/贵阳市阿哈水库水资源环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019efcb2a10c51a9) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L179) · [第 3 条 · 原则适用核对](条文补录3801.lean#L180) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 5 条 · 直接负责事项](条文补录801.lean#L581) · [第 6 条 · 履行方式限定核对](条文补录6201.lean#L90) · [第 7 条 · 义务](行为规范002.lean#L693) · [第 8 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L521) · [第 11 条 · 履行方式限定核对](条文补录6201.lean#L106) · [第 12 条 · 义务](行为规范002.lean#L697) · [第 13 条 · 义务](行为规范002.lean#L701) · [第 14 条 · 分句条件义务](条文补录601.lean#L534) · [第 15 条 · 衔接关系核对](条文补录2701.lean#L194) · [第 16 条 · 义务](行为规范002.lean#L705) · [第 17 条 · 禁止行为](条文补录002.lean#L400) · [第 18 条 · 禁止行为](条文补录002.lean#L420) · [第 19 条 · 条件履责分支核对](条文补录3701.lean#L194) · [第 20 条 · 乡镇和街道职责](条文补录701.lean#L365) · [第 21 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 22 条 · 义务](行为规范002.lean#L709) · [第 23 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 24 条 · 各级职责](条文补录701.lean#L378) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L363) · [第 26 条 · 义务](行为规范002.lean#L713) · [第 27 条 · 罚款区间](条文补录002.lean#L438) · [第 28 条 · 罚款区间](条文补录002.lean#L451) · [第 29 条 · 罚款区间](条文补录002.lean#L468) · [第 30 条 · 罚款区间](数值规则.lean#L686) · [第 31 条 · 处分对象及认定核对](条文补录13701.lean#L695) · [第 32 条 · 法律法规转致](条文补录1001.lean#L182) · [第 33 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 34 条 · 按参照援引核对办理](条文补录9401.lean#L126) · [第 35 条 · 分项释义同一对象核对](条文补录9201.lean#L101) · [第 36 条 · 施行日](条文补录002.lean#L484) |
 | [贵阳市青岩古镇保护条例](原文/贵阳市青岩古镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0655f9aaa1da0) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 两类引用要求核对](条文补录5201.lean#L192) · [第 3 条 · 并列原则核对](条文补录1401.lean#L273) · [第 5 条 · 并列义务](条文补录401.lean#L990) · [第 6 条 · 分项义务](条文补录302.lean#L187) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 9 条 · 村居委员会职责](条文补录701.lean#L391) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 11 条 · 日数余量](条文补录002.lean#L497) · [第 12 条 · 会同职责核对](条文补录2801.lean#L260) · [第 13 条 · 期限余量](数值规则.lean#L699) · [第 14 条 · 日数余量](条文补录002.lean#L511) · [第 15 条 · 义务](行为规范002.lean#L720) · [第 16 条 · 日数余量](条文补录002.lean#L526) · [第 17 条 · 日数余量](条文补录002.lean#L546) · [第 18 条 · 条件义务](条文补录401.lean#L1003) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 20 条 · 规划方案核对](条文补录1401.lean#L286) · [第 21 条 · 义务](行为规范002.lean#L724) · [第 22 条 · 并列行为核对](条文补录2301.lean#L222) · [第 24 条 · 禁止行为](条文补录002.lean#L560) · [第 25 条 · 禁止行为](条文补录002.lean#L575) · [第 26 条 · 制定文件](条文补录1601.lean#L272) · [第 30 条 · 义务](行为规范002.lean#L728) · [第 31 条 · 规定要求核对](条文补录1401.lean#L299) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L452) · [第 34 条 · 同案两步履行核对](条文补录6001.lean#L145) · [第 35 条 · 罚款区间](条文补录002.lean#L593) · [第 36 条 · 罚款区间](条文补录002.lean#L606) · [第 37 条 · 罚款区间](条文补录002.lean#L619) · [第 38 条 · 罚款区间](条文补录002.lean#L632) · [第 39 条 · 罚款区间](条文补录002.lean#L647) · [第 40 条 · 罚款区间](条文补录002.lean#L664) · [第 41 条 · 罚款区间](条文补录002.lean#L677) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 43 条 · 赔偿和致损归属核对](条文补录13701.lean#L713) · [第 45 条 · 施行日](条文补录14201.lean#L650) |

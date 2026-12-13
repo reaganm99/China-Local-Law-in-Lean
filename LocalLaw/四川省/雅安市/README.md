@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **373 条**，0 件条数待核。已开始 11 件，含 307 条规则和 10 条施行日。
+候选 **11 件**。其中 11 件合计 **373 条**，0 件条数待核。已开始 11 件，含 321 条规则和 11 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,292 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [雅安市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dda878fb21dba)
+
+索引公布日 2021-10-08，施行日 2021-12-01。
+
+> 第四条　文明行为促进工作应当传承中华民族优秀传统文化、革命文化和社会主义先进文化，弘扬长征精神和抗震救灾精神，发扬"大熊猫文化"和"茶文化"等本土特色优秀文化，树立雅安文明形象。
+
+[第 4 条 · 文化传承与弘扬 · 查看 Lean 形式化](雅安市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文化传承与弘扬。规定传统文化、革命文化、社会主义先进文化和列明的精神及地方文化方向 -/
+inductive CivilCultureTopic where
+  | traditional | revolutionary | advancedSocialist | longMarch | disasterRelief
+  | pandaCulture | teaCulture | unrelatedFiscalPolicy
+
+def listedCultureTopic : CivilCultureTopic → Bool
+  | .traditional | .revolutionary | .advancedSocialist | .longMarch | .disasterRelief
+  | .pandaCulture | .teaCulture => true
+  | .unrelatedFiscalPolicy => false
+
+theorem teaCultureNamed : listedCultureTopic .teaCulture = true := rfl
+example : listedCultureTopic .longMarch = true := rfl
+example : listedCultureTopic .unrelatedFiscalPolicy = false := rfl
+```
+
+</details>
+
+> 第十五条　有关主管部门应当公布举报、投诉的方式和途径，及时依法调查处理不文明行为，对举报人、投诉人的信息应当保密。
+
+[第 15 条 · 主管部门办理义务 · 查看 Lean 形式化](雅安市文明行为促进条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门办理义务。应公开举报投诉方式和途径、及时依法调查处理并保密 -/
+def complaintHandlingCompliant (channelsPublished handledPromptlyAndLawfully informationConfidential : Bool) : Bool :=
+  channelsPublished && handledPromptlyAndLawfully && informationConfidential
+
+theorem confidentialityRemainsRequired (published handled : Bool) :
+    complaintHandlingCompliant published handled false = false := by
+  cases published <;> cases handled <;> rfl
+example : complaintHandlingCompliant true true true = true := rfl
+example : complaintHandlingCompliant false true true = false := rfl
+```
+
+</details>
+
+> 第三十条　法律、法规对本条例规定的不文明行为已有处罚规定的，从其规定。
+
+[第 30 条 · 既有处罚规定的援引 · 查看 Lean 形式化](雅安市文明行为促进条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有处罚规定的援引。行为属于本条例规定的不文明行为且法律法规已有处罚规定时，从其规定 -/
+def applyExistingPenaltyRule (conductCovered priorPenaltyEstablished : Bool) : Bool :=
+  conductCovered && priorPenaltyEstablished
+
+theorem existingPenaltyNeededForReferral (covered : Bool) :
+    applyExistingPenaltyRule covered false = false := by
+  cases covered <;> rfl
+example : applyExistingPenaltyRule true true = true := rfl
+example : applyExistingPenaltyRule false true = false := rfl
+```
+
+</details>
+
+### [雅安市新村聚居点管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e90f271f8)
+
+索引公布日 2017-04-01，施行日 2017-07-20。
+
+> 第二条　本市行政区域内"4•20"芦山强烈地震灾后建设的新村聚居点管理，适用本条例。
+
+[第 2 条 · 直接适用范围 · 查看 Lean 形式化](雅安市新村聚居点管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 直接适用范围。直接适用于雅安市内芦山地震灾后建设的新村聚居点管理 -/
+def settlementManagementCovered (inYaan isNewVillageSettlement builtAfterEarthquake : Bool) : Bool :=
+  inYaan && isNewVillageSettlement && builtAfterEarthquake
+
+theorem postEarthquakeSettlementCovered :
+    settlementManagementCovered true true true = true := rfl
+example : settlementManagementCovered true true false = false := rfl
+example : settlementManagementCovered false true true = false := rfl
+```
+
+</details>
+
+> 第十六条　新村聚居点居民自有的房屋及其附属设施，依照法律法规和居民管理公约使用、管理和维护。
+> 其他房屋及其附属设施，依据物权权限使用、管理和维护。
+
+[第 16 条 · 房屋及附属设施 · 查看 Lean 形式化](雅安市新村聚居点管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 房屋及附属设施。居民自有房屋及其附属设施适用法律法规和居民管理公约，其他房屋及其附属设施按物权权限 -/
+inductive PropertyManagementBasis where
+  | lawsAndResidentCovenant | propertyRightsAuthority
+
+def propertyManagementBasis (residentOwned : Bool) : PropertyManagementBasis :=
+  if residentOwned then .lawsAndResidentCovenant else .propertyRightsAuthority
+
+theorem residentOwnershipDeterminesBasis :
+    propertyManagementBasis true = .lawsAndResidentCovenant := rfl
+example : propertyManagementBasis true = .lawsAndResidentCovenant := rfl
+example : propertyManagementBasis false = .propertyRightsAuthority := rfl
+```
+
+</details>
+
+> 第四十二条　雅安市行政区域内"4•20"芦山强烈地震前建设的新村聚居点可以参照本条例进行管理。
+
+[第 42 条 · 参照管理 · 查看 Lean 形式化](雅安市新村聚居点管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 参照管理。本市芦山地震前建设的新村聚居点可以参照条例管理 -/
+def settlementMayRefer (inYaan isNewVillageSettlement builtBeforeEarthquake : Bool) : Bool :=
+  inYaan && isNewVillageSettlement && builtBeforeEarthquake
+
+theorem preEarthquakeSettlementMayRefer :
+    settlementMayRefer true true true = true := rfl
+example : settlementMayRefer true false true = false := rfl
+example : settlementMayRefer true true false = false := rfl
+```
+
+</details>
+
+### [雅安市村级河（湖）长制条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01dca9d95393)
+
+索引公布日 2019-09-29，施行日 2020-01-01。
+
+> 第三条　雅安市行政区域内全面设立村级河（湖）长，协助乡（镇）人民政府或者街道办事处开展水环境保护和治理等工作。
+
+[第 3 条 · 设立职责及协助对象 · 查看 Lean 形式化](雅安市村级河（湖）长制条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设立职责及协助对象。市内设立村级河湖长，协助乡镇人民政府或街道办事处 -/
+inductive RiverAssistanceRecipient where
+  | townshipGovernment | subdistrictOffice | other
+
+def villageChiefAssistanceRequired (inYaan : Bool) : RiverAssistanceRecipient → Bool
+  | .townshipGovernment | .subdistrictOffice => inYaan
+  | .other => false
+
+theorem bothLocalRecipientsListed :
+    villageChiefAssistanceRequired true .townshipGovernment = true ∧
+    villageChiefAssistanceRequired true .subdistrictOffice = true := ⟨rfl, rfl⟩
+example : villageChiefAssistanceRequired true .other = false := rfl
+example : villageChiefAssistanceRequired false .subdistrictOffice = false := rfl
+```
+
+</details>
+
+> 第八条　有下列情形之一的，不得选用为村级河（湖）长：
+> 无民事行为能力或者限制民事行为能力的；
+> （二）因为客观原因无法履行村级河（湖）长义务的。
+
+[第 8 条 · 选用排除情形 · 查看 Lean 形式化](雅安市村级河（湖）长制条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 选用排除情形。民事行为能力欠缺或有客观原因无法履职的，不得选用 -/
+def chiefAppointmentBarred (lacksFullCivilCapacity objectivelyCannotPerform : Bool) : Bool :=
+  lacksFullCivilCapacity || objectivelyCannotPerform
+
+theorem objectiveInabilityBarsAppointment (lacksFullCivilCapacity : Bool) :
+    chiefAppointmentBarred lacksFullCivilCapacity true = true := by
+  cases lacksFullCivilCapacity <;> rfl
+example : chiefAppointmentBarred true false = true := rfl
+example : chiefAppointmentBarred false false = false := rfl
+```
+
+</details>
+
+> 第二十八条　市、县（区）人民政府相关主管部门、乡（镇）人民政府、街道办事处和市、县、乡级河长制办公室对村级河（湖）长报告事项，未依法履行处理职责的，由有权机关对其直接负责的主管人员和其他责任人员给予通报批评，造成严重后果的，依法给予处理。
+
+[第 28 条 · 报告事项处理失职 · 查看 Lean 形式化](雅安市村级河（湖）长制条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报告事项处理失职。负有法定处理职责的列明机关失职时，有权机关对责任人员通报批评，造成严重后果的还应依法处理 -/
+def reportHandlingResponses (listedBody failedLawfulDuty seriousConsequences : Bool) : Bool × Bool :=
+  let neglect := listedBody && failedLawfulDuty
+  (neglect, neglect && seriousConsequences)
+
+theorem criticismDoesNotRequireSeriousConsequences (serious : Bool) :
+    (reportHandlingResponses true true serious).1 = true := rfl
+example : reportHandlingResponses true true true = (true, true) := rfl
+example : reportHandlingResponses true true false = (true, false) := rfl
+example : reportHandlingResponses true false true = (false, false) := rfl
+```
+
+</details>
+
+### [雅安市绿色（有机）农产品基地保护若干规定](https://flk.npc.gov.cn/detail?id=ff808181844232f701855cd7620d393f)
+
+索引公布日 2022-10-09，施行日 2023-01-01。
+
+> 第一条　为了加强绿色（有机）农产品基地保护，推进我市绿色产业发展，全面实施乡村振兴战略，根据《中华人民共和国乡村振兴促进法》《中华人民共和国农产品质量安全法》《农药管理条例》《四川省粮食安全保障条例》等法律法规，结合雅安市实际，制定本规定。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](雅安市绿色（有机）农产品基地保护若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。列出基地保护、绿色产业和乡村振兴三项明示目的 -/
+inductive BasePolicyGoal where
+  | baseProtection | greenIndustry | ruralRevitalization | urbanTransit
+
+def isExpressBasePurpose : BasePolicyGoal → Bool
+  | .baseProtection | .greenIndustry | .ruralRevitalization => true
+  | .urbanTransit => false
+
+theorem greenIndustryIsExpressPurpose : isExpressBasePurpose .greenIndustry = true := rfl
+example : isExpressBasePurpose .ruralRevitalization = true := rfl
+example : isExpressBasePurpose .urbanTransit = false := rfl
+```
+
+</details>
+
+> 第二十条　支持农民专业合作社引导其成员，在基地范围内推广优良品种，规范生产操作规程，提供农业投入品供应和使用、田间管理和品牌营销等服务，带动成员规模化经营和生产、加工、销售一体化发展。
+> 鼓励基地农业生产主体成立绿色（有机）农产品行业协会，制定并推广行业规范，为协会会员提供信息和技术指导服务，督促会员依法从事生产活动，发挥行业自律作用。
+
+[第 20 条 · 第二款的协会成立 · 查看 Lean 形式化](雅安市绿色（有机）农产品基地保护若干规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的协会成立。鼓励基地农业生产主体成立绿色（有机）农产品行业协会 -/
+def associationFormationEncouraged (isBaseProducer isSpecifiedIndustryAssociation : Bool) : Bool :=
+  isBaseProducer && isSpecifiedIndustryAssociation
+
+theorem baseOperatorAssociationEncouraged (specified : Bool) :
+    associationFormationEncouraged true specified = specified := rfl
+example : associationFormationEncouraged true true = true := rfl
+example : associationFormationEncouraged false true = false := rfl
+```
+
+</details>
+
+> 第二十四条　违反规定造成基地生态环境损害的，市人民政府及其指定的部门或者机构有权请求赔偿义务人在合理期限内承担生态环境损害赔偿责任，法律规定的机关和有关组织可以依法提起公益诉讼。
+
+[第 24 条 · 生态环境损害赔偿请求 · 查看 Lean 形式化](雅安市绿色（有机）农产品基地保护若干规定.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 生态环境损害赔偿请求。违规造成基地生态环境损害时，市政府及其指定部门或机构可以提出赔偿请求 -/
+inductive CompensationClaimant where
+  | cityGovernment | designatedDepartmentOrInstitution | other
+
+def mayRequestBaseCompensation (violationCausedDamage : Bool) :
+    CompensationClaimant → Bool
+  | .cityGovernment | .designatedDepartmentOrInstitution => violationCausedDamage
+  | .other => false
+
+theorem eligibleCompensationClaimantRequired (damage : Bool) :
+    mayRequestBaseCompensation damage .other = false := rfl
+example : mayRequestBaseCompensation true .designatedDepartmentOrInstitution = true := rfl
+example : mayRequestBaseCompensation false .cityGovernment = false := rfl
+```
+
+</details>
+
 ### [雅安市电动车停放充电消防安全管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b2b8a6c1b35f3)
 
 索引公布日 2025-12-01。
@@ -75,13 +361,13 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [雅安市人民代表大会及其常务委员会立法条例](原文/雅安市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0194070974ed266b) | 75 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 8 条 · 主体许可行为](条文补录901.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 13 条 · 主体许可行为](条文补录901.lean#L25) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 15 条 · 并列行为核对](条文补录2301.lean#L12) · [第 16 条 · 听取职责核对](条文补录2801.lean#L13) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 18 条 · 书面方式](条文补录1201.lean#L13) · [第 19 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 20 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 21 条 · 条件许可行为](条文补录901.lean#L38) · [第 22 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 23 条 · 并列行为核对](条文补录2301.lean#L26) · [第 24 条 · 并列行为核对](条文补录2301.lean#L40) · [第 25 条 · 标准规范核对](条文补录1401.lean#L13) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 27 条 · 条件义务](条文补录401.lean#L15) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 29 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 30 条 · 派员职责核对](条文补录2801.lean#L26) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 34 条 · 并列行为核对](条文补录2301.lean#L54) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 36 条 · 过半数](条文补录101.lean#L13) · [第 37 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 38 条 · 条件义务](条文补录401.lean#L28) · [第 39 条 · 事前履责分支核对](条文补录3701.lean#L12) · [第 40 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 41 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 42 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 43 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 44 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 45 条 · 可选申请及提议](条文补录3101.lean#L68) · [第 46 条 · 条件义务](条文补录401.lean#L41) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 48 条 · 阶段义务](条文补录501.lean#L15) · [第 49 条 · 报告报送要求](条文补录2401.lean#L11) · [50](雅安市人民代表大会及其常务委员会立法条例.lean#L13) · [第 51 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 52 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 53 条 · 议程及表决前阶段核对](条文补录5101.lean#L68) · [第 54 条 · 可选决策程序](条文补录3101.lean#L82) · [第 55 条 · 可选决策程序](条文补录3101.lean#L96) · [第 56 条 · 可选办理方式](条文补录3101.lean#L110) · [第 57 条 · 日数余量](条文补录001.lean#L14) · [第 58 条 · 登记备案要求](条文补录2401.lean#L24) · [第 59 条 · 条件义务](条文补录401.lean#L54) · [第 60 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 62 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 63 条 · 条件义务](条文补录401.lean#L67) · [第 64 条 · 主体许可行为](条文补录901.lean#L51) · [第 65 条 · 报告报送要求](条文补录2401.lean#L37) · [第 66 条 · 日数余量](条文补录001.lean#L28) · [第 67 条 · 牵头方与会同方的同案记录](条文补录12401.lean#L12) · [第 68 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 69 条 · 日数余量](条文补录001.lean#L42) · [第 73 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 74 条 · 决定审批主体](条文补录2201.lean#L12) · [第 75 条 · 施行日](条文补录14201.lean#L14) |
+| [雅安市文明行为促进条例](原文/雅安市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dda878fb21dba) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [4](雅安市文明行为促进条例.lean#L11) · [第 5 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 6 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 8 条 · 并列两项任务](条文补录1101.lean#L26) · [第 9 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L26) · [第 11 条 · 义务](行为规范001.lean#L30) · [第 12 条 · 义务](行为规范001.lean#L34) · [第 13 条 · 义务](行为规范001.lean#L38) · [第 14 条 · 义务](行为规范001.lean#L42) · [15](雅安市文明行为促进条例.lean#L29) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 18 条 · 分句条件义务](条文补录601.lean#L53) · [第 19 条 · 鼓励事项](条文补录1501.lean#L54) · [第 20 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 21 条 · 并列两项任务](条文补录1101.lean#L39) · [第 22 条 · 义务](行为规范001.lean#L46) · [第 24 条 · 义务](行为规范001.lean#L50) · [第 27 条 · 按项核对政策支持](条文补录9301.lean#L29) · [第 29 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [30](雅安市文明行为促进条例.lean#L43) · [第 31 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L102) |
+| [雅安市新村聚居点管理条例](原文/雅安市新村聚居点管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e90f271f8) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](雅安市新村聚居点管理条例.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L57) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 7 条 · 义务](行为规范001.lean#L61) · [第 8 条 · 决定审批主体](条文补录2201.lean#L25) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 10 条 · 主体许可行为](条文补录901.lean#L64) · [第 11 条 · 期限余量](数值规则.lean#L37) · [第 12 条 · 分项义务](条文补录301.lean#L71) · [第 13 条 · 任一情形](条文补录001.lean#L115) · [第 14 条 · 义务](行为规范001.lean#L65) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [16](雅安市新村聚居点管理条例.lean#L24) · [第 17 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 18 条 · 办理管理主体](条文补录2201.lean#L38) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 24 条 · 禁止行为](条文补录001.lean#L132) · [第 25 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 27 条 · 规定要求核对](条文补录1401.lean#L39) · [第 29 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 30 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 33 条 · 义务](行为规范001.lean#L69) · [第 34 条 · 办理管理主体](条文补录2201.lean#L51) · [第 35 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 36 条 · 义务](行为规范001.lean#L73) · [第 37 条 · 周期办理](条文补录1201.lean#L26) · [第 38 条 · 义务](行为规范001.lean#L77) · [第 40 条 · 限期指令核对](条文补录2601.lean#L12) · [第 41 条 · 限期指令核对](条文补录2601.lean#L26) · [42](雅安市新村聚居点管理条例.lean#L41) · [第 43 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [第 44 条 · 施行日](条文补录001.lean#L149) |
+| [雅安市村级河（湖）长制条例](原文/雅安市村级河（湖）长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01dca9d95393) | 29 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [3](雅安市村级河（湖）长制条例.lean#L11) · [第 4 条 · 鼓励事项](条文补录1501.lean#L68) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 6 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 7 条 · 逐项履行核对](条文补录4301.lean#L28) · [8](雅安市村级河（湖）长制条例.lean#L29) · [第 9 条 · 公示公开要求](条文补录2401.lean#L50) · [第 10 条 · 完整前件与可选分支](条文补录13201.lean#L11) · [第 14 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L40) · [第 18 条 · 报告报送要求](条文补录2401.lean#L63) · [第 19 条 · 义务](行为规范001.lean#L84) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 21 条 · 制定编制主体](条文补录2201.lean#L64) · [第 22 条 · 期限余量](数值规则.lean#L52) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 明确事项核对](条文补录3001.lean#L12) · [第 25 条 · 数量下限](条文补录101.lean#L26) · [第 26 条 · 制定文件](条文补录1601.lean#L38) · [第 27 条 · 及时办理](条文补录1201.lean#L39) · [28](雅安市村级河（湖）长制条例.lean#L45) · [第 29 条 · 施行日](条文补录001.lean#L162) |
+| [雅安市绿色（有机）农产品基地保护若干规定](原文/雅安市绿色（有机）农产品基地保护若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855cd7620d393f) | 26 | [1](雅安市绿色（有机）农产品基地保护若干规定.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 6 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 7 条 · 义务](行为规范001.lean#L102) · [第 9 条 · 清单义务适用](条文补录2001.lean#L27) · [第 10 条 · 禁止行为](条文补录001.lean#L189) · [第 12 条 · 义务](行为规范001.lean#L106) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 16 条 · 义务](行为规范001.lean#L110) · [第 18 条 · 并列三项任务](条文补录1101.lean#L52) · [第 19 条 · 并列三项任务](条文补录1101.lean#L65) · [20](雅安市绿色（有机）农产品基地保护若干规定.lean#L27) · [第 21 条 · 并列三项任务](条文补录1101.lean#L78) · [第 22 条 · 责令事项核对](条文补录2601.lean#L40) · [第 23 条 · 责令事项核对](条文补录2601.lean#L54) · [24](雅安市绿色（有机）农产品基地保护若干规定.lean#L41) · [第 25 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 26 条 · 施行日](条文补录001.lean#L206) |
 | [雅安市农村生活垃圾分类处理若干规定](原文/雅安市农村生活垃圾分类处理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570360aa4b8a) | 19 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L12) · [第 7 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 11 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 13 条 · 分句条件义务](条文补录601.lean#L14) · [第 14 条 · 义务](行为规范001.lean#L19) · [第 15 条 · 并列主体的行为义务](条文补录13101.lean#L11) · [第 16 条 · 罚款区间](数值规则.lean#L11) · [第 18 条 · 责任转致核对](条文补录3301.lean#L12) · [第 19 条 · 施行日](条文补录14201.lean#L31) |
 | [雅安市城区公共停车场管理若干规定](原文/雅安市城区公共停车场管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ca56c3102049a) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 6 条 · 组织活动](条文补录1701.lean#L25) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 8 条 · 擅自行为限制](条文补录1301.lean#L13) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 10 条 · 条件下的义务与禁止](条文补录601.lean#L27) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 12 条 · 任一情形](条文补录001.lean#L55) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 15 条 · 鼓励事项](条文补录1501.lean#L40) · [第 16 条 · 分项义务](条文补录301.lean#L14) · [第 17 条 · 分项义务](条文补录301.lean#L34) · [第 18 条 · 并列三项任务](条文补录1101.lean#L13) · [第 19 条 · 加强工作](条文补录1701.lean#L38) · [第 20 条 · 禁止行为](条文补录001.lean#L73) · [第 21 条 · 罚款区间](数值规则.lean#L24) · [第 22 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 23 条 · 施行日](条文补录001.lean#L89) |
-| [雅安市文明行为促进条例](原文/雅安市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dda878fb21dba) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 5 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 6 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 8 条 · 并列两项任务](条文补录1101.lean#L26) · [第 9 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L26) · [第 11 条 · 义务](行为规范001.lean#L30) · [第 12 条 · 义务](行为规范001.lean#L34) · [第 13 条 · 义务](行为规范001.lean#L38) · [第 14 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 18 条 · 分句条件义务](条文补录601.lean#L53) · [第 19 条 · 鼓励事项](条文补录1501.lean#L54) · [第 20 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 21 条 · 并列两项任务](条文补录1101.lean#L39) · [第 22 条 · 义务](行为规范001.lean#L46) · [第 24 条 · 义务](行为规范001.lean#L50) · [第 27 条 · 按项核对政策支持](条文补录9301.lean#L29) · [第 29 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 31 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L102) |
-| [雅安市新村聚居点管理条例](原文/雅安市新村聚居点管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e90f271f8) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L57) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 7 条 · 义务](行为规范001.lean#L61) · [第 8 条 · 决定审批主体](条文补录2201.lean#L25) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 10 条 · 主体许可行为](条文补录901.lean#L64) · [第 11 条 · 期限余量](数值规则.lean#L37) · [第 12 条 · 分项义务](条文补录301.lean#L71) · [第 13 条 · 任一情形](条文补录001.lean#L115) · [第 14 条 · 义务](行为规范001.lean#L65) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 17 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 18 条 · 办理管理主体](条文补录2201.lean#L38) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 24 条 · 禁止行为](条文补录001.lean#L132) · [第 25 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 27 条 · 规定要求核对](条文补录1401.lean#L39) · [第 29 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 30 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 33 条 · 义务](行为规范001.lean#L69) · [第 34 条 · 办理管理主体](条文补录2201.lean#L51) · [第 35 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 36 条 · 义务](行为规范001.lean#L73) · [第 37 条 · 周期办理](条文补录1201.lean#L26) · [第 38 条 · 义务](行为规范001.lean#L77) · [第 40 条 · 限期指令核对](条文补录2601.lean#L12) · [第 41 条 · 限期指令核对](条文补录2601.lean#L26) · [第 43 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [第 44 条 · 施行日](条文补录001.lean#L149) |
-| [雅安市村级河（湖）长制条例](原文/雅安市村级河（湖）长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01dca9d95393) | 29 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 鼓励事项](条文补录1501.lean#L68) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 6 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 7 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 9 条 · 公示公开要求](条文补录2401.lean#L50) · [第 10 条 · 完整前件与可选分支](条文补录13201.lean#L11) · [第 14 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L40) · [第 18 条 · 报告报送要求](条文补录2401.lean#L63) · [第 19 条 · 义务](行为规范001.lean#L84) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 21 条 · 制定编制主体](条文补录2201.lean#L64) · [第 22 条 · 期限余量](数值规则.lean#L52) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 明确事项核对](条文补录3001.lean#L12) · [第 25 条 · 数量下限](条文补录101.lean#L26) · [第 26 条 · 制定文件](条文补录1601.lean#L38) · [第 27 条 · 及时办理](条文补录1201.lean#L39) · [第 29 条 · 施行日](条文补录001.lean#L162) |
 | [雅安市电动车停放充电消防安全管理若干规定](原文/雅安市电动车停放充电消防安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b2b8a6c1b35f3) | 13 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L94) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 4 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 5 条 · 层级履行核对](条文补录4701.lean#L13) · [第 6 条 · 分项禁止](条文补录301.lean#L111) · [第 8 条 · 加强工作](条文补录1701.lean#L51) · [第 9 条 · 义务](行为规范001.lean#L91) · [第 10 条 · 义务](行为规范001.lean#L95) · [第 11 条 · 责任转致核对](条文补录3301.lean#L40) · [第 12 条 · 罚款区间](条文补录001.lean#L175) · [13](施行日期.lean#L1) |
-| [雅安市绿色（有机）农产品基地保护若干规定](原文/雅安市绿色（有机）农产品基地保护若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855cd7620d393f) | 26 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 6 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 7 条 · 义务](行为规范001.lean#L102) · [第 9 条 · 清单义务适用](条文补录2001.lean#L27) · [第 10 条 · 禁止行为](条文补录001.lean#L189) · [第 12 条 · 义务](行为规范001.lean#L106) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 16 条 · 义务](行为规范001.lean#L110) · [第 18 条 · 并列三项任务](条文补录1101.lean#L52) · [第 19 条 · 并列三项任务](条文补录1101.lean#L65) · [第 21 条 · 并列三项任务](条文补录1101.lean#L78) · [第 22 条 · 责令事项核对](条文补录2601.lean#L40) · [第 23 条 · 责令事项核对](条文补录2601.lean#L54) · [第 25 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 26 条 · 施行日](条文补录001.lean#L206) |
 | [雅安市自然灾害应急避险若干规定](原文/雅安市自然灾害应急避险若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601859b26f6e53eff) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L131) · [第 3 条 · 职责分工事项](条文补录801.lean#L26) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 5 条 · 及时办理](条文补录1201.lean#L52) · [第 6 条 · 并列两项任务](条文补录1101.lean#L91) · [第 7 条 · 办理程度核对](条文补录2501.lean#L26) · [第 8 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 10 条 · 分句条件义务](条文补录601.lean#L66) · [第 11 条 · 义务](行为规范001.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L121) · [第 14 条 · 分句条件义务](条文补录601.lean#L79) · [第 18 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 19 条 · 施行日](条文补录001.lean#L219) |
 | [雅安市蒙顶山茶文化保护条例](原文/雅安市蒙顶山茶文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601940705f17a35ad) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 3 条 · 加强工作](条文补录1701.lean#L64) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 6 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 7 条 · 报告报送要求](条文补录2401.lean#L76) · [第 8 条 · 会同办理](条文补录1201.lean#L65) · [第 9 条 · 义务](行为规范001.lean#L128) · [第 10 条 · 清单义务适用](条文补录2001.lean#L41) · [第 11 条 · 鼓励事项](条文补录1501.lean#L110) · [第 12 条 · 层级履行核对](条文补录4701.lean#L28) · [第 13 条 · 义务](行为规范001.lean#L132) · [第 15 条 · 层级履行核对](条文补录4701.lean#L43) · [第 16 条 · 列举情形之一](条文补录301.lean#L149) · [第 17 条 · 禁止行为](条文补录001.lean#L232) · [第 18 条 · 并列三项任务](条文补录1101.lean#L104) · [第 19 条 · 加强工作](条文补录1701.lean#L77) · [第 20 条 · 并列两项任务](条文补录1101.lean#L117) · [第 21 条 · 鼓励事项](条文补录1501.lean#L124) · [第 22 条 · 义务](行为规范001.lean#L136) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 24 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 25 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 26 条 · 法律法规转致](条文补录1001.lean#L13) · [第 27 条 · 罚款区间](条文补录001.lean#L248) · [第 28 条 · 罚款区间](数值规则.lean#L66) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 30 条 · 施行日](条文补录001.lean#L263) |
-| [雅安市青衣江流域水环境保护条例](原文/雅安市青衣江流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1570325674324) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 及时办理](条文补录1201.lean#L78) · [第 5 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 6 条 · 义务](行为规范001.lean#L143) · [第 7 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 9 条 · 并列义务](条文补录401.lean#L80) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 12 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 13 条 · 分项禁止](条文补录301.lean#L168) · [第 14 条 · 普遍禁止](条文补录701.lean#L40) · [第 16 条 · 数量下限](条文补录101.lean#L38) · [第 18 条 · 加强工作](条文补录1701.lean#L90) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 21 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 22 条 · 层级履行核对](条文补录4701.lean#L58) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L147) · [第 25 条 · 及时办理](条文补录1201.lean#L91) · [第 26 条 · 义务](行为规范001.lean#L151) · [第 27 条 · 条件禁止](条文补录401.lean#L93) · [第 28 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 29 条 · 分句条件义务](条文补录601.lean#L105) · [第 31 条 · 鼓励事项](条文补录1501.lean#L152) · [第 32 条 · 并列两项任务](条文补录1101.lean#L130) · [第 33 条 · 义务](行为规范001.lean#L155) · [第 34 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 35 条 · 义务](行为规范001.lean#L159) · [第 36 条 · 层级职责核对](条文补录4701.lean#L73) · [第 37 条 · 鼓励事项](条文补录1501.lean#L166) · [第 38 条 · 义务](行为规范001.lean#L163) · [第 39 条 · 义务接收对象核对](条文补录2901.lean#L54) · [第 40 条 · 义务接收对象核对](条文补录2901.lean#L68) · [第 41 条 · 支持事项](条文补录1501.lean#L180) · [第 44 条 · 阶段义务](条文补录501.lean#L28) · [第 45 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 46 条 · 明确事项核对](条文补录3001.lean#L25) · [第 47 条 · 条件义务](条文补录401.lean#L106) · [第 48 条 · 办理程度核对](条文补录2501.lean#L39) · [第 49 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 52 条 · 义务](行为规范001.lean#L167) · [第 53 条 · 及时办理](条文补录1201.lean#L104) · [第 54 条 · 层级履行核对](条文补录4701.lean#L88) · [第 55 条 · 义务](行为规范001.lean#L171) · [第 56 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 57 条 · 罚款区间](条文补录001.lean#L276) · [第 59 条 · 罚款区间](条文补录001.lean#L290) · [第 60 条 · 罚款区间](数值规则.lean#L79) · [第 61 条 · 罚款区间](条文补录001.lean#L303) · [第 62 条 · 已有规定转致核对](条文补录3301.lean#L96) |
+| [雅安市青衣江流域水环境保护条例](原文/雅安市青衣江流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1570325674324) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 及时办理](条文补录1201.lean#L78) · [第 5 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 6 条 · 义务](行为规范001.lean#L143) · [第 7 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 9 条 · 并列义务](条文补录401.lean#L80) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 12 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 13 条 · 分项禁止](条文补录301.lean#L168) · [第 14 条 · 普遍禁止](条文补录701.lean#L40) · [第 16 条 · 数量下限](条文补录101.lean#L38) · [第 18 条 · 加强工作](条文补录1701.lean#L90) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 21 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 22 条 · 层级履行核对](条文补录4701.lean#L58) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L147) · [第 25 条 · 及时办理](条文补录1201.lean#L91) · [第 26 条 · 义务](行为规范001.lean#L151) · [第 27 条 · 条件禁止](条文补录401.lean#L93) · [第 28 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 29 条 · 分句条件义务](条文补录601.lean#L105) · [第 30 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 31 条 · 鼓励事项](条文补录1501.lean#L152) · [第 32 条 · 并列两项任务](条文补录1101.lean#L130) · [第 33 条 · 义务](行为规范001.lean#L155) · [第 34 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 35 条 · 义务](行为规范001.lean#L159) · [第 36 条 · 层级职责核对](条文补录4701.lean#L73) · [第 37 条 · 鼓励事项](条文补录1501.lean#L166) · [第 38 条 · 义务](行为规范001.lean#L163) · [第 39 条 · 义务接收对象核对](条文补录2901.lean#L54) · [第 40 条 · 义务接收对象核对](条文补录2901.lean#L68) · [第 41 条 · 支持事项](条文补录1501.lean#L180) · [第 44 条 · 阶段义务](条文补录501.lean#L28) · [第 45 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 46 条 · 明确事项核对](条文补录3001.lean#L25) · [第 47 条 · 条件义务](条文补录401.lean#L106) · [第 48 条 · 办理程度核对](条文补录2501.lean#L39) · [第 49 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 52 条 · 义务](行为规范001.lean#L167) · [第 53 条 · 及时办理](条文补录1201.lean#L104) · [第 54 条 · 层级履行核对](条文补录4701.lean#L88) · [第 55 条 · 义务](行为规范001.lean#L171) · [第 56 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 57 条 · 罚款区间](条文补录001.lean#L276) · [第 58 条 · 责令事项及前提核对](条文补录14401.lean#L11) · [第 59 条 · 罚款区间](条文补录001.lean#L290) · [第 60 条 · 罚款区间](数值规则.lean#L79) · [第 61 条 · 罚款区间](条文补录001.lean#L303) · [第 62 条 · 已有规定转致核对](条文补录3301.lean#L96) · [第 63 条 · 施行日](条文补录14402.lean#L14) |

@@ -32,6 +32,39 @@ def select(text):
     r=parse(q)
     if r:return [r[0],q,[len(r[1]),*map(len,r[1]),len(r[2]),len(r[3])]]
 
+
+# 对未能逐项拆开的复合目的，只把原文的整组目标作为一个输入。
+COMPOUND='首条整组目的和明示背景核对'
+KINDS.add(COMPOUND)
+def compound(q):
+    from scoped_acts import ADMIN_BLOCK, balanced
+    if ADMIN_BLOCK.search(q) or not balanced(q) or re.search(r'[\[\]{}|#*_<>\x00-\x1f]|\.mark|PAGE|http|/-|-/|�|紧急救援|处置程序|征兵|军|警戒|武装|安全检查|军事|操作规程|技防|急救技术|技术防范|救治|医学|防空|网络安全|医疗技术|防爆|动植物|武器|警用|枪|战时|防范措施|兵役|安保|安检|救援技术|疾病|采集|血液|健康检查',q):return
+    m=re.fullmatch(r'(?:为了|为)([^。；：]{4,430})[，,](?:特)?制定本(?:条例|办法|规定|规则|细则|实施办法|实施细则|守则)。',q)
+    if not m:return
+    prefix=m[1]
+    local=basis=''
+    background=re.search(r'[，,]((?:结合|联系|根据)[^，,。]{0,38}(?:实际情况|实际|实际需要|具体情况|实际需要和具体情况))$',prefix)
+    if background:
+        local=background[1]
+        prefix=prefix[:background.start()]
+    source=re.search(r'[，,]((?:依照|依据|根据|按照|遵照|参照).{2,260})$',prefix)
+    if source:
+        basis=source[1]
+        prefix=prefix[:source.start()]
+        if not re.search('法|条例|规定|办法|决定|规章|规则|细则|纲要|政策|文件|意见|要求|制度|《',basis):return
+        if re.search('结合|联系本|制定本|应当|可以|必须|不得|禁止|实施本',basis):return
+    if len(prefix)<4 or re.search('结合本|制定本|实际情况|依据|根据|应当|可以|必须|不得|禁止|依照|按照|参照|联系本|^此|[，,、和或及等与]$',prefix):return
+    if any(not balanced(z) for z in (prefix,local,basis)):return
+    return COMPOUND,[prefix],basis,local
+
+def compound_select(text):
+    if not text.startswith('第一条　'):return
+    plain=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if '。' not in plain:return
+    q=plain.split('。',1)[0]+'。'
+    r=compound(q)
+    if r:return [r[0],q,[1,len(r[1][0]),len(r[2]),len(r[3])]]
+
 INTRO='''import LocalLaw.EnactmentPurpose
 
 /- 仅核对本法规第一条列明的立法目的及相关依据和地方背景。按原文分段保留共同限定和列举内容。
@@ -45,7 +78,7 @@ open LocalLaw.EnactmentPurpose
 '''
 
 def render_clause(tag,kind,quote):
-    typ,goals,basis,local=parse(quote)
+    typ,goals,basis,local=compound(quote) if kind==COMPOUND else parse(quote)
     assert typ==kind
     fields=', '.join('"'+s+'"' for s in goals)
     opt=lambda s:'some "'+s+'"' if s else 'none'

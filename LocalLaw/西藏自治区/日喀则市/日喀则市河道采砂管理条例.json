@@ -1,0 +1,57 @@
+{
+  "title": "日喀则市河道采砂管理条例",
+  "authority": "日喀则市人民代表大会常务委员会",
+  "version": "索引公布日 2024-11-29，施行日 2025-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193c8b6678a1f78",
+  "total": 40,
+  "articles": [
+    {
+      "number": 1,
+      "part": "立法目的",
+      "rule": "以原文所列目的识别立法目的事项。",
+      "claim": "sandPurpose \"加强河道采砂管理\" = true",
+      "theorem": "LocalLaw.«西藏自治区».«日喀则市».«日喀则市河道采砂管理条例».sandPurposeRule",
+      "text": "第一条　为了加强河道采砂管理，规范采砂行为，维护河势稳定，保障涉水工程安全，保护河道生态环境，根据《中华人民共和国水法》《中华人民共和国防洪法》《中华人民共和国河道管理条例》等法律法规，结合本市实际，制定本条例。"
+    },
+    {
+      "number": 3,
+      "part": "资源权属和禁止行为",
+      "rule": "对单位和个人，非法侵占或破坏国家所有的河道砂石资源均触发禁止。",
+      "claim": "resourceViolation true damage = true",
+      "theorem": "LocalLaw.«西藏自治区».«日喀则市».«日喀则市河道采砂管理条例».resourceViolationRule",
+      "text": "第三条　河道砂石资源属于国家所有，禁止任何单位和个人非法侵占或者破坏河道砂石资源。"
+    },
+    {
+      "number": 13,
+      "part": "禁采区",
+      "rule": "任一法定区域类别成立即为禁采区。",
+      "claim": "prohibitedArea true a b c d e = true",
+      "theorem": "LocalLaw.«西藏自治区».«日喀则市».«日喀则市河道采砂管理条例».prohibitedAreaRule",
+      "text": "第十三条　下列区域为禁采区：\n（一）饮用水水源保护区、水产种质资源保护区；\n（二）自然保护区、湿地保护区（公园）、风景名胜区、国家公园、地质公园以及天然林保护范围；\n（三）河道防洪工程、河道整治工程、水库枢纽、水文监测设施、水环境监测设施、涵闸以及取水、排水、水电站等工程及其附属设施的安全保护范围；\n（四）桥梁、过河电缆、管道、隧道等工程及其附属设施的安全保护范围；\n（五）河道顶冲段、险工、险段、护堤地；\n（六）依法禁止采砂的其他区域。"
+    },
+    {
+      "number": 14,
+      "part": "禁采期",
+      "rule": "主汛期、水位达相应阈值、明显安全隐患或者其他法定事由任一成立即禁采。",
+      "claim": "prohibitedPeriod true a b c d = true",
+      "theorem": "LocalLaw.«西藏自治区».«日喀则市».«日喀则市河道采砂管理条例».prohibitedPeriodRule",
+      "text": "第十四条　下列时段为禁采期：\n（一）主汛期；\n（二）河道达到或者超过警戒水位时，水库达到或者超过汛期限制水位时；\n（三）采砂存在明显安全隐患时；\n（四）依法禁止采砂的其他时段。"
+    },
+    {
+      "number": 38,
+      "part": "处罚衔接",
+      "rule": "违反本条例且应受治安管理处罚时适用治安管理处罚法有关规定。",
+      "claim": "publicOrderPenalty false warrants = false",
+      "theorem": "LocalLaw.«西藏自治区».«日喀则市».«日喀则市河道采砂管理条例».publicOrderPenaltyRule",
+      "text": "第三十八条　违反本条例规定，应当给予治安管理处罚的，依照《中华人民共和国治安管理处罚法》的有关规定处罚。"
+    },
+    {
+      "number": 39,
+      "part": "其他处罚衔接",
+      "rule": "其他违反本条例的行为依法应当处罚时，依相关法律法规处理。",
+      "claim": "otherPenalty violates otherConduct false = false",
+      "theorem": "LocalLaw.«西藏自治区».«日喀则市».«日喀则市河道采砂管理条例».otherPenaltyRule",
+      "text": "第三十九条　违反本条例规定应当给予处罚的其他行为，按照有关法律法规的规定执行。"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **186 条**，0 件条数待核。已开始 5 件，含 153 条规则和 4 条施行日。
+候选 **5 件**。其中 5 件合计 **186 条**，0 件条数待核。已开始 5 件，含 161 条规则和 4 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -57,6 +57,196 @@ theorem bothConditionsExcludeException (appropriate harmless : Bool) :
 
 example : localDisposalAllowed true false true true = true := by decide
 example : localDisposalAllowed false false true false = false := by decide
+```
+
+</details>
+
+### [大理白族自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601965c81d2031a06)
+
+索引公布日 2025-03-31，施行日 2025-03-31。
+
+> 第二条　自治州地方性法规、自治条例和单行条例（以下统称法规）的制定、修改和废止，适用本条例。
+
+[第 2 条 · 法规类别和行为 · 查看 Lean 形式化](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规类别和行为。三类法规的制定、修改和废止适用本条例 -/
+inductive RegulationKind where
+  | localRegulation | autonomousRegulation | separateRegulation | other
+inductive LegislativeAction where
+  | enact | amend | repeal | interpret
+def article2Applies : RegulationKind → LegislativeAction → Bool
+  | .other, _ => false
+  | _, .interpret => false
+  | _, _ => true
+theorem autonomousRepealCovered :
+    article2Applies .autonomousRegulation .repeal = true := rfl
+example : article2Applies .localRegulation .amend = true := rfl
+example : article2Applies .other .enact = false := rfl
+```
+
+</details>
+
+> 第八条　自治州人民代表大会专门委员会、常务委员会工作委员会（以下统称有关委员会）依法行使审议、研究法规案的职权。
+
+[第 8 条 · 有关委员会职权 · 查看 Lean 形式化](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关委员会职权。自治州人大专门委员会与常委会工作委员会依法行使法规案审议、研究职权 -/
+inductive CommitteeKind where
+  | congressSpecialCommittee | standingWorkingCommittee | other
+inductive BillWork where
+  | deliberate | study
+def article8Authority (committee : CommitteeKind) (_work : BillWork)
+    (lawful : Bool) : Bool :=
+  match committee with
+  | .congressSpecialCommittee | .standingWorkingCommittee => lawful
+  | .other => false
+theorem workingCommitteeMayStudy :
+    article8Authority .standingWorkingCommittee .study true = true := rfl
+example : article8Authority .congressSpecialCommittee .deliberate true = true := rfl
+example : article8Authority .other .study true = false := rfl
+example : article8Authority .standingWorkingCommittee .deliberate false = false := rfl
+```
+
+</details>
+
+> 第九条　常务委员会通过立法规划和年度立法计划等形式，加强对立法工作的统筹安排，未列入年度立法计划的法规项目，一般不列入常务委员会会议议程。
+
+[第 9 条 · 立法统筹及通常排期 · 查看 Lean 形式化](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法统筹及通常排期。可通过立法规划、年度立法计划等形式统筹，未入年度计划的一般不列入常委会会议议程 -/
+inductive PlanningForm where
+  | legislativeProgram | yearlyPlan | otherCoordination
+def article9Coordinates (form : PlanningForm) (usedByStandingCommittee : Bool) : Bool :=
+  match form with
+  | .legislativeProgram | .yearlyPlan | .otherCoordination => usedByStandingCommittee
+def article9OrdinarilyExclude (listedInAnnualPlan : Bool) : Bool :=
+  !listedInAnnualPlan
+theorem omissionTriggersDefaultExclusion :
+    article9OrdinarilyExclude false = true := rfl
+example : article9OrdinarilyExclude false = true := rfl
+example : article9OrdinarilyExclude true = false := rfl
+```
+
+</details>
+
+> 第三十八条　报请批准的法规，省人民代表大会常务委员会审议、审查后退回修改的，由法制和监察司法委员会或者有关委员会根据省人民代表大会常务委员会提出的修改意见进行审议、修改，提出报告，经主任会议决定，由自治州人民代表大会或者常务委员会审议通过后，重新报请批准。
+
+[第 38 条 · 退回修改及重新报批顺序 · 查看 Lean 形式化](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 退回修改及重新报批顺序。省人大常委会退回后，由指定委员会依据修改意见审议修改并报告，经主任会议决定后由自治州人大或其常委会审议通过，再重新报批 -/
+inductive RevisingCommittee where
+  | lawSupervisionAndJustice | relevantCommittee | other
+inductive PassingBody where
+  | prefectureCongress | prefectureStandingCommittee | other
+inductive RevisionStep where
+  | provincialReturn | reviseAgainstComments (committee : RevisingCommittee)
+  | report | directorsDecide | pass (body : PassingBody)
+def article38MayResubmit : List RevisionStep → Bool
+  | [.provincialReturn, .reviseAgainstComments committee, .report,
+      .directorsDecide, .pass body] =>
+    match committee, body with
+    | .other, _ | _, .other => false
+    | _, _ => true
+  | _ => false
+theorem resubmissionRequiresDirectorsDecision (c : RevisingCommittee) (b : PassingBody) :
+    article38MayResubmit [.provincialReturn, .reviseAgainstComments c, .report, .pass b] =
+      false := rfl
+example : article38MayResubmit [.provincialReturn, .reviseAgainstComments .relevantCommittee,
+    .report, .directorsDecide, .pass .prefectureCongress] = true := rfl
+example : article38MayResubmit [.provincialReturn, .reviseAgainstComments .other,
+    .report, .directorsDecide, .pass .prefectureStandingCommittee] = false := rfl
+```
+
+</details>
+
+> 第四十一条　自治州人民代表大会及其常务委员会通过的法规的解释权属于常务委员会。常务委员会对法规的解释同法规具有同等效力。
+
+[第 41 条 · 法规解释机关及效力 · 查看 Lean 形式化](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L93)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规解释机关及效力。本州人大及其常委会通过的法规由常委会解释，解释同法规具有同等效力 -/
+inductive EnactingBody where
+  | prefectureCongress | prefectureStandingCommittee | other
+inductive Interpreter where
+  | standingCommittee | other
+def article41EqualForce : EnactingBody → Interpreter → Bool
+  | .prefectureCongress, .standingCommittee
+  | .prefectureStandingCommittee, .standingCommittee => true
+  | _, _ => false
+theorem standingCommitteeInterpretationHasEqualForce :
+    article41EqualForce .prefectureCongress .standingCommittee = true := rfl
+example : article41EqualForce .prefectureStandingCommittee .standingCommittee = true := rfl
+example : article41EqualForce .prefectureCongress .other = false := rfl
+```
+
+</details>
+
+> 第四十七条　自治州人民代表大会及其常务委员会根据区域协调发展的需要，可以会同有关设区的市、自治州人民代表大会及其常务委员会建立区域协同立法工作机制，协同制定地方性法规，在本州行政区域或者有关区域内实施。
+
+[第 47 条 · 区域协同立法及实施地域 · 查看 Lean 形式化](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L111)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域协同立法及实施地域。按区域协调发展需要，与有关设区市、自治州人大及其常委会建立工作机制并协同制定地方性法规，在本州或有关区域实施 -/
+inductive LocalLegislature where
+  | prefectureCongress | prefectureStandingCommittee | other
+inductive PartnerLegislature where
+  | districtedCityCongress | districtedCityStandingCommittee
+  | autonomousPrefectureCongress | autonomousPrefectureStandingCommittee | other
+inductive ImplementationArea where
+  | thisPrefecture | relevantRegion | elsewhere
+def article47Permits (regionalNeed : Bool) :
+    LocalLegislature → PartnerLegislature → ImplementationArea → Bool
+  | .other, _, _ | _, .other, _ | _, _, .elsewhere => false
+  | _, _, _ => regionalNeed
+theorem districtedCityStandingCommitteeCanCooperate :
+    article47Permits true .prefectureCongress .districtedCityStandingCommittee .relevantRegion =
+      true := rfl
+example : article47Permits true .prefectureStandingCommittee .autonomousPrefectureCongress
+    .thisPrefecture = true := rfl
+example : article47Permits false .prefectureCongress .districtedCityCongress
+    .thisPrefecture = false := rfl
+example : article47Permits true .prefectureCongress .districtedCityCongress
+    .elsewhere = false := rfl
+```
+
+</details>
+
+> 第五十一条　本条例自公布之日起施行。
+
+[第 51 条 · 施行起点 · 查看 Lean 形式化](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L137)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行起点。按照索引中的公布日，条例自2025年3月31日起施行 -/
+def article51StartReached (calendarDate : Nat) : Bool :=
+  decide (20250331 ≤ calendarDate)
+theorem effectiveOnPublicationDay : article51StartReached 20250331 = true := by decide
+example : article51StartReached 20250331 = true := by decide
+example : article51StartReached 20250330 = false := by decide
 ```
 
 </details>
@@ -272,8 +462,8 @@ example : reviewNoticeMet true false 20 = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [大理白族自治州乡村清洁条例](原文/大理白族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128257fc767e3) | 28 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L11) · [第 2 条 · 参照依据与可比性记录](条文补录14017.lean#L10) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14016.lean#L12) · [第 4 条 · 并列工作原则逐项记录](条文补录14023.lean#L12) · [第 5 条 · 单位及个人监督权核对](条文补录14028.lean#L11) · [第 6 条 · 机构身份与应办事项记录](条文补录14020.lean#L10) · [第 7 条 · 正向行为及其限定核对](条文补录14026.lean#L12) · [第 8 条 · 指定主体实际经办的核对](条文补录14019.lean#L10) · [第 9 条 · 授权范围和办理记录](条文补录14004.lean#L12) · [第 10 条 · 职责清单中适用项目的记录](条文补录14011.lean#L12) · [第 11 条 · 职责清单中适用项目的记录](条文补录14011.lean#L29) · [14](大理白族自治州乡村清洁条例.lean#L11) · [第 15 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [17](大理白族自治州乡村清洁条例.lean#L28) · [第 18 条 · 应为事项正反记录核对](条文补录14005.lean#L12) · [第 20 条 · 完整前件与应办分支](条文补录14007.lean#L11) · [第 21 条 · 同句分段核对义务与义务](条文补录14021.lean#L12) · [第 25 条 · 处理依据转引核对](条文补录14008.lean#L11) · [第 26 条 · 处分对象及认定核对](条文补录14008.lean#L29) · [第 27 条 · 转引依据与办理记录](条文补录14017.lean#L26) · [第 28 条 · 施行日](条文补录14201.lean#L14) |
+| [大理白族自治州乡村清洁条例](原文/大理白族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128257fc767e3) | 28 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L11) · [第 2 条 · 参照依据与可比性记录](条文补录14017.lean#L10) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14016.lean#L12) · [第 4 条 · 并列工作原则逐项记录](条文补录14023.lean#L12) · [第 5 条 · 单位及个人监督权核对](条文补录14028.lean#L11) · [第 6 条 · 机构身份与应办事项记录](条文补录14020.lean#L10) · [第 7 条 · 正向行为及其限定核对](条文补录14026.lean#L12) · [第 8 条 · 指定主体实际经办的核对](条文补录14019.lean#L10) · [第 9 条 · 授权范围和办理记录](条文补录14004.lean#L12) · [第 10 条 · 职责清单中适用项目的记录](条文补录14011.lean#L12) · [第 11 条 · 职责清单中适用项目的记录](条文补录14011.lean#L29) · [14](大理白族自治州乡村清洁条例.lean#L11) · [第 15 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [17](大理白族自治州乡村清洁条例.lean#L28) · [第 18 条 · 应为事项正反记录核对](条文补录14005.lean#L12) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 20 条 · 完整前件与应办分支](条文补录14007.lean#L11) · [第 21 条 · 同句分段核对义务与义务](条文补录14021.lean#L12) · [第 25 条 · 处理依据转引核对](条文补录14008.lean#L11) · [第 26 条 · 处分对象及认定核对](条文补录14008.lean#L29) · [第 27 条 · 转引依据与办理记录](条文补录14017.lean#L26) · [第 28 条 · 施行日](条文补录14201.lean#L14) |
+| [大理白族自治州人民代表大会及其常务委员会立法条例](原文/大理白族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965c81d2031a06) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [8](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L29) · [9](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L49) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 报告报送要求](条文补录2401.lean#L11) · [第 15 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 17 条 · 派员职责核对](条文补录2801.lean#L13) · [第 18 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 21 条 · 过半数](条文补录101.lean#L13) · [第 22 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 24 条 · 报告报送要求](条文补录2401.lean#L24) · [第 25 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 26 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 27 条 · 可选办理方式](条文补录3101.lean#L26) · [第 28 条 · 过半数](条文补录101.lean#L26) · [第 29 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 30 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 31 条 · 可选办理方式](条文补录3101.lean#L40) · [第 32 条 · 阶段义务](条文补录501.lean#L28) · [第 33 条 · 阶段义务](条文补录501.lean#L41) · [第 34 条 · 数量下限](条文补录101.lean#L44) · [第 35 条 · 并列行为核对](条文补录2301.lean#L12) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 37 条 · 期限余量](数值规则.lean#L11) · [38](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L66) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L28) · [41](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L93) · [第 42 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 43 条 · 条件义务](条文补录401.lean#L15) · [第 44 条 · 义务](行为规范001.lean#L16) · [第 45 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 46 条 · 主体许可行为](条文补录901.lean#L25) · [47](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L111) · [第 48 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 49 条 · 义务](行为规范001.lean#L20) · [第 50 条 · 义务](行为规范001.lean#L24) · [51](大理白族自治州人民代表大会及其常务委员会立法条例.lean#L137) |
 | [大理白族自治州剑川县历史文化名城保护管理条例](原文/大理白族自治州剑川县历史文化名城保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193b89fc4c1751e) | 30 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L29) · [第 2 条 · 转引依据与办理记录](条文补录14017.lean#L42) · [第 4 条 · 机构身份与职责记录](条文补录14020.lean#L28) · [第 5 条 · 指定主体共同办理的核对](条文补录14019.lean#L44) · [第 6 条 · 指定事件之后的办理记录](条文补录14012.lean#L10) · [第 7 条 · 列举事项的分项归属](条文补录14011.lean#L46) · [第 8 条 · 列举事项的分项归属](条文补录14011.lean#L63) · [第 9 条 · 机构身份与应办事项记录](条文补录14020.lean#L46) · [第 10 条 · 制度运行与推行核对](条文补录14018.lean#L11) · [11](大理白族自治州剑川县历史文化名城保护管理条例.lean#L11) · [12](大理白族自治州剑川县历史文化名城保护管理条例.lean#L41) · [第 13 条 · 同句分段核对义务与禁止](条文补录14021.lean#L30) · [第 15 条 · 适用语境与履行义务](条文补录14030.lean#L11) · [第 17 条 · 列举禁令的行为命中](条文补录14011.lean#L80) · [第 20 条 · 适用语境与履行义务](条文补录14030.lean#L28) · [第 21 条 · 机构身份与应办事项记录](条文补录14020.lean#L64) · [第 22 条 · 列举前两项分别核对](条文补录14013.lean#L11) · [第 23 条 · 适用语境与履行义务](条文补录14030.lean#L45) · [第 24 条 · 机构身份与应办事项记录](条文补录14020.lean#L82) · [第 25 条 · 同句分段核对可选行为与可选行为](条文补录14021.lean#L48) · [第 26 条 · 履职行为处分核对](条文补录14001.lean#L12) · [第 27 条 · 责令事项及前提核对](条文补录14008.lean#L47) · [第 28 条 · 处理依据转引核对](条文补录14008.lean#L65) · [第 29 条 · 机构身份与应办事项记录](条文补录14020.lean#L100) · [第 30 条 · 施行日](条文补录14201.lean#L28) |
 | [大理白族自治州民宿管理和促进条例](原文/大理白族自治州民宿管理和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297) | 35 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14029.lean#L11) · [第 3 条 · 同句分段核对义务与义务](条文补录14021.lean#L66) · [第 4 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 5 条 · 适用语境与履行义务](条文补录14030.lean#L62) · [第 7 条 · 主语或事项与履行记录](条文补录14009.lean#L12) · [第 8 条 · 完整前件与应办分支](条文补录14007.lean#L28) · [第 11 条 · 同句分段核对义务与义务](条文补录14021.lean#L84) · [第 12 条 · 完整前件与应办分支](条文补录14007.lean#L45) · [第 13 条 · 同句分段核对义务与义务](条文补录14021.lean#L102) · [第 14 条 · 按项核对办理要求](条文补录14014.lean#L12) · [第 15 条 · 机构身份与应办事项记录](条文补录14020.lean#L118) · [第 16 条 · 适用语境与履行义务](条文补录14030.lean#L79) · [第 17 条 · 义务限定核对·依据或标准](条文补录14025.lean#L12) · [第 18 条 · 正向行为及其限定核对](条文补录14026.lean#L28) · [第 20 条 · 正向行为及其限定核对](条文补录14026.lean#L44) · [第 21 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 22 条 · 适用语境与履行义务](条文补录14030.lean#L96) · [23](大理白族自治州民宿管理和促进条例.lean#L11) · [第 24 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 25 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 27 条 · 列明手段与对应事项核对](条文补录14015.lean#L11) · [第 28 条 · 两项措施逐项核对](条文补录14022.lean#L12) · [第 29 条 · 两项措施逐项核对](条文补录14022.lean#L31) · [第 30 条 · 两项措施逐项核对](条文补录14022.lean#L50) · [32](大理白族自治州民宿管理和促进条例.lean#L33) · [第 33 条 · 处分对象及认定核对](条文补录14008.lean#L83) · [第 34 条 · 处理依据转引核对](条文补录14008.lean#L101) · [35](施行日期.lean#L1) |
 | [大理白族自治州非物质文化遗产保护条例](原文/大理白族自治州非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176ad8143082bb0) | 42 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L65) · [第 2 条 · 地域边界与适用事项比对](条文补录14029.lean#L26) · [第 3 条 · 完整前件与适用依据分支](条文补录14007.lean#L62) · [第 4 条 · 同句分段核对义务与禁止](条文补录14021.lean#L120) · [第 5 条 · 正向行为及其限定核对](条文补录14026.lean#L60) · [第 6 条 · 机构身份与职责记录](条文补录14020.lean#L190) · [第 8 条 · 指定主体实际经办的核对](条文补录14019.lean#L61) · [第 9 条 · 机构身份与可选事项记录](条文补录14020.lean#L208) · [第 10 条 · 并列主体的可选行为](条文补录14024.lean#L11) · [第 11 条 · 指定主体实际经办的核对](条文补录14019.lean#L78) · [第 12 条 · 并列主体的禁止行为](条文补录14024.lean#L26) · [第 13 条 · 职责清单中适用项目的记录](条文补录14011.lean#L97) · [14](大理白族自治州非物质文化遗产保护条例.lean#L11) · [第 15 条 · 指定事件之后的办理记录](条文补录14012.lean#L26) · [第 16 条 · 列举前两项分别核对](条文补录14013.lean#L28) · [17](大理白族自治州非物质文化遗产保护条例.lean#L30) · [第 18 条 · 并列主体的禁止行为](条文补录14024.lean#L41) · [第 19 条 · 列举事项的分项归属](条文补录14011.lean#L114) · [第 21 条 · 完整前件与指定办理分支](条文补录14007.lean#L79) · [第 22 条 · 择一事由的触发](条文补录14011.lean#L131) · [第 24 条 · 适用语境与履行义务](条文补录14030.lean#L113) · [第 25 条 · 适用语境与履行义务](条文补录14030.lean#L130) · [第 26 条 · 同一义务下的连续要求记录](条文补录14002.lean#L28) · [第 27 条 · 同一义务下的连续要求记录](条文补录14002.lean#L45) · [第 28 条 · 同一义务下的连续要求记录](条文补录14002.lean#L62) · [第 30 条 · 机构身份与职责记录](条文补录14020.lean#L226) · [第 31 条 · 指定主体实际经办的核对](条文补录14019.lean#L95) · [第 32 条 · 同句分段核对义务与义务](条文补录14021.lean#L138) · [第 33 条 · 同一义务下的连续要求记录](条文补录14002.lean#L79) · [第 34 条 · 完整前件与应办分支](条文补录14007.lean#L96) · [第 35 条 · 同一记录可选事项核对](条文补录14003.lean#L11) · [第 36 条 · 同一义务下的连续要求记录](条文补录14002.lean#L96) · [第 37 条 · 刑事责任分支](条文补录14027.lean#L13) · [第 38 条 · 刑事责任分支](条文补录14027.lean#L26) · [第 39 条 · 后续条件和初始情形分开核对](条文补录14006.lean#L12) · [第 40 条 · 完整前件与适用依据分支](条文补录14007.lean#L113) · [第 41 条 · 转引依据与办理记录](条文补录14017.lean#L58) · [第 42 条 · 施行日](条文补录14201.lean#L42) |
-| [大理白族自治州人民代表大会及其常务委员会立法条例](原文/大理白族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965c81d2031a06) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 报告报送要求](条文补录2401.lean#L11) · [第 15 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 17 条 · 派员职责核对](条文补录2801.lean#L13) · [第 18 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 21 条 · 过半数](条文补录101.lean#L13) · [第 22 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 24 条 · 报告报送要求](条文补录2401.lean#L24) · [第 25 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 26 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 27 条 · 可选办理方式](条文补录3101.lean#L26) · [第 28 条 · 过半数](条文补录101.lean#L26) · [第 29 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 30 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 31 条 · 可选办理方式](条文补录3101.lean#L40) · [第 32 条 · 阶段义务](条文补录501.lean#L28) · [第 33 条 · 阶段义务](条文补录501.lean#L41) · [第 34 条 · 数量下限](条文补录101.lean#L44) · [第 35 条 · 并列行为核对](条文补录2301.lean#L12) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 37 条 · 期限余量](数值规则.lean#L11) · [第 39 条 · 日数余量](条文补录001.lean#L14) · [第 40 条 · 日数余量](条文补录001.lean#L28) · [第 42 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 43 条 · 条件义务](条文补录401.lean#L15) · [第 44 条 · 义务](行为规范001.lean#L16) · [第 45 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 46 条 · 主体许可行为](条文补录901.lean#L25) · [第 48 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 49 条 · 义务](行为规范001.lean#L20) · [第 50 条 · 义务](行为规范001.lean#L24) |

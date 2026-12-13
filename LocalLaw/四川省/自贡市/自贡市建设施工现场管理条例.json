@@ -1,0 +1,25 @@
+{
+  "title": "自贡市建设施工现场管理条例",
+  "authority": "自贡市人民代表大会常务委员会",
+  "version": "索引公布日 2026-09-29，施行日 2026-09-29",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1538d190a35fc",
+  "total": 54,
+  "articles": [
+    {
+      "number": 50,
+      "part": "综合行政执法",
+      "rule": "纳入城市管理综合执法范围时由相关主管部门实施处罚",
+      "claim": "未纳入时本条不指定由该部门实施",
+      "theorem": "LocalLaw.«四川省».«自贡市».«自贡市建设施工现场管理条例».administrativeEnforcementRequiresInclusion",
+      "text": "第五十条　本条例规定的行政处罚已纳入城市管理综合执法范围的，由市、县级城市管理和综合执法主管部门实施。"
+    },
+    {
+      "number": 54,
+      "part": "原文施行日期",
+      "rule": "以本条载明的2021年1月1日为施行起点",
+      "claim": "原文施行当日达到起点，前一日未达到",
+      "theorem": "LocalLaw.«四川省».«自贡市».«自贡市建设施工现场管理条例».commencementBoundaryIsJanuaryFirst2021",
+      "text": "第五十四条　本条例自2021年1月1日起施行。"
+    }
+  ]
+}

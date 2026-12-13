@@ -2,7 +2,7 @@
 
 [返回贵州省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **224 条**，0 件条数待核。已开始 5 件，含 190 条规则和 5 条施行日。
+候选 **5 件**。其中 5 件合计 **224 条**，0 件条数待核。已开始 5 件，含 195 条规则和 5 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -163,6 +163,185 @@ example : landscapeBusinessConditionsMet true true false = false := rfl
 
 </details>
 
+### [黔东南苗族侗族自治州立法条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db47b712a500c)
+
+索引公布日 2026-04-08，施行日 2026-05-01。
+
+> 第二条　本条例适用于自治州自治条例、单行条例、地方性法规的制定、修改、废止和解释，自治州人民政府制定的规章的备案审查等活动。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](黔东南苗族侗族自治州立法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。四种立法活动覆盖自治州三类法规，备案审查覆盖州政府制定的规章。 -/
+inductive Legislation where
+  | autonomyRegulation | separateRegulation | localRegulation | governmentRule
+inductive Activity where
+  | enact | amend | repeal | interpret | filingReview
+
+def inScope : Legislation → Activity → Bool
+  | .governmentRule, .filingReview => true
+  | .governmentRule, _ => false
+  | _, .filingReview => false
+  | _, _ => true
+
+theorem scopeExamples :
+    inScope .localRegulation .interpret = true ∧
+    inScope .governmentRule .interpret = false := by decide
+
+example : inScope .governmentRule .filingReview = true := by decide
+example : inScope .separateRegulation .filingReview = false := by decide
+```
+
+</details>
+
+> 第十四条　法制委员会根据各代表团和有关专门委员会的审议意见，对自治条例、单行条例、地方性法规案进行统一审议，向主席团提出审议结果报告及草案修改稿，对重要的不同意见应当在审议结果报告中予以说明，经主席团会议审议通过后，印发会议。
+
+[第 14 条 · 统一审议与会议材料 · 查看 Lean 形式化](黔东南苗族侗族自治州立法条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 统一审议与会议材料。法制委员会根据各代表团和有关专门委员会的意见统一审议并提交报告与修改稿，报告说明重要分歧，主席团会议审议通过后印发。 -/
+structure BillReview where
+  consideredDelegations : Bool
+  consideredSpecialCommittees : Bool
+  unifiedReview : Bool
+  submittedReport : Bool
+  submittedRevision : Bool
+  importantDisagreement : Bool
+  explainedInReport : Bool
+  presidiumApproved : Bool
+
+def mayCirculate (r : BillReview) : Bool :=
+  r.consideredDelegations && r.consideredSpecialCommittees && r.unifiedReview &&
+  r.submittedReport && r.submittedRevision &&
+  (!r.importantDisagreement || r.explainedInReport) && r.presidiumApproved
+
+theorem circulationRequiresApproval (r : BillReview) (h : mayCirculate r = true) :
+    r.presidiumApproved = true ∧
+      (r.importantDisagreement = true → r.explainedInReport = true) := by
+  simp only [mayCirculate, Bool.and_eq_true] at h
+  refine ⟨h.2, ?_⟩
+  intro disagreement
+  simpa [disagreement] using h.1.2
+
+example : mayCirculate ⟨true, true, true, true, true, true, true, true⟩ = true := by decide
+example : mayCirculate ⟨true, true, true, true, true, true, false, true⟩ = false := by decide
+```
+
+</details>
+
+> 第三十六条　自治州人民代表大会及其常务委员会根据区域协调发展的需要，可以协同制定相关法规，在本行政区域或者有关区域内实施。
+
+[第 36 条 · 区域协同立法 · 查看 Lean 形式化](黔东南苗族侗族自治州立法条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域协同立法。州人民代表大会及其常委会可按区域协调发展需要协同制定相关法规，在本行政区域或有关区域实施。 -/
+inductive ParticipatingBody where
+  | congress | standingCommittee | other
+inductive ImplementationArea where
+  | own | related | unrelated
+
+def cooperativeAuthority (regionalNeed : Bool) (body : ParticipatingBody)
+    (area : ImplementationArea) : Bool :=
+  regionalNeed && (match body with
+    | .congress | .standingCommittee => true
+    | .other => false) && (match area with
+    | .own | .related => true
+    | .unrelated => false)
+
+theorem authorityRequiresNeed (body : ParticipatingBody) (area : ImplementationArea) :
+    cooperativeAuthority false body area = false := by rfl
+
+example : cooperativeAuthority true .standingCommittee .related = true := by decide
+example : cooperativeAuthority true .congress .unrelated = false := by decide
+```
+
+</details>
+
+> 第四十三条　自治条例、单行条例、地方性法规明确授权有关国家机关对专门事项作出实施配套规定的，应当于自治条例、单行条例、地方性法规施行之日起一年内作出，自治条例、单行条例、地方性法规对实施配套规定制定期限另有规定的，从其规定。
+
+[第 43 条 · 配套规定制定期限 · 查看 Lean 形式化](黔东南苗族侗族自治州立法条例.lean#L89)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 配套规定制定期限。明确授权有关国家机关制定专门事项配套规定时，优先适用法规另定的期限，否则自施行日起一年内制定。 -/
+def implementingDeadline (expressAuthorization : Bool)
+    (oneYearFromCommencement : Nat) (specificDeadline : Option Nat) : Option Nat :=
+  if expressAuthorization then some (specificDeadline.getD oneYearFromCommencement)
+  else none
+
+def implementingTimely (deadline : Option Nat) (issuanceDate : Nat) : Bool :=
+  deadline.any (fun boundary => issuanceDate ≤ boundary)
+
+theorem specificDeadlineControls (ordinary special : Nat) :
+    implementingDeadline true ordinary (some special) = some special := rfl
+
+example : implementingTimely (implementingDeadline true 365 none) 365 = true := by decide
+example : implementingTimely (implementingDeadline true 365 (some 180)) 181 = false := by decide
+```
+
+</details>
+
+> 第五十五条　法制委员会、有关专门委员会、法制工作机构经审查认为自治州人民政府制定的规章与同宪法、法律、行政法规、省人民代表大会及其常务委员会制定的地方性法规和自治州人民代表大会及其常务委员会制定的自治条例、单行条例、地方性法规相抵触，或者存在合法性问题需要修改或者废止，而制定机关不予修改或者废止的，应当向主任会议提出予以撤销的议案、建议，由主任会议决定提请常务委员会会议审议决定。
+
+[第 55 条 · 规章备案审查与撤销程序 · 查看 Lean 形式化](黔东南苗族侗族自治州立法条例.lean#L108)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规章备案审查与撤销程序。审查发现规章抵触上位规范或存在须修改、废止的合法性问题，且制定机关不作修改或废止时，向主任会议提出撤销议案或建议，由主任会议决定提请常委会审议决定。 -/
+def revocationProposalRequired (conflict legalityNeedsCorrection
+    makerModifiedOrRepealed : Bool) : Bool :=
+  (conflict || legalityNeedsCorrection) && !makerModifiedOrRepealed
+
+def submitRevocationToStandingCommittee (conflict legalityNeedsCorrection
+    makerModifiedOrRepealed directorsDecidedToSubmit : Bool) : Bool :=
+  revocationProposalRequired conflict legalityNeedsCorrection makerModifiedOrRepealed &&
+  directorsDecidedToSubmit
+
+theorem submissionRequiresDirectors (conflict legality corrected submit : Bool)
+    (h : submitRevocationToStandingCommittee conflict legality corrected submit = true) :
+    submit = true := by
+  cases submit <;> simp_all [submitRevocationToStandingCommittee]
+
+example : submitRevocationToStandingCommittee false true false true = true := by decide
+example : revocationProposalRequired true false true = false := by decide
+```
+
+</details>
+
+> 第五十八条　本条例自2026年5月1日起施行。
+
+[第 58 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260501 day
+
+theorem boundary : ¬ started 20260430 ∧ started 20260501 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [黔东南苗族侗族自治州隆里古城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a069d9e5c334ae)
 
 索引公布日 2026-08-11，施行日 2026-08-15。
@@ -214,31 +393,6 @@ example : meetsAdaptiveReuseConditions true false true true = false := by decide
 
 </details>
 
-### [黔东南苗族侗族自治州立法条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db47b712a500c)
-
-索引公布日 2026-04-08。
-
-> 第五十八条　本条例自2026年5月1日起施行。
-
-[第 58 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260501 day
-
-theorem boundary : ¬ started 20260430 ∧ started 20260501 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -248,5 +402,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [黔东南苗族侗族自治州㵲阳河流域保护条例](原文/黔东南苗族侗族自治州㵲阳河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a069d871ff0009) | 59 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L11) · [第 2 条 · 转引依据与办理记录](条文补录14015.lean#L10) · [第 3 条 · 指定主体实际经办的核对](条文补录14016.lean#L10) · [第 4 条 · 适用语境与履行义务](条文补录14030.lean#L11) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L10) · [第 6 条 · 指定主体实际经办的核对](条文补录14016.lean#L27) · [第 7 条 · 指定主体实际经办的核对](条文补录14016.lean#L44) · [第 8 条 · 正向行为及其限定核对](条文补录14026.lean#L12) · [9](黔东南苗族侗族自治州㵲阳河流域保护条例.lean#L11) · [第 10 条 · 机构身份与应办事项记录](条文补录14020.lean#L28) · [第 11 条 · 机构身份与应办事项记录](条文补录14020.lean#L46) · [第 12 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 13 条 · 指定主体实际经办的核对](条文补录14016.lean#L61) · [第 14 条 · 并列主体的权利行使](条文补录14025.lean#L11) · [第 15 条 · 经准许或通过后的事项时序](条文补录14027.lean#L12) · [第 16 条 · 适用语境与履行义务](条文补录14030.lean#L28) · [第 17 条 · 机构身份与职责记录](条文补录14020.lean#L64) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L82) · [第 19 条 · 同句分段核对禁止与禁止](条文补录14021.lean#L12) · [第 20 条 · 适用语境与履行义务](条文补录14030.lean#L45) · [第 21 条 · 同句分段核对义务与禁止](条文补录14021.lean#L30) · [第 22 条 · 机构身份与应办事项记录](条文补录14020.lean#L100) · [第 23 条 · 列举事项的分项归属](条文补录14010.lean#L12) · [24](黔东南苗族侗族自治州㵲阳河流域保护条例.lean#L25) · [第 27 条 · 正向行为及其限定核对](条文补录14026.lean#L28) · [第 28 条 · 明示承办与办理环节](条文补录14004.lean#L10) · [第 29 条 · 适用语境与禁止行为](条文补录14030.lean#L62) · [第 32 条 · 机构身份与应办事项记录](条文补录14020.lean#L118) · [第 33 条 · 责令事项及前提核对](条文补录14006.lean#L11) · [第 35 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 36 条 · 义务履行逐份记录核对](条文补录14028.lean#L12) · [第 37 条 · 指定主体实际经办的核对](条文补录14016.lean#L78) · [第 39 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 40 条 · 列举禁令的行为命中](条文补录14010.lean#L29) · [第 41 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 42 条 · 机构身份与应办事项记录](条文补录14020.lean#L190) · [第 43 条 · 同一义务下的连续要求记录](条文补录14002.lean#L28) · [第 44 条 · 适用语境与禁止行为](条文补录14030.lean#L79) · [第 46 条 · 条件与行为同案核对](条文补录14019.lean#L11) · [第 47 条 · 明示并列义务同案核对](条文补录14012.lean#L11) · [第 49 条 · 机构身份与应办事项记录](条文补录14020.lean#L208) · [第 50 条 · 适用语境与履行义务](条文补录14030.lean#L96) · [第 51 条 · 明列经办方与办理记录](条文补录14001.lean#L12) · [第 52 条 · 责令事项及前提核对](条文补录14006.lean#L29) · [第 54 条 · 责令事项及前提核对](条文补录14006.lean#L47) · [第 55 条 · 责令限期改正事项核对](条文补录14007.lean#L11) · [第 56 条 · 处理依据转引核对](条文补录14006.lean#L65) · [第 57 条 · 参照依据与可比性记录](条文补录14015.lean#L26) · [第 58 条 · 指定主体实际经办的核对](条文补录14016.lean#L95) · [第 59 条 · 施行日](条文补录14201.lean#L14) |
 | [黔东南苗族侗族自治州乡村清洁条例](原文/黔东南苗族侗族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d7a39c25b5) | 39 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14029.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14030.lean#L113) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L226) · [第 5 条 · 机构身份与职责记录](条文补录14020.lean#L244) · [第 6 条 · 主语或事项与履行记录](条文补录14008.lean#L12) · [第 9 条 · 机构身份与应办事项记录](条文补录14020.lean#L262) · [第 10 条 · 机构身份与应办事项记录](条文补录14020.lean#L280) · [第 11 条 · 完整前件与应办分支](条文补录14005.lean#L11) · [第 12 条 · 适用语境与履行义务](条文补录14030.lean#L130) · [第 13 条 · 主语或事项与履行记录](条文补录14008.lean#L30) · [第 15 条 · 机构身份与应办事项记录](条文补录14020.lean#L298) · [16](黔东南苗族侗族自治州乡村清洁条例.lean#L11) · [第 17 条 · 同一义务下的连续要求记录](条文补录14002.lean#L45) · [第 18 条 · 同句分段核对义务与禁止](条文补录14021.lean#L48) · [第 19 条 · 义务和禁令分句分别核对](条文补录14031.lean#L12) · [第 20 条 · 政策表述与事项](条文补录14023.lean#L13) · [第 21 条 · 适用语境与选择办理](条文补录14030.lean#L147) · [第 22 条 · 机构身份与应办事项记录](条文补录14020.lean#L316) · [第 23 条 · 指定主体实际经办的核对](条文补录14016.lean#L112) · [24](黔东南苗族侗族自治州乡村清洁条例.lean#L33) · [第 25 条 · 适用语境与选择办理](条文补录14030.lean#L164) · [第 26 条 · 机构身份与可选事项记录](条文补录14020.lean#L334) · [第 27 条 · 工作措施与目标分列核对](条文补录14022.lean#L12) · [第 29 条 · 逐项禁止与行为发生核对](条文补录14018.lean#L12) · [第 31 条 · 正向行为及其限定核对](条文补录14026.lean#L44) · [第 32 条 · 主语或事项与履行记录](条文补录14008.lean#L48) · [第 34 条 · 责令事项及前提核对](条文补录14006.lean#L83) · [第 35 条 · 条件与行为同案核对](条文补录14019.lean#L26) · [第 36 条 · 处分对象及认定核对](条文补录14006.lean#L101) · [第 38 条 · 另有规定援引核对](条文补录14011.lean#L11) · [第 39 条 · 施行日](条文补录14201.lean#L28) |
 | [黔东南苗族侗族自治州月亮山梯田保护条例](原文/黔东南苗族侗族自治州月亮山梯田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d90b6325cd) | 33 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L47) · [第 2 条 · 适用语境与履行义务](条文补录14030.lean#L181) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14014.lean#L12) · [第 4 条 · 并列工作原则逐项记录](条文补录14024.lean#L12) · [第 5 条 · 指定主体实际经办的核对](条文补录14016.lean#L129) · [第 6 条 · 同一义务下的连续要求记录](条文补录14002.lean#L62) · [第 7 条 · 机构身份与应办事项记录](条文补录14020.lean#L352) · [第 8 条 · 指定主体实际经办的核对](条文补录14016.lean#L146) · [第 9 条 · 并列主体的权利行使](条文补录14025.lean#L26) · [第 10 条 · 适用语境与选择办理](条文补录14030.lean#L198) · [第 11 条 · 工作措施与目标分列核对](条文补录14022.lean#L31) · [第 12 条 · 明示同意或批准门槛核对](条文补录14017.lean#L10) · [第 13 条 · 指定主体实际经办的核对](条文补录14016.lean#L163) · [第 14 条 · 转引依据与办理记录](条文补录14015.lean#L42) · [15](黔东南苗族侗族自治州月亮山梯田保护条例.lean#L11) · [第 16 条 · 适用语境与履行义务](条文补录14030.lean#L215) · [第 17 条 · 适用语境与履行义务](条文补录14030.lean#L232) · [第 18 条 · 同一义务下的连续要求记录](条文补录14002.lean#L79) · [第 19 条 · 加强工作](条文补录14003.lean#L12) · [第 21 条 · 工作措施与目标分列核对](条文补录14022.lean#L50) · [第 22 条 · 适用语境与履行义务](条文补录14030.lean#L249) · [第 23 条 · 同一义务下的连续要求记录](条文补录14002.lean#L96) · [第 24 条 · 适用语境与履行义务](条文补录14030.lean#L266) · [第 25 条 · 列举禁令的行为命中](条文补录14010.lean#L46) · [第 26 条 · 同一义务下的连续要求记录](条文补录14002.lean#L113) · [第 27 条 · 列明手段与对应事项核对](条文补录14013.lean#L11) · [第 28 条 · 工作措施与目标分列核对](条文补录14022.lean#L69) · [29](黔东南苗族侗族自治州月亮山梯田保护条例.lean#L26) · [第 30 条 · 处罚条件及认定核对](条文补录14006.lean#L119) · [第 31 条 · 处分对象及认定核对](条文补录14006.lean#L137) · [第 32 条 · 处理依据转引核对](条文补录14006.lean#L155) · [第 33 条 · 施行日](条文补录14201.lean#L42) |
+| [黔东南苗族侗族自治州立法条例](原文/黔东南苗族侗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db47b712a500c) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](黔东南苗族侗族自治州立法条例.lean#L11) · [第 3 条 · 清单义务适用](条文补录2001.lean#L13) · [第 4 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 5 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 9 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 10 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 11 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 12 条 · 派员职责核对](条文补录2801.lean#L13) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [14](黔东南苗族侗族自治州立法条例.lean#L34) · [第 15 条 · 登记备案要求](条文补录2401.lean#L11) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 17 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 19 条 · 并列行为核对](条文补录2301.lean#L12) · [第 20 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 24 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 25 条 · 条件许可行为](条文补录901.lean#L12) · [第 26 条 · 数量下限](条文补录101.lean#L27) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 29 条 · 报告报送要求](条文补录2401.lean#L24) · [第 30 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 31 条 · 可选办理方式](条文补录3101.lean#L40) · [第 32 条 · 过半数](条文补录101.lean#L38) · [第 33 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 34 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 35 条 · 并列措施记录核对](条文补录11101.lean#L12) · [36](黔东南苗族侗族自治州立法条例.lean#L65) · [第 37 条 · 报告报送要求](条文补录2401.lean#L37) · [第 38 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 39 条 · 征求职责核对](条文补录2801.lean#L26) · [第 40 条 · 日数余量](条文补录001.lean#L14) · [第 41 条 · 日数余量](条文补录001.lean#L27) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [43](黔东南苗族侗族自治州立法条例.lean#L89) · [第 44 条 · 主体许可行为](条文补录901.lean#L25) · [第 45 条 · 过半数](条文补录101.lean#L54) · [第 46 条 · 主体许可行为](条文补录901.lean#L38) · [第 47 条 · 会同分工核对](条文补录4401.lean#L12) · [第 48 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 49 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 50 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 51 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 52 条 · 日数余量](条文补录001.lean#L43) · [第 53 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 54 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [55](黔东南苗族侗族自治州立法条例.lean#L108) · [第 56 条 · 通知告知要求](条文补录2401.lean#L50) · [第 57 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [58](施行日期.lean#L1) |
 | [黔东南苗族侗族自治州隆里古城保护条例](原文/黔东南苗族侗族自治州隆里古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a069d9e5c334ae) | 35 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L65) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14014.lean#L30) · [第 3 条 · 同一义务下的连续要求记录](条文补录14002.lean#L130) · [第 4 条 · 机构身份与职责记录](条文补录14020.lean#L370) · [第 5 条 · 职责清单中适用项目的记录](条文补录14010.lean#L63) · [第 6 条 · 指定主体实际经办的核对](条文补录14016.lean#L180) · [第 7 条 · 转引依据与办理记录](条文补录14015.lean#L58) · [第 8 条 · 机构身份与应办事项记录](条文补录14020.lean#L388) · [第 9 条 · 列举事项的分项归属](条文补录14010.lean#L80) · [第 10 条 · 同版术语与属类核对](条文补录14032.lean#L12) · [第 11 条 · 逐项要求的履行记录](条文补录14010.lean#L97) · [12](黔东南苗族侗族自治州隆里古城保护条例.lean#L11) · [第 14 条 · 转引依据与办理记录](条文补录14015.lean#L74) · [第 15 条 · 明示承办与办理环节](条文补录14004.lean#L26) · [第 17 条 · 适用语境与履行义务](条文补录14030.lean#L283) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L406) · [第 21 条 · 机构身份与应办事项记录](条文补录14020.lean#L424) · [第 23 条 · 机构身份与应办事项记录](条文补录14020.lean#L442) · [第 24 条 · 政策表述与事项](条文补录14023.lean#L27) · [25](黔东南苗族侗族自治州隆里古城保护条例.lean#L26) · [第 26 条 · 两项措施逐项核对](条文补录14022.lean#L88) · [第 27 条 · 列举事项的分项归属](条文补录14010.lean#L114) · [第 29 条 · 两项措施逐项核对](条文补录14022.lean#L107) · [第 30 条 · 工作措施与目标分列核对](条文补录14022.lean#L126) · [第 32 条 · 处分对象及认定核对](条文补录14006.lean#L173) · [第 33 条 · 限定方式与选择办理](条文补录14030.lean#L300) · [第 34 条 · 处理依据转引核对](条文补录14006.lean#L191) · [第 35 条 · 施行日](条文补录14201.lean#L56) |
-| [黔东南苗族侗族自治州立法条例](原文/黔东南苗族侗族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db47b712a500c) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 清单义务适用](条文补录2001.lean#L13) · [第 4 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 5 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 9 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 10 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 11 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 12 条 · 派员职责核对](条文补录2801.lean#L13) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 15 条 · 登记备案要求](条文补录2401.lean#L11) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 17 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 19 条 · 并列行为核对](条文补录2301.lean#L12) · [第 20 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 24 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 25 条 · 条件许可行为](条文补录901.lean#L12) · [第 26 条 · 数量下限](条文补录101.lean#L27) · [第 27 条 · 条件义务](条文补录401.lean#L41) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 29 条 · 报告报送要求](条文补录2401.lean#L24) · [第 30 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 31 条 · 可选办理方式](条文补录3101.lean#L40) · [第 32 条 · 过半数](条文补录101.lean#L38) · [第 33 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 34 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 35 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 37 条 · 报告报送要求](条文补录2401.lean#L37) · [第 38 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 39 条 · 征求职责核对](条文补录2801.lean#L26) · [第 40 条 · 日数余量](条文补录001.lean#L14) · [第 41 条 · 日数余量](条文补录001.lean#L27) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 44 条 · 主体许可行为](条文补录901.lean#L25) · [第 45 条 · 过半数](条文补录101.lean#L54) · [第 46 条 · 主体许可行为](条文补录901.lean#L38) · [第 47 条 · 会同分工核对](条文补录4401.lean#L12) · [第 48 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 49 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 50 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 51 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 52 条 · 日数余量](条文补录001.lean#L43) · [第 53 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 54 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 56 条 · 通知告知要求](条文补录2401.lean#L50) · [第 57 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [58](施行日期.lean#L1) |

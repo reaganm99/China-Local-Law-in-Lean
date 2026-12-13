@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **4 件**。其中 4 件合计 **128 条**，0 件条数待核。已开始 4 件，含 85 条规则和 2 条施行日。
+候选 **4 件**。其中 4 件合计 **128 条**，0 件条数待核。已开始 4 件，含 100 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,139 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [云南省西双版纳傣族自治州自然保护区管理条例](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018194fe4dc1327d)
+
+索引公布日 2022-04-28，施行日 2022-05-01。
+
+> 第十条　自治州、县（市）人民政府应当在自然保护区设立管理机构，根据需要可以下设所（站），配备相应专业技术和管理人员，负责自然保护区的具体管理工作。其主要职责是：
+> （一）宣传贯彻执行有关法律法规和本条例；
+> （二）组织实施自然保护区的总体规划，制定自然保护区的各项管理制度；
+> （三）组织自然环境和自然资源调查，开展资源巡护和生态环境监测，并建立自然资源档案；
+> （四）开展自然保护的宣传、教育和科普等活动；
+> （五）探索合理利用、开发资源的途径，开展社区共管、生态补偿等活动；
+> （六）做好森林火灾的预防、扑救和林业有害生物的防治工作；
+> （七）规划和开展野生动物重要栖息地的保护与修复、重点保护对象的拯救保护工作；
+> （八）在不影响保护自然保护区的自然环境和自然资源的前提下，组织开展参观、旅游等活动。
+
+[第 10 条 · 管理机构设立、所站设置及参观旅游条件 · 查看 Lean 形式化](云南省西双版纳傣族自治州自然保护区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理机构设立、所站设置及参观旅游条件。自治州、县（市）政府应设机构并配备人员，所站依需要设置。参观旅游以不影响环境与资源保护为前提 -/
+def reserveAdministrationCompliant
+    (institution staff needsSubstation hasSubstation : Bool) : Bool :=
+  institution && staff && (!hasSubstation || needsSubstation)
+
+theorem substationDoesNotReplaceInstitution (staff : Bool) :
+    reserveAdministrationCompliant false staff true true = false := rfl
+
+example : reserveAdministrationCompliant true true false false = true := by decide
+example : reserveAdministrationCompliant true true false true = false := by decide
+
+def reserveVisitCanBeOrganized (environmentUnaffected resourcesUnaffected : Bool) : Bool :=
+  environmentUnaffected && resourcesUnaffected
+
+theorem protectingResourcesIsRequiredForVisit (environmentUnaffected : Bool) :
+    reserveVisitCanBeOrganized environmentUnaffected false = false := by
+  simp [reserveVisitCanBeOrganized]
+
+example : reserveVisitCanBeOrganized true true = true := by decide
+example : reserveVisitCanBeOrganized false true = false := by decide
+```
+
+</details>
+
+> 第十三条　禁止在自然保护区内进行砍伐、放牧、狩猎、捕捞、采药、开垦、烧荒、开矿、采石、挖沙等活动；但是，法律、行政法规另有规定的除外。
+
+[第 13 条 · 列举活动的空间条件及上位法例外 · 查看 Lean 形式化](云南省西双版纳傣族自治州自然保护区管理条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列举活动的空间条件及上位法例外。在保护区从事该条列举活动，法律或行政法规另有规定的适用例外 -/
+def reserveProhibitionApplies (inReserve listed legalException regulationException : Bool) : Bool :=
+  inReserve && listed && !(legalException || regulationException)
+
+theorem statutoryExceptionDefeatsProhibition (a b c : Bool) : reserveProhibitionApplies a b true c = false := by
+  simp [reserveProhibitionApplies]
+
+example : reserveProhibitionApplies true true false false = true := by decide
+example : reserveProhibitionApplies true true true false = false := by decide
+```
+
+</details>
+
+> 第二十条　违反本条例规定的其他行为，依照有关法律法规的规定予以处罚。
+
+[第 20 条 · 其他违法行为的处罚依据 · 查看 Lean 形式化](云南省西双版纳傣族自治州自然保护区管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他违法行为的处罚依据。条例其他违法行为依有关法律法规规定予以处罚 -/
+def otherViolationPunishable (isOtherOrdinanceViolation hasApplicablePenaltyBasis : Bool) : Bool :=
+  isOtherOrdinanceViolation && hasApplicablePenaltyBasis
+
+theorem otherViolationNeedsLegalBasis (v : Bool) : otherViolationPunishable v false = false := by
+  simp [otherViolationPunishable]
+
+example : otherViolationPunishable true true = true := by decide
+example : otherViolationPunishable true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　妨碍自然保护区管理人员执行公务，殴打、伤害自然保护区管护人员或者对检举、揭发的公民打击报复的，由公安机关依照《中华人民共和国治安管理处罚法》的规定给予处罚；情节严重，构成犯罪的，依法追究刑事责任。
+
+[第 21 条 · 刑事责任条件 · 查看 Lean 形式化](云南省西双版纳傣族自治州自然保护区管理条例.lean#L72)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 刑事责任条件。列明行为情节严重且构成犯罪的，依法追究刑事责任 -/
+def criminalLiabilityReferral (covered serious constitutesCrime : Bool) : Bool :=
+  covered && serious && constitutesCrime
+
+theorem seriousConductAloneDoesNotTriggerCriminalLiability (covered : Bool) :
+    criminalLiabilityReferral covered true false = false := by
+  simp [criminalLiabilityReferral]
+
+example : criminalLiabilityReferral true true true = true := by decide
+example : criminalLiabilityReferral false true true = false := by decide
+```
+
+</details>
+
+> 第二十五条　本条例由自治州人民代表大会常务委员会负责解释。
+
+[第 25 条 · 条例解释机关 · 查看 Lean 形式化](云南省西双版纳傣族自治州自然保护区管理条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条例解释机关。自治州人大常委会负责解释 -/
+inductive ReserveInterpretingBody where
+  | standingCommittee | prefecturalGovernment | managementAgency
+
+def mayInterpretReserveRegulation : ReserveInterpretingBody → Bool
+  | .standingCommittee => true
+  | _ => false
+
+theorem standingCommitteeInterpretsReserveRegulation :
+    mayInterpretReserveRegulation .standingCommittee = true := rfl
+
+example : mayInterpretReserveRegulation .standingCommittee = true := by decide
+example : mayInterpretReserveRegulation .managementAgency = false := by decide
+```
+
+</details>
 
 ### [西双版纳傣族自治州乡村清洁条例](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181951dd0840064)
 
@@ -62,6 +195,243 @@ theorem lossPreventionStillNeeded (scatter leakage other : Bool) :
 example : wasteHandlingComplies true true true true true = true := by decide
 example : wasteHandlingComplies true true true false true = false := by decide
 example : wasteHandlingComplies false true true true true = false := by decide
+```
+
+</details>
+
+### [西双版纳傣族自治州人民代表大会及其常务委员会立法条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965c3dc1d37370)
+
+索引公布日 2025-03-31，施行日 2025-03-31。
+
+> 第二条　自治州地方性法规、自治条例和单行条例（以下统称法规）的制定、修改和废止，适用本条例。
+
+[第 2 条 · 条例适用范围 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条例适用范围。对所列三类州法规的制定、修改和废止适用本条例 -/
+inductive LegislativeInstrument where
+  | localRegulation | autonomousRegulation | separateRegulation | other
+inductive LegislativeAction where
+  | enact | amend | repeal | other
+
+def legislationCovered : LegislativeInstrument → LegislativeAction → Bool
+  | .other, _ | _, .other => false
+  | _, _ => true
+
+theorem amendingAutonomousRegulationIsCovered :
+    legislationCovered .autonomousRegulation .amend = true := rfl
+
+example : legislationCovered .separateRegulation .repeal = true := by decide
+example : legislationCovered .localRegulation .other = false := by decide
+```
+
+</details>
+
+> 第八条　自治州人民代表大会专门委员会、常务委员会工作委员会依法行使审议、研究法规案的职权。
+
+[第 8 条 · 法规案审议研究职权 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规案审议研究职权。自治州人大专门委员会和常委会工作委员会均依法行使该项职权 -/
+inductive BillCommittee where
+  | congressSpecial | standingWorking | other
+inductive BillReviewAction where
+  | deliberate | study | approve
+
+def committeeBillPower : BillCommittee → BillReviewAction → Bool
+  | .other, _ | _, .approve => false
+  | _, _ => true
+
+theorem workingCommitteeMayStudyBill :
+    committeeBillPower .standingWorking .study = true := rfl
+
+example : committeeBillPower .congressSpecial .deliberate = true := by decide
+example : committeeBillPower .standingWorking .approve = false := by decide
+```
+
+</details>
+
+> 第九条　常务委员会通过立法规划和年度立法计划等形式，加强对立法工作的统筹安排，未列入年度立法计划的法规项目，一般不列入常务委员会会议议程。
+
+[第 9 条 · 会议议程的一般规则 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议议程的一般规则。年度计划决定法规项目是否满足一般列入常委会会议议程的计划条件 -/
+def meetsOrdinaryAgendaCondition (listedInAnnualPlan : Bool) (isRegulationProject : Bool) : Bool :=
+  isRegulationProject && listedInAnnualPlan
+
+theorem unplannedFailsOrdinaryAgendaCondition (p : Bool) : meetsOrdinaryAgendaCondition false p = false := by
+  simp [meetsOrdinaryAgendaCondition]
+
+example : meetsOrdinaryAgendaCondition true true = true := by decide
+example : meetsOrdinaryAgendaCondition false true = false := by decide
+```
+
+</details>
+
+> 第三十条　常务委员会会议审议地方性法规案时，会议工作人员应当全面、准确地记录分组会议审议的意见，由常务委员会办事机构分送法制委员会、法制工作委员会及其他有关委员会。
+
+[第 30 条 · 分组审议意见记录与分送 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分组审议意见记录与分送。记录要求全面和准确，办事机构分送法制委员会、法工委和其他有关委员会 -/
+def groupReviewDocumented (complete accurate toLegalCommittee toWorkingCommittee toOtherRelevant : Bool) : Bool :=
+  complete && accurate && toLegalCommittee && toWorkingCommittee && toOtherRelevant
+
+theorem omittingWorkingCommitteeIsIncomplete (c a l o : Bool) : groupReviewDocumented c a l false o = false := by
+  simp [groupReviewDocumented]
+
+example : groupReviewDocumented true true true true true = true := by decide
+example : groupReviewDocumented true true true false true = false := by decide
+```
+
+</details>
+
+> 第三十六条　法制委员会、法制工作委员会对地方性法规案的政治性、合法性、科学性、规范性，以及针对性、适用性、可操作性等进行统一审议和研究。
+
+[第 36 条 · 统一审议和研究 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 统一审议和研究。法制委员会与法制工作委员会统一审议研究，范围包括七项列举要求 -/
+def coversEnumeratedReview (political legal scientific standardized targeted applicable operable : Bool) : Bool :=
+  political && legal && scientific && standardized && targeted && applicable && operable
+
+theorem reviewWithoutLegalityIsIncomplete (p s n t a o : Bool) : coversEnumeratedReview p false s n t a o = false := by
+  simp [coversEnumeratedReview]
+
+example : coversEnumeratedReview true true true true true true true = true := by decide
+example : coversEnumeratedReview true false true true true true true = false := by decide
+```
+
+</details>
+
+> 第三十九条　常务委员会会议对地方性法规案进行第三次审议或者多次审议时，由法制委员会作地方性法规草案修改情况的报告，由分组会议对地方性法规草案修改稿进行审议。
+
+[第 39 条 · 第三次及后续审议 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L93)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三次及后续审议。第三次或更多次审议由法制委员会报告修改情况，分组会议审议草案修改稿 -/
+def laterReadingProcedure (reading : Nat) (report groupReview : Bool) : Bool :=
+  if reading >= 3 then report && groupReview else true
+
+theorem thirdReadingRequiresGroupReview :
+    laterReadingProcedure 3 true false = false := by decide
+
+example : laterReadingProcedure 4 true true = true := by decide
+example : laterReadingProcedure 4 false true = false := by decide
+```
+
+</details>
+
+> 第四十二条　报请批准的法规，省人民代表大会常务委员会审议、审查后退回修改的，由法制委员会根据省人民代表大会常务委员会提出的修改意见进行审议、修改，提出报告，经主任会议决定，由自治州人民代表大会或者常务委员会审议通过后，重新报请批准。
+
+[第 42 条 · 省常委会退回修改后的重新报批 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L107)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省常委会退回修改后的重新报批。法制委员会依省级修改意见审议修改并报告，经主任会议决定、州人大或州人大常委会审议通过后重新报批 -/
+def resubmissionReady (reviewedAndRevised report directorDecision congressPassed standingPassed : Bool) : Bool :=
+  reviewedAndRevised && report && directorDecision && (congressPassed || standingPassed)
+
+theorem directorDecisionNeededForResubmission (r p a s : Bool) :
+    resubmissionReady r p false a s = false := by simp [resubmissionReady]
+
+example : resubmissionReady true true true false true = true := by decide
+example : resubmissionReady true true true false false = false := by decide
+```
+
+</details>
+
+> 第四十五条　自治州人民代表大会及其常务委员会制定的法规的解释权属于常务委员会。常务委员会对法规的解释同法规具有同等效力。
+
+[第 45 条 · 解释机关与效力 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L121)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 解释机关与效力。解释权属于州人大常委会，其依法作出的法规解释具有同等效力 -/
+inductive InterpretingBody where
+  | congress | standingCommittee | other
+
+def equivalentInterpretationEffect : InterpretingBody → Bool → Bool
+  | .standingCommittee, coveredRegulation => coveredRegulation
+  | _, _ => false
+
+theorem standingCommitteeInterpretationHasEqualEffect :
+    equivalentInterpretationEffect .standingCommittee true = true := rfl
+
+example : equivalentInterpretationEffect .standingCommittee true = true := by decide
+example : equivalentInterpretationEffect .congress true = false := by decide
+```
+
+</details>
+
+> 第五十二条　自治州人民代表大会及其常务委员会根据区域协调发展的需要，可以会同有关同级人民代表大会及其常务委员会建立区域协同立法工作机制，协同制定地方性法规，在本自治州行政区域或者有关区域内实施。
+
+[第 52 条 · 区域协同立法的条件和实施范围 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L139)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域协同立法的条件和实施范围。区域协调发展需要下，可会同同级人大及其常委会建立机制、协同制定地方性法规并在本州或有关区域实施 -/
+inductive CollaborativeRegion where
+  | prefecture | related | unrelated
+
+def collaborativeImplementation (coordinationNeeded peersCollaborated : Bool)
+    (region : CollaborativeRegion) : Bool :=
+  coordinationNeeded && peersCollaborated &&
+    (match region with
+      | .prefecture | .related => true
+      | .unrelated => false)
+
+theorem relatedRegionCanImplement :
+    collaborativeImplementation true true .related = true := rfl
+
+example : collaborativeImplementation true true .prefecture = true := by decide
+example : collaborativeImplementation true true .unrelated = false := by decide
+```
+
+</details>
+
+> 第五十六条　本条例自公布之日起施行。
+
+[第 56 条 · 施行起点 · 查看 Lean 形式化](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L160)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行起点。原文规定公布日施行，归档公布日期为2025年3月31日 -/
+def reachesPromulgationDay (date : Nat) : Bool :=
+  decide (20250331 ≤ date)
+
+theorem promulgationDayBoundary :
+    reachesPromulgationDay 20250331 = true ∧ reachesPromulgationDay 20250330 = false := by decide
+
+example : reachesPromulgationDay 20250401 = true := by decide
+example : reachesPromulgationDay 20250330 = false := by decide
 ```
 
 </details>
@@ -145,7 +515,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [云南省西双版纳傣族自治州自然保护区管理条例](原文/云南省西双版纳傣族自治州自然保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018194fe4dc1327d) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 5 条 · 并列原则核对](条文补录1401.lean#L13) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 并列三项任务](条文补录1101.lean#L13) · [第 8 条 · 表彰奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [10](云南省西双版纳傣族自治州自然保护区管理条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L12) · [13](云南省西双版纳傣族自治州自然保护区管理条例.lean#L44) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 制定编制主体](条文补录2201.lean#L12) · [第 17 条 · 普遍禁止](条文补录701.lean#L14) · [第 18 条 · 罚款区间](条文补录001.lean#L14) · [第 19 条 · 罚款区间](数值规则.lean#L11) · [20](云南省西双版纳傣族自治州自然保护区管理条例.lean#L58) · [21](云南省西双版纳傣族自治州自然保护区管理条例.lean#L72) · [第 22 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [25](云南省西双版纳傣族自治州自然保护区管理条例.lean#L87) |
 | [西双版纳傣族自治州乡村清洁条例](原文/西双版纳傣族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181951dd0840064) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14005.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录14003.lean#L11) · [第 4 条 · 同一义务下的连续要求记录](条文补录14001.lean#L11) · [第 5 条 · 机构身份与应办事项记录](条文补录14009.lean#L10) · [第 6 条 · 同一记录办理事项核对](条文补录14002.lean#L11) · [第 7 条 · 指定主体实际经办的核对](条文补录14008.lean#L10) · [第 8 条 · 职责清单中适用项目的记录](条文补录14006.lean#L12) · [第 9 条 · 同一义务下的连续要求记录](条文补录14001.lean#L28) · [第 11 条 · 明列事项的承办核对](条文补录14007.lean#L12) · [第 12 条 · 同一义务下的连续要求记录](条文补录14001.lean#L45) · [13](西双版纳傣族自治州乡村清洁条例.lean#L11) · [14](西双版纳傣族自治州乡村清洁条例.lean#L30) · [第 15 条 · 适用语境与履行义务](条文补录14011.lean#L11) · [第 18 条 · 工作措施与目标分列核对](条文补录14010.lean#L12) · [第 19 条 · 机构身份与应办事项记录](条文补录14009.lean#L28) · [第 20 条 · 同一义务下的连续要求记录](条文补录14001.lean#L62) · [第 22 条 · 处理依据转引核对](条文补录14004.lean#L11) · [第 23 条 · 处理依据转引核对](条文补录14004.lean#L29) · [第 24 条 · 施行日](条文补录14201.lean#L14) |
+| [西双版纳傣族自治州人民代表大会及其常务委员会立法条例](原文/西双版纳傣族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965c3dc1d37370) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 7 条 · 义务](行为规范001.lean#L19) · [8](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L31) · [9](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L51) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 可选办理方式](条文补录3101.lean#L26) · [30](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L65) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [36](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L79) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [39](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L93) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 41 条 · 期限余量](数值规则.lean#L27) · [42](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L107) · [第 43 条 · 日数余量](条文补录001.lean#L27) · [第 44 条 · 日数余量](条文补录001.lean#L41) · [45](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L121) · [第 46 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 义务](行为规范001.lean#L23) · [第 50 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [52](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L139) · [第 53 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 54 条 · 义务](行为规范001.lean#L27) · [第 55 条 · 义务](行为规范001.lean#L31) · [56](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L160) |
 | [西双版纳傣族自治州病媒生物预防控制管理办法](原文/西双版纳傣族自治州病媒生物预防控制管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195fa5f0a9a6c0d) | 23 | [5](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L11) · [20](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L27) · [23](施行日期.lean#L1) |
-| [云南省西双版纳傣族自治州自然保护区管理条例](原文/云南省西双版纳傣族自治州自然保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018194fe4dc1327d) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 5 条 · 并列原则核对](条文补录1401.lean#L13) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 并列三项任务](条文补录1101.lean#L13) · [第 8 条 · 表彰奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 制定编制主体](条文补录2201.lean#L12) · [第 17 条 · 普遍禁止](条文补录701.lean#L14) · [第 18 条 · 罚款区间](条文补录001.lean#L14) · [第 19 条 · 罚款区间](数值规则.lean#L11) · [第 22 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L10) |
-| [西双版纳傣族自治州人民代表大会及其常务委员会立法条例](原文/西双版纳傣族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965c3dc1d37370) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 可选办理方式](条文补录3101.lean#L26) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 41 条 · 期限余量](数值规则.lean#L27) · [第 43 条 · 日数余量](条文补录001.lean#L27) · [第 44 条 · 日数余量](条文补录001.lean#L41) · [第 46 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 义务](行为规范001.lean#L23) · [第 50 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [第 53 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 54 条 · 义务](行为规范001.lean#L27) · [第 55 条 · 义务](行为规范001.lean#L31) |

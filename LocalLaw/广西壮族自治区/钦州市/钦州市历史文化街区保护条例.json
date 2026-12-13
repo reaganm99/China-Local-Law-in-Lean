@@ -1,0 +1,33 @@
+{
+  "title": "钦州市历史文化街区保护条例",
+  "authority": "钦州市人民代表大会常务委员会",
+  "version": "索引公布日 2019-10-12，施行日 2020-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb6daaa1d4c64",
+  "total": 38,
+  "articles": [
+    {
+      "number": 3,
+      "part": "保护范围",
+      "rule": "保护范围采用批准公布的保护规划确定的核心保护范围和建设控制地带。",
+      "claim": "planMustBePublishedRule true false true false = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市历史文化街区保护条例».planMustBePublished",
+      "text": "第三条　历史文化街区保护范围包括核心保护范围和建设控制地带。具体以经批准公布的历史文化街区保护规划确定的范围为准。"
+    },
+    {
+      "number": 13,
+      "part": "受保护建筑外立面",
+      "rule": "保护范围内不得损坏其他具有保护价值的建筑外立面。",
+      "claim": "outsideAreaExcludedRule false true true true = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市历史文化街区保护条例».outsideAreaExcluded",
+      "text": "第十三条　在历史文化街区保护范围内，除法律、法规规定的禁止行为以外，禁止损坏其他具有保护价值的建筑外立面。"
+    },
+    {
+      "number": 27,
+      "part": "群众性消防工作的行政协助",
+      "rule": "街区所在地的街道办事处应指导、支持并帮助居民委员会开展群众性消防工作。",
+      "claim": "supportWithoutGuidanceIncompleteRule true true false true true = false",
+      "theorem": "LocalLaw.«广西壮族自治区».«钦州市».«钦州市历史文化街区保护条例».supportWithoutGuidanceIncomplete",
+      "text": "第二十七条　历史文化街区所在地的街道办事处应当指导、支持和帮助居民委员会开展群众性的消防工作。"
+    }
+  ]
+}
