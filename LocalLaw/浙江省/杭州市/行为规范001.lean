@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1180,5 +1180,22 @@ theorem cases_818fff0eb814_32 : Cases norm_818fff0eb814_32 .aligned .opposed := 
 /- 原文节选　第四十一条　负有安全生产监督管理职责的部门应当建立安全生产信息发布和网上公示制度，对本地区安全生产和生产安全事故调查处理情况进行通报，并公布安全生产违法行为的调查处理情况。 -/
 def norm_818fff0eb814_41 : Norm := ⟨"负有安全生产监督管理职责的部门", "建立安全生产信息发布和网上公示制度，对本地区安全生产和生产安全事故调查处理情况进行通报，并公布安全生产违法行为的调查处理情况", .require⟩
 theorem cases_818fff0eb814_41 : Cases norm_818fff0eb814_41 .aligned .opposed := obligation _ _
+
+/- 《杭州市全民健康促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019b91f19ffe50b8
+-/
+/- 已复核分支 · 原文节选　第五十条　鼓励、支持自然人、法人和非法人组织利用依法获取的健康促进相关公共数据加工形成数据产品和服务，但不得危害国家安全和公共利益，不得损害他人的合法权益。 -/
+/- 限本条所述健康促进相关公共数据的利用场景，任一项禁止的损害即命中。鼓励和支持不能免除保护义务。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def healthDataLimit_f7979d994ea1_50 (withinScope nationalHarm publicHarm rightsHarm : Bool) : Bool :=
+  withinScope && (nationalHarm || (publicHarm || rightsHarm))
+theorem healthDataLimit_f7979d994ea1_50_iff (withinScope nationalHarm publicHarm rightsHarm : Bool) :
+    healthDataLimit_f7979d994ea1_50 withinScope nationalHarm publicHarm rightsHarm = true ↔
+      withinScope = true ∧ (nationalHarm = true ∨ (publicHarm = true ∨ rightsHarm = true)) := by
+  simp [healthDataLimit_f7979d994ea1_50]
+example : healthDataLimit_f7979d994ea1_50 true false false true = true := by decide
+example : healthDataLimit_f7979d994ea1_50 false false false true = false := by decide
+example : healthDataLimit_f7979d994ea1_50 true true false false = true := by decide
+example : healthDataLimit_f7979d994ea1_50 true false false false = false := by decide
+example : healthDataLimit_f7979d994ea1_50 true false true false = true := by decide
 
 end LocalLaw.Duty

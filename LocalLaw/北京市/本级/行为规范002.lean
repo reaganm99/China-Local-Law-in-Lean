@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1166,5 +1166,22 @@ theorem cases_02061cc0a627_14 : Cases norm_02061cc0a627_14 .aligned .opposed := 
 /- 原文节选　第十六条　小规模食品生产经营者应当对食品添加剂实行专区（柜）存放，并有专用的称量器具。 -/
 def norm_02061cc0a627_16 : Norm := ⟨"小规模食品生产经营者", "对食品添加剂实行专区（柜）存放，并有专用的称量器具", .require⟩
 theorem cases_02061cc0a627_16 : Cases norm_02061cc0a627_16 .aligned .opposed := obligation _ _
+
+/- 《北京市实施《中华人民共和国义务教育法》办法》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cc0fb2b22
+-/
+/- 已复核分支 · 原文节选　第三十条　学生违反管理制度的，学校应当予以批评教育，但不得责令学生转学、退学或者开除学生。 -/
+/- 仅核对学生违反管理制度时，学校责令转学、责令退学或开除中的任一禁止行为。批评教育义务另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def schoolExclusion_92bcc0147d61_30 (breach forcesTransfer forcesWithdrawal expels : Bool) : Bool :=
+  breach && (forcesTransfer || (forcesWithdrawal || expels))
+theorem schoolExclusion_92bcc0147d61_30_iff (breach forcesTransfer forcesWithdrawal expels : Bool) :
+    schoolExclusion_92bcc0147d61_30 breach forcesTransfer forcesWithdrawal expels = true ↔
+      breach = true ∧ (forcesTransfer = true ∨ (forcesWithdrawal = true ∨ expels = true)) := by
+  simp [schoolExclusion_92bcc0147d61_30]
+example : schoolExclusion_92bcc0147d61_30 true false false true = true := by decide
+example : schoolExclusion_92bcc0147d61_30 false false false true = false := by decide
+example : schoolExclusion_92bcc0147d61_30 true true false false = true := by decide
+example : schoolExclusion_92bcc0147d61_30 true false false false = false := by decide
+example : schoolExclusion_92bcc0147d61_30 true false true false = true := by decide
 
 end LocalLaw.Duty

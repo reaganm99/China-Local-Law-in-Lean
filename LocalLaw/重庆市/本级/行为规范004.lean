@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1177,5 +1177,38 @@ theorem cases_979be1d2888f_39 : Cases norm_979be1d2888f_39 .aligned .opposed := 
 /- 原文节选　第四十二条　食品药品监督管理部门应当会同乡镇人民政府、街道办事处定期对食品小作坊和食品摊贩的从业人员进行免费的食品安全培训，促进其守法诚信经营。 -/
 def norm_979be1d2888f_42 : Norm := ⟨"食品药品监督管理部门", "会同乡镇人民政府、街道办事处定期对食品小作坊和食品摊贩的从业人员进行免费的食品安全培训，促进其守法诚信经营", .require⟩
 theorem cases_979be1d2888f_42 : Cases norm_979be1d2888f_42 .aligned .opposed := obligation _ _
+
+/- 《重庆市电信条例》
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb7a92d91215
+-/
+/- 已复核分支 · 原文节选　第九条　未取得网络元素出租、出售业务许可的基础电信业务经营者为满足自身的传输需要，也可以在本市规划范围内按项目审批程序自建或与其他基础电信业务经营者联合建设电信基础设施，但不得从事网络元素的出租、出售。 -/
+/- 在末句规定的自用建设场景中，仅核对未取得相应业务许可的基础电信业务经营者出租或出售网络元素。建设条件另行核对。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def unlicensedDisposition_e02e0e62e5fa_9 (basicCarrier licensed leases sells : Bool) : Bool :=
+  basicCarrier && (!licensed && (leases || sells))
+theorem unlicensedDisposition_e02e0e62e5fa_9_iff (basicCarrier licensed leases sells : Bool) :
+    unlicensedDisposition_e02e0e62e5fa_9 basicCarrier licensed leases sells = true ↔
+      basicCarrier = true ∧ (licensed = false ∧ (leases = true ∨ sells = true)) := by
+  simp [unlicensedDisposition_e02e0e62e5fa_9]
+example : unlicensedDisposition_e02e0e62e5fa_9 true false false true = true := by decide
+example : unlicensedDisposition_e02e0e62e5fa_9 false false false true = false := by decide
+example : unlicensedDisposition_e02e0e62e5fa_9 true true false true = false := by decide
+example : unlicensedDisposition_e02e0e62e5fa_9 true false true false = true := by decide
+example : unlicensedDisposition_e02e0e62e5fa_9 true false false false = false := by decide
+
+/- 《重庆市邮政条例》
+https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0188dcd599484874
+-/
+/- 已复核分支 · 原文节选　第二十八条　对用户交寄的信件，必要时邮政企业可以要求用户开拆，进行验视，但不得检查信件内容。 -/
+/- 仅判断邮政企业对用户交寄的信件检查内容的禁止分支。信件是否由用户交寄、是否检查内容须分别确认。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def letterPrivacy_579a902cfc87_28 (postalOperator submittedLetter inspectsContents : Bool) : Bool :=
+  postalOperator && (submittedLetter && inspectsContents)
+theorem letterPrivacy_579a902cfc87_28_iff (postalOperator submittedLetter inspectsContents : Bool) :
+    letterPrivacy_579a902cfc87_28 postalOperator submittedLetter inspectsContents = true ↔
+      postalOperator = true ∧ (submittedLetter = true ∧ inspectsContents = true) := by
+  simp [letterPrivacy_579a902cfc87_28]
+example : letterPrivacy_579a902cfc87_28 true true true = true := by decide
+example : letterPrivacy_579a902cfc87_28 false true true = false := by decide
+example : letterPrivacy_579a902cfc87_28 true false true = false := by decide
+example : letterPrivacy_579a902cfc87_28 true true false = false := by decide
 
 end LocalLaw.Duty

@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1134,5 +1134,39 @@ theorem cases_9a4dde59e5ff_34 : Cases norm_9a4dde59e5ff_34 .aligned .opposed := 
 /- 原文节选　第三十五条　各级建设行政主管部门应当采取措施，鼓励工程勘察设计单位创优创新，采用成熟的新技术、新工艺、新材料、新设备，保证工程勘察设计的先进性和可靠性。 -/
 def norm_9a4dde59e5ff_35 : Norm := ⟨"各级建设行政主管部门", "采取措施，鼓励工程勘察设计单位创优创新，采用成熟的新技术、新工艺、新材料、新设备，保证工程勘察设计的先进性和可靠性", .require⟩
 theorem cases_9a4dde59e5ff_35 : Cases norm_9a4dde59e5ff_35 .aligned .opposed := obligation _ _
+
+/- 《浙江省实施《中华人民共和国反电信网络诈骗法》办法》
+https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a14e6a3c845a1
+-/
+/- 已复核分支 · 原文节选　第三十九条　因依法履行职责、义务被投诉，或者发生电信网络诈骗案件但有证据证明其已经尽职尽责的，不予追究责任。 -/
+/- 限条文所列单位及工作人员。因依法履职被投诉，或者发生电信网络诈骗案件且有证据证明已尽职尽责，均进入本款不予追责分支。未命中不推出应追责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def diligenceException_45d0e196758b_39 (coveredPerson lawfulDutyComplaint fraudCase proofOfDiligence : Bool) : Bool :=
+  coveredPerson && (lawfulDutyComplaint || (fraudCase && proofOfDiligence))
+theorem diligenceException_45d0e196758b_39_iff (coveredPerson lawfulDutyComplaint fraudCase proofOfDiligence : Bool) :
+    diligenceException_45d0e196758b_39 coveredPerson lawfulDutyComplaint fraudCase proofOfDiligence = true ↔
+      coveredPerson = true ∧ (lawfulDutyComplaint = true ∨ (fraudCase = true ∧ proofOfDiligence = true)) := by
+  simp [diligenceException_45d0e196758b_39]
+example : diligenceException_45d0e196758b_39 true false true true = true := by decide
+example : diligenceException_45d0e196758b_39 false false true true = false := by decide
+example : diligenceException_45d0e196758b_39 true true false false = true := by decide
+example : diligenceException_45d0e196758b_39 true false false false = false := by decide
+example : diligenceException_45d0e196758b_39 true false false true = false := by decide
+example : diligenceException_45d0e196758b_39 true false true false = false := by decide
+
+/- 《浙江省实施《中华人民共和国村民委员会组织法》办法》
+https://flk.npc.gov.cn/detail?id=ff80808175265dd401765ecc16536821
+-/
+/- 已复核分支 · 原文节选　第三十八条　驻在农村的机关、团体、部队、国有及国有控股企业、事业单位及其人员不参加村民委员会组织，但应当通过多种形式参与农村社区建设。 -/
+/- 只核对所列驻在农村的单位和人员未参与农村社区建设的情形，不参加村民委员会组织不能替代对参与社区建设事实的判断。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def communityParticipation_d911870738d1_38 (listedParty basedInVillage tookPart : Bool) : Bool :=
+  listedParty && (basedInVillage && !tookPart)
+theorem communityParticipation_d911870738d1_38_iff (listedParty basedInVillage tookPart : Bool) :
+    communityParticipation_d911870738d1_38 listedParty basedInVillage tookPart = true ↔
+      listedParty = true ∧ (basedInVillage = true ∧ tookPart = false) := by
+  simp [communityParticipation_d911870738d1_38]
+example : communityParticipation_d911870738d1_38 true true false = true := by decide
+example : communityParticipation_d911870738d1_38 false true false = false := by decide
+example : communityParticipation_d911870738d1_38 true false false = false := by decide
+example : communityParticipation_d911870738d1_38 true true true = false := by decide
 
 end LocalLaw.Duty

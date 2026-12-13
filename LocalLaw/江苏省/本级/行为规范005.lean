@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1110,5 +1110,38 @@ theorem cases_2393661c19f3_9 : Cases norm_2393661c19f3_9 .aligned .opposed := ob
 /- 原文节选　第二十条　地方各级人民政府应当加强入境人员和流动人口的传染病管理，具体办法由省人民政府指定有关部门制定。 -/
 def norm_2393661c19f3_20 : Norm := ⟨"地方各级人民政府", "加强入境人员和流动人口的传染病管理，具体办法由省人民政府指定有关部门制定", .require⟩
 theorem cases_2393661c19f3_20 : Cases norm_2393661c19f3_20 .aligned .opposed := obligation _ _
+
+/- 《江苏省地下水管理条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f09310194168303c658e2
+-/
+/- 已复核分支 · 原文节选　第四十四条　地下水取水工程的施工单位不得承揽应当取得但未取得取水许可的地下水取水工程。 -/
+/- 仅核对施工单位承揽依法需要取水许可但未取得许可的地下水取水工程。无需许可的项目不命中此项禁令。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def groundwaterContract_3aa230e66e8c_44 (coveredContractor acceptsWork permitRequired obtained : Bool) : Bool :=
+  coveredContractor && (acceptsWork && (permitRequired && !obtained))
+theorem groundwaterContract_3aa230e66e8c_44_iff (coveredContractor acceptsWork permitRequired obtained : Bool) :
+    groundwaterContract_3aa230e66e8c_44 coveredContractor acceptsWork permitRequired obtained = true ↔
+      coveredContractor = true ∧ (acceptsWork = true ∧ (permitRequired = true ∧ obtained = false)) := by
+  simp [groundwaterContract_3aa230e66e8c_44]
+example : groundwaterContract_3aa230e66e8c_44 true true true false = true := by decide
+example : groundwaterContract_3aa230e66e8c_44 false true true false = false := by decide
+example : groundwaterContract_3aa230e66e8c_44 true false true false = false := by decide
+example : groundwaterContract_3aa230e66e8c_44 true true false false = false := by decide
+example : groundwaterContract_3aa230e66e8c_44 true true true true = false := by decide
+
+/- 《江苏省安全生产条例》
+https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bb03311b48a8
+-/
+/- 已复核分支 · 原文节选　第五十九条　小型、微型企业等规模较小的生产经营单位可以不建立应急救援队伍，但应当指定兼职的应急救援人员， -/
+/- 限第二款所指规模较小的生产经营单位。可以不建立队伍，仍须指定兼职人员，是否签订协议不替代这项要求。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def smallUnitStaffGap_003a0d56f5bc_59 (covered smallScale assignedPartTime : Bool) : Bool :=
+  covered && (smallScale && !assignedPartTime)
+theorem smallUnitStaffGap_003a0d56f5bc_59_iff (covered smallScale assignedPartTime : Bool) :
+    smallUnitStaffGap_003a0d56f5bc_59 covered smallScale assignedPartTime = true ↔
+      covered = true ∧ (smallScale = true ∧ assignedPartTime = false) := by
+  simp [smallUnitStaffGap_003a0d56f5bc_59]
+example : smallUnitStaffGap_003a0d56f5bc_59 true true false = true := by decide
+example : smallUnitStaffGap_003a0d56f5bc_59 false true false = false := by decide
+example : smallUnitStaffGap_003a0d56f5bc_59 true false false = false := by decide
+example : smallUnitStaffGap_003a0d56f5bc_59 true true true = false := by decide
 
 end LocalLaw.Duty

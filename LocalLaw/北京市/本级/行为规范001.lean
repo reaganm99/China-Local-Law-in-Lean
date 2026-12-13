@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1154,5 +1154,1798 @@ theorem cases_e7e0c051a5c6_21 : Cases norm_e7e0c051a5c6_21 .aligned .opposed := 
 /- 原文节选　第二十六条　本市相关翻译行业协会应当依照章程加强行业自律管理，组织翻译服务培训，提高行业的翻译服务质量和水平。 -/
 def norm_e7e0c051a5c6_26 : Norm := ⟨"本市相关翻译行业协会", "依照章程加强行业自律管理，组织翻译服务培训，提高行业的翻译服务质量和水平", .require⟩
 theorem cases_e7e0c051a5c6_26 : Cases norm_e7e0c051a5c6_26 .aligned .opposed := obligation _ _
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第二十九条　市科技行政管理部门应当将符合条件的示范区创新创业主体的创新产品纳入本市自主创新产品目录，推荐示范区创新创业主体的创新产品纳入国家自主创新产品目录。 -/
+/- 对符合条件的示范区主体创新产品，分别核对市科技部门是否列入市目录、是否向国家目录推荐。任一缺项即命中，推荐不要求最终入选。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def innovationCatalogue_735b9808b856_29 (qualified localListed recommended : Bool) : Bool :=
+  qualified && (!localListed || !recommended)
+theorem innovationCatalogue_735b9808b856_29_iff (qualified localListed recommended : Bool) :
+    innovationCatalogue_735b9808b856_29 qualified localListed recommended = true ↔
+      qualified = true ∧ (localListed = false ∨ recommended = false) := by
+  simp [innovationCatalogue_735b9808b856_29]
+example : innovationCatalogue_735b9808b856_29 true false false = true := by decide
+example : innovationCatalogue_735b9808b856_29 false false false = false := by decide
+example : innovationCatalogue_735b9808b856_29 true false true = true := by decide
+example : innovationCatalogue_735b9808b856_29 true true true = false := by decide
+example : innovationCatalogue_735b9808b856_29 true true false = true := by decide
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第四十二条　市人民政府应当对在示范区创新创业、为示范区建设做出突出贡献的人员给予表彰和奖励。 -/
+/- 限在示范区创新创业并对建设作出突出贡献的人员，核对市政府表彰和奖励的缺项。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def districtRecognition_735b9808b856_42 (districtInnovator outstanding recognized rewarded : Bool) : Bool :=
+  districtInnovator && (outstanding && (!recognized || !rewarded))
+theorem districtRecognition_735b9808b856_42_iff (districtInnovator outstanding recognized rewarded : Bool) :
+    districtRecognition_735b9808b856_42 districtInnovator outstanding recognized rewarded = true ↔
+      districtInnovator = true ∧ (outstanding = true ∧ (recognized = false ∨ rewarded = false)) := by
+  simp [districtRecognition_735b9808b856_42]
+example : districtRecognition_735b9808b856_42 true true false false = true := by decide
+example : districtRecognition_735b9808b856_42 false true false false = false := by decide
+example : districtRecognition_735b9808b856_42 true false false false = false := by decide
+example : districtRecognition_735b9808b856_42 true true false true = true := by decide
+example : districtRecognition_735b9808b856_42 true true true true = false := by decide
+example : districtRecognition_735b9808b856_42 true true true false = true := by decide
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第四十六条　政府有关行政管理部门应当支持商业银行、担保机构、保险机构为示范区内的中小企业投标承担国家和地方人民政府立项的重大建设工程提供优惠、便捷的金融服务，对由此产生的相关费用，给予一定比例的补贴或者其他资金支持。 -/
+/- 限示范区中小企业投标所列重大建设工程并产生相关费用的情形，核对是否支持优惠便捷金融服务，并对相关费用给予比例补贴或其他资金支持。任一义务缺失即命中。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def projectFinance_735b9808b856_46 (coveredBidder coveredProject supportsService subsidizesCosts otherFunding : Bool) : Bool :=
+  coveredBidder && (coveredProject && (!supportsService || (!subsidizesCosts && !otherFunding)))
+theorem projectFinance_735b9808b856_46_iff (coveredBidder coveredProject supportsService subsidizesCosts otherFunding : Bool) :
+    projectFinance_735b9808b856_46 coveredBidder coveredProject supportsService subsidizesCosts otherFunding = true ↔
+      coveredBidder = true ∧ (coveredProject = true ∧ (supportsService = false ∨ (subsidizesCosts = false ∧ otherFunding = false))) := by
+  simp [projectFinance_735b9808b856_46]
+example : projectFinance_735b9808b856_46 true true false false false = true := by decide
+example : projectFinance_735b9808b856_46 false true false false false = false := by decide
+example : projectFinance_735b9808b856_46 true false false false false = false := by decide
+example : projectFinance_735b9808b856_46 true true false false true = true := by decide
+example : projectFinance_735b9808b856_46 true true true false true = false := by decide
+example : projectFinance_735b9808b856_46 true true true false false = true := by decide
+example : projectFinance_735b9808b856_46 true true true true false = false := by decide
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第五十一条　示范区管理机构应当会同市人民政府有关行政管理部门、有关区县人民政府，建立对企业使用示范区建设用地的联审机制，制定示范区的产业目录和项目入驻标准、程序，统筹企业、项目的进入、调整和迁出。 -/
+/- 仅核对示范区管理机构会同市有关部门和有关区县政府建立企业用地联审机制，入驻规范另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def jointLandReview_735b9808b856_51 (cityDepartments districtGovernments jointReview : Bool) : Bool :=
+  cityDepartments && (districtGovernments && jointReview)
+theorem jointLandReview_735b9808b856_51_iff (cityDepartments districtGovernments jointReview : Bool) :
+    jointLandReview_735b9808b856_51 cityDepartments districtGovernments jointReview = true ↔
+      cityDepartments = true ∧ (districtGovernments = true ∧ jointReview = true) := by
+  simp [jointLandReview_735b9808b856_51]
+example : jointLandReview_735b9808b856_51 true true true = true := by decide
+example : jointLandReview_735b9808b856_51 false true true = false := by decide
+example : jointLandReview_735b9808b856_51 true false true = false := by decide
+example : jointLandReview_735b9808b856_51 true true false = false := by decide
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第五十八条　市统计行政管理部门应当设立示范区统计机构，建立并完善符合示范区发展特点的统计指标体系，负责组织实施统计调查，对示范区建设情况进行监测、分析、预警和评价，组织编制并定期发布中关村指数。 -/
+/- 仅核对市统计部门组织编制中关村指数并定期发布，两项分别判断。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def districtIndex_735b9808b856_58 (organizedCompilation regularPublication : Bool) : Bool :=
+  organizedCompilation && regularPublication
+theorem districtIndex_735b9808b856_58_iff (organizedCompilation regularPublication : Bool) :
+    districtIndex_735b9808b856_58 organizedCompilation regularPublication = true ↔
+      organizedCompilation = true ∧ regularPublication = true := by
+  simp [districtIndex_735b9808b856_58]
+example : districtIndex_735b9808b856_58 true true = true := by decide
+example : districtIndex_735b9808b856_58 false true = false := by decide
+example : districtIndex_735b9808b856_58 true false = false := by decide
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第六十三条　市人民政府应当通过划分管理权限、简化管理程序、直接委托等方式，推进核心区行政审批改革。核心区所在地的区人民政府应当采取统一办理、联合办理、集中办理等方式，优化审批流程，减化审批环节。 -/
+/- 只核对核心区所在地的区政府优化审批流程、减化审批环节两项要求。办理方式的列举不作为必须同时采用的条件。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def approvalProcess_735b9808b856_63 (coreDistrict workflowOptimized stepsReduced : Bool) : Bool :=
+  coreDistrict && (workflowOptimized && stepsReduced)
+theorem approvalProcess_735b9808b856_63_iff (coreDistrict workflowOptimized stepsReduced : Bool) :
+    approvalProcess_735b9808b856_63 coreDistrict workflowOptimized stepsReduced = true ↔
+      coreDistrict = true ∧ (workflowOptimized = true ∧ stepsReduced = true) := by
+  simp [approvalProcess_735b9808b856_63]
+example : approvalProcess_735b9808b856_63 true true true = true := by decide
+example : approvalProcess_735b9808b856_63 false true true = false := by decide
+example : approvalProcess_735b9808b856_63 true false true = false := by decide
+example : approvalProcess_735b9808b856_63 true true false = false := by decide
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第六十四条　核心区所在地的区人民政府应当根据示范区发展规划纲要和核心区的实际需要，研究制定和实施有利于组织和个人在核心区创新创业的政策和措施。 -/
+/- 对核心区所在区政府，核对兼顾规划纲要和实际需要、研究制定并实施创新创业政策措施。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def districtIncentives_735b9808b856_64 (planningOutline localNeeds formulated implemented : Bool) : Bool :=
+  planningOutline && (localNeeds && (formulated && implemented))
+theorem districtIncentives_735b9808b856_64_iff (planningOutline localNeeds formulated implemented : Bool) :
+    districtIncentives_735b9808b856_64 planningOutline localNeeds formulated implemented = true ↔
+      planningOutline = true ∧ (localNeeds = true ∧ (formulated = true ∧ implemented = true)) := by
+  simp [districtIncentives_735b9808b856_64]
+example : districtIncentives_735b9808b856_64 true true true true = true := by decide
+example : districtIncentives_735b9808b856_64 false true true true = false := by decide
+example : districtIncentives_735b9808b856_64 true false true true = false := by decide
+example : districtIncentives_735b9808b856_64 true true false true = false := by decide
+example : districtIncentives_735b9808b856_64 true true true false = false := by decide
+
+/- 《中关村国家自主创新示范区条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280ca8784d22
+-/
+/- 已复核分支 · 原文节选　第六十五条　核心区所在地的区人民政府应当根据示范区发展规划纲要，通过规划实施、环境建设、业态调整等方式，推动核心区的土地、资金、人才、技术等资源的统筹配置，吸引创新要素在核心区聚集，建设高端产业集群。 -/
+/- 限核心区资源配置职责，核对区政府依据规划纲要推动土地、资金、人才和技术统筹配置。其他资源未穷举。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def resourceAllocation_735b9808b856_65 (usesOutline land funds talent technology : Bool) : Bool :=
+  usesOutline && (land && (funds && (talent && technology)))
+theorem resourceAllocation_735b9808b856_65_iff (usesOutline land funds talent technology : Bool) :
+    resourceAllocation_735b9808b856_65 usesOutline land funds talent technology = true ↔
+      usesOutline = true ∧ (land = true ∧ (funds = true ∧ (talent = true ∧ technology = true))) := by
+  simp [resourceAllocation_735b9808b856_65]
+example : resourceAllocation_735b9808b856_65 true true true true true = true := by decide
+example : resourceAllocation_735b9808b856_65 false true true true true = false := by decide
+example : resourceAllocation_735b9808b856_65 true false true true true = false := by decide
+example : resourceAllocation_735b9808b856_65 true true false true true = false := by decide
+example : resourceAllocation_735b9808b856_65 true true true false true = false := by decide
+example : resourceAllocation_735b9808b856_65 true true true true false = false := by decide
+
+/- 《北京中轴线世界文化遗产保护条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab01977ccc43836f4b
+-/
+/- 已复核分支 · 原文节选　第十三条　市文物部门应当组织编制北京中轴线保护管理规划，经市人民政府批准后公布实施。经依法批准的北京中轴线保护管理规划，是北京中轴线保护和管理的依据，未经法定程序不得修改；确需修改的，应当按照原审批程序报批。 -/
+/- 限已经依法批准的中轴线保护管理规划，核对未履行法定程序即修改的禁令，是否按照原审批程序办理由外部确认。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def axisPlanAmendment_b7cac74d8305_13 (approvedPlan amended statutoryProcedure : Bool) : Bool :=
+  approvedPlan && (amended && !statutoryProcedure)
+theorem axisPlanAmendment_b7cac74d8305_13_iff (approvedPlan amended statutoryProcedure : Bool) :
+    axisPlanAmendment_b7cac74d8305_13 approvedPlan amended statutoryProcedure = true ↔
+      approvedPlan = true ∧ (amended = true ∧ statutoryProcedure = false) := by
+  simp [axisPlanAmendment_b7cac74d8305_13]
+example : axisPlanAmendment_b7cac74d8305_13 true true false = true := by decide
+example : axisPlanAmendment_b7cac74d8305_13 false true false = false := by decide
+example : axisPlanAmendment_b7cac74d8305_13 true false false = false := by decide
+example : axisPlanAmendment_b7cac74d8305_13 true true true = false := by decide
+
+/- 《北京中轴线世界文化遗产保护条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab01977ccc43836f4b
+-/
+/- 已复核分支 · 原文节选　第十五条　市文物部门应当定期对北京中轴线保护管理规划的执行情况，以及北京中轴线保护、管理、展示、宣传等情况进行全面监测。 -/
+/- 核对市文物部门定期全面监测规划执行以及保护、管理、展示、宣传等明列事项，未列事项另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def axisMonitoring_b7cac74d8305_15 (periodic implementation protection management exhibition outreach : Bool) : Bool :=
+  periodic && (implementation && (protection && (management && (exhibition && outreach))))
+theorem axisMonitoring_b7cac74d8305_15_iff (periodic implementation protection management exhibition outreach : Bool) :
+    axisMonitoring_b7cac74d8305_15 periodic implementation protection management exhibition outreach = true ↔
+      periodic = true ∧ (implementation = true ∧ (protection = true ∧ (management = true ∧ (exhibition = true ∧ outreach = true)))) := by
+  simp [axisMonitoring_b7cac74d8305_15]
+example : axisMonitoring_b7cac74d8305_15 true true true true true true = true := by decide
+example : axisMonitoring_b7cac74d8305_15 false true true true true true = false := by decide
+example : axisMonitoring_b7cac74d8305_15 true false true true true true = false := by decide
+example : axisMonitoring_b7cac74d8305_15 true true false true true true = false := by decide
+example : axisMonitoring_b7cac74d8305_15 true true true false true true = false := by decide
+example : axisMonitoring_b7cac74d8305_15 true true true true false true = false := by decide
+example : axisMonitoring_b7cac74d8305_15 true true true true true false = false := by decide
+
+/- 《北京中轴线世界文化遗产保护条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab01977ccc43836f4b
+-/
+/- 已复核分支 · 原文节选　第二十七条　市文物部门应当建立北京中轴线保护志愿者工作制度，开展志愿者的组织、指导和培训工作。 -/
+/- 对市文物部门，分别核对建立志愿者制度以及组织、指导、培训三项工作。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def axisVolunteers_b7cac74d8305_27 (system organizing guidance training : Bool) : Bool :=
+  system && (organizing && (guidance && training))
+theorem axisVolunteers_b7cac74d8305_27_iff (system organizing guidance training : Bool) :
+    axisVolunteers_b7cac74d8305_27 system organizing guidance training = true ↔
+      system = true ∧ (organizing = true ∧ (guidance = true ∧ training = true)) := by
+  simp [axisVolunteers_b7cac74d8305_27]
+example : axisVolunteers_b7cac74d8305_27 true true true true = true := by decide
+example : axisVolunteers_b7cac74d8305_27 false true true true = false := by decide
+example : axisVolunteers_b7cac74d8305_27 true false true true = false := by decide
+example : axisVolunteers_b7cac74d8305_27 true true false true = false := by decide
+example : axisVolunteers_b7cac74d8305_27 true true true false = false := by decide
+
+/- 《北京中轴线世界文化遗产保护条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab01977ccc43836f4b
+-/
+/- 已复核分支 · 原文节选　第二十九条　市人民政府和保护对象所在地的区人民政府应当统筹协调北京中轴线保护与城市发展、民生改善的关系，按照相关规划的要求，完善基础设施、公共服务设施，改善人居环境，促进遗产保护共治、成果共享。 -/
+/- 只译市政府或保护对象所在地的区政府按规划完善基础设施、公共服务设施两项要求，按单个政府核对。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def axisFacilities_b7cac74d8305_29 (cityGovernment localDistrict followsPlan infrastructure publicFacilities : Bool) : Bool :=
+  (cityGovernment || localDistrict) && (followsPlan && (infrastructure && publicFacilities))
+theorem axisFacilities_b7cac74d8305_29_iff (cityGovernment localDistrict followsPlan infrastructure publicFacilities : Bool) :
+    axisFacilities_b7cac74d8305_29 cityGovernment localDistrict followsPlan infrastructure publicFacilities = true ↔
+      (cityGovernment = true ∨ localDistrict = true) ∧ (followsPlan = true ∧ (infrastructure = true ∧ publicFacilities = true)) := by
+  simp [axisFacilities_b7cac74d8305_29]
+example : axisFacilities_b7cac74d8305_29 true false true true true = true := by decide
+example : axisFacilities_b7cac74d8305_29 false false true true true = false := by decide
+example : axisFacilities_b7cac74d8305_29 false true true true true = true := by decide
+example : axisFacilities_b7cac74d8305_29 false true false true true = false := by decide
+example : axisFacilities_b7cac74d8305_29 false true true false true = false := by decide
+example : axisFacilities_b7cac74d8305_29 false true true true false = false := by decide
+
+/- 《北京历史文化名城保护条例》
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+/- 已复核分支 · 原文节选　第二十条　区人民政府应当按照北京历史文化名城保护委员会的年度工作计划，对历史建筑和革命史迹，历史文化街区、名镇、名村和传统村落，历史河湖水系，传统胡同，历史街巷，历史名园等保护对象组织开展普查工作。 -/
+/- 限所列保护对象，核对区政府未按保护委员会年度工作计划组织普查的情形。是否符合该计划单独确认。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def heritageSurvey_dfbd274d6aa0_20 (listedObject annualSchedule surveyed : Bool) : Bool :=
+  listedObject && (!annualSchedule || !surveyed)
+theorem heritageSurvey_dfbd274d6aa0_20_iff (listedObject annualSchedule surveyed : Bool) :
+    heritageSurvey_dfbd274d6aa0_20 listedObject annualSchedule surveyed = true ↔
+      listedObject = true ∧ (annualSchedule = false ∨ surveyed = false) := by
+  simp [heritageSurvey_dfbd274d6aa0_20]
+example : heritageSurvey_dfbd274d6aa0_20 true false false = true := by decide
+example : heritageSurvey_dfbd274d6aa0_20 false false false = false := by decide
+example : heritageSurvey_dfbd274d6aa0_20 true false true = true := by decide
+example : heritageSurvey_dfbd274d6aa0_20 true true true = false := by decide
+example : heritageSurvey_dfbd274d6aa0_20 true true false = true := by decide
+
+/- 《北京历史文化名城保护条例》
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+/- 已复核分支 · 原文节选　第三十一条　市规划和自然资源主管部门应当会同相关部门根据保护规划编制历史文化街区、名镇、名村、传统村落和成片传统平房区、特色地区内建设项目的规划综合实施方案。规划综合实施方案应当包含建设工程设计要求、土地权属、规划指标、市政以及交通条件、实施时序、功能业态、风貌管控、投资主体和工程定额、保护更新模式、房源保障等内容。 -/
+/- 从综合实施方案明列内容中核对设计要求、土地权属、规划指标、实施时序、投资主体和房源保障六项，其他内容另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def implementationPlan_dfbd274d6aa0_31 (design landTitle indicators sequence financingParty housing : Bool) : Bool :=
+  design && (landTitle && (indicators && (sequence && (financingParty && housing))))
+theorem implementationPlan_dfbd274d6aa0_31_iff (design landTitle indicators sequence financingParty housing : Bool) :
+    implementationPlan_dfbd274d6aa0_31 design landTitle indicators sequence financingParty housing = true ↔
+      design = true ∧ (landTitle = true ∧ (indicators = true ∧ (sequence = true ∧ (financingParty = true ∧ housing = true)))) := by
+  simp [implementationPlan_dfbd274d6aa0_31]
+example : implementationPlan_dfbd274d6aa0_31 true true true true true true = true := by decide
+example : implementationPlan_dfbd274d6aa0_31 false true true true true true = false := by decide
+example : implementationPlan_dfbd274d6aa0_31 true false true true true true = false := by decide
+example : implementationPlan_dfbd274d6aa0_31 true true false true true true = false := by decide
+example : implementationPlan_dfbd274d6aa0_31 true true true false true true = false := by decide
+example : implementationPlan_dfbd274d6aa0_31 true true true true false true = false := by decide
+example : implementationPlan_dfbd274d6aa0_31 true true true true true false = false := by decide
+
+/- 《北京历史文化名城保护条例》
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+/- 已复核分支 · 原文节选　第四十六条　市规划和自然资源主管部门应当会同市住房和城乡建设、农业农村、文物、经济信息化等主管部门编制历史建筑保护图则。保护图则主要包括基本信息、历史价值、风貌特色、保护范围、保护建议等内容。 -/
+/- 仅核对保护图则列明的基本信息、历史价值、风貌特色、保护范围和建议是否齐备。未列其他内容不作排除。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def heritageGuide_dfbd274d6aa0_46 (basicInfo history character extent recommendations : Bool) : Bool :=
+  basicInfo && (history && (character && (extent && recommendations)))
+theorem heritageGuide_dfbd274d6aa0_46_iff (basicInfo history character extent recommendations : Bool) :
+    heritageGuide_dfbd274d6aa0_46 basicInfo history character extent recommendations = true ↔
+      basicInfo = true ∧ (history = true ∧ (character = true ∧ (extent = true ∧ recommendations = true))) := by
+  simp [heritageGuide_dfbd274d6aa0_46]
+example : heritageGuide_dfbd274d6aa0_46 true true true true true = true := by decide
+example : heritageGuide_dfbd274d6aa0_46 false true true true true = false := by decide
+example : heritageGuide_dfbd274d6aa0_46 true false true true true = false := by decide
+example : heritageGuide_dfbd274d6aa0_46 true true false true true = false := by decide
+example : heritageGuide_dfbd274d6aa0_46 true true true false true = false := by decide
+example : heritageGuide_dfbd274d6aa0_46 true true true true false = false := by decide
+
+/- 《北京历史文化名城保护条例》
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+/- 已复核分支 · 原文节选　第四十九条　任何单位和个人不得损坏或者擅自迁移、拆除历史建筑。 -/
+/- 限历史建筑，损坏、擅自迁移或擅自拆除任一即命中首句。迁移与拆除的授权状态分别核对。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def historicBuildingBan_dfbd274d6aa0_49 (historic damage unauthorizedMove unauthorizedDemolition : Bool) : Bool :=
+  historic && (damage || (unauthorizedMove || unauthorizedDemolition))
+theorem historicBuildingBan_dfbd274d6aa0_49_iff (historic damage unauthorizedMove unauthorizedDemolition : Bool) :
+    historicBuildingBan_dfbd274d6aa0_49 historic damage unauthorizedMove unauthorizedDemolition = true ↔
+      historic = true ∧ (damage = true ∨ (unauthorizedMove = true ∨ unauthorizedDemolition = true)) := by
+  simp [historicBuildingBan_dfbd274d6aa0_49]
+example : historicBuildingBan_dfbd274d6aa0_49 true false false true = true := by decide
+example : historicBuildingBan_dfbd274d6aa0_49 false false false true = false := by decide
+example : historicBuildingBan_dfbd274d6aa0_49 true true false false = true := by decide
+example : historicBuildingBan_dfbd274d6aa0_49 true false false false = false := by decide
+example : historicBuildingBan_dfbd274d6aa0_49 true false true false = true := by decide
+
+/- 《北京历史文化名城保护条例》
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+/- 已复核分支 · 原文节选　第五十二条　区人民政府应当自市人民政府公布保护名录之日起六个月内，在保护对象主要出入口等具有标志意义的地点设置保护标志。 -/
+/- 以市政府公布保护名录之日为起点，核对区政府是否设置标志、是否在六个月内、是否位于具有标志意义的地点。按日历月计算的期限由外部给定。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def heritageSigns_dfbd274d6aa0_52 (district installed bySixMonths landmark : Bool) : Bool :=
+  district && (!installed || (!bySixMonths || !landmark))
+theorem heritageSigns_dfbd274d6aa0_52_iff (district installed bySixMonths landmark : Bool) :
+    heritageSigns_dfbd274d6aa0_52 district installed bySixMonths landmark = true ↔
+      district = true ∧ (installed = false ∨ (bySixMonths = false ∨ landmark = false)) := by
+  simp [heritageSigns_dfbd274d6aa0_52]
+example : heritageSigns_dfbd274d6aa0_52 true false false false = true := by decide
+example : heritageSigns_dfbd274d6aa0_52 false false false false = false := by decide
+example : heritageSigns_dfbd274d6aa0_52 true false true true = true := by decide
+example : heritageSigns_dfbd274d6aa0_52 true true true true = false := by decide
+example : heritageSigns_dfbd274d6aa0_52 true true false true = true := by decide
+example : heritageSigns_dfbd274d6aa0_52 true true true false = true := by decide
+
+/- 《北京历史文化名城保护条例》
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+/- 已复核分支 · 原文节选　第五十九条　市人民政府应当组织编制保护对象腾退规划和实施计划，做好与非首都功能疏解计划的衔接。 -/
+/- 对市政府组织编制腾退规划和实施计划、衔接非首都功能疏解计划分别核对。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def relocationPlans_dfbd274d6aa0_59 (relocationPlan implementationSchedule linkedToDecentralization : Bool) : Bool :=
+  relocationPlan && (implementationSchedule && linkedToDecentralization)
+theorem relocationPlans_dfbd274d6aa0_59_iff (relocationPlan implementationSchedule linkedToDecentralization : Bool) :
+    relocationPlans_dfbd274d6aa0_59 relocationPlan implementationSchedule linkedToDecentralization = true ↔
+      relocationPlan = true ∧ (implementationSchedule = true ∧ linkedToDecentralization = true) := by
+  simp [relocationPlans_dfbd274d6aa0_59]
+example : relocationPlans_dfbd274d6aa0_59 true true true = true := by decide
+example : relocationPlans_dfbd274d6aa0_59 false true true = false := by decide
+example : relocationPlans_dfbd274d6aa0_59 true false true = false := by decide
+example : relocationPlans_dfbd274d6aa0_59 true true false = false := by decide
+
+/- 《北京历史文化名城保护条例》
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+/- 已复核分支 · 原文节选　第六十二条　公房管理机构应当按照风貌保护要求，对受托管理、申请腾退的直管公房进行保护性修缮，逐步恢复原有院落格局，完善市政基础设施，合理使用腾退空间。 -/
+/- 限受托管理且申请腾退的直管公房，核对管理机构欠缺保护性修缮或修缮不符合风貌要求的分支。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def publicHousingRepair_dfbd274d6aa0_62 (directHousing entrusted application protectiveRepair styleCompliant : Bool) : Bool :=
+  directHousing && (entrusted && (application && (!protectiveRepair || !styleCompliant)))
+theorem publicHousingRepair_dfbd274d6aa0_62_iff (directHousing entrusted application protectiveRepair styleCompliant : Bool) :
+    publicHousingRepair_dfbd274d6aa0_62 directHousing entrusted application protectiveRepair styleCompliant = true ↔
+      directHousing = true ∧ (entrusted = true ∧ (application = true ∧ (protectiveRepair = false ∨ styleCompliant = false))) := by
+  simp [publicHousingRepair_dfbd274d6aa0_62]
+example : publicHousingRepair_dfbd274d6aa0_62 true true true false false = true := by decide
+example : publicHousingRepair_dfbd274d6aa0_62 false true true false false = false := by decide
+example : publicHousingRepair_dfbd274d6aa0_62 true false true false false = false := by decide
+example : publicHousingRepair_dfbd274d6aa0_62 true true false false false = false := by decide
+example : publicHousingRepair_dfbd274d6aa0_62 true true true false true = true := by decide
+example : publicHousingRepair_dfbd274d6aa0_62 true true true true true = false := by decide
+example : publicHousingRepair_dfbd274d6aa0_62 true true true true false = true := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第十四条　市人民政府应当编制北京国际科技创新中心建设规划，明确北京国际科技创新中心建设的空间布局、阶段目标、重大任务、工作措施。 -/
+/- 核对市级科技创新中心建设规划是否明确空间布局、阶段目标、重大任务和工作措施。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def innovationPlan_a06ed38236a5_14 (layout milestones tasks measures : Bool) : Bool :=
+  layout && (milestones && (tasks && measures))
+theorem innovationPlan_a06ed38236a5_14_iff (layout milestones tasks measures : Bool) :
+    innovationPlan_a06ed38236a5_14 layout milestones tasks measures = true ↔
+      layout = true ∧ (milestones = true ∧ (tasks = true ∧ measures = true)) := by
+  simp [innovationPlan_a06ed38236a5_14]
+example : innovationPlan_a06ed38236a5_14 true true true true = true := by decide
+example : innovationPlan_a06ed38236a5_14 false true true true = false := by decide
+example : innovationPlan_a06ed38236a5_14 true false true true = false := by decide
+example : innovationPlan_a06ed38236a5_14 true true false true = false := by decide
+example : innovationPlan_a06ed38236a5_14 true true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第十九条　市人民政府及其有关部门应当规划部署基础研究，发挥基础研究对科技创新的源头供给和引领作用，推动自由探索与目标导向有机结合，系统布局基础研究重点领域，推进战略导向的体系化基础研究、前沿导向的探索性基础研究、市场导向的应用性基础研究。 -/
+/- 仅核对市政府及有关部门规划部署基础研究并推动自由探索与目标导向结合，不把研究成效当作履职事实。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def researchPolicy_a06ed38236a5_19 (planned deployed freeExploration goalOrientation combined : Bool) : Bool :=
+  planned && (deployed && (freeExploration && (goalOrientation && combined)))
+theorem researchPolicy_a06ed38236a5_19_iff (planned deployed freeExploration goalOrientation combined : Bool) :
+    researchPolicy_a06ed38236a5_19 planned deployed freeExploration goalOrientation combined = true ↔
+      planned = true ∧ (deployed = true ∧ (freeExploration = true ∧ (goalOrientation = true ∧ combined = true))) := by
+  simp [researchPolicy_a06ed38236a5_19]
+example : researchPolicy_a06ed38236a5_19 true true true true true = true := by decide
+example : researchPolicy_a06ed38236a5_19 false true true true true = false := by decide
+example : researchPolicy_a06ed38236a5_19 true false true true true = false := by decide
+example : researchPolicy_a06ed38236a5_19 true true false true true = false := by decide
+example : researchPolicy_a06ed38236a5_19 true true true false true = false := by decide
+example : researchPolicy_a06ed38236a5_19 true true true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第二十六条　科技服务机构应当遵守行业规范，强化诚信管理，优化服务流程和服务环境，在科技成果筛选、市场化评估、融资服务、成果推介等方面发挥作用。 -/
+/- 核对科技服务机构遵守行业规范、强化诚信管理、优化服务流程和服务环境四项职责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def technologyService_a06ed38236a5_26 (followsStandards integrity process environment : Bool) : Bool :=
+  followsStandards && (integrity && (process && environment))
+theorem technologyService_a06ed38236a5_26_iff (followsStandards integrity process environment : Bool) :
+    technologyService_a06ed38236a5_26 followsStandards integrity process environment = true ↔
+      followsStandards = true ∧ (integrity = true ∧ (process = true ∧ environment = true)) := by
+  simp [technologyService_a06ed38236a5_26]
+example : technologyService_a06ed38236a5_26 true true true true = true := by decide
+example : technologyService_a06ed38236a5_26 false true true true = false := by decide
+example : technologyService_a06ed38236a5_26 true false true true = false := by decide
+example : technologyService_a06ed38236a5_26 true true false true = false := by decide
+example : technologyService_a06ed38236a5_26 true true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第二十八条　市人民政府应当加大对基础研究的财政支持力度，完善基础研究的稳定支持机制，建立稳定性经费与竞争性经费相结合的投入机制，健全基础研究多元化投入机制，逐步提高基础研究经费占全社会研发经费比重。 -/
+/- 只核对基础研究经费投入机制中稳定性与竞争性经费相结合、投入多元化的要求，比例变化另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def scienceFunding_a06ed38236a5_28 (stableFunds competitiveFunds combinedFunding diversified : Bool) : Bool :=
+  stableFunds && (competitiveFunds && (combinedFunding && diversified))
+theorem scienceFunding_a06ed38236a5_28_iff (stableFunds competitiveFunds combinedFunding diversified : Bool) :
+    scienceFunding_a06ed38236a5_28 stableFunds competitiveFunds combinedFunding diversified = true ↔
+      stableFunds = true ∧ (competitiveFunds = true ∧ (combinedFunding = true ∧ diversified = true)) := by
+  simp [scienceFunding_a06ed38236a5_28]
+example : scienceFunding_a06ed38236a5_28 true true true true = true := by decide
+example : scienceFunding_a06ed38236a5_28 false true true true = false := by decide
+example : scienceFunding_a06ed38236a5_28 true false true true = false := by decide
+example : scienceFunding_a06ed38236a5_28 true true false true = false := by decide
+example : scienceFunding_a06ed38236a5_28 true true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第三十一条　市科学技术部门应当会同有关部门完善政府、社会组织、企业、投融资机构等共同参与的科技成果多元评价体系，以科技创新质量、贡献、绩效为导向，对基础研究成果、应用研究成果、技术开发和产业化成果实行分类评价。 -/
+/- 四个输入分别表示对基础研究、应用研究、技术开发、产业化成果是否实行分类评价，评价导向另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def researchEvaluation_a06ed38236a5_31 (basicResearch appliedResearch development industrialization : Bool) : Bool :=
+  basicResearch && (appliedResearch && (development && industrialization))
+theorem researchEvaluation_a06ed38236a5_31_iff (basicResearch appliedResearch development industrialization : Bool) :
+    researchEvaluation_a06ed38236a5_31 basicResearch appliedResearch development industrialization = true ↔
+      basicResearch = true ∧ (appliedResearch = true ∧ (development = true ∧ industrialization = true)) := by
+  simp [researchEvaluation_a06ed38236a5_31]
+example : researchEvaluation_a06ed38236a5_31 true true true true = true := by decide
+example : researchEvaluation_a06ed38236a5_31 false true true true = false := by decide
+example : researchEvaluation_a06ed38236a5_31 true false true true = false := by decide
+example : researchEvaluation_a06ed38236a5_31 true true false true = false := by decide
+example : researchEvaluation_a06ed38236a5_31 true true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第三十五条　市人民政府应当建立应用场景建设统筹协调机制，加强应用场景布局，定期发布应用场景建设需求清单，向社会征集应用场景解决方案，为技术创新应用提供场景条件。 -/
+/- 核对市政府建立应用场景协调机制、定期发布需求清单和向社会征集解决方案三项职责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def scenarioCalls_a06ed38236a5_35 (coordination regularList openSolicitation : Bool) : Bool :=
+  coordination && (regularList && openSolicitation)
+theorem scenarioCalls_a06ed38236a5_35_iff (coordination regularList openSolicitation : Bool) :
+    scenarioCalls_a06ed38236a5_35 coordination regularList openSolicitation = true ↔
+      coordination = true ∧ (regularList = true ∧ openSolicitation = true) := by
+  simp [scenarioCalls_a06ed38236a5_35]
+example : scenarioCalls_a06ed38236a5_35 true true true = true := by decide
+example : scenarioCalls_a06ed38236a5_35 false true true = false := by decide
+example : scenarioCalls_a06ed38236a5_35 true false true = false := by decide
+example : scenarioCalls_a06ed38236a5_35 true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第三十六条　市科学技术等有关部门应当制定促进技术市场发展的政策措施，完善技术交易服务体系，建立技术交易规范，促进科技成果应用与推广。 -/
+/- 核对市科学技术等部门制定政策措施、完善技术交易服务体系、建立交易规范三项职责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def technologyMarket_a06ed38236a5_36 (policies services tradingRules : Bool) : Bool :=
+  policies && (services && tradingRules)
+theorem technologyMarket_a06ed38236a5_36_iff (policies services tradingRules : Bool) :
+    technologyMarket_a06ed38236a5_36 policies services tradingRules = true ↔
+      policies = true ∧ (services = true ∧ tradingRules = true) := by
+  simp [technologyMarket_a06ed38236a5_36]
+example : technologyMarket_a06ed38236a5_36 true true true = true := by decide
+example : technologyMarket_a06ed38236a5_36 false true true = false := by decide
+example : technologyMarket_a06ed38236a5_36 true false true = false := by decide
+example : technologyMarket_a06ed38236a5_36 true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第四十五条　市人才工作部门应当会同科学技术、人力资源和社会保障等部门建立青年科技人才长期稳定支持和接力培养机制，提高其参与或者主持科技项目的比例，支持其开展国际科技交流合作。 -/
+/- 只核对市人才工作部门会同相关部门建立长期稳定支持、接力培养机制并支持国际交流合作。参与和主持项目的比例另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def youngResearchers_a06ed38236a5_45 (longTermSupport successiveTraining internationalExchange : Bool) : Bool :=
+  longTermSupport && (successiveTraining && internationalExchange)
+theorem youngResearchers_a06ed38236a5_45_iff (longTermSupport successiveTraining internationalExchange : Bool) :
+    youngResearchers_a06ed38236a5_45 longTermSupport successiveTraining internationalExchange = true ↔
+      longTermSupport = true ∧ (successiveTraining = true ∧ internationalExchange = true) := by
+  simp [youngResearchers_a06ed38236a5_45]
+example : youngResearchers_a06ed38236a5_45 true true true = true := by decide
+example : youngResearchers_a06ed38236a5_45 false true true = false := by decide
+example : youngResearchers_a06ed38236a5_45 true false true = false := by decide
+example : youngResearchers_a06ed38236a5_45 true true false = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第四十九条　市人民政府应当加大财政性资金投入，统筹科技创新全过程，保持财政用于科学技术经费的增长幅度高于财政经常性收入的增长幅度。 -/
+/- 分别核对加大财政投入、统筹科技创新全过程和科技经费增幅严格高于财政经常性收入增幅。两个增幅均以同期间、同口径、同一精度的有符号整数输入，持平不满足。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def researchSpending_a06ed38236a5_49 (increasedInput coordinated higherGrowth : Bool) : Bool :=
+  increasedInput && (coordinated && higherGrowth)
+theorem researchSpending_a06ed38236a5_49_iff (increasedInput coordinated higherGrowth : Bool) :
+    researchSpending_a06ed38236a5_49 increasedInput coordinated higherGrowth = true ↔
+      increasedInput = true ∧ (coordinated = true ∧ higherGrowth = true) := by
+  simp [researchSpending_a06ed38236a5_49]
+example : researchSpending_a06ed38236a5_49 true true true = true := by decide
+example : researchSpending_a06ed38236a5_49 false true true = false := by decide
+example : researchSpending_a06ed38236a5_49 true false true = false := by decide
+example : researchSpending_a06ed38236a5_49 true true false = false := by decide
+
+def researchSpending_a06ed38236a5_49_measured (increasedInput coordinated : Bool) (scienceGrowth regularGrowth : Int) : Bool :=
+  researchSpending_a06ed38236a5_49 increasedInput coordinated (decide (regularGrowth < scienceGrowth))
+theorem researchSpending_a06ed38236a5_49_measured_iff (increasedInput coordinated : Bool) (scienceGrowth regularGrowth : Int) :
+    researchSpending_a06ed38236a5_49_measured increasedInput coordinated scienceGrowth regularGrowth = true ↔
+      increasedInput = true ∧ (coordinated = true ∧ regularGrowth < scienceGrowth) := by
+  simp only [researchSpending_a06ed38236a5_49_measured, researchSpending_a06ed38236a5_49_iff, decide_eq_true_eq]
+example : researchSpending_a06ed38236a5_49_measured true true 1 0 = true := by decide
+example : researchSpending_a06ed38236a5_49_measured true true 0 0 = false := by decide
+example : researchSpending_a06ed38236a5_49_measured true true (-2) (-1) = false := by decide
+
+/- 《北京国际科技创新中心建设条例》
+https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d71e96fbb09bb
+-/
+/- 已复核分支 · 原文节选　第六十一条　市科学技术部门应当会同教育、卫生健康、经济和信息化等部门健全科技伦理工作协调机制，完善科技伦理管理制度。 -/
+/- 只核对市科学技术部门会同有关部门健全科技伦理协调机制、完善科技伦理管理制度。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def ethicsCoordination_a06ed38236a5_61 (jointAction coordination rules : Bool) : Bool :=
+  jointAction && (coordination && rules)
+theorem ethicsCoordination_a06ed38236a5_61_iff (jointAction coordination rules : Bool) :
+    ethicsCoordination_a06ed38236a5_61 jointAction coordination rules = true ↔
+      jointAction = true ∧ (coordination = true ∧ rules = true) := by
+  simp [ethicsCoordination_a06ed38236a5_61]
+example : ethicsCoordination_a06ed38236a5_61 true true true = true := by decide
+example : ethicsCoordination_a06ed38236a5_61 false true true = false := by decide
+example : ethicsCoordination_a06ed38236a5_61 true false true = false := by decide
+example : ethicsCoordination_a06ed38236a5_61 true true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第四条　市和区人民政府应当按照首都知识产权战略制定专利保护和促进规划，将专利工作纳入国民经济和社会发展规划并组织实施，保障专利事业发展需要的经费和投入，加强体制机制创新和政策环境建设，建立和完善专利发展评价指标，提升社会的专利创造、运用、保护和管理能力。 -/
+/- 按单个市或区政府核对依据首都知识产权战略制定专利规划、纳入国民经济和社会发展规划并组织实施三项要求。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def patentPlanning_a8bf81800eda_4 (city district followsStrategy patentPlan developmentPlan organizedExecution : Bool) : Bool :=
+  (city || district) && (followsStrategy && (patentPlan && (developmentPlan && organizedExecution)))
+theorem patentPlanning_a8bf81800eda_4_iff (city district followsStrategy patentPlan developmentPlan organizedExecution : Bool) :
+    patentPlanning_a8bf81800eda_4 city district followsStrategy patentPlan developmentPlan organizedExecution = true ↔
+      (city = true ∨ district = true) ∧ (followsStrategy = true ∧ (patentPlan = true ∧ (developmentPlan = true ∧ organizedExecution = true))) := by
+  simp [patentPlanning_a8bf81800eda_4]
+example : patentPlanning_a8bf81800eda_4 true false true true true true = true := by decide
+example : patentPlanning_a8bf81800eda_4 false false true true true true = false := by decide
+example : patentPlanning_a8bf81800eda_4 false true true true true true = true := by decide
+example : patentPlanning_a8bf81800eda_4 false true false true true true = false := by decide
+example : patentPlanning_a8bf81800eda_4 false true true false true true = false := by decide
+example : patentPlanning_a8bf81800eda_4 false true true true false true = false := by decide
+example : patentPlanning_a8bf81800eda_4 false true true true true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第六条　市和区人民政府有关部门应当指导企业、事业单位开展专利工作，引导企业、事业单位建立健全专利管理体系和管理制度。 -/
+/- 按单个企业或事业单位核对有关部门指导其开展专利工作并引导建立管理体系和制度。引导不等于已实际建成。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def patentManagement_a8bf81800eda_6 (enterprise institution guided encouragedSystem encouragedRules : Bool) : Bool :=
+  (enterprise || institution) && (guided && (encouragedSystem && encouragedRules))
+theorem patentManagement_a8bf81800eda_6_iff (enterprise institution guided encouragedSystem encouragedRules : Bool) :
+    patentManagement_a8bf81800eda_6 enterprise institution guided encouragedSystem encouragedRules = true ↔
+      (enterprise = true ∨ institution = true) ∧ (guided = true ∧ (encouragedSystem = true ∧ encouragedRules = true)) := by
+  simp [patentManagement_a8bf81800eda_6]
+example : patentManagement_a8bf81800eda_6 true false true true true = true := by decide
+example : patentManagement_a8bf81800eda_6 false false true true true = false := by decide
+example : patentManagement_a8bf81800eda_6 false true true true true = true := by decide
+example : patentManagement_a8bf81800eda_6 false true false true true = false := by decide
+example : patentManagement_a8bf81800eda_6 false true true false true = false := by decide
+example : patentManagement_a8bf81800eda_6 false true true true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第七条　市和区人民政府有关部门及有关单位应当加强专利宣传教育，在法制宣传教育计划和公务员培训体系中纳入专利知识的内容，加强对企业、事业单位人员的培训，鼓励高等院校开设专利课程，提高全社会的专利意识，营造专利保护和促进的良好环境。 -/
+/- 只核对法制宣传教育计划和公务员培训体系均纳入专利知识，并加强对企业事业单位人员的培训。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def patentEducation_a8bf81800eda_7 (legalEducation civilServiceTraining businessTraining : Bool) : Bool :=
+  legalEducation && (civilServiceTraining && businessTraining)
+theorem patentEducation_a8bf81800eda_7_iff (legalEducation civilServiceTraining businessTraining : Bool) :
+    patentEducation_a8bf81800eda_7 legalEducation civilServiceTraining businessTraining = true ↔
+      legalEducation = true ∧ (civilServiceTraining = true ∧ businessTraining = true) := by
+  simp [patentEducation_a8bf81800eda_7]
+example : patentEducation_a8bf81800eda_7 true true true = true := by decide
+example : patentEducation_a8bf81800eda_7 false true true = false := by decide
+example : patentEducation_a8bf81800eda_7 true false true = false := by decide
+example : patentEducation_a8bf81800eda_7 true true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第八条　市和区人民政府有关部门应当加强对专利信息发布、新闻报道工作的组织、协调，对重大专利事件新闻报道和舆情进行收集、分析、通报。 -/
+/- 按重大专利事件的单项报道或舆情，核对收集、分析、通报三项工作。其他宣传职责另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def patentReporting_a8bf81800eda_8 (majorEvent news publicOpinion collected analysed circulated : Bool) : Bool :=
+  majorEvent && ((news || publicOpinion) && (collected && (analysed && circulated)))
+theorem patentReporting_a8bf81800eda_8_iff (majorEvent news publicOpinion collected analysed circulated : Bool) :
+    patentReporting_a8bf81800eda_8 majorEvent news publicOpinion collected analysed circulated = true ↔
+      majorEvent = true ∧ ((news = true ∨ publicOpinion = true) ∧ (collected = true ∧ (analysed = true ∧ circulated = true))) := by
+  simp [patentReporting_a8bf81800eda_8]
+example : patentReporting_a8bf81800eda_8 true false true true true true = true := by decide
+example : patentReporting_a8bf81800eda_8 false false true true true true = false := by decide
+example : patentReporting_a8bf81800eda_8 true true false true true true = true := by decide
+example : patentReporting_a8bf81800eda_8 true false false true true true = false := by decide
+example : patentReporting_a8bf81800eda_8 true false true false true true = false := by decide
+example : patentReporting_a8bf81800eda_8 true false true true false true = false := by decide
+example : patentReporting_a8bf81800eda_8 true false true true true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第二十一条　本市知识产权维权援助机构应当积极开展专利维权援助工作，重点援助、扶持困难人员和中小企业，实现维权援助的公益化、专业化、规范化。 -/
+/- 对困难人员或中小企业单独核对专利维权援助机构是否给予重点援助和扶持，不排除其他对象获得援助。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def priorityPatentHelp_a8bf81800eda_21 (personInDifficulty smallBusiness priorityHelp supported : Bool) : Bool :=
+  (personInDifficulty || smallBusiness) && (priorityHelp && supported)
+theorem priorityPatentHelp_a8bf81800eda_21_iff (personInDifficulty smallBusiness priorityHelp supported : Bool) :
+    priorityPatentHelp_a8bf81800eda_21 personInDifficulty smallBusiness priorityHelp supported = true ↔
+      (personInDifficulty = true ∨ smallBusiness = true) ∧ (priorityHelp = true ∧ supported = true) := by
+  simp [priorityPatentHelp_a8bf81800eda_21]
+example : priorityPatentHelp_a8bf81800eda_21 true false true true = true := by decide
+example : priorityPatentHelp_a8bf81800eda_21 false false true true = false := by decide
+example : priorityPatentHelp_a8bf81800eda_21 false true true true = true := by decide
+example : priorityPatentHelp_a8bf81800eda_21 false true false true = false := by decide
+example : priorityPatentHelp_a8bf81800eda_21 false true true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第二十二条　市专利管理及相关部门应当指导企业、行业协会建立专利海外援助机制，鼓励行业协会、服务机构为企业提供应对海外专利纠纷、争端和突发事件的服务。 -/
+/- 只核对引导企业和行业协会建立海外援助机制，鼓励协会及服务机构为企业提供应对服务。实际服务结果另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def overseasPatentHelp_a8bf81800eda_22 (guidedEnterprises guidedAssociations encouragedAssociations encouragedProviders : Bool) : Bool :=
+  guidedEnterprises && (guidedAssociations && (encouragedAssociations && encouragedProviders))
+theorem overseasPatentHelp_a8bf81800eda_22_iff (guidedEnterprises guidedAssociations encouragedAssociations encouragedProviders : Bool) :
+    overseasPatentHelp_a8bf81800eda_22 guidedEnterprises guidedAssociations encouragedAssociations encouragedProviders = true ↔
+      guidedEnterprises = true ∧ (guidedAssociations = true ∧ (encouragedAssociations = true ∧ encouragedProviders = true)) := by
+  simp [overseasPatentHelp_a8bf81800eda_22]
+example : overseasPatentHelp_a8bf81800eda_22 true true true true = true := by decide
+example : overseasPatentHelp_a8bf81800eda_22 false true true true = false := by decide
+example : overseasPatentHelp_a8bf81800eda_22 true false true true = false := by decide
+example : overseasPatentHelp_a8bf81800eda_22 true true false true = false := by decide
+example : overseasPatentHelp_a8bf81800eda_22 true true true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第三十九条　被授予专利权的单位应当按照规定和约定给予职务发明创造的发明人、设计人以及对专利的实施、转让、许可做出实质贡献的专利管理、技术转移人员奖金和报酬。奖金和报酬可以现金、股权、期权、分红或者当事人约定的其他形式给付。 -/
+/- 判断单项奖金报酬给付形式是否属于列明四类之一，或属于当事人已约定的其他形式。数额、时间和给付对象另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def patentRewardForms_a8bf81800eda_39 (cash equity options dividends otherForm agreed : Bool) : Bool :=
+  cash || (equity || (options || (dividends || (otherForm && agreed))))
+theorem patentRewardForms_a8bf81800eda_39_iff (cash equity options dividends otherForm agreed : Bool) :
+    patentRewardForms_a8bf81800eda_39 cash equity options dividends otherForm agreed = true ↔
+      cash = true ∨ (equity = true ∨ (options = true ∨ (dividends = true ∨ (otherForm = true ∧ agreed = true)))) := by
+  simp [patentRewardForms_a8bf81800eda_39]
+example : patentRewardForms_a8bf81800eda_39 true false false false false false = true := by decide
+example : patentRewardForms_a8bf81800eda_39 false false false false false false = false := by decide
+example : patentRewardForms_a8bf81800eda_39 false true false false false false = true := by decide
+example : patentRewardForms_a8bf81800eda_39 false false true false false false = true := by decide
+example : patentRewardForms_a8bf81800eda_39 false false false true false false = true := by decide
+example : patentRewardForms_a8bf81800eda_39 false false false false true true = true := by decide
+example : patentRewardForms_a8bf81800eda_39 false false false false false true = false := by decide
+example : patentRewardForms_a8bf81800eda_39 false false false false true false = false := by decide
+
+/- 《北京市专利保护和促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197d4627e80563e
+-/
+/- 已复核分支 · 原文节选　第四十六条　本市有关行业协会应当开展专利知识的宣传和培训，增强会员专利意识，规范会员行为，指导支持会员建立专利联盟和专利池，为会员提供专利信息咨询、预警、维权援助等服务。 -/
+/- 只核对行业协会开展专利宣传和培训，并向会员提供咨询、预警、维权援助三类服务。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def patentAssociation_a8bf81800eda_46 (outreach training advice alert rightsSupport : Bool) : Bool :=
+  outreach && (training && (advice && (alert && rightsSupport)))
+theorem patentAssociation_a8bf81800eda_46_iff (outreach training advice alert rightsSupport : Bool) :
+    patentAssociation_a8bf81800eda_46 outreach training advice alert rightsSupport = true ↔
+      outreach = true ∧ (training = true ∧ (advice = true ∧ (alert = true ∧ rightsSupport = true))) := by
+  simp [patentAssociation_a8bf81800eda_46]
+example : patentAssociation_a8bf81800eda_46 true true true true true = true := by decide
+example : patentAssociation_a8bf81800eda_46 false true true true true = false := by decide
+example : patentAssociation_a8bf81800eda_46 true false true true true = false := by decide
+example : patentAssociation_a8bf81800eda_46 true true false true true = false := by decide
+example : patentAssociation_a8bf81800eda_46 true true true false true = false := by decide
+example : patentAssociation_a8bf81800eda_46 true true true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第二十六条　市药品监督管理部门应当会同中医药、农业农村等部门加强中药材质量监督管理，支持和引导药品生产企业、中药材经营者等应用大数据、区块链等新技术开展中药材流通追溯。 -/
+/- 仅核对市药品监管部门会同有关部门加强质量监管、支持和引导流通追溯，不判断具体技术。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def herbalSupervision_45fd5cbb52ca_26 (jointSupervision supportsTraceability guidesTraceability : Bool) : Bool :=
+  jointSupervision && (supportsTraceability && guidesTraceability)
+theorem herbalSupervision_45fd5cbb52ca_26_iff (jointSupervision supportsTraceability guidesTraceability : Bool) :
+    herbalSupervision_45fd5cbb52ca_26 jointSupervision supportsTraceability guidesTraceability = true ↔
+      jointSupervision = true ∧ (supportsTraceability = true ∧ guidesTraceability = true) := by
+  simp [herbalSupervision_45fd5cbb52ca_26]
+example : herbalSupervision_45fd5cbb52ca_26 true true true = true := by decide
+example : herbalSupervision_45fd5cbb52ca_26 false true true = false := by decide
+example : herbalSupervision_45fd5cbb52ca_26 true false true = false := by decide
+example : herbalSupervision_45fd5cbb52ca_26 true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第二十七条　市药品监督管理部门应当完善中药饮片质量检验制度，推动建立中药饮片生产、流通、使用全链条的质量控制体系。 -/
+/- 限监管职责，核对完善检验制度，以及推动建立覆盖生产、流通、使用三个环节的质量控制体系。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def herbalQuality_45fd5cbb52ca_27 (inspectionSystem production distribution useStage : Bool) : Bool :=
+  inspectionSystem && (production && (distribution && useStage))
+theorem herbalQuality_45fd5cbb52ca_27_iff (inspectionSystem production distribution useStage : Bool) :
+    herbalQuality_45fd5cbb52ca_27 inspectionSystem production distribution useStage = true ↔
+      inspectionSystem = true ∧ (production = true ∧ (distribution = true ∧ useStage = true)) := by
+  simp [herbalQuality_45fd5cbb52ca_27]
+example : herbalQuality_45fd5cbb52ca_27 true true true true = true := by decide
+example : herbalQuality_45fd5cbb52ca_27 false true true true = false := by decide
+example : herbalQuality_45fd5cbb52ca_27 true false true true = false := by decide
+example : herbalQuality_45fd5cbb52ca_27 true true false true = false := by decide
+example : herbalQuality_45fd5cbb52ca_27 true true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第三十二条　市人民政府应当制定中医药人才教育发展规划，建立健全中医药学校教育、毕业后教育、继续教育有机衔接，师承教育贯穿始终的中医药人才培养体系。 -/
+/- 核对教育发展规划、学校与毕业后教育衔接、毕业后与继续教育衔接、师承教育贯穿四个方面。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def educationContinuity_45fd5cbb52ca_32 (plan schoolToGraduate graduateToContinuing mentorship : Bool) : Bool :=
+  plan && (schoolToGraduate && (graduateToContinuing && mentorship))
+theorem educationContinuity_45fd5cbb52ca_32_iff (plan schoolToGraduate graduateToContinuing mentorship : Bool) :
+    educationContinuity_45fd5cbb52ca_32 plan schoolToGraduate graduateToContinuing mentorship = true ↔
+      plan = true ∧ (schoolToGraduate = true ∧ (graduateToContinuing = true ∧ mentorship = true)) := by
+  simp [educationContinuity_45fd5cbb52ca_32]
+example : educationContinuity_45fd5cbb52ca_32 true true true true = true := by decide
+example : educationContinuity_45fd5cbb52ca_32 false true true true = false := by decide
+example : educationContinuity_45fd5cbb52ca_32 true false true true = false := by decide
+example : educationContinuity_45fd5cbb52ca_32 true true false true = false := by decide
+example : educationContinuity_45fd5cbb52ca_32 true true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第三十七条　市人民政府应当完善中西医结合教育的政策措施，鼓励临床类别医师及其他学科人员学习、研究中医药，培养高层次中西医结合人才。临床类别医师按照国家和本市有关规定通过考核的，可以参加中西医结合职称评聘。 -/
+/- 限临床类别医师，按国家和本市有关规定通过考核时可参加中西医结合职称评聘，不推断评聘结果。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def clinicalTitle_45fd5cbb52ca_37 (clinicalPhysician nationalRequirements municipalRequirements passed : Bool) : Bool :=
+  clinicalPhysician && (nationalRequirements && (municipalRequirements && passed))
+theorem clinicalTitle_45fd5cbb52ca_37_iff (clinicalPhysician nationalRequirements municipalRequirements passed : Bool) :
+    clinicalTitle_45fd5cbb52ca_37 clinicalPhysician nationalRequirements municipalRequirements passed = true ↔
+      clinicalPhysician = true ∧ (nationalRequirements = true ∧ (municipalRequirements = true ∧ passed = true)) := by
+  simp [clinicalTitle_45fd5cbb52ca_37]
+example : clinicalTitle_45fd5cbb52ca_37 true true true true = true := by decide
+example : clinicalTitle_45fd5cbb52ca_37 false true true true = false := by decide
+example : clinicalTitle_45fd5cbb52ca_37 true false true true = false := by decide
+example : clinicalTitle_45fd5cbb52ca_37 true true false true = false := by decide
+example : clinicalTitle_45fd5cbb52ca_37 true true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第四十四条　市科技部门应当会同卫生健康、中医药等部门建立中医药科研规划和管理机制，建立健全符合中医药特点的科学研究组织、验收和评价体系，支持开展中医药理论研究，重大疑难疾病、急危重症和新发突发传染病等临床研究，以及中药新药、现代中医器械和中药制药设备研发。 -/
+/- 只核对市科技部门会同相关部门建立科研规划和管理机制，健全组织、验收、评价体系。研究内容另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def researchAdministration_45fd5cbb52ca_44 (jointPlanning management organization acceptance evaluation : Bool) : Bool :=
+  jointPlanning && (management && (organization && (acceptance && evaluation)))
+theorem researchAdministration_45fd5cbb52ca_44_iff (jointPlanning management organization acceptance evaluation : Bool) :
+    researchAdministration_45fd5cbb52ca_44 jointPlanning management organization acceptance evaluation = true ↔
+      jointPlanning = true ∧ (management = true ∧ (organization = true ∧ (acceptance = true ∧ evaluation = true))) := by
+  simp [researchAdministration_45fd5cbb52ca_44]
+example : researchAdministration_45fd5cbb52ca_44 true true true true true = true := by decide
+example : researchAdministration_45fd5cbb52ca_44 false true true true true = false := by decide
+example : researchAdministration_45fd5cbb52ca_44 true false true true true = false := by decide
+example : researchAdministration_45fd5cbb52ca_44 true true false true true = false := by decide
+example : researchAdministration_45fd5cbb52ca_44 true true true false true = false := by decide
+example : researchAdministration_45fd5cbb52ca_44 true true true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第四十五条　市中医药主管部门应当会同相关部门建设和完善中医药科技管理平台，汇集中医药科研课题和成果资源，组织中医药科技成果推介。 -/
+/- 限市中医药主管部门的职责，核对会同相关部门建设完善平台、汇集课题和成果资源、组织成果推介。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def researchResources_45fd5cbb52ca_45 (platform projects results presentation : Bool) : Bool :=
+  platform && (projects && (results && presentation))
+theorem researchResources_45fd5cbb52ca_45_iff (platform projects results presentation : Bool) :
+    researchResources_45fd5cbb52ca_45 platform projects results presentation = true ↔
+      platform = true ∧ (projects = true ∧ (results = true ∧ presentation = true)) := by
+  simp [researchResources_45fd5cbb52ca_45]
+example : researchResources_45fd5cbb52ca_45 true true true true = true := by decide
+example : researchResources_45fd5cbb52ca_45 false true true true = false := by decide
+example : researchResources_45fd5cbb52ca_45 true false true true = false := by decide
+example : researchResources_45fd5cbb52ca_45 true true false true = false := by decide
+example : researchResources_45fd5cbb52ca_45 true true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第四十八条　市药品监督管理部门应当会同中医药、科技、经济和信息化等部门促进中医医疗器械科技创新，鼓励研发具有中医特色的诊疗设备和康复器械。 -/
+/- 核对市药品监管部门会同有关部门促进创新并鼓励两类器械研发。鼓励行为不要求已取得研发成果。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def deviceInnovation_45fd5cbb52ca_48 (jointPromotion encouragesDiagnosis encouragesRehabilitation : Bool) : Bool :=
+  jointPromotion && (encouragesDiagnosis && encouragesRehabilitation)
+theorem deviceInnovation_45fd5cbb52ca_48_iff (jointPromotion encouragesDiagnosis encouragesRehabilitation : Bool) :
+    deviceInnovation_45fd5cbb52ca_48 jointPromotion encouragesDiagnosis encouragesRehabilitation = true ↔
+      jointPromotion = true ∧ (encouragesDiagnosis = true ∧ encouragesRehabilitation = true) := by
+  simp [deviceInnovation_45fd5cbb52ca_48]
+example : deviceInnovation_45fd5cbb52ca_48 true true true = true := by decide
+example : deviceInnovation_45fd5cbb52ca_48 false true true = false := by decide
+example : deviceInnovation_45fd5cbb52ca_48 true false true = false := by decide
+example : deviceInnovation_45fd5cbb52ca_48 true true false = false := by decide
+
+/- 《北京市中医药条例》
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fe718eb40c3b
+-/
+/- 已复核分支 · 原文节选　第五十一条　市中医药主管部门应当会同卫生健康、药品监督管理、统计、经济和信息化等部门建立中医药产业统计监测体系，完善中医药产业统计制度，加强对中医药产业发展水平的监测。 -/
+/- 仅核对有关部门建立统计监测体系、完善统计制度、加强产业发展水平监测三项职责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def industryStatistics_45fd5cbb52ca_51 (monitoringSystem statisticsRules developmentMonitoring : Bool) : Bool :=
+  monitoringSystem && (statisticsRules && developmentMonitoring)
+theorem industryStatistics_45fd5cbb52ca_51_iff (monitoringSystem statisticsRules developmentMonitoring : Bool) :
+    industryStatistics_45fd5cbb52ca_51 monitoringSystem statisticsRules developmentMonitoring = true ↔
+      monitoringSystem = true ∧ (statisticsRules = true ∧ developmentMonitoring = true) := by
+  simp [industryStatistics_45fd5cbb52ca_51]
+example : industryStatistics_45fd5cbb52ca_51 true true true = true := by decide
+example : industryStatistics_45fd5cbb52ca_51 false true true = false := by decide
+example : industryStatistics_45fd5cbb52ca_51 true false true = false := by decide
+example : industryStatistics_45fd5cbb52ca_51 true true false = false := by decide
+
+/- 《北京市中小学生人身伤害事故预防与处理条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d45c36740e25
+-/
+/- 已复核分支 · 原文节选　第六条　市和区教育部门应当组织学校投保校方责任保险及附加无过失责任保险。保险费用由学校举办者承担。 -/
+/- 前两项为教育部门组织学校投保校方责任保险与附加无过失责任保险，第三项为学校举办者承担费用。按不同主体分别给定。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def schoolInsurance_d83eea7a6cd1_6 (organizedLiability organizedNoFault sponsorPays : Bool) : Bool :=
+  organizedLiability && (organizedNoFault && sponsorPays)
+theorem schoolInsurance_d83eea7a6cd1_6_iff (organizedLiability organizedNoFault sponsorPays : Bool) :
+    schoolInsurance_d83eea7a6cd1_6 organizedLiability organizedNoFault sponsorPays = true ↔
+      organizedLiability = true ∧ (organizedNoFault = true ∧ sponsorPays = true) := by
+  simp [schoolInsurance_d83eea7a6cd1_6]
+example : schoolInsurance_d83eea7a6cd1_6 true true true = true := by decide
+example : schoolInsurance_d83eea7a6cd1_6 false true true = false := by decide
+example : schoolInsurance_d83eea7a6cd1_6 true false true = false := by decide
+example : schoolInsurance_d83eea7a6cd1_6 true true false = false := by decide
+
+/- 《北京市中小学生人身伤害事故预防与处理条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d45c36740e25
+-/
+/- 已复核分支 · 原文节选　第七条　教育部门应当制定学校安全工作和事故预防的管理规范，并组织实施和检查。 -/
+/- 核对教育部门制定安全工作和事故预防两方面的规范，并组织实施、检查。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def schoolSafetyRules_d83eea7a6cd1_7 (managementRules preventionRules implements inspects : Bool) : Bool :=
+  managementRules && (preventionRules && (implements && inspects))
+theorem schoolSafetyRules_d83eea7a6cd1_7_iff (managementRules preventionRules implements inspects : Bool) :
+    schoolSafetyRules_d83eea7a6cd1_7 managementRules preventionRules implements inspects = true ↔
+      managementRules = true ∧ (preventionRules = true ∧ (implements = true ∧ inspects = true)) := by
+  simp [schoolSafetyRules_d83eea7a6cd1_7]
+example : schoolSafetyRules_d83eea7a6cd1_7 true true true true = true := by decide
+example : schoolSafetyRules_d83eea7a6cd1_7 false true true true = false := by decide
+example : schoolSafetyRules_d83eea7a6cd1_7 true false true true = false := by decide
+example : schoolSafetyRules_d83eea7a6cd1_7 true true false true = false := by decide
+example : schoolSafetyRules_d83eea7a6cd1_7 true true true false = false := by decide
+
+/- 《北京市中小学生人身伤害事故预防与处理条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d45c36740e25
+-/
+/- 已复核分支 · 原文节选　第八条　卫生健康部门应当对学校的教育教学设施、教学用具、食品和饮用水的卫生状况依法进行监督和检查，指导学校改进卫生工作。 -/
+/- 核对卫生健康部门对设施、用具、食品和饮用水分别依法监督检查，并指导学校改进卫生工作。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def schoolHygiene_d83eea7a6cd1_8 (facilities teachingTools food water guidance : Bool) : Bool :=
+  facilities && (teachingTools && (food && (water && guidance)))
+theorem schoolHygiene_d83eea7a6cd1_8_iff (facilities teachingTools food water guidance : Bool) :
+    schoolHygiene_d83eea7a6cd1_8 facilities teachingTools food water guidance = true ↔
+      facilities = true ∧ (teachingTools = true ∧ (food = true ∧ (water = true ∧ guidance = true))) := by
+  simp [schoolHygiene_d83eea7a6cd1_8]
+example : schoolHygiene_d83eea7a6cd1_8 true true true true true = true := by decide
+example : schoolHygiene_d83eea7a6cd1_8 false true true true true = false := by decide
+example : schoolHygiene_d83eea7a6cd1_8 true false true true true = false := by decide
+example : schoolHygiene_d83eea7a6cd1_8 true true false true true = false := by decide
+example : schoolHygiene_d83eea7a6cd1_8 true true true false true = false := by decide
+example : schoolHygiene_d83eea7a6cd1_8 true true true true false = false := by decide
+
+/- 《北京市乡、民族乡、镇人民代表大会工作条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056e039c642af
+-/
+/- 已复核分支 · 原文节选　第八条　市和区人民代表大会常务委员会应当建立健全工作机制，加强对乡、民族乡、镇人民代表大会工作指导，支持其依法开展工作。 -/
+/- 按市或区常委会分别核对健全机制、指导乡镇层级人大工作和支持依法开展工作的职责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def townshipAssembly_e99c62bae113_8 (cityCommittee districtCommittee mechanism guidance support : Bool) : Bool :=
+  (cityCommittee || districtCommittee) && (mechanism && (guidance && support))
+theorem townshipAssembly_e99c62bae113_8_iff (cityCommittee districtCommittee mechanism guidance support : Bool) :
+    townshipAssembly_e99c62bae113_8 cityCommittee districtCommittee mechanism guidance support = true ↔
+      (cityCommittee = true ∨ districtCommittee = true) ∧ (mechanism = true ∧ (guidance = true ∧ support = true)) := by
+  simp [townshipAssembly_e99c62bae113_8]
+example : townshipAssembly_e99c62bae113_8 true false true true true = true := by decide
+example : townshipAssembly_e99c62bae113_8 false false true true true = false := by decide
+example : townshipAssembly_e99c62bae113_8 false true true true true = true := by decide
+example : townshipAssembly_e99c62bae113_8 false true false true true = false := by decide
+example : townshipAssembly_e99c62bae113_8 false true true false true = false := by decide
+example : townshipAssembly_e99c62bae113_8 false true true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第六条　各级人民政府和有关部门应当开展乡村振兴促进相关法律法规、政策措施和典型经验的宣传，营造良好社会氛围。 -/
+/- 仅核对各级政府和有关部门是否宣传乡村振兴相关法律法规、政策措施、典型经验，社会效果另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def ruralOutreach_9233738b5baf_6 (laws policies experience : Bool) : Bool :=
+  laws && (policies && experience)
+theorem ruralOutreach_9233738b5baf_6_iff (laws policies experience : Bool) :
+    ruralOutreach_9233738b5baf_6 laws policies experience = true ↔
+      laws = true ∧ (policies = true ∧ experience = true) := by
+  simp [ruralOutreach_9233738b5baf_6]
+example : ruralOutreach_9233738b5baf_6 true true true = true := by decide
+example : ruralOutreach_9233738b5baf_6 false true true = false := by decide
+example : ruralOutreach_9233738b5baf_6 true false true = false := by decide
+example : ruralOutreach_9233738b5baf_6 true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第十六条　涉农区人民政府应当推动城镇开发边界内现状村庄相关控制性详细规划的编制和实施。规划实施前确需建设的，由规划和自然资源部门根据城市发展进程和规划实施的需要核发临时乡村建设规划许可证。 -/
+/- 只核对所列村庄项目进入临时乡村建设规划许可审查的时间和确需建设条件。城市发展进程、规划实施需要和发证结果另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def temporaryVillagePermit_9233738b5baf_16 (withinScope beforePlan necessaryConstruction : Bool) : Bool :=
+  withinScope && (beforePlan && necessaryConstruction)
+theorem temporaryVillagePermit_9233738b5baf_16_iff (withinScope beforePlan necessaryConstruction : Bool) :
+    temporaryVillagePermit_9233738b5baf_16 withinScope beforePlan necessaryConstruction = true ↔
+      withinScope = true ∧ (beforePlan = true ∧ necessaryConstruction = true) := by
+  simp [temporaryVillagePermit_9233738b5baf_16]
+example : temporaryVillagePermit_9233738b5baf_16 true true true = true := by decide
+example : temporaryVillagePermit_9233738b5baf_16 false true true = false := by decide
+example : temporaryVillagePermit_9233738b5baf_16 true false true = false := by decide
+example : temporaryVillagePermit_9233738b5baf_16 true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第十八条　市人民政府应当健全市级统筹协调机制，将农业科技创新纳入北京国际科技创新中心建设，加强与国家有关部委合作，建设农业中关村和种业之都。 -/
+/- 核对市政府健全统筹机制、将农业科技创新纳入中心建设、加强与国家有关部委合作三项职责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def agriculturalInnovation_9233738b5baf_18 (municipalCoordination integratedIntoPlan nationalCooperation : Bool) : Bool :=
+  municipalCoordination && (integratedIntoPlan && nationalCooperation)
+theorem agriculturalInnovation_9233738b5baf_18_iff (municipalCoordination integratedIntoPlan nationalCooperation : Bool) :
+    agriculturalInnovation_9233738b5baf_18 municipalCoordination integratedIntoPlan nationalCooperation = true ↔
+      municipalCoordination = true ∧ (integratedIntoPlan = true ∧ nationalCooperation = true) := by
+  simp [agriculturalInnovation_9233738b5baf_18]
+example : agriculturalInnovation_9233738b5baf_18 true true true = true := by decide
+example : agriculturalInnovation_9233738b5baf_18 false true true = false := by decide
+example : agriculturalInnovation_9233738b5baf_18 true false true = false := by decide
+example : agriculturalInnovation_9233738b5baf_18 true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第二十四条　涉农区人民政府及其有关部门应当完善农文旅融合发展政策措施，支持乡村民宿、田园观光、农耕体验、乡村康养、科普实践等业态发展。 -/
+/- 限涉农区政府及有关部门，核对完善融合发展政策并支持五类明列业态。未列业态另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def ruralTourism_9233738b5baf_24 (policy homestays sightseeing farming wellbeing scienceActivities : Bool) : Bool :=
+  policy && (homestays && (sightseeing && (farming && (wellbeing && scienceActivities))))
+theorem ruralTourism_9233738b5baf_24_iff (policy homestays sightseeing farming wellbeing scienceActivities : Bool) :
+    ruralTourism_9233738b5baf_24 policy homestays sightseeing farming wellbeing scienceActivities = true ↔
+      policy = true ∧ (homestays = true ∧ (sightseeing = true ∧ (farming = true ∧ (wellbeing = true ∧ scienceActivities = true)))) := by
+  simp [ruralTourism_9233738b5baf_24]
+example : ruralTourism_9233738b5baf_24 true true true true true true = true := by decide
+example : ruralTourism_9233738b5baf_24 false true true true true true = false := by decide
+example : ruralTourism_9233738b5baf_24 true false true true true true = false := by decide
+example : ruralTourism_9233738b5baf_24 true true false true true true = false := by decide
+example : ruralTourism_9233738b5baf_24 true true true false true true = false := by decide
+example : ruralTourism_9233738b5baf_24 true true true true false true = false := by decide
+example : ruralTourism_9233738b5baf_24 true true true true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第三十一条　农业农村部门应当会同人力资源和社会保障、教育等部门制定高素质农民培育计划，举办农业技能、职业技能、创业就业培训和交流等活动，培养农业生产经营、农村电商、家庭农场主和农民专业合作社带头人等人才。 -/
+/- 只核对会同有关部门制定培育计划并举办农业技能、职业技能、创业就业相关培训和交流活动。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def farmerEducation_9233738b5baf_31 (jointPlan agricultureSkills vocationalSkills entrepreneurship : Bool) : Bool :=
+  jointPlan && (agricultureSkills && (vocationalSkills && entrepreneurship))
+theorem farmerEducation_9233738b5baf_31_iff (jointPlan agricultureSkills vocationalSkills entrepreneurship : Bool) :
+    farmerEducation_9233738b5baf_31 jointPlan agricultureSkills vocationalSkills entrepreneurship = true ↔
+      jointPlan = true ∧ (agricultureSkills = true ∧ (vocationalSkills = true ∧ entrepreneurship = true)) := by
+  simp [farmerEducation_9233738b5baf_31]
+example : farmerEducation_9233738b5baf_31 true true true true = true := by decide
+example : farmerEducation_9233738b5baf_31 false true true true = false := by decide
+example : farmerEducation_9233738b5baf_31 true false true true = false := by decide
+example : farmerEducation_9233738b5baf_31 true true false true = false := by decide
+example : farmerEducation_9233738b5baf_31 true true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第四十四条　涉农区人民政府应当制定农村公共基础设施管护责任清单并向社会公示，明确设施的产权归属、管护主体、管护责任、管护方式和管护经费来源。 -/
+/- 核对涉农区政府制定并公示清单，分别明确产权、主体、责任、方式和经费来源。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def ruralMaintenance_9233738b5baf_44 (prepared publicized ownership responsibleBody obligations methods funding : Bool) : Bool :=
+  prepared && (publicized && (ownership && (responsibleBody && (obligations && (methods && funding)))))
+theorem ruralMaintenance_9233738b5baf_44_iff (prepared publicized ownership responsibleBody obligations methods funding : Bool) :
+    ruralMaintenance_9233738b5baf_44 prepared publicized ownership responsibleBody obligations methods funding = true ↔
+      prepared = true ∧ (publicized = true ∧ (ownership = true ∧ (responsibleBody = true ∧ (obligations = true ∧ (methods = true ∧ funding = true))))) := by
+  simp [ruralMaintenance_9233738b5baf_44]
+example : ruralMaintenance_9233738b5baf_44 true true true true true true true = true := by decide
+example : ruralMaintenance_9233738b5baf_44 false true true true true true true = false := by decide
+example : ruralMaintenance_9233738b5baf_44 true false true true true true true = false := by decide
+example : ruralMaintenance_9233738b5baf_44 true true false true true true true = false := by decide
+example : ruralMaintenance_9233738b5baf_44 true true true false true true true = false := by decide
+example : ruralMaintenance_9233738b5baf_44 true true true true false true true = false := by decide
+example : ruralMaintenance_9233738b5baf_44 true true true true true false true = false := by decide
+example : ruralMaintenance_9233738b5baf_44 true true true true true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第五十四条　涉农区人民政府应当建立乡村振兴项目储备机制，完善项目论证、评审和动态管理措施。使用财政资金的涉农项目，原则上应当从储备项目中选择。 -/
+/- 只核对财政资金涉农项目在没有适用例外时未从项目储备中选择的情形。原文为原则性要求，例外必须独立确认。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def ruralProjectReserve_9233738b5baf_54 (agricultural publicFunds exceptionApplies fromReserve : Bool) : Bool :=
+  agricultural && (publicFunds && (!exceptionApplies && !fromReserve))
+theorem ruralProjectReserve_9233738b5baf_54_iff (agricultural publicFunds exceptionApplies fromReserve : Bool) :
+    ruralProjectReserve_9233738b5baf_54 agricultural publicFunds exceptionApplies fromReserve = true ↔
+      agricultural = true ∧ (publicFunds = true ∧ (exceptionApplies = false ∧ fromReserve = false)) := by
+  simp [ruralProjectReserve_9233738b5baf_54]
+example : ruralProjectReserve_9233738b5baf_54 true true false false = true := by decide
+example : ruralProjectReserve_9233738b5baf_54 false true false false = false := by decide
+example : ruralProjectReserve_9233738b5baf_54 true false false false = false := by decide
+example : ruralProjectReserve_9233738b5baf_54 true true true false = false := by decide
+example : ruralProjectReserve_9233738b5baf_54 true true false true = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第五十八条　农业农村部门应当会同规划和自然资源部门推进宅基地制度改革，健全宅基地依法管理相关制度。 -/
+/- 核对农业农村部门会同规划和自然资源部门推进改革、健全宅基地依法管理制度两项职责。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def homesteadReform_9233738b5baf_58 (jointWork reform legalFramework : Bool) : Bool :=
+  jointWork && (reform && legalFramework)
+theorem homesteadReform_9233738b5baf_58_iff (jointWork reform legalFramework : Bool) :
+    homesteadReform_9233738b5baf_58 jointWork reform legalFramework = true ↔
+      jointWork = true ∧ (reform = true ∧ legalFramework = true) := by
+  simp [homesteadReform_9233738b5baf_58]
+example : homesteadReform_9233738b5baf_58 true true true = true := by decide
+example : homesteadReform_9233738b5baf_58 false true true = false := by decide
+example : homesteadReform_9233738b5baf_58 true false true = false := by decide
+example : homesteadReform_9233738b5baf_58 true true false = false := by decide
+
+/- 《北京市乡村振兴促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819014efb4019048e80f985422
+-/
+/- 已复核分支 · 原文节选　第六十条　农业农村部门应当会同发展改革、财政、规划和自然资源、地方金融监管等部门健全农村产权流转交易服务体系。规划和自然资源部门应当会同农业农村、园林绿化等部门做好各类农村不动产的确权登记工作。 -/
+/- 分别核对农业农村部门牵头健全交易服务体系、规划和自然资源部门牵头做好农村不动产确权登记。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def ruralProperty_9233738b5baf_60 (jointTradingSystem jointTitleWork : Bool) : Bool :=
+  jointTradingSystem && jointTitleWork
+theorem ruralProperty_9233738b5baf_60_iff (jointTradingSystem jointTitleWork : Bool) :
+    ruralProperty_9233738b5baf_60 jointTradingSystem jointTitleWork = true ↔
+      jointTradingSystem = true ∧ jointTitleWork = true := by
+  simp [ruralProperty_9233738b5baf_60]
+example : ruralProperty_9233738b5baf_60 true true = true := by decide
+example : ruralProperty_9233738b5baf_60 false true = false := by decide
+example : ruralProperty_9233738b5baf_60 true false = false := by decide
+
+/- 《北京市人口与计划生育条例》
+https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523
+-/
+/- 已复核分支 · 原文节选　第二条　本市各级人民政府应当采取综合措施，调控人口数量，提高人口素质，推动实现适度生育水平，优化人口结构，促进人口长期均衡发展。 -/
+/- 仅核对政府采取的措施是否涵盖数量调控、素质提高、推动适度生育、结构优化、促进长期均衡发展。目标实现情况另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def populationPolicy_5640cfd8d364_2 (quantity quality moderateBirths demographicStructure balance : Bool) : Bool :=
+  quantity && (quality && (moderateBirths && (demographicStructure && balance)))
+theorem populationPolicy_5640cfd8d364_2_iff (quantity quality moderateBirths demographicStructure balance : Bool) :
+    populationPolicy_5640cfd8d364_2 quantity quality moderateBirths demographicStructure balance = true ↔
+      quantity = true ∧ (quality = true ∧ (moderateBirths = true ∧ (demographicStructure = true ∧ balance = true))) := by
+  simp [populationPolicy_5640cfd8d364_2]
+example : populationPolicy_5640cfd8d364_2 true true true true true = true := by decide
+example : populationPolicy_5640cfd8d364_2 false true true true true = false := by decide
+example : populationPolicy_5640cfd8d364_2 true false true true true = false := by decide
+example : populationPolicy_5640cfd8d364_2 true true false true true = false := by decide
+example : populationPolicy_5640cfd8d364_2 true true true false true = false := by decide
+example : populationPolicy_5640cfd8d364_2 true true true true false = false := by decide
+
+/- 《北京市人口与计划生育条例》
+https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523
+-/
+/- 已复核分支 · 原文节选　第五条　本市各级人民政府应当把人口与计划生育经费纳入财政预算，逐步提高人口与计划生育经费投入，保证人口与计划生育工作的开展。任何单位和个人不得截留、克扣、挪用人口与计划生育工作费用。 -/
+/- 限人口与计划生育工作费用，任何单位或个人截留、克扣、挪用其中任一即命中禁令。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def earmarkedFunds_5640cfd8d364_5 (coveredExpense withholds deducts diverts : Bool) : Bool :=
+  coveredExpense && (withholds || (deducts || diverts))
+theorem earmarkedFunds_5640cfd8d364_5_iff (coveredExpense withholds deducts diverts : Bool) :
+    earmarkedFunds_5640cfd8d364_5 coveredExpense withholds deducts diverts = true ↔
+      coveredExpense = true ∧ (withholds = true ∨ (deducts = true ∨ diverts = true)) := by
+  simp [earmarkedFunds_5640cfd8d364_5]
+example : earmarkedFunds_5640cfd8d364_5 true false false true = true := by decide
+example : earmarkedFunds_5640cfd8d364_5 false false false true = false := by decide
+example : earmarkedFunds_5640cfd8d364_5 true true false false = true := by decide
+example : earmarkedFunds_5640cfd8d364_5 true false false false = false := by decide
+example : earmarkedFunds_5640cfd8d364_5 true false true false = true := by decide
+
+/- 《北京市人口与计划生育条例》
+https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523
+-/
+/- 已复核分支 · 原文节选　第十二条　公安部门应当根据人口与计划生育工作的要求，做好户籍人口和流动人口的管理工作。民政部门应当配合卫生健康部门在婚姻登记工作中做好宣传教育工作；将计划生育服务、管理纳入社区服务工作中。 -/
+/- 限民政部门，核对配合卫生健康部门开展婚姻登记宣传教育，以及将计划生育服务和管理纳入社区服务。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def communityServices_5640cfd8d364_12 (marriageOutreach servicesIncluded managementIncluded : Bool) : Bool :=
+  marriageOutreach && (servicesIncluded && managementIncluded)
+theorem communityServices_5640cfd8d364_12_iff (marriageOutreach servicesIncluded managementIncluded : Bool) :
+    communityServices_5640cfd8d364_12 marriageOutreach servicesIncluded managementIncluded = true ↔
+      marriageOutreach = true ∧ (servicesIncluded = true ∧ managementIncluded = true) := by
+  simp [communityServices_5640cfd8d364_12]
+example : communityServices_5640cfd8d364_12 true true true = true := by decide
+example : communityServices_5640cfd8d364_12 false true true = false := by decide
+example : communityServices_5640cfd8d364_12 true false true = false := by decide
+example : communityServices_5640cfd8d364_12 true true false = false := by decide
+
+/- 《北京市人口与计划生育条例》
+https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523
+-/
+/- 已复核分支 · 原文节选　第二十五条　本市各级人民政府和各有关部门应当制定和完善有利于独生子女父母的老年保障制度和措施。独生子女父母需要护理的，独生子女每年获得累计不超过十个工作日的护理假。 -/
+/- 只判断独生子女在父母需要护理时的年度累计工作日数是否在上限以内。天数含本次，按同一年度非负整数给定，不推断已经批准休假。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def careLeave_5640cfd8d364_25 (onlyChild parentNeedsCare withinCap : Bool) : Bool :=
+  onlyChild && (parentNeedsCare && withinCap)
+theorem careLeave_5640cfd8d364_25_iff (onlyChild parentNeedsCare withinCap : Bool) :
+    careLeave_5640cfd8d364_25 onlyChild parentNeedsCare withinCap = true ↔
+      onlyChild = true ∧ (parentNeedsCare = true ∧ withinCap = true) := by
+  simp [careLeave_5640cfd8d364_25]
+example : careLeave_5640cfd8d364_25 true true true = true := by decide
+example : careLeave_5640cfd8d364_25 false true true = false := by decide
+example : careLeave_5640cfd8d364_25 true false true = false := by decide
+example : careLeave_5640cfd8d364_25 true true false = false := by decide
+
+def careLeave_5640cfd8d364_25_measured (onlyChild parentNeedsCare : Bool) (workDays : Nat) : Bool :=
+  careLeave_5640cfd8d364_25 onlyChild parentNeedsCare (decide (workDays ≤ 10))
+theorem careLeave_5640cfd8d364_25_measured_iff (onlyChild parentNeedsCare : Bool) (workDays : Nat) :
+    careLeave_5640cfd8d364_25_measured onlyChild parentNeedsCare workDays = true ↔
+      onlyChild = true ∧ (parentNeedsCare = true ∧ workDays ≤ 10) := by
+  simp only [careLeave_5640cfd8d364_25_measured, careLeave_5640cfd8d364_25_iff, decide_eq_true_eq]
+example : careLeave_5640cfd8d364_25_measured true true 9 = true := by decide
+example : careLeave_5640cfd8d364_25_measured true true 10 = true := by decide
+example : careLeave_5640cfd8d364_25_measured true true 11 = false := by decide
+
+/- 《北京市人口与计划生育条例》
+https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523
+-/
+/- 已复核分支 · 原文节选　第三十二条　医疗卫生机构应当针对育龄人群开展优生优育知识宣传教育，对育龄妇女开展围孕期、孕产期保健服务，承担计划生育、优生优育、生殖保健的咨询、指导和技术服务，规范开展不孕不育症诊疗。 -/
+/- 只译机构面向育龄人群开展宣传教育、对育龄妇女开展围孕期及孕产期保健服务的职责，不评价具体诊疗。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def healthEducation_5640cfd8d364_32 (outreach preconceptionSupport maternitySupport : Bool) : Bool :=
+  outreach && (preconceptionSupport && maternitySupport)
+theorem healthEducation_5640cfd8d364_32_iff (outreach preconceptionSupport maternitySupport : Bool) :
+    healthEducation_5640cfd8d364_32 outreach preconceptionSupport maternitySupport = true ↔
+      outreach = true ∧ (preconceptionSupport = true ∧ maternitySupport = true) := by
+  simp [healthEducation_5640cfd8d364_32]
+example : healthEducation_5640cfd8d364_32 true true true = true := by decide
+example : healthEducation_5640cfd8d364_32 false true true = false := by decide
+example : healthEducation_5640cfd8d364_32 true false true = false := by decide
+example : healthEducation_5640cfd8d364_32 true true false = false := by decide
+
+/- 《北京市人口与计划生育条例》
+https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db82d98345523
+-/
+/- 已复核分支 · 原文节选　第三十四条　本市各级人民政府应当创造条件，保障公民享有计划生育服务，保障公民知情选择安全、有效、适宜的避孕节育措施。 -/
+/- 核对创造服务可及、知情选择的条件。对所涉措施，安全、有效、适宜由外部独立确认。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def informedChoice_5640cfd8d364_34 (serviceAccess informedChoice safe effective appropriate : Bool) : Bool :=
+  serviceAccess && (informedChoice && (safe && (effective && appropriate)))
+theorem informedChoice_5640cfd8d364_34_iff (serviceAccess informedChoice safe effective appropriate : Bool) :
+    informedChoice_5640cfd8d364_34 serviceAccess informedChoice safe effective appropriate = true ↔
+      serviceAccess = true ∧ (informedChoice = true ∧ (safe = true ∧ (effective = true ∧ appropriate = true))) := by
+  simp [informedChoice_5640cfd8d364_34]
+example : informedChoice_5640cfd8d364_34 true true true true true = true := by decide
+example : informedChoice_5640cfd8d364_34 false true true true true = false := by decide
+example : informedChoice_5640cfd8d364_34 true false true true true = false := by decide
+example : informedChoice_5640cfd8d364_34 true true false true true = false := by decide
+example : informedChoice_5640cfd8d364_34 true true true false true = false := by decide
+example : informedChoice_5640cfd8d364_34 true true true true false = false := by decide
+
+/- 《北京市人大常委会组成人员守则》
+https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9db53967cc8
+-/
+/- 已复核分支 · 原文节选　第六条　常委会组成人员应当积极行使法律赋予的提议案权、询问权、质询权和提出建议、批评、意见等权利。在审议议案时，要积极发表审议意见。 -/
+/- 仅核对常委会组成人员审议议案时未发表审议意见的情形，其他权利行使另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def deliberationComments_bca6aa589918_6 (member consideringBill expressedView : Bool) : Bool :=
+  member && (consideringBill && !expressedView)
+theorem deliberationComments_bca6aa589918_6_iff (member consideringBill expressedView : Bool) :
+    deliberationComments_bca6aa589918_6 member consideringBill expressedView = true ↔
+      member = true ∧ (consideringBill = true ∧ expressedView = false) := by
+  simp [deliberationComments_bca6aa589918_6]
+example : deliberationComments_bca6aa589918_6 true true false = true := by decide
+example : deliberationComments_bca6aa589918_6 false true false = false := by decide
+example : deliberationComments_bca6aa589918_6 true false false = false := by decide
+example : deliberationComments_bca6aa589918_6 true true true = false := by decide
+
+/- 《北京市人大常委会组成人员守则》
+https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9db53967cc8
+-/
+/- 已复核分支 · 原文节选　第七条　常委会组成人员必须遵守民主集中制的原则和议事规则的规定。 -/
+/- 只核对常委会组成人员未遵守民主集中制原则或议事规则的情形，表决过程另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def deliberationRules_bca6aa589918_7 (member democraticCentralism rulesOfProcedure : Bool) : Bool :=
+  member && (!democraticCentralism || !rulesOfProcedure)
+theorem deliberationRules_bca6aa589918_7_iff (member democraticCentralism rulesOfProcedure : Bool) :
+    deliberationRules_bca6aa589918_7 member democraticCentralism rulesOfProcedure = true ↔
+      member = true ∧ (democraticCentralism = false ∨ rulesOfProcedure = false) := by
+  simp [deliberationRules_bca6aa589918_7]
+example : deliberationRules_bca6aa589918_7 true false false = true := by decide
+example : deliberationRules_bca6aa589918_7 false false false = false := by decide
+example : deliberationRules_bca6aa589918_7 true false true = true := by decide
+example : deliberationRules_bca6aa589918_7 true true true = false := by decide
+example : deliberationRules_bca6aa589918_7 true true false = true := by decide
+
+/- 《北京市人民代表大会代表建议、批评和意见办理条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1
+-/
+/- 已复核分支 · 原文节选　第七条　市人民代表大会常务委员会应当加强组织协调，服务保障代表提出建议、批评和意见，全面履行对办理工作的监督职责。 -/
+/- 对市人大常委会组织协调、保障代表提出建议批评意见、监督办理三项职责分别核对。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def proposalServices_c744bcdb48a6_7 (coordination serviceSupport supervision : Bool) : Bool :=
+  coordination && (serviceSupport && supervision)
+theorem proposalServices_c744bcdb48a6_7_iff (coordination serviceSupport supervision : Bool) :
+    proposalServices_c744bcdb48a6_7 coordination serviceSupport supervision = true ↔
+      coordination = true ∧ (serviceSupport = true ∧ supervision = true) := by
+  simp [proposalServices_c744bcdb48a6_7]
+example : proposalServices_c744bcdb48a6_7 true true true = true := by decide
+example : proposalServices_c744bcdb48a6_7 false true true = false := by decide
+example : proposalServices_c744bcdb48a6_7 true false true = false := by decide
+example : proposalServices_c744bcdb48a6_7 true true false = false := by decide
+
+/- 《北京市人民代表大会代表建议、批评和意见办理条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1
+-/
+/- 已复核分支 · 原文节选　第八条　常务委员会应当推进代表工作信息化建设和应用，提高代表建议、批评和意见工作信息化水平。 -/
+/- 核对常委会是否同时推进代表工作信息化建设和应用，提升水平为目的。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def representativeSystems_c744bcdb48a6_8 (construction deployment : Bool) : Bool :=
+  construction && deployment
+theorem representativeSystems_c744bcdb48a6_8_iff (construction deployment : Bool) :
+    representativeSystems_c744bcdb48a6_8 construction deployment = true ↔
+      construction = true ∧ deployment = true := by
+  simp [representativeSystems_c744bcdb48a6_8]
+example : representativeSystems_c744bcdb48a6_8 true true = true := by decide
+example : representativeSystems_c744bcdb48a6_8 false true = false := by decide
+example : representativeSystems_c744bcdb48a6_8 true false = false := by decide
+
+/- 《北京市人民代表大会代表建议、批评和意见办理条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1
+-/
+/- 已复核分支 · 原文节选　第九条　代表应当与原选举单位和人民群众保持密切联系，了解有关机关、组织的工作情况，使提出的建议、批评和意见反映人民群众的意愿和客观实际情况。 -/
+/- 核对代表联系原选举单位和群众、了解有关机关组织工作、反映群众意愿和客观实际的要求。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def representativeContact_c744bcdb48a6_9 (electorate publicContact understandsBodies publicWishes objectiveFacts : Bool) : Bool :=
+  electorate && (publicContact && (understandsBodies && (publicWishes && objectiveFacts)))
+theorem representativeContact_c744bcdb48a6_9_iff (electorate publicContact understandsBodies publicWishes objectiveFacts : Bool) :
+    representativeContact_c744bcdb48a6_9 electorate publicContact understandsBodies publicWishes objectiveFacts = true ↔
+      electorate = true ∧ (publicContact = true ∧ (understandsBodies = true ∧ (publicWishes = true ∧ objectiveFacts = true))) := by
+  simp [representativeContact_c744bcdb48a6_9]
+example : representativeContact_c744bcdb48a6_9 true true true true true = true := by decide
+example : representativeContact_c744bcdb48a6_9 false true true true true = false := by decide
+example : representativeContact_c744bcdb48a6_9 true false true true true = false := by decide
+example : representativeContact_c744bcdb48a6_9 true true false true true = false := by decide
+example : representativeContact_c744bcdb48a6_9 true true true false true = false := by decide
+example : representativeContact_c744bcdb48a6_9 true true true true false = false := by decide
+
+/- 《北京市人民代表大会代表建议、批评和意见办理条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056ac27793ec1
+-/
+/- 已复核分支 · 原文节选　第十七条　常务委员会应当对代表在市人民代表大会会议期间提出的建议、批评和意见进行整体研究，加强综合分析和专项分析，确定办理责任，提出办理要求。 -/
+/- 限市人代会期间提出的建议批评意见，分别核对整体研究、综合分析、专项分析、明确责任和提出要求。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def sessionProposals_c744bcdb48a6_17 (inSession researched overallAnalysis specialAnalysis assigned requirements : Bool) : Bool :=
+  inSession && (researched && (overallAnalysis && (specialAnalysis && (assigned && requirements))))
+theorem sessionProposals_c744bcdb48a6_17_iff (inSession researched overallAnalysis specialAnalysis assigned requirements : Bool) :
+    sessionProposals_c744bcdb48a6_17 inSession researched overallAnalysis specialAnalysis assigned requirements = true ↔
+      inSession = true ∧ (researched = true ∧ (overallAnalysis = true ∧ (specialAnalysis = true ∧ (assigned = true ∧ requirements = true)))) := by
+  simp [sessionProposals_c744bcdb48a6_17]
+example : sessionProposals_c744bcdb48a6_17 true true true true true true = true := by decide
+example : sessionProposals_c744bcdb48a6_17 false true true true true true = false := by decide
+example : sessionProposals_c744bcdb48a6_17 true false true true true true = false := by decide
+example : sessionProposals_c744bcdb48a6_17 true true false true true true = false := by decide
+example : sessionProposals_c744bcdb48a6_17 true true true false true true = false := by decide
+example : sessionProposals_c744bcdb48a6_17 true true true true false true = false := by decide
+example : sessionProposals_c744bcdb48a6_17 true true true true true false = false := by decide
+
+/- 《北京市人民代表大会代表视察办法》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f008e2d30
+-/
+/- 已复核分支 · 原文节选　第八条　代表应当积极参加视察。代表接到视察通知后因故不能参加时，应当请假。 -/
+/- 限代表接到视察通知并因故不能参加的情形，仅核对是否欠缺请假，批准结果另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def inspectionLeave_18a44c7ae0a5_8 (notice unableToAttend requestedLeave : Bool) : Bool :=
+  notice && (unableToAttend && !requestedLeave)
+theorem inspectionLeave_18a44c7ae0a5_8_iff (notice unableToAttend requestedLeave : Bool) :
+    inspectionLeave_18a44c7ae0a5_8 notice unableToAttend requestedLeave = true ↔
+      notice = true ∧ (unableToAttend = true ∧ requestedLeave = false) := by
+  simp [inspectionLeave_18a44c7ae0a5_8]
+example : inspectionLeave_18a44c7ae0a5_8 true true false = true := by decide
+example : inspectionLeave_18a44c7ae0a5_8 false true false = false := by decide
+example : inspectionLeave_18a44c7ae0a5_8 true false false = false := by decide
+example : inspectionLeave_18a44c7ae0a5_8 true true true = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第八条　常务委员会应当建立健全符合人大监督特点的财经监督指标体系。常务委员会有关工作机构可以运用有关监督指标，提出评价报告，作为常务委员会、财政经济委员会审议相关议题的参考。 -/
+/- 只判断有关工作机构是否采用监督指标并提出供审议参考的评价报告。这里是可选择的途径，不据此认定义务。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def fiscalEvaluation_c1a93b6a9d2c_8 (competentOffice usesIndicators submitsReport : Bool) : Bool :=
+  competentOffice && (usesIndicators && submitsReport)
+theorem fiscalEvaluation_c1a93b6a9d2c_8_iff (competentOffice usesIndicators submitsReport : Bool) :
+    fiscalEvaluation_c1a93b6a9d2c_8 competentOffice usesIndicators submitsReport = true ↔
+      competentOffice = true ∧ (usesIndicators = true ∧ submitsReport = true) := by
+  simp [fiscalEvaluation_c1a93b6a9d2c_8]
+example : fiscalEvaluation_c1a93b6a9d2c_8 true true true = true := by decide
+example : fiscalEvaluation_c1a93b6a9d2c_8 false true true = false := by decide
+example : fiscalEvaluation_c1a93b6a9d2c_8 true false true = false := by decide
+example : fiscalEvaluation_c1a93b6a9d2c_8 true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第九条　常务委员会应当运用现代信息技术开展财经联网监督，建立健全数据信息共享和工作贯通协调机制，加强数智赋能应用，提升财政经济工作监督效能。 -/
+/- 核对运用信息技术开展财经联网监督并建立健全信息共享和工作协调机制，效能另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def financeCoordination_c1a93b6a9d2c_9 (onlineOversight dataSharing workCoordination : Bool) : Bool :=
+  onlineOversight && (dataSharing && workCoordination)
+theorem financeCoordination_c1a93b6a9d2c_9_iff (onlineOversight dataSharing workCoordination : Bool) :
+    financeCoordination_c1a93b6a9d2c_9 onlineOversight dataSharing workCoordination = true ↔
+      onlineOversight = true ∧ (dataSharing = true ∧ workCoordination = true) := by
+  simp [financeCoordination_c1a93b6a9d2c_9]
+example : financeCoordination_c1a93b6a9d2c_9 true true true = true := by decide
+example : financeCoordination_c1a93b6a9d2c_9 false true true = false := by decide
+example : financeCoordination_c1a93b6a9d2c_9 true false true = false := by decide
+example : financeCoordination_c1a93b6a9d2c_9 true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第十一条　常务委员会应当按照规定将财政经济工作监督的有关情况向社会公开，推动市人民政府及其有关部门依法及时、准确地将相关财政经济工作信息向社会公开。 -/
+/- 区分常委会按规定公开监督情况，以及推动市政府及有关部门及时、准确公开相关信息。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def financeDisclosure_c1a93b6a9d2c_11 (ownDisclosure promotesTimely promotesAccuracy : Bool) : Bool :=
+  ownDisclosure && (promotesTimely && promotesAccuracy)
+theorem financeDisclosure_c1a93b6a9d2c_11_iff (ownDisclosure promotesTimely promotesAccuracy : Bool) :
+    financeDisclosure_c1a93b6a9d2c_11 ownDisclosure promotesTimely promotesAccuracy = true ↔
+      ownDisclosure = true ∧ (promotesTimely = true ∧ promotesAccuracy = true) := by
+  simp [financeDisclosure_c1a93b6a9d2c_11]
+example : financeDisclosure_c1a93b6a9d2c_11 true true true = true := by decide
+example : financeDisclosure_c1a93b6a9d2c_11 false true true = false := by decide
+example : financeDisclosure_c1a93b6a9d2c_11 true false true = false := by decide
+example : financeDisclosure_c1a93b6a9d2c_11 true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第十三条　常务委员会应当促进财政经济工作监督与纪检监察监督、审计监督、财会监督、统计监督等各类监督的贯通协同，加强信息共享，形成监督合力。 -/
+/- 核对推动监督工作与纪检监察、审计、财会、统计四类监督协同并加强信息共享。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def crossOversight_c1a93b6a9d2c_13 (discipline audit accounting statistics sharing : Bool) : Bool :=
+  discipline && (audit && (accounting && (statistics && sharing)))
+theorem crossOversight_c1a93b6a9d2c_13_iff (discipline audit accounting statistics sharing : Bool) :
+    crossOversight_c1a93b6a9d2c_13 discipline audit accounting statistics sharing = true ↔
+      discipline = true ∧ (audit = true ∧ (accounting = true ∧ (statistics = true ∧ sharing = true))) := by
+  simp [crossOversight_c1a93b6a9d2c_13]
+example : crossOversight_c1a93b6a9d2c_13 true true true true true = true := by decide
+example : crossOversight_c1a93b6a9d2c_13 false true true true true = false := by decide
+example : crossOversight_c1a93b6a9d2c_13 true false true true true = false := by decide
+example : crossOversight_c1a93b6a9d2c_13 true true false true true = false := by decide
+example : crossOversight_c1a93b6a9d2c_13 true true true false true = false := by decide
+example : crossOversight_c1a93b6a9d2c_13 true true true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第三十一条　市人民政府应当在每年七月底前，将计划、预算上半年执行情况提请常务委员会审议。 -/
+/- 仅核对市政府按年度七月底前的时限向常委会提请审议计划和预算两项半年执行情况。时限是否满足由外部按当年日历确认。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def midyearReview_c1a93b6a9d2c_31 (byJulyDeadline planReport budgetReport toStandingCommittee : Bool) : Bool :=
+  byJulyDeadline && (planReport && (budgetReport && toStandingCommittee))
+theorem midyearReview_c1a93b6a9d2c_31_iff (byJulyDeadline planReport budgetReport toStandingCommittee : Bool) :
+    midyearReview_c1a93b6a9d2c_31 byJulyDeadline planReport budgetReport toStandingCommittee = true ↔
+      byJulyDeadline = true ∧ (planReport = true ∧ (budgetReport = true ∧ toStandingCommittee = true)) := by
+  simp [midyearReview_c1a93b6a9d2c_31]
+example : midyearReview_c1a93b6a9d2c_31 true true true true = true := by decide
+example : midyearReview_c1a93b6a9d2c_31 false true true true = false := by decide
+example : midyearReview_c1a93b6a9d2c_31 true false true true = false := by decide
+example : midyearReview_c1a93b6a9d2c_31 true true false true = false := by decide
+example : midyearReview_c1a93b6a9d2c_31 true true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第三十二条　财政经济委员会应当在每年四月、七月和十月召开会议，分别听取市发展改革部门关于计划一季度、上半年和前三季度执行情况的报告，听取市财政部门关于预算一季度、上半年和前三季度执行情况的报告，听取市统计等部门关于季度经济运行情况的报告，听取市税务部门关于季度税收分析的报告。 -/
+/- 按同一年度核对财政经济委员会是否分别于四月、七月、十月召开所列会议，其他月份开会不能替代指定月份。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def quarterlyMeetings_c1a93b6a9d2c_32 (april july october : Bool) : Bool :=
+  april && (july && october)
+theorem quarterlyMeetings_c1a93b6a9d2c_32_iff (april july october : Bool) :
+    quarterlyMeetings_c1a93b6a9d2c_32 april july october = true ↔
+      april = true ∧ (july = true ∧ october = true) := by
+  simp [quarterlyMeetings_c1a93b6a9d2c_32]
+example : quarterlyMeetings_c1a93b6a9d2c_32 true true true = true := by decide
+example : quarterlyMeetings_c1a93b6a9d2c_32 false true true = false := by decide
+example : quarterlyMeetings_c1a93b6a9d2c_32 true false true = false := by decide
+example : quarterlyMeetings_c1a93b6a9d2c_32 true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第四十二条　市人民政府应当在预算调整方案中说明预算调整的理由、项目和数额。 -/
+/- 核对市政府的预算调整方案是否同时说明理由、项目和数额。增加举借债务的附加说明另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def budgetAmendment_c1a93b6a9d2c_42 (reasons projects amounts : Bool) : Bool :=
+  reasons && (projects && amounts)
+theorem budgetAmendment_c1a93b6a9d2c_42_iff (reasons projects amounts : Bool) :
+    budgetAmendment_c1a93b6a9d2c_42 reasons projects amounts = true ↔
+      reasons = true ∧ (projects = true ∧ amounts = true) := by
+  simp [budgetAmendment_c1a93b6a9d2c_42]
+example : budgetAmendment_c1a93b6a9d2c_42 true true true = true := by decide
+example : budgetAmendment_c1a93b6a9d2c_42 false true true = false := by decide
+example : budgetAmendment_c1a93b6a9d2c_42 true false true = false := by decide
+example : budgetAmendment_c1a93b6a9d2c_42 true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第四十九条　市人民政府应当在每年七月底前，将上年度的市级决算草案提请常务委员会审查和批准。市人民政府应当在常务委员会会议举行十日前，向常务委员会提交市级决算草案、决算报告，以及市级预算执行和其他财政收支的审计工作报告。 -/
+/- 只译第二句市政府向常委会提交三份材料的要求。提前日数按最后一份提交之日至会议的统一计日口径给定，十日前按至少提前十日比较。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def annualAccounts_c1a93b6a9d2c_49 (draft report auditReport timely : Bool) : Bool :=
+  draft && (report && (auditReport && timely))
+theorem annualAccounts_c1a93b6a9d2c_49_iff (draft report auditReport timely : Bool) :
+    annualAccounts_c1a93b6a9d2c_49 draft report auditReport timely = true ↔
+      draft = true ∧ (report = true ∧ (auditReport = true ∧ timely = true)) := by
+  simp [annualAccounts_c1a93b6a9d2c_49]
+example : annualAccounts_c1a93b6a9d2c_49 true true true true = true := by decide
+example : annualAccounts_c1a93b6a9d2c_49 false true true true = false := by decide
+example : annualAccounts_c1a93b6a9d2c_49 true false true true = false := by decide
+example : annualAccounts_c1a93b6a9d2c_49 true true false true = false := by decide
+example : annualAccounts_c1a93b6a9d2c_49 true true true false = false := by decide
+
+def annualAccounts_c1a93b6a9d2c_49_measured (draft report auditReport : Bool) (daysBefore : Nat) : Bool :=
+  annualAccounts_c1a93b6a9d2c_49 draft report auditReport (decide (10 ≤ daysBefore))
+theorem annualAccounts_c1a93b6a9d2c_49_measured_iff (draft report auditReport : Bool) (daysBefore : Nat) :
+    annualAccounts_c1a93b6a9d2c_49_measured draft report auditReport daysBefore = true ↔
+      draft = true ∧ (report = true ∧ (auditReport = true ∧ 10 ≤ daysBefore)) := by
+  simp only [annualAccounts_c1a93b6a9d2c_49_measured, annualAccounts_c1a93b6a9d2c_49_iff, decide_eq_true_eq]
+example : annualAccounts_c1a93b6a9d2c_49_measured true true true 9 = false := by decide
+example : annualAccounts_c1a93b6a9d2c_49_measured true true true 10 = true := by decide
+example : annualAccounts_c1a93b6a9d2c_49_measured true true true 11 = true := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第五十一条　市审计部门应当对市级决算草案进行审计。市人民政府应当向常务委员会提出对上年度预算执行和其他财政收支的审计工作报告。 -/
+/- 第一项为市审计部门审计决算草案，后三项核对市政府向常委会提交的报告及其是否涵盖上年度预算执行、其他财政收支。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def accountsAudit_c1a93b6a9d2c_51 (auditOfficeChecked governmentReported budgetExecution otherFinances : Bool) : Bool :=
+  auditOfficeChecked && (governmentReported && (budgetExecution && otherFinances))
+theorem accountsAudit_c1a93b6a9d2c_51_iff (auditOfficeChecked governmentReported budgetExecution otherFinances : Bool) :
+    accountsAudit_c1a93b6a9d2c_51 auditOfficeChecked governmentReported budgetExecution otherFinances = true ↔
+      auditOfficeChecked = true ∧ (governmentReported = true ∧ (budgetExecution = true ∧ otherFinances = true)) := by
+  simp [accountsAudit_c1a93b6a9d2c_51]
+example : accountsAudit_c1a93b6a9d2c_51 true true true true = true := by decide
+example : accountsAudit_c1a93b6a9d2c_51 false true true true = false := by decide
+example : accountsAudit_c1a93b6a9d2c_51 true false true true = false := by decide
+example : accountsAudit_c1a93b6a9d2c_51 true true false true = false := by decide
+example : accountsAudit_c1a93b6a9d2c_51 true true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第五十九条　常务委员会应当制定国有资产监督工作五年规划，对本届常务委员会任期内国有资产监督、听取和审议国有资产管理情况报告工作作出统筹安排。 -/
+/- 核对五年规划及本届任期内对国有资产监督、听取和审议管理情况报告的统筹安排。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def assetPlanning_c1a93b6a9d2c_59 (fiveYearPlan oversight hearing review : Bool) : Bool :=
+  fiveYearPlan && (oversight && (hearing && review))
+theorem assetPlanning_c1a93b6a9d2c_59_iff (fiveYearPlan oversight hearing review : Bool) :
+    assetPlanning_c1a93b6a9d2c_59 fiveYearPlan oversight hearing review = true ↔
+      fiveYearPlan = true ∧ (oversight = true ∧ (hearing = true ∧ review = true)) := by
+  simp [assetPlanning_c1a93b6a9d2c_59]
+example : assetPlanning_c1a93b6a9d2c_59 true true true true = true := by decide
+example : assetPlanning_c1a93b6a9d2c_59 false true true true = false := by decide
+example : assetPlanning_c1a93b6a9d2c_59 true false true true = false := by decide
+example : assetPlanning_c1a93b6a9d2c_59 true true false true = false := by decide
+example : assetPlanning_c1a93b6a9d2c_59 true true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第六十四条　财政经济委员会应当在常务委员会会议举行二十日前，结合专项审计工作报告，对国有资产管理情况报告进行初步审议，提出意见和建议，并向常务委员会报告。 -/
+/- 只核对财政经济委员会结合专项审计报告初审、提出意见建议、向常委会报告及初审时点。提前日数按已核日程给定，二十日前按至少提前二十日比较。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def assetReview_c1a93b6a9d2c_64 (specialAudit preliminaryReview recommendations reported timely : Bool) : Bool :=
+  specialAudit && (preliminaryReview && (recommendations && (reported && timely)))
+theorem assetReview_c1a93b6a9d2c_64_iff (specialAudit preliminaryReview recommendations reported timely : Bool) :
+    assetReview_c1a93b6a9d2c_64 specialAudit preliminaryReview recommendations reported timely = true ↔
+      specialAudit = true ∧ (preliminaryReview = true ∧ (recommendations = true ∧ (reported = true ∧ timely = true))) := by
+  simp [assetReview_c1a93b6a9d2c_64]
+example : assetReview_c1a93b6a9d2c_64 true true true true true = true := by decide
+example : assetReview_c1a93b6a9d2c_64 false true true true true = false := by decide
+example : assetReview_c1a93b6a9d2c_64 true false true true true = false := by decide
+example : assetReview_c1a93b6a9d2c_64 true true false true true = false := by decide
+example : assetReview_c1a93b6a9d2c_64 true true true false true = false := by decide
+example : assetReview_c1a93b6a9d2c_64 true true true true false = false := by decide
+
+def assetReview_c1a93b6a9d2c_64_measured (specialAudit preliminaryReview recommendations reported : Bool) (daysBefore : Nat) : Bool :=
+  assetReview_c1a93b6a9d2c_64 specialAudit preliminaryReview recommendations reported (decide (20 ≤ daysBefore))
+theorem assetReview_c1a93b6a9d2c_64_measured_iff (specialAudit preliminaryReview recommendations reported : Bool) (daysBefore : Nat) :
+    assetReview_c1a93b6a9d2c_64_measured specialAudit preliminaryReview recommendations reported daysBefore = true ↔
+      specialAudit = true ∧ (preliminaryReview = true ∧ (recommendations = true ∧ (reported = true ∧ 20 ≤ daysBefore))) := by
+  simp only [assetReview_c1a93b6a9d2c_64_measured, assetReview_c1a93b6a9d2c_64_iff, decide_eq_true_eq]
+example : assetReview_c1a93b6a9d2c_64_measured true true true true 19 = false := by decide
+example : assetReview_c1a93b6a9d2c_64_measured true true true true 20 = true := by decide
+example : assetReview_c1a93b6a9d2c_64_measured true true true true 21 = true := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第七十条　财政经济委员会应当在常务委员会会议举行三十日前召开会议，对政府债务管理情况报告进行初步审议，提出意见和建议，并向常务委员会报告。 -/
+/- 核对财政经济委员会开会初审政府债务报告、提出意见建议并向常委会报告。提前日数按已核日程给定，三十日前按至少提前三十日比较。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def debtReview_c1a93b6a9d2c_70 (meeting preliminaryReview recommendations reported timely : Bool) : Bool :=
+  meeting && (preliminaryReview && (recommendations && (reported && timely)))
+theorem debtReview_c1a93b6a9d2c_70_iff (meeting preliminaryReview recommendations reported timely : Bool) :
+    debtReview_c1a93b6a9d2c_70 meeting preliminaryReview recommendations reported timely = true ↔
+      meeting = true ∧ (preliminaryReview = true ∧ (recommendations = true ∧ (reported = true ∧ timely = true))) := by
+  simp [debtReview_c1a93b6a9d2c_70]
+example : debtReview_c1a93b6a9d2c_70 true true true true true = true := by decide
+example : debtReview_c1a93b6a9d2c_70 false true true true true = false := by decide
+example : debtReview_c1a93b6a9d2c_70 true false true true true = false := by decide
+example : debtReview_c1a93b6a9d2c_70 true true false true true = false := by decide
+example : debtReview_c1a93b6a9d2c_70 true true true false true = false := by decide
+example : debtReview_c1a93b6a9d2c_70 true true true true false = false := by decide
+
+def debtReview_c1a93b6a9d2c_70_measured (meeting preliminaryReview recommendations reported : Bool) (daysBefore : Nat) : Bool :=
+  debtReview_c1a93b6a9d2c_70 meeting preliminaryReview recommendations reported (decide (30 ≤ daysBefore))
+theorem debtReview_c1a93b6a9d2c_70_measured_iff (meeting preliminaryReview recommendations reported : Bool) (daysBefore : Nat) :
+    debtReview_c1a93b6a9d2c_70_measured meeting preliminaryReview recommendations reported daysBefore = true ↔
+      meeting = true ∧ (preliminaryReview = true ∧ (recommendations = true ∧ (reported = true ∧ 30 ≤ daysBefore))) := by
+  simp only [debtReview_c1a93b6a9d2c_70_measured, debtReview_c1a93b6a9d2c_70_iff, decide_eq_true_eq]
+example : debtReview_c1a93b6a9d2c_70_measured true true true true 29 = false := by decide
+example : debtReview_c1a93b6a9d2c_70_measured true true true true 30 = true := by decide
+example : debtReview_c1a93b6a9d2c_70_measured true true true true 31 = true := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第七十二条　市人民政府及其有关部门应当建立健全报告编报机制，依法依规编制政府债务管理情况报告、相关情况说明、报表等附件或者子报告，定期向财政经济工作机构（预算工作委员会）报送有关数据资料，及时提供有关情况。 -/
+/- 仅核对健全编报机制、依法编制债务管理报告、定期报送数据和及时提供情况。附件及子报告另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def debtReport_c1a93b6a9d2c_72 (mechanism lawfulReport regularData timelyInfo : Bool) : Bool :=
+  mechanism && (lawfulReport && (regularData && timelyInfo))
+theorem debtReport_c1a93b6a9d2c_72_iff (mechanism lawfulReport regularData timelyInfo : Bool) :
+    debtReport_c1a93b6a9d2c_72 mechanism lawfulReport regularData timelyInfo = true ↔
+      mechanism = true ∧ (lawfulReport = true ∧ (regularData = true ∧ timelyInfo = true)) := by
+  simp [debtReport_c1a93b6a9d2c_72]
+example : debtReport_c1a93b6a9d2c_72 true true true true = true := by decide
+example : debtReport_c1a93b6a9d2c_72 false true true true = false := by decide
+example : debtReport_c1a93b6a9d2c_72 true false true true = false := by decide
+example : debtReport_c1a93b6a9d2c_72 true true false true = false := by decide
+example : debtReport_c1a93b6a9d2c_72 true true true false = false := by decide
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+/- 已复核分支 · 原文节选　第七十三条　常务委员会应当加强对市人民政府债务风险管控的监督。市人民政府应当建立健全债务风险评估和预警、应急处置等机制以及责任追究制度。 -/
+/- 只译市政府建立健全债务风险评估、预警、应急处置及责任追究四项机制制度。常委会监督职责另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def debtRisk_c1a93b6a9d2c_73 (assessment warning response accountability : Bool) : Bool :=
+  assessment && (warning && (response && accountability))
+theorem debtRisk_c1a93b6a9d2c_73_iff (assessment warning response accountability : Bool) :
+    debtRisk_c1a93b6a9d2c_73 assessment warning response accountability = true ↔
+      assessment = true ∧ (warning = true ∧ (response = true ∧ accountability = true)) := by
+  simp [debtRisk_c1a93b6a9d2c_73]
+example : debtRisk_c1a93b6a9d2c_73 true true true true = true := by decide
+example : debtRisk_c1a93b6a9d2c_73 false true true true = false := by decide
+example : debtRisk_c1a93b6a9d2c_73 true false true true = false := by decide
+example : debtRisk_c1a93b6a9d2c_73 true true false true = false := by decide
+example : debtRisk_c1a93b6a9d2c_73 true true true false = false := by decide
+
+/- 《北京市人民代表大会议事规则》
+https://flk.npc.gov.cn/detail?id=ff8081817e768578017e7687758400de
+-/
+/- 已复核分支 · 原文节选　第五十八条　调查委员会应当向市人民代表大会提出调查报告。市人民代表大会根据调查委员会的报告，可以作出相应的决议。市人民代表大会可以授权市人民代表大会常务委员会听取调查委员会的调查报告。市人民代表大会常务委员会可以作出相应的决议，报市人民代表大会下次会议备案。 -/
+/- 限市人大常委会已就调查报告作出相应决议后，核对未报市人大下次会议备案的情形。是否作出决议为独立选择。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def investigationFiling_0c0e9e376f6f_58 (resolution nextSessionFiled : Bool) : Bool :=
+  resolution && !nextSessionFiled
+theorem investigationFiling_0c0e9e376f6f_58_iff (resolution nextSessionFiled : Bool) :
+    investigationFiling_0c0e9e376f6f_58 resolution nextSessionFiled = true ↔
+      resolution = true ∧ nextSessionFiled = false := by
+  simp [investigationFiling_0c0e9e376f6f_58]
+example : investigationFiling_0c0e9e376f6f_58 true false = true := by decide
+example : investigationFiling_0c0e9e376f6f_58 false false = false := by decide
+example : investigationFiling_0c0e9e376f6f_58 true true = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第十六条　知识产权等有关政府部门应当健全知识产权保护的举报、投诉、维权和援助平台，完善行政机关之间、行政机关与司法机关之间的案件移送和线索通报制度。 -/
+/- 分别核对行政机关之间、行政与司法机关之间两类关系下的案件移送和线索通报制度。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def rightsReferrals_00d0640f5c72_16 (agencyTransfer agencyNotice courtTransfer courtNotice : Bool) : Bool :=
+  agencyTransfer && (agencyNotice && (courtTransfer && courtNotice))
+theorem rightsReferrals_00d0640f5c72_16_iff (agencyTransfer agencyNotice courtTransfer courtNotice : Bool) :
+    rightsReferrals_00d0640f5c72_16 agencyTransfer agencyNotice courtTransfer courtNotice = true ↔
+      agencyTransfer = true ∧ (agencyNotice = true ∧ (courtTransfer = true ∧ courtNotice = true)) := by
+  simp [rightsReferrals_00d0640f5c72_16]
+example : rightsReferrals_00d0640f5c72_16 true true true true = true := by decide
+example : rightsReferrals_00d0640f5c72_16 false true true true = false := by decide
+example : rightsReferrals_00d0640f5c72_16 true false true true = false := by decide
+example : rightsReferrals_00d0640f5c72_16 true true false true = false := by decide
+example : rightsReferrals_00d0640f5c72_16 true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第二十三条　政府及有关部门应当严格落实国家各项减税降费政策，及时研究解决政策落实中的具体问题，确保减税降费政策全面、及时惠及经营主体。 -/
+/- 限政策落实中确有具体问题时，核对落实减税、降费以及及时研究并解决具体问题。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def taxRelief_00d0640f5c72_23 (taxCuts feeReductions studied promptlyResolved : Bool) : Bool :=
+  taxCuts && (feeReductions && (studied && promptlyResolved))
+theorem taxRelief_00d0640f5c72_23_iff (taxCuts feeReductions studied promptlyResolved : Bool) :
+    taxRelief_00d0640f5c72_23 taxCuts feeReductions studied promptlyResolved = true ↔
+      taxCuts = true ∧ (feeReductions = true ∧ (studied = true ∧ promptlyResolved = true)) := by
+  simp [taxRelief_00d0640f5c72_23]
+example : taxRelief_00d0640f5c72_23 true true true true = true := by decide
+example : taxRelief_00d0640f5c72_23 false true true true = false := by decide
+example : taxRelief_00d0640f5c72_23 true false true true = false := by decide
+example : taxRelief_00d0640f5c72_23 true true false true = false := by decide
+example : taxRelief_00d0640f5c72_23 true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第三十条　政府及有关部门应当统一政务服务标准，创新政务服务方式，推动区块链、人工智能、大数据、物联网等新一代信息技术在政务服务领域的应用，不断提高政务服务质量，为经营主体提供规范、便利、高效的政务服务。 -/
+/- 核对统一服务标准、创新服务方式，以及向经营主体提供规范、便利、高效的服务。技术手段另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def governmentService_00d0640f5c72_30 (standards innovation regulated convenient efficient : Bool) : Bool :=
+  standards && (innovation && (regulated && (convenient && efficient)))
+theorem governmentService_00d0640f5c72_30_iff (standards innovation regulated convenient efficient : Bool) :
+    governmentService_00d0640f5c72_30 standards innovation regulated convenient efficient = true ↔
+      standards = true ∧ (innovation = true ∧ (regulated = true ∧ (convenient = true ∧ efficient = true))) := by
+  simp [governmentService_00d0640f5c72_30]
+example : governmentService_00d0640f5c72_30 true true true true true = true := by decide
+example : governmentService_00d0640f5c72_30 false true true true true = false := by decide
+example : governmentService_00d0640f5c72_30 true false true true true = false := by decide
+example : governmentService_00d0640f5c72_30 true true false true true = false := by decide
+example : governmentService_00d0640f5c72_30 true true true false true = false := by decide
+example : governmentService_00d0640f5c72_30 true true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第三十五条　政务服务部门应当在政务服务大厅或者站点设置综合窗口，集中受理政务服务事项。 -/
+/- 按单个服务大厅或者站点，核对设置综合窗口和集中受理两项要求，委托审批另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def serviceCounter_00d0640f5c72_35 (hall station integratedCounter centralizedIntake : Bool) : Bool :=
+  (hall || station) && (integratedCounter && centralizedIntake)
+theorem serviceCounter_00d0640f5c72_35_iff (hall station integratedCounter centralizedIntake : Bool) :
+    serviceCounter_00d0640f5c72_35 hall station integratedCounter centralizedIntake = true ↔
+      (hall = true ∨ station = true) ∧ (integratedCounter = true ∧ centralizedIntake = true) := by
+  simp [serviceCounter_00d0640f5c72_35]
+example : serviceCounter_00d0640f5c72_35 true false true true = true := by decide
+example : serviceCounter_00d0640f5c72_35 false false true true = false := by decide
+example : serviceCounter_00d0640f5c72_35 false true true true = true := by decide
+example : serviceCounter_00d0640f5c72_35 false true false true = false := by decide
+example : serviceCounter_00d0640f5c72_35 false true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第五十三条　政府及有关部门应当建立常态化的政企沟通机制，听取意见建议，提供政策信息，协调解决经营主体的困难和问题。 -/
+/- 核对建立常态政企沟通机制、听取建议、提供政策信息及协调解决经营主体困难，协调不等于问题必然解决。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def businessCommunication_00d0640f5c72_53 (regularMechanism listens informs helpsResolve : Bool) : Bool :=
+  regularMechanism && (listens && (informs && helpsResolve))
+theorem businessCommunication_00d0640f5c72_53_iff (regularMechanism listens informs helpsResolve : Bool) :
+    businessCommunication_00d0640f5c72_53 regularMechanism listens informs helpsResolve = true ↔
+      regularMechanism = true ∧ (listens = true ∧ (informs = true ∧ helpsResolve = true)) := by
+  simp [businessCommunication_00d0640f5c72_53]
+example : businessCommunication_00d0640f5c72_53 true true true true = true := by decide
+example : businessCommunication_00d0640f5c72_53 false true true true = false := by decide
+example : businessCommunication_00d0640f5c72_53 true false true true = false := by decide
+example : businessCommunication_00d0640f5c72_53 true true false true = false := by decide
+example : businessCommunication_00d0640f5c72_53 true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第五十四条　市政务服务和数据管理部门应当会同有关部门建设全市政策服务平台。有关部门依托平台开展政策归集共享，为经营主体精准匹配相关政策，提供政策发布、政策推送、政策兑现等服务。对需要提出申请的惠企政策，应当合理设置申报期限、公开申请条件和兑现期限，实现一次申报、按期兑现。 -/
+/- 限需要申请的惠企政策，核对申报期限合理性、公开条件与兑现期限、一次申报及按期兑现任一缺项。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def businessApplication_00d0640f5c72_54 (applicationNeeded reasonablePeriod publishedEligibility publishedDeadline singleFiling timelyDelivery : Bool) : Bool :=
+  applicationNeeded && (!reasonablePeriod || (!publishedEligibility || (!publishedDeadline || (!singleFiling || !timelyDelivery))))
+theorem businessApplication_00d0640f5c72_54_iff (applicationNeeded reasonablePeriod publishedEligibility publishedDeadline singleFiling timelyDelivery : Bool) :
+    businessApplication_00d0640f5c72_54 applicationNeeded reasonablePeriod publishedEligibility publishedDeadline singleFiling timelyDelivery = true ↔
+      applicationNeeded = true ∧ (reasonablePeriod = false ∨ (publishedEligibility = false ∨ (publishedDeadline = false ∨ (singleFiling = false ∨ timelyDelivery = false)))) := by
+  simp [businessApplication_00d0640f5c72_54]
+example : businessApplication_00d0640f5c72_54 true false false false false false = true := by decide
+example : businessApplication_00d0640f5c72_54 false false false false false false = false := by decide
+example : businessApplication_00d0640f5c72_54 true false true true true true = true := by decide
+example : businessApplication_00d0640f5c72_54 true true true true true true = false := by decide
+example : businessApplication_00d0640f5c72_54 true true false true true true = true := by decide
+example : businessApplication_00d0640f5c72_54 true true true false true true = true := by decide
+example : businessApplication_00d0640f5c72_54 true true true true false true = true := by decide
+example : businessApplication_00d0640f5c72_54 true true true true true false = true := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第五十九条　政府及有关部门应当依法履行监管职责，创新监管方式，坚持公平公正监管、信用监管、综合监管，做到严格规范、公正文明执法。 -/
+/- 核对依法履职、公平公正监管、信用监管和综合监管四项要求，执法行为细节另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def regulatoryPrinciples_00d0640f5c72_59 (lawful fair creditBased integrated : Bool) : Bool :=
+  lawful && (fair && (creditBased && integrated))
+theorem regulatoryPrinciples_00d0640f5c72_59_iff (lawful fair creditBased integrated : Bool) :
+    regulatoryPrinciples_00d0640f5c72_59 lawful fair creditBased integrated = true ↔
+      lawful = true ∧ (fair = true ∧ (creditBased = true ∧ integrated = true)) := by
+  simp [regulatoryPrinciples_00d0640f5c72_59]
+example : regulatoryPrinciples_00d0640f5c72_59 true true true true = true := by decide
+example : regulatoryPrinciples_00d0640f5c72_59 false true true true = false := by decide
+example : regulatoryPrinciples_00d0640f5c72_59 true false true true = false := by decide
+example : regulatoryPrinciples_00d0640f5c72_59 true true false true = false := by decide
+example : regulatoryPrinciples_00d0640f5c72_59 true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第六十四条　有关政府部门应当按照鼓励创新和发展、确保质量和安全的原则，针对新技术、新产业、新业态、新模式的性质和特点，制定临时性、过渡性监管规则和措施，实行包容审慎监管，引导其健康规范发展。 -/
+/- 按四类新事物任一适用情形，核对是否结合性质特点制定阶段性规则措施并实行包容审慎监管。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def emergingIndustries_00d0640f5c72_64 (newTech newSector newBusiness newModel tailored prudent : Bool) : Bool :=
+  (newTech || (newSector || (newBusiness || newModel))) && (tailored && prudent)
+theorem emergingIndustries_00d0640f5c72_64_iff (newTech newSector newBusiness newModel tailored prudent : Bool) :
+    emergingIndustries_00d0640f5c72_64 newTech newSector newBusiness newModel tailored prudent = true ↔
+      (newTech = true ∨ (newSector = true ∨ (newBusiness = true ∨ newModel = true))) ∧ (tailored = true ∧ prudent = true) := by
+  simp [emergingIndustries_00d0640f5c72_64]
+example : emergingIndustries_00d0640f5c72_64 true false false false true true = true := by decide
+example : emergingIndustries_00d0640f5c72_64 false false false false true true = false := by decide
+example : emergingIndustries_00d0640f5c72_64 false true false false true true = true := by decide
+example : emergingIndustries_00d0640f5c72_64 false false true false true true = true := by decide
+example : emergingIndustries_00d0640f5c72_64 false false false true true true = true := by decide
+example : emergingIndustries_00d0640f5c72_64 false false false true false true = false := by decide
+example : emergingIndustries_00d0640f5c72_64 false false false true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第六十七条　有关政府部门应当制定本部门年度执法检查计划，并于每年三月底前向社会公布。年度执法检查计划应当包括检查主体、检查对象范围、检查方式、检查项目和检查比例等内容。 -/
+/- 核对部门制定年度计划、向社会公布并符合当年三月底前的期限，以及计划中五项明列内容。期限由外部按日历确认。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def inspectionPlan_00d0640f5c72_67 (prepared published byMarchDeadline actor objects methods projects ratio : Bool) : Bool :=
+  prepared && (published && (byMarchDeadline && (actor && (objects && (methods && (projects && ratio))))))
+theorem inspectionPlan_00d0640f5c72_67_iff (prepared published byMarchDeadline actor objects methods projects ratio : Bool) :
+    inspectionPlan_00d0640f5c72_67 prepared published byMarchDeadline actor objects methods projects ratio = true ↔
+      prepared = true ∧ (published = true ∧ (byMarchDeadline = true ∧ (actor = true ∧ (objects = true ∧ (methods = true ∧ (projects = true ∧ ratio = true)))))) := by
+  simp [inspectionPlan_00d0640f5c72_67]
+example : inspectionPlan_00d0640f5c72_67 true true true true true true true true = true := by decide
+example : inspectionPlan_00d0640f5c72_67 false true true true true true true true = false := by decide
+example : inspectionPlan_00d0640f5c72_67 true false true true true true true true = false := by decide
+example : inspectionPlan_00d0640f5c72_67 true true false true true true true true = false := by decide
+example : inspectionPlan_00d0640f5c72_67 true true true false true true true true = false := by decide
+example : inspectionPlan_00d0640f5c72_67 true true true true false true true true = false := by decide
+example : inspectionPlan_00d0640f5c72_67 true true true true true false true true = false := by decide
+example : inspectionPlan_00d0640f5c72_67 true true true true true true false true = false := by decide
+example : inspectionPlan_00d0640f5c72_67 true true true true true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第六十八条　有关政府部门应当提高监管效能，优化监管方式，坚持无事不扰原则，注重运用技术手段及时发现问题，逐步降低现场检查频次。 -/
+/- 分别核对优化监管方式、坚持无事不扰、逐步降低现场检查频次，趋势由外部给定。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def regulatoryEfficiency_00d0640f5c72_68 (optimized nonDisruption gradualReduction : Bool) : Bool :=
+  optimized && (nonDisruption && gradualReduction)
+theorem regulatoryEfficiency_00d0640f5c72_68_iff (optimized nonDisruption gradualReduction : Bool) :
+    regulatoryEfficiency_00d0640f5c72_68 optimized nonDisruption gradualReduction = true ↔
+      optimized = true ∧ (nonDisruption = true ∧ gradualReduction = true) := by
+  simp [regulatoryEfficiency_00d0640f5c72_68]
+example : regulatoryEfficiency_00d0640f5c72_68 true true true = true := by decide
+example : regulatoryEfficiency_00d0640f5c72_68 false true true = false := by decide
+example : regulatoryEfficiency_00d0640f5c72_68 true false true = false := by decide
+example : regulatoryEfficiency_00d0640f5c72_68 true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第七十二条　市有关政府部门应当根据违法行为的事实、性质、情节以及社会危害程度、危害后果消除情况、违法行为人的主观过错，建立健全本行业、本领域行政处罚裁量基准制度，依法明确从轻、减轻或者不予行政处罚的具体情形。 -/
+/- 只核对建立裁量基准制度，依法分别明确从轻、减轻和不予处罚的情形。三类情形的个案适用另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def penaltyCriteria_00d0640f5c72_72 (criteria lighter mitigated exempted : Bool) : Bool :=
+  criteria && (lighter && (mitigated && exempted))
+theorem penaltyCriteria_00d0640f5c72_72_iff (criteria lighter mitigated exempted : Bool) :
+    penaltyCriteria_00d0640f5c72_72 criteria lighter mitigated exempted = true ↔
+      criteria = true ∧ (lighter = true ∧ (mitigated = true ∧ exempted = true)) := by
+  simp [penaltyCriteria_00d0640f5c72_72]
+example : penaltyCriteria_00d0640f5c72_72 true true true true = true := by decide
+example : penaltyCriteria_00d0640f5c72_72 false true true true = false := by decide
+example : penaltyCriteria_00d0640f5c72_72 true false true true = false := by decide
+example : penaltyCriteria_00d0640f5c72_72 true true false true = false := by decide
+example : penaltyCriteria_00d0640f5c72_72 true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第八十条　相关部门应当健全司法鉴定、资产评估、审计审价等行业管理制度，督促相关机构优化工作流程、压缩工作时限、提高工作质量，配合有关方面查明事实。 -/
+/- 核对相关部门是否督促机构优化流程、压缩时限、提高质量，并配合查明事实。前三项指督促行为。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def professionalServices_00d0640f5c72_80 (process timing quality cooperation : Bool) : Bool :=
+  process && (timing && (quality && cooperation))
+theorem professionalServices_00d0640f5c72_80_iff (process timing quality cooperation : Bool) :
+    professionalServices_00d0640f5c72_80 process timing quality cooperation = true ↔
+      process = true ∧ (timing = true ∧ (quality = true ∧ cooperation = true)) := by
+  simp [professionalServices_00d0640f5c72_80]
+example : professionalServices_00d0640f5c72_80 true true true true = true := by decide
+example : professionalServices_00d0640f5c72_80 false true true true = false := by decide
+example : professionalServices_00d0640f5c72_80 true false true true = false := by decide
+example : professionalServices_00d0640f5c72_80 true true false true = false := by decide
+example : professionalServices_00d0640f5c72_80 true true true false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第八十二条　有关政府部门应当与人民法院建立企业破产工作协调机制，支持符合破产条件的企业进行破产清算或者重整，协调解决破产企业信用修复、企业注销、社会稳定等问题。 -/
+/- 对符合破产条件的企业，核对部门与法院建立协调机制并支持清算或重整中的适用路径，不要求两种程序同时进行。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def insolvencySupport_00d0640f5c72_82 (eligible coordination liquidationSupport restructuringSupport : Bool) : Bool :=
+  eligible && (coordination && (liquidationSupport || restructuringSupport))
+theorem insolvencySupport_00d0640f5c72_82_iff (eligible coordination liquidationSupport restructuringSupport : Bool) :
+    insolvencySupport_00d0640f5c72_82 eligible coordination liquidationSupport restructuringSupport = true ↔
+      eligible = true ∧ (coordination = true ∧ (liquidationSupport = true ∨ restructuringSupport = true)) := by
+  simp [insolvencySupport_00d0640f5c72_82]
+example : insolvencySupport_00d0640f5c72_82 true true false true = true := by decide
+example : insolvencySupport_00d0640f5c72_82 false true false true = false := by decide
+example : insolvencySupport_00d0640f5c72_82 true false false true = false := by decide
+example : insolvencySupport_00d0640f5c72_82 true true true false = true := by decide
+example : insolvencySupport_00d0640f5c72_82 true true false false = false := by decide
+
+/- 《北京市优化营商环境条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193b49e40ac64ed
+-/
+/- 已复核分支 · 原文节选　第八十六条　人力资源和社会保障部门应当加大对破产企业职工权益的保障力度，协调解决职工社会保险关系转移、退休人员社会化管理、档案接转等事项，保障职工合法权益。 -/
+/- 限破产企业职工权益保障工作，核对人力资源社会保障部门是否协调解决社保关系转移、退休人员社会化管理和档案接转三类事项。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def workerProtection_00d0640f5c72_86 (socialInsurance retireeManagement records : Bool) : Bool :=
+  socialInsurance && (retireeManagement && records)
+theorem workerProtection_00d0640f5c72_86_iff (socialInsurance retireeManagement records : Bool) :
+    workerProtection_00d0640f5c72_86 socialInsurance retireeManagement records = true ↔
+      socialInsurance = true ∧ (retireeManagement = true ∧ records = true) := by
+  simp [workerProtection_00d0640f5c72_86]
+example : workerProtection_00d0640f5c72_86 true true true = true := by decide
+example : workerProtection_00d0640f5c72_86 false true true = false := by decide
+example : workerProtection_00d0640f5c72_86 true false true = false := by decide
+example : workerProtection_00d0640f5c72_86 true true false = false := by decide
+
+/- 《北京市农业机械化促进条例》
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab01978c3c8653433b
+-/
+/- 已复核分支 · 原文节选　第三十四条　农业机械存放场库、维修保养车间等农业机械化基础设施用地，应当符合土地利用总体规划和城乡规划；未使用建筑材料硬化地面或者虽使用建筑材料但未破坏土地并易于复垦的，按照设施农业用地进行管理。 -/
+/- 仅判断相应用地是否符合按设施农业用地管理的本款条件。硬化指用建筑材料硬化地面。未硬化直接落入该分支，已硬化还须未破坏土地且易于复垦。两项规划合规性另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def farmLand_7a1870422274_34 (inScope hardened landDamaged easyReclamation : Bool) : Bool :=
+  inScope && (!hardened || (!landDamaged && easyReclamation))
+theorem farmLand_7a1870422274_34_iff (inScope hardened landDamaged easyReclamation : Bool) :
+    farmLand_7a1870422274_34 inScope hardened landDamaged easyReclamation = true ↔
+      inScope = true ∧ (hardened = false ∨ (landDamaged = false ∧ easyReclamation = true)) := by
+  simp [farmLand_7a1870422274_34]
+example : farmLand_7a1870422274_34 true false false false = true := by decide
+example : farmLand_7a1870422274_34 false false false false = false := by decide
+example : farmLand_7a1870422274_34 true true false false = false := by decide
+example : farmLand_7a1870422274_34 true true false true = true := by decide
+example : farmLand_7a1870422274_34 true true true true = false := by decide
+
+/- 《北京市农村股份合作企业暂行条例》
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7fe3416f7
+-/
+/- 已复核分支 · 原文节选　第二十条　企业应当设置集体股、职工个人股。社员个人股、社会法人股和其他种类股份的设置由企业章程规定，但不得违反国家法律、法规的有关规定。 -/
+/- 在本条例所指企业范围内，集体股和职工个人股须同时设置。其他种类股份不能替代这两类，章程与法律的关系另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def requiredShares_60370634f57d_20 (enterprise collective employeeShares : Bool) : Bool :=
+  enterprise && (collective && employeeShares)
+theorem requiredShares_60370634f57d_20_iff (enterprise collective employeeShares : Bool) :
+    requiredShares_60370634f57d_20 enterprise collective employeeShares = true ↔
+      enterprise = true ∧ (collective = true ∧ employeeShares = true) := by
+  simp [requiredShares_60370634f57d_20]
+example : requiredShares_60370634f57d_20 true true true = true := by decide
+example : requiredShares_60370634f57d_20 false true true = false := by decide
+example : requiredShares_60370634f57d_20 true false true = false := by decide
+example : requiredShares_60370634f57d_20 true true false = false := by decide
 
 end LocalLaw.Duty

@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1198,5 +1198,23 @@ theorem cases_fb96d22bf72a_26 : Cases norm_fb96d22bf72a_26 .aligned .opposed := 
 /- 原文节选　第三十二条　市卫生计生行政部门应当建立血液工作信息化系统，实现卫生计生行政部门、血站、医疗机构、医保中心之间献血、采血、供血、用血信息的互联互通。 -/
 def norm_fb96d22bf72a_32 : Norm := ⟨"市卫生计生行政部门", "建立血液工作信息化系统，实现卫生计生行政部门、血站、医疗机构、医保中心之间献血、采血、供血、用血信息的互联互通", .require⟩
 theorem cases_fb96d22bf72a_32 : Cases norm_fb96d22bf72a_32 .aligned .opposed := obligation _ _
+
+/- 《重庆市特种设备安全条例》
+https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a235994f76b52
+-/
+/- 已复核分支 · 原文节选　第二十条　异地使用流动作业的特种设备的，使用单位可以向作业地特种设备检验机构申请定期检验，但应当将检验结果报该特种设备的使用登记机关。 -/
+/- 限异地使用流动作业特种设备、已在作业地接受定期检验且已有结果的情形。核对使用单位未将结果报使用登记机关的缺项，不把向作业地申请检验当作强制要求。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def inspectionReportGap_27101f8a98b3_20 (mobile offSite locallyInspected resultAvailable reported : Bool) : Bool :=
+  mobile && (offSite && (locallyInspected && (resultAvailable && !reported)))
+theorem inspectionReportGap_27101f8a98b3_20_iff (mobile offSite locallyInspected resultAvailable reported : Bool) :
+    inspectionReportGap_27101f8a98b3_20 mobile offSite locallyInspected resultAvailable reported = true ↔
+      mobile = true ∧ (offSite = true ∧ (locallyInspected = true ∧ (resultAvailable = true ∧ reported = false))) := by
+  simp [inspectionReportGap_27101f8a98b3_20]
+example : inspectionReportGap_27101f8a98b3_20 true true true true false = true := by decide
+example : inspectionReportGap_27101f8a98b3_20 false true true true false = false := by decide
+example : inspectionReportGap_27101f8a98b3_20 true false true true false = false := by decide
+example : inspectionReportGap_27101f8a98b3_20 true true false true false = false := by decide
+example : inspectionReportGap_27101f8a98b3_20 true true true false false = false := by decide
+example : inspectionReportGap_27101f8a98b3_20 true true true true true = false := by decide
 
 end LocalLaw.Duty

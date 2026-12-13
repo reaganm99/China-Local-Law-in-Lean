@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1064,5 +1064,23 @@ theorem cases_5503d16dbad6_25 : Cases norm_5503d16dbad6_25 .aligned .opposed := 
 /- 原文节选　第二十六条　财政部门应当加强社会保险基金管理，对各项社会保险基金收支情况以及财政专户基金管理情况进行监督检查。 -/
 def norm_5503d16dbad6_26 : Norm := ⟨"财政部门", "加强社会保险基金管理，对各项社会保险基金收支情况以及财政专户基金管理情况进行监督检查", .require⟩
 theorem cases_5503d16dbad6_26 : Cases norm_5503d16dbad6_26 .aligned .opposed := obligation _ _
+
+/- 《江苏省特种设备安全条例》
+https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a36c0026c0348
+-/
+/- 已复核分支 · 原文节选　第三十四条　异地使用流动作业的特种设备的，使用单位可以向作业地检验机构申请定期检验，但应当将检验结果报该特种设备的使用登记部门。 -/
+/- 限使用单位异地使用流动作业特种设备、已在作业地接受定期检验且已有结果的情形。核对未向使用登记部门报送检验结果，异地重新安装另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def mobileInspectionGap_0f7841316b79_34 (mobile offSite locallyInspected resultAvailable reported : Bool) : Bool :=
+  mobile && (offSite && (locallyInspected && (resultAvailable && !reported)))
+theorem mobileInspectionGap_0f7841316b79_34_iff (mobile offSite locallyInspected resultAvailable reported : Bool) :
+    mobileInspectionGap_0f7841316b79_34 mobile offSite locallyInspected resultAvailable reported = true ↔
+      mobile = true ∧ (offSite = true ∧ (locallyInspected = true ∧ (resultAvailable = true ∧ reported = false))) := by
+  simp [mobileInspectionGap_0f7841316b79_34]
+example : mobileInspectionGap_0f7841316b79_34 true true true true false = true := by decide
+example : mobileInspectionGap_0f7841316b79_34 false true true true false = false := by decide
+example : mobileInspectionGap_0f7841316b79_34 true false true true false = false := by decide
+example : mobileInspectionGap_0f7841316b79_34 true true false true false = false := by decide
+example : mobileInspectionGap_0f7841316b79_34 true true true false false = false := by decide
+example : mobileInspectionGap_0f7841316b79_34 true true true true true = false := by decide
 
 end LocalLaw.Duty

@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1106,5 +1106,21 @@ theorem cases_a0f37e75dc86_8 : Cases norm_a0f37e75dc86_8 .aligned .opposed := ob
 /- 原文节选　第二十二条　相关部门应当通过社会保障卡居民服务一卡通线下应用场所、线上服务平台和12345、12333等电话热线，为持卡人提供用卡咨询、服务引导和投诉受理等服务。 -/
 def norm_a0f37e75dc86_22 : Norm := ⟨"相关部门", "通过社会保障卡居民服务一卡通线下应用场所、线上服务平台和12345、12333等电话热线，为持卡人提供用卡咨询、服务引导和投诉受理等服务", .require⟩
 theorem cases_a0f37e75dc86_22 : Cases norm_a0f37e75dc86_22 .aligned .opposed := obligation _ _
+
+/- 《江苏省公共文化服务促进条例》
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c99cb30a7a
+-/
+/- 已复核分支 · 原文节选　第十一条　非基本公共文化服务项目可以按照价格管理相关规定，适当收取费用，但不得以营利为目的。 -/
+/- 仅核对非基本公共文化服务项目的营利目的禁令。收费事实本身不作为营利目的的认定依据。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def profitPurpose_17f09cc88a5e_11 (publicCulture basic forProfit : Bool) : Bool :=
+  publicCulture && (!basic && forProfit)
+theorem profitPurpose_17f09cc88a5e_11_iff (publicCulture basic forProfit : Bool) :
+    profitPurpose_17f09cc88a5e_11 publicCulture basic forProfit = true ↔
+      publicCulture = true ∧ (basic = false ∧ forProfit = true) := by
+  simp [profitPurpose_17f09cc88a5e_11]
+example : profitPurpose_17f09cc88a5e_11 true false true = true := by decide
+example : profitPurpose_17f09cc88a5e_11 false false true = false := by decide
+example : profitPurpose_17f09cc88a5e_11 true true true = false := by decide
+example : profitPurpose_17f09cc88a5e_11 true false false = false := by decide
 
 end LocalLaw.Duty

@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from index import ROOT, ORDER, cn
 from numeric import BUNDLE, generate as generate_numeric
-from articles import PREFIX, generate as generate_articles
+from articles import PREFIX, generate as generate_articles, registry_city
 from article_index import INDEX, build as build_index
 from duties import PREFIX as DUTY, generate as generate_duties
 from concurrent.futures import ThreadPoolExecutor
@@ -57,11 +57,13 @@ end LocalLaw.«{city}».Commencement
 def load():
     ids,regions,inventory={},{},{}
     for prov,city,title,pub,eff,n,uid in readcsv('inventory'):
+        archive_city=city
+        city=registry_city(prov,archive_city,title,uid)
         key=city,title
         require(prov in ORDER and city and regions.setdefault(city,prov)==prov,city)
         require(key not in inventory and uid not in ids and re.fullmatch('[a-f0-9]{32}',uid),key)
         ids[uid]=key
-        inventory[key]=dict(id=uid,n=int(n or 0),pub=pub,eff=eff,source=official(uid),model={})
+        inventory[key]=dict(id=uid,archive_city=archive_city,n=int(n or 0),pub=pub,eff=eff,source=official(uid),model={})
     require(set(ORDER)<=set(regions) and len(regions)==354,'地区表不完整')
     return regions,inventory,ids
 def process():
@@ -190,6 +192,9 @@ def process():
                     links.append(f'[{k}]({link})')
                 count=law['n'] or '待核'
                 local_link='原文/'+filename(title).replace(' ', '%20').replace('(', '%28').replace(')', '%29')
+                if law['archive_city']!=city:
+                    original='本级' if law['archive_city']==prov else law['archive_city']
+                    local_link='../'+original+'/'+local_link
                 listing.append(f'| [{title}]({local_link}) | [法源]({src}) | {count} | {" · ".join(links) or "—"} |')
             body.extend(['## 法规目录','点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。','\n'.join(listing)])
             out[Path('LocalLaw',prov,folder,'README.md')]='\n\n'.join(body)+'\n'

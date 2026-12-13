@@ -823,6 +823,7 @@ import LocalLaw.«福建省».«本级».«条文补录46402»
 import LocalLaw.«福建省».«本级».«条文补录4701»
 import LocalLaw.«福建省».«本级».«条文补录47101»
 import LocalLaw.«福建省».«本级».«条文补录4801»
+import LocalLaw.«福建省».«本级».«条文补录48101»
 import LocalLaw.«福建省».«本级».«条文补录4901»
 import LocalLaw.«福建省».«本级».«条文补录5001»
 import LocalLaw.«福建省».«本级».«条文补录501»

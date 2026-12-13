@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1136,5 +1136,25 @@ theorem cases_247de5fb2342_35 : Cases norm_247de5fb2342_35 .aligned .opposed := 
 /- 原文节选　第三十六条　可回收物回收经营者应当按照国家和本市有关要求，将可回收物交由可回收物利用企业进行资源化利用。 -/
 def norm_247de5fb2342_36 : Norm := ⟨"可回收物回收经营者", "按照国家和本市有关要求，将可回收物交由可回收物利用企业进行资源化利用", .require⟩
 theorem cases_247de5fb2342_36 : Cases norm_247de5fb2342_36 .aligned .opposed := obligation _ _
+
+/- 《上海市未成年人保护条例》
+https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c518eb28e4d7d
+-/
+/- 已复核分支 · 原文节选　第六十条　人力资源社会保障、教育部门以及乡镇人民政府、街道办事处公共就业服务机构应当为已经完成义务教育、但未能继续就学的未成年人，提供职业培训的信息，并为其参加培训提供帮助。 -/
+/- 主体限本句列举的部门或机构。未成年人完成义务教育但未能继续就学时，未提供培训信息或未提供参训帮助，均属于此处核对的缺项。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def trainingSupportGap_c997d5bb5253_60 (coveredBody minor compulsoryComplete continuedStudy info help : Bool) : Bool :=
+  coveredBody && (minor && (compulsoryComplete && (!continuedStudy && (!info || !help))))
+theorem trainingSupportGap_c997d5bb5253_60_iff (coveredBody minor compulsoryComplete continuedStudy info help : Bool) :
+    trainingSupportGap_c997d5bb5253_60 coveredBody minor compulsoryComplete continuedStudy info help = true ↔
+      coveredBody = true ∧ (minor = true ∧ (compulsoryComplete = true ∧ (continuedStudy = false ∧ (info = false ∨ help = false)))) := by
+  simp [trainingSupportGap_c997d5bb5253_60]
+example : trainingSupportGap_c997d5bb5253_60 true true true false false false = true := by decide
+example : trainingSupportGap_c997d5bb5253_60 false true true false false false = false := by decide
+example : trainingSupportGap_c997d5bb5253_60 true false true false false false = false := by decide
+example : trainingSupportGap_c997d5bb5253_60 true true false false false false = false := by decide
+example : trainingSupportGap_c997d5bb5253_60 true true true true false false = false := by decide
+example : trainingSupportGap_c997d5bb5253_60 true true true false false true = true := by decide
+example : trainingSupportGap_c997d5bb5253_60 true true true false true true = false := by decide
+example : trainingSupportGap_c997d5bb5253_60 true true true false true false = true := by decide
 
 end LocalLaw.Duty

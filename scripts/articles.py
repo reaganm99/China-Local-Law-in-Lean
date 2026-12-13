@@ -172,9 +172,25 @@ CHECKED_OFFICE_ABBREVIATIONS = {
 }
 
 
+# 题录中的批准机关与正文通过机关不一致。保留原档路径和 ID，按正文把条号列入自治州。
+PARKING_ID = 'ff8081818c0fb653018c13e9f7b70da7'
+PARKING_CITY = '博尔塔拉蒙古自治州'
+
+
+def registry_city(province, city, title, uid):
+    if uid != PARKING_ID:
+        return city
+    if (province != '新疆维吾尔自治区' or city != province or
+            title != '博尔塔拉蒙古自治州城市机动车停车场管理条例'):
+        raise ValueError((uid, '停车场条例题录变化，请重新核对制定地区'))
+    return PARKING_CITY
+
+
+
 @lru_cache(maxsize=64)
 def read_law(p, c, title, uid, total):
-    data = dest(p,c,title).read_bytes()
+    location = p if uid == PARKING_ID and c == PARKING_CITY else c
+    data = dest(p, location, title).read_bytes()
     if id_of(data) != uid:
         raise ValueError((title, '国家库版本不一致'))
     raw = data.decode()
@@ -200,6 +216,17 @@ def read_law(p, c, title, uid, total):
               and uid == '4028abcc61277793016127f233853202'
               and hashlib.sha256(data).hexdigest() == '9e0ee27359102a4cd1d55a105d6e95e34fcf8dc35fa4f180dd878004b2e86dcc'):
             office = c+'人民代表大会常务委员会'
+    if uid == PARKING_ID and c == PARKING_CITY:
+        heading = re.sub(r'[\s#>*]', '', raw.split('---', 2)[-1].split('第一条')[0])
+        adopted = '2023年8月31日博尔塔拉蒙古自治州第十五届人民代表大会常务委员会第十一次会议通过'
+        approved = '2023年9月28日新疆维吾尔自治区第十四届人民代表大会常务委员会第五次会议批准'
+        if (registry_city(p, p, title, uid) != c or total != 29 or
+                office != p + '人大常务委员会' or not heading.startswith(title) or
+                adopted + approved not in heading or
+                hashlib.sha256(data).hexdigest() != '1b0a03514652a445abde152051f558e30289f39dd845e791656b65042c550535'):
+            raise ValueError((uid, '通过、批准或存档内容有变'))
+        office = c + '人民代表大会常务委员会'
+
     marks = list(LABEL.finditer(raw))
     if not total or [ORDERED.get(''.join(x[1].split())) for x in marks] != list(range(1,total+1)):
         raise ValueError((title, '条号不连续'))
@@ -718,8 +745,41 @@ def match_sentence(model, text, record):
 
 
 def generate(file, city, inv, ids, names, out, imports, module):
-    prov = file.parts[1]
     records = json.loads(file.read_text())
+    # 单一规则族保留原来的文件和行号。多种规则族并存时，各类仍各自校对原文和生成定理。
+    if len({family(row[2]) for row in records}) <= 1:
+        return _generate_group(file, records, city, inv, ids, names, out, imports, module)
+    groups = {}
+    for row in records:
+        groups.setdefault(row[2], []).append(row)
+    path = file.with_suffix('.lean')
+    dependencies, parts = set(), []
+    for rows in groups.values():
+        piece = {}
+        _generate_group(file, rows, city, inv, ids, names, piece, imports, module)
+        lines = piece[path].splitlines(keepends=True)
+        start = 0
+        while start < len(lines) and lines[start].startswith('import '):
+            dependencies.add(lines[start])
+            start += 1
+        parts.append((rows, ''.join(lines[start:]), start))
+
+    # 每组在独立的 namespace 块内，open 声明不跨组。合并 import 后修正目录定位。
+    code = [''.join(sorted(dependencies))]
+    offset = code[0].count('\n')
+    for rows, part, removed in parts:
+        for uid, k, *_ in rows:
+            registry = inv[ids[uid]]['model']
+            src, text, label, line = registry[k]
+            registry[k] = (src, text, label, line + offset - removed)
+        code.append(part)
+        offset += part.count('\n')
+    out[path] = ''.join(code)
+
+
+def _generate_group(file, records, city, inv, ids, names, out, imports, module):
+    prov = file.parts[1]
+
     path = file.with_suffix('.lean')
     model = family(records[0][2]) if records else None
     intro = model.INTRO if model else INTRO

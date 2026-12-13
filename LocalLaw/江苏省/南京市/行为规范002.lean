@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1158,5 +1158,39 @@ theorem cases_d17ffa001aa2_24 : Cases norm_d17ffa001aa2_24 .aligned .opposed := 
 /- 原文节选　第二十六条　教育行政主管部门应当会同有关部门将代表性项目纳入中小学校本课程，作为特色教育的重要内容。 -/
 def norm_d17ffa001aa2_26 : Norm := ⟨"教育行政主管部门", "会同有关部门将代表性项目纳入中小学校本课程，作为特色教育的重要内容", .require⟩
 theorem cases_d17ffa001aa2_26 : Cases norm_d17ffa001aa2_26 .aligned .opposed := obligation _ _
+
+/- 《南京市排水条例》
+https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f01618cc9bd0a029e
+-/
+/- 已复核分支 · 原文节选　第十六条　新开发建设的区域，应当按照排水专项规划确定的建设时序，统筹安排排水设施与污水处理设施建设；未建或者已建但未达到有关标准的，应当按照年度改造计划进行改造，提高排水与污水处理能力。 -/
+/- 只取新开发建设区域内未建或者已建未达标的分支，判断是否触发按年度改造计划改造的义务。没有建成时不依赖达标输入。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def drainageUpgrade_6c0d80ebec7c_16 (newArea built meetsStandards : Bool) : Bool :=
+  newArea && (!built || !meetsStandards)
+theorem drainageUpgrade_6c0d80ebec7c_16_iff (newArea built meetsStandards : Bool) :
+    drainageUpgrade_6c0d80ebec7c_16 newArea built meetsStandards = true ↔
+      newArea = true ∧ (built = false ∨ meetsStandards = false) := by
+  simp [drainageUpgrade_6c0d80ebec7c_16]
+example : drainageUpgrade_6c0d80ebec7c_16 true false false = true := by decide
+example : drainageUpgrade_6c0d80ebec7c_16 false false false = false := by decide
+example : drainageUpgrade_6c0d80ebec7c_16 true false true = true := by decide
+example : drainageUpgrade_6c0d80ebec7c_16 true true true = false := by decide
+example : drainageUpgrade_6c0d80ebec7c_16 true true false = true := by decide
+
+/- 《南京市玄武湖景区保护条例》
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d1013e10ac
+-/
+/- 已复核分支 · 原文节选　第二十一条　玄武湖管理机构发现玄武湖水质异常的，应当及时告知有关行政主管部门，并配合治理。 -/
+/- 限玄武湖管理机构发现水质异常后的两项义务。及时告知有关行政主管部门与配合治理缺一即命中，定期监测职责另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def lakeWaterResponse_9cf3b30dee67_21 (discoveredAbnormality notifiedPromptly helpedRemediation : Bool) : Bool :=
+  discoveredAbnormality && (!notifiedPromptly || !helpedRemediation)
+theorem lakeWaterResponse_9cf3b30dee67_21_iff (discoveredAbnormality notifiedPromptly helpedRemediation : Bool) :
+    lakeWaterResponse_9cf3b30dee67_21 discoveredAbnormality notifiedPromptly helpedRemediation = true ↔
+      discoveredAbnormality = true ∧ (notifiedPromptly = false ∨ helpedRemediation = false) := by
+  simp [lakeWaterResponse_9cf3b30dee67_21]
+example : lakeWaterResponse_9cf3b30dee67_21 true false false = true := by decide
+example : lakeWaterResponse_9cf3b30dee67_21 false false false = false := by decide
+example : lakeWaterResponse_9cf3b30dee67_21 true false true = true := by decide
+example : lakeWaterResponse_9cf3b30dee67_21 true true true = false := by decide
+example : lakeWaterResponse_9cf3b30dee67_21 true true false = true := by decide
 
 end LocalLaw.Duty

@@ -687,6 +687,7 @@ import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«�
 import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«条文补录3701»
 import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«条文补录3901»
 import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«条文补录401»
+import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«条文补录48101»
 import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«条文补录4901»
 import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«条文补录5001»
 import LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«条文补录501»
@@ -1894,6 +1895,7 @@ import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4701»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录47101»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录47102»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4801»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录48101»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4901»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录5001»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录501»

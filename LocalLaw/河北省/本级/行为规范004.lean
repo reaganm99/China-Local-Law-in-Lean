@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1089,5 +1089,23 @@ theorem cases_81c1a6dd6b79_70 : Cases norm_81c1a6dd6b79_70 .aligned .opposed := 
 /- 原文节选　第七十二条　省人民政府生态环境主管部门应当会同有关部门按照规定约谈土壤污染问题突出、防治工作不力、公众反映强烈的地区人民政府及其有关部门主要负责人，要求其采取措施及时整改，并向社会公开约谈整改情况。 -/
 def norm_81c1a6dd6b79_72 : Norm := ⟨"省人民政府生态环境主管部门", "会同有关部门按照规定约谈土壤污染问题突出、防治工作不力、公众反映强烈的地区人民政府及其有关部门主要负责人，要求其采取措施及时整改，并向社会公开约谈整改情况", .require⟩
 theorem cases_81c1a6dd6b79_72 : Cases norm_81c1a6dd6b79_72 .aligned .opposed := obligation _ _
+
+/- 《河北省国土保护和治理条例》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281add3b5bea
+-/
+/- 已复核分支 · 原文节选　第三十四条　禁止将未经无害化处理或者虽经处理但不符合国家有关规定要求的污泥以及其他有机废弃物作为肥料直接施入农田， -/
+/- 仅核对所列物质直接作为肥料施入农田的禁令。未按原文处理，或者已经处理但不符合规定，任一即命中。专业判断由外部给定。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def farmlandInputs_205d0eab00a0_34 (coveredWaste directAsFertilizer treated meetsRequirements : Bool) : Bool :=
+  coveredWaste && (directAsFertilizer && (!treated || !meetsRequirements))
+theorem farmlandInputs_205d0eab00a0_34_iff (coveredWaste directAsFertilizer treated meetsRequirements : Bool) :
+    farmlandInputs_205d0eab00a0_34 coveredWaste directAsFertilizer treated meetsRequirements = true ↔
+      coveredWaste = true ∧ (directAsFertilizer = true ∧ (treated = false ∨ meetsRequirements = false)) := by
+  simp [farmlandInputs_205d0eab00a0_34]
+example : farmlandInputs_205d0eab00a0_34 true true false false = true := by decide
+example : farmlandInputs_205d0eab00a0_34 false true false false = false := by decide
+example : farmlandInputs_205d0eab00a0_34 true false false false = false := by decide
+example : farmlandInputs_205d0eab00a0_34 true true false true = true := by decide
+example : farmlandInputs_205d0eab00a0_34 true true true true = false := by decide
+example : farmlandInputs_205d0eab00a0_34 true true true false = true := by decide
 
 end LocalLaw.Duty

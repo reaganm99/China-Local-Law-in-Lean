@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -396,5 +396,22 @@ theorem cases_d15d64d8fec7_13 : Cases norm_d15d64d8fec7_13 .aligned .opposed := 
 /- 原文节选　第二十四条　有关县农牧主管部门应当建立健全生态农业体系，制定科学种植制度，加强肥料、农药使用监管，指导农业生产者科学使用肥料、农药，组织推广使用高效、低毒、低残留、生物农药，减少农业面源污染。 -/
 def norm_d15d64d8fec7_24 : Norm := ⟨"有关县农牧主管部门", "建立健全生态农业体系，制定科学种植制度，加强肥料、农药使用监管，指导农业生产者科学使用肥料、农药，组织推广使用高效、低毒、低残留、生物农药，减少农业面源污染", .require⟩
 theorem cases_d15d64d8fec7_24 : Cases norm_d15d64d8fec7_24 .aligned .opposed := obligation _ _
+
+/- 《衡水市物业管理条例》
+https://flk.npc.gov.cn/detail?id=ff808181987f0d79019888d4a0f04fd5
+-/
+/- 已复核分支 · 原文节选　第五十条　已投入使用但未配建物业服务用房的，建设单位或者产权单位应当通过提供其他用房、等值资金等方式提供。建设单位和产权单位已不存在的，由县（市、区）人民政府协调解决。 -/
+/- 限已投入使用但未配建物业服务用房的情形。建设单位和产权单位均已不存在时，进入县（市、区）人民政府协调解决分支。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def propertyCoordination_56d1cfab6dd6_50 (occupied equipped developerExists ownerUnitExists : Bool) : Bool :=
+  occupied && (!equipped && (!developerExists && !ownerUnitExists))
+theorem propertyCoordination_56d1cfab6dd6_50_iff (occupied equipped developerExists ownerUnitExists : Bool) :
+    propertyCoordination_56d1cfab6dd6_50 occupied equipped developerExists ownerUnitExists = true ↔
+      occupied = true ∧ (equipped = false ∧ (developerExists = false ∧ ownerUnitExists = false)) := by
+  simp [propertyCoordination_56d1cfab6dd6_50]
+example : propertyCoordination_56d1cfab6dd6_50 true false false false = true := by decide
+example : propertyCoordination_56d1cfab6dd6_50 false false false false = false := by decide
+example : propertyCoordination_56d1cfab6dd6_50 true true false false = false := by decide
+example : propertyCoordination_56d1cfab6dd6_50 true false true false = false := by decide
+example : propertyCoordination_56d1cfab6dd6_50 true false false true = false := by decide
 
 end LocalLaw.Duty

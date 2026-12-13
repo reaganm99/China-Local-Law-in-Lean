@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1143,5 +1143,21 @@ https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01929d17294542e8
 /- 原文节选　第七条　工业设计相关社会组织应当加强行业服务、行业协调和行业自律，依法开展行业研究、合作交流、教育培训、宣传推广、标准制定和权益保护等活动。 -/
 def norm_0603ba94536e_7 : Norm := ⟨"工业设计相关社会组织", "加强行业服务、行业协调和行业自律，依法开展行业研究、合作交流、教育培训、宣传推广、标准制定和权益保护等活动", .require⟩
 theorem cases_0603ba94536e_7 : Cases norm_0603ba94536e_7 .aligned .opposed := obligation _ _
+
+/- 《重庆市安全生产条例》
+https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ee4bd34a45efe
+-/
+/- 已复核分支 · 原文节选　第五十四条　生产经营规模较小的，可以不建立应急救援组织，但应当指定兼职的应急救援人员。 -/
+/- 对前文所列小规模单位，仅核对未指定兼职应急救援人员的情形。可以不建立应急救援组织不免除这项义务，规模由外部认定。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def partTimeGap_a76a38920ba6_54 (coveredUnit smallScale assignedPartTime : Bool) : Bool :=
+  coveredUnit && (smallScale && !assignedPartTime)
+theorem partTimeGap_a76a38920ba6_54_iff (coveredUnit smallScale assignedPartTime : Bool) :
+    partTimeGap_a76a38920ba6_54 coveredUnit smallScale assignedPartTime = true ↔
+      coveredUnit = true ∧ (smallScale = true ∧ assignedPartTime = false) := by
+  simp [partTimeGap_a76a38920ba6_54]
+example : partTimeGap_a76a38920ba6_54 true true false = true := by decide
+example : partTimeGap_a76a38920ba6_54 false true false = false := by decide
+example : partTimeGap_a76a38920ba6_54 true false false = false := by decide
+example : partTimeGap_a76a38920ba6_54 true true true = false := by decide
 
 end LocalLaw.Duty

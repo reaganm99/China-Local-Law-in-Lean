@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1109,5 +1109,40 @@ theorem cases_32640ccc1c9a_25 : Cases norm_32640ccc1c9a_25 .aligned .opposed := 
 /- 原文节选　第三十条　各级人民政府应当加强对公共文化服务工作的监督检查，建立反映公众文化需求的征询反馈制度和有公众、第三方参与的公共文化服务考核评价制度，将考核评价结果作为确定补贴或者奖励的依据，并向社会公布。 -/
 def norm_32640ccc1c9a_30 : Norm := ⟨"各级人民政府", "加强对公共文化服务工作的监督检查，建立反映公众文化需求的征询反馈制度和有公众、第三方参与的公共文化服务考核评价制度，将考核评价结果作为确定补贴或者奖励的依据，并向社会公布", .require⟩
 theorem cases_32640ccc1c9a_30 : Cases norm_32640ccc1c9a_30 .aligned .opposed := obligation _ _
+
+/- 《浙江省专利条例》
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f65b5736b2
+-/
+/- 已复核分支 · 原文节选　第十三条　国有企业事业单位对职务发明创造的发明人、设计人和转化专利做出重要贡献的人员给予奖励和报酬的支出计入当年本单位工资总额，但不受当年本单位工资总额限制、不纳入本单位工资总额基数。 -/
+/- 只核对所列国有企业事业单位相应奖励和报酬的计入规则。支出计入当年工资总额、不受当年工资总额限制且不纳入工资总额基数，三项须同时成立。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def patentPay_22d3c53fcb99_13 (coveredStateUnit qualifyingExpense inAnnualPayroll subjectToCap inBase : Bool) : Bool :=
+  coveredStateUnit && (qualifyingExpense && (inAnnualPayroll && (!subjectToCap && !inBase)))
+theorem patentPay_22d3c53fcb99_13_iff (coveredStateUnit qualifyingExpense inAnnualPayroll subjectToCap inBase : Bool) :
+    patentPay_22d3c53fcb99_13 coveredStateUnit qualifyingExpense inAnnualPayroll subjectToCap inBase = true ↔
+      coveredStateUnit = true ∧ (qualifyingExpense = true ∧ (inAnnualPayroll = true ∧ (subjectToCap = false ∧ inBase = false))) := by
+  simp [patentPay_22d3c53fcb99_13]
+example : patentPay_22d3c53fcb99_13 true true true false false = true := by decide
+example : patentPay_22d3c53fcb99_13 false true true false false = false := by decide
+example : patentPay_22d3c53fcb99_13 true false true false false = false := by decide
+example : patentPay_22d3c53fcb99_13 true true false false false = false := by decide
+example : patentPay_22d3c53fcb99_13 true true true true false = false := by decide
+example : patentPay_22d3c53fcb99_13 true true true false true = false := by decide
+
+/- 《浙江省公共数据条例》
+https://flk.npc.gov.cn/detail?id=ff8081819b697249019b9134da5a40a3
+-/
+/- 已复核分支 · 原文节选　第三十四条　自然人、法人或者非法人组织利用依法获取的公共数据加工形成的数据产品和服务受法律保护，但不得危害国家安全和公共利益，不得损害他人的合法权益。 -/
+/- 仅核对本句所指公共数据产品和服务的限制。国家安全、公共利益、他人合法权益任一受损即命中，主体、来源和影响分别由外部认定。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def publicDataLimit_45e0a4ea979f_34 (withinScope nationalHarm publicHarm rightsHarm : Bool) : Bool :=
+  withinScope && (nationalHarm || (publicHarm || rightsHarm))
+theorem publicDataLimit_45e0a4ea979f_34_iff (withinScope nationalHarm publicHarm rightsHarm : Bool) :
+    publicDataLimit_45e0a4ea979f_34 withinScope nationalHarm publicHarm rightsHarm = true ↔
+      withinScope = true ∧ (nationalHarm = true ∨ (publicHarm = true ∨ rightsHarm = true)) := by
+  simp [publicDataLimit_45e0a4ea979f_34]
+example : publicDataLimit_45e0a4ea979f_34 true false false true = true := by decide
+example : publicDataLimit_45e0a4ea979f_34 false false false true = false := by decide
+example : publicDataLimit_45e0a4ea979f_34 true true false false = true := by decide
+example : publicDataLimit_45e0a4ea979f_34 true false false false = false := by decide
+example : publicDataLimit_45e0a4ea979f_34 true false true false = true := by decide
 
 end LocalLaw.Duty

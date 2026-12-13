@@ -36,7 +36,7 @@ python3 -B scripts/article_index.py --export /tmp/local-law-articles.jsonl
 4. 逐部编写的规则在同名 JSON 记录条号、原文或标明的节选、建模部分、法源、版本和登记定理。按制定地区、法规、条号去重。每条可以只处理其中一款或一项。逐部编写的出席、表决和联名门槛以有效计数为前提。调用者须先按条文选定分母，保证总人数为正、各部分人数不超过相应总人数，并核对参加资格和票数。施行日期单列，同一条的多个测试不会重复计数。目录清单、文件夹和链接均不算已形式化。
 5. 批量建模的数值规则按制定地区存放。每个 `数值规则.json` 条目含法规名、国家库版本 ID、条号、条文、建模片段、单位和数值。对应 `数值规则.lean` 将原文放在定义前。登记定理名为 `LocalLaw.Numeric.rule_` 后接版本 ID。每部先建模一个片段，优先选择明确起算的期限或单一罚款区间。罚款只核对已选情形的金额，期限只核对原文单位和日数。适用主体、处罚条件、日历、例外及效力需另行判断。
 6. `条文补录NNN.json` 中每条记录依次为版本 ID、条号、模型类别、原文中的片段和参数。同名 Lean 文件附整条原文、建模片段、定义、具名定理和测试。数值和期限按上一项的局部口径处理。列举类模型仅检验各项的合取或析取关系，输入为原文所列事实是否成立。施行日模型只选末条仅有施行句且日期与索引一致的情形。补录结果经机器检查，未逐条人工复核。
-7. `行为规范NNN.json` 按版本 ID 保存条号、规范词及主体、规范词和行为的组合摘要。运行 `scripts/refresh.py` 时按原文还原并核对，生成同名 Lean 文件。每段以条文首句作为节选，区分义务和禁止。主体和行为是整段文字标签，不能据此推断个案是否适用，也没有自动求解句内条件、并列任务、期限或例外。模型核对相同标签下证据与规范方向的关系，缺证、冲突、适用性不明和不适用均单独处理。自动识别的句子尚未逐条人工复核。
+7. `行为规范NNN.json` 按版本 ID 保存条号、规范词及主体、规范词和行为的组合摘要。运行 `scripts/refresh.py` 时按原文还原并核对，生成同名 Lean 文件。每段以条文首句作为节选，区分义务和禁止。主体和行为是整段文字标签，不能据此推断个案是否适用，也没有自动求解句内条件、并列任务、期限或例外。模型核对相同标签下证据与规范方向的关系，缺证、冲突、适用性不明和不适用均单独处理。自动识别的句子尚未逐条人工复核。对于已复核的部分条号，同一文件末尾在原文节选后另列条件、例外或具体行为，保留首句定义和原有测试。每个补充分支均有独立定理和正反例，沿用原版本和条号，不重复计入覆盖率。
 8. `条文补录101` 起的门槛模型检验原文中标明的一项数量、年龄、比例、提前量或罚款条件。数量和年龄按原文单位输入非负整数。提前量返回实际提前量与条文所列数值之差。比例按份额计算，由使用者根据原文给定正的总数和其中符合条件的数量。“过半数”不含恰好一半，“半数以上”含一半。金额以分计，按单位计罚时输入单价，倍数区间以已经确定的正数金额为基数。主体、起算、适用条件、法律后果和例外均须另核。
 9. `条文补录201` 中的业主表决模型分别计算人数与专有部分面积。参与表决的两项比例均以全体为分母，同意的两项比例均以实际参与者为分母。两项都达到对应门槛才通过数值检查。业主资格、专有面积、参与者和同意者的实际对应关系、表决事项适用的档次和程序须先核实。例如[《吉安市住宅物业管理条例》第十九条](LocalLaw/江西省/吉安市/条文补录201.lean#L32)从“未经”表决的情形列举禁止行为。模型只检验表决比例是否达到门槛，不能据此判断签约行为是否违规。
 10. `条文补录301` 起的条文分别核对地域和事项，或按原文编号逐项检查义务、禁止和触发情形。地域采用条文要求的地点，省级规则匹配省级地区，市州规则还需匹配市州。事项按句中完整描述由外部核实，明文转引其他规定的另外区分已查明、无其他规定和尚待核实。清单模型要求输入项数与原文一致，逐项区分肯定、否定、待核、不适用。义务项核对是否履行，禁止项核对行为是否发生，任一情形核对事实是否成立。适用条件、例外、细项内部关系及法律后果另行核对。少数原文含排版符号或疑似多字，例如江西省实施《中华人民共和国会计法》办法第四条开头为“法县级”。该条按档案保存，仅核对五项职责的履行情况，主体表述待校勘。
@@ -208,7 +208,8 @@ python3 -B scripts/article_index.py --export /tmp/local-law-articles.jsonl
 176. 条文补录 46401 起核对所列对象与事项、适用条件、例外和数值界限。对后款或分项，按去除条号、空白和排版标记后的正文摘要定位节选，再逐字比对引文。条件判断只及注明的分支，须先核实主体、事实、适用范围和授权。未列事项不据此作否定判断。
 177. 徐州市、太原市的献血条例按所录版本核对数量和间隔。一般量、强制上限及不同法定单位分开判断，不判断个人是否适宜献血。洛阳市夏玉米制种管理条例第七条仅核对四级名称、数量及次序。
 178. 条文补录 47101 起按原文节选核对定义、行政职责、许可条件和禁止行为。适用区域、主体资格与专业判断等由外部给定。上海市民防条例第十七条只译首句的设施状态要求。太原市人民防空工程管理条例第十四条以地下建筑总面积为分母，核对符合要求的配建面积是否达到百分之十五，项目适用性和面积归属另核。
-179. 同一件法规即使同时有逐部编写的模型和批量模型也仅计一次。覆盖率以全清单为分母，包括条数待核的法规。首页由本库文件生成。更新时同时检查原文、条号、对应代码和登记定理。完整构建命令见[贡献指南](CONTRIBUTING.md)。
+179. 条文补录 48101 按条号引用本地归档。不同类别的规则可在同一文件中分组，逐组复用原来的生成器和测试。每条以标明的原文和输入条件为限，部分翻译计作该条已开始。[版本对照](#本批版本对照)列明归档和逐部引用的关系。
+180. 同一件法规即使同时有逐部编写的模型和批量模型也仅计一次。覆盖率以全清单为分母，包括条数待核的法规。首页由本库文件生成。更新时同时检查原文、条号、对应代码和登记定理。完整构建命令见[贡献指南](CONTRIBUTING.md)。
 
 若需复算原始目录，先取得上述固定提交的完整镜像，在本库根目录执行以下命令。日常添加条文无需下载镜像。
 
@@ -217,3 +218,61 @@ python3 -B scripts/index.py /path/to/china-laws
 python3 -B scripts/texts.py --import-from /path/to/china-laws
 python3 -B scripts/refresh.py --verify
 ```
+
+## 本批版本对照
+
+以下 47 件的逐部文件原先引用地方发布页。本批按题名、制定机关、最后一次通过、修正或批准的日期、连续条数和原有引文逐条核对。补录条文采用表中归档版本，原有引用保留。青海省人口与计划生育条例第十六条比对时忽略了行末的 Markdown 换行标记。此处未比较各发布页的全文，也不判断现行效力。
+
+| 法规 | 归档所载末次立法日期 | 核对过的原登记条号 | 本次补录条数 | 国家库版本 ID |
+|---|---|---|---:|---|
+| [北京市控制吸烟条例](https://www.beijing.gov.cn/zhengce/dfxfg/202111/t20211103_2528426.html) | 2021年9月24日 | 14、25 | 28 | [ff8081817c793497017c8304fa1837ff](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c8304fa1837ff) |
+| [上海市老年人权益保障条例](https://mzj.sh.gov.cn/MZ_zhuzhan247_0-2-8-15-55-231/20260818/48241595d6734afdaddbde7c69c8322b.html) | 2025年9月25日 | 43、47 | 59 | [ff8081819a7c98d2019ac9b311581750](https://flk.npc.gov.cn/detail?id=ff8081819a7c98d2019ac9b311581750) |
+| [江苏省电动自行车管理条例](https://www.jsrd.gov.cn/qwfb/sjfg/202005/t20200515_1221158.shtml) | 2020年5月15日 | 20、21 | 44 | [ff80808172b5f6e30172f8d53b771dd0](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172f8d53b771dd0) |
+| [南京市轨道交通条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202504/t20250407_1191870.shtml) | 2025年3月27日 | 41、43、63 | 66 | [ff808181927f127601967b8e44911989](https://flk.npc.gov.cn/detail?id=ff808181927f127601967b8e44911989) |
+| [南通市义务教育优质均衡发展条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202012/t20201209_1191565.shtml) | 2020年11月27日 | 9 | 39 | [ff80808176d5d4d80176d67a31af01ff](https://flk.npc.gov.cn/detail?id=ff80808176d5d4d80176d67a31af01ff) |
+| [宿迁市机动车停车场管理条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202009/t20200930_1191554.shtml) | 2020年9月25日 | 34 | 50 | [ff808081752b7d430175888071d65691](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175888071d65691) |
+| [常州市租赁住房安全管理条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202210/t20221010_1191651.shtml) | 2022年9月29日 | 14 | 43 | [ff808181842c261c018432a92e301550](https://flk.npc.gov.cn/detail?id=ff808181842c261c018432a92e301550) |
+| [徐州市集中供热条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202508/t20250805_1191906.shtml) | 2025年7月30日 | 24 | 43 | [ff80818198a7eafa0198f390f89e686a](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f390f89e686a) |
+| [扬州市城市书房条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202210/t20221010_1191660.shtml) | 2022年9月29日 | 26 | 36 | [ff808181842c261c0184362bd5a31b14](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184362bd5a31b14) |
+| [无锡市轨道交通条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202009/t20200930_1191547.shtml) | 2020年9月25日 | 37、38 | 61 | [ff80808175265dd4017588128cbe510b](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017588128cbe510b) |
+| [泰州市托育服务条例](https://tzrd.taizhou.gov.cn/dflf/dfxfgtl/art/2024/art_69c5b2908f2c4c7d890fb881eea8c0c8.html) | 2024年11月28日 | 22 | 45 | [ff808181927f127601941b9dbb317c56](https://flk.npc.gov.cn/detail?id=ff808181927f127601941b9dbb317c56) |
+| [淮安市古树名木保护条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202512/t20251205_1191919.shtml) | 2025年9月30日 | 8 | 27 | [ff80818199e72d6e019a56e759d13030](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a56e759d13030) |
+| [盐城市绿化条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202408/t20240806_1191826.shtml) | 2024年7月31日 | 21 | 43 | [ff8081819150415e01919d78ac4b700a](https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d78ac4b700a) |
+| [苏州市供水条例](https://www.suzhou.gov.cn/szsrmzf/gbdfxfg/202101/beb8ccb375834edf8729e9df73e0b140.shtml) | 2020年11月27日 | 24、32 | 42 | [ff80808176d5cbce0176d65ea1e2012c](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d65ea1e2012c) |
+| [连云港市住宅小区装饰装修管理条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202401/t20240130_1191769.shtml) | 2024年1月12日 | 16 | 28 | [ff8081818d736e08018dc53fd7fb5cef](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dc53fd7fb5cef) |
+| [镇江市节约用水条例](https://www.jsrd.gov.cn/qwfb/d_sjfg/202208/t20220803_1191643.shtml) | 2022年7月29日 | 14 | 33 | [ff80818182ee3ce70182f19e63620754](https://flk.npc.gov.cn/detail?id=ff80818182ee3ce70182f19e63620754) |
+| [浙江省婚假规定](https://www.haishu.gov.cn/art/2024/10/10/art_1229100495_59001611.html) | 2024年9月27日 | 3、6 | 7 | [ff808181927f0e7b01928dcc5a6d17fe](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01928dcc5a6d17fe) |
+| [台州市城乡规划条例](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=54976) | 2016年12月1日 | 24 | 49 | [4028abcc6127779301612811330651a3](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811330651a3) |
+| [嘉兴市居家养老服务条例](https://www.jxrenda.gov.cn/dflf/fgqw/202503/t20250306_3112086.shtml) | 2024年3月29日 | 11 | 36 | [ff8081818f19d3bc018f79ed0502599d](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f79ed0502599d) |
+| [宁波市轨道交通运营管理条例](https://www.nbrd.gov.cn/art/2021/10/9/art_1229578104_28178.html) | 2020年7月31日 | 21、23 | 48 | [ff80808174bf92f10174ce422fab0950](https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174ce422fab0950) |
+| [杭州市城市轨道交通管理条例](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=67161) | 2018年11月30日 | 37、38 | 65 | [2c90e5b9681cdbbd01683c12419209b6](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01683c12419209b6) |
+| [绍兴市道路交通安全管理若干规定](https://sxrd.sx.gov.cn/art/2020/10/9/art_1488387_58869199.html) | 2020年9月24日 | 13 | 19 | [ff808081752b7d430176027b3f4d336f](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176027b3f4d336f) |
+| [河北省人口与计划生育条例](https://wsjk.sjz.gov.cn/columns/2a66b1ea-333e-4ca9-b085-e2e3f1533863/202111/30/68c09ee3-8f2f-4022-b4f8-a18e55d1e49e.html) | 2021年11月23日 | 25 | 52 | [ff8081817e00906b017e0554dde10ded](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0554dde10ded) |
+| [内蒙古自治区人口与计划生育条例](https://wjw.nmg.gov.cn/ztlm/dqzt/fzjs/flfg/dfflfg/202606/t20260602_2911192.html) | 2022年1月7日 | 30 | 41 | [ff808181813ca99901814c58b0405c61](https://flk.npc.gov.cn/detail?id=ff808181813ca99901814c58b0405c61) |
+| [辽宁省人口与计划生育条例](https://wjw.shenyang.gov.cn/zwgk/fdzdgknr/rkjcyjtfz/202208/t20220803_3794939.html) | 2021年11月26日 | 19 | 35 | [ff8081817e00906b017e0999fc43207d](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0999fc43207d) |
+| [吉林省人口与计划生育条例](https://wsjkw.jl.gov.cn/zfxxgk/fdzdgknr/qtxx/zcfg/202111/t20211129_8302919.html) | 2021年9月28日 | 42 | 59 | [ff8081817dc68bb1017dd5bb1fac1542](https://flk.npc.gov.cn/detail?id=ff8081817dc68bb1017dd5bb1fac1542) |
+| [黑龙江省人口与计划生育条例](https://www.tangyuan.gov.cn/tyx/c101951/202203/c04_269390.shtml) | 2021年10月29日 | 34、49 | 48 | [ff8081817d0ea263017d12dc1cdd0962](https://flk.npc.gov.cn/detail?id=ff8081817d0ea263017d12dc1cdd0962) |
+| [安徽省人口与计划生育条例](https://wjw.xuancheng.gov.cn/OpennessContent/show/2924340.html) | 2021年11月19日 | 32 | 44 | [ff8081817dc2ae9c017dc610f0840730](https://flk.npc.gov.cn/detail?id=ff8081817dc2ae9c017dc610f0840730) |
+| [福建省人口与计划生育条例](https://fgw.fujian.gov.cn/zwgk/fgzd/szcfg/202205/t20220531_5922511.htm) | 2022年3月30日 | 24 | 44 | [ff8081817fd9859b0180462d050318fa](https://flk.npc.gov.cn/detail?id=ff8081817fd9859b0180462d050318fa) |
+| [山东省人口与计划生育条例](https://www.xihaian.gov.cn/zwgk/bmgk/wsjk/gkml/gsgg/202502/t20250212_8940714.shtml) | 2025年1月18日 | 26 | 45 | [ff808181927f1276019512f976d8667b](https://flk.npc.gov.cn/detail?id=ff808181927f1276019512f976d8667b) |
+| [河南省人口与计划生育条例](https://sj.jiceng.zhengzhou.gov.cn/021005001/6544135.jhtml) | 2021年11月27日 | 25 | 41 | [ff8081817dfa0ec0017e001e6c6014b5](https://flk.npc.gov.cn/detail?id=ff8081817dfa0ec0017e001e6c6014b5) |
+| [郑州市轨道交通条例](https://www.zzrd.gov.cn/law/show.aspx?nid=101) | 2026年8月1日 | 35 | 62 | [ff8081819ff54ab801a0809965d51239](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0809965d51239) |
+| [湖北省人口与计划生育条例](https://www.hbqj.gov.cn/srlzyhshbzj/zfxxgk/zc/bbmwj_1/202511/t20251105_5805442.html) | 2022年5月26日 | 31 | 42 | [ff8081818160c35a0181611c94f002c9](https://flk.npc.gov.cn/detail?id=ff8081818160c35a0181611c94f002c9) |
+| [武汉市既有住宅加装电梯条例](https://zgj.wuhan.gov.cn/xxgk/zcfgyjd_1/qtzdgkwj/202601/t20260126_2718333.shtml) | 2025年9月25日 | 7 | 34 | [ff8081819a7c996b019ab51a23b44a68](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab51a23b44a68) |
+| [湖南省人口与计划生育条例](https://wjw.hunan.gov.cn/wjw/xxgk/zcfg/dfxfg/202502/t20250226_33596385.html) | 2023年5月31日 | 16 | 33 | [ff80818188d322d50189069a35e844ba](https://flk.npc.gov.cn/detail?id=ff80818188d322d50189069a35e844ba) |
+| [广东省人口与计划生育条例](https://www.hengqin.gov.cn/lab/flfg/sgaflfg/gdsfg/content/post_3859921.html) | 2021年12月1日 | 30 | 46 | [ff8081817fb1209d017fb5c92e623844](https://flk.npc.gov.cn/detail?id=ff8081817fb1209d017fb5c92e623844) |
+| [广州早茶传承保护规定](https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_10753247.html) | 2026年3月26日 | 8 | 13 | [ff8081819dba1254019dd73ebd1714bf](https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dd73ebd1714bf) |
+| [海南省人口与计划生育条例](https://news.hndaily.cn/html/2021-12/31/content_58483_14331443.htm) | 2021年12月30日 | 28 | 47 | [ff8081817e8f9b80017e96546c667bd6](https://flk.npc.gov.cn/detail?id=ff8081817e8f9b80017e96546c667bd6) |
+| [四川省人口与计划生育条例](https://epaper.scdaily.cn/shtml/scrb/20251207/1065239.html) | 2025年11月26日 | 24 | 39 | [ff8081819aedd63e019b2b65f9852f95](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b2b65f9852f95) |
+| [贵州省人口与计划生育条例](https://wjw.guizhou.gov.cn/ztzl_500663/hmzcmbk/202501/P020250107385700512152.pdf) | 2021年9月29日 | 33 | 48 | [ff808181844232f701848a8e0dac1aa2](https://flk.npc.gov.cn/detail?id=ff808181844232f701848a8e0dac1aa2) |
+| [云南省人口与计划生育条例](https://www.ynrd.gov.cn/html/2022/changweihuigonggao_0118/16355.html) | 2022年1月17日 | 18 | 35 | [ff8081817e9b236f017ea520bd8e01d1](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017ea520bd8e01d1) |
+| [昆明市学校食品安全管理条例](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=104270) | 2025年11月26日 | 29 | 41 | [ff8081819aedd63e019b06e160482d30](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b06e160482d30) |
+| [西藏自治区各级人民代表大会常务委员会规范性文件备案审查条例](https://www.xizang.gov.cn/xwzx_406/bmkx/202411/t20241129_449507.html) | 2024年11月28日 | 14 | 47 | [ff808181927f0e7b01939a38ab962cb9](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01939a38ab962cb9) |
+| [陕西省人口与计划生育条例](https://www.shaanxi.gov.cn/zfxxgk/zcwjk/dfxfg/202402/W020240226365790847100.pdf) | 2022年5月25日 | 45 | 65 | [ff80818186024df301860b06674436e1](https://flk.npc.gov.cn/detail?id=ff80818186024df301860b06674436e1) |
+| [甘肃省人口与计划生育条例](https://www.gsrdw.gov.cn/html/2021/lfdt_1129/20400.html) | 2021年11月26日 | 18 | 45 | [ff8081817f420ac8017f427d72280a9d](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f427d72280a9d) |
+| [青海省人口与计划生育条例](https://www.qhrd.gov.cn/qhsrd/qhsdfxfg_0/sjdfxfg_79/202111/t20211130_183999.html) | 2021年11月24日 | 16 | 41 | [ff8081817ddb1774017ddc0478ce01f8](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017ddc0478ce01f8) |
+| [新疆维吾尔自治区人口与计划生育条例](https://wjw.xinjiang.gov.cn/hfpc/zcwj/202206/08522918e7484cdc9813a66a90635d3b.shtml) | 2022年5月27日 | 20 | 43 | [ff808181813ca9990181605d8963269a](https://flk.npc.gov.cn/detail?id=ff808181813ca9990181605d8963269a) |
+
+### 博尔塔拉蒙古自治州停车场条例
+
+[原文](LocalLaw/新疆维吾尔自治区/本级/原文/博尔塔拉蒙古自治州城市机动车停车场管理条例.md)载明，博尔塔拉蒙古自治州有关立法部门于 2023 年 8 月 31 日通过该条例，新疆维吾尔自治区有关立法部门于 9 月 28 日批准。原档沿用题录位置，29 个条号及统计归入[博尔塔拉蒙古自治州](LocalLaw/新疆维吾尔自治区/博尔塔拉蒙古自治州/)。生成时核对版本 ID、原文校验值和两次会议记录。

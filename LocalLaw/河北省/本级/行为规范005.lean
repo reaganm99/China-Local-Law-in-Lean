@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1084,5 +1084,22 @@ https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f08c61e3a
 /- 原文节选　第九条　各级人民政府应当将未成年人活动场所和设施的建设项目，纳入本行政区经济的社会发展规划，列入财政预算，安排必要的建设资金。 -/
 def norm_49adac10ca29_9 : Norm := ⟨"各级人民政府", "将未成年人活动场所和设施的建设项目，纳入本行政区经济的社会发展规划，列入财政预算，安排必要的建设资金", .require⟩
 theorem cases_49adac10ca29_9 : Cases norm_49adac10ca29_9 .aligned .opposed := obligation _ _
+
+/- 《河北省实施《中华人民共和国文物保护法》办法》
+https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017ccb1d393150b6
+-/
+/- 已复核分支 · 原文节选　第四十三条　文物的销售由依法批准设立的文物商店经营；文物的拍卖由依法取得文物拍卖许可证的拍卖企业经营。其他单位或者个人不得从事文物的销售和拍卖活动。 -/
+/- 在文物销售、拍卖活动范围内，分别核对依法批准设立的文物商店与依法取得文物拍卖许可证的拍卖企业。具备一种资格不能替代另一种。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def heritageTrade_b2b559d2d279_43 (sale approvedStore auction licensedAuctioneer : Bool) : Bool :=
+  (sale && !approvedStore) || (auction && !licensedAuctioneer)
+theorem heritageTrade_b2b559d2d279_43_iff (sale approvedStore auction licensedAuctioneer : Bool) :
+    heritageTrade_b2b559d2d279_43 sale approvedStore auction licensedAuctioneer = true ↔
+      (sale = true ∧ approvedStore = false) ∨ (auction = true ∧ licensedAuctioneer = false) := by
+  simp [heritageTrade_b2b559d2d279_43]
+example : heritageTrade_b2b559d2d279_43 true false false false = true := by decide
+example : heritageTrade_b2b559d2d279_43 false false false false = false := by decide
+example : heritageTrade_b2b559d2d279_43 true true false false = false := by decide
+example : heritageTrade_b2b559d2d279_43 false false true false = true := by decide
+example : heritageTrade_b2b559d2d279_43 false false true true = false := by decide
 
 end LocalLaw.Duty

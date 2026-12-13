@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -1142,5 +1142,21 @@ theorem cases_13ec7d6d111d_40 : Cases norm_13ec7d6d111d_40 .aligned .opposed := 
 /- 原文节选　第四十一条　市人民政府应当建立健全本市基层公共卫生服务评价机制，将慢性病规范管理、居民健康状态改善等基层公共卫生核心指标纳入评价范围。 -/
 def norm_13ec7d6d111d_41 : Norm := ⟨"市人民政府", "建立健全本市基层公共卫生服务评价机制，将慢性病规范管理、居民健康状态改善等基层公共卫生核心指标纳入评价范围", .require⟩
 theorem cases_13ec7d6d111d_41 : Cases norm_13ec7d6d111d_41 .aligned .opposed := obligation _ _
+
+/- 《宁波市基层公共卫生服务条例》
+https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f2cb95d233f37
+-/
+/- 已复核分支 · 原文节选　第十七条　因提供医疗服务和基本公共卫生服务需要，医疗卫生机构在履行保密义务的前提下，可以查阅居民电子健康档案信息，但不得泄露或者违法用于医疗服务和基本公共卫生服务以外的用途。 -/
+/- 只译本句允许查阅的条件。服务需要限原文规定的服务范围，履行保密义务须单独核实。查阅许可不推导出可向他人披露或另作使用。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def recordAccess_13ec7d6d111d_17 (healthInstitution serviceNeed confidentialityMet : Bool) : Bool :=
+  healthInstitution && (serviceNeed && confidentialityMet)
+theorem recordAccess_13ec7d6d111d_17_iff (healthInstitution serviceNeed confidentialityMet : Bool) :
+    recordAccess_13ec7d6d111d_17 healthInstitution serviceNeed confidentialityMet = true ↔
+      healthInstitution = true ∧ (serviceNeed = true ∧ confidentialityMet = true) := by
+  simp [recordAccess_13ec7d6d111d_17]
+example : recordAccess_13ec7d6d111d_17 true true true = true := by decide
+example : recordAccess_13ec7d6d111d_17 false true true = false := by decide
+example : recordAccess_13ec7d6d111d_17 true false true = false := by decide
+example : recordAccess_13ec7d6d111d_17 true true false = false := by decide
 
 end LocalLaw.Duty

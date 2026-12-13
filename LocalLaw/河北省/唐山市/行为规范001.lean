@@ -1,7 +1,7 @@
 import LocalLaw.Duty
 
 /- 首句节选。主体和行为按原文作为整体标签，义务用 require，禁止用 forbid。
-适用范围、例外和行为是否发生，须由外部核实。模型不拆解句内各行为，不推断责任或处罚。
+适用范围、例外和行为是否发生，须由外部核实。首句定义不拆解句内各行为，部分条号另在本文件末尾列出已复核分支，不推断责任或处罚。
 Cases 逐条核对正反事实、证据缺失或冲突、未确定适用性和不适用的结果。
 -/
 namespace LocalLaw.Duty
@@ -652,5 +652,24 @@ https://flk.npc.gov.cn/detail?id=ff8081818b288414018b45c18a2e181f
 /- 原文节选　第二十八条　学校应当成立学生欺凌治理委员会，制定和完善学生欺凌发现和处置的工作流程，严格排查并及时消除可能导致学生欺凌行为的各种隐患，接受学生欺凌事件的举报与申诉，及时开展调查与认定。 -/
 def norm_81ba530044de_28 : Norm := ⟨"学校", "成立学生欺凌治理委员会，制定和完善学生欺凌发现和处置的工作流程，严格排查并及时消除可能导致学生欺凌行为的各种隐患，接受学生欺凌事件的举报与申诉，及时开展调查与认定", .require⟩
 theorem cases_81ba530044de_28 : Cases norm_81ba530044de_28 .aligned .opposed := obligation _ _
+
+/- 《唐山市档案工作管理办法》
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b06285c18
+-/
+/- 已复核分支 · 原文节选　第十五条　非国家所有，但对国家和社会具有保存价值的档案或者应当保密的档案及其复制件，档案所有者向境内综合档案馆和专门档案馆以外的单位或者个人出卖的，必须经市、县（市、区）档案行政管理部门批准。 -/
+/- 限非国家所有档案及复制件，保存价值或保密条件符合其一，所有人向境内综合档案馆和专门档案馆以外的主体出卖，核对是否欠缺指定机关批准。其他禁令另核。各输入均为已查明事实，未命中不推出其他分支的结论。 -/
+def archivesApproval_1ee9238dac74_15 (notStateOwned preservationValue confidential ownerSale outsideArchives approved : Bool) : Bool :=
+  notStateOwned && ((preservationValue || confidential) && (ownerSale && (outsideArchives && !approved)))
+theorem archivesApproval_1ee9238dac74_15_iff (notStateOwned preservationValue confidential ownerSale outsideArchives approved : Bool) :
+    archivesApproval_1ee9238dac74_15 notStateOwned preservationValue confidential ownerSale outsideArchives approved = true ↔
+      notStateOwned = true ∧ ((preservationValue = true ∨ confidential = true) ∧ (ownerSale = true ∧ (outsideArchives = true ∧ approved = false))) := by
+  simp [archivesApproval_1ee9238dac74_15]
+example : archivesApproval_1ee9238dac74_15 true false true true true false = true := by decide
+example : archivesApproval_1ee9238dac74_15 false false true true true false = false := by decide
+example : archivesApproval_1ee9238dac74_15 true true false true true false = true := by decide
+example : archivesApproval_1ee9238dac74_15 true false false true true false = false := by decide
+example : archivesApproval_1ee9238dac74_15 true false true false true false = false := by decide
+example : archivesApproval_1ee9238dac74_15 true false true true false false = false := by decide
+example : archivesApproval_1ee9238dac74_15 true false true true true true = false := by decide
 
 end LocalLaw.Duty
