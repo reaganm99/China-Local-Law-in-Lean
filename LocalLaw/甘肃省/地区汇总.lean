@@ -1131,7 +1131,15 @@ import LocalLaw.«甘肃省».«本级».«条文补录37001»
 import LocalLaw.«甘肃省».«本级».«条文补录3701»
 import LocalLaw.«甘肃省».«本级».«条文补录37301»
 import LocalLaw.«甘肃省».«本级».«条文补录3801»
+import LocalLaw.«甘肃省».«本级».«条文补录38101»
 import LocalLaw.«甘肃省».«本级».«条文补录3901»
+import LocalLaw.«甘肃省».«本级».«条文补录39201»
+import LocalLaw.«甘肃省».«本级».«条文补录39301»
+import LocalLaw.«甘肃省».«本级».«条文补录39302»
+import LocalLaw.«甘肃省».«本级».«条文补录39303»
+import LocalLaw.«甘肃省».«本级».«条文补录39304»
+import LocalLaw.«甘肃省».«本级».«条文补录39401»
+import LocalLaw.«甘肃省».«本级».«条文补录39402»
 import LocalLaw.«甘肃省».«本级».«条文补录4001»
 import LocalLaw.«甘肃省».«本级».«条文补录401»
 import LocalLaw.«甘肃省».«本级».«条文补录402»

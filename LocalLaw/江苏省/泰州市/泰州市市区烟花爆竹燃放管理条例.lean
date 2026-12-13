@@ -175,3 +175,57 @@ example : disciplinaryGround true true false false true = true := by decide
 example : disciplinaryGround true true false false false = false := by decide
 
 end LocalLaw.«江苏省».«泰州市».«泰州市市区烟花爆竹燃放管理条例».Extra8
+
+
+/- 《泰州市市区烟花爆竹燃放管理条例》
+泰州市人民代表大会常务委员会 · 索引公布日 2026-10-19，施行日 2026-10-19
+https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a9935067f0a
+-/
+
+namespace LocalLaw.«江苏省».«泰州市».«泰州市市区烟花爆竹燃放管理条例».Extra3
+
+/- 原文
+第三条　本条例所称烟花爆竹，是指用火药制成的，能产生烟光、声响的各种烟花、鞭炮和礼花弹等制品。
+-/
+
+/- 术语定义的列举范围。条文明列烟花、鞭炮和礼花弹，并以“等”保留同类制品的纳入空间。模型接收经外部确认的其余法定要件及同类性，仅判断术语范围。 -/
+inductive StatutoryProductClass where
+  | fireworks | firecrackers | festivalDisplayShells | unlisted
+  deriving DecidableEq
+
+inductive TermScope where
+  | expresslyEnumerated | coveredByOpenList | outsideDefinition | undetermined
+  deriving DecidableEq
+
+def articleThreeTermScope (category : StatutoryProductClass)
+    (otherRequirements similarToEnumerated : Option Bool) : TermScope :=
+  match otherRequirements with
+  | some false => .outsideDefinition
+  | none => .undetermined
+  | some true =>
+    match category with
+    | .fireworks | .firecrackers | .festivalDisplayShells => .expresslyEnumerated
+    | .unlisted =>
+      match similarToEnumerated with
+      | some true => .coveredByOpenList
+      | some false => .outsideDefinition
+      | none => .undetermined
+
+theorem unlistedTermRequiresConfirmedSimilarity (otherRequirements similarToEnumerated : Option Bool) :
+    articleThreeTermScope .unlisted otherRequirements similarToEnumerated = .coveredByOpenList ↔
+      otherRequirements = some true ∧ similarToEnumerated = some true := by
+  cases otherRequirements with
+  | none => simp [articleThreeTermScope]
+  | some precondition =>
+    cases precondition <;> cases similarToEnumerated <;> simp [articleThreeTermScope]
+    rename_i similarity
+    cases similarity <;> decide
+
+example : articleThreeTermScope .firecrackers (some true) none = .expresslyEnumerated := by decide
+example : articleThreeTermScope .unlisted (some true) (some true) = .coveredByOpenList := by decide
+example : articleThreeTermScope .unlisted (some true) none = .undetermined := by decide
+example : articleThreeTermScope .unlisted (some true) (some false) = .outsideDefinition := by decide
+example : articleThreeTermScope .fireworks (some false) none = .outsideDefinition := by decide
+example : articleThreeTermScope .fireworks none none = .undetermined := by decide
+
+end LocalLaw.«江苏省».«泰州市».«泰州市市区烟花爆竹燃放管理条例».Extra3

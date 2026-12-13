@@ -489,7 +489,12 @@ import LocalLaw.«海南省».«本级».«条文补录37101»
 import LocalLaw.«海南省».«本级».«条文补录37102»
 import LocalLaw.«海南省».«本级».«条文补录37103»
 import LocalLaw.«海南省».«本级».«条文补录3801»
+import LocalLaw.«海南省».«本级».«条文补录38101»
+import LocalLaw.«海南省».«本级».«条文补录38201»
+import LocalLaw.«海南省».«本级».«条文补录38301»
+import LocalLaw.«海南省».«本级».«条文补录39001»
 import LocalLaw.«海南省».«本级».«条文补录3901»
+import LocalLaw.«海南省».«本级».«条文补录39301»
 import LocalLaw.«海南省».«本级».«条文补录4001»
 import LocalLaw.«海南省».«本级».«条文补录401»
 import LocalLaw.«海南省».«本级».«条文补录402»

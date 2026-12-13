@@ -455,7 +455,16 @@ import LocalLaw.«贵州省».«本级».«条文补录37301»
 import LocalLaw.«贵州省».«本级».«条文补录37302»
 import LocalLaw.«贵州省».«本级».«条文补录37401»
 import LocalLaw.«贵州省».«本级».«条文补录3801»
+import LocalLaw.«贵州省».«本级».«条文补录38201»
+import LocalLaw.«贵州省».«本级».«条文补录38301»
+import LocalLaw.«贵州省».«本级».«条文补录38302»
+import LocalLaw.«贵州省».«本级».«条文补录38303»
+import LocalLaw.«贵州省».«本级».«条文补录38304»
+import LocalLaw.«贵州省».«本级».«条文补录38401»
 import LocalLaw.«贵州省».«本级».«条文补录3901»
+import LocalLaw.«贵州省».«本级».«条文补录39101»
+import LocalLaw.«贵州省».«本级».«条文补录39201»
+import LocalLaw.«贵州省».«本级».«条文补录39401»
 import LocalLaw.«贵州省».«本级».«条文补录4001»
 import LocalLaw.«贵州省».«本级».«条文补录401»
 import LocalLaw.«贵州省».«本级».«条文补录402»

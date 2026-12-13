@@ -139,3 +139,48 @@ example : equalDonorTreatment45 true true false true = true := rfl
 example : equalDonorTreatment45 true false true false = false := rfl
 
 end LocalLaw.«江苏省».«无锡市».«无锡市献血条例».Extra9
+
+
+/- 《无锡市献血条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2020-03-12，施行日 2020-06-14
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101712a4bcacf3fbd
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市献血条例».Extra30
+
+/- 原文
+第三十条　提倡实施自体输血，鼓励医疗临床用血新技术的研究和推广。
+-/
+
+/- 后半句。鼓励研究和推广医疗临床用血新技术。 -/
+inductive PolicyActivity30 where
+  | research | promotion | other
+
+inductive PolicyObject30 where
+  | newClinicalBloodUseTechnology | other
+
+inductive NormativeForce30 where
+  | encouragement | obligation
+  deriving DecidableEq
+
+def policyForce30 (activity : PolicyActivity30) (target : PolicyObject30) :
+    Option NormativeForce30 :=
+  match activity, target with
+  | .research, .newClinicalBloodUseTechnology
+  | .promotion, .newClinicalBloodUseTechnology => some .encouragement
+  | _, _ => none
+
+theorem clinicalPolicyEncouragesResearchAndPromotion30 :
+    policyForce30 .research .newClinicalBloodUseTechnology = some .encouragement ∧
+    policyForce30 .promotion .newClinicalBloodUseTechnology = some .encouragement :=
+  ⟨rfl, rfl⟩
+
+theorem clinicalPolicyDoesNotRequireActivity30 (activity : PolicyActivity30)
+    (target : PolicyObject30) : policyForce30 activity target ≠ some .obligation := by
+  cases activity <;> cases target <;> decide
+
+example : policyForce30 .research .newClinicalBloodUseTechnology = some .encouragement := rfl
+example : policyForce30 .research .other = none := rfl
+example : policyForce30 .other .newClinicalBloodUseTechnology = none := rfl
+
+end LocalLaw.«江苏省».«无锡市».«无锡市献血条例».Extra30

@@ -782,7 +782,13 @@ import LocalLaw.«西藏自治区».«本级».«条文补录3701»
 import LocalLaw.«西藏自治区».«本级».«条文补录37301»
 import LocalLaw.«西藏自治区».«本级».«条文补录37302»
 import LocalLaw.«西藏自治区».«本级».«条文补录3801»
+import LocalLaw.«西藏自治区».«本级».«条文补录38301»
+import LocalLaw.«西藏自治区».«本级».«条文补录38401»
 import LocalLaw.«西藏自治区».«本级».«条文补录3901»
+import LocalLaw.«西藏自治区».«本级».«条文补录39101»
+import LocalLaw.«西藏自治区».«本级».«条文补录39201»
+import LocalLaw.«西藏自治区».«本级».«条文补录39301»
+import LocalLaw.«西藏自治区».«本级».«条文补录39302»
 import LocalLaw.«西藏自治区».«本级».«条文补录4001»
 import LocalLaw.«西藏自治区».«本级».«条文补录401»
 import LocalLaw.«西藏自治区».«本级».«条文补录402»

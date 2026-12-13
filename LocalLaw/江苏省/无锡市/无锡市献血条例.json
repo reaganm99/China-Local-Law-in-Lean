@@ -76,6 +76,14 @@
       "claim": "所列条件成立时符合本条模型。",
       "theorem": "LocalLaw.«江苏省».«无锡市».«无锡市献血条例».Extra9.equalDonorTreatment45Positive",
       "text": "第四十五条　外省、市居民以及外国公民、华侨、香港特别行政区居民、澳门特别行政区居民和台湾地区居民在本市献血以及捐献造血干细胞的，享受同等待遇。"
+    },
+    {
+      "number": 30,
+      "part": "后半句",
+      "rule": "鼓励研究和推广医疗临床用血新技术。",
+      "claim": "研究与推广均属于鼓励事项，后半句不设强制义务。",
+      "theorem": "LocalLaw.«江苏省».«无锡市».«无锡市献血条例».Extra30.clinicalPolicyEncouragesResearchAndPromotion30",
+      "text": "第三十条　提倡实施自体输血，鼓励医疗临床用血新技术的研究和推广。"
     }
   ]
 }

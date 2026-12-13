@@ -1386,6 +1386,13 @@ import LocalLaw.«内蒙古自治区».«本级».«条文补录37103»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录37104»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录37201»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录3801»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录38101»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录38201»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录38202»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录38203»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录38204»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录38701»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录39001»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录3901»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录4001»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录401»

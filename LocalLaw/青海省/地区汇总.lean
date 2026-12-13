@@ -249,7 +249,16 @@ import LocalLaw.«青海省».«本级».«条文补录37101»
 import LocalLaw.«青海省».«本级».«条文补录37102»
 import LocalLaw.«青海省».«本级».«条文补录37301»
 import LocalLaw.«青海省».«本级».«条文补录3801»
+import LocalLaw.«青海省».«本级».«条文补录38401»
+import LocalLaw.«青海省».«本级».«条文补录38402»
+import LocalLaw.«青海省».«本级».«条文补录38701»
+import LocalLaw.«青海省».«本级».«条文补录38801»
 import LocalLaw.«青海省».«本级».«条文补录3901»
+import LocalLaw.«青海省».«本级».«条文补录39101»
+import LocalLaw.«青海省».«本级».«条文补录39102»
+import LocalLaw.«青海省».«本级».«条文补录39103»
+import LocalLaw.«青海省».«本级».«条文补录39201»
+import LocalLaw.«青海省».«本级».«条文补录39301»
 import LocalLaw.«青海省».«本级».«条文补录4001»
 import LocalLaw.«青海省».«本级».«条文补录401»
 import LocalLaw.«青海省».«本级».«条文补录402»

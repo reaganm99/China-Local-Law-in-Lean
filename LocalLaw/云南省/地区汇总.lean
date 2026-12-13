@@ -1389,7 +1389,13 @@ import LocalLaw.«云南省».«本级».«条文补录37101»
 import LocalLaw.«云南省».«本级».«条文补录37201»
 import LocalLaw.«云南省».«本级».«条文补录37301»
 import LocalLaw.«云南省».«本级».«条文补录3801»
+import LocalLaw.«云南省».«本级».«条文补录38101»
+import LocalLaw.«云南省».«本级».«条文补录38401»
+import LocalLaw.«云南省».«本级».«条文补录38402»
 import LocalLaw.«云南省».«本级».«条文补录3901»
+import LocalLaw.«云南省».«本级».«条文补录39201»
+import LocalLaw.«云南省».«本级».«条文补录39301»
+import LocalLaw.«云南省».«本级».«条文补录39302»
 import LocalLaw.«云南省».«本级».«条文补录4001»
 import LocalLaw.«云南省».«本级».«条文补录401»
 import LocalLaw.«云南省».«本级».«条文补录402»

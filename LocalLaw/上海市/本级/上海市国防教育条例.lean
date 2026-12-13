@@ -86,3 +86,35 @@ example : publicEducationResources23 true true true true = true := rfl
 example : publicEducationResources23 true true true false = false := rfl
 
 end LocalLaw.«上海市».«本级».«上海市国防教育条例».Extra1
+
+
+/- 《上海市国防教育条例》
+上海市人民代表大会常务委员会 · 索引公布日 2012-09-26
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161285983c418e4
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市国防教育条例».Extra13
+
+/- 原文
+第十三条　民兵、预备役人员的国防教育应当结合政治教育和组织整顿、军事训练、执行勤务以及重大节日、纪念日活动进行；在集中军事训练期间，安排国防教育课程的时间不少于政治教育总时间的百分之二十。
+-/
+
+/- 规定期间民兵、预备役人员的国防教育课程课时比例。在条定集中期间，以同一时间单位计算该期间两个课时数，政治教育总时数为正，国防教育课程时间至少占该总时数百分之二十 -/
+def defenseCourseTimeCheck
+    (coveredPersonnel inStatutoryPeriod : Bool)
+    (defenseCourseTime politicalEducationTotal : Nat) : Option Bool :=
+  if coveredPersonnel && inStatutoryPeriod then
+    some (decide (0 < politicalEducationTotal ∧
+      politicalEducationTotal ≤ 5 * defenseCourseTime))
+  else none
+
+theorem exactOneFifthMeetsCourseTimeMinimum (courseTime : Nat) (positive : 0 < courseTime) :
+    defenseCourseTimeCheck true true courseTime (5 * courseTime) = some true := by
+  simp [defenseCourseTimeCheck, Nat.mul_pos (by decide : 0 < 5) positive]
+
+example : defenseCourseTimeCheck true true 20 100 = some true := by decide
+example : defenseCourseTimeCheck true true 19 100 = some false := by decide
+example : defenseCourseTimeCheck true true 25 0 = some false := by decide
+example : defenseCourseTimeCheck true false 19 100 = none := by decide
+
+end LocalLaw.«上海市».«本级».«上海市国防教育条例».Extra13

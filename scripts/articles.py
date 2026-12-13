@@ -853,6 +853,12 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = meeting_terms.LISTED_CATEGORIES_INTRO
     if model is meeting_terms and all(r[2] in meeting_terms.RECORD_CONDITIONS_KINDS for r in records):
         intro = meeting_terms.RECORD_CONDITIONS_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.REGIONAL_COOP_KINDS for r in records):
+        intro = meeting_terms.REGIONAL_COOP_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.WELFARE_TESTS_KINDS for r in records):
+        intro = meeting_terms.WELFARE_TESTS_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.RANGE_AND_TIME_KINDS for r in records):
+        intro = meeting_terms.RANGE_AND_TIME_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -1110,6 +1116,12 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = meeting_terms.listed_categories_select(text)
         elif model is meeting_terms and kind in meeting_terms.RECORD_CONDITIONS_KINDS:
             found = meeting_terms.record_conditions_select(text)
+        elif model is meeting_terms and kind in meeting_terms.REGIONAL_COOP_KINDS:
+            found = meeting_terms.regional_coop_select(text)
+        elif model is meeting_terms and kind in meeting_terms.WELFARE_TESTS_KINDS:
+            found = meeting_terms.welfare_tests_select(text)
+        elif model is meeting_terms and kind in meeting_terms.RANGE_AND_TIME_KINDS:
+            found = meeting_terms.range_and_time_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

@@ -1003,6 +1003,16 @@ import LocalLaw.«山东省».«本级».«条文补录36801»
 import LocalLaw.«山东省».«本级».«条文补录36802»
 import LocalLaw.«山东省».«本级».«条文补录3701»
 import LocalLaw.«山东省».«本级».«条文补录3801»
+import LocalLaw.«山东省».«本级».«条文补录38301»
+import LocalLaw.«山东省».«本级».«条文补录38401»
+import LocalLaw.«山东省».«本级».«条文补录38402»
+import LocalLaw.«山东省».«本级».«条文补录38403»
+import LocalLaw.«山东省».«本级».«条文补录38801»
+import LocalLaw.«山东省».«本级».«条文补录38802»
+import LocalLaw.«山东省».«本级».«条文补录38803»
+import LocalLaw.«山东省».«本级».«条文补录38804»
+import LocalLaw.«山东省».«本级».«条文补录38805»
+import LocalLaw.«山东省».«本级».«条文补录38901»
 import LocalLaw.«山东省».«本级».«条文补录3901»
 import LocalLaw.«山东省».«本级».«条文补录4001»
 import LocalLaw.«山东省».«本级».«条文补录401»
