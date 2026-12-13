@@ -1,0 +1,25 @@
+{
+  "title": "河北省重点建设项目稽察条例",
+  "authority": "河北省人民代表大会常务委员会",
+  "version": "索引公布日 2002-11-25",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f6c254fd4",
+  "total": 28,
+  "articles": [
+    {
+      "number": 9,
+      "part": "稽察形式",
+      "rule": "经常性稽察覆盖项目建设全过程，专项性稽察可以针对建设环节或某类项目",
+      "claim": "单个建设环节属于专项性稽察的范围",
+      "theorem": "LocalLaw.«河北省».«本级».«河北省重点建设项目稽察条例».constructionPhaseIsSpecialInspection",
+      "text": "第九条　重点建设项目稽察可以采取经常性稽察和专项性稽察的形式。经常性稽察是指对项目建设活动进行全过程的监督检查；专项性稽察是指对项目建设某个环节或者某类建设项目进行监督检查。"
+    },
+    {
+      "number": 24,
+      "part": "专项经费",
+      "rule": "专项经费应列入省本级财政预算，禁止由被稽察单位开支",
+      "claim": "即使已列入省本级财政预算，被稽察单位开支仍不符合经费规则",
+      "theorem": "LocalLaw.«河北省».«本级».«河北省重点建设项目稽察条例».inspectedUnitPaymentViolatesFundingRule",
+      "text": "第二十四条　重点建设项目稽察工作专项经费应列入省本级财政预算，不得由被稽察单位开支。"
+    }
+  ]
+}

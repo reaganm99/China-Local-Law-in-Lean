@@ -1,0 +1,29 @@
+import LocalLaw.HandlingStages
+
+/- 按原文核对同一事项、所列前件或办理节点，以及“由”字后的承办主体与具体办理记录。
+外部先核明适用范围、完整条件和例外。具体时间、期限与是否包含边界按原文另核。
+事项句不推定时间要求。有办理记录不推定整条已履行。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.HandlingStages
+open LocalLaw.Conditional (Fact)
+
+/- 《来宾市立法条例》
+https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019aa07e194d7306
+原文节选
+第六十三条（节选）　对地方性法规适用中的具体问题进行询问的，由常务委员会法制工作机构研究答复，并报常务委员会备案。
+明示前提的承办核对
+-/
+def check_7e25c278474b_63 : Rule :=
+  ⟨"对地方性法规适用中的具体问题进行询问的", .ifCase, "常务委员会法制工作机构研究答复，并报常务委员会备案"⟩
+theorem rule_7e25c278474b_63 (e : Evidence) :
+    review check_7e25c278474b_63 e = .recorded ↔ e.scope check_7e25c278474b_63.context = .yes ∧ e.sameCase = .yes ∧
+      permittedStage check_7e25c278474b_63 e = .yes ∧ e.office check_7e25c278474b_63.handling = .yes ∧
+      e.action check_7e25c278474b_63.handling = .yes :=
+  recorded_iff check_7e25c278474b_63 e
+example : tests check_7e25c278474b_63 =
+    [.recorded, .outside, .pending, .unrelated, .pending, .wrongActor, .pending,
+     .noRecord, .pending, .differentStage, .pending, .recorded, .recorded, .recorded, .recorded] := by rfl
+
+end LocalLaw.Supplement

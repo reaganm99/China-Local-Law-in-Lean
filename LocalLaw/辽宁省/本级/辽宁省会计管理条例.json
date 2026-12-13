@@ -1,0 +1,17 @@
+{
+  "title": "辽宁省会计管理条例",
+  "authority": "辽宁省人民代表大会常务委员会",
+  "version": "索引公布日 2010-07-30",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161280214fb43a6",
+  "total": 37,
+  "articles": [
+    {
+      "number": 33,
+      "part": "未经批准从事代理记账的财政处理",
+      "rule": "未经批准实际从事代理记账业务时，财政部门责令停止并公告",
+      "claim": "已批准或者没有从事代理记账业务时，本条的处理条件不成立",
+      "theorem": "LocalLaw.«辽宁省».«本级».«辽宁省会计管理条例».approved_excludes_accounting_enforcement",
+      "text": "第三十三条　违反本条例规定，未经批准擅自从事代理记账业务的，由财政部门责令停止代理记账业务，并予以公告。"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+"""根据地方条款区分直接适用、排除适用、参照、可选择参照及其范围。"""
+import re
+from alternatives import BAD,SKIP,FILTER,EXTRA,HAZARDS
+from stated_aims import STOP
+from occasion_rules import RISK
+UNSAFE=re.compile(BAD.pattern.replace('|不适用|','|'))
+DOC=r'(本(?:条例|规定|办法|实施办法|细则|实施细则|规则|决定|实施意见))'
+FRONT=re.compile(DOC+r'(不适用于|适用于)([^；：。]{4,132})[。；]')
+BACK=re.compile(r'([^。；：]{3,129}?)(，?)(可以|可|应当|均|一律|也|亦|应)?(不适用|适用|参照)'+DOC+r'(的有关规定|有关规定|的相关规定|相关规定|的规定|规定)?(执行|办理|实施|施行|进行管理|进行保护|进行|管理)?[。；]')
+LABELS={'direct':'直接适用与事项核对','exclude':'排除适用与事项核对','byReference':'参照执行与事项核对','optional':'可选参照与事项核对'}
+KINDS=set(LABELS.values())
+BAD_SUBJECT=re.compile('适用于|不适用|参照|适用|按照|应当|应由|禁止|可以|除外|除非|不予|免予|必须|不得|另有|依照|仍然|另行|前款|前条|下列|上述|是指|所称|但|不包括|不含|不在|作出规定|本条例|本办法|本规定|有关规定|属下|或者说|除.{1,50}外|以及其他规定|[：;:！？]|批准的除外|例外|依其|视为|可根据|可结合|经批准|经同意|本条第|第[一二三四五六七八九十百0-9]+[条项款]|与之相衔接|不一致|暂不|无需|原则上|一般不|也可|另按|按规定|作为|尚未|部分适用|建议|不受|违反|根据实际情况|结合.{0,8}实际')
+PLACE=re.compile(r'^(在|凡在)?((?:本省|本自治区|本自治州|本市|本县|本区|本州|全市|全省|全区|全州|自治区|自治州)(?:行政区域内|行政区域范围内|辖区内|区域内|中心城区内|市区范围内|市区内|城区范围内|城区内|中心城区范围内|城市规划区内|城市建成区内|行政区域内的城镇范围内))')
+def parse(q):
+    f=FRONT.fullmatch(q)
+    b=BACK.fullmatch(q)
+    if not (f or b) or STOP.search(q) or RISK.search(q):return
+    if f:
+        doc,rel,subject=f.groups()
+        modal=sep=extent=act=''
+        code='exclude' if rel=='不适用于' else 'direct'
+    else:
+        subject,sep,modal,rel,doc,extent,act=b.groups('')
+        if rel=='参照':
+            if not act or modal in ('一律','均','也','亦') or act=='进行':return
+            code='optional' if modal in ('可','可以') else 'byReference'
+        else:
+            if act or modal in ('可','可以','应','应当') or (rel=='不适用' and modal in ('均','一律')):return
+            code='exclude' if rel=='不适用' else 'direct'
+    if re.search('，由|负责|，不|不可|不予|不再|，可|不直接|，应|，但|，经|自行选择|需经|，也|酌情|凡有|除去|经批准|准用|选择|不宜|应予|报经|提请|另定|暂停|暂缓|可否|依据|由其|没有|规定的除外|时可|提出申请|经审核|，则|事项除外|选择性|无需|与本|在此期间',subject):return
+    if BAD_SUBJECT.search(subject) or subject.count('，')>2:return
+    if re.search('^(?:，|、|或|和|其中|以及|除|但|并|其他法律|对照|由|当|同时|经|法律|法规|根据|按照|依照|这|其余|（[一二三四五六七八九十]+）)|[和、，或及应不得可也仍另由以就均才按暂向确需将须再并但照宜为]$|(?:或者|不再|不予|分别|例外|仍然|直接|一律|方可|除非|暂时|原则上|同样|比照|情形之一|尚可|除去|对照|也可|确需|选择|未作规定|规定的范围|可以按|不宜|不再|应予|不应|还应|有权|其他规定|不应当|另行|法律法规|执行|规定|有规定|从其规定|监督检查的)$',subject):return
+    if subject.endswith('的') and not (sep or code in ('byReference','optional')):return
+    if re.search('暂不|不再|不应|不予|不宜|不必|不直接|不需|不能|不可|是否|暂时|时可|选择|应予|依其|未制定|未规定|没有规定|依.*规定|根据.*规定|使用本|遇有|无法|建议|具体办法|不符合|本法|一并|仅限于|视情况|也可以|原则上|按照|规范性文件|按有关|认为|适当|必要时|依法处理|依法设立的除外',subject):return
+    if any(subject.count(a)!=subject.count(b) for a,b in [('（','）'),('(',')'),('《','》'),('“','”'),('〈','〉')]):return
+    if '《' in q or re.search('制定|免除|另行|另有|适用其他|情形下|可以不|追究|参照本条规定',q):return
+    loc=PLACE.match(subject)
+    area=loc[0] if loc else ''
+    matter=subject[len(area):]
+    if len(matter)<3 or (area and (matter.startswith(('和','及','与','以及','，及','、','或者','外','不','而','但','或','除','，除')) or '区域外' in matter)):return
+    if not re.search('[\\u4e00-\\u9fff]',matter):return
+    if not area and code=='direct' and len(subject)<5:return
+    return LABELS[code],code,area,matter,sep,modal,rel,doc,extent,act
+
+def select(text):
+    if not ('适用' in text or '参照本' in text):return
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if len(x)>1050 or not x.endswith('。') or any(w in x for w in ('/-','-/','http',chr(96)*3,'�')):return
+    if any(p.search(x) for p in (SKIP,FILTER,EXTRA,HAZARDS,UNSAFE)):return
+    found=[]
+    for q in re.findall('[^。；]+[。；]',x):
+        info=parse(q)
+        if info and x.count(q)==1:
+            found.append((info[1]=='direct',[info[0],q,list(map(len,info[2:]))]))
+    if found:return min(found,key=lambda x:x[0])[1]
+
+INTRO='''import LocalLaw.ApplicationRoutes
+
+/- 仅核对该分句指定的适用方式。先核实主体、事项、完整地域、版本、其他前提及例外。
+“有关规定”等限定须另核所涉部分。可选择参照时，未采用不等于违反义务。
+未命中本分句不能推出整部法规不适用。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.ApplicationRoutes
+
+'''
+
+def render_clause(tag,kind,quote):
+    label,code,area,matter,_,_,_,doc,extent,act=parse(quote)
+    assert kind==label
+    region='some "'+area+'"' if area else 'none'
+    relevant=extent in ('的有关规定','有关规定','的相关规定','相关规定')
+    chosen={'direct':'apply','exclude':'excluded','byReference':'refer','optional':'refer'}[code]
+    outcomes=['.'+chosen,'.outside','.pending','.notMatched','.pending']
+    for x in (area,relevant):outcomes+=(['.notMatched','.pending'] if x else ['.'+chosen]*2)
+    outcomes+=(['.unused','.pending'] if code=='optional' else ['.'+chosen]*2)
+    return f'''def check_{tag} : Rule :=
+  ⟨{region}, "{matter}", .{code}, "{doc+extent+act}", {str(relevant).lower()}⟩
+theorem rule_{tag} (e : Evidence) :
+    review check_{tag} e = expected check_{tag} ↔ applies check_{tag} e :=
+  conclusion_iff check_{tag} e
+example : tests check_{tag} =
+    [{', '.join(outcomes)}] := by rfl'''

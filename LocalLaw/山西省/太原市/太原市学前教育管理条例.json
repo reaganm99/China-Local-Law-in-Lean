@@ -1,0 +1,25 @@
+{
+  "title": "太原市学前教育管理条例",
+  "authority": "太原市人民代表大会常务委员会",
+  "version": "施行日 2004-11-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161287138c12f4f",
+  "total": 41,
+  "articles": [
+    {
+      "number": 27,
+      "part": "学前教育机构负责人任职条件",
+      "rule": "同时要求符合幼儿教师条件和具备相应组织管理能力",
+      "claim": "仅具备组织管理能力而欠缺幼儿教师条件，无法满足本条任职条件",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市学前教育管理条例».managementAbilityAloneInsufficient",
+      "text": "第二十七条　学前教育机构的负责人除具备幼儿教师的条件外，还应当具有相应的组织管理能力。"
+    },
+    {
+      "number": 30,
+      "part": "学前教育机构依法向家长收取的费用",
+      "rule": "本条对该类费用并行要求专款专用和任何单位不得调控",
+      "claim": "在本条适用范围内，即使费用专款专用，单位调控仍导致本条全部要求未获满足",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市学前教育管理条例».earmarkedUseDoesNotPermitReallocation",
+      "text": "第三十条　学前教育机构依法向家长收取的费用必须专款专用，任何单位不得调控。"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "太原市学校安全条例",
+  "authority": "太原市人民代表大会常务委员会",
+  "version": "索引公布日 2023-04-10，施行日 2023-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181883217dd01888964f60f7dd4",
+  "total": 57,
+  "articles": [
+    {
+      "number": 29,
+      "part": "第二款",
+      "rule": "租用社会车辆时需要相应资质、租赁协议或运输合同及明确安全责任",
+      "claim": "在有资质且责任明确时，两种合同可以任选其一",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市学校安全条例».transportContractSufficesWithQualificationAndResponsibilities",
+      "text": "第二十九条　学校使用校车接送学生的，应当按照国家和省有关规定，建立健全[校车安全管理制度](https://baike.sogou.com/lemma/ShowInnerLink.htm?lemmaId=47029209&ss_c=ssc.citiao.link)，加强安全教育和管理，保障学生乘车安全。\n学校租用社会车辆的，应当选择具有相应资质的服务单位，签订租赁协议或者运输合同，明确安全责任。"
+    },
+    {
+      "number": 38,
+      "part": "发现学生未正常出勤后的通报",
+      "rule": "发现未正常出勤后应及时告知监护人，必要时还需向公安机关报告",
+      "claim": "必要时仅告知监护人仍未完成所要求的通报",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市学校安全条例».guardianNoticeAloneInsufficientWhenReportNeeded",
+      "text": "第三十八条　学校应当建立健全学生安全信息通报制度，加强学生考勤管理，发现学生未正常出勤时，应当及时告知监护人，必要时向公安机关报告。"
+    }
+  ]
+}

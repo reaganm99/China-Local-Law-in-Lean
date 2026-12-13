@@ -1,0 +1,25 @@
+{
+  "title": "石家庄市公共场所禁止吸烟的规定",
+  "authority": "石家庄市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc612777930161287c2e313801",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161287c2e313801",
+  "total": 14,
+  "articles": [
+    {
+      "number": 7,
+      "part": "禁烟场所举报权",
+      "rule": "抽取进入禁烟公共场所的公民对违反本规定行为的举报权。",
+      "claim": "在所建模情形中，尚未要求吸烟者停止不妨碍举报。",
+      "theorem": "LocalLaw.«河北省».«石家庄市».«石家庄市公共场所禁止吸烟的规定».priorStopRequestDoesNotConditionReporting",
+      "text": "第七条　进入禁止吸烟的公共场所的公民享有下列权利：\n（一）要求吸烟者停止吸烟；\n（二）要求公共场所的所在单位履行禁烟的职责；\n（三）向各级爱国卫生运动委员会办公室举报违反本规定的行为。"
+    },
+    {
+      "number": 9,
+      "part": "禁烟工作表彰奖励",
+      "rule": "抽取单位或个人在公共场所禁烟工作中取得显著成绩的条件。",
+      "claim": "具有显著成绩的单位和个人均满足条文所列条件。",
+      "theorem": "LocalLaw.«河北省».«石家庄市».«石家庄市公共场所禁止吸烟的规定».qualifyingUnitsAndIndividualsBothReceiveRecognition",
+      "text": "第九条　市、县（市）区爱国卫生运动委员会对在公共场所禁止吸烟工作中做出显著成绩的单位和个人，应当给予表彰和奖励。"
+    }
+  ]
+}

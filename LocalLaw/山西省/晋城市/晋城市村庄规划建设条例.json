@@ -1,0 +1,25 @@
+{
+  "title": "晋城市村庄规划建设条例",
+  "authority": "晋城市人民代表大会常务委员会",
+  "version": "索引公布日 2019-12-06，施行日 2020-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017106674e6377f9",
+  "total": 40,
+  "articles": [
+    {
+      "number": 10,
+      "part": "普通规划期限",
+      "rule": "通常期限为十五年，自规划批准时起算",
+      "claim": "普通规划在批准满十五年时届满",
+      "theorem": "LocalLaw.«山西省».«晋城市».«晋城市村庄规划建设条例».ordinaryPlanMaturesAtFifteen",
+      "text": "第十条　村庄规划的规划期限一般为十五年，自规划批准之日起计算。"
+    },
+    {
+      "number": 29,
+      "part": "金融服务鼓励",
+      "rule": "鼓励各类金融机构创新服务模式以支持农业农村发展",
+      "claim": "具备机构、创新服务和农业农村发展支持三项要素的情形属于条文鼓励范围",
+      "theorem": "LocalLaw.«山西省».«晋城市».«晋城市村庄规划建设条例».innovativeRuralFinanceEncouraged",
+      "text": "第二十九条　鼓励和支持各类金融机构创新服务模式，为农业农村发展提供金融支持。"
+    }
+  ]
+}

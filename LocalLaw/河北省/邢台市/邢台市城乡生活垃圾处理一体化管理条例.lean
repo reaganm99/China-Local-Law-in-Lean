@@ -1,0 +1,43 @@
+import Std
+
+/- 《邢台市城乡生活垃圾处理一体化管理条例》
+邢台市人民代表大会常务委员会 · 索引公布日 2019-01-23，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01688352e3d11988
+-/
+
+namespace LocalLaw.«河北省».«邢台市».«邢台市城乡生活垃圾处理一体化管理条例»
+
+/- 原文
+第二十四条　市、县级人民政府应当积极探索生活垃圾分类新模式，城镇地区财政部门应当在年度预算中列支专项费用，作为开展生活垃圾分类和低价值回收物回收的激励资金。
+-/
+
+/- 城镇地区财政部门的专项费用安排。在年度预算中列支专项费用，用于生活垃圾分类及低价值回收物回收激励 -/
+def incentiveBudgetMet (annualSpecialExpense fundsSorting fundsLowValueRecovery : Bool) : Bool :=
+  annualSpecialExpense && fundsSorting && fundsLowValueRecovery
+
+theorem omittingRecoveryIncentiveFails (annualSpecialExpense fundsSorting : Bool) :
+    incentiveBudgetMet annualSpecialExpense fundsSorting false = false := by
+  simp [incentiveBudgetMet]
+
+example : incentiveBudgetMet true true true = true := by decide
+example : incentiveBudgetMet false true true = false := by decide
+
+/- 原文
+第三十九条　违反本条例第二十三条第二款规定，未按规定缴纳垃圾处理费的，由市、县级人民政府环境卫生行政主管部门责令限期缴纳。逾期不缴纳的，对单位处应当缴纳的垃圾处理费三倍以下且不超过三万元的罚款；对个人处应当缴纳的生活垃圾处理费三倍以下且不超过一千元的罚款。
+-/
+
+/- 对责令限期缴费后仍逾期未缴者的罚款上限。逾期未缴才适用此罚款，单位上限为应缴费三倍与三万元的较小值，个人上限为应缴费三倍与一千元的较小值，金额按元建模 -/
+def overdueFineCap (orderedToPay overdueUnpaid isUnit : Bool) (fee : Nat) : Option Nat :=
+  if orderedToPay && overdueUnpaid then
+    some (min (3 * fee) (if isUnit then 30000 else 1000))
+  else none
+
+theorem unitFineCapRespectsBothLimits (fee : Nat) :
+    ∃ cap, overdueFineCap true true true fee = some cap ∧ cap ≤ 3 * fee ∧ cap ≤ 30000 := by
+  exact ⟨min (3 * fee) 30000, rfl, Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+
+example : overdueFineCap true true false 500 = some 1000 := by decide
+example : overdueFineCap true true true 8000 = some 24000 := by decide
+example : overdueFineCap true false false 500 = none := by decide
+
+end LocalLaw.«河北省».«邢台市».«邢台市城乡生活垃圾处理一体化管理条例»

@@ -1,0 +1,17 @@
+{
+  "title": "忻州市地热水资源保护条例",
+  "authority": "忻州市人民代表大会常务委员会",
+  "version": "索引公布日 2023-04-06，施行日 2023-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818187c2962001882cee6d6c1011",
+  "total": 31,
+  "articles": [
+    {
+      "number": 4,
+      "part": "地热水资源所有权",
+      "rule": "以土地所有权人和使用权人为独立参数，地热水所有权统一归国家",
+      "claim": "即使土地所有权人和使用权人都变更，地热水资源仍归国家",
+      "theorem": "LocalLaw.«山西省».«忻州市».«忻州市地热水资源保护条例».ownership_invariant_under_land_rights_changes",
+      "text": "第四条　地热水资源属于国家所有，不因其所依附的土地所有权和使用权的不同而改变。"
+    }
+  ]
+}

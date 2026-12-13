@@ -1,0 +1,25 @@
+{
+  "title": "忻州市机动车停车管理条例",
+  "authority": "忻州市人民代表大会常务委员会",
+  "version": "索引公布日 2022-01-18，施行日 2022-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081817fbb5c82017fd8c8e6b7580e",
+  "total": 29,
+  "articles": [
+    {
+      "number": 18,
+      "part": "单位内部停车场错时开放",
+      "rule": "安全管理条件和非工作时间同时具备时，允许错时向社会开放。",
+      "claim": "工作时间不能满足本条的错时开放条件，即使具备安全管理条件。",
+      "theorem": "LocalLaw.«山西省».«忻州市».«忻州市机动车停车管理条例».workHoursExcludeStaggeredOpening",
+      "text": "第十八条　具备安全管理条件的单位内部停车场，非工作时间可以错时向社会开放。"
+    },
+    {
+      "number": 22,
+      "part": "停车费减免",
+      "rule": "消防、救护、应急抢险、军警和城市管理作业车辆免收停车费，制式执法车辆须执行公务。",
+      "claim": "制式执法车辆是否符合本条免收停车费条件随是否执行公务而变。",
+      "theorem": "LocalLaw.«山西省».«忻州市».«忻州市机动车停车管理条例».officialDutyControlsMarkedEnforcementExemption",
+      "text": "第二十二条　各类停车场应当对消防车、救护车、应急抢险车、军警车辆、执行公务的制式执法车辆、城市管理作业车免收停车费。"
+    }
+  ]
+}

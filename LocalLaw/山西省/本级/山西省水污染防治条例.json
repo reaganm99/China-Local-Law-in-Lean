@@ -1,0 +1,25 @@
+{
+  "title": "山西省水污染防治条例",
+  "authority": "山西省人民代表大会常务委员会",
+  "version": "索引公布日 2019-07-31，施行日 2019-10-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172f88a10281cd9",
+  "total": 59,
+  "articles": [
+    {
+      "number": 6,
+      "part": "河长制分级分段组织",
+      "rule": "省、市、县、乡对本行政区域内河流、湖泊分级分段组织相关治理工作",
+      "claim": "四级各自对辖区内河流、湖泊适用分级分段组织规则",
+      "theorem": "LocalLaw.«山西省».«本级».«山西省水污染防治条例».allFourLevelsCoverLocalRiversAndLakes",
+      "text": "第六条　省、市、县、乡实行河长制，分级分段组织领导本行政区域河流、湖泊的水资源保护、水域岸线管理、水污染防治、水环境治理、水生态修复、水环境风险防控等工作。"
+    },
+    {
+      "number": 26,
+      "part": "道路交通除雪铲冰",
+      "rule": "机械及人工除雪为主，使用融雪剂时仅作辅助并严格控制用量",
+      "claim": "凡以融雪剂作辅助的合规作业，均以机械及人工除雪为主并控制用量",
+      "theorem": "LocalLaw.«山西省».«本级».«山西省水污染防治条例».supplementalDeicerRequiresPrimaryRemovalAndControl",
+      "text": "第二十六条　道路交通除雪铲冰作业应当以机械及人工除雪为主、融雪剂融雪为辅，严格控制融雪剂使用量，减少融雪剂对水环境的影响。"
+    }
+  ]
+}

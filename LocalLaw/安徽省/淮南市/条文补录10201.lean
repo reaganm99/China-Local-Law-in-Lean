@@ -1,0 +1,30 @@
+import LocalLaw.CitedTriggers
+
+/- 只核对与本法规同一版本的引条前件。所引条款是否适用、是否违反以及其余前提
+均以同一事项的外部核验为准，未逐项引用时要求按所指整体提供证据。
+后文中的程序与后果不作为既成事实。不能从本模型推定应当处罚或计算处罚金额。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.CitedTriggers
+open LocalLaw.Conditional (Fact)
+
+/- 《淮南市中小学校幼儿园规划建设条例》
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e96a6d28c9
+原文节选
+第十七条（节选）　违反本条例第五条规定，擅自变更中小学校、幼儿园布局专项规划的，分别由市、县（区）人民政府责令限期改正，并对有关责任人员依法给予行政处分。
+同版引条前件
+-/
+def check_1ac784f9fbd1_17 : Rule :=
+  ⟨⟨"1ac784f9fbd1", 5, 0, 0⟩, "擅自变更中小学校、幼儿园布局专项规划的，分别由市、县（区）人民政府责令限期改正，并对有关责任人员依法给予行政处分"⟩
+theorem rule_1ac784f9fbd1_17 (e : Evidence) :
+    review check_1ac784f9fbd1_17 e = .triggerMatched ↔
+      e.basis = check_1ac784f9fbd1_17.target ∧ e.applicable = .yes ∧ e.breach = .yes ∧
+      e.related = .yes ∧ e.conditions check_1ac784f9fbd1_17.remainder = .yes :=
+  trigger_iff check_1ac784f9fbd1_17 e
+example : tests check_1ac784f9fbd1_17 =
+    [.triggerMatched, .differentCitation, .differentCitation, .differentCitation,
+     .differentCitation, .outside, .pending, .noBreach, .pending, .unrelated, .pending,
+     .missingCondition, .pending] := by rfl
+
+end LocalLaw.Supplement

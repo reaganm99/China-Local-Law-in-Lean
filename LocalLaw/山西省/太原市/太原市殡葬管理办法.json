@@ -1,0 +1,25 @@
+{
+  "title": "太原市殡葬管理办法",
+  "authority": "太原市人民代表大会常务委员会",
+  "version": "施行日 1996-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161287169112f7d",
+  "total": 34,
+  "articles": [
+    {
+      "number": 22,
+      "part": "宗教仪式的场所条件",
+      "rule": "信教群众在丧事活动中举行宗教仪式，应使用县级以上人民政府批准的场所",
+      "claim": "适用场景下，批准机关为乡镇人民政府不能满足本条场所要求",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市殡葬管理办法».coveredRiteRequiresCountyOrHigherApproval",
+      "text": "第二十二条　信教群众在丧事活动中举行宗教仪式，应当在县级以上人民政府批准的场所内进行。"
+    },
+    {
+      "number": 31,
+      "part": "处罚救济方式",
+      "rule": "被处罚人对处罚决定不服的，可以依法申请行政复议或提起行政诉讼",
+      "claim": "被处罚且对决定不服的主体，两种法定救济路径均列入本条",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市殡葬管理办法».contestingPenaltyListsBothRemedies",
+      "text": "第三十一条　被处罚人对处罚决定不服的，可依法申请行政复议或者提起行政诉讼。"
+    }
+  ]
+}

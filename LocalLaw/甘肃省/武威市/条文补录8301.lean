@@ -1,0 +1,48 @@
+import LocalLaw.DraftingContext
+
+/- 按地方性法规的制定条款核对目的、各具名依据、概括引述和地方实际。
+同一名称的版本、地方范围及目的是否得到说明须另行核实。引述不表示效力判断。
+此处仅核对本条的制定背景，不对引述的其他法律建模。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.DraftingContext
+open LocalLaw.Conditional (Fact)
+
+/- 《武威市文明行为促进条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06699da4d294a
+原文节选
+第一条（节选）　为了培育和践行社会主义核心价值观，引导和促进文明行为，提升公民文明素养和全社会文明程度，根据有关法律、法规，结合本市实际，制定本条例。
+制定目的与概括依据核对
+-/
+def check_1b3c8297760d_1 : Rule :=
+  ⟨"培育和践行社会主义核心价值观，引导和促进文明行为，提升公民文明素养和全社会文明程度", [], some "有关法律、法规", "结合本市实际"⟩
+theorem rule_1b3c8297760d_1 (e : Point → Fact) :
+    review check_1b3c8297760d_1 e = .consistent ↔
+    e (.aim check_1b3c8297760d_1.purpose) = .yes ∧ e (.localFacts check_1b3c8297760d_1.locality) = .yes ∧
+    (∀ s ∈ check_1b3c8297760d_1.named, e (.title s) = .yes) ∧
+    (∀ s ∈ check_1b3c8297760d_1.general, e (.general s) = .yes) :=
+  consistent_iff check_1b3c8297760d_1 e
+example : tests check_1b3c8297760d_1 =
+    [.consistent, .pending, .mismatch, .mismatch, .pending, .mismatch,
+     .consistent, .consistent, .mismatch, .pending] := by rfl
+
+/- 《武威市防沙治沙条例》
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06696b6d419c5
+原文节选
+第一条（节选）　为了预防土地沙化，治理沙化土地，维护生态安全，促进经济社会可持续发展，根据《中华人民共和国生态环境法典》等有关法律、法规，结合本市实际，制定本条例。
+制定目的与混合依据核对
+-/
+def check_39c0eee88c4c_1 : Rule :=
+  ⟨"预防土地沙化，治理沙化土地，维护生态安全，促进经济社会可持续发展", ["中华人民共和国生态环境法典"], some "等有关法律、法规", "结合本市实际"⟩
+theorem rule_39c0eee88c4c_1 (e : Point → Fact) :
+    review check_39c0eee88c4c_1 e = .consistent ↔
+    e (.aim check_39c0eee88c4c_1.purpose) = .yes ∧ e (.localFacts check_39c0eee88c4c_1.locality) = .yes ∧
+    (∀ s ∈ check_39c0eee88c4c_1.named, e (.title s) = .yes) ∧
+    (∀ s ∈ check_39c0eee88c4c_1.general, e (.general s) = .yes) :=
+  consistent_iff check_39c0eee88c4c_1 e
+example : tests check_39c0eee88c4c_1 =
+    [.consistent, .pending, .mismatch, .mismatch, .pending, .mismatch,
+     .mismatch, .pending, .mismatch, .pending] := by rfl
+
+end LocalLaw.Supplement

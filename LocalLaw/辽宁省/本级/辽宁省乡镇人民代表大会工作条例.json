@@ -1,0 +1,25 @@
+{
+  "title": "辽宁省乡镇人民代表大会工作条例",
+  "authority": "辽宁省人民代表大会常务委员会",
+  "version": "索引公布日 2026-03-25，施行日 2026-03-25",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dd1c93fd54abb",
+  "total": 33,
+  "articles": [
+    {
+      "number": 21,
+      "part": "乡镇人大主席团责任",
+      "rule": "主席团须同时对本级人大负责并向其报告工作",
+      "claim": "即使已经报告，欠缺对本级人大负责仍不符合本条",
+      "theorem": "LocalLaw.«辽宁省».«本级».«辽宁省乡镇人民代表大会工作条例».reportingAloneInsufficient",
+      "text": "第二十一条　乡、镇人民代表大会主席团对本级人民代表大会负责并报告工作。"
+    },
+    {
+      "number": 32,
+      "part": "乡镇人大经费",
+      "rule": "人大会议经费和本级代表履职活动经费由本级财政开支",
+      "claim": "本级代表的活动经费在其履职时属于本级财政开支范围",
+      "theorem": "LocalLaw.«辽宁省».«本级».«辽宁省乡镇人民代表大会工作条例».officialActivityLocallyFunded",
+      "text": "第三十二条　乡、镇人民代表大会的会议经费及本级人民代表大会代表在履行代表职责时的各项活动经费，由本级财政开支。"
+    }
+  ]
+}

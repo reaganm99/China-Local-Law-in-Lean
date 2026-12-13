@@ -2,7 +2,7 @@
 
 [返回内蒙古自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **20 件**。其中 20 件合计 **522 条**，0 件条数待核。已开始 20 件，含 343 条规则和 8 条施行日。
+候选 **20 件**。其中 20 件合计 **522 条**，0 件条数待核。已开始 20 件，含 441 条规则和 8 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -39,6 +39,32 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+### [通辽市住宅小区公共休闲场地用电安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a056f7c19a7a52)
+
+索引公布日 2026-08-06，施行日 2026-09-01。
+
+> 第六条　供电企业履行提供住宅小区供配电方案和技术指导，以供用电合同为依托明确住宅小区公共休闲场地用电设施的产权分界点及运行安全责任，配合建设单位完成用电设施的报装、接电工作，参与用电设施的竣工验收，对产权范围内供用电衔接、计量装置安装、线路敷设等环节进行核验，参与用电安全事故的调查处理，提供技术鉴定意见和相关资料等职责。
+
+[第 6 条 · 供用电合同所依托明确的事项 · 查看 Lean 形式化](通辽市住宅小区公共休闲场地用电安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 供用电合同所依托明确的事项。产权分界点和运行安全责任均需明确 -/
+def contractClarifiesBoth (boundarySpecified responsibilitySpecified : Bool) : Bool :=
+  boundarySpecified && responsibilitySpecified
+
+theorem boundaryAloneIsInsufficient :
+    contractClarifiesBoth true false = false := by
+  rfl
+
+example : contractClarifiesBoth true true = true := by decide
+example : contractClarifiesBoth false true = false := by decide
 ```
 
 </details>
@@ -139,6 +165,726 @@ example : excludedFromFilmPreferences false true true true = false := by decide
 
 </details>
 
+### [通辽市城市供水条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018caf3a10142526)
+
+索引公布日 2023-12-04，施行日 2024-01-01。
+
+> 第十一条　老旧住宅小区二次供水设施、供水管网以及户表工程的改造，由市、旗县级人民政府组织住房和城乡建设主管部门和其他相关部门划定改造范围、编制改造计划、明确资金筹措方式和来源并逐步组织实施。改造完成并经验收合格的，由物业服务人、业主委员会或者其他代表业主的组织与城市供水单位签订移交管理协议，城市供水单位负责运行、维护和管理。
+
+[第 11 条 · 老旧住宅小区改造项目的管理移交 · 查看 Lean 形式化](通辽市城市供水条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 老旧住宅小区改造项目的管理移交。相关改造项目完成并经验收合格后，由物业服务人、业主委员会或者其他代表业主的组织与城市供水单位签订移交管理协议。 -/
+inductive OwnersRepresentative where
+  | propertyServiceProvider | ownersCommittee | otherRepresentativeOrganization
+
+def handoverAgreementDue (complete passedAcceptance : Bool) :
+    Option OwnersRepresentative → Bool
+  | some _ => complete && passedAcceptance
+  | none => false
+
+theorem completionAloneDoesNotTriggerHandover (representative : OwnersRepresentative) :
+    handoverAgreementDue true false (some representative) = false := rfl
+
+example : handoverAgreementDue true true (some .ownersCommittee) = true := rfl
+example : handoverAgreementDue false true (some .propertyServiceProvider) = false := rfl
+example : handoverAgreementDue true true none = false := rfl
+```
+
+</details>
+
+> 第二十一条　除对水质水量有特殊要求的用户使用自备井，应当经有管理权限的水行政主管部门批准外，禁止新建自备井。未经批准的和公共供水管网覆盖范围内的自备井，应当由旗县级人民政府有计划地关闭。
+
+[第 21 条 · 自备井新建禁令的例外 · 查看 Lean 形式化](通辽市城市供水条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自备井新建禁令的例外。对水质水量有特殊要求的用户须取得有管理权限的水行政主管部门批准，方可适用新建自备井禁令的例外。 -/
+def withinNewWellException (specialWaterRequirements competentApproval : Bool) : Bool :=
+  specialWaterRequirements && competentApproval
+
+theorem newWellExceptionNeedsApproval (specialWaterRequirements competentApproval : Bool) :
+    withinNewWellException specialWaterRequirements competentApproval = true ↔
+      specialWaterRequirements = true ∧ competentApproval = true := by
+  simp [withinNewWellException]
+
+example : withinNewWellException true true = true := rfl
+example : withinNewWellException true false = false := rfl
+example : withinNewWellException false true = false := rfl
+```
+
+</details>
+
+### [通辽市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbcc5c4944d3)
+
+索引公布日 2025-08-07，施行日 2025-08-07。
+
+> 第四十三条　运输建筑垃圾的车辆应当安装和使用行驶记录仪、装卸记录仪，有密闭运输机械装置或者密闭苫盖装置，在指定的地点装载和消纳建筑垃圾，并按照规定的路线、时间行驶。
+> 建筑施工企业运输建筑垃圾应当使用符合本条第一款规定条件的专用运输车辆。
+
+[第 43 条 · 车辆运输建筑垃圾 · 查看 Lean 形式化](通辽市城市市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 车辆运输建筑垃圾。车辆应安装并使用两种记录仪，配备任一种密闭装置，在指定地点装载和消纳，并遵守路线和时间；建筑施工企业还应使用专用运输车辆 -/
+structure WasteTransport where
+  usesInstalledTravelRecorder : Bool
+  usesInstalledLoadingRecorder : Bool
+  hasSealedMechanism : Bool
+  hasSealedCover : Bool
+  loadsAtDesignatedSite : Bool
+  disposesAtDesignatedSite : Bool
+  followsRoute : Bool
+  followsTime : Bool
+
+def wasteVehicleMeetsRequirements (trip : WasteTransport) : Bool :=
+  trip.usesInstalledTravelRecorder && trip.usesInstalledLoadingRecorder &&
+    (trip.hasSealedMechanism || trip.hasSealedCover) &&
+    trip.loadsAtDesignatedSite && trip.disposesAtDesignatedSite &&
+    trip.followsRoute && trip.followsTime
+
+def constructionEnterpriseMeetsTransportRule (trip : WasteTransport) (dedicated : Bool) : Bool :=
+  dedicated && wasteVehicleMeetsRequirements trip
+
+theorem constructionEnterpriseNeedsDedicatedVehicle (trip : WasteTransport) :
+    constructionEnterpriseMeetsTransportRule trip false = false := by rfl
+
+example : constructionEnterpriseMeetsTransportRule
+    ⟨true, true, false, true, true, true, true, true⟩ true = true := by decide
+example : constructionEnterpriseMeetsTransportRule
+    ⟨true, true, false, false, true, true, true, true⟩ true = false := by decide
+example : constructionEnterpriseMeetsTransportRule
+    ⟨true, true, true, false, true, true, true, true⟩ false = false := by decide
+```
+
+</details>
+
+### [通辽市城市排水条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570342383830)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第三十二条　市、旗县级人民政府排水主管部门应当在汛期前对公共排水设施进行全面检查，发现问题的，责成有关单位限期处理；加强对涵洞、隧道、老旧小区、地下空间等易涝区域的巡查，配备必要的强制排水设施和装备。
+
+[第 32 条 · 汛期前检查发现问题 · 查看 Lean 形式化](通辽市城市排水条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 汛期前检查发现问题。主管部门在汛期前全面检查公共排水设施，发现问题时责成有关单位限期处理 -/
+def mustDirectTimelyRemedy (preFloodPublicInspection problemFound : Bool) : Bool :=
+  preFloodPublicInspection && problemFound
+
+theorem inspection_finding_requires_deadline (problemFound : Bool) :
+    mustDirectTimelyRemedy true problemFound = problemFound := by
+  cases problemFound <;> rfl
+
+example : mustDirectTimelyRemedy true true = true := by decide
+example : mustDirectTimelyRemedy true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　本条例下列用语的含义：
+> （一）排水设施，是指雨污水管网、泵站、污水处理及其附属设施等。分为公共排水设施和自用排水设施，公共排水设施是指提供公共服务的排水设施，自用排水设施是指供本区域特定单位或者个体经营者专用的排水设施。
+> （二）排水户，是指工业、建筑、餐饮、医疗等排放产业废水、生活污水活动的单位、个体工商户。
+> （三）初期雨水，是指单场降雨初期产生的一定厚度的降雨径流，通常存在初期冲刷效应、污染物浓度较高等特点。
+
+[第 41 条 · 第二项排水户 · 查看 Lean 形式化](通辽市城市排水条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项排水户。排放产业废水或者生活污水的单位或个体工商户属于排水户 -/
+def isDrainageUser (unit individualBusiness industrialWastewater domesticSewage : Bool) :
+    Bool :=
+  (unit || individualBusiness) && (industrialWastewater || domesticSewage)
+
+theorem either_discharge_qualifies (individualBusiness industrialWastewater domesticSewage : Bool) :
+    isDrainageUser true individualBusiness industrialWastewater domesticSewage =
+      (industrialWastewater || domesticSewage) := by
+  rfl
+
+example : isDrainageUser false true false true = true := by decide
+example : isDrainageUser true false false false = false := by decide
+example : isDrainageUser false false true false = false := by decide
+```
+
+</details>
+
+### [通辽市城市行道树管理条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019dadad18bc01f7)
+
+索引公布日 2026-04-03，施行日 2026-05-01。
+
+> 第七条　选择行道树树种，应当符合下列规定：
+> （一）适应本地区自然条件、气候特征，抗风性、抗病性、抗旱性、抗污染性强且遮荫效果良好；
+> （二）优先选用经济合理、耐寒耐盐碱耐修剪、生命周期长的乡土树种；
+> （三）适当选用经过长期驯化、观赏价值高且表现良好的外来树种；
+> （四）避免选用易致人体过敏的树种。
+
+[第 7 条 · 树种选择第一项性状要求 · 查看 Lean 形式化](通辽市城市行道树管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 树种选择第一项性状要求。须适应本地自然条件、气候，并有抗风、抗病、抗旱、抗污染及良好遮荫性状 -/
+def baseTreeTraits (localNature localClimate wind disease drought pollution shade : Bool) : Bool :=
+  localNature && localClimate && wind && disease && drought && pollution && shade
+
+theorem poorShadeFails (localNature localClimate wind disease drought pollution : Bool) :
+    baseTreeTraits localNature localClimate wind disease drought pollution false = false := by
+  simp [baseTreeTraits]
+
+example : baseTreeTraits true true true true true true true = true := by decide
+example : baseTreeTraits true true true true false true true = false := by decide
+```
+
+</details>
+
+> 第十八条　违反本条例规定的行为，国务院《城市绿化条例》、《内蒙古自治区城镇绿化条例》等有关法律、法规已经作出具体处罚规定的，从其规定。
+> 违反本条例规定的行为，由市、旗县级人民政府负责城市绿化监督管理工作的部门实施处罚。
+
+[第 18 条 · 处罚规范选择及实施机关 · 查看 Lean 形式化](通辽市城市行道树管理条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚规范选择及实施机关。有其他法律法规已设具体处罚的从其规定，同时记录市级或旗县级城市绿化监管部门的实施资格 -/
+inductive AdministrativeLevel where
+  | city | bannerCounty | other
+  deriving DecidableEq
+
+inductive PenaltyReferral where
+  | followExistingProvision | noExternalReferral
+  deriving DecidableEq
+
+def penaltyHandling (level : AdministrativeLevel)
+    (urbanGreeningSupervisor existingSpecificPenalty : Bool) : Option PenaltyReferral :=
+  if urbanGreeningSupervisor && decide (level = .city ∨ level = .bannerCounty) then
+    some (if existingSpecificPenalty then .followExistingProvision else .noExternalReferral)
+  else none
+
+theorem cityDepartmentFollowsExternalPenalty :
+    penaltyHandling .city true true = some .followExistingProvision := by decide
+
+example : penaltyHandling .bannerCounty true false = some .noExternalReferral := by decide
+example : penaltyHandling .city false true = none := by decide
+```
+
+</details>
+
+### [通辽市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570166b03815)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第十条　露天煤矿煤层灭火、防火，在采矿权有效期内的，由开采企业负责，不在采矿权有效期或者无开采企业的，由旗县级人民政府负责。
+
+[第 10 条 · 露天煤矿煤层灭火与防火 · 查看 Lean 形式化](通辽市大气污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 露天煤矿煤层灭火与防火。采矿权有效且有开采企业的由企业负责，其余情形由旗县级人民政府负责 -/
+inductive FireDuty where
+  | enterprise
+  | countyGovernment
+  deriving DecidableEq
+
+def fireDuty (miningRightValid hasOperator : Bool) : FireDuty :=
+  if miningRightValid && hasOperator then .enterprise else .countyGovernment
+
+theorem countyResponsibility (valid operator : Bool) :
+    fireDuty valid operator = .countyGovernment ↔ valid = false ∨ operator = false := by
+  cases valid <;> cases operator <;> decide
+
+example : fireDuty true false = .countyGovernment := by decide
+example : fireDuty true true = .enterprise := by decide
+```
+
+</details>
+
+> 第十一条　禁止单位和个人从事下列影响大气环境质量的活动：
+> （一）侵占、损毁或者擅自移动、改变污染监测设施设备，指使干扰、破坏生态环境监测设施、设备或者篡改、人为操纵影响监测数据；
+> （二）在人口集中地区从事露天喷漆、喷涂、喷砂、制作玻璃钢以及其他散发有毒有害气体的作业；
+> （三）在居民住宅楼、未配套设立专用烟道的商住综合楼以及商住综合楼内与居住层相邻的商业楼层内新建、改建、扩建产生油烟、异味、废气的餐饮服务项目；
+> （四）餐饮服务经营者和单位食堂等采取排入住宅小区、绿化带、雨污管道或者暗管、地沟等方式排放餐饮油烟；
+> （五）在人口集中地区和其他依法需要特殊保护的区域焚烧沥青、油毡、橡胶、塑料、皮革、垃圾及其他产生有毒有害烟尘和恶臭气体的物质，在人口集中地区、机场周围、交通干线附近以及国家和自治区划定的其他区域和规定的时段露天焚烧秸秆、杂草、落叶、树枝等产生烟尘污染的物质；
+> （六）法律、法规规定的其他禁止从事的活动。
+
+[第 11 条 · 第三项 · 查看 Lean 形式化](通辽市大气污染防治条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项。在列举场所，新建、改建或扩建产生油烟、异味或废气的餐饮服务项目属于禁止活动 -/
+inductive FoodProjectLocation where
+  | residential
+  | mixedWithoutDedicatedFlue
+  | mixedCommercialAdjacentToResidence
+  | other
+
+def listedFoodProjectLocation : FoodProjectLocation → Bool
+  | .other => false
+  | _ => true
+
+def prohibitedFoodProject (location : FoodProjectLocation)
+    (newAlteredOrExpanded fumes odors exhaust : Bool) : Bool :=
+  listedFoodProjectLocation location && newAlteredOrExpanded && (fumes || odors || exhaust)
+
+theorem foodProjectEmissions (location : FoodProjectLocation)
+    (fumes odors exhaust : Bool) (listed : listedFoodProjectLocation location = true) :
+    prohibitedFoodProject location true fumes odors exhaust = true ↔
+      fumes = true ∨ odors = true ∨ exhaust = true := by
+  unfold prohibitedFoodProject
+  rw [listed]
+  cases fumes <;> cases odors <;> cases exhaust <;> decide
+
+example : prohibitedFoodProject .mixedWithoutDedicatedFlue true false true false = true := by decide
+example : prohibitedFoodProject .other true true true true = false := by decide
+example : prohibitedFoodProject .residential false true false false = false := by decide
+```
+
+</details>
+
+### [通辽市政务服务便民热线条例](https://flk.npc.gov.cn/detail?id=ff8081819150458d019192d1f8b818c3)
+
+索引公布日 2024-08-01，施行日 2024-09-01。
+
+> 第八条　诉求人可以通过语音、文字、图片、视频等形式向热线提出诉求并有权了解诉求办理情况。
+> 诉求人提出诉求不受非法干预、压制和打击报复，涉及的个人信息、个人隐私、商业秘密等依法受到保护。
+> 诉求人对热线工作人员的服务态度、工作效率和工作作风等，有权如实进行评价、投诉和举报。
+
+[第 8 条 · 热线工作人员服务评价 · 查看 Lean 形式化](通辽市政务服务便民热线条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 热线工作人员服务评价。诉求人有权就热线工作人员的服务态度、工作效率和工作作风如实进行评价、投诉和举报。 -/
+inductive FeedbackTopic
+  | serviceAttitude | efficiency | workingStyle | other
+  deriving DecidableEq
+
+def ListedFeedbackTopic : FeedbackTopic → Bool
+  | .serviceAttitude | .efficiency | .workingStyle => true
+  | .other => false
+
+def ListedStaffFeedbackProtected
+    (isRequester truthful : Bool) (topic : FeedbackTopic) : Prop :=
+  isRequester = true ∧ truthful = true ∧ ListedFeedbackTopic topic = true
+
+theorem truthfulFeedbackOnListedTopic {requester truthful : Bool} {topic : FeedbackTopic}
+    (hr : requester = true) (ht : truthful = true)
+    (listed : ListedFeedbackTopic topic = true) :
+    ListedStaffFeedbackProtected requester truthful topic :=
+  ⟨hr, ht, listed⟩
+
+example : ListedStaffFeedbackProtected true true .efficiency := by
+  unfold ListedStaffFeedbackProtected
+  decide
+example : ¬ ListedStaffFeedbackProtected true false .workingStyle := by
+  unfold ListedStaffFeedbackProtected
+  decide
+```
+
+</details>
+
+> 第十一条　下列事项热线不予受理，热线工作机构应当向诉求人做好合理引导和解释：
+> （一）不属于本市行政管辖范围的；
+> （二）已经或者依法应当通过诉讼、仲裁、纪检监察、行政复议、政府信息公开等程序解决的；
+> （三）已经进入信访渠道的；
+> （四）涉及国家秘密、商业秘密、个人隐私的；
+> （五）违背公序良俗的；
+> （六）正在办理过程中或者已经办理完毕的诉求，同一诉求人无新情况、新理由重复提出相同诉求的；
+> （七）其他违反法律、法规和规章规定的事项。
+
+[第 11 条 · 同一诉求人重复诉求的不受理及引导解释 · 查看 Lean 形式化](通辽市政务服务便民热线条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同一诉求人重复诉求的不受理及引导解释。正在办理或已经办理完毕的相同诉求，同一诉求人无新情况和新理由重复提出时，热线不予受理，热线工作机构应当合理引导和解释。 -/
+def RepeatRequestGuidanceRequired
+    (pending resolved sameRequester sameRequest newCircumstances newReason : Bool) : Prop :=
+  (pending = true ∨ resolved = true) ∧ sameRequester = true ∧
+    sameRequest = true ∧ newCircumstances = false ∧ newReason = false
+
+theorem repeatWithNewReasonOutsideThisGround
+    {pending resolved sameRequester sameRequest newCircumstances : Bool} :
+    ¬ RepeatRequestGuidanceRequired pending resolved sameRequester sameRequest
+      newCircumstances true := by
+  intro excluded
+  exact Bool.noConfusion excluded.2.2.2.2
+
+example : RepeatRequestGuidanceRequired false true true true false false := by
+  unfold RepeatRequestGuidanceRequired
+  decide
+example : ¬ RepeatRequestGuidanceRequired true false true true false true := by
+  unfold RepeatRequestGuidanceRequired
+  decide
+```
+
+</details>
+
+### [通辽市早夜市管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b494cc3bd17b5)
+
+索引公布日 2025-12-05，施行日 2025-12-31。
+
+> 第六条　市、旗县级人民政府城市管理综合行政执法部门牵头开展早夜市行政执法，负责对早夜市及周边的环境卫生、经营秩序等进行监督管理。
+> 公安机关负责对早夜市及其周边治安秩序、道路交通秩序进行监督管理，在早夜市周边合理施划限时停车泊位，在早夜市起止点设置限时停放车辆交通标志。
+> 市场监督管理部门负责对早夜市食品安全、交易秩序、经营范围等进行监督管理。
+> 消防救援机构负责对早夜市消防安全进行综合监督管理，指导镇人民政府、街道办事处对辖区内早夜市开展消防安全检查和宣传教育。
+> 农牧部门负责对早夜市动物产品经营、加工等活动中的动物防疫实施监督管理。
+> 卫生健康部门负责做好早夜市突发公共卫生事件处置等工作。
+> 发展改革、财政、住房和城乡建设、生态环境、应急管理、文化和旅游、民政、人力资源和社会保障、司法行政、网信等部门根据各自职责，依法做好相关工作。
+
+[第 6 条 · 早夜市综合执法牵头 · 查看 Lean 形式化](通辽市早夜市管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 早夜市综合执法牵头。市、旗县级政府的城市管理综合行政执法部门牵头开展早夜市行政执法 -/
+inductive MarketGovernmentLevel where
+  | city | bannerCounty | town
+
+def leadsMarketEnforcement (level : MarketGovernmentLevel)
+    (urbanManagementEnforcement : Bool) : Bool :=
+  match level with
+  | .city | .bannerCounty => urbanManagementEnforcement
+  | .town => false
+
+theorem marketEnforcementLeadLevels (level : MarketGovernmentLevel) (urban : Bool) :
+    leadsMarketEnforcement level urban = true ↔
+      (level = .city ∨ level = .bannerCounty) ∧ urban = true := by
+  cases level <;> simp [leadsMarketEnforcement]
+
+example : leadsMarketEnforcement .bannerCounty true = true := rfl
+example : leadsMarketEnforcement .town true = false := rfl
+```
+
+</details>
+
+> 第十条　违反本条例规定的行为，依照有关法律、法规的规定予以处罚。
+
+[第 10 条 · 违规行为的处罚依据 · 查看 Lean 形式化](通辽市早夜市管理条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违规行为的处罚依据。违规行为按照有关法律、法规的规定予以处罚 -/
+def marketPenaltyConditions (ordinanceViolation applicablePenaltyProvision : Bool) : Bool :=
+  ordinanceViolation && applicablePenaltyProvision
+
+theorem marketPenaltyNeedsExternalProvision (violation : Bool) :
+    marketPenaltyConditions violation false = false := by
+  simp [marketPenaltyConditions]
+
+example : marketPenaltyConditions true true = true := rfl
+example : marketPenaltyConditions true false = false := rfl
+```
+
+</details>
+
+### [通辽市极端天气应对条例](https://flk.npc.gov.cn/detail?id=ff808181844230ec01853f284bfa2ea0)
+
+索引公布日 2022-09-30，施行日 2022-11-01。
+
+> 第四条　市、旗县级人民政府统一领导本行政区域内极端天气应对工作，将极端天气应对纳入本级国民经济和社会发展规划，所需经费纳入本级财政预算。
+
+[第 4 条 · 市和旗县级政府的规划及预算职责 · 查看 Lean 形式化](通辽市极端天气应对条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市和旗县级政府的规划及预算职责。市、旗县级政府统一领导本行政区域内极端天气应对，将应对纳入本级发展规划，并将所需经费纳入本级财政预算。 -/
+def fulfillsLeadershipPlanningBudget
+    (localLeadership ownLevelPlanning ownLevelBudget : Bool) : Bool :=
+  localLeadership && ownLevelPlanning && ownLevelBudget
+
+theorem leadershipPlanningAndBudget (localLeadership ownLevelPlanning ownLevelBudget : Bool)
+    (fulfilled : fulfillsLeadershipPlanningBudget localLeadership ownLevelPlanning ownLevelBudget = true) :
+    localLeadership = true ∧ ownLevelPlanning = true ∧ ownLevelBudget = true := by
+  simpa [fulfillsLeadershipPlanningBudget, and_assoc] using fulfilled
+
+example : fulfillsLeadershipPlanningBudget true true true = true := rfl
+example : fulfillsLeadershipPlanningBudget true true false = false := rfl
+example : fulfillsLeadershipPlanningBudget true false true = false := rfl
+```
+
+</details>
+
+> 第六条　苏木乡镇人民政府、街道办事处负责极端天气先期处置、基层动员、抗灾自救、灾情调查等应对工作，健全极端天气应对网格机制，明确极端天气应对机构和人员，协助专业应急救援队伍开展救援。
+
+[第 6 条 · 基层网格机制和机构人员职责 · 查看 Lean 形式化](通辽市极端天气应对条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层网格机制和机构人员职责。苏木乡镇人民政府、街道办事处应健全极端天气应对网格机制，并明确极端天气应对机构和人员。 -/
+def fulfillsGridOrganization (gridMechanism assignedOffice assignedPersonnel : Bool) : Bool :=
+  gridMechanism && assignedOffice && assignedPersonnel
+
+theorem gridAndOfficeStillRequirePersonnel (assignedPersonnel : Bool) :
+    fulfillsGridOrganization true true assignedPersonnel = assignedPersonnel := rfl
+
+example : fulfillsGridOrganization true true true = true := rfl
+example : fulfillsGridOrganization true true false = false := rfl
+example : fulfillsGridOrganization true false true = false := rfl
+```
+
+</details>
+
+### [通辽市校外托管机构管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a29a343731138)
+
+索引公布日 2025-10-11，施行日 2025-10-31。
+
+> 第五条　负有校外托管机构监督管理职责的部门和机构，依照下列规定履行职责：
+> （一）市场监督管理部门负责营利性校外托管机构的市场主体登记，对食品安全以及职责范围内的事项进行监督管理；
+> （二）民政部门负责非营利性校外托管机构的民办非企业单位登记以及职责范围内的监督管理；
+> （三）行政审批部门负责相对集中行政许可权地区营利性校外托管机构的市场主体登记和非营利性校外托管机构的民办非企业单位登记；
+> （四）教育行政部门负责督促学校及时掌握学生参加校外托管机构的情况，定期收集汇总后通报本级人民政府负有校外托管机构监督管理职责的其他部门和机构；
+> （五）公安机关负责校外托管机构及其周边区域的治安、道路交通秩序，监督、指导校外托管机构开展安全技术防范和内部治安保卫工作，为校外托管机构从业人员查询违法犯罪记录信息提供服务；公安派出所按照国家有关规定，开展日常消防监督检查和消防宣传教育；
+> （六）住房和城乡建设部门负责校外托管机构建筑工程施工质量安全、消防设计审查验收及验收备案的监督管理，督促指导燃气经营企业对校外托管机构燃气设施进行安全检查；
+> （七）消防救援机构负责校外托管机构的消防安全综合监督管理，指导苏木乡镇人民政府、街道办事处对辖区内校外托管机构开展消防安全检查和消防宣传教育；
+> （八）卫生健康部门负责校外托管机构的饮用水卫生、传染病防控等的监督管理，为从业人员提供健康检查服务；
+> （九）其他相关部门按照各自职责做好校外托管机构的监督管理工作。
+
+[第 5 条 · 第一至三项登记职责 · 查看 Lean 形式化](通辽市校外托管机构管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一至三项登记职责。相对集中行政许可权地区由行政审批部门办理登记，其他地区依营利性质区分市场监督管理与民政部门 -/
+inductive RegistrationAuthority where
+  | marketRegulation | civilAffairs | administrativeApproval
+  deriving DecidableEq
+
+def registrationAuthority (centralized forProfit : Bool) : RegistrationAuthority :=
+  if centralized then .administrativeApproval
+  else if forProfit then .marketRegulation
+  else .civilAffairs
+
+theorem registrationAuthority_isApproval_iff (centralized forProfit : Bool) :
+    registrationAuthority centralized forProfit = .administrativeApproval ↔
+      centralized = true := by
+  cases centralized <;> cases forProfit <;> decide
+
+example : registrationAuthority true false = .administrativeApproval := by decide
+example : registrationAuthority false true ≠ .administrativeApproval := by decide
+example : registrationAuthority false false = .civilAffairs := by decide
+```
+
+</details>
+
+> 第二十一条　未经登记从事校外托管服务或者在登记时提供虚假材料的，由市场监督管理或者民政部门依法予以查处。
+> 校外托管机构在托管活动中违反食品安全、建筑、消防等法律、法规和规章规定的，由市场监督管理、住房和城乡建设等部门和消防救援机构依法查处，涉及多部门和机构职责的，依法联合查处。
+
+[第 21 条 · 第一款登记违法查处 · 查看 Lean 形式化](通辽市校外托管机构管理条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款登记违法查处。未经登记提供托管服务或者在登记时提供虚假材料，触发市场监督管理或民政部门查处 -/
+def registrationEnforcement (providesService registered falseFiling : Bool) : Bool :=
+  (providesService && !registered) || falseFiling
+
+theorem registrationEnforcement_iff (providesService registered falseFiling : Bool) :
+    registrationEnforcement providesService registered falseFiling = true ↔
+      (providesService = true ∧ registered = false) ∨ falseFiling = true := by
+  cases providesService <;> cases registered <;> cases falseFiling <;> decide
+
+example : registrationEnforcement true false false = true := by decide
+example : registrationEnforcement false true true = true := by decide
+example : registrationEnforcement true true false = false := by decide
+```
+
+</details>
+
+### [通辽市沙化土地治理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05702cc15382d)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第十一条　市、旗县级、苏木乡镇人民政府在沙化土地治理中应当按照适地适树适草原则，选择抗逆性强的优良树种、草种，科学造林种草，对已经栽植的大面积人工纯林逐步进行混交林改造。
+
+[第 11 条 · 沙化土地治理中的林分改造 · 查看 Lean 形式化](通辽市沙化土地治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 沙化土地治理中的林分改造。适用人民政府在沙化土地治理中对已栽植的大面积人工纯林逐步进行混交林改造。 -/
+def article11ConversionRequired
+    (coveredGovernment desertificationTreatment planted large artificialPureStand : Bool) : Bool :=
+  coveredGovernment && desertificationTreatment && planted && large && artificialPureStand
+
+theorem existingLargePlantationNeedsConversion :
+    article11ConversionRequired true true true true true = true := by decide
+
+example : article11ConversionRequired true true true false true = false := by decide
+example : article11ConversionRequired true false true true true = false := by decide
+```
+
+</details>
+
+### [通辽市移风易俗条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a641243e42e3d)
+
+索引公布日 2023-08-03，施行日 2023-10-01。
+
+> 第二十五条　对拒不执行本条例有关规定的，或者以暴力抗拒监督、检查的，或者打击报复投诉人、举报人的，依照相关法律法规规定处理。
+
+[第 25 条 · 第二十五条 · 查看 Lean 形式化](通辽市移风易俗条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十五条。分别记录拒不执行、以暴力抗拒监督或检查、打击报复投诉人或举报人三类转按相关法律法规处理的情形 -/
+def article25Referral (refusal violence opposesSupervision opposesInspection
+    retaliationAgainstComplainant retaliationAgainstInformant : Bool) : Bool :=
+  refusal || (violence && (opposesSupervision || opposesInspection)) ||
+    retaliationAgainstComplainant || retaliationAgainstInformant
+
+theorem retaliationAgainstInformantTriggersReferral :
+    article25Referral false false false false false true = true := by decide
+
+example : article25Referral false true false true false false = true := by decide
+example : article25Referral false false true true false false = false := by decide
+```
+
+</details>
+
+### [通辽市罕山国家级自然保护区条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196618f7a9f1e02)
+
+索引公布日 2025-04-10，施行日 2025-04-10。
+
+> 第十一条　实验区可以从事科学研究、教学实习、参观考察、旅游以及驯化、繁殖珍稀、濒危野生动植物等活动。
+> 合法持有草原承包经营权证或者依法取得草原经营权的单位和个人，按照保护区管理机构的规定，可以在实验区割草。
+
+[第 11 条 · 实验区割草 · 查看 Lean 形式化](通辽市罕山国家级自然保护区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实验区割草。在实验区内，合法持有草原承包经营权证或者依法取得草原经营权的单位和个人，按照保护区管理机构的规定，可以割草。 -/
+def mayMowInExperimentalZone
+    (inExperimentalZone compliesWithAuthorityRules holdsLawfulCertificate hasLawfulOperatingRight : Bool) : Bool :=
+  inExperimentalZone && compliesWithAuthorityRules && (holdsLawfulCertificate || hasLawfulOperatingRight)
+
+theorem mow_with_either_lawful_basis (certificate operatingRight : Bool)
+    (basis : certificate = true ∨ operatingRight = true) :
+    mayMowInExperimentalZone true true certificate operatingRight = true := by
+  rcases basis with h | h
+  · simp [mayMowInExperimentalZone, h]
+  · simp [mayMowInExperimentalZone, h]
+
+example : mayMowInExperimentalZone true true true false = true := rfl
+example : mayMowInExperimentalZone true true false true = true := rfl
+example : mayMowInExperimentalZone true true false false = false := rfl
+example : mayMowInExperimentalZone true false true false = false := rfl
+example : mayMowInExperimentalZone false true false true = false := rfl
+```
+
+</details>
+
+### [通辽市蒙医正骨保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601966190811c4975)
+
+索引公布日 2025-04-10，施行日 2025-04-10。
+
+> 第十三条　蒙医正骨医疗机构、科研机构应当依法开展活动，申请和合法使用知识产权，登记和使用技术秘密，不得侵犯其他权利人的知识产权、技术秘密。
+> 蒙医正骨知识产权可以依法转让，也可以作为智力要素作价出资，参与开发和利益分配。
+
+[第 13 条 · 知识产权保护 · 查看 Lean 形式化](通辽市蒙医正骨保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 知识产权保护。相关机构应依法申请和合法使用知识产权、登记和使用技术秘密，并尊重其他权利人的知识产权和技术秘密。 -/
+def rightsProtectionMet (coveredInstitution lawfulHandling violatesIP violatesTradeSecret : Bool) : Bool :=
+  !coveredInstitution || (lawfulHandling && !violatesIP && !violatesTradeSecret)
+
+theorem third_party_rights_both_protected
+    (lawfulHandling violatesIP violatesTradeSecret : Bool)
+    (h : rightsProtectionMet true lawfulHandling violatesIP violatesTradeSecret = true) :
+    violatesIP = false ∧ violatesTradeSecret = false := by
+  cases lawfulHandling <;> cases violatesIP <;> cases violatesTradeSecret <;>
+    simp_all [rightsProtectionMet]
+
+example : rightsProtectionMet true true false false = true := by decide
+example : rightsProtectionMet true true false true = false := by decide
+```
+
+</details>
+
+### [通辽市蒙古族音乐类非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190952c593616d1)
+
+索引公布日 2024-06-06，施行日 2024-06-06。
+
+> 第三条　蒙古族音乐类非物质文化遗产是中华优秀传统文化的重要组成部分。
+> 蒙古族音乐类非物质文化遗产的保护，应当坚持中国共产党的领导，以铸牢中华民族共同体意识为工作主线，充分挖掘文化遗产所承载蕴含的中华优秀传统文化精华，积极传播更多承载中华文化、中国精神的价值符号和文化产品。
+
+[第 3 条 · 蒙古族音乐类非物质文化遗产保护 · 查看 Lean 形式化](通辽市蒙古族音乐类非物质文化遗产保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 蒙古族音乐类非物质文化遗产保护。将第二款四项要求作为合取。 -/
+def protectionPrinciples (partyLeadership communityFocus culturalStudy dissemination : Bool) : Bool :=
+  partyLeadership && communityFocus && culturalStudy && dissemination
+
+theorem protectionRequiresCommunityFocus (leadership study spread : Bool) :
+    protectionPrinciples leadership false study spread = false := by
+  simp [protectionPrinciples]
+
+example : protectionPrinciples true true true true = true := by decide
+example : protectionPrinciples true true false true = false := by decide
+```
+
+</details>
+
+> 第九条　蒙古族音乐类非物质文化遗产项目保护单位、传承人可以免费使用文化馆、文化站和文化室等公立文化场所，开展传承、传播等活动。
+
+[第 9 条 · 蒙古族音乐类非物质文化遗产项目 · 查看 Lean 形式化](通辽市蒙古族音乐类非物质文化遗产保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 蒙古族音乐类非物质文化遗产项目。把免费使用资格建模为主体、场所与用途三项条件。 -/
+def eligibleForFreeUse (protectionUnit inheritor publicVenue coveredActivity : Bool) : Bool :=
+  (protectionUnit || inheritor) && publicVenue && coveredActivity
+
+theorem freeUseRequiresPublicVenue (unit inheritor activity : Bool) :
+    eligibleForFreeUse unit inheritor false activity = false := by
+  simp [eligibleForFreeUse]
+
+example : eligibleForFreeUse false true true true = true := by decide
+example : eligibleForFreeUse true false true false = false := by decide
+```
+
+</details>
+
 ### [通辽市蒙药保护发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019661914c6b1e34)
 
 索引公布日 2025-04-10，施行日 2025-04-10。
@@ -207,6 +953,81 @@ example : basicLanguageSatisfied false true = false := rfl
 
 </details>
 
+### [通辽市饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05701f21d381b)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第三条　本条例所称饮用水水源是指通过公共供水系统，向城乡居民提供生活饮用水的地下水源和地表水源，包括现用、备用和规划的饮用水水源。
+
+[第 3 条 · 饮用水水源的定义 · 查看 Lean 形式化](通辽市饮用水水源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 饮用水水源的定义。经公共供水系统向城乡居民提供生活饮用水的地下水源或地表水源，包括现用、备用和规划水源。 -/
+inductive WaterOrigin where
+  | groundwater
+  | surfaceWater
+  | other
+  deriving DecidableEq
+
+inductive SourceStatus where
+  | active
+  | reserve
+  | planned
+  | other
+  deriving DecidableEq
+
+def drinkingWaterSource (origin : WaterOrigin) (status : SourceStatus)
+    (viaPublicSystem forResidentsDomesticDrinking : Bool) : Prop :=
+  (origin = .groundwater ∨ origin = .surfaceWater) ∧
+  (status = .active ∨ status = .reserve ∨ status = .planned) ∧
+  viaPublicSystem = true ∧ forResidentsDomesticDrinking = true
+
+theorem planned_surface_source_in_scope (viaPublicSystem forResidentsDomesticDrinking : Bool)
+    (publicSupply : viaPublicSystem = true) (domesticUse : forResidentsDomesticDrinking = true) :
+    drinkingWaterSource .surfaceWater .planned viaPublicSystem forResidentsDomesticDrinking :=
+  ⟨Or.inr rfl, Or.inr (Or.inr rfl), publicSupply, domesticUse⟩
+
+example : drinkingWaterSource .groundwater .reserve true true := by
+  unfold drinkingWaterSource
+  decide
+
+example : ¬ drinkingWaterSource .surfaceWater .active false true := by
+  unfold drinkingWaterSource
+  decide
+```
+
+</details>
+
+> 第十五条　违反本条例规定的行为，《中华人民共和国生态环境法典》、《中华人民共和国水法》、《内蒙古自治区饮用水水源保护条例》等有关法律、法规已经作出具体处罚规定的，从其规定。
+
+[第 15 条 · 已有具体处罚规定的适用 · 查看 Lean 形式化](通辽市饮用水水源保护条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已有具体处罚规定的适用。违反本条例且有关法律、法规已对该行为作出具体处罚规定的，从其规定。 -/
+def applyExistingPenaltyRule (violatesOrdinance externalRuleSpecifiesPenalty : Bool) : Prop :=
+  violatesOrdinance = true ∧ externalRuleSpecifiesPenalty = true
+
+theorem no_article_fifteen_referral_without_violation (externalRuleSpecifiesPenalty : Bool) :
+    ¬ applyExistingPenaltyRule false externalRuleSpecifiesPenalty :=
+  fun applies => Bool.noConfusion applies.1
+
+example : applyExistingPenaltyRule true true := by
+  unfold applyExistingPenaltyRule
+  decide
+
+example : ¬ applyExistingPenaltyRule true false := by
+  unfold applyExistingPenaltyRule
+  decide
+```
+
+</details>
+
 ### [通辽市肉牛种源管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118ede9977f3b)
 
 索引公布日 2026-09-20。
@@ -238,23 +1059,23 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [通辽市人民代表大会及其常务委员会立法条例](原文/通辽市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190951f5b181612) | 70 | [第 4 条 · 清单义务适用](条文补录2001.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L19) · [第 6 条 · 义务](行为规范001.lean#L23) · [第 7 条 · 制定编制主体](条文补录2201.lean#L12) · [第 8 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 15 条 · 分句条件义务](条文补录601.lean#L14) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 派员职责核对](条文补录2801.lean#L13) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 22 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 23 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 25 条 · 过半数](条文补录101.lean#L13) · [第 26 条 · 分句条件义务](条文补录601.lean#L27) · [第 29 条 · 阶段义务](条文补录501.lean#L28) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 31 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 33 条 · 派员职责核对](条文补录2801.lean#L26) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 38 条 · 报告报送要求](条文补录2401.lean#L11) · [39](通辽市人民代表大会及其常务委员会立法条例.lean#L13) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 41 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 43 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 44 条 · 过半数](条文补录101.lean#L26) · [第 45 条 · 可选决策程序](条文补录3101.lean#L68) · [第 46 条 · 可选办理方式](条文补录3101.lean#L82) · [第 48 条 · 日数余量](条文补录001.lean#L14) · [第 49 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 50 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 52 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 55 条 · 过半数](条文补录101.lean#L42) · [第 57 条 · 并列行为核对](条文补录2301.lean#L12) · [第 58 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 60 条 · 义务](行为规范001.lean#L27) · [第 63 条 · 条件义务](条文补录401.lean#L28) · [第 64 条 · 报告报送要求](条文补录2401.lean#L24) |
-| [通辽市农用地膜污染防治条例](原文/通辽市农用地膜污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0570269897ae9) | 16 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 4 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 6 条 · 明示办理依据核对](条文补录6301.lean#L10) · [7](通辽市农用地膜污染防治条例.lean#L11) · [8](通辽市农用地膜污染防治条例.lean#L27) · [9](通辽市农用地膜污染防治条例.lean#L44) · [第 10 条 · 鼓励事项](条文补录1501.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L41) · [13](通辽市农用地膜污染防治条例.lean#L60) · [第 14 条 · 限期指令核对](条文补录2601.lean#L12) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L26) |
+| [通辽市人民代表大会及其常务委员会立法条例](原文/通辽市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190951f5b181612) | 70 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 可选行为记录](条文补录9901.lean#L12) · [第 4 条 · 清单义务适用](条文补录2001.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L19) · [第 6 条 · 义务](行为规范001.lean#L23) · [第 7 条 · 制定编制主体](条文补录2201.lean#L12) · [第 8 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 15 条 · 分句条件义务](条文补录601.lean#L14) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 派员职责核对](条文补录2801.lean#L13) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 22 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 23 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 25 条 · 过半数](条文补录101.lean#L13) · [第 26 条 · 分句条件义务](条文补录601.lean#L27) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 28 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 29 条 · 阶段义务](条文补录501.lean#L28) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 31 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 32 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 33 条 · 派员职责核对](条文补录2801.lean#L26) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 38 条 · 报告报送要求](条文补录2401.lean#L11) · [39](通辽市人民代表大会及其常务委员会立法条例.lean#L13) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 41 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 42 条 · 暂缓表决记录](条文补录9901.lean#L31) · [第 43 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 44 条 · 过半数](条文补录101.lean#L26) · [第 45 条 · 可选决策程序](条文补录3101.lean#L68) · [第 46 条 · 可选办理方式](条文补录3101.lean#L82) · [第 48 条 · 日数余量](条文补录001.lean#L14) · [第 49 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 50 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 52 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 55 条 · 过半数](条文补录101.lean#L42) · [第 57 条 · 并列行为核对](条文补录2301.lean#L12) · [第 58 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 60 条 · 义务](行为规范001.lean#L27) · [第 61 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 62 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 63 条 · 条件义务](条文补录401.lean#L28) · [第 64 条 · 报告报送要求](条文补录2401.lean#L24) · [第 65 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 67 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) |
+| [通辽市住宅小区公共休闲场地用电安全管理条例](原文/通辽市住宅小区公共休闲场地用电安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a056f7c19a7a52) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [6](通辽市住宅小区公共休闲场地用电安全管理条例.lean#L11) · [第 7 条 · 并列义务](条文补录401.lean#L41) · [第 8 条 · 义务](行为规范001.lean#L34) · [第 9 条 · 期限余量](数值规则.lean#L11) · [第 10 条 · 分句条件义务](条文补录601.lean#L40) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 14 条 · 禁止行为](条文补录001.lean#L28) · [第 15 条 · 分句条件义务](条文补录601.lean#L66) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 17 条 · 施行日](条文补录001.lean#L49) |
+| [通辽市农用地膜污染防治条例](原文/通辽市农用地膜污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0570269897ae9) | 16 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 4 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 6 条 · 明示办理依据核对](条文补录6301.lean#L10) · [7](通辽市农用地膜污染防治条例.lean#L11) · [8](通辽市农用地膜污染防治条例.lean#L27) · [9](通辽市农用地膜污染防治条例.lean#L44) · [第 10 条 · 鼓励事项](条文补录1501.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L41) · [第 12 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [13](通辽市农用地膜污染防治条例.lean#L60) · [第 14 条 · 限期指令核对](条文补录2601.lean#L12) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L26) |
+| [通辽市城市供水条例](原文/通辽市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018caf3a10142526) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 普遍义务](条文补录701.lean#L14) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 明确事项核对](条文补录3001.lean#L25) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 8 条 · 日数余量](条文补录001.lean#L62) · [第 9 条 · 期限余量](数值规则.lean#L27) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [11](通辽市城市供水条例.lean#L11) · [第 12 条 · 办理管理主体](条文补录2201.lean#L25) · [第 13 条 · 并列义务](条文补录401.lean#L54) · [第 14 条 · 义务](行为规范001.lean#L41) · [第 15 条 · 立即办理](条文补录1201.lean#L13) · [第 16 条 · 提前量](条文补录101.lean#L55) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 18 条 · 工作日数余量](条文补录001.lean#L76) · [第 19 条 · 办理管理主体](条文补录2201.lean#L38) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L26) · [21](通辽市城市供水条例.lean#L31) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 23 条 · 按项核对明列禁止](条文补录9301.lean#L12) · [第 24 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 25 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 施行日](条文补录001.lean#L90) |
+| [通辽市城市市容和环境卫生管理条例](原文/通辽市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbcc5c4944d3) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 4 条 · 职责分工事项](条文补录801.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L48) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 7 条 · 义务](行为规范001.lean#L52) · [第 8 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 9 条 · 阶段义务](条文补录501.lean#L54) · [第 10 条 · 分项义务](条文补录301.lean#L30) · [第 11 条 · 义务](行为规范001.lean#L56) · [第 12 条 · 擅自行为限制](条文补录1301.lean#L13) · [第 13 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L67) · [第 16 条 · 禁止](行为规范001.lean#L60) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 18 条 · 条件义务](条文补录401.lean#L80) · [第 19 条 · 分句条件义务](条文补录601.lean#L92) · [第 20 条 · 条件下的义务与禁止](条文补录601.lean#L105) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L93) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 25 条 · 批准或同意等前提](条文补录501.lean#L80) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 27 条 · 分句条件义务](条文补录601.lean#L118) · [第 28 条 · 条件义务](条文补录401.lean#L106) · [第 29 条 · 免费办理](条文补录1201.lean#L26) · [第 30 条 · 义务](行为规范001.lean#L64) · [第 31 条 · 普遍义务](条文补录701.lean#L27) · [第 32 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 33 条 · 分句条件义务](条文补录601.lean#L131) · [第 34 条 · 禁止](行为规范001.lean#L68) · [第 35 条 · 并列主体禁令核对](条文补录5401.lean#L11) · [第 36 条 · 禁止行为](条文补录001.lean#L103) · [第 37 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 38 条 · 办理管理主体](条文补录2201.lean#L51) · [第 39 条 · 将字限定与同案行为核对](条文补录8101.lean#L41) · [第 40 条 · 条件义务](条文补录401.lean#L119) · [第 41 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 42 条 · 普遍禁止](条文补录701.lean#L40) · [43](通辽市城市市容和环境卫生管理条例.lean#L11) · [第 44 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 45 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 46 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 47 条 · 罚款区间](条文补录001.lean#L124) · [第 48 条 · 罚款区间](数值规则.lean#L40) · [第 49 条 · 罚款区间](条文补录001.lean#L139) · [第 50 条 · 罚款区间](条文补录001.lean#L156) · [第 51 条 · 列举行为择一核对](条文补录4201.lean#L11) |
+| [通辽市城市排水条例](原文/通辽市城市排水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570342383830) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L49) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 7 条 · 义务限定核对·共同参与](条文补录10001.lean#L33) · [第 8 条 · 规划方案核对](条文补录1401.lean#L26) · [第 9 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 12 条 · 标准规范核对](条文补录1401.lean#L39) · [第 13 条 · 并列三项任务](条文补录1101.lean#L13) · [第 14 条 · 并列义务](条文补录401.lean#L132) · [第 15 条 · 普遍禁止](条文补录701.lean#L53) · [第 16 条 · 期限余量](数值规则.lean#L59) · [第 17 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L54) · [第 18 条 · 分项义务](条文补录301.lean#L65) · [第 19 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 22 条 · 制定编制主体](条文补录2201.lean#L64) · [第 23 条 · 义务](行为规范001.lean#L75) · [第 24 条 · 可选行为及其限定核对](条文补录7601.lean#L76) · [第 25 条 · 义务](行为规范001.lean#L79) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 27 条 · 办理管理主体](条文补录2201.lean#L77) · [第 28 条 · 分项义务](条文补录301.lean#L85) · [第 29 条 · 鼓励事项](条文补录1501.lean#L26) · [第 30 条 · 义务](行为规范001.lean#L83) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L39) · [32](通辽市城市排水条例.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L87) · [第 34 条 · 阶段义务](条文补录501.lean#L93) · [第 35 条 · 条件下的义务与禁止](条文补录601.lean#L157) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 39 条 · 罚款区间](条文补录001.lean#L174) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L52) · [41](通辽市城市排水条例.lean#L26) |
+| [通辽市城市行道树管理条例](原文/通辽市城市行道树管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019dadad18bc01f7) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L105) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 并列两项任务](条文补录1101.lean#L26) · [第 5 条 · 职责分工事项](条文补录801.lean#L71) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L51) · [7](通辽市城市行道树管理条例.lean#L11) · [第 8 条 · 会同办理](条文补录1201.lean#L39) · [第 9 条 · 义务](行为规范001.lean#L94) · [第 11 条 · 禁止](行为规范001.lean#L98) · [第 12 条 · 禁止](行为规范001.lean#L102) · [第 13 条 · 禁止](行为规范001.lean#L106) · [第 14 条 · 期限余量](数值规则.lean#L73) · [第 15 条 · 工作日数余量](条文补录001.lean#L187) · [第 16 条 · 禁止行为](条文补录001.lean#L201) · [第 17 条 · 并列义务](条文补录401.lean#L145) · [18](通辽市城市行道树管理条例.lean#L30) · [第 19 条 · 倍数罚款](条文补录101.lean#L66) · [第 20 条 · 罚款区间](条文补录001.lean#L222) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 22 条 · 施行日](条文补录001.lean#L235) |
+| [通辽市大气污染防治条例](原文/通辽市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570166b03815) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L123) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 6 条 · 分项义务](条文补录301.lean#L139) · [第 7 条 · 分项义务](条文补录301.lean#L166) · [第 8 条 · 分项义务](条文补录301.lean#L189) · [第 9 条 · 及时办理](条文补录1201.lean#L52) · [10](通辽市大气污染防治条例.lean#L11) · [11](通辽市大气污染防治条例.lean#L31) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 13 条 · 数量下限](条文补录101.lean#L80) · [第 14 条 · 分项义务](条文补录301.lean#L216) · [第 15 条 · 义务](行为规范001.lean#L113) · [第 16 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 19 条 · 分句条件义务](条文补录601.lean#L170) · [第 20 条 · 义务](行为规范001.lean#L117) · [第 22 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 24 条 · 罚款区间](条文补录001.lean#L248) · [第 25 条 · 罚款区间](数值规则.lean#L91) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L78) |
+| [通辽市政务服务便民热线条例](原文/通辽市政务服务便民热线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019192d1f8b818c3) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L235) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 5 条 · 并列两项任务](条文补录1101.lean#L39) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [8](通辽市政务服务便民热线条例.lean#L11) · [第 9 条 · 履行方式限定核对](条文补录6201.lean#L26) · [11](通辽市政务服务便民热线条例.lean#L43) · [第 12 条 · 义务](行为规范001.lean#L124) · [第 13 条 · 义务](行为规范001.lean#L128) · [第 14 条 · 义务](行为规范001.lean#L132) · [第 15 条 · 分句条件义务](条文补录601.lean#L183) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 18 条 · 分项义务](条文补录301.lean#L251) · [第 19 条 · 任一情形](条文补录001.lean#L267) · [第 20 条 · 义务](行为规范001.lean#L136) · [第 21 条 · 义务](行为规范001.lean#L140) · [第 22 条 · 义务](行为规范001.lean#L144) · [第 23 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 24 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 25 条 · 任一情形](条文补录001.lean#L285) · [第 26 条 · 施行日](条文补录001.lean#L303) |
+| [通辽市早夜市管理条例](原文/通辽市早夜市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b494cc3bd17b5) | 12 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 并列四项任务](条文补录1101.lean#L52) · [第 5 条 · 统筹职责核对](条文补录2801.lean#L39) · [6](通辽市早夜市管理条例.lean#L11) · [第 7 条 · 分项义务](条文补录301.lean#L272) · [第 8 条 · 分项义务](条文补录301.lean#L293) · [第 9 条 · 禁止行为](条文补录001.lean#L316) · [10](通辽市早夜市管理条例.lean#L39) · [第 11 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 12 条 · 施行日](条文补录001.lean#L340) |
+| [通辽市极端天气应对条例](原文/通辽市极端天气应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01853f284bfa2ea0) | 24 | [第 2 条 · 地域和事项](条文补录301.lean#L315) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L96) · [4](通辽市极端天气应对条例.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L77) · [6](通辽市极端天气应对条例.lean#L29) · [第 7 条 · 并列两项任务](条文补录1101.lean#L65) · [第 8 条 · 并列两项任务](条文补录1101.lean#L78) · [第 9 条 · 制定文件](条文补录1601.lean#L90) · [第 11 条 · 义务](行为规范001.lean#L151) · [第 12 条 · 并列四项任务](条文补录1101.lean#L91) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 15 条 · 立即办理](条文补录1201.lean#L65) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 17 条 · 清单许可适用](条文补录2001.lean#L27) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 20 条 · 任一情形](条文补录001.lean#L353) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 23 条 · 按参照援引核对办理](条文补录9401.lean#L31) |
+| [通辽市校外托管机构管理条例](原文/通辽市校外托管机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a29a343731138) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [5](通辽市校外托管机构管理条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L158) · [第 7 条 · 义务](行为规范001.lean#L162) · [第 8 条 · 分项义务](条文补录301.lean#L332) · [第 10 条 · 义务](行为规范001.lean#L166) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 12 条 · 义务](行为规范001.lean#L170) · [第 13 条 · 义务](行为规范001.lean#L174) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L77) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 分项禁止](条文补录301.lean#L352) · [第 17 条 · 禁止行为与对象同案核对](条文补录7601.lean#L140) · [第 18 条 · 主体权利行使](条文补录901.lean#L12) · [第 19 条 · 可选行为及其限定核对](条文补录7601.lean#L156) · [21](通辽市校外托管机构管理条例.lean#L43) · [第 22 条 · 罚款区间](数值规则.lean#L104) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 26 条 · 施行日](条文补录001.lean#L369) |
+| [通辽市沙化土地治理条例](原文/通辽市沙化土地治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05702cc15382d) | 22 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 7 条 · 实施事项](条文补录1701.lean#L25) · [第 8 条 · 组织职责核对](条文补录2801.lean#L52) · [第 10 条 · 分句条件义务](条文补录601.lean#L196) · [11](通辽市沙化土地治理条例.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L181) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 15 条 · 许可条件与依据](条文补录2101.lean#L25) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 18 条 · 禁止行为](条文补录001.lean#L382) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L156) |
+| [通辽市移风易俗条例](原文/通辽市移风易俗条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a641243e42e3d) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L373) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 7 条 · 并列两项任务](条文补录1101.lean#L104) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 9 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L117) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 13 条 · 义务](行为规范001.lean#L188) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 18 条 · 将字限定与同案行为核对](条文补录8101.lean#L56) · [第 19 条 · 可选行为记录](条文补录9901.lean#L50) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 21 条 · 并列两项任务](条文补录1101.lean#L117) · [第 22 条 · 义务](行为规范001.lean#L192) · [第 23 条 · 鼓励事项](条文补录1501.lean#L68) · [第 24 条 · 处罚转致核对](条文补录3301.lean#L26) · [25](通辽市移风易俗条例.lean#L11) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 27 条 · 施行日](条文补录001.lean#L407) |
+| [通辽市罕山国家级自然保护区条例](原文/通辽市罕山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196618f7a9f1e02) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L52) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 8 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 10 条 · 批准或同意等前提](条文补录501.lean#L106) · [11](通辽市罕山国家级自然保护区条例.lean#L11) · [第 12 条 · 罚款区间](数值规则.lean#L117) · [第 13 条 · 任一情形](条文补录001.lean#L420) · [第 14 条 · 罚款区间](条文补录001.lean#L437) · [第 15 条 · 列举行为行政处分核对](条文补录3401.lean#L26) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L42) |
+| [通辽市蒙医正骨保护条例](原文/通辽市蒙医正骨保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601966190811c4975) | 16 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 5 条 · 分项义务](条文补录301.lean#L407) · [第 6 条 · 分项义务](条文补录301.lean#L433) · [第 8 条 · 职责分工事项](条文补录801.lean#L146) · [第 9 条 · 全部条件](条文补录001.lean#L477) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [13](通辽市蒙医正骨保护条例.lean#L11) · [第 14 条 · 倍数罚款](条文补录101.lean#L101) · [第 15 条 · 列举情形择一核对](条文补录4201.lean#L39) |
+| [通辽市蒙古族音乐类非物质文化遗产保护条例](原文/通辽市蒙古族音乐类非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190952c593616d1) | 23 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L460) · [3](通辽市蒙古族音乐类非物质文化遗产保护条例.lean#L11) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 5 条 · 分项义务](条文补录301.lean#L476) · [第 6 条 · 分项义务](条文补录301.lean#L497) · [第 7 条 · 义务](行为规范001.lean#L199) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [9](通辽市蒙古族音乐类非物质文化遗产保护条例.lean#L27) · [第 11 条 · 实际情况和需要核对](条文补录7401.lean#L26) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 13 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 14 条 · 条件禁止](条文补录401.lean#L171) · [第 18 条 · 罚款区间](数值规则.lean#L130) · [第 19 条 · 罚款区间](条文补录001.lean#L494) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 22 条 · 处罚转致核对](条文补录3301.lean#L40) |
 | [通辽市蒙药保护发展条例](原文/通辽市蒙药保护发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019661914c6b1e34) | 17 | [4](通辽市蒙药保护发展条例.lean#L11) · [5](通辽市蒙药保护发展条例.lean#L26) · [12](通辽市蒙药保护发展条例.lean#L40) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L208) |
-| [通辽市住宅小区公共休闲场地用电安全管理条例](原文/通辽市住宅小区公共休闲场地用电安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a056f7c19a7a52) | 17 | [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 7 条 · 并列义务](条文补录401.lean#L41) · [第 8 条 · 义务](行为规范001.lean#L34) · [第 9 条 · 期限余量](数值规则.lean#L11) · [第 10 条 · 分句条件义务](条文补录601.lean#L40) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 14 条 · 禁止行为](条文补录001.lean#L28) · [第 15 条 · 分句条件义务](条文补录601.lean#L66) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 17 条 · 施行日](条文补录001.lean#L49) |
-| [通辽市城市供水条例](原文/通辽市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018caf3a10142526) | 28 | [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 普遍义务](条文补录701.lean#L14) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 明确事项核对](条文补录3001.lean#L25) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 8 条 · 日数余量](条文补录001.lean#L62) · [第 9 条 · 期限余量](数值规则.lean#L27) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 12 条 · 办理管理主体](条文补录2201.lean#L25) · [第 13 条 · 并列义务](条文补录401.lean#L54) · [第 14 条 · 义务](行为规范001.lean#L41) · [第 15 条 · 立即办理](条文补录1201.lean#L13) · [第 16 条 · 提前量](条文补录101.lean#L55) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 18 条 · 工作日数余量](条文补录001.lean#L76) · [第 19 条 · 办理管理主体](条文补录2201.lean#L38) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L26) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 24 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 25 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 施行日](条文补录001.lean#L90) |
-| [通辽市城市市容和环境卫生管理条例](原文/通辽市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbcc5c4944d3) | 52 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 4 条 · 职责分工事项](条文补录801.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L52) · [第 9 条 · 阶段义务](条文补录501.lean#L54) · [第 10 条 · 分项义务](条文补录301.lean#L30) · [第 11 条 · 义务](行为规范001.lean#L56) · [第 12 条 · 擅自行为限制](条文补录1301.lean#L13) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L67) · [第 16 条 · 禁止](行为规范001.lean#L60) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 18 条 · 条件义务](条文补录401.lean#L80) · [第 19 条 · 分句条件义务](条文补录601.lean#L92) · [第 20 条 · 条件下的义务与禁止](条文补录601.lean#L105) · [第 23 条 · 条件义务](条文补录401.lean#L93) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 25 条 · 批准或同意等前提](条文补录501.lean#L80) · [第 27 条 · 分句条件义务](条文补录601.lean#L118) · [第 28 条 · 条件义务](条文补录401.lean#L106) · [第 29 条 · 免费办理](条文补录1201.lean#L26) · [第 30 条 · 义务](行为规范001.lean#L64) · [第 31 条 · 普遍义务](条文补录701.lean#L27) · [第 33 条 · 分句条件义务](条文补录601.lean#L131) · [第 34 条 · 禁止](行为规范001.lean#L68) · [第 35 条 · 并列主体禁令核对](条文补录5401.lean#L11) · [第 36 条 · 禁止行为](条文补录001.lean#L103) · [第 38 条 · 办理管理主体](条文补录2201.lean#L51) · [第 40 条 · 条件义务](条文补录401.lean#L119) · [第 41 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 42 条 · 普遍禁止](条文补录701.lean#L40) · [第 44 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 47 条 · 罚款区间](条文补录001.lean#L124) · [第 48 条 · 罚款区间](数值规则.lean#L40) · [第 49 条 · 罚款区间](条文补录001.lean#L139) · [第 50 条 · 罚款区间](条文补录001.lean#L156) · [第 51 条 · 列举行为择一核对](条文补录4201.lean#L11) |
-| [通辽市城市排水条例](原文/通辽市城市排水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570342383830) | 42 | [第 2 条 · 地域和事项](条文补录301.lean#L49) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 8 条 · 规划方案核对](条文补录1401.lean#L26) · [第 9 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 12 条 · 标准规范核对](条文补录1401.lean#L39) · [第 13 条 · 并列三项任务](条文补录1101.lean#L13) · [第 14 条 · 并列义务](条文补录401.lean#L132) · [第 15 条 · 普遍禁止](条文补录701.lean#L53) · [第 16 条 · 期限余量](数值规则.lean#L59) · [第 18 条 · 分项义务](条文补录301.lean#L65) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 22 条 · 制定编制主体](条文补录2201.lean#L64) · [第 23 条 · 义务](行为规范001.lean#L75) · [第 25 条 · 义务](行为规范001.lean#L79) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 27 条 · 办理管理主体](条文补录2201.lean#L77) · [第 28 条 · 分项义务](条文补录301.lean#L85) · [第 29 条 · 鼓励事项](条文补录1501.lean#L26) · [第 30 条 · 义务](行为规范001.lean#L83) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 33 条 · 义务](行为规范001.lean#L87) · [第 34 条 · 阶段义务](条文补录501.lean#L93) · [第 35 条 · 条件下的义务与禁止](条文补录601.lean#L157) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 39 条 · 罚款区间](条文补录001.lean#L174) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L52) |
-| [通辽市城市行道树管理条例](原文/通辽市城市行道树管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019dadad18bc01f7) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L105) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 并列两项任务](条文补录1101.lean#L26) · [第 5 条 · 职责分工事项](条文补录801.lean#L71) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 8 条 · 会同办理](条文补录1201.lean#L39) · [第 9 条 · 义务](行为规范001.lean#L94) · [第 11 条 · 禁止](行为规范001.lean#L98) · [第 12 条 · 禁止](行为规范001.lean#L102) · [第 13 条 · 禁止](行为规范001.lean#L106) · [第 14 条 · 期限余量](数值规则.lean#L73) · [第 15 条 · 工作日数余量](条文补录001.lean#L187) · [第 16 条 · 禁止行为](条文补录001.lean#L201) · [第 17 条 · 并列义务](条文补录401.lean#L145) · [第 19 条 · 倍数罚款](条文补录101.lean#L66) · [第 20 条 · 罚款区间](条文补录001.lean#L222) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 22 条 · 施行日](条文补录001.lean#L235) |
-| [通辽市大气污染防治条例](原文/通辽市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570166b03815) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L123) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 6 条 · 分项义务](条文补录301.lean#L139) · [第 7 条 · 分项义务](条文补录301.lean#L166) · [第 8 条 · 分项义务](条文补录301.lean#L189) · [第 9 条 · 及时办理](条文补录1201.lean#L52) · [第 13 条 · 数量下限](条文补录101.lean#L80) · [第 14 条 · 分项义务](条文补录301.lean#L216) · [第 15 条 · 义务](行为规范001.lean#L113) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 19 条 · 分句条件义务](条文补录601.lean#L170) · [第 20 条 · 义务](行为规范001.lean#L117) · [第 22 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 24 条 · 罚款区间](条文补录001.lean#L248) · [第 25 条 · 罚款区间](数值规则.lean#L91) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L78) |
-| [通辽市政务服务便民热线条例](原文/通辽市政务服务便民热线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019192d1f8b818c3) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L235) · [第 5 条 · 并列两项任务](条文补录1101.lean#L39) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 9 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L124) · [第 13 条 · 义务](行为规范001.lean#L128) · [第 14 条 · 义务](行为规范001.lean#L132) · [第 15 条 · 分句条件义务](条文补录601.lean#L183) · [第 18 条 · 分项义务](条文补录301.lean#L251) · [第 19 条 · 任一情形](条文补录001.lean#L267) · [第 20 条 · 义务](行为规范001.lean#L136) · [第 21 条 · 义务](行为规范001.lean#L140) · [第 22 条 · 义务](行为规范001.lean#L144) · [第 23 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 24 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 25 条 · 任一情形](条文补录001.lean#L285) · [第 26 条 · 施行日](条文补录001.lean#L303) |
-| [通辽市早夜市管理条例](原文/通辽市早夜市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b494cc3bd17b5) | 12 | [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 并列四项任务](条文补录1101.lean#L52) · [第 5 条 · 统筹职责核对](条文补录2801.lean#L39) · [第 7 条 · 分项义务](条文补录301.lean#L272) · [第 8 条 · 分项义务](条文补录301.lean#L293) · [第 9 条 · 禁止行为](条文补录001.lean#L316) · [第 11 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 12 条 · 施行日](条文补录001.lean#L340) |
-| [通辽市极端天气应对条例](原文/通辽市极端天气应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01853f284bfa2ea0) | 24 | [第 2 条 · 地域和事项](条文补录301.lean#L315) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 7 条 · 并列两项任务](条文补录1101.lean#L65) · [第 8 条 · 并列两项任务](条文补录1101.lean#L78) · [第 9 条 · 制定文件](条文补录1601.lean#L90) · [第 11 条 · 义务](行为规范001.lean#L151) · [第 12 条 · 并列四项任务](条文补录1101.lean#L91) · [第 15 条 · 立即办理](条文补录1201.lean#L65) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 17 条 · 清单许可适用](条文补录2001.lean#L27) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 20 条 · 任一情形](条文补录001.lean#L353) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L117) |
-| [通辽市校外托管机构管理条例](原文/通辽市校外托管机构管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a29a343731138) | 26 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 6 条 · 义务](行为规范001.lean#L158) · [第 7 条 · 义务](行为规范001.lean#L162) · [第 8 条 · 分项义务](条文补录301.lean#L332) · [第 10 条 · 义务](行为规范001.lean#L166) · [第 12 条 · 义务](行为规范001.lean#L170) · [第 13 条 · 义务](行为规范001.lean#L174) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L77) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 分项禁止](条文补录301.lean#L352) · [第 18 条 · 主体权利行使](条文补录901.lean#L12) · [第 22 条 · 罚款区间](数值规则.lean#L104) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 26 条 · 施行日](条文补录001.lean#L369) |
-| [通辽市沙化土地治理条例](原文/通辽市沙化土地治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05702cc15382d) | 22 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 7 条 · 实施事项](条文补录1701.lean#L25) · [第 8 条 · 组织职责核对](条文补录2801.lean#L52) · [第 10 条 · 分句条件义务](条文补录601.lean#L196) · [第 12 条 · 义务](行为规范001.lean#L181) · [第 15 条 · 许可条件与依据](条文补录2101.lean#L25) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 18 条 · 禁止行为](条文补录001.lean#L382) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L156) |
-| [通辽市移风易俗条例](原文/通辽市移风易俗条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a641243e42e3d) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L373) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 7 条 · 并列两项任务](条文补录1101.lean#L104) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L188) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 21 条 · 并列两项任务](条文补录1101.lean#L117) · [第 22 条 · 义务](行为规范001.lean#L192) · [第 23 条 · 鼓励事项](条文补录1501.lean#L68) · [第 24 条 · 处罚转致核对](条文补录3301.lean#L26) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 27 条 · 施行日](条文补录001.lean#L407) |
-| [通辽市罕山国家级自然保护区条例](原文/通辽市罕山国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196618f7a9f1e02) | 18 | [第 3 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L52) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 10 条 · 批准或同意等前提](条文补录501.lean#L106) · [第 12 条 · 罚款区间](数值规则.lean#L117) · [第 13 条 · 任一情形](条文补录001.lean#L420) · [第 14 条 · 罚款区间](条文补录001.lean#L437) · [第 15 条 · 列举行为行政处分核对](条文补录3401.lean#L26) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L42) |
-| [通辽市肉牛种源管理条例](原文/通辽市肉牛种源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118ede9977f3b) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L390) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 7 条 · 加强工作](条文补录1701.lean#L51) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 9 条 · 并列行为核对](条文补录2301.lean#L26) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 11 条 · 阶段义务](条文补录501.lean#L119) · [第 14 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 15 条 · 禁止行为](条文补录001.lean#L454) · [第 16 条 · 并列义务](条文补录401.lean#L158) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L169) · [20](施行日期.lean#L1) |
-| [通辽市蒙医正骨保护条例](原文/通辽市蒙医正骨保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601966190811c4975) | 16 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 5 条 · 分项义务](条文补录301.lean#L407) · [第 6 条 · 分项义务](条文补录301.lean#L433) · [第 8 条 · 职责分工事项](条文补录801.lean#L146) · [第 9 条 · 全部条件](条文补录001.lean#L477) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 14 条 · 倍数罚款](条文补录101.lean#L101) · [第 15 条 · 列举情形择一核对](条文补录4201.lean#L39) |
-| [通辽市蒙古族音乐类非物质文化遗产保护条例](原文/通辽市蒙古族音乐类非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190952c593616d1) | 23 | [第 2 条 · 地域和事项](条文补录301.lean#L460) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 5 条 · 分项义务](条文补录301.lean#L476) · [第 6 条 · 分项义务](条文补录301.lean#L497) · [第 7 条 · 义务](行为规范001.lean#L199) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 14 条 · 条件禁止](条文补录401.lean#L171) · [第 18 条 · 罚款区间](数值规则.lean#L130) · [第 19 条 · 罚款区间](条文补录001.lean#L494) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 22 条 · 处罚转致核对](条文补录3301.lean#L40) |
-| [通辽市饮用水水源保护条例](原文/通辽市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05701f21d381b) | 17 | [第 2 条 · 地域和事项](条文补录301.lean#L523) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L116) · [第 5 条 · 分项义务](条文补录301.lean#L539) · [第 6 条 · 鼓励事项](条文补录1501.lean#L138) · [第 7 条 · 分项义务](条文补录301.lean#L565) · [第 8 条 · 分项义务](条文补录301.lean#L587) · [第 10 条 · 职责分工事项](条文补录801.lean#L161) · [第 11 条 · 会同分工核对](条文补录4401.lean#L12) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 13 条 · 禁止](行为规范001.lean#L12) · [第 14 条 · 及时办理](条文补录1201.lean#L78) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L221) |
+| [通辽市饮用水水源保护条例](原文/通辽市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05701f21d381b) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L523) · [3](通辽市饮用水水源保护条例.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L116) · [第 5 条 · 分项义务](条文补录301.lean#L539) · [第 6 条 · 鼓励事项](条文补录1501.lean#L138) · [第 7 条 · 分项义务](条文补录301.lean#L565) · [第 8 条 · 分项义务](条文补录301.lean#L587) · [第 10 条 · 职责分工事项](条文补录801.lean#L161) · [第 11 条 · 会同分工核对](条文补录4401.lean#L12) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 13 条 · 禁止](行为规范001.lean#L12) · [第 14 条 · 及时办理](条文补录1201.lean#L78) · [15](通辽市饮用水水源保护条例.lean#L48) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L221) |
+| [通辽市肉牛种源管理条例](原文/通辽市肉牛种源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118ede9977f3b) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L390) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 7 条 · 加强工作](条文补录1701.lean#L51) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 9 条 · 并列行为核对](条文补录2301.lean#L26) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 11 条 · 阶段义务](条文补录501.lean#L119) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 14 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 15 条 · 禁止行为](条文补录001.lean#L454) · [第 16 条 · 并列义务](条文补录401.lean#L158) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L169) · [20](施行日期.lean#L1) |

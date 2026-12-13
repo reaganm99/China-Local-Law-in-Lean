@@ -1,0 +1,25 @@
+{
+  "title": "山西省专利实施和保护条例",
+  "authority": "山西省人民代表大会常务委员会",
+  "version": "索引公布日 2024-09-28，施行日 2024-09-28",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192f4f98b3b38e7",
+  "total": 35,
+  "articles": [
+    {
+      "number": 19,
+      "part": "职称评审",
+      "rule": "专利列为专业技术人员职称评审的依据之一。",
+      "claim": "在专业技术人员职称评审中，排除专利的依据清单不满足本条要求。",
+      "theorem": "LocalLaw.«山西省».«本级».«山西省专利实施和保护条例».review_without_patents_fails",
+      "text": "第十九条　专利应当作为专业技术人员职称评审的依据之一。"
+    },
+    {
+      "number": 28,
+      "part": "专利行政处理人员数量",
+      "rule": "专利行政主管部门处理专利侵权纠纷案件，至少三名人员持有行政执法证件。",
+      "claim": "增加一名未持证人员无法弥补持证人数不足。",
+      "theorem": "LocalLaw.«山西省».«本级».«山西省专利实施和保护条例».uncertified_person_does_not_change_minimum",
+      "text": "第二十八条　专利行政主管部门处理专利侵权纠纷案件，应当有三名以上持有行政执法证件的人员。"
+    }
+  ]
+}

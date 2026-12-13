@@ -1,0 +1,25 @@
+{
+  "title": "辽宁省地下水资源保护条例",
+  "authority": "辽宁省人民代表大会常务委员会",
+  "version": "索引公布日 2020-04-01，施行日 2020-04-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202bdcc10323c",
+  "total": 33,
+  "articles": [
+    {
+      "number": 26,
+      "part": "地下水取水工程逾期未封闭",
+      "rule": "负有按期封闭义务的取水人未按期封闭时，由水行政主管部门依法封闭，费用由取水人承担",
+      "claim": "负有封闭义务且逾期未封闭触发主管部门依法封闭和取水人承担费用",
+      "theorem": "LocalLaw.«辽宁省».«本级».«辽宁省地下水资源保护条例».missedClosureDeadlineTriggersAuthorityClosureAndUserCosts",
+      "text": "第二十六条　取用地下水的单位和个人未按照规定的期限封闭地下水取水工程的，由水行政主管部门依法封闭，封闭费用由取水人承担。"
+    },
+    {
+      "number": 29,
+      "part": "地下水取水计量设施的行政处理",
+      "rule": "未安装计量设施则责令限期安装，已安装但不能正常运行则责令限期修复。上述违法情节严重的吊销许可证",
+      "claim": "已安装但不能正常运行且情节严重的，触发限期修复和吊销取水许可证",
+      "theorem": "LocalLaw.«辽宁省».«本级».«辽宁省地下水资源保护条例».seriousMeterMalfunctionTriggersRepairOrderAndRevocation",
+      "text": "第二十九条　未安装取水计量设施或者取水计量设施不能正常运行的，由水行政主管部门责令限期安装或者修复；情节严重的，吊销取水许可证。"
+    }
+  ]
+}

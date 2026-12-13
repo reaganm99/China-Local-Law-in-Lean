@@ -1,0 +1,118 @@
+"""同一份列举中按项核对。区分职责、要求、事由、禁止、权利、可选方式及政策支持。"""
+import re
+from alternatives import SKIP,FILTER,EXTRA,HAZARDS
+from stated_aims import STOP
+from disciplinary_roles import UNSAFE
+from index import cn
+
+LABELS={'legislation':'按项核对地方立法事项','agenda':'按项核对审议与决定事项','task':'按项核对列明工作','duty':'按项核对办理要求','role':'按项核对明列职责','trigger':'按项核对择一事由','ban':'按项核对明列禁止','right':'按项核对权利行使','option':'按项核对可选方式','support':'按项核对政策支持','include':'按项核对列明范围','standard':'按项核对办理规定'}
+KINDS=set(LABELS.values())
+MARK=re.compile(r'（([一二三四五六七八九十百]+)）|\(([一二三四五六七八九十百]+)\)')
+LABEL=re.compile(r'下列|以下')
+BAD=re.compile(r'生物|灭火|警用|警察|武装|军事|警卫|军人|保密|涉密|安防|治安|防爆|攻击|技术防范|反恐|防空|爆|菌|基因|毒|样品|疫|鉴定技术|反间谍|药|危险|操作规程|病原|检测设备|动物|感染|医疗|消防|检验|检疫|医学|病毒|遗传|辐射|防卫|手术|血液|诊断|创伤|救护|安检|监控|情报|公安|火器|枪支|弹药|军队|刑事|武器|安全防范|强制措施|安全设施|逃生|警示标志|监测|刑罚|侦查|警报|管制|驱逐|治病|隔离|防治技术|灾害|传染|防护|爆破|化学品|检查站|警戒|安全检查|涉案物品|原料配比|反窃密|应急|击发|武力|射击|爆炸|防盗|生化|养殖技术|技术侦察|军事|炮弹|犯罪|查封|羁押|拘留|罚金|处罚|收缴|没收|罚款|处以|赔偿|非法所得|追究|吊销|行政处分|损害后果|捕杀|炮制|查缉|侦察|自杀|伤害|狩猎|发射|作战|打击|窃取|武警|强制性措施|攻击|信息安全|抢险|交通事故|实验室|药品|生产安全|防范措施|安全生产|地质灾害|火灾|受伤|刀具|器械|案件侦办|违禁品|[{}\\#*<>\[\]]')
+EXCEPT=re.compile('不具有|免于|不适用|不得依照|除外|免予|除非|不列入|不符合|不纳入|不包含|不包括|不属|不予|无下列|没有下列|没有以下|不得不|以外的|不具备|不再|不受|未按下列|没有以下|免除|下列情形除外|但书|但有|前款|前项|在下列.*除|另有|不应当|或者下列|仅有|下列.*规定的除外|二者|不得规定|禁止的下列|未在|违反下列|违反以下|违反本|所称|解释|批评教育|赔偿|情节|责令|严禁下列.*之一|未履行|不同意')
+def role(head):
+    if EXCEPT.search(head) or head.startswith(('除','但','或','有权机关','违反','未','凡未','对违反','无','不','非法','严禁的')):return
+    if '之一' in head:
+        if re.search('禁止|不得|严禁|不应|缺少|未有|不能|没有|选择|任选|选取|满足下列条件之一的除外|均须|不得出现|可以采取|采取下列措施|未发生|应当具备|至少|不得实施|任意一项',head):return
+        if re.search('(?:有|具有|出现|存在|属于|发生|符合|发现|遇有)(?:下列|以下)(?:情况|情形|事由|行为|事实|条件|事项|情节|问题)之一(?:的|时|，|：|:)',head):return 'trigger'
+        return
+    if re.search('禁止|不得|严禁',head):
+        if re.search('可以|应当|支持|有权|可以不|必须|倡导|鼓励|违法|责令|应予|必须采取',head):return
+        if re.search('(?:不得|禁止|严禁)[^，：。；]{0,18}(下列|以下)[^：；。]{1,40}',head):return 'ban'
+        return
+    if not LABEL.search(head):return
+    if not re.search('不得|禁止|严禁|违反|不应当|以外|除外|另有|不得不|对下列事项不|不可以|不属于|不包括|但|不予|非下列|以下除',head):
+        if re.search('(?:下列|以下)事项.{0,28}制定地方性法规[：:]$',head):
+            return 'legislation'
+        if re.search('(?:表决|决定|审议|讨论|研究|批准|审查|监督|检查|听取|听取和审议|审议和批准|审议批准|审查和批准|审查批准|审议决定|讨论决定|审议通过|讨论通过|审查通过)(?:下列|以下).{0,18}(?:报告|工作|内容|事项|意见|问题|议案|决议|情况|草案|文件|建议)[：:]$',head):
+            return 'agenda'
+        if re.search('(?:遵守|遵循|执行|依据|按照|依照)(?:下列|以下)(?:规定|要求|规则|情形|顺序|原则|办法|程序|方式|文明行为规范|行为规范|规范|标准|权限|方法)[：:]$',head):
+            if not re.search('可以|有权|应当|须|应遵|支持|鼓励|倡导',head):return 'standard'
+        if re.search('(?:进行|做好|完成|开展)(?:下列|以下)(?:各项|有关|准备)?工作[：:]$',head) and not re.search('可以|有权|鼓励|倡导|支持',head):return 'task'
+    if re.search('(?:享有|有权|依法享有|依法行使)(?:以下|下列).{0,15}权利|(?:以下|下列)权利[：:]',head):return 'right'
+    if re.search('(?:履行|行使|承担|负责|行使本级|主要有)(?:下列|以下)(?:主要|工作|管理)?(?:职责|职能|职权)|(?:主要职责|职责|职权|职能)(?:是|为|包括)(?:下列|以下)',head):return 'role'
+    if re.search('应当|必须|应遵守|应当遵循|应具备|须遵守|应提交|应符合|应履行|应按照|应提供|应当做到|应当按照|应包括|应执行|须具备|须符合|须提交|须提供|须按照',head):
+        if re.search('可以|享有|鼓励|支持|倡导|不要求|有权|不得|依法取得|应当由下列|以下部门|下列机关|下列机构|下列情形，|下列情形的|应当对下列.*作出|下列人员|下列单位|下列组织',head):return
+        return 'duty'
+    if re.search('可以',head):
+        if re.search('可以[^，。:：]{0,36}(下列|以下)[^；。：]{0,45}',head) and not re.search('可以不|可以由下列|下列.*不得|可以决定是否|不可以|可以向下列|不得|违反|任意|免予|需要',head):return 'option'
+        return
+    if re.search('鼓励|支持|倡导|提倡|引导',head) and not re.search('不鼓励|不支持|禁止|必须|依法处理|违法',head):return 'support'
+    if re.search('(?:按|按照|依照|依|根据)(?:下列|以下)(?:标准|方式|规定|原则|程序|要求|办法|情形|顺序|方法|规则|权限|条件)',head):return 'standard'
+    if re.search('包括(?:下列|以下)|(?:范围|事项|内容|项目|对象|区域|人员|行业|单位|活动)(?:为|是|指)(?:以下|下列)',head):return 'include'
+
+def parse(q):
+    if '"' in q or not q.endswith('。') or STOP.search(q) or BAD.search(q) or UNSAFE.search(q):return
+    if q.count('：')+q.count(':')!=1:return
+    marks=list(MARK.finditer(q))
+    if not 2<=len(marks)<=18:return
+    head=q[:marks[0].start()]
+    if len(head)<5 or len(head)>179 or not head.endswith(('：',':')) or re.search('[。；;]',head):return
+    if not LABEL.search(head):return
+    code=role(head)
+    if not code or head.count('下列')+head.count('以下')!=1:return
+    items=[]
+    punctuation=[]
+    for i,m in enumerate(marks):
+        if (m[1] or m[2])!=cn(i+1):return
+        seg=q[m.end():(marks[i+1].start() if i+1<len(marks) else len(q))]
+        if not 3<=len(seg)<=185 or seg[-1] not in '。;；' or re.search(r'[。；;：:]',seg[:-1]):return
+        name=seg[:-1]
+        if any(name.count(a)!=name.count(b) for a,b in [('（','）'),('(',')'),('《','》'),('“','”')]):return
+        if re.search('^(?:除外|但|至|或|和|依据前|前项|其他的除外)|除外|本款|免予|另有|不存在下列|前款|下列|应予|没有以下|不适用|除非|免除|不得依照|[、，]$',name):return
+        if name in items:return
+        items.append(name)
+        punctuation.append(seg[-1])
+    return LABELS[code],code,head,items,''.join(punctuation)
+def select(text):
+    if '下列' not in text and '以下' not in text:return
+    if '（二）' not in text and '(二)' not in text:return
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if len(x)>1050 or not x.endswith('。') or any(w in x for w in ('/-','-/','http',chr(96)*3,'�')):return
+    if any(p.search(x) for p in (SKIP,FILTER,EXTRA,HAZARDS)):return
+    ms=list(MARK.finditer(x))
+    if not ms or (ms[0][1] or ms[0][2])!='一':return
+    start=x.rfind('。',0,ms[0].start())+1
+    end=x.find('。',ms[-1].end())
+    if end==-1:return
+    q=x[start:end+1]
+    r=parse(q)
+    if not r or x.count(q)!=1:return
+    typ,code,head,items,punct=r
+    return [typ,q,[len(head),len(items),*map(len,items)]]
+
+POS={'legislation':'legislativeMatter','agenda':'agendaMatter','task':'taskMatch','duty':'dutyMatch','role':'roleMatch','trigger':'reasonMatch','ban':'banMatch',
+     'right':'rightMatch','option':'optionMatch','support':'supportMatch','include':'included','standard':'standardMatch'}
+
+INTRO='''import LocalLaw.ItemReviews
+
+/- 对照引导语和原列顺序，仅核对指定的完整分项。适用主体、共同前提、例外、证据关联、
+分项条件和各项内部的事实由外部核实。未知事实不能当作反面证据。匹配一项不代表整份清单均已履行，
+也不能单凭匹配结果认定违法、适用处罚或享有其他权利。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.ItemReviews
+open LocalLaw.Conditional (Fact)
+
+'''
+
+def render_clause(tag,kind,quote):
+    label,code,head,items,_=parse(quote)
+    assert label==kind and '"' not in quote
+    mode='includeItem' if code=='include' else code
+    names=', '.join(f'"{s}"' for s in items)
+    ok=POS[code]
+    # 长分项的首尾文字等值测试会逐字归约，仅为该例提高递归深度。
+    option='set_option maxRecDepth 2048 in\n' if len(items[0])>=140 else ""
+    return f'''def check_{tag} : Rule :=
+  ⟨"{head}", .{mode}, [{names}]⟩
+theorem rule_{tag} (i : Nat) (e : Evidence) :
+    review check_{tag} i e = positive check_{tag}.mode ↔
+    e.scope check_{tag}.heading = .yes ∧ e.linked = .yes ∧
+    ∃ s, itemAt check_{tag} i = some s ∧ e.applies i s = .yes ∧ e.established i s = .yes :=
+  positive_iff check_{tag} i e
+{option}example : tests check_{tag} =
+    [.badIndex, .badIndex, .{ok}, .{ok}, .notMatched, .notMatched, .{ok}, .outside,
+     .pending, .unrelated, .pending, .inapplicable, .pending, .pending] := by rfl'''

@@ -1,0 +1,33 @@
+import LocalLaw.QualifiedConduct
+
+/- 以完整前文确定主体、适用条件与例外。在同一事项中分别核实基础行为和该句明示的限定。
+例如已向他人送交文件不足以证明向本条指定的对象送交。限定中的标准、期限及其他细节需外部核实。
+本模型核对该项限定，不能单凭它认定整条义务已履行。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.QualifiedConduct
+open LocalLaw.Conditional (Fact)
+
+/- 《日喀则市城镇供水用水条例》
+https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7a9348b07be
+原文节选
+第二十七条（节选）　城镇供水价格应当按照生活用水保本微利，生产和经营用水合理计价的原则制定。
+义务限定核对·依据或标准
+-/
+def check_ce05725505c1_27 : Rule :=
+  ⟨"城镇供水价格应当", .basis, "按照生活用水保本微利，生产和经营用水合理计价的原则制定"⟩
+theorem rule_ce05725505c1_27 (e : Evidence) :
+    (review check_ce05725505c1_27 e = .matched ↔
+      e.scope check_ce05725505c1_27.context = .yes ∧ e.linked = .yes ∧
+      e.action check_ce05725505c1_27.conduct = .yes ∧ e.qualification check_ce05725505c1_27.aspect check_ce05725505c1_27.conduct = .yes) ∧
+    (review check_ce05725505c1_27 e = .wrongQualification ↔
+      e.scope check_ce05725505c1_27.context = .yes ∧ e.linked = .yes ∧
+      e.action check_ce05725505c1_27.conduct = .yes ∧ e.qualification check_ce05725505c1_27.aspect check_ce05725505c1_27.conduct = .no) :=
+  outcomes check_ce05725505c1_27 e
+example : tests check_ce05725505c1_27 =
+    [.outside, .pending, .unrelated, .pending, .matched, .wrongQualification, .pending,
+     .noAction, .noActionAndMismatch, .missingWithUnknown, .pending, .mismatchWithUnknown, .pending,
+     .matched, .pending, .pending, .pending, .pending, .pending, .pending, .pending, .pending, .pending, .pending] := by rfl
+
+end LocalLaw.Supplement

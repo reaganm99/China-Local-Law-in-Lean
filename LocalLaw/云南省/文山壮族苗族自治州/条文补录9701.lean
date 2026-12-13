@@ -1,0 +1,32 @@
+import LocalLaw.Concordance
+
+/- 正反材料按同一条款、主体、场合及完整行为核对，适用情境、例外、时点与行为内部各条件由外部核实。
+禁止行为未发生与无材料分别记录。未选用某种方式、未行使权利均不作违反义务处理。
+两种材料相互冲突时暂不判定实际履行情况，不推断整条法律效果。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.Concordance
+open LocalLaw.Conditional (Fact)
+
+/- 《文山壮族苗族自治州人民代表大会及其常务委员会立法条例》
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965b2b85066610
+原文节选
+第五十条（节选）　拟提请常务委员会会议审议通过的地方性法规案，法制工作委员会可以对地方性法规草案中主要制度规范的可行性、法规出台时机、法规实施的社会效果和可能出现的问题等进行评估。
+可选事项正反记录核对
+-/
+def check_090687d1e266_50 : Rule :=
+  ⟨"拟提请常务委员会会议审议通过的地方性法规案，法制工作委员会", .choice, "对地方性法规草案中主要制度规范的可行性、法规出台时机、法规实施的社会效果和可能出现的问题等进行评估"⟩
+theorem rule_090687d1e266_50 (e : Evidence) :
+    (review check_090687d1e266_50 e = present check_090687d1e266_50.mode ↔ eligible check_090687d1e266_50 e ∧
+      e.confirms check_090687d1e266_50.conduct = .yes ∧ e.refutes check_090687d1e266_50.conduct = .no) ∧
+    (review check_090687d1e266_50 e = absent check_090687d1e266_50.mode ↔ eligible check_090687d1e266_50 e ∧
+      e.confirms check_090687d1e266_50.conduct = .no ∧ e.refutes check_090687d1e266_50.conduct = .yes) ∧
+    (review check_090687d1e266_50 e = .conflict ↔ eligible check_090687d1e266_50 e ∧
+      e.confirms check_090687d1e266_50.conduct = .yes ∧ e.refutes check_090687d1e266_50.conduct = .yes) :=
+  outcomes check_090687d1e266_50 e
+example : tests check_090687d1e266_50 =
+    [.outside, .pending, .excepted, .pending, .unrelated, .pending, .conflict,
+     .optionUsed, .pending, .optionUnused, .noEvidence, .pending, .pending, .pending, .pending] := by rfl
+
+end LocalLaw.Supplement

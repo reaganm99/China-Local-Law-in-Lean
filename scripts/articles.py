@@ -76,6 +76,47 @@ import policy_terms
 import assigned_offices
 import office_options
 import action_records
+import district_remit
+import no_unilateral
+import event_clauses
+import stated_aims
+import local_regimes
+import defined_subjects
+import action_basis
+import joint_offices
+import qualified_events
+import paired_principles
+import filing_routes
+import numbered_reviews
+import external_choices
+import case_roles
+import occasion_rules
+import drafting_context
+import office_mandates
+import application_routes
+import express_exceptions
+import disciplinary_roles
+import linked_duties
+import correction_orders
+import listed_methods
+import record_sets
+import term_cases
+import item_reviews
+import referenced_acts
+import mixed_conduct
+import action_rows
+import concordance
+import mandate_checks
+import option_routes
+import qualified_conduct
+import ban_records
+import cited_triggers
+import twin_clauses
+import policy_measures
+import fallback_routes
+import handling_stages
+import duty_evidence
+import version_terms
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -214,6 +255,88 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in version_terms.KINDS:
+        return version_terms
+    if kind in duty_evidence.KINDS:
+        return duty_evidence
+    if kind in handling_stages.KINDS:
+        return handling_stages
+    if kind in fallback_routes.KINDS:
+        return fallback_routes
+    if kind in policy_measures.KINDS:
+        return policy_measures
+    if kind in twin_clauses.KINDS:
+        return twin_clauses
+    if kind in cited_triggers.KINDS:
+        return cited_triggers
+    if kind in ban_records.KINDS:
+        return ban_records
+    if kind in qualified_conduct.KINDS:
+        return qualified_conduct
+    if kind in option_routes.KINDS:
+        return option_routes
+    if kind in mandate_checks.KINDS:
+        return mandate_checks
+    if kind in concordance.KINDS:
+        return concordance
+    if kind in action_rows.KINDS:
+        return action_rows
+    if kind in mixed_conduct.KINDS:
+        return mixed_conduct
+    if kind in referenced_acts.KINDS:
+        return referenced_acts
+    if kind in item_reviews.KINDS:
+        return item_reviews
+    if kind in term_cases.KINDS:
+        return term_cases
+    if kind in record_sets.KINDS:
+        return record_sets
+    if kind in listed_methods.KINDS:
+        return listed_methods
+    if kind in correction_orders.KINDS:
+        return correction_orders
+    if kind in linked_duties.KINDS:
+        return linked_duties
+    if kind in disciplinary_roles.KINDS:
+        return disciplinary_roles
+    if kind in express_exceptions.KINDS:
+        return express_exceptions
+    if kind in application_routes.KINDS:
+        return application_routes
+    if kind in office_mandates.KINDS:
+        return office_mandates
+    if kind in drafting_context.KINDS:
+        return drafting_context
+    if kind in occasion_rules.KINDS:
+        return occasion_rules
+    if kind in case_roles.KINDS:
+        return case_roles
+    if kind in external_choices.KINDS:
+        return external_choices
+    if kind in numbered_reviews.KINDS:
+        return numbered_reviews
+    if kind in filing_routes.KINDS:
+        return filing_routes
+    if kind in paired_principles.KINDS:
+        return paired_principles
+    if kind in qualified_events.KINDS:
+        return qualified_events
+    if kind in joint_offices.KINDS:
+        return joint_offices
+    if kind in action_basis.KINDS:
+        return action_basis
+    if kind in defined_subjects.KINDS:
+        return defined_subjects
+    if kind in local_regimes.KINDS:
+        return local_regimes
+    if kind in stated_aims.KINDS:
+        return stated_aims
+    if kind in event_clauses.KINDS:
+        return event_clauses
+    if kind in no_unilateral.KINDS:
+        return no_unilateral
+    if kind in district_remit.KINDS:
+        return district_remit
     if kind in action_records.KINDS:
         return action_records
     if kind in office_options.KINDS:
@@ -382,7 +505,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records):
+        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records, district_remit, no_unilateral, event_clauses, stated_aims, local_regimes, defined_subjects, action_basis, joint_offices, qualified_events, paired_principles, filing_routes, numbered_reviews, external_choices, case_roles, occasion_rules, drafting_context, office_mandates, application_routes, express_exceptions, disciplinary_roles, linked_duties, correction_orders, listed_methods, record_sets, term_cases, item_reviews, referenced_acts, mixed_conduct, action_rows, concordance, mandate_checks, option_routes, qualified_conduct, ban_records, cited_triggers, twin_clauses, policy_measures, fallback_routes, handling_stages, duty_evidence, version_terms):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'
