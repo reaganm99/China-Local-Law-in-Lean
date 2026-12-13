@@ -1966,6 +1966,7 @@ import LocalLaw.«山西省».«本级».«条文补录4301»
 import LocalLaw.«山西省».«本级».«条文补录43201»
 import LocalLaw.«山西省».«本级».«条文补录43301»
 import LocalLaw.«山西省».«本级».«条文补录4401»
+import LocalLaw.«山西省».«本级».«条文补录45001»
 import LocalLaw.«山西省».«本级».«条文补录4501»
 import LocalLaw.«山西省».«本级».«条文补录4601»
 import LocalLaw.«山西省».«本级».«条文补录4701»
