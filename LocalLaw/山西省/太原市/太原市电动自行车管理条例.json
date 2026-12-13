@@ -20,6 +20,14 @@
       "claim": "满足所建模证牌条件时，登记、有效号牌及行驶证均具备",
       "theorem": "LocalLaw.«山西省».«太原市».«太原市电动自行车管理条例».roadUseRequiresRegistrationAndBothCredentials",
       "text": "第二十三条　电动自行车应当经登记并取得公安机关交通管理部门核发的有效号牌、行驶证后，方可上道路行驶。"
+    },
+    {
+      "number": 27,
+      "part": "全文",
+      "rule": "鼓励电动自行车驾驶人佩戴头盔、加装定位或采取其他安全措施。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市电动自行车管理条例».Extra27.electricBikeSafetyEncouragement27Positive",
+      "text": "第二十七条　鼓励电动自行车驾驶人采取下列措施，保护人身和财产安全：\n1.  佩戴安全头盔;\n（二）加装定位装置；\n（三）其他安全措施。"
     }
   ]
 }

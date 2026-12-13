@@ -83,3 +83,27 @@ example : commendationRecipient true false true = true := by decide
 example : commendationRecipient false true false = false := by decide
 
 end LocalLaw.«四川省».«攀枝花市».«攀枝花市森林草原防灭火条例»
+
+
+/- 《攀枝花市森林草原防灭火条例》
+攀枝花市人民代表大会常务委员会 · 索引公布日 2020-11-27，施行日 2020-12-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d430176928d1edb2149
+-/
+
+namespace LocalLaw.«四川省».«攀枝花市».«攀枝花市森林草原防灭火条例».Extra49
+
+/- 原文
+第四十九条　本条例规定的森林草原防灭火监督管理人员在执行公务中滥用职权、玩忽职守、徇私舞弊的，依法给予处理。
+-/
+
+/- 执行公务中的监督责任。受条文调整的监督管理人员执行公务中滥权、失职或徇私舞弊时依法处理。 -/
+def forestSupervisorDiscipline (coveredOfficer officialDuty abuse neglect favoritism : Bool) : Bool :=
+  coveredOfficer && officialDuty && (abuse || neglect || favoritism)
+theorem forestSupervisorDisciplineIff (coveredOfficer officialDuty abuse neglect favoritism : Bool) :
+    forestSupervisorDiscipline coveredOfficer officialDuty abuse neglect favoritism = true ↔
+    coveredOfficer = true ∧ officialDuty = true ∧ (abuse = true ∨ neglect = true ∨ favoritism = true) := by
+  simp [forestSupervisorDiscipline, Bool.and_eq_true, Bool.or_eq_true, and_assoc, or_assoc]
+example : forestSupervisorDiscipline true true false true false = true := by decide
+example : forestSupervisorDiscipline true false false true false = false := by decide
+
+end LocalLaw.«四川省».«攀枝花市».«攀枝花市森林草原防灭火条例».Extra49

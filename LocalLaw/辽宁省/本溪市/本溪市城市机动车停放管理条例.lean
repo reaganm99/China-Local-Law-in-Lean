@@ -69,3 +69,27 @@ example : prohibitedTemporaryBay false false false none (some 50) (some 31) = tr
 example : prohibitedTemporaryBay false false false (some 51) (some 51) (some 31) = false := by decide
 
 end LocalLaw.«辽宁省».«本溪市».«本溪市城市机动车停放管理条例»
+
+
+/- 《本溪市城市机动车停放管理条例》
+本溪市人民代表大会常务委员会 · 索引公布日 2016-05-25，施行日 2011-03-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e2da2821d1
+-/
+
+namespace LocalLaw.«辽宁省».«本溪市».«本溪市城市机动车停放管理条例».Extra21
+
+/- 原文
+第二十一条　公共停车场内禁止装载易燃、易爆、有毒、有害等危险物品和垃圾、渣土的车辆停放。
+-/
+
+/- 公共停车场禁停范围。装载危险物品、垃圾或渣土的车辆在公共停车场不得停放。 -/
+def publicParkingProhibition (publicLot hazardousCargo garbage spoil : Bool) : Bool :=
+  publicLot && (hazardousCargo || garbage || spoil)
+theorem publicParkingProhibitionIff (publicLot hazardousCargo garbage spoil : Bool) :
+    publicParkingProhibition publicLot hazardousCargo garbage spoil = true ↔
+    publicLot = true ∧ (hazardousCargo = true ∨ garbage = true ∨ spoil = true) := by
+  simp [publicParkingProhibition, Bool.and_eq_true, Bool.or_eq_true, or_assoc]
+example : publicParkingProhibition true false true false = true := by decide
+example : publicParkingProhibition false true false false = false := by decide
+
+end LocalLaw.«辽宁省».«本溪市».«本溪市城市机动车停放管理条例».Extra21

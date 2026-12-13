@@ -40,3 +40,34 @@ example : article33OperatingSubsidyRecipient true true = true := rfl
 example : article33OperatingSubsidyRecipient false true = false := rfl
 
 end LocalLaw.«浙江省».«温州市».«温州市居家养老服务促进条例»
+
+
+/- 《温州市居家养老服务促进条例》
+温州市人民代表大会常务委员会 · 索引公布日 2022-06-08，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff80818181951ad50181b8b9ced068c1
+-/
+
+namespace LocalLaw.«浙江省».«温州市».«温州市居家养老服务促进条例».Extra34
+
+/- 原文
+第三十四条　居家养老服务设施用水、用电、用气等价格，按照居民生活类价格执行。
+-/
+
+/- 养老设施价格。居家养老服务设施水、电、气等价格按居民生活类执行。 -/
+inductive UtilitySupply where
+  | water | electricity | gas | otherSimilarSupply | unrelated
+  deriving DecidableEq
+
+def residentialTariffRequired (homeCareFacility : Bool) (supply : UtilitySupply) : Bool :=
+  homeCareFacility && (supply != .unrelated)
+
+theorem homeCareUtilityTariffs :
+    residentialTariffRequired true .water = true ∧
+    residentialTariffRequired true .electricity = true ∧
+    residentialTariffRequired true .gas = true := by decide
+
+example : residentialTariffRequired true .gas = true := by decide
+example : residentialTariffRequired false .gas = false := by decide
+example : residentialTariffRequired true .unrelated = false := by decide
+
+end LocalLaw.«浙江省».«温州市».«温州市居家养老服务促进条例».Extra34

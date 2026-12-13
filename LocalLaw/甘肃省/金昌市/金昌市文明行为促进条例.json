@@ -76,6 +76,14 @@
       "claim": "公安处理分支以实施人阻碍依法执行职务为条件。",
       "theorem": "LocalLaw.«甘肃省».«金昌市».«金昌市文明行为促进条例».policeHandlingOfObstructionBoundary",
       "text": "第三十九条　不文明行为实施人阻碍行政执法人员依法执行职务的，由公安机关依法处理。"
+    },
+    {
+      "number": 27,
+      "part": "捐献者及亲属的依法优待",
+      "rule": "无偿献血或其他所列捐献的本人及亲属依法享受优待和礼遇",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«甘肃省».«金昌市».«金昌市文明行为促进条例».Extra27.bloodAndOtherDonorPreferenceBoundary",
+      "text": "第二十七条　鼓励支持无偿献血、捐献人体细胞、人体组织、人体器官、遗体，保障无偿献血、捐献者本人及其亲属依法享受优待和礼遇。"
     }
   ]
 }

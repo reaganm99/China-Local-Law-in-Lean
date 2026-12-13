@@ -58,3 +58,30 @@ example : RoadDamages true true (some 100) 300 = some 100 := rfl
 example : RoadDamages true false none 300 ≠ some 300 := by decide
 
 end LocalLaw.«山东省».«青岛市».«青岛市公路路政管理条例»
+
+
+/- 《青岛市公路路政管理条例》
+青岛市人民代表大会常务委员会 · 索引公布日 2010-11-25
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612837d4047759
+-/
+
+namespace LocalLaw.«山东省».«青岛市».«青岛市公路路政管理条例».Extra9
+
+/- 原文
+第九条　在大中型公路桥梁周围二百米、小型公路桥梁周围一百米范围内禁止下列行为:
+(一)采挖砂石、取土、开采地下水、爆破作业 ;
+(二)倾倒废弃物,堆放或者倒运物资,停放船只等;
+(三)其他危及公路、公路桥梁安全和畅通的活动。
+-/
+
+/- 公路桥梁法定保护范围内的禁令。在条列尺寸桥梁的保护范围内禁止危及桥梁安全畅通的活动 -/
+def bridgeProtectionActivityBan (insideStatutoryBridgeProtectionArea listedForbiddenActivity jeopardizesSafePassage : Bool) : Bool :=
+  insideStatutoryBridgeProtectionArea && (listedForbiddenActivity || jeopardizesSafePassage)
+
+theorem bridgeProtectionActivityBanBoundary :
+    bridgeProtectionActivityBan true true true = true ∧ bridgeProtectionActivityBan false true true = false := by decide
+
+example : bridgeProtectionActivityBan true true true = true := by decide
+example : bridgeProtectionActivityBan false true true = false := by decide
+
+end LocalLaw.«山东省».«青岛市».«青岛市公路路政管理条例».Extra9

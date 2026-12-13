@@ -45,3 +45,35 @@ example : primaryZoneConstructionProhibited true true true true = false := by de
 example : primaryZoneConstructionProhibited true true false false = false := by decide
 
 end LocalLaw.«云南省».«红河哈尼族彝族自治州».«红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例»
+
+
+/- 《红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例》
+红河哈尼族彝族自治州人民代表大会常务委员会 · 索引公布日 2019-12-12，施行日 2020-03-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a6ab001805
+-/
+
+namespace LocalLaw.«云南省».«红河哈尼族彝族自治州».«红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例».Extra2
+
+/- 原文
+第二条　本条例所称的大屯海（含中海）、长桥海、三角海（以下简称三海）是蒙自市、个旧市、开远市行政区域内具有生产用水功能和自然生态特性的高原湖泊。
+-/
+
+/- 全文。三海指大屯海（含中海）、长桥海及三角海。 -/
+def threeLakes2 : List String := ["大屯海", "中海", "长桥海", "三角海"]
+def isNamedLake2 (name : String) : Bool := threeLakes2.contains name
+theorem middleLakeIncluded2 : isNamedLake2 "中海" = true := by decide
+example : isNamedLake2 "长桥海" = true := by decide
+example : isNamedLake2 "异龙湖" = false := by decide
+
+/- 原文
+第四条　三海水质以《地表水环境质量标准》（GB3838---2002）III类为目标，科学治理，改善、提高水质。
+-/
+
+/- 全文。三海水质治理以GB3838—2002第III类为目标。 -/
+def matchesWaterQualityTarget4 (standardNumber targetClass : Nat) : Bool :=
+  decide (standardNumber = 3838 ∧ targetClass = 3)
+theorem waterTargetIII4 : matchesWaterQualityTarget4 3838 3 = true := by decide
+example : matchesWaterQualityTarget4 3838 3 = true := by decide
+example : matchesWaterQualityTarget4 3838 4 = false := by decide
+
+end LocalLaw.«云南省».«红河哈尼族彝族自治州».«红河哈尼族彝族自治州大屯海长桥海三角海保护管理条例».Extra2

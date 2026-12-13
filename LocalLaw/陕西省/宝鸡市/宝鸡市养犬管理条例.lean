@@ -145,3 +145,28 @@ example : publicSecurityHandles true false = false := by decide
 example : publicSecurityHandles false true = false := by decide
 
 end LocalLaw.«陕西省».«宝鸡市».«宝鸡市养犬管理条例»
+
+
+/- 《宝鸡市养犬管理条例》
+宝鸡市人民代表大会常务委员会 · 索引公布日 2021-05-12，施行日 2021-08-01
+https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f79d1c00e0713
+-/
+
+namespace LocalLaw.«陕西省».«宝鸡市».«宝鸡市养犬管理条例».Extra18
+
+/- 原文
+第十八条　养犬人发现饲养的犬只疑似感染狂犬病或者其他严重人畜共患传染性疫病的，应当立即向所在地农业农村部门或者动物疫病预防控制机构报告，并迅速采取隔离等控制措施，防止动物疫情扩散。
+发生狂犬病疫情时，市、县（区）人民政府及有关部门应当根据疫情划定疫点、疫区，并依法采取紧急防控措施，养犬人应当无条件予以配合。
+-/
+
+/- 养犬人发现疑似动物疫病时立即报告。养犬人发现饲养犬只疑似狂犬病或其他严重人畜共患传染性疫病，立即报所在地农业农村部门或动物疫病防控机构 -/
+def suspectedZoonosisReporting (keeper suspectedRabies suspectedSeriousZoonosis reportedImmediately localAgricultureAuthority localAnimalDiseaseAgency : Bool) : Bool :=
+  keeper && (suspectedRabies || suspectedSeriousZoonosis) && reportedImmediately && (localAgricultureAuthority || localAnimalDiseaseAgency)
+
+theorem suspectedZoonosisReportingBoundary :
+    suspectedZoonosisReporting true true true true true true = true ∧ suspectedZoonosisReporting true true true false true true = false := by decide
+
+example : suspectedZoonosisReporting true true true true true true = true := by decide
+example : suspectedZoonosisReporting true true true false true true = false := by decide
+
+end LocalLaw.«陕西省».«宝鸡市».«宝鸡市养犬管理条例».Extra18

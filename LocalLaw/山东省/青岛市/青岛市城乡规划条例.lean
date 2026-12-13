@@ -56,3 +56,28 @@ example : DesignFineAllowed true true true 100 50 := by unfold DesignFineAllowed
 example : ¬ DesignFineAllowed true true true 100 19 := by unfold DesignFineAllowed; decide
 
 end LocalLaw.«山东省».«青岛市».«青岛市城乡规划条例»
+
+
+/- 《青岛市城乡规划条例》
+青岛市人民代表大会常务委员会 · 索引公布日 2017-12-01，施行日 2017-12-01
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfdcbf075ecd
+-/
+
+namespace LocalLaw.«山东省».«青岛市».«青岛市城乡规划条例».Extra14
+
+/- 原文
+第十四条　在城市总体规划确定的中心城区范围内的镇，不再单独编制镇总体规划。
+在城市、镇总体规划确定的规划区范围内的村庄，不再单独编制村庄规划。
+-/
+
+/- 镇村规划归入上位总体规划。中心城区内镇不单编总体规划，城市镇规划区内村不单编村庄规划 -/
+def separatePlanningElimination (town insideDesignatedCentralCity village insideCityOrTownPlanningArea : Bool) : Bool :=
+  (town && insideDesignatedCentralCity) || (village && insideCityOrTownPlanningArea)
+
+theorem separatePlanningEliminationBoundary :
+    separatePlanningElimination true true true true = true ∧ separatePlanningElimination true false true false = false := by decide
+
+example : separatePlanningElimination true true true true = true := by decide
+example : separatePlanningElimination true false true false = false := by decide
+
+end LocalLaw.«山东省».«青岛市».«青岛市城乡规划条例».Extra14

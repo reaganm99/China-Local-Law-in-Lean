@@ -102,3 +102,27 @@ example : designationCorrectionGround31 false false true = true := by decide
 example : designationCorrectionGround31 false false false = false := by decide
 
 end LocalLaw.«宁夏回族自治区».«银川市».«银川市公共安全监控报警系统管理条例»
+
+
+/- 《银川市公共安全监控报警系统管理条例》
+银川市人民代表大会常务委员会 · 索引公布日 2009-10-14，施行日 2009-11-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281fd0f56150
+-/
+
+namespace LocalLaw.«宁夏回族自治区».«银川市».«银川市公共安全监控报警系统管理条例».Extra2
+
+/- 原文
+第二条　本条例所称的公共安全监控报警系统（以下简称监控报警系统），是指采用视频监控、探测器等技术设备，对本条例规定的涉及公共安全的场所和区域进行信息采集、传输、显示、报警、存储和管理的系统。
+-/
+
+/- 公共安全监控报警系统法定范围。对条例规定的涉及公共安全场所和区域开展信息管理和报警的系统受本条例规制 -/
+def publicSafetySystemScope (designatedPublicSafetyVenueOrArea managesSafetyInformation providesAlarmFunction : Bool) : Bool :=
+  designatedPublicSafetyVenueOrArea && managesSafetyInformation && providesAlarmFunction
+
+theorem publicSafetySystemScopeBoundary :
+    publicSafetySystemScope true true true = true ∧ publicSafetySystemScope true true false = false := by decide
+
+example : publicSafetySystemScope true true true = true := by decide
+example : publicSafetySystemScope true true false = false := by decide
+
+end LocalLaw.«宁夏回族自治区».«银川市».«银川市公共安全监控报警系统管理条例».Extra2

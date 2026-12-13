@@ -47,3 +47,27 @@ example : fineAllowed true false 10000 401 = false := by decide
 example : fineAllowed false false 10000 300 = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市海绵城市建设管理条例»
+
+
+/- 《无锡市海绵城市建设管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2023-12-12，施行日 2024-02-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca3e8783938f7
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市海绵城市建设管理条例».Extra31
+
+/- 原文
+第三十一条　禁止向海绵城市设施排放、倾倒易堵塞物以及易燃易爆、有毒有害、易腐蚀性物质等危害海绵城市设施的行为。
+-/
+
+/- 设施排放倾倒禁令。禁止向海绵城市设施排放、倾倒危害设施的所列及类似物质。 -/
+def spongeCityDumpingBanned (spongeCityFacility dischargeOrDump harmfulSubstance : Bool) : Bool :=
+  spongeCityFacility && dischargeOrDump && harmfulSubstance
+theorem spongeCityDumpingBanIff (spongeCityFacility dischargeOrDump harmfulSubstance : Bool) :
+    spongeCityDumpingBanned spongeCityFacility dischargeOrDump harmfulSubstance = true ↔
+    spongeCityFacility = true ∧ dischargeOrDump = true ∧ harmfulSubstance = true := by
+  simp [spongeCityDumpingBanned, Bool.and_eq_true, and_assoc]
+example : spongeCityDumpingBanned true true true = true := by decide
+example : spongeCityDumpingBanned true true false = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市海绵城市建设管理条例».Extra31

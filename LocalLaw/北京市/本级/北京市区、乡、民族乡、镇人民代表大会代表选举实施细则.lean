@@ -111,3 +111,69 @@ example : ¬ byElectionThresholds false 100 51 26 := by
   decide
 
 end LocalLaw.«北京市».«区乡镇代表选举»
+
+
+/- 《北京市区、乡、民族乡、镇人民代表大会代表选举实施细则》
+北京市人民代表大会常务委员会 · 索引公布日 2021-05-27，施行日 2021-05-27
+https://flk.npc.gov.cn/detail?id=ff80818179f5d3e70179f9fcb7be0301
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市区、乡、民族乡、镇人民代表大会代表选举实施细则».Extra8
+
+/- 原文
+第八条　驻京人民解放军和人民武装警察部队按照《中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法》选举所在区人民代表大会的代表。
+-/
+
+/- 驻京部队选举所在区代表的规范依据。驻京解放军和武警依法选举所在区人大代表 -/
+def localMilitaryElectionRule (stationedInBeijingPLA stationedInBeijingArmedPolice electsRepresentativesInStationDistrict : Bool) : Bool :=
+  (stationedInBeijingPLA || stationedInBeijingArmedPolice) && electsRepresentativesInStationDistrict
+
+theorem localMilitaryElectionRuleBoundary :
+    localMilitaryElectionRule true true true = true ∧ localMilitaryElectionRule true true false = false := by decide
+
+example : localMilitaryElectionRule true true true = true := by decide
+example : localMilitaryElectionRule true true false = false := by decide
+
+/- 原文
+第三十三条　不能行使选举权利的精神病患者和其他无行为能力的人，经选举委员会确认，不列入选民名单。
+-/
+
+/- 无行使能力及委员会确认。不能行使选举权利的精神病患者或其他无行为能力人，经选举委员会确认不列入选民名单 -/
+def voterListCapacityExclusion (mentalIllness otherwiseIncapacitated cannotExerciseElectoralRights confirmedByElectionCommittee : Bool) : Bool :=
+  (mentalIllness || otherwiseIncapacitated) && cannotExerciseElectoralRights && confirmedByElectionCommittee
+
+theorem voterListCapacityExclusionBoundary :
+    voterListCapacityExclusion true true true true = true ∧ voterListCapacityExclusion true true true false = false := by decide
+
+example : voterListCapacityExclusion true true true true = true := by decide
+example : voterListCapacityExclusion true true true false = false := by decide
+
+/- 原文
+第三十四条　因危害国家安全或者其他严重刑事犯罪案被羁押，正在受侦查、起诉、审判的人，经人民检察院或者人民法院决定，在被羁押期间停止行使选举权利。
+-/
+
+/- 在押期间暂时停止行使选举权。严重刑事案件被羁押且处于侦查起诉审判，经检察院法院决定，被羁押期间暂停 -/
+def detentionElectoralSuspension (seriousCriminalCase inCustody investigation prosecution trial procuratorateDecision courtDecision : Bool) : Bool :=
+  seriousCriminalCase && inCustody && (investigation || prosecution || trial) && (procuratorateDecision || courtDecision)
+
+theorem detentionElectoralSuspensionBoundary :
+    detentionElectoralSuspension true true true true true true true = true ∧ detentionElectoralSuspension true false true true true true true = false := by decide
+
+example : detentionElectoralSuspension true true true true true true true = true := by decide
+example : detentionElectoralSuspension true false true true true true true = false := by decide
+
+/- 原文
+第五十九条　区、乡、民族乡、镇人民代表大会的代表在任期内，因故出缺，由原选区补选。
+-/
+
+/- 任期内代表出缺的补选机关。区乡民族乡镇代表任期内出缺由原选区补选 -/
+def originalDistrictByelection (coveredDistrictOrTownshipRepresentative vacancyDuringTerm originalElectoralDistrict : Bool) : Bool :=
+  coveredDistrictOrTownshipRepresentative && vacancyDuringTerm && originalElectoralDistrict
+
+theorem originalDistrictByelectionBoundary :
+    originalDistrictByelection true true true = true ∧ originalDistrictByelection true true false = false := by decide
+
+example : originalDistrictByelection true true true = true := by decide
+example : originalDistrictByelection true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市区、乡、民族乡、镇人民代表大会代表选举实施细则».Extra8

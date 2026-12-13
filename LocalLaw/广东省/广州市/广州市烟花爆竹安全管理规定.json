@@ -76,6 +76,14 @@
       "claim": "transportPenaltyAuthorityRule coveredViolation policeAuthority referencedRegulation = true ↔ coveredViolation = true ∧ policeAuthority = true ∧ referencedRegulation = true",
       "theorem": "LocalLaw.«广东省».«广州市».«广州市烟花爆竹安全管理规定».transportPenaltyAuthority",
       "text": "第十九条　违反本规定十三条、第十六条的规定，非法运输、携带烟花爆竹搭乘公共交通工具，携带烟花爆竹进入酒店、旅馆、商场等人员密集场所，快递、邮寄烟花爆竹，或者在托运、快递、邮寄的行李、包裹、邮件中夹带烟花爆竹的，由公安机关依照《烟花爆竹安全管理条例》的有关规定处罚。"
+    },
+    {
+      "number": 16,
+      "part": "行政禁令",
+      "rule": "禁止携带烟花爆竹上公交通或进入密集场所，禁止寄递或在托运寄递物中夹带。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«广东省».«广州市».«广州市烟花爆竹安全管理规定».Extra16.fireworkDeliveryAndCarriageBan16Positive",
+      "text": "第十六条　禁止携带烟花爆竹乘坐车、船、飞机等公共交通工具。禁止携带烟花爆竹进入酒店、旅馆、商场等人员密集场所。\n禁止快递、邮寄烟花爆竹，禁止在托运、快递、邮寄的行李、包裹、邮件中夹带烟花爆竹。"
     }
   ]
 }

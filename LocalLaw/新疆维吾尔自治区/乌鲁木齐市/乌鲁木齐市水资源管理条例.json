@@ -1,0 +1,17 @@
+{
+  "title": "乌鲁木齐市水资源管理条例",
+  "authority": "乌鲁木齐市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc61277793016127f5cdb1360d",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f5cdb1360d",
+  "total": 28,
+  "articles": [
+    {
+      "number": 12,
+      "part": "对列明废水污水及废弃物的禁令",
+      "rule": "禁止利用渗井坑塘沟渠排放倾倒输送贮存受管制废水污水和废弃物",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«乌鲁木齐市水资源管理条例».waterContaminationHandlingProhibitedBoundary",
+      "text": "第十二条　禁止利用渗井、坑塘、沟渠排放、倾倒、输送和贮存含有毒污染物质的废水、含病原体的污水和其他废弃物。"
+    }
+  ]
+}

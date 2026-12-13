@@ -93,3 +93,29 @@ example : priorityForOrderGovernance true true .other = true := rfl
 example : priorityForOrderGovernance true false .other = false := rfl
 
 end LocalLaw.«贵州省».«毕节市».«毕节市文明行为促进条例»
+
+
+/- 《毕节市文明行为促进条例》
+毕节市人民代表大会常务委员会 · 索引公布日 2026-08-13，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a069ff634902e2
+-/
+
+namespace LocalLaw.«贵州省».«毕节市».«毕节市文明行为促进条例».Extra13
+
+/- 原文
+第十三条　在公共场所咳嗽、打喷嚏时遮掩口鼻，患有流行性感冒等传染性呼吸道疾病时佩戴口罩。
+患有传染病时，配合相关检验、隔离治疗等措施，如实提供有关情况。
+在车站、机场、医疗机构、学校、大型商场、娱乐场所等公共场所以及其他人员密集场所自觉佩戴口罩等防护用品。
+-/
+
+/- 患者的配合及如实说明义务。患有传染病时须配合相关依法实施的措施，并如实提供有关情况 -/
+def infectiousDiseaseTruthfulCooperation (infectiousDiseasePatient applicableMeasures cooperation truthfulInformation : Bool) : Bool :=
+  infectiousDiseasePatient && applicableMeasures && cooperation && truthfulInformation
+
+theorem infectiousDiseaseTruthfulCooperationBoundary :
+    infectiousDiseaseTruthfulCooperation true true true true = true ∧ infectiousDiseaseTruthfulCooperation true true true false = false := by decide
+
+example : infectiousDiseaseTruthfulCooperation true true true true = true := by decide
+example : infectiousDiseaseTruthfulCooperation true true true false = false := by decide
+
+end LocalLaw.«贵州省».«毕节市».«毕节市文明行为促进条例».Extra13

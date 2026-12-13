@@ -1,0 +1,17 @@
+{
+  "title": "乌鲁木齐市城市热力管理条例",
+  "authority": "乌鲁木齐市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc6127779301612862217e2136",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862217e2136",
+  "total": 59,
+  "articles": [
+    {
+      "number": 21,
+      "part": "供热经营许可证期限",
+      "rule": "城市供热经营许可证有效期为五年",
+      "claim": "五年与其他名义期限的边界",
+      "theorem": "LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«乌鲁木齐市城市热力管理条例».heatingLicenseFiveYears",
+      "text": "第二十一条　城市供热经营许可证有效期为五年。"
+    }
+  ]
+}

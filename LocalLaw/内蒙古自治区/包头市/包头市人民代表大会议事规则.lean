@@ -63,3 +63,23 @@ example : maySpeakAtPlenary (.inAdvance true false) = false := by decide
 example : maySpeakAtPlenary (.duringMeeting false) = false := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市人民代表大会议事规则»
+
+
+/- 《包头市人民代表大会议事规则》
+包头市人民代表大会 · 索引公布日 2022-06-02，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff80818181668bed01816b964cfe23a9
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市人民代表大会议事规则».Extra23
+
+/- 原文
+第二十三条　市人民代表大会议案审查委员会，由主任委员和副主任委员、委员若干人组成，在主席团领导下工作。
+-/
+
+/- 全文。市人大议案审查委员会由主任、副主任及委员组成，在主席团领导下工作。 -/
+def billCommitteeStructure23 (municipalCongress chair deputyChair members presidiumLeadership : Bool) : Bool := municipalCongress && chair && deputyChair && members && presidiumLeadership
+theorem billCommitteeStructure23Positive : billCommitteeStructure23 true true true true true = true := rfl
+example : billCommitteeStructure23 true true true true true = true := rfl
+example : billCommitteeStructure23 true true true true false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市人民代表大会议事规则».Extra23

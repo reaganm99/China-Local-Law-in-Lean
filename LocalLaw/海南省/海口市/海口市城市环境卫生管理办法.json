@@ -156,6 +156,14 @@
       "claim": "定量许可条件的充要表述",
       "theorem": "LocalLaw.«海南省».«海口市».«海口市城市环境卫生管理办法».sanitationMeasuresEffectiveConditions",
       "text": "第二十九条　本办法自公布之日起施行。"
+    },
+    {
+      "number": 19,
+      "part": "垃圾及储粪设施避让范围",
+      "rule": "堆放、填埋及储粪设施须远离所列生活区、交通要道、娱乐场所、食品厂及水源防护带",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«海南省».«海口市».«海口市城市环境卫生管理办法».Extra19.sanitationFacilitySitingRestrictionsBoundary",
+      "text": "第十九条　垃圾堆放场或者填埋场、储粪池等，必须远离居民集中的生活区、交通要道、公共娱乐场所、食品厂和水源防护地带，并定期喷洒药物，防止蚊蝇孳生和污染环境。\\"
     }
   ]
 }

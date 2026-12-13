@@ -44,3 +44,27 @@ example : importedProductLabelsComply true true true false false false true fals
 example : importedProductLabelsComply true true true false false false false false true false = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市产品质量监督管理条例»
+
+
+/- 《无锡市产品质量监督管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2004-06-25
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161288ad879418f
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市产品质量监督管理条例».Extra25
+
+/- 原文
+第二十五条　产品质量达不到规定标准等级，仍具有使用价值并符合保障人体健康和人身、财产安全要求的，除国家另有规定的外应当在产品或者其包装的显著位置标明"处理品"字样，方可出厂或者销售。
+-/
+
+/- 处理品出厂销售条件。不达等级仍有用且满足安全的产品，国家没有另行规定时，显著标明处理品后才可出厂销售。 -/
+def subgradeProductReleaseAllowed (belowGrade useful safe nationalException prominentMark : Bool) : Bool :=
+  belowGrade && useful && safe && !nationalException && prominentMark
+theorem subgradeProductReleaseConditions (useful safe prominentMark : Bool) :
+    subgradeProductReleaseAllowed true useful safe false prominentMark = true ↔
+    useful = true ∧ safe = true ∧ prominentMark = true := by
+  simp [subgradeProductReleaseAllowed, Bool.and_eq_true, and_assoc]
+example : subgradeProductReleaseAllowed true true true false true = true := by decide
+example : subgradeProductReleaseAllowed true true true false false = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市产品质量监督管理条例».Extra25

@@ -40,3 +40,42 @@ example : meetsTrainingRequirements true true true true = true := by decide
 example : meetsTrainingRequirements true false true true = false := by decide
 
 end LocalLaw.«浙江省».«舟山市».«舟山市文明行为促进条例»
+
+
+/- 《舟山市文明行为促进条例》
+舟山市人民代表大会常务委员会 · 索引公布日 2026-08-11，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e1d3c1343
+-/
+
+namespace LocalLaw.«浙江省».«舟山市».«舟山市文明行为促进条例».Extra18
+
+/- 原文
+第十八条　无偿献血者和造血干细胞、遗体、人体器官（组织）捐献者及其配偶和直系亲属在临床用血、造血干细胞移植、人体器官（组织）移植等方面依法获得优先或者优惠待遇。
+-/
+
+/- 优先或优惠待遇范围。无偿献血者、指定人体捐献者及其配偶、直系亲属，在条文所列领域依法享有优先或优惠待遇。 -/
+inductive DonorCategory where
+  | unpaidBlood | hematopoieticStemCells | body | organOrTissue | other
+  deriving DecidableEq
+
+inductive DonorConnection where
+  | donor | spouse | linealRelative | other
+  deriving DecidableEq
+
+inductive TreatmentDomain where
+  | clinicalBloodUse | stemCellTransplant | organOrTissueTransplant | otherSimilar | unrelated
+  deriving DecidableEq
+
+def preferentialTreatmentScope (donation : DonorCategory) (relation : DonorConnection)
+    (domain : TreatmentDomain) (legallyProvided : Bool) : Bool :=
+  (donation != .other) && (relation != .other) && (domain != .unrelated) && legallyProvided
+
+theorem donorsSpouseCoveredIff (legallyProvided : Bool) :
+    preferentialTreatmentScope .unpaidBlood .spouse .clinicalBloodUse legallyProvided = true ↔
+    legallyProvided = true := by rfl
+
+example : preferentialTreatmentScope .organOrTissue .linealRelative .organOrTissueTransplant true = true := by decide
+example : preferentialTreatmentScope .unpaidBlood .other .clinicalBloodUse true = false := by decide
+example : preferentialTreatmentScope .unpaidBlood .spouse .clinicalBloodUse false = false := by decide
+
+end LocalLaw.«浙江省».«舟山市».«舟山市文明行为促进条例».Extra18

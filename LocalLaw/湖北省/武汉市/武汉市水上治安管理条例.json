@@ -20,6 +20,14 @@
       "claim": "位于本市水上的经营场所在本条适用范围内。",
       "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市水上治安管理条例».local_water_business_venue_is_in_scope",
       "text": "第十一条　本市水上的公共场所、经营场所，按照有关规定实施治安管理。"
+    },
+    {
+      "number": 19,
+      "part": "在船人员协助义务",
+      "rule": "公安机关依法检查船舶时，在船者须配合。",
+      "claim": "满足本条适用条件时，各项所列职责均须履行。",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市水上治安管理条例».Extra19.waterborneSecurityInspectionCooperationRequired",
+      "text": "第十九条　公安机关依法对船舶实施治安检查，在船人员应当予以配合。"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "title": "天津市特种设备安全条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2018-09-29，施行日 2018-11-01",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9ef35ed07c9",
+  "total": 69,
+  "articles": [
+    {
+      "number": 22,
+      "part": "不合规特种设备的交易禁令",
+      "rule": "无许可生产、明令淘汰报废、不合格或缺少资料维保的特种设备禁售租借进口",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市特种设备安全条例».ineligibleSpecialEquipmentTransactionsProhibitedBoundary",
+      "text": "第二十二条　禁止销售、出租、出借、进口未经许可生产、国家或者本市明令淘汰、已经报废、未经检验或者检验不合格、相关技术资料和文件不齐全以及未按照安全技术规范的要求进行维护保养的特种设备。"
+    }
+  ]
+}

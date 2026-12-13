@@ -54,3 +54,27 @@ example : scenicRevenueCheck true (.ownerLoss false) = false := by decide
 example : scenicRevenueCheck false .protection = false := by decide
 
 end LocalLaw.«山西省».«忻州市».«忻州市五台山风景名胜区条例»
+
+
+/- 《忻州市五台山风景名胜区条例》
+忻州市人民代表大会常务委员会 · 索引公布日 2022-10-09，施行日 2022-10-09
+https://flk.npc.gov.cn/detail?id=ff808181842c261c01852d4c84b63061
+-/
+
+namespace LocalLaw.«山西省».«忻州市».«忻州市五台山风景名胜区条例».Extra35
+
+/- 原文
+第三十五条　违反本条例规定，不遵守风景名胜区游览秩序和安全制度，或者擅自进入未开发开放区域进行游览活动，擅自进行探险、攀岩等影响景区资源安全和人身安全的活动，依法承担相应责任。
+-/
+
+/- 游览违法行为的责任适用。景区违反游览秩序安全制度，或擅入未开发开放区域游览，或擅自实施危及景区资源及人身安全的活动，应依法承担责任 -/
+def scenicAreaVisitorLiability (withinScenicArea breachesVisitorRules unauthorizedTourOfUnopenedArea unauthorizedHazardousActivity : Bool) : Bool :=
+  withinScenicArea && (breachesVisitorRules || unauthorizedTourOfUnopenedArea || unauthorizedHazardousActivity)
+
+theorem scenicAreaVisitorLiabilityBoundary :
+    scenicAreaVisitorLiability true true true true = true ∧ scenicAreaVisitorLiability false true true true = false := by decide
+
+example : scenicAreaVisitorLiability true true true true = true := by decide
+example : scenicAreaVisitorLiability false true true true = false := by decide
+
+end LocalLaw.«山西省».«忻州市».«忻州市五台山风景名胜区条例».Extra35

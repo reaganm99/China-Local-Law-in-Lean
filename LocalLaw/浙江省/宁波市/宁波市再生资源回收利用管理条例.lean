@@ -50,3 +50,28 @@ example : creditFilingRequired true false = false := by decide
 example : creditFilingRequired false true = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市再生资源回收利用管理条例»
+
+
+/- 《宁波市再生资源回收利用管理条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2022-03-29，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff8081817fd9834101804ef8f5bf71f5
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市再生资源回收利用管理条例».Extra6
+
+/- 原文
+第六条　市和区县（市）商务主管部门或者区县（市）人民政府确定的再生资源回收主管部门、经济和信息化主管部门为再生资源回收、利用主管部门，负责本行政区域内再生资源回收、利用的管理工作。
+发展和改革、科技、公安、财政、自然资源和规划、生态环境保护、住房和城乡建设、农业农村、应急管理、市场监督管理、地方金融监管、市容环境卫生等有关主管部门，按照各自职责做好再生资源回收利用管理相关工作。
+-/
+
+/- 再生资源回收属地职责。商务主管部门或者区县市政府确定的主管部门负责属地再生资源回收管理 -/
+def districtRecyclingAuthority (withinJurisdiction commerceAuthority designatedByDistrictCountyGovernment recyclingCollectionWork : Bool) : Bool :=
+  withinJurisdiction && (commerceAuthority || designatedByDistrictCountyGovernment) && recyclingCollectionWork
+
+theorem districtRecyclingAuthorityBoundary :
+    districtRecyclingAuthority true true true true = true ∧ districtRecyclingAuthority true true true false = false := by decide
+
+example : districtRecyclingAuthority true true true true = true := by decide
+example : districtRecyclingAuthority true true true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市再生资源回收利用管理条例».Extra6

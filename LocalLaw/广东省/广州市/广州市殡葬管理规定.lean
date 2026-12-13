@@ -42,3 +42,33 @@ example : mayStoreNonresidentAshes true false = false := by decide
 example : mayStoreNonresidentAshes false true = false := by decide
 
 end LocalLaw.«广东省».«广州市».«广州市殡葬管理规定»
+
+
+/- 《广州市殡葬管理规定》
+广州市人民代表大会常务委员会 · 索引公布日 2021-10-20，施行日 2021-10-20
+https://flk.npc.gov.cn/detail?id=ff8081817cea66e8017cfeefa07e4833
+-/
+
+namespace LocalLaw.«广东省».«广州市».«广州市殡葬管理规定».Extra5
+
+/- 原文
+第五条　本市为实行火葬的地区（以下简称火葬地区）。
+-/
+
+/- 全文。本市实行火葬。 -/
+def cremationArea5 (municipality : String) : Bool := municipality == "广州市"
+theorem guangzhouCremationArea5 : cremationArea5 "广州市" = true := by decide
+example : cremationArea5 "广州市" = true := by decide
+example : cremationArea5 "佛山市" = false := by decide
+
+/- 原文
+第十二条　支付火葬费确有困难的烈属、军属、伤残军人以及社会救济户，可向所在街道办事处、镇人民政府或者村民委员会申请火葬补助金。
+-/
+
+/- 全文。确有缴费困难的列举对象可向所在街道镇或村委会申请补助。 -/
+def cremationSubsidyApplication12 (feeHardship martyrFamily militaryFamily disabledServiceMember reliefHousehold streetOffice townGovernment villagersCommittee : Bool) : Bool := feeHardship && (martyrFamily || militaryFamily || disabledServiceMember || reliefHousehold) && (streetOffice || townGovernment || villagersCommittee)
+theorem cremationSubsidyApplication12Positive : cremationSubsidyApplication12 true false false false true false false true = true := rfl
+example : cremationSubsidyApplication12 true false false false true false false true = true := rfl
+example : cremationSubsidyApplication12 false false false false true false false true = false := rfl
+
+end LocalLaw.«广东省».«广州市».«广州市殡葬管理规定».Extra5

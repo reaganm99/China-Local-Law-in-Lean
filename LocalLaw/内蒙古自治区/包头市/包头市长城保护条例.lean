@@ -40,3 +40,23 @@ example : mayRequestExit false false false = false := by decide
 example : mayRequestExit true false false = true := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市长城保护条例»
+
+
+/- 《包头市长城保护条例》
+包头市人民代表大会常务委员会 · 索引公布日 2017-07-22，施行日 2017-10-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282edc807245
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市长城保护条例».Extra16
+
+/- 原文
+第十六条　禁止在长城保护范围内从事爆破、掘土、开山、采石、采砂、探矿、修建坟墓等活动。
+-/
+
+/- 范围与禁令。长城保护范围内禁止规定的开挖、采掘、修坟等行为。 -/
+def greatWallProtectionBan16 (withinGreatWallProtection excavation mining burialConstruction otherListedActivity : Bool) : Bool := withinGreatWallProtection && (excavation || mining || burialConstruction || otherListedActivity)
+theorem greatWallProtectionBan16Positive : greatWallProtectionBan16 true false false true false = true := rfl
+example : greatWallProtectionBan16 true false false true false = true := rfl
+example : greatWallProtectionBan16 false false false true false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市长城保护条例».Extra16

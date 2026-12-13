@@ -252,3 +252,27 @@ example : (amount75 4 499999, amount75 4 500000, amount75 4 3000000, amount75 4 
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市生活垃圾管理条例»
+
+
+/- 《北京市生活垃圾管理条例》
+北京市人民代表大会常务委员会 · 索引公布日 2020-09-25，施行日 2020-09-25
+https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857d1e40c7657
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市生活垃圾管理条例».Extra17
+
+/- 原文
+第十七条　本市对生活垃圾集中转运、处理设施建设、运行及周边环境保护建设，给予资金、土地等方面的支持与保障。
+-/
+
+/- 集中转运处理设施及周边保护保障。对集中转运处理设施建设运行及周边环境保护建设给予财政和用地等保障 -/
+def municipalHouseholdWasteFacilitySupport (coveredWasteFacilityOrNearbyEnvironmentalProject construction operations fundingSupport landSupport : Bool) : Bool :=
+  coveredWasteFacilityOrNearbyEnvironmentalProject && (construction || operations) && (fundingSupport || landSupport)
+
+theorem municipalHouseholdWasteFacilitySupportBoundary :
+    municipalHouseholdWasteFacilitySupport true true true true true = true ∧ municipalHouseholdWasteFacilitySupport false true true true true = false := by decide
+
+example : municipalHouseholdWasteFacilitySupport true true true true true = true := by decide
+example : municipalHouseholdWasteFacilitySupport false true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市生活垃圾管理条例».Extra17

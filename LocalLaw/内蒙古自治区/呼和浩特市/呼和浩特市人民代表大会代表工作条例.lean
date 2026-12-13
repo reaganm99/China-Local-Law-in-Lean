@@ -46,3 +46,53 @@ example : requiresRepresentativeActivityTimeProtection true (.lowerStandingCommi
 example : requiresRepresentativeActivityTimeProtection false .cityStandingCommittee = false := by decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市人民代表大会代表工作条例»
+
+
+/- 《呼和浩特市人民代表大会代表工作条例》
+呼和浩特市人民代表大会 · 索引公布日 2024-04-12，施行日 2024-04-12
+https://flk.npc.gov.cn/detail?id=ff8081819150415e0191b5823169278c
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市人民代表大会代表工作条例».Extra25
+
+/- 原文
+第二十五条　常务委员会主任、副主任要定期接待代表。
+-/
+
+/- 常委会负责人接待代表。常委会主任、副主任须定期接待代表。 -/
+def delegateReception (chairOrViceChair regularReception : Bool) : Bool :=
+  !(chairOrViceChair) || (regularReception)
+theorem delegateReceptionRequired (regularReception : Bool) :
+    delegateReception true regularReception = true ↔ regularReception = true := by
+  simp [delegateReception]
+example : delegateReception true true = true := by decide
+example : delegateReception true false = false := by decide
+
+/- 原文
+第二十六条　常务委员会组成人员到基层视察、调查研究，要走访所在地的代表，听取他们的意见和要求。
+-/
+
+/- 基层调研走访。常委会组成人员下基层视察调研时，走访当地代表、听取意见和要求。 -/
+def grassrootsDelegateConsultation (standingCommitteeMember grassrootsInspectionOrResearch visitsLocalDelegates hearsViewsAndRequests : Bool) : Bool :=
+  !(standingCommitteeMember && grassrootsInspectionOrResearch) || (visitsLocalDelegates && hearsViewsAndRequests)
+theorem grassrootsDelegateConsultationRequired (visitsLocalDelegates hearsViewsAndRequests : Bool) :
+    grassrootsDelegateConsultation true true visitsLocalDelegates hearsViewsAndRequests = true ↔ visitsLocalDelegates = true ∧ hearsViewsAndRequests = true := by
+  simp [grassrootsDelegateConsultation, Bool.and_eq_true]
+example : grassrootsDelegateConsultation true true true true = true := by decide
+example : grassrootsDelegateConsultation true true false true = false := by decide
+
+/- 原文
+第三十条　各旗县区人民代表大会常务委员会、呼和浩特警备区政治工作处要指定一名代表工作联络员，负责本旗县区和解放军、武警代表联组、代表小组活动的联络、组织工作，并与市人民代表大会常务委员会代表工作部门保持联系。
+-/
+
+/- 联络员与职责。相应各单位指定一名联络员，负责活动联络组织并联系市人大常委会代表工作部门。 -/
+def delegateLiaisonCompliance (qualifyingUnit : Bool) (liaisons : Nat)
+    (organizesActivities maintainsCityContact : Bool) : Bool :=
+  !qualifyingUnit || ((liaisons == 1) && organizesActivities && maintainsCityContact)
+theorem delegateLiaisonSingleAppointment (liaisons : Nat) :
+    delegateLiaisonCompliance true liaisons true true = true ↔ liaisons = 1 := by
+  simp [delegateLiaisonCompliance]
+example : delegateLiaisonCompliance true 1 true true = true := by decide
+example : delegateLiaisonCompliance true 2 true true = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市人民代表大会代表工作条例».Extra25

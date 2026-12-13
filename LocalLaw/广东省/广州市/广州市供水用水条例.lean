@@ -99,3 +99,23 @@ example : ruralMaintenanceArrangement .government = .districtCommissionsProfessi
 example : ruralMaintenanceArrangement .socialContribution ≠ .districtCommissionsProfessionalBody := by decide
 
 end LocalLaw.«广东省».«广州市».«广州市供水用水条例»
+
+
+/- 《广州市供水用水条例》
+广州市人民代表大会常务委员会 · 索引公布日 2019-04-18，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016be00b4e9930f7
+-/
+
+namespace LocalLaw.«广东省».«广州市».«广州市供水用水条例».Extra75
+
+/- 原文
+第七十五条　本条例规定的"日"是以自然日计算，包括法定节假日；"工作日"不包括法定节假日。
+-/
+
+/- 全文。“日”按自然日计算含法定节假日，“工作日”排除法定节假日。 -/
+def waterDeadlineDay75 (calendarDayTerm workingDayTerm statutoryHoliday : Bool) : Bool := calendarDayTerm || (workingDayTerm && !statutoryHoliday)
+theorem waterDeadlineDay75Positive : waterDeadlineDay75 true false false = true := rfl
+example : waterDeadlineDay75 true false false = true := rfl
+example : waterDeadlineDay75 false true true = false := rfl
+
+end LocalLaw.«广东省».«广州市».«广州市供水用水条例».Extra75

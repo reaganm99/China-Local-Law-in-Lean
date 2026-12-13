@@ -45,3 +45,41 @@ example : Art33BusinessCompliance true true true true = true := by decide
 example : Art33BusinessCompliance true true false true = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«博尔塔拉蒙古自治州赛里木湖保护条例»
+
+
+/- 《博尔塔拉蒙古自治州赛里木湖保护条例》
+博尔塔拉蒙古自治州人民代表大会常务委员会 · 索引公布日 2019-11-30，施行日 2019-11-30
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc6d79fe212d
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«博尔塔拉蒙古自治州赛里木湖保护条例».Extra2
+
+/- 原文
+第二条　赛里木湖位于博尔塔拉蒙古自治州行政区域内，其范围以国务院批准的赛里木湖风景名胜区总体规划划定的范围为准。
+-/
+
+/- 赛里木湖范围划定依据。以国务院批准的赛里木湖风景名胜区总体规划划定范围为准 -/
+def sayramLakeOfficialScope (designatedByScenicAreaMasterPlan approvedByStateCouncil : Bool) : Bool :=
+  designatedByScenicAreaMasterPlan && approvedByStateCouncil
+
+theorem sayramLakeOfficialScopeBoundary :
+    sayramLakeOfficialScope true true = true ∧ sayramLakeOfficialScope true false = false := by decide
+
+example : sayramLakeOfficialScope true true = true := by decide
+example : sayramLakeOfficialScope true false = false := by decide
+
+/- 原文
+第十二条　赛里木湖特级保护区范围内，不得建设任何人工设施，除特定区域外不得开展游览活动。
+-/
+
+/- 特级保护区人工设施及游览禁令。特级保护区内禁止建设人工设施，特定区域之外禁止游览 -/
+def specialLakeZoneProhibitions (insideSpecialZone buildsArtificialFacility touring inDesignatedTourArea : Bool) : Bool :=
+  insideSpecialZone && (buildsArtificialFacility || (touring && !inDesignatedTourArea))
+
+theorem specialLakeZoneProhibitionsBoundary :
+    specialLakeZoneProhibitions true true true true = true ∧ specialLakeZoneProhibitions true false true true = false := by decide
+
+example : specialLakeZoneProhibitions true true true true = true := by decide
+example : specialLakeZoneProhibitions true false true true = false := by decide
+
+end LocalLaw.«新疆维吾尔自治区».«博尔塔拉蒙古自治州».«博尔塔拉蒙古自治州赛里木湖保护条例».Extra2

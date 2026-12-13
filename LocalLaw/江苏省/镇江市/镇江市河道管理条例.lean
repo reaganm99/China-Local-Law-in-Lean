@@ -44,3 +44,24 @@ example : includeConnectedFeature true false = false := by decide
 example : includeConnectedFeature false true = false := by decide
 
 end LocalLaw.«江苏省».«镇江市».«镇江市河道管理条例»
+
+
+/- 《镇江市河道管理条例》
+镇江市人民代表大会常务委员会 · 索引公布日 2026-08-12，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084f24c26360c
+-/
+
+namespace LocalLaw.«江苏省».«镇江市».«镇江市河道管理条例».Extra22
+
+/- 原文
+第二十二条　禁止在河道管理范围内养殖、投放、丢弃外来物种或者其他非本地物种种质资源。
+违反前款规定，由农业农村主管部门依照《中华人民共和国生物安全法》、《中华人民共和国长江保护法》等有关规定处理。
+-/
+
+/- 范围与行政处理主体。在河道管理范围内的法定外来物种违法事项由农业农村主管部门依照相关规定处理。 -/
+def riverAdministrationEnforcement22 (managedRiverArea nonlocalSpeciesOrResource coveredConduct agricultureAuthority : Bool) : Bool := managedRiverArea && nonlocalSpeciesOrResource && coveredConduct && agricultureAuthority
+theorem riverAdministrationEnforcement22Positive : riverAdministrationEnforcement22 true true true true = true := rfl
+example : riverAdministrationEnforcement22 true true true true = true := rfl
+example : riverAdministrationEnforcement22 true false true true = false := rfl
+
+end LocalLaw.«江苏省».«镇江市».«镇江市河道管理条例».Extra22

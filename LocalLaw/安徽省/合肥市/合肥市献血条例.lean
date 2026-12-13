@@ -117,3 +117,24 @@ example : correctiveAuthority true true = true := by decide
 example : correctiveAuthority true false = false := by decide
 
 end LocalLaw.«安徽省».«合肥市».«合肥市献血条例»
+
+
+/- 《合肥市献血条例》
+合肥市人民代表大会常务委员会 · 索引公布日 2019-10-16，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6e2138c7016e24c4b362001c
+-/
+
+namespace LocalLaw.«安徽省».«合肥市».«合肥市献血条例».Extra31
+
+/- 原文
+第三十一条　本条例所称献血次数，以全血两百毫升或者单采血小板一个治疗单位为一次计算。
+-/
+
+/- 计数规则。次数以200毫升全血或一个治疗单位单采血小板为一次。 -/
+def donationCount31 (wholeBloodMilliliters plateletTreatmentUnits : Nat) : Nat :=
+  wholeBloodMilliliters / 200 + plateletTreatmentUnits
+theorem donationCountConversion31 : donationCount31 200 0 = 1 := by decide
+example : donationCount31 0 1 = 1 := by decide
+example : donationCount31 100 0 ≠ 1 := by decide
+
+end LocalLaw.«安徽省».«合肥市».«合肥市献血条例».Extra31

@@ -1,0 +1,17 @@
+{
+  "title": "福州市蔬菜基地保护条例",
+  "authority": "福州市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc612777930161286093da1fb4",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161286093da1fb4",
+  "total": 33,
+  "articles": [
+    {
+      "number": 31,
+      "part": "县市政府划定蔬菜基地",
+      "rule": "县市政府可参照条例划定本级蔬菜基地予以保护",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«福建省».«福州市».«福州市蔬菜基地保护条例».countyVegetableBaseDesignationBoundary",
+      "text": "第三十一条　  县(市)人民政府可参照本条例划定本级蔬菜基地，予以保护。"
+    }
+  ]
+}

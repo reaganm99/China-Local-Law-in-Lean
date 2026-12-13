@@ -20,6 +20,14 @@
       "claim": "在对象及活动属于条款范围的前提下，法律或法规规定的例外排除本条明示告知义务。",
       "theorem": "LocalLaw.«山东省».«青岛市».«青岛市个体工商户和私营企业权益保护条例».statutoryExceptionExcludesVoluntarinessNoticeRequirement",
       "text": "第二十一条　除法律、法规规定的外,对个体工商户和私营企业进行的各类评比、升级、达标、鉴定、考试、考核等活动,应当以明示的方式告知其自愿参加。"
+    },
+    {
+      "number": 18,
+      "part": "私营企业外贸经营渠道",
+      "rule": "私营企业可依法取得进出口权，亦可同有进出口权企业联营或委托代理",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«山东省».«青岛市».«青岛市个体工商户和私营企业权益保护条例».Extra18.privateEnterpriseForeignTradeRoutesBoundary",
+      "text": "第十八条　私营企业可以依照有关规定取得进出口经营权,可以与已经取得进出口经营权的企业联营或以委托代理等方式开展外贸业务。"
     }
   ]
 }

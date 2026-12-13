@@ -54,3 +54,27 @@ example : ¬ elevatorDepositSatisfied true true 125 124 := by
   decide
 
 end LocalLaw.«江苏省».«淮安市».«淮安市住宅物业管理条例»
+
+
+/- 《淮安市住宅物业管理条例》
+淮安市人民代表大会常务委员会 · 索引公布日 2021-12-09，施行日 2021-12-09
+https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0aa1bc9027df
+-/
+
+namespace LocalLaw.«江苏省».«淮安市».«淮安市住宅物业管理条例».Extra13
+
+/- 原文
+第十三条　建设单位在办理房屋所有权首次登记时应当将住宅物业管理区域内依法属于业主共有的道路、绿地、其他公共场所、公用设施、物业服务用房及其占用范围内的建设用地使用权，一并申请登记为业主共有，不动产登记机构应当在不动产登记簿上予以记载。
+-/
+
+/- 首次登记时一并申请共有登记。建设单位首次登记时须对依法属于业主的共有项目及占地使用权一并申请登记 -/
+def commonPropertyRegistration (constructionEntity firstTitleRegistration statutorilySharedProperty : Bool) : Bool :=
+  constructionEntity && firstTitleRegistration && statutorilySharedProperty
+
+theorem commonPropertyRegistrationBoundary :
+    commonPropertyRegistration true true true = true ∧ commonPropertyRegistration true true false = false := by decide
+
+example : commonPropertyRegistration true true true = true := by decide
+example : commonPropertyRegistration true true false = false := by decide
+
+end LocalLaw.«江苏省».«淮安市».«淮安市住宅物业管理条例».Extra13

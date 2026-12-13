@@ -40,3 +40,27 @@ example : marketSaleProhibited true false true := by unfold marketSaleProhibited
 example : ¬ marketSaleProhibited false true true := by unfold marketSaleProhibited; decide
 
 end LocalLaw.«江西省».«南昌市».«南昌市中心城区农贸市场管理条例»
+
+
+/- 《南昌市中心城区农贸市场管理条例》
+南昌市人民代表大会常务委员会 · 索引公布日 2021-10-13，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817f3b1c84017f43a1ea4300c8
+-/
+
+namespace LocalLaw.«江西省».«南昌市».«南昌市中心城区农贸市场管理条例».Extra32
+
+/- 原文
+第三十二条　经营动物、动物产品的农贸市场应当具备国家规定的动物防疫条件，依法建立并落实清洗、消毒和无害化处理制度，遵守区域隔离等相关规定。
+-/
+
+/- 动物产品经营市场防疫管理职责。市场经营动物或产品须满足国家防疫条件并落实法定卫生制度 -/
+def animalMarketAdministrativeCompliance (animalBusiness animalProductBusiness agriculturalMarket nationalPreventionStandards statutoryHygieneSystem : Bool) : Bool :=
+  (animalBusiness || animalProductBusiness) && agriculturalMarket && nationalPreventionStandards && statutoryHygieneSystem
+
+theorem animalMarketAdministrativeComplianceBoundary :
+    animalMarketAdministrativeCompliance true true true true true = true ∧ animalMarketAdministrativeCompliance true true true true false = false := by decide
+
+example : animalMarketAdministrativeCompliance true true true true true = true := by decide
+example : animalMarketAdministrativeCompliance true true true true false = false := by decide
+
+end LocalLaw.«江西省».«南昌市».«南昌市中心城区农贸市场管理条例».Extra32

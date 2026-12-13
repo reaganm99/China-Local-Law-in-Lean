@@ -45,3 +45,29 @@ example : registrationMaterials true true true true true = true := by decide
 example : registrationMaterials true false true false false = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市电动车管理条例»
+
+
+/- 《大同市电动车管理条例》
+大同市人民代表大会常务委员会 · 索引公布日 2023-04-04，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff80818187c29b50018828a6286e1f59
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市电动车管理条例».Extra24
+
+/- 原文
+第二十四条　电动三轮低速载货车、小型低速电动汽车的报废期限为从登记之日起满八年或者行驶满二十万公里。
+-/
+
+/- 低速电动车报废期限。两类条列低速车辆自登记满八年或行驶满二十万公里时报废 -/
+def lowSpeedVehicleRetirementDue (coveredVehicle : Bool) (years kilometers : Nat) : Bool :=
+  coveredVehicle && decide (8 ≤ years ∨ 200000 ≤ kilometers)
+
+theorem lowSpeedVehicleRetirementBoundaries :
+    lowSpeedVehicleRetirementDue true 8 199999 = true ∧
+    lowSpeedVehicleRetirementDue true 7 200000 = true ∧
+    lowSpeedVehicleRetirementDue true 7 199999 = false := by decide
+
+example : lowSpeedVehicleRetirementDue true 9 0 = true := by decide
+example : lowSpeedVehicleRetirementDue false 9 200000 = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市电动车管理条例».Extra24

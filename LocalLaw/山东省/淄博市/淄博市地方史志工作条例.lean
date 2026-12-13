@@ -57,3 +57,27 @@ example : reviewRevisionDuties .passed false true = (false, true) := rfl
 example : reviewRevisionDuties .passed false false = (false, false) := rfl
 
 end LocalLaw.«山东省».«淄博市».«淄博市地方史志工作条例»
+
+
+/- 《淄博市地方史志工作条例》
+淄博市人民代表大会常务委员会 · 索引公布日 2009-11-30
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d3b6f112e8
+-/
+
+namespace LocalLaw.«山东省».«淄博市».«淄博市地方史志工作条例».Extra17
+
+/- 原文
+第十七条　地方志书、地方综合年鉴和相关地情文献为职务作品，其著作权由组织编纂的机构享有，参与编纂的人员依法享有署名权。
+-/
+
+/- 史志著作权及署名权主体。地方志年鉴及地情文献属职务作品，组织编纂机构有著作权，参与编者有署名权 -/
+def localHistoryCompilationCopyright (listedLocalHistoryWork copyrightClaim institutionOrganizedCompilation attributionClaim participatedInCompilation : Bool) : Bool :=
+  listedLocalHistoryWork && ((copyrightClaim && institutionOrganizedCompilation) || (attributionClaim && participatedInCompilation))
+
+theorem localHistoryCompilationCopyrightBoundary :
+    localHistoryCompilationCopyright true true true true true = true ∧ localHistoryCompilationCopyright false true true true true = false := by decide
+
+example : localHistoryCompilationCopyright true true true true true = true := by decide
+example : localHistoryCompilationCopyright false true true true true = false := by decide
+
+end LocalLaw.«山东省».«淄博市».«淄博市地方史志工作条例».Extra17

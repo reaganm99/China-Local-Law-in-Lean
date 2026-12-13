@@ -39,3 +39,23 @@ example : adaptiveReuseEligible true true true true true true = true := by decid
 example : adaptiveReuseEligible true false true true true true = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京历史文化名城保护条例»
+
+
+/- 《南京历史文化名城保护条例》
+南京市人民代表大会常务委员会 · 索引公布日 2026-04-10，施行日 2026-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019db841c818642f
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京历史文化名城保护条例».Extra12
+
+/- 原文
+第十二条　南京历史文化名城的范围涵盖本市行政区域，整体保护体现南京特色的长江、秦淮河、玄武湖、宁镇山脉等名城山水环境，六朝、南唐、明代、民国等历代都城格局，“襟江带湖”、“龙盘虎踞”的历史城区城址环境，中华路、御道街、中山北路—中山路—中山东路等历史轴线。
+-/
+
+/- 全文。南京范围涵盖本市行政区域，对代表性山水、都城格局、历史城址和轴线作整体保护。 -/
+def historicCityProtection12 (inCity landscape historicCapitalLayout citySite historicAxis : Bool) : Bool := inCity && (landscape || historicCapitalLayout || citySite || historicAxis)
+theorem historicCityProtection12Positive : historicCityProtection12 true false false false true = true := rfl
+example : historicCityProtection12 true false false false true = true := rfl
+example : historicCityProtection12 false false false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京历史文化名城保护条例».Extra12

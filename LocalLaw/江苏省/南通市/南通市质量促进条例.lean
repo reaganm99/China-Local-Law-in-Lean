@@ -49,3 +49,34 @@ example : ¬ metrologyRatesMeetStandards 100 89 95 90 := by
   decide
 
 end LocalLaw.«江苏省».«南通市».«南通市质量促进条例»
+
+
+/- 《南通市质量促进条例》
+南通市人民代表大会常务委员会 · 索引公布日 2021-06-07，施行日 2021-09-01
+https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a37c807030603
+-/
+
+namespace LocalLaw.«江苏省».«南通市».«南通市质量促进条例».Extra28
+
+/- 原文
+第二十八条　建设质量基础设施一站式服务平台，为企业质量促进提供检验检测、标准化、计量检定、认证认可、质量管理等服务。
+-/
+
+/- 一站式质量服务。建设一站式质量基础设施平台，向企业提供检验检测、标准化、计量检定、认证认可、质量管理等服务。 -/
+def qualityServicePlatform (oneStopPlatform servesEnterpriseQuality inspectionTesting standardization metrologyVerification certificationAndAccreditation qualityManagement : Bool) : Bool :=
+  oneStopPlatform && servesEnterpriseQuality && inspectionTesting && standardization && metrologyVerification && certificationAndAccreditation && qualityManagement
+
+theorem qualityServicePlatformIff (oneStopPlatform servesEnterpriseQuality inspectionTesting standardization metrologyVerification certificationAndAccreditation qualityManagement : Bool) :
+    qualityServicePlatform oneStopPlatform servesEnterpriseQuality inspectionTesting standardization metrologyVerification certificationAndAccreditation qualityManagement = true ↔ oneStopPlatform = true ∧ servesEnterpriseQuality = true ∧ inspectionTesting = true ∧ standardization = true ∧ metrologyVerification = true ∧ certificationAndAccreditation = true ∧ qualityManagement = true := by
+  simp [qualityServicePlatform, Bool.and_eq_true, and_assoc]
+
+example : qualityServicePlatform true true true true true true true = true := by decide
+example : qualityServicePlatform false true true true true true true = false := by decide
+example : qualityServicePlatform true false true true true true true = false := by decide
+example : qualityServicePlatform true true false true true true true = false := by decide
+example : qualityServicePlatform true true true false true true true = false := by decide
+example : qualityServicePlatform true true true true false true true = false := by decide
+example : qualityServicePlatform true true true true true false true = false := by decide
+example : qualityServicePlatform true true true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«南通市».«南通市质量促进条例».Extra28

@@ -402,6 +402,200 @@ example : observed_{tag} {lunar} {m}{date} = true := by decide
 example : observed_{tag} {other} {m}{date} = false := by decide
 example : observed_{tag} {lunar} {m%12+1}{date} = false := by decide'''
 
+CIVICS_MIX=re.compile(r'(?:经常性?教育|集中性?教育|普及教育|重点教育|理论教育|行为教育|养成教育|实践教育|课堂教学|课外活动)(?:与|和|同)(?:经常性?教育|集中性?教育|普及教育|重点教育|理论教育|行为教育|养成教育|实践教育|课堂教学|课外活动)相结合')
+CIVICS_MAIN=re.compile(r'(?:接受国防教育是公民(?:依法享有的权利和应尽的义务|享有的权利和应尽的义务|的权利和义务)|全民参与、长期坚持、讲求实效|(?:国防)?教育分为(?:普及教育和重点教育|重点教育和普及教育|普及教育、重点教育|重点教育、普及教育))')
+CIVICS_PLEDGE=re.compile(r'我宣誓：忠于中华人民共和国宪法，维护宪法权威，履行法定职责，忠于祖国、忠于人民，恪尽职守、廉洁奉公，接受人民监督，为建设富强民主文明和谐(?:美丽)?的社会主义现代化(?:强国|国家)(?:而努力奋斗|而奋斗|努力奋斗)[！!。]')
+CIVICS_CORE_KINDS={'地方宣誓条款的承诺次序','公民教育的权利及义务并存','教育方式结合与方针要素','教育类别的明示区分'}
+KINDS.update(CIVICS_CORE_KINDS)
+CIVICS_CORE_INTRO='''import Std
+
+/- 对地方宣誓条款按标点切分，核对各段及次序。只处理档案条文中列出的誓词，仪式、时间及人员另核。
+   公民教育中有序对依次表示权利和义务，两者可以同时存在。方式结合须同时核实两种方式及二者结合的事实；一般方针各要素分别检验。
+   分类只核对条文列出的教育类别。具体教学内容、义务承担及实际效果不在本分支。 -/
+namespace LocalLaw.Supplement
+
+'''
+def civics_core_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if '誓词' in src:
+        x=CIVICS_PLEDGE.search(src)
+        if x and src.count(x[0])==1:return ['地方宣誓条款的承诺次序',x[0],[len(x[0])]]
+    for m in CIVICS_MIX.finditer(src):
+        q=m[0];rest=src[m.end():]
+        while rest.startswith(('、','，')):
+            tail=CIVICS_MIX.match(rest[1:])
+            if not tail:break
+            q+=rest[0]+tail[0];rest=rest[1+tail.end():]
+        if src.count(q)!=1 or any(z.search(q) for z in (SKIP,FILTER,EXTRA)):continue
+        if any(len(set(re.split('和|同|与',z[:-3])))!=2 for z in CIVICS_MIX.findall(q)):continue
+        return ['教育方式结合与方针要素',q,[len(CIVICS_MIX.findall(q))]]
+    for m in CIVICS_MAIN.finditer(src):
+        q=m[0]
+        if src.count(q)!=1 or any(z.search(q) for z in (SKIP,FILTER,EXTRA)):continue
+        if '权利' in q:return ['公民教育的权利及义务并存',q,[2]]
+        if '分为' in q:return ['教育类别的明示区分',q,[2]]
+        return ['教育方式结合与方针要素',q,[3]]
+def civics_core_render(tag,kind,quote):
+    if kind=='地方宣誓条款的承诺次序':
+        seq='['+', '.join('"'+w+'"' for w in re.split(r'[：，、]',quote[:-1]))+']'
+        return f'''def orderedPledge_{tag} : List String := {seq}
+def pledge_{tag} (parts : List String) : Bool := decide (parts = orderedPledge_{tag})
+theorem rule_{tag} (xs : List String) :
+    pledge_{tag} xs = true ↔ xs = orderedPledge_{tag} := by simp [pledge_{tag}]
+example : pledge_{tag} {seq} = true := by decide
+example : pledge_{tag} orderedPledge_{tag}.reverse = false := by decide
+example : pledge_{tag} orderedPledge_{tag}.tail = false := by decide'''
+    if '分为' in quote:
+        return f'''def educationKind_{tag} (category : String) : Bool := decide (category ∈ ["普及教育", "重点教育"])
+theorem rule_{tag} (s : String) :
+    educationKind_{tag} s = true ↔ s = "普及教育" ∨ s = "重点教育" := by simp [educationKind_{tag}]
+example : educationKind_{tag} "重点教育" = true := by decide
+example : educationKind_{tag} "教学地点" = false := by decide'''
+    if '权利' in quote:
+        return f'''def dualStatus_{tag} (citizen : Bool) : Option (Bool × Bool) :=
+  if citizen then some (true, true) else none
+theorem rule_{tag} (c right duty : Bool) :
+    dualStatus_{tag} c = some (right, duty) ↔ c = true ∧ right = true ∧ duty = true := by
+  cases c <;> cases right <;> cases duty <;> decide
+example : dualStatus_{tag} true = some (true, true) := by decide
+example : dualStatus_{tag} true ≠ some (true, false) := by decide
+example : dualStatus_{tag} false = none := by decide'''
+    names=[]
+    for m in CIVICS_MIX.findall(quote):
+        names.extend(re.split('和|同|与',m[:-3])+[m])
+    if not names:names=quote.split('、')
+    prop=' ∧ '.join(f'has "{x}" = some true' for x in names)
+    return f'''def combinedStudy_{tag} (has : String → Option Bool) : Bool := decide ({prop})
+theorem rule_{tag} (has : String → Option Bool) :
+    combinedStudy_{tag} has = true ↔ {prop} := by simp [combinedStudy_{tag}]
+example : combinedStudy_{tag} (fun _ => some true) = true := by decide
+example : combinedStudy_{tag} (fun n => some (n != "{names[-1]}")) = false := by decide
+example : combinedStudy_{tag} (fun _ => none) = false := by decide'''
+
+CITY_CASE_TEXT={
+ '乡、镇的人民代表大会代表出缺时，由原选区补选。':'乡镇代表出缺的补选选区',
+ '志愿者向志愿者组织提出申请，经志愿者组织批准，成为注册志愿者。':'志愿者申请及组织批准',
+ '志愿服务的范围主要包括扶贫济困、帮老助幼、帮残助弱、支教助学、医疗卫生、科技推广、环境保护、抢险救灾、青少年服务、治安防范、法律援助、社区服务、大型社会公益活动的服务等社会公益服务。':'志愿服务的明列公益类别',
+ '志愿者组织和志愿者与志愿服务对象之间是自愿、平等和互相尊重的服务与被服务关系。':'志愿服务双方的关系及原则',
+ '志愿服务经费由政府支持、社会捐赠、基金收益和其他合法收入组成。':'志愿服务的经费来源'}
+CITY_CASE_KINDS=set(CITY_CASE_TEXT.values())
+KINDS.update(CITY_CASE_KINDS)
+CITY_CASE_INTRO='''import Std
+
+/- 按地方文本的完整单句分别翻译。补选使用经核实的选区标识。志愿者注册按当事人的申请和相应批准核对。
+   服务项目只核对列举项，未列项目仍可属于公益服务。经费只判别来源，不据此判断管理、支出和其他合法性。 -/
+namespace LocalLaw.Supplement
+
+'''
+def city_case_select(text):
+    q=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if q in CITY_CASE_TEXT:return [CITY_CASE_TEXT[q],q,[len(q)]]
+def city_case_render(tag,kind,quote):
+    assert CITY_CASE_TEXT[quote]==kind
+    if kind=='乡镇代表出缺的补选选区':
+        return f'''def byElection_{tag} (townOrTownship vacant : Bool) (original : Nat) : Option Nat :=
+  if townOrTownship && vacant then some original else none
+theorem rule_{tag} (old candidate : Nat) :
+    byElection_{tag} true true old = some candidate ↔ old = candidate := by simp [byElection_{tag}]
+example : byElection_{tag} true true 8 = some 8 := by decide
+example : byElection_{tag} true true 8 ≠ some 9 := by decide
+example : byElection_{tag} true false 8 = none := by decide'''
+    if kind=='志愿者申请及组织批准':
+        return f'''def registered_{tag} (volunteer appliedTo approvedBy : Nat)
+    (application approval : Nat → Nat → Bool) : Bool :=
+  decide (appliedTo = approvedBy ∧ application volunteer appliedTo = true ∧ approval volunteer approvedBy = true)
+theorem rule_{tag} (v a b : Nat) (x y : Nat → Nat → Bool) (h : a ≠ b) :
+    registered_{tag} v a b x y = false := by simp [registered_{tag}, h]
+example : registered_{tag} 1 7 7 (fun _ _ => true) (fun _ _ => true) = true := by decide
+example : registered_{tag} 1 7 7 (fun _ _ => true) (fun _ _ => false) = false := by decide
+example : registered_{tag} 1 7 7 (fun _ _ => false) (fun _ _ => true) = false := by decide'''
+    if kind=='志愿服务的明列公益类别':
+        opts=quote.split('包括',1)[1].split('等社会公益服务')[0].split('、')
+        assert len(opts)==13
+        seq='['+', '.join('"'+x+'"' for x in opts)+']'
+        return f'''def listedService_{tag} (s : String) : Bool := decide (s ∈ {seq})
+theorem rule_{tag} (s : String) :
+    listedService_{tag} s = true ↔ s ∈ {seq} := by simp [listedService_{tag}]
+example : listedService_{tag} "帮老助幼" = true := by decide
+example : listedService_{tag} "大型社会公益活动的服务" = true := by decide
+example : listedService_{tag} "未列项目" = false := by decide'''
+    if kind=='志愿服务双方的关系及原则':
+        return f'''def voluntaryRelation_{tag} (provider : String) (recipient voluntary equal mutualRespect : Bool) : Bool :=
+  decide (provider ∈ ["志愿者组织", "志愿者"] ∧ recipient = true ∧ voluntary = true ∧ equal = true ∧ mutualRespect = true)
+theorem rule_{tag} (p : String) (r v e : Bool) :
+    voluntaryRelation_{tag} p r v e false = false := by simp [voluntaryRelation_{tag}]
+example : voluntaryRelation_{tag} "志愿者" true true true true = true := by decide
+example : voluntaryRelation_{tag} "志愿者组织" true false true true = false := by decide
+example : voluntaryRelation_{tag} "志愿者" true true false true = false := by decide'''
+    return f'''inductive Funding_{tag} where
+  | government | socialDonation | fundProceeds | other (lawful : Option Bool)
+def incomeSource_{tag} : Funding_{tag} → Bool
+  | .government | .socialDonation | .fundProceeds => true
+  | .other legal => decide (legal = some true)
+theorem rule_{tag} (status : Option Bool) :
+    incomeSource_{tag} (.other status) = true ↔ status = some true := by simp [incomeSource_{tag}]
+example : incomeSource_{tag} .socialDonation = true := by decide
+example : incomeSource_{tag} (.other (some true)) = true := by decide
+example : incomeSource_{tag} (.other (some false)) = false := by decide
+example : incomeSource_{tag} (.other none) = false := by decide'''
+
+BALLOT_TEXT=re.compile(r'(?:依照法律被剥夺政治权利的人，?没有选举权和被选举权|(?:精神病患者|精神障碍患者)不能行使选举权利的，经选举委员会确认，不列入选民名单|经人民检察院或者人民法院决定，在被羁押期间，?停止行使选举权利|年满十八周岁的村民，不分民族、种族、性别、职业、家庭出身、宗教信仰、教育程度、财产状况、居住期限，都有选举权和被选举权。依照法律被剥夺政治权利的人除外。)')
+BALLOT_DETAIL_KINDS={'剥夺政治权利与两项选举权能','选民登记所需的独立确认','停止行使选举权利的决定来源和时间','村民选举的年龄门槛与例外'}
+KINDS.update(BALLOT_DETAIL_KINDS)
+BALLOT_DETAIL_INTRO='''import Std
+
+/- 地方条文的局部翻译。只核对本条明列条件，不对个人作法律或医学判断。
+   确认权利状态、不能行使权利及主管机关决定均取自外部查证。未明不等同否定，不能只看诊断名称或仅凭羁押作结论。
+   涉及村民年龄时以原条所定截止日的实足周岁为准。二元组第一项为选举权，第二项为被选举权。
+   羁押期间的分支以原条限定的案件、对象及程序阶段均满足为前提，不推及其他羁押情形。 -/
+namespace LocalLaw.Supplement
+
+'''
+def ballot_detail_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in BALLOT_TEXT.finditer(src):
+        q=m[0]
+        if src.count(q)!=1 or (m.start()>0 and src[m.start()-1] not in '，。；：、'):continue
+        if q.startswith('年满'):label='村民选举的年龄门槛与例外'
+        elif q.startswith('经人民'):label='停止行使选举权利的决定来源和时间'
+        elif q.startswith('依照法律'):label='剥夺政治权利与两项选举权能'
+        else:label='选民登记所需的独立确认'
+        return [label,q,[len(q)]]
+def ballot_detail_render(tag,kind,quote):
+    if quote.startswith('年满'):
+        return f'''def villageBallot_{tag} (villager : Bool) (age : Nat) (deprived : Option Bool) : Bool :=
+  decide (villager = true ∧ 18 ≤ age ∧ deprived = some false)
+theorem rule_{tag} (v : Bool) (a : Nat) (d : Option Bool) :
+    villageBallot_{tag} v a d = true ↔ v = true ∧ 18 ≤ a ∧ d = some false := by simp [villageBallot_{tag}]
+example : villageBallot_{tag} true 18 (some false) = true := by decide
+example : villageBallot_{tag} true 17 (some false) = false := by decide
+example : villageBallot_{tag} true 18 (some true) = false := by decide
+example : villageBallot_{tag} true 20 none = false := by decide'''
+    if quote.startswith('经人民'):
+        return f'''def suspension_{tag} (coveredCase duringCustody procuratorDecision courtDecision : Bool) : Bool :=
+  coveredCase && duringCustody && (procuratorDecision || courtDecision)
+theorem rule_{tag} (a p c : Bool) : suspension_{tag} a false p c = false := by simp [suspension_{tag}]
+example : suspension_{tag} true true true false = true := by decide
+example : suspension_{tag} true true false true = true := by decide
+example : suspension_{tag} true true false false = false := by decide
+example : suspension_{tag} false true true true = false := by decide'''
+    if quote.startswith('依照法律'):
+        return f'''def rightsLoss_{tag} (legallyDeprived : Option Bool) : Option (Bool × Bool) :=
+  if legallyDeprived = some true then some (false, false) else none
+theorem rule_{tag} (d : Option Bool) :
+    rightsLoss_{tag} d = some (false, false) ↔ d = some true := by simp [rightsLoss_{tag}]
+example : rightsLoss_{tag} (some true) = some (false, false) := by decide
+example : rightsLoss_{tag} (some false) = none := by decide
+example : rightsLoss_{tag} none = none := by decide'''
+    return f'''def registerExclusion_{tag} (specifiedPerson unable commissionConfirmed : Bool) : Bool :=
+  specifiedPerson && unable && commissionConfirmed
+theorem rule_{tag} (s u : Bool) :
+    registerExclusion_{tag} s u false = false := by simp [registerExclusion_{tag}]
+example : registerExclusion_{tag} true true true = true := by decide
+example : registerExclusion_{tag} true false true = false := by decide
+example : registerExclusion_{tag} true false false = false := by decide'''
+
 INTRO='''import LocalLaw.MeetingTerms
 
 /- 只核对名义年数与两届第一次会议之间的任期时段。以本届第一次会议为起点，
@@ -413,6 +607,9 @@ open LocalLaw.MeetingTerms
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in BALLOT_DETAIL_KINDS:return ballot_detail_render(tag,kind,quote)
+    if kind in CITY_CASE_KINDS:return city_case_render(tag,kind,quote)
+    if kind in CIVICS_CORE_KINDS:return civics_core_render(tag,kind,quote)
     if kind in CIVIC_KINDS:return civic_render(tag,kind,quote)
     if kind in LOCAL_LIMIT_KINDS:return local_limit_render(tag,kind,quote)
     if kind in PROCEDURE_KINDS:return proc_render(tag,kind,quote)

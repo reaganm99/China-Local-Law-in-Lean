@@ -52,3 +52,33 @@ example : assignmentProposalExecutable true true true true false = false := by d
 example : assignmentProposalExecutable true false true true true = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市安全生产条例»
+
+
+/- 《南京市安全生产条例》
+南京市人民代表大会常务委员会 · 索引公布日 2023-06-19，施行日 2023-09-01
+https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018929165ced45c4
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市安全生产条例».Extra47
+
+/- 原文
+第四十七条　负有安全生产监督管理职责的部门运用相关信息系统进行安全风险信息采集和安全风险监测预警的，不替代生产经营单位承担安全风险辨识管控的主体责任，不作为追究安全生产执法责任的依据。
+-/
+
+/- 全文。部门信息监测不替代生产经营单位主体责任，不作为追究执法责任依据。 -/
+def riskMonitoringNoSubstitution47 (supervisoryDepartment informationSystemMonitoring operatorRiskResponsibilityRetained basisForEnforcementAccountability : Bool) : Bool := supervisoryDepartment && informationSystemMonitoring && (operatorRiskResponsibilityRetained && !basisForEnforcementAccountability)
+theorem riskMonitoringNoSubstitution47Positive : riskMonitoringNoSubstitution47 true true true false = true := rfl
+example : riskMonitoringNoSubstitution47 true true true false = true := rfl
+example : riskMonitoringNoSubstitution47 true true true true = false := rfl
+
+/- 原文
+第四十八条　本市利用“互联网+”安全生产信息服务平台，提供安全生产和应急处置知识、安全生产专家服务和技术服务、安全生产技术产品、应急救援物资装备等信息。
+-/
+
+/- 信息公开范围。依托安全生产平台发布知识、专家及技术服务、产品和救援物资等信息。 -/
+def safetyInformationPlatform48 (cityOnlinePlatform safetyKnowledge expertOrTechnicalService productInformation emergencySuppliesInformation : Bool) : Bool := cityOnlinePlatform && (safetyKnowledge || expertOrTechnicalService || productInformation || emergencySuppliesInformation)
+theorem safetyInformationPlatform48Positive : safetyInformationPlatform48 true false false false true = true := rfl
+example : safetyInformationPlatform48 true false false false true = true := rfl
+example : safetyInformationPlatform48 false false false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市安全生产条例».Extra47

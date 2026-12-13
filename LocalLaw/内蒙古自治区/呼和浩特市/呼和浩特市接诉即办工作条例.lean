@@ -48,3 +48,34 @@ example : volunteerCoordination true false false true = false := rfl
 example : volunteerCoordination true true true false = false := rfl
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市接诉即办工作条例»
+
+
+/- 《呼和浩特市接诉即办工作条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2022-12-28，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff80818185e7f9390186009e09b32ec0
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市接诉即办工作条例».Extra12
+
+/- 原文
+第十二条　建立健全与110报警服务台转接转办、日常联动、应急会商机制。明确属于110报警服务台受理范围内的诉求，以一键转接方式及时转交；对职责边界不清或者职责交叉的实行首接负责制。实现信息数据互联互通、工单警单双向流转、受理反馈闭环运行、对接事项跟踪督办和智能监管。
+-/
+
+/- 与报警台转接协作。属110范围一键及时转交，职责不清交叉时首接负责；健全联动、应急会商和数据工单反馈督办。 -/
+def firstContactResponsible (unclearResponsibilities overlappingResponsibilities : Bool) : Bool :=
+  unclearResponsibilities || overlappingResponsibilities
+def callTransferComplies (clearlyWithin110Scope oneClickPromptTransfer : Bool) : Bool :=
+  !clearlyWithin110Scope || oneClickPromptTransfer
+def hotlineInteroperation (jointDailyWork emergencyConsultation interoperableData bidirectionalTickets
+    feedbackClosedLoop trackedAndSupervised : Bool) : Bool :=
+  jointDailyWork && emergencyConsultation && interoperableData && bidirectionalTickets &&
+  feedbackClosedLoop && trackedAndSupervised
+theorem firstContactResponsibilityIff (unclearResponsibilities overlappingResponsibilities : Bool) :
+    firstContactResponsible unclearResponsibilities overlappingResponsibilities = true ↔
+    unclearResponsibilities = true ∨ overlappingResponsibilities = true := by
+  simp [firstContactResponsible, Bool.or_eq_true]
+example : firstContactResponsible false true = true := by decide
+example : firstContactResponsible false false = false := by decide
+example : callTransferComplies true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市接诉即办工作条例».Extra12

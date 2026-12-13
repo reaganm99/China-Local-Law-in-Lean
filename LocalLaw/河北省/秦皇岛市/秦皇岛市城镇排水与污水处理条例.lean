@@ -65,3 +65,23 @@ example : ¬ unifiedApplicationAllowed true 3 .other := by
   decide
 
 end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市城镇排水与污水处理条例»
+
+
+/- 《秦皇岛市城镇排水与污水处理条例》
+秦皇岛市人民代表大会常务委员会 · 索引公布日 2026-09-30，施行日 2026-11-01
+https://flk.npc.gov.cn/detail?id=ff808181a144173201a1536e4eae3931
+-/
+
+namespace LocalLaw.«河北省».«秦皇岛市».«秦皇岛市城镇排水与污水处理条例».Extra18
+
+/- 原文
+第十八条　排水户应当按照所排放的水污染物种类，按照国家有关规定建设相应的沉砂池、隔油池、毛发收集池、消毒池等污水预处理设施，并定期维护，保证正常运行。
+-/
+
+/- 全文。排水户应依法建相应的预处理设施并维护，保持正常运行。 -/
+def pretreatmentDuty18 (discharger matchesPollutants followsNationalRules maintained functioning : Bool) : Bool := discharger && matchesPollutants && followsNationalRules && maintained && functioning
+theorem pretreatmentDuty18Positive : pretreatmentDuty18 true true true true true = true := rfl
+example : pretreatmentDuty18 true true true true true = true := rfl
+example : pretreatmentDuty18 true true true false true = false := rfl
+
+end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市城镇排水与污水处理条例».Extra18

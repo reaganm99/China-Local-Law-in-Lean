@@ -51,3 +51,28 @@ example : owesSmartFireIntegration .countyLevelGovernment = true := rfl
 example : owesSmartFireIntegration .other = false := rfl
 
 end LocalLaw.«江苏省».«南通市».«南通市消防条例»
+
+
+/- 《南通市消防条例》
+南通市人民代表大会常务委员会 · 索引公布日 2025-12-09，施行日 2026-03-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019b7346b0ef08ae
+-/
+
+namespace LocalLaw.«江苏省».«南通市».«南通市消防条例».Extra40
+
+/- 原文
+第四十条　电动轻便摩托车、电动摩托车、电动三轮车的消防安全管理及其法律责任，适用本条例关于电动自行车的相关规定。
+-/
+
+/- 电动车消防条文适用。电动轻便摩托车、电动摩托车和电动三轮车适用电动自行车的消防安全管理和法律责任规定。 -/
+inductive ElectricVehicleKind where
+  | electricMoped | electricMotorcycle | electricTricycle | other
+  deriving DecidableEq
+def extendsBicycleFireRules (kind : ElectricVehicleKind) : Bool := kind != .other
+theorem electricVehicleFireRulesApply (kind : ElectricVehicleKind) :
+    extendsBicycleFireRules kind = true ↔ kind ≠ .other := by
+  cases kind <;> decide
+example : extendsBicycleFireRules .electricTricycle = true := by decide
+example : extendsBicycleFireRules .other = false := by decide
+
+end LocalLaw.«江苏省».«南通市».«南通市消防条例».Extra40

@@ -79,3 +79,31 @@ example : nonPersonalResidentialCare false false =
     .entrustedPropertyCompanyOrStreetOffice := by decide
 
 end LocalLaw.«河北省».«邢台市».«邢台市古树名木保护规定»
+
+
+/- 《邢台市古树名木保护规定》
+邢台市人民代表大会常务委员会 · 索引公布日 2026-06-15，施行日 2026-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819e48b493019eca3366a73e98
+-/
+
+namespace LocalLaw.«河北省».«邢台市».«邢台市古树名木保护规定».Extra23
+
+/- 原文
+第二十三条　在不损害古树名木及其生长环境的前提下，可以开展下列活动：
+（一）合理利用本市古槐、古柏、古牡丹、古板栗等古树名木资源开展保护技术、遗传育种、生物学等科学研究，推广应用科研成果；
+（二）结合历史文化名城保护、传统村落保护和红色文化、泉城文化等文化品牌传承教育以及传统节庆、民俗等，系统收集整理古树名木相关的民间传说、名人轶事、诗词歌赋等文化资料，挖掘古树名木的历史和文化价值，讲好古树名木故事，传承古树名木文化；
+（三）开展科普宣教和乡土文化教育，促进古树名木资源与生态旅游、研学实践、文创开发等产业融合发展；
+（四）古树名木属于传统经济树种的，相关权利人依法开展必要的生产经营活动。
+-/
+
+/- 古树名木文化活动的许可条件。不损害古树及生长环境时可以开展文化资料整理或科普教育等列明活动 -/
+def ancientTreeCulturalUsePermitted (harmsTree harmsGrowingEnvironment culturalDocumentation publicEducation : Bool) : Bool :=
+  !harmsTree && !harmsGrowingEnvironment && (culturalDocumentation || publicEducation)
+
+theorem ancientTreeCulturalUsePermittedBoundary :
+    ancientTreeCulturalUsePermitted false false true true = true ∧ ancientTreeCulturalUsePermitted true false true true = false := by decide
+
+example : ancientTreeCulturalUsePermitted false false true true = true := by decide
+example : ancientTreeCulturalUsePermitted true false true true = false := by decide
+
+end LocalLaw.«河北省».«邢台市».«邢台市古树名木保护规定».Extra23

@@ -43,3 +43,33 @@ example : article12ExitCondition true true false false = false := by decide
 example : article12ExitCondition true true true true = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市城乡网格化服务管理条例»
+
+
+/- 《宁波市城乡网格化服务管理条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2023-12-04，施行日 2024-04-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cd8a1ea9245ce
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市城乡网格化服务管理条例».Extra9
+
+/- 原文
+第九条　网格、微网格以及网格服务管理人员按照区域、类型等实行统一编码、动态调整。
+-/
+
+/- 编码管理。网格、微网格网格人员按区域、类型等统一编码和动态调整。 -/
+def gridCodingArrangement (coversGrids coversMicrogrids coversGridStaff accountsForRegionAndType unifiedCoding dynamicAdjustments : Bool) : Bool :=
+  coversGrids && coversMicrogrids && coversGridStaff && accountsForRegionAndType && unifiedCoding && dynamicAdjustments
+
+theorem gridCodingArrangementIff (coversGrids coversMicrogrids coversGridStaff accountsForRegionAndType unifiedCoding dynamicAdjustments : Bool) :
+    gridCodingArrangement coversGrids coversMicrogrids coversGridStaff accountsForRegionAndType unifiedCoding dynamicAdjustments = true ↔ coversGrids = true ∧ coversMicrogrids = true ∧ coversGridStaff = true ∧ accountsForRegionAndType = true ∧ unifiedCoding = true ∧ dynamicAdjustments = true := by
+  simp [gridCodingArrangement, Bool.and_eq_true, and_assoc]
+
+example : gridCodingArrangement true true true true true true = true := by decide
+example : gridCodingArrangement false true true true true true = false := by decide
+example : gridCodingArrangement true false true true true true = false := by decide
+example : gridCodingArrangement true true false true true true = false := by decide
+example : gridCodingArrangement true true true false true true = false := by decide
+example : gridCodingArrangement true true true true false true = false := by decide
+example : gridCodingArrangement true true true true true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市城乡网格化服务管理条例».Extra9

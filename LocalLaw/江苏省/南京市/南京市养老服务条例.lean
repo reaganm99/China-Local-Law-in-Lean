@@ -40,3 +40,23 @@ example : auditAndDisclosureRequired true false true = true := by decide
 example : auditAndDisclosureRequired true false false = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市养老服务条例»
+
+
+/- 《南京市养老服务条例》
+南京市人民代表大会常务委员会 · 索引公布日 2020-01-16，施行日 2020-07-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c85a6495499
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市养老服务条例».Extra54
+
+/- 原文
+第五十四条　养老服务组织聘用的执业医师、注册护士和医技人员等专业技术人员，在职业资格、注册考核、职称评定以及职业技能鉴定等方面享受与其他医疗机构内执业的同类专业技术人员同等待遇。
+-/
+
+/- 全文。养老服务机构聘用专业人员享受与其他医疗机构同类人员同等待遇。 -/
+def elderServiceProfessionalParity54 (employedByEldercareOrganization licensedProfessional qualifications registrationReview professionalTitle skillCertification : Bool) : Bool := employedByEldercareOrganization && licensedProfessional && (qualifications || registrationReview || professionalTitle || skillCertification)
+theorem elderServiceProfessionalParity54Positive : elderServiceProfessionalParity54 true true false false false true = true := rfl
+example : elderServiceProfessionalParity54 true true false false false true = true := rfl
+example : elderServiceProfessionalParity54 true false false false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市养老服务条例».Extra54

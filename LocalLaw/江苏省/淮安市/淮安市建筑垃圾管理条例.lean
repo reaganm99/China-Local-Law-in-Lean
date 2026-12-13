@@ -41,3 +41,27 @@ example : resourceUseMeasures true true true = true := by decide
 example : resourceUseMeasures false true true = false := by decide
 
 end LocalLaw.«江苏省».«淮安市».«淮安市建筑垃圾管理条例»
+
+
+/- 《淮安市建筑垃圾管理条例》
+淮安市人民代表大会常务委员会 · 索引公布日 2026-08-13，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0843a8dd60803
+-/
+
+namespace LocalLaw.«江苏省».«淮安市».«淮安市建筑垃圾管理条例».Extra11
+
+/- 原文
+第十一条　建筑垃圾产生单位或者个人承担建筑垃圾处置费用。
+-/
+
+/- 建筑垃圾处置费用的承担条件。产生建筑垃圾的单位或个人承担该处置费用 -/
+def debrisDisposalCostsBorne (unitOrIndividual generatedConstructionWaste costForDisposal : Bool) : Bool :=
+  unitOrIndividual && generatedConstructionWaste && costForDisposal
+
+theorem debrisDisposalCostsBorneBoundary :
+    debrisDisposalCostsBorne true true true = true ∧ debrisDisposalCostsBorne true true false = false := by decide
+
+example : debrisDisposalCostsBorne true true true = true := by decide
+example : debrisDisposalCostsBorne true true false = false := by decide
+
+end LocalLaw.«江苏省».«淮安市».«淮安市建筑垃圾管理条例».Extra11

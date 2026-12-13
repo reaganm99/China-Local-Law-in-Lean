@@ -30,3 +30,33 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«河北省».«承德市».«草案征求意见»
+
+
+/- 《承德市制定地方性法规条例》
+承德市人民代表大会常务委员会 · 索引公布日 2026-06-05，施行日 2026-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019eca247eb574d5
+-/
+
+namespace LocalLaw.«河北省».«承德市».«承德市制定地方性法规条例».Extra49
+
+/- 原文
+第四十九条　地方性法规的名称一般采用条例、实施办法、规定、决定、规则等形式。
+-/
+
+/- 法规名称的一般形式。地方性法规名称通常用条例、实施办法、规定、决定、规则等形式。 -/
+inductive RegulationTitleForm where
+  | ordinance | implementingMeasures | provisions | decision | rules | other
+  deriving DecidableEq
+
+def explicitlyListedTitleForm : RegulationTitleForm → Bool
+  | .ordinance | .implementingMeasures | .provisions | .decision | .rules => true
+  | .other => false
+
+theorem listedRegulationNamingForms (form : RegulationTitleForm) :
+    explicitlyListedTitleForm form = true ↔ form ≠ .other := by
+  cases form <;> decide
+
+example : explicitlyListedTitleForm .implementingMeasures = true := by decide
+example : explicitlyListedTitleForm .other = false := by decide
+
+end LocalLaw.«河北省».«承德市».«承德市制定地方性法规条例».Extra49

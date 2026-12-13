@@ -1,0 +1,17 @@
+{
+  "title": "天津市肥料管理条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2009-11-19，施行日 2010-02-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cddae60ddd",
+  "total": 48,
+  "articles": [
+    {
+      "number": 15,
+      "part": "肥料登记秘密保护义务",
+      "rule": "登记机关及工作人员对登记获知的技术秘密试验数据等负保密义务",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市肥料管理条例».fertilizerDataConfidentialityBoundary",
+      "text": "第十五条　肥料登记部门及其工作人员对在登记中所获知的技术秘密、试验数据等负有保密义务。"
+    }
+  ]
+}

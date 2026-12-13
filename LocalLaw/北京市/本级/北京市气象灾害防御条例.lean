@@ -46,3 +46,41 @@ example : ¬ riskDesignationProcedureMet true true true false := by decide
 example : ¬ riskDesignationProcedureMet false true true true := by decide
 
 end LocalLaw.«北京市».«气象灾害防御»
+
+
+/- 《北京市气象灾害防御条例》
+北京市人民代表大会常务委员会 · 索引公布日 2018-11-23，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f82016998ce77cf67fc
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市气象灾害防御条例».Extra3
+
+/- 原文
+第三条　气象灾害防御工作坚持以人为本、顺应自然的理念，实行政府主导、部门联动、社会参与的原则，构建预防科学、预报准确、预警及时、应对快速、治理有效的气象防灾减灾体系。
+-/
+
+/- 气象灾害防御的组织原则。政府主导、部门联动、社会参与并重视科学预防、及时预警及快速应对 -/
+def weatherDisasterPreventionGovernance (governmentLed agencyCoordination socialParticipation timelyWarning rapidResponse : Bool) : Bool :=
+  governmentLed && agencyCoordination && socialParticipation && timelyWarning && rapidResponse
+
+theorem weatherDisasterPreventionGovernanceBoundary :
+    weatherDisasterPreventionGovernance true true true true true = true ∧ weatherDisasterPreventionGovernance true true true true false = false := by decide
+
+example : weatherDisasterPreventionGovernance true true true true true = true := by decide
+example : weatherDisasterPreventionGovernance true true true true false = false := by decide
+
+/- 原文
+第三十二条　本市建立健全与国家有关部门，驻京中国人民解放军、中国人民武装警察部队，周边省、自治区、直辖市的气象灾害应急联动机制，加强统一指挥，统筹应急资源，保障气象灾害应急信息沟通和资源共享。
+-/
+
+/- 跨机关跨地区应急联动。本市与列明机关及周边省区市建立气象应急联动、统一指挥并共享信息与资源 -/
+def weatherEmergencyCoordination (coveredPartner coordinationMechanism unifiedCommand sharedInformationAndResources : Bool) : Bool :=
+  coveredPartner && coordinationMechanism && unifiedCommand && sharedInformationAndResources
+
+theorem weatherEmergencyCoordinationBoundary :
+    weatherEmergencyCoordination true true true true = true ∧ weatherEmergencyCoordination true true true false = false := by decide
+
+example : weatherEmergencyCoordination true true true true = true := by decide
+example : weatherEmergencyCoordination true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市气象灾害防御条例».Extra3

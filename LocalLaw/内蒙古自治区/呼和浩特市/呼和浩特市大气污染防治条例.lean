@@ -42,3 +42,34 @@ example : jointResponseRequired true = true ∧
 example : jointResponseMet true true true true false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市大气污染防治条例»
+
+
+/- 《呼和浩特市大气污染防治条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2026-08-03，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056bd2ae53327
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市大气污染防治条例».Extra36
+
+/- 原文
+第三十六条　本市与包头市、鄂尔多斯市、乌兰察布市共同推动呼包鄂乌区域大气污染防治科研合作，组织开展区域大气污染成因、溯源和防治政策、标准、措施等重大问题的联合研究，推动大气污染防治技术成果共享，加强技术交流和联合培训，提高区域大气污染防治水平。
+-/
+
+/- 呼包鄂乌科研协作。与包头鄂尔多斯乌兰察布开展污染联合研究、技术共享、交流联合培训。 -/
+def regionalAirPollutionResearch (cooperationWithBaotou cooperationWithOrdos cooperationWithUlanqab jointCausalAndSourceResearch jointPolicyStandardAndMeasureResearch sharesTechnologyOutcomes technicalExchangeAndJointTraining : Bool) : Bool :=
+  cooperationWithBaotou && cooperationWithOrdos && cooperationWithUlanqab && jointCausalAndSourceResearch && jointPolicyStandardAndMeasureResearch && sharesTechnologyOutcomes && technicalExchangeAndJointTraining
+
+theorem regionalAirPollutionResearchIff (cooperationWithBaotou cooperationWithOrdos cooperationWithUlanqab jointCausalAndSourceResearch jointPolicyStandardAndMeasureResearch sharesTechnologyOutcomes technicalExchangeAndJointTraining : Bool) :
+    regionalAirPollutionResearch cooperationWithBaotou cooperationWithOrdos cooperationWithUlanqab jointCausalAndSourceResearch jointPolicyStandardAndMeasureResearch sharesTechnologyOutcomes technicalExchangeAndJointTraining = true ↔ cooperationWithBaotou = true ∧ cooperationWithOrdos = true ∧ cooperationWithUlanqab = true ∧ jointCausalAndSourceResearch = true ∧ jointPolicyStandardAndMeasureResearch = true ∧ sharesTechnologyOutcomes = true ∧ technicalExchangeAndJointTraining = true := by
+  simp [regionalAirPollutionResearch, Bool.and_eq_true, and_assoc]
+
+example : regionalAirPollutionResearch true true true true true true true = true := by decide
+example : regionalAirPollutionResearch false true true true true true true = false := by decide
+example : regionalAirPollutionResearch true false true true true true true = false := by decide
+example : regionalAirPollutionResearch true true false true true true true = false := by decide
+example : regionalAirPollutionResearch true true true false true true true = false := by decide
+example : regionalAirPollutionResearch true true true true false true true = false := by decide
+example : regionalAirPollutionResearch true true true true true false true = false := by decide
+example : regionalAirPollutionResearch true true true true true true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市大气污染防治条例».Extra36

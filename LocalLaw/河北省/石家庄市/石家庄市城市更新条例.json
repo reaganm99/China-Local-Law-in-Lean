@@ -20,6 +20,14 @@
       "claim": "建设已经完成且设施需要无偿移交时，两项义务同时成立",
       "theorem": "LocalLaw.«河北省».«石家庄市».«石家庄市城市更新条例».completedProjectWithFreeTransfer_requiresBoth",
       "text": "第二十条　更新项目实施主体应当在项目建设完成后组织竣工验收。对于需要无偿移交的基础设施和公共服务设施等，更新项目实施主体应当做好移交工作。"
+    },
+    {
+      "number": 44,
+      "part": "列举地区参照县市规定",
+      "rule": "高新区经开区及井陉矿区城市更新参照县市规定",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河北省».«石家庄市».«石家庄市城市更新条例».Extra44.urbanRenewalComparableCountyRulesBoundary",
+      "text": "第四十四条　石家庄高新技术产业开发区、石家庄经济技术开发区、井陉矿区的城市更新工作，参照本条例对县（市）的相关规定执行。"
     }
   ]
 }

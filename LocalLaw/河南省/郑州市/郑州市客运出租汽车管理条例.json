@@ -1,0 +1,25 @@
+{
+  "title": "郑州市客运出租汽车管理条例",
+  "authority": "郑州市人民代表大会常务委员会",
+  "version": "索引公布日 2024-10-16，施行日 2024-10-16",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193094e14ee1fe7",
+  "total": 53,
+  "articles": [
+    {
+      "number": 28,
+      "part": "营运中设备和号牌异常的停运",
+      "rule": "出租汽车计价器标志灯故障或牌号污损不全时停运并及时修复",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河南省».«郑州市».«郑州市客运出租汽车管理条例».taxiOperationsSuspendedForDefectBoundary",
+      "text": "第二十八条　客运出租汽车驾驶员在营运中遇有里程计价器、标志灯发生故障、车牌号码污损或不全等情形时，应停止营运，及时修复。"
+    },
+    {
+      "number": 36,
+      "part": "载客途中法定通行费由乘客负担",
+      "rule": "出租汽车载客经过依法收费桥涵路段实际支付的通行费由乘客承担",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河南省».«郑州市».«郑州市客运出租汽车管理条例».taxiPassengerLawfulTollLiabilityBoundary",
+      "text": "第三十六条　客运出租汽车在载客途中，经过依法收费的桥涵、路段所支付的车辆通行费，由乘客负担。"
+    }
+  ]
+}

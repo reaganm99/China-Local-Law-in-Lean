@@ -48,3 +48,27 @@ example : withinRenewalBar .concealmentOrFalseMaterial 0 = true := by decide
 example : withinRenewalBar .confirmedImproperAcquisition 3 = false := by decide
 
 end LocalLaw.«山西省».«阳泉市».«阳泉市智能网联汽车管理办法»
+
+
+/- 《阳泉市智能网联汽车管理办法》
+阳泉市人民代表大会常务委员会 · 索引公布日 2023-12-08，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cce7f027466b2
+-/
+
+namespace LocalLaw.«山西省».«阳泉市».«阳泉市智能网联汽车管理办法».Extra10
+
+/- 原文
+第十条　智能网联汽车道路测试、示范应用和示范运营在本市具备支撑自动驾驶及网联功能实现的行政区域内全域开放。
+-/
+
+/- 道路测试和示范区域范围。在本市具备自动驾驶及网联功能支撑的行政区域，全域开放道路测试与示范应用运营 -/
+def connectedVehicleOpeningArea (insideCity supportsAutomatedDriving supportsConnectivity roadTesting demonstrationApplication demonstrationOperation : Bool) : Bool :=
+  insideCity && supportsAutomatedDriving && supportsConnectivity && (roadTesting || demonstrationApplication || demonstrationOperation)
+
+theorem connectedVehicleOpeningAreaBoundary :
+    connectedVehicleOpeningArea true true true true true true = true ∧ connectedVehicleOpeningArea true true false true true true = false := by decide
+
+example : connectedVehicleOpeningArea true true true true true true = true := by decide
+example : connectedVehicleOpeningArea true true false true true true = false := by decide
+
+end LocalLaw.«山西省».«阳泉市».«阳泉市智能网联汽车管理办法».Extra10

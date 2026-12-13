@@ -45,3 +45,24 @@ example : useChangeMeetsApprovalRule true true true = true := rfl
 example : useChangeMeetsApprovalRule true false false = true := rfl
 
 end LocalLaw.«山西省».«太原市».«太原市商业网点管理办法»
+
+
+/- 《太原市商业网点管理办法》
+太原市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161287841ba3611
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161287841ba3611
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市商业网点管理办法».Extra7
+
+/- 原文
+第七条　商业网点发展规划的内容包括：发展目标、发展规模、发展重点、地区布局、行业结构和规模结构等。
+商业网点建设计划的内容包括：网点的建设性质、行业性质、投资规模、资金来源等。
+-/
+
+/- 规划计划内容。发展规划须含目标规模重点及布局结构，建设计划须明确性质、投资与资金来源。 -/
+def commercialOutletPlan7 (developmentPlan goalsScalePriorities layoutAndStructures : Bool) : Bool := developmentPlan && goalsScalePriorities && layoutAndStructures
+theorem commercialOutletPlan7Positive : commercialOutletPlan7 true true true = true := rfl
+example : commercialOutletPlan7 true true true = true := rfl
+example : commercialOutletPlan7 true true false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市商业网点管理办法».Extra7

@@ -60,3 +60,28 @@ example : resubmissionAllowed true false = false := by decide
 example : resubmissionAllowed true true = true := by decide
 
 end LocalLaw.«江苏省».«连云港市».«连云港市地方立法条例»
+
+
+/- 《连云港市地方立法条例》
+连云港市人民代表大会 · 索引公布日 2024-04-07，施行日 2024-04-15
+https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f61d209345a2b
+-/
+
+namespace LocalLaw.«江苏省».«连云港市».«连云港市地方立法条例».Extra60
+
+/- 原文
+第六十条　本市制定的地方性法规、规章在本市行政区域内具有法律效力。
+本市地方性法规的效力高于本市人民政府规章。
+-/
+
+/- 市地方性法规和政府规章的位阶及辖域。市地方性法规和规章在市行政区内有效，市地方性法规高于市人民政府规章 -/
+def municipalRegulationPrecedence (insideMunicipalTerritory municipalLocalLegislation municipalGovernmentRule : Bool) : Bool :=
+  insideMunicipalTerritory && municipalLocalLegislation && municipalGovernmentRule
+
+theorem municipalRegulationPrecedenceBoundary :
+    municipalRegulationPrecedence true true true = true ∧ municipalRegulationPrecedence true true false = false := by decide
+
+example : municipalRegulationPrecedence true true true = true := by decide
+example : municipalRegulationPrecedence true true false = false := by decide
+
+end LocalLaw.«江苏省».«连云港市».«连云港市地方立法条例».Extra60

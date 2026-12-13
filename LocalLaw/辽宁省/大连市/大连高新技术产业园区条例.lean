@@ -84,3 +84,27 @@ example : claimCapitalContribution true true = true := by decide
 example : claimCapitalContribution true false = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连高新技术产业园区条例»
+
+
+/- 《大连高新技术产业园区条例》
+大连市人民代表大会常务委员会 · 索引公布日 2010-10-25，施行日 2010-12-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f89f12393d
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连高新技术产业园区条例».Extra20
+
+/- 原文
+第二十条　高新区为在区内从事各种咨询、科研与技术合作、投资创业和其他专业服务的各类人才的工作、生活提供便利条件，并对软件高级人才给予重点扶持。
+-/
+
+/- 高新区人才工作生活便利。园区便利从事列举咨询科研技术合作投资创业等服务人才，并对高级软件人才重点扶持 -/
+def highTechZoneTalentServices (withinHighTechZone professionalTalent consulting researchCooperation investmentStartup professionalServices : Bool) : Bool :=
+  withinHighTechZone && professionalTalent && (consulting || researchCooperation || investmentStartup || professionalServices)
+
+theorem highTechZoneTalentServicesBoundary :
+    highTechZoneTalentServices true true true true true true = true ∧ highTechZoneTalentServices true false true true true true = false := by decide
+
+example : highTechZoneTalentServices true true true true true true = true := by decide
+example : highTechZoneTalentServices true false true true true true = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连高新技术产业园区条例».Extra20

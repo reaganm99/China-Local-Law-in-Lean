@@ -45,3 +45,28 @@ example : temporaryStallOperationCompliant true true true true true true = true 
 example : temporaryStallOperationCompliant true false true true true true = false := by decide
 
 end LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州城镇管理条例»
+
+
+/- 《玉树藏族自治州城镇管理条例》
+玉树藏族自治州人民代表大会常务委员会 · 索引公布日 2020-08-01，施行日 2020-09-01
+https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740fbd1cd25a2c
+-/
+
+namespace LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州城镇管理条例».Extra34
+
+/- 原文
+第三十四条　运输危险化学品的车辆，应当按照规定的时段和路线运行，运行途中不得随意停车。
+禁止在居民区、集市等人口稠密处以及学校、机关、水源保护地、风景名胜区等地停放装载剧毒、易燃易爆物品的车辆。
+-/
+
+/- 列明地点禁止停放危险货物车辆。人口稠密处及学校机关水源地景区等地点禁止停放装载剧毒或易燃易爆物品车辆 -/
+def hazardousCargoParkingBan (vehicleParked listedSensitiveLocation highlyToxicCargo flammableOrExplosiveCargo : Bool) : Bool :=
+  vehicleParked && listedSensitiveLocation && (highlyToxicCargo || flammableOrExplosiveCargo)
+
+theorem hazardousCargoParkingBanBoundary :
+    hazardousCargoParkingBan true true true true = true ∧ hazardousCargoParkingBan true false true true = false := by decide
+
+example : hazardousCargoParkingBan true true true true = true := by decide
+example : hazardousCargoParkingBan true false true true = false := by decide
+
+end LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州城镇管理条例».Extra34

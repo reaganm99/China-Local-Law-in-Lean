@@ -55,3 +55,26 @@ example : actualApplicantCountPermitted true true false = false := by decide
 example : actualApplicantCountPermitted true false true = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市基层公共卫生服务条例»
+
+
+/- 《宁波市基层公共卫生服务条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2024-04-10，施行日 2024-07-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f2cb95d233f37
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市基层公共卫生服务条例».Extra35
+
+/- 原文
+第三十五条　突发公共卫生事件发生时，基层医疗卫生机构应当在相关专业公共卫生机构指导下，按照职责参与公共卫生事件应急处理，采取必要的治疗、卫生防护和控制传播措施，并对被传染病病原体污染的场所、物品以及医疗废物，按照规定实施消毒和无害化处置。
+-/
+
+/- 突发公卫事件行政职责。基层机构受专业机构指导，按职责应急处置，落实所需措施及污染物、医疗废物依法处理。模型核对职责合规。 -/
+def primaryCareEmergencyGovernance (publicHealthEmergency primaryCareInstitution professionalPublicHealthGuidance participatesWithinMandate necessaryCareProtectionAndTransmissionControls lawfulDisinfectionAndHarmlessWasteHandling : Bool) : Bool :=
+  !(publicHealthEmergency && primaryCareInstitution) || (professionalPublicHealthGuidance && participatesWithinMandate && necessaryCareProtectionAndTransmissionControls && lawfulDisinfectionAndHarmlessWasteHandling)
+theorem primaryCareEmergencyGovernanceRequired (professionalPublicHealthGuidance participatesWithinMandate necessaryCareProtectionAndTransmissionControls lawfulDisinfectionAndHarmlessWasteHandling : Bool) :
+    primaryCareEmergencyGovernance true true professionalPublicHealthGuidance participatesWithinMandate necessaryCareProtectionAndTransmissionControls lawfulDisinfectionAndHarmlessWasteHandling = true ↔ professionalPublicHealthGuidance = true ∧ participatesWithinMandate = true ∧ necessaryCareProtectionAndTransmissionControls = true ∧ lawfulDisinfectionAndHarmlessWasteHandling = true := by
+  simp [primaryCareEmergencyGovernance, Bool.and_eq_true, and_assoc]
+example : primaryCareEmergencyGovernance true true true true true true = true := by decide
+example : primaryCareEmergencyGovernance true true false true true true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市基层公共卫生服务条例».Extra35

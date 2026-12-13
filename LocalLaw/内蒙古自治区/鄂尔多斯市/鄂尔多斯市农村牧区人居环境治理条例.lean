@@ -50,3 +50,23 @@ example : listedWasteActionProhibited false true true false = true := rfl
 example : listedWasteActionProhibited true true true true = false := rfl
 
 end LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市农村牧区人居环境治理条例»
+
+
+/- 《鄂尔多斯市农村牧区人居环境治理条例》
+鄂尔多斯市人民代表大会常务委员会 · 索引公布日 2026-08-06，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05722454f47b3
+-/
+
+namespace LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市农村牧区人居环境治理条例».Extra22
+
+/- 原文
+第二十二条　建筑垃圾、医疗卫生垃圾、危险废弃物及放射性污染物等应当按照国家规定的标准分类处置，不得混入生活垃圾收集站、收集容器和垃圾消纳处置场。
+-/
+
+/- 禁止混入范围。特定废物应分类处置，不得混入生活垃圾收集站、容器和消纳处置场。 -/
+def prohibitedWasteMixing22 (specialWaste householdStation householdContainer householdDisposalSite : Bool) : Bool := specialWaste && (householdStation || householdContainer || householdDisposalSite)
+theorem prohibitedWasteMixing22Positive : prohibitedWasteMixing22 true false true false = true := rfl
+example : prohibitedWasteMixing22 true false true false = true := rfl
+example : prohibitedWasteMixing22 false true false true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市农村牧区人居环境治理条例».Extra22

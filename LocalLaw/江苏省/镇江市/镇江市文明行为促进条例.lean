@@ -64,3 +64,23 @@ example : ¬ MeetsRecognitionDuty true false false := by
   decide
 
 end LocalLaw.«江苏省».«镇江市».«镇江市文明行为促进条例»
+
+
+/- 《镇江市文明行为促进条例》
+镇江市人民代表大会常务委员会 · 索引公布日 2025-06-09，施行日 2025-06-09
+https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f3342a5b1046
+-/
+
+namespace LocalLaw.«江苏省».«镇江市».«镇江市文明行为促进条例».Extra18
+
+/- 原文
+第十八条　鼓励个人无偿献血，自愿捐献造血干细胞、器官、遗体。尊重和保护捐献人的捐献意愿、隐私和人格尊严。
+-/
+
+/- 第二句。捐献人意愿、隐私和人格尊严须同时得到尊重和保护。 -/
+def donorInterestsProtected18 (coveredDonation respectsIntent protectsPrivacy respectsDignity : Bool) : Bool := coveredDonation && respectsIntent && protectsPrivacy && respectsDignity
+theorem donorInterestsProtected18Positive : donorInterestsProtected18 true true true true = true := rfl
+example : donorInterestsProtected18 true true true true = true := rfl
+example : donorInterestsProtected18 true true false true = false := rfl
+
+end LocalLaw.«江苏省».«镇江市».«镇江市文明行为促进条例».Extra18

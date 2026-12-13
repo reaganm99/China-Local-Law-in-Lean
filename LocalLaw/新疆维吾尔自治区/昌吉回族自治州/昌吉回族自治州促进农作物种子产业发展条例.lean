@@ -40,3 +40,23 @@ example : article11AssociationDuties true true = true := by decide
 example : article11AssociationDuties false true = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州促进农作物种子产业发展条例»
+
+
+/- 《昌吉回族自治州促进农作物种子产业发展条例》
+昌吉回族自治州人民代表大会常务委员会 · 索引公布日 2024-06-28，施行日 2024-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819150415e019155a273b30c67
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州促进农作物种子产业发展条例».Extra16
+
+/- 原文
+第十六条　鼓励农作物种子生产企业与高等院校、科研机构联合共建育种创新平台，打造集育种能力提升、新品种研发和成果转化为一体的种业科创空间。
+-/
+
+/- 扶持主体。鼓励种子企业和高校科研机构共建创新平台。 -/
+def seedInnovationPlatform16 (cropSeedCompany higherEducationInstitution researchInstitute jointlyCreatesPlatform : Bool) : Bool := cropSeedCompany && (higherEducationInstitution || researchInstitute) && jointlyCreatesPlatform
+theorem seedInnovationPlatform16Positive : seedInnovationPlatform16 true false true true = true := rfl
+example : seedInnovationPlatform16 true false true true = true := rfl
+example : seedInnovationPlatform16 true false false true = false := rfl
+
+end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州促进农作物种子产业发展条例».Extra16

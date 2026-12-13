@@ -41,3 +41,33 @@ example : electionMethodProcedure 1 2 3 = true := by decide
 example : electionMethodProcedure 1 3 2 = false := by decide
 
 end LocalLaw.«辽宁省».«丹东市».«丹东市人民代表大会议事规则»
+
+
+/- 《丹东市人民代表大会议事规则》
+丹东市人民代表大会常务委员会 · 索引公布日 2026-04-15，施行日 2026-04-15
+https://flk.npc.gov.cn/detail?id=ff8081819e20aae5019e39049da04399
+-/
+
+namespace LocalLaw.«辽宁省».«丹东市».«丹东市人民代表大会议事规则».Extra66
+
+/- 原文
+第六十六条　市人民代表大会选举产生的市人民代表大会常务委员会主任、副主任、秘书长、委员，市人民政府市长、副市长，市监察委员会主任，市中级人民法院院长，市人民检察院检察长，本市选举的省人民代表大会的代表，通过的市人民代表大会专门委员会组成人员，以市人民代表大会公告予以公布。
+-/
+
+/- 选举或通过结果公布。本条所列经市人大选举产生的人员，以及通过的专委会组成人员均以市人大公告公布。 -/
+inductive CongressResult where
+  | standingCommitteeChair | standingCommitteeViceChair | standingCommitteeSecretaryGeneral
+  | standingCommitteeMember | mayor | deputyMayor | supervisoryCommissionDirector
+  | intermediateCourtPresident | chiefProcurator | provincialDeputy | specialistCommitteeMember | other
+def cityCongressAnnouncementRequired (result : CongressResult) (elected approved : Bool) : Bool :=
+  match result with
+  | .specialistCommitteeMember => approved
+  | .other => false
+  | _ => elected
+
+theorem specialCommitteeAnnouncementIff (elected approved : Bool) :
+    cityCongressAnnouncementRequired .specialistCommitteeMember elected approved = true ↔ approved = true := by rfl
+example : cityCongressAnnouncementRequired .provincialDeputy true false = true := by decide
+example : cityCongressAnnouncementRequired .chiefProcurator false true = false := by decide
+
+end LocalLaw.«辽宁省».«丹东市».«丹东市人民代表大会议事规则».Extra66

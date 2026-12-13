@@ -53,3 +53,27 @@ example : annualTreeSurvival false false 85 100 = true := by decide
 example : annualTreeSurvival false false 84 100 = false := by decide
 
 end LocalLaw.«山东省».«淄博市».«淄博市国土绿化条例»
+
+
+/- 《淄博市国土绿化条例》
+淄博市人民代表大会常务委员会 · 索引公布日 2018-09-25，施行日 2018-09-25
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec067fb377b40
+-/
+
+namespace LocalLaw.«山东省».«淄博市».«淄博市国土绿化条例».Extra30
+
+/- 原文
+第三十条　生态公益林建设,以政府投资为主,吸收社会资金共同建设;商品林建设,以收益人投资为主,政府给予适当扶持。
+-/
+
+/- 生态公益林和商品林投资分工。生态公益林政府投资为主吸收社会资金，商品林收益人投资为主政府扶持 -/
+def forestDevelopmentFundingModel (publicWelfareForest governmentPrimaryInvestor commercialForest beneficiaryPrimaryInvestor : Bool) : Bool :=
+  (publicWelfareForest && governmentPrimaryInvestor) || (commercialForest && beneficiaryPrimaryInvestor)
+
+theorem forestDevelopmentFundingModelBoundary :
+    forestDevelopmentFundingModel true true true true = true ∧ forestDevelopmentFundingModel true false true false = false := by decide
+
+example : forestDevelopmentFundingModel true true true true = true := by decide
+example : forestDevelopmentFundingModel true false true false = false := by decide
+
+end LocalLaw.«山东省».«淄博市».«淄博市国土绿化条例».Extra30

@@ -45,3 +45,30 @@ example : ¬ meetsInvestmentRequirement 50 50 := by
   decide
 
 end LocalLaw.«浙江省».«金华市».«金华市企业科技创新促进条例»
+
+
+/- 《金华市企业科技创新促进条例》
+金华市人民代表大会常务委员会 · 索引公布日 2025-06-10，施行日 2025-07-01
+https://flk.npc.gov.cn/detail?id=ff80818197ef4c3f019817312c390504
+-/
+
+namespace LocalLaw.«浙江省».«金华市».«金华市企业科技创新促进条例».Extra26
+
+/- 原文
+第二十六条　对严重违反科学技术活动管理规范的组织和个人，按照规定记入科研诚信严重失信行为数据库，并在科技项目申报、政府采购、财政资金支持、表彰奖励等方面依法依规实施联合惩戒。
+-/
+
+/- 全文。严重违反科技活动管理规范的组织和个人按规定记入科研诚信严重失信数据库，并在所列方面依法依规实施联合惩戒。 -/
+def seriousIntegrityEntry26 (organization individual seriousViolation : Bool) : Bool :=
+  (organization || individual) && seriousViolation
+
+def jointDiscipline26 (entry lawful coveredField : Bool) : Bool :=
+  entry && lawful && coveredField
+
+theorem seriousOrganizationEntry26 : seriousIntegrityEntry26 true false true = true := rfl
+example : seriousIntegrityEntry26 false true true = true := rfl
+example : seriousIntegrityEntry26 true false false = false := rfl
+example : jointDiscipline26 true true true = true := rfl
+example : jointDiscipline26 true false true = false := rfl
+
+end LocalLaw.«浙江省».«金华市».«金华市企业科技创新促进条例».Extra26

@@ -41,3 +41,27 @@ example : developmentFundingCovered true true true true = true := by decide
 example : developmentFundingCovered true true false true = false := by decide
 
 end LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州促进藏医药发展条例»
+
+
+/- 《玉树藏族自治州促进藏医药发展条例》
+玉树藏族自治州人民代表大会常务委员会 · 索引公布日 2024-08-16，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192703aa7fd39e0
+-/
+
+namespace LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州促进藏医药发展条例».Extra3
+
+/- 原文
+第三条　发展藏医药事业应当遵循藏医药发展规律，坚持继承、保护、发展和创新相结合，实行藏医西医并重的方针，保持和发挥藏医药在治未病、疾病治疗、传染病防治、疾病康复等方面的特色和优势，运用现代科学技术，促进藏医药理论和实践的发展。
+-/
+
+/- 藏医药发展原则。坚持继承保护发展创新相结合，实行藏医西医并重 -/
+def tibetanMedicineBalancedDevelopment (inheritanceAndProtection developmentAndInnovation equalEmphasisOnTibetanAndWesternMedicine : Bool) : Bool :=
+  inheritanceAndProtection && developmentAndInnovation && equalEmphasisOnTibetanAndWesternMedicine
+
+theorem tibetanMedicineBalancedDevelopmentBoundary :
+    tibetanMedicineBalancedDevelopment true true true = true ∧ tibetanMedicineBalancedDevelopment true true false = false := by decide
+
+example : tibetanMedicineBalancedDevelopment true true true = true := by decide
+example : tibetanMedicineBalancedDevelopment true true false = false := by decide
+
+end LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州促进藏医药发展条例».Extra3

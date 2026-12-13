@@ -1,0 +1,25 @@
+{
+  "title": "青岛市文明行为促进条例",
+  "authority": "青岛市人民代表大会常务委员会",
+  "version": "索引公布日 2016-11-26",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e0bcad1f96",
+  "total": 38,
+  "articles": [
+    {
+      "number": 11,
+      "part": "全文",
+      "rule": "禁止网络攻击谩骂及传播虚假淫秽或损害权益的信息。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«青岛市».«青岛市文明行为促进条例».civilInternetConduct11Positive",
+      "text": "第十一条　文明上网，不通过发帖、评论等方式攻击、谩骂他人，不利用网络发布、传播虚假信息、低俗淫秽信息和损害他人合法权利的信息，自觉维护网络安全和网络秩序。"
+    },
+    {
+      "number": 15,
+      "part": "军人家庭优待",
+      "rule": "尊重军人及其家属并执行法定优待规定。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«青岛市».«青岛市文明行为促进条例».militaryFamilyBenefits15Positive",
+      "text": "第十五条　关怀、尊重军人及其家属，自觉遵守、执行军人及其家属优待规定。增强国防意识，保护军事设施。"
+    }
+  ]
+}

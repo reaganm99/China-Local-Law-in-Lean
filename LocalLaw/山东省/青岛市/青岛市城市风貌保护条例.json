@@ -1,0 +1,25 @@
+{
+  "title": "青岛市城市风貌保护条例",
+  "authority": "青岛市人民代表大会常务委员会",
+  "version": "索引公布日 2014-09-26",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e06f401f5a",
+  "total": 60,
+  "articles": [
+    {
+      "number": 20,
+      "part": "全文",
+      "rule": "保护山海相依格局并对关键区域轴带廊道实施规划控制。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«青岛市».«青岛市城市风貌保护条例».coastalCityPlanning20Positive",
+      "text": "第二十条　保护青岛\"山海相依\"的整体自然地理格局，加强对影响城市空间形态和特色的关键区域、景观轴带、生态廊道等的规划控制。"
+    },
+    {
+      "number": 35,
+      "part": "全文",
+      "rule": "保持人文风貌真实性完整性延续性及传统格局、尺度。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«青岛市».«青岛市城市风貌保护条例».humanLandscapeRetention35Positive",
+      "text": "第三十五条　保护人文风貌的真实性、完整性和延续性，保持其传统格局、历史风貌和空间尺度。"
+    }
+  ]
+}

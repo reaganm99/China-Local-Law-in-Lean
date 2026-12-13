@@ -1,0 +1,17 @@
+{
+  "title": "武汉市控制吸烟条例",
+  "authority": "武汉市人民代表大会常务委员会",
+  "version": "索引公布日 2019-11-23，施行日 2020-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f2283f98a06e1",
+  "total": 36,
+  "articles": [
+    {
+      "number": 28,
+      "part": "统一受理控烟咨询及举报投诉",
+      "rule": "市长热线12345统一受理控烟咨询投诉举报",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市控制吸烟条例».smokingControlHotlineJurisdictionBoundary",
+      "text": "第二十八条　“12345”市长热线统一受理有关控制吸烟的咨询和投诉举报。"
+    }
+  ]
+}

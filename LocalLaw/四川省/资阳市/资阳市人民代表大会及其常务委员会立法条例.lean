@@ -31,3 +31,23 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«四川省».«资阳市».«草案征求意见»
+
+
+/- 《资阳市人民代表大会及其常务委员会立法条例》
+资阳市人民代表大会 · 索引公布日 2025-04-08，施行日 2025-04-08
+https://flk.npc.gov.cn/detail?id=ff808181927f12760196616e57b444f6
+-/
+
+namespace LocalLaw.«四川省».«资阳市».«资阳市人民代表大会及其常务委员会立法条例».Extra19
+
+/- 原文
+第十九条　市人民代表大会常务委员会通过年度立法计划的形式统筹安排立法工作。
+-/
+
+/- 全文。市人大常委会通过年度立法计划统筹立法工作。 -/
+def annualLegislativeCoordination19 (cityStandingCommittee coordinatesLegislativeWork annualLegislativePlan : Bool) : Bool := cityStandingCommittee && coordinatesLegislativeWork && annualLegislativePlan
+theorem annualLegislativeCoordination19Positive : annualLegislativeCoordination19 true true true = true := rfl
+example : annualLegislativeCoordination19 true true true = true := rfl
+example : annualLegislativeCoordination19 true true false = false := rfl
+
+end LocalLaw.«四川省».«资阳市».«资阳市人民代表大会及其常务委员会立法条例».Extra19

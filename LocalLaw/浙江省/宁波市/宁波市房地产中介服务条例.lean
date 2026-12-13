@@ -55,3 +55,26 @@ example : ¬ delegationCompliant true 1 := by
   cases compliant.2
 
 end LocalLaw.«浙江省».«宁波市».«宁波市房地产中介服务条例»
+
+
+/- 《宁波市房地产中介服务条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2004-08-20
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c0d2c2a7c
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市房地产中介服务条例».Extra14
+
+/- 原文
+第十四条　中介服务机构根据房地产中介合同为当事人提供中介服务后，当事人之间是否履约，不影响中介服务机构收取中介服务费，但中介服务机构与当事人另有约定的除外。
+-/
+
+/- 中介服务费。依合同已提供服务，中介收取服务费不受当事人履约影响；另有约定从其约定。 -/
+def brokerageFeeDefaultApplies (serviceProvided alternativeAgreement : Bool) : Bool :=
+  serviceProvided && !alternativeAgreement
+theorem defaultBrokerageFeeEligibility (serviceProvided : Bool) :
+    brokerageFeeDefaultApplies serviceProvided false = true ↔ serviceProvided = true := by
+  simp [brokerageFeeDefaultApplies]
+example : brokerageFeeDefaultApplies true false = true := by decide
+example : brokerageFeeDefaultApplies true true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市房地产中介服务条例».Extra14

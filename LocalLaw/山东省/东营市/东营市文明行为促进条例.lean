@@ -61,3 +61,23 @@ example : nursingRoomRequired false true := by
   decide
 
 end LocalLaw.«山东省».«东营市».«东营市文明行为促进条例»
+
+
+/- 《东营市文明行为促进条例》
+东营市人民代表大会常务委员会 · 索引公布日 2024-01-23，施行日 2024-01-23
+https://flk.npc.gov.cn/detail?id=ff8081818def527b018df95fa7ad4efe
+-/
+
+namespace LocalLaw.«山东省».«东营市».«东营市文明行为促进条例».Extra30
+
+/- 原文
+第三十条　公安机关应当依法制止和查处违反社会治安管理、网络安全、扰乱公共秩序的不文明行为和违法行为。
+-/
+
+/- 全文。公安机关依法制止和查处涉及治安、网络安全或公共秩序的列举行为。 -/
+def policeCivicEnforcement30 (police lawfulAuthority publicSecurityViolation networkSecurityViolation disruptsPublicOrder : Bool) : Bool := police && lawfulAuthority && (publicSecurityViolation || networkSecurityViolation || disruptsPublicOrder)
+theorem policeCivicEnforcement30Positive : policeCivicEnforcement30 true true false false true = true := rfl
+example : policeCivicEnforcement30 true true false false true = true := rfl
+example : policeCivicEnforcement30 false true true false true = false := rfl
+
+end LocalLaw.«山东省».«东营市».«东营市文明行为促进条例».Extra30

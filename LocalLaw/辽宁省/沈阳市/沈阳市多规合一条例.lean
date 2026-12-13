@@ -41,3 +41,41 @@ example : defaultEquivalenceApplies true true true false = true := rfl
 example : defaultEquivalenceApplies true true true true = false := rfl
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市多规合一条例»
+
+
+/- 《沈阳市多规合一条例》
+沈阳市人民代表大会常务委员会 · 索引公布日 2018-11-06，施行日 2018-12-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016882b325d1178d
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市多规合一条例».Extra9
+
+/- 原文
+第九条　战略规划是国民经济和社会发展规划、城市总体规划、土地利用总体规划、环境保护规划等涉及空间的规划编制的基础和依据。
+-/
+
+/- 空间规划的编制依据。战略规划为经济社会发展城市土地环保等涉及空间的规划编制依据 -/
+def strategicPlanningBasisApplies (planningCompilation spatialPlanning strategicPlanAsBasis : Bool) : Bool :=
+  planningCompilation && spatialPlanning && strategicPlanAsBasis
+
+theorem strategicPlanningBasisAppliesBoundary :
+    strategicPlanningBasisApplies true true true = true ∧ strategicPlanningBasisApplies true true false = false := by decide
+
+example : strategicPlanningBasisApplies true true true = true := by decide
+example : strategicPlanningBasisApplies true true false = false := by decide
+
+/- 原文
+第十四条　一张蓝图是涉及空间的规划协同以及建设项目生成过程中各部门之间协调的基本依据。
+-/
+
+/- 一张蓝图的协调适用领域。涉及空间的规划协同及生成建设项目时部门协调以一张蓝图为依据 -/
+def unifiedBlueprintCoordinationApplies (unifiedBlueprint spatialPlanCoordination interagencyProjectCoordination : Bool) : Bool :=
+  unifiedBlueprint && (spatialPlanCoordination || interagencyProjectCoordination)
+
+theorem unifiedBlueprintCoordinationAppliesBoundary :
+    unifiedBlueprintCoordinationApplies true true true = true ∧ unifiedBlueprintCoordinationApplies false true true = false := by decide
+
+example : unifiedBlueprintCoordinationApplies true true true = true := by decide
+example : unifiedBlueprintCoordinationApplies false true true = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市多规合一条例».Extra9

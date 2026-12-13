@@ -39,3 +39,26 @@ example : acceptanceRequirementMet true true false = false := by decide
 example : acceptanceRequirementMet true false false = true := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市余姚江水污染防治条例»
+
+
+/- 《宁波市余姚江水污染防治条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2024-06-11，施行日 2024-06-11
+https://flk.npc.gov.cn/detail?id=ff8081819014e99a01905e181b32358a
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市余姚江水污染防治条例».Extra10
+
+/- 原文
+第十条　严格控制新建、扩建向余姚江排污的造纸、漂染、粘胶纤维、生物发酵、麻类加工、合成化工、有色金属冶炼等建设项目。
+-/
+
+/- 建设项目行政管控。新建扩建且向余姚江排污的明列或相类项目须严格控制。 -/
+def yuyaoDischargingProjectControl (newOrExpanded dischargesToYuyaoRiver coveredIndustry strictlyControlled : Bool) : Bool :=
+  !(newOrExpanded && dischargesToYuyaoRiver && coveredIndustry) || (strictlyControlled)
+theorem yuyaoDischargingProjectControlRequired (strictlyControlled : Bool) :
+    yuyaoDischargingProjectControl true true true strictlyControlled = true ↔ strictlyControlled = true := by
+  simp [yuyaoDischargingProjectControl]
+example : yuyaoDischargingProjectControl true true true true = true := by decide
+example : yuyaoDischargingProjectControl true true true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市余姚江水污染防治条例».Extra10

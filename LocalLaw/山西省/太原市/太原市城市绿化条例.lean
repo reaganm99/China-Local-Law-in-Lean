@@ -52,3 +52,23 @@ example : art29RequiresGreenLine false false true true false = false := by decid
 example : art29RequiresGreenLine false false false false true = true := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市城市绿化条例»
+
+
+/- 《太原市城市绿化条例》
+太原市人民代表大会常务委员会 · 索引公布日 2022-10-10，施行日 2022-10-10
+https://flk.npc.gov.cn/detail?id=ff808181844232f701852d65de1f7217
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市城市绿化条例».Extra7
+
+/- 原文
+第七条　政府鼓励和加强绿化科学研究和成果转化，推广先进技术和材料，加强生物多样性保护。
+-/
+
+/- 全文。政府支持绿化科研、成果转化、技术材料推广及生物多样性保护。 -/
+def greeningSupport7 (government research resultsTransfer newTechnologyMaterials biodiversityProtection : Bool) : Bool := government && (research || resultsTransfer || newTechnologyMaterials || biodiversityProtection)
+theorem greeningSupport7Positive : greeningSupport7 true false false false true = true := rfl
+example : greeningSupport7 true false false false true = true := rfl
+example : greeningSupport7 false false false false true = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市城市绿化条例».Extra7

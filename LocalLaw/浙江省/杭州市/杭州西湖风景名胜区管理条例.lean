@@ -43,3 +43,27 @@ example : siteProceduresComplete true 3000 3001 true true true true true = true 
 example : siteProceduresComplete true 3000 3001 true true true true false = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州西湖风景名胜区管理条例»
+
+
+/- 《杭州西湖风景名胜区管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2004-06-16
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f745c137c3
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州西湖风景名胜区管理条例».Extra20
+
+/- 原文
+第二十条　风景区管委会应当做好风景区的植树绿化、护林防火和森林病虫害防治工作，切实保护好林木植被和动、植物物种的生长、栖息条件。
+-/
+
+/- 风景区管委会林木及栖息条件保护。管委会开展绿化和护林，保护林木植被及动植物生长栖息条件 -/
+def scenicCommitteeForestProtection (scenicManagementCommittee withinScenicArea forestProtection habitatProtection : Bool) : Bool :=
+  scenicManagementCommittee && withinScenicArea && forestProtection && habitatProtection
+
+theorem scenicCommitteeForestProtectionBoundary :
+    scenicCommitteeForestProtection true true true true = true ∧ scenicCommitteeForestProtection true true true false = false := by decide
+
+example : scenicCommitteeForestProtection true true true true = true := by decide
+example : scenicCommitteeForestProtection true true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州西湖风景名胜区管理条例».Extra20

@@ -27,3 +27,27 @@ example : (amount36 1 99999, amount36 1 100000, amount36 1 1000000, amount36 1 1
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国森林法》办法»
+
+
+/- 《北京市实施《中华人民共和国森林法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2025-09-26，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0ab3bfe4291f
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国森林法》办法».Extra6
+
+/- 原文
+第六条　本市支持林业科学研究，推广运用卫星遥感、物联感知、人工智能等信息化技术手段，提高森林资源调查监测、森林防灭火、林业有害生物防治等森林管护能力，预防和制止破坏森林资源的行为。
+-/
+
+/- 林业科研和森林资源管护的公共支持。市支持林业科学研究并推广信息技术以提高森林管护能力 -/
+def forestryResearchSupport (municipalSupport forestryResearch informationTechnologyPromotion improvesForestStewardship : Bool) : Bool :=
+  municipalSupport && (forestryResearch || (informationTechnologyPromotion && improvesForestStewardship))
+
+theorem forestryResearchSupportBoundary :
+    forestryResearchSupport true true true true = true ∧ forestryResearchSupport false true true true = false := by decide
+
+example : forestryResearchSupport true true true true = true := by decide
+example : forestryResearchSupport false true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国森林法》办法».Extra6

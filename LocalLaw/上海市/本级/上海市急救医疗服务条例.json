@@ -1,0 +1,49 @@
+{
+  "title": "上海市急救医疗服务条例",
+  "authority": "上海市人民代表大会常务委员会",
+  "version": "索引公布日 2020-05-14，施行日 2020-05-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173e6bbc7bc367a",
+  "total": 66,
+  "articles": [
+    {
+      "number": 16,
+      "part": "全文",
+      "rule": "院前急救人员薪酬依岗位职责、负荷、服务质量和效果合理确定。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市急救医疗服务条例».prehospitalPayFactors16Positive",
+      "text": "第十六条　院前急救人员的薪酬待遇，根据其岗位职责、工作负荷、服务质量、服务效果等因素合理确定。"
+    },
+    {
+      "number": 26,
+      "part": "全文",
+      "rule": "建立陆上、水面、空中一体化院前急救网络并由政府扶持。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市急救医疗服务条例».integratedEmergencyNetwork26Positive",
+      "text": "第二十六条　本市建立、健全陆上、水面、空中等门类齐全的立体化院前急救网络，加大政府扶持力度，实现陆上与水面、空中急救一体化。"
+    },
+    {
+      "number": 27,
+      "part": "机构职责",
+      "rule": "重大或特别重大事件必要时经专家判断后，由院前急救机构转送相关医疗机构。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市急救医疗服务条例».majorEmergencyTransfer27Positive",
+      "text": "第二十七条　对重大或者特别重大突发事件中的急救医疗，必要时，由应急医疗专家对现场患者情况进行专业判断后，由院前急救机构送往相关的医疗机构进行救治。"
+    },
+    {
+      "number": 52,
+      "part": "全文",
+      "rule": "执行急救任务救护车免交道路通行费及停车费。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市急救医疗服务条例».ambulanceFeeExemption52Positive",
+      "text": "第五十二条　对执行急救任务的救护车，免收道路通行费和停车费。"
+    },
+    {
+      "number": 56,
+      "part": "全文",
+      "rule": "市信息平台动态掌握院前院内资源并即时共享。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市急救医疗服务条例».emergencyInformationSharing56Positive",
+      "text": "第五十六条　本市建立急救医疗信息系统平台，对全市院前、院内急救资源状况等进行动态监控，实现院前与院内急救资源信息即时共享。"
+    }
+  ]
+}

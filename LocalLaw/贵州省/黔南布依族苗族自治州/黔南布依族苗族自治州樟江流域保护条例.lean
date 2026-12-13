@@ -56,3 +56,23 @@ example : riverConstructionProhibited true true .tourismFacility false false fal
 example : riverConstructionProhibited true true .infrastructure true false false = false := by decide
 
 end LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州樟江流域保护条例»
+
+
+/- 《黔南布依族苗族自治州樟江流域保护条例》
+黔南布依族苗族自治州人民代表大会常务委员会 · 索引公布日 2026-08-06，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06639a0cb6f9b
+-/
+
+namespace LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州樟江流域保护条例».Extra28
+
+/- 原文
+第二十八条　樟江流域内县级人民政府农业农村主管部门应当推广标准化水产养殖技术，预防、控制和减少水产养殖造成的水体污染。
+-/
+
+/- 行政责任。樟江流域县级农业农村部门负责推广标准化养殖，预防、控制、减少养殖水污染。 -/
+def aquacultureWaterDuty28 (countyAgricultureDepartment zhangjiangBasin aquaculturePollution standardizedPromotion : Bool) : Bool := countyAgricultureDepartment && zhangjiangBasin && aquaculturePollution && standardizedPromotion
+theorem aquacultureWaterDuty28Positive : aquacultureWaterDuty28 true true true true = true := rfl
+example : aquacultureWaterDuty28 true true true true = true := rfl
+example : aquacultureWaterDuty28 true false true true = false := rfl
+
+end LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州樟江流域保护条例».Extra28

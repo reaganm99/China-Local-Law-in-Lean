@@ -42,3 +42,25 @@ example : retrofitPlanRequired true false true = true := rfl
 example : retrofitPlanRequired true true true = false := rfl
 
 end LocalLaw.«江苏省».«盐城市».«盐城市饮用水安全保护条例»
+
+
+/- 《盐城市饮用水安全保护条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2020-12-10，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d6a8813702ee
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市饮用水安全保护条例».Extra22
+
+/- 原文
+第二十二条　新建、改造的饮用水设备、管网应当经清洗、消毒，由具备法定资质的水质检测机构检验合格后，方可投入使用。
+-/
+
+/- 全文。新建或改造后的饮用水设备和管网须完成清洗与消毒，经法定资质机构检验合格后才可使用。 -/
+def meetsUsePrerequisites22
+    (newOrAltered cleaned disinfected institutionQualified passedInspection : Bool) : Bool :=
+  newOrAltered && cleaned && disinfected && institutionQualified && passedInspection
+theorem qualifiedTestAllowsUse22 : meetsUsePrerequisites22 true true true true true = true := rfl
+example : meetsUsePrerequisites22 true true true true true = true := rfl
+example : meetsUsePrerequisites22 true true true false true = false := rfl
+
+end LocalLaw.«江苏省».«盐城市».«盐城市饮用水安全保护条例».Extra22

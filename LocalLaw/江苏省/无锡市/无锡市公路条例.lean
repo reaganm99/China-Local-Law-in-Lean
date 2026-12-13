@@ -57,3 +57,27 @@ example : facilityPlanningCompliant true false false true true false true = fals
 example : facilityPlanningCompliant false false false false false false false = true := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市公路条例»
+
+
+/- 《无锡市公路条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2023-04-10，施行日 2023-06-01
+https://flk.npc.gov.cn/detail?id=ff80818187aa33300187bb15ed1049a5
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市公路条例».Extra46
+
+/- 原文
+第四十六条　经批准设立的临时交通卫生检疫站、动物防疫监督检查站，应当在满足卫生检疫、动物疫病控制需要的同时，保障公路安全，减少对公路通行的影响。
+禁止在高架路段、大中型桥梁等可能影响公路安全的区域设置检疫防疫检查站。
+-/
+
+/- 公路站点安全。经批准的临时检疫防疫站须兼顾防疫需求和公路安全通行，不得设于可能影响安全的地点。 -/
+def highwayCheckpointCompliance (approved meetsHealthNeeds protectsRoadSafety minimizesTrafficImpact unsafeArea : Bool) : Bool :=
+  !unsafeArea && (!approved || (meetsHealthNeeds && protectsRoadSafety && minimizesTrafficImpact))
+theorem roadSafetyStationLocationRestriction (approved meetsHealthNeeds protectsRoadSafety minimizesTrafficImpact : Bool) :
+    highwayCheckpointCompliance approved meetsHealthNeeds protectsRoadSafety minimizesTrafficImpact true = false := by
+  simp [highwayCheckpointCompliance]
+example : highwayCheckpointCompliance true true true true false = true := by decide
+example : highwayCheckpointCompliance true true true true true = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市公路条例».Extra46

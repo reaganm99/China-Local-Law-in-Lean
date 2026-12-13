@@ -94,3 +94,23 @@ example : workerQualification true true = true := by decide
 example : workerQualification true false = false := by decide
 
 end LocalLaw.«江西省».«宜春市».«宜春市爱国卫生条例»
+
+
+/- 《宜春市爱国卫生条例》
+宜春市人民代表大会常务委员会 · 索引公布日 2025-03-31，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a347789fa42a1
+-/
+
+namespace LocalLaw.«江西省».«宜春市».«宜春市爱国卫生条例».Extra31
+
+/- 原文
+第三十一条　本条例所称病媒生物，指能够将病原体从人或者其他动物传播给人的生物，如鼠、蝇、蚊、蟑螂等。
+-/
+
+/- 全文。法定病媒生物定义要求将病原体由人或其他动物传播给人。 -/
+def vectorDefinition31 (biologicalOrganism sourceHuman sourceOtherAnimal transmitsPathogen targetHuman : Bool) : Bool := biologicalOrganism && (sourceHuman || sourceOtherAnimal) && transmitsPathogen && targetHuman
+theorem vectorDefinition31Positive : vectorDefinition31 true false true true true = true := rfl
+example : vectorDefinition31 true false true true true = true := rfl
+example : vectorDefinition31 true false true true false = false := rfl
+
+end LocalLaw.«江西省».«宜春市».«宜春市爱国卫生条例».Extra31

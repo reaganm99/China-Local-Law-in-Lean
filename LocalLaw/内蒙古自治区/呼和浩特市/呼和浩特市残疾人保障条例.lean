@@ -50,3 +50,44 @@ example : enterpriseSubsidies true true false = (true, false) := by decide
 example : enterpriseSubsidies false true true = (false, false) := by decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市残疾人保障条例»
+
+
+/- 《呼和浩特市残疾人保障条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2009-11-27，施行日 2010-03-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282a60c56d4a
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市残疾人保障条例».Extra23
+
+/- 原文
+第二十三条　政府采购在同等条件下，优先购买残疾人集中就业单位的产品和服务。
+-/
+
+/- 政府采购优先适用条件。同等条件下政府采购优先购买残疾人集中就业单位产品服务。 -/
+def disabilityEmploymentProcurementPreference (governmentProcurement equalConditions producerIsConcentratedDisabilityEmploymentUnit coveredProductsOrServices : Bool) : Bool :=
+  governmentProcurement && equalConditions && producerIsConcentratedDisabilityEmploymentUnit && coveredProductsOrServices
+
+theorem disabilityEmploymentProcurementPreferenceIff (governmentProcurement equalConditions producerIsConcentratedDisabilityEmploymentUnit coveredProductsOrServices : Bool) :
+    disabilityEmploymentProcurementPreference governmentProcurement equalConditions producerIsConcentratedDisabilityEmploymentUnit coveredProductsOrServices = true ↔ governmentProcurement = true ∧ equalConditions = true ∧ producerIsConcentratedDisabilityEmploymentUnit = true ∧ coveredProductsOrServices = true := by
+  simp [disabilityEmploymentProcurementPreference, Bool.and_eq_true, and_assoc]
+
+example : disabilityEmploymentProcurementPreference true true true true = true := by decide
+example : disabilityEmploymentProcurementPreference false true true true = false := by decide
+example : disabilityEmploymentProcurementPreference true false true true = false := by decide
+example : disabilityEmploymentProcurementPreference true true false true = false := by decide
+example : disabilityEmploymentProcurementPreference true true true false = false := by decide
+
+/- 原文
+第二十四条　市和旗县区公共图书馆、图书阅览室设立盲文读物、盲人有声读物图书室，并采取多种方式为盲人阅读提供方便。
+-/
+
+/- 公共图书服务无障碍。市旗县区公共图书馆或阅览室须设置盲文和有声读物图书室并提供阅读便利。 -/
+def accessiblePublicLibrary (cityOrCountyPublicLibraryOrReadingRoom brailleMaterials audioMaterials variedReadingAssistance : Bool) : Bool :=
+  !(cityOrCountyPublicLibraryOrReadingRoom) || (brailleMaterials && audioMaterials && variedReadingAssistance)
+theorem accessiblePublicLibraryRequired (brailleMaterials audioMaterials variedReadingAssistance : Bool) :
+    accessiblePublicLibrary true brailleMaterials audioMaterials variedReadingAssistance = true ↔ brailleMaterials = true ∧ audioMaterials = true ∧ variedReadingAssistance = true := by
+  simp [accessiblePublicLibrary, Bool.and_eq_true, and_assoc]
+example : accessiblePublicLibrary true true true true = true := by decide
+example : accessiblePublicLibrary true false true true = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市残疾人保障条例».Extra23

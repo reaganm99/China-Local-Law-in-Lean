@@ -72,3 +72,34 @@ example : enterpriseCriminalAccountability true true = true := by decide
 example : enterpriseCriminalAccountability true false = false := by decide
 
 end LocalLaw.«山东省».«济南市».«济南市促进乡镇企业发展若干规定»
+
+
+/- 《济南市促进乡镇企业发展若干规定》
+济南市人民代表大会常务委员会 · 索引公布日 2001-08-18
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e08c581f73
+-/
+
+namespace LocalLaw.«山东省».«济南市».«济南市促进乡镇企业发展若干规定».Extra11
+
+/- 原文
+第十一条　以技术等生产要素投资、创办乡镇企业的,其作价金额可占企业注册资本的百分之三十五,另有约定的除外。
+-/
+
+/- 全文。以技术等要素创设企业的作价可占资本百分之三十五，另有约定的按约定。 -/
+def contributionRateAllowed11 (agreedRate : Option Nat) (observedPercent : Nat) : Bool :=
+  decide (observedPercent = agreedRate.getD 35)
+theorem technologyContributionRate11 : contributionRateAllowed11 none 35 = true := by decide
+example : contributionRateAllowed11 (some 40) 40 = true := by decide
+example : contributionRateAllowed11 none 36 = false := by decide
+
+/- 原文
+第十二条　乡镇企业专业技术人员按照国家统一规定,通过考试或评审取得任职资格的,与国有单位的同类人员同等对待。
+-/
+
+/- 全文。乡镇企业专业人员按国家统一规定经考试或评审获资格，与国有同类人员同等待遇。 -/
+def townshipTechnicalParity12 (townshipProfessional nationwideRequirements passedExam passedReview qualified : Bool) : Bool := townshipProfessional && nationwideRequirements && (passedExam || passedReview) && qualified
+theorem townshipTechnicalParity12Positive : townshipTechnicalParity12 true true false true true = true := rfl
+example : townshipTechnicalParity12 true true false true true = true := rfl
+example : townshipTechnicalParity12 true true false true false = false := rfl
+
+end LocalLaw.«山东省».«济南市».«济南市促进乡镇企业发展若干规定».Extra11

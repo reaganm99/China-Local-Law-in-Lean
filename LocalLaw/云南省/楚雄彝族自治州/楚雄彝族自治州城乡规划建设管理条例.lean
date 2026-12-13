@@ -59,3 +59,27 @@ example : ¬ temporaryNoiseRestrictionMeetsConditions true true true true 2 := b
   decide
 
 end LocalLaw.«云南省».«楚雄彝族自治州».«楚雄彝族自治州城乡规划建设管理条例»
+
+
+/- 《楚雄彝族自治州城乡规划建设管理条例》
+楚雄彝族自治州人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127d9f36318da
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d9f36318da
+-/
+
+namespace LocalLaw.«云南省».«楚雄彝族自治州».«楚雄彝族自治州城乡规划建设管理条例».Extra16
+
+/- 原文
+第十六条　城乡规划区原则上不再建设封闭住宅小区，已建成的住宅小区根据需要依法逐步打开。
+-/
+
+/- 既建住宅小区依法逐步打开。城乡规划区原则不再建封闭小区，既建小区按需依法逐步开放 -/
+def existingCommunityOpeningCondition (urbanRuralPlanningArea existingResidentialCommunity demonstratedNeed lawfulGradualOpening : Bool) : Bool :=
+  urbanRuralPlanningArea && existingResidentialCommunity && demonstratedNeed && lawfulGradualOpening
+
+theorem existingCommunityOpeningConditionBoundary :
+    existingCommunityOpeningCondition true true true true = true ∧ existingCommunityOpeningCondition true true true false = false := by decide
+
+example : existingCommunityOpeningCondition true true true true = true := by decide
+example : existingCommunityOpeningCondition true true true false = false := by decide
+
+end LocalLaw.«云南省».«楚雄彝族自治州».«楚雄彝族自治州城乡规划建设管理条例».Extra16

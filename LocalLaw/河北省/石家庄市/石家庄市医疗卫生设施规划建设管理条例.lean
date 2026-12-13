@@ -39,3 +39,32 @@ example : planningResearchAndFactors true true true true = true := by decide
 example : planningResearchAndFactors false true true true = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市医疗卫生设施规划建设管理条例»
+
+
+/- 《石家庄市医疗卫生设施规划建设管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2025-04-03，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01961473062b5293
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市医疗卫生设施规划建设管理条例».Extra18
+
+/- 原文
+第十八条　建设医疗卫生设施应当远离下列场所和设施：
+（一）易燃易爆、剧毒、腐蚀性等危险化学品生产、储存、使用、经营场所或者设施；
+（二）饲养、屠宰畜禽等场所或者设施；
+（三）废弃物收集、储存、处理场所或者设施；
+（四）高污染、高噪音的生产、加工、经营场所或者设施；
+（五）其他可能危害医疗卫生设施安全或环境的场所或者设施。
+-/
+
+/- 医疗卫生项目的避让义务。医疗卫生设施建设应远离条列存在安全卫生或环境影响的场所 -/
+def healthFacilitySitingSeparation (healthFacilityProject hazardousChemicalSite livestockSite wasteFacility highPollutionOrNoise otherEligibleHazard : Bool) : Bool :=
+  healthFacilityProject && (hazardousChemicalSite || livestockSite || wasteFacility || highPollutionOrNoise || otherEligibleHazard)
+
+theorem healthFacilitySitingSeparationBoundary :
+    healthFacilitySitingSeparation true true true true true true = true ∧ healthFacilitySitingSeparation false true true true true true = false := by decide
+
+example : healthFacilitySitingSeparation true true true true true true = true := by decide
+example : healthFacilitySitingSeparation false true true true true true = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市医疗卫生设施规划建设管理条例».Extra18

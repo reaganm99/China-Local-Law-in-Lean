@@ -48,3 +48,27 @@ example : tourismRouteListed .arbitration false = false := by decide
 example : tourismRouteListed .mediation false = true := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市旅游条例»
+
+
+/- 《杭州市旅游条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2016-12-27
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fd62273e65
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市旅游条例».Extra51
+
+/- 原文
+第五十一条　旅游区（点）应当具备与接待容量相适应的基础设施、服务设施和安全防护设施，根据需要配备一定比例的母婴室、残疾人停车位等便利设施，并在明显位置公示旅游咨询、旅游投诉和旅游救助电话。
+-/
+
+/- 旅游场所的设施服务和公开电话职责。基础服务设施与接待容量匹配，按需配置便利设施并公示咨询投诉救助电话 -/
+def tourismSitePublicServiceObligations (tourismSite capacityAppropriateInfrastructureAndServices amenitiesNeeded amenitiesProvided visiblyPublishesContactLines : Bool) : Bool :=
+  tourismSite && capacityAppropriateInfrastructureAndServices && (!amenitiesNeeded || amenitiesProvided) && visiblyPublishesContactLines
+
+theorem tourismSitePublicServiceObligationsBoundary :
+    tourismSitePublicServiceObligations true true true true true = true ∧ tourismSitePublicServiceObligations true true true true false = false := by decide
+
+example : tourismSitePublicServiceObligations true true true true true = true := by decide
+example : tourismSitePublicServiceObligations true true true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市旅游条例».Extra51

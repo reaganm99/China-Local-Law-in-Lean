@@ -50,3 +50,34 @@ example : meetsRoadDocumentRule .onlineRentalElectricBicycle false false = true 
 example : meetsRoadDocumentRule .otherElectricVehicle false true = false := by decide
 
 end LocalLaw.«山西省».«晋城市».«晋城市电动车管理条例»
+
+
+/- 《晋城市电动车管理条例》
+晋城市人民代表大会常务委员会 · 索引公布日 2020-08-10，施行日 2020-12-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d43017693b10c1825e6
+-/
+
+namespace LocalLaw.«山西省».«晋城市».«晋城市电动车管理条例».Extra49
+
+/- 原文
+第四十九条　本条例所称电动自行车属于非机动车;电动普通摩托车、电动轻便摩托车、电动三轮汽车属于机动车;四轮低速电动汽车按照同类型机动车管理。
+-/
+
+/- 车辆分类和管理。电动自行车为非机动车，电动普通摩托、轻便电摩及电动三轮汽车为机动车，低速四轮电动汽车按照同类型机动车管理。 -/
+inductive ElectricVehicleKind where
+  | bicycle | motorcycle | moped | threeWheelCar | lowSpeedFourWheelCar
+  deriving DecidableEq
+inductive ElectricVehicleManagement where
+  | nonMotor | motor | byComparableMotorVehicle
+  deriving DecidableEq
+def electricVehicleManagement : ElectricVehicleKind → ElectricVehicleManagement
+  | .bicycle => .nonMotor
+  | .motorcycle | .moped | .threeWheelCar => .motor
+  | .lowSpeedFourWheelCar => .byComparableMotorVehicle
+theorem nonMotorElectricVehicleIff (kind : ElectricVehicleKind) :
+    electricVehicleManagement kind = .nonMotor ↔ kind = .bicycle := by
+  cases kind <;> decide
+example : electricVehicleManagement .lowSpeedFourWheelCar = .byComparableMotorVehicle := by decide
+example : electricVehicleManagement .moped ≠ .nonMotor := by decide
+
+end LocalLaw.«山西省».«晋城市».«晋城市电动车管理条例».Extra49

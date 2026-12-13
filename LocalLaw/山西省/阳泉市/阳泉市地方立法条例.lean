@@ -30,3 +30,28 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«山西省».«阳泉市».«草案征求意见»
+
+
+/- 《阳泉市地方立法条例》
+阳泉市人民代表大会 · 索引公布日 2024-06-11，施行日 2024-06-11
+https://flk.npc.gov.cn/detail?id=ff808181907350630190a667d4dd58a3
+-/
+
+namespace LocalLaw.«山西省».«阳泉市».«阳泉市地方立法条例».Extra61
+
+/- 原文
+第六十一条　法规解释的生效时间由法规解释规定。
+法规解释因相关法规的修改、废止而自动失效。
+-/
+
+/- 法规解释的自行失效条件。生效时间依解释规定，相关法规修改或废止后解释自动失效 -/
+def legislativeInterpretationExpiry (legislativeInterpretation relatedRuleAmended relatedRuleRepealed : Bool) : Bool :=
+  legislativeInterpretation && (relatedRuleAmended || relatedRuleRepealed)
+
+theorem legislativeInterpretationExpiryBoundary :
+    legislativeInterpretationExpiry true true true = true ∧ legislativeInterpretationExpiry false true true = false := by decide
+
+example : legislativeInterpretationExpiry true true true = true := by decide
+example : legislativeInterpretationExpiry false true true = false := by decide
+
+end LocalLaw.«山西省».«阳泉市».«阳泉市地方立法条例».Extra61

@@ -42,3 +42,27 @@ example : followsDischargePermit true true true true true true true = true := by
 example : followsDischargePermit true true true true false true true = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市城市排水管理条例»
+
+
+/- 《石家庄市城市排水管理条例》
+石家庄市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161281b1d425c32
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b1d425c32
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市城市排水管理条例».Extra37
+
+/- 原文
+第三十七条　在防护范围内，有关单位从事爆破、钻探、打桩、顶进、挖掘、取土、运输等可能影响城市公共排水设施安全活动的，应当与养护维修责任单位共同制定设施保护方案，并采取相应的安全防护措施。
+-/
+
+/- 防护范围内作业的保护方案义务。单位在防护范围内从事可能影响设施安全的活动，应同养护维修责任单位制定保护方案 -/
+def drainageProtectionPlanCoordination (withinStatutoryProtectionArea activityMayAffectDrainageSafety protectionPlanAgreedWithMaintenanceParty : Bool) : Bool :=
+  withinStatutoryProtectionArea && activityMayAffectDrainageSafety && protectionPlanAgreedWithMaintenanceParty
+
+theorem drainageProtectionPlanCoordinationBoundary :
+    drainageProtectionPlanCoordination true true true = true ∧ drainageProtectionPlanCoordination true true false = false := by decide
+
+example : drainageProtectionPlanCoordination true true true = true := by decide
+example : drainageProtectionPlanCoordination true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市城市排水管理条例».Extra37

@@ -101,3 +101,27 @@ example : assemblyMotionPasses 100 51 := by simp [assemblyMotionPasses]
 example : ¬ assemblyMotionPasses 100 50 := by simp [assemblyMotionPasses]
 
 end LocalLaw.«北京市».«人大议事»
+
+
+/- 《北京市人民代表大会议事规则》
+北京市人民代表大会 · 索引公布日 2022-01-10，施行日 2022-01-10
+https://flk.npc.gov.cn/detail?id=ff8081817e768578017e7687758400de
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市人民代表大会议事规则».Extra12
+
+/- 原文
+第十二条　市人民代表大会临时会议不适用第八、九、十、十一条的规定。
+-/
+
+/- 临时会议的法定程序例外。市人大临时会议不适用第八至十一条 -/
+def beijingTemporarySessionException (municipalPeopleCongress temporarySession rule8 rule9 rule10 rule11 : Bool) : Bool :=
+  municipalPeopleCongress && temporarySession && (rule8 || rule9 || rule10 || rule11)
+
+theorem beijingTemporarySessionExceptionBoundary :
+    beijingTemporarySessionException true true true true true true = true ∧ beijingTemporarySessionException true false true true true true = false := by decide
+
+example : beijingTemporarySessionException true true true true true true = true := by decide
+example : beijingTemporarySessionException true false true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市人民代表大会议事规则».Extra12

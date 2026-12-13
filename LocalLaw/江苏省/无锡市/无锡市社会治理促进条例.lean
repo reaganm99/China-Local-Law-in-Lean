@@ -57,3 +57,54 @@ example : ¬ suggestionFeedbackComplies true true false := by
   decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市社会治理促进条例»
+
+
+/- 《无锡市社会治理促进条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2022-12-01，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181857bca5e018584e6d2ec132b
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市社会治理促进条例».Extra24
+
+/- 原文
+第二十四条　社会治安防控工作应当坚持预防为主、打防并举、专群结合、群防群治的原则，形成城乡统筹、线上线下融合、人防物防技防结合、打防管控一体的防控格局。
+-/
+
+/- 社会治安防控原则。坚持预防为主、打防并举、专群结合与群防群治，统筹城乡和线上线下，形成多方式一体化防控。 -/
+def publicSafetyGovernance (preventionFirst preventionAndEnforcement professionalPublicPartnership communityParticipation urbanRuralCoordination onlineOfflineIntegration coordinatesPreventionMethods integratesEnforcementPreventionManagementAndControl : Bool) : Bool :=
+  preventionFirst && preventionAndEnforcement && professionalPublicPartnership && communityParticipation && urbanRuralCoordination && onlineOfflineIntegration && coordinatesPreventionMethods && integratesEnforcementPreventionManagementAndControl
+
+theorem publicSafetyGovernanceIff (preventionFirst preventionAndEnforcement professionalPublicPartnership communityParticipation urbanRuralCoordination onlineOfflineIntegration coordinatesPreventionMethods integratesEnforcementPreventionManagementAndControl : Bool) :
+    publicSafetyGovernance preventionFirst preventionAndEnforcement professionalPublicPartnership communityParticipation urbanRuralCoordination onlineOfflineIntegration coordinatesPreventionMethods integratesEnforcementPreventionManagementAndControl = true ↔ preventionFirst = true ∧ preventionAndEnforcement = true ∧ professionalPublicPartnership = true ∧ communityParticipation = true ∧ urbanRuralCoordination = true ∧ onlineOfflineIntegration = true ∧ coordinatesPreventionMethods = true ∧ integratesEnforcementPreventionManagementAndControl = true := by
+  simp [publicSafetyGovernance, Bool.and_eq_true, and_assoc]
+
+example : publicSafetyGovernance true true true true true true true true = true := by decide
+example : publicSafetyGovernance false true true true true true true true = false := by decide
+example : publicSafetyGovernance true false true true true true true true = false := by decide
+example : publicSafetyGovernance true true false true true true true true = false := by decide
+example : publicSafetyGovernance true true true false true true true true = false := by decide
+example : publicSafetyGovernance true true true true false true true true = false := by decide
+example : publicSafetyGovernance true true true true true false true true = false := by decide
+example : publicSafetyGovernance true true true true true true false true = false := by decide
+example : publicSafetyGovernance true true true true true true true false = false := by decide
+
+/- 原文
+第二十六条　教育、公安、住房城乡建设、城市管理、交通运输、文广旅游、卫生健康等部门应当按照公共安全视频监控建设联网应用规范，运用物联网、大数据、人工智能等新技术，推进共享交换平台和联网共享体系建设，加强人员密集场所、重点单位、重要部位、住宅小区技防设施建设。
+-/
+
+/- 部门协同与标准合规节选。相关部门依公共安全视频监控应用规范推进建设和联网共享，对所列场所履行安全建设行政职责。 -/
+def publicVideoOversightGovernance (responsibleDepartmentsParticipate conformsToPublicSafetyStandards promotesSharingPlatform promotesJointSharingGovernance coversListedSiteCategories : Bool) : Bool :=
+  responsibleDepartmentsParticipate && conformsToPublicSafetyStandards && promotesSharingPlatform && promotesJointSharingGovernance && coversListedSiteCategories
+
+theorem publicVideoOversightGovernanceIff (responsibleDepartmentsParticipate conformsToPublicSafetyStandards promotesSharingPlatform promotesJointSharingGovernance coversListedSiteCategories : Bool) :
+    publicVideoOversightGovernance responsibleDepartmentsParticipate conformsToPublicSafetyStandards promotesSharingPlatform promotesJointSharingGovernance coversListedSiteCategories = true ↔ responsibleDepartmentsParticipate = true ∧ conformsToPublicSafetyStandards = true ∧ promotesSharingPlatform = true ∧ promotesJointSharingGovernance = true ∧ coversListedSiteCategories = true := by
+  simp [publicVideoOversightGovernance, Bool.and_eq_true, and_assoc]
+
+example : publicVideoOversightGovernance true true true true true = true := by decide
+example : publicVideoOversightGovernance false true true true true = false := by decide
+example : publicVideoOversightGovernance true false true true true = false := by decide
+example : publicVideoOversightGovernance true true false true true = false := by decide
+example : publicVideoOversightGovernance true true true false true = false := by decide
+example : publicVideoOversightGovernance true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市社会治理促进条例».Extra24

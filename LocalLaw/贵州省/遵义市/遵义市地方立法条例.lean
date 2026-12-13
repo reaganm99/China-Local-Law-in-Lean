@@ -30,3 +30,23 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«贵州省».«遵义市».«草案征求意见»
+
+
+/- 《遵义市地方立法条例》
+遵义市人民代表大会 · 索引公布日 2025-03-31，施行日 2025-04-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967a85d8623d04
+-/
+
+namespace LocalLaw.«贵州省».«遵义市».«遵义市地方立法条例».Extra50
+
+/- 原文
+第五十条　地方性法规的修改与废止程序，适用本条例立法程序有关规定。
+-/
+
+/- 全文。地方性法规修改与废止适用本条例立法程序。 -/
+def legislativeProcedureApplies50 (localRegulation amendment repeal : Bool) : Bool := localRegulation && (amendment || repeal)
+theorem legislativeProcedureApplies50Positive : legislativeProcedureApplies50 true false true = true := rfl
+example : legislativeProcedureApplies50 true false true = true := rfl
+example : legislativeProcedureApplies50 false true true = false := rfl
+
+end LocalLaw.«贵州省».«遵义市».«遵义市地方立法条例».Extra50

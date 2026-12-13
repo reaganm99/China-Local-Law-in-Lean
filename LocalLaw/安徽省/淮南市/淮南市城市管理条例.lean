@@ -59,3 +59,55 @@ example : minorViolationNoPenalty true true true false = true := by decide
 example : minorViolationNoPenalty true true true true = false := by decide
 
 end LocalLaw.«安徽省».«淮南市».«淮南市城市管理条例»
+
+
+/- 《淮南市城市管理条例》
+淮南市人民代表大会常务委员会 · 索引公布日 2026-08-10，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0855bc80c2ed0
+-/
+
+namespace LocalLaw.«安徽省».«淮南市».«淮南市城市管理条例».Extra5
+
+/- 原文
+第五条　城市管理实行市人民政府统一领导，市、区人民政府分级负责，以区人民政府为主，部门联动的管理体制。
+-/
+
+/- 城市管理的市区职责体制。市政府统一领导、市区分级负责、区为主并部门联动 -/
+def urbanManagementResponsibilityFramework (municipalUnifiedLeadership tieredResponsibility districtPrimary agencyCoordination : Bool) : Bool :=
+  municipalUnifiedLeadership && tieredResponsibility && districtPrimary && agencyCoordination
+
+theorem urbanManagementResponsibilityFrameworkBoundary :
+    urbanManagementResponsibilityFramework true true true true = true ∧ urbanManagementResponsibilityFramework true true true false = false := by decide
+
+example : urbanManagementResponsibilityFramework true true true true = true := by decide
+example : urbanManagementResponsibilityFramework true true true false = false := by decide
+
+/- 原文
+第五十四条　乡镇人民政府（街道办事处）协助城市管理行政执法部门和城市管理相关部门做好城市管理宣传教育、社区服务、调查取证、文书送达、强制执行等工作。
+-/
+
+/- 乡镇街道的城市管理协助责任。乡镇政府街道办协助主管部门开展列明工作 -/
+def townshipUrbanManagementAssistance (townshipOrStreetOffice assistsResponsibleAgency publicEducation communityServices proceduralWork : Bool) : Bool :=
+  townshipOrStreetOffice && assistsResponsibleAgency && (publicEducation || communityServices || proceduralWork)
+
+theorem townshipUrbanManagementAssistanceBoundary :
+    townshipUrbanManagementAssistance true true true true true = true ∧ townshipUrbanManagementAssistance true false true true true = false := by decide
+
+example : townshipUrbanManagementAssistance true true true true true = true := by decide
+example : townshipUrbanManagementAssistance true false true true true = false := by decide
+
+/- 原文
+第六十一条　参与城市管理的企业、其他组织，不履行或者不正确履行城市管理合同约定的义务，应当承担相应的法律责任。
+-/
+
+/- 参与企业组织的违约责任。参与城市管理的企业和其他组织未履行或不正确履行合同约定义务承担相应法律责任 -/
+def urbanManagementContractLiability (enterpriseOrOrganization participatesInUrbanManagement nonperformance improperPerformance : Bool) : Bool :=
+  enterpriseOrOrganization && participatesInUrbanManagement && (nonperformance || improperPerformance)
+
+theorem urbanManagementContractLiabilityBoundary :
+    urbanManagementContractLiability true true true true = true ∧ urbanManagementContractLiability true false true true = false := by decide
+
+example : urbanManagementContractLiability true true true true = true := by decide
+example : urbanManagementContractLiability true false true true = false := by decide
+
+end LocalLaw.«安徽省».«淮南市».«淮南市城市管理条例».Extra5

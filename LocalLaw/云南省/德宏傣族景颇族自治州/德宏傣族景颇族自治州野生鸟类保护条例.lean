@@ -56,3 +56,42 @@ example : compliantAdministrativeResponse true true (some 2001) = false := by de
 example : compliantAdministrativeResponse true false (some 500) = false := by decide
 
 end LocalLaw.«云南省».«德宏傣族景颇族自治州».«德宏傣族景颇族自治州野生鸟类保护条例»
+
+
+/- 《德宏傣族景颇族自治州野生鸟类保护条例》
+德宏傣族景颇族自治州人民代表大会常务委员会 · 索引公布日 2024-04-02，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ec5b24a530a54
+-/
+
+namespace LocalLaw.«云南省».«德宏傣族景颇族自治州».«德宏傣族景颇族自治州野生鸟类保护条例».Extra3
+
+/- 原文
+第三条　本条例所称野生鸟类，是指在自治州行政区域内野外环境中自然生存繁殖的犀鸟、河燕鸥、灰孔雀雉、绿孔雀、红腿小隼等鸟类个体或者群体，包括野生鸟类的蛋、幼体和成体。
+野生鸟类资源是指自然界中的鸟类物种，包括各种鸟类的个体、种群及其生态系统，以及与之相关的各种生物多样性。
+-/
+
+/- 野生鸟类的术语范围。辖区野外自然生存繁殖的鸟类个体或者群体，包括蛋、幼体和成体 -/
+def dehongWildBirdScope (withinPrefecture naturallyLivingAndBreedingInWild egg juvenile adult : Bool) : Bool :=
+  withinPrefecture && naturallyLivingAndBreedingInWild && (egg || juvenile || adult)
+
+theorem dehongWildBirdScopeBoundary :
+    dehongWildBirdScope true true true true true = true ∧ dehongWildBirdScope true false true true true = false := by decide
+
+example : dehongWildBirdScope true true true true true = true := by decide
+example : dehongWildBirdScope true false true true true = false := by decide
+
+/- 原文
+第四条　野生鸟类按照国家、省级重点保护和国家制定的有重要生态、科学、社会价值保护名录实行分类分级保护。
+-/
+
+/- 野生鸟类分级保护依据。按国家省级重点保护和国家有重要生态科学社会价值名录实行分类分级保护 -/
+def wildBirdListedProtection (wildBird nationalKeyList provincialKeyList otherNationalValueList : Bool) : Bool :=
+  wildBird && (nationalKeyList || provincialKeyList || otherNationalValueList)
+
+theorem wildBirdListedProtectionBoundary :
+    wildBirdListedProtection true true true true = true ∧ wildBirdListedProtection false true true true = false := by decide
+
+example : wildBirdListedProtection true true true true = true := by decide
+example : wildBirdListedProtection false true true true = false := by decide
+
+end LocalLaw.«云南省».«德宏傣族景颇族自治州».«德宏傣族景颇族自治州野生鸟类保护条例».Extra3

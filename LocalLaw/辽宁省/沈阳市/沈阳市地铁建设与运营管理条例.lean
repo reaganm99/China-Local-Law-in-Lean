@@ -42,3 +42,27 @@ example : Article20 True True True True := by unfold Article20; decide
 example : ¬ Article20 True True True False := by unfold Article20; decide
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市地铁建设与运营管理条例»
+
+
+/- 《沈阳市地铁建设与运营管理条例》
+沈阳市人民代表大会常务委员会 · 索引公布日 2017-11-02，施行日 2018-01-01
+https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b41dc007b
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市地铁建设与运营管理条例».Extra13
+
+/- 原文
+第十三条　与地铁配套的警务、消防、安防等设施项目应当与地铁工程同步规划建设、同步投入使用。
+-/
+
+/- 地铁配套项目同步建设投用。条列配套项目须与地铁工程同步规划建设及同步投用 -/
+def metroAncillaryProjectCoordination (listedMetroAncillaryProject coordinatedPlanningAndConstruction coordinatedUse : Bool) : Bool :=
+  listedMetroAncillaryProject && coordinatedPlanningAndConstruction && coordinatedUse
+
+theorem metroAncillaryProjectCoordinationBoundary :
+    metroAncillaryProjectCoordination true true true = true ∧ metroAncillaryProjectCoordination true true false = false := by decide
+
+example : metroAncillaryProjectCoordination true true true = true := by decide
+example : metroAncillaryProjectCoordination true true false = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市地铁建设与运营管理条例».Extra13

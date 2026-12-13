@@ -41,3 +41,28 @@ example : handledByOtherDepartment true true = true := by decide
 example : handledByOtherDepartment true false = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市风景名胜区条例»
+
+
+/- 《大连市风景名胜区条例》
+大连市人民代表大会常务委员会 · 索引公布日 2011-08-11，施行日 2011-09-01
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612860dc5c1ffd
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市风景名胜区条例».Extra14
+
+/- 原文
+第十四条　风景名胜区内军事设施的保护和管理，按《中华人民共和国军事设施保护法》和国家有关规定执行。
+风景名胜区内部队的非军事设施的新建、改建和扩建，按本条例执行。
+-/
+
+/- 军队非军事设施的条例适用。风景名胜区内军队非军事设施的新改扩建按本条例 -/
+def scenicAreaNonMilitaryProjects (insideScenicArea militaryUnitProject nonMilitaryFacility newConstruction alteration expansion : Bool) : Bool :=
+  insideScenicArea && militaryUnitProject && nonMilitaryFacility && (newConstruction || alteration || expansion)
+
+theorem scenicAreaNonMilitaryProjectsBoundary :
+    scenicAreaNonMilitaryProjects true true true true true true = true ∧ scenicAreaNonMilitaryProjects true true false true true true = false := by decide
+
+example : scenicAreaNonMilitaryProjects true true true true true true = true := by decide
+example : scenicAreaNonMilitaryProjects true true false true true true = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市风景名胜区条例».Extra14

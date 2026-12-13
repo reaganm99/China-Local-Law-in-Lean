@@ -52,3 +52,27 @@ example : authorityMustRemove true false false = false := by decide
 example : ownerMustPayRemoval true true true = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市西湖水域保护管理条例»
+
+
+/- 《杭州市西湖水域保护管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2004-06-16
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161285a625a19c1
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市西湖水域保护管理条例».Extra21
+
+/- 原文
+第二十一条　西湖内的各种船舶必须接受西湖水域管理机构的日常管理和安全检查。
+-/
+
+/- 西湖船舶接受检查义务。西湖内各类船舶接受水域管理机构日常管理和安全检查 -/
+def westLakeVesselManagementDuty (vessel insideWestLake subjectToWestLakeWaterAuthority : Bool) : Bool :=
+  vessel && insideWestLake && subjectToWestLakeWaterAuthority
+
+theorem westLakeVesselManagementDutyBoundary :
+    westLakeVesselManagementDuty true true true = true ∧ westLakeVesselManagementDuty true true false = false := by decide
+
+example : westLakeVesselManagementDuty true true true = true := by decide
+example : westLakeVesselManagementDuty true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市西湖水域保护管理条例».Extra21

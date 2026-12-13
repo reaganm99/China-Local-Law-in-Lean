@@ -58,3 +58,43 @@ example : overdueRegistrationFine true true = some 500 := by decide
 example : overdueRegistrationFine false false = none := by decide
 
 end LocalLaw.«广东省».«深圳市».«深圳市养犬管理条例»
+
+
+/- 《深圳市养犬管理条例》
+深圳市人民代表大会常务委员会 · 索引公布日 2018-10-29，施行日 2018-10-29
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167bb056d642661
+-/
+
+namespace LocalLaw.«广东省».«深圳市».«深圳市养犬管理条例».Extra2
+
+/- 原文
+第二条　本市行政区域内养犬登记、免疫检疫、户外活动及其他管理，适用本条例。
+军用、警用犬只以及动物园、专业表演团体、科研机构等单位因工作需要饲养犬只的管理不适用本条例。
+-/
+
+/- 管理的地域范围及犬只例外。本市行政区域内养犬管理适用条例，军警用犬及列明单位因工作需要饲养的犬只除外 -/
+def shenzhenDogRegulatoryScope (withinShenzhen dogManagement militaryOrPoliceDog listedInstitution workRelatedKeeping : Bool) : Bool :=
+  withinShenzhen && dogManagement && !militaryOrPoliceDog && !(listedInstitution && workRelatedKeeping)
+
+theorem shenzhenDogRegulatoryScopeBoundary :
+    shenzhenDogRegulatoryScope true true false true false = true ∧ shenzhenDogRegulatoryScope true true true true false = false := by decide
+
+example : shenzhenDogRegulatoryScope true true false true false = true := by decide
+example : shenzhenDogRegulatoryScope true true true true false = false := by decide
+
+/- 原文
+第二十二条　发生狂犬病疫情的，市、区人民政府应当根据疫情划定疫点、疫区，并依法采取紧急灭犬等防治措施，养犬人应当予以配合。
+4.  户外活动及其他管理
+-/
+
+/- 疫情发生时的属地政府责任与配合。疫情发生时市区政府依法作出疫点疫区划定，养犬人须配合依法采取的措施 -/
+def rabiesOutbreakGovernmentDuty (rabiesOutbreak municipalOrDistrictGovernment keeperSubjectToLawfulMeasure : Bool) : Bool :=
+  rabiesOutbreak && (municipalOrDistrictGovernment || keeperSubjectToLawfulMeasure)
+
+theorem rabiesOutbreakGovernmentDutyBoundary :
+    rabiesOutbreakGovernmentDuty true true true = true ∧ rabiesOutbreakGovernmentDuty false true true = false := by decide
+
+example : rabiesOutbreakGovernmentDuty true true true = true := by decide
+example : rabiesOutbreakGovernmentDuty false true true = false := by decide
+
+end LocalLaw.«广东省».«深圳市».«深圳市养犬管理条例».Extra2

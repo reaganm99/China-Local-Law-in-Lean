@@ -102,3 +102,27 @@ example : mustAnnounceSuspensionInAdvance true false = true := by decide
 example : mustAnnounceSuspensionInAdvance true true = false := by decide
 
 end LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市道路机动车停车泊位管理规定»
+
+
+/- 《哈尔滨市城市道路机动车停车泊位管理规定》
+哈尔滨市人民代表大会常务委员会 · 索引公布日 2022-12-27，施行日 2023-03-01
+https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858515202d123b
+-/
+
+namespace LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市道路机动车停车泊位管理规定».Extra16
+
+/- 原文
+第十六条　道路停车泊位禁止停放装载易燃、易爆、有毒、有害等危险物品的机动车。
+-/
+
+/- 路内机动车泊位禁停范围。道路停车泊位禁止停放装载所列危险物品的机动车 -/
+def hazardousCargoRoadParkingBan (roadParkingSpace motorVehicle loadedWithListedDangerousGoods : Bool) : Bool :=
+  roadParkingSpace && motorVehicle && loadedWithListedDangerousGoods
+
+theorem hazardousCargoRoadParkingBanBoundary :
+    hazardousCargoRoadParkingBan true true true = true ∧ hazardousCargoRoadParkingBan true true false = false := by decide
+
+example : hazardousCargoRoadParkingBan true true true = true := by decide
+example : hazardousCargoRoadParkingBan true true false = false := by decide
+
+end LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市道路机动车停车泊位管理规定».Extra16

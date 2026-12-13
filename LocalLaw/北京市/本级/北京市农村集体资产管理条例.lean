@@ -102,3 +102,42 @@ example : auditRequired false false true false = true := by decide
 example : auditRequired false false false false = false := by decide
 
 end LocalLaw.«北京市».«农村集体资产管理»
+
+
+/- 《北京市农村集体资产管理条例》
+北京市人民代表大会常务委员会 · 索引公布日 2010-12-23，施行日 2010-12-23
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128747d013265
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市农村集体资产管理条例».Extra6
+
+/- 原文
+第六条　农村集体资产可以按照所有权和经营权分离的原则，采取多种经营方式，实行有偿使用。
+-/
+
+/- 集体资产所有与经营分离。农村集体资产可所有权经营权分离并实行有偿使用 -/
+def collectiveAssetManagementArrangement (ruralCollectiveAsset ownershipSeparatedFromOperation compensatedUse : Bool) : Bool :=
+  ruralCollectiveAsset && ownershipSeparatedFromOperation && compensatedUse
+
+theorem collectiveAssetManagementArrangementBoundary :
+    collectiveAssetManagementArrangement true true true = true ∧ collectiveAssetManagementArrangement true true false = false := by decide
+
+example : collectiveAssetManagementArrangement true true true = true := by decide
+example : collectiveAssetManagementArrangement true true false = false := by decide
+
+/- 原文
+第八条　乡联社、村合作社的集体资产属于该合作社劳动群众集体所有。
+社员大会或者社员代表大会选举产生的乡联社、村合作社管理委员会依法行使集体资产所有权。
+-/
+
+/- 合作社资产集体所有及行权程序。乡联社或村合作社资产归该劳动群众集体所有，由依法选举产生的管理委员会行使所有权 -/
+def cooperativeAssetOwnershipExercise (townshipAssociation villageCooperative collectiveOwnership managementCommitteeElectedByMembersOrDelegates : Bool) : Bool :=
+  (townshipAssociation || villageCooperative) && collectiveOwnership && managementCommitteeElectedByMembersOrDelegates
+
+theorem cooperativeAssetOwnershipExerciseBoundary :
+    cooperativeAssetOwnershipExercise true true true true = true ∧ cooperativeAssetOwnershipExercise true true true false = false := by decide
+
+example : cooperativeAssetOwnershipExercise true true true true = true := by decide
+example : cooperativeAssetOwnershipExercise true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市农村集体资产管理条例».Extra6

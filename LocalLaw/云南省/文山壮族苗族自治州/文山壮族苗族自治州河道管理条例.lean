@@ -42,3 +42,27 @@ example : boundaryRiverProcedureSatisfied true true = true := by decide
 example : boundaryRiverProcedureSatisfied true false = false := by decide
 
 end LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州河道管理条例»
+
+
+/- 《文山壮族苗族自治州河道管理条例》
+文山壮族苗族自治州人民代表大会常务委员会 · 索引公布日 2022-12-01，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181844232f701857ad126be671c
+-/
+
+namespace LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州河道管理条例».Extra7
+
+/- 原文
+第七条　自治州、县（市）人民政府依据流域或者区域设置的河道管理执法机构，负责流域或者区域的河道日常管理工作，构建流域跨地区和跨部门多样性的联合执法协作机制。
+-/
+
+/- 流域区域机构的职责分工。州县市政府按流域区域设立机构负责辖区河道日常管理并建立跨地区跨部门联合执法机制 -/
+def basinRiverEnforcementMandate (createdByPrefectureCountyGovernment riverWithinAssignedArea routineManagement crossRegionalAgencyCooperation : Bool) : Bool :=
+  createdByPrefectureCountyGovernment && riverWithinAssignedArea && routineManagement && crossRegionalAgencyCooperation
+
+theorem basinRiverEnforcementMandateBoundary :
+    basinRiverEnforcementMandate true true true true = true ∧ basinRiverEnforcementMandate true true true false = false := by decide
+
+example : basinRiverEnforcementMandate true true true true = true := by decide
+example : basinRiverEnforcementMandate true true true false = false := by decide
+
+end LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州河道管理条例».Extra7

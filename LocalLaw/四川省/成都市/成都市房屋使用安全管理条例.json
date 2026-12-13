@@ -1,0 +1,25 @@
+{
+  "title": "成都市房屋使用安全管理条例",
+  "authority": "成都市人民代表大会常务委员会",
+  "version": "索引公布日 2021-07-30，施行日 2021-07-30",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081817bdd7e17017be8d8a9f745ee",
+  "total": 60,
+  "articles": [
+    {
+      "number": 11,
+      "part": "所有权义务与使用人约定",
+      "rule": "业主和国有集体房屋所有权行使人可与实际使用人约定，但不得据此拒绝自身义务",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市房屋使用安全管理条例».housingSafetyResponsibilityPersistsBoundary",
+      "text": "第十一条　业主和国有、集体所有房屋的所有权行使人，可以与房屋实际使用人约定房屋使用安全责任，但不得以此为由拒不承担房屋使用安全责任。"
+    },
+    {
+      "number": 17,
+      "part": "自建房安全监管排除本章",
+      "rule": "自建房使用安全监督管理不适用本章",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市房屋使用安全管理条例».selfBuiltHousingChapterExclusionBoundary",
+      "text": "第十七条　自建房屋的使用安全监督管理，不适用本章规定。"
+    }
+  ]
+}

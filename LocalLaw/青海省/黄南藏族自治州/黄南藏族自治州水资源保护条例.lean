@@ -48,3 +48,27 @@ example : groundwaterWorksProhibited false false false 100 100 20 20 = true := b
 example : groundwaterWorksProhibited false false false 99 100 20 20 = false := by decide
 
 end LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州水资源保护条例»
+
+
+/- 《黄南藏族自治州水资源保护条例》
+黄南藏族自治州人民代表大会常务委员会 · 索引公布日 2022-09-06，施行日 2022-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818345d258018358ef4995303e
+-/
+
+namespace LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州水资源保护条例».Extra6
+
+/- 原文
+第六条　州、县（市）、乡（镇）设立总河长湖长，各河湖分级分段分片设立责任河长湖长，负责组织领导和统筹协调水资源保护、水域岸线管理保护、水污染防治、水环境治理、水生态修复和执法监管等工作。
+-/
+
+/- 河长湖长的设置及统筹职责。州县市乡镇设总河长湖长，分级分段分片设责任河长湖长协调涉水事务 -/
+def riverLakeChiefAssignment (prefectureCountyCityOrTownship totalChiefAppointed segmentChiefsAppointed coordinatesWaterProtection : Bool) : Bool :=
+  prefectureCountyCityOrTownship && totalChiefAppointed && segmentChiefsAppointed && coordinatesWaterProtection
+
+theorem riverLakeChiefAssignmentBoundary :
+    riverLakeChiefAssignment true true true true = true ∧ riverLakeChiefAssignment true true true false = false := by decide
+
+example : riverLakeChiefAssignment true true true true = true := by decide
+example : riverLakeChiefAssignment true true true false = false := by decide
+
+end LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州水资源保护条例».Extra6

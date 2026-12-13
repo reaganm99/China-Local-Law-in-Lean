@@ -47,3 +47,33 @@ example : squareCountsAsPark 13 20 := by unfold squareCountsAsPark; decide
 example : ¬ squareCountsAsPark 12 20 := by unfold squareCountsAsPark; decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市城市绿化条例»
+
+
+/- 《呼和浩特市城市绿化条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2024-04-12，施行日 2024-04-12
+https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f74b350407ec4
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市城市绿化条例».Extra10
+
+/- 原文
+第十条　编制城市绿地系统规划，按照均衡发展的原则确定绿化目标和布局，规定各类绿地的保护原则，按照规定的标准确定绿化用地面积，分层次合理布局，按照普遍绿化与重点绿化相结合的要求，形成完整的城市绿化体系。
+-/
+
+/- 绿地规划原则。绿地规划须均衡设目标布局，确立各类绿地保护原则，依标准定面积并分层布局，衔接普遍和重点绿化。 -/
+def urbanGreenSpacePlanningPrinciples (balancedGoalsAndLayout protectionByGreenSpaceType areaMeetsPrescribedStandard layeredLayout combinesGeneralAndPriorityGreening completeUrbanSystem : Bool) : Bool :=
+  balancedGoalsAndLayout && protectionByGreenSpaceType && areaMeetsPrescribedStandard && layeredLayout && combinesGeneralAndPriorityGreening && completeUrbanSystem
+
+theorem urbanGreenSpacePlanningPrinciplesIff (balancedGoalsAndLayout protectionByGreenSpaceType areaMeetsPrescribedStandard layeredLayout combinesGeneralAndPriorityGreening completeUrbanSystem : Bool) :
+    urbanGreenSpacePlanningPrinciples balancedGoalsAndLayout protectionByGreenSpaceType areaMeetsPrescribedStandard layeredLayout combinesGeneralAndPriorityGreening completeUrbanSystem = true ↔ balancedGoalsAndLayout = true ∧ protectionByGreenSpaceType = true ∧ areaMeetsPrescribedStandard = true ∧ layeredLayout = true ∧ combinesGeneralAndPriorityGreening = true ∧ completeUrbanSystem = true := by
+  simp [urbanGreenSpacePlanningPrinciples, Bool.and_eq_true, and_assoc]
+
+example : urbanGreenSpacePlanningPrinciples true true true true true true = true := by decide
+example : urbanGreenSpacePlanningPrinciples false true true true true true = false := by decide
+example : urbanGreenSpacePlanningPrinciples true false true true true true = false := by decide
+example : urbanGreenSpacePlanningPrinciples true true false true true true = false := by decide
+example : urbanGreenSpacePlanningPrinciples true true true false true true = false := by decide
+example : urbanGreenSpacePlanningPrinciples true true true true false true = false := by decide
+example : urbanGreenSpacePlanningPrinciples true true true true true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市城市绿化条例».Extra10

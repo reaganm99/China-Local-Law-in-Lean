@@ -148,3 +148,29 @@ example : donationDiscipline true false true = true := by decide
 example : donationDiscipline true true true = false := by decide
 
 end LocalLaw.«贵州省».«毕节市».«毕节市献血条例»
+
+
+/- 《毕节市献血条例》
+毕节市人民代表大会常务委员会 · 索引公布日 2021-12-09，施行日 2022-01-10
+https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c0f0de3858d8
+-/
+
+namespace LocalLaw.«贵州省».«毕节市».«毕节市献血条例».Extra13
+
+/- 原文
+第十三条　献血者献全血每次采集血液量一般为200毫升、300毫升，最多不得超过400毫升，两次采集间隔期不少于6个月。
+捐献造血干细胞者，一次按捐献全血400毫升计算。
+成分血的献血量、献血间隔时间按照国家有关规定执行。
+-/
+
+/- 行政折算规则。捐献造血干细胞的一次按捐献全血四百毫升计算 -/
+def equivalentWholeBloodCredit (stemCellDonationCount : Nat) : Nat :=
+  400 * stemCellDonationCount
+
+theorem stemCellDonationAccountingBoundary :
+    equivalentWholeBloodCredit 1 = 400 ∧ equivalentWholeBloodCredit 0 = 0 := by decide
+
+example : equivalentWholeBloodCredit 2 = 800 := by decide
+example : equivalentWholeBloodCredit 1 ≠ 399 := by decide
+
+end LocalLaw.«贵州省».«毕节市».«毕节市献血条例».Extra13

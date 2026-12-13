@@ -54,3 +54,27 @@ example : dogEntryProhibited true false false true true = false := by decide
 example : dogEntryProhibited true false true false false = true := by decide
 
 end LocalLaw.«青海省».«海西蒙古族藏族自治州».«海西蒙古族藏族自治州城镇管理条例»
+
+
+/- 《海西蒙古族藏族自治州城镇管理条例》
+海西蒙古族藏族自治州人民代表大会常务委员会 · 索引公布日 2017-10-11，施行日 2017-12-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282936256c08
+-/
+
+namespace LocalLaw.«青海省».«海西蒙古族藏族自治州».«海西蒙古族藏族自治州城镇管理条例».Extra30
+
+/- 原文
+第三十条　危险化学品的运输，应当按照规定的时间和路线运行，运输途中不得随意停车。装载剧毒、易燃易爆物品的车辆，禁止在居民区、集市等人口稠密处以及学校、机关、水源保护地、风景名胜区等地停放。
+-/
+
+/- 行政通行及停放条件。危险化学品运输遵守规定时间路线，不得随意停车；法定危险货物车辆不得在列举地点停放。 -/
+def hazardTransportCompliance30 (hazardousChemicalTransport requiredTime requiredRoute arbitraryStop : Bool) : Bool := hazardousChemicalTransport && requiredTime && requiredRoute && !arbitraryStop
+theorem hazardTransportCompliance30Positive : hazardTransportCompliance30 true true true false = true := rfl
+example : hazardTransportCompliance30 true true true false = true := rfl
+example : hazardTransportCompliance30 true true true true = false := rfl
+def parkingProhibited30 (loadsHighlyToxicOrCombustible denselyPopulatedOrListedPlace : Bool) : Bool :=
+  loadsHighlyToxicOrCombustible && denselyPopulatedOrListedPlace
+example : parkingProhibited30 true true = true := rfl
+example : parkingProhibited30 false true = false := rfl
+
+end LocalLaw.«青海省».«海西蒙古族藏族自治州».«海西蒙古族藏族自治州城镇管理条例».Extra30

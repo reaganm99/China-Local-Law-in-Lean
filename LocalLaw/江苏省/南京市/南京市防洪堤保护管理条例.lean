@@ -68,3 +68,23 @@ example : existingStateLandUseMayContinueWithinEmbankmentArea false true = true 
 example : existingStateLandUseMayContinueWithinEmbankmentArea false false = false := rfl
 
 end LocalLaw.«江苏省».«南京市».«南京市防洪堤保护管理条例»
+
+
+/- 《南京市防洪堤保护管理条例》
+南京市人民代表大会常务委员会 · 索引公布日 2018-08-13，施行日 2018-09-01
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff294906465
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市防洪堤保护管理条例».Extra15
+
+/- 原文
+第十五条　在防洪堤保护范围内，不得从事爆破、打井、钻探、开采、取土、挖筑鱼塘等危及防洪堤安全的活动。
+-/
+
+/- 区域和行政禁令。防洪堤保护范围内禁止法定危及堤坝安全活动。 -/
+def leveeProtectionBan15 (inLeveeProtectionArea hazardousToLevee listedActivity : Bool) : Bool := inLeveeProtectionArea && hazardousToLevee && listedActivity
+theorem leveeProtectionBan15Positive : leveeProtectionBan15 true true true = true := rfl
+example : leveeProtectionBan15 true true true = true := rfl
+example : leveeProtectionBan15 false true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市防洪堤保护管理条例».Extra15

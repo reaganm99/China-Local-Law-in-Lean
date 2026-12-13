@@ -20,6 +20,14 @@
       "claim": "施行日和废止日均包含9月1日，不包含其前一日8月31日。",
       "theorem": "LocalLaw.«广西壮族自治区».«南宁市».«南宁市殡葬管理条例».funeralRegulationAndRepealShareBoundary",
       "text": "第二十九条　本条例自2000年9月1日施行。1985年3月14日发布的《南宁市殡葬管理暂行规定》同时废止。"
+    },
+    {
+      "number": 10,
+      "part": "法定程序转引",
+      "rule": "传染病致死事项依法适用传染病防治法。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«广西壮族自治区».«南宁市».«南宁市殡葬管理条例».Extra10.communicableDiseaseDeathReferral10Positive",
+      "text": "第十条　因患传染病死亡的，依照《中华人民共和国传染病防治法》的有关规定处理。"
     }
   ]
 }

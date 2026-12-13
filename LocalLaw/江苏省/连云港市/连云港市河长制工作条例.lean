@@ -76,3 +76,27 @@ example : triggersChiefOversight ⟨false, false, true, false, false, false, fal
 example : triggersChiefOversight ⟨false, false, false, false, false, false, false⟩ = false := by decide
 
 end LocalLaw.«江苏省».«连云港市».«连云港市河长制工作条例»
+
+
+/- 《连云港市河长制工作条例》
+连云港市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08511e8823851
+-/
+
+namespace LocalLaw.«江苏省».«连云港市».«连云港市河长制工作条例».Extra29
+
+/- 原文
+第二十九条　推进河长制工作与河湖生态恢复性司法的衔接，建立健全河湖生态恢复性资金管理机制，支持司法机关对河湖生态恢复性司法的运用，依法责令破坏河湖水环境的行为人履行河湖生态恢复责任。
+-/
+
+/- 河湖水环境破坏行为人的恢复责任。依法责令破坏河湖水环境的行为人履行河湖生态恢复责任 -/
+def riverEcologicalRestorationOrder (actorCausedDestruction riverOrLakeWaterEnvironment lawfulOrder : Bool) : Bool :=
+  actorCausedDestruction && riverOrLakeWaterEnvironment && lawfulOrder
+
+theorem riverEcologicalRestorationOrderBoundary :
+    riverEcologicalRestorationOrder true true true = true ∧ riverEcologicalRestorationOrder true true false = false := by decide
+
+example : riverEcologicalRestorationOrder true true true = true := by decide
+example : riverEcologicalRestorationOrder true true false = false := by decide
+
+end LocalLaw.«江苏省».«连云港市».«连云港市河长制工作条例».Extra29

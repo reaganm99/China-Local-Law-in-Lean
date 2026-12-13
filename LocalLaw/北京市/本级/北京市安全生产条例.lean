@@ -95,3 +95,83 @@ example : (amount62 1 1999999, amount62 1 2000000, amount62 1 10000000, amount62
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市安全生产条例»
+
+
+/- 《北京市安全生产条例》
+北京市人民代表大会常务委员会 · 索引公布日 2022-05-25，施行日 2022-08-01
+https://flk.npc.gov.cn/detail?id=ff80818190735063019125b7fad62cc2
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市安全生产条例».Extra16
+
+/- 原文
+第十六条　生产经营单位设置的专职安全生产分管负责人或者安全总监协助主要负责人履行安全生产管理职责。
+-/
+
+/- 安全管理辅助责任。专职安全生产分管负责人或安全总监应协助主要负责人履行安全生产管理职责 -/
+def designatedSafetyLeadAssistance (productionOrBusinessUnit fullTimeSafetySupervisor safetyDirector assistsPrincipalOfficer : Bool) : Bool :=
+  productionOrBusinessUnit && (fullTimeSafetySupervisor || safetyDirector) && assistsPrincipalOfficer
+
+theorem designatedSafetyLeadAssistanceBoundary :
+    designatedSafetyLeadAssistance true true true true = true ∧ designatedSafetyLeadAssistance true true true false = false := by decide
+
+example : designatedSafetyLeadAssistance true true true true = true := by decide
+example : designatedSafetyLeadAssistance true true true false = false := by decide
+
+/- 原文
+第二十八条　生产经营单位进行爆破、吊装、动火、临时用电以及国家规定的其他危险作业，应当严格遵守安全生产法关于危险作业管理的规定，以及有关操作规程和安全措施。
+-/
+
+/- 危险作业的法定管理义务。生产经营单位开展法定危险作业时遵守安全生产法危险作业管理规定和相关合规要求 -/
+def hazardousWorkStatutoryCompliance (productionOrBusinessUnit listedHazardousWork followsStatutoryHazardousWorkManagement : Bool) : Bool :=
+  productionOrBusinessUnit && listedHazardousWork && followsStatutoryHazardousWorkManagement
+
+theorem hazardousWorkStatutoryComplianceBoundary :
+    hazardousWorkStatutoryCompliance true true true = true ∧ hazardousWorkStatutoryCompliance true true false = false := by decide
+
+example : hazardousWorkStatutoryCompliance true true true = true := by decide
+example : hazardousWorkStatutoryCompliance true true false = false := by decide
+
+/- 原文
+第四十六条　本市鼓励对危险化学品实行专门储存、统一配送、集中销售，推动危险化学品集中管理体系建设，加强教育、卫生、体育、科技等行业领域危险化学品使用安全管理，鼓励生产经营单位通过本市危险化学品信息平台开展危险化学品交易活动，实现危险化学品全过程可追溯。
+-/
+
+/- 行业安全治理与交易可追溯的行政政策。鼓励集中管理及通过市信息平台开展交易以实现可追溯 -/
+def hazardousChemicalTraceabilityPolicy (coveredChemicalManagement centralizedAdministration municipalTransactionPlatform traceability : Bool) : Bool :=
+  coveredChemicalManagement && (centralizedAdministration || (municipalTransactionPlatform && traceability))
+
+theorem hazardousChemicalTraceabilityPolicyBoundary :
+    hazardousChemicalTraceabilityPolicy true true true true = true ∧ hazardousChemicalTraceabilityPolicy false true true true = false := by decide
+
+example : hazardousChemicalTraceabilityPolicy true true true true = true := by decide
+example : hazardousChemicalTraceabilityPolicy false true true true = false := by decide
+
+/- 原文
+第六十四条　对未履行安全生产主体责任的生产经营单位，除依法实施行政处罚外，负有安全生产监督管理职责的部门可以对生产经营单位的主要负责人进行约谈。
+-/
+
+/- 未履行主体责任时约谈权限。生产经营单位未履行安全生产主体责任，有安全监管职责部门可约谈其主要负责人 -/
+def productionSafetyAccountabilityInterview (competentSafetyAuthority productionOrBusinessUnit fulfilledPrimarySafetyDuty principalOfficer : Bool) : Bool :=
+  competentSafetyAuthority && productionOrBusinessUnit && !fulfilledPrimarySafetyDuty && principalOfficer
+
+theorem productionSafetyAccountabilityInterviewBoundary :
+    productionSafetyAccountabilityInterview true true false true = true ∧ productionSafetyAccountabilityInterview true true true true = false := by decide
+
+example : productionSafetyAccountabilityInterview true true false true = true := by decide
+example : productionSafetyAccountabilityInterview true true true true = false := by decide
+
+/- 原文
+第六十五条　本条例所称的小型、微型企业，按照国家有关中小企业划型标准执行。
+-/
+
+/- 小微企业划型准据。本条例所称小型微型企业按国家中小企业划型标准执行 -/
+def nationalSmallMicroEnterpriseStandard (enterpriseClassification smallEnterprise microEnterprise nationalClassificationStandard : Bool) : Bool :=
+  enterpriseClassification && (smallEnterprise || microEnterprise) && nationalClassificationStandard
+
+theorem nationalSmallMicroEnterpriseStandardBoundary :
+    nationalSmallMicroEnterpriseStandard true true true true = true ∧ nationalSmallMicroEnterpriseStandard true true true false = false := by decide
+
+example : nationalSmallMicroEnterpriseStandard true true true true = true := by decide
+example : nationalSmallMicroEnterpriseStandard true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市安全生产条例».Extra16

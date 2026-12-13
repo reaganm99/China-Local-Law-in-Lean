@@ -45,3 +45,23 @@ example : meetsPublicWorksPrerequisites true true true true = true := by decide
 example : meetsPublicWorksPrerequisites true true false true = false := by decide
 
 end LocalLaw.«甘肃省».«兰州市».«兰州市保护城市重点公共绿地的规定»
+
+
+/- 《兰州市保护城市重点公共绿地的规定》
+兰州市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161286f67c22d8d
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f67c22d8d
+-/
+
+namespace LocalLaw.«甘肃省».«兰州市».«兰州市保护城市重点公共绿地的规定».Extra8
+
+/- 原文
+第八条　城市重点公共绿地的日常种植、管护工作，由负责管理的部门向行业和社会招标，确定责任管理单位，并以责任书或合同方式规定相应的权利和义务。
+-/
+
+/- 全文。部门招标选定重点公共绿地日常种植管护单位，并以责任书或合同明权责。 -/
+def publicGreenTenderAndContract8 (keyPublicGreen managementDepartment tendered responsibleUnit responsibilityDocument contract : Bool) : Bool := keyPublicGreen && managementDepartment && tendered && responsibleUnit && (responsibilityDocument || contract)
+theorem publicGreenTenderAndContract8Positive : publicGreenTenderAndContract8 true true true true false true = true := rfl
+example : publicGreenTenderAndContract8 true true true true false true = true := rfl
+example : publicGreenTenderAndContract8 true true true true false false = false := rfl
+
+end LocalLaw.«甘肃省».«兰州市».«兰州市保护城市重点公共绿地的规定».Extra8

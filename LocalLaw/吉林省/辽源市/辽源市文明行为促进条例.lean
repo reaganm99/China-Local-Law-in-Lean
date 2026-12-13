@@ -68,3 +68,30 @@ example : ¬ creditConductNotice true true true false true := by
   decide
 
 end LocalLaw.«吉林省».«辽源市».«辽源市文明行为促进条例»
+
+
+/- 《辽源市文明行为促进条例》
+辽源市人民代表大会常务委员会 · 索引公布日 2020-12-07，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff8080817703add2017739713f224436
+-/
+
+namespace LocalLaw.«吉林省».«辽源市».«辽源市文明行为促进条例».Extra18
+
+/- 原文
+第十八条　鼓励无偿献血及捐献造血干细胞、遗体、人体器官的行为。
+-/
+
+/- 捐献鼓励范围。鼓励无偿献血及捐献造血干细胞、遗体或人体器官。 -/
+inductive DonationKind where
+  | blood | hematopoieticStemCells | body | humanOrgan | other
+def liaoyuanEncouragesDonation (kind : DonationKind) (unpaidBlood : Bool) : Bool :=
+  match kind with
+  | .blood => unpaidBlood
+  | .hematopoieticStemCells | .body | .humanOrgan => true
+  | .other => false
+theorem liaoyuanBloodDonationEncouragementIff (unpaidBlood : Bool) :
+    liaoyuanEncouragesDonation .blood unpaidBlood = true ↔ unpaidBlood = true := by rfl
+example : liaoyuanEncouragesDonation .body true = true := by decide
+example : liaoyuanEncouragesDonation .blood false = false := by decide
+
+end LocalLaw.«吉林省».«辽源市».«辽源市文明行为促进条例».Extra18

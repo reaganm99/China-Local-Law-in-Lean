@@ -54,3 +54,37 @@ example : publicityDuties true false true = (false, true) := rfl
 example : publicityDuties false true false = (false, false) := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市禁止销售燃放烟花爆竹管理规定»
+
+
+/- 《杭州市禁止销售燃放烟花爆竹管理规定》
+杭州市人民代表大会常务委员会 · 索引公布日 2016-08-04
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fd566c3e5d
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市禁止销售燃放烟花爆竹管理规定».Extra4
+
+/- 原文
+第四条　禁止在本规定第三条规定区域外的下列地点及其五十米距离范围内燃放烟花爆竹：
+（一）国家机关办公场所；
+（二）文物保护单位、文物保护点、历史文化街区、历史建筑保护范围；
+（三）易燃易爆物品生产、经营、储存单位；
+（四）军事设施所在地；
+（五）山林等重点防火区；
+（六）医疗机构、幼儿园、学校、养老机构、宗教活动场所；
+（七）输变电设施安全保护区内；
+（八）车站、码头、机场等交通枢纽，轨道交通以及铁路线路安全保护区内；
+（九）商品交易市场、建筑工地；
+（十）住宅小区、高层建筑、地下建筑；
+（十一）其他消防安全重点单位。
+-/
+
+/- 适用范围和距离阈值。第三条区域外法定地点及距离该地点不超过50米的范围属于本条禁放范围。 -/
+def withinArticleFourArea4 (outsideArticleThree listedSite : Bool) (distanceMeters : Nat) : Bool :=
+  outsideArticleThree && listedSite && decide (distanceMeters ≤ 50)
+
+theorem fiftyMeterBoundary4 : withinArticleFourArea4 true true 50 = true := by decide
+example : withinArticleFourArea4 true true 0 = true := by decide
+example : withinArticleFourArea4 true true 51 = false := by decide
+example : withinArticleFourArea4 false true 50 = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市禁止销售燃放烟花爆竹管理规定».Extra4

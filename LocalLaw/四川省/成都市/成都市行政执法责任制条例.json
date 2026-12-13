@@ -1,0 +1,17 @@
+{
+  "title": "成都市行政执法责任制条例",
+  "authority": "成都市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc612777930161288457213c7f",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161288457213c7f",
+  "total": 35,
+  "articles": [
+    {
+      "number": 6,
+      "part": "行政执法责任制责任人",
+      "rule": "行政执法机关的主要负责人担任行政执法责任制责任人",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市行政执法责任制条例».administrativeEnforcementResponsibilityBoundary",
+      "text": "第六条　行政执法机关的主要负责人为行政执法责任制的责任人。"
+    }
+  ]
+}

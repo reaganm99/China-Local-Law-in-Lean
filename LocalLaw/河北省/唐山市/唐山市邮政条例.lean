@@ -47,3 +47,30 @@ example : triggersUniversalServicePenalty false false true false = true := rfl
 example : triggersUniversalServicePenalty true true false true = false := rfl
 
 end LocalLaw.«河北省».«唐山市».«唐山市邮政条例»
+
+
+/- 《唐山市邮政条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2025-06-03，施行日 2025-06-03
+https://flk.npc.gov.cn/detail?id=ff808181971b86bf01979abcace43d40
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市邮政条例».Extra25
+
+/- 原文
+第二十五条　本条例第十条、第十一条关于邮政企业安全生产和收寄实名制度、收寄验视制度的规定，适用于快递企业。
+-/
+
+/- 快递企业义务扩展。邮政企业安全生产、实名收寄和验视规定适用于快递企业。 -/
+inductive PostalRule where
+  | workSafety | realNameAcceptance | acceptanceInspection | other
+  deriving DecidableEq
+def postalRuleExtendsToExpress (expressEnterprise : Bool) (rule : PostalRule) : Bool :=
+  expressEnterprise && (rule != .other)
+theorem expressEnterpriseRuleExtension :
+    postalRuleExtendsToExpress true .workSafety = true ∧
+    postalRuleExtendsToExpress true .realNameAcceptance = true ∧
+    postalRuleExtendsToExpress true .acceptanceInspection = true := by decide
+example : postalRuleExtendsToExpress true .workSafety = true := by decide
+example : postalRuleExtendsToExpress true .other = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市邮政条例».Extra25

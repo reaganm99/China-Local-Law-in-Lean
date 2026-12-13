@@ -46,3 +46,27 @@ example : wetlandUseRequirements True True := by simp [wetlandUseRequirements]
 example : ¬ wetlandUseRequirements True False := by simp [wetlandUseRequirements]
 
 end LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州黄河支流保护条例»
+
+
+/- 《黄南藏族自治州黄河支流保护条例》
+黄南藏族自治州人民代表大会常务委员会 · 索引公布日 2025-12-12，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b2693382e2b89
+-/
+
+namespace LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州黄河支流保护条例».Extra3
+
+/- 原文
+第三条　黄河支流生态环境保护和流域高质量发展，坚持中国共产党的领导，贯彻生态优先、绿色发展，量水而行、节水为重，因地制宜、分类施策，合理利用、保护传承的原则。
+-/
+
+/- 黄河支流保护与发展原则。坚持党的领导，生态优先、绿色发展、量水节水、因地分类、合理利用及保护传承 -/
+def tributaryConservationPrinciples (partyLeadership ecologyPriority greenDevelopment waterConservation localClassification appropriateUseAndPreservation : Bool) : Bool :=
+  partyLeadership && ecologyPriority && greenDevelopment && waterConservation && localClassification && appropriateUseAndPreservation
+
+theorem tributaryConservationPrinciplesBoundary :
+    tributaryConservationPrinciples true true true true true true = true ∧ tributaryConservationPrinciples true true true true true false = false := by decide
+
+example : tributaryConservationPrinciples true true true true true true = true := by decide
+example : tributaryConservationPrinciples true true true true true false = false := by decide
+
+end LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州黄河支流保护条例».Extra3

@@ -42,3 +42,23 @@ example : minimumLevelExceptionApplies true true true false = true := rfl
 example : minimumLevelExceptionApplies true true false false = false := rfl
 
 end LocalLaw.«江苏省».«南京市».«南京市渔业资源保护条例»
+
+
+/- 《南京市渔业资源保护条例》
+南京市人民代表大会常务委员会 · 索引公布日 2021-08-11，施行日 2021-09-01
+https://flk.npc.gov.cn/detail?id=ff8081817b63b935017b762492bf1bc1
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市渔业资源保护条例».Extra7
+
+/- 原文
+第七条　渔业资源保护、增殖、监督管理以及水生动植物防疫、病虫害控制等经费应当纳入同级财政预算。
+-/
+
+/- 全文。渔业保护、增殖、监管和水生动植物防疫及病虫害控制经费纳入同级预算。 -/
+def fisheryBudget7 (sameLevelBudget protection enhancement oversight animalPlantHealth : Bool) : Bool := sameLevelBudget && (protection || enhancement || oversight || animalPlantHealth)
+theorem fisheryBudget7Positive : fisheryBudget7 true false false true false = true := rfl
+example : fisheryBudget7 true false false true false = true := rfl
+example : fisheryBudget7 false false false true false = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市渔业资源保护条例».Extra7

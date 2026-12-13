@@ -42,3 +42,23 @@ example : surchargeVolume true 105 100 = 5 := by decide
 example : surchargeVolume false 105 100 = 0 := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市供水和节约用水管理条例»
+
+
+/- 《南京市供水和节约用水管理条例》
+南京市人民代表大会常务委员会 · 索引公布日 2020-10-13，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff80808175265dd4017588060bbd50cd
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市供水和节约用水管理条例».Extra38
+
+/- 原文
+第三十八条　供水设备、管网投入使用或者经过改造的，应当清洗消毒，并经具备法定资质的水质检测机构检验合格后，方可投入使用。
+-/
+
+/- 全文。供水设备管网投入使用前及改造后均须清洗消毒，经合格资质机构检验合格。 -/
+def waterCommissioningGate38 (equipmentOrNetwork commissionedOrAltered cleanedDisinfected statutorilyQualifiedTester passed : Bool) : Bool := equipmentOrNetwork && commissionedOrAltered && cleanedDisinfected && statutorilyQualifiedTester && passed
+theorem waterCommissioningGate38Positive : waterCommissioningGate38 true true true true true = true := rfl
+example : waterCommissioningGate38 true true true true true = true := rfl
+example : waterCommissioningGate38 true true true false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市供水和节约用水管理条例».Extra38

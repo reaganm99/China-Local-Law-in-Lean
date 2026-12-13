@@ -38,3 +38,27 @@ example : treeRegistrationApplies true true true = true := by decide
 example : treeRegistrationApplies true false true = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«巴音郭楞蒙古自治州农田防护林建设保护条例»
+
+
+/- 《巴音郭楞蒙古自治州农田防护林建设保护条例》
+巴音郭楞蒙古自治州人民代表大会常务委员会 · 索引公布日 2023-04-19，施行日 2023-04-19
+https://flk.npc.gov.cn/detail?id=ff80818187c29b5001881eb1c9a957a5
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«巴音郭楞蒙古自治州农田防护林建设保护条例».Extra5
+
+/- 原文
+第五条　自治州林业和草原部门、县（市）人民政府确定的主管部门（以下统称林业和草原部门）负责农田防护林的建设保护指导和管理监督；农业农村、水利、自然资源、交通运输、财政、生态环境、气象、电力等部门依照各自职责做好农田防护林建设保护工作。
+-/
+
+/- 农田防护林部门的主管权限。州林草部门与县市政府确定的主管部门指导并监督防护林建设保护 -/
+def farmlandShelterbeltDepartmentDuties (prefectureForestryDepartment countyDesignatedDepartment farmlandShelterbelt developmentGuidance conservationSupervision : Bool) : Bool :=
+  (prefectureForestryDepartment || countyDesignatedDepartment) && farmlandShelterbelt && (developmentGuidance || conservationSupervision)
+
+theorem farmlandShelterbeltDepartmentDutiesBoundary :
+    farmlandShelterbeltDepartmentDuties true true true true true = true ∧ farmlandShelterbeltDepartmentDuties true true false true true = false := by decide
+
+example : farmlandShelterbeltDepartmentDuties true true true true true = true := by decide
+example : farmlandShelterbeltDepartmentDuties true true false true true = false := by decide
+
+end LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«巴音郭楞蒙古自治州农田防护林建设保护条例».Extra5

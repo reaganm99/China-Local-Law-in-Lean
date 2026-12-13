@@ -60,3 +60,28 @@ example : siteFireDuty true .projectOwner = .assist := by decide
 example : siteFireDuty false .contractor = .unspecified := by decide
 
 end LocalLaw.«山东省».«淄博市».«淄博市消防条例»
+
+
+/- 《淄博市消防条例》
+淄博市人民代表大会常务委员会 · 索引公布日 2012-06-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163c906140b5591
+-/
+
+namespace LocalLaw.«山东省».«淄博市».«淄博市消防条例».Extra22
+
+/- 原文
+第二十二条　禁止在公众聚集场所、居民住宅区、高层建筑、文物保护单位、营业性地下场所内违法存放易燃易爆危险物品。
+禁止违反消防安全规定，在高层建筑、地下工程、人员密集场所、易燃易爆场所、储存可燃物资仓库等场所的安全距离内或其他容易引起火灾的场所焚烧物品、动用明火。
+-/
+
+/- 条示场所违法存放危险品禁令。禁止在公众聚集场所、住宅区、高层建筑、文保单位及营业性地下场所违法存放条示物品 -/
+def hazardousStorageProhibition (listedPublicOrResidentialLocation flammableOrExplosiveDangerousGoods unlawfulStorage : Bool) : Bool :=
+  listedPublicOrResidentialLocation && flammableOrExplosiveDangerousGoods && unlawfulStorage
+
+theorem hazardousStorageProhibitionBoundary :
+    hazardousStorageProhibition true true true = true ∧ hazardousStorageProhibition true true false = false := by decide
+
+example : hazardousStorageProhibition true true true = true := by decide
+example : hazardousStorageProhibition true true false = false := by decide
+
+end LocalLaw.«山东省».«淄博市».«淄博市消防条例».Extra22

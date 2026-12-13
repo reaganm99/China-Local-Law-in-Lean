@@ -31,3 +31,30 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«汕头市».«草案征求意见»
+
+
+/- 《汕头市立法条例》
+汕头市人民代表大会 · 索引公布日 2024-12-03，施行日 2024-12-03
+https://flk.npc.gov.cn/detail?id=ff808181927f1276019429dc2a8e2d13
+-/
+
+namespace LocalLaw.«广东省».«汕头市».«汕头市立法条例».Extra59
+
+/- 原文
+第五十九条　法规解释同法规具有同等法律效力。
+-/
+
+/- 全文。有权机关的法规解释与所解释法规同等效力。 -/
+inductive InterpretationRelation59 where
+  | interpretationOfRegulation | unrelatedDocument | guidanceOnly
+
+def sameLegalEffect59 (relation : InterpretationRelation59) : Bool :=
+  match relation with
+  | .interpretationOfRegulation => true
+  | .unrelatedDocument | .guidanceOnly => false
+
+theorem interpretationEquivalent59 : sameLegalEffect59 .interpretationOfRegulation = true := rfl
+example : sameLegalEffect59 .interpretationOfRegulation = true := rfl
+example : sameLegalEffect59 .guidanceOnly = false := rfl
+
+end LocalLaw.«广东省».«汕头市».«汕头市立法条例».Extra59

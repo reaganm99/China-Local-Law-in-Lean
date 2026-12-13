@@ -50,3 +50,27 @@ example : ¬ publicInfrastructureInvestmentApplies true true false false := by
   decide
 
 end LocalLaw.«辽宁省».«大连市».«大连太平湾合作创新区条例»
+
+
+/- 《大连太平湾合作创新区条例》
+大连市人民代表大会常务委员会 · 索引公布日 2023-05-30，施行日 2023-07-01
+https://flk.npc.gov.cn/detail?id=ff80818188c8adb801894468b6d83722
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连太平湾合作创新区条例».Extra9
+
+/- 原文
+第九条　管委会依据市人民政府授权享有一级财政管理权限，并建立健全财政管理制度。
+-/
+
+/- 管委会一级财政管理权限和制度。管委会依据市政府授权行使一级财政管理权限，并健全财政管理制度 -/
+def innovationZoneFiscalAuthority (managementCommittee municipalAuthorization fiscalManagementSystem : Bool) : Bool :=
+  managementCommittee && municipalAuthorization && fiscalManagementSystem
+
+theorem innovationZoneFiscalAuthorityBoundary :
+    innovationZoneFiscalAuthority true true true = true ∧ innovationZoneFiscalAuthority true true false = false := by decide
+
+example : innovationZoneFiscalAuthority true true true = true := by decide
+example : innovationZoneFiscalAuthority true true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连太平湾合作创新区条例».Extra9

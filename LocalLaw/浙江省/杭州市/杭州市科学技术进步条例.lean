@@ -100,3 +100,23 @@ example : ¬ qualifiesForFullAgriculturalRetirementPay true false 30 := by
   simp [qualifiesForFullAgriculturalRetirementPay]
 
 end LocalLaw.«浙江省».«杭州市».«杭州市科学技术进步条例»
+
+
+/- 《杭州市科学技术进步条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2011-12-07
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6a3173707
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市科学技术进步条例».Extra3
+
+/- 原文
+第三条　本市实施科教兴市战略、知识产权战略和人才强市战略，坚持自主创新、重点跨越、支撑发展、引领未来的科学技术工作指导方针，深化科学技术体制改革，提高自主创新能力，优先发展科学技术，打造\"天堂硅谷\"，建设创新型城市。
+-/
+
+/- 战略和工作方针节选。市级科技工作实施科教、知识产权和人才战略，坚持自主创新并优先发展科学技术。 -/
+def scienceStrategy3 (educationScience intellectualProperty talent indigenousInnovation technologyPriority : Bool) : Bool := educationScience && intellectualProperty && talent && indigenousInnovation && technologyPriority
+theorem scienceStrategy3Positive : scienceStrategy3 true true true true true = true := rfl
+example : scienceStrategy3 true true true true true = true := rfl
+example : scienceStrategy3 true false true true true = false := rfl
+
+end LocalLaw.«浙江省».«杭州市».«杭州市科学技术进步条例».Extra3

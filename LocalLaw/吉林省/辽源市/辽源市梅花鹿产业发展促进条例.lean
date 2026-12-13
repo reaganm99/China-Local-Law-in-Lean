@@ -56,3 +56,29 @@ example : namedTourismItem false false true = true := by decide
 example : namedTourismItem false false false = false := by decide
 
 end LocalLaw.«吉林省».«辽源市».«辽源市梅花鹿产业发展促进条例»
+
+
+/- 《辽源市梅花鹿产业发展促进条例》
+辽源市人民代表大会常务委员会 · 索引公布日 2024-06-18，施行日 2024-08-01
+https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c8dbcdd91140
+-/
+
+namespace LocalLaw.«吉林省».«辽源市».«辽源市梅花鹿产业发展促进条例».Extra8
+
+/- 原文
+第八条　支持建立东丰梅花鹿种质资源保护基地。支持梅花鹿基因库、种公鹿站、遗传资源保种场、核心育种场和净化场建设，提高梅花鹿良种纯度及种用生产性能。
+-/
+
+/- 支持对象。本条支持建立东丰保护基地并支持五类明列设施建设；模型核对支持范围。 -/
+inductive DeerProject where
+  | dongfengProtectionBase | geneticResourceBank | studStation | conservationFarm
+  | coreBreedingFarm | purificationFarm | other
+  deriving DecidableEq
+def deerFacilityEligibleForSupport (project : DeerProject) : Bool := project != .other
+theorem deerResourceFacilitySupportIff (project : DeerProject) :
+    deerFacilityEligibleForSupport project = true ↔ project ≠ .other := by
+  cases project <;> decide
+example : deerFacilityEligibleForSupport .dongfengProtectionBase = true := by decide
+example : deerFacilityEligibleForSupport .other = false := by decide
+
+end LocalLaw.«吉林省».«辽源市».«辽源市梅花鹿产业发展促进条例».Extra8

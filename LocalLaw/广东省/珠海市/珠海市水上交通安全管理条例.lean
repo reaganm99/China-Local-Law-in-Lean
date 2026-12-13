@@ -64,3 +64,29 @@ example : planCanBeImplemented true true = true := rfl
 example : planCanBeImplemented false true = false := rfl
 
 end LocalLaw.«广东省».«珠海市».«珠海市水上交通安全管理条例»
+
+
+/- 《珠海市水上交通安全管理条例》
+珠海市人民代表大会常务委员会 · 索引公布日 2010-10-20
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3287a2229
+-/
+
+namespace LocalLaw.«广东省».«珠海市».«珠海市水上交通安全管理条例».Extra27
+
+/- 原文
+第二十七条　市海上搜救中心办公室设在海事机构，负责市海上搜救中心的日常运行管理工作。
+-/
+
+/- 搜救办公室设置与职责。市海上搜救中心办公室设在海事机构，并承担运行管理。 -/
+def maritimeRescueOfficeAssignment (locatedAtMaritimeAuthority handlesDailyOperationAndManagement : Bool) : Bool :=
+  locatedAtMaritimeAuthority && handlesDailyOperationAndManagement
+
+theorem maritimeRescueOfficeAssignmentIff (locatedAtMaritimeAuthority handlesDailyOperationAndManagement : Bool) :
+    maritimeRescueOfficeAssignment locatedAtMaritimeAuthority handlesDailyOperationAndManagement = true ↔ locatedAtMaritimeAuthority = true ∧ handlesDailyOperationAndManagement = true := by
+  simp [maritimeRescueOfficeAssignment, Bool.and_eq_true]
+
+example : maritimeRescueOfficeAssignment true true = true := by decide
+example : maritimeRescueOfficeAssignment false true = false := by decide
+example : maritimeRescueOfficeAssignment true false = false := by decide
+
+end LocalLaw.«广东省».«珠海市».«珠海市水上交通安全管理条例».Extra27

@@ -40,3 +40,23 @@ example : followupAcceptanceMet true true true true = true := by decide
 example : followupAcceptanceMet true false true true = false := by decide
 
 end LocalLaw.«山西省».«晋中市».«晋中市农村自建房屋质量管理条例»
+
+
+/- 《晋中市农村自建房屋质量管理条例》
+晋中市人民代表大会常务委员会 · 索引公布日 2022-01-23，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff8081817fc0f3b7017fd394d8ff575e
+-/
+
+namespace LocalLaw.«山西省».«晋中市».«晋中市农村自建房屋质量管理条例».Extra20
+
+/- 原文
+第二十条　农民自建低层住宅改建、扩建、翻建的建筑质量管理，按照新建项目执行。
+-/
+
+/- 全文。农民自建低层住宅改扩建或翻建，质量管理依新建项目执行。 -/
+def newConstructionStandard20 (farmerBuilt ruralLowRiseHome remodel expand rebuild : Bool) : Bool := farmerBuilt && ruralLowRiseHome && (remodel || expand || rebuild)
+theorem newConstructionStandard20Positive : newConstructionStandard20 true true false false true = true := rfl
+example : newConstructionStandard20 true true false false true = true := rfl
+example : newConstructionStandard20 true false true false false = false := rfl
+
+end LocalLaw.«山西省».«晋中市».«晋中市农村自建房屋质量管理条例».Extra20

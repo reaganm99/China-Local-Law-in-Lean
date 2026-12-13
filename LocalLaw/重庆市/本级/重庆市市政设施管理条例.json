@@ -1,0 +1,25 @@
+{
+  "title": "重庆市市政设施管理条例",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2025-07-31，施行日 2025-07-31",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819998eb470199cd22da1452bc",
+  "total": 62,
+  "articles": [
+    {
+      "number": 34,
+      "part": "大桥检测周期",
+      "rule": "特大型跨江大桥最长五年，其他大桥最长三年。",
+      "claim": "其他大桥的三年间隔含本数。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市市政设施管理条例».otherBridgeInspectionIntervalIff",
+      "text": "第三十四条　特大型跨江大桥每五年至少进行一次安全检测，其他大桥每三年至少进行一次安全检测。"
+    },
+    {
+      "number": 43,
+      "part": "重要城市排水设施安全区",
+      "rule": "沟河渠岸墙和堤脚两侧外五米、检查井外沿三米内为安全区。以下按设施地类和以米为单位的距离核对。",
+      "claim": "相应两类设施的界点均纳入安全区。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市市政设施管理条例».drainageProtectionZoneBoundaries",
+      "text": "第四十三条　重要城市排水设施的安全区为沟（河）渠岸墙、堤脚两侧外五米、检查井外沿三米内的范围。"
+    }
+  ]
+}

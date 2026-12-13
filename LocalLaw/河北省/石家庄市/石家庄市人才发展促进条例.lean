@@ -52,3 +52,69 @@ example : talentHousingSupport true true false false true = (true, true) := by d
 example : talentHousingSupport false true true true true = (false, false) := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市人才发展促进条例»
+
+
+/- 《石家庄市人才发展促进条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2018-09-20，施行日 2018-11-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168a73d542b08bb
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市人才发展促进条例».Extra8
+
+/- 原文
+第八条　每年11月6日为"石家庄人才日"。
+-/
+
+/- 人才日日期。每年十一月六日为石家庄人才日 -/
+def shijiazhuangTalentDay (monthNovember daySix : Bool) : Bool :=
+  monthNovember && daySix
+
+theorem shijiazhuangTalentDayBoundary :
+    shijiazhuangTalentDay true true = true ∧ shijiazhuangTalentDay true false = false := by decide
+
+example : shijiazhuangTalentDay true true = true := by decide
+example : shijiazhuangTalentDay true false = false := by decide
+
+/- 原文
+第十八条　人才或者团队以挂职兼职、技术咨询、项目合作、"周末工程师"等方式来本市工作或者创新创业的，按照规定享受本市相关人才政策待遇。
+-/
+
+/- 来市工作的团队和人才待遇。按列明方式来市工作或创新创业的人才团队按规定享受政策待遇 -/
+def talentPolicyTreatment (talentOrTeam listedCooperationChannel workOrInnovationInCity meetsPolicy : Bool) : Bool :=
+  talentOrTeam && listedCooperationChannel && workOrInnovationInCity && meetsPolicy
+
+theorem talentPolicyTreatmentBoundary :
+    talentPolicyTreatment true true true true = true ∧ talentPolicyTreatment true true true false = false := by decide
+
+example : talentPolicyTreatment true true true true = true := by decide
+example : talentPolicyTreatment true true true false = false := by decide
+
+/- 原文
+第二十一条　实施高层次人才培养计划，支持高层次人才参加海内外高端培训和学术交流等活动，加强各行业领军人才、核心技术研发人才培养和创新团队建设，提升人才自主创新能力。
+-/
+
+/- 高层次人才培养事项。支持高层次人才参与高端培训和学术交流 -/
+def talentDevelopmentProgram (highLevelTalent advancedTraining academicExchange : Bool) : Bool :=
+  highLevelTalent && (advancedTraining || academicExchange)
+
+theorem talentDevelopmentProgramBoundary :
+    talentDevelopmentProgram true true true = true ∧ talentDevelopmentProgram false true true = false := by decide
+
+example : talentDevelopmentProgram true true true = true := by decide
+example : talentDevelopmentProgram false true true = false := by decide
+
+/- 原文
+第二十七条　依托京津等地高等院校、科研院所以及重点企业等优质资源，通过合作办班、学术论坛、挂职交流等多种形式，培养符合本市经济社会发展需要的人才。
+-/
+
+/- 利用外地优质资源的人才培养。依托京津等优质资源，采用条列合作培养形式以适应本市发展需求 -/
+def regionalTalentTraining (usesEligibleExternalResources jointClasses academicForum exchangePlacement alignsWithCityNeeds : Bool) : Bool :=
+  usesEligibleExternalResources && (jointClasses || academicForum || exchangePlacement) && alignsWithCityNeeds
+
+theorem regionalTalentTrainingBoundary :
+    regionalTalentTraining true true true true true = true ∧ regionalTalentTraining true true true true false = false := by decide
+
+example : regionalTalentTraining true true true true true = true := by decide
+example : regionalTalentTraining true true true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市人才发展促进条例».Extra8

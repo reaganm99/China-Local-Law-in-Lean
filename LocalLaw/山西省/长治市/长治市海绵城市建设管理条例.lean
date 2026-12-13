@@ -23,3 +23,30 @@ example : exemptionCategoryProcedure true true true = true := rfl
 example : exemptionCategoryProcedure false true true = false := rfl
 
 end LocalLaw.«山西省».«长治市».«长治市海绵城市建设管理条例»
+
+
+/- 《长治市海绵城市建设管理条例》
+长治市人民代表大会常务委员会 · 索引公布日 2023-04-06，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff80818187c29620018831b96aa22434
+-/
+
+namespace LocalLaw.«山西省».«长治市».«长治市海绵城市建设管理条例».Extra29
+
+/- 原文
+第二十九条　违反本条例规定，建设、勘察、设计、施工、监理单位的违法行为，依照国家规定记入本市建筑市场信用监管系统。
+-/
+
+/- 信用系统记入。建设、勘察、设计、施工、监理单位违反本条例的违法行为，依国家规定记入本市建筑市场信用监管系统。 -/
+inductive SpongeCityEntity where
+  | developer | siteSurvey | design | construction | supervision | other
+  deriving DecidableEq
+def constructionMarketCreditRecording (entity : SpongeCityEntity) (violatesOrdinance : Bool) : Bool :=
+  (entity != .other) && violatesOrdinance
+theorem constructionMarketCreditRecordingIff (entity : SpongeCityEntity) (violatesOrdinance : Bool) :
+    constructionMarketCreditRecording entity violatesOrdinance = true ↔
+    entity ≠ .other ∧ violatesOrdinance = true := by
+  cases entity <;> cases violatesOrdinance <;> decide
+example : constructionMarketCreditRecording .supervision true = true := by decide
+example : constructionMarketCreditRecording .design false = false := by decide
+
+end LocalLaw.«山西省».«长治市».«长治市海绵城市建设管理条例».Extra29

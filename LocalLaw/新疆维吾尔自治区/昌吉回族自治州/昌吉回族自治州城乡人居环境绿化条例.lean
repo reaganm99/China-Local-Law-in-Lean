@@ -46,3 +46,85 @@ example : temporaryGreenSpaceExtensionCompliant true true true 12 12 := by unfol
 example : ¬ temporaryGreenSpaceExtensionCompliant true true false 6 3 := by unfold temporaryGreenSpaceExtensionCompliant; decide
 
 end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州城乡人居环境绿化条例»
+
+
+/- 《昌吉回族自治州城乡人居环境绿化条例》
+昌吉回族自治州人民代表大会常务委员会 · 索引公布日 2019-12-20，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州城乡人居环境绿化条例».Extra3
+
+/- 原文
+第三条　城乡人居环境绿化事业坚持创新、协调、绿色、开放、共享的发展理念，实行以人为本、生态优先，因地制宜、统筹规划，科学栽植、加强管护的原则。
+-/
+
+/- 城乡人居绿化原则。以人为本生态优先、因地制宜统筹规划并科学栽植加强管护 -/
+def residentialGreeningPlanningPrinciples (residentCentered ecologyPriority adaptsToLocalConditions comprehensivePlanning scientificPlanting strengthenedStewardship : Bool) : Bool :=
+  residentCentered && ecologyPriority && adaptsToLocalConditions && comprehensivePlanning && scientificPlanting && strengthenedStewardship
+
+theorem residentialGreeningPlanningPrinciplesBoundary :
+    residentialGreeningPlanningPrinciples true true true true true true = true ∧ residentialGreeningPlanningPrinciples true true true true true false = false := by decide
+
+example : residentialGreeningPlanningPrinciples true true true true true true = true := by decide
+example : residentialGreeningPlanningPrinciples true true true true true false = false := by decide
+
+/- 原文
+第十七条　居住区配套绿化的初期建设由开发单位建设，居住区后期的绿化养护和管理由业主、物业服务企业或者受委托的其他服务机构负责。
+居住区绿化以种植乔木和亚乔木为主，规划绿地中胸径不小于5cm的乔木，每亩不少于四十株。
+-/
+
+/- 绿化初建及后期的责任分工。初建由开发单位负责，后期由业主、物业企业或受委托服务机构养护管理 -/
+def residentialGreenCareAssignment (initialDevelopment developer laterMaintenance owner propertyServiceCompany entrustedProvider : Bool) : Bool :=
+  (initialDevelopment && developer) || (laterMaintenance && (owner || propertyServiceCompany || entrustedProvider))
+
+theorem residentialGreenCareAssignmentBoundary :
+    residentialGreenCareAssignment true true true true true true = true ∧ residentialGreenCareAssignment true false false true true true = false := by decide
+
+example : residentialGreenCareAssignment true true true true true true = true := by decide
+example : residentialGreenCareAssignment true false false true true true = false := by decide
+
+/- 原文
+第二十二条　城市、乡镇、道路、村庄居民点、农田防护林绿化年配水纳入县（市）年度用水总量分配方案。绿化用水不低于二轮承包土地的用水定额。
+城市、乡镇、村庄居民点绿化用水定额内水费，按二轮承包土地限额内水价执行。农田防护林、道路防护林等生态林灌溉用水水费采取先征后返，由财政适当予以补贴。
+-/
+
+/- 绿化用水分配与收费类别。规定用水列入县市年度分配，城镇居民点等定额内依承包土地限额价计费，生态林灌溉先征后返 -/
+def greeningWaterBudgetAndFee (listedGreeningUse annualWaterAllocation coveredResidentialGreening withinQuota contractLandQuotaPrice ecologicalForestIrrigation levyThenRefund : Bool) : Bool :=
+  (listedGreeningUse && annualWaterAllocation) || (coveredResidentialGreening && withinQuota && contractLandQuotaPrice) || (ecologicalForestIrrigation && levyThenRefund)
+
+theorem greeningWaterBudgetAndFeeBoundary :
+    greeningWaterBudgetAndFee true true true true true true true = true ∧ greeningWaterBudgetAndFee true false true true false true false = false := by decide
+
+example : greeningWaterBudgetAndFee true true true true true true true = true := by decide
+example : greeningWaterBudgetAndFee true false true true false true false = false := by decide
+
+/- 原文
+第三十条　农牧民在房前屋后、庭院内、自留地种植的林木和在其承包耕地上种植的用材林归农牧民所有，林木的采伐不需办理相关批准手续。
+-/
+
+/- 农牧民林木所有权及采伐手续。农牧民在列明房屋周边自留地种植林木或在承包耕地种的用材林归该农牧民所有，采伐不需相关批准 -/
+def personalTreeOwnershipAndLogging (farmerOrHerder plantedAtListedHomeLocation plantedTimberInOwnContractedLand : Bool) : Bool :=
+  farmerOrHerder && (plantedAtListedHomeLocation || plantedTimberInOwnContractedLand)
+
+theorem personalTreeOwnershipAndLoggingBoundary :
+    personalTreeOwnershipAndLogging true true true = true ∧ personalTreeOwnershipAndLogging false true true = false := by decide
+
+example : personalTreeOwnershipAndLogging true true true = true := by decide
+example : personalTreeOwnershipAndLogging false true true = false := by decide
+
+/- 原文
+第三十三条　林地承包经营权人或者林木所有权人可以对其林地承包经营权和林木所有权，依法进行流转经营或者出资合作。
+-/
+
+/- 林地经营权及林木所有权流转合作。合法权利人可依法流转经营或出资合作 -/
+def forestRightsBusinessTransfer (forestLandContractOperationHolder treeOwner lawful businessTransfer capitalCooperation : Bool) : Bool :=
+  (forestLandContractOperationHolder || treeOwner) && lawful && (businessTransfer || capitalCooperation)
+
+theorem forestRightsBusinessTransferBoundary :
+    forestRightsBusinessTransfer true true true true true = true ∧ forestRightsBusinessTransfer true true false true true = false := by decide
+
+example : forestRightsBusinessTransfer true true true true true = true := by decide
+example : forestRightsBusinessTransfer true true false true true = false := by decide
+
+end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州城乡人居环境绿化条例».Extra3

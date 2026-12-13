@@ -72,3 +72,27 @@ example : correctionOrderTriggered true true false = true := by decide
 example : correctionOrderTriggered true true true = false := by decide
 
 end LocalLaw.«吉林省».«四平市».«四平市爱国卫生条例»
+
+
+/- 《四平市爱国卫生条例》
+四平市人民代表大会常务委员会 · 索引公布日 2023-04-12，施行日 2023-04-15
+https://flk.npc.gov.cn/detail?id=ff80818187c29b50018828eb748f2159
+-/
+
+namespace LocalLaw.«吉林省».«四平市».«四平市爱国卫生条例».Extra9
+
+/- 原文
+第九条　在发生传染病疫情等突发公共卫生事件期间，公民应当遵守政府以及有关部门依法采取的预防控制措施，不得损害他人健康和社会公共利益。
+-/
+
+/- 突发公共卫生事件期间遵从措施。事件期间公民须遵从政府及部门依法采取的措施并不得损害他人健康和社会公共利益 -/
+def publicHealthEmergencyCompliance (citizen publicHealthEmergencyOngoing lawfulGovernmentMeasure : Bool) : Bool :=
+  citizen && publicHealthEmergencyOngoing && lawfulGovernmentMeasure
+
+theorem publicHealthEmergencyComplianceBoundary :
+    publicHealthEmergencyCompliance true true true = true ∧ publicHealthEmergencyCompliance true true false = false := by decide
+
+example : publicHealthEmergencyCompliance true true true = true := by decide
+example : publicHealthEmergencyCompliance true true false = false := by decide
+
+end LocalLaw.«吉林省».«四平市».«四平市爱国卫生条例».Extra9

@@ -196,6 +196,117 @@ theorem rule_{tag} (qualified : Bool) {decl} :
     party_{tag} qualified {call} = true ↔ qualified = true ∧ {cond} := by simp [party_{tag}]
 {tests}'''
 
+DEPT_DOMAINS='供水 节约用水 用水 排水 平安建设 空中交通 教育 卫生 卫生健康 卫生和计划生育 卫生计生 计划生育 交通 公安机关交通 公安交通 农业 农业农村 兽医 畜牧兽医 畜牧 农牧 林业 草原 林业和草原 农林 林草 交通运输 道路运输 水路运输 航运 海事 港口 公路 航道 自然资源 国土资源 城市规划 城乡规划 规划 建设 住房和城乡建设 住房城乡建设 住房保障 水利 水 环境保护 环保 生态环境 价格 发展改革 发展和改革 财政 民政 人力资源和社会保障 人力资源社会保障 劳动和社会保障 劳动保障 劳动 人事 社会保险 司法 司法行政 法制 市场 工商 工商行政 食品药品 药品 食品 医疗保障 卫生计生 中医药 中医 经济和信息化 地质矿产 矿产 渔业 海洋 海洋与渔业 海洋和渔业 测绘 科学技术 科技 文化 文化和旅游 旅游 体育 广播电视 信息产业 文化市场 新闻出版 出版 电影 档案 文物 商务 统计 审计 商业 电力 能源 石油 天然气 园林绿化 绿化 城市 市政 市容 环境卫生 房地产 房产 土地 城市绿化 无线电 通信 广播电影电视 气象 应急管理 安全生产 质量技术监督 质量技术 消防 救灾 退役军人事务 人民防空 人防 人民防空工作 人民防空工程 国防教育 知识产权 版权 金融 反洗钱 外汇 外事 税务 保密 物业 经济贸易 经济 经济综合 地震 宗教事务 宗教 民族事务 民族 监狱 监狱管理 城市管理 公共交通 民航 邮政 盐业 烟草专卖 水土保持 市政设施 园林 林业和草原 畜牧业 绿化市容 粮食 药品和医疗器械 食品安全 房屋 城乡建设 红十字事业'.split()
+DEPT_FORMS='行政主管部门 行政管理部门 行政部门 主管部门 监督管理部门 管理部门 行政主管机关 主管机关 行政管理机关 管理机关 主管机构 管理机构 监督机构 管理委员会 行政机关'.split()
+DEPT_PATTERN=re.compile('('+'|'.join(sorted(set(DEPT_DOMAINS),key=len,reverse=True))+')('+'|'.join(sorted(DEPT_FORMS,key=len,reverse=True))+')')
+DEPT_EFFECT=['审核批准','审查批准','审核同意','审查同意','批准','许可','同意','备案','审核','审查','登记','核准','认定','授权','核发','颁发','指定','确认','审批','决定','受理','委托','公布','验收']
+DEPT_KINDS={'部门的职能领域与原文称谓','指定领域的行政办理机关与行为'}
+KINDS.update(DEPT_KINDS)
+DEPT_INTRO='''import Std
+
+/- 核对条文中指定的职能领域、机构类型或相应的办理环节。仅限该称谓，机构改革前后对应关系需查证。
+   subject 为经核对的候选机构，competent 按机构、领域、类型核验行使职能的依据。辖区、层级和条内前提应先认定。
+   明列办理动作时，另查同一机构对本件该项行为的肯定记录。无记录只表示未核实。
+   本分支不判断是否必须办理、否定情形是否成立，亦不据称谓确定其他权限或操作方法。 -/
+namespace LocalLaw.Supplement
+
+'''
+def dept_parts(q):
+    m=DEPT_PATTERN.match(q)
+    if not m:return
+    area,form=m.groups()
+    op=q[m.end():]
+    if op and op not in DEPT_EFFECT:return
+    return area,form,op
+def dept_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    matches=[]
+    for m in DEPT_PATTERN.finditer(src):
+        l=src[:m.start()];r=src[m.end():]
+        if l.rfind('《')>l.rfind('》') or re.search('人民|道路|防空|自然|公共|业务|农产品|城乡|牲畜|水生|产品质量|林业和|畜牧|医疗|种植|动物|交通|人民政府负责|专项|技术|科学|职业|保护|安全|车辆|环境|计划|房屋|项目|卫生|社会|经济和|行政|工程|应急|有关的|国防|人力资源和|城市|高等|船舶|建设工程|轨道|军队|工业和|财产|进口|物价|林|种|食品药品|价格|体育|铁路|道路交通|出入境|农业|劳动|矿产|旅游|公安|专业|水|城乡|防汛|民航|相关行业|财政',l[-2:]):continue
+        q=m[0]
+        op=next((s for s in DEPT_EFFECT if r.startswith(s)),'')
+        if op and not re.search('不|未|无须|未经|无需|不得|禁止|非法|擅自|没有|不再|不需|可以不|免于|无权|尚未|未获',re.split('[。，；：]',l)[-1]) and not re.match('或者|或|和|、|文件|表|书|事项|制度|范围|权限|项目|手续|程序|条件|证|取消|不予|不同意|意见|结果|行为|规定|以外|之外|的除外',r[len(op):]):q+=op
+        if re.match('^(?:所属|指定的机构|的工作人员|工作人员|的负责人|负责人|派出|的派出|的下属|下属|的指定机构|所属的|下设|的下设|的所属|的委托|的上级|的领导|的监督机构|的下级|的办事机构)',r):continue
+        if src.count(q)!=1 or any(rx.search(q) for rx in (SKIP,EXTRA,FILTER)):continue
+        area,form,act=dept_parts(q)
+        matches.append(['指定领域的行政办理机关与行为' if act else '部门的职能领域与原文称谓',q,[len(area),len(form),len(act)]])
+    return max(matches,key=lambda z:bool(z[2][-1]),default=None)
+def dept_render(tag,kind,quote):
+    area,form,op=dept_parts(quote)
+    cond=f'inScope = true ∧ competent subject "{area}" "{form}" = some true'
+    if op:
+        cond+=f' ∧ action subject "{op}" = some true'
+    decl='(subject : Nat) (inScope : Bool) (competent : Nat → String → String → Option Bool)'
+    if op:decl+=' (action : Nat → String → Option Bool)'
+    arg='subject inScope competent'+(' action' if op else '')
+    pos=' (fun i _ => some (i == 1))' if op else ''
+    extra=f'''\nexample : dept_{tag} 1 true (fun _ _ _ => some true) (fun i _ => some (i == 2)) = false := by decide''' if op else ''
+    return f'''def dept_{tag} {decl} : Bool :=
+  decide ({cond})
+theorem rule_{tag} {decl} :
+    dept_{tag} {arg} = true ↔ {cond} := by simp [dept_{tag}]
+example : dept_{tag} 1 true (fun _ a f => some (a == "{area}" && f == "{form}")){pos} = true := by decide
+example : dept_{tag} 1 true (fun _ _ f => some (f == "其他机构")){pos} = false := by decide
+example : dept_{tag} 1 true (fun _ _ _ => none){pos} = false := by decide
+example : dept_{tag} 1 false (fun _ _ _ => some true){pos} = false := by decide{extra}'''
+
+REL_BIND={
+ '其所在单位':('单位','归属'),'所在单位':('单位','归属'),'本人所在单位':('单位','归属'),'所在学校':('学校','归属'),'所在企业':('企业','归属'),'所在组织':('组织','归属'),'所在机构':('机构','归属'),'所在社区':('社区','归属'),'所居住的社区':('社区','居住地'),
+ '用人单位':('单位','用工关系'),'用工单位':('单位','用工关系'),'工作单位':('单位','工作关系'),'原工作单位':('单位','原工作关系'),'原单位':('单位','原归属'),
+ '本单位':('单位','本单位'),'本部门':('部门','本部门'),'本系统':('系统','本系统'),'本机关':('机关','本机关'),'所属单位':('单位','隶属'),'所属部门':('部门','隶属'),'上级机关':('机关','上级'),'上级部门':('部门','上级'),'下级人民政府':('人民政府','下级'),'本级财政预算':('财政预算','本级'),'同级财政预算':('财政预算','同级'),'本级财政':('财政','本级'),'同级财政':('财政','同级'),
+ '会同有关部门':('部门','会同'),'会同其他有关部门':('部门','会同'),'会同相关部门':('部门','会同'),'会同有关单位':('单位','会同'),'会同其他部门':('部门','会同'),
+ '协调有关部门':('部门','协调'),'协助有关部门':('部门','协助'),'配合有关部门':('部门','配合'),'配合相关部门':('部门','配合'),'组织有关部门':('部门','组织'),'督促有关部门':('部门','督促'),'通知有关部门':('部门','通知'),'指导有关部门':('部门','指导'),'商有关部门':('部门','商议'),'征求有关部门意见':('部门','征求意见')}
+REL_MARK=re.compile('|'.join(sorted(REL_BIND,key=len,reverse=True)))
+REL_WORK={'会同','协调','协助','配合','组织','督促','通知','指导','商议','征求意见'}
+REL_LOCAL_KINDS={'条款指定单位与人员的关系','有关部门协作的角色与方向','本级和同级财政归属'}
+KINDS.update(REL_LOCAL_KINDS)
+REL_LOCAL_INTRO='''import Std
+
+/- 只核对主体间的关系。候选机构、人员、预算、主管主体和参照对象使用同一案件中已核实的标识。
+   归属按人员到单位查询，隶属按主管主体到所属单位查询。协作关系按原文动作从主办方指向相关方。
+   财政条款比较实有级别与参照级别，不由层级相同推出资金已经落实。未取得记录不认定关系成立。
+   代词所指、具体事由、时间和例外另核。 -/
+namespace LocalLaw.Supplement
+
+'''
+def rel_local_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    choices=[]
+    for m in REL_MARK.finditer(src):
+        q=m[0];left=src[:m.start()];right=src[m.end():]
+        if src.count(q)!=1 or any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):continue
+        if left.rfind('《')>left.rfind('》') or re.search('(?:非|除了|不得|不再|并非|是否|未|未能|不|无|未与|除|没有|不能|无需|不是|曾经|未经|禁止|不得以|原|非本|违反|拒绝|不予|其他|原来|曾在|一个|无固定|有无|变动|变更|另有|外地|离开|原来所在|与原|同意|无须|未按规定)$',left):continue
+        if re.match('以外|之外|另有|除外|不存在|不明|没有|解散|撤销|撤并|不具备|未|以外|变动|变更|撤消|解体|破产|被撤销|被吊销|组织法|关系终止|迁移|终止|的除外',right):continue
+        obj,op=REL_BIND[q]
+        if q.startswith('商') and re.search('工商|外商|协|经|工|电|从|磋',left[-1:]):continue
+        if op in REL_WORK and re.search('没有|不再|未能|未经|拒不|不予|拒绝|未按|未及时|不履行|是否|未予|禁止|不按照',re.split('[，。；：]',left)[-1]):continue
+        if op in ('本单位','本部门','本系统','本机关') and left.endswith(('基','成','样','标','副')):continue
+        kind='有关部门协作的角色与方向' if op in REL_WORK else '本级和同级财政归属' if obj.startswith('财政') else '条款指定单位与人员的关系'
+        choices.append([kind,q,[len(obj),len(op),int(op in REL_WORK)]])
+    return max(choices,key=lambda c:c[-1][-1],default=None)
+def rel_local_render(tag,kind,quote):
+    obj,op=REL_BIND[quote]
+    if obj.startswith('财政'):
+        return f'''def budgetMatch_{tag} (reference actual : Nat) (item : String) (sameJurisdiction : Bool) : Bool :=
+  decide (reference = actual ∧ item = "{obj}" ∧ sameJurisdiction = true)
+theorem rule_{tag} (r a : Nat) (k : String) (j : Bool) :
+    budgetMatch_{tag} r a k j = true ↔ r = a ∧ k = "{obj}" ∧ j = true := by simp [budgetMatch_{tag}]
+example : budgetMatch_{tag} 2 2 "{obj}" true = true := by decide
+example : budgetMatch_{tag} 2 3 "{obj}" true = false := by decide
+example : budgetMatch_{tag} 2 2 "{obj}" false = false := by decide'''
+    cond=f'category b "{obj}" = true ∧ relation a b "{op}" = some true'
+    if op=='会同':cond='a ≠ b ∧ '+cond
+    decl='(a b : Nat) (category : Nat → String → Bool) (relation : Nat → Nat → String → Option Bool)'
+    return f'''def linkedEntity_{tag} {decl} : Bool := decide ({cond})
+theorem rule_{tag} {decl} :
+    linkedEntity_{tag} a b category relation = true ↔ {cond} := by simp [linkedEntity_{tag}]
+example : linkedEntity_{tag} 2 3 (fun _ t => t == "{obj}") (fun x y _ => some (x == 2 && y == 3)) = true := by decide
+example : linkedEntity_{tag} 3 2 (fun _ t => t == "{obj}") (fun x y _ => some (x == 2 && y == 3)) = false := by decide
+example : linkedEntity_{tag} 2 3 (fun _ _ => true) (fun _ _ _ => none) = false := by decide'''
+
 INTRO='''import LocalLaw.AssignedOffices
 
 /- 仅核对引文指明的承办机构与办理环节。适用条件、管辖、授权、下一环节和法律后果另核。
@@ -208,6 +319,8 @@ open LocalLaw.AssignedOffices
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in REL_LOCAL_KINDS:return rel_local_render(tag,kind,quote)
+    if kind in DEPT_KINDS:return dept_render(tag,kind,quote)
     if kind in LOCAL_PARTY_KINDS:return local_party_render(tag,kind,quote)
     label,ctx,base,role,adverb,step,tail=named_stage_parse(quote) if kind in NAMED_ROLE_KINDS else parse(quote)
     assert label==kind

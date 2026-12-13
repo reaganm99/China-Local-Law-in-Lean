@@ -33,3 +33,29 @@ example : ¬ TransferRegistrationCompliant true false 10 31 := by
   decide
 
 end LocalLaw.«安徽省».«铜陵市».«铜陵市养犬管理条例»
+
+
+/- 《铜陵市养犬管理条例》
+铜陵市人民代表大会常务委员会 · 索引公布日 2022-12-07，施行日 2023-03-01
+https://flk.npc.gov.cn/detail?id=ff808181842c261c018560e338777f32
+-/
+
+namespace LocalLaw.«安徽省».«铜陵市».«铜陵市养犬管理条例».Extra23
+
+/- 原文
+第二十三条　养犬人、犬只经营机构、犬只收容场所、动物诊疗机构等发现犬只患有或者疑似患有狂犬病的，应当立即报告动物疫病预防控制机构，并迅速采取隔离等控制措施，防止疫情扩散。
+-/
+
+/- 报告与控制义务。养犬人及相关机构发现犬只确诊或疑似患病，立即报告动物疫病预防控制机构并迅速采取法定控制措施。 -/
+def dogDiseaseResponse (coveredActor confirmedDogCase suspectedDogCase
+    immediatelyReportsToAnimalDiseaseAgency rapidlyTakesControlMeasures : Bool) : Bool :=
+  !(coveredActor && (confirmedDogCase || suspectedDogCase)) ||
+  (immediatelyReportsToAnimalDiseaseAgency && rapidlyTakesControlMeasures)
+theorem suspectedDogDiseaseReportingIff (reportsPromptly respondsPromptly : Bool) :
+    dogDiseaseResponse true false true reportsPromptly respondsPromptly = true ↔
+    reportsPromptly = true ∧ respondsPromptly = true := by
+  simp [dogDiseaseResponse, Bool.and_eq_true]
+example : dogDiseaseResponse true false true true true = true := by decide
+example : dogDiseaseResponse true false true true false = false := by decide
+
+end LocalLaw.«安徽省».«铜陵市».«铜陵市养犬管理条例».Extra23

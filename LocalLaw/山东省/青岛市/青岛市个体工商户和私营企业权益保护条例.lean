@@ -48,3 +48,27 @@ example : expressVoluntarinessNoticeRequired true true true = false := by decide
 example : expressVoluntarinessNoticeRequired true false false = false := by decide
 
 end LocalLaw.«山东省».«青岛市».«青岛市个体工商户和私营企业权益保护条例»
+
+
+/- 《青岛市个体工商户和私营企业权益保护条例》
+青岛市人民代表大会常务委员会 · 索引公布日 2010-11-25
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161284682eb05a0
+-/
+
+namespace LocalLaw.«山东省».«青岛市».«青岛市个体工商户和私营企业权益保护条例».Extra18
+
+/- 原文
+第十八条　私营企业可以依照有关规定取得进出口经营权,可以与已经取得进出口经营权的企业联营或以委托代理等方式开展外贸业务。
+-/
+
+/- 私营企业外贸经营渠道。私营企业可依法取得进出口权，亦可同有进出口权企业联营或委托代理 -/
+def privateEnterpriseForeignTradeRoutes (privateEnterprise lawfulOwnTradeAuthorization authorizedTradePartner jointOperation entrustedAgency : Bool) : Bool :=
+  privateEnterprise && (lawfulOwnTradeAuthorization || (authorizedTradePartner && (jointOperation || entrustedAgency)))
+
+theorem privateEnterpriseForeignTradeRoutesBoundary :
+    privateEnterpriseForeignTradeRoutes true true true true true = true ∧ privateEnterpriseForeignTradeRoutes false true true true true = false := by decide
+
+example : privateEnterpriseForeignTradeRoutes true true true true true = true := by decide
+example : privateEnterpriseForeignTradeRoutes false true true true true = false := by decide
+
+end LocalLaw.«山东省».«青岛市».«青岛市个体工商户和私营企业权益保护条例».Extra18

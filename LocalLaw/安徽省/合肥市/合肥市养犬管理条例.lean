@@ -54,3 +54,27 @@ example : ¬ DogShelterRequired False False False False := by
   simp [DogShelterRequired]
 
 end LocalLaw.«安徽省».«合肥市».«合肥市养犬管理条例»
+
+
+/- 《合肥市养犬管理条例》
+合肥市人民代表大会常务委员会 · 索引公布日 2022-10-13，施行日 2022-11-01
+https://flk.npc.gov.cn/detail?id=ff808181844232f701844f8965713559
+-/
+
+namespace LocalLaw.«安徽省».«合肥市».«合肥市养犬管理条例».Extra17
+
+/- 原文
+第十七条　养犬登记证有效期为一年。期满后需要继续养犬的，养犬人应当在期满前三十日内，持犬只免疫证明和养犬登记证到公安机关规定的地点办理养犬登记延续手续。
+-/
+
+/- 全文。登记证一年有效，继续养犬在期满前30日内携证明与登记证至指定地点延续。 -/
+def dogCertificateValidityYears17 : Nat := 1
+def validDogRenewal17 (continuesDog immunizationProof registrationCertificate designatedSite : Bool)
+    (daysBeforeExpiry : Nat) : Bool :=
+  continuesDog && immunizationProof && registrationCertificate && designatedSite &&
+    decide (1 ≤ daysBeforeExpiry ∧ daysBeforeExpiry ≤ 30)
+theorem dogRenewalWindow17 : validDogRenewal17 true true true true 30 = true := by decide
+example : validDogRenewal17 true true true true 31 = false := by decide
+example : validDogRenewal17 true false true true 10 = false := by decide
+
+end LocalLaw.«安徽省».«合肥市».«合肥市养犬管理条例».Extra17

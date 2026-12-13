@@ -39,3 +39,23 @@ example : applicationDocumentsReady true true = true := by decide
 example : applicationDocumentsReady false false = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市城市规划条例»
+
+
+/- 《太原市城市规划条例》
+太原市人民代表大会常务委员会 · 施行日 2004-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612870c3202edb
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市城市规划条例».Extra48
+
+/- 原文
+第四十八条　擅自改变临时建设使用性质和进行出租、转让、交换、买卖、赠与的，其建筑物、构筑物或者其他设施予以拆除。
+-/
+
+/- 全文。临时建设擅改使用性质并实施出租、转让、交换、买卖或赠与的，设施予以拆除。 -/
+def temporaryDevelopmentRemoval48 (temporaryBuildingOrFacility unauthorizedUseChange rental transfer exchange sale gift : Bool) : Bool := temporaryBuildingOrFacility && unauthorizedUseChange && (rental || transfer || exchange || sale || gift)
+theorem temporaryDevelopmentRemoval48Positive : temporaryDevelopmentRemoval48 true true false false false true false = true := rfl
+example : temporaryDevelopmentRemoval48 true true false false false true false = true := rfl
+example : temporaryDevelopmentRemoval48 false true false false false true false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市城市规划条例».Extra48

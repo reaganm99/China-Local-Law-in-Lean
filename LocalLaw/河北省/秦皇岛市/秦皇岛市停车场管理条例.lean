@@ -57,3 +57,23 @@ example : roadBayMeasures true true .install = none := by decide
 example : roadBayMeasures false false .install = none := by decide
 
 end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市停车场管理条例»
+
+
+/- 《秦皇岛市停车场管理条例》
+秦皇岛市人民代表大会常务委员会 · 索引公布日 2024-07-30，施行日 2024-07-30
+https://flk.npc.gov.cn/detail?id=ff8081819150415e0191695cebe23a08
+-/
+
+namespace LocalLaw.«河北省».«秦皇岛市».«秦皇岛市停车场管理条例».Extra44
+
+/- 原文
+第四十四条　公共交通、道路客货运输车辆专用停车场的管理和危险物品运输车辆的停放管理，适用国家、省和本市其他有关规定。
+-/
+
+/- 全文。专用公交及客货运输停车场和危险物品运输车辆停车管理适用国家、省和本市其他规定。 -/
+def otherParkingRules44 (publicTransitDedicated roadPassengerFreightDedicated dangerousGoodsVehicle : Bool) : Bool := publicTransitDedicated || roadPassengerFreightDedicated || dangerousGoodsVehicle
+theorem otherParkingRules44Positive : otherParkingRules44 false false true = true := rfl
+example : otherParkingRules44 false false true = true := rfl
+example : otherParkingRules44 false false false = false := rfl
+
+end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市停车场管理条例».Extra44

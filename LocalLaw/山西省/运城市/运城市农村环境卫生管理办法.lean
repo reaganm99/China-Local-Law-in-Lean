@@ -48,3 +48,23 @@ example : ruralWasteForbidden .pile false false = true := by decide
 example : ruralWasteForbidden .scatter false true = false := by decide
 
 end LocalLaw.«山西省».«运城市».«运城市农村环境卫生管理办法»
+
+
+/- 《运城市农村环境卫生管理办法》
+运城市人民代表大会常务委员会 · 索引公布日 2026-08-07，施行日 2026-08-07
+https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a181b436841fef
+-/
+
+namespace LocalLaw.«山西省».«运城市».«运城市农村环境卫生管理办法».Extra26
+
+/- 原文
+第二十六条　县（市、区）人民政府自然资源主管部门将农村生活垃圾处理、公共厕所和农村污水处理等设施建设用地纳入土地利用总体规划、村庄规划和乡镇总体规划。
+-/
+
+/- 全文。县市区自然资源主管部门应将所列农村设施用地纳入土地利用总体规划、村庄规划和乡镇总体规划。 -/
+def ruralLandPlanRequirement26 (countyLevelNaturalResources facilityLand wasteTreatment publicToilet wastewater : Bool) : Bool := countyLevelNaturalResources && facilityLand && (wasteTreatment || publicToilet || wastewater)
+theorem ruralLandPlanRequirement26Positive : ruralLandPlanRequirement26 true true false true false = true := rfl
+example : ruralLandPlanRequirement26 true true false true false = true := rfl
+example : ruralLandPlanRequirement26 false true true false true = false := rfl
+
+end LocalLaw.«山西省».«运城市».«运城市农村环境卫生管理办法».Extra26

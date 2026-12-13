@@ -52,3 +52,23 @@ example : meetsVenueConditions false true true .exhibitionHall = true := by deci
 example : meetsVenueConditions true false true .other = false := by decide
 
 end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市山海关古城保护条例»
+
+
+/- 《秦皇岛市山海关古城保护条例》
+秦皇岛市人民代表大会常务委员会 · 索引公布日 2022-08-03，施行日 2022-09-01
+https://flk.npc.gov.cn/detail?id=ff80818182fdda2a01831601f0002b59
+-/
+
+namespace LocalLaw.«河北省».«秦皇岛市».«秦皇岛市山海关古城保护条例».Extra36
+
+/- 原文
+第三十六条　本条例所称"区"指山海关区；所称"镇人民政府、街道办事处"指山海关区相关镇人民政府、街道办事处；所称"保护规划"指《山海关历史文化名城保护规划》。
+-/
+
+/- 机关范围及术语。所称镇政府或街道办事处限山海关区相应机关，区为山海关区，保护规划为指定历史文化名城保护规划。 -/
+def coveredLocalAuthority36 (shanhaiguan relevantOffice townGovernment streetOffice : Bool) : Bool := shanhaiguan && relevantOffice && (townGovernment || streetOffice)
+theorem coveredLocalAuthority36Positive : coveredLocalAuthority36 true true false true = true := rfl
+example : coveredLocalAuthority36 true true false true = true := rfl
+example : coveredLocalAuthority36 false true true false = false := rfl
+
+end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市山海关古城保护条例».Extra36

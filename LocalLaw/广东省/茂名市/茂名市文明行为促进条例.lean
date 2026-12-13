@@ -93,3 +93,46 @@ example : publicSanitation true false false false = true := by decide
 example : publicSanitation true false true false = false := by decide
 
 end LocalLaw.«广东省».«茂名市».«茂名市文明行为促进条例»
+
+
+/- 《茂名市文明行为促进条例》
+茂名市人民代表大会常务委员会 · 索引公布日 2026-08-05，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a20ba81cc46f08
+-/
+
+namespace LocalLaw.«广东省».«茂名市».«茂名市文明行为促进条例».Extra19
+
+/- 原文
+第十九条　在维护网络文明方面，自觉遵守下列规定：
+（一）传播先进文化，抵制虚假、恐怖、暴力、色情、低俗等不良信息；
+（二）尊重知识产权，不剽窃他人作品；
+（三）尊重他人隐私，不窥探、传播他人私密信息；
+（四）文明互动，理性表达，抵制谩骂、侮辱、诽谤、恐吓、人肉搜索、恶意诋毁等网络暴力行为；
+（五）其他网络文明行为规范。
+-/
+
+/- 网络隐私和知识产权义务。网络文明要求尊重知识产权与隐私，禁止剽窃或窥探传播他人私密信息 -/
+def networkCivilityCompliance (onlineConduct plagiarizesWork intrudesOnPrivateInformation spreadsPrivateInformation : Bool) : Bool :=
+  onlineConduct && (plagiarizesWork || intrudesOnPrivateInformation || spreadsPrivateInformation)
+
+theorem networkCivilityComplianceBoundary :
+    networkCivilityCompliance true true true true = true ∧ networkCivilityCompliance false true true true = false := by decide
+
+example : networkCivilityCompliance true true true true = true := by decide
+example : networkCivilityCompliance false true true true = false := by decide
+
+/- 原文
+第二十六条　鼓励符合条件的公民无偿献血和依法自愿捐献人体细胞、人体组织、人体器官和遗体。
+-/
+
+/- 符合资格的公民捐献倡导。鼓励符合条件的公民无偿献血及依法自愿捐献条列人体材料或遗体 -/
+def qualifiedDonationEncouraged (eligibleCitizen bloodDonation unpaid listedNonBloodDonation voluntary lawful : Bool) : Bool :=
+  eligibleCitizen && ((bloodDonation && unpaid) || (listedNonBloodDonation && voluntary && lawful))
+
+theorem qualifiedDonationEncouragedBoundary :
+    qualifiedDonationEncouraged true true true true true true = true ∧ qualifiedDonationEncouraged false true true true true true = false := by decide
+
+example : qualifiedDonationEncouraged true true true true true true = true := by decide
+example : qualifiedDonationEncouraged false true true true true true = false := by decide
+
+end LocalLaw.«广东省».«茂名市».«茂名市文明行为促进条例».Extra19

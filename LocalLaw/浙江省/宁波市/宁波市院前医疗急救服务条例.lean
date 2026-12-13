@@ -58,3 +58,26 @@ example : prohibitedFacilityConduct false false false true false = true := by de
 example : prohibitedFacilityConduct false false false false false = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市院前医疗急救服务条例»
+
+
+/- 《宁波市院前医疗急救服务条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2024-10-14，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601931a835d1b09f0
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市院前医疗急救服务条例».Extra31
+
+/- 原文
+第三十一条　教育、公安、民政、交通运输、文广旅游、体育、商务、综合行政执法、应急管理、消防救援等部门，以及医疗卫生、养老服务、婴幼儿照护、快递物流、外卖配送、物业管理、矿山、建筑、电力、危险化学品等行业单位，应当组织重点岗位人员参加社会公众急救培训，并按照相关规定达到救护员持证比例。
+-/
+
+/- 重点岗位应急培训责任。所列部门和行业单位组织重点岗位公共急救培训并达到规定持证比例。 -/
+def emergencyTrainingCompliance (listedDepartmentOrIndustry keyJobPosition organizesPublicFirstAidTraining achievesRequiredCertificateRatio : Bool) : Bool :=
+  !(listedDepartmentOrIndustry && keyJobPosition) || (organizesPublicFirstAidTraining && achievesRequiredCertificateRatio)
+theorem emergencyTrainingComplianceRequired (organizesPublicFirstAidTraining achievesRequiredCertificateRatio : Bool) :
+    emergencyTrainingCompliance true true organizesPublicFirstAidTraining achievesRequiredCertificateRatio = true ↔ organizesPublicFirstAidTraining = true ∧ achievesRequiredCertificateRatio = true := by
+  simp [emergencyTrainingCompliance, Bool.and_eq_true]
+example : emergencyTrainingCompliance true true true true = true := by decide
+example : emergencyTrainingCompliance true true false true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市院前医疗急救服务条例».Extra31

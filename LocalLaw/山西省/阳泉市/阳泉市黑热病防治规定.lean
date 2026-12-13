@@ -83,3 +83,27 @@ example : ¬ listedBreachCorrection true .other := by
   decide
 
 end LocalLaw.«山西省».«阳泉市».«阳泉市黑热病防治规定»
+
+
+/- 《阳泉市黑热病防治规定》
+阳泉市人民代表大会常务委员会 · 索引公布日 2020-12-15，施行日 2020-12-15
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880177fc4a3e88160a
+-/
+
+namespace LocalLaw.«山西省».«阳泉市».«阳泉市黑热病防治规定».Extra10
+
+/- 原文
+第十条　犬只经营、诊疗机构发现犬只患有或者疑似患有内脏利什曼病时,应当立即向所在地市、县（区）人民政府农业农村部门报告，并依法采取隔离等控制措施，防止疫情扩散，不得随意丢弃病死犬只或者犬只病理组织。
+-/
+
+/- 患病或疑似患病的报告义务。犬只经营诊疗机构发现患病或疑似患病应立即报所在地市或县区农业农村部门 -/
+def dogDiseaseNotification (canineBusinessOrClinic diagnosedDisease suspectedDisease immediateReport cityAgricultureAuthority countyDistrictAgricultureAuthority : Bool) : Bool :=
+  canineBusinessOrClinic && (diagnosedDisease || suspectedDisease) && immediateReport && (cityAgricultureAuthority || countyDistrictAgricultureAuthority)
+
+theorem dogDiseaseNotificationBoundary :
+    dogDiseaseNotification true true true true true true = true ∧ dogDiseaseNotification true true true false true true = false := by decide
+
+example : dogDiseaseNotification true true true true true true = true := by decide
+example : dogDiseaseNotification true true true false true true = false := by decide
+
+end LocalLaw.«山西省».«阳泉市».«阳泉市黑热病防治规定».Extra10

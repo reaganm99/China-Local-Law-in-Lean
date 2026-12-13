@@ -243,3 +243,46 @@ example : penaltyReference true true = true := by decide
 example : penaltyReference true false = false := by decide
 
 end LocalLaw.«宁夏回族自治区».«银川市».«银川市防空地下室建设和管理办法»
+
+
+/- 《银川市防空地下室建设和管理办法》
+银川市人民代表大会常务委员会 · 索引公布日 2024-01-30，施行日 2024-01-30
+https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dd02dc0153a36
+-/
+
+namespace LocalLaw.«宁夏回族自治区».«银川市».«银川市防空地下室建设和管理办法».Extra2
+
+/- 原文
+第二条　本办法所称防空地下室是指结合住宅、旅馆、招待所、商店、院校和办公、科研、医疗等民用建筑修建的战时可用于防空的地下室。
+-/
+
+/- 结合民用建筑修建的地下室范围。结合条列民用建筑修建并在法定用途条件下可用于防空的地下室属本办法范围 -/
+def civilDefenseBasementScope (basement attachedToListedCivilBuilding designatedCivilDefenseUse : Bool) : Bool :=
+  basement && attachedToListedCivilBuilding && designatedCivilDefenseUse
+
+theorem civilDefenseBasementScopeBoundary :
+    civilDefenseBasementScope true true true = true ∧ civilDefenseBasementScope true true false = false := by decide
+
+example : civilDefenseBasementScope true true true = true := by decide
+example : civilDefenseBasementScope true true false = false := by decide
+
+/- 原文
+第十九条　防空地下室的维护管理应当达到下列标准：
+（一）工程结构完好；
+（二）工程内部环境整洁，无渗漏水，空气、饮水符合卫生要求；
+（三）防护密闭设备、设施性能良好，风、水、电系统工作正常；
+（四）金属、木质部件无锈蚀、损坏；
+（五）进出口道路畅通，消防设施、孔口伪装设备完好。
+-/
+
+/- 维护管理的卫生标准。地下室维护管理须保持内部环境整洁无渗漏且符合空气和饮水卫生要求 -/
+def basementSanitationMaintenance (coveredBasement cleanInterior noWaterLeakage airAndDrinkingWaterHygiene : Bool) : Bool :=
+  coveredBasement && cleanInterior && noWaterLeakage && airAndDrinkingWaterHygiene
+
+theorem basementSanitationMaintenanceBoundary :
+    basementSanitationMaintenance true true true true = true ∧ basementSanitationMaintenance true true true false = false := by decide
+
+example : basementSanitationMaintenance true true true true = true := by decide
+example : basementSanitationMaintenance true true true false = false := by decide
+
+end LocalLaw.«宁夏回族自治区».«银川市».«银川市防空地下室建设和管理办法».Extra2

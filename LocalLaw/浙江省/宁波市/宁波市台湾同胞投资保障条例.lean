@@ -41,3 +41,41 @@ example : inspectionOrParticipationProhibited false false true false false = tru
 example : inspectionOrParticipationProhibited false false false false false = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市台湾同胞投资保障条例»
+
+
+/- 《宁波市台湾同胞投资保障条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2020-06-05，施行日 2020-06-05
+https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0173137d4e792ae4
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市台湾同胞投资保障条例».Extra22
+
+/- 原文
+第二十二条　台湾同胞投资者持《台湾居民来往大陆通行证》来往宁波市。\
+-/
+
+/- 来往通行证。台湾投资者来往宁波须持台湾居民来往大陆通行证。 -/
+def taiwanInvestorTravelDocument (taiwanInvestor travelsToOrFromNingbo holdsMainlandTravelPermit : Bool) : Bool :=
+  !(taiwanInvestor && travelsToOrFromNingbo) || (holdsMainlandTravelPermit)
+theorem taiwanInvestorTravelDocumentRequired (holdsMainlandTravelPermit : Bool) :
+    taiwanInvestorTravelDocument true true holdsMainlandTravelPermit = true ↔ holdsMainlandTravelPermit = true := by
+  simp [taiwanInvestorTravelDocument]
+example : taiwanInvestorTravelDocument true true true = true := by decide
+example : taiwanInvestorTravelDocument true true false = false := by decide
+
+/- 原文
+第二十三条　在宁波市投资的台湾同胞和其随行眷属以及受聘于台湾同胞投资企业的台湾员工（以下简称住甬台胞），在宁波市购房、住宿、医疗、交通、通讯等方面的生活消费享有与宁波市居民同等待遇。
+-/
+
+/- 生活消费同等待遇。在甬投资者、随行眷属及台资企业台湾员工，在所列本地生活消费享同等待遇。 -/
+def taiwanResidentEqualTreatment (localConsumption investor accompanyingFamily employeeInTaiwanEnterprise
+    coveredConsumption : Bool) : Bool :=
+  localConsumption && (investor || accompanyingFamily || employeeInTaiwanEnterprise) && coveredConsumption
+theorem accompanyingRelativeEqualTreatment (localConsumption coveredConsumption : Bool) :
+    taiwanResidentEqualTreatment localConsumption false true false coveredConsumption = true ↔
+    localConsumption = true ∧ coveredConsumption = true := by
+  simp [taiwanResidentEqualTreatment, Bool.and_eq_true]
+example : taiwanResidentEqualTreatment true false false true true = true := by decide
+example : taiwanResidentEqualTreatment true false false false true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市台湾同胞投资保障条例».Extra22

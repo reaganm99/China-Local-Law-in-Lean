@@ -47,3 +47,23 @@ example : weatherInformationFineAllowed true false false 50001 = false := by dec
 example : weatherInformationFineAllowed false false false 100 = false := by decide
 
 end LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州气象灾害防御条例»
+
+
+/- 《湘西土家族苗族自治州气象灾害防御条例》
+湘西土家族苗族自治州人民代表大会常务委员会 · 索引公布日 2019-01-21，施行日 2019-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef
+-/
+
+namespace LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州气象灾害防御条例».Extra35
+
+/- 原文
+第三十五条　【实施日期】本条例自2019年3月1日起施行。
+-/
+
+/- 施行日。本条例自2019年3月1日起施行。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def weatherArticleInEffectFrom35 (date : Nat) : Bool := decide (20190301 ≤ date)
+theorem weatherStart35 : weatherArticleInEffectFrom35 20190301 = true := by decide
+example : weatherArticleInEffectFrom35 20190302 = true := by decide
+example : weatherArticleInEffectFrom35 20190228 = false := by decide
+
+end LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州气象灾害防御条例».Extra35

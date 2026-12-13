@@ -53,3 +53,28 @@ example : outerRoadLandWidthCm 150 = 150 := by decide
 example : outerRoadLandWidthCm 70 ≠ 70 := by decide
 
 end LocalLaw.«河南省».«郑州市».«郑州市公路路政管理条例»
+
+
+/- 《郑州市公路路政管理条例》
+郑州市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161284851cf0760
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161284851cf0760
+-/
+
+namespace LocalLaw.«河南省».«郑州市».«郑州市公路路政管理条例».Extra10
+
+/- 原文
+第十条　在大型公路桥梁上下游各二百米范围内不得采挖砂石、修筑堤坝、倾倒垃圾、压缩或扩宽河床、进行爆破作业等妨碍桥梁安全畅通的行为。
+在公路隧道上方和洞口外一百米范围内不得任意取土、采石、伐木、烧窑、刷坡、爆破等妨碍隧道安全畅通的行为。
+-/
+
+/- 道路桥隧保护范围的活动禁令。大型公路桥梁与公路隧道法定保护范围内分别不得从事危及安全畅通的作业 -/
+def roadStructureProtectionAreaBan (largeBridge bridgeProtectionArea roadTunnel tunnelProtectionArea activityThreatensSafetyOrFlow : Bool) : Bool :=
+  ((largeBridge && bridgeProtectionArea) || (roadTunnel && tunnelProtectionArea)) && activityThreatensSafetyOrFlow
+
+theorem roadStructureProtectionAreaBanBoundary :
+    roadStructureProtectionAreaBan true true true true true = true ∧ roadStructureProtectionAreaBan true true true true false = false := by decide
+
+example : roadStructureProtectionAreaBan true true true true true = true := by decide
+example : roadStructureProtectionAreaBan true true true true false = false := by decide
+
+end LocalLaw.«河南省».«郑州市».«郑州市公路路政管理条例».Extra10

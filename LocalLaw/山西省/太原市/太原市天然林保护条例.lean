@@ -41,3 +41,23 @@ example : meetsPenaltyRequirements true true 700 1400 := by unfold meetsPenaltyR
 example : ¬ meetsPenaltyRequirements true true 700 1401 := by unfold meetsPenaltyRequirements; decide
 
 end LocalLaw.«山西省».«太原市».«太原市天然林保护条例»
+
+
+/- 《太原市天然林保护条例》
+太原市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016128795f6b36a7
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128795f6b36a7
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市天然林保护条例».Extra19
+
+/- 原文
+第十九条　在天然林保护范围内，严格限制勘查、开采矿藏和各项建设工程。
+-/
+
+/- 全文。天然林保护范围内严格限制矿产勘查开采及建设工程。 -/
+def forestDevelopmentRestriction19 (withinNaturalForestProtection mineralExploration mining construction : Bool) : Bool := withinNaturalForestProtection && (mineralExploration || mining || construction)
+theorem forestDevelopmentRestriction19Positive : forestDevelopmentRestriction19 true false false true = true := rfl
+example : forestDevelopmentRestriction19 true false false true = true := rfl
+example : forestDevelopmentRestriction19 false false false true = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市天然林保护条例».Extra19

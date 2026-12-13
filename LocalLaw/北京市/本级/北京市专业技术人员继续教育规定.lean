@@ -88,3 +88,41 @@ example : ¬ appealHandledWithinDeadline 30 31 := by simp [appealHandledWithinDe
 example : ¬ appealHandledWithinDeadline 31 30 := by simp [appealHandledWithinDeadline]
 
 end LocalLaw.«北京市».«专业技术人员继续教育»
+
+
+/- 《北京市专业技术人员继续教育规定》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161286f50832d77
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f50832d77
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市专业技术人员继续教育规定».Extra4
+
+/- 原文
+第四条　继续教育的主要任务是对专业技术人员进行新理论、新技术、新知识、新方法的教育；进行专业技术职务任职和晋职的培训；进行培养专业技术骨干和学科带头人的培训。
+-/
+
+/- 继续教育主要培训范围。覆盖专业技术新知识方法、任职晋职、专业骨干和学科带头人培养 -/
+def continuingProfessionalEducationTasks (professionalTechnicalStaff newTechnicalLearning appointmentPromotionTraining trainTechnicalLeaders : Bool) : Bool :=
+  professionalTechnicalStaff && (newTechnicalLearning || appointmentPromotionTraining || trainTechnicalLeaders)
+
+theorem continuingProfessionalEducationTasksBoundary :
+    continuingProfessionalEducationTasks true true true true = true ∧ continuingProfessionalEducationTasks false true true true = false := by decide
+
+example : continuingProfessionalEducationTasks true true true true = true := by decide
+example : continuingProfessionalEducationTasks false true true true = false := by decide
+
+/- 原文
+第十八条　专业技术人员违反本规定，无正当理由不参加单位统一安排的继续教育，或者在学习期间违反学习纪律和制度，由其所在单位视情节轻重予以批评教育或者追偿学习经费。
+-/
+
+/- 单位批评教育或追偿条件。无正当理由不参加统一继续教育或在学习期间违反纪律制度的，单位视情节批评或追偿 -/
+def professionalTrainingCostRecovery (professionalTechnicalStaff organizedByEmployer absence justified duringStudy breachesStudyDiscipline : Bool) : Bool :=
+  professionalTechnicalStaff && ((organizedByEmployer && absence && !justified) || (duringStudy && breachesStudyDiscipline))
+
+theorem professionalTrainingCostRecoveryBoundary :
+    professionalTrainingCostRecovery true true true true true true = true ∧ professionalTrainingCostRecovery true true true true true false = false := by decide
+
+example : professionalTrainingCostRecovery true true true true true true = true := by decide
+example : professionalTrainingCostRecovery true true true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市专业技术人员继续教育规定».Extra4

@@ -32,3 +32,33 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«陕西省».«商洛市».«草案征求意见»
+
+
+/- 《商洛市制定地方性法规条例》
+商洛市人民代表大会 · 索引公布日 2025-04-14，施行日 2025-04-14
+https://flk.npc.gov.cn/detail?id=ff808181968021090196b293bee11f78
+-/
+
+namespace LocalLaw.«陕西省».«商洛市».«商洛市制定地方性法规条例».Extra51
+
+/- 原文
+第五十一条　市地方性法规，在本市行政区域内适用。
+-/
+
+/- 全文。市地方性法规在本市行政区域内适用。 -/
+def localRuleTerritorialScope51 (municipalLocalRegulation inMunicipalAdministrativeArea : Bool) : Bool := municipalLocalRegulation && inMunicipalAdministrativeArea
+theorem localRuleTerritorialScope51Positive : localRuleTerritorialScope51 true true = true := rfl
+example : localRuleTerritorialScope51 true true = true := rfl
+example : localRuleTerritorialScope51 true false = false := rfl
+
+/- 原文
+第七十五条　政府规章的备案审查程序按市人大常委会关于规范性文件备案审查相关规定执行。
+-/
+
+/- 全文。政府规章按市人大常委会有关规范性文件备案审查规定执行。 -/
+def governmentRuleReview75 (governmentRule filingReview underMunicipalStandingCommitteeNormativeDocumentRules : Bool) : Bool := governmentRule && filingReview && underMunicipalStandingCommitteeNormativeDocumentRules
+theorem governmentRuleReview75Positive : governmentRuleReview75 true true true = true := rfl
+example : governmentRuleReview75 true true true = true := rfl
+example : governmentRuleReview75 true true false = false := rfl
+
+end LocalLaw.«陕西省».«商洛市».«商洛市制定地方性法规条例».Extra51

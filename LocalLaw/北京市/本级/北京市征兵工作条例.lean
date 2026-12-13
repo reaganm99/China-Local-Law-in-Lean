@@ -33,3 +33,28 @@ example : (amount41 1 199999, amount41 1 200000, amount41 1 500000, amount41 1 5
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市征兵工作条例»
+
+
+/- 《北京市征兵工作条例》
+北京市人民代表大会常务委员会 · 施行日 2003-07-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280be3d24c9b
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市征兵工作条例».Extra3
+
+/- 原文
+第三条　保卫祖国、抵抗侵略是每个公民的神圣职责。依法服兵役是公民的光荣义务。
+依法做好征兵工作，是加强部队建设、巩固国防的一项重要任务，是全社会的共同责任。
+-/
+
+/- 公民法定义务的主体及法定范围。公民依法负有服兵役义务，依法做好征兵工作为社会共同责任 -/
+def lawfulCitizenServiceDuty (citizen statutoryServiceConditions : Bool) : Bool :=
+  citizen && statutoryServiceConditions
+
+theorem lawfulCitizenServiceDutyBoundary :
+    lawfulCitizenServiceDuty true true = true ∧ lawfulCitizenServiceDuty true false = false := by decide
+
+example : lawfulCitizenServiceDuty true true = true := by decide
+example : lawfulCitizenServiceDuty true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市征兵工作条例».Extra3

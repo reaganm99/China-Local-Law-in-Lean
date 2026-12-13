@@ -44,3 +44,33 @@ example : eventTrafficConsultationComplete true true false true true = true := b
 example : eventTrafficConsultationComplete true true false true false = false := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市轨道交通条例»
+
+
+/- 《苏州市轨道交通条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2022-10-12，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181842c261c018435dcdbde1907
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市轨道交通条例».Extra6
+
+/- 原文
+第六条　市、县级市（区）人民政府确定的轨道交通经营单位具体实施轨道交通的建设、运营及其相关的综合开发工作，并按照本条例的授权实施行政处罚。
+-/
+
+/- 单位职责和处罚权限。市、县级市区政府确定的经营单位具体实施轨道交通建设、运营及相关综合开发，行政处罚依条例授权实施。 -/
+def railOperatorMandate (governmentDesignated carriesOutConstruction operates developsRelatedProjects : Bool) : Bool :=
+  governmentDesignated && carriesOutConstruction && operates && developsRelatedProjects
+
+def railOperatorPenaltyAuthority (governmentDesignated authorizedByRegulation : Bool) : Bool :=
+  governmentDesignated && authorizedByRegulation
+
+theorem railOperatorPenaltyAuthorityIff (governmentDesignated authorizedByRegulation : Bool) :
+    railOperatorPenaltyAuthority governmentDesignated authorizedByRegulation = true ↔
+    governmentDesignated = true ∧ authorizedByRegulation = true := by
+  simp [railOperatorPenaltyAuthority, Bool.and_eq_true]
+
+example : railOperatorPenaltyAuthority true true = true := by decide
+example : railOperatorPenaltyAuthority true false = false := by decide
+example : railOperatorMandate true true false true = false := by decide
+
+end LocalLaw.«江苏省».«苏州市».«苏州市轨道交通条例».Extra6

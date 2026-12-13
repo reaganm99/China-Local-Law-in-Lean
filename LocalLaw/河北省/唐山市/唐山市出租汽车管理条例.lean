@@ -60,3 +60,26 @@ example : ¬ automaticExpiryAndExit 7 599999 := by
   decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市出租汽车管理条例»
+
+
+/- 《唐山市出租汽车管理条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2026-07-24，施行日 2026-11-01
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea019ff8d9f5a10ed0
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市出租汽车管理条例».Extra29
+
+/- 原文
+第二十九条　在机场、车站、码头、商场、医院、旅游景区、旅游集散地等大型公共场所，由市、县级人民政府规划建设有明显标志的出租汽车专用通道或者候客区域，并负责设施养护、环境卫生、营运秩序、安全生产等。
+-/
+
+/- 大型公共地点出租车区。市县政府在大型公共场所规划建设明显标志专用通道或候客区，并负责养护卫生、秩序安全。 -/
+def publicTaxiStandAdministration (coveredMajorPublicVenue municipalOrCountyGovernmentPlansAndBuilds markedLaneOrWaitingArea facilityMaintenance environmentalSanitation operatingOrder workSafety : Bool) : Bool :=
+  !(coveredMajorPublicVenue) || (municipalOrCountyGovernmentPlansAndBuilds && markedLaneOrWaitingArea && facilityMaintenance && environmentalSanitation && operatingOrder && workSafety)
+theorem publicTaxiStandAdministrationRequired (municipalOrCountyGovernmentPlansAndBuilds markedLaneOrWaitingArea facilityMaintenance environmentalSanitation operatingOrder workSafety : Bool) :
+    publicTaxiStandAdministration true municipalOrCountyGovernmentPlansAndBuilds markedLaneOrWaitingArea facilityMaintenance environmentalSanitation operatingOrder workSafety = true ↔ municipalOrCountyGovernmentPlansAndBuilds = true ∧ markedLaneOrWaitingArea = true ∧ facilityMaintenance = true ∧ environmentalSanitation = true ∧ operatingOrder = true ∧ workSafety = true := by
+  simp [publicTaxiStandAdministration, Bool.and_eq_true, and_assoc]
+example : publicTaxiStandAdministration true true true true true true true = true := by decide
+example : publicTaxiStandAdministration true false true true true true true = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市出租汽车管理条例».Extra29

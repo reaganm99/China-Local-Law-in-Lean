@@ -62,3 +62,27 @@ example : ¬ assetDisclosureCompliant true false true false false := by
   decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市农村集体资产管理条例»
+
+
+/- 《唐山市农村集体资产管理条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2010-10-08，施行日 2010-10-08
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161287185e82f98
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市农村集体资产管理条例».Extra5
+
+/- 原文
+第五条　农村集体资产属于该集体经济组织的全体成员集体所有。农村集体经济组织成员对本组织的资产有经营、监督、管理的权利和保护的义务。
+-/
+
+/- 集体资产成员权与保护义务。本组织全体成员集体所有农村集体资产，成员有经营监督管理权并负有保护义务 -/
+def rightsAndProtectionDutyOfMember (ruralCollectiveAsset memberOfOwningCollective : Bool) : Bool :=
+  ruralCollectiveAsset && memberOfOwningCollective
+
+theorem rightsAndProtectionDutyOfMemberBoundary :
+    rightsAndProtectionDutyOfMember true true = true ∧ rightsAndProtectionDutyOfMember true false = false := by decide
+
+example : rightsAndProtectionDutyOfMember true true = true := by decide
+example : rightsAndProtectionDutyOfMember true false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市农村集体资产管理条例».Extra5

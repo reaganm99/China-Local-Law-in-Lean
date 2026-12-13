@@ -68,3 +68,27 @@ example : ¬ MustUsePlanningProcedure false true .administrativeBoundary := by
   simp [MustUsePlanningProcedure]
 
 end LocalLaw.«辽宁省».«大连市».«大连市医疗卫生设施规划建设条例»
+
+
+/- 《大连市医疗卫生设施规划建设条例》
+大连市人民代表大会常务委员会 · 索引公布日 2017-04-28，施行日 2017-07-01
+https://flk.npc.gov.cn/detail?id=ff808081736ba7420173f1e4e2194732
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市医疗卫生设施规划建设条例».Extra8
+
+/- 原文
+第八条　编制医疗卫生设施规划，应当按照国家相关技术规范和标准，以本行政区域内服务人口数量和规模为基础，综合考虑经济发展状况、地理条件、医疗卫生服务水平以及中医医疗、新型医疗技术应用、医养结合等对医疗卫生设施的需求等因素，合理规划医疗卫生资源的分配和布局。
+-/
+
+/- 设施规划的人口基础及综合考量。规划以辖区服务人口为基础并综合考虑经济地理与服务需求等因素，依国家标准合理分配布局 -/
+def healthCareResourcePlanning (underNationalStandards basedOnServicePopulation considersEconomyGeography considersServiceDemand : Bool) : Bool :=
+  underNationalStandards && basedOnServicePopulation && considersEconomyGeography && considersServiceDemand
+
+theorem healthCareResourcePlanningBoundary :
+    healthCareResourcePlanning true true true true = true ∧ healthCareResourcePlanning true true true false = false := by decide
+
+example : healthCareResourcePlanning true true true true = true := by decide
+example : healthCareResourcePlanning true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市医疗卫生设施规划建设条例».Extra8

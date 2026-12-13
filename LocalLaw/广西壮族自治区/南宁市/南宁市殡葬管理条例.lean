@@ -51,3 +51,23 @@ example : interimFuneralRulesRepealedBy 20000901 = true := by decide
 example : interimFuneralRulesRepealedBy 20000831 = false := by decide
 
 end LocalLaw.«广西壮族自治区».«南宁市».«南宁市殡葬管理条例»
+
+
+/- 《南宁市殡葬管理条例》
+南宁市人民代表大会常务委员会 · 索引公布日 2026-04-03，施行日 2026-04-03
+https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dbdd3a4390c7e
+-/
+
+namespace LocalLaw.«广西壮族自治区».«南宁市».«南宁市殡葬管理条例».Extra10
+
+/- 原文
+第十条　因患传染病死亡的，依照《中华人民共和国传染病防治法》的有关规定处理。
+-/
+
+/- 法定程序转引。传染病致死事项依法适用传染病防治法。 -/
+def communicableDiseaseDeathReferral10 (personDied communicableDiseaseCausedDeath followsCommunicableDiseaseLaw : Bool) : Bool := personDied && communicableDiseaseCausedDeath && followsCommunicableDiseaseLaw
+theorem communicableDiseaseDeathReferral10Positive : communicableDiseaseDeathReferral10 true true true = true := rfl
+example : communicableDiseaseDeathReferral10 true true true = true := rfl
+example : communicableDiseaseDeathReferral10 true false true = false := rfl
+
+end LocalLaw.«广西壮族自治区».«南宁市».«南宁市殡葬管理条例».Extra10

@@ -50,3 +50,48 @@ example : eligibleFundUse false true true .renewal = true := by decide
 example : eligibleFundUse true false true .routineRepair = false := by decide
 
 end LocalLaw.«辽宁省».«鞍山市».«鞍山市城市房产管理条例»
+
+
+/- 《鞍山市城市房产管理条例》
+鞍山市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127fa61f03b2a
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa61f03b2a
+-/
+
+namespace LocalLaw.«辽宁省».«鞍山市».«鞍山市城市房产管理条例».Extra38
+
+/- 原文
+第三十八条　违反本条例第二十三条、第二十四条、第二十五条规定造成房屋设施损坏或严重影响房屋安全的，由房产行政主管部门责令责任人赔偿损失，并处以房产价值5%\~10%的罚款。
+-/
+
+/- 赔偿及房产价值比例罚款。违反第二十三至二十五条之一造成房屋设施损坏或严重影响安全的，责令赔偿并处房产价值百分之五至十罚款 -/
+def propertyDamageFineEligible (listedViolation damageOrSeriousHazard : Bool) (ratePerMille : Nat) : Bool :=
+  listedViolation && damageOrSeriousHazard && decide (50 ≤ ratePerMille ∧ ratePerMille ≤ 100)
+
+theorem propertyFineRateBounds :
+    propertyDamageFineEligible true true 50 = true ∧
+    propertyDamageFineEligible true true 100 = true ∧
+    propertyDamageFineEligible true true 101 = false := by decide
+
+example : propertyDamageFineEligible true true 75 = true := by decide
+example : propertyDamageFineEligible true false 75 = false := by decide
+
+/- 原文
+第四十四条　海城市、台安县、岫岩满族自治县参照执行本条例。
+-/
+
+/- 参照执行的行政区。海城市、台安县及岫岩满族自治县参照执行本条例 -/
+inductive ReferenceTerritory where
+  | haicheng | taian | xiuyan | other
+
+def propertyRegulationAppliesByReference : ReferenceTerritory → Bool
+  | .other => false
+  | _ => true
+
+theorem propertyReferenceTerritory :
+    propertyRegulationAppliesByReference .taian = true ∧
+    propertyRegulationAppliesByReference .other = false := by decide
+
+example : propertyRegulationAppliesByReference .haicheng = true := by decide
+example : propertyRegulationAppliesByReference .other = false := by decide
+
+end LocalLaw.«辽宁省».«鞍山市».«鞍山市城市房产管理条例».Extra38

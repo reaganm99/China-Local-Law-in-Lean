@@ -42,3 +42,43 @@ example : mayAdjustTemporaryRoadOccupation true false false = false := by decide
 example : mayAdjustTemporaryRoadOccupation false true true = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市市政设施管理条例»
+
+
+/- 《大同市市政设施管理条例》
+大同市人民代表大会常务委员会 · 索引公布日 2025-04-02，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f12760196a4eb5d2a1913
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市市政设施管理条例».Extra7
+
+/- 原文
+第七条　市政设施建设资金以政府投入为主，通过多种渠道筹集。
+-/
+
+/- 全文。市政设施资金以政府投入为主，多渠道筹集。 -/
+def municipalFundingStructure7 (municipalInfrastructure governmentPrimary multipleChannels : Bool) : Bool := municipalInfrastructure && governmentPrimary && multipleChannels
+theorem municipalFundingStructure7Positive : municipalFundingStructure7 true true true = true := rfl
+example : municipalFundingStructure7 true true true = true := rfl
+example : municipalFundingStructure7 true false true = false := rfl
+
+/- 原文
+第十九条　城市道路是指城市供车辆、行人通行的，具备一定技术条件的道路、桥梁及其附属设施。
+-/
+
+/- 全文。城市道路包括满足技术和通行条件的道路、桥梁及其附属设施。 -/
+def urbanRoadDefinition19 (urban availableForTraffic technicalConditions road bridge accessory : Bool) : Bool := urban && availableForTraffic && technicalConditions && (road || bridge || accessory)
+theorem urbanRoadDefinition19Positive : urbanRoadDefinition19 true true true false true false = true := rfl
+example : urbanRoadDefinition19 true true true false true false = true := rfl
+example : urbanRoadDefinition19 true false true true false false = false := rfl
+
+/- 原文
+第四十一条　城市照明设施是指用于城市照明的照明器具以及配电、监控、节能等系统的设备和附属设施等。
+-/
+
+/- 全文。城市照明包括照明器具、配电、监控、节能系统设备及附属设施。 -/
+def lightingFacility41 (urbanLighting purposeLighting purposeDistribution purposeMonitoring purposeSaving otherAccessory : Bool) : Bool := urbanLighting && (purposeLighting || purposeDistribution || purposeMonitoring || purposeSaving || otherAccessory)
+theorem lightingFacility41Positive : lightingFacility41 true false true false false false = true := rfl
+example : lightingFacility41 true false true false false false = true := rfl
+example : lightingFacility41 false true false false false false = false := rfl
+
+end LocalLaw.«山西省».«大同市».«大同市市政设施管理条例».Extra7

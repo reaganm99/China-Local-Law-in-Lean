@@ -284,3 +284,26 @@ example : officialDisciplineRule true false = false := by decide
 example : officialDisciplineRule false false = true := by decide
 
 end LocalLaw.«吉林省».«长春市».«长春市公共交通治安管理条例»
+
+
+/- 《长春市公共交通治安管理条例》
+长春市人民代表大会常务委员会 · 索引公布日 2025-04-02，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f1276019666afb4227d8a
+-/
+
+namespace LocalLaw.«吉林省».«长春市».«长春市公共交通治安管理条例».Extra19
+
+/- 原文
+第十九条　城市轨道交通车站、汽车客运站应当配备防毒面具、空气呼吸机、防爆毯、防爆罐、防护服等必要的防护防爆器材和装备。
+-/
+
+/- 站点必要防护装备义务。轨道交通车站和汽车客运站须配备必要的防护防爆器材。仅建模场所与配置义务。 -/
+def publicTransitProtectiveEquipmentCompliance (urbanRailOrPassengerCoachStation necessaryProtectiveAndExplosionProtectionEquipment : Bool) : Bool :=
+  !(urbanRailOrPassengerCoachStation) || (necessaryProtectiveAndExplosionProtectionEquipment)
+theorem publicTransitProtectiveEquipmentComplianceRequired (necessaryProtectiveAndExplosionProtectionEquipment : Bool) :
+    publicTransitProtectiveEquipmentCompliance true necessaryProtectiveAndExplosionProtectionEquipment = true ↔ necessaryProtectiveAndExplosionProtectionEquipment = true := by
+  simp [publicTransitProtectiveEquipmentCompliance]
+example : publicTransitProtectiveEquipmentCompliance true true = true := by decide
+example : publicTransitProtectiveEquipmentCompliance true false = false := by decide
+
+end LocalLaw.«吉林省».«长春市».«长春市公共交通治安管理条例».Extra19

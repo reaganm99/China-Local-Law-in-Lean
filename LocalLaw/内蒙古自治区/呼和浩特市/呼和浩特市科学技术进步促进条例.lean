@@ -41,3 +41,27 @@ example : rewardDisqualification true true true 5 = false := by decide
 example : rewardDisqualification true true false 4 = false := by decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市科学技术进步促进条例»
+
+
+/- 《呼和浩特市科学技术进步促进条例》
+呼和浩特市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161281ffee76185
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281ffee76185
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市科学技术进步促进条例».Extra9
+
+/- 原文
+第九条　本市鼓励和支持电子信息、生物制药、新材料、新能源等战略性新兴产业的研究开发。
+-/
+
+/- 战略产业研发政策。本市鼓励和支持所列战略性新兴产业研发。 -/
+def emergingIndustryResearchSupported (strategicEmergingIndustry researchAndDevelopment : Bool) : Bool :=
+  strategicEmergingIndustry && researchAndDevelopment
+theorem emergingIndustryResearchSupportIff (strategicEmergingIndustry researchAndDevelopment : Bool) :
+    emergingIndustryResearchSupported strategicEmergingIndustry researchAndDevelopment = true ↔
+    strategicEmergingIndustry = true ∧ researchAndDevelopment = true := by
+  simp [emergingIndustryResearchSupported, Bool.and_eq_true]
+example : emergingIndustryResearchSupported true true = true := by decide
+example : emergingIndustryResearchSupported true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市科学技术进步促进条例».Extra9

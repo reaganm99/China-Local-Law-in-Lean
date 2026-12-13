@@ -47,3 +47,27 @@ example : meetsReviewSubmissionForm true true true true = true := rfl
 example : meetsReviewSubmissionForm false true true true = false := rfl
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市各级人民代表大会常务委员会规范性文件备案审查条例»
+
+
+/- 《石家庄市各级人民代表大会常务委员会规范性文件备案审查条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2017-12-01，施行日 2018-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506c4087351b
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市各级人民代表大会常务委员会规范性文件备案审查条例».Extra6
+
+/- 原文
+第六条　县级以上人民政府、县（市、区）人大常委会制定的内部工作制度、人事任免决定以及对具体事项作出的处理决定或者向上级机关的请示和报告等不属于规范性文件备案审查范围。
+-/
+
+/- 排除备案审查的文书范围。县级以上政府和县市区人大常委会的列明非规范性文件不属备案审查范围 -/
+def excludedFromFilingReview (coveredGovernmentOrStandingCommittee internalRules personnelDecision caseSpecificDecision superiorRequestOrReport : Bool) : Bool :=
+  coveredGovernmentOrStandingCommittee && (internalRules || personnelDecision || caseSpecificDecision || superiorRequestOrReport)
+
+theorem excludedFromFilingReviewBoundary :
+    excludedFromFilingReview true true true true true = true ∧ excludedFromFilingReview false true true true true = false := by decide
+
+example : excludedFromFilingReview true true true true true = true := by decide
+example : excludedFromFilingReview false true true true true = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市各级人民代表大会常务委员会规范性文件备案审查条例».Extra6

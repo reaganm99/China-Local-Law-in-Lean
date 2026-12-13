@@ -56,3 +56,27 @@ example : ¬ seniorAllowance false 90 := by
   decide
 
 end LocalLaw.«江苏省».«盐城市».«盐城市养老服务条例»
+
+
+/- 《盐城市养老服务条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2021-12-09，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e0aa70b34290e
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市养老服务条例».Extra60
+
+/- 原文
+第六十条　推动人工智能、物联网、云计算、大数据等信息技术在养老服务领域的应用，重点扶持安全防护、照料护理、健康促进、精神慰藉等领域的智能产品、服务及支持平台，提升老年人生活品质。
+-/
+
+/- 智慧养老重点扶持范围。养老领域重点扶持安全防护、照料护理、健康促进、精神慰藉等智慧产品服务平台 -/
+def smartElderCareSupport (digitalElderCare safetyProtection careServices healthPromotion emotionalSupport smartProduct service supportingPlatform : Bool) : Bool :=
+  digitalElderCare && (safetyProtection || careServices || healthPromotion || emotionalSupport) && (smartProduct || service || supportingPlatform)
+
+theorem smartElderCareSupportBoundary :
+    smartElderCareSupport true true true true true true true true = true ∧ smartElderCareSupport false true true true true true true true = false := by decide
+
+example : smartElderCareSupport true true true true true true true true = true := by decide
+example : smartElderCareSupport false true true true true true true true = false := by decide
+
+end LocalLaw.«江苏省».«盐城市».«盐城市养老服务条例».Extra60

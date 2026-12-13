@@ -56,3 +56,28 @@ example : listedRespiteOrMealSubsidy false false true = true := by decide
 example : listedRespiteOrMealSubsidy false true false = false := by decide
 
 end LocalLaw.«浙江省».«湖州市».«湖州市居家养老服务条例»
+
+
+/- 《湖州市居家养老服务条例》
+湖州市人民代表大会常务委员会 · 索引公布日 2022-10-09，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9f6018419a1b4d93650
+-/
+
+namespace LocalLaw.«浙江省».«湖州市».«湖州市居家养老服务条例».Extra28
+
+/- 原文
+第二十八条　卫生健康、医疗保障等部门应当保障基层医疗卫生机构有关老年人常见病、慢性病治疗和康复护理等方面的药物供应，为老年人续方配药、费用结算等提供便利。
+上门诊疗、康复、护理和家庭病床等费用按照省相关规定纳入医保报销范围，并逐步提高保障水平。
+-/
+
+/- 居家医疗护理费用的报销条件。上门诊疗康复护理及家庭病床费用按省规定纳入医保报销 -/
+def homeCareInsuranceReimbursement (coveredByProvincialRule homeDiagnosis rehabilitation nursing homeHospitalBed : Bool) : Bool :=
+  coveredByProvincialRule && (homeDiagnosis || rehabilitation || nursing || homeHospitalBed)
+
+theorem homeCareInsuranceReimbursementBoundary :
+    homeCareInsuranceReimbursement true true true true true = true ∧ homeCareInsuranceReimbursement false true true true true = false := by decide
+
+example : homeCareInsuranceReimbursement true true true true true = true := by decide
+example : homeCareInsuranceReimbursement false true true true true = false := by decide
+
+end LocalLaw.«浙江省».«湖州市».«湖州市居家养老服务条例».Extra28

@@ -1,0 +1,17 @@
+{
+  "title": "济南市城市公共交通条例",
+  "authority": "济南市人民代表大会常务委员会",
+  "version": "索引公布日 2013-11-29",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f2431a3212",
+  "total": 49,
+  "articles": [
+    {
+      "number": 33,
+      "part": "全文",
+      "rule": "运营车辆和站台禁止携带法定危险品进入。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«济南市».«济南市城市公共交通条例».transitHazardousItemBan33Positive",
+      "text": "第三十三条　严禁携带易燃、易爆、有毒、放射性、腐蚀性等危险物品进入运营车辆和站台。"
+    }
+  ]
+}

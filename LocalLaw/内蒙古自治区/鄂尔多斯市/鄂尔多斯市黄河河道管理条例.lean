@@ -46,3 +46,23 @@ example : mustOrganizePeriodicJointInspections .bannerOrDistrictGovernment = tru
 example : mustOrganizePeriodicJointInspections .other = false := by decide
 
 end LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市黄河河道管理条例»
+
+
+/- 《鄂尔多斯市黄河河道管理条例》
+鄂尔多斯市人民代表大会常务委员会 · 索引公布日 2026-08-06，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05723fa9c7d2b
+-/
+
+namespace LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市黄河河道管理条例».Extra31
+
+/- 原文
+第三十一条　河长落实河道管理属地责任，负责组织领导相应河道的管理、保护、利用工作，对相关部门和下一级河长履职情况进行督导和考核。
+-/
+
+/- 督导考核职责。河长领导相应河道管理保护利用，并督导、考核相关部门及下一级河长。 -/
+def riverChiefOversight31 (riverChief relevantDepartment lowerLevelRiverChief performanceAssessment : Bool) : Bool := riverChief && (relevantDepartment || lowerLevelRiverChief) && performanceAssessment
+theorem riverChiefOversight31Positive : riverChiefOversight31 true false true true = true := rfl
+example : riverChiefOversight31 true false true true = true := rfl
+example : riverChiefOversight31 false true true true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市黄河河道管理条例».Extra31

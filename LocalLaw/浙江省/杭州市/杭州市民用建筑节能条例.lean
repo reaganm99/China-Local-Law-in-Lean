@@ -52,3 +52,32 @@ example : concurrentRetrofitRequired true false false = false := by decide
 example : concurrentRetrofitRequired true true true = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市民用建筑节能条例»
+
+
+/- 《杭州市民用建筑节能条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2024-12-25，施行日 2024-12-25
+https://flk.npc.gov.cn/detail?id=ff808181927f093101944a93d2ab1637
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市民用建筑节能条例».Extra34
+
+/- 原文
+第三十四条　使用空调采暖、制冷的国家机关办公建筑和其他公共建筑，除有特殊用途外，室内空调的温度设置夏季制冷不得低于二十六摄氏度，冬季采暖不得高于二十摄氏度。
+-/
+
+/- 公共建筑空调夏冬温度界限。除特殊用途外，办公等公共建筑夏季制冷不低于二十六度，冬季采暖不高于二十度 -/
+def publicBuildingTemperatureCompliant (coveredPublicBuilding specialPurpose summerCooling : Bool)
+    (degreesCelsius : Int) : Bool :=
+  coveredPublicBuilding && (specialPurpose || (if summerCooling then
+    decide (26 ≤ degreesCelsius) else decide (degreesCelsius ≤ 20)))
+
+theorem publicBuildingTemperatureBounds :
+    publicBuildingTemperatureCompliant true false true 26 = true ∧
+    publicBuildingTemperatureCompliant true false true 25 = false ∧
+    publicBuildingTemperatureCompliant true false false 20 = true ∧
+    publicBuildingTemperatureCompliant true false false 21 = false := by decide
+
+example : publicBuildingTemperatureCompliant true true false 21 = true := by decide
+example : publicBuildingTemperatureCompliant false false true 26 = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市民用建筑节能条例».Extra34

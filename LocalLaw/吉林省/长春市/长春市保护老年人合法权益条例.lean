@@ -62,3 +62,23 @@ example : grandchildSupporter true true true = true := by decide
 example : grandchildSupporter true true false = false := by decide
 
 end LocalLaw.«吉林省».«长春市».«长春市保护老年人合法权益条例»
+
+
+/- 《长春市保护老年人合法权益条例》
+长春市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161282258096443
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282258096443
+-/
+
+namespace LocalLaw.«吉林省».«长春市».«长春市保护老年人合法权益条例».Extra5
+
+/- 原文
+第五条　每年公历九月一日为长春市老年节。
+-/
+
+/- 全文。每年公历9月1日为市老年节。 -/
+def seniorDay5 (month day : Nat) : Bool := decide (month = 9 ∧ day = 1)
+theorem seniorDayDate5 : seniorDay5 9 1 = true := by decide
+example : seniorDay5 8 31 = false := by decide
+example : seniorDay5 9 2 = false := by decide
+
+end LocalLaw.«吉林省».«长春市».«长春市保护老年人合法权益条例».Extra5

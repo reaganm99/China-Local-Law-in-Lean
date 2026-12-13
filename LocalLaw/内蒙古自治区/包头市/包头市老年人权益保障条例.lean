@@ -49,3 +49,23 @@ example : legacyEffects true false .legacy = false := by decide
 example : legacyEffects true true .otherAssistance = false := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市老年人权益保障条例»
+
+
+/- 《包头市老年人权益保障条例》
+包头市人民代表大会常务委员会 · 索引公布日 2025-08-07，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cbbdc4bb4360
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市老年人权益保障条例».Extra40
+
+/- 原文
+第四十条　按照本条例规定对老年人实行优待的单位、场所，在入口处、收费处、营业室等适当位置设置为老年人提供优先服务、凭证优惠及免费等内容的明显标志。
+-/
+
+/- 全文。提供法定老年优待的单位场所须在适当位置显著标示具体优待。 -/
+def seniorBenefitSignDuty40 (providesStatutoryPreferentialTreatment conspicuous suitableLocation describesBenefits : Bool) : Bool := providesStatutoryPreferentialTreatment && conspicuous && suitableLocation && describesBenefits
+theorem seniorBenefitSignDuty40Positive : seniorBenefitSignDuty40 true true true true = true := rfl
+example : seniorBenefitSignDuty40 true true true true = true := rfl
+example : seniorBenefitSignDuty40 true true false true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市老年人权益保障条例».Extra40

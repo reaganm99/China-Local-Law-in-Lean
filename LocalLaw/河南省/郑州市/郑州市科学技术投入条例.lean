@@ -67,3 +67,43 @@ example : ¬ qualifiesForTaxRefund true 199999 := by
   decide
 
 end LocalLaw.«河南省».«郑州市».«郑州市科学技术投入条例»
+
+
+/- 《郑州市科学技术投入条例》
+郑州市人民代表大会常务委员会 · 索引公布日 1997-10-30
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c8f86209cf
+-/
+
+namespace LocalLaw.«河南省».«郑州市».«郑州市科学技术投入条例».Extra11
+
+/- 原文
+第十一条　市、县（市）、区人民政府应稳定增加农业科学技术投入并逐年提高，农业发展基金每年应安排百分之三十用于农业科技成果的转化、推广。
+-/
+
+/- 农业发展基金科技成果专项比例。农业发展基金每年安排百分之三十用于农业科技成果转化推广 -/
+def agriculturalScienceAllocationMatches (annualFundBudget plannedExpense : Nat) : Bool :=
+  decide (0 < annualFundBudget ∧ 10 * plannedExpense = 3 * annualFundBudget)
+
+theorem agricultureScienceFundAllocation :
+    agriculturalScienceAllocationMatches 100 30 = true ∧
+    agriculturalScienceAllocationMatches 100 29 = false := by decide
+
+example : agriculturalScienceAllocationMatches 200 60 = true := by decide
+example : agriculturalScienceAllocationMatches 200 59 = false := by decide
+
+/- 原文
+第十三条　对国家和省属驻郑的科研机构、高等院校、企业事业组织，向本市转化科技成果，可按规定给予贷款贴息。
+-/
+
+/- 驻郑机构向本市成果转化的贴息。国家或省属驻郑且属所列类型机构向郑州转化成果，可按规定获得贷款贴息 -/
+def scienceLoanSubsidyAllowed
+    (nationalOrProvincial basedInZhengzhou coveredOrganization localTransfer statutoryConditions : Bool) : Bool :=
+  nationalOrProvincial && basedInZhengzhou && coveredOrganization && localTransfer && statutoryConditions
+
+theorem scienceLoanInterestSubsidyBoundary :
+    scienceLoanSubsidyAllowed true true true false true = false := by decide
+
+example : scienceLoanSubsidyAllowed true true true true true = true := by decide
+example : scienceLoanSubsidyAllowed false true true true true = false := by decide
+
+end LocalLaw.«河南省».«郑州市».«郑州市科学技术投入条例».Extra11

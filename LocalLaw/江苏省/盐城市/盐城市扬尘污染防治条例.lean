@@ -61,3 +61,25 @@ example : decorationMaterialUnderArt17 false false false = false := by decide
 example : decorationMaterialUnderArt17 true false false = true := by decide
 
 end LocalLaw.«江苏省».«盐城市».«盐城市扬尘污染防治条例»
+
+
+/- 《盐城市扬尘污染防治条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2026-08-12，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084d8bb260cf4
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市扬尘污染防治条例».Extra24
+
+/- 原文
+第二十四条　气象部门发布五级以上大风天气时，不得进行建（构）筑物拆除、爆破作业。
+-/
+
+/- 天气公告和建构筑物拆除。气象部门发布五级以上大风天气时，禁止拆除建构筑物。 -/
+def demolitionProhibited24 (weatherAuthorityAnnouncement demolition : Bool) (windLevel : Nat) : Bool :=
+  weatherAuthorityAnnouncement && demolition && decide (5 ≤ windLevel)
+theorem fiveLevelDemolitionBan24 : demolitionProhibited24 true true 5 = true := by decide
+example : demolitionProhibited24 true true 6 = true := by decide
+example : demolitionProhibited24 true true 4 = false := by decide
+example : demolitionProhibited24 false true 6 = false := by decide
+
+end LocalLaw.«江苏省».«盐城市».«盐城市扬尘污染防治条例».Extra24

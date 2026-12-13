@@ -40,3 +40,27 @@ example : meetsBusinessNameWritingRule true false true = false := rfl
 example : meetsBusinessNameWritingRule true true false = false := rfl
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市商业网点规划建设管理条例»
+
+
+/- 《包头市商业网点规划建设管理条例》
+包头市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127d7a90f16a1
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7a90f16a1
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市商业网点规划建设管理条例».Extra9
+
+/- 原文
+第九条　商业网点发展规划的重点是城市商业中心、商业街区和大中型商业网点以及居民住宅小区配套商业网点。
+-/
+
+/- 商业网点发展规划的重点范围。商业中心街区、大中型网点及住宅区配套网点为规划重点 -/
+def commercialPlanningFocus (commercialNetworkPlan urbanCenter commercialDistrict mediumLargeOutlet residentialSupportingOutlet : Bool) : Bool :=
+  commercialNetworkPlan && (urbanCenter || commercialDistrict || mediumLargeOutlet || residentialSupportingOutlet)
+
+theorem commercialPlanningFocusBoundary :
+    commercialPlanningFocus true true true true true = true ∧ commercialPlanningFocus false true true true true = false := by decide
+
+example : commercialPlanningFocus true true true true true = true := by decide
+example : commercialPlanningFocus false true true true true = false := by decide
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市商业网点规划建设管理条例».Extra9

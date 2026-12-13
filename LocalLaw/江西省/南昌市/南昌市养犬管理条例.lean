@@ -41,3 +41,41 @@ example : dogActivityAreaCompliant true true true true true true = true := by de
 example : dogActivityAreaCompliant true true false true true true = false := by decide
 
 end LocalLaw.«江西省».«南昌市».«南昌市养犬管理条例»
+
+
+/- 《南昌市养犬管理条例》
+南昌市人民代表大会常务委员会 · 国家库快照版本 4028abcc6127779301612818df2759a4
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818df2759a4
+-/
+
+namespace LocalLaw.«江西省».«南昌市».«南昌市养犬管理条例».Extra13
+
+/- 原文
+第十三条　办公场所、医院诊疗区、学校教学区、学生宿舍、单位集体宿舍、幼儿园禁止养犬。
+-/
+
+/- 禁止养犬的场所。办公场所、医院诊疗区、学校教学区、学生及单位集体宿舍和幼儿园禁养犬 -/
+def dogKeepingVenueBan (dogKeeping office hospitalTreatmentZone teachingZone studentDormitory unitDormitory kindergarten : Bool) : Bool :=
+  dogKeeping && (office || hospitalTreatmentZone || teachingZone || studentDormitory || unitDormitory || kindergarten)
+
+theorem dogKeepingVenueBanBoundary :
+    dogKeepingVenueBan true true true true true true true = true ∧ dogKeepingVenueBan false true true true true true true = false := by decide
+
+example : dogKeepingVenueBan true true true true true true true = true := by decide
+example : dogKeepingVenueBan false true true true true true true = false := by decide
+
+/- 原文
+第二十一条　养犬登记证有效期为一年。期满后需要继续养犬的，养犬人应当在期满前一个月内，持犬只免疫证明和养犬登记证到所在地区（县）公安机关指定地点办理养犬登记续期手续。
+-/
+
+/- 养犬登记续期的期限和文件。有效期一年，继续养犬须期满前一个月内在指定地点凭免疫证明和登记证办理 -/
+def dogRegistrationRenewalRequiredDocuments (continuesDogKeeping inFinalMonthBeforeExpiry designatedDistrictCountyPoliceSite hasImmunizationProof hasDogRegistration : Bool) : Bool :=
+  continuesDogKeeping && inFinalMonthBeforeExpiry && designatedDistrictCountyPoliceSite && hasImmunizationProof && hasDogRegistration
+
+theorem dogRegistrationRenewalRequiredDocumentsBoundary :
+    dogRegistrationRenewalRequiredDocuments true true true true true = true ∧ dogRegistrationRenewalRequiredDocuments true true true true false = false := by decide
+
+example : dogRegistrationRenewalRequiredDocuments true true true true true = true := by decide
+example : dogRegistrationRenewalRequiredDocuments true true true true false = false := by decide
+
+end LocalLaw.«江西省».«南昌市».«南昌市养犬管理条例».Extra13

@@ -41,3 +41,27 @@ example : enforcementApplicationRequired true true false false = false := by dec
 example : enforcementApplicationRequired false false false false = false := by decide
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市公路路政管理条例»
+
+
+/- 《沈阳市公路路政管理条例》
+沈阳市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161285e7e251db1
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e7e251db1
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市公路路政管理条例».Extra22
+
+/- 原文
+第二十二条　本条例所称公路两侧建筑控制区是指公路边沟外缘至两侧规定的范围内，除公路防护、养护需要外，禁止修建建筑物、地面构筑物和其他设施的区域。
+-/
+
+/- 公路建筑控制区禁止建设及例外。公路边沟外缘起的法定范围内禁止条列建设，公路防护养护需要除外 -/
+def roadsideConstructionControlBan (insideStatutoryRoadsideZone constructionOfListedStructure neededForRoadProtectionOrMaintenance : Bool) : Bool :=
+  insideStatutoryRoadsideZone && constructionOfListedStructure && !neededForRoadProtectionOrMaintenance
+
+theorem roadsideConstructionControlBanBoundary :
+    roadsideConstructionControlBan true true false = true ∧ roadsideConstructionControlBan true true true = false := by decide
+
+example : roadsideConstructionControlBan true true false = true := by decide
+example : roadsideConstructionControlBan true true true = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市公路路政管理条例».Extra22

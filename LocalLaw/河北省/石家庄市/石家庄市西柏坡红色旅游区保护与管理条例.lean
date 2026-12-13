@@ -41,3 +41,27 @@ example : tourStaffCompliant true false true false false = true := by decide
 example : tourStaffCompliant false true false false true = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市西柏坡红色旅游区保护与管理条例»
+
+
+/- 《石家庄市西柏坡红色旅游区保护与管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2021-04-07，施行日 2021-08-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880179071bd2de5cf0
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市西柏坡红色旅游区保护与管理条例».Extra18
+
+/- 原文
+第十八条　根据西柏坡红色旅游区核心区停车泊位数量，对进入核心区的机动车辆采取限量通行措施。
+-/
+
+/- 西柏坡核心区的机动车通行限量。依核心区停车泊位数量对进入核心区的机动车限量通行 -/
+def xibaipoVehicleQuota (motorVehicle enteringXibaipoCore designatedCapacityBasedQuota : Bool) : Bool :=
+  motorVehicle && enteringXibaipoCore && designatedCapacityBasedQuota
+
+theorem xibaipoVehicleQuotaBoundary :
+    xibaipoVehicleQuota true true true = true ∧ xibaipoVehicleQuota true true false = false := by decide
+
+example : xibaipoVehicleQuota true true true = true := by decide
+example : xibaipoVehicleQuota true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市西柏坡红色旅游区保护与管理条例».Extra18

@@ -45,3 +45,27 @@ example : continuesUnderReferralRule true true false = false := by decide
 example : continuesUnderReferralRule false true true = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市大气污染防治若干规定»
+
+
+/- 《唐山市大气污染防治若干规定》
+唐山市人民代表大会常务委员会 · 索引公布日 2021-04-06，施行日 2021-04-06
+https://flk.npc.gov.cn/detail?id=ff8081817bf35874017c1091ef981f6e
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市大气污染防治若干规定».Extra17
+
+/- 原文
+第十七条　各县（市、区）、开发区（管理区）生态环境分局依据法律、法规、规章的规定，对本行政区域内生态环境违法行为实施行政处罚。
+-/
+
+/- 生态环境分局行政处罚权限。县市区及开发区管理区生态环境分局对辖区生态环境违法行为依法处罚 -/
+def localEnvironmentalPenaltyCompetence (coveredEnvironmentalBranch withinTerritory environmentalViolation legalBasisForPenalty : Bool) : Bool :=
+  coveredEnvironmentalBranch && withinTerritory && environmentalViolation && legalBasisForPenalty
+
+theorem localEnvironmentalPenaltyCompetenceBoundary :
+    localEnvironmentalPenaltyCompetence true true true true = true ∧ localEnvironmentalPenaltyCompetence true true true false = false := by decide
+
+example : localEnvironmentalPenaltyCompetence true true true true = true := by decide
+example : localEnvironmentalPenaltyCompetence true true true false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市大气污染防治若干规定».Extra17

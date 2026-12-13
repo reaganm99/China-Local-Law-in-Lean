@@ -53,3 +53,26 @@ example : roadUseCredentialConditions true true false = false := rfl
 example : roadUseCredentialConditions true false true = false := rfl
 
 end LocalLaw.«山西省».«太原市».«太原市电动自行车管理条例»
+
+
+/- 《太原市电动自行车管理条例》
+太原市人民代表大会常务委员会 · 索引公布日 2017-12-04，施行日 2018-05-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282ac8256dbb
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市电动自行车管理条例».Extra27
+
+/- 原文
+第二十七条　鼓励电动自行车驾驶人采取下列措施，保护人身和财产安全：
+1.  佩戴安全头盔;
+（二）加装定位装置；
+（三）其他安全措施。
+-/
+
+/- 全文。鼓励电动自行车驾驶人佩戴头盔、加装定位或采取其他安全措施。 -/
+def electricBikeSafetyEncouragement27 (electricBicycleRider safetyHelmet locationDevice otherSafetyMeasure : Bool) : Bool := electricBicycleRider && (safetyHelmet || locationDevice || otherSafetyMeasure)
+theorem electricBikeSafetyEncouragement27Positive : electricBikeSafetyEncouragement27 true false true false = true := rfl
+example : electricBikeSafetyEncouragement27 true false true false = true := rfl
+example : electricBikeSafetyEncouragement27 false false true false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市电动自行车管理条例».Extra27

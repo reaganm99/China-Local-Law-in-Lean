@@ -54,3 +54,53 @@ example : ¬ fraudDisqualification true false false false := by
   decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市自主创新促进条例»
+
+
+/- 《抚顺市自主创新促进条例》
+抚顺市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016128190ec159dc
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128190ec159dc
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市自主创新促进条例».Extra9
+
+/- 原文
+第九条　鼓励企业独立或者联合其他企业、科研机构、高等学校建立技术研究中心、重点实验室等各类研究开发机构和技术创新组织，增加研究开发投入，开展技术创新活动。对新获批的国家、省、市级工程技术研究中心、重点实验室给予相应的资金资助。
+-/
+
+/- 第二句。新获批的国家、省、市级工程技术研究中心和重点实验室可获资金资助。 -/
+def innovationFunding9 (newApproval national provincial municipal engineeringCenter keyLaboratory : Bool) : Bool := newApproval && (national || provincial || municipal) && (engineeringCenter || keyLaboratory)
+theorem innovationFunding9Positive : innovationFunding9 true false true false false true = true := rfl
+example : innovationFunding9 true false true false false true = true := rfl
+example : innovationFunding9 false true true true true true = false := rfl
+
+/- 原文
+第十七条　建立和完善创新、创业的政策支持体系，创造有利的环境和条件，充分发挥自主创新人才作用。
+-/
+
+/- 全文。创新政策体系须支持创新创业、创造有利条件及发挥人才作用。 -/
+def innovationPolicy17 (supportsInnovation supportsEntrepreneurship enablingConditions developsTalentRole : Bool) : Bool := supportsInnovation && supportsEntrepreneurship && enablingConditions && developsTalentRole
+theorem innovationPolicy17Positive : innovationPolicy17 true true true true = true := rfl
+example : innovationPolicy17 true true true true = true := rfl
+example : innovationPolicy17 true false true true = false := rfl
+
+/- 原文
+第二十三条　制定扶持高新技术开发区、产业园区、大学科技园、战略性新兴产业集群等各类园区发展的优惠政策，提高基础设施配套水平和管理服务水平，发挥园区的引领、示范、聚集和辐射作用。
+-/
+
+/- 全文。针对列举园区制定扶持政策并提升基础设施配套及管理服务。 -/
+def parkPolicy23 (highTechZone industrialPark universitySciencePark emergingIndustryCluster preferentialPolicy infrastructure managementService : Bool) : Bool := (highTechZone || industrialPark || universitySciencePark || emergingIndustryCluster) && preferentialPolicy && infrastructure && managementService
+theorem parkPolicy23Positive : parkPolicy23 false false true false true true true = true := rfl
+example : parkPolicy23 false false true false true true true = true := rfl
+example : parkPolicy23 true false false false true false true = false := rfl
+
+/- 原文
+第二十八条　培育、发展技术市场，建立和完善技术经纪人制度、技术市场管理制度，构建公平竞争、规范有序的技术市场发展环境。
+-/
+
+/- 全文。技术市场制度须包含技术经纪人和市场管理制度并构建公平竞争秩序。 -/
+def technologyMarketGovernance28 (cultivatesMarket brokerSystem marketManagement fairCompetition orderlyDevelopment : Bool) : Bool := cultivatesMarket && brokerSystem && marketManagement && fairCompetition && orderlyDevelopment
+theorem technologyMarketGovernance28Positive : technologyMarketGovernance28 true true true true true = true := rfl
+example : technologyMarketGovernance28 true true true true true = true := rfl
+example : technologyMarketGovernance28 true false true true true = false := rfl
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市自主创新促进条例».Extra9

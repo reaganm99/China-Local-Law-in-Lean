@@ -63,3 +63,29 @@ example : wetlandResourceUsePermitted true true true true = true := by decide
 example : wetlandResourceUsePermitted true true false true = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市湿地保护条例»
+
+
+/- 《无锡市湿地保护条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2021-02-02，施行日 2021-05-01
+https://flk.npc.gov.cn/detail?id=ff808081777d07c501777f814214030a
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市湿地保护条例».Extra20
+
+/- 原文
+第二十条　面积小于八公顷的湖泊湿地、沼泽湿地、库塘湿地，以及宽度十米以下、长度五千米以下的河流湿地，作为小微湿地管理。
+-/
+
+/- 小微湿地标准。湖泊沼泽库塘面积应小于八公顷；河流宽度至十米、长度至五千米均含本数。面积用平方米，长宽用米。 -/
+inductive WetlandType where
+  | lake (area : Nat) | marsh (area : Nat) | reservoirOrPond (area : Nat) | river (width length : Nat)
+def smallWetland : WetlandType → Bool
+  | .lake area | .marsh area | .reservoirOrPond area => decide (area < 80000)
+  | .river width length => decide (width ≤ 10 ∧ length ≤ 5000)
+theorem riverSmallWetlandBounds (width length : Nat) :
+    smallWetland (.river width length) = true ↔ width ≤ 10 ∧ length ≤ 5000 := by simp [smallWetland]
+example : smallWetland (.river 10 5000) = true := by decide
+example : smallWetland (.river 11 5000) = false := by decide
+example : smallWetland (.lake 80000) = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市湿地保护条例».Extra20

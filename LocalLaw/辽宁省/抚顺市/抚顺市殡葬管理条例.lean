@@ -54,3 +54,37 @@ example : ¬ burialGoodsFineRange true true 10 31 := by
   decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市殡葬管理条例»
+
+
+/- 《抚顺市殡葬管理条例》
+抚顺市人民代表大会常务委员会 · 国家库快照版本 4028abcc6127779301612865ecf524c3
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612865ecf524c3
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市殡葬管理条例».Extra6
+
+/- 原文
+第六条　本市行政区域，除省人民政府批准的极偏远山区为土葬改革区以外，其他地区为实行火葬地区。
+-/
+
+/- 全文。本市实行火葬，省政府批准的极偏远山区土葬改革区例外。 -/
+def cremationDistrict6 (inCity veryRemoteMountain provincialApproval : Bool) : Bool := inCity && !(veryRemoteMountain && provincialApproval)
+theorem cremationDistrict6Positive : cremationDistrict6 true true false = true := rfl
+example : cremationDistrict6 true true false = true := rfl
+example : cremationDistrict6 true true true = false := rfl
+
+/- 原文
+第三十五条　殡葬管理工作人员在执行公务中玩忽职守、徇私舞弊，由所在单位或者上级主管部门根据情节轻重给予行政处分，构成犯罪的依法追究刑事责任。
+-/
+
+/- 行政处分。工作人员执行公务中的玩忽职守、徇私舞弊由所在单位或上级主管部门按情节给予处分。 -/
+def funeralEmployeeDiscipline35 (funeralOfficer officialDuty neglect favoritism employer superior : Bool) : Bool := funeralOfficer && officialDuty && (neglect || favoritism) && (employer || superior)
+theorem funeralEmployeeDiscipline35Positive : funeralEmployeeDiscipline35 true true false true true false = true := rfl
+example : funeralEmployeeDiscipline35 true true false true true false = true := rfl
+example : funeralEmployeeDiscipline35 true true true false false false = false := rfl
+def funeralCriminalReferral35 (officialMisconduct constitutesCrime : Bool) : Bool :=
+  officialMisconduct && constitutesCrime
+example : funeralCriminalReferral35 true false = false := rfl
+example : funeralCriminalReferral35 true true = true := rfl
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市殡葬管理条例».Extra6

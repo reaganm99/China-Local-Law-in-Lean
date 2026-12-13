@@ -43,3 +43,27 @@ example : collectionFilingComplete false true true false false = true := by deci
 example : collectionFilingComplete true true true false true = false := by decide
 
 end LocalLaw.«四川省».«阿坝藏族羌族自治州».«阿坝藏族羌族自治州文物保护条例»
+
+
+/- 《阿坝藏族羌族自治州文物保护条例》
+阿坝藏族羌族自治州人民代表大会常务委员会 · 索引公布日 2020-06-22，施行日 2020-08-01
+https://flk.npc.gov.cn/detail?id=ff80808172b5f24f017350764a184d8e
+-/
+
+namespace LocalLaw.«四川省».«阿坝藏族羌族自治州».«阿坝藏族羌族自治州文物保护条例».Extra1
+
+/- 原文
+第一条　为了加强阿坝藏族羌族自治州（以下简称自治州）行政区域内的文物保护工作,有序推进文物的合理利用，继承和弘扬优秀历史文化，根据《中华人民共和国文物保护法》《中华人民共和国文物保护法实施条例》《四川省\<中华人民共和国文物保护法\>实施办法》《阿坝藏族羌族自治州自治条例》等有关法律法规，结合自治州实际，制定本条例。
+-/
+
+/- 立法目的与辖域。加强州内文物保护及有序利用、传承历史文化，依据条示法律法规并结合自治州实际 -/
+def abaHeritageLegislativePurpose (withinPrefecture strengthensHeritageProtection promotesOrderlyUse transmitsHistoryAndCulture : Bool) : Bool :=
+  withinPrefecture && strengthensHeritageProtection && promotesOrderlyUse && transmitsHistoryAndCulture
+
+theorem abaHeritageLegislativePurposeBoundary :
+    abaHeritageLegislativePurpose true true true true = true ∧ abaHeritageLegislativePurpose true true true false = false := by decide
+
+example : abaHeritageLegislativePurpose true true true true = true := by decide
+example : abaHeritageLegislativePurpose true true true false = false := by decide
+
+end LocalLaw.«四川省».«阿坝藏族羌族自治州».«阿坝藏族羌族自治州文物保护条例».Extra1

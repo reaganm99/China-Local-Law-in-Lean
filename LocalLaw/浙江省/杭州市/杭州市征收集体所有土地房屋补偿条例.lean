@@ -42,3 +42,55 @@ example : indivisibleCostArea true 5 = 5 := by decide
 example : indivisibleCostArea true 6 ≠ 6 := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市征收集体所有土地房屋补偿条例»
+
+
+/- 《杭州市征收集体所有土地房屋补偿条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2014-04-11
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed60342d20
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市征收集体所有土地房屋补偿条例».Extra22
+
+/- 原文
+第二十二条　拆除出租（借）的住宅用房，补偿人对租（借）用人不予安置和补偿。
+-/
+
+/- 承租借用人的拆迁安置排除。拆除出租或出借住宅，补偿人不对承租人或借用人安置和补偿 -/
+def leasedResidenceTenantCompensationExclusion (residenceDemolished leased lent tenant borrower : Bool) : Bool :=
+  residenceDemolished && (leased || lent) && (tenant || borrower)
+
+theorem leasedResidenceTenantCompensationExclusionBoundary :
+    leasedResidenceTenantCompensationExclusion true true true true true = true ∧ leasedResidenceTenantCompensationExclusion false true true true true = false := by decide
+
+example : leasedResidenceTenantCompensationExclusion true true true true true = true := by decide
+example : leasedResidenceTenantCompensationExclusion false true true true true = false := by decide
+
+/- 原文
+第二十六条　私有住宅用房附属的禽畜棚舍、室外厕所、门斗等，均不作原住宅用房建筑面积计算，由补偿人给予相应的折价补偿。
+-/
+
+/- 私房附属项目折价补偿。禽畜棚舍、室外厕所门斗等附属物不计原房建筑面积，由补偿人折价补偿 -/
+def ancillaryStructureCompensation (privateResidence listedAccessoryStructure countedInOriginalFloorArea discountedCompensation : Bool) : Bool :=
+  privateResidence && listedAccessoryStructure && !countedInOriginalFloorArea && discountedCompensation
+
+theorem ancillaryStructureCompensationBoundary :
+    ancillaryStructureCompensation true true false true = true ∧ ancillaryStructureCompensation true true true true = false := by decide
+
+example : ancillaryStructureCompensation true true false true = true := by decide
+example : ancillaryStructureCompensation true true true true = false := by decide
+
+/- 原文
+第三十二条　军队进行非军事设施建设需征地房屋补偿的，按照本条例执行。
+-/
+
+/- 军队非军事建设项目补偿适用。军队进行非军事设施建设而需要征地房屋补偿时适用本条例 -/
+def militaryNonMilitaryProjectCompensation (militaryBuilder nonMilitaryFacility landAcquisitionCompensation : Bool) : Bool :=
+  militaryBuilder && nonMilitaryFacility && landAcquisitionCompensation
+
+theorem militaryNonMilitaryProjectCompensationBoundary :
+    militaryNonMilitaryProjectCompensation true true true = true ∧ militaryNonMilitaryProjectCompensation true true false = false := by decide
+
+example : militaryNonMilitaryProjectCompensation true true true = true := by decide
+example : militaryNonMilitaryProjectCompensation true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市征收集体所有土地房屋补偿条例».Extra22

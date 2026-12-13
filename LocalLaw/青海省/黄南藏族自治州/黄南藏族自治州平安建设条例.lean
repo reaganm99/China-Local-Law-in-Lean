@@ -39,3 +39,27 @@ example : meetsPlanningAndFundingDuties true true = true := by decide
 example : meetsPlanningAndFundingDuties true false = false := by decide
 
 end LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州平安建设条例»
+
+
+/- 《黄南藏族自治州平安建设条例》
+黄南藏族自治州人民代表大会常务委员会 · 索引公布日 2024-10-29，施行日 2024-12-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01935343191a7af0
+-/
+
+namespace LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州平安建设条例».Extra13
+
+/- 原文
+第十三条　自治州加强政治安全体系和国家安全人民防线建设，开展反间谍安全防范宣传教育，维护国家政权安全、制度安全和意识形态安全，严密防范和依法打击各种渗透破坏、民族分裂、宗教极端、非法组织、暴力恐怖、宣扬邪教以及其他危害国家安全的违法犯罪活动。
+-/
+
+/- 自治州安全教育的行政职责。自治州加强国家安全建设并开展反间谍防范的宣传教育 -/
+def securityPublicEducation (prefectureAuthority nationalSecurityProgram counterespionageAwarenessEducation : Bool) : Bool :=
+  prefectureAuthority && nationalSecurityProgram && counterespionageAwarenessEducation
+
+theorem securityPublicEducationBoundary :
+    securityPublicEducation true true true = true ∧ securityPublicEducation true true false = false := by decide
+
+example : securityPublicEducation true true true = true := by decide
+example : securityPublicEducation true true false = false := by decide
+
+end LocalLaw.«青海省».«黄南藏族自治州».«黄南藏族自治州平安建设条例».Extra13

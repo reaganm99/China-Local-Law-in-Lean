@@ -54,3 +54,27 @@ example : ¬ designationMeetsArticle 100 99 true true true true true true := by 
 example : ¬ designationMeetsArticle 100 100 true true true true true false := by decide
 
 end LocalLaw.«北京市».«基本农田保护»
+
+
+/- 《北京市基本农田保护条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127d854f1174c
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d854f1174c
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市基本农田保护条例».Extra13
+
+/- 原文
+第十三条　严格控制征收、占用基本农田。除国务院批准的国家重点工程外，其他建设项目禁止征收、占用基本农田。
+-/
+
+/- 基本农田征占限制与批准例外。建设项目禁止征收占用基本农田，国务院批准国家重点工程除外 -/
+def basicFarmlandOccupationBan (constructionProject takesOrOccupiesBasicFarmland nationalPriorityProject stateCouncilApproved : Bool) : Bool :=
+  constructionProject && takesOrOccupiesBasicFarmland && !(nationalPriorityProject && stateCouncilApproved)
+
+theorem basicFarmlandOccupationBanBoundary :
+    basicFarmlandOccupationBan true true true false = true ∧ basicFarmlandOccupationBan true true true true = false := by decide
+
+example : basicFarmlandOccupationBan true true true false = true := by decide
+example : basicFarmlandOccupationBan true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市基本农田保护条例».Extra13

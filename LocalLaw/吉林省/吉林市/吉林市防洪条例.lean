@@ -41,3 +41,33 @@ example : FloodProjectMeetsResponseRule true true false false false := by
   simp [FloodProjectMeetsResponseRule, FloodProjectResponseRequired]
 
 end LocalLaw.«吉林省».«吉林市».«吉林市防洪条例»
+
+
+/- 《吉林市防洪条例》
+吉林市人民代表大会常务委员会 · 索引公布日 2023-08-08，施行日 2023-08-08
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a2c1c0b2c42f7
+-/
+
+namespace LocalLaw.«吉林省».«吉林市».«吉林市防洪条例».Extra19
+
+/- 原文
+第十九条　对水源涵养林、水土保持林等防护林须加强管理和保护，只准进行抚育和更新性质的采伐。
+-/
+
+/- 全文。水源涵养林等防护林仅准抚育更新性质采伐。 -/
+def protectedForestFelling19 (protectedForest tendingFelling renewalFelling : Bool) : Bool := protectedForest && (tendingFelling || renewalFelling)
+theorem protectedForestFelling19Positive : protectedForestFelling19 true false true = true := rfl
+example : protectedForestFelling19 true false true = true := rfl
+example : protectedForestFelling19 true false false = false := rfl
+
+/- 原文
+第二十四条　本条例自公告之日起施行。
+-/
+
+/- 施行日。自公告之日起施行，档案公布和施行同为2023年8月8日。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def floodRuleCommenced24 (date : Nat) : Bool := decide (20230808 ≤ date)
+theorem floodRuleAnnouncement24 : floodRuleCommenced24 20230808 = true := by decide
+example : floodRuleCommenced24 20230809 = true := by decide
+example : floodRuleCommenced24 20230807 = false := by decide
+
+end LocalLaw.«吉林省».«吉林市».«吉林市防洪条例».Extra19

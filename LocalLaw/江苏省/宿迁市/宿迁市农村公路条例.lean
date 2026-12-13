@@ -53,3 +53,27 @@ example : art30VillageCrossing true true true true true = true := rfl
 example : art30VillageCrossing true true true true false = false := rfl
 
 end LocalLaw.«江苏省».«宿迁市».«宿迁市农村公路条例»
+
+
+/- 《宿迁市农村公路条例》
+宿迁市人民代表大会常务委员会 · 索引公布日 2022-12-05，施行日 2022-12-31
+https://flk.npc.gov.cn/detail?id=ff808181857bca5e0185853d09c6179c
+-/
+
+namespace LocalLaw.«江苏省».«宿迁市».«宿迁市农村公路条例».Extra24
+
+/- 原文
+第二十四条　农村公路养护按照养护作业性质分为日常养护和养护工程，其中日常养护包括日常巡查、日常保养和小修，养护工程包括预防养护、修复养护和应急养护工程。
+-/
+
+/- 农村公路养护性质分类。日常养护包括巡查保养和小修，养护工程包括预防修复及应急工程 -/
+def ruralRoadMaintenanceClassification (ruralRoad routineClass inspection servicing minorRepair projectClass preventiveProject restorationProject emergencyProject : Bool) : Bool :=
+  ruralRoad && ((routineClass && (inspection || servicing || minorRepair)) || (projectClass && (preventiveProject || restorationProject || emergencyProject)))
+
+theorem ruralRoadMaintenanceClassificationBoundary :
+    ruralRoadMaintenanceClassification true true true true true true true true true = true ∧ ruralRoadMaintenanceClassification false true true true true true true true true = false := by decide
+
+example : ruralRoadMaintenanceClassification true true true true true true true true true = true := by decide
+example : ruralRoadMaintenanceClassification false true true true true true true true true = false := by decide
+
+end LocalLaw.«江苏省».«宿迁市».«宿迁市农村公路条例».Extra24

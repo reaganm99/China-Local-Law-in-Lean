@@ -38,3 +38,39 @@ example : dangerousHouseFollowupSatisfied true true true true = true := by decid
 example : dangerousHouseFollowupSatisfied true true false true = false := by decide
 
 end LocalLaw.«江苏省».«南通市».«南通市房屋安全管理条例»
+
+
+/- 《南通市房屋安全管理条例》
+南通市人民代表大会常务委员会 · 索引公布日 2022-12-01，施行日 2023-03-01
+https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858512fb281211
+-/
+
+namespace LocalLaw.«江苏省».«南通市».«南通市房屋安全管理条例».Extra17
+
+/- 原文
+第十七条　进行地下设施、管线、桩基、深基坑、爆破以及降低地下水位等施工，可能对周边房屋造成损坏的，建设单位在工程建设开工前，应当委托开展施工对相邻房屋影响鉴定。
+-/
+
+/- 开工前鉴定。条文范围内施工可能损坏周边房屋时，建设单位须在工程开工前完成对相邻房屋影响鉴定的委托。 -/
+def housingAssessmentCompliance (coveredWork mayDamageNeighbors : Bool)
+    (commissionDate : Option Nat) (startDate : Nat) : Prop :=
+  coveredWork = true → mayDamageNeighbors = true →
+    match commissionDate with
+    | some day => day < startDate
+    | none => False
+
+theorem housingAssessmentCommissionDeadline (day start : Nat) :
+    housingAssessmentCompliance true true (some day) start ↔ day < start := by
+  simp [housingAssessmentCompliance]
+
+example : housingAssessmentCompliance true true (some 4) 5 := by
+  unfold housingAssessmentCompliance
+  decide
+example : ¬ housingAssessmentCompliance true true (some 5) 5 := by
+  unfold housingAssessmentCompliance
+  decide
+example : ¬ housingAssessmentCompliance true true none 5 := by
+  unfold housingAssessmentCompliance
+  decide
+
+end LocalLaw.«江苏省».«南通市».«南通市房屋安全管理条例».Extra17

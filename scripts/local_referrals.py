@@ -388,6 +388,174 @@ example : eligibleReference_{tag} "{classes[-1]}" (fun _ _ => some true) = true 
 example : eligibleReference_{tag} "其他未列类别" (fun _ _ => some true) = false := by decide
 example : eligibleReference_{tag} "{classes[0]}" (fun _ _ => none) = false := by decide'''
 
+INTRA_NUM=r'[一二三四五六七八九十百零]+'
+INTRA_MARK=re.compile(r'(未按照|不按照|不符合|未遵守|未依照|违反|适用|参照|按照|依照|符合|根据|遵守|享受|执行|依据)?(本条例|本办法|本规定|本实施办法|本实施细则|本规则)(第'+INTRA_NUM+'条)(第'+INTRA_NUM+'款)?(第（'+INTRA_NUM+'）项|第'+INTRA_NUM+'项)?')
+INTRA_KINDS={'本地法规内部条款定位及引用条件','内部条款的不符合或违反条件'}
+KINDS.update(INTRA_KINDS)
+INTRA_INTRO='''import Std
+
+/- 以来源链接确定同一法规和版本。核对原文中一处明确所指的条、款、项以及明示的引用关系。
+   十进制条号、款号、项号按原文字面换算，未细分以零表示。存在性与法律判断均由所指版本的外部核对记录提供。
+   引用不表示适用整条。多处并列时只检查本处。未核实不作违反处理，其他条件和后果另查。 -/
+namespace LocalLaw.Supplement
+
+'''
+def intra_parts(q):
+    from index import cn
+    match=INTRA_MARK.fullmatch(q)
+    if not match:return
+    op,law,art,par,item=match.groups()
+    values=[]
+    for v in [art,par,item]:
+        if not v:values.append(0);continue
+        s=re.search(INTRA_NUM,v)[0]
+        n=next((n for n in range(1,300) if cn(n)==s),None)
+        if n is None:return
+        values.append(n)
+    neg=op in ('违反','不按照','未按照','未依照','未遵守','不符合')
+    role={'违反':'遵守','不按照':'按照','未按照':'按照','未依照':'依照','未遵守':'遵守','不符合':'符合'}.get(op,op or '条款引用')
+    return values,role,neg
+def intra_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in INTRA_MARK.finditer(src):
+        l=src[:m.start()];r=src[m.end():]
+        if l.rfind('《')>l.rfind('》') or re.match('之一|之二|之三|至|到|第|（|以及第|、|或者|或|和第|及第|与第|相抵触|以外|除外',r):continue
+        if re.search('未|不|无须|不能|不得|无需|应当而未|不再|除非|可以不|未能|不得不|禁止|拒不|难以|是否|可否|除|免于',l[-4:]):continue
+        q=m[0]
+        if any(z.search(q) for z in (SKIP,FILTER,EXTRA)) or src.count(q)!=1:continue
+        parts=intra_parts(q)
+        if parts:
+            values,role,neg=parts
+            return ['内部条款的不符合或违反条件' if neg else '本地法规内部条款定位及引用条件',q,values+[int(neg)]]
+def intra_render(tag,kind,quote):
+    (n,p,i),op,neg=intra_parts(quote)
+    expected='false' if neg else 'true'
+    other='true' if neg else 'false'
+    prop=f'sameEdition = true ∧ existsAt {n} {p} {i} = true ∧ evidence {n} {p} {i} "{op}" = some {expected}'
+    decl='(sameEdition : Bool) (existsAt : Nat → Nat → Nat → Bool) (evidence : Nat → Nat → Nat → String → Option Bool)'
+    return f'''def localArticle_{tag} {decl} : Bool :=
+  decide ({prop})
+theorem rule_{tag} {decl} :
+    localArticle_{tag} sameEdition existsAt evidence = true ↔ {prop} := by simp [localArticle_{tag}]
+example : localArticle_{tag} true (fun a b c => a == {n} && b == {p} && c == {i}) (fun _ _ _ _ => some {expected}) = true := by decide
+example : localArticle_{tag} true (fun a _ _ => a == {n+1}) (fun _ _ _ _ => some {expected}) = false := by decide
+example : localArticle_{tag} true (fun _ _ _ => true) (fun _ _ _ _ => some {other}) = false := by decide
+example : localArticle_{tag} true (fun _ _ _ => true) (fun _ _ _ _ => none) = false := by decide'''
+
+REMEDY_TABLE={
+ '依法追究刑事责任':'追究刑事责任','追究刑事责任':'追究刑事责任','依法追究其刑事责任':'追究刑事责任','依法追究法律责任':'追究法律责任','依法追究相应法律责任':'追究相应法律责任',
+ '依法追究行政责任':'追究行政责任','依法承担赔偿责任':'承担赔偿责任','承担民事责任':'承担民事责任','依法承担民事责任':'承担民事责任',
+ '依法承担法律责任':'承担法律责任','依法给予行政处分':'行政处分','给予行政处分':'行政处分','给予处分':'处分','依法给予处分':'处分','依法给予行政处罚':'行政处罚','给予行政处罚':'行政处罚','依法给予治安管理处罚':'治安管理处罚','给予治安管理处罚':'治安管理处罚','给予警告':'警告','给予批评教育':'批评教育',
+ '责令改正':'改正命令','责令限期改正':'限期改正命令','责令限期整改':'限期整改命令','责令停止违法行为':'停止违法行为命令','责令退还':'退还命令','责令停止侵害':'停止侵害命令','责令恢复原状':'恢复原状命令'}
+REMEDY_PATTERN='(?:'+'|'.join(sorted(REMEDY_TABLE,key=len,reverse=True))+')'
+REMEDY_MARK=re.compile(r'(?:(尚不构成犯罪|不构成犯罪|构成犯罪|造成损失|造成严重后果|情节严重|拒不改正|逾期不改正)(?:的)?[，,](?:由司法机关)?)?('+REMEDY_PATTERN+r')(?:(?:，并|，|并|、)('+REMEDY_PATTERN+r'))?')
+REMEDY_KINDS={'明示责任条件和处理类别','并列处理与改正命令','责任承担和处理环节的核对'}
+KINDS.update(REMEDY_KINDS)
+REMEDY_INTRO='''import Std
+
+/- 只检查引用的处理分支。由外部确认主体、行为、前置条件、是否裁量并已选择该分支，同一案件的认定以核实记录为准。
+   尚不构成犯罪须有否定结论，未决不等同于否定。并列动作分别核实。限期命令应含期限，另核期限是否合法。
+   明示“依法”时须有相应依据。处理记录不表示当事人已经改正或已获最终裁判，本定义不推断完整责任。 -/
+namespace LocalLaw.Supplement
+
+'''
+def remedy_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    choices=[]
+    for m in REMEDY_MARK.finditer(src):
+        pre,one,two=m.groups()
+        q=m[0];l=src[:m.start()];r=src[m.end():]
+        if l.rfind('《')>l.rfind('》') or re.search('未|拒不|不给予|没有|免于|不予|不得|禁止|不能|不必|免予|不再|不应|不承担|应否|是否|无须|未予|可以不|尚不|无权|免除|不依法|不按|不依|不$|法定不',re.split('[；，。：]',l)[-1]):continue
+        if re.search('依法$|尚$|并未$|无需$|不足以$|未$|不$',l):continue
+        if r and r[0] not in '，；。;、,':continue
+        if any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)) or src.count(q)!=1:continue
+        if two and REMEDY_TABLE[one]==REMEDY_TABLE[two]:continue
+        if q.startswith('构成犯罪') and l.endswith(('不','未')):continue
+        if not pre and not two and not one.startswith(('依法','责令')) and '处分' not in one and '处罚' not in one:continue
+        if not pre and not two and re.search('追究刑事责任',q) and '不构成犯罪' in l[-12:]:continue
+        kind='明示责任条件和处理类别' if pre else '并列处理与改正命令' if two else '责任承担和处理环节的核对'
+        choices.append([kind,q,[int(bool(pre)),1+int(bool(two)),int('限期' in q),int('依法' in q)]])
+    return max(choices,key=lambda z:sum(z[-1]),default=None)
+def remedy_render(tag,kind,quote):
+    pre,one,two=REMEDY_MARK.fullmatch(quote).groups()
+    facts=[]
+    if pre:facts.append(('构成犯罪' if '不构成犯罪' in pre else pre,'false' if '不构成犯罪' in pre else 'true'))
+    for op in (one,two):
+        if not op:continue
+        action=REMEDY_TABLE[op]
+        facts.append((action+'记录','true'))
+        if '依法' in op:facts.append((action+'有法律依据','true'))
+        if '限期' in op:facts.append((action+'载明期限','true'))
+    expr=' ∧ '.join(f'fact "{x}" = some {v}' for x,v in facts)
+    pos='fun _ => some true' if facts[0][1]=='true' else 'fun f => some (!(f == "构成犯罪"))'
+    neg='fun _ => some false' if facts[0][1]=='true' else 'fun _ => some true'
+    tests=''
+    if len(facts)>1:
+        tests=f'''\nexample : remedy_{tag} true (fun name => if name == "{facts[-1][0]}" then none else ({pos}) name) = false := by decide'''
+    return f'''def remedy_{tag} (branch : Bool) (fact : String → Option Bool) : Bool :=
+  decide (branch = true ∧ {expr})
+theorem rule_{tag} (branch : Bool) (fact : String → Option Bool) :
+    remedy_{tag} branch fact = true ↔ branch = true ∧ {expr} := by simp [remedy_{tag}]
+example : remedy_{tag} true ({pos}) = true := by decide
+example : remedy_{tag} false ({pos}) = false := by decide
+example : remedy_{tag} true ({neg}) = false := by decide
+example : remedy_{tag} true (fun _ => none) = false := by decide{tests}'''
+
+BIND_MARK=re.compile(r'(不得违反|违反|不符合|未按照|未依照|未遵守|不按照|不遵守|符合|遵守|参照|适用|执行|按照|依据|根据|依照|按)(本条例|本办法|本规定|本实施办法|本实施细则|本规则|国家和本省|国家和省|国家和自治区|国家和本自治区|国家和本市|国家和市|国家和地方|国家及本省|国家及省|国家及自治区)(的有关规定|的规定|有关规定|相关规定|有关要求|有关政策|有关标准|相关标准|技术标准|有关的规定|规定|标准|要求|政策)?(执行|处理|办理|实施|管理|予以处罚|处罚|给予处罚|开展|进行)?')
+BIND_KINDS={'本法规的直接适用与参照','本法规的违反与遵守','本地与国家依据的并列检查'}
+KINDS.update(BIND_KINDS)
+BIND_INTRO='''import Std
+
+/- 对地方条文所引依据核对归属、版本和核对方式。内部引用锁定本法规，参照办理需有参照核实记录，不能仅靠直接适用记录。
+   违反分支须有不符合结论，缺失不作违反。并列引文只检查该事项的两层依据是否都已核实，不判断规范间冲突或责任。
+   applies 仅在对象、条文前提与例外已经另核时为真。结果为本分支有证据，不推定整条义务或效力。 -/
+namespace LocalLaw.Supplement
+
+'''
+def bind_extract(q):
+    x=BIND_MARK.fullmatch(q)
+    if not x:return
+    rel,kind,aspect,op=x.groups()
+    split=re.split('和|及',kind)
+    neg=rel in ('违反','不符合','未按照','未依照','未遵守','不按照','不遵守')
+    action={'违反':'遵守','不得违反':'遵守','未按照':'按照','不按照':'按照','不符合':'符合','不遵守':'遵守','未遵守':'遵守','未依照':'依照','按':'按照'}.get(rel,rel)
+    basis=(aspect or '本文').removeprefix('的')
+    return split,neg,action,basis,op or '所引事项'
+def bind_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in BIND_MARK.finditer(src):
+        q=m[0];l=src[:m.start()];r=src[m.end():]
+        if src.count(q)!=1 or any(s.search(q) for s in (SKIP,EXTRA,FILTER)):continue
+        if re.search('未|不|否|无须|禁止|不得|是否|不能|严禁|没有|未能|不再|不得不|拒不|无需|难以|免于|可否',re.split('[，。；]',l)[-1]):continue
+        if l.rfind('《')>l.rfind('》') or re.match('第|另有|以外|除外|不|其他|及|、|或|和|与|所列|(?:的)?相应规定|的其他|规定|情形之一|授权|另行',r):continue
+        areas,neg,act,form,handling=bind_extract(q)
+        if not m[3] and not m[4] and not re.match('[。，；：的]|$',r):continue
+        if m[4] and r and not re.match('[。，；：的]|$',r):continue
+        if len(areas)>1 and (neg or not m[3]):continue
+        if m[4] in ('开展','进行'):continue
+        if m[1] in ('不得违反','违反','遵守') and m[4]:continue
+        kind='本地与国家依据的并列检查' if len(areas)==2 else '本法规的违反与遵守' if act=='遵守' or neg else '本法规的直接适用与参照'
+        return [kind,q,[len(areas),int(neg),len(act),len(form),len(handling)]]
+def bind_render(tag,kind,quote):
+    areas,neg,act,form,handling=bind_extract(quote)
+    val,other=('false','true') if neg else ('true','false')
+    parts=['applies = true']
+    for lev in areas:
+        parts+= [f'version "{lev}" = true',f'review "{lev}" "{form}" "{act}" "{handling}" = some {val}']
+    prop=' ∧ '.join(parts)
+    decl='(applies : Bool) (version : String → Bool) (review : String → String → String → String → Option Bool)'
+    extra='' if len(areas)==1 else f'''\nexample : bound_{tag} true (fun area => area == "国家") (fun _ _ _ _ => some true) = false := by decide'''
+    return f'''def bound_{tag} {decl} : Bool := decide ({prop})
+theorem rule_{tag} {decl} :
+    bound_{tag} applies version review = true ↔ {prop} := by simp [bound_{tag}]
+example : bound_{tag} true (fun _ => true) (fun _ _ r _ => if r == "{act}" then some {val} else none) = true := by decide
+example : bound_{tag} true (fun _ => true) (fun _ _ _ _ => some {other}) = false := by decide
+example : bound_{tag} true (fun _ => true) (fun _ _ _ _ => none) = false := by decide
+example : bound_{tag} true (fun _ => false) (fun _ _ _ _ => some {val}) = false := by decide{extra}'''
+
 INTRO='''import LocalLaw.LocalReferrals
 
 /- 只核对本地转引事项的办理记录。事项的条件、主体、例外和程序均应按原文另核。
@@ -399,6 +567,9 @@ open LocalLaw.LocalReferrals
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in BIND_KINDS:return bind_render(tag,kind,quote)
+    if kind in REMEDY_KINDS:return remedy_render(tag,kind,quote)
+    if kind in INTRA_KINDS:return intra_render(tag,kind,quote)
     if kind in REFERENCE_KINDS:return reference_render(tag,kind,quote)
     if kind in LEVEL_CHECK_KINDS:return level_check_render(tag,kind,quote)
     if kind in EXTERNAL_KINDS:return external_render(tag,kind,quote)

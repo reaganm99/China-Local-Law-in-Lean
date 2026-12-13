@@ -1,0 +1,17 @@
+{
+  "title": "昆明市地下水保护条例",
+  "authority": "昆明市人民代表大会常务委员会",
+  "version": "索引公布日 2026-04-02，施行日 2026-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d897238bf3188",
+  "total": 40,
+  "articles": [
+    {
+      "number": 27,
+      "part": "新增禁令",
+      "rule": "建筑安全可能受危害区域禁止新增取水并逐步削减，法定例外除外。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«云南省».«昆明市».«昆明市地下水保护条例».groundwaterSafetyRestriction27Positive",
+      "text": "第二十七条　除第二十五条第一款规定的情形外，可能危害建筑物安全的区域应当禁止新增取用地下水，并逐步削减地下水取水量。"
+    }
+  ]
+}

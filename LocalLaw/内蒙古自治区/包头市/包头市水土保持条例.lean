@@ -39,3 +39,23 @@ example : separateMonitoringRequired true true false true = true := rfl
 example : separateMonitoringRequired true true true true = false := rfl
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市水土保持条例»
+
+
+/- 《包头市水土保持条例》
+包头市人民代表大会常务委员会 · 索引公布日 2026-08-04，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a056dbb0f976c9
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市水土保持条例».Extra20
+
+/- 原文
+第二十条　使用专项经费正在治理的水土保持项目区，除安排水土保持建设项目外，不再安排其他建设项目。
+-/
+
+/- 全文。使用专项经费治理的项目区内不得安排其他建设项目。 -/
+def soilConservationProjectLimit20 (projectAreaUnderTreatment specialFunds soilConservationConstruction : Bool) : Bool := projectAreaUnderTreatment && specialFunds && !soilConservationConstruction
+theorem soilConservationProjectLimit20Positive : soilConservationProjectLimit20 true true false = true := rfl
+example : soilConservationProjectLimit20 true true false = true := rfl
+example : soilConservationProjectLimit20 true true true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市水土保持条例».Extra20

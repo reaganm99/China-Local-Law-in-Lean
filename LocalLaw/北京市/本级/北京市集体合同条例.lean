@@ -89,3 +89,60 @@ example : ¬ terminationBarred false true true false := by decide
 example : ¬ terminationBarred false false false true := by decide
 
 end LocalLaw.«北京市».«集体合同»
+
+
+/- 《北京市集体合同条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 2c90e5ba65c68cf70167aaad7de22016
+https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167aaad7de22016
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市集体合同条例».Extra9
+
+/- 原文
+第九条　用人单位一方的协商代表由用人单位法定代表人委派。
+用人单位一方的首席代表由单位法定代表人担任或者由其书面委托的其他协商代表担任。
+-/
+
+/- 首席协商代表资格。法定代表人任首席代表，或书面委托其他协商代表担任 -/
+def employerBargainingChiefRepresentative (employerBargaining legalRepresentative otherBargainingRepresentative writtenDelegation : Bool) : Bool :=
+  employerBargaining && (legalRepresentative || (otherBargainingRepresentative && writtenDelegation))
+
+theorem employerBargainingChiefRepresentativeBoundary :
+    employerBargainingChiefRepresentative true true true true = true ∧ employerBargainingChiefRepresentative false true true true = false := by decide
+
+example : employerBargainingChiefRepresentative true true true true = true := by decide
+example : employerBargainingChiefRepresentative false true true true = false := by decide
+
+/- 原文
+第二十一条　劳动报酬协商内容主要包括：
+（一）工资水平及调整办法：
+（二）工资支付制度；
+（三）加班工资基数、病假工资、休假工资等特殊情况的工资支付；
+（四）其他分配办法。
+-/
+
+/- 劳动报酬协商事项。协商主要包括工资水平和调整支付制度、特殊工资支付及其他分配办法 -/
+def payBargainingSubject (laborCompensationBargaining wageLevelOrAdjustment paymentSystem specialWagePayment otherDistribution : Bool) : Bool :=
+  laborCompensationBargaining && (wageLevelOrAdjustment || paymentSystem || specialWagePayment || otherDistribution)
+
+theorem payBargainingSubjectBoundary :
+    payBargainingSubject true true true true true = true ∧ payBargainingSubject false true true true true = false := by decide
+
+example : payBargainingSubject true true true true true = true := by decide
+example : payBargainingSubject false true true true true = false := by decide
+
+/- 原文
+第三十六条　集体合同期限一般为三年。
+-/
+
+/- 集体合同通常期限。通常期限为三年，非强制最短或最长 -/
+def usualCollectiveContractDuration (collectiveContract threeYearDuration : Bool) : Bool :=
+  collectiveContract && threeYearDuration
+
+theorem usualCollectiveContractDurationBoundary :
+    usualCollectiveContractDuration true true = true ∧ usualCollectiveContractDuration true false = false := by decide
+
+example : usualCollectiveContractDuration true true = true := by decide
+example : usualCollectiveContractDuration true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市集体合同条例».Extra9

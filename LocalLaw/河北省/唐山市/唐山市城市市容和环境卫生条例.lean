@@ -57,3 +57,26 @@ example : requiresStandardFacilities .expansion = true := by decide
 example : requiresStandardFacilities .other = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市城市市容和环境卫生条例»
+
+
+/- 《唐山市城市市容和环境卫生条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2025-12-01，施行日 2025-12-01
+https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b024ec4d71788
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市城市市容和环境卫生条例».Extra30
+
+/- 原文
+第三十条　垃圾和粪便处理，逐步采用先进技术和科学管理办法，消灭废弃物中的病菌、病毒、寄生虫卵，防止蚊蝇孳生和鼠类繁殖。综合利用时防止产生二次污染。
+-/
+
+/- 垃圾粪便综合利用责任。处理须逐步采用先进管理实现卫生目标，综合利用时防止二次污染。 -/
+def municipalWasteReuseCompliance (comprehensiveReuse secondaryPollutionPrevented : Bool) : Bool :=
+  !(comprehensiveReuse) || (secondaryPollutionPrevented)
+theorem municipalWasteReuseComplianceRequired (secondaryPollutionPrevented : Bool) :
+    municipalWasteReuseCompliance true secondaryPollutionPrevented = true ↔ secondaryPollutionPrevented = true := by
+  simp [municipalWasteReuseCompliance]
+example : municipalWasteReuseCompliance true true = true := by decide
+example : municipalWasteReuseCompliance true false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市城市市容和环境卫生条例».Extra30

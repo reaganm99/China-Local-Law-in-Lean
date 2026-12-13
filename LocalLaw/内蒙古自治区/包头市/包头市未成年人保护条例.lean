@@ -48,3 +48,23 @@ example : closureRequired true true false = true := by decide
 example : closureRequired true false false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市未成年人保护条例»
+
+
+/- 《包头市未成年人保护条例》
+包头市人民代表大会常务委员会 · 索引公布日 2024-06-06，施行日 2024-06-06
+https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190917a9c7f0617
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市未成年人保护条例».Extra28
+
+/- 原文
+第二十八条　禁止制作、复制、出版、发布、传播含有宣扬淫秽、色情、暴力、邪教、迷信、赌博、引诱自杀、恐怖主义、分裂主义、极端主义等危害未成年人身心健康内容的图书、报刊、电影、广播电视节目、舞台艺术作品、音像制品、电子出版物和网络信息等。
+-/
+
+/- 行政禁令。禁止以所列媒介制作复制出版发布传播危害未成年人身心健康的法定内容。 -/
+def minorHarmfulMediaBan28 (coveredMedium prohibitedHarmfulContent production reproduction publication release dissemination : Bool) : Bool := coveredMedium && prohibitedHarmfulContent && (production || reproduction || publication || release || dissemination)
+theorem minorHarmfulMediaBan28Positive : minorHarmfulMediaBan28 true true false false false false true = true := rfl
+example : minorHarmfulMediaBan28 true true false false false false true = true := rfl
+example : minorHarmfulMediaBan28 true false false false false false true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市未成年人保护条例».Extra28

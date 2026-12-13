@@ -41,3 +41,30 @@ example : ¬ leisureTourismVessel 13 true false := by unfold leisureTourismVesse
 example : ¬ leisureTourismVessel 12 true true := by unfold leisureTourismVessel; decide
 
 end LocalLaw.«福建省».«厦门市».«厦门市海上交通安全条例»
+
+
+/- 《厦门市海上交通安全条例》
+厦门市人民代表大会常务委员会 · 索引公布日 2017-11-30，施行日 2018-03-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d9e4b70e6
+-/
+
+namespace LocalLaw.«福建省».«厦门市».«厦门市海上交通安全条例».Extra59
+
+/- 原文
+第五十九条　渔政渔港监督管理机构在以渔业为主的渔港水域内，行使本条例规定的主管部门的职权，负责交通安全的监督管理，并负责沿海水域渔业船舶之间的交通事故的调查处理。
+-/
+
+/- 渔政渔港管理职责。在以渔业为主的渔港水域行使主管部门职权并监督交通安全；调查处理沿海水域渔业船舶相互间的交通事故。 -/
+def fisheryHarborTrafficAuthority (withinFishingHarborWaters primarilyForFishing : Bool) : Bool :=
+  withinFishingHarborWaters && primarilyForFishing
+def fisheryAccidentInvestigationDuty (coastalWaters trafficAccident allInvolvedShipsFishing : Bool) : Bool :=
+  coastalWaters && trafficAccident && allInvolvedShipsFishing
+theorem fisheryTrafficAccidentJurisdictionIff (coastalWaters trafficAccident allInvolvedShipsFishing : Bool) :
+    fisheryAccidentInvestigationDuty coastalWaters trafficAccident allInvolvedShipsFishing = true ↔
+    coastalWaters = true ∧ trafficAccident = true ∧ allInvolvedShipsFishing = true := by
+  simp [fisheryAccidentInvestigationDuty, Bool.and_eq_true, and_assoc]
+example : fisheryAccidentInvestigationDuty true true true = true := by decide
+example : fisheryAccidentInvestigationDuty true true false = false := by decide
+example : fisheryHarborTrafficAuthority true false = false := by decide
+
+end LocalLaw.«福建省».«厦门市».«厦门市海上交通安全条例».Extra59

@@ -54,3 +54,27 @@ example : timelyNoticesComplete true true true = true := rfl
 example : timelyNoticesComplete true true false = false := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市大型群众性活动安全管理规定»
+
+
+/- 《杭州市大型群众性活动安全管理规定》
+杭州市人民代表大会常务委员会 · 索引公布日 2022-04-06，施行日 2022-06-01
+https://flk.npc.gov.cn/detail?id=ff8081817fd9834101804f1018f67371
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市大型群众性活动安全管理规定».Extra19
+
+/- 原文
+第十九条　公安机关根据公共安全的需要，可以对活动场所等组织防爆安全检查。
+-/
+
+/- 公共安全需要下的检查权限。公共安全有需要时公安机关可组织条示活动场所安全检查 -/
+def eventSafetyInspectionAuthority (publicSecurityAgency publicSafetyNeed eventVenue : Bool) : Bool :=
+  publicSecurityAgency && publicSafetyNeed && eventVenue
+
+theorem eventSafetyInspectionAuthorityBoundary :
+    eventSafetyInspectionAuthority true true true = true ∧ eventSafetyInspectionAuthority true true false = false := by decide
+
+example : eventSafetyInspectionAuthority true true true = true := by decide
+example : eventSafetyInspectionAuthority true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市大型群众性活动安全管理规定».Extra19

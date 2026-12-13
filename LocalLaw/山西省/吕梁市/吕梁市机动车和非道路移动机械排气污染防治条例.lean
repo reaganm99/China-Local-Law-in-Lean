@@ -42,3 +42,27 @@ example : siteEquipmentFine false false true = some 5000 := by decide
 example : siteEquipmentFine false true false = none := by decide
 
 end LocalLaw.«山西省».«吕梁市».«吕梁市机动车和非道路移动机械排气污染防治条例»
+
+
+/- 《吕梁市机动车和非道路移动机械排气污染防治条例》
+吕梁市人民代表大会常务委员会 · 索引公布日 2018-10-11，施行日 2018-11-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9692e82530169faba1fb56f5a
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«吕梁市机动车和非道路移动机械排气污染防治条例».Extra24
+
+/- 原文
+第二十四条　城市人民政府根据大气环境质量状况，划定并公布禁止使用高排放非道路移动机械的区域。环境保护主管部门对禁止区域进行实时监控。
+-/
+
+/- 高排放机械禁用区划定及公布。城市政府依据大气环境质量划定且公布区划，环保主管部门负责监督 -/
+def mobileMachineryExclusionZoneDuty (cityGovernment basedOnAirQuality exclusionAreaDesignated publiclyAnnounced : Bool) : Bool :=
+  cityGovernment && basedOnAirQuality && exclusionAreaDesignated && publiclyAnnounced
+
+theorem mobileMachineryExclusionZoneDutyBoundary :
+    mobileMachineryExclusionZoneDuty true true true true = true ∧ mobileMachineryExclusionZoneDuty true true true false = false := by decide
+
+example : mobileMachineryExclusionZoneDuty true true true true = true := by decide
+example : mobileMachineryExclusionZoneDuty true true true false = false := by decide
+
+end LocalLaw.«山西省».«吕梁市».«吕梁市机动车和非道路移动机械排气污染防治条例».Extra24

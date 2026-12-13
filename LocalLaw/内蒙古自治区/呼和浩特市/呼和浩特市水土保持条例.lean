@@ -52,3 +52,51 @@ example : followsExistingPenalty true false = false := rfl
 example : followsExistingPenalty false true = false := rfl
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市水土保持条例»
+
+
+/- 《呼和浩特市水土保持条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2024-04-12，施行日 2024-04-12
+https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f52643f151889
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市水土保持条例».Extra3
+
+/- 原文
+第三条　水土保持工作坚持中国共产党的领导，以铸牢中华民族共同体意识为工作主线，坚持政府组织、公众参与、分区防治、分类指导、分级负责、多措并举、强化责任、加强监管的原则。
+-/
+
+/- 水土保持原则。工作遵循条文规定的领导、主线与八方面治理原则。 -/
+def soilConservationGovernance (partyLeadership nationalCommunityAwareness governmentOrganization publicParticipation zonalPrevention classifiedGuidance tieredResponsibility multipleMeasures strengthenedAccountability strongerOversight : Bool) : Bool :=
+  partyLeadership && nationalCommunityAwareness && governmentOrganization && publicParticipation && zonalPrevention && classifiedGuidance && tieredResponsibility && multipleMeasures && strengthenedAccountability && strongerOversight
+
+theorem soilConservationGovernanceIff (partyLeadership nationalCommunityAwareness governmentOrganization publicParticipation zonalPrevention classifiedGuidance tieredResponsibility multipleMeasures strengthenedAccountability strongerOversight : Bool) :
+    soilConservationGovernance partyLeadership nationalCommunityAwareness governmentOrganization publicParticipation zonalPrevention classifiedGuidance tieredResponsibility multipleMeasures strengthenedAccountability strongerOversight = true ↔ partyLeadership = true ∧ nationalCommunityAwareness = true ∧ governmentOrganization = true ∧ publicParticipation = true ∧ zonalPrevention = true ∧ classifiedGuidance = true ∧ tieredResponsibility = true ∧ multipleMeasures = true ∧ strengthenedAccountability = true ∧ strongerOversight = true := by
+  simp [soilConservationGovernance, Bool.and_eq_true, and_assoc]
+
+example : soilConservationGovernance true true true true true true true true true true = true := by decide
+example : soilConservationGovernance false true true true true true true true true true = false := by decide
+example : soilConservationGovernance true false true true true true true true true true = false := by decide
+example : soilConservationGovernance true true false true true true true true true true = false := by decide
+example : soilConservationGovernance true true true false true true true true true true = false := by decide
+example : soilConservationGovernance true true true true false true true true true true = false := by decide
+example : soilConservationGovernance true true true true true false true true true true = false := by decide
+example : soilConservationGovernance true true true true true true false true true true = false := by decide
+example : soilConservationGovernance true true true true true true true false true true = false := by decide
+example : soilConservationGovernance true true true true true true true true false true = false := by decide
+example : soilConservationGovernance true true true true true true true true true false = false := by decide
+
+/- 原文
+第十五条　依法应当编制水土保持方案的建设单位应当按照批准的水土保持方案有关内容进行施工，实施水土保持方案的资金应当专项用于预防和治理水土流失。
+-/
+
+/- 施工方案与专款用途。依法应编制方案的建设单位按批准方案施工，方案资金专项用于预防和治理水土流失。 -/
+def soilPlanCompliance (planRequired buildsToApprovedPlan fundsOnlyForErosionControl : Bool) : Bool :=
+  !planRequired || (buildsToApprovedPlan && fundsOnlyForErosionControl)
+theorem soilPlanAndEarmarkedFunds (buildsToApprovedPlan fundsOnlyForErosionControl : Bool) :
+    soilPlanCompliance true buildsToApprovedPlan fundsOnlyForErosionControl = true ↔
+    buildsToApprovedPlan = true ∧ fundsOnlyForErosionControl = true := by
+  simp [soilPlanCompliance, Bool.and_eq_true]
+example : soilPlanCompliance true true true = true := by decide
+example : soilPlanCompliance true true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市水土保持条例».Extra3

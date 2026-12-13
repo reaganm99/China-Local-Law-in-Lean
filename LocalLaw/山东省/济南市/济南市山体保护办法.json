@@ -1,0 +1,25 @@
+{
+  "title": "济南市山体保护办法",
+  "authority": "济南市人民代表大会常务委员会",
+  "version": "索引公布日 2017-12-01，施行日 2018-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161282af2d96de6",
+  "total": 37,
+  "articles": [
+    {
+      "number": 11,
+      "part": "全文",
+      "rule": "山体保护规划包含现状、目标、重点和一般范围及管控措施。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«济南市».«济南市山体保护办法».mountainPlanContents11Positive",
+      "text": "第十一条　山体保护规划主要内容包括：山体现状，保护原则、目标和主要任务，重点保护名录及保护控制线，一般保护名录及山体保护范围，管控措施。"
+    },
+    {
+      "number": 36,
+      "part": "全文",
+      "rule": "县区职责同样适用于高新区及南部山区管委会。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«济南市».«济南市山体保护办法».countyMountainDutiesExtend36Positive",
+      "text": "第三十六条　本办法规定的县、区人民政府职责适用于济南高新区管委会、济南市南部山区管委会。"
+    }
+  ]
+}

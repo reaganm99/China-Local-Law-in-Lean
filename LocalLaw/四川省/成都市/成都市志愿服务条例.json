@@ -1,0 +1,41 @@
+{
+  "title": "成都市志愿服务条例",
+  "authority": "成都市人民代表大会常务委员会",
+  "version": "施行日 2005-06-06",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016128229ae26490",
+  "total": 31,
+  "articles": [
+    {
+      "number": 17,
+      "part": "志愿服务公益事项",
+      "rule": "扶贫关老扶幼、救灾环保、社区和大型公益活动等属志愿服务范围",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市志愿服务条例».voluntaryServiceScopeBoundary",
+      "text": "第十七条　志愿服务的范围包括扶贫济困、帮残助老、扶幼助弱、抢险救灾、环境保护、社区服务、大型社会活动等社会公益活动。"
+    },
+    {
+      "number": 18,
+      "part": "志愿服务主要对象",
+      "rule": "具有特殊困难需要帮助的人及大型社会公益活动为主要对象",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市志愿服务条例».volunteerPrimaryRecipientsBoundary",
+      "text": "第十八条　志愿服务的主要对象是有特殊困难需要帮助的社会成员和大型社会公益活动。"
+    },
+    {
+      "number": 20,
+      "part": "志愿者与服务对象关系",
+      "rule": "志愿组织及志愿者与服务对象之间须自愿平等互相尊重",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市志愿服务条例».volunteerServiceRelationshipPrinciplesBoundary",
+      "text": "第二十条　志愿者组织和志愿者与服务对象之间是自愿、平等和互相尊重的服务与被服务关系。"
+    },
+    {
+      "number": 30,
+      "part": "志愿组织名称标志非法使用的责任",
+      "rule": "非法利用志愿组织名义或标志应追究法律责任",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市志愿服务条例».volunteerOrganizationIdentityMisuseBoundary",
+      "text": "第三十条　对非法利用志愿者组织名义、标志的行为，依法追究行为人法律责任。"
+    }
+  ]
+}

@@ -40,3 +40,27 @@ example : reportTriggersReward true true = true := rfl
 example : reportTriggersReward false true = false := rfl
 
 end LocalLaw.«青海省».«果洛藏族自治州».«果洛藏族自治州全域无垃圾管理条例»
+
+
+/- 《果洛藏族自治州全域无垃圾管理条例》
+果洛藏族自治州人民代表大会常务委员会 · 索引公布日 2026-08-20，施行日 2026-09-01
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a04797309208ee
+-/
+
+namespace LocalLaw.«青海省».«果洛藏族自治州».«果洛藏族自治州全域无垃圾管理条例».Extra15
+
+/- 原文
+第十五条　依法禁止和限制生产、销售、使用不可降解塑料袋等一次性塑料制品，鼓励、引导减少使用和积极回收一次性塑料制品，推广应用可循环、易回收、可降解且无害的替代产品。
+-/
+
+/- 一次性塑料制品的依法禁止和限制。对不可降解塑料袋等依法禁止限制生产销售使用，鼓励减量回收和替代 -/
+def singleUsePlasticLimitations (coveredSingleUsePlastic statutoryBanOrRestriction production sale use : Bool) : Bool :=
+  coveredSingleUsePlastic && statutoryBanOrRestriction && (production || sale || use)
+
+theorem singleUsePlasticLimitationsBoundary :
+    singleUsePlasticLimitations true true true true true = true ∧ singleUsePlasticLimitations true false true true true = false := by decide
+
+example : singleUsePlasticLimitations true true true true true = true := by decide
+example : singleUsePlasticLimitations true false true true true = false := by decide
+
+end LocalLaw.«青海省».«果洛藏族自治州».«果洛藏族自治州全域无垃圾管理条例».Extra15

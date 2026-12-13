@@ -56,3 +56,48 @@ example : implementationProcedureMet false true false false := by decide
 example : ¬ implementationProcedureMet false false true true := by decide
 
 end LocalLaw.«北京市».«农业技术推广»
+
+
+/- 《北京市实施《中华人民共和国农业技术推广法》办法》
+北京市人民代表大会常务委员会 · 国家库快照版本 2c90e5b96214c50101648841c2856b8e
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648841c2856b8e
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国农业技术推广法》办法».Extra7
+
+/- 原文
+第七条　乡、镇以上（含乡、镇）农业技术推广机构为国家事业单位。
+下级农业技术推广机构受上级农业技术推广机构的业务指导。
+-/
+
+/- 乡镇以上的机构属性与业务指导。乡镇以上含本级农业技术推广机构属国家事业单位，下级接受上级业务指导 -/
+def agriculturalExtensionPublicInstitution (agriculturalExtensionBody townshipOrHigher publicInstitution : Bool) : Bool :=
+  agriculturalExtensionBody && townshipOrHigher && publicInstitution
+
+theorem agriculturalExtensionPublicInstitutionBoundary :
+    agriculturalExtensionPublicInstitution true true true = true ∧ agriculturalExtensionPublicInstitution true true false = false := by decide
+
+example : agriculturalExtensionPublicInstitution true true true = true := by decide
+example : agriculturalExtensionPublicInstitution true true false = false := by decide
+
+/- 原文
+第三十条　本办法自1995年8月l日起施行。
+-/
+
+/- 施行日。原文作“1995年8月l日”，日数待核。仅确定年月，由外部提供核实后的日数（1至31）和有效日期。正反例使用假设日，不主张原文为某个具体日。 -/
+def agriculturalExtensionMeasureEffective (verifiedDay : Option Nat) (date : Nat) : Option Bool :=
+  match verifiedDay with
+  | none => none
+  | some day =>
+    if 1 ≤ day ∧ day ≤ 31 then some (decide (19950800 + day ≤ date)) else none
+
+theorem agriculturalExtensionMeasureEffectiveBoundary (day : Nat) (h : 1 ≤ day ∧ day ≤ 31) :
+    agriculturalExtensionMeasureEffective (some day) (19950800 + day) = some true := by
+  simp [agriculturalExtensionMeasureEffective, h]
+
+example : agriculturalExtensionMeasureEffective none 19950801 = none := by decide
+example : agriculturalExtensionMeasureEffective (some 12) 19950812 = some true := by decide
+example : agriculturalExtensionMeasureEffective (some 12) 19950811 = some false := by decide
+example : agriculturalExtensionMeasureEffective (some 32) 19950901 = none := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国农业技术推广法》办法».Extra7

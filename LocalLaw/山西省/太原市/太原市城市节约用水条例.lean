@@ -51,3 +51,23 @@ example : surchargeAddition 100 40 = 3 := by decide
 example : surchargeAddition 100 60 ≠ 3 := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市城市节约用水条例»
+
+
+/- 《太原市城市节约用水条例》
+太原市人民代表大会常务委员会 · 索引公布日 2020-12-01，施行日 2020-12-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f88017824111b7d3c37
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市城市节约用水条例».Extra15
+
+/- 原文
+第十五条　收取的超定额用水累进加价水费主要用于城市供水管网以及户表改造、完善计量设施、水质提升、用水单位节水技术改造、节水技术工艺推广等。
+-/
+
+/- 全文。收取的超定额累进水费主要用于列举管网计量水质及节水项目。 -/
+def waterSurchargeUses15 (progressiveWaterCharge networkOrMeterReform meteringFacilities waterQuality conservationRetrofit conservingTechnologyPromotion : Bool) : Bool := progressiveWaterCharge && (networkOrMeterReform || meteringFacilities || waterQuality || conservationRetrofit || conservingTechnologyPromotion)
+theorem waterSurchargeUses15Positive : waterSurchargeUses15 true false false false true false = true := rfl
+example : waterSurchargeUses15 true false false false true false = true := rfl
+example : waterSurchargeUses15 false false false false true false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市城市节约用水条例».Extra15

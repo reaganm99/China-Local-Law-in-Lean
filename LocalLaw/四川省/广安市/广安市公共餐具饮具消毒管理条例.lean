@@ -110,3 +110,67 @@ example : art37 true false = true := by decide
 example : art37 false false = false := by decide
 
 end LocalLaw.«四川省».«广安市».«广安市公共餐具饮具消毒管理条例»
+
+
+/- 《广安市公共餐具饮具消毒管理条例》
+广安市人民代表大会常务委员会 · 索引公布日 2020-10-13，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d430175643bdbe93385
+-/
+
+namespace LocalLaw.«四川省».«广安市».«广安市公共餐具饮具消毒管理条例».Extra8
+
+/- 原文
+第八条　本条例所称集中消毒，是指取得营业执照的餐具、饮具集中消毒服务单位对公共餐具饮具进行集中清洗消毒经营服务的活动。
+-/
+
+/- 全文。集中消毒是持照单位对公共餐饮具集中清洗消毒的经营服务。 -/
+def centralizedServiceDefinition8 (licensedProvider publicTableware centralizedCleaning centralizedDisinfection commercialService : Bool) : Bool := licensedProvider && publicTableware && centralizedCleaning && centralizedDisinfection && commercialService
+theorem centralizedServiceDefinition8Positive : centralizedServiceDefinition8 true true true true true = true := rfl
+example : centralizedServiceDefinition8 true true true true true = true := rfl
+example : centralizedServiceDefinition8 false true true true true = false := rfl
+
+/- 原文
+第十三条　餐具、饮具集中消毒服务单位应当设立卫生质量检验室，配备相应的仪器、设备及检验人员，按照国家有关标准和规定，对消毒后的公共餐具、饮具逐批进行检验，检验合格后方可出厂，并应当随附消毒合格证明。
+集中消毒服务单位消毒后公共餐具饮具的批次检验记录、检验报告和消毒合格证明应当真实、完整、有效。
+-/
+
+/- 全文。逐批合格后方可出厂，须附证明，检验记录、报告及证明真实完整有效。 -/
+def batchReleaseAllowed13 (qualityLab appropriateResources testedBatch passedTest certificateAttached trueCompleteValidRecords : Bool) : Bool := qualityLab && appropriateResources && testedBatch && passedTest && certificateAttached && trueCompleteValidRecords
+theorem batchReleaseAllowed13Positive : batchReleaseAllowed13 true true true true true true = true := rfl
+example : batchReleaseAllowed13 true true true true true true = true := rfl
+example : batchReleaseAllowed13 true true true true false true = false := rfl
+
+/- 原文
+第十九条　群体性聚餐的专业加工服务者和从事餐饮服务的食品小作坊、小经营店、摊贩等，自行对公共餐具、饮具清洗消毒的，应当做到无毒、无害、清洁、卫生。
+-/
+
+/- 全文。所列持餐服务者自行清洗消毒公共餐饮具，应满足无毒无害和清洁卫生。 -/
+def selfCleaningCompliance19 (coveredFoodProvider selfCleans publicTableware nontoxic harmless clean sanitary : Bool) : Bool := coveredFoodProvider && selfCleans && publicTableware && nontoxic && harmless && clean && sanitary
+theorem selfCleaningCompliance19Positive : selfCleaningCompliance19 true true true true true true true = true := rfl
+example : selfCleaningCompliance19 true true true true true true true = true := rfl
+example : selfCleaningCompliance19 true true true true false true true = false := rfl
+
+/- 原文
+第三十四条　违反本条例规定，集中消毒后的公共餐具、饮具不符合食品安全国家标准的，由卫生行政部门责令改正，给予警告，并处二万元罚款；情节严重的，责令停产停业，并处五万元罚款。
+违反本条例规定，餐具、饮具集中消毒服务单位安排未取得健康证明的人员从事清洗消毒作业的，由卫生行政部门责令改正，处五千元罚款；情节严重的，责令停产停业，并处五万元罚款。
+-/
+
+/- 全文。集中消毒餐饮具不达国标，罚2万元并责令改正、警告；安排无健康证明人员作业罚5000元并责令改正；严重者均罚5万元并责令停产停业。 -/
+inductive DisinfectionViolation34 where
+  | productBelowStandard | uncertifiedWorker
+def fineYuan34 (violation : DisinfectionViolation34) (serious : Bool) : Nat :=
+  if serious then 50000
+  else match violation with
+    | .productBelowStandard => 20000
+    | .uncertifiedWorker => 5000
+
+def orderCorrection34 (serious : Bool) : Bool := !serious
+def orderSuspension34 (serious : Bool) : Bool := !orderCorrection34 serious
+
+theorem foodStandardFine34 : fineYuan34 .productBelowStandard false = 20000 := rfl
+example : fineYuan34 .uncertifiedWorker false = 5000 := rfl
+example : fineYuan34 .uncertifiedWorker true ≠ 5000 := by decide
+example : orderSuspension34 true = true := rfl
+example : orderSuspension34 false = false := rfl
+
+end LocalLaw.«四川省».«广安市».«广安市公共餐具饮具消毒管理条例».Extra8

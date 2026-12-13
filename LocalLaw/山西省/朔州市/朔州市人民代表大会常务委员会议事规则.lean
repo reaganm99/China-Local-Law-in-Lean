@@ -40,3 +40,29 @@ example : mayDeferBill true true true false true false true = true := rfl
 example : mayDeferBill true true false true false true false = false := rfl
 
 end LocalLaw.«山西省».«朔州市».«朔州市人民代表大会常务委员会议事规则»
+
+
+/- 《朔州市人民代表大会常务委员会议事规则》
+朔州市人民代表大会常务委员会 · 索引公布日 2026-08-04，施行日 2026-08-04
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a1384c81ce2c04
+-/
+
+namespace LocalLaw.«山西省».«朔州市».«朔州市人民代表大会常务委员会议事规则».Extra42
+
+/- 原文
+第四十二条　交付表决的议案，有修正案的先表决修正案。
+-/
+
+/- 表决顺序。交付表决的议案有修正案时，先表决修正案。 -/
+inductive VotingItem where
+  | amendment | bill
+  deriving DecidableEq
+def billVotingOrder (hasAmendment : Bool) : List VotingItem :=
+  if hasAmendment then [.amendment, .bill] else [.bill]
+theorem amendmentVotesFirstIff (hasAmendment : Bool) :
+    (billVotingOrder hasAmendment).head? = some .amendment ↔ hasAmendment = true := by
+  cases hasAmendment <;> decide
+example : (billVotingOrder true).head? = some .amendment := by decide
+example : (billVotingOrder false).head? ≠ some .amendment := by decide
+
+end LocalLaw.«山西省».«朔州市».«朔州市人民代表大会常务委员会议事规则».Extra42

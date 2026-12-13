@@ -1,0 +1,17 @@
+{
+  "title": "重庆市预防未成年人犯罪条例",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2026-07-30，施行日 2026-09-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019ff47326b03423",
+  "total": 58,
+  "articles": [
+    {
+      "number": 10,
+      "part": "周边协作",
+      "rule": "与周边地区共享预防未成年人犯罪资源、交流合作以实现协同。",
+      "claim": "所示条件应同时满足，缺少任一项则规则所定义的合规判断不成立。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市预防未成年人犯罪条例».juvenilePreventionRegionalCooperationIff",
+      "text": "第十条　本市加强与周边地区预防未成年人犯罪工作的信息资源共享、交流合作，促进区域周边未成年人犯罪预防工作协同发展。"
+    }
+  ]
+}

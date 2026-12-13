@@ -53,3 +53,35 @@ example : aquacultureMonitoringCompliant
 example : aquacultureMonitoringApplies true true false true false = false := by decide
 
 end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市入海河流污染防治条例»
+
+
+/- 《秦皇岛市入海河流污染防治条例》
+秦皇岛市人民代表大会常务委员会 · 索引公布日 2026-03-31，施行日 2026-05-01
+https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d9074a5584b40
+-/
+
+namespace LocalLaw.«河北省».«秦皇岛市».«秦皇岛市入海河流污染防治条例».Extra39
+
+/- 原文
+第三十九条　本条例所称入海河流由东向西为石河、沙河、排洪河、新开河、汤河、新河、戴河、洋河、人造河、东沙河、饮马河、七里海、滦河等主要河流。
+-/
+
+/- 列举河流。列出由东向西的主要入海河流。 -/
+def namedSeaRivers39 : List String :=
+  ["石河", "沙河", "排洪河", "新开河", "汤河", "新河", "戴河", "洋河", "人造河", "东沙河", "饮马河", "七里海", "滦河"]
+def namedSeaRiver39 (name : String) : Bool := namedSeaRivers39.contains name
+theorem shiheListed39 : namedSeaRiver39 "石河" = true := by decide
+example : namedSeaRiver39 "滦河" = true := by decide
+example : namedSeaRiver39 "黄河" = false := by decide
+
+/- 原文
+第四十条　本条例中未指明有关行政主管部门级别的，系指市、县两级有关行政主管部门或者市级有关行政主管部门及其派出机构。
+-/
+
+/- 全文。未指明级别时，法定含市、县部门或市部门及其派出机构。 -/
+def defaultDepartmentLevel40 (levelUnspecified relevantDepartment city county municipalBranch : Bool) : Bool := levelUnspecified && relevantDepartment && (city || county || municipalBranch)
+theorem defaultDepartmentLevel40Positive : defaultDepartmentLevel40 true true false false true = true := rfl
+example : defaultDepartmentLevel40 true true false false true = true := rfl
+example : defaultDepartmentLevel40 false true true false false = false := rfl
+
+end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市入海河流污染防治条例».Extra39

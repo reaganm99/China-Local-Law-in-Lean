@@ -52,3 +52,41 @@ example : ¬ earlyFacilitiesShareMeetsMinimum 1 10 3 15 := by
   decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市城乡规划条例»
+
+
+/- 《石家庄市城乡规划条例》
+石家庄市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161281b19ad5c2e
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b19ad5c2e
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市城乡规划条例».Extra43
+
+/- 原文
+第四十三条　涉及重要国家机关、涉密单位、军事禁区等周边环境安全的建设项目，除满足规划条件和城乡规划管理有关规定外，还应当符合国家和省关于限制距离的特殊规定。
+-/
+
+/- 特定建设项目的附加合规要求。条列单位周边环境安全相关项目须满足城乡规划及国家省特殊规定 -/
+def specialPlanningCompliance (coveredProject planningConditionsMet mandatoryNationalAndProvincialRestrictionsMet : Bool) : Bool :=
+  coveredProject && planningConditionsMet && mandatoryNationalAndProvincialRestrictionsMet
+
+theorem specialPlanningComplianceBoundary :
+    specialPlanningCompliance true true true = true ∧ specialPlanningCompliance true true false = false := by decide
+
+example : specialPlanningCompliance true true true = true := by decide
+example : specialPlanningCompliance true true false = false := by decide
+
+/- 原文
+第七十二条　井陉矿区的城乡规划管理适用本条例对市辖县的规定。
+-/
+
+/- 城乡规划的市辖县规则适用。井陉矿区城乡规划管理适用市辖县规定 -/
+def jingxingCountyPlanningReference (jingxingMiningDistrict urbanRuralPlanningAdministration : Bool) : Bool :=
+  jingxingMiningDistrict && urbanRuralPlanningAdministration
+
+theorem jingxingCountyPlanningReferenceBoundary :
+    jingxingCountyPlanningReference true true = true ∧ jingxingCountyPlanningReference true false = false := by decide
+
+example : jingxingCountyPlanningReference true true = true := by decide
+example : jingxingCountyPlanningReference true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市城乡规划条例».Extra43

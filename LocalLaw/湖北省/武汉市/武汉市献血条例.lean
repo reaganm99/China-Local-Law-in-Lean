@@ -98,3 +98,34 @@ example : jointPlan32 true true true = true := rfl
 example : jointPlan32 false true true = false := rfl
 
 end LocalLaw.«湖北省».«武汉市».«武汉市献血条例»
+
+
+/- 《武汉市献血条例》
+武汉市人民代表大会常务委员会 · 索引公布日 2023-05-17，施行日 2023-06-14
+https://flk.npc.gov.cn/detail?id=ff80818188321ae101886a41eb2e0122
+-/
+
+namespace LocalLaw.«湖北省».«武汉市».«武汉市献血条例».Extra22
+
+/- 原文
+第二十二条　医疗机构临床用血应当制定用血计划，加强血液管理，推行节约用血医疗措施，采用成分输血、自体输血等技术手段，提高血液利用效率，降低异体血液依赖，不得浪费和滥用血液。
+-/
+
+/- 医疗机构用血治理节选。医疗机构须制定计划，加强管理，采取节约措施、提高效率、减少对异体血液依赖并杜绝浪费滥用。 -/
+def wuhanClinicalBloodGovernance (usePlan strengthensManagement implementsConservationPolicy improvesEfficiency reducesDependenceOnAllogeneicBlood noWaste noMisuse : Bool) : Bool :=
+  usePlan && strengthensManagement && implementsConservationPolicy && improvesEfficiency && reducesDependenceOnAllogeneicBlood && noWaste && noMisuse
+
+theorem wuhanClinicalBloodGovernanceIff (usePlan strengthensManagement implementsConservationPolicy improvesEfficiency reducesDependenceOnAllogeneicBlood noWaste noMisuse : Bool) :
+    wuhanClinicalBloodGovernance usePlan strengthensManagement implementsConservationPolicy improvesEfficiency reducesDependenceOnAllogeneicBlood noWaste noMisuse = true ↔ usePlan = true ∧ strengthensManagement = true ∧ implementsConservationPolicy = true ∧ improvesEfficiency = true ∧ reducesDependenceOnAllogeneicBlood = true ∧ noWaste = true ∧ noMisuse = true := by
+  simp [wuhanClinicalBloodGovernance, Bool.and_eq_true, and_assoc]
+
+example : wuhanClinicalBloodGovernance true true true true true true true = true := by decide
+example : wuhanClinicalBloodGovernance false true true true true true true = false := by decide
+example : wuhanClinicalBloodGovernance true false true true true true true = false := by decide
+example : wuhanClinicalBloodGovernance true true false true true true true = false := by decide
+example : wuhanClinicalBloodGovernance true true true false true true true = false := by decide
+example : wuhanClinicalBloodGovernance true true true true false true true = false := by decide
+example : wuhanClinicalBloodGovernance true true true true true false true = false := by decide
+example : wuhanClinicalBloodGovernance true true true true true true false = false := by decide
+
+end LocalLaw.«湖北省».«武汉市».«武汉市献血条例».Extra22

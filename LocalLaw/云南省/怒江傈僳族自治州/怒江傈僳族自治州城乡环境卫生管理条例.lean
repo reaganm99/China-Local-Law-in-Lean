@@ -51,3 +51,23 @@ example : art31MeasuresMet true true false 10000 = false := by decide
 example : art31MeasuresMet true false false 100001 = false := by decide
 
 end LocalLaw.«云南省».«怒江傈僳族自治州».«怒江傈僳族自治州城乡环境卫生管理条例»
+
+
+/- 《怒江傈僳族自治州城乡环境卫生管理条例》
+怒江傈僳族自治州人民代表大会常务委员会 · 索引公布日 2019-10-31，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816e4e1a67016e5ac0f94a351d
+-/
+
+namespace LocalLaw.«云南省».«怒江傈僳族自治州».«怒江傈僳族自治州城乡环境卫生管理条例».Extra3
+
+/- 原文
+第三条　城乡环境卫生管理工作坚持统一领导、分级负责、部门配合、属地管理、公众参与、社会监督的原则。
+-/
+
+/- 全文。城乡环境卫生管理同时贯彻统一领导、分级负责、部门配合、属地管理、公众参与及社会监督。 -/
+def sanitationGovernance3 (unifiedLeadership levelResponsibility departmentalCooperation territorialManagement publicParticipation publicOversight : Bool) : Bool := unifiedLeadership && levelResponsibility && departmentalCooperation && territorialManagement && publicParticipation && publicOversight
+theorem sanitationGovernance3Positive : sanitationGovernance3 true true true true true true = true := rfl
+example : sanitationGovernance3 true true true true true true = true := rfl
+example : sanitationGovernance3 true true true true true false = false := rfl
+
+end LocalLaw.«云南省».«怒江傈僳族自治州».«怒江傈僳族自治州城乡环境卫生管理条例».Extra3

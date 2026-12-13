@@ -1,0 +1,17 @@
+{
+  "title": "武汉市促进科技成果转化条例",
+  "authority": "武汉市人民代表大会常务委员会",
+  "version": "索引公布日 2022-06-23，施行日 2022-06-23",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181821b2dcc01822384657f2eb9",
+  "total": 34,
+  "articles": [
+    {
+      "number": 21,
+      "part": "科技转化适用其他优惠",
+      "rule": "科技成果转化可以同时适用符合条件的国家、省、市其他优惠",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市促进科技成果转化条例».technologyTransferSupplementaryBenefitsBoundary",
+      "text": "第二十一条　从事科技成果转化活动，除按照本条例的规定享受优惠外，还可以享受国家和省、市规定的其他优惠。"
+    }
+  ]
+}

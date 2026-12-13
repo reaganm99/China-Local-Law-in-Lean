@@ -74,3 +74,23 @@ example : ¬ presalePenalty true false 900 45 := by
   decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市城市房地产开发经营管理条例»
+
+
+/- 《包头市城市房地产开发经营管理条例》
+包头市人民代表大会常务委员会 · 索引公布日 1998-07-31，施行日 1998-07-31
+https://flk.npc.gov.cn/detail?id=ff808081736ba74201740efe257d5513
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市城市房地产开发经营管理条例».Extra21
+
+/- 原文
+第二十一条　除享受国家优惠的居民住宅实行政府指导价或者政府定价外，房地产开发项目转让和商品房销售价格由当事人协商议定。
+-/
+
+/- 全文。项目转让或商品房销售价格协商确定，国家优惠住宅实行政府指导价或定价。 -/
+def propertyNegotiatedPricing21 (projectTransfer commodityHousingSale nationallyPreferentialHousing : Bool) : Bool := (projectTransfer || commodityHousingSale) && !nationallyPreferentialHousing
+theorem propertyNegotiatedPricing21Positive : propertyNegotiatedPricing21 false true false = true := rfl
+example : propertyNegotiatedPricing21 false true false = true := rfl
+example : propertyNegotiatedPricing21 false true true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市城市房地产开发经营管理条例».Extra21

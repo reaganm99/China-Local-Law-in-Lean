@@ -43,3 +43,48 @@ example : ¬ violatesFacilitationFeeRule true 0 := by
   decide
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市学校安全管理条例»
+
+
+/- 《邯郸市学校安全管理条例》
+邯郸市人民代表大会常务委员会 · 国家库快照版本 4028abcc6127779301612815c8dc568d
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612815c8dc568d
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市学校安全管理条例».Extra12
+
+/- 原文
+第十二条　学校每学期放假后第一周为安全工作隐患排查周；学校每学期开学后第一周和放假前最后一周为安全教育宣传周。
+-/
+
+/- 全文。开学后第一周及放假前最后一周为安全教育宣传周。 -/
+def safetyEducationWeek12 (firstWeekAfterReturn lastWeekBeforeHoliday : Bool) : Bool := firstWeekAfterReturn || lastWeekBeforeHoliday
+theorem safetyEducationWeek12Positive : safetyEducationWeek12 false true = true := rfl
+example : safetyEducationWeek12 false true = true := rfl
+example : safetyEducationWeek12 false false = false := rfl
+def hazardInspectionWeek12 (isHoliday : Bool) (weekAfterHolidayStart : Nat) : Bool :=
+  isHoliday && decide (weekAfterHolidayStart = 1)
+example : hazardInspectionWeek12 true 1 = true := by decide
+example : hazardInspectionWeek12 true 2 = false := by decide
+
+/- 原文
+第二十五条　在学校校园和周边50米范围内不得从事易燃、易爆、剧毒、放射性、腐蚀性等危险物品的生产、经营、储存、使用活动，以及设立其他可能影响学校安全的场所或者设施。
+-/
+
+/- 禁止区域。校园及周边50米内禁止所列危险活动和设立危及学校安全场所设施。 -/
+def prohibitedSchoolVicinity25 (onCampus coveredActivity : Bool) (distance : Nat) : Bool :=
+  coveredActivity && (onCampus || decide (distance ≤ 50))
+theorem schoolProtectionBoundary25 : prohibitedSchoolVicinity25 false true 50 = true := by decide
+example : prohibitedSchoolVicinity25 true true 0 = true := by decide
+example : prohibitedSchoolVicinity25 false true 51 = false := by decide
+
+/- 原文
+第三十九条　学生伤害事故的赔偿责任、范围和标准，依据《中华人民共和国侵权责任法》等有关法律、法规和国家的有关规定确定。
+-/
+
+/- 全文。学生伤害事故的赔偿责任、范围、标准转由有关法律、法规和国家规定确定。 -/
+def injuryCompensationReferral39 (studentInjury compensationResponsibility compensationScope compensationStandard : Bool) : Bool := studentInjury && (compensationResponsibility || compensationScope || compensationStandard)
+theorem injuryCompensationReferral39Positive : injuryCompensationReferral39 true false false true = true := rfl
+example : injuryCompensationReferral39 true false false true = true := rfl
+example : injuryCompensationReferral39 false true false false = false := rfl
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市学校安全管理条例».Extra12

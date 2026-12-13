@@ -42,3 +42,27 @@ example : meetsRestorationRequirement true true false = false := rfl
 example : meetsRestorationRequirement true true true = true := rfl
 
 end LocalLaw.«山西省».«大同市».«大同市御河流域生态保护条例»
+
+
+/- 《大同市御河流域生态保护条例》
+大同市人民代表大会常务委员会 · 索引公布日 2026-10-08，施行日 2026-10-08
+https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9437077281f
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市御河流域生态保护条例».Extra11
+
+/- 原文
+第十一条　实施御河干流及主要支流河道治理，恢复御河流域水域和湿地面积，在干流河道内建闸蓄水，两侧低洼地带恢复具有调蓄功能的湖泊、湿地、缓洪洼淀等蓄水水域，增加地下水补给和水生动植物养植面积，保护生物多样性，控制洪水，改善水质，调节小气候。
+-/
+
+/- 干流和主要支流生态治理。治理御河干流主要支流，恢复流域水域湿地并保护生物多样性 -/
+def yuRiverEcologicalRestorationMandate (mainYuRiver majorTributary channelGovernance restoresWatersAndWetlands protectsBiodiversity : Bool) : Bool :=
+  (mainYuRiver || majorTributary) && channelGovernance && restoresWatersAndWetlands && protectsBiodiversity
+
+theorem yuRiverEcologicalRestorationMandateBoundary :
+    yuRiverEcologicalRestorationMandate true true true true true = true ∧ yuRiverEcologicalRestorationMandate true true true true false = false := by decide
+
+example : yuRiverEcologicalRestorationMandate true true true true true = true := by decide
+example : yuRiverEcologicalRestorationMandate true true true true false = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市御河流域生态保护条例».Extra11

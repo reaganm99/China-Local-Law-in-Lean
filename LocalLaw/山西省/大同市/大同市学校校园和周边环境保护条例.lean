@@ -41,3 +41,27 @@ example : stallRemovalRequired true false (some 50) = true := by decide
 example : stallRemovalRequired true false (some 51) = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市学校校园和周边环境保护条例»
+
+
+/- 《大同市学校校园和周边环境保护条例》
+大同市人民代表大会常务委员会 · 索引公布日 2019-08-09，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=ff808081736ba742017433f8d50f78c0
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市学校校园和周边环境保护条例».Extra24
+
+/- 原文
+第二十四条　除教学需要外，任何人不得携带易燃、易爆、有毒、管制刀具以及其他违禁品、危险品进入学校。
+-/
+
+/- 学校危险违禁品入校禁令及例外。携带条列危险品违禁品进入学校受禁止，教学需要除外 -/
+def dangerousItemsSchoolEntryRestriction (bringsListedDangerousItem entersSchool neededForTeaching : Bool) : Bool :=
+  bringsListedDangerousItem && entersSchool && !neededForTeaching
+
+theorem dangerousItemsSchoolEntryRestrictionBoundary :
+    dangerousItemsSchoolEntryRestriction true true false = true ∧ dangerousItemsSchoolEntryRestriction true true true = false := by decide
+
+example : dangerousItemsSchoolEntryRestriction true true false = true := by decide
+example : dangerousItemsSchoolEntryRestriction true true true = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市学校校园和周边环境保护条例».Extra24

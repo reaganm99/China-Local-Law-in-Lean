@@ -271,3 +271,27 @@ example : sanitationMeasuresEffective 10 10 := by unfold sanitationMeasuresEffec
 example : ¬ sanitationMeasuresEffective 10 9 := by unfold sanitationMeasuresEffective; decide
 
 end LocalLaw.«海南省».«海口市».«海口市城市环境卫生管理办法»
+
+
+/- 《海口市城市环境卫生管理办法》
+海口市人民代表大会常务委员会 · 索引公布日 2018-12-10，施行日 2018-12-10
+https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401682cfd8b66060f
+-/
+
+namespace LocalLaw.«海南省».«海口市».«海口市城市环境卫生管理办法».Extra19
+
+/- 原文
+第十九条　垃圾堆放场或者填埋场、储粪池等，必须远离居民集中的生活区、交通要道、公共娱乐场所、食品厂和水源防护地带，并定期喷洒药物，防止蚊蝇孳生和污染环境。\
+-/
+
+/- 垃圾及储粪设施避让范围。堆放、填埋及储粪设施须远离所列生活区、交通要道、娱乐场所、食品厂及水源防护带 -/
+def sanitationFacilitySitingRestrictions (coveredWasteFacility denseResidentialArea majorRoad publicEntertainment foodFactory drinkingWaterBuffer : Bool) : Bool :=
+  coveredWasteFacility && (denseResidentialArea || majorRoad || publicEntertainment || foodFactory || drinkingWaterBuffer)
+
+theorem sanitationFacilitySitingRestrictionsBoundary :
+    sanitationFacilitySitingRestrictions true true true true true true = true ∧ sanitationFacilitySitingRestrictions false true true true true true = false := by decide
+
+example : sanitationFacilitySitingRestrictions true true true true true true = true := by decide
+example : sanitationFacilitySitingRestrictions false true true true true true = false := by decide
+
+end LocalLaw.«海南省».«海口市».«海口市城市环境卫生管理办法».Extra19

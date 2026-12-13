@@ -29,3 +29,27 @@ example : operatorDutiesMet true true false false false := by decide
 example : ¬ operatorDutiesMet true false false false false := by decide
 
 end LocalLaw.«北京市».«禁止赌博»
+
+
+/- 《北京市禁止赌博条例》
+北京市人民代表大会常务委员会 · 索引公布日 2016-11-25，施行日 2016-11-25
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612877c03035b3
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市禁止赌博条例».Extra15
+
+/- 原文
+第十五条　赌资、赌具和赌博所得的财物一律没收。赌债一律废除。
+-/
+
+/- 赌资赌具所得没收及赌债废除。赌资赌具赌博所得一律没收，赌债一律废除 -/
+def gamblingPropertyRemedies (gamblingStake gamblingEquipment gamblingProceeds confiscation gamblingDebt abolishesDebt : Bool) : Bool :=
+  ((gamblingStake || gamblingEquipment || gamblingProceeds) && confiscation) || (gamblingDebt && abolishesDebt)
+
+theorem gamblingPropertyRemediesBoundary :
+    gamblingPropertyRemedies true true true true true true = true ∧ gamblingPropertyRemedies true true true false true false = false := by decide
+
+example : gamblingPropertyRemedies true true true true true true = true := by decide
+example : gamblingPropertyRemedies true true true false true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市禁止赌博条例».Extra15

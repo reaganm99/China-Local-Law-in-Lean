@@ -76,3 +76,28 @@ example : disposalFilingRequired true true = true := by decide
 example : disposalFilingRequired true false = false := by decide
 
 end LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市人工影响天气管理条例»
+
+
+/- 《哈尔滨市人工影响天气管理条例》
+哈尔滨市人民代表大会常务委员会 · 索引公布日 2020-10-23，施行日 2020-10-23
+https://flk.npc.gov.cn/detail?id=ff80808175265dd401762662951f4823
+-/
+
+namespace LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市人工影响天气管理条例».Extra17
+
+/- 原文
+第十七条　人工影响天气作业期内，在临时弹药库内存放的每门高射炮炮弹不得超过二百发，每部火箭发射装置的火箭弹不得超过五十发。
+人工影响天气作业期结束后，剩余炮弹、火箭弹应当按照相关规定送符合民用爆炸物品存储标准的专用库房存储。
+-/
+
+/- 作业结束后的剩余物品管理职责。作业期结束后，列明剩余物品须按有关规定移交符合标准的专用库房存储 -/
+def endOfWeatherOperationCustodyRequirement (weatherOperationEnded remainingRegulatedProperty custodyTransferUnderNationalRequirements : Bool) : Bool :=
+  weatherOperationEnded && remainingRegulatedProperty && custodyTransferUnderNationalRequirements
+
+theorem endOfWeatherOperationCustodyRequirementBoundary :
+    endOfWeatherOperationCustodyRequirement true true true = true ∧ endOfWeatherOperationCustodyRequirement true true false = false := by decide
+
+example : endOfWeatherOperationCustodyRequirement true true true = true := by decide
+example : endOfWeatherOperationCustodyRequirement true true false = false := by decide
+
+end LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市人工影响天气管理条例».Extra17

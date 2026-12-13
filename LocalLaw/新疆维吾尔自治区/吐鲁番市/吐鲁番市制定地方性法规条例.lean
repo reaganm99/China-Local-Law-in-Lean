@@ -30,3 +30,33 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«草案征求意见»
+
+
+/- 《吐鲁番市制定地方性法规条例》
+吐鲁番市人民代表大会 · 索引公布日 2024-10-10，施行日 2024-10-10
+https://flk.npc.gov.cn/detail?id=ff808181927f12760192aebce7660c8a
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«吐鲁番市制定地方性法规条例».Extra12
+
+/- 原文
+第十二条　立法规划项目分为届内完成制定或修改的地方性法规，条件成熟时制定或修改的地方性法规，以及根据情况和需要适时制定或修改、废止或解释的地方性法规。
+-/
+
+/- 全文。届内安排或条件成熟项目限制定修改，按需项目可安排制定修改废止或解释。 -/
+def legislativePlanningProject12 (completeThisTerm matureConditions asNeeded enact amend repeal interpret : Bool) : Bool := ((completeThisTerm || matureConditions) && (enact || amend)) || (asNeeded && (enact || amend || repeal || interpret))
+theorem legislativePlanningProject12Positive : legislativePlanningProject12 false false true false false true false = true := rfl
+example : legislativePlanningProject12 false false true false false true false = true := rfl
+example : legislativePlanningProject12 true false false false false true false = false := rfl
+
+/- 原文
+第十三条　年度立法计划分为审议、调研论证项目，以及根据需要安排的立法后评估项目和地方性法规清理工作。
+-/
+
+/- 全文。年度计划含审议、调研论证及按需安排的立法后评估和法规清理。 -/
+def annualPlanCategories13 (deliberation researchAndDemonstration required postLegislationEvaluation cleanup : Bool) : Bool := deliberation || researchAndDemonstration || (required && (postLegislationEvaluation || cleanup))
+theorem annualPlanCategories13Positive : annualPlanCategories13 false false true false true = true := rfl
+example : annualPlanCategories13 false false true false true = true := rfl
+example : annualPlanCategories13 false false false true true = false := rfl
+
+end LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«吐鲁番市制定地方性法规条例».Extra12

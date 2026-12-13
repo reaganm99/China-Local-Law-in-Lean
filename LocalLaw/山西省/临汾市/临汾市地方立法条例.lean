@@ -30,3 +30,27 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«山西省».«临汾市».«草案征求意见»
+
+
+/- 《临汾市地方立法条例》
+临汾市人民代表大会 · 索引公布日 2024-04-15，施行日 2024-04-15
+https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f61b95cd82c8b
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市地方立法条例».Extra75
+
+/- 原文
+第七十五条　法规解释的生效时间由法规解释规定。
+-/
+
+/- 法规解释生效时间。法规解释自身规定其生效时间。输入为解释规定日期。 -/
+def legislativeInterpretationEffective (specifiedDate currentDate : Nat) : Bool :=
+  decide (specifiedDate ≤ currentDate)
+theorem interpretationEffectiveDayBoundary (dayBefore : Nat) :
+    legislativeInterpretationEffective (dayBefore + 1) (dayBefore + 1) = true ∧
+    legislativeInterpretationEffective (dayBefore + 1) dayBefore = false := by
+  simp [legislativeInterpretationEffective]
+example : legislativeInterpretationEffective 31 31 = true := by decide
+example : legislativeInterpretationEffective 31 30 = false := by decide
+
+end LocalLaw.«山西省».«临汾市».«临汾市地方立法条例».Extra75

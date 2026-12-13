@@ -42,3 +42,24 @@ example : temporaryBridgeOccupation true true true true true false = false := by
 example : temporaryBridgeOccupation true true false true true true = false := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市市政设施管理条例»
+
+
+/- 《苏州市市政设施管理条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2016-05-31，施行日 2016-07-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161283def357d6d
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市市政设施管理条例».Extra36
+
+/- 原文
+第三十六条　城市照明是指由功能照明和景观照明构成的城市户外照明，包括城市道路、桥涵、免费开放公园、公共绿地、住宅区以及其他建（构）筑物等功能照明和景观照明。
+城市照明设施是指用于城市照明供配电系统、照明配光系统、控制管理系统的配电室、变压器、配电箱、控制箱、监控器、灯杆、支架、管线、灯具总成、工作井及照明附属设备等。
+-/
+
+/- 城市照明定义。城市照明是所列地点的城市户外功能或景观照明，设施包括供配电、配光、控制管理系统设备。 -/
+def urbanLightingDefinition36 (urbanOutdoor functionalLighting landscapeLighting listedLocation : Bool) : Bool := urbanOutdoor && (functionalLighting || landscapeLighting) && listedLocation
+theorem urbanLightingDefinition36Positive : urbanLightingDefinition36 true false true true = true := rfl
+example : urbanLightingDefinition36 true false true true = true := rfl
+example : urbanLightingDefinition36 false false true true = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市市政设施管理条例».Extra36

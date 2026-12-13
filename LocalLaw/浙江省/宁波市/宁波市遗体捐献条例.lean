@@ -56,3 +56,26 @@ example : AlternativeExecutorEligible true true false true = true := rfl
 example : AlternativeExecutorEligible false false false false = false := rfl
 
 end LocalLaw.«浙江省».«宁波市».«宁波市遗体捐献条例»
+
+
+/- 《宁波市遗体捐献条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2020-08-17，施行日 2020-08-17
+https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174cdb722df08d5
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市遗体捐献条例».Extra17
+
+/- 原文
+第十七条　从事遗体捐献登记、接受工作的人员应当具备有关法律知识和专业知识，遵守操作规程和职业道德，实行规范、文明服务。
+-/
+
+/- 捐献登记接收人员要求。从事登记和接受者须具备法律专业知识、遵守规程与职业道德并规范文明服务。 -/
+def bodyDonationPersonnelCompliance (handlesDonationRegistrationOrAcceptance relevantLegalKnowledge professionalKnowledge followsProcedures professionalEthics standardCivilService : Bool) : Bool :=
+  !(handlesDonationRegistrationOrAcceptance) || (relevantLegalKnowledge && professionalKnowledge && followsProcedures && professionalEthics && standardCivilService)
+theorem bodyDonationPersonnelComplianceRequired (relevantLegalKnowledge professionalKnowledge followsProcedures professionalEthics standardCivilService : Bool) :
+    bodyDonationPersonnelCompliance true relevantLegalKnowledge professionalKnowledge followsProcedures professionalEthics standardCivilService = true ↔ relevantLegalKnowledge = true ∧ professionalKnowledge = true ∧ followsProcedures = true ∧ professionalEthics = true ∧ standardCivilService = true := by
+  simp [bodyDonationPersonnelCompliance, Bool.and_eq_true, and_assoc]
+example : bodyDonationPersonnelCompliance true true true true true true = true := by decide
+example : bodyDonationPersonnelCompliance true false true true true true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市遗体捐献条例».Extra17

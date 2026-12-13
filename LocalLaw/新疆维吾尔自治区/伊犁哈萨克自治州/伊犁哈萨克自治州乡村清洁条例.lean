@@ -40,3 +40,23 @@ example : villageConventionDuty false true true true = true := by decide
 example : villageConventionDuty false false true true = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州乡村清洁条例»
+
+
+/- 《伊犁哈萨克自治州乡村清洁条例》
+伊犁哈萨克自治州人民代表大会常务委员会 · 索引公布日 2020-01-06，施行日 2020-03-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc7fb7a821ee
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州乡村清洁条例».Extra33
+
+/- 原文
+第三十三条　禁止将国家明令禁止的严重污染环境的生产工艺、设备和产品向乡村转移。
+-/
+
+/- 全文。禁止将国家明令禁止的严重污染工艺、设备、产品向乡村转移。 -/
+def ruralPollutingTransferBan33 (ruralDestination nationalExpressBan severePollution productionProcess equipment product : Bool) : Bool := ruralDestination && nationalExpressBan && severePollution && (productionProcess || equipment || product)
+theorem ruralPollutingTransferBan33Positive : ruralPollutingTransferBan33 true true true false true false = true := rfl
+example : ruralPollutingTransferBan33 true true true false true false = true := rfl
+example : ruralPollutingTransferBan33 true false true false true false = false := rfl
+
+end LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州乡村清洁条例».Extra33

@@ -44,3 +44,27 @@ example : prohibitedFortBusinessNoise true true true = true := by decide
 example : prohibitedFortBusinessNoise true true false = false := by decide
 
 end LocalLaw.«河北省».«张家口市».«张家口堡保护利用条例»
+
+
+/- 《张家口堡保护利用条例》
+张家口市人民代表大会常务委员会 · 索引公布日 2023-10-07，施行日 2023-11-01
+https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b45d45e040bbf
+-/
+
+namespace LocalLaw.«河北省».«张家口市».«张家口堡保护利用条例».Extra29
+
+/- 原文
+第二十九条　在张家口堡保护范围内禁止进行下列具有消防安全隐患的活动：
+（一）升放孔明灯、燃放烟花爆竹；
+（二）生产、经营、运输、储存非生活必需的易燃易爆物品；
+（三）未按照技术标准和规定敷设电气线路，使用超过电路设计负荷、存在消防安全隐患的电器设备；
+（四）其他影响消防安全、违反消防规定的活动。
+-/
+
+/- 全文。保护范围内禁止列举的消防隐患活动。 -/
+def protectedSiteProhibition29 (insideProtectedSite skyLantern fireworks nonessentialFlammableActivity nonstandardWiring unsafeEquipment otherFireViolation : Bool) : Bool := insideProtectedSite && (skyLantern || fireworks || nonessentialFlammableActivity || nonstandardWiring || unsafeEquipment || otherFireViolation)
+theorem protectedSiteProhibition29Positive : protectedSiteProhibition29 true true false false false false false = true := rfl
+example : protectedSiteProhibition29 true true false false false false false = true := rfl
+example : protectedSiteProhibition29 false true false false false false false = false := rfl
+
+end LocalLaw.«河北省».«张家口市».«张家口堡保护利用条例».Extra29

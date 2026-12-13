@@ -84,3 +84,27 @@ example : ¬ ConsultationCompliant .governmentRule True False True False :=
   fun compliant => (compliant ⟨trivial, trivial⟩).2 id
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市优化营商环境条例»
+
+
+/- 《沈阳市优化营商环境条例》
+沈阳市人民代表大会常务委员会 · 索引公布日 2023-11-27，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c60de891a226b
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市优化营商环境条例».Extra24
+
+/- 原文
+第二十四条　本市建设以舒心就业、幸福教育、健康沈阳、品质养老为主要内容的宜居宜业城市发展环境，持续改善生态环境质量，不断提升城市功能品质、服务品质、生态品质、文化品质。
+-/
+
+/- 适宜工作和居住的营商环境建设。发展环境包括就业教育健康养老并持续提升生态和服务品质 -/
+def businessEnvironmentCivicPriorities (employmentPriority educationPriority healthPriority elderCarePriority improvesEnvironment : Bool) : Bool :=
+  employmentPriority && educationPriority && healthPriority && elderCarePriority && improvesEnvironment
+
+theorem businessEnvironmentCivicPrioritiesBoundary :
+    businessEnvironmentCivicPriorities true true true true true = true ∧ businessEnvironmentCivicPriorities true true true true false = false := by decide
+
+example : businessEnvironmentCivicPriorities true true true true true = true := by decide
+example : businessEnvironmentCivicPriorities true true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市优化营商环境条例».Extra24

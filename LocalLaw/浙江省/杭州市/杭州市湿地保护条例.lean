@@ -50,3 +50,27 @@ example : restorationFineBounds true true 15 = some (3000, 15000) := rfl
 example : restorationFineBounds true false 15 = none := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市湿地保护条例»
+
+
+/- 《杭州市湿地保护条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2023-04-06，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff80818187c296200187e593b1604e91
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市湿地保护条例».Extra26
+
+/- 原文
+第二十六条　市和区、县（市）林业主管部门负责湿地范围内野生动物疫源疫病监测防控的组织、实施、监督和管理工作，因生物防疫需要在湿地范围内投放药物的，林业主管部门应当会同其他有关部门进行论证，采取安全预防措施，避免对湿地生物资源造成危害。
+-/
+
+/- 湿地野生动物疫病管理职权。市县区林业主管部门负责湿地野生动物疫病监测防控的组织、实施和监督管理 -/
+def wetlandForestryOversightAuthority (municipalOrDistrictCountyForestryAuthority withinWetland wildlifeDiseaseOversight : Bool) : Bool :=
+  municipalOrDistrictCountyForestryAuthority && withinWetland && wildlifeDiseaseOversight
+
+theorem wetlandForestryOversightAuthorityBoundary :
+    wetlandForestryOversightAuthority true true true = true ∧ wetlandForestryOversightAuthority true true false = false := by decide
+
+example : wetlandForestryOversightAuthority true true true = true := by decide
+example : wetlandForestryOversightAuthority true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市湿地保护条例».Extra26

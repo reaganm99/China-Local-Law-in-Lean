@@ -58,3 +58,23 @@ example : ¬ ProhibitedWasteDumpOrConstruction False False := by
   decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市排水管理条例»
+
+
+/- 《抚顺市排水管理条例》
+抚顺市人民代表大会常务委员会 · 索引公布日 2020-11-24，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfaa79ca0a57
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市排水管理条例».Extra28
+
+/- 原文
+第二十八条　排水和污水处理运行设备应配备备用电源，确保相应设备正常运行。
+-/
+
+/- 全文。排水与污水处理运行设备应配备备用电源保障运行。 -/
+def drainageBackupPower28 (drainageEquipment sewageTreatmentEquipment backupPower continuedOperation : Bool) : Bool := (drainageEquipment || sewageTreatmentEquipment) && backupPower && continuedOperation
+theorem drainageBackupPower28Positive : drainageBackupPower28 false true true true = true := rfl
+example : drainageBackupPower28 false true true true = true := rfl
+example : drainageBackupPower28 false true false true = false := rfl
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市排水管理条例».Extra28

@@ -47,3 +47,27 @@ example : ¬ responseDuties false false := by
   decide
 
 end LocalLaw.«山西省».«大同市».«大同市消防条例»
+
+
+/- 《大同市消防条例》
+大同市人民代表大会常务委员会 · 索引公布日 2026-04-21，施行日 2026-05-01
+https://flk.npc.gov.cn/detail?id=ff8081819e20aae5019e3e701e166412
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市消防条例».Extra18
+
+/- 原文
+第十八条　同一建筑物由两个以上单位管理或者使用的，应当明确各方的消防安全责任，并确定责任人对共用的疏散通道、安全出口、建筑消防设施和消防车通道进行统一管理，不得设置影响疏散的分隔设施。
+-/
+
+/- 共同管理使用的责任划分。同一建筑物由至少两个单位管理使用时明确各方责任并确定共用部位统一管理人 -/
+def jointBuildingFireManagement (multipleUnits sharedBuilding delineatesResponsibilities appointedCommonAreaManager : Bool) : Bool :=
+  multipleUnits && sharedBuilding && delineatesResponsibilities && appointedCommonAreaManager
+
+theorem jointBuildingFireManagementBoundary :
+    jointBuildingFireManagement true true true true = true ∧ jointBuildingFireManagement true true true false = false := by decide
+
+example : jointBuildingFireManagement true true true true = true := by decide
+example : jointBuildingFireManagement true true true false = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市消防条例».Extra18

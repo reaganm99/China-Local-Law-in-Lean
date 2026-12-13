@@ -20,6 +20,14 @@
       "claim": "登记完成后，捐献人提出撤销要求即触发及时办理义务。",
       "theorem": "LocalLaw.«江苏省».«南京市».«南京市遗体和器官捐献条例».timelyProcessingRequiredForRegisteredWithdrawal",
       "text": "第二十四条　办理器官捐献登记后，捐献人可以要求变更登记内容或者撤销登记，市红十字会应当及时办理，不得以任何理由拒绝或者拖延。"
+    },
+    {
+      "number": 37,
+      "part": "全文",
+      "rule": "捐献登记证卡、证明和荣誉证书由市红十字会统一印制。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«江苏省».«南京市».«南京市遗体和器官捐献条例».Extra37.donationDocumentPrinter37Positive",
+      "text": "第三十七条　捐献登记证书（卡）、捐献证明和荣誉证书，由市红十字会统一印制。"
     }
   ]
 }

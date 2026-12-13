@@ -50,3 +50,27 @@ example : ¬ feeCompliance true false true := by
   decide
 
 end LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州乡村清洁条例»
+
+
+/- 《黔东南苗族侗族自治州乡村清洁条例》
+黔东南苗族侗族自治州人民代表大会常务委员会 · 索引公布日 2026-08-11，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a069d7a39c25b5
+-/
+
+namespace LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州乡村清洁条例».Extra7
+
+/- 原文
+第七条　农贸市场、废旧物品收购站、旅游景区、餐馆、商店、酒店等场所的管理者、经营者，负责各自范围内的清洁卫生工作。
+-/
+
+/- 场所经营者管理者的属地清洁责任。对所列场所的管理者、经营者负责其各自范围清洁卫生 -/
+def venueCleanlinessResponsibility (listedBusinessOrVenue manager operator withinOwnArea : Bool) : Bool :=
+  listedBusinessOrVenue && (manager || operator) && withinOwnArea
+
+theorem venueCleanlinessResponsibilityBoundary :
+    venueCleanlinessResponsibility true true true true = true ∧ venueCleanlinessResponsibility true true true false = false := by decide
+
+example : venueCleanlinessResponsibility true true true true = true := by decide
+example : venueCleanlinessResponsibility true true true false = false := by decide
+
+end LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州乡村清洁条例».Extra7

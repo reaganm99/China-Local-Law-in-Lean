@@ -1,0 +1,25 @@
+{
+  "title": "成都市公园条例",
+  "authority": "成都市人民代表大会常务委员会",
+  "version": "施行日 2006-09-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161282061c861fa",
+  "total": 48,
+  "articles": [
+    {
+      "number": 30,
+      "part": "限制区域禁止标识义务",
+      "rule": "防火、禁烟、禁止游泳或钓鱼等区域设置明显禁止标志",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市公园条例».parkRestrictedAreaSignsBoundary",
+      "text": "第三十条　防火区、禁烟区和禁止游泳、钓鱼等区域应设置明显的禁止标志。"
+    },
+    {
+      "number": 31,
+      "part": "车辆入园批准与代步器具例外",
+      "rule": "老年残疾人自用轮椅及婴幼儿车除外，其余车辆未经允许不得入园",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市公园条例».parkVehicleEntryRestrictionsBoundary",
+      "text": "第三十一条　除老年人、残疾人的自用轮椅和婴幼儿车外，其他车辆未经允许不得进入公园。"
+    }
+  ]
+}

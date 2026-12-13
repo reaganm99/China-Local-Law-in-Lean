@@ -48,3 +48,44 @@ example : lateGreeningResponse true false true 1200 = none := by decide
 example : lateGreeningResponse true true false 1200 = none := by decide
 
 end LocalLaw.«河北省».«张家口市».«张家口市城市绿化条例»
+
+
+/- 《张家口市城市绿化条例》
+张家口市人民代表大会常务委员会 · 索引公布日 2018-11-23，施行日 2019-02-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168974d6f8b013e
+-/
+
+namespace LocalLaw.«河北省».«张家口市».«张家口市城市绿化条例».Extra35
+
+/- 原文
+第三十五条　本条例所指就近等值，就近是指在原项目附近补建欠缺绿地，等值是指原欠缺绿地建设费用加该项目土地价值。
+-/
+
+/- 全文。在原项目附近补建欠缺绿地，等值金额为原欠缺绿地建设费用与项目土地价值之和。 -/
+def isNearbyEqualValue35 (nearby : Bool) (constructionCost projectLandValue compensation : Nat) : Bool :=
+  nearby && decide (compensation = constructionCost + projectLandValue)
+theorem nearbyEqualValue35 : isNearbyEqualValue35 true 4 6 10 = true := by decide
+example : isNearbyEqualValue35 true 4 6 10 = true := by decide
+example : isNearbyEqualValue35 true 4 6 4 = false := by decide
+example : isNearbyEqualValue35 false 4 6 10 = false := by decide
+
+/- 原文
+第三十七条　张家口市经济技术开发区依照本条例执行，张家口市察北管理区、塞北管理区参照本条例执行。
+-/
+
+/- 全文。经济技术开发区直接执行，察北管理区及塞北管理区参照执行。 -/
+inductive GreeningArea37 where
+  | economicDevelopment | chabei | saibei | other
+inductive GreeningApplication37 where
+  | direct | byReference | unspecified
+
+def application37 : GreeningArea37 → GreeningApplication37
+  | .economicDevelopment => .direct
+  | .chabei | .saibei => .byReference
+  | .other => .unspecified
+
+theorem developmentZoneDirect37 : application37 .economicDevelopment = .direct := rfl
+example : application37 .saibei = .byReference := rfl
+example : application37 .chabei ≠ .direct := by intro h; cases h
+
+end LocalLaw.«河北省».«张家口市».«张家口市城市绿化条例».Extra35

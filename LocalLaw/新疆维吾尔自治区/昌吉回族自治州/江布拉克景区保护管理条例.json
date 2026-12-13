@@ -20,6 +20,14 @@
       "claim": "对景区内依法须取得许可的活动，直接向景区管委会提出申请后触发转送",
       "theorem": "LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«江布拉克景区保护管理条例».directApplicationForInScenicAreaPermitTriggersForwarding",
       "text": "第十七条　公民、法人或者其他组织在景区内开展有关活动依法应当取得行政许可的，可以直接向景区管委会提出申请，由景区管委会转送有关主管部门审批。"
+    },
+    {
+      "number": 3,
+      "part": "景区范围依据",
+      "rule": "景区范围以依法批准的奇台县城乡总体规划确定范围为准",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«江布拉克景区保护管理条例».Extra3.jiangbulakePlanningBoundaryBoundary",
+      "text": "第三条　景区的范围为依法批准的《奇台县城乡总体规划》（以下简称总体规划）确定的范围。"
     }
   ]
 }

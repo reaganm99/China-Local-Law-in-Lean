@@ -57,3 +57,23 @@ example : ¬ waterfrontLayoutCompliant 8 45 true false := by
   decide
 
 end LocalLaw.«江苏省».«南京市».«南京市航道管理条例»
+
+
+/- 《南京市航道管理条例》
+南京市人民代表大会常务委员会 · 索引公布日 2013-08-06
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c78cd00866
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市航道管理条例».Extra2
+
+/- 原文
+第二条　本市行政区域内除长江以外内河航道的规划、建设、养护、管理以及其他与通航有关的活动，适用本条例。
+-/
+
+/- 全文。本市长江以外内河航道的通航相关活动在适用范围内。 -/
+def waterwayScope2 (inCity inland yangtze navigationActivity : Bool) : Bool := inCity && inland && !yangtze && navigationActivity
+theorem waterwayScope2Positive : waterwayScope2 true true false true = true := rfl
+example : waterwayScope2 true true false true = true := rfl
+example : waterwayScope2 true true true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市航道管理条例».Extra2

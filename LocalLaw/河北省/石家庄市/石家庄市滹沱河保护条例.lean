@@ -44,3 +44,41 @@ example : riverProjectRequirementsMet true true true true false = false := by de
 example : riverProjectRequirementsMet true false true true true = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市滹沱河保护条例»
+
+
+/- 《石家庄市滹沱河保护条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2022-10-04，施行日 2022-11-01
+https://flk.npc.gov.cn/detail?id=ff808181842c283a0184378718c432ee
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市滹沱河保护条例».Extra24
+
+/- 原文
+第二十四条　除执行紧急任务的警车、消防救援车、急救医疗车、防汛抢险车、工程抢险车和河务管理巡护等车辆外，禁止其他机动车在滨水慢行路（绿道）通行。
+-/
+
+/- 滨水绿道机动车禁行与例外。机动车原则上禁行绿道，本条所列紧急任务车辆及河务管理巡护等车辆除外 -/
+def riverGreenwayMotorVehicleBan (motorVehicle riverGreenway listedEmergencyVehicle activeEmergencyTask riverPatrolVehicle : Bool) : Bool :=
+  motorVehicle && riverGreenway && !(listedEmergencyVehicle && activeEmergencyTask) && !riverPatrolVehicle
+
+theorem riverGreenwayMotorVehicleBanBoundary :
+    riverGreenwayMotorVehicleBan true true true false false = true ∧ riverGreenwayMotorVehicleBan true true true true false = false := by decide
+
+example : riverGreenwayMotorVehicleBan true true true false false = true := by decide
+example : riverGreenwayMotorVehicleBan true true true true false = false := by decide
+
+/- 原文
+第三十五条　加强公共服务设施的建设与管理，按照相关规定设置文化娱乐、体育健身、休憩、停车、照明、垃圾箱、卫生间等公共服务设施，以及消防、医疗急救、无障碍设施和应急避难场所等。
+-/
+
+/- 公共服务设施建设和管理职责。依法加强沿河文化娱乐健身休憩等公共服务设施及公共保障设施建设管理 -/
+def hutuoPublicServiceFacilities (withinRegulatedRiverArea listedPublicFacility statutoryConstructionAndManagement : Bool) : Bool :=
+  withinRegulatedRiverArea && listedPublicFacility && statutoryConstructionAndManagement
+
+theorem hutuoPublicServiceFacilitiesBoundary :
+    hutuoPublicServiceFacilities true true true = true ∧ hutuoPublicServiceFacilities true true false = false := by decide
+
+example : hutuoPublicServiceFacilities true true true = true := by decide
+example : hutuoPublicServiceFacilities true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市滹沱河保护条例».Extra24

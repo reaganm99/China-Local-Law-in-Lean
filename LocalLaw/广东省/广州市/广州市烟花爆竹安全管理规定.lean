@@ -142,3 +142,24 @@ example : transportPenaltyAuthorityRule true true true = true := by decide
 example : transportPenaltyAuthorityRule true true false = false := by decide
 
 end LocalLaw.«广东省».«广州市».«广州市烟花爆竹安全管理规定»
+
+
+/- 《广州市烟花爆竹安全管理规定》
+广州市人民代表大会常务委员会 · 索引公布日 2020-11-04，施行日 2021-04-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d430176219334634cb6
+-/
+
+namespace LocalLaw.«广东省».«广州市».«广州市烟花爆竹安全管理规定».Extra16
+
+/- 原文
+第十六条　禁止携带烟花爆竹乘坐车、船、飞机等公共交通工具。禁止携带烟花爆竹进入酒店、旅馆、商场等人员密集场所。
+禁止快递、邮寄烟花爆竹，禁止在托运、快递、邮寄的行李、包裹、邮件中夹带烟花爆竹。
+-/
+
+/- 行政禁令。禁止携带烟花爆竹上公交通或进入密集场所，禁止寄递或在托运寄递物中夹带。 -/
+def fireworkDeliveryAndCarriageBan16 (fireworks publicTransit crowdedVenue courier mail concealedInConsignment : Bool) : Bool := fireworks && (publicTransit || crowdedVenue || courier || mail || concealedInConsignment)
+theorem fireworkDeliveryAndCarriageBan16Positive : fireworkDeliveryAndCarriageBan16 true false false true false false = true := rfl
+example : fireworkDeliveryAndCarriageBan16 true false false true false false = true := rfl
+example : fireworkDeliveryAndCarriageBan16 false false false true false false = false := rfl
+
+end LocalLaw.«广东省».«广州市».«广州市烟花爆竹安全管理规定».Extra16

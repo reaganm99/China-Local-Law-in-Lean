@@ -70,3 +70,41 @@ example : riverProjectStartBarred true true .expansion true = false := by decide
 example : riverProjectStartBarred false true .newBuild false = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市河道管理条例»
+
+
+/- 《石家庄市河道管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2020-03-31，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff8080817282cc93017291ac87460874
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市河道管理条例».Extra14
+
+/- 原文
+第十四条　河道治理包括河道清理、清淤疏浚、堤岸建设与防护、截污导污、湿地修复、生态补水、水系连通、环境整治等。
+-/
+
+/- 河道治理法定活动范围。河道治理包括清理疏浚、岸线建设防护、截污导污、水系连通和生态环境治理 -/
+def riverGovernanceActivityScope (riverManagement cleaningOrDredging bankProtection pollutionDiversion ecologicalRestoration connectivityImprovement : Bool) : Bool :=
+  riverManagement && (cleaningOrDredging || bankProtection || pollutionDiversion || ecologicalRestoration || connectivityImprovement)
+
+theorem riverGovernanceActivityScopeBoundary :
+    riverGovernanceActivityScope true true true true true true = true ∧ riverGovernanceActivityScope false true true true true true = false := by decide
+
+example : riverGovernanceActivityScope true true true true true true = true := by decide
+example : riverGovernanceActivityScope false true true true true true = false := by decide
+
+/- 原文
+第四十一条　河长制年度考核内容纳入年度绩效考核评价体系，考核结果作为领导班子和领导干部综合考核评价的重要依据。
+-/
+
+/- 年度考核及领导评价用途。河长制年度考核纳入绩效体系并作为班子干部综合考核重要依据 -/
+def riverChiefPerformanceAssessment (annualRiverChiefAssessment includedInPerformanceSystem informsLeadershipEvaluation : Bool) : Bool :=
+  annualRiverChiefAssessment && includedInPerformanceSystem && informsLeadershipEvaluation
+
+theorem riverChiefPerformanceAssessmentBoundary :
+    riverChiefPerformanceAssessment true true true = true ∧ riverChiefPerformanceAssessment true true false = false := by decide
+
+example : riverChiefPerformanceAssessment true true true = true := by decide
+example : riverChiefPerformanceAssessment true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市河道管理条例».Extra14

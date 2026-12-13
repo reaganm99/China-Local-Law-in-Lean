@@ -59,3 +59,48 @@ example : ¬ compensationRequired true false true := by
   decide
 
 end LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例»
+
+
+/- 《洛阳市夏玉米制种管理条例》
+洛阳市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161284b17f709ee
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161284b17f709ee
+-/
+
+namespace LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例».Extra8
+
+/- 原文
+第八条　育种者应对自交系进行防杂保纯，保证自交系纯度达到国家规定质量标准。
+-/
+
+/- 质量义务。育种者须保障自交系纯度达到国家质量标准。 -/
+def breederQualityDuty8 (breeder certifiedInbredLine meetsNationalPurityStandard : Bool) : Bool := breeder && certifiedInbredLine && meetsNationalPurityStandard
+theorem breederQualityDuty8Positive : breederQualityDuty8 true true true = true := rfl
+example : breederQualityDuty8 true true true = true := rfl
+example : breederQualityDuty8 true true false = false := rfl
+
+/- 原文
+第九条　使用取得新品种权的自交系用于制种的，应征得新品种权所有人的同意。
+-/
+
+/- 全文。使用获新品种权自交系制种须获权利人同意。 -/
+def plantVarietyRights9 (inbredLineUsedForSeed varietyRightGranted holderConsent : Bool) : Bool := inbredLineUsedForSeed && varietyRightGranted && holderConsent
+theorem plantVarietyRights9Positive : plantVarietyRights9 true true true = true := rfl
+example : plantVarietyRights9 true true true = true := rfl
+example : plantVarietyRights9 true true false = false := rfl
+
+/- 原文
+第十四条　种子生产基地应具备下列条件：\
+（一）符合国家《农作物种子生产技术操作规程（一）》中规定的玉米制种安全隔离条件；\
+（二）制种田集中连片，有相应的排灌条件；\
+（三）每一百亩配备一名生产技术员。
+-/
+
+/- 场地和人员合规。基地应满足国家隔离条件、田块连片排灌，并每百亩配一名技术员。 -/
+def seedBaseCompliance14 (nationalIsolation contiguous irrigationDrainage : Bool)
+    (areaMu staff : Nat) : Bool :=
+  nationalIsolation && contiguous && irrigationDrainage && decide (areaMu ≤ 100 * staff)
+theorem seedBaseStaffing14 : seedBaseCompliance14 true true true 200 2 = true := by decide
+example : seedBaseCompliance14 true true true 100 1 = true := by decide
+example : seedBaseCompliance14 true true true 101 1 = false := by decide
+
+end LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例».Extra8

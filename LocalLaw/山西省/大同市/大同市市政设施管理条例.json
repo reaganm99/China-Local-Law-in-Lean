@@ -20,6 +20,30 @@
       "claim": "已有临时占用而存在特殊需要时，可以适用调整权限",
       "theorem": "LocalLaw.«山西省».«大同市».«大同市市政设施管理条例».specialNeedAllowsOccupationAdjustment",
       "text": "第二十七条　根据城市建设或者其他特殊需要，市政设施主管部门可以对临时占用城市道路的单位或者个人决定缩小占用面积、缩短占用时间或者停止占用，并根据具体情况退还部分城市道路占用费。"
+    },
+    {
+      "number": 7,
+      "part": "全文",
+      "rule": "市政设施资金以政府投入为主，多渠道筹集。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山西省».«大同市».«大同市市政设施管理条例».Extra7.municipalFundingStructure7Positive",
+      "text": "第七条　市政设施建设资金以政府投入为主，通过多种渠道筹集。"
+    },
+    {
+      "number": 19,
+      "part": "全文",
+      "rule": "城市道路包括满足技术和通行条件的道路、桥梁及其附属设施。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山西省».«大同市».«大同市市政设施管理条例».Extra7.urbanRoadDefinition19Positive",
+      "text": "第十九条　城市道路是指城市供车辆、行人通行的，具备一定技术条件的道路、桥梁及其附属设施。"
+    },
+    {
+      "number": 41,
+      "part": "全文",
+      "rule": "城市照明包括照明器具、配电、监控、节能系统设备及附属设施。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山西省».«大同市».«大同市市政设施管理条例».Extra7.lightingFacility41Positive",
+      "text": "第四十一条　城市照明设施是指用于城市照明的照明器具以及配电、监控、节能等系统的设备和附属设施等。"
     }
   ]
 }

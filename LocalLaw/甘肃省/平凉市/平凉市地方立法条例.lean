@@ -30,3 +30,33 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«甘肃省».«平凉市».«草案征求意见»
+
+
+/- 《平凉市地方立法条例》
+平凉市人民代表大会 · 索引公布日 2024-08-01，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff80818191d60d41019203006d1d19c5
+-/
+
+namespace LocalLaw.«甘肃省».«平凉市».«平凉市地方立法条例».Extra52
+
+/- 原文
+第五十二条　交付市人民代表大会及其常务委员会全体会议表决未获通过的法规案，如果提案人认为必须制定该地方性法规，可以按照本条例规定的程序重新提出
+-/
+
+/- 全文。法规案全体会议未通过，提案人认为必须制定，可按本条例程序重提。 -/
+def resubmitRejectedBill52 (legislativeBill rejectedAtFullSession sponsorConsidersNecessary followsStatutoryProcedure : Bool) : Bool := legislativeBill && rejectedAtFullSession && sponsorConsidersNecessary && followsStatutoryProcedure
+theorem resubmitRejectedBill52Positive : resubmitRejectedBill52 true true true true = true := rfl
+example : resubmitRejectedBill52 true true true true = true := rfl
+example : resubmitRejectedBill52 true true true false = false := rfl
+
+/- 原文
+第六十二条　市人民代表大会及其常务委员会制定的地方性法规和市人民政府制定的规章，在本市行政区域内适用。
+-/
+
+/- 全文。市人大及常委会法规和市政府规章均在本市行政区域适用。 -/
+def municipalLawTerritorial62 (localRegulationFromCityCongress regulationFromStandingCommittee ruleFromCityGovernment insideCity : Bool) : Bool := (localRegulationFromCityCongress || regulationFromStandingCommittee || ruleFromCityGovernment) && insideCity
+theorem municipalLawTerritorial62Positive : municipalLawTerritorial62 false false true true = true := rfl
+example : municipalLawTerritorial62 false false true true = true := rfl
+example : municipalLawTerritorial62 true true true false = false := rfl
+
+end LocalLaw.«甘肃省».«平凉市».«平凉市地方立法条例».Extra52

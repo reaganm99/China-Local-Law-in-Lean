@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **19 件**。其中 19 件合计 **687 条**，0 件条数待核。已开始 19 件，含 635 条规则和 18 条施行日。
+候选 **19 件**。其中 19 件合计 **687 条**，0 件条数待核。已开始 19 件，含 668 条规则和 19 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -400,6 +400,23 @@ example : article11AssociationDuties false true = false := by decide
 
 </details>
 
+> 第十六条　鼓励农作物种子生产企业与高等院校、科研机构联合共建育种创新平台，打造集育种能力提升、新品种研发和成果转化为一体的种业科创空间。
+
+[第 16 条 · 扶持主体 · 查看 Lean 形式化](昌吉回族自治州促进农作物种子产业发展条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 扶持主体。鼓励种子企业和高校科研机构共建创新平台。 -/
+def seedInnovationPlatform16 (cropSeedCompany higherEducationInstitution researchInstitute jointlyCreatesPlatform : Bool) : Bool := cropSeedCompany && (higherEducationInstitution || researchInstitute) && jointlyCreatesPlatform
+theorem seedInnovationPlatform16Positive : seedInnovationPlatform16 true false true true = true := rfl
+example : seedInnovationPlatform16 true false true true = true := rfl
+example : seedInnovationPlatform16 true false false true = false := rfl
+```
+
+</details>
+
 ### [昌吉回族自治州全域旅游促进条例](https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc)
 
 索引公布日 2021-04-30，施行日 2021-05-01。
@@ -447,6 +464,23 @@ theorem separateTicketAreaFails (stateOwned governmentPricingRegime : Bool) :
 
 example : ticketRequirements true false true true = true := by decide
 example : ticketRequirements true false true false = false := by decide
+```
+
+</details>
+
+> 第五十一条　鼓励志愿者在重要节日和旅游高峰期，以及重点景区（点）、旅游集散中心、游客服务中心等为旅游者提供旅游咨询、文明引导、游览讲解、秩序维持、应急救护等公益服务。
+
+[第 51 条 · 公益服务适用条件 · 查看 Lean 形式化](昌吉回族自治州全域旅游促进条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公益服务适用条件。鼓励志愿者在旅游高峰、节日或重点旅游服务场所开展公益服务。 -/
+def visitorVolunteerService51 (volunteer importantHoliday peakSeason keyAttraction distributionCenter visitorCenter publicBenefitService : Bool) : Bool := volunteer && ((importantHoliday || peakSeason) || (keyAttraction || distributionCenter || visitorCenter)) && publicBenefitService
+theorem visitorVolunteerService51Positive : visitorVolunteerService51 true false false false false true true = true := rfl
+example : visitorVolunteerService51 true false false false false true true = true := rfl
+example : visitorVolunteerService51 true false false false false false true = false := rfl
 ```
 
 </details>
@@ -643,6 +677,71 @@ example : ¬ waterControlProcedureComplete true false := by
 
 索引公布日 2019-12-20，施行日 2020-01-01。
 
+> 第三条　城乡人居环境绿化事业坚持创新、协调、绿色、开放、共享的发展理念，实行以人为本、生态优先，因地制宜、统筹规划，科学栽植、加强管护的原则。
+
+[第 3 条 · 城乡人居绿化原则 · 查看 Lean 形式化](昌吉回族自治州城乡人居环境绿化条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城乡人居绿化原则。以人为本生态优先、因地制宜统筹规划并科学栽植加强管护 -/
+def residentialGreeningPlanningPrinciples (residentCentered ecologyPriority adaptsToLocalConditions comprehensivePlanning scientificPlanting strengthenedStewardship : Bool) : Bool :=
+  residentCentered && ecologyPriority && adaptsToLocalConditions && comprehensivePlanning && scientificPlanting && strengthenedStewardship
+
+theorem residentialGreeningPlanningPrinciplesBoundary :
+    residentialGreeningPlanningPrinciples true true true true true true = true ∧ residentialGreeningPlanningPrinciples true true true true true false = false := by decide
+
+example : residentialGreeningPlanningPrinciples true true true true true true = true := by decide
+example : residentialGreeningPlanningPrinciples true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　居住区配套绿化的初期建设由开发单位建设，居住区后期的绿化养护和管理由业主、物业服务企业或者受委托的其他服务机构负责。
+> 居住区绿化以种植乔木和亚乔木为主，规划绿地中胸径不小于5cm的乔木，每亩不少于四十株。
+
+[第 17 条 · 绿化初建及后期的责任分工 · 查看 Lean 形式化](昌吉回族自治州城乡人居环境绿化条例.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 绿化初建及后期的责任分工。初建由开发单位负责，后期由业主、物业企业或受委托服务机构养护管理 -/
+def residentialGreenCareAssignment (initialDevelopment developer laterMaintenance owner propertyServiceCompany entrustedProvider : Bool) : Bool :=
+  (initialDevelopment && developer) || (laterMaintenance && (owner || propertyServiceCompany || entrustedProvider))
+
+theorem residentialGreenCareAssignmentBoundary :
+    residentialGreenCareAssignment true true true true true true = true ∧ residentialGreenCareAssignment true false false true true true = false := by decide
+
+example : residentialGreenCareAssignment true true true true true true = true := by decide
+example : residentialGreenCareAssignment true false false true true true = false := by decide
+```
+
+</details>
+
+> 第二十二条　城市、乡镇、道路、村庄居民点、农田防护林绿化年配水纳入县（市）年度用水总量分配方案。绿化用水不低于二轮承包土地的用水定额。
+> 城市、乡镇、村庄居民点绿化用水定额内水费，按二轮承包土地限额内水价执行。农田防护林、道路防护林等生态林灌溉用水水费采取先征后返，由财政适当予以补贴。
+
+[第 22 条 · 绿化用水分配与收费类别 · 查看 Lean 形式化](昌吉回族自治州城乡人居环境绿化条例.lean#L88)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 绿化用水分配与收费类别。规定用水列入县市年度分配，城镇居民点等定额内依承包土地限额价计费，生态林灌溉先征后返 -/
+def greeningWaterBudgetAndFee (listedGreeningUse annualWaterAllocation coveredResidentialGreening withinQuota contractLandQuotaPrice ecologicalForestIrrigation levyThenRefund : Bool) : Bool :=
+  (listedGreeningUse && annualWaterAllocation) || (coveredResidentialGreening && withinQuota && contractLandQuotaPrice) || (ecologicalForestIrrigation && levyThenRefund)
+
+theorem greeningWaterBudgetAndFeeBoundary :
+    greeningWaterBudgetAndFee true true true true true true true = true ∧ greeningWaterBudgetAndFee true false true true false true false = false := by decide
+
+example : greeningWaterBudgetAndFee true true true true true true true = true := by decide
+example : greeningWaterBudgetAndFee true false true true false true false = false := by decide
+```
+
+</details>
+
 > 第二十七条　县（市）人民政府应当按照上一年度城乡人居环境绿化设施量和绿化养护定额，安排下一年度公共绿化的养护经费，养护经费应当专款专用。
 > 县（市）人民政府应当根据行政村管护工作量，配备一到两名林木管护员。林木管护员由县（市）林业和草原主管部门管理，管护员工资从养护经费中列支。
 
@@ -664,6 +763,27 @@ theorem staffingCannotExceedTwo (staffCount : Nat)
 
 example : villageMaintenanceCompliant true true true true 2 := by unfold villageMaintenanceCompliant; decide
 example : ¬ villageMaintenanceCompliant true true true true 3 := by unfold villageMaintenanceCompliant; decide
+```
+
+</details>
+
+> 第三十条　农牧民在房前屋后、庭院内、自留地种植的林木和在其承包耕地上种植的用材林归农牧民所有，林木的采伐不需办理相关批准手续。
+
+[第 30 条 · 农牧民林木所有权及采伐手续 · 查看 Lean 形式化](昌吉回族自治州城乡人居环境绿化条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农牧民林木所有权及采伐手续。农牧民在列明房屋周边自留地种植林木或在承包耕地种的用材林归该农牧民所有，采伐不需相关批准 -/
+def personalTreeOwnershipAndLogging (farmerOrHerder plantedAtListedHomeLocation plantedTimberInOwnContractedLand : Bool) : Bool :=
+  farmerOrHerder && (plantedAtListedHomeLocation || plantedTimberInOwnContractedLand)
+
+theorem personalTreeOwnershipAndLoggingBoundary :
+    personalTreeOwnershipAndLogging true true true = true ∧ personalTreeOwnershipAndLogging false true true = false := by decide
+
+example : personalTreeOwnershipAndLogging true true true = true := by decide
+example : personalTreeOwnershipAndLogging false true true = false := by decide
 ```
 
 </details>
@@ -695,9 +815,72 @@ example : ¬ temporaryGreenSpaceExtensionCompliant true true false 6 3 := by unf
 
 </details>
 
+> 第三十三条　林地承包经营权人或者林木所有权人可以对其林地承包经营权和林木所有权，依法进行流转经营或者出资合作。
+
+[第 33 条 · 林地经营权及林木所有权流转合作 · 查看 Lean 形式化](昌吉回族自治州城乡人居环境绿化条例.lean#L117)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 林地经营权及林木所有权流转合作。合法权利人可依法流转经营或出资合作 -/
+def forestRightsBusinessTransfer (forestLandContractOperationHolder treeOwner lawful businessTransfer capitalCooperation : Bool) : Bool :=
+  (forestLandContractOperationHolder || treeOwner) && lawful && (businessTransfer || capitalCooperation)
+
+theorem forestRightsBusinessTransferBoundary :
+    forestRightsBusinessTransfer true true true true true = true ∧ forestRightsBusinessTransfer true true false true true = false := by decide
+
+example : forestRightsBusinessTransfer true true true true true = true := by decide
+example : forestRightsBusinessTransfer true true false true true = false := by decide
+```
+
+</details>
+
 ### [昌吉回族自治州城乡容貌和环境卫生治理条例](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a)
 
 索引公布日 2023-06-27，施行日 2023-07-01。
+
+> 第三条　城乡容貌和环境卫生治理工作实行党委领导、政府主导、分级负责、属地管理、公众参与、社会监督的原则。
+
+[第 3 条 · 城乡容貌与卫生治理原则 · 查看 Lean 形式化](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城乡容貌与卫生治理原则。党委领导政府主导、分级负责属地管理、公众参与社会监督 -/
+def urbanRuralSanitationGovernance (partyLeadership governmentLed tieredResponsibility territorialManagement publicParticipation socialSupervision : Bool) : Bool :=
+  partyLeadership && governmentLed && tieredResponsibility && territorialManagement && publicParticipation && socialSupervision
+
+theorem urbanRuralSanitationGovernanceBoundary :
+    urbanRuralSanitationGovernance true true true true true true = true ∧ urbanRuralSanitationGovernance true true true true true false = false := by decide
+
+example : urbanRuralSanitationGovernance true true true true true true = true := by decide
+example : urbanRuralSanitationGovernance true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　道路两旁或者公共场所设置的体育锻炼器械、雕塑、街景小品等设施，由管理维护单位保持整洁美观，确保使用安全。
+
+[第 11 条 · 道路两旁及公共场所设施养护义务 · 查看 Lean 形式化](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 道路两旁及公共场所设施养护义务。所列公共设施的管理维护单位保持整洁美观及使用安全 -/
+def publicFacilityMaintenanceDuty (roadside publicPlace listedFacility managementMaintenanceUnit cleanlinessAndSafety : Bool) : Bool :=
+  (roadside || publicPlace) && listedFacility && managementMaintenanceUnit && cleanlinessAndSafety
+
+theorem publicFacilityMaintenanceDutyBoundary :
+    publicFacilityMaintenanceDuty true true true true true = true ∧ publicFacilityMaintenanceDuty true true true true false = false := by decide
+
+example : publicFacilityMaintenanceDuty true true true true true = true := by decide
+example : publicFacilityMaintenanceDuty true true true true false = false := by decide
+```
+
+</details>
 
 > 第三十七条　县（市）城乡容貌和环境卫生主管部门和其他有关主管部门、乡（镇）人民政府、街道办事处应当建立城乡容貌和环境卫生投诉处理机制，设立并公布举报信箱、投诉电话和其他联系方式，及时查处影响城乡容貌和环境卫生的行为。
 > 对损害城乡容貌和环境卫生行为的投诉，自受理投诉之日起三十个工作日内将处理意见答复投诉人。
@@ -1022,6 +1205,400 @@ example : scenicWasteManagementRule true true false = false := by decide
 
 索引公布日 2025-09-01，施行日 2025-09-01。
 
+> 第一条　为了规范居住区公共服务配套设施建设管理，改善居住环境，根据《中华人民共和国城乡规划法》等法律、法规，结合自治州实际，制定本条例。
+
+[第 1 条 · 立法目的和依据 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的和依据。依法规范居住区配套设施建设管理并改善居住环境 -/
+def residentialServicesLegislativePurpose (regulatesServiceFacilityDevelopment improvesResidentialEnvironment underPlanningLaw : Bool) : Bool :=
+  regulatesServiceFacilityDevelopment && improvesResidentialEnvironment && underPlanningLaw
+
+theorem residentialServicesLegislativePurposeBoundary :
+    residentialServicesLegislativePurpose true true true = true ∧ residentialServicesLegislativePurpose true true false = false := by decide
+
+example : residentialServicesLegislativePurpose true true true = true := by decide
+example : residentialServicesLegislativePurpose true true false = false := by decide
+```
+
+</details>
+
+> 第二条　自治州行政区域内县（市）中心城区居住区公共服务配套设施的规划、建设、移交和监督管理活动，适用本条例。
+
+[第 2 条 · 适用地域设施及事项 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用地域设施及事项。州内县市中心城区居住区配套设施规划建设移交和监管适用条例 -/
+def residentialServiceRegulationScope (withinPrefecture countyCityCentralUrbanArea residentialServiceFacility planning construction transfer supervision : Bool) : Bool :=
+  withinPrefecture && countyCityCentralUrbanArea && residentialServiceFacility && (planning || construction || transfer || supervision)
+
+theorem residentialServiceRegulationScopeBoundary :
+    residentialServiceRegulationScope true true true true true true true = true ∧ residentialServiceRegulationScope true true false true true true true = false := by decide
+
+example : residentialServiceRegulationScope true true true true true true true = true := by decide
+example : residentialServiceRegulationScope true true false true true true true = false := by decide
+```
+
+</details>
+
+> 第三条　本条例所称居住区，是指县（市）中心城区居民生活和城市治理的基本单元，包括新建居住区和既有居住区。
+> 本条例所称居住区公共服务配套设施，是指居民步行5分钟至10分钟范围内，与居住人口规模或者住宅建筑面积规模相匹配，能满足居民基本生活需求的配套设施，主要包括：教育设施、养老设施、文化设施、体育设施、卫生健康设施、社区服务设施、商业服务设施、物业管理与服务设施、停车及充电设施、通讯设施、无障碍设施以及其他配套设施。
+
+[第 3 条 · 配套设施步行服务范围与规模需求 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 配套设施步行服务范围与规模需求。配套设施步行五至十分钟、规模匹配居住人口或住宅建筑面积并满足基本生活需要 -/
+def residentialServiceFacilityDefinition (atLeastFiveMinutes atMostTenMinutes matchesPopulation matchesFloorArea meetsBasicNeeds : Bool) : Bool :=
+  atLeastFiveMinutes && atMostTenMinutes && (matchesPopulation || matchesFloorArea) && meetsBasicNeeds
+
+theorem residentialServiceFacilityDefinitionBoundary :
+    residentialServiceFacilityDefinition true true true true true = true ∧ residentialServiceFacilityDefinition true true true true false = false := by decide
+
+example : residentialServiceFacilityDefinition true true true true true = true := by decide
+example : residentialServiceFacilityDefinition true true true true false = false := by decide
+```
+
+</details>
+
+> 第四条　居住区公共服务配套设施的配置应当符合国土空间规划，遵循以人为本、因地制宜、合理布局、节能省地的原则。
+
+[第 4 条 · 设施配置原则 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L102)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设施配置原则。符合国土空间规划，以人为本因地制宜布局合理节能省地 -/
+def residentialFacilityPlanningPrinciples (agreesWithSpatialPlan residentCentered locallyAdapted reasonableLayout energyAndLandEfficient : Bool) : Bool :=
+  agreesWithSpatialPlan && residentCentered && locallyAdapted && reasonableLayout && energyAndLandEfficient
+
+theorem residentialFacilityPlanningPrinciplesBoundary :
+    residentialFacilityPlanningPrinciples true true true true true = true ∧ residentialFacilityPlanningPrinciples true true true true false = false := by decide
+
+example : residentialFacilityPlanningPrinciples true true true true true = true := by decide
+example : residentialFacilityPlanningPrinciples true true true true false = false := by decide
+```
+
+</details>
+
+> 第五条　州、县（市）人民政府应当加强对居住区公共服务配套设施规划、建设、移交和监督管理工作的领导，建立统筹、高效、协调的工作机制和资金投入保障机制，决策重大事项、解决突出问题。
+> 乡（镇）人民政府、街道办事处承担本辖区内居住区公共服务配套设施的接收以及管理等相关工作。
+
+[第 5 条 · 基层政府及街道接收管理职责 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L116)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层政府及街道接收管理职责。乡镇政府和街道承担本辖区设施接收及管理相关工作 -/
+def residentialFacilityAcceptanceAuthority (townshipGovernmentOrStreetOffice localJurisdiction acceptance management : Bool) : Bool :=
+  townshipGovernmentOrStreetOffice && localJurisdiction && (acceptance || management)
+
+theorem residentialFacilityAcceptanceAuthorityBoundary :
+    residentialFacilityAcceptanceAuthority true true true true = true ∧ residentialFacilityAcceptanceAuthority true false true true = false := by decide
+
+example : residentialFacilityAcceptanceAuthority true true true true = true := by decide
+example : residentialFacilityAcceptanceAuthority true false true true = false := by decide
+```
+
+</details>
+
+> 第六条　州、县（市）住房和城乡建设部门会同自然资源部门对本行政区域内的居住区公共服务配套设施建设活动实施统一监督管理。
+> 发展和改革、财政、教育、民政、文化和旅游、卫生健康、市场监管、商务、工业和信息化等部门，按照各自职责负责居住区公共服务配套设施建设管理的相关工作。
+
+[第 6 条 · 住建和自然资源部门共同监督 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L131)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 住建和自然资源部门共同监督。州县市住建部门会同自然资源部门统一监督辖区内建设活动 -/
+def jointResidentialConstructionSupervision (prefectureCountyHousingDepartment joinedNaturalResourcesDepartment withinJurisdiction constructionSupervision : Bool) : Bool :=
+  prefectureCountyHousingDepartment && joinedNaturalResourcesDepartment && withinJurisdiction && constructionSupervision
+
+theorem jointResidentialConstructionSupervisionBoundary :
+    jointResidentialConstructionSupervision true true true true = true ∧ jointResidentialConstructionSupervision true true true false = false := by decide
+
+example : jointResidentialConstructionSupervision true true true true = true := by decide
+example : jointResidentialConstructionSupervision true true true false = false := by decide
+```
+
+</details>
+
+> 第七条　居住区公共服务配套设施按照下列规定确定投资建设主体：
+> （一）符合划拨用地条件的居住区公共服务配套设施，由政府或者政府相关部门投资建设，鼓励社会资本参与投资建设，法律、法规另有规定的，从其规定。
+> （二）符合出让用地条件的居住区公共服务配套设施，按照国家和自治区有关规定进行投资建设。
+
+[第 7 条 · 划拨用地的投资建设主体 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L146)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 划拨用地的投资建设主体。符合划拨用地条件由政府或政府有关部门投资建设，法律法规另有规定的从其规定 -/
+def publicInvestmentOnAllocatedLand (residentialServiceFacility allocationEligibility otherLegalProvision governmentInvestor governmentDepartmentInvestor : Bool) : Bool :=
+  residentialServiceFacility && allocationEligibility && !otherLegalProvision && (governmentInvestor || governmentDepartmentInvestor)
+
+theorem publicInvestmentOnAllocatedLandBoundary :
+    publicInvestmentOnAllocatedLand true true false true true = true ∧ publicInvestmentOnAllocatedLand true true true true true = false := by decide
+
+example : publicInvestmentOnAllocatedLand true true false true true = true := by decide
+example : publicInvestmentOnAllocatedLand true true true true true = false := by decide
+```
+
+</details>
+
+> 第八条　住房和城乡建设、教育、工业和信息化、民政、商务、文化和旅游、卫生健康等部门编制的有关专项规划应当按照国家和自治区有关规定统筹居住区公共服务配套设施内容，经依法批准后实施。相关专项规划应当遵循国土空间总体规划，不得违反总体规划强制性内容，其主要内容纳入详细规划。
+> 县（市）自然资源部门编制国土空间详细规划时，应当载明居住区公共服务配套设施的具体地块、建设类型、规模和控制要求，并征求有关部门和所在行政区域乡（镇）人民政府、街道办事处的意见。
+> 县（市）自然资源部门在出让或者划拨国有土地使用权前应当依据国土空间详细规划提出规划条件，规划条件应当具有居住区公共服务配套设施的配建类型、建设规模、设置要求等内容，并在土地出让合同或者土地划拨审批文件中载明。
+> 建设单位不得擅自变更已确定的规划条件。确需变更的，应当依法向县（市）自然资源部门提出申请。
+
+[第 8 条 · 建设单位规划条件变更程序 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L162)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设单位规划条件变更程序。建设单位不得擅自变更规划条件，确需变更依法申请县市自然资源部门 -/
+def planningConditionChangeApplication (constructionEntity establishedPlanningCondition amendmentNeeded lawfulApplicationToCountyNaturalResources : Bool) : Bool :=
+  constructionEntity && establishedPlanningCondition && amendmentNeeded && lawfulApplicationToCountyNaturalResources
+
+theorem planningConditionChangeApplicationBoundary :
+    planningConditionChangeApplication true true true true = true ∧ planningConditionChangeApplication true true true false = false := by decide
+
+example : planningConditionChangeApplication true true true true = true := by decide
+example : planningConditionChangeApplication true true true false = false := by decide
+```
+
+</details>
+
+> 第九条　建设单位在签订国有建设用地使用权出让合同时，或者取得国有建设用地划拨决定书后，应当与县（市）有关部门或者本辖区乡（镇）人民政府、街道办事处签订居住区公共服务配套设施配建协议，明确建设内容、建设标准、开（竣）工期限、产权归属、移交方式以及时间、保修责任、违约责任等。
+> 县（市）自然资源部门审查修建性详细规划和建设工程设计方案时，应当对居住区公共服务配套设施的内容是否符合规划条件进行审核，与配建协议一并征求有关部门意见。
+> 建设单位不得擅自变更配建协议的内容。确需变更的，应当取得签订协议部门的同意，并签订变更协议。
+
+[第 9 条 · 配建协议的变更条件 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L179)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 配建协议的变更条件。建设单位确需变更配建协议时取得原签订部门同意并签变更协议 -/
+def ancillaryAgreementChangeProcedure (constructionEntity necessaryAgreementAmendment originalAgencyConsent signedAmendment : Bool) : Bool :=
+  constructionEntity && necessaryAgreementAmendment && originalAgencyConsent && signedAmendment
+
+theorem ancillaryAgreementChangeProcedureBoundary :
+    ancillaryAgreementChangeProcedure true true true true = true ∧ ancillaryAgreementChangeProcedure true true true false = false := by decide
+
+example : ancillaryAgreementChangeProcedure true true true true = true := by decide
+example : ancillaryAgreementChangeProcedure true true true false = false := by decide
+```
+
+</details>
+
+> 第十条　产权属于政府的居住区公共服务配套设施，建成后移交给有关部门或者乡（镇）人民政府、街道办事处，统一登记造册，实施编号管理；产权不属于政府的居住区公共服务配套设施，由建设单位建成后，按照规划确定的使用功能进行使用和经营管理，有关部门应当加强日常指导和监督管理。
+> 鼓励社会资本参与居住区公共服务配套设施运营。
+
+[第 10 条 · 政府产权设施的移交编号 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L195)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府产权设施的移交编号。政府产权设施建成后向有关部门乡镇政府或街道移交，并统一登记编号 -/
+def governmentFacilityTransfer (governmentTitle facilityCompleted transferToEligibleAuthority commonRegistryAndNumber : Bool) : Bool :=
+  governmentTitle && facilityCompleted && transferToEligibleAuthority && commonRegistryAndNumber
+
+theorem governmentFacilityTransferBoundary :
+    governmentFacilityTransfer true true true true = true ∧ governmentFacilityTransfer true true true false = false := by decide
+
+example : governmentFacilityTransfer true true true true = true := by decide
+example : governmentFacilityTransfer true true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　县（市）人民政府制定并向社会公布居住区公共服务配套设施移交标准，对移交方式、接收单位、主管部门、产权归属以及使用管理等进行规范指引。
+> 接收单位应当按照移交标准和配建协议接收，不得提高或者降低标准，不得改变使用功能。确需改变使用功能的，按照国家和自治区有关规定办理。
+
+[第 11 条 · 接收标准及使用功能 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L210)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 接收标准及使用功能。依移交标准和协议接收，不得提高或降低标准，也不得擅改使用功能 -/
+def facilityReceptionStandard (receivingEntity compliesWithTransferStandard compliesWithAgreement changesFunction followedExceptionProcedure : Bool) : Bool :=
+  receivingEntity && compliesWithTransferStandard && compliesWithAgreement && (!changesFunction || followedExceptionProcedure)
+
+theorem facilityReceptionStandardBoundary :
+    facilityReceptionStandard true true true true true = true ∧ facilityReceptionStandard true true true true false = false := by decide
+
+example : facilityReceptionStandard true true true true true = true := by decide
+example : facilityReceptionStandard true true true true false = false := by decide
+```
+
+</details>
+
+> 第十二条　新建居住区公共服务配套设施应当按照规划条件、配建协议以及相关技术标准实施建设，并遵循下列规定：
+> （一）规模较小的居住区，应当科学评估周边既有公共服务配套设施的状况后合理配建；
+> （二）规模较大的居住区，应当合理划分若干区块单元，按照建设标准配建。
+> 新建居住区公共服务配套设施应当与居住区建设项目同步规划、同步建设、同步验收、同步交付使用。
+
+[第 12 条 · 新建项目配套设施四同步 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L225)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建项目配套设施四同步。新建居住区配套设施与主体建设项目同步规划、建设、验收及交付 -/
+def synchronizedNewResidentialFacilities (newResidentialArea coordinatedPlanning coordinatedConstruction coordinatedAcceptance coordinatedDelivery : Bool) : Bool :=
+  newResidentialArea && coordinatedPlanning && coordinatedConstruction && coordinatedAcceptance && coordinatedDelivery
+
+theorem synchronizedNewResidentialFacilitiesBoundary :
+    synchronizedNewResidentialFacilities true true true true true = true ∧ synchronizedNewResidentialFacilities true true true true false = false := by decide
+
+example : synchronizedNewResidentialFacilities true true true true true = true := by decide
+example : synchronizedNewResidentialFacilities true true true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　县（市）人民政府应当合理划定、公布既有居住区公共服务配套设施建设实施范围，优先对养老、托育、助餐、停车、电动自行车以及电动汽车充电设施等居住区公共服务配套设施进行补建或者改造。
+> 县（市）人民政府在划定居住区公共服务配套设施建设实施范围时可以通过居民会议、问卷调查等方式，收集、听取居民意见。
+
+[第 13 条 · 既有居住区补建改造和优先顺序 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L242)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有居住区补建改造和优先顺序。县市政府划定公布既有建设实施范围并优先补建改造所列设施 -/
+def existingAreaServiceUpgradePriority (countyOrCityGovernment existingResidentialArea implementationAreaAnnounced prioritizesListedFacilities : Bool) : Bool :=
+  countyOrCityGovernment && existingResidentialArea && implementationAreaAnnounced && prioritizesListedFacilities
+
+theorem existingAreaServiceUpgradePriorityBoundary :
+    existingAreaServiceUpgradePriority true true true true = true ∧ existingAreaServiceUpgradePriority true true true false = false := by decide
+
+example : existingAreaServiceUpgradePriority true true true true = true := by decide
+example : existingAreaServiceUpgradePriority true true true false = false := by decide
+```
+
+</details>
+
+> 第十四条　县（市）人民政府可以采取补建、购置、置换、租赁、改造等方式完善既有居住区公共服务配套设施，将符合相关配套设施建设条件的闲置空间资源，优先转型为居住区公共服务配套设施。
+
+[第 14 条 · 利用闲置空间完善设施 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L257)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 利用闲置空间完善设施。县市政府可按条示方式完善设施，符合条件的闲置空间优先转型 -/
+def idleSpaceConversionPriority (countyOrCityGovernment existingResidentialArea idleSpace eligibleForFacilityConstruction : Bool) : Bool :=
+  countyOrCityGovernment && existingResidentialArea && idleSpace && eligibleForFacilityConstruction
+
+theorem idleSpaceConversionPriorityBoundary :
+    idleSpaceConversionPriority true true true true = true ∧ idleSpaceConversionPriority true true true false = false := by decide
+
+example : idleSpaceConversionPriority true true true true = true := by decide
+example : idleSpaceConversionPriority true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　县（市）住房和城乡建设部门应当结合城市更新、改造等工作，会同教育、民政、文化和旅游、卫生健康等部门开展既有居住区公共服务配套设施建设情况调查，摸清既有居住区公共服务配套设施状况，合理确定改造类型、改造方案以及建设标准。
+
+[第 15 条 · 既有配套设施的共同调查 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L271)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有配套设施的共同调查。县市住建部门会同列明部门结合城市更新改造调查设施并确定改造类型方案标准 -/
+def jointResidentialFacilitiesSurvey (countyHousingAuthority cooperatesWithListedAgencies existingFacilitySurvey identifiesRenovationTypePlanStandards : Bool) : Bool :=
+  countyHousingAuthority && cooperatesWithListedAgencies && existingFacilitySurvey && identifiesRenovationTypePlanStandards
+
+theorem jointResidentialFacilitiesSurveyBoundary :
+    jointResidentialFacilitiesSurvey true true true true = true ∧ jointResidentialFacilitiesSurvey true true true false = false := by decide
+
+example : jointResidentialFacilitiesSurvey true true true true = true := by decide
+example : jointResidentialFacilitiesSurvey true true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　建设单位在项目所在地醒目位置公示修建性详细规划、建设工程设计方案总平面图，并注明居住区公共服务配套设施的类型、建设位置、建筑规模等。
+
+[第 16 条 · 项目所在地公示与注明内容 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L285)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 项目所在地公示与注明内容。建设单位在醒目位置公示详细规划及设计总平面图，并注明配套设施类型、位置及建设规模 -/
+def sitePlanDisplay (constructionEntity prominentProjectSiteDisplay planAndSiteMap facilityType location constructionScale : Bool) : Bool :=
+  constructionEntity && prominentProjectSiteDisplay && planAndSiteMap && facilityType && location && constructionScale
+
+theorem sitePlanDisplayBoundary :
+    sitePlanDisplay true true true true true true = true ∧ sitePlanDisplay true true true true true false = false := by decide
+
+example : sitePlanDisplay true true true true true true = true := by decide
+example : sitePlanDisplay true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　建设单位在报批施工图设计文件时，应当在施工图设计说明中载明居住区公共服务配套设施建设的类型、建设位置、建筑面积等内容。
+
+[第 17 条 · 报批施工图时配建说明 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L299)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报批施工图时配建说明。建设单位报批施工图须在设计说明中列明配套设施类型、位置及建筑面积 -/
+def constructionDrawingSubmission (submitsDrawingsForApproval identifiesType identifiesLocation identifiesFloorArea : Bool) : Bool :=
+  submitsDrawingsForApproval && identifiesType && identifiesLocation && identifiesFloorArea
+
+theorem constructionDrawingSubmissionBoundary :
+    constructionDrawingSubmission true true true true = true ∧ constructionDrawingSubmission true true true false = false := by decide
+
+example : constructionDrawingSubmission true true true true = true := by decide
+example : constructionDrawingSubmission true true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　建设单位销售房屋时，除依法公示建设工程规划许可证、建筑工程施工许可证等外，应当一并公示居住区公共服务配套设施建设项目清单。
+
+[第 18 条 · 销售房屋时一并公开清单 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L313)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 销售房屋时一并公开清单。建设单位销售房屋时除公开相关许可证外，一并公开设施建设项目清单 -/
+def salesFacilityListDisclosure (developerSelling permitDisclosure facilityProjectListDisclosed : Bool) : Bool :=
+  developerSelling && permitDisclosure && facilityProjectListDisclosed
+
+theorem salesFacilityListDisclosureBoundary :
+    salesFacilityListDisclosure true true true = true ∧ salesFacilityListDisclosure true true false = false := by decide
+
+example : salesFacilityListDisclosure true true true = true := by decide
+example : salesFacilityListDisclosure true true false = false := by decide
+```
+
+</details>
+
 > 第十九条　产权属于政府的居住区公共服务配套设施，建设单位应当在建设项目竣工验收合格后三个月内，按照移交标准以及配建协议办理居住区公共服务配套设施移交手续。
 
 [第 19 条 · 政府产权设施的移交 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L11)
@@ -1041,6 +1618,27 @@ theorem art19LateTransferFails (conformsStandard conformsAgreement : Bool) :
 example : art19TransferCompliant true true true = true := by decide
 example : art19TransferCompliant false true true = false := by decide
 example : art19TransferCompliant true true false = false := by decide
+```
+
+</details>
+
+> 第二十条　县（市）住房和城乡建设部门应当会同有关部门建立联合巡查监督机制，对居住区公共服务配套设施建设项目进行动态监管以及联合竣工验收。对发现违规使用居住区公共服务配套设施的，应当及时纠正，并予以通报。
+
+[第 20 条 · 违规使用的纠正和通报 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L327)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违规使用的纠正和通报。县市住建部门会同有关部门监督发现违规使用的及时纠正并通报 -/
+def unauthorizedFacilityUseCorrection (jointFacilitySupervision unauthorizedUseFound promptCorrection notified : Bool) : Bool :=
+  jointFacilitySupervision && unauthorizedUseFound && promptCorrection && notified
+
+theorem unauthorizedFacilityUseCorrectionBoundary :
+    unauthorizedFacilityUseCorrection true true true true = true ∧ unauthorizedFacilityUseCorrection true true true false = false := by decide
+
+example : unauthorizedFacilityUseCorrection true true true true = true := by decide
+example : unauthorizedFacilityUseCorrection true true true false = false := by decide
 ```
 
 </details>
@@ -1070,6 +1668,90 @@ theorem art21OutsideDutiesRequiresReferralAndNotice
 example : art21HandlingCompliant true true false false = true := by decide
 example : art21HandlingCompliant false false true true = true := by decide
 example : art21HandlingCompliant false true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　负有居住区公共服务配套设施监管职责的行政机关违反本条例规定，滥用职权、玩忽职守、徇私舞弊的，对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任。
+
+[第 22 条 · 直接责任人员处分条件 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L341)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 直接责任人员处分条件。监管机关滥用职权玩忽职守或徇私舞弊的，处分直接负责主管人员及其他直接责任人员 -/
+def supervisoryMisconductDiscipline (responsibleSupervisoryAuthority abuseOfPower dereliction favoritism directlyResponsible : Bool) : Bool :=
+  responsibleSupervisoryAuthority && (abuseOfPower || dereliction || favoritism) && directlyResponsible
+
+theorem supervisoryMisconductDisciplineBoundary :
+    supervisoryMisconductDiscipline true true true true true = true ∧ supervisoryMisconductDiscipline true true true true false = false := by decide
+
+example : supervisoryMisconductDiscipline true true true true true = true := by decide
+example : supervisoryMisconductDiscipline true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　违反本条例规定，应当承担法律责任的其他行为，依照相关法律、法规执行。
+
+[第 23 条 · 其他应追责行为适用法律法规 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L355)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他应追责行为适用法律法规。违反本条例应承担法律责任的其他行为依相关法律法规处理 -/
+def otherRegulatoryLiability (otherRegulationViolation separateLegalLiability : Bool) : Bool :=
+  otherRegulationViolation && separateLegalLiability
+
+theorem otherRegulatoryLiabilityBoundary :
+    otherRegulatoryLiability true true = true ∧ otherRegulatoryLiability true false = false := by decide
+
+example : otherRegulatoryLiability true true = true := by decide
+example : otherRegulatoryLiability true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　园区管委会、县（市）中心城区以外有条件的建制镇可以参照本条例执行。
+
+[第 24 条 · 参照执行的地域与主体 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L369)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 参照执行的地域与主体。园区管委会和中心城区以外有条件的建制镇可参照执行 -/
+def referenceApplicationEligibility (parkManagementCommittee organizedTown outsideCountyCityCenter hasNecessaryConditions : Bool) : Bool :=
+  parkManagementCommittee || (organizedTown && outsideCountyCityCenter && hasNecessaryConditions)
+
+theorem referenceApplicationEligibilityBoundary :
+    referenceApplicationEligibility true true true true = true ∧ referenceApplicationEligibility false true true false = false := by decide
+
+example : referenceApplicationEligibility true true true true = true := by decide
+example : referenceApplicationEligibility false true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　本条例自2025年9月1日起施行。
+
+[第 25 条 · 施行日 · 查看 Lean 形式化](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L383)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。自2025年9月1日起施行。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def changjiResidentialRegulationEffective (date : Nat) : Bool :=
+  decide (20250901 ≤ date)
+
+theorem changjiResidentialRegulationEffectiveBoundary :
+    changjiResidentialRegulationEffective 20250901 = true ∧ changjiResidentialRegulationEffective 20250831 = false := by decide
+
+example : changjiResidentialRegulationEffective 20250901 = true := by decide
+example : changjiResidentialRegulationEffective 20250831 = false := by decide
 ```
 
 </details>
@@ -1175,6 +1857,23 @@ example : ¬ ordinaryComplaintReplyTimely 8 := by unfold ordinaryComplaintReplyT
 ### [昌吉回族自治州平安建设促进条例](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53)
 
 索引公布日 2024-08-29，施行日 2024-09-01。
+
+> 第九条　自治州加强政治安全能力建设，维护国家政权安全、制度安全和意识形态安全，严密防范和依法打击各种渗透颠覆破坏活动、暴力恐怖活动、民族分裂活动、宗教极端活动、邪教活动以及其他危害国家安全等违法犯罪行为。
+
+[第 9 条 · 行政职责 · 查看 Lean 形式化](昌吉回族自治州平安建设促进条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政职责。自治州加强行政能力、维护法定安全目标，依法预防查处相关违法犯罪。 -/
+def prefecturePublicAdministration9 (autonomousPrefecture capabilityDevelopment protectsPoliticalInstitutions lawfulPreventionAndEnforcement : Bool) : Bool := autonomousPrefecture && capabilityDevelopment && protectsPoliticalInstitutions && lawfulPreventionAndEnforcement
+theorem prefecturePublicAdministration9Positive : prefecturePublicAdministration9 true true true true = true := rfl
+example : prefecturePublicAdministration9 true true true true = true := rfl
+example : prefecturePublicAdministration9 true true true false = false := rfl
+```
+
+</details>
 
 > 第十六条　州、县（市）人民政府及相关部门应当完善社会矛盾纠纷多元预防调处化解机制，聚焦源头预防、排查梳理、前端调处、实质解纷、后期修复等重点环节，实施矛盾纠纷全周期管理。
 > 司法行政部门应当推进公共法律服务、信访接待与矛盾纠纷调处机构职能整合，拓展律师、公证、司法鉴定、仲裁、人民调解、法律援助等法律服务资源融合，通过一站式公共法律服务推动矛盾纠纷源头化解，为平安建设提供法律服务保障。
@@ -1364,6 +2063,27 @@ example : ¬ ProjectFundingSatisfied True False := fun h => h.2
 
 索引公布日 2018-10-24，施行日 2019-01-01。
 
+> 第三条　景区的范围为依法批准的《奇台县城乡总体规划》（以下简称总体规划）确定的范围。
+
+[第 3 条 · 景区范围依据 · 查看 Lean 形式化](江布拉克景区保护管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景区范围依据。景区范围以依法批准的奇台县城乡总体规划确定范围为准 -/
+def jiangbulakePlanningBoundary (lawfullyApprovedQitaiMasterPlan includedInDesignatedScenicRange : Bool) : Bool :=
+  lawfullyApprovedQitaiMasterPlan && includedInDesignatedScenicRange
+
+theorem jiangbulakePlanningBoundaryBoundary :
+    jiangbulakePlanningBoundary true true = true ∧ jiangbulakePlanningBoundary true false = false := by decide
+
+example : jiangbulakePlanningBoundary true true = true := by decide
+example : jiangbulakePlanningBoundary true false = false := by decide
+```
+
+</details>
+
 > 第八条　景区专项保护规划或详细规划由奇台县人民政府组织编制，经自治州人民政府批准后实施。
 > 专项保护规划或详细规划应当纳入城乡规划进行管理。
 > 依法批准的专项保护规划或详细规划不得擅自改变。
@@ -1425,19 +2145,19 @@ example : committeeForwardingRequired true true false = false := rfl
 | [昌吉回族自治州人民代表大会及其常务委员会立法条例](原文/昌吉回族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d24b6256773c) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 12 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 13 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 16 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 17 条 · 派员职责核对](条文补录2801.lean#L13) · [第 18 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 19 条 · 议程及表决前阶段核对](条文补录5101.lean#L26) · [第 20 条 · 报告报送要求](条文补录2401.lean#L11) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 日数余量](条文补录001.lean#L14) · [第 24 条 · 分句条件义务](条文补录601.lean#L14) · [第 25 条 · 分句条件义务](条文补录601.lean#L27) · [第 26 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 28 条 · 决定审批主体](条文补录2201.lean#L12) · [第 29 条 · 决定审批主体](条文补录2201.lean#L25) · [第 30 条 · 决定审批主体](条文补录2201.lean#L38) · [第 31 条 · 条件义务](条文补录401.lean#L15) · [第 32 条 · 过半数](条文补录101.lean#L26) · [第 33 条 · 阶段义务](条文补录501.lean#L15) · [第 34 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 35 条 · 派员职责核对](条文补录2801.lean#L26) · [第 36 条 · 分句条件义务](条文补录601.lean#L40) · [第 37 条 · 报告报送要求](条文补录2401.lean#L24) · [第 38 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [39](昌吉回族自治州人民代表大会及其常务委员会立法条例.lean#L13) · [第 40 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 41 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 42 条 · 可选决策程序](条文补录3101.lean#L54) · [第 43 条 · 可选决策程序](条文补录3101.lean#L68) · [第 44 条 · 可选办理方式](条文补录3101.lean#L82) · [第 45 条 · 日数余量](条文补录001.lean#L27) · [第 46 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 47 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 48 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 49 条 · 日数余量](条文补录001.lean#L40) · [第 50 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 51 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 52 条 · 听取职责核对](条文补录2801.lean#L39) · [第 53 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 54 条 · 主体许可行为](条文补录901.lean#L25) · [第 55 条 · 本地机关的归属和特定职务](条文补录31401.lean#L9) · [第 56 条 · 决定审批主体](条文补录2201.lean#L51) · [第 57 条 · 决定审批主体](条文补录2201.lean#L64) · [第 58 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 59 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [第 60 条 · 及时办理](条文补录1201.lean#L13) · [第 61 条 · 分句条件义务](条文补录601.lean#L53) · [第 62 条 · 条件许可行为](条文补录901.lean#L38) · [第 63 条 · 义务](行为规范001.lean#L16) · [第 64 条 · 日数余量](条文补录001.lean#L54) · [第 65 条 · 义务](行为规范001.lean#L20) · [第 66 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 67 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 68 条 · 施行日](条文补录14201.lean#L14) |
 | [昌吉回族自治州人民代表大会议事规则](原文/昌吉回族自治州人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188321ae1018842f2c4042544) | 83 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](昌吉回族自治州人民代表大会议事规则.lean#L11) · [3](昌吉回族自治州人民代表大会议事规则.lean#L25) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L27) · [第 6 条 · 决定审批主体](条文补录2201.lean#L77) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 8 条 · 比例下限](条文补录101.lean#L39) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L29) · [第 10 条 · 可选行为记录](条文补录9901.lean#L12) · [11](昌吉回族自治州人民代表大会议事规则.lean#L39) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 13 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [14](昌吉回族自治州人民代表大会议事规则.lean#L53) · [第 15 条 · 过半数](条文补录101.lean#L52) · [第 16 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 17 条 · 过半数](条文补录101.lean#L68) · [第 18 条 · 按项核对审议与决定事项](条文补录9301.lean#L46) · [第 19 条 · 过半数](条文补录101.lean#L95) · [第 20 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 21 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 22 条 · 报告报送要求](条文补录2401.lean#L37) · [23](昌吉回族自治州人民代表大会议事规则.lean#L67) · [第 24 条 · 义务](行为规范001.lean#L31) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 29 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 30 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 31 条 · 义务](行为规范001.lean#L35) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 33 条 · 并列行为核对](条文补录2301.lean#L12) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 36 条 · 并列行为核对](条文补录2301.lean#L26) · [第 37 条 · 主体许可行为](条文补录901.lean#L51) · [第 38 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 39 条 · 主体权利行使](条文补录901.lean#L64) · [第 40 条 · 并列义务](条文补录401.lean#L41) · [第 41 条 · 及时办理](条文补录1201.lean#L26) · [第 42 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 44 条 · 阶段义务](条文补录501.lean#L28) · [第 45 条 · 阶段义务](条文补录501.lean#L41) · [第 46 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 47 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 48 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 49 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [50](昌吉回族自治州人民代表大会议事规则.lean#L81) · [第 51 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 52 条 · 数量下限](条文补录101.lean#L110) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 55 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 56 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 58 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 59 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 60 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [第 61 条 · 登记备案要求](条文补录2401.lean#L50) · [第 62 条 · 向字限定与同案行为核对](条文补录8101.lean#L41) · [第 63 条 · 明示记载内容核对](条文补录3001.lean#L25) · [64](昌吉回族自治州人民代表大会议事规则.lean#L95) · [第 65 条 · 分句条件义务](条文补录601.lean#L66) · [第 66 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 67 条 · 同一记录可选事项核对](条文补录6701.lean#L27) · [第 68 条 · 主体许可行为](条文补录901.lean#L77) · [第 69 条 · 条件义务](条文补录401.lean#L54) · [第 70 条 · 义务](行为规范001.lean#L39) · [71](昌吉回族自治州人民代表大会议事规则.lean#L109) · [72](昌吉回族自治州人民代表大会议事规则.lean#L123) · [第 73 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 74 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 75 条 · 过半数](条文补录101.lean#L122) · [76](昌吉回族自治州人民代表大会议事规则.lean#L137) · [77](昌吉回族自治州人民代表大会议事规则.lean#L151) · [第 78 条 · 过半数](条文补录101.lean#L136) · [第 79 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 80 条 · 公告发布主体](条文补录2201.lean#L90) · [第 81 条 · 及时办理](条文补录1201.lean#L39) · [82](昌吉回族自治州人民代表大会议事规则.lean#L165) · [第 83 条 · 施行日](条文补录001.lean#L67) |
 | [昌吉回族自治州优质农产品生产条例](原文/昌吉回族自治州优质农产品生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017a9f81fc601ebd) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L11) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14804.lean#L12) · [第 4 条 · 机构身份与应办事项记录](条文补录14023.lean#L10) · [第 5 条 · 机构身份与职责记录](条文补录14023.lean#L28) · [6](昌吉回族自治州优质农产品生产条例.lean#L11) · [7](昌吉回族自治州优质农产品生产条例.lean#L26) · [第 8 条 · 同一义务下的连续要求记录](条文补录14001.lean#L11) · [第 9 条 · 机构身份与应办事项记录](条文补录14023.lean#L46) · [第 10 条 · 遵照依据核对](条文补录14004.lean#L12) · [第 11 条 · 机构身份与应办事项记录](条文补录14023.lean#L64) · [第 12 条 · 两项措施逐项核对](条文补录14025.lean#L12) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 14 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 15 条 · 同一义务下的连续要求记录](条文补录14001.lean#L28) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 17 条 · 限定方式与履行义务](条文补录14032.lean#L11) · [第 18 条 · 指定主体实际经办的核对](条文补录14020.lean#L10) · [第 19 条 · 适用语境与履行义务](条文补录14032.lean#L28) · [第 20 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 21 条 · 同一义务下的连续要求记录](条文补录14001.lean#L45) · [第 22 条 · 处分对象与直接责任核对](条文补录14008.lean#L11) · [第 23 条 · 处罚条件及认定核对](条文补录14007.lean#L11) · [第 24 条 · 施行日](条文补录14201.lean#L28) |
-| [昌吉回族自治州促进农作物种子产业发展条例](原文/昌吉回族自治州促进农作物种子产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e019155a273b30c67) | 22 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 5 条 · 同句分段核对义务与义务](条文补录14024.lean#L12) · [第 6 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [9](昌吉回族自治州促进农作物种子产业发展条例.lean#L11) · [第 10 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [11](昌吉回族自治州促进农作物种子产业发展条例.lean#L26) · [第 12 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 13 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L50) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 15 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 17 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 20 条 · 刑事责任分支](条文补录14030.lean#L13) · [第 21 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 22 条 · 施行日](条文补录14201.lean#L42) |
-| [昌吉回族自治州全域旅游促进条例](原文/昌吉回族自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc) | 58 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L26) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14018.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 5 条 · 同一义务下的连续要求记录](条文补录14001.lean#L62) · [第 6 条 · 机构身份与应办事项记录](条文补录14023.lean#L82) · [第 7 条 · 工作措施与目标分列核对](条文补录14025.lean#L31) · [第 8 条 · 同一义务下的连续要求记录](条文补录14001.lean#L79) · [第 9 条 · 同一义务下的连续要求记录](条文补录14001.lean#L96) · [第 10 条 · 指定事件之后的办理记录](条文补录14013.lean#L10) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L45) · [第 12 条 · 办理场合与履行记录](条文补录14009.lean#L12) · [第 13 条 · 完整前件与应办分支](条文补录14006.lean#L11) · [14](昌吉回族自治州全域旅游促进条例.lean#L11) · [第 15 条 · 主语或事项与履行记录](条文补录14009.lean#L30) · [第 16 条 · 机构身份与应办事项记录](条文补录14023.lean#L100) · [第 17 条 · 两项措施逐项核对](条文补录14025.lean#L50) · [第 18 条 · 两项措施逐项核对](条文补录14025.lean#L69) · [第 19 条 · 工作措施与目标分列核对](条文补录14025.lean#L88) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L62) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L79) · [第 22 条 · 适用语境与履行义务](条文补录14032.lean#L96) · [第 23 条 · 适用语境与履行义务](条文补录14032.lean#L113) · [第 24 条 · 两项措施逐项核对](条文补录14025.lean#L107) · [第 25 条 · 两项措施逐项核对](条文补录14025.lean#L126) · [第 26 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L107) · [第 27 条 · 机构身份与应办事项记录](条文补录14023.lean#L118) · [第 28 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 29 条 · 适用语境与履行义务](条文补录14032.lean#L130) · [第 30 条 · 同一义务下的连续要求记录](条文补录14001.lean#L113) · [第 31 条 · 适用语境与履行义务](条文补录14032.lean#L147) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 33 条 · 同一义务下的连续要求记录](条文补录14001.lean#L130) · [第 34 条 · 机构身份与应办事项记录](条文补录14023.lean#L136) · [35](昌吉回族自治州全域旅游促进条例.lean#L27) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 37 条 · 同一义务下的连续要求记录](条文补录14001.lean#L147) · [第 38 条 · 同一义务下的连续要求记录](条文补录14001.lean#L164) · [第 39 条 · 同一义务下的连续要求记录](条文补录14001.lean#L181) · [第 40 条 · 同一义务下的连续要求记录](条文补录14001.lean#L198) · [第 41 条 · 两项措施逐项核对](条文补录14025.lean#L145) · [第 42 条 · 同一义务下的连续要求记录](条文补录14001.lean#L215) · [第 43 条 · 指定主体实际经办的核对](条文补录14020.lean#L27) · [第 44 条 · 主语或事项与履行记录](条文补录14009.lean#L48) · [第 45 条 · 正向行为及其限定核对](条文补录14028.lean#L12) · [第 46 条 · 加强工作](条文补录14002.lean#L12) · [第 47 条 · 适用语境与履行义务](条文补录14032.lean#L164) · [第 48 条 · 机构身份与应办事项记录](条文补录14023.lean#L154) · [第 49 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [第 50 条 · 机构身份与应办事项记录](条文补录14023.lean#L172) · [第 52 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 53 条 · 适用语境与履行义务](条文补录14032.lean#L181) · [第 54 条 · 两项措施逐项核对](条文补录14025.lean#L164) · [第 55 条 · 工作措施与目标分列核对](条文补录14025.lean#L183) · [第 56 条 · 处罚条件及认定核对](条文补录14007.lean#L29) · [第 57 条 · 处分对象与直接责任核对](条文补录14008.lean#L27) · [第 58 条 · 施行日](条文补录14201.lean#L56) |
+| [昌吉回族自治州促进农作物种子产业发展条例](原文/昌吉回族自治州促进农作物种子产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e019155a273b30c67) | 22 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 5 条 · 同句分段核对义务与义务](条文补录14024.lean#L12) · [第 6 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [9](昌吉回族自治州促进农作物种子产业发展条例.lean#L11) · [第 10 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [11](昌吉回族自治州促进农作物种子产业发展条例.lean#L26) · [第 12 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 13 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L50) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 15 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [16](昌吉回族自治州促进农作物种子产业发展条例.lean#L53) · [第 17 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 20 条 · 刑事责任分支](条文补录14030.lean#L13) · [第 21 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 22 条 · 施行日](条文补录14201.lean#L42) |
+| [昌吉回族自治州全域旅游促进条例](原文/昌吉回族自治州全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc) | 58 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L26) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14018.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 5 条 · 同一义务下的连续要求记录](条文补录14001.lean#L62) · [第 6 条 · 机构身份与应办事项记录](条文补录14023.lean#L82) · [第 7 条 · 工作措施与目标分列核对](条文补录14025.lean#L31) · [第 8 条 · 同一义务下的连续要求记录](条文补录14001.lean#L79) · [第 9 条 · 同一义务下的连续要求记录](条文补录14001.lean#L96) · [第 10 条 · 指定事件之后的办理记录](条文补录14013.lean#L10) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L45) · [第 12 条 · 办理场合与履行记录](条文补录14009.lean#L12) · [第 13 条 · 完整前件与应办分支](条文补录14006.lean#L11) · [14](昌吉回族自治州全域旅游促进条例.lean#L11) · [第 15 条 · 主语或事项与履行记录](条文补录14009.lean#L30) · [第 16 条 · 机构身份与应办事项记录](条文补录14023.lean#L100) · [第 17 条 · 两项措施逐项核对](条文补录14025.lean#L50) · [第 18 条 · 两项措施逐项核对](条文补录14025.lean#L69) · [第 19 条 · 工作措施与目标分列核对](条文补录14025.lean#L88) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L62) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L79) · [第 22 条 · 适用语境与履行义务](条文补录14032.lean#L96) · [第 23 条 · 适用语境与履行义务](条文补录14032.lean#L113) · [第 24 条 · 两项措施逐项核对](条文补录14025.lean#L107) · [第 25 条 · 两项措施逐项核对](条文补录14025.lean#L126) · [第 26 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L107) · [第 27 条 · 机构身份与应办事项记录](条文补录14023.lean#L118) · [第 28 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 29 条 · 适用语境与履行义务](条文补录14032.lean#L130) · [第 30 条 · 同一义务下的连续要求记录](条文补录14001.lean#L113) · [第 31 条 · 适用语境与履行义务](条文补录14032.lean#L147) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 33 条 · 同一义务下的连续要求记录](条文补录14001.lean#L130) · [第 34 条 · 机构身份与应办事项记录](条文补录14023.lean#L136) · [35](昌吉回族自治州全域旅游促进条例.lean#L27) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 37 条 · 同一义务下的连续要求记录](条文补录14001.lean#L147) · [第 38 条 · 同一义务下的连续要求记录](条文补录14001.lean#L164) · [第 39 条 · 同一义务下的连续要求记录](条文补录14001.lean#L181) · [第 40 条 · 同一义务下的连续要求记录](条文补录14001.lean#L198) · [第 41 条 · 两项措施逐项核对](条文补录14025.lean#L145) · [第 42 条 · 同一义务下的连续要求记录](条文补录14001.lean#L215) · [第 43 条 · 指定主体实际经办的核对](条文补录14020.lean#L27) · [第 44 条 · 主语或事项与履行记录](条文补录14009.lean#L48) · [第 45 条 · 正向行为及其限定核对](条文补录14028.lean#L12) · [第 46 条 · 加强工作](条文补录14002.lean#L12) · [第 47 条 · 适用语境与履行义务](条文补录14032.lean#L164) · [第 48 条 · 机构身份与应办事项记录](条文补录14023.lean#L154) · [第 49 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [第 50 条 · 机构身份与应办事项记录](条文补录14023.lean#L172) · [51](昌吉回族自治州全域旅游促进条例.lean#L54) · [第 52 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 53 条 · 适用语境与履行义务](条文补录14032.lean#L181) · [第 54 条 · 两项措施逐项核对](条文补录14025.lean#L164) · [第 55 条 · 工作措施与目标分列核对](条文补录14025.lean#L183) · [第 56 条 · 处罚条件及认定核对](条文补录14007.lean#L29) · [第 57 条 · 处分对象与直接责任核对](条文补录14008.lean#L27) · [第 58 条 · 施行日](条文补录14201.lean#L56) |
 | [昌吉回族自治州全民参与公益活动条例](原文/昌吉回族自治州全民参与公益活动条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ee9b0b4087bc5) | 33 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [3](昌吉回族自治州全民参与公益活动条例.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L26) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L46) · [第 10 条 · 职责分工事项](条文补录801.lean#L11) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 12 条 · 为字限定与同案行为核对](条文补录8101.lean#L56) · [第 13 条 · 清单权利适用](条文补录2001.lean#L13) · [第 14 条 · 分句条件义务](条文补录601.lean#L79) · [第 15 条 · 任一情形](条文补录001.lean#L80) · [第 16 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 17 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [第 18 条 · 普遍禁止](条文补录701.lean#L14) · [第 19 条 · 普遍禁止](条文补录701.lean#L27) · [第 20 条 · 主体许可行为](条文补录901.lean#L90) · [21](昌吉回族自治州全民参与公益活动条例.lean#L34) · [第 22 条 · 义务](行为规范001.lean#L50) · [第 23 条 · 义务](行为规范001.lean#L54) · [第 24 条 · 义务](行为规范001.lean#L58) · [第 25 条 · 适用语境与选择办理](条文补录13801.lean#L28) · [第 26 条 · 义务](行为规范001.lean#L62) · [第 27 条 · 鼓励事项](条文补录1501.lean#L40) · [第 28 条 · 义务](行为规范001.lean#L66) · [第 29 条 · 鼓励事项](条文补录1501.lean#L54) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L13) · [31](昌吉回族自治州全民参与公益活动条例.lean#L48) · [第 32 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 33 条 · 施行日](条文补录001.lean#L98) |
 | [昌吉回族自治州北庭故城遗址保护条例](原文/昌吉回族自治州北庭故城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196d2450c95770a) | 27 | [第 1 条 · 制定目的与明列依据核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 4 条 · 并列三项任务](条文补录1101.lean#L13) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L73) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 9 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L77) · [11](昌吉回族自治州北庭故城遗址保护条例.lean#L11) · [12](昌吉回族自治州北庭故城遗址保护条例.lean#L28) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 14 条 · 鼓励事项](条文补录1501.lean#L68) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 17 条 · 鼓励事项](条文补录1501.lean#L82) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 20 条 · 义务](行为规范001.lean#L81) · [第 21 条 · 义务](行为规范001.lean#L85) · [第 22 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 23 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 24 条 · 罚款区间](数值规则.lean#L11) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 26 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 27 条 · 施行日](条文补录14201.lean#L70) |
 | [昌吉回族自治州地下水保护管理条例](原文/昌吉回族自治州地下水保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a6ec9261538ae) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L47) · [第 2 条 · 直接适用与事项核对](条文补录14003.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录14001.lean#L232) · [4](昌吉回族自治州地下水保护管理条例.lean#L11) · [第 5 条 · 机构身份与职责记录](条文补录14023.lean#L190) · [第 6 条 · 适用语境与履行义务](条文补录14032.lean#L198) · [第 7 条 · 两处明示条件及对应事项核对](条文补录14005.lean#L12) · [第 8 条 · 适用语境与履行义务](条文补录14032.lean#L215) · [第 9 条 · 机构身份与应办事项记录](条文补录14023.lean#L208) · [第 10 条 · 机构身份与应办事项记录](条文补录14023.lean#L226) · [11](昌吉回族自治州地下水保护管理条例.lean#L32) · [第 12 条 · 机构身份与应办事项记录](条文补录14023.lean#L244) · [第 13 条 · 指定主体实际经办的核对](条文补录14020.lean#L44) · [第 14 条 · 机构身份与应办事项记录](条文补录14023.lean#L262) · [第 15 条 · 适用语境与履行义务](条文补录14032.lean#L232) · [第 16 条 · 完整前件与应办分支](条文补录14006.lean#L28) · [第 17 条 · 逐项禁止与行为发生核对](条文补录14021.lean#L12) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 19 条 · 同句分段核对义务与禁止](条文补录14024.lean#L30) · [第 20 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 21 条 · 责令事项及前提核对](条文补录14007.lean#L47) · [第 22 条 · 处分对象及认定核对](条文补录14007.lean#L65) · [第 23 条 · 转引依据与办理记录](条文补录14019.lean#L10) · [第 24 条 · 施行日](条文补录14201.lean#L84) |
-| [昌吉回族自治州城乡人居环境绿化条例](原文/昌吉回族自治州城乡人居环境绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L65) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L41) · [第 4 条 · 机构身份与应办事项记录](条文补录14023.lean#L280) · [第 5 条 · 机构身份与职责记录](条文补录14023.lean#L298) · [第 6 条 · 机构身份与应办事项记录](条文补录14023.lean#L316) · [第 7 条 · 机构身份与应办事项记录](条文补录14023.lean#L334) · [第 8 条 · 列明手段与对应事项核对](条文补录14017.lean#L11) · [第 9 条 · 适用语境与履行义务](条文补录14032.lean#L249) · [第 10 条 · 正向行为及其限定核对](条文补录14028.lean#L28) · [第 11 条 · 同一义务下的连续要求记录](条文补录14001.lean#L249) · [第 12 条 · 适用语境与履行义务](条文补录14032.lean#L266) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L283) · [第 15 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L12) · [第 16 条 · 机构身份与可选事项记录](条文补录14023.lean#L352) · [第 18 条 · 机构身份与应办事项记录](条文补录14023.lean#L370) · [第 19 条 · 明示选择分句的行使与保留](条文补录30201.lean#L9) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L300) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L317) · [第 23 条 · 适用语境与履行义务](条文补录14032.lean#L334) · [第 24 条 · 适用语境与禁止行为](条文补录14032.lean#L351) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 26 条 · 指定主体实际经办的核对](条文补录14020.lean#L61) · [27](昌吉回族自治州城乡人居环境绿化条例.lean#L11) · [第 28 条 · 转引依据与办理记录](条文补录14019.lean#L26) · [第 29 条 · 转引依据与办理记录](条文补录14019.lean#L42) · [第 31 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [32](昌吉回族自治州城乡人居环境绿化条例.lean#L29) · [第 34 条 · 指定主体实际经办的核对](条文补录14020.lean#L78) · [第 35 条 · 适用语境与选择办理](条文补录14032.lean#L368) · [第 36 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 37 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L12) · [第 38 条 · 适用语境与履行义务](条文补录14032.lean#L385) · [第 39 条 · 责令事项及前提核对](条文补录14007.lean#L83) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 41 条 · 处分对象及认定核对](条文补录14007.lean#L101) · [第 42 条 · 所引规范类别与依据范围](条文补录31701.lean#L9) · [第 43 条 · 施行日](条文补录14201.lean#L98) |
-| [昌吉回族自治州城乡容貌和环境卫生治理条例](原文/昌吉回族自治州城乡容貌和环境卫生治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a) | 46 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L83) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L56) · [第 4 条 · 机构身份与职责记录](条文补录14023.lean#L388) · [第 5 条 · 机构身份与应办事项记录](条文补录14023.lean#L406) · [第 6 条 · 适用语境与履行义务](条文补录14032.lean#L402) · [第 7 条 · 并列主体的权利行使](条文补录14027.lean#L11) · [第 8 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 9 条 · 完整前件与应办分支](条文补录14006.lean#L45) · [第 10 条 · 适用语境与履行义务](条文补录14032.lean#L419) · [第 12 条 · 指定主体实际经办的核对](条文补录14020.lean#L95) · [第 13 条 · 机构身份与应办事项记录](条文补录14023.lean#L424) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L436) · [第 15 条 · 机构身份与应办事项记录](条文补录14023.lean#L442) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [第 17 条 · 同句分段核对义务与禁止](条文补录14024.lean#L48) · [第 18 条 · 触发事实下的义务记录](条文补录14012.lean#L13) · [第 19 条 · 义务和禁令分句分别核对](条文补录14033.lean#L12) · [第 20 条 · 机构身份与应办事项记录](条文补录14023.lean#L460) · [第 21 条 · 机构身份与应办事项记录](条文补录14023.lean#L478) · [第 22 条 · 指定主体实际经办的核对](条文补录14020.lean#L112) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L266) · [第 24 条 · 完整前件与应办分支](条文补录14006.lean#L62) · [第 25 条 · 机构身份与应办事项记录](条文补录14023.lean#L496) · [第 26 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L12) · [第 27 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [第 28 条 · 指定主体实际经办的核对](条文补录14020.lean#L129) · [第 29 条 · 同句分段核对义务与禁止](条文补录14024.lean#L66) · [第 30 条 · 适用语境与履行义务](条文补录14032.lean#L453) · [第 31 条 · 完整前件与应办分支](条文补录14006.lean#L79) · [第 32 条 · 机构身份与应办事项记录](条文补录14023.lean#L514) · [第 33 条 · 并列主体的禁止行为](条文补录14027.lean#L26) · [第 34 条 · 两处明示条件及对应事项核对](条文补录14005.lean#L30) · [第 35 条 · 逐项要求的履行记录](条文补录14011.lean#L12) · [第 36 条 · 机构身份与应办事项记录](条文补录14023.lean#L532) · [37](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L11) · [第 38 条 · 处分对象与直接责任核对](条文补录14008.lean#L43) · [第 39 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L29) · [40](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L29) · [第 41 条 · 责令事项及前提核对](条文补录14007.lean#L119) · [第 42 条 · 责令事项及前提核对](条文补录14007.lean#L137) · [第 43 条 · 后续条件和初始情形分开核对](条文补录14005.lean#L48) · [第 44 条 · 同一地方版本的明示违项条件](条文补录29101.lean#L12) · [第 45 条 · 处罚条件及认定核对](条文补录14007.lean#L155) · [第 46 条 · 施行日](条文补录14201.lean#L112) |
+| [昌吉回族自治州城乡人居环境绿化条例](原文/昌吉回族自治州城乡人居环境绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc68a75920ff) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L65) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L41) · [3](昌吉回族自治州城乡人居环境绿化条例.lean#L59) · [第 4 条 · 机构身份与应办事项记录](条文补录14023.lean#L280) · [第 5 条 · 机构身份与职责记录](条文补录14023.lean#L298) · [第 6 条 · 机构身份与应办事项记录](条文补录14023.lean#L316) · [第 7 条 · 机构身份与应办事项记录](条文补录14023.lean#L334) · [第 8 条 · 列明手段与对应事项核对](条文补录14017.lean#L11) · [第 9 条 · 适用语境与履行义务](条文补录14032.lean#L249) · [第 10 条 · 正向行为及其限定核对](条文补录14028.lean#L28) · [第 11 条 · 同一义务下的连续要求记录](条文补录14001.lean#L249) · [第 12 条 · 适用语境与履行义务](条文补录14032.lean#L266) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L283) · [第 15 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L12) · [第 16 条 · 机构身份与可选事项记录](条文补录14023.lean#L352) · [17](昌吉回族自治州城乡人居环境绿化条例.lean#L73) · [第 18 条 · 机构身份与应办事项记录](条文补录14023.lean#L370) · [第 19 条 · 明示选择分句的行使与保留](条文补录30201.lean#L9) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L300) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L317) · [22](昌吉回族自治州城乡人居环境绿化条例.lean#L88) · [第 23 条 · 适用语境与履行义务](条文补录14032.lean#L334) · [第 24 条 · 适用语境与禁止行为](条文补录14032.lean#L351) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 26 条 · 指定主体实际经办的核对](条文补录14020.lean#L61) · [27](昌吉回族自治州城乡人居环境绿化条例.lean#L11) · [第 28 条 · 转引依据与办理记录](条文补录14019.lean#L26) · [第 29 条 · 转引依据与办理记录](条文补录14019.lean#L42) · [30](昌吉回族自治州城乡人居环境绿化条例.lean#L103) · [第 31 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [32](昌吉回族自治州城乡人居环境绿化条例.lean#L29) · [33](昌吉回族自治州城乡人居环境绿化条例.lean#L117) · [第 34 条 · 指定主体实际经办的核对](条文补录14020.lean#L78) · [第 35 条 · 适用语境与选择办理](条文补录14032.lean#L368) · [第 36 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 37 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L12) · [第 38 条 · 适用语境与履行义务](条文补录14032.lean#L385) · [第 39 条 · 责令事项及前提核对](条文补录14007.lean#L83) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 41 条 · 处分对象及认定核对](条文补录14007.lean#L101) · [第 42 条 · 所引规范类别与依据范围](条文补录31701.lean#L9) · [第 43 条 · 施行日](条文补录14201.lean#L98) |
+| [昌吉回族自治州城乡容貌和环境卫生治理条例](原文/昌吉回族自治州城乡容貌和环境卫生治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189ba74f43c0e2a) | 46 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L83) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L56) · [3](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L60) · [第 4 条 · 机构身份与职责记录](条文补录14023.lean#L388) · [第 5 条 · 机构身份与应办事项记录](条文补录14023.lean#L406) · [第 6 条 · 适用语境与履行义务](条文补录14032.lean#L402) · [第 7 条 · 并列主体的权利行使](条文补录14027.lean#L11) · [第 8 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 9 条 · 完整前件与应办分支](条文补录14006.lean#L45) · [第 10 条 · 适用语境与履行义务](条文补录14032.lean#L419) · [11](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L74) · [第 12 条 · 指定主体实际经办的核对](条文补录14020.lean#L95) · [第 13 条 · 机构身份与应办事项记录](条文补录14023.lean#L424) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L436) · [第 15 条 · 机构身份与应办事项记录](条文补录14023.lean#L442) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [第 17 条 · 同句分段核对义务与禁止](条文补录14024.lean#L48) · [第 18 条 · 触发事实下的义务记录](条文补录14012.lean#L13) · [第 19 条 · 义务和禁令分句分别核对](条文补录14033.lean#L12) · [第 20 条 · 机构身份与应办事项记录](条文补录14023.lean#L460) · [第 21 条 · 机构身份与应办事项记录](条文补录14023.lean#L478) · [第 22 条 · 指定主体实际经办的核对](条文补录14020.lean#L112) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L266) · [第 24 条 · 完整前件与应办分支](条文补录14006.lean#L62) · [第 25 条 · 机构身份与应办事项记录](条文补录14023.lean#L496) · [第 26 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L12) · [第 27 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [第 28 条 · 指定主体实际经办的核对](条文补录14020.lean#L129) · [第 29 条 · 同句分段核对义务与禁止](条文补录14024.lean#L66) · [第 30 条 · 适用语境与履行义务](条文补录14032.lean#L453) · [第 31 条 · 完整前件与应办分支](条文补录14006.lean#L79) · [第 32 条 · 机构身份与应办事项记录](条文补录14023.lean#L514) · [第 33 条 · 并列主体的禁止行为](条文补录14027.lean#L26) · [第 34 条 · 两处明示条件及对应事项核对](条文补录14005.lean#L30) · [第 35 条 · 逐项要求的履行记录](条文补录14011.lean#L12) · [第 36 条 · 机构身份与应办事项记录](条文补录14023.lean#L532) · [37](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L11) · [第 38 条 · 处分对象与直接责任核对](条文补录14008.lean#L43) · [第 39 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L29) · [40](昌吉回族自治州城乡容貌和环境卫生治理条例.lean#L29) · [第 41 条 · 责令事项及前提核对](条文补录14007.lean#L119) · [第 42 条 · 责令事项及前提核对](条文补录14007.lean#L137) · [第 43 条 · 后续条件和初始情形分开核对](条文补录14005.lean#L48) · [第 44 条 · 同一地方版本的明示违项条件](条文补录29101.lean#L12) · [第 45 条 · 处罚条件及认定核对](条文补录14007.lean#L155) · [第 46 条 · 施行日](条文补录14201.lean#L112) |
 | [昌吉回族自治州城乡规划条例](原文/昌吉回族自治州城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612826db9c697e) | 58 | [1](昌吉回族自治州城乡规划条例.lean#L11) · [2](昌吉回族自治州城乡规划条例.lean#L25) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 层级履行核对](条文补录4701.lean#L13) · [5](昌吉回族自治州城乡规划条例.lean#L40) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 7 条 · 义务履行逐份记录核对](条文补录14806.lean#L12) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 9 条 · 组织实施主体](条文补录2201.lean#L103) · [第 10 条 · 分项义务](条文补录301.lean#L14) · [第 11 条 · 分项义务](条文补录301.lean#L36) · [第 12 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 15 条 · 日数余量](条文补录001.lean#L111) · [第 16 条 · 日数余量](条文补录001.lean#L125) · [第 17 条 · 分句条件义务](条文补录601.lean#L92) · [第 18 条 · 义务](行为规范001.lean#L92) · [第 19 条 · 条件义务](条文补录401.lean#L67) · [第 20 条 · 可选行为及其限定核对](条文补录7601.lean#L92) · [第 21 条 · 周期办理](条文补录1201.lean#L52) · [第 22 条 · 单项禁止记录核对](条文补录14801.lean#L12) · [第 23 条 · 制定编制主体](条文补录2201.lean#L116) · [第 24 条 · 阶段义务](条文补录501.lean#L54) · [第 25 条 · 禁止行为与对象同案核对](条文补录7601.lean#L108) · [第 26 条 · 事后履责分支核对](条文补录3701.lean#L40) · [第 27 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 28 条 · 依规办理核对](条文补录3801.lean#L12) · [第 29 条 · 分句条件义务](条文补录601.lean#L105) · [30](昌吉回族自治州城乡规划条例.lean#L54) · [第 31 条 · 条件义务](条文补录401.lean#L80) · [第 32 条 · 期限余量](数值规则.lean#L24) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 34 条 · 阶段义务](条文补录501.lean#L67) · [第 35 条 · 义务](行为规范001.lean#L96) · [第 36 条 · 任一情形](条文补录001.lean#L140) · [第 37 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 38 条 · 条件义务](条文补录401.lean#L93) · [第 39 条 · 阶段义务](条文补录501.lean#L80) · [第 40 条 · 义务](行为规范001.lean#L100) · [第 41 条 · 主体许可行为](条文补录901.lean#L103) · [第 42 条 · 条件许可行为](条文补录901.lean#L116) · [第 43 条 · 分句条件义务](条文补录601.lean#L131) · [第 44 条 · 事项发生阶段核对](条文补录7001.lean#L41) · [第 45 条 · 完整前件与应办分支](条文补录14803.lean#L11) · [46](昌吉回族自治州城乡规划条例.lean#L81) · [47](昌吉回族自治州城乡规划条例.lean#L99) · [第 48 条 · 数量下限](条文补录101.lean#L150) · [第 49 条 · 倍数罚款](条文补录101.lean#L161) · [第 50 条 · 责令改正主体](条文补录2201.lean#L129) · [第 51 条 · 责令事项核对](条文补录2601.lean#L12) · [52](昌吉回族自治州城乡规划条例.lean#L121) · [第 53 条 · 倍数罚款](条文补录101.lean#L175) · [54](昌吉回族自治州城乡规划条例.lean#L135) · [第 55 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 56 条 · 刑事责任分支](条文补录14807.lean#L13) · [第 57 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 58 条 · 施行日](条文补录14201.lean#L126) |
 | [昌吉回族自治州天山天池风景名胜区保护管理条例](原文/昌吉回族自治州天山天池风景名胜区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0a33235825305) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [3](昌吉回族自治州天山天池风景名胜区保护管理条例.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 分项义务](条文补录301.lean#L59) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 规划方案核对](条文补录1401.lean#L26) · [第 9 条 · 鼓励事项](条文补录1501.lean#L96) · [第 10 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 12 条 · 规划方案核对](条文补录1401.lean#L39) · [第 13 条 · 及时办理](条文补录1201.lean#L65) · [第 14 条 · 义务](行为规范001.lean#L107) · [第 15 条 · 并列行为核对](条文补录2301.lean#L40) · [16](昌吉回族自治州天山天池风景名胜区保护管理条例.lean#L25) · [第 17 条 · 鼓励事项](条文补录1501.lean#L110) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 19 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 21 条 · 禁止行为](条文补录001.lean#L156) · [第 22 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 24 条 · 并列两项任务](条文补录1101.lean#L26) · [第 25 条 · 并列时效核对](条文补录2301.lean#L54) · [26](昌吉回族自治州天山天池风景名胜区保护管理条例.lean#L39) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 追责前提及认定核对](条文补录13701.lean#L29) · [第 29 条 · 施行日](条文补录14201.lean#L140) |
-| [昌吉回族自治州居住区公共服务配套设施建设管理条例](原文/昌吉回族自治州居住区公共服务配套设施建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0a101994cdd545d0091) | 25 | [19](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L11) · [21](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L27) |
+| [昌吉回族自治州居住区公共服务配套设施建设管理条例](原文/昌吉回族自治州居住区公共服务配套设施建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0a101994cdd545d0091) | 25 | [1](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L59) · [2](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L73) · [3](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L87) · [4](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L102) · [5](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L116) · [6](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L131) · [7](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L146) · [8](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L162) · [9](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L179) · [10](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L195) · [11](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L210) · [12](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L225) · [13](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L242) · [14](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L257) · [15](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L271) · [16](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L285) · [17](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L299) · [18](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L313) · [19](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L11) · [20](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L327) · [21](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L27) · [22](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L341) · [23](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L355) · [24](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L369) · [25](昌吉回族自治州居住区公共服务配套设施建设管理条例.lean#L383) |
 | [昌吉回族自治州居家养老服务条例](原文/昌吉回族自治州居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197cefa52d847d7) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L101) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L71) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 4 条 · 适用语境与履行义务](条文补录14032.lean#L470) · [第 5 条 · 机构身份与应办事项记录](条文补录14023.lean#L550) · [第 6 条 · 指定主体实际经办的核对](条文补录14020.lean#L146) · [第 7 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L80) · [第 8 条 · 列举事项的分项归属](条文补录14011.lean#L29) · [第 9 条 · 适用语境与履行义务](条文补录14032.lean#L487) · [第 10 条 · 工作措施与目标分列核对](条文补录14025.lean#L202) · [第 11 条 · 机构身份与应办事项记录](条文补录14023.lean#L568) · [12](昌吉回族自治州居家养老服务条例.lean#L11) · [第 13 条 · 机构身份与应办事项记录](条文补录14023.lean#L586) · [第 14 条 · 机构身份与应办事项记录](条文补录14023.lean#L604) · [15](昌吉回族自治州居家养老服务条例.lean#L28) · [第 16 条 · 机构身份与应办事项记录](条文补录14023.lean#L622) · [第 17 条 · 明示主体的整句履行义务](条文补录14901.lean#L113) · [第 18 条 · 机构身份与应办事项记录](条文补录14023.lean#L640) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 20 条 · 机构身份与应办事项记录](条文补录14023.lean#L658) · [第 21 条 · 机构身份与应办事项记录](条文补录14023.lean#L676) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 23 条 · 处分对象及认定核对](条文补录14007.lean#L173) · [第 24 条 · 刑事责任分支](条文补录14030.lean#L26) · [第 25 条 · 责令事项及前提核对](条文补录14007.lean#L191) · [第 26 条 · 转引依据与办理记录](条文补录14019.lean#L58) · [第 27 条 · 施行日](条文补录14201.lean#L154) |
 | [昌吉回族自治州居民燃气安全管理条例](原文/昌吉回族自治州居民燃气安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181994cc0f401994ce8da1200b4) | 23 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L86) · [第 3 条 · 机构身份与应办事项记录](条文补录14023.lean#L694) · [第 4 条 · 指定主体实际经办的核对](条文补录14020.lean#L163) · [第 5 条 · 机构身份与应办事项记录](条文补录14023.lean#L712) · [第 6 条 · 机构身份与应办事项记录](条文补录14023.lean#L730) · [7](昌吉回族自治州居民燃气安全管理条例.lean#L11) · [第 8 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L114) · [第 9 条 · 按项核对办理要求](条文补录14016.lean#L12) · [第 10 条 · 机构身份与应办事项记录](条文补录14023.lean#L748) · [第 11 条 · 所引规范类别与依据范围](条文补录31701.lean#L24) · [第 12 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 13 条 · 完整前件与可选分支](条文补录14006.lean#L96) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L504) · [15](昌吉回族自治州居民燃气安全管理条例.lean#L26) · [第 16 条 · 适用语境与履行义务](条文补录14032.lean#L521) · [第 17 条 · 转引依据与办理记录](条文补录14019.lean#L74) · [第 18 条 · 适用语境与禁止行为](条文补录14032.lean#L538) · [第 19 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L28) · [第 20 条 · 处分对象及认定核对](条文补录14007.lean#L209) · [第 21 条 · 责令事项及前提核对](条文补录14007.lean#L227) · [第 22 条 · 转引依据与办理记录](条文补录14019.lean#L90) · [第 23 条 · 施行日](条文补录14201.lean#L168) |
-| [昌吉回族自治州平安建设促进条例](原文/昌吉回族自治州平安建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53) | 25 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L119) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L101) · [第 3 条 · 并列工作原则逐项记录](条文补录14026.lean#L12) · [第 4 条 · 适用语境与履行义务](条文补录14032.lean#L555) · [第 5 条 · 适用语境与履行义务](条文补录14032.lean#L572) · [第 6 条 · 机构身份与应办事项记录](条文补录14023.lean#L766) · [第 7 条 · 机构身份与应办事项记录](条文补录14023.lean#L784) · [第 8 条 · 同句分段核对义务与可选行为](条文补录14024.lean#L84) · [第 10 条 · 正向行为及其限定核对](条文补录14805.lean#L12) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L589) · [第 12 条 · 明示主体的整句履行义务](条文补录14901.lean#L130) · [第 13 条 · 适用语境与履行义务](条文补录14032.lean#L606) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L623) · [第 15 条 · 适用语境与履行义务](条文补录14032.lean#L640) · [16](昌吉回族自治州平安建设促进条例.lean#L11) · [第 17 条 · 机构身份与应办事项记录](条文补录14023.lean#L802) · [18](昌吉回族自治州平安建设促进条例.lean#L28) · [第 19 条 · 机构身份与应办事项记录](条文补录14023.lean#L820) · [第 20 条 · 机构身份与应办事项记录](条文补录14023.lean#L838) · [第 21 条 · 适用语境与行使权利](条文补录14032.lean#L657) · [第 22 条 · 完整前件与应办分支](条文补录14006.lean#L113) · [第 23 条 · 处分对象及认定核对](条文补录14007.lean#L245) · [第 24 条 · 转引依据与办理记录](条文补录14019.lean#L106) · [第 25 条 · 施行日](条文补录14201.lean#L182) |
+| [昌吉回族自治州平安建设促进条例](原文/昌吉回族自治州平安建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53) | 25 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L119) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L101) · [第 3 条 · 并列工作原则逐项记录](条文补录14026.lean#L12) · [第 4 条 · 适用语境与履行义务](条文补录14032.lean#L555) · [第 5 条 · 适用语境与履行义务](条文补录14032.lean#L572) · [第 6 条 · 机构身份与应办事项记录](条文补录14023.lean#L766) · [第 7 条 · 机构身份与应办事项记录](条文补录14023.lean#L784) · [第 8 条 · 同句分段核对义务与可选行为](条文补录14024.lean#L84) · [9](昌吉回族自治州平安建设促进条例.lean#L55) · [第 10 条 · 正向行为及其限定核对](条文补录14805.lean#L12) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L589) · [第 12 条 · 明示主体的整句履行义务](条文补录14901.lean#L130) · [第 13 条 · 适用语境与履行义务](条文补录14032.lean#L606) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L623) · [第 15 条 · 适用语境与履行义务](条文补录14032.lean#L640) · [16](昌吉回族自治州平安建设促进条例.lean#L11) · [第 17 条 · 机构身份与应办事项记录](条文补录14023.lean#L802) · [18](昌吉回族自治州平安建设促进条例.lean#L28) · [第 19 条 · 机构身份与应办事项记录](条文补录14023.lean#L820) · [第 20 条 · 机构身份与应办事项记录](条文补录14023.lean#L838) · [第 21 条 · 适用语境与行使权利](条文补录14032.lean#L657) · [第 22 条 · 完整前件与应办分支](条文补录14006.lean#L113) · [第 23 条 · 处分对象及认定核对](条文补录14007.lean#L245) · [第 24 条 · 转引依据与办理记录](条文补录14019.lean#L106) · [第 25 条 · 施行日](条文补录14201.lean#L182) |
 | [昌吉回族自治州文明行为促进条例](原文/昌吉回族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a9dc11ce562a) | 28 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L137) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L116) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [4](昌吉回族自治州文明行为促进条例.lean#L11) · [第 5 条 · 属地管辖及办理职责核对](条文补录14022.lean#L11) · [第 6 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 7 条 · 适用语境与履行义务](条文补录14032.lean#L674) · [第 8 条 · 适用语境与履行义务](条文补录14032.lean#L691) · [第 9 条 · 列举事项的分项归属](条文补录14011.lean#L46) · [第 10 条 · 列举事项的分项归属](条文补录14011.lean#L63) · [第 11 条 · 列举事项的分项归属](条文补录14011.lean#L80) · [第 12 条 · 列举事项的分项归属](条文补录14011.lean#L97) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 14 条 · 适用语境与履行义务](条文补录14032.lean#L708) · [第 15 条 · 同一义务下的连续要求记录](条文补录14001.lean#L283) · [第 16 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L145) · [第 17 条 · 列明手段与对应事项核对](条文补录14017.lean#L26) · [第 18 条 · 指定主体实际经办的核对](条文补录14020.lean#L180) · [第 19 条 · 适用语境与履行义务](条文补录14032.lean#L725) · [20](昌吉回族自治州文明行为促进条例.lean#L34) · [第 21 条 · 办理程度核对](条文补录14029.lean#L13) · [第 22 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 23 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L131) · [第 24 条 · 指定单位办理及其前提](条文补录23601.lean#L10) · [第 25 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 26 条 · 处分对象及认定核对](条文补录14007.lean#L263) · [第 27 条 · 追责前提及认定核对](条文补录14007.lean#L281) · [28](施行日期.lean#L1) |
 | [昌吉回族自治州煤矿安全智能化建设促进条例](原文/昌吉回族自治州煤矿安全智能化建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019155ae984d0ab6) | 17 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 地域边界与适用事项比对](条文补录14031.lean#L131) · [第 3 条 · 并列工作原则逐项记录](条文补录14026.lean#L29) · [4](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L11) · [第 5 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L10) · [6](昌吉回族自治州煤矿安全智能化建设促进条例.lean#L28) · [第 7 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 8 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 9 条 · 机构身份与应办事项记录](条文补录14023.lean#L856) · [第 10 条 · 两项措施逐项核对](条文补录14025.lean#L221) · [第 11 条 · 可选行为及其限定核对](条文补录14028.lean#L44) · [第 12 条 · 工作措施与目标分列核对](条文补录14025.lean#L240) · [第 13 条 · 工作措施与目标分列核对](条文补录14025.lean#L259) · [第 14 条 · 明示鼓励分句的参与记录](条文补录30201.lean#L32) · [第 15 条 · 处分对象及认定核对](条文补录14007.lean#L299) · [第 16 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 17 条 · 施行日](条文补录14201.lean#L196) |
-| [江布拉克景区保护管理条例](原文/江布拉克景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L155) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14018.lean#L30) · [第 4 条 · 多项原则分项复核](条文补录14014.lean#L11) · [第 5 条 · 指定主体实际经办的核对](条文补录14020.lean#L197) · [第 6 条 · 转引依据与办理记录](条文补录14019.lean#L122) · [第 7 条 · 明列事项的承办核对](条文补录14015.lean#L12) · [8](江布拉克景区保护管理条例.lean#L11) · [第 9 条 · 指定事件之后的办理记录](条文补录14013.lean#L26) · [第 10 条 · 机构身份与应办事项记录](条文补录14023.lean#L874) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L742) · [第 12 条 · 同一义务下的连续要求记录](条文补录14001.lean#L300) · [第 13 条 · 机构身份与应办事项记录](条文补录14023.lean#L892) · [第 14 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [第 15 条 · 同一义务下的连续要求记录](条文补录14001.lean#L317) · [第 16 条 · 明示办理依据和办理记录](条文补录14802.lean#L12) · [17](江布拉克景区保护管理条例.lean#L30) · [第 18 条 · 适用语境与履行义务](条文补录14032.lean#L759) · [第 19 条 · 完整前件与应办分支](条文补录14006.lean#L130) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L776) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L793) · [第 22 条 · 责令事项及前提核对](条文补录14007.lean#L317) · [第 23 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 24 条 · 处分对象及认定核对](条文补录14007.lean#L335) · [第 25 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 26 条 · 转引依据与办理记录](条文补录14019.lean#L138) · [第 27 条 · 施行日](条文补录14201.lean#L210) |
+| [江布拉克景区保护管理条例](原文/江布拉克景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14010.lean#L155) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14018.lean#L30) · [3](江布拉克景区保护管理条例.lean#L59) · [第 4 条 · 多项原则分项复核](条文补录14014.lean#L11) · [第 5 条 · 指定主体实际经办的核对](条文补录14020.lean#L197) · [第 6 条 · 转引依据与办理记录](条文补录14019.lean#L122) · [第 7 条 · 明列事项的承办核对](条文补录14015.lean#L12) · [8](江布拉克景区保护管理条例.lean#L11) · [第 9 条 · 指定事件之后的办理记录](条文补录14013.lean#L26) · [第 10 条 · 机构身份与应办事项记录](条文补录14023.lean#L874) · [第 11 条 · 适用语境与履行义务](条文补录14032.lean#L742) · [第 12 条 · 同一义务下的连续要求记录](条文补录14001.lean#L300) · [第 13 条 · 机构身份与应办事项记录](条文补录14023.lean#L892) · [第 14 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [第 15 条 · 同一义务下的连续要求记录](条文补录14001.lean#L317) · [第 16 条 · 明示办理依据和办理记录](条文补录14802.lean#L12) · [17](江布拉克景区保护管理条例.lean#L30) · [第 18 条 · 适用语境与履行义务](条文补录14032.lean#L759) · [第 19 条 · 完整前件与应办分支](条文补录14006.lean#L130) · [第 20 条 · 适用语境与履行义务](条文补录14032.lean#L776) · [第 21 条 · 适用语境与履行义务](条文补录14032.lean#L793) · [第 22 条 · 责令事项及前提核对](条文补录14007.lean#L317) · [第 23 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 24 条 · 处分对象及认定核对](条文补录14007.lean#L335) · [第 25 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 26 条 · 转引依据与办理记录](条文补录14019.lean#L138) · [第 27 条 · 施行日](条文补录14201.lean#L210) |

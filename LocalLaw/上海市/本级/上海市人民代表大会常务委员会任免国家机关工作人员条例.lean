@@ -27,3 +27,23 @@ example : mayDeferVote true true false 10 5 = false := by decide
 example : mayDeferVote true false false 10 6 = false := by decide
 
 end LocalLaw.«上海市».«上海市人民代表大会常务委员会任免国家机关工作人员条例»
+
+
+/- 《上海市人民代表大会常务委员会任免国家机关工作人员条例》
+上海市人民代表大会常务委员会 · 索引公布日 2022-06-22，施行日 2022-06-22
+https://flk.npc.gov.cn/detail?id=ff808181842c261c0184e04719544894
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会任免国家机关工作人员条例».Extra2
+
+/- 原文
+第二条　任免国家机关工作人员，必须坚持"革命化、年轻化、知识化、专业化"的方针和德才兼备的标准，充分发扬民主，严格依照法律程序办事。
+-/
+
+/- 全文。国家机关工作人员任免坚持法定方针、德才标准、民主及法律程序。 -/
+def appointmentProcedure2 (statePersonnelAppointmentOrRemoval prescribedPolicy meritsAndIntegrity democraticProcess lawfulProcedure : Bool) : Bool := statePersonnelAppointmentOrRemoval && prescribedPolicy && meritsAndIntegrity && democraticProcess && lawfulProcedure
+theorem appointmentProcedure2Positive : appointmentProcedure2 true true true true true = true := rfl
+example : appointmentProcedure2 true true true true true = true := rfl
+example : appointmentProcedure2 true true true true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会任免国家机关工作人员条例».Extra2

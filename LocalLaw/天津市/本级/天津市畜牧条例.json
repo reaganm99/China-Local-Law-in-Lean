@@ -1,0 +1,25 @@
+{
+  "title": "天津市畜牧条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2019-05-30，施行日 2019-05-30",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad6673e6cce",
+  "total": 48,
+  "articles": [
+    {
+      "number": 3,
+      "part": "市级畜牧业发展扶持方向",
+      "rule": "鼓励扶持生态型集约型效益型发展并提高综合生产能力和农民收入",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市畜牧条例».alignedLivestockSupportBoundary",
+      "text": "第三条　本市鼓励和扶持生态型、集约型、效益型畜牧业的发展，推广畜禽规模化、标准化养殖，提高畜牧业综合生产能力，增加农民收入。"
+    },
+    {
+      "number": 18,
+      "part": "农户零星饲养的防疫合规义务",
+      "rule": " 农户在房前屋后零星饲养畜禽应符合防疫要求",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市畜牧条例».livestockHouseholdPreventionDutyBoundary",
+      "text": "第十八条　为预防、控制畜禽疫病，养殖场、养殖小区内的水禽与旱禽、家禽与家畜不得混养。\n农户利用房前屋后空地零星饲养畜禽，应当符合防疫要求。"
+    }
+  ]
+}

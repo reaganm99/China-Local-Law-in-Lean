@@ -56,3 +56,31 @@ example : rebuildingProcedureComplete ⟨true, true, true, false, true⟩ = fals
 example : rebuildingProcedureComplete ⟨true, true, true, true, false⟩ = false := rfl
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市五当召保护管理条例»
+
+
+/- 《包头市五当召保护管理条例》
+包头市人民代表大会常务委员会 · 索引公布日 2024-06-06，施行日 2024-06-06
+https://flk.npc.gov.cn/detail?id=ff808181907350630190917c8696762b
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市五当召保护管理条例».Extra10
+
+/- 原文
+第十条　五当召保护范围内，除下列工程外不得进行其他工程建设或者爆破、钻探、挖掘等作业：
+（一）对古建筑物、附属建筑物修缮；
+（二）对全部毁坏的古建筑物、附属建筑物进行重建；
+（三）防火、防雷、防盗、防自然损坏等保护性设施建设；
+（四）与五当召古建筑相关的配套设施。
+-/
+
+/- 保护范围内工程原则禁止及列明例外。保护范围内除列举修缮、重建、保护或古建筑配套工程外，禁止其他工程建设及条示作业 -/
+def wudangzhaoConstructionBan (insideProtectionArea constructionOrListedWork ancientBuildingRepair destroyedBuildingReconstruction protectiveWorks accessoryToAncientBuilding : Bool) : Bool :=
+  insideProtectionArea && constructionOrListedWork && !(ancientBuildingRepair || destroyedBuildingReconstruction || protectiveWorks || accessoryToAncientBuilding)
+
+theorem wudangzhaoConstructionBanBoundary :
+    wudangzhaoConstructionBan true true false false false false = true ∧ wudangzhaoConstructionBan true true true false false false = false := by decide
+
+example : wudangzhaoConstructionBan true true false false false false = true := by decide
+example : wudangzhaoConstructionBan true true true false false false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市五当召保护管理条例».Extra10

@@ -65,3 +65,31 @@ example : ¬ penaltyAuthority false false .townshipOrSubdistrict := by
   decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市城市市容和环境卫生管理条例»
+
+
+/- 《石家庄市城市市容和环境卫生管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2021-04-07，施行日 2021-05-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801790715351e5cb8
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市城市市容和环境卫生管理条例».Extra12
+
+/- 原文
+第十二条　城市市容和环境卫生责任区的责任要求:
+保持市容整洁，无乱设摊、乱搭建、乱张贴、乱涂写、乱刻画、乱吊挂、乱堆放等行为;
+保持环境卫生整洁，无暴露垃圾、粪便、污水，无污迹，无渣土，按照规定扫雪铲冰;
+保持环境卫生设施的整洁、完好；
+建筑物退让道路红线范围内的路面无坑洼、破损。
+-/
+
+/- 责任区的市容卫生要求。责任区应保持市容环境整洁、设施整洁完好并确保建筑退让红线内路面完好 -/
+def municipalSanitationZoneDuties (designatedResponsibilityArea orderlyAppearance cleanEnvironment maintainedSanitationFacilities soundSetbackPavement : Bool) : Bool :=
+  designatedResponsibilityArea && orderlyAppearance && cleanEnvironment && maintainedSanitationFacilities && soundSetbackPavement
+
+theorem municipalSanitationZoneDutiesBoundary :
+    municipalSanitationZoneDuties true true true true true = true ∧ municipalSanitationZoneDuties true true true true false = false := by decide
+
+example : municipalSanitationZoneDuties true true true true true = true := by decide
+example : municipalSanitationZoneDuties true true true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市城市市容和环境卫生管理条例».Extra12

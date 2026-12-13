@@ -28,3 +28,27 @@ example : meetsArticle13 false true = false := by decide
 example : meetsArticle13 true true = true := by decide
 
 end LocalLaw.«四川省».«阿坝藏族羌族自治州».«阿坝藏族羌族自治州藏语言文字条例»
+
+
+/- 《阿坝藏族羌族自治州藏语言文字条例》
+阿坝藏族羌族自治州人民代表大会 · 索引公布日 2018-08-06，施行日 2018-09-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb64fa831301656b1486e60834
+-/
+
+namespace LocalLaw.«四川省».«阿坝藏族羌族自治州».«阿坝藏族羌族自治州藏语言文字条例».Extra2
+
+/- 原文
+第二条　自治州辖区内除茂县和民族乡外藏语言文字的使用、管理适用本条例。
+-/
+
+/- 藏语言文字使用管理的属地例外。辖区内除茂县和民族乡外的藏语言文字使用管理适用条例 -/
+def tibetanLanguageTerritorialScope (withinPrefecture inMaoCounty inEthnicTownship tibetanLanguageUse tibetanLanguageAdministration : Bool) : Bool :=
+  withinPrefecture && !inMaoCounty && !inEthnicTownship && (tibetanLanguageUse || tibetanLanguageAdministration)
+
+theorem tibetanLanguageTerritorialScopeBoundary :
+    tibetanLanguageTerritorialScope true false false true true = true ∧ tibetanLanguageTerritorialScope true true false true true = false := by decide
+
+example : tibetanLanguageTerritorialScope true false false true true = true := by decide
+example : tibetanLanguageTerritorialScope true true false true true = false := by decide
+
+end LocalLaw.«四川省».«阿坝藏族羌族自治州».«阿坝藏族羌族自治州藏语言文字条例».Extra2

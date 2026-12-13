@@ -64,3 +64,27 @@ example : meetsJointPlanProcedure 1 false false := by
   decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市城市房屋使用安全管理条例»
+
+
+/- 《宁波市城市房屋使用安全管理条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2015-08-25
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e168f2c5a
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市城市房屋使用安全管理条例».Extra29
+
+/- 原文
+第二十九条　本条例所称的房屋安全鉴定，除另有规定外，是指依法设立的房屋安全鉴定机构对房屋使用安全状况进行鉴别和判定。
+-/
+
+/- 房屋安全鉴定一般定义。如无另行规定，由依法设立的机构鉴别判定房屋使用安全。 -/
+def defaultBuildingSafetyAssessment (exception lawfulAgency assessmentOfSafeUse : Bool) : Bool :=
+  !exception && lawfulAgency && assessmentOfSafeUse
+theorem defaultBuildingSafetyAssessmentIff (lawfulAgency assessmentOfSafeUse : Bool) :
+    defaultBuildingSafetyAssessment false lawfulAgency assessmentOfSafeUse = true ↔
+    lawfulAgency = true ∧ assessmentOfSafeUse = true := by
+  simp [defaultBuildingSafetyAssessment, Bool.and_eq_true]
+example : defaultBuildingSafetyAssessment false true true = true := by decide
+example : defaultBuildingSafetyAssessment false false true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市城市房屋使用安全管理条例».Extra29

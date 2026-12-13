@@ -40,3 +40,29 @@ example : elevatorDelivered true true true true = true := by decide
 example : elevatorDelivered true false true true = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市电梯安全管理条例»
+
+
+/- 《无锡市电梯安全管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2021-12-10，施行日 2022-02-01
+https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e0a48f8f02661
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市电梯安全管理条例».Extra43
+
+/- 原文
+第四十三条　除不可抗力外，电梯维护保养单位接到电梯困人故障报告后，应当在三十分钟内赶到现场实施救援，救援结束后应当及时做好记录，并对电梯进行检修，排除故障。
+-/
+
+/- 电梯困人救援时限。不可抗力除外，接到报告后三十分钟内赶到现场救援，结束后及时记载、检修并排除故障。 -/
+def elevatorRescueDeadline (forceMajeure : Bool) (reportToArrivalMinutes : Nat) : Bool :=
+  forceMajeure || decide (reportToArrivalMinutes ≤ 30)
+def elevatorRescueAftercare (timelyRecord repaired faultRemedied : Bool) : Bool :=
+  timelyRecord && repaired && faultRemedied
+theorem elevatorRescueDeadlineIff (reportToArrivalMinutes : Nat) :
+    elevatorRescueDeadline false reportToArrivalMinutes = true ↔ reportToArrivalMinutes ≤ 30 := by
+  simp [elevatorRescueDeadline]
+example : elevatorRescueDeadline false 30 = true := by decide
+example : elevatorRescueDeadline false 31 = false := by decide
+example : elevatorRescueAftercare true true false = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市电梯安全管理条例».Extra43

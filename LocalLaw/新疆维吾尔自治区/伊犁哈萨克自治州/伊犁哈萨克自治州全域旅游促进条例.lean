@@ -40,3 +40,43 @@ example : ticketDutyMet true true false true = true := by decide
 example : ticketDutyMet true true false false = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州全域旅游促进条例»
+
+
+/- 《伊犁哈萨克自治州全域旅游促进条例》
+伊犁哈萨克自治州人民代表大会常务委员会 · 索引公布日 2020-12-29，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cccebae3546b
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州全域旅游促进条例».Extra11
+
+/- 原文
+第十一条　州、地区、县(市)发展和改革、财政、公安、应急管理、农业农村、交通运输、自然资源、住房和城乡建设、林业和草原、畜牧兽医、水利、生态环境保护、市场监督、卫生健康、体育、气象等有关行政部门按照各自职责，负责全域旅游发展的相关管理和服务工作。
+-/
+
+/- 全文。州地县市相关行政部门按各自职能管理及服务全域旅游。 -/
+def tourismDepartmentResponsibilities11 (prefectureRegionCounty listedDepartment assignedResponsibility tourismManagementOrService : Bool) : Bool := prefectureRegionCounty && listedDepartment && assignedResponsibility && tourismManagementOrService
+theorem tourismDepartmentResponsibilities11Positive : tourismDepartmentResponsibilities11 true true true true = true := rfl
+example : tourismDepartmentResponsibilities11 true true true true = true := rfl
+example : tourismDepartmentResponsibilities11 true true false true = false := rfl
+
+/- 原文
+第四十条　州、地区、县(市)人民政府（行政公署）提倡利用边境旅游区（点）、文物古迹、革命纪念馆、博物馆、文化馆等旅游资源开展边境游、红色游、研学游等活动。
+-/
+
+/- 全文。所列政府或行署提倡利用列举资源开展边境、红色及研学旅游。 -/
+def thematicTourismEncouragement40 (prefectureRegionCountyGovernment qualifyingTourismResource borderTourism revolutionaryHeritageTourism educationalTourism : Bool) : Bool := prefectureRegionCountyGovernment && qualifyingTourismResource && (borderTourism || revolutionaryHeritageTourism || educationalTourism)
+theorem thematicTourismEncouragement40Positive : thematicTourismEncouragement40 true true false false true = true := rfl
+example : thematicTourismEncouragement40 true true false false true = true := rfl
+example : thematicTourismEncouragement40 false true false false true = false := rfl
+
+/- 原文
+第四十一条　州、地区、县(市)人民政府（行政公署）支持利用温泉、气泉、森林、草原和少数民族医疗卫生资源，建设集气热特色疗养、民族医药养生保健、文化体验于一体的康养旅游基地，开发高端民族医疗、养老、康养、休闲养生等健康旅游。
+-/
+
+/- 行政扶持范围。所列政府和行署支持利用地方资源发展康养旅游基地和项目。 -/
+def wellnessTourismSupport41 (prefectureRegionCountyGovernment qualifyingLocalResource wellnessBase healthTourismProgram : Bool) : Bool := prefectureRegionCountyGovernment && qualifyingLocalResource && (wellnessBase || healthTourismProgram)
+theorem wellnessTourismSupport41Positive : wellnessTourismSupport41 true true false true = true := rfl
+example : wellnessTourismSupport41 true true false true = true := rfl
+example : wellnessTourismSupport41 false true false true = false := rfl
+
+end LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州全域旅游促进条例».Extra11

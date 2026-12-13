@@ -48,3 +48,26 @@ example : assemblyTimeAllowed 1321 false = false := by decide
 example : assemblyTimeAllowed 359 false = false := by decide
 
 end LocalLaw.«河南省».«洛阳市».«洛阳市集会游行示威若干规定»
+
+
+/- 《洛阳市集会游行示威若干规定》
+洛阳市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161284696e805b5
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161284696e805b5
+-/
+
+namespace LocalLaw.«河南省».«洛阳市».«洛阳市集会游行示威若干规定».Extra20
+
+/- 原文
+第二十条　集会、游行、示威在下列单位所在地举行或者经过的，主管机关为了维持秩序，可以在附近设置金黄色标志的临时警戒线，未经人民警察许可，不得逾越：
+（一）国家机关和军事机关；
+（二）广播电台、电视台和关系国计民生的要害单位；
+（三）主管机关认为有必要设置临时警戒线的其他单位。
+-/
+
+/- 行政权限。主管机关可在法定集会活动和法定场所条件下维持秩序，逾越设置的警戒线须人民警察许可。 -/
+def assemblyAdministrativeCondition20 (listedInstitution competentAuthority coveredAssembly maintainsOrder : Bool) : Bool := listedInstitution && competentAuthority && coveredAssembly && maintainsOrder
+theorem assemblyAdministrativeCondition20Positive : assemblyAdministrativeCondition20 true true true true = true := rfl
+example : assemblyAdministrativeCondition20 true true true true = true := rfl
+example : assemblyAdministrativeCondition20 true false true true = false := rfl
+
+end LocalLaw.«河南省».«洛阳市».«洛阳市集会游行示威若干规定».Extra20

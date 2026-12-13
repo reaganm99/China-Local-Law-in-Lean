@@ -54,3 +54,158 @@ example : settlement true false false = none := by decide
 example : settlement true true true = some .hospital := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市献血条例»
+
+
+/- 《太原市献血条例》
+太原市人民代表大会常务委员会 · 施行日 2015-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281c31d05d52
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市献血条例».Extra2
+
+/- 原文
+第二条　本市行政区域内的献血、采血、供血、用血及其相关活动，适用本条例。
+-/
+
+/- 地域及活动范围。适用于本市行政区域内献血、采血、供血、用血及其相关活动。 -/
+inductive BloodActivity where
+  | donation | collection | supply | use | related | unrelated
+  deriving DecidableEq
+def bloodRegulationApplies (withinCity : Bool) (activity : BloodActivity) : Bool :=
+  withinCity && (activity != .unrelated)
+theorem bloodActivityTerritorialScope (withinCity : Bool) (activity : BloodActivity) :
+    bloodRegulationApplies withinCity activity = true ↔ withinCity = true ∧ activity ≠ .unrelated := by
+  cases withinCity <;> cases activity <;> decide
+example : bloodRegulationApplies true .related = true := by decide
+example : bloodRegulationApplies false .collection = false := by decide
+
+/- 原文
+第七条　市血液中心具体组织实施献血工作，负责血液的采集、检验、分离、储存和供应等工作，保障采血、供血安全。
+-/
+
+/- 机构行政职责。市血液中心组织献血，负责条文所列作业管理，并保障采血供血安全。 -/
+def municipalBloodCenterResponsibilities (organizesDonation managesCollection managesTesting managesSeparation managesStorage managesSupply protectsCollectionSafety protectsSupplySafety : Bool) : Bool :=
+  organizesDonation && managesCollection && managesTesting && managesSeparation && managesStorage && managesSupply && protectsCollectionSafety && protectsSupplySafety
+
+theorem municipalBloodCenterResponsibilitiesIff (organizesDonation managesCollection managesTesting managesSeparation managesStorage managesSupply protectsCollectionSafety protectsSupplySafety : Bool) :
+    municipalBloodCenterResponsibilities organizesDonation managesCollection managesTesting managesSeparation managesStorage managesSupply protectsCollectionSafety protectsSupplySafety = true ↔ organizesDonation = true ∧ managesCollection = true ∧ managesTesting = true ∧ managesSeparation = true ∧ managesStorage = true ∧ managesSupply = true ∧ protectsCollectionSafety = true ∧ protectsSupplySafety = true := by
+  simp [municipalBloodCenterResponsibilities, Bool.and_eq_true, and_assoc]
+
+example : municipalBloodCenterResponsibilities true true true true true true true true = true := by decide
+example : municipalBloodCenterResponsibilities false true true true true true true true = false := by decide
+example : municipalBloodCenterResponsibilities true false true true true true true true = false := by decide
+example : municipalBloodCenterResponsibilities true true false true true true true true = false := by decide
+example : municipalBloodCenterResponsibilities true true true false true true true true = false := by decide
+example : municipalBloodCenterResponsibilities true true true true false true true true = false := by decide
+example : municipalBloodCenterResponsibilities true true true true true false true true = false := by decide
+example : municipalBloodCenterResponsibilities true true true true true true false true = false := by decide
+example : municipalBloodCenterResponsibilities true true true true true true true false = false := by decide
+
+/- 原文
+第十三条　每年一月和八月为本市无偿献血宣传活动月。
+-/
+
+/- 宣传月。每年一月、八月为无偿献血宣传活动月。 -/
+def isBloodDonationCampaignMonth (month : Nat) : Bool := (month == 1) || (month == 8)
+theorem bloodDonationCampaignMonths (month : Nat) :
+    isBloodDonationCampaignMonth month = true ↔ month = 1 ∨ month = 8 := by
+  simp [isBloodDonationCampaignMonth, Bool.or_eq_true]
+example : isBloodDonationCampaignMonth 8 = true := by decide
+example : isBloodDonationCampaignMonth 7 = false := by decide
+
+/- 原文
+第十七条　市血液中心采集血液应当严格遵守法律法规和国家、省有关技术标准、操作规程和相关规定，保障献血安全。
+市血液中心及其设置的献血点应当为献血者提供安全、卫生、便利的条件和必要的食品、饮品。
+-/
+
+/- 机构合规及服务。采血须遵循法律法规与国家、省级技术标准规程和相关规定并保障安全。市血液中心和献血点须提供安全卫生便利条件及必要食品饮品。 -/
+def bloodCollectionAdministrativeCompliance (obeysLawsAndRegulations obeysNationalStandardsAndRules obeysProvincialStandardsAndRules protectsDonorSafety safeHygienicConvenientConditions necessaryFood necessaryDrinks : Bool) : Bool :=
+  obeysLawsAndRegulations && obeysNationalStandardsAndRules && obeysProvincialStandardsAndRules && protectsDonorSafety && safeHygienicConvenientConditions && necessaryFood && necessaryDrinks
+
+theorem bloodCollectionAdministrativeComplianceIff (obeysLawsAndRegulations obeysNationalStandardsAndRules obeysProvincialStandardsAndRules protectsDonorSafety safeHygienicConvenientConditions necessaryFood necessaryDrinks : Bool) :
+    bloodCollectionAdministrativeCompliance obeysLawsAndRegulations obeysNationalStandardsAndRules obeysProvincialStandardsAndRules protectsDonorSafety safeHygienicConvenientConditions necessaryFood necessaryDrinks = true ↔ obeysLawsAndRegulations = true ∧ obeysNationalStandardsAndRules = true ∧ obeysProvincialStandardsAndRules = true ∧ protectsDonorSafety = true ∧ safeHygienicConvenientConditions = true ∧ necessaryFood = true ∧ necessaryDrinks = true := by
+  simp [bloodCollectionAdministrativeCompliance, Bool.and_eq_true, and_assoc]
+
+example : bloodCollectionAdministrativeCompliance true true true true true true true = true := by decide
+example : bloodCollectionAdministrativeCompliance false true true true true true true = false := by decide
+example : bloodCollectionAdministrativeCompliance true false true true true true true = false := by decide
+example : bloodCollectionAdministrativeCompliance true true false true true true true = false := by decide
+example : bloodCollectionAdministrativeCompliance true true true false true true true = false := by decide
+example : bloodCollectionAdministrativeCompliance true true true true false true true = false := by decide
+example : bloodCollectionAdministrativeCompliance true true true true true false true = false := by decide
+example : bloodCollectionAdministrativeCompliance true true true true true true false = false := by decide
+
+/- 原文
+第二十条　市血液中心应当对采集的血液按照国家、省有关技术标准、操作规程和相关规定及时检测，登记入库，标明献血者条码、血型、品种、采血日期、有效期、储存温度、采供血机构名称等，保障血液安全。
+-/
+
+/- 检测登记和标签管理。市血液中心须依规则及时检测、登记入库、标示所列项目并保障安全。 -/
+def bloodLabelAndRegistryCompliance (followsNationalAndProvincialStandardsAndRules promptlyTested enteredInStockRegister donorBarcode bloodGroup productType collectionDate expiryDate storageTemperatureLabel collectingOrganizationName ensuresBloodSafety : Bool) : Bool :=
+  followsNationalAndProvincialStandardsAndRules && promptlyTested && enteredInStockRegister && donorBarcode && bloodGroup && productType && collectionDate && expiryDate && storageTemperatureLabel && collectingOrganizationName && ensuresBloodSafety
+
+theorem bloodLabelAndRegistryComplianceIff (followsNationalAndProvincialStandardsAndRules promptlyTested enteredInStockRegister donorBarcode bloodGroup productType collectionDate expiryDate storageTemperatureLabel collectingOrganizationName ensuresBloodSafety : Bool) :
+    bloodLabelAndRegistryCompliance followsNationalAndProvincialStandardsAndRules promptlyTested enteredInStockRegister donorBarcode bloodGroup productType collectionDate expiryDate storageTemperatureLabel collectingOrganizationName ensuresBloodSafety = true ↔ followsNationalAndProvincialStandardsAndRules = true ∧ promptlyTested = true ∧ enteredInStockRegister = true ∧ donorBarcode = true ∧ bloodGroup = true ∧ productType = true ∧ collectionDate = true ∧ expiryDate = true ∧ storageTemperatureLabel = true ∧ collectingOrganizationName = true ∧ ensuresBloodSafety = true := by
+  simp [bloodLabelAndRegistryCompliance, Bool.and_eq_true, and_assoc]
+
+example : bloodLabelAndRegistryCompliance true true true true true true true true true true true = true := by decide
+example : bloodLabelAndRegistryCompliance false true true true true true true true true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true false true true true true true true true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true false true true true true true true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true false true true true true true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true true false true true true true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true true true false true true true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true true true true false true true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true true true true true false true true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true true true true true true false true true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true true true true true true true false true = false := by decide
+example : bloodLabelAndRegistryCompliance true true true true true true true true true true false = false := by decide
+
+/- 原文
+第二十三条　市血液中心对临床用血的检测、分离、包装、储存、运输等应当遵守国家、省有关技术标准、操作规程和相关规定，禁止向医疗机构提供不符合标准的血液。
+-/
+
+/- 临床用血合规和禁止供应。临床用血处理各环节遵循国家、省规定，不得向医疗机构提供不符合标准的血液。 -/
+def clinicalBloodSupplyCompliance (processingMeetsNationalRules processingMeetsProvincialRules noNoncompliantBloodSupplied : Bool) : Bool :=
+  processingMeetsNationalRules && processingMeetsProvincialRules && noNoncompliantBloodSupplied
+
+theorem clinicalBloodSupplyComplianceIff (processingMeetsNationalRules processingMeetsProvincialRules noNoncompliantBloodSupplied : Bool) :
+    clinicalBloodSupplyCompliance processingMeetsNationalRules processingMeetsProvincialRules noNoncompliantBloodSupplied = true ↔ processingMeetsNationalRules = true ∧ processingMeetsProvincialRules = true ∧ noNoncompliantBloodSupplied = true := by
+  simp [clinicalBloodSupplyCompliance, Bool.and_eq_true, and_assoc]
+
+example : clinicalBloodSupplyCompliance true true true = true := by decide
+example : clinicalBloodSupplyCompliance false true true = false := by decide
+example : clinicalBloodSupplyCompliance true false true = false := by decide
+example : clinicalBloodSupplyCompliance true true false = false := by decide
+
+/- 原文
+第二十七条　医疗机构临床用血应当符合临床输血指征，鼓励成分输血、自体输血，并采用节血手术等先进技术，避免浪费和滥用血液。
+-/
+
+/- 临床用血管理节选。医疗机构临床用血须符合临床输血指征并避免浪费、滥用。本模型核对规范性条件及资源管理。 -/
+def clinicalBloodUseGovernance (meetsIndications waste misuse : Bool) : Bool :=
+  meetsIndications && !waste && !misuse
+theorem clinicalBloodUseGovernanceIff (meetsIndications waste misuse : Bool) :
+    clinicalBloodUseGovernance meetsIndications waste misuse = true ↔
+    meetsIndications = true ∧ waste = false ∧ misuse = false := by
+  cases meetsIndications <;> cases waste <;> cases misuse <;> decide
+example : clinicalBloodUseGovernance true false false = true := by decide
+example : clinicalBloodUseGovernance true true false = false := by decide
+
+/- 原文
+第四十九条　驻并部队血站的采血、供血工作按照部队有关规定执行。
+-/
+
+/- 驻并部队血站适用规则。驻太原部队血站的采血、供血工作适用部队有关规定。 -/
+inductive MilitaryBloodStationTask where
+  | collection | supply | other
+  deriving DecidableEq
+def militaryBloodStationRulesApply (localMilitaryBloodStation : Bool) (task : MilitaryBloodStationTask) : Bool :=
+  localMilitaryBloodStation && (task != .other)
+theorem militaryBloodStationReference (localMilitaryBloodStation : Bool) (task : MilitaryBloodStationTask) :
+    militaryBloodStationRulesApply localMilitaryBloodStation task = true ↔
+    localMilitaryBloodStation = true ∧ (task = .collection ∨ task = .supply) := by
+  cases localMilitaryBloodStation <;> cases task <;> decide
+example : militaryBloodStationRulesApply true .collection = true := by decide
+example : militaryBloodStationRulesApply true .other = false := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市献血条例».Extra2

@@ -66,3 +66,36 @@ example : venueRulesMet True True True True := ⟨trivial, trivial, trivial, tri
 example : ¬ venueRulesMet True True False True := fun meets => meets.2.2.1
 
 end LocalLaw.«山西省».«临汾市».«临汾市文明行为促进条例»
+
+
+/- 《临汾市文明行为促进条例》
+临汾市人民代表大会常务委员会 · 索引公布日 2025-12-04，施行日 2025-12-04
+https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019cb6a8b7ae1a77
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市文明行为促进条例».Extra29
+
+/- 原文
+第二十九条　鼓励公民无偿献血和自愿捐献造血干细胞、遗体及器官，尊重和保护捐献人的捐献意愿、行为和人格尊严。
+-/
+
+/- 捐献鼓励与尊重保护。鼓励公民无偿献血和自愿捐献指定人体材料或遗体，并尊重和保护捐献意愿、行为和人格尊严。 -/
+inductive LinfenDonation where
+  | blood | hematopoieticStemCells | body | organ | other
+
+def encouragesLinfenDonation (donation : LinfenDonation) (unpaid voluntary : Bool) : Bool :=
+  match donation with
+  | .blood => unpaid
+  | .hematopoieticStemCells | .body | .organ => voluntary
+  | .other => false
+
+def protectsDonor (will conduct dignity : Bool) : Bool := will && conduct && dignity
+
+theorem organDonationRequiresVoluntariness (unpaid voluntary : Bool) :
+    encouragesLinfenDonation .organ unpaid voluntary = true ↔ voluntary = true := by rfl
+
+example : encouragesLinfenDonation .blood true true = true := by decide
+example : encouragesLinfenDonation .body true false = false := by decide
+example : protectsDonor true true false = false := by decide
+
+end LocalLaw.«山西省».«临汾市».«临汾市文明行为促进条例».Extra29

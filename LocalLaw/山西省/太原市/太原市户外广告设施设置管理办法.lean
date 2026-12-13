@@ -41,3 +41,23 @@ example : liabilityTriggered true true false = true := by decide
 example : liabilityTriggered true false false = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市户外广告设施设置管理办法»
+
+
+/- 《太原市户外广告设施设置管理办法》
+太原市人民代表大会常务委员会 · 施行日 2007-11-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161287094432eae
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市户外广告设施设置管理办法».Extra5
+
+/- 原文
+第五条　第三条、第四条规定的建筑物、构筑物、场地及其空间、交通工具统称为阵地，依附阵地设置的户外广告设施统称为户外广告设施阵地，户外广告设施阵地分为经营性和非经营性。
+-/
+
+/- 全文。依附法定阵地设置的户外广告设施阵地分经营与非经营。 -/
+def outdoorAdvertisingSite5 (statutoryBase attachedOutdoorAdvertising commercial noncommercial : Bool) : Bool := statutoryBase && attachedOutdoorAdvertising && (commercial || noncommercial)
+theorem outdoorAdvertisingSite5Positive : outdoorAdvertisingSite5 true true false true = true := rfl
+example : outdoorAdvertisingSite5 true true false true = true := rfl
+example : outdoorAdvertisingSite5 true false false true = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市户外广告设施设置管理办法».Extra5

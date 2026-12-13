@@ -51,3 +51,27 @@ example : replyCompliant .delayed false true true false true = false := rfl
 example : replyCompliant .impossible false true false false false = true := rfl
 
 end LocalLaw.«山西省».«朔州市».«朔州市人民代表大会代表建议、批评和意见的提出和处理办法»
+
+
+/- 《朔州市人民代表大会代表建议、批评和意见的提出和处理办法》
+朔州市人民代表大会 · 索引公布日 2019-06-05，施行日 2019-07-01
+https://flk.npc.gov.cn/detail?id=ff80808174686e4f01747ae5fda309db
+-/
+
+namespace LocalLaw.«山西省».«朔州市».«朔州市人民代表大会代表建议、批评和意见的提出和处理办法».Extra30
+
+/- 原文
+第三十条　市人大常委会每年听取并审议市人民政府、市中级人民法院、市人民检察院关于代表建议、批评和意见办理情况的报告，并将报告印发市人民代表大会会议。
+-/
+
+/- 代表建议办理报告的年度审议。市人大常委会每年听取审议政府法院检察院的办理报告并印发本级人大会议 -/
+def annualDeputyProposalReporting (municipalStandingCommittee yearlyReportsFromGovernmentCourtAndProcuratorate heardAndReviewed circulatedToCongress : Bool) : Bool :=
+  municipalStandingCommittee && yearlyReportsFromGovernmentCourtAndProcuratorate && heardAndReviewed && circulatedToCongress
+
+theorem annualDeputyProposalReportingBoundary :
+    annualDeputyProposalReporting true true true true = true ∧ annualDeputyProposalReporting true true true false = false := by decide
+
+example : annualDeputyProposalReporting true true true true = true := by decide
+example : annualDeputyProposalReporting true true true false = false := by decide
+
+end LocalLaw.«山西省».«朔州市».«朔州市人民代表大会代表建议、批评和意见的提出和处理办法».Extra30

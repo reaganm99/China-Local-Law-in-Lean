@@ -45,3 +45,27 @@ example : commercialWastePermitComplies false true false true = true := rfl
 example : commercialWastePermitComplies false true false false = false := rfl
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市生活垃圾分类管理条例»
+
+
+/- 《石家庄市生活垃圾分类管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2021-04-07，施行日 2021-05-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880179070902c15c66
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市生活垃圾分类管理条例».Extra59
+
+/- 原文
+第五十九条　危险废物、医疗废物、工业废物、建筑垃圾、绿化作业垃圾、农业生产废物的收集、运输和处置按照相关规定执行。
+-/
+
+/- 专门废物适用规定的环节。危险、医疗、工业、建筑、园林农业等列明废物收集运输处置从其专门规定 -/
+def specialWasteRegulatoryReferral (listedSpecialWaste collection transport disposal : Bool) : Bool :=
+  listedSpecialWaste && (collection || transport || disposal)
+
+theorem specialWasteRegulatoryReferralBoundary :
+    specialWasteRegulatoryReferral true true true true = true ∧ specialWasteRegulatoryReferral false true true true = false := by decide
+
+example : specialWasteRegulatoryReferral true true true true = true := by decide
+example : specialWasteRegulatoryReferral false true true true = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市生活垃圾分类管理条例».Extra59

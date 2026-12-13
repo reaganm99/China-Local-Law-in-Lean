@@ -40,3 +40,23 @@ example : article30MeetsInstitutionDuties true true true true true = true := by 
 example : article30MeetsInstitutionDuties true false true true true = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市知识产权促进和保护条例»
+
+
+/- 《南京市知识产权促进和保护条例》
+南京市人民代表大会常务委员会 · 索引公布日 2025-08-11，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f38646956767
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市知识产权促进和保护条例».Extra52
+
+/- 原文
+第五十二条　对在知识产权促进和保护工作中出现失误或者偏差，但符合规定条件且勤勉尽责，未牟取私利的，依法予以免责或者减轻责任。
+-/
+
+/- 全文。知识产权工作失误符合规定、勤勉且未牟私利时依法免责或减轻。 -/
+def intellectualPropertyErrorRelief52 (ipPromotionOrProtection errorOrDeviation eligibilityConditions diligent personalGain : Bool) : Bool := ipPromotionOrProtection && errorOrDeviation && eligibilityConditions && diligent && !personalGain
+theorem intellectualPropertyErrorRelief52Positive : intellectualPropertyErrorRelief52 true true true true false = true := rfl
+example : intellectualPropertyErrorRelief52 true true true true false = true := rfl
+example : intellectualPropertyErrorRelief52 true true true true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市知识产权促进和保护条例».Extra52

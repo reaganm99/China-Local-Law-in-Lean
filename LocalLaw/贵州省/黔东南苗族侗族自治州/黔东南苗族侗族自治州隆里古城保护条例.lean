@@ -41,3 +41,27 @@ example : meetsAdaptiveReuseConditions true true true true = true := by decide
 example : meetsAdaptiveReuseConditions true false true true = false := by decide
 
 end LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州隆里古城保护条例»
+
+
+/- 《黔东南苗族侗族自治州隆里古城保护条例》
+黔东南苗族侗族自治州人民代表大会常务委员会 · 索引公布日 2026-08-11，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a069d9e5c334ae
+-/
+
+namespace LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州隆里古城保护条例».Extra28
+
+/- 原文
+第二十八条　每年正月元宵节所在周为隆里古城保护活动周。
+-/
+
+/- 保护活动周的农历锚点。每年正月元宵节所在的周为隆里古城保护活动周 -/
+def longliProtectionWeek (year week lanternFestivalYear lanternFestivalWeek : Nat) : Bool :=
+  decide (year = lanternFestivalYear ∧ week = lanternFestivalWeek)
+
+theorem longliLanternFestivalWeek (year week : Nat) :
+    longliProtectionWeek year week year week = true := by simp [longliProtectionWeek]
+
+example : longliProtectionWeek 2027 8 2027 8 = true := by decide
+example : longliProtectionWeek 2027 7 2027 8 = false := by decide
+
+end LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州隆里古城保护条例».Extra28

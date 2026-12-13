@@ -84,3 +84,57 @@ example : (amount49 1 999999, amount49 1 1000000, amount49 1 5000000, amount49 1
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市禁毒条例»
+
+
+/- 《北京市禁毒条例》
+北京市人民代表大会常务委员会 · 索引公布日 2021-07-30，施行日 2021-10-01
+https://flk.npc.gov.cn/detail?id=ff8081817b39d32a017b3ea4191707b6
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市禁毒条例».Extra3
+
+/- 原文
+第三条　本市禁毒工作贯彻预防为主，综合治理，禁种、禁制、禁贩、禁吸并举的方针，实行党委领导、政府负责、社会协同、公众参与、科技支撑的工作机制。
+本市将禁毒工作纳入平安建设和精神文明建设内容。
+-/
+
+/- 治理机制及平安文明建设。实行党委领导、政府负责、社会协同、公众参与和科技支撑并纳入平安建设和精神文明建设 -/
+def drugControlGovernanceFramework (partyLeadership governmentResponsibility socialCoordination publicParticipation scientificSupport includedInSafetyAndCivilizationPrograms : Bool) : Bool :=
+  partyLeadership && governmentResponsibility && socialCoordination && publicParticipation && scientificSupport && includedInSafetyAndCivilizationPrograms
+
+theorem drugControlGovernanceFrameworkBoundary :
+    drugControlGovernanceFramework true true true true true true = true ∧ drugControlGovernanceFramework true true true true true false = false := by decide
+
+example : drugControlGovernanceFramework true true true true true true = true := by decide
+example : drugControlGovernanceFramework true true true true true false = false := by decide
+
+/- 原文
+第九条　本市加强与天津市、河北省等周边省市以及其他省、自治区、直辖市的禁毒信息交流和共享，依法开展禁毒执法合作。
+-/
+
+/- 跨省信息交流和执法合作。北京与天津河北及其他省区市交流共享禁毒信息，依法开展执法合作 -/
+def interregionalDrugControlCooperation (coveredProvincialPartner informationExchangeAndSharing lawfulEnforcementCooperation : Bool) : Bool :=
+  coveredProvincialPartner && informationExchangeAndSharing && lawfulEnforcementCooperation
+
+theorem interregionalDrugControlCooperationBoundary :
+    interregionalDrugControlCooperation true true true = true ∧ interregionalDrugControlCooperation true true false = false := by decide
+
+example : interregionalDrugControlCooperation true true true = true := by decide
+example : interregionalDrugControlCooperation true true false = false := by decide
+
+/- 原文
+第十八条　禁止在食品和食品添加剂中添加《中华人民共和国禁毒法》规定的毒品原植物及其种子、幼苗或者其他含有毒品成分的物质。
+禁止在商业广告和商标中使用含有毒品、毒品原植物的文字、图案等元素。
+-/
+
+/- 食品及商业标识的禁止范围。食品和食品添加剂不得添加条列受管制物质，商业广告商标不得使用条示文字图案元素 -/
+def controlledElementsProhibited (food foodAdditive addsControlledSubstance commercialAdvertisement trademark usesProhibitedElement : Bool) : Bool :=
+  ((food || foodAdditive) && addsControlledSubstance) || ((commercialAdvertisement || trademark) && usesProhibitedElement)
+
+theorem controlledElementsProhibitedBoundary :
+    controlledElementsProhibited true true true true true true = true ∧ controlledElementsProhibited true true false true true false = false := by decide
+
+example : controlledElementsProhibited true true true true true true = true := by decide
+example : controlledElementsProhibited true true false true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市禁毒条例».Extra3

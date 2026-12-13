@@ -58,3 +58,30 @@ example : followsInspectionReplyRule .operatingEntity false 3 = false := by deci
 example : followsInspectionReplyRule .owner true 10 = true := by decide
 
 end LocalLaw.«山西省».«吕梁市».«吕梁市电梯使用安全条例»
+
+
+/- 《吕梁市电梯使用安全条例》
+吕梁市人民代表大会常务委员会 · 索引公布日 2018-12-11，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb692e81550169faaa22156fcd
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«吕梁市电梯使用安全条例».Extra19
+
+/- 原文
+第十九条　电梯维护保养单位不得有下列行为：
+以恶意低价、商业贿赂等不正当竞争手段获取维护保养业务；
+采用更改软件程序、变动硬件设施、设置主板控制器密码等方式设置技术障碍；
+出借、出租相关资质证书。
+-/
+
+/- 维保资质及不正当竞争禁令。维保单位不得用不正当竞争获取业务或出借出租资质证书 -/
+def elevatorServiceCredentialMisuse (elevatorMaintenanceCompany unfairCompetitionForBusiness lendsCertificate rentsCertificate : Bool) : Bool :=
+  elevatorMaintenanceCompany && (unfairCompetitionForBusiness || lendsCertificate || rentsCertificate)
+
+theorem elevatorServiceCredentialMisuseBoundary :
+    elevatorServiceCredentialMisuse true true true true = true ∧ elevatorServiceCredentialMisuse false true true true = false := by decide
+
+example : elevatorServiceCredentialMisuse true true true true = true := by decide
+example : elevatorServiceCredentialMisuse false true true true = false := by decide
+
+end LocalLaw.«山西省».«吕梁市».«吕梁市电梯使用安全条例».Extra19

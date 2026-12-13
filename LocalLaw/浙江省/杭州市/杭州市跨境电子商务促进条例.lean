@@ -42,3 +42,27 @@ example : logisticsSystems true true true = true := by decide
 example : logisticsSystems true false true = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市跨境电子商务促进条例»
+
+
+/- 《杭州市跨境电子商务促进条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2017-01-13
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128088e214a88
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市跨境电子商务促进条例».Extra15
+
+/- 原文
+第十五条　杭州跨境电商综试区应当按照一点接入的原则，建设线上单一窗口综合服务平台，与海关、检验检疫、外汇管理、税务、商务、市场监督管理、邮政等部门进行数据交换，推进监管部门之间信息共换、监管互认、执法协助。
+-/
+
+/- 跨境电商综试区单一窗口。综试区依一点接入建设单一窗口，与部门交换数据并推动信息共享监管互认执法协助 -/
+def crossBorderSingleWindowCoordination (crossBorderPilotZone singleAccessPoint onlineSingleWindow agencyDataExchange mutualRecognitionAndAssistance : Bool) : Bool :=
+  crossBorderPilotZone && singleAccessPoint && onlineSingleWindow && agencyDataExchange && mutualRecognitionAndAssistance
+
+theorem crossBorderSingleWindowCoordinationBoundary :
+    crossBorderSingleWindowCoordination true true true true true = true ∧ crossBorderSingleWindowCoordination true true true true false = false := by decide
+
+example : crossBorderSingleWindowCoordination true true true true true = true := by decide
+example : crossBorderSingleWindowCoordination true true true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市跨境电子商务促进条例».Extra15

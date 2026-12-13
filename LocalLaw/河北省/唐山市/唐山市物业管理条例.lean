@@ -51,3 +51,34 @@ example : exitAndHandoverRequired false false false true = true := by decide
 example : exitAndHandoverRequired false false false false = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市物业管理条例»
+
+
+/- 《唐山市物业管理条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2025-12-01，施行日 2026-03-01
+https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b0242909812c4
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市物业管理条例».Extra71
+
+/- 原文
+第七十一条　建立健全住宅专项维修资金以及商品住宅、已售公有住房住宅专项维修资金补建、续交管理制度，遵循专户存储、专款专用、所有权人决策、政府监督的原则，保证建筑物保修期届满后共用部位、共用设施设备的维修和更新、改造。
+-/
+
+/- 维修资金治理。建立专修资金和补建续交制度，遵守专户专用、业主决策、政府监督，保证质保期后共用部分维修更新改造。 -/
+def housingRepairFundGovernance (establishesRepairFunds setsBackfillAndRenewalRules separateAccount earmarkedPurpose ownersDecide governmentSupervises postWarrantyCommonAreaMaintenanceAndRenewal : Bool) : Bool :=
+  establishesRepairFunds && setsBackfillAndRenewalRules && separateAccount && earmarkedPurpose && ownersDecide && governmentSupervises && postWarrantyCommonAreaMaintenanceAndRenewal
+
+theorem housingRepairFundGovernanceIff (establishesRepairFunds setsBackfillAndRenewalRules separateAccount earmarkedPurpose ownersDecide governmentSupervises postWarrantyCommonAreaMaintenanceAndRenewal : Bool) :
+    housingRepairFundGovernance establishesRepairFunds setsBackfillAndRenewalRules separateAccount earmarkedPurpose ownersDecide governmentSupervises postWarrantyCommonAreaMaintenanceAndRenewal = true ↔ establishesRepairFunds = true ∧ setsBackfillAndRenewalRules = true ∧ separateAccount = true ∧ earmarkedPurpose = true ∧ ownersDecide = true ∧ governmentSupervises = true ∧ postWarrantyCommonAreaMaintenanceAndRenewal = true := by
+  simp [housingRepairFundGovernance, Bool.and_eq_true, and_assoc]
+
+example : housingRepairFundGovernance true true true true true true true = true := by decide
+example : housingRepairFundGovernance false true true true true true true = false := by decide
+example : housingRepairFundGovernance true false true true true true true = false := by decide
+example : housingRepairFundGovernance true true false true true true true = false := by decide
+example : housingRepairFundGovernance true true true false true true true = false := by decide
+example : housingRepairFundGovernance true true true true false true true = false := by decide
+example : housingRepairFundGovernance true true true true true false true = false := by decide
+example : housingRepairFundGovernance true true true true true true false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市物业管理条例».Extra71

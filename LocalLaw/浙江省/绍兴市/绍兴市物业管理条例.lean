@@ -47,3 +47,29 @@ example : developerPaysFullFee true true true = false := by decide
 example : developerPaysFullFee false false false = false := by decide
 
 end LocalLaw.«浙江省».«绍兴市».«绍兴市物业管理条例»
+
+
+/- 《绍兴市物业管理条例》
+绍兴市人民代表大会常务委员会 · 索引公布日 2026-03-31，施行日 2026-03-31
+https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dce087dc63bfa
+-/
+
+namespace LocalLaw.«浙江省».«绍兴市».«绍兴市物业管理条例».Extra28
+
+/- 原文
+第二十八条　前期物业服务合同约定期限尚未届满，但业主大会已按规定选聘物业服务人的，自业主委员会与新选聘的物业服务人签订的物业服务合同生效之日起，该前期物业服务合同终止。
+-/
+
+/- 全文。前期合同未到期且业主大会按规定选聘新的服务人时，前期合同自业委会签订的新合同生效之日起终止。 -/
+def priorContractTerminated28
+    (priorTermStillRunning lawfulSelection committeeSignedWithSelectedProvider : Bool)
+    (newEffectiveDay today : Nat) : Bool :=
+  priorTermStillRunning && lawfulSelection && committeeSignedWithSelectedProvider &&
+    decide (newEffectiveDay ≤ today)
+
+theorem terminatesOnNewEffectiveDate28 : priorContractTerminated28 true true true 10 10 = true := by decide
+example : priorContractTerminated28 true true true 10 11 = true := by decide
+example : priorContractTerminated28 true true true 10 9 = false := by decide
+example : priorContractTerminated28 true true false 10 10 = false := by decide
+
+end LocalLaw.«浙江省».«绍兴市».«绍兴市物业管理条例».Extra28

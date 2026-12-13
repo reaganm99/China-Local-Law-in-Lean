@@ -100,6 +100,14 @@
       "claim": "刻画原文所载施行日期的成立条件，并检查满足和不满足条件的实例。",
       "theorem": "LocalLaw.«山东省».«济南市».«济南市公共场所治安管理办法».onOrAfterStatedStartCharacterization",
       "text": "第二十六条　本办法自1997年1月1日起施行。"
+    },
+    {
+      "number": 10,
+      "part": "行政许可",
+      "rule": "经营性场所开办须省级公安批准、办理有关证件并领取营业执照。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«济南市».«济南市公共场所治安管理办法».Extra10.shootingVenueBusinessLicenses10Positive",
+      "text": "第十条　开办营业性射击场（室）的，须经省级人民政府公安机关批准，办理持枪证件，并领取营业执照后，方可从事射击经营活动。"
     }
   ]
 }

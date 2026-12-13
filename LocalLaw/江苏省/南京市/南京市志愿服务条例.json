@@ -20,6 +20,14 @@
       "claim": "在接受服务过程中因重大过失损害志愿者组织，即使没有损害志愿者，也满足本条责任条件。",
       "theorem": "LocalLaw.«江苏省».«南京市».«南京市志愿服务条例».gross_negligence_harming_organization_triggers_liability",
       "text": "第二十九条　志愿服务对象在接受志愿服务过程中，因故意或者重大过失对志愿者、志愿者组织造成损害的，应当依法承担责任。"
+    },
+    {
+      "number": 18,
+      "part": "全文",
+      "rule": "志愿服务关系应当自愿、平等、相互尊重。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«江苏省».«南京市».«南京市志愿服务条例».Extra18.volunteerRelation18Positive",
+      "text": "第十八条　志愿者、志愿者组织与志愿服务对象之间是自愿、平等和相互尊重的服务与被服务关系。"
     }
   ]
 }

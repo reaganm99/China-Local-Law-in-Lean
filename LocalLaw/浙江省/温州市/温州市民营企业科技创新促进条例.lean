@@ -45,3 +45,35 @@ example : practicalTrainingRoute true true false true = true := by decide
 example : practicalTrainingRoute true true false false = false := by decide
 
 end LocalLaw.«浙江省».«温州市».«温州市民营企业科技创新促进条例»
+
+
+/- 《温州市民营企业科技创新促进条例》
+温州市人民代表大会 · 索引公布日 2024-04-07，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2caf855a31cb
+-/
+
+namespace LocalLaw.«浙江省».«温州市».«温州市民营企业科技创新促进条例».Extra8
+
+/- 原文
+第八条　市、县（市、区）人民政府支持民营企业参与瓯江实验室等国家、省、市实验室体系建设，聚焦重点产业领域开展应用基础研究和关键核心技术攻关，增强重点产业创新策源能力，推动科技成果的应用示范、成果转化和产业化。
+-/
+
+/- 政府创新支持。市县两级政府支持民企参与国家、省、市实验室体系建设，聚焦重点产业研究攻关、增强创新策源，推动应用示范、成果转化和产业化。 -/
+def privateBusinessInnovationSupport (municipalAndCountyGovernments laboratorySystemParticipation keyIndustryAppliedBasicResearch keyTechnologyResearch innovationCapacity applicationDemonstration technologyTransfer industrialization : Bool) : Bool :=
+  municipalAndCountyGovernments && laboratorySystemParticipation && keyIndustryAppliedBasicResearch && keyTechnologyResearch && innovationCapacity && applicationDemonstration && technologyTransfer && industrialization
+
+theorem privateBusinessInnovationSupportIff (municipalAndCountyGovernments laboratorySystemParticipation keyIndustryAppliedBasicResearch keyTechnologyResearch innovationCapacity applicationDemonstration technologyTransfer industrialization : Bool) :
+    privateBusinessInnovationSupport municipalAndCountyGovernments laboratorySystemParticipation keyIndustryAppliedBasicResearch keyTechnologyResearch innovationCapacity applicationDemonstration technologyTransfer industrialization = true ↔ municipalAndCountyGovernments = true ∧ laboratorySystemParticipation = true ∧ keyIndustryAppliedBasicResearch = true ∧ keyTechnologyResearch = true ∧ innovationCapacity = true ∧ applicationDemonstration = true ∧ technologyTransfer = true ∧ industrialization = true := by
+  simp [privateBusinessInnovationSupport, Bool.and_eq_true, and_assoc]
+
+example : privateBusinessInnovationSupport true true true true true true true true = true := by decide
+example : privateBusinessInnovationSupport false true true true true true true true = false := by decide
+example : privateBusinessInnovationSupport true false true true true true true true = false := by decide
+example : privateBusinessInnovationSupport true true false true true true true true = false := by decide
+example : privateBusinessInnovationSupport true true true false true true true true = false := by decide
+example : privateBusinessInnovationSupport true true true true false true true true = false := by decide
+example : privateBusinessInnovationSupport true true true true true false true true = false := by decide
+example : privateBusinessInnovationSupport true true true true true true false true = false := by decide
+example : privateBusinessInnovationSupport true true true true true true true false = false := by decide
+
+end LocalLaw.«浙江省».«温州市».«温州市民营企业科技创新促进条例».Extra8

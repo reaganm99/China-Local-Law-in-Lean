@@ -45,3 +45,27 @@ example : passesRenamingChecks true true true = false := by decide
 example : passesRenamingChecks false false false = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市地名管理条例»
+
+
+/- 《无锡市地名管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2023-12-12，施行日 2023-12-12
+https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca3fabcdf39f2
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市地名管理条例».Extra31
+
+/- 原文
+第三十一条　按照规定程序批准的地名，以及本条例实施前经市、县级市地名主管部门普查、补查认定，编入地名工具书并仍在使用的地名为标准地名。
+-/
+
+/- 标准地名认定。规定程序批准地名为标准；施行前经市级县级市地名主管部门普查补查认定并编入工具书、仍使用者亦属标准。 -/
+def standardPlaceName (approvedUnderProcedure recognizedBeforeEffective includedInReference stillUsed : Bool) : Bool :=
+  approvedUnderProcedure || (recognizedBeforeEffective && includedInReference && stillUsed)
+theorem legacyPlaceNameConditions (recognizedBeforeEffective includedInReference stillUsed : Bool) :
+    standardPlaceName false recognizedBeforeEffective includedInReference stillUsed = true ↔
+    recognizedBeforeEffective = true ∧ includedInReference = true ∧ stillUsed = true := by
+  simp [standardPlaceName, Bool.and_eq_true, and_assoc]
+example : standardPlaceName false true true true = true := by decide
+example : standardPlaceName false true true false = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市地名管理条例».Extra31

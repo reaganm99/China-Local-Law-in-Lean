@@ -39,3 +39,23 @@ example : serviceRecipientLiable true true false true false = true := by decide
 example : serviceRecipientLiable true false false true false = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市志愿服务条例»
+
+
+/- 《南京市志愿服务条例》
+南京市人民代表大会常务委员会 · 索引公布日 2005-06-06
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf32f80f15
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市志愿服务条例».Extra18
+
+/- 原文
+第十八条　志愿者、志愿者组织与志愿服务对象之间是自愿、平等和相互尊重的服务与被服务关系。
+-/
+
+/- 全文。志愿服务关系应当自愿、平等、相互尊重。 -/
+def volunteerRelation18 (volunteerOrOrganization recipient voluntary equal mutualRespect : Bool) : Bool := volunteerOrOrganization && recipient && voluntary && equal && mutualRespect
+theorem volunteerRelation18Positive : volunteerRelation18 true true true true true = true := rfl
+example : volunteerRelation18 true true true true true = true := rfl
+example : volunteerRelation18 true true false true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市志愿服务条例».Extra18

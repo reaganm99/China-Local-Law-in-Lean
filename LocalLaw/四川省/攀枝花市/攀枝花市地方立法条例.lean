@@ -30,3 +30,35 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«四川省».«攀枝花市».«草案征求意见»
+
+
+/- 《攀枝花市地方立法条例》
+攀枝花市人民代表大会 · 索引公布日 2016-10-11，施行日 2016-10-11
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612823bc8665de
+-/
+
+namespace LocalLaw.«四川省».«攀枝花市».«攀枝花市地方立法条例».Extra50
+
+/- 原文
+第五十条　地方性法规的名称为"条例""规定"和"实施办法"。内容较多、需要分章表述的地方性法规，称"条例"；内容较少、无需分章表述的地方性法规，称"规定"；为实施法律、行政法规和四川省地方性法规作出比较具体规定的地方性法规，称"实施办法"。
+-/
+
+/- 法规名称与用途。内容较多且需分章称条例，内容较少而无需分章称规定，为实施指定上位法作具体规定称实施办法。 -/
+inductive LocalLegislationCase where
+  | extensiveNeedsChapters | shorterWithoutChapters | implementsListedHigherLaw | unclassified
+  deriving DecidableEq
+inductive LocalLegislationTitle where
+  | ordinance | provisions | implementingMeasures
+  deriving DecidableEq
+def localLegislationTitle : LocalLegislationCase → Option LocalLegislationTitle
+  | .extensiveNeedsChapters => some .ordinance
+  | .shorterWithoutChapters => some .provisions
+  | .implementsListedHigherLaw => some .implementingMeasures
+  | .unclassified => none
+theorem implementationTitleAssigned (legislation : LocalLegislationCase) :
+    localLegislationTitle legislation = some .implementingMeasures ↔ legislation = .implementsListedHigherLaw := by
+  cases legislation <;> decide
+example : localLegislationTitle .shorterWithoutChapters = some .provisions := by decide
+example : localLegislationTitle .shorterWithoutChapters ≠ some .ordinance := by decide
+
+end LocalLaw.«四川省».«攀枝花市».«攀枝花市地方立法条例».Extra50

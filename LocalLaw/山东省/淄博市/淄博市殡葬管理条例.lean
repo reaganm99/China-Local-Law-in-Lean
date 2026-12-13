@@ -449,3 +449,28 @@ example : originalFuneralCommencement 20000101 = true := by decide
 example : originalFuneralCommencement 19991231 = false := by decide
 
 end LocalLaw.«山东省».«淄博市».«淄博市殡葬管理条例»
+
+
+/- 《淄博市殡葬管理条例》
+淄博市人民代表大会常务委员会 · 索引公布日 2012-08-02，施行日 2012-08-02
+https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163c8d32d5f6c45
+-/
+
+namespace LocalLaw.«山东省».«淄博市».«淄博市殡葬管理条例».Extra20
+
+/- 原文
+第二十条　患传染病死亡的，应当将遗体消毒后火化。患鼠疫、霍乱和炭疽病死亡的，遗体必须立即消毒，就近火化。\
+少数民族公民患传染病死亡实行土葬的，必须按照规定消毒、深埋。\
+-/
+
+/- 因传染病死亡者的遗体处理制度及例外。传染病死亡原则火化，少数民族公民依法适用土葬时仍须遵守专门规定 -/
+def infectiousDeathFuneralRegime (deathFromInfectiousDisease lawfullyEligibleMinorityBurial : Bool) : Bool :=
+  deathFromInfectiousDisease && !lawfullyEligibleMinorityBurial
+
+theorem infectiousDeathFuneralRegimeBoundary :
+    infectiousDeathFuneralRegime true false = true ∧ infectiousDeathFuneralRegime true true = false := by decide
+
+example : infectiousDeathFuneralRegime true false = true := by decide
+example : infectiousDeathFuneralRegime true true = false := by decide
+
+end LocalLaw.«山东省».«淄博市».«淄博市殡葬管理条例».Extra20

@@ -72,3 +72,23 @@ example : talentMeasureAllowed .publicInstitution true false .projectSalary = fa
 example : talentMeasureAllowed .other true true .equity = false := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市科技创新促进条例»
+
+
+/- 《苏州市科技创新促进条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2025-04-09，施行日 2025-04-09
+https://flk.npc.gov.cn/detail?id=ff808181927f127601967bd5cdcd1ca7
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市科技创新促进条例».Extra11
+
+/- 原文
+第十一条　本市加强卫生健康、生物医药领域科技攻关能力建设，强化科技协同，优化医药研发、临床试验、生产制造、应用示范布局，支持创新药品和医疗器械进入医疗机构使用。建设以国家临床医学研究中心等为龙头，以市域内医院临床研究中心为骨干，医疗卫生机构和生物医药企业共同参与、医工紧密结合的临床研究体系，推进医教研产协同创新，推动卫生健康事业和生物医药产业高质量发展。
+-/
+
+/- 研究体系组织。临床研究体系按国家中心引领、市医院中心骨干、医疗机构和企业参加的结构建设。 -/
+def clinicalResearchStructure11 (nationalClinicalLead municipalHospitalCenters healthcareParticipants biomedicalEnterpriseParticipants clinicalEngineeringCollaboration : Bool) : Bool := nationalClinicalLead && municipalHospitalCenters && healthcareParticipants && biomedicalEnterpriseParticipants && clinicalEngineeringCollaboration
+theorem clinicalResearchStructure11Positive : clinicalResearchStructure11 true true true true true = true := rfl
+example : clinicalResearchStructure11 true true true true true = true := rfl
+example : clinicalResearchStructure11 true false true true true = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市科技创新促进条例».Extra11

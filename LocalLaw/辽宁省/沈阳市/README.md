@@ -2,7 +2,7 @@
 
 [返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **69 件**。其中 69 件合计 **2,747 条**，0 件条数待核。已开始 69 件，含 2651 条规则和 69 条施行日。
+候选 **69 件**。其中 69 件合计 **2,747 条**，0 件条数待核。已开始 69 件，含 2678 条规则和 69 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -155,6 +155,27 @@ example : requiresCriticismAndCorrection false true false false = false := rfl
 
 索引公布日 2023-11-27，施行日 2024-01-01。
 
+> 第二十四条　本市建设以舒心就业、幸福教育、健康沈阳、品质养老为主要内容的宜居宜业城市发展环境，持续改善生态环境质量，不断提升城市功能品质、服务品质、生态品质、文化品质。
+
+[第 24 条 · 适宜工作和居住的营商环境建设 · 查看 Lean 形式化](沈阳市优化营商环境条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适宜工作和居住的营商环境建设。发展环境包括就业教育健康养老并持续提升生态和服务品质 -/
+def businessEnvironmentCivicPriorities (employmentPriority educationPriority healthPriority elderCarePriority improvesEnvironment : Bool) : Bool :=
+  employmentPriority && educationPriority && healthPriority && elderCarePriority && improvesEnvironment
+
+theorem businessEnvironmentCivicPrioritiesBoundary :
+    businessEnvironmentCivicPriorities true true true true true = true ∧ businessEnvironmentCivicPriorities true true true true false = false := by decide
+
+example : businessEnvironmentCivicPriorities true true true true true = true := by decide
+example : businessEnvironmentCivicPriorities true true true true false = false := by decide
+```
+
+</details>
+
 > 第二十六条　市和区、县（市）人民政府及其有关主管部门应当根据市场主体需求整合政务服务事项，形成“一件事一次办”政务服务事项清单。
 > 办理政务服务事项推行一次申办、当场办理、限时办结；采取集中办理、就近办理、网上办理、异地可办等方式提供便利化服务；根据需要为市场主体提供错时服务和个性化、定制化服务，不得增设政务服务事项的办理条件和环节，需要市场主体补正相关材料、手续的，应当一次性告知需要补正的内容。
 
@@ -255,6 +276,56 @@ example : ¬ ConsultationCompliant .governmentRule True False True False :=
 ### [沈阳市住房公积金管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f7ace83831)
 
 索引公布日 2003-12-15。
+
+> 第六条　职工个人缴存的住房公积金和职工所在单位为职工缴存的住房公积金，属于职工个人所有。
+
+[第 6 条 · 公积金个人所有权范围 · 查看 Lean 形式化](沈阳市住房公积金管理条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公积金个人所有权范围。职工个人缴存及单位为其缴存的公积金均归该职工个人 -/
+inductive HousingContributionSource where
+  | employee | employerForEmployee | other
+
+def employeeOwnsHousingContribution (source : HousingContributionSource) (employeeIdentified : Bool) : Bool :=
+  employeeIdentified && match source with
+  | .employee | .employerForEmployee => true
+  | .other => false
+
+theorem employerHousingContributionOwnedByEmployee :
+    employeeOwnsHousingContribution .employerForEmployee true = true := by decide
+
+example : employeeOwnsHousingContribution .employee true = true := by decide
+example : employeeOwnsHousingContribution .other true = false := by decide
+```
+
+</details>
+
+> 第十二条　新参加工作的职工从参加工作的第二个月开始缴存住房公积金，月缴存额为职工本人当月工资乘以职工住房公积金缴存比例。单位新调入的职工从调入单位发放工资之日起缴存住房公积金，月缴存额为职工本人当月工资乘以职工住房公积金缴存比例。
+
+[第 12 条 · 缴存开始条件与月缴存额 · 查看 Lean 形式化](沈阳市住房公积金管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 缴存开始条件与月缴存额。新参加工作者自第二个月缴存，调入者自调入单位发放工资起缴存，月额按当月工资乘缴存比例计算 -/
+def employmentContributionDue (transfer employerPaidWages : Bool) (employmentMonth : Nat) : Bool :=
+  if transfer then employerPaidWages else decide (2 ≤ employmentMonth)
+
+def monthlyContributionScaled (wage rateNumerator : Nat) : Nat := wage * rateNumerator
+
+theorem newEmploymentSecondMonth :
+    employmentContributionDue false true 1 = false ∧ employmentContributionDue false true 2 = true := by decide
+
+example : employmentContributionDue true true 1 = true := by decide
+example : employmentContributionDue true false 2 = false := by decide
+example : monthlyContributionScaled 4000 1 = 400 * 10 := by decide
+```
+
+</details>
 
 > 第十五条　职工按照市人民政府规定的最低工资标准领取工资的，职工个人可以免缴住房公积金，职工所在单位应当以市人民政府规定的最低工资标准为基数，按照规定的缴存比例为职工缴存住房公积金。
 
@@ -378,6 +449,27 @@ theorem travel_requires_protection_without_exception
 example : mayTravel true false false false false false = true := by decide
 example : mayTravel false true true true true false = false := by decide
 example : mayTravel false true true true true true = true := by decide
+```
+
+</details>
+
+> 第二十二条　本条例所称公路两侧建筑控制区是指公路边沟外缘至两侧规定的范围内，除公路防护、养护需要外，禁止修建建筑物、地面构筑物和其他设施的区域。
+
+[第 22 条 · 公路建筑控制区禁止建设及例外 · 查看 Lean 形式化](沈阳市公路路政管理条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公路建筑控制区禁止建设及例外。公路边沟外缘起的法定范围内禁止条列建设，公路防护养护需要除外 -/
+def roadsideConstructionControlBan (insideStatutoryRoadsideZone constructionOfListedStructure neededForRoadProtectionOrMaintenance : Bool) : Bool :=
+  insideStatutoryRoadsideZone && constructionOfListedStructure && !neededForRoadProtectionOrMaintenance
+
+theorem roadsideConstructionControlBanBoundary :
+    roadsideConstructionControlBan true true false = true ∧ roadsideConstructionControlBan true true true = false := by decide
+
+example : roadsideConstructionControlBan true true false = true := by decide
+example : roadsideConstructionControlBan true true true = false := by decide
 ```
 
 </details>
@@ -535,9 +627,51 @@ example : ¬ representationRequirementsMet False True False := by
 
 </details>
 
+> 第十七条　劳动争议调解组织不受理本条例第三条所列情形之外的争议事项以及处于仲裁、诉讼和劳动行政监察处理过程中的劳动争议事项的调解申请。
+
+[第 17 条 · 劳动争议不受理情形 · 查看 Lean 形式化](沈阳市劳动争议调解条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 劳动争议不受理情形。非第三条所列事项或已处于仲裁、诉讼、劳动监察的调解申请不予受理 -/
+def laborDisputeMediationRejection (mediationApplication coveredByArticleThree arbitrationPending litigationPending laborInspectionPending : Bool) : Bool :=
+  mediationApplication && (!coveredByArticleThree || arbitrationPending || litigationPending || laborInspectionPending)
+
+theorem laborDisputeMediationRejectionBoundary :
+    laborDisputeMediationRejection true true true true true = true ∧ laborDisputeMediationRejection false true true true true = false := by decide
+
+example : laborDisputeMediationRejection true true true true true = true := by decide
+example : laborDisputeMediationRejection false true true true true = false := by decide
+```
+
+</details>
+
 ### [沈阳市地铁建设与运营管理条例](https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b41dc007b)
 
 索引公布日 2017-11-02，施行日 2018-01-01。
+
+> 第十三条　与地铁配套的警务、消防、安防等设施项目应当与地铁工程同步规划建设、同步投入使用。
+
+[第 13 条 · 地铁配套项目同步建设投用 · 查看 Lean 形式化](沈阳市地铁建设与运营管理条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地铁配套项目同步建设投用。条列配套项目须与地铁工程同步规划建设及同步投用 -/
+def metroAncillaryProjectCoordination (listedMetroAncillaryProject coordinatedPlanningAndConstruction coordinatedUse : Bool) : Bool :=
+  listedMetroAncillaryProject && coordinatedPlanningAndConstruction && coordinatedUse
+
+theorem metroAncillaryProjectCoordinationBoundary :
+    metroAncillaryProjectCoordination true true true = true ∧ metroAncillaryProjectCoordination true true false = false := by decide
+
+example : metroAncillaryProjectCoordination true true true = true := by decide
+example : metroAncillaryProjectCoordination true true false = false := by decide
+```
+
+</details>
 
 > 第十六条　地铁工程建设涉及供电、供水、供气、排水、通信等管线以及其他相关设施和建（构）筑物的， 有关部门和产权单位应当根据地铁工程建设需要，及时向地铁建设单位提供档案资料，配合勘察、施工，避免造成损坏。
 
@@ -935,6 +1069,37 @@ example : meetsEmergencyFollowUp true 49 true = false := rfl
 
 </details>
 
+> 第三十八条　百年以上树龄的树木，稀有、珍贵树木，具有历史价值或者重要纪念意义的树木，均属古树名木。
+> 树龄在三百年以上或者特别珍贵稀有，具有重要历史价值和纪念意义，重要科研价值的古树名木，为一级古树名木；其余古树名木，为二级古树名木。
+> 树龄在八十年以上不足一百年的树木或者胸径八十厘米以上的树木为古树名木后备资源。
+
+[第 38 条 · 古树名木及后备资源的年龄等级 · 查看 Lean 形式化](沈阳市城市绿化条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 古树名木及后备资源的年龄等级。百年以上树龄或具有列明特征的属于古树名木，三百年以上或具列明突出价值的属一级；八十年以上未满一百年或胸径达八十厘米的属后备范围 -/
+def historicTreeRecognized (years : Nat) (listedValue : Bool) : Bool :=
+  decide (100 ≤ years) || listedValue
+
+def historicTreeFirstGrade (years : Nat) (listedValue exceptionalValue : Bool) : Bool :=
+  historicTreeRecognized years listedValue && (decide (300 ≤ years) || exceptionalValue)
+
+def historicTreeReserveCriteria (years trunkCm : Nat) : Bool :=
+  decide ((80 ≤ years ∧ years < 100) ∨ 80 ≤ trunkCm)
+
+theorem historicTreeAgeLimits :
+    historicTreeRecognized 100 false = true ∧ historicTreeRecognized 99 false = false ∧
+    historicTreeFirstGrade 300 false false = true ∧ historicTreeFirstGrade 299 false false = false ∧
+    historicTreeReserveCriteria 80 79 = true := by decide
+
+example : historicTreeReserveCriteria 79 80 = true := by decide
+example : historicTreeReserveCriteria 79 79 = false := by decide
+```
+
+</details>
+
 > 第四十二条　古树名木、古树名木后备资源已经死亡的，应当经市或者区、县（市）城市绿化主管部门确认，查明原因，明确责任并予以注销登记后，方可进行处理。
 
 [第 42 条 · 已死亡古树名木及后备资源的处理 · 查看 Lean 形式化](沈阳市城市绿化条例.lean#L30)
@@ -1032,6 +1197,48 @@ example : ¬ roadUseFinePermitted True False False 5000 100 := by
 ### [沈阳市多规合一条例](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016882b325d1178d)
 
 索引公布日 2018-11-06，施行日 2018-12-01。
+
+> 第九条　战略规划是国民经济和社会发展规划、城市总体规划、土地利用总体规划、环境保护规划等涉及空间的规划编制的基础和依据。
+
+[第 9 条 · 空间规划的编制依据 · 查看 Lean 形式化](沈阳市多规合一条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 空间规划的编制依据。战略规划为经济社会发展城市土地环保等涉及空间的规划编制依据 -/
+def strategicPlanningBasisApplies (planningCompilation spatialPlanning strategicPlanAsBasis : Bool) : Bool :=
+  planningCompilation && spatialPlanning && strategicPlanAsBasis
+
+theorem strategicPlanningBasisAppliesBoundary :
+    strategicPlanningBasisApplies true true true = true ∧ strategicPlanningBasisApplies true true false = false := by decide
+
+example : strategicPlanningBasisApplies true true true = true := by decide
+example : strategicPlanningBasisApplies true true false = false := by decide
+```
+
+</details>
+
+> 第十四条　一张蓝图是涉及空间的规划协同以及建设项目生成过程中各部门之间协调的基本依据。
+
+[第 14 条 · 一张蓝图的协调适用领域 · 查看 Lean 形式化](沈阳市多规合一条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一张蓝图的协调适用领域。涉及空间的规划协同及生成建设项目时部门协调以一张蓝图为依据 -/
+def unifiedBlueprintCoordinationApplies (unifiedBlueprint spatialPlanCoordination interagencyProjectCoordination : Bool) : Bool :=
+  unifiedBlueprint && (spatialPlanCoordination || interagencyProjectCoordination)
+
+theorem unifiedBlueprintCoordinationAppliesBoundary :
+    unifiedBlueprintCoordinationApplies true true true = true ∧ unifiedBlueprintCoordinationApplies false true true = false := by decide
+
+example : unifiedBlueprintCoordinationApplies true true true = true := by decide
+example : unifiedBlueprintCoordinationApplies false true true = false := by decide
+```
+
+</details>
 
 > 第二十六条　实行承诺制的审批事项，建设单位、代建单位、设计单位、施工单位以及相关中介机构（以下称建设项目参与者）应当作出符合审批要求的书面承诺。
 > 建设项目参与者按照前款规定作出书面承诺后，审批部门可以直接作出审批决定。
@@ -1416,6 +1623,48 @@ example : smokingOversightAllowed .requestArticleTenDuty false false true = true
 
 索引公布日 2020-08-14，施行日 2020-10-01。
 
+> 第十一条　政务部门非涉密的政务信息系统应当通过本市电子政务外网承载，本部门已经建立的专网承载的非涉密政务信息系统应当迁移到本市电子政务外网。
+
+[第 11 条 · 非涉密政务系统的统一承载职责 · 查看 Lean 形式化](沈阳市政务数据资源共享开放条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非涉密政务系统的统一承载职责。政务部门非涉密系统由市电子政务外网统一承载，既有部门专网承载的须迁移 -/
+def nonClassifiedGovernmentSystemJurisdiction (governmentAgency classifiedSystem newGovernmentSystem systemOnAgencyDedicatedNetwork : Bool) : Bool :=
+  governmentAgency && !classifiedSystem && (newGovernmentSystem || systemOnAgencyDedicatedNetwork)
+
+theorem nonClassifiedGovernmentSystemJurisdictionBoundary :
+    nonClassifiedGovernmentSystemJurisdiction true false true true = true ∧ nonClassifiedGovernmentSystemJurisdiction true true true true = false := by decide
+
+example : nonClassifiedGovernmentSystemJurisdiction true false true true = true := by decide
+example : nonClassifiedGovernmentSystemJurisdiction true true true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　政务数据资源按照是否可以开放，分为无条件开放、依申请开放和不予开放三种类型。
+
+[第 24 条 · 开放类别及依申请条件 · 查看 Lean 形式化](沈阳市政务数据资源共享开放条例.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开放类别及依申请条件。政务数据分无条件开放、依申请开放及不予开放 -/
+def governmentDataDisclosureClassification (governmentData nonOpen unconditionallyOpen applicationOpen requested : Bool) : Bool :=
+  governmentData && !nonOpen && (unconditionallyOpen || (applicationOpen && requested))
+
+theorem governmentDataDisclosureClassificationBoundary :
+    governmentDataDisclosureClassification true false true true true = true ∧ governmentDataDisclosureClassification true true true true true = false := by decide
+
+example : governmentDataDisclosureClassification true false true true true = true := by decide
+example : governmentDataDisclosureClassification true true true true true = false := by decide
+```
+
+</details>
+
 > 第二十五条　无条件开放类政务数据资源，政务部门应当按照政务数据资源开放目录，通过开放平台，以可机读标准格式主动向社会开放，公民、法人和其他组织无需申请即可以通过开放平台在线访问、获取。
 
 [第 25 条 · 限已经归类为无条件开放的政务数据资源 · 查看 Lean 形式化](沈阳市政务数据资源共享开放条例.lean#L11)
@@ -1472,6 +1721,132 @@ example : ¬ Article27 False True True False := by unfold Article27; decide
 ### [沈阳市故宫、福陵和昭陵保护条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128022a9f43bd)
 
 国家库快照版本 4028abcc61277793016128022a9f43bd。
+
+> 第一条　为加强对故宫、福陵和昭陵（以下简称"一宫两陵"）的保护，继承中华民族优秀历史文化遗产，根据《中华人民共和国文物保护法》和有关法律、法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 保护对象和制定依据 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护对象和制定依据。加强故宫福陵昭陵保护并传承优秀历史文化，结合本市实际依据文物保护法等制定 -/
+def palaceTombsLegislativePurpose (protectsPalaceAndBothTombs preservesCulturalHeritage underHeritageLaw reflectsLocalConditions : Bool) : Bool :=
+  protectsPalaceAndBothTombs && preservesCulturalHeritage && underHeritageLaw && reflectsLocalConditions
+
+theorem palaceTombsLegislativePurposeBoundary :
+    palaceTombsLegislativePurpose true true true true = true ∧ palaceTombsLegislativePurpose true true true false = false := by decide
+
+example : palaceTombsLegislativePurpose true true true true = true := by decide
+example : palaceTombsLegislativePurpose true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　本条例适用于"一宫两陵"保护范围和建设控制地带内的文物保护工作。凡在"一宫两陵"保护范围和建设控制地带内，从事规划、建设以及进入"一宫两陵"参观、游览、考察或进行其他活动的单位和个人，均应遵守本条例。
+
+[第 2 条 · 适用地域及活动主体 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用地域及活动主体。保护范围及建设控制地带的文物保护和列明活动适用条例 -/
+def palaceTombsScope (withinProtectedArea withinConstructionControlArea heritageProtection planningConstructionOrVisit : Bool) : Bool :=
+  (withinProtectedArea || withinConstructionControlArea) && (heritageProtection || planningConstructionOrVisit)
+
+theorem palaceTombsScopeBoundary :
+    palaceTombsScope true true true true = true ∧ palaceTombsScope true true false false = false := by decide
+
+example : palaceTombsScope true true true true = true := by decide
+example : palaceTombsScope true true false false = false := by decide
+```
+
+</details>
+
+> 第四条　"一宫两陵"保护工作应当贯彻保护为主、抢救第一、合理利用、加强管理的方针。
+
+[第 4 条 · 保护工作方针 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L104)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护工作方针。保护为主、抢救第一、合理利用和加强管理 -/
+def heritageProtectionPrinciples (prioritizeProtection prioritizeRescue reasonableUse strengthenedManagement : Bool) : Bool :=
+  prioritizeProtection && prioritizeRescue && reasonableUse && strengthenedManagement
+
+theorem heritageProtectionPrinciplesBoundary :
+    heritageProtectionPrinciples true true true true = true ∧ heritageProtectionPrinciples true true true false = false := by decide
+
+example : heritageProtectionPrinciples true true true true = true := by decide
+example : heritageProtectionPrinciples true true true false = false := by decide
+```
+
+</details>
+
+> 第七条　"一宫两陵"保护管理机构及其工作人员应当严格执法，文明服务，提高保护管理的水平。
+
+[第 7 条 · 管理机构和人员的执法服务义务 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L118)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理机构和人员的执法服务义务。保护管理机构及其工作人员应严格执法并文明服务 -/
+def heritageAuthorityConduct (heritageAdministrationOrOfficer strictEnforcement courteousService : Bool) : Bool :=
+  heritageAdministrationOrOfficer && strictEnforcement && courteousService
+
+theorem heritageAuthorityConductBoundary :
+    heritageAuthorityConduct true true true = true ∧ heritageAuthorityConduct true true false = false := by decide
+
+example : heritageAuthorityConduct true true true = true := by decide
+example : heritageAuthorityConduct true true false = false := by decide
+```
+
+</details>
+
+> 第八条　一切机关、组织和个人都有依法保护"一宫两陵"的义务。
+
+[第 8 条 · 保护义务的普遍主体范围 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L132)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护义务的普遍主体范围。机关、组织和个人对一宫两陵负有依法保护义务 -/
+def heritageProtectionDuty (agency organization individual protectsPalaceOrTombs : Bool) : Bool :=
+  (agency || organization || individual) && protectsPalaceOrTombs
+
+theorem heritageProtectionDutyBoundary :
+    heritageProtectionDuty true true true true = true ∧ heritageProtectionDuty true true true false = false := by decide
+
+example : heritageProtectionDuty true true true true = true := by decide
+example : heritageProtectionDuty true true true false = false := by decide
+```
+
+</details>
+
+> 第九条　"一宫两陵"的保护范围划分为重点保护区和一般保护区。在"一宫两陵"的保护范围以外，划定建设控制地带。
+
+[第 9 条 · 保护区域和建设控制地带 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L146)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护区域和建设控制地带。保护范围分重点和一般区，保护范围以外划定建设控制地带 -/
+def heritageZoneLayout (keyProtectionArea generalProtectionArea constructionControlOutsideProtectionArea : Bool) : Bool :=
+  keyProtectionArea && generalProtectionArea && constructionControlOutsideProtectionArea
+
+theorem heritageZoneLayoutBoundary :
+    heritageZoneLayout true true true = true ∧ heritageZoneLayout true true false = false := by decide
+
+example : heritageZoneLayout true true true = true := by decide
+example : heritageZoneLayout true true false = false := by decide
+```
+
+</details>
 
 > 第十一条　福陵的重点保护区：红墙以内。福陵的一般保护区：红墙外，东、西、北各120米以内，南138米以内。福陵的建设控制地带：保护范围外北至公园围墙，东至公园围墙及该围墙至浑河北岸边线的延长线，西至三环高速公路，南至浑河北岸边线。在建设控制地带内，公园围墙内建设控制高度为6米以下；公园围墙外建筑物、构筑物的高度和建筑风格应与福陵风貌相协调。
 
@@ -1545,6 +1920,111 @@ theorem article16_requires_prior_design_consent
 
 example : Article16Construction True True True 3 4 := by unfold Article16Construction; decide
 example : ¬ Article16Construction True True True 3 3 := by unfold Article16Construction; decide
+```
+
+</details>
+
+> 第十七条　在"一宫两陵"建设控制地带内，不得建设危及"一宫两陵"安全的设施，不得修建其风格、高度、体量、色调等与"一宫两陵"环境风貌不相协调的建筑物或构筑物。
+
+[第 17 条 · 建设控制地带禁建条件 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L160)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设控制地带禁建条件。禁止危及一宫两陵安全的设施和与环境风貌不协调的建筑构筑物 -/
+def heritageIncompatibleConstruction (withinConstructionControlArea unsafeFacility incompatibleStructure : Bool) : Bool :=
+  withinConstructionControlArea && (unsafeFacility || incompatibleStructure)
+
+theorem heritageIncompatibleConstructionBoundary :
+    heritageIncompatibleConstruction true true true = true ∧ heritageIncompatibleConstruction false true true = false := by decide
+
+example : heritageIncompatibleConstruction true true true = true := by decide
+example : heritageIncompatibleConstruction false true true = false := by decide
+```
+
+</details>
+
+> 第十八条　在"一宫两陵"保护范围和建设控制地带内，不得建设构成对"一宫两陵"及其环境污染的设施，不得进行可能影响"一宫两陵"安全及其污染环境的活动。
+
+[第 18 条 · 禁止污染设施与危害活动 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L174)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止污染设施与危害活动。保护范围和建设控制地带不得建设污染设施或者进行可能影响安全及污染环境的活动 -/
+def heritagePollutionProhibition (withinProtectedArea withinConstructionControlArea pollutingFacility environmentallyHarmfulOrUnsafeActivity : Bool) : Bool :=
+  (withinProtectedArea || withinConstructionControlArea) && (pollutingFacility || environmentallyHarmfulOrUnsafeActivity)
+
+theorem heritagePollutionProhibitionBoundary :
+    heritagePollutionProhibition true true true true = true ∧ heritagePollutionProhibition true true false false = false := by decide
+
+example : heritagePollutionProhibition true true true true = true := by decide
+example : heritagePollutionProhibition true true false false = false := by decide
+```
+
+</details>
+
+> 第二十条　因制作出版物、音像制品及经营需要而拍摄"一宫两陵"内景和外景活动的，必须依法履行报批手续。
+
+[第 20 条 · 列明拍摄事项的报批 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L188)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列明拍摄事项的报批。因制作出版物音像制品或经营需要拍摄一宫两陵内外景依法报批 -/
+def commercialFilmApprovalRequired (shootsPalaceOrTombs publication audiovisualProduction businessPurpose : Bool) : Bool :=
+  shootsPalaceOrTombs && (publication || audiovisualProduction || businessPurpose)
+
+theorem commercialFilmApprovalRequiredBoundary :
+    commercialFilmApprovalRequired true true true true = true ∧ commercialFilmApprovalRequired false true true true = false := by decide
+
+example : commercialFilmApprovalRequired true true true true = true := by decide
+example : commercialFilmApprovalRequired false true true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　未经允许，机动车辆不得在"一宫两陵"重点保护区内行驶。
+
+[第 24 条 · 机动车在重点保护区内行驶权限 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L202)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 机动车在重点保护区内行驶权限。未经允许机动车辆不得在一宫两陵重点保护区内行驶 -/
+def vehicleEntryProhibited (motorVehicle drivesInKeyZone authorized : Bool) : Bool :=
+  motorVehicle && drivesInKeyZone && !authorized
+
+theorem vehicleEntryProhibitedBoundary :
+    vehicleEntryProhibited true true false = true ∧ vehicleEntryProhibited true true true = false := by decide
+
+example : vehicleEntryProhibited true true false = true := by decide
+example : vehicleEntryProhibited true true true = false := by decide
+```
+
+</details>
+
+> 第二十五条　凡申请在"一宫两陵"重点保护区内经营的单位和个人，应在征得"一宫两陵"行政主管部门同意后，依法办理相关手续。
+
+[第 25 条 · 重点保护区经营手续的前置同意 · 查看 Lean 形式化](沈阳市故宫、福陵和昭陵保护条例.lean#L216)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点保护区经营手续的前置同意。单位或个人申请在重点保护区经营，须在行政主管部门同意后依法办理 -/
+def protectedZoneBusinessProcedure (appliesToOperate keyProtectionZone priorApprovalByHeritageAuthority proceduresCompleted : Bool) : Bool :=
+  appliesToOperate && keyProtectionZone && priorApprovalByHeritageAuthority && proceduresCompleted
+
+theorem protectedZoneBusinessProcedureBoundary :
+    protectedZoneBusinessProcedure true true true true = true ∧ protectedZoneBusinessProcedure true true true false = false := by decide
+
+example : protectedZoneBusinessProcedure true true true true = true := by decide
+example : protectedZoneBusinessProcedure true true true false = false := by decide
 ```
 
 </details>
@@ -1681,6 +2161,33 @@ theorem exactQuotaAvoidsShortfall (coveredEmployer : Bool) :
 
 example : employmentFundTriggered true 1000 16 = true := by decide
 example : employmentFundTriggered true 1000 17 = false := by decide
+```
+
+</details>
+
+> 第二十八条　残疾人持残疾人证免费进入公共文化体育场所、风景区、公园，对盲人、双下肢残疾人、重度智力和精神残疾人，允许一名陪护人员免费进入上述场所。但上述场所举办商业性文体活动时除外。
+
+[第 28 条 · 凭证免费入场和随行陪护限额 · 查看 Lean 形式化](沈阳市残疾人保障条例.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 凭证免费入场和随行陪护限额。持残疾人证进入所列场所免费，特定残疾人允许一名陪护免费；商业性文体活动除外 -/
+def accessibleAdmissionFree (certificate listedVenue commercialEvent : Bool) : Bool :=
+  certificate && listedVenue && !commercialEvent
+
+def companionAdmissionFree (certificate listedVenue commercialEvent coveredDisability : Bool)
+    (companionNumber : Nat) : Bool :=
+  accessibleAdmissionFree certificate listedVenue commercialEvent && coveredDisability &&
+    decide (companionNumber = 1)
+
+theorem companionAdmissionLimit :
+    companionAdmissionFree true true false true 1 = true ∧
+    companionAdmissionFree true true false true 2 = false := by decide
+
+example : accessibleAdmissionFree true true false = true := by decide
+example : accessibleAdmissionFree true true true = false := by decide
 ```
 
 </details>
@@ -2154,6 +2661,69 @@ example : ¬ IsPopularization True True False True :=
 
 </details>
 
+> 第八条　科普工作应面向全体市民，重点是青少年、农村干部群众、企业职工和各级领导干部。
+
+[第 8 条 · 科普工作重点受众 · 查看 Lean 形式化](沈阳市科学技术普及条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普工作重点受众。科普面向全体市民，重点包括青少年、农村干部群众、企业职工和各级领导干部 -/
+def scienceOutreachPriority (resident youngPerson ruralCadreOrResident enterpriseWorker leadingCadre : Bool) : Bool :=
+  resident && (youngPerson || ruralCadreOrResident || enterpriseWorker || leadingCadre)
+
+theorem scienceOutreachPriorityBoundary :
+    scienceOutreachPriority true true true true true = true ∧ scienceOutreachPriority false true true true true = false := by decide
+
+example : scienceOutreachPriority true true true true true = true := by decide
+example : scienceOutreachPriority false true true true true = false := by decide
+```
+
+</details>
+
+> 第二十三条　鼓励高等院校、科研机构、高新技术企业以及其他组织面向青少年开放实验室、研究场所、观测站、技术推广示范基地等，开展科普活动。
+
+[第 23 条 · 向青少年开放场所开展科普的鼓励 · 查看 Lean 形式化](沈阳市科学技术普及条例.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向青少年开放场所开展科普的鼓励。鼓励列明主体向青少年开放科研及示范场所并开展科普活动 -/
+def youthScienceVenueAccessEncouraged (eligibleInstitution listedScienceVenue youthAccess outreachActivity : Bool) : Bool :=
+  eligibleInstitution && listedScienceVenue && youthAccess && outreachActivity
+
+theorem youthScienceVenueAccessEncouragedBoundary :
+    youthScienceVenueAccessEncouraged true true true true = true ∧ youthScienceVenueAccessEncouraged true true true false = false := by decide
+
+example : youthScienceVenueAccessEncouraged true true true true = true := by decide
+example : youthScienceVenueAccessEncouraged true true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　专门从事科普工作的人员及中小学科技辅导教师为专职科普工作者。其他从事科普工作的人员为兼职科普工作者。
+
+[第 28 条 · 专职科普工作者定义 · 查看 Lean 形式化](沈阳市科学技术普及条例.lean#L88)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专职科普工作者定义。专门从事科普者和中小学科技辅导教师归专职 -/
+def fullTimeOutreachWorker (dedicatedOutreachWorker primarySecondaryScienceAdviser : Bool) : Bool :=
+  dedicatedOutreachWorker || primarySecondaryScienceAdviser
+
+theorem fullTimeOutreachWorkerBoundary :
+    fullTimeOutreachWorker true true = true ∧ fullTimeOutreachWorker false false = false := by decide
+
+example : fullTimeOutreachWorker true true = true := by decide
+example : fullTimeOutreachWorker false false = false := by decide
+```
+
+</details>
+
 > 第二十九条　科普工作者享有下列权利：（一）依法创办或者参加科普组织，自主开展科普活动；（二）向有关部门申请科普项目经费；（三）专职科普工作者按照有关规定参加相应系列的专业技术职称评审时，其科普著作、论文和其他科普优秀成果，应当作为晋升专业技术职称的依据之一；兼职科普工作者的科普著作、论文和其他科普优秀成果，应当作为晋升专业技术职称的参考条件；（四）参加专业技术培训，提高工作水平；（五）向有关部门提出科普工作意见和建议。
 
 [第 29 条 · 第三项专职科普工作者职称评审 · 查看 Lean 形式化](沈阳市科学技术普及条例.lean#L31)
@@ -2176,6 +2746,27 @@ example : FullTimeAchievementBasisRequired True True True :=
   ⟨trivial, trivial, trivial⟩
 example : ¬ FullTimeAchievementBasisRequired True True False :=
   fullTimeAchievementRuleRequiresCoveredAchievement True True False id
+```
+
+</details>
+
+> 第三十四条　科普场所开展科普活动按文化事业管理，可获得专项经费资助和活动经费；接受合法捐赠；申请科普专题项目。
+
+[第 34 条 · 科普场所可取得资助捐赠和申请项目 · 查看 Lean 形式化](沈阳市科学技术普及条例.lean#L102)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普场所可取得资助捐赠和申请项目。开展科普活动的场所按文化事业管理，可获得经费、接受合法捐赠或申请专题项目 -/
+def scienceVenueSupport (scienceOutreachVenue outreachActivity earmarkedSupport lawfulDonation projectApplication : Bool) : Bool :=
+  scienceOutreachVenue && outreachActivity && (earmarkedSupport || lawfulDonation || projectApplication)
+
+theorem scienceVenueSupportBoundary :
+    scienceVenueSupport true true true true true = true ∧ scienceVenueSupport true false true true true = false := by decide
+
+example : scienceVenueSupport true true true true true = true := by decide
+example : scienceVenueSupport true false true true true = false := by decide
 ```
 
 </details>
@@ -2324,15 +2915,15 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [沈阳历史文化名城保护条例](原文/沈阳历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9f8f13abd) | 37 | [1](沈阳历史文化名城保护条例.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L12) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L138) · [第 10 条 · 义务](行为规范001.lean#L142) · [第 11 条 · 事前履责分支核对](条文补录3701.lean#L12) · [第 12 条 · 分句条件禁止](条文补录601.lean#L14) · [13](沈阳历史文化名城保护条例.lean#L24) · [第 14 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [15](沈阳历史文化名城保护条例.lean#L42) · [第 16 条 · 制定编制主体](条文补录2201.lean#L12) · [第 17 条 · 会同分工核对](条文补录4401.lean#L12) · [第 18 条 · 禁止行为](条文补录001.lean#L14) · [第 19 条 · 规定要求核对](条文补录1401.lean#L13) · [第 20 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 21 条 · 阶段义务](条文补录501.lean#L15) · [第 22 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [24](沈阳历史文化名城保护条例.lean#L57) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 26 条 · 义务](行为规范001.lean#L146) · [第 27 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 28 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 29 条 · 分句条件义务](条文补录601.lean#L40) · [第 30 条 · 支持事项](条文补录1501.lean#L26) · [第 31 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 32 条 · 罚款区间](条文补录001.lean#L27) · [第 33 条 · 罚款区间](条文补录001.lean#L40) · [第 34 条 · 罚款区间](条文补录001.lean#L53) · [第 35 条 · 罚款区间](数值规则.lean#L11) · [第 36 条 · 条件许可行为](条文补录901.lean#L12) · [第 37 条 · 施行日](条文补录14202.lean#L14) |
 | [沈阳市义务教育条例](原文/沈阳市义务教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612805c5a0476d) | 36 | [1](沈阳市义务教育条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 职责分工事项](条文补录801.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 9 条 · 周期办理](条文补录1201.lean#L13) · [第 10 条 · 并列义务](条文补录401.lean#L15) · [第 11 条 · 并列义务](条文补录401.lean#L28) · [第 12 条 · 年满周岁](条文补录101.lean#L13) · [第 13 条 · 条件义务](条文补录401.lean#L41) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 15 条 · 组织活动](条文补录1701.lean#L12) · [第 16 条 · 并列两项任务](条文补录1101.lean#L13) · [第 17 条 · 加强工作](条文补录1701.lean#L25) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 19 条 · 办理程度核对](条文补录2501.lean#L26) · [第 20 条 · 义务](行为规范001.lean#L16) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 23 条 · 阶段义务](条文补录501.lean#L28) · [第 24 条 · 批准或同意等前提](条文补录501.lean#L41) · [第 25 条 · 条件义务](条文补录401.lean#L54) · [第 26 条 · 加强工作](条文补录1701.lean#L38) · [第 27 条 · 义务](行为规范001.lean#L20) · [第 28 条 · 村居委员会职责](条文补录701.lean#L14) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 30 条 · 并列两项任务](条文补录1101.lean#L26) · [第 31 条 · 限期指令核对](条文补录2601.lean#L12) · [第 32 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 33 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [34](沈阳市义务教育条例.lean#L24) · [第 35 条 · 责令改正事项核对](条文补录8901.lean#L11) · [第 36 条 · 施行日](条文补录14202.lean#L28) |
-| [沈阳市优化营商环境条例](原文/沈阳市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c60de891a226b) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 4 条 · 并列三项任务](条文补录1101.lean#L39) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 8 条 · 鼓励事项](条文补录1501.lean#L40) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 10 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 11 条 · 实施事项](条文补录1701.lean#L51) · [第 12 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 13 条 · 支持职责核对](条文补录2801.lean#L26) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 15 条 · 并列三项任务](条文补录1101.lean#L52) · [第 16 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 18 条 · 义务与禁止](条文补录601.lean#L53) · [第 19 条 · 义务与禁止](条文补录601.lean#L66) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 21 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [26](沈阳市优化营商环境条例.lean#L11) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 28 条 · 但书及除外情形与一般规则](条文补录23301.lean#L8) · [第 29 条 · 并列工作原则逐项记录](条文补录11101.lean#L12) · [第 30 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 31 条 · 义务](行为规范001.lean#L153) · [第 32 条 · 条件义务](条文补录401.lean#L67) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 34 条 · 并列义务](条文补录401.lean#L80) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L90) · [36](沈阳市优化营商环境条例.lean#L31) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 38 条 · 社会公开](条文补录1201.lean#L26) · [第 39 条 · 可选办理方式](条文补录3101.lean#L12) · [第 40 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L157) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L161) · [第 44 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 46 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 47 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 48 条 · 编制文件](条文补录1601.lean#L129) · [第 49 条 · 健全或完善事项](条文补录1601.lean#L142) · [第 50 条 · 并列依据核对](条文补录2301.lean#L12) · [51](沈阳市优化营商环境条例.lean#L54) · [第 52 条 · 健全或完善事项](条文补录1601.lean#L155) · [第 53 条 · 加强工作](条文补录1701.lean#L64) · [第 54 条 · 并列四项任务](条文补录1101.lean#L65) · [第 55 条 · 并列三项任务](条文补录1101.lean#L78) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 57 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 59 条 · 法律法规转致](条文补录1001.lean#L26) · [第 60 条 · 施行日](条文补录001.lean#L66) |
-| [沈阳市住房公积金管理条例](原文/沈阳市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f7ace83831) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 3 条 · 地域和事项](条文补录301.lean#L30) · [第 4 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 7 条 · 并列主体权利核对](条文补录5401.lean#L11) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 9 条 · 日数余量](条文补录001.lean#L79) · [第 10 条 · 期限余量](数值规则.lean#L24) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 13 条 · 日数余量](条文补录001.lean#L92) · [第 14 条 · 义务与禁止](条文补录601.lean#L79) · [15](沈阳市住房公积金管理条例.lean#L11) · [第 16 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 17 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 19 条 · 日数余量](条文补录001.lean#L105) · [第 20 条 · 日数余量](条文补录001.lean#L119) · [第 21 条 · 日数余量](条文补录001.lean#L132) · [第 22 条 · 日数余量](条文补录001.lean#L145) · [第 23 条 · 日数余量](条文补录001.lean#L158) · [第 24 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 25 条 · 日数余量](条文补录001.lean#L171) · [第 26 条 · 日数余量](条文补录001.lean#L184) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 29 条 · 义务](行为规范001.lean#L168) · [第 30 条 · 逐年办理](条文补录1201.lean#L39) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 32 条 · 条件许可行为](条文补录901.lean#L25) · [第 33 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 34 条 · 日数余量](条文补录001.lean#L197) · [第 35 条 · 罚款区间](条文补录001.lean#L210) · [第 36 条 · 条件许可行为](条文补录901.lean#L38) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 38 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 39 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 40 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 41 条 · 追责前提及认定核对](条文补录13701.lean#L29) · [第 42 条 · 施行日](条文补录14202.lean#L42) |
+| [沈阳市优化营商环境条例](原文/沈阳市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c60de891a226b) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 4 条 · 并列三项任务](条文补录1101.lean#L39) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 8 条 · 鼓励事项](条文补录1501.lean#L40) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 10 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 11 条 · 实施事项](条文补录1701.lean#L51) · [第 12 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 13 条 · 支持职责核对](条文补录2801.lean#L26) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 15 条 · 并列三项任务](条文补录1101.lean#L52) · [第 16 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 18 条 · 义务与禁止](条文补录601.lean#L53) · [第 19 条 · 义务与禁止](条文补录601.lean#L66) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 21 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L77) · [24](沈阳市优化营商环境条例.lean#L97) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [26](沈阳市优化营商环境条例.lean#L11) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 28 条 · 但书及除外情形与一般规则](条文补录23301.lean#L8) · [第 29 条 · 并列工作原则逐项记录](条文补录11101.lean#L12) · [第 30 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 31 条 · 义务](行为规范001.lean#L153) · [第 32 条 · 条件义务](条文补录401.lean#L67) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 34 条 · 并列义务](条文补录401.lean#L80) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L90) · [36](沈阳市优化营商环境条例.lean#L31) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 38 条 · 社会公开](条文补录1201.lean#L26) · [第 39 条 · 可选办理方式](条文补录3101.lean#L12) · [第 40 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L157) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L161) · [第 44 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 46 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 47 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 48 条 · 编制文件](条文补录1601.lean#L129) · [第 49 条 · 健全或完善事项](条文补录1601.lean#L142) · [第 50 条 · 并列依据核对](条文补录2301.lean#L12) · [51](沈阳市优化营商环境条例.lean#L54) · [第 52 条 · 健全或完善事项](条文补录1601.lean#L155) · [第 53 条 · 加强工作](条文补录1701.lean#L64) · [第 54 条 · 并列四项任务](条文补录1101.lean#L65) · [第 55 条 · 并列三项任务](条文补录1101.lean#L78) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 57 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 59 条 · 法律法规转致](条文补录1001.lean#L26) · [第 60 条 · 施行日](条文补录001.lean#L66) |
+| [沈阳市住房公积金管理条例](原文/沈阳市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f7ace83831) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 3 条 · 地域和事项](条文补录301.lean#L30) · [第 4 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L26) · [6](沈阳市住房公积金管理条例.lean#L39) · [第 7 条 · 并列主体权利核对](条文补录5401.lean#L11) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 9 条 · 日数余量](条文补录001.lean#L79) · [第 10 条 · 期限余量](数值规则.lean#L24) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [12](沈阳市住房公积金管理条例.lean#L58) · [第 13 条 · 日数余量](条文补录001.lean#L92) · [第 14 条 · 义务与禁止](条文补录601.lean#L79) · [15](沈阳市住房公积金管理条例.lean#L11) · [第 16 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 17 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 19 条 · 日数余量](条文补录001.lean#L105) · [第 20 条 · 日数余量](条文补录001.lean#L119) · [第 21 条 · 日数余量](条文补录001.lean#L132) · [第 22 条 · 日数余量](条文补录001.lean#L145) · [第 23 条 · 日数余量](条文补录001.lean#L158) · [第 24 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 25 条 · 日数余量](条文补录001.lean#L171) · [第 26 条 · 日数余量](条文补录001.lean#L184) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 29 条 · 义务](行为规范001.lean#L168) · [第 30 条 · 逐年办理](条文补录1201.lean#L39) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 32 条 · 条件许可行为](条文补录901.lean#L25) · [第 33 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 34 条 · 日数余量](条文补录001.lean#L197) · [第 35 条 · 罚款区间](条文补录001.lean#L210) · [第 36 条 · 条件许可行为](条文补录901.lean#L38) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 38 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 39 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 40 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 41 条 · 追责前提及认定核对](条文补录13701.lean#L29) · [第 42 条 · 施行日](条文补录14202.lean#L42) |
 | [沈阳市促进中小企业发展条例](原文/沈阳市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612800b6c2421b) | 40 | [1](沈阳市促进中小企业发展条例.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 义务](行为规范001.lean#L27) · [第 6 条 · 义务](行为规范001.lean#L31) · [第 7 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 8 条 · 并列三项任务](条文补录1101.lean#L91) · [第 9 条 · 并列义务](条文补录401.lean#L93) · [10](沈阳市促进中小企业发展条例.lean#L24) · [第 11 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 13 条 · 鼓励事项](条文补录1501.lean#L68) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 15 条 · 鼓励事项](条文补录1501.lean#L82) · [第 16 条 · 鼓励事项](条文补录1501.lean#L96) · [第 17 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 18 条 · 加强工作](条文补录1701.lean#L77) · [第 19 条 · 义务](行为规范001.lean#L39) · [20](沈阳市促进中小企业发展条例.lean#L42) · [第 21 条 · 鼓励事项](条文补录1501.lean#L110) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 25 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [第 26 条 · 鼓励事项](条文补录1501.lean#L138) · [第 27 条 · 支持事项](条文补录1501.lean#L152) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 29 条 · 义务](行为规范001.lean#L43) · [第 30 条 · 义务](行为规范001.lean#L47) · [第 31 条 · 义务](行为规范001.lean#L51) · [第 32 条 · 两项措施逐项核对](条文补录10401.lean#L69) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 35 条 · 鼓励事项](条文补录1501.lean#L166) · [第 36 条 · 并列五项任务](条文补录1101.lean#L104) · [第 37 条 · 按项核对明列禁止](条文补录9301.lean#L46) · [第 38 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 39 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 40 条 · 施行日](条文补录14202.lean#L56) |
-| [沈阳市公路路政管理条例](原文/沈阳市公路路政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e7e251db1) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L62) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L86) · [第 5 条 · 并列原则核对](条文补录1401.lean#L39) · [第 6 条 · 义务](行为规范001.lean#L175) · [第 7 条 · 决定审批主体](条文补录2201.lean#L25) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 9 条 · 禁止行为](条文补录001.lean#L223) · [第 10 条 · 禁止](行为规范001.lean#L179) · [第 11 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 12 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L30) · [第 13 条 · 条件义务](条文补录401.lean#L119) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L118) · [15](沈阳市公路路政管理条例.lean#L11) · [第 16 条 · 及时办理](条文补录1201.lean#L52) · [第 17 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 18 条 · 提前量](条文补录101.lean#L37) · [第 19 条 · 地方文件明列术语与完整释义](条文补录24001.lean#L12) · [第 20 条 · 禁止](行为规范001.lean#L183) · [第 21 条 · 禁止](行为规范001.lean#L187) · [第 23 条 · 数量下限](条文补录101.lean#L48) · [第 24 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 25 条 · 数量下限](条文补录101.lean#L59) · [第 26 条 · 罚款上限](条文补录101.lean#L70) · [第 27 条 · 罚款区间](条文补录001.lean#L237) · [第 28 条 · 罚款区间](条文补录001.lean#L250) · [第 29 条 · 罚款区间](数值规则.lean#L37) · [第 30 条 · 罚款区间](条文补录001.lean#L263) · [第 31 条 · 罚款区间](条文补录001.lean#L276) · [第 32 条 · 罚款区间](条文补录001.lean#L289) · [第 33 条 · 罚款区间](条文补录001.lean#L302) · [第 34 条 · 罚款区间](条文补录001.lean#L315) · [第 35 条 · 罚款区间](条文补录001.lean#L328) · [第 36 条 · 罚款区间](条文补录001.lean#L341) · [第 37 条 · 处理依据转引核对](条文补录14201.lean#L11) · [第 38 条 · 罚款区间](条文补录001.lean#L354) · [第 39 条 · 罚款区间](条文补录001.lean#L367) · [第 40 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L78) · [43](沈阳市公路路政管理条例.lean#L28) · [第 44 条 · 施行日](条文补录14202.lean#L84) |
+| [沈阳市公路路政管理条例](原文/沈阳市公路路政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e7e251db1) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L62) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L86) · [第 5 条 · 并列原则核对](条文补录1401.lean#L39) · [第 6 条 · 义务](行为规范001.lean#L175) · [第 7 条 · 决定审批主体](条文补录2201.lean#L25) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 9 条 · 禁止行为](条文补录001.lean#L223) · [第 10 条 · 禁止](行为规范001.lean#L179) · [第 11 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 12 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L30) · [第 13 条 · 条件义务](条文补录401.lean#L119) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L118) · [15](沈阳市公路路政管理条例.lean#L11) · [第 16 条 · 及时办理](条文补录1201.lean#L52) · [第 17 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 18 条 · 提前量](条文补录101.lean#L37) · [第 19 条 · 地方文件明列术语与完整释义](条文补录24001.lean#L12) · [第 20 条 · 禁止](行为规范001.lean#L183) · [第 21 条 · 禁止](行为规范001.lean#L187) · [22](沈阳市公路路政管理条例.lean#L54) · [第 23 条 · 数量下限](条文补录101.lean#L48) · [第 24 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 25 条 · 数量下限](条文补录101.lean#L59) · [第 26 条 · 罚款上限](条文补录101.lean#L70) · [第 27 条 · 罚款区间](条文补录001.lean#L237) · [第 28 条 · 罚款区间](条文补录001.lean#L250) · [第 29 条 · 罚款区间](数值规则.lean#L37) · [第 30 条 · 罚款区间](条文补录001.lean#L263) · [第 31 条 · 罚款区间](条文补录001.lean#L276) · [第 32 条 · 罚款区间](条文补录001.lean#L289) · [第 33 条 · 罚款区间](条文补录001.lean#L302) · [第 34 条 · 罚款区间](条文补录001.lean#L315) · [第 35 条 · 罚款区间](条文补录001.lean#L328) · [第 36 条 · 罚款区间](条文补录001.lean#L341) · [第 37 条 · 处理依据转引核对](条文补录14201.lean#L11) · [第 38 条 · 罚款区间](条文补录001.lean#L354) · [第 39 条 · 罚款区间](条文补录001.lean#L367) · [第 40 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L78) · [43](沈阳市公路路政管理条例.lean#L28) · [第 44 条 · 施行日](条文补录14202.lean#L84) |
 | [沈阳市养犬管理条例](原文/沈阳市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810d51e513e) | 24 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 4 条 · 协助职责核对](条文补录2801.lean#L52) · [第 5 条 · 义务](行为规范001.lean#L194) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 7 条 · 主体权利行使](条文补录901.lean#L51) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 10 条 · 日数余量](条文补录001.lean#L380) · [第 11 条 · 工作日数余量](条文补录001.lean#L393) · [第 12 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 13 条 · 决定审批主体](条文补录2201.lean#L38) · [第 14 条 · 期限余量](数值规则.lean#L50) · [第 15 条 · 日数余量](条文补录001.lean#L406) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 17 条 · 立即办理](条文补录1201.lean#L65) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 19 条 · 单独分句中的选择办理](条文补录16401.lean#L11) · [20](沈阳市养犬管理条例.lean#L11) · [第 21 条 · 任一情形](条文补录001.lean#L419) · [第 22 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 24 条 · 施行日](条文补录14202.lean#L98) |
 | [沈阳市再生资源回收利用管理条例](原文/沈阳市再生资源回收利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fab8a83b90) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 3 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 5 条 · 并列原则核对](条文补录1401.lean#L52) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 7 条 · 义务](行为规范001.lean#L201) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L205) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L169) · [12](沈阳市再生资源回收利用管理条例.lean#L11) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 15 条 · 分项义务](条文补录301.lean#L78) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 17 条 · 分项义务](条文补录301.lean#L93) · [第 18 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 19 条 · 数量下限](条文补录101.lean#L81) · [第 20 条 · 标准规范核对](条文补录1401.lean#L65) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 23 条 · 并列四项任务](条文补录1101.lean#L117) · [第 24 条 · 鼓励事项](条文补录1501.lean#L194) · [第 25 条 · 日数余量](条文补录001.lean#L432) · [第 26 条 · 义务](行为规范001.lean#L209) · [第 27 条 · 符合要求核对](条文补录3801.lean#L12) · [第 28 条 · 并列两项任务](条文补录1101.lean#L130) · [第 29 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L213) · [第 31 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 32 条 · 罚款区间](条文补录001.lean#L445) · [第 33 条 · 同版引款前件](条文补录10201.lean#L12) · [第 34 条 · 罚款区间](条文补录001.lean#L458) · [第 35 条 · 罚款区间](条文补录001.lean#L471) · [第 36 条 · 罚款区间](数值规则.lean#L63) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 39 条 · 施行日](条文补录14202.lean#L112) |
 | [沈阳市制定地方性法规条例](原文/沈阳市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196b3cbd14108ff) | 77 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 10 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 13 条 · 并列措施记录核对](条文补录11101.lean#L29) · [第 14 条 · 衔接关系核对](条文补录2701.lean#L51) · [第 15 条 · 办理程度核对](条文补录2501.lean#L52) · [第 16 条 · 主体许可行为](条文补录901.lean#L64) · [第 17 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 18 条 · 行动时效性核对](条文补录2501.lean#L65) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 20 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 22 条 · 决定审批主体](条文补录2201.lean#L51) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 24 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 25 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 26 条 · 决定审批主体](条文补录2201.lean#L64) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 28 条 · 过半数](条文补录101.lean#L92) · [第 29 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 30 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 31 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 32 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 33 条 · 条件义务](条文补录401.lean#L158) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 35 条 · 阶段义务](条文补录501.lean#L54) · [第 36 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 37 条 · 条件许可行为](条文补录901.lean#L77) · [第 38 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 39 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 40 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 41 条 · 阶段义务](条文补录501.lean#L67) · [第 42 条 · 派员职责核对](条文补录2801.lean#L78) · [第 43 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 44 条 · 条件义务](条文补录401.lean#L171) · [第 45 条 · 过半数](条文补录101.lean#L106) · [第 46 条 · 可选办理方式](条文补录3101.lean#L68) · [第 47 条 · 阶段义务](条文补录501.lean#L80) · [第 48 条 · 报告报送要求](条文补录2401.lean#L11) · [49](沈阳市制定地方性法规条例.lean#L13) · [第 50 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 51 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 52 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 53 条 · 可选决策程序](条文补录3101.lean#L82) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 55 条 · 及时办理](条文补录1201.lean#L78) · [第 56 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 57 条 · 登记备案要求](条文补录2401.lean#L24) · [第 58 条 · 择一事由和适用性核对](条文补录7901.lean#L33) · [第 59 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 60 条 · 决定审批主体](条文补录2201.lean#L77) · [第 61 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 62 条 · 过半数](条文补录101.lean#L121) · [第 63 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 64 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 65 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L12) · [第 66 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 67 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 68 条 · 未通过议案重新提出](条文补录18601.lean#L26) · [第 69 条 · 可选办理方式](条文补录3101.lean#L96) · [第 70 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 71 条 · 符合要求核对](条文补录3801.lean#L26) · [第 72 条 · 主体许可行为](条文补录901.lean#L90) · [第 73 条 · 义务](行为规范001.lean#L231) · [第 74 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 75 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 76 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 77 条 · 施行日](条文补录14202.lean#L140) |
-| [沈阳市劳动争议调解条例](原文/沈阳市劳动争议调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128232a126534) | 35 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 4 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 6 条 · 协助职责核对](条文补录2801.lean#L91) · [第 7 条 · 按项核对可选方式](条文补录9301.lean#L63) · [第 8 条 · 义务](行为规范001.lean#L238) · [9](沈阳市劳动争议调解条例.lean#L11) · [第 10 条 · 整句前提与选择办理](条文补录27101.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L242) · [第 12 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 13 条 · 适用语境与选择办理](条文补录14204.lean#L11) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 15 条 · 周期办理](条文补录1201.lean#L91) · [第 16 条 · 条件义务](条文补录401.lean#L184) · [第 18 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L110) · [第 20 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 21 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 23 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 24 条 · 日数余量](条文补录001.lean#L520) · [第 25 条 · 分项义务](条文补录301.lean#L125) · [第 26 条 · 期限余量](数值规则.lean#L91) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 28 条 · 日数余量](条文补录001.lean#L533) · [第 29 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L246) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 32 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 35 条 · 施行日](条文补录14202.lean#L154) |
-| [沈阳市地铁建设与运营管理条例](原文/沈阳市地铁建设与运营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b41dc007b) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L161) · [第 3 条 · 义务](行为规范001.lean#L253) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 6 条 · 并列原则核对](条文补录1401.lean#L91) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 8 条 · 规划方案核对](条文补录1401.lean#L104) · [第 9 条 · 报请批准或通过与结果记录](条文补录14805.lean#L13) · [第 10 条 · 当时履责分支核对](条文补录3701.lean#L110) · [第 11 条 · 禁止行为与对象同案核对](条文补录7601.lean#L124) · [第 12 条 · 统筹职责核对](条文补录2801.lean#L117) · [第 14 条 · 分句条件义务](条文补录601.lean#L170) · [第 15 条 · 行动合法性核对](条文补录2501.lean#L91) · [16](沈阳市地铁建设与运营管理条例.lean#L11) · [第 17 条 · 分句条件义务](条文补录601.lean#L183) · [第 18 条 · 义务](行为规范001.lean#L257) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L196) · [20](沈阳市地铁建设与运营管理条例.lean#L28) · [第 21 条 · 数量下限](条文补录101.lean#L145) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 23 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 24 条 · 事前手续条件分支](条文补录3501.lean#L27) · [第 25 条 · 义务](行为规范001.lean#L261) · [第 26 条 · 义务](行为规范001.lean#L265) · [第 27 条 · 义务](行为规范001.lean#L269) · [第 28 条 · 义务](行为规范001.lean#L273) · [第 29 条 · 清单义务适用](条文补录2001.lean#L27) · [第 30 条 · 义务](行为规范001.lean#L277) · [第 31 条 · 义务与禁止](条文补录601.lean#L209) · [第 32 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 33 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L45) · [第 34 条 · 义务](行为规范001.lean#L281) · [第 35 条 · 制度建设动作核对](条文补录7201.lean#L26) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 38 条 · 阶段义务](条文补录501.lean#L106) · [第 39 条 · 禁止行为](条文补录001.lean#L598) · [第 40 条 · 义务](行为规范001.lean#L285) · [第 41 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 42 条 · 提前量](条文补录101.lean#L158) · [第 43 条 · 完整引文语境下的选择办理](条文补录17801.lean#L29) · [第 44 条 · 制定文件](条文补录1601.lean#L311) · [第 45 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 46 条 · 立即办理](条文补录1201.lean#L117) · [第 47 条 · 罚款区间](条文补录001.lean#L617) · [第 48 条 · 罚款区间](条文补录001.lean#L630) · [第 49 条 · 完整前件与可选分支](条文补录14801.lean#L11) · [第 50 条 · 分句明示条件·完整前件与行权分支](条文补录16101.lean#L45) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 52 条 · 罚款区间](数值规则.lean#L130) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 54 条 · 施行日](条文补录14202.lean#L196) |
+| [沈阳市劳动争议调解条例](原文/沈阳市劳动争议调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128232a126534) | 35 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 4 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 6 条 · 协助职责核对](条文补录2801.lean#L91) · [第 7 条 · 按项核对可选方式](条文补录9301.lean#L63) · [第 8 条 · 义务](行为规范001.lean#L238) · [9](沈阳市劳动争议调解条例.lean#L11) · [第 10 条 · 整句前提与选择办理](条文补录27101.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L242) · [第 12 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 13 条 · 适用语境与选择办理](条文补录14204.lean#L11) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 15 条 · 周期办理](条文补录1201.lean#L91) · [第 16 条 · 条件义务](条文补录401.lean#L184) · [17](沈阳市劳动争议调解条例.lean#L48) · [第 18 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L110) · [第 20 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 21 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 23 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 24 条 · 日数余量](条文补录001.lean#L520) · [第 25 条 · 分项义务](条文补录301.lean#L125) · [第 26 条 · 期限余量](数值规则.lean#L91) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 28 条 · 日数余量](条文补录001.lean#L533) · [第 29 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L246) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 32 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 35 条 · 施行日](条文补录14202.lean#L154) |
+| [沈阳市地铁建设与运营管理条例](原文/沈阳市地铁建设与运营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b41dc007b) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L161) · [第 3 条 · 义务](行为规范001.lean#L253) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 6 条 · 并列原则核对](条文补录1401.lean#L91) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 8 条 · 规划方案核对](条文补录1401.lean#L104) · [第 9 条 · 报请批准或通过与结果记录](条文补录14805.lean#L13) · [第 10 条 · 当时履责分支核对](条文补录3701.lean#L110) · [第 11 条 · 禁止行为与对象同案核对](条文补录7601.lean#L124) · [第 12 条 · 统筹职责核对](条文补录2801.lean#L117) · [13](沈阳市地铁建设与运营管理条例.lean#L55) · [第 14 条 · 分句条件义务](条文补录601.lean#L170) · [第 15 条 · 行动合法性核对](条文补录2501.lean#L91) · [16](沈阳市地铁建设与运营管理条例.lean#L11) · [第 17 条 · 分句条件义务](条文补录601.lean#L183) · [第 18 条 · 义务](行为规范001.lean#L257) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L196) · [20](沈阳市地铁建设与运营管理条例.lean#L28) · [第 21 条 · 数量下限](条文补录101.lean#L145) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 23 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 24 条 · 事前手续条件分支](条文补录3501.lean#L27) · [第 25 条 · 义务](行为规范001.lean#L261) · [第 26 条 · 义务](行为规范001.lean#L265) · [第 27 条 · 义务](行为规范001.lean#L269) · [第 28 条 · 义务](行为规范001.lean#L273) · [第 29 条 · 清单义务适用](条文补录2001.lean#L27) · [第 30 条 · 义务](行为规范001.lean#L277) · [第 31 条 · 义务与禁止](条文补录601.lean#L209) · [第 32 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 33 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L45) · [第 34 条 · 义务](行为规范001.lean#L281) · [第 35 条 · 制度建设动作核对](条文补录7201.lean#L26) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 38 条 · 阶段义务](条文补录501.lean#L106) · [第 39 条 · 禁止行为](条文补录001.lean#L598) · [第 40 条 · 义务](行为规范001.lean#L285) · [第 41 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 42 条 · 提前量](条文补录101.lean#L158) · [第 43 条 · 完整引文语境下的选择办理](条文补录17801.lean#L29) · [第 44 条 · 制定文件](条文补录1601.lean#L311) · [第 45 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 46 条 · 立即办理](条文补录1201.lean#L117) · [第 47 条 · 罚款区间](条文补录001.lean#L617) · [第 48 条 · 罚款区间](条文补录001.lean#L630) · [第 49 条 · 完整前件与可选分支](条文补录14801.lean#L11) · [第 50 条 · 分句明示条件·完整前件与行权分支](条文补录16101.lean#L45) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 52 条 · 罚款区间](数值规则.lean#L130) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 54 条 · 施行日](条文补录14202.lean#L196) |
 | [沈阳市城乡规划条例](原文/沈阳市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810d95f5143) | 43 | [1](沈阳市城乡规划条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 5 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 7 条 · 组织实施主体](条文补录2201.lean#L90) · [第 8 条 · 义务](行为规范001.lean#L292) · [第 9 条 · 并列行为核对](条文补录2301.lean#L40) · [第 10 条 · 数量下限](条文补录101.lean#L172) · [第 11 条 · 期限余量](数值规则.lean#L143) · [第 12 条 · 行动优先性核对](条文补录2501.lean#L104) · [第 13 条 · 办理程度核对](条文补录2501.lean#L117) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 15 条 · 规划方案核对](条文补录1401.lean#L117) · [16](沈阳市城乡规划条例.lean#L24) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 18 条 · 日数余量](条文补录001.lean#L647) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 20 条 · 分句条件义务](条文补录601.lean#L222) · [第 21 条 · 办理程度核对](条文补录2501.lean#L130) · [第 22 条 · 阶段义务](条文补录501.lean#L119) · [第 23 条 · 阶段义务](条文补录501.lean#L132) · [第 24 条 · 事前履责分支核对](条文补录3701.lean#L124) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 26 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 28 条 · 任一情形](条文补录001.lean#L660) · [第 29 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 30 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 32 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 33 条 · 条件下的义务与禁止](条文补录601.lean#L235) · [第 34 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 35 条 · 逐年办理](条文补录1201.lean#L130) · [第 36 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 38 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 39 条 · 列举情形之一](条文补录301.lean#L177) · [第 40 条 · 分句条件义务](条文补录601.lean#L248) · [第 41 条 · 任一情形](条文补录001.lean#L673) · [第 42 条 · 数量下限](条文补录101.lean#L183) · [第 43 条 · 施行日](条文补录14202.lean#L210) |
 | [沈阳市城市地下空间开发利用管理条例](原文/沈阳市城市地下空间开发利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191a72faea70b93) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L53) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L46) · [第 4 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 5 条 · 加强工作](条文补录1701.lean#L90) · [第 6 条 · 直接负责事项](条文补录801.lean#L191) · [第 7 条 · 同句分段核对义务与义务](条文补录15002.lean#L12) · [第 8 条 · 鼓励事项](条文补录1501.lean#L236) · [第 9 条 · 义务](行为规范001.lean#L325) · [第 10 条 · 并列原则核对](条文补录1401.lean#L143) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 13 条 · 并列行为核对](条文补录2301.lean#L54) · [第 14 条 · 前件合读与禁止行为](条文补录15301.lean#L155) · [第 15 条 · 鼓励事项](条文补录1501.lean#L250) · [第 16 条 · 规定要求核对](条文补录1401.lean#L156) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 18 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [21](沈阳市城市地下空间开发利用管理条例.lean#L11) · [第 22 条 · 符合要求核对](条文补录3801.lean#L54) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 并列行为核对](条文补录2301.lean#L82) · [第 25 条 · 条件义务](条文补录401.lean#L262) · [第 26 条 · 明示途径核对](条文补录2701.lean#L129) · [第 27 条 · 分项义务](条文补录301.lean#L290) · [第 28 条 · 及时办理](条文补录1201.lean#L182) · [第 29 条 · 义务](行为规范001.lean#L329) · [第 30 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 31 条 · 分项禁止](条文补录301.lean#L309) · [第 32 条 · 制定文件](条文补录1601.lean#L350) · [第 33 条 · 责令停止事项核对](条文补录8901.lean#L41) · [第 34 条 · 责令限期改正事项核对](条文补录8901.lean#L56) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 36 条 · 施行日](条文补录001.lean#L1067) |
 | [沈阳市城市市容和环境卫生管理条例](原文/沈阳市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a094e4af1675dd) | 70 | [1](沈阳市城市市容和环境卫生管理条例.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 直接负责事项](条文补录801.lean#L206) · [第 4 条 · 决定审批主体](条文补录2201.lean#L129) · [第 5 条 · 并列义务](条文补录401.lean#L275) · [第 6 条 · 办理程度核对](条文补录2501.lean#L169) · [第 7 条 · 组织活动](条文补录1701.lean#L103) · [第 8 条 · 并列主体义务核对](条文补录5401.lean#L25) · [第 9 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L42) · [第 10 条 · 标准规范核对](条文补录1401.lean#L169) · [第 11 条 · 分句条件义务](条文补录601.lean#L352) · [12](沈阳市城市市容和环境卫生管理条例.lean#L24) · [第 13 条 · 及时办理](条文补录1201.lean#L195) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 15 条 · 义务](行为规范001.lean#L336) · [第 16 条 · 禁止](行为规范001.lean#L340) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 19 条 · 履行时间限定核对](条文补录6201.lean#L58) · [第 20 条 · 条件义务](条文补录401.lean#L288) · [第 21 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 22 条 · 及时办理](条文补录1201.lean#L208) · [第 23 条 · 制定文件](条文补录1601.lean#L363) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 26 条 · 并列行为核对](条文补录2301.lean#L96) · [第 27 条 · 标准规范核对](条文补录1401.lean#L182) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 29 条 · 分项义务](条文补录301.lean#L330) · [第 30 条 · 义务](行为规范001.lean#L344) · [第 31 条 · 并列依据核对](条文补录2301.lean#L110) · [第 32 条 · 义务](行为规范001.lean#L348) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L221) · [第 35 条 · 普遍义务](条文补录701.lean#L79) · [第 36 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L62) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L378) · [第 38 条 · 依规办理核对](条文补录3801.lean#L68) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 41 条 · 义务](行为规范001.lean#L352) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 43 条 · 条件义务](条文补录401.lean#L301) · [第 44 条 · 办理管理主体](条文补录2201.lean#L142) · [第 45 条 · 条件义务](条文补录401.lean#L314) · [第 46 条 · 条件义务](条文补录401.lean#L327) · [第 47 条 · 禁止行为](条文补录001.lean#L1080) · [第 48 条 · 罚款区间](条文补录001.lean#L1100) · [第 49 条 · 罚款区间](条文补录001.lean#L1113) · [第 50 条 · 罚款区间](条文补录001.lean#L1126) · [第 51 条 · 倍数罚款](条文补录101.lean#L264) · [第 52 条 · 罚款区间](条文补录001.lean#L1139) · [第 53 条 · 罚款区间](条文补录001.lean#L1152) · [第 54 条 · 罚款区间](数值规则.lean#L184) · [第 55 条 · 倍数罚款](条文补录101.lean#L278) · [第 56 条 · 罚款区间](条文补录001.lean#L1165) · [第 57 条 · 罚款区间](条文补录001.lean#L1178) · [第 58 条 · 罚款区间](条文补录001.lean#L1191) · [第 59 条 · 罚款区间](条文补录001.lean#L1204) · [第 60 条 · 罚款区间](条文补录001.lean#L1217) · [第 61 条 · 罚款区间](条文补录001.lean#L1230) · [第 62 条 · 罚款上限](条文补录101.lean#L292) · [第 63 条 · 限期指令核对](条文补录2601.lean#L26) · [第 64 条 · 罚款区间](条文补录001.lean#L1243) · [第 65 条 · 罚款区间](条文补录001.lean#L1256) · [第 66 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 69 条 · 处理依据转引核对](条文补录13701.lean#L119) · [第 70 条 · 施行日](条文补录14202.lean#L238) |
@@ -2340,24 +2931,24 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [沈阳市城市房屋租赁管理条例](原文/沈阳市城市房屋租赁管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9025239aa) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L236) · [5](沈阳市城市房屋租赁管理条例.lean#L11) · [第 6 条 · 任一情形](条文补录001.lean#L1301) · [第 7 条 · 公示公开要求](条文补录2401.lean#L63) · [第 8 条 · 条件义务](条文补录401.lean#L353) · [第 9 条 · 期限余量](数值规则.lean#L210) · [第 10 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 11 条 · 义务](行为规范001.lean#L370) · [第 12 条 · 义务](行为规范001.lean#L374) · [第 13 条 · 条件许可行为](条文补录901.lean#L116) · [第 14 条 · 任一情形](条文补录001.lean#L1314) · [第 15 条 · 分项义务](条文补录301.lean#L366) · [第 16 条 · 分项义务](条文补录301.lean#L381) · [第 17 条 · 分项义务](条文补录301.lean#L396) · [第 18 条 · 义务](行为规范001.lean#L378) · [第 19 条 · 义务](行为规范001.lean#L382) · [第 20 条 · 条件义务](条文补录401.lean#L366) · [第 21 条 · 义务](行为规范001.lean#L386) · [第 22 条 · 义务](行为规范001.lean#L390) · [第 23 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 24 条 · 任一情形](条文补录001.lean#L1327) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 26 条 · 参照执行与事项核对](条文补录8501.lean#L109) · [第 27 条 · 施行日](条文补录14202.lean#L252) |
 | [沈阳市城市机动车停车条例](原文/沈阳市城市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a8c58442608cf) | 49 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L441) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L63) · [第 4 条 · 义务](行为规范001.lean#L416) · [第 5 条 · 直接负责事项](条文补录801.lean#L251) · [第 6 条 · 义务](行为规范001.lean#L420) · [第 7 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 8 条 · 义务](行为规范001.lean#L424) · [第 9 条 · 义务](行为规范001.lean#L428) · [第 10 条 · 义务](行为规范001.lean#L432) · [第 11 条 · 鼓励事项](条文补录1501.lean#L264) · [第 12 条 · 条件与行为同案核对](条文补录8201.lean#L26) · [第 13 条 · 分句条件义务](条文补录601.lean#L404) · [第 14 条 · 条件许可行为](条文补录901.lean#L155) · [第 15 条 · 数量上限](条文补录101.lean#L303) · [第 16 条 · 条件义务](条文补录401.lean#L379) · [第 17 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L28) · [第 18 条 · 条件许可行为](条文补录901.lean#L168) · [19](沈阳市城市机动车停车条例.lean#L11) · [第 20 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 21 条 · 列举情形之一](条文补录301.lean#L457) · [第 22 条 · 鼓励事项](条文补录1501.lean#L278) · [第 23 条 · 期限余量](数值规则.lean#L236) · [第 24 条 · 分项义务](条文补录301.lean#L477) · [第 25 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 26 条 · 选项和选项分句分别核对](条文补录10301.lean#L60) · [第 27 条 · 义务和选项分句分别核对](条文补录10301.lean#L76) · [第 28 条 · 义务](行为规范001.lean#L436) · [第 29 条 · 禁止](行为规范001.lean#L440) · [第 30 条 · 会同办理](条文补录1201.lean#L299) · [第 31 条 · 条件义务](条文补录401.lean#L392) · [第 32 条 · 主体权利行使](条文补录901.lean#L181) · [第 33 条 · 并列三项任务](条文补录1101.lean#L143) · [第 34 条 · 规定要求核对](条文补录1401.lean#L247) · [35](沈阳市城市机动车停车条例.lean#L27) · [第 36 条 · 规定要求核对](条文补录1401.lean#L260) · [第 37 条 · 擅自行为限制](条文补录1301.lean#L286) · [第 38 条 · 禁止](行为规范001.lean#L444) · [第 39 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L47) · [第 40 条 · 罚款区间](条文补录001.lean#L1444) · [第 41 条 · 罚款区间](条文补录001.lean#L1458) · [第 42 条 · 罚款区间](条文补录001.lean#L1471) · [第 43 条 · 责令事项及前提核对](条文补录13701.lean#L155) · [第 44 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L62) · [第 45 条 · 明示条件分句·追责前提及认定核对](条文补录15501.lean#L65) · [第 46 条 · 条件权利行使](条文补录901.lean#L194) · [第 47 条 · 处罚条件及认定核对](条文补录13701.lean#L173) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 49 条 · 施行日](条文补录001.lean#L1484) |
 | [沈阳市城市社区建设促进条例](原文/沈阳市城市社区建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01847a01bb3c2e68) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L499) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 原则适用核对](条文补录3801.lean#L96) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L415) · [第 6 条 · 直接负责事项](条文补录801.lean#L266) · [第 7 条 · 鼓励事项](条文补录1501.lean#L292) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 10 条 · 义务](行为规范001.lean#L451) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 12 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 13 条 · 结合特定情况办理](条文补录1801.lean#L142) · [第 14 条 · 义务](行为规范001.lean#L455) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 16 条 · 办理程度核对](条文补录2501.lean#L195) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 18 条 · 擅自行为限制](条文补录1301.lean#L299) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L459) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L169) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 24 条 · 鼓励事项](条文补录1501.lean#L306) · [第 25 条 · 并列两项任务](条文补录1101.lean#L156) · [第 26 条 · 可选行为逐份记录核对](条文补录9101.lean#L102) · [第 27 条 · 健全或完善事项](条文补录1601.lean#L441) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L182) · [第 30 条 · 并列义务](条文补录401.lean#L405) · [第 31 条 · 并列两项任务](条文补录1101.lean#L169) · [第 32 条 · 并列两项任务](条文补录1101.lean#L182) · [第 33 条 · 鼓励事项](条文补录1501.lean#L320) · [第 34 条 · 并列义务](条文补录401.lean#L418) · [第 35 条 · 并列三项任务](条文补录1101.lean#L195) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [37](沈阳市城市社区建设促进条例.lean#L11) · [第 38 条 · 施行日](条文补录001.lean#L1497) |
-| [沈阳市城市绿化条例](原文/沈阳市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba41cb4018bc37e21ca0d45) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L515) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 加强工作](条文补录1701.lean#L129) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 义务](行为规范001.lean#L466) · [第 8 条 · 主体许可行为](条文补录901.lean#L207) · [第 9 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 10 条 · 规定要求核对](条文补录1401.lean#L273) · [第 11 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L470) · [第 13 条 · 条件义务](条文补录401.lean#L431) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 15 条 · 阶段义务](条文补录501.lean#L171) · [第 16 条 · 明确事项核对](条文补录3001.lean#L38) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 18 条 · 期限余量](数值规则.lean#L251) · [第 19 条 · 事后履责分支核对](条文补录3701.lean#L166) · [第 20 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 22 条 · 履行方式限定核对](条文补录6201.lean#L74) · [第 23 条 · 并列行为核对](条文补录2301.lean#L138) · [第 24 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 25 条 · 阶段义务](条文补录501.lean#L184) · [第 26 条 · 标准规范核对](条文补录1401.lean#L286) · [第 27 条 · 分句条件义务](条文补录601.lean#L417) · [第 28 条 · 制定编制主体](条文补录2201.lean#L168) · [第 29 条 · 禁止](行为规范001.lean#L474) · [第 30 条 · 禁止](行为规范001.lean#L478) · [第 31 条 · 禁止](行为规范001.lean#L482) · [第 32 条 · 当时履责分支核对](条文补录3701.lean#L180) · [第 33 条 · 条件义务](条文补录401.lean#L444) · [34](沈阳市城市绿化条例.lean#L11) · [第 35 条 · 禁止行为](条文补录001.lean#L1510) · [第 36 条 · 明示的遵守事项与依据](条文补录25501.lean#L9) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L454) · [第 39 条 · 并列三项任务](条文补录1101.lean#L208) · [第 40 条 · 条件义务](条文补录401.lean#L457) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [42](沈阳市城市绿化条例.lean#L30) · [第 43 条 · 办理管理主体](条文补录2201.lean#L181) · [第 44 条 · 责令事项及前提核对](条文补录13701.lean#L191) · [第 45 条 · 分句条件义务](条文补录601.lean#L430) · [第 46 条 · 倍数罚款](条文补录101.lean#L316) · [第 47 条 · 罚款区间](条文补录001.lean#L1531) · [第 48 条 · 分句条件义务](条文补录601.lean#L443) · [第 49 条 · 处分对象及认定核对](条文补录13701.lean#L209) · [第 50 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 52 条 · 施行日](条文补录14202.lean#L266) |
+| [沈阳市城市绿化条例](原文/沈阳市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba41cb4018bc37e21ca0d45) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L515) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 加强工作](条文补录1701.lean#L129) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 义务](行为规范001.lean#L466) · [第 8 条 · 主体许可行为](条文补录901.lean#L207) · [第 9 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 10 条 · 规定要求核对](条文补录1401.lean#L273) · [第 11 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L470) · [第 13 条 · 条件义务](条文补录401.lean#L431) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 15 条 · 阶段义务](条文补录501.lean#L171) · [第 16 条 · 明确事项核对](条文补录3001.lean#L38) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 18 条 · 期限余量](数值规则.lean#L251) · [第 19 条 · 事后履责分支核对](条文补录3701.lean#L166) · [第 20 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 22 条 · 履行方式限定核对](条文补录6201.lean#L74) · [第 23 条 · 并列行为核对](条文补录2301.lean#L138) · [第 24 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 25 条 · 阶段义务](条文补录501.lean#L184) · [第 26 条 · 标准规范核对](条文补录1401.lean#L286) · [第 27 条 · 分句条件义务](条文补录601.lean#L417) · [第 28 条 · 制定编制主体](条文补录2201.lean#L168) · [第 29 条 · 禁止](行为规范001.lean#L474) · [第 30 条 · 禁止](行为规范001.lean#L478) · [第 31 条 · 禁止](行为规范001.lean#L482) · [第 32 条 · 当时履责分支核对](条文补录3701.lean#L180) · [第 33 条 · 条件义务](条文补录401.lean#L444) · [34](沈阳市城市绿化条例.lean#L11) · [第 35 条 · 禁止行为](条文补录001.lean#L1510) · [第 36 条 · 明示的遵守事项与依据](条文补录25501.lean#L9) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L454) · [38](沈阳市城市绿化条例.lean#L55) · [第 39 条 · 并列三项任务](条文补录1101.lean#L208) · [第 40 条 · 条件义务](条文补录401.lean#L457) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [42](沈阳市城市绿化条例.lean#L30) · [第 43 条 · 办理管理主体](条文补录2201.lean#L181) · [第 44 条 · 责令事项及前提核对](条文补录13701.lean#L191) · [第 45 条 · 分句条件义务](条文补录601.lean#L430) · [第 46 条 · 倍数罚款](条文补录101.lean#L316) · [第 47 条 · 罚款区间](条文补录001.lean#L1531) · [第 48 条 · 分句条件义务](条文补录601.lean#L443) · [第 49 条 · 处分对象及认定核对](条文补录13701.lean#L209) · [第 50 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 52 条 · 施行日](条文补录14202.lean#L266) |
 | [沈阳市城市道路管理条例](原文/沈阳市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0d6e896134e) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 4 条 · 分工和明示地域核对](条文补录6801.lean#L25) · [第 5 条 · 原则的逐项及关联记录](条文补录11101.lean#L63) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 组织活动](条文补录1701.lean#L142) · [第 9 条 · 协调关系核对](条文补录2701.lean#L168) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 11 条 · 标准规范核对](条文补录1401.lean#L299) · [第 12 条 · 条件义务](条文补录401.lean#L470) · [第 13 条 · 期限余量](数值规则.lean#L265) · [第 14 条 · 并列行为核对](条文补录2301.lean#L152) · [第 15 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 16 条 · 日数余量](条文补录001.lean#L1549) · [第 17 条 · 办理管理主体](条文补录2201.lean#L194) · [第 18 条 · 条件义务](条文补录401.lean#L483) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 20 条 · 办理程度核对](条文补录2501.lean#L208) · [第 21 条 · 办理管理主体](条文补录2201.lean#L207) · [第 22 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 23 条 · 义务](行为规范001.lean#L489) · [第 24 条 · 阶段义务](条文补录501.lean#L197) · [第 25 条 · 日数余量](条文补录001.lean#L1565) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 27 条 · 禁止行为](条文补录001.lean#L1579) · [第 28 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L66) · [第 29 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 30 条 · 明示必要前提与行为顺序](条文补录23301.lean#L24) · [第 31 条 · 逐项履行和适用性核对](条文补录7901.lean#L67) · [第 32 条 · 条件义务](条文补录401.lean#L496) · [第 33 条 · 逐项履行和适用性核对](条文补录7901.lean#L85) · [第 34 条 · 前件合读与选择办理](条文补录15301.lean#L209) · [35](沈阳市城市道路管理条例.lean#L11) · [第 36 条 · 阶段禁止](条文补录501.lean#L210) · [第 37 条 · 批准或同意等前提](条文补录501.lean#L223) · [第 38 条 · 罚款区间](条文补录001.lean#L1604) · [39](沈阳市城市道路管理条例.lean#L39) · [第 40 条 · 罚款区间](条文补录001.lean#L1617) · [第 41 条 · 罚款区间](条文补录001.lean#L1635) · [第 42 条 · 责令限期改正事项核对](条文补录8901.lean#L71) · [第 43 条 · 明列前提下的处分对象及认定核对](条文补录17101.lean#L29) · [第 44 条 · 条件许可行为](条文补录901.lean#L220) · [第 45 条 · 司法机关追究分支](条文补录1001.lean#L312) · [第 46 条 · 施行日](条文补录14202.lean#L280) |
-| [沈阳市多规合一条例](原文/沈阳市多规合一条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016882b325d1178d) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L151) · [第 4 条 · 分项义务](条文补录301.lean#L531) · [第 5 条 · 分项义务](条文补录301.lean#L553) · [第 6 条 · 直接负责事项](条文补录801.lean#L281) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 8 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 10 条 · 列举首项与共同条件之按项核对办理要求](条文补录18701.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L496) · [第 12 条 · 条件义务](条文补录401.lean#L509) · [第 13 条 · 义务](行为规范001.lean#L500) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L300) · [第 17 条 · 期限余量](数值规则.lean#L278) · [第 18 条 · 分句条件义务](条文补录601.lean#L456) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 20 条 · 义务](行为规范001.lean#L504) · [第 21 条 · 义务](行为规范001.lean#L508) · [第 22 条 · 并列行动分别核对](条文补录6001.lean#L70) · [第 23 条 · 制定编制主体](条文补录2201.lean#L220) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L467) · [第 25 条 · 职责分工事项](条文补录801.lean#L296) · [26](沈阳市多规合一条例.lean#L11) · [第 27 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 28 条 · 义务](行为规范001.lean#L512) · [29](沈阳市多规合一条例.lean#L27) · [第 30 条 · 义务](行为规范001.lean#L516) · [第 31 条 · 义务](行为规范001.lean#L520) · [第 32 条 · 编制文件](条文补录1601.lean#L480) · [第 33 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L63) · [第 34 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 35 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L80) · [第 36 条 · 施行日](条文补录001.lean#L1648) |
+| [沈阳市多规合一条例](原文/沈阳市多规合一条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016882b325d1178d) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L151) · [第 4 条 · 分项义务](条文补录301.lean#L531) · [第 5 条 · 分项义务](条文补录301.lean#L553) · [第 6 条 · 直接负责事项](条文补录801.lean#L281) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 8 条 · 多项原则分项复核](条文补录5901.lean#L101) · [9](沈阳市多规合一条例.lean#L54) · [第 10 条 · 列举首项与共同条件之按项核对办理要求](条文补录18701.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L496) · [第 12 条 · 条件义务](条文补录401.lean#L509) · [第 13 条 · 义务](行为规范001.lean#L500) · [14](沈阳市多规合一条例.lean#L68) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L300) · [第 17 条 · 期限余量](数值规则.lean#L278) · [第 18 条 · 分句条件义务](条文补录601.lean#L456) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 20 条 · 义务](行为规范001.lean#L504) · [第 21 条 · 义务](行为规范001.lean#L508) · [第 22 条 · 并列行动分别核对](条文补录6001.lean#L70) · [第 23 条 · 制定编制主体](条文补录2201.lean#L220) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L467) · [第 25 条 · 职责分工事项](条文补录801.lean#L296) · [26](沈阳市多规合一条例.lean#L11) · [第 27 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 28 条 · 义务](行为规范001.lean#L512) · [29](沈阳市多规合一条例.lean#L27) · [第 30 条 · 义务](行为规范001.lean#L516) · [第 31 条 · 义务](行为规范001.lean#L520) · [第 32 条 · 编制文件](条文补录1601.lean#L480) · [第 33 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L63) · [第 34 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 35 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L80) · [第 36 条 · 施行日](条文补录001.lean#L1648) |
 | [沈阳市妇女权益保障条例](原文/沈阳市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128232dc26538) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 职责分工事项](条文补录801.lean#L311) · [第 4 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L181) · [7](沈阳市妇女权益保障条例.lean#L11) · [8](沈阳市妇女权益保障条例.lean#L26) · [9](沈阳市妇女权益保障条例.lean#L42) · [10](沈阳市妇女权益保障条例.lean#L63) · [第 11 条 · 层级履行核对](条文补录4701.lean#L58) · [第 12 条 · 普遍禁止](条文补录701.lean#L105) · [第 13 条 · 阶段义务](条文补录501.lean#L236) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L194) · [第 15 条 · 条件义务](条文补录401.lean#L548) · [第 16 条 · 阶段义务](条文补录501.lean#L249) · [第 17 条 · 整句前提与履行义务](条文补录27101.lean#L28) · [第 18 条 · 机构身份与应办事项记录](条文补录14804.lean#L10) · [第 19 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 21 条 · 履职行为行政处分核对](条文补录3401.lean#L54) · [第 22 条 · 施行日](条文补录14202.lean#L308) |
 | [沈阳市安全生产条例](原文/沈阳市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c01926612117a1f21) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域及另有规定](条文补录301.lean#L617) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L146) · [第 4 条 · 根据实际情况办理](条文补录1801.lean#L220) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 6 条 · 并列义务](条文补录401.lean#L587) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L584) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L597) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L96) · [第 10 条 · 并列行为核对](条文补录2301.lean#L180) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L610) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [14](沈阳市安全生产条例.lean#L11) · [第 15 条 · 分句条件禁止](条文补录601.lean#L534) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L623) · [第 17 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 18 条 · 义务](行为规范001.lean#L601) · [第 19 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 20 条 · 分句条件义务](条文补录601.lean#L547) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 22 条 · 义务](行为规范001.lean#L605) · [第 23 条 · 分句条件义务](条文补录601.lean#L560) · [第 24 条 · 义务](行为规范001.lean#L609) · [第 25 条 · 数量下限](条文补录101.lean#L342) · [第 26 条 · 清单义务适用](条文补录2001.lean#L55) · [第 27 条 · 并列两项任务](条文补录1101.lean#L234) · [第 28 条 · 分项义务](条文补录301.lean#L635) · [第 29 条 · 分项义务](条文补录301.lean#L657) · [第 30 条 · 前件合读与禁止行为](条文补录15301.lean#L281) · [第 31 条 · 依指定依据办理](条文补录1201.lean#L351) · [32](沈阳市安全生产条例.lean#L40) · [第 33 条 · 制度或文件的指定形成与实施阶段](条文补录31501.lean#L9) · [第 34 条 · 义务](行为规范001.lean#L613) · [第 35 条 · 工作日数余量](条文补录001.lean#L1729) · [第 36 条 · 分句条件义务](条文补录601.lean#L573) · [第 37 条 · 义务与禁止](条文补录601.lean#L586) · [第 38 条 · 完整引文语境下的行使权利](条文补录17801.lean#L47) · [第 39 条 · 阶段义务](条文补录501.lean#L262) · [第 40 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 41 条 · 加强工作](条文补录1701.lean#L155) · [第 42 条 · 并列两项任务](条文补录1101.lean#L247) · [第 43 条 · 义务](行为规范001.lean#L617) · [第 44 条 · 会同办理](条文补录1201.lean#L364) · [第 45 条 · 阶段义务](条文补录501.lean#L275) · [第 46 条 · 首项核对列明范围](条文补录17501.lean#L54) · [第 47 条 · 禁止](行为规范001.lean#L621) · [第 48 条 · 依指定依据办理](条文补录1201.lean#L377) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 50 条 · 期限余量](数值规则.lean#L320) · [第 51 条 · 及时办理](条文补录1201.lean#L390) · [第 52 条 · 明列前提下的责令事项及前提核对](条文补录17101.lean#L47) · [第 53 条 · 罚款区间](条文补录001.lean#L1743) · [第 54 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 56 条 · 施行日](条文补录001.lean#L1756) |
 | [沈阳市志愿服务条例](原文/沈阳市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1f98bd9663c7) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L179) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L116) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 7 条 · 职责分工事项](条文补录801.lean#L431) · [第 8 条 · 义务](行为规范001.lean#L700) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L336) · [第 10 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 11 条 · 分项义务](条文补录301.lean#L763) · [第 12 条 · 可选行为记录](条文补录9901.lean#L12) · [第 13 条 · 主体许可行为](条文补录901.lean#L246) · [第 14 条 · 及时办理](条文补录1201.lean#L455) · [第 15 条 · 分项义务](条文补录301.lean#L787) · [第 16 条 · 分句条件禁止](条文补录601.lean#L677) · [17](沈阳市志愿服务条例.lean#L11) · [第 18 条 · 办理程度核对](条文补录2501.lean#L273) · [第 19 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 20 条 · 列举情形之一](条文补录301.lean#L812) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 22 条 · 分句条件禁止](条文补录601.lean#L690) · [第 23 条 · 两项禁止](条文补录601.lean#L703) · [第 24 条 · 义务](行为规范001.lean#L704) · [第 25 条 · 会同办理](条文补录1201.lean#L468) · [第 26 条 · 主体许可行为](条文补录901.lean#L259) · [第 27 条 · 鼓励事项](条文补录1501.lean#L390) · [第 28 条 · 支持职责核对](条文补录2801.lean#L221) · [第 29 条 · 逐年活动日期核对](条文补录11301.lean#L26) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 31 条 · 鼓励与支持事项](条文补录1501.lean#L404) · [第 32 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 33 条 · 引导职责核对](条文补录2801.lean#L234) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 35 条 · 可选办理方式](条文补录3101.lean#L166) · [第 36 条 · 鼓励事项](条文补录1501.lean#L418) · [第 37 条 · 公示公开要求](条文补录2401.lean#L89) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 39 条 · 适用语境与选择办理](条文补录13801.lean#L164) · [第 40 条 · 主体许可行为](条文补录901.lean#L272) · [第 41 条 · 鼓励事项](条文补录1501.lean#L432) · [第 42 条 · 依指定依据办理](条文补录1201.lean#L481) · [第 43 条 · 主体许可行为](条文补录901.lean#L285) · [第 44 条 · 鼓励事项](条文补录1501.lean#L446) · [第 45 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L12) · [第 46 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L45) · [第 47 条 · 倍数罚款](条文补录101.lean#L402) · [第 48 条 · 同版引条前件](条文补录10201.lean#L84) · [第 49 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 50 条 · 施行日](条文补录001.lean#L1889) |
 | [沈阳市技术市场条例](原文/沈阳市技术市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286473452363) | 24 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 另有规定例外核对](条文补录8001.lean#L11) · [3](沈阳市技术市场条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L446) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L251) · [第 6 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 7 条 · 全部条件](条文补录001.lean#L1902) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L348) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 10 条 · 禁止行为](条文补录001.lean#L1915) · [第 11 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [12](沈阳市技术市场条例.lean#L23) · [第 13 条 · 可选办理方式](条文补录3101.lean#L180) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [15](沈阳市技术市场条例.lean#L36) · [第 16 条 · 当时授权分支核对](条文补录3701.lean#L222) · [第 17 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [18](沈阳市技术市场条例.lean#L54) · [第 19 条 · 可选办理方式](条文补录3101.lean#L194) · [第 20 条 · 制定编制主体](条文补录2201.lean#L246) · [第 21 条 · 制定编制主体](条文补录2201.lean#L259) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 23 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L62) · [第 24 条 · 施行日](条文补录14401.lean#L14) |
 | [沈阳市控制吸烟条例](原文/沈阳市控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c588017c5911e5a93ea6) | 28 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L835) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L161) · [第 4 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 直接负责事项](条文补录801.lean#L461) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 7 条 · 单项禁止记录核对](条文补录10101.lean#L72) · [第 8 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L114) · [第 9 条 · 分项义务](条文补录301.lean#L851) · [第 10 条 · 分项义务](条文补录301.lean#L871) · [11](沈阳市控制吸烟条例.lean#L11) · [第 12 条 · 分句条件义务](条文补录601.lean#L716) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 15 条 · 组织开展活动](条文补录1701.lean#L194) · [第 16 条 · 加强工作](条文补录1701.lean#L207) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L267) · [第 18 条 · 将字限定与同案行为核对](条文补录8101.lean#L71) · [第 19 条 · 分项义务](条文补录301.lean#L891) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L181) · [第 21 条 · 罚款区间](条文补录001.lean#L1928) · [第 22 条 · 罚款上限](条文补录101.lean#L416) · [第 23 条 · 罚款区间](数值规则.lean#L392) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 26 条 · 定义的属类与限定语核对](条文补录7301.lean#L131) · [第 27 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L84) · [第 28 条 · 施行日](条文补录001.lean#L1941) |
-| [沈阳市政务数据资源共享开放条例](原文/沈阳市政务数据资源共享开放条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174686e4f01747aee1d6309f8) | 38 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L193) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L727) · [第 5 条 · 直接负责事项](条文补录801.lean#L476) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 8 条 · 义务](行为规范001.lean#L711) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L286) · [第 10 条 · 符合要求核对](条文补录3801.lean#L124) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L299) · [第 13 条 · 并列行为核对](条文补录2301.lean#L292) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 15 条 · 义务](行为规范001.lean#L715) · [第 16 条 · 及时办理](条文补录1201.lean#L494) · [第 17 条 · 义务限定核对·行为方式](条文补录10001.lean#L33) · [第 18 条 · 可选办理方式](条文补录3101.lean#L208) · [第 19 条 · 适用语境与选择办理](条文补录13801.lean#L198) · [第 20 条 · 工作日数余量](条文补录001.lean#L1954) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 22 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 23 条 · 首项明确行为的禁止行为](条文补录18401.lean#L62) · [25](沈阳市政务数据资源共享开放条例.lean#L11) · [第 26 条 · 期限余量](数值规则.lean#L405) · [27](沈阳市政务数据资源共享开放条例.lean#L33) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 29 条 · 可选手段及所属事项核对](条文补录9001.lean#L26) · [第 30 条 · 会同办理](条文补录1201.lean#L507) · [第 31 条 · 义务](行为规范001.lean#L719) · [第 32 条 · 义务](行为规范001.lean#L723) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L729) · [第 34 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 35 条 · 完整前件与适用依据分支](条文补录13201.lean#L45) · [第 36 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L83) · [第 37 条 · 可选参照与事项核对](条文补录8501.lean#L207) · [第 38 条 · 施行日](条文补录14202.lean#L364) |
-| [沈阳市故宫、福陵和昭陵保护条例](原文/沈阳市故宫、福陵和昭陵保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128022a9f43bd) | 36 | [第 3 条 · 按属地及机关层级核对办理主体](条文补录25301.lean#L10) · [第 5 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L41) · [第 6 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L72) · [第 10 条 · 原列首项的适用要件与按项核对列明范围](条文补录21901.lean#L12) · [11](沈阳市故宫、福陵和昭陵保护条例.lean#L11) · [第 12 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L84) · [第 13 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L103) · [14](沈阳市故宫、福陵和昭陵保护条例.lean#L31) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [16](沈阳市故宫、福陵和昭陵保护条例.lean#L47) · [第 19 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [第 21 条 · 经指定机关办理的程序前提](条文补录29201.lean#L26) · [第 22 条 · 明示义务与依据的逐项核对](条文补录29501.lean#L9) · [第 23 条 · 禁止行为](条文补录001.lean#L1969) · [第 26 条 · 任一情形](条文补录001.lean#L1982) · [第 27 条 · 任一情形](条文补录001.lean#L1995) · [第 28 条 · 罚款区间](数值规则.lean#L419) · [第 29 条 · 罚款区间](条文补录001.lean#L2008) · [第 30 条 · 罚款区间](条文补录001.lean#L2021) · [第 31 条 · 罚款区间](条文补录001.lean#L2034) · [第 32 条 · 倍数罚款](条文补录101.lean#L427) · [第 33 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L28) · [第 34 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L101) · [第 35 条 · 条件许可行为](条文补录901.lean#L298) · [第 36 条 · 施行日](条文补录14202.lean#L378) |
+| [沈阳市政务数据资源共享开放条例](原文/沈阳市政务数据资源共享开放条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174686e4f01747aee1d6309f8) | 38 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L193) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L727) · [第 5 条 · 直接负责事项](条文补录801.lean#L476) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 8 条 · 义务](行为规范001.lean#L711) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L286) · [第 10 条 · 符合要求核对](条文补录3801.lean#L124) · [11](沈阳市政务数据资源共享开放条例.lean#L60) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L299) · [第 13 条 · 并列行为核对](条文补录2301.lean#L292) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 15 条 · 义务](行为规范001.lean#L715) · [第 16 条 · 及时办理](条文补录1201.lean#L494) · [第 17 条 · 义务限定核对·行为方式](条文补录10001.lean#L33) · [第 18 条 · 可选办理方式](条文补录3101.lean#L208) · [第 19 条 · 适用语境与选择办理](条文补录13801.lean#L198) · [第 20 条 · 工作日数余量](条文补录001.lean#L1954) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 22 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 23 条 · 首项明确行为的禁止行为](条文补录18401.lean#L62) · [24](沈阳市政务数据资源共享开放条例.lean#L74) · [25](沈阳市政务数据资源共享开放条例.lean#L11) · [第 26 条 · 期限余量](数值规则.lean#L405) · [27](沈阳市政务数据资源共享开放条例.lean#L33) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 29 条 · 可选手段及所属事项核对](条文补录9001.lean#L26) · [第 30 条 · 会同办理](条文补录1201.lean#L507) · [第 31 条 · 义务](行为规范001.lean#L719) · [第 32 条 · 义务](行为规范001.lean#L723) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L729) · [第 34 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 35 条 · 完整前件与适用依据分支](条文补录13201.lean#L45) · [第 36 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L83) · [第 37 条 · 可选参照与事项核对](条文补录8501.lean#L207) · [第 38 条 · 施行日](条文补录14202.lean#L364) |
+| [沈阳市故宫、福陵和昭陵保护条例](原文/沈阳市故宫、福陵和昭陵保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128022a9f43bd) | 36 | [1](沈阳市故宫、福陵和昭陵保护条例.lean#L76) · [2](沈阳市故宫、福陵和昭陵保护条例.lean#L90) · [第 3 条 · 按属地及机关层级核对办理主体](条文补录25301.lean#L10) · [4](沈阳市故宫、福陵和昭陵保护条例.lean#L104) · [第 5 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L41) · [第 6 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L72) · [7](沈阳市故宫、福陵和昭陵保护条例.lean#L118) · [8](沈阳市故宫、福陵和昭陵保护条例.lean#L132) · [9](沈阳市故宫、福陵和昭陵保护条例.lean#L146) · [第 10 条 · 原列首项的适用要件与按项核对列明范围](条文补录21901.lean#L12) · [11](沈阳市故宫、福陵和昭陵保护条例.lean#L11) · [第 12 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L84) · [第 13 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L103) · [14](沈阳市故宫、福陵和昭陵保护条例.lean#L31) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [16](沈阳市故宫、福陵和昭陵保护条例.lean#L47) · [17](沈阳市故宫、福陵和昭陵保护条例.lean#L160) · [18](沈阳市故宫、福陵和昭陵保护条例.lean#L174) · [第 19 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [20](沈阳市故宫、福陵和昭陵保护条例.lean#L188) · [第 21 条 · 经指定机关办理的程序前提](条文补录29201.lean#L26) · [第 22 条 · 明示义务与依据的逐项核对](条文补录29501.lean#L9) · [第 23 条 · 禁止行为](条文补录001.lean#L1969) · [24](沈阳市故宫、福陵和昭陵保护条例.lean#L202) · [25](沈阳市故宫、福陵和昭陵保护条例.lean#L216) · [第 26 条 · 任一情形](条文补录001.lean#L1982) · [第 27 条 · 任一情形](条文补录001.lean#L1995) · [第 28 条 · 罚款区间](数值规则.lean#L419) · [第 29 条 · 罚款区间](条文补录001.lean#L2008) · [第 30 条 · 罚款区间](条文补录001.lean#L2021) · [第 31 条 · 罚款区间](条文补录001.lean#L2034) · [第 32 条 · 倍数罚款](条文补录101.lean#L427) · [第 33 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L28) · [第 34 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L101) · [第 35 条 · 条件许可行为](条文补录901.lean#L298) · [第 36 条 · 施行日](条文补录14202.lean#L378) |
 | [沈阳市文明行为促进条例](原文/沈阳市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171b9f1300171c8a134510895) | 41 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域和事项](条文补录301.lean#L931) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 4 条 · 职责分工事项](条文补录801.lean#L491) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 7 条 · 义务](行为规范001.lean#L745) · [第 8 条 · 结合特定情况办理](条文补录1801.lean#L272) · [第 9 条 · 逐项履行和适用性核对](条文补录7901.lean#L106) · [第 10 条 · 按引导语核对前两项义务](条文补录16301.lean#L130) · [第 11 条 · 逐项履行和适用性核对](条文补录7901.lean#L125) · [第 12 条 · 逐项履行和适用性核对](条文补录7901.lean#L144) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 18 条 · 条件义务](条文补录401.lean#L665) · [19](沈阳市文明行为促进条例.lean#L11) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 21 条 · 义务](行为规范001.lean#L749) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 23 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 24 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 25 条 · 列举事项的分项归属](条文补录12801.lean#L80) · [第 26 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 27 条 · 并列两项任务](条文补录1101.lean#L429) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L740) · [第 29 条 · 主体权利行使](条文补录901.lean#L337) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L380) · [第 32 条 · 主语或事项与履行记录](条文补录10701.lean#L390) · [第 33 条 · 义务](行为规范001.lean#L753) · [第 34 条 · 会同办理](条文补录1201.lean#L533) · [第 35 条 · 并列义务](条文补录401.lean#L678) · [第 36 条 · 责任转致核对](条文补录3301.lean#L26) · [第 37 条 · 罚款区间](数值规则.lean#L432) · [第 38 条 · 条件许可行为](条文补录901.lean#L350) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 40 条 · 列举行为择一核对](条文补录4201.lean#L123) · [第 41 条 · 施行日](条文补录14202.lean#L406) |
 | [沈阳市档案管理条例](原文/沈阳市档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e7a511dad) | 35 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 另有规定例外核对](条文补录8001.lean#L56) · [3](沈阳市档案管理条例.lean#L11) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L221) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L779) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 7 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L28) · [第 8 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L46) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 10 条 · 组织实施主体](条文补录2201.lean#L272) · [第 11 条 · 义务](行为规范001.lean#L760) · [第 12 条 · 义务](行为规范001.lean#L764) · [第 13 条 · 会同分工核对](条文补录4401.lean#L60) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 16 条 · 制定编制主体](条文补录2201.lean#L285) · [第 17 条 · 条件义务](条文补录401.lean#L717) · [第 18 条 · 义务](行为规范001.lean#L768) · [第 19 条 · 及时办理](条文补录1201.lean#L559) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 21 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 23 条 · 可选办理方式](条文补录3101.lean#L222) · [第 24 条 · 普遍禁止](条文补录701.lean#L144) · [第 25 条 · 周期办理](条文补录1201.lean#L572) · [第 26 条 · 任一情形](条文补录001.lean#L2060) · [第 27 条 · 任一情形](条文补录001.lean#L2074) · [第 28 条 · 罚款区间](条文补录001.lean#L2087) · [第 29 条 · 罚款区间](数值规则.lean#L445) · [第 30 条 · 责令事项及前提核对](条文补录13701.lean#L245) · [第 31 条 · 阶段义务](条文补录501.lean#L301) · [第 32 条 · 明列前提下的处分对象及认定核对](条文补录17101.lean#L83) · [第 33 条 · 司法机关追究分支](条文补录1001.lean#L533) · [第 34 条 · 条件许可行为](条文补录901.lean#L363) · [第 35 条 · 施行日](条文补录14202.lean#L434) |
-| [沈阳市残疾人保障条例](原文/沈阳市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b21c8a31719ca) | 31 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L29) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 职责分工事项](条文补录801.lean#L506) · [第 4 条 · 鼓励事项](条文补录1501.lean#L474) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L792) · [6](沈阳市残疾人保障条例.lean#L11) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L805) · [第 9 条 · 并列两项任务](条文补录1101.lean#L481) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L585) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L818) · [13](沈阳市残疾人保障条例.lean#L28) · [14](沈阳市残疾人保障条例.lean#L46) · [第 15 条 · 事项与原文指定办理方](条文补录18801.lean#L45) · [第 16 条 · 两项措施逐项核对](条文补录10401.lean#L126) · [第 17 条 · 开展活动](条文补录1701.lean#L285) · [第 18 条 · 鼓励事项](条文补录1501.lean#L488) · [第 19 条 · 鼓励事项](条文补录1501.lean#L502) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 21 条 · 并列行为核对](条文补录2301.lean#L320) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L408) · [第 23 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 24 条 · 履行方式限定核对](条文补录6201.lean#L90) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 26 条 · 鼓励事项](条文补录1501.lean#L516) · [第 27 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 29 条 · 阶段义务](条文补录501.lean#L314) · [第 30 条 · 完整前件与适用依据分支](条文补录13201.lean#L79) · [第 31 条 · 施行日](条文补录14202.lean#L448) |
+| [沈阳市残疾人保障条例](原文/沈阳市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b21c8a31719ca) | 31 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L29) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 职责分工事项](条文补录801.lean#L506) · [第 4 条 · 鼓励事项](条文补录1501.lean#L474) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L792) · [6](沈阳市残疾人保障条例.lean#L11) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L805) · [第 9 条 · 并列两项任务](条文补录1101.lean#L481) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L585) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L818) · [13](沈阳市残疾人保障条例.lean#L28) · [14](沈阳市残疾人保障条例.lean#L46) · [第 15 条 · 事项与原文指定办理方](条文补录18801.lean#L45) · [第 16 条 · 两项措施逐项核对](条文补录10401.lean#L126) · [第 17 条 · 开展活动](条文补录1701.lean#L285) · [第 18 条 · 鼓励事项](条文补录1501.lean#L488) · [第 19 条 · 鼓励事项](条文补录1501.lean#L502) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 21 条 · 并列行为核对](条文补录2301.lean#L320) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L408) · [第 23 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 24 条 · 履行方式限定核对](条文补录6201.lean#L90) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 26 条 · 鼓励事项](条文补录1501.lean#L516) · [第 27 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [28](沈阳市残疾人保障条例.lean#L73) · [第 29 条 · 阶段义务](条文补录501.lean#L314) · [第 30 条 · 完整前件与适用依据分支](条文补录13201.lean#L79) · [第 31 条 · 施行日](条文补录14202.lean#L448) |
 | [沈阳市民用建筑节能条例](原文/沈阳市民用建筑节能条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127feac813fdc) | 39 | [1](沈阳市民用建筑节能条例.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L235) · [第 3 条 · 直接负责事项](条文补录801.lean#L536) · [第 4 条 · 会同办理](条文补录1201.lean#L598) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L831) · [第 6 条 · 机构身份与应办事项记录](条文补录13401.lean#L46) · [第 7 条 · 组织职责核对](条文补录2801.lean#L299) · [第 8 条 · 机构身份与应办事项记录](条文补录13401.lean#L64) · [第 9 条 · 两项措施逐项核对](条文补录10401.lean#L164) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L396) · [第 11 条 · 义务](行为规范001.lean#L798) · [第 12 条 · 义务](行为规范001.lean#L802) · [第 13 条 · 日数余量](条文补录001.lean#L2139) · [第 14 条 · 日数余量](条文补录001.lean#L2153) · [15](沈阳市民用建筑节能条例.lean#L24) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L220) · [第 17 条 · 加强工作](条文补录1701.lean#L298) · [第 18 条 · 会同办理义务核对](条文补录4401.lean#L76) · [第 19 条 · 并列义务](条文补录401.lean#L769) · [第 20 条 · 单类引用要求核对](条文补录5201.lean#L132) · [第 21 条 · 符合要求核对](条文补录3801.lean#L180) · [第 22 条 · 并列义务](条文补录401.lean#L782) · [第 23 条 · 标准规范核对](条文补录1401.lean#L377) · [第 24 条 · 与字限定与同案行为核对](条文补录8101.lean#L86) · [第 25 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 26 条 · 鼓励事项](条文补录1501.lean#L530) · [第 27 条 · 阶段义务](条文补录501.lean#L353) · [第 28 条 · 义务](行为规范001.lean#L806) · [29](沈阳市民用建筑节能条例.lean#L37) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L315) · [第 31 条 · 义务](行为规范001.lean#L810) · [第 32 条 · 义务](行为规范001.lean#L814) · [第 33 条 · 罚款区间](数值规则.lean#L471) · [第 34 条 · 罚款区间](条文补录001.lean#L2166) · [第 35 条 · 罚款区间](条文补录001.lean#L2179) · [第 36 条 · 责令事项核对](条文补录2601.lean#L82) · [第 37 条 · 条件许可行为](条文补录901.lean#L389) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 39 条 · 施行日](条文补录14202.lean#L476) |
 | [沈阳市水污染防治条例](原文/沈阳市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a094e4af011711) | 64 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 地域和事项](条文补录301.lean#L1034) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L266) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L844) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L857) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 7 条 · 并列两项任务](条文补录1101.lean#L494) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L112) · [第 9 条 · 规定要求核对](条文补录1401.lean#L390) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 11 条 · 义务](行为规范001.lean#L840) · [第 12 条 · 义务](行为规范001.lean#L844) · [第 13 条 · 并列义务](条文补录401.lean#L795) · [第 14 条 · 符合要求核对](条文补录3801.lean#L194) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L426) · [第 16 条 · 条件义务](条文补录401.lean#L808) · [第 17 条 · 数量下限](条文补录101.lean#L468) · [第 18 条 · 义务](行为规范001.lean#L848) · [第 19 条 · 制度运行与推行核对](条文补录7201.lean#L101) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 21 条 · 普遍禁止](条文补录701.lean#L170) · [第 22 条 · 义务](行为规范001.lean#L852) · [第 23 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 24 条 · 条件义务](条文补录401.lean#L821) · [第 25 条 · 加强工作](条文补录1701.lean#L350) · [第 26 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 27 条 · 组织活动](条文补录1701.lean#L363) · [第 28 条 · 会同分工核对](条文补录4401.lean#L92) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L312) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 31 条 · 并列两项任务](条文补录1101.lean#L507) · [第 32 条 · 义务](行为规范001.lean#L856) · [第 33 条 · 周期办理](条文补录1201.lean#L637) · [第 34 条 · 加强工作](条文补录1701.lean#L376) · [第 35 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L65) · [36](沈阳市水污染防治条例.lean#L11) · [第 37 条 · 本地事项的依据条件与匹配结果](条文补录31301.lean#L9) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 40 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 41 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L9) · [第 42 条 · 条件义务](条文补录401.lean#L834) · [第 43 条 · 义务](行为规范001.lean#L860) · [第 44 条 · 单类引用要求核对](条文补录5201.lean#L162) · [第 45 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 46 条 · 分句条件义务](条文补录601.lean#L794) · [第 47 条 · 组织活动](条文补录1701.lean#L389) · [第 48 条 · 将字限定与同案行为核对](条文补录8101.lean#L101) · [第 49 条 · 主语或事项与履行记录](条文补录10701.lean#L444) · [第 50 条 · 任一情形](条文补录001.lean#L2205) · [第 51 条 · 普遍禁止](条文补录701.lean#L183) · [第 52 条 · 条件义务](条文补录401.lean#L847) · [第 53 条 · 并列行为核对](条文补录2301.lean#L334) · [第 54 条 · 建立或设立事项](条文补录1601.lean#L870) · [第 55 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L48) · [第 56 条 · 条件义务](条文补录401.lean#L860) · [第 57 条 · 鼓励与支持事项](条文补录1501.lean#L572) · [第 58 条 · 罚款区间](条文补录001.lean#L2222) · [第 59 条 · 罚款区间](数值规则.lean#L484) · [第 60 条 · 罚款区间](条文补录001.lean#L2240) · [第 61 条 · 罚款区间](条文补录001.lean#L2253) · [第 62 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 63 条 · 追责前提及认定核对](条文补录13701.lean#L263) · [第 64 条 · 施行日](条文补录14202.lean#L490) |
 | [沈阳市湿地保护条例](原文/沈阳市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0a2b2d4755571) | 33 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L1066) · [3](沈阳市湿地保护条例.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L416) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 6 条 · 并列四项任务](条文补录1101.lean#L546) · [第 7 条 · 义务](行为规范001.lean#L890) · [第 8 条 · 直接负责事项](条文补录801.lean#L581) · [第 9 条 · 及时办理](条文补录1201.lean#L663) · [第 10 条 · 衔接关系核对](条文补录2701.lean#L272) · [第 11 条 · 分项义务](条文补录301.lean#L1082) · [第 12 条 · 普遍禁止](条文补录701.lean#L209) · [第 13 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 14 条 · 义务](行为规范001.lean#L894) · [第 15 条 · 阶段义务](条文补录501.lean#L379) · [第 16 条 · 数量上限](条文补录101.lean#L480) · [第 17 条 · 职责分工事项](条文补录801.lean#L596) · [第 18 条 · 行动与明示依据核对](条文补录2501.lean#L377) · [第 19 条 · 并列义务](条文补录401.lean#L873) · [第 20 条 · 会同分工核对](条文补录4401.lean#L108) · [第 21 条 · 可选组织及规划](条文补录3101.lean#L236) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L363) · [23](沈阳市湿地保护条例.lean#L29) · [第 24 条 · 禁止行为](条文补录001.lean#L2279) · [第 25 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 26 条 · 对字限定与同案行为核对](条文补录8101.lean#L116) · [第 27 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 28 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 29 条 · 并列两项任务](条文补录1101.lean#L559) · [第 30 条 · 罚款区间](数值规则.lean#L497) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L585) · [第 32 条 · 处理依据转引核对](条文补录13701.lean#L281) · [第 33 条 · 施行日](条文补录14202.lean#L504) |
 | [沈阳市献血条例](原文/沈阳市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01943f6b55834bb8) | 36 | [1](沈阳市献血条例.lean#L11) · [2](沈阳市献血条例.lean#L24) · [第 3 条 · 可选决策程序](条文补录3101.lean#L250) · [第 4 条 · 加强工作](条文补录1701.lean#L415) · [第 5 条 · 直接负责事项](条文补录801.lean#L641) · [6](沈阳市献血条例.lean#L37) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 9 条 · 逐年活动月份核对](条文补录11301.lean#L41) · [10](沈阳市献血条例.lean#L50) · [11](沈阳市献血条例.lean#L63) · [第 12 条 · 义务](行为规范001.lean#L963) · [第 13 条 · 义务](行为规范001.lean#L967) · [第 14 条 · 义务](行为规范001.lean#L971) · [第 15 条 · 义务](行为规范001.lean#L975) · [16](沈阳市献血条例.lean#L76) · [第 17 条 · 明示义务与依据的逐项核对](条文补录29501.lean#L30) · [第 18 条 · 地方分句中的行为和依据核对](条文补录31201.lean#L9) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [20](沈阳市献血条例.lean#L90) · [第 21 条 · 明示不符合或违反情形的依据核验](条文补录31301.lean#L26) · [第 22 条 · 义务与禁止](条文补录601.lean#L859) · [第 23 条 · 义务](行为规范001.lean#L979) · [第 24 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L102) · [第 25 条 · 为字限定与同案行为核对](条文补录8101.lean#L131) · [26](沈阳市献血条例.lean#L103) · [27](沈阳市献血条例.lean#L120) · [28](沈阳市献血条例.lean#L134) · [29](沈阳市献血条例.lean#L152) · [30](沈阳市献血条例.lean#L165) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L624) · [32](沈阳市献血条例.lean#L178) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L637) · [34](沈阳市献血条例.lean#L191) · [第 35 条 · 法律法规转致](条文补录1001.lean#L650) · [第 36 条 · 施行日](条文补录002.lean#L136) |
-| [沈阳市科学技术普及条例](原文/沈阳市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fede744010) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L102) · [3](沈阳市科学技术普及条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L493) · [第 5 条 · 职责分工事项](条文补录801.lean#L686) · [第 6 条 · 机构定位的正向归入](条文补录21201.lean#L78) · [第 7 条 · 多项原则分项复核](条文补录5901.lean#L266) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L987) · [第 10 条 · 列举事项的分项归属](条文补录14203.lean#L12) · [第 11 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L62) · [第 12 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L228) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L379) · [第 15 条 · 组织职责核对](条文补录2801.lean#L351) · [第 16 条 · 义务](行为规范001.lean#L115) · [第 17 条 · 义务](行为规范001.lean#L119) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L300) · [第 19 条 · 义务](行为规范001.lean#L123) · [第 20 条 · 结合因素核对](条文补录3801.lean#L250) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L497) · [第 22 条 · 加强工作](条文补录1701.lean#L506) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 25 条 · 同版术语与属类核对](条文补录10801.lean#L97) · [第 26 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L120) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L389) · [29](沈阳市科学技术普及条例.lean#L31) · [第 30 条 · 分项义务](条文补录301.lean#L1310) · [第 31 条 · 义务](行为规范001.lean#L127) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 33 条 · 义务](行为规范001.lean#L131) · [第 35 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [第 36 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 37 条 · 责令改正主体](条文补录2201.lean#L324) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L689) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L702) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L715) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L728) · [第 42 条 · 施行日](条文补录14202.lean#L560) |
+| [沈阳市科学技术普及条例](原文/沈阳市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fede744010) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L102) · [3](沈阳市科学技术普及条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L493) · [第 5 条 · 职责分工事项](条文补录801.lean#L686) · [第 6 条 · 机构定位的正向归入](条文补录21201.lean#L78) · [第 7 条 · 多项原则分项复核](条文补录5901.lean#L266) · [8](沈阳市科学技术普及条例.lean#L60) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L987) · [第 10 条 · 列举事项的分项归属](条文补录14203.lean#L12) · [第 11 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L62) · [第 12 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L228) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L379) · [第 15 条 · 组织职责核对](条文补录2801.lean#L351) · [第 16 条 · 义务](行为规范001.lean#L115) · [第 17 条 · 义务](行为规范001.lean#L119) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L300) · [第 19 条 · 义务](行为规范001.lean#L123) · [第 20 条 · 结合因素核对](条文补录3801.lean#L250) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L497) · [第 22 条 · 加强工作](条文补录1701.lean#L506) · [23](沈阳市科学技术普及条例.lean#L74) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 25 条 · 同版术语与属类核对](条文补录10801.lean#L97) · [第 26 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L120) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L389) · [28](沈阳市科学技术普及条例.lean#L88) · [29](沈阳市科学技术普及条例.lean#L31) · [第 30 条 · 分项义务](条文补录301.lean#L1310) · [第 31 条 · 义务](行为规范001.lean#L127) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 33 条 · 义务](行为规范001.lean#L131) · [34](沈阳市科学技术普及条例.lean#L102) · [第 35 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [第 36 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 37 条 · 责令改正主体](条文补录2201.lean#L324) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L689) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L702) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L715) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L728) · [第 42 条 · 施行日](条文补录14202.lean#L560) |
 | [沈阳市科学技术进步条例](原文/沈阳市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181983198da01983f81c10759d9) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L566) · [第 2 条 · 地域和事项](条文补录301.lean#L1325) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 5 条 · 加强工作](条文补录1701.lean#L519) · [第 6 条 · 直接负责事项](条文补录801.lean#L701) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L1000) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L202) · [第 9 条 · 义务](行为规范001.lean#L1067) · [第 10 条 · 义务](行为规范001.lean#L1071) · [第 11 条 · 义务](行为规范001.lean#L1075) · [第 12 条 · 支持事项](条文补录1501.lean#L726) · [第 13 条 · 支持事项](条文补录1501.lean#L740) · [14](沈阳市科学技术进步条例.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L1079) · [第 16 条 · 并列三项任务](条文补录1101.lean#L806) · [第 17 条 · 两项措施逐项核对](条文补录10401.lean#L221) · [第 18 条 · 并列两项任务](条文补录1101.lean#L819) · [第 19 条 · 义务](行为规范001.lean#L1083) · [第 20 条 · 比例下限](条文补录101.lean#L504) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L145) · [第 23 条 · 义务](行为规范001.lean#L1087) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L754) · [第 25 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 26 条 · 义务](行为规范001.lean#L1091) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L1013) · [第 28 条 · 义务](行为规范001.lean#L1095) · [第 29 条 · 支持事项](条文补录1501.lean#L768) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 31 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 32 条 · 并列两项任务](条文补录1101.lean#L832) · [第 33 条 · 并列五项任务](条文补录1101.lean#L845) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L573) · [第 36 条 · 按明文援引核对办理](条文补录9401.lean#L107) · [第 37 条 · 义务](行为规范001.lean#L1099) · [第 38 条 · 义务](行为规范001.lean#L1103) · [第 39 条 · 义务](行为规范001.lean#L1107) · [第 40 条 · 义务](行为规范001.lean#L1111) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L587) · [第 43 条 · 并列六项任务](条文补录1101.lean#L858) · [第 44 条 · 义务](行为规范001.lean#L1115) · [第 45 条 · 支持职责核对](条文补录2801.lean#L364) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L601) · [第 47 条 · 义务](行为规范001.lean#L1119) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L1026) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L1039) · [第 50 条 · 制度建立和完善分项核对](条文补录7201.lean#L161) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L1052) · [第 52 条 · 并列两项任务](条文补录1101.lean#L871) · [第 53 条 · 健全或完善事项](条文补录1601.lean#L1065) · [第 54 条 · 对字限定与同案行为核对](条文补录8101.lean#L146) · [第 55 条 · 并列四项任务](条文补录1101.lean#L884) · [第 56 条 · 义务](行为规范001.lean#L1123) · [第 57 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 58 条 · 处分对象与直接责任核对](条文补录8701.lean#L75) · [第 59 条 · 责令事项核对](条文补录2601.lean#L96) · [第 60 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 61 条 · 施行日](条文补录002.lean#L284) |
 | [沈阳市邮政管理条例](原文/沈阳市邮政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b21dd121a19e8) | 40 | [1](沈阳市邮政管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1376) · [第 3 条 · 直接负责事项](条文补录801.lean#L731) · [第 4 条 · 为字限定与同案行为核对](条文补录8101.lean#L176) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1117) · [第 6 条 · 义务](行为规范001.lean#L1164) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L311) · [第 8 条 · 同案两步履行核对](条文补录6001.lean#L175) · [第 9 条 · 阶段义务](条文补录501.lean#L444) · [第 10 条 · 义务](行为规范001.lean#L1168) · [第 11 条 · 条件义务](条文补录401.lean#L977) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 13 条 · 义务](行为规范001.lean#L1172) · [第 14 条 · 并列行为核对](条文补录2301.lean#L404) · [第 15 条 · 日数余量](条文补录002.lean#L422) · [第 16 条 · 并列两项任务](条文补录1101.lean#L949) · [第 17 条 · 依法履行事项核对](条文补录5501.lean#L54) · [第 18 条 · 条件义务](条文补录401.lean#L990) · [第 19 条 · 期限余量](数值规则.lean#L610) · [第 20 条 · 义务](行为规范001.lean#L1176) · [第 21 条 · 分项禁止](条文补录301.lean#L1392) · [第 22 条 · 分项禁止](条文补录301.lean#L1413) · [第 23 条 · 分项禁止](条文补录301.lean#L1433) · [第 24 条 · 禁止行为](条文补录002.lean#L437) · [第 25 条 · 义务](行为规范001.lean#L1180) · [第 26 条 · 义务](行为规范001.lean#L1184) · [第 27 条 · 日数余量](条文补录002.lean#L456) · [第 28 条 · 单类引用要求核对](条文补录5201.lean#L192) · [第 29 条 · 加强工作](条文补录1701.lean#L584) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L292) · [第 31 条 · 罚款区间](条文补录002.lean#L471) · [第 32 条 · 限期指令核对](条文补录2601.lean#L110) · [33](沈阳市邮政管理条例.lean#L24) · [第 34 条 · 罚款区间](条文补录002.lean#L485) · [35](沈阳市邮政管理条例.lean#L37) · [第 36 条 · 罚款区间](条文补录002.lean#L499) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L165) · [第 38 条 · 罚款区间](条文补录002.lean#L512) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L741) · [第 40 条 · 施行日](条文补录14202.lean#L588) |
 | [沈阳市公共体育设施条例](原文/沈阳市公共体育设施条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b21d17eee19dd) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 同版术语与属类核对](条文补录10801.lean#L29) · [第 3 条 · 地域和事项](条文补录301.lean#L46) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 6 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 7 条 · 鼓励事项](条文补录1501.lean#L180) · [第 8 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 9 条 · 结合特定情况办理](条文补录1801.lean#L38) · [第 10 条 · 条件义务](条文补录401.lean#L106) · [第 11 条 · 标准规范核对](条文补录1401.lean#L26) · [第 12 条 · 两项禁止](条文补录601.lean#L105) · [第 13 条 · 普遍禁止](条文补录701.lean#L27) · [第 14 条 · 义务](行为规范001.lean#L58) · [第 15 条 · 数量下限](条文补录101.lean#L24) · [第 16 条 · 必经手续要求](条文补录3501.lean#L13) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 18 条 · 义务](行为规范001.lean#L62) · [第 19 条 · 义务](行为规范001.lean#L66) · [第 20 条 · 清单义务适用](条文补录2001.lean#L13) · [第 21 条 · 并列行为核对](条文补录2301.lean#L26) · [第 22 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 24 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 25 条 · 责令限期改正事项核对](条文补录8901.lean#L26) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 27 条 · 施行日](条文补录14202.lean#L70) |

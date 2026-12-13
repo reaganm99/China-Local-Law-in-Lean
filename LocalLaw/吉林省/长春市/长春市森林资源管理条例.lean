@@ -62,3 +62,28 @@ example : ¬ reforestationFineWithinRule true false 100 200 := by
   decide
 
 end LocalLaw.«吉林省».«长春市».«长春市森林资源管理条例»
+
+
+/- 《长春市森林资源管理条例》
+长春市人民代表大会常务委员会 · 索引公布日 2025-04-06，施行日 2025-04-06
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666b2e8d34b72
+-/
+
+namespace LocalLaw.«吉林省».«长春市».«长春市森林资源管理条例».Extra39
+
+/- 原文
+第三十九条　运输木材必须持有木材起运地县级以上木材检疫部门核发的植物检疫证书。
+-/
+
+/- 木材运输检疫证。运输须持起运地县级以上木材检疫部门核发的植物检疫证。 -/
+def timberTransportCertificate (hasPlantQuarantineCertificate issuedAtOrigin countyLevelOrHigherTimberAgency : Bool) : Bool :=
+  hasPlantQuarantineCertificate && issuedAtOrigin && countyLevelOrHigherTimberAgency
+theorem originTimberCertificateRequirements (hasPlantQuarantineCertificate issuedAtOrigin
+    countyLevelOrHigherTimberAgency : Bool) :
+    timberTransportCertificate hasPlantQuarantineCertificate issuedAtOrigin countyLevelOrHigherTimberAgency = true ↔
+    hasPlantQuarantineCertificate = true ∧ issuedAtOrigin = true ∧ countyLevelOrHigherTimberAgency = true := by
+  simp [timberTransportCertificate, Bool.and_eq_true, and_assoc]
+example : timberTransportCertificate true true true = true := by decide
+example : timberTransportCertificate true false true = false := by decide
+
+end LocalLaw.«吉林省».«长春市».«长春市森林资源管理条例».Extra39

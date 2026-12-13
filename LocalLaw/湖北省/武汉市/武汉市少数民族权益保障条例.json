@@ -1,0 +1,17 @@
+{
+  "title": "武汉市少数民族权益保障条例",
+  "authority": "武汉市人民代表大会常务委员会",
+  "version": "索引公布日 1999-12-04",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810460650a1",
+  "total": 36,
+  "articles": [
+    {
+      "number": 9,
+      "part": "市人大常委会组成人员候选人构成",
+      "rule": "市人大常委会组成人员候选人中应有少数民族公民",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市少数民族权益保障条例».minorityRepresentationInMunicipalCommitteeCandidacyBoundary",
+      "text": "第九条　市、区人民代表大会中应有少数公民代表。市人民代表大会常务委员会组成人员候选人中，应有少数民族公民。"
+    }
+  ]
+}

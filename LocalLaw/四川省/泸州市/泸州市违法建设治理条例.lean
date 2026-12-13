@@ -108,3 +108,56 @@ example : incurableUnderArticle19 true false false = true := rfl
 example : incurableUnderArticle19 true true false = false := rfl
 
 end LocalLaw.«四川省».«泸州市».«泸州市违法建设治理条例»
+
+
+/- 《泸州市违法建设治理条例》
+泸州市人民代表大会常务委员会 · 施行日 2017-05-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282bc0616ec5
+-/
+
+namespace LocalLaw.«四川省».«泸州市».«泸州市违法建设治理条例».Extra20
+
+/- 原文
+第二十条　拆除未取得建设工程规划许可证或者未按照建设工程规划许可证的规定进行建设的建（构）筑物，可能影响相邻建筑安全、损害无过错利害关系人合法权益或者对公共利益造成重大损害的等，属于不能拆除的情形。
+-/
+
+/- 违法建设不能拆除的认定。无规划许可证或不按许可证建设，且拆除可能产生列举损害的属于不能拆除 -/
+def demolitionBarred (unpermittedOrNonconforming adjacentRisk innocentPartyHarm publicInterestMajorHarm : Bool) : Bool :=
+  unpermittedOrNonconforming && (adjacentRisk || innocentPartyHarm || publicInterestMajorHarm)
+
+theorem demolitionInnocentPartyException :
+    demolitionBarred true false true false = true := by decide
+
+example : demolitionBarred true false false true = true := by decide
+example : demolitionBarred true false false false = false := by decide
+
+/- 原文
+第三十三条　属于本条例第二十条规定的情形，应当依法没收实物或违法收入，可以并处建设工程造价百分之十以下的罚款。
+-/
+
+/- 不能拆除时没收及可选罚款。第二十条情形依法没收实物或违法收入，可并处不超过工程造价百分之十的罚款 -/
+def discretionaryConstructionFineWithinLimit (article20Applies : Bool) (cost fine : Nat) : Bool :=
+  article20Applies && decide (0 < fine ∧ 10 * fine ≤ cost)
+
+theorem constructionFineAtTenPercent :
+    discretionaryConstructionFineWithinLimit true 1000 100 = true ∧
+    discretionaryConstructionFineWithinLimit true 1000 101 = false := by decide
+
+example : discretionaryConstructionFineWithinLimit true 1000 50 = true := by decide
+example : discretionaryConstructionFineWithinLimit false 1000 50 = false := by decide
+
+/- 原文
+第四十一条　本条例自2017年5月1日起施行。
+-/
+
+/- 施行日。条例自2017年5月1日起施行。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def luzhouConstructionEffective (yyyymmdd : Nat) : Bool :=
+  decide (20170501 ≤ yyyymmdd)
+
+theorem luzhouConstructionEffectiveBoundary :
+    luzhouConstructionEffective 20170501 = true ∧ luzhouConstructionEffective 20170430 = false := by decide
+
+example : luzhouConstructionEffective 20170502 = true := by decide
+example : luzhouConstructionEffective 20170429 = false := by decide
+
+end LocalLaw.«四川省».«泸州市».«泸州市违法建设治理条例».Extra20

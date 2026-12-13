@@ -42,3 +42,23 @@ example : smokingIsGovernancePriority true false true = true := rfl
 example : smokingIsGovernancePriority true false false = false := rfl
 
 end LocalLaw.«安徽省».«滁州市».«滁州市文明行为促进条例»
+
+
+/- 《滁州市文明行为促进条例》
+滁州市人民代表大会常务委员会 · 索引公布日 2020-01-03，施行日 2020-02-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcb1e1dc21a32
+-/
+
+namespace LocalLaw.«安徽省».«滁州市».«滁州市文明行为促进条例».Extra30
+
+/- 原文
+第三十条　违反本条例第十条第十二项规定燃放烟花爆竹的，由公安机关依法予以处罚。
+-/
+
+/- 全文。违反第十条第十二项燃放烟花爆竹的，由公安机关依法处罚。 -/
+def policePenaltyForArticleTen12 (launchingFireworks violatesArticleTenItemTwelve police : Bool) : Bool := launchingFireworks && violatesArticleTenItemTwelve && police
+theorem policePenaltyForArticleTen12Positive : policePenaltyForArticleTen12 true true true = true := rfl
+example : policePenaltyForArticleTen12 true true true = true := rfl
+example : policePenaltyForArticleTen12 true false true = false := rfl
+
+end LocalLaw.«安徽省».«滁州市».«滁州市文明行为促进条例».Extra30

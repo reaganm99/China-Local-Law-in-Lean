@@ -89,3 +89,32 @@ example : publicCriticismRequired true true true = true := by decide
 example : publicCriticismRequired true true false = false := by decide
 
 end LocalLaw.«安徽省».«池州市».«池州市爱国卫生条例»
+
+
+/- 《池州市爱国卫生条例》
+池州市人民代表大会常务委员会 · 索引公布日 2023-10-07，施行日 2023-11-01
+https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b8497fa484167
+-/
+
+namespace LocalLaw.«安徽省».«池州市».«池州市爱国卫生条例».Extra23
+
+/- 原文
+第二十三条　本条例所称病媒生物，是指能够将病原体从人或者其他动物传染给人的蚊、蝇、蟑螂、鼠和省级以上爱卫会规定的其他病媒生物。
+-/
+
+/- 病媒生物定义。可从人或其他动物将病原体传染给人的蚊蝇蟑螂鼠，以及符合条件且由省级以上爱卫会规定的其他病媒生物。 -/
+inductive VectorType where
+  | mosquito | fly | cockroach | rodent | other
+def chizhouDiseaseVector (kind : VectorType) (transmitsToPeople fromHumanOrOtherAnimal
+    designatedByProvincialOrHigherCommittee : Bool) : Bool :=
+  transmitsToPeople && fromHumanOrOtherAnimal && match kind with
+  | .other => designatedByProvincialOrHigherCommittee
+  | _ => true
+theorem otherVectorCommitteeDesignationIff (transmitsToPeople fromHumanOrOtherAnimal designation : Bool) :
+    chizhouDiseaseVector .other transmitsToPeople fromHumanOrOtherAnimal designation = true ↔
+    transmitsToPeople = true ∧ fromHumanOrOtherAnimal = true ∧ designation = true := by
+  simp [chizhouDiseaseVector, Bool.and_eq_true, and_assoc]
+example : chizhouDiseaseVector .mosquito true true false = true := by decide
+example : chizhouDiseaseVector .other true true false = false := by decide
+
+end LocalLaw.«安徽省».«池州市».«池州市爱国卫生条例».Extra23

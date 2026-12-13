@@ -43,3 +43,43 @@ example : article19CompilationAndSubmission true true true true false = false :=
 example : article19CompilationAndSubmission true false true true true = false := by decide
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市水网建设与保护条例»
+
+
+/- 《邯郸市水网建设与保护条例》
+邯郸市人民代表大会常务委员会 · 索引公布日 2018-04-12，施行日 2018-05-01
+https://flk.npc.gov.cn/detail?id=ff8081817f3b2e8d017f49a0c96274a4
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市水网建设与保护条例».Extra26
+
+/- 原文
+第二十六条　市、县级水网管理单位要在所属危桥、危闸以及河渠危险地段设置明显的警示标志。
+-/
+
+/- 全文。市县水网单位须在所属危桥、危闸和危险河渠设明显警示。 -/
+def waterNetworkWarning26 (municipalOrCountyManager withinAssignedArea unsafeBridge unsafeGate dangerousCanalReach : Bool) : Bool := municipalOrCountyManager && withinAssignedArea && (unsafeBridge || unsafeGate || dangerousCanalReach)
+theorem waterNetworkWarning26Positive : waterNetworkWarning26 true true false false true = true := rfl
+example : waterNetworkWarning26 true true false false true = true := rfl
+example : waterNetworkWarning26 true false false false true = false := rfl
+
+/- 原文
+第二十八条　禁止在水网工程保护范围内从事影响水网安全运行的爆破、打井、采石、取土等活动。
+-/
+
+/- 范围和禁令。水网工程保护区内禁止从事影响水网安全运行的列举行为。 -/
+def waterNetworkActivityBan28 (withinProtectedArea statutoryActivity affectsSafeNetworkOperation : Bool) : Bool := withinProtectedArea && statutoryActivity && affectsSafeNetworkOperation
+theorem waterNetworkActivityBan28Positive : waterNetworkActivityBan28 true true true = true := rfl
+example : waterNetworkActivityBan28 true true true = true := rfl
+example : waterNetworkActivityBan28 true true false = false := rfl
+
+/- 原文
+第三十三条　水网管理单位要依法建立健全水量、水质监测站点，逐步实现自动测报和远程监控。
+-/
+
+/- 全文。水网单位依法设置水量水质站点并逐步自动测报及远程监控。 -/
+def waterMonitoringStations33 (networkManager lawfulStations waterQuantity waterQuality progressiveAutomation : Bool) : Bool := networkManager && lawfulStations && waterQuantity && waterQuality && progressiveAutomation
+theorem waterMonitoringStations33Positive : waterMonitoringStations33 true true true true true = true := rfl
+example : waterMonitoringStations33 true true true true true = true := rfl
+example : waterMonitoringStations33 true true true false true = false := rfl
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市水网建设与保护条例».Extra26

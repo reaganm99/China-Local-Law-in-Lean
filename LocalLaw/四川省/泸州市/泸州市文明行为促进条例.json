@@ -12,6 +12,14 @@
       "claim": "在文明行为促进工作中作出突出贡献的公民同时获得表扬和奖励。",
       "theorem": "LocalLaw.«四川省».«泸州市».«泸州市文明行为促进条例».outstandingCitizenReceivesPraiseAndReward",
       "text": "第八条　对在文明行为促进工作中作出突出贡献的单位和公民，给予表扬和奖励。"
+    },
+    {
+      "number": 30,
+      "part": "捐献者权益及鼓励范围",
+      "rule": "鼓励公民的无偿献血、自愿捐献条列人体材料或遗体的活动，并保护合法权益",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«四川省».«泸州市».«泸州市文明行为促进条例».Extra30.donorRightsAndEncouragementBoundary",
+      "text": "第三十条　鼓励和支持公民参加无偿献血、自愿捐献遗体、人体器官（组织）和造血干细胞等医疗捐献活动，依法保护捐献者的合法权益。"
     }
   ]
 }

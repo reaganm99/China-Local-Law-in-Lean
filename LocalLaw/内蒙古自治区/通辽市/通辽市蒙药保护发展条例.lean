@@ -51,3 +51,41 @@ example : basicLanguageSatisfied true true = true := rfl
 example : basicLanguageSatisfied false true = false := rfl
 
 end LocalLaw.«内蒙古自治区».«通辽市».«通辽市蒙药保护发展条例»
+
+
+/- 《通辽市蒙药保护发展条例》
+通辽市人民代表大会常务委员会 · 索引公布日 2025-04-10，施行日 2025-04-10
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019661914c6b1e34
+-/
+
+namespace LocalLaw.«内蒙古自治区».«通辽市».«通辽市蒙药保护发展条例».Extra11
+
+/- 原文
+第十一条　市、旗县级人民政府发展改革、财政、工业和信息化、医疗保障、教育、民族事务、人力资源和社会保障、林业和草原、商务等有关部门，按照各自职责，协同做好蒙药保护发展相关工作。
+-/
+
+/- 市及旗县有关部门协同职责。相关部门依据各自职责协同做好蒙药保护发展 -/
+def mongolianMedicineAgencyCooperation (municipalOrBannerCountyDepartment listedDepartment withinOwnDuties cooperativeWork : Bool) : Bool :=
+  municipalOrBannerCountyDepartment && listedDepartment && withinOwnDuties && cooperativeWork
+
+theorem mongolianMedicineAgencyCooperationBoundary :
+    mongolianMedicineAgencyCooperation true true true true = true ∧ mongolianMedicineAgencyCooperation true true true false = false := by decide
+
+example : mongolianMedicineAgencyCooperation true true true true = true := by decide
+example : mongolianMedicineAgencyCooperation true true true false = false := by decide
+
+/- 原文
+第十三条　鼓励蒙药生产企业和医疗机构研制蒙药新药和临床新制剂，改进蒙药及制剂剂型，明确蒙药及制剂成分、药理药效、毒性、不良反应，申请蒙药纳入国家基本药物目录和国家医疗保险目录，申报蒙药非物质文化遗产代表性项目、代表性传承人。
+-/
+
+/- 列明行政申请的鼓励。鼓励蒙药生产企业与医疗机构申请列目和申报非遗项目传承人 -/
+def mongolianMedicineHeritageApplication (producer medicalInstitution essentialMedicineListing insuranceListing heritageProjectOrInheritorApplication : Bool) : Bool :=
+  (producer || medicalInstitution) && (essentialMedicineListing || insuranceListing || heritageProjectOrInheritorApplication)
+
+theorem mongolianMedicineHeritageApplicationBoundary :
+    mongolianMedicineHeritageApplication true true true true true = true ∧ mongolianMedicineHeritageApplication false false true true true = false := by decide
+
+example : mongolianMedicineHeritageApplication true true true true true = true := by decide
+example : mongolianMedicineHeritageApplication false false true true true = false := by decide
+
+end LocalLaw.«内蒙古自治区».«通辽市».«通辽市蒙药保护发展条例».Extra11

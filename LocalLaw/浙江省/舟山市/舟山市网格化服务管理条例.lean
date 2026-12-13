@@ -46,3 +46,60 @@ example : qualifiesForTemporaryEntry true true true = true := by decide
 example : qualifiesForTemporaryEntry true true false = false := by decide
 
 end LocalLaw.«浙江省».«舟山市».«舟山市网格化服务管理条例»
+
+
+/- 《舟山市网格化服务管理条例》
+舟山市人民代表大会常务委员会 · 索引公布日 2023-04-12，施行日 2023-07-01
+https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e577d9f15599
+-/
+
+namespace LocalLaw.«浙江省».«舟山市».«舟山市网格化服务管理条例».Extra15
+
+/- 原文
+第十五条　兼职网格员协助网格长、专职网格员开展所在网格的服务管理工作。
+兼职网格员一般由村、社区党员和村(居)民代表、小组长、楼道(栋)长、志愿者以及业主委员会、物业服务人的代表等人员担任。
+-/
+
+/- 兼职网格员。兼职网格员协助网格长和专职网格员开展本网格工作，通常由条文列举的人员担任。 -/
+inductive TypicalPartTimeGridMember where
+  | villageOrCommunityPartyMember | villageOrResidentRepresentative | groupLeader
+  | corridorOrBuildingLeader | volunteer | ownersCommitteeRepresentative
+  | propertyServiceRepresentative | other
+  deriving DecidableEq
+
+def isListedTypicalCandidate (category : TypicalPartTimeGridMember) : Bool :=
+  category != .other
+
+def partTimeGridSupport (inOwnGrid assistsChief assistsFullTimeStaff : Bool) : Bool :=
+  inOwnGrid && assistsChief && assistsFullTimeStaff
+
+theorem partTimeGridSupportIff (inOwnGrid assistsChief assistsFullTimeStaff : Bool) :
+    partTimeGridSupport inOwnGrid assistsChief assistsFullTimeStaff = true ↔
+    inOwnGrid = true ∧ assistsChief = true ∧ assistsFullTimeStaff = true := by
+  simp [partTimeGridSupport, Bool.and_eq_true, and_assoc]
+
+example : partTimeGridSupport true true true = true := by decide
+example : partTimeGridSupport false true true = false := by decide
+example : partTimeGridSupport true true false = false := by decide
+example : isListedTypicalCandidate .volunteer = true := by decide
+example : isListedTypicalCandidate .other = false := by decide
+
+/- 原文
+第四十二条　违反本条例规定的行为,法律、行政法规和省的地方性法规已有规定的,从其规定。
+-/
+
+/- 参照适用既有上位规定。违反本条例规定的行为已有法律、行政法规或者省地方性法规规定时，从其规定。 -/
+def usesExistingHigherGridRules (localViolation nationalStatute administrativeRegulation provincialRegulation : Bool) : Bool :=
+  localViolation && (nationalStatute || administrativeRegulation || provincialRegulation)
+
+theorem usesExistingHigherGridRulesIff (localViolation nationalStatute administrativeRegulation provincialRegulation : Bool) :
+    usesExistingHigherGridRules localViolation nationalStatute administrativeRegulation provincialRegulation = true ↔
+    localViolation = true ∧
+      (nationalStatute = true ∨ administrativeRegulation = true ∨ provincialRegulation = true) := by
+  simp [usesExistingHigherGridRules, Bool.and_eq_true, Bool.or_eq_true, or_assoc]
+
+example : usesExistingHigherGridRules true false false true = true := by decide
+example : usesExistingHigherGridRules true false false false = false := by decide
+example : usesExistingHigherGridRules false true false false = false := by decide
+
+end LocalLaw.«浙江省».«舟山市».«舟山市网格化服务管理条例».Extra15

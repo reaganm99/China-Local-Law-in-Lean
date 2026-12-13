@@ -54,3 +54,26 @@ example : meetsTourismEmploymentRequirements 2199 2200 true true = false := by d
 example : meetsTourismEmploymentRequirements 2300 2200 true false = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市全域旅游促进条例»
+
+
+/- 《唐山市全域旅游促进条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2019-04-01，施行日 2019-07-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cd244c7cb4a1b
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市全域旅游促进条例».Extra54
+
+/- 原文
+第五十四条　景区及周边不符合全域旅游发展规划和景区规划、破坏旅游环境和景观的设施，由所在地县级以上人民政府限期拆除、迁移或者改建。
+-/
+
+/- 不合规划设施处置。景区及周边有不符合相关规划并破坏旅游环境和景观的设施，由所在地县级以上政府限期拆除、迁移或改建。 -/
+def tourismFacilityRemedy (insideOrAroundScenicSite inconsistentWithApplicableTourismPlans harmsTourismEnvironmentAndLandscape localCountyOrHigherGovernment orderedRemovalRelocationOrRetrofitByDeadline : Bool) : Bool :=
+  !(insideOrAroundScenicSite && inconsistentWithApplicableTourismPlans && harmsTourismEnvironmentAndLandscape) || (localCountyOrHigherGovernment && orderedRemovalRelocationOrRetrofitByDeadline)
+theorem tourismFacilityRemedyRequired (localCountyOrHigherGovernment orderedRemovalRelocationOrRetrofitByDeadline : Bool) :
+    tourismFacilityRemedy true true true localCountyOrHigherGovernment orderedRemovalRelocationOrRetrofitByDeadline = true ↔ localCountyOrHigherGovernment = true ∧ orderedRemovalRelocationOrRetrofitByDeadline = true := by
+  simp [tourismFacilityRemedy, Bool.and_eq_true]
+example : tourismFacilityRemedy true true true true true = true := by decide
+example : tourismFacilityRemedy true true true false true = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市全域旅游促进条例».Extra54

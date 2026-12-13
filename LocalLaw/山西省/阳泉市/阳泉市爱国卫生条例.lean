@@ -43,3 +43,34 @@ example : smokingSiteMeetsDuties true false false = false := by decide
 example : smokingSiteMeetsDuties true true true = false := by decide
 
 end LocalLaw.«山西省».«阳泉市».«阳泉市爱国卫生条例»
+
+
+/- 《阳泉市爱国卫生条例》
+阳泉市人民代表大会常务委员会 · 索引公布日 2019-04-08，施行日 2019-05-01
+https://flk.npc.gov.cn/detail?id=ff808081736bb19d017451a86dc00f2c
+-/
+
+namespace LocalLaw.«山西省».«阳泉市».«阳泉市爱国卫生条例».Extra16
+
+/- 原文
+第十六条　城市环境卫生治理应当达到以下标准：
+1.  城市主次干道和街巷路面平整干净，照明完善，环境整洁；
+2.  垃圾收集容器配置齐全，运输体系完善，收集运输设备设施密闭化，垃圾日产日清；
+3.  公共厕所设置规范、布局合理、数量足够，保持清洁、卫生和设备设施完好；
+4.  城市水面、绿地定时进行养护清洁，保持整洁美观；
+5.  集贸市场卫生管理规范，环卫设施齐全，配备卫生管理和保洁人员，活禽经营有相对独立的区域；
+6.  建筑工地符合国家卫生和环保标准，待建工地管理到位，围挡规范；
+7.  居民区庭院、楼道保持干净卫生。
+-/
+
+/- 道路垃圾公厕及绿地的卫生治理标准。城市道路整洁平整、设施布局合理并保持卫生，垃圾日产日清及水绿定时养护 -/
+def citySanitationSelectedStandards (urbanSanitation levelCleanStreets dailyWasteRemoval hygienicPublicToilets maintainedWaterAndGreenSpace : Bool) : Bool :=
+  urbanSanitation && levelCleanStreets && dailyWasteRemoval && hygienicPublicToilets && maintainedWaterAndGreenSpace
+
+theorem citySanitationSelectedStandardsBoundary :
+    citySanitationSelectedStandards true true true true true = true ∧ citySanitationSelectedStandards true true true true false = false := by decide
+
+example : citySanitationSelectedStandards true true true true true = true := by decide
+example : citySanitationSelectedStandards true true true true false = false := by decide
+
+end LocalLaw.«山西省».«阳泉市».«阳泉市爱国卫生条例».Extra16

@@ -61,3 +61,39 @@ example : retainedBuildingUseChange true false true = false := rfl
 example : retainedBuildingUseChange true true false = false := rfl
 
 end LocalLaw.«上海市».«上海市城市更新条例»
+
+
+/- 《上海市城市更新条例》
+上海市人民代表大会常务委员会 · 索引公布日 2021-08-25，施行日 2021-09-01
+https://flk.npc.gov.cn/detail?id=ff8081817d283474017d462f72586932
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市城市更新条例».Extra3
+
+/- 原文
+第三条　本市城市更新，坚持"留改拆"并举、以保留保护为主，遵循规划引领、统筹推进，政府推动、市场运作，数字赋能、绿色低碳，民生优先、共建共享的原则。
+-/
+
+/- 全文。城市更新以保留保护为主，遵循规划统筹、政市协作、数字低碳及民生共享。 -/
+def urbanRenewalPrinciples3 (urbanRenewal preservationPrimary coordinatedPlanning governmentAndMarket digitallyEnabledLowCarbon livelihoodSharing : Bool) : Bool := urbanRenewal && preservationPrimary && coordinatedPlanning && governmentAndMarket && digitallyEnabledLowCarbon && livelihoodSharing
+theorem urbanRenewalPrinciples3Positive : urbanRenewalPrinciples3 true true true true true true = true := rfl
+example : urbanRenewalPrinciples3 true true true true true true = true := rfl
+example : urbanRenewalPrinciples3 true false true true true true = false := rfl
+
+/- 原文
+第六十三条　旧区改造、旧住房更新、"城中村"改造等城市更新活动，国家有相关规定的，从其规定。
+对旧区改造、旧住房更新、"城中村"改造的计划、实施等方面，本条例未作具体规定的，适用本市其他相关规定。
+-/
+
+/- 全文。旧区、旧住房和城中村更新服从国家相关规定；条例对计划实施无具体规定时适用本市其他规定。 -/
+inductive RenewalRule63 where
+  | national | otherMunicipal | ordinance
+def applicableRenewalRule63 (nationalRule ordinanceSpecific : Bool) : RenewalRule63 :=
+  if nationalRule then .national
+  else if ordinanceSpecific then .ordinance
+  else .otherMunicipal
+theorem urbanRenewalNationalPriority63 : applicableRenewalRule63 true true = .national := rfl
+example : applicableRenewalRule63 false false = .otherMunicipal := rfl
+example : applicableRenewalRule63 false true ≠ .otherMunicipal := by intro h; cases h
+
+end LocalLaw.«上海市».«本级».«上海市城市更新条例».Extra3

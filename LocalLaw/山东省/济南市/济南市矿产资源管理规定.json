@@ -12,6 +12,14 @@
       "claim": "主体依法取得许可证时属于探矿权人。",
       "theorem": "LocalLaw.«山东省».«济南市».«济南市矿产资源管理规定».lawfulPermitEstablishesProspector",
       "text": "第四条　依法取得矿产资源勘查许可证的单位和个人称为探矿权人。"
+    },
+    {
+      "number": 18,
+      "part": "行政审批",
+      "rule": "采矿权人依法凭采矿许可证办理公安批准手续。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«济南市».«济南市矿产资源管理规定».Extra18.miningAdministrativeApproval18Positive",
+      "text": "第十八条　采矿权人必须凭采矿许可证到公安机关办理使用爆炸物品和器材批准手续,经批准后在指定地点购置爆破器材。"
     }
   ]
 }

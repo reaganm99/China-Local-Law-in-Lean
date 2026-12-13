@@ -20,6 +20,14 @@
       "claim": "教育用地争议未决时触发禁改规则，争议已解决时本条的禁改条件不成立",
       "theorem": "LocalLaw.«河北省».«石家庄市».«石家庄市教育设施规划建设管理条例».pendingOwnershipDisputeBarsLandUseChange",
       "text": "第二十条　对有权属争议的教育用地，在争议解决前，任何单位和个人不得改变土地利用现状。"
+    },
+    {
+      "number": 36,
+      "part": "教育设施县域规则的适用",
+      "rule": "井陉矿区教育设施规划管理适用县域教育设施规划规定",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河北省».«石家庄市».«石家庄市教育设施规划建设管理条例».Extra36.jingxingEducationPlanningReferenceBoundary",
+      "text": "第三十六条　井陉矿区的教育设施规划管理适用本条例对县域教育设施规划的规定。"
     }
   ]
 }

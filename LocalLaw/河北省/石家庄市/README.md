@@ -2,7 +2,7 @@
 
 [返回河北省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **42 件**。其中 42 件合计 **1,939 条**，0 件条数待核。已开始 42 件，含 1870 条规则和 42 条施行日。
+候选 **42 件**。其中 42 件合计 **1,939 条**，0 件条数待核。已开始 42 件，含 1897 条规则和 42 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,27 @@
 ### [石家庄市人才发展促进条例](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168a73d542b08bb)
 
 索引公布日 2018-09-20，施行日 2018-11-01。
+
+> 第八条　每年11月6日为"石家庄人才日"。
+
+[第 8 条 · 人才日日期 · 查看 Lean 形式化](石家庄市人才发展促进条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人才日日期。每年十一月六日为石家庄人才日 -/
+def shijiazhuangTalentDay (monthNovember daySix : Bool) : Bool :=
+  monthNovember && daySix
+
+theorem shijiazhuangTalentDayBoundary :
+    shijiazhuangTalentDay true true = true ∧ shijiazhuangTalentDay true false = false := by decide
+
+example : shijiazhuangTalentDay true true = true := by decide
+example : shijiazhuangTalentDay true false = false := by decide
+```
+
+</details>
 
 > 第十四条　市、县级人民政府应当鼓励高等院校、科研院所和企业自主或者以产学研用合作方式，建设各类研发机构。对认定为市级以上的重点实验室、技术创新中心和企业技术中心等研发机构，按照规定给予奖励；新建的院士工作站、博士后科研工作站和博士后科研流动站，经认定后按照规定给予资助。
 > 科技、工信等相关部门应当建立研发机构与企业对接交流机制，促进科研成果及时转化。
@@ -41,6 +62,69 @@ theorem stationFundingNeedsNewAndRecognized
 example : researchIncentives false false true true true = (false, true) := by decide
 example : researchIncentives true true true false true = (true, false) := by decide
 example : researchIncentives true false true true false = (false, false) := by decide
+```
+
+</details>
+
+> 第十八条　人才或者团队以挂职兼职、技术咨询、项目合作、"周末工程师"等方式来本市工作或者创新创业的，按照规定享受本市相关人才政策待遇。
+
+[第 18 条 · 来市工作的团队和人才待遇 · 查看 Lean 形式化](石家庄市人才发展促进条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 来市工作的团队和人才待遇。按列明方式来市工作或创新创业的人才团队按规定享受政策待遇 -/
+def talentPolicyTreatment (talentOrTeam listedCooperationChannel workOrInnovationInCity meetsPolicy : Bool) : Bool :=
+  talentOrTeam && listedCooperationChannel && workOrInnovationInCity && meetsPolicy
+
+theorem talentPolicyTreatmentBoundary :
+    talentPolicyTreatment true true true true = true ∧ talentPolicyTreatment true true true false = false := by decide
+
+example : talentPolicyTreatment true true true true = true := by decide
+example : talentPolicyTreatment true true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　实施高层次人才培养计划，支持高层次人才参加海内外高端培训和学术交流等活动，加强各行业领军人才、核心技术研发人才培养和创新团队建设，提升人才自主创新能力。
+
+[第 21 条 · 高层次人才培养事项 · 查看 Lean 形式化](石家庄市人才发展促进条例.lean#L93)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高层次人才培养事项。支持高层次人才参与高端培训和学术交流 -/
+def talentDevelopmentProgram (highLevelTalent advancedTraining academicExchange : Bool) : Bool :=
+  highLevelTalent && (advancedTraining || academicExchange)
+
+theorem talentDevelopmentProgramBoundary :
+    talentDevelopmentProgram true true true = true ∧ talentDevelopmentProgram false true true = false := by decide
+
+example : talentDevelopmentProgram true true true = true := by decide
+example : talentDevelopmentProgram false true true = false := by decide
+```
+
+</details>
+
+> 第二十七条　依托京津等地高等院校、科研院所以及重点企业等优质资源，通过合作办班、学术论坛、挂职交流等多种形式，培养符合本市经济社会发展需要的人才。
+
+[第 27 条 · 利用外地优质资源的人才培养 · 查看 Lean 形式化](石家庄市人才发展促进条例.lean#L107)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 利用外地优质资源的人才培养。依托京津等优质资源，采用条列合作培养形式以适应本市发展需求 -/
+def regionalTalentTraining (usesEligibleExternalResources jointClasses academicForum exchangePlacement alignsWithCityNeeds : Bool) : Bool :=
+  usesEligibleExternalResources && (jointClasses || academicForum || exchangePlacement) && alignsWithCityNeeds
+
+theorem regionalTalentTrainingBoundary :
+    regionalTalentTraining true true true true true = true ∧ regionalTalentTraining true true true true false = false := by decide
+
+example : regionalTalentTraining true true true true true = true := by decide
+example : regionalTalentTraining true true true true false = false := by decide
 ```
 
 </details>
@@ -872,9 +956,56 @@ example : planningResearchAndFactors false true true true = false := by decide
 
 </details>
 
+> 第十八条　建设医疗卫生设施应当远离下列场所和设施：
+> （一）易燃易爆、剧毒、腐蚀性等危险化学品生产、储存、使用、经营场所或者设施；
+> （二）饲养、屠宰畜禽等场所或者设施；
+> （三）废弃物收集、储存、处理场所或者设施；
+> （四）高污染、高噪音的生产、加工、经营场所或者设施；
+> （五）其他可能危害医疗卫生设施安全或环境的场所或者设施。
+
+[第 18 条 · 医疗卫生项目的避让义务 · 查看 Lean 形式化](石家庄市医疗卫生设施规划建设管理条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 医疗卫生项目的避让义务。医疗卫生设施建设应远离条列存在安全卫生或环境影响的场所 -/
+def healthFacilitySitingSeparation (healthFacilityProject hazardousChemicalSite livestockSite wasteFacility highPollutionOrNoise otherEligibleHazard : Bool) : Bool :=
+  healthFacilityProject && (hazardousChemicalSite || livestockSite || wasteFacility || highPollutionOrNoise || otherEligibleHazard)
+
+theorem healthFacilitySitingSeparationBoundary :
+    healthFacilitySitingSeparation true true true true true true = true ∧ healthFacilitySitingSeparation false true true true true true = false := by decide
+
+example : healthFacilitySitingSeparation true true true true true true = true := by decide
+example : healthFacilitySitingSeparation false true true true true true = false := by decide
+```
+
+</details>
+
 ### [石家庄市各级人民代表大会常务委员会规范性文件备案审查条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506c4087351b)
 
 索引公布日 2017-12-01，施行日 2018-01-01。
+
+> 第六条　县级以上人民政府、县（市、区）人大常委会制定的内部工作制度、人事任免决定以及对具体事项作出的处理决定或者向上级机关的请示和报告等不属于规范性文件备案审查范围。
+
+[第 6 条 · 排除备案审查的文书范围 · 查看 Lean 形式化](石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 排除备案审查的文书范围。县级以上政府和县市区人大常委会的列明非规范性文件不属备案审查范围 -/
+def excludedFromFilingReview (coveredGovernmentOrStandingCommittee internalRules personnelDecision caseSpecificDecision superiorRequestOrReport : Bool) : Bool :=
+  coveredGovernmentOrStandingCommittee && (internalRules || personnelDecision || caseSpecificDecision || superiorRequestOrReport)
+
+theorem excludedFromFilingReviewBoundary :
+    excludedFromFilingReview true true true true true = true ∧ excludedFromFilingReview false true true true true = false := by decide
+
+example : excludedFromFilingReview true true true true true = true := by decide
+example : excludedFromFilingReview false true true true true = false := by decide
+```
+
+</details>
 
 > 第十三条　制定机关收到书面审查意见后，应当在六十日内依照法定程序自行修改或者撤销规范性文件，并重新公布、备案。\
 > 制定机关认为规范性文件无需修改或者撤销的，应当自收到书面审查意见之日起三十日内书面说明理由。\
@@ -932,6 +1063,27 @@ example : meetsReviewSubmissionForm false true true true = false := rfl
 ### [石家庄市城乡规划条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b19ad5c2e)
 
 国家库快照版本 4028abcc612777930161281b19ad5c2e。
+
+> 第四十三条　涉及重要国家机关、涉密单位、军事禁区等周边环境安全的建设项目，除满足规划条件和城乡规划管理有关规定外，还应当符合国家和省关于限制距离的特殊规定。
+
+[第 43 条 · 特定建设项目的附加合规要求 · 查看 Lean 形式化](石家庄市城乡规划条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特定建设项目的附加合规要求。条列单位周边环境安全相关项目须满足城乡规划及国家省特殊规定 -/
+def specialPlanningCompliance (coveredProject planningConditionsMet mandatoryNationalAndProvincialRestrictionsMet : Bool) : Bool :=
+  coveredProject && planningConditionsMet && mandatoryNationalAndProvincialRestrictionsMet
+
+theorem specialPlanningComplianceBoundary :
+    specialPlanningCompliance true true true = true ∧ specialPlanningCompliance true true false = false := by decide
+
+example : specialPlanningCompliance true true true = true := by decide
+example : specialPlanningCompliance true true false = false := by decide
+```
+
+</details>
 
 > 第四十六条　建筑规模在一千平米以下的建设项目和工业园区内的产业建设项目，不妨碍他人权益、不违背城乡规划强制性内容的，可以不再单独批复建设工程设计方案，直接办理建设工程规划许可证；建筑物外立面装修，项目内部综合管网建设，可以只批复建设工程设计方案，不再核发建设工程规划许可证。
 
@@ -991,6 +1143,27 @@ example : ¬ earlyFacilitiesShareMeetsMinimum 1 10 3 15 := by
 
 </details>
 
+> 第七十二条　井陉矿区的城乡规划管理适用本条例对市辖县的规定。
+
+[第 72 条 · 城乡规划的市辖县规则适用 · 查看 Lean 形式化](石家庄市城乡规划条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城乡规划的市辖县规则适用。井陉矿区城乡规划管理适用市辖县规定 -/
+def jingxingCountyPlanningReference (jingxingMiningDistrict urbanRuralPlanningAdministration : Bool) : Bool :=
+  jingxingMiningDistrict && urbanRuralPlanningAdministration
+
+theorem jingxingCountyPlanningReferenceBoundary :
+    jingxingCountyPlanningReference true true = true ∧ jingxingCountyPlanningReference true false = false := by decide
+
+example : jingxingCountyPlanningReference true true = true := by decide
+example : jingxingCountyPlanningReference true false = false := by decide
+```
+
+</details>
+
 ### [石家庄市城市供水用水管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506553bb3511)
 
 索引公布日 2017-12-01，施行日 2018-02-01。
@@ -1046,6 +1219,27 @@ example : article28ProcedureFulfilled true true false true true true false true 
 
 </details>
 
+> 第四十七条　新建、改建、扩建的城市供水管道，在投入使用或者与城市公共供水管网系统连接前，应当进行清洗消毒，并经具有相应资质的水质检测机构检测合格后，方可投入使用。
+
+[第 47 条 · 城市供水管投用前合规条件 · 查看 Lean 形式化](石家庄市城市供水用水管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市供水管投用前合规条件。新改扩建管道完成投用前法定准备且有资质机构水质检测合格才投用 -/
+def newWaterPipeActivationGate (newChangedOrExpandedWaterPipe requiredPreparations qualifiedTestingInstitution passedWaterQualityTest : Bool) : Bool :=
+  newChangedOrExpandedWaterPipe && requiredPreparations && qualifiedTestingInstitution && passedWaterQualityTest
+
+theorem newWaterPipeActivationGateBoundary :
+    newWaterPipeActivationGate true true true true = true ∧ newWaterPipeActivationGate true true true false = false := by decide
+
+example : newWaterPipeActivationGate true true true true = true := by decide
+example : newWaterPipeActivationGate true true true false = false := by decide
+```
+
+</details>
+
 ### [石家庄市城市园林绿化管理条例](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a11527982298)
 
 索引公布日 2025-07-31，施行日 2025-07-31。
@@ -1071,6 +1265,27 @@ theorem one_remedial_document_suffices (plan remedy : Bool) (h : plan || remedy)
 
 example : fellingMaterialsComplete true true true true true false true = true := by decide
 example : fellingMaterialsComplete true true true true false true true = false := by decide
+```
+
+</details>
+
+> 第六十三条　井陉矿区的园林绿化管理适用本条例对县（市）的规定。
+
+[第 63 条 · 井陉矿区适用县市园林规则 · 查看 Lean 形式化](石家庄市城市园林绿化管理条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 井陉矿区适用县市园林规则。井陉矿区园林绿化管理适用条例对县市的规定 -/
+def jingxingLandscapingCountyRules (jingxingMiningDistrict urbanLandscapingAdministration : Bool) : Bool :=
+  jingxingMiningDistrict && urbanLandscapingAdministration
+
+theorem jingxingLandscapingCountyRulesBoundary :
+    jingxingLandscapingCountyRules true true = true ∧ jingxingLandscapingCountyRules true false = false := by decide
+
+example : jingxingLandscapingCountyRules true true = true := by decide
+example : jingxingLandscapingCountyRules true false = false := by decide
 ```
 
 </details>
@@ -1102,6 +1317,31 @@ example : ancientTreeReserve 100 50 := by unfold ancientTreeReserve; decide
 ### [石家庄市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801790715351e5cb8)
 
 索引公布日 2021-04-07，施行日 2021-05-01。
+
+> 第十二条　城市市容和环境卫生责任区的责任要求:
+> 保持市容整洁，无乱设摊、乱搭建、乱张贴、乱涂写、乱刻画、乱吊挂、乱堆放等行为;
+> 保持环境卫生整洁，无暴露垃圾、粪便、污水，无污迹，无渣土，按照规定扫雪铲冰;
+> 保持环境卫生设施的整洁、完好；
+> 建筑物退让道路红线范围内的路面无坑洼、破损。
+
+[第 12 条 · 责任区的市容卫生要求 · 查看 Lean 形式化](石家庄市城市市容和环境卫生管理条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责任区的市容卫生要求。责任区应保持市容环境整洁、设施整洁完好并确保建筑退让红线内路面完好 -/
+def municipalSanitationZoneDuties (designatedResponsibilityArea orderlyAppearance cleanEnvironment maintainedSanitationFacilities soundSetbackPavement : Bool) : Bool :=
+  designatedResponsibilityArea && orderlyAppearance && cleanEnvironment && maintainedSanitationFacilities && soundSetbackPavement
+
+theorem municipalSanitationZoneDutiesBoundary :
+    municipalSanitationZoneDuties true true true true true = true ∧ municipalSanitationZoneDuties true true true true false = false := by decide
+
+example : municipalSanitationZoneDuties true true true true true = true := by decide
+example : municipalSanitationZoneDuties true true true true false = false := by decide
+```
+
+</details>
 
 > 第五十三条　市、县（市、区）城市管理部门应当加强执法监督，对本辖区内违反城市市容和环境卫生管理的行为，有权责成下级有关部门依法查处；也可以根据工作需要，对违法行为直接予以查处。
 > 对同一时间、地点的违法行为，不得给予两次以上的罚款。
@@ -1224,6 +1464,27 @@ example : meetsDeliveryInspection true false = false := by decide
 
 </details>
 
+> 第四十三条　本条例中桥下空间指城市桥梁下方垂直投影范围内的可使用空间。不包括河道、铁路、轨道、道路等特殊地形或者功能区域。
+
+[第 43 条 · 城市桥梁桥下空间术语及排除 · 查看 Lean 形式化](石家庄市城市市政工程设施管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市桥梁桥下空间术语及排除。桥梁垂直投影内可使用空间属桥下空间，河道铁路轨道道路等特殊区除外 -/
+def usableSpaceUnderUrbanBridge (withinUrbanBridgeVerticalProjection usableSpace listedSpecialArea : Bool) : Bool :=
+  withinUrbanBridgeVerticalProjection && usableSpace && !listedSpecialArea
+
+theorem usableSpaceUnderUrbanBridgeBoundary :
+    usableSpaceUnderUrbanBridge true true false = true ∧ usableSpaceUnderUrbanBridge true true true = false := by decide
+
+example : usableSpaceUnderUrbanBridge true true false = true := by decide
+example : usableSpaceUnderUrbanBridge true true true = false := by decide
+```
+
+</details>
+
 ### [石家庄市城市排水管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b1d425c32)
 
 国家库快照版本 4028abcc612777930161281b1d425c32。
@@ -1276,6 +1537,27 @@ example : followsDischargePermit true true true true false true true = false := 
 
 </details>
 
+> 第三十七条　在防护范围内，有关单位从事爆破、钻探、打桩、顶进、挖掘、取土、运输等可能影响城市公共排水设施安全活动的，应当与养护维修责任单位共同制定设施保护方案，并采取相应的安全防护措施。
+
+[第 37 条 · 防护范围内作业的保护方案义务 · 查看 Lean 形式化](石家庄市城市排水管理条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防护范围内作业的保护方案义务。单位在防护范围内从事可能影响设施安全的活动，应同养护维修责任单位制定保护方案 -/
+def drainageProtectionPlanCoordination (withinStatutoryProtectionArea activityMayAffectDrainageSafety protectionPlanAgreedWithMaintenanceParty : Bool) : Bool :=
+  withinStatutoryProtectionArea && activityMayAffectDrainageSafety && protectionPlanAgreedWithMaintenanceParty
+
+theorem drainageProtectionPlanCoordinationBoundary :
+    drainageProtectionPlanCoordination true true true = true ∧ drainageProtectionPlanCoordination true true false = false := by decide
+
+example : drainageProtectionPlanCoordination true true true = true := by decide
+example : drainageProtectionPlanCoordination true true false = false := by decide
+```
+
+</details>
+
 ### [石家庄市城市更新条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca51452b2528c)
 
 索引公布日 2023-12-02，施行日 2023-12-31。
@@ -1321,6 +1603,27 @@ theorem completedProjectWithFreeTransfer_requiresBoth :
 
 example : projectDuties true false = (true, false) := by decide
 example : projectDuties false false = (false, false) := by decide
+```
+
+</details>
+
+> 第四十四条　石家庄高新技术产业开发区、石家庄经济技术开发区、井陉矿区的城市更新工作，参照本条例对县（市）的相关规定执行。
+
+[第 44 条 · 列举地区参照县市规定 · 查看 Lean 形式化](石家庄市城市更新条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列举地区参照县市规定。高新区经开区及井陉矿区城市更新参照县市规定 -/
+def urbanRenewalComparableCountyRules (highTechZone economicDevelopmentZone jingxingMiningDistrict urbanRenewalWork : Bool) : Bool :=
+  (highTechZone || economicDevelopmentZone || jingxingMiningDistrict) && urbanRenewalWork
+
+theorem urbanRenewalComparableCountyRulesBoundary :
+    urbanRenewalComparableCountyRules true true true true = true ∧ urbanRenewalComparableCountyRules true true true false = false := by decide
+
+example : urbanRenewalComparableCountyRules true true true true = true := by decide
+example : urbanRenewalComparableCountyRules true true true false = false := by decide
 ```
 
 </details>
@@ -1645,6 +1948,48 @@ example : transitionAssistanceRequired .cageFishFarmer true = true := by decide
 
 </details>
 
+> 第十条　在两库饮用水水源二级保护区以外以地表分水岭为界，本市行政区域内黄壁庄水库上游滹沱河水系范围为准保护区。
+
+[第 10 条 · 准保护区地理边界 · 查看 Lean 形式化](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 准保护区地理边界。二级保护区以外、地表分水岭内且市域内的黄壁庄水库上游滹沱河水系属准保护区 -/
+def waterSourceQuasiProtectionArea (outsideSecondaryZone withinWatershed withinCity upstreamHutuoSystem : Bool) : Bool :=
+  outsideSecondaryZone && withinWatershed && withinCity && upstreamHutuoSystem
+
+theorem waterSourceQuasiProtectionAreaBoundary :
+    waterSourceQuasiProtectionArea true true true true = true ∧ waterSourceQuasiProtectionArea true true true false = false := by decide
+
+example : waterSourceQuasiProtectionArea true true true true = true := by decide
+example : waterSourceQuasiProtectionArea true true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　两库内的水源水质标准按国家地表水环境质量标准中的二类标准执行。
+
+[第 11 条 · 两库水质标准 · 查看 Lean 形式化](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两库水质标准。两库内的水源执行国家地表水环境质量二类标准 -/
+def waterQualityClassTwoApplies (insideEitherReservoir drinkingWaterSource : Bool) : Bool :=
+  insideEitherReservoir && drinkingWaterSource
+
+theorem waterQualityClassTwoAppliesBoundary :
+    waterQualityClassTwoApplies true true = true ∧ waterQualityClassTwoApplies true false = false := by decide
+
+example : waterQualityClassTwoApplies true true = true := by decide
+example : waterQualityClassTwoApplies true false = false := by decide
+```
+
+</details>
+
 > 第二十五条　生态环境主管部门查处违法行为时，发现涉嫌犯罪的，应当向公安机关或检察机关移送。公安机关或检察机关应当对生态环境主管部门移送的案件进行审查，作出立案或不予立案决定。
 
 [第 25 条 · 生态环境主管部门查处时发现涉嫌犯罪的移送义务 · 查看 Lean 形式化](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L39)
@@ -1803,6 +2148,27 @@ example : article20ProhibitsChange false true false = false := by decide
 
 </details>
 
+> 第三十六条　井陉矿区的教育设施规划管理适用本条例对县域教育设施规划的规定。
+
+[第 36 条 · 教育设施县域规则的适用 · 查看 Lean 形式化](石家庄市教育设施规划建设管理条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育设施县域规则的适用。井陉矿区教育设施规划管理适用县域教育设施规划规定 -/
+def jingxingEducationPlanningReference (jingxingMiningDistrict educationFacilityPlanningAdministration : Bool) : Bool :=
+  jingxingMiningDistrict && educationFacilityPlanningAdministration
+
+theorem jingxingEducationPlanningReferenceBoundary :
+    jingxingEducationPlanningReference true true = true ∧ jingxingEducationPlanningReference true false = false := by decide
+
+example : jingxingEducationPlanningReference true true = true := by decide
+example : jingxingEducationPlanningReference true false = false := by decide
+```
+
+</details>
+
 ### [石家庄市数字经济促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca5186be26b32)
 
 索引公布日 2023-12-04，施行日 2023-12-31。
@@ -1916,9 +2282,72 @@ example : restorationFineWithinArticle true true true 11 = false := by decide
 
 </details>
 
+> 第四十九条　在正定县行政辖区范围内与正定历史文化相关遗址、遗存的保护，参照本条例。
+
+[第 49 条 · 正定县内历史遗址遗存保护 · 查看 Lean 形式化](石家庄市正定古城保护条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 正定县内历史遗址遗存保护。正定县内与本地历史文化相关遗址遗存的保护参照条例 -/
+def zhengdingHeritageProtectionReference (withinZhengdingCounty historicallyRelatedSiteOrRelic protectionActivity : Bool) : Bool :=
+  withinZhengdingCounty && historicallyRelatedSiteOrRelic && protectionActivity
+
+theorem zhengdingHeritageProtectionReferenceBoundary :
+    zhengdingHeritageProtectionReference true true true = true ∧ zhengdingHeritageProtectionReference true true false = false := by decide
+
+example : zhengdingHeritageProtectionReference true true true = true := by decide
+example : zhengdingHeritageProtectionReference true true false = false := by decide
+```
+
+</details>
+
 ### [石家庄市殡葬管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287c36393805)
 
 国家库快照版本 4028abcc612777930161287c36393805。
+
+> 第六条　不能通行汽车或者距殡仪馆50公里以外的偏僻深山区，为暂时实行土葬的区域，其它区域为火葬区域。
+
+[第 6 条 · 暂时土葬区划定的距离边界 · 查看 Lean 形式化](石家庄市殡葬管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 暂时土葬区划定的距离边界。不能通行汽车的区域或者距殡仪馆超过五十公里的偏僻深山区为暂时土葬区 -/
+def temporaryBurialArea (carInaccessible remoteMountain : Bool) (kilometers : Nat) : Bool :=
+  carInaccessible || (remoteMountain && decide (50 < kilometers))
+
+theorem burialDistanceBoundary :
+    temporaryBurialArea false true 50 = false ∧ temporaryBurialArea false true 51 = true := by decide
+
+example : temporaryBurialArea true false 5 = true := by decide
+example : temporaryBurialArea false false 51 = false := by decide
+```
+
+</details>
+
+> 第八条　实行火葬区域内的公民死亡后，除国家规定可以实行土葬的少数民族外，必须实行火葬。
+
+[第 8 条 · 火葬义务及例外 · 查看 Lean 形式化](石家庄市殡葬管理条例.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 火葬义务及例外。火葬区域内死亡者须火葬，国家规定可土葬的少数民族除外 -/
+def cremationRequired (cremationArea citizenDied nationallyRecognizedBurialException : Bool) : Bool :=
+  cremationArea && citizenDied && !nationallyRecognizedBurialException
+
+theorem cremationException (inside died : Bool) :
+    cremationRequired inside died true = false := by simp [cremationRequired]
+
+example : cremationRequired true true false = true := by decide
+example : cremationRequired false true false = false := by decide
+```
+
+</details>
 
 > 第十九条　县级以上人民政府应按规划建设殡仪馆和公墓、骨灰堂等殡葬设施，并将殡葬设施的迁建、扩建、改建和殡葬服务设施的更新改造所需资金列入财政预算。
 
@@ -2029,6 +2458,27 @@ example : undergroundWithdrawalProhibited true true false false = false := by de
 
 索引公布日 2020-03-31，施行日 2020-05-01。
 
+> 第十四条　河道治理包括河道清理、清淤疏浚、堤岸建设与防护、截污导污、湿地修复、生态补水、水系连通、环境整治等。
+
+[第 14 条 · 河道治理法定活动范围 · 查看 Lean 形式化](石家庄市河道管理条例.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 河道治理法定活动范围。河道治理包括清理疏浚、岸线建设防护、截污导污、水系连通和生态环境治理 -/
+def riverGovernanceActivityScope (riverManagement cleaningOrDredging bankProtection pollutionDiversion ecologicalRestoration connectivityImprovement : Bool) : Bool :=
+  riverManagement && (cleaningOrDredging || bankProtection || pollutionDiversion || ecologicalRestoration || connectivityImprovement)
+
+theorem riverGovernanceActivityScopeBoundary :
+    riverGovernanceActivityScope true true true true true true = true ∧ riverGovernanceActivityScope false true true true true true = false := by decide
+
+example : riverGovernanceActivityScope true true true true true true = true := by decide
+example : riverGovernanceActivityScope false true true true true true = false := by decide
+```
+
+</details>
+
 > 第二十条　河道清淤和加固堤防取土以及按照防洪规划进行河道治理需要占用的土地，由当地人民政府依照相关法律、法规调剂解决。因修建水库、治理河道所增加的可利用土地，属于国家所有，可以由市、县级人民政府用于移民安置和河道整治工程。
 
 [第 20 条 · 新增可利用土地的用途 · 查看 Lean 形式化](石家庄市河道管理条例.lean#L11)
@@ -2105,6 +2555,27 @@ example : riverProjectStartBarred false true .newBuild false = false := by decid
 
 </details>
 
+> 第四十一条　河长制年度考核内容纳入年度绩效考核评价体系，考核结果作为领导班子和领导干部综合考核评价的重要依据。
+
+[第 41 条 · 年度考核及领导评价用途 · 查看 Lean 形式化](石家庄市河道管理条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度考核及领导评价用途。河长制年度考核纳入绩效体系并作为班子干部综合考核重要依据 -/
+def riverChiefPerformanceAssessment (annualRiverChiefAssessment includedInPerformanceSystem informsLeadershipEvaluation : Bool) : Bool :=
+  annualRiverChiefAssessment && includedInPerformanceSystem && informsLeadershipEvaluation
+
+theorem riverChiefPerformanceAssessmentBoundary :
+    riverChiefPerformanceAssessment true true true = true ∧ riverChiefPerformanceAssessment true true false = false := by decide
+
+example : riverChiefPerformanceAssessment true true true = true := by decide
+example : riverChiefPerformanceAssessment true true false = false := by decide
+```
+
+</details>
+
 ### [石家庄市滹沱河保护条例](https://flk.npc.gov.cn/detail?id=ff808181842c283a0184378718c432ee)
 
 索引公布日 2022-10-04，施行日 2022-11-01。
@@ -2130,6 +2601,48 @@ theorem complaintWithoutFeedbackFails (handledLawfully : Bool) :
 example : complaintDutiesMet true true true = true := by decide
 example : complaintDutiesMet true true false = false := by decide
 example : complaintDutiesMet false false false = true := by decide
+```
+
+</details>
+
+> 第二十四条　除执行紧急任务的警车、消防救援车、急救医疗车、防汛抢险车、工程抢险车和河务管理巡护等车辆外，禁止其他机动车在滨水慢行路（绿道）通行。
+
+[第 24 条 · 滨水绿道机动车禁行与例外 · 查看 Lean 形式化](石家庄市滹沱河保护条例.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 滨水绿道机动车禁行与例外。机动车原则上禁行绿道，本条所列紧急任务车辆及河务管理巡护等车辆除外 -/
+def riverGreenwayMotorVehicleBan (motorVehicle riverGreenway listedEmergencyVehicle activeEmergencyTask riverPatrolVehicle : Bool) : Bool :=
+  motorVehicle && riverGreenway && !(listedEmergencyVehicle && activeEmergencyTask) && !riverPatrolVehicle
+
+theorem riverGreenwayMotorVehicleBanBoundary :
+    riverGreenwayMotorVehicleBan true true true false false = true ∧ riverGreenwayMotorVehicleBan true true true true false = false := by decide
+
+example : riverGreenwayMotorVehicleBan true true true false false = true := by decide
+example : riverGreenwayMotorVehicleBan true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　加强公共服务设施的建设与管理，按照相关规定设置文化娱乐、体育健身、休憩、停车、照明、垃圾箱、卫生间等公共服务设施，以及消防、医疗急救、无障碍设施和应急避难场所等。
+
+[第 35 条 · 公共服务设施建设和管理职责 · 查看 Lean 形式化](石家庄市滹沱河保护条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共服务设施建设和管理职责。依法加强沿河文化娱乐健身休憩等公共服务设施及公共保障设施建设管理 -/
+def hutuoPublicServiceFacilities (withinRegulatedRiverArea listedPublicFacility statutoryConstructionAndManagement : Bool) : Bool :=
+  withinRegulatedRiverArea && listedPublicFacility && statutoryConstructionAndManagement
+
+theorem hutuoPublicServiceFacilitiesBoundary :
+    hutuoPublicServiceFacilities true true true = true ∧ hutuoPublicServiceFacilities true true false = false := by decide
+
+example : hutuoPublicServiceFacilities true true true = true := by decide
+example : hutuoPublicServiceFacilities true true false = false := by decide
 ```
 
 </details>
@@ -2208,6 +2721,27 @@ example : complaintDutiesMet true true false = false := by decide
 
 </details>
 
+> 第四十条　本条例所称病媒生物,是指能直接或者间接传播人类疾病,危害、威胁人类健康的生物,包括鼠、蚊、蝇、蟑螂等有害生物。
+
+[第 40 条 · 病媒生物术语的范围 · 查看 Lean 形式化](石家庄市爱国卫生条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 病媒生物术语的范围。直接间接传播人类疾病并危害威胁健康的生物属本条术语 -/
+def vectorDefinition (organism directHumanDiseaseTransmission indirectHumanDiseaseTransmission harmsOrThreatensHumanHealth : Bool) : Bool :=
+  organism && (directHumanDiseaseTransmission || indirectHumanDiseaseTransmission) && harmsOrThreatensHumanHealth
+
+theorem vectorDefinitionBoundary :
+    vectorDefinition true true true true = true ∧ vectorDefinition true true true false = false := by decide
+
+example : vectorDefinition true true true true = true := by decide
+example : vectorDefinition true true true false = false := by decide
+```
+
+</details>
+
 ### [石家庄市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880179070902c15c66)
 
 索引公布日 2021-04-07，施行日 2021-05-01。
@@ -2259,6 +2793,27 @@ theorem commercialTransportWithoutPermitFails
 
 example : commercialWastePermitComplies false true false true = true := rfl
 example : commercialWastePermitComplies false true false false = false := rfl
+```
+
+</details>
+
+> 第五十九条　危险废物、医疗废物、工业废物、建筑垃圾、绿化作业垃圾、农业生产废物的收集、运输和处置按照相关规定执行。
+
+[第 59 条 · 专门废物适用规定的环节 · 查看 Lean 形式化](石家庄市生活垃圾分类管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专门废物适用规定的环节。危险、医疗、工业、建筑、园林农业等列明废物收集运输处置从其专门规定 -/
+def specialWasteRegulatoryReferral (listedSpecialWaste collection transport disposal : Bool) : Bool :=
+  listedSpecialWaste && (collection || transport || disposal)
+
+theorem specialWasteRegulatoryReferralBoundary :
+    specialWasteRegulatoryReferral true true true true = true ∧ specialWasteRegulatoryReferral false true true true = false := by decide
+
+example : specialWasteRegulatoryReferral true true true true = true := by decide
+example : specialWasteRegulatoryReferral false true true true = false := by decide
 ```
 
 </details>
@@ -2622,6 +3177,27 @@ example : recordkeepingMet true false true true true false false := by
 
 索引公布日 2021-04-07，施行日 2021-08-01。
 
+> 第十八条　根据西柏坡红色旅游区核心区停车泊位数量，对进入核心区的机动车辆采取限量通行措施。
+
+[第 18 条 · 西柏坡核心区的机动车通行限量 · 查看 Lean 形式化](石家庄市西柏坡红色旅游区保护与管理条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 西柏坡核心区的机动车通行限量。依核心区停车泊位数量对进入核心区的机动车限量通行 -/
+def xibaipoVehicleQuota (motorVehicle enteringXibaipoCore designatedCapacityBasedQuota : Bool) : Bool :=
+  motorVehicle && enteringXibaipoCore && designatedCapacityBasedQuota
+
+theorem xibaipoVehicleQuotaBoundary :
+    xibaipoVehicleQuota true true true = true ∧ xibaipoVehicleQuota true true false = false := by decide
+
+example : xibaipoVehicleQuota true true true = true := by decide
+example : xibaipoVehicleQuota true true false = false := by decide
+```
+
+</details>
+
 > 第二十条　平山县人民政府和西柏坡纪念馆应当分别加强一般控制区和核心区内环境卫生的监督管理，按照本市生活垃圾分类的有关规定，统一配置环境卫生设施，保持红色旅游区的卫生整洁。
 > 西柏坡红色旅游区内的单位以及从事经营活动的个人，应当负责占用范围内的绿化美化和环境卫生。
 
@@ -2820,7 +3396,7 @@ example : budgetReviewStepsMet true true false = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [石家庄市人才发展促进条例](原文/石家庄市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168a73d542b08bb) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 编制文件](条文补录1601.lean#L12) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L31) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 10 条 · 明示办理主体与职责范围](条文补录27201.lean#L9) · [第 11 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 13 条 · 加强工作](条文补录1701.lean#L12) · [14](石家庄市人才发展促进条例.lean#L11) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 16 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 17 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 23 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L39) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 26 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 28 条 · 义务](行为规范001.lean#L43) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 30 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 31 条 · 义务](行为规范001.lean#L47) · [第 32 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 34 条 · 义务](行为规范001.lean#L51) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 36 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 37 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 38 条 · 并列两项任务](条文补录1101.lean#L13) · [39](石家庄市人才发展促进条例.lean#L33) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 42 条 · 并列两项任务](条文补录1101.lean#L26) · [第 43 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 45 条 · 并列行为核对](条文补录2301.lean#L12) · [第 46 条 · 并列两项任务](条文补录1101.lean#L39) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 48 条 · 义务](行为规范001.lean#L55) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 51 条 · 施行日](条文补录001.lean#L14) |
+| [石家庄市人才发展促进条例](原文/石家庄市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168a73d542b08bb) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 编制文件](条文补录1601.lean#L12) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L31) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [8](石家庄市人才发展促进条例.lean#L65) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 10 条 · 明示办理主体与职责范围](条文补录27201.lean#L9) · [第 11 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 13 条 · 加强工作](条文补录1701.lean#L12) · [14](石家庄市人才发展促进条例.lean#L11) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 16 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 17 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [18](石家庄市人才发展促进条例.lean#L79) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L12) · [21](石家庄市人才发展促进条例.lean#L93) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 23 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L39) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 26 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [27](石家庄市人才发展促进条例.lean#L107) · [第 28 条 · 义务](行为规范001.lean#L43) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 30 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 31 条 · 义务](行为规范001.lean#L47) · [第 32 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 33 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 34 条 · 义务](行为规范001.lean#L51) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 36 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 37 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 38 条 · 并列两项任务](条文补录1101.lean#L13) · [39](石家庄市人才发展促进条例.lean#L33) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 42 条 · 并列两项任务](条文补录1101.lean#L26) · [第 43 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 45 条 · 并列行为核对](条文补录2301.lean#L12) · [第 46 条 · 并列两项任务](条文补录1101.lean#L39) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 48 条 · 义务](行为规范001.lean#L55) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 51 条 · 施行日](条文补录001.lean#L14) |
 | [石家庄市优化营商环境条例](原文/石家庄市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187b733ee955112) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L62) · [第 5 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 7 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 9 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L66) · [第 11 条 · 期限余量](数值规则.lean#L11) · [12](石家庄市优化营商环境条例.lean#L11) · [第 13 条 · 义务](行为规范001.lean#L70) · [第 14 条 · 义务](行为规范001.lean#L74) · [第 15 条 · 及时办理](条文补录1201.lean#L13) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 17 条 · 并列两项任务](条文补录1101.lean#L52) · [第 18 条 · 层级履行核对](条文补录4701.lean#L13) · [第 19 条 · 鼓励事项](条文补录1501.lean#L12) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 21 条 · 组织活动](条文补录1701.lean#L25) · [第 22 条 · 义务](行为规范001.lean#L78) · [第 23 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 24 条 · 并列两项任务](条文补录1101.lean#L65) · [第 25 条 · 义务](行为规范001.lean#L82) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 27 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 28 条 · 并列两项任务](条文补录1101.lean#L78) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 30 条 · 并列时效核对](条文补录2301.lean#L26) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 33 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 35 条 · 条件禁止](条文补录401.lean#L15) · [第 36 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 37 条 · 单位和所属人员的关联身份](条文补录31801.lean#L8) · [第 38 条 · 分句条件义务](条文补录601.lean#L14) · [第 39 条 · 各级职责](条文补录701.lean#L14) · [第 40 条 · 加强工作](条文补录1701.lean#L38) · [第 41 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 42 条 · 义务](行为规范001.lean#L86) · [第 43 条 · 支持职责核对](条文补录2801.lean#L13) · [第 44 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 45 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 46 条 · 义务](行为规范001.lean#L90) · [第 47 条 · 义务](行为规范001.lean#L94) · [第 48 条 · 条件禁止](条文补录401.lean#L28) · [第 49 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 50 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 51 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 52 条 · 义务](行为规范001.lean#L98) · [第 53 条 · 分句条件义务](条文补录601.lean#L27) · [第 54 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 55 条 · 并列两项任务](条文补录1101.lean#L91) · [第 56 条 · 加强工作](条文补录1701.lean#L51) · [第 57 条 · 层级履行核对](条文补录4701.lean#L28) · [第 58 条 · 明示途径核对](条文补录2701.lean#L38) · [第 59 条 · 并列两项任务](条文补录1101.lean#L104) · [第 60 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 61 条 · 明示公职主体的承办范围](条文补录23601.lean#L10) · [62](石家庄市优化营商环境条例.lean#L28) · [第 63 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 64 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 65 条 · 明示条件分句·追责前提及认定核对](条文补录15501.lean#L11) · [第 66 条 · 施行日](条文补录001.lean#L27) |
 | [石家庄市供热用热条例](原文/石家庄市供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184378986371fe7) | 63 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 6 条 · 义务](行为规范001.lean#L105) · [第 7 条 · 义务](行为规范001.lean#L109) · [第 8 条 · 义务和禁令分句分别核对](条文补录10301.lean#L28) · [第 9 条 · 阶段义务](条文补录501.lean#L15) · [第 10 条 · 工作日数余量](条文补录001.lean#L40) · [第 11 条 · 标准规范核对](条文补录1401.lean#L26) · [第 12 条 · 标准规范核对](条文补录1401.lean#L39) · [第 13 条 · 条件义务](条文补录401.lean#L41) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [第 15 条 · 阶段义务](条文补录501.lean#L41) · [第 16 条 · 义务](行为规范001.lean#L113) · [第 17 条 · 义务](行为规范001.lean#L117) · [第 18 条 · 明示途径核对](条文补录2701.lean#L51) · [第 19 条 · 义务](行为规范001.lean#L121) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 提前量](条文补录101.lean#L13) · [第 24 条 · 分项禁止](条文补录301.lean#L46) · [第 25 条 · 工作日数余量](条文补录001.lean#L57) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 27 条 · 义务](行为规范001.lean#L125) · [第 28 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 29 条 · 另有约定例外核对](条文补录8001.lean#L11) · [第 30 条 · 公示公开要求](条文补录2401.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L129) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 34 条 · 分项禁止](条文补录301.lean#L67) · [第 35 条 · 逐年办理](条文补录1201.lean#L26) · [第 36 条 · 制定编制主体](条文补录2201.lean#L12) · [第 37 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 39 条 · 条件义务](条文补录401.lean#L67) · [40](石家庄市供热用热条例.lean#L15) · [第 41 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 42 条 · 条件义务](条文补录401.lean#L80) · [第 43 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 44 条 · 公示公开要求](条文补录2401.lean#L24) · [第 45 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [第 46 条 · 义务](行为规范001.lean#L133) · [第 47 条 · 义务](行为规范001.lean#L137) · [第 48 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 49 条 · 立即办理](条文补录1201.lean#L39) · [第 50 条 · 组织与个人的行为限制及命中](条文补录25401.lean#L9) · [第 51 条 · 并列义务](条文补录401.lean#L93) · [第 52 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 53 条 · 罚款区间](条文补录001.lean#L71) · [第 54 条 · 罚款区间](条文补录001.lean#L84) · [第 55 条 · 本项后果与明列前提下的责令事项及前提核对](条文补录19301.lean#L10) · [第 56 条 · 罚款区间](条文补录001.lean#L97) · [第 57 条 · 罚款区间](条文补录001.lean#L110) · [第 58 条 · 罚款上限](条文补录101.lean#L31) · [第 59 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 60 条 · 已有规定转致核对](条文补录3301.lean#L12) · [第 61 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 62 条 · 参照依据与可比性记录](条文补录13501.lean#L26) · [第 63 条 · 施行日](条文补录001.lean#L123) |
 | [石家庄市停车管理条例](原文/石家庄市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019612fd15b61209) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L144) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 8 条 · 义务](行为规范001.lean#L148) · [第 9 条 · 主体权利行使](条文补录901.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L152) · [第 11 条 · 义务](行为规范001.lean#L156) · [第 12 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 同案两步履行核对](条文补录6001.lean#L10) · [15](石家庄市停车管理条例.lean#L11) · [第 16 条 · 标准规范核对](条文补录1401.lean#L52) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 18 条 · 条件义务](条文补录401.lean#L106) · [第 19 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [第 20 条 · 条件下的义务与禁止](条文补录601.lean#L53) · [第 21 条 · 限定方式与履行义务](条文补录14807.lean#L11) · [第 22 条 · 条件许可行为](条文补录901.lean#L25) · [第 23 条 · 义务](行为规范001.lean#L160) · [第 24 条 · 条件义务](条文补录401.lean#L119) · [第 25 条 · 分项义务](条文补录301.lean#L88) · [第 26 条 · 普遍禁止](条文补录701.lean#L27) · [第 27 条 · 鼓励事项](条文补录1501.lean#L26) · [28](石家庄市停车管理条例.lean#L38) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 30 条 · 鼓励事项](条文补录1501.lean#L40) · [第 31 条 · 期限余量](数值规则.lean#L27) · [第 32 条 · 分项义务](条文补录301.lean#L107) · [第 33 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 34 条 · 分项义务](条文补录301.lean#L130) · [第 35 条 · 办理场合下的禁令记录](条文补录14802.lean#L13) · [第 36 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 37 条 · 条件许可行为](条文补录901.lean#L38) · [第 38 条 · 法律法规转致](条文补录1001.lean#L39) · [第 39 条 · 罚款区间](条文补录001.lean#L136) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 41 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 42 条 · 施行日](条文补录001.lean#L149) |
@@ -2832,33 +3408,33 @@ example : budgetReviewStepsMet true true false = false := by decide
 | [石家庄市再生资源回收利用管理条例](原文/石家庄市再生资源回收利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab019781e9abac0f29) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [2](石家庄市再生资源回收利用管理条例.lean#L11) · [第 3 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 7 条 · 鼓励事项](条文补录1501.lean#L138) · [第 8 条 · 义务](行为规范001.lean#L251) · [第 9 条 · 义务](行为规范001.lean#L255) · [第 10 条 · 义务](行为规范001.lean#L259) · [第 11 条 · 条件许可行为](条文补录901.lean#L64) · [第 12 条 · 全部条件](条文补录001.lean#L405) · [第 13 条 · 分项义务](条文补录301.lean#L335) · [14](石家庄市再生资源回收利用管理条例.lean#L29) · [第 15 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 16 条 · 日数余量](条文补录001.lean#L422) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 19 条 · 数量下限](条文补录101.lean#L57) · [第 20 条 · 首项核对明列禁止](条文补录17501.lean#L12) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 22 条 · 分项义务](条文补录301.lean#L357) · [第 23 条 · 义务](行为规范001.lean#L263) · [第 24 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 25 条 · 可选办理方式](条文补录3101.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L267) · [第 27 条 · 法律法规转致](条文补录1001.lean#L169) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 29 条 · 罚款区间](条文补录001.lean#L435) · [第 30 条 · 罚款区间](条文补录001.lean#L448) · [第 31 条 · 罚款区间](数值规则.lean#L102) · [第 32 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 33 条 · 施行日](条文补录001.lean#L461) |
 | [石家庄市出租汽车管理条例](原文/石家庄市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196186f439c671a) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 同版术语与属类核对](条文补录10801.lean#L29) · [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 8 条 · 义务](行为规范001.lean#L274) · [第 9 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 10 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 11 条 · 逐项履行和适用性核对](条文补录7901.lean#L31) · [第 12 条 · 逐项履行和适用性核对](条文补录7901.lean#L49) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 14 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 15 条 · 工作日数余量](条文补录001.lean#L474) · [第 16 条 · 提前量](条文补录101.lean#L68) · [第 17 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 18 条 · 前件和对应事项之事实前提](条文补录19501.lean#L62) · [第 19 条 · 分句条件义务](条文补录601.lean#L92) · [第 20 条 · 日数余量](条文补录001.lean#L488) · [第 21 条 · 全部条件](条文补录001.lean#L501) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 24 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 25 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L12) · [第 26 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L9) · [第 27 条 · 主体许可行为](条文补录901.lean#L77) · [第 28 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 30 条 · 条件许可行为](条文补录901.lean#L90) · [第 31 条 · 禁止行为](条文补录001.lean#L518) · [第 32 条 · 逐项履行和适用性核对](条文补录7901.lean#L67) · [第 33 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 34 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 35 条 · 普遍禁止](条文补录701.lean#L66) · [第 36 条 · 签署事项核对](条文补录3001.lean#L12) · [第 37 条 · 义务](行为规范001.lean#L278) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 39 条 · 任一情形](条文补录001.lean#L538) · [第 40 条 · 任一情形](条文补录001.lean#L556) · [第 41 条 · 任一情形](条文补录001.lean#L574) · [第 42 条 · 义务](行为规范001.lean#L282) · [43](石家庄市出租汽车管理条例.lean#L11) · [第 44 条 · 期限余量](数值规则.lean#L115) · [第 45 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 46 条 · 分句条件禁止](条文补录601.lean#L105) · [第 47 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L26) · [48](石家庄市出租汽车管理条例.lean#L33) · [第 49 条 · 罚款区间](条文补录001.lean#L590) · [第 50 条 · 罚款区间](条文补录001.lean#L603) · [第 51 条 · 任一情形](条文补录001.lean#L622) · [第 52 条 · 罚款区间](条文补录001.lean#L638) · [第 53 条 · 任一情形](条文补录001.lean#L651) · [第 54 条 · 任一情形](条文补录001.lean#L669) · [第 55 条 · 任一情形](条文补录001.lean#L687) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 58 条 · 法律法规转致](条文补录1001.lean#L221) · [第 59 条 · 施行日](条文补录14202.lean#L42) |
 | [石家庄市制定地方性法规条例](原文/石家庄市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192adb037435fc5) | 76 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 4 条 · 义务](行为规范001.lean#L289) · [第 5 条 · 可选行为逐份记录核对](条文补录9101.lean#L66) · [第 6 条 · 本级或同级预算列入核对](条文补录12101.lean#L11) · [第 7 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 8 条 · 义务](行为规范001.lean#L293) · [第 9 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 10 条 · 可选事项正反记录核对](条文补录9701.lean#L112) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 12 条 · 条件义务](条文补录401.lean#L184) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 14 条 · 条件义务](条文补录401.lean#L197) · [第 15 条 · 阶段义务](条文补录501.lean#L67) · [第 16 条 · 办理管理主体](条文补录2201.lean#L51) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 19 条 · 适用语境与选择办理](条文补录13801.lean#L62) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [22](石家庄市制定地方性法规条例.lean#L11) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 24 条 · 明确事项核对](条文补录3001.lean#L25) · [第 25 条 · 报告报送要求](条文补录2401.lean#L37) · [第 26 条 · 日数余量](条文补录001.lean#L706) · [第 27 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 28 条 · 条件义务](条文补录401.lean#L210) · [第 29 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 30 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 31 条 · 派员职责核对](条文补录2801.lean#L65) · [第 32 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 34 条 · 并列行为核对](条文补录2301.lean#L40) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 36 条 · 过半数](条文补录101.lean#L80) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 38 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 39 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 40 条 · 制定编制主体](条文补录2201.lean#L64) · [第 41 条 · 办理场合与履行记录](条文补录10701.lean#L84) · [第 42 条 · 邀请职责核对](条文补录2801.lean#L78) · [第 43 条 · 阶段义务](条文补录501.lean#L80) · [第 44 条 · 数量下限](条文补录101.lean#L93) · [第 45 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 46 条 · 明示途径核对](条文补录2701.lean#L103) · [第 47 条 · 并列义务](条文补录401.lean#L223) · [第 48 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L183) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 50 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 51 条 · 可选决策程序](条文补录3101.lean#L68) · [第 52 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 53 条 · 过半数](条文补录101.lean#L108) · [第 54 条 · 可选办理方式](条文补录3101.lean#L82) · [第 55 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 56 条 · 办理管理主体](条文补录2201.lean#L77) · [第 57 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L43) · [第 58 条 · 明示记载内容核对](条文补录3001.lean#L38) · [59](石家庄市制定地方性法规条例.lean#L26) · [第 60 条 · 及时办理](条文补录1201.lean#L169) · [第 61 条 · 日数余量](条文补录001.lean#L721) · [第 62 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 63 条 · 可选事项正反记录核对](条文补录9701.lean#L132) · [第 64 条 · 过半数](条文补录101.lean#L122) · [第 65 条 · 日数余量](条文补录001.lean#L734) · [第 66 条 · 可选行为逐份记录核对](条文补录9101.lean#L84) · [第 67 条 · 日数余量](条文补录001.lean#L748) · [第 68 条 · 期限余量](数值规则.lean#L130) · [第 69 条 · 列举情形之一](条文补录301.lean#L376) · [第 70 条 · 任一情形](条文补录001.lean#L762) · [第 71 条 · 并列行为核对](条文补录2301.lean#L54) · [第 72 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 73 条 · 直接负责事项](条文补录801.lean#L101) · [第 74 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 75 条 · 范围含有明示项目](条文补录21201.lean#L12) · [第 76 条 · 施行日](条文补录14202.lean#L56) |
-| [石家庄市医疗卫生设施规划建设管理条例](原文/石家庄市医疗卫生设施规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01961473062b5293) | 23 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 并列原则核对](条文补录1401.lean#L117) · [第 3 条 · 义务](行为规范001.lean#L300) · [第 4 条 · 职责分工事项](条文补录801.lean#L116) · [5](石家庄市医疗卫生设施规划建设管理条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L304) · [第 7 条 · 明确事项核对](条文补录3001.lean#L51) · [8](石家庄市医疗卫生设施规划建设管理条例.lean#L25) · [第 9 条 · 分句条件义务](条文补录601.lean#L118) · [第 10 条 · 义务](行为规范001.lean#L308) · [第 11 条 · 义务](行为规范001.lean#L312) · [第 12 条 · 擅自行为限制](条文补录1301.lean#L143) · [第 13 条 · 义务](行为规范001.lean#L316) · [第 14 条 · 地方条文所列复数依据的逐项核对](条文补录29501.lean#L9) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 16 条 · 标准规范核对](条文补录1401.lean#L130) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 20 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 22 条 · 法律法规转致](条文补录1001.lean#L247) · [第 23 条 · 施行日](条文补录001.lean#L780) |
-| [石家庄市各级人民代表大会常务委员会规范性文件备案审查条例](原文/石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506c4087351b) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L53) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 5 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 7 条 · 日数余量](条文补录001.lean#L793) · [第 8 条 · 义务](行为规范001.lean#L323) · [第 9 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 10 条 · 期限余量](数值规则.lean#L143) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 12 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [13](石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11) · [第 14 条 · 义务和选项分句分别核对](条文补录14808.lean#L12) · [第 15 条 · 适用语境与选择办理](条文补录14807.lean#L28) · [16](石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L34) · [第 17 条 · 日数余量](条文补录001.lean#L809) · [第 18 条 · 明列前提下的处理依据转引核对](条文补录17101.lean#L11) · [第 19 条 · 阶段义务](条文补录501.lean#L93) · [第 20 条 · 义务](行为规范001.lean#L327) · [第 21 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L30) · [第 22 条 · 并列四项任务](条文补录1101.lean#L182) · [第 23 条 · 义务](行为规范001.lean#L331) · [第 24 条 · 施行日](条文补录27401.lean#L14) |
-| [石家庄市城乡规划条例](原文/石家庄市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b19ad5c2e) | 74 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 7 条 · 县级以上职责](条文补录701.lean#L79) · [第 8 条 · 实际情况和需要核对](条文补录14201.lean#L11) · [第 9 条 · 组织实施主体](条文补录2201.lean#L90) · [第 10 条 · 分句条件义务](条文补录601.lean#L131) · [第 11 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 15 条 · 主体许可行为](条文补录901.lean#L103) · [第 16 条 · 规定要求核对](条文补录1401.lean#L143) · [第 17 条 · 数量下限](条文补录101.lean#L135) · [第 18 条 · 日数余量](条文补录001.lean#L824) · [第 19 条 · 组织职责核对](条文补录2801.lean#L91) · [第 20 条 · 规定要求核对](条文补录1401.lean#L156) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 22 条 · 制定文件](条文补录1601.lean#L155) · [第 23 条 · 分句条件义务](条文补录601.lean#L144) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 25 条 · 条件下的两项禁止](条文补录601.lean#L157) · [第 26 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 28 条 · 协调关系核对](条文补录2701.lean#L116) · [第 29 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 31 条 · 数量上限](条文补录101.lean#L147) · [第 32 条 · 期限余量](数值规则.lean#L158) · [第 33 条 · 工作日数余量](条文补录001.lean#L837) · [第 34 条 · 适用语境与选择办理](条文补录13801.lean#L79) · [第 35 条 · 事后授权分支核对](条文补录3701.lean#L82) · [第 36 条 · 义务](行为规范001.lean#L338) · [第 37 条 · 条件禁止](条文补录401.lean#L236) · [第 38 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 39 条 · 工作日数余量](条文补录001.lean#L857) · [第 40 条 · 工作日数余量](条文补录001.lean#L876) · [第 41 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L66) · [第 42 条 · 工作日数余量](条文补录001.lean#L895) · [第 44 条 · 工作日数余量](条文补录001.lean#L910) · [第 45 条 · 工作日数余量](条文补录001.lean#L930) · [46](石家庄市城乡规划条例.lean#L11) · [47](石家庄市城乡规划条例.lean#L31) · [第 48 条 · 数量下限](条文补录101.lean#L159) · [第 49 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 50 条 · 工作日数余量](条文补录001.lean#L951) · [第 51 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 52 条 · 条件禁止](条文补录401.lean#L249) · [第 53 条 · 义务](行为规范001.lean#L342) · [第 54 条 · 工作日数余量](条文补录001.lean#L971) · [第 55 条 · 报告报送要求](条文补录2401.lean#L50) · [第 56 条 · 义务](行为规范001.lean#L346) · [第 57 条 · 及时办理](条文补录1201.lean#L182) · [第 58 条 · 并列三项任务](条文补录1101.lean#L195) · [第 59 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 60 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 61 条 · 数量下限](条文补录101.lean#L175) · [第 62 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 63 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L28) · [第 64 条 · 及时办理](条文补录1201.lean#L195) · [第 65 条 · 责令事项核对](条文补录2601.lean#L12) · [第 66 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 67 条 · 罚款区间](条文补录001.lean#L990) · [第 68 条 · 罚款区间](条文补录001.lean#L1003) · [第 69 条 · 罚款区间](条文补录001.lean#L1016) · [第 70 条 · 罚款区间](条文补录001.lean#L1029) · [第 71 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 73 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 74 条 · 施行日](条文补录14202.lean#L70) |
-| [石家庄市城市供水用水管理条例](原文/石家庄市城市供水用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506553bb3511) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L397) · [第 3 条 · 条内完整释义与用语一致性](条文补录19401.lean#L34) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 鼓励事项](条文补录1501.lean#L152) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 7 条 · 义务](行为规范001.lean#L353) · [第 8 条 · 鼓励事项](条文补录1501.lean#L166) · [第 9 条 · 鼓励职责核对](条文补录2801.lean#L104) · [第 10 条 · 义务](行为规范001.lean#L357) · [11](石家庄市城市供水用水管理条例.lean#L11) · [第 12 条 · 标准规范核对](条文补录1401.lean#L169) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 14 条 · 县级以上职责](条文补录701.lean#L92) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 16 条 · 办理管理主体](条文补录2201.lean#L103) · [第 17 条 · 禁止行为](条文补录001.lean#L1045) · [第 18 条 · 条件义务](条文补录401.lean#L262) · [第 19 条 · 期限余量](数值规则.lean#L172) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 21 条 · 义务](行为规范001.lean#L361) · [第 22 条 · 立即办理](条文补录1201.lean#L208) · [第 23 条 · 义务](行为规范001.lean#L365) · [第 24 条 · 并列义务](条文补录401.lean#L275) · [第 25 条 · 工作日数余量](条文补录001.lean#L1064) · [第 26 条 · 并列义务](条文补录401.lean#L288) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L96) · [28](石家庄市城市供水用水管理条例.lean#L29) · [第 29 条 · 义务](行为规范001.lean#L369) · [第 30 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 31 条 · 阶段义务](条文补录501.lean#L106) · [第 32 条 · 标准规范核对](条文补录1401.lean#L182) · [第 33 条 · 义务](行为规范001.lean#L373) · [第 34 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 35 条 · 按项核对明列禁止](条文补录9301.lean#L97) · [第 36 条 · 条件义务](条文补录401.lean#L301) · [第 37 条 · 阶段义务](条文补录501.lean#L119) · [第 38 条 · 直接负责事项](条文补录801.lean#L161) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 40 条 · 义务](行为规范001.lean#L377) · [第 41 条 · 标准规范核对](条文补录1401.lean#L195) · [第 42 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L381) · [第 44 条 · 义务](行为规范001.lean#L385) · [第 45 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L12) · [第 46 条 · 义务](行为规范001.lean#L389) · [第 48 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 49 条 · 数量下限](条文补录101.lean#L189) · [第 50 条 · 义务](行为规范001.lean#L393) · [第 51 条 · 义务](行为规范001.lean#L397) · [第 52 条 · 义务](行为规范001.lean#L401) · [第 53 条 · 阶段义务](条文补录501.lean#L132) · [第 54 条 · 阶段义务](条文补录501.lean#L145) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 56 条 · 罚款区间](条文补录001.lean#L1082) · [第 57 条 · 罚款区间](条文补录001.lean#L1095) · [第 58 条 · 罚款区间](条文补录001.lean#L1108) · [第 59 条 · 罚款区间](条文补录001.lean#L1123) · [第 60 条 · 任一情形](条文补录001.lean#L1142) · [第 61 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L65) · [第 62 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 63 条 · 施行日](条文补录14202.lean#L84) |
-| [石家庄市城市园林绿化管理条例](原文/石家庄市城市园林绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a11527982298) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 两项措施逐项核对](条文补录10401.lean#L88) · [第 7 条 · 主体许可行为](条文补录901.lean#L116) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 奖励适用对象核对](条文补录4801.lean#L12) · [第 10 条 · 制定编制主体](条文补录2201.lean#L116) · [第 11 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 12 条 · 分句条件义务](条文补录601.lean#L196) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L195) · [第 15 条 · 数量下限](条文补录101.lean#L200) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 17 条 · 直接负责事项](条文补录801.lean#L191) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 19 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 20 条 · 分项义务](条文补录301.lean#L413) · [第 21 条 · 阶段义务](条文补录501.lean#L158) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 25 条 · 条件许可行为](条文补录901.lean#L129) · [第 26 条 · 数量下限](条文补录101.lean#L217) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 28 条 · 义务](行为规范001.lean#L408) · [第 29 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L412) · [第 31 条 · 义务](行为规范001.lean#L416) · [第 32 条 · 条件义务](条文补录401.lean#L314) · [第 33 条 · 组织活动](条文补录1701.lean#L90) · [第 34 条 · 鼓励事项](条文补录1501.lean#L180) · [第 35 条 · 义务](行为规范001.lean#L420) · [第 36 条 · 普遍禁止](条文补录701.lean#L105) · [第 37 条 · 义务](行为规范001.lean#L424) · [第 38 条 · 义务](行为规范001.lean#L428) · [第 39 条 · 禁止行为明示修饰语核对](条文补录14204.lean#L12) · [第 40 条 · 必经手续要求](条文补录3501.lean#L41) · [第 41 条 · 逐项要求的履行记录](条文补录12801.lean#L29) · [第 42 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 43 条 · 禁止行为](条文补录001.lean#L1159) · [第 44 条 · 禁止](行为规范001.lean#L432) · [45](石家庄市城市园林绿化管理条例.lean#L11) · [第 46 条 · 数量上限](条文补录101.lean#L230) · [第 47 条 · 办理管理主体](条文补录2201.lean#L129) · [第 48 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 49 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L11) · [第 50 条 · 条件义务](条文补录401.lean#L327) · [第 51 条 · 义务](行为规范001.lean#L436) · [第 52 条 · 义务](行为规范001.lean#L440) · [第 53 条 · 义务](行为规范001.lean#L444) · [第 54 条 · 义务与禁止](条文补录601.lean#L222) · [第 55 条 · 工作日数余量](条文补录001.lean#L1183) · [第 56 条 · 直接负责事项](条文补录801.lean#L206) · [第 57 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 59 条 · 罚款区间](数值规则.lean#L187) · [第 60 条 · 罚款区间](条文补录001.lean#L1196) · [第 61 条 · 倍数罚款](条文补录101.lean#L244) · [第 62 条 · 法律法规转致](条文补录1001.lean#L286) · [第 64 条 · 条内完整释义与用语一致性](条文补录19401.lean#L52) · [65](石家庄市城市园林绿化管理条例.lean#L29) · [第 66 条 · 施行日](条文补录14202.lean#L98) |
-| [石家庄市城市市容和环境卫生管理条例](原文/石家庄市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801790715351e5cb8) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L433) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 7 条 · 层级履行核对](条文补录4701.lean#L73) · [第 8 条 · 义务](行为规范001.lean#L451) · [第 9 条 · 可选办理方式](条文补录3101.lean#L96) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 11 条 · 办理管理主体](条文补录2201.lean#L142) · [第 13 条 · 罚款区间](条文补录001.lean#L1215) · [第 14 条 · 标准规范核对](条文补录1401.lean#L208) · [第 15 条 · 罚款区间](条文补录001.lean#L1230) · [第 16 条 · 罚款区间](条文补录001.lean#L1245) · [第 17 条 · 罚款区间](条文补录001.lean#L1259) · [第 18 条 · 罚款区间](条文补录001.lean#L1273) · [第 19 条 · 罚款区间](条文补录001.lean#L1287) · [第 20 条 · 罚款区间](数值规则.lean#L204) · [第 21 条 · 义务与禁止](条文补录601.lean#L235) · [第 22 条 · 罚款区间](条文补录001.lean#L1302) · [第 23 条 · 罚款区间](条文补录001.lean#L1317) · [第 24 条 · 罚款区间](条文补录001.lean#L1331) · [第 25 条 · 罚款区间](条文补录001.lean#L1346) · [第 26 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 28 条 · 罚款区间](条文补录001.lean#L1360) · [第 29 条 · 制定编制主体](条文补录2201.lean#L155) · [第 30 条 · 适用语境与履行义务](条文补录13801.lean#L96) · [第 31 条 · 罚款区间](条文补录001.lean#L1375) · [第 32 条 · 督促职责核对](条文补录2801.lean#L130) · [第 33 条 · 罚款区间](条文补录001.lean#L1395) · [第 34 条 · 罚款区间](条文补录001.lean#L1419) · [第 35 条 · 罚款区间](条文补录001.lean#L1438) · [第 36 条 · 义务](行为规范001.lean#L455) · [第 37 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 38 条 · 罚款区间](条文补录001.lean#L1452) · [第 39 条 · 罚款区间](条文补录001.lean#L1467) · [第 40 条 · 罚款区间](条文补录001.lean#L1481) · [第 41 条 · 罚款区间](条文补录001.lean#L1495) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 43 条 · 分句前提与独立义务核查](条文补录19701.lean#L28) · [第 44 条 · 罚款区间](条文补录001.lean#L1509) · [第 45 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L11) · [第 46 条 · 罚款区间](条文补录001.lean#L1522) · [第 47 条 · 规定要求核对](条文补录1401.lean#L221) · [第 48 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 49 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 50 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 51 条 · 罚款区间](条文补录001.lean#L1538) · [第 52 条 · 前件和对应事项之同时办理](条文补录19501.lean#L80) · [53](石家庄市城市市容和环境卫生管理条例.lean#L11) · [第 54 条 · 义务](行为规范001.lean#L459) · [第 55 条 · 义务](行为规范001.lean#L463) · [第 56 条 · 分句条件禁止](条文补录601.lean#L248) · [第 57 条 · 条件许可行为](条文补录901.lean#L142) · [第 58 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 59 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [60](石家庄市城市市容和环境卫生管理条例.lean#L32) · [第 61 条 · 列明范围的单向归入](条文补录19401.lean#L70) · [第 62 条 · 可选参照与事项核对](条文补录8501.lean#L67) · [第 63 条 · 施行日](条文补录001.lean#L1552) |
-| [石家庄市城市市政工程设施管理条例](原文/石家庄市城市市政工程设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601961861cf5437bb) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L236) · [5](石家庄市城市市政工程设施管理条例.lean#L11) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [8](石家庄市城市市政工程设施管理条例.lean#L26) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 10 条 · 鼓励事项](条文补录1501.lean#L194) · [第 11 条 · 健全或完善事项](条文补录1601.lean#L220) · [第 12 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 13 条 · 义务](行为规范001.lean#L470) · [第 14 条 · 分句条件禁止](条文补录601.lean#L261) · [第 15 条 · 条件义务](条文补录401.lean#L340) · [第 16 条 · 并列行为核对](条文补录14803.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L353) · [第 18 条 · 分项义务](条文补录301.lean#L449) · [第 19 条 · 针对授权或禁止的依据核验](条文补录31701.lean#L9) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 21 条 · 义务](行为规范001.lean#L474) · [第 22 条 · 义务](行为规范001.lean#L478) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 24 条 · 义务](行为规范001.lean#L482) · [第 25 条 · 义务](行为规范001.lean#L486) · [第 26 条 · 普遍禁止](条文补录701.lean#L118) · [第 27 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 28 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L79) · [第 29 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 30 条 · 义务](行为规范001.lean#L490) · [第 31 条 · 义务](行为规范001.lean#L494) · [第 32 条 · 标准规范核对](条文补录1401.lean#L234) · [第 33 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 35 条 · 罚款上限](条文补录101.lean#L258) · [第 36 条 · 罚款区间](数值规则.lean#L218) · [第 37 条 · 罚款上限](条文补录101.lean#L276) · [第 38 条 · 限期指令核对](条文补录2601.lean#L26) · [第 39 条 · 罚款区间](条文补录001.lean#L1565) · [第 40 条 · 罚款区间](条文补录001.lean#L1578) · [第 41 条 · 罚款区间](条文补录001.lean#L1592) · [第 42 条 · 法律法规转致](条文补录1001.lean#L299) · [第 44 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 45 条 · 施行日](条文补录001.lean#L1605) |
-| [石家庄市城市排水管理条例](原文/石家庄市城市排水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b1d425c32) | 49 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [2](石家庄市城市排水管理条例.lean#L11) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L71) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L116) · [第 5 条 · 职责分工事项](条文补录801.lean#L251) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 8 条 · 义务](行为规范001.lean#L501) · [第 9 条 · 标准规范核对](条文补录1401.lean#L247) · [第 10 条 · 义务和禁令分句分别核对](条文补录10301.lean#L44) · [第 11 条 · 义务](行为规范001.lean#L505) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 13 条 · 分句条件禁止](条文补录601.lean#L287) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 15 条 · 义务](行为规范001.lean#L509) · [第 16 条 · 期限余量](数值规则.lean#L231) · [第 17 条 · 办理管理主体](条文补录2201.lean#L168) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 19 条 · 条件义务](条文补录401.lean#L366) · [第 20 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 21 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 22 条 · 分项义务](条文补录301.lean#L470) · [第 23 条 · 工作日数余量](条文补录001.lean#L1618) · [第 24 条 · 条件义务](条文补录401.lean#L379) · [第 25 条 · 数量上限](条文补录101.lean#L291) · [第 26 条 · 条件履责分支核对](条文补录3701.lean#L152) · [27](石家庄市城市排水管理条例.lean#L30) · [第 28 条 · 义务](行为规范001.lean#L513) · [第 29 条 · 禁止行为](条文补录001.lean#L1636) · [第 30 条 · 义务](行为规范001.lean#L517) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 32 条 · 义务](行为规范001.lean#L521) · [第 33 条 · 分句条件义务](条文补录601.lean#L300) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L166) · [第 35 条 · 阶段义务](条文补录501.lean#L171) · [第 36 条 · 标准规范核对](条文补录1401.lean#L260) · [第 38 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 39 条 · 禁止行为](条文补录001.lean#L1653) · [第 40 条 · 义务](行为规范001.lean#L525) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 42 条 · 罚款区间](条文补录001.lean#L1672) · [第 43 条 · 罚款区间](条文补录001.lean#L1686) · [第 44 条 · 罚款区间](条文补录001.lean#L1700) · [第 45 条 · 罚款区间](条文补录001.lean#L1713) · [第 46 条 · 罚款区间](条文补录001.lean#L1726) · [第 47 条 · 罚款区间](条文补录001.lean#L1739) · [第 48 条 · 同版术语与属类核对](条文补录10801.lean#L46) · [第 49 条 · 施行日](条文补录14202.lean#L112) |
-| [石家庄市城市更新条例](原文/石家庄市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca51452b2528c) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L490) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 并列两项任务](条文补录1101.lean#L208) · [第 7 条 · 直接负责事项](条文补录801.lean#L281) · [第 8 条 · 层级履行核对](条文补录4701.lean#L88) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L202) · [第 10 条 · 会同办理](条文补录1201.lean#L221) · [第 11 条 · 阶段义务](条文补录501.lean#L184) · [12](石家庄市城市更新条例.lean#L11) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 14 条 · 明确事项核对](条文补录3001.lean#L64) · [第 15 条 · 条件许可行为](条文补录901.lean#L155) · [第 16 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 17 条 · 事项发生阶段核对](条文补录7001.lean#L56) · [第 18 条 · 条件许可行为](条文补录901.lean#L168) · [第 19 条 · 比例下限](条文补录101.lean#L302) · [20](石家庄市城市更新条例.lean#L28) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 22 条 · 按引导语核对前两项义务](条文补录16301.lean#L113) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 24 条 · 条件义务](条文补录401.lean#L392) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 26 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L194) · [第 28 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 30 条 · 并列原则核对](条文补录1401.lean#L273) · [第 31 条 · 并列两项任务](条文补录1101.lean#L221) · [第 32 条 · 鼓励事项](条文补录1501.lean#L208) · [第 33 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 34 条 · 可选办理方式](条文补录3101.lean#L110) · [第 35 条 · 可选行为记录](条文补录9901.lean#L12) · [第 36 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 37 条 · 条件许可行为](条文补录901.lean#L181) · [第 38 条 · 层级履行核对](条文补录4701.lean#L103) · [第 39 条 · 加强工作](条文补录1701.lean#L116) · [第 40 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 42 条 · 责任转致核对](条文补录3301.lean#L68) · [第 43 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 45 条 · 施行日](条文补录001.lean#L1752) |
+| [石家庄市医疗卫生设施规划建设管理条例](原文/石家庄市医疗卫生设施规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01961473062b5293) | 23 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 并列原则核对](条文补录1401.lean#L117) · [第 3 条 · 义务](行为规范001.lean#L300) · [第 4 条 · 职责分工事项](条文补录801.lean#L116) · [5](石家庄市医疗卫生设施规划建设管理条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L304) · [第 7 条 · 明确事项核对](条文补录3001.lean#L51) · [8](石家庄市医疗卫生设施规划建设管理条例.lean#L25) · [第 9 条 · 分句条件义务](条文补录601.lean#L118) · [第 10 条 · 义务](行为规范001.lean#L308) · [第 11 条 · 义务](行为规范001.lean#L312) · [第 12 条 · 擅自行为限制](条文补录1301.lean#L143) · [第 13 条 · 义务](行为规范001.lean#L316) · [第 14 条 · 地方条文所列复数依据的逐项核对](条文补录29501.lean#L9) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 16 条 · 标准规范核对](条文补录1401.lean#L130) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L156) · [18](石家庄市医疗卫生设施规划建设管理条例.lean#L52) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 20 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 22 条 · 法律法规转致](条文补录1001.lean#L247) · [第 23 条 · 施行日](条文补录001.lean#L780) |
+| [石家庄市各级人民代表大会常务委员会规范性文件备案审查条例](原文/石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506c4087351b) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L53) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 5 条 · 按项核对办理要求](条文补录9301.lean#L80) · [6](石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L60) · [第 7 条 · 日数余量](条文补录001.lean#L793) · [第 8 条 · 义务](行为规范001.lean#L323) · [第 9 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 10 条 · 期限余量](数值规则.lean#L143) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 12 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [13](石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11) · [第 14 条 · 义务和选项分句分别核对](条文补录14808.lean#L12) · [第 15 条 · 适用语境与选择办理](条文补录14807.lean#L28) · [16](石家庄市各级人民代表大会常务委员会规范性文件备案审查条例.lean#L34) · [第 17 条 · 日数余量](条文补录001.lean#L809) · [第 18 条 · 明列前提下的处理依据转引核对](条文补录17101.lean#L11) · [第 19 条 · 阶段义务](条文补录501.lean#L93) · [第 20 条 · 义务](行为规范001.lean#L327) · [第 21 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L30) · [第 22 条 · 并列四项任务](条文补录1101.lean#L182) · [第 23 条 · 义务](行为规范001.lean#L331) · [第 24 条 · 施行日](条文补录27401.lean#L14) |
+| [石家庄市城乡规划条例](原文/石家庄市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b19ad5c2e) | 74 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 7 条 · 县级以上职责](条文补录701.lean#L79) · [第 8 条 · 实际情况和需要核对](条文补录14201.lean#L11) · [第 9 条 · 组织实施主体](条文补录2201.lean#L90) · [第 10 条 · 分句条件义务](条文补录601.lean#L131) · [第 11 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 15 条 · 主体许可行为](条文补录901.lean#L103) · [第 16 条 · 规定要求核对](条文补录1401.lean#L143) · [第 17 条 · 数量下限](条文补录101.lean#L135) · [第 18 条 · 日数余量](条文补录001.lean#L824) · [第 19 条 · 组织职责核对](条文补录2801.lean#L91) · [第 20 条 · 规定要求核对](条文补录1401.lean#L156) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 22 条 · 制定文件](条文补录1601.lean#L155) · [第 23 条 · 分句条件义务](条文补录601.lean#L144) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 25 条 · 条件下的两项禁止](条文补录601.lean#L157) · [第 26 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 28 条 · 协调关系核对](条文补录2701.lean#L116) · [第 29 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 31 条 · 数量上限](条文补录101.lean#L147) · [第 32 条 · 期限余量](数值规则.lean#L158) · [第 33 条 · 工作日数余量](条文补录001.lean#L837) · [第 34 条 · 适用语境与选择办理](条文补录13801.lean#L79) · [第 35 条 · 事后授权分支核对](条文补录3701.lean#L82) · [第 36 条 · 义务](行为规范001.lean#L338) · [第 37 条 · 条件禁止](条文补录401.lean#L236) · [第 38 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 39 条 · 工作日数余量](条文补录001.lean#L857) · [第 40 条 · 工作日数余量](条文补录001.lean#L876) · [第 41 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L66) · [第 42 条 · 工作日数余量](条文补录001.lean#L895) · [43](石家庄市城乡规划条例.lean#L65) · [第 44 条 · 工作日数余量](条文补录001.lean#L910) · [第 45 条 · 工作日数余量](条文补录001.lean#L930) · [46](石家庄市城乡规划条例.lean#L11) · [47](石家庄市城乡规划条例.lean#L31) · [第 48 条 · 数量下限](条文补录101.lean#L159) · [第 49 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 50 条 · 工作日数余量](条文补录001.lean#L951) · [第 51 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 52 条 · 条件禁止](条文补录401.lean#L249) · [第 53 条 · 义务](行为规范001.lean#L342) · [第 54 条 · 工作日数余量](条文补录001.lean#L971) · [第 55 条 · 报告报送要求](条文补录2401.lean#L50) · [第 56 条 · 义务](行为规范001.lean#L346) · [第 57 条 · 及时办理](条文补录1201.lean#L182) · [第 58 条 · 并列三项任务](条文补录1101.lean#L195) · [第 59 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 60 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 61 条 · 数量下限](条文补录101.lean#L175) · [第 62 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 63 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L28) · [第 64 条 · 及时办理](条文补录1201.lean#L195) · [第 65 条 · 责令事项核对](条文补录2601.lean#L12) · [第 66 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 67 条 · 罚款区间](条文补录001.lean#L990) · [第 68 条 · 罚款区间](条文补录001.lean#L1003) · [第 69 条 · 罚款区间](条文补录001.lean#L1016) · [第 70 条 · 罚款区间](条文补录001.lean#L1029) · [第 71 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [72](石家庄市城乡规划条例.lean#L79) · [第 73 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 74 条 · 施行日](条文补录14202.lean#L70) |
+| [石家庄市城市供水用水管理条例](原文/石家庄市城市供水用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506553bb3511) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L397) · [第 3 条 · 条内完整释义与用语一致性](条文补录19401.lean#L34) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 鼓励事项](条文补录1501.lean#L152) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 7 条 · 义务](行为规范001.lean#L353) · [第 8 条 · 鼓励事项](条文补录1501.lean#L166) · [第 9 条 · 鼓励职责核对](条文补录2801.lean#L104) · [第 10 条 · 义务](行为规范001.lean#L357) · [11](石家庄市城市供水用水管理条例.lean#L11) · [第 12 条 · 标准规范核对](条文补录1401.lean#L169) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 14 条 · 县级以上职责](条文补录701.lean#L92) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 16 条 · 办理管理主体](条文补录2201.lean#L103) · [第 17 条 · 禁止行为](条文补录001.lean#L1045) · [第 18 条 · 条件义务](条文补录401.lean#L262) · [第 19 条 · 期限余量](数值规则.lean#L172) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 21 条 · 义务](行为规范001.lean#L361) · [第 22 条 · 立即办理](条文补录1201.lean#L208) · [第 23 条 · 义务](行为规范001.lean#L365) · [第 24 条 · 并列义务](条文补录401.lean#L275) · [第 25 条 · 工作日数余量](条文补录001.lean#L1064) · [第 26 条 · 并列义务](条文补录401.lean#L288) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L96) · [28](石家庄市城市供水用水管理条例.lean#L29) · [第 29 条 · 义务](行为规范001.lean#L369) · [第 30 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 31 条 · 阶段义务](条文补录501.lean#L106) · [第 32 条 · 标准规范核对](条文补录1401.lean#L182) · [第 33 条 · 义务](行为规范001.lean#L373) · [第 34 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 35 条 · 按项核对明列禁止](条文补录9301.lean#L97) · [第 36 条 · 条件义务](条文补录401.lean#L301) · [第 37 条 · 阶段义务](条文补录501.lean#L119) · [第 38 条 · 直接负责事项](条文补录801.lean#L161) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 40 条 · 义务](行为规范001.lean#L377) · [第 41 条 · 标准规范核对](条文补录1401.lean#L195) · [第 42 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L381) · [第 44 条 · 义务](行为规范001.lean#L385) · [第 45 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L12) · [第 46 条 · 义务](行为规范001.lean#L389) · [47](石家庄市城市供水用水管理条例.lean#L58) · [第 48 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 49 条 · 数量下限](条文补录101.lean#L189) · [第 50 条 · 义务](行为规范001.lean#L393) · [第 51 条 · 义务](行为规范001.lean#L397) · [第 52 条 · 义务](行为规范001.lean#L401) · [第 53 条 · 阶段义务](条文补录501.lean#L132) · [第 54 条 · 阶段义务](条文补录501.lean#L145) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 56 条 · 罚款区间](条文补录001.lean#L1082) · [第 57 条 · 罚款区间](条文补录001.lean#L1095) · [第 58 条 · 罚款区间](条文补录001.lean#L1108) · [第 59 条 · 罚款区间](条文补录001.lean#L1123) · [第 60 条 · 任一情形](条文补录001.lean#L1142) · [第 61 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L65) · [第 62 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 63 条 · 施行日](条文补录14202.lean#L84) |
+| [石家庄市城市园林绿化管理条例](原文/石家庄市城市园林绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a11527982298) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 两项措施逐项核对](条文补录10401.lean#L88) · [第 7 条 · 主体许可行为](条文补录901.lean#L116) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 奖励适用对象核对](条文补录4801.lean#L12) · [第 10 条 · 制定编制主体](条文补录2201.lean#L116) · [第 11 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 12 条 · 分句条件义务](条文补录601.lean#L196) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L195) · [第 15 条 · 数量下限](条文补录101.lean#L200) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 17 条 · 直接负责事项](条文补录801.lean#L191) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 19 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 20 条 · 分项义务](条文补录301.lean#L413) · [第 21 条 · 阶段义务](条文补录501.lean#L158) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 25 条 · 条件许可行为](条文补录901.lean#L129) · [第 26 条 · 数量下限](条文补录101.lean#L217) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 28 条 · 义务](行为规范001.lean#L408) · [第 29 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L412) · [第 31 条 · 义务](行为规范001.lean#L416) · [第 32 条 · 条件义务](条文补录401.lean#L314) · [第 33 条 · 组织活动](条文补录1701.lean#L90) · [第 34 条 · 鼓励事项](条文补录1501.lean#L180) · [第 35 条 · 义务](行为规范001.lean#L420) · [第 36 条 · 普遍禁止](条文补录701.lean#L105) · [第 37 条 · 义务](行为规范001.lean#L424) · [第 38 条 · 义务](行为规范001.lean#L428) · [第 39 条 · 禁止行为明示修饰语核对](条文补录14204.lean#L12) · [第 40 条 · 必经手续要求](条文补录3501.lean#L41) · [第 41 条 · 逐项要求的履行记录](条文补录12801.lean#L29) · [第 42 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 43 条 · 禁止行为](条文补录001.lean#L1159) · [第 44 条 · 禁止](行为规范001.lean#L432) · [45](石家庄市城市园林绿化管理条例.lean#L11) · [第 46 条 · 数量上限](条文补录101.lean#L230) · [第 47 条 · 办理管理主体](条文补录2201.lean#L129) · [第 48 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 49 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L11) · [第 50 条 · 条件义务](条文补录401.lean#L327) · [第 51 条 · 义务](行为规范001.lean#L436) · [第 52 条 · 义务](行为规范001.lean#L440) · [第 53 条 · 义务](行为规范001.lean#L444) · [第 54 条 · 义务与禁止](条文补录601.lean#L222) · [第 55 条 · 工作日数余量](条文补录001.lean#L1183) · [第 56 条 · 直接负责事项](条文补录801.lean#L206) · [第 57 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 59 条 · 罚款区间](数值规则.lean#L187) · [第 60 条 · 罚款区间](条文补录001.lean#L1196) · [第 61 条 · 倍数罚款](条文补录101.lean#L244) · [第 62 条 · 法律法规转致](条文补录1001.lean#L286) · [63](石家庄市城市园林绿化管理条例.lean#L56) · [第 64 条 · 条内完整释义与用语一致性](条文补录19401.lean#L52) · [65](石家庄市城市园林绿化管理条例.lean#L29) · [第 66 条 · 施行日](条文补录14202.lean#L98) |
+| [石家庄市城市市容和环境卫生管理条例](原文/石家庄市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801790715351e5cb8) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L433) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 7 条 · 层级履行核对](条文补录4701.lean#L73) · [第 8 条 · 义务](行为规范001.lean#L451) · [第 9 条 · 可选办理方式](条文补录3101.lean#L96) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 11 条 · 办理管理主体](条文补录2201.lean#L142) · [12](石家庄市城市市容和环境卫生管理条例.lean#L78) · [第 13 条 · 罚款区间](条文补录001.lean#L1215) · [第 14 条 · 标准规范核对](条文补录1401.lean#L208) · [第 15 条 · 罚款区间](条文补录001.lean#L1230) · [第 16 条 · 罚款区间](条文补录001.lean#L1245) · [第 17 条 · 罚款区间](条文补录001.lean#L1259) · [第 18 条 · 罚款区间](条文补录001.lean#L1273) · [第 19 条 · 罚款区间](条文补录001.lean#L1287) · [第 20 条 · 罚款区间](数值规则.lean#L204) · [第 21 条 · 义务与禁止](条文补录601.lean#L235) · [第 22 条 · 罚款区间](条文补录001.lean#L1302) · [第 23 条 · 罚款区间](条文补录001.lean#L1317) · [第 24 条 · 罚款区间](条文补录001.lean#L1331) · [第 25 条 · 罚款区间](条文补录001.lean#L1346) · [第 26 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 28 条 · 罚款区间](条文补录001.lean#L1360) · [第 29 条 · 制定编制主体](条文补录2201.lean#L155) · [第 30 条 · 适用语境与履行义务](条文补录13801.lean#L96) · [第 31 条 · 罚款区间](条文补录001.lean#L1375) · [第 32 条 · 督促职责核对](条文补录2801.lean#L130) · [第 33 条 · 罚款区间](条文补录001.lean#L1395) · [第 34 条 · 罚款区间](条文补录001.lean#L1419) · [第 35 条 · 罚款区间](条文补录001.lean#L1438) · [第 36 条 · 义务](行为规范001.lean#L455) · [第 37 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 38 条 · 罚款区间](条文补录001.lean#L1452) · [第 39 条 · 罚款区间](条文补录001.lean#L1467) · [第 40 条 · 罚款区间](条文补录001.lean#L1481) · [第 41 条 · 罚款区间](条文补录001.lean#L1495) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 43 条 · 分句前提与独立义务核查](条文补录19701.lean#L28) · [第 44 条 · 罚款区间](条文补录001.lean#L1509) · [第 45 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L11) · [第 46 条 · 罚款区间](条文补录001.lean#L1522) · [第 47 条 · 规定要求核对](条文补录1401.lean#L221) · [第 48 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 49 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 50 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 51 条 · 罚款区间](条文补录001.lean#L1538) · [第 52 条 · 前件和对应事项之同时办理](条文补录19501.lean#L80) · [53](石家庄市城市市容和环境卫生管理条例.lean#L11) · [第 54 条 · 义务](行为规范001.lean#L459) · [第 55 条 · 义务](行为规范001.lean#L463) · [第 56 条 · 分句条件禁止](条文补录601.lean#L248) · [第 57 条 · 条件许可行为](条文补录901.lean#L142) · [第 58 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 59 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [60](石家庄市城市市容和环境卫生管理条例.lean#L32) · [第 61 条 · 列明范围的单向归入](条文补录19401.lean#L70) · [第 62 条 · 可选参照与事项核对](条文补录8501.lean#L67) · [第 63 条 · 施行日](条文补录001.lean#L1552) |
+| [石家庄市城市市政工程设施管理条例](原文/石家庄市城市市政工程设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601961861cf5437bb) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L236) · [5](石家庄市城市市政工程设施管理条例.lean#L11) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [8](石家庄市城市市政工程设施管理条例.lean#L26) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 10 条 · 鼓励事项](条文补录1501.lean#L194) · [第 11 条 · 健全或完善事项](条文补录1601.lean#L220) · [第 12 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 13 条 · 义务](行为规范001.lean#L470) · [第 14 条 · 分句条件禁止](条文补录601.lean#L261) · [第 15 条 · 条件义务](条文补录401.lean#L340) · [第 16 条 · 并列行为核对](条文补录14803.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L353) · [第 18 条 · 分项义务](条文补录301.lean#L449) · [第 19 条 · 针对授权或禁止的依据核验](条文补录31701.lean#L9) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 21 条 · 义务](行为规范001.lean#L474) · [第 22 条 · 义务](行为规范001.lean#L478) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 24 条 · 义务](行为规范001.lean#L482) · [第 25 条 · 义务](行为规范001.lean#L486) · [第 26 条 · 普遍禁止](条文补录701.lean#L118) · [第 27 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 28 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L79) · [第 29 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 30 条 · 义务](行为规范001.lean#L490) · [第 31 条 · 义务](行为规范001.lean#L494) · [第 32 条 · 标准规范核对](条文补录1401.lean#L234) · [第 33 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 35 条 · 罚款上限](条文补录101.lean#L258) · [第 36 条 · 罚款区间](数值规则.lean#L218) · [第 37 条 · 罚款上限](条文补录101.lean#L276) · [第 38 条 · 限期指令核对](条文补录2601.lean#L26) · [第 39 条 · 罚款区间](条文补录001.lean#L1565) · [第 40 条 · 罚款区间](条文补录001.lean#L1578) · [第 41 条 · 罚款区间](条文补录001.lean#L1592) · [第 42 条 · 法律法规转致](条文补录1001.lean#L299) · [43](石家庄市城市市政工程设施管理条例.lean#L53) · [第 44 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 45 条 · 施行日](条文补录001.lean#L1605) |
+| [石家庄市城市排水管理条例](原文/石家庄市城市排水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b1d425c32) | 49 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [2](石家庄市城市排水管理条例.lean#L11) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L71) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L116) · [第 5 条 · 职责分工事项](条文补录801.lean#L251) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 8 条 · 义务](行为规范001.lean#L501) · [第 9 条 · 标准规范核对](条文补录1401.lean#L247) · [第 10 条 · 义务和禁令分句分别核对](条文补录10301.lean#L44) · [第 11 条 · 义务](行为规范001.lean#L505) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 13 条 · 分句条件禁止](条文补录601.lean#L287) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 15 条 · 义务](行为规范001.lean#L509) · [第 16 条 · 期限余量](数值规则.lean#L231) · [第 17 条 · 办理管理主体](条文补录2201.lean#L168) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 19 条 · 条件义务](条文补录401.lean#L366) · [第 20 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 21 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 22 条 · 分项义务](条文补录301.lean#L470) · [第 23 条 · 工作日数余量](条文补录001.lean#L1618) · [第 24 条 · 条件义务](条文补录401.lean#L379) · [第 25 条 · 数量上限](条文补录101.lean#L291) · [第 26 条 · 条件履责分支核对](条文补录3701.lean#L152) · [27](石家庄市城市排水管理条例.lean#L30) · [第 28 条 · 义务](行为规范001.lean#L513) · [第 29 条 · 禁止行为](条文补录001.lean#L1636) · [第 30 条 · 义务](行为规范001.lean#L517) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 32 条 · 义务](行为规范001.lean#L521) · [第 33 条 · 分句条件义务](条文补录601.lean#L300) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L166) · [第 35 条 · 阶段义务](条文补录501.lean#L171) · [第 36 条 · 标准规范核对](条文补录1401.lean#L260) · [37](石家庄市城市排水管理条例.lean#L55) · [第 38 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 39 条 · 禁止行为](条文补录001.lean#L1653) · [第 40 条 · 义务](行为规范001.lean#L525) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 42 条 · 罚款区间](条文补录001.lean#L1672) · [第 43 条 · 罚款区间](条文补录001.lean#L1686) · [第 44 条 · 罚款区间](条文补录001.lean#L1700) · [第 45 条 · 罚款区间](条文补录001.lean#L1713) · [第 46 条 · 罚款区间](条文补录001.lean#L1726) · [第 47 条 · 罚款区间](条文补录001.lean#L1739) · [第 48 条 · 同版术语与属类核对](条文补录10801.lean#L46) · [第 49 条 · 施行日](条文补录14202.lean#L112) |
+| [石家庄市城市更新条例](原文/石家庄市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca51452b2528c) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L490) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 并列两项任务](条文补录1101.lean#L208) · [第 7 条 · 直接负责事项](条文补录801.lean#L281) · [第 8 条 · 层级履行核对](条文补录4701.lean#L88) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L202) · [第 10 条 · 会同办理](条文补录1201.lean#L221) · [第 11 条 · 阶段义务](条文补录501.lean#L184) · [12](石家庄市城市更新条例.lean#L11) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 14 条 · 明确事项核对](条文补录3001.lean#L64) · [第 15 条 · 条件许可行为](条文补录901.lean#L155) · [第 16 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 17 条 · 事项发生阶段核对](条文补录7001.lean#L56) · [第 18 条 · 条件许可行为](条文补录901.lean#L168) · [第 19 条 · 比例下限](条文补录101.lean#L302) · [20](石家庄市城市更新条例.lean#L28) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 22 条 · 按引导语核对前两项义务](条文补录16301.lean#L113) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 24 条 · 条件义务](条文补录401.lean#L392) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 26 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L194) · [第 28 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 30 条 · 并列原则核对](条文补录1401.lean#L273) · [第 31 条 · 并列两项任务](条文补录1101.lean#L221) · [第 32 条 · 鼓励事项](条文补录1501.lean#L208) · [第 33 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 34 条 · 可选办理方式](条文补录3101.lean#L110) · [第 35 条 · 可选行为记录](条文补录9901.lean#L12) · [第 36 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 37 条 · 条件许可行为](条文补录901.lean#L181) · [第 38 条 · 层级履行核对](条文补录4701.lean#L103) · [第 39 条 · 加强工作](条文补录1701.lean#L116) · [第 40 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 42 条 · 责任转致核对](条文补录3301.lean#L68) · [第 43 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [44](石家庄市城市更新条例.lean#L52) · [第 45 条 · 施行日](条文补录001.lean#L1752) |
 | [石家庄市城市管理综合执法条例](原文/石家庄市城市管理综合执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bc12d47802ea2) | 48 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L513) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 6 条 · 完整引文语境下的选择办理](条文补录17801.lean#L29) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 8 条 · 办理程度核对](条文补录2501.lean#L143) · [第 9 条 · 正向行为及其限定核对](条文补录14204.lean#L28) · [第 10 条 · 许可条件与依据](条文补录2101.lean#L142) · [第 11 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L45) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 13 条 · 决定审批主体](条文补录2201.lean#L181) · [第 14 条 · 组织实施主体](条文补录2201.lean#L194) · [第 15 条 · 义务](行为规范001.lean#L532) · [第 16 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 17 条 · 并列行为核对](条文补录2301.lean#L68) · [第 18 条 · 期限余量](数值规则.lean#L245) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 20 条 · 义务](行为规范001.lean#L536) · [第 21 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 22 条 · 前件合读与选择办理](条文补录15301.lean#L209) · [第 23 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 24 条 · 数量下限](条文补录101.lean#L316) · [第 25 条 · 鼓励事项](条文补录1501.lean#L222) · [26](石家庄市城市管理综合执法条例.lean#L11) · [第 27 条 · 日数余量](条文补录001.lean#L1765) · [第 28 条 · 日数余量](条文补录001.lean#L1779) · [第 29 条 · 条件许可行为](条文补录901.lean#L194) · [第 30 条 · 分句条件义务](条文补录601.lean#L313) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 32 条 · 义务](行为规范001.lean#L540) · [第 33 条 · 义务](行为规范001.lean#L544) · [第 34 条 · 义务](行为规范001.lean#L548) · [第 35 条 · 义务](行为规范001.lean#L552) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 37 条 · 日数余量](条文补录001.lean#L1792) · [第 38 条 · 义务](行为规范001.lean#L556) · [第 39 条 · 义务](行为规范001.lean#L560) · [第 40 条 · 条件权利行使](条文补录901.lean#L207) · [第 41 条 · 条件许可行为](条文补录901.lean#L220) · [第 42 条 · 列举情形择一核对](条文补录4201.lean#L81) · [第 43 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 44 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 45 条 · 义务](行为规范001.lean#L564) · [46](石家庄市城市管理综合执法条例.lean#L26) · [第 47 条 · 参照依据与可比性记录](条文补录13501.lean#L42) · [第 48 条 · 施行日](条文补录27401.lean#L28) |
 | [石家庄市大气污染防治条例](原文/石家庄市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230ed9019c26852e5111e6) | 87 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L529) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 5 条 · 层级履行核对](条文补录4701.lean#L118) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 8 条 · 层级履行核对](条文补录4701.lean#L133) · [第 9 条 · 层级履行核对](条文补录4701.lean#L148) · [第 10 条 · 义务](行为规范001.lean#L571) · [第 11 条 · 义务](行为规范001.lean#L575) · [第 12 条 · 同句分段核对义务与禁止](条文补录13001.lean#L12) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 14 条 · 依指定依据办理](条文补录1201.lean#L234) · [15](石家庄市大气污染防治条例.lean#L11) · [第 16 条 · 义务](行为规范001.lean#L579) · [第 17 条 · 两项禁止](条文补录601.lean#L326) · [第 18 条 · 义务](行为规范001.lean#L583) · [第 19 条 · 多项原则分项复核](条文补录5901.lean#L131) · [第 20 条 · 如实提供](条文补录1201.lean#L247) · [第 21 条 · 义务](行为规范001.lean#L587) · [第 22 条 · 义务](行为规范001.lean#L591) · [第 23 条 · 层级履行核对](条文补录4701.lean#L163) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 26 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L101) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 30 条 · 并列两项任务](条文补录1101.lean#L234) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 32 条 · 依指定依据办理](条文补录1201.lean#L260) · [第 33 条 · 明示选择分句的行使与保留](条文补录30201.lean#L9) · [第 34 条 · 义务](行为规范001.lean#L595) · [第 35 条 · 义务](行为规范001.lean#L599) · [第 36 条 · 标准规范核对](条文补录1401.lean#L286) · [第 37 条 · 并列四项任务](条文补录1101.lean#L247) · [第 38 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 39 条 · 明示途径核对](条文补录2701.lean#L155) · [40](石家庄市大气污染防治条例.lean#L29) · [第 41 条 · 条件下的义务与禁止](条文补录601.lean#L339) · [第 42 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 43 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 44 条 · 义务](行为规范001.lean#L603) · [第 45 条 · 层级履行核对](条文补录4701.lean#L178) · [第 46 条 · 依指定依据办理](条文补录1201.lean#L273) · [第 47 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 48 条 · 分句条件义务](条文补录601.lean#L352) · [第 49 条 · 登记备案要求](条文补录2401.lean#L63) · [第 50 条 · 并列行为核对](条文补录2301.lean#L82) · [第 51 条 · 首项明确行为的履行义务](条文补录18401.lean#L62) · [第 52 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 53 条 · 条件义务](条文补录401.lean#L405) · [第 54 条 · 条件义务](条文补录401.lean#L418) · [第 55 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 56 条 · 并列主体禁令核对](条文补录5401.lean#L11) · [第 57 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 58 条 · 两项措施逐项核对](条文补录14806.lean#L12) · [第 59 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 60 条 · 会同办理](条文补录1201.lean#L286) · [第 61 条 · 阶段义务](条文补录501.lean#L197) · [第 62 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 63 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 64 条 · 罚款区间](条文补录001.lean#L1807) · [第 65 条 · 罚款区间](条文补录001.lean#L1822) · [第 66 条 · 罚款区间](条文补录001.lean#L1840) · [第 67 条 · 任一情形](条文补录001.lean#L1853) · [第 68 条 · 罚款区间](条文补录001.lean#L1868) · [第 69 条 · 罚款区间](条文补录001.lean#L1881) · [第 70 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 71 条 · 罚款区间](条文补录001.lean#L1894) · [第 72 条 · 罚款区间](条文补录001.lean#L1907) · [第 73 条 · 罚款区间](条文补录001.lean#L1921) · [第 74 条 · 罚款区间](条文补录001.lean#L1936) · [第 75 条 · 罚款区间](条文补录001.lean#L1949) · [第 76 条 · 罚款区间](条文补录001.lean#L1962) · [第 77 条 · 罚款区间](条文补录001.lean#L1979) · [第 78 条 · 罚款区间](条文补录001.lean#L1992) · [第 79 条 · 罚款区间](数值规则.lean#L260) · [第 80 条 · 罚款区间](条文补录001.lean#L2005) · [第 81 条 · 罚款区间](条文补录001.lean#L2018) · [第 82 条 · 罚款区间](条文补录001.lean#L2031) · [第 83 条 · 参照执行与事项核对](条文补录8501.lean#L95) · [第 84 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 85 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 86 条 · 条内完整释义与用语一致性](条文补录19401.lean#L92) · [第 87 条 · 施行日](条文补录14202.lean#L126) |
 | [石家庄市实施《中华人民共和国工会法》办法](原文/石家庄市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192adbb74480560) | 41 | [第 1 条 · 并列立法目的及地方背景](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L545) · [第 3 条 · 禁止事项正反记录核对](条文补录9701.lean#L252) · [第 4 条 · 普遍禁止](条文补录701.lean#L131) · [5](石家庄市实施《中华人民共和国工会法》办法.lean#L58) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L221) · [第 7 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L31) · [第 8 条 · 义务](行为规范001.lean#L610) · [第 9 条 · 义务](行为规范001.lean#L614) · [第 10 条 · 主体许可行为](条文补录901.lean#L233) · [11](石家庄市实施《中华人民共和国工会法》办法.lean#L11) · [第 12 条 · 禁止](行为规范001.lean#L618) · [13](石家庄市实施《中华人民共和国工会法》办法.lean#L73) · [第 14 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 15 条 · 阶段义务](条文补录501.lean#L210) · [第 16 条 · 会同机构与办理环节](条文补录14203.lean#L11) · [第 17 条 · 及时办理](条文补录1201.lean#L299) · [第 18 条 · 听取职责核对](条文补录2801.lean#L169) · [19](石家庄市实施《中华人民共和国工会法》办法.lean#L28) · [第 20 条 · 参加职责核对](条文补录2801.lean#L182) · [第 21 条 · 办理场合与履行记录](条文补录10701.lean#L246) · [第 22 条 · 主体许可行为](条文补录901.lean#L246) · [第 23 条 · 期限余量](数值规则.lean#L273) · [第 24 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L259) · [26](石家庄市实施《中华人民共和国工会法》办法.lean#L92) · [第 27 条 · 义务](行为规范001.lean#L622) · [第 28 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L72) · [第 30 条 · 协助职责核对](条文补录2801.lean#L195) · [第 31 条 · 按明文援引核对办理](条文补录9401.lean#L107) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 34 条 · 各级职责](条文补录701.lean#L144) · [第 35 条 · 义务](行为规范001.lean#L626) · [第 36 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L299) · [38](石家庄市实施《中华人民共和国工会法》办法.lean#L114) · [第 39 条 · 法律法规转致](条文补录1001.lean#L338) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 41 条 · 施行日](条文补录14202.lean#L140) |
-| [石家庄市岗南黄壁庄水库饮用水水源污染防治条例](原文/石家庄市岗南黄壁庄水库饮用水水源污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b45d799320c24) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 义务](行为规范001.lean#L633) · [4](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L11) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L637) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L312) · [第 9 条 · 义务](行为规范001.lean#L641) · [第 12 条 · 禁止行为](条文补录001.lean#L2044) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 18 条 · 责令改正主体](条文补录2201.lean#L207) · [第 19 条 · 普遍禁止](条文补录701.lean#L157) · [第 20 条 · 义务](行为规范001.lean#L645) · [第 21 条 · 罚款区间](条文补录001.lean#L2068) · [第 22 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 23 条 · 罚款区间](条文补录001.lean#L2081) · [第 24 条 · 罚款区间](条文补录001.lean#L2094) · [25](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L39) · [第 26 条 · 罚款区间](数值规则.lean#L288) · [第 27 条 · 条件许可行为](条文补录901.lean#L259) · [第 28 条 · 司法机关追究分支](条文补录1001.lean#L364) · [第 29 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 30 条 · 施行日](条文补录14202.lean#L157) |
+| [石家庄市岗南黄壁庄水库饮用水水源污染防治条例](原文/石家庄市岗南黄壁庄水库饮用水水源污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b45d799320c24) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 义务](行为规范001.lean#L633) · [4](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L11) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L637) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L312) · [第 9 条 · 义务](行为规范001.lean#L641) · [10](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L68) · [11](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L82) · [第 12 条 · 禁止行为](条文补录001.lean#L2044) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 18 条 · 责令改正主体](条文补录2201.lean#L207) · [第 19 条 · 普遍禁止](条文补录701.lean#L157) · [第 20 条 · 义务](行为规范001.lean#L645) · [第 21 条 · 罚款区间](条文补录001.lean#L2068) · [第 22 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 23 条 · 罚款区间](条文补录001.lean#L2081) · [第 24 条 · 罚款区间](条文补录001.lean#L2094) · [25](石家庄市岗南黄壁庄水库饮用水水源污染防治条例.lean#L39) · [第 26 条 · 罚款区间](数值规则.lean#L288) · [第 27 条 · 条件许可行为](条文补录901.lean#L259) · [第 28 条 · 司法机关追究分支](条文补录1001.lean#L364) · [第 29 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 30 条 · 施行日](条文补录14202.lean#L157) |
 | [石家庄市市花管理规定](原文/石家庄市市花管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a64019ff8cdb7661211) | 16 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L116) · [3](石家庄市市花管理规定.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L146) · [第 5 条 · 直接负责事项](条文补录801.lean#L296) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 8 条 · 标准规范核对](条文补录1401.lean#L299) · [第 9 条 · 义务](行为规范001.lean#L652) · [第 10 条 · 义务](行为规范001.lean#L656) · [第 11 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [12](石家庄市市花管理规定.lean#L36) · [第 13 条 · 加强工作](条文补录1701.lean#L129) · [第 14 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 15 条 · 法律法规转致](条文补录1001.lean#L377) · [第 16 条 · 施行日](条文补录001.lean#L2107) |
-| [石家庄市教育设施规划建设管理条例](原文/石家庄市教育设施规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193afbef5b6597a) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 并列原则核对](条文补录1401.lean#L312) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 5 条 · 职责分工事项](条文补录801.lean#L311) · [第 6 条 · 列明范围的单向归入](条文补录19401.lean#L110) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 8 条 · 授权范围和办理记录](条文补录10901.lean#L46) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 10 条 · 事前履责分支核对](条文补录3701.lean#L236) · [第 11 条 · 义务](行为规范001.lean#L663) · [第 12 条 · 义务](行为规范001.lean#L667) · [第 13 条 · 擅自行为禁止核对](条文补录6901.lean#L25) · [14](石家庄市教育设施规划建设管理条例.lean#L11) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L250) · [第 16 条 · 义务](行为规范001.lean#L671) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 18 条 · 义务](行为规范001.lean#L675) · [第 19 条 · 禁止](行为规范001.lean#L679) · [20](石家庄市教育设施规划建设管理条例.lean#L41) · [第 21 条 · 条件义务](条文补录401.lean#L431) · [第 22 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 23 条 · 义务](行为规范001.lean#L683) · [第 24 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 25 条 · 当时履责分支核对](条文补录3701.lean#L264) · [第 26 条 · 分句条件义务](条文补录601.lean#L378) · [第 27 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 28 条 · 规定要求核对](条文补录1401.lean#L325) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 30 条 · 并列行为核对](条文补录2301.lean#L96) · [第 31 条 · 条件与行为同案核对](条文补录8201.lean#L26) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 33 条 · 责令限期改正事项核对](条文补录8901.lean#L26) · [第 34 条 · 法律法规转致](条文补录1001.lean#L403) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 37 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [第 38 条 · 施行日](条文补录001.lean#L2120) |
+| [石家庄市教育设施规划建设管理条例](原文/石家庄市教育设施规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193afbef5b6597a) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 并列原则核对](条文补录1401.lean#L312) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 5 条 · 职责分工事项](条文补录801.lean#L311) · [第 6 条 · 列明范围的单向归入](条文补录19401.lean#L110) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 8 条 · 授权范围和办理记录](条文补录10901.lean#L46) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 10 条 · 事前履责分支核对](条文补录3701.lean#L236) · [第 11 条 · 义务](行为规范001.lean#L663) · [第 12 条 · 义务](行为规范001.lean#L667) · [第 13 条 · 擅自行为禁止核对](条文补录6901.lean#L25) · [14](石家庄市教育设施规划建设管理条例.lean#L11) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L250) · [第 16 条 · 义务](行为规范001.lean#L671) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 18 条 · 义务](行为规范001.lean#L675) · [第 19 条 · 禁止](行为规范001.lean#L679) · [20](石家庄市教育设施规划建设管理条例.lean#L41) · [第 21 条 · 条件义务](条文补录401.lean#L431) · [第 22 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 23 条 · 义务](行为规范001.lean#L683) · [第 24 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 25 条 · 当时履责分支核对](条文补录3701.lean#L264) · [第 26 条 · 分句条件义务](条文补录601.lean#L378) · [第 27 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 28 条 · 规定要求核对](条文补录1401.lean#L325) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 30 条 · 并列行为核对](条文补录2301.lean#L96) · [第 31 条 · 条件与行为同案核对](条文补录8201.lean#L26) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 33 条 · 责令限期改正事项核对](条文补录8901.lean#L26) · [第 34 条 · 法律法规转致](条文补录1001.lean#L403) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [36](石家庄市教育设施规划建设管理条例.lean#L67) · [第 37 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [第 38 条 · 施行日](条文补录001.lean#L2120) |
 | [石家庄市数字经济促进条例](原文/石家庄市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca5186be26b32) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L561) · [第 3 条 · 并列原则核对](条文补录1401.lean#L338) · [第 4 条 · 加强工作](条文补录1701.lean#L142) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L156) · [第 6 条 · 义务](行为规范001.lean#L690) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 8 条 · 义务](行为规范001.lean#L694) · [第 9 条 · 并列三项任务](条文补录1101.lean#L260) · [第 10 条 · 统筹推进职责核对](条文补录2801.lean#L208) · [第 11 条 · 义务](行为规范001.lean#L698) · [12](石家庄市数字经济促进条例.lean#L11) · [第 13 条 · 义务](行为规范001.lean#L702) · [第 14 条 · 并列三项任务](条文补录1101.lean#L273) · [第 15 条 · 并列三项任务](条文补录1101.lean#L286) · [第 16 条 · 并列两项任务](条文补录1101.lean#L299) · [第 17 条 · 并列两项任务](条文补录1101.lean#L312) · [第 18 条 · 推动职责核对](条文补录2801.lean#L221) · [第 19 条 · 并列两项任务](条文补录1101.lean#L325) · [第 20 条 · 并列四项任务](条文补录1101.lean#L338) · [第 21 条 · 结合情形核对](条文补录2701.lean#L168) · [第 22 条 · 鼓励事项](条文补录1501.lean#L250) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 24 条 · 推动职责核对](条文补录2801.lean#L234) · [第 25 条 · 并列五项任务](条文补录1101.lean#L351) · [第 26 条 · 并列两项任务](条文补录1101.lean#L364) · [第 27 条 · 义务](行为规范001.lean#L706) · [第 28 条 · 并列五项任务](条文补录1101.lean#L377) · [第 29 条 · 并列四项任务](条文补录1101.lean#L390) · [第 30 条 · 推动职责核对](条文补录2801.lean#L247) · [第 31 条 · 并列三项任务](条文补录1101.lean#L403) · [第 32 条 · 并列两项任务](条文补录1101.lean#L416) · [第 33 条 · 并列三项任务](条文补录1101.lean#L429) · [第 34 条 · 推动职责核对](条文补录2801.lean#L260) · [第 35 条 · 并列两项任务](条文补录1101.lean#L442) · [第 36 条 · 义务](行为规范001.lean#L710) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 38 条 · 加强工作](条文补录1701.lean#L155) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 40 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 41 条 · 会同职责核对](条文补录2801.lean#L273) · [第 42 条 · 并列四项任务](条文补录1101.lean#L455) · [第 43 条 · 义务](行为规范001.lean#L714) · [第 44 条 · 义务](行为规范001.lean#L718) · [第 45 条 · 义务](行为规范001.lean#L722) · [第 46 条 · 义务](行为规范001.lean#L726) · [第 47 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 48 条 · 并列四项任务](条文补录1101.lean#L468) · [第 49 条 · 依指定依据办理](条文补录1201.lean#L325) · [第 50 条 · 两项禁止](条文补录601.lean#L391) · [第 51 条 · 加强工作力度核对](条文补录2801.lean#L286) · [第 52 条 · 建立与健全事项](条文补录1601.lean#L272) · [第 53 条 · 健全或完善事项](条文补录1601.lean#L285) · [第 54 条 · 并列两项任务](条文补录1101.lean#L481) · [第 55 条 · 并列三项任务](条文补录1101.lean#L494) · [第 56 条 · 并列两项任务](条文补录1101.lean#L507) · [第 57 条 · 支持事项](条文补录1501.lean#L264) · [第 58 条 · 并列两项任务](条文补录1101.lean#L520) · [59](石家庄市数字经济促进条例.lean#L26) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 61 条 · 施行日](条文补录001.lean#L2133) |
-| [石家庄市正定古城保护条例](原文/石家庄市正定古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eda802a9261c5) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L161) · [第 5 条 · 义务](行为规范001.lean#L733) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 8 条 · 及时办理](条文补录1201.lean#L338) · [第 9 条 · 逐年活动日期核对](条文补录11301.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L737) · [第 11 条 · 分句条件义务](条文补录601.lean#L404) · [第 12 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 13 条 · 义务](行为规范001.lean#L741) · [第 14 条 · 义务](行为规范001.lean#L745) · [第 15 条 · 义务](行为规范001.lean#L749) · [第 16 条 · 义务](行为规范001.lean#L753) · [第 17 条 · 加强工作](条文补录1701.lean#L168) · [第 18 条 · 协调关系核对](条文补录2701.lean#L181) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [20](石家庄市正定古城保护条例.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L757) · [第 22 条 · 义务](行为规范001.lean#L761) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 25 条 · 义务](行为规范001.lean#L765) · [第 26 条 · 义务](行为规范001.lean#L769) · [第 27 条 · 义务](行为规范001.lean#L773) · [第 28 条 · 协调关系核对](条文补录2701.lean#L194) · [第 29 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [第 30 条 · 并列两项任务](条文补录1101.lean#L533) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 34 条 · 首项明确行为的履行义务](条文补录18401.lean#L79) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 36 条 · 加强工作力度核对](条文补录2801.lean#L299) · [第 37 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 39 条 · 同一事项的多项并列要求](条文补录31901.lean#L8) · [第 40 条 · 逐项可选行为核对](条文补录7901.lean#L88) · [第 41 条 · 法律法规转致](条文补录1001.lean#L429) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L442) · [43](石家庄市正定古城保护条例.lean#L29) · [第 44 条 · 罚款区间](条文补录001.lean#L2146) · [第 45 条 · 倍数罚款](条文补录101.lean#L332) · [第 46 条 · 罚款区间](数值规则.lean#L301) · [第 47 条 · 罚款上限](条文补录101.lean#L346) · [第 48 条 · 前件和对应事项之事实前提](条文补录19501.lean#L98) · [第 50 条 · 施行日](条文补录001.lean#L2159) |
-| [石家庄市殡葬管理条例](原文/石家庄市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287c36393805) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 地域和事项](条文补录301.lean#L577) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L84) · [第 4 条 · 可选委托记录](条文补录14805.lean#L12) · [第 5 条 · 村居委员会职责](条文补录701.lean#L170) · [第 7 条 · 并列义务](条文补录401.lean#L444) · [第 9 条 · 期限余量](数值规则.lean#L314) · [第 10 条 · 日数余量](条文补录001.lean#L2172) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 12 条 · 条件义务](条文补录401.lean#L457) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 14 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L102) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 18 条 · 单独分句中的禁止行为](条文补录16401.lean#L101) · [19](石家庄市殡葬管理条例.lean#L11) · [第 20 条 · 未办手续禁止分支](条文补录3501.lean#L55) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 22 条 · 办理管理主体](条文补录2201.lean#L220) · [第 23 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 25 条 · 禁止行为](条文补录001.lean#L2187) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 27 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 28 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 29 条 · 倍数罚款](条文补录101.lean#L357) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 31 条 · 倍数罚款](条文补录101.lean#L371) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L455) · [33](石家庄市殡葬管理条例.lean#L29) · [第 34 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 35 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 36 条 · 施行日](条文补录14202.lean#L171) |
+| [石家庄市正定古城保护条例](原文/石家庄市正定古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eda802a9261c5) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L161) · [第 5 条 · 义务](行为规范001.lean#L733) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 8 条 · 及时办理](条文补录1201.lean#L338) · [第 9 条 · 逐年活动日期核对](条文补录11301.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L737) · [第 11 条 · 分句条件义务](条文补录601.lean#L404) · [第 12 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 13 条 · 义务](行为规范001.lean#L741) · [第 14 条 · 义务](行为规范001.lean#L745) · [第 15 条 · 义务](行为规范001.lean#L749) · [第 16 条 · 义务](行为规范001.lean#L753) · [第 17 条 · 加强工作](条文补录1701.lean#L168) · [第 18 条 · 协调关系核对](条文补录2701.lean#L181) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [20](石家庄市正定古城保护条例.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L757) · [第 22 条 · 义务](行为规范001.lean#L761) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 25 条 · 义务](行为规范001.lean#L765) · [第 26 条 · 义务](行为规范001.lean#L769) · [第 27 条 · 义务](行为规范001.lean#L773) · [第 28 条 · 协调关系核对](条文补录2701.lean#L194) · [第 29 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [第 30 条 · 并列两项任务](条文补录1101.lean#L533) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 34 条 · 首项明确行为的履行义务](条文补录18401.lean#L79) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 36 条 · 加强工作力度核对](条文补录2801.lean#L299) · [第 37 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 39 条 · 同一事项的多项并列要求](条文补录31901.lean#L8) · [第 40 条 · 逐项可选行为核对](条文补录7901.lean#L88) · [第 41 条 · 法律法规转致](条文补录1001.lean#L429) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L442) · [43](石家庄市正定古城保护条例.lean#L29) · [第 44 条 · 罚款区间](条文补录001.lean#L2146) · [第 45 条 · 倍数罚款](条文补录101.lean#L332) · [第 46 条 · 罚款区间](数值规则.lean#L301) · [第 47 条 · 罚款上限](条文补录101.lean#L346) · [第 48 条 · 前件和对应事项之事实前提](条文补录19501.lean#L98) · [49](石家庄市正定古城保护条例.lean#L56) · [第 50 条 · 施行日](条文补录001.lean#L2159) |
+| [石家庄市殡葬管理条例](原文/石家庄市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287c36393805) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 地域和事项](条文补录301.lean#L577) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L84) · [第 4 条 · 可选委托记录](条文补录14805.lean#L12) · [第 5 条 · 村居委员会职责](条文补录701.lean#L170) · [6](石家庄市殡葬管理条例.lean#L59) · [第 7 条 · 并列义务](条文补录401.lean#L444) · [8](石家庄市殡葬管理条例.lean#L73) · [第 9 条 · 期限余量](数值规则.lean#L314) · [第 10 条 · 日数余量](条文补录001.lean#L2172) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 12 条 · 条件义务](条文补录401.lean#L457) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 14 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L102) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 18 条 · 单独分句中的禁止行为](条文补录16401.lean#L101) · [19](石家庄市殡葬管理条例.lean#L11) · [第 20 条 · 未办手续禁止分支](条文补录3501.lean#L55) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 22 条 · 办理管理主体](条文补录2201.lean#L220) · [第 23 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 25 条 · 禁止行为](条文补录001.lean#L2187) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 27 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 28 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 29 条 · 倍数罚款](条文补录101.lean#L357) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 31 条 · 倍数罚款](条文补录101.lean#L371) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L455) · [33](石家庄市殡葬管理条例.lean#L29) · [第 34 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 35 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 36 条 · 施行日](条文补录14202.lean#L171) |
 | [石家庄市水资源管理条例](原文/石家庄市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196185ca1b465bf) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 地域和事项](条文补录301.lean#L593) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L264) · [第 4 条 · 义务](行为规范001.lean#L780) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 6 条 · 义务](行为规范001.lean#L784) · [第 7 条 · 义务](行为规范001.lean#L788) · [第 8 条 · 义务](行为规范001.lean#L792) · [第 9 条 · 义务](行为规范001.lean#L796) · [第 10 条 · 会同分工核对](条文补录4401.lean#L12) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 12 条 · 经准许或通过后的事项时序](条文补录11201.lean#L66) · [第 13 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 15 条 · 义务](行为规范001.lean#L800) · [第 16 条 · 义务](行为规范001.lean#L804) · [第 17 条 · 行动优先性核对](条文补录2501.lean#L169) · [第 18 条 · 与字限定与同案行为核对](条文补录8101.lean#L56) · [第 19 条 · 前件合读与选择办理](条文补录15301.lean#L371) · [第 20 条 · 并列原则核对](条文补录1401.lean#L351) · [第 21 条 · 制度运行与推行核对](条文补录7201.lean#L131) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [23](石家庄市水资源管理条例.lean#L11) · [第 24 条 · 义务](行为规范001.lean#L808) · [第 25 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 26 条 · 义务](行为规范001.lean#L812) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L146) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L126) · [第 30 条 · 义务](行为规范001.lean#L816) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 32 条 · 分句条件禁止](条文补录601.lean#L417) · [第 33 条 · 期限余量](数值规则.lean#L329) · [第 34 条 · 条件义务](条文补录401.lean#L470) · [第 35 条 · 明示必要前提与行为顺序](条文补录23301.lean#L8) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 37 条 · 分句条件义务](条文补录601.lean#L430) · [38](石家庄市水资源管理条例.lean#L29) · [第 39 条 · 条件义务](条文补录401.lean#L483) · [第 40 条 · 两项禁止](条文补录601.lean#L443) · [第 41 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 42 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 43 条 · 县级以上职责](条文补录701.lean#L196) · [第 44 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 46 条 · 法律法规转致](条文补录1001.lean#L481) · [第 47 条 · 施行日](条文补录001.lean#L2203) |
-| [石家庄市河道管理条例](原文/石家庄市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc93017291ac87460874) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域和事项](条文补录301.lean#L610) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 6 条 · 组织实施主体](条文补录2201.lean#L233) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L278) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L312) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L101) · [第 10 条 · 明确事项核对](条文补录3001.lean#L77) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 12 条 · 根据实际情况办理](条文补录1801.lean#L220) · [第 13 条 · 标准规范核对](条文补录1401.lean#L364) · [第 15 条 · 周期办理](条文补录1201.lean#L364) · [第 16 条 · 加强工作](条文补录1701.lean#L181) · [第 17 条 · 义务](行为规范001.lean#L823) · [第 18 条 · 义务](行为规范001.lean#L827) · [第 19 条 · 及时办理](条文补录1201.lean#L377) · [20](石家庄市河道管理条例.lean#L11) · [第 21 条 · 权利行使正反记录核对](条文补录9701.lean#L332) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 23 条 · 义务](行为规范001.lean#L831) · [第 24 条 · 前件和对应事项之事后办理](条文补录19501.lean#L116) · [第 25 条 · 首项核对明列禁止](条文补录17501.lean#L33) · [第 26 条 · 首项核对明列禁止](条文补录17501.lean#L54) · [27](石家庄市河道管理条例.lean#L46) · [第 28 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L32) · [第 29 条 · 阶段义务](条文补录501.lean#L223) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L278) · [第 31 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 32 条 · 批准或同意等前提](条文补录501.lean#L236) · [第 33 条 · 义务](行为规范001.lean#L835) · [第 34 条 · 加强工作](条文补录1701.lean#L194) · [第 35 条 · 会同办理](条文补录1201.lean#L390) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 37 条 · 两类引用要求核对](条文补录5201.lean#L102) · [第 38 条 · 行政区域与归属范围](条文补录31601.lean#L8) · [第 39 条 · 主语或事项与履行记录](条文补录10701.lean#L300) · [第 40 条 · 行动与明示依据核对](条文补录2501.lean#L182) · [第 42 条 · 义务](行为规范001.lean#L839) · [第 43 条 · 罚款区间](数值规则.lean#L342) · [第 44 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 45 条 · 罚款区间](条文补录001.lean#L2216) · [第 46 条 · 责令限期改正事项核对](条文补录8901.lean#L41) · [第 47 条 · 罚款区间](条文补录001.lean#L2233) · [第 48 条 · 倍数罚款](条文补录101.lean#L385) · [第 49 条 · 明列前提下的追责前提及认定核对](条文补录17101.lean#L29) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 51 条 · 施行日](条文补录14202.lean#L185) |
-| [石家庄市滹沱河保护条例](原文/石家庄市滹沱河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a0184378718c432ee) | 52 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 4 条 · 办理程度核对](条文补录2501.lean#L195) · [第 5 条 · 义务](行为规范001.lean#L846) · [第 6 条 · 直接负责事项](条文补录801.lean#L326) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L403) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L311) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L292) · [10](石家庄市滹沱河保护条例.lean#L11) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 12 条 · 标准规范核对](条文补录1401.lean#L377) · [第 13 条 · 义务](行为规范001.lean#L850) · [第 14 条 · 禁止](行为规范001.lean#L854) · [第 15 条 · 办理程度核对](条文补录2501.lean#L208) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 18 条 · 并列两项任务](条文补录1101.lean#L546) · [第 19 条 · 禁止行为](条文补录001.lean#L2246) · [第 20 条 · 首项明确行为的履行义务](条文补录18401.lean#L96) · [第 21 条 · 义务](行为规范001.lean#L858) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [第 26 条 · 首项明确行为的履行义务](条文补录18401.lean#L113) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 28 条 · 清单禁止适用](条文补录2001.lean#L27) · [第 29 条 · 条件义务](条文补录401.lean#L496) · [第 30 条 · 义务](行为规范001.lean#L862) · [第 31 条 · 分项义务](条文补录301.lean#L626) · [第 32 条 · 并列三项任务](条文补录1101.lean#L559) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 34 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [第 36 条 · 及时办理](条文补录1201.lean#L416) · [37](石家庄市滹沱河保护条例.lean#L29) · [第 38 条 · 加强工作](条文补录1701.lean#L207) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L337) · [第 40 条 · 加强工作](条文补录1701.lean#L220) · [第 41 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 42 条 · 建立与健全事项](条文补录1601.lean#L350) · [第 43 条 · 任一情形](条文补录001.lean#L2264) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L240) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 46 条 · 罚款区间](条文补录001.lean#L2283) · [第 47 条 · 任一情形](条文补录001.lean#L2298) · [第 48 条 · 罚款区间](数值规则.lean#L355) · [第 49 条 · 处理依据转引核对](条文补录14801.lean#L11) · [第 50 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L84) · [第 51 条 · 参照执行与事项核对](条文补录8501.lean#L151) · [第 52 条 · 施行日](条文补录001.lean#L2316) |
-| [石家庄市爱国卫生条例](原文/石家庄市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181806420f3018068fc147e0ecf) | 41 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录15002.lean#L11) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [4](石家庄市爱国卫生条例.lean#L11) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 6 条 · 两项政策用词核对](条文补录6401.lean#L48) · [7](石家庄市爱国卫生条例.lean#L25) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L259) · [第 9 条 · 按项核对明列职责](条文补录9301.lean#L148) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L461) · [第 11 条 · 直接负责事项](条文补录801.lean#L341) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 14 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L55) · [第 15 条 · 义务](行为规范001.lean#L869) · [第 16 条 · 义务](行为规范001.lean#L873) · [第 17 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 18 条 · 义务](行为规范001.lean#L877) · [第 19 条 · 办理要求中的列举方式核对](条文补录9001.lean#L26) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L479) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 23 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 25 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 26 条 · 义务](行为规范001.lean#L881) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 28 条 · 两类引用要求核对](条文补录5201.lean#L117) · [第 29 条 · 加强工作](条文补录1701.lean#L233) · [第 30 条 · 明示义务主体与共同条件](条文补录27201.lean#L51) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L497) · [第 32 条 · 标准规范核对](条文补录1401.lean#L390) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 34 条 · 单独分句中的履行义务](条文补录16401.lean#L119) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 36 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 37 条 · 罚款区间](数值规则.lean#L368) · [第 38 条 · 单独分句中的履行义务](条文补录16401.lean#L137) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 41 条 · 施行日](条文补录001.lean#L2329) |
-| [石家庄市生活垃圾分类管理条例](原文/石家庄市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880179070902c15c66) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 决定审批主体](条文补录2201.lean#L246) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L30) · [第 4 条 · 转引依据与办理记录](条文补录15001.lean#L10) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 6 条 · 义务](行为规范001.lean#L888) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L251) · [第 8 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L325) · [第 10 条 · 义务](行为规范001.lean#L892) · [第 11 条 · 可选办理方式](条文补录3101.lean#L138) · [第 12 条 · 行动合法性核对](条文补录2501.lean#L234) · [第 13 条 · 结合特定情况办理](条文补录1801.lean#L233) · [第 14 条 · 义务](行为规范001.lean#L896) · [第 15 条 · 条件义务](条文补录401.lean#L509) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 17 条 · 义务](行为规范001.lean#L900) · [第 18 条 · 并列原则分项复核](条文补录5901.lean#L191) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 20 条 · 义务](行为规范001.lean#L904) · [第 21 条 · 规定要求核对](条文补录1401.lean#L403) · [第 22 条 · 两项禁止](条文补录601.lean#L469) · [第 23 条 · 县级以上职责](条文补录701.lean#L209) · [第 24 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L908) · [第 26 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 27 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 28 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L80) · [29](石家庄市生活垃圾分类管理条例.lean#L11) · [30](石家庄市生活垃圾分类管理条例.lean#L31) · [第 31 条 · 条件义务](条文补录401.lean#L522) · [第 32 条 · 分项义务](条文补录301.lean#L645) · [第 33 条 · 将字限定与同案行为核对](条文补录8101.lean#L71) · [第 34 条 · 行动与明示依据核对](条文补录2501.lean#L247) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 36 条 · 县级以上职责](条文补录701.lean#L235) · [第 37 条 · 县级以上职责](条文补录701.lean#L248) · [第 38 条 · 义务](行为规范001.lean#L912) · [第 39 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L278) · [第 40 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 41 条 · 纳入或列入事项](条文补录1601.lean#L363) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L267) · [第 43 条 · 义务](行为规范001.lean#L916) · [第 44 条 · 义务](行为规范001.lean#L920) · [第 45 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L97) · [第 46 条 · 许可条件与完整事项](条文补录2101.lean#L207) · [第 47 条 · 义务](行为规范001.lean#L924) · [第 48 条 · 主体权利行使](条文补录901.lean#L272) · [第 49 条 · 义务](行为规范001.lean#L928) · [第 50 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 51 条 · 罚款区间](数值规则.lean#L381) · [第 52 条 · 罚款区间](条文补录001.lean#L2342) · [第 53 条 · 罚款区间](条文补录001.lean#L2356) · [第 54 条 · 责令事项及前提核对](条文补录13701.lean#L83) · [第 55 条 · 责令事项核对](条文补录2601.lean#L40) · [第 56 条 · 法律行政法规转致](条文补录1001.lean#L520) · [第 57 条 · 列明范围的单向归入](条文补录19401.lean#L132) · [第 58 条 · 参照依据与可比性记录](条文补录13501.lean#L74) · [第 60 条 · 施行日](条文补录001.lean#L2371) |
+| [石家庄市河道管理条例](原文/石家庄市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc93017291ac87460874) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域和事项](条文补录301.lean#L610) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 6 条 · 组织实施主体](条文补录2201.lean#L233) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L278) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L312) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L101) · [第 10 条 · 明确事项核对](条文补录3001.lean#L77) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 12 条 · 根据实际情况办理](条文补录1801.lean#L220) · [第 13 条 · 标准规范核对](条文补录1401.lean#L364) · [14](石家庄市河道管理条例.lean#L83) · [第 15 条 · 周期办理](条文补录1201.lean#L364) · [第 16 条 · 加强工作](条文补录1701.lean#L181) · [第 17 条 · 义务](行为规范001.lean#L823) · [第 18 条 · 义务](行为规范001.lean#L827) · [第 19 条 · 及时办理](条文补录1201.lean#L377) · [20](石家庄市河道管理条例.lean#L11) · [第 21 条 · 权利行使正反记录核对](条文补录9701.lean#L332) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 23 条 · 义务](行为规范001.lean#L831) · [第 24 条 · 前件和对应事项之事后办理](条文补录19501.lean#L116) · [第 25 条 · 首项核对明列禁止](条文补录17501.lean#L33) · [第 26 条 · 首项核对明列禁止](条文补录17501.lean#L54) · [27](石家庄市河道管理条例.lean#L46) · [第 28 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L32) · [第 29 条 · 阶段义务](条文补录501.lean#L223) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L278) · [第 31 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 32 条 · 批准或同意等前提](条文补录501.lean#L236) · [第 33 条 · 义务](行为规范001.lean#L835) · [第 34 条 · 加强工作](条文补录1701.lean#L194) · [第 35 条 · 会同办理](条文补录1201.lean#L390) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 37 条 · 两类引用要求核对](条文补录5201.lean#L102) · [第 38 条 · 行政区域与归属范围](条文补录31601.lean#L8) · [第 39 条 · 主语或事项与履行记录](条文补录10701.lean#L300) · [第 40 条 · 行动与明示依据核对](条文补录2501.lean#L182) · [41](石家庄市河道管理条例.lean#L97) · [第 42 条 · 义务](行为规范001.lean#L839) · [第 43 条 · 罚款区间](数值规则.lean#L342) · [第 44 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 45 条 · 罚款区间](条文补录001.lean#L2216) · [第 46 条 · 责令限期改正事项核对](条文补录8901.lean#L41) · [第 47 条 · 罚款区间](条文补录001.lean#L2233) · [第 48 条 · 倍数罚款](条文补录101.lean#L385) · [第 49 条 · 明列前提下的追责前提及认定核对](条文补录17101.lean#L29) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 51 条 · 施行日](条文补录14202.lean#L185) |
+| [石家庄市滹沱河保护条例](原文/石家庄市滹沱河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a0184378718c432ee) | 52 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 4 条 · 办理程度核对](条文补录2501.lean#L195) · [第 5 条 · 义务](行为规范001.lean#L846) · [第 6 条 · 直接负责事项](条文补录801.lean#L326) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L403) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L311) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L292) · [10](石家庄市滹沱河保护条例.lean#L11) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 12 条 · 标准规范核对](条文补录1401.lean#L377) · [第 13 条 · 义务](行为规范001.lean#L850) · [第 14 条 · 禁止](行为规范001.lean#L854) · [第 15 条 · 办理程度核对](条文补录2501.lean#L208) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 18 条 · 并列两项任务](条文补录1101.lean#L546) · [第 19 条 · 禁止行为](条文补录001.lean#L2246) · [第 20 条 · 首项明确行为的履行义务](条文补录18401.lean#L96) · [第 21 条 · 义务](行为规范001.lean#L858) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [24](石家庄市滹沱河保护条例.lean#L57) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [第 26 条 · 首项明确行为的履行义务](条文补录18401.lean#L113) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 28 条 · 清单禁止适用](条文补录2001.lean#L27) · [第 29 条 · 条件义务](条文补录401.lean#L496) · [第 30 条 · 义务](行为规范001.lean#L862) · [第 31 条 · 分项义务](条文补录301.lean#L626) · [第 32 条 · 并列三项任务](条文补录1101.lean#L559) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 34 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [35](石家庄市滹沱河保护条例.lean#L71) · [第 36 条 · 及时办理](条文补录1201.lean#L416) · [37](石家庄市滹沱河保护条例.lean#L29) · [第 38 条 · 加强工作](条文补录1701.lean#L207) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L337) · [第 40 条 · 加强工作](条文补录1701.lean#L220) · [第 41 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 42 条 · 建立与健全事项](条文补录1601.lean#L350) · [第 43 条 · 任一情形](条文补录001.lean#L2264) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L240) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 46 条 · 罚款区间](条文补录001.lean#L2283) · [第 47 条 · 任一情形](条文补录001.lean#L2298) · [第 48 条 · 罚款区间](数值规则.lean#L355) · [第 49 条 · 处理依据转引核对](条文补录14801.lean#L11) · [第 50 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L84) · [第 51 条 · 参照执行与事项核对](条文补录8501.lean#L151) · [第 52 条 · 施行日](条文补录001.lean#L2316) |
+| [石家庄市爱国卫生条例](原文/石家庄市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181806420f3018068fc147e0ecf) | 41 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录15002.lean#L11) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [4](石家庄市爱国卫生条例.lean#L11) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 6 条 · 两项政策用词核对](条文补录6401.lean#L48) · [7](石家庄市爱国卫生条例.lean#L25) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L259) · [第 9 条 · 按项核对明列职责](条文补录9301.lean#L148) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L461) · [第 11 条 · 直接负责事项](条文补录801.lean#L341) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 14 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L55) · [第 15 条 · 义务](行为规范001.lean#L869) · [第 16 条 · 义务](行为规范001.lean#L873) · [第 17 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 18 条 · 义务](行为规范001.lean#L877) · [第 19 条 · 办理要求中的列举方式核对](条文补录9001.lean#L26) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L479) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 23 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 25 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 26 条 · 义务](行为规范001.lean#L881) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 28 条 · 两类引用要求核对](条文补录5201.lean#L117) · [第 29 条 · 加强工作](条文补录1701.lean#L233) · [第 30 条 · 明示义务主体与共同条件](条文补录27201.lean#L51) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L497) · [第 32 条 · 标准规范核对](条文补录1401.lean#L390) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 34 条 · 单独分句中的履行义务](条文补录16401.lean#L119) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 36 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 37 条 · 罚款区间](数值规则.lean#L368) · [第 38 条 · 单独分句中的履行义务](条文补录16401.lean#L137) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L41) · [40](石家庄市爱国卫生条例.lean#L52) · [第 41 条 · 施行日](条文补录001.lean#L2329) |
+| [石家庄市生活垃圾分类管理条例](原文/石家庄市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880179070902c15c66) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 决定审批主体](条文补录2201.lean#L246) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L30) · [第 4 条 · 转引依据与办理记录](条文补录15001.lean#L10) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 6 条 · 义务](行为规范001.lean#L888) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L251) · [第 8 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L325) · [第 10 条 · 义务](行为规范001.lean#L892) · [第 11 条 · 可选办理方式](条文补录3101.lean#L138) · [第 12 条 · 行动合法性核对](条文补录2501.lean#L234) · [第 13 条 · 结合特定情况办理](条文补录1801.lean#L233) · [第 14 条 · 义务](行为规范001.lean#L896) · [第 15 条 · 条件义务](条文补录401.lean#L509) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 17 条 · 义务](行为规范001.lean#L900) · [第 18 条 · 并列原则分项复核](条文补录5901.lean#L191) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 20 条 · 义务](行为规范001.lean#L904) · [第 21 条 · 规定要求核对](条文补录1401.lean#L403) · [第 22 条 · 两项禁止](条文补录601.lean#L469) · [第 23 条 · 县级以上职责](条文补录701.lean#L209) · [第 24 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L908) · [第 26 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 27 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 28 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L80) · [29](石家庄市生活垃圾分类管理条例.lean#L11) · [30](石家庄市生活垃圾分类管理条例.lean#L31) · [第 31 条 · 条件义务](条文补录401.lean#L522) · [第 32 条 · 分项义务](条文补录301.lean#L645) · [第 33 条 · 将字限定与同案行为核对](条文补录8101.lean#L71) · [第 34 条 · 行动与明示依据核对](条文补录2501.lean#L247) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 36 条 · 县级以上职责](条文补录701.lean#L235) · [第 37 条 · 县级以上职责](条文补录701.lean#L248) · [第 38 条 · 义务](行为规范001.lean#L912) · [第 39 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L278) · [第 40 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 41 条 · 纳入或列入事项](条文补录1601.lean#L363) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L267) · [第 43 条 · 义务](行为规范001.lean#L916) · [第 44 条 · 义务](行为规范001.lean#L920) · [第 45 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L97) · [第 46 条 · 许可条件与完整事项](条文补录2101.lean#L207) · [第 47 条 · 义务](行为规范001.lean#L924) · [第 48 条 · 主体权利行使](条文补录901.lean#L272) · [第 49 条 · 义务](行为规范001.lean#L928) · [第 50 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 51 条 · 罚款区间](数值规则.lean#L381) · [第 52 条 · 罚款区间](条文补录001.lean#L2342) · [第 53 条 · 罚款区间](条文补录001.lean#L2356) · [第 54 条 · 责令事项及前提核对](条文补录13701.lean#L83) · [第 55 条 · 责令事项核对](条文补录2601.lean#L40) · [第 56 条 · 法律行政法规转致](条文补录1001.lean#L520) · [第 57 条 · 列明范围的单向归入](条文补录19401.lean#L132) · [第 58 条 · 参照依据与可比性记录](条文补录13501.lean#L74) · [59](石家庄市生活垃圾分类管理条例.lean#L58) · [第 60 条 · 施行日](条文补录001.lean#L2371) |
 | [石家庄市知识产权保护与促进条例](原文/石家庄市知识产权保护与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a107c9172140) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域和事项](条文补录301.lean#L667) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L206) · [第 4 条 · 加强工作](条文补录1701.lean#L246) · [第 5 条 · 职责分工事项](条文补录801.lean#L356) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L306) · [第 7 条 · 并列两项任务](条文补录1101.lean#L572) · [第 8 条 · 明示途径核对](条文补录2701.lean#L207) · [第 9 条 · 并列五项任务](条文补录1101.lean#L585) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 11 条 · 并列三项任务](条文补录1101.lean#L598) · [第 12 条 · 并列三项任务](条文补录1101.lean#L611) · [第 13 条 · 明示途径核对](条文补录2701.lean#L220) · [第 14 条 · 并列四项任务](条文补录1101.lean#L624) · [第 15 条 · 并列三项任务](条文补录1101.lean#L637) · [第 16 条 · 明示主体的整句履行义务](条文补录15003.lean#L11) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 18 条 · 并列三项任务](条文补录1101.lean#L650) · [第 19 条 · 并列两项任务](条文补录1101.lean#L663) · [第 20 条 · 制度建立和完善分项核对](条文补录7201.lean#L161) · [第 21 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 22 条 · 义务](行为规范001.lean#L935) · [第 23 条 · 义务](行为规范001.lean#L939) · [第 24 条 · 支持事项](条文补录1501.lean#L320) · [第 25 条 · 并列三项任务](条文补录1101.lean#L676) · [第 26 条 · 义务](行为规范001.lean#L943) · [第 27 条 · 制度建立和完善分项核对](条文补录7201.lean#L176) · [第 28 条 · 义务](行为规范001.lean#L947) · [第 29 条 · 并列两项任务](条文补录1101.lean#L689) · [第 30 条 · 鼓励事项](条文补录1501.lean#L334) · [31](石家庄市知识产权保护与促进条例.lean#L11) · [第 32 条 · 义务](行为规范001.lean#L951) · [第 33 条 · 义务](行为规范001.lean#L955) · [34](石家庄市知识产权保护与促进条例.lean#L32) · [第 35 条 · 义务](行为规范001.lean#L959) · [第 36 条 · 义务](行为规范001.lean#L963) · [第 37 条 · 义务](行为规范001.lean#L967) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L220) · [第 39 条 · 并列两项任务](条文补录1101.lean#L702) · [第 40 条 · 义务](行为规范001.lean#L971) · [第 41 条 · 施行日](条文补录001.lean#L2384) |
 | [石家庄市窨井盖安全管理规定](原文/石家庄市窨井盖安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea019ff8d034380e59) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 直接负责事项](条文补录801.lean#L371) · [4](石家庄市窨井盖安全管理规定.lean#L11) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L338) · [第 6 条 · 当时履责分支核对](条文补录3701.lean#L292) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L86) · [第 8 条 · 条件下的义务与禁止](条文补录601.lean#L482) · [第 9 条 · 阶段义务](条文补录501.lean#L249) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 11 条 · 日数余量](条文补录001.lean#L2397) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 13 条 · 并列行为核对](条文补录2301.lean#L110) · [第 14 条 · 禁止行为](条文补录001.lean#L2413) · [15](石家庄市窨井盖安全管理规定.lean#L31) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 17 条 · 法律法规转致](条文补录1001.lean#L546) · [第 18 条 · 参照执行与事项核对](条文补录8501.lean#L165) · [19](施行日期.lean#L1) |
 | [石家庄市绿色建筑发展条例](原文/石家庄市绿色建筑发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d906771c94abf) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 地域和事项](条文补录301.lean#L683) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L221) · [第 4 条 · 主体许可行为](条文补录901.lean#L285) · [第 5 条 · 加强工作](条文补录1701.lean#L259) · [第 6 条 · 直接负责事项](条文补录801.lean#L386) · [第 7 条 · 规划方案核对](条文补录1401.lean#L416) · [第 8 条 · 鼓励事项](条文补录1501.lean#L348) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L260) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 11 条 · 义务](行为规范001.lean#L978) · [第 12 条 · 阶段义务](条文补录501.lean#L262) · [第 13 条 · 条件义务](条文补录401.lean#L535) · [第 14 条 · 义务](行为规范001.lean#L982) · [第 15 条 · 义务](行为规范001.lean#L986) · [第 16 条 · 义务](行为规范001.lean#L990) · [第 17 条 · 当时履责分支核对](条文补录3701.lean#L320) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 19 条 · 义务](行为规范001.lean#L994) · [20](石家庄市绿色建筑发展条例.lean#L11) · [第 21 条 · 依规办理核对](条文补录3801.lean#L26) · [第 22 条 · 适用语境与禁止行为](条文补录13801.lean#L147) · [第 23 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L297) · [第 24 条 · 层级履行核对](条文补录4701.lean#L193) · [第 25 条 · 并列行为核对](条文补录2301.lean#L124) · [第 26 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L316) · [第 27 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 28 条 · 义务](行为规范001.lean#L998) · [29](石家庄市绿色建筑发展条例.lean#L28) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 31 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 32 条 · 罚款区间](数值规则.lean#L394) · [第 33 条 · 法律法规转致](条文补录1001.lean#L559) · [第 34 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L131) · [第 35 条 · 参照执行与事项核对](条文补录8501.lean#L179) · [第 36 条 · 施行日](条文补录001.lean#L2432) |
 | [石家庄市肉品管理条例](原文/石家庄市肉品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196186b6fe5388f) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 3 条 · 条内完整释义与用语一致性](条文补录19401.lean#L154) · [4](石家庄市肉品管理条例.lean#L82) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L116) · [第 7 条 · 职责分工事项](条文补录801.lean#L401) · [8](石家庄市肉品管理条例.lean#L106) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L533) · [10](石家庄市肉品管理条例.lean#L128) · [第 11 条 · 义务](行为规范001.lean#L16) · [第 12 条 · 首项核对办理要求](条文补录17501.lean#L75) · [13](石家庄市肉品管理条例.lean#L11) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L351) · [第 15 条 · 首项核对办理规定](条文补录17501.lean#L96) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 17 条 · 数量下限](条文补录101.lean#L399) · [第 18 条 · 普遍禁止](条文补录701.lean#L261) · [第 19 条 · 首项核对列明范围](条文补录17501.lean#L117) · [第 20 条 · 加强工作](条文补录1701.lean#L272) · [第 21 条 · 义务](行为规范001.lean#L20) · [第 22 条 · 符合要求核对](条文补录3801.lean#L40) · [第 23 条 · 首项核对明列禁止](条文补录17501.lean#L138) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L551) · [第 25 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 26 条 · 分句条件禁止](条文补录601.lean#L495) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 28 条 · 禁止事项正反记录核对](条文补录9701.lean#L432) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L428) · [30](石家庄市肉品管理条例.lean#L38) · [第 31 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 32 条 · 义务](行为规范001.lean#L24) · [第 33 条 · 登记备案要求](条文补录2401.lean#L76) · [第 34 条 · 法律法规转致](条文补录1001.lean#L572) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L95) · [第 36 条 · 首项核对列明范围](条文补录17501.lean#L159) · [第 37 条 · 施行日](条文补录14202.lean#L199) |
-| [石家庄市西柏坡红色旅游区保护与管理条例](原文/石家庄市西柏坡红色旅游区保护与管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880179071bd2de5cf0) | 39 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 同版术语与属类核对](条文补录10801.lean#L63) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L236) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L441) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L259) · [第 7 条 · 义务](行为规范001.lean#L1005) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L318) · [第 9 条 · 并列行为核对](条文补录2301.lean#L138) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L364) · [第 11 条 · 义务](行为规范001.lean#L1009) · [第 12 条 · 义务](行为规范001.lean#L1013) · [第 13 条 · 义务](行为规范001.lean#L1017) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L508) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 16 条 · 义务](行为规范001.lean#L1021) · [第 17 条 · 义务](行为规范001.lean#L1025) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [20](石家庄市西柏坡红色旅游区保护与管理条例.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L1029) · [第 22 条 · 行动合法性核对](条文补录2501.lean#L273) · [23](石家庄市西柏坡红色旅游区保护与管理条例.lean#L27) · [第 24 条 · 地方分句所引依据的类别与衔接方式](条文补录30501.lean#L8) · [第 25 条 · 禁止行为](条文补录001.lean#L2445) · [第 26 条 · 禁止行为](条文补录001.lean#L2462) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 28 条 · 明示途径核对](条文补录2701.lean#L233) · [第 29 条 · 鼓励事项](条文补录1501.lean#L362) · [第 30 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 31 条 · 罚款区间](数值规则.lean#L407) · [第 32 条 · 同版引条前件](条文补录10201.lean#L12) · [第 33 条 · 罚款区间](条文补录001.lean#L2481) · [第 34 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 35 条 · 处罚条件及认定核对](条文补录13701.lean#L101) · [第 36 条 · 明示前提的承办核对](条文补录10601.lean#L80) · [第 37 条 · 参照执行与事项核对](条文补录8501.lean#L193) · [第 38 条 · 另有规定转致核对](条文补录3301.lean#L82) · [第 39 条 · 施行日](条文补录001.lean#L2498) |
+| [石家庄市西柏坡红色旅游区保护与管理条例](原文/石家庄市西柏坡红色旅游区保护与管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880179071bd2de5cf0) | 39 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 同版术语与属类核对](条文补录10801.lean#L63) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L236) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L441) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L259) · [第 7 条 · 义务](行为规范001.lean#L1005) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L318) · [第 9 条 · 并列行为核对](条文补录2301.lean#L138) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L364) · [第 11 条 · 义务](行为规范001.lean#L1009) · [第 12 条 · 义务](行为规范001.lean#L1013) · [第 13 条 · 义务](行为规范001.lean#L1017) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L508) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 16 条 · 义务](行为规范001.lean#L1021) · [第 17 条 · 义务](行为规范001.lean#L1025) · [18](石家庄市西柏坡红色旅游区保护与管理条例.lean#L54) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [20](石家庄市西柏坡红色旅游区保护与管理条例.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L1029) · [第 22 条 · 行动合法性核对](条文补录2501.lean#L273) · [23](石家庄市西柏坡红色旅游区保护与管理条例.lean#L27) · [第 24 条 · 地方分句所引依据的类别与衔接方式](条文补录30501.lean#L8) · [第 25 条 · 禁止行为](条文补录001.lean#L2445) · [第 26 条 · 禁止行为](条文补录001.lean#L2462) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 28 条 · 明示途径核对](条文补录2701.lean#L233) · [第 29 条 · 鼓励事项](条文补录1501.lean#L362) · [第 30 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 31 条 · 罚款区间](数值规则.lean#L407) · [第 32 条 · 同版引条前件](条文补录10201.lean#L12) · [第 33 条 · 罚款区间](条文补录001.lean#L2481) · [第 34 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 35 条 · 处罚条件及认定核对](条文补录13701.lean#L101) · [第 36 条 · 明示前提的承办核对](条文补录10601.lean#L80) · [第 37 条 · 参照执行与事项核对](条文补录8501.lean#L193) · [第 38 条 · 另有规定转致核对](条文补录3301.lean#L82) · [第 39 条 · 施行日](条文补录001.lean#L2498) |
 | [石家庄市轨道交通管理条例](原文/石家庄市轨道交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b02394cdb1185) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 地域和事项](条文补录301.lean#L699) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L251) · [第 5 条 · 义务](行为规范001.lean#L1036) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 8 条 · 鼓励事项](条文补录1501.lean#L376) · [第 9 条 · 并列行动分别核对](条文补录6001.lean#L100) · [第 10 条 · 衔接关系核对](条文补录2701.lean#L246) · [第 11 条 · 会同分工核对](条文补录4401.lean#L28) · [第 12 条 · 多项原则分项复核](条文补录5901.lean#L266) · [第 13 条 · 擅自行为禁止核对](条文补录6901.lean#L40) · [第 14 条 · 正向行为及其限定核对](条文补录14204.lean#L44) · [15](石家庄市轨道交通管理条例.lean#L11) · [第 16 条 · 制度运行与推行核对](条文补录7201.lean#L191) · [第 17 条 · 可选办理方式](条文补录3101.lean#L152) · [第 18 条 · 完整前件与应办分支](条文补录13201.lean#L11) · [第 19 条 · 规定要求核对](条文补录1401.lean#L429) · [第 20 条 · 义务](行为规范001.lean#L1040) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L429) · [22](石家庄市轨道交通管理条例.lean#L26) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L569) · [第 24 条 · 阶段义务](条文补录501.lean#L275) · [第 25 条 · 报批后单项程序核对](条文补录4501.lean#L64) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L114) · [第 27 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 28 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 29 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 30 条 · 条件义务](条文补录401.lean#L548) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L521) · [第 32 条 · 义务](行为规范001.lean#L1044) · [第 33 条 · 履行时间限定核对](条文补录6201.lean#L42) · [第 34 条 · 义务](行为规范001.lean#L1048) · [第 35 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 36 条 · 前件合读与禁止行为](条文补录15301.lean#L587) · [第 37 条 · 义务](行为规范001.lean#L1052) · [第 38 条 · 期限余量](数值规则.lean#L423) · [第 39 条 · 分句条件义务](条文补录601.lean#L534) · [第 40 条 · 分句前提与独立义务核查](条文补录19701.lean#L45) · [第 41 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L181) · [第 42 条 · 分项禁止](条文补录301.lean#L715) · [第 43 条 · 加强工作](条文补录1701.lean#L285) · [第 44 条 · 义务](行为规范001.lean#L1056) · [第 45 条 · 义务](行为规范001.lean#L1060) · [第 46 条 · 职责分工事项](条文补录801.lean#L416) · [第 47 条 · 可选决策程序](条文补录3101.lean#L166) · [第 48 条 · 条件义务](条文补录401.lean#L561) · [第 49 条 · 义务](行为规范001.lean#L1064) · [第 50 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 51 条 · 罚款区间](条文补录001.lean#L2511) · [第 52 条 · 罚款区间](条文补录001.lean#L2524) · [第 53 条 · 罚款上限](条文补录101.lean#L410) · [第 54 条 · 罚款区间](条文补录001.lean#L2540) · [第 55 条 · 同版引款前件](条文补录10201.lean#L30) · [第 56 条 · 罚款上限](条文补录101.lean#L423) · [第 57 条 · 法律法规转致](条文补录1001.lean#L585) · [第 58 条 · 参照执行与事项核对](条文补录8501.lean#L207) · [第 59 条 · 施行日](条文补录001.lean#L2553) |
 | [石家庄高新技术产业开发区管理条例](原文/石家庄高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d906f2fc14afc) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 本地文件明列的适用事项或地域](条文补录23901.lean#L11) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L283) · [第 4 条 · 推动职责核对](条文补录2801.lean#L377) · [5](石家庄高新技术产业开发区管理条例.lean#L62) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L335) · [7](石家庄高新技术产业开发区管理条例.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L1071) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L233) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L246) · [第 11 条 · 条件义务](条文补录401.lean#L574) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L206) · [13](石家庄高新技术产业开发区管理条例.lean#L38) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L605) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L336) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L354) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L454) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 19 条 · 转引依据与办理记录](条文补录13501.lean#L90) · [第 20 条 · 施行日](条文补录001.lean#L2566) |

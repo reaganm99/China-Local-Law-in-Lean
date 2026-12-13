@@ -46,3 +46,33 @@ example : visitBriefingCompliant true false = false := by decide
 example : visitBriefingCompliant false false = true := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市国家公祭保障条例»
+
+
+/- 《南京市国家公祭保障条例》
+南京市人民代表大会常务委员会 · 索引公布日 2018-11-29，施行日 2018-12-13
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167df8f63fb42c7
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市国家公祭保障条例».Extra17
+
+/- 原文
+第十七条　侵华日军南京大屠杀遇难同胞纪念馆是悼念南京大屠杀死难者和所有在日本帝国主义侵华战争期间惨遭日本侵略者杀戮的死难者的永久性纪念设施。
+-/
+
+/- 全文。纪念馆是纪念南京大屠杀及侵华战争期间死难者的永久设施。 -/
+def permanentMemorialPurpose17 (nanjingMassacreMemorial commemoratesMassacreVictims commemoratesWartimeVictims : Bool) : Bool := nanjingMassacreMemorial && (commemoratesMassacreVictims || commemoratesWartimeVictims)
+theorem permanentMemorialPurpose17Positive : permanentMemorialPurpose17 true false true = true := rfl
+example : permanentMemorialPurpose17 true false true = true := rfl
+example : permanentMemorialPurpose17 false false true = false := rfl
+
+/- 原文
+第二十九条　禁止在国家公祭设施、抗战遗址和抗战纪念馆等地使用具有日本军国主义象征意义的军服、旗帜、图标或者相关道具，拍照、录制视频或者通过网络对上述行为公开传播。
+-/
+
+/- 禁止行为。公祭设施及抗战纪念场所禁止列举军国主义象征行为和相关公开传播。 -/
+def memorialSymbolUseBan29 (protectedMemorialOrSite militaristSymbol use photographing recording publicOnlineDissemination : Bool) : Bool := protectedMemorialOrSite && militaristSymbol && (use || photographing || recording || publicOnlineDissemination)
+theorem memorialSymbolUseBan29Positive : memorialSymbolUseBan29 true true false false false true = true := rfl
+example : memorialSymbolUseBan29 true true false false false true = true := rfl
+example : memorialSymbolUseBan29 false true false false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市国家公祭保障条例».Extra17

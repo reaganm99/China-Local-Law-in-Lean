@@ -12,6 +12,70 @@
       "claim": "人选属于代表且任免经常委会会议通过，仍须满足闭会、职务范围和提名要求。",
       "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».interimChangeRequiresEligibleOfficeAndNomination",
       "text": "第四条　专门委员会由主任委员、副主任委员和委员若干人组成。专门委员会主任委员、副主任委员和委员人选，由主席团在代表中提名，市人民代表大会全体会议通过。市人民代表大会闭会期间，常务委员会可以任免专门委员会的个别副主任委员和部分委员，由主任会议在代表中提名，常务委员会会议通过。\n专门委员会每届任期同市人民代表大会每届任期相同，履行职责到下届市人民代表大会产生新的专门委员会为止。"
+    },
+    {
+      "number": 7,
+      "part": "全文",
+      "rule": "主任主持，副主任协助。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeLeadership7Positive",
+      "text": "第七条　专门委员会主任委员主持专门委员会的工作，副主任委员协助主任委员工作。"
+    },
+    {
+      "number": 8,
+      "part": "全文",
+      "rule": "专门委员会向主席团或常委会提议案并组织起草，事项须在法定职权且与本委员会有关。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeLegislation8Positive",
+      "text": "第八条　向主席团或者常务委员会提出属于市人民代表大会或者常务委员会职权范围内与本委员会有关的议案，组织起草有关议案草案。"
+    },
+    {
+      "number": 9,
+      "part": "全文",
+      "rule": "审议主席团、常委会交付议案并报告。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeBillReview9Positive",
+      "text": "第九条　审议主席团或者常务委员会交付的议案，提出报告。"
+    },
+    {
+      "number": 12,
+      "part": "全文",
+      "rule": "负责常委会专题询问的组织实施。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeInquiry12Positive",
+      "text": "第十二条　承担常务委员会专题询问的具体组织实施工作。"
+    },
+    {
+      "number": 13,
+      "part": "全文",
+      "rule": "依常委会安排听取四类机关专题汇报并提出建议。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeBriefing13Positive",
+      "text": "第十三条　按照常务委员会工作安排，听取市人民政府工作部门、市监察委员会、市中级人民法院、市人民检察院的专题汇报，提出建议。"
+    },
+    {
+      "number": 15,
+      "part": "全文",
+      "rule": "研究处理代表议案及建议批评意见并督办。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeDeputyItems15Positive",
+      "text": "第十五条　研究办理代表议案、建议、批评和意见，负责有关议案、建议、批评和意见的督促办理工作。"
+    },
+    {
+      "number": 16,
+      "part": "全文",
+      "rule": "审议交付质询案、听取答复并报告。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeInterpellation16Positive",
+      "text": "第十六条　审议主席团或者主任会议交付的质询案，听取受质询机关的答复，进行审议、提出报告。"
+    },
+    {
+      "number": 20,
+      "part": "全文",
+      "rule": "承办常委会视察组织实施。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会专门委员会工作规则».Extra7.specialCommitteeInspection20Positive",
+      "text": "第二十条　承担常务委员会视察的具体组织实施工作。"
     }
   ]
 }

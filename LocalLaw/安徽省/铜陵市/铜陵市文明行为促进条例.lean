@@ -63,3 +63,33 @@ example : ¬ ComplaintHandlingCompliant true false true true true false := by
   decide
 
 end LocalLaw.«安徽省».«铜陵市».«铜陵市文明行为促进条例»
+
+
+/- 《铜陵市文明行为促进条例》
+铜陵市人民代表大会常务委员会 · 索引公布日 2026-08-10，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a4139615b7e
+-/
+
+namespace LocalLaw.«安徽省».«铜陵市».«铜陵市文明行为促进条例».Extra16
+
+/- 原文
+第十六条　鼓励公民参与无偿献血和自愿捐献造血干细胞、人体（遗体）组织及器官的行为。
+-/
+
+/- 公民捐献鼓励范围。鼓励公民无偿献血和自愿捐献造血干细胞、人体或遗体组织及器官。 -/
+inductive DonationKind where
+  | blood | stemCells | humanOrCadaverTissueAndOrgans | other
+def encouragesCitizenDonation (citizen unpaid voluntary : Bool) (kind : DonationKind) : Bool :=
+  citizen && match kind with
+  | .blood => unpaid
+  | .stemCells | .humanOrCadaverTissueAndOrgans => voluntary
+  | .other => false
+theorem organAndTissueDonationVoluntaryIff (citizen unpaid voluntary : Bool) :
+    encouragesCitizenDonation citizen unpaid voluntary .humanOrCadaverTissueAndOrgans = true ↔
+    citizen = true ∧ voluntary = true := by
+  simp [encouragesCitizenDonation, Bool.and_eq_true]
+example : encouragesCitizenDonation true true false .blood = true := by decide
+example : encouragesCitizenDonation true false true .blood = false := by decide
+example : encouragesCitizenDonation true true false .stemCells = false := by decide
+
+end LocalLaw.«安徽省».«铜陵市».«铜陵市文明行为促进条例».Extra16

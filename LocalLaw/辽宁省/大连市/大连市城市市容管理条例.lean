@@ -39,3 +39,28 @@ example : urbanParkingConforms false true true = true := by decide
 example : urbanParkingConforms false true false = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市城市市容管理条例»
+
+
+/- 《大连市城市市容管理条例》
+大连市人民代表大会常务委员会 · 索引公布日 2020-04-08，施行日 2020-04-08
+https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e145f617cf8
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市城市市容管理条例».Extra34
+
+/- 原文
+第三十四条　生产、经营单位在其生产、经营场所或者建筑物法定控制范围内，设置与其注册登记名称相符的标牌、匾额、指示牌等招牌广告的，每个门面只能设置一块。
+-/
+
+/- 门面招牌广告数量上限。生产经营单位在法定范围设置与登记名称相符招牌时，每个门面至多一块 -/
+def storefrontSignCountAllowed (coveredBusiness eligibleSite matchesRegisteredName : Bool) (signs : Nat) : Bool :=
+  coveredBusiness && eligibleSite && matchesRegisteredName && decide (signs ≤ 1)
+
+theorem storefrontSignLimit :
+    storefrontSignCountAllowed true true true 1 = true ∧
+    storefrontSignCountAllowed true true true 2 = false := by decide
+
+example : storefrontSignCountAllowed true true true 0 = true := by decide
+example : storefrontSignCountAllowed true true false 1 = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市城市市容管理条例».Extra34

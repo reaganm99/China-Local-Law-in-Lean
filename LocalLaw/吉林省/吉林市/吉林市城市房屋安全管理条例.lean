@@ -36,3 +36,38 @@ example : assessmentDuties true true true true = (true, true) := rfl
 example : assessmentDuties true true false false = (false, false) := rfl
 
 end LocalLaw.«吉林省».«吉林市».«吉林市城市房屋安全管理条例»
+
+
+/- 《吉林市城市房屋安全管理条例》
+吉林市人民代表大会常务委员会 · 索引公布日 2009-12-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282982256c5b
+-/
+
+namespace LocalLaw.«吉林省».«吉林市».«吉林市城市房屋安全管理条例».Extra12
+
+/- 原文
+第十二条　房屋所有权人履行房屋的安全检查、维修、养护责任。
+共有的房屋，其所有权共有人履行房屋的安全检查、维修、养护责任。
+异产毗连的房屋，异产毗连部位的所有权共有人履行房屋的安全检查、维修、养护责任。
+房屋所有权不清或者房屋所有权人下落不明的，房屋使用人履行房屋的安全检查、维修、养护责任。
+城市拆迁范围内的房屋在房屋拆迁协议签订之日起至拆迁工作完毕期间由房屋拆迁人履行房屋安全责任。
+-/
+
+/- 全文。业主、共有部位共有人、产权不清或业主失联时的使用人，以及协议生效后至完工期间的拆迁人分别承担责任。 -/
+inductive HouseDutyHolder12 where
+  | owner | coowner | user | demolisher
+def houseDuty12 (holder : HouseDutyHolder12)
+    (jointOrAdjoining unclearOwnership ownerMissing demolitionArea agreementSigned demolitionFinished : Bool) : Bool :=
+  if demolitionArea && agreementSigned && !demolitionFinished then
+    match holder with | .demolisher => true | _ => false
+  else
+    match holder with
+    | .owner => !jointOrAdjoining && !(unclearOwnership || ownerMissing)
+    | .coowner => jointOrAdjoining && !(unclearOwnership || ownerMissing)
+    | .user => unclearOwnership || ownerMissing
+    | .demolisher => false
+theorem demolisherDutyDuringTransition12 : houseDuty12 .demolisher false false false true true false = true := rfl
+example : houseDuty12 .user false false true false false false = true := rfl
+example : houseDuty12 .demolisher false false false true true true = false := rfl
+
+end LocalLaw.«吉林省».«吉林市».«吉林市城市房屋安全管理条例».Extra12

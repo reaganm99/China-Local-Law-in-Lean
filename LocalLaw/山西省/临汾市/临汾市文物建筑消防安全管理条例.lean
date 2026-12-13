@@ -48,3 +48,54 @@ example : qualifiesForDiscipline true false true false = false := by decide
 example : qualifiesForDiscipline true true false false = false := by decide
 
 end LocalLaw.«山西省».«临汾市».«临汾市文物建筑消防安全管理条例»
+
+
+/- 《临汾市文物建筑消防安全管理条例》
+临汾市人民代表大会常务委员会 · 索引公布日 2024-04-10，施行日 2024-07-01
+https://flk.npc.gov.cn/detail?id=ff8081818fc8e30c018fe15b95685328
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市文物建筑消防安全管理条例».Extra16
+
+/- 原文
+第十六条　田野文物等无使用人的文物建筑，由县（市、区）人民政府配备的专职人员或者聘请的文物保护员在本级文物行政主管部门的指导下，组织实施该文物建筑的日常消防安全管理工作。
+-/
+
+/- 无使用人文物建筑消防管理。县级政府配备的专职人员或聘请的文保员，在同级文物部门指导下组织日常消防安全管理。 -/
+def unoccupiedHeritageFireManagement (hasUser appointedStaff hiredConservationWorker
+    sameLevelHeritageGuidance managesDaily : Bool) : Bool :=
+  hasUser || ((appointedStaff || hiredConservationWorker) && sameLevelHeritageGuidance && managesDaily)
+
+theorem unoccupiedHeritageFireManagementIff (appointedStaff hiredConservationWorker
+    sameLevelHeritageGuidance managesDaily : Bool) :
+    unoccupiedHeritageFireManagement false appointedStaff hiredConservationWorker
+      sameLevelHeritageGuidance managesDaily = true ↔
+    (appointedStaff = true ∨ hiredConservationWorker = true) ∧ sameLevelHeritageGuidance = true ∧
+    managesDaily = true := by
+  simp [unoccupiedHeritageFireManagement, Bool.and_eq_true, Bool.or_eq_true, and_assoc]
+
+example : unoccupiedHeritageFireManagement false false true true true = true := by decide
+example : unoccupiedHeritageFireManagement false false true false true = false := by decide
+
+/- 原文
+第二十四条　管理机构应当严格控制文物建筑使用易燃、可燃装饰装修材料，确需使用时应当符合文物保护要求和相关消防安全技术标准，并进行阻燃处理。
+-/
+
+/- 材料使用限制。管理机构严格控制相关材料；确需使用时须满足文保要求、消防技术标准及阻燃处理要求。 -/
+def heritageMaterialCompliance (usesRegulatedMaterial strictlyControlled necessary heritageCompliant
+    fireStandardCompliant flameRetardantTreatment : Bool) : Bool :=
+  strictlyControlled && (!usesRegulatedMaterial ||
+    (necessary && heritageCompliant && fireStandardCompliant && flameRetardantTreatment))
+
+theorem flammableMaterialRequirements (strictlyControlled necessary heritageCompliant
+    fireStandardCompliant flameRetardantTreatment : Bool) :
+    heritageMaterialCompliance true strictlyControlled necessary heritageCompliant
+      fireStandardCompliant flameRetardantTreatment = true ↔
+    strictlyControlled = true ∧ necessary = true ∧ heritageCompliant = true ∧
+    fireStandardCompliant = true ∧ flameRetardantTreatment = true := by
+  simp [heritageMaterialCompliance, Bool.and_eq_true, and_assoc]
+
+example : heritageMaterialCompliance true true true true true true = true := by decide
+example : heritageMaterialCompliance true true true true true false = false := by decide
+
+end LocalLaw.«山西省».«临汾市».«临汾市文物建筑消防安全管理条例».Extra16

@@ -257,3 +257,71 @@ example : (amount91 1 999999, amount91 1 1000000, amount91 1 3000000, amount91 1
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市水污染防治条例»
+
+
+/- 《北京市水污染防治条例》
+北京市人民代表大会常务委员会 · 索引公布日 2019-11-27，施行日 2019-11-27
+https://flk.npc.gov.cn/detail?id=ff8081819f691a4a019f6e28d3f21876
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市水污染防治条例».Extra17
+
+/- 原文
+第十七条　对未完成区域重点水污染物排放总量控制指标或者水环境质量考核指标的区，生态环境部门应当暂停审批该区行政区域内新增水污染物排放总量的建设项目的环境影响评价文件，发展改革、规划和自然资源等项目审批部门不得批准其建设，建设单位不得开工建设。
+对未完成流域重点水污染物排放总量控制指标的区，生态环境部门应当暂停审批该区未达标流域内新增水污染物排放总量的建设项目的环境影响评价文件，发展改革、规划和自然资源等项目审批部门不得批准其建设，建设单位不得开工建设。
+-/
+
+/- 水污染指标未达标时项目审批限制。全区未达指标适用全区范围，流域指标未达适用所在未达标流域范围，均限制新增总排放项目 -/
+def waterProjectApprovalSuspension (newWaterPollutantIncrease inDistrict districtEmissionTargetMissed districtWaterQualityTargetMissed inAffectedBasinOfDistrict basinEmissionTargetMissed : Bool) : Bool :=
+  newWaterPollutantIncrease && ((inDistrict && (districtEmissionTargetMissed || districtWaterQualityTargetMissed)) || (inAffectedBasinOfDistrict && basinEmissionTargetMissed))
+
+theorem waterProjectApprovalSuspensionBoundary :
+    waterProjectApprovalSuspension true true true true true true = true ∧ waterProjectApprovalSuspension false true true true true true = false := by decide
+
+example : waterProjectApprovalSuspension true true true true true true = true := by decide
+example : waterProjectApprovalSuspension false true true true true true = false := by decide
+
+/- 原文
+第二十九条　禁止向水体排放、倾倒放射性固体废物或者含高放射性和中放射性物质的废水。
+向水体排放含低放射性物质废水的，应当符合有关放射性污染防治的规定和标准。
+-/
+
+/- 放射性废物排放禁止和依法合规。向水体排放倾倒列明固体或中高放废水禁止，低放废水排放须符合规定标准 -/
+def waterRadioactiveWasteRestrictions (dischargeOrDumpIntoWater radioactiveSolidWaste mediumHighWastewater lowLevelWastewater meetsApplicableRequirements : Bool) : Bool :=
+  dischargeOrDumpIntoWater && (radioactiveSolidWaste || mediumHighWastewater || (lowLevelWastewater && !meetsApplicableRequirements))
+
+theorem waterRadioactiveWasteRestrictionsBoundary :
+    waterRadioactiveWasteRestrictions true true true true true = true ∧ waterRadioactiveWasteRestrictions false true true true true = false := by decide
+
+example : waterRadioactiveWasteRestrictions true true true true true = true := by decide
+example : waterRadioactiveWasteRestrictions false true true true true = false := by decide
+
+/- 原文
+第五十一条　本市鼓励种植业通过推行测土配方施肥、病虫害生物防治等措施，提高肥料使用效率，合理使用有机肥和化肥，减少化学农药施用量，防止污染水环境。
+-/
+
+/- 种植业的节肥减药倡导。鼓励种植业提高肥料效率和合理使用肥料、减少化学农药用量以防止水污染 -/
+def cropWaterProtectionEncouragement (cropProduction improvesFertilizerEfficiency reasonableFertilizerUse reducesChemicalPesticideUse : Bool) : Bool :=
+  cropProduction && improvesFertilizerEfficiency && reasonableFertilizerUse && reducesChemicalPesticideUse
+
+theorem cropWaterProtectionEncouragementBoundary :
+    cropWaterProtectionEncouragement true true true true = true ∧ cropWaterProtectionEncouragement true true true false = false := by decide
+
+example : cropWaterProtectionEncouragement true true true true = true := by decide
+example : cropWaterProtectionEncouragement true true true false = false := by decide
+
+/- 原文
+第七十六条　本市开展再生水利用的风险研究，建立再生水利用的监测和预警系统。
+-/
+
+/- 再生水利用风险研究和监测预警。市开展再生水利用风险研究并建立利用监测预警制度 -/
+def reclaimedWaterRiskGovernance (municipalGovernment reclaimedWaterUse riskResearch monitoringAndWarning : Bool) : Bool :=
+  municipalGovernment && reclaimedWaterUse && riskResearch && monitoringAndWarning
+
+theorem reclaimedWaterRiskGovernanceBoundary :
+    reclaimedWaterRiskGovernance true true true true = true ∧ reclaimedWaterRiskGovernance true true true false = false := by decide
+
+example : reclaimedWaterRiskGovernance true true true true = true := by decide
+example : reclaimedWaterRiskGovernance true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市水污染防治条例».Extra17

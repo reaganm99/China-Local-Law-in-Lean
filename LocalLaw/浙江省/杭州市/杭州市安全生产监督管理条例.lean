@@ -47,3 +47,27 @@ example : subcontractSafetyTermsMeetRequirements true true false = true := by de
 example : subcontractSafetyTermsMeetRequirements false false false = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市安全生产监督管理条例»
+
+
+/- 《杭州市安全生产监督管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2010-10-11
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eda2422d5e
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市安全生产监督管理条例».Extra17
+
+/- 原文
+第十七条　鼓励矿山、建筑施工、危险化学品、烟花爆竹、民用爆破器材、交通运输等危险性较大的生产经营单位投保安全生产责任保险，投保安全生产责任保险的责任范围、保险限额不得少于风险抵押金的使用范围和缴纳金额。
+-/
+
+/- 安全生产责任保险最低范围和限额。鼓励高风险单位投保，投保后的责任范围和限额均不得低于风险抵押金的使用范围和金额 -/
+def hazardousBusinessInsuranceFloor (higherRiskBusiness carriesSafetyInsurance scopeAtLeastDepositUse limitAtLeastDepositAmount : Bool) : Bool :=
+  higherRiskBusiness && carriesSafetyInsurance && scopeAtLeastDepositUse && limitAtLeastDepositAmount
+
+theorem hazardousBusinessInsuranceFloorBoundary :
+    hazardousBusinessInsuranceFloor true true true true = true ∧ hazardousBusinessInsuranceFloor true true true false = false := by decide
+
+example : hazardousBusinessInsuranceFloor true true true true = true := by decide
+example : hazardousBusinessInsuranceFloor true true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市安全生产监督管理条例».Extra17

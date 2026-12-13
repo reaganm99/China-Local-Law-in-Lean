@@ -63,3 +63,27 @@ example : supervisorForSelectedDuties .disposal .domesticGarbage false = none :=
 example : supervisorForSelectedDuties .receipt .domesticGarbage true = some .transport := by decide
 
 end LocalLaw.«浙江省».«湖州市».«湖州市绿色航运条例»
+
+
+/- 《湖州市绿色航运条例》
+湖州市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06b28f72e4168
+-/
+
+namespace LocalLaw.«浙江省».«湖州市».«湖州市绿色航运条例».Extra42
+
+/- 原文
+第四十二条　军事船舶、体育运动船舶、渔业船舶的污染防治工作，按照国家有关规定执行。
+-/
+
+/- 船舶污染防治国家规范的适用范围。军事、体育运动和渔业船舶的污染防治工作按照国家有关规定执行 -/
+def nationalVesselPollutionRules (pollutionPreventionOrControl militaryVessel sportsVessel fishingVessel : Bool) : Bool :=
+  pollutionPreventionOrControl && (militaryVessel || sportsVessel || fishingVessel)
+
+theorem nationalVesselPollutionRulesBoundary :
+    nationalVesselPollutionRules true true true true = true ∧ nationalVesselPollutionRules false true true true = false := by decide
+
+example : nationalVesselPollutionRules true true true true = true := by decide
+example : nationalVesselPollutionRules false true true true = false := by decide
+
+end LocalLaw.«浙江省».«湖州市».«湖州市绿色航运条例».Extra42

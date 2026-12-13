@@ -55,3 +55,27 @@ example : measuresForOversightOmission ⟨true, false⟩ = [] := rfl
 example : measuresForOversightOmission ⟨false, true⟩ = [] := rfl
 
 end LocalLaw.«黑龙江省».«七台河市».«七台河市医疗废物管理若干规定»
+
+
+/- 《七台河市医疗废物管理若干规定》
+七台河市人民代表大会常务委员会 · 索引公布日 2026-09-22，施行日 2026-09-22
+https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a143c2e8206435
+-/
+
+namespace LocalLaw.«黑龙江省».«七台河市».«七台河市医疗废物管理若干规定».Extra3
+
+/- 原文
+第三条　本规定所称医疗废物，是指医疗卫生机构、科研院所、大中专院校等在医疗、预防、保健、计划生育技术服务、医学科研、教学、尸体检查、采供血和其他相关活动中产生的具有直接或间接感染性、毒性以及其他危害性的废物，包括医疗机构收治的传染病人和疑似传染病人产生的生活垃圾。
+-/
+
+/- 医疗废物行政分类。所列机构在相关活动产生具有感染性、毒性等危害性废物，及医疗机构收治的确诊或疑似传染病患者产生的生活垃圾，进入本规定医疗废物范围。 -/
+def medicalWasteClassification (coveredInstitution relatedActivity infectiousDirectlyOrIndirectly toxic
+    otherwiseHarmful admittedConfirmedOrSuspectedPatient householdWaste : Bool) : Bool :=
+  (coveredInstitution && relatedActivity && (infectiousDirectlyOrIndirectly || toxic || otherwiseHarmful)) ||
+    (admittedConfirmedOrSuspectedPatient && householdWaste)
+theorem admittedSuspectedPatientWaste :
+    medicalWasteClassification false false false false false true true = true := by decide
+example : medicalWasteClassification true true false true false false false = true := by decide
+example : medicalWasteClassification true true false false false false true = false := by decide
+
+end LocalLaw.«黑龙江省».«七台河市».«七台河市医疗废物管理若干规定».Extra3

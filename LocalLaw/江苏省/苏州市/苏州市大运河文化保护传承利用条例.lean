@@ -40,3 +40,24 @@ example : mayBringCanalPublicInterestSuit true false true false true = true := r
 example : mayBringCanalPublicInterestSuit true true true false false = false := rfl
 
 end LocalLaw.«江苏省».«苏州市».«苏州市大运河文化保护传承利用条例»
+
+
+/- 《苏州市大运河文化保护传承利用条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2023-01-31，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff80818186548a900186582004a068ff
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市大运河文化保护传承利用条例».Extra17
+
+/- 原文
+第十七条　大运河苏州段世界文化遗产的保护范围和要求以申报世界遗产文本《中国大运河》为准。
+列入全国重点文物保护单位的大运河文化遗产的保护范围、建设控制地带以省人民政府划定、批准的为准。
+-/
+
+/- 全文。世界遗产范围要求按申报文本，全国重点保护文物按省政府划定批准范围。 -/
+def canalHeritageBoundary17 (worldHeritage worldHeritageDossier nationalKeyMonument provincialDesignation : Bool) : Bool := (worldHeritage && worldHeritageDossier) || (nationalKeyMonument && provincialDesignation)
+theorem canalHeritageBoundary17Positive : canalHeritageBoundary17 false false true true = true := rfl
+example : canalHeritageBoundary17 false false true true = true := rfl
+example : canalHeritageBoundary17 false false true false = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市大运河文化保护传承利用条例».Extra17

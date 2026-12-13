@@ -51,3 +51,23 @@ example : resolutionAvailable true false true .arbitration = false := by decide
 example : resolutionAvailable true false true .lawsuit = true := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市旅游市场管理条例»
+
+
+/- 《南京市旅游市场管理条例》
+南京市人民代表大会常务委员会 · 索引公布日 2004-07-06
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612871c7852fd6
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市旅游市场管理条例».Extra15
+
+/- 原文
+第十五条　旅游经营者依法自主经营，有权拒绝违反法律、法规规定的收费和摊派，有权拒绝旅游者违反法律、法规和社会公德以及超出旅游合同约定内容的要求。
+-/
+
+/- 全文。旅游经营者可拒绝违法收费摊派及违法、违背公德或超合同要求。 -/
+def tourOperationRefusal15 (tourOperator unlawfulFee unlawfulApportionment unlawfulDemand publicMoralsViolation exceedsContract : Bool) : Bool := tourOperator && (unlawfulFee || unlawfulApportionment || unlawfulDemand || publicMoralsViolation || exceedsContract)
+theorem tourOperationRefusal15Positive : tourOperationRefusal15 true false false false false true = true := rfl
+example : tourOperationRefusal15 true false false false false true = true := rfl
+example : tourOperationRefusal15 false false false false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市旅游市场管理条例».Extra15

@@ -59,3 +59,23 @@ example : relocationSupportReward .experimental true true = true := by decide
 example : relocationSupportReward .buffer false true = false := by decide
 
 end LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州白云山国家级自然保护区条例»
+
+
+/- 《湘西土家族苗族自治州白云山国家级自然保护区条例》
+湘西土家族苗族自治州人民代表大会常务委员会 · 索引公布日 2016-12-12，施行日 2017-01-01
+https://flk.npc.gov.cn/detail?id=ff808181862ee2eb018634297cba1235
+-/
+
+namespace LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州白云山国家级自然保护区条例».Extra18
+
+/- 原文
+第十八条　禁止在白云山保护区内猎捕、毒害野生动物，禁止收购和贩运白云山保护区内的野生动物及其制品。
+-/
+
+/- 禁止行为与保护区域。保护区内禁止猎捕和毒害，禁止收购、贩运来自保护区的野生动物及制品。 -/
+def reserveWildlifeBan18 (captureOrHarm withinReserve purchaseOrTraffic fromReserve wildlifeOrProduct : Bool) : Bool := wildlifeOrProduct && ((captureOrHarm && withinReserve) || (purchaseOrTraffic && fromReserve))
+theorem reserveWildlifeBan18Positive : reserveWildlifeBan18 false false true true true = true := rfl
+example : reserveWildlifeBan18 false false true true true = true := rfl
+example : reserveWildlifeBan18 false false true false true = false := rfl
+
+end LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州白云山国家级自然保护区条例».Extra18

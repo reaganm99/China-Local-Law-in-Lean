@@ -1,0 +1,41 @@
+{
+  "title": "长春市城乡规划条例",
+  "authority": "长春市人民代表大会常务委员会",
+  "version": "索引公布日 2010-04-27",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f8349038c8",
+  "total": 84,
+  "articles": [
+    {
+      "number": 29,
+      "part": "全文",
+      "rule": "核发一年内项目未获批准核准，选址意见书自行失效。",
+      "claim": "届满且未完成法定手续触发自行失效。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市城乡规划条例».selectionOpinionExpires29AtDeadline",
+      "text": "第二十九条　选址意见书自核发之日起一年内，建设项目未获得有关部门批准或者核准的，选址意见书自行失效。"
+    },
+    {
+      "number": 34,
+      "part": "全文",
+      "rule": "两年内项目未取得建设用地审批手续，建设用地规划许可证自行失效。",
+      "claim": "届满且未完成法定手续触发自行失效。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市城乡规划条例».landPlanningPermitExpires34AtDeadline",
+      "text": "第三十四条　建设用地规划许可证自核发之日起两年内，建设项目未取得建设用地审批手续的，建设用地规划许可证自行失效。"
+    },
+    {
+      "number": 41,
+      "part": "全文",
+      "rule": "两年内项目未依法取得施工许可证，建设工程规划许可证自行失效。",
+      "claim": "届满且未完成法定手续触发自行失效。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市城乡规划条例».constructionPlanningPermitExpires41AtDeadline",
+      "text": "第四十一条　建设工程规划许可证自核发之日起两年内，建设项目未依法取得施工许可证的，建设工程规划许可证自行失效。"
+    },
+    {
+      "number": 63,
+      "part": "全文",
+      "rule": "一年内项目未取得建设用地批准手续，乡村建设规划许可证自行失效。",
+      "claim": "届满且未完成法定手续触发自行失效。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市城乡规划条例».villagePlanningPermitExpires63AtDeadline",
+      "text": "第六十三条　乡村建设规划许可证自核发之日起一年内，建设项目未取得建设用地批准手续，乡村建设规划许可证自行失效。"
+    }
+  ]
+}

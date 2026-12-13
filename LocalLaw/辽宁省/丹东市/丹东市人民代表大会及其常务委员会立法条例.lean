@@ -55,3 +55,28 @@ example : reintroductionRoute .committeeRejected true true = some .agendaDecisio
 example : reintroductionRoute .assemblyRejected true false = none := by decide
 
 end LocalLaw.«辽宁省».«丹东市».«丹东市人民代表大会及其常务委员会立法条例»
+
+
+/- 《丹东市人民代表大会及其常务委员会立法条例》
+丹东市人民代表大会 · 索引公布日 2024-08-12，施行日 2024-08-12
+https://flk.npc.gov.cn/detail?id=ff80818192289516019269dd99a44c16
+-/
+
+namespace LocalLaw.«辽宁省».«丹东市».«丹东市人民代表大会及其常务委员会立法条例».Extra62
+
+/- 原文
+第六十二条　列入常务委员会会议议程的地方性法规解释草案，由法制委员会在全体会议上作地方性法规解释的说明，由分组会议对地方性法规解释草案进行审议。
+-/
+
+/- 法规解释草案议程和审议。列入常委会议程时，法制委员会在全体会议作说明，分组会议审议。 -/
+def interpretationProcedure (onStandingCommitteeAgenda legalCommitteeExplainsAtPlenary
+    groupMeetingsDeliberate : Bool) : Bool :=
+  !onStandingCommitteeAgenda || (legalCommitteeExplainsAtPlenary && groupMeetingsDeliberate)
+theorem interpretationProcedureIff (legalCommitteeExplainsAtPlenary groupMeetingsDeliberate : Bool) :
+    interpretationProcedure true legalCommitteeExplainsAtPlenary groupMeetingsDeliberate = true ↔
+    legalCommitteeExplainsAtPlenary = true ∧ groupMeetingsDeliberate = true := by
+  simp [interpretationProcedure, Bool.and_eq_true]
+example : interpretationProcedure true true true = true := by decide
+example : interpretationProcedure true false true = false := by decide
+
+end LocalLaw.«辽宁省».«丹东市».«丹东市人民代表大会及其常务委员会立法条例».Extra62

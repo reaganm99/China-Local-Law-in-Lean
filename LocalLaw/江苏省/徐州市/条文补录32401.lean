@@ -1,0 +1,28 @@
+import Std
+
+/- 部分翻译，仅区分所摘谓语对特定主体的规范性质。scope 要求满足原文全部前置条件，含地区、具体主体、行为对象、修饰语和例外。
+   role 由外部判定是否为引文所列动作或方式的对应主体，不能以局部称谓放宽资格。缺少本分支前提返回 none。
+   选择权限不产生必须实施的结论，职责分工也不直接决定个案行为合法性。没有判定实际履行、处罚或禁止事项的具体操作。 -/
+namespace LocalLaw.Supplement
+
+/- 《徐州市轨道交通条例》
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016cad10a9bb0e0e
+原文节选
+第四十五条（节选）　公安机关应当履行
+条文主体的义务与禁止类型
+-/
+inductive LocalMode_9394495c249c_45 where
+  | obligation | permission | prohibition | assignedDuty
+  deriving DecidableEq
+
+def classify_9394495c249c_45 (scope : Bool) (role : String → String → Option Bool) : Option LocalMode_9394495c249c_45 :=
+  if scope && decide (role "公安机关" "履行" = some true) then some .obligation else none
+theorem rule_9394495c249c_45 (s : Bool) (role : String → String → Option Bool) :
+    classify_9394495c249c_45 s role = some .obligation ↔ s = true ∧ role "公安机关" "履行" = some true := by
+  simp [classify_9394495c249c_45]
+example : classify_9394495c249c_45 true (fun r act => some (r == "公安机关" && act == "履行")) = some .obligation := by decide
+example : classify_9394495c249c_45 true (fun _ _ => some true) ≠ some .permission := by decide
+example : classify_9394495c249c_45 false (fun _ _ => some true) = none := by decide
+example : classify_9394495c249c_45 true (fun _ _ => none) = none := by decide
+
+end LocalLaw.Supplement

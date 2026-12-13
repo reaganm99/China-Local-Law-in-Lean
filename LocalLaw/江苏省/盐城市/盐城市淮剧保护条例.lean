@@ -54,3 +54,24 @@ example : huaiOperaTuitionWaiver true false = false := rfl
 example : huaiOperaTuitionWaiver false true = false := rfl
 
 end LocalLaw.«江苏省».«盐城市».«盐城市淮剧保护条例»
+
+
+/- 《盐城市淮剧保护条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2021-10-13，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc627795a3fc5
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市淮剧保护条例».Extra21
+
+/- 原文
+第二十一条　鼓励、支持和保障民营表演团体艺术专业人员、民间艺人等淮剧从业人员参与研修研习培训、申报评审职称。
+-/
+
+/- 全文。淮剧从业人员参加研修研习培训或申报职称评审属于鼓励、支持和保障范围。 -/
+def supportedActivity21 (huaiOperaWorker training titleReview : Bool) : Bool :=
+  huaiOperaWorker && (training || titleReview)
+theorem folkArtistTitle21 : supportedActivity21 true false true = true := rfl
+example : supportedActivity21 true true false = true := rfl
+example : supportedActivity21 false true true = false := rfl
+
+end LocalLaw.«江苏省».«盐城市».«盐城市淮剧保护条例».Extra21

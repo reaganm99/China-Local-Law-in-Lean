@@ -45,3 +45,34 @@ example : mustPublishResultBasics true true true false = true := by decide
 example : mustPublishResultBasics true false true false = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市促进技术转移条例»
+
+
+/- 《南京市促进技术转移条例》
+南京市人民代表大会常务委员会 · 索引公布日 2017-07-27，施行日 2017-10-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d75f443db
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市促进技术转移条例».Extra8
+
+/- 原文
+第八条　技术转移主体是指技术的供给方和需求方，包括企业、高等院校、科研机构及产学研合作组织。
+-/
+
+/- 全文。技术供需双方可包括企业、高校、科研机构和产学研合作组织。 -/
+def technologyTransferActor8 (supplier demander business university researchInstitution collaborationOrganization : Bool) : Bool := (supplier || demander) && (business || university || researchInstitution || collaborationOrganization)
+theorem technologyTransferActor8Positive : technologyTransferActor8 false true false true false false = true := rfl
+example : technologyTransferActor8 false true false true false false = true := rfl
+example : technologyTransferActor8 false false false true false false = false := rfl
+
+/- 原文
+第十三条　支持军工企业和科研机构开展民用技术开发和产业化，促进军用技术向民用领域转移。
+支持地方企业和科研机构为军品生产提供配套，推进军民两用技术交流和发展。
+-/
+
+/- 第一款民用扶持。支持所列企业和科研机构开展民用技术开发与产业化。 -/
+def civilianTechnologySupport13 (industrialEnterprise researchInstitution civilianUse development industrialization : Bool) : Bool := (industrialEnterprise || researchInstitution) && civilianUse && (development || industrialization)
+theorem civilianTechnologySupport13Positive : civilianTechnologySupport13 false true true false true = true := rfl
+example : civilianTechnologySupport13 false true true false true = true := rfl
+example : civilianTechnologySupport13 false true false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市促进技术转移条例».Extra8

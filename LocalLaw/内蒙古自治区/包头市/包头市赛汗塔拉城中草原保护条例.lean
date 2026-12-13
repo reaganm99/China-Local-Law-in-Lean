@@ -52,3 +52,23 @@ example : protectionConstructionProcedureMet true false = false := by decide
 example : protectionConstructionProcedureMet false true = false := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市赛汗塔拉城中草原保护条例»
+
+
+/- 《包头市赛汗塔拉城中草原保护条例》
+包头市人民代表大会常务委员会 · 索引公布日 2025-12-09，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019b6d5333c5165c
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市赛汗塔拉城中草原保护条例».Extra47
+
+/- 原文
+第四十七条　包头市赛汗塔拉城中草原用地界线示意图（附图）附后。
+-/
+
+/- 附件识别。正式附图标识为赛汗塔拉城中草原用地界线示意图。 -/
+def attachedGrasslandBoundaryDiagram47 (annexToThisOrdinance identifiesSaihanTala depictsLandUseBoundary : Bool) : Bool := annexToThisOrdinance && identifiesSaihanTala && depictsLandUseBoundary
+theorem attachedGrasslandBoundaryDiagram47Positive : attachedGrasslandBoundaryDiagram47 true true true = true := rfl
+example : attachedGrasslandBoundaryDiagram47 true true true = true := rfl
+example : attachedGrasslandBoundaryDiagram47 true true false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市赛汗塔拉城中草原保护条例».Extra47

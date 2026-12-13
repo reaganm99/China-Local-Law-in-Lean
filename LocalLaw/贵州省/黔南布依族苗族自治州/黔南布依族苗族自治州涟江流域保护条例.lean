@@ -42,3 +42,23 @@ example : reservoirFineInRange true 10001 = false := by decide
 example : reservoirFineInRange false 5000 = false := by decide
 
 end LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州涟江流域保护条例»
+
+
+/- 《黔南布依族苗族自治州涟江流域保护条例》
+黔南布依族苗族自治州人民代表大会常务委员会 · 索引公布日 2026-08-06，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0663a3c3516ac
+-/
+
+namespace LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州涟江流域保护条例».Extra35
+
+/- 原文
+第三十五条　涟江流域内县级人民政府农业农村行政主管部门应当推广生物农药、生物防治等绿色防控技术，控制农药的过量使用，防止农业面源污染。
+-/
+
+/- 行政责任。涟江流域县级农业农村主管部门负责绿色防控推广、控制过量农药使用及预防面源污染。 -/
+def lianjiangOversight35 (countyAgricultureAuthority lianjiangBasin greenPreventionPromotion pesticideOveruseControl diffusePollutionPrevention : Bool) : Bool := countyAgricultureAuthority && lianjiangBasin && greenPreventionPromotion && pesticideOveruseControl && diffusePollutionPrevention
+theorem lianjiangOversight35Positive : lianjiangOversight35 true true true true true = true := rfl
+example : lianjiangOversight35 true true true true true = true := rfl
+example : lianjiangOversight35 true false true true true = false := rfl
+
+end LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州涟江流域保护条例».Extra35

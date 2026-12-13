@@ -32,3 +32,56 @@ example : dogApplicationRouteMet false false true true .countyOrDistrict = false
 example : dogApplicationRouteMet true false false true .municipal = true := by decide
 
 end LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市限制养犬规定»
+
+
+/- 《齐齐哈尔市限制养犬规定》
+齐齐哈尔市人民代表大会常务委员会 · 施行日 1996-06-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a14d05b08
+-/
+
+namespace LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市限制养犬规定».Extra10
+
+/- 原文
+第十条　经批准养犬的单位和公民，必须携犬及批准养犬手续到当地畜牧兽医站进行犬的防疫检查，注射犬用疫苗，领取畜牧兽医部门核发的犬类免疫证，并到市、县（市）、区限制养犬工作办公室登记注册，领取养犬许可证和犬牌。
+养犬许可证每年注册一次。
+-/
+
+/- 经批准养犬者登记事项。经批准者向市县区限养犬办公室办理登记领取许可证犬牌，许可证每年注册一次 -/
+def dogOwnershipAnnualRegistration (approvedKeeper annualRegistration registeredWithResponsibleOffice : Bool) : Bool :=
+  approvedKeeper && annualRegistration && registeredWithResponsibleOffice
+
+theorem dogOwnershipAnnualRegistrationBoundary :
+    dogOwnershipAnnualRegistration true true true = true ∧ dogOwnershipAnnualRegistration true true false = false := by decide
+
+example : dogOwnershipAnnualRegistration true true true = true := by decide
+example : dogOwnershipAnnualRegistration true true false = false := by decide
+
+/- 原文
+第二十三条　限制养犬工作办公室收取的登记注册费一律上交市、县财政部门，作为限制养犬管理工作的费用。
+-/
+
+/- 登记注册费用的上交及用途。限养犬办公室收取的登记注册费须上交市县财政且用于限养犬管理 -/
+def dogRegistrationFeeAllocation (registrationFee transferredToMunicipalOrCountyFinance restrictedManagementUse : Bool) : Bool :=
+  registrationFee && transferredToMunicipalOrCountyFinance && restrictedManagementUse
+
+theorem dogRegistrationFeeAllocationBoundary :
+    dogRegistrationFeeAllocation true true true = true ∧ dogRegistrationFeeAllocation true true false = false := by decide
+
+example : dogRegistrationFeeAllocation true true true = true := by decide
+example : dogRegistrationFeeAllocation true true false = false := by decide
+
+/- 原文
+第二十五条　本规定限养的犬类不包括军犬、警犬。
+-/
+
+/- 军警犬的限养范围排除。军犬警犬不纳入本规定限养的犬类 -/
+def workingDogExceptions (dog militaryWorkingDog policeWorkingDog : Bool) : Bool :=
+  dog && (militaryWorkingDog || policeWorkingDog)
+
+theorem workingDogExceptionsBoundary :
+    workingDogExceptions true true true = true ∧ workingDogExceptions false true true = false := by decide
+
+example : workingDogExceptions true true true = true := by decide
+example : workingDogExceptions false true true = false := by decide
+
+end LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市限制养犬规定».Extra10

@@ -39,3 +39,31 @@ example : meetsGroundbreakingChecks true true = true := by decide
 example : meetsGroundbreakingChecks false true = false := by decide
 
 end LocalLaw.«辽宁省».«本溪市».«本溪市城市规划管理条例»
+
+
+/- 《本溪市城市规划管理条例》
+本溪市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016128732b963124
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128732b963124
+-/
+
+namespace LocalLaw.«辽宁省».«本溪市».«本溪市城市规划管理条例».Extra24
+
+/- 原文
+第二十四条　新建铁路编组站、铁路货运干线、过境公路、机场、收发讯区和重要军事设施等应避开居民密集的市区。
+新建、扩建的大型公共建筑和居住区，应配建或增建停车场等设施。
+-/
+
+/- 设施选址与停车配套。新建第一款规定设施应避开居民密集市区；新建扩建大型公共建筑及居住区应配建或增建停车场等设施。 -/
+def facilityLocationComplies (newProject listedFacility denselyPopulatedUrbanArea : Bool) : Bool :=
+  !(newProject && listedFacility && denselyPopulatedUrbanArea)
+def accompanyingParkingComplies (newOrExpanded largePublicBuilding residentialArea parkingProvidedOrExpanded : Bool) : Bool :=
+  !(newOrExpanded && (largePublicBuilding || residentialArea)) || parkingProvidedOrExpanded
+theorem listedFacilityLocationRequirement (denselyPopulatedUrbanArea : Bool) :
+    facilityLocationComplies true true denselyPopulatedUrbanArea = true ↔
+      denselyPopulatedUrbanArea = false := by
+  cases denselyPopulatedUrbanArea <;> decide
+example : facilityLocationComplies true true false = true := by decide
+example : facilityLocationComplies true true true = false := by decide
+example : accompanyingParkingComplies true false true false = false := by decide
+
+end LocalLaw.«辽宁省».«本溪市».«本溪市城市规划管理条例».Extra24

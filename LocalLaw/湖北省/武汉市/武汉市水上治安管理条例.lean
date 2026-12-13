@@ -36,3 +36,26 @@ example : isArticleElevenVenue false true true = false := rfl
 example : isArticleElevenVenue true false false = false := rfl
 
 end LocalLaw.«湖北省».«武汉市».«武汉市水上治安管理条例»
+
+
+/- 《武汉市水上治安管理条例》
+武汉市人民代表大会常务委员会 · 索引公布日 2022-06-23，施行日 2022-06-23
+https://flk.npc.gov.cn/detail?id=ff808181821b2629018223720ce823c5
+-/
+
+namespace LocalLaw.«湖北省».«武汉市».«武汉市水上治安管理条例».Extra19
+
+/- 原文
+第十九条　公安机关依法对船舶实施治安检查，在船人员应当予以配合。
+-/
+
+/- 在船人员协助义务。公安机关依法检查船舶时，在船者须配合。 -/
+def waterborneSecurityInspectionCooperation (lawfulPoliceInspection personIsAboard cooperatesWithInspection : Bool) : Bool :=
+  !(lawfulPoliceInspection && personIsAboard) || (cooperatesWithInspection)
+theorem waterborneSecurityInspectionCooperationRequired (cooperatesWithInspection : Bool) :
+    waterborneSecurityInspectionCooperation true true cooperatesWithInspection = true ↔ cooperatesWithInspection = true := by
+  simp [waterborneSecurityInspectionCooperation]
+example : waterborneSecurityInspectionCooperation true true true = true := by decide
+example : waterborneSecurityInspectionCooperation true true false = false := by decide
+
+end LocalLaw.«湖北省».«武汉市».«武汉市水上治安管理条例».Extra19

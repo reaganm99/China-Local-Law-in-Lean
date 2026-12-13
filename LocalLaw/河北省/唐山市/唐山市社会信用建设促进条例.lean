@@ -46,3 +46,26 @@ example : discretionaryExemption true true true = true := by decide
 example : discretionaryExemption false true true = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市社会信用建设促进条例»
+
+
+/- 《唐山市社会信用建设促进条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2023-12-01，施行日 2024-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca51f37746b74
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市社会信用建设促进条例».Extra35
+
+/- 原文
+第三十五条　加强与人民群众生命财产安全直接相关领域的信用监管。对生态环境、食品药品、工程质量、安全生产、养老托幼、城市运行安全等领域的严重违法失信行为，依法严格实施联合惩戒。
+-/
+
+/- 严重失信联合惩戒。涉及生命财产安全的相关领域加强监管；在所列领域发生严重违法失信时依法严格实施联合惩戒。 -/
+def seriousCreditViolationResponse (relatedCoveredField seriousUnlawfulDishonesty jointSanctionsAppliedLawfully : Bool) : Bool :=
+  !(relatedCoveredField && seriousUnlawfulDishonesty) || (jointSanctionsAppliedLawfully)
+theorem seriousCreditViolationResponseRequired (jointSanctionsAppliedLawfully : Bool) :
+    seriousCreditViolationResponse true true jointSanctionsAppliedLawfully = true ↔ jointSanctionsAppliedLawfully = true := by
+  simp [seriousCreditViolationResponse]
+example : seriousCreditViolationResponse true true true = true := by decide
+example : seriousCreditViolationResponse true true false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市社会信用建设促进条例».Extra35

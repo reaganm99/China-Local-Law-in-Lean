@@ -55,3 +55,28 @@ example : ¬ retrofitDutyMet true true false false true false := by
   cases bad
 
 end LocalLaw.«浙江省».«杭州市».«杭州市居家养老服务条例»
+
+
+/- 《杭州市居家养老服务条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2020-04-08，施行日 2020-10-01
+https://flk.npc.gov.cn/detail?id=ff8080817355b387017356f7360906cf
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市居家养老服务条例».Extra35
+
+/- 原文
+第三十五条　本市定期举办养老护理员技能竞赛，对成绩优秀者予以奖励。
+支持优秀养老护理员参加"杭州工匠""五一劳动奖章"等评选。
+-/
+
+/- 养老护理技能竞赛奖励条件。市定期举办竞赛，优秀成绩者获奖，优秀护理员获评选支持 -/
+def elderCarerCompetitionRewards (elderCarer municipalSkillsCompetition excellentResult excellentCarer recommendedAwardSelection : Bool) : Bool :=
+  elderCarer && ((municipalSkillsCompetition && excellentResult) || (excellentCarer && recommendedAwardSelection))
+
+theorem elderCarerCompetitionRewardsBoundary :
+    elderCarerCompetitionRewards true true true true true = true ∧ elderCarerCompetitionRewards false true true true true = false := by decide
+
+example : elderCarerCompetitionRewards true true true true true = true := by decide
+example : elderCarerCompetitionRewards false true true true true = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市居家养老服务条例».Extra35

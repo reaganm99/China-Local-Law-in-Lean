@@ -55,3 +55,41 @@ example : minorCollisionSequence true true true false =
 example : minorCollisionSequence true true false false = [] := rfl
 
 end LocalLaw.«江苏省».«常州市».«常州市道路交通安全条例»
+
+
+/- 《常州市道路交通安全条例》
+常州市人民代表大会常务委员会 · 索引公布日 2019-12-09，施行日 2020-03-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc0e46aa705e4
+-/
+
+namespace LocalLaw.«江苏省».«常州市».«常州市道路交通安全条例».Extra35
+
+/- 原文
+第三十五条　有妨碍安全驾驶疾病的人员，三年内有吸食、注射毒品行为或者解除强制隔离戒毒措施未满三年的人员，或者长期服用依赖性精神药品成瘾尚未戒除的人员，不得申请机动车驾驶证。
+有妨碍安全驾驶疾病的人员，被查获有吸食、注射毒品后驾驶机动车行为的人员，正在执行社区戒毒、强制隔离戒毒、社区康复措施的人员，或者长期服用依赖性精神药品成瘾尚未戒除的人员，已取得的机动车驾驶证应当依法注销。
+-/
+
+/- 全文。妨碍驾驶疾病、法定三年条件或未戒除药品成瘾禁止申请；持证注销有独立条件。 -/
+def licenseApplicationBarred35 (impairingDisease drugUseWithinThreeYears releaseLessThanThreeYears unresolvedDependence : Bool) : Bool := impairingDisease || drugUseWithinThreeYears || releaseLessThanThreeYears || unresolvedDependence
+theorem licenseApplicationBarred35Positive : licenseApplicationBarred35 false false true false = true := rfl
+example : licenseApplicationBarred35 false false true false = true := rfl
+example : licenseApplicationBarred35 false false false false = false := rfl
+def licenseMustBeCancelled35
+    (hasLicense impairingDisease caughtDrivingAfterUse currentMeasure unresolvedDependence : Bool) : Bool :=
+  hasLicense && (impairingDisease || caughtDrivingAfterUse || currentMeasure || unresolvedDependence)
+theorem cancellationDuringMeasure35 :
+    licenseMustBeCancelled35 true false false true false = true := rfl
+example : licenseMustBeCancelled35 true false false true false = true := rfl
+example : licenseMustBeCancelled35 false false false true false = false := rfl
+
+/- 原文
+第三十六条　饮酒、服用国家管制的精神药品或者麻醉药品，患有妨碍安全驾驶机动车的疾病，或者过度疲劳影响安全驾驶的，不得驾驶机动车。
+-/
+
+/- 全文。饮酒、服用受管制药品、妨碍驾驶疾病或影响驾驶的过度疲劳时不得驾驶机动车。 -/
+def drivingProhibited36 (alcohol controlledPsychoactive controlledNarcotic impairingDisease unsafeFatigue : Bool) : Bool := alcohol || controlledPsychoactive || controlledNarcotic || impairingDisease || unsafeFatigue
+theorem drivingProhibited36Positive : drivingProhibited36 false false false false true = true := rfl
+example : drivingProhibited36 false false false false true = true := rfl
+example : drivingProhibited36 false false false false false = false := rfl
+
+end LocalLaw.«江苏省».«常州市».«常州市道路交通安全条例».Extra35

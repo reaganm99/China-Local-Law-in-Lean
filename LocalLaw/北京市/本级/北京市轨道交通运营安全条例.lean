@@ -390,3 +390,27 @@ example : (amount71 1 1999999, amount71 1 2000000, amount71 1 10000000, amount71
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市轨道交通运营安全条例»
+
+
+/- 《北京市轨道交通运营安全条例》
+北京市人民代表大会常务委员会 · 施行日 2015-05-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128068bd34843
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市轨道交通运营安全条例».Extra9
+
+/- 原文
+第九条　轨道交通车站、地面线路、高架线路、安全检查点、站前广场和车厢等场所应当安装视频监控系统；通风亭、冷却塔和变电站等部位应当安装视频监控系统，并合理设置防盗报警系统、防护栏或者防护网等物理防护设施。
+-/
+
+/- 适用场所与抽象防护义务。所列轨道交通运营场所应依法配置监控，部分所列部位另有防护义务 -/
+def railOperatingSiteSecurityDuty (listedRailTransitSite monitoringCompliance additionalProtectionCategory protectionCompliance : Bool) : Bool :=
+  listedRailTransitSite && monitoringCompliance && (!additionalProtectionCategory || protectionCompliance)
+
+theorem railOperatingSiteSecurityDutyBoundary :
+    railOperatingSiteSecurityDuty true true true true = true ∧ railOperatingSiteSecurityDuty true true true false = false := by decide
+
+example : railOperatingSiteSecurityDuty true true true true = true := by decide
+example : railOperatingSiteSecurityDuty true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市轨道交通运营安全条例».Extra9

@@ -40,3 +40,27 @@ example : activityRequirementsMet false false true false true true = true := rfl
 example : activityRequirementsMet false false false true false true = false := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市促进具身智能机器人产业发展条例»
+
+
+/- 《杭州市促进具身智能机器人产业发展条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2026-04-02，施行日 2026-05-01
+https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dcdb255083187
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市促进具身智能机器人产业发展条例».Extra36
+
+/- 原文
+第三十六条　市应急管理、公安等部门应当推动具身智能机器人在应急救援、危险环境作业、安保巡逻、侦查安检、反恐防暴、巡检测绘等领域的应用，提升应急处置和安全防护能力。
+-/
+
+/- 应急管理等部门的中性行政职责。市应急管理公安等部门推动具身智能机器人在应急救援等法定领域应用 -/
+def publicServiceRoboticsPromotion (listedMunicipalDepartment embodiedRobot emergencyRescue hazardousEnvironmentWork inspectionSurveying : Bool) : Bool :=
+  listedMunicipalDepartment && embodiedRobot && (emergencyRescue || hazardousEnvironmentWork || inspectionSurveying)
+
+theorem publicServiceRoboticsPromotionBoundary :
+    publicServiceRoboticsPromotion true true true true true = true ∧ publicServiceRoboticsPromotion true false true true true = false := by decide
+
+example : publicServiceRoboticsPromotion true true true true true = true := by decide
+example : publicServiceRoboticsPromotion true false true true true = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市促进具身智能机器人产业发展条例».Extra36

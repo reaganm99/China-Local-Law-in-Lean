@@ -54,3 +54,27 @@ example : mustEstablishFireSafetySystem true false true = false := by decide
 example : mustEstablishFireSafetySystem false true true = false := by decide
 
 end LocalLaw.«山西省».«阳泉市».«阳泉市野外用火管理规定»
+
+
+/- 《阳泉市野外用火管理规定》
+阳泉市人民代表大会常务委员会 · 索引公布日 2025-11-28，施行日 2025-12-01
+https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019cbbdf0a152da4
+-/
+
+namespace LocalLaw.«山西省».«阳泉市».«阳泉市野外用火管理规定».Extra12
+
+/- 原文
+第十二条　因防治病虫鼠害、冻害等特殊情形或者进行爆破、勘察、施工等活动，确需在森林、草原、林地及其边缘范围内用火的，应当依法办理批准手续，并按照要求采取防火措施。
+-/
+
+/- 例外野外用火审批。特殊情形或条列活动确需在森林草原林地或边缘用火须依法批准 -/
+def outdoorFireApprovalRequired (coveredLandOrEdge specialCircumstance listedActivity useOfFireNecessary : Bool) : Bool :=
+  coveredLandOrEdge && (specialCircumstance || listedActivity) && useOfFireNecessary
+
+theorem outdoorFireApprovalRequiredBoundary :
+    outdoorFireApprovalRequired true true true true = true ∧ outdoorFireApprovalRequired true true true false = false := by decide
+
+example : outdoorFireApprovalRequired true true true true = true := by decide
+example : outdoorFireApprovalRequired true true true false = false := by decide
+
+end LocalLaw.«山西省».«阳泉市».«阳泉市野外用火管理规定».Extra12

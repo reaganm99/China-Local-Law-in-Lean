@@ -47,3 +47,69 @@ example : ¬ FullTimeAchievementBasisRequired True True False :=
   fullTimeAchievementRuleRequiresCoveredAchievement True True False id
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市科学技术普及条例»
+
+
+/- 《沈阳市科学技术普及条例》
+沈阳市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127fede744010
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fede744010
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市科学技术普及条例».Extra8
+
+/- 原文
+第八条　科普工作应面向全体市民，重点是青少年、农村干部群众、企业职工和各级领导干部。
+-/
+
+/- 科普工作重点受众。科普面向全体市民，重点包括青少年、农村干部群众、企业职工和各级领导干部 -/
+def scienceOutreachPriority (resident youngPerson ruralCadreOrResident enterpriseWorker leadingCadre : Bool) : Bool :=
+  resident && (youngPerson || ruralCadreOrResident || enterpriseWorker || leadingCadre)
+
+theorem scienceOutreachPriorityBoundary :
+    scienceOutreachPriority true true true true true = true ∧ scienceOutreachPriority false true true true true = false := by decide
+
+example : scienceOutreachPriority true true true true true = true := by decide
+example : scienceOutreachPriority false true true true true = false := by decide
+
+/- 原文
+第二十三条　鼓励高等院校、科研机构、高新技术企业以及其他组织面向青少年开放实验室、研究场所、观测站、技术推广示范基地等，开展科普活动。
+-/
+
+/- 向青少年开放场所开展科普的鼓励。鼓励列明主体向青少年开放科研及示范场所并开展科普活动 -/
+def youthScienceVenueAccessEncouraged (eligibleInstitution listedScienceVenue youthAccess outreachActivity : Bool) : Bool :=
+  eligibleInstitution && listedScienceVenue && youthAccess && outreachActivity
+
+theorem youthScienceVenueAccessEncouragedBoundary :
+    youthScienceVenueAccessEncouraged true true true true = true ∧ youthScienceVenueAccessEncouraged true true true false = false := by decide
+
+example : youthScienceVenueAccessEncouraged true true true true = true := by decide
+example : youthScienceVenueAccessEncouraged true true true false = false := by decide
+
+/- 原文
+第二十八条　专门从事科普工作的人员及中小学科技辅导教师为专职科普工作者。其他从事科普工作的人员为兼职科普工作者。
+-/
+
+/- 专职科普工作者定义。专门从事科普者和中小学科技辅导教师归专职 -/
+def fullTimeOutreachWorker (dedicatedOutreachWorker primarySecondaryScienceAdviser : Bool) : Bool :=
+  dedicatedOutreachWorker || primarySecondaryScienceAdviser
+
+theorem fullTimeOutreachWorkerBoundary :
+    fullTimeOutreachWorker true true = true ∧ fullTimeOutreachWorker false false = false := by decide
+
+example : fullTimeOutreachWorker true true = true := by decide
+example : fullTimeOutreachWorker false false = false := by decide
+
+/- 原文
+第三十四条　科普场所开展科普活动按文化事业管理，可获得专项经费资助和活动经费；接受合法捐赠；申请科普专题项目。
+-/
+
+/- 科普场所可取得资助捐赠和申请项目。开展科普活动的场所按文化事业管理，可获得经费、接受合法捐赠或申请专题项目 -/
+def scienceVenueSupport (scienceOutreachVenue outreachActivity earmarkedSupport lawfulDonation projectApplication : Bool) : Bool :=
+  scienceOutreachVenue && outreachActivity && (earmarkedSupport || lawfulDonation || projectApplication)
+
+theorem scienceVenueSupportBoundary :
+    scienceVenueSupport true true true true true = true ∧ scienceVenueSupport true false true true true = false := by decide
+
+example : scienceVenueSupport true true true true true = true := by decide
+example : scienceVenueSupport true false true true true = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市科学技术普及条例».Extra8

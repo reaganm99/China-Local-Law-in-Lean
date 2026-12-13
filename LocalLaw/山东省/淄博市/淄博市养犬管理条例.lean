@@ -44,3 +44,41 @@ example : dogClaimNotice false false = true := by decide
 example : dogClaimNotice true true = false := by decide
 
 end LocalLaw.«山东省».«淄博市».«淄博市养犬管理条例»
+
+
+/- 《淄博市养犬管理条例》
+淄博市人民代表大会常务委员会 · 索引公布日 2022-04-08，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff80818180adc6080180d120f1536727
+-/
+
+namespace LocalLaw.«山东省».«淄博市».«淄博市养犬管理条例».Extra13
+
+/- 原文
+第十三条　本市实行犬只狂犬病免疫制度和养犬登记制度。
+-/
+
+/- 淄博市养犬管理制度。市内实行犬只狂犬病免疫制度及养犬登记制度 -/
+def dogManagementDualRegimes (withinZibo dogKeeping rabiesImmunizationRegime registrationRegime : Bool) : Bool :=
+  withinZibo && dogKeeping && (rabiesImmunizationRegime || registrationRegime)
+
+theorem dogManagementDualRegimesBoundary :
+    dogManagementDualRegimes true true true true = true ∧ dogManagementDualRegimes true false true true = false := by decide
+
+example : dogManagementDualRegimes true true true true = true := by decide
+example : dogManagementDualRegimes true false true true = false := by decide
+
+/- 原文
+第二十七条　公安、农业农村部门可以按照方便居民的原则，在社区、动物诊疗机构等场所实施犬只免疫、登记等工作。
+-/
+
+/- 便民受理场所和主管部门。公安农业农村部门可按便民原则在社区动物诊疗机构等设置免疫登记服务 -/
+def localDogServiceSiteAuthority (publicSecurity agricultureRuralDepartment residentConvenience communityVenue veterinaryFacility similarVenue immunizationService registrationService : Bool) : Bool :=
+  (publicSecurity || agricultureRuralDepartment) && residentConvenience && (communityVenue || veterinaryFacility || similarVenue) && (immunizationService || registrationService)
+
+theorem localDogServiceSiteAuthorityBoundary :
+    localDogServiceSiteAuthority true true true true true true true true = true ∧ localDogServiceSiteAuthority true true false true true true true true = false := by decide
+
+example : localDogServiceSiteAuthority true true true true true true true true = true := by decide
+example : localDogServiceSiteAuthority true true false true true true true true = false := by decide
+
+end LocalLaw.«山东省».«淄博市».«淄博市养犬管理条例».Extra13

@@ -44,3 +44,23 @@ example : expropriationFallback true false := by unfold expropriationFallback; d
 example : ¬ expropriationFallback true true := effective_notice_and_agreement_exclude_fallback
 
 end LocalLaw.«江苏省».«南京市».«南京市华侨权益保护条例»
+
+
+/- 《南京市华侨权益保护条例》
+南京市人民代表大会常务委员会 · 索引公布日 2015-06-05，施行日 2015-07-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167dee724014013
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市华侨权益保护条例».Extra12
+
+/- 原文
+第十二条　华侨依法继承或者接受遗产、遗赠和赠与财产，其占有、使用、收益和处分的权利受法律保护。
+-/
+
+/- 全文。华侨依法取得遗产、遗赠、赠与财产，有权占有使用收益及处分。 -/
+def overseasChinesePropertyRights12 (overseasChinese lawfulAcquisition inheritance legacy gift possession use income disposal : Bool) : Bool := overseasChinese && lawfulAcquisition && (inheritance || legacy || gift) && (possession || use || income || disposal)
+theorem overseasChinesePropertyRights12Positive : overseasChinesePropertyRights12 true true false true false false false false true = true := rfl
+example : overseasChinesePropertyRights12 true true false true false false false false true = true := rfl
+example : overseasChinesePropertyRights12 true false false true false false false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市华侨权益保护条例».Extra12

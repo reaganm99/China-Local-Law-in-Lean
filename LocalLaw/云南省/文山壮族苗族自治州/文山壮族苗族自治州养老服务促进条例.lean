@@ -70,3 +70,27 @@ example : ¬ remainingBedsMayOpen .governmentFunded true 0 := by
   decide
 
 end LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州养老服务促进条例»
+
+
+/- 《文山壮族苗族自治州养老服务促进条例》
+文山壮族苗族自治州人民代表大会常务委员会 · 索引公布日 2025-03-27，施行日 2025-06-01
+https://flk.npc.gov.cn/detail?id=ff808181927f12760195f9902d6b310b
+-/
+
+namespace LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州养老服务促进条例».Extra33
+
+/- 原文
+第三十三条　养老服务机构与医疗机构应该开展双向合作，形成医疗护理与养老服务之间的转介机制，建立康复病床、医疗巡诊、预约就医、双向转诊、急诊急救以及远程会诊等医疗服务绿色通道。
+-/
+
+/- 养老机构和医疗机构的合作安排。养老机构与医疗机构应建立双向合作及医疗护理与养老服务的转介机制 -/
+def elderCareReciprocalReferral (elderCareProvider medicalProvider reciprocalCooperation referralMechanism : Bool) : Bool :=
+  elderCareProvider && medicalProvider && reciprocalCooperation && referralMechanism
+
+theorem elderCareReciprocalReferralBoundary :
+    elderCareReciprocalReferral true true true true = true ∧ elderCareReciprocalReferral true true true false = false := by decide
+
+example : elderCareReciprocalReferral true true true true = true := by decide
+example : elderCareReciprocalReferral true true true false = false := by decide
+
+end LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州养老服务促进条例».Extra33

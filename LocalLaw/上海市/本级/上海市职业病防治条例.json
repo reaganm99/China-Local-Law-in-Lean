@@ -1,0 +1,17 @@
+{
+  "title": "上海市职业病防治条例",
+  "authority": "上海市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc612777930161285c7f741bc0",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c7f741bc0",
+  "total": 44,
+  "articles": [
+    {
+      "number": 11,
+      "part": "全文",
+      "rule": "禁止向无相应防护设施的单位转移有害作业。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市职业病防治条例».hazardousWorkTransferBan11Positive",
+      "text": "第十一条　禁止将有害作业转移给没有相应防护设施的单位。"
+    }
+  ]
+}

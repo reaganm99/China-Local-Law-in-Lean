@@ -65,3 +65,41 @@ example : ¬ candidateVoteMeetsConditions false .secretBallot 0 0 := by
   decide
 
 end LocalLaw.«福建省».«福州市».«福州市人民代表大会议事规则»
+
+
+/- 《福州市人民代表大会议事规则》
+福州市人民代表大会 · 索引公布日 2023-04-07，施行日 2023-04-07
+https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bca3d44752c4
+-/
+
+namespace LocalLaw.«福建省».«福州市».«福州市人民代表大会议事规则».Extra8
+
+/- 原文
+第八条　临时召集的市人民代表大会会议不适用第六条、第七条规定。
+-/
+
+/- 临时会议免按两条程序。临时召集市人大会议不适用本规则第六条第七条 -/
+def specialCongressSessionException (cityCongressMeeting temporarilyCalled articleSix articleSeven : Bool) : Bool :=
+  cityCongressMeeting && temporarilyCalled && (articleSix || articleSeven)
+
+theorem specialCongressSessionExceptionBoundary :
+    specialCongressSessionException true true true true = true ∧ specialCongressSessionException true false true true = false := by decide
+
+example : specialCongressSessionException true true true true = true := by decide
+example : specialCongressSessionException true false true true = false := by decide
+
+/- 原文
+第十四条　市人民代表大会会议主席团成员在代表中产生。
+-/
+
+/- 主席团成员来源。市人大会议主席团成员从代表中产生 -/
+def congressPresidiumMembershipPool (cityCongressSession presidiumCandidate congressDeputy : Bool) : Bool :=
+  cityCongressSession && presidiumCandidate && congressDeputy
+
+theorem congressPresidiumMembershipPoolBoundary :
+    congressPresidiumMembershipPool true true true = true ∧ congressPresidiumMembershipPool true true false = false := by decide
+
+example : congressPresidiumMembershipPool true true true = true := by decide
+example : congressPresidiumMembershipPool true true false = false := by decide
+
+end LocalLaw.«福建省».«福州市».«福州市人民代表大会议事规则».Extra8

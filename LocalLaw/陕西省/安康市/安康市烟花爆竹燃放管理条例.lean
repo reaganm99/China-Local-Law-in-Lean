@@ -150,3 +150,29 @@ example : departmentLiabilityCheck true false true false false true false true t
 example : departmentLiabilityCheck true false true false false true false true false = false := by decide
 
 end LocalLaw.«陕西省».«安康市».«安康市烟花爆竹燃放管理条例»
+
+
+/- 《安康市烟花爆竹燃放管理条例》
+安康市人民代表大会 · 索引公布日 2026-08-01，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819fad4019019feae5a39a1af1
+-/
+
+namespace LocalLaw.«陕西省».«安康市».«安康市烟花爆竹燃放管理条例».Extra9
+
+/- 原文
+第九条　在限制燃放烟花爆竹区域，允许燃放烟花爆竹的时间为农历除夕至次年正月十五，其他时间不得燃放烟花爆竹。
+-/
+
+/- 限制燃放区的农历许可时间。限制区允许燃放的日期是除夕至次年正月十五，其他日期禁止 -/
+def restrictedZoneFireworksWindow
+    (restrictedZone lunarNewYearEve firstLunarMonth : Bool) (lunarDay : Nat) : Bool :=
+  restrictedZone && (lunarNewYearEve || (firstLunarMonth && decide (1 ≤ lunarDay ∧ lunarDay ≤ 15)))
+
+theorem ankangLunarFireworksWindow :
+    restrictedZoneFireworksWindow true false true 15 = true ∧
+    restrictedZoneFireworksWindow true false true 16 = false := by decide
+
+example : restrictedZoneFireworksWindow true true false 29 = true := by decide
+example : restrictedZoneFireworksWindow true false false 15 = false := by decide
+
+end LocalLaw.«陕西省».«安康市».«安康市烟花爆竹燃放管理条例».Extra9

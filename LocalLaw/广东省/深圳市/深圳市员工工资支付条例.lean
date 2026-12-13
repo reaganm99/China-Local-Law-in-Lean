@@ -57,3 +57,41 @@ example : irregularHolidayPercent true true true = some 300 := by decide
 example : irregularHolidayPercent true false true = none := by decide
 
 end LocalLaw.«广东省».«深圳市».«深圳市员工工资支付条例»
+
+
+/- 《深圳市员工工资支付条例》
+深圳市人民代表大会常务委员会 · 索引公布日 2025-12-05，施行日 2025-12-05
+https://flk.npc.gov.cn/detail?id=ff8081819b697249019bc4885b332ea9
+-/
+
+namespace LocalLaw.«广东省».«深圳市».«深圳市员工工资支付条例».Extra37
+
+/- 原文
+第三十七条　全日制就业劳动者最低工资以月最低工资为基本形式，非全日制就业劳动者最低工资以小时最低工资为基本形式。
+-/
+
+/- 就业类型与最低工资单位。全日制最低工资基本形式为月，非全日制为小时 -/
+def minimumWageOrdinaryUnit (fullTimeEmployment monthlyMinimum partTimeEmployment hourlyMinimum : Bool) : Bool :=
+  (fullTimeEmployment && monthlyMinimum) || (partTimeEmployment && hourlyMinimum)
+
+theorem minimumWageOrdinaryUnitBoundary :
+    minimumWageOrdinaryUnit true true true true = true ∧ minimumWageOrdinaryUnit true false true false = false := by decide
+
+example : minimumWageOrdinaryUnit true true true true = true := by decide
+example : minimumWageOrdinaryUnit true false true false = false := by decide
+
+/- 原文
+第四十三条　各级工会组织依法对用人单位的工资支付行为进行监督，对用人单位的违法行为有权制止并可以要求人力资源主管部门处理用人单位的违法行为。
+-/
+
+/- 工会对违法工资支付的制止和请求处理。工会依法监督支付，对违法支付有权制止并请人力资源主管部门处理 -/
+def tradeUnionWageEnforcementRequest (tradeUnion employerWagePayment unlawfulPayment : Bool) : Bool :=
+  tradeUnion && employerWagePayment && unlawfulPayment
+
+theorem tradeUnionWageEnforcementRequestBoundary :
+    tradeUnionWageEnforcementRequest true true true = true ∧ tradeUnionWageEnforcementRequest true true false = false := by decide
+
+example : tradeUnionWageEnforcementRequest true true true = true := by decide
+example : tradeUnionWageEnforcementRequest true true false = false := by decide
+
+end LocalLaw.«广东省».«深圳市».«深圳市员工工资支付条例».Extra37

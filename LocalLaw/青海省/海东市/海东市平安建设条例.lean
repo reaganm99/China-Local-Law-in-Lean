@@ -51,3 +51,27 @@ example : communityWorkDuty false true false true = true := by decide
 example : communityWorkDuty false false false true = false := by decide
 
 end LocalLaw.«青海省».«海东市».«海东市平安建设条例»
+
+
+/- 《海东市平安建设条例》
+海东市人民代表大会常务委员会 · 索引公布日 2024-08-16，施行日 2024-10-01
+https://flk.npc.gov.cn/detail?id=ff808181922891870192702454e37586
+-/
+
+namespace LocalLaw.«青海省».«海东市».«海东市平安建设条例».Extra15
+
+/- 原文
+第十五条　本市行政区域内国家机关加强维护国家安全教育和能力建设，防范和依法惩治各种渗透颠覆破坏、暴力恐怖、民族分裂等活动以及其他危害国家安全的违法犯罪行为。
+-/
+
+/- 国家机关教育和能力建设职责。本市行政区域内国家机关加强国家安全教育与能力建设 -/
+def nationalSecurityEducationDuty (withinHaidong stateOrgan nationalSecurityEducation capacityBuilding : Bool) : Bool :=
+  withinHaidong && stateOrgan && nationalSecurityEducation && capacityBuilding
+
+theorem nationalSecurityEducationDutyBoundary :
+    nationalSecurityEducationDuty true true true true = true ∧ nationalSecurityEducationDuty true true true false = false := by decide
+
+example : nationalSecurityEducationDuty true true true true = true := by decide
+example : nationalSecurityEducationDuty true true true false = false := by decide
+
+end LocalLaw.«青海省».«海东市».«海东市平安建设条例».Extra15

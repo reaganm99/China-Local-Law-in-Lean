@@ -68,3 +68,35 @@ example : correctionForAnnouncement false false true = false := by decide
 example : correctionForAnnouncement true false false = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市供水用水条例»
+
+
+/- 《大连市供水用水条例》
+大连市人民代表大会常务委员会 · 索引公布日 2021-06-10，施行日 2021-06-10
+https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e82e54833b5
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市供水用水条例».Extra15
+
+/- 原文
+第十五条　禁止下列损害公共供水设施或者影响公共供水设施使用功能的行为：
+擅自改装、拆除或者迁移供水设施；
+擅自启闭供水阀门；
+盗窃、占压供水井盖、阀门、管道；
+损坏供水水井、净配水厂、输配水管道及附属设施、加压泵站及输、变、配电设施和机泵设备；
+依附供水设施搭建棚厦、修建构筑物；
+在供水管道两侧一点五米范围内堆放物料或者进行建设、挖坑取土、植树、倾倒垃圾、架杆、钻探；
+违反工程管线综合规划规范铺设管线；
+其他损害供水设施或者影响其使用功能的行为。
+-/
+
+/- 公共供水设施的擅自处分禁令。未经授权改装拆除迁移公共供水设施禁止 -/
+def unauthorizedPublicWaterFacilityAlteration (publicWaterSupplyFacility authorized modification removal relocation : Bool) : Bool :=
+  publicWaterSupplyFacility && !authorized && (modification || removal || relocation)
+
+theorem unauthorizedPublicWaterFacilityAlterationBoundary :
+    unauthorizedPublicWaterFacilityAlteration true false true true true = true ∧ unauthorizedPublicWaterFacilityAlteration true true true true true = false := by decide
+
+example : unauthorizedPublicWaterFacilityAlteration true false true true true = true := by decide
+example : unauthorizedPublicWaterFacilityAlteration true true true true true = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市供水用水条例».Extra15

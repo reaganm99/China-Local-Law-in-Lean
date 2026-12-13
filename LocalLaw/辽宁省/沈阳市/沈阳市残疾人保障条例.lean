@@ -60,3 +60,33 @@ example : employmentFundTriggered true 1000 16 = true := by decide
 example : employmentFundTriggered true 1000 17 = false := by decide
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市残疾人保障条例»
+
+
+/- 《沈阳市残疾人保障条例》
+沈阳市人民代表大会常务委员会 · 索引公布日 2013-11-08，施行日 2014-05-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b21c8a31719ca
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市残疾人保障条例».Extra28
+
+/- 原文
+第二十八条　残疾人持残疾人证免费进入公共文化体育场所、风景区、公园，对盲人、双下肢残疾人、重度智力和精神残疾人，允许一名陪护人员免费进入上述场所。但上述场所举办商业性文体活动时除外。
+-/
+
+/- 凭证免费入场和随行陪护限额。持残疾人证进入所列场所免费，特定残疾人允许一名陪护免费；商业性文体活动除外 -/
+def accessibleAdmissionFree (certificate listedVenue commercialEvent : Bool) : Bool :=
+  certificate && listedVenue && !commercialEvent
+
+def companionAdmissionFree (certificate listedVenue commercialEvent coveredDisability : Bool)
+    (companionNumber : Nat) : Bool :=
+  accessibleAdmissionFree certificate listedVenue commercialEvent && coveredDisability &&
+    decide (companionNumber = 1)
+
+theorem companionAdmissionLimit :
+    companionAdmissionFree true true false true 1 = true ∧
+    companionAdmissionFree true true false true 2 = false := by decide
+
+example : accessibleAdmissionFree true true false = true := by decide
+example : accessibleAdmissionFree true true true = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市残疾人保障条例».Extra28

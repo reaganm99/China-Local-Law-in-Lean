@@ -60,3 +60,27 @@ example : ¬ separateProjectApprovalDispensedWith true false := by decide
 example : ¬ separateProjectApprovalDispensedWith false true := by decide
 
 end LocalLaw.«北京市».«可再生能源开发利用»
+
+
+/- 《北京市可再生能源开发利用条例》
+北京市人民代表大会常务委员会 · 索引公布日 2025-03-26，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965610cc093f7d
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市可再生能源开发利用条例».Extra20
+
+/- 原文
+第二十条　本市科学布局和建设可再生能源制氢、加氢基础设施，拓展氢能在发电、供热、交通等领域的应用。
+-/
+
+/- 可再生能源制氢相关设施规划和应用领域。本市科学布局有关基础设施并拓展氢能发电供热交通等应用 -/
+def renewableHydrogenPublicPlanning (municipalRenewableEnergyPlanning coveredHydrogenInfrastructure power heating transportation : Bool) : Bool :=
+  municipalRenewableEnergyPlanning && coveredHydrogenInfrastructure && (power || heating || transportation)
+
+theorem renewableHydrogenPublicPlanningBoundary :
+    renewableHydrogenPublicPlanning true true true true true = true ∧ renewableHydrogenPublicPlanning true false true true true = false := by decide
+
+example : renewableHydrogenPublicPlanning true true true true true = true := by decide
+example : renewableHydrogenPublicPlanning true false true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市可再生能源开发利用条例».Extra20

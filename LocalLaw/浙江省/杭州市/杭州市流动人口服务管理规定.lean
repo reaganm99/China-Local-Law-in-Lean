@@ -62,3 +62,28 @@ example : ¬ PreservedValidity .other true true := by
   decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市流动人口服务管理规定»
+
+
+/- 《杭州市流动人口服务管理规定》
+杭州市人民代表大会常务委员会 · 索引公布日 2018-04-16，施行日 2018-07-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163fbd40dd3595b
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市流动人口服务管理规定».Extra20
+
+/- 原文
+第二十条　居住证持有人逾期未办理签注手续的，居住证使用功能中止。
+补办签注手续的，居住证使用功能恢复；居住证功能中止期间不计入居住时间，居住时间自补办签注手续之日起连续计算。
+-/
+
+/- 逾期中止与补办恢复。持证人逾期未签注中止使用，补办后恢复，期间不计入居住时间 -/
+def residencePermitFunctionResumption (permitHolder endorsementOverdue correctiveEndorsement : Bool) : Bool :=
+  permitHolder && endorsementOverdue && correctiveEndorsement
+
+theorem residencePermitFunctionResumptionBoundary :
+    residencePermitFunctionResumption true true true = true ∧ residencePermitFunctionResumption true true false = false := by decide
+
+example : residencePermitFunctionResumption true true true = true := by decide
+example : residencePermitFunctionResumption true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市流动人口服务管理规定».Extra20

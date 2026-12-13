@@ -140,3 +140,28 @@ example : designatedPreventionInstitution true true true = true := rfl
 example : designatedPreventionInstitution true true false = false := rfl
 
 end LocalLaw.«福建省».«福州市».«福州市结核病防治条例»
+
+
+/- 《福州市结核病防治条例》
+福州市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127f6b0b13718
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6b0b13718
+-/
+
+namespace LocalLaw.«福建省».«福州市».«福州市结核病防治条例».Extra11
+
+/- 原文
+第十一条　 
+结核病防治机构、医疗保健机构和结核病病人，应当按照卫生防疫机构的要求对结核菌污染的场所、污水、排泄物和废弃培养基等进行消毒或者卫生处理。
+-/
+
+/- 法定主体遵从卫生主管机构要求。结核病防治机构、医疗保健机构及患者须遵从卫生防疫机构对条列污染对象的处理要求 -/
+def tuberculosisContaminationAdministrativeDuty (tuberculosisPreventionAgency medicalInstitution patient regulatedContaminatedObject requirementFromHealthPreventionAuthority : Bool) : Bool :=
+  (tuberculosisPreventionAgency || medicalInstitution || patient) && regulatedContaminatedObject && requirementFromHealthPreventionAuthority
+
+theorem tuberculosisContaminationAdministrativeDutyBoundary :
+    tuberculosisContaminationAdministrativeDuty true true true true true = true ∧ tuberculosisContaminationAdministrativeDuty true true true true false = false := by decide
+
+example : tuberculosisContaminationAdministrativeDuty true true true true true = true := by decide
+example : tuberculosisContaminationAdministrativeDuty true true true true false = false := by decide
+
+end LocalLaw.«福建省».«福州市».«福州市结核病防治条例».Extra11

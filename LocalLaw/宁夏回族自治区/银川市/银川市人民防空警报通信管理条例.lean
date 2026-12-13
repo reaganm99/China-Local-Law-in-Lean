@@ -233,3 +233,41 @@ example : choosesAvailableRemedy27 true false true = true := by decide
 example : choosesAvailableRemedy27 true false false = false := by decide
 
 end LocalLaw.«宁夏回族自治区».«银川市».«银川市人民防空警报通信管理条例»
+
+
+/- 《银川市人民防空警报通信管理条例》
+银川市人民代表大会常务委员会 · 施行日 2005-09-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01638fdeb5c851ae
+-/
+
+namespace LocalLaw.«宁夏回族自治区».«银川市».«银川市人民防空警报通信管理条例».Extra4
+
+/- 原文
+第四条　防空警报通信建设实行长期准备、重点建设、平战结合的方针。
+-/
+
+/- 警报通信建设方针。实行长期准备、重点建设、平战结合 -/
+def civilDefenseCommunicationPlanningPrinciples (longTermPreparation prioritizedConstruction combinedPeacetimeAndEmergencyPlanning : Bool) : Bool :=
+  longTermPreparation && prioritizedConstruction && combinedPeacetimeAndEmergencyPlanning
+
+theorem civilDefenseCommunicationPlanningPrinciplesBoundary :
+    civilDefenseCommunicationPlanningPrinciples true true true = true ∧ civilDefenseCommunicationPlanningPrinciples true true false = false := by decide
+
+example : civilDefenseCommunicationPlanningPrinciples true true true = true := by decide
+example : civilDefenseCommunicationPlanningPrinciples true true false = false := by decide
+
+/- 原文
+第十八条　战时防空警报信号的发放由市人民防空指挥部决定。
+-/
+
+/- 警报发布的法定决策机关。战时防空警报信号由市人民防空指挥部决定 -/
+def wartimeAlarmDecisionAuthority (wartimeAlarmIssue municipalCivilDefenseCommand : Bool) : Bool :=
+  wartimeAlarmIssue && municipalCivilDefenseCommand
+
+theorem wartimeAlarmDecisionAuthorityBoundary :
+    wartimeAlarmDecisionAuthority true true = true ∧ wartimeAlarmDecisionAuthority true false = false := by decide
+
+example : wartimeAlarmDecisionAuthority true true = true := by decide
+example : wartimeAlarmDecisionAuthority true false = false := by decide
+
+end LocalLaw.«宁夏回族自治区».«银川市».«银川市人民防空警报通信管理条例».Extra4

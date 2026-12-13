@@ -57,3 +57,23 @@ example : reportHandlingResponses true true false = (true, false) := rfl
 example : reportHandlingResponses true false true = (false, false) := rfl
 
 end LocalLaw.«四川省».«雅安市».«雅安市村级河（湖）长制条例»
+
+
+/- 《雅安市村级河（湖）长制条例》
+雅安市人民代表大会常务委员会 · 索引公布日 2019-09-29，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01dca9d95393
+-/
+
+namespace LocalLaw.«四川省».«雅安市».«雅安市村级河（湖）长制条例».Extra11
+
+/- 原文
+第十一条　村级河（湖）长在村（社区）居住的公民中开展水环境保护的宣传教育，对水域环境进行日常巡查，监督落实水环境保护措施，劝阻违法行为，及时报告相关情况。
+-/
+
+/- 全文。村级河湖长履行宣传、巡查、监督、劝阻以及及时报告。 -/
+def villageWaterStewardDuties11 (villageRiverLakeChief educatesResidents patrols overseesProtection discouragesViolations reportsTimely : Bool) : Bool := villageRiverLakeChief && educatesResidents && patrols && overseesProtection && discouragesViolations && reportsTimely
+theorem villageWaterStewardDuties11Positive : villageWaterStewardDuties11 true true true true true true = true := rfl
+example : villageWaterStewardDuties11 true true true true true true = true := rfl
+example : villageWaterStewardDuties11 true true true true true false = false := rfl
+
+end LocalLaw.«四川省».«雅安市».«雅安市村级河（湖）长制条例».Extra11

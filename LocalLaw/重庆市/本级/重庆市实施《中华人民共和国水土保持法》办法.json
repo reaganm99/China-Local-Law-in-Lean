@@ -1,0 +1,17 @@
+{
+  "title": "重庆市实施《中华人民共和国水土保持法》办法",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2018-07-26，施行日 2018-07-26",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb4c26a20384",
+  "total": 43,
+  "articles": [
+    {
+      "number": 34,
+      "part": "水土保持费用列支",
+      "rule": "生产建设项目建设阶段发生的费用列基建投资，生产阶段发生的费用列企业成本。",
+      "claim": "两阶段费用有各自对应的预算科目。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市实施《中华人民共和国水土保持法》办法».constructionConservationExpenseAllocation",
+      "text": "第三十四条　生产建设项目在建设过程中发生的水土保持费用，从基本建设投资中列支；在生产过程中发生的水土保持费用，从企业成本费用中列支。"
+    }
+  ]
+}

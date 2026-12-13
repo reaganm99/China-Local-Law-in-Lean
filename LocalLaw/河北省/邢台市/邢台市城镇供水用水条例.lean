@@ -54,3 +54,41 @@ example : ¬ synchronizedWaterFacility True False True := by
   decide
 
 end LocalLaw.«河北省».«邢台市».«邢台市城镇供水用水条例»
+
+
+/- 《邢台市城镇供水用水条例》
+邢台市人民代表大会常务委员会 · 索引公布日 2020-06-12，施行日 2020-07-01
+https://flk.npc.gov.cn/detail?id=ff80808174670a67017467cf9922034a
+-/
+
+namespace LocalLaw.«河北省».«邢台市».«邢台市城镇供水用水条例».Extra10
+
+/- 原文
+第十条　新建、改建、扩建的城镇公共供水设施，在投入使用或者与城镇公共供水管网系统连接通水前，应当清洗、消毒，水质经具有资质的机构检测合格后，方可投入使用。
+-/
+
+/- 新改扩建供水设施投入使用条件。投用或接通公共管网前完成法定准备，水质经有资质机构检测合格后才能投入使用 -/
+def utilityWaterTestingGate (newRenovatedOrExpanded publicSupplyFacility statutoryPreparationsComplete qualifiedTester waterQualityPassed : Bool) : Bool :=
+  newRenovatedOrExpanded && publicSupplyFacility && statutoryPreparationsComplete && qualifiedTester && waterQualityPassed
+
+theorem utilityWaterTestingGateBoundary :
+    utilityWaterTestingGate true true true true true = true ∧ utilityWaterTestingGate true true true true false = false := by decide
+
+example : utilityWaterTestingGate true true true true true = true := by decide
+example : utilityWaterTestingGate true true true true false = false := by decide
+
+/- 原文
+第三十四条　二次供水是指将城镇公共供水和自建设施供水的生活饮用水，经贮存、加压或者通过水处理设备采用过滤、吸附、软化、消毒等措施再处理后，由管道输送给用户的供水方式。
+-/
+
+/- 二次供水的法定定义。城镇公共供水或自建设施供水的生活饮用水再处理后由管道输送给用户 -/
+def secondarySupplyScope (potableWater publicSupply selfBuiltSupply processedAgain pipedToUser : Bool) : Bool :=
+  potableWater && (publicSupply || selfBuiltSupply) && processedAgain && pipedToUser
+
+theorem secondarySupplyScopeBoundary :
+    secondarySupplyScope true true true true true = true ∧ secondarySupplyScope true true true true false = false := by decide
+
+example : secondarySupplyScope true true true true true = true := by decide
+example : secondarySupplyScope true true true true false = false := by decide
+
+end LocalLaw.«河北省».«邢台市».«邢台市城镇供水用水条例».Extra10

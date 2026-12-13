@@ -1,0 +1,17 @@
+{
+  "title": "上海市道路交通管理条例",
+  "authority": "上海市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc6127779301612852dc7f1285",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc6127779301612852dc7f1285",
+  "total": 82,
+  "articles": [
+    {
+      "number": 39,
+      "part": "全文",
+      "rule": "外环线内与公安规定的其他区域禁鸣机动车喇叭。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市道路交通管理条例».hornRestrictionArea39Positive",
+      "text": "第三十九条　本市外环线以内以及公安机关规定的其他区域为机动车禁鸣喇叭区域。"
+    }
+  ]
+}

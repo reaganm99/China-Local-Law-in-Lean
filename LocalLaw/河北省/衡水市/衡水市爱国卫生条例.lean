@@ -49,3 +49,49 @@ example : sectorStandard false true true true := by unfold sectorStandard; decid
 example : ¬ sectorStandard true false false true := by unfold sectorStandard; decide
 
 end LocalLaw.«河北省».«衡水市».«衡水市爱国卫生条例»
+
+
+/- 《衡水市爱国卫生条例》
+衡水市人民代表大会常务委员会 · 索引公布日 2024-04-12，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018edfc1e15b0d58
+-/
+
+namespace LocalLaw.«河北省».«衡水市».«衡水市爱国卫生条例».Extra33
+
+/- 原文
+第三十三条　本条例所称病媒生物，是指能直接或者间接传播人类疾病，危害、威胁人类健康的生物，包括鼠、蚊、蝇、蟑螂等有害生物。
+-/
+
+/- 病媒生物定义。直接或间接传播人类疾病，并危害或威胁健康者，属于本条例所称病媒生物。 -/
+def diseaseVectorScope (direct indirect harms threatens : Bool) : Bool :=
+  (direct || indirect) && (harms || threatens)
+
+theorem diseaseVectorScopeIff (direct indirect harms threatens : Bool) :
+    diseaseVectorScope direct indirect harms threatens = true ↔
+    (direct = true ∨ indirect = true) ∧ (harms = true ∨ threatens = true) := by
+  simp [diseaseVectorScope, Bool.and_eq_true, Bool.or_eq_true]
+
+example : diseaseVectorScope false true false true = true := by decide
+example : diseaseVectorScope false false true true = false := by decide
+
+/- 原文
+第三十四条　本条例关于县级人民政府的有关规定，适用于衡水高新技术产业开发区管委会和滨湖新区管委会。
+-/
+
+/- 管委会条款适用。有关县级政府规定适用于衡水高新区管委会和滨湖新区管委会。 -/
+inductive ManagementCommittee where
+  | highTechDevelopmentZone | binhuNewDistrict | other
+  deriving DecidableEq
+
+def countyGovernmentRulesApply (committee : ManagementCommittee) : Bool :=
+  committee != .other
+
+theorem countyGovernmentRulesForCommittees (committee : ManagementCommittee) :
+    countyGovernmentRulesApply committee = true ↔
+    committee = .highTechDevelopmentZone ∨ committee = .binhuNewDistrict := by
+  cases committee <;> decide
+
+example : countyGovernmentRulesApply .binhuNewDistrict = true := by decide
+example : countyGovernmentRulesApply .other = false := by decide
+
+end LocalLaw.«河北省».«衡水市».«衡水市爱国卫生条例».Extra33

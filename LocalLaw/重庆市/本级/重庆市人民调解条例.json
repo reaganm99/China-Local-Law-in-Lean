@@ -1,0 +1,25 @@
+{
+  "title": "重庆市人民调解条例",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2007-11-23，施行日 2008-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161280115c24284",
+  "total": 34,
+  "articles": [
+    {
+      "number": 5,
+      "part": "免费调解",
+      "rule": "人民调解委员会调解民间纠纷不得收费。",
+      "claim": "该委员会开展民间纠纷调解时合规费用为零。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市人民调解条例».mediationFeeMustBeZero",
+      "text": "第五条　人民调解委员会调解民间纠纷不收费。"
+    },
+    {
+      "number": 18,
+      "part": "调解范围",
+      "rule": "涉及民事权利义务的公民间纠纷，以及公民和法人或其他社会组织间纠纷，属于调解事项。",
+      "claim": "公民和法人之间还须涉及民事权利义务。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市人民调解条例».citizenLegalPersonMediationIff",
+      "text": "第十八条　人民调解委员会调解公民之间、公民与法人和其他社会组织之间涉及民事权利义务关系的各种纠纷。"
+    }
+  ]
+}

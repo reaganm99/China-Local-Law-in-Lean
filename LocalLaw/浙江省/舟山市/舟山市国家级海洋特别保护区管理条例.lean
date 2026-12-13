@@ -52,3 +52,34 @@ example : anglingCredentialRequirements .recreationalFisheryVessel false false =
 example : anglingCredentialRequirements .otherVessel true false = false := by decide
 
 end LocalLaw.«浙江省».«舟山市».«舟山市国家级海洋特别保护区管理条例»
+
+
+/- 《舟山市国家级海洋特别保护区管理条例》
+舟山市人民代表大会常务委员会 · 索引公布日 2022-06-24，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff80818181951ad50181b8cc427469f4
+-/
+
+namespace LocalLaw.«浙江省».«舟山市».«舟山市国家级海洋特别保护区管理条例».Extra44
+
+/- 原文
+第四十四条　龟足、藤壶、海葵等其他潮间带海洋生物的捕捞，参照本条例关于贝藻类捕捞的规定执行。
+-/
+
+/- 捕捞规则参照范围。龟足、藤壶、海葵等其他潮间带海洋生物的捕捞参照本条例贝藻类捕捞规定。 -/
+inductive IntertidalFishingObject where
+  | gooseneckBarnacle | barnacle | seaAnemone | otherIntertidalMarineLife | outsideScope
+  deriving DecidableEq
+
+def shellfishAndAlgaeRulesApplyByReference (fishing : Bool) (target : IntertidalFishingObject) : Bool :=
+  fishing && (target != .outsideScope)
+
+theorem referenceToShellfishAndAlgaeFishing (fishing : Bool) (target : IntertidalFishingObject) :
+    shellfishAndAlgaeRulesApplyByReference fishing target = true ↔
+    fishing = true ∧ target ≠ .outsideScope := by
+  cases fishing <;> cases target <;> decide
+
+example : shellfishAndAlgaeRulesApplyByReference true .seaAnemone = true := by decide
+example : shellfishAndAlgaeRulesApplyByReference false .seaAnemone = false := by decide
+example : shellfishAndAlgaeRulesApplyByReference true .outsideScope = false := by decide
+
+end LocalLaw.«浙江省».«舟山市».«舟山市国家级海洋特别保护区管理条例».Extra44

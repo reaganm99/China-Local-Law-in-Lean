@@ -31,3 +31,26 @@ example : schoolDuty .otherRelevantDepartment true = some .workWithinRemit := rf
 example : schoolDuty .schoolAuthority false = none := rfl
 
 end LocalLaw.«河南省».«焦作市».«焦作市中小学校幼儿园安全条例»
+
+
+/- 《焦作市中小学校幼儿园安全条例》
+焦作市人民代表大会常务委员会 · 索引公布日 2023-08-22，施行日 2023-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a91f4333f3239
+-/
+
+namespace LocalLaw.«河南省».«焦作市».«焦作市中小学校幼儿园安全条例».Extra12
+
+/- 原文
+第十二条　生态环境部门应当监督指导学校做好实验室过期报废危险化学品、放射物质的回收和处置工作。
+-/
+
+/- 生态环境部门监督指导。生态环境部门须监督并指导学校回收处置实验室过期报废危险化学品和放射物质。 -/
+def schoolLabWasteOversight (schoolLab coveredWaste supervised guided : Bool) : Bool :=
+  !(schoolLab && coveredWaste) || (supervised && guided)
+theorem schoolLabWasteOversightIff (supervised guided : Bool) :
+    schoolLabWasteOversight true true supervised guided = true ↔ supervised = true ∧ guided = true := by
+  simp [schoolLabWasteOversight, Bool.and_eq_true]
+example : schoolLabWasteOversight true true true true = true := by decide
+example : schoolLabWasteOversight true true true false = false := by decide
+
+end LocalLaw.«河南省».«焦作市».«焦作市中小学校幼儿园安全条例».Extra12

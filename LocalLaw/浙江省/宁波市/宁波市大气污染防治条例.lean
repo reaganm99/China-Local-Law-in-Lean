@@ -49,3 +49,46 @@ example : resumptionBarredByArticle39 true false false = false := by
   rfl
 
 end LocalLaw.«浙江省».«宁波市».«宁波市大气污染防治条例»
+
+
+/- 《宁波市大气污染防治条例》
+宁波市人民代表大会 · 索引公布日 2016-06-08
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280fddaa5046
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市大气污染防治条例».Extra22
+
+/- 原文
+第二十二条　本市积极参与长三角区域大气污染防治协作，逐步实现重大监测信息和污染防治技术共享，协商解决跨界大气污染纠纷，做好区域内大气污染防治工作，减少灰霾天气。
+-/
+
+/- 长三角区域协作。参与区域协作，逐步共享监测信息和防治技术，协商跨界纠纷及防治灰霾。 -/
+def yangtzeDeltaAirCooperation (regionalParticipation sharesMajorMonitoringInformation sharesPollutionControlTechnology resolvesCrossBoundaryDisputesByConsultation regionalPollutionPrevention reducesHaze : Bool) : Bool :=
+  regionalParticipation && sharesMajorMonitoringInformation && sharesPollutionControlTechnology && resolvesCrossBoundaryDisputesByConsultation && regionalPollutionPrevention && reducesHaze
+
+theorem yangtzeDeltaAirCooperationIff (regionalParticipation sharesMajorMonitoringInformation sharesPollutionControlTechnology resolvesCrossBoundaryDisputesByConsultation regionalPollutionPrevention reducesHaze : Bool) :
+    yangtzeDeltaAirCooperation regionalParticipation sharesMajorMonitoringInformation sharesPollutionControlTechnology resolvesCrossBoundaryDisputesByConsultation regionalPollutionPrevention reducesHaze = true ↔ regionalParticipation = true ∧ sharesMajorMonitoringInformation = true ∧ sharesPollutionControlTechnology = true ∧ resolvesCrossBoundaryDisputesByConsultation = true ∧ regionalPollutionPrevention = true ∧ reducesHaze = true := by
+  simp [yangtzeDeltaAirCooperation, Bool.and_eq_true, and_assoc]
+
+example : yangtzeDeltaAirCooperation true true true true true true = true := by decide
+example : yangtzeDeltaAirCooperation false true true true true true = false := by decide
+example : yangtzeDeltaAirCooperation true false true true true true = false := by decide
+example : yangtzeDeltaAirCooperation true true false true true true = false := by decide
+example : yangtzeDeltaAirCooperation true true true false true true = false := by decide
+example : yangtzeDeltaAirCooperation true true true true false true = false := by decide
+example : yangtzeDeltaAirCooperation true true true true true false = false := by decide
+
+/- 原文
+第三十四条　公安、交通运输、环境保护、海事、市场监督管理、商务、农业、出入境检验检疫等部门根据各自职责，对机动车、船舶、非道路移动机械大气污染防治实施监督管理。
+-/
+
+/- 移动源部门职责。相关各部门按各自职权监督机动车、船舶和非道路移动机械的污染防治。 -/
+def mobileAirSourceOversight (competentDepartment listedMobileSource overseesPollutionPrevention : Bool) : Bool :=
+  !(competentDepartment && listedMobileSource) || (overseesPollutionPrevention)
+theorem mobileAirSourceOversightRequired (overseesPollutionPrevention : Bool) :
+    mobileAirSourceOversight true true overseesPollutionPrevention = true ↔ overseesPollutionPrevention = true := by
+  simp [mobileAirSourceOversight]
+example : mobileAirSourceOversight true true true = true := by decide
+example : mobileAirSourceOversight true true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市大气污染防治条例».Extra22

@@ -48,3 +48,27 @@ example : prohibitedPublicWaterUse false true false = true := by decide
 example : prohibitedPublicWaterUse false false false = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市供水和节约用水条例»
+
+
+/- 《宁波市供水和节约用水条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2023-04-11，施行日 2023-07-01
+https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e597a590569b
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市供水和节约用水条例».Extra49
+
+/- 原文
+第四十九条　自建设施对外供水，适用本条例有关公共供水的规定。
+-/
+
+/- 自建供水适用。自建设施对外供水，适用公共供水规定。 -/
+def publicWaterRulesExtend (selfBuiltFacility suppliesOutsideUsers : Bool) : Bool :=
+  selfBuiltFacility && suppliesOutsideUsers
+theorem selfBuiltWaterRulesIff (selfBuiltFacility suppliesOutsideUsers : Bool) :
+    publicWaterRulesExtend selfBuiltFacility suppliesOutsideUsers = true ↔
+    selfBuiltFacility = true ∧ suppliesOutsideUsers = true := by
+  simp [publicWaterRulesExtend, Bool.and_eq_true]
+example : publicWaterRulesExtend true true = true := by decide
+example : publicWaterRulesExtend true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市供水和节约用水条例».Extra49

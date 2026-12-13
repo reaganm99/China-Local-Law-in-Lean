@@ -49,3 +49,27 @@ example : ¬ MustApplyForEnforcement True False True := by
   decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市引水供水工程设施保护条例»
+
+
+/- 《大连市引水供水工程设施保护条例》
+大连市人民代表大会常务委员会 · 索引公布日 2022-06-09，施行日 2022-06-09
+https://flk.npc.gov.cn/detail?id=ff80818181d8254f01821a8fe2df0a5b
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市引水供水工程设施保护条例».Extra8
+
+/- 原文
+第八条　在引水供水工程设施保护范围内严禁爆破。保护范围外150米以内实施爆破的，须向引水供水工程设施主管部门申报，经批准后方可实施。
+-/
+
+/- 保护范围内爆破禁令。引水供水工程设施保护范围内严禁爆破 -/
+def workWithinProtectionZoneProhibited (insideStatutoryProtectionZone classifiedAsBlasting : Bool) : Bool :=
+  insideStatutoryProtectionZone && classifiedAsBlasting
+
+theorem workWithinProtectionZoneProhibitedBoundary :
+    workWithinProtectionZoneProhibited true true = true ∧ workWithinProtectionZoneProhibited true false = false := by decide
+
+example : workWithinProtectionZoneProhibited true true = true := by decide
+example : workWithinProtectionZoneProhibited true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市引水供水工程设施保护条例».Extra8

@@ -50,3 +50,27 @@ example : convenientServicesRequired .district .other true = false := rfl
 example : convenientServicesRequired .city .government false = false := rfl
 
 end LocalLaw.«江苏省».«无锡市».«无锡市车联网发展促进条例»
+
+
+/- 《无锡市车联网发展促进条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2023-01-31，施行日 2023-03-01
+https://flk.npc.gov.cn/detail?id=ff80818186548a90018657c982c164a7
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市车联网发展促进条例».Extra27
+
+/- 原文
+第二十七条　鼓励和支持建设车联网领域重点实验室、产业创新中心、技术创新中心、制造业创新中心等创新载体。
+-/
+
+/- 车联网创新载体支持。鼓励支持车联网重点实验室、产业、技术、制造业创新中心等载体。 -/
+def vehicleNetworkInnovationSupport (networkedVehicleField listedOrSimilarInnovationBody : Bool) : Bool :=
+  networkedVehicleField && listedOrSimilarInnovationBody
+theorem vehicleNetworkInnovationSupportIff (networkedVehicleField listedOrSimilarInnovationBody : Bool) :
+    vehicleNetworkInnovationSupport networkedVehicleField listedOrSimilarInnovationBody = true ↔
+    networkedVehicleField = true ∧ listedOrSimilarInnovationBody = true := by
+  simp [vehicleNetworkInnovationSupport, Bool.and_eq_true]
+example : vehicleNetworkInnovationSupport true true = true := by decide
+example : vehicleNetworkInnovationSupport false true = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市车联网发展促进条例».Extra27

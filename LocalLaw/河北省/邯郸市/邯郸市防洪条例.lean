@@ -78,3 +78,23 @@ example : ¬ meetsArticle23 ⟨True, True, False, False, True, False⟩ :=
     complies trivial trivial trivial
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市防洪条例»
+
+
+/- 《邯郸市防洪条例》
+邯郸市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161281d066f5e3d
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281d066f5e3d
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市防洪条例».Extra27
+
+/- 原文
+第二十七条　防洪抢险救灾需要军队参加的，按照《军队参加抢险救灾条例》的有关规定执行。
+-/
+
+/- 法定程序转引。防洪救灾需军队参与时，按军队参加抢险救灾条例有关规定。 -/
+def floodReliefReferral27 (floodRescue militaryParticipationIsNeeded statutoryReliefProcedure : Bool) : Bool := floodRescue && militaryParticipationIsNeeded && statutoryReliefProcedure
+theorem floodReliefReferral27Positive : floodReliefReferral27 true true true = true := rfl
+example : floodReliefReferral27 true true true = true := rfl
+example : floodReliefReferral27 true false true = false := rfl
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市防洪条例».Extra27

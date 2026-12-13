@@ -1,0 +1,25 @@
+{
+  "title": "上海市无障碍环境建设条例",
+  "authority": "上海市人民代表大会",
+  "version": "索引公布日 2023-01-15，施行日 2023-03-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818187c29620018831f1c05d2633",
+  "total": 80,
+  "articles": [
+    {
+      "number": 16,
+      "part": "全文",
+      "rule": "无障碍建设纳入列举的文明创建与评定。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市无障碍环境建设条例».accessibilityAssessment16Positive",
+      "text": "第十六条　本市将无障碍环境建设纳入文明城区、文明社区、文明村镇、文明单位、文明校园和文明行业等的创建、评定活动。"
+    },
+    {
+      "number": 78,
+      "part": "全文",
+      "rule": "有关部门按规定归集违法失信信息至市平台并惩戒。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市无障碍环境建设条例».accessibilityCreditConsequences78Positive",
+      "text": "第七十八条　违反本条例规定的行为，除依法追究相应法律责任外，相关部门还应当按照规定将违法行为的失信信息向市公共信用信息服务平台归集，并依照有关规定进行惩戒。"
+    }
+  ]
+}

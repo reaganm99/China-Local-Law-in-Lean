@@ -1,0 +1,17 @@
+{
+  "title": "成都市城市管理综合行政执法条例",
+  "authority": "成都市人民代表大会常务委员会",
+  "version": "索引公布日 2017-10-25，施行日 2017-12-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f024c726f",
+  "total": 48,
+  "articles": [
+    {
+      "number": 47,
+      "part": "短期法定期限的工作日规则",
+      "rule": "本条例规定的5日以内期限为工作日，法定节假日不计入",
+      "claim": "上限日数使用工作日口径",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市城市管理综合行政执法条例».urbanEnforcementDeadlineWorkingDayBoundary",
+      "text": "第四十七条　本条例中五日以内期限的规定是指工作日，不含法定节假日。"
+    }
+  ]
+}

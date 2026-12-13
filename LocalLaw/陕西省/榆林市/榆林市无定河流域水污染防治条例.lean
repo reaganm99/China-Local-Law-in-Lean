@@ -67,3 +67,28 @@ example : disclosureComplete true true true true = true := rfl
 example : disclosureComplete true true true false = false := rfl
 
 end LocalLaw.«陕西省».«榆林市».«榆林市无定河流域水污染防治条例»
+
+
+/- 《榆林市无定河流域水污染防治条例》
+榆林市人民代表大会常务委员会 · 索引公布日 2026-08-01，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819fad4019019feb10df111be7
+-/
+
+namespace LocalLaw.«陕西省».«榆林市».«榆林市无定河流域水污染防治条例».Extra24
+
+/- 原文
+第二十四条　禁止向无定河流域水体排放、倾倒放射性固体废物或者含有高放射性和中放射性物质的废水。
+向无定河流域水体排放含低放射性物质的废水，应当符合国家有关放射性污染防治的规定和标准。
+-/
+
+/- 行政规范。无定河流域水体禁止排放倾倒放射性固废及含高中放射性物质废水，低放射性废水排放须符合国标。 -/
+def radioactiveWasteDischargeBan24 (wudingWater bodyDischargeOrDump radioactiveSolid highWastewater mediumWastewater : Bool) : Bool := wudingWater && bodyDischargeOrDump && (radioactiveSolid || highWastewater || mediumWastewater)
+theorem radioactiveWasteDischargeBan24Positive : radioactiveWasteDischargeBan24 true true false false true = true := rfl
+example : radioactiveWasteDischargeBan24 true true false false true = true := rfl
+example : radioactiveWasteDischargeBan24 false true true true true = false := rfl
+def lowWastewaterCompliance24 (wudingWater lowWastewater compliesNationalRules compliesNationalStandards : Bool) : Bool :=
+  wudingWater && lowWastewater && compliesNationalRules && compliesNationalStandards
+example : lowWastewaterCompliance24 true true true true = true := rfl
+example : lowWastewaterCompliance24 true true true false = false := rfl
+
+end LocalLaw.«陕西省».«榆林市».«榆林市无定河流域水污染防治条例».Extra24

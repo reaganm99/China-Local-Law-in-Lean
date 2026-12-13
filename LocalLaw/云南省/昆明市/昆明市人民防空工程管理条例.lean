@@ -199,3 +199,34 @@ example : documentRequestCompliance true false = false := by decide
 example : documentRequestCompliance false false = true := by decide
 
 end LocalLaw.«云南省».«昆明市».«昆明市人民防空工程管理条例»
+
+
+/- 《昆明市人民防空工程管理条例》
+昆明市人民代表大会常务委员会 · 索引公布日 2023-12-14，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c909689477dbf
+-/
+
+namespace LocalLaw.«云南省».«昆明市».«昆明市人民防空工程管理条例».Extra6
+
+/- 原文
+第六条　城市公共绿地、广场、操场和市政道路开发利用地下空间的，应当充分考虑人民防空需要，兼顾人民防空功能，修建人民防空工程的面积不得低于地下总建筑面积的百分之五十。
+-/
+
+/- 行政面积门槛。列举公共场地地下开发，防空工程面积至少占地下总建筑面积50%。 -/
+def coveredCivilDefenseArea6 (coveredPublicSite : Bool) (defenseArea totalUndergroundArea : Nat) : Bool :=
+  coveredPublicSite && decide (totalUndergroundArea ≤ 2 * defenseArea)
+theorem undergroundAreaThreshold6 : coveredCivilDefenseArea6 true 100 200 = true := by decide
+example : coveredCivilDefenseArea6 true 101 200 = true := by decide
+example : coveredCivilDefenseArea6 true 99 200 = false := by decide
+
+/- 原文
+第十八条　人民防空工程的平时使用不得减损防护效能，不得增加平战转换成本。
+-/
+
+/- 管理约束。人民防空工程平时使用不得降低防护效能或增加转换成本。 -/
+def civilDefensePeacetimeConstraint18 (peacetimeUse reducedProtectiveEffectiveness higherConversionCost : Bool) : Bool := peacetimeUse && !reducedProtectiveEffectiveness && !higherConversionCost
+theorem civilDefensePeacetimeConstraint18Positive : civilDefensePeacetimeConstraint18 true false false = true := rfl
+example : civilDefensePeacetimeConstraint18 true false false = true := rfl
+example : civilDefensePeacetimeConstraint18 true false true = false := rfl
+
+end LocalLaw.«云南省».«昆明市».«昆明市人民防空工程管理条例».Extra6

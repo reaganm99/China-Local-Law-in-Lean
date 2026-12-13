@@ -46,3 +46,27 @@ example : ¬ facilityFineAvailable true 1001 := by
   decide
 
 end LocalLaw.«甘肃省».«甘南藏族自治州».«甘南藏族自治州合作城区面山绿化条例»
+
+
+/- 《甘南藏族自治州合作城区面山绿化条例》
+甘南藏族自治州人民代表大会常务委员会 · 索引公布日 2023-08-30，施行日 2023-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a874b1e8630f4
+-/
+
+namespace LocalLaw.«甘肃省».«甘南藏族自治州».«甘南藏族自治州合作城区面山绿化条例».Extra3
+
+/- 原文
+第三条　合作城区面山区域绿化工作坚持尊重自然、科学规划，生态优先、合理利用，政府主导、公众参与，分级负责、以市为主的原则。
+-/
+
+/- 面山绿化工作的组织原则。合作城区面山绿化坚持政府主导、公众参与、分级负责、以市为主，并重视科学规划及生态优先 -/
+def hezuoGreeningGovernancePrinciples (governmentLed publicParticipation tieredResponsibility cityPrimary scientificPlanning ecologyPriority : Bool) : Bool :=
+  governmentLed && publicParticipation && tieredResponsibility && cityPrimary && scientificPlanning && ecologyPriority
+
+theorem hezuoGreeningGovernancePrinciplesBoundary :
+    hezuoGreeningGovernancePrinciples true true true true true true = true ∧ hezuoGreeningGovernancePrinciples true true true true true false = false := by decide
+
+example : hezuoGreeningGovernancePrinciples true true true true true true = true := by decide
+example : hezuoGreeningGovernancePrinciples true true true true true false = false := by decide
+
+end LocalLaw.«甘肃省».«甘南藏族自治州».«甘南藏族自治州合作城区面山绿化条例».Extra3

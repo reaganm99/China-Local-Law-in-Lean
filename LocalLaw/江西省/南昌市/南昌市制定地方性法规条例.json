@@ -1,0 +1,17 @@
+{
+  "title": "南昌市制定地方性法规条例",
+  "authority": "南昌市人民代表大会",
+  "version": "国家库快照版本 4028abcc612777930161281beea65d06",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161281beea65d06",
+  "total": 69,
+  "articles": [
+    {
+      "number": 61,
+      "part": "地方性法规的一般名称",
+      "rule": "通常按条例、规定、办法、实施办法或规则命名",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«江西省».«南昌市».«南昌市制定地方性法规条例».nanchangLocalLegislationTitleBoundary",
+      "text": "第六十一条　地方性法规的名称一般分为条例、规定、办法、实施办法和规则。"
+    }
+  ]
+}

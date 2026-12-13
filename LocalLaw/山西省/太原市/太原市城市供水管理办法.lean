@@ -52,3 +52,35 @@ example : ¬ waterSourceSpacing 301 401 1001 1000 1001 := by
   decide
 
 end LocalLaw.«山西省».«太原市».«太原市城市供水管理办法»
+
+
+/- 《太原市城市供水管理办法》
+太原市人民代表大会常务委员会 · 索引公布日 2025-09-30，施行日 2025-09-30
+https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a56baafcb2cfc
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市城市供水管理办法».Extra13
+
+/- 原文
+第十三条　城市供水工程建设资金以国家投资为主，并鼓励社会、企业和外商参与投资。
+-/
+
+/- 全文。城市供水工程以国家投资为主，鼓励社会、企业和外商参与。 -/
+def urbanWaterProjectFunding13 (urbanWaterProject stateInvestmentPrimary socialFunds businessFunds foreignFunds : Bool) : Bool := urbanWaterProject && stateInvestmentPrimary && (socialFunds || businessFunds || foreignFunds)
+theorem urbanWaterProjectFunding13Positive : urbanWaterProjectFunding13 true true false false true = true := rfl
+example : urbanWaterProjectFunding13 true true false false true = true := rfl
+example : urbanWaterProjectFunding13 true false false false true = false := rfl
+
+/- 原文
+第三十九条　在城市水源输水管道及其附属设施垂直面及两侧五十米内，城市配水管道及其附属设施垂直面及两侧各五米内，禁止爆破、挖坑取土、堆放垃圾、物料，修建建（构）筑物及其他危害供水设施安全的行为。
+-/
+
+/- 法定距离及禁令。水源输水设施两侧50米、配水设施两侧5米内禁止列举危害行为。 -/
+def waterSafetyActivityBar39 (sourceTransfer listedHazard : Bool) (distance : Nat) : Bool :=
+  listedHazard && decide (distance ≤ if sourceTransfer then 50 else 5)
+theorem waterTransferLimit39 : waterSafetyActivityBar39 true true 50 = true := by decide
+example : waterSafetyActivityBar39 false true 5 = true := by decide
+example : waterSafetyActivityBar39 false true 6 = false := by decide
+example : waterSafetyActivityBar39 true false 20 = false := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市城市供水管理办法».Extra13

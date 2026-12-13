@@ -47,3 +47,23 @@ example : ¬ returnedAssemblyBill True True True .standingCommittee := by
   cases returnedAssemblyBillGoesToAssembly route
 
 end LocalLaw.«辽宁省».«营口市».«营口市人民代表大会及其常务委员会立法条例»
+
+
+/- 《营口市人民代表大会及其常务委员会立法条例》
+营口市人民代表大会常务委员会 · 索引公布日 2024-08-15，施行日 2024-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819228918701926626699d57db
+-/
+
+namespace LocalLaw.«辽宁省».«营口市».«营口市人民代表大会及其常务委员会立法条例».Extra65
+
+/- 原文
+第六十五条　列入常务委员会会议议程的地方性法规解释草案，由法制委员会在全体会议上作地方性法规解释的说明，由分组会议对地方性法规解释草案进行审议。
+-/
+
+/- 全文。草案列入常委会议程后须由法制委员会在全体会议作说明并在分组会议审议。 -/
+def interpretationDraftProcedure65 (localInterpretationDraft onAgenda legalCommitteeExplains plenary groupDeliberation : Bool) : Bool := localInterpretationDraft && onAgenda && legalCommitteeExplains && plenary && groupDeliberation
+theorem interpretationDraftProcedure65Positive : interpretationDraftProcedure65 true true true true true = true := rfl
+example : interpretationDraftProcedure65 true true true true true = true := rfl
+example : interpretationDraftProcedure65 true true true false true = false := rfl
+
+end LocalLaw.«辽宁省».«营口市».«营口市人民代表大会及其常务委员会立法条例».Extra65

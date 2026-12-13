@@ -74,3 +74,29 @@ example : ¬ maySelectMediators false .designatedByCommittee 1 := by
   decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市医疗纠纷预防与处置条例»
+
+
+/- 《宁波市医疗纠纷预防与处置条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2020-08-17，施行日 2020-08-17
+https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174cdaa8350086e
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市医疗纠纷预防与处置条例».Extra21
+
+/- 原文
+第二十一条　因药品、消毒药剂、医疗器械和其他医疗用品的缺陷，或者输入不合格的血液造成患者损害的，患者可以向医疗机构索赔，也可以向生产者或者血液提供机构索赔。患者向医疗机构索赔的，医疗机构赔偿后，有权向负有责任的生产者或者血液提供机构追偿。
+-/
+
+/- 缺陷医疗用品及血液损害索赔。损害由所列缺陷或不合格血液造成时，可向医疗机构或责任供方索赔，机构赔偿后可向责任方追偿。 -/
+def medicalDamageClaim (causedByCoveredDefectOrBlood patientHarmed : Bool) : Bool :=
+  causedByCoveredDefectOrBlood && patientHarmed
+def providerRecourse (institutionCompensated liableProducerOrBloodSupplier : Bool) : Bool :=
+  institutionCompensated && liableProducerOrBloodSupplier
+theorem medicalProviderRecourseIff (institutionCompensated liableProducerOrBloodSupplier : Bool) :
+    providerRecourse institutionCompensated liableProducerOrBloodSupplier = true ↔
+    institutionCompensated = true ∧ liableProducerOrBloodSupplier = true := by
+  simp [providerRecourse, Bool.and_eq_true]
+example : medicalDamageClaim true true = true := by decide
+example : providerRecourse false true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市医疗纠纷预防与处置条例».Extra21

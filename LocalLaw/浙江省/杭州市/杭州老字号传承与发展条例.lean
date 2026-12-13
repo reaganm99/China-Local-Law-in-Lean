@@ -45,3 +45,27 @@ example : recognitionRevocationGroundFound true 2 false = false := by decide
 example : recognitionRevocationGroundFound true 2 true = true := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州老字号传承与发展条例»
+
+
+/- 《杭州老字号传承与发展条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2024-06-04，施行日 2024-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905da4968d52bf
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州老字号传承与发展条例».Extra35
+
+/- 原文
+第三十五条　本条例施行前已经认定的杭州老字号，依照本条例进行管理，不需要重新申报，但是应当依照本条例规定进行定期复核。
+-/
+
+/- 既有老字号免重新申报和复核义务。施行前已认定的杭州老字号按条例管理，无需重新申报，须定期复核 -/
+def recognizedHeritageBrandsPeriodicReview (priorHangzhouHeritageBrandRecognition exemptNewApplication periodicReview : Bool) : Bool :=
+  priorHangzhouHeritageBrandRecognition && exemptNewApplication && periodicReview
+
+theorem recognizedHeritageBrandsPeriodicReviewBoundary :
+    recognizedHeritageBrandsPeriodicReview true true true = true ∧ recognizedHeritageBrandsPeriodicReview true true false = false := by decide
+
+example : recognizedHeritageBrandsPeriodicReview true true true = true := by decide
+example : recognizedHeritageBrandsPeriodicReview true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州老字号传承与发展条例».Extra35

@@ -34,3 +34,27 @@ example : isUrbanDrinkingWaterSource true false .inUse = false := by decide
 example : isUrbanDrinkingWaterSource true true .other = false := by decide
 
 end LocalLaw.«吉林省».«四平市».«四平市市区饮用水水源地保护条例»
+
+
+/- 《四平市市区饮用水水源地保护条例》
+四平市人民代表大会常务委员会 · 索引公布日 2026-10-13，施行日 2026-10-13
+https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1853f48ad2e97
+-/
+
+namespace LocalLaw.«吉林省».«四平市».«四平市市区饮用水水源地保护条例».Extra23
+
+/- 原文
+第二十三条　本条例未规定的水源地保护措施、监管责任及法律责任，适用有关法律法规的规定。
+-/
+
+/- 水源地保护事项的法律补充适用。条例未规定的保护措施、监管责任或法律责任，依有关法律法规 -/
+def supplementaryWaterProtectionLawApplies (unaddressedByRegulation protectionMeasure supervisoryDuty legalLiability : Bool) : Bool :=
+  unaddressedByRegulation && (protectionMeasure || supervisoryDuty || legalLiability)
+
+theorem supplementaryWaterProtectionLawAppliesBoundary :
+    supplementaryWaterProtectionLawApplies true true true true = true ∧ supplementaryWaterProtectionLawApplies false true true true = false := by decide
+
+example : supplementaryWaterProtectionLawApplies true true true true = true := by decide
+example : supplementaryWaterProtectionLawApplies false true true true = false := by decide
+
+end LocalLaw.«吉林省».«四平市».«四平市市区饮用水水源地保护条例».Extra23

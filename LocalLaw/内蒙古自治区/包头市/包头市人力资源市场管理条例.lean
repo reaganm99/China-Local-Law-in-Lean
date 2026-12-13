@@ -45,3 +45,27 @@ example : timelyFairDecision True True 20 := by unfold timelyFairDecision; decid
 example : ¬ timelyFairDecision True True 21 := by unfold timelyFairDecision; decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市人力资源市场管理条例»
+
+
+/- 《包头市人力资源市场管理条例》
+包头市人民代表大会常务委员会 · 索引公布日 2014-08-18，施行日 2014-08-18
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612858e8361848
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市人力资源市场管理条例».Extra13
+
+/- 原文
+第十三条　劳动者择业求职，不因民族、种族、性别、地域、户籍、宗教信仰不同而受歧视。
+-/
+
+/- 劳动者择业求职平等。禁止以民族种族性别地域户籍宗教为由歧视择业求职者 -/
+def jobSearchDiscriminationProhibited (workerSeekingEmployment discriminatoryTreatment ethnicity race sex region householdRegistration religion : Bool) : Bool :=
+  workerSeekingEmployment && discriminatoryTreatment && (ethnicity || race || sex || region || householdRegistration || religion)
+
+theorem jobSearchDiscriminationProhibitedBoundary :
+    jobSearchDiscriminationProhibited true true true true true true true true = true ∧ jobSearchDiscriminationProhibited true false true true true true true true = false := by decide
+
+example : jobSearchDiscriminationProhibited true true true true true true true true = true := by decide
+example : jobSearchDiscriminationProhibited true false true true true true true true = false := by decide
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市人力资源市场管理条例».Extra13

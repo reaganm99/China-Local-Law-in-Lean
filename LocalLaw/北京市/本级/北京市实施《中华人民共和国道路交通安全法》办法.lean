@@ -46,3 +46,27 @@ example : (daysLeft11 1 true 4, daysLeft11 1 true 5, daysLeft11 1 true 6, daysLe
     (some 1, some 0, some (-1), none) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国道路交通安全法》办法»
+
+
+/- 《北京市实施《中华人民共和国道路交通安全法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2018-09-28，施行日 2018-09-28
+https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee6d6e18086d
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国道路交通安全法》办法».Extra21
+
+/- 原文
+第二十一条　残疾人机动轮椅车只可过户给符合规定条件的残疾人。
+-/
+
+/- 残疾人机动轮椅车过户限制。过户对象须是符合规定条件的残疾人 -/
+def motorizedWheelchairTransferEligibility (motorizedDisabilityWheelchair transfereeHasDisability transfereeMeetsLegalConditions : Bool) : Bool :=
+  motorizedDisabilityWheelchair && transfereeHasDisability && transfereeMeetsLegalConditions
+
+theorem motorizedWheelchairTransferEligibilityBoundary :
+    motorizedWheelchairTransferEligibility true true true = true ∧ motorizedWheelchairTransferEligibility true true false = false := by decide
+
+example : motorizedWheelchairTransferEligibility true true true = true := by decide
+example : motorizedWheelchairTransferEligibility true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国道路交通安全法》办法».Extra21

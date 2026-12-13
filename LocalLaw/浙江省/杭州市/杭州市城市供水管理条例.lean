@@ -73,3 +73,27 @@ example : ¬ fulfillsRequestedSupplyTermination ⟨True, False⟩ := by
   exact h.2
 
 end LocalLaw.«浙江省».«杭州市».«杭州市城市供水管理条例»
+
+
+/- 《杭州市城市供水管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2014-12-31
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c43ff1b89
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市城市供水管理条例».Extra33
+
+/- 原文
+第三十三条　用户用水设施的清洗、消毒应由专业清洗单位进行。
+-/
+
+/- 用户设施清洁的承办资格。用户用水设施清洗消毒由专业清洗单位实施 -/
+def professionalWaterFacilityCleaning (userWaterFacility cleaningOrDisinfection professionalCleaningProvider : Bool) : Bool :=
+  userWaterFacility && cleaningOrDisinfection && professionalCleaningProvider
+
+theorem professionalWaterFacilityCleaningBoundary :
+    professionalWaterFacilityCleaning true true true = true ∧ professionalWaterFacilityCleaning true true false = false := by decide
+
+example : professionalWaterFacilityCleaning true true true = true := by decide
+example : professionalWaterFacilityCleaning true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市城市供水管理条例».Extra33

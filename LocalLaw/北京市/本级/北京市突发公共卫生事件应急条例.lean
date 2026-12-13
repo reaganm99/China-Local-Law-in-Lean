@@ -30,3 +30,27 @@ example : ¬ meetsLegislativeOversight true true true false := by decide
 example : meetsLegislativeOversight true false true false := by decide
 
 end LocalLaw.«北京市».«突发公共卫生事件应急»
+
+
+/- 《北京市突发公共卫生事件应急条例》
+北京市人民代表大会常务委员会 · 索引公布日 2020-09-25，施行日 2020-09-25
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880178685f400b1830
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市突发公共卫生事件应急条例».Extra17
+
+/- 原文
+第十七条　本市构建多病种综合监测和症状监测网络，建立健全覆盖传染病专科医院，二级以上医疗卫生机构发热、呼吸、肠道门诊，社区卫生服务中心发热哨点门诊以及诊所、卫生室（所）、门诊部等基层医疗卫生机构和其他医疗卫生机构的突发公共卫生事件动态监测系统，加强对不明原因疾病和异常健康事件的监测；建设完善位于口岸、机场、火车站、长途客车站、学校、食品集中交易市场、物流仓储中心、零售药店、医疗和生活污水处理场站等场所的监测哨点；通过互联网医疗健康服务企业及其服务平台收集突发公共卫生事件相关信息。
+-/
+
+/- 突发公共卫生事件监测体系行政覆盖。本市建立覆盖条列医疗机构和重点公共场所的监测体系，并纳入互联网医疗健康平台的信息渠道 -/
+def publicHealthEmergencyMonitoringCoverage (municipalPublicHealthProgram coveredMedicalInstitutions designatedPublicVenues platformInformationChannel : Bool) : Bool :=
+  municipalPublicHealthProgram && coveredMedicalInstitutions && designatedPublicVenues && platformInformationChannel
+
+theorem publicHealthEmergencyMonitoringCoverageBoundary :
+    publicHealthEmergencyMonitoringCoverage true true true true = true ∧ publicHealthEmergencyMonitoringCoverage true true true false = false := by decide
+
+example : publicHealthEmergencyMonitoringCoverage true true true true = true := by decide
+example : publicHealthEmergencyMonitoringCoverage true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市突发公共卫生事件应急条例».Extra17

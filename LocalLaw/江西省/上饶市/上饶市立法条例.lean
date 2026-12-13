@@ -30,3 +30,27 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«江西省».«上饶市».«草案征求意见»
+
+
+/- 《上饶市立法条例》
+上饶市人民代表大会 · 索引公布日 2017-05-31，施行日 2017-05-31
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828f3a46bc4
+-/
+
+namespace LocalLaw.«江西省».«上饶市».«上饶市立法条例».Extra60
+
+/- 原文
+第六十条　法规一般称为条例、规定、办法、实施办法、规则。
+-/
+
+/- 法规通常名称。条例、规定、办法、实施办法及规则均为本条通常称谓 -/
+def ordinaryLegislativeTitle (ordinance provision measure implementationMeasure rule : Bool) : Bool :=
+  ordinance || provision || measure || implementationMeasure || rule
+
+theorem ordinaryLegislativeTitleBoundary :
+    ordinaryLegislativeTitle true true true true true = true ∧ ordinaryLegislativeTitle false false false false false = false := by decide
+
+example : ordinaryLegislativeTitle true true true true true = true := by decide
+example : ordinaryLegislativeTitle false false false false false = false := by decide
+
+end LocalLaw.«江西省».«上饶市».«上饶市立法条例».Extra60

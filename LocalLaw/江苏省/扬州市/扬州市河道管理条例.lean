@@ -50,3 +50,27 @@ example : forcedRemovalWithFineFits true false true 100001 = false := by decide
 example : forcedRemovalWithFineFits true false false 50000 = false := by decide
 
 end LocalLaw.«江苏省».«扬州市».«扬州市河道管理条例»
+
+
+/- 《扬州市河道管理条例》
+扬州市人民代表大会常务委员会 · 索引公布日 2022-12-08，施行日 2022-12-08
+https://flk.npc.gov.cn/detail?id=ff808181857bbb7601858531f66a1349
+-/
+
+namespace LocalLaw.«江苏省».«扬州市».«扬州市河道管理条例».Extra40
+
+/- 原文
+第四十条　本条例所称市中心城区以扬州市国土空间规划确定的范围为准。
+-/
+
+/- 中心城区空间范围。条例所用市中心城区以扬州国土空间规划确定的范围为准 -/
+def cityCenterPlanningReference (yangzhouSpatialPlan indicatesCentralUrbanArea : Bool) : Bool :=
+  yangzhouSpatialPlan && indicatesCentralUrbanArea
+
+theorem cityCenterPlanningReferenceBoundary :
+    cityCenterPlanningReference true true = true ∧ cityCenterPlanningReference true false = false := by decide
+
+example : cityCenterPlanningReference true true = true := by decide
+example : cityCenterPlanningReference true false = false := by decide
+
+end LocalLaw.«江苏省».«扬州市».«扬州市河道管理条例».Extra40

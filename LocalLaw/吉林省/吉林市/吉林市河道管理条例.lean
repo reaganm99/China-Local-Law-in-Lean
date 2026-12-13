@@ -46,3 +46,23 @@ example : article30BuildingProhibited true true false = true := by decide
 example : article30BuildingProhibited true true true = false := by decide
 
 end LocalLaw.«吉林省».«吉林市».«吉林市河道管理条例»
+
+
+/- 《吉林市河道管理条例》
+吉林市人民代表大会常务委员会 · 索引公布日 2020-03-27，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d43017640ca4ecb64a2
+-/
+
+namespace LocalLaw.«吉林省».«吉林市».«吉林市河道管理条例».Extra31
+
+/- 原文
+第三十一条　禁止在堤防和护堤地上开荒种地、放牧、堆放物料、晒粮、开展集市贸易、建窑、修渠、埋坟、取土、采石、打井、挖洞、开沟、爆破、挖筑鱼塘、开采地下资源、进行考古发掘以及其他影响河道、堤防安全等活动。
+-/
+
+/- 区域及禁令。堤防和护堤地禁止列举活动以及其他影响河道堤防安全的活动。 -/
+def leveeLandConductBar31 (levee leveeProtectionLand enumeratedConduct threatensRiverOrLeveeSafety : Bool) : Bool := (levee || leveeProtectionLand) && (enumeratedConduct || threatensRiverOrLeveeSafety)
+theorem leveeLandConductBar31Positive : leveeLandConductBar31 false true false true = true := rfl
+example : leveeLandConductBar31 false true false true = true := rfl
+example : leveeLandConductBar31 false false false true = false := rfl
+
+end LocalLaw.«吉林省».«吉林市».«吉林市河道管理条例».Extra31

@@ -42,3 +42,33 @@ example : committeeDutiesSatisfied true false true true = false := by decide
 example : committeeDutiesSatisfied true true true true = true := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市预防职务犯罪条例»
+
+
+/- 《南京市预防职务犯罪条例》
+南京市人民代表大会常务委员会 · 索引公布日 2004-05-14
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d3718812a3
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市预防职务犯罪条例».Extra3
+
+/- 原文
+第三条　预防职务犯罪应当贯彻标本兼治、综合治理的方针，实行教育、法制、监督相结合，特殊预防与一般预防相结合，专门工作与群众路线相结合的原则。
+-/
+
+/- 全文。预防工作同时满足综合治理方针和三项结合原则。 -/
+def preventionPrinciples3 (addressesCausesAndSymptoms integratedGovernance educationLawOversight specialAndGeneral professionalAndPublic : Bool) : Bool := addressesCausesAndSymptoms && integratedGovernance && educationLawOversight && specialAndGeneral && professionalAndPublic
+theorem preventionPrinciples3Positive : preventionPrinciples3 true true true true true = true := rfl
+example : preventionPrinciples3 true true true true true = true := rfl
+example : preventionPrinciples3 true true false true true = false := rfl
+
+/- 原文
+第二十一条　指导委员会根据需要检查重点单位、行业履行预防职务犯罪职责的情况。
+-/
+
+/- 全文。指导委员会根据需要检查重点单位或行业履职情况。 -/
+def committeeInspection21 (guidanceCommittee needed keyUnit keySector concernsDuty : Bool) : Bool := guidanceCommittee && needed && (keyUnit || keySector) && concernsDuty
+theorem committeeInspection21Positive : committeeInspection21 true true false true true = true := rfl
+example : committeeInspection21 true true false true true = true := rfl
+example : committeeInspection21 true false false true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市预防职务犯罪条例».Extra3

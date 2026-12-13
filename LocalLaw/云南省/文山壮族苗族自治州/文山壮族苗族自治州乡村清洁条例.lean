@@ -48,3 +48,27 @@ example : wasteControlsCompliant .store true true true true = true := by decide
 example : wasteControlsCompliant .treat true true true false = false := by decide
 
 end LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州乡村清洁条例»
+
+
+/- 《文山壮族苗族自治州乡村清洁条例》
+文山壮族苗族自治州人民代表大会常务委员会 · 索引公布日 2023-12-04，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c90c4c78830d8
+-/
+
+namespace LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州乡村清洁条例».Extra20
+
+/- 原文
+第二十条　乡村清洁主管单位和国家工作人员在乡村清洁工作中违反本条例规定，不履行或者不正确履行乡村清洁管理职责的依法给予处理，构成犯罪的依法追究刑事责任。
+-/
+
+/- 乡村清洁职责违反后的处理。主管单位及国家工作人员不履行或不正确履行乡村清洁管理职责时依法处理 -/
+def ruralSanitationDutyBreach (competentRuralCleaningBody stateEmployee ruralCleaningDuty nonperformance improperPerformance : Bool) : Bool :=
+  (competentRuralCleaningBody || stateEmployee) && ruralCleaningDuty && (nonperformance || improperPerformance)
+
+theorem ruralSanitationDutyBreachBoundary :
+    ruralSanitationDutyBreach true true true true true = true ∧ ruralSanitationDutyBreach true true false true true = false := by decide
+
+example : ruralSanitationDutyBreach true true true true true = true := by decide
+example : ruralSanitationDutyBreach true true false true true = false := by decide
+
+end LocalLaw.«云南省».«文山壮族苗族自治州».«文山壮族苗族自治州乡村清洁条例».Extra20

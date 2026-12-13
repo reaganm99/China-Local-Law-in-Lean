@@ -64,3 +64,27 @@ example : renameProcedure true true true = some (false, true) := by decide
 example : renameProcedure true true false = none := by decide
 
 end LocalLaw.«广东省».«深圳市».«深圳市人民代表大会常务委员会任免国家机关工作人员条例»
+
+
+/- 《深圳市人民代表大会常务委员会任免国家机关工作人员条例》
+深圳市人民代表大会常务委员会 · 索引公布日 2022-12-08，施行日 2022-12-08
+https://flk.npc.gov.cn/detail?id=ff808181842c261c01855667b6736bba
+-/
+
+namespace LocalLaw.«广东省».«深圳市».«深圳市人民代表大会常务委员会任免国家机关工作人员条例».Extra7
+
+/- 原文
+第七条　[市人大常委会根据市监察委员会主任提名，任免市监察委员会副主任和委员。]{.mark}
+-/
+
+/- 监督委员会人员的任免程序。市人大常委会根据市监察委员会主任提名，任免副主任和委员 -/
+def supervisoryCommissionAppointment (municipalStandingCommittee nominatedBySupervisionDirector deputyDirector commissionMember : Bool) : Bool :=
+  municipalStandingCommittee && nominatedBySupervisionDirector && (deputyDirector || commissionMember)
+
+theorem supervisoryCommissionAppointmentBoundary :
+    supervisoryCommissionAppointment true true true true = true ∧ supervisoryCommissionAppointment true false true true = false := by decide
+
+example : supervisoryCommissionAppointment true true true true = true := by decide
+example : supervisoryCommissionAppointment true false true true = false := by decide
+
+end LocalLaw.«广东省».«深圳市».«深圳市人民代表大会常务委员会任免国家机关工作人员条例».Extra7

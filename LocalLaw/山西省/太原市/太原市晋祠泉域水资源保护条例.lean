@@ -50,3 +50,38 @@ example : explorationConditionsMet true true true false false false = false := b
 example : explorationConditionsMet true false false false false false = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市晋祠泉域水资源保护条例»
+
+
+/- 《太原市晋祠泉域水资源保护条例》
+太原市人民代表大会常务委员会 · 索引公布日 2026-08-10，施行日 2026-08-10
+https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1809ff3281610
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市晋祠泉域水资源保护条例».Extra2
+
+/- 原文
+第二条　晋祠泉域水资源保护区范围：
+东边界：沿柳林河与狮子河的分水岭向南至王封村，折向三给村，沿汾河至汾河二坝。
+南边界：从汾河二坝经清徐县西高白村沿古交市与交城县的行政分界线至郭家梁村。
+西边界：沿娄烦县、古交市、静乐县的交界处往南经牛头山、罗家曲村、白家滩村、康庄村到郭家梁村。
+北边界：古交市与静乐县的行政分界线。
+-/
+
+/- 晋祠泉域四至。以四条边界的地名和地理段描述保护区；模型按方向记录沿线地点和分界线，不计算实际地理定位。 -/
+inductive Bearing where
+  | east | south | west | north
+
+def jinciBoundary : Bearing → List String
+  | .east => ["柳林河与狮子河的分水岭", "王封村", "三给村", "汾河", "汾河二坝"]
+  | .south => ["汾河二坝", "清徐县西高白村", "古交市与交城县的行政分界线", "郭家梁村"]
+  | .west => ["娄烦县、古交市、静乐县的交界处", "牛头山", "罗家曲村", "白家滩村", "康庄村", "郭家梁村"]
+  | .north => ["古交市与静乐县的行政分界线"]
+
+theorem westernBoundaryEndpoints :
+    (jinciBoundary .west).head? = some "娄烦县、古交市、静乐县的交界处" ∧
+    (jinciBoundary .west).getLast? = some "郭家梁村" := by decide
+
+example : "汾河二坝" ∈ jinciBoundary .south := by decide
+example : "汾河二坝" ∉ jinciBoundary .north := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市晋祠泉域水资源保护条例».Extra2

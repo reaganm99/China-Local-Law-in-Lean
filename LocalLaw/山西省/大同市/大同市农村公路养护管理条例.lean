@@ -57,3 +57,27 @@ example : roadMaintenanceQuality true true true true true true true true = true 
 example : roadMaintenanceQuality true true true true false true true true = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市农村公路养护管理条例»
+
+
+/- 《大同市农村公路养护管理条例》
+大同市人民代表大会常务委员会 · 国家库快照版本 4028abcc6127779301612870f0e02f06
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612870f0e02f06
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市农村公路养护管理条例».Extra14
+
+/- 原文
+第十四条　农村公路养护资金提倡采用社会捐助、沿线受益单位捐助等多渠道、多形式的方式筹集。
+-/
+
+/- 农村公路养护社会资金倡导。养护资金提倡社会捐助或沿线受益单位捐助等多渠道筹集 -/
+def ruralRoadMaintenanceDonations (ruralRoadMaintenanceFunding publicDonation roadsideBeneficiaryDonation : Bool) : Bool :=
+  ruralRoadMaintenanceFunding && (publicDonation || roadsideBeneficiaryDonation)
+
+theorem ruralRoadMaintenanceDonationsBoundary :
+    ruralRoadMaintenanceDonations true true true = true ∧ ruralRoadMaintenanceDonations false true true = false := by decide
+
+example : ruralRoadMaintenanceDonations true true true = true := by decide
+example : ruralRoadMaintenanceDonations false true true = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市农村公路养护管理条例».Extra14

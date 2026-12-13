@@ -43,3 +43,41 @@ example : secondParagraphDepositOption false false = false := rfl
 example : secondParagraphDepositOption false true = true := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市乡村建设条例»
+
+
+/- 《杭州市乡村建设条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2023-06-02，施行日 2023-08-01
+https://flk.npc.gov.cn/detail?id=ff80818188d322d5018900b22afd284a
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市乡村建设条例».Extra28
+
+/- 原文
+第二十八条　农村住房建设用地计划指标在年度土地利用计划中单列安排，专项保障农村住房建设用地。
+-/
+
+/- 年度住房建设用地指标单列。农村住房建设用地指标在年度土地利用计划单列，并专项保障住房建设用地 -/
+def ruralHousingLandQuotaEarmark (annualLandUsePlan separateRuralHousingQuota earmarkedForRuralHomes : Bool) : Bool :=
+  annualLandUsePlan && separateRuralHousingQuota && earmarkedForRuralHomes
+
+theorem ruralHousingLandQuotaEarmarkBoundary :
+    ruralHousingLandQuotaEarmark true true true = true ∧ ruralHousingLandQuotaEarmark true true false = false := by decide
+
+example : ruralHousingLandQuotaEarmark true true true = true := by decide
+example : ruralHousingLandQuotaEarmark true true false = false := by decide
+
+/- 原文
+第三十八条　农村集体经济组织根据危险房屋解危治理、文物保护、历史建筑保护等需要，可以与通过继承、受遗赠等取得农村住房所有权的非本集体经济组织成员订立协议，采用购买、置换等方式取得农村住房所有权。
+-/
+
+/- 集体经济组织协议取得农村住房。因解危文物历史建筑保护等需要，集体可与继承或受遗赠取得住房的非成员订约购买置换 -/
+def collectiveHouseAcquisitionAgreement (ruralCollectiveOrganization coveredProtectionNeed nonmemberInheritedOrReceivedByBequest agreement purchase exchange : Bool) : Bool :=
+  ruralCollectiveOrganization && coveredProtectionNeed && nonmemberInheritedOrReceivedByBequest && agreement && (purchase || exchange)
+
+theorem collectiveHouseAcquisitionAgreementBoundary :
+    collectiveHouseAcquisitionAgreement true true true true true true = true ∧ collectiveHouseAcquisitionAgreement true true true false true true = false := by decide
+
+example : collectiveHouseAcquisitionAgreement true true true true true true = true := by decide
+example : collectiveHouseAcquisitionAgreement true true true false true true = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市乡村建设条例».Extra28

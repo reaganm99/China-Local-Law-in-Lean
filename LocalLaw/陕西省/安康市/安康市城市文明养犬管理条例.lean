@@ -128,3 +128,27 @@ example : dogEnforcementCheck true true true true = true := by decide
 example : dogEnforcementCheck true true false true = false := by decide
 
 end LocalLaw.«陕西省».«安康市».«安康市城市文明养犬管理条例»
+
+
+/- 《安康市城市文明养犬管理条例》
+安康市人民代表大会常务委员会 · 索引公布日 2025-09-26，施行日 2026-05-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a28eeb5280281
+-/
+
+namespace LocalLaw.«陕西省».«安康市».«安康市城市文明养犬管理条例».Extra7
+
+/- 原文
+第七条　养犬人应当按照犬只狂犬病免疫规定，定期到动物诊疗机构或者免疫接种点对饲养的犬只进行狂犬病免疫接种，取得犬只免疫证明。
+-/
+
+/- 养犬人凭证取得义务。养犬人依规到动物诊疗机构或免疫接种点取得犬只免疫证明 -/
+def dogImmunizationProofDuty (dogKeeper veterinaryInstitution immunizationSite receivedDogImmunizationCertificate : Bool) : Bool :=
+  dogKeeper && (veterinaryInstitution || immunizationSite) && receivedDogImmunizationCertificate
+
+theorem dogImmunizationProofDutyBoundary :
+    dogImmunizationProofDuty true true true true = true ∧ dogImmunizationProofDuty true true true false = false := by decide
+
+example : dogImmunizationProofDuty true true true true = true := by decide
+example : dogImmunizationProofDuty true true true false = false := by decide
+
+end LocalLaw.«陕西省».«安康市».«安康市城市文明养犬管理条例».Extra7

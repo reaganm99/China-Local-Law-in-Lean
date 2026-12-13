@@ -57,3 +57,27 @@ example : crossingConduct false true false = true := rfl
 example : crossingConduct false false false = false := rfl
 
 end LocalLaw.«辽宁省».«大连市».«大连市文明行为促进条例»
+
+
+/- 《大连市文明行为促进条例》
+大连市人民代表大会常务委员会 · 索引公布日 2024-10-09，施行日 2024-10-09
+https://flk.npc.gov.cn/detail?id=ff808181927f127601932ad3246c5350
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市文明行为促进条例».Extra23
+
+/- 原文
+第二十三条　鼓励公民无偿献血，捐献造血干细胞，依法自愿捐献遗体和人体器官（组织）。无偿献血者本人、配偶和直系亲属在血液使用方面依法享受优惠待遇。
+-/
+
+/- 无偿献血本人配偶直系亲属用血优惠。无偿献血本人配偶及直系亲属在血液使用方面依法享受优惠 -/
+def dalianBloodUsePreference (unpaidDonorRelationship donor spouse directRelative bloodUse legallyEligible : Bool) : Bool :=
+  unpaidDonorRelationship && (donor || spouse || directRelative) && bloodUse && legallyEligible
+
+theorem dalianBloodUsePreferenceBoundary :
+    dalianBloodUsePreference true true true true true true = true ∧ dalianBloodUsePreference true true true true true false = false := by decide
+
+example : dalianBloodUsePreference true true true true true true = true := by decide
+example : dalianBloodUsePreference true true true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市文明行为促进条例».Extra23

@@ -61,3 +61,23 @@ example : IsListedMainSource .municipalBudget = true := by decide
 example : IsListedMainSource .other = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市晋祠保护条例»
+
+
+/- 《太原市晋祠保护条例》
+太原市人民代表大会常务委员会 · 索引公布日 2017-12-04，施行日 2017-12-04
+https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f2777e30d0eae
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市晋祠保护条例».Extra12
+
+/- 原文
+第十二条　禁止机动车辆驶入晋祠围墙内，执行消防、急救、抢险任务的车辆除外。
+-/
+
+/- 全文。机动车不得驶入晋祠围墙内，执行消防、急救、抢险任务除外。 -/
+def jinsiVehicleBan12 (motorVehicle withinTempleWall firefighting emergencyMedical rescue : Bool) : Bool := motorVehicle && withinTempleWall && !(firefighting || emergencyMedical || rescue)
+theorem jinsiVehicleBan12Positive : jinsiVehicleBan12 true true false false false = true := rfl
+example : jinsiVehicleBan12 true true false false false = true := rfl
+example : jinsiVehicleBan12 true true false false true = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市晋祠保护条例».Extra12

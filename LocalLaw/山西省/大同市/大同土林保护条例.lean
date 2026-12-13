@@ -77,3 +77,27 @@ example : art12ProcedureMet true true (some 1) (some 2) (some 3) = true := by de
 example : art12ProcedureMet true true (some 1) (some 2) none = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同土林保护条例»
+
+
+/- 《大同土林保护条例》
+大同市人民代表大会常务委员会 · 索引公布日 2020-08-03，施行日 2020-10-01
+https://flk.npc.gov.cn/detail?id=ff8080817703add201773c9d776e468e
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同土林保护条例».Extra21
+
+/- 原文
+第二十一条　大同土林景区的门票收入以及筹集的资金，优先用于大同土林的保护、管理以及基础设施建设。
+-/
+
+/- 土林景区资金优先用途。门票收入和筹集资金优先用于土林保护、管理和基础设施建设 -/
+def datongEarthForestRevenuePriority (earthForestTicketRevenue raisedFunds conservation management infrastructure : Bool) : Bool :=
+  (earthForestTicketRevenue || raisedFunds) && (conservation || management || infrastructure)
+
+theorem datongEarthForestRevenuePriorityBoundary :
+    datongEarthForestRevenuePriority true true true true true = true ∧ datongEarthForestRevenuePriority false false true true true = false := by decide
+
+example : datongEarthForestRevenuePriority true true true true true = true := by decide
+example : datongEarthForestRevenuePriority false false true true true = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同土林保护条例».Extra21

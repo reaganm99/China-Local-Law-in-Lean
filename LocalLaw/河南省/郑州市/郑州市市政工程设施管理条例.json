@@ -1,0 +1,17 @@
+{
+  "title": "郑州市市政工程设施管理条例",
+  "authority": "郑州市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-13，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a080ac8cae1ff5",
+  "total": 62,
+  "articles": [
+    {
+      "number": 24,
+      "part": "城市桥涵保护范围内的建设及作业禁令",
+      "rule": "城市桥涵设施和保护范围内不得建设影响功能安全的建筑，或进行妨害桥涵安全的活动",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河南省».«郑州市».«郑州市市政工程设施管理条例».bridgeCulvertSafetyProhibitionBoundary",
+      "text": "第二十四条　禁止在城市桥涵设施及保护范围内修建影响桥涵功能与安全的建筑物、构筑物及从事爆破、挖坑取土等有碍桥涵安全的作业。"
+    }
+  ]
+}

@@ -79,3 +79,66 @@ example : meetsArticle50RequestRule .peoplesMediation false = false := by decide
 example : meetsArticle50RequestRule .civilAction false = true := by decide
 
 end LocalLaw.«安徽省».«淮南市».«淮南市道路交通安全管理条例»
+
+
+/- 《淮南市道路交通安全管理条例》
+淮南市人民代表大会常务委员会 · 施行日 2011-02-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d1dbf0116d
+-/
+
+namespace LocalLaw.«安徽省».«淮南市».«淮南市道路交通安全管理条例».Extra10
+
+/- 原文
+第十条　市区范围内停止办理正三轮摩托车的登记。
+-/
+
+/- 市区停止正三轮摩托车登记。在市区范围停止办理正三轮摩托车登记 -/
+def tricycleRegistrationStopped (urbanArea threeWheelMotorcycle : Bool) : Bool :=
+  urbanArea && threeWheelMotorcycle
+
+theorem tricycleDistrictRestriction (vehicle : Bool) :
+    tricycleRegistrationStopped false vehicle = false := by simp [tricycleRegistrationStopped]
+
+example : tricycleRegistrationStopped true true = true := by decide
+example : tricycleRegistrationStopped true false = false := by decide
+
+/- 原文
+第十五条　持军队、武装警察部队机动车驾驶证的人员，应当自复员、退伍、转业之日起一年内到公安机关交通管理部门办理机动车驾驶证申请手续。
+-/
+
+/- 驾驶证申请的一年期限及受理部门。持军队或武警驾照者复员退伍转业后一年内向公安交通管理部门申请驾照 -/
+def convertedLicenseApplicationTimely
+    (militaryOrArmedPoliceLicense qualifyingDeparture trafficAuthority : Bool) (months : Nat) : Bool :=
+  militaryOrArmedPoliceLicense && qualifyingDeparture && trafficAuthority && decide (months ≤ 12)
+
+theorem militaryDriverApplicationYear :
+    convertedLicenseApplicationTimely true true true 12 = true ∧
+    convertedLicenseApplicationTimely true true true 13 = false := by decide
+
+example : convertedLicenseApplicationTimely true true true 0 = true := by decide
+example : convertedLicenseApplicationTimely true true false 1 = false := by decide
+
+/- 原文
+第五十五条　机动车驾驶人有下列情形之一的，处一百元罚款:
+（一）用全挂车、载运危险物品的机动车牵引车辆的；
+（二）校车、接送员工的单位客车，未在指定地点停靠的；
+（三）轮式专用机械车未按指定时间和路线行驶的；
+（四）等待通行信号临时停车时，允许乘车人上下车辆的；
+（五）驾驶机动车进行商业宣传妨碍其他车辆通行的；
+（六）从事工程渣土、垃圾、煤炭等散装物品运输的机动车，未按规定实施封闭化运输的；
+（七）机动车在高架道路、隧道、立交桥桥面或者下穿道路发生故障停车后，不按规定开启报警闪光灯，设置警告标志或者未及时将机动车移至不妨碍交通的地方停放的；
+（八）在设置出租汽车上下站点的路段，出租汽车在站点外等客、上下客或在站点内滞留等客的。
+-/
+
+/- 机动车列明违法的一百元罚款。驾驶人有条列任一违法情形处一百元罚款 -/
+def motorTrafficListedOffenseFine (motorVehicleDriver listedTrafficBreach : Bool) (yuan : Nat) : Bool :=
+  motorVehicleDriver && listedTrafficBreach && decide (yuan = 100)
+
+theorem motorTrafficFixedFine :
+    motorTrafficListedOffenseFine true true 100 = true ∧
+    motorTrafficListedOffenseFine true true 101 = false := by decide
+
+example : motorTrafficListedOffenseFine true true 100 = true := by decide
+example : motorTrafficListedOffenseFine true false 100 = false := by decide
+
+end LocalLaw.«安徽省».«淮南市».«淮南市道路交通安全管理条例».Extra10

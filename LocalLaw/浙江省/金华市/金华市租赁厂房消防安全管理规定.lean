@@ -46,3 +46,25 @@ example : DefaultSubleaseDuty true true true = false := rfl
 example : DefaultSubleaseDuty true false false = false := rfl
 
 end LocalLaw.«浙江省».«金华市».«金华市租赁厂房消防安全管理规定»
+
+
+/- 《金华市租赁厂房消防安全管理规定》
+金华市人民代表大会常务委员会 · 索引公布日 2024-10-14，施行日 2025-01-19
+https://flk.npc.gov.cn/detail?id=ff808181927f127601931a9b0d690acb
+-/
+
+namespace LocalLaw.«浙江省».«金华市».«金华市租赁厂房消防安全管理规定».Extra8
+
+/- 原文
+第八条　按照国家标准、行业标准不需要配备火灾自动报警系统的租赁厂房，出租人应当设置具有联动响应功能的逃生警报装置。
+-/
+
+/- 出租人义务及例外。租赁厂房按国家及行业标准无需配备自动报警系统时，出租人负有设置联动响应逃生警报装置的义务。 -/
+def mustProvideEscapeAlarm8 (lessor leasedFactory automaticAlarmRequired : Bool) : Bool :=
+  lessor && leasedFactory && !automaticAlarmRequired
+theorem leasedPlantAlarm8 : mustProvideEscapeAlarm8 true true false = true := rfl
+example : mustProvideEscapeAlarm8 true true false = true := rfl
+example : mustProvideEscapeAlarm8 true true true = false := rfl
+example : mustProvideEscapeAlarm8 false true false = false := rfl
+
+end LocalLaw.«浙江省».«金华市».«金华市租赁厂房消防安全管理规定».Extra8

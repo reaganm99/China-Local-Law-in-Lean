@@ -1,0 +1,17 @@
+{
+  "title": "天津市地名管理条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2018-12-14，施行日 2019-03-01",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835a607e108e0",
+  "total": 32,
+  "articles": [
+    {
+      "number": 20,
+      "part": "不再使用的地名注销",
+      "rule": "因自然变化区划调整或城市建设等不再使用的地名由市区主管部门注销",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市地名管理条例».retiredPlaceNameCancellationBoundary",
+      "text": "第二十条　因自然变化、行政区划调整、城市建设等原因，已不再使用的地名，由市或者区地名主管部门予以注销。"
+    }
+  ]
+}

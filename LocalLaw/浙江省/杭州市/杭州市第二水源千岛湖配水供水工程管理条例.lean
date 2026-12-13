@@ -43,3 +43,28 @@ example : markerRequirementsMet true true true true false = false := by decide
 example : markerRequirementsMet false true false false true = true := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市第二水源千岛湖配水供水工程管理条例»
+
+
+/- 《杭州市第二水源千岛湖配水供水工程管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2019-06-14，施行日 2019-06-14
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c8e4ed4b50cba
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市第二水源千岛湖配水供水工程管理条例».Extra21
+
+/- 原文
+第二十一条　千岛湖配水工程的保护范围为从工程管理范围边线向外延伸二百米以内的区域。其中，隧洞、管道、倒虹吸等地下输水工程的保护范围为工程上方地面以及从其边线向外延伸二百米以内的区域；检修交通隧洞进口、交通道路、检修排水管渠等其他工程设施的保护范围为从管理范围边线向外延伸五十米以内的区域。
+-/
+
+/- 千岛湖配水工程法定管理区边界。常规配水工程及地下输水工程适用二百米边界，条列其他工程设施适用五十米边界 -/
+def qiandaoWaterProtectionExtent (otherListedFacility : Bool) (metersOutsideBoundary : Nat) : Bool :=
+  decide (metersOutsideBoundary ≤ if otherListedFacility then 50 else 200)
+
+theorem qiandaoWaterProtectionBoundary :
+    qiandaoWaterProtectionExtent true 50 = true ∧ qiandaoWaterProtectionExtent true 51 = false ∧
+    qiandaoWaterProtectionExtent false 200 = true ∧ qiandaoWaterProtectionExtent false 201 = false := by decide
+
+example : qiandaoWaterProtectionExtent false 199 = true := by decide
+example : qiandaoWaterProtectionExtent true 199 = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市第二水源千岛湖配水供水工程管理条例».Extra21

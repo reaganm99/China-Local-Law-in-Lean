@@ -20,6 +20,22 @@
       "claim": "依申请开放这一分类本身触发公开限制开放依据的要求",
       "theorem": "LocalLaw.«辽宁省».«沈阳市».«沈阳市政务数据资源共享开放条例».article27_application_category_requires_public_basis",
       "text": "第二十七条　不予开放和依申请开放的政务数据资源，政务部门应当将不予开放和限制开放的相关依据向社会公开。"
+    },
+    {
+      "number": 11,
+      "part": "非涉密政务系统的统一承载职责",
+      "rule": "政务部门非涉密系统由市电子政务外网统一承载，既有部门专网承载的须迁移",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«辽宁省».«沈阳市».«沈阳市政务数据资源共享开放条例».Extra11.nonClassifiedGovernmentSystemJurisdictionBoundary",
+      "text": "第十一条　政务部门非涉密的政务信息系统应当通过本市电子政务外网承载，本部门已经建立的专网承载的非涉密政务信息系统应当迁移到本市电子政务外网。"
+    },
+    {
+      "number": 24,
+      "part": "开放类别及依申请条件",
+      "rule": "政务数据分无条件开放、依申请开放及不予开放",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«辽宁省».«沈阳市».«沈阳市政务数据资源共享开放条例».Extra11.governmentDataDisclosureClassificationBoundary",
+      "text": "第二十四条　政务数据资源按照是否可以开放，分为无条件开放、依申请开放和不予开放三种类型。"
     }
   ]
 }

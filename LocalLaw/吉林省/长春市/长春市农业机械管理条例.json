@@ -12,6 +12,14 @@
       "claim": "牌证管理设备已参加年检但检验不合格的，触发继续使用禁令",
       "theorem": "LocalLaw.«吉林省».«长春市».«长春市农业机械管理条例».failed_inspection_bars_continued_use",
       "text": "第三十五条　实行牌证管理的农业机械应当按照农业机械管理部门的规定接受年度检验，未经年度检验或者年度检验不合格的，不得继续使用。"
+    },
+    {
+      "number": 8,
+      "part": "农业机械分工",
+      "rule": "所列各部门依职权做好农业机械管理。",
+      "claim": "满足本条适用条件时，各项所列职责均须履行。",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市农业机械管理条例».Extra8.departmentAgriculturalMachineryComplianceRequired",
+      "text": "第八条　林园、畜牧业、水务、市场监督管理、财政、公安、发展改革、交通、国有资产、人社、生态环境等部门，按照各自的职责，做好农业机械管理工作。"
     }
   ]
 }

@@ -20,6 +20,14 @@
       "claim": "仅召集代表会议而未组织实施，尚未完成所列职责",
       "theorem": "LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州乡村清洁条例».representativeMeetingStillRequiresImplementation",
       "text": "第二十三条　村民委员会应当对本村环境整治和清洁负责，通过召集村民会议或者村民代表会议，制定并组织实施本村环境整治和清洁的村规民约。"
+    },
+    {
+      "number": 33,
+      "part": "全文",
+      "rule": "禁止将国家明令禁止的严重污染工艺、设备、产品向乡村转移。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州乡村清洁条例».Extra33.ruralPollutingTransferBan33Positive",
+      "text": "第三十三条　禁止将国家明令禁止的严重污染环境的生产工艺、设备和产品向乡村转移。"
     }
   ]
 }

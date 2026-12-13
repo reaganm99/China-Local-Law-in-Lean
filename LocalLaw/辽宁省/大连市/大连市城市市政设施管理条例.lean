@@ -44,3 +44,46 @@ example : specialRoadTravelConforms true true true true true true true = true :=
 example : specialRoadTravelConforms true false true true true true true = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市城市市政设施管理条例»
+
+
+/- 《大连市城市市政设施管理条例》
+大连市人民代表大会常务委员会 · 索引公布日 2020-04-08，施行日 2020-04-08
+https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e0f8ae07cad
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市城市市政设施管理条例».Extra34
+
+/- 原文
+第三十四条　排水设施，是指接纳、输送城市污水和雨（雪）水的管网、沟（河）渠、出水口、下水检查井、雨水井、防护堤、泵站、有调蓄功能的湖（池）及污水处理厂、污水、污泥最终处置站等及其附属设备和维护用地。
+排水设施的沟（河）渠岸墙、堤脚外五米内，检查井、雨水井外沿三米内，为排水设施保护区。
+-/
+
+/- 排水设施术语与保护区边界。接纳输送城市污水雨雪水的列明设施及附属用地属排水设施；沟渠岸墙堤脚外五米内及井沿三米内属保护区 -/
+def municipalDrainageFacility (listedInstallation acceptsOrConveysWasteOrRainWater : Bool) : Bool :=
+  listedInstallation && acceptsOrConveysWasteOrRainWater
+
+def drainageProtectionBoundary (riverWallOrDike : Bool) (meters : Nat) : Bool :=
+  decide (meters ≤ if riverWallOrDike then 5 else 3)
+
+theorem dalianDrainageZoneBoundaries :
+    drainageProtectionBoundary true 5 = true ∧ drainageProtectionBoundary true 6 = false ∧
+    drainageProtectionBoundary false 3 = true ∧ drainageProtectionBoundary false 4 = false := by decide
+
+example : municipalDrainageFacility true true = true := by decide
+example : municipalDrainageFacility true false = false := by decide
+
+/- 原文
+第四十五条　涉及防洪的排水设施管理，按《中华人民共和国防洪法》的规定执行。
+-/
+
+/- 涉及防洪的排水设施准据。涉及防洪的排水设施管理依据国家防洪法 -/
+def drainageFloodLawApplies (drainageFacility floodControlRelated : Bool) : Bool :=
+  drainageFacility && floodControlRelated
+
+theorem drainageFloodLawApplicability :
+    drainageFloodLawApplies true true = true ∧ drainageFloodLawApplies true false = false := by decide
+
+example : drainageFloodLawApplies true true = true := by decide
+example : drainageFloodLawApplies false true = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市城市市政设施管理条例».Extra34

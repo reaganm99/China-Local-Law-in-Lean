@@ -121,3 +121,23 @@ example : venueWasteManagement true true true true ≠ false := by decide
 example : venueWasteManagement true true true false = false := by decide
 
 end LocalLaw.«山东省».«东营市».«东营市爱国卫生条例»
+
+
+/- 《东营市爱国卫生条例》
+东营市人民代表大会常务委员会 · 索引公布日 2023-12-04，施行日 2024-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018caf65b28c2854
+-/
+
+namespace LocalLaw.«山东省».«东营市».«东营市爱国卫生条例».Extra41
+
+/- 原文
+第四十一条　本条例所称病媒生物是指能够将病原体从人或者其他动物传播给人的生物，如蚊、蝇、蟑螂、鼠等。
+-/
+
+/- 全文。病媒生物指能够将病原体从人或其他动物传播给人的生物。 -/
+def vectorDefinition41 (organism fromHuman fromOtherAnimal transmitsPathogen toHuman : Bool) : Bool := organism && (fromHuman || fromOtherAnimal) && transmitsPathogen && toHuman
+theorem vectorDefinition41Positive : vectorDefinition41 true false true true true = true := rfl
+example : vectorDefinition41 true false true true true = true := rfl
+example : vectorDefinition41 true false true true false = false := rfl
+
+end LocalLaw.«山东省».«东营市».«东营市爱国卫生条例».Extra41

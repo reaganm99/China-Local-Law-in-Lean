@@ -53,3 +53,24 @@ example : ¬ VolunteerRevocation True True True False := by
   decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市志愿服务条例»
+
+
+/- 《抚顺市志愿服务条例》
+抚顺市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016128191b8259e8
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128191b8259e8
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市志愿服务条例».Extra10
+
+/- 原文
+第十条　志愿服务的主要范围包括扶贫济困、帮残助老、扶幼助弱、抢险救灾、环境保护、青少年服务、文化遗产保护等社会公益事业。
+志愿服务的重点对象是残疾人、老年人、未成年人及其他有特殊困难需要帮助的社会成员。
+-/
+
+/- 服务重点。主要面向社会公益，重点服务残疾人、老年人、未成年人和特殊困难者。 -/
+def volunteerPriority10 (socialPublicInterest disability olderPerson minor specialHardship : Bool) : Bool := socialPublicInterest && (disability || olderPerson || minor || specialHardship)
+theorem volunteerPriority10Positive : volunteerPriority10 true false true false false = true := rfl
+example : volunteerPriority10 true false true false false = true := rfl
+example : volunteerPriority10 false false true false false = false := rfl
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市志愿服务条例».Extra10

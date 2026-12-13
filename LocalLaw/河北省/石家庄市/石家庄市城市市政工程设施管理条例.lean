@@ -40,3 +40,27 @@ example : meetsDeliveryInspection false false = false := by decide
 example : meetsDeliveryInspection true false = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市城市市政工程设施管理条例»
+
+
+/- 《石家庄市城市市政工程设施管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2025-04-02，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601961861cf5437bb
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市城市市政工程设施管理条例».Extra43
+
+/- 原文
+第四十三条　本条例中桥下空间指城市桥梁下方垂直投影范围内的可使用空间。不包括河道、铁路、轨道、道路等特殊地形或者功能区域。
+-/
+
+/- 城市桥梁桥下空间术语及排除。桥梁垂直投影内可使用空间属桥下空间，河道铁路轨道道路等特殊区除外 -/
+def usableSpaceUnderUrbanBridge (withinUrbanBridgeVerticalProjection usableSpace listedSpecialArea : Bool) : Bool :=
+  withinUrbanBridgeVerticalProjection && usableSpace && !listedSpecialArea
+
+theorem usableSpaceUnderUrbanBridgeBoundary :
+    usableSpaceUnderUrbanBridge true true false = true ∧ usableSpaceUnderUrbanBridge true true true = false := by decide
+
+example : usableSpaceUnderUrbanBridge true true false = true := by decide
+example : usableSpaceUnderUrbanBridge true true true = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市城市市政工程设施管理条例».Extra43

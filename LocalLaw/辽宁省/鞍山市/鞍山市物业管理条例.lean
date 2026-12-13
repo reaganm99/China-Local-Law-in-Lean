@@ -46,3 +46,27 @@ example : ¬ fineWithinMisappropriationCap 250 501 := by
   decide
 
 end LocalLaw.«辽宁省».«鞍山市».«鞍山市物业管理条例»
+
+
+/- 《鞍山市物业管理条例》
+鞍山市人民代表大会常务委员会 · 索引公布日 2022-12-29，施行日 2023-06-01
+https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8bb4d9c1212
+-/
+
+namespace LocalLaw.«辽宁省».«鞍山市».«鞍山市物业管理条例».Extra51
+
+/- 原文
+第五十一条　本条例自2023年6月1日起施行。
+-/
+
+/- 施行日。从2023年6月1日起施行。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def propertyManagementEffective (date : Nat) : Bool :=
+  decide (20230601 ≤ date)
+
+theorem propertyManagementEffectiveBoundary :
+    propertyManagementEffective 20230601 = true ∧ propertyManagementEffective 20230531 = false := by decide
+
+example : propertyManagementEffective 20230601 = true := by decide
+example : propertyManagementEffective 20230531 = false := by decide
+
+end LocalLaw.«辽宁省».«鞍山市».«鞍山市物业管理条例».Extra51

@@ -44,3 +44,23 @@ example : mayTransferSurplusIndustrialLand true true true true true true true tr
 example : mayTransferSurplusIndustrialLand true true true true true true true false = false := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市城市更新条例»
+
+
+/- 《苏州市城市更新条例》
+苏州市人民代表大会 · 索引公布日 2025-04-09，施行日 2025-06-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601967bbd20661b9c
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市城市更新条例».Extra36
+
+/- 原文
+第三十六条　涉及低效工业用地的城市更新项目，在符合国土空间详细规划、不改变土地用途的前提下，增加容积率和增建结建式地下空间不增收土地价款。
+-/
+
+/- 全文。低效工业用地更新符合规划且不改用途的，增容及增建所列地下空间不增收地价。 -/
+def landPriceExemption36 (lowEfficiencyIndustrialRenewal conformsDetailedPlan useUnchanged increasedRatio integratedUndergroundAddition : Bool) : Bool := lowEfficiencyIndustrialRenewal && conformsDetailedPlan && useUnchanged && (increasedRatio || integratedUndergroundAddition)
+theorem landPriceExemption36Positive : landPriceExemption36 true true true false true = true := rfl
+example : landPriceExemption36 true true true false true = true := rfl
+example : landPriceExemption36 true true false false true = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市城市更新条例».Extra36

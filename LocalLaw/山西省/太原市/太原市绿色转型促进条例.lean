@@ -55,3 +55,23 @@ example : violatesRawCoalBan (.otherBoiler false) true = false := by decide
 example : violatesRawCoalBan .commercialStove false = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市绿色转型促进条例»
+
+
+/- 《太原市绿色转型促进条例》
+太原市人民代表大会常务委员会 · 施行日 2009-05-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281aaeae5bb3
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市绿色转型促进条例».Extra25
+
+/- 原文
+第二十五条　对建筑、开采矿、物流、发电、煤焦、冶炼、水泥、电石等容易产生粉尘、噪声的行业，执行扬尘、粉尘、噪声污染排放标准及控制污染的操作规程。
+-/
+
+/- 全文。所列易扬尘粉尘噪声行业应遵守排放标准和控制规程。 -/
+def pollutingIndustryStandards25 (enumeratedDustOrNoiseIndustry followsDustStandard followsNoiseStandard followsControlProcedures : Bool) : Bool := enumeratedDustOrNoiseIndustry && followsDustStandard && followsNoiseStandard && followsControlProcedures
+theorem pollutingIndustryStandards25Positive : pollutingIndustryStandards25 true true true true = true := rfl
+example : pollutingIndustryStandards25 true true true true = true := rfl
+example : pollutingIndustryStandards25 true true true false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市绿色转型促进条例».Extra25

@@ -79,3 +79,34 @@ example : ¬ formalitiesRequired false true .organization := by
   decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市禁止猎捕陆生野生动物条例»
+
+
+/- 《苏州市禁止猎捕陆生野生动物条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2020-09-30，施行日 2020-11-01
+https://flk.npc.gov.cn/detail?id=ff80808175265dd40175884f2c1551e5
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市禁止猎捕陆生野生动物条例».Extra7
+
+/- 原文
+第七条　在本市行政区域内，全面禁止以食用为目的猎捕、交易、运输在野外环境自然生长繁殖的陆生野生动物。
+-/
+
+/- 禁止范围。本市禁以食用为目的猎捕、交易、运输在野外自然生长繁殖的陆生野生动物。 -/
+inductive WildlifeActivity where
+  | capture | trade | transport | other
+  deriving DecidableEq
+
+def wildlifeFoodUseProhibited (inCity forConsumption naturallyWildTerrestrialAnimal : Bool)
+    (activity : WildlifeActivity) : Bool :=
+  inCity && forConsumption && naturallyWildTerrestrialAnimal && (activity != .other)
+
+theorem transportProhibitionIff (inCity forConsumption naturallyWildTerrestrialAnimal : Bool) :
+    wildlifeFoodUseProhibited inCity forConsumption naturallyWildTerrestrialAnimal .transport = true ↔
+    inCity = true ∧ forConsumption = true ∧ naturallyWildTerrestrialAnimal = true := by
+  simp [wildlifeFoodUseProhibited, Bool.and_eq_true, and_assoc]
+
+example : wildlifeFoodUseProhibited true true true .trade = true := by decide
+example : wildlifeFoodUseProhibited true false true .trade = false := by decide
+
+end LocalLaw.«江苏省».«苏州市».«苏州市禁止猎捕陆生野生动物条例».Extra7

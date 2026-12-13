@@ -51,3 +51,23 @@ example : visitorDogRegistrationRequired true true false = false := by decide
 example : visitorDogRegistrationRequired true false true = false := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市养犬管理条例»
+
+
+/- 《徐州市养犬管理条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2023-01-31，施行日 2023-03-01
+https://flk.npc.gov.cn/detail?id=ff80818186548a900186580042cd67e9
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市养犬管理条例».Extra36
+
+/- 原文
+第三十六条　未按本条例规定对犬只进行狂犬病等疾病免疫的，由农业农村部门依照《中华人民共和国动物防疫法》的有关规定处理。
+-/
+
+/- 行政处分主体。未履行犬只免疫行政义务，由农业农村部门依动物防疫法处理。 -/
+def dogImmunizationEnforcement36 (dog requiredImmunizationOmitted agricultureDepartment animalEpidemicLaw : Bool) : Bool := dog && requiredImmunizationOmitted && agricultureDepartment && animalEpidemicLaw
+theorem dogImmunizationEnforcement36Positive : dogImmunizationEnforcement36 true true true true = true := rfl
+example : dogImmunizationEnforcement36 true true true true = true := rfl
+example : dogImmunizationEnforcement36 true true false true = false := rfl
+
+end LocalLaw.«江苏省».«徐州市».«徐州市养犬管理条例».Extra36

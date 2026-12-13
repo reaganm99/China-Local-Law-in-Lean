@@ -53,3 +53,30 @@ example : mayOrderCorrection true false true true false false false = true := by
 example : mayOrderCorrection true false true false true false false = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市消防条例»
+
+
+/- 《大连市消防条例》
+大连市人民代表大会常务委员会 · 索引公布日 2021-06-10，施行日 2021-06-10
+https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e93fe66340d
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市消防条例».Extra36
+
+/- 原文
+第三十六条　禁止下列违反消防安全管理的行为：
+公共娱乐场所、高层公共建筑使用瓶装液化气，地下建筑使用液化气作燃料；
+公众聚集场所使用塑料容器贮存汽油、酒精或者使用可燃气体充填气球及其他漂浮物；
+餐饮场所在餐厅内使用燃气钢瓶或者液体燃料。
+-/
+
+/- 消防安全场所禁止行为。条例在公共娱乐场所等及餐厅等场所禁止列明的危险燃料使用行为 -/
+def dalianFireSafetyProhibitedConduct (publicEntertainment highRisePublicBuilding bottledLiquefiedGasUse undergroundBuilding liquefiedGasFuel diningRoom prohibitedFuelUse : Bool) : Bool :=
+  ((publicEntertainment || highRisePublicBuilding) && bottledLiquefiedGasUse) || (undergroundBuilding && liquefiedGasFuel) || (diningRoom && prohibitedFuelUse)
+
+theorem dalianFireSafetyProhibitedConductBoundary :
+    dalianFireSafetyProhibitedConduct true true true true true true true = true ∧ dalianFireSafetyProhibitedConduct true true false true false true false = false := by decide
+
+example : dalianFireSafetyProhibitedConduct true true true true true true true = true := by decide
+example : dalianFireSafetyProhibitedConduct true true false true false true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市消防条例».Extra36

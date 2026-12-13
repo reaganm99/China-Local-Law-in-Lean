@@ -40,3 +40,24 @@ example : observationReportDutiesMet true true true true = true := by decide
 example : observationReportDutiesMet true false true true = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市未成年人保护条例»
+
+
+/- 《南京市未成年人保护条例》
+南京市人民代表大会常务委员会 · 索引公布日 2015-12-16
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb6a4c0bc0
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市未成年人保护条例».Extra13
+
+/- 原文
+第十三条　街道办事处（镇人民政府）负责本辖区的未成年人保护和日常服务工作。
+街道办事处（镇人民政府）明确专职未成年人事务社会工作者，协助区未成年人保护委员会办公室开展工作。
+-/
+
+/- 全文。街道或镇承担辖区未成年人保护服务，确定专职社工并协助区机构。 -/
+def streetMinorServices13 (streetOffice townshipGovernment ownJurisdiction dailyProtection dedicatedSocialWorker districtOfficeAssistance : Bool) : Bool := (streetOffice || townshipGovernment) && ownJurisdiction && dailyProtection && dedicatedSocialWorker && districtOfficeAssistance
+theorem streetMinorServices13Positive : streetMinorServices13 false true true true true true = true := rfl
+example : streetMinorServices13 false true true true true true = true := rfl
+example : streetMinorServices13 false true false true true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市未成年人保护条例».Extra13

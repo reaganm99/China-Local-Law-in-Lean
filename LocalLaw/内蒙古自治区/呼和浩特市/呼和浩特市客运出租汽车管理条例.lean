@@ -55,3 +55,27 @@ example : ¬ detentionTimeCompliant 20 5 true false := by unfold detentionTimeCo
 example : detentionTimeCompliant 30 0 false false := by unfold detentionTimeCompliant; decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市客运出租汽车管理条例»
+
+
+/- 《呼和浩特市客运出租汽车管理条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2025-12-08，施行日 2025-12-08
+https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b48d6e88c0b15
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市客运出租汽车管理条例».Extra27
+
+/- 原文
+第二十七条　出租汽车驾驶员应当优先运送老、幼、病、残、孕、现役军人乘客，需要帮助的，应当提供帮助。
+-/
+
+/- 出租车优先和协助。司机优先运送老幼病残孕及现役军人，需要帮助的应提供。 -/
+def taxiDriverPassengerCompliance (priorityCategory needsHelp priorityProvided assistanceProvided : Bool) : Bool :=
+  (!priorityCategory || priorityProvided) && (!needsHelp || assistanceProvided)
+theorem priorityPassengerAssistanceIff (priorityProvided assistanceProvided : Bool) :
+    taxiDriverPassengerCompliance true true priorityProvided assistanceProvided = true ↔
+    priorityProvided = true ∧ assistanceProvided = true := by
+  simp [taxiDriverPassengerCompliance, Bool.and_eq_true]
+example : taxiDriverPassengerCompliance true true true true = true := by decide
+example : taxiDriverPassengerCompliance true true true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市客运出租汽车管理条例».Extra27

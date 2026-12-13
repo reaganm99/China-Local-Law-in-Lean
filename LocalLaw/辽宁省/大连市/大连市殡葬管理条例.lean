@@ -53,3 +53,41 @@ example : relocationNotice false true true false 60 = false := by decide
 example : relocationNotice true true false false 0 = true := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市殡葬管理条例»
+
+
+/- 《大连市殡葬管理条例》
+大连市人民代表大会常务委员会 · 索引公布日 2020-04-08，施行日 2020-04-08
+https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e6108730049
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市殡葬管理条例».Extra22
+
+/- 原文
+第二十二条　死者的亲属为其丧事承办人。没有亲属的，其遗赠抚养人、供养机构、生前所在单位或者临终居住地的村（居）民委员会是其丧事承办人。
+-/
+
+/- 亲属优先及没有亲属时的承办主体。亲属为承办人；没有亲属时遗赠抚养人供养机构生前单位或最后居住地村居委会承办 -/
+def funeralResponsibleParty (relative hasRelative supportAgreementParty supportingInstitution formerUnit lastResidenceCommittee : Bool) : Bool :=
+  relative || (!hasRelative && (supportAgreementParty || supportingInstitution || formerUnit || lastResidenceCommittee))
+
+theorem funeralResponsiblePartyBoundary :
+    funeralResponsibleParty true true true true true true = true ∧ funeralResponsibleParty false true true true true true = false := by decide
+
+example : funeralResponsibleParty true true true true true true = true := by decide
+example : funeralResponsibleParty false true true true true true = false := by decide
+
+/- 原文
+第四十七条　节地生态安葬是指以节约资源、保护环境为价值导向，以不占或者少占土地，少耗资源，少使用不可降解材料为基本原则，在殡葬服务单位指定区域内将骨灰安葬，安葬方式包括骨灰海葬、深埋、撒散、树葬、花坛葬、草坪葬、格位葬等。
+-/
+
+/- 节地生态安葬法定定义。指定区域内以节约资源保护环境为导向、符合节地少耗材原则的条列骨灰安葬 -/
+def ecologicalBurialDefinition (designatedFuneralArea ashesBurial listedEcologicalMethod resourceSavingPrinciples : Bool) : Bool :=
+  designatedFuneralArea && ashesBurial && listedEcologicalMethod && resourceSavingPrinciples
+
+theorem ecologicalBurialDefinitionBoundary :
+    ecologicalBurialDefinition true true true true = true ∧ ecologicalBurialDefinition true true true false = false := by decide
+
+example : ecologicalBurialDefinition true true true true = true := by decide
+example : ecologicalBurialDefinition true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市殡葬管理条例».Extra22

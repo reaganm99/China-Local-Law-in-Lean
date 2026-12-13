@@ -20,6 +20,14 @@
       "claim": "即使没有盗用或转供，擅自改变用水性质也触发禁止。",
       "theorem": "LocalLaw.«浙江省».«宁波市».«宁波市供水和节约用水条例».unauthorizedUseChangeAloneIsProhibited",
       "text": "第二十二条　禁止盗用、转供公共供水或者擅自改变用水性质。"
+    },
+    {
+      "number": 49,
+      "part": "自建供水适用",
+      "rule": "自建设施对外供水，适用公共供水规定。",
+      "claim": "自建与对外供水是并列的适用条件。",
+      "theorem": "LocalLaw.«浙江省».«宁波市».«宁波市供水和节约用水条例».Extra49.selfBuiltWaterRulesIff",
+      "text": "第四十九条　自建设施对外供水，适用本条例有关公共供水的规定。"
     }
   ]
 }

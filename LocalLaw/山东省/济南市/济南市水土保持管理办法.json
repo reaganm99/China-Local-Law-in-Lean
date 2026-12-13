@@ -1,0 +1,17 @@
+{
+  "title": "济南市水土保持管理办法",
+  "authority": "济南市人民代表大会常务委员会",
+  "version": "国家库快照版本 ff8080816f21a161016f227cac580694",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f227cac580694",
+  "total": 31,
+  "articles": [
+    {
+      "number": 13,
+      "part": "全文",
+      "rule": "列举地区的保持林涵养林及防沙林只准采取补植抚育和更新性质采伐。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«济南市».«济南市水土保持管理办法».limitedConservationFelling13Positive",
+      "text": "第十三条　山区、丘陵区、沿黄风沙地区的水土保持林、水源涵养林、防风固沙林只准进行补植抚育和更新性质的采伐。"
+    }
+  ]
+}

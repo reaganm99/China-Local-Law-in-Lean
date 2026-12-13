@@ -40,3 +40,33 @@ example : commendationAndRewardRequired true true = true := by decide
 example : commendationAndRewardRequired false false = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市科学技术协会条例»
+
+
+/- 《南京市科学技术协会条例》
+南京市人民代表大会常务委员会 · 索引公布日 1998-07-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dab13c1995
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市科学技术协会条例».Extra5
+
+/- 原文
+第五条　科协贯彻国家科学技术工作基本方针，弘扬"尊重知识、尊重人才"的风尚，倡导献身、创新、求实、协作的精神，树立良好的职业道德。
+-/
+
+/- 全文。科协贯彻国家科技方针并倡导尊重知识人才、求实协作与职业道德。 -/
+def scienceAssociationEthos5 (scienceAssociation nationalPolicy respectKnowledgeTalent integrityInnovationCooperation professionalEthics : Bool) : Bool := scienceAssociation && nationalPolicy && respectKnowledgeTalent && integrityInnovationCooperation && professionalEthics
+theorem scienceAssociationEthos5Positive : scienceAssociationEthos5 true true true true true = true := rfl
+example : scienceAssociationEthos5 true true true true true = true := rfl
+example : scienceAssociationEthos5 true true true false true = false := rfl
+
+/- 原文
+第六条　市、区、县科协按其章程独立设立，依法取得社会团体法人资格。
+-/
+
+/- 全文。市区县科协依章程独立设立并依法取得社团法人资格。 -/
+def scienceAssociationStatus6 (city district county underCharter independentEstablishment lawfulQualification : Bool) : Bool := (city || district || county) && underCharter && independentEstablishment && lawfulQualification
+theorem scienceAssociationStatus6Positive : scienceAssociationStatus6 false false true true true true = true := rfl
+example : scienceAssociationStatus6 false false true true true true = true := rfl
+example : scienceAssociationStatus6 false false true true false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市科学技术协会条例».Extra5

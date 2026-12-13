@@ -54,3 +54,27 @@ example : ordinaryDogManagementArea false false false false = true := by decide
 example : ordinaryDogManagementArea false false false true = false := by decide
 
 end LocalLaw.«安徽省».«阜阳市».«阜阳市养犬管理条例»
+
+
+/- 《阜阳市养犬管理条例》
+阜阳市人民代表大会常务委员会 · 索引公布日 2022-04-01，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818073c85f018074825981126f
+-/
+
+namespace LocalLaw.«安徽省».«阜阳市».«阜阳市养犬管理条例».Extra21
+
+/- 原文
+第二十一条　养犬人、犬只经营机构、动物诊疗机构等发现犬只患有或者疑似患有狂犬病的，应当立即向农业农村部门报告，并迅速采取隔离等控制措施，防止疫情扩散。
+-/
+
+/- 发现患病或疑似犬只的报告义务。养犬人及犬只经营或动物诊疗机构等发现犬只患有或疑似狂犬病时立即向农业农村部门报告 -/
+def suspectedRabiesAdministrativeReport (dogKeeper canineBusiness veterinaryClinic otherCoveredActor dogHasRabies suspectedRabies : Bool) : Bool :=
+  (dogKeeper || canineBusiness || veterinaryClinic || otherCoveredActor) && (dogHasRabies || suspectedRabies)
+
+theorem suspectedRabiesAdministrativeReportBoundary :
+    suspectedRabiesAdministrativeReport true true true true true true = true ∧ suspectedRabiesAdministrativeReport true true true true false false = false := by decide
+
+example : suspectedRabiesAdministrativeReport true true true true true true = true := by decide
+example : suspectedRabiesAdministrativeReport true true true true false false = false := by decide
+
+end LocalLaw.«安徽省».«阜阳市».«阜阳市养犬管理条例».Extra21

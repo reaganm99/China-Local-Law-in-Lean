@@ -71,3 +71,34 @@ example : dogKeepingCreditSupervision false false true true = true := by decide
 example : dogKeepingCreditSupervision false false false true = false := by decide
 
 end LocalLaw.«湖北省».«武汉市».«武汉市养犬管理条例»
+
+
+/- 《武汉市养犬管理条例》
+武汉市人民代表大会常务委员会 · 索引公布日 2025-10-31，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8fe1750623d
+-/
+
+namespace LocalLaw.«湖北省».«武汉市».«武汉市养犬管理条例».Extra33
+
+/- 原文
+第三十三条　犬只收容、留检场所应当建立健全卫生防疫制度、安全管理制度、犬只领养制度和犬只收容、留检档案，并配备相应设备，做好场所环境消毒和病死犬只无害化处理。
+-/
+
+/- 犬只收容留检行政卫生职责。场所建卫生防疫、安全、领养和收容留检档案制度，配备相应设备，落实环境及病死犬只处理职责。 -/
+def animalShelterGovernance (sanitaryPreventionSystem safetyManagementSystem adoptionSystem shelterAndObservationRecords suitableEquipment lawfulEnvironmentalDisinfection lawfulHarmlessDisposal : Bool) : Bool :=
+  sanitaryPreventionSystem && safetyManagementSystem && adoptionSystem && shelterAndObservationRecords && suitableEquipment && lawfulEnvironmentalDisinfection && lawfulHarmlessDisposal
+
+theorem animalShelterGovernanceIff (sanitaryPreventionSystem safetyManagementSystem adoptionSystem shelterAndObservationRecords suitableEquipment lawfulEnvironmentalDisinfection lawfulHarmlessDisposal : Bool) :
+    animalShelterGovernance sanitaryPreventionSystem safetyManagementSystem adoptionSystem shelterAndObservationRecords suitableEquipment lawfulEnvironmentalDisinfection lawfulHarmlessDisposal = true ↔ sanitaryPreventionSystem = true ∧ safetyManagementSystem = true ∧ adoptionSystem = true ∧ shelterAndObservationRecords = true ∧ suitableEquipment = true ∧ lawfulEnvironmentalDisinfection = true ∧ lawfulHarmlessDisposal = true := by
+  simp [animalShelterGovernance, Bool.and_eq_true, and_assoc]
+
+example : animalShelterGovernance true true true true true true true = true := by decide
+example : animalShelterGovernance false true true true true true true = false := by decide
+example : animalShelterGovernance true false true true true true true = false := by decide
+example : animalShelterGovernance true true false true true true true = false := by decide
+example : animalShelterGovernance true true true false true true true = false := by decide
+example : animalShelterGovernance true true true true false true true = false := by decide
+example : animalShelterGovernance true true true true true false true = false := by decide
+example : animalShelterGovernance true true true true true true false = false := by decide
+
+end LocalLaw.«湖北省».«武汉市».«武汉市养犬管理条例».Extra33

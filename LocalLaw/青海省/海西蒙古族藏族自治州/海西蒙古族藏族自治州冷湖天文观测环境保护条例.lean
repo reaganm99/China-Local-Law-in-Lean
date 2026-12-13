@@ -75,3 +75,33 @@ example : ¬ meetsObservatoryProjectRequirements .buffer true true false false :
   decide
 
 end LocalLaw.«青海省».«海西蒙古族藏族自治州».«海西蒙古族藏族自治州冷湖天文观测环境保护条例»
+
+
+/- 《海西蒙古族藏族自治州冷湖天文观测环境保护条例》
+海西蒙古族藏族自治州人民代表大会常务委员会 · 索引公布日 2022-10-13，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181857bc62f01858513908c11ed
+-/
+
+namespace LocalLaw.«青海省».«海西蒙古族藏族自治州».«海西蒙古族藏族自治州冷湖天文观测环境保护条例».Extra2
+
+/- 原文
+第二条　冷湖天文观测环境保护、开发、利用及其管理活动，适用于本条例。
+-/
+
+/- 全文。冷湖天文观测环境保护、开发、利用和管理适用本条例。 -/
+def observatoryScope2 (lenghuAstronomicalEnvironment protection development use management : Bool) : Bool := lenghuAstronomicalEnvironment && (protection || development || use || management)
+theorem observatoryScope2Positive : observatoryScope2 true false false true false = true := rfl
+example : observatoryScope2 true false false true false = true := rfl
+example : observatoryScope2 false true false true true = false := rfl
+
+/- 原文
+第八条　自治州冷湖科技创新产业园区管理委员会（以下简称科创园管委会）在自治州科学技术主管部门指导下负责冷湖天文观测环境保护日常工作。
+-/
+
+/- 全文。科创园管委会在自治州科技主管部门指导下承担冷湖天文观测环境保护日常工作。 -/
+def observatoryAdministration8 (scienceParkCommittee prefectureScienceAuthorityGuidance dailyProtection workInLenghu : Bool) : Bool := scienceParkCommittee && prefectureScienceAuthorityGuidance && dailyProtection && workInLenghu
+theorem observatoryAdministration8Positive : observatoryAdministration8 true true true true = true := rfl
+example : observatoryAdministration8 true true true true = true := rfl
+example : observatoryAdministration8 true false true true = false := rfl
+
+end LocalLaw.«青海省».«海西蒙古族藏族自治州».«海西蒙古族藏族自治州冷湖天文观测环境保护条例».Extra2

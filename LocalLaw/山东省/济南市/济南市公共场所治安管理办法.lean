@@ -301,3 +301,23 @@ example : ¬ onOrAfterStatedStart 19961231 := by
   decide
 
 end LocalLaw.«山东省».«济南市».«济南市公共场所治安管理办法»
+
+
+/- 《济南市公共场所治安管理办法》
+济南市人民代表大会常务委员会 · 索引公布日 2004-09-23
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161285904bc1863
+-/
+
+namespace LocalLaw.«山东省».«济南市».«济南市公共场所治安管理办法».Extra10
+
+/- 原文
+第十条　开办营业性射击场（室）的，须经省级人民政府公安机关批准，办理持枪证件，并领取营业执照后，方可从事射击经营活动。
+-/
+
+/- 行政许可。经营性场所开办须省级公安批准、办理有关证件并领取营业执照。 -/
+def shootingVenueBusinessLicenses10 (commercialVenue provincialPoliceApproval firearmsDocument businessLicense : Bool) : Bool := commercialVenue && provincialPoliceApproval && firearmsDocument && businessLicense
+theorem shootingVenueBusinessLicenses10Positive : shootingVenueBusinessLicenses10 true true true true = true := rfl
+example : shootingVenueBusinessLicenses10 true true true true = true := rfl
+example : shootingVenueBusinessLicenses10 true true false true = false := rfl
+
+end LocalLaw.«山东省».«济南市».«济南市公共场所治安管理办法».Extra10

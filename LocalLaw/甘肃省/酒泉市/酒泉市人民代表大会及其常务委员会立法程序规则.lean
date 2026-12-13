@@ -31,3 +31,27 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«甘肃省».«酒泉市».«草案征求意见»
+
+
+/- 《酒泉市人民代表大会及其常务委员会立法程序规则》
+酒泉市人民代表大会 · 索引公布日 2024-08-13，施行日 2024-08-13
+https://flk.npc.gov.cn/detail?id=ff80818191d44d820191d4806dc40294
+-/
+
+namespace LocalLaw.«甘肃省».«酒泉市».«酒泉市人民代表大会及其常务委员会立法程序规则».Extra68
+
+/- 原文
+第六十八条　市人民代表大会及其常务委员会制定的地方性法规的修改和废止程序，适用本规则第三章、第四章的规定。
+-/
+
+/- 地方性法规修改废止的程序准据。市人大及常委会制定的地方性法规，修改废止适用本规则第三章第四章 -/
+def regulationAmendmentRepealProcedure (madeByMunicipalCongressOrStandingCommittee localRegulation amendment repeal : Bool) : Bool :=
+  madeByMunicipalCongressOrStandingCommittee && localRegulation && (amendment || repeal)
+
+theorem regulationAmendmentRepealProcedureBoundary :
+    regulationAmendmentRepealProcedure true true true true = true ∧ regulationAmendmentRepealProcedure true false true true = false := by decide
+
+example : regulationAmendmentRepealProcedure true true true true = true := by decide
+example : regulationAmendmentRepealProcedure true false true true = false := by decide
+
+end LocalLaw.«甘肃省».«酒泉市».«酒泉市人民代表大会及其常务委员会立法程序规则».Extra68

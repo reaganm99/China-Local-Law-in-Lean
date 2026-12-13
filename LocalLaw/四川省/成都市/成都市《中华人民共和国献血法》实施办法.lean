@@ -158,3 +158,24 @@ example : archiveStart 20110615 = true := by decide
 example : archiveStart 20110613 = false := by decide
 
 end LocalLaw.«四川省».«成都市».«成都市《中华人民共和国献血法》实施办法»
+
+
+/- 《成都市《中华人民共和国献血法》实施办法》
+成都市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161288700963e7e
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161288700963e7e
+-/
+
+namespace LocalLaw.«四川省».«成都市».«成都市《中华人民共和国献血法》实施办法».Extra10
+
+/- 原文
+第十条　按国家现行规定，公民一次献血量为二百毫升至四百毫升。公民可自愿多次献血，两次献血间隔时间不得少于六个月。
+-/
+
+/- 第二句法定条件。重复献血出于自愿，两次的法定间隔不少于六个月。 -/
+def voluntaryRepeatDonationEligible10 (voluntary : Bool) (monthsSinceLastDonation : Nat) : Bool :=
+  voluntary && decide (6 ≤ monthsSinceLastDonation)
+theorem repeatDonationInterval10 : voluntaryRepeatDonationEligible10 true 6 = true := by decide
+example : voluntaryRepeatDonationEligible10 true 5 = false := by decide
+example : voluntaryRepeatDonationEligible10 false 6 = false := by decide
+
+end LocalLaw.«四川省».«成都市».«成都市《中华人民共和国献血法》实施办法».Extra10

@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **4 件**。其中 4 件合计 **128 条**，0 件条数待核。已开始 4 件，含 122 条规则和 2 条施行日。
+候选 **4 件**。其中 4 件合计 **128 条**，0 件条数待核。已开始 4 件，含 126 条规则和 2 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -440,6 +440,27 @@ example : reachesPromulgationDay 20250330 = false := by decide
 
 索引公布日 2025-03-31，施行日 2025-05-01。
 
+> 第三条　本办法所称的病媒生物，是指能够将病原体从人或者其他动物传播给人的生物，包括蚊、蝇、蟑螂、鼠以及省级以上爱国卫生运动委员会（以下简称爱卫会）规定的其它病媒生物。
+
+[第 3 条 · 病媒生物法定范围 · 查看 Lean 形式化](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 病媒生物法定范围。具备条示传播条件的列明动物及省级以上爱卫会规定的其他类别属于病媒生物 -/
+def vectorLegalDefinition (meetsStatutoryTransmissionCriterion listedAnimalCategory recognizedByProvincialOrHigherCommittee : Bool) : Bool :=
+  meetsStatutoryTransmissionCriterion && (listedAnimalCategory || recognizedByProvincialOrHigherCommittee)
+
+theorem vectorLegalDefinitionBoundary :
+    vectorLegalDefinition true true true = true ∧ vectorLegalDefinition false true true = false := by decide
+
+example : vectorLegalDefinition true true true = true := by decide
+example : vectorLegalDefinition false true true = false := by decide
+```
+
+</details>
+
 > 第五条　自治州、县（市）人民政府应当加强病媒生物预防控制工作领导，组织制定病媒生物预防控制规划，加强环境卫生综合治理和基础设施建设，将病媒生物预防控制工作经费列入本级财政预算。
 
 [第 5 条 · 自治州和县（市）财政预算 · 查看 Lean 形式化](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L11)
@@ -459,6 +480,55 @@ theorem eachGovernmentIncludesFundsInOwnBudget (prefectureIncluded countyInclude
 
 example : bothBudgetsIncludeFunds true true = true := by decide
 example : bothBudgetsIncludeFunds true false = false := by decide
+```
+
+</details>
+
+> 第八条　开展病媒生物预防控制活动，应当采取下列措施：
+> （一）及时清除易孳生病媒生物的积水、垃圾、堆积杂物等，保持室内外环境卫生整洁；
+> （二）设置和完善垃圾屋、防蝇门、防蝇窗、防鼠门、防鼠网、防蚊闸板等基础设施；
+> （三）对管道、垃圾储运设施、存水处、厕所等病媒生物易孳生地，采取定期冲洗、消杀、平整、疏通等措施；
+> （四）实行垃圾袋装化和垃圾收集运输封闭化，并做到日产日清；
+> （五）采取涂墙抹缝等措施防止蟑螂藏匿孳生；
+> （六）及时妥善处理病媒生物的尸体；
+> （七）控制病媒生物密度的其他措施。
+
+[第 8 条 · 防控活动的垃圾卫生职责 · 查看 Lean 形式化](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防控活动的垃圾卫生职责。开展防控活动时应及时清除积水垃圾等，保持卫生，做到垃圾日产日清 -/
+def vectorPreventionWasteSanitation (vectorPreventionActivity removesAccumulatedWaste dailyWasteClearance : Bool) : Bool :=
+  vectorPreventionActivity && removesAccumulatedWaste && dailyWasteClearance
+
+theorem vectorPreventionWasteSanitationBoundary :
+    vectorPreventionWasteSanitation true true true = true ∧ vectorPreventionWasteSanitation true true false = false := by decide
+
+example : vectorPreventionWasteSanitation true true true = true := by decide
+example : vectorPreventionWasteSanitation true true false = false := by decide
+```
+
+</details>
+
+> 第十条　医院、学校、景区、夜市、商场、酒店、文化馆、图书馆、机场、车站、码头、公共交通工具等人员密集场所，食品生产经营场所、建筑工地、农贸市场、废品收购场所、垃圾中转站、垃圾处理场、粮库、定点屠宰场等易孳生病媒生物的场所，以及文物保护单位等需要重点保护的场所，除遵守第九条规定外，还应当指定专人负责，设置病媒生物防范和消杀设施，完善各项工作记录。
+
+[第 10 条 · 重点场所专人和记录义务 · 查看 Lean 形式化](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点场所专人和记录义务。人员密集、易孳生及重点保护场所除遵守第九条外，指定专人并完善工作记录 -/
+def listedVenueRecordkeeping (crowdedVenue vectorProneVenue speciallyProtectedVenue articleNineCompliant dedicatedPerson completeRecords : Bool) : Bool :=
+  (crowdedVenue || vectorProneVenue || speciallyProtectedVenue) && articleNineCompliant && dedicatedPerson && completeRecords
+
+theorem listedVenueRecordkeepingBoundary :
+    listedVenueRecordkeeping true true true true true true = true ∧ listedVenueRecordkeeping true true true true true false = false := by decide
+
+example : listedVenueRecordkeeping true true true true true true = true := by decide
+example : listedVenueRecordkeeping true true true true true false = false := by decide
 ```
 
 </details>
@@ -484,6 +554,27 @@ theorem completedHandlingRequiresTimelyReply (replied : Bool) :
 
 example : complaintProcedureSatisfied true true true true true true = true := by decide
 example : complaintProcedureSatisfied true true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　违反本办法规定的行为，依照有关法律、法规的规定予以处罚。
+
+[第 21 条 · 处罚适用依据 · 查看 Lean 形式化](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L104)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚适用依据。违反办法规定的行为依有关法律法规处罚 -/
+def vectorRegulationPenaltyReferral (violatesThisMeasure statutoryPenaltyBasis : Bool) : Bool :=
+  violatesThisMeasure && statutoryPenaltyBasis
+
+theorem vectorRegulationPenaltyReferralBoundary :
+    vectorRegulationPenaltyReferral true true = true ∧ vectorRegulationPenaltyReferral true false = false := by decide
+
+example : vectorRegulationPenaltyReferral true true = true := by decide
+example : vectorRegulationPenaltyReferral true false = false := by decide
 ```
 
 </details>
@@ -518,4 +609,4 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [云南省西双版纳傣族自治州自然保护区管理条例](原文/云南省西双版纳傣族自治州自然保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a12d018194fe4dc1327d) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 5 条 · 并列原则核对](条文补录1401.lean#L13) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 并列三项任务](条文补录1101.lean#L13) · [第 8 条 · 表彰奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [10](云南省西双版纳傣族自治州自然保护区管理条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [13](云南省西双版纳傣族自治州自然保护区管理条例.lean#L44) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 制定编制主体](条文补录2201.lean#L12) · [第 17 条 · 普遍禁止](条文补录701.lean#L14) · [第 18 条 · 罚款区间](条文补录001.lean#L14) · [第 19 条 · 罚款区间](数值规则.lean#L11) · [20](云南省西双版纳傣族自治州自然保护区管理条例.lean#L58) · [21](云南省西双版纳傣族自治州自然保护区管理条例.lean#L72) · [第 22 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [25](云南省西双版纳傣族自治州自然保护区管理条例.lean#L87) |
 | [西双版纳傣族自治州乡村清洁条例](原文/西双版纳傣族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181951dd0840064) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14005.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录14003.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 同一义务下的连续要求记录](条文补录14001.lean#L11) · [第 5 条 · 机构身份与应办事项记录](条文补录14009.lean#L10) · [第 6 条 · 同一记录办理事项核对](条文补录14002.lean#L11) · [第 7 条 · 指定主体实际经办的核对](条文补录14008.lean#L10) · [第 8 条 · 职责清单中适用项目的记录](条文补录14006.lean#L12) · [第 9 条 · 同一义务下的连续要求记录](条文补录14001.lean#L28) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 11 条 · 明列事项的承办核对](条文补录14007.lean#L12) · [第 12 条 · 同一义务下的连续要求记录](条文补录14001.lean#L45) · [13](西双版纳傣族自治州乡村清洁条例.lean#L11) · [14](西双版纳傣族自治州乡村清洁条例.lean#L30) · [第 15 条 · 适用语境与履行义务](条文补录14011.lean#L11) · [第 16 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 18 条 · 工作措施与目标分列核对](条文补录14010.lean#L12) · [第 19 条 · 机构身份与应办事项记录](条文补录14009.lean#L28) · [第 20 条 · 同一义务下的连续要求记录](条文补录14001.lean#L62) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 22 条 · 处理依据转引核对](条文补录14004.lean#L11) · [第 23 条 · 处理依据转引核对](条文补录14004.lean#L29) · [第 24 条 · 施行日](条文补录14201.lean#L14) |
 | [西双版纳傣族自治州人民代表大会及其常务委员会立法条例](原文/西双版纳傣族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965c3dc1d37370) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 7 条 · 义务](行为规范001.lean#L19) · [8](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L31) · [9](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L51) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 可选办理方式](条文补录3101.lean#L26) · [30](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L65) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [36](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L79) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [39](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L93) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 41 条 · 期限余量](数值规则.lean#L27) · [42](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L107) · [第 43 条 · 日数余量](条文补录001.lean#L27) · [第 44 条 · 日数余量](条文补录001.lean#L41) · [45](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L121) · [第 46 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 义务](行为规范001.lean#L23) · [第 50 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [52](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L139) · [第 53 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 54 条 · 义务](行为规范001.lean#L27) · [第 55 条 · 义务](行为规范001.lean#L31) · [56](西双版纳傣族自治州人民代表大会及其常务委员会立法条例.lean#L160) |
-| [西双版纳傣族自治州病媒生物预防控制管理办法](原文/西双版纳傣族自治州病媒生物预防控制管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195fa5f0a9a6c0d) | 23 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [5](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L11) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 7 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 11 条 · 前件合读与选择办理](条文补录15301.lean#L101) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 14 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 16 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 17 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [20](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L27) · [第 22 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L11) · [23](施行日期.lean#L1) |
+| [西双版纳傣族自治州病媒生物预防控制管理办法](原文/西双版纳傣族自治州病媒生物预防控制管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0195fa5f0a9a6c0d) | 23 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [3](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L55) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [5](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L11) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 7 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [8](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L69) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [10](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L90) · [第 11 条 · 前件合读与选择办理](条文补录15301.lean#L101) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 14 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 16 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 17 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [20](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L27) · [21](西双版纳傣族自治州病媒生物预防控制管理办法.lean#L104) · [第 22 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L11) · [23](施行日期.lean#L1) |

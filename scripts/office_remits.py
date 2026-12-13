@@ -902,6 +902,70 @@ example : combined_{tag} true (fun _ => some false) = false := by decide
 example : combined_{tag} true (fun s => if s == "{items[0]}" then some true else none) = {only} := by decide
 example : combined_{tag} false (fun _ => some true) = false := by decide'''
 
+ACTOR_CODES={
+ '履行义务':'应当 必须 均应当 都应当 均须',
+ '禁止行为':'不得 不应当',
+ '选择权限':'可以 有权 有权依法 可依法',
+ '法定职责':'负责 负有 承担'}
+ACTOR_OP={s:k for k,v in ACTOR_CODES.items() for s in v.split()}
+ACTOR_NOUN='有关部门 相关部门 行业主管部门 行业主管机关 主管部门 主管机关 有关主管部门 有关行政主管部门 其他有关部门 有关行政部门 行政机关 行政执法机关 行政执法人员 国家机关 国家工作人员 国家机关工作人员 公安机关 司法机关 执法部门 公安部门 人民法院 人民检察院 所在单位 工作单位 用人单位 本单位 责任单位 相关单位 有关单位 企事业单位 事业单位 企业事业单位 企业 经营者 生产者 经营单位 建设单位 管理单位 施工单位 运营单位 使用单位 设计单位 产权单位 运输单位 运输企业 经营企业 生产企业 学校 高等学校 普通高等学校 中小学校 职业学校 中等学校 各级各类学校 各类学校 教育机构 医疗机构 医疗卫生机构 卫生机构 卫生行政部门 疾病预防控制机构 社会组织 基层组织 基层群众性自治组织 村民委员会 居民委员会 业主委员会 工会 妇女联合会 红十字会 社会团体 新闻媒体 大众传播媒介 新闻单位 经营管理单位 物业服务企业 物业服务人 管理机构 监督机构 服务机构 领导机构 组织机构 工作机构 有关机构 专门机构 主管机构 其所在单位 申请人 当事人 法定代表人 主要负责人 工作人员 医务人员 从业人员 专业技术人员 劳动者 职工 业主 个人 公民 每个公民 任何公民 组织 机关 部门 人员 代表 人民代表大会代表 常务委员会 常务委员会组成人员 人民代表大会常务委员会 人民代表大会 专门委员会 主任会议 主席团 政府 人民政府 各级人民政府 县级人民政府 县级以上人民政府 县级以上地方人民政府 乡镇人民政府 乡（镇）人民政府 省人民政府 市人民政府 区人民政府 自治区人民政府 街道办事处 监管部门 有关组织 人民团体 单位 机构 其他组织'.split()
+ACTOR_EVENT='按照规定 按照有关规定 依照法律 按照 依照 依据 根据 依法 结合 及时 立即 定期 事先 如实 主动 积极 严格 共同 分别 直接 统一 免费 无偿 优先 采取 进行 组织实施 组织开展 组织 负责 制定 参加 参与 开展 实行 遵守 符合 履行 完成 执行 加强 建立健全 建立 健全 设置 设立 保障 保护 提供 接受 配合 协助 支持 给予 予以 具备 取得 办理 申请 制止 查处 拒绝 擅自 公开 公布 记录 登记 保存 报告 编制 调查 指导 监督管理 监督检查 监督 督促 协调 协商 推进 承担 维护 做好 纳入 通知 禁止 收取 使用 落实 开办 加大 提出 作出 听取 制作 印制 采购 购买 提供 决定 选举 开会 举行 处理 认定 推荐 享受 享有 评估 配备 安排 选派 支付 出具 加入 参加 委托 授权 转让 批准 制止 审查 审核 帮助 管理 领取 考核 宣传 检查 组织实施 采取措施 实施 给予 赔偿 从事'.split()
+ACTOR_MARK=re.compile('('+'|'.join(sorted(set(ACTOR_NOUN),key=len,reverse=True))+')('+'|'.join(sorted(ACTOR_OP,key=len,reverse=True))+')('+'|'.join(sorted(set(ACTOR_EVENT),key=len,reverse=True))+')?')
+ACTOR_LOCAL_KINDS={'条文主体的义务与禁止类型','条文主体的权限与职责类型'}
+KINDS.update(ACTOR_LOCAL_KINDS)
+ACTOR_LOCAL_INTRO='''import Std
+
+/- 部分翻译，仅区分所摘谓语对特定主体的规范性质。scope 要求满足原文全部前置条件，含地区、具体主体、行为对象、修饰语和例外。
+   role 由外部判定是否为引文所列动作或方式的对应主体，不能以局部称谓放宽资格。缺少本分支前提返回 none。
+   选择权限不产生必须实施的结论，职责分工也不直接决定个案行为合法性。没有判定实际履行、处罚或禁止事项的具体操作。 -/
+namespace LocalLaw.Supplement
+
+'''
+def actor_local_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    cand=[]
+    for m in ACTOR_MARK.finditer(src):
+        q=m[0];name,op,event=m.groups()
+        l=src[:m.start()];r=src[m.end():]
+        if src.count(q)!=1 or l.rfind('《')>l.rfind('》') or any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):continue
+        if name in ('人员','部门','单位','机构','机关','组织','代表','个人','政府') and not event:continue
+        if name in ('组织','代表','个人','政府') and l and not l.endswith(('，','。','；','条','：','或者','、','和','及','的','）')):continue
+        if not r or re.match('(?:人|制|的|方|书|性|单位|金额|机构|人员|机关|部门|额|费|权|所|者|不|未|以外|除外|而未|而不|或不|可以不|或者不|以下|。|；|，|：|、|和|及|或者)',r):continue
+        if event and event in ('根据','依法','按照','依照','依据','及时','定期','即时','统一','优先','分别','直接','无偿','严格','结合','事先','积极','共同','主动','如实','立即','按照规定','按照有关规定') and len(re.split('[。，；：]',r)[0])<2:continue
+        if op in ('承担','负有') and not event:continue
+        if op=='负责' and not event and not re.match('(?:本|对|组织|相关|下列|所|其|辖区|协同|督促)',r):continue
+        if op=='负责' and event and r.startswith(('制','人','的')):continue
+        if re.search('拒不|不履行|未履行|未按|违反|除外|不属于|不受|免除|没有|禁止|责令|未能|无权|是否|未经|根据|依据|按照|针对|追究|未采取|应当由|应由|不得要求|不再|不得强制|要求|不由|明确|监督|检查|审查|督促|确认|证明|认为|意见|认定|责成',re.split('[，。；：]',l)[-1]):continue
+        if re.search('的除外|另有规定|不受限制|不适用|情形除外|之一的除外|而不|而未|除外|的情形之一',re.split('[；。]',r)[0]):continue
+        if name.endswith(('企业','单位','人员','部门','机构','组织')) and len(name)==2 and len(l)>0 and not re.search('[，。；：条、和及或）]$',l):continue
+        if name in ('公民','学校','机关','人民政府','国家机关','行政机关','人民代表大会','单位','企业') and re.search('由$|非$|未$|无$|不$|是否$|与$|按照$|及其$|其他$|前述$|规定$|支持$|依据$|有关$|职工$|当地$|本级$|根据$',l):continue
+        if event=='进行' and r.startswith('的'):continue
+        if event is None:continue
+        if '应当' in q and '是否' in l[-5:]:continue
+        assoc=ACTOR_OP[op]
+        cand.append(['条文主体的义务与禁止类型' if assoc in ('履行义务','禁止行为') else '条文主体的权限与职责类型',q,[len(name),len(op),len(event or '')]])
+    return max(cand,key=lambda row:(bool(row[2][-1]),row[2][0]),default=None)
+def actor_local_render(tag,kind,quote):
+    who,modal,event=ACTOR_MARK.fullmatch(quote).groups()
+    mode=ACTOR_OP[modal]
+    other={'履行义务':'选择权限','禁止行为':'选择权限','选择权限':'履行义务','法定职责':'禁止行为'}[mode]
+    codes={'履行义务':'obligation','选择权限':'permission','禁止行为':'prohibition','法定职责':'assignedDuty'}
+    mode,other=codes[mode],codes[other]
+    return f'''inductive LocalMode_{tag} where
+  | obligation | permission | prohibition | assignedDuty
+  deriving DecidableEq
+
+def classify_{tag} (scope : Bool) (role : String → String → Option Bool) : Option LocalMode_{tag} :=
+  if scope && decide (role "{who}" "{event}" = some true) then some .{mode} else none
+theorem rule_{tag} (s : Bool) (role : String → String → Option Bool) :
+    classify_{tag} s role = some .{mode} ↔ s = true ∧ role "{who}" "{event}" = some true := by
+  simp [classify_{tag}]
+example : classify_{tag} true (fun r act => some (r == "{who}" && act == "{event}")) = some .{mode} := by decide
+example : classify_{tag} true (fun _ _ => some true) ≠ some .{other} := by decide
+example : classify_{tag} false (fun _ _ => some true) = none := by decide
+example : classify_{tag} true (fun _ _ => none) = none := by decide'''
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -913,6 +977,7 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in ACTOR_LOCAL_KINDS:return actor_local_render(tag,kind,quote)
     if kind in PAIR_CHECK_KINDS:return pair_check_render(tag,kind,quote)
     if kind in SEAT_KINDS:return seat_render(tag,kind,quote)
     if kind in TRACE_KINDS:return trace_render(tag,kind,quote)

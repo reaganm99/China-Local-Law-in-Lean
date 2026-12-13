@@ -43,3 +43,23 @@ example : permitExemptAlterationProhibited true false true = true := by decide
 example : permitExemptAlterationProhibited true false false = false := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市房屋使用安全管理条例»
+
+
+/- 《苏州市房屋使用安全管理条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2018-08-06，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601658a512b0b0e90
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市房屋使用安全管理条例».Extra24
+
+/- 原文
+第二十四条　使用建筑幕墙或者外墙外保温系统的房屋，房屋使用安全责任人应当加强对建筑幕墙或者外墙外保温系统的安全检查和维修、养护，发现建筑幕墙或者外墙外保温系统存在破损、脱落等安全隐患的，应当采取相应防护措施。
+-/
+
+/- 全文。责任人检查维修养护幕墙外保温，发现隐患采取防护措施。 -/
+def exteriorBuildingDuty24 (responsiblePerson curtainWall externalInsulation inspectsMaintains hazardsFound protectionTaken : Bool) : Bool := responsiblePerson && (curtainWall || externalInsulation) && (inspectsMaintains && (!hazardsFound || protectionTaken))
+theorem exteriorBuildingDuty24Positive : exteriorBuildingDuty24 true false true true true true = true := rfl
+example : exteriorBuildingDuty24 true false true true true true = true := rfl
+example : exteriorBuildingDuty24 true false true true true false = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市房屋使用安全管理条例».Extra24

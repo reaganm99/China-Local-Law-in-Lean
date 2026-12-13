@@ -57,3 +57,27 @@ example : committeePurchasePriority true true true true true = true := by decide
 example : committeePurchasePriority true true true false true = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波国家高新技术产业开发区条例»
+
+
+/- 《宁波国家高新技术产业开发区条例》
+宁波市人民代表大会常务委员会 · 国家库快照版本 2c90e5b9692e82530169c23dc8d86bc8
+https://flk.npc.gov.cn/detail?id=2c90e5b9692e82530169c23dc8d86bc8
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波国家高新技术产业开发区条例».Extra7
+
+/- 原文
+第七条　市场监督管理、税务、公安、海关、出入境检验检疫、质量技术监督等行政管理部门可以根据需要在高新区设立派出机构或者派出工作人员。
+-/
+
+/- 行政部门派出机构或人员的权限。所列行政管理部门可根据需要在高新区设立派出机构或派出工作人员 -/
+def dispatchToDevelopmentZonePermitted (coveredAdministrativeDepartment demonstratedNeed inHighTechZone branchOffice dispatchedStaff : Bool) : Bool :=
+  coveredAdministrativeDepartment && demonstratedNeed && inHighTechZone && (branchOffice || dispatchedStaff)
+
+theorem dispatchToDevelopmentZonePermittedBoundary :
+    dispatchToDevelopmentZonePermitted true true true true true = true ∧ dispatchToDevelopmentZonePermitted true true false true true = false := by decide
+
+example : dispatchToDevelopmentZonePermitted true true true true true = true := by decide
+example : dispatchToDevelopmentZonePermitted true true false true true = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波国家高新技术产业开发区条例».Extra7

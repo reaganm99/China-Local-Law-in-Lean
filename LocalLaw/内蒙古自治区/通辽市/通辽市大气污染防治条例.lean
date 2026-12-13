@@ -65,3 +65,28 @@ example : prohibitedFoodProject .other true true true true = false := by decide
 example : prohibitedFoodProject .residential false true false false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«通辽市».«通辽市大气污染防治条例»
+
+
+/- 《通辽市大气污染防治条例》
+通辽市人民代表大会常务委员会 · 索引公布日 2026-08-06，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0570166b03815
+-/
+
+namespace LocalLaw.«内蒙古自治区».«通辽市».«通辽市大气污染防治条例».Extra21
+
+/- 原文
+第二十一条　在实行城市化管理的区域和城乡接合部推行以集中供热为主，因地制宜实施煤改气、煤改电或者其他分散式取暖为辅的清洁取暖工程。
+在农村牧区有序推进煤改电、煤改气、集中供热等清洁取暖工程。
+-/
+
+/- 城乡清洁取暖推进范围。城市化区域及城乡接合部以集中供热为主，农村牧区有序推进条列清洁取暖工程 -/
+def cleanHeatingRegionalPolicy (urbanizedArea urbanRuralFringe prioritizesCentralHeating ruralOrPastoral eligibleCleanHeatingProject : Bool) : Bool :=
+  ((urbanizedArea || urbanRuralFringe) && prioritizesCentralHeating) || (ruralOrPastoral && eligibleCleanHeatingProject)
+
+theorem cleanHeatingRegionalPolicyBoundary :
+    cleanHeatingRegionalPolicy true true true true true = true ∧ cleanHeatingRegionalPolicy true true false true false = false := by decide
+
+example : cleanHeatingRegionalPolicy true true true true true = true := by decide
+example : cleanHeatingRegionalPolicy true true false true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«通辽市».«通辽市大气污染防治条例».Extra21

@@ -41,3 +41,23 @@ example : satisfiesResidentialFacilityTiming true true false true = false := by 
 example : satisfiesResidentialFacilityTiming false false false false = true := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市城乡规划条例»
+
+
+/- 《包头市城乡规划条例》
+包头市人民代表大会常务委员会 · 索引公布日 2024-06-06，施行日 2024-06-06
+https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190917dc863061f
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市城乡规划条例».Extra42
+
+/- 原文
+第四十二条　规划条件应当包括：出让地块的位置、界限、面积、使用性质、容积率、建筑密度、建筑高度、日照要求、绿地率、停车位指标、主要出入口方位、道路控制点标高、各类规划控制线、必须配置的基础设施、公共服务设施等内容。
+-/
+
+/- 全文。规划条件必须载明位置界限面积、用途强度、建筑日照、绿地停车、出入口标高、控制线及配套。 -/
+def parcelPlanningConditions42 (parcelPositionBoundaryArea useAndIntensity heightAndSunlight greenAndParking accessAndRoadLevels controlLines requiredInfrastructureServices : Bool) : Bool := parcelPositionBoundaryArea && useAndIntensity && heightAndSunlight && greenAndParking && accessAndRoadLevels && controlLines && requiredInfrastructureServices
+theorem parcelPlanningConditions42Positive : parcelPlanningConditions42 true true true true true true true = true := rfl
+example : parcelPlanningConditions42 true true true true true true true = true := rfl
+example : parcelPlanningConditions42 true true true true true false true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市城乡规划条例».Extra42

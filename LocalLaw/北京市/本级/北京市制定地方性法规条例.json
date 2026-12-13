@@ -44,6 +44,22 @@
       "claim": "即使已说明理由并报告，缺少主任会议同意也不能依本条终止审议。",
       "theorem": "LocalLaw.北京市.地方立法程序.withdrawalWithoutConsentDoesNotTerminateReview",
       "text": "第四十八条　列入常务委员会会议议程的法规案，在交付表决前，提案人要求撤回的，应当说明理由，经主任会议同意，并向常务委员会报告，对该法规案的审议即行终止。"
+    },
+    {
+      "number": 14,
+      "part": "立法规划项目三类",
+      "rule": "任期内完成、条件成熟时制定修改及按需制定修改废止解释均纳入规划范围",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市制定地方性法规条例».Extra14.legislativeProgramProjectCategoryBoundary",
+      "text": "第十四条　立法规划项目分为任期内完成制定、修改的法规，条件成熟时制定、修改的法规，以及根据情况和需要适时制定、修改、废止或者解释的法规。"
+    },
+    {
+      "number": 15,
+      "part": "年度立法计划项目类别",
+      "rule": "含审议立项论证调研，按需含预案研究后评估及法规清理",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市制定地方性法规条例».Extra14.annualLegislativePlanClassificationBoundary",
+      "text": "第十五条　年度立法计划分为审议、立项论证、调研论证项目，以及根据需要安排的预案研究、立法后评估项目和法规清理工作。"
     }
   ]
 }

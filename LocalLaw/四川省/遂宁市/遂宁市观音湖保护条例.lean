@@ -73,3 +73,30 @@ example : lakeCommencementRule 20200102 = true := by decide
 example : lakeCommencementRule 20191231 = false := by decide
 
 end LocalLaw.«四川省».«遂宁市».«遂宁市观音湖保护条例»
+
+
+/- 《遂宁市观音湖保护条例》
+遂宁市人民代表大会常务委员会 · 索引公布日 2026-07-31，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0427d927f0ea2
+-/
+
+namespace LocalLaw.«四川省».«遂宁市».«遂宁市观音湖保护条例».Extra21
+
+/- 原文
+第二十一条　禁止在观音湖保护范围内实施破坏植被、违法砍伐树木、违法猎捕和随意放生野生动物、随意引进外来物种等行为。
+-/
+
+/- 保护范围内禁止行为。观音湖保护范围内禁止破坏植被、违法砍伐和猎捕、随意放生野生动物、随意引进外来物种等行为。 -/
+inductive LakeConduct where
+  | vegetationDamage | unlawfulLogging | unlawfulHunting | arbitraryWildlifeRelease
+  | arbitraryAlienSpeciesIntroduction | similarCoveredConduct | other
+  deriving DecidableEq
+def guanyinLakeConductBanned (withinProtectedArea : Bool) (conduct : LakeConduct) : Bool :=
+  withinProtectedArea && (conduct != .other)
+theorem guanyinLakeLoggingProhibitionIff (withinProtectedArea : Bool) :
+    guanyinLakeConductBanned withinProtectedArea .unlawfulLogging = true ↔ withinProtectedArea = true := by
+  cases withinProtectedArea <;> decide
+example : guanyinLakeConductBanned true .vegetationDamage = true := by decide
+example : guanyinLakeConductBanned false .vegetationDamage = false := by decide
+
+end LocalLaw.«四川省».«遂宁市».«遂宁市观音湖保护条例».Extra21

@@ -43,3 +43,27 @@ example : recognitionAndRewardRequired true false true false true true = true :=
 example : recognitionAndRewardRequired false true false true false true = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«开都河流域生态环境保护条例»
+
+
+/- 《开都河流域生态环境保护条例》
+巴音郭楞蒙古自治州人民代表大会常务委员会 · 索引公布日 2019-04-26，施行日 2019-06-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016a9c3170a00a61
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«开都河流域生态环境保护条例».Extra17
+
+/- 原文
+第十七条　禁止向流域内水体倾倒矿渣、有毒有害物质、垃圾、农业投入品废弃物以及其他污染水体的废弃物，禁止向水体丢弃禽畜动物尸体和排放油类或者含病原体的污水及残液。
+-/
+
+/- 开都河流域水体污染禁令。禁止向流域水体倾倒条示污染废弃物、丢弃禽畜尸体或排放油类和所列污水 -/
+def kaiduWaterDisposalProhibition (basinWaterBody dumping listedPollutingWaste discardsLivestockCarcass discharge listedPollutingLiquid : Bool) : Bool :=
+  basinWaterBody && ((dumping && listedPollutingWaste) || discardsLivestockCarcass || (discharge && listedPollutingLiquid))
+
+theorem kaiduWaterDisposalProhibitionBoundary :
+    kaiduWaterDisposalProhibition true true true true true true = true ∧ kaiduWaterDisposalProhibition false true true true true true = false := by decide
+
+example : kaiduWaterDisposalProhibition true true true true true true = true := by decide
+example : kaiduWaterDisposalProhibition false true true true true true = false := by decide
+
+end LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«开都河流域生态环境保护条例».Extra17

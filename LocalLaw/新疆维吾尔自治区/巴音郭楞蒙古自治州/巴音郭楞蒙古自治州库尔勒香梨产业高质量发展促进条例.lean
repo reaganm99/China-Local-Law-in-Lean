@@ -56,3 +56,34 @@ example : ¬ approvedOperatorMarking true true false false false false := by
   cases h rfl rfl
 
 end LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例»
+
+
+/- 《巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例》
+巴音郭楞蒙古自治州人民代表大会常务委员会 · 索引公布日 2023-08-18，施行日 2023-08-18
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a82c0e17c2015
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例».Extra21
+
+/- 原文
+第二十一条　库尔勒香梨种植者应当采取下列措施提升果品质量：
+（一）建立健全防护林网；
+（二）改造低产低效果园，推行先进栽培模式；
+（三）科学配置授粉树；
+（四）加强树体管理，合理疏果；
+（五）果园生草、深施肥、增施有机肥、化肥减量增效等；
+（六）农业防控、物理防控、理化诱控、生态调控和科学用药相结合的绿色有害生物防控；
+（七）根据果品成熟度，确定采收期。
+-/
+
+/- 香梨种植者的果品质量责任。库尔勒香梨种植者须履行所列质量措施，其中包括改造低产低效果园并依成熟度确定采收期 -/
+def pearGrowerQualityResponsibility (korlaPearGrower lowYieldOrEfficiencyOrchard orchardRenovation harvestPeriodBasedOnMaturity : Bool) : Bool :=
+  korlaPearGrower && (!lowYieldOrEfficiencyOrchard || orchardRenovation) && harvestPeriodBasedOnMaturity
+
+theorem pearGrowerQualityResponsibilityBoundary :
+    pearGrowerQualityResponsibility true true true true = true ∧ pearGrowerQualityResponsibility true true true false = false := by decide
+
+example : pearGrowerQualityResponsibility true true true true = true := by decide
+example : pearGrowerQualityResponsibility true true true false = false := by decide
+
+end LocalLaw.«新疆维吾尔自治区».«巴音郭楞蒙古自治州».«巴音郭楞蒙古自治州库尔勒香梨产业高质量发展促进条例».Extra21

@@ -72,3 +72,31 @@ example : meetsHouseholdPigCount 9 = false := by decide
 example : meetsHouseholdPigCount 501 = false := by decide
 
 end LocalLaw.«江西省».«新余市».«新余市畜禽养殖污染防治条例»
+
+
+/- 《新余市畜禽养殖污染防治条例》
+新余市人民代表大会常务委员会 · 索引公布日 2018-08-01，施行日 2018-09-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601657accd0e90c89
+-/
+
+namespace LocalLaw.«江西省».«新余市».«新余市畜禽养殖污染防治条例».Extra15
+
+/- 原文
+第十五条　染疫畜禽以及染疫畜禽排泄物、染疫畜禽产品、病死或者死因不明的畜禽尸体等病害畜禽养殖废弃物，应当按照有关法律、法规和国务院农牧主管部门的规定，进行无害化处理，不得随意处置。
+-/
+
+/- 法定处置责任。染疫畜禽及相关废弃物、病死或死因不明畜禽尸体应按法律法规和农牧主管部门规定无害化处理，禁止随意处置。 -/
+inductive LivestockWaste where
+  | infectedAnimal | infectedAnimalExcrement | infectedAnimalProduct | deceasedFromDisease
+  | unknownCauseOfDeath | otherCoveredHazardousWaste | unrelated
+  deriving DecidableEq
+def livestockWasteComplies (category : LivestockWaste) (lawfullyTreated arbitraryDisposal : Bool) : Bool :=
+  (category == .unrelated) || (lawfullyTreated && !arbitraryDisposal)
+theorem unknownCauseLivestockWasteIff (lawfullyTreated arbitraryDisposal : Bool) :
+    livestockWasteComplies .unknownCauseOfDeath lawfullyTreated arbitraryDisposal = true ↔
+    lawfullyTreated = true ∧ arbitraryDisposal = false := by
+  cases lawfullyTreated <;> cases arbitraryDisposal <;> decide
+example : livestockWasteComplies .infectedAnimalProduct true false = true := by decide
+example : livestockWasteComplies .infectedAnimalProduct true true = false := by decide
+
+end LocalLaw.«江西省».«新余市».«新余市畜禽养殖污染防治条例».Extra15

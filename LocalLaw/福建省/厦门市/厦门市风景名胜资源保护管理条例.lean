@@ -37,3 +37,31 @@ example : ¬ EnclosureChargeProhibited true true true := by
   decide
 
 end LocalLaw.«福建省».«厦门市».«厦门市风景名胜资源保护管理条例»
+
+
+/- 《厦门市风景名胜资源保护管理条例》
+厦门市人民代表大会常务委员会 · 索引公布日 2018-10-15，施行日 2018-11-01
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff5234a64e8
+-/
+
+namespace LocalLaw.«福建省».«厦门市».«厦门市风景名胜资源保护管理条例».Extra24
+
+/- 原文
+第二十四条　风景名胜资源保护范围内部队的非军事设施的新建、改建和扩建，按照本条例执行。
+-/
+
+/- 风景资源条例适用范围。在资源保护范围内，部队非军事设施新建、改建、扩建均依本条例。 -/
+inductive FacilityProject where
+  | newConstruction | renovation | extension | other
+  deriving DecidableEq
+def protectedScenicFacilityRulesApply (withinProtectedArea militaryOwned nonMilitaryFacility : Bool)
+    (project : FacilityProject) : Bool :=
+  withinProtectedArea && militaryOwned && nonMilitaryFacility && (project != .other)
+theorem nonMilitaryFacilityRenovationIff (withinProtectedArea militaryOwned nonMilitaryFacility : Bool) :
+    protectedScenicFacilityRulesApply withinProtectedArea militaryOwned nonMilitaryFacility .renovation = true ↔
+    withinProtectedArea = true ∧ militaryOwned = true ∧ nonMilitaryFacility = true := by
+  simp [protectedScenicFacilityRulesApply, Bool.and_eq_true, and_assoc]
+example : protectedScenicFacilityRulesApply true true true .extension = true := by decide
+example : protectedScenicFacilityRulesApply true true false .extension = false := by decide
+
+end LocalLaw.«福建省».«厦门市».«厦门市风景名胜资源保护管理条例».Extra24

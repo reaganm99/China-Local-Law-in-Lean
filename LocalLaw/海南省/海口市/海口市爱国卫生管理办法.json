@@ -1,0 +1,17 @@
+{
+  "title": "海口市爱国卫生管理办法",
+  "authority": "海口市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc61277793016127fd35d13e3d",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fd35d13e3d",
+  "total": 55,
+  "articles": [
+    {
+      "number": 40,
+      "part": "媒体舆论监督",
+      "rule": "媒体通过曝光栏、主题报道等形式监督爱国卫生工作。",
+      "claim": "从事主题报道的媒体属于本条列明监督形式。",
+      "theorem": "LocalLaw.«海南省».«海口市».«海口市爱国卫生管理办法».thematicReportingForOversight",
+      "text": "第四十条　 报刊、广播、电视、网站等媒体通过设立媒体曝光栏、开展主题宣传报道等形式，对爱国卫生工作进行舆论监督。"
+    }
+  ]
+}

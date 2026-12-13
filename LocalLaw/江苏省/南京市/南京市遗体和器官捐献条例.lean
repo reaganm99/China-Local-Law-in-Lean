@@ -42,3 +42,23 @@ example : timelyProcessingRequired false false true = false := by decide
 example : timelyProcessingRequired true false false = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市遗体和器官捐献条例»
+
+
+/- 《南京市遗体和器官捐献条例》
+南京市人民代表大会常务委员会 · 索引公布日 2015-10-13
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4b0560587
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市遗体和器官捐献条例».Extra37
+
+/- 原文
+第三十七条　捐献登记证书（卡）、捐献证明和荣誉证书，由市红十字会统一印制。
+-/
+
+/- 全文。捐献登记证卡、证明和荣誉证书由市红十字会统一印制。 -/
+def donationDocumentPrinter37 (municipalRedCross registrationCard donationProof honorCertificate unifiedPrinting : Bool) : Bool := municipalRedCross && (registrationCard || donationProof || honorCertificate) && unifiedPrinting
+theorem donationDocumentPrinter37Positive : donationDocumentPrinter37 true false false true true = true := rfl
+example : donationDocumentPrinter37 true false false true true = true := rfl
+example : donationDocumentPrinter37 false false false true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市遗体和器官捐献条例».Extra37

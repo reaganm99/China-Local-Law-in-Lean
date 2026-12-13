@@ -55,3 +55,37 @@ example : ¬ meetingRecordConfirmed 1 true true true false := by
   decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市企业工资集体协商条例»
+
+
+/- 《宁波市企业工资集体协商条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2014-04-10，施行日 2014-05-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161f3ff361f1ab2
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市企业工资集体协商条例».Extra23
+
+/- 原文
+第二十三条　协商双方可以就下列事项进行协商：
+（一）工资分配制度、工资标准、工资分配形式和最低工资；
+（二）职工平均工资水平及其调整幅度；
+（三）劳动定额和计件单价;
+（四）工资支付办法；
+（五）加班加点工资以及津贴、补贴标准和奖金分配办法；
+（六）试用期及病、事假等期间的工资待遇；
+（七）双方确定的其他协商事项。
+-/
+
+/- 集体协商事项。工资制度、工资水准、计量定额、支付办法、加班津贴奖金与试用病事假待遇可协商，其他事项由双方确定。 -/
+inductive BargainingTopic where
+  | wageSystemsAndMinimum | averageWages | quotasAndPieceRates | payment | overtimeAllowanceBonus
+  | probationAndLeave | other
+def wageTopicCanBeNegotiated (topic : BargainingTopic) (mutuallyAgreed : Bool) : Bool :=
+  match topic with
+  | .other => mutuallyAgreed
+  | _ => true
+theorem otherNingboWageTopicsIff (mutuallyAgreed : Bool) :
+    wageTopicCanBeNegotiated .other mutuallyAgreed = true ↔ mutuallyAgreed = true := by rfl
+example : wageTopicCanBeNegotiated .payment false = true := by decide
+example : wageTopicCanBeNegotiated .other false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市企业工资集体协商条例».Extra23

@@ -38,3 +38,24 @@ example : vehicleEntryBar true false false false = true := rfl
 example : vehicleEntryBar true false false true = false := rfl
 
 end LocalLaw.«江苏省».«南京市».«南京市雨花台烈士陵园保护条例»
+
+
+/- 《南京市雨花台烈士陵园保护条例》
+南京市人民代表大会常务委员会 · 索引公布日 2022-01-24，施行日 2022-04-05
+https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017efb670e3a6e30
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市雨花台烈士陵园保护条例».Extra22
+
+/- 原文
+第二十二条　雨花英烈的事迹展示了中国共产党人的崇高理想信念、高尚道德情操、为民牺牲的大无畏精神，是党和国家的宝贵财富。
+本市将宣传和弘扬雨花英烈事迹与精神作为社会主义精神文明建设的重要内容，树立崇尚英雄、缅怀先烈的良好风尚，激发社会公众爱党爱国爱社会主义的情怀。
+-/
+
+/- 第二款。本市将宣传雨花英烈事迹精神纳入精神文明建设。 -/
+def memorialCivicEducation22 (municipality yuhuaMartyrHistory civicCivilizationProgram : Bool) : Bool := municipality && yuhuaMartyrHistory && civicCivilizationProgram
+theorem memorialCivicEducation22Positive : memorialCivicEducation22 true true true = true := rfl
+example : memorialCivicEducation22 true true true = true := rfl
+example : memorialCivicEducation22 true true false = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市雨花台烈士陵园保护条例».Extra22

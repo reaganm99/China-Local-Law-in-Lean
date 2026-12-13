@@ -48,3 +48,27 @@ example : amendmentProcedureSatisfied true true = true := by decide
 example : amendmentProcedureSatisfied false true = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市地下空间规划管理条例»
+
+
+/- 《大同市地下空间规划管理条例》
+大同市人民代表大会常务委员会 · 索引公布日 2024-04-01，施行日 2024-04-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f5c62e7313e93
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市地下空间规划管理条例».Extra20
+
+/- 原文
+第二十条　兼顾人民防空要求的单建式地下空间应当修建不低于地下总建筑面积百分之三十的人民防空工程。
+-/
+
+/- 单建式地下空间的配建比例。兼顾人民防空要求的单建式地下空间依法安排不低于地下总建筑面积百分之三十的配建面积 -/
+def legalAllocationRatioMet (coveredStandAloneProject : Bool) (totalArea allocatedArea : Nat) : Bool :=
+  coveredStandAloneProject && decide (0 < totalArea ∧ 30 * totalArea ≤ 100 * allocatedArea)
+
+theorem legalAllocationRatioBoundary :
+    legalAllocationRatioMet true 100 30 = true ∧ legalAllocationRatioMet true 100 29 = false := by decide
+
+example : legalAllocationRatioMet true 100 31 = true := by decide
+example : legalAllocationRatioMet false 100 30 = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市地下空间规划管理条例».Extra20

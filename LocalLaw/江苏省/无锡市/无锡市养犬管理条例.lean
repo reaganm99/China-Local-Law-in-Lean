@@ -66,3 +66,31 @@ example : managementFeeStandardStepsComplete true true false = false ∧
     managementFeeRevenueStepsComplete true false true = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市养犬管理条例»
+
+
+/- 《无锡市养犬管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2010-12-11，施行日 2008-03-01
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612888fea34003
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市养犬管理条例».Extra33
+
+/- 原文
+第三十三条　卫生行政管理部门负责人用狂犬病疫苗的供应；做好人用狂犬病疫苗注射和狂犬病患者诊治以及人患狂犬病疫情预防监控的管理工作。
+-/
+
+/- 卫生部门行政职责。主管部门负责疫苗供应、接种与诊治管理，管理人患狂犬病疫情预防监控。 -/
+def rabiesHealthAuthorityResponsibilities (vaccineSupply managesVaccination managesDiagnosisAndCare managesPreventionAndMonitoring : Bool) : Bool :=
+  vaccineSupply && managesVaccination && managesDiagnosisAndCare && managesPreventionAndMonitoring
+
+theorem rabiesHealthAuthorityResponsibilitiesIff (vaccineSupply managesVaccination managesDiagnosisAndCare managesPreventionAndMonitoring : Bool) :
+    rabiesHealthAuthorityResponsibilities vaccineSupply managesVaccination managesDiagnosisAndCare managesPreventionAndMonitoring = true ↔ vaccineSupply = true ∧ managesVaccination = true ∧ managesDiagnosisAndCare = true ∧ managesPreventionAndMonitoring = true := by
+  simp [rabiesHealthAuthorityResponsibilities, Bool.and_eq_true, and_assoc]
+
+example : rabiesHealthAuthorityResponsibilities true true true true = true := by decide
+example : rabiesHealthAuthorityResponsibilities false true true true = false := by decide
+example : rabiesHealthAuthorityResponsibilities true false true true = false := by decide
+example : rabiesHealthAuthorityResponsibilities true true false true = false := by decide
+example : rabiesHealthAuthorityResponsibilities true true true false = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市养犬管理条例».Extra33

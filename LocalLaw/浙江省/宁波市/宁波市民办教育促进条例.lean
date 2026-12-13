@@ -49,3 +49,30 @@ example : localExamEligible false true true true false true = false := by decide
 example : localExamEligible true true true false false true = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市民办教育促进条例»
+
+
+/- 《宁波市民办教育促进条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2006-10-26
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280aa8334be5
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市民办教育促进条例».Extra19
+
+/- 原文
+第十九条　民办学校的教职工在资格认定、专业技术职务评定、业务培训、表彰奖励、教龄和工龄计算、社会活动等方面，依法享有与公办学校教职工同等的权利。
+-/
+
+/- 民办教职工同等权利。资格、职务、培训、奖励、教龄工龄和社会活动等方面，民办和公办教职工同等。 -/
+inductive FacultyRightCategory where
+  | qualification | professionalRank | training | recognition | teachingAndServiceYears | socialActivity
+  | similar | unrelated
+  deriving DecidableEq
+def sameFacultyRights (privateSchoolEmployee : Bool) (category : FacultyRightCategory) : Bool :=
+  privateSchoolEmployee && (category != .unrelated)
+theorem privateFacultyTrainingEqualityIff (privateSchoolEmployee : Bool) :
+    sameFacultyRights privateSchoolEmployee .training = true ↔ privateSchoolEmployee = true := by
+  cases privateSchoolEmployee <;> decide
+example : sameFacultyRights true .recognition = true := by decide
+example : sameFacultyRights true .unrelated = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市民办教育促进条例».Extra19

@@ -41,3 +41,27 @@ example : reselectionCompliant true 5 = false := by decide
 example : reselectionCompliant false 8 = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市市政公用事业特许经营条例»
+
+
+/- 《杭州市市政公用事业特许经营条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2007-04-02
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec99982c51
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市市政公用事业特许经营条例».Extra9
+
+/- 原文
+第九条　社会公众享有对特许经营的知情权和监督权，对侵害公众合法权益的行为有权进行投诉、举报。
+-/
+
+/- 知情监督和投诉举报权。公众享有特许经营知情监督权，对侵害公众合法权益的行为有权投诉举报 -/
+def publicFranchiseComplaintRight (memberOfPublic concessionActivity infringementOfPublicLegitimateInterest : Bool) : Bool :=
+  memberOfPublic && concessionActivity && infringementOfPublicLegitimateInterest
+
+theorem publicFranchiseComplaintRightBoundary :
+    publicFranchiseComplaintRight true true true = true ∧ publicFranchiseComplaintRight true true false = false := by decide
+
+example : publicFranchiseComplaintRight true true true = true := by decide
+example : publicFranchiseComplaintRight true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市市政公用事业特许经营条例».Extra9

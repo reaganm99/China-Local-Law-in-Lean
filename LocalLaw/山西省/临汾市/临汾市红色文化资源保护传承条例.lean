@@ -52,3 +52,33 @@ example : resourceAccessMet false true true false false = false := rfl
 example : resourceAccessMet true true false true true = false := rfl
 
 end LocalLaw.«山西省».«临汾市».«临汾市红色文化资源保护传承条例»
+
+
+/- 《临汾市红色文化资源保护传承条例》
+临汾市人民代表大会常务委员会 · 索引公布日 2023-01-11，施行日 2023-03-01
+https://flk.npc.gov.cn/detail?id=ff80818186024df301860adbb58631d8
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市红色文化资源保护传承条例».Extra11
+
+/- 原文
+第十一条　列入市、县（市、区）保护名录的不可移动红色文化资源，自核定公布之日起一年内，由核定公布该资源的人民政府根据其历史和现实状况，合理划定保护范围，依法批准后，由文化和旅游、退役军人事务部门会同规划和自然资源部门划定建设控制地带并公布。
+-/
+
+/- 保护范围及建设控制地带。入册的不可移动资源由核定公布的本级政府在核定公布后一年内合理划定保护范围；依法批准后由文旅、退役军人事务部门会同规划自然资源部门划定并公布建设控制区。 -/
+def designationTimely (publicationDate oneYearDeadline designationDate : Nat) : Bool :=
+  decide (publicationDate ≤ designationDate ∧ designationDate ≤ oneYearDeadline)
+
+def constructionControlProcedure (approved culturalTourism veterans planningResources publishes : Bool) : Bool :=
+  approved && culturalTourism && veterans && planningResources && publishes
+
+theorem redResourceDesignationDeadline (publicationDate oneYearDeadline designationDate : Nat) :
+    designationTimely publicationDate oneYearDeadline designationDate = true ↔
+    publicationDate ≤ designationDate ∧ designationDate ≤ oneYearDeadline := by
+  simp [designationTimely]
+
+example : designationTimely 10 375 375 = true := by decide
+example : designationTimely 10 375 376 = false := by decide
+example : constructionControlProcedure false true true true true = false := by decide
+
+end LocalLaw.«山西省».«临汾市».«临汾市红色文化资源保护传承条例».Extra11

@@ -208,3 +208,27 @@ example : policeHandlingOfObstruction true true = true := by decide
 example : policeHandlingOfObstruction true false = false := by decide
 
 end LocalLaw.«甘肃省».«金昌市».«金昌市文明行为促进条例»
+
+
+/- 《金昌市文明行为促进条例》
+金昌市人民代表大会常务委员会 · 索引公布日 2026-08-07，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a03d34ce3566b8
+-/
+
+namespace LocalLaw.«甘肃省».«金昌市».«金昌市文明行为促进条例».Extra27
+
+/- 原文
+第二十七条　鼓励支持无偿献血、捐献人体细胞、人体组织、人体器官、遗体，保障无偿献血、捐献者本人及其亲属依法享受优待和礼遇。
+-/
+
+/- 捐献者及亲属的依法优待。无偿献血或其他所列捐献的本人及亲属依法享受优待和礼遇 -/
+def bloodAndOtherDonorPreference (unpaidBloodDonation listedNonBloodDonation donor donorRelative statutoryConditionsMet : Bool) : Bool :=
+  (unpaidBloodDonation || listedNonBloodDonation) && (donor || donorRelative) && statutoryConditionsMet
+
+theorem bloodAndOtherDonorPreferenceBoundary :
+    bloodAndOtherDonorPreference true true true true true = true ∧ bloodAndOtherDonorPreference true true true true false = false := by decide
+
+example : bloodAndOtherDonorPreference true true true true true = true := by decide
+example : bloodAndOtherDonorPreference true true true true false = false := by decide
+
+end LocalLaw.«甘肃省».«金昌市».«金昌市文明行为促进条例».Extra27

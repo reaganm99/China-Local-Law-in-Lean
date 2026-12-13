@@ -39,3 +39,27 @@ example : complaintDutiesMet true true true = true := by decide
 example : complaintDutiesMet true true false = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市爱国卫生条例»
+
+
+/- 《石家庄市爱国卫生条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2022-04-02，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff808181806420f3018068fc147e0ecf
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市爱国卫生条例».Extra40
+
+/- 原文
+第四十条　本条例所称病媒生物,是指能直接或者间接传播人类疾病,危害、威胁人类健康的生物,包括鼠、蚊、蝇、蟑螂等有害生物。
+-/
+
+/- 病媒生物术语的范围。直接间接传播人类疾病并危害威胁健康的生物属本条术语 -/
+def vectorDefinition (organism directHumanDiseaseTransmission indirectHumanDiseaseTransmission harmsOrThreatensHumanHealth : Bool) : Bool :=
+  organism && (directHumanDiseaseTransmission || indirectHumanDiseaseTransmission) && harmsOrThreatensHumanHealth
+
+theorem vectorDefinitionBoundary :
+    vectorDefinition true true true true = true ∧ vectorDefinition true true true false = false := by decide
+
+example : vectorDefinition true true true true = true := by decide
+example : vectorDefinition true true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市爱国卫生条例».Extra40

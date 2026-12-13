@@ -52,3 +52,23 @@ example : isLargeCommercialComplex 2 50000 true true false = false := by decide
 example : isLargeCommercialComplex 1 70000 true true true = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市消防条例»
+
+
+/- 《南京市消防条例》
+南京市人民代表大会常务委员会 · 索引公布日 2025-02-08，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff80818194a5cf29019541042f6d1cdc
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市消防条例».Extra14
+
+/- 原文
+第十四条　市、区人民政府和江北新区管理机构有关部门按照各自职责，督促本行业、本系统有关单位落实消防安全主体责任并实行行业消防安全标准化管理，开展针对性消防安全检查。对消防安全管理职责不明确的领域和事项，市、区人民政府和江北新区管理机构及时明确管理部门或者协调落实管理责任。
+-/
+
+/- 第二句。消防职责不明时市区政府或江北新区管理机构须明确管理部门或协调落实。 -/
+def clarifyFireDuty14 (cityGovernment districtGovernment jiangbeiAdministration unclearDuty departmentDesignated coordination : Bool) : Bool := (cityGovernment || districtGovernment || jiangbeiAdministration) && unclearDuty && (departmentDesignated || coordination)
+theorem clarifyFireDuty14Positive : clarifyFireDuty14 false false true true false true = true := rfl
+example : clarifyFireDuty14 false false true true false true = true := rfl
+example : clarifyFireDuty14 false false true false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市消防条例».Extra14

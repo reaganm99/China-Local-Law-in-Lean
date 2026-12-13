@@ -52,3 +52,31 @@ example : managementSystemMeetsCriteria true true true = true := by decide
 example : managementSystemMeetsCriteria true true false = false := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市公安机关警务辅助人员管理规定»
+
+
+/- 《宁波市公安机关警务辅助人员管理规定》
+宁波市人民代表大会常务委员会 · 索引公布日 2020-12-09，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d4301769387c42224d4
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市公安机关警务辅助人员管理规定».Extra5
+
+/- 原文
+第五条　文职辅警依照国家有关规定，协助公安机关人民警察从事行政管理、技术支持、警务保障等工作，主要包括：
+（一）协助开展文书助理、档案管理、接线查询、窗口服务、证件办理、信息采集与录入等行政管理工作；
+（二）协助开展心理咨询、医疗、翻译、计算机网络维护、数据分析、软件研发、安全监测、通讯保障、资金分析、非涉密财务管理、实验室分析等技术支持工作；
+（三）协助开展警用装备保管和维护保养等警务保障工作；
+（四）其他可以由文职辅警协助开展的工作。
+-/
+
+/- 文职辅警的补助性行政工作。文职辅警按国家规定协助人民警察办理列明行政管理事项 -/
+def civilianAdministrativeAssistance (civilianAuxiliary assistsPoliceOfficer listedAdministrativeWork underNationalRules : Bool) : Bool :=
+  civilianAuxiliary && assistsPoliceOfficer && listedAdministrativeWork && underNationalRules
+
+theorem civilianAdministrativeAssistanceBoundary :
+    civilianAdministrativeAssistance true true true true = true ∧ civilianAdministrativeAssistance true true true false = false := by decide
+
+example : civilianAdministrativeAssistance true true true true = true := by decide
+example : civilianAdministrativeAssistance true true true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市公安机关警务辅助人员管理规定».Extra5

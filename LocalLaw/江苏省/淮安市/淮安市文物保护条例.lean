@@ -77,3 +77,27 @@ example : ¬ approvedWorkComplies .relocation
   decide
 
 end LocalLaw.«江苏省».«淮安市».«淮安市文物保护条例»
+
+
+/- 《淮安市文物保护条例》
+淮安市人民代表大会常务委员会 · 索引公布日 2017-12-15，施行日 2018-03-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282caa006fcc
+-/
+
+namespace LocalLaw.«江苏省».«淮安市».«淮安市文物保护条例».Extra21
+
+/- 原文
+第二十一条　在文物保护单位的建设控制地带内，禁止建设、经营危险化学品项目，禁止存储危险化学品以及进行其他可能影响文物保护单位安全、历史风貌及其环境的活动。
+-/
+
+/- 建设控制地带禁止活动。禁止所列危险化学品项目的建设经营和储存，及其他可能影响文物单位安全风貌环境的活动 -/
+def heritageControlAreaProhibition (inConstructionControlZone hazardousChemicalProject hazardousChemicalStorage threatensHeritage : Bool) : Bool :=
+  inConstructionControlZone && (hazardousChemicalProject || hazardousChemicalStorage || threatensHeritage)
+
+theorem heritageControlAreaProhibitionBoundary :
+    heritageControlAreaProhibition true true true true = true ∧ heritageControlAreaProhibition false true true true = false := by decide
+
+example : heritageControlAreaProhibition true true true true = true := by decide
+example : heritageControlAreaProhibition false true true true = false := by decide
+
+end LocalLaw.«江苏省».«淮安市».«淮安市文物保护条例».Extra21

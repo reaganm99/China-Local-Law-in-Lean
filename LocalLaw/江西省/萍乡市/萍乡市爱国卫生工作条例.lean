@@ -38,3 +38,27 @@ example : officeStaffing true true = true := by decide
 example : officeStaffing true false = false := by decide
 
 end LocalLaw.«江西省».«萍乡市».«萍乡市爱国卫生工作条例»
+
+
+/- 《萍乡市爱国卫生工作条例》
+萍乡市人民代表大会常务委员会 · 索引公布日 2024-04-08，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f577e52ec09a1
+-/
+
+namespace LocalLaw.«江西省».«萍乡市».«萍乡市爱国卫生工作条例».Extra16
+
+/- 原文
+第十六条　从事病媒生物预防控制服务的专业机构提供的服务应当符合操作规程，保障人身安全。
+-/
+
+/- 专业机构的规范服务和人身保障义务。从事病媒生物预防控制服务的专业机构应依规提供服务并保障人身安全 -/
+def vectorControlServiceCompliance (professionalProvider vectorControlService followsApplicableRules protectsPersonalSafety : Bool) : Bool :=
+  professionalProvider && vectorControlService && followsApplicableRules && protectsPersonalSafety
+
+theorem vectorControlServiceComplianceBoundary :
+    vectorControlServiceCompliance true true true true = true ∧ vectorControlServiceCompliance true true true false = false := by decide
+
+example : vectorControlServiceCompliance true true true true = true := by decide
+example : vectorControlServiceCompliance true true true false = false := by decide
+
+end LocalLaw.«江西省».«萍乡市».«萍乡市爱国卫生工作条例».Extra16

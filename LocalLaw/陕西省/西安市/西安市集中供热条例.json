@@ -1,0 +1,25 @@
+{
+  "title": "西安市集中供热条例",
+  "authority": "西安市人民代表大会常务委员会",
+  "version": "索引公布日 2021-01-18，施行日 2021-01-18",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80808177e75f88017868778e2319b8",
+  "total": 80,
+  "articles": [
+    {
+      "number": 16,
+      "part": "集中供热管网专项资金用途",
+      "rule": "城市基础设施配套费中管网建设资金专用于集中供热管网建设",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市集中供热条例».heatingNetworkEarmarkedFundsBoundary",
+      "text": "第十六条　城市基础设施配套费中的集中供热管网建设资金，专项用于集中供热管网的建设。"
+    },
+    {
+      "number": 55,
+      "part": "供热主体组织安全评价",
+      "rule": "供热企业或设施管理单位按安全生产需要组织自己负责设施的安全评价",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市集中供热条例».heatingSafetyAssessmentDutyBoundary",
+      "text": "第五十五条　供热企业和供热设施管理单位根据安全生产需要，对其负责的供热设施组织安全评价。"
+    }
+  ]
+}

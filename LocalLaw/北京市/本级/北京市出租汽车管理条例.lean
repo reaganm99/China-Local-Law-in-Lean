@@ -43,3 +43,27 @@ example : taxiComplaintResponseInTime 29 := by decide
 example : ¬ taxiComplaintResponseInTime 31 := by decide
 
 end LocalLaw.«北京市».«出租汽车管理»
+
+
+/- 《北京市出租汽车管理条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161286d53a22bb4
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d53a22bb4
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市出租汽车管理条例».Extra21
+
+/- 原文
+第二十一条　机场、火车站、宾馆、饭店、医院等客运业务较集中的公共场所，其主管部门可根据出租汽车发展规划设立出租汽车营业站，公示站区范围，选派调度员，对出租汽车的营运进行调度和管理。
+-/
+
+/- 客运集中公共场所的出租汽车站权限。主管部门得依发展规划设立营业站，并公示站区设置调度 -/
+def taxiRankAdministrativeAuthorization (competentVenueAuthority publicVenueWithConcentratedPassengerDemand consistentWithTaxiDevelopmentPlan stationBoundariesPublished : Bool) : Bool :=
+  competentVenueAuthority && publicVenueWithConcentratedPassengerDemand && consistentWithTaxiDevelopmentPlan && stationBoundariesPublished
+
+theorem taxiRankAdministrativeAuthorizationBoundary :
+    taxiRankAdministrativeAuthorization true true true true = true ∧ taxiRankAdministrativeAuthorization true true true false = false := by decide
+
+example : taxiRankAdministrativeAuthorization true true true true = true := by decide
+example : taxiRankAdministrativeAuthorization true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市出租汽车管理条例».Extra21

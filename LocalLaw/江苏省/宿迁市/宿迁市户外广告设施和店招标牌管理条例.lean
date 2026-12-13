@@ -79,3 +79,27 @@ example : ¬ UnifiedSignSettingRequired true true true := by
   decide
 
 end LocalLaw.«江苏省».«宿迁市».«宿迁市户外广告设施和店招标牌管理条例»
+
+
+/- 《宿迁市户外广告设施和店招标牌管理条例》
+宿迁市人民代表大会常务委员会 · 索引公布日 2024-12-10，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f093101941ba9de786e30
+-/
+
+namespace LocalLaw.«江苏省».«宿迁市».«宿迁市户外广告设施和店招标牌管理条例».Extra15
+
+/- 原文
+第十五条　申请设置户外广告设施，由载体所有权人或者使用权人提出。
+-/
+
+/- 设置申请人资格。户外广告载体所有权人或使用权人提出设置申请 -/
+def outdoorAdvertisingApplicationStanding (outdoorAdvertisingApplication carrierOwner holderOfUseRight : Bool) : Bool :=
+  outdoorAdvertisingApplication && (carrierOwner || holderOfUseRight)
+
+theorem outdoorAdvertisingApplicationStandingBoundary :
+    outdoorAdvertisingApplicationStanding true true true = true ∧ outdoorAdvertisingApplicationStanding false true true = false := by decide
+
+example : outdoorAdvertisingApplicationStanding true true true = true := by decide
+example : outdoorAdvertisingApplicationStanding false true true = false := by decide
+
+end LocalLaw.«江苏省».«宿迁市».«宿迁市户外广告设施和店招标牌管理条例».Extra15

@@ -48,3 +48,27 @@ example : serviceRequirementsMet true true true true true = true := by decide
 example : serviceRequirementsMet true true true false true = false := by decide
 
 end LocalLaw.«江西省».«南昌市».«南昌市爱国卫生工作条例»
+
+
+/- 《南昌市爱国卫生工作条例》
+南昌市人民代表大会常务委员会 · 索引公布日 2025-04-03，施行日 2025-04-03
+https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c4c154991779
+-/
+
+namespace LocalLaw.«江西省».«南昌市».«南昌市爱国卫生工作条例».Extra39
+
+/- 原文
+第三十九条　本条例所称病媒生物，是指能够将病原体从人或者其他动物传染给人的生物，如老鼠、蚊子、苍蝇、蟑螂、臭虫等。
+-/
+
+/- 病媒生物的规制对象。能将病原体从人或其他动物传染给人的生物属本条范围 -/
+def nanchangVectorDefinition (livingOrganism statutoryTransmissionToHumans humanSource animalSource : Bool) : Bool :=
+  livingOrganism && statutoryTransmissionToHumans && (humanSource || animalSource)
+
+theorem nanchangVectorDefinitionBoundary :
+    nanchangVectorDefinition true true true true = true ∧ nanchangVectorDefinition true false true true = false := by decide
+
+example : nanchangVectorDefinition true true true true = true := by decide
+example : nanchangVectorDefinition true false true true = false := by decide
+
+end LocalLaw.«江西省».«南昌市».«南昌市爱国卫生工作条例».Extra39

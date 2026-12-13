@@ -12,6 +12,30 @@
       "claim": "岗位已依法设立时，忽略有相关经历的人员优先不符合聘用要求。",
       "theorem": "LocalLaw.«河南省».«郑州市».«郑州市社会急救医疗条例».publicBenefitHiringRequiresExperiencePreference",
       "text": "第三十二条　紧急医疗救援机构可依法设立公益性岗位，优先聘用有社会急救医疗工作经历的人员。\n急救人员享有国家规定的补助、津贴和福利待遇，在晋升职称、评优评先时，享受国家和本市规定的优惠政策。"
+    },
+    {
+      "number": 4,
+      "part": "社会急救工作的组织原则",
+      "rule": "统一指挥调度并遵循就近就急合理施救",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河南省».«郑州市».«郑州市社会急救医疗条例».Extra4.emergencyMedicalDispatchPrinciplesBoundary",
+      "text": "第四条　社会急救医疗遵循统一指挥调度，就近、就急、合理施救的原则。"
+    },
+    {
+      "number": 17,
+      "part": "公众急救求助渠道",
+      "rule": "救援机构保障120线路与调度，发现急危重病人可拨打120",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河南省».«郑州市».«郑州市社会急救医疗条例».Extra4.publicEmergencyCallAccessBoundary",
+      "text": "第十七条　紧急医疗救援机构应当设置相应数量的\"120\"呼救线路，配备指挥调度人员，满足公众的急救需求。\n凡发现急、危、重伤病员的，均可以及时拨打\"120\"呼救。"
+    },
+    {
+      "number": 31,
+      "part": "急救医疗遇到障碍时权限",
+      "rule": "急救人员执行任务遇障碍，为挽救生命可依法采取应急措施",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河南省».«郑州市».«郑州市社会急救医疗条例».Extra4.emergencyPersonnelLawfulResponseBoundary",
+      "text": "第三十一条　急救人员在执行急救医疗任务时，如遇到障碍，为挽救生命，可依法采取应急措施。"
     }
   ]
 }

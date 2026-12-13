@@ -38,3 +38,28 @@ example : marketManagementDuties true true true = true := by decide
 example : marketManagementDuties true true false = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市商品交易市场管理条例»
+
+
+/- 《大连市商品交易市场管理条例》
+大连市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127fa1a163ade
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa1a163ade
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市商品交易市场管理条例».Extra32
+
+/- 原文
+第三十二条　有关行政管理部门查处市场商品交易违法行为时，可依法询问有关人员，查阅和复制有关经营凭证，检查物品。
+对与违法行为有直接关系的物品，依法予以查封、扣押或者扣留。
+-/
+
+/- 与违法直接相关物品的行政处置。市场交易违法调查中有权部门依法律可查封扣押扣留直接相关物品 -/
+def marketEvidenceSeizureCondition (competentAuthority dealingWithMarketTradingViolation itemDirectlyRelated lawfulAction : Bool) : Bool :=
+  competentAuthority && dealingWithMarketTradingViolation && itemDirectlyRelated && lawfulAction
+
+theorem marketEvidenceSeizureConditionBoundary :
+    marketEvidenceSeizureCondition true true true true = true ∧ marketEvidenceSeizureCondition true true true false = false := by decide
+
+example : marketEvidenceSeizureCondition true true true true = true := by decide
+example : marketEvidenceSeizureCondition true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市商品交易市场管理条例».Extra32

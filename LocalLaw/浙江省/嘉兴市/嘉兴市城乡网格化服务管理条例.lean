@@ -53,3 +53,51 @@ example : gridPriorityAvailable .publicInstitution true true true = true := rfl
 example : gridPriorityAvailable .stateOwnedEnterprise true false true = false := rfl
 
 end LocalLaw.«浙江省».«嘉兴市».«嘉兴市城乡网格化服务管理条例»
+
+
+/- 《嘉兴市城乡网格化服务管理条例》
+嘉兴市人民代表大会常务委员会 · 索引公布日 2024-01-08，施行日 2024-04-01
+https://flk.npc.gov.cn/detail?id=ff8081818d170bdb018d530651c26381
+-/
+
+namespace LocalLaw.«浙江省».«嘉兴市».«嘉兴市城乡网格化服务管理条例».Extra7
+
+/- 原文
+第七条　网格化服务管理人员一般由网格长、专职网格员、兼职网格员、网格指导员、微网格长等组成。
+网格长负责并统筹协调网格内的服务管理工作。
+专职网格员协助网格长做好信息收集、隐患排查、矛盾调解、走访服务、应急处置、平安宣传等工作。
+兼职网格员协助网格长、专职网格员处理网格内日常事务。
+网格指导员负责指导、督促、协调、参与网格化服务管理工作。
+微网格长承担微网格内的相关任务。
+-/
+
+/- 典型人员和职责。本条列举网格长、专兼职网格员、指导员、微网格长及相应职责。 -/
+inductive GridRole where
+  | chief | fullTimeMember | partTimeMember | advisor | microGridChief
+  deriving DecidableEq
+
+inductive GridDuty where
+  | overseesAndCoordinates
+  | assistsWithInformationRisksMediationVisitsEmergenciesAndOutreach
+  | supportsChiefInRoutineMatters
+  | supportsFullTimeMemberInRoutineMatters
+  | guidesSupervisesCoordinatesAndParticipates
+  | handlesMicroGridTasks
+  deriving DecidableEq
+
+def listedGridDuties : GridRole → List GridDuty
+  | .chief => [.overseesAndCoordinates]
+  | .fullTimeMember => [.assistsWithInformationRisksMediationVisitsEmergenciesAndOutreach]
+  | .partTimeMember => [.supportsChiefInRoutineMatters, .supportsFullTimeMemberInRoutineMatters]
+  | .advisor => [.guidesSupervisesCoordinatesAndParticipates]
+  | .microGridChief => [.handlesMicroGridTasks]
+
+theorem partTimeDuties (duty : GridDuty) :
+    duty ∈ listedGridDuties .partTimeMember ↔
+      duty = .supportsChiefInRoutineMatters ∨ duty = .supportsFullTimeMemberInRoutineMatters := by
+  cases duty <;> decide
+
+example : GridDuty.handlesMicroGridTasks ∈ listedGridDuties .microGridChief := by decide
+example : GridDuty.overseesAndCoordinates ∉ listedGridDuties .fullTimeMember := by decide
+
+end LocalLaw.«浙江省».«嘉兴市».«嘉兴市城乡网格化服务管理条例».Extra7

@@ -1,0 +1,25 @@
+{
+  "title": "青岛市房屋使用安全条例",
+  "authority": "青岛市人民代表大会常务委员会",
+  "version": "索引公布日 2014-11-27",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e0e1811fbc",
+  "total": 50,
+  "articles": [
+    {
+      "number": 13,
+      "part": "全文",
+      "rule": "装修不得损害抗震结构或相邻使用并满足建筑功能。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«青岛市».«青岛市房屋使用安全条例».renovationCompliance13Positive",
+      "text": "第十三条　房屋装修不得破坏房屋的抗震功能和结构安全,并应当符合防火、防水、隔音、卫生、保温等建筑功能的要求,不得影响相邻房屋的正常使用。"
+    },
+    {
+      "number": 49,
+      "part": "全文",
+      "rule": "所列军队、文保、历史建筑及农村自建低层房屋不适用。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山东省».«青岛市».«青岛市房屋使用安全条例».houseSafetyExclusion49Positive",
+      "text": "第四十九条　军队房屋、文物保护单位、历史建筑、农村居民自建的低层房屋管理不适用本条例。"
+    }
+  ]
+}

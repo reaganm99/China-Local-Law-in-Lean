@@ -41,3 +41,27 @@ example : followsExistingLiability true false true true = true := by decide
 example : followsExistingLiability false true true false = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市港口条例»
+
+
+/- 《唐山市港口条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2019-12-06，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc5a5b21b0cce
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市港口条例».Extra17
+
+/- 原文
+第十七条　港口建设项目的安全设施、环境保护设施和职业病防护设施，应当与主体工程同时设计、同时施工、同时投入使用。
+-/
+
+/- 港口建设附属设施的同步建设义务。所列附属设施应当与主体工程同时设计、施工和投入使用 -/
+def portProjectParallelObligations (portConstructionProject coveredAncillaryFacility simultaneousDesign simultaneousConstruction simultaneousUse : Bool) : Bool :=
+  portConstructionProject && coveredAncillaryFacility && simultaneousDesign && simultaneousConstruction && simultaneousUse
+
+theorem portProjectParallelObligationsBoundary :
+    portProjectParallelObligations true true true true true = true ∧ portProjectParallelObligations true true true true false = false := by decide
+
+example : portProjectParallelObligations true true true true true = true := by decide
+example : portProjectParallelObligations true true true true false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市港口条例».Extra17

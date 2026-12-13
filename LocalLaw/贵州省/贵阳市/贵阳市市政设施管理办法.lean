@@ -45,3 +45,23 @@ example : plannedWorkFeeRule true false = some .exempt := rfl
 example : plannedWorkFeeRule false true = none := rfl
 
 end LocalLaw.«贵州省».«贵阳市».«贵阳市市政设施管理办法»
+
+
+/- 《贵阳市市政设施管理办法》
+贵阳市人民代表大会常务委员会 · 索引公布日 2021-06-07，施行日 2021-06-07
+https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d109d07103
+-/
+
+namespace LocalLaw.«贵州省».«贵阳市».«贵阳市市政设施管理办法».Extra30
+
+/- 原文
+第三十条　有毒、有害、含有易燃易爆物质的污水，应当经过净化处理，达到排放标准，方可排入城市下水道。
+-/
+
+/- 行政排放条件。相关污水净化达排放标准后才可入城市下水道。 -/
+def sewageDischargeGate30 (toxic harmful containsFlammableExplosive treated meetsDischargeStandard : Bool) : Bool := (toxic || harmful || containsFlammableExplosive) && treated && meetsDischargeStandard
+theorem sewageDischargeGate30Positive : sewageDischargeGate30 false false true true true = true := rfl
+example : sewageDischargeGate30 false false true true true = true := rfl
+example : sewageDischargeGate30 false false true true false = false := rfl
+
+end LocalLaw.«贵州省».«贵阳市».«贵阳市市政设施管理办法».Extra30

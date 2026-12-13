@@ -45,3 +45,27 @@ example : article28ProcedureFulfilled true true true false true true true true =
 example : article28ProcedureFulfilled true true false true true true false true = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市城市供水用水管理条例»
+
+
+/- 《石家庄市城市供水用水管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2017-12-01，施行日 2018-02-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0162506553bb3511
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市城市供水用水管理条例».Extra47
+
+/- 原文
+第四十七条　新建、改建、扩建的城市供水管道，在投入使用或者与城市公共供水管网系统连接前，应当进行清洗消毒，并经具有相应资质的水质检测机构检测合格后，方可投入使用。
+-/
+
+/- 城市供水管投用前合规条件。新改扩建管道完成投用前法定准备且有资质机构水质检测合格才投用 -/
+def newWaterPipeActivationGate (newChangedOrExpandedWaterPipe requiredPreparations qualifiedTestingInstitution passedWaterQualityTest : Bool) : Bool :=
+  newChangedOrExpandedWaterPipe && requiredPreparations && qualifiedTestingInstitution && passedWaterQualityTest
+
+theorem newWaterPipeActivationGateBoundary :
+    newWaterPipeActivationGate true true true true = true ∧ newWaterPipeActivationGate true true true false = false := by decide
+
+example : newWaterPipeActivationGate true true true true = true := by decide
+example : newWaterPipeActivationGate true true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市城市供水用水管理条例».Extra47

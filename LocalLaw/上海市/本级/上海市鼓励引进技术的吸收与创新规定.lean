@@ -42,3 +42,23 @@ example : eligibleUnderThirdItem false true true true false = false := by decide
 example : eligibleUnderThirdItem true true true true true = false := by decide
 
 end LocalLaw.«上海市».«上海市鼓励引进技术的吸收与创新规定»
+
+
+/- 《上海市鼓励引进技术的吸收与创新规定》
+上海市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161285bad911afd
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161285bad911afd
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市鼓励引进技术的吸收与创新规定».Extra2
+
+/- 原文
+第二条　本规定所称引进技术的吸收与创新（以下简称吸收与创新），是指依法通过贸易、经济技术合作等方式，从国外取得先进技术并通过掌握其设计理论、工艺流程等技术要素，成功地运用于生产经营，以及在此基础上开发新技术、新产品并实现商业化的活动。
+-/
+
+/- 法定活动的界定。依法经贸易合作引进先进境外技术，吸收后用于生产经营，并开发和商业化新技术或产品。 -/
+def importedTechnologyInnovation2 (lawfulImport advancedForeignTechnology throughTradeOrCooperation integratedInOperations derivedNewTechnologyOrProduct commercialized : Bool) : Bool := lawfulImport && advancedForeignTechnology && throughTradeOrCooperation && integratedInOperations && derivedNewTechnologyOrProduct && commercialized
+theorem importedTechnologyInnovation2Positive : importedTechnologyInnovation2 true true true true true true = true := rfl
+example : importedTechnologyInnovation2 true true true true true true = true := rfl
+example : importedTechnologyInnovation2 true true true true true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市鼓励引进技术的吸收与创新规定».Extra2

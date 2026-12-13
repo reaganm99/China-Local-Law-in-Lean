@@ -64,3 +64,31 @@ example : WaiverRequired .admission true true false true false = true := rfl
 example : WaiverRequired .admission true false true false false = false := rfl
 
 end LocalLaw.«浙江省».«宁波市».«宁波市宗教活动场所管理办法»
+
+
+/- 《宁波市宗教活动场所管理办法》
+宁波市人民代表大会常务委员会 · 索引公布日 2021-08-12，施行日 2021-08-12
+https://flk.npc.gov.cn/detail?id=ff8081817b9fa4e9017bbdfe9b225aef
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市宗教活动场所管理办法».Extra14
+
+/- 原文
+第十四条　信教公民的集体宗教活动，一般应当在宗教活动场所内举行，由宗教活动场所、宗教团体或者宗教院校组织，由宗教教职人员或者符合本宗教规定的其他人员主持，按照教义教规进行。
+-/
+
+/- 集体宗教活动通常安排。一般在宗教场所内举行，由所列机构组织，由教职人员或符合宗教规则者主持，并按教义教规进行。 -/
+def ordinaryCollectiveReligiousActivity (insideReligiousVenue organizedByEligibleReligiousBody presidedByQualifiedPerson observesDoctrineAndRules : Bool) : Bool :=
+  insideReligiousVenue && organizedByEligibleReligiousBody && presidedByQualifiedPerson && observesDoctrineAndRules
+
+theorem ordinaryCollectiveReligiousActivityIff (insideReligiousVenue organizedByEligibleReligiousBody presidedByQualifiedPerson observesDoctrineAndRules : Bool) :
+    ordinaryCollectiveReligiousActivity insideReligiousVenue organizedByEligibleReligiousBody presidedByQualifiedPerson observesDoctrineAndRules = true ↔ insideReligiousVenue = true ∧ organizedByEligibleReligiousBody = true ∧ presidedByQualifiedPerson = true ∧ observesDoctrineAndRules = true := by
+  simp [ordinaryCollectiveReligiousActivity, Bool.and_eq_true, and_assoc]
+
+example : ordinaryCollectiveReligiousActivity true true true true = true := by decide
+example : ordinaryCollectiveReligiousActivity false true true true = false := by decide
+example : ordinaryCollectiveReligiousActivity true false true true = false := by decide
+example : ordinaryCollectiveReligiousActivity true true false true = false := by decide
+example : ordinaryCollectiveReligiousActivity true true true false = false := by decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市宗教活动场所管理办法».Extra14

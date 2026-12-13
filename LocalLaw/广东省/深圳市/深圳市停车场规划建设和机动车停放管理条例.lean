@@ -30,3 +30,41 @@ example : meetsMinimum 1 := by unfold meetsMinimum; decide
 example : shortfall 2 = 0 := by decide
 
 end LocalLaw.«广东省».«深圳市».«临时停放路段评估»
+
+
+/- 《深圳市停车场规划建设和机动车停放管理条例》
+深圳市人民代表大会常务委员会 · 索引公布日 2019-08-22，施行日 2019-08-22
+https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018e88ed5ab86455
+-/
+
+namespace LocalLaw.«广东省».«深圳市».«深圳市停车场规划建设和机动车停放管理条例».Extra36
+
+/- 原文
+第三十六条　查处机动车道路临时停放的违法行为由市公安交管部门的交通警察负责执行。
+-/
+
+/- 道路临时停车违法查处。市公安交管部门交通警察负责机动车道路临时停放违法行为的查处 -/
+def roadTemporaryParkingEnforcement (municipalTrafficPolice motorVehicle temporaryRoadParkingViolation : Bool) : Bool :=
+  municipalTrafficPolice && motorVehicle && temporaryRoadParkingViolation
+
+theorem roadTemporaryParkingEnforcementBoundary :
+    roadTemporaryParkingEnforcement true true true = true ∧ roadTemporaryParkingEnforcement true true false = false := by decide
+
+example : roadTemporaryParkingEnforcement true true true = true := by decide
+example : roadTemporaryParkingEnforcement true true false = false := by decide
+
+/- 原文
+第四十二条　对住宅区停车场及其管理单位的管理和机动车的停放管理，除本章另有规定之外，按照本条例第三章、第四章的有关规定执行。
+-/
+
+/- 住宅区停车场的章际适用。住宅区停车场及管理单位、机动车停放管理原则上按第三四章，本章另有规定从其规定 -/
+def residentialParkingRulesReferral (residentialParkingManagement chapterSpecificProvision : Bool) : Bool :=
+  residentialParkingManagement && !chapterSpecificProvision
+
+theorem residentialParkingRulesReferralBoundary :
+    residentialParkingRulesReferral true false = true ∧ residentialParkingRulesReferral true true = false := by decide
+
+example : residentialParkingRulesReferral true false = true := by decide
+example : residentialParkingRulesReferral true true = false := by decide
+
+end LocalLaw.«广东省».«深圳市».«深圳市停车场规划建设和机动车停放管理条例».Extra36

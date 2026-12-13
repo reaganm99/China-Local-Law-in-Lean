@@ -207,3 +207,27 @@ example : article20HasStarted 2018 2 1 = true := by decide
 example : article20HasStarted 2018 1 31 = false := by decide
 
 end LocalLaw.«吉林省».«通化市».«通化市燃放烟花爆竹安全管理条例»
+
+
+/- 《通化市燃放烟花爆竹安全管理条例》
+通化市人民代表大会常务委员会 · 索引公布日 2025-10-09，施行日 2025-10-09
+https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a047723b56cda
+-/
+
+namespace LocalLaw.«吉林省».«通化市».«通化市燃放烟花爆竹安全管理条例».Extra2
+
+/- 原文
+第二条　本条例所称烟花爆竹，是指烟花爆竹制品和用于生产烟花爆竹的民用黑火药、烟火药、引火线等物品。
+-/
+
+/- 行政管理术语适用范围。法定烟花爆竹范围包括制品以及具条示类别且用于其生产的物品 -/
+def fireworksRegulatedArticleScope (finishedFireworks listedInputCategory intendedForFireworksProduction : Bool) : Bool :=
+  finishedFireworks || (listedInputCategory && intendedForFireworksProduction)
+
+theorem fireworksRegulatedArticleScopeBoundary :
+    fireworksRegulatedArticleScope true true true = true ∧ fireworksRegulatedArticleScope false true false = false := by decide
+
+example : fireworksRegulatedArticleScope true true true = true := by decide
+example : fireworksRegulatedArticleScope false true false = false := by decide
+
+end LocalLaw.«吉林省».«通化市».«通化市燃放烟花爆竹安全管理条例».Extra2

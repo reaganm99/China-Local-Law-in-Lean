@@ -54,3 +54,27 @@ example : article20ProhibitsChange true true true = false := by decide
 example : article20ProhibitsChange false true false = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市教育设施规划建设管理条例»
+
+
+/- 《石家庄市教育设施规划建设管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2024-11-30，施行日 2024-12-31
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193afbef5b6597a
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市教育设施规划建设管理条例».Extra36
+
+/- 原文
+第三十六条　井陉矿区的教育设施规划管理适用本条例对县域教育设施规划的规定。
+-/
+
+/- 教育设施县域规则的适用。井陉矿区教育设施规划管理适用县域教育设施规划规定 -/
+def jingxingEducationPlanningReference (jingxingMiningDistrict educationFacilityPlanningAdministration : Bool) : Bool :=
+  jingxingMiningDistrict && educationFacilityPlanningAdministration
+
+theorem jingxingEducationPlanningReferenceBoundary :
+    jingxingEducationPlanningReference true true = true ∧ jingxingEducationPlanningReference true false = false := by decide
+
+example : jingxingEducationPlanningReference true true = true := by decide
+example : jingxingEducationPlanningReference true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市教育设施规划建设管理条例».Extra36

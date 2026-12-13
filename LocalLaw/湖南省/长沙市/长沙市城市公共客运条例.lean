@@ -39,3 +39,29 @@ example : outsideTaxiTripProhibited true true true = true := by decide
 example : outsideTaxiTripProhibited false true true = false := by decide
 
 end LocalLaw.«湖南省».«长沙市».«长沙市城市公共客运条例»
+
+
+/- 《长沙市城市公共客运条例》
+长沙市人民代表大会常务委员会 · 索引公布日 2005-10-24
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281d8efa5ed6
+-/
+
+namespace LocalLaw.«湖南省».«长沙市».«长沙市城市公共客运条例».Extra29
+
+/- 原文
+第二十九条　出租汽车驾驶人具备下列基本条件的，由公共客运主管部门核发客运服务资格证：
+（一）符合岗位需要的身体条件和年龄要求，无传染性疾病；
+（二）持有与准驾车型一致的驾驶证并经从业资格培训合格；
+被吊销客运服务资格证的驾驶人，从吊销之日起满5年方可申领客运服务资格证。
+-/
+
+/- 全文。符合身体年龄及无传染性疾病条件，持匹配驾照并培训合格，可由主管部门发证；被吊销满五年才可申领。 -/
+def taxiCredentialEligible29 (physicalAgeCompatible noInfectiousDisease matchingLicense trained revoked : Bool)
+    (elapsedYears : Nat) : Bool :=
+  physicalAgeCompatible && noInfectiousDisease && matchingLicense && trained &&
+    (!revoked || decide (5 ≤ elapsedYears))
+theorem taxiCredentialAfterFive29 : taxiCredentialEligible29 true true true true true 5 = true := by decide
+example : taxiCredentialEligible29 true true true true false 0 = true := by decide
+example : taxiCredentialEligible29 true true true true true 4 = false := by decide
+
+end LocalLaw.«湖南省».«长沙市».«长沙市城市公共客运条例».Extra29

@@ -30,3 +30,28 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«甘肃省».«白银市».«草案征求意见»
+
+
+/- 《白银市人民代表大会及其常务委员会立法条例》
+白银市人民代表大会常务委员会 · 索引公布日 2024-07-31，施行日 2024-08-01
+https://flk.npc.gov.cn/detail?id=ff8081819150458d0191c6807d951d6b
+-/
+
+namespace LocalLaw.«甘肃省».«白银市».«白银市人民代表大会及其常务委员会立法条例».Extra54
+
+/- 原文
+第五十四条　地方性法规的施行日期由该法规作出规定。
+-/
+
+/- 全文。地方性法规的施行日期由该法规规定。 -/
+inductive EffectiveDateSource54 where
+  | regulationItself | explanatoryMaterial | other
+def acceptsDateSource54 (source : EffectiveDateSource54) (isLocalRegulation : Bool) : Bool :=
+  isLocalRegulation && (match source with
+  | .regulationItself => true
+  | .explanatoryMaterial | .other => false)
+theorem effectiveDateFromRegulation54 : acceptsDateSource54 .regulationItself true = true := rfl
+example : acceptsDateSource54 .regulationItself false = false := rfl
+example : acceptsDateSource54 .explanatoryMaterial true = false := rfl
+
+end LocalLaw.«甘肃省».«白银市».«白银市人民代表大会及其常务委员会立法条例».Extra54

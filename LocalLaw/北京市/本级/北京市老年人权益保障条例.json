@@ -20,6 +20,14 @@
       "claim": "子女或其他亲属强行索取老年人财产为本条所禁止。",
       "theorem": "LocalLaw.北京市.老年人权益保障.forcibleDemandByRelativeIsProhibited",
       "text": "第十六条\n老年人的财产依法由老年人自主支配，子女或者其他亲属不得向老年人强行索取。"
+    },
+    {
+      "number": 11,
+      "part": "赡养人照管义务及收益权",
+      "rule": "赡养人耕种照管老年人的所列生产资料，收益由老年人支配",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市老年人权益保障条例».Extra11.elderPropertyProceedsBoundary",
+      "text": "第十一条　赡养人有义务耕种、照管老年人的口粮田、自留地、林木和牲畜等，收益由老年人支配。"
     }
   ]
 }

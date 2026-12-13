@@ -42,3 +42,54 @@ example : bearsAdditionalWaterSupplyCosts true true true true = true := by decid
 example : bearsAdditionalWaterSupplyCosts true true true false = false := by decide
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市滏阳河管理条例»
+
+
+/- 《邯郸市滏阳河管理条例》
+邯郸市人民代表大会常务委员会 · 国家库快照版本 4028abcc6127779301612816785d572f
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612816785d572f
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市滏阳河管理条例».Extra13
+
+/- 原文
+第十三条　滏阳河河道的管理范围包括：
+有堤防河段河道的管理范围为两岸堤防、堤防之间的水域、滩地，以及从堤防外堤脚向外延伸30米，市中心城区河段从堤防外堤脚向外延伸50米；
+无堤防河道的管理范围为规划河道内的水域、滩地，以及从规划河道两岸上口边缘向外延伸30米，市中心城区河段从规划河道两岸上口边缘向外延伸50米。
+安全保护范围为管理范围向外延伸100米。
+-/
+
+/- 管理与安全保护距离。按有无堤防确定测量起点，中心城区从该起点向外50米，其余30米，安全保护范围从管理边缘再延伸100米。 -/
+def withinManagedRiver13 (inCoreWaterOrBanks centralCity : Bool) (outwardMeters : Nat) : Bool :=
+  inCoreWaterOrBanks || decide (outwardMeters ≤ if centralCity then 50 else 30)
+def withinBuffer13 (metersBeyondManagement : Nat) : Bool := decide (metersBeyondManagement ≤ 100)
+theorem cityRiverBoundary13 : withinManagedRiver13 false true 50 = true := by decide
+example : withinManagedRiver13 false true 51 = false := by decide
+example : withinManagedRiver13 false false 30 = true := by decide
+example : withinManagedRiver13 false false 31 = false := by decide
+example : withinBuffer13 100 = true := by decide
+example : withinBuffer13 101 = false := by decide
+
+/- 原文
+第二十五条　滏阳河防汛和清障工作实行各级人民政府行政首长负责制。沿河有防汛任务的县（区）人民政府在市防汛指挥机构的统一领导下，负责做好本行政区域内滏阳河的防汛工作。
+-/
+
+/- 第二句。沿河县区政府有防汛任务时，在市防汛指挥机构统一领导下负责本区域防汛。 -/
+def countyFloodDuty25 (countyOrDistrict riverside assignedFloodTask ownTerritory municipalUnifiedLeadership : Bool) : Bool := countyOrDistrict && riverside && assignedFloodTask && ownTerritory && municipalUnifiedLeadership
+theorem countyFloodDuty25Positive : countyFloodDuty25 true true true true true = true := rfl
+example : countyFloodDuty25 true true true true true = true := rfl
+example : countyFloodDuty25 true true false true true = false := rfl
+
+/- 原文
+第三十七条　在滏阳河内使用毒品、炸药及禁用渔具非法捕捞水生动物的，由渔业行政主管部门责令其停止违法行为，并依照有关法律法规给予处罚，造成损失的应当承担赔偿责任。
+-/
+
+/- 行政处理及赔偿。滏阳河内所列非法捕捞由渔业主管部门责令停止并依法处罚，造成损失承担赔偿责任。 -/
+def fishingEnforcement37 (river coveredIllegalFishing fisheriesAuthority : Bool) : Bool := river && coveredIllegalFishing && fisheriesAuthority
+theorem fishingEnforcement37Positive : fishingEnforcement37 true true true = true := rfl
+example : fishingEnforcement37 true true true = true := rfl
+example : fishingEnforcement37 true true false = false := rfl
+def fishingDamages37 (coveredViolation lossCaused : Bool) : Bool := coveredViolation && lossCaused
+example : fishingDamages37 true true = true := rfl
+example : fishingDamages37 true false = false := rfl
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市滏阳河管理条例».Extra13

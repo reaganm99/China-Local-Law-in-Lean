@@ -248,3 +248,32 @@ example : awardBenefitsEligibility false true = true := by decide
 example : awardBenefitsEligibility false false = false := by decide
 
 end LocalLaw.«山东省».«临沂市».«临沂市献血条例»
+
+
+/- 《临沂市献血条例》
+临沂市人民代表大会常务委员会 · 索引公布日 2019-02-12，施行日 2019-05-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f82016979e5c96c6275
+-/
+
+namespace LocalLaw.«山东省».«临沂市».«临沂市献血条例».Extra20
+
+/- 原文
+第二十条　血站采集血液应当严格遵守有关操作规程和制度，采血应当由医务人员进行，并使用符合国家标准的一次性采血器材，用后必须销毁，确保献血者的身体健康。
+血站对采集的血液应当进行检测；未经检测或者检测不合格的血液，不得向医疗机构提供。
+-/
+
+/- 血站合规义务及供应禁止。采血由医务人员依规进行并按一次性器材合规要求管理；提供给医疗机构的血液必须已检测且合格。模型核对职责和合规结果。 -/
+def hospitalBloodSupplyEligible (tested passed : Bool) : Bool := tested && passed
+def collectionGovernanceCompliant (followedProcedure conductedByMedicalStaff compliantSingleUseSupplies
+    usedSuppliesDestroyed donorHealthProtected : Bool) : Bool :=
+  followedProcedure && conductedByMedicalStaff && compliantSingleUseSupplies &&
+    usedSuppliesDestroyed && donorHealthProtected
+theorem hospitalBloodSupplyEligibilityIff (tested passed : Bool) :
+    hospitalBloodSupplyEligible tested passed = true ↔ tested = true ∧ passed = true := by
+  simp [hospitalBloodSupplyEligible, Bool.and_eq_true]
+example : hospitalBloodSupplyEligible true true = true := by decide
+example : hospitalBloodSupplyEligible false true = false := by decide
+example : hospitalBloodSupplyEligible true false = false := by decide
+example : collectionGovernanceCompliant true true true false true = false := by decide
+
+end LocalLaw.«山东省».«临沂市».«临沂市献血条例».Extra20

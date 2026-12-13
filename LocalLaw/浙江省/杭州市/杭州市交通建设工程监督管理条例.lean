@@ -44,3 +44,27 @@ example : satisfiesInspectionDuty true true true false = true := by decide
 example : satisfiesInspectionDuty true true false false = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市交通建设工程监督管理条例»
+
+
+/- 《杭州市交通建设工程监督管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2024-12-25，施行日 2024-12-25
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01944a92fb2f7886
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市交通建设工程监督管理条例».Extra47
+
+/- 原文
+第四十七条　本条例所称的交通建设工程从业单位包括从事交通建设工程建设、勘察设计、施工、工程监理、设计咨询、造价咨询、试验检测、施工监控等工作的单位，以及相关设备、材料的供应单位。
+-/
+
+/- 交通建设工程从业单位定义。建设勘察设计施工监理咨询检测监控及相关设备材料供应单位均纳入 -/
+def transportProjectParticipantScope (transportConstructionProject constructionOrSurveyDesign supervisionOrConsulting testingOrMonitoring equipmentMaterialSupplier : Bool) : Bool :=
+  transportConstructionProject && (constructionOrSurveyDesign || supervisionOrConsulting || testingOrMonitoring || equipmentMaterialSupplier)
+
+theorem transportProjectParticipantScopeBoundary :
+    transportProjectParticipantScope true true true true true = true ∧ transportProjectParticipantScope false true true true true = false := by decide
+
+example : transportProjectParticipantScope true true true true true = true := by decide
+example : transportProjectParticipantScope false true true true true = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市交通建设工程监督管理条例».Extra47

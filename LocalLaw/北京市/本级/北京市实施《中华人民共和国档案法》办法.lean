@@ -52,3 +52,27 @@ example : eligibleForFreeUse false false true := by decide
 example : ¬ eligibleForFreeUse false false false := by decide
 
 end LocalLaw.«北京市».«档案法实施办法»
+
+
+/- 《北京市实施《中华人民共和国档案法》办法》
+北京市人民代表大会常务委员会 · 国家库快照版本 2c90e5b96214c50101648848ad866b96
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101648848ad866b96
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国档案法》办法».Extra3
+
+/- 原文
+第三条　本办法所称档案，是指过去和现在的国家机构、社会组织以及个人从事政治、军事、经济、科学、技术、文化、宗教等活动直接形成的对国家和社会有保存价值的各种文字、图表、声像等不同形式的历史记录。
+-/
+
+/- 法定档案的形成、形式及保存价值。国家机构社会组织或个人活动直接形成的各种历史记录，具有国家社会保存价值，属于档案 -/
+def archivalHistoricalRecordDefinition (stateBodyOrganizationOrIndividual directlyProducedInActivity historicalRecord publicPreservationValue : Bool) : Bool :=
+  stateBodyOrganizationOrIndividual && directlyProducedInActivity && historicalRecord && publicPreservationValue
+
+theorem archivalHistoricalRecordDefinitionBoundary :
+    archivalHistoricalRecordDefinition true true true true = true ∧ archivalHistoricalRecordDefinition true true true false = false := by decide
+
+example : archivalHistoricalRecordDefinition true true true true = true := by decide
+example : archivalHistoricalRecordDefinition true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国档案法》办法».Extra3

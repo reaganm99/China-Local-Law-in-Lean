@@ -45,3 +45,31 @@ example : meetsEntrySubsidyConditions true false true true 2 3 = false := by dec
 example : meetsEntrySubsidyConditions true false false true 4 3 = false := by decide
 
 end LocalLaw.«辽宁省».«丹东市».«丹东市养老服务条例»
+
+
+/- 《丹东市养老服务条例》
+丹东市人民代表大会常务委员会 · 索引公布日 2025-04-14，施行日 2025-06-01
+https://flk.npc.gov.cn/detail?id=ff808181968021090196b49348cf322c
+-/
+
+namespace LocalLaw.«辽宁省».«丹东市».«丹东市养老服务条例».Extra60
+
+/- 原文
+第六十条　养老机构内设医疗机构的医师、护士、康复技师等卫生专业技术人员，在执业资格、注册考核、专业技术职务评定等方面，执行与医疗机构同类专业技术人员相同的政策。
+-/
+
+/- 内设医疗机构专业人员政策。养老机构内设医疗机构的卫生专业技术人员按医疗机构同类人员政策执行。 -/
+inductive ProfessionalPolicyMatter where
+  | practiceQualification | registrationAssessment | positionEvaluation | similarProfessionalMatter | unrelated
+  deriving DecidableEq
+def eldercareSameProfessionalPolicy (embeddedMedicalUnit healthProfessional : Bool)
+    (matter : ProfessionalPolicyMatter) : Bool :=
+  embeddedMedicalUnit && healthProfessional && (matter != .unrelated)
+theorem eldercareSameProfessionalPolicyIff (embeddedMedicalUnit healthProfessional : Bool) :
+    eldercareSameProfessionalPolicy embeddedMedicalUnit healthProfessional .registrationAssessment = true ↔
+    embeddedMedicalUnit = true ∧ healthProfessional = true := by
+  simp [eldercareSameProfessionalPolicy, Bool.and_eq_true]
+example : eldercareSameProfessionalPolicy true true .practiceQualification = true := by decide
+example : eldercareSameProfessionalPolicy true false .positionEvaluation = false := by decide
+
+end LocalLaw.«辽宁省».«丹东市».«丹东市养老服务条例».Extra60

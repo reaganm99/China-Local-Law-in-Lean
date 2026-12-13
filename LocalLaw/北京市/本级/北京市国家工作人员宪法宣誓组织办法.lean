@@ -84,3 +84,28 @@ example : withinOrdinaryOathPeriod 1 := by decide
 example : ¬ withinOrdinaryOathPeriod 45 := by decide
 
 end LocalLaw.«北京市».«宪法宣誓程序»
+
+
+/- 《北京市国家工作人员宪法宣誓组织办法》
+北京市人民代表大会常务委员会 · 索引公布日 2018-03-30，施行日 2018-03-30
+https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601659d16e44710b9
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市国家工作人员宪法宣誓组织办法».Extra7
+
+/- 原文
+第七条　宣誓誓词如下：
+我宣誓：忠于中华人民共和国宪法，维护宪法权威，履行法定职责，忠于祖国、忠于人民，恪尽职守、廉洁奉公，接受人民监督，为建设富强民主文明和谐美丽的社会主义现代化强国努力奋斗！
+-/
+
+/- 誓词所列的核心承诺。誓词包括忠于宪法、维护宪法权威、履行法定职责及接受人民监督等 -/
+def constitutionalOathRequiredClauses (loyalToConstitution upholdsConstitutionalAuthority performsLegalDuties acceptsPublicSupervision : Bool) : Bool :=
+  loyalToConstitution && upholdsConstitutionalAuthority && performsLegalDuties && acceptsPublicSupervision
+
+theorem constitutionalOathRequiredClausesBoundary :
+    constitutionalOathRequiredClauses true true true true = true ∧ constitutionalOathRequiredClauses true true true false = false := by decide
+
+example : constitutionalOathRequiredClauses true true true true = true := by decide
+example : constitutionalOathRequiredClauses true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市国家工作人员宪法宣誓组织办法».Extra7

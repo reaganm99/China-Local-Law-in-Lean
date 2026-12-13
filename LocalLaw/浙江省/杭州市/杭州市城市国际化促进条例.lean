@@ -57,3 +57,41 @@ example : meetsLandscapeDesignRequirements true true true true true true = true 
 example : meetsLandscapeDesignRequirements true false true true true true = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市城市国际化促进条例»
+
+
+/- 《杭州市城市国际化促进条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2023-06-02，施行日 2023-06-02
+https://flk.npc.gov.cn/detail?id=ff80818188d322d5018900ad00fe280e
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市城市国际化促进条例».Extra14
+
+/- 原文
+第十四条　规划建设创新园区、产业园区、国际合作园区等，建设国家自主创新示范区。
+-/
+
+/- 园区及创新示范区规划建设。规划建设条列园区并建设国家自主创新示范区 -/
+def innovationParkPlanning (innovationPark industrialPark internationalCooperationPark nationalInnovationDemonstrationZone : Bool) : Bool :=
+  (innovationPark || industrialPark || internationalCooperationPark) && nationalInnovationDemonstrationZone
+
+theorem innovationParkPlanningBoundary :
+    innovationParkPlanning true true true true = true ∧ innovationParkPlanning true true true false = false := by decide
+
+example : innovationParkPlanning true true true true = true := by decide
+example : innovationParkPlanning true true true false = false := by decide
+
+/- 原文
+第十七条　发展数字经济，建设具有全球影响力的“互联网+”创新创业中心，形成国际一流的云平台和大数据平台，构建国际前沿和高端产业集群，建设全球领先的信息经济科创中心，培育具有国际竞争力的创新型领军企业。
+-/
+
+/- 数字经济发展的政策内容。建设数字创新创业中心、国际云与数据平台，培育产业集群及创新领军企业 -/
+def digitalEconomyInternationalization (digitalEconomy innovationCenter cloudAndDataPlatforms industryClusters innovativeLeadEnterprises : Bool) : Bool :=
+  digitalEconomy && innovationCenter && cloudAndDataPlatforms && industryClusters && innovativeLeadEnterprises
+
+theorem digitalEconomyInternationalizationBoundary :
+    digitalEconomyInternationalization true true true true true = true ∧ digitalEconomyInternationalization true true true true false = false := by decide
+
+example : digitalEconomyInternationalization true true true true true = true := by decide
+example : digitalEconomyInternationalization true true true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市城市国际化促进条例».Extra14

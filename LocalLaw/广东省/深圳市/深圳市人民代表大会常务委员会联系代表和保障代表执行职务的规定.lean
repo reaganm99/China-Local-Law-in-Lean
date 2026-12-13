@@ -62,3 +62,41 @@ example : countsAsRepresentativeWork .observeStanding true false false false fal
 example : countsAsRepresentativeWork .organizedActivity true false false false false = false := by decide
 
 end LocalLaw.«广东省».«深圳市».«深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定»
+
+
+/- 《深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定》
+深圳市人民代表大会常务委员会 · 索引公布日 2007-08-15
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612848e23307e4
+-/
+
+namespace LocalLaw.«广东省».«深圳市».«深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定».Extra18
+
+/- 原文
+第十八条　常务委员会要把组织代表学习和培训列入工作内容，定期举行报告会、法制讲座，组织代表学习法律、法规和执行代表职务的专业知识，提高代表的综合素质和执行代表职务的能力。
+-/
+
+/- 人大常委会组织学习培训职责。将代表学习列入工作，定期报告会和法制讲座、组织学习履职知识 -/
+def deputyEducationDuty (standingCommittee inWorkProgram regularTraining legalAndProfessionalKnowledge : Bool) : Bool :=
+  standingCommittee && inWorkProgram && regularTraining && legalAndProfessionalKnowledge
+
+theorem deputyEducationDutyBoundary :
+    deputyEducationDuty true true true true = true ∧ deputyEducationDuty true true true false = false := by decide
+
+example : deputyEducationDuty true true true true = true := by decide
+example : deputyEducationDuty true true true false = false := by decide
+
+/- 原文
+第二十二条　常务委员会为代表提供专用信封和信笺，设立代表"专线电话"，建立代表室，为代表履行职责提供方便。
+-/
+
+/- 履职便利责任。常委会向代表提供专用信封信笺、专线电话和代表室 -/
+def deputyDutySupport (standingCommittee servingDeputies dedicatedCorrespondenceMaterials dedicatedTelephone deputyOffice : Bool) : Bool :=
+  standingCommittee && servingDeputies && dedicatedCorrespondenceMaterials && dedicatedTelephone && deputyOffice
+
+theorem deputyDutySupportBoundary :
+    deputyDutySupport true true true true true = true ∧ deputyDutySupport true true true true false = false := by decide
+
+example : deputyDutySupport true true true true true = true := by decide
+example : deputyDutySupport true true true true false = false := by decide
+
+end LocalLaw.«广东省».«深圳市».«深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定».Extra18

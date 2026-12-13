@@ -41,3 +41,23 @@ example : ticketRequirements true false true true = true := by decide
 example : ticketRequirements true false true false = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州全域旅游促进条例»
+
+
+/- 《昌吉回族自治州全域旅游促进条例》
+昌吉回族自治州人民代表大会常务委员会 · 索引公布日 2021-04-30，施行日 2021-05-01
+https://flk.npc.gov.cn/detail?id=ff808181813cac0801815c3441e603bc
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州全域旅游促进条例».Extra51
+
+/- 原文
+第五十一条　鼓励志愿者在重要节日和旅游高峰期，以及重点景区（点）、旅游集散中心、游客服务中心等为旅游者提供旅游咨询、文明引导、游览讲解、秩序维持、应急救护等公益服务。
+-/
+
+/- 公益服务适用条件。鼓励志愿者在旅游高峰、节日或重点旅游服务场所开展公益服务。 -/
+def visitorVolunteerService51 (volunteer importantHoliday peakSeason keyAttraction distributionCenter visitorCenter publicBenefitService : Bool) : Bool := volunteer && ((importantHoliday || peakSeason) || (keyAttraction || distributionCenter || visitorCenter)) && publicBenefitService
+theorem visitorVolunteerService51Positive : visitorVolunteerService51 true false false false false true true = true := rfl
+example : visitorVolunteerService51 true false false false false true true = true := rfl
+example : visitorVolunteerService51 true false false false false false true = false := rfl
+
+end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州全域旅游促进条例».Extra51

@@ -191,3 +191,27 @@ example : (daysLeft35 1 false 2, daysLeft35 1 false 3, daysLeft35 1 false 4, day
     (some 1, some 0, some (-1), none) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市房屋建筑使用安全条例»
+
+
+/- 《北京市房屋建筑使用安全条例》
+北京市人民代表大会常务委员会 · 索引公布日 2025-11-28，施行日 2026-04-01
+https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedafd2ca3c19
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市房屋建筑使用安全条例».Extra11
+
+/- 原文
+第十一条　本市加强与国家机关、中央在京单位、军队的协同对接，强化服务保障，配合做好相关房屋建筑使用安全管理工作。
+-/
+
+/- 房屋使用安全行政协作。北京市与国家机关、中央在京单位及军队协同，配合房屋建筑安全管理 -/
+def beijingHousingSafetyCoordination (beijingMunicipalAuthority stateOrgan centralBeijingUnit militaryPartner buildingUseSafety : Bool) : Bool :=
+  beijingMunicipalAuthority && (stateOrgan || centralBeijingUnit || militaryPartner) && buildingUseSafety
+
+theorem beijingHousingSafetyCoordinationBoundary :
+    beijingHousingSafetyCoordination true true true true true = true ∧ beijingHousingSafetyCoordination true true true true false = false := by decide
+
+example : beijingHousingSafetyCoordination true true true true true = true := by decide
+example : beijingHousingSafetyCoordination true true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市房屋建筑使用安全条例».Extra11

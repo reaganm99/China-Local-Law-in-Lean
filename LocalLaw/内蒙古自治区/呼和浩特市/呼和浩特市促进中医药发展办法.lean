@@ -74,3 +74,45 @@ example : usesEstablishedStaffStandards true true true = true := by decide
 example : usesEstablishedStaffStandards false true true = false := by decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市促进中医药发展办法»
+
+
+/- 《呼和浩特市促进中医药发展办法》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2024-04-12，施行日 2024-04-12
+https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f74b1e82c1d2a
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市促进中医药发展办法».Extra15
+
+/- 原文
+第十五条　推广设立名医工作室，鼓励知名蒙医药专家带徒授业，传授蒙医药理论、学术思想、临床经验和诊疗技法，发挥蒙医专家在蒙医诊疗、蒙医药历史文化传承等方面的作用。
+-/
+
+/- 蒙医药传承的行政安排。推广工作室，鼓励知名专家带徒授业并在服务和历史文化传承方面发挥作用。 -/
+def mongolianMedicineMentorshipPolicy (promotesExpertStudios encouragesExpertApprenticeships promotesTeachingAndKnowledgeTransmission supportsExpertsServiceAndCulturalRoles : Bool) : Bool :=
+  promotesExpertStudios && encouragesExpertApprenticeships && promotesTeachingAndKnowledgeTransmission && supportsExpertsServiceAndCulturalRoles
+
+theorem mongolianMedicineMentorshipPolicyIff (promotesExpertStudios encouragesExpertApprenticeships promotesTeachingAndKnowledgeTransmission supportsExpertsServiceAndCulturalRoles : Bool) :
+    mongolianMedicineMentorshipPolicy promotesExpertStudios encouragesExpertApprenticeships promotesTeachingAndKnowledgeTransmission supportsExpertsServiceAndCulturalRoles = true ↔ promotesExpertStudios = true ∧ encouragesExpertApprenticeships = true ∧ promotesTeachingAndKnowledgeTransmission = true ∧ supportsExpertsServiceAndCulturalRoles = true := by
+  simp [mongolianMedicineMentorshipPolicy, Bool.and_eq_true, and_assoc]
+
+example : mongolianMedicineMentorshipPolicy true true true true = true := by decide
+example : mongolianMedicineMentorshipPolicy false true true true = false := by decide
+example : mongolianMedicineMentorshipPolicy true false true true = false := by decide
+example : mongolianMedicineMentorshipPolicy true true false true = false := by decide
+example : mongolianMedicineMentorshipPolicy true true true false = false := by decide
+
+/- 原文
+第十六条　鼓励支持将符合条件的蒙医医疗服务项目、蒙药成药、院内制剂和饮片纳入医疗保障范围。
+-/
+
+/- 蒙医药医保支持。鼓励符合资格的所列蒙医项目以及蒙药类别进入医保。 -/
+def mongolianMedicineInsuranceSupport (coveredServiceOrMedicine qualifies : Bool) : Bool :=
+  coveredServiceOrMedicine && qualifies
+theorem mongolianMedicineInsuranceSupportIff (coveredServiceOrMedicine qualifies : Bool) :
+    mongolianMedicineInsuranceSupport coveredServiceOrMedicine qualifies = true ↔
+    coveredServiceOrMedicine = true ∧ qualifies = true := by
+  simp [mongolianMedicineInsuranceSupport, Bool.and_eq_true]
+example : mongolianMedicineInsuranceSupport true true = true := by decide
+example : mongolianMedicineInsuranceSupport true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市促进中医药发展办法».Extra15

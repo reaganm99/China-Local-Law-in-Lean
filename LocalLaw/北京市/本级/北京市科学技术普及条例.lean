@@ -52,3 +52,41 @@ example : ¬ «基层科普义务履行» .«街道办事处» true true false :
 example : ¬ «基层科普义务履行» .«乡镇政府» false true true := by decide
 
 end LocalLaw.«北京市».«北京市科学技术普及条例»
+
+
+/- 《北京市科学技术普及条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc6127779301612811a0e9521c
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811a0e9521c
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市科学技术普及条例».Extra21
+
+/- 原文
+第二十一条　适宜向公众开展科普宣传的科研机构、高等院校和企业的实验室或者生产车间等应当有组织地向社会开放。
+-/
+
+/- 适宜科普设施组织开放。科研机构高校和企业适宜开展科普宣传的设施应有组织地开放 -/
+def scienceOutreachPublicOpeningDuty (researchInstitution university enterprise coveredVenue suitableForPublicScienceOutreach organizedPublicOpening : Bool) : Bool :=
+  (researchInstitution || university || enterprise) && coveredVenue && suitableForPublicScienceOutreach && organizedPublicOpening
+
+theorem scienceOutreachPublicOpeningDutyBoundary :
+    scienceOutreachPublicOpeningDuty true true true true true true = true ∧ scienceOutreachPublicOpeningDuty true true true true true false = false := by decide
+
+example : scienceOutreachPublicOpeningDuty true true true true true true = true := by decide
+example : scienceOutreachPublicOpeningDuty true true true true true false = false := by decide
+
+/- 原文
+第二十二条　本市于每年五月举办"北京科技周"活动，社会各界应当根据"北京科技周"确定的主题开展科普活动。
+-/
+
+/- 科技周时段及活动主题。市每年五月办科技周，社会各界按确定主题开展科普活动 -/
+def beijingScienceWeekOutreach (duringMay beijingScienceWeek outreachMatchesAnnualTheme : Bool) : Bool :=
+  duringMay && beijingScienceWeek && outreachMatchesAnnualTheme
+
+theorem beijingScienceWeekOutreachBoundary :
+    beijingScienceWeekOutreach true true true = true ∧ beijingScienceWeekOutreach true true false = false := by decide
+
+example : beijingScienceWeekOutreach true true true = true := by decide
+example : beijingScienceWeekOutreach true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市科学技术普及条例».Extra21

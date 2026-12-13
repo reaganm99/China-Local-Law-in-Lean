@@ -56,3 +56,29 @@ example : regularSignPlacement .alley 2000 260 := by unfold regularSignPlacement
 example : ¬ regularSignPlacement .alley 2000 261 := by unfold regularSignPlacement; decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市地名管理条例»
+
+
+/- 《呼和浩特市地名管理条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2024-04-12，施行日 2024-04-12
+https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f93c5268159e7
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市地名管理条例».Extra18
+
+/- 原文
+第十八条　符合本条例规定，经市和旗县区人民政府地名行政主管部门和专业部门公布的地名为标准地名。
+-/
+
+/- 标准地名公布条件。符合条例且经市与旗县区相关地名行政主管部门和专业部门公布的地名属标准地名。 -/
+def hohhotStandardPlaceName (compliesWithRegulation publishedByRelevantPlaceNameAuthoritiesAndProfessionalDepartments : Bool) : Bool :=
+  compliesWithRegulation && publishedByRelevantPlaceNameAuthoritiesAndProfessionalDepartments
+
+theorem hohhotStandardPlaceNameIff (compliesWithRegulation publishedByRelevantPlaceNameAuthoritiesAndProfessionalDepartments : Bool) :
+    hohhotStandardPlaceName compliesWithRegulation publishedByRelevantPlaceNameAuthoritiesAndProfessionalDepartments = true ↔ compliesWithRegulation = true ∧ publishedByRelevantPlaceNameAuthoritiesAndProfessionalDepartments = true := by
+  simp [hohhotStandardPlaceName, Bool.and_eq_true]
+
+example : hohhotStandardPlaceName true true = true := by decide
+example : hohhotStandardPlaceName false true = false := by decide
+example : hohhotStandardPlaceName true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市地名管理条例».Extra18

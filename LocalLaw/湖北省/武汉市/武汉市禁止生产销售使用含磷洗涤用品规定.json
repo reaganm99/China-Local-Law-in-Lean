@@ -1,0 +1,17 @@
+{
+  "title": "武汉市禁止生产销售使用含磷洗涤用品规定",
+  "authority": "武汉市人民代表大会常务委员会",
+  "version": "索引公布日 2017-12-29，施行日 2018-02-01",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5bb6155784201615685f4410217",
+  "total": 17,
+  "articles": [
+    {
+      "number": 8,
+      "part": "全文",
+      "rule": "本市销售无磷洗涤用品须在包装显著位置标注无磷。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市禁止生产销售使用含磷洗涤用品规定».detergentLabelCompliance8Positive",
+      "text": "第八条　在本市销售的无磷洗涤用品，应当在产品包装的显著位置标注\"无磷\"标识。"
+    }
+  ]
+}

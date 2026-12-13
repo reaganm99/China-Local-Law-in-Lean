@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **42 件**。其中 42 件合计 **1,640 条**，0 件条数待核。已开始 42 件，含 1572 条规则和 40 条施行日。
+候选 **42 件**。其中 42 件合计 **1,640 条**，0 件条数待核。已开始 42 件，含 1597 条规则和 42 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -45,9 +45,102 @@ example : ¬ CampusChangeProcedureReady true false true false := by
 
 </details>
 
+> 第十八条　因新建、改建、扩建和翻建学校而拆除原房舍所得的旧建筑材料，留给教育部门用于校园校舍建设。
+
+[第 18 条 · 全文 · 查看 Lean 形式化](吉林市中小学校校园校舍管理条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全文。校舍改扩新翻建拆除所得旧料留给教育部门用于校园校舍建设。 -/
+def schoolRecoveredMaterial18 (newSchool renovation expansion reconstruction originalSchoolDemolished oldMaterials retainsForEducationDepartment : Bool) : Bool := (newSchool || renovation || expansion || reconstruction) && originalSchoolDemolished && oldMaterials && retainsForEducationDepartment
+theorem schoolRecoveredMaterial18Positive : schoolRecoveredMaterial18 false false false true true true true = true := rfl
+example : schoolRecoveredMaterial18 false false false true true true true = true := rfl
+example : schoolRecoveredMaterial18 false false false true true true false = false := rfl
+```
+
+</details>
+
 ### [吉林市人民代表大会专门委员会工作条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2bf66de55470)
 
 索引公布日 2023-08-08，施行日 2023-08-08。
+
+> 第二条　吉林市人民代表大会各专门委员会，是市人民代表大会的组成部分和常设的专门机构，行使市人民代表大会及其常务委员会的部分职权。
+
+[第 2 条 · 专门委员会性质及职权 · 查看 Lean 形式化](吉林市人民代表大会专门委员会工作条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专门委员会性质及职权。各专门委员会作为市人大的组成部分和常设机构，行使市人大及其常委会的部分职权。 -/
+def congressSpecialCommitteeStatus (partOfCityCongress standingSpecializedBody exercisesPartOfCongressPowers exercisesPartOfStandingCommitteePowers : Bool) : Bool :=
+  partOfCityCongress && standingSpecializedBody && exercisesPartOfCongressPowers && exercisesPartOfStandingCommitteePowers
+
+theorem congressSpecialCommitteeStatusIff (partOfCityCongress standingSpecializedBody exercisesPartOfCongressPowers exercisesPartOfStandingCommitteePowers : Bool) :
+    congressSpecialCommitteeStatus partOfCityCongress standingSpecializedBody exercisesPartOfCongressPowers exercisesPartOfStandingCommitteePowers = true ↔ partOfCityCongress = true ∧ standingSpecializedBody = true ∧ exercisesPartOfCongressPowers = true ∧ exercisesPartOfStandingCommitteePowers = true := by
+  simp [congressSpecialCommitteeStatus, Bool.and_eq_true, and_assoc]
+
+example : congressSpecialCommitteeStatus true true true true = true := by decide
+example : congressSpecialCommitteeStatus false true true true = false := by decide
+example : congressSpecialCommitteeStatus true false true true = false := by decide
+example : congressSpecialCommitteeStatus true true false true = false := by decide
+example : congressSpecialCommitteeStatus true true true false = false := by decide
+```
+
+</details>
+
+> 第五条　各专门委员会，要依据法律赋予的职责和市人民代表大会的有关决议、决定，市人民代表大会常务委员会的总体安排开展工作。
+
+[第 5 条 · 工作依据 · 查看 Lean 形式化](吉林市人民代表大会专门委员会工作条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工作依据。各专门委员会依照法定职责、市人大有关决议决定及常委会总体安排开展工作。 -/
+def specialCommitteeWorkBasis (followsStatutoryDuties followsCityCongressResolutionsAndDecisions followsStandingCommitteeArrangement : Bool) : Bool :=
+  followsStatutoryDuties && followsCityCongressResolutionsAndDecisions && followsStandingCommitteeArrangement
+
+theorem specialCommitteeWorkBasisIff (followsStatutoryDuties followsCityCongressResolutionsAndDecisions followsStandingCommitteeArrangement : Bool) :
+    specialCommitteeWorkBasis followsStatutoryDuties followsCityCongressResolutionsAndDecisions followsStandingCommitteeArrangement = true ↔ followsStatutoryDuties = true ∧ followsCityCongressResolutionsAndDecisions = true ∧ followsStandingCommitteeArrangement = true := by
+  simp [specialCommitteeWorkBasis, Bool.and_eq_true, and_assoc]
+
+example : specialCommitteeWorkBasis true true true = true := by decide
+example : specialCommitteeWorkBasis false true true = false := by decide
+example : specialCommitteeWorkBasis true false true = false := by decide
+example : specialCommitteeWorkBasis true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　专门委员会主任委员主持委员会的工作，副主任委员协助主任委员工作。
+
+[第 11 条 · 主任与副主任职责 · 查看 Lean 形式化](吉林市人民代表大会专门委员会工作条例.lean#L80)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主任与副主任职责。主任委员主持委员会工作，副主任委员协助主任委员。 -/
+inductive CommitteeRole where
+  | chair | deputyChair | member
+  deriving DecidableEq
+inductive CommitteeFunction where
+  | presides | assistsChair | unspecified
+  deriving DecidableEq
+def committeeFunction : CommitteeRole → CommitteeFunction
+  | .chair => .presides
+  | .deputyChair => .assistsChair
+  | .member => .unspecified
+theorem chairPresidesIff (role : CommitteeRole) : committeeFunction role = .presides ↔ role = .chair := by
+  cases role <;> decide
+example : committeeFunction .deputyChair = .assistsChair := by decide
+example : committeeFunction .deputyChair ≠ .presides := by decide
+```
+
+</details>
 
 > 第十九条　专门委员会实行例会制。专门委员会会议，一般每季度举行一次。必要时，可随时召集。
 > 专门委员会二分之一以上的组成人员提议召开专门委员会会议，主任委员应当召集。
@@ -135,6 +228,176 @@ example : candidatePreselectionRequired 5 5 = false := by decide
 
 索引公布日 2025-04-15，施行日 2025-04-15。
 
+> 第一条　为加强人民防空工程设施的建设、管理和使用，适应未来战争需要，充分发挥社会和经济效益，根据有关法律、法规，结合我市实际，制定本条例。
+
+[第 1 条 · 立法目的的管理层面 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的的管理层面。加强人防设施建设管理使用，发挥社会和经济效益，依据有关法规并结合地方实际。 -/
+def civilDefenseEnactmentPurposes (strengthensConstructionGovernance strengthensManagement strengthensUseGovernance promotesSocialBenefit promotesEconomicBenefit followsLegalFramework reflectsLocalConditions : Bool) : Bool :=
+  strengthensConstructionGovernance && strengthensManagement && strengthensUseGovernance && promotesSocialBenefit && promotesEconomicBenefit && followsLegalFramework && reflectsLocalConditions
+
+theorem civilDefenseEnactmentPurposesIff (strengthensConstructionGovernance strengthensManagement strengthensUseGovernance promotesSocialBenefit promotesEconomicBenefit followsLegalFramework reflectsLocalConditions : Bool) :
+    civilDefenseEnactmentPurposes strengthensConstructionGovernance strengthensManagement strengthensUseGovernance promotesSocialBenefit promotesEconomicBenefit followsLegalFramework reflectsLocalConditions = true ↔ strengthensConstructionGovernance = true ∧ strengthensManagement = true ∧ strengthensUseGovernance = true ∧ promotesSocialBenefit = true ∧ promotesEconomicBenefit = true ∧ followsLegalFramework = true ∧ reflectsLocalConditions = true := by
+  simp [civilDefenseEnactmentPurposes, Bool.and_eq_true, and_assoc]
+
+example : civilDefenseEnactmentPurposes true true true true true true true = true := by decide
+example : civilDefenseEnactmentPurposes false true true true true true true = false := by decide
+example : civilDefenseEnactmentPurposes true false true true true true true = false := by decide
+example : civilDefenseEnactmentPurposes true true false true true true true = false := by decide
+example : civilDefenseEnactmentPurposes true true true false true true true = false := by decide
+example : civilDefenseEnactmentPurposes true true true true false true true = false := by decide
+example : civilDefenseEnactmentPurposes true true true true true false true = false := by decide
+example : civilDefenseEnactmentPurposes true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　本条例所称人民防空工程设施（以下简称人防工程设施）是指以各种形式投资建设的防空地道、坑道、地下室、大中型平战结合地下工程和口部伪装房、管理房及工程附属设施。
+
+[第 2 条 · 设施定义的投资与用途范围 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设施定义的投资与用途范围。本条例定义不限制投资形式；模型核对已归入条文明列类别的工程、管理用房或附属设施。 -/
+inductive CivilFacilityCategory where
+  | listedCivilDefenseProject | listedSupportBuilding | attachedFacility | other
+  deriving DecidableEq
+inductive FacilityInvestment where
+  | publicFunds | privateFunds | mixedOrOther
+def civilFacilityDefinition (_investment : FacilityInvestment) (category : CivilFacilityCategory) : Bool :=
+  category != .other
+theorem facilityCategoryIndependentOfInvestment (investment : FacilityInvestment) (category : CivilFacilityCategory) :
+    civilFacilityDefinition investment category = true ↔ category ≠ .other := by
+  cases category <;> simp [civilFacilityDefinition]
+example : civilFacilityDefinition .privateFunds .attachedFacility = true := by decide
+example : civilFacilityDefinition .publicFunds .other = false := by decide
+```
+
+</details>
+
+> 第四条　人防工程设施的建设应着眼未来战争需要，实行长期准备、重点建设、平战结合的方针，坚持与城市建设相结合的原则。
+
+[第 4 条 · 建设管理方针 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L118)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设管理方针。建设按长期准备、重点建设、平战结合方针，并与城市建设相结合。 -/
+def civilDefenseConstructionPolicy (longTermPreparation prioritizesKeyConstruction integratesPeaceAndWartimeUse integratesWithUrbanConstruction : Bool) : Bool :=
+  longTermPreparation && prioritizesKeyConstruction && integratesPeaceAndWartimeUse && integratesWithUrbanConstruction
+
+theorem civilDefenseConstructionPolicyIff (longTermPreparation prioritizesKeyConstruction integratesPeaceAndWartimeUse integratesWithUrbanConstruction : Bool) :
+    civilDefenseConstructionPolicy longTermPreparation prioritizesKeyConstruction integratesPeaceAndWartimeUse integratesWithUrbanConstruction = true ↔ longTermPreparation = true ∧ prioritizesKeyConstruction = true ∧ integratesPeaceAndWartimeUse = true ∧ integratesWithUrbanConstruction = true := by
+  simp [civilDefenseConstructionPolicy, Bool.and_eq_true, and_assoc]
+
+example : civilDefenseConstructionPolicy true true true true = true := by decide
+example : civilDefenseConstructionPolicy false true true true = false := by decide
+example : civilDefenseConstructionPolicy true false true true = false := by decide
+example : civilDefenseConstructionPolicy true true false true = false := by decide
+example : civilDefenseConstructionPolicy true true true false = false := by decide
+```
+
+</details>
+
+> 第五条　市人民防空办公室是本市人防工程设施的主管部门。其主要职责是：
+> （一）贯彻执行有关人防工程设施的法律、法规、规章及政策；
+> （二）负责人防工程设施建设规划、计划的编制、审查工作；
+> （三）负责公用人防工程设施的建设、管理和使用；
+> （四）负责民用建筑防空地下室的新建、改建、扩建的审批；
+> （五）组织人防工程设施管理保护的宣传教育；
+> （六）监督检查指导各县（市、区）及单位人防工程设施的建设、管理和使用工作；
+> （七）会同有关部门查处破坏、危害人防工程设施的违法行为；
+> （八）有关法律、法规规定的其他职责。
+> 各县级人防主管部门，负责本辖区人防工程设施的建设、管理和使用工作。
+> 住房和城乡建设、发展和改革、规划和自然资源、市场监督管理、公安等有关部门，应按各自的职责配合人防主管部门做好人防工程设施的建设、管理和使用工作。
+
+[第 5 条 · 主管部门和协作分工 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L136)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门和协作分工。市人防主管部门负责法规执行、规划、公共设施、审批、宣传、监督和协同查处；县级主管部门主管辖区工作，其他部门依职配合。 -/
+def civilDefenseAdministrativeResponsibilities (cityOfficeLeads implementsRules plansAndReviews administersPublicFacilities handlesRequiredApprovals organizesEducation supervisesAndGuides coordinatesEnforcement countiesAdministerOwnJurisdictions peerAuthoritiesCooperateWithinRemits : Bool) : Bool :=
+  cityOfficeLeads && implementsRules && plansAndReviews && administersPublicFacilities && handlesRequiredApprovals && organizesEducation && supervisesAndGuides && coordinatesEnforcement && countiesAdministerOwnJurisdictions && peerAuthoritiesCooperateWithinRemits
+
+theorem civilDefenseAdministrativeResponsibilitiesIff (cityOfficeLeads implementsRules plansAndReviews administersPublicFacilities handlesRequiredApprovals organizesEducation supervisesAndGuides coordinatesEnforcement countiesAdministerOwnJurisdictions peerAuthoritiesCooperateWithinRemits : Bool) :
+    civilDefenseAdministrativeResponsibilities cityOfficeLeads implementsRules plansAndReviews administersPublicFacilities handlesRequiredApprovals organizesEducation supervisesAndGuides coordinatesEnforcement countiesAdministerOwnJurisdictions peerAuthoritiesCooperateWithinRemits = true ↔ cityOfficeLeads = true ∧ implementsRules = true ∧ plansAndReviews = true ∧ administersPublicFacilities = true ∧ handlesRequiredApprovals = true ∧ organizesEducation = true ∧ supervisesAndGuides = true ∧ coordinatesEnforcement = true ∧ countiesAdministerOwnJurisdictions = true ∧ peerAuthoritiesCooperateWithinRemits = true := by
+  simp [civilDefenseAdministrativeResponsibilities, Bool.and_eq_true, and_assoc]
+
+example : civilDefenseAdministrativeResponsibilities true true true true true true true true true true = true := by decide
+example : civilDefenseAdministrativeResponsibilities false true true true true true true true true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true false true true true true true true true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true false true true true true true true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true true false true true true true true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true true true false true true true true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true true true true false true true true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true true true true true false true true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true true true true true true false true true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true true true true true true true false true = false := by decide
+example : civilDefenseAdministrativeResponsibilities true true true true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第六条　公民战时有使用人防工程设施和享有人民防空保护的权利；平时有建设和保护人防工程设施的义务。
+
+[第 6 条 · 公民权利与义务 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L170)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公民权利与义务。战时公民享有设施使用权和人防保护权；平时承担建设与保护义务。 -/
+inductive CivilDefensePeriod where
+  | peacetime | wartime
+inductive CitizenPosition where
+  | useRight | protectionRight | constructionDuty | preservationDuty
+  deriving DecidableEq
+def civilDefenseCitizenPosition : CivilDefensePeriod → List CitizenPosition
+  | .peacetime => [.constructionDuty, .preservationDuty]
+  | .wartime => [.useRight, .protectionRight]
+theorem civilDefenseRightsAndDutiesByPeriod :
+    CitizenPosition.useRight ∈ civilDefenseCitizenPosition .wartime ∧
+    CitizenPosition.preservationDuty ∈ civilDefenseCitizenPosition .peacetime := by decide
+example : CitizenPosition.protectionRight ∈ civilDefenseCitizenPosition .wartime := by decide
+example : CitizenPosition.protectionRight ∉ civilDefenseCitizenPosition .peacetime := by decide
+```
+
+</details>
+
+> 第八条　各级人民政府应将人防工程设施建设纳入国民经济和社会发展计划，根据未来战备需要按规定组织修建各种类型、配套的人防工程设施。
+
+[第 8 条 · 政府规划义务 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L189)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府规划义务。各级政府将设施建设纳入国民经济和社会发展计划，依法依需组织配套建设。 -/
+def civilDefensePlanningDuty (governmentAtEachLevel includedInEconomicAndSocialPlan organizesConstructionUnderRules providesSupportingFacilitiesBasedOnNeed : Bool) : Bool :=
+  governmentAtEachLevel && includedInEconomicAndSocialPlan && organizesConstructionUnderRules && providesSupportingFacilitiesBasedOnNeed
+
+theorem civilDefensePlanningDutyIff (governmentAtEachLevel includedInEconomicAndSocialPlan organizesConstructionUnderRules providesSupportingFacilitiesBasedOnNeed : Bool) :
+    civilDefensePlanningDuty governmentAtEachLevel includedInEconomicAndSocialPlan organizesConstructionUnderRules providesSupportingFacilitiesBasedOnNeed = true ↔ governmentAtEachLevel = true ∧ includedInEconomicAndSocialPlan = true ∧ organizesConstructionUnderRules = true ∧ providesSupportingFacilitiesBasedOnNeed = true := by
+  simp [civilDefensePlanningDuty, Bool.and_eq_true, and_assoc]
+
+example : civilDefensePlanningDuty true true true true = true := by decide
+example : civilDefensePlanningDuty false true true true = false := by decide
+example : civilDefensePlanningDuty true false true true = false := by decide
+example : civilDefensePlanningDuty true true false true = false := by decide
+example : civilDefensePlanningDuty true true true false = false := by decide
+```
+
+</details>
+
 > 第十一条　结合民用建筑修建防空地下室的，必须列入该建设项目计划，所需资金应纳入建设项目的总投资计划。
 
 [第 11 条 · 建设项目计划与总投资计划 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L11)
@@ -154,6 +417,81 @@ theorem projectPlanAloneInsufficient :
 example : planningRequirementsSatisfied true true true = true := rfl
 example : planningRequirementsSatisfied true false true = false := rfl
 example : planningRequirementsSatisfied false false false = true := rfl
+```
+
+</details>
+
+> 第二十一条　任何单位和个人，必须遵守下列规定：
+> （一）不准向人防工程设施内及孔口附近排泄废水、废气、倾倒垃圾和便溺；
+> （二）不准在人防工程设施内存放易燃、易爆、剧毒、放射性和腐蚀性物品；
+> （三）不准损坏人防工程及其附属设备、设施；
+> （四）不准占用人防工程设施战备功能控制用地范围内的土地。
+
+[第 21 条 · 使用和保护禁令 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L207)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 使用和保护禁令。按条文分别核对设施内及孔口附近排放、存放危险物、损坏设施及占用控制用地的禁令。 -/
+inductive FacilityConduct where
+  | dischargeOrDump | storeProhibitedMatter | damageFacility | occupyControlledLand | other
+def civilFacilityConductBanned (conduct : FacilityConduct) (inside nearOpening isFacilityOrAttachment
+    controlledLand : Bool) : Bool :=
+  match conduct with
+  | .dischargeOrDump => inside || nearOpening
+  | .storeProhibitedMatter => inside
+  | .damageFacility => isFacilityOrAttachment
+  | .occupyControlledLand => controlledLand
+  | .other => false
+theorem facilityPollutionProhibitionIff (inside nearOpening a b : Bool) :
+    civilFacilityConductBanned .dischargeOrDump inside nearOpening a b = true ↔
+    inside = true ∨ nearOpening = true := by
+  simp [civilFacilityConductBanned, Bool.or_eq_true]
+example : civilFacilityConductBanned .dischargeOrDump false true false false = true := by decide
+example : civilFacilityConductBanned .storeProhibitedMatter false true false false = false := by decide
+```
+
+</details>
+
+> 第二十四条　市人防主管部门，应对管理范围内人防工程设施建立档案，建立健全人防工程设施管理制度，并实施监督检查。
+
+[第 24 条 · 档案制度及监督 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L233)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案制度及监督。市人防主管部门对管理范围内设施建档、健全制度、监督检查。 -/
+def municipalFacilityOversight (underManagement archived governanceSystem inspections : Bool) : Bool :=
+  !underManagement || (archived && governanceSystem && inspections)
+theorem facilityRecordsAndOversightIff (archived governanceSystem inspections : Bool) :
+    municipalFacilityOversight true archived governanceSystem inspections = true ↔
+    archived = true ∧ governanceSystem = true ∧ inspections = true := by
+  simp [municipalFacilityOversight, Bool.and_eq_true, and_assoc]
+example : municipalFacilityOversight true true true true = true := by decide
+example : municipalFacilityOversight true true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　人防工程设施，除重要的指挥、通信枢纽工程设施外，均可有偿使用。
+
+[第 25 条 · 有偿使用例外 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L247)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有偿使用例外。重要指挥工程与重要通信枢纽工程设施排除于本条有偿使用范围。 -/
+def facilityPaidUse (civilFacility importantCommand importantCommunicationsHub : Bool) : Bool :=
+  civilFacility && !importantCommand && !importantCommunicationsHub
+theorem facilityPaidUseIff (civilFacility importantCommand importantCommunicationsHub : Bool) :
+    facilityPaidUse civilFacility importantCommand importantCommunicationsHub = true ↔
+    civilFacility = true ∧ importantCommand = false ∧ importantCommunicationsHub = false := by
+  cases civilFacility <;> cases importantCommand <;> cases importantCommunicationsHub <;> decide
+example : facilityPaidUse true false false = true := by decide
+example : facilityPaidUse true false true = false := by decide
 ```
 
 </details>
@@ -184,6 +522,71 @@ example : useProceduresSatisfied .publicFacility true false true = true := rfl
 example : useProceduresSatisfied .publicFacility false true true = false := rfl
 example : useProceduresSatisfied .unitFacility false true false = true := rfl
 example : useProceduresSatisfied .unitFacility true false true = false := rfl
+```
+
+</details>
+
+> 第三十一条　利用人防战备设施、设备等为社会服务所收取的使用费（租金）的标准和使用办法，按国家有关规定执行。
+
+[第 31 条 · 收费规范 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L261)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收费规范。用于社会服务所收使用费或租金的标准和使用办法均依国家有关规定。 -/
+def civilDefenseFacilityFeeCompliance (feeStandardFollowsNationalRule feeUseFollowsNationalRule : Bool) : Bool :=
+  feeStandardFollowsNationalRule && feeUseFollowsNationalRule
+
+theorem civilDefenseFacilityFeeComplianceIff (feeStandardFollowsNationalRule feeUseFollowsNationalRule : Bool) :
+    civilDefenseFacilityFeeCompliance feeStandardFollowsNationalRule feeUseFollowsNationalRule = true ↔ feeStandardFollowsNationalRule = true ∧ feeUseFollowsNationalRule = true := by
+  simp [civilDefenseFacilityFeeCompliance, Bool.and_eq_true]
+
+example : civilDefenseFacilityFeeCompliance true true = true := by decide
+example : civilDefenseFacilityFeeCompliance false true = false := by decide
+example : civilDefenseFacilityFeeCompliance true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　对违反本条例的，由人防主管部门会同有关部门或提请有关部门，按下列规定予以处罚；涉嫌犯罪的，依法追究刑事责任。
+> （一）违反第十二条规定，给予警告，并责令限期修建或者补建，不能修建、补建的，应当按照应建地下室工程造价交纳易地建设费，由人民防空主管部门统一修建；逾期不修建、补建或者不交纳易地建设费的，按应建地下室工程造价的百分之五并处罚款，但最高不得超过十万元。
+> （二）违反第十三条、第十七条规定，建设、维护人防工程设施未达到规定标准的，由县级以上人民防空主管部门对当事人给予警告，并责令限期改正违法行为，可以对个人并处五千元以下的罚款、对单位并处一万元至五万元的罚款；造成损失的，应当依法赔偿损失。
+> （三）违反第十九条规定，随意侵占或拆除人防工程设施的，应对当事人予以警告，并责令限期改正违法行为，侵占人民防空工程面积一百平方米以下的，对个人处以三千元以下罚款，对单位处以一万元以上三万元以下罚款；侵占一百平方米以上的，对个人处以三千元以上五千元以下罚款，对单位处以三万元以上五万元以下罚款。
+> （四）违反第二十条规定，不按规定回填或封闭已报废人防工程设施的，除限期回填或封闭外，并视情节，处以五千元至一万元的罚款。
+> （五）违反第二十一条第一项规定，向人防工程设施内排泄废水、废气、倾倒垃圾的，除责令限期清除外，对个人处以三千元以下罚款，对单位处以一万元以上三万元以下罚款；情节严重的，对个人处以三千元以上五千元以下罚款，对单位处以三万元以上五万元以下罚款。
+> （六）违反第二十一条第二项规定，在人防工程设施内存放易燃、易爆、剧毒等物品尚不构成犯罪的，依照《中华人民共和国治安管理处罚法》的有关规定处罚。
+> （七）违反第二十一条第三项规定，损坏人防工程设施及附属设备的，对当事人给予警告，并责令限期改正违法行为，可以对个人并处五千元以下的罚款、对单位并处一万元至五万元的罚款；造成损失的，应当依法赔偿损失。
+> （八）违反第二十一条第四项规定，占用人防工程设施战备功能控制用地修建建（构）筑物的，对当事人给予警告，并责令限期改正违法行为，可以对个人并处五千元以下的罚款、对单位并处一万元至五万元的罚款；造成损失的，应当依法赔偿损失。
+> （九）违反第二十二条规定，在危及人防工程设施安全范围内采石、挖沙、取土，擅自埋设管线及修建地面工程设施的，对当事人给予警告，并责令限期改正违法行为，可以对个人并处五千元以下的罚款、对单位并处一万元至五万元的罚款；造成损失的，应当依法赔偿损失。
+> （十）违反第二十三条规定，擅自改造人防工程设施的，对当事人给予警告，并责令限期改正违法行为，可以对个人并处五千元以下的罚款、对单位并处一万元至五万元的罚款；造成损失的，应当依法赔偿损失。
+> （十一）违反第二十九条规定，按安全防火有关规定处罚。
+
+[第 32 条 · 执法程序与分支节选 · 查看 Lean 形式化](吉林市人民防空工程设施管理条例.lean#L277)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 执法程序与分支节选。人防主管部门会同或提请有关部门处罚，涉嫌犯罪依法追责；以排污分支核对限期清除及按个人、单位和情节区分的罚款。 -/
+def civilFacilityEnforcement (ordinanceViolation suspectedCrime cooperates requestsOtherAuthority
+    pursuesCriminalResponsibilityLawfully : Bool) : Bool :=
+  (!ordinanceViolation || cooperates || requestsOtherAuthority) &&
+  (!suspectedCrime || pursuesCriminalResponsibilityLawfully)
+def pollutionPenalty (organization serious : Bool) (amount : Nat) : Prop :=
+  match organization, serious with
+  | false, false => amount ≤ 3000
+  | false, true => 3000 ≤ amount ∧ amount ≤ 5000
+  | true, false => 10000 ≤ amount ∧ amount ≤ 30000
+  | true, true => 30000 ≤ amount ∧ amount ≤ 50000
+def pollutionRemedy (organization serious removalOrdered : Bool) (amount : Nat) : Prop :=
+  removalOrdered = true ∧ pollutionPenalty organization serious amount
+theorem seriousOrganizationPollutionPenalty (removalOrdered : Bool) (amount : Nat) :
+    pollutionRemedy true true removalOrdered amount ↔
+    removalOrdered = true ∧ 30000 ≤ amount ∧ amount ≤ 50000 := by rfl
+example : pollutionRemedy true true true 50000 := by unfold pollutionRemedy pollutionPenalty; decide
+example : ¬ pollutionRemedy true true true 50001 := by unfold pollutionRemedy pollutionPenalty; decide
+example : civilFacilityEnforcement true true true false false = false := by decide
 ```
 
 </details>
@@ -723,6 +1126,38 @@ example : appliesFromAnnouncementGarden 20250415 20250414 = false := by decide
 
 索引公布日 2009-12-01。
 
+> 第十二条　房屋所有权人履行房屋的安全检查、维修、养护责任。
+> 共有的房屋，其所有权共有人履行房屋的安全检查、维修、养护责任。
+> 异产毗连的房屋，异产毗连部位的所有权共有人履行房屋的安全检查、维修、养护责任。
+> 房屋所有权不清或者房屋所有权人下落不明的，房屋使用人履行房屋的安全检查、维修、养护责任。
+> 城市拆迁范围内的房屋在房屋拆迁协议签订之日起至拆迁工作完毕期间由房屋拆迁人履行房屋安全责任。
+
+[第 12 条 · 全文 · 查看 Lean 形式化](吉林市城市房屋安全管理条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全文。业主、共有部位共有人、产权不清或业主失联时的使用人，以及协议生效后至完工期间的拆迁人分别承担责任。 -/
+inductive HouseDutyHolder12 where
+  | owner | coowner | user | demolisher
+def houseDuty12 (holder : HouseDutyHolder12)
+    (jointOrAdjoining unclearOwnership ownerMissing demolitionArea agreementSigned demolitionFinished : Bool) : Bool :=
+  if demolitionArea && agreementSigned && !demolitionFinished then
+    match holder with | .demolisher => true | _ => false
+  else
+    match holder with
+    | .owner => !jointOrAdjoining && !(unclearOwnership || ownerMissing)
+    | .coowner => jointOrAdjoining && !(unclearOwnership || ownerMissing)
+    | .user => unclearOwnership || ownerMissing
+    | .demolisher => false
+theorem demolisherDutyDuringTransition12 : houseDuty12 .demolisher false false false true true false = true := rfl
+example : houseDuty12 .user false false true false false false = true := rfl
+example : houseDuty12 .demolisher false false false true true true = false := rfl
+```
+
+</details>
+
 > 第十八条　房屋所有权有争议、已列入拆迁范围、经鉴定为危险房屋或者存在安全隐患的，县（市）区房屋安全行政主管部门不得受理房屋结构拆改申请。
 
 [第 18 条 · 县（市）区主管部门受理房屋结构拆改申请的排除情形 · 查看 Lean 形式化](吉林市城市房屋安全管理条例.lean#L11)
@@ -769,6 +1204,50 @@ example : assessmentDuties true true false false = (false, false) := rfl
 
 索引公布日 2025-04-15，施行日 2025-04-15。
 
+> 第二条　凡本市城镇范围内国有土地的有偿使用和管理，均适用于本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](吉林市城镇国有土地有偿使用条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。本市城镇范围内国有土地有偿使用和管理受本条例约束。 -/
+inductive LandActivity where
+  | paidUse | paidUseManagement | other
+  deriving DecidableEq
+def paidLandRuleApplies (urban stateOwned : Bool) (activity : LandActivity) : Bool :=
+  urban && stateOwned && (activity != .other)
+theorem urbanLandManagementCoveredIff (urban stateOwned : Bool) :
+    paidLandRuleApplies urban stateOwned .paidUseManagement = true ↔ urban = true ∧ stateOwned = true := by
+  simp [paidLandRuleApplies, Bool.and_eq_true]
+example : paidLandRuleApplies true true .paidUse = true := by decide
+example : paidLandRuleApplies true false .paidUse = false := by decide
+```
+
+</details>
+
+> 第三条　本市城镇范围内的国有土地，除法律、行政法规规定可以批准划拨使用的以外，一律实行有偿使用。
+
+[第 3 条 · 有偿使用与划拨例外 · 查看 Lean 形式化](吉林市城镇国有土地有偿使用条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有偿使用与划拨例外。城镇国有土地原则上有偿使用，法律、行政法规允许批准划拨时适用例外。 -/
+def paidLandUseRequired (urban stateOwned statutoryAllocationApproval regulatoryAllocationApproval : Bool) : Bool :=
+  urban && stateOwned && !(statutoryAllocationApproval || regulatoryAllocationApproval)
+theorem paidUseAllocationException (statutoryAllocationApproval regulatoryAllocationApproval : Bool) :
+    paidLandUseRequired true true statutoryAllocationApproval regulatoryAllocationApproval = true ↔
+    statutoryAllocationApproval = false ∧ regulatoryAllocationApproval = false := by
+  cases statutoryAllocationApproval <;> cases regulatoryAllocationApproval <;> decide
+example : paidLandUseRequired true true false false = true := by decide
+example : paidLandUseRequired true true false true = false := by decide
+```
+
+</details>
+
 > 第二十五条　国有土地租赁，可采取招标、拍卖或者协议的方式。
 > 采取协议租赁国有土地的租金，不得低于租赁底价和政府公布的基准地价折算的最低租金标准。
 
@@ -810,6 +1289,70 @@ theorem recovery_requires_notice_and_posting {notice posting compensation : Bool
 
 example : recoveryProcedure true true true := by unfold recoveryProcedure; decide
 example : ¬ recoveryProcedure true false true := by unfold recoveryProcedure; decide
+```
+
+</details>
+
+> 第四十条　土地使用权出租时，地上建筑物、其它附着物随之出租；地上建筑物、其它附着物出租时，其使用范围内的土地使用权随之出租。
+
+[第 40 条 · 出租的随同关系 · 查看 Lean 形式化](吉林市城镇国有土地有偿使用条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 出租的随同关系。土地使用权与地上建筑物、附着物相互随同出租；由地上物触发时限于其使用范围内的土地使用权。 -/
+def landBundleLease (landRightPrimary abovegroundPrimary withinUseArea isAttachment : Bool) : Bool × Bool :=
+  (abovegroundPrimary && withinUseArea, landRightPrimary && isAttachment)
+theorem landBundleLeaseWithinUseArea (landRightPrimary abovegroundPrimary withinUseArea isAttachment : Bool) :
+    (landBundleLease landRightPrimary abovegroundPrimary withinUseArea isAttachment).1 = true ↔
+    abovegroundPrimary = true ∧ withinUseArea = true := by
+  simp [landBundleLease, Bool.and_eq_true]
+example : landBundleLease false true true false = (true, false) := by decide
+example : landBundleLease false true false false = (false, false) := by decide
+example : landBundleLease true false false true = (false, true) := by decide
+```
+
+</details>
+
+> 第四十四条　土地使用权抵押时，地上建筑物、其它附着物随之抵押；地上建筑物、其它附着物抵押时，其使用范围内的土地使用权随之抵押。
+
+[第 44 条 · 抵押的随同关系 · 查看 Lean 形式化](吉林市城镇国有土地有偿使用条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 抵押的随同关系。土地使用权与地上建筑物、附着物相互随同抵押；由地上物触发时限于其使用范围内的土地使用权。 -/
+def landBundleMortgage (landRightPrimary abovegroundPrimary withinUseArea isAttachment : Bool) : Bool × Bool :=
+  (abovegroundPrimary && withinUseArea, landRightPrimary && isAttachment)
+theorem landBundleMortgageWithinUseArea (landRightPrimary abovegroundPrimary withinUseArea isAttachment : Bool) :
+    (landBundleMortgage landRightPrimary abovegroundPrimary withinUseArea isAttachment).1 = true ↔
+    abovegroundPrimary = true ∧ withinUseArea = true := by
+  simp [landBundleMortgage, Bool.and_eq_true]
+example : landBundleMortgage false true true false = (true, false) := by decide
+example : landBundleMortgage false true false false = (false, false) := by decide
+example : landBundleMortgage true false false true = (false, true) := by decide
+```
+
+</details>
+
+> 第六十二条　本条例自公告之日起施行。
+
+[第 62 条 · 施行日 · 查看 Lean 形式化](吉林市城镇国有土地有偿使用条例.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。原文自公告之日起施行；档案版本公布和施行日期均为2025年4月15日。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def landRegulationEffective (announcement day : Nat) : Bool := decide (announcement ≤ day)
+theorem landRegulationEffectiveBoundary (dayBefore : Nat) :
+    landRegulationEffective (dayBefore + 1) (dayBefore + 1) = true ∧
+    landRegulationEffective (dayBefore + 1) dayBefore = false := by
+  simp [landRegulationEffective]
+example : landRegulationEffective 20250415 20250415 = true := by decide
+example : landRegulationEffective 20250415 20250414 = false := by decide
 ```
 
 </details>
@@ -933,6 +1476,84 @@ example : mayStartConstruction false true = false := rfl
 ### [吉林市房屋权属登记条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3684e0447)
 
 国家库快照版本 4028abcc61277793016127c3684e0447。
+
+> 第七条　房屋权属登记按照权属范围以幢、套（间）以及有权属界线的部分为基本单位进行。
+
+[第 7 条 · 登记的基本单位 · 查看 Lean 形式化](吉林市房屋权属登记条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 登记的基本单位。按权属范围以幢、套间及有权属界线的部分为基本单位。 -/
+inductive BuildingUnit where
+  | wholeBuilding | apartmentOrRoom | part
+def validRegistrationUnit (unit : BuildingUnit) (withinTitleScope hasTitleBoundary : Bool) : Bool :=
+  withinTitleScope && match unit with
+  | .wholeBuilding | .apartmentOrRoom => true
+  | .part => hasTitleBoundary
+theorem partRegistrationRequiresBoundary (withinTitleScope hasTitleBoundary : Bool) :
+    validRegistrationUnit .part withinTitleScope hasTitleBoundary = true ↔
+      withinTitleScope = true ∧ hasTitleBoundary = true := by
+  simp [validRegistrationUnit, Bool.and_eq_true]
+example : validRegistrationUnit .apartmentOrRoom true false = true := by decide
+example : validRegistrationUnit .part true false = false := by decide
+```
+
+</details>
+
+> 第八条　房屋权属登记分为：初始登记、转移登记、变更登记、他项权利登记、注销登记以及其他登记。
+
+[第 8 条 · 房屋权属登记类型 · 查看 Lean 形式化](吉林市房屋权属登记条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 房屋权属登记类型。分类包括初始、转移、变更、他项权利、注销以及其他登记。 -/
+inductive TitleRegistrationAction where
+  | establishesTitle | transfersTitle | changesTitle | registersEncumbrance | cancelsTitle | other
+inductive TitleRegistrationCategory where
+  | initial | transfer | alteration | encumbrance | cancellation | other
+  deriving DecidableEq
+def titleRegistrationCategory : TitleRegistrationAction → TitleRegistrationCategory
+  | .establishesTitle => .initial
+  | .transfersTitle => .transfer
+  | .changesTitle => .alteration
+  | .registersEncumbrance => .encumbrance
+  | .cancelsTitle => .cancellation
+  | .other => .other
+theorem titleRegistrationClassification :
+    titleRegistrationCategory .registersEncumbrance = .encumbrance ∧
+    titleRegistrationCategory .cancelsTitle = .cancellation := by decide
+example : titleRegistrationCategory .establishesTitle = .initial := by decide
+example : titleRegistrationCategory .cancelsTitle ≠ .transfer := by decide
+```
+
+</details>
+
+> 第二十五条　尚未办理初始登记的房屋，一般不予办理转移登记、变更登记、他项权利登记、注销登记以及其他登记。
+
+[第 25 条 · 先行初始登记原则 · 查看 Lean 形式化](吉林市房屋权属登记条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 先行初始登记原则。尚未办初始登记，一般不办其他五类登记。 -/
+inductive RegistrationRequest where
+  | initial | transfer | variation | encumbrance | cancellation | other
+  deriving DecidableEq
+def blockedByMissingInitialTitle (request : RegistrationRequest) (initialCompleted : Bool) : Bool :=
+  (request != .initial) && !initialCompleted
+theorem defaultTitleTransferBlockIff (initialCompleted : Bool) :
+    blockedByMissingInitialTitle .transfer initialCompleted = true ↔ initialCompleted = false := by
+  cases initialCompleted <;> decide
+example : blockedByMissingInitialTitle .cancellation false = true := by decide
+example : blockedByMissingInitialTitle .initial false = false := by decide
+```
+
+</details>
 
 > 第四十四条　人民法院预查封法律规定范围内、尚未进行权属登记的房屋，登记机关应当办理预查封登记。
 > 人民法院办理房屋预查封登记，除法律文书外，还应当依法向登记机关提供准确的预查封房屋的有关资料。
@@ -2801,6 +3422,23 @@ example : article30BuildingProhibited true true true = false := by decide
 
 </details>
 
+> 第三十一条　禁止在堤防和护堤地上开荒种地、放牧、堆放物料、晒粮、开展集市贸易、建窑、修渠、埋坟、取土、采石、打井、挖洞、开沟、爆破、挖筑鱼塘、开采地下资源、进行考古发掘以及其他影响河道、堤防安全等活动。
+
+[第 31 条 · 区域及禁令 · 查看 Lean 形式化](吉林市河道管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域及禁令。堤防和护堤地禁止列举活动以及其他影响河道堤防安全的活动。 -/
+def leveeLandConductBar31 (levee leveeProtectionLand enumeratedConduct threatensRiverOrLeveeSafety : Bool) : Bool := (levee || leveeProtectionLand) && (enumeratedConduct || threatensRiverOrLeveeSafety)
+theorem leveeLandConductBar31Positive : leveeLandConductBar31 false true false true = true := rfl
+example : leveeLandConductBar31 false true false true = true := rfl
+example : leveeLandConductBar31 false false false true = false := rfl
+```
+
+</details>
+
 ### [吉林市清真食品管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612826028d6879)
 
 索引公布日 2002-06-11。
@@ -3371,6 +4009,23 @@ example : appliesFromAnnouncementManagement 20250415 20250414 = false := by deci
 
 索引公布日 2023-08-08，施行日 2023-08-08。
 
+> 第十九条　对水源涵养林、水土保持林等防护林须加强管理和保护，只准进行抚育和更新性质的采伐。
+
+[第 19 条 · 全文 · 查看 Lean 形式化](吉林市防洪条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全文。水源涵养林等防护林仅准抚育更新性质采伐。 -/
+def protectedForestFelling19 (protectedForest tendingFelling renewalFelling : Bool) : Bool := protectedForest && (tendingFelling || renewalFelling)
+theorem protectedForestFelling19Positive : protectedForestFelling19 true false true = true := rfl
+example : protectedForestFelling19 true false true = true := rfl
+example : protectedForestFelling19 true false false = false := rfl
+```
+
+</details>
+
 > 第二十条　县级以上人民政府应依据有关规定，筹集防洪工程建设和维护、河道整治、防洪规划制定、防汛抢险物资储备及防汛现代化建设等所需资金和安排劳务。
 > 水利建设基金、小型农田水利补助费应优先安排防洪工程建设和维护、河道整治、防洪规划制定、防汛抢险物资储备及防汛现代化建设所需资金。
 > 对投资较大、本级财政无力安排的防洪工程项目，在采取临时应急度汛措施的同时，按其立项程序逐级请批，列入水利建设计划。
@@ -3407,6 +4062,23 @@ example : ¬ FloodProjectMeetsResponseRule true false true false true := by
   simp [FloodProjectMeetsResponseRule, FloodProjectResponseRequired, FloodProjectResponseComplete]
 example : FloodProjectMeetsResponseRule true true false false false := by
   simp [FloodProjectMeetsResponseRule, FloodProjectResponseRequired]
+```
+
+</details>
+
+> 第二十四条　本条例自公告之日起施行。
+
+[第 24 条 · 施行日 · 查看 Lean 形式化](吉林市防洪条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。自公告之日起施行，档案公布和施行同为2023年8月8日。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def floodRuleCommenced24 (date : Nat) : Bool := decide (20230808 ≤ date)
+theorem floodRuleAnnouncement24 : floodRuleCommenced24 20230808 = true := by decide
+example : floodRuleCommenced24 20230809 = true := by decide
+example : floodRuleCommenced24 20230807 = false := by decide
 ```
 
 </details>
@@ -3597,10 +4269,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [吉林市中小学校校园校舍管理条例](原文/吉林市中小学校校园校舍管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161d5c16a290a1e) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 职责分工事项](条文补录801.lean#L11) · [第 4 条 · 适用语境与履行义务](条文补录14819.lean#L11) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 7 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 9 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 10 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 11 条 · 决定审批主体](条文补录2201.lean#L12) · [第 12 条 · 明示承办与办理环节](条文补录14801.lean#L10) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 16 条 · 禁止](行为规范001.lean#L12) · [17](吉林市中小学校校园校舍管理条例.lean#L11) · [第 19 条 · 义务履行逐份记录核对](条文补录14817.lean#L12) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 21 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 23 条 · 禁止](行为规范001.lean#L16) · [第 24 条 · 禁止](行为规范001.lean#L20) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 条件许可行为](条文补录901.lean#L12) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 30 条 · 施行日](条文补录14203.lean#L14) |
-| [吉林市人民代表大会专门委员会工作条例](原文/吉林市人民代表大会专门委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2bf66de55470) | 28 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 3 条 · 决定审批主体](条文补录2201.lean#L25) · [第 4 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 6 条 · 决定审批主体](条文补录2201.lean#L38) · [第 7 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 8 条 · 明示任期相同时段核对](条文补录21801.lean#L8) · [第 9 条 · 条件义务](条文补录401.lean#L15) · [第 10 条 · 禁止](行为规范001.lean#L27) · [第 12 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 13 条 · 许可条件与依据](条文补录2101.lean#L12) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 15 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 16 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 17 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 18 条 · 报告报送要求](条文补录2401.lean#L11) · [19](吉林市人民代表大会专门委员会工作条例.lean#L11) · [第 20 条 · 过半数](条文补录101.lean#L13) · [第 21 条 · 阶段义务](条文补录501.lean#L28) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L29) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 25 条 · 并列行为核对](条文补录2301.lean#L12) · [第 26 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 27 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 28 条 · 施行日](条文补录14203.lean#L31) |
+| [吉林市中小学校校园校舍管理条例](原文/吉林市中小学校校园校舍管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161d5c16a290a1e) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 职责分工事项](条文补录801.lean#L11) · [第 4 条 · 适用语境与履行义务](条文补录14819.lean#L11) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 7 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 9 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 10 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 11 条 · 决定审批主体](条文补录2201.lean#L12) · [第 12 条 · 明示承办与办理环节](条文补录14801.lean#L10) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 16 条 · 禁止](行为规范001.lean#L12) · [17](吉林市中小学校校园校舍管理条例.lean#L11) · [18](吉林市中小学校校园校舍管理条例.lean#L43) · [第 19 条 · 义务履行逐份记录核对](条文补录14817.lean#L12) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 21 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 23 条 · 禁止](行为规范001.lean#L16) · [第 24 条 · 禁止](行为规范001.lean#L20) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 条件许可行为](条文补录901.lean#L12) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 30 条 · 施行日](条文补录14203.lean#L14) |
+| [吉林市人民代表大会专门委员会工作条例](原文/吉林市人民代表大会专门委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2bf66de55470) | 28 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [2](吉林市人民代表大会专门委员会工作条例.lean#L45) · [第 3 条 · 决定审批主体](条文补录2201.lean#L25) · [第 4 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [5](吉林市人民代表大会专门委员会工作条例.lean#L63) · [第 6 条 · 决定审批主体](条文补录2201.lean#L38) · [第 7 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 8 条 · 明示任期相同时段核对](条文补录21801.lean#L8) · [第 9 条 · 条件义务](条文补录401.lean#L15) · [第 10 条 · 禁止](行为规范001.lean#L27) · [11](吉林市人民代表大会专门委员会工作条例.lean#L80) · [第 12 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 13 条 · 许可条件与依据](条文补录2101.lean#L12) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 15 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 16 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 17 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 18 条 · 报告报送要求](条文补录2401.lean#L11) · [19](吉林市人民代表大会专门委员会工作条例.lean#L11) · [第 20 条 · 过半数](条文补录101.lean#L13) · [第 21 条 · 阶段义务](条文补录501.lean#L28) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 23 条 · 过半数](条文补录101.lean#L29) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 25 条 · 并列行为核对](条文补录2301.lean#L12) · [第 26 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 27 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 28 条 · 施行日](条文补录14203.lean#L31) |
 | [吉林市人民代表大会议事规则](原文/吉林市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c6b04119639c2) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 3 条 · 过半数](条文补录101.lean#L45) · [第 4 条 · 分期最低次数核对](条文补录5701.lean#L25) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 6 条 · 首项核对列明工作](条文补录17501.lean#L12) · [第 7 条 · 及时办理](条文补录1201.lean#L13) · [第 8 条 · 义务](行为规范001.lean#L34) · [第 9 条 · 比例下限](条文补录101.lean#L58) · [10](吉林市人民代表大会议事规则.lean#L11) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 12 条 · 可选行为记录](条文补录9901.lean#L12) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 14 条 · 过半数](条文补录101.lean#L71) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 16 条 · 清单职权适用](条文补录2001.lean#L13) · [第 17 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 18 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 19 条 · 条件义务](条文补录401.lean#L28) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 21 条 · 条件义务](条文补录401.lean#L41) · [第 22 条 · 分句条件义务](条文补录601.lean#L27) · [第 23 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 24 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 25 条 · 组织实施主体](条文补录2201.lean#L51) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 28 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 29 条 · 交付表决与表决记录](条文补录11601.lean#L13) · [第 30 条 · 转引依据与办理记录](条文补录14204.lean#L10) · [第 31 条 · 主体许可行为](条文补录901.lean#L25) · [32](吉林市人民代表大会议事规则.lean#L28) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 35 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 36 条 · 明示前提的承办核对](条文补录10601.lean#L46) · [第 37 条 · 同一记录可选事项核对](条文补录6701.lean#L27) · [第 38 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 39 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 41 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 42 条 · 主体许可行为](条文补录901.lean#L38) · [第 43 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L30) · [第 44 条 · 义务](行为规范001.lean#L38) · [第 45 条 · 条件许可行为](条文补录901.lean#L51) · [第 46 条 · 可选申请及提议](条文补录3101.lean#L54) · [第 47 条 · 通知告知要求](条文补录2401.lean#L24) · [第 48 条 · 条件权利行使](条文补录901.lean#L64) · [第 49 条 · 数量上限](条文补录101.lean#L85) · [第 50 条 · 可选申请及提议](条文补录3101.lean#L68) · [第 51 条 · 代表发言表决范围](条文补录18601.lean#L9) · [第 52 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 53 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 54 条 · 过半数](条文补录101.lean#L98) · [第 55 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 56 条 · 本地机关的归属和特定职务](条文补录31401.lean#L9) · [第 57 条 · 施行日](条文补录14203.lean#L48) |
-| [吉林市人民防空工程设施管理条例](原文/吉林市人民防空工程设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e2240101f2) | 37 | [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 10 条 · 组织实施主体](条文补录2201.lean#L64) · [11](吉林市人民防空工程设施管理条例.lean#L11) · [第 12 条 · 条件义务](条文补录401.lean#L54) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 14 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 16 条 · 办理管理主体](条文补录2201.lean#L77) · [第 17 条 · 清单义务适用](条文补录2001.lean#L27) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 19 条 · 禁止事项正反记录核对](条文补录9701.lean#L72) · [第 20 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [第 22 条 · 两项禁止](条文补录601.lean#L40) · [第 23 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 26 条 · 办理管理主体](条文补录2201.lean#L90) · [27](吉林市人民防空工程设施管理条例.lean#L27) · [第 28 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 29 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [33](吉林市人民防空工程设施管理条例.lean#L50) · [第 34 条 · 履职行为行政处分核对](条文补录3401.lean#L12) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 37 条 · 施行日](条文补录14203.lean#L65) |
+| [吉林市人民防空工程设施管理条例](原文/吉林市人民防空工程设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e2240101f2) | 37 | [1](吉林市人民防空工程设施管理条例.lean#L79) · [2](吉林市人民防空工程设施管理条例.lean#L100) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [4](吉林市人民防空工程设施管理条例.lean#L118) · [5](吉林市人民防空工程设施管理条例.lean#L136) · [6](吉林市人民防空工程设施管理条例.lean#L170) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [8](吉林市人民防空工程设施管理条例.lean#L189) · [第 9 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 10 条 · 组织实施主体](条文补录2201.lean#L64) · [11](吉林市人民防空工程设施管理条例.lean#L11) · [第 12 条 · 条件义务](条文补录401.lean#L54) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 14 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 16 条 · 办理管理主体](条文补录2201.lean#L77) · [第 17 条 · 清单义务适用](条文补录2001.lean#L27) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 19 条 · 禁止事项正反记录核对](条文补录9701.lean#L72) · [第 20 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [21](吉林市人民防空工程设施管理条例.lean#L207) · [第 22 条 · 两项禁止](条文补录601.lean#L40) · [第 23 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [24](吉林市人民防空工程设施管理条例.lean#L233) · [25](吉林市人民防空工程设施管理条例.lean#L247) · [第 26 条 · 办理管理主体](条文补录2201.lean#L90) · [27](吉林市人民防空工程设施管理条例.lean#L27) · [第 28 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 29 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [31](吉林市人民防空工程设施管理条例.lean#L261) · [32](吉林市人民防空工程设施管理条例.lean#L277) · [33](吉林市人民防空工程设施管理条例.lean#L50) · [第 34 条 · 履职行为行政处分核对](条文补录3401.lean#L12) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 37 条 · 施行日](条文补录14203.lean#L65) |
 | [吉林市住宅物业管理条例](原文/吉林市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a04603d7b5bd9) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 直接负责事项](条文补录801.lean#L26) · [第 4 条 · 日数余量](条文补录001.lean#L14) · [第 5 条 · 义务](行为规范001.lean#L158) · [第 6 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L162) · [8](吉林市住宅物业管理条例.lean#L11) · [第 9 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 11 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 12 条 · 数量下限](条文补录101.lean#L113) · [第 13 条 · 可选行为逐份记录核对](条文补录9101.lean#L102) · [第 14 条 · 数量下限](条文补录101.lean#L125) · [第 15 条 · 列举情形之一](条文补录301.lean#L31) · [第 16 条 · 义务](行为规范001.lean#L166) · [第 17 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 18 条 · 日数余量](条文补录001.lean#L27) · [19](吉林市住宅物业管理条例.lean#L24) · [第 20 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 21 条 · 日数余量](条文补录001.lean#L40) · [第 22 条 · 日数余量](条文补录001.lean#L53) · [第 23 条 · 数量下限](条文补录101.lean#L137) · [24](吉林市住宅物业管理条例.lean#L42) · [第 25 条 · 及时办理](条文补录1201.lean#L26) · [第 26 条 · 义务](行为规范001.lean#L170) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 28 条 · 提前量](条文补录101.lean#L148) · [第 29 条 · 分句条件义务](条文补录601.lean#L53) · [第 30 条 · 分句条件义务](条文补录601.lean#L66) · [第 31 条 · 阶段禁止](条文补录501.lean#L41) · [第 32 条 · 指导职责核对](条文补录2801.lean#L13) · [第 33 条 · 层级履行核对](条文补录4701.lean#L13) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 35 条 · 义务](行为规范001.lean#L174) · [第 36 条 · 当时授权分支核对](条文补录3701.lean#L12) · [第 37 条 · 期限余量](数值规则.lean#L11) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [39](吉林市住宅物业管理条例.lean#L70) |
 | [吉林市住房公积金管理条例](原文/吉林市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e45f114f68) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L51) · [3](吉林市住房公积金管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 普遍禁止](条文补录701.lean#L14) · [第 6 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 7 条 · 义务与禁止](条文补录601.lean#L79) · [第 8 条 · 周期办理](条文补录1201.lean#L39) · [第 9 条 · 权利和权利分句分别核对](条文补录10301.lean#L28) · [第 10 条 · 日数余量](条文补录001.lean#L67) · [第 11 条 · 日数余量](条文补录001.lean#L80) · [12](吉林市住房公积金管理条例.lean#L29) · [13](吉林市住房公积金管理条例.lean#L45) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 15 条 · 工作日数余量](条文补录001.lean#L95) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L55) · [17](吉林市住房公积金管理条例.lean#L62) · [第 18 条 · 日数余量](条文补录001.lean#L109) · [第 19 条 · 纳入或列入事项](条文补录1601.lean#L25) · [20](吉林市住房公积金管理条例.lean#L75) · [第 21 条 · 数量上限](条文补录101.lean#L161) · [第 22 条 · 列举情形之一](条文补录301.lean#L67) · [第 23 条 · 工作日数余量](条文补录001.lean#L122) · [第 24 条 · 普遍禁止](条文补录701.lean#L27) · [第 25 条 · 期限余量](数值规则.lean#L25) · [第 26 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 27 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 31 条 · 施行日](条文补录14203.lean#L79) |
 | [吉林市国有土地上房屋征收与补偿条例](原文/吉林市国有土地上房屋征收与补偿条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e07a2201e5) | 73 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 直接负责事项](条文补录801.lean#L56) · [第 4 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [第 5 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 7 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 8 条 · 条件禁止](条文补录401.lean#L67) · [第 9 条 · 日数余量](条文补录001.lean#L135) · [第 10 条 · 制定编制主体](条文补录2201.lean#L103) · [第 11 条 · 任一情形](条文补录001.lean#L149) · [第 12 条 · 分项义务](条文补录301.lean#L91) · [第 13 条 · 义务](行为规范001.lean#L181) · [14](吉林市国有土地上房屋征收与补偿条例.lean#L11) · [第 15 条 · 数量上限](条文补录101.lean#L172) · [第 16 条 · 日数余量](条文补录001.lean#L165) · [第 17 条 · 提前量](条文补录101.lean#L190) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 19 条 · 条件义务](条文补录401.lean#L80) · [第 20 条 · 义务](行为规范001.lean#L185) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 22 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 23 条 · 义务](行为规范001.lean#L189) · [第 24 条 · 期限余量](数值规则.lean#L38) · [第 25 条 · 日数余量](条文补录001.lean#L179) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 27 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 28 条 · 完整前件与禁止分支](条文补录13201.lean#L28) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [30](吉林市国有土地上房屋征收与补偿条例.lean#L39) · [第 31 条 · 选项和选项分句分别核对](条文补录10301.lean#L44) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 34 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 36 条 · 分句条件禁止](条文补录601.lean#L92) · [第 37 条 · 比例上限](条文补录101.lean#L202) · [第 38 条 · 明示前提的承办核对](条文补录10601.lean#L80) · [第 39 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 40 条 · 完整前件与指定办理分支](条文补录13201.lean#L45) · [第 41 条 · 日数余量](条文补录001.lean#L194) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 43 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 44 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 45 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 46 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 47 条 · 数量上限](条文补录101.lean#L215) · [第 48 条 · 条件许可行为](条文补录901.lean#L77) · [第 49 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 50 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 51 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 52 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 53 条 · 前件和对应事项之同时办理](条文补录19501.lean#L44) · [第 54 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 55 条 · 日数余量](条文补录001.lean#L208) · [第 56 条 · 条件义务](条文补录401.lean#L93) · [第 57 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 58 条 · 条件义务](条文补录401.lean#L106) · [第 59 条 · 附件内容核对](条文补录3001.lean#L25) · [第 60 条 · 义务](行为规范001.lean#L193) · [第 61 条 · 主体许可行为](条文补录901.lean#L90) · [第 62 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 63 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 64 条 · 损害赔偿的分支记录](条文补录19101.lean#L10) · [第 65 条 · 治安管理处罚转引记录](条文补录19101.lean#L28) · [第 66 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 67 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 68 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L47) · [第 69 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 70 条 · 前件和对应事项之事实前提](条文补录19501.lean#L62) · [第 71 条 · 主体许可行为](条文补录901.lean#L103) · [第 72 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 73 条 · 施行日](条文补录14203.lean#L93) |
@@ -3608,11 +4280,11 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [吉林市地方立法条例](原文/吉林市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e6608f4fa5) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 可选行为记录](条文补录9901.lean#L31) · [第 4 条 · 按项核对可选方式](条文补录9301.lean#L46) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 6 条 · 义务](行为规范001.lean#L200) · [第 7 条 · 义务](行为规范001.lean#L204) · [第 8 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [10](吉林市地方立法条例.lean#L11) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 12 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 13 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 14 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L110) · [第 16 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 17 条 · 条件许可行为](条文补录901.lean#L116) · [第 18 条 · 派员职责核对](条文补录2801.lean#L39) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L124) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 23 条 · 过半数](条文补录101.lean#L227) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 25 条 · 条件许可行为](条文补录901.lean#L129) · [第 26 条 · 条件义务](条文补录401.lean#L119) · [第 27 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 28 条 · 条件许可行为](条文补录901.lean#L142) · [第 29 条 · 分句条件义务](条文补录601.lean#L105) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 31 条 · 阶段义务](条文补录501.lean#L54) · [第 32 条 · 条件义务](条文补录401.lean#L132) · [第 33 条 · 数量下限](条文补录101.lean#L240) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 35 条 · 报告报送要求](条文补录2401.lean#L37) · [第 36 条 · 邀请职责核对](条文补录2801.lean#L52) · [第 37 条 · 派员职责核对](条文补录2801.lean#L65) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 39 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 40 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 41 条 · 过半数](条文补录101.lean#L251) · [第 42 条 · 可选办理方式](条文补录3101.lean#L138) · [第 43 条 · 事前履责分支核对](条文补录3701.lean#L82) · [第 44 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 45 条 · 义务](行为规范001.lean#L208) · [第 46 条 · 决定审批主体](条文补录2201.lean#L129) · [第 47 条 · 经准许或通过后的事项时序](条文补录11201.lean#L30) · [第 48 条 · 期限余量](数值规则.lean#L52) · [第 49 条 · 择一事由和适用性核对](条文补录7901.lean#L28) · [第 50 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 51 条 · 指定办理主体与事项](条文补录19601.lean#L7) · [第 52 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 53 条 · 日数余量](条文补录001.lean#L222) · [第 54 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 55 条 · 主体权利行使](条文补录901.lean#L155) · [第 56 条 · 文书及材料核对](条文补录3001.lean#L38) · [第 57 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 58 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 59 条 · 办理程度核对](条文补录2501.lean#L13) · [第 60 条 · 未通过议案重新提出](条文补录18601.lean#L26) · [第 61 条 · 报告报送要求](条文补录2401.lean#L50) · [第 62 条 · 条件义务](条文补录401.lean#L145) · [第 63 条 · 职责分工事项](条文补录801.lean#L71) · [第 64 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 65 条 · 条件义务](条文补录401.lean#L158) · [第 66 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 67 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 68 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 69 条 · 施行日](条文补录14203.lean#L121) |
 | [吉林市城区养犬管理条例](原文/吉林市城区养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c5ae0189bf8ee95d2497) | 24 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 监督、指导与职权范围](条文补录21501.lean#L9) · [4](吉林市城区养犬管理条例.lean#L11) · [第 5 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 6 条 · 数量上限](条文补录101.lean#L266) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 9 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L46) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 11 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L65) · [第 12 条 · 地方程序中的时间与方式要求](条文补录31201.lean#L9) · [第 13 条 · 明示程序对象和机关层级范围](条文补录30101.lean#L8) · [第 14 条 · 条件义务](条文补录401.lean#L249) · [第 15 条 · 阶段义务](条文补录501.lean#L119) · [第 16 条 · 主体许可行为](条文补录901.lean#L168) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 18 条 · 制定编制主体](条文补录2201.lean#L155) · [第 19 条 · 罚款区间](数值规则.lean#L78) · [第 20 条 · 条件义务](条文补录401.lean#L262) · [第 21 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 22 条 · 本法规术语与完整定义的双向比对](条文补录14806.lean#L12) · [第 23 条 · 明示承办与办理环节](条文补录6501.lean#L298) · [第 24 条 · 施行日](条文补录14203.lean#L152) |
 | [吉林市城市园林绿化条例](原文/吉林市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666def3f501b6) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 义务](行为规范001.lean#L246) · [第 4 条 · 相邻行为分别核对义务与权利](条文补录17701.lean#L12) · [第 5 条 · 组织实施主体](条文补录2201.lean#L168) · [第 6 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L44) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 9 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L30) · [第 10 条 · 适用语境与禁止行为](条文补录13801.lean#L28) · [第 11 条 · 并列行为核对](条文补录2301.lean#L40) · [第 12 条 · 义务](行为规范001.lean#L250) · [第 13 条 · 直接负责事项](条文补录801.lean#L101) · [第 14 条 · 同案履行及禁止核对](条文补录6001.lean#L100) · [第 15 条 · 禁止](行为规范001.lean#L254) · [第 16 条 · 在字限定与同案行为核对](条文补录8101.lean#L71) · [17](吉林市城市园林绿化条例.lean#L11) · [第 18 条 · 禁止行为](条文补录001.lean#L371) · [19](吉林市城市园林绿化条例.lean#L39) · [第 20 条 · 完整前件与指定办理分支](条文补录13201.lean#L62) · [第 21 条 · 处分对象及认定核对](条文补录13701.lean#L29) · [第 22 条 · 条件许可行为](条文补录901.lean#L181) · [第 23 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L314) · [25](吉林市城市园林绿化条例.lean#L67) |
-| [吉林市城市房屋安全管理条例](原文/吉林市城市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282982256c5b) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L185) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L80) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L114) · [第 9 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 11 条 · 阶段义务](条文补录501.lean#L145) · [第 13 条 · 义务](行为规范001.lean#L272) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 15 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 17 条 · 期限余量](数值规则.lean#L113) · [18](吉林市城市房屋安全管理条例.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L288) · [第 20 条 · 条件义务](条文补录401.lean#L301) · [第 21 条 · 条件义务](条文补录401.lean#L314) · [第 22 条 · 义务](行为规范001.lean#L276) · [第 23 条 · 阶段义务](条文补录501.lean#L158) · [第 24 条 · 条件义务](条文补录401.lean#L327) · [25](吉林市城市房屋安全管理条例.lean#L24) · [第 26 条 · 条件义务](条文补录401.lean#L340) · [第 27 条 · 及时办理](条文补录1201.lean#L78) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 29 条 · 工作日数余量](条文补录001.lean#L460) · [第 30 条 · 立即办理](条文补录1201.lean#L91) · [第 31 条 · 阶段义务](条文补录501.lean#L171) · [第 32 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 33 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L30) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 35 条 · 立即办理](条文补录1201.lean#L117) · [第 36 条 · 首项核对列明范围](条文补录17501.lean#L54) · [第 37 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 38 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 39 条 · 日数余量](条文补录001.lean#L473) · [第 40 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L346) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L362) · [第 43 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 44 条 · 前件和对应事项之事实前提](条文补录19501.lean#L80) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 46 条 · 单独分句中的选择办理](条文补录16401.lean#L29) · [第 47 条 · 加强工作](条文补录1701.lean#L51) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 49 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 50 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 51 条 · 施行日](条文补录14203.lean#L183) |
-| [吉林市城镇国有土地有偿使用条例](原文/吉林市城镇国有土地有偿使用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e4e3710234) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 6 条 · 分句前提与独立选择许可核查](条文补录19701.lean#L11) · [第 7 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 8 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 9 条 · 明列事项的承办核对](条文补录10601.lean#L97) · [第 10 条 · 通过字限定与同案行为核对](条文补录8101.lean#L86) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 12 条 · 条件义务](条文补录401.lean#L353) · [第 13 条 · 日数余量](条文补录001.lean#L486) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 15 条 · 日数余量](条文补录001.lean#L504) · [第 16 条 · 适用语境与行使权利](条文补录13801.lean#L96) · [第 17 条 · 前件合读与禁止行为](条文补录15301.lean#L47) · [第 18 条 · 义务](行为规范001.lean#L283) · [第 19 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L48) · [第 20 条 · 日数余量](条文补录001.lean#L521) · [第 21 条 · 同一记录可选事项核对](条文补录6701.lean#L155) · [第 22 条 · 制定编制主体](条文补录2201.lean#L194) · [第 23 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 24 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L28) · [25](吉林市城镇国有土地有偿使用条例.lean#L11) · [第 26 条 · 数量上限](条文补录101.lean#L284) · [第 27 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 28 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [29](吉林市城镇国有土地有偿使用条例.lean#L27) · [第 30 条 · 同一记录可选事项核对](条文补录6701.lean#L171) · [第 31 条 · 前件和对应事项之事实前提](条文补录19501.lean#L98) · [第 32 条 · 释义及其明列示例核对](条文补录9201.lean#L71) · [第 33 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 34 条 · 日数余量](条文补录001.lean#L534) · [第 35 条 · 前件和对应事项之同时办理](条文补录19501.lean#L116) · [第 36 条 · 完整前件与适用依据分支](条文补录13201.lean#L79) · [第 37 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 38 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 39 条 · 日数余量](条文补录001.lean#L551) · [第 41 条 · 同版术语与属类核对](条文补录10801.lean#L29) · [第 42 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 43 条 · 日数余量](条文补录001.lean#L567) · [第 45 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 46 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 47 条 · 全部条件](条文补录001.lean#L583) · [第 48 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 49 条 · 两处明示条件及对应事项核对](条文补录14201.lean#L12) · [第 50 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 51 条 · 比例上限](条文补录101.lean#L296) · [第 52 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 53 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 54 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L84) · [第 55 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 56 条 · 罚款区间](条文补录001.lean#L600) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 59 条 · 明示承办与办理环节](条文补录6501.lean#L394) · [第 60 条 · 罚款区间](数值规则.lean#L135) · [第 61 条 · 明示承办与办理环节](条文补录6501.lean#L410) |
+| [吉林市城市房屋安全管理条例](原文/吉林市城市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282982256c5b) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L185) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L80) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L114) · [第 9 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 11 条 · 阶段义务](条文补录501.lean#L145) · [12](吉林市城市房屋安全管理条例.lean#L49) · [第 13 条 · 义务](行为规范001.lean#L272) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 15 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 17 条 · 期限余量](数值规则.lean#L113) · [18](吉林市城市房屋安全管理条例.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L288) · [第 20 条 · 条件义务](条文补录401.lean#L301) · [第 21 条 · 条件义务](条文补录401.lean#L314) · [第 22 条 · 义务](行为规范001.lean#L276) · [第 23 条 · 阶段义务](条文补录501.lean#L158) · [第 24 条 · 条件义务](条文补录401.lean#L327) · [25](吉林市城市房屋安全管理条例.lean#L24) · [第 26 条 · 条件义务](条文补录401.lean#L340) · [第 27 条 · 及时办理](条文补录1201.lean#L78) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 29 条 · 工作日数余量](条文补录001.lean#L460) · [第 30 条 · 立即办理](条文补录1201.lean#L91) · [第 31 条 · 阶段义务](条文补录501.lean#L171) · [第 32 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 33 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L30) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 35 条 · 立即办理](条文补录1201.lean#L117) · [第 36 条 · 首项核对列明范围](条文补录17501.lean#L54) · [第 37 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 38 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 39 条 · 日数余量](条文补录001.lean#L473) · [第 40 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L346) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L362) · [第 43 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 44 条 · 前件和对应事项之事实前提](条文补录19501.lean#L80) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 46 条 · 单独分句中的选择办理](条文补录16401.lean#L29) · [第 47 条 · 加强工作](条文补录1701.lean#L51) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 49 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 50 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 51 条 · 施行日](条文补录14203.lean#L183) |
+| [吉林市城镇国有土地有偿使用条例](原文/吉林市城镇国有土地有偿使用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e4e3710234) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [2](吉林市城镇国有土地有偿使用条例.lean#L52) · [3](吉林市城镇国有土地有偿使用条例.lean#L68) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 6 条 · 分句前提与独立选择许可核查](条文补录19701.lean#L11) · [第 7 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 8 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 9 条 · 明列事项的承办核对](条文补录10601.lean#L97) · [第 10 条 · 通过字限定与同案行为核对](条文补录8101.lean#L86) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 12 条 · 条件义务](条文补录401.lean#L353) · [第 13 条 · 日数余量](条文补录001.lean#L486) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 15 条 · 日数余量](条文补录001.lean#L504) · [第 16 条 · 适用语境与行使权利](条文补录13801.lean#L96) · [第 17 条 · 前件合读与禁止行为](条文补录15301.lean#L47) · [第 18 条 · 义务](行为规范001.lean#L283) · [第 19 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L48) · [第 20 条 · 日数余量](条文补录001.lean#L521) · [第 21 条 · 同一记录可选事项核对](条文补录6701.lean#L155) · [第 22 条 · 制定编制主体](条文补录2201.lean#L194) · [第 23 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 24 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L28) · [25](吉林市城镇国有土地有偿使用条例.lean#L11) · [第 26 条 · 数量上限](条文补录101.lean#L284) · [第 27 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 28 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [29](吉林市城镇国有土地有偿使用条例.lean#L27) · [第 30 条 · 同一记录可选事项核对](条文补录6701.lean#L171) · [第 31 条 · 前件和对应事项之事实前提](条文补录19501.lean#L98) · [第 32 条 · 释义及其明列示例核对](条文补录9201.lean#L71) · [第 33 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 34 条 · 日数余量](条文补录001.lean#L534) · [第 35 条 · 前件和对应事项之同时办理](条文补录19501.lean#L116) · [第 36 条 · 完整前件与适用依据分支](条文补录13201.lean#L79) · [第 37 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 38 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 39 条 · 日数余量](条文补录001.lean#L551) · [40](吉林市城镇国有土地有偿使用条例.lean#L82) · [第 41 条 · 同版术语与属类核对](条文补录10801.lean#L29) · [第 42 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 43 条 · 日数余量](条文补录001.lean#L567) · [44](吉林市城镇国有土地有偿使用条例.lean#L97) · [第 45 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 46 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 47 条 · 全部条件](条文补录001.lean#L583) · [第 48 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 49 条 · 两处明示条件及对应事项核对](条文补录14201.lean#L12) · [第 50 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 51 条 · 比例上限](条文补录101.lean#L296) · [第 52 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 53 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 54 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L84) · [第 55 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 56 条 · 罚款区间](条文补录001.lean#L600) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 59 条 · 明示承办与办理环节](条文补录6501.lean#L394) · [第 60 条 · 罚款区间](数值规则.lean#L135) · [第 61 条 · 明示承办与办理环节](条文补录6501.lean#L410) · [62](吉林市城镇国有土地有偿使用条例.lean#L112) |
 | [吉林市工业节约能源条例](原文/吉林市工业节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189bf94d8221ecb) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14804.lean#L11) · [第 2 条 · 地域边界与适用事项比对](条文补录14818.lean#L11) · [第 3 条 · 地方文件明列术语与完整释义](条文补录24001.lean#L12) · [第 4 条 · 加强工作力度核对](条文补录14812.lean#L13) · [第 5 条 · 机构身份与职责记录](条文补录14810.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L60) · [第 7 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 8 条 · 机构身份与应办事项记录](条文补录14810.lean#L28) · [第 9 条 · 机构身份与应办事项记录](条文补录14810.lean#L46) · [第 10 条 · 同句分段核对义务与义务](条文补录14811.lean#L12) · [11](吉林市工业节约能源条例.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L64) · [第 13 条 · 义务](行为规范001.lean#L68) · [第 14 条 · 适用语境与履行义务](条文补录14819.lean#L28) · [第 15 条 · 制度运行与推行核对](条文补录14808.lean#L11) · [第 16 条 · 办理管理主体](条文补录14803.lean#L12) · [第 17 条 · 义务](行为规范001.lean#L72) · [第 18 条 · 义务](行为规范001.lean#L76) · [第 19 条 · 义务履行逐份记录核对](条文补录14817.lean#L30) · [20](吉林市工业节约能源条例.lean#L44) · [第 21 条 · 义务](行为规范001.lean#L80) · [第 22 条 · 制度运行与推行核对](条文补录14808.lean#L26) · [第 23 条 · 机构身份与禁止事项记录](条文补录14810.lean#L64) · [第 24 条 · 两项措施逐项核对](条文补录14814.lean#L12) · [第 25 条 · 适用语境与履行义务](条文补录14819.lean#L45) · [第 26 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 27 条 · 义务](行为规范001.lean#L84) · [第 28 条 · 本项后果与明列前提下的责令事项及前提核对](条文补录19301.lean#L10) · [第 29 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L45) · [第 30 条 · 条件许可行为](条文补录14813.lean#L12) · [第 31 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 32 条 · 处分对象及认定核对](条文补录14802.lean#L29) · [第 33 条 · 指定主体实际经办的核对](条文补录14809.lean#L10) · [第 34 条 · 施行日](条文补录14203.lean#L197) |
 | [吉林市市政设施管理条例](原文/吉林市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e3c97d4f59) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 列明范围的单向归入](条文补录19401.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 4 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 表彰或奖励适用对象核对](条文补录4801.lean#L27) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 9 条 · 征求职责核对](条文补录2801.lean#L91) · [第 10 条 · 协调关系核对](条文补录2701.lean#L38) · [11](吉林市市政设施管理条例.lean#L11) · [12](吉林市市政设施管理条例.lean#L29) · [第 13 条 · 条件禁止](条文补录401.lean#L366) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 15 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 16 条 · 及时办理](条文补录1201.lean#L130) · [第 17 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 18 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 19 条 · 阶段义务](条文补录501.lean#L184) · [第 20 条 · 阶段义务](条文补录501.lean#L197) · [第 21 条 · 列明范围的单向归入](条文补录19401.lean#L34) · [第 22 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 23 条 · 数量上限](条文补录101.lean#L309) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L169) · [第 25 条 · 义务和义务分句分别核对](条文补录10301.lean#L76) · [第 26 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 28 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L62) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 30 条 · 禁止行为](条文补录001.lean#L673) · [第 31 条 · 列明范围的单向归入](条文补录19401.lean#L56) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 33 条 · 阶段义务](条文补录501.lean#L210) · [第 34 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L28) · [第 35 条 · 分句条件义务](条文补录601.lean#L209) · [第 36 条 · 禁止行为](条文补录001.lean#L692) · [第 37 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 38 条 · 并列原则核对](条文补录1401.lean#L26) · [第 39 条 · 条件义务](条文补录401.lean#L379) · [第 40 条 · 条件义务](条文补录401.lean#L392) · [第 41 条 · 全部条件](条文补录001.lean#L713) · [第 42 条 · 条件义务](条文补录401.lean#L405) · [第 43 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 44 条 · 禁止行为](条文补录001.lean#L731) · [第 45 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 46 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 47 条 · 义务](行为规范001.lean#L309) · [第 48 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 49 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 50 条 · 义务](行为规范001.lean#L313) · [第 51 条 · 及时办理](条文补录1201.lean#L156) · [第 52 条 · 禁止行为](条文补录001.lean#L748) · [第 53 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 54 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 55 条 · 禁止](行为规范001.lean#L317) · [第 56 条 · 禁止](行为规范001.lean#L321) · [第 57 条 · 擅自行为禁止核对](条文补录6901.lean#L25) · [第 58 条 · 列举禁令的行为命中](条文补录12801.lean#L63) · [第 59 条 · 赔偿和致损归属核对](条文补录14802.lean#L47) · [第 60 条 · 阶段义务](条文补录501.lean#L223) · [第 61 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 62 条 · 处分对象及认定核对](条文补录13701.lean#L83) · [第 63 条 · 条件许可行为](条文补录901.lean#L220) · [第 64 条 · 制定编制主体](条文补录2201.lean#L233) · [第 65 条 · 参照执行与事项核对](条文补录8501.lean#L123) · [第 66 条 · 明示承办与办理环节](条文补录6501.lean#L426) · [第 67 条 · 施行日](条文补录14203.lean#L211) |
-| [吉林市房屋权属登记条例](原文/吉林市房屋权属登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3684e0447) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 3 条 · 地域和事项](条文补录301.lean#L201) · [第 4 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 6 条 · 义务](行为规范001.lean#L328) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 10 条 · 条件义务](条文补录401.lean#L418) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 12 条 · 报告报送要求](条文补录2401.lean#L63) · [第 13 条 · 条件义务](条文补录401.lean#L431) · [第 14 条 · 报告报送要求](条文补录2401.lean#L76) · [第 15 条 · 条件义务](条文补录401.lean#L444) · [第 16 条 · 数量上限](条文补录101.lean#L324) · [第 17 条 · 工作日数余量](条文补录001.lean#L768) · [第 18 条 · 择一事由和适用性核对](条文补录7901.lean#L80) · [第 19 条 · 列举情形之一](条文补录301.lean#L217) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 21 条 · 义务](行为规范001.lean#L332) · [第 22 条 · 期限余量](数值规则.lean#L148) · [第 23 条 · 可选办理依据核对](条文补录6301.lean#L26) · [第 24 条 · 依规办理核对](条文补录3801.lean#L26) · [第 26 条 · 条件义务](条文补录401.lean#L457) · [第 27 条 · 法律法规转致](条文补录1001.lean#L156) · [第 28 条 · 条件与规范方向核对](条文补录7001.lean#L101) · [第 29 条 · 事后履责分支核对](条文补录3701.lean#L110) · [第 30 条 · 任一情形](条文补录001.lean#L789) · [第 31 条 · 清单义务适用](条文补录2001.lean#L41) · [第 32 条 · 日数余量](条文补录001.lean#L806) · [第 33 条 · 清单义务适用](条文补录2001.lean#L55) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 35 条 · 分句条件义务](条文补录601.lean#L248) · [第 36 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 37 条 · 列举情形之一](条文补录301.lean#L236) · [第 38 条 · 完整前件与指定办理分支](条文补录14202.lean#L11) · [第 39 条 · 条件义务](条文补录401.lean#L470) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 41 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 42 条 · 条件与规范方向核对](条文补录7001.lean#L116) · [第 43 条 · 数量上限](条文补录101.lean#L335) · [44](吉林市房屋权属登记条例.lean#L11) · [第 45 条 · 条件义务](条文补录401.lean#L483) · [第 46 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 47 条 · 义务](行为规范001.lean#L336) · [第 48 条 · 条件义务](条文补录401.lean#L496) · [第 49 条 · 前件和对应事项之事实前提](条文补录19501.lean#L134) · [第 50 条 · 处罚条件及认定核对](条文补录13701.lean#L101) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 52 条 · 明示前提的承办核对](条文补录10601.lean#L114) · [第 53 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L442) · [第 55 条 · 明示承办与办理环节](条文补录6501.lean#L458) · [第 56 条 · 施行日](条文补录14203.lean#L225) |
+| [吉林市房屋权属登记条例](原文/吉林市房屋权属登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3684e0447) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 3 条 · 地域和事项](条文补录301.lean#L201) · [第 4 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 6 条 · 义务](行为规范001.lean#L328) · [7](吉林市房屋权属登记条例.lean#L38) · [8](吉林市房屋权属登记条例.lean#L56) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 10 条 · 条件义务](条文补录401.lean#L418) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 12 条 · 报告报送要求](条文补录2401.lean#L63) · [第 13 条 · 条件义务](条文补录401.lean#L431) · [第 14 条 · 报告报送要求](条文补录2401.lean#L76) · [第 15 条 · 条件义务](条文补录401.lean#L444) · [第 16 条 · 数量上限](条文补录101.lean#L324) · [第 17 条 · 工作日数余量](条文补录001.lean#L768) · [第 18 条 · 择一事由和适用性核对](条文补录7901.lean#L80) · [第 19 条 · 列举情形之一](条文补录301.lean#L217) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 21 条 · 义务](行为规范001.lean#L332) · [第 22 条 · 期限余量](数值规则.lean#L148) · [第 23 条 · 可选办理依据核对](条文补录6301.lean#L26) · [第 24 条 · 依规办理核对](条文补录3801.lean#L26) · [25](吉林市房屋权属登记条例.lean#L79) · [第 26 条 · 条件义务](条文补录401.lean#L457) · [第 27 条 · 法律法规转致](条文补录1001.lean#L156) · [第 28 条 · 条件与规范方向核对](条文补录7001.lean#L101) · [第 29 条 · 事后履责分支核对](条文补录3701.lean#L110) · [第 30 条 · 任一情形](条文补录001.lean#L789) · [第 31 条 · 清单义务适用](条文补录2001.lean#L41) · [第 32 条 · 日数余量](条文补录001.lean#L806) · [第 33 条 · 清单义务适用](条文补录2001.lean#L55) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 35 条 · 分句条件义务](条文补录601.lean#L248) · [第 36 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 37 条 · 列举情形之一](条文补录301.lean#L236) · [第 38 条 · 完整前件与指定办理分支](条文补录14202.lean#L11) · [第 39 条 · 条件义务](条文补录401.lean#L470) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 41 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 42 条 · 条件与规范方向核对](条文补录7001.lean#L116) · [第 43 条 · 数量上限](条文补录101.lean#L335) · [44](吉林市房屋权属登记条例.lean#L11) · [第 45 条 · 条件义务](条文补录401.lean#L483) · [第 46 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 47 条 · 义务](行为规范001.lean#L336) · [第 48 条 · 条件义务](条文补录401.lean#L496) · [第 49 条 · 前件和对应事项之事实前提](条文补录19501.lean#L134) · [第 50 条 · 处罚条件及认定核对](条文补录13701.lean#L101) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 52 条 · 明示前提的承办核对](条文补录10601.lean#L114) · [第 53 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L442) · [第 55 条 · 明示承办与办理环节](条文补录6501.lean#L458) · [第 56 条 · 施行日](条文补录14203.lean#L225) |
 | [吉林市文明行为促进条例](原文/吉林市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176884a39dc067b) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 6 条 · 义务履行逐份记录核对](条文补录14817.lean#L48) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [12](吉林市文明行为促进条例.lean#L11) · [第 13 条 · 层级履行核对](条文补录4701.lean#L88) · [第 14 条 · 阶段义务](条文补录501.lean#L236) · [15](吉林市文明行为促进条例.lean#L31) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L152) · [第 17 条 · 办理程度核对](条文补录2501.lean#L91) · [第 18 条 · 处罚条件及认定核对](条文补录13701.lean#L155) · [19](吉林市文明行为促进条例.lean#L51) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 21 条 · 施行日](条文补录14203.lean#L239) |
 | [吉林市旅游条例](原文/吉林市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a458a8fda40d5) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L131) · [第 3 条 · 地域和事项](条文补录301.lean#L257) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L191) · [第 6 条 · 并列三项任务](条文补录1101.lean#L26) · [第 7 条 · 义务](行为规范001.lean#L343) · [第 8 条 · 在字限定与同案行为核对](条文补录8101.lean#L101) · [第 9 条 · 分句条件义务](条文补录601.lean#L261) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 11 条 · 义务](行为规范001.lean#L347) · [第 12 条 · 办理程度核对](条文补录2501.lean#L104) · [第 13 条 · 支持事项](条文补录1501.lean#L26) · [第 14 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L12) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 17 条 · 鼓励事项](条文补录1501.lean#L40) · [第 18 条 · 地方程序中的时间与方式要求](条文补录31201.lean#L30) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 20 条 · 规划方案核对](条文补录1401.lean#L39) · [第 21 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 23 条 · 鼓励事项](条文补录1501.lean#L54) · [第 24 条 · 鼓励事项](条文补录1501.lean#L68) · [第 25 条 · 并列两项任务](条文补录1101.lean#L39) · [第 26 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 28 条 · 义务](行为规范001.lean#L351) · [第 29 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L355) · [第 31 条 · 依规办理核对](条文补录3801.lean#L40) · [第 32 条 · 条件义务](条文补录401.lean#L522) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 34 条 · 可选委托、授权及邀请](条文补录3101.lean#L166) · [第 35 条 · 禁止](行为规范001.lean#L359) · [第 36 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 37 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 38 条 · 同案履行及禁止核对](条文补录6001.lean#L130) · [第 39 条 · 登记备案要求](条文补录2401.lean#L89) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L474) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 42 条 · 依规办理核对](条文补录3801.lean#L54) · [第 43 条 · 阶段义务](条文补录501.lean#L249) · [第 44 条 · 逐项权利核对](条文补录4301.lean#L44) · [第 45 条 · 分项义务](条文补录301.lean#L273) · [第 46 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 47 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 48 条 · 义务](行为规范001.lean#L363) · [49](吉林市旅游条例.lean#L11) · [第 50 条 · 义务](行为规范001.lean#L367) · [51](吉林市旅游条例.lean#L28) · [第 52 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 53 条 · 并列行为核对](条文补录2301.lean#L54) · [第 54 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 55 条 · 义务](行为规范001.lean#L371) · [第 56 条 · 义务](行为规范001.lean#L375) · [第 57 条 · 日数余量](条文补录001.lean#L833) · [第 58 条 · 期限余量](数值规则.lean#L177) · [第 59 条 · 责令事项及前提核对](条文补录13701.lean#L173) · [第 60 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L45) · [第 61 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 62 条 · 明示承办与办理环节](条文补录6501.lean#L490) · [第 63 条 · 施行日](条文补录18101.lean#L14) |
 | [吉林市无偿献血条例](原文/吉林市无偿献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c5ae0189bf9ba50024d7) | 24 | [1](吉林市无偿献血条例.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [4](吉林市无偿献血条例.lean#L25) · [5](吉林市无偿献血条例.lean#L40) · [第 6 条 · 义务](行为规范001.lean#L91) · [第 7 条 · 义务](行为规范001.lean#L95) · [8](吉林市无偿献血条例.lean#L61) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L195) · [10](吉林市无偿献血条例.lean#L75) · [11](吉林市无偿献血条例.lean#L94) · [12](吉林市无偿献血条例.lean#L114) · [13](吉林市无偿献血条例.lean#L128) · [14](吉林市无偿献血条例.lean#L143) · [第 15 条 · 义务](行为规范001.lean#L99) · [16](吉林市无偿献血条例.lean#L158) · [17](吉林市无偿献血条例.lean#L172) · [18](吉林市无偿献血条例.lean#L190) · [第 19 条 · 义务](行为规范001.lean#L103) · [20](吉林市无偿献血条例.lean#L204) · [21](吉林市无偿献血条例.lean#L224) · [22](吉林市无偿献血条例.lean#L238) · [第 23 条 · 明示承办与办理环节](条文补录6501.lean#L506) · [第 24 条 · 施行日](条文补录14203.lean#L256) |
@@ -3623,7 +4295,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [吉林市民办教育促进条例](原文/吉林市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612824be93670a) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 地域和事项](条文补录301.lean#L293) · [第 4 条 · 直接负责事项](条文补录801.lean#L251) · [第 5 条 · 义务](行为规范001.lean#L397) · [第 6 条 · 登记备案要求](条文补录2401.lean#L115) · [第 7 条 · 批准或同意等前提](条文补录501.lean#L262) · [第 8 条 · 禁止事项正反记录核对](条文补录9701.lean#L212) · [第 9 条 · 可选行为记录](条文补录9901.lean#L50) · [第 10 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 12 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L117) · [第 14 条 · 送交审议或审核与办理记录](条文补录11601.lean#L30) · [第 15 条 · 义务](行为规范001.lean#L401) · [第 16 条 · 并列两项任务](条文补录1101.lean#L52) · [第 17 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 18 条 · 可选行为记录](条文补录9901.lean#L69) · [19](吉林市民办教育促进条例.lean#L11) · [第 20 条 · 办理管理主体](条文补录2201.lean#L272) · [第 21 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L120) · [第 22 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L54) · [24](吉林市民办教育促进条例.lean#L28) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 26 条 · 并列义务](条文补录401.lean#L613) · [第 27 条 · 期限余量](数值规则.lean#L211) · [第 28 条 · 条件义务](条文补录401.lean#L626) · [第 29 条 · 并列行为核对](条文补录2301.lean#L96) · [第 30 条 · 鼓励事项](条文补录1501.lean#L96) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 32 条 · 前件和对应事项之同时办理](条文补录19501.lean#L152) · [第 33 条 · 支持事项](条文补录1501.lean#L110) · [第 34 条 · 阶段义务](条文补录501.lean#L275) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 36 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 37 条 · 条件许可行为](条文补录901.lean#L298) · [第 38 条 · 履职行为行政处分核对](条文补录3401.lean#L54) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L602) · [第 41 条 · 施行日](条文补录14401.lean#L14) |
 | [吉林市气象灾害防御条例](原文/吉林市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199c82953533f6b) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 3 条 · 及时办理](条文补录1201.lean#L182) · [第 4 条 · 直接负责事项](条文补录801.lean#L266) · [第 5 条 · 周期办理](条文补录1201.lean#L195) · [第 6 条 · 分句条件义务](条文补录601.lean#L300) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 8 条 · 义务](行为规范001.lean#L408) · [9](吉林市气象灾害防御条例.lean#L11) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 11 条 · 义务](行为规范001.lean#L412) · [第 12 条 · 并列两项任务](条文补录1101.lean#L65) · [第 13 条 · 阶段义务](条文补录501.lean#L288) · [第 14 条 · 及时办理](条文补录1201.lean#L208) · [第 15 条 · 两类引用要求核对](条文补录5201.lean#L132) · [第 16 条 · 义务](行为规范001.lean#L416) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 18 条 · 数量下限](条文补录101.lean#L395) · [第 19 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 22 条 · 行动时效性核对](条文补录2501.lean#L156) · [第 23 条 · 全部条件](条文补录001.lean#L901) · [第 24 条 · 分句条件禁止](条文补录601.lean#L313) · [第 25 条 · 并列义务](条文补录401.lean#L639) · [26](吉林市气象灾害防御条例.lean#L31) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 29 条 · 义务](行为规范001.lean#L420) · [第 30 条 · 条件禁止](条文补录401.lean#L652) · [第 31 条 · 明列事项的承办核对](条文补录10601.lean#L148) · [第 32 条 · 行动与明示依据核对](条文补录2501.lean#L169) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 34 条 · 普遍禁止](条文补录701.lean#L66) · [第 35 条 · 期限余量](数值规则.lean#L226) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L198) · [第 37 条 · 履职行为行政处分核对](条文补录3401.lean#L68) · [38](吉林市气象灾害防御条例.lean#L52) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L618) · [第 40 条 · 施行日](条文补录14203.lean#L287) |
 | [吉林市水土保持条例](原文/吉林市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666de455301a1) | 31 | [1](吉林市水土保持条例.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [3](吉林市水土保持条例.lean#L25) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L113) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L634) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L90) · [8](吉林市水土保持条例.lean#L39) · [9](吉林市水土保持条例.lean#L55) · [第 10 条 · 擅自行为限制](条文补录1301.lean#L260) · [11](吉林市水土保持条例.lean#L71) · [第 12 条 · 必经手续要求](条文补录3501.lean#L55) · [13](吉林市水土保持条例.lean#L85) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L273) · [15](吉林市水土保持条例.lean#L100) · [第 16 条 · 条件义务](条文补录401.lean#L665) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 19 条 · 编制文件](条文补录1601.lean#L103) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 21 条 · 必经手续要求](条文补录3501.lean#L69) · [第 22 条 · 按项核对明列禁止](条文补录9301.lean#L131) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 24 条 · 办理管理主体](条文补录2201.lean#L285) · [第 25 条 · 阶段义务](条文补录501.lean#L301) · [第 26 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L57) · [第 27 条 · 罚款区间](数值规则.lean#L239) · [第 28 条 · 条件许可行为](条文补录901.lean#L311) · [第 29 条 · 禁止](行为规范001.lean#L427) · [30](吉林市水土保持条例.lean#L114) · [31](吉林市水土保持条例.lean#L128) |
-| [吉林市河道管理条例](原文/吉林市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017640ca4ecb64a2) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L309) · [第 3 条 · 列明范围的单向归入](条文补录19401.lean#L78) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 7 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 10 条 · 条件禁止](条文补录401.lean#L678) · [第 11 条 · 条件义务](条文补录401.lean#L691) · [第 12 条 · 符合要求核对](条文补录3801.lean#L96) · [第 13 条 · 经准许或通过后的事项时序](条文补录11201.lean#L66) · [第 14 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L138) · [15](吉林市河道管理条例.lean#L11) · [第 16 条 · 条件义务](条文补录401.lean#L704) · [第 17 条 · 周期办理](条文补录1201.lean#L221) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 19 条 · 并列公开核对](条文补录2301.lean#L110) · [第 20 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 21 条 · 前件合读与选择办理](条文补录15301.lean#L119) · [第 22 条 · 擅自行为限制](条文补录1301.lean#L312) · [第 23 条 · 事项发生阶段核对](条文补录7001.lean#L146) · [第 24 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L156) · [第 25 条 · 会同办理](条文补录1201.lean#L234) · [第 26 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 29 条 · 普遍禁止](条文补录701.lean#L92) · [30](吉林市河道管理条例.lean#L28) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 33 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L650) · [第 35 条 · 阶段义务](条文补录501.lean#L314) · [第 36 条 · 擅自行为限制](条文补录1301.lean#L351) · [第 37 条 · 首项核对列明范围](条文补录17501.lean#L96) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L666) · [第 40 条 · 施行日](条文补录001.lean#L918) |
+| [吉林市河道管理条例](原文/吉林市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017640ca4ecb64a2) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L309) · [第 3 条 · 列明范围的单向归入](条文补录19401.lean#L78) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 7 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 10 条 · 条件禁止](条文补录401.lean#L678) · [第 11 条 · 条件义务](条文补录401.lean#L691) · [第 12 条 · 符合要求核对](条文补录3801.lean#L96) · [第 13 条 · 经准许或通过后的事项时序](条文补录11201.lean#L66) · [第 14 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L138) · [15](吉林市河道管理条例.lean#L11) · [第 16 条 · 条件义务](条文补录401.lean#L704) · [第 17 条 · 周期办理](条文补录1201.lean#L221) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 19 条 · 并列公开核对](条文补录2301.lean#L110) · [第 20 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 21 条 · 前件合读与选择办理](条文补录15301.lean#L119) · [第 22 条 · 擅自行为限制](条文补录1301.lean#L312) · [第 23 条 · 事项发生阶段核对](条文补录7001.lean#L146) · [第 24 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L156) · [第 25 条 · 会同办理](条文补录1201.lean#L234) · [第 26 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 29 条 · 普遍禁止](条文补录701.lean#L92) · [30](吉林市河道管理条例.lean#L28) · [31](吉林市河道管理条例.lean#L59) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 33 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L650) · [第 35 条 · 阶段义务](条文补录501.lean#L314) · [第 36 条 · 擅自行为限制](条文补录1301.lean#L351) · [第 37 条 · 首项核对列明范围](条文补录17501.lean#L96) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L666) · [第 40 条 · 施行日](条文补录001.lean#L918) |
 | [吉林市清真食品管理条例](原文/吉林市清真食品管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612826028d6879) | 16 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L161) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L110) · [第 4 条 · 直接负责事项](条文补录801.lean#L281) · [第 5 条 · 支持职责核对](条文补录2801.lean#L117) · [第 6 条 · 比例要求的包含式下限](条文补录11701.lean#L11) · [7](吉林市清真食品管理条例.lean#L11) · [8](吉林市清真食品管理条例.lean#L26) · [第 9 条 · 前件合读与禁止行为](条文补录15301.lean#L137) · [第 10 条 · 罚款区间](条文补录001.lean#L931) · [第 11 条 · 罚款区间](数值规则.lean#L260) · [第 12 条 · 罚款区间](条文补录001.lean#L944) · [第 13 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 14 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L682) · [第 16 条 · 施行日](条文补录18101.lean#L28) |
 | [吉林市烟草专卖管理若干规定](原文/吉林市烟草专卖管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161d65f10800a7a) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [2](吉林市烟草专卖管理若干规定.lean#L11) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 4 条 · 职责分工事项](条文补录801.lean#L296) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L182) · [第 6 条 · 直接负责事项](条文补录801.lean#L311) · [第 7 条 · 期限余量](数值规则.lean#L273) · [第 8 条 · 符合要求核对](条文补录3801.lean#L124) · [第 9 条 · 普遍禁止](条文补录701.lean#L105) · [10](吉林市烟草专卖管理若干规定.lean#L26) · [第 11 条 · 并列行为核对](条文补录2301.lean#L124) · [12](吉林市烟草专卖管理若干规定.lean#L38) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 14 条 · 倍数罚款](条文补录101.lean#L407) · [第 15 条 · 任一情形](条文补录001.lean#L957) · [第 16 条 · 办理管理主体](条文补录2201.lean#L298) · [第 17 条 · 施行日](条文补录14203.lean#L301) |
 | [吉林市爱国卫生工作条例](原文/吉林市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191742807a961f1) | 39 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L30) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 5 条 · 义务](行为规范001.lean#L434) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L215) · [第 10 条 · 机构定位的正向归入](条文补录21201.lean#L34) · [第 11 条 · 首项核对明列职责](条文补录17501.lean#L117) · [第 12 条 · 可选组织及规划](条文补录3101.lean#L194) · [第 13 条 · 并列四项任务](条文补录1101.lean#L78) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 15 条 · 并列义务](条文补录401.lean#L717) · [第 16 条 · 健全或完善事项](条文补录1601.lean#L142) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 18 条 · 并列义务](条文补录401.lean#L730) · [第 19 条 · 分句前提与独立义务核查](条文补录19701.lean#L28) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 21 条 · 分项义务](条文补录301.lean#L325) · [第 22 条 · 分项义务](条文补录301.lean#L351) · [第 23 条 · 逐项履行核对](条文补录4301.lean#L60) · [24](吉林市爱国卫生工作条例.lean#L11) · [第 25 条 · 所引规范类别与依据范围](条文补录31701.lean#L9) · [第 26 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 29 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L48) · [第 30 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L9) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 32 条 · 并列行为核对](条文补录2301.lean#L138) · [第 33 条 · 可选办理方式](条文补录3101.lean#L208) · [第 34 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 35 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 36 条 · 周期办理](条文补录1201.lean#L247) · [第 37 条 · 处分对象及认定核对](条文补录13701.lean#L209) · [第 38 条 · 罚款区间](数值规则.lean#L287) · [第 39 条 · 施行日](条文补录001.lean#L973) |
@@ -3632,7 +4304,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [吉林市科学技术协会条例](原文/吉林市科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e713971d3) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L84) · [3](吉林市科学技术协会条例.lean#L11) · [4](吉林市科学技术协会条例.lean#L28) · [第 5 条 · 并列义务](条文补录401.lean#L808) · [第 6 条 · 参照依据与可比性记录](条文补录13501.lean#L26) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L222) · [第 8 条 · 义务](行为规范001.lean#L140) · [第 9 条 · 组织职责核对](条文补录2801.lean#L130) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L208) · [11](吉林市科学技术协会条例.lean#L41) · [第 12 条 · 义务](行为规范001.lean#L144) · [第 13 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 14 条 · 可选行为及其限定核对](条文补录7601.lean#L188) · [第 15 条 · 对字限定与同案行为核对](条文补录8101.lean#L161) · [第 16 条 · 选项和义务分句分别核对](条文补录10301.lean#L92) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L266) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L164) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 22 条 · 明示承办与办理环节](条文补录6501.lean#L714) · [第 23 条 · 施行日](条文补录14203.lean#L329) |
 | [吉林市科学技术进步条例](原文/吉林市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666e74504027e) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域和事项](条文补录301.lean#L499) · [第 3 条 · 并列义务](条文补录401.lean#L821) · [第 4 条 · 直接负责事项](条文补录801.lean#L371) · [第 5 条 · 鼓励事项](条文补录1501.lean#L152) · [第 6 条 · 并列行为核对](条文补录2301.lean#L236) · [第 7 条 · 并列两项任务](条文补录1101.lean#L104) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L299) · [第 9 条 · 层级履行核对](条文补录4701.lean#L118) · [第 10 条 · 鼓励职责核对](条文补录2801.lean#L143) · [第 11 条 · 鼓励支持职责核对](条文补录2801.lean#L156) · [第 12 条 · 支持事项](条文补录1501.lean#L166) · [第 13 条 · 建立与健全事项](条文补录1601.lean#L181) · [第 14 条 · 许可条件与方式](条文补录2101.lean#L168) · [第 15 条 · 鼓励支持职责核对](条文补录2801.lean#L169) · [第 16 条 · 并列两项任务](条文补录1101.lean#L117) · [第 17 条 · 组织职责核对](条文补录2801.lean#L182) · [第 18 条 · 会同办理义务核对](条文补录4401.lean#L28) · [第 19 条 · 鼓励职责核对](条文补录2801.lean#L195) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 21 条 · 并列三项任务](条文补录1101.lean#L130) · [第 22 条 · 并列两项任务](条文补录1101.lean#L143) · [第 23 条 · 鼓励职责核对](条文补录2801.lean#L208) · [24](吉林市科学技术进步条例.lean#L11) · [第 25 条 · 并列两项任务](条文补录1101.lean#L156) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L283) · [第 27 条 · 并列三项任务](条文补录1101.lean#L169) · [第 28 条 · 主体许可行为](条文补录901.lean#L350) · [第 29 条 · 制度运行与推行核对](条文补录7201.lean#L101) · [第 30 条 · 并列两项任务](条文补录1101.lean#L182) · [第 31 条 · 义务](行为规范001.lean#L151) · [第 32 条 · 比例下限](条文补录101.lean#L456) · [第 33 条 · 鼓励职责核对](条文补录2801.lean#L221) · [第 34 条 · 条件义务](条文补录401.lean#L834) · [第 35 条 · 加强工作](条文补录1701.lean#L129) · [第 36 条 · 健全或完善事项](条文补录1601.lean#L194) · [37](吉林市科学技术进步条例.lean#L36) · [第 38 条 · 主体许可行为](条文补录901.lean#L363) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 40 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [41](吉林市科学技术进步条例.lean#L61) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 43 条 · 数量下限](条文补录101.lean#L470) · [第 44 条 · 条件许可行为](条文补录901.lean#L376) · [第 45 条 · 条件许可行为](条文补录901.lean#L389) · [46](吉林市科学技术进步条例.lean#L80) · [第 47 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [第 48 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 49 条 · 层级履行核对](条文补录4701.lean#L133) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 51 条 · 单类引用要求核对](条文补录5201.lean#L147) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L730) · [第 53 条 · 施行日](条文补录14203.lean#L346) |
 | [吉林市绿化管理条例](原文/吉林市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666e199144f2b) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 3 条 · 地域和事项](条文补录301.lean#L515) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 5 条 · 办理管理主体](条文补录2201.lean#L350) · [第 6 条 · 授权范围和办理记录](条文补录10901.lean#L80) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L162) · [第 9 条 · 义务](行为规范001.lean#L495) · [第 10 条 · 阶段禁止](条文补录501.lean#L379) · [第 11 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L210) · [第 12 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 13 条 · 组织实施主体](条文补录2201.lean#L363) · [第 14 条 · 义务](行为规范001.lean#L499) · [第 15 条 · 同句分段核对义务与禁止](条文补录13001.lean#L30) · [第 16 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 17 条 · 义务履行逐份记录核对](条文补录14817.lean#L66) · [18](吉林市绿化管理条例.lean#L11) · [第 19 条 · 直接负责事项](条文补录801.lean#L386) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L228) · [第 21 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 22 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 23 条 · 条件许可行为](条文补录901.lean#L402) · [24](吉林市绿化管理条例.lean#L27) · [第 25 条 · 禁止行为](条文补录001.lean#L1125) · [第 26 条 · 禁止](行为规范001.lean#L503) · [第 27 条 · 在字限定与同案行为核对](条文补录8101.lean#L176) · [第 28 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L246) · [30](吉林市绿化管理条例.lean#L44) · [第 31 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L228) · [第 32 条 · 完整前件与指定办理分支](条文补录13201.lean#L96) · [第 33 条 · 处分对象及认定核对](条文补录13701.lean#L245) · [第 34 条 · 条件许可行为](条文补录901.lean#L415) · [第 35 条 · 明示承办与办理环节](条文补录6501.lean#L746) · [36](吉林市绿化管理条例.lean#L69) |
-| [吉林市防洪条例](原文/吉林市防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a2c1c0b2c42f7) | 24 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L531) · [第 3 条 · 义务履行逐份记录核对](条文补录9101.lean#L264) · [第 4 条 · 并列主体义务核对](条文补录5401.lean#L25) · [第 5 条 · 转引依据与办理记录](条文补录14807.lean#L10) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L282) · [第 8 条 · 地方机关的辖区与机构类别](条文补录31401.lean#L41) · [第 9 条 · 前件合读与禁止行为](条文补录15301.lean#L227) · [第 10 条 · 办理管理主体](条文补录2201.lean#L376) · [第 11 条 · 并列行为核对](条文补录2301.lean#L250) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L762) · [第 13 条 · 备案报送路径与载明机关](条文补录14805.lean#L10) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L778) · [第 15 条 · 未办手续禁止分支](条文补录3501.lean#L83) · [第 16 条 · 禁止](行为规范001.lean#L510) · [第 17 条 · 制定编制主体](条文补录2201.lean#L389) · [第 18 条 · 完整引文语境下的行使权利](条文补录17801.lean#L11) · [20](吉林市防洪条例.lean#L11) · [第 21 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L33) · [第 22 条 · 罚款区间](数值规则.lean#L321) · [第 23 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) |
+| [吉林市防洪条例](原文/吉林市防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a2c1c0b2c42f7) | 24 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L531) · [第 3 条 · 义务履行逐份记录核对](条文补录9101.lean#L264) · [第 4 条 · 并列主体义务核对](条文补录5401.lean#L25) · [第 5 条 · 转引依据与办理记录](条文补录14807.lean#L10) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L282) · [第 8 条 · 地方机关的辖区与机构类别](条文补录31401.lean#L41) · [第 9 条 · 前件合读与禁止行为](条文补录15301.lean#L227) · [第 10 条 · 办理管理主体](条文补录2201.lean#L376) · [第 11 条 · 并列行为核对](条文补录2301.lean#L250) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L762) · [第 13 条 · 备案报送路径与载明机关](条文补录14805.lean#L10) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L778) · [第 15 条 · 未办手续禁止分支](条文补录3501.lean#L83) · [第 16 条 · 禁止](行为规范001.lean#L510) · [第 17 条 · 制定编制主体](条文补录2201.lean#L389) · [第 18 条 · 完整引文语境下的行使权利](条文补录17801.lean#L11) · [19](吉林市防洪条例.lean#L54) · [20](吉林市防洪条例.lean#L11) · [第 21 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L33) · [第 22 条 · 罚款区间](数值规则.lean#L321) · [第 23 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [24](吉林市防洪条例.lean#L64) |
 | [吉林市餐厨垃圾管理条例](原文/吉林市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612830d2207462) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [3](吉林市餐厨垃圾管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L401) · [第 5 条 · 制定编制主体](条文补录2201.lean#L402) · [第 6 条 · 义务](行为规范001.lean#L517) · [第 7 条 · 及时办理](条文补录1201.lean#L312) · [第 8 条 · 将字限定与同案行为核对](条文补录8101.lean#L191) · [第 9 条 · 义务](行为规范001.lean#L521) · [第 10 条 · 分项义务](条文补录301.lean#L547) · [第 11 条 · 全部条件](条文补录001.lean#L1144) · [第 12 条 · 分项义务](条文补录301.lean#L567) · [第 13 条 · 全部条件](条文补录001.lean#L1163) · [第 14 条 · 分项义务](条文补录301.lean#L586) · [第 15 条 · 禁止](行为规范001.lean#L525) · [第 16 条 · 分项禁止](条文补录301.lean#L606) · [第 17 条 · 如实提供](条文补录1201.lean#L325) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 19 条 · 义务](行为规范001.lean#L529) · [第 20 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 22 条 · 义务](行为规范001.lean#L533) · [第 23 条 · 列举行为行政处分核对](条文补录3401.lean#L82) · [第 24 条 · 责令事项核对](条文补录2601.lean#L12) · [25](吉林市餐厨垃圾管理条例.lean#L29) · [26](吉林市餐厨垃圾管理条例.lean#L55) · [第 27 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L119) · [28](吉林市餐厨垃圾管理条例.lean#L93) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L794) · [第 30 条 · 施行日](条文补录14203.lean#L360) |
 | [吉林市高危体育经营活动管理条例](原文/吉林市高危体育经营活动管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bf93fbe02134) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L120) · [第 3 条 · 地域和事项](条文补录301.lean#L626) · [第 4 条 · 直接负责事项](条文补录801.lean#L416) · [第 5 条 · 全部条件](条文补录001.lean#L1182) · [第 6 条 · 期限余量](数值规则.lean#L338) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 8 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 10 条 · 分项义务](条文补录301.lean#L642) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 12 条 · 罚款区间](条文补录001.lean#L1200) · [13](吉林市高危体育经营活动管理条例.lean#L11) · [第 14 条 · 条件许可行为](条文补录901.lean#L428) · [第 15 条 · 履职行为行政处分核对](条文补录3401.lean#L96) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L810) · [第 17 条 · 施行日](条文补录14203.lean#L374) |
 | [吉林市城区供热管理条例](原文/吉林市城区供热管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177d2a5ddd754da) | 64 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 6 条 · 义务](行为规范001.lean#L215) · [第 7 条 · 义务](行为规范001.lean#L219) · [第 8 条 · 阶段义务](条文补录501.lean#L67) · [第 9 条 · 阶段义务](条文补录501.lean#L80) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 12 条 · 义务](行为规范001.lean#L223) · [第 13 条 · 分句条件义务](条文补录601.lean#L118) · [第 14 条 · 并列义务](条文补录401.lean#L171) · [第 15 条 · 分句条件义务](条文补录601.lean#L131) · [第 16 条 · 条件禁止](条文补录401.lean#L184) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 19 条 · 加强工作](条文补录1701.lean#L12) · [第 20 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 21 条 · 期限余量](数值规则.lean#L65) · [第 22 条 · 条件义务](条文补录401.lean#L197) · [第 23 条 · 义务](行为规范001.lean#L227) · [第 24 条 · 阶段禁止](条文补录501.lean#L93) · [第 25 条 · 分项义务](条文补录301.lean#L119) · [第 26 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 27 条 · 义务](行为规范001.lean#L231) · [第 28 条 · 条件义务](条文补录401.lean#L210) · [第 29 条 · 办理管理主体](条文补录2201.lean#L142) · [第 30 条 · 日数余量](条文补录001.lean#L236) · [第 31 条 · 禁止](行为规范001.lean#L235) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 33 条 · 并列行为核对](条文补录2301.lean#L26) · [第 34 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 35 条 · 条件义务](条文补录401.lean#L223) · [第 36 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 37 条 · 任一情形](条文补录001.lean#L249) · [第 38 条 · 向字限定与同案行为核对](条文补录8101.lean#L41) · [第 39 条 · 配合职责核对](条文补录2801.lean#L78) · [第 40 条 · 禁止行为](条文补录001.lean#L266) · [第 41 条 · 首项核对明列禁止](条文补录17501.lean#L33) · [第 42 条 · 义务](行为规范001.lean#L239) · [第 43 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 44 条 · 周期办理](条文补录1201.lean#L52) · [第 45 条 · 阶段义务](条文补录501.lean#L106) · [第 46 条 · 与字限定与同案行为核对](条文补录8101.lean#L56) · [第 47 条 · 条件义务](条文补录401.lean#L236) · [第 48 条 · 同案履行及禁止核对](条文补录6001.lean#L85) · [第 49 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 50 条 · 制定文件](条文补录1601.lean#L38) · [第 51 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 52 条 · 及时办理](条文补录1201.lean#L65) · [第 53 条 · 组织活动](条文补录1701.lean#L25) · [第 54 条 · 罚款区间](条文补录001.lean#L286) · [第 55 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 56 条 · 任一情形](条文补录001.lean#L299) · [第 57 条 · 任一情形](条文补录001.lean#L319) · [第 58 条 · 罚款区间](条文补录001.lean#L334) · [第 59 条 · 罚款区间](条文补录001.lean#L352) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 61 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 62 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 63 条 · 明示承办与办理环节](条文补录6501.lean#L282) · [第 64 条 · 施行日](条文补录14203.lean#L138) |

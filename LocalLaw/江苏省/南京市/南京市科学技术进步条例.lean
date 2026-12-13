@@ -45,3 +45,43 @@ example : marketCommissionUseAllowed false true false = false := by decide
 example : marketCommissionUseAllowed true false false = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市科学技术进步条例»
+
+
+/- 《南京市科学技术进步条例》
+南京市人民代表大会常务委员会 · 索引公布日 2024-01-23，施行日 2024-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dc43434d21d07
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市科学技术进步条例».Extra14
+
+/- 原文
+第十四条　围绕本市产业发展需要，健全需求导向和问题导向的科技计划项目形成机制，注重从企业和产业实践中提出应用研究任务，聚焦战略性新兴产业培育、高新技术产业发展和传统产业转型升级，引导龙头企业、领军型企业等开展关键核心技术攻关和产业共性技术研发。
+-/
+
+/- 项目形成机制。科技项目应回应本市产业需求，结合问题与企业产业实践形成。 -/
+def scienceProjectDemand14 (localIndustryDevelopment demandDriven problemDriven enterpriseOrIndustryPractice : Bool) : Bool := localIndustryDevelopment && demandDriven && problemDriven && enterpriseOrIndustryPractice
+theorem scienceProjectDemand14Positive : scienceProjectDemand14 true true true true = true := rfl
+example : scienceProjectDemand14 true true true true = true := rfl
+example : scienceProjectDemand14 true true false true = false := rfl
+
+/- 原文
+第二十二条　支持企业通过研发合作、平台共建、成果共享等方式参与实验室、新型研究开发机构、博士后工作站等建设，并按照规定给予资金、政策扶持。
+-/
+
+/- 全文。企业以规定方式参与所列科研机构建设，可按规定获取资金政策扶持。 -/
+def enterpriseResearchSupport22 (enterprise jointResearch sharedPlatform sharedResults eligibleInstitution prescribedConditions : Bool) : Bool := enterprise && (jointResearch || sharedPlatform || sharedResults) && eligibleInstitution && prescribedConditions
+theorem enterpriseResearchSupport22Positive : enterpriseResearchSupport22 true false true false true true = true := rfl
+example : enterpriseResearchSupport22 true false true false true true = true := rfl
+example : enterpriseResearchSupport22 true false true false true false = false := rfl
+
+/- 原文
+第四十一条　支持在本市建设国家实验室、全国重点实验室、省实验室、省重点实验室、市重点实验室，开展战略性、前瞻性、系统性的基础研究、应用基础研究和关键核心技术攻关。
+-/
+
+/- 扶持对象。本市支持建设法定类别实验室开展基础研究及关键技术攻关。 -/
+def laboratorySupport41 (locatedInCity nationalLab nationalKeyLab provincialLab provincialKeyLab cityKeyLab : Bool) : Bool := locatedInCity && (nationalLab || nationalKeyLab || provincialLab || provincialKeyLab || cityKeyLab)
+theorem laboratorySupport41Positive : laboratorySupport41 true false false false false true = true := rfl
+example : laboratorySupport41 true false false false false true = true := rfl
+example : laboratorySupport41 false false false false false true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市科学技术进步条例».Extra14

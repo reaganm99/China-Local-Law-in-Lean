@@ -37,3 +37,23 @@ example : roadExcavationFacilityDuties true true false false true = true := by d
 example : roadExcavationFacilityDuties true true true false true = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市城市道路管理条例»
+
+
+/- 《太原市城市道路管理条例》
+太原市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016128713cad2f54
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128713cad2f54
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市城市道路管理条例».Extra6
+
+/- 原文
+第六条　城市道路的建设资金采取政府投资、国内外贷款、受益者出资及其他方式筹集。
+-/
+
+/- 全文。城市道路建设资金来自政府投资、国内外贷款、受益者出资及其他方式。 -/
+def urbanRoadFunding6 (urbanRoadConstruction governmentInvestment domesticForeignLoans beneficiaryFunding otherMethod : Bool) : Bool := urbanRoadConstruction && (governmentInvestment || domesticForeignLoans || beneficiaryFunding || otherMethod)
+theorem urbanRoadFunding6Positive : urbanRoadFunding6 true false true false false = true := rfl
+example : urbanRoadFunding6 true false true false false = true := rfl
+example : urbanRoadFunding6 false false true false false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市城市道路管理条例».Extra6

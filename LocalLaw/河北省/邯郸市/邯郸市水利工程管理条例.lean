@@ -44,3 +44,23 @@ example : beneficiaryBearsAddedCosts true true true = true := by decide
 example : beneficiaryBearsAddedCosts true true false = false := by decide
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市水利工程管理条例»
+
+
+/- 《邯郸市水利工程管理条例》
+邯郸市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016128697cc42817
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128697cc42817
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市水利工程管理条例».Extra19
+
+/- 原文
+第十九条　县（市）、区、乡（镇）人民政府要加强对小型农田水利工程设施的管理，定期组织检查、维修和养护，保证农田灌溉和防洪排涝的需要。
+-/
+
+/- 全文。县市区乡镇定期组织检查、维修及养护小型农田水利设施。 -/
+def irrigationFacilityDuty19 (countyCity district township smallFarmlandWorks inspection repair maintenance : Bool) : Bool := (countyCity || district || township) && smallFarmlandWorks && inspection && repair && maintenance
+theorem irrigationFacilityDuty19Positive : irrigationFacilityDuty19 false false true true true true true = true := rfl
+example : irrigationFacilityDuty19 false false true true true true true = true := rfl
+example : irrigationFacilityDuty19 true false false true true true false = false := rfl
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市水利工程管理条例».Extra19

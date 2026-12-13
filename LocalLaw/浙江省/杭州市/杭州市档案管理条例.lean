@@ -58,3 +58,45 @@ example : dispositionAllowed .split .retainSeparateFondsAtMainFunctionsUnit fals
 example : dispositionAllowed .closure .retainSeparateFondsAtMergedUnit true = false := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市档案管理条例»
+
+
+/- 《杭州市档案管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2008-01-16
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eca1eb2c59
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市档案管理条例».Extra3
+
+/- 原文
+第三条　本条例所称档案,是指过去和现在的国家机构、社会组织以及个人从事政治、军事、经济、科学、技术、文化、宗教等活动直接形成的对国家和社会具有保存、利用价值的各种文字、图表、声像、实物、电子文件等不同形式的历史记录。
+-/
+
+/- 全文。档案是所列主体活动直接形成且对国家和社会有保存和利用价值的历史记录。 -/
+def archivalRecord3 (historicalRecord coveredCreator directFormation preservationValue useValue : Bool) : Bool := historicalRecord && coveredCreator && directFormation && preservationValue && useValue
+theorem archivalRecord3Positive : archivalRecord3 true true true true true = true := rfl
+example : archivalRecord3 true true true true true = true := rfl
+example : archivalRecord3 true true false true true = false := rfl
+
+/- 原文
+第七条　市、区、县（市）人民政府可根据实际工作需要，在机关集中办公地点设立机关文档中心，接收各集中办公机关的档案，对档案进行保管、鉴定和利用，并向同级综合档案馆移交已到进馆期限的档案。
+-/
+
+/- 全文。市、区、县（市）政府可按需要在机关集中办公地点设文档中心，文档中心须向同级综合档案馆移交到期档案。 -/
+inductive ArchiveGovernment7 where
+  | city | district | countyOrCountyCity | other
+
+def archiveCenterAllowed7 (government : ArchiveGovernment7) (need sharedOfficeSite : Bool) : Bool :=
+  need && sharedOfficeSite && (match government with
+    | .city | .district | .countyOrCountyCity => true
+    | .other => false)
+
+def archiveTransferRequired7 (centerRecord due sameLevelComprehensiveArchive : Bool) : Bool :=
+  centerRecord && due && sameLevelComprehensiveArchive
+
+theorem cityCenterAllowed7 : archiveCenterAllowed7 .city true true = true := rfl
+example : archiveCenterAllowed7 .district true true = true := rfl
+example : archiveCenterAllowed7 .city false true = false := rfl
+example : archiveTransferRequired7 true true true = true := rfl
+example : archiveTransferRequired7 true false true = false := rfl
+
+end LocalLaw.«浙江省».«杭州市».«杭州市档案管理条例».Extra3

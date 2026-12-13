@@ -51,3 +51,23 @@ example : facilityDutiesApply true (.other false) .planning = false := by decide
 example : facilityDutiesApply false .sanitation .management = false := by decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市文明行为促进条例»
+
+
+/- 《抚顺市文明行为促进条例》
+抚顺市人民代表大会常务委员会 · 索引公布日 2021-10-22，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817d283644017d362c93a53416
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市文明行为促进条例».Extra23
+
+/- 原文
+第二十三条　鼓励公民无偿献血、捐献造血干细胞、自愿捐献人体器官（组织）和遗体。
+-/
+
+/- 行政倡导。鼓励公民无偿献血、捐献造血干细胞以及自愿捐献器官组织和遗体。 -/
+def voluntaryDonationEncouragement23 (citizen bloodDonation unpaid stemCellDonation organTissueDonation bodyDonation voluntary : Bool) : Bool := citizen && ((bloodDonation && unpaid) || stemCellDonation || ((organTissueDonation || bodyDonation) && voluntary))
+theorem voluntaryDonationEncouragement23Positive : voluntaryDonationEncouragement23 true false false false false true true = true := rfl
+example : voluntaryDonationEncouragement23 true false false false false true true = true := rfl
+example : voluntaryDonationEncouragement23 true false false false false true false = false := rfl
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市文明行为促进条例».Extra23

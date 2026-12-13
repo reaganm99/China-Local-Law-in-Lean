@@ -41,3 +41,27 @@ example : qualifiesForNoPenalty true false false = false := by decide
 example : qualifiesForNoPenalty true true true = false := by decide
 
 end LocalLaw.«浙江省».«衢州市».«衢州市市区电动自行车管理规定»
+
+
+/- 《衢州市市区电动自行车管理规定》
+衢州市人民代表大会常务委员会 · 索引公布日 2026-11-02，施行日 2026-11-02
+https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a215ab9897557e
+-/
+
+namespace LocalLaw.«浙江省».«衢州市».«衢州市市区电动自行车管理规定».Extra27
+
+/- 原文
+第二十七条　公安机关交通管理部门可以根据道路和交通流量情况，在特定的区域、路段、时段对电动自行车采取临时限制、禁止通行等措施。
+-/
+
+/- 临时限制及禁止通行的权限。公安机关交通管理部门依道路和交通流量情况，在特定区域、路段或时段对电动自行车采取临时措施 -/
+def temporaryElectricBicycleRestriction (policeTrafficAuthority roadAndTrafficConditionsConsidered specificArea specificRoadSection specificTime electricBicycle temporaryMeasure : Bool) : Bool :=
+  policeTrafficAuthority && roadAndTrafficConditionsConsidered && (specificArea || specificRoadSection || specificTime) && electricBicycle && temporaryMeasure
+
+theorem temporaryElectricBicycleRestrictionBoundary :
+    temporaryElectricBicycleRestriction true true true true true true true = true ∧ temporaryElectricBicycleRestriction true true true true true true false = false := by decide
+
+example : temporaryElectricBicycleRestriction true true true true true true true = true := by decide
+example : temporaryElectricBicycleRestriction true true true true true true false = false := by decide
+
+end LocalLaw.«浙江省».«衢州市».«衢州市市区电动自行车管理规定».Extra27

@@ -41,3 +41,27 @@ example : ¬ newPropertySpaceValid 25001 100 30 := by unfold newPropertySpaceVal
 example : ¬ newPropertySpaceValid 10000 99 30 := by unfold newPropertySpaceValid; decide
 
 end LocalLaw.«江苏省».«宿迁市».«宿迁市住宅物业管理条例»
+
+
+/- 《宿迁市住宅物业管理条例》
+宿迁市人民代表大会常务委员会 · 索引公布日 2025-10-13，施行日 2025-10-13
+https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a571755613266
+-/
+
+namespace LocalLaw.«江苏省».«宿迁市».«宿迁市住宅物业管理条例».Extra32
+
+/- 原文
+第三十二条　前期物业服务合同期限未满，但业主大会召开会议并选聘物业服务企业的，自业主委员会与物业服务企业签订的物业服务合同生效之日起，前期物业服务合同终止。
+-/
+
+/- 前期物业服务合同提前终止条件。期限未满但业主大会选聘企业，业委会同企业所签新物业合同生效日起原合同终止 -/
+def preliminaryPropertyContractTermination (preliminaryContractUnexpired selectedAtOwnersMeeting newContractSignedByCommitteeAndEnterprise newContractEffective : Bool) : Bool :=
+  preliminaryContractUnexpired && selectedAtOwnersMeeting && newContractSignedByCommitteeAndEnterprise && newContractEffective
+
+theorem preliminaryPropertyContractTerminationBoundary :
+    preliminaryPropertyContractTermination true true true true = true ∧ preliminaryPropertyContractTermination true true true false = false := by decide
+
+example : preliminaryPropertyContractTermination true true true true = true := by decide
+example : preliminaryPropertyContractTermination true true true false = false := by decide
+
+end LocalLaw.«江苏省».«宿迁市».«宿迁市住宅物业管理条例».Extra32

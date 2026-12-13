@@ -74,3 +74,27 @@ example : dogRegistrationPoint true true true true true = true := by decide
 example : dogRegistrationPoint true true false true true = false := by decide
 
 end LocalLaw.«四川省».«绵阳市».«绵阳市养犬管理条例»
+
+
+/- 《绵阳市养犬管理条例》
+绵阳市人民代表大会常务委员会 · 索引公布日 2022-06-15，施行日 2022-12-01
+https://flk.npc.gov.cn/detail?id=ff8081818345d25801835a0e4e2b3c80
+-/
+
+namespace LocalLaw.«四川省».«绵阳市».«绵阳市养犬管理条例».Extra43
+
+/- 原文
+第四十三条　违反本条例第十三条和第三十条规定，未定期为犬只进行狂犬病免疫接种和未依法对死亡犬只进行无害化处理的，由农业农村主管部门依照《中华人民共和国动物防疫法》进行处理。
+-/
+
+/- 违反规定时的主管部门和处理依据。农业农村主管部门依动物防疫法处理条列免疫接种义务及死亡犬只无害化处理义务的违反行为 -/
+def dogPreventionEnforcementAgency (agriculturalRuralAuthority appliesAnimalEpidemicPreventionLaw missedRequiredPeriodicImmunization unlawfulDeadDogDisposal : Bool) : Bool :=
+  agriculturalRuralAuthority && appliesAnimalEpidemicPreventionLaw && (missedRequiredPeriodicImmunization || unlawfulDeadDogDisposal)
+
+theorem dogPreventionEnforcementAgencyBoundary :
+    dogPreventionEnforcementAgency true true true true = true ∧ dogPreventionEnforcementAgency true false true true = false := by decide
+
+example : dogPreventionEnforcementAgency true true true true = true := by decide
+example : dogPreventionEnforcementAgency true false true true = false := by decide
+
+end LocalLaw.«四川省».«绵阳市».«绵阳市养犬管理条例».Extra43

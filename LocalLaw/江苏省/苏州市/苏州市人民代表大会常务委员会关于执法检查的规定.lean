@@ -72,3 +72,37 @@ example : ¬ responsePermitted true true true true true .amendDirectly := by
   decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市人民代表大会常务委员会关于执法检查的规定»
+
+
+/- 《苏州市人民代表大会常务委员会关于执法检查的规定》
+苏州市人民代表大会常务委员会 · 施行日 2007-07-01
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612837fe9e7778
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市人民代表大会常务委员会关于执法检查的规定».Extra4
+
+/- 原文
+第四条　执法检查的对象主要是本行政区域内法律、法规实施机关，重点是本级人民政府及其工作部门和本级人民法院、人民检察院。
+-/
+
+/- 检查对象与重点。执法检查主要针对辖区的法律法规实施机关，重点为本级政府、政府工作部门、法院和检察院。 -/
+inductive ImplementationBody where
+  | government | governmentDepartment | court | procuratorate | other
+  deriving DecidableEq
+
+def isPrincipalInspectionObject (inJurisdiction implementsLaw : Bool) : Bool :=
+  inJurisdiction && implementsLaw
+
+def hasInspectionPriority (inJurisdiction implementsLaw sameLevel : Bool) (body : ImplementationBody) : Bool :=
+  isPrincipalInspectionObject inJurisdiction implementsLaw && sameLevel && (body != .other)
+
+theorem sameLevelCourtInspectionPriority (inJurisdiction implementsLaw : Bool) :
+    hasInspectionPriority inJurisdiction implementsLaw true .court = true ↔
+    inJurisdiction = true ∧ implementsLaw = true := by
+  simp [hasInspectionPriority, isPrincipalInspectionObject, Bool.and_eq_true]
+
+example : hasInspectionPriority true true true .governmentDepartment = true := by decide
+example : hasInspectionPriority true true false .court = false := by decide
+example : hasInspectionPriority false true true .court = false := by decide
+
+end LocalLaw.«江苏省».«苏州市».«苏州市人民代表大会常务委员会关于执法检查的规定».Extra4

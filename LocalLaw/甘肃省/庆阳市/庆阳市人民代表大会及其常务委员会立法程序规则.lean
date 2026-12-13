@@ -31,3 +31,27 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«甘肃省».«庆阳市».«草案征求意见»
+
+
+/- 《庆阳市人民代表大会及其常务委员会立法程序规则》
+庆阳市人民代表大会 · 索引公布日 2024-08-13，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff808181915044450191bbd9aa1069d8
+-/
+
+namespace LocalLaw.«甘肃省».«庆阳市».«庆阳市人民代表大会及其常务委员会立法程序规则».Extra5
+
+/- 原文
+第五条　市人民代表大会及其常务委员会通过聘请立法顾问、建立全过程人民民主立法实践基地、设立立法研究咨询基地等办法和措施，深入听取基层群众及有关方面对法律草案和立法工作的意见建议。
+-/
+
+/- 市人大的基层意见征集职责。市人大及常委会通过立法顾问、实践基地或研究咨询基地等听取基层及有关方面意见 -/
+def publicLegislativeConsultation (municipalCongressOrStandingCommittee legislativeAdvisers democraticPracticeBase researchConsultationBase grassrootsInput legislativeDraftOrWork : Bool) : Bool :=
+  municipalCongressOrStandingCommittee && (legislativeAdvisers || democraticPracticeBase || researchConsultationBase) && grassrootsInput && legislativeDraftOrWork
+
+theorem publicLegislativeConsultationBoundary :
+    publicLegislativeConsultation true true true true true true = true ∧ publicLegislativeConsultation true true true true true false = false := by decide
+
+example : publicLegislativeConsultation true true true true true true = true := by decide
+example : publicLegislativeConsultation true true true true true false = false := by decide
+
+end LocalLaw.«甘肃省».«庆阳市».«庆阳市人民代表大会及其常务委员会立法程序规则».Extra5

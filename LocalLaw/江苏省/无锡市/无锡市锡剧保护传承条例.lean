@@ -57,3 +57,32 @@ example : hasAwardDuty true false .organization = false := by decide
 example : hasAwardDuty false true .organization = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市锡剧保护传承条例»
+
+
+/- 《无锡市锡剧保护传承条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2025-10-15，施行日 2025-11-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a521e15381ce0
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市锡剧保护传承条例».Extra21
+
+/- 原文
+第二十一条　加强与常州等锡剧流行区域的交流协作，推动锡剧保护传承区域合作，协同举办锡剧展演，协作开展锡剧剧目创排、锡剧人才培养等。
+-/
+
+/- 锡剧区域协作。与常州等锡剧流行地加强交流，协同展演、剧目创排及人员培养。 -/
+def xijuRegionalCooperation (exchangesWithPopularRegions supportsJointPreservation jointPerformances jointCreationAndRehearsal jointTalentDevelopment : Bool) : Bool :=
+  exchangesWithPopularRegions && supportsJointPreservation && jointPerformances && jointCreationAndRehearsal && jointTalentDevelopment
+
+theorem xijuRegionalCooperationIff (exchangesWithPopularRegions supportsJointPreservation jointPerformances jointCreationAndRehearsal jointTalentDevelopment : Bool) :
+    xijuRegionalCooperation exchangesWithPopularRegions supportsJointPreservation jointPerformances jointCreationAndRehearsal jointTalentDevelopment = true ↔ exchangesWithPopularRegions = true ∧ supportsJointPreservation = true ∧ jointPerformances = true ∧ jointCreationAndRehearsal = true ∧ jointTalentDevelopment = true := by
+  simp [xijuRegionalCooperation, Bool.and_eq_true, and_assoc]
+
+example : xijuRegionalCooperation true true true true true = true := by decide
+example : xijuRegionalCooperation false true true true true = false := by decide
+example : xijuRegionalCooperation true false true true true = false := by decide
+example : xijuRegionalCooperation true true false true true = false := by decide
+example : xijuRegionalCooperation true true true false true = false := by decide
+example : xijuRegionalCooperation true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市锡剧保护传承条例».Extra21

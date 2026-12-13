@@ -37,3 +37,28 @@ example : designationDutiesMet true true true = true := rfl
 example : designationDutiesMet true false true = false := rfl
 
 end LocalLaw.«江苏省».«无锡市».«无锡市社会医疗机构管理条例»
+
+
+/- 《无锡市社会医疗机构管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2020-12-09，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d430176d551a2d25be2
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市社会医疗机构管理条例».Extra25
+
+/- 原文
+第二十五条　提供基本医疗卫生服务的非营利性社会医疗机构，在医学重点学科建设、临床重点专科建设、人才培养、等级晋升等方面享受公立医疗机构同等补助政策。
+对受政府委托承担基本医疗、公共卫生服务和健康管理、突发公共事件应急处置任务及其他指令性任务的社会医疗机构，按照规定获得政府补偿。
+-/
+
+/- 补助与政府补偿。提供基本服务的非营利性社会医疗机构享同等补助；受政府委托承担所列任务的机构按规定获补偿。 -/
+def socialMedicalInstitutionBenefits (nonprofit basicService entrustedForCoveredTask : Bool) : Bool × Bool :=
+  (nonprofit && basicService, entrustedForCoveredTask)
+theorem nonprofitBasicProviderSubsidy (nonprofit basicService entrustedForCoveredTask : Bool) :
+    (socialMedicalInstitutionBenefits nonprofit basicService entrustedForCoveredTask).1 = true ↔
+    nonprofit = true ∧ basicService = true := by
+  simp [socialMedicalInstitutionBenefits, Bool.and_eq_true]
+example : socialMedicalInstitutionBenefits true true false = (true, false) := by decide
+example : socialMedicalInstitutionBenefits false true true = (false, true) := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市社会医疗机构管理条例».Extra25

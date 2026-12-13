@@ -50,3 +50,23 @@ example : newEvidenceGround true true false false false = false := by decide
 example : newEvidenceGround true true true true false = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市行政执法责任制条例»
+
+
+/- 《大同市行政执法责任制条例》
+大同市人民代表大会常务委员会 · 索引公布日 2019-08-09，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=ff808081736ba74201744c519d61069f
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市行政执法责任制条例».Extra6
+
+/- 原文
+第六条　依法行使行政职权的行政执法机关，具有行政执法主体资格。
+-/
+
+/- 全文。依法行使行政职权的行政执法机关具有执法主体资格。 -/
+def administrativeStanding6 (enforcementAuthority exercisesAdministrativePower lawfully : Bool) : Bool := enforcementAuthority && exercisesAdministrativePower && lawfully
+theorem administrativeStanding6Positive : administrativeStanding6 true true true = true := rfl
+example : administrativeStanding6 true true true = true := rfl
+example : administrativeStanding6 true true false = false := rfl
+
+end LocalLaw.«山西省».«大同市».«大同市行政执法责任制条例».Extra6

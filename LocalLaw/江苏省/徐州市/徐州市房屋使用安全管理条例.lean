@@ -51,3 +51,42 @@ example : timelyAgencyReview 20 30 = true := by decide
 example : timelyAgencyReview 20 31 = false := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市房屋使用安全管理条例»
+
+
+/- 《徐州市房屋使用安全管理条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2019-01-09，施行日 2019-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168ac1f6b4b0a34
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市房屋使用安全管理条例».Extra11
+
+/- 原文
+第十一条　房屋所有权人为房屋使用安全责任人。
+房屋属于国家或者集体所有的，管理人是房屋使用安全责任人。
+房屋所有权人下落不明或者房屋权属不清的，房屋管理人或者使用人为房屋使用安全责任人。
+-/
+
+/- 责任人分配。通常由所有权人担责；国有或集体房屋由管理人担责；所有权人下落不明或权属不清时可由管理人或使用人担责。模型按已知权属核对。 -/
+inductive HouseStatus where
+  | ordinary | stateOrCollective | ownerWhereaboutsUnknown | unclearTitle
+  deriving DecidableEq
+
+inductive HousingRole where
+  | owner | manager | user | other
+  deriving DecidableEq
+
+def housingUseResponsible (status : HouseStatus) (role : HousingRole) : Bool :=
+  match status with
+  | .ordinary => role == .owner
+  | .stateOrCollective => role == .manager
+  | .ownerWhereaboutsUnknown | .unclearTitle => (role == .manager) || (role == .user)
+
+theorem uncertainTitleResponsiblePerson (role : HousingRole) :
+    housingUseResponsible .unclearTitle role = true ↔ role = .manager ∨ role = .user := by
+  cases role <;> decide
+
+example : housingUseResponsible .stateOrCollective .manager = true := by decide
+example : housingUseResponsible .stateOrCollective .user = false := by decide
+example : housingUseResponsible .ownerWhereaboutsUnknown .user = true := by decide
+
+end LocalLaw.«江苏省».«徐州市».«徐州市房屋使用安全管理条例».Extra11

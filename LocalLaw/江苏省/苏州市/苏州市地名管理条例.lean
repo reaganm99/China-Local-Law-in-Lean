@@ -49,3 +49,24 @@ example : preApprovalTemporaryName (some "B12") "公园项目" = "B12" := rfl
 example : preApprovalTemporaryName (some "B12") "公园项目" ≠ "公园项目" := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市地名管理条例»
+
+
+/- 《苏州市地名管理条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2012-01-30
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161283c3c5a7bac
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市地名管理条例».Extra15
+
+/- 原文
+第十五条　符合地名管理规定，并经批准的地名为标准地名。
+本条例实施前经地名主管部门普查认定，仍在使用的地名，视为标准地名。
+-/
+
+/- 全文。批准的合规地名或施行前主管部门普查认定且仍使用的地名为标准地名。 -/
+def standardPlaceName15 (compliant approved predatesOrdinance recognizedByAuthority stillUsed : Bool) : Bool := (compliant && approved) || (predatesOrdinance && recognizedByAuthority && stillUsed)
+theorem standardPlaceName15Positive : standardPlaceName15 false false true true true = true := rfl
+example : standardPlaceName15 false false true true true = true := rfl
+example : standardPlaceName15 false false true true false = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市地名管理条例».Extra15

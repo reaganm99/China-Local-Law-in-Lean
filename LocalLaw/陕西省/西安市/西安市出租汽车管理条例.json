@@ -1,0 +1,17 @@
+{
+  "title": "西安市出租汽车管理条例",
+  "authority": "西安市人民代表大会常务委员会",
+  "version": "索引公布日 2024-07-05，施行日 2024-07-05",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818191504445019193468dcc1283",
+  "total": 62,
+  "articles": [
+    {
+      "number": 15,
+      "part": "中标确认书办理营运手续",
+      "rule": "中标人凭确认书办理车辆牌照及所列运输营运许可证件",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市出租汽车管理条例».taxiBidConfirmationProcedureBoundary",
+      "text": "第十五条　中标人凭中标确认书，办理车辆牌照、道路运输经营许可证和出租汽车道路运输证等相关营运手续。"
+    }
+  ]
+}

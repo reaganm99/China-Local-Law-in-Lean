@@ -41,3 +41,60 @@ example : fineWithinProvision true 100 201 = false := by decide
 example : fineWithinProvision false 100 100 = false := by decide
 
 end LocalLaw.«山西省».«朔州市».«朔州市森林资源管理条例»
+
+
+/- 《朔州市森林资源管理条例》
+朔州市人民代表大会常务委员会 · 索引公布日 2024-04-02，施行日 2024-06-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f93adeb636d5e
+-/
+
+namespace LocalLaw.«山西省».«朔州市».«朔州市森林资源管理条例».Extra28
+
+/- 原文
+第二十八条　禁止对公益林进行抚育、更新和改造以外的采伐，因科研或者实验、防治林业有害生物、建设护林防火设施、营造生物防火隔离带、遭受自然灾害等需要的除外。
+-/
+
+/- 公益林采伐的禁止和例外。抚育更新改造以外的公益林采伐禁止，法定特殊需求除外 -/
+def publicBenefitForestLoggingBan (publicBenefitForest logging tendingRenewalOrTransformation statutoryException : Bool) : Bool :=
+  publicBenefitForest && logging && !tendingRenewalOrTransformation && !statutoryException
+
+theorem publicBenefitForestLoggingBanBoundary :
+    publicBenefitForestLoggingBan true true false false = true ∧ publicBenefitForestLoggingBan true true true false = false := by decide
+
+example : publicBenefitForestLoggingBan true true false false = true := by decide
+example : publicBenefitForestLoggingBan true true true false = false := by decide
+
+/- 原文
+第二十九条　禁止采伐自然保护区的林木，因防治林业有害生物、森林防火、维护主要保护对象生存环境、遭受自然灾害等特殊情况必须采伐的除外。
+-/
+
+/- 自然保护区林木采伐的禁止和例外。保护区林木禁止采伐，法定特殊情况必须采伐的除外 -/
+def natureReserveLoggingBan (treeInNatureReserve logging statutoryEmergency necessaryHarvest : Bool) : Bool :=
+  treeInNatureReserve && logging && !(statutoryEmergency && necessaryHarvest)
+
+theorem natureReserveLoggingBanBoundary :
+    natureReserveLoggingBan true true true false = true ∧ natureReserveLoggingBan true true true true = false := by decide
+
+example : natureReserveLoggingBan true true true false = true := by decide
+example : natureReserveLoggingBan true true true true = false := by decide
+
+/- 原文
+第三十四条　除开展林业有害生物防治、森林防火、生态保护和修复重大工程、科学研究、公共安全隐患整治等特殊需要，以及经依法批准使用林地外，禁止采挖以下区域或者类型的林木：
+（一）古树名木；
+（二）名胜古迹和革命纪念地的林木；
+（三）国家和省设立的林木种质资源保存库和良种基地内的林木；
+（四）坡度35度以上林地上的林木；
+（五）法律、法规和国务院林业主管部门规定禁止采挖的其他林木。
+-/
+
+/- 古树名木等采挖限制。对古树名木等条列对象禁止采挖，法定特殊需要和依法批准使用林地除外 -/
+def protectedTreeExcavationBan (coveredTree excavation specialStatutoryNeed approvedForestLandUse : Bool) : Bool :=
+  coveredTree && excavation && !specialStatutoryNeed && !approvedForestLandUse
+
+theorem protectedTreeExcavationBanBoundary :
+    protectedTreeExcavationBan true true false false = true ∧ protectedTreeExcavationBan true true true false = false := by decide
+
+example : protectedTreeExcavationBan true true false false = true := by decide
+example : protectedTreeExcavationBan true true true false = false := by decide
+
+end LocalLaw.«山西省».«朔州市».«朔州市森林资源管理条例».Extra28

@@ -20,6 +20,14 @@
       "claim": "违法事实与其他部门职权同时存在时才触发本条的处理规则",
       "theorem": "LocalLaw.«辽宁省».«大连市».«大连市风景名胜区条例».otherDepartmentHandlesIffViolationWithinAuthority",
       "text": "第二十七条　违反本条例，涉及其他行政管理部门职权的，由有关部门依照法律、法规的规定处理。"
+    },
+    {
+      "number": 14,
+      "part": "军队非军事设施的条例适用",
+      "rule": "风景名胜区内军队非军事设施的新改扩建按本条例",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«辽宁省».«大连市».«大连市风景名胜区条例».Extra14.scenicAreaNonMilitaryProjectsBoundary",
+      "text": "第十四条　风景名胜区内军事设施的保护和管理，按《中华人民共和国军事设施保护法》和国家有关规定执行。\n风景名胜区内部队的非军事设施的新建、改建和扩建，按本条例执行。"
     }
   ]
 }

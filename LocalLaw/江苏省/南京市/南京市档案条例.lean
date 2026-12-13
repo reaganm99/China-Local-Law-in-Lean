@@ -48,3 +48,33 @@ example : fiveYearTransferRequired true true && satisfiesTransferDeadline 5 = tr
 example : fiveYearTransferRequired true true && satisfiesTransferDeadline 6 = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市档案条例»
+
+
+/- 《南京市档案条例》
+南京市人民代表大会常务委员会 · 索引公布日 2005-12-18
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e98cef28f4
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市档案条例».Extra3
+
+/- 原文
+第三条　本条例所称档案，是指法人、其他组织和个人从事政治、军事、经济、科学、技术、文化、宗教等活动直接形成的，对国家和社会有保存价值的各种文字、图表、声像、电子文件等不同形式的历史记录。
+-/
+
+/- 全文。档案为所列主体活动直接形成且对国家和社会有保存价值的历史记录。 -/
+def qualifiesAsArchive3 (coveredCreator directlyFormed historicalRecord preservationValue : Bool) : Bool := coveredCreator && directlyFormed && historicalRecord && preservationValue
+theorem qualifiesAsArchive3Positive : qualifiesAsArchive3 true true true true = true := rfl
+example : qualifiesAsArchive3 true true true true = true := rfl
+example : qualifiesAsArchive3 true false true true = false := rfl
+
+/- 原文
+第七条　法人和其他组织的档案机构或者档案工作人员，负责本单位文件、资料的归档工作，统一保管本单位的档案，确保档案的准确、完整和安全，依法向有关档案馆移交档案，并对所属机构的档案工作进行指导。
+-/
+
+/- 全文。单位档案机构或工作人员负责归档、统一保管、保障准确完整安全、依法移交和指导所属机构。 -/
+def archiveDutiesPerformed7 (responsibleArchiveBody files centrallyKeeps accurate complete safe transfersLawfully guidesBranches : Bool) : Bool := responsibleArchiveBody && files && centrallyKeeps && accurate && complete && safe && transfersLawfully && guidesBranches
+theorem archiveDutiesPerformed7Positive : archiveDutiesPerformed7 true true true true true true true true = true := rfl
+example : archiveDutiesPerformed7 true true true true true true true true = true := rfl
+example : archiveDutiesPerformed7 true true true true false true true true = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市档案条例».Extra3

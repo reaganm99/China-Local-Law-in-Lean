@@ -1,0 +1,25 @@
+{
+  "title": "重庆市惩治拐卖妇女儿童条例",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2011-11-29",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016128752c7b3313",
+  "total": 24,
+  "articles": [
+    {
+      "number": 12,
+      "part": "没收范围",
+      "rule": "拐卖妇女儿童违法所得、为相关违法犯罪活动提供财物均没收。",
+      "claim": "所得和为活动提供的财物分别触发没收。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市惩治拐卖妇女儿童条例».traffickingAssetForfeitureIff",
+      "text": "第十二条　拐卖妇女、儿童的违法所得和为拐卖妇女、儿童违法犯罪活动提供的财物一律没收。"
+    },
+    {
+      "number": 22,
+      "part": "行政处罚与强制程序",
+      "rule": "公安机关依条例作行政处罚或依法作行政强制，须依行政处罚法程序。",
+      "claim": "满足本条适用条件时，各项所列职责均须履行。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市惩治拐卖妇女儿童条例».antiTraffickingAdministrativeProcedureRequired",
+      "text": "第二十二条　公安机关依照本条例实施行政处罚和依法采取的行政强制措施按照《中华人民共和国行政处罚法》规定的程序进行。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "南昌市城市绿化管理规定",
+  "authority": "南昌市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc612777930161286d07612b66",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d07612b66",
+  "total": 47,
+  "articles": [
+    {
+      "number": 38,
+      "part": "境外绿化繁殖材料准入",
+      "rule": "境外苗木花卉种子等须经植物检疫机构检疫合格后引进",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«江西省».«南昌市».«南昌市城市绿化管理规定».importedPlantQuarantineGateBoundary",
+      "text": "第三十八条　境外的苗木、花卉、种子和其他绿化繁殖物种，须经植物检疫机构检疫合格后方可引进。"
+    }
+  ]
+}

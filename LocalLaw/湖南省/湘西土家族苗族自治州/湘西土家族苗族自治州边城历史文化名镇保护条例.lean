@@ -50,3 +50,25 @@ example : maintenanceSubsidyPermitted true true false = false := by decide
 example : maintenanceSubsidyPermitted true false true = false := by decide
 
 end LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州边城历史文化名镇保护条例»
+
+
+/- 《湘西土家族苗族自治州边城历史文化名镇保护条例》
+湘西土家族苗族自治州人民代表大会常务委员会 · 索引公布日 2018-10-15，施行日 2018-11-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb692d48b201692e37ae3500d9
+-/
+
+namespace LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州边城历史文化名镇保护条例».Extra14
+
+/- 原文
+第十四条　建设控制地带是指除核心保护区以外的，北至民师懂和马鞍碉山脊连线，西至清水江省界，东和南至三一九国道，最东至边城中心小学，最南至边城长途汽车站的保护范围，面积为55公顷。
+-/
+
+/- 全文。建设控制地带由法定界线限定并排除核心保护区，面积55公顷。 -/
+def borderTownControlZone14 (insideNorthRidge insideWestProvinceBorder insideEastAndSouthRoadLimits insideSchoolAndStationExtents coreProtectionArea : Bool) : Bool := insideNorthRidge && insideWestProvinceBorder && insideEastAndSouthRoadLimits && insideSchoolAndStationExtents && !coreProtectionArea
+theorem borderTownControlZone14Positive : borderTownControlZone14 true true true true false = true := rfl
+example : borderTownControlZone14 true true true true false = true := rfl
+example : borderTownControlZone14 true true true true true = false := rfl
+def constructionControlAreaHectares14 : Nat := 55
+example : constructionControlAreaHectares14 = 55 := rfl
+
+end LocalLaw.«湖南省».«湘西土家族苗族自治州».«湘西土家族苗族自治州边城历史文化名镇保护条例».Extra14

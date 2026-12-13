@@ -53,3 +53,27 @@ example : designSourceAccepted false true false false = true := by decide
 example : designSourceAccepted false false false false = false := by decide
 
 end LocalLaw.«山西省».«朔州市».«朔州市农村自建房管理条例»
+
+
+/- 《朔州市农村自建房管理条例》
+朔州市人民代表大会常务委员会 · 索引公布日 2022-02-08，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff8081817fc0f3b7017fd8b6e2971b3e
+-/
+
+namespace LocalLaw.«山西省».«朔州市».«朔州市农村自建房管理条例».Extra21
+
+/- 原文
+第二十一条　农村自建房施工方应当按照设计图纸、技术标准和操作规程施工，保证施工安全和工程质量。
+-/
+
+/- 农村自建房施工方的合规职责。施工方按设计图纸、适用标准和规程施工并保证安全及质量 -/
+def ruralSelfBuildContractorDuty (ruralSelfBuildContractor followsDrawings followsStandardsAndProcedures ensuresSafetyAndQuality : Bool) : Bool :=
+  ruralSelfBuildContractor && followsDrawings && followsStandardsAndProcedures && ensuresSafetyAndQuality
+
+theorem ruralSelfBuildContractorDutyBoundary :
+    ruralSelfBuildContractorDuty true true true true = true ∧ ruralSelfBuildContractorDuty true true true false = false := by decide
+
+example : ruralSelfBuildContractorDuty true true true true = true := by decide
+example : ruralSelfBuildContractorDuty true true true false = false := by decide
+
+end LocalLaw.«山西省».«朔州市».«朔州市农村自建房管理条例».Extra21

@@ -77,3 +77,31 @@ example : ¬ parkingAuthorityComplies 1 false true false := by
   decide
 
 end LocalLaw.«江苏省».«淮安市».«淮安市停车场管理条例»
+
+
+/- 《淮安市停车场管理条例》
+淮安市人民代表大会常务委员会 · 索引公布日 2021-10-08，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc62322173fa4
+-/
+
+namespace LocalLaw.«江苏省».«淮安市».«淮安市停车场管理条例».Extra31
+
+/- 原文
+第三十一条　在公共停车场、道路停车泊位，禁止下列行为：
+擅自设置、拆除、损坏停车泊位和停车标志标线等停车设施与设备；
+擅自在停车泊位内设置地桩、地锁、锥桶等障碍物；
+不按停车泊位标示的方向停放，跨越或者超出停车泊位停放；
+在免费道路停车泊位内持续停放机动车超过四十八小时。
+-/
+
+/- 免费道路停车泊位的持续停车上限。机动车在免费道路停车泊位连续停放超过四十八小时即属禁止行为 -/
+def freeRoadOverstay (freeRoadSpace motorVehicle : Bool) (continuousHours : Nat) : Bool :=
+  freeRoadSpace && motorVehicle && decide (48 < continuousHours)
+
+theorem freeRoadParkingAtLimit :
+    freeRoadOverstay true true 48 = false ∧ freeRoadOverstay true true 49 = true := by decide
+
+example : freeRoadOverstay true true 50 = true := by decide
+example : freeRoadOverstay false true 50 = false := by decide
+
+end LocalLaw.«江苏省».«淮安市».«淮安市停车场管理条例».Extra31

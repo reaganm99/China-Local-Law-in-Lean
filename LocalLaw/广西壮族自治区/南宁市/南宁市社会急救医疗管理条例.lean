@@ -249,3 +249,33 @@ example : emergencyOfficialCriminalLiability true true true = true := by decide
 example : emergencyOfficialCriminalLiability true true false = false := by decide
 
 end LocalLaw.«广西壮族自治区».«南宁市».«南宁市社会急救医疗管理条例»
+
+
+/- 《南宁市社会急救医疗管理条例》
+南宁市人民代表大会常务委员会 · 索引公布日 2026-04-03，施行日 2026-04-03
+https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dbe94cf2e12eb
+-/
+
+namespace LocalLaw.«广西壮族自治区».«南宁市».«南宁市社会急救医疗管理条例».Extra4
+
+/- 原文
+第四条　社会急救医疗遵循统一指挥调度，就急、就近实施救护的原则。
+-/
+
+/- 全文。社会急救实行统一调度、就急就近原则。 -/
+def emergencyDispatchPrinciples4 (socialEmergencyCare unifiedCommand urgencyPriority proximityPriority : Bool) : Bool := socialEmergencyCare && unifiedCommand && urgencyPriority && proximityPriority
+theorem emergencyDispatchPrinciples4Positive : emergencyDispatchPrinciples4 true true true true = true := rfl
+example : emergencyDispatchPrinciples4 true true true true = true := rfl
+example : emergencyDispatchPrinciples4 true true false true = false := rfl
+
+/- 原文
+第十七条　“120”调度中心的调度人员应当具备相应的执业资格，在受理急救医疗呼救时应当对伤病员或者现场其他人员给予必要的自救或者互救指导。
+-/
+
+/- 资格与职责。120调度员须具相应执业资格，受理呼救时负必要指导义务。 -/
+def dispatchAdministrativeDuty17 (center120Dispatcher professionallyQualified acceptsEmergencyCall givesNecessaryGuidance : Bool) : Bool := center120Dispatcher && professionallyQualified && acceptsEmergencyCall && givesNecessaryGuidance
+theorem dispatchAdministrativeDuty17Positive : dispatchAdministrativeDuty17 true true true true = true := rfl
+example : dispatchAdministrativeDuty17 true true true true = true := rfl
+example : dispatchAdministrativeDuty17 true false true true = false := rfl
+
+end LocalLaw.«广西壮族自治区».«南宁市».«南宁市社会急救医疗管理条例».Extra4

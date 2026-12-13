@@ -77,3 +77,28 @@ example : projectProcedureSatisfied true false true true true = true := by decid
 example : projectProcedureSatisfied false true true false true = false := by decide
 
 end LocalLaw.«四川省».«攀枝花市».«攀枝花市观音岩引水工程管理规定»
+
+
+/- 《攀枝花市观音岩引水工程管理规定》
+攀枝花市人民代表大会常务委员会 · 索引公布日 2021-08-02，施行日 2021-09-01
+https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017be8dd8fdd4895
+-/
+
+namespace LocalLaw.«四川省».«攀枝花市».«攀枝花市观音岩引水工程管理规定».Extra17
+
+/- 原文
+第十七条　在观音岩引水工程保护范围内，不得从事危及观音岩引水工程安全的爆破、打井、采(砂)石、开矿、取土、陡坡开荒、建造建筑物等活动。
+-/
+
+/- 引水工程保护范围。工程保护范围内，危及工程安全的所列及类似活动受禁止。 -/
+def waterProjectActivityBanned (insideProtectedArea endangersProjectSafety : Bool) : Bool :=
+  insideProtectedArea && endangersProjectSafety
+theorem waterProjectSafetyProhibitionIff (insideProtectedArea endangersProjectSafety : Bool) :
+    waterProjectActivityBanned insideProtectedArea endangersProjectSafety = true ↔
+    insideProtectedArea = true ∧ endangersProjectSafety = true := by
+  simp [waterProjectActivityBanned, Bool.and_eq_true]
+example : waterProjectActivityBanned true true = true := by decide
+example : waterProjectActivityBanned true false = false := by decide
+example : waterProjectActivityBanned false true = false := by decide
+
+end LocalLaw.«四川省».«攀枝花市».«攀枝花市观音岩引水工程管理规定».Extra17

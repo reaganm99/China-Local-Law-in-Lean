@@ -32,3 +32,27 @@ example : cannotRenewOrReaward ⟨true, true, true, true⟩ = true := by decide
 example : cannotRenewOrReaward ⟨true, true, true, false⟩ = false := by decide
 
 end LocalLaw.«吉林省».«白山市».«白山市西北岔水库饮用水水源保护条例»
+
+
+/- 《白山市西北岔水库饮用水水源保护条例》
+白山市人民代表大会常务委员会 · 索引公布日 2017-08-08，施行日 2017-10-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282dcd13711f
+-/
+
+namespace LocalLaw.«吉林省».«白山市».«白山市西北岔水库饮用水水源保护条例».Extra23
+
+/- 原文
+第二十三条　市人民政府交通运输部门负责对通过水源保护区边界公路危险品运输车辆的监管；负责设立、维修本路段的标志及安全设施。
+-/
+
+/- 全文。市交通运输部门监管通过保护区边界公路的危险品运输车，并负责该路段标志和安全设施设立维护。 -/
+def waterBoundaryTransportDuty23 (cityTransportDepartment boundaryRoad dangerousGoodsVehicle : Bool) : Bool := cityTransportDepartment && boundaryRoad && dangerousGoodsVehicle
+theorem waterBoundaryTransportDuty23Positive : waterBoundaryTransportDuty23 true true true = true := rfl
+example : waterBoundaryTransportDuty23 true true true = true := rfl
+example : waterBoundaryTransportDuty23 true false true = false := rfl
+def boundaryRoadFacilities23 (cityTransportDepartment boundaryRoad : Bool) : Bool :=
+  cityTransportDepartment && boundaryRoad
+example : boundaryRoadFacilities23 true true = true := rfl
+example : boundaryRoadFacilities23 false true = false := rfl
+
+end LocalLaw.«吉林省».«白山市».«白山市西北岔水库饮用水水源保护条例».Extra23

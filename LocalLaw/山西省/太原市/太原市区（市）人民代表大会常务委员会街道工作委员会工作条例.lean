@@ -36,3 +36,23 @@ example : eligibleForAttendance true true (.districtOrCityDeputy true) = true :=
 example : eligibleForAttendance false true (.districtOrCityDeputy true) = false := rfl
 
 end LocalLaw.«山西省».«太原市».«太原市区（市）人民代表大会常务委员会街道工作委员会工作条例»
+
+
+/- 《太原市区（市）人民代表大会常务委员会街道工作委员会工作条例》
+太原市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161281375755405
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281375755405
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市区（市）人民代表大会常务委员会街道工作委员会工作条例».Extra6
+
+/- 原文
+第六条　街道工作委员会负责人列席区（市）人民代表大会常务委员会会议。
+-/
+
+/- 全文。街道工委负责人列席区市人大常委会会议。 -/
+def streetCommitteeAttendance6 (streetWorkingCommitteeHead districtOrCityRnpcStandingCommitteeMeeting : Bool) : Bool := streetWorkingCommitteeHead && districtOrCityRnpcStandingCommitteeMeeting
+theorem streetCommitteeAttendance6Positive : streetCommitteeAttendance6 true true = true := rfl
+example : streetCommitteeAttendance6 true true = true := rfl
+example : streetCommitteeAttendance6 true false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市区（市）人民代表大会常务委员会街道工作委员会工作条例».Extra6

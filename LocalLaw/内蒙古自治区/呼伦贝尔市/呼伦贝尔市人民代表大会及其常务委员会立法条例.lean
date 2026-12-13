@@ -30,3 +30,23 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«内蒙古自治区».«呼伦贝尔市».«草案征求意见»
+
+
+/- 《呼伦贝尔市人民代表大会及其常务委员会立法条例》
+呼伦贝尔市人民代表大会 · 索引公布日 2024-06-05，施行日 2024-06-05
+https://flk.npc.gov.cn/detail?id=ff808181907351a501909515db0e0844
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼伦贝尔市».«呼伦贝尔市人民代表大会及其常务委员会立法条例».Extra51
+
+/- 原文
+第五十一条　市人民代表大会及其常务委员会通过的地方性法规的解释权属于常务委员会。
+-/
+
+/- 全文。市人大或其常委会通过的地方性法规解释权属于市人大常委会。 -/
+def standingCommitteeInterpretation51 (localRegulation passedByCityCongress passedByStandingCommittee interpretingStandingCommittee : Bool) : Bool := localRegulation && (passedByCityCongress || passedByStandingCommittee) && interpretingStandingCommittee
+theorem standingCommitteeInterpretation51Positive : standingCommitteeInterpretation51 true true false true = true := rfl
+example : standingCommitteeInterpretation51 true true false true = true := rfl
+example : standingCommitteeInterpretation51 true true false false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«呼伦贝尔市».«呼伦贝尔市人民代表大会及其常务委员会立法条例».Extra51

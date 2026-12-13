@@ -55,3 +55,42 @@ example : quarterlySafetyReportSatisfied true .establishingGovernment = true := 
 example : quarterlySafetyReportSatisfied false .higherGovernment = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市安全生产条例»
+
+
+/- 《无锡市安全生产条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2023-06-08，施行日 2023-07-01
+https://flk.npc.gov.cn/detail?id=ff80818188c8b06b0189293694344693
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市安全生产条例».Extra24
+
+/- 原文
+第二十四条　矿山、危险化学品、烟花爆竹、交通运输、建筑施工、民用爆炸物品、金属冶炼、渔业生产等高危行业、领域的生产经营单位应当投保安全生产责任保险。
+鼓励城市综合体、商场、网吧、公共娱乐场所、商品交易市场、公用高层建筑等场所的所有权人或者经营单位，使用电梯、瓶装液化石油气、大型游乐设施的单位，以及大型群众性活动承办单位等投保安全生产责任保险。
+-/
+
+/- 责任保险义务及鼓励。高危行业须投保安全生产责任保险，另列一般场所和单位为鼓励对象。 -/
+inductive InsuranceTreatment where
+  | required | encouraged | outsideScope
+  deriving DecidableEq
+def workSafetyInsuranceTreatment (highRiskSector otherListedVenueOrOperator : Bool) : InsuranceTreatment :=
+  if highRiskSector then .required else if otherListedVenueOrOperator then .encouraged else .outsideScope
+theorem insuranceMandatoryForHighRisk (otherListedVenueOrOperator : Bool) :
+    workSafetyInsuranceTreatment true otherListedVenueOrOperator = .required := by rfl
+example : workSafetyInsuranceTreatment true false = .required := by decide
+example : workSafetyInsuranceTreatment false true ≠ .required := by decide
+
+/- 原文
+第二十五条　生产经营单位雇佣他人提供劳务或者接受其他单位委托培训人员从事作业活动的，应当对其进行岗位安全操作规程和安全操作技能的教育和培训，提供必要的劳动防护用品。
+-/
+
+/- 劳务人员岗位培训。雇佣劳务或接受委托培训作业人员时，须培训岗位规程及技能并提供必要防护用品。 -/
+def laborSafetyTraining (coveredHiredOrEntrustedWorker operatingRulesEducation safetySkillsTraining necessaryProtectiveEquipment : Bool) : Bool :=
+  !(coveredHiredOrEntrustedWorker) || (operatingRulesEducation && safetySkillsTraining && necessaryProtectiveEquipment)
+theorem laborSafetyTrainingRequired (operatingRulesEducation safetySkillsTraining necessaryProtectiveEquipment : Bool) :
+    laborSafetyTraining true operatingRulesEducation safetySkillsTraining necessaryProtectiveEquipment = true ↔ operatingRulesEducation = true ∧ safetySkillsTraining = true ∧ necessaryProtectiveEquipment = true := by
+  simp [laborSafetyTraining, Bool.and_eq_true, and_assoc]
+example : laborSafetyTraining true true true true = true := by decide
+example : laborSafetyTraining true false true true = false := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市安全生产条例».Extra24

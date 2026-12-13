@@ -1,0 +1,17 @@
+{
+  "title": "福州市生活垃圾分类管理条例",
+  "authority": "福州市人民代表大会常务委员会",
+  "version": "索引公布日 2026-09-29，施行日 2026-09-29",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181a144173201a18001db41474c",
+  "total": 55,
+  "articles": [
+    {
+      "number": 30,
+      "part": "城乡结合及人口密集地区纳入统一系统",
+      "rule": "所列地区的农村生活垃圾纳入城市分类收集运输处理系统",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«福建省».«福州市».«福州市生活垃圾分类管理条例».ruralWasteUrbanIntegrationBoundary",
+      "text": "第三十条　城乡结合部和人口密集区域的农村生活垃圾，纳入城市生活垃圾分类收集运输处理系统。"
+    }
+  ]
+}

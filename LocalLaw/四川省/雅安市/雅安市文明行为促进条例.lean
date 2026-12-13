@@ -54,3 +54,23 @@ example : applyExistingPenaltyRule true true = true := rfl
 example : applyExistingPenaltyRule false true = false := rfl
 
 end LocalLaw.«四川省».«雅安市».«雅安市文明行为促进条例»
+
+
+/- 《雅安市文明行为促进条例》
+雅安市人民代表大会常务委员会 · 索引公布日 2021-10-08，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dda878fb21dba
+-/
+
+namespace LocalLaw.«四川省».«雅安市».«雅安市文明行为促进条例».Extra23
+
+/- 原文
+第二十三条　发挥国家工作人员、先进模范人物和社会公众人物等在文明行为促进工作中的表率作用。
+-/
+
+/- 全文。文明行为促进工作发挥所列三类人物的表率作用。 -/
+def civilConductRoleModel23 (stateWorker exemplaryPerson publicFigure civilConductPromotion : Bool) : Bool := (stateWorker || exemplaryPerson || publicFigure) && civilConductPromotion
+theorem civilConductRoleModel23Positive : civilConductRoleModel23 false true false true = true := rfl
+example : civilConductRoleModel23 false true false true = true := rfl
+example : civilConductRoleModel23 true true true false = false := rfl
+
+end LocalLaw.«四川省».«雅安市».«雅安市文明行为促进条例».Extra23

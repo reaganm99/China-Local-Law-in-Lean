@@ -42,3 +42,33 @@ example : coordinationReady 2 true true true true true true = true := by decide
 example : coordinationReady 3 true true true true false true = false := by decide
 
 end LocalLaw.«四川省».«甘孜藏族自治州».«甘孜藏族自治州森林草原防灭火条例»
+
+
+/- 《甘孜藏族自治州森林草原防灭火条例》
+甘孜藏族自治州人民代表大会常务委员会 · 索引公布日 2021-01-28，施行日 2021-02-01
+https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b33f75092454
+-/
+
+namespace LocalLaw.«四川省».«甘孜藏族自治州».«甘孜藏族自治州森林草原防灭火条例».Extra3
+
+/- 原文
+第三条　森林草原防灭火工作坚持人民至上、生命至上、预防为主、防灭结合、科学扑救、安全第一的方针，坚持政府领导、部门协作、分级负责、分级响应、属地管理、社会参与的原则。
+-/
+
+/- 治理原则。防灭火行政组织坚持政府领导、部门协作、分级负责及响应、属地管理与社会参与。 -/
+def wildfireGovernance3 (governmentLead interdepartmental gradedResponsibility gradedResponse territorialAdministration socialParticipation : Bool) : Bool := governmentLead && interdepartmental && gradedResponsibility && gradedResponse && territorialAdministration && socialParticipation
+theorem wildfireGovernance3Positive : wildfireGovernance3 true true true true true true = true := rfl
+example : wildfireGovernance3 true true true true true true = true := rfl
+example : wildfireGovernance3 true false true true true true = false := rfl
+
+/- 原文
+第十二条　村（居）民委员会应当协助做好本辖区森林草原防火工作，将森林草原防火纳入村规民约、居民公约，并按照森林草原火灾应急预案和森林草原火灾应急处置办法的规定，协助做好森林草原火灾应急处置工作。
+-/
+
+/- 全文。村居委员会分别在本辖区协助防火，纳入公约并依预案协助处置。 -/
+def villageFireCommitteeDuty12 (villageCommittee residentsCommittee withinArea assistsPrevention includesCommunityRules assistsUnderEmergencyPlan : Bool) : Bool := (villageCommittee || residentsCommittee) && withinArea && assistsPrevention && includesCommunityRules && assistsUnderEmergencyPlan
+theorem villageFireCommitteeDuty12Positive : villageFireCommitteeDuty12 false true true true true true = true := rfl
+example : villageFireCommitteeDuty12 false true true true true true = true := rfl
+example : villageFireCommitteeDuty12 true false true true false true = false := rfl
+
+end LocalLaw.«四川省».«甘孜藏族自治州».«甘孜藏族自治州森林草原防灭火条例».Extra3

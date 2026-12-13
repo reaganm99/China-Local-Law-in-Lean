@@ -30,3 +30,35 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«贵州省».«铜仁市».«草案征求意见»
+
+
+/- 《铜仁市地方立法条例》
+铜仁市人民代表大会 · 索引公布日 2025-04-01，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601967a7d8a6909fa
+-/
+
+namespace LocalLaw.«贵州省».«铜仁市».«铜仁市地方立法条例».Extra9
+
+/- 原文
+第九条　常务委员会法制工作委员会（以下简称法工委）根据市人民代表大会有关专门委员会（以下简称有关专门委员会）和有关方面的立法建议，统一研究、协调论证，提出立法规划和年度立法计划草案，征求有关专门委员会意见后，提请常务委员会主任会议（以下简称主任会议）决定并向社会公布。
+-/
+
+/- 立法规划与年度计划形成。法工委依建议统一研究协调论证并提出两类草案，征求专委会意见后提请主任会议决定并向社会公布。 -/
+def legislativePlanningProcedure (basedOnLegislativeProposals legalCommitteeStudiesAndCoordinates draftsLegislativeProgram draftsAnnualPlan consultsSpecialCommitteesBeforeSubmission submittedToChairsMeeting chairsMeetingDecides publiclyAnnounced : Bool) : Bool :=
+  basedOnLegislativeProposals && legalCommitteeStudiesAndCoordinates && draftsLegislativeProgram && draftsAnnualPlan && consultsSpecialCommitteesBeforeSubmission && submittedToChairsMeeting && chairsMeetingDecides && publiclyAnnounced
+
+theorem legislativePlanningProcedureIff (basedOnLegislativeProposals legalCommitteeStudiesAndCoordinates draftsLegislativeProgram draftsAnnualPlan consultsSpecialCommitteesBeforeSubmission submittedToChairsMeeting chairsMeetingDecides publiclyAnnounced : Bool) :
+    legislativePlanningProcedure basedOnLegislativeProposals legalCommitteeStudiesAndCoordinates draftsLegislativeProgram draftsAnnualPlan consultsSpecialCommitteesBeforeSubmission submittedToChairsMeeting chairsMeetingDecides publiclyAnnounced = true ↔ basedOnLegislativeProposals = true ∧ legalCommitteeStudiesAndCoordinates = true ∧ draftsLegislativeProgram = true ∧ draftsAnnualPlan = true ∧ consultsSpecialCommitteesBeforeSubmission = true ∧ submittedToChairsMeeting = true ∧ chairsMeetingDecides = true ∧ publiclyAnnounced = true := by
+  simp [legislativePlanningProcedure, Bool.and_eq_true, and_assoc]
+
+example : legislativePlanningProcedure true true true true true true true true = true := by decide
+example : legislativePlanningProcedure false true true true true true true true = false := by decide
+example : legislativePlanningProcedure true false true true true true true true = false := by decide
+example : legislativePlanningProcedure true true false true true true true true = false := by decide
+example : legislativePlanningProcedure true true true false true true true true = false := by decide
+example : legislativePlanningProcedure true true true true false true true true = false := by decide
+example : legislativePlanningProcedure true true true true true false true true = false := by decide
+example : legislativePlanningProcedure true true true true true true false true = false := by decide
+example : legislativePlanningProcedure true true true true true true true false = false := by decide
+
+end LocalLaw.«贵州省».«铜仁市».«铜仁市地方立法条例».Extra9

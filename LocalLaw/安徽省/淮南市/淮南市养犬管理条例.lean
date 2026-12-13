@@ -40,3 +40,41 @@ example : ineligibleRegistrationRuleMet false false true = true := by decide
 example : ineligibleRegistrationRuleMet false false false = false := by decide
 
 end LocalLaw.«安徽省».«淮南市».«淮南市养犬管理条例»
+
+
+/- 《淮南市养犬管理条例》
+淮南市人民代表大会常务委员会 · 索引公布日 2020-01-08，施行日 2020-03-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcb247a151a6c
+-/
+
+namespace LocalLaw.«安徽省».«淮南市».«淮南市养犬管理条例».Extra8
+
+/- 原文
+第八条　养犬人应当在犬只犬龄满三个月或者免疫间隔期届满前，及时到农业农村（畜牧兽医）部门公布的狂犬病免疫点为犬只接种狂犬病免疫疫苗，领取免疫证明。
+-/
+
+/- 领取免疫证明的养犬管理条件。犬龄满三个月或者免疫间隔将届满时，养犬人应到公布点履行免疫义务并领取证明 -/
+def dogImmunizationCertificateDuty (keeper dogReachedThreeMonths intervalAboutToExpire officiallyAnnouncedSite certificateObtained : Bool) : Bool :=
+  keeper && (dogReachedThreeMonths || intervalAboutToExpire) && officiallyAnnouncedSite && certificateObtained
+
+theorem dogImmunizationCertificateDutyBoundary :
+    dogImmunizationCertificateDuty true true true true true = true ∧ dogImmunizationCertificateDuty true true true true false = false := by decide
+
+example : dogImmunizationCertificateDuty true true true true true = true := by decide
+example : dogImmunizationCertificateDuty true true true true false = false := by decide
+
+/- 原文
+第二十五条　养犬人应当按照动物防疫相关规定处置犬只尸体。
+-/
+
+/- 犬只死亡的处置责任。养犬人依动物防疫规定处置犬只尸体 -/
+def deceasedDogDisposalCompliance (keeper dogDeceased followsAnimalPreventionRules : Bool) : Bool :=
+  keeper && dogDeceased && followsAnimalPreventionRules
+
+theorem deceasedDogDisposalComplianceBoundary :
+    deceasedDogDisposalCompliance true true true = true ∧ deceasedDogDisposalCompliance true true false = false := by decide
+
+example : deceasedDogDisposalCompliance true true true = true := by decide
+example : deceasedDogDisposalCompliance true true false = false := by decide
+
+end LocalLaw.«安徽省».«淮南市».«淮南市养犬管理条例».Extra8

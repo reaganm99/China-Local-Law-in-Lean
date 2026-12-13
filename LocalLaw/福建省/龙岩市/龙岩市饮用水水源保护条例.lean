@@ -27,3 +27,23 @@ example : prohibitedDisposition .woodland .transfer true true true = true := by 
 example : prohibitedDisposition .waters .leasing true true false = false := by decide
 
 end LocalLaw.«福建省».«龙岩市».«龙岩市饮用水水源保护条例»
+
+
+/- 《龙岩市饮用水水源保护条例》
+龙岩市人民代表大会常务委员会 · 索引公布日 2026-10-08，施行日 2026-10-08
+https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19b78f5c30bbc
+-/
+
+namespace LocalLaw.«福建省».«龙岩市».«龙岩市饮用水水源保护条例».Extra24
+
+/- 原文
+第二十四条　在地下水饮用水水源保护范围内，禁止利用渗井、渗坑、裂隙、溶洞，私设暗管，篡改、伪造监测数据，或者不正常运行水污染防治设施等逃避监管的方式排放、倾倒含有毒污染物、病原体的污水或者其他水污染物。
+-/
+
+/- 范围和禁止行为。在地下水饮用水水源保护范围内，禁止以逃避监管方式排放或倾倒法定水污染物。 -/
+def groundwaterDischargeBan24 (groundwaterProtectionArea coveredWaterPollutant dischargeOrDump evadesOversight : Bool) : Bool := groundwaterProtectionArea && coveredWaterPollutant && dischargeOrDump && evadesOversight
+theorem groundwaterDischargeBan24Positive : groundwaterDischargeBan24 true true true true = true := rfl
+example : groundwaterDischargeBan24 true true true true = true := rfl
+example : groundwaterDischargeBan24 false true true true = false := rfl
+
+end LocalLaw.«福建省».«龙岩市».«龙岩市饮用水水源保护条例».Extra24

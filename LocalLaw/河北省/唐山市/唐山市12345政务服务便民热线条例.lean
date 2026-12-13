@@ -43,3 +43,33 @@ example : directGridDispatchAllowed true true = true := by decide
 example : directGridDispatchAllowed false true = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市12345政务服务便民热线条例»
+
+
+/- 《唐山市12345政务服务便民热线条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2025-09-30，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a04a598856185
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市12345政务服务便民热线条例».Extra35
+
+/- 原文
+第三十五条　开发12345热线平台的政策推送和信息订阅服务功能，向企业和群众精准推送相关政策文件、政策解读等实用信息，提供增值化服务。
+-/
+
+/- 热线政策推送功能。开发政策推送和订阅，向企业群众推送政策文件及解读等实用信息。 -/
+def governmentHotlineValueAddedServices (policyPush informationSubscription reachesBusinesses reachesResidents targetedPracticalInformation policyDocumentsAndExplanations : Bool) : Bool :=
+  policyPush && informationSubscription && reachesBusinesses && reachesResidents && targetedPracticalInformation && policyDocumentsAndExplanations
+
+theorem governmentHotlineValueAddedServicesIff (policyPush informationSubscription reachesBusinesses reachesResidents targetedPracticalInformation policyDocumentsAndExplanations : Bool) :
+    governmentHotlineValueAddedServices policyPush informationSubscription reachesBusinesses reachesResidents targetedPracticalInformation policyDocumentsAndExplanations = true ↔ policyPush = true ∧ informationSubscription = true ∧ reachesBusinesses = true ∧ reachesResidents = true ∧ targetedPracticalInformation = true ∧ policyDocumentsAndExplanations = true := by
+  simp [governmentHotlineValueAddedServices, Bool.and_eq_true, and_assoc]
+
+example : governmentHotlineValueAddedServices true true true true true true = true := by decide
+example : governmentHotlineValueAddedServices false true true true true true = false := by decide
+example : governmentHotlineValueAddedServices true false true true true true = false := by decide
+example : governmentHotlineValueAddedServices true true false true true true = false := by decide
+example : governmentHotlineValueAddedServices true true true false true true = false := by decide
+example : governmentHotlineValueAddedServices true true true true false true = false := by decide
+example : governmentHotlineValueAddedServices true true true true true false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市12345政务服务便民热线条例».Extra35

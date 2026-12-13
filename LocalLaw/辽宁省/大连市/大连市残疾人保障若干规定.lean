@@ -48,3 +48,27 @@ example : article25FreeAid true false true = false := by decide
 example : article25FreeRide false true = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市残疾人保障若干规定»
+
+
+/- 《大连市残疾人保障若干规定》
+大连市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161280173e142ec
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280173e142ec
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市残疾人保障若干规定».Extra10
+
+/- 原文
+第十条　符合规定的残疾人医疗康复项目，由市及区（市）县逐步纳入城镇职工基本医疗保险、城镇居民基本医疗保险和新型农村合作医疗范围。
+-/
+
+/- 残疾人医疗康复项目逐步纳入。市和区市县逐步将符合规定的残疾人康复项目纳入条列医保范围 -/
+def disabilityRehabilitationProjectCoverage (eligibleDisabilityRehabilitation municipalOrCountyAuthority employeeHealthInsurance residentHealthInsurance ruralCooperativeCoverage : Bool) : Bool :=
+  eligibleDisabilityRehabilitation && municipalOrCountyAuthority && (employeeHealthInsurance || residentHealthInsurance || ruralCooperativeCoverage)
+
+theorem disabilityRehabilitationProjectCoverageBoundary :
+    disabilityRehabilitationProjectCoverage true true true true true = true ∧ disabilityRehabilitationProjectCoverage true false true true true = false := by decide
+
+example : disabilityRehabilitationProjectCoverage true true true true true = true := by decide
+example : disabilityRehabilitationProjectCoverage true false true true true = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市残疾人保障若干规定».Extra10

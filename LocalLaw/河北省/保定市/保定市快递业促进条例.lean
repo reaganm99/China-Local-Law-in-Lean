@@ -49,3 +49,33 @@ example : parcelLiabilityBasis (some .contentsShort) false = some .civilLaw := b
 example : parcelLiabilityBasis none true = none := by decide
 
 end LocalLaw.«河北省».«保定市».«保定市快递业促进条例»
+
+
+/- 《保定市快递业促进条例》
+保定市人民代表大会常务委员会 · 索引公布日 2022-08-01，施行日 2022-10-01
+https://flk.npc.gov.cn/detail?id=ff80818182fdda2a018315daaee1298a
+-/
+
+namespace LocalLaw.«河北省».«保定市».«保定市快递业促进条例».Extra37
+
+/- 原文
+第三十七条　经营快递业务的企业应当遵守国家关于禁止寄递或者限制寄递物品的规定，建立并严格执行实名收寄、收寄验视、安全检查等安全制度。 
+-/
+
+/- 管理义务。快递经营企业须遵守国家禁限寄规定并执行实名收寄、验视和安全检查制度。 -/
+def courierCompliance37 (courierEnterprise prohibitedOrRestrictedItemsRules realNameSystem acceptanceInspectionSystem securitySystem : Bool) : Bool := courierEnterprise && prohibitedOrRestrictedItemsRules && realNameSystem && acceptanceInspectionSystem && securitySystem
+theorem courierCompliance37Positive : courierCompliance37 true true true true true = true := rfl
+example : courierCompliance37 true true true true true = true := rfl
+example : courierCompliance37 true true false true true = false := rfl
+
+/- 原文
+第四十五条　国家安全机关、公安机关为维护国家安全和侦查犯罪活动，需要依法开展执法活动的，经营快递业务的企业应当提供技术支持和协助。
+-/
+
+/- 适用主体和条件。国家安全或公安机关为法定目的依法执法需要时，快递企业负协助义务。 -/
+def courierLawfulAssistance45 (courierEnterprise stateSecurityAgency policeAgency nationalSecurity crimeInvestigation lawfulEnforcementNeeded : Bool) : Bool := courierEnterprise && (stateSecurityAgency || policeAgency) && (nationalSecurity || crimeInvestigation) && lawfulEnforcementNeeded
+theorem courierLawfulAssistance45Positive : courierLawfulAssistance45 true false true false true true = true := rfl
+example : courierLawfulAssistance45 true false true false true true = true := rfl
+example : courierLawfulAssistance45 true false true false true false = false := rfl
+
+end LocalLaw.«河北省».«保定市».«保定市快递业促进条例».Extra37

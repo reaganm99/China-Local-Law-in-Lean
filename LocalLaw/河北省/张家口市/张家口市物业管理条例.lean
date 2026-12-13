@@ -48,3 +48,44 @@ example : mayFormPropertyCommittee true false true false = true := by decide
 example : mayFormPropertyCommittee true true false true = false := by decide
 
 end LocalLaw.«河北省».«张家口市».«张家口市物业管理条例»
+
+
+/- 《张家口市物业管理条例》
+张家口市人民代表大会常务委员会 · 索引公布日 2021-06-08，施行日 2021-09-01
+https://flk.npc.gov.cn/detail?id=ff8081817a388fca017a6118f7632ce4
+-/
+
+namespace LocalLaw.«河北省».«张家口市».«张家口市物业管理条例».Extra41
+
+/- 原文
+第四十一条　街道办事处（乡镇人民政府）负责组建物业管理委员会。物业管理委员会作为临时机构，组织业主共同决定物业管理事项，并推动符合条件的物业管理区域成立业主大会、选举产生业主委员会。
+-/
+
+/- 全文。街道办事处或乡镇人民政府负责组建临时物业管理委员会，由其组织业主作决定，并推动符合条件区域组建业主大会及选举业委会。 -/
+def mustFormCommittee41 (streetOffice townshipGovernment : Bool) : Bool :=
+  streetOffice || townshipGovernment
+
+def mustOrganizeOwners41 (temporaryPropertyCommittee : Bool) (commonPropertyMatter : Bool) : Bool :=
+  temporaryPropertyCommittee && commonPropertyMatter
+
+def mustAdvanceElection41 (temporaryPropertyCommittee eligibleArea : Bool) : Bool :=
+  temporaryPropertyCommittee && eligibleArea
+
+theorem eligibleElectionSupport41 : mustAdvanceElection41 true true = true := rfl
+example : mustAdvanceElection41 true false = false := rfl
+example : mustOrganizeOwners41 true true = true := rfl
+example : mustOrganizeOwners41 false true = false := rfl
+example : mustFormCommittee41 false true = true := rfl
+example : mustFormCommittee41 false false = false := rfl
+
+/- 原文
+第四十八条　物业服务人不得将其应当提供的全部物业服务转委托给第三人，或者将全部物业服务支解后分别转委托给第三人。
+-/
+
+/- 全文。物业服务人不得整体转委托全部应提供服务，也不得拆分并转委托全部服务。 -/
+def fullDelegationProhibited48 (propertyProvider allOwedServices delegationToThirdParty splitThenDelegateAll : Bool) : Bool := propertyProvider && allOwedServices && (delegationToThirdParty || splitThenDelegateAll)
+theorem fullDelegationProhibited48Positive : fullDelegationProhibited48 true true false true = true := rfl
+example : fullDelegationProhibited48 true true false true = true := rfl
+example : fullDelegationProhibited48 true false true false = false := rfl
+
+end LocalLaw.«河北省».«张家口市».«张家口市物业管理条例».Extra41

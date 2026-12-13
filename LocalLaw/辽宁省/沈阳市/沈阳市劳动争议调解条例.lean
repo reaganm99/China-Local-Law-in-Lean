@@ -35,3 +35,27 @@ example : ¬ representationRequirementsMet False True False := by
   decide
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市劳动争议调解条例»
+
+
+/- 《沈阳市劳动争议调解条例》
+沈阳市人民代表大会常务委员会 · 索引公布日 2016-12-12
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128232a126534
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市劳动争议调解条例».Extra17
+
+/- 原文
+第十七条　劳动争议调解组织不受理本条例第三条所列情形之外的争议事项以及处于仲裁、诉讼和劳动行政监察处理过程中的劳动争议事项的调解申请。
+-/
+
+/- 劳动争议不受理情形。非第三条所列事项或已处于仲裁、诉讼、劳动监察的调解申请不予受理 -/
+def laborDisputeMediationRejection (mediationApplication coveredByArticleThree arbitrationPending litigationPending laborInspectionPending : Bool) : Bool :=
+  mediationApplication && (!coveredByArticleThree || arbitrationPending || litigationPending || laborInspectionPending)
+
+theorem laborDisputeMediationRejectionBoundary :
+    laborDisputeMediationRejection true true true true true = true ∧ laborDisputeMediationRejection false true true true true = false := by decide
+
+example : laborDisputeMediationRejection true true true true true = true := by decide
+example : laborDisputeMediationRejection false true true true true = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市劳动争议调解条例».Extra17

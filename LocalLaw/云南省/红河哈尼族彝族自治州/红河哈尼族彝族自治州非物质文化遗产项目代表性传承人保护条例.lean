@@ -43,3 +43,23 @@ example : surveyCompliant true true false = true := by decide
 example : surveyCompliant true true true = false := by decide
 
 end LocalLaw.«云南省».«红河哈尼族彝族自治州».«红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例»
+
+
+/- 《红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例》
+红河哈尼族彝族自治州人民代表大会常务委员会 · 索引公布日 2018-08-20，施行日 2018-09-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba64fa82060165839cfbe10d49
+-/
+
+namespace LocalLaw.«云南省».«红河哈尼族彝族自治州».«红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例».Extra10
+
+/- 原文
+第十条　州、县（市）人民政府文化行政主管部门专家评审委员会，对拟认定为本级或者推荐为上一级非遗代表性传承人的名单进行评审。
+-/
+
+/- 全文。州县市文化主管部门专家评审委员会评审拟本级认定或上级推荐的传承人名单。 -/
+def expertHeritageReview10 (prefectureOrCountyCulturePanel representativeInheritorCandidate ownLevelRecognition higherLevelRecommendation : Bool) : Bool := prefectureOrCountyCulturePanel && representativeInheritorCandidate && (ownLevelRecognition || higherLevelRecommendation)
+theorem expertHeritageReview10Positive : expertHeritageReview10 true true false true = true := rfl
+example : expertHeritageReview10 true true false true = true := rfl
+example : expertHeritageReview10 true true false false = false := rfl
+
+end LocalLaw.«云南省».«红河哈尼族彝族自治州».«红河哈尼族彝族自治州非物质文化遗产项目代表性传承人保护条例».Extra10

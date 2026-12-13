@@ -55,3 +55,30 @@ example : signAuthority true = .townshipOrSubdistrict := rfl
 example : signAuthority false = .countyForestry := rfl
 
 end LocalLaw.«贵州省».«黔西南布依族苗族自治州».«黔西南布依族苗族自治州古茶树资源保护条例»
+
+
+/- 《黔西南布依族苗族自治州古茶树资源保护条例》
+黔西南布依族苗族自治州人民代表大会常务委员会 · 索引公布日 2017-10-13，施行日 2017-12-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282193a8635e
+-/
+
+namespace LocalLaw.«贵州省».«黔西南布依族苗族自治州».«黔西南布依族苗族自治州古茶树资源保护条例».Extra14
+
+/- 原文
+第十四条　鼓励合法利用古茶树种质资源通过驯化、育种，培育新优茶品种。
+鼓励、支持、依法利用四球茶、坡柳茶、七舍茶、八步茶等具有显明地方特色的古茶树资源开发高端特色茶产品。
+-/
+
+/- 古茶树种质合法利用的支持。依法利用古茶树种质培育新优茶；对所列地方特色古茶树资源开发高端特色茶产品给予鼓励和支持。 -/
+def encouragesTeaVarietyDevelopment (ancientTeaGermplasm lawfulUse developsQualityVarieties : Bool) : Bool :=
+  ancientTeaGermplasm && lawfulUse && developsQualityVarieties
+def localTeaProductSupport (distinctiveRegionalAncientTea lawfulUse developsHighEndSpecialty : Bool) : Bool :=
+  distinctiveRegionalAncientTea && lawfulUse && developsHighEndSpecialty
+theorem localTeaSupportIff (distinctiveRegionalAncientTea lawfulUse developsHighEndSpecialty : Bool) :
+    localTeaProductSupport distinctiveRegionalAncientTea lawfulUse developsHighEndSpecialty = true ↔
+    distinctiveRegionalAncientTea = true ∧ lawfulUse = true ∧ developsHighEndSpecialty = true := by
+  simp [localTeaProductSupport, Bool.and_eq_true, and_assoc]
+example : localTeaProductSupport true true true = true := by decide
+example : localTeaProductSupport true false true = false := by decide
+
+end LocalLaw.«贵州省».«黔西南布依族苗族自治州».«黔西南布依族苗族自治州古茶树资源保护条例».Extra14

@@ -1,0 +1,25 @@
+{
+  "title": "西安市外商投资企业和私人投资企业工会条例",
+  "authority": "西安市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc61277793016127e2ae6e21a1",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e2ae6e21a1",
+  "total": 39,
+  "articles": [
+    {
+      "number": 14,
+      "part": "企业工会签约代表协助及监督",
+      "rule": "工会代表职工签集体合同，协助签个人合同并监督合同执行",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市外商投资企业和私人投资企业工会条例».enterpriseUnionLaborContractsBoundary",
+      "text": "第十四条　企业工会代表职工与企业签订集体合同，协助职工与企业签订个人劳动合同，并监督劳动合同的执行。"
+    },
+    {
+      "number": 16,
+      "part": "工会对职工利益制度的参与",
+      "rule": "企业工会参与与职工利益相关制度制定和修改",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市外商投资企业和私人投资企业工会条例».employeeInterestPolicyParticipationBoundary",
+      "text": "第十六条　企业工会参与企业有关职工利益制度的制定和修改。"
+    }
+  ]
+}

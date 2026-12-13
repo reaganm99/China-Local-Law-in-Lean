@@ -46,3 +46,25 @@ example : mayConcealSecret true false = true := rfl
 example : mayConcealSecret true true = false := rfl
 
 end LocalLaw.«浙江省».«绍兴市».«绍兴市知识产权保护和促进条例»
+
+
+/- 《绍兴市知识产权保护和促进条例》
+绍兴市人民代表大会常务委员会 · 索引公布日 2025-12-02，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697249019b914dc8c14388
+-/
+
+namespace LocalLaw.«浙江省».«绍兴市».«绍兴市知识产权保护和促进条例».Extra23
+
+/- 原文
+第二十三条　鼓励和支持植物新品种选育、种质资源保育和育种材料创新。支持育种单位和个人申请植物新品种权，探索实质性派生品种保护制度，促进植物新品种转化与推广，提升植物新品种创新和保护水平。
+-/
+
+/- 第二句申请支持。支持育种单位和个人申请植物新品种权。 -/
+def plantRightApplicationSupported23 (breedingOrganization individualBreeder plantVarietyRight : Bool) : Bool :=
+  (breedingOrganization || individualBreeder) && plantVarietyRight
+theorem individualPlantRightSupport23 : plantRightApplicationSupported23 false true true = true := rfl
+example : plantRightApplicationSupported23 true false true = true := rfl
+example : plantRightApplicationSupported23 true false false = false := rfl
+example : plantRightApplicationSupported23 false false true = false := rfl
+
+end LocalLaw.«浙江省».«绍兴市».«绍兴市知识产权保护和促进条例».Extra23

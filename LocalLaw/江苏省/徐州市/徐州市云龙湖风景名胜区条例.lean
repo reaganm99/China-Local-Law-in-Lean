@@ -62,3 +62,23 @@ example : requiresScenicActivityReview true (.other true) = true := by decide
 example : requiresScenicActivityReview true (.other false) = false := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市云龙湖风景名胜区条例»
+
+
+/- 《徐州市云龙湖风景名胜区条例》
+徐州市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127c8564d0939
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c8564d0939
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市云龙湖风景名胜区条例».Extra29
+
+/- 原文
+第二十九条　公安机关道路交通管理部门可以根据风景区道路和客流量的具体情况，对机动车、非机动车采取限制通行、禁止通行等措施，并提前向社会公告。
+-/
+
+/- 全文。交管机关考虑道路与客流，可限制或禁止车辆通行并提前公告。 -/
+def scenicTrafficRestriction29 (trafficPolice scenicRoadConditions crowdConsidered motorVehicle nonMotorVehicle announcedInAdvance : Bool) : Bool := trafficPolice && scenicRoadConditions && crowdConsidered && (motorVehicle || nonMotorVehicle) && announcedInAdvance
+theorem scenicTrafficRestriction29Positive : scenicTrafficRestriction29 true true true false true true = true := rfl
+example : scenicTrafficRestriction29 true true true false true true = true := rfl
+example : scenicTrafficRestriction29 true true true false true false = false := rfl
+
+end LocalLaw.«江苏省».«徐州市».«徐州市云龙湖风景名胜区条例».Extra29

@@ -46,3 +46,27 @@ example : committeeForwardingRequired true false true = false := rfl
 example : committeeForwardingRequired true true false = false := rfl
 
 end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«江布拉克景区保护管理条例»
+
+
+/- 《江布拉克景区保护管理条例》
+昌吉回族自治州人民代表大会常务委员会 · 索引公布日 2018-10-24，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01678d25a7fa1c95
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«江布拉克景区保护管理条例».Extra3
+
+/- 原文
+第三条　景区的范围为依法批准的《奇台县城乡总体规划》（以下简称总体规划）确定的范围。
+-/
+
+/- 景区范围依据。景区范围以依法批准的奇台县城乡总体规划确定范围为准 -/
+def jiangbulakePlanningBoundary (lawfullyApprovedQitaiMasterPlan includedInDesignatedScenicRange : Bool) : Bool :=
+  lawfullyApprovedQitaiMasterPlan && includedInDesignatedScenicRange
+
+theorem jiangbulakePlanningBoundaryBoundary :
+    jiangbulakePlanningBoundary true true = true ∧ jiangbulakePlanningBoundary true false = false := by decide
+
+example : jiangbulakePlanningBoundary true true = true := by decide
+example : jiangbulakePlanningBoundary true false = false := by decide
+
+end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«江布拉克景区保护管理条例».Extra3

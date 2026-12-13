@@ -62,3 +62,23 @@ example : listedPlatformSharing .hohhot .other = false := rfl
 example : listedPlatformSharing .other .corporateEnvironmentalCredit = false := rfl
 
 end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市粉尘污染防治条例»
+
+
+/- 《乌兰察布市粉尘污染防治条例》
+乌兰察布市人民代表大会常务委员会 · 索引公布日 2026-08-06，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a21043f8920479
+-/
+
+namespace LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市粉尘污染防治条例».Extra23
+
+/- 原文
+第二十三条　本市与呼和浩特市、包头市、鄂尔多斯市共同推动区域污染防治科研合作，组织开展区域污染成因、溯源和防治政策、标准、措施等重大问题的联合研究，推动污染防治技术成果共享，加强技术交流和联合培训，提高区域污染防治水平。
+-/
+
+/- 全文。本市与所列三市开展污染防治联合研究、成果共享、技术交流及联合培训。 -/
+def regionalDustCooperation23 (hohhot baotou ordos jointResearch resultSharing exchange jointTraining : Bool) : Bool := (hohhot || baotou || ordos) && (jointResearch || resultSharing || exchange || jointTraining)
+theorem regionalDustCooperation23Positive : regionalDustCooperation23 false true false false true false false = true := rfl
+example : regionalDustCooperation23 false true false false true false false = true := rfl
+example : regionalDustCooperation23 false false false true true true true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市粉尘污染防治条例».Extra23

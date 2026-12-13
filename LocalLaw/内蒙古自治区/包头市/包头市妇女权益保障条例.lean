@@ -40,3 +40,33 @@ example : prohibitedAdmissionAction false false false false = false := by decide
 example : prohibitedAdmissionAction true true false false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市妇女权益保障条例»
+
+
+/- 《包头市妇女权益保障条例》
+包头市人民代表大会常务委员会 · 索引公布日 2024-06-06，施行日 2024-06-06
+https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190917f1f880626
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市妇女权益保障条例».Extra15
+
+/- 原文
+第十五条　妇女享有与男子平等的从事教育、科学、技术、文学、艺术和其他文化活动的权利。
+-/
+
+/- 全文。妇女从事所列教育科技及文化活动享有与男子平等的权利。 -/
+def equalCulturalOpportunity15 (woman education science technology literature arts otherCulturalActivity equalToMen : Bool) : Bool := woman && (education || science || technology || literature || arts || otherCulturalActivity) && equalToMen
+theorem equalCulturalOpportunity15Positive : equalCulturalOpportunity15 true false false false false true false true = true := rfl
+example : equalCulturalOpportunity15 true false false false false true false true = true := rfl
+example : equalCulturalOpportunity15 true false false false false true false false = false := rfl
+
+/- 原文
+第四十六条　医疗机构接收家庭暴力受害妇女就诊时，应当做好诊断、治疗记录，按照规定出具诊断、治疗证明。
+-/
+
+/- 行政文书义务。医疗机构接诊家庭暴力受害妇女时应作记录并按规定出具证明。 -/
+def domesticViolenceRecords46 (medicalFacility receivesWomanVictim medicalEncounter maintainsRecords issuesDocumentation : Bool) : Bool := medicalFacility && receivesWomanVictim && medicalEncounter && maintainsRecords && issuesDocumentation
+theorem domesticViolenceRecords46Positive : domesticViolenceRecords46 true true true true true = true := rfl
+example : domesticViolenceRecords46 true true true true true = true := rfl
+example : domesticViolenceRecords46 true true true true false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市妇女权益保障条例».Extra15

@@ -91,3 +91,41 @@ example : withdrawalTerminatesReview true true true := by decide
 example : ¬ withdrawalTerminatesReview true true false := by decide
 
 end LocalLaw.«北京市».«地方立法程序»
+
+
+/- 《北京市制定地方性法规条例》
+北京市人民代表大会常务委员会 · 索引公布日 2023-07-28，施行日 2023-07-28
+https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a15bb71a75ea0
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市制定地方性法规条例».Extra14
+
+/- 原文
+第十四条　立法规划项目分为任期内完成制定、修改的法规，条件成熟时制定、修改的法规，以及根据情况和需要适时制定、修改、废止或者解释的法规。
+-/
+
+/- 立法规划项目三类。任期内完成、条件成熟时制定修改及按需制定修改废止解释均纳入规划范围 -/
+def legislativeProgramProjectCategory (legislativeProgram withinTermCompletion adoptionOrAmendment whenConditionsMature asNeeded adoptionAmendmentRepealOrInterpretation : Bool) : Bool :=
+  legislativeProgram && ((withinTermCompletion && adoptionOrAmendment) || (whenConditionsMature && adoptionOrAmendment) || (asNeeded && adoptionAmendmentRepealOrInterpretation))
+
+theorem legislativeProgramProjectCategoryBoundary :
+    legislativeProgramProjectCategory true true true true true true = true ∧ legislativeProgramProjectCategory false true true true true true = false := by decide
+
+example : legislativeProgramProjectCategory true true true true true true = true := by decide
+example : legislativeProgramProjectCategory false true true true true true = false := by decide
+
+/- 原文
+第十五条　年度立法计划分为审议、立项论证、调研论证项目，以及根据需要安排的预案研究、立法后评估项目和法规清理工作。
+-/
+
+/- 年度立法计划项目类别。含审议立项论证调研，按需含预案研究后评估及法规清理 -/
+def annualLegislativePlanClassification (annualLegislativePlan deliberation projectFeasibility preliminaryResearch arrangedAsNeeded contingencyStudy postAssessment regulationCleanup : Bool) : Bool :=
+  annualLegislativePlan && (deliberation || projectFeasibility || preliminaryResearch || (arrangedAsNeeded && (contingencyStudy || postAssessment || regulationCleanup)))
+
+theorem annualLegislativePlanClassificationBoundary :
+    annualLegislativePlanClassification true true true true true true true true = true ∧ annualLegislativePlanClassification false true true true true true true true = false := by decide
+
+example : annualLegislativePlanClassification true true true true true true true true = true := by decide
+example : annualLegislativePlanClassification false true true true true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市制定地方性法规条例».Extra14

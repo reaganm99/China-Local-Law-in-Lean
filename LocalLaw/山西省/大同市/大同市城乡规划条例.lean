@@ -42,3 +42,27 @@ example : oldDistrictPlanningRequirementsMet true true true = true := by decide
 example : oldDistrictPlanningRequirementsMet true true false = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市城乡规划条例»
+
+
+/- 《大同市城乡规划条例》
+大同市人民代表大会常务委员会 · 索引公布日 2014-11-28，施行日 2014-11-28
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128754502332c
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市城乡规划条例».Extra34
+
+/- 原文
+第三十四条　居住区域内的中小学、幼儿园，社区管理用房、医疗卫生用房，文化体育等设施由建设单位按照城乡规划技术规范和规划管理技术规定配建。
+-/
+
+/- 开发单位配建职责。居住区域内列举教育、社区、医疗、文体设施由建设单位依规划要求配建 -/
+def residentialAuxiliaryFacilities (residentialArea education communityService healthFacility cultureOrSport developer followsPlanningStandards : Bool) : Bool :=
+  residentialArea && (education || communityService || healthFacility || cultureOrSport) && developer && followsPlanningStandards
+
+theorem residentialAuxiliaryFacilitiesBoundary :
+    residentialAuxiliaryFacilities true true true true true true true = true ∧ residentialAuxiliaryFacilities true true true true true true false = false := by decide
+
+example : residentialAuxiliaryFacilities true true true true true true true = true := by decide
+example : residentialAuxiliaryFacilities true true true true true true false = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市城乡规划条例».Extra34

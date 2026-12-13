@@ -44,3 +44,24 @@ example : livestockPlanCompliant true true true true true true true = true := by
 example : livestockPlanCompliant true true false true true true true = false := by decide
 
 end LocalLaw.«江苏省».«盐城市».«盐城市畜禽养殖污染防治条例»
+
+
+/- 《盐城市畜禽养殖污染防治条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2026-08-12，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084d934f50cf5
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市畜禽养殖污染防治条例».Extra24
+
+/- 原文
+第二十四条　对染疫畜禽以及染疫畜禽粪污、尸体等废弃物，应当按照有关法律、法规以及国家和省有关规定进行无害化处理，不得随意处理。
+-/
+
+/- 适用范围与义务。染疫畜禽及其粪污或尸体等废弃物须依规定处理，不得随意处理。 -/
+def disposalBreach24 (infectedAnimal infectedAnimalWaste lawfulTreatment arbitraryDisposal : Bool) : Bool :=
+  (infectedAnimal || infectedAnimalWaste) && (!lawfulTreatment || arbitraryDisposal)
+theorem arbitraryDisposalBreach24 : disposalBreach24 false true false true = true := rfl
+example : disposalBreach24 true false false false = true := rfl
+example : disposalBreach24 false true true false = false := rfl
+
+end LocalLaw.«江苏省».«盐城市».«盐城市畜禽养殖污染防治条例».Extra24

@@ -140,6 +140,22 @@
       "claim": "列示条件满足时适用该项规则。",
       "theorem": "LocalLaw.«宁夏回族自治区».«银川市».«银川市人民防空警报通信管理条例».choosesAvailableRemedy27_applies",
       "text": "第二十七条　当事人对行政处罚决定不服的，可依法申请行政复议或者提起行政诉讼。"
+    },
+    {
+      "number": 4,
+      "part": "警报通信建设方针",
+      "rule": "实行长期准备、重点建设、平战结合",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«宁夏回族自治区».«银川市».«银川市人民防空警报通信管理条例».Extra4.civilDefenseCommunicationPlanningPrinciplesBoundary",
+      "text": "第四条　防空警报通信建设实行长期准备、重点建设、平战结合的方针。"
+    },
+    {
+      "number": 18,
+      "part": "警报发布的法定决策机关",
+      "rule": "战时防空警报信号由市人民防空指挥部决定",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«宁夏回族自治区».«银川市».«银川市人民防空警报通信管理条例».Extra4.wartimeAlarmDecisionAuthorityBoundary",
+      "text": "第十八条　战时防空警报信号的发放由市人民防空指挥部决定。"
     }
   ]
 }

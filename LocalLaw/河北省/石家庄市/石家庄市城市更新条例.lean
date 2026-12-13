@@ -39,3 +39,27 @@ example : projectDuties true false = (true, false) := by decide
 example : projectDuties false false = (false, false) := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市城市更新条例»
+
+
+/- 《石家庄市城市更新条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2023-12-02，施行日 2023-12-31
+https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca51452b2528c
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市城市更新条例».Extra44
+
+/- 原文
+第四十四条　石家庄高新技术产业开发区、石家庄经济技术开发区、井陉矿区的城市更新工作，参照本条例对县（市）的相关规定执行。
+-/
+
+/- 列举地区参照县市规定。高新区经开区及井陉矿区城市更新参照县市规定 -/
+def urbanRenewalComparableCountyRules (highTechZone economicDevelopmentZone jingxingMiningDistrict urbanRenewalWork : Bool) : Bool :=
+  (highTechZone || economicDevelopmentZone || jingxingMiningDistrict) && urbanRenewalWork
+
+theorem urbanRenewalComparableCountyRulesBoundary :
+    urbanRenewalComparableCountyRules true true true true = true ∧ urbanRenewalComparableCountyRules true true true false = false := by decide
+
+example : urbanRenewalComparableCountyRules true true true true = true := by decide
+example : urbanRenewalComparableCountyRules true true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市城市更新条例».Extra44

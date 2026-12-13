@@ -31,3 +31,27 @@ example : meetsMinimum 1 := by unfold meetsMinimum; decide
 example : shortfall 2 = 0 := by decide
 
 end LocalLaw.«甘肃省».«临夏回族自治州».«共有收入公开»
+
+
+/- 《甘肃省临夏回族自治州物业管理条例》
+临夏回族自治州人民代表大会 · 索引公布日 2025-04-10，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01967f044ee5582c
+-/
+
+namespace LocalLaw.«甘肃省».«临夏回族自治州».«甘肃省临夏回族自治州物业管理条例».Extra25
+
+/- 原文
+第二十五条　物业管理区域划定后，建设单位在销售房屋时，向买受人明示物业管理区域、前期物业服务合同、临时管理规约。
+-/
+
+/- 划区后的销售明示义务。建设单位销售时向买受人明示划定区域、前期物业服务合同和临时管理规约 -/
+def propertySalesDisclosureDuty (zoneDesignated developerSelling zoneDisclosed preliminaryServiceContractDisclosed temporaryRulesDisclosed : Bool) : Bool :=
+  zoneDesignated && developerSelling && zoneDisclosed && preliminaryServiceContractDisclosed && temporaryRulesDisclosed
+
+theorem propertySalesDisclosureDutyBoundary :
+    propertySalesDisclosureDuty true true true true true = true ∧ propertySalesDisclosureDuty true true true true false = false := by decide
+
+example : propertySalesDisclosureDuty true true true true true = true := by decide
+example : propertySalesDisclosureDuty true true true true false = false := by decide
+
+end LocalLaw.«甘肃省».«临夏回族自治州».«甘肃省临夏回族自治州物业管理条例».Extra25

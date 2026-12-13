@@ -40,3 +40,27 @@ example : evaluationDisclosure true false true = false := rfl
 example : evaluationDisclosure true true false = false := rfl
 
 end LocalLaw.«浙江省».«湖州市».«湖州市绿色金融促进条例»
+
+
+/- 《湖州市绿色金融促进条例》
+湖州市人民代表大会常务委员会 · 索引公布日 2021-10-14，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cc0b4bf271d29
+-/
+
+namespace LocalLaw.«浙江省».«湖州市».«湖州市绿色金融促进条例».Extra41
+
+/- 原文
+第四十一条　违反本条例规定的行为,法律、行政法规和省的地方性法规已有法律责任规定的,从其规定。
+-/
+
+/- 已有上位法责任规定的适用。违反本条例，法律、行政法规或省地方性法规已有法律责任规定的，从其规定 -/
+def liabilityDeference (violationOfThisRegulation nationalLawLiability administrativeRegulationLiability provincialRegulationLiability : Bool) : Bool :=
+  violationOfThisRegulation && (nationalLawLiability || administrativeRegulationLiability || provincialRegulationLiability)
+
+theorem liabilityDeferenceBoundary :
+    liabilityDeference true true true true = true ∧ liabilityDeference false true true true = false := by decide
+
+example : liabilityDeference true true true true = true := by decide
+example : liabilityDeference false true true true = false := by decide
+
+end LocalLaw.«浙江省».«湖州市».«湖州市绿色金融促进条例».Extra41

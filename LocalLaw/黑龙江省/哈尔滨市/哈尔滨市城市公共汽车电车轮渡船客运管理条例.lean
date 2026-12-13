@@ -68,3 +68,27 @@ example : compensationRequired false true = false := rfl
 example : serviceFine false false = 0 := rfl
 
 end LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市公共汽车电车轮渡船客运管理条例»
+
+
+/- 《哈尔滨市城市公共汽车电车轮渡船客运管理条例》
+哈尔滨市人民代表大会常务委员会 · 索引公布日 2020-10-23，施行日 2020-10-23
+https://flk.npc.gov.cn/detail?id=ff808081752b7d4301762683bad05535
+-/
+
+namespace LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市公共汽车电车轮渡船客运管理条例».Extra14
+
+/- 原文
+第十四条　公共汽车、电车枢纽站建设应当具备清洗、维护、安全检查、储存车辆、加油加气功能，有条件的应当设置室内候车场所。
+-/
+
+/- 枢纽站候车服务义务。公交或电车枢纽站建设具备条件时应设置室内候车场所 -/
+def transitHubIndoorWaitingProvision (busHub trolleyHub construction conditionsPermitIndoorWaiting : Bool) : Bool :=
+  (busHub || trolleyHub) && construction && conditionsPermitIndoorWaiting
+
+theorem transitHubIndoorWaitingProvisionBoundary :
+    transitHubIndoorWaitingProvision true true true true = true ∧ transitHubIndoorWaitingProvision true true true false = false := by decide
+
+example : transitHubIndoorWaitingProvision true true true true = true := by decide
+example : transitHubIndoorWaitingProvision true true true false = false := by decide
+
+end LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市公共汽车电车轮渡船客运管理条例».Extra14

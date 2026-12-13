@@ -98,3 +98,27 @@ example : (amount41 1 999999, amount41 1 1000000, amount41 1 10000000, amount41 
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市野生动物保护管理条例»
+
+
+/- 《北京市野生动物保护管理条例》
+北京市人民代表大会常务委员会 · 索引公布日 2025-05-30，施行日 2025-05-30
+https://flk.npc.gov.cn/detail?id=ff808181971b897301978c3f2987380c
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市野生动物保护管理条例».Extra27
+
+/- 原文
+第二十七条　酒楼、饭店、餐厅、民宿、会所、食堂等餐饮服务提供者，对禁止食用的野生动物及其制品不得购买、储存、加工、出售或者提供来料加工服务。
+-/
+
+/- 餐饮服务提供者禁交易范围。餐饮服务提供者不得购买、储存、加工、出售禁食野生动物和制品或提供来料加工 -/
+def foodServiceWildlifeTransactionBan (foodServiceProvider prohibitedWildlifeOrProduct purchase storage processing sale clientSuppliedProcessing : Bool) : Bool :=
+  foodServiceProvider && prohibitedWildlifeOrProduct && (purchase || storage || processing || sale || clientSuppliedProcessing)
+
+theorem foodServiceWildlifeTransactionBanBoundary :
+    foodServiceWildlifeTransactionBan true true true true true true true = true ∧ foodServiceWildlifeTransactionBan true false true true true true true = false := by decide
+
+example : foodServiceWildlifeTransactionBan true true true true true true true = true := by decide
+example : foodServiceWildlifeTransactionBan true false true true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市野生动物保护管理条例».Extra27

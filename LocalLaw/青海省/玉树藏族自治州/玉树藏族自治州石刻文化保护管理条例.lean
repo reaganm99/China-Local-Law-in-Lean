@@ -45,3 +45,47 @@ example : tourismManagementCompliant false true true true true true = true := by
 example : tourismManagementCompliant true false true true false true = false := by decide
 
 end LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州石刻文化保护管理条例»
+
+
+/- 《玉树藏族自治州石刻文化保护管理条例》
+玉树藏族自治州人民代表大会常务委员会 · 索引公布日 2019-10-28，施行日 2019-11-01
+https://flk.npc.gov.cn/detail?id=ff8080816e885374016e8bc654b8040b
+-/
+
+namespace LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州石刻文化保护管理条例».Extra3
+
+/- 原文
+第三条　石刻文化保护管理工作坚持政府主导、社会参与、保护为主、抢救第一、合理利用、加强管理的原则。
+-/
+
+/- 石刻文化保护的治理原则。政府主导、社会参与、保护为主、抢救第一、合理利用、加强管理 -/
+def stoneHeritageGovernance (governmentLed socialParticipation protectionPriority rescuePriority reasonableUse strongerManagement : Bool) : Bool :=
+  governmentLed && socialParticipation && protectionPriority && rescuePriority && reasonableUse && strongerManagement
+
+theorem stoneHeritageGovernanceBoundary :
+    stoneHeritageGovernance true true true true true true = true ∧ stoneHeritageGovernance true true true true true false = false := by decide
+
+example : stoneHeritageGovernance true true true true true true = true := by decide
+example : stoneHeritageGovernance true true true true true false = false := by decide
+
+/- 原文
+第九条　在石刻文物保护范围和建设控制地带内，禁止从事下列行为：
+（一）擅自在保护范围内进行与石刻文物保护无关的建设工程或者爆破、钻探、挖掘等作业；
+（二）擅自采砂、采石、取土以及可能改变地形地貌的活动；
+（三）擅自对石刻文物进行妆修、增修、增刻或者重塑，擅自拓印石刻文物或在禁止闪光标志区域内进行扫描、拍摄，擅自刻划、涂抹、污损石刻文物；
+（四）擅自移动、损毁、拆除保护标志和界桩；
+（五）倾倒、堆放、焚烧垃圾等污染物；
+（六）其他危害石刻文物安全或环境的行为。
+-/
+
+/- 石刻保护范围和建设控制地带的污染禁令。保护范围和建设控制地带禁止倾倒、堆放或焚烧垃圾等污染物 -/
+def stoneHeritagePollutingActivityBan (protectedArea constructionControlArea listedPollutant dumping piling burning : Bool) : Bool :=
+  (protectedArea || constructionControlArea) && listedPollutant && (dumping || piling || burning)
+
+theorem stoneHeritagePollutingActivityBanBoundary :
+    stoneHeritagePollutingActivityBan true true true true true true = true ∧ stoneHeritagePollutingActivityBan true true false true true true = false := by decide
+
+example : stoneHeritagePollutingActivityBan true true true true true true = true := by decide
+example : stoneHeritagePollutingActivityBan true true false true true true = false := by decide
+
+end LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州石刻文化保护管理条例».Extra3

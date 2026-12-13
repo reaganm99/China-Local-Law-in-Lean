@@ -77,3 +77,41 @@ example : sanitationAfterCommencement 20201001 = true := by decide
 example : sanitationAfterCommencement 20200929 = false := by decide
 
 end LocalLaw.«西藏自治区».«昌都市».«昌都市爱国卫生管理条例»
+
+
+/- 《昌都市爱国卫生管理条例》
+昌都市人民代表大会常务委员会 · 索引公布日 2020-09-30，施行日 2020-09-30
+https://flk.npc.gov.cn/detail?id=ff80808175265dd401766fedd2f7761b
+-/
+
+namespace LocalLaw.«西藏自治区».«昌都市».«昌都市爱国卫生管理条例».Extra16
+
+/- 原文
+第十六条　禁止生产、销售、使用不符合产品安全卫生质量标准和国家禁止使用的卫生杀虫药剂和器械。
+-/
+
+/- 药剂和器械的生产销售使用禁令。不符合安全卫生质量标准或属国家禁用的卫生药剂器械禁止生产销售使用 -/
+def nonconformingSanitationProductsProhibited (coveredSanitationProduct meetsSafetyHygieneStandards nationallyProhibited produces sells uses : Bool) : Bool :=
+  coveredSanitationProduct && (!meetsSafetyHygieneStandards || nationallyProhibited) && (produces || sells || uses)
+
+theorem nonconformingSanitationProductsProhibitedBoundary :
+    nonconformingSanitationProductsProhibited true true true true true true = true ∧ nonconformingSanitationProductsProhibited true true false true true true = false := by decide
+
+example : nonconformingSanitationProductsProhibited true true true true true true = true := by decide
+example : nonconformingSanitationProductsProhibited true true false true true true = false := by decide
+
+/- 原文
+第三十三条　本条例所称的卫生杀灭病媒生物药剂，是指用于环境卫生，国家允许使用的原药。按一定配方制出的高效、低毒、低残留的杀灭病媒生物的药品，主要包括粉剂、乳剂、溶液、缓释剂、气雾剂、驱避剂等。
+-/
+
+/- 环境卫生用途和国家许可的术语条件。卫生杀灭病媒生物药剂应具有环境卫生用途，使用国家允许的原药并符合条列产品特性 -/
+def statutorySanitationProductDefinition (environmentalHygienePurpose nationallyAllowedActiveProduct meetsStatutoryEfficacyAndSafetyProfile : Bool) : Bool :=
+  environmentalHygienePurpose && nationallyAllowedActiveProduct && meetsStatutoryEfficacyAndSafetyProfile
+
+theorem statutorySanitationProductDefinitionBoundary :
+    statutorySanitationProductDefinition true true true = true ∧ statutorySanitationProductDefinition true true false = false := by decide
+
+example : statutorySanitationProductDefinition true true true = true := by decide
+example : statutorySanitationProductDefinition true true false = false := by decide
+
+end LocalLaw.«西藏自治区».«昌都市».«昌都市爱国卫生管理条例».Extra16

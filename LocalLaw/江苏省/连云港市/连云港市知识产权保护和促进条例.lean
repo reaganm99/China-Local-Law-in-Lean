@@ -44,3 +44,27 @@ example : tradeSecretComplaintMustBeAcceptedAndChecked true true false true = fa
 example : tradeSecretComplaintMustBeAcceptedAndChecked true true true false = false := by decide
 
 end LocalLaw.«江苏省».«连云港市».«连云港市知识产权保护和促进条例»
+
+
+/- 《连云港市知识产权保护和促进条例》
+连云港市人民代表大会常务委员会 · 索引公布日 2026-10-16，施行日 2026-11-01
+https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19a29bb927d32
+-/
+
+namespace LocalLaw.«江苏省».«连云港市».«连云港市知识产权保护和促进条例».Extra47
+
+/- 原文
+第四十七条　在推动知识产权保护和促进改革创新中出现失误，但符合国家确定的改革方向，决策程序符合法律、法规规定，未牟取不正当利益，未恶意串通损害国家利益、社会公共利益的，对有关单位和个人不作负面评价，免除相关责任或者从轻、减轻处理。
+-/
+
+/- 知识产权改革创新失误的责任处理。符合国家改革方向和法定程序且无不正当获利或恶意串通损害条列利益时，不作负面评价，并免除责任或从轻减轻处理 -/
+def innovationErrorRelief (ipReformError nationalDirection lawfulDecisionProcedure improperGain maliciousCollusionHarmingProtectedInterest : Bool) : Bool :=
+  ipReformError && nationalDirection && lawfulDecisionProcedure && !improperGain && !maliciousCollusionHarmingProtectedInterest
+
+theorem innovationErrorReliefBoundary :
+    innovationErrorRelief true true true false false = true ∧ innovationErrorRelief true true true true false = false := by decide
+
+example : innovationErrorRelief true true true false false = true := by decide
+example : innovationErrorRelief true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«连云港市».«连云港市知识产权保护和促进条例».Extra47

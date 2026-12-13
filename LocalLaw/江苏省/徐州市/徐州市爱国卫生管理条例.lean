@@ -50,3 +50,81 @@ example : mustApplyForCourtEnforcement true false true false = false := by decid
 example : mustApplyForCourtEnforcement false false false false = false := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市爱国卫生管理条例»
+
+
+/- 《徐州市爱国卫生管理条例》
+徐州市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127cad1680b3b
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cad1680b3b
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市爱国卫生管理条例».Extra5
+
+/- 原文
+第五条　每年四月和每周周末为本市爱国卫生月和卫生日。
+-/
+
+/- 卫生月和卫生日。每年四月为爱国卫生月，每周周末为卫生日。 -/
+def sanitationObservance (month : Nat) (weekend : Bool) : Bool × Bool :=
+  (month == 4, weekend)
+
+theorem sanitationObservanceSchedule (month : Nat) (weekend : Bool) :
+    (sanitationObservance month weekend).1 = true ↔ month = 4 := by
+  simp [sanitationObservance]
+
+example : sanitationObservance 4 true = (true, true) := by decide
+example : sanitationObservance 5 false = (false, false) := by decide
+example : sanitationObservance 5 true = (false, true) := by decide
+
+/- 原文
+第六条　消杀老鼠、苍蝇、蚊子、蟑螂等病媒生物所需经费，公共无主地区由各级政府承担，其余的由单位和住户承担。
+-/
+
+/- 经费承担。公共无主地区的病媒生物防制经费由各级政府承担，其余由单位和住户承担。 -/
+inductive VectorControlPayer where
+  | governments | organizationsAndHouseholds
+  deriving DecidableEq
+
+def vectorControlPayer (publicArea withoutOwner : Bool) : VectorControlPayer :=
+  if publicArea && withoutOwner then .governments else .organizationsAndHouseholds
+
+theorem governmentFundingIff (publicArea withoutOwner : Bool) :
+    vectorControlPayer publicArea withoutOwner = .governments ↔
+      publicArea = true ∧ withoutOwner = true := by
+  cases publicArea <;> cases withoutOwner <;> decide
+
+example : vectorControlPayer true true = .governments := by decide
+example : vectorControlPayer true false = .organizationsAndHouseholds := by decide
+
+/- 原文
+第十一条　爱国卫生工作实行目标管理责任制和爱卫会成员单位分工负责制。
+-/
+
+/- 工作责任制。工作实行目标管理责任制及爱卫会成员单位分工负责制。 -/
+def sanitationAccountability (targetManagementResponsibility assignedCommitteeMemberResponsibilities : Bool) : Bool :=
+  targetManagementResponsibility && assignedCommitteeMemberResponsibilities
+
+theorem sanitationAccountabilityIff (targetManagementResponsibility assignedCommitteeMemberResponsibilities : Bool) :
+    sanitationAccountability targetManagementResponsibility assignedCommitteeMemberResponsibilities = true ↔ targetManagementResponsibility = true ∧ assignedCommitteeMemberResponsibilities = true := by
+  simp [sanitationAccountability, Bool.and_eq_true]
+
+example : sanitationAccountability true true = true := by decide
+example : sanitationAccountability false true = false := by decide
+example : sanitationAccountability true false = false := by decide
+
+/- 原文
+第十八条　医院、疗养院、生物制品厂、化学制品厂及其他产生有毒、有害废弃物的单位必须对废弃物进行无害化处理，严禁随意倾倒。
+-/
+
+/- 废弃物处置义务。本条所列单位和其他产生有毒、有害废弃物的单位须对废弃物作无害化处理，严禁随意倾倒。 -/
+def coveredWasteDisposal (covered harmlessTreatment arbitraryDumping : Bool) : Bool :=
+  !covered || (harmlessTreatment && !arbitraryDumping)
+
+theorem coveredWasteDisposalConditions (harmlessTreatment arbitraryDumping : Bool) :
+    coveredWasteDisposal true harmlessTreatment arbitraryDumping = true ↔
+    harmlessTreatment = true ∧ arbitraryDumping = false := by
+  cases harmlessTreatment <;> cases arbitraryDumping <;> decide
+
+example : coveredWasteDisposal true true false = true := by decide
+example : coveredWasteDisposal true true true = false := by decide
+
+end LocalLaw.«江苏省».«徐州市».«徐州市爱国卫生管理条例».Extra5

@@ -44,3 +44,28 @@ example : scenicFundsCompliant true true = true := by decide
 example : scenicFundsCompliant false true = false := by decide
 
 end LocalLaw.«江西省».«南昌市».«南昌市滕王阁名胜区保护条例»
+
+
+/- 《南昌市滕王阁名胜区保护条例》
+南昌市人民代表大会常务委员会 · 国家库快照版本 4028abcc6127779301612876b022349d
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876b022349d
+-/
+
+namespace LocalLaw.«江西省».«南昌市».«南昌市滕王阁名胜区保护条例».Extra4
+
+/- 原文
+第四条　市人民政府旅游事业管理局是滕王阁名胜区的主管部门（以下简称市滕王阁管理部门），负责滕王阁名胜区保护工作。
+市人民政府规划、土地、公用事业、园林、环境保护、水利、工商行政管理、文化、公安、交通、市容卫生管理等部门，按照各自职责，做好滕王阁名胜区保护工作。
+-/
+
+/- 保护主管机关和部门分工。旅游事业管理局负责保护，相关市级部门按职责做好保护工作 -/
+def tengwangPavilionProtectionResponsibilities (tengwangPavilionScenicProtection municipalTourismBureau listedMunicipalAgency withinAssignedDuties : Bool) : Bool :=
+  tengwangPavilionScenicProtection && (municipalTourismBureau || (listedMunicipalAgency && withinAssignedDuties))
+
+theorem tengwangPavilionProtectionResponsibilitiesBoundary :
+    tengwangPavilionProtectionResponsibilities true true true true = true ∧ tengwangPavilionProtectionResponsibilities false true true true = false := by decide
+
+example : tengwangPavilionProtectionResponsibilities true true true true = true := by decide
+example : tengwangPavilionProtectionResponsibilities false true true true = false := by decide
+
+end LocalLaw.«江西省».«南昌市».«南昌市滕王阁名胜区保护条例».Extra4

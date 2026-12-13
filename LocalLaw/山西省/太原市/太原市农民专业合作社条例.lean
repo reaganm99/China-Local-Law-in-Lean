@@ -62,3 +62,23 @@ example : ¬ memberComposition 4 4 := by
   decide
 
 end LocalLaw.«山西省».«太原市».«太原市农民专业合作社条例»
+
+
+/- 《太原市农民专业合作社条例》
+太原市人民代表大会常务委员会 · 施行日 2011-05-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128170abc57a6
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市农民专业合作社条例».Extra3
+
+/- 原文
+第三条　农民专业合作社是在农村家庭承包经营基础上，同类农产品的生产经营者或者同类农业生产经营服务的提供者、利用者，自愿联合、民主管理的互助性经济组织。
+-/
+
+/- 全文。农民合作社以家庭承包经营为基础，同类主体自愿联合、民主管理、互助经营。 -/
+def cooperativeDefinition3 (familyContracting similarProducts similarFarmServices voluntary democratic mutualAid : Bool) : Bool := familyContracting && (similarProducts || similarFarmServices) && voluntary && democratic && mutualAid
+theorem cooperativeDefinition3Positive : cooperativeDefinition3 true false true true true true = true := rfl
+example : cooperativeDefinition3 true false true true true true = true := rfl
+example : cooperativeDefinition3 true false true true false true = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市农民专业合作社条例».Extra3

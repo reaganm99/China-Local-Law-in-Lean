@@ -112,3 +112,23 @@ example : vectorControlAdministrativeDuty "定期监测" = true := by decide
 example : vectorControlAdministrativeDuty "一次性评估" = false := by decide
 
 end LocalLaw.«西藏自治区».«拉萨市».«拉萨市爱国卫生管理条例»
+
+
+/- 《拉萨市爱国卫生管理条例》
+拉萨市人民代表大会常务委员会 · 索引公布日 2024-11-29，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193bed196a812ba
+-/
+
+namespace LocalLaw.«西藏自治区».«拉萨市».«拉萨市爱国卫生管理条例».Extra32
+
+/- 原文
+第三十二条　本条例所称病媒生物，是指能够将病原体从人或者其他动物传播给人的生物，如鼠、蚊、蝇、蟑等。
+-/
+
+/- 全文。病媒生物是能从人或其他动物传播病原体给人的生物。 -/
+def statutoryVector32 (organism sourceHuman sourceOtherAnimal carriesPathogen toHuman : Bool) : Bool := organism && (sourceHuman || sourceOtherAnimal) && carriesPathogen && toHuman
+theorem statutoryVector32Positive : statutoryVector32 true false true true true = true := rfl
+example : statutoryVector32 true false true true true = true := rfl
+example : statutoryVector32 true true false true false = false := rfl
+
+end LocalLaw.«西藏自治区».«拉萨市».«拉萨市爱国卫生管理条例».Extra32

@@ -122,3 +122,23 @@ example : excavationFine .organization 200 = 20000 := by decide
 example : excavationFine .organization 2001 = 200000 := by decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市水土保持条例»
+
+
+/- 《抚顺市水土保持条例》
+抚顺市人民代表大会常务委员会 · 索引公布日 2016-11-11，施行日 2017-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281dc2105f0d
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市水土保持条例».Extra18
+
+/- 原文
+第十八条　建设公园、广场、人行道、露天停车场等市政设施，除必须的硬化措施外，应当种植林草，使用透水、蓄水新技术、新材料代替硬覆盖，通过雨水入渗增加土壤含水量，预防裸露地面的水土流失，改善生态环境。
+-/
+
+/- 全文。公园广场、人行道等非必要硬化部分采用种植及透水蓄水材料，预防水土流失。 -/
+def municipalSurfaceProtection18 (listedMunicipalWork necessaryHardening plantCover permeableOrStorageMaterials : Bool) : Bool := listedMunicipalWork && !necessaryHardening && plantCover && permeableOrStorageMaterials
+theorem municipalSurfaceProtection18Positive : municipalSurfaceProtection18 true false true true = true := rfl
+example : municipalSurfaceProtection18 true false true true = true := rfl
+example : municipalSurfaceProtection18 true true true true = false := rfl
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市水土保持条例».Extra18

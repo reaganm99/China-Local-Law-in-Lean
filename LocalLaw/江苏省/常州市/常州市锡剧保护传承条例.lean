@@ -58,3 +58,23 @@ example : xijuSurveyRecordDuties false true = (false, false) := rfl
 example : xijuSurveyRecordDuties false false = (false, true) := rfl
 
 end LocalLaw.«江苏省».«常州市».«常州市锡剧保护传承条例»
+
+
+/- 《常州市锡剧保护传承条例》
+常州市人民代表大会常务委员会 · 索引公布日 2025-10-15，施行日 2025-12-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a56c146132fbb
+-/
+
+namespace LocalLaw.«江苏省».«常州市».«常州市锡剧保护传承条例».Extra25
+
+/- 原文
+第二十五条　本市加强与无锡等锡剧流行城市的交流协作，开展锡剧保护传承区域合作，协同举办锡剧艺术展演，协作开展锡剧剧目创作、编排和人才培养等。
+-/
+
+/- 全文。与锡剧流行城市开展区域协作，涵盖艺术展演、创作、编排及人才培养。 -/
+def coveredOperaCollaboration25 (operaCity performance creation arrangement training : Bool) : Bool := operaCity && (performance || creation || arrangement || training)
+theorem coveredOperaCollaboration25Positive : coveredOperaCollaboration25 true false false false true = true := rfl
+example : coveredOperaCollaboration25 true false false false true = true := rfl
+example : coveredOperaCollaboration25 false true false false false = false := rfl
+
+end LocalLaw.«江苏省».«常州市».«常州市锡剧保护传承条例».Extra25

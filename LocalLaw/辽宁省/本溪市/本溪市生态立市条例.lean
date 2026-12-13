@@ -43,3 +43,27 @@ example : channelPreserved true true false = false := rfl
 example : channelPreserved true false true = false := rfl
 
 end LocalLaw.«辽宁省».«本溪市».«本溪市生态立市条例»
+
+
+/- 《本溪市生态立市条例》
+本溪市人民代表大会常务委员会 · 索引公布日 2020-04-07，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171c8d9b7590e07
+-/
+
+namespace LocalLaw.«辽宁省».«本溪市».«本溪市生态立市条例».Extra18
+
+/- 原文
+第十八条　对枫树、天女木兰等本地特色树种实施保护。
+-/
+
+/- 本地特色树种范围。枫树、天女木兰等本地特色树种受到保护。 -/
+inductive TreeCategory where
+  | maple | magnoliaSieboldii | otherDistinctiveLocal | other
+  deriving DecidableEq
+def localTreeProtected (tree : TreeCategory) : Bool := tree != .other
+theorem explicitTreeProtection :
+    localTreeProtected .maple = true ∧ localTreeProtected .magnoliaSieboldii = true := by decide
+example : localTreeProtected .otherDistinctiveLocal = true := by decide
+example : localTreeProtected .other = false := by decide
+
+end LocalLaw.«辽宁省».«本溪市».«本溪市生态立市条例».Extra18

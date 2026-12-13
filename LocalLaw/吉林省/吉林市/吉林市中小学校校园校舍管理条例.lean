@@ -30,3 +30,23 @@ example : ¬ CampusChangeProcedureReady true false true false := by
   simp [CampusChangeProcedureReady]
 
 end LocalLaw.«吉林省».«吉林市».«吉林市中小学校校园校舍管理条例»
+
+
+/- 《吉林市中小学校校园校舍管理条例》
+吉林市人民代表大会常务委员会 · 索引公布日 2017-08-18，施行日 2017-10-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161d5c16a290a1e
+-/
+
+namespace LocalLaw.«吉林省».«吉林市».«吉林市中小学校校园校舍管理条例».Extra18
+
+/- 原文
+第十八条　因新建、改建、扩建和翻建学校而拆除原房舍所得的旧建筑材料，留给教育部门用于校园校舍建设。
+-/
+
+/- 全文。校舍改扩新翻建拆除所得旧料留给教育部门用于校园校舍建设。 -/
+def schoolRecoveredMaterial18 (newSchool renovation expansion reconstruction originalSchoolDemolished oldMaterials retainsForEducationDepartment : Bool) : Bool := (newSchool || renovation || expansion || reconstruction) && originalSchoolDemolished && oldMaterials && retainsForEducationDepartment
+theorem schoolRecoveredMaterial18Positive : schoolRecoveredMaterial18 false false false true true true true = true := rfl
+example : schoolRecoveredMaterial18 false false false true true true true = true := rfl
+example : schoolRecoveredMaterial18 false false false true true true false = false := rfl
+
+end LocalLaw.«吉林省».«吉林市».«吉林市中小学校校园校舍管理条例».Extra18

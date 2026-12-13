@@ -64,3 +64,27 @@ example : authorizedElevatorWork .installation false true true false false = tru
 example : authorizedElevatorWork .installation false true true false true = false := by decide
 
 end LocalLaw.«江苏省».«扬州市».«扬州市住宅电梯安全管理条例»
+
+
+/- 《扬州市住宅电梯安全管理条例》
+扬州市人民代表大会常务委员会 · 索引公布日 2024-01-24，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dc557517c362c
+-/
+
+namespace LocalLaw.«江苏省».«扬州市».«扬州市住宅电梯安全管理条例».Extra18
+
+/- 原文
+第十八条　业主是住宅电梯的所有权人，依法承担电梯安全运行的相应义务。
+-/
+
+/- 产权主体的运行义务。作为住宅电梯所有权人的业主依法承担相应安全运行义务 -/
+def residentialElevatorOwnerDuty (propertyOwner elevatorServesResidentialProperty : Bool) : Bool :=
+  propertyOwner && elevatorServesResidentialProperty
+
+theorem residentialElevatorOwnerDutyBoundary :
+    residentialElevatorOwnerDuty true true = true ∧ residentialElevatorOwnerDuty true false = false := by decide
+
+example : residentialElevatorOwnerDuty true true = true := by decide
+example : residentialElevatorOwnerDuty true false = false := by decide
+
+end LocalLaw.«江苏省».«扬州市».«扬州市住宅电梯安全管理条例».Extra18

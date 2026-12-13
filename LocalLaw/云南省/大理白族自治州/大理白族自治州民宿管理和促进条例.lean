@@ -52,3 +52,31 @@ example : ¬ seriousUnregisteredFine true true 500001 := by
   decide
 
 end LocalLaw.«云南省».«大理白族自治州».«大理白族自治州民宿管理和促进条例»
+
+
+/- 《大理白族自治州民宿管理和促进条例》
+大理白族自治州人民代表大会常务委员会 · 索引公布日 2025-12-01，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b070fcddc3297
+-/
+
+namespace LocalLaw.«云南省».«大理白族自治州».«大理白族自治州民宿管理和促进条例».Extra9
+
+/- 原文
+第九条　民宿应当按照国家标准、行业标准配置消防设施、器材，设置消防安全标志，接受消防安全检查，纳入消防监督管理。
+-/
+
+/- 民宿消防责任。民宿按国家、行业标准配置消防设备，设置消防安全标志，接受检查并纳入监督管理。 -/
+def homestayFireSafetyCompliance (equipmentMeetsNationalAndIndustryStandards fireSafetySignsInstalled acceptsFireSafetyInspection includedInFireSafetyOversight : Bool) : Bool :=
+  equipmentMeetsNationalAndIndustryStandards && fireSafetySignsInstalled && acceptsFireSafetyInspection && includedInFireSafetyOversight
+
+theorem homestayFireSafetyComplianceIff (equipmentMeetsNationalAndIndustryStandards fireSafetySignsInstalled acceptsFireSafetyInspection includedInFireSafetyOversight : Bool) :
+    homestayFireSafetyCompliance equipmentMeetsNationalAndIndustryStandards fireSafetySignsInstalled acceptsFireSafetyInspection includedInFireSafetyOversight = true ↔ equipmentMeetsNationalAndIndustryStandards = true ∧ fireSafetySignsInstalled = true ∧ acceptsFireSafetyInspection = true ∧ includedInFireSafetyOversight = true := by
+  simp [homestayFireSafetyCompliance, Bool.and_eq_true, and_assoc]
+
+example : homestayFireSafetyCompliance true true true true = true := by decide
+example : homestayFireSafetyCompliance false true true true = false := by decide
+example : homestayFireSafetyCompliance true false true true = false := by decide
+example : homestayFireSafetyCompliance true true false true = false := by decide
+example : homestayFireSafetyCompliance true true true false = false := by decide
+
+end LocalLaw.«云南省».«大理白族自治州».«大理白族自治州民宿管理和促进条例».Extra9

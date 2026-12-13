@@ -1,0 +1,17 @@
+{
+  "title": "郑州市机动车维修市场管理条例",
+  "authority": "郑州市人民代表大会常务委员会",
+  "version": "索引公布日 2004-08-23",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d8f5cb17da",
+  "total": 45,
+  "articles": [
+    {
+      "number": 28,
+      "part": "车辆综合性能报告责任",
+      "rule": "检测机构对本机构出具报告的真实性准确性合法性负责",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«河南省».«郑州市».«郑州市机动车维修市场管理条例».motorTestingAgencyReportLiabilityBoundary",
+      "text": "第二十八条　机动车辆综合性能检测机构对其出具的检测报告的真实性、准确性、合法性负责。"
+    }
+  ]
+}

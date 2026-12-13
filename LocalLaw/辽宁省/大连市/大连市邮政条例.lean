@@ -52,3 +52,28 @@ example : postalResponsibility true true false false true true = some .criminal 
 example : postalResponsibility true false true false false true = none := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市邮政条例»
+
+
+/- 《大连市邮政条例》
+大连市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127feda38400b
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127feda38400b
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市邮政条例».Extra34
+
+/- 原文
+第三十四条　本条例第十八条第一款、第二十条、第二十二条
+第二款关于邮政企业的规定适用于快递企业，第二十一条第一项的规定适用于快件投递。
+-/
+
+/- 邮政条款对快递的适用。第十八条第一款、第二十条及第二十二条第二款适用于快递企业，第二十一条第一项适用于快件投递 -/
+def postalRuleExtensionScope (expressEnterprise article18Paragraph1 article20 article22Paragraph2 expressDelivery article21Item1 : Bool) : Bool :=
+  (expressEnterprise && (article18Paragraph1 || article20 || article22Paragraph2)) || (expressDelivery && article21Item1)
+
+theorem postalRuleExtensionScopeBoundary :
+    postalRuleExtensionScope true true true true true true = true ∧ postalRuleExtensionScope false true true true true false = false := by decide
+
+example : postalRuleExtensionScope true true true true true true = true := by decide
+example : postalRuleExtensionScope false true true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市邮政条例».Extra34

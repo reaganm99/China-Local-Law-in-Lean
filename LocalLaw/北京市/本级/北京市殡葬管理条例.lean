@@ -37,3 +37,28 @@ example : burialAreaWithinLimit .multiple 3 := by decide
 example : ¬ burialAreaWithinLimit .multiple (301 / 100) := by decide +kernel
 
 end LocalLaw.«北京市».«殡葬管理»
+
+
+/- 《北京市殡葬管理条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161286b914c2a0d
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b914c2a0d
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市殡葬管理条例».Extra9
+
+/- 原文
+第九条　正常死亡者的遗体，凭医疗卫生机构出具的医学死亡证明火化。
+非正常死亡者的遗体和无名尸体，凭公安部门出具的死亡证明火化。
+-/
+
+/- 火化所凭死亡证明。正常死亡由医疗卫生机构出具医学死亡证明，非正常死亡或无名尸由公安部门出具证明 -/
+def cremationDeathCertificateAuthority (normalDeath medicalCertificate abnormalDeath unknownIdentity policeCertificate : Bool) : Bool :=
+  (normalDeath && medicalCertificate) || ((abnormalDeath || unknownIdentity) && policeCertificate)
+
+theorem cremationDeathCertificateAuthorityBoundary :
+    cremationDeathCertificateAuthority true true true true true = true ∧ cremationDeathCertificateAuthority true false true true false = false := by decide
+
+example : cremationDeathCertificateAuthority true true true true true = true := by decide
+example : cremationDeathCertificateAuthority true false true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市殡葬管理条例».Extra9

@@ -54,3 +54,29 @@ example : replantRequired 85 80 90 := by unfold replantRequired; decide
 example : ¬ replantRequired 90 80 90 := by unfold replantRequired; decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市全民义务植树条例»
+
+
+/- 《呼和浩特市全民义务植树条例》
+呼和浩特市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161288c9a01430a
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161288c9a01430a
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市全民义务植树条例».Extra19
+
+/- 原文
+第十九条　对义务植树工作组织不力，没有完成任务的单位，由旗、县、区人民政府及开发区绿化委员会责令限期完成，逾期未完成的，给予通报批评。
+-/
+
+/- 植树整改和通报。组织不力且任务未完成的单位须被责令限期完成，逾期仍不完成的通报。 -/
+def plantingCompletionOrderRequired (poorOrganization unfinished : Bool) : Bool :=
+  poorOrganization && unfinished
+def plantingPublicCriticismRequired (completionOrder deadlinePassed stillUnfinished : Bool) : Bool :=
+  completionOrder && deadlinePassed && stillUnfinished
+theorem latePlantingFailurePublicCriticism (deadlinePassed stillUnfinished : Bool) :
+    plantingPublicCriticismRequired true deadlinePassed stillUnfinished = true ↔
+    deadlinePassed = true ∧ stillUnfinished = true := by
+  simp [plantingPublicCriticismRequired, Bool.and_eq_true]
+example : plantingPublicCriticismRequired true true true = true := by decide
+example : plantingPublicCriticismRequired true false true = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市全民义务植树条例».Extra19

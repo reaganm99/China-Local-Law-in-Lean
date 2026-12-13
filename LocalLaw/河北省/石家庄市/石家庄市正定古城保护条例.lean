@@ -43,3 +43,27 @@ example : restorationFineWithinArticle true true true 8 = true := by decide
 example : restorationFineWithinArticle true true true 11 = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市正定古城保护条例»
+
+
+/- 《石家庄市正定古城保护条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2019-09-28，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eda802a9261c5
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市正定古城保护条例».Extra49
+
+/- 原文
+第四十九条　在正定县行政辖区范围内与正定历史文化相关遗址、遗存的保护，参照本条例。
+-/
+
+/- 正定县内历史遗址遗存保护。正定县内与本地历史文化相关遗址遗存的保护参照条例 -/
+def zhengdingHeritageProtectionReference (withinZhengdingCounty historicallyRelatedSiteOrRelic protectionActivity : Bool) : Bool :=
+  withinZhengdingCounty && historicallyRelatedSiteOrRelic && protectionActivity
+
+theorem zhengdingHeritageProtectionReferenceBoundary :
+    zhengdingHeritageProtectionReference true true true = true ∧ zhengdingHeritageProtectionReference true true false = false := by decide
+
+example : zhengdingHeritageProtectionReference true true true = true := by decide
+example : zhengdingHeritageProtectionReference true true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市正定古城保护条例».Extra49

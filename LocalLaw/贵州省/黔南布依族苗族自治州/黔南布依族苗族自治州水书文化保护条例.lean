@@ -52,3 +52,35 @@ example : ¬ confiscationAndFine true false false 10000 := by
   decide
 
 end LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州水书文化保护条例»
+
+
+/- 《黔南布依族苗族自治州水书文化保护条例》
+黔南布依族苗族自治州人民代表大会常务委员会 · 索引公布日 2018-11-09，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf7016730848443161b
+-/
+
+namespace LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州水书文化保护条例».Extra13
+
+/- 原文
+第十三条　每年六月国家规定的文化和自然遗产日后的第一周为水书文化保护宣传周。
+-/
+
+/- 全文。文化和自然遗产日后第一周为水书文化保护宣传周。 -/
+def shuishuPromotionWeek13 (nationalHeritageDate day : Nat) : Bool :=
+  decide (nationalHeritageDate < day ∧ day ≤ nationalHeritageDate + 7)
+theorem heritageWeek13 : shuishuPromotionWeek13 100 101 = true := by decide
+example : shuishuPromotionWeek13 100 107 = true := by decide
+example : shuishuPromotionWeek13 100 100 = false := by decide
+example : shuishuPromotionWeek13 100 108 = false := by decide
+
+/- 原文
+第二十条　水书文化代表性项目的代表性传承人依法享受人民政府规定的文化传承补贴。
+-/
+
+/- 全文。水书文化代表性项目的代表性传承人依法享受政府文化传承补贴。 -/
+def heritageSubsidy20 (shuishu representativeProject representativeInheritor governmentSubsidy lawfulConditions : Bool) : Bool := shuishu && representativeProject && representativeInheritor && governmentSubsidy && lawfulConditions
+theorem heritageSubsidy20Positive : heritageSubsidy20 true true true true true = true := rfl
+example : heritageSubsidy20 true true true true true = true := rfl
+example : heritageSubsidy20 true true false true true = false := rfl
+
+end LocalLaw.«贵州省».«黔南布依族苗族自治州».«黔南布依族苗族自治州水书文化保护条例».Extra13

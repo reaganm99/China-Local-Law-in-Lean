@@ -157,6 +157,21 @@ BAN = re.compile(r'(?:禁止[^。；：]{0,32}下列行为|不得有下列行为
 ALL = re.compile(r'(?:应当|必须)(?:同时)?(?:具备|符合|满足)下列条件：$')
 
 
+# 以下自治区本级档案题头用“人大常务委员会”简称。逐件比对了题录、正文会议说明、
+# 同版本已登记的机关全称和原文摘要。仅对核对过的这一份档案展开简称。
+CHECKED_OFFICE_ABBREVIATIONS = {
+    '2c90e5b96c128b4c016d71edddb02e2d': '066e0d8429825eb3fa2e513794f1b8d10500b77d9ef9a8528d9496f0721e8a8c',
+    '2c90e5ba6a291d8f016d7ae9246862d2': '831fc23279f1b9446a0cff63e64ba93d39587774d72bff4aab61b90888478c12',
+    '4028abcc61277793016127d63af51537': '6317fdf7708d5ee1bed6fa397a413bf4b95e57b720bfbaf04c47cd21d9f43494',
+    'ff8080816eb1afb8016ec9ccb2ec3514': '65b8aeb5c0dcad930f3ea1928d41fecce2fb394e09b79f82ea9e29045f31f2a6',
+    'ff80808174bf92f1017511c4f97e2b32': '8380613c34f45f9fb8caf62d1e361fa624c4f80fd6f8c5a6d06074eb86928992',
+    'ff80808175265dd40175ffbf9d3828fa': '816734edb4f43364c29585645863f8eadcab5b9b3a7caf0a03ef6c65d15080f5',
+    'ff8081817b38af50017b39bb2a9f0345': '68f8432500a16fb561c74fa041e6f0f8ea40673a82e0c089ceed95e87113e7d1',
+    'ff8081818225750b0182a092458479e0': '18f8461720ba3a16c19c0c5477b9e0638d06cbb6ab70251a3f5c748d14ed42a4',
+    'ff8081818e750bc6018ec1c33f350c0d': '3ee2b53d06a767562912ec3add35932ee43953f940cb856ed846a387b3353bec',
+}
+
+
 @lru_cache(maxsize=64)
 def read_law(p, c, title, uid, total):
     data = dest(p,c,title).read_bytes()
@@ -174,6 +189,9 @@ def read_law(p, c, title, uid, total):
         meeting = re.escape(c) + (r'第?[一二三四五六七八九十]+届(?:人民代表大会常务委员会|人民代表大会常委会|人大常委会)'
                                   r'第[一二三四五六七八九十]+次会议(?:审议|表决)?通过')
         if head.startswith(re.sub(r'\s', '', title)) and re.search(meeting, head):
+            office = c+'人民代表大会常务委员会'
+        elif (p == c and title.startswith(c) and head.startswith(re.sub(r'\s', '', title))
+              and '会议' in head and CHECKED_OFFICE_ABBREVIATIONS.get(uid) == hashlib.sha256(data).hexdigest()):
             office = c+'人民代表大会常务委员会'
     marks = list(LABEL.finditer(raw))
     if not total or [ORDERED.get(''.join(x[1].split())) for x in marks] != list(range(1,total+1)):
@@ -752,6 +770,24 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = assigned_offices.LOCAL_PARTY_INTRO
     if model is office_remits and all(r[2] in office_remits.PAIR_CHECK_KINDS for r in records):
         intro = office_remits.PAIR_CHECK_INTRO
+    if model is assigned_offices and all(r[2] in assigned_offices.DEPT_KINDS for r in records):
+        intro = assigned_offices.DEPT_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.INTRA_KINDS for r in records):
+        intro = local_referrals.INTRA_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.REMEDY_KINDS for r in records):
+        intro = local_referrals.REMEDY_INTRO
+    if model is office_remits and all(r[2] in office_remits.ACTOR_LOCAL_KINDS for r in records):
+        intro = office_remits.ACTOR_LOCAL_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.CIVICS_CORE_KINDS for r in records):
+        intro = meeting_terms.CIVICS_CORE_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.BIND_KINDS for r in records):
+        intro = local_referrals.BIND_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.CITY_CASE_KINDS for r in records):
+        intro = meeting_terms.CITY_CASE_INTRO
+    if model is assigned_offices and all(r[2] in assigned_offices.REL_LOCAL_KINDS for r in records):
+        intro = assigned_offices.REL_LOCAL_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.BALLOT_DETAIL_KINDS for r in records):
+        intro = meeting_terms.BALLOT_DETAIL_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -945,6 +981,24 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = assigned_offices.local_party_select(text)
         elif model is office_remits and kind in office_remits.PAIR_CHECK_KINDS:
             found = office_remits.pair_check_select(text)
+        elif model is assigned_offices and kind in assigned_offices.DEPT_KINDS:
+            found = assigned_offices.dept_select(text)
+        elif model is local_referrals and kind in local_referrals.INTRA_KINDS:
+            found = local_referrals.intra_select(text)
+        elif model is local_referrals and kind in local_referrals.REMEDY_KINDS:
+            found = local_referrals.remedy_select(text)
+        elif model is office_remits and kind in office_remits.ACTOR_LOCAL_KINDS:
+            found = office_remits.actor_local_select(text)
+        elif model is meeting_terms and kind in meeting_terms.CIVICS_CORE_KINDS:
+            found = meeting_terms.civics_core_select(text)
+        elif model is local_referrals and kind in local_referrals.BIND_KINDS:
+            found = local_referrals.bind_select(text)
+        elif model is meeting_terms and kind in meeting_terms.CITY_CASE_KINDS:
+            found = meeting_terms.city_case_select(text)
+        elif model is assigned_offices and kind in assigned_offices.REL_LOCAL_KINDS:
+            found = assigned_offices.rel_local_select(text)
+        elif model is meeting_terms and kind in meeting_terms.BALLOT_DETAIL_KINDS:
+            found = meeting_terms.ballot_detail_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

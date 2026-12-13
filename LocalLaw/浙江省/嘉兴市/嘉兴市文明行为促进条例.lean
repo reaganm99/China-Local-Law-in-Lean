@@ -62,3 +62,36 @@ example : facilityManagementSatisfied true true true true = true := by decide
 example : facilityManagementSatisfied true false true true = false := by decide
 
 end LocalLaw.«浙江省».«嘉兴市».«嘉兴市文明行为促进条例»
+
+
+/- 《嘉兴市文明行为促进条例》
+嘉兴市人民代表大会常务委员会 · 索引公布日 2019-10-09，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816e885374016e910bc80b6855
+-/
+
+namespace LocalLaw.«浙江省».«嘉兴市».«嘉兴市文明行为促进条例».Extra8
+
+/- 原文
+第八条　鼓励无偿献血和自愿捐献造血干细胞、遗体、人体器官（组织）的行为。
+-/
+
+/- 捐献鼓励范围。鼓励无偿献血以及自愿捐献造血干细胞、遗体、人体器官或组织。 -/
+inductive DonationKind where
+  | blood | hematopoieticStemCells | body | humanOrganOrTissue | other
+  deriving DecidableEq
+
+def encouragesDonation (kind : DonationKind) (unpaid voluntary : Bool) : Bool :=
+  match kind with
+  | .blood => unpaid
+  | .hematopoieticStemCells | .body | .humanOrganOrTissue => voluntary
+  | .other => false
+
+theorem organDonationEncouragementIff (unpaid voluntary : Bool) :
+    encouragesDonation .humanOrganOrTissue unpaid voluntary = true ↔ voluntary = true := by
+  rfl
+
+example : encouragesDonation .blood true true = true := by decide
+example : encouragesDonation .blood false true = false := by decide
+example : encouragesDonation .body true false = false := by decide
+
+end LocalLaw.«浙江省».«嘉兴市».«嘉兴市文明行为促进条例».Extra8

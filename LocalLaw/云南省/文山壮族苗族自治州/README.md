@@ -2,7 +2,7 @@
 
 [返回云南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **6 件**。其中 6 件合计 **221 条**，0 件条数待核。已开始 6 件，含 209 条规则和 5 条施行日。
+候选 **6 件**。其中 6 件合计 **221 条**，0 件条数待核。已开始 6 件，含 216 条规则和 5 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -66,6 +66,27 @@ theorem transportControlsRequireTechnicalConformity
 
 example : wasteControlsCompliant .store true true true true = true := by decide
 example : wasteControlsCompliant .treat true true true false = false := by decide
+```
+
+</details>
+
+> 第二十条　乡村清洁主管单位和国家工作人员在乡村清洁工作中违反本条例规定，不履行或者不正确履行乡村清洁管理职责的依法给予处理，构成犯罪的依法追究刑事责任。
+
+[第 20 条 · 乡村清洁职责违反后的处理 · 查看 Lean 形式化](文山壮族苗族自治州乡村清洁条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡村清洁职责违反后的处理。主管单位及国家工作人员不履行或不正确履行乡村清洁管理职责时依法处理 -/
+def ruralSanitationDutyBreach (competentRuralCleaningBody stateEmployee ruralCleaningDuty nonperformance improperPerformance : Bool) : Bool :=
+  (competentRuralCleaningBody || stateEmployee) && ruralCleaningDuty && (nonperformance || improperPerformance)
+
+theorem ruralSanitationDutyBreachBoundary :
+    ruralSanitationDutyBreach true true true true true = true ∧ ruralSanitationDutyBreach true true false true true = false := by decide
+
+example : ruralSanitationDutyBreach true true true true true = true := by decide
+example : ruralSanitationDutyBreach true true false true true = false := by decide
 ```
 
 </details>
@@ -439,6 +460,27 @@ example : ¬ remainingBedsMayOpen .governmentFunded true 0 := by
 
 </details>
 
+> 第三十三条　养老服务机构与医疗机构应该开展双向合作，形成医疗护理与养老服务之间的转介机制，建立康复病床、医疗巡诊、预约就医、双向转诊、急诊急救以及远程会诊等医疗服务绿色通道。
+
+[第 33 条 · 养老机构和医疗机构的合作安排 · 查看 Lean 形式化](文山壮族苗族自治州养老服务促进条例.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养老机构和医疗机构的合作安排。养老机构与医疗机构应建立双向合作及医疗护理与养老服务的转介机制 -/
+def elderCareReciprocalReferral (elderCareProvider medicalProvider reciprocalCooperation referralMechanism : Bool) : Bool :=
+  elderCareProvider && medicalProvider && reciprocalCooperation && referralMechanism
+
+theorem elderCareReciprocalReferralBoundary :
+    elderCareReciprocalReferral true true true true = true ∧ elderCareReciprocalReferral true true true false = false := by decide
+
+example : elderCareReciprocalReferral true true true true = true := by decide
+example : elderCareReciprocalReferral true true true false = false := by decide
+```
+
+</details>
+
 ### [文山壮族苗族自治州城市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97)
 
 索引公布日 2025-11-28，施行日 2026-01-01。
@@ -514,6 +556,93 @@ example : dogRegistrationCertificateCancellationRequired true true false 16 := b
 example : ¬ dogRegistrationCertificateCancellationRequired true false false 16 := by
   unfold dogRegistrationCertificateCancellationRequired
   decide
+```
+
+</details>
+
+> 第十八条　农业农村部门对犬只狂犬病免疫证明统一管理，由养犬人按照下列规定携犬到动物诊疗机构或者县（市）人民政府指定的地点定期接种狂犬病疫苗，并取得狂犬病免疫证明：
+> （一）在取得犬只之日起15日内；
+> （二）幼犬自出生满3个月之日起15日内；
+> （三）已接种的犬只在免疫有效期满前。
+
+[第 18 条 · 免疫证明统一管理与申领环节 · 查看 Lean 形式化](文山壮族苗族自治州城市养犬管理条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 免疫证明统一管理与申领环节。农业农村部门统一管理，养犬人从动物诊疗机构或县市政府指定地点取得证明 -/
+def dogCertificateAdministration (dogKeeper veterinaryProvider countyDesignatedSite proofIssuedUnderAgricultureAdministration : Bool) : Bool :=
+  dogKeeper && (veterinaryProvider || countyDesignatedSite) && proofIssuedUnderAgricultureAdministration
+
+theorem dogCertificateAdministrationBoundary :
+    dogCertificateAdministration true true true true = true ∧ dogCertificateAdministration true true true false = false := by decide
+
+example : dogCertificateAdministration true true true true = true := by decide
+example : dogCertificateAdministration true true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　农业农村部门指导动物诊疗机构或者县（市）人民政府指定的狂犬病疫苗接种机构建立犬只免疫档案。
+
+[第 19 条 · 农业农村部门指导建档 · 查看 Lean 形式化](文山壮族苗族自治州城市养犬管理条例.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业农村部门指导建档。农业农村部门指导诊疗机构或县市指定接种机构建立犬只免疫档案 -/
+def canineDocumentationGuidance (agriculturalAuthority veterinaryProvider countyDesignatedProvider guidesRecordCreation : Bool) : Bool :=
+  agriculturalAuthority && (veterinaryProvider || countyDesignatedProvider) && guidesRecordCreation
+
+theorem canineDocumentationGuidanceBoundary :
+    canineDocumentationGuidance true true true true = true ∧ canineDocumentationGuidance true true true false = false := by decide
+
+example : canineDocumentationGuidance true true true true = true := by decide
+example : canineDocumentationGuidance true true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　犬只收容留检场所应当做好免疫、消毒、检测等动物防疫工作，并采取有效措施防止犬只繁殖。
+
+[第 24 条 · 收容留检场所防疫管理 · 查看 Lean 形式化](文山壮族苗族自治州城市养犬管理条例.lean#L113)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收容留检场所防疫管理。犬只收容留检场所承担动物防疫义务并采取防止繁殖的措施 -/
+def dogShelterCompliance (dogShelter animalPreventionDutyFulfilled preventsBreeding : Bool) : Bool :=
+  dogShelter && animalPreventionDutyFulfilled && preventsBreeding
+
+theorem dogShelterComplianceBoundary :
+    dogShelterCompliance true true true = true ∧ dogShelterCompliance true true false = false := by decide
+
+example : dogShelterCompliance true true true = true := by decide
+example : dogShelterCompliance true true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　被收容的无主犬只，经留观临床检查健康，接种狂犬病疫苗后适合被领养的，可以由符合登记条件的养犬人领养。
+
+[第 26 条 · 收容无主犬领养的行政资格 · 查看 Lean 形式化](文山壮族苗族自治州城市养犬管理条例.lean#L127)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收容无主犬领养的行政资格。收容无主犬经留观确认健康并符合免疫和其他领养要求时，由符合登记条件者领养 -/
+def shelteredDogAdoption (shelteredUnownedDog observationConfirmsHealth immunizationRequirementMet adoptionSuitability adopterMeetsRegistration : Bool) : Bool :=
+  shelteredUnownedDog && observationConfirmsHealth && immunizationRequirementMet && adoptionSuitability && adopterMeetsRegistration
+
+theorem shelteredDogAdoptionBoundary :
+    shelteredDogAdoption true true true true true = true ∧ shelteredDogAdoption true true true true false = false := by decide
+
+example : shelteredDogAdoption true true true true true = true := by decide
+example : shelteredDogAdoption true true true true false = false := by decide
 ```
 
 </details>
@@ -606,6 +735,27 @@ example : ¬ serviceIndustryMayReport false true true true := by
 
 索引公布日 2022-12-01，施行日 2023-01-01。
 
+> 第七条　自治州、县（市）人民政府依据流域或者区域设置的河道管理执法机构，负责流域或者区域的河道日常管理工作，构建流域跨地区和跨部门多样性的联合执法协作机制。
+
+[第 7 条 · 流域区域机构的职责分工 · 查看 Lean 形式化](文山壮族苗族自治州河道管理条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 流域区域机构的职责分工。州县市政府按流域区域设立机构负责辖区河道日常管理并建立跨地区跨部门联合执法机制 -/
+def basinRiverEnforcementMandate (createdByPrefectureCountyGovernment riverWithinAssignedArea routineManagement crossRegionalAgencyCooperation : Bool) : Bool :=
+  createdByPrefectureCountyGovernment && riverWithinAssignedArea && routineManagement && crossRegionalAgencyCooperation
+
+theorem basinRiverEnforcementMandateBoundary :
+    basinRiverEnforcementMandate true true true true = true ∧ basinRiverEnforcementMandate true true true false = false := by decide
+
+example : basinRiverEnforcementMandate true true true true = true := by decide
+example : basinRiverEnforcementMandate true true true false = false := by decide
+```
+
+</details>
+
 > 第十五条　修建拦河闸坝等工程取用水的，应当同步设计建设生态流量下泄设施，安装监测设备，按照有关规定要求保证下泄生态流量。
 > 已建成的取用水工程，未建生态下泄流量设施或者生态下泄流量设施不符合要求的，应当限期修建或者改造。
 
@@ -660,9 +810,9 @@ example : boundaryRiverProcedureSatisfied true false = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [文山壮族苗族自治州乡村清洁条例](原文/文山壮族苗族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c90c4c78830d8) | 21 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录14003.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L10) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L28) · [第 6 条 · 适用语境与履行义务](条文补录14028.lean#L11) · [第 7 条 · 机构身份与职责记录](条文补录14020.lean#L46) · [第 8 条 · 列举前两项归类核对](条文补录14014.lean#L11) · [9](文山壮族苗族自治州乡村清洁条例.lean#L11) · [第 10 条 · 明示办理依据和办理记录](条文补录14005.lean#L12) · [第 11 条 · 明示办理依据和办理记录](条文补录14005.lean#L29) · [第 12 条 · 指定主体实际经办的核对](条文补录14019.lean#L10) · [13](文山壮族苗族自治州乡村清洁条例.lean#L27) · [第 14 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 15 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L64) · [第 19 条 · 处理依据转引核对](条文补录14009.lean#L11) · [第 21 条 · 施行日](条文补录14201.lean#L14) |
+| [文山壮族苗族自治州乡村清洁条例](原文/文山壮族苗族自治州乡村清洁条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c90c4c78830d8) | 21 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录14003.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L10) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L28) · [第 6 条 · 适用语境与履行义务](条文补录14028.lean#L11) · [第 7 条 · 机构身份与职责记录](条文补录14020.lean#L46) · [第 8 条 · 列举前两项归类核对](条文补录14014.lean#L11) · [9](文山壮族苗族自治州乡村清洁条例.lean#L11) · [第 10 条 · 明示办理依据和办理记录](条文补录14005.lean#L12) · [第 11 条 · 明示办理依据和办理记录](条文补录14005.lean#L29) · [第 12 条 · 指定主体实际经办的核对](条文补录14019.lean#L10) · [13](文山壮族苗族自治州乡村清洁条例.lean#L27) · [第 14 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 15 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L64) · [第 19 条 · 处理依据转引核对](条文补录14009.lean#L11) · [20](文山壮族苗族自治州乡村清洁条例.lean#L61) · [第 21 条 · 施行日](条文补录14201.lean#L14) |
 | [文山壮族苗族自治州人民代表大会及其常务委员会立法条例](原文/文山壮族苗族自治州人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965b2b85066610) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [8](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L33) · [9](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L60) · [第 10 条 · 主体许可行为](条文补录901.lean#L12) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L13) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L13) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 25 条 · 报告报送要求](条文补录2401.lean#L11) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 可选办理方式](条文补录3101.lean#L54) · [30](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L82) · [第 31 条 · 派员职责核对](条文补录2801.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 过半数](条文补录101.lean#L26) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 37 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [39](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L111) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 41 条 · 期限余量](数值规则.lean#L11) · [42](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L128) · [第 43 条 · 日数余量](条文补录001.lean#L14) · [第 44 条 · 日数余量](条文补录001.lean#L28) · [45](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L171) · [第 46 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 47 条 · 条件义务](条文补录401.lean#L28) · [第 48 条 · 数量下限](条文补录101.lean#L39) · [第 49 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 50 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 51 条 · 主体许可行为](条文补录901.lean#L25) · [52](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L185) · [第 53 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 54 条 · 义务](行为规范001.lean#L16) · [第 55 条 · 义务](行为规范001.lean#L20) · [56](文山壮族苗族自治州人民代表大会及其常务委员会立法条例.lean#L216) |
-| [文山壮族苗族自治州养老服务促进条例](原文/文山壮族苗族自治州养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760195f9902d6b310b) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L28) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L82) · [第 5 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [第 6 条 · 工作措施与目标分列核对](条文补录14022.lean#L12) · [第 7 条 · 机构身份与应办事项记录](条文补录14020.lean#L100) · [第 8 条 · 适用语境与履行义务](条文补录14028.lean#L45) · [第 9 条 · 机构身份与应办事项记录](条文补录14020.lean#L118) · [第 10 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 11 条 · 适用语境与履行义务](条文补录14028.lean#L62) · [第 12 条 · 指定事件之后的办理记录](条文补录14013.lean#L10) · [第 13 条 · 转引依据与办理记录](条文补录14017.lean#L10) · [第 14 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 15 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 16 条 · 同句分段核对禁止与禁止](条文补录14021.lean#L12) · [第 17 条 · 机构身份与应办事项记录](条文补录14020.lean#L190) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L208) · [第 19 条 · 同句分段核对义务与义务](条文补录14021.lean#L30) · [第 20 条 · 机构身份与应办事项记录](条文补录14020.lean#L226) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 22 条 · 工作措施与目标分列核对](条文补录14022.lean#L31) · [第 23 条 · 按项核对政策支持](条文补录14015.lean#L12) · [24](文山壮族苗族自治州养老服务促进条例.lean#L11) · [25](文山壮族苗族自治州养老服务促进条例.lean#L42) · [第 26 条 · 机构身份与应办事项记录](条文补录14020.lean#L244) · [第 27 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 28 条 · 列举禁令的行为命中](条文补录14012.lean#L12) · [第 29 条 · 机构身份与应办事项记录](条文补录14020.lean#L262) · [第 30 条 · 适用语境与履行义务](条文补录14028.lean#L79) · [第 31 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 32 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 34 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L69) · [第 35 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 36 条 · 机构身份与应办事项记录](条文补录14020.lean#L280) · [第 37 条 · 机构身份与应办事项记录](条文补录14020.lean#L298) · [第 38 条 · 机构身份与应办事项记录](条文补录14020.lean#L316) · [第 39 条 · 完整前件与适用依据分支](条文补录14801.lean#L11) · [第 40 条 · 工作措施与目标分列核对](条文补录14022.lean#L50) · [第 41 条 · 机构身份与应办事项记录](条文补录14020.lean#L334) · [第 42 条 · 机构身份与应办事项记录](条文补录14020.lean#L352) · [第 43 条 · 机构身份与应办事项记录](条文补录14020.lean#L370) · [第 44 条 · 处分对象及认定核对](条文补录14009.lean#L29) · [第 45 条 · 刑事责任分支](条文补录14026.lean#L13) · [第 46 条 · 处理依据转引核对](条文补录14009.lean#L47) · [第 47 条 · 施行日](条文补录14201.lean#L28) |
-| [文山壮族苗族自治州城市养犬管理条例](原文/文山壮族苗族自治州城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97) | 30 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L96) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L388) · [第 6 条 · 明列经办方与办理记录](条文补录14001.lean#L12) · [第 7 条 · 同句分段核对义务与义务](条文补录14021.lean#L48) · [第 8 条 · 机构身份与应办事项记录](条文补录14020.lean#L406) · [第 9 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 10 条 · 两处明示条件及对应事项核对](条文补录14007.lean#L12) · [11](文山壮族苗族自治州城市养犬管理条例.lean#L11) · [12](文山壮族苗族自治州城市养犬管理条例.lean#L37) · [第 13 条 · 完整前件与应办分支](条文补录14008.lean#L11) · [第 14 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L28) · [第 15 条 · 逐项要求的履行记录](条文补录14012.lean#L29) · [第 16 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L12) · [第 17 条 · 地方条文所列复数依据的逐项核对](条文补录29501.lean#L9) · [第 20 条 · 地方分句所列主体与事项类别](条文补录30301.lean#L8) · [第 21 条 · 指定主体实际经办的核对](条文补录14019.lean#L44) · [第 22 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L29) · [第 23 条 · 明示承办与办理环节](条文补录14004.lean#L10) · [第 25 条 · 应为事项正反记录核对](条文补录14006.lean#L12) · [第 27 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 28 条 · 处分对象及认定核对](条文补录14009.lean#L65) · [第 29 条 · 处理依据转引核对](条文补录14009.lean#L83) · [30](施行日期.lean#L1) |
+| [文山壮族苗族自治州养老服务促进条例](原文/文山壮族苗族自治州养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760195f9902d6b310b) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L28) · [第 4 条 · 机构身份与应办事项记录](条文补录14020.lean#L82) · [第 5 条 · 指定主体实际经办的核对](条文补录14019.lean#L27) · [第 6 条 · 工作措施与目标分列核对](条文补录14022.lean#L12) · [第 7 条 · 机构身份与应办事项记录](条文补录14020.lean#L100) · [第 8 条 · 适用语境与履行义务](条文补录14028.lean#L45) · [第 9 条 · 机构身份与应办事项记录](条文补录14020.lean#L118) · [第 10 条 · 机构身份与应办事项记录](条文补录14020.lean#L136) · [第 11 条 · 适用语境与履行义务](条文补录14028.lean#L62) · [第 12 条 · 指定事件之后的办理记录](条文补录14013.lean#L10) · [第 13 条 · 转引依据与办理记录](条文补录14017.lean#L10) · [第 14 条 · 机构身份与应办事项记录](条文补录14020.lean#L154) · [第 15 条 · 机构身份与应办事项记录](条文补录14020.lean#L172) · [第 16 条 · 同句分段核对禁止与禁止](条文补录14021.lean#L12) · [第 17 条 · 机构身份与应办事项记录](条文补录14020.lean#L190) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L208) · [第 19 条 · 同句分段核对义务与义务](条文补录14021.lean#L30) · [第 20 条 · 机构身份与应办事项记录](条文补录14020.lean#L226) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 22 条 · 工作措施与目标分列核对](条文补录14022.lean#L31) · [第 23 条 · 按项核对政策支持](条文补录14015.lean#L12) · [24](文山壮族苗族自治州养老服务促进条例.lean#L11) · [25](文山壮族苗族自治州养老服务促进条例.lean#L42) · [第 26 条 · 机构身份与应办事项记录](条文补录14020.lean#L244) · [第 27 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 28 条 · 列举禁令的行为命中](条文补录14012.lean#L12) · [第 29 条 · 机构身份与应办事项记录](条文补录14020.lean#L262) · [第 30 条 · 适用语境与履行义务](条文补录14028.lean#L79) · [第 31 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 32 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [33](文山壮族苗族自治州养老服务促进条例.lean#L83) · [第 34 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L69) · [第 35 条 · 同一义务下的连续要求记录](条文补录14002.lean#L11) · [第 36 条 · 机构身份与应办事项记录](条文补录14020.lean#L280) · [第 37 条 · 机构身份与应办事项记录](条文补录14020.lean#L298) · [第 38 条 · 机构身份与应办事项记录](条文补录14020.lean#L316) · [第 39 条 · 完整前件与适用依据分支](条文补录14801.lean#L11) · [第 40 条 · 工作措施与目标分列核对](条文补录14022.lean#L50) · [第 41 条 · 机构身份与应办事项记录](条文补录14020.lean#L334) · [第 42 条 · 机构身份与应办事项记录](条文补录14020.lean#L352) · [第 43 条 · 机构身份与应办事项记录](条文补录14020.lean#L370) · [第 44 条 · 处分对象及认定核对](条文补录14009.lean#L29) · [第 45 条 · 刑事责任分支](条文补录14026.lean#L13) · [第 46 条 · 处理依据转引核对](条文补录14009.lean#L47) · [第 47 条 · 施行日](条文补录14201.lean#L28) |
+| [文山壮族苗族自治州城市养犬管理条例](原文/文山壮族苗族自治州城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b070280f73d97) | 30 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L96) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 5 条 · 机构身份与应办事项记录](条文补录14020.lean#L388) · [第 6 条 · 明列经办方与办理记录](条文补录14001.lean#L12) · [第 7 条 · 同句分段核对义务与义务](条文补录14021.lean#L48) · [第 8 条 · 机构身份与应办事项记录](条文补录14020.lean#L406) · [第 9 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 10 条 · 两处明示条件及对应事项核对](条文补录14007.lean#L12) · [11](文山壮族苗族自治州城市养犬管理条例.lean#L11) · [12](文山壮族苗族自治州城市养犬管理条例.lean#L37) · [第 13 条 · 完整前件与应办分支](条文补录14008.lean#L11) · [第 14 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L28) · [第 15 条 · 逐项要求的履行记录](条文补录14012.lean#L29) · [第 16 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L12) · [第 17 条 · 地方条文所列复数依据的逐项核对](条文补录29501.lean#L9) · [18](文山壮族苗族自治州城市养犬管理条例.lean#L82) · [19](文山壮族苗族自治州城市养犬管理条例.lean#L99) · [第 20 条 · 地方分句所列主体与事项类别](条文补录30301.lean#L8) · [第 21 条 · 指定主体实际经办的核对](条文补录14019.lean#L44) · [第 22 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L29) · [第 23 条 · 明示承办与办理环节](条文补录14004.lean#L10) · [24](文山壮族苗族自治州城市养犬管理条例.lean#L113) · [第 25 条 · 应为事项正反记录核对](条文补录14006.lean#L12) · [26](文山壮族苗族自治州城市养犬管理条例.lean#L127) · [第 27 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 28 条 · 处分对象及认定核对](条文补录14009.lean#L65) · [第 29 条 · 处理依据转引核对](条文补录14009.lean#L83) · [30](施行日期.lean#L1) |
 | [文山壮族苗族自治州文明行为促进条例](原文/文山壮族苗族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857a980f7a6647) | 33 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L26) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14016.lean#L12) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 5 条 · 机构身份与职责记录](条文补录14020.lean#L424) · [第 6 条 · 机构身份与应办事项记录](条文补录14020.lean#L442) · [第 7 条 · 机构身份与应办事项记录](条文补录14020.lean#L460) · [第 8 条 · 机构身份与应办事项记录](条文补录14020.lean#L478) · [第 9 条 · 适用语境与履行义务](条文补录14028.lean#L113) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 11 条 · 首项核对政策支持](条文补录17501.lean#L33) · [第 12 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 14 条 · 列举事项的分项归属](条文补录14012.lean#L46) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 17 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L113) · [第 18 条 · 机构身份与应办事项记录](条文补录14020.lean#L496) · [第 19 条 · 机构身份与应办事项记录](条文补录14020.lean#L514) · [第 20 条 · 正向行为及其限定核对](条文补录14024.lean#L12) · [21](文山壮族苗族自治州文明行为促进条例.lean#L11) · [第 22 条 · 同一义务下的连续要求记录](条文补录14002.lean#L28) · [第 23 条 · 机构身份与应办事项记录](条文补录14020.lean#L532) · [第 24 条 · 正向行为及其限定核对](条文补录14024.lean#L28) · [第 25 条 · 适用语境与履行义务](条文补录14028.lean#L130) · [第 26 条 · 机构身份与应办事项记录](条文补录14020.lean#L550) · [第 27 条 · 机构身份与可选事项记录](条文补录14020.lean#L568) · [28](文山壮族苗族自治州文明行为促进条例.lean#L34) · [第 29 条 · 社会公开](条文补录14023.lean#L13) · [第 30 条 · 处理依据转引核对](条文补录14009.lean#L101) · [第 31 条 · 刑事责任分支](条文补录14026.lean#L26) · [第 32 条 · 处分对象及认定核对](条文补录14009.lean#L119) · [第 33 条 · 施行日](条文补录14201.lean#L42) |
-| [文山壮族苗族自治州河道管理条例](原文/文山壮族苗族自治州河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857ad126be671c) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L65) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14016.lean#L30) · [第 3 条 · 同一义务下的连续要求记录](条文补录14002.lean#L45) · [第 4 条 · 指定主体实际经办的核对](条文补录14019.lean#L61) · [第 5 条 · 主语或事项与履行记录](条文补录14010.lean#L12) · [第 6 条 · 列举前两项归类核对](条文补录14014.lean#L28) · [第 8 条 · 适用语境与履行义务](条文补录14028.lean#L147) · [第 9 条 · 适用语境与履行义务](条文补录14028.lean#L164) · [第 10 条 · 指定主体实际经办的核对](条文补录14019.lean#L78) · [第 11 条 · 同句分段核对义务与义务](条文补录14021.lean#L66) · [第 12 条 · 适用语境与禁止行为](条文补录14028.lean#L181) · [第 13 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 14 条 · 制度运行与推行核对](条文补录14018.lean#L11) · [15](文山壮族苗族自治州河道管理条例.lean#L11) · [第 16 条 · 地方分句所列主体与事项类别](条文补录30301.lean#L50) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 18 条 · 同一义务下的连续要求记录](条文补录14002.lean#L62) · [第 19 条 · 完整前件与应办分支](条文补录14008.lean#L28) · [第 20 条 · 指定主体实际经办的核对](条文补录14019.lean#L95) · [第 21 条 · 首项核对明列禁止](条文补录17501.lean#L54) · [第 22 条 · 适用语境与履行义务](条文补录14028.lean#L198) · [第 23 条 · 适用语境与履行义务](条文补录14028.lean#L215) · [第 24 条 · 完整前件与应办分支](条文补录14008.lean#L45) · [第 25 条 · 两处明示条件及对应事项核对](条文补录14007.lean#L30) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 27 条 · 适用语境与履行义务](条文补录14028.lean#L232) · [28](文山壮族苗族自治州河道管理条例.lean#L28) · [第 29 条 · 刑事责任分支](条文补录14026.lean#L39) · [第 30 条 · 本项后果与明列前提下的赔偿和致损归属核对](条文补录19301.lean#L10) · [第 31 条 · 条件或办理时点对应的完整前件与可选分支](条文补录17401.lean#L11) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 33 条 · 责令事项核对](条文补录14025.lean#L12) · [第 34 条 · 施行日](条文补录23801.lean#L14) |
+| [文山壮族苗族自治州河道管理条例](原文/文山壮族苗族自治州河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701857ad126be671c) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14011.lean#L65) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14016.lean#L30) · [第 3 条 · 同一义务下的连续要求记录](条文补录14002.lean#L45) · [第 4 条 · 指定主体实际经办的核对](条文补录14019.lean#L61) · [第 5 条 · 主语或事项与履行记录](条文补录14010.lean#L12) · [第 6 条 · 列举前两项归类核对](条文补录14014.lean#L28) · [7](文山壮族苗族自治州河道管理条例.lean#L55) · [第 8 条 · 适用语境与履行义务](条文补录14028.lean#L147) · [第 9 条 · 适用语境与履行义务](条文补录14028.lean#L164) · [第 10 条 · 指定主体实际经办的核对](条文补录14019.lean#L78) · [第 11 条 · 同句分段核对义务与义务](条文补录14021.lean#L66) · [第 12 条 · 适用语境与禁止行为](条文补录14028.lean#L181) · [第 13 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 14 条 · 制度运行与推行核对](条文补录14018.lean#L11) · [15](文山壮族苗族自治州河道管理条例.lean#L11) · [第 16 条 · 地方分句所列主体与事项类别](条文补录30301.lean#L50) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 18 条 · 同一义务下的连续要求记录](条文补录14002.lean#L62) · [第 19 条 · 完整前件与应办分支](条文补录14008.lean#L28) · [第 20 条 · 指定主体实际经办的核对](条文补录14019.lean#L95) · [第 21 条 · 首项核对明列禁止](条文补录17501.lean#L54) · [第 22 条 · 适用语境与履行义务](条文补录14028.lean#L198) · [第 23 条 · 适用语境与履行义务](条文补录14028.lean#L215) · [第 24 条 · 完整前件与应办分支](条文补录14008.lean#L45) · [第 25 条 · 两处明示条件及对应事项核对](条文补录14007.lean#L30) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 27 条 · 适用语境与履行义务](条文补录14028.lean#L232) · [28](文山壮族苗族自治州河道管理条例.lean#L28) · [第 29 条 · 刑事责任分支](条文补录14026.lean#L39) · [第 30 条 · 本项后果与明列前提下的赔偿和致损归属核对](条文补录19301.lean#L10) · [第 31 条 · 条件或办理时点对应的完整前件与可选分支](条文补录17401.lean#L11) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 33 条 · 责令事项核对](条文补录14025.lean#L12) · [第 34 条 · 施行日](条文补录23801.lean#L14) |

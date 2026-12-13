@@ -40,3 +40,27 @@ example : channelRestrictionProhibited true false = true := rfl
 example : channelRestrictionProhibited true true = false := rfl
 
 end LocalLaw.«江苏省».«盐城市».«盐城市优化营商环境条例»
+
+
+/- 《盐城市优化营商环境条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2025-12-08，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019b7370494e0c9e
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市优化营商环境条例».Extra42
+
+/- 原文
+第四十二条　传承盐商文化，践行盐商理念，拓展“盐商服务卡”功能，激发和弘扬新时代企业家精神，营造鼓励创新创业和亲商安商的社会氛围。
+-/
+
+/- 盐商文化与企业服务政策。传承盐商文化、拓展盐商服务卡功能、营造鼓励创新创业的环境 -/
+def saltMerchantServicesPolicy (preservesSaltMerchantCulture expandsBusinessServiceCard supportsInnovationAndEntrepreneurship : Bool) : Bool :=
+  preservesSaltMerchantCulture && expandsBusinessServiceCard && supportsInnovationAndEntrepreneurship
+
+theorem saltMerchantServicesPolicyBoundary :
+    saltMerchantServicesPolicy true true true = true ∧ saltMerchantServicesPolicy true true false = false := by decide
+
+example : saltMerchantServicesPolicy true true true = true := by decide
+example : saltMerchantServicesPolicy true true false = false := by decide
+
+end LocalLaw.«江苏省».«盐城市».«盐城市优化营商环境条例».Extra42

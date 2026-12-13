@@ -43,3 +43,33 @@ example : cancellationRequired false false false true true false = true := by de
 example : cancellationRequired false false false true false false = false := by decide
 
 end LocalLaw.«山西省».«吕梁市».«吕梁市电动自行车管理条例»
+
+
+/- 《吕梁市电动自行车管理条例》
+吕梁市人民代表大会常务委员会 · 索引公布日 2020-12-01，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff80808177e757ac0177fb3d1ae0129d
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«吕梁市电动自行车管理条例».Extra33
+
+/- 原文
+第三十三条　电动自行车停放、充电时，不得有下列行为：
+在建筑内的首层门厅、共用走道、楼梯间、疏散通道、安全出口等公共区域停放或者充电；
+在人员密集场所内为电动自行车充电；
+圈占、遮挡消火栓或者占用防火间距；
+违反安全用电要求乱拉电线和插座充电；
+使用老化、破损的蓄电池、充电器、插座；
+（六）其他违反消防安全规定的行为。
+-/
+
+/- 公共区域停放充电及人员密集场所充电禁令。条列建筑公共区域不得停车或充电，人员密集场所禁止充电 -/
+def electricBicycleCommonAreaRestrictions (electricBicycle listedIndoorCommonArea parking charging crowdedVenue : Bool) : Bool :=
+  electricBicycle && ((listedIndoorCommonArea && (parking || charging)) || (crowdedVenue && charging))
+
+theorem electricBicycleCommonAreaRestrictionsBoundary :
+    electricBicycleCommonAreaRestrictions true true true true true = true ∧ electricBicycleCommonAreaRestrictions false true true true true = false := by decide
+
+example : electricBicycleCommonAreaRestrictions true true true true true = true := by decide
+example : electricBicycleCommonAreaRestrictions false true true true true = false := by decide
+
+end LocalLaw.«山西省».«吕梁市».«吕梁市电动自行车管理条例».Extra33

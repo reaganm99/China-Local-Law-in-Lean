@@ -36,3 +36,43 @@ example : policeRetaliationOrder true true false false (.fine 201) = false := by
 example : policeRetaliationOrder true true false true .warning = false := by decide
 
 end LocalLaw.«辽宁省».«辽阳市».«辽阳市文明行为促进条例»
+
+
+/- 《辽阳市文明行为促进条例》
+辽阳市人民代表大会常务委员会 · 索引公布日 2017-12-20，施行日 2017-12-20
+https://flk.npc.gov.cn/detail?id=4028855b61cc679a0161cc7b48490083
+-/
+
+namespace LocalLaw.«辽宁省».«辽阳市».«辽阳市文明行为促进条例».Extra15
+
+/- 原文
+第十五条　鼓励无偿献血和自愿捐献造血干细胞、遗体或者遗体器官。对捐献者及其配偶和直系亲属在临床用血、造血干细胞移植等方面，依法给予优先或者优惠待遇。
+-/
+
+/- 鼓励捐献与待遇。鼓励无偿献血及自愿捐献所列对象，捐献者、配偶、直系亲属在所列事项依法获得优先或优惠。 -/
+inductive DonationCategory where
+  | blood | hematopoieticStemCells | body | deceasedDonorOrgan | other
+  deriving DecidableEq
+inductive RelativeCategory where
+  | donor | spouse | linealRelative | other
+  deriving DecidableEq
+inductive CareDomain where
+  | clinicalBloodUse | stemCellTransplant | similarCoveredMatter | unrelated
+  deriving DecidableEq
+def encouragesLiaoyangDonation (category : DonationCategory) (unpaid voluntary : Bool) : Bool :=
+  match category with
+  | .blood => unpaid
+  | .hematopoieticStemCells | .body | .deceasedDonorOrgan => voluntary
+  | .other => false
+def donationPreferenceEligibility (category : DonationCategory) (relation : RelativeCategory) (domain : CareDomain)
+    (unpaid voluntary legallyProvided : Bool) : Bool :=
+  encouragesLiaoyangDonation category unpaid voluntary && (relation != .other) &&
+    (domain != .unrelated) && legallyProvided
+theorem liaoyangSpouseTreatmentIff (legallyProvided : Bool) :
+    donationPreferenceEligibility .blood .spouse .clinicalBloodUse true true legallyProvided = true ↔
+    legallyProvided = true := by rfl
+example : encouragesLiaoyangDonation .deceasedDonorOrgan false true = true := by decide
+example : encouragesLiaoyangDonation .deceasedDonorOrgan true false = false := by decide
+example : donationPreferenceEligibility .blood .other .clinicalBloodUse true true true = false := by decide
+
+end LocalLaw.«辽宁省».«辽阳市».«辽阳市文明行为促进条例».Extra15

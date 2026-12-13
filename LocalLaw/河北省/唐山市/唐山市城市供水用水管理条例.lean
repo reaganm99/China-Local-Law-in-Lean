@@ -27,3 +27,28 @@ example : ¬ meetsPrerequisites false true := by unfold meetsPrerequisites; deci
 example : ¬ meetsPrerequisites true false := by unfold meetsPrerequisites; decide
 
 end LocalLaw.«河北省».«唐山市».«城市供水用水»
+
+
+/- 《唐山市城市供水用水管理条例》
+唐山市人民代表大会 · 索引公布日 2020-09-28，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d4301756e2ab6383fe1
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市城市供水用水管理条例».Extra40
+
+/- 原文
+第四十条　本条例所称二次供水是指将集中式供水系统的生活饮用水经贮存、加压或者通过水处理设备采用过滤、吸附、软化、消毒等措施再处理后，由管道输送给用户的供水方式。
+-/
+
+/- 二次供水定义。集中式供水的生活饮用水经贮存、加压或使用设备再次处理，并经管道输送用户。 -/
+def secondaryWaterSupply (centralDrinkingWater stored pressurized retreated pipedToUsers : Bool) : Bool :=
+  centralDrinkingWater && (stored || pressurized || retreated) && pipedToUsers
+theorem secondaryWaterSupplyIff (centralDrinkingWater stored pressurized retreated pipedToUsers : Bool) :
+    secondaryWaterSupply centralDrinkingWater stored pressurized retreated pipedToUsers = true ↔
+    centralDrinkingWater = true ∧ (stored = true ∨ pressurized = true ∨ retreated = true) ∧
+    pipedToUsers = true := by
+  simp [secondaryWaterSupply, Bool.and_eq_true, Bool.or_eq_true, and_assoc, or_assoc]
+example : secondaryWaterSupply true false true false true = true := by decide
+example : secondaryWaterSupply true false true false false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市城市供水用水管理条例».Extra40

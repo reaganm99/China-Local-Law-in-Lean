@@ -51,3 +51,23 @@ example : satisfiesCoordinationDuty true true true true true = true := by decide
 example : satisfiesCoordinationDuty true false true true true = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市消防条例»
+
+
+/- 《无锡市消防条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2024-08-09，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d62bae86f53
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市消防条例».Extra6
+
+/- 原文
+第六条　维护消防安全是全社会的共同责任。任何单位和个人都有遵守消防法律法规、保护消防设施、学习消防知识、预防火灾和报告火警的义务。
+-/
+
+/- 全文。单位和个人须履行守法、保护设施、学习、预防和报告义务。 -/
+def fireDutiesMet6 (unit individual compliesLaw protectsFacilities learns prevents reports : Bool) : Bool := (unit || individual) && compliesLaw && protectsFacilities && learns && prevents && reports
+theorem fireDutiesMet6Positive : fireDutiesMet6 false true true true true true true = true := rfl
+example : fireDutiesMet6 false true true true true true true = true := rfl
+example : fireDutiesMet6 true false true true true true false = false := rfl
+
+end LocalLaw.«江苏省».«无锡市».«无锡市消防条例».Extra6

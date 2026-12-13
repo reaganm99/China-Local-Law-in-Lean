@@ -28,6 +28,14 @@
       "claim": "援引依赖已有处罚规定",
       "theorem": "LocalLaw.«四川省».«雅安市».«雅安市文明行为促进条例».existingPenaltyNeededForReferral",
       "text": "第三十条　法律、法规对本条例规定的不文明行为已有处罚规定的，从其规定。"
+    },
+    {
+      "number": 23,
+      "part": "全文",
+      "rule": "文明行为促进工作发挥所列三类人物的表率作用。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«四川省».«雅安市».«雅安市文明行为促进条例».Extra23.civilConductRoleModel23Positive",
+      "text": "第二十三条　发挥国家工作人员、先进模范人物和社会公众人物等在文明行为促进工作中的表率作用。"
     }
   ]
 }

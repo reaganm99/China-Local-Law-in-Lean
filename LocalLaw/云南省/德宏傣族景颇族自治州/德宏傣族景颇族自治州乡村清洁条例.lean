@@ -39,3 +39,27 @@ example : villageWastewaterCompliance false true false false false = true := by 
 example : villageWastewaterCompliance true false false true false = false := by decide
 
 end LocalLaw.«云南省».«德宏傣族景颇族自治州».«德宏傣族景颇族自治州乡村清洁条例»
+
+
+/- 《德宏傣族景颇族自治州乡村清洁条例》
+德宏傣族景颇族自治州人民代表大会常务委员会 · 索引公布日 2019-12-23，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017089a0f71217ce
+-/
+
+namespace LocalLaw.«云南省».«德宏傣族景颇族自治州».«德宏傣族景颇族自治州乡村清洁条例».Extra7
+
+/- 原文
+第七条　乡村范围内的单位、企业、生产经营等场所，负责其管理范围内的清洁工作。
+-/
+
+/- 单位和经营场所的清洁义务。乡村单位企业及生产经营等场所负责管理范围内清洁 -/
+def villageVenueCleaningResponsibility (insideVillage coveredVenue withinManagedArea : Bool) : Bool :=
+  insideVillage && coveredVenue && withinManagedArea
+
+theorem villageVenueCleaningResponsibilityBoundary :
+    villageVenueCleaningResponsibility true true true = true ∧ villageVenueCleaningResponsibility true true false = false := by decide
+
+example : villageVenueCleaningResponsibility true true true = true := by decide
+example : villageVenueCleaningResponsibility true true false = false := by decide
+
+end LocalLaw.«云南省».«德宏傣族景颇族自治州».«德宏傣族景颇族自治州乡村清洁条例».Extra7

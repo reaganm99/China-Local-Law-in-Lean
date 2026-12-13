@@ -63,3 +63,167 @@ example : Article16Construction True True True 3 4 := by unfold Article16Constru
 example : ¬ Article16Construction True True True 3 3 := by unfold Article16Construction; decide
 
 end LocalLaw.«辽宁省».«沈阳市».«沈阳市故宫、福陵和昭陵保护条例»
+
+
+/- 《沈阳市故宫、福陵和昭陵保护条例》
+沈阳市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016128022a9f43bd
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128022a9f43bd
+-/
+
+namespace LocalLaw.«辽宁省».«沈阳市».«沈阳市故宫、福陵和昭陵保护条例».Extra1
+
+/- 原文
+第一条　为加强对故宫、福陵和昭陵（以下简称"一宫两陵"）的保护，继承中华民族优秀历史文化遗产，根据《中华人民共和国文物保护法》和有关法律、法规的规定，结合本市实际，制定本条例。
+-/
+
+/- 保护对象和制定依据。加强故宫福陵昭陵保护并传承优秀历史文化，结合本市实际依据文物保护法等制定 -/
+def palaceTombsLegislativePurpose (protectsPalaceAndBothTombs preservesCulturalHeritage underHeritageLaw reflectsLocalConditions : Bool) : Bool :=
+  protectsPalaceAndBothTombs && preservesCulturalHeritage && underHeritageLaw && reflectsLocalConditions
+
+theorem palaceTombsLegislativePurposeBoundary :
+    palaceTombsLegislativePurpose true true true true = true ∧ palaceTombsLegislativePurpose true true true false = false := by decide
+
+example : palaceTombsLegislativePurpose true true true true = true := by decide
+example : palaceTombsLegislativePurpose true true true false = false := by decide
+
+/- 原文
+第二条　本条例适用于"一宫两陵"保护范围和建设控制地带内的文物保护工作。凡在"一宫两陵"保护范围和建设控制地带内，从事规划、建设以及进入"一宫两陵"参观、游览、考察或进行其他活动的单位和个人，均应遵守本条例。
+-/
+
+/- 适用地域及活动主体。保护范围及建设控制地带的文物保护和列明活动适用条例 -/
+def palaceTombsScope (withinProtectedArea withinConstructionControlArea heritageProtection planningConstructionOrVisit : Bool) : Bool :=
+  (withinProtectedArea || withinConstructionControlArea) && (heritageProtection || planningConstructionOrVisit)
+
+theorem palaceTombsScopeBoundary :
+    palaceTombsScope true true true true = true ∧ palaceTombsScope true true false false = false := by decide
+
+example : palaceTombsScope true true true true = true := by decide
+example : palaceTombsScope true true false false = false := by decide
+
+/- 原文
+第四条　"一宫两陵"保护工作应当贯彻保护为主、抢救第一、合理利用、加强管理的方针。
+-/
+
+/- 保护工作方针。保护为主、抢救第一、合理利用和加强管理 -/
+def heritageProtectionPrinciples (prioritizeProtection prioritizeRescue reasonableUse strengthenedManagement : Bool) : Bool :=
+  prioritizeProtection && prioritizeRescue && reasonableUse && strengthenedManagement
+
+theorem heritageProtectionPrinciplesBoundary :
+    heritageProtectionPrinciples true true true true = true ∧ heritageProtectionPrinciples true true true false = false := by decide
+
+example : heritageProtectionPrinciples true true true true = true := by decide
+example : heritageProtectionPrinciples true true true false = false := by decide
+
+/- 原文
+第七条　"一宫两陵"保护管理机构及其工作人员应当严格执法，文明服务，提高保护管理的水平。
+-/
+
+/- 管理机构和人员的执法服务义务。保护管理机构及其工作人员应严格执法并文明服务 -/
+def heritageAuthorityConduct (heritageAdministrationOrOfficer strictEnforcement courteousService : Bool) : Bool :=
+  heritageAdministrationOrOfficer && strictEnforcement && courteousService
+
+theorem heritageAuthorityConductBoundary :
+    heritageAuthorityConduct true true true = true ∧ heritageAuthorityConduct true true false = false := by decide
+
+example : heritageAuthorityConduct true true true = true := by decide
+example : heritageAuthorityConduct true true false = false := by decide
+
+/- 原文
+第八条　一切机关、组织和个人都有依法保护"一宫两陵"的义务。
+-/
+
+/- 保护义务的普遍主体范围。机关、组织和个人对一宫两陵负有依法保护义务 -/
+def heritageProtectionDuty (agency organization individual protectsPalaceOrTombs : Bool) : Bool :=
+  (agency || organization || individual) && protectsPalaceOrTombs
+
+theorem heritageProtectionDutyBoundary :
+    heritageProtectionDuty true true true true = true ∧ heritageProtectionDuty true true true false = false := by decide
+
+example : heritageProtectionDuty true true true true = true := by decide
+example : heritageProtectionDuty true true true false = false := by decide
+
+/- 原文
+第九条　"一宫两陵"的保护范围划分为重点保护区和一般保护区。在"一宫两陵"的保护范围以外，划定建设控制地带。
+-/
+
+/- 保护区域和建设控制地带。保护范围分重点和一般区，保护范围以外划定建设控制地带 -/
+def heritageZoneLayout (keyProtectionArea generalProtectionArea constructionControlOutsideProtectionArea : Bool) : Bool :=
+  keyProtectionArea && generalProtectionArea && constructionControlOutsideProtectionArea
+
+theorem heritageZoneLayoutBoundary :
+    heritageZoneLayout true true true = true ∧ heritageZoneLayout true true false = false := by decide
+
+example : heritageZoneLayout true true true = true := by decide
+example : heritageZoneLayout true true false = false := by decide
+
+/- 原文
+第十七条　在"一宫两陵"建设控制地带内，不得建设危及"一宫两陵"安全的设施，不得修建其风格、高度、体量、色调等与"一宫两陵"环境风貌不相协调的建筑物或构筑物。
+-/
+
+/- 建设控制地带禁建条件。禁止危及一宫两陵安全的设施和与环境风貌不协调的建筑构筑物 -/
+def heritageIncompatibleConstruction (withinConstructionControlArea unsafeFacility incompatibleStructure : Bool) : Bool :=
+  withinConstructionControlArea && (unsafeFacility || incompatibleStructure)
+
+theorem heritageIncompatibleConstructionBoundary :
+    heritageIncompatibleConstruction true true true = true ∧ heritageIncompatibleConstruction false true true = false := by decide
+
+example : heritageIncompatibleConstruction true true true = true := by decide
+example : heritageIncompatibleConstruction false true true = false := by decide
+
+/- 原文
+第十八条　在"一宫两陵"保护范围和建设控制地带内，不得建设构成对"一宫两陵"及其环境污染的设施，不得进行可能影响"一宫两陵"安全及其污染环境的活动。
+-/
+
+/- 禁止污染设施与危害活动。保护范围和建设控制地带不得建设污染设施或者进行可能影响安全及污染环境的活动 -/
+def heritagePollutionProhibition (withinProtectedArea withinConstructionControlArea pollutingFacility environmentallyHarmfulOrUnsafeActivity : Bool) : Bool :=
+  (withinProtectedArea || withinConstructionControlArea) && (pollutingFacility || environmentallyHarmfulOrUnsafeActivity)
+
+theorem heritagePollutionProhibitionBoundary :
+    heritagePollutionProhibition true true true true = true ∧ heritagePollutionProhibition true true false false = false := by decide
+
+example : heritagePollutionProhibition true true true true = true := by decide
+example : heritagePollutionProhibition true true false false = false := by decide
+
+/- 原文
+第二十条　因制作出版物、音像制品及经营需要而拍摄"一宫两陵"内景和外景活动的，必须依法履行报批手续。
+-/
+
+/- 列明拍摄事项的报批。因制作出版物音像制品或经营需要拍摄一宫两陵内外景依法报批 -/
+def commercialFilmApprovalRequired (shootsPalaceOrTombs publication audiovisualProduction businessPurpose : Bool) : Bool :=
+  shootsPalaceOrTombs && (publication || audiovisualProduction || businessPurpose)
+
+theorem commercialFilmApprovalRequiredBoundary :
+    commercialFilmApprovalRequired true true true true = true ∧ commercialFilmApprovalRequired false true true true = false := by decide
+
+example : commercialFilmApprovalRequired true true true true = true := by decide
+example : commercialFilmApprovalRequired false true true true = false := by decide
+
+/- 原文
+第二十四条　未经允许，机动车辆不得在"一宫两陵"重点保护区内行驶。
+-/
+
+/- 机动车在重点保护区内行驶权限。未经允许机动车辆不得在一宫两陵重点保护区内行驶 -/
+def vehicleEntryProhibited (motorVehicle drivesInKeyZone authorized : Bool) : Bool :=
+  motorVehicle && drivesInKeyZone && !authorized
+
+theorem vehicleEntryProhibitedBoundary :
+    vehicleEntryProhibited true true false = true ∧ vehicleEntryProhibited true true true = false := by decide
+
+example : vehicleEntryProhibited true true false = true := by decide
+example : vehicleEntryProhibited true true true = false := by decide
+
+/- 原文
+第二十五条　凡申请在"一宫两陵"重点保护区内经营的单位和个人，应在征得"一宫两陵"行政主管部门同意后，依法办理相关手续。
+-/
+
+/- 重点保护区经营手续的前置同意。单位或个人申请在重点保护区经营，须在行政主管部门同意后依法办理 -/
+def protectedZoneBusinessProcedure (appliesToOperate keyProtectionZone priorApprovalByHeritageAuthority proceduresCompleted : Bool) : Bool :=
+  appliesToOperate && keyProtectionZone && priorApprovalByHeritageAuthority && proceduresCompleted
+
+theorem protectedZoneBusinessProcedureBoundary :
+    protectedZoneBusinessProcedure true true true true = true ∧ protectedZoneBusinessProcedure true true true false = false := by decide
+
+example : protectedZoneBusinessProcedure true true true true = true := by decide
+example : protectedZoneBusinessProcedure true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«沈阳市».«沈阳市故宫、福陵和昭陵保护条例».Extra1

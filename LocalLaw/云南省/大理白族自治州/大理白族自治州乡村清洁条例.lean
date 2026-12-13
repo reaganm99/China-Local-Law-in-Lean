@@ -39,3 +39,27 @@ example : localDisposalAllowed true false true true = true := by decide
 example : localDisposalAllowed false false true false = false := by decide
 
 end LocalLaw.«云南省».«大理白族自治州».«大理白族自治州乡村清洁条例»
+
+
+/- 《大理白族自治州乡村清洁条例》
+大理白族自治州人民代表大会常务委员会 · 索引公布日 2017-04-27，施行日 2017-06-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128257fc767e3
+-/
+
+namespace LocalLaw.«云南省».«大理白族自治州».«大理白族自治州乡村清洁条例».Extra12
+
+/- 原文
+第十二条　乡村范围内的单位、企业、生产经营等场所，负责其管理范围内的清洁工作。
+-/
+
+/- 乡村场所清洁责任。乡村内单位、企业、生产经营等场所自行负责其管理范围内清洁。 -/
+def ruralSiteCleaningResponsibility (rural coveredSite withinItsManagementScope : Bool) : Bool :=
+  rural && coveredSite && withinItsManagementScope
+theorem ruralSiteCleaningResponsibilityIff (rural coveredSite withinItsManagementScope : Bool) :
+    ruralSiteCleaningResponsibility rural coveredSite withinItsManagementScope = true ↔
+    rural = true ∧ coveredSite = true ∧ withinItsManagementScope = true := by
+  simp [ruralSiteCleaningResponsibility, Bool.and_eq_true, and_assoc]
+example : ruralSiteCleaningResponsibility true true true = true := by decide
+example : ruralSiteCleaningResponsibility true true false = false := by decide
+
+end LocalLaw.«云南省».«大理白族自治州».«大理白族自治州乡村清洁条例».Extra12

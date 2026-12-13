@@ -47,3 +47,28 @@ example : commendationRecordRequired true false false = false := rfl
 example : commendationRecordRequired true true true = false := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市文明行为促进条例»
+
+
+/- 《杭州市文明行为促进条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2021-06-04，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff8081817a388fca017a5fe61cd32456
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市文明行为促进条例».Extra19
+
+/- 原文
+第十九条　鼓励无偿献血和自愿捐献造血干细胞、遗体及遗体器官。
+对无偿献血的个人，本人及其亲属可以在血液使用方面，依法获得优先、优惠待遇。
+-/
+
+/- 无偿献血者本人和亲属的用血优待。无偿献血者本人及亲属依法获得用血优先优惠 -/
+def unpaidBloodDonorPriority (unpaidDonation donor donorRelative bloodUse statutoryConditions : Bool) : Bool :=
+  unpaidDonation && (donor || donorRelative) && bloodUse && statutoryConditions
+
+theorem unpaidBloodDonorPriorityBoundary :
+    unpaidBloodDonorPriority true true true true true = true ∧ unpaidBloodDonorPriority true true true true false = false := by decide
+
+example : unpaidBloodDonorPriority true true true true true = true := by decide
+example : unpaidBloodDonorPriority true true true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市文明行为促进条例».Extra19

@@ -46,3 +46,30 @@ example : article7GovernmentDuty true true false = false := rfl
 example : article7GovernmentDuty true false true = false := rfl
 
 end LocalLaw.«江苏省».«南通市».«南通市畜禽养殖污染防治条例»
+
+
+/- 《南通市畜禽养殖污染防治条例》
+南通市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0841013fa05ac
+-/
+
+namespace LocalLaw.«江苏省».«南通市».«南通市畜禽养殖污染防治条例».Extra13
+
+/- 原文
+第十三条　对染疫畜禽及其粪便、尸体等废弃物，应当依法进行无害化处理，不得随意处置。
+-/
+
+/- 法定处置义务。染疫畜禽及其粪便、尸体等废弃物须依法无害化处理并禁止随意处置。 -/
+def animalWasteHandlingComplies (covered lawfulHarmlessTreatment arbitraryDisposal : Bool) : Bool :=
+  !covered || (lawfulHarmlessTreatment && !arbitraryDisposal)
+
+theorem coveredAnimalWasteRequiresLawfulDisposal (lawfulHarmlessTreatment arbitraryDisposal : Bool) :
+    animalWasteHandlingComplies true lawfulHarmlessTreatment arbitraryDisposal = true ↔
+      lawfulHarmlessTreatment = true ∧ arbitraryDisposal = false := by
+  cases lawfulHarmlessTreatment <;> cases arbitraryDisposal <;> decide
+
+example : animalWasteHandlingComplies true true false = true := by decide
+example : animalWasteHandlingComplies true true true = false := by decide
+example : animalWasteHandlingComplies true false false = false := by decide
+
+end LocalLaw.«江苏省».«南通市».«南通市畜禽养殖污染防治条例».Extra13

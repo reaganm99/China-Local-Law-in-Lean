@@ -59,3 +59,27 @@ example : meetsHousingRentalConditions true 12 10 .balcony = false := by decide
 example : meetsHousingRentalConditions false 12 10 .other = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市房地产交易管理条例»
+
+
+/- 《唐山市房地产交易管理条例》
+唐山市人民代表大会 · 索引公布日 2021-04-06，施行日 2021-04-06
+https://flk.npc.gov.cn/detail?id=ff808181791bc99d017955c1d3a61538
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市房地产交易管理条例».Extra13
+
+/- 原文
+第十三条　商品房销售包括预售和现售，鼓励和推行现售。
+-/
+
+/- 商品房销售方式与现售鼓励。商品房销售包括预售和现售，条文鼓励推行现售 -/
+def commercialHousingSale (commercialHousing presale completedHousingSale : Bool) : Bool :=
+  commercialHousing && (presale || completedHousingSale)
+
+theorem commercialHousingSaleBoundary :
+    commercialHousingSale true true true = true ∧ commercialHousingSale false true true = false := by decide
+
+example : commercialHousingSale true true true = true := by decide
+example : commercialHousingSale false true true = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市房地产交易管理条例».Extra13

@@ -63,3 +63,23 @@ example : mustUseStandardPlaceName .other false true = true := rfl
 example : mustUseStandardPlaceName .map false false = false := rfl
 
 end LocalLaw.«江苏省».«徐州市».«徐州市地名管理条例»
+
+
+/- 《徐州市地名管理条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2025-12-08，施行日 2025-12-08
+https://flk.npc.gov.cn/detail?id=ff8081819b697249019b73201daa78c1
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市地名管理条例».Extra23
+
+/- 原文
+第二十三条　经依法批准的地名为标准地名。
+-/
+
+/- 全文。经依法批准的地名认定为标准地名。 -/
+def standardPlaceName23 (placeName approved competentLegalProcess : Bool) : Bool := placeName && approved && competentLegalProcess
+theorem standardPlaceName23Positive : standardPlaceName23 true true true = true := rfl
+example : standardPlaceName23 true true true = true := rfl
+example : standardPlaceName23 true true false = false := rfl
+
+end LocalLaw.«江苏省».«徐州市».«徐州市地名管理条例».Extra23

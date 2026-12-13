@@ -43,3 +43,23 @@ example : mayConsiderPenaltyRelief true true = true := by decide
 example : mayConsiderPenaltyRelief true false = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«吐鲁番市文明行为促进条例»
+
+
+/- 《吐鲁番市文明行为促进条例》
+吐鲁番市人民代表大会常务委员会 · 索引公布日 2020-04-22，施行日 2020-06-01
+https://flk.npc.gov.cn/detail?id=ff808081713927d10171b59069f7152d
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«吐鲁番市文明行为促进条例».Extra25
+
+/- 原文
+第二十五条　鼓励无偿献血和自愿捐献造血干细胞、人体器官、遗体等行为。尊重和保护捐献人的捐献意愿、捐献行为和个人尊严。
+-/
+
+/- 行政倡导和权益。倡导无偿献血和自愿捐献，尊重和保护捐献意愿、行为及人格尊严。 -/
+def donorProtection25 (coveredDonation voluntary respectedIntent protectedConduct protectsDignity : Bool) : Bool := coveredDonation && voluntary && respectedIntent && protectedConduct && protectsDignity
+theorem donorProtection25Positive : donorProtection25 true true true true true = true := rfl
+example : donorProtection25 true true true true true = true := rfl
+example : donorProtection25 true true true true false = false := rfl
+
+end LocalLaw.«新疆维吾尔自治区».«吐鲁番市».«吐鲁番市文明行为促进条例».Extra25

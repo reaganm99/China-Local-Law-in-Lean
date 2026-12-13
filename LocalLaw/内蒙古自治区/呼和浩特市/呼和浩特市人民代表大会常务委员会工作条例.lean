@@ -44,3 +44,81 @@ example : meetsActingChiefProsecutorRequirements true true true true true false 
 example : meetsActingChiefProsecutorRequirements true true true true false true = false := rfl
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市人民代表大会常务委员会工作条例»
+
+
+/- 《呼和浩特市人民代表大会常务委员会工作条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2022-10-09，施行日 2022-10-09
+https://flk.npc.gov.cn/detail?id=ff808181844232f701854248df5f0f94
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市人民代表大会常务委员会工作条例».Extra26
+
+/- 原文
+第二十六条　常务委员会举行会议时，召开全体会议，并召开分组会议和联组会议。
+-/
+
+/- 常委会会议形式。常委会开会时须召开全体会议、分组会议和联组会议。 -/
+def standingCommitteeConferenceFormats (standingCommitteeConvenes plenary groupMeetings jointGroupMeetings : Bool) : Bool :=
+  !(standingCommitteeConvenes) || (plenary && groupMeetings && jointGroupMeetings)
+theorem standingCommitteeConferenceFormatsRequired (plenary groupMeetings jointGroupMeetings : Bool) :
+    standingCommitteeConferenceFormats true plenary groupMeetings jointGroupMeetings = true ↔ plenary = true ∧ groupMeetings = true ∧ jointGroupMeetings = true := by
+  simp [standingCommitteeConferenceFormats, Bool.and_eq_true, and_assoc]
+example : standingCommitteeConferenceFormats true true true true = true := by decide
+example : standingCommitteeConferenceFormats true false true true = false := by decide
+
+/- 原文
+第三十六条　常务委员会主任、副主任和秘书长组成主任会议，处理常务委员会的重要日常工作。
+-/
+
+/- 主任会议组成及职能。主任、副主任及秘书长组成主任会议，处理常委会重要日常工作。 -/
+def standingCommitteeChairsMeeting (chairParticipates deputyChairsParticipate secretaryGeneralParticipates handlesImportantDailyBusiness : Bool) : Bool :=
+  chairParticipates && deputyChairsParticipate && secretaryGeneralParticipates && handlesImportantDailyBusiness
+
+theorem standingCommitteeChairsMeetingIff (chairParticipates deputyChairsParticipate secretaryGeneralParticipates handlesImportantDailyBusiness : Bool) :
+    standingCommitteeChairsMeeting chairParticipates deputyChairsParticipate secretaryGeneralParticipates handlesImportantDailyBusiness = true ↔ chairParticipates = true ∧ deputyChairsParticipate = true ∧ secretaryGeneralParticipates = true ∧ handlesImportantDailyBusiness = true := by
+  simp [standingCommitteeChairsMeeting, Bool.and_eq_true, and_assoc]
+
+example : standingCommitteeChairsMeeting true true true true = true := by decide
+example : standingCommitteeChairsMeeting false true true true = false := by decide
+example : standingCommitteeChairsMeeting true false true true = false := by decide
+example : standingCommitteeChairsMeeting true true false true = false := by decide
+example : standingCommitteeChairsMeeting true true true false = false := by decide
+
+/- 原文
+第四十六条　专门委员会主任委员主持专门委员会的会议和工作，副主任委员协助主任委员工作。
+专门委员会下设办公室，承办专门委员会的日常工作。
+-/
+
+/- 专门委员会分工。主任委员主持，副主任委员协助，办公室承办日常工作。 -/
+inductive SpecialCommitteeRole where
+  | chair | deputy | office
+inductive SpecialCommitteeDuty where
+  | presiding | assisting | dailyBusiness
+  deriving DecidableEq
+def specialCommitteeDuty : SpecialCommitteeRole → SpecialCommitteeDuty
+  | .chair => .presiding
+  | .deputy => .assisting
+  | .office => .dailyBusiness
+theorem specialCommitteeOfficeDailyBusiness : specialCommitteeDuty .office = .dailyBusiness := by rfl
+example : specialCommitteeDuty .chair = .presiding := by decide
+example : specialCommitteeDuty .office ≠ .presiding := by decide
+
+/- 原文
+第五十四条　常务委员会要组织代表进行多种形式的视察活动。
+常务委员会组成人员要有计划地进行视察和调查研究，并提出报告。
+-/
+
+/- 组织视察和报告。常委会组织代表多形式视察；组成人员须计划视察调研并提出报告。 -/
+def committeeInspectionArrangements (organizesVariedDelegateInspections membersInspectAndResearchAsPlanned membersSubmitReports : Bool) : Bool :=
+  organizesVariedDelegateInspections && membersInspectAndResearchAsPlanned && membersSubmitReports
+
+theorem committeeInspectionArrangementsIff (organizesVariedDelegateInspections membersInspectAndResearchAsPlanned membersSubmitReports : Bool) :
+    committeeInspectionArrangements organizesVariedDelegateInspections membersInspectAndResearchAsPlanned membersSubmitReports = true ↔ organizesVariedDelegateInspections = true ∧ membersInspectAndResearchAsPlanned = true ∧ membersSubmitReports = true := by
+  simp [committeeInspectionArrangements, Bool.and_eq_true, and_assoc]
+
+example : committeeInspectionArrangements true true true = true := by decide
+example : committeeInspectionArrangements false true true = false := by decide
+example : committeeInspectionArrangements true false true = false := by decide
+example : committeeInspectionArrangements true true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市人民代表大会常务委员会工作条例».Extra26

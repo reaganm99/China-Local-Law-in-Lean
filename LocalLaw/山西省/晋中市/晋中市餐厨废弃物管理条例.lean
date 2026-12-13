@@ -45,3 +45,23 @@ example : mayOrganizePeriodicJointEnforcement .city false = false := by decide
 example : mayOrganizePeriodicJointEnforcement .other true = false := by decide
 
 end LocalLaw.«山西省».«晋中市».«晋中市餐厨废弃物管理条例»
+
+
+/- 《晋中市餐厨废弃物管理条例》
+晋中市人民代表大会常务委员会 · 索引公布日 2018-10-11，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb692e81550169db78f8966f0a
+-/
+
+namespace LocalLaw.«山西省».«晋中市».«晋中市餐厨废弃物管理条例».Extra30
+
+/- 原文
+第三十条　废弃食用油脂是指不可再食用的动植物油脂和各类油水混合物，包括煎炸过食品不能再食用的油脂、餐厨废弃物中的油脂和油水混合物以及经油水分离器、隔油池等分离处理后产生的油脂等。
+-/
+
+/- 全文。废弃食用油脂包括已不可食用的动植物油脂和各类油水混合物。 -/
+def discardedCookingFat30 (inedible animalFat plantFat oilWaterMixture : Bool) : Bool := inedible && (animalFat || plantFat || oilWaterMixture)
+theorem discardedCookingFat30Positive : discardedCookingFat30 true false false true = true := rfl
+example : discardedCookingFat30 true false false true = true := rfl
+example : discardedCookingFat30 false true false false = false := rfl
+
+end LocalLaw.«山西省».«晋中市».«晋中市餐厨废弃物管理条例».Extra30

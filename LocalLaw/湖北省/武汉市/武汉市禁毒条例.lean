@@ -202,3 +202,39 @@ example : definedDevelopmentZone false true = true := by decide
 example : definedDevelopmentZone false false = false := by decide
 
 end LocalLaw.«湖北省».«武汉市».«武汉市禁毒条例»
+
+
+/- 《武汉市禁毒条例》
+武汉市人民代表大会常务委员会 · 索引公布日 2019-05-23，施行日 2019-06-26
+https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b69c11ab6219a
+-/
+
+namespace LocalLaw.«湖北省».«武汉市».«武汉市禁毒条例».Extra26
+
+/- 原文
+第二十六条　生产、经营、使用、储存国务院《易制毒化学品管理条例》规定的第一类易制毒化学品、醋酸酐和苯乙酸以及麻醉药品和精神药品的单位应当安装视频监控设施和报警装置，并与公安机关联网。
+-/
+
+/- 受管制单位监控管理义务。生产经营使用储存所列受管制物品的单位须有视频监控与报警设施并与公安机关联网。模型只核对义务。 -/
+def regulatedMaterialMonitoringCompliance (unitHandlesCoveredMaterial hasVideoMonitoring hasAlarm connectedToPublicSecurity : Bool) : Bool :=
+  !(unitHandlesCoveredMaterial) || (hasVideoMonitoring && hasAlarm && connectedToPublicSecurity)
+theorem regulatedMaterialMonitoringComplianceRequired (hasVideoMonitoring hasAlarm connectedToPublicSecurity : Bool) :
+    regulatedMaterialMonitoringCompliance true hasVideoMonitoring hasAlarm connectedToPublicSecurity = true ↔ hasVideoMonitoring = true ∧ hasAlarm = true ∧ connectedToPublicSecurity = true := by
+  simp [regulatedMaterialMonitoringCompliance, Bool.and_eq_true, and_assoc]
+example : regulatedMaterialMonitoringCompliance true true true true = true := by decide
+example : regulatedMaterialMonitoringCompliance true false true true = false := by decide
+
+/- 原文
+第三十七条　戒毒场所应当坚持科学戒毒，根据戒毒人员吸食、注射毒品的种类、成瘾程度和戒断症状，进行医学戒治、心理矫治、认知矫正、康复训练、社会适应、延伸跟踪指导和评估。
+-/
+
+/- 戒毒场所管理与服务节选。戒毒场所遵循科学戒毒，依个人状况组织所列医疗、心理、康复、社会适应、跟踪和评估服务。 -/
+def rehabilitationFacilityGovernance (coveredDrugTreatmentFacility scientificApproach assessesIndividualNeeds organizesMedicalAndPsychologicalServices organizesCognitiveRehabilitationAndSocialSupport followUpAndEvaluation : Bool) : Bool :=
+  !(coveredDrugTreatmentFacility) || (scientificApproach && assessesIndividualNeeds && organizesMedicalAndPsychologicalServices && organizesCognitiveRehabilitationAndSocialSupport && followUpAndEvaluation)
+theorem rehabilitationFacilityGovernanceRequired (scientificApproach assessesIndividualNeeds organizesMedicalAndPsychologicalServices organizesCognitiveRehabilitationAndSocialSupport followUpAndEvaluation : Bool) :
+    rehabilitationFacilityGovernance true scientificApproach assessesIndividualNeeds organizesMedicalAndPsychologicalServices organizesCognitiveRehabilitationAndSocialSupport followUpAndEvaluation = true ↔ scientificApproach = true ∧ assessesIndividualNeeds = true ∧ organizesMedicalAndPsychologicalServices = true ∧ organizesCognitiveRehabilitationAndSocialSupport = true ∧ followUpAndEvaluation = true := by
+  simp [rehabilitationFacilityGovernance, Bool.and_eq_true, and_assoc]
+example : rehabilitationFacilityGovernance true true true true true true = true := by decide
+example : rehabilitationFacilityGovernance true false true true true true = false := by decide
+
+end LocalLaw.«湖北省».«武汉市».«武汉市禁毒条例».Extra26

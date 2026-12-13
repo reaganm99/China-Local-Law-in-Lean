@@ -42,3 +42,23 @@ example : petitionDepartmentMeasures true true true true true = true := by decid
 example : petitionDepartmentMeasures true true false true true = false := by decide
 
 end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州平安建设促进条例»
+
+
+/- 《昌吉回族自治州平安建设促进条例》
+昌吉回族自治州人民代表大会常务委员会 · 索引公布日 2024-08-29，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff808181915044450191bcbdd8876f53
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州平安建设促进条例».Extra9
+
+/- 原文
+第九条　自治州加强政治安全能力建设，维护国家政权安全、制度安全和意识形态安全，严密防范和依法打击各种渗透颠覆破坏活动、暴力恐怖活动、民族分裂活动、宗教极端活动、邪教活动以及其他危害国家安全等违法犯罪行为。
+-/
+
+/- 行政职责。自治州加强行政能力、维护法定安全目标，依法预防查处相关违法犯罪。 -/
+def prefecturePublicAdministration9 (autonomousPrefecture capabilityDevelopment protectsPoliticalInstitutions lawfulPreventionAndEnforcement : Bool) : Bool := autonomousPrefecture && capabilityDevelopment && protectsPoliticalInstitutions && lawfulPreventionAndEnforcement
+theorem prefecturePublicAdministration9Positive : prefecturePublicAdministration9 true true true true = true := rfl
+example : prefecturePublicAdministration9 true true true true = true := rfl
+example : prefecturePublicAdministration9 true true true false = false := rfl
+
+end LocalLaw.«新疆维吾尔自治区».«昌吉回族自治州».«昌吉回族自治州平安建设促进条例».Extra9

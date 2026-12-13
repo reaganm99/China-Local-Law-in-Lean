@@ -62,3 +62,27 @@ example : ¬ signFine false 100 := by
   decide
 
 end LocalLaw.«甘肃省».«临夏回族自治州».«临夏回族自治州古树名木保护管理条例»
+
+
+/- 《临夏回族自治州古树名木保护管理条例》
+临夏回族自治州人民代表大会常务委员会 · 索引公布日 2021-07-09，施行日 2021-08-01
+https://flk.npc.gov.cn/detail?id=ff8081817af6e6cd017b04570f4a07f1
+-/
+
+namespace LocalLaw.«甘肃省».«临夏回族自治州».«临夏回族自治州古树名木保护管理条例».Extra23
+
+/- 原文
+第二十三条　古树名木经济果树，在同级古树名木行政主管部门技术人员指导下采摘果实种子。
+-/
+
+/- 经济果树采摘的主管部门指导。古树名木中的经济果树采摘果实或种子，应经同级主管部门技术人员指导 -/
+def heritageFruitHarvestSupervision (heritageEconomicFruitTree harvestingFruit harvestingSeed sameLevelAuthorityGuidance : Bool) : Bool :=
+  heritageEconomicFruitTree && (harvestingFruit || harvestingSeed) && sameLevelAuthorityGuidance
+
+theorem heritageFruitHarvestSupervisionBoundary :
+    heritageFruitHarvestSupervision true true true true = true ∧ heritageFruitHarvestSupervision true true true false = false := by decide
+
+example : heritageFruitHarvestSupervision true true true true = true := by decide
+example : heritageFruitHarvestSupervision true true true false = false := by decide
+
+end LocalLaw.«甘肃省».«临夏回族自治州».«临夏回族自治州古树名木保护管理条例».Extra23

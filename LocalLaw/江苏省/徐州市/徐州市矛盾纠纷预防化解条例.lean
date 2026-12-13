@@ -49,3 +49,23 @@ example : eligibleForEnforceableNotarization true true true = true := rfl
 example : eligibleForEnforceableNotarization true false true = false := rfl
 
 end LocalLaw.«江苏省».«徐州市».«徐州市矛盾纠纷预防化解条例»
+
+
+/- 《徐州市矛盾纠纷预防化解条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2023-10-10，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b6ef12cb50a37
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市矛盾纠纷预防化解条例».Extra21
+
+/- 原文
+第二十一条　构建以人民调解为基础，人民调解与行政调解、商事调解、司法调解等优势互补、衔接联动的大调解工作格局。
+-/
+
+/- 全文。以人民调解为基础，行政、商事、司法调解协同。 -/
+def coordinatedMediation21 (peoplesMediationFoundation administrativeMediation commercialMediation judicialMediation coordinated : Bool) : Bool := peoplesMediationFoundation && administrativeMediation && commercialMediation && judicialMediation && coordinated
+theorem coordinatedMediation21Positive : coordinatedMediation21 true true true true true = true := rfl
+example : coordinatedMediation21 true true true true true = true := rfl
+example : coordinatedMediation21 false true true true true = false := rfl
+
+end LocalLaw.«江苏省».«徐州市».«徐州市矛盾纠纷预防化解条例».Extra21

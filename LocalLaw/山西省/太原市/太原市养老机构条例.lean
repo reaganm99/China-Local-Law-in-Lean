@@ -50,3 +50,24 @@ example : feeDisclosureLocations true true false = false := rfl
 example : feeDisclosureLocations false true true = false := rfl
 
 end LocalLaw.«山西省».«太原市».«太原市养老机构条例»
+
+
+/- 《太原市养老机构条例》
+太原市人民代表大会常务委员会 · 施行日 2017-03-02
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281cd5375e07
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市养老机构条例».Extra27
+
+/- 原文
+第二十七条　对非营利性养老机构建设全额免征行政事业性收费，对营利性养老机构建设减半征收行政事业性收费。
+-/
+
+/- 全文。非营利养老机构建设全额免行政事业性收费，营利性养老机构建设减半。 -/
+def constructionFee27 (nonprofit : Bool) (ordinaryFee : Nat) : Nat :=
+  if nonprofit then 0 else ordinaryFee / 2
+theorem eldercareConstructionFee27 : constructionFee27 false 100 = 50 := by decide
+example : constructionFee27 true 100 = 0 := rfl
+example : constructionFee27 false 100 ≠ 0 := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市养老机构条例».Extra27

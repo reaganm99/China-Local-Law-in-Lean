@@ -46,3 +46,41 @@ example : challengeAvailable true false true .litigation = true := by decide
 example : challengeAvailable true false true .reconsideration = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市殡葬管理条例»
+
+
+/- 《石家庄市殡葬管理条例》
+石家庄市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161287c36393805
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161287c36393805
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市殡葬管理条例».Extra6
+
+/- 原文
+第六条　不能通行汽车或者距殡仪馆50公里以外的偏僻深山区，为暂时实行土葬的区域，其它区域为火葬区域。
+-/
+
+/- 暂时土葬区划定的距离边界。不能通行汽车的区域或者距殡仪馆超过五十公里的偏僻深山区为暂时土葬区 -/
+def temporaryBurialArea (carInaccessible remoteMountain : Bool) (kilometers : Nat) : Bool :=
+  carInaccessible || (remoteMountain && decide (50 < kilometers))
+
+theorem burialDistanceBoundary :
+    temporaryBurialArea false true 50 = false ∧ temporaryBurialArea false true 51 = true := by decide
+
+example : temporaryBurialArea true false 5 = true := by decide
+example : temporaryBurialArea false false 51 = false := by decide
+
+/- 原文
+第八条　实行火葬区域内的公民死亡后，除国家规定可以实行土葬的少数民族外，必须实行火葬。
+-/
+
+/- 火葬义务及例外。火葬区域内死亡者须火葬，国家规定可土葬的少数民族除外 -/
+def cremationRequired (cremationArea citizenDied nationallyRecognizedBurialException : Bool) : Bool :=
+  cremationArea && citizenDied && !nationallyRecognizedBurialException
+
+theorem cremationException (inside died : Bool) :
+    cremationRequired inside died true = false := by simp [cremationRequired]
+
+example : cremationRequired true true false = true := by decide
+example : cremationRequired false true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市殡葬管理条例».Extra6

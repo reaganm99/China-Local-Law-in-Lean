@@ -66,3 +66,23 @@ example : pipeProtectionDistanceMm 100 = 1000 := by decide
 example : pipeProtectionDistanceMm 99 = 500 := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市城乡供水条例»
+
+
+/- 《徐州市城乡供水条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2015-10-10
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c85a3d093d
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市城乡供水条例».Extra24
+
+/- 原文
+第二十四条　新建、改造的城乡供水设备、管网应当进行清洗、消毒，经具备法定资质的水质检测机构检验水质合格后，方可投入使用。
+-/
+
+/- 全文。新建改造城乡供水设备管网须清洗消毒并经法定资质机构检测合格。 -/
+def waterEquipmentApproval24 (newEquipment alteredNetwork cleaned disinfected qualifiedTester passed : Bool) : Bool := (newEquipment || alteredNetwork) && cleaned && disinfected && qualifiedTester && passed
+theorem waterEquipmentApproval24Positive : waterEquipmentApproval24 false true true true true true = true := rfl
+example : waterEquipmentApproval24 false true true true true true = true := rfl
+example : waterEquipmentApproval24 false true true true false true = false := rfl
+
+end LocalLaw.«江苏省».«徐州市».«徐州市城乡供水条例».Extra24

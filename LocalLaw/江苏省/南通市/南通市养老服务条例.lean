@@ -42,3 +42,33 @@ example : meetsComplexMinimum false true 1 = true := by decide
 example : meetsComplexMinimum true false 0 = false := by decide
 
 end LocalLaw.«江苏省».«南通市».«南通市养老服务条例»
+
+
+/- 《南通市养老服务条例》
+南通市人民代表大会常务委员会 · 索引公布日 2024-12-10，施行日 2025-03-01
+https://flk.npc.gov.cn/detail?id=ff808181927f093101941ac217b1670c
+-/
+
+namespace LocalLaw.«江苏省».«南通市».«南通市养老服务条例».Extra15
+
+/- 原文
+第十五条　本市为老年人提供老有所养、老有所依所必需，并与经济社会发展水平相适应的基础性、普惠性、兜底性基本养老服务。
+-/
+
+/- 基本养老服务。本市向老年人提供养老所必需且与经济社会发展水平相适应的基础性、普惠性、兜底性服务。 -/
+def basicEldercareProvision (forOlderPeople meetsEssentialCareAndSupportNeeds fitsSocioeconomicDevelopment foundational broadlyAccessible safetyNet : Bool) : Bool :=
+  forOlderPeople && meetsEssentialCareAndSupportNeeds && fitsSocioeconomicDevelopment && foundational && broadlyAccessible && safetyNet
+
+theorem basicEldercareProvisionIff (forOlderPeople meetsEssentialCareAndSupportNeeds fitsSocioeconomicDevelopment foundational broadlyAccessible safetyNet : Bool) :
+    basicEldercareProvision forOlderPeople meetsEssentialCareAndSupportNeeds fitsSocioeconomicDevelopment foundational broadlyAccessible safetyNet = true ↔ forOlderPeople = true ∧ meetsEssentialCareAndSupportNeeds = true ∧ fitsSocioeconomicDevelopment = true ∧ foundational = true ∧ broadlyAccessible = true ∧ safetyNet = true := by
+  simp [basicEldercareProvision, Bool.and_eq_true, and_assoc]
+
+example : basicEldercareProvision true true true true true true = true := by decide
+example : basicEldercareProvision false true true true true true = false := by decide
+example : basicEldercareProvision true false true true true true = false := by decide
+example : basicEldercareProvision true true false true true true = false := by decide
+example : basicEldercareProvision true true true false true true = false := by decide
+example : basicEldercareProvision true true true true false true = false := by decide
+example : basicEldercareProvision true true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«南通市».«南通市养老服务条例».Extra15

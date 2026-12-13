@@ -43,3 +43,27 @@ example : ¬ ancientTreeReserve 100 49 := by unfold ancientTreeReserve; decide
 example : ancientTreeReserve 100 50 := by unfold ancientTreeReserve; decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市城市园林绿化管理条例»
+
+
+/- 《石家庄市城市园林绿化管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2025-07-31，施行日 2025-07-31
+https://flk.npc.gov.cn/detail?id=ff808181989c86500198a11527982298
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市城市园林绿化管理条例».Extra63
+
+/- 原文
+第六十三条　井陉矿区的园林绿化管理适用本条例对县（市）的规定。
+-/
+
+/- 井陉矿区适用县市园林规则。井陉矿区园林绿化管理适用条例对县市的规定 -/
+def jingxingLandscapingCountyRules (jingxingMiningDistrict urbanLandscapingAdministration : Bool) : Bool :=
+  jingxingMiningDistrict && urbanLandscapingAdministration
+
+theorem jingxingLandscapingCountyRulesBoundary :
+    jingxingLandscapingCountyRules true true = true ∧ jingxingLandscapingCountyRules true false = false := by decide
+
+example : jingxingLandscapingCountyRules true true = true := by decide
+example : jingxingLandscapingCountyRules true false = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市城市园林绿化管理条例».Extra63

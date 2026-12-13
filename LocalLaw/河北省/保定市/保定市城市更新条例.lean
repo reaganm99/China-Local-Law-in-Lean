@@ -50,3 +50,34 @@ example : fiveYearTransitionEligible true true true true true = true := by decid
 example : fiveYearTransitionEligible true false true true true = false := by decide
 
 end LocalLaw.«河北省».«保定市».«保定市城市更新条例»
+
+
+/- 《保定市城市更新条例》
+保定市人民代表大会常务委员会 · 索引公布日 2024-12-05，施行日 2024-12-30
+https://flk.npc.gov.cn/detail?id=ff808181971b897301979b9e5f4d6314
+-/
+
+namespace LocalLaw.«河北省».«保定市».«保定市城市更新条例».Extra26
+
+/- 原文
+第二十六条　在城市更新活动中，应当按照海绵城市、韧性城市建设要求，提高城市防涝、防洪、防疫、防灾和应急避险等能力。
+-/
+
+/- 更新能力建设。城市更新依照海绵城市、韧性城市建设要求，提高防涝、防洪、防疫、防灾及应急避险等能力。 -/
+def urbanRenewalCapacity (spongeCityRequirements resilientCityRequirements improvesWaterloggingPrevention improvesFloodPrevention improvesEpidemicPrevention improvesDisasterPrevention improvesEmergencyAvoidance : Bool) : Bool :=
+  spongeCityRequirements && resilientCityRequirements && improvesWaterloggingPrevention && improvesFloodPrevention && improvesEpidemicPrevention && improvesDisasterPrevention && improvesEmergencyAvoidance
+
+theorem urbanRenewalCapacityIff (spongeCityRequirements resilientCityRequirements improvesWaterloggingPrevention improvesFloodPrevention improvesEpidemicPrevention improvesDisasterPrevention improvesEmergencyAvoidance : Bool) :
+    urbanRenewalCapacity spongeCityRequirements resilientCityRequirements improvesWaterloggingPrevention improvesFloodPrevention improvesEpidemicPrevention improvesDisasterPrevention improvesEmergencyAvoidance = true ↔ spongeCityRequirements = true ∧ resilientCityRequirements = true ∧ improvesWaterloggingPrevention = true ∧ improvesFloodPrevention = true ∧ improvesEpidemicPrevention = true ∧ improvesDisasterPrevention = true ∧ improvesEmergencyAvoidance = true := by
+  simp [urbanRenewalCapacity, Bool.and_eq_true, and_assoc]
+
+example : urbanRenewalCapacity true true true true true true true = true := by decide
+example : urbanRenewalCapacity false true true true true true true = false := by decide
+example : urbanRenewalCapacity true false true true true true true = false := by decide
+example : urbanRenewalCapacity true true false true true true true = false := by decide
+example : urbanRenewalCapacity true true true false true true true = false := by decide
+example : urbanRenewalCapacity true true true true false true true = false := by decide
+example : urbanRenewalCapacity true true true true true false true = false := by decide
+example : urbanRenewalCapacity true true true true true true false = false := by decide
+
+end LocalLaw.«河北省».«保定市».«保定市城市更新条例».Extra26

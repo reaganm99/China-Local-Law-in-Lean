@@ -123,3 +123,27 @@ example : coversCoordinationSubjects false true = false := rfl
 example : coversCoordinationSubjects true false = false := rfl
 
 end LocalLaw.«江西省».«新余市».«新余市爱国卫生工作条例»
+
+
+/- 《新余市爱国卫生工作条例》
+新余市人民代表大会常务委员会 · 索引公布日 2025-04-14，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197c4c78be712c4
+-/
+
+namespace LocalLaw.«江西省».«新余市».«新余市爱国卫生工作条例».Extra32
+
+/- 原文
+第三十二条　本条例所称病媒生物，是指能够将病原体从人或者其他动物传染给人的生物，如鼠、蚊、蝇、蟑螂等。
+-/
+
+/- 病媒生物定义。能将病原体从人或其他动物传染给人的生物属于该定义。鼠、蚊、蝇和蟑螂是例示。 -/
+def definedDiseaseVector (fromHuman fromOtherAnimal canTransmitToHuman : Bool) : Bool :=
+  (fromHuman || fromOtherAnimal) && canTransmitToHuman
+theorem definedDiseaseVectorIff (fromHuman fromOtherAnimal canTransmitToHuman : Bool) :
+    definedDiseaseVector fromHuman fromOtherAnimal canTransmitToHuman = true ↔
+    (fromHuman = true ∨ fromOtherAnimal = true) ∧ canTransmitToHuman = true := by
+  simp [definedDiseaseVector, Bool.or_eq_true, Bool.and_eq_true]
+example : definedDiseaseVector false true true = true := by decide
+example : definedDiseaseVector true false false = false := by decide
+
+end LocalLaw.«江西省».«新余市».«新余市爱国卫生工作条例».Extra32
