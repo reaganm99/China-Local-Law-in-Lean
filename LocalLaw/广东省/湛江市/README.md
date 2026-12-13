@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **532 条**，0 件条数待核。已开始 12 件，含 500 条规则和 12 条施行日。
+候选 **12 件**。其中 12 件合计 **532 条**，0 件条数待核。已开始 12 件，含 515 条规则和 12 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -157,6 +157,77 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+### [湛江市城区市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e8f9846017e94847bcd2b62)
+
+索引公布日 2021-12-08，施行日 2021-12-08。
+
+> 第三条　市容和环境卫生管理工作实行统一领导、分区负责、专业服务、公众参与、社会监督的原则。
+
+[第 3 条 · 管理原则 · 查看 Lean 形式化](湛江市城区市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。统一领导、分区负责、专业服务、公众参与和社会监督同时具备。 -/
+def article3Applies (unified divided professional participation oversight : Bool) : Bool :=
+  unified && divided && professional && participation && oversight
+
+theorem a3_managementPrinciples (unified divided professional participation oversight : Bool) (h_unified : unified = true) (h_divided : divided = true) (h_professional : professional = true) (h_participation : participation = true) (h_oversight : oversight = true) :
+    article3Applies unified divided professional participation oversight = true := by
+  simp [article3Applies, h_unified, h_divided, h_professional, h_participation, h_oversight]
+
+example : article3Applies true true true true true = true := by decide
+example : article3Applies true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　霓虹灯、标语、招牌、电子显示牌、灯箱、广告栏等户外广告设施，应当按照规定设置，符合城市容貌标准。
+> 设置单位或者个人应当对户外广告设施进行日常维护保养，加强安全检查，对图案、文字、灯光显示不全或者污浊、腐蚀、陈旧、破损等影响市容市貌及存在安全隐患的，应当及时维修或者更换。
+
+[第 24 条 · 广告设施的维修或更换 · 查看 Lean 形式化](湛江市城区市容和环境卫生管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 广告设施的维修或更换。设施缺陷影响市容或构成安全隐患时，设置者须及时维修或更换。 -/
+def article24Applies (defect affectsAppearance hazard : Bool) : Bool :=
+  defect && (affectsAppearance || hazard)
+
+theorem a24_repairDuty (defect affectsAppearance hazard : Bool) (h_defect : defect = true) (h_affectsAppearance : affectsAppearance = true) :
+    article24Applies defect affectsAppearance hazard = true := by
+  simp [article24Applies, h_defect, h_affectsAppearance]
+
+example : article24Applies true true false = true := by decide
+example : article24Applies true false false = false := by decide
+```
+
+</details>
+
+> 第三十八条　收集、运输生活垃圾的单位和个人不得混合收运已分类的生活垃圾，应当合理安排时间、地点、方式，做到日产日清，降低对道路交通和市民休息的影响，减少对环境的二次污染。
+
+[第 38 条 · 分类收集运输 · 查看 Lean 形式化](湛江市城区市容和环境卫生管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分类收集运输。已分类的生活垃圾不得混合收运。 -/
+def article38Applies (sorted mixedTransport : Bool) : Bool :=
+  sorted && mixedTransport
+
+theorem a38_mixedTransportProhibited (sorted mixedTransport : Bool) (h_sorted : sorted = true) (h_mixedTransport : mixedTransport = true) :
+    article38Applies sorted mixedTransport = true := by
+  simp [article38Applies, h_sorted, h_mixedTransport]
+
+example : article38Applies true true = true := by decide
+example : article38Applies false true = false := by decide
 ```
 
 </details>
@@ -338,6 +409,197 @@ theorem priorityListPublication_requires_publishedAfterApproval (publicConsultat
 
 example : priorityListPublication true true true true = true := by decide
 example : priorityListPublication true true false true = false := by decide
+```
+
+</details>
+
+### [湛江市湖光岩景区保护管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bdb87a38f30b0)
+
+索引公布日 2019-03-28，施行日 2019-03-28。
+
+> 第十二条　根据湖光岩景区总体规划，按照资源价值等级大小以及保护利用程度，湖光岩景区划分为一级保护区、二级保护区、三级保护区。
+
+[第 12 条 · 景区保护分级 · 查看 Lean 形式化](湛江市湖光岩景区保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景区保护分级。依总体规划设一级、二级和三级保护区。 -/
+inductive Article12ProtectionLevel where
+  | first | second | third
+  deriving DecidableEq
+
+theorem a12_firstAndThirdDistinct :
+    Article12ProtectionLevel.first ≠ Article12ProtectionLevel.third := by decide
+
+example : Article12ProtectionLevel.first = Article12ProtectionLevel.first := by decide
+example : Article12ProtectionLevel.second ≠ Article12ProtectionLevel.third := by decide
+```
+
+</details>
+
+> 第十五条　三级保护区是除一级、二级保护区以外的区域，是湖光岩景区重要的环境背景区。
+> 三级保护区内禁止下列行为：
+> （一）开山、采石、开矿;
+> （二）开荒、围垦；
+> （三）新建、维修加固坟墓和立碑；
+> （四）在景物或者设施上刻划、涂污；\
+> （五）乱扔垃圾；\
+> （六）捕捉、伤害野生动物；
+> （七）其他破坏、影响生态和景观的活动。
+
+[第 15 条 · 三级保护区禁止乱扔垃圾 · 查看 Lean 形式化](湛江市湖光岩景区保护管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 三级保护区禁止乱扔垃圾。三级保护区内乱扔垃圾属于禁止行为。 -/
+def article15Applies (thirdZone littering : Bool) : Bool :=
+  thirdZone && littering
+
+theorem a15_litteringProhibited (thirdZone littering : Bool) (h_thirdZone : thirdZone = true) (h_littering : littering = true) :
+    article15Applies thirdZone littering = true := by
+  simp [article15Applies, h_thirdZone, h_littering]
+
+example : article15Applies true true = true := by decide
+example : article15Applies false true = false := by decide
+```
+
+</details>
+
+> 第十七条　在湖光岩景区内从事本条例禁止范围以外的建设活动，应当经景区管理机构审核后，依照有关法律、法规的规定办理审批手续。
+
+[第 17 条 · 非禁止建设的审批程序 · 查看 Lean 形式化](湛江市湖光岩景区保护管理条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非禁止建设的审批程序。景区内非禁止建设活动须经管理机构审核并依法办结审批。 -/
+def article17Applies (reviewed legallyApproved : Bool) : Bool :=
+  reviewed && legallyApproved
+
+theorem a17_constructionApproval (reviewed legallyApproved : Bool) (h_reviewed : reviewed = true) (h_legallyApproved : legallyApproved = true) :
+    article17Applies reviewed legallyApproved = true := by
+  simp [article17Applies, h_reviewed, h_legallyApproved]
+
+example : article17Applies true true = true := by decide
+example : article17Applies false true = false := by decide
+```
+
+</details>
+
+> 第四十三条　本条例规定由有关行政主管部门实施的行政处罚，有关行政主管部门可以依法委托景区管理机构实施。
+
+[第 43 条 · 行政处罚委托 · 查看 Lean 形式化](湛江市湖光岩景区保护管理条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚委托。由行政主管部门实施的行政处罚可以依法委托景区管理机构实施。 -/
+def article43Applies (assignedToAdministration delegatedLawfully toScenicAuthority : Bool) : Bool :=
+  assignedToAdministration && delegatedLawfully && toScenicAuthority
+
+theorem a43_penaltyDelegation (assignedToAdministration delegatedLawfully toScenicAuthority : Bool) (h_assignedToAdministration : assignedToAdministration = true) (h_delegatedLawfully : delegatedLawfully = true) (h_toScenicAuthority : toScenicAuthority = true) :
+    article43Applies assignedToAdministration delegatedLawfully toScenicAuthority = true := by
+  simp [article43Applies, h_assignedToAdministration, h_delegatedLawfully, h_toScenicAuthority]
+
+example : article43Applies true true true = true := by decide
+example : article43Applies true false true = false := by decide
+```
+
+</details>
+
+### [湛江市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ce6f184e15c80)
+
+索引公布日 2023-12-01，施行日 2024-01-01。
+
+> 第十六条　从事生活垃圾分类收集、分类运输的单位应当执行相关技术规范和操作规程，并遵守下列规定：
+> （一）按照相关主管部门规定的时间、地点以及相关要求，实施分类收集、分类运输作业，完成作业后及时将垃圾收集容器复位并清理作业场地；
+> （二）配备使用符合标准的运输车辆密闭化运输生活垃圾，在运输过程中不得丢弃、遗撒垃圾以及滴漏污水；
+> （三）生活垃圾运输线路应当避开饮用水水源一级保护区；
+> （四）需经转运站转运的生活垃圾密闭存放；
+> （五）不得混合收集、运输已分类的生活垃圾，不得将危险废物、医疗废物、工业固体废物、建筑垃圾、农业固体废物等混入生活垃圾；
+> （六）不得擅自跨省、跨地级以上市转移生活垃圾；
+> （七）建立管理台账，设置运输车辆定位系统，如实记录生活垃圾来源、类别、数量、去向等，并定期向城市管理和综合执法部门报告。
+
+[第 16 条 · 分类收运管理台账与报告 · 查看 Lean 形式化](湛江市生活垃圾分类管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分类收运管理台账与报告。分类收运单位应建立台账、如实记录来源类别数量去向并定期向主管部门报告。 -/
+def article16Applies (ledger sourceAccurate categoryAccurate quantityAccurate destinationAccurate reportsPeriodically : Bool) : Bool :=
+  ledger && sourceAccurate && categoryAccurate && quantityAccurate && destinationAccurate && reportsPeriodically
+
+theorem a16_collectionRecords (ledger sourceAccurate categoryAccurate quantityAccurate destinationAccurate reportsPeriodically : Bool) (h_ledger : ledger = true) (h_sourceAccurate : sourceAccurate = true) (h_categoryAccurate : categoryAccurate = true) (h_quantityAccurate : quantityAccurate = true) (h_destinationAccurate : destinationAccurate = true) (h_reportsPeriodically : reportsPeriodically = true) :
+    article16Applies ledger sourceAccurate categoryAccurate quantityAccurate destinationAccurate reportsPeriodically = true := by
+  simp [article16Applies, h_ledger, h_sourceAccurate, h_categoryAccurate, h_quantityAccurate, h_destinationAccurate, h_reportsPeriodically]
+
+example : article16Applies true true true true true true = true := by decide
+example : article16Applies true true true true false true = false := by decide
+```
+
+</details>
+
+> 第十七条　生活垃圾应当按照下列规定分类处理：
+> （一）可回收物交由资源化利用企业进行回收利用；
+> （二）有害垃圾中属于危险废物的交由具有相应处理资质的单位按照国家危险废物管理等有关规定进行无害化处理；
+> （三）厨余垃圾交由厨余垃圾处理单位集中或者就地就近采用生化处理技术、产沼、堆肥以及其他资源化利用或者无害化方式处理；
+> （四）其他垃圾交由符合规定的生活垃圾终端处理单位采用焚烧发电、卫生填埋等方式进行无害化处理。
+> 体积较大的废弃物品应当先拆分，再按照前款要求处理。
+
+[第 17 条 · 可回收物交接与大件拆分 · 查看 Lean 形式化](湛江市生活垃圾分类管理条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 可回收物交接与大件拆分。可回收物交资源化利用企业回收利用。体积较大的废弃物须先拆分。 -/
+def a17RecyclableHandoff (large splitBefore deliveredToRecycler : Bool) : Bool :=
+  deliveredToRecycler && (!large || splitBefore)
+
+theorem a17_largeRecyclable (splitBefore deliveredToRecycler : Bool)
+    (hsplit : splitBefore = true) (hdelivery : deliveredToRecycler = true) :
+    a17RecyclableHandoff true splitBefore deliveredToRecycler = true := by
+  simp [a17RecyclableHandoff, hsplit, hdelivery]
+
+example : a17RecyclableHandoff false false true = true := by decide
+example : a17RecyclableHandoff true false true = false := by decide
+```
+
+</details>
+
+> 第十八条　生活垃圾处理单位作业应当严格按照工程技术规范、操作规程、污染控制标准进行，并遵守下列规定：
+> （一）按照规定配置处理设施以及管理、操作人员；
+> （二）保持生活垃圾处理设施、设备正常运行，对接收的生活垃圾及时进行处理，防止或者减少对周边环境造成污染；
+> （三）按照技术标准分类接收、处理生活垃圾，不得将已分类的生活垃圾混合处理；
+> （四）对生活垃圾处理过程中产生的废水、废气、废渣、噪声、土壤采取污染防治措施，造成周边环境污染的，按照规定进行修复；
+> （五）建立管理台账，定期向市、县（市、区）城市管理和综合执法部门报送接收、处理生活垃圾的来源、数量、类别等信息；
+> （六）按照国家有关规定，安装使用监测设备，实时监测污染物的排放情况，将污染排放数据实时公开，监测设备应当与所在地生态环境主管部门的监控设备联网；
+> （七）国家和省有关生活垃圾处理的其他规定。
+> 鼓励生活垃圾处理单位投保环境污染责任保险。
+
+[第 18 条 · 处理台账与定期报送 · 查看 Lean 形式化](湛江市生活垃圾分类管理条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处理台账与定期报送。处理单位建立台账，并定期报送生活垃圾来源、数量及类别。 -/
+def article18Applies (ledger reportedSource reportedQuantity reportedCategory periodic : Bool) : Bool :=
+  ledger && reportedSource && reportedQuantity && reportedCategory && periodic
+
+theorem a18_processingReports (ledger reportedSource reportedQuantity reportedCategory periodic : Bool) (h_ledger : ledger = true) (h_reportedSource : reportedSource = true) (h_reportedQuantity : reportedQuantity = true) (h_reportedCategory : reportedCategory = true) (h_periodic : periodic = true) :
+    article18Applies ledger reportedSource reportedQuantity reportedCategory periodic = true := by
+  simp [article18Applies, h_ledger, h_reportedSource, h_reportedQuantity, h_reportedCategory, h_periodic]
+
+example : article18Applies true true true true true = true := by decide
+example : article18Applies true true false true true = false := by decide
 ```
 
 </details>
@@ -571,6 +833,76 @@ example : oldStandard true true true true true true true = false := by decide
 
 </details>
 
+### [湛江市红树林湿地保护条例](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d5e6ad55e0f35)
+
+索引公布日 2024-01-05，施行日 2024-01-10。
+
+> 第十条　红树林自然保护区划分为核心区、缓冲区和实验区三个功能区，依法分别采取相应的保护和管理措施。各功能区的具体范围、面积及界线由批准建立自然保护区的人民政府确定，予以公告。
+
+[第 10 条 · 功能区范围公告 · 查看 Lean 形式化](湛江市红树林湿地保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 功能区范围公告。由批准建立保护区的人民政府确定功能区范围、面积和界线并公告。 -/
+def article10Applies (approvalAuthority scopeFixed areaFixed boundaryFixed published : Bool) : Bool :=
+  approvalAuthority && scopeFixed && areaFixed && boundaryFixed && published
+
+theorem a10_zoneAnnouncement (approvalAuthority scopeFixed areaFixed boundaryFixed published : Bool) (h_approvalAuthority : approvalAuthority = true) (h_scopeFixed : scopeFixed = true) (h_areaFixed : areaFixed = true) (h_boundaryFixed : boundaryFixed = true) (h_published : published = true) :
+    article10Applies approvalAuthority scopeFixed areaFixed boundaryFixed published = true := by
+  simp [article10Applies, h_approvalAuthority, h_scopeFixed, h_areaFixed, h_boundaryFixed, h_published]
+
+example : article10Applies true true true true true = true := by decide
+example : article10Applies false true true true true = false := by decide
+```
+
+</details>
+
+> 第十六条　人民检察院在履行职责中发现破坏红树林湿地行为损害国家利益或者社会公共利益的，依法提出检察建议、支持起诉或者提起公益诉讼。
+
+[第 16 条 · 检察机关公益保护程序 · 查看 Lean 形式化](湛江市红树林湿地保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 检察机关公益保护程序。履职发现破坏湿地损害国家利益或社会公共利益，进入依法履行检察职责程序。 -/
+def article16Applies (discoveredInDuty wetlandDamage stateInterestHarm publicInterestHarm : Bool) : Bool :=
+  discoveredInDuty && wetlandDamage && (stateInterestHarm || publicInterestHarm)
+
+theorem a16_publicInterestAction (discoveredInDuty wetlandDamage stateInterestHarm publicInterestHarm : Bool) (h_discoveredInDuty : discoveredInDuty = true) (h_wetlandDamage : wetlandDamage = true) (h_publicInterestHarm : publicInterestHarm = true) :
+    article16Applies discoveredInDuty wetlandDamage stateInterestHarm publicInterestHarm = true := by
+  simp [article16Applies, h_discoveredInDuty, h_wetlandDamage, h_publicInterestHarm]
+
+example : article16Applies true true false true = true := by decide
+example : article16Applies true true false false = false := by decide
+```
+
+</details>
+
+> 第十八条　违反本条例其他规定，法律、行政法规已经设定处罚规定的，生态环境、自然资源、农业农村、水务、公安、海洋综合执法等有关部门应当按照相关法律法规的规定对其进行处罚。
+
+[第 18 条 · 援引上位法处罚 · 查看 Lean 形式化](湛江市红树林湿地保护条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 援引上位法处罚。违反条例其他规定且法律或行政法规已有处罚规定时，相关部门依该规定处罚。 -/
+def article18Applies (otherViolation statutoryPenalty regulatoryPenalty : Bool) : Bool :=
+  otherViolation && (statutoryPenalty || regulatoryPenalty)
+
+theorem a18_existingPenaltyRule (otherViolation statutoryPenalty regulatoryPenalty : Bool) (h_otherViolation : otherViolation = true) (h_regulatoryPenalty : regulatoryPenalty = true) :
+    article18Applies otherViolation statutoryPenalty regulatoryPenalty = true := by
+  simp [article18Applies, h_otherViolation, h_regulatoryPenalty]
+
+example : article18Applies true false true = true := by decide
+example : article18Applies true false false = false := by decide
+```
+
+</details>
+
 ### [湛江市鹤地水库饮用水水源保护条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fdb362cd5270)
 
 索引公布日 2021-03-26，施行日 2021-05-01。
@@ -762,14 +1094,14 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [湛江市优化营商环境条例](原文/湛江市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181809e382201809e7bf77f010f) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 职责分工事项](条文补录801.lean#L11) · [第 4 条 · 条件授权分支核对](条文补录3701.lean#L12) · [5](湛江市优化营商环境条例.lean#L11) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [第 8 条 · 并列两项任务](条文补录1101.lean#L13) · [第 9 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 并列行为核对](条文补录2301.lean#L12) · [第 13 条 · 并列义务](条文补录401.lean#L15) · [第 14 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 16 条 · 工作日数余量](条文补录001.lean#L14) · [第 17 条 · 数量上限](条文补录101.lean#L13) · [18](湛江市优化营商环境条例.lean#L26) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 20 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 23 条 · 期限余量](数值规则.lean#L11) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 25 条 · 加强工作](条文补录1701.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L16) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 28 条 · 义务](行为规范001.lean#L20) · [第 29 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 30 条 · 鼓励事项](条文补录1501.lean#L12) · [第 31 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 32 条 · 义务](行为规范001.lean#L24) · [第 33 条 · 条件义务](条文补录401.lean#L28) · [34](湛江市优化营商环境条例.lean#L41) · [第 35 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 36 条 · 会同职责核对](条文补录2801.lean#L13) · [第 37 条 · 分句条件义务](条文补录601.lean#L14) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 39 条 · 义务](行为规范001.lean#L28) · [第 40 条 · 明示途径核对](条文补录2701.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L32) · [第 42 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 43 条 · 数量下限](条文补录101.lean#L24) · [第 44 条 · 及时办理](条文补录1201.lean#L13) · [第 45 条 · 加强工作](条文补录1701.lean#L25) · [第 46 条 · 义务](行为规范001.lean#L36) · [第 47 条 · 并列两项任务](条文补录1101.lean#L26) · [第 48 条 · 编制文件](条文补录1601.lean#L64) · [第 49 条 · 各级职责](条文补录701.lean#L14) · [第 50 条 · 义务](行为规范001.lean#L40) · [51](湛江市优化营商环境条例.lean#L58) · [第 52 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 53 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 54 条 · 并列两项任务](条文补录1101.lean#L39) · [第 55 条 · 并列五项任务](条文补录1101.lean#L52) · [第 56 条 · 义务](行为规范001.lean#L44) · [第 57 条 · 建立或设立事项](条文补录1601.lean#L90) · [58](湛江市优化营商环境条例.lean#L73) · [第 59 条 · 责令事项核对](条文补录2601.lean#L12) · [第 60 条 · 施行日](条文补录001.lean#L28) |
-| [湛江市制定地方性法规条例](原文/湛江市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193044f014f0d2a) | 89 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 8 条 · 并列措施记录核对](条文补录11101.lean#L29) · [第 9 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 10 条 · 本级或同级预算列入核对](条文补录12101.lean#L11) · [第 11 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 12 条 · 数量下限](条文补录101.lean#L36) · [第 13 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 15 条 · 阶段义务](条文补录501.lean#L15) · [第 16 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 17 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 18 条 · 数量下限](条文补录101.lean#L47) · [第 19 条 · 义务](行为规范001.lean#L86) · [第 21 条 · 职责分工事项](条文补录801.lean#L41) · [第 22 条 · 制定编制主体](条文补录2201.lean#L12) · [第 23 条 · 并列行为核对](条文补录2301.lean#L26) · [第 24 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L90) · [第 26 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 28 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 29 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 31 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 32 条 · 并列行为核对](条文补录2301.lean#L40) · [第 33 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 34 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 35 条 · 派员职责核对](条文补录2801.lean#L26) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 37 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 38 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 39 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 40 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 41 条 · 过半数](条文补录101.lean#L59) · [第 43 条 · 公告发布主体](条文补录2201.lean#L25) · [第 44 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 45 条 · 条件义务](条文补录401.lean#L54) · [第 46 条 · 并列行为核对](条文补录2301.lean#L54) · [第 47 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 48 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 49 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 51 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 52 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 53 条 · 条件义务](条文补录401.lean#L67) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 55 条 · 派员职责核对](条文补录2801.lean#L39) · [第 56 条 · 阶段义务](条文补录501.lean#L28) · [第 57 条 · 阶段义务](条文补录501.lean#L41) · [第 58 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 59 条 · 听取职责核对](条文补录2801.lean#L52) · [第 60 条 · 报告报送要求](条文补录2401.lean#L11) · [第 61 条 · 报告报送要求](条文补录2401.lean#L24) · [62](湛江市制定地方性法规条例.lean#L13) · [第 63 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 64 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 65 条 · 过半数](条文补录101.lean#L72) · [第 66 条 · 可选决策程序](条文补录3101.lean#L68) · [第 67 条 · 可选办理方式](条文补录3101.lean#L82) · [第 68 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 69 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 70 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 71 条 · 日数余量](条文补录001.lean#L121) · [第 72 条 · 及时办理](条文补录1201.lean#L26) · [第 73 条 · 日数余量](条文补录001.lean#L135) · [第 74 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 75 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 76 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 78 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 79 条 · 过半数](条文补录101.lean#L85) · [第 81 条 · 日数余量](条文补录001.lean#L148) · [第 83 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 84 条 · 条件义务](条文补录401.lean#L80) · [第 85 条 · 报告报送要求](条文补录2401.lean#L37) · [第 86 条 · 分句条件义务](条文补录601.lean#L53) · [第 87 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 88 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 89 条 · 施行日](条文补录14201.lean#L14) |
+| [湛江市制定地方性法规条例](原文/湛江市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193044f014f0d2a) | 89 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 3 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 8 条 · 并列措施记录核对](条文补录11101.lean#L29) · [第 9 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 10 条 · 本级或同级预算列入核对](条文补录12101.lean#L11) · [第 11 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 12 条 · 数量下限](条文补录101.lean#L36) · [第 13 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 15 条 · 阶段义务](条文补录501.lean#L15) · [第 16 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 17 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 18 条 · 数量下限](条文补录101.lean#L47) · [第 19 条 · 义务](行为规范001.lean#L86) · [第 21 条 · 职责分工事项](条文补录801.lean#L41) · [第 22 条 · 制定编制主体](条文补录2201.lean#L12) · [第 23 条 · 并列行为核对](条文补录2301.lean#L26) · [第 24 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L90) · [第 26 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 28 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 29 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 31 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 32 条 · 并列行为核对](条文补录2301.lean#L40) · [第 33 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 34 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 35 条 · 派员职责核对](条文补录2801.lean#L26) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 37 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 38 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 39 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 40 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 41 条 · 过半数](条文补录101.lean#L59) · [第 43 条 · 公告发布主体](条文补录2201.lean#L25) · [第 44 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 45 条 · 条件义务](条文补录401.lean#L54) · [第 46 条 · 并列行为核对](条文补录2301.lean#L54) · [第 47 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 48 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 49 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 51 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 52 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 53 条 · 条件义务](条文补录401.lean#L67) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 55 条 · 派员职责核对](条文补录2801.lean#L39) · [第 56 条 · 阶段义务](条文补录501.lean#L28) · [第 57 条 · 阶段义务](条文补录501.lean#L41) · [第 58 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 59 条 · 听取职责核对](条文补录2801.lean#L52) · [第 60 条 · 报告报送要求](条文补录2401.lean#L11) · [第 61 条 · 报告报送要求](条文补录2401.lean#L24) · [62](湛江市制定地方性法规条例.lean#L13) · [第 63 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 64 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 65 条 · 过半数](条文补录101.lean#L72) · [第 66 条 · 可选决策程序](条文补录3101.lean#L68) · [第 67 条 · 可选办理方式](条文补录3101.lean#L82) · [第 68 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 69 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 70 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 71 条 · 日数余量](条文补录001.lean#L121) · [第 72 条 · 及时办理](条文补录1201.lean#L26) · [第 73 条 · 日数余量](条文补录001.lean#L135) · [第 74 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 75 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 76 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 78 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 79 条 · 过半数](条文补录101.lean#L85) · [第 81 条 · 日数余量](条文补录001.lean#L148) · [第 82 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 83 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 84 条 · 条件义务](条文补录401.lean#L80) · [第 85 条 · 报告报送要求](条文补录2401.lean#L37) · [第 86 条 · 分句条件义务](条文补录601.lean#L53) · [第 87 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 88 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 89 条 · 施行日](条文补录14201.lean#L14) |
+| [湛江市城区市容和环境卫生管理条例](原文/湛江市城区市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9846017e94847bcd2b62) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [3](湛江市城区市容和环境卫生管理条例.lean#L11) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 5 条 · 村居委员会职责](条文补录701.lean#L40) · [第 6 条 · 组织实施主体](条文补录2201.lean#L64) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 8 条 · 鼓励支持职责核对](条文补录2801.lean#L91) · [第 9 条 · 义务](行为规范001.lean#L116) · [第 10 条 · 并列义务](条文补录401.lean#L119) · [第 11 条 · 决定审批主体](条文补录2201.lean#L77) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 13 条 · 分项义务](条文补录301.lean#L91) · [第 14 条 · 义务](行为规范001.lean#L120) · [第 15 条 · 义务](行为规范001.lean#L124) · [第 16 条 · 标准规范核对](条文补录1401.lean#L78) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 19 条 · 明示途径核对](条文补录2701.lean#L25) · [第 20 条 · 及时办理](条文补录1201.lean#L39) · [第 21 条 · 义务和禁令分句分别核对](条文补录10301.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L128) · [第 23 条 · 禁止行为](条文补录001.lean#L205) · [24](湛江市城区市容和环境卫生管理条例.lean#L26) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 28 条 · 禁止](行为规范001.lean#L132) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 30 条 · 标准规范核对](条文补录1401.lean#L91) · [第 31 条 · 义务](行为规范001.lean#L136) · [第 32 条 · 义务](行为规范001.lean#L140) · [第 33 条 · 分句条件义务](条文补录601.lean#L79) · [第 34 条 · 普遍禁止](条文补录701.lean#L53) · [第 35 条 · 禁止行为](条文补录001.lean#L222) · [第 36 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L143) · [38](湛江市城区市容和环境卫生管理条例.lean#L42) · [第 39 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 40 条 · 分项义务](条文补录301.lean#L110) · [第 41 条 · 普遍禁止](条文补录701.lean#L66) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L92) · [第 43 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [第 44 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 46 条 · 阶段义务](条文补录501.lean#L54) · [第 47 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 48 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 49 条 · 罚款区间](条文补录001.lean#L242) · [第 50 条 · 罚款区间](条文补录001.lean#L262) · [第 51 条 · 罚款区间](数值规则.lean#L50) · [第 52 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 53 条 · 施行日](条文补录14201.lean#L42) |
 | [湛江市文明行为促进条例](原文/湛江市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec018533d36c671caf) | 22 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L129) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 5 条 · 村居委员会职责](条文补录701.lean#L92) · [6](湛江市文明行为促进条例.lean#L11) · [7](湛江市文明行为促进条例.lean#L48) · [8](湛江市文明行为促进条例.lean#L75) · [第 9 条 · 并列四项任务](条文补录1101.lean#L65) · [10](湛江市文明行为促进条例.lean#L97) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 12 条 · 义务](行为规范001.lean#L147) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L142) · [15](湛江市文明行为促进条例.lean#L122) · [第 16 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 17 条 · 义务](行为规范001.lean#L151) · [第 18 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 20 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 21 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 22 条 · 施行日](条文补录001.lean#L281) |
+| [湛江市湖光岩景区保护管理条例](原文/湛江市湖光岩景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bdb87a38f30b0) | 45 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 义务](行为规范001.lean#L158) · [第 5 条 · 并列两项任务](条文补录1101.lean#L78) · [第 6 条 · 并列两项任务](条文补录1101.lean#L91) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 8 条 · 条件义务](条文补录401.lean#L132) · [第 9 条 · 义务](行为规范001.lean#L162) · [第 10 条 · 义务](行为规范001.lean#L166) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [12](湛江市湖光岩景区保护管理条例.lean#L11) · [第 13 条 · 禁止行为](条文补录001.lean#L294) · [第 14 条 · 禁止行为](条文补录001.lean#L311) · [15](湛江市湖光岩景区保护管理条例.lean#L26) · [第 16 条 · 分句条件义务](条文补录601.lean#L105) · [17](湛江市湖光岩景区保护管理条例.lean#L49) · [第 18 条 · 规划方案核对](条文补录1401.lean#L117) · [第 19 条 · 条件义务](条文补录401.lean#L145) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 21 条 · 义务](行为规范001.lean#L170) · [第 22 条 · 义务](行为规范001.lean#L174) · [第 23 条 · 义务](行为规范001.lean#L178) · [第 24 条 · 周期办理](条文补录1201.lean#L52) · [第 25 条 · 义务](行为规范001.lean#L182) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 27 条 · 书面办理要求核对](条文补录5801.lean#L10) · [第 28 条 · 义务](行为规范001.lean#L186) · [第 29 条 · 规定要求核对](条文补录1401.lean#L130) · [第 30 条 · 义务](行为规范001.lean#L190) · [第 31 条 · 义务](行为规范001.lean#L194) · [第 32 条 · 义务](行为规范001.lean#L198) · [第 33 条 · 工作日数余量](条文补录001.lean#L329) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 35 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 36 条 · 罚款区间](条文补录001.lean#L344) · [第 37 条 · 罚款区间](条文补录001.lean#L357) · [第 38 条 · 罚款区间](条文补录001.lean#L373) · [第 39 条 · 罚款区间](条文补录001.lean#L386) · [第 40 条 · 罚款区间](数值规则.lean#L63) · [第 41 条 · 罚款区间](条文补录001.lean#L399) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L39) · [43](湛江市湖光岩景区保护管理条例.lean#L64) · [第 44 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 45 条 · 施行日](条文补录14201.lean#L56) |
+| [湛江市生活垃圾分类管理条例](原文/湛江市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ce6f184e15c80) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L187) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 7 条 · 结合特定情况办理](条文补录1801.lean#L25) · [第 8 条 · 会同办理](条文补录1201.lean#L65) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 10 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L220) · [第 12 条 · 义务](行为规范001.lean#L224) · [第 13 条 · 层级履行核对](条文补录4701.lean#L43) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 15 条 · 清单义务适用](条文补录2001.lean#L13) · [16](湛江市生活垃圾分类管理条例.lean#L11) · [17](湛江市生活垃圾分类管理条例.lean#L33) · [18](湛江市生活垃圾分类管理条例.lean#L54) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 20 条 · 会同办理](条文补录1201.lean#L78) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 22 条 · 并列两项任务](条文补录1101.lean#L117) · [第 23 条 · 办理程度核对](条文补录2501.lean#L26) · [第 24 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 26 条 · 分句条件义务](条文补录601.lean#L144) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 29 条 · 义务](行为规范001.lean#L228) · [第 30 条 · 义务](行为规范001.lean#L232) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 32 条 · 主体许可行为](条文补录901.lean#L25) · [第 33 条 · 主体权利行使](条文补录901.lean#L38) · [第 34 条 · 罚款区间](条文补录001.lean#L578) · [第 35 条 · 罚款区间](数值规则.lean#L76) · [第 36 条 · 任一情形](条文补录001.lean#L591) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 38 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 39 条 · 施行日](条文补录001.lean#L608) |
 | [湛江市电动自行车管理条例](原文/湛江市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173eafde7d7392e) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L204) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 义务](行为规范001.lean#L239) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 8 条 · 义务](行为规范001.lean#L243) · [第 9 条 · 标准规范核对](条文补录1401.lean#L143) · [第 10 条 · 制定文件](条文补录1601.lean#L246) · [第 11 条 · 义务](行为规范001.lean#L247) · [第 12 条 · 条件义务](条文补录401.lean#L158) · [第 13 条 · 期限余量](数值规则.lean#L89) · [第 14 条 · 工作日数余量](条文补录001.lean#L621) · [15](湛江市电动自行车管理条例.lean#L11) · [第 16 条 · 分句条件义务](条文补录601.lean#L157) · [第 17 条 · 鼓励事项](条文补录1501.lean#L40) · [第 18 条 · 鼓励事项](条文补录1501.lean#L54) · [第 19 条 · 加强工作](条文补录1701.lean#L51) · [第 20 条 · 禁止行为](条文补录001.lean#L634) · [第 21 条 · 年满周岁](条文补录101.lean#L159) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L169) · [23](湛江市电动自行车管理条例.lean#L27) · [第 24 条 · 义务](行为规范001.lean#L251) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L182) · [26](湛江市电动自行车管理条例.lean#L42) · [第 27 条 · 并列两项任务](条文补录1101.lean#L130) · [28](湛江市电动自行车管理条例.lean#L57) · [第 29 条 · 分句条件义务](条文补录601.lean#L170) · [第 30 条 · 条件义务](条文补录401.lean#L171) · [31](湛江市电动自行车管理条例.lean#L73) · [第 32 条 · 义务与禁止](条文补录601.lean#L183) · [第 33 条 · 同版引条前件](条文补录10201.lean#L12) · [34](湛江市电动自行车管理条例.lean#L89) · [35](湛江市电动自行车管理条例.lean#L104) · [第 36 条 · 罚款区间](条文补录001.lean#L651) · [第 37 条 · 罚款上限](条文补录101.lean#L183) · [38](湛江市电动自行车管理条例.lean#L119) · [第 39 条 · 罚款区间](条文补录001.lean#L666) · [第 40 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [41](湛江市电动自行车管理条例.lean#L134) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L65) · [43](湛江市电动自行车管理条例.lean#L150) · [第 44 条 · 施行日](条文补录001.lean#L680) |
+| [湛江市红树林湿地保护条例](原文/湛江市红树林湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d5e6ad55e0f35) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L220) · [第 3 条 · 职责分工事项](条文补录801.lean#L116) · [第 4 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 5 条 · 鼓励事项](条文补录1501.lean#L68) · [第 6 条 · 义务](行为规范001.lean#L258) · [第 7 条 · 明确事项核对](条文补录3001.lean#L38) · [第 8 条 · 并列两项任务](条文补录1101.lean#L143) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L196) · [10](湛江市红树林湿地保护条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L262) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 15 条 · 义务](行为规范001.lean#L266) · [16](湛江市红树林湿地保护条例.lean#L26) · [第 17 条 · 罚款区间](数值规则.lean#L103) · [18](湛江市红树林湿地保护条例.lean#L41) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 20 条 · 施行日](条文补录001.lean#L693) |
 | [湛江市鹤地水库饮用水水源保护条例](原文/湛江市鹤地水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fdb362cd5270) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L236) · [第 3 条 · 义务](行为规范001.lean#L273) · [第 4 条 · 职责分工事项](条文补录801.lean#L131) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 义务](行为规范001.lean#L277) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [9](湛江市鹤地水库饮用水水源保护条例.lean#L11) · [第 10 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L281) · [第 12 条 · 并列三项任务](条文补录1101.lean#L156) · [第 13 条 · 加强工作](条文补录1701.lean#L64) · [第 14 条 · 加强工作](条文补录1701.lean#L77) · [第 15 条 · 鼓励事项](条文补录1501.lean#L82) · [16](湛江市鹤地水库饮用水水源保护条例.lean#L29) · [第 17 条 · 义务](行为规范001.lean#L285) · [18](湛江市鹤地水库饮用水水源保护条例.lean#L44) · [第 19 条 · 清单禁止适用](条文补录2001.lean#L27) · [20](湛江市鹤地水库饮用水水源保护条例.lean#L63) · [第 21 条 · 分句条件义务](条文补录601.lean#L222) · [22](湛江市鹤地水库饮用水水源保护条例.lean#L92) · [第 23 条 · 并列两项任务](条文补录1101.lean#L169) · [第 24 条 · 义务](行为规范001.lean#L289) · [第 25 条 · 并列行为核对](条文补录2301.lean#L110) · [第 26 条 · 义务](行为规范001.lean#L293) · [第 27 条 · 直接负责事项](条文补录801.lean#L161) · [第 28 条 · 会同职责核对](条文补录2801.lean#L117) · [第 29 条 · 义务](行为规范001.lean#L297) · [第 30 条 · 义务](行为规范001.lean#L301) · [第 31 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 32 条 · 罚款区间](条文补录001.lean#L706) · [第 33 条 · 罚款区间](数值规则.lean#L116) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L91) · [35](湛江市鹤地水库饮用水水源保护条例.lean#L109) · [第 36 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 37 条 · 施行日](条文补录001.lean#L725) |
 | [湛江市公园条例](原文/湛江市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168f07af75913b7) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 3 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 4 条 · 并列义务](条文补录401.lean#L41) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L51) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L55) · [第 9 条 · 禁止](行为规范001.lean#L59) · [第 10 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 12 条 · 规定要求核对](条文补录1401.lean#L13) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 14 条 · 禁止](行为规范001.lean#L63) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 16 条 · 义务](行为规范001.lean#L67) · [第 17 条 · 分项义务](条文补录301.lean#L30) · [第 18 条 · 标准规范核对](条文补录1401.lean#L26) · [第 19 条 · 义务](行为规范001.lean#L71) · [第 20 条 · 规定要求核对](条文补录1401.lean#L39) · [第 21 条 · 义务](行为规范001.lean#L75) · [第 22 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 24 条 · 禁止](行为规范001.lean#L79) · [第 25 条 · 规定要求核对](条文补录1401.lean#L52) · [第 26 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 28 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [第 29 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 31 条 · 禁止行为](条文补录001.lean#L41) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 33 条 · 罚款区间](条文补录001.lean#L64) · [第 34 条 · 罚款区间](条文补录001.lean#L77) · [第 35 条 · 罚款区间](数值规则.lean#L24) · [第 36 条 · 罚款区间](条文补录001.lean#L90) · [第 37 条 · 单独分句中的选择办理](条文补录16401.lean#L11) · [第 38 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 39 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 40 条 · 施行日](条文补录001.lean#L108) |
 | [湛江市历史建筑保护条例](原文/湛江市历史建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cc1aab75e22fb) | 35 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L53) · [第 3 条 · 层级职责核对](条文补录4701.lean#L28) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 制定编制主体](条文补录2201.lean#L38) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 7 条 · 加强工作](条文补录1701.lean#L38) · [第 8 条 · 前置时点下的义务记录](条文补录12301.lean#L13) · [第 9 条 · 义务](行为规范001.lean#L97) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 11 条 · 普遍禁止](条文补录701.lean#L27) · [第 12 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 13 条 · 数量上限](条文补录101.lean#L98) · [第 14 条 · 分项义务](条文补录301.lean#L69) · [第 15 条 · 义务](行为规范001.lean#L101) · [第 16 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 17 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 19 条 · 禁止](行为规范001.lean#L105) · [第 20 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 23 条 · 可选行为记录](条文补录9901.lean#L12) · [第 24 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L109) · [第 26 条 · 条件义务](条文补录401.lean#L93) · [第 27 条 · 并列义务](条文补录401.lean#L106) · [第 28 条 · 规划方案核对](条文补录1401.lean#L65) · [第 29 条 · 任一情形](条文补录001.lean#L161) · [第 30 条 · 罚款区间](数值规则.lean#L37) · [第 31 条 · 罚款区间](条文补录001.lean#L179) · [第 32 条 · 罚款区间](条文补录001.lean#L192) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 34 条 · 组织实施主体](条文补录2201.lean#L51) · [第 35 条 · 施行日](条文补录14201.lean#L28) |
-| [湛江市城区市容和环境卫生管理条例](原文/湛江市城区市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9846017e94847bcd2b62) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 5 条 · 村居委员会职责](条文补录701.lean#L40) · [第 6 条 · 组织实施主体](条文补录2201.lean#L64) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 8 条 · 鼓励支持职责核对](条文补录2801.lean#L91) · [第 9 条 · 义务](行为规范001.lean#L116) · [第 10 条 · 并列义务](条文补录401.lean#L119) · [第 11 条 · 决定审批主体](条文补录2201.lean#L77) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 13 条 · 分项义务](条文补录301.lean#L91) · [第 14 条 · 义务](行为规范001.lean#L120) · [第 15 条 · 义务](行为规范001.lean#L124) · [第 16 条 · 标准规范核对](条文补录1401.lean#L78) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 19 条 · 明示途径核对](条文补录2701.lean#L25) · [第 20 条 · 及时办理](条文补录1201.lean#L39) · [第 21 条 · 义务和禁令分句分别核对](条文补录10301.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L128) · [第 23 条 · 禁止行为](条文补录001.lean#L205) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 28 条 · 禁止](行为规范001.lean#L132) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 30 条 · 标准规范核对](条文补录1401.lean#L91) · [第 31 条 · 义务](行为规范001.lean#L136) · [第 32 条 · 义务](行为规范001.lean#L140) · [第 33 条 · 分句条件义务](条文补录601.lean#L79) · [第 34 条 · 普遍禁止](条文补录701.lean#L53) · [第 35 条 · 禁止行为](条文补录001.lean#L222) · [第 36 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 39 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 40 条 · 分项义务](条文补录301.lean#L110) · [第 41 条 · 普遍禁止](条文补录701.lean#L66) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L92) · [第 43 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [第 44 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 46 条 · 阶段义务](条文补录501.lean#L54) · [第 47 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 48 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 49 条 · 罚款区间](条文补录001.lean#L242) · [第 50 条 · 罚款区间](条文补录001.lean#L262) · [第 51 条 · 罚款区间](数值规则.lean#L50) · [第 52 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 53 条 · 施行日](条文补录14201.lean#L42) |
-| [湛江市湖光岩景区保护管理条例](原文/湛江市湖光岩景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bdb87a38f30b0) | 45 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 义务](行为规范001.lean#L158) · [第 5 条 · 并列两项任务](条文补录1101.lean#L78) · [第 6 条 · 并列两项任务](条文补录1101.lean#L91) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 8 条 · 条件义务](条文补录401.lean#L132) · [第 9 条 · 义务](行为规范001.lean#L162) · [第 10 条 · 义务](行为规范001.lean#L166) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 13 条 · 禁止行为](条文补录001.lean#L294) · [第 14 条 · 禁止行为](条文补录001.lean#L311) · [第 16 条 · 分句条件义务](条文补录601.lean#L105) · [第 18 条 · 规划方案核对](条文补录1401.lean#L117) · [第 19 条 · 条件义务](条文补录401.lean#L145) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 21 条 · 义务](行为规范001.lean#L170) · [第 22 条 · 义务](行为规范001.lean#L174) · [第 23 条 · 义务](行为规范001.lean#L178) · [第 24 条 · 周期办理](条文补录1201.lean#L52) · [第 25 条 · 义务](行为规范001.lean#L182) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 27 条 · 书面办理要求核对](条文补录5801.lean#L10) · [第 28 条 · 义务](行为规范001.lean#L186) · [第 29 条 · 规定要求核对](条文补录1401.lean#L130) · [第 30 条 · 义务](行为规范001.lean#L190) · [第 31 条 · 义务](行为规范001.lean#L194) · [第 32 条 · 义务](行为规范001.lean#L198) · [第 33 条 · 工作日数余量](条文补录001.lean#L329) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 35 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 36 条 · 罚款区间](条文补录001.lean#L344) · [第 37 条 · 罚款区间](条文补录001.lean#L357) · [第 38 条 · 罚款区间](条文补录001.lean#L373) · [第 39 条 · 罚款区间](条文补录001.lean#L386) · [第 40 条 · 罚款区间](数值规则.lean#L63) · [第 41 条 · 罚款区间](条文补录001.lean#L399) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 44 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 45 条 · 施行日](条文补录14201.lean#L56) |
 | [湛江市物业管理条例](原文/湛江市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75ed977a79c6) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 分项义务](条文补录301.lean#L146) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 8 条 · 条件许可行为](条文补录901.lean#L12) · [第 9 条 · 并列行为核对](条文补录2301.lean#L68) · [第 10 条 · 明示前提的承办核对](条文补录10601.lean#L46) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 12 条 · 日数余量](条文补录001.lean#L412) · [第 13 条 · 同句分段核对可选行为与可选行为](条文补录13001.lean#L12) · [第 14 条 · 日数余量](条文补录001.lean#L427) · [第 15 条 · 过半数](条文补录101.lean#L110) · [第 16 条 · 日数余量](条文补录001.lean#L442) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 18 条 · 日数余量](条文补录001.lean#L457) · [第 19 条 · 分项义务](条文补录301.lean#L167) · [第 20 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 21 条 · 日数余量](条文补录001.lean#L472) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 23 条 · 日数余量](条文补录001.lean#L486) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 25 条 · 日数余量](条文补录001.lean#L503) · [第 26 条 · 并列依据核对](条文补录2301.lean#L82) · [第 27 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 28 条 · 禁止行为](条文补录001.lean#L516) · [第 29 条 · 义务](行为规范001.lean#L205) · [第 30 条 · 日数余量](条文补录001.lean#L535) · [第 31 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L28) · [第 32 条 · 数量下限](条文补录101.lean#L125) · [第 33 条 · 并列四项任务](条文补录1101.lean#L104) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 35 条 · 日数余量](条文补录001.lean#L550) · [第 36 条 · 义务](行为规范001.lean#L209) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 38 条 · 阶段义务](条文补录501.lean#L67) · [第 39 条 · 阶段义务](条文补录501.lean#L80) · [第 40 条 · 条件下的义务与禁止](条文补录601.lean#L118) · [第 41 条 · 义务](行为规范001.lean#L213) · [第 42 条 · 公示公开要求](条文补录2401.lean#L50) · [第 43 条 · 许可条件与依据](条文补录2101.lean#L64) · [第 44 条 · 并列时效核对](条文补录2301.lean#L96) · [第 45 条 · 罚款上限](条文补录101.lean#L148) · [第 46 条 · 限期指令核对](条文补录2601.lean#L26) · [第 47 条 · 罚款区间](条文补录001.lean#L565) · [48](施行日期.lean#L1) |
-| [湛江市生活垃圾分类管理条例](原文/湛江市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ce6f184e15c80) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L187) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 7 条 · 结合特定情况办理](条文补录1801.lean#L25) · [第 8 条 · 会同办理](条文补录1201.lean#L65) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 10 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L220) · [第 12 条 · 义务](行为规范001.lean#L224) · [第 13 条 · 层级履行核对](条文补录4701.lean#L43) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 15 条 · 清单义务适用](条文补录2001.lean#L13) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 20 条 · 会同办理](条文补录1201.lean#L78) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 22 条 · 并列两项任务](条文补录1101.lean#L117) · [第 23 条 · 办理程度核对](条文补录2501.lean#L26) · [第 24 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 26 条 · 分句条件义务](条文补录601.lean#L144) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 29 条 · 义务](行为规范001.lean#L228) · [第 30 条 · 义务](行为规范001.lean#L232) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 32 条 · 主体许可行为](条文补录901.lean#L25) · [第 33 条 · 主体权利行使](条文补录901.lean#L38) · [第 34 条 · 罚款区间](条文补录001.lean#L578) · [第 35 条 · 罚款区间](数值规则.lean#L76) · [第 36 条 · 任一情形](条文补录001.lean#L591) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 38 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 39 条 · 施行日](条文补录001.lean#L608) |
-| [湛江市红树林湿地保护条例](原文/湛江市红树林湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d1708e0018d5e6ad55e0f35) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L220) · [第 3 条 · 职责分工事项](条文补录801.lean#L116) · [第 4 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 5 条 · 鼓励事项](条文补录1501.lean#L68) · [第 6 条 · 义务](行为规范001.lean#L258) · [第 7 条 · 明确事项核对](条文补录3001.lean#L38) · [第 8 条 · 并列两项任务](条文补录1101.lean#L143) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 11 条 · 义务](行为规范001.lean#L262) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 15 条 · 义务](行为规范001.lean#L266) · [第 17 条 · 罚款区间](数值规则.lean#L103) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 20 条 · 施行日](条文补录001.lean#L693) |

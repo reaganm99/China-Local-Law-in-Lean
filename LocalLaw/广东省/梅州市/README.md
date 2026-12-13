@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 14 件合计 **574 条**，0 件条数待核。已开始 14 件，含 514 条规则和 12 条施行日。
+候选 **14 件**。其中 14 件合计 **574 条**，0 件条数待核。已开始 14 件，含 543 条规则和 12 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,192 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [梅州市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194ded504a6697f)
+
+索引公布日 2025-01-23，施行日 2025-03-01。
+
+> 第一条　为了持续优化营商环境，保护经营主体合法权益，激发经营主体活力，推动经济高质量发展，根据《优化营商环境条例》等法律、法规，以经营主体需求为导向，结合实际制定本条例。
+
+[第 1 条 · 制定目的 · 查看 Lean 形式化](梅州市优化营商环境条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定目的。立法目的包括保护经营主体合法权益及激发经营主体活力。 -/
+def includesBusinessProtectionAndVitality (protectsRights encouragesVitality : Bool) : Bool :=
+  protectsRights && encouragesVitality
+
+theorem includesBusinessProtectionAndVitality_when_both_goals_present :
+    includesBusinessProtectionAndVitality true true = true := by decide
+
+example : includesBusinessProtectionAndVitality true true = true := by decide
+example : includesBusinessProtectionAndVitality true false = false := by decide
+```
+
+</details>
+
+> 第八条　市、县级人民政府及其有关部门应当压缩政务服务事项的办理时限，承诺的办理时限一般要比规定时限缩短百分之五十以上，能即时办理的事项应当第一时间办理，办理时限应当向社会公开。
+> 无法按照第一款规定压缩办理时限的，应当由政务服务事项承办部门依法说明理由，由市、县级人民政府编制并公布不压缩办事时限事项清单。
+
+[第 8 条 · 一般承诺时限 · 查看 Lean 形式化](梅州市优化营商环境条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般承诺时限。以同一时间单位的自然数表示时限，承诺办理时限一般至多为规定时限的一半。 -/
+def meetsOrdinaryReduction (prescribed promised : Nat) : Bool :=
+  decide (2 * promised ≤ prescribed)
+
+theorem five_days_halves_ten : meetsOrdinaryReduction 10 5 = true := by decide
+
+example : meetsOrdinaryReduction 9 4 = true := by decide
+example : meetsOrdinaryReduction 9 5 = false := by decide
+```
+
+</details>
+
+> 第十九条　市、县级人民政府及其有关部门应当完善创新创业激励政策，支持建设重点实验室等科技创新平台，鼓励创办科技企业孵化器、众创空间和科技金融服务等机构，为初创期科技企业和科技成果转化项目提供孵化场地、创业辅导、投融资对接、技术对接、研究开发与管理咨询等服务。
+
+[第 19 条 · 创新创业扶持 · 查看 Lean 形式化](梅州市优化营商环境条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 创新创业扶持。市、县级政府及其有关部门应完善创新创业激励政策并支持建设科技创新平台。 -/
+def providesPolicyAndPlatformSupport (improvesIncentives supportsPlatforms : Bool) : Bool :=
+  improvesIncentives && supportsPlatforms
+
+theorem providesPolicyAndPlatformSupport_when_both_duties_met :
+    providesPolicyAndPlatformSupport true true = true := by decide
+
+example : providesPolicyAndPlatformSupport true true = true := by decide
+example : providesPolicyAndPlatformSupport true false = false := by decide
+```
+
+</details>
+
+### [梅州市农村生活垃圾管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ce707a58f5d0d)
+
+索引公布日 2023-11-30，施行日 2023-11-30。
+
+> 第三条　农村生活垃圾的管理遵循政府推动、公众参与、分类管理、综合利用、属地管理、社会监督的原则。
+
+[第 3 条 · 管理原则 · 查看 Lean 形式化](梅州市农村生活垃圾管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。农村生活垃圾管理遵循政府推动和公众参与等原则。 -/
+def includesGovernmentAndPublicPrinciples (governmentPromotion publicParticipation : Bool) : Bool :=
+  governmentPromotion && publicParticipation
+
+theorem includesGovernmentAndPublicPrinciples_when_both_principles_present :
+    includesGovernmentAndPublicPrinciples true true = true := by decide
+
+example : includesGovernmentAndPublicPrinciples true true = true := by decide
+example : includesGovernmentAndPublicPrinciples false true = false := by decide
+```
+
+</details>
+
+> 第九条　镇人民政府、街道办事处以及村民委员会可以通过树立先进典型、积分兑换等方式，采取配送家用分类袋、上门指导，建立积分兑换超市和村民委员会有害垃圾、再生资源便民回收中心等做法，鼓励单位和个人积极开展农村生活垃圾管理工作。
+
+[第 9 条 · 积分兑换措施 · 查看 Lean 形式化](梅州市农村生活垃圾管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 积分兑换措施。镇人民政府、街道办事处及村民委员会可以通过积分兑换鼓励农村生活垃圾管理。 -/
+def mayUsePointsIncentive (listedAuthority encouragesRuralWasteManagement : Bool) : Bool :=
+  listedAuthority && encouragesRuralWasteManagement
+
+theorem mayUsePointsIncentive_when_listed_body_encourages_management :
+    mayUsePointsIncentive true true = true := by decide
+
+example : mayUsePointsIncentive true true = true := by decide
+example : mayUsePointsIncentive false true = false := by decide
+```
+
+</details>
+
+> 第十一条　农村生活垃圾应当进行分类，生活垃圾收集点、收集容器应当按照垃圾分类的要求，标明易识标记。
+> 农村生活垃圾分为以下四类：
+> （一）可回收物，是指适宜回收利用的生活垃圾，包括纸类、塑料、金属、玻璃、织物等；
+> （二）厨余垃圾，是指易腐烂的、含有机质的生活垃圾，包括家庭厨余垃圾、餐厨垃圾和其他厨余垃圾等；
+> （三）有害垃圾，是指《国家危险废物名录》中的家庭源危险废物，包括灯管、家用化学品及电池等；
+> （四）其他垃圾，是指除可回收物、厨余垃圾、有害垃圾外的生活垃圾。
+> 市人民政府应当根据本地区实际情况以及生活垃圾的特性、处理方式，按照有利于减量化、资源化和便于识别、便于分类投放的原则，组织制定农村生活垃圾分类指导目录，并向社会公布。
+
+[第 11 条 · 投放设施分类标识 · 查看 Lean 形式化](梅州市农村生活垃圾管理条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投放设施分类标识。农村生活垃圾收集点和收集容器均应按分类要求标明易识标记。 -/
+def hasRequiredClassificationLabels (collectionPointsLabeled collectionContainersLabeled : Bool) : Bool :=
+  collectionPointsLabeled && collectionContainersLabeled
+
+theorem hasRequiredClassificationLabels_when_both_facilities_labeled :
+    hasRequiredClassificationLabels true true = true := by decide
+
+example : hasRequiredClassificationLabels true true = true := by decide
+example : hasRequiredClassificationLabels true false = false := by decide
+```
+
+</details>
+
+> 第十九条　农村生活垃圾分类后按照以下方式处理：
+> （一）可回收物由资源化利用企业或者回收经营者进行回收利用；
+> （二）厨余垃圾采用生化处理技术、产沼、堆肥以及其他资源化利用或者无害化方式处理，鼓励纳入农业有机废弃物资源化利用体系或者村民自行堆肥；
+> （三）有害垃圾应当集中收集、存放至有害垃圾贮存点，有害垃圾中属于危险废物的应当交由具有相应处理资质的单位按照国家危险废物管理等有关规定进行资源化利用或者无害化处理；
+> （四）其他垃圾采用焚烧发电、卫生填埋等方式进行无害化处理。
+
+[第 19 条 · 家庭有害垃圾中危险废物的资质要求 · 查看 Lean 形式化](梅州市农村生活垃圾管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 家庭有害垃圾中危险废物的资质要求。有害垃圾中属于危险废物的应交有相应处理资质的单位依法处理。 -/
+def meetsHazardousWasteHandoff (givenToQualifiedEntity handledUnderApplicableRules : Bool) : Bool :=
+  givenToQualifiedEntity && handledUnderApplicableRules
+
+theorem meetsHazardousWasteHandoff_when_qualified_and_compliant :
+    meetsHazardousWasteHandoff true true = true := by decide
+
+example : meetsHazardousWasteHandoff true true = true := by decide
+example : meetsHazardousWasteHandoff false true = false := by decide
+```
+
+</details>
+
+> 第三十九条　本条例所称农村生活垃圾，是指农村日常生活中或者为日常生活提供服务的活动中产生的固体废物，以及法律、行政法规规定视为农村生活垃圾的固体废物。
+
+[第 39 条 · 农村生活垃圾定义 · 查看 Lean 形式化](梅州市农村生活垃圾管理条例.lean#L77)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村生活垃圾定义。农村日常生活中、为该生活提供服务的活动中产生的固体废物，或依法视为农村生活垃圾的固体废物，属于定义范围。 -/
+def isRuralDomesticWaste (solid fromDailyLife fromDailyLifeService deemedByLaw : Bool) : Bool :=
+  solid && (fromDailyLife || fromDailyLifeService || deemedByLaw)
+
+theorem rural_service_solid_waste_in_scope :
+    isRuralDomesticWaste true false true false = true := by decide
+
+example : isRuralDomesticWaste true false false true = true := by decide
+example : isRuralDomesticWaste true false false false = false := by decide
+```
+
+</details>
 
 ### [梅州市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=ff80818191d60d4101921c7f71096336)
 
@@ -137,6 +323,54 @@ theorem rescueRepairRule (listed endangered refuses : Bool) : rescueRepair liste
 
 example : rescueRepair true true true true = true := by decide
 example : rescueRepair true true false true = false := by decide
+```
+
+</details>
+
+### [梅州市客家菜传承发展促进条例](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187f91382d41f6c)
+
+索引公布日 2023-04-10，施行日 2023-05-01。
+
+> 第一条　为了在本市传承和发展客家菜制作技艺，弘扬客家优秀传统饮食文化，拓宽就业创业渠道，促进客家菜产业高质量发展，推动乡村振兴，擦亮梅州"中国客家菜之乡"品牌，根据有关法律法规，结合本市实际，制定本条例。
+
+[第 1 条 · 制定目的 · 查看 Lean 形式化](梅州市客家菜传承发展促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定目的。立法目的包括传承发展客家菜制作技艺和弘扬客家优秀传统饮食文化。 -/
+def includesCulinaryHeritageGoals (transmitsCulinarySkills promotesFoodCulture : Bool) : Bool :=
+  transmitsCulinarySkills && promotesFoodCulture
+
+theorem includesCulinaryHeritageGoals_when_both_goals_present :
+    includesCulinaryHeritageGoals true true = true := by decide
+
+example : includesCulinaryHeritageGoals true true = true := by decide
+example : includesCulinaryHeritageGoals false true = false := by decide
+```
+
+</details>
+
+> 第十七条　市、县级人民政府人力资源社会保障主管部门可以采取线上线下培训、名厨名师下乡等形式开展客家菜"粤菜师傅"培训，支持和引导城乡居民就业创业。
+> 市、县级人民政府以及工会、餐饮行业协会等应当建立健全客家菜"粤菜师傅"成长激励机制，定期举办各级各类客家菜厨艺技能比赛，增强从业人员职业荣誉感和认同感，营造全社会尊重从业人员的氛围。
+> 鼓励客家菜"粤菜师傅"培训与"南粤家政"、"广东技工"培训相结合，增强人才职业技能储备。
+
+[第 17 条 · 客家菜师傅激励与比赛 · 查看 Lean 形式化](梅州市客家菜传承发展促进条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 客家菜师傅激励与比赛。市、县级人民政府以及工会和餐饮行业协会等应建立健全成长激励机制并定期举办厨艺技能比赛。 -/
+def providesIncentivesAndCompetitions (hasGrowthIncentives holdsRegularCompetitions : Bool) : Bool :=
+  hasGrowthIncentives && holdsRegularCompetitions
+
+theorem providesIncentivesAndCompetitions_when_both_duties_met :
+    providesIncentivesAndCompetitions true true = true := by decide
+
+example : providesIncentivesAndCompetitions true true = true := by decide
+example : providesIncentivesAndCompetitions true false = false := by decide
 ```
 
 </details>
@@ -349,6 +583,202 @@ example : unavoidableLossExemption false true true = false := by decide
 
 </details>
 
+### [梅州市森林火源管理条例](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01892e1b7cc1542b)
+
+索引公布日 2023-06-16，施行日 2023-06-16。
+
+> 第二条　本条例适用于本市行政区域内森林、林木、林地的火源管理。但是，城市市区的除外。
+
+[第 2 条 · 地域适用范围 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域适用范围。本市行政区域内森林、林木和林地的火源管理适用条例，但城市市区除外。 -/
+def sourceManagementWithinScope (localForestSubject urbanDistrict : Bool) : Bool :=
+  localForestSubject && !urbanDistrict
+
+theorem sourceManagementWithinScope_when_local_nonurban :
+    sourceManagementWithinScope true false = true := by decide
+
+example : sourceManagementWithinScope true false = true := by decide
+example : sourceManagementWithinScope true true = false := by decide
+```
+
+</details>
+
+> 第九条　市、县级人民政府应当按照国家和省有关标准加强以下森林防火基础设施建设和物资装备配备：
+> （一）配备森林防火交通运输工具、灭火器械和通信器材；
+> （二）因地制宜营造生物防火林带；
+> （三）建立森林防火物资储备仓库，储备必要的物资，并定期进行补充更新；
+> （四）完善森林防火指挥信息系统和通信系统建设。
+
+[第 9 条 · 防火物资储备 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防火物资储备。市、县级人民政府应建立森林防火物资储备仓库并定期补充更新必要物资。 -/
+def maintainsReserveSupplies (establishesWarehouse updatesSuppliesRegularly : Bool) : Bool :=
+  establishesWarehouse && updatesSuppliesRegularly
+
+theorem maintainsReserveSupplies_when_both_duties_met :
+    maintainsReserveSupplies true true = true := by decide
+
+example : maintainsReserveSupplies true true = true := by decide
+example : maintainsReserveSupplies true false = false := by decide
+```
+
+</details>
+
+> 第十四条　林地及距离林地边缘五十米范围内为森林防火区，建筑物内除外。
+> 森林防火区范围因特殊原因需要调整的，相关产权人或者经营者可以向所在镇人民政府、街道办事处或者自然保护区、风景名胜区、森林公园、国有林场、工业园区等的管理机构提出申请，由市、县级人民政府决定并向社会公布。
+> 在墓地较为集中的地域，确需焚烧祭祀、宗教用品的，镇人民政府、街道办事处或者自然保护区、风景名胜区、森林公园、国有林场、工业园区等的管理机构报市、县级人民政府决定调整防火区的范围后，结合当地风俗习惯和社情民意就近设立集中处理点，并做好用火安全防范措施。
+
+[第 14 条 · 防火区范围调整程序 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防火区范围调整程序。调整森林防火区范围由市、县级人民政府决定并向社会公布。 -/
+def completesZoneAdjustment (decidedByCityOrCounty publishedToPublic : Bool) : Bool :=
+  decidedByCityOrCounty && publishedToPublic
+
+theorem completesZoneAdjustment_when_decision_published :
+    completesZoneAdjustment true true = true := by decide
+
+example : completesZoneAdjustment true true = true := by decide
+example : completesZoneAdjustment true false = false := by decide
+```
+
+</details>
+
+> 第十六条　在森林防火区确因防治病虫鼠害、冻害、勘察、工程建设等特殊情况确需要野外用火的，用火单位或者个人应当向用火所在地的县级人民政府或者其委托的林业主管部门、镇人民政府、街道办事处，或者自然保护区、风景名胜区、森林公园、国有林场、工业园区等的管理机构提出书面申请，由县级人民政府或者其委托的林业主管部门、镇人民政府、街道办事处审批。
+
+[第 16 条 · 书面申请和审批 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 书面申请和审批。前提为本条所列须申请的情形，用火单位或者个人须提出书面申请，审批由县级人民政府或其委托的法定机关作出。 -/
+def completesApplicationProcedure (writtenApplication approvedByCompetentAuthority : Bool) : Bool :=
+  writtenApplication && approvedByCompetentAuthority
+
+theorem completesApplicationProcedure_when_written_and_approved :
+    completesApplicationProcedure true true = true := by decide
+
+example : completesApplicationProcedure true true = true := by decide
+example : completesApplicationProcedure false true = false := by decide
+```
+
+</details>
+
+> 第十七条　经批准野外用火的，用火单位或者个人应当在批准的时间和地点用火，指定专人负责，并符合下列要求：
+> （一）三级以下森林火险和二级风以下天气条件；
+> （二）用火点周围开设十米以上宽的防火隔离带；
+> （三）组织扑救人员；
+> （四）用火后应当清理现场、熄灭余火；
+> （五）有相应的扑救山火应急预案；
+> （六）落实其他用火安全防范措施。
+> 镇人民政府、街道办事处按照实际需要派出森林消防队员或者护林员等监管人员，并配带扑火工具。
+
+[第 17 条 · 书面批准范围与责任人 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 书面批准范围与责任人。在已经批准的前提下，按批准的时间和地点并指定专人负责属于并列要求。 -/
+def meetsApprovalAndStaffingDuties (withinApprovedTimeAndPlace designatedPerson : Bool) : Bool :=
+  withinApprovedTimeAndPlace && designatedPerson
+
+theorem meetsApprovalAndStaffingDuties_when_conditions_met :
+    meetsApprovalAndStaffingDuties true true = true := by decide
+
+example : meetsApprovalAndStaffingDuties true true = true := by decide
+example : meetsApprovalAndStaffingDuties true false = false := by decide
+```
+
+</details>
+
+> 第十八条　在森林防火区进行作业应当遵守下列规定：
+> （一）需要进入森林防火区进行实弹演习、爆破等活动的，应当报市、县级人民政府批准，并采取必要的防火措施；
+> （二）相关单位因处置突发事件或者执行其他紧急任务经批准需要进入森林防火区的，应严格用火管理，防范森林火灾发生；
+> （三）进入森林防火区的各种机动车辆应当按照规定安装防火装置，配备灭火器材；
+> （四）公路、铁路、电力、通信线路和石油、天然气管道等设施的森林防火责任单位应当沿路、线和管道开设防火隔离带，并组织人员巡护检修，消除森林火灾隐患。
+
+[第 18 条 · 紧急任务进区管理 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 紧急任务进区管理。获准因突发事件或其他紧急任务进入森林防火区的单位须严格用火管理。 -/
+def requiresStrictEmergencyFireManagement (emergencyOrUrgentTask approvedEntry : Bool) : Bool :=
+  emergencyOrUrgentTask && approvedEntry
+
+theorem requiresStrictEmergencyFireManagement_when_emergency_entry_approved :
+    requiresStrictEmergencyFireManagement true true = true := by decide
+
+example : requiresStrictEmergencyFireManagement true true = true := by decide
+example : requiresStrictEmergencyFireManagement true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　森林特别防护期内，经市、县级人民政府决定，林业主管部门可以设立临时性森林防火检查站，对进入森林防火区的人员和车辆进行防火宣传和火源检查，并有权对携带的火源、易燃易爆物品集中保管，有关单位和个人应当予以配合。
+
+[第 21 条 · 检查站设立条件 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 检查站设立条件。森林特别防护期内，经市、县级人民政府决定，林业主管部门可以设立临时性森林防火检查站。 -/
+def forestryDepartmentMayEstablishStation (specialProtectionPeriod cityOrCountyDecision : Bool) : Bool :=
+  specialProtectionPeriod && cityOrCountyDecision
+
+theorem forestryDepartmentMayEstablishStation_when_in_period_with_decision :
+    forestryDepartmentMayEstablishStation true true = true := by decide
+
+example : forestryDepartmentMayEstablishStation true true = true := by decide
+example : forestryDepartmentMayEstablishStation true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　违反本条例规定，本市各级人民政府及其森林防灭火指挥部、林业主管部门和其他有关单位及其工作人员，有下列行为之一的，责令改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任：
+> （一）未依法落实森林防火责任制，应当签订责任书而未签订责任书的；
+> （二）未按照国家和省有关标准加强森林防火设施建设的；
+> （三）未履行野外用火管理职责的；
+> （四）对不符合森林防火要求的野外用火或者实弹演习、爆破等活动予以批准的；
+> （五）发现森林火灾隐患未及时下达森林火灾隐患整改通知书的；
+> （六）未按照规定落实森林防火值班制度的；
+> （七）不依法履行职责的其他行为。
+
+[第 28 条 · 责任书缺签的整改 · 查看 Lean 形式化](梅州市森林火源管理条例.lean#L126)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责任书缺签的整改。对本条所列行政责任主体，应当签订森林防火责任书而未签订的，责令改正。 -/
+def ordersCorrectionForUnsignedAgreement (signingRequired agreementSigned : Bool) : Bool :=
+  signingRequired && !agreementSigned
+
+theorem ordersCorrectionForUnsignedAgreement_when_required_signature_missing :
+    ordersCorrectionForUnsignedAgreement true false = true := by decide
+
+example : ordersCorrectionForUnsignedAgreement true false = true := by decide
+example : ordersCorrectionForUnsignedAgreement true true = false := by decide
+```
+
+</details>
+
 ### [梅州市红色资源保护条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017692dca32414ef)
 
 索引公布日 2020-12-04，施行日 2021-01-01。
@@ -482,17 +912,17 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [梅州市制定地方性法规条例](原文/梅州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d4101921c7f71096336) | 75 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 10 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 11 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 12 条 · 报告报送要求](条文补录2401.lean#L11) · [第 13 条 · 阶段义务](条文补录501.lean#L28) · [第 14 条 · 明确事项核对](条文补录3001.lean#L12) · [第 15 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 16 条 · 制定编制主体](条文补录2201.lean#L51) · [第 17 条 · 报告报送要求](条文补录2401.lean#L24) · [第 18 条 · 职责分工事项](条文补录801.lean#L41) · [第 19 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L100) · [第 21 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 23 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 24 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 27 条 · 并列行为核对](条文补录2301.lean#L26) · [第 28 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 30 条 · 派员职责核对](条文补录2801.lean#L39) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 36 条 · 过半数](条文补录101.lean#L13) · [第 37 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 39 条 · 并列行为核对](条文补录2301.lean#L40) · [第 40 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 41 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 42 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 43 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 44 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 45 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 46 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 48 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 49 条 · 派员职责核对](条文补录2801.lean#L52) · [第 50 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 51 条 · 阶段义务](条文补录501.lean#L41) · [第 52 条 · 听取职责核对](条文补录2801.lean#L65) · [第 53 条 · 报告报送要求](条文补录2401.lean#L37) · [第 54 条 · 报告报送要求](条文补录2401.lean#L50) · [55](梅州市制定地方性法规条例.lean#L13) · [第 56 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 57 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 58 条 · 过半数](条文补录101.lean#L26) · [第 59 条 · 可选决策程序](条文补录3101.lean#L68) · [第 60 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 61 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 63 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 64 条 · 条件义务](条文补录401.lean#L54) · [第 65 条 · 日数余量](条文补录001.lean#L27) · [第 66 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 67 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 68 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 70 条 · 过半数](条文补录101.lean#L41) · [第 72 条 · 日数余量](条文补录001.lean#L40) · [第 73 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 74 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 75 条 · 施行日](条文补录14201.lean#L28) |
-| [梅州市客家围龙屋保护条例](原文/梅州市客家围龙屋保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc1d76e5f282a) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L37) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 指定主体实际经办的核对](条文补录14402.lean#L10) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 7 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L23) · [第 10 条 · 主体权利行使](条文补录901.lean#L25) · [11](梅州市客家围龙屋保护条例.lean#L11) · [第 12 条 · 前置时点下的义务记录](条文补录12301.lean#L13) · [13](梅州市客家围龙屋保护条例.lean#L28) · [第 14 条 · 条件履责分支核对](条文补录3701.lean#L54) · [15](梅州市客家围龙屋保护条例.lean#L44) · [第 16 条 · 义务](行为规范001.lean#L27) · [第 17 条 · 层级履行核对](条文补录4701.lean#L103) · [第 18 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 19 条 · 分项义务](条文补录301.lean#L54) · [第 20 条 · 并列义务](条文补录401.lean#L145) · [第 21 条 · 适应关系核对](条文补录2701.lean#L51) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 23 条 · 前件合读与禁止行为](条文补录15301.lean#L47) · [第 24 条 · 机构身份与可选事项记录](条文补录13401.lean#L10) · [25](梅州市客家围龙屋保护条例.lean#L58) · [第 26 条 · 清单义务适用](条文补录2001.lean#L13) · [第 27 条 · 可选行为记录](条文补录9901.lean#L12) · [第 28 条 · 条件义务](条文补录401.lean#L158) · [第 29 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 30 条 · 鼓励职责核对](条文补录2801.lean#L78) · [第 31 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 32 条 · 适用语境与选择办理](条文补录14403.lean#L28) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 35 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 36 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 37 条 · 禁止](行为规范001.lean#L31) · [第 39 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 40 条 · 罚款上限](条文补录101.lean#L55) · [第 41 条 · 同版引款前件](条文补录10201.lean#L12) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 44 条 · 施行日](条文补录14401.lean#L14) |
-| [梅州市文明行为促进条例](原文/梅州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01843655b7f92ab3) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L93) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L110) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 6 条 · 村居委员会职责](条文补录701.lean#L66) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 9 条 · 两项措施逐项核对](条文补录10401.lean#L164) · [10](梅州市文明行为促进条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L125) · [第 12 条 · 义务](行为规范001.lean#L129) · [13](梅州市文明行为促进条例.lean#L26) · [第 15 条 · 分句条件义务](条文补录601.lean#L79) · [16](梅州市文明行为促进条例.lean#L47) · [17](梅州市文明行为促进条例.lean#L70) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 24 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 26 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 27 条 · 按项核对政策支持](条文补录9301.lean#L148) · [第 28 条 · 义务](行为规范001.lean#L133) · [第 29 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 33 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 34 条 · 施行日](条文补录001.lean#L123) |
-| [梅州市暴雨灾害预警与响应条例](原文/梅州市暴雨灾害预警与响应条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a76676ed0004d) | 43 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L132) · [第 4 条 · 加强工作](条文补录1701.lean#L90) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [6](梅州市暴雨灾害预警与响应条例.lean#L11) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 8 条 · 并列三项任务](条文补录1101.lean#L104) · [第 9 条 · 明示途径核对](条文补录2701.lean#L64) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 11 条 · 分句条件义务](条文补录601.lean#L92) · [第 12 条 · 层级履行核对](条文补录4701.lean#L133) · [第 13 条 · 义务](行为规范001.lean#L140) · [第 14 条 · 村居委员会职责](条文补录701.lean#L79) · [15](梅州市暴雨灾害预警与响应条例.lean#L25) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 17 条 · 周期办理](条文补录1201.lean#L104) · [第 18 条 · 义务](行为规范001.lean#L144) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [20](梅州市暴雨灾害预警与响应条例.lean#L40) · [第 21 条 · 义务](行为规范001.lean#L148) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 23 条 · 义务](行为规范001.lean#L152) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 25 条 · 并列行为核对](条文补录2301.lean#L82) · [第 26 条 · 直接负责事项](条文补录801.lean#L71) · [第 27 条 · 义务](行为规范001.lean#L156) · [第 28 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 29 条 · 义务](行为规范001.lean#L160) · [第 30 条 · 并列两项任务](条文补录1101.lean#L117) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 32 条 · 分句条件义务](条文补录601.lean#L105) · [第 33 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 34 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 35 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 39 条 · 任一情形](条文补录001.lean#L136) · [40](梅州市暴雨灾害预警与响应条例.lean#L60) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L119) |
-| [梅州市红色资源保护条例](原文/梅州市红色资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017692dca32414ef) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L209) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 加强工作](条文补录1701.lean#L142) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 会同职责核对](条文补录2801.lean#L104) · [第 8 条 · 制定编制主体](条文补录2201.lean#L116) · [第 9 条 · 禁止](行为规范001.lean#L196) · [第 10 条 · 登记备案要求](条文补录2401.lean#L63) · [第 11 条 · 数量下限](条文补录101.lean#L78) · [12](梅州市红色资源保护条例.lean#L11) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 期限余量](数值规则.lean#L73) · [第 15 条 · 义务](行为规范001.lean#L200) · [第 16 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 17 条 · 并列两项任务](条文补录1101.lean#L156) · [18](梅州市红色资源保护条例.lean#L25) · [第 19 条 · 义务](行为规范001.lean#L204) · [第 20 条 · 前件合读与禁止行为](条文补录15301.lean#L155) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [22](梅州市红色资源保护条例.lean#L50) · [第 23 条 · 分项禁止](条文补录301.lean#L225) · [第 24 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [25](梅州市红色资源保护条例.lean#L64) · [第 26 条 · 分项义务](条文补录301.lean#L248) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 28 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 29 条 · 条件义务](条文补录401.lean#L223) · [第 30 条 · 及时办理](条文补录1201.lean#L130) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 32 条 · 免费办理](条文补录1201.lean#L143) · [第 33 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 34 条 · 鼓励事项](条文补录1501.lean#L138) · [第 35 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L50) · [第 36 条 · 条件许可行为](条文补录901.lean#L51) · [第 37 条 · 分句条件义务](条文补录601.lean#L196) · [第 38 条 · 层级履行核对](条文补录4701.lean#L163) · [第 39 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 43 条 · 同版引款前件](条文补录10201.lean#L30) · [第 44 条 · 施行日](条文补录001.lean#L232) |
-| [梅州市优化营商环境条例](原文/梅州市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194ded504a6697f) | 33 | [第 2 条 · 加强工作](条文补录1701.lean#L12) · [第 3 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 4 条 · 制定编制主体](条文补录2201.lean#L12) · [第 5 条 · 并列四项任务](条文补录1101.lean#L13) · [第 6 条 · 健全或完善事项](条文补录1601.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 并列义务](条文补录401.lean#L15) · [第 10 条 · 适用语境与行使权利](条文补录13801.lean#L11) · [第 11 条 · 推动职责核对](条文补录2801.lean#L13) · [第 12 条 · 指定事件之前的办理记录](条文补录13601.lean#L10) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 14 条 · 层级履行核对](条文补录4701.lean#L13) · [第 15 条 · 明示途径核对](条文补录2701.lean#L12) · [第 16 条 · 并列四项任务](条文补录1101.lean#L26) · [第 17 条 · 两项禁止](条文补录601.lean#L14) · [第 18 条 · 及时办理](条文补录1201.lean#L13) · [第 20 条 · 层级履行核对](条文补录4701.lean#L28) · [第 21 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 22 条 · 鼓励事项](条文补录1501.lean#L12) · [第 23 条 · 并列三项任务](条文补录1101.lean#L39) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 25 条 · 及时办理](条文补录1201.lean#L26) · [第 26 条 · 及时办理](条文补录1201.lean#L39) · [第 27 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 28 条 · 并列行为核对](条文补录2301.lean#L12) · [第 29 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 30 条 · 义务](行为规范001.lean#L16) · [第 31 条 · 逐年办理](条文补录1201.lean#L52) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 33 条 · 义务中的两项关联记录](条文补录14202.lean#L12) |
-| [梅州市优化要素配置促进创新创业条例](原文/梅州市优化要素配置促进创新创业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c4fdeea5b3509) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 并列四项任务](条文补录1101.lean#L52) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 并列两项任务](条文补录1101.lean#L65) · [第 8 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L38) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 14 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 义务](行为规范001.lean#L46) · [第 17 条 · 鼓励事项](条文补录1501.lean#L26) · [第 18 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 19 条 · 层级履行核对](条文补录4701.lean#L43) · [第 20 条 · 义务](行为规范001.lean#L50) · [第 21 条 · 支持职责核对](条文补录2801.lean#L26) · [第 22 条 · 义务](行为规范001.lean#L54) · [第 23 条 · 义务](行为规范001.lean#L58) · [第 24 条 · 义务](行为规范001.lean#L62) · [第 25 条 · 义务](行为规范001.lean#L66) · [第 26 条 · 鼓励事项](条文补录1501.lean#L40) · [第 27 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 29 条 · 义务](行为规范001.lean#L70) · [第 30 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 31 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 32 条 · 义务](行为规范001.lean#L74) · [第 33 条 · 各级职责](条文补录701.lean#L14) · [第 34 条 · 开展活动](条文补录1701.lean#L25) · [第 36 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 37 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 38 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 39 条 · 开展活动](条文补录1701.lean#L38) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 42 条 · 制度建设动作核对](条文补录7201.lean#L26) · [第 43 条 · 分句条件义务](条文补录601.lean#L27) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 45 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 46 条 · 责令改正事项核对](条文补录8901.lean#L11) · [47](施行日期.lean#L1) |
-| [梅州市农村生活垃圾管理条例](原文/梅州市农村生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ce707a58f5d0d) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L81) · [第 8 条 · 义务](行为规范001.lean#L85) · [第 10 条 · 并列两项任务](条文补录1101.lean#L78) · [第 12 条 · 决定审批主体](条文补录2201.lean#L25) · [第 13 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 16 条 · 普遍义务](条文补录701.lean#L27) · [第 17 条 · 标准规范核对](条文补录1401.lean#L13) · [第 18 条 · 分句条件义务](条文补录601.lean#L40) · [第 20 条 · 直接负责事项](条文补录801.lean#L26) · [第 21 条 · 并列义务](条文补录401.lean#L28) · [第 22 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 23 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 25 条 · 办理管理主体](条文补录2201.lean#L38) · [第 26 条 · 条件许可行为](条文补录901.lean#L12) · [第 27 条 · 并列四项任务](条文补录1101.lean#L91) · [第 28 条 · 义务](行为规范001.lean#L89) · [第 29 条 · 结合情形核对](条文补录2701.lean#L25) · [第 30 条 · 层级履行核对](条文补录4701.lean#L58) · [第 31 条 · 义务](行为规范001.lean#L93) · [第 32 条 · 阶段义务](条文补录501.lean#L15) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 34 条 · 责令事项核对](条文补录2601.lean#L12) · [第 35 条 · 责令事项核对](条文补录2601.lean#L26) · [第 36 条 · 罚款区间](条文补录001.lean#L14) · [第 37 条 · 罚款区间](数值规则.lean#L11) · [第 38 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 40 条 · 施行日](条文补录14201.lean#L14) |
-| [梅州市城市市容和环境卫生管理条例](原文/梅州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dcad152025b4f) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 8 条 · 两项措施逐项核对](条文补录10401.lean#L107) · [第 9 条 · 鼓励事项](条文补录1501.lean#L54) · [第 10 条 · 适用语境与行使权利](条文补录13801.lean#L28) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 12 条 · 义务与禁止](条文补录601.lean#L66) · [第 13 条 · 办理管理主体](条文补录2201.lean#L64) · [第 14 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 15 条 · 分项义务](条文补录301.lean#L14) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 19 条 · 条件义务](条文补录401.lean#L67) · [第 20 条 · 禁止](行为规范001.lean#L107) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 22 条 · 层级履行核对](条文补录4701.lean#L73) · [第 23 条 · 批准或同意等前提](条文补录501.lean#L54) · [第 24 条 · 条件义务](条文补录401.lean#L80) · [第 25 条 · 及时办理](条文补录1201.lean#L65) · [第 26 条 · 鼓励事项](条文补录1501.lean#L82) · [第 27 条 · 条件义务](条文补录401.lean#L93) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 29 条 · 条件义务](条文补录401.lean#L106) · [第 30 条 · 禁止行为](条文补录001.lean#L53) · [第 31 条 · 标准规范核对](条文补录1401.lean#L26) · [第 32 条 · 禁止行为](条文补录001.lean#L72) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 35 条 · 并列行为核对](条文补录2301.lean#L54) · [第 36 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 37 条 · 禁止行为](条文补录001.lean#L89) · [第 38 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 39 条 · 条件义务](条文补录401.lean#L119) · [第 40 条 · 及时办理](条文补录1201.lean#L78) · [第 41 条 · 并列义务](条文补录401.lean#L132) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 43 条 · 义务](行为规范001.lean#L111) · [第 44 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 45 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 46 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 47 条 · 并列行为核对](条文补录2301.lean#L68) · [第 48 条 · 配套单阶段核对](条文补录5601.lean#L11) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 50 条 · 普遍禁止](条文补录701.lean#L40) · [第 51 条 · 层级履行核对](条文补录4701.lean#L88) · [第 52 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 53 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 54 条 · 加强工作](条文补录1701.lean#L77) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 56 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 58 条 · 组织实施主体](条文补录2201.lean#L77) · [第 59 条 · 罚款区间](数值规则.lean#L24) · [第 60 条 · 责令事项及前提核对](条文补录14801.lean#L11) · [第 61 条 · 施行日](条文补录14201.lean#L42) |
-| [梅州市客家菜传承发展促进条例](原文/梅州市客家菜传承发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187f91382d41f6c) | 21 | [第 2 条 · 地域和事项](条文补录301.lean#L77) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 4 条 · 阶段义务](条文补录501.lean#L67) · [第 5 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 10 条 · 各级职责](条文补录701.lean#L53) · [第 11 条 · 层级履行核对](条文补录4701.lean#L118) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 13 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 15 条 · 义务](行为规范001.lean#L118) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 18 条 · 按项核对可选方式](条文补录9301.lean#L80) · [第 19 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 20 条 · 鼓励事项](条文补录1501.lean#L110) · [第 21 条 · 施行日](条文补录001.lean#L110) |
-| [梅州市森林火源管理条例](原文/梅州市森林火源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01892e1b7cc1542b) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 5 条 · 村居委员会职责](条文补录701.lean#L92) · [第 6 条 · 义务](行为规范001.lean#L167) · [第 7 条 · 并列义务](条文补录401.lean#L171) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 10 条 · 并列义务](条文补录401.lean#L184) · [第 11 条 · 各级职责](条文补录701.lean#L105) · [第 12 条 · 主体权利行使](条文补录901.lean#L38) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 15 条 · 禁止行为](条文补录001.lean#L155) · [第 19 条 · 并列公开核对](条文补录2301.lean#L96) · [第 20 条 · 义务与禁止](条文补录601.lean#L131) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 23 条 · 层级履行核对](条文补录4701.lean#L148) · [第 24 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 25 条 · 罚款区间](条文补录001.lean#L175) · [第 26 条 · 罚款区间](数值规则.lean#L47) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 29 条 · 施行日](条文补录14201.lean#L56) |
+| [梅州市优化营商环境条例](原文/梅州市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194ded504a6697f) | 33 | [1](梅州市优化营商环境条例.lean#L11) · [第 2 条 · 加强工作](条文补录1701.lean#L12) · [第 3 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 4 条 · 制定编制主体](条文补录2201.lean#L12) · [第 5 条 · 并列四项任务](条文补录1101.lean#L13) · [第 6 条 · 健全或完善事项](条文补录1601.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L12) · [8](梅州市优化营商环境条例.lean#L25) · [第 9 条 · 并列义务](条文补录401.lean#L15) · [第 10 条 · 适用语境与行使权利](条文补录13801.lean#L11) · [第 11 条 · 推动职责核对](条文补录2801.lean#L13) · [第 12 条 · 指定事件之前的办理记录](条文补录13601.lean#L10) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 14 条 · 层级履行核对](条文补录4701.lean#L13) · [第 15 条 · 明示途径核对](条文补录2701.lean#L12) · [第 16 条 · 并列四项任务](条文补录1101.lean#L26) · [第 17 条 · 两项禁止](条文补录601.lean#L14) · [第 18 条 · 及时办理](条文补录1201.lean#L13) · [19](梅州市优化营商环境条例.lean#L39) · [第 20 条 · 层级履行核对](条文补录4701.lean#L28) · [第 21 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 22 条 · 鼓励事项](条文补录1501.lean#L12) · [第 23 条 · 并列三项任务](条文补录1101.lean#L39) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 25 条 · 及时办理](条文补录1201.lean#L26) · [第 26 条 · 及时办理](条文补录1201.lean#L39) · [第 27 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 28 条 · 并列行为核对](条文补录2301.lean#L12) · [第 29 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 30 条 · 义务](行为规范001.lean#L16) · [第 31 条 · 逐年办理](条文补录1201.lean#L52) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 33 条 · 义务中的两项关联记录](条文补录14202.lean#L12) |
+| [梅州市农村生活垃圾管理条例](原文/梅州市农村生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ce707a58f5d0d) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [3](梅州市农村生活垃圾管理条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L81) · [第 8 条 · 义务](行为规范001.lean#L85) · [9](梅州市农村生活垃圾管理条例.lean#L25) · [第 10 条 · 并列两项任务](条文补录1101.lean#L78) · [11](梅州市农村生活垃圾管理条例.lean#L39) · [第 12 条 · 决定审批主体](条文补录2201.lean#L25) · [第 13 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 16 条 · 普遍义务](条文补录701.lean#L27) · [第 17 条 · 标准规范核对](条文补录1401.lean#L13) · [第 18 条 · 分句条件义务](条文补录601.lean#L40) · [19](梅州市农村生活垃圾管理条例.lean#L59) · [第 20 条 · 直接负责事项](条文补录801.lean#L26) · [第 21 条 · 并列义务](条文补录401.lean#L28) · [第 22 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 23 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 25 条 · 办理管理主体](条文补录2201.lean#L38) · [第 26 条 · 条件许可行为](条文补录901.lean#L12) · [第 27 条 · 并列四项任务](条文补录1101.lean#L91) · [第 28 条 · 义务](行为规范001.lean#L89) · [第 29 条 · 结合情形核对](条文补录2701.lean#L25) · [第 30 条 · 层级履行核对](条文补录4701.lean#L58) · [第 31 条 · 义务](行为规范001.lean#L93) · [第 32 条 · 阶段义务](条文补录501.lean#L15) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 34 条 · 责令事项核对](条文补录2601.lean#L12) · [第 35 条 · 责令事项核对](条文补录2601.lean#L26) · [第 36 条 · 罚款区间](条文补录001.lean#L14) · [第 37 条 · 罚款区间](数值规则.lean#L11) · [第 38 条 · 另有规定转致核对](条文补录3301.lean#L12) · [39](梅州市农村生活垃圾管理条例.lean#L77) · [第 40 条 · 施行日](条文补录14201.lean#L14) |
+| [梅州市制定地方性法规条例](原文/梅州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d4101921c7f71096336) | 75 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 10 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 11 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 12 条 · 报告报送要求](条文补录2401.lean#L11) · [第 13 条 · 阶段义务](条文补录501.lean#L28) · [第 14 条 · 明确事项核对](条文补录3001.lean#L12) · [第 15 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 16 条 · 制定编制主体](条文补录2201.lean#L51) · [第 17 条 · 报告报送要求](条文补录2401.lean#L24) · [第 18 条 · 职责分工事项](条文补录801.lean#L41) · [第 19 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L100) · [第 21 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 23 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 24 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 27 条 · 并列行为核对](条文补录2301.lean#L26) · [第 28 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 30 条 · 派员职责核对](条文补录2801.lean#L39) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 36 条 · 过半数](条文补录101.lean#L13) · [第 37 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 39 条 · 并列行为核对](条文补录2301.lean#L40) · [第 40 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 41 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 42 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 43 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 44 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 45 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 46 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 48 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 49 条 · 派员职责核对](条文补录2801.lean#L52) · [第 50 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 51 条 · 阶段义务](条文补录501.lean#L41) · [第 52 条 · 听取职责核对](条文补录2801.lean#L65) · [第 53 条 · 报告报送要求](条文补录2401.lean#L37) · [第 54 条 · 报告报送要求](条文补录2401.lean#L50) · [55](梅州市制定地方性法规条例.lean#L13) · [第 56 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 57 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 58 条 · 过半数](条文补录101.lean#L26) · [第 59 条 · 可选决策程序](条文补录3101.lean#L68) · [第 60 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 61 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 62 条 · 相邻行为分别核对可选行为与可选行为](条文补录17701.lean#L12) · [第 63 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 64 条 · 条件义务](条文补录401.lean#L54) · [第 65 条 · 日数余量](条文补录001.lean#L27) · [第 66 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 67 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 68 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 70 条 · 过半数](条文补录101.lean#L41) · [第 72 条 · 日数余量](条文补录001.lean#L40) · [第 73 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 74 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 75 条 · 施行日](条文补录14201.lean#L28) |
+| [梅州市客家围龙屋保护条例](原文/梅州市客家围龙屋保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc1d76e5f282a) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L37) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 指定主体实际经办的核对](条文补录14402.lean#L10) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 7 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 8 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L10) · [第 9 条 · 义务](行为规范001.lean#L23) · [第 10 条 · 主体权利行使](条文补录901.lean#L25) · [11](梅州市客家围龙屋保护条例.lean#L11) · [第 12 条 · 前置时点下的义务记录](条文补录12301.lean#L13) · [13](梅州市客家围龙屋保护条例.lean#L28) · [第 14 条 · 条件履责分支核对](条文补录3701.lean#L54) · [15](梅州市客家围龙屋保护条例.lean#L44) · [第 16 条 · 义务](行为规范001.lean#L27) · [第 17 条 · 层级履行核对](条文补录4701.lean#L103) · [第 18 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 19 条 · 分项义务](条文补录301.lean#L54) · [第 20 条 · 并列义务](条文补录401.lean#L145) · [第 21 条 · 适应关系核对](条文补录2701.lean#L51) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 23 条 · 前件合读与禁止行为](条文补录15301.lean#L47) · [第 24 条 · 机构身份与可选事项记录](条文补录13401.lean#L10) · [25](梅州市客家围龙屋保护条例.lean#L58) · [第 26 条 · 清单义务适用](条文补录2001.lean#L13) · [第 27 条 · 可选行为记录](条文补录9901.lean#L12) · [第 28 条 · 条件义务](条文补录401.lean#L158) · [第 29 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 30 条 · 鼓励职责核对](条文补录2801.lean#L78) · [第 31 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 32 条 · 适用语境与选择办理](条文补录14403.lean#L28) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 35 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 36 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 37 条 · 禁止](行为规范001.lean#L31) · [第 39 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 40 条 · 罚款上限](条文补录101.lean#L55) · [第 41 条 · 同版引款前件](条文补录10201.lean#L12) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 44 条 · 施行日](条文补录14401.lean#L14) |
+| [梅州市客家菜传承发展促进条例](原文/梅州市客家菜传承发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187f91382d41f6c) | 21 | [1](梅州市客家菜传承发展促进条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L77) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 4 条 · 阶段义务](条文补录501.lean#L67) · [第 5 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 10 条 · 各级职责](条文补录701.lean#L53) · [第 11 条 · 层级履行核对](条文补录4701.lean#L118) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 13 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 15 条 · 义务](行为规范001.lean#L118) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L125) · [17](梅州市客家菜传承发展促进条例.lean#L25) · [第 18 条 · 按项核对可选方式](条文补录9301.lean#L80) · [第 19 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 20 条 · 鼓励事项](条文补录1501.lean#L110) · [第 21 条 · 施行日](条文补录001.lean#L110) |
+| [梅州市文明行为促进条例](原文/梅州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01843655b7f92ab3) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L93) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L110) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 6 条 · 村居委员会职责](条文补录701.lean#L66) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 9 条 · 两项措施逐项核对](条文补录10401.lean#L164) · [10](梅州市文明行为促进条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L125) · [第 12 条 · 义务](行为规范001.lean#L129) · [13](梅州市文明行为促进条例.lean#L26) · [第 14 条 · 首项核对办理规定](条文补录17501.lean#L12) · [第 15 条 · 分句条件义务](条文补录601.lean#L79) · [16](梅州市文明行为促进条例.lean#L47) · [17](梅州市文明行为促进条例.lean#L70) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 19 条 · 首项核对办理规定](条文补录17501.lean#L33) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 22 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L29) · [第 23 条 · 首项核对政策支持](条文补录17501.lean#L54) · [第 24 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 26 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 27 条 · 按项核对政策支持](条文补录9301.lean#L148) · [第 28 条 · 义务](行为规范001.lean#L133) · [第 29 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 33 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 34 条 · 施行日](条文补录001.lean#L123) |
+| [梅州市暴雨灾害预警与响应条例](原文/梅州市暴雨灾害预警与响应条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a76676ed0004d) | 43 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L132) · [第 4 条 · 加强工作](条文补录1701.lean#L90) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [6](梅州市暴雨灾害预警与响应条例.lean#L11) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 8 条 · 并列三项任务](条文补录1101.lean#L104) · [第 9 条 · 明示途径核对](条文补录2701.lean#L64) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 11 条 · 分句条件义务](条文补录601.lean#L92) · [第 12 条 · 层级履行核对](条文补录4701.lean#L133) · [第 13 条 · 义务](行为规范001.lean#L140) · [第 14 条 · 村居委员会职责](条文补录701.lean#L79) · [15](梅州市暴雨灾害预警与响应条例.lean#L25) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 17 条 · 周期办理](条文补录1201.lean#L104) · [第 18 条 · 义务](行为规范001.lean#L144) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [20](梅州市暴雨灾害预警与响应条例.lean#L40) · [第 21 条 · 义务](行为规范001.lean#L148) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 23 条 · 义务](行为规范001.lean#L152) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 25 条 · 并列行为核对](条文补录2301.lean#L82) · [第 26 条 · 直接负责事项](条文补录801.lean#L71) · [第 27 条 · 义务](行为规范001.lean#L156) · [第 28 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 29 条 · 义务](行为规范001.lean#L160) · [第 30 条 · 并列两项任务](条文补录1101.lean#L117) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 32 条 · 分句条件义务](条文补录601.lean#L105) · [第 33 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 34 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 35 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 39 条 · 任一情形](条文补录001.lean#L136) · [40](梅州市暴雨灾害预警与响应条例.lean#L60) · [第 41 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L119) |
+| [梅州市森林火源管理条例](原文/梅州市森林火源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01892e1b7cc1542b) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [2](梅州市森林火源管理条例.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 5 条 · 村居委员会职责](条文补录701.lean#L92) · [第 6 条 · 义务](行为规范001.lean#L167) · [第 7 条 · 并列义务](条文补录401.lean#L171) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L103) · [9](梅州市森林火源管理条例.lean#L25) · [第 10 条 · 并列义务](条文补录401.lean#L184) · [第 11 条 · 各级职责](条文补录701.lean#L105) · [第 12 条 · 主体权利行使](条文补录901.lean#L38) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L118) · [14](梅州市森林火源管理条例.lean#L43) · [第 15 条 · 禁止行为](条文补录001.lean#L155) · [16](梅州市森林火源管理条例.lean#L59) · [17](梅州市森林火源管理条例.lean#L73) · [18](梅州市森林火源管理条例.lean#L94) · [第 19 条 · 并列公开核对](条文补录2301.lean#L96) · [第 20 条 · 义务与禁止](条文补录601.lean#L131) · [21](梅州市森林火源管理条例.lean#L112) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 23 条 · 层级履行核对](条文补录4701.lean#L148) · [第 24 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 25 条 · 罚款区间](条文补录001.lean#L175) · [第 26 条 · 罚款区间](数值规则.lean#L47) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L91) · [28](梅州市森林火源管理条例.lean#L126) · [第 29 条 · 施行日](条文补录14201.lean#L56) |
+| [梅州市红色资源保护条例](原文/梅州市红色资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017692dca32414ef) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L209) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 加强工作](条文补录1701.lean#L142) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 会同职责核对](条文补录2801.lean#L104) · [第 8 条 · 制定编制主体](条文补录2201.lean#L116) · [第 9 条 · 禁止](行为规范001.lean#L196) · [第 10 条 · 登记备案要求](条文补录2401.lean#L63) · [第 11 条 · 数量下限](条文补录101.lean#L78) · [12](梅州市红色资源保护条例.lean#L11) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 14 条 · 期限余量](数值规则.lean#L73) · [第 15 条 · 义务](行为规范001.lean#L200) · [第 16 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 17 条 · 并列两项任务](条文补录1101.lean#L156) · [18](梅州市红色资源保护条例.lean#L25) · [第 19 条 · 义务](行为规范001.lean#L204) · [第 20 条 · 前件合读与禁止行为](条文补录15301.lean#L155) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [22](梅州市红色资源保护条例.lean#L50) · [第 23 条 · 分项禁止](条文补录301.lean#L225) · [第 24 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [25](梅州市红色资源保护条例.lean#L64) · [第 26 条 · 分项义务](条文补录301.lean#L248) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 28 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 29 条 · 条件义务](条文补录401.lean#L223) · [第 30 条 · 及时办理](条文补录1201.lean#L130) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 32 条 · 免费办理](条文补录1201.lean#L143) · [第 33 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 34 条 · 鼓励事项](条文补录1501.lean#L138) · [第 35 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L50) · [第 36 条 · 条件许可行为](条文补录901.lean#L51) · [第 37 条 · 分句条件义务](条文补录601.lean#L196) · [第 38 条 · 层级履行核对](条文补录4701.lean#L163) · [第 39 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 43 条 · 同版引款前件](条文补录10201.lean#L30) · [第 44 条 · 施行日](条文补录001.lean#L232) |
+| [梅州市优化要素配置促进创新创业条例](原文/梅州市优化要素配置促进创新创业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c4fdeea5b3509) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 并列四项任务](条文补录1101.lean#L52) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 并列两项任务](条文补录1101.lean#L65) · [第 7 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 8 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L38) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 14 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 义务](行为规范001.lean#L46) · [第 17 条 · 鼓励事项](条文补录1501.lean#L26) · [第 18 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 19 条 · 层级履行核对](条文补录4701.lean#L43) · [第 20 条 · 义务](行为规范001.lean#L50) · [第 21 条 · 支持职责核对](条文补录2801.lean#L26) · [第 22 条 · 义务](行为规范001.lean#L54) · [第 23 条 · 义务](行为规范001.lean#L58) · [第 24 条 · 义务](行为规范001.lean#L62) · [第 25 条 · 义务](行为规范001.lean#L66) · [第 26 条 · 鼓励事项](条文补录1501.lean#L40) · [第 27 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 29 条 · 义务](行为规范001.lean#L70) · [第 30 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 31 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 32 条 · 义务](行为规范001.lean#L74) · [第 33 条 · 各级职责](条文补录701.lean#L14) · [第 34 条 · 开展活动](条文补录1701.lean#L25) · [第 36 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 37 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 38 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 39 条 · 开展活动](条文补录1701.lean#L38) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 42 条 · 制度建设动作核对](条文补录7201.lean#L26) · [第 43 条 · 分句条件义务](条文补录601.lean#L27) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 45 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 46 条 · 责令改正事项核对](条文补录8901.lean#L11) · [47](施行日期.lean#L1) |
+| [梅州市城市市容和环境卫生管理条例](原文/梅州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dcad152025b4f) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 8 条 · 两项措施逐项核对](条文补录10401.lean#L107) · [第 9 条 · 鼓励事项](条文补录1501.lean#L54) · [第 10 条 · 适用语境与行使权利](条文补录13801.lean#L28) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 12 条 · 义务与禁止](条文补录601.lean#L66) · [第 13 条 · 办理管理主体](条文补录2201.lean#L64) · [第 14 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 15 条 · 分项义务](条文补录301.lean#L14) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 18 条 · 明确要求的前件与履行记录](条文补录17201.lean#L12) · [第 19 条 · 条件义务](条文补录401.lean#L67) · [第 20 条 · 禁止](行为规范001.lean#L107) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 22 条 · 层级履行核对](条文补录4701.lean#L73) · [第 23 条 · 批准或同意等前提](条文补录501.lean#L54) · [第 24 条 · 条件义务](条文补录401.lean#L80) · [第 25 条 · 及时办理](条文补录1201.lean#L65) · [第 26 条 · 鼓励事项](条文补录1501.lean#L82) · [第 27 条 · 条件义务](条文补录401.lean#L93) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 29 条 · 条件义务](条文补录401.lean#L106) · [第 30 条 · 禁止行为](条文补录001.lean#L53) · [第 31 条 · 标准规范核对](条文补录1401.lean#L26) · [第 32 条 · 禁止行为](条文补录001.lean#L72) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 35 条 · 并列行为核对](条文补录2301.lean#L54) · [第 36 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 37 条 · 禁止行为](条文补录001.lean#L89) · [第 38 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 39 条 · 条件义务](条文补录401.lean#L119) · [第 40 条 · 及时办理](条文补录1201.lean#L78) · [第 41 条 · 并列义务](条文补录401.lean#L132) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 43 条 · 义务](行为规范001.lean#L111) · [第 44 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 45 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 46 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 47 条 · 并列行为核对](条文补录2301.lean#L68) · [第 48 条 · 配套单阶段核对](条文补录5601.lean#L11) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 50 条 · 普遍禁止](条文补录701.lean#L40) · [第 51 条 · 层级履行核对](条文补录4701.lean#L88) · [第 52 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 53 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 54 条 · 加强工作](条文补录1701.lean#L77) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 56 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 58 条 · 组织实施主体](条文补录2201.lean#L77) · [第 59 条 · 罚款区间](数值规则.lean#L24) · [第 60 条 · 责令事项及前提核对](条文补录14801.lean#L11) · [第 61 条 · 施行日](条文补录14201.lean#L42) |
 | [梅州市河道采砂管理条例](原文/梅州市河道采砂管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bde46ea0b659e) | 27 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 分项义务](条文补录301.lean#L148) · [第 4 条 · 并列两项任务](条文补录1101.lean#L130) · [第 6 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 9 条 · 条件义务](条文补录401.lean#L197) · [第 10 条 · 组织实施主体](条文补录2201.lean#L90) · [第 11 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 12 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 14 条 · 数量上限](条文补录101.lean#L66) · [第 15 条 · 日数余量](条文补录001.lean#L191) · [第 16 条 · 义务](行为规范001.lean#L174) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 18 条 · 条件下的义务与禁止](条文补录601.lean#L157) · [第 19 条 · 期限余量](数值规则.lean#L60) · [第 20 条 · 并列义务](条文补录401.lean#L210) · [第 21 条 · 并列行为核对](条文补录2301.lean#L110) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 23 条 · 义务与禁止](条文补录601.lean#L183) · [第 24 条 · 列举情形之一](条文补录301.lean#L174) · [第 26 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 27 条 · 施行日](条文补录001.lean#L206) |
 | [梅州市海绵城市建设管理条例](原文/梅州市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018bb71bc5ab0d75) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L193) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 开展活动](条文补录1701.lean#L116) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 9 条 · 规划方案核对](条文补录1401.lean#L39) · [第 10 条 · 明确事项核对](条文补录3001.lean#L25) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L183) · [第 13 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 14 条 · 可选行为记录](条文补录9901.lean#L31) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 17 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 18 条 · 义务](行为规范001.lean#L181) · [第 19 条 · 制定编制主体](条文补录2201.lean#L103) · [第 21 条 · 依规办理核对](条文补录3801.lean#L12) · [第 22 条 · 禁止](行为规范001.lean#L185) · [第 23 条 · 鼓励事项](条文补录1501.lean#L124) · [第 24 条 · 加强工作](条文补录1701.lean#L129) · [第 25 条 · 并列三项任务](条文补录1101.lean#L143) · [第 26 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 28 条 · 及时办理](条文补录1201.lean#L117) · [第 29 条 · 义务](行为规范001.lean#L189) · [第 30 条 · 本法规术语与完整定义的双向比对](条文补录15001.lean#L12) · [第 31 条 · 施行日](条文补录001.lean#L219) |
 | [梅州市青少年足球发展促进条例](原文/梅州市青少年足球发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019429d200022c69) | 45 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L268) · [第 3 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 4 条 · 职责分工事项](条文补录801.lean#L116) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 6 条 · 并列三项任务](条文补录1101.lean#L169) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L142) · [第 8 条 · 鼓励事项](条文补录1501.lean#L152) · [第 9 条 · 制度建立和完善分项核对](条文补录7201.lean#L56) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 12 条 · 并列行为核对](条文补录2301.lean#L124) · [第 13 条 · 清单义务适用](条文补录2001.lean#L27) · [第 14 条 · 按项核对列明工作](条文补录9301.lean#L165) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L202) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L221) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L240) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 23 条 · 加强工作](条文补录1701.lean#L155) · [第 24 条 · 支持事项](条文补录1501.lean#L166) · [第 25 条 · 会同机构与办理环节](条文补录7501.lean#L41) · [第 26 条 · 义务](行为规范001.lean#L211) · [第 27 条 · 并列三项任务](条文补录1101.lean#L182) · [第 28 条 · 支持事项](条文补录1501.lean#L180) · [第 29 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 30 条 · 支持事项](条文补录1501.lean#L194) · [第 31 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 32 条 · 鼓励事项](条文补录1501.lean#L208) · [第 33 条 · 并列三项任务](条文补录1101.lean#L195) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 35 条 · 会同机构与办理环节](条文补录7501.lean#L56) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 37 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 38 条 · 义务](行为规范001.lean#L215) · [第 39 条 · 并列两项任务](条文补录1101.lean#L208) · [第 40 条 · 义务](行为规范001.lean#L219) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 42 条 · 支持事项](条文补录1501.lean#L222) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 44 条 · 义务](行为规范001.lean#L223) · [第 45 条 · 施行日](条文补录001.lean#L245) |

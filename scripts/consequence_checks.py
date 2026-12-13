@@ -87,6 +87,39 @@ def response_select(text):
         r=response_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+# 仅取段首的处置分支，完整保留前置事实及明示的责任主体。记录不代替裁量或数额计算。
+RESULT_LABEL={m:'明列前提下的'+v for m,v in LABEL.items()}
+RESULT_KINDS=set(RESULT_LABEL.values())
+KINDS.update(RESULT_KINDS)
+def result_parse(q):
+    if not 12<=len(q)<=340 or q[-1] not in '。；' or q.count('的，')!=1:return
+    if any(p.search(q) for p in (SKIP,EXTRA,FILTER)):return
+    if re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff“”]|\.mark|PAGE|http|�|[：:;。；]|[（(][一二三四五六七八九十0-9]+[)）]|'
+                 '武装|枪|武器|护具|刀具|猎具|狩猎|射击|管制器具|弹药|火药|烟花|爆炸|爆破|弹弓|民兵|军事|防空|军|作战|民防|警械|袭击|伤害|警|反恐|暴力|破坏.*设施|安全检查|安防|安检|防范系统|技术防范|预警|防护|监控|治安|防盗|安保|侦查|涉密|机密|网络安全|攻击|'
+                 '有害生物|消杀|病毒|实验|样本|标本|试剂|诊疗|临床|血液|感染|基因|病原|采集|繁育|防疫|传染|疫情|免疫|生物制品|病虫|药品|毒品|消防|火灾|危险物品|疫病|疫苗|试验|病毒|畜禽|病害|物种入侵|血站|消毒|杀菌|生物技术|遗传|菌种|检疫|野生动物|危化|危险化学品|病媒|'
+                 '所称|本款|前款|前条|前项|以上行为|上述|有下列|之一|下列|后款|以下情形|除外|但是|不再|不应当|免于|暂缓|不适用|尚未履行|除.*外|免予|不予|不追究|免除|不承担|减轻|从轻|从重|不处罚|可以不|不得|是否|另有|例外|不服|须经|异议|拒绝接受|未依法处理|不受.*限制|否则',q[:-1]):return
+    left,_,right=q[:-1].partition('的，')
+    left+='的'
+    if len(left)<6 or len(right)<5 or not all(balanced(p) for p in (left,right)):return
+    if re.search('^[并又但或也]|^(?:尚不构成犯罪|构成犯罪|情节严重|造成损失|逾期不改正|造成严重后果|拒不改正|逾期未改正|应当|经查证属实|对于|按照前|依照前)|以上的罚款|免于|予以|责令|给予处分|应当由|处罚决定|决定书|依法处理|给予处罚|有下列|经许可|可以由|有权|，并处|另行处理',left):return
+    if re.search('^([，的或及并]|可以不)|^(?:应当报告|经|在|报|自|以|除|申请|如|其他|因|其有|有人|建议|涉嫌)|方可|依法申请|，(?:若|除|情节|有|但|由|责令|可以|应当|造成|给|对于|对|并|逾期|处|未|不|依法|经|拒|构成|没收|从|同时|仍|视)|后，|前，|时，|的，|给予.*处分.*罚款|[的后前和及或与、，]$',right):return
+    if re.search('赔偿',right) and '损失' in q:mode='compensate'
+    elif re.search('给予.*处分|予以.*处分|依法处分',right):mode='discipline'
+    elif re.search('责令.{0,49}(?:改正|限期|整改|停止|退回|返还|恢复|拆除|补办|清除|退还|纠正|改进|补偿|退赔|履行)',right):mode='rectify'
+    elif re.search('罚款|依法处罚|予以处罚|给予.*处罚|给予.*行政处罚|没收违法所得',right):mode='impose'
+    elif re.search('承担.{0,9}责任|追究.{0,10}责任',right):mode='liability'
+    elif re.search('(?:按照|依照|依据|根据|适用).*(?:规定|办法|条例|法》).*(?:办理|处理|执行|实施|追究|处罚|处置)$',right):mode='refer'
+    else:return
+    return RESULT_LABEL[mode],mode,left,right,''
+
+def result_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for s in body.split('。')[:-1]:
+        q=s.split('；',1)[0]+('；' if '；' in s else '。')
+        if body.count(q)!=1:continue
+        r=result_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ConsequenceChecks
 
 /- 只核实地方条文首个分支的办理记录。分号以后的其他分支留原文供另查。
@@ -99,7 +132,7 @@ open LocalLaw.ConsequenceChecks
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,left,right,tail=response_parse(quote) if kind in BRANCH_KINDS else parse(quote)
+    typ,mode,left,right,tail=result_parse(quote) if kind in RESULT_KINDS else response_parse(quote) if kind in BRANCH_KINDS else parse(quote)
     assert typ==kind and quote==left+'，'+right+('；'+tail if tail else '')+quote[-1] and quote[-1] in '。；'
     rest=', '.join('.pending' if mode in modes else '.documented' for modes in (('refer',),('compensate',),('discipline','impose','liability')))
     return f'''def check_{tag} : Rule :=

@@ -37,6 +37,48 @@ def select(text):
         q=s+'。'
         r=parse(q)
         if r and x.count(q)==1:return [r[0],q,list(map(len,r[2:]))]
+# 仅处理可独立复查的民事、行政和公共事务分句，技术性细节另由人工甄别。
+REVIEW_ONLY=re.compile(
+    r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff\[\]{}]|\.mark|PAGE|http|�|[：:;。；]|[（(][一二三四五六七八九十0-9]+[)）]|'
+    r'武器|刀具|枪|弹药|火药|爆炸|爆破|武装|弩|射击|持刀|武力|军|战时|军用|防空|民兵|战备|警用|装备使用|狩猎|猎捕|猎具|警械|杀伤|暴力|袭击|制暴|烟花|治安防范|保卫|警戒|反恐|安检|防护|安防|安全防范|安全检查|防盗|预警系统|报警|监视|监控|消防设施|涉密|侦查|凭证|密码|侵入|破解|漏洞|网络安全|窃取|技术防范|检测系统|危化品|危险化学品|事故处置|危险物品|'
+    r'疫情|疫（菌）|药品生产|防疫|防控操作|采供血|动物诊疗|免疫接种|制备|医疗救治|繁育|养殖场|培育技术|处置流程|工艺流程|疫苗|无害化处理|人工增殖|生物实验|处方|微生物|病原|生物制品|基因|病毒|采血|试验室|细胞|毒株|菌种|防疫|检疫|感染|疫情|检验方法|麻醉|有害生物|饲养实验|育种|病虫|传染|细菌|血液|血浆|血站|医疗操作|动物诊疗|病害|繁殖|临床|制剂|样本|实验|技术规范|动物疫|标本|毒品|制毒|繁育|消杀|消毒|免疫|采样|生物技术|采集血|医疗技术|养殖技术|试剂|兽医|种质|药剂|采集样|防治技术|遗传|防控技术|动植物检|生产工艺')
+def review_segment(q):
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,FILTER,EXTRA
+    return (q[-1] in '。；;' and 8<=len(q)<=342 and balanced(q)
+            and not any(p.search(q[:-1]) for p in (SKIP,FILTER,EXTRA,REVIEW_ONLY)))
+
+FRAME_LABEL={m:'明确要求的'+v for m,v in LABEL.items()}
+FRAME_KINDS=set(FRAME_LABEL.values())
+KINDS.update(FRAME_KINDS)
+FRAME_TOKEN=re.compile(r'应当|必须')
+def frame_parse(q):
+    from scoped_acts import balanced
+    if not review_segment(q) or len(FRAME_TOKEN.findall(q))!=1:return
+    if re.search('允许必须|必须且|必须的|必须具备的|仍需|如必须|认为必须|如应当|可以预见|必须经.*批准的|不属于|符合.*必须的|不需要|未经批准|必须经过.*方|认为.*应当|有权|可以|不得|禁止|严禁|例外|但|所称|是指|视为|另有|不适用|除外|不受.*限制|免予|不予|不应当|未经|无需|未按|违反|违法|责任追究|不履行|未履行|减轻|刑事|免于|不需要|不必|拒绝|不按|不遵守|是否|下列|前款|前条|前项|前述|上述|本条第|本款|本项|裁定|情形之一|免除|才能|方可|所谓|以下简称|除.*外|批准的除外|应当.*的情形|认为应当|须由|未依法|未依照|未依|拒不|应当知道|应当具有的|应当履行的|所列|否则|不符合|，则|违者|以后可以|的除外|法律责任|责令|罚款|处罚',q):return
+    m=FRAME_TOKEN.search(q)
+    pre,op,body=q[:m.start()],m[0],q[m.end():-1]
+    if not 2<=len(pre)<=210 or not 3<=len(body)<=226 or not balanced(pre) or not balanced(body):return
+    if re.search(r'^(?:除|但|上述|未|对未|并|既|另|仅|同样|或|即使|仍|其中|其他.*规定的，|已按|是|也|同时，|另有|不按|非经|因不|不依|凡未|以免|没有|前|如未)|'
+                 r'(?:不|认定|认为|同意|说明|确定|属于|要求|决定|表示|规定|应|未|已|的|提供|按照|根据|以|通过|当|即|被|所|依|在|或者|内容|依据|有|向|对|规定的|由|据|为|处理|各|从|依法|及|与|和|于|指|是|规定为|知道|包括|无须|非|是否|，并|确认|其|因|建议|准予|提出|督促|需要|解释|委托|交由|依照|明知|系|及其|只|且|或|若|有关|个|经|办理|告知|明确|妨碍|担任|拒不|称|，或|，又)$|'
+                 r'强令|应否|条件之一|明知|要求.*机关|自愿|是指|表示.*意愿|解释为|，其内容|决定是否|纳入.*范围的|有下列|作出.*决定的|经审查认为|为防止|申请人认为|拟订.*草案时.*认为|依法必须|所载|法律规定|经核实认为|相当于|不作为|规定必须',pre):return
+    if re.search(r'^(?:的|，|、|和|或|以及|由其决定|予以免除|同时符合|其中|性|不得|另|下列|以下|是指|由下|具备的|提交的|依前|在前|予以认定为|履行的|需要|予以.*的，)|'
+                 r'(?:的|，|和|及|或者|与|等|或|、|为|日期之前|情形下|之内|范围内|时|情况时|前|后|期间|以后|之前|情形|的期限|的事项|的情形|的行为|的内容|的标准|的要求|的条件|的职责|各项规定的|的范围|的项目|的材料)$|'
+                 r'的，|时，|后，|前，|，(?:由|否则|应|但|未|或者|如|其余|还需|另|有权|视为|所需|也可|报经|则|对拒|市人民|省人民|县级|具体|前款|不得|可|同级|任何|本|以上|除|其他|该|相关部门|当事人|申请人|若|其所|其有|对于|并由|其主|不再|其他|有下|有关部门)|履行.*义务的|不免除|不再|适用本|的责任由|的单位和个人|的人员|的除外',body):return
+    if pre.count('的，')>1 or pre.count('时，')>1:return
+    if '的，' in pre:mode='condition'
+    elif re.search('时，|之前，|以后，|后，|前，|期间，|期限内，|过程中，|时$|期间$',pre):mode='event'
+    else:mode='subject'
+    return FRAME_LABEL[mode],mode,pre,op,body
+
+def frame_select(text):
+    if '应当' not in text and '必须' not in text:return
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',x):
+        if not FRAME_TOKEN.search(q) or x.count(q)!=1:continue
+        r=frame_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.DutyEvidence
 
 /- 本句按同一事项和原文完整要求核对支持与反向记录。外部核对主体、条件、例外和材料含义，
@@ -51,7 +93,8 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    typ,mode,pre,op,body=parse(quote)
+    typ,mode,pre,op,body=frame_parse(quote) if kind in FRAME_KINDS else parse(quote)
+    assert pre+op+body+quote[-1]==quote
     assert kind==typ
     a,b=('frameAbsent','pending') if mode=='event' else ('supports','supports')
     c,d=('frameAbsent','pending') if mode=='condition' else ('supports','supports')

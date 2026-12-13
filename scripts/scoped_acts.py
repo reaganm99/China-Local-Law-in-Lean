@@ -303,6 +303,100 @@ def unit_select(text):
             r=unit_parse(fragment)
             if r:return [r[0],fragment,list(map(len,r[2:]))]
 
+# 同一句中的明确主体与整组行为。保留内部并列、顺序、数量和时限，需在同一事项下外部核实。
+GROUP_ACT_LABEL={k:'同一主体整组行为的'+v for k,v in NAMES.items()}
+GROUP_ACT_KINDS=set(GROUP_ACT_LABEL.values())
+KINDS.update(GROUP_ACT_KINDS)
+GROUP_PARTY=re.compile(
+    r'(?:人民政府|部门|机关|单位|个人|企业|组织|机构|委员会|工作委员会|办公室|代表|代表团|主席团|会议|召集人|主持人|工作人员|管理人员|公务员|经营者|使用者|管理者|所有者|经营户|'
+    r'村民|成员|居民|公民|业主|经营单位|协会|团体|公司|团体|管理人|学校|学生|家长|劳动者|申请人|申请单位|申请者|建设者|服务者|当事人|监护人|'
+    r'中心|法院|检察院|工会|联合会|职工|社会公众|代表大会|代表小组|人大常委会|负责人|街道办事处|主任|专门委员会|承办方|申请方|承办人|'
+    r'承租人|出租人|管理局|历史文化名城|有关各方|图书馆|博物馆|档案馆|权利人|所有权人|使用权人|责任人|执行人|代理人|村委会|居委会|行为人|消费者|建设方)$')
+GROUP_BAD=re.compile(
+    r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff“”]|\.mark|PAGE|http|�|[：:;。；]|[（(][一二三四五六七八九十0-9]+[)）]|'
+    r'[\[\]{}]|，其依法|，其合法|，其所|，其余|，其他|，并由|，应由|，应按照|，由其|执法设备|治安|民防|射击|防控系统|生产技术|药物|人工影响|技术方案|检测方法|违法犯罪|机密|非法进入|危险物质|涉密|侵入|警|暴力|伤害|军事|枪|射击|武装|武器|狩猎|捕杀|防空|战时|火药|爆炸|爆破|烟花|弹药|暴恐|安检|安防|安保|军|安置炸|袭击|技术防范|查验设备|安全检查|监控|警戒|反恐|'
+    r'恐怖|安保|消防|火灾|事故应急|危险品|危险化学品|毒品|保护装置|应急预案|抢险|试验|生物安全|病毒|标本|样本|病虫|传染|病原|化验|实验|有害生物|采样|检疫|细菌|'
+    r'检测技术|生物技术|药品|病媒|防疫|细胞|遗传|菌种|药物|感染|血液|畜禽|繁殖|转基因|防治技术|医学|农药|诊疗|消毒|疫情|消杀|临床|医疗|病害|动物疫|'
+    r'不应|不可以|本条规定|免于|违背|不得不|是否|不再|如有|但|另有|所谓|之一|视为|认定为|未经|除外|情形下|下列|前款|除非|宣称|例外|明确要求|方可|才可|是否|处罚|罚款|责令|刑事|未按|拒不|不履行|未履行|以外的|违者|的除外|否则|禁止性|违纪|违反|未依法|未依照|报告称|有关规定的，')
+def group_act_parse(q):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if q[-1] not in '。；;' or GROUP_BAD.search(q[:-1]) or any(p.search(q) for p in (SKIP,EXTRA,FILTER)):return
+    marks=list(WORD.finditer(q))
+    if len(marks)!=1:return
+    m=marks[0]
+    pre,op,act=q[:m.start()],m[0],q[m.end():-1]
+    if not 3<=len(pre)<=192 or not 4<=len(act)<=230 or op not in ('可以','应当','不得','必须','有权'):return
+    if re.search('^(?:不|而非|但|除|仅指|未按|无|未经|要求|针对|鼓励|通知|对未|构成|是指|其余|并不|定义|前述|所谓|其中)|未按|未依|督促|声称|，除|提议|内容为|告知|决定是否|要求其|[^，]认为|是指|说明|属于|含义|明确规定|所称|拒绝|曾经|通知.*单位|授权|表明|以下简称|责成|其他不|不得不|规定为',pre):return
+    if re.search(r'^(?:[，。；、的或及且和]|不再|不予|无需|性|属|利|人|证|内容|所列|的行为)|[的和及或与、，]$|规定的事项$|之日起$|期间$|以前$|之后$|之前$|之一$|的情形$|，(?:如|若|可由|由|否则|其中|则|但|各级|其他|该|因|经|具体|不予|尚未|有关部门|相关部门|对于|前款|其余|市人民|县级|省人民|需|符合|并由|本条|包括|其所在|常务委员会|同级人民|主要负责人|公民|有关单位|当事人|申请人|任何|另|属于)|的，|时，|后，|前，|适用本|符合以下|所指|另行规定|按照.*处理的',act):return
+    context,_,party=pre.rpartition('，')
+    if not party and context:party=context.rpartition('，')[-1]
+    if not GROUP_PARTY.search(party) or len(party)>95:return
+    if re.search('提交|要求|规定|组成|确认|收到|移交|属于|责成|监督检查|协商|报送|通知|告知|组织召开|委托|认为|批准|责令|安排|选举|提交|委派|督促|报请|答复|召集|审议|给予|支持|不得|办理|有关的.*事项|征求|提请|参加|发表|协助|审查|通过|交付|提出|列为|派出|责成|作出|作为|向.*报告|认为|委任|决定|指导|收取|确认|同意|授权|接受|申请.*批准|因其|要求|遵守|认定|确定|^对|^在|^将|^经|^由|^向|^为|^对于|^从|^随|^依照|^按照|^根据|^责成',party):return
+    if not all(balanced(z) for z in (context,party,act)):return
+    return GROUP_ACT_LABEL[OPS[op]],OPS[op],context,'' if pre.endswith('，') else party,op,'',act
+
+def group_act_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',body):
+        if body.count(q)!=1:continue
+        r=group_act_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
+
+CLAUSE_LABEL={m:'完整引文语境下的'+s for m,s in NAMES.items()}
+CLAUSE_KINDS=set(CLAUSE_LABEL.values())
+KINDS.update(CLAUSE_KINDS)
+CLAUSE_BLOCK=re.compile(
+    '处置方法|技术方法|技术参数|破坏.*设施|隐蔽|通讯设备|预警|管制器具|采集|隐匿|涉警|警察|警务|警卫|恐怖|现场处置|处置技术|作业规程|配备.*器材|弹|执勤|防御|防范措施|装备|生产技术|防治方法|人工繁育|试验示范|技术要求|有害物质|检验规程|处方|抽样|活体|菌类|接种|生物制|繁育|有害生物|消杀|种苗|临床|诊疗|处方|抢救|存储装置|疫（菌）|疾病诊断|防火设施|应急处置|技术规程|侦察|监测设施|有毒有害|危险源|'
+    '是否|不得不|不可以|不应当|不必|无须|无需|不得已|以外的|没有必要|本款|免于|减轻|依法必须|例外|除外|但书|不适用|不予|不再|另有|非经|下列|所称|是指|定义为|前述|以下简称|有权利|所有权|有权属|所禁止|禁止性|批准的除外|认为必须|允许必须|必须且|应当认定为|应当履行的|应当知道|知道或者|以免|认为应当|属于.*的情形|不履行|未履行|未依法|未按照|未按|依法应当.*的，|应当承担的|不符合.*的除外|禁止.*的除外|依法不得.*的|未依|表明|不承担|制止.*行为的|并非|可以不|可以免于|免予|不应|不受.*限制|是否|方可|才可|才能|，否则|行政处罚决定|免除|拒不|尚未|责令|须经.*同意的|罚款|处罚决定|予以行政处罚|刑事责任|给予处分|有权.*的机关|禁止的行为|不禁止|视为|规定必须')
+CLAUSE_JOIN=re.compile(
+    r'^(?:但是|但|并不得|并可以|并应当|并必须|不得|禁止|严禁|必须|应当|也可以|还可以|可以|同时应当|同时不得|同时可以|也应当|还应当|有权|'
+    r'(?:相关|有关|其他|同级|上级|相应|该|本)?(?:[^，。；;]{2,28})(?:人民政府|政府|单位|申请人|企业|会议|机构|组织|经营者|权利人|代表|主管部门|部门|常委会|大会|委员会|机关|管理人|所有人|个人|当事人|业主|使用人|所有者|用人单位|学校|经营管理者|公民|居民|法院)(?:应当|不得|有权|必须|可以))')
+def clause_parse(q):
+    from duty_evidence import review_segment
+    if not review_segment(q if q[-1]!='，' else q[:-1]+'。') or CLAUSE_BLOCK.search(q):return
+    marks=list(WORD.finditer(q))
+    if len(marks)!=1:return
+    m=marks[0]
+    pre,op,act=q[:m.start()],m[0],q[m.end():-1]
+    if len(pre)>185 or not 3<=len(act)<=218 or not balanced(pre) or not balanced(act):return
+    if re.search(r'^(?:除|但|未经.*除外|以下|或|声称|不按|对未|如果|若|为防止|未履行|违反.*依法|对于未|明确要求|没有|不得|对拒|有下列|属于前|禁止|其中|前者|后者|凡未|尚未)|除.*外|'
+                 r'经审查认为|应否|认为|规定应|擅自改变|作出.*决定的|不按规定|所列|是否|拒绝|未在|不依照|要求.*单位|意图|包含|明知|指的是|有义务|命令|有关规定中|应予以|经认定属于|说明|编造|不承认|认定为|'
+                 r'(?:[的及与和或、为非不须向按因未从对被将在以系要是否依据有所]|负责|授权|批准|属于|提出|告知|督促|视同|认为|要求|规定|依照|根据|遵守|按照|证实|应予|采用|包括|涉及|办理|通过|作为|通知|判断|提交|申请|决定|列入|表示|范围|核定|具备|承诺|保证|解释|必须|履行|对其|内容|确定|知道|指出|明确|不经|先行|有义务|指出|未能|依据|享|持|具|拥|有权|记明|处分|无须|准予|由|属于|即|称|只有|设立|说明|依|处分|协助|承担|执行|且|除|应)$',pre):return
+    if op in ('禁止','严禁','不得') and ('，' in act or re.search('燃放区域|禁放区|燃放时间|保护范围内$|期间内|燃放地|区域内|地点范围|标志|区内|物品目录',act)):return
+    if re.search('水域内的|检测方法|手术|装置操作|对其采取强制|应急技术|技术措施|战备|疾病处置|试验检测|杀灭|生物制剂|疾病干预|毒气|有毒物质|易爆|易燃|监视|血清|医学处置|血浆|药品配置|信息系统安全|监测设施|发射|放射|地下防|设备维护|网络攻|种苗|育种|试养|暴恐|安全保障系统|试验区以外.*试验|交通事故勘查|催泪|防治规程|接种|操作规程|同意后方|[（(]第',q):return
+    if op in ('禁止','严禁') and pre and not pre.endswith(('，','内','上','中','期间','范围','区域','场所','内的单位和个人')):return
+    if op=='有权' and (act.startswith(('属','利','人','机关','单位','组织','部门','证','机构','使用权','责','问题','处分的','批准的')) or not pre):return
+    if not pre and op not in ('禁止','严禁','不得','必须','应当'):return
+    if re.search(r'^(?:[、，。的和及或且]|属于|是指|另有|所列|性|范围|情形|区内|规定的|不再|不予|免除|由其决定|例外|不用|无须|不必|无需|行为的|事项|之内|区域|的事项|中有|规定为|予以免除|履行的|接受的|时|以免)|'
+                 r'(?:[，、的和及或与]|时期|期间|之一|情形|发生后|以前|以后|之前|之后|期限内|时间内|之日|之日起|时|前|后|的义务|的行为|的范围|的事项|的内容|的条件|的情形|的责任|的规定的|以外|为止|包括|的权利|情况下|的法律后果)$|'
+                 r'的，|时，|后，|前，|违反.*规定的|应予|不再适用|另行规定|，(?:经|未|其|但|受|该|在此|其他|由|如|若|视为|当事人|委托人|另|本|其余|需|则|而|上级|有关部门|严禁|任何|不再|应|对拒|须|可|除|也不|也可|具体|有权|同级|或者由|并由|同时由|相关部门|属|根据前款|不予|仍|否则|前款|县级|市人民|省人民|申请人|情节|而未|属于)|视为',act):return
+    if q[-1]=='，' and (UNIT_END.search(act) or len(act)<4):return
+    if op in ('禁止','不得','严禁') and re.search('^(?:不|有下|性|者|范围|物|场所|地带|标识|活动的|区域|使用的|生产的|饲养的|目录|进入的|部分|内容|地点|类型|品种|条件|方式|事项)',act):return
+    qual=MANNER.match(act)
+    mod=qual[0] if qual and len(act)-qual.end()>=4 and not act[qual.end():].startswith(('的','性','、','或','，','和')) else ''
+    context,_,party=pre.rpartition('，')
+    if not balanced(context) or not balanced(party) or len(context)==1:return
+    mode=OPS[op]
+    return CLAUSE_LABEL[mode],mode,context,party,op,mod,act[len(mod):]
+
+def clause_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',x):
+        m=WORD.search(q)
+        if not m or x.count(q)!=1:continue
+        r=clause_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+        if CLAUSE_BLOCK.search(q):continue
+        for comma in re.finditer('，',q[m.end():]):
+            pos=m.end()+comma.end()
+            if not CLAUSE_JOIN.match(q[pos:]):continue
+            sub=q[:pos]
+            if x.count(sub)!=1:continue
+            r=clause_parse(sub)
+            if r:return [r[0],sub,list(map(len,r[2:]))]
+
+
 INTRO='''import LocalLaw.ScopedActs
 
 /- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
@@ -315,7 +409,11 @@ open LocalLaw.ScopedActs
 
 '''
 def render_clause(tag,kind,quote):
-    if kind in UNIT_KINDS:
+    if kind in CLAUSE_KINDS:
+        typ,mode,context,party,op,qual,act=clause_parse(quote)
+    elif kind in GROUP_ACT_KINDS:
+        typ,mode,context,party,op,qual,act=group_act_parse(quote)
+    elif kind in UNIT_KINDS:
         typ,mode,context,party,op,qual,act=unit_parse(quote)
     elif kind in LEAD_KINDS:
         typ,mode,context,party,op,qual,act=lead_parse(quote)
@@ -324,11 +422,14 @@ def render_clause(tag,kind,quote):
     else:
         typ,mode,context,party,op,qual,act=admin_parse(quote) if kind in ADMIN_KINDS else parse(quote)
     assert typ==kind and (context+'，' if context else '')+party+op+qual+act+quote[-1]==quote and quote[-1] in '。；;，'
-    if kind in LEAD_KINDS|UNIT_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
+    if kind in LEAD_KINDS|UNIT_KINDS|CLAUSE_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
         context=(context+'，' if context else '')+party
         party='本分句依上下文确定的适用主体'
-    if kind in UNIT_KINDS and not context:
+    if kind in UNIT_KINDS|GROUP_ACT_KINDS|CLAUSE_KINDS and not context:
         context='本条适用范围与共同条件'
+    if kind in GROUP_ACT_KINDS and not party:
+        context,_,party=context.rpartition('，')
+        if not context:context='本条适用范围与共同条件'
     yes,no=ANS[mode]
     a,b=(no,'pending') if qual else (yes,yes)
     return f'''def check_{tag} : Rule :=

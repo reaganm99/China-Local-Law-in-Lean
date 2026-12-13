@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **35 件**。其中 34 件合计 **1,587 条**，1 件条数待核。已开始 34 件，含 1389 条规则和 27 条施行日。
+候选 **35 件**。其中 34 件合计 **1,587 条**，1 件条数待核。已开始 34 件，含 1461 条规则和 28 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,102 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163968acb9b443f)
+
+索引公布日 2001-07-22，施行日 2001-10-01。
+
+> 第二条　深圳市人民代表大会（以下简称市人民代表大会）审查和批准深圳市国民经济和社会发展长期规划、五年计划、年度计划、年度政府投资项目计划（以下统称计划）和预算以及它们执行情况的报告。
+> 在市人民代表大会闭会期间，市人民代表大会常务委员会（以下简称常务委员会）审查和批准年度计划、政府投资项目计划和本级预算在执行过程中所必须作的部分调整方案；审查和批准本级决算。
+
+[第 2 条 · 闭会期间常务委员会审查批准事项 · 查看 Lean 形式化](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 闭会期间常务委员会审查批准事项。闭会期间常务委员会审查批准执行中的法定部分调整方案及本级决算。 -/
+def standingCommitteeRecessSubjectsCheck (necessaryAdjustmentToCoveredInstrument accountsForSameLevel : Bool) : Bool :=
+  necessaryAdjustmentToCoveredInstrument || accountsForSameLevel
+
+theorem standingCommitteeRecessSubjects (accountsForSameLevel : Bool) :
+    standingCommitteeRecessSubjectsCheck true accountsForSameLevel = true := by
+  simp [standingCommitteeRecessSubjectsCheck]
+
+example : standingCommitteeRecessSubjectsCheck false true = true := by decide
+example : standingCommitteeRecessSubjectsCheck false false = false := by decide
+```
+
+</details>
+
+> 第二十条　市人民代表大会批准的计划、预算的决议和决议中同意的计划预算委员会的审查结果的报告应一并向社会公布。
+
+[第 20 条 · 一并公布 · 查看 Lean 形式化](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一并公布。批准计划、预算的决议与决议同意的审查结果报告应一并向社会公布。 -/
+def jointPublicReleaseCheck (resolutionPublished approvedReviewReportPublished publishedTogether : Bool) : Bool :=
+  resolutionPublished && approvedReviewReportPublished && publishedTogether
+
+theorem jointPublicRelease  :
+    jointPublicReleaseCheck true true true = true := by
+  decide
+
+example : jointPublicReleaseCheck true true true = true := by decide
+example : jointPublicReleaseCheck true true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　本规定自2001年10月1日起施行。《深圳市人民代表大会审查和批准国民经济和社会发展计划及财政预算暂行规定》同时废止。
+
+[第 35 条 · 施行起点 · 查看 Lean 形式化](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行起点。原文规定自2001年10月1日起施行并同时废止暂行规定。 -/
+def budgetReviewProvisionStartCheck (yyyymmdd : Nat) : Bool :=
+  decide (20011001 ≤ yyyymmdd)
+
+theorem budgetReviewProvisionStart :
+    budgetReviewProvisionStartCheck 20011001 = true ∧ budgetReviewProvisionStartCheck 20010930 = false := by decide
+
+example : budgetReviewProvisionStartCheck 20011002 = true := by decide
+example : budgetReviewProvisionStartCheck 20010930 = false := by decide
+```
+
+</details>
+
+> 第三十六条　除特别指明外，本规定所称的计划是指国民经济和社会发展长期规划、五年计划、年度计划和政府投资项目计划。
+
+[第 36 条 · 计划所指类别 · 查看 Lean 形式化](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计划所指类别。无特别指明时，计划包括长期规划、五年计划、年度计划和政府投资项目计划。 -/
+inductive PlanCategory
+  | longTerm | fiveYear | annual | publicInvestment | other
+
+def article36DefaultPlan : PlanCategory → Bool
+  | .longTerm | .fiveYear | .annual | .publicInvestment => true
+  | .other => false
+
+theorem includedPlanCategories :
+    article36DefaultPlan .fiveYear = true ∧
+    article36DefaultPlan .publicInvestment = true := by decide
+
+example : article36DefaultPlan .annual = true := by decide
+example : article36DefaultPlan .other = false := by decide
+```
+
+</details>
 
 ### [深圳市人民代表大会常务委员会任免国家机关工作人员条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c01855667b6736bba)
 
@@ -89,6 +185,55 @@ theorem filingStillRequired :
 
 example : renameProcedure true true true = some (false, true) := by decide
 example : renameProcedure true true false = none := by decide
+```
+
+</details>
+
+### [深圳市人民代表大会常务委员会听证条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e5484e2451)
+
+索引公布日 2001-12-26。
+
+> 第二条　常委会、市人民代表大会专门委员会（以下简称专门委员会）、常委会工作委员会（以下简称工作委员会）或者常委会特定问题调查委员会举行听证活动，适用本条例。
+> 决定并组织听证会的常委会、专门委员会、工作委员会和特定问题调查委员会统称为听证机构。
+
+[第 2 条 · 听证机构的共同条件 · 查看 Lean 形式化](深圳市人民代表大会常务委员会听证条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 听证机构的共同条件。法定主体决定并组织听证会时，属于本条例所称听证机构。 -/
+def hearingBodyCriteriaCheck (isListedAuthority decidesHearing organizesHearing : Bool) : Bool :=
+  isListedAuthority && decidesHearing && organizesHearing
+
+theorem hearingBodyCriteria  :
+    hearingBodyCriteriaCheck true true true = true := by
+  decide
+
+example : hearingBodyCriteriaCheck true true true = true := by decide
+example : hearingBodyCriteriaCheck true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　有关组织和个人对确定的陈述人身份或者利害关系各方陈述人的人数有异议的，可以在听证会开始前向听证机构提出，由听证机构决定是否变更或者追加陈述人。
+
+[第 13 条 · 提出异议的时点和事项 · 查看 Lean 形式化](深圳市人民代表大会常务委员会听证条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 提出异议的时点和事项。有关组织个人可在听证开始前向听证机构提出陈述人身份或人数异议。 -/
+def hearingObjectionSubmissionCheck (concernsPresenterIdentityOrNumber beforeHearingStarts submittedToHearingBody : Bool) : Bool :=
+  concernsPresenterIdentityOrNumber && beforeHearingStarts && submittedToHearingBody
+
+theorem hearingObjectionSubmission  :
+    hearingObjectionSubmissionCheck true true true = true := by
+  decide
+
+example : hearingObjectionSubmissionCheck true true true = true := by decide
+example : hearingObjectionSubmissionCheck true true false = false := by decide
 ```
 
 </details>
@@ -353,6 +498,1066 @@ example : irregularHolidayPercent true false true = none := by decide
 
 </details>
 
+### [深圳市实施《中华人民共和国人民防空法》办法](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e953f077a32a2)
+
+索引公布日 2021-12-07，施行日 2021-12-07。
+
+> 第一条　为了实施《中华人民共和国人民防空法》，结合本市实际，制定本办法。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。制定依据于实施上位法并结合本市实际两项。 -/
+def localImplementationCheck (implementsNationalLaw considersLocalConditions : Bool) : Bool :=
+  implementsNationalLaw && considersLocalConditions
+
+theorem localImplementation  :
+    localImplementationCheck true true = true := by
+  decide
+
+example : localImplementationCheck true true = true := by decide
+example : localImplementationCheck true false = false := by decide
+```
+
+</details>
+
+> 第三条　人民防空工作应当遵循长期准备、重点建设、平战结合、防空防灾防恐一体化的原则，并与经济社会发展、城市建设和防灾救灾及处置突发事件应急要求相协调。
+
+[第 3 条 · 与经济社会发展及城市建设相协调 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 与经济社会发展及城市建设相协调。开展相关工作时须与经济社会发展和城市建设相协调。 -/
+def article3DevelopmentCoordination (economicSocialAligned cityConstructionAligned : Bool) : Bool :=
+  economicSocialAligned && cityConstructionAligned
+
+theorem coordinationWithCityDevelopment (cityConstructionAligned : Bool) :
+    article3DevelopmentCoordination true cityConstructionAligned = cityConstructionAligned := by
+  simp [article3DevelopmentCoordination]
+
+example : article3DevelopmentCoordination true true = true := by decide
+example : article3DevelopmentCoordination true false = false := by decide
+```
+
+</details>
+
+> 第四条　市、区人民政府和同级军事机关领导本行政区域人民防空工作。
+> 市、区人民防空主管部门管理本行政区域内的人民防空工作。
+> 市、区发展改革、财政、规划和自然资源、住房建设等有关部门，应当在各自职责范围内，做好人民防空工作。
+> 街道办事处和依法确定的重点防护目标单位应当在人民防空主管部门指导下，指定机构和人员按照有关规定做好人民防空工作。
+
+[第 4 条 · 街道办行政安排 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 街道办行政安排。街道办事处应由主管部门指导，同时指定机构和人员。 -/
+def streetOfficeAssignmentCheck (underDepartmentGuidance officeAssigned personAssigned : Bool) : Bool :=
+  underDepartmentGuidance && officeAssigned && personAssigned
+
+theorem streetOfficeAssignment  :
+    streetOfficeAssignmentCheck true true true = true := by
+  decide
+
+example : streetOfficeAssignmentCheck true true true = true := by decide
+example : streetOfficeAssignmentCheck true true false = false := by decide
+```
+
+</details>
+
+> 第五条　市、区人民政府应当会同同级军事机关建立军政联席会议制度，协调解决人民防空和防灾工作中的重大问题。
+
+[第 5 条 · 联席会议制度 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 联席会议制度。市区人民政府会同同级军事机关建立联席会议制度。 -/
+def jointMeetingSystemCheck (governmentParticipates sameLevelMilitaryParticipates meetingSystemEstablished : Bool) : Bool :=
+  governmentParticipates && sameLevelMilitaryParticipates && meetingSystemEstablished
+
+theorem jointMeetingSystem  :
+    jointMeetingSystemCheck true true true = true := by
+  decide
+
+example : jointMeetingSystemCheck true true true = true := by decide
+example : jointMeetingSystemCheck true true false = false := by decide
+```
+
+</details>
+
+> 第七条　地下空间的开发利用，应当考虑人民防空要求，兼顾人民防空功能。
+> 市规划和自然资源部门在组织编制地下空间开发利用规划时，应当征求市人民防空主管部门的意见，保证地下空间利用与人民防空建设相协调。
+
+[第 7 条 · 规划征求意见 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划征求意见。市规划和自然资源部门编制有关规划时应征求市主管部门意见。 -/
+def planningConsultationCheck (municipalPlanningDepartmentPrepares municipalCivilDefenseDepartmentConsulted : Bool) : Bool :=
+  municipalPlanningDepartmentPrepares && municipalCivilDefenseDepartmentConsulted
+
+theorem planningConsultation  :
+    planningConsultationCheck true true = true := by
+  decide
+
+example : planningConsultationCheck true true = true := by decide
+example : planningConsultationCheck true false = false := by decide
+```
+
+</details>
+
+> 第八条　人民防空经费由政府和社会共同负担。
+> 下列人民防空经费，由市、区人民政府负担，并列入本级财政预算：
+> （一）公用人民防空工程、指挥工程、疏散干道以及人民防空工程的公共连通道等工程建设、维护管理经费；
+> （二）人民防空通信、警报、信息化设施建设与维护管理经费；
+> （三）人民防空重大演习及专业队伍演练补助经费；
+> （四）人民防空宣传教育经费；
+> （五）法律、法规规定的其他经费。
+> 下列人民防空经费由有关单位负担：
+> （一）结合民用建筑修建防空地下室的经费或者易地建设费、按照人民防空要求进行设防的地下工程和地下空间开发项目的经费，由建设单位负担；
+> （二）人民防空工程日常维护管理经费，由使用单位负担；
+> （三）人民防空专业队伍训练及装备经费，由组建单位负担；
+> （四）法律、法规规定的其他经费。
+> 前款第一项所称民用建筑，是指除工业生产厂房及其配套设施以外的所有非生产性建筑。
+
+[第 8 条 · 宣传教育经费 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宣传教育经费。宣传教育经费由市区人民政府负担，列入本级预算。 -/
+def educationExpenseBudgetCheck (borneByGovernment includedInSameLevelBudget : Bool) : Bool :=
+  borneByGovernment && includedInSameLevelBudget
+
+theorem educationExpenseBudget  :
+    educationExpenseBudgetCheck true true = true := by
+  decide
+
+example : educationExpenseBudgetCheck true true = true := by decide
+example : educationExpenseBudgetCheck true false = false := by decide
+```
+
+</details>
+
+> 第九条　人民防空建设项目属于国防工程和社会公益项目。鼓励、支持单位和个人投资建设人民防空工程及其附属工程和配套设施。建设、维护、管理及开发利用人民防空工程，有关部门应当依照有关规定，在税收、用地、用电、用水等方面给予优惠。
+> 对超过应建面积标准修建防空地下室的建设单位，给予适当奖励。
+> 人民防空建设的具体优惠政策和奖励措施，由市人民政府另行制定。
+
+[第 9 条 · 优惠奖励制定机关 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L117)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 优惠奖励制定机关。市政府另行制定具体优惠政策和奖励措施。 -/
+def municipalIncentivesCheck (municipalGovernmentAdopts preferentialPoliciesSpecified rewardMeasuresSpecified : Bool) : Bool :=
+  municipalGovernmentAdopts && preferentialPoliciesSpecified && rewardMeasuresSpecified
+
+theorem municipalIncentives  :
+    municipalIncentivesCheck true true true = true := by
+  decide
+
+example : municipalIncentivesCheck true true true = true := by decide
+example : municipalIncentivesCheck true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　市、区人民政府应当制定人民防空信息化建设规划，并纳入市、区信息化建设总体规划，按照国家统一标准，建设人民防空信息系统和信息数据库。各相关部门的信息实行资源共享、互联互通。
+> 金融、信息、通信、教育、科研等单位应当将重要信息库或者数据库纳入重点防护目标管理，并按照市人民防空主管部门的要求，进行灾害备份工作。
+
+[第 11 条 · 规划纳入关系 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L134)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划纳入关系。市区政府制定的信息化建设规划应纳入本级总体规划。 -/
+def informationPlanIncorporationCheck (governmentMakesPlan includedInSameLevelOverallPlan : Bool) : Bool :=
+  governmentMakesPlan && includedInSameLevelOverallPlan
+
+theorem informationPlanIncorporation  :
+    informationPlanIncorporationCheck true true = true := by
+  decide
+
+example : informationPlanIncorporationCheck true true = true := by decide
+example : informationPlanIncorporationCheck true false = false := by decide
+```
+
+</details>
+
+> 第十三条　地下交通干线和供水、排水、供电、供气、通信等地下管道的共同沟等地下工程以及地下空间开发利用项目的建设，应当符合人民防空相关规范的要求。
+
+[第 13 条 · 地下空间开发利用项目的规范适用 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L150)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地下空间开发利用项目的规范适用。地下空间开发利用项目建设须符合本条所指规范。 -/
+def article13ScopeCompliance (isUndergroundDevelopment compliantWithApplicableStandards : Bool) : Bool :=
+  !isUndergroundDevelopment || compliantWithApplicableStandards
+
+theorem undergroundDevelopmentStandardDuty (compliant : Bool) :
+    article13ScopeCompliance true compliant = compliant := by
+  simp [article13ScopeCompliance]
+
+example : article13ScopeCompliance true true = true := by decide
+example : article13ScopeCompliance true false = false := by decide
+```
+
+</details>
+
+> 第十四条　市、区人民政府应当会同本级军事机关组织拟订本行政区域防空袭方案及实施计划，经上级人民政府和军事机关批准后实施。
+
+[第 14 条 · 批准程序 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L165)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 批准程序。拟订方案和计划后应经上级人民政府和军事机关批准方可实施。 -/
+def approvalPrerequisitesCheck (higherGovernmentApproved higherMilitaryAuthorityApproved : Bool) : Bool :=
+  higherGovernmentApproved && higherMilitaryAuthorityApproved
+
+theorem approvalPrerequisites  :
+    approvalPrerequisitesCheck true true = true := by
+  decide
+
+example : approvalPrerequisitesCheck true true = true := by decide
+example : approvalPrerequisitesCheck true false = false := by decide
+```
+
+</details>
+
+> 第十五条　人民防空工程包括下列工程：
+> （一）公用人民防空工程、指挥工程、疏散干道以及人民防空工程的公共连通道等工程；
+> （二）工业和信息化、公安、民政、生态环境、住房建设、交通运输、卫生健康、医疗保障、城管和综合执法、通信、供电等部门和单位按照人民防空工程建设规划，结合地面建筑修建或者单独修建的医疗救护、专业队掩蔽、配套工程等专用人民防空工程；
+> （三）防空地下室、单位自行修建的本单位人员与物资掩蔽工程；
+> （四）按照人民防空要求进行设防的地下工程和地下空间开发项目。
+
+[第 15 条 · 公用工程的法律分类 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L180)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公用工程的法律分类。公用人民防空工程属于本办法所指人民防空工程。 -/
+inductive Article15Category
+  | publicWorks
+  | outsideListedCategories
+
+def article15PublicWorksCoverage : Article15Category → Bool
+  | .publicWorks => true
+  | .outsideListedCategories => false
+
+theorem publicWorksCategory :
+    article15PublicWorksCoverage .publicWorks = true := by decide
+
+example : article15PublicWorksCoverage .publicWorks = true := by decide
+example : article15PublicWorksCoverage .outsideListedCategories = false := by decide
+```
+
+</details>
+
+> 第十六条　按照规定应当建设人民防空工程的民用建筑工程、地下工程和地下空间开发项目的建设单位在向规划和自然资源部门申请办理建设工程规划许可证时，应当提前或者同步向人民防空主管部门申请办理人民防空工程报建审核。
+
+[第 16 条 · 报建审核申请时点 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L203)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报建审核申请时点。应建该类工程项目的报建审核申请应提前或同步提交。 -/
+def filingByPlanningApplicationCheck (applicationSubmitted noLaterThanPlanningApplication : Bool) : Bool :=
+  applicationSubmitted && noLaterThanPlanningApplication
+
+theorem filingByPlanningApplication  :
+    filingByPlanningApplicationCheck true true = true := by
+  decide
+
+example : filingByPlanningApplicationCheck true true = true := by decide
+example : filingByPlanningApplicationCheck true false = false := by decide
+```
+
+</details>
+
+> 第十八条　按照本办法第十七条第一款第一项、第二项规定应当修建防空地下室的，因下列情形之一不能与地面建筑或者地下建筑同时修建的，建设单位应当向人民防空主管部门申请易地建设：
+> （一）桩基承台顶面埋深小于三米或者低于地下室空间净高规定的；
+> （二）应建防空工程的面积小于地面建筑首层建筑面积且结构和基础难以处理的；
+> （三）建在流砂、暗河或者基岩埋深小于三米等地段的项目，因地质条件不适宜修建的；
+> （四）因建设地段房屋或者地下管道设施密集，防空地下室不能施工或者难以保证施工安全的。
+
+[第 18 条 · 易地建设申请义务 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L218)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 易地建设申请义务。适用第十七条第一款指定情形且因法定原因不能同时修建的，建设单位应提出易地建设申请。 -/
+def relocationApplicationTriggerCheck (coveredBySpecifiedItems statutoryReasonPreventsSimultaneousConstruction : Bool) : Bool :=
+  coveredBySpecifiedItems && statutoryReasonPreventsSimultaneousConstruction
+
+theorem relocationApplicationTrigger  :
+    relocationApplicationTriggerCheck true true = true := by
+  decide
+
+example : relocationApplicationTriggerCheck true true = true := by decide
+example : relocationApplicationTriggerCheck true false = false := by decide
+```
+
+</details>
+
+> 第二十条　易地建设申请经人民防空主管部门批准后，建设单位应当在取得建设工程规划许可证之前，按照规定标准缴纳易地建设费，并全额缴入财政部门指定的账户。
+> 易地建设费的具体标准，由市人民防空主管部门按照国家和广东省的有关规定提出方案，经财政、价格主管部门审核，报市人民政府批准后实施。
+
+[第 20 条 · 批准后缴费程序 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L237)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 批准后缴费程序。批准后应在取得规划许可前按标准全额缴入指定财政账户。 -/
+def relocationPaymentCheck (applicationApproved paidBeforePlanningPermit fullStandardAmount designatedFinanceAccount : Bool) : Bool :=
+  applicationApproved && paidBeforePlanningPermit && fullStandardAmount && designatedFinanceAccount
+
+theorem relocationPayment  :
+    relocationPaymentCheck true true true true = true := by
+  decide
+
+example : relocationPaymentCheck true true true true = true := by decide
+example : relocationPaymentCheck true true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　符合易地建设条件，经人民防空主管部门批准的下列项目，可以减免易地建设费：
+> （一）新建幼儿园、学校教学楼、养老院及为残疾人修建的生活服务设施等民用建筑，减半收取；
+> （二）临时民用建筑和不增加面积的危房翻新改造商品住宅项目，予以免收；
+> （三）因遭受水灾、火灾或者其他不可抗拒的灾害造成损坏后按原面积修复的民用建筑，予以免收。
+
+[第 22 条 · 免收的项目类别 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L253)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 免收的项目类别。已获易地建设批准的临时民用建筑或不增加面积的危房翻新改造商品住宅属于免收范围。 -/
+def approvedProjectExemptionCheck (temporaryCivilBuilding qualifyingNoExpansionRenovation : Bool) : Bool :=
+  temporaryCivilBuilding || qualifyingNoExpansionRenovation
+
+theorem approvedProjectExemption (qualifyingNoExpansionRenovation : Bool) :
+    approvedProjectExemptionCheck true qualifyingNoExpansionRenovation = true := by
+  simp [approvedProjectExemptionCheck]
+
+example : approvedProjectExemptionCheck false true = true := by decide
+example : approvedProjectExemptionCheck false false = false := by decide
+```
+
+</details>
+
+> 第二十三条　实行易地建设的人民防空工程，由人民防空主管部门统一按照全市人民防空工程建设专项规划或者计划以及有关政府投资基本建设项目管理程序易地修建。
+
+[第 23 条 · 易地修建组织程序 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L271)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 易地修建组织程序。主管部门统一组织，依专项规划或计划及政府投资项目管理程序易地修建。 -/
+def centralizedRelocationProcedureCheck (departmentOrganizes followsSpecialPlanOrProgram followsPublicInvestmentProcedure : Bool) : Bool :=
+  departmentOrganizes && followsSpecialPlanOrProgram && followsPublicInvestmentProcedure
+
+theorem centralizedRelocationProcedure  :
+    centralizedRelocationProcedureCheck true true true = true := by
+  decide
+
+example : centralizedRelocationProcedureCheck true true true = true := by decide
+example : centralizedRelocationProcedureCheck true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　人民防空指挥工程的设计、招标、施工、监理、竣工验收等，应当遵守国家有关保密规定。
+
+[第 24 条 · 招标与竣工验收的保密责任 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L286)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 招标与竣工验收的保密责任。指挥工程招标、竣工验收均应遵守国家有关保密规定。 -/
+def article24Confidentiality (tenderCompliant acceptanceCompliant : Bool) : Bool :=
+  tenderCompliant && acceptanceCompliant
+
+theorem confidentialityAtAcceptance (acceptanceCompliant : Bool) :
+    article24Confidentiality true acceptanceCompliant = acceptanceCompliant := by
+  simp [article24Confidentiality]
+
+example : article24Confidentiality true true = true := by decide
+example : article24Confidentiality true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　人民防空工程防护设备的生产和安装，按照国家规定实行定点企业资格认定许可制度。禁止非定点企业生产和安装防护设备。
+> 定点企业应当按照国家有关部门批准的图纸和标准组织生产和安装，未经国家有关部门鉴定的防护设备和非定点企业生产的防护设备，不得在人民防空工程中使用。
+
+[第 25 条 · 企业资格制度 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L301)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 企业资格制度。从事生产或安装须具备国家规定的定点企业资格。 -/
+def designatedEnterpriseQualificationCheck (coveredProductionOrInstallation designatedEnterprise : Bool) : Bool :=
+  coveredProductionOrInstallation && designatedEnterprise
+
+theorem designatedEnterpriseQualification  :
+    designatedEnterpriseQualificationCheck true true = true := by
+  decide
+
+example : designatedEnterpriseQualificationCheck true true = true := by decide
+example : designatedEnterpriseQualificationCheck true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　人民防空工程应当由具有人民防空工程设计资质的设计单位，按照国家规定的标准和要求设计。
+
+[第 26 条 · 设计资质 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L317)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设计资质。设计单位应具备相应工程设计资质并依国家标准和要求设计。 -/
+def designQualificationCheck (qualifiedDesignEntity followsNationalDesignRequirements : Bool) : Bool :=
+  qualifiedDesignEntity && followsNationalDesignRequirements
+
+theorem designQualification  :
+    designQualificationCheck true true = true := by
+  decide
+
+example : designQualificationCheck true true = true := by decide
+example : designQualificationCheck true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　人民防空工程实行竣工验收制度。人民防空指挥工程和公用人民防空工程竣工后，由人民防空主管部门按照国家有关规定组织竣工验收。
+> 其他人民防空工程竣工后，由建设单位按照国家有关规定组织建设工程竣工验收，人民防空工程质量监管部门或建设工程质量安全监督机构依法实施监督。平战结合的人民防空工程，应当按照规定制定平战转换方案，备好器材、构件等，与工程同步验收。建设单位应当在建设工程联合竣工验收后，向人民防空主管部门进行竣工验收告知性备案。
+
+[第 28 条 · 竣工告知性备案 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L332)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工告知性备案。建设单位在联合竣工验收后向主管部门办理告知性备案。 -/
+def completionNotificationFilingCheck (filedByDeveloper afterJointAcceptance filedWithCivilDefenseDepartment : Bool) : Bool :=
+  filedByDeveloper && afterJointAcceptance && filedWithCivilDefenseDepartment
+
+theorem completionNotificationFiling  :
+    completionNotificationFilingCheck true true true = true := by
+  decide
+
+example : completionNotificationFilingCheck true true true = true := by decide
+example : completionNotificationFilingCheck true true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　建设单位在人民防空工程建设过程中，应当建立人民防空工程档案，并纳入建设工程档案，在办理竣工验收时移交档案管理部门。
+
+[第 29 条 · 工程档案移交 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L348)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工程档案移交。建设单位建立档案并纳入建设工程档案，在竣工验收时移交档案管理部门。 -/
+def archiveHandoverCheck (archiveCreated includedInConstructionArchive handedToArchiveAuthorityAtAcceptance : Bool) : Bool :=
+  archiveCreated && includedInConstructionArchive && handedToArchiveAuthorityAtAcceptance
+
+theorem archiveHandover  :
+    archiveHandoverCheck true true true = true := by
+  decide
+
+example : archiveHandoverCheck true true true = true := by decide
+example : archiveHandoverCheck true true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　人民防空工程和设施，在不影响防空效能的条件下，应当合理开发利用。
+> 市、区人民政府应当发挥人民防空工程和设施在防灾救灾防恐和处置突发事件中的作用。现有人民防空资源可以满足防灾救灾需要的，市、区人民政府不得投资新建功能相同或者相类似的其他工程。
+> 人民防空主管部门、住房建设部门、水务部门、城市管理和综合执法部门应当依照职责加强对已建人民防空工程的监督管理，确保已建人民防空工程的平战效能，不符合规定的，应当组织改造完善。
+
+[第 35 条 · 防灾救灾重复投资限制 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L363)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防灾救灾重复投资限制。已有资源满足防灾救灾需要时，市区政府不得投资新建功能相同或类似的工程。 -/
+def duplicateInvestmentBarCheck (existingResourcesMeetDisasterReliefNeeds proposedGovernmentInvestment sameOrSimilarFunction : Bool) : Bool :=
+  existingResourcesMeetDisasterReliefNeeds && proposedGovernmentInvestment && sameOrSimilarFunction
+
+theorem duplicateInvestmentBar  :
+    duplicateInvestmentBarCheck true true true = true := by
+  decide
+
+example : duplicateInvestmentBarCheck true true true = true := by decide
+example : duplicateInvestmentBarCheck true true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　人民防空主管部门安装人民防空通信、警报设施，需要占用有关单位或者个人所属的建筑物、附属物或者需要与电源、电话等相连接时，有关单位、个人应当给予配合，不得拒绝和阻挠。
+
+[第 38 条 · 有关单位个人配合义务 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L380)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关单位个人配合义务。主管部门安装设施且涉及相关方所属建筑物、附属物或需要接入时，有关单位或个人负有配合义务。 -/
+def ownerCooperationTriggerCheck (departmentInstallation affectedPropertyOrConnection : Bool) : Bool :=
+  departmentInstallation && affectedPropertyOrConnection
+
+theorem ownerCooperationTrigger  :
+    ownerCooperationTriggerCheck true true = true := by
+  decide
+
+example : ownerCooperationTriggerCheck true true = true := by decide
+example : ownerCooperationTriggerCheck true false = false := by decide
+```
+
+</details>
+
+> 第三十九条　人民防空专业队伍应当按照防空袭方案确定的比例组建和扩编。
+> 下列单位应当在市、区人民防空主管部门的指导下，编制人民防空专业队伍组建方案，报本级政府批准后组织实施：
+> （一）住房建设、交通运输、水务、城管和综合执法、供电、供气等部门和单位组建抢险抢修队，承担公共设施的抢险抢修等任务；
+> （二）卫生健康、医疗保障等部门和单位组建医疗救护队，承担医疗救护和疾病预防控制等任务；
+> （三）公安机关组建治安队，承担治安保卫、交通管理等任务；
+> （四）应急管理部门组建消防救援队，承担灭火救援等任务；
+> （五）交通运输等部门和单位组建运输队，承担运输人员、物资等任务；
+> （六）公安、生态环境、卫生健康、应急管理、核电等部门和单位组建防化防疫队，承担对核、化学、生物武器袭击的监测、侦察、化验、消毒、洗消等任务；
+> （七）通信主管部门协调各基础电信运营企业组建通信队，承担通信保障等任务。
+> 市人民政府应当根据需要协调组织有关单位组建新型人民防空专业队伍，承担人员搜救、平战转换、信息与网络防护和伪装设障等任务。
+> 人民防空专业队伍所需的装备、器材和经费由组建单位提供；特殊专用装备和训练器材，由市、区人民防空主管部门提供。
+
+[第 39 条 · 组建方案审批程序 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L395)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组建方案审批程序。编制组建方案后报本级政府批准，再组织实施。 -/
+def formationPlanApprovalCheck (planPreparedUnderGuidance sameLevelGovernmentApproved implementationAfterApproval : Bool) : Bool :=
+  planPreparedUnderGuidance && sameLevelGovernmentApproved && implementationAfterApproval
+
+theorem formationPlanApproval  :
+    formationPlanApprovalCheck true true true = true := by
+  decide
+
+example : formationPlanApprovalCheck true true true = true := by decide
+example : formationPlanApprovalCheck true true false = false := by decide
+```
+
+</details>
+
+> 第四十条　人民防空专业队伍平时由负责组建的单位训练、管理，接受人民防空主管部门和军事机关有关部门的业务指导。组建单位应当明确专门机构和责任人，负责人民防空专业队伍的训练和管理工作。
+> 人民防空主管部门和组建单位可以根据需要组织短期脱产训练或者演练，组建单位应当为训练和演练以及执行任务提供相应条件，并保证参加人员在脱产训练、演练期间的工资、奖金、福利和其他待遇与在岗期间等同。
+
+[第 40 条 · 脱产训练待遇 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L420)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 脱产训练待遇。参加人员脱产训练或演练期间工资、奖金、福利和其他待遇须与在岗期间等同。 -/
+def trainingCompensationParityCheck (wagesPreserved bonusesPreserved benefitsPreserved otherTreatmentPreserved : Bool) : Bool :=
+  wagesPreserved && bonusesPreserved && benefitsPreserved && otherTreatmentPreserved
+
+theorem trainingCompensationParity  :
+    trainingCompensationParityCheck true true true true = true := by
+  decide
+
+example : trainingCompensationParityCheck true true true true = true := by decide
+example : trainingCompensationParityCheck true true true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　人民防空主管部门应当对人民防空专业队伍的组建、训练情况进行监督检查，并可以组织单项或者综合演习。
+> 人民防空专业队伍平时纳入应急救援体系，担负抢险救灾任务；战时担负人民防空任务，由市人民防空指挥机构统一指挥。
+
+[第 41 条 · 监督检查范围 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L436)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督检查范围。主管部门应监督检查专业队伍的组建和训练情况。 -/
+def oversightScopeCheck (formationInspected trainingInspected : Bool) : Bool :=
+  formationInspected && trainingInspected
+
+theorem oversightScope  :
+    oversightScopeCheck true true = true := by
+  decide
+
+example : oversightScopeCheck true true = true := by decide
+example : oversightScopeCheck true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　鼓励义工等志愿者队伍在战争、恐怖袭击、重大自然灾害和其他突发事件发生时，协同、配合人民防空专业队伍进行应急救援、秩序维持和灾后恢复重建等工作。
+
+[第 42 条 · 重大自然灾害志愿服务 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L452)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大自然灾害志愿服务。重大自然灾害发生时鼓励志愿者队伍配合专业队伍参与应急救援。 -/
+def disasterVolunteerEncouragementCheck (majorNaturalDisasterOccurred volunteersCoordinateWithProfessionalTeams emergencyReliefWork : Bool) : Bool :=
+  majorNaturalDisasterOccurred && volunteersCoordinateWithProfessionalTeams && emergencyReliefWork
+
+theorem disasterVolunteerEncouragement  :
+    disasterVolunteerEncouragementCheck true true true = true := by
+  decide
+
+example : disasterVolunteerEncouragementCheck true true true = true := by decide
+example : disasterVolunteerEncouragementCheck true true false = false := by decide
+```
+
+</details>
+
+> 第四十五条　人民防空防恐和防灾救灾知识教育分别由下列单位组织实施：
+> （一）在校学生由教育部门负责；
+> （二）国家机关公务员由市、区公务员管理部门负责；
+> （三）社会团体、企业事业人员由所在单位负责；
+> （四）其他人员由各街道办事处负责。
+
+[第 45 条 · 在校生教育分工 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L467)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 在校生教育分工。在校学生有关知识教育由教育部门组织实施。 -/
+def studentEducationResponsibilityCheck (currentStudent educationDepartmentOrganizes : Bool) : Bool :=
+  currentStudent && educationDepartmentOrganizes
+
+theorem studentEducationResponsibility  :
+    studentEducationResponsibilityCheck true true = true := by
+  decide
+
+example : studentEducationResponsibilityCheck true true = true := by decide
+example : studentEducationResponsibilityCheck true false = false := by decide
+```
+
+</details>
+
+> 第四十八条　违反国家有关规定承揽人民防空工程设计、监理的，由住房建设部门依法处罚。
+> 结建式人防工程土建、排水防涝、环境卫生等日常维护管理方面的违法行为由住房建设、水务、城市管理和综合执法部门依法处罚。
+
+[第 48 条 · 设计监理执法权 · 查看 Lean 形式化](深圳市实施《中华人民共和国人民防空法》办法.lean#L486)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设计监理执法权。违反国家规定承揽工程设计或监理的由住房建设部门依法处罚。 -/
+def designSupervisionEnforcementCheck (violatesNationalRulesInDesignOrSupervisionContracting housingConstructionDepartmentEnforces : Bool) : Bool :=
+  violatesNationalRulesInDesignOrSupervisionContracting && housingConstructionDepartmentEnforces
+
+theorem designSupervisionEnforcement  :
+    designSupervisionEnforcementCheck true true = true := by
+  decide
+
+example : designSupervisionEnforcementCheck true true = true := by decide
+example : designSupervisionEnforcementCheck true false = false := by decide
+```
+
+</details>
+
+### [深圳市畜禽屠宰与检疫检验管理条例](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740acd5e7252b7)
+
+索引公布日 2020-07-06，施行日 2020-07-06。
+
+> 第一条　为了加强畜禽屠宰与检疫检验管理，防止畜禽传染病的传播，减少畜禽产品中有害物质对人体的危害，保障人体健康和生命安全，根据有关法律、法规，结合深圳市实际，制定本条例。
+
+[第 1 条 · 立法目的中的管理和民生事项 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的中的管理和民生事项。条例以加强畜禽屠宰和检疫检验管理、保障人体健康和生命安全为制定目的。 -/
+def regulatoryPurposeCheck (strengthenManagement protectHealthAndLife : Bool) : Bool :=
+  strengthenManagement && protectHealthAndLife
+
+theorem regulatoryPurpose  :
+    regulatoryPurposeCheck true true = true := by
+  decide
+
+example : regulatoryPurposeCheck true true = true := by decide
+example : regulatoryPurposeCheck true false = false := by decide
+```
+
+</details>
+
+> 第二条　本市行政区域内的畜禽屠宰与检疫检验适用本条例。
+> 畜禽及其产品的进出口检疫检验和畜禽食品的卫生检验，依照有关法律、法规的规定执行。
+
+[第 2 条 · 地域与事项范围 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域与事项范围。深圳市行政区域内的屠宰与检疫检验适用本条例，特别事项依相关法律法规。 -/
+def localRegulatoryScopeCheck (withinShenzhen coveredSlaughterOrInspection outsideSpecialReferences : Bool) : Bool :=
+  withinShenzhen && coveredSlaughterOrInspection && outsideSpecialReferences
+
+theorem localRegulatoryScope  :
+    localRegulatoryScopeCheck true true true = true := by
+  decide
+
+example : localRegulatoryScopeCheck true true true = true := by decide
+example : localRegulatoryScopeCheck true true false = false := by decide
+```
+
+</details>
+
+> 第三条　本条例所称畜，是指猪、牛、羊及其他家畜；禽，是指鸡、鸭、鹅及其他家禽；畜禽产品，是指未经加工的畜禽的肉、脏器、骨、头、蹄、血液、皮张等。
+> 本条例所称检疫，是指依法对畜禽及其产品是否染上或者携带检疫对象所进行的检查；检验，是指依法对畜禽及其产品是否含有盐酸克伦特罗(俗称瘦肉精)及其他有害成分进行的检测。
+> 本条例所称其他有害成分，是指国家规定的食品动物禁用的兽药和其他物质。
+
+[第 3 条 · 法规用语畜和禽 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规用语畜和禽。猪牛羊和其他家畜为畜，鸡鸭鹅和其他家禽为禽。 -/
+inductive AnimalClass
+  | livestock
+  | poultry
+  deriving DecidableEq
+
+inductive NamedAnimal
+  | pig | cattle | sheep | otherLivestock
+  | chicken | duck | goose | otherPoultry
+
+def classOfAnimal : NamedAnimal → AnimalClass
+  | .pig | .cattle | .sheep | .otherLivestock => .livestock
+  | .chicken | .duck | .goose | .otherPoultry => .poultry
+
+theorem livestockAndPoultryClassification :
+    classOfAnimal .pig = .livestock ∧ classOfAnimal .chicken = .poultry := by decide
+
+example : classOfAnimal .duck = .poultry := by decide
+example : classOfAnimal .sheep ≠ .poultry := by decide
+```
+
+</details>
+
+> 第四条　市、区市场监管部门主管本行政区域内的畜禽检疫检验工作，负责畜禽屠宰加工行业的管理、制定行业发展规划、操作规程和技术要求、市场内畜禽及其产品加工、销售的监督管理和对私设屠宰场（点）、非法屠宰畜禽行为的查处工作；市、区动物卫生监督机构负责畜禽检疫检验和监督工作。
+> 市、区公安、规划和自然资源、生态环境、住房建设、卫生健康等部门，按照各自职能，做好有关畜禽屠宰与检疫检验的管理工作。
+> 各街道办事处、居民委员会等应当配合有关部门，做好有关畜禽屠宰与检疫检验的管理工作。
+
+[第 4 条 · 监管职责分配 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监管职责分配。市区市场监管部门主管，街道办事处及居民委员会应配合有关部门。 -/
+def administrativeCoordinationCheck (marketRegulatorLeads streetOfficeCooperates residentsCommitteeCooperates : Bool) : Bool :=
+  marketRegulatorLeads && streetOfficeCooperates && residentsCommitteeCooperates
+
+theorem administrativeCoordination  :
+    administrativeCoordinationCheck true true true = true := by
+  decide
+
+example : administrativeCoordinationCheck true true true = true := by decide
+example : administrativeCoordinationCheck true true false = false := by decide
+```
+
+</details>
+
+> 第五条　畜的屠宰及其检疫检验实行定点屠宰、集中检疫检验和屠宰、检疫检验、经营三分开的原则。
+
+[第 5 条 · 屠宰检验管理原则 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 屠宰检验管理原则。对畜实行定点屠宰、集中检疫检验，屠宰、检疫检验和经营实行分离。 -/
+def slaughterAdministrationPrinciplesCheck (designatedSlaughter centralizedInspection threeActivitiesSeparated : Bool) : Bool :=
+  designatedSlaughter && centralizedInspection && threeActivitiesSeparated
+
+theorem slaughterAdministrationPrinciples  :
+    slaughterAdministrationPrinciplesCheck true true true = true := by
+  decide
+
+example : slaughterAdministrationPrinciplesCheck true true true = true := by decide
+example : slaughterAdministrationPrinciplesCheck true true false = false := by decide
+```
+
+</details>
+
+> 第八条　畜屠宰场应当具备下列条件：
+> （一）选址、建设应当符合城市规划、环境保护及防疫要求；
+> （二）场区结构布局合理，屠宰工艺流程应当符合屠宰检疫检验要求；具有与屠宰量相适应的候宰间、屠宰间、病畜隔离间、急宰间和肉品预冷车间等基本设施。上述设施应当光照充足，通风良好。其中屠宰间、急宰间、肉品预冷车间内的墙壁、操作台应当贴上白色光滑、易清洗的建筑材料；
+> （三）水源充足，水质符合国家规定的饮用水标准；
+> （四）有污物、污水无害化处理、处置设施；
+> （五）有健全的卫生和消毒管理制度；
+> （六）运载工具和盛器应当符合卫生防疫要求；
+> （七）畜屠宰从业人员身体健康，并持有健康证明；
+> （八）法律、法规规定的其他条件。
+
+[第 8 条 · 选址建设规定中的城市规划与环保条件 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 选址建设规定中的城市规划与环保条件。屠宰场选址建设须符合城市规划及环境保护要求。 -/
+def planningAndEnvironmentalPrerequisitesCheck (compliesWithCityPlanning compliesWithEnvironmentalRequirements : Bool) : Bool :=
+  compliesWithCityPlanning && compliesWithEnvironmentalRequirements
+
+theorem planningAndEnvironmentalPrerequisites  :
+    planningAndEnvironmentalPrerequisitesCheck true true = true := by
+  decide
+
+example : planningAndEnvironmentalPrerequisitesCheck true true = true := by decide
+example : planningAndEnvironmentalPrerequisitesCheck true false = false := by decide
+```
+
+</details>
+
+> 第九条　畜屠宰场建成后，由市人民政府按照《生猪屠宰管理条例》的规定组织有关部门进行审查，审查合格的，颁发定点屠宰证，由市、区动物卫生监督机构发给《动物防疫合格证》；未取得《动物防疫合格证》的，不得开业或者投产使用。
+
+[第 9 条 · 开业前证件条件 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L123)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开业前证件条件。畜屠宰场应具备动物防疫合格证方可开业或投产。 -/
+def operationDocumentGateCheck (slaughterFacility hasAnimalPreventionCertificate : Bool) : Bool :=
+  slaughterFacility && hasAnimalPreventionCertificate
+
+theorem operationDocumentGate  :
+    operationDocumentGateCheck true true = true := by
+  decide
+
+example : operationDocumentGateCheck true true = true := by decide
+example : operationDocumentGateCheck true false = false := by decide
+```
+
+</details>
+
+> 第十二条　禁止健康畜与病畜混宰。对病畜，应当根据疫病性质按照国家有关规定进行处理；发现人畜共患烈性传染病时，应当在二十四小时内报告市、区市场监管部门和卫生健康部门，并按照国家有关规定进行处理。
+
+[第 12 条 · 报告程序 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L138)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报告程序。触发报告义务时，应于二十四小时内报告市场监管和卫生健康部门。 -/
+def timelyJointReportingCheck (withinTwentyFourHours marketRegulatorNotified healthDepartmentNotified : Bool) : Bool :=
+  withinTwentyFourHours && marketRegulatorNotified && healthDepartmentNotified
+
+theorem timelyJointReporting  :
+    timelyJointReportingCheck true true true = true := by
+  decide
+
+example : timelyJointReportingCheck true true true = true := by decide
+example : timelyJointReportingCheck true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　市、区动物卫生监督机构应当严格按照国家有关规定，派出动物检疫员到畜屠宰现场进行屠宰检疫检验工作。
+> 经检疫检验合格的，由动物卫生监督机构在畜胴体上加盖验讫印章并出具畜产品检疫合格证明，由屠宰场出具肉品品质检验合格证；经检疫检验不合格的，该抽样批的畜和畜产品应当予以封存、销毁。
+
+[第 16 条 · 合格后出具凭证 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L153)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 合格后出具凭证。经检疫检验合格时，动物卫生监督机构出具检疫合格证明，屠宰场出具肉品品质检验合格证。 -/
+def passingInspectionDocumentsCheck (inspectionPassed quarantineDocumentIssuedByAuthority qualityDocumentIssuedBySlaughterhouse : Bool) : Bool :=
+  inspectionPassed && quarantineDocumentIssuedByAuthority && qualityDocumentIssuedBySlaughterhouse
+
+theorem passingInspectionDocuments  :
+    passingInspectionDocumentsCheck true true true = true := by
+  decide
+
+example : passingInspectionDocumentsCheck true true true = true := by decide
+example : passingInspectionDocumentsCheck true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　动物检疫员应当具有相应的专业知识，并取得省农业农村部门统一考核、颁发的动物检疫员证书，实行持证上岗。
+> 动物检疫员应当按照国家有关规定履行其职责。
+
+[第 17 条 · 持证上岗条件 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L169)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 持证上岗条件。动物检疫员须具备相应专业知识和省农业农村部门统一考核颁发的证书。 -/
+def inspectorCredentialsCheck (relevantProfessionalKnowledge certificateFromProvincialAuthority : Bool) : Bool :=
+  relevantProfessionalKnowledge && certificateFromProvincialAuthority
+
+theorem inspectorCredentials  :
+    inspectorCredentialsCheck true true = true := by
+  decide
+
+example : inspectorCredentialsCheck true true = true := by decide
+example : inspectorCredentialsCheck true false = false := by decide
+```
+
+</details>
+
+> 第十九条　畜产品上市应当提供有效的验讫印章、检疫合格证明和肉品品质检验合格证；未经检疫检验或者检疫检验不合格的畜产品，不得加工、销售。
+> 由市外运入本市的畜产品应当向市动物卫生监督机构报验，并接受监督。具体报验办法由市市场监管部门另行制定。
+> 任何组织和个人不得对已检疫检验合格的畜及其产品灌注泥沙、水或者其他物质。
+
+[第 19 条 · 上市凭证 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L185)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 上市凭证。畜产品上市应提供有效验讫印章、检疫合格证明及肉品品质检验合格证。 -/
+def marketDocumentsCheck (validInspectionStamp validQuarantineCertificate validQualityCertificate : Bool) : Bool :=
+  validInspectionStamp && validQuarantineCertificate && validQualityCertificate
+
+theorem marketDocuments  :
+    marketDocumentsCheck true true true = true := by
+  decide
+
+example : marketDocumentsCheck true true true = true := by decide
+example : marketDocumentsCheck true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　进入屠宰场（点）的禽应当提供产地县级以上动物卫生监督机构出具的产地检疫证明。
+
+[第 22 条 · 进场证明 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L202)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 进场证明。进入屠宰场点的禽应提供产地县级以上动物卫生监督机构出具的产地检疫证明。 -/
+def poultryEntryDocumentCheck (certificateIdentifiesOrigin issuerIsOriginAuthorityAtCountyLevelOrAbove : Bool) : Bool :=
+  certificateIdentifiesOrigin && issuerIsOriginAuthorityAtCountyLevelOrAbove
+
+theorem poultryEntryDocument  :
+    poultryEntryDocumentCheck true true = true := by
+  decide
+
+example : poultryEntryDocumentCheck true true = true := by decide
+example : poultryEntryDocumentCheck true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　禽的屠宰与检疫检验，本章没有规定的，参照本条例第二、三章有关规定执行。
+
+[第 25 条 · 章节参照条件 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L217)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 章节参照条件。属于禽屠宰或检疫检验且本章没有规定时，参照第二、三章相关规定。 -/
+def chapterCrossReferenceCheck (concernsPoultrySlaughterOrInspection currentChapterLacksProvision : Bool) : Bool :=
+  concernsPoultrySlaughterOrInspection && currentChapterLacksProvision
+
+theorem chapterCrossReference  :
+    chapterCrossReferenceCheck true true = true := by
+  decide
+
+example : chapterCrossReferenceCheck true true = true := by decide
+example : chapterCrossReferenceCheck true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　违反本条例第二十二条规定，屠宰无检疫证明的禽的，由市、区动物卫生监督机构责令改正，处同类检疫合格动物、动物产品货值金额百分之十以上百分之五十以下罚款。
+
+[第 34 条 · 行政罚款比例 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L232)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政罚款比例。屠宰无检疫证明的禽的，按同类合格动物或动物产品货值的百分之十至百分之五十罚款。 -/
+def article34FineWithinRange (value fine : Nat) : Bool :=
+  decide (10 * value ≤ 100 * fine ∧ 100 * fine ≤ 50 * value)
+
+theorem fineRateEndpoints (value : Nat) :
+    article34FineWithinRange (100 * value) (10 * value) = true ∧
+    article34FineWithinRange (100 * value) (50 * value) = true := by
+  unfold article34FineWithinRange
+  constructor <;> simp only [decide_eq_true_eq] <;> omega
+
+example : article34FineWithinRange 100 30 = true := by decide
+example : article34FineWithinRange 100 51 = false := by decide
+```
+
+</details>
+
+> 第三十九条　本条例自2004年7月1日起施行。
+> PAGE
+
+[第 39 条 · 施行日 · 查看 Lean 形式化](深圳市畜禽屠宰与检疫检验管理条例.lean#L249)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。原文规定自2004年7月1日起施行。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def slaughterOrdinanceStartCheck (yyyymmdd : Nat) : Bool :=
+  decide (20040701 ≤ yyyymmdd)
+
+theorem slaughterOrdinanceStart :
+    slaughterOrdinanceStartCheck 20040701 = true ∧ slaughterOrdinanceStartCheck 20040630 = false := by decide
+
+example : slaughterOrdinanceStartCheck 20040702 = true := by decide
+example : slaughterOrdinanceStartCheck 20040630 = false := by decide
+```
+
+</details>
+
 ### [深圳市茅洲河流域协同保护规定](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a765c156f18b0)
 
 索引公布日 2025-10-23。
@@ -384,38 +1589,38 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定](原文/深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163968acb9b443f) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 6 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 7 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 8 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 9 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 10 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 12 条 · 听取职责核对](条文补录2801.lean#L13) · [第 13 条 · 清单义务适用](条文补录2001.lean#L27) · [第 14 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 15 条 · 清单义务适用](条文补录2001.lean#L41) · [第 16 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 18 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 19 条 · 阶段义务](条文补录501.lean#L54) · [20](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L27) · [第 21 条 · 阶段义务](条文补录501.lean#L67) · [第 22 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 24 条 · 阶段义务](条文补录501.lean#L80) · [第 25 条 · 义务](行为规范001.lean#L81) · [第 26 条 · 当时履责分支核对](条文补录3701.lean#L26) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 28 条 · 阶段义务](条文补录501.lean#L93) · [第 29 条 · 及时办理](条文补录1201.lean#L39) · [第 30 条 · 义务](行为规范001.lean#L85) · [第 31 条 · 阶段义务](条文补录501.lean#L106) · [第 32 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 34 条 · 期限余量](数值规则.lean#L24) · [35](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L42) · [36](深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.lean#L56) · [第 37 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 38 条 · 明示承办与办理环节](条文补录14202.lean#L10) |
 | [深圳市人民代表大会常务委员会任免国家机关工作人员条例](原文/深圳市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01855667b6736bba) | 36 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 6 条 · 条件义务](条文补录401.lean#L93) · [第 8 条 · 指定主体实际经办的核对](条文补录14403.lean#L10) · [第 9 条 · 指定主体实际经办的核对](条文补录14403.lean#L27) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 11 条 · 备案报送与收件事实](条文补录14806.lean#L13) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 13 条 · 条件义务](条文补录401.lean#L106) · [第 14 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 16 条 · 条件义务](条文补录401.lean#L119) · [17](深圳市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11) · [第 18 条 · 过半数](条文补录101.lean#L13) · [第 19 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 20 条 · 条件许可行为](条文补录901.lean#L64) · [第 21 条 · 阶段义务](条文补录501.lean#L119) · [第 22 条 · 办理管理主体](条文补录2201.lean#L25) · [第 23 条 · 层级履行核对](条文补录4701.lean#L13) · [24](深圳市人民代表大会常务委员会任免国家机关工作人员条例.lean#L30) · [25](深圳市人民代表大会常务委员会任免国家机关工作人员条例.lean#L50) · [第 26 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 27 条 · 条件义务](条文补录401.lean#L132) · [第 28 条 · 逐年办理](条文补录1201.lean#L52) · [第 29 条 · 条件义务](条文补录401.lean#L145) · [第 30 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 32 条 · 主体许可行为](条文补录901.lean#L77) · [第 33 条 · 分项义务](条文补录301.lean#L37) · [第 34 条 · 书面方式](条文补录1201.lean#L65) · [第 35 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 36 条 · 施行日](条文补录14402.lean#L14) |
+| [深圳市人民代表大会常务委员会听证条例](原文/深圳市人民代表大会常务委员会听证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e5484e2451) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [2](深圳市人民代表大会常务委员会听证条例.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 并列原则核对](条文补录1401.lean#L39) · [第 5 条 · 义务事项明示除外核对](条文补录8601.lean#L29) · [第 6 条 · 任一情形](条文补录001.lean#L78) · [第 7 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 8 条 · 主体许可行为](条文补录901.lean#L90) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 10 条 · 比例下限](条文补录101.lean#L29) · [第 11 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 12 条 · 条件义务](条文补录401.lean#L171) · [13](深圳市人民代表大会常务委员会听证条例.lean#L27) · [第 14 条 · 条件义务](条文补录401.lean#L184) · [第 15 条 · 义务](行为规范001.lean#L115) · [第 16 条 · 分句条件义务](条文补录601.lean#L118) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 决定审批主体](条文补录2201.lean#L38) · [第 19 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 20 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 23 条 · 并列行为核对](条文补录2301.lean#L26) · [第 24 条 · 可选行为记录](条文补录9901.lean#L31) · [第 25 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 26 条 · 选项和选项分句分别核对](条文补录10301.lean#L28) · [第 27 条 · 可选行为记录](条文补录9901.lean#L50) · [第 28 条 · 可选事项正反记录核对](条文补录9701.lean#L72) · [第 29 条 · 义务与禁止](条文补录601.lean#L144) · [第 30 条 · 任一情形](条文补录001.lean#L96) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 32 条 · 义务](行为规范001.lean#L119) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 35 条 · 并列行为核对](条文补录2301.lean#L40) · [第 36 条 · 期限余量](数值规则.lean#L50) · [第 37 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 38 条 · 义务限定核对·用途限定](条文补录10001.lean#L33) · [第 39 条 · 施行日](条文补录14204.lean#L28) |
 | [深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定](原文/深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612848e23307e4) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 义务](行为规范001.lean#L126) · [3](深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定.lean#L11) · [4](深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定.lean#L27) · [5](深圳市人民代表大会常务委员会联系代表和保障代表执行职务的规定.lean#L40) · [第 6 条 · 条件许可行为](条文补录901.lean#L103) · [第 7 条 · 义务](行为规范001.lean#L130) · [第 8 条 · 期限余量](数值规则.lean#L69) · [第 9 条 · 条件许可行为](条文补录901.lean#L116) · [第 10 条 · 直接负责事项](条文补录801.lean#L26) · [第 11 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 13 条 · 阶段义务](条文补录501.lean#L145) · [第 14 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 15 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 16 条 · 阶段义务](条文补录501.lean#L158) · [第 17 条 · 实际情况和需要核对](条文补录7401.lean#L26) · [第 20 条 · 义务](行为规范001.lean#L134) · [第 21 条 · 分句条件义务](条文补录601.lean#L157) · [第 24 条 · 义务](行为规范001.lean#L138) · [第 25 条 · 义务](行为规范001.lean#L142) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 27 条 · 数量下限](条文补录101.lean#L43) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 30 条 · 履行方式限定核对](条文补录6201.lean#L42) · [第 31 条 · 处分对象及认定核对](条文补录14401.lean#L11) · [第 32 条 · 施行日](条文补录14402.lean#L31) |
-| [深圳市停车场规划建设和机动车停放管理条例](原文/深圳市停车场规划建设和机动车停放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018e88ed5ab86455) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 分项释义同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 许可条件与依据](条文补录2101.lean#L25) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L188) · [第 8 条 · 阶段义务](条文补录501.lean#L171) · [第 10 条 · 分句条件义务](条文补录601.lean#L183) · [第 11 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L12) · [第 12 条 · 条件禁止](条文补录401.lean#L223) · [第 13 条 · 分句条件义务](条文补录601.lean#L196) · [第 14 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 15 条 · 条件义务](条文补录401.lean#L236) · [第 16 条 · 工作日数余量](条文补录001.lean#L145) · [第 17 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 18 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 19 条 · 禁止](行为规范001.lean#L192) · [第 20 条 · 分句条件义务](条文补录601.lean#L209) · [第 21 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 22 条 · 制定编制主体](条文补录2201.lean#L90) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 24 条 · 义务](行为规范001.lean#L196) · [第 25 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 27 条 · 并列两项任务](条文补录1101.lean#L26) · [第 28 条 · 数量下限](条文补录101.lean#L130) · [第 29 条 · 阶段义务](条文补录501.lean#L184) · [30](深圳市停车场规划建设和机动车停放管理条例.lean#L12) · [第 32 条 · 禁止](行为规范001.lean#L200) · [第 33 条 · 义务](行为规范001.lean#L204) · [第 34 条 · 数量上限](条文补录101.lean#L147) · [第 35 条 · 分项义务](条文补录301.lean#L74) · [第 37 条 · 分句条件义务](条文补录601.lean#L235) · [第 38 条 · 阶段义务](条文补录501.lean#L197) · [第 39 条 · 前件合读与禁止行为](条文补录15301.lean#L47) · [第 41 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 43 条 · 条件义务](条文补录401.lean#L249) · [第 44 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 45 条 · 倍数罚款](条文补录101.lean#L160) · [第 46 条 · 罚款区间](条文补录001.lean#L164) · [第 47 条 · 单独分句中的选择办理](条文补录16401.lean#L29) · [第 48 条 · 罚款区间](条文补录001.lean#L177) · [第 49 条 · 罚款上限](条文补录101.lean#L175) · [第 50 条 · 罚款区间](条文补录001.lean#L194) · [第 51 条 · 罚款区间](条文补录001.lean#L207) · [第 52 条 · 前件合读与选择办理](条文补录15301.lean#L65) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 54 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 55 条 · 已有规定转致核对](条文补录3301.lean#L12) · [第 56 条 · 施行日](条文补录14204.lean#L56) |
+| [深圳市停车场规划建设和机动车停放管理条例](原文/深圳市停车场规划建设和机动车停放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018e88ed5ab86455) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 分项释义同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 许可条件与依据](条文补录2101.lean#L25) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L188) · [第 8 条 · 阶段义务](条文补录501.lean#L171) · [第 9 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L12) · [第 10 条 · 分句条件义务](条文补录601.lean#L183) · [第 11 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L12) · [第 12 条 · 条件禁止](条文补录401.lean#L223) · [第 13 条 · 分句条件义务](条文补录601.lean#L196) · [第 14 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 15 条 · 条件义务](条文补录401.lean#L236) · [第 16 条 · 工作日数余量](条文补录001.lean#L145) · [第 17 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 18 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 19 条 · 禁止](行为规范001.lean#L192) · [第 20 条 · 分句条件义务](条文补录601.lean#L209) · [第 21 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 22 条 · 制定编制主体](条文补录2201.lean#L90) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 24 条 · 义务](行为规范001.lean#L196) · [第 25 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 27 条 · 并列两项任务](条文补录1101.lean#L26) · [第 28 条 · 数量下限](条文补录101.lean#L130) · [第 29 条 · 阶段义务](条文补录501.lean#L184) · [30](深圳市停车场规划建设和机动车停放管理条例.lean#L12) · [第 31 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 32 条 · 禁止](行为规范001.lean#L200) · [第 33 条 · 义务](行为规范001.lean#L204) · [第 34 条 · 数量上限](条文补录101.lean#L147) · [第 35 条 · 分项义务](条文补录301.lean#L74) · [第 37 条 · 分句条件义务](条文补录601.lean#L235) · [第 38 条 · 阶段义务](条文补录501.lean#L197) · [第 39 条 · 前件合读与禁止行为](条文补录15301.lean#L47) · [第 40 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 41 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 43 条 · 条件义务](条文补录401.lean#L249) · [第 44 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 45 条 · 倍数罚款](条文补录101.lean#L160) · [第 46 条 · 罚款区间](条文补录001.lean#L164) · [第 47 条 · 单独分句中的选择办理](条文补录16401.lean#L29) · [第 48 条 · 罚款区间](条文补录001.lean#L177) · [第 49 条 · 罚款上限](条文补录101.lean#L175) · [第 50 条 · 罚款区间](条文补录001.lean#L194) · [第 51 条 · 罚款区间](条文补录001.lean#L207) · [第 52 条 · 前件合读与选择办理](条文补录15301.lean#L65) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 54 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 55 条 · 已有规定转致核对](条文补录3301.lean#L12) · [第 56 条 · 施行日](条文补录14204.lean#L56) |
 | [深圳市养犬管理条例](原文/深圳市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167bb056d642661) | 48 | [第 1 条 · 制定目的中多项目标核对](条文补录12201.lean#L47) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 6 条 · 机构身份与应办事项记录](条文补录14803.lean#L10) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 9 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 11 条 · 主体许可行为](条文补录901.lean#L155) · [第 12 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 13 条 · 日数余量](条文补录001.lean#L260) · [第 14 条 · 日数余量](条文补录001.lean#L273) · [第 15 条 · 期限余量](数值规则.lean#L111) · [第 16 条 · 日数余量](条文补录001.lean#L286) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 19 条 · 条件义务](条文补录401.lean#L288) · [第 23 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 24 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 25 条 · 主体许可行为](条文补录901.lean#L168) · [第 26 条 · 条件义务](条文补录401.lean#L301) · [第 27 条 · 明示途径核对](条文补录2701.lean#L25) · [第 28 条 · 立即办理](条文补录1201.lean#L130) · [第 29 条 · 登记备案要求](条文补录2401.lean#L76) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 32 条 · 义务](行为规范001.lean#L238) · [33](深圳市养犬管理条例.lean#L11) · [34](深圳市养犬管理条例.lean#L29) · [35](深圳市养犬管理条例.lean#L43) · [第 36 条 · 单独分句中的选择办理](条文补录16401.lean#L47) · [第 37 条 · 任一情形](条文补录001.lean#L300) · [第 38 条 · 立即办理](条文补录1201.lean#L143) · [第 39 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 40 条 · 罚款区间](条文补录001.lean#L316) · [第 41 条 · 条件许可行为](条文补录901.lean#L181) · [第 42 条 · 罚款区间](条文补录001.lean#L329) · [第 43 条 · 罚款区间](条文补录001.lean#L342) · [第 44 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 47 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L62) · [第 48 条 · 施行日](条文补录14402.lean#L45) |
-| [深圳市员工工资支付条例](原文/深圳市员工工资支付条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bc4885b332ea9) | 60 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 4 条 · 适用语境与禁止行为](条文补录14404.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L252) · [第 6 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 7 条 · 职责分工事项](条文补录801.lean#L56) · [第 8 条 · 义务](行为规范001.lean#L256) · [第 9 条 · 义务](行为规范001.lean#L260) · [第 10 条 · 数量上限](条文补录101.lean#L265) · [第 11 条 · 数量上限](条文补录101.lean#L277) · [第 12 条 · 数量上限](条文补录101.lean#L290) · [第 13 条 · 期限余量](数值规则.lean#L137) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 15 条 · 文书及材料核对](条文补录3001.lean#L51) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [17](深圳市员工工资支付条例.lean#L11) · [第 18 条 · 任一情形](条文补录001.lean#L414) · [19](深圳市员工工资支付条例.lean#L26) · [20](深圳市员工工资支付条例.lean#L45) · [第 21 条 · 条件义务](条文补录401.lean#L379) · [第 22 条 · 条件义务](条文补录401.lean#L392) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 27 条 · 任一情形](条文补录001.lean#L430) · [第 28 条 · 分句条件义务](条文补录601.lean#L287) · [第 29 条 · 可选事项明示除外核对](条文补录8601.lean#L83) · [第 30 条 · 适用语境与履行义务](条文补录14404.lean#L28) · [第 32 条 · 分句条件义务](条文补录601.lean#L300) · [第 33 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 34 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 36 条 · 并列义务](条文补录401.lean#L405) · [第 39 条 · 义务](行为规范001.lean#L264) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L268) · [第 42 条 · 阶段义务](条文补录501.lean#L249) · [第 44 条 · 组织及个人监督权核对](条文补录4001.lean#L11) · [第 45 条 · 任一情形](条文补录001.lean#L448) · [第 46 条 · 条件下的两项义务](条文补录601.lean#L313) · [第 47 条 · 条件权利行使](条文补录901.lean#L246) · [第 48 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 49 条 · 依法许可事项核对](条文补录5501.lean#L26) · [第 50 条 · 条件履责分支核对](条文补录3701.lean#L194) · [第 51 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 52 条 · 罚款区间](条文补录001.lean#L465) · [第 53 条 · 罚款区间](条文补录001.lean#L481) · [第 54 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 55 条 · 条件许可行为](条文补录901.lean#L259) · [第 56 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 58 条 · 分项释义同一对象核对](条文补录9201.lean#L56) · [第 59 条 · 可选行为逐份记录核对](条文补录9101.lean#L66) · [第 60 条 · 施行日](条文补录14402.lean#L59) |
+| [深圳市员工工资支付条例](原文/深圳市员工工资支付条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bc4885b332ea9) | 60 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L30) · [第 4 条 · 适用语境与禁止行为](条文补录14404.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L252) · [第 6 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 7 条 · 职责分工事项](条文补录801.lean#L56) · [第 8 条 · 义务](行为规范001.lean#L256) · [第 9 条 · 义务](行为规范001.lean#L260) · [第 10 条 · 数量上限](条文补录101.lean#L265) · [第 11 条 · 数量上限](条文补录101.lean#L277) · [第 12 条 · 数量上限](条文补录101.lean#L290) · [第 13 条 · 期限余量](数值规则.lean#L137) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 15 条 · 文书及材料核对](条文补录3001.lean#L51) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [17](深圳市员工工资支付条例.lean#L11) · [第 18 条 · 任一情形](条文补录001.lean#L414) · [19](深圳市员工工资支付条例.lean#L26) · [20](深圳市员工工资支付条例.lean#L45) · [第 21 条 · 条件义务](条文补录401.lean#L379) · [第 22 条 · 条件义务](条文补录401.lean#L392) · [第 23 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L30) · [第 25 条 · 同一主体整组行为的选择办理](条文补录17001.lean#L11) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 27 条 · 任一情形](条文补录001.lean#L430) · [第 28 条 · 分句条件义务](条文补录601.lean#L287) · [第 29 条 · 可选事项明示除外核对](条文补录8601.lean#L83) · [第 30 条 · 适用语境与履行义务](条文补录14404.lean#L28) · [第 31 条 · 条件或办理时点对应的完整前件与可选分支](条文补录17401.lean#L28) · [第 32 条 · 分句条件义务](条文补录601.lean#L300) · [第 33 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 34 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 35 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L48) · [第 36 条 · 并列义务](条文补录401.lean#L405) · [第 39 条 · 义务](行为规范001.lean#L264) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L268) · [第 42 条 · 阶段义务](条文补录501.lean#L249) · [第 44 条 · 组织及个人监督权核对](条文补录4001.lean#L11) · [第 45 条 · 任一情形](条文补录001.lean#L448) · [第 46 条 · 条件下的两项义务](条文补录601.lean#L313) · [第 47 条 · 条件权利行使](条文补录901.lean#L246) · [第 48 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 49 条 · 依法许可事项核对](条文补录5501.lean#L26) · [第 50 条 · 条件履责分支核对](条文补录3701.lean#L194) · [第 51 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 52 条 · 罚款区间](条文补录001.lean#L465) · [第 53 条 · 罚款区间](条文补录001.lean#L481) · [第 54 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 55 条 · 条件许可行为](条文补录901.lean#L259) · [第 56 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 58 条 · 分项释义同一对象核对](条文补录9201.lean#L56) · [第 59 条 · 可选行为逐份记录核对](条文补录9101.lean#L66) · [第 60 条 · 施行日](条文补录14402.lean#L59) |
+| [深圳市实施《中华人民共和国人民防空法》办法](原文/深圳市实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e953f077a32a2) | 55 | [1](深圳市实施《中华人民共和国人民防空法》办法.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L250) · [3](深圳市实施《中华人民共和国人民防空法》办法.lean#L26) · [4](深圳市实施《中华人民共和国人民防空法》办法.lean#L41) · [5](深圳市实施《中华人民共和国人民防空法》办法.lean#L59) · [第 6 条 · 并列义务](条文补录401.lean#L600) · [7](深圳市实施《中华人民共和国人民防空法》办法.lean#L74) · [8](深圳市实施《中华人民共和国人民防空法》办法.lean#L90) · [9](深圳市实施《中华人民共和国人民防空法》办法.lean#L117) · [第 10 条 · 义务](行为规范001.lean#L337) · [11](深圳市实施《中华人民共和国人民防空法》办法.lean#L134) · [13](深圳市实施《中华人民共和国人民防空法》办法.lean#L150) · [14](深圳市实施《中华人民共和国人民防空法》办法.lean#L165) · [15](深圳市实施《中华人民共和国人民防空法》办法.lean#L180) · [16](深圳市实施《中华人民共和国人民防空法》办法.lean#L203) · [18](深圳市实施《中华人民共和国人民防空法》办法.lean#L218) · [第 19 条 · 工作日数余量](条文补录001.lean#L602) · [20](深圳市实施《中华人民共和国人民防空法》办法.lean#L237) · [第 21 条 · 制定编制主体](条文补录2201.lean#L142) · [22](深圳市实施《中华人民共和国人民防空法》办法.lean#L253) · [23](深圳市实施《中华人民共和国人民防空法》办法.lean#L271) · [24](深圳市实施《中华人民共和国人民防空法》办法.lean#L286) · [25](深圳市实施《中华人民共和国人民防空法》办法.lean#L301) · [26](深圳市实施《中华人民共和国人民防空法》办法.lean#L317) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [28](深圳市实施《中华人民共和国人民防空法》办法.lean#L332) · [29](深圳市实施《中华人民共和国人民防空法》办法.lean#L348) · [第 30 条 · 可选行为记录](条文补录9901.lean#L88) · [第 31 条 · 分句条件义务](条文补录601.lean#L417) · [第 32 条 · 条件权利行使](条文补录901.lean#L285) · [第 33 条 · 条件义务](条文补录401.lean#L613) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L430) · [35](深圳市实施《中华人民共和国人民防空法》办法.lean#L363) · [第 37 条 · 分句条件义务](条文补录601.lean#L443) · [38](深圳市实施《中华人民共和国人民防空法》办法.lean#L380) · [39](深圳市实施《中华人民共和国人民防空法》办法.lean#L395) · [40](深圳市实施《中华人民共和国人民防空法》办法.lean#L420) · [41](深圳市实施《中华人民共和国人民防空法》办法.lean#L436) · [42](深圳市实施《中华人民共和国人民防空法》办法.lean#L452) · [第 43 条 · 并列义务](条文补录401.lean#L626) · [第 44 条 · 义务](行为规范001.lean#L341) · [45](深圳市实施《中华人民共和国人民防空法》办法.lean#L467) · [第 46 条 · 并列两项任务](条文补录1101.lean#L78) · [第 47 条 · 罚款区间](数值规则.lean#L198) · [48](深圳市实施《中华人民共和国人民防空法》办法.lean#L486) · [第 49 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 50 条 · 罚款区间](条文补录001.lean#L616) · [第 51 条 · 罚款区间](条文补录001.lean#L632) · [第 52 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 53 条 · 条件义务](条文补录401.lean#L639) · [第 54 条 · 制定文件](条文补录1601.lean#L64) · [第 55 条 · 施行日](条文补录14204.lean#L126) |
+| [深圳市畜禽屠宰与检疫检验管理条例](原文/深圳市畜禽屠宰与检疫检验管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740acd5e7252b7) | 39 | [1](深圳市畜禽屠宰与检疫检验管理条例.lean#L11) · [2](深圳市畜禽屠宰与检疫检验管理条例.lean#L26) · [3](深圳市畜禽屠宰与检疫检验管理条例.lean#L42) · [4](深圳市畜禽屠宰与检疫检验管理条例.lean#L68) · [5](深圳市畜禽屠宰与检疫检验管理条例.lean#L85) · [第 6 条 · 日数余量](条文补录001.lean#L1352) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L208) · [8](深圳市畜禽屠宰与检疫检验管理条例.lean#L100) · [9](深圳市畜禽屠宰与检疫检验管理条例.lean#L123) · [第 10 条 · 制定编制主体](条文补录2201.lean#L259) · [第 11 条 · 分项义务](条文补录301.lean#L578) · [12](深圳市畜禽屠宰与检疫检验管理条例.lean#L138) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 15 条 · 期限余量](数值规则.lean#L336) · [16](深圳市畜禽屠宰与检疫检验管理条例.lean#L153) · [17](深圳市畜禽屠宰与检疫检验管理条例.lean#L169) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [19](深圳市畜禽屠宰与检疫检验管理条例.lean#L185) · [第 20 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 21 条 · 全部条件](条文补录001.lean#L1366) · [22](深圳市畜禽屠宰与检疫检验管理条例.lean#L202) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L416) · [第 24 条 · 禁止](行为规范001.lean#L585) · [25](深圳市畜禽屠宰与检疫检验管理条例.lean#L217) · [第 26 条 · 罚款区间](条文补录001.lean#L1385) · [第 27 条 · 限期指令核对](条文补录2601.lean#L40) · [第 28 条 · 罚款区间](条文补录001.lean#L1399) · [第 29 条 · 罚款区间](条文补录001.lean#L1412) · [第 30 条 · 倍数罚款](条文补录101.lean#L429) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 32 条 · 罚款区间](条文补录001.lean#L1426) · [第 33 条 · 罚款区间](条文补录001.lean#L1439) · [34](深圳市畜禽屠宰与检疫检验管理条例.lean#L232) · [第 35 条 · 倍数罚款](条文补录101.lean#L443) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 38 条 · 另有规定转致核对](条文补录3301.lean#L40) · [39](深圳市畜禽屠宰与检疫检验管理条例.lean#L249) |
 | [深圳市义工服务条例](原文/深圳市义工服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e631332551) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 8 条 · 并列三项任务](条文补录1101.lean#L13) · [第 9 条 · 全部条件](条文补录001.lean#L14) · [第 10 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 11 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 12 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 14 条 · 义务](行为规范001.lean#L19) · [第 15 条 · 办理场合与履行记录](条文补录10701.lean#L12) · [第 16 条 · 明确事项核对](条文补录3001.lean#L12) · [第 17 条 · 职责清单中适用项目的记录](条文补录12801.lean#L29) · [第 18 条 · 义务与禁止](条文补录601.lean#L14) · [第 19 条 · 分句条件义务](条文补录601.lean#L27) · [第 20 条 · 条件义务](条文补录401.lean#L15) · [第 21 条 · 周期办理](条文补录1201.lean#L13) · [第 22 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 23 条 · 清单义务适用](条文补录2001.lean#L13) · [第 24 条 · 阶段义务](条文补录501.lean#L28) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 26 条 · 明列依据与可选行为核对](条文补录7401.lean#L11) · [第 27 条 · 义务](行为规范001.lean#L23) · [第 28 条 · 义务](行为规范001.lean#L27) · [第 29 条 · 事项及完整规范内容核对·选择办理](条文补录15201.lean#L11) · [第 30 条 · 无偿办理](条文补录1201.lean#L26) · [第 31 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 32 条 · 条件义务](条文补录401.lean#L28) · [第 33 条 · 条件权利行使](条文补录901.lean#L12) · [第 34 条 · 分句条件义务](条文补录601.lean#L40) · [第 36 条 · 完整前件与适用依据分支](条文补录14203.lean#L11) |
 | [深圳市人民代表大会代表建议、批评和意见办理规定](原文/深圳市人民代表大会代表建议、批评和意见办理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e70a70262f) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 并列行为核对](条文补录2301.lean#L12) · [第 3 条 · 明确事项核对](条文补录3001.lean#L25) · [第 5 条 · 组织实施主体](条文补录2201.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L34) · [第 7 条 · 义务](行为规范001.lean#L38) · [第 8 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 9 条 · 分项义务](条文补录301.lean#L14) · [第 10 条 · 日数余量](条文补录001.lean#L32) · [第 11 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 12 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [第 13 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 14 条 · 期限余量](数值规则.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 义务](行为规范001.lean#L46) · [第 17 条 · 义务](行为规范001.lean#L50) · [第 18 条 · 办理程度核对](条文补录2501.lean#L13) · [第 19 条 · 义务与禁止](条文补录601.lean#L53) · [第 20 条 · 条件义务](条文补录401.lean#L41) · [第 21 条 · 条件义务](条文补录401.lean#L54) · [第 22 条 · 日数余量](条文补录001.lean#L47) · [第 23 条 · 分句条件义务](条文补录601.lean#L66) · [第 24 条 · 主体许可行为](条文补录901.lean#L25) · [第 25 条 · 义务](行为规范001.lean#L54) · [第 26 条 · 义务](行为规范001.lean#L58) · [第 27 条 · 主体许可行为](条文补录901.lean#L38) · [第 28 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 29 条 · 全部条件](条文补录001.lean#L61) · [第 30 条 · 阶段义务](条文补录501.lean#L41) · [第 31 条 · 条件义务](条文补录401.lean#L67) · [第 32 条 · 义务](行为规范001.lean#L62) · [第 33 条 · 条件义务](条文补录401.lean#L80) · [第 34 条 · 义务](行为规范001.lean#L66) · [第 35 条 · 义务](行为规范001.lean#L70) · [第 36 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 37 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 38 条 · 义务](行为规范001.lean#L74) · [第 39 条 · 条件许可行为](条文补录901.lean#L51) · [第 40 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 41 条 · 可选行为记录](条文补录9901.lean#L12) · [第 42 条 · 施行日](条文补录14204.lean#L14) |
-| [深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定](原文/深圳市人民代表大会审查和批准国民经济和社会发展计划及预算规定国民经济和社会发展计划及预算规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163968acb9b443f) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 6 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 7 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 8 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 9 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 10 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 12 条 · 听取职责核对](条文补录2801.lean#L13) · [第 13 条 · 清单义务适用](条文补录2001.lean#L27) · [第 14 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 15 条 · 清单义务适用](条文补录2001.lean#L41) · [第 16 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 18 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 19 条 · 阶段义务](条文补录501.lean#L54) · [第 21 条 · 阶段义务](条文补录501.lean#L67) · [第 22 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 24 条 · 阶段义务](条文补录501.lean#L80) · [第 25 条 · 义务](行为规范001.lean#L81) · [第 26 条 · 当时履责分支核对](条文补录3701.lean#L26) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 28 条 · 阶段义务](条文补录501.lean#L93) · [第 29 条 · 及时办理](条文补录1201.lean#L39) · [第 30 条 · 义务](行为规范001.lean#L85) · [第 31 条 · 阶段义务](条文补录501.lean#L106) · [第 32 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 34 条 · 期限余量](数值规则.lean#L24) · [第 37 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 38 条 · 明示承办与办理环节](条文补录14202.lean#L10) |
 | [深圳市人民代表大会常务委员会关于代表议案办理规定](原文/深圳市人民代表大会常务委员会关于代表议案办理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f38a853387) | 21 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 5 条 · 期限余量](数值规则.lean#L37) · [第 6 条 · 义务](行为规范001.lean#L92) · [第 7 条 · 义务](行为规范001.lean#L96) · [第 8 条 · 听取职责核对](条文补录2801.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L100) · [第 11 条 · 条件义务](条文补录401.lean#L158) · [第 12 条 · 义务](行为规范001.lean#L104) · [第 13 条 · 报告报送要求](条文补录2401.lean#L11) · [第 14 条 · 报告报送要求](条文补录2401.lean#L24) · [第 15 条 · 分句条件义务](条文补录601.lean#L105) · [第 16 条 · 周期办理](条文补录1201.lean#L78) · [第 17 条 · 阶段义务](条文补录501.lean#L132) · [第 18 条 · 义务](行为规范001.lean#L108) · [第 19 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L11) · [第 20 条 · 参照执行与事项核对](条文补录8501.lean#L39) |
-| [深圳市人民代表大会常务委员会听证条例](原文/深圳市人民代表大会常务委员会听证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e5484e2451) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 并列原则核对](条文补录1401.lean#L39) · [第 5 条 · 义务事项明示除外核对](条文补录8601.lean#L29) · [第 6 条 · 任一情形](条文补录001.lean#L78) · [第 7 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 8 条 · 主体许可行为](条文补录901.lean#L90) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 10 条 · 比例下限](条文补录101.lean#L29) · [第 11 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 12 条 · 条件义务](条文补录401.lean#L171) · [第 14 条 · 条件义务](条文补录401.lean#L184) · [第 15 条 · 义务](行为规范001.lean#L115) · [第 16 条 · 分句条件义务](条文补录601.lean#L118) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 决定审批主体](条文补录2201.lean#L38) · [第 19 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 20 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 23 条 · 并列行为核对](条文补录2301.lean#L26) · [第 24 条 · 可选行为记录](条文补录9901.lean#L31) · [第 25 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 26 条 · 选项和选项分句分别核对](条文补录10301.lean#L28) · [第 27 条 · 可选行为记录](条文补录9901.lean#L50) · [第 28 条 · 可选事项正反记录核对](条文补录9701.lean#L72) · [第 29 条 · 义务与禁止](条文补录601.lean#L144) · [第 30 条 · 任一情形](条文补录001.lean#L96) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 32 条 · 义务](行为规范001.lean#L119) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 35 条 · 并列行为核对](条文补录2301.lean#L40) · [第 36 条 · 期限余量](数值规则.lean#L50) · [第 37 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 38 条 · 义务限定核对·用途限定](条文补录10001.lean#L33) · [第 39 条 · 施行日](条文补录14204.lean#L28) |
-| [深圳市保障性住房条例](原文/深圳市保障性住房条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740ac010fb527e) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 4 条 · 制定编制主体](条文补录2201.lean#L51) · [第 5 条 · 义务](行为规范001.lean#L149) · [第 6 条 · 义务](行为规范001.lean#L153) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 8 条 · 义务](行为规范001.lean#L157) · [第 9 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 10 条 · 制定编制主体](条文补录2201.lean#L64) · [第 11 条 · 比例下限](条文补录101.lean#L54) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 14 条 · 义务](行为规范001.lean#L161) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 16 条 · 分句条件义务](条文补录601.lean#L170) · [第 17 条 · 并列行为核对](条文补录2301.lean#L54) · [第 18 条 · 并列行为核对](条文补录2301.lean#L68) · [第 19 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 21 条 · 数量下限](条文补录101.lean#L73) · [第 22 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 23 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 24 条 · 可选申请及提议](条文补录3101.lean#L68) · [第 25 条 · 报批后两项程序核对](条文补录4501.lean#L25) · [第 27 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 28 条 · 分项义务](条文补录301.lean#L55) · [第 29 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 30 条 · 数量下限](条文补录101.lean#L92) · [第 31 条 · 条件义务](条文补录401.lean#L197) · [第 32 条 · 期限余量](数值规则.lean#L83) · [第 33 条 · 数量下限](条文补录101.lean#L105) · [第 34 条 · 义务](行为规范001.lean#L165) · [第 35 条 · 数量下限](条文补录101.lean#L118) · [第 36 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 37 条 · 条件义务](条文补录401.lean#L210) · [第 38 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 39 条 · 义务](行为规范001.lean#L169) · [第 40 条 · 可选申请及提议](条文补录3101.lean#L82) · [第 41 条 · 禁止事项明示除外核对](条文补录8601.lean#L47) · [第 42 条 · 任一情形](条文补录001.lean#L113) · [第 43 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 44 条 · 书面方式](条文补录1201.lean#L104) · [第 45 条 · 按项核对择一事由](条文补录9301.lean#L97) · [第 46 条 · 日数余量](条文补录001.lean#L130) · [第 47 条 · 义务](行为规范001.lean#L173) · [第 48 条 · 义务](行为规范001.lean#L177) · [第 49 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 50 条 · 义务](行为规范001.lean#L181) · [第 51 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L28) · [第 52 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L45) · [第 53 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 54 条 · 责令事项核对](条文补录14805.lean#L12) · [第 55 条 · 追责前提及认定核对](条文补录13701.lean#L11) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 57 条 · 分项释义同一对象核对](条文补录9201.lean#L26) · [第 58 条 · 制定编制主体](条文补录2201.lean#L77) · [第 59 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 60 条 · 可选行为逐份记录核对](条文补录9101.lean#L48) · [第 61 条 · 施行日](条文补录14204.lean#L42) |
-| [深圳市公用事业特许经营条例](原文/深圳市公用事业特许经营条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ef65662f37) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 3 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 4 条 · 履行方式限定核对](条文补录6201.lean#L58) · [第 5 条 · 并列两项任务](条文补录1101.lean#L39) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 8 条 · 义务](行为规范001.lean#L211) · [第 9 条 · 完整前件与可选分支](条文补录13201.lean#L11) · [第 10 条 · 条件义务](条文补录401.lean#L262) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 12 条 · 清单许可适用](条文补录2001.lean#L55) · [第 13 条 · 全部条件](条文补录001.lean#L220) · [第 14 条 · 义务](行为规范001.lean#L215) · [第 15 条 · 期限余量](数值规则.lean#L98) · [第 16 条 · 分项义务](条文补录301.lean#L92) · [第 17 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 18 条 · 数量上限](条文补录101.lean#L188) · [第 19 条 · 事后履责分支核对](条文补录3701.lean#L124) · [第 20 条 · 主体许可行为](条文补录901.lean#L129) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 22 条 · 按项核对可选方式](条文补录9301.lean#L114) · [第 23 条 · 并列行为核对](条文补录2301.lean#L82) · [第 24 条 · 批准或同意等前提](条文补录501.lean#L210) · [第 25 条 · 登记备案要求](条文补录2401.lean#L37) · [第 26 条 · 公示公开要求](条文补录2401.lean#L50) · [第 27 条 · 前件合读与禁止行为](条文补录15301.lean#L101) · [第 28 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 30 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 31 条 · 并列行为核对](条文补录2301.lean#L96) · [第 32 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 33 条 · 登记备案要求](条文补录2401.lean#L63) · [第 35 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 36 条 · 分句条件义务](条文补录601.lean#L248) · [第 37 条 · 及时办理](条文补录1201.lean#L117) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 39 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L219) · [第 42 条 · 义务](行为规范001.lean#L223) · [第 43 条 · 选项和选项分句分别核对](条文补录10301.lean#L60) · [第 44 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 45 条 · 比例下限](条文补录101.lean#L199) · [第 46 条 · 文书及材料核对](条文补录3001.lean#L38) · [第 47 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 48 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 50 条 · 义务](行为规范001.lean#L227) · [第 51 条 · 义务](行为规范001.lean#L231) · [第 52 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [第 53 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 55 条 · 任一情形](条文补录001.lean#L238) · [第 56 条 · 条件义务](条文补录401.lean#L275) · [第 57 条 · 条件许可行为](条文补录901.lean#L142) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 59 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [第 60 条 · 直接适用与事项核对](条文补录14201.lean#L11) |
-| [深圳市制定法规条例](原文/深圳市制定法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d5e754e337a8e) | 89 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 7 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 法律转致](条文补录1001.lean#L78) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 12 条 · 可选决策程序](条文补录3101.lean#L110) · [第 13 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 14 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 15 条 · 办理程度核对](条文补录2501.lean#L26) · [第 16 条 · 组织实施主体](条文补录2201.lean#L103) · [第 17 条 · 并列行为核对](条文补录2301.lean#L110) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 20 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 21 条 · 义务和选项分句分别核对](条文补录10301.lean#L76) · [第 22 条 · 派员职责核对](条文补录2801.lean#L52) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 24 条 · 在字限定与同案行为核对](条文补录8101.lean#L71) · [第 25 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 27 条 · 过半数](条文补录101.lean#L213) · [第 28 条 · 义务事项明示除外核对](条文补录8601.lean#L65) · [第 29 条 · 条件许可行为](条文补录901.lean#L194) · [第 30 条 · 条件义务](条文补录401.lean#L314) · [第 31 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 33 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 35 条 · 分项义务](条文补录301.lean#L112) · [第 36 条 · 条件许可行为](条文补录901.lean#L207) · [第 37 条 · 可选行为记录](条文补录9901.lean#L69) · [第 38 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 39 条 · 工作日数余量](条文补录001.lean#L355) · [第 40 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 41 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 42 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 43 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 45 条 · 可选申请及提议](条文补录3101.lean#L138) · [第 46 条 · 可选办理方式](条文补录3101.lean#L152) · [第 47 条 · 派员职责核对](条文补录2801.lean#L65) · [第 48 条 · 阶段义务](条文补录501.lean#L223) · [第 49 条 · 阶段义务](条文补录501.lean#L236) · [第 50 条 · 报告报送要求](条文补录2401.lean#L89) · [第 51 条 · 并列公开核对](条文补录2301.lean#L124) · [第 52 条 · 事前授权分支核对](条文补录3701.lean#L166) · [第 53 条 · 数量下限](条文补录101.lean#L226) · [第 54 条 · 条件义务](条文补录401.lean#L327) · [第 55 条 · 过半数](条文补录101.lean#L238) · [第 56 条 · 可选议事与提交程序](条文补录3101.lean#L166) · [第 57 条 · 可选办理方式](条文补录3101.lean#L180) · [第 58 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 59 条 · 可选决策程序](条文补录3101.lean#L194) · [第 60 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 61 条 · 任一情形](条文补录001.lean#L368) · [第 62 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 63 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 64 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 65 条 · 过半数](条文补录101.lean#L251) · [第 66 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 67 条 · 期限余量](数值规则.lean#L124) · [第 68 条 · 明示前提的承办核对](条文补录10601.lean#L46) · [第 69 条 · 登记备案要求](条文补录2401.lean#L102) · [第 70 条 · 工作日数余量](条文补录001.lean#L383) · [第 71 条 · 条件义务](条文补录401.lean#L340) · [第 72 条 · 日数余量](条文补录001.lean#L399) · [第 73 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 74 条 · 义务](行为规范001.lean#L245) · [第 75 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 76 条 · 条件许可行为](条文补录901.lean#L220) · [第 77 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 78 条 · 报告报送要求](条文补录2401.lean#L115) · [第 79 条 · 条件义务](条文补录401.lean#L353) · [第 80 条 · 条件义务](条文补录401.lean#L366) · [第 81 条 · 并列公开核对](条文补录2301.lean#L138) · [第 82 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 83 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 84 条 · 可选委托、授权及邀请](条文补录3101.lean#L208) · [第 85 条 · 主体许可行为](条文补录901.lean#L233) · [第 86 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 87 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 88 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 89 条 · 施行日](条文补录14204.lean#L70) |
-| [深圳市学校安全管理条例](原文/深圳市学校安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285562dc14c7) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 职责分工事项](条文补录801.lean#L71) · [第 5 条 · 分项义务](条文补录301.lean#L135) · [第 6 条 · 分项义务](条文补录301.lean#L157) · [第 7 条 · 分项义务](条文补录301.lean#L176) · [第 8 条 · 分项义务](条文补录301.lean#L193) · [第 9 条 · 分项义务](条文补录301.lean#L210) · [第 10 条 · 普遍义务](条文补录701.lean#L14) · [第 11 条 · 义务](行为规范001.lean#L275) · [第 12 条 · 义务](行为规范001.lean#L279) · [第 13 条 · 并列两项任务](条文补录1101.lean#L52) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 18 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 19 条 · 及时办理](条文补录1201.lean#L156) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 21 条 · 条件义务](条文补录401.lean#L418) · [第 22 条 · 分句条件义务](条文补录601.lean#L339) · [第 23 条 · 条件禁止](条文补录401.lean#L431) · [第 24 条 · 义务](行为规范001.lean#L283) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 26 条 · 义务](行为规范001.lean#L287) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 28 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 29 条 · 工作日数余量](条文补录001.lean#L498) · [第 30 条 · 条件禁止](条文补录401.lean#L444) · [第 31 条 · 事项发生阶段核对](条文补录7001.lean#L71) · [第 32 条 · 并列义务](条文补录401.lean#L457) · [第 33 条 · 义务](行为规范001.lean#L291) · [第 34 条 · 前件合读与禁止行为](条文补录15301.lean#L209) · [第 35 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 37 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 38 条 · 义务](行为规范001.lean#L295) · [第 40 条 · 条件下的义务与禁止](条文补录601.lean#L352) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 43 条 · 义务](行为规范001.lean#L299) · [第 44 条 · 数量下限](条文补录101.lean#L301) · [第 45 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 48 条 · 制定文件](条文补录1601.lean#L25) · [第 49 条 · 条件义务](条文补录401.lean#L470) · [第 50 条 · 并列义务](条文补录401.lean#L483) · [第 51 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 53 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 54 条 · 及时办理](条文补录1201.lean#L182) · [第 55 条 · 阶段义务](条文补录501.lean#L262) · [第 57 条 · 期限余量](数值规则.lean#L150) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 60 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 62 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 64 条 · 可选行为逐份记录核对](条文补录9101.lean#L84) · [第 65 条 · 施行日](条文补录14204.lean#L84) |
-| [深圳市安全管理条例](原文/深圳市安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017406027deb4eb1) | 64 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 4 条 · 并列义务](条文补录401.lean#L496) · [第 5 条 · 义务](行为规范001.lean#L306) · [第 6 条 · 并列两项任务](条文补录1101.lean#L65) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 8 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 11 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 13 条 · 职责分工事项](条文补录801.lean#L86) · [第 14 条 · 义务](行为规范001.lean#L310) · [第 15 条 · 分句条件义务](条文补录601.lean#L378) · [第 16 条 · 条件义务](条文补录401.lean#L509) · [第 17 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 21 条 · 义务](行为规范001.lean#L314) · [第 22 条 · 期限余量](数值规则.lean#L164) · [第 23 条 · 前件合读与禁止行为](条文补录15301.lean#L281) · [第 24 条 · 条件禁止](条文补录401.lean#L522) · [第 25 条 · 义务](行为规范001.lean#L318) · [第 27 条 · 条件义务](条文补录401.lean#L535) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 29 条 · 禁止](行为规范001.lean#L322) · [第 32 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 34 条 · 工作日数余量](条文补录001.lean#L514) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 36 条 · 鼓励事项](条文补录1501.lean#L12) · [第 37 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 40 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 41 条 · 立即办理](条文补录1201.lean#L195) · [第 42 条 · 清单义务适用](条文补录2001.lean#L69) · [第 43 条 · 义务](行为规范001.lean#L326) · [第 44 条 · 义务](行为规范001.lean#L330) · [第 45 条 · 加强工作](条文补录1701.lean#L12) · [第 46 条 · 并列行为核对](条文补录2301.lean#L152) · [第 47 条 · 结合特定情况办理](条文补录1801.lean#L12) · [第 49 条 · 登记备案要求](条文补录2401.lean#L128) · [第 50 条 · 并列义务](条文补录401.lean#L548) · [第 51 条 · 立即办理](条文补录1201.lean#L208) · [第 52 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 53 条 · 罚款区间](条文补录001.lean#L536) · [第 54 条 · 罚款区间](条文补录001.lean#L549) · [第 55 条 · 罚款区间](条文补录001.lean#L562) · [第 56 条 · 限期指令核对](条文补录2601.lean#L12) · [第 57 条 · 罚款区间](条文补录001.lean#L576) · [第 58 条 · 罚款区间](条文补录001.lean#L589) · [第 59 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L96) · [第 61 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L83) · [第 62 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 63 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L113) · [第 64 条 · 施行日](条文补录14204.lean#L98) |
+| [深圳市保障性住房条例](原文/深圳市保障性住房条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740ac010fb527e) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 3 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 4 条 · 制定编制主体](条文补录2201.lean#L51) · [第 5 条 · 义务](行为规范001.lean#L149) · [第 6 条 · 义务](行为规范001.lean#L153) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 8 条 · 义务](行为规范001.lean#L157) · [第 9 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 10 条 · 制定编制主体](条文补录2201.lean#L64) · [第 11 条 · 比例下限](条文补录101.lean#L54) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 14 条 · 义务](行为规范001.lean#L161) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 16 条 · 分句条件义务](条文补录601.lean#L170) · [第 17 条 · 并列行为核对](条文补录2301.lean#L54) · [第 18 条 · 并列行为核对](条文补录2301.lean#L68) · [第 19 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 21 条 · 数量下限](条文补录101.lean#L73) · [第 22 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 23 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 24 条 · 可选申请及提议](条文补录3101.lean#L68) · [第 25 条 · 报批后两项程序核对](条文补录4501.lean#L25) · [第 26 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 27 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 28 条 · 分项义务](条文补录301.lean#L55) · [第 29 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 30 条 · 数量下限](条文补录101.lean#L92) · [第 31 条 · 条件义务](条文补录401.lean#L197) · [第 32 条 · 期限余量](数值规则.lean#L83) · [第 33 条 · 数量下限](条文补录101.lean#L105) · [第 34 条 · 义务](行为规范001.lean#L165) · [第 35 条 · 数量下限](条文补录101.lean#L118) · [第 36 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 37 条 · 条件义务](条文补录401.lean#L210) · [第 38 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 39 条 · 义务](行为规范001.lean#L169) · [第 40 条 · 可选申请及提议](条文补录3101.lean#L82) · [第 41 条 · 禁止事项明示除外核对](条文补录8601.lean#L47) · [第 42 条 · 任一情形](条文补录001.lean#L113) · [第 43 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 44 条 · 书面方式](条文补录1201.lean#L104) · [第 45 条 · 按项核对择一事由](条文补录9301.lean#L97) · [第 46 条 · 日数余量](条文补录001.lean#L130) · [第 47 条 · 义务](行为规范001.lean#L173) · [第 48 条 · 义务](行为规范001.lean#L177) · [第 49 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 50 条 · 义务](行为规范001.lean#L181) · [第 51 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L28) · [第 52 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L45) · [第 53 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 54 条 · 责令事项核对](条文补录14805.lean#L12) · [第 55 条 · 追责前提及认定核对](条文补录13701.lean#L11) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 57 条 · 分项释义同一对象核对](条文补录9201.lean#L26) · [第 58 条 · 制定编制主体](条文补录2201.lean#L77) · [第 59 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 60 条 · 可选行为逐份记录核对](条文补录9101.lean#L48) · [第 61 条 · 施行日](条文补录14204.lean#L42) |
+| [深圳市公用事业特许经营条例](原文/深圳市公用事业特许经营条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ef65662f37) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 3 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 4 条 · 履行方式限定核对](条文补录6201.lean#L58) · [第 5 条 · 并列两项任务](条文补录1101.lean#L39) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 8 条 · 义务](行为规范001.lean#L211) · [第 9 条 · 完整前件与可选分支](条文补录13201.lean#L11) · [第 10 条 · 条件义务](条文补录401.lean#L262) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 12 条 · 清单许可适用](条文补录2001.lean#L55) · [第 13 条 · 全部条件](条文补录001.lean#L220) · [第 14 条 · 义务](行为规范001.lean#L215) · [第 15 条 · 期限余量](数值规则.lean#L98) · [第 16 条 · 分项义务](条文补录301.lean#L92) · [第 17 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 18 条 · 数量上限](条文补录101.lean#L188) · [第 19 条 · 事后履责分支核对](条文补录3701.lean#L124) · [第 20 条 · 主体许可行为](条文补录901.lean#L129) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 22 条 · 按项核对可选方式](条文补录9301.lean#L114) · [第 23 条 · 并列行为核对](条文补录2301.lean#L82) · [第 24 条 · 批准或同意等前提](条文补录501.lean#L210) · [第 25 条 · 登记备案要求](条文补录2401.lean#L37) · [第 26 条 · 公示公开要求](条文补录2401.lean#L50) · [第 27 条 · 前件合读与禁止行为](条文补录15301.lean#L101) · [第 28 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 30 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 31 条 · 并列行为核对](条文补录2301.lean#L96) · [第 32 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 33 条 · 登记备案要求](条文补录2401.lean#L63) · [第 35 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 36 条 · 分句条件义务](条文补录601.lean#L248) · [第 37 条 · 及时办理](条文补录1201.lean#L117) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 39 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L219) · [第 42 条 · 义务](行为规范001.lean#L223) · [第 43 条 · 选项和选项分句分别核对](条文补录10301.lean#L60) · [第 44 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 45 条 · 比例下限](条文补录101.lean#L199) · [第 46 条 · 文书及材料核对](条文补录3001.lean#L38) · [第 47 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 48 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 50 条 · 义务](行为规范001.lean#L227) · [第 51 条 · 义务](行为规范001.lean#L231) · [第 52 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [第 53 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 55 条 · 任一情形](条文补录001.lean#L238) · [第 56 条 · 条件义务](条文补录401.lean#L275) · [第 57 条 · 条件许可行为](条文补录901.lean#L142) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 59 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [第 60 条 · 直接适用与事项核对](条文补录14201.lean#L11) |
+| [深圳市制定法规条例](原文/深圳市制定法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d5e754e337a8e) | 89 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 7 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 法律转致](条文补录1001.lean#L78) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 12 条 · 可选决策程序](条文补录3101.lean#L110) · [第 13 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 14 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 15 条 · 办理程度核对](条文补录2501.lean#L26) · [第 16 条 · 组织实施主体](条文补录2201.lean#L103) · [第 17 条 · 并列行为核对](条文补录2301.lean#L110) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 20 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 21 条 · 义务和选项分句分别核对](条文补录10301.lean#L76) · [第 22 条 · 派员职责核对](条文补录2801.lean#L52) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 24 条 · 在字限定与同案行为核对](条文补录8101.lean#L71) · [第 25 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 27 条 · 过半数](条文补录101.lean#L213) · [第 28 条 · 义务事项明示除外核对](条文补录8601.lean#L65) · [第 29 条 · 条件许可行为](条文补录901.lean#L194) · [第 30 条 · 条件义务](条文补录401.lean#L314) · [第 31 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 33 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 35 条 · 分项义务](条文补录301.lean#L112) · [第 36 条 · 条件许可行为](条文补录901.lean#L207) · [第 37 条 · 可选行为记录](条文补录9901.lean#L69) · [第 38 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 39 条 · 工作日数余量](条文补录001.lean#L355) · [第 40 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 41 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 42 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 43 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 45 条 · 可选申请及提议](条文补录3101.lean#L138) · [第 46 条 · 可选办理方式](条文补录3101.lean#L152) · [第 47 条 · 派员职责核对](条文补录2801.lean#L65) · [第 48 条 · 阶段义务](条文补录501.lean#L223) · [第 49 条 · 阶段义务](条文补录501.lean#L236) · [第 50 条 · 报告报送要求](条文补录2401.lean#L89) · [第 51 条 · 并列公开核对](条文补录2301.lean#L124) · [第 52 条 · 事前授权分支核对](条文补录3701.lean#L166) · [第 53 条 · 数量下限](条文补录101.lean#L226) · [第 54 条 · 条件义务](条文补录401.lean#L327) · [第 55 条 · 过半数](条文补录101.lean#L238) · [第 56 条 · 可选议事与提交程序](条文补录3101.lean#L166) · [第 57 条 · 可选办理方式](条文补录3101.lean#L180) · [第 58 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 59 条 · 可选决策程序](条文补录3101.lean#L194) · [第 60 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 61 条 · 任一情形](条文补录001.lean#L368) · [第 62 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 63 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 64 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 65 条 · 过半数](条文补录101.lean#L251) · [第 66 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 67 条 · 期限余量](数值规则.lean#L124) · [第 68 条 · 明示前提的承办核对](条文补录10601.lean#L46) · [第 69 条 · 登记备案要求](条文补录2401.lean#L102) · [第 70 条 · 工作日数余量](条文补录001.lean#L383) · [第 71 条 · 条件义务](条文补录401.lean#L340) · [第 72 条 · 日数余量](条文补录001.lean#L399) · [第 73 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 74 条 · 义务](行为规范001.lean#L245) · [第 75 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 76 条 · 条件许可行为](条文补录901.lean#L220) · [第 77 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 78 条 · 报告报送要求](条文补录2401.lean#L115) · [第 79 条 · 条件义务](条文补录401.lean#L353) · [第 80 条 · 条件义务](条文补录401.lean#L366) · [第 81 条 · 并列公开核对](条文补录2301.lean#L138) · [第 82 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 83 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 84 条 · 可选委托、授权及邀请](条文补录3101.lean#L208) · [第 85 条 · 主体许可行为](条文补录901.lean#L233) · [第 86 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 87 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 88 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 89 条 · 施行日](条文补录14204.lean#L70) |
+| [深圳市学校安全管理条例](原文/深圳市学校安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285562dc14c7) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 职责分工事项](条文补录801.lean#L71) · [第 5 条 · 分项义务](条文补录301.lean#L135) · [第 6 条 · 分项义务](条文补录301.lean#L157) · [第 7 条 · 分项义务](条文补录301.lean#L176) · [第 8 条 · 分项义务](条文补录301.lean#L193) · [第 9 条 · 分项义务](条文补录301.lean#L210) · [第 10 条 · 普遍义务](条文补录701.lean#L14) · [第 11 条 · 义务](行为规范001.lean#L275) · [第 12 条 · 义务](行为规范001.lean#L279) · [第 13 条 · 并列两项任务](条文补录1101.lean#L52) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 18 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 19 条 · 及时办理](条文补录1201.lean#L156) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 21 条 · 条件义务](条文补录401.lean#L418) · [第 22 条 · 分句条件义务](条文补录601.lean#L339) · [第 23 条 · 条件禁止](条文补录401.lean#L431) · [第 24 条 · 义务](行为规范001.lean#L283) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 26 条 · 义务](行为规范001.lean#L287) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 28 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 29 条 · 工作日数余量](条文补录001.lean#L498) · [第 30 条 · 条件禁止](条文补录401.lean#L444) · [第 31 条 · 事项发生阶段核对](条文补录7001.lean#L71) · [第 32 条 · 并列义务](条文补录401.lean#L457) · [第 33 条 · 义务](行为规范001.lean#L291) · [第 34 条 · 前件合读与禁止行为](条文补录15301.lean#L209) · [第 35 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 37 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 38 条 · 义务](行为规范001.lean#L295) · [第 39 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 40 条 · 条件下的义务与禁止](条文补录601.lean#L352) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 43 条 · 义务](行为规范001.lean#L299) · [第 44 条 · 数量下限](条文补录101.lean#L301) · [第 45 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 48 条 · 制定文件](条文补录1601.lean#L25) · [第 49 条 · 条件义务](条文补录401.lean#L470) · [第 50 条 · 并列义务](条文补录401.lean#L483) · [第 51 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 53 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 54 条 · 及时办理](条文补录1201.lean#L182) · [第 55 条 · 阶段义务](条文补录501.lean#L262) · [第 57 条 · 期限余量](数值规则.lean#L150) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 60 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 62 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 64 条 · 可选行为逐份记录核对](条文补录9101.lean#L84) · [第 65 条 · 施行日](条文补录14204.lean#L84) |
+| [深圳市安全管理条例](原文/深圳市安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017406027deb4eb1) | 64 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 4 条 · 并列义务](条文补录401.lean#L496) · [第 5 条 · 义务](行为规范001.lean#L306) · [第 6 条 · 并列两项任务](条文补录1101.lean#L65) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 8 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 11 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 13 条 · 职责分工事项](条文补录801.lean#L86) · [第 14 条 · 义务](行为规范001.lean#L310) · [第 15 条 · 分句条件义务](条文补录601.lean#L378) · [第 16 条 · 条件义务](条文补录401.lean#L509) · [第 17 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 21 条 · 义务](行为规范001.lean#L314) · [第 22 条 · 期限余量](数值规则.lean#L164) · [第 23 条 · 前件合读与禁止行为](条文补录15301.lean#L281) · [第 24 条 · 条件禁止](条文补录401.lean#L522) · [第 25 条 · 义务](行为规范001.lean#L318) · [第 27 条 · 条件义务](条文补录401.lean#L535) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 29 条 · 禁止](行为规范001.lean#L322) · [第 31 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 32 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 33 条 · 首项核对办理要求](条文补录17501.lean#L33) · [第 34 条 · 工作日数余量](条文补录001.lean#L514) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 36 条 · 鼓励事项](条文补录1501.lean#L12) · [第 37 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 40 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 41 条 · 立即办理](条文补录1201.lean#L195) · [第 42 条 · 清单义务适用](条文补录2001.lean#L69) · [第 43 条 · 义务](行为规范001.lean#L326) · [第 44 条 · 义务](行为规范001.lean#L330) · [第 45 条 · 加强工作](条文补录1701.lean#L12) · [第 46 条 · 并列行为核对](条文补录2301.lean#L152) · [第 47 条 · 结合特定情况办理](条文补录1801.lean#L12) · [第 48 条 · 完整引文语境下的履行义务](条文补录17801.lean#L47) · [第 49 条 · 登记备案要求](条文补录2401.lean#L128) · [第 50 条 · 并列义务](条文补录401.lean#L548) · [第 51 条 · 立即办理](条文补录1201.lean#L208) · [第 52 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 53 条 · 罚款区间](条文补录001.lean#L536) · [第 54 条 · 罚款区间](条文补录001.lean#L549) · [第 55 条 · 罚款区间](条文补录001.lean#L562) · [第 56 条 · 限期指令核对](条文补录2601.lean#L12) · [第 57 条 · 罚款区间](条文补录001.lean#L576) · [第 58 条 · 罚款区间](条文补录001.lean#L589) · [第 59 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L96) · [第 61 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L83) · [第 62 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 63 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L113) · [第 64 条 · 施行日](条文补录14204.lean#L98) |
 | [深圳市实施《中华人民共和国人民调解法》办法](原文/深圳市实施《中华人民共和国人民调解法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eebd682e8b) | 23 | [第 1 条 · 制定目的与本地前提核对](条文补录12201.lean#L65) · [第 2 条 · 制定编制主体](条文补录2201.lean#L116) · [第 3 条 · 对字限定与同案行为核对](条文补录8101.lean#L86) · [第 4 条 · 支持职责核对](条文补录2801.lean#L78) · [第 5 条 · 分项义务](条文补录301.lean#L227) · [第 6 条 · 分项释义同一对象核对](条文补录9201.lean#L71) · [第 7 条 · 制定编制主体](条文补录2201.lean#L129) · [第 8 条 · 鼓励事项](条文补录1501.lean#L26) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L222) · [第 11 条 · 期限余量](数值规则.lean#L179) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 13 条 · 两条可选路径核对](条文补录5301.lean#L67) · [第 14 条 · 阶段义务](条文补录501.lean#L275) · [第 15 条 · 数量下限](条文补录101.lean#L313) · [第 16 条 · 条件义务](条文补录401.lean#L561) · [第 17 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 18 条 · 条件许可行为](条文补录901.lean#L272) · [第 19 条 · 并列义务](条文补录401.lean#L574) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L101) · [第 22 条 · 条件义务](条文补录401.lean#L587) · [第 23 条 · 施行日](条文补录14204.lean#L112) |
-| [深圳市实施《中华人民共和国人民防空法》办法](原文/深圳市实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e953f077a32a2) | 55 | [第 2 条 · 地域和事项](条文补录301.lean#L250) · [第 6 条 · 并列义务](条文补录401.lean#L600) · [第 10 条 · 义务](行为规范001.lean#L337) · [第 19 条 · 工作日数余量](条文补录001.lean#L602) · [第 21 条 · 制定编制主体](条文补录2201.lean#L142) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 30 条 · 可选行为记录](条文补录9901.lean#L88) · [第 31 条 · 分句条件义务](条文补录601.lean#L417) · [第 32 条 · 条件权利行使](条文补录901.lean#L285) · [第 33 条 · 条件义务](条文补录401.lean#L613) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L430) · [第 37 条 · 分句条件义务](条文补录601.lean#L443) · [第 43 条 · 并列义务](条文补录401.lean#L626) · [第 44 条 · 义务](行为规范001.lean#L341) · [第 46 条 · 并列两项任务](条文补录1101.lean#L78) · [第 47 条 · 罚款区间](数值规则.lean#L198) · [第 49 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 50 条 · 罚款区间](条文补录001.lean#L616) · [第 51 条 · 罚款区间](条文补录001.lean#L632) · [第 52 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 53 条 · 条件义务](条文补录401.lean#L639) · [第 54 条 · 制定文件](条文补录1601.lean#L64) · [第 55 条 · 施行日](条文补录14204.lean#L126) |
 | [深圳市实施《中华人民共和国工会法》办法](原文/深圳市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283f851c7f01) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 4 条 · 办理程度核对](条文补录2501.lean#L52) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 6 条 · 可选组织及规划](条文补录3101.lean#L236) · [第 7 条 · 条件义务](条文补录401.lean#L652) · [第 8 条 · 分句条件义务](条文补录601.lean#L469) · [第 9 条 · 并列义务](条文补录401.lean#L665) · [第 10 条 · 直接负责事项](条文补录801.lean#L101) · [第 11 条 · 条件义务](条文补录401.lean#L678) · [第 12 条 · 任一情形](条文补录001.lean#L651) · [第 13 条 · 数量下限](条文补录101.lean#L325) · [第 14 条 · 条件许可行为](条文补录901.lean#L298) · [第 15 条 · 条件义务](条文补录401.lean#L691) · [第 16 条 · 并列分句核对禁止与禁止](条文补录16501.lean#L30) · [第 17 条 · 清单职权适用](条文补录2001.lean#L83) · [第 18 条 · 分项义务](条文补录301.lean#L266) · [第 19 条 · 分项义务](条文补录301.lean#L295) · [第 20 条 · 分句条件义务](条文补录601.lean#L482) · [第 21 条 · 办理程度核对](条文补录2501.lean#L65) · [第 22 条 · 周期办理](条文补录1201.lean#L221) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 24 条 · 义务](行为规范001.lean#L348) · [第 25 条 · 义务事项明示除外核对](条文补录8601.lean#L101) · [第 26 条 · 督促职责核对](条文补录2801.lean#L91) · [第 27 条 · 条件许可行为](条文补录901.lean#L311) · [第 28 条 · 可选行为记录](条文补录9901.lean#L107) · [第 29 条 · 阶段义务](条文补录501.lean#L288) · [第 30 条 · 期限余量](数值规则.lean#L211) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 34 条 · 条件义务](条文补录401.lean#L704) · [第 35 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 36 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 37 条 · 义务](行为规范001.lean#L352) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 39 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 40 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 41 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 43 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 44 条 · 禁止事项正反记录核对](条文补录9701.lean#L272) · [第 45 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 46 条 · 可选行为及其限定核对](条文补录7601.lean#L156) · [第 47 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 48 条 · 及时办理](条文补录1201.lean#L234) · [第 49 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 50 条 · 依指定依据办理](条文补录1201.lean#L247) · [第 51 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 52 条 · 任一情形](条文补录001.lean#L668) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 55 条 · 可选行为记录](条文补录9901.lean#L126) · [第 56 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 57 条 · 施行日](条文补录14204.lean#L140) |
 | [深圳市市、区人民代表大会常务委员会执法检查条例](原文/深圳市市、区人民代表大会常务委员会执法检查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201741f50ce436c7c) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 两条可选路径核对](条文补录5301.lean#L81) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 4 条 · 并列义务](条文补录401.lean#L717) · [第 5 条 · 制定文件](条文补录1601.lean#L90) · [第 6 条 · 主体许可行为](条文补录901.lean#L324) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 8 条 · 工作日数余量](条文补录001.lean#L686) · [第 9 条 · 条件义务](条文补录401.lean#L730) · [第 10 条 · 阶段义务](条文补录501.lean#L301) · [第 11 条 · 可选申请及提议](条文补录3101.lean#L250) · [第 12 条 · 可选委托、授权及邀请](条文补录3101.lean#L264) · [第 13 条 · 清单职责适用](条文补录2001.lean#L97) · [第 14 条 · 分项义务](条文补录301.lean#L319) · [第 15 条 · 期限余量](数值规则.lean#L225) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 17 条 · 社会公开](条文补录1201.lean#L260) · [第 18 条 · 分项义务](条文补录301.lean#L339) · [第 19 条 · 可选办理方式](条文补录3101.lean#L278) · [第 20 条 · 分项义务](条文补录301.lean#L359) · [第 21 条 · 工作日数余量](条文补录001.lean#L701) · [第 22 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 23 条 · 按项核对可选方式](条文补录9301.lean#L165) · [第 25 条 · 同一记录可选事项核对](条文补录6701.lean#L91) · [第 26 条 · 分句条件义务](条文补录601.lean#L495) · [第 27 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 28 条 · 可选行为记录](条文补录9901.lean#L145) · [第 29 条 · 分项义务](条文补录301.lean#L381) · [第 30 条 · 完整前件与应办分支](条文补录14801.lean#L11) · [第 31 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 32 条 · 施行日](条文补录14204.lean#L154) |
 | [深圳市建筑市场严重违法行为特别处理规定](原文/深圳市建筑市场严重违法行为特别处理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740ab299ba5235) | 13 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 列举前两项归类核对](条文补录6101.lean#L79) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 5 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L130) · [第 6 条 · 任一情形](条文补录001.lean#L714) · [第 7 条 · 任一情形](条文补录001.lean#L736) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L508) · [第 10 条 · 条件义务](条文补录401.lean#L743) · [第 11 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 12 条 · 条件许可行为](条文补录901.lean#L337) · [第 13 条 · 施行日](条文补录14204.lean#L168) |
-| [深圳市建筑废弃物减排与利用条例](原文/深圳市建筑废弃物减排与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018e88e7bf9707fd) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 分句条件义务](条文补录601.lean#L521) · [第 6 条 · 职责分工事项](条文补录801.lean#L116) · [第 7 条 · 义务](行为规范001.lean#L359) · [第 8 条 · 鼓励事项](条文补录1501.lean#L40) · [第 9 条 · 罚款区间](数值规则.lean#L238) · [第 10 条 · 并列两项任务](条文补录1101.lean#L91) · [第 11 条 · 义务](行为规范001.lean#L363) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 13 条 · 义务](行为规范001.lean#L367) · [第 14 条 · 责令事项核对](条文补录2601.lean#L26) · [第 15 条 · 义务](行为规范001.lean#L371) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 17 条 · 条件义务](条文补录401.lean#L756) · [第 18 条 · 义务](行为规范001.lean#L375) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 20 条 · 触发事实下的义务记录](条文补录12301.lean#L30) · [第 21 条 · 清单义务适用](条文补录2001.lean#L111) · [第 22 条 · 义务](行为规范001.lean#L379) · [第 23 条 · 义务](行为规范001.lean#L383) · [第 24 条 · 鼓励事项](条文补录1501.lean#L54) · [第 25 条 · 并列义务](条文补录401.lean#L769) · [第 26 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 27 条 · 条件义务](条文补录401.lean#L782) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 30 条 · 并列义务](条文补录401.lean#L795) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 32 条 · 当时履责分支核对](条文补录3701.lean#L236) · [第 33 条 · 鼓励事项](条文补录1501.lean#L68) · [第 34 条 · 义务](行为规范001.lean#L387) · [第 35 条 · 公告发布主体](条文补录2201.lean#L155) · [第 36 条 · 主体许可行为](条文补录901.lean#L350) · [第 37 条 · 制定编制主体](条文补录2201.lean#L168) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 39 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L147) · [第 40 条 · 施行日](条文补录14204.lean#L182) |
+| [深圳市建筑废弃物减排与利用条例](原文/深圳市建筑废弃物减排与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018e88e7bf9707fd) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 分句条件义务](条文补录601.lean#L521) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 6 条 · 职责分工事项](条文补录801.lean#L116) · [第 7 条 · 义务](行为规范001.lean#L359) · [第 8 条 · 鼓励事项](条文补录1501.lean#L40) · [第 9 条 · 罚款区间](数值规则.lean#L238) · [第 10 条 · 并列两项任务](条文补录1101.lean#L91) · [第 11 条 · 义务](行为规范001.lean#L363) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 13 条 · 义务](行为规范001.lean#L367) · [第 14 条 · 责令事项核对](条文补录2601.lean#L26) · [第 15 条 · 义务](行为规范001.lean#L371) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 17 条 · 条件义务](条文补录401.lean#L756) · [第 18 条 · 义务](行为规范001.lean#L375) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 20 条 · 触发事实下的义务记录](条文补录12301.lean#L30) · [第 21 条 · 清单义务适用](条文补录2001.lean#L111) · [第 22 条 · 义务](行为规范001.lean#L379) · [第 23 条 · 义务](行为规范001.lean#L383) · [第 24 条 · 鼓励事项](条文补录1501.lean#L54) · [第 25 条 · 并列义务](条文补录401.lean#L769) · [第 26 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 27 条 · 条件义务](条文补录401.lean#L782) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 30 条 · 并列义务](条文补录401.lean#L795) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 32 条 · 当时履责分支核对](条文补录3701.lean#L236) · [第 33 条 · 鼓励事项](条文补录1501.lean#L68) · [第 34 条 · 义务](行为规范001.lean#L387) · [第 35 条 · 公告发布主体](条文补录2201.lean#L155) · [第 36 条 · 主体许可行为](条文补录901.lean#L350) · [第 37 条 · 制定编制主体](条文补录2201.lean#L168) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 39 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L147) · [第 40 条 · 施行日](条文补录14204.lean#L182) |
 | [深圳市建设工程质量管理条例](原文/深圳市建设工程质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e954da68f3384) | 82 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 5 条 · 并列义务](条文补录401.lean#L808) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 8 条 · 职责分工事项](条文补录801.lean#L131) · [第 10 条 · 并列义务](条文补录401.lean#L821) · [第 11 条 · 明列依据与可选行为核对](条文补录7401.lean#L56) · [第 12 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 14 条 · 日数余量](条文补录001.lean#L752) · [第 15 条 · 义务](行为规范001.lean#L394) · [第 16 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 17 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [第 18 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 19 条 · 阶段义务](条文补录501.lean#L314) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 22 条 · 分项义务](条文补录301.lean#L401) · [第 23 条 · 禁止事项明示除外核对](条文补录8601.lean#L119) · [第 24 条 · 参加职责核对](条文补录2801.lean#L104) · [第 25 条 · 制定编制主体](条文补录2201.lean#L181) · [第 26 条 · 义务](行为规范001.lean#L398) · [第 28 条 · 义务](行为规范001.lean#L402) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 30 条 · 义务](行为规范001.lean#L406) · [第 31 条 · 义务](行为规范001.lean#L410) · [第 32 条 · 义务](行为规范001.lean#L414) · [第 33 条 · 单独分句中的履行义务](条文补录16401.lean#L83) · [第 34 条 · 立即办理](条文补录1201.lean#L273) · [第 35 条 · 事前履责分支核对](条文补录3701.lean#L250) · [第 36 条 · 义务](行为规范001.lean#L418) · [第 37 条 · 义务](行为规范001.lean#L422) · [第 38 条 · 义务](行为规范001.lean#L426) · [第 39 条 · 条件义务](条文补录401.lean#L834) · [第 40 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 41 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 42 条 · 禁止](行为规范001.lean#L430) · [第 43 条 · 可选行为记录](条文补录9901.lean#L164) · [第 44 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 45 条 · 条件履责分支核对](条文补录3701.lean#L264) · [第 46 条 · 义务](行为规范001.lean#L434) · [第 47 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 48 条 · 义务与禁止](条文补录601.lean#L547) · [第 49 条 · 义务](行为规范001.lean#L438) · [第 50 条 · 并列义务](条文补录401.lean#L847) · [第 51 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 53 条 · 义务](行为规范001.lean#L442) · [第 54 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 55 条 · 列举前两项分别核对](条文补录6101.lean#L96) · [第 56 条 · 按项核对办理要求](条文补录9301.lean#L199) · [第 57 条 · 日数余量](条文补录001.lean#L769) · [第 58 条 · 期限余量](数值规则.lean#L252) · [第 59 条 · 日数余量](条文补录001.lean#L783) · [第 60 条 · 阶段义务](条文补录501.lean#L327) · [第 61 条 · 数量下限](条文补录101.lean#L338) · [第 62 条 · 条件义务](条文补录401.lean#L860) · [第 63 条 · 制定编制主体](条文补录2201.lean#L194) · [第 64 条 · 日数余量](条文补录001.lean#L797) · [第 65 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L164) · [第 66 条 · 并列行为核对](条文补录2301.lean#L166) · [第 67 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [第 68 条 · 事项发生阶段核对](条文补录7001.lean#L116) · [第 69 条 · 任一情形](条文补录001.lean#L814) · [第 70 条 · 责令事项及前提核对](条文补录13701.lean#L83) · [第 71 条 · 任一情形](条文补录001.lean#L830) · [第 72 条 · 罚款区间](条文补录001.lean#L846) · [第 74 条 · 罚款区间](条文补录001.lean#L859) · [第 75 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L101) · [第 76 条 · 罚款区间](条文补录001.lean#L872) · [第 77 条 · 罚款区间](条文补录001.lean#L885) · [第 78 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L119) · [第 79 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 80 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 81 条 · 处理依据转引核对](条文补录13701.lean#L101) |
 | [深圳市法律援助条例](原文/深圳市法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e38b822293) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L420) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 6 条 · 义务](行为规范001.lean#L449) · [第 7 条 · 义务](行为规范001.lean#L453) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 11 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L114) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L278) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L292) · [第 17 条 · 义务接收对象核对](条文补录2901.lean#L68) · [第 18 条 · 列举情形之一](条文补录301.lean#L436) · [第 19 条 · 办理管理主体](条文补录2201.lean#L207) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 21 条 · 日数余量](条文补录001.lean#L898) · [第 22 条 · 条件义务](条文补录401.lean#L873) · [第 23 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L131) · [第 24 条 · 列举前两项归类核对](条文补录6101.lean#L113) · [第 25 条 · 工作日数余量](条文补录001.lean#L916) · [第 26 条 · 工作日数余量](条文补录001.lean#L930) · [第 27 条 · 日数余量](条文补录001.lean#L945) · [第 28 条 · 工作日数余量](条文补录001.lean#L958) · [第 29 条 · 期限余量](数值规则.lean#L265) · [第 30 条 · 分项义务](条文补录301.lean#L454) · [第 31 条 · 义务](行为规范001.lean#L457) · [第 32 条 · 列举情形之一](条文补录301.lean#L474) · [第 33 条 · 阶段义务](条文补录501.lean#L340) · [第 34 条 · 义务](行为规范001.lean#L461) · [第 36 条 · 义务](行为规范001.lean#L465) · [第 37 条 · 任一情形](条文补录001.lean#L971) · [第 38 条 · 义务](行为规范001.lean#L469) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L299) · [第 40 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 41 条 · 分句条件义务](条文补录601.lean#L560) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 43 条 · 工作日数余量](条文补录001.lean#L988) · [第 44 条 · 主体许可行为](条文补录901.lean#L363) · [第 45 条 · 清单义务适用](条文补录2001.lean#L125) · [第 46 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 47 条 · 阶段义务](条文补录501.lean#L353) · [第 48 条 · 书面方式](条文补录1201.lean#L312) · [第 49 条 · 分句条件义务](条文补录601.lean#L573) · [第 50 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 52 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 53 条 · 条件与行为同案核对](条文补录8201.lean#L26) · [第 54 条 · 条件许可行为](条文补录901.lean#L376) · [第 55 条 · 完整前件与可选分支](条文补录13201.lean#L45) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 57 条 · 完整前件与适用依据分支](条文补录13201.lean#L62) · [第 58 条 · 条件与规范方向核对](条文补录7001.lean#L131) · [第 59 条 · 施行日](条文补录14204.lean#L196) |
 | [深圳市海上交通安全条例](原文/深圳市海上交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a01905ccecf6726e9) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 义务](行为规范001.lean#L476) · [第 5 条 · 并列依据核对](条文补录2301.lean#L180) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 8 条 · 同案两步履行核对](条文补录6001.lean#L70) · [第 9 条 · 明示办理依据核对](条文补录6301.lean#L58) · [第 10 条 · 并列行为核对](条文补录2301.lean#L194) · [第 11 条 · 义务](行为规范001.lean#L480) · [第 12 条 · 阶段义务](条文补录501.lean#L366) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L586) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 15 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 16 条 · 同案履行及禁止核对](条文补录6001.lean#L85) · [第 17 条 · 清单义务适用](条文补录2001.lean#L139) · [第 18 条 · 任一情形](条文补录001.lean#L1001) · [第 19 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L165) · [第 20 条 · 义务](行为规范001.lean#L484) · [第 21 条 · 列举情形之一](条文补录301.lean#L498) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L599) · [第 23 条 · 条件义务](条文补录401.lean#L886) · [第 24 条 · 数量上限](条文补录101.lean#L350) · [第 25 条 · 条件义务](条文补录401.lean#L899) · [第 26 条 · 条件义务](条文补录401.lean#L912) · [第 27 条 · 分句条件义务](条文补录601.lean#L612) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 29 条 · 并列两项任务](条文补录1101.lean#L104) · [第 31 条 · 及时办理](条文补录1201.lean#L325) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 34 条 · 义务](行为规范001.lean#L488) · [第 35 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 36 条 · 依指定依据办理](条文补录1201.lean#L338) · [第 37 条 · 条件义务](条文补录401.lean#L925) · [第 38 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 39 条 · 条件下的两项义务](条文补录601.lean#L625) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 41 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [第 42 条 · 阶段义务](条文补录501.lean#L379) · [第 43 条 · 条件义务](条文补录401.lean#L938) · [第 44 条 · 任一情形](条文补录001.lean#L1018) · [第 45 条 · 及时办理](条文补录1201.lean#L351) · [第 46 条 · 条件下的两项义务](条文补录601.lean#L638) · [第 47 条 · 分句条件义务](条文补录601.lean#L651) · [第 48 条 · 义务](行为规范001.lean#L492) · [第 49 条 · 义务](行为规范001.lean#L496) · [第 50 条 · 阶段义务](条文补录501.lean#L392) · [第 51 条 · 阶段义务](条文补录501.lean#L405) · [第 52 条 · 及时办理](条文补录1201.lean#L364) · [第 53 条 · 义务](行为规范001.lean#L500) · [第 54 条 · 义务](行为规范001.lean#L504) · [第 55 条 · 义务](行为规范001.lean#L508) · [第 56 条 · 阶段义务](条文补录501.lean#L418) · [第 57 条 · 日数余量](条文补录001.lean#L1036) · [第 58 条 · 罚款区间](条文补录001.lean#L1049) · [第 59 条 · 任一情形](条文补录001.lean#L1075) · [第 60 条 · 罚款区间](条文补录001.lean#L1090) · [第 61 条 · 罚款区间](条文补录001.lean#L1103) · [第 62 条 · 罚款区间](条文补录001.lean#L1125) · [第 63 条 · 罚款区间](条文补录001.lean#L1138) · [第 64 条 · 罚款区间](条文补录001.lean#L1151) · [第 65 条 · 罚款区间](数值规则.lean#L280) · [第 66 条 · 罚款区间](条文补录001.lean#L1166) · [第 67 条 · 条件许可行为](条文补录901.lean#L389) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 69 条 · 分项释义同一对象核对](条文补录9201.lean#L116) · [第 70 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 71 条 · 施行日](条文补录14204.lean#L210) |
-| [深圳市涉案物品价格鉴证条例](原文/深圳市涉案物品价格鉴证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7b47f16ad) | 39 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 并列原则核对](条文补录1401.lean#L52) · [第 6 条 · 适用语境与禁止行为](条文补录14807.lean#L11) · [第 7 条 · 条件义务](条文补录401.lean#L951) · [第 8 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 12 条 · 并列行动分别核对](条文补录6001.lean#L100) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L182) · [第 15 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 18 条 · 并列行为核对](条文补录2301.lean#L208) · [第 19 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [第 20 条 · 分句条件义务](条文补录601.lean#L664) · [第 21 条 · 义务限定核对·实施方](条文补录10001.lean#L54) · [第 22 条 · 条件许可行为](条文补录901.lean#L402) · [第 23 条 · 适用语境与履行义务](条文补录14807.lean#L28) · [第 24 条 · 期限余量](数值规则.lean#L293) · [第 25 条 · 列举前两项归类核对](条文补录6101.lean#L147) · [第 26 条 · 前件合读与选择办理](条文补录15301.lean#L353) · [第 27 条 · 日数余量](条文补录001.lean#L1179) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L677) · [第 29 条 · 工作日数余量](条文补录001.lean#L1193) · [第 30 条 · 工作日数余量](条文补录001.lean#L1207) · [第 31 条 · 列举前两项归类核对](条文补录6101.lean#L164) · [第 33 条 · 完整前件与排除分支](条文补录13201.lean#L79) · [第 34 条 · 完整前件与应办分支](条文补录14801.lean#L28) · [第 35 条 · 罚款上限](条文补录101.lean#L361) · [第 36 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L137) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 38 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 39 条 · 施行日](条文补录14204.lean#L224) |
+| [深圳市涉案物品价格鉴证条例](原文/深圳市涉案物品价格鉴证条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d7b47f16ad) | 39 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 并列原则核对](条文补录1401.lean#L52) · [第 6 条 · 适用语境与禁止行为](条文补录14807.lean#L11) · [第 7 条 · 条件义务](条文补录401.lean#L951) · [第 8 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 12 条 · 并列行动分别核对](条文补录6001.lean#L100) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L182) · [第 15 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 18 条 · 并列行为核对](条文补录2301.lean#L208) · [第 19 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [第 20 条 · 分句条件义务](条文补录601.lean#L664) · [第 21 条 · 义务限定核对·实施方](条文补录10001.lean#L54) · [第 22 条 · 条件许可行为](条文补录901.lean#L402) · [第 23 条 · 适用语境与履行义务](条文补录14807.lean#L28) · [第 24 条 · 期限余量](数值规则.lean#L293) · [第 25 条 · 列举前两项归类核对](条文补录6101.lean#L147) · [第 26 条 · 前件合读与选择办理](条文补录15301.lean#L353) · [第 27 条 · 日数余量](条文补录001.lean#L1179) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L677) · [第 29 条 · 工作日数余量](条文补录001.lean#L1193) · [第 30 条 · 工作日数余量](条文补录001.lean#L1207) · [第 31 条 · 列举前两项归类核对](条文补录6101.lean#L164) · [第 33 条 · 完整前件与排除分支](条文补录13201.lean#L79) · [第 34 条 · 完整前件与应办分支](条文补录14801.lean#L28) · [第 35 条 · 罚款上限](条文补录101.lean#L361) · [第 36 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L137) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 38 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 39 条 · 施行日](条文补录14204.lean#L224) |
 | [深圳市生态公益林条例](原文/深圳市生态公益林条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bdbe62fa53112) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L107) · [第 3 条 · 直接负责事项](条文补录801.lean#L146) · [第 4 条 · 义务](行为规范001.lean#L515) · [第 5 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L519) · [第 8 条 · 比例下限](条文补录101.lean#L372) · [第 9 条 · 办理管理主体](条文补录2201.lean#L220) · [第 10 条 · 并列义务](条文补录401.lean#L964) · [第 11 条 · 义务](行为规范001.lean#L523) · [第 12 条 · 制定编制主体](条文补录2201.lean#L233) · [第 13 条 · 可选行为逐份记录核对](条文补录9101.lean#L102) · [第 14 条 · 制定编制主体](条文补录2201.lean#L246) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 16 条 · 条件义务](条文补录401.lean#L977) · [第 17 条 · 义务](行为规范001.lean#L527) · [第 18 条 · 义务](行为规范001.lean#L531) · [第 19 条 · 立即办理](条文补录1201.lean#L377) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 26 条 · 倍数罚款](条文补录101.lean#L386) · [第 27 条 · 倍数罚款](条文补录101.lean#L400) · [第 28 条 · 倍数罚款](条文补录101.lean#L414) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 30 条 · 罚款区间](数值规则.lean#L306) · [第 31 条 · 任一情形](条文补录001.lean#L1221) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L221) |
-| [深圳市生活垃圾分类管理条例](原文/深圳市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017405e622eb4e3c) | 75 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 5 条 · 义务](行为规范001.lean#L538) · [第 6 条 · 鼓励事项](条文补录1501.lean#L82) · [第 7 条 · 职责分工事项](条文补录801.lean#L161) · [第 8 条 · 义务](行为规范001.lean#L542) · [第 9 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 10 条 · 分项义务](条文补录301.lean#L516) · [第 11 条 · 义务](行为规范001.lean#L546) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 14 条 · 义务](行为规范001.lean#L550) · [第 15 条 · 义务](行为规范001.lean#L554) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L246) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 18 条 · 实际情况和需要核对](条文补录7401.lean#L86) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L216) · [第 20 条 · 分项义务](条文补录301.lean#L538) · [第 21 条 · 会同职责核对](条文补录2801.lean#L117) · [第 22 条 · 义务](行为规范001.lean#L558) · [第 23 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L92) · [第 24 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 27 条 · 与字限定与同案行为核对](条文补录8101.lean#L101) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L390) · [第 29 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 31 条 · 分项义务](条文补录301.lean#L559) · [第 32 条 · 义务](行为规范001.lean#L562) · [第 33 条 · 鼓励事项](条文补录1501.lean#L96) · [第 34 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 35 条 · 单独分句中的履行义务](条文补录16401.lean#L101) · [第 36 条 · 并列义务](条文补录401.lean#L990) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 39 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 40 条 · 阶段义务](条文补录501.lean#L431) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 42 条 · 条件禁止](条文补录401.lean#L1003) · [第 43 条 · 义务](行为规范001.lean#L566) · [第 44 条 · 鼓励事项](条文补录1501.lean#L110) · [第 45 条 · 禁止](行为规范001.lean#L570) · [第 46 条 · 支持事项](条文补录1501.lean#L124) · [第 47 条 · 会同办理](条文补录1201.lean#L403) · [第 48 条 · 义务](行为规范001.lean#L574) · [第 49 条 · 并列三项任务](条文补录1101.lean#L117) · [第 50 条 · 并列三项任务](条文补录1101.lean#L130) · [第 51 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 52 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 54 条 · 可选行为逐份记录核对](条文补录9101.lean#L120) · [第 55 条 · 条件许可行为](条文补录901.lean#L415) · [第 56 条 · 层级履行核对](条文补录4701.lean#L43) · [第 57 条 · 制度建立和完善分项核对](条文补录7201.lean#L56) · [第 58 条 · 并列义务](条文补录401.lean#L1016) · [第 59 条 · 并列义务](条文补录401.lean#L1029) · [第 60 条 · 并列义务](条文补录401.lean#L1042) · [第 61 条 · 并列义务](条文补录401.lean#L1055) · [第 62 条 · 条件下的两项义务](条文补录601.lean#L690) · [第 63 条 · 义务](行为规范001.lean#L578) · [第 64 条 · 阶段义务](条文补录501.lean#L444) · [第 65 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 66 条 · 罚款区间](条文补录001.lean#L1238) · [第 67 条 · 罚款区间](条文补录001.lean#L1252) · [第 68 条 · 罚款区间](数值规则.lean#L323) · [第 69 条 · 罚款区间](条文补录001.lean#L1271) · [第 70 条 · 罚款区间](条文补录001.lean#L1290) · [第 71 条 · 罚款区间](条文补录001.lean#L1303) · [第 72 条 · 罚款区间](条文补录001.lean#L1323) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 75 条 · 施行日](条文补录001.lean#L1339) |
-| [深圳市畜禽屠宰与检疫检验管理条例](原文/深圳市畜禽屠宰与检疫检验管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740acd5e7252b7) | 39 | [第 6 条 · 日数余量](条文补录001.lean#L1352) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 10 条 · 制定编制主体](条文补录2201.lean#L259) · [第 11 条 · 分项义务](条文补录301.lean#L578) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 15 条 · 期限余量](数值规则.lean#L336) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 20 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 21 条 · 全部条件](条文补录001.lean#L1366) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L416) · [第 24 条 · 禁止](行为规范001.lean#L585) · [第 26 条 · 罚款区间](条文补录001.lean#L1385) · [第 27 条 · 限期指令核对](条文补录2601.lean#L40) · [第 28 条 · 罚款区间](条文补录001.lean#L1399) · [第 29 条 · 罚款区间](条文补录001.lean#L1412) · [第 30 条 · 倍数罚款](条文补录101.lean#L429) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 32 条 · 罚款区间](条文补录001.lean#L1426) · [第 33 条 · 罚款区间](条文补录001.lean#L1439) · [第 35 条 · 倍数罚款](条文补录101.lean#L443) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 38 条 · 另有规定转致核对](条文补录3301.lean#L40) |
-| [深圳市第26届世界夏季大学生运动会知识产权保护规定](原文/深圳市第26届世界夏季大学生运动会知识产权保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740aab38bd5224) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 6 条 · 普遍禁止](条文补录701.lean#L27) · [第 7 条 · 按引导语核对前两项义务](条文补录16301.lean#L164) · [第 8 条 · 公示公开要求](条文补录2401.lean#L141) · [第 9 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L181) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 13 条 · 按项核对明列职责](条文补录9301.lean#L233) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 17 条 · 条件与行为同案核对](条文补录8201.lean#L41) · [第 18 条 · 分句条件义务](条文补录601.lean#L703) · [第 19 条 · 施行日](条文补录14204.lean#L238) |
+| [深圳市生活垃圾分类管理条例](原文/深圳市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017405e622eb4e3c) | 75 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 5 条 · 义务](行为规范001.lean#L538) · [第 6 条 · 鼓励事项](条文补录1501.lean#L82) · [第 7 条 · 职责分工事项](条文补录801.lean#L161) · [第 8 条 · 义务](行为规范001.lean#L542) · [第 9 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 10 条 · 分项义务](条文补录301.lean#L516) · [第 11 条 · 义务](行为规范001.lean#L546) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 14 条 · 义务](行为规范001.lean#L550) · [第 15 条 · 义务](行为规范001.lean#L554) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L246) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 18 条 · 实际情况和需要核对](条文补录7401.lean#L86) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L216) · [第 20 条 · 分项义务](条文补录301.lean#L538) · [第 21 条 · 会同职责核对](条文补录2801.lean#L117) · [第 22 条 · 义务](行为规范001.lean#L558) · [第 23 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L92) · [第 24 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 27 条 · 与字限定与同案行为核对](条文补录8101.lean#L101) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L390) · [第 29 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 31 条 · 分项义务](条文补录301.lean#L559) · [第 32 条 · 义务](行为规范001.lean#L562) · [第 33 条 · 鼓励事项](条文补录1501.lean#L96) · [第 34 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 35 条 · 单独分句中的履行义务](条文补录16401.lean#L101) · [第 36 条 · 并列义务](条文补录401.lean#L990) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 39 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 40 条 · 阶段义务](条文补录501.lean#L431) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 42 条 · 条件禁止](条文补录401.lean#L1003) · [第 43 条 · 义务](行为规范001.lean#L566) · [第 44 条 · 鼓励事项](条文补录1501.lean#L110) · [第 45 条 · 禁止](行为规范001.lean#L570) · [第 46 条 · 支持事项](条文补录1501.lean#L124) · [第 47 条 · 会同办理](条文补录1201.lean#L403) · [第 48 条 · 义务](行为规范001.lean#L574) · [第 49 条 · 并列三项任务](条文补录1101.lean#L117) · [第 50 条 · 并列三项任务](条文补录1101.lean#L130) · [第 51 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 52 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 54 条 · 可选行为逐份记录核对](条文补录9101.lean#L120) · [第 55 条 · 条件许可行为](条文补录901.lean#L415) · [第 56 条 · 层级履行核对](条文补录4701.lean#L43) · [第 57 条 · 制度建立和完善分项核对](条文补录7201.lean#L56) · [第 58 条 · 并列义务](条文补录401.lean#L1016) · [第 59 条 · 并列义务](条文补录401.lean#L1029) · [第 60 条 · 并列义务](条文补录401.lean#L1042) · [第 61 条 · 并列义务](条文补录401.lean#L1055) · [第 62 条 · 条件下的两项义务](条文补录601.lean#L690) · [第 63 条 · 义务](行为规范001.lean#L578) · [第 64 条 · 阶段义务](条文补录501.lean#L444) · [第 65 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 66 条 · 罚款区间](条文补录001.lean#L1238) · [第 67 条 · 罚款区间](条文补录001.lean#L1252) · [第 68 条 · 罚款区间](数值规则.lean#L323) · [第 69 条 · 罚款区间](条文补录001.lean#L1271) · [第 70 条 · 罚款区间](条文补录001.lean#L1290) · [第 71 条 · 罚款区间](条文补录001.lean#L1303) · [第 72 条 · 罚款区间](条文补录001.lean#L1323) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 75 条 · 施行日](条文补录001.lean#L1339) |
+| [深圳市第26届世界夏季大学生运动会知识产权保护规定](原文/深圳市第26届世界夏季大学生运动会知识产权保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740aab38bd5224) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L53) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 6 条 · 普遍禁止](条文补录701.lean#L27) · [第 7 条 · 按引导语核对前两项义务](条文补录16301.lean#L164) · [第 8 条 · 公示公开要求](条文补录2401.lean#L141) · [第 9 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L181) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 13 条 · 按项核对明列职责](条文补录9301.lean#L233) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [第 15 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L45) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 17 条 · 条件与行为同案核对](条文补录8201.lean#L41) · [第 18 条 · 分句条件义务](条文补录601.lean#L703) · [第 19 条 · 施行日](条文补录14204.lean#L238) |
 | [深圳市职业训练条例](原文/深圳市职业训练条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3692e2270) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 释义及其明列示例核对](条文补录9201.lean#L131) · [第 4 条 · 结合关系核对](条文补录2701.lean#L64) · [第 5 条 · 义务](行为规范001.lean#L592) · [第 6 条 · 义务](行为规范001.lean#L596) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 10 条 · 职责清单中适用项目的记录](条文补录12801.lean#L63) · [第 11 条 · 列举事项的分项归属](条文补录12801.lean#L80) · [第 12 条 · 期限余量](数值规则.lean#L350) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 14 条 · 两项措施逐项核对](条文补录10401.lean#L50) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 17 条 · 义务](行为规范001.lean#L600) · [第 18 条 · 义务](行为规范001.lean#L604) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 20 条 · 义务](行为规范001.lean#L608) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 22 条 · 明确事项核对](条文补录3001.lean#L64) · [第 23 条 · 符合要求核对](条文补录3801.lean#L40) · [第 24 条 · 条件许可行为](条文补录901.lean#L428) · [第 25 条 · 衔接关系核对](条文补录2701.lean#L90) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 27 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 29 条 · 义务](行为规范001.lean#L612) · [第 30 条 · 义务](行为规范001.lean#L616) · [第 31 条 · 义务](行为规范001.lean#L620) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L216) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 34 条 · 限期指令核对](条文补录2601.lean#L54) · [第 35 条 · 罚款区间](条文补录001.lean#L1454) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L155) · [第 38 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 40 条 · 施行日](条文补录14204.lean#L252) |
 | [深圳市节约用水条例](原文/深圳市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a01905cce5fc526e4) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 3 条 · 义务](行为规范001.lean#L627) · [第 4 条 · 结合特定情况办理](条文补录1801.lean#L51) · [第 5 条 · 分项义务](条文补录301.lean#L598) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 7 条 · 并列两项任务](条文补录1101.lean#L143) · [第 8 条 · 所据情况和办理记录](条文补录10901.lean#L80) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 10 条 · 报批后两项程序核对](条文补录4501.lean#L51) · [第 11 条 · 报批后两项程序核对](条文补录4501.lean#L64) · [第 12 条 · 义务](行为规范001.lean#L631) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 14 条 · 决定审批主体](条文补录2201.lean#L272) · [第 15 条 · 期限余量](数值规则.lean#L363) · [第 16 条 · 义务接收对象核对](条文补录2901.lean#L82) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L716) · [第 19 条 · 义务](行为规范001.lean#L635) · [第 20 条 · 选项和选项分句分别核对](条文补录10301.lean#L108) · [第 21 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 22 条 · 可选行为逐份记录核对](条文补录9101.lean#L174) · [第 23 条 · 制定编制主体](条文补录2201.lean#L285) · [第 24 条 · 报告报送要求](条文补录2401.lean#L154) · [第 25 条 · 阶段义务](条文补录501.lean#L457) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 27 条 · 义务](行为规范001.lean#L639) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 29 条 · 条件授权分支核对](条文补录3701.lean#L320) · [第 30 条 · 义务](行为规范001.lean#L643) · [第 31 条 · 明示途径核对](条文补录2701.lean#L103) · [第 32 条 · 同案履行及禁止核对](条文补录6001.lean#L115) · [第 33 条 · 条件义务](条文补录401.lean#L1068) · [第 34 条 · 条件履责分支核对](条文补录3701.lean#L334) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 36 条 · 并列义务](条文补录401.lean#L1081) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 38 条 · 义务](行为规范001.lean#L647) · [第 39 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 41 条 · 按项核对办理要求](条文补录9301.lean#L250) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L264) · [第 44 条 · 鼓励事项](条文补录1501.lean#L138) · [第 45 条 · 任一情形](条文补录001.lean#L1467) · [第 46 条 · 罚款区间](条文补录001.lean#L1486) · [第 47 条 · 任一情形](条文补录001.lean#L1502) · [第 48 条 · 罚款区间](条文补录001.lean#L1522) · [第 49 条 · 条件许可行为](条文补录901.lean#L441) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 51 条 · 可选行为逐份记录核对](条文补录9101.lean#L192) · [第 52 条 · 施行日](条文补录14204.lean#L266) |
 | [深圳市茅洲河流域协同保护规定](原文/深圳市茅洲河流域协同保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a765c156f18b0) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 3 条 · 并列原则核对](条文补录1401.lean#L65) · [第 4 条 · 义务](行为规范001.lean#L654) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 6 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 7 条 · 当时履责分支核对](条文补录3701.lean#L348) · [第 8 条 · 义务](行为规范001.lean#L658) · [第 9 条 · 条件许可行为](条文补录901.lean#L454) · [第 10 条 · 义务](行为规范001.lean#L662) · [第 11 条 · 会同职责核对](条文补录2801.lean#L130) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 13 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L432) · [第 15 条 · 会同职责核对](条文补录2801.lean#L143) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L452) · [第 17 条 · 并列三项任务](条文补录1101.lean#L156) · [第 18 条 · 支持事项](条文补录1501.lean#L152) · [第 19 条 · 义务](行为规范001.lean#L666) · [20](施行日期.lean#L1) |
-| [深圳市资源综合利用条例](原文/深圳市资源综合利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740ffef7055bb1) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 地域和事项](条文补录301.lean#L619) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L181) · [第 4 条 · 结合关系核对](条文补录2701.lean#L129) · [第 5 条 · 义务](行为规范001.lean#L673) · [第 6 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 义务](行为规范001.lean#L677) · [第 8 条 · 义务](行为规范001.lean#L681) · [第 9 条 · 协同原则与两端核对](条文补录7701.lean#L41) · [第 11 条 · 登记备案要求](条文补录2401.lean#L167) · [第 12 条 · 适用语境与履行义务](条文补录14807.lean#L45) · [第 13 条 · 条件义务](条文补录401.lean#L1094) · [第 14 条 · 义务](行为规范001.lean#L685) · [第 15 条 · 鼓励事项](条文补录1501.lean#L166) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L362) · [第 18 条 · 及时办理](条文补录1201.lean#L442) · [第 20 条 · 义务](行为规范001.lean#L689) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L729) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 25 条 · 义务](行为规范001.lean#L693) · [第 26 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 27 条 · 单类引用要求核对](条文补录5201.lean#L72) · [第 28 条 · 办理程度核对](条文补录2501.lean#L104) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 30 条 · 义务](行为规范001.lean#L697) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 32 条 · 分句条件义务](条文补录601.lean#L742) · [第 33 条 · 义务](行为规范001.lean#L701) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 35 条 · 制定文件](条文补录1601.lean#L142) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 37 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 38 条 · 条件许可行为](条文补录901.lean#L467) · [第 39 条 · 两项措施逐项核对](条文补录10401.lean#L88) · [第 40 条 · 鼓励事项](条文补录1501.lean#L180) · [第 41 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 42 条 · 鼓励事项](条文补录1501.lean#L194) · [第 43 条 · 工作措施与目标分列核对](条文补录14804.lean#L12) · [第 44 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 45 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 46 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 47 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 48 条 · 义务](行为规范001.lean#L705) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 50 条 · 罚款区间](条文补录001.lean#L1535) · [第 51 条 · 罚款区间](数值规则.lean#L377) · [第 52 条 · 罚款区间](条文补录001.lean#L1548) · [第 54 条 · 罚款区间](条文补录001.lean#L1561) · [第 55 条 · 罚款区间](条文补录001.lean#L1574) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 57 条 · 施行日](条文补录14204.lean#L280) |
+| [深圳市资源综合利用条例](原文/深圳市资源综合利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01740ffef7055bb1) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 地域和事项](条文补录301.lean#L619) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L181) · [第 4 条 · 结合关系核对](条文补录2701.lean#L129) · [第 5 条 · 义务](行为规范001.lean#L673) · [第 6 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 义务](行为规范001.lean#L677) · [第 8 条 · 义务](行为规范001.lean#L681) · [第 9 条 · 协同原则与两端核对](条文补录7701.lean#L41) · [第 10 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 11 条 · 登记备案要求](条文补录2401.lean#L167) · [第 12 条 · 适用语境与履行义务](条文补录14807.lean#L45) · [第 13 条 · 条件义务](条文补录401.lean#L1094) · [第 14 条 · 义务](行为规范001.lean#L685) · [第 15 条 · 鼓励事项](条文补录1501.lean#L166) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L362) · [第 18 条 · 及时办理](条文补录1201.lean#L442) · [第 20 条 · 义务](行为规范001.lean#L689) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L729) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 25 条 · 义务](行为规范001.lean#L693) · [第 26 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 27 条 · 单类引用要求核对](条文补录5201.lean#L72) · [第 28 条 · 办理程度核对](条文补录2501.lean#L104) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 30 条 · 义务](行为规范001.lean#L697) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 32 条 · 分句条件义务](条文补录601.lean#L742) · [第 33 条 · 义务](行为规范001.lean#L701) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 35 条 · 制定文件](条文补录1601.lean#L142) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 37 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 38 条 · 条件许可行为](条文补录901.lean#L467) · [第 39 条 · 两项措施逐项核对](条文补录10401.lean#L88) · [第 40 条 · 鼓励事项](条文补录1501.lean#L180) · [第 41 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 42 条 · 鼓励事项](条文补录1501.lean#L194) · [第 43 条 · 工作措施与目标分列核对](条文补录14804.lean#L12) · [第 44 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 45 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 46 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 47 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 48 条 · 义务](行为规范001.lean#L705) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 50 条 · 罚款区间](条文补录001.lean#L1535) · [第 51 条 · 罚款区间](数值规则.lean#L377) · [第 52 条 · 罚款区间](条文补录001.lean#L1548) · [第 54 条 · 罚款区间](条文补录001.lean#L1561) · [第 55 条 · 罚款区间](条文补录001.lean#L1574) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 57 条 · 施行日](条文补录14204.lean#L280) |
 | [深圳市食用农产品安全条例](原文/深圳市食用农产品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905cd015484ea5) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L151) · [第 3 条 · 法律行政法规转致](条文补录1001.lean#L338) · [第 4 条 · 直接负责事项](条文补录801.lean#L191) · [第 5 条 · 义务](行为规范001.lean#L712) · [第 6 条 · 义务](行为规范001.lean#L716) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 9 条 · 办理事项与权限核对](条文补录9801.lean#L138) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L455) · [第 12 条 · 禁止行为](条文补录001.lean#L1587) · [第 13 条 · 制定编制主体](条文补录2201.lean#L298) · [第 14 条 · 前件合读与选择办理](条文补录15301.lean#L443) · [第 15 条 · 条件义务](条文补录401.lean#L1107) · [第 16 条 · 并列行为核对](条文补录2301.lean#L222) · [第 17 条 · 义务](行为规范001.lean#L720) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L461) · [第 20 条 · 义务](行为规范001.lean#L724) · [第 21 条 · 并列两项任务](条文补录1101.lean#L169) · [第 22 条 · 义务](行为规范001.lean#L728) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 24 条 · 义务与禁止](条文补录601.lean#L755) · [第 25 条 · 期限余量](数值规则.lean#L390) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L300) · [第 28 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L87) · [第 30 条 · 分句条件义务](条文补录601.lean#L768) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L472) · [第 32 条 · 分句条件义务](条文补录601.lean#L781) · [第 33 条 · 施行日](条文补录14204.lean#L294) |
 | [深圳市文化产业促进条例](原文/深圳市文化产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e387c8228e) | 待核 | — |

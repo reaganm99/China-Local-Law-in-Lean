@@ -29,6 +29,34 @@ def select(text):
         r=parse(q)
         if r:return [r[0],q,list(map(len,r[1:]))]
 
+
+LOCAL_TERM='地方用语在完整释义下的个案归类'
+LOCAL_TERM_KINDS={LOCAL_TERM}
+KINDS.update(LOCAL_TERM_KINDS)
+def local_term_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced
+    m=PAIR.fullmatch(q)
+    if not m or not review_segment(q):return
+    prefix,term,link,meaning=m.groups()
+    if len(term)>38 or not balanced(term) or not balanced(meaning):return
+    if term==meaning or re.search(r'^(?:各|和|的|指|前|为|由|与|及)|是指|所称|、|其他称|以及|或者|指的|[的及和]$',term):return
+    if re.search('所称|另有规定|但是|是指|下列|前款|包括以下|以下情形|以下各项|禁止|不得|可以|免责|也称|不适用|具体由|另行|是指|意思是|另有约定|按照本条|另作解释|适用本|药品|化学成分|枪|弹|采集|病菌|病害|致病|细菌|防治技术|防护措施|防范措施|抢救|防治方法|防暴|处置方法|应急处置|检验技术|技术操作|治安防范|动植物检|危害生物|生物安全|生产技术|功能结构|维持生命|功能原理|制作工艺|技术标准|发射装置|爆竹|技术参数|毒性|技术设备|机密|致伤|试验材料|染疫|隐蔽|防卫|工业炸|打击|专用器材|危险源|危害.*设施|检测设施|技术装置',meaning+term):return
+    if re.search('^(?:或者|以及|前|除|但是|另有|其中|和|其他含义|由.*确定|[，、])|[，、及和与或]$',meaning):return
+    if re.search('，(?:应当|须由|是|其|需要|但|不适用|不应|由|相关|本|包括以下|分为以下|具体|依照|按照|也指|还指|可以)',meaning):return
+    return LOCAL_TERM,prefix,term,link,meaning
+
+def local_term_select(text):
+    if '所称' not in text:return
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for match in PAIR.finditer(x):
+        q=match[0]
+        if match.start() and x[match.start()-1] not in '。】〕）':continue
+        if x.count(q)!=1:continue
+        r=local_term_parse(q)
+        if r:return [r[0],q,list(map(len,r[1:]))]
+
+
 INTRO='''import LocalLaw.LocalDefinitions
 
 /- 仅检查本地定义与个案用语的一致性。按引文限定的法规、章、条或款核对用语范围。
@@ -43,7 +71,7 @@ open LocalLaw.LocalDefinitions
 '''
 
 def render_clause(tag,kind,quote):
-    typ,prefix,term,link,meaning=parse(quote)
+    typ,prefix,term,link,meaning=local_term_parse(quote) if kind in LOCAL_TERM_KINDS else parse(quote)
     assert kind==typ and prefix+term+link+meaning+'。'==quote
     return f'''def check_{tag} : Rule :=
   ⟨"{term}", "{meaning}"⟩

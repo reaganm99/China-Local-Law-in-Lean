@@ -105,6 +105,50 @@ def case_select(text):
         r=case_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+
+FRAME_ROUTE={m:'条件或办理时点对应的'+v for m,v in LABEL.items()}
+FRAME_ROUTE_KINDS=set(FRAME_ROUTE.values())
+KINDS.update(FRAME_ROUTE_KINDS)
+FRAME_BOUNDARY=re.compile('(?:的|时|后|前|期间|以内|之内|之后|以前|之前|以后|之日起|完成后|情形下|情况下|过程中|届满后|范围内|以内|期限内|届满前|时限内|情形之一的)，')
+def frame_route_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced
+    if not review_segment(q) or q[-1] not in '。；':return
+    if re.search('武警|公安.*装备|控制技术|民用爆|弹|防御设施|发射|疫（菌）|转移毒|设备操作|制备|重大事故应急|医疗救治|安装.*设备|布设|武力|侦察|检验技术|报警|防护|治安防范|行政强制措施|防暴|恐怖|防范措施|搜查|警务|前款|前项|前条|本条第|上款|后款|前述|上述|本款|后项|以上行为|第一款|下列|其中之一|，如有|是否|另有约定的除外|除外|不在此限|免于|所称|是指|又称|视为|或者可以|否则|应否|随后|为防止|有关条款的除外|法律另有规定的除外|特殊约定|但书|应当承担的|前两款|应当.*的，|不能.*的除外|免予|拒绝接受|另行通知|免除|不宜|并非|无须',q):return
+    marks=list(FRAME_BOUNDARY.finditer(q))
+    if not marks or len(marks)>2:return
+    i=marks[-1].end()-1
+    left,right=q[:i],q[i+1:-1]
+    if len(left)<4 or not 3<=len(right)<=220 or not balanced(left) or not balanced(right):return
+    if re.search('^(?:但|或|以及|其中|因此|另|有关规定|其|除非|同时|上款|除此|前述|上述|此外|对于以上|并且|并有|并由|本款|并|从而)|(?:所称|下列|本条例所指|不适用|责令|处罚决定|处以|没收|认定为|追究刑事|承担赔偿|按照前|免予|不追究|必须|应当|不得|可以|禁止|有权|不予|予以|严禁|，由|，依法|，另|，拒不|规定如下|说明为|等于|不追责|依法处理|解释为|负责解释|罚款)|除.{1,62}外',left):return
+    if re.search('^(?:并|且|则|也|，|、|或|另|从重|依据前款|依法不|不能|未经|但)|(?:者的|的，|时，|前，|后，|除.*外|例外|不在此限|再次.*的|不起诉|方可|才可|否则|如果|，予以|，有下|，具体|，可以|，应|，则|，另|，其余|，但|，由|，如|，依照|，拒|，其他|，责令|，有权|，不再|，不得|，构成|，经|，市人民)|(?:的|所|以后|以前|采取|，|或|及|与|和|、|前|后|时|根据|期间|除外)$',right):return
+    marks=list(MARK.finditer(right))
+    if right.startswith(('由','仍由','分别由','交由','改由','统一由','依法由','另由')) and len(right)>=6:
+        if re.search('^(由|仍由|分别由|交由|改由|统一由|依法由)(?:此|于|原|来|其原因|本条第)',right) or re.search('是否|不由|委托的除外|处理的规定',right):return
+        mode='assignment'
+    elif len(marks)==1:
+        mark=marks[0]
+        lead,op,act=right[:mark.start()],mark[0],right[mark.end():]
+        if len(lead)>76 or not 2<=len(act) or not balanced(lead) or not balanced(act):return
+        if lead and re.search('认为|未|要求|禁止|视为|规定|^对|将|允许|向|属于|^由|通知|拒绝|应否|，|按照|申请|提供|接受|必须|要|依据|知道|所|是否|经批准|指出|决定|应予|确认|有必要|不$|的$|应$|及$|责令|编制',lead):return
+        if op=='有权' and (lead.endswith(('享','具','拥','持','所')) or act.startswith(('属','人','证','利','单位','机关','机构','组织'))):return
+        if op in ('不再','不受理','不列入','不予','不纳入','不适用') and not right.startswith(('不受理','不列入','不予','不纳入','不适用')):return
+        if re.search('^(?:[，、和的]|不予|不再|非|是指|免予|无须)|的情形|中的|可以不|不应当|不得不|不可以|不必|未依法|不适用的|后再|的范围|禁止的|不符合.*规定的',act):return
+        mode=MODES[op]
+    elif ORIGIN.search(right) and re.search('规定|办法|法》|条例|标准|细则|制度|规则|要求|程序|法规|政策|规范|约定|文件',right):
+        mode='referral'
+    elif right.startswith(('从其规定','依其规定','按其规定','适用其规定','从其约定')) and '另有' in left:mode='referral'
+    else:return
+    return FRAME_ROUTE[mode],mode,left,right
+
+def frame_route_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；。]',x):
+        if not FRAME_BOUNDARY.search(q) or x.count(q)!=1:continue
+        r=frame_route_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
+
 INTRO='''import LocalLaw.ConditionalRoutes
 
 /- 仅判断完整条件成立时是否进入相应后件。前件内的否定、并列、择一、期限和交叉引用须整体核实。
@@ -117,7 +161,7 @@ open LocalLaw.ConditionalRoutes
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,left,right=case_parse(quote) if kind in CASE_KINDS else parse(quote)
+    typ,mode,left,right=frame_route_parse(quote) if kind in FRAME_ROUTE_KINDS else case_parse(quote) if kind in CASE_KINDS else parse(quote)
     assert typ==kind and quote==left+'，'+right+quote[-1] and quote[-1] in '。；'
     ans=OUT[mode]
     return f'''def check_{tag} : Rule :=

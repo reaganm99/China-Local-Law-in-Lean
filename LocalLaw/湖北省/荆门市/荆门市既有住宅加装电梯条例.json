@@ -1,0 +1,25 @@
+{
+  "title": "荆门市既有住宅加装电梯条例",
+  "authority": "荆门市人民代表大会常务委员会",
+  "version": "索引公布日 2025-08-05，施行日 2025-11-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198ca788c3d4ff6",
+  "total": 33,
+  "articles": [
+    {
+      "number": 7,
+      "part": "意愿征询的启动",
+      "rule": "一户申请即可启动所属住宅单元的意愿征询。",
+      "claim": "仅具备前一项而欠缺后一项，不满足该组合条件。",
+      "theorem": "LocalLaw.«湖北省».«荆门市».«荆门市既有住宅加装电梯条例».triggersUnitConsultationRequiresSameResidentialUnit",
+      "text": "第七条　既有住宅加装电梯以住宅单元为单位，一户申请即可启动所在住宅单元加装电梯意愿征询工作。\n村民委员会、居民委员会、业主委员会等，协助业主征求所在住宅单元其他业主意见。"
+    },
+    {
+      "number": 29,
+      "part": "移由公安机关依法处理",
+      "rule": "阻挠或破坏活动且构成违反治安管理行为的，由公安机关依法处理。",
+      "claim": "仅具备前一项而欠缺后一项，不满足该组合条件。",
+      "theorem": "LocalLaw.«湖北省».«荆门市».«荆门市既有住宅加装电梯条例».triggersPoliceHandlingRequiresConstitutesPublicOrderViolation",
+      "text": "第二十九条　阻挠、破坏既有住宅加装电梯活动，构成违反治安管理行为的，由公安机关依法处理。"
+    }
+  ]
+}

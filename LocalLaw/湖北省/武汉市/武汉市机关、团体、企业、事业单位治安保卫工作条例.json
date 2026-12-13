@@ -1,0 +1,97 @@
+{
+  "title": "武汉市机关、团体、企业、事业单位治安保卫工作条例",
+  "authority": "武汉市人民代表大会常务委员会",
+  "version": "索引公布日 2022-06-23，施行日 2022-06-23",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181821b1afc0182236de6f52370",
+  "total": 22,
+  "articles": [
+    {
+      "number": 1,
+      "part": "立法目的所保护的利益",
+      "rule": "列举国家财产、集体财产、个人人身安全和个人财产。",
+      "claim": ": isProtectedInterest 3 = true",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».isProtectedInterestRule",
+      "text": "第一条　为了加强机关、团体、企业、事业单位治安保卫工作，保护国家、集体财产和个人人身、财产安全，维护社会稳定，保障改革开放和社会主义现代化建设的顺利进行，根据国家有关法律、法规的规定，结合本市实际，制定本条例。"
+    },
+    {
+      "number": 2,
+      "part": "参照执行的条件",
+      "rule": "具有列明资产和企业类型且国家法律法规无规定时参照执行。",
+      "claim": ": usesReferenceApplication true true = false",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».usesReferenceApplicationRule",
+      "text": "第二条　本条例适用于本市行政区域内的机关、团体、国有及集体企业、事业单位（以下简称单位）。\n含有国有、集体资产的股份制企业、中外合资、中外合作经营企业的治安保卫工作，国家法律、法规有规定的，按规定执行，没有规定的，参照本条例的规定执行。"
+    },
+    {
+      "number": 3,
+      "part": "工作方针与责任制",
+      "rule": "贯彻条文所述工作方针并实行责任制。",
+      "claim": ": governanceRequirementsMet true false = false",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».governanceRequirementsMetRule",
+      "text": "第三条　单位治安保卫工作必须贯彻因地制宜、自主管理、积极预防、保障安全的方针，实行治安保卫责任制。"
+    },
+    {
+      "number": 5,
+      "part": "内部纠纷相关职责",
+      "rule": "单位负责调解、处理内部纠纷并及时报告影响稳定的因素。",
+      "claim": ": hasInternalDisputeDuties true false = false",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».hasInternalDisputeDutiesRule",
+      "text": "第五条　单位治安保卫工作职责是：\n（一）贯彻执行国家有关治安保卫工作的法律、法规；\n（二）开展社会主义法制和治安保卫工作的宣传教育，增强所属人员的法制观念和自觉维护本单位治安秩序的意识；\n（三）制定并组织落实应由单位承担的各项治安保卫工作制度；\n（四）预防和制止违法犯罪行为；\n（五）及时向公安机关或有关部门报告本单位发生的刑事案件、治安案件和治安灾害事故，保护现场，积极抢救受伤人员和物资，协助进行调查处置；\n（六）调解、处理单位内部治安纠纷，及时向公安机关报告本单位影响社会稳定的因素；\n（七）协助公安机关对本单位的暂住人口进行管理；\n（八）参与所在地区组织的社会治安综合治理工作。"
+    },
+    {
+      "number": 7,
+      "part": "制定应急方案的程序义务",
+      "rule": "只模型化属于条文列明活动时，由单位在有关部门指导下制定应急方案。",
+      "claim": ": administrativePlanningDuty true false = false",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».administrativePlanningDutyRule",
+      "text": "第七条　单位生产、销售、储存、运输和使用易燃、易爆、剧毒、放射性物品、麻醉药品、精神药品、毒性药品、病毒、有害菌种等危险物品，必须严格执行国家有关安全管理、使用的规定，并在公安机关和有关部门指导下制定应急方案。\n单位对依法配备的枪支，必须严格按照《中华人民共和国枪支管理法》的规定进行管理。"
+    },
+    {
+      "number": 11,
+      "part": "组织形式选择",
+      "rule": "可建立保卫工作组织，也可选择其他适合本单位的形式。",
+      "claim": ": usesPermittedWorkForm false true = true",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».usesPermittedWorkFormRule",
+      "text": "第十一条　单位可根据需要，建立保卫工作组织或者选择其他适合本单位的保卫工作形式。\n单位也可以雇请保安人员从事治安保卫工作，雇请和管理保安人员，应当按照国家和本市有关规定执行。"
+    },
+    {
+      "number": 12,
+      "part": "具体负责人员的领导与指导关系",
+      "rule": "保卫组织或人员在单位领导和公安机关指导下具体负责。",
+      "claim": ": administrativeRelationshipsMet true false = false",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».administrativeRelationshipsMetRule",
+      "text": "第十二条　单位治安保卫工作组织或治安保卫人员，在本单位的领导和公安机关的指导下，具体负责本单位的治安保卫工作。"
+    },
+    {
+      "number": 15,
+      "part": "经费列支与保证",
+      "rule": "经费列入财务预算或管理费用计划，并予保证。",
+      "claim": ": fundingRequirementMet false true true = true",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».fundingRequirementMetRule",
+      "text": "第十五条　单位治安保卫工作所需经费，应当列入本单位财务预算或管理费用计划，并予以保证。"
+    },
+    {
+      "number": 16,
+      "part": "人员培训相关指导职责",
+      "rule": "公安机关对人员培训负有指导及协助职责。",
+      "claim": ": trainingOversightFunctions true false = false",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».trainingOversightFunctionsRule",
+      "text": "第十六条　公安机关依照国家有关法律、法规对单位的治安保卫工作实施监督和指导，主要职责是：\n（一）依法监督单位贯彻执行国家有关治安保卫工作的法律、法规；\n（二）检查单位治安保卫工作制度和措施的落实情况，对发现的治安安全隐患提出整改意见并指导单位消除治安安全隐患；\n（三）指导、协助单位培训保卫人员；\n（四）指导单位制定处置各种突发事件的预案，并组织必要的演练；\n（五）适时向单位通报社会治安情况，督促单位有针对性地实施防范措施；\n（六）总结和推广单位保卫工作先进经验；\n（七）应当由公安机关履行的其他监督、指导职责。"
+    },
+    {
+      "number": 17,
+      "part": "表彰奖励主体",
+      "rule": "人民政府、公安机关、主管部门或本单位均为列举主体。",
+      "claim": ": isRewardingAuthority 4 = true",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».isRewardingAuthorityRule",
+      "text": "第十七条　单位及其治安保卫工作责任人和治安保卫人员工作成绩显著的，由人民政府、公安机关、主管部门或本单位给予表彰奖励。"
+    },
+    {
+      "number": 22,
+      "part": "施行日",
+      "rule": "按原文与档案所示起算日，用年月日整数比较。仅按档案正文的起点核对，不推断现行效力或修订起点。",
+      "claim": "(d : Nat) : hasReachedCommencement d = decide (20220623 ≤ d)",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市机关、团体、企业、事业单位治安保卫工作条例».hasReachedCommencementRule",
+      "text": "第二十二条　本条例自公布之日起施行。"
+    }
+  ]
+}

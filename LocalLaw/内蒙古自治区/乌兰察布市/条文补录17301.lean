@@ -1,0 +1,30 @@
+import LocalLaw.LocalDefinitions
+
+/- 仅检查本地定义与个案用语的一致性。按引文限定的法规、章、条或款核对用语范围。
+完整释义中的限定、开放列举、共同条件、其他款项和例外须先在外部逐一核实。
+确证不符合全部释义所界定的范围时才填否定。资料不足保留待核，不以个案称谓反推事实。
+这里不能单独决定实体权利义务。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.LocalDefinitions
+
+/- 《乌兰察布市城乡规划管理条例》
+https://flk.npc.gov.cn/detail?id=ff80818191504445019197e773381f65
+原文节选
+第五十二条（节选）　本条例所称规划区，是指城市、镇、苏木乡、嘎查村庄的建成区以及因城乡建设和发展需要，必须实行规划控制的区域。
+地方用语在完整释义下的个案归类
+-/
+def check_4e29d5ce8ad7_52 : Rule :=
+  ⟨"规划区", "城市、镇、苏木乡、嘎查村庄的建成区以及因城乡建设和发展需要，必须实行规划控制的区域"⟩
+theorem rule_4e29d5ce8ad7_52 (e : Review) :
+    assess check_4e29d5ce8ad7_52 e = .conflict ↔ e.sameVersion = true ∧ e.sameObject = true ∧
+      e.applies check_4e29d5ce8ad7_52.term = .yes ∧
+      ((e.description check_4e29d5ce8ad7_52.meaning = .yes ∧ e.usage check_4e29d5ce8ad7_52.term = .no) ∨
+       (e.description check_4e29d5ce8ad7_52.meaning = .no ∧ e.usage check_4e29d5ce8ad7_52.term = .yes)) :=
+  conflict_iff check_4e29d5ce8ad7_52 e
+example : tests check_4e29d5ce8ad7_52 =
+    [.confirmedIn, .confirmedOut, .includeCase, .excludeCase, .conflict, .conflict, .pending,
+     .pending, .pending, .outside, .outside, .outside, .pending] := by rfl
+
+end LocalLaw.Supplement

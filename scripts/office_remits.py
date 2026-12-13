@@ -115,6 +115,40 @@ def designated_select(text):
         r=designated_parse(q)
         if r:return [r[0],q,[len(r[2]),len(r[4])]]
 
+
+OFFICIAL_LABEL={m:'同一办理主体的'+s for m,s in LABEL.items()}
+OFFICIAL_KINDS=set(OFFICIAL_LABEL.values())
+KINDS.update(OFFICIAL_KINDS)
+INSTITUTION=re.compile(
+    r'(.{1,119}?(?:政府|部门|机关|委员会|单位|机构|代表大会|组织|管理局|行政局|办公室|办事处|协会|人民团体|企业|公司|执法局|主管局|代表团|主席团|常委会|工作组|监督局|管理处|联合会|街道办|村委会|居委会|学校|工会|法庭|法院|检察院|理事会|合作社|图书馆|博物馆|档案馆|医院|中心|基金会|专门委员会|人民代表大会|工作委员会|业主大会|全体会议|主任会议|委员会会议|议案审查委员会|领导小组|部门和单位|社区|行业协会|管理办公室|乡镇|街道|服务站|居民小组|村民小组))'
+    r'((?:应当|应|按照|根据|依照|在|按|依法)?(?:各自)?(?:的)?(?:职责分工|职责范围内|职权范围内|管理权限|职责权限|职责|职能|各自分工|职责范围)?(?:，)?(?:具体|分别|统一|共同|依法|直接|牵头|主要)?)(负责|应当|可以|不得|有权|主管|必须)(.{3,229})[。；]')
+def official_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced
+    if not review_segment(q) or q[-1] not in '。；':return
+    m=INSTITUTION.fullmatch(q)
+    if not m:return
+    who,qual,op,what=m.groups()
+    if not balanced(who) or not balanced(what):return
+    if re.search('毒情|,方可|方可|兵役|巡查|军|危害.*设施|布置|部署|防范措施|紧急处置|监测设施|警务|警报|检疫|预警|防控技术|技术操作|防火设施|安全保卫|巡逻|采集|试剂|种苗|技术防范|保安|隐蔽|治疗方法|处方|实验|性状|野生动物捕|技术规程|制备|疫（菌）|繁育|防御设施|动物防|监测装置|安全防范|应急演练|技术设备|保护装置|布控|处置流程|网络系统|危险源|抢险救援|技术标准|操作方法|设备安装|防控预案|抢救|急救技术|动物检|措施设备|申诉权|除外|免除|例外|下列|前款|前条|本条第|前项|但|不适用|不予|之一|否则|另有|除.*外|本款|所称|名称为|是否|属于|，不得|，应当|，必须|，禁止|，也可|，可以|，还需|追究|责令|处罚|罚款|罚金|给.*处分',q):return
+    if re.search(r'，|,|是|为|组成|组织.*和.*部门|由|报请|服从|作出|^(?:除|自|于|由|在|报|对|向|经|从|当事|申请|属于|所在|以及|以|为|提出|鼓励|按照|政府或其|涉及|接受|通过|交|因|按|根据|依照|其中|未经|承办.*的|具有|与|将|或|委托|未|被|承担|主管的|要求|当事人)|监督检查|承担|设立|行使|执行|受理|指定|报送|申请|授权|协助|会同|委托|转交|审核|提出|制作|审查|批准|确定|告知|通知|组织实施|移交|负有|负责|负责人|指派|应当|必须|可以|依法|依照|要求|召开|责成|参加|提供|设在|主管部门的|开展|领导|签订|作出|组织的|管理的|规定的|负责的|提交|担任|认为|督促|帮助|联系|委派|作为|报请|提请|根据|按照|依照|实行|建立|办理|报经|评估|接受|受托|选举|决定|具有|原因|凭借|配合|前述|履行|提名|拒绝|授权|查处|特定的|委任|公布|经办|指定的|支持|指导|负责|负责的|所称|下达|应由|同意|建议|所需|提案人',who):return
+    if op=='主管' and what.startswith(('部门','单位','机关','机构','人员','领导','负责人')):return
+    if op=='负责' and what.startswith(('人','同志','领导','制','单位','机构','部门','机关','的','费用由','范围','组织的')):return
+    if qual not in ('','，','依法','具体','统一','具体','共同','直接','分别','牵头','主要') and not re.search('职责|职权|分工|职能|管理权限',qual):return
+    if op!='负责' and ('应' in qual or '，' in qual and qual!='，'):return
+    if re.search('^(?:部门|的|[，、或]|人|管理的|其他|所属|有关负责人|组织的|单位|委员会|机构|法定|而|权利|利|证|属|不予|不得|无权)|(?:^|，)(?:据此|依法由|其他|由|各级|县级|市和|申请人|经|仍|应|有关部门|有关单位|确需|需|本|可以|不得|另|属于|政府|当事人|如|若|具体|其|并由|对其|同时由|以及由)|不得|必须|可以|应当|严禁|禁止|所列|有权|有下列|委托的|负责|依法应|，而|的，|时，|后，|前，|或由|[的前后时及或和与、，]$',what):return
+    if op=='有权' and what.startswith(('利','和义务','管辖的')):return
+    mode=OPS[op]
+    return OFFICIAL_LABEL[mode],mode,who,qual+op,what
+
+def official_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[。；]',x):
+        if x.count(q)!=1 or not any(op in q for op in OPS):continue
+        r=official_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -126,7 +160,9 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
-    if kind in OFFICE_KINDS:
+    if kind in OFFICIAL_KINDS:
+        typ,mode,who,op,what=official_parse(quote)
+    elif kind in OFFICE_KINDS:
         typ,mode,who,op,what=designated_parse(quote)
     else:
         typ,mode,who,op,what=public_parse(quote) if kind in PUBLIC_KINDS else parse(quote)

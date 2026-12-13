@@ -1,0 +1,33 @@
+{
+  "title": "武汉市人民调解条例",
+  "authority": "武汉市人民代表大会常务委员会",
+  "version": "索引公布日 2008-12-27，施行日 2009-02-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc6127779301612812425052d2",
+  "total": 38,
+  "articles": [
+    {
+      "number": 1,
+      "part": "立法目的",
+      "rule": "规范并加强工作、及时化解民间纠纷、促进社会和谐稳定。",
+      "claim": ": isMediationPurpose 2 = true",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市人民调解条例».isMediationPurposeRule",
+      "text": "第一条　为了规范和加强人民调解工作，及时化解民间纠纷，促进社会和谐稳定，根据宪法和有关法律、法规，结合本市实际，制定本条例。"
+    },
+    {
+      "number": 20,
+      "part": "纠纷受理的正面范围",
+      "rule": "须符合条文列明的当事人范围和纠纷类型。",
+      "claim": ": withinMediationScope true false = false",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市人民调解条例».withinMediationScopeRule",
+      "text": "第二十条　人民调解委员会受理调解公民之间、公民与法人和其他社会组织之间的下列民间纠纷：\n（一）婚姻、家庭、邻里纠纷；\n（二）人身侵权、损害赔偿、债权债务纠纷；\n（三）土地承包、生产经营纠纷；\n（四）劳动争议纠纷；\n（五）涉及民事权利义务的其他纠纷。"
+    },
+    {
+      "number": 21,
+      "part": "不予受理",
+      "rule": "专属管辖、法定禁用民间调解或指定机关已受理或解决，任一即不得受理。",
+      "claim": ": barredFromMediation false false true = true",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市人民调解条例».barredFromMediationRule",
+      "text": "第二十一条　人民调解委员会不得受理调解下列纠纷：\n（一）法律、法规规定只能由专门机关管辖处理的，或者是法律、法规禁止采用民间调解方式解决的；\n（二）人民法院、公安机关或者其他行政机关已经受理或者解决的。"
+    }
+  ]
+}

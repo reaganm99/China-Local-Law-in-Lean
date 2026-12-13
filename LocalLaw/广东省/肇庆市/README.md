@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **16 件**。其中 15 件合计 **638 条**，1 件条数待核。已开始 15 件，含 593 条规则和 15 条施行日。
+候选 **16 件**。其中 15 件合计 **638 条**，1 件条数待核。已开始 15 件，含 614 条规则和 15 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,68 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [肇庆市养老服务条例](https://flk.npc.gov.cn/detail?id=ff80818191d62db001921ce284495380)
+
+索引公布日 2024-08-12，施行日 2024-09-01。
+
+> 第四条　市、县（市、区）人民政府民政部门是养老服务工作的主管部门，负责统筹推进、指导协调和监督管理辖区内养老服务工作。
+> 市、县（市、区）人民政府发展和改革、工业和信息化、教育、公安、财政、人力资源和社会保障、自然资源、生态环境、住房和城乡建设、交通运输、农业农村、卫生健康、应急管理、商务、邮政管理、税务、消防救援、市场监督管理、金融监管、医疗保障等部门应当按照各自职责，共同做好养老服务工作。
+
+[第 4 条 · 民政部门的统筹推进与监督管理职责 · 查看 Lean 形式化](肇庆市养老服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民政部门的统筹推进与监督管理职责。民政部门负责统筹推进、指导协调和监督管理。此处只检验统筹推进和监督管理。 -/
+def performsCoordinationAndSupervision (coordinatesProgress supervisesAndManages : Bool) : Bool :=
+  coordinatesProgress && supervisesAndManages
+theorem civilAffairsResponsibilitiesIncludeSupervision (coordinatesProgress supervisesAndManages : Bool) (h : performsCoordinationAndSupervision coordinatesProgress supervisesAndManages = true) : supervisesAndManages = true := by
+  cases coordinatesProgress <;> cases supervisesAndManages <;> simp_all [performsCoordinationAndSupervision]
+example : performsCoordinationAndSupervision true true = true := by decide
+example : performsCoordinationAndSupervision true false = false := by decide
+```
+
+</details>
+
+> 第十六条　居家养老服务，主要是通过上门、远程支持等方式，为老年人在其住所内提供生活照料、助餐配餐、精神慰藉、紧急救援、医疗护理等服务及其他支持性服务。
+
+[第 16 条 · 居家养老服务的非医疗上门生活照料 · 查看 Lean 形式化](肇庆市养老服务条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居家养老服务的非医疗上门生活照料。以上门提供老年人住所内的生活照料为该条列明的一种服务。 -/
+def isInHomeDailyCareVisit (providesDailyCareByVisit atOlderPersonResidence : Bool) : Bool :=
+  providesDailyCareByVisit && atOlderPersonResidence
+theorem homeCareOccursAtResidence (providesDailyCareByVisit atOlderPersonResidence : Bool) (h : isInHomeDailyCareVisit providesDailyCareByVisit atOlderPersonResidence = true) : atOlderPersonResidence = true := by
+  cases providesDailyCareByVisit <;> cases atOlderPersonResidence <;> simp_all [isInHomeDailyCareVisit]
+example : isInHomeDailyCareVisit true true = true := by decide
+example : isInHomeDailyCareVisit true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　本市加强与粤港澳大湾区其他城市在养老服务人才、资金、项目、标准化等方面的合作，支持港澳投资者在本市以独资、合资或者合作等方式兴办养老机构，其在本市开办的养老机构与内地民办养老机构享受同等待遇。
+
+[第 42 条 · 港澳投资者在肇庆兴办机构的同等待遇 · 查看 Lean 形式化](肇庆市养老服务条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 港澳投资者在肇庆兴办机构的同等待遇。港澳投资者在本市开办的养老机构适用与内地民办养老机构同等待遇的规则。 -/
+def fallsUnderEqualTreatmentRule (establishedByHongKongOrMacaoInvestor establishedInCity : Bool) : Bool :=
+  establishedByHongKongOrMacaoInvestor && establishedInCity
+theorem equalTreatmentBranchRequiresLocalEstablishment (establishedByHongKongOrMacaoInvestor establishedInCity : Bool) (h : fallsUnderEqualTreatmentRule establishedByHongKongOrMacaoInvestor establishedInCity = true) : establishedInCity = true := by
+  cases establishedByHongKongOrMacaoInvestor <;> cases establishedInCity <;> simp_all [fallsUnderEqualTreatmentRule]
+example : fallsUnderEqualTreatmentRule true true = true := by decide
+example : fallsUnderEqualTreatmentRule true false = false := by decide
+```
+
+</details>
 
 ### [肇庆市农业水污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a206826a914bfb)
 
@@ -258,6 +320,135 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [肇庆市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184365e7a091c66)
+
+索引公布日 2022-10-08，施行日 2022-11-01。
+
+> 第三条　市容和环境卫生工作，实行统一领导、分级负责、专业服务、公众参与、社会监督的原则。
+
+[第 3 条 · 组织管理原则中的公众参与和社会监督 · 查看 Lean 形式化](肇庆市城市市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织管理原则中的公众参与和社会监督。市容和环境卫生工作实行公众参与、社会监督。 -/
+def meetsPublicParticipationPrinciples (allowsPublicParticipation allowsSocialOversight : Bool) : Bool :=
+  allowsPublicParticipation && allowsSocialOversight
+theorem participationPrinciplesIncludeOversight (allowsPublicParticipation allowsSocialOversight : Bool) (h : meetsPublicParticipationPrinciples allowsPublicParticipation allowsSocialOversight = true) : allowsSocialOversight = true := by
+  cases allowsPublicParticipation <;> cases allowsSocialOversight <;> simp_all [meetsPublicParticipationPrinciples]
+example : meetsPublicParticipationPrinciples true true = true := by decide
+example : meetsPublicParticipationPrinciples true false = false := by decide
+```
+
+</details>
+
+> 第五条　市人民政府市容环境卫生行政主管部门负责全市市容和环境卫生管理工作。其主要职责是：
+> （一）组织实施有关市容和环境卫生方面的法律、法规和政策；
+> （二）对市容和环境卫生工作进行指导、监督、考核；
+> （三）组织编制市容和环境卫生专项规划；
+> （四）运用现代信息技术，推进城市运行服务管理平台建设，提高科学化、精细化、智能化管理水平。
+> 县（市、区）人民政府市容环境卫生行政主管部门负责本辖区内的市容和环境卫生管理工作。
+> 发展和改革、公安、财政、自然资源、交通运输、住房和城乡建设、卫生健康、生态环境、商务、市场监督管理等部门按照各自职责，共同做好有关市容和环境卫生管理工作。
+
+[第 5 条 · 市级主管部门的指导、监督和考核职责 · 查看 Lean 形式化](肇庆市城市市容和环境卫生管理条例.lean#L23)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市级主管部门的指导、监督和考核职责。将监督和考核合为一个输入，检验市级主管部门是否完成该项指导、监督和考核职责。 -/
+def performsGuidanceDuty (givesGuidance supervisesAndEvaluates : Bool) : Bool :=
+  givesGuidance && supervisesAndEvaluates
+theorem guidanceDutyIncludesSupervision (givesGuidance supervisesAndEvaluates : Bool) (h : performsGuidanceDuty givesGuidance supervisesAndEvaluates = true) : supervisesAndEvaluates = true := by
+  cases givesGuidance <;> cases supervisesAndEvaluates <;> simp_all [performsGuidanceDuty]
+example : performsGuidanceDuty true true = true := by decide
+example : performsGuidanceDuty true false = false := by decide
+```
+
+</details>
+
+> 第十二条　实行物业管理的区域，物业服务人为市容和环境卫生责任人；物业服务合同对市容和环境卫生责任人另有约定的，从其约定。
+> 未实行物业管理的区域，市容和环境卫生责任人按照下列规定确定并公布：
+> （一）城市道路、公路、铁路沿线、桥梁、隧道、人行过街通道（桥）、轨道交通车站、机场、港口、码头、火车站、长途客运站、公交场站等场所，责任人为经营管理单位；
+> （二）公园、广场、旅游景点，责任人为经营管理单位；
+> （三）国家机关、部队、企事业单位、社会团体及其他组织的办公场所，责任人为本单位；
+> （四）临街店铺、临街办公场所，责任人为店铺经营者、办公场所使用者；
+> （五）建设项目的施工现场，责任人为施工单位；待建地块，责任人为产权人或者管理单位；
+> （六）集贸市场、临时疏导区（点）、商场、展览展销、宾馆、餐饮服务、文体、娱乐场馆等经营场所，责任人为经营管理单位；
+> （七）公共厕所、垃圾中转站及其他环境卫生设施，责任人为管理单位；
+> （八）公共候车亭、广告等户外设施，责任人为所有权人或者经营管理单位；
+> （九）电力、照明、供气、供水、排水、通信等公共设施，责任人为经营管理单位；
+> （十）城市范围内的河道、湖泊等水域及沿岸管理范围，责任人为管理单位；
+> 按照前款规定不能确定市容和环境卫生责任区的责任人的，由所在地县（市、区）人民政府市容环境卫生行政主管部门确定；跨县（市、区）行政区域的，由市人民政府市容环境卫生行政主管部门确定。
+
+[第 12 条 · 物业管理区域的合同约定优先 · 查看 Lean 形式化](肇庆市城市市容和环境卫生管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 物业管理区域的合同约定优先。在实行物业管理的区域，有另行约定时选取合同约定责任人，否则选取物业服务人。 -/
+def isDesignatedPropertyParty (manager candidate : Nat) (contractParty : Option Nat) : Bool :=
+  candidate == contractParty.getD manager
+theorem contractDesignationTakesPrecedence (manager candidate : Nat) (contractParty : Option Nat) (agreed : Nat) (h : contractParty = some agreed) (selected : isDesignatedPropertyParty manager candidate contractParty = true) : candidate = agreed := by
+  simpa [isDesignatedPropertyParty, h] using selected
+example : isDesignatedPropertyParty 1 2 (some 2) = true := by decide
+example : isDesignatedPropertyParty 1 1 (some 2) = false := by decide
+```
+
+</details>
+
+> 第十九条　城市道路应当保持完好，出现损坏的，城市道路维护管理单位应当及时组织修复。
+> 因工程建设需要挖掘城市道路的，应当事先征得县（市、区）人民政府市政工程行政主管部门的同意；影响交通安全的，还应当征得县（市、区）公安机关交通管理部门的同意。
+> 城市道路挖掘实行季度统筹管理和全过程信息公示。县（市、区）人民政府市政工程行政主管部门、公安机关交通管理部门在办理因工程建设需要挖掘城市道路的事项时，应当加强统筹协调，按季度安排需要在同一路段进行施工的多个施工主体集中施工，并提前将施工路段、时长、交通疏导方案等信息提前向社会公布。施工单位应当按照计划规定的时间段进行施工。除需要紧急抢修外，不得在计划外擅自挖掘城市道路。
+> 经依法同意挖掘城市道路的，应当在施工现场设置明显标志和安全防围设施。施工作业完毕，应当迅速清除道路上的障碍物，消除安全隐患，经市政工程行政主管部门和公安机关交通管理部门验收合格，符合通行要求后，方可恢复通行。
+
+[第 19 条 · 影响交通安全的工程建设挖掘审批 · 查看 Lean 形式化](肇庆市城市市容和环境卫生管理条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 影响交通安全的工程建设挖掘审批。工程建设挖掘城市道路且影响交通安全时，须取得市政工程主管部门和公安机关交通管理部门同意。 -/
+def hasRequiredExcavationConsent (municipalConsent trafficConsent : Bool) : Bool :=
+  municipalConsent && trafficConsent
+theorem trafficAffectingExcavationNeedsTrafficConsent (municipalConsent trafficConsent : Bool) (h : hasRequiredExcavationConsent municipalConsent trafficConsent = true) : trafficConsent = true := by
+  cases municipalConsent <;> cases trafficConsent <;> simp_all [hasRequiredExcavationConsent]
+example : hasRequiredExcavationConsent true true = true := by decide
+example : hasRequiredExcavationConsent true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　违反市容管理的行为，按下列规定予以处罚：
+> （一）违反本条例第十七条第三款规定，临街建（构）筑物设置或者安装设施不符合城市容貌标准，影响市容市貌的，责令有关单位和个人限期改造或者拆除；逾期未改造或者未拆除的，经县级以上人民政府批准，由市、县（市、区）人民政府市容环境卫生行政主管部门组织强制拆除，并可处五百元以上五千元以下罚款；违反第四款规定，临街建（构）筑物的阳台、窗外吊挂或者堆放有碍市容物品的，责令限期改正、采取补救措施，可以并处警告或者二百元以上二千元以下罚款。
+> （二）违反本条例第十八条规定，在城市道路两侧和广场周围的店铺超门窗、外墙占用户外场地进行室外生产、施工、作业、经营、展示、宣传等活动，责令改正；拒不改正的，处二百元以上二千元以下罚款。
+> （三）违反本条例第二十条第二款规定，对城市道路上的井盖、沟盖未及时更换、修复、补缺、正位的，责令限期改正，可以处二万元以下罚款，造成损失的，应当依法承担赔偿责任。
+> （四）违反本条例第二十二条第（二）项规定，攀、折、钉、拴树木，采摘花草，践踏地被，丢弃废弃物的，处一百元以上五百元以下罚款；违反第（一）项、第（四）项、第（五）项规定，倾倒、排放有毒有害物质，堆放、焚烧物料，以树承重、就树搭建，采石取土、建坟的，处五百元以上一千元以下罚款；违反第（三）项规定，损坏绿化进行商业、娱乐活动的，对组织者处二千元以上五千元以下罚款；以上违法行为造成损失的，由责任单位和责任人承担赔偿责任；应当给予治安管理处罚的，由公安机关给予处罚；构成犯罪的，依法追究刑事责任。
+> （五）违反本条例第二十三条第一款规定，未按规定设置户外广告设施和招牌，不符合城市容貌标准的，责令有关单位和个人限期改造或者拆除；逾期未改造或者未拆除的，经县级以上人民政府批准，由市、县（市、区）人民政府市容环境卫生行政主管部门组织强制拆除，可以处五百元以上五千元以下罚款；违反第二款规定，未按规定进行日常维护保养，影响市容市貌的，责令限期改正；逾期未改正的，处二百元以上二千元以下罚款。
+> （六）违反本条例第二十五条第一款、第二款规定，在建（构）筑物、设施及树木涂写、刻画的，擅自在建（构）筑物、设施上张挂、张贴宣传品的，责令限期改正、采取补救措施，可以并处警告，一百元以上一千元以下罚款。
+> （七）违反本条例第二十六条第三款规定，在城市道路和其他公共区域设置障碍物，妨碍他人停车的，责令限期改正，逾期不改正的，处警告或者二百元以上一千元以下罚款。
+> （八）违反本条例第二十八条规定，未将相关信息准确、完整、实时接入共享交通工具监管平台的，责令限期改正，逾期不改正的，处五千元以上五万元以下罚款；未按规定时限整理违规停放车辆，未及时回收故障、破损车辆的，责令改正，按每一车辆五十元予以处罚。共享交通工具违规停放已经或者即将危害交通安全，符合《中华人民共和国行政强制法》规定的代履行情形的，市容环境卫生行政主管部门或者公安机关交通管理部门可以依法实施代履行，或者委托无利害关系的第三人实施代履行。委托第三人代履行的，所需费用按照成本合理确定并由运营企业承担。
+> （九）违反本条例第二十九条第一款规定，擅自在城市街道两侧和公共场地堆放物料，搭建建（构）筑物或者其他设施，影响市容的，责令停止违法行为，限期清理、拆除或者采取其他补救措施，逾期未清理、拆除的，经县级以上人民政府批准，由市、县（市、区）人民政府市容环境卫生行政主管部门组织强制拆除，并可以处五千元以上二万元以下罚款。违反第二款规定，经批准临时占用街道两侧和公共场地，在建设或者活动结束后没有在规定期限拆除、清理临时设置的设施和产生的废弃物的，可以处五百元以上二千元以下罚款。违反第三款规定，擅自占用城市道路、桥梁、人行天桥、地下通道等公共场所摆摊设点、兜售物品，影响市容的，责令改正；拒不改正的，处五十元以上二百元以下罚款。
+
+[第 41 条 · 超门窗、外墙占用户外场地且拒不改正的罚款幅度 · 查看 Lean 形式化](肇庆市城市市容和环境卫生管理条例.lean#L80)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 超门窗、外墙占用户外场地且拒不改正的罚款幅度。该分支的罚款为二百元以上二千元以下，包含两个端点。 -/
+def inOutdoorOccupationFineRange (yuan : Nat) : Bool :=
+  decide (200 ≤ yuan ∧ yuan ≤ 2000)
+theorem outdoorOccupationFineHasUpperBound (yuan : Nat) (h : inOutdoorOccupationFineRange yuan = true) : yuan ≤ 2000 := by
+  exact (of_decide_eq_true h).2
+example : inOutdoorOccupationFineRange 2000 = true := by decide
+example : inOutdoorOccupationFineRange 2001 = false := by decide
+```
+
+</details>
+
 ### [肇庆市城市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a2067d7e6e4966)
 
 索引公布日 2026-08-04，施行日 2026-08-15。
@@ -445,6 +636,185 @@ example : dogEntryProhibited true false true = false := rfl
 
 </details>
 
+### [肇庆市星湖风景名胜区七星岩景区保护管理条例](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178435f2d625ec6)
+
+索引公布日 2020-12-07，施行日 2021-01-01。
+
+> 第六条　市林业主管部门是本市风景名胜区主管部门，负责七星岩景区的监督管理工作。
+> 市发展和改革、公安、财政、自然资源、生态环境、住房和城乡建设、水利、农业农村、文化广电旅游体育、应急管理、国有资产管理、市场监督、城市管理和综合执法、海事、民族宗教等部门按照法定职责，负责七星岩景区的有关监督管理工作。
+
+[第 6 条 · 七星岩景区监督管理的市级主管部门 · 查看 Lean 形式化](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 七星岩景区监督管理的市级主管部门。以市林业主管部门和其他部门两个类别，识别本市风景名胜区主管部门。 -/
+def isDesignatedScenicAreaLead (department : Option Unit) : Bool :=
+  department.isSome
+theorem otherDepartmentIsNotDesignatedLead : isDesignatedScenicAreaLead none = false := by
+  rfl
+example : isDesignatedScenicAreaLead (some ()) = true := by decide
+example : isDesignatedScenicAreaLead none = false := by decide
+```
+
+</details>
+
+> 第八条　鼓励支持单位和个人依法通过捐赠、资助、志愿服务等方式参与七星岩景区的保护和管理，开展公益宣传教育活动。
+> 单位和个人有保护七星岩景区的义务，有权依法举报破坏、影响风景名胜资源、生态环境、公共设施和游览秩序的行为。
+> 市人民政府设立的投诉举报平台，受理对破坏、影响景区风景名胜资源、生态环境等方面的投诉举报，及时转交相关行政管理部门处理、依法反馈结果，并为投诉人、举报人保密。
+
+[第 8 条 · 投诉举报平台的结果反馈和保密 · 查看 Lean 形式化](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投诉举报平台的结果反馈和保密。平台应依法反馈处理结果，并为投诉人、举报人保密。 -/
+def meetsFeedbackAndConfidentialityDuties (lawfullyProvidesFeedback protectsComplainantAndReporterConfidentiality : Bool) : Bool :=
+  lawfullyProvidesFeedback && protectsComplainantAndReporterConfidentiality
+theorem complaintHandlingRequiresConfidentiality (lawfullyProvidesFeedback protectsComplainantAndReporterConfidentiality : Bool) (h : meetsFeedbackAndConfidentialityDuties lawfullyProvidesFeedback protectsComplainantAndReporterConfidentiality = true) : protectsComplainantAndReporterConfidentiality = true := by
+  cases lawfullyProvidesFeedback <;> cases protectsComplainantAndReporterConfidentiality <;> simp_all [meetsFeedbackAndConfidentialityDuties]
+example : meetsFeedbackAndConfidentialityDuties true true = true := by decide
+example : meetsFeedbackAndConfidentialityDuties true false = false := by decide
+```
+
+</details>
+
+> 第十四条　在景区施工，应当在施工工地边界按照规范要求设置硬质、连续的封闭围挡和安全警戒线、标识，尽量选用低噪声低排放的施工机械，合理安排作业时间，采取有效措施保护动植物、水体和游览安全，并在工程结束后及时清理场地，恢复植被。
+
+[第 14 条 · 景区施工工程结束后的场地清理和植被恢复 · 查看 Lean 形式化](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景区施工工程结束后的场地清理和植被恢复。工程结束后，施工方应及时清理场地并恢复植被。 -/
+def meetsSiteCloseoutDuties (promptlyClearsSite restoresVegetation : Bool) : Bool :=
+  promptlyClearsSite && restoresVegetation
+theorem scenicWorkCloseoutRequiresRestoration (promptlyClearsSite restoresVegetation : Bool) (h : meetsSiteCloseoutDuties promptlyClearsSite restoresVegetation = true) : restoresVegetation = true := by
+  cases promptlyClearsSite <;> cases restoresVegetation <;> simp_all [meetsSiteCloseoutDuties]
+example : meetsSiteCloseoutDuties true true = true := by decide
+example : meetsSiteCloseoutDuties true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　七星岩景区范围内，禁止进行下列活动：
+> （一）开山、开荒、取土、挖砂、采石、开矿、围垦、填塘和修坟立碑等破坏景观、植被和地形地貌的活动；
+> （二）修建储存爆炸性、易燃性、放射性、毒害性、腐蚀性物品的设施；
+> （三）随意放生野生动物，造成他人人身、财产损害或者危害生态系统的；
+> （四）不当投喂景区内依法受保护的珍稀野生鸟类，猎捕、伤害依法受保护的野生动物；
+> （五）砍伐古树名木；攀折树、竹、花、果；随意踩踏草地；
+> （六）在景物和公共设施上涂污、刻划；乱扔垃圾，倾倒废弃物；
+> （七）损坏游览、服务等公共设施和破坏界碑、标牌、涵洞、闸口和其他设施；
+> （八）在禁火区吸烟、生火；燃放孔明灯；
+> （九）违反规定使用无人机、施放气球，在禁止区域内使用遥控飞机、电子遥控船和升放风筝等；
+> （十）游泳；在水体及其沿岸清洗衣物或者其他物品；
+> （十一）擅自捕捞水生动物；
+> （十二）在景区绿道上通行与绿道工程建设和管理无关的机动车；
+> （十三）在景区内组织娱乐、集会等活动时，产生超过标准的音量，影响他人游览；
+> （十四）其他破坏或者影响风景名胜资源、生态环境和游览秩序的活动。
+
+[第 29 条 · 景区内组织活动的噪声禁止情形 · 查看 Lean 形式化](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 景区内组织活动的噪声禁止情形。以在景区内组织娱乐、集会等活动为前提，产生超标音量并影响他人游览的情形属于禁止对象。 -/
+def fallsUnderEventNoiseProhibition (exceedsVolumeStandard affectsOtherVisitors : Bool) : Bool :=
+  exceedsVolumeStandard && affectsOtherVisitors
+theorem eventNoiseBranchRequiresVisitorImpact (exceedsVolumeStandard affectsOtherVisitors : Bool) (h : fallsUnderEventNoiseProhibition exceedsVolumeStandard affectsOtherVisitors = true) : affectsOtherVisitors = true := by
+  cases exceedsVolumeStandard <;> cases affectsOtherVisitors <;> simp_all [fallsUnderEventNoiseProhibition]
+example : fallsUnderEventNoiseProhibition true true = true := by decide
+example : fallsUnderEventNoiseProhibition true false = false := by decide
+```
+
+</details>
+
+### [肇庆市暴雨灾害防御条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75fcc6447af6)
+
+索引公布日 2025-10-14，施行日 2025-12-01。
+
+> 第一条　为了加强暴雨灾害防御工作，避免、减轻暴雨灾害造成的损失，保障人民生命和财产安全，根据《中华人民共和国气象法》、《中华人民共和国突发事件应对法》、《气象灾害防御条例》等有关法律法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的中的人员和财产保护 · 查看 Lean 形式化](肇庆市暴雨灾害防御条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的中的人员和财产保护。同时体现人民生命安全和财产安全两项保护目的。 -/
+def servesSafetyPurposes (protectsLife protectsProperty : Bool) : Bool :=
+  protectsLife && protectsProperty
+theorem protectionIncludesProperty (protectsLife protectsProperty : Bool) (h : servesSafetyPurposes protectsLife protectsProperty = true) : protectsProperty = true := by
+  cases protectsLife <;> cases protectsProperty <;> simp_all [servesSafetyPurposes]
+example : servesSafetyPurposes true true = true := by decide
+example : servesSafetyPurposes true false = false := by decide
+```
+
+</details>
+
+> 第五条　市、县（市、区）人民政府应当依法设立防汛防旱防风指挥机构（以下简称“三防指挥机构”），在上级三防指挥机构和本级人民政府的领导下，统一指挥本行政区域内暴雨灾害防御工作。
+
+[第 5 条 · 三防指挥机构的领导关系 · 查看 Lean 形式化](肇庆市暴雨灾害防御条例.lean#L23)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 三防指挥机构的领导关系。统一指挥本区域暴雨灾害防御工作的三防指挥机构同时接受上级三防指挥机构和本级人民政府领导。 -/
+def hasDualLeadership (underSuperiorCommand underLocalGovernment : Bool) : Bool :=
+  underSuperiorCommand && underLocalGovernment
+theorem commandRequiresLocalGovernment (underSuperiorCommand underLocalGovernment : Bool) (h : hasDualLeadership underSuperiorCommand underLocalGovernment = true) : underLocalGovernment = true := by
+  cases underSuperiorCommand <;> cases underLocalGovernment <;> simp_all [hasDualLeadership]
+example : hasDualLeadership true true = true := by decide
+example : hasDualLeadership true false = false := by decide
+```
+
+</details>
+
+> 第六条　气象主管机构负责暴雨天气的监测、预报、预警，参与暴雨灾害应急处置，协助有关部门做好暴雨引发的次生灾害的监测、预报、预警。
+> 应急管理部门负责组织指导暴雨灾害应急处置工作，组织核查灾情、发布灾情及救灾工作情况，组织、协调灾区救灾和救助受灾群众，依法监督、指导和协调抢险救灾时期安全生产工作。
+> 发展改革、教育、工业和信息化、公安、民政、财政、人力资源社会保障、自然资源、生态环境、住房城乡建设、交通运输、水利、农业农村、文广旅体、卫生健康、城管、林业、海事、水文、消防救援、电力、通信等部门和单位，在各自职责范围内做好暴雨灾害防御相关工作。
+
+[第 6 条 · 应急管理部门的灾情核查与发布职责 · 查看 Lean 形式化](肇庆市暴雨灾害防御条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应急管理部门的灾情核查与发布职责。应急管理部门组织核查灾情，并发布灾情及救灾工作情况。 -/
+def performsVerificationAndPublication (organizesVerification publishesDisasterAndReliefInformation : Bool) : Bool :=
+  organizesVerification && publishesDisasterAndReliefInformation
+theorem emergencyDutiesIncludePublication (organizesVerification publishesDisasterAndReliefInformation : Bool) (h : performsVerificationAndPublication organizesVerification publishesDisasterAndReliefInformation = true) : publishesDisasterAndReliefInformation = true := by
+  cases organizesVerification <;> cases publishesDisasterAndReliefInformation <;> simp_all [performsVerificationAndPublication]
+example : performsVerificationAndPublication true true = true := by decide
+example : performsVerificationAndPublication true false = false := by decide
+```
+
+</details>
+
+> 第四十六条　市、县（市、区）人民政府、乡镇人民政府、街道办事处和有关部门的工作人员，在暴雨灾害防御工作中已经依法履行法定职责，但因不可抗力等原因造成损失的，依法免予或者不予追责问责；查明负有责任的工作人员有主动采取措施，有效挽回损失、避免损失扩大的，可以依法从轻、减轻处分。
+
+[第 46 条 · 不可抗力造成损失的免责情形 · 查看 Lean 形式化](肇庆市暴雨灾害防御条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 不可抗力造成损失的免责情形。工作人员已依法履行法定职责且因不可抗力造成损失时，适用依法免予或者不予追责问责的分支。 -/
+def qualifiesForForceMajeureExemption (lawfullyPerformedDuties forceMajeureCausedLoss : Bool) : Bool :=
+  lawfullyPerformedDuties && forceMajeureCausedLoss
+theorem forceMajeureExemptionRequiresCausation (lawfullyPerformedDuties forceMajeureCausedLoss : Bool) (h : qualifiesForForceMajeureExemption lawfullyPerformedDuties forceMajeureCausedLoss = true) : forceMajeureCausedLoss = true := by
+  cases lawfullyPerformedDuties <;> cases forceMajeureCausedLoss <;> simp_all [qualifiesForForceMajeureExemption]
+example : qualifiesForForceMajeureExemption true true = true := by decide
+example : qualifiesForForceMajeureExemption true false = false := by decide
+```
+
+</details>
+
 ### [肇庆市燃气管理条例](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed376773c7323)
 
 索引公布日 2026-06-01。
@@ -476,19 +846,19 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [肇庆市养老服务条例](原文/肇庆市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db001921ce284495380) | 49 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 3 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [4](肇庆市养老服务条例.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L68) · [第 6 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 7 条 · 阶段义务](条文补录501.lean#L15) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 9 条 · 并列行为核对](条文补录2301.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L72) · [第 11 条 · 期限余量](数值规则.lean#L39) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 13 条 · 可选办理方式](条文补录3101.lean#L12) · [第 14 条 · 会同办理](条文补录1201.lean#L52) · [第 15 条 · 根据实际情况办理](条文补录1801.lean#L12) · [16](肇庆市养老服务条例.lean#L24) · [第 17 条 · 层级履行核对](条文补录4701.lean#L43) · [第 18 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 20 条 · 组织开展活动](条文补录1701.lean#L51) · [第 21 条 · 并列两项任务](条文补录1101.lean#L104) · [第 22 条 · 行动优先性核对](条文补录2501.lean#L39) · [第 23 条 · 会同办理](条文补录1201.lean#L65) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 26 条 · 鼓励事项](条文补录1501.lean#L54) · [第 27 条 · 义务](行为规范001.lean#L76) · [第 28 条 · 工作日数余量](条文补录001.lean#L43) · [第 29 条 · 义务](行为规范001.lean#L80) · [第 30 条 · 义务](行为规范001.lean#L84) · [第 31 条 · 义务](行为规范001.lean#L88) · [第 32 条 · 义务](行为规范001.lean#L92) · [第 33 条 · 支持事项](条文补录1501.lean#L68) · [第 34 条 · 鼓励事项](条文补录1501.lean#L82) · [第 35 条 · 比例下限](条文补录101.lean#L13) · [第 36 条 · 并列两项任务](条文补录1101.lean#L117) · [第 37 条 · 并列三项任务](条文补录1101.lean#L130) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 41 条 · 分句条件义务](条文补录601.lean#L27) · [42](肇庆市养老服务条例.lean#L36) · [第 43 条 · 并列行为核对](条文补录2301.lean#L26) · [第 44 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 45 条 · 并列两项任务](条文补录1101.lean#L143) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 47 条 · 并列行为核对](条文补录2301.lean#L40) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 49 条 · 施行日](条文补录001.lean#L60) |
 | [肇庆市农业水污染防治条例](原文/肇庆市农业水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a206826a914bfb) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](肇庆市农业水污染防治条例.lean#L11) · [第 3 条 · 统筹职责核对](条文补录2801.lean#L26) · [第 4 条 · 职责分工事项](条文补录801.lean#L26) · [第 5 条 · 鼓励事项](条文补录1501.lean#L96) · [第 6 条 · 条件义务](条文补录401.lean#L67) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L13) · [9](肇庆市农业水污染防治条例.lean#L25) · [第 10 条 · 鼓励事项](条文补录1501.lean#L110) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 12 条 · 条件义务](条文补录401.lean#L80) · [第 13 条 · 义务](行为规范001.lean#L12) · [第 14 条 · 组织职责核对](条文补录2801.lean#L39) · [15](肇庆市农业水污染防治条例.lean#L45) · [第 16 条 · 义务](行为规范001.lean#L16) · [第 17 条 · 加强工作](条文补录1701.lean#L64) · [18](肇庆市农业水污染防治条例.lean#L64) · [第 19 条 · 指导监督职责核对](条文补录2801.lean#L52) · [第 20 条 · 并列两项任务](条文补录1101.lean#L156) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 22 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 23 条 · 施行日](条文补录14401.lean#L14) |
 | [肇庆市农村人居环境治理条例](原文/肇庆市农村人居环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a7604ab9f1027) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L31) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 义务](行为规范001.lean#L99) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 8 条 · 并列原则核对](条文补录1401.lean#L13) · [第 9 条 · 并列义务](条文补录401.lean#L93) · [第 10 条 · 普遍禁止](条文补录701.lean#L27) · [第 11 条 · 列举情形之一](条文补录301.lean#L48) · [第 12 条 · 义务与禁止](条文补录601.lean#L40) · [第 13 条 · 并列义务](条文补录401.lean#L106) · [14](肇庆市农村人居环境治理条例.lean#L11) · [第 15 条 · 期限余量](数值规则.lean#L53) · [第 16 条 · 工作日数余量](条文补录001.lean#L73) · [第 17 条 · 加强工作](条文补录1701.lean#L77) · [第 18 条 · 会同办理](条文补录1201.lean#L78) · [第 19 条 · 会同办理](条文补录1201.lean#L91) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 21 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L12) · [23](肇庆市农村人居环境治理条例.lean#L29) · [24](肇庆市农村人居环境治理条例.lean#L50) · [第 25 条 · 直接负责事项](条文补录801.lean#L56) · [第 26 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 27 条 · 鼓励事项](条文补录1501.lean#L124) · [28](肇庆市农村人居环境治理条例.lean#L70) · [第 29 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L103) · [第 31 条 · 会同办理](条文补录1201.lean#L104) · [第 32 条 · 条件义务](条文补录401.lean#L119) · [第 33 条 · 并列义务](条文补录401.lean#L132) · [第 34 条 · 分项义务](条文补录301.lean#L68) · [第 35 条 · 适用语境与履行义务](条文补录14402.lean#L11) · [第 36 条 · 分项禁止](条文补录301.lean#L88) · [第 37 条 · 并列原则核对](条文补录1401.lean#L26) · [第 38 条 · 会同办理](条文补录1201.lean#L117) · [第 39 条 · 普遍禁止](条文补录701.lean#L40) · [第 40 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L107) · [第 42 条 · 普遍禁止](条文补录701.lean#L53) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L116) · [第 45 条 · 组织职责核对](条文补录2801.lean#L78) · [第 46 条 · 政策表述与方式](条文补录1901.lean#L125) · [第 47 条 · 层级履行核对](条文补录4701.lean#L58) · [第 48 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 49 条 · 并列三项任务](条文补录1101.lean#L169) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 52 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 53 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 54 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 55 条 · 并列两项任务](条文补录1101.lean#L182) · [第 56 条 · 并列两项任务](条文补录1101.lean#L195) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 58 条 · 责任转致核对](条文补录3301.lean#L26) · [第 59 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 60 条 · 施行日](条文补录14401.lean#L28) |
-| [肇庆市制定地方性法规条例](原文/肇庆市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905c810def493f) | 77 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 10 条 · 并列两项任务](条文补录1101.lean#L208) · [第 11 条 · 明确事项核对](条文补录3001.lean#L12) · [第 12 条 · 报告报送要求](条文补录2401.lean#L24) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [第 15 条 · 义务](行为规范001.lean#L114) · [第 16 条 · 日数余量](条文补录001.lean#L86) · [第 17 条 · 日数余量](条文补录001.lean#L100) · [第 18 条 · 职责分工事项](条文补录801.lean#L71) · [第 19 条 · 义务](行为规范001.lean#L118) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 21 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 22 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 23 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 26 条 · 并列行为核对](条文补录2301.lean#L54) · [第 27 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 28 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 29 条 · 派员职责核对](条文补录2801.lean#L91) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 33 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 34 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 35 条 · 过半数](条文补录101.lean#L27) · [第 36 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 37 条 · 条件义务](条文补录401.lean#L145) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 39 条 · 并列行为核对](条文补录2301.lean#L68) · [第 40 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 41 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 42 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 43 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 44 条 · 条件义务](条文补录401.lean#L158) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 46 条 · 可选议事与提交程序](条文补录3101.lean#L96) · [第 47 条 · 派员职责核对](条文补录2801.lean#L104) · [第 48 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 49 条 · 阶段义务](条文补录501.lean#L41) · [50](肇庆市制定地方性法规条例.lean#L13) · [第 51 条 · 报告报送要求](条文补录2401.lean#L37) · [第 52 条 · 报告报送要求](条文补录2401.lean#L50) · [第 53 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 54 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 55 条 · 过半数](条文补录101.lean#L40) · [第 56 条 · 可选决策程序](条文补录3101.lean#L110) · [第 57 条 · 可选办理方式](条文补录3101.lean#L124) · [第 58 条 · 可选决策程序](条文补录3101.lean#L138) · [第 59 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 60 条 · 义务](行为规范001.lean#L122) · [第 61 条 · 日数余量](条文补录001.lean#L114) · [第 62 条 · 条件义务](条文补录401.lean#L171) · [第 63 条 · 日数余量](条文补录001.lean#L129) · [第 64 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 65 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 66 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 68 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 69 条 · 过半数](条文补录101.lean#L53) · [第 71 条 · 日数余量](条文补录001.lean#L142) · [第 72 条 · 条件义务](条文补录401.lean#L184) · [第 73 条 · 报告报送要求](条文补录2401.lean#L63) · [第 74 条 · 报告报送要求](条文补录2401.lean#L76) · [第 75 条 · 可选委托、授权及邀请](条文补录3101.lean#L152) · [第 76 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 77 条 · 施行日](条文补录14201.lean#L28) |
-| [肇庆市城市生活垃圾分类管理条例](原文/肇庆市城市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a2067d7e6e4966) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [3](肇庆市城市生活垃圾分类管理条例.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 直接负责事项](条文补录801.lean#L116) · [第 7 条 · 义务](行为规范001.lean#L155) · [第 8 条 · 并列四项任务](条文补录1101.lean#L221) · [第 9 条 · 义务](行为规范001.lean#L159) · [第 10 条 · 奖励适用对象核对](条文补录4801.lean#L12) · [11](肇庆市城市生活垃圾分类管理条例.lean#L27) · [12](肇庆市城市生活垃圾分类管理条例.lean#L46) · [第 13 条 · 分项义务](条文补录301.lean#L143) · [第 14 条 · 义务](行为规范001.lean#L163) · [第 15 条 · 公示公开要求](条文补录2401.lean#L89) · [第 16 条 · 分项义务](条文补录301.lean#L166) · [第 17 条 · 义务](行为规范001.lean#L167) · [第 18 条 · 分项义务](条文补录301.lean#L184) · [第 19 条 · 分项义务](条文补录301.lean#L204) · [第 21 条 · 并列义务](条文补录401.lean#L236) · [第 22 条 · 主体许可行为](条文补录901.lean#L77) · [第 23 条 · 禁止](行为规范001.lean#L171) · [第 24 条 · 制定编制主体](条文补录2201.lean#L25) · [第 25 条 · 并列义务](条文补录401.lean#L249) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 27 条 · 鼓励事项](条文补录1501.lean#L180) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 29 条 · 并列两项任务](条文补录1101.lean#L234) · [第 30 条 · 鼓励事项](条文补录1501.lean#L194) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 33 条 · 层级履行核对](条文补录4701.lean#L88) · [第 34 条 · 并列义务](条文补录401.lean#L262) · [第 35 条 · 健全或完善事项](条文补录1601.lean#L220) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 37 条 · 会同办理](条文补录1201.lean#L156) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 39 条 · 社会公开](条文补录1201.lean#L169) · [第 40 条 · 责任转致核对](条文补录3301.lean#L68) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 42 条 · 罚款区间](数值规则.lean#L85) · [第 43 条 · 罚款区间](条文补录001.lean#L219) · [第 44 条 · 罚款区间](条文补录001.lean#L232) · [第 46 条 · 施行日](条文补录14401.lean#L42) |
-| [肇庆市文明行为促进条例](原文/肇庆市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201741e87234e6bc1) | 44 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L260) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 7 条 · 并列两项任务](条文补录1101.lean#L247) · [8](肇庆市文明行为促进条例.lean#L11) · [9](肇庆市文明行为促进条例.lean#L25) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 11 条 · 义务](行为规范001.lean#L217) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 13 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [14](肇庆市文明行为促进条例.lean#L40) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 17 条 · 义务](行为规范001.lean#L221) · [第 18 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L131) · [20](肇庆市文明行为促进条例.lean#L63) · [第 21 条 · 适用语境与禁止行为](条文补录14402.lean#L28) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 26 条 · 鼓励事项](条文补录1501.lean#L208) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 28 条 · 鼓励事项](条文补录1501.lean#L236) · [第 29 条 · 鼓励事项](条文补录1501.lean#L250) · [第 30 条 · 按项核对政策支持](条文补录9301.lean#L165) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 32 条 · 义务](行为规范001.lean#L225) · [第 33 条 · 并列三项任务](条文补录1101.lean#L260) · [第 34 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 35 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 36 条 · 加强工作](条文补录1701.lean#L90) · [第 37 条 · 义务](行为规范001.lean#L229) · [第 38 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 40 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 41 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 43 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 44 条 · 施行日](条文补录001.lean#L337) |
+| [肇庆市制定地方性法规条例](原文/肇庆市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905c810def493f) | 77 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 10 条 · 并列两项任务](条文补录1101.lean#L208) · [第 11 条 · 明确事项核对](条文补录3001.lean#L12) · [第 12 条 · 报告报送要求](条文补录2401.lean#L24) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [第 15 条 · 义务](行为规范001.lean#L114) · [第 16 条 · 日数余量](条文补录001.lean#L86) · [第 17 条 · 日数余量](条文补录001.lean#L100) · [第 18 条 · 职责分工事项](条文补录801.lean#L71) · [第 19 条 · 义务](行为规范001.lean#L118) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 21 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 22 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 23 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 26 条 · 并列行为核对](条文补录2301.lean#L54) · [第 27 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 28 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 29 条 · 派员职责核对](条文补录2801.lean#L91) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 33 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 34 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 35 条 · 过半数](条文补录101.lean#L27) · [第 36 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 37 条 · 条件义务](条文补录401.lean#L145) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 39 条 · 并列行为核对](条文补录2301.lean#L68) · [第 40 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 41 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 42 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 43 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 44 条 · 条件义务](条文补录401.lean#L158) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 46 条 · 可选议事与提交程序](条文补录3101.lean#L96) · [第 47 条 · 派员职责核对](条文补录2801.lean#L104) · [第 48 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 49 条 · 阶段义务](条文补录501.lean#L41) · [50](肇庆市制定地方性法规条例.lean#L13) · [第 51 条 · 报告报送要求](条文补录2401.lean#L37) · [第 52 条 · 报告报送要求](条文补录2401.lean#L50) · [第 53 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 54 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 55 条 · 过半数](条文补录101.lean#L40) · [第 56 条 · 可选决策程序](条文补录3101.lean#L110) · [第 57 条 · 可选办理方式](条文补录3101.lean#L124) · [第 58 条 · 可选决策程序](条文补录3101.lean#L138) · [第 59 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 60 条 · 义务](行为规范001.lean#L122) · [第 61 条 · 日数余量](条文补录001.lean#L114) · [第 62 条 · 条件义务](条文补录401.lean#L171) · [第 63 条 · 日数余量](条文补录001.lean#L129) · [第 64 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 65 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 66 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 68 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 69 条 · 过半数](条文补录101.lean#L53) · [第 71 条 · 日数余量](条文补录001.lean#L142) · [第 72 条 · 条件义务](条文补录401.lean#L184) · [第 73 条 · 报告报送要求](条文补录2401.lean#L63) · [第 74 条 · 报告报送要求](条文补录2401.lean#L76) · [第 75 条 · 可选委托、授权及邀请](条文补录3101.lean#L152) · [第 76 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 77 条 · 施行日](条文补录14201.lean#L28) |
+| [肇庆市城市市容和环境卫生管理条例](原文/肇庆市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184365e7a091c66) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L108) · [3](肇庆市城市市容和环境卫生管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [5](肇庆市城市市容和环境卫生管理条例.lean#L23) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 7 条 · 义务与禁止](条文补录601.lean#L92) · [第 8 条 · 主体权利行使](条文补录901.lean#L64) · [第 9 条 · 鼓励事项](条文补录1501.lean#L138) · [第 10 条 · 鼓励与支持事项](条文补录1501.lean#L152) · [第 11 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [12](肇庆市城市市容和环境卫生管理条例.lean#L41) · [第 13 条 · 并列行为核对](条文补录2301.lean#L82) · [第 14 条 · 分项义务](条文补录301.lean#L124) · [第 15 条 · 层级履行核对](条文补录4701.lean#L73) · [第 16 条 · 标准规范核对](条文补录1401.lean#L52) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 18 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [19](肇庆市城市市容和环境卫生管理条例.lean#L65) · [第 20 条 · 禁止](行为规范001.lean#L144) · [第 21 条 · 周期办理](条文补录1201.lean#L130) · [第 22 条 · 禁止行为](条文补录001.lean#L168) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 24 条 · 协调关系核对](条文补录2701.lean#L38) · [第 25 条 · 禁止](行为规范001.lean#L148) · [第 26 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 29 条 · 日数余量](条文补录001.lean#L187) · [第 30 条 · 并列行为核对](条文补录2301.lean#L96) · [第 31 条 · 标准规范核对](条文补录1401.lean#L65) · [第 32 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 33 条 · 义务与禁止](条文补录601.lean#L105) · [第 34 条 · 禁止行为](条文补录001.lean#L202) · [第 35 条 · 条件下的义务与禁止](条文补录601.lean#L118) · [第 36 条 · 并列行为核对](条文补录2301.lean#L110) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 38 条 · 鼓励事项](条文补录1501.lean#L166) · [第 39 条 · 周期办理](条文补录1201.lean#L143) · [第 40 条 · 另有规定转致核对](条文补录3301.lean#L54) · [41](肇庆市城市市容和环境卫生管理条例.lean#L80) · [第 42 条 · 罚款区间](数值规则.lean#L67) · [第 43 条 · 施行日](条文补录14201.lean#L42) |
+| [肇庆市城市生活垃圾分类管理条例](原文/肇庆市城市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a2067d7e6e4966) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [3](肇庆市城市生活垃圾分类管理条例.lean#L11) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 直接负责事项](条文补录801.lean#L116) · [第 7 条 · 义务](行为规范001.lean#L155) · [第 8 条 · 并列四项任务](条文补录1101.lean#L221) · [第 9 条 · 义务](行为规范001.lean#L159) · [第 10 条 · 奖励适用对象核对](条文补录4801.lean#L12) · [11](肇庆市城市生活垃圾分类管理条例.lean#L27) · [12](肇庆市城市生活垃圾分类管理条例.lean#L46) · [第 13 条 · 分项义务](条文补录301.lean#L143) · [第 14 条 · 义务](行为规范001.lean#L163) · [第 15 条 · 公示公开要求](条文补录2401.lean#L89) · [第 16 条 · 分项义务](条文补录301.lean#L166) · [第 17 条 · 义务](行为规范001.lean#L167) · [第 18 条 · 分项义务](条文补录301.lean#L184) · [第 19 条 · 分项义务](条文补录301.lean#L204) · [第 20 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 21 条 · 并列义务](条文补录401.lean#L236) · [第 22 条 · 主体许可行为](条文补录901.lean#L77) · [第 23 条 · 禁止](行为规范001.lean#L171) · [第 24 条 · 制定编制主体](条文补录2201.lean#L25) · [第 25 条 · 并列义务](条文补录401.lean#L249) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 27 条 · 鼓励事项](条文补录1501.lean#L180) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 29 条 · 并列两项任务](条文补录1101.lean#L234) · [第 30 条 · 鼓励事项](条文补录1501.lean#L194) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 33 条 · 层级履行核对](条文补录4701.lean#L88) · [第 34 条 · 并列义务](条文补录401.lean#L262) · [第 35 条 · 健全或完善事项](条文补录1601.lean#L220) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 37 条 · 会同办理](条文补录1201.lean#L156) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 39 条 · 社会公开](条文补录1201.lean#L169) · [第 40 条 · 责任转致核对](条文补录3301.lean#L68) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 42 条 · 罚款区间](数值规则.lean#L85) · [第 43 条 · 罚款区间](条文补录001.lean#L219) · [第 44 条 · 罚款区间](条文补录001.lean#L232) · [第 45 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 46 条 · 施行日](条文补录14401.lean#L42) |
+| [肇庆市文明行为促进条例](原文/肇庆市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201741e87234e6bc1) | 44 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L260) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 6 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L247) · [8](肇庆市文明行为促进条例.lean#L11) · [9](肇庆市文明行为促进条例.lean#L25) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 11 条 · 义务](行为规范001.lean#L217) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 13 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [14](肇庆市文明行为促进条例.lean#L40) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 17 条 · 义务](行为规范001.lean#L221) · [第 18 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L131) · [20](肇庆市文明行为促进条例.lean#L63) · [第 21 条 · 适用语境与禁止行为](条文补录14402.lean#L28) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 26 条 · 鼓励事项](条文补录1501.lean#L208) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 28 条 · 鼓励事项](条文补录1501.lean#L236) · [第 29 条 · 鼓励事项](条文补录1501.lean#L250) · [第 30 条 · 按项核对政策支持](条文补录9301.lean#L165) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 32 条 · 义务](行为规范001.lean#L225) · [第 33 条 · 并列三项任务](条文补录1101.lean#L260) · [第 34 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 35 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 36 条 · 加强工作](条文补录1701.lean#L90) · [第 37 条 · 义务](行为规范001.lean#L229) · [第 38 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 40 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 41 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 43 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 44 条 · 施行日](条文补录001.lean#L337) |
+| [肇庆市星湖风景名胜区七星岩景区保护管理条例](原文/肇庆市星湖风景名胜区七星岩景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178435f2d625ec6) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 公告发布主体](条文补录2201.lean#L51) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 义务](行为规范001.lean#L236) · [第 5 条 · 分项义务](条文补录301.lean#L276) · [6](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L240) · [8](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L24) · [第 9 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 10 条 · 规划方案核对](条文补录1401.lean#L91) · [第 11 条 · 并列原则核对](条文补录1401.lean#L104) · [第 12 条 · 分句条件义务](条文补录601.lean#L170) · [第 13 条 · 规划方案核对](条文补录1401.lean#L117) · [14](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L38) · [第 15 条 · 义务](行为规范001.lean#L244) · [第 16 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 17 条 · 义务](行为规范001.lean#L248) · [第 18 条 · 加强工作](条文补录1701.lean#L103) · [第 19 条 · 义务](行为规范001.lean#L252) · [第 20 条 · 加强工作](条文补录1701.lean#L116) · [第 21 条 · 会同分工核对](条文补录4401.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L256) · [第 23 条 · 义务](行为规范001.lean#L260) · [第 24 条 · 加强工作](条文补录1701.lean#L129) · [第 25 条 · 阶段义务](条文补录501.lean#L54) · [第 26 条 · 直接负责事项](条文补录801.lean#L146) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 28 条 · 义务](行为规范001.lean#L264) · [29](肇庆市星湖风景名胜区七星岩景区保护管理条例.lean#L50) · [第 30 条 · 义务](行为规范001.lean#L268) · [第 31 条 · 责任转致核对](条文补录3301.lean#L82) · [第 32 条 · 罚款区间](条文补录001.lean#L350) · [第 33 条 · 罚款区间](条文补录001.lean#L363) · [第 34 条 · 罚款区间](数值规则.lean#L111) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 36 条 · 施行日](条文补录001.lean#L376) |
+| [肇庆市暴雨灾害防御条例](原文/肇庆市暴雨灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75fcc6447af6) | 49 | [1](肇庆市暴雨灾害防御条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L301) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L156) · [5](肇庆市暴雨灾害防御条例.lean#L23) · [6](肇庆市暴雨灾害防御条例.lean#L35) · [第 7 条 · 义务](行为规范001.lean#L275) · [第 8 条 · 义务](行为规范001.lean#L279) · [第 9 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 10 条 · 办理程度核对](条文补录2501.lean#L52) · [第 11 条 · 层级履行核对](条文补录4701.lean#L118) · [第 12 条 · 组织活动](条文补录1701.lean#L142) · [第 13 条 · 义务](行为规范001.lean#L283) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 15 条 · 及时办理](条文补录1201.lean#L182) · [第 16 条 · 会同办理](条文补录1201.lean#L195) · [第 17 条 · 加强工作](条文补录1701.lean#L155) · [第 18 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 20 条 · 层级履行核对](条文补录4701.lean#L133) · [第 21 条 · 并列两项任务](条文补录1101.lean#L273) · [第 22 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 23 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 24 条 · 并列两项任务](条文补录1101.lean#L286) · [第 25 条 · 并列两项任务](条文补录1101.lean#L299) · [第 26 条 · 层级履行核对](条文补录4701.lean#L148) · [第 27 条 · 普遍禁止](条文补录701.lean#L131) · [第 28 条 · 并列三项任务](条文补录1101.lean#L312) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 30 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 33 条 · 阶段义务](条文补录501.lean#L67) · [第 34 条 · 条件义务](条文补录401.lean#L288) · [第 35 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 36 条 · 立即办理](条文补录1201.lean#L208) · [第 37 条 · 及时办理](条文补录1201.lean#L221) · [第 38 条 · 义务](行为规范001.lean#L287) · [第 39 条 · 阶段义务](条文补录501.lean#L80) · [第 40 条 · 阶段义务](条文补录501.lean#L93) · [第 41 条 · 推动职责核对](条文补录2801.lean#L169) · [第 42 条 · 为字限定与同案行为核对](条文补录8101.lean#L41) · [第 43 条 · 层级履行核对](条文补录4701.lean#L163) · [第 44 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 45 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [46](肇庆市暴雨灾害防御条例.lean#L49) · [第 47 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 48 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [第 49 条 · 施行日](条文补录001.lean#L389) |
 | [肇庆市优化营商环境条例](原文/肇庆市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965c91b766785e) | 39 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 并列两项任务](条文补录1101.lean#L13) · [第 6 条 · 办理程度核对](条文补录2501.lean#L13) · [第 8 条 · 法律法规转致](条文补录1001.lean#L13) · [第 9 条 · 并列三项任务](条文补录1101.lean#L26) · [第 10 条 · 并列义务](条文补录401.lean#L15) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 15 条 · 推进职责核对](条文补录2801.lean#L13) · [第 16 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 18 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 21 条 · 并列两项任务](条文补录1101.lean#L39) · [第 22 条 · 并列两项任务](条文补录1101.lean#L52) · [第 23 条 · 并列四项任务](条文补录1101.lean#L65) · [第 24 条 · 层级履行核对](条文补录4701.lean#L13) · [第 25 条 · 并列四项任务](条文补录1101.lean#L78) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 27 条 · 两项禁止](条文补录601.lean#L14) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 29 条 · 并列三项任务](条文补录1101.lean#L91) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 31 条 · 期限余量](数值规则.lean#L11) · [第 32 条 · 义务](行为规范001.lean#L46) · [第 33 条 · 义务](行为规范001.lean#L50) · [第 34 条 · 及时办理](条文补录1201.lean#L13) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 37 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 38 条 · 通知告知要求](条文补录2401.lean#L11) · [第 39 条 · 施行日](条文补录14201.lean#L14) |
 | [肇庆市供电设施建设与保护条例](原文/肇庆市供电设施建设与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182ee3ce70182f2c2042c0e5c) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 加强工作](条文补录1701.lean#L25) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 6 条 · 义务](行为规范001.lean#L57) · [第 7 条 · 条件义务](条文补录401.lean#L41) · [第 8 条 · 组织实施主体](条文补录2201.lean#L12) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 10 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 11 条 · 层级履行核对](条文补录4701.lean#L28) · [第 12 条 · 并列义务](条文补录401.lean#L54) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 14 条 · 依指定依据办理](条文补录1201.lean#L26) · [第 15 条 · 工作日数余量](条文补录001.lean#L14) · [第 16 条 · 期限余量](数值规则.lean#L26) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 18 条 · 条件权利行使](条文补录901.lean#L12) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 21 条 · 周期办理](条文补录1201.lean#L39) · [第 22 条 · 义务](行为规范001.lean#L61) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 24 条 · 主体许可行为](条文补录901.lean#L25) · [第 25 条 · 同版引条前件](条文补录10201.lean#L12) · [第 26 条 · 责任转致核对](条文补录3301.lean#L12) · [第 27 条 · 施行日](条文补录001.lean#L30) |
-| [肇庆市养老服务条例](原文/肇庆市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db001921ce284495380) | 49 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 3 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L68) · [第 6 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 7 条 · 阶段义务](条文补录501.lean#L15) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 9 条 · 并列行为核对](条文补录2301.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L72) · [第 11 条 · 期限余量](数值规则.lean#L39) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 13 条 · 可选办理方式](条文补录3101.lean#L12) · [第 14 条 · 会同办理](条文补录1201.lean#L52) · [第 15 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 17 条 · 层级履行核对](条文补录4701.lean#L43) · [第 18 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 20 条 · 组织开展活动](条文补录1701.lean#L51) · [第 21 条 · 并列两项任务](条文补录1101.lean#L104) · [第 22 条 · 行动优先性核对](条文补录2501.lean#L39) · [第 23 条 · 会同办理](条文补录1201.lean#L65) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 26 条 · 鼓励事项](条文补录1501.lean#L54) · [第 27 条 · 义务](行为规范001.lean#L76) · [第 28 条 · 工作日数余量](条文补录001.lean#L43) · [第 29 条 · 义务](行为规范001.lean#L80) · [第 30 条 · 义务](行为规范001.lean#L84) · [第 31 条 · 义务](行为规范001.lean#L88) · [第 32 条 · 义务](行为规范001.lean#L92) · [第 33 条 · 支持事项](条文补录1501.lean#L68) · [第 34 条 · 鼓励事项](条文补录1501.lean#L82) · [第 35 条 · 比例下限](条文补录101.lean#L13) · [第 36 条 · 并列两项任务](条文补录1101.lean#L117) · [第 37 条 · 并列三项任务](条文补录1101.lean#L130) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 41 条 · 分句条件义务](条文补录601.lean#L27) · [第 43 条 · 并列行为核对](条文补录2301.lean#L26) · [第 44 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 45 条 · 并列两项任务](条文补录1101.lean#L143) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 47 条 · 并列行为核对](条文补录2301.lean#L40) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 49 条 · 施行日](条文补录001.lean#L60) |
 | [肇庆市历史文化名城保护条例](原文/肇庆市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dd839b292543f) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 村居委员会职责](条文补录701.lean#L66) · [第 5 条 · 指定主体共同办理的核对](条文补录13901.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L129) · [第 7 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 8 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 9 条 · 条件义务](条文补录401.lean#L197) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 12 条 · 条件义务](条文补录401.lean#L210) · [第 13 条 · 清单义务适用](条文补录2001.lean#L27) · [第 14 条 · 并列义务](条文补录401.lean#L223) · [第 15 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L28) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 17 条 · 条件许可行为](条文补录901.lean#L38) · [第 18 条 · 并列原则核对](条文补录1401.lean#L39) · [第 19 条 · 主体许可行为](条文补录901.lean#L51) · [第 20 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 21 条 · 义务](行为规范001.lean#L133) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 23 条 · 分句条件义务](条文补录601.lean#L79) · [第 24 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 25 条 · 义务](行为规范001.lean#L137) · [第 26 条 · 责任转致核对](条文补录3301.lean#L40) · [第 27 条 · 施行日](条文补录001.lean#L155) |
-| [肇庆市城市市容和环境卫生管理条例](原文/肇庆市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184365e7a091c66) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L108) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 7 条 · 义务与禁止](条文补录601.lean#L92) · [第 8 条 · 主体权利行使](条文补录901.lean#L64) · [第 9 条 · 鼓励事项](条文补录1501.lean#L138) · [第 10 条 · 鼓励与支持事项](条文补录1501.lean#L152) · [第 11 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 13 条 · 并列行为核对](条文补录2301.lean#L82) · [第 14 条 · 分项义务](条文补录301.lean#L124) · [第 15 条 · 层级履行核对](条文补录4701.lean#L73) · [第 16 条 · 标准规范核对](条文补录1401.lean#L52) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 18 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 20 条 · 禁止](行为规范001.lean#L144) · [第 21 条 · 周期办理](条文补录1201.lean#L130) · [第 22 条 · 禁止行为](条文补录001.lean#L168) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 24 条 · 协调关系核对](条文补录2701.lean#L38) · [第 25 条 · 禁止](行为规范001.lean#L148) · [第 26 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 29 条 · 日数余量](条文补录001.lean#L187) · [第 30 条 · 并列行为核对](条文补录2301.lean#L96) · [第 31 条 · 标准规范核对](条文补录1401.lean#L65) · [第 32 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 33 条 · 义务与禁止](条文补录601.lean#L105) · [第 34 条 · 禁止行为](条文补录001.lean#L202) · [第 35 条 · 条件下的义务与禁止](条文补录601.lean#L118) · [第 36 条 · 并列行为核对](条文补录2301.lean#L110) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 38 条 · 鼓励事项](条文补录1501.lean#L166) · [第 39 条 · 周期办理](条文补录1201.lean#L143) · [第 40 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 42 条 · 罚款区间](数值规则.lean#L67) · [第 43 条 · 施行日](条文补录14201.lean#L42) |
 | [肇庆市扬尘污染防治条例](原文/肇庆市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a20687a1d77a42) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L224) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 村居委员会职责](条文补录701.lean#L79) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 义务](行为规范001.lean#L178) · [第 7 条 · 义务](行为规范001.lean#L182) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L130) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 10 条 · 义务](行为规范001.lean#L186) · [第 11 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 12 条 · 层级履行核对](条文补录4701.lean#L103) · [第 13 条 · 义务](行为规范001.lean#L190) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 15 条 · 义务](行为规范001.lean#L194) · [第 16 条 · 义务](行为规范001.lean#L198) · [第 17 条 · 义务](行为规范001.lean#L202) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 19 条 · 分项义务](条文补录301.lean#L241) · [第 20 条 · 义务](行为规范001.lean#L206) · [第 21 条 · 义务](行为规范001.lean#L210) · [第 22 条 · 条件义务](条文补录401.lean#L275) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 27 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 28 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 29 条 · 分句条件义务](条文补录601.lean#L157) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 31 条 · 组织实施主体](条文补录2201.lean#L38) · [第 32 条 · 罚款区间](数值规则.lean#L98) · [第 33 条 · 罚款区间](条文补录001.lean#L245) · [第 34 条 · 罚款区间](条文补录001.lean#L258) · [第 35 条 · 罚款区间](条文补录001.lean#L272) · [第 36 条 · 罚款区间](条文补录001.lean#L285) · [第 37 条 · 罚款区间](条文补录001.lean#L298) · [第 38 条 · 罚款区间](条文补录001.lean#L311) · [第 39 条 · 罚款区间](条文补录001.lean#L324) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 41 条 · 施行日](条文补录14201.lean#L56) |
-| [肇庆市星湖风景名胜区七星岩景区保护管理条例](原文/肇庆市星湖风景名胜区七星岩景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178435f2d625ec6) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 公告发布主体](条文补录2201.lean#L51) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 义务](行为规范001.lean#L236) · [第 5 条 · 分项义务](条文补录301.lean#L276) · [第 7 条 · 义务](行为规范001.lean#L240) · [第 9 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 10 条 · 规划方案核对](条文补录1401.lean#L91) · [第 11 条 · 并列原则核对](条文补录1401.lean#L104) · [第 12 条 · 分句条件义务](条文补录601.lean#L170) · [第 13 条 · 规划方案核对](条文补录1401.lean#L117) · [第 15 条 · 义务](行为规范001.lean#L244) · [第 16 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 17 条 · 义务](行为规范001.lean#L248) · [第 18 条 · 加强工作](条文补录1701.lean#L103) · [第 19 条 · 义务](行为规范001.lean#L252) · [第 20 条 · 加强工作](条文补录1701.lean#L116) · [第 21 条 · 会同分工核对](条文补录4401.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L256) · [第 23 条 · 义务](行为规范001.lean#L260) · [第 24 条 · 加强工作](条文补录1701.lean#L129) · [第 25 条 · 阶段义务](条文补录501.lean#L54) · [第 26 条 · 直接负责事项](条文补录801.lean#L146) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 28 条 · 义务](行为规范001.lean#L264) · [第 30 条 · 义务](行为规范001.lean#L268) · [第 31 条 · 责任转致核对](条文补录3301.lean#L82) · [第 32 条 · 罚款区间](条文补录001.lean#L350) · [第 33 条 · 罚款区间](条文补录001.lean#L363) · [第 34 条 · 罚款区间](数值规则.lean#L111) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 36 条 · 施行日](条文补录001.lean#L376) |
-| [肇庆市暴雨灾害防御条例](原文/肇庆市暴雨灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75fcc6447af6) | 49 | [第 2 条 · 地域和事项](条文补录301.lean#L301) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 7 条 · 义务](行为规范001.lean#L275) · [第 8 条 · 义务](行为规范001.lean#L279) · [第 9 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 10 条 · 办理程度核对](条文补录2501.lean#L52) · [第 11 条 · 层级履行核对](条文补录4701.lean#L118) · [第 12 条 · 组织活动](条文补录1701.lean#L142) · [第 13 条 · 义务](行为规范001.lean#L283) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 15 条 · 及时办理](条文补录1201.lean#L182) · [第 16 条 · 会同办理](条文补录1201.lean#L195) · [第 17 条 · 加强工作](条文补录1701.lean#L155) · [第 18 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 20 条 · 层级履行核对](条文补录4701.lean#L133) · [第 21 条 · 并列两项任务](条文补录1101.lean#L273) · [第 22 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 23 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 24 条 · 并列两项任务](条文补录1101.lean#L286) · [第 25 条 · 并列两项任务](条文补录1101.lean#L299) · [第 26 条 · 层级履行核对](条文补录4701.lean#L148) · [第 27 条 · 普遍禁止](条文补录701.lean#L131) · [第 28 条 · 并列三项任务](条文补录1101.lean#L312) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 30 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 33 条 · 阶段义务](条文补录501.lean#L67) · [第 34 条 · 条件义务](条文补录401.lean#L288) · [第 35 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 36 条 · 立即办理](条文补录1201.lean#L208) · [第 37 条 · 及时办理](条文补录1201.lean#L221) · [第 38 条 · 义务](行为规范001.lean#L287) · [第 39 条 · 阶段义务](条文补录501.lean#L80) · [第 40 条 · 阶段义务](条文补录501.lean#L93) · [第 41 条 · 推动职责核对](条文补录2801.lean#L169) · [第 42 条 · 为字限定与同案行为核对](条文补录8101.lean#L41) · [第 43 条 · 层级履行核对](条文补录4701.lean#L163) · [第 44 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 45 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 47 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 48 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [第 49 条 · 施行日](条文补录001.lean#L389) |
 | [肇庆市燃气管理条例](原文/肇庆市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed376773c7323) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 原则适用核对](条文补录3801.lean#L12) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L157) · [第 4 条 · 职责分工事项](条文补录801.lean#L161) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 6 条 · 条件义务](条文补录401.lean#L301) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L337) · [第 8 条 · 义务](行为规范001.lean#L294) · [第 9 条 · 义务](行为规范001.lean#L298) · [第 10 条 · 并列三项任务](条文补录1101.lean#L325) · [第 11 条 · 日数余量](条文补录001.lean#L402) · [第 12 条 · 并列义务](条文补录401.lean#L314) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 14 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 15 条 · 逐年办理](条文补录1201.lean#L234) · [第 16 条 · 规划方案核对](条文补录1401.lean#L130) · [第 17 条 · 日数余量](条文补录001.lean#L416) · [第 18 条 · 工作日数余量](条文补录001.lean#L432) · [第 19 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L302) · [第 21 条 · 分项义务](条文补录301.lean#L318) · [第 22 条 · 提前量](条文补录101.lean#L66) · [第 23 条 · 义务](行为规范001.lean#L306) · [第 24 条 · 义务](行为规范001.lean#L310) · [第 25 条 · 阶段义务](条文补录501.lean#L106) · [第 26 条 · 义务](行为规范001.lean#L314) · [第 27 条 · 任一情形](条文补录001.lean#L446) · [第 28 条 · 义务](行为规范001.lean#L318) · [第 29 条 · 条件义务](条文补录401.lean#L327) · [第 30 条 · 分项义务](条文补录301.lean#L338) · [第 31 条 · 办理程度核对](条文补录2501.lean#L65) · [第 32 条 · 分项禁止](条文补录301.lean#L358) · [第 33 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 34 条 · 分项禁止](条文补录301.lean#L385) · [第 35 条 · 分项义务](条文补录301.lean#L408) · [第 36 条 · 按项核对办理要求](条文补录9301.lean#L199) · [第 37 条 · 标准规范核对](条文补录1401.lean#L143) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 39 条 · 并列三项任务](条文补录1101.lean#L338) · [第 40 条 · 组织开展活动](条文补录1701.lean#L168) · [第 41 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 42 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 44 条 · 政策表述与资格](条文补录1901.lean#L237) · [第 45 条 · 清单义务适用](条文补录2001.lean#L41) · [第 46 条 · 向字限定与同案行为核对](条文补录8101.lean#L56) · [第 47 条 · 并列义务](条文补录401.lean#L340) · [第 48 条 · 阶段义务](条文补录501.lean#L119) · [第 49 条 · 罚款区间](条文补录001.lean#L462) · [第 50 条 · 罚款区间](条文补录001.lean#L475) · [第 51 条 · 罚款区间](条文补录001.lean#L488) · [第 52 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 53 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [54](施行日期.lean#L1) |
 | [肇庆市端砚石资源保护条例](原文/肇庆市端砚石资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a2067536a04928) | 23 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L426) · [第 3 条 · 并列原则核对](条文补录1401.lean#L156) · [第 4 条 · 义务](行为规范001.lean#L23) · [第 5 条 · 职责分工事项](条文补录801.lean#L176) · [第 6 条 · 义务](行为规范001.lean#L27) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 8 条 · 义务](行为规范001.lean#L31) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 10 条 · 按项核对明列禁止](条文补录9301.lean#L216) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 13 条 · 前件合读与禁止行为](条文补录15301.lean#L101) · [第 14 条 · 义务](行为规范001.lean#L39) · [第 15 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 16 条 · 并列行为核对](条文补录2301.lean#L124) · [第 17 条 · 按项核对明列禁止](条文补录9301.lean#L233) · [第 18 条 · 列举前两项禁止核对](条文补录6101.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L353) · [第 20 条 · 明列经办方与办理记录](条文补录14801.lean#L12) · [第 21 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 22 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 23 条 · 施行日](条文补录14201.lean#L70) |
 | [肇庆古城墙保护条例](原文/肇庆古城墙保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612830c6547454) | 待核 | — |

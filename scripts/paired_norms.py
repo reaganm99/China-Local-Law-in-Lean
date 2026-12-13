@@ -81,6 +81,49 @@ def dual_select(text):
         r=dual_parse(q)
         if r:return [r[0],q,list(map(len,r[3:]))]
 
+
+LINK_KINDS={'相邻行为分别核对'+TYPES[a]+'与'+TYPES[b] for a in TYPES for b in TYPES}
+KINDS.update(LINK_KINDS)
+LINK_IGNORE=re.compile(
+    '保护装置|配备.*器材|采集|警务|应急处置|危险作业|弹|暴恐|出警|防范措施|危险源|警报|警示装置|技术标准|防御|防治技术|火灾现场|救护技术|处置技术|生物防|隐蔽|操作技术|操作流程|人工繁育|救治|饲养技术|疾病诊治|治安防|处方|医疗技术|抢险救援|高危|预警|治疗方案|应急演练|射线|菌种|'
+    '从轻|判决|刑事|行政处罚|罚款|予以处罚|免除|免于|免予|下列|例外|不予|不必|无须|不应当|不得不|不可以|不再|是否|除外|不受.*限制|另有|本条第|所称|是指|视为|不适用|认为应当|认为必须|觉得|依法必须|允许必须|也可以不|依法应当.*的，|必须且|禁止性|属于.*范围的|依法享有|有权利|不得已|未按|拒不|称为|应当具有的|应当履行的|足以|应当知道|构成犯罪|不能|规定必须|有下列|应当承担的|未经.*批准的除外|下述|含义|未依|不履行|其中之一|的定义|方可|否则|是否|不宜|没有履行|不允许')
+def linked_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced,WORD
+    if not review_segment(q) or LINK_IGNORE.search(q):return
+    marks=list(WORD.finditer(q))
+    if len(marks)!=2 or any(m[0] not in OPS for m in marks):return
+    m,n=marks
+    sep=q.rfind('，',m.end(),n.start())
+    if sep<0:return
+    left,op,x=q[:m.start()],m[0],q[m.end():sep]
+    right,op2,y=q[sep+1:n.start()],n[0],q[n.end():-1]
+    if len(left)>145 or len(right)>77 or min(len(x),len(y))<3 or not any((left,right,x!=y)):return
+    if not all(balanced(z) for z in (left,right,x,y)):return
+    if not left and op not in ('不得','应当','必须'):return
+    if '但' in q and not (q.count('但')==1 and right.startswith('但')):return
+    for subj,w,s in ((left,op,x),(right,op2,y)):
+        if re.search(r'^(?:除|未经|以及|未|或|其他.*除外|若|为使|即使|若有|对其未|无|既不|不按|如果|不再|受委托的|为了|包括|申请人认为)|'
+                     r'未履行|明确要求|通知.*人|所称|说明|不履行|符合.*要求的|确定为|应该|规定应|要求其|认为|'
+                     r'(?:所有|明确|所|依据|向|委托|要求|自|从|规定|涉及|即|是否|属于|提请|告知|确认|督促|认定|准许|准予|的|未经|按|认为|根据|声明|应|为|其内容|通过|依照|经|未|无|非|与|或|、|和|不|因|有|以|责令|拒绝|包含|及|在|被|其对|对|享|具|持|拥|指|须|依法|由|公布|制止|禁止|必须|实行|要求|采用)$',subj):return
+        if re.search(r'^(?:[，。；、的或及且和]|是指|人|证|性|属|利人|事先经|由其决定|或者|无须|不再|不予|豁免|例外|除|于此|指出|不必|生效的)|'
+                     r'(?:[的和及或与、，]|时|后|前|期间|起|情况下|以外|之一|必须|之前|之后|内的|的范围|提出的|以上的|下列|从其|的情形|以上|等|期限内|为止|而|且|并|以后|之日起|除外|时候|的要求)$|'
+                     r'的，|时，|后，|前，|，(?:如|若|则|由|其|其他|除|另|但|其余|需|具体|还需|可以|相关部门|当事人|应|不再|未|经|属于|该|有关机关|市人民)|例外|不受|免除|但是|除外|尚未|的条件|已经具备|未经.*同意的',s):return
+        if w=='有权' and s.startswith(('利','人','证','机关','单位','组织','企业','属','使用权','有')):return
+        if w=='不得' and s.startswith('不'):return
+    if re.search('^(?:并经|在|通过|经其|或由|以|按照|依据|依照|如|若|自|对|报|适用|联合|向|凡|由|将|从|及|会同|除|对其|未经)',right):return
+    if right and len(right)>3 and not re.search('局$|处$|厅$|政府$|法院$|代表$|部门$|主人$|机构$|单位$|公司$|人$|机关$|使用者$|经营者$|组织$|会议$|委员会$|企业$|学校$|居民$|业主$|工作人员$|代表团$|主席团$|乡镇$|街道$|中心$|委员会$|双方$|一方$|其他组织$|用户$|主体$|本人$|家长$|银行$|机构$|村民$|公民$|劳动者$|办事处$|全体成员$',right):return
+    a,b=OPS[op],OPS[op2]
+    return '相邻行为分别核对'+TYPES[a]+'与'+TYPES[b],a,b,left,op,x,'，',right,op2,y
+
+def linked_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',x):
+        if len(TOKEN.findall(q))!=2 or x.count(q)!=1:continue
+        r=linked_parse(q)
+        if r:return [r[0],q,list(map(len,r[3:]))]
+
+
 INTRO='''import LocalLaw.PairedNorms
 
 /- 单独核实两个分句。共同主语、限定、前后阶段、对象和例外按同一事项完整补足，
@@ -94,7 +137,7 @@ open LocalLaw.PairedNorms
 
 '''
 def render_clause(tag,kind,quote):
-    typ,a,b,left,op,x,sep,right,op2,y=dual_parse(quote) if kind in DUAL_KINDS else parse(quote)
+    typ,a,b,left,op,x,sep,right,op2,y=linked_parse(quote) if kind in LINK_KINDS else dual_parse(quote) if kind in DUAL_KINDS else parse(quote)
     assert typ==kind and quote==left+op+x+sep+right+op2+y+quote[-1]
     u,v=ANS[a];w,z=ANS[b]
     return f'''def check_{tag} : Rule :=

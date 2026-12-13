@@ -679,6 +679,30 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = paired_norms.dual_select(text)
         elif model is enactment_purpose and kind in enactment_purpose.GOAL_KINDS:
             found = enactment_purpose.policy_goal_select(text)
+        elif model is application_routes and kind in application_routes.ROUTE_KINDS:
+            found = application_routes.route_select(text)
+        elif model is first_two_items and kind in first_two_items.CONTEXT_KINDS:
+            found = first_two_items.context_select(text)
+        elif model is scoped_acts and kind in scoped_acts.GROUP_ACT_KINDS:
+            found = scoped_acts.group_act_select(text)
+        elif model is consequence_checks and kind in consequence_checks.RESULT_KINDS:
+            found = consequence_checks.result_select(text)
+        elif model is duty_evidence and kind in duty_evidence.FRAME_KINDS:
+            found = duty_evidence.frame_select(text)
+        elif model is local_definitions and kind in local_definitions.LOCAL_TERM_KINDS:
+            found = local_definitions.local_term_select(text)
+        elif model is conditional_routes and kind in conditional_routes.FRAME_ROUTE_KINDS:
+            found = conditional_routes.frame_route_select(text)
+        elif model is item_reviews and kind in item_reviews.FIRST_KINDS:
+            found = item_reviews.first_item_select(text)
+        elif model is office_remits and kind in office_remits.OFFICIAL_KINDS:
+            found = office_remits.official_select(text)
+        elif model is paired_norms and kind in paired_norms.LINK_KINDS:
+            found = paired_norms.linked_select(text)
+        elif model is scoped_acts and kind in scoped_acts.CLAUSE_KINDS:
+            found = scoped_acts.clause_select(text)
+        elif model is policy_measures and kind in policy_measures.IMPLEMENT_KINDS:
+            found = policy_measures.implementation_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:
@@ -707,7 +731,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
                 segment += '-- 主体栏为原句直接限定的对象或事项。事项本身需要符合要求时，不据此指定负责机关。\n'
             if model is scoped_acts and kind in scoped_acts.LEAD_KINDS:
                 segment += '-- 前件与主体栏合读。以逗号结束的前件不推定主体，另核主体或事项归属、其余分支和例外。只检查所引分句。\n'
-            if model is scoped_acts and kind in scoped_acts.UNIT_KINDS:
+            if model is scoped_acts and kind in scoped_acts.UNIT_KINDS|scoped_acts.CLAUSE_KINDS:
                 segment += '-- 只核对所引行为，前置限定与主体合读。省略条件和主体、后续分支及例外须按原条核实。\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'
         else:

@@ -54,6 +54,45 @@ def select(text):
             found.append((info[1]=='direct',[info[0],q,list(map(len,info[2:]))]))
     if found:return min(found,key=lambda x:x[0])[1]
 
+# 整句的直接适用、排除及参照分支。其余各款的例外和限制由外部核实。
+ROUTE_LABEL={k:'独立分句的'+v for k,v in LABELS.items()}
+ROUTE_KINDS=set(ROUTE_LABEL.values())
+KINDS.update(ROUTE_KINDS)
+def route_parse(q):
+    from scoped_acts import balanced
+    if not balanced(q) or any(p.search(q) for p in (SKIP,EXTRA,FILTER)):return
+    if re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff“”]|\.mark|PAGE|http|�|[：:；;。]|应急处置|技术防范|警戒|安全检查|防空|实验|检疫|核酸|采集|标本|检测技术|生产工艺|养殖技术|技术操作|安防|军|武装|射击|枪|弹药|武器|爆炸|爆破|病原|基因|生物制品|传染|疫苗|感染|防控技术|有害生物|有害微生物|危险物质|血液|化验|诊疗|毒品|动物防疫|疫情|预警|监控|安检|设施防护|袭击|侦查|警用|警卫|暴力|军事|网络安全|除外|另有|所有权人除|参照适用|具体.*另行',q[:-1]):return
+    f,b=FRONT.fullmatch(q),BACK.fullmatch(q)
+    if f:
+        doc,rel,subject=f.groups()
+        modal=sep=extent=act=''
+        code='exclude' if rel=='不适用于' else 'direct'
+    elif b:
+        subject,sep,modal,rel,doc,extent,act=b.groups('')
+        if rel=='参照':
+            if not act or act=='进行':return
+            code='optional' if modal in ('可','可以') else 'byReference'
+        else:
+            if act or modal in ('可','可以','应','应当'):return
+            code='exclude' if rel=='不适用' else 'direct'
+    else:return
+    if len(subject)<4 or BAD_SUBJECT.search(subject) or re.search(r'先行|只有|暂缓|按照|，由|，不|，应|，则|是否|可否|，但|依照|认为|上款|有关规定|下述|^(?:除|但|其中|其他依照|如|若|关于|经|由|并|本条|本款|法律|法规|以上|上述|其余)|(?:[、，和或与不未非及]|暂不|可以|符合|同时|尚未|只能|另行|仍然|暂时|仅|无需|也可|原则上|优先|直接|不再|不得|建议|批复|允许|另|推荐|一并|不能|选择|免于|不予|准予|必须|依照|按照|应予)$',subject):return
+    loc=PLACE.match(subject)
+    area=loc[0] if loc else ''
+    matter=subject[len(area):]
+    if len(matter)<4 or not balanced(matter) or not balanced(area):return
+    if matter.startswith(('和','及','与','以及','，及','、','或者','外','不','而','但','或','除','，除','内外','范围外')):return
+    if area and re.search('区域外|区域以外|辖区外|境外|以外的|或者在|，在|以及在|和在|及在',matter):return
+    return ROUTE_LABEL[code],code,area,matter,sep,modal,rel,doc,extent,act
+
+def route_select(text):
+    if '适用' not in text and '参照' not in text:return
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[。；]',body):
+        if body.count(q)!=1:continue
+        r=route_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ApplicationRoutes
 
 /- 仅核对该分句指定的适用方式。先核实主体、事项、完整地域、版本、其他前提及例外。
@@ -67,7 +106,7 @@ open LocalLaw.ApplicationRoutes
 '''
 
 def render_clause(tag,kind,quote):
-    label,code,area,matter,_,_,_,doc,extent,act=parse(quote)
+    label,code,area,matter,_,_,_,doc,extent,act=route_parse(quote) if kind in ROUTE_KINDS else parse(quote)
     assert kind==label
     region='some "'+area+'"' if area else 'none'
     relevant=extent in ('的有关规定','有关规定','的相关规定','相关规定')

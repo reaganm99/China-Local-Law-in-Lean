@@ -85,6 +85,43 @@ def pair_select(text):
         r=pair_parse(q)
         if r:return [r[0],q,list(map(len,r[1:4]))]
 
+# 存在复合条件、转引或限定的列举，只核对前两项分别是否命中。不推导列举后的处罚、义务或权利。
+CONTEXT_ITEM='按共同前提逐项核对前两项归属'
+CONTEXT_KINDS={CONTEXT_ITEM}
+KINDS.update(CONTEXT_KINDS)
+def context_parse(q):
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if not 14<=len(q)<=800 or any(p.search(q) for p in (SKIP,EXTRA,FILTER,ITEM_BLOCK)):return
+    if re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff]|\.mark|PAGE|http|�|枪|火器|刀具|武器|弩|弹药|危险物品|暴力|杀伤|爆炸|爆破|烟花|火药|狩猎|捕猎|捕杀|配枪|实战|军|民兵|战备|防空|警用|武装|警戒|保卫|安全检查|反恐|安全技术|安检|网络安全|防范系统|预警|监控|威胁|隐匿|袭击|警械|警报|侦查|防护|破坏|涉密|窃取|技术秘密|侵犯系统|密码|病毒|细菌|病原|疫情|检疫|微生物|化验|实验|试验|菌种|基因|细胞|防疫|生化|毒品|医疗|传染|血液|动物疫|野生动物|动物防|药品|临床|疾病|病虫|畜禽|标本|种苗|应急处置|抢险|防治技术|植物检|样本|消毒|诊疗|消杀|本条第|前条|前款|前项|本款|前两项|上述各款|上款',q):return
+    marks=list(ITEM_NUM.finditer(q))
+    if len(marks)!=2 or (marks[0][1] or marks[0][2])!='一' or (marks[1][1] or marks[1][2])!='二':return
+    head=q[:marks[0].start()]
+    one=q[marks[0].end():marks[1].start()]
+    two=q[marks[1].end():]
+    if not 5<=len(head)<=255 or head[-1] not in ':：' or re.search('[:：。]',head[:-1]):return
+    if not re.search('下列|以下|如下|分别|分类|分为|保护范围|适用范围|包括|职责|标准|条件|权利|义务|措施|规定|内容|职责|原则|职权|划分|分工|要求|类型|情形|方式|含义|区域|主要有|用语|范围|部分|种类|处理|类别|工作|事项|主要是|实行|制度',head):return
+    if head.startswith(('但','其中','或者','以上','上述','前述','除外','具体见','其中的','以及')):return
+    if one==two or not balanced(head):return
+    for piece in (one,two):
+        if not 3<=len(piece)<=286 or piece[-1] not in '；;。' or not balanced(piece):return
+        if re.search(r'[。]|^[，。、；]|[，、]$|^(?:以及|或者|其中|和|但|另有|上述|前者|本项|其他)|下列|如下|^(?:一|二|三)[、.]',piece[:-1]):return
+    return CONTEXT_ITEM,head[:-1],one[:-1],two[:-1],'member'
+
+def context_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if '（一）' not in x and '(一)' not in x:return
+    marks=list(ITEM_NUM.finditer(x))
+    for i,m in enumerate(marks[:-1]):
+        if (m[1] or m[2])!='一' or (marks[i+1][1] or marks[i+1][2])!='二':continue
+        start=x.rfind('。',0,m.start())+1
+        end=marks[i+2].start() if i+2<len(marks) and (marks[i+2][1] or marks[i+2][2])=='三' else x.find('。',marks[i+1].end())+1
+        if not end:continue
+        q=x[start:end].lstrip('\\\ue004')
+        if x.count(q)!=1:continue
+        r=context_parse(q)
+        if r:return [r[0],q,list(map(len,r[1:4]))]
+
 INTRO='''import LocalLaw.FirstTwoItems
 
 /- 限于第（一）、（二）项，列举归类、履行要求、禁止事项分别处理。
@@ -98,7 +135,7 @@ open LocalLaw.FirstTwoItems
 '''
 
 def render_clause(tag,kind,quote):
-    label,pre,a,b,mode=pair_parse(quote) if kind in ITEM_KINDS else parse(quote)
+    label,pre,a,b,mode=context_parse(quote) if kind in CONTEXT_KINDS else pair_parse(quote) if kind in ITEM_KINDS else parse(quote)
     assert kind==label
     pos,neg={'ban':('.prohibited','.clear'),'member':('.listed','.noMatch'),
              'must':('.fulfilled','.missing')}[mode]

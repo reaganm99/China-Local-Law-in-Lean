@@ -121,6 +121,38 @@ def local_select(text):
         r=local_parse(q)
         if r:return [r[0],q,list(map(len,r[1:]))]
 
+
+IMPLEMENT_LABEL='制度和政策行动的记录与成效分核'
+IMPLEMENT_KINDS={IMPLEMENT_LABEL}
+KINDS.update(IMPLEMENT_KINDS)
+IMPLEMENT_VERB=re.compile('实行|施行|推行|建立健全|建立完善|建立|健全|完善|加强|支持|鼓励|提倡|倡导|推广|开展|推进|推动|设立|设有|坚持|遵循|贯彻|推行|深化|逐步实行|组织开展|加快|强化|完善|优化|普及|探索|扶持|实行统一|引导|提倡|实行分类|落实|制定|编制')
+def implementation_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced,WORD
+    if not review_segment(q) or WORD.search(q):return
+    if re.search('所称|是指|以下称|试验技术|警务|防治技术|发射|射程|机构备案|武力|防御|疫（菌）|技术标准|药品生产|杀虫|医药生产|病害|野生动物捕|猛兽|药品经营|诊治|采供血|浓度|安保|警报|技术防范|预警|执法装备|危险物|危险源|配制|制备|敏感信息|侦察|生物工程|种苗|操作流程|育种|技术操作|繁育|保护设施|布控|布设|技术方法|医务|防控措施|医疗救治|安全设施|临床|防控技术|技术规范|抢救|急救|装备|种子生产|救援技术|警备|化验|检测技术|隐蔽|检查站|应急处置|采集|优良品种|生产技术|实验|生物医药|试剂|下列|或者另有|前款|前项|本条第|行政处罚|责令|处分|罚款|禁止|依法追究|违反|未按|尚未|免予|免于|未依|不予|不再|不受|不能|另有|除外|另行|不履行|视为|确定为|未能|成立的|除.*外|，但|不得|之一|情形下|以外的|未经|是否|的，.*的，|经批准的|不符合|依法办理|从其规定|不适用|严禁|有权|立法目的|自公布|自本|本条例自|本规定自|本办法自|施行之日|关于|之日起',q):return
+    m=IMPLEMENT_VERB.search(q)
+    if not m:return
+    head,verb,act=q[:m.start()],m[0],q[m.end():-1]
+    if not balanced(head) or not balanced(act) or len(head)>158 or not 3<=len(act)<=211:return
+    if verb in ('施行','设有') or (not head and verb in ('制定','编制','设立','贯彻','落实')):return
+    if head and re.search('^(?:为|自|经|被|由|除|凡|从|因|未|依照|如|若|拟|只有|但是|或|没有|对于|是|已按|依本|依前|对未|审议|以|禁止|不|按照本|使用|提出|上述|向|协助|经由|不按|接受|要求|反对|提请)|'
+                         '实行|设立|组建|成立|申请|经批准|编制|制定|承担|确定|决定|负责|督促|支持|规定|通过|未|同意|违反|登记|保证|批准|视为|委托|执行|已经|要求|拒绝|允许|鼓励|报送|计划|听取|审查|适用|完成|不宜|所需|审议|命令|统一领导|引导|接受|有权|经办|解释|采用|检查|召集|讨论|规定|选举|主持|提出|用于|责成|属于|必须|有利于|'
+                         '(?:和|或|及|与|、|的|等|不|要|所|已|未|拟|有|于|以|从|及其|可|为|须|对|按|并|或|即|中由|包括|应|将|由|依法应|根据|按照|依靠|应予|予以|组织|共|有条件的)$',head):return
+    if head and verb not in ('实行','坚持','遵循','推行') and not AREA.fullmatch(head) and not head.endswith(('，','地方','部门','政府','机关','地区','委员会','本市','分区','单位','有关组织','全省','全市','区内','市区','学校','机构','企业','条例','系统','组织','统筹','联合','依法','有关部门','社会','共同','市县','各乡镇','街道办事处','园区','流域','组织','行业','组织和个人','公司','联席会议','议会','街道','县','本省','市','州','区','市辖区')):return
+    if re.search(r'^(?:[、和或，及与的]|办法|细则|期间|之后|以来|前|内容|工作由|条例|行为|单位|主体|机构由|的决定|的原则|有关.*要求的|条款|之前|区域内|项目的|项目由|有关的|本办法|本条例|本规定|规划的|本条)|'
+                 r'(?:[、和或，及与的]|以内|范围内|期间|之后|之前|以后|以下|时|前|后|依据|的意见|的申请|的建议|的行为|条件下|为准|负责人|的单位|为主的|权限内|依照|除外|之日|予以公布)$|'
+                 r'后，|前，|时，|的，|依法.*办理|等情形|除外|有下列|负责|由.*(?:实施|决定|办理|批准|确定|负责)|[（(].*以下称|依照.*办理|，(?:未经|其中|仍需|按照前|另|具体|需要|由|经|若|则|属于|依法由|其余|对其|请|本条|其他|如|当事人|并由|现|因|除|县级|市人民|可以|应|未|不得|在此|申请人)|在本.*施行|批准后|实施前|处以|自.*起施行|成立后|之前|的部门|的单位和个人|的组织|的机关|的机构|之日起|应予|适用范围|作出决定|决定是否|方可|才可|经.*批准|是由|是为了|的行为人|同时废止',act):return
+    return IMPLEMENT_LABEL,head,verb,'','',act
+
+def implementation_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',x):
+        if not IMPLEMENT_VERB.search(q) or x.count(q)!=1:continue
+        r=implementation_parse(q)
+        if r:return [r[0],q,list(map(len,r[1:]))]
+
+
 INTRO='''import LocalLaw.PolicyMeasures
 
 /- 只核对明列的工作措施。主体省略时，结合完整条文核实主体、权限、条件和例外。
@@ -135,8 +167,8 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    typ,head,verb,link,second,act=local_parse(quote) if kind in LOCAL_KINDS else parse(quote)
-    if kind in LOCAL_KINDS:
+    typ,head,verb,link,second,act=implementation_parse(quote) if kind in IMPLEMENT_KINDS else local_parse(quote) if kind in LOCAL_KINDS else parse(quote)
+    if kind in LOCAL_KINDS|IMPLEMENT_KINDS:
         assert head+verb+link+second+act+quote[-1]==quote
         head=head or "本分句适用的主体和语境，由原条文核定"
     assert typ==kind

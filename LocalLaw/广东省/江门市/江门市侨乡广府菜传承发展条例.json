@@ -1,0 +1,17 @@
+{
+  "title": "江门市侨乡广府菜传承发展条例",
+  "authority": "江门市人民代表大会常务委员会",
+  "version": "索引公布日 2023-04-11，施行日 2023-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818187c296200187f9005ab601eb",
+  "total": 21,
+  "articles": [
+    {
+      "number": 3,
+      "part": "传承发展原则",
+      "rule": "坚持政府引导、市场主导、公众参与、融合发展。",
+      "claim": "全部列明条件满足时，符合本模型。",
+      "theorem": "LocalLaw.«广东省».«江门市».«江门市侨乡广府菜传承发展条例».cuisineDevelopmentPrinciples",
+      "text": "第三条　侨乡广府菜传承发展坚持政府引导、市场主导、公众参与、融合发展的原则。"
+    }
+  ]
+}

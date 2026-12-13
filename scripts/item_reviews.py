@@ -85,6 +85,59 @@ def select(text):
 POS={'legislation':'legislativeMatter','agenda':'agendaMatter','task':'taskMatch','duty':'dutyMatch','role':'roleMatch','trigger':'reasonMatch','ban':'banMatch',
      'right':'rightMatch','option':'optionMatch','support':'supportMatch','include':'included','standard':'standardMatch'}
 
+
+FIRST_LABEL={k:'首项'+v.replace('按项','') for k,v in LABELS.items()}
+FIRST_KINDS=set(FIRST_LABEL.values())
+KINDS.update(FIRST_KINDS)
+def first_item_parse(q):
+    from duty_evidence import REVIEW_ONLY
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,FILTER,EXTRA
+    m=re.fullmatch(r'([^。：:]{5,248}[：:])(?:（一）|\(一\))([^。；;:：]{2,300})[；;。]',q)
+    if not m:return
+    head,item=m.groups()
+    if any(p.search(q) for p in (SKIP,FILTER,EXTRA)):return
+    if not all(balanced(x) for x in (head,item)):return
+    if REVIEW_ONLY.search(re.sub(r'[；;]','，',head[:-1])) or REVIEW_ONLY.search(item):return
+    if re.search('属于.*下列.*除外|不属于|未按下列|不得不|下列.*除外|前款|前条|前项|本条第|上款|但书|本款|前两款|以下情形除外|上述|下述各项|医疗救治|有毒物质|驾驶.*危险|检验技术|破坏.*设施|防御设施|预警|紧急处置|危害.*飞行安全|威胁|危害.*安全|毒物|毒气|易燃易爆|动物防|动物诊疗|医学检验|易爆物品|弹|特种器械|消防器材|防控措施|有毒有害物质|农药|繁育|猎杀|喷洒|捕获|采集|施药|监测设备|检验检测|处方|尸体|备战|破坏|警务|情报|防火设备|设备操作|装备器材|投放危险|操作流程|强制措施|生物防|高危|潜入|射程|试验操作|防暴|防疫技术|防治措施|检验规程|执勤|培养|药物剂量|治疗方法|捕捉|外来物种|通信设施|试验动物|威慑|隐蔽|隐匿|传输设备|猎物|保安|预防控制|抢救|生物医学|警示装置|试验场',q):return
+    if re.search(r'^(?:另有|但|其他|前述|或|及|其中|和|以上|以及|其余|其他情形)|[，、和与或及]$|下列|如下|[（(][一二三四五六七八九十0-9]+[)）]',item):return
+    if head.startswith(('前述','另有','其中','除','但','并且','或者','上述','其他情形','以下称','以上','未按下列')):return
+    mode=role(head)
+    if not mode or re.search(r'另有|除外|适用下列|其他规定|情节严重|或者有下列|不具有|不适用|有下列.*之一|按照下列.*处理|下列.*予以|违反本|不符合下列|在下列.*时|下列.*分工|之一的|较大损失|有下列.*情形|下列.*列入|下列单位|下列部门|下列人员|下列情形|下列事项.*应当|下列行为.*应当|下列.*必须|下列.*不得',head):
+        if not re.search(r'下列|如下|以下|职责|权利|项目|分为|规定|情形|含义|行为|用语|措施|范围|包括|分别|分类|工作|事项|条件|类型|职能|内容|方式|程序|任务|标准|原则',head):return
+        mode='include'
+    if mode in ('duty','task') and re.search('不得|禁止|可以|不应当|拒绝|不履行|不按照|违反|尚未|应当.*的$|未能|未按',item):mode='include'
+    if mode=='ban' and re.search('应当|不得|禁止|不应|可以|不予|必须',item):mode='include'
+    return FIRST_LABEL[mode],mode,head[:-1],[item],''
+
+def first_item_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in re.finditer(r'[：:](?:（一）|\(一\))[^。；;:：]+[；;。](?=(?:（二）|\(二\)))',x):
+        q=x[x.rfind('。',0,m.start())+1:m.end()].lstrip('\\\ue004')
+        if x.count(q)!=1:continue
+        r=first_item_parse(q)
+        if r:return [r[0],q,[len(r[2]),1,len(r[3][0])]]
+
+
+def first_item_render(tag,code,head,item):
+    mode='includeItem' if code=='include' else code
+    ok=POS[code]
+    return f'''-- 仅判断序号一，序号二及以后不在本节选中。编号越界不表示该项不存在。
+def check_{tag} : Rule :=
+  ⟨"{head}", .{mode}, ["{item}"]⟩
+theorem rule_{tag} (e : Evidence) :
+    review check_{tag} 1 e = positive check_{tag}.mode ↔
+    e.scope check_{tag}.heading = .yes ∧ e.linked = .yes ∧
+    ∃ s, itemAt check_{tag} 1 = some s ∧ e.applies 1 s = .yes ∧ e.established 1 s = .yes :=
+  positive_iff check_{tag} 1 e
+set_option maxRecDepth 4096 in
+example : tests check_{tag} =
+    [.badIndex, .badIndex, .{ok}, .{ok}, .{ok}, .{ok}, .{ok}, .outside,
+     .pending, .unrelated, .pending, .inapplicable, .pending, .pending] := by rfl
+example : review check_{tag} 1 ⟨fun _ => .yes, .yes, fun _ _ => .yes, fun _ _ => .no⟩ =
+    .notMatched := by rfl'''
+
+
 INTRO='''import LocalLaw.ItemReviews
 
 /- 对照引导语和原列顺序，仅核对指定的完整分项。适用主体、共同前提、例外、证据关联、
@@ -99,7 +152,10 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    label,code,head,items,_=parse(quote)
+    label,code,head,items,_=first_item_parse(quote) if kind in FIRST_KINDS else parse(quote)
+    if kind in FIRST_KINDS:
+        assert label==kind and len(items)==1
+        return first_item_render(tag,code,head,items[0])
     assert label==kind and '"' not in quote
     mode='includeItem' if code=='include' else code
     names=', '.join(f'"{s}"' for s in items)

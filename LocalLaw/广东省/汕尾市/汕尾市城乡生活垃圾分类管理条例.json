@@ -1,0 +1,17 @@
+{
+  "title": "汕尾市城乡生活垃圾分类管理条例",
+  "authority": "汕尾市人民代表大会常务委员会",
+  "version": "索引公布日 2026-10-14，施行日 2026-10-14",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a20b30eea565be",
+  "total": 33,
+  "articles": [
+    {
+      "number": 3,
+      "part": "生活垃圾管理的三个控制方向",
+      "rule": "城乡生活垃圾分类实行减量化、资源化、无害化控制和管理。",
+      "claim": "缺少无害化方向时，未涵盖条文所列全部三个控制方向。",
+      "theorem": "LocalLaw.«广东省».«汕尾市».«汕尾市城乡生活垃圾分类管理条例».omittingHarmlessnessLeavesIncompleteCoverage",
+      "text": "第三条　城乡生活垃圾分类管理遵循政府推动、城乡统筹、属地管理、全民参与、因地制宜、简便易行的原则，实行生活垃圾减量化、资源化、无害化控制和管理。"
+    }
+  ]
+}
