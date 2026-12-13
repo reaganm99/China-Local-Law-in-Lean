@@ -112,47 +112,9 @@ def province_page(prov, rows):
             + COVERAGE_NOTE + '\n\n' + COVERAGE_HEADER + '\n' + '\n'.join(rows) + '\n')
 
 
-# 统计含代码的行时，跳过字符串中的注释符号，允许块注释嵌套。
-LEAN_TOKEN = re.compile(r'/-|--|"(?:\\.|[^"\\])*"|«[^»]*»')
-BLOCK_TOKEN = re.compile(r'/-|-/')
-
-def lean_line_counts(text):
-    """返回物理行数和去除纯注释、空行后的估算代码行数。"""
-    lines = text.splitlines()
-    depth = code = 0
-    for line in lines:
-        if depth == 0 and '/-' not in line and '--' not in line:
-            code += bool(line.strip())
-            continue
-        start = 0
-        has_code = False
-        while start < len(line):
-            if depth:
-                token = BLOCK_TOKEN.search(line, start)
-                if not token:
-                    break
-                depth += 1 if token[0] == '/-' else -1
-            else:
-                token = LEAN_TOKEN.search(line, start)
-                if not token:
-                    has_code |= bool(line[start:].strip())
-                    break
-                has_code |= bool(line[start:token.start()].strip())
-                if token[0] == '--':
-                    break
-                if token[0] == '/-':
-                    depth = 1
-                else:
-                    has_code = True
-            start = token.end()
-        code += has_code
-    return len(lines), code
-
-
-def render_home(totals, region_table, provinces, cities, lean_size):
+def render_home(totals, region_table, provinces, cities):
     """首页与地区明细共用同一份登记统计。"""
     archived, countable, articles, formalized, rules, dates = totals
-    lean_files, lean_lines, code_lines = lean_size
     covered = rules + dates
 
     def progress(done, total):
@@ -167,7 +129,6 @@ def render_home(totals, region_table, provinces, cities, lean_size):
         links = [f'[{p}](LocalLaw/{p}/)' for p in ORDER if p.endswith(suffix)]
         groups.append(f'**{label}**　' + ' · '.join(links))
     return Path('scripts/home.md').read_text().format(
-        lean_files=lean_files, lean_lines=lean_lines, code_wan=round(code_lines / 10000),
         archived=archived, countable=countable, pending=archived-countable,
         formalized=formalized, articles=articles, covered=covered, rules=rules, dates=dates,
         article_progress=progress(covered, articles), law_progress=progress(formalized, archived),
@@ -264,17 +225,9 @@ def process():
         out[path] = ''.join('import '+m+'\n' for m in by_province[province])
         entrypoints.append(module(path))
     out[Path('LocalLaw.lean')] = ''.join('import '+m+'\n' for m in entrypoints)
-    existing = set(Path('LocalLaw').rglob('*.lean'))
-    require(existing-set(out)==handwritten|shared,'发现孤立 Lean 文件')
-    # 按本次生成的源码计数，含总入口，排除旧版备份和构建产物。
-    lean_files = existing | {p for p in out if p.suffix == '.lean'}
-    lean_lines = code_lines = 0
-    for f in lean_files:
-        source = f.read_text() if f in existing else ''
-        require(not re.search(r'\b(sorry|admit|axiom|native_decide)\b',source),f)
-        total, code = lean_line_counts(out.get(f, source))
-        lean_lines += total
-        code_lines += code
+    require(set(Path('LocalLaw').rglob('*.lean'))-set(out)==handwritten|shared,'发现孤立 Lean 文件')
+    for f in Path('LocalLaw').rglob('*.lean'):
+        require(not re.search(r'\b(sorry|admit|axiom|native_decide)\b',f.read_text()),f)
 
     grouped=defaultdict(list)
     for (city,title),row in inv.items():
@@ -335,8 +288,7 @@ def process():
     table.append(coverage_row('**合计**', (a,b,c,d,e,f)))
     provinces=sum(bool(stats([p])[4]) for p in ORDER)
     cities=sum(bool(stats([city])[4]) for city in dates)
-    lean_size = len(lean_files), lean_lines, code_lines
-    out[Path('README.md')]=render_home((a,b,c,d,e,f), table, provinces, cities, lean_size)
+    out[Path('README.md')]=render_home((a,b,c,d,e,f), table, provinces, cities)
     print(f'{len(regions)} 个地区，{a} 件归档法规，{c} 个可计条号，{d} 件已有形式化，{e} 条规则，{f} 条只判断何时开始施行')
     return out,names
 def main():
