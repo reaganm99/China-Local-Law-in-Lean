@@ -1,0 +1,30 @@
+import LocalLaw.PairedNorms
+
+/- 单独核实两个分句。共同主语、限定、前后阶段、对象和例外按同一事项完整补足，
+各自核实适用前提与行为事实，不能从前句的事实直接推出后句。义务、禁令、权利和可选行为分别解释。
+定理核对两种行为均有记录的条件，禁令下的发生表示命中禁令，权利未行使不能视为违反义务。
+不核算金额、期限及后续法律责任。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.PairedNorms
+
+/- 《柳州市公园广场条例》
+https://flk.npc.gov.cn/detail?id=ff808181813ca9990181482a3d4d3c94
+原文节选
+第十七条（节选）　政府管理的公园广场，产权单位对外出租公园广场配套商业设施时，应当事先征求公园广场管理机构的意见，签订的经营合同应当送公园广场管理机构备查。
+同句分段核对义务与义务
+-/
+def check_fdcc39418e9d_17 : Rule :=
+  ⟨⟨"政府管理的公园广场，产权单位对外出租公园广场配套商业设施时，", .duty, "事先征求公园广场管理机构的意见"⟩, ⟨"签订的经营合同", .duty, "送公园广场管理机构备查"⟩⟩
+theorem rule_fdcc39418e9d_17 (a b : Evidence) :
+    review check_fdcc39418e9d_17 a b =
+      (interpret check_fdcc39418e9d_17.first.mode .yes, interpret check_fdcc39418e9d_17.second.mode .yes) ↔
+      (a.applies check_fdcc39418e9d_17.first = .yes ∧ a.occurrence check_fdcc39418e9d_17.first = .yes) ∧
+      (b.applies check_fdcc39418e9d_17.second = .yes ∧ b.occurrence check_fdcc39418e9d_17.second = .yes) :=
+  review_iff check_fdcc39418e9d_17 a b
+example : tests check_fdcc39418e9d_17 =
+    [.performed, .absent, .absent, .performed, .pending, .pending, .outside, .outside,
+     .pending, .pending, .performed, .performed] := by rfl
+
+end LocalLaw.Supplement

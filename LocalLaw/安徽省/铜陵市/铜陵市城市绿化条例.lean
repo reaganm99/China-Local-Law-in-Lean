@@ -1,0 +1,51 @@
+import Std
+
+/- 《铜陵市城市绿化条例》
+铜陵市人民代表大会常务委员会 · 索引公布日 2018-07-02，施行日 2018-07-02
+https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0164cf390647063a
+-/
+
+namespace LocalLaw.«安徽省».«铜陵市».«铜陵市城市绿化条例»
+
+/- 原文
+第二十六条　城市规划区范围内的树木，不论其权属，不得擅自移植、砍伐。确需砍伐的，应当经城市绿化行政主管部门批准。
+因抢险救灾和处理突发事故确需移植、砍伐树木的，有关单位可以先行处置，但是应当及时报告城市绿化行政主管部门和绿地管理单位。
+在道路两侧及隔离带上种植树木、其他植物等，遮挡路灯、交通信号灯、交通标志，妨碍安全视距的，由公安机关交通管理部门依照《中华人民共和国道路交通安全法》的有关规定处理。
+-/
+
+/- 第一、二款城市规划区内树木砍伐的普通审批和应急报告。普通砍伐确有需要且须经城市绿化行政主管部门批准。有关单位因抢险救灾或处理突发事故确需砍伐时可先行处置，但须及时向城市绿化行政主管部门和绿地管理单位报告。 -/
+def FellingCompliant
+    (inPlanningArea necessary emergency relevantUnit approved reportedToAuthority reportedToManager : Bool) :
+    Prop :=
+  inPlanningArea = true →
+    necessary = true ∧
+      (if emergency && relevantUnit then reportedToAuthority = true ∧ reportedToManager = true
+       else approved = true)
+
+theorem emergency_felling_requires_management_report
+    (inPlanningArea necessary emergency relevantUnit approved reportedToAuthority reportedToManager : Bool)
+    (hArea : inPlanningArea = true) (hEmergency : emergency = true) (hUnit : relevantUnit = true)
+    (compliant : FellingCompliant inPlanningArea necessary emergency relevantUnit approved
+      reportedToAuthority reportedToManager) :
+    reportedToManager = true := by
+  have reports := (compliant hArea).2
+  simp [hEmergency, hUnit] at reports
+  exact reports.2
+
+example : FellingCompliant true true true true false true true := by
+  unfold FellingCompliant
+  decide
+
+example : ¬ FellingCompliant true true true true false true false := by
+  unfold FellingCompliant
+  decide
+
+example : FellingCompliant true true false true true false false := by
+  unfold FellingCompliant
+  decide
+
+example : ¬ FellingCompliant true true false true false true true := by
+  unfold FellingCompliant
+  decide
+
+end LocalLaw.«安徽省».«铜陵市».«铜陵市城市绿化条例»

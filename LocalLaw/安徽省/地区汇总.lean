@@ -1,8 +1,12 @@
 import LocalLaw.«安徽省».«亳州市».«亳州国家历史文化名城保护条例»
+import LocalLaw.«安徽省».«亳州市».«亳州市人民代表大会及其常务委员会立法程序规定»
+import LocalLaw.«安徽省».«亳州市».«亳州市住宅小区物业管理条例»
 import LocalLaw.«安徽省».«亳州市».«亳州市住宅电梯安全管理条例»
 import LocalLaw.«安徽省».«亳州市».«亳州市城市绿化条例»
 import LocalLaw.«安徽省».«亳州市».«亳州市城市道路交通秩序管理条例»
 import LocalLaw.«安徽省».«亳州市».«亳州市文明行为促进条例»
+import LocalLaw.«安徽省».«亳州市».«亳州市湿地保护条例»
+import LocalLaw.«安徽省».«亳州市».«亳州市爱国卫生条例»
 import LocalLaw.«安徽省».«亳州市».«数值规则»
 import LocalLaw.«安徽省».«亳州市».«施行日期»
 import LocalLaw.«安徽省».«亳州市».«条文补录001»
@@ -72,6 +76,9 @@ import LocalLaw.«安徽省».«亳州市».«条文补录9401»
 import LocalLaw.«安徽省».«亳州市».«条文补录9701»
 import LocalLaw.«安徽省».«亳州市».«行为规范001»
 import LocalLaw.«安徽省».«六安市».«六安市养犬管理条例»
+import LocalLaw.«安徽省».«六安市».«六安市文明行为促进条例»
+import LocalLaw.«安徽省».«六安市».«六安市物业管理条例»
+import LocalLaw.«安徽省».«六安市».«六安市饮用水水源环境保护条例»
 import LocalLaw.«安徽省».«六安市».«数值规则»
 import LocalLaw.«安徽省».«六安市».«施行日期»
 import LocalLaw.«安徽省».«六安市».«条文补录001»
@@ -146,7 +153,11 @@ import LocalLaw.«安徽省».«六安市».«条文补录9601»
 import LocalLaw.«安徽省».«六安市».«条文补录9701»
 import LocalLaw.«安徽省».«六安市».«条文补录9801»
 import LocalLaw.«安徽省».«六安市».«行为规范001»
+import LocalLaw.«安徽省».«合肥市».«合肥市中小学校学生人身伤害事故预防与处理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市全民健身场地设施条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市养犬管理条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市城市轨道交通条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市市政设施管理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市社会治安综合治理条例»
 import LocalLaw.«安徽省».«合肥市».«数值规则»
 import LocalLaw.«安徽省».«合肥市».«施行日期»
@@ -171,6 +182,11 @@ import LocalLaw.«安徽省».«合肥市».«条文补录11501»
 import LocalLaw.«安徽省».«合肥市».«条文补录1201»
 import LocalLaw.«安徽省».«合肥市».«条文补录12201»
 import LocalLaw.«安徽省».«合肥市».«条文补录12301»
+import LocalLaw.«安徽省».«合肥市».«条文补录12601»
+import LocalLaw.«安徽省».«合肥市».«条文补录12701»
+import LocalLaw.«安徽省».«合肥市».«条文补录12801»
+import LocalLaw.«安徽省».«合肥市».«条文补录12901»
+import LocalLaw.«安徽省».«合肥市».«条文补录13001»
 import LocalLaw.«安徽省».«合肥市».«条文补录1301»
 import LocalLaw.«安徽省».«合肥市».«条文补录1401»
 import LocalLaw.«安徽省».«合肥市».«条文补录1501»
@@ -257,7 +273,9 @@ import LocalLaw.«安徽省».«合肥市».«条文补录9701»
 import LocalLaw.«安徽省».«合肥市».«条文补录9801»
 import LocalLaw.«安徽省».«合肥市».«条文补录9901»
 import LocalLaw.«安徽省».«合肥市».«行为规范001»
+import LocalLaw.«安徽省».«安庆市».«安庆市优化营商环境条例»
 import LocalLaw.«安徽省».«安庆市».«安庆市住宅小区物业管理条例»
+import LocalLaw.«安徽省».«安庆市».«安庆市文明行为促进条例»
 import LocalLaw.«安徽省».«安庆市».«数值规则»
 import LocalLaw.«安徽省».«安庆市».«施行日期»
 import LocalLaw.«安徽省».«安庆市».«条文补录001»
@@ -330,6 +348,9 @@ import LocalLaw.«安徽省».«安庆市».«条文补录9601»
 import LocalLaw.«安徽省».«安庆市».«条文补录9701»
 import LocalLaw.«安徽省».«安庆市».«条文补录9901»
 import LocalLaw.«安徽省».«安庆市».«行为规范001»
+import LocalLaw.«安徽省».«宣城市».«宣城市传统村落保护条例»
+import LocalLaw.«安徽省».«宣城市».«宣城市住宅小区物业管理条例»
+import LocalLaw.«安徽省».«宣城市».«宣城市文明行为促进条例»
 import LocalLaw.«安徽省».«宣城市».«宣城市电梯安全管理条例»
 import LocalLaw.«安徽省».«宣城市».«数值规则»
 import LocalLaw.«安徽省».«宣城市».«施行日期»
@@ -343,6 +364,7 @@ import LocalLaw.«安徽省».«宣城市».«条文补录10901»
 import LocalLaw.«安徽省».«宣城市».«条文补录1101»
 import LocalLaw.«安徽省».«宣城市».«条文补录11201»
 import LocalLaw.«安徽省».«宣城市».«条文补录1201»
+import LocalLaw.«安徽省».«宣城市».«条文补录12701»
 import LocalLaw.«安徽省».«宣城市».«条文补录1301»
 import LocalLaw.«安徽省».«宣城市».«条文补录1401»
 import LocalLaw.«安徽省».«宣城市».«条文补录1501»
@@ -407,6 +429,10 @@ import LocalLaw.«安徽省».«宣城市».«条文补录9301»
 import LocalLaw.«安徽省».«宣城市».«条文补录9401»
 import LocalLaw.«安徽省».«宣城市».«条文补录9701»
 import LocalLaw.«安徽省».«宣城市».«行为规范001»
+import LocalLaw.«安徽省».«宿州市».«宿州市农村垃圾治理条例»
+import LocalLaw.«安徽省».«宿州市».«宿州市城镇绿化条例»
+import LocalLaw.«安徽省».«宿州市».«宿州市文明行为促进条例»
+import LocalLaw.«安徽省».«宿州市».«宿州市淮海战役红色资源保护条例»
 import LocalLaw.«安徽省».«宿州市».«宿州市非物质文化遗产保护规定»
 import LocalLaw.«安徽省».«宿州市».«数值规则»
 import LocalLaw.«安徽省».«宿州市».«施行日期»
@@ -422,6 +448,7 @@ import LocalLaw.«安徽省».«宿州市».«条文补录11201»
 import LocalLaw.«安徽省».«宿州市».«条文补录1201»
 import LocalLaw.«安徽省».«宿州市».«条文补录12401»
 import LocalLaw.«安徽省».«宿州市».«条文补录12501»
+import LocalLaw.«安徽省».«宿州市».«条文补录12701»
 import LocalLaw.«安徽省».«宿州市».«条文补录1301»
 import LocalLaw.«安徽省».«宿州市».«条文补录1401»
 import LocalLaw.«安徽省».«宿州市».«条文补录1501»
@@ -531,6 +558,11 @@ import LocalLaw.«安徽省».«本级».«条文补录12201»
 import LocalLaw.«安徽省».«本级».«条文补录12301»
 import LocalLaw.«安徽省».«本级».«条文补录12401»
 import LocalLaw.«安徽省».«本级».«条文补录12501»
+import LocalLaw.«安徽省».«本级».«条文补录12601»
+import LocalLaw.«安徽省».«本级».«条文补录12701»
+import LocalLaw.«安徽省».«本级».«条文补录12801»
+import LocalLaw.«安徽省».«本级».«条文补录12901»
+import LocalLaw.«安徽省».«本级».«条文补录13001»
 import LocalLaw.«安徽省».«本级».«条文补录1301»
 import LocalLaw.«安徽省».«本级».«条文补录1302»
 import LocalLaw.«安徽省».«本级».«条文补录1401»
@@ -651,6 +683,9 @@ import LocalLaw.«安徽省».«池州市».«条文补录11101»
 import LocalLaw.«安徽省».«池州市».«条文补录11201»
 import LocalLaw.«安徽省».«池州市».«条文补录1201»
 import LocalLaw.«安徽省».«池州市».«条文补录12201»
+import LocalLaw.«安徽省».«池州市».«条文补录12701»
+import LocalLaw.«安徽省».«池州市».«条文补录12901»
+import LocalLaw.«安徽省».«池州市».«条文补录13001»
 import LocalLaw.«安徽省».«池州市».«条文补录1301»
 import LocalLaw.«安徽省».«池州市».«条文补录1401»
 import LocalLaw.«安徽省».«池州市».«条文补录1501»
@@ -718,6 +753,8 @@ import LocalLaw.«安徽省».«池州市».«条文补录9401»
 import LocalLaw.«安徽省».«池州市».«条文补录9601»
 import LocalLaw.«安徽省».«池州市».«条文补录9701»
 import LocalLaw.«安徽省».«池州市».«条文补录9801»
+import LocalLaw.«安徽省».«池州市».«池州市住宅小区物业管理条例»
+import LocalLaw.«安徽省».«池州市».«池州市养犬管理条例»
 import LocalLaw.«安徽省».«池州市».«池州市古建筑保护条例»
 import LocalLaw.«安徽省».«池州市».«行为规范001»
 import LocalLaw.«安徽省».«淮北市».«数值规则»
@@ -736,6 +773,7 @@ import LocalLaw.«安徽省».«淮北市».«条文补录11201»
 import LocalLaw.«安徽省».«淮北市».«条文补录11701»
 import LocalLaw.«安徽省».«淮北市».«条文补录1201»
 import LocalLaw.«安徽省».«淮北市».«条文补录12401»
+import LocalLaw.«安徽省».«淮北市».«条文补录12901»
 import LocalLaw.«安徽省».«淮北市».«条文补录1301»
 import LocalLaw.«安徽省».«淮北市».«条文补录1401»
 import LocalLaw.«安徽省».«淮北市».«条文补录1501»
@@ -803,7 +841,10 @@ import LocalLaw.«安徽省».«淮北市».«条文补录9201»
 import LocalLaw.«安徽省».«淮北市».«条文补录9301»
 import LocalLaw.«安徽省».«淮北市».«条文补录9401»
 import LocalLaw.«安徽省».«淮北市».«条文补录9701»
+import LocalLaw.«安徽省».«淮北市».«淮北市文明行为促进条例»
 import LocalLaw.«安徽省».«淮北市».«淮北市电梯安全条例»
+import LocalLaw.«安徽省».«淮北市».«淮北市科技创新促进条例»
+import LocalLaw.«安徽省».«淮北市».«淮北市绿化条例»
 import LocalLaw.«安徽省».«淮北市».«行为规范001»
 import LocalLaw.«安徽省».«淮南市».«数值规则»
 import LocalLaw.«安徽省».«淮南市».«施行日期»
@@ -830,6 +871,9 @@ import LocalLaw.«安徽省».«淮南市».«条文补录12101»
 import LocalLaw.«安徽省».«淮南市».«条文补录12201»
 import LocalLaw.«安徽省».«淮南市».«条文补录12401»
 import LocalLaw.«安徽省».«淮南市».«条文补录12501»
+import LocalLaw.«安徽省».«淮南市».«条文补录12601»
+import LocalLaw.«安徽省».«淮南市».«条文补录12701»
+import LocalLaw.«安徽省».«淮南市».«条文补录12801»
 import LocalLaw.«安徽省».«淮南市».«条文补录1301»
 import LocalLaw.«安徽省».«淮南市».«条文补录1401»
 import LocalLaw.«安徽省».«淮南市».«条文补录1501»
@@ -911,6 +955,10 @@ import LocalLaw.«安徽省».«淮南市».«条文补录9501»
 import LocalLaw.«安徽省».«淮南市».«条文补录9601»
 import LocalLaw.«安徽省».«淮南市».«条文补录9701»
 import LocalLaw.«安徽省».«淮南市».«条文补录9901»
+import LocalLaw.«安徽省».«淮南市».«淮南市中小学校学生人身伤害事故预防与处理条例»
+import LocalLaw.«安徽省».«淮南市».«淮南市保护和奖励见义勇为人员条例»
+import LocalLaw.«安徽省».«淮南市».«淮南市养犬管理条例»
+import LocalLaw.«安徽省».«淮南市».«淮南市城市管理条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市电梯安全管理条例»
 import LocalLaw.«安徽省».«淮南市».«行为规范001»
 import LocalLaw.«安徽省».«滁州市».«数值规则»
@@ -928,6 +976,7 @@ import LocalLaw.«安徽省».«滁州市».«条文补录11201»
 import LocalLaw.«安徽省».«滁州市».«条文补录11301»
 import LocalLaw.«安徽省».«滁州市».«条文补录1201»
 import LocalLaw.«安徽省».«滁州市».«条文补录12501»
+import LocalLaw.«安徽省».«滁州市».«条文补录12701»
 import LocalLaw.«安徽省».«滁州市».«条文补录1301»
 import LocalLaw.«安徽省».«滁州市».«条文补录1401»
 import LocalLaw.«安徽省».«滁州市».«条文补录1501»
@@ -992,7 +1041,9 @@ import LocalLaw.«安徽省».«滁州市».«条文补录9301»
 import LocalLaw.«安徽省».«滁州市».«条文补录9501»
 import LocalLaw.«安徽省».«滁州市».«条文补录9701»
 import LocalLaw.«安徽省».«滁州市».«条文补录9901»
+import LocalLaw.«安徽省».«滁州市».«滁州市优化营商环境条例»
 import LocalLaw.«安徽省».«滁州市».«滁州市住宅小区物业管理条例»
+import LocalLaw.«安徽省».«滁州市».«滁州市琅琊山风景名胜区条例»
 import LocalLaw.«安徽省».«滁州市».«行为规范001»
 import LocalLaw.«安徽省».«芜湖市».«数值规则»
 import LocalLaw.«安徽省».«芜湖市».«施行日期»
@@ -1008,6 +1059,8 @@ import LocalLaw.«安徽省».«芜湖市».«条文补录11201»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1201»
 import LocalLaw.«安徽省».«芜湖市».«条文补录12401»
 import LocalLaw.«安徽省».«芜湖市».«条文补录12501»
+import LocalLaw.«安徽省».«芜湖市».«条文补录12601»
+import LocalLaw.«安徽省».«芜湖市».«条文补录12701»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1301»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1401»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1501»
@@ -1073,7 +1126,10 @@ import LocalLaw.«安徽省».«芜湖市».«条文补录9301»
 import LocalLaw.«安徽省».«芜湖市».«条文补录9401»
 import LocalLaw.«安徽省».«芜湖市».«条文补录9601»
 import LocalLaw.«安徽省».«芜湖市».«条文补录9701»
+import LocalLaw.«安徽省».«芜湖市».«芜湖市养犬管理条例»
+import LocalLaw.«安徽省».«芜湖市».«芜湖市文明行为促进条例»
 import LocalLaw.«安徽省».«芜湖市».«芜湖市电梯安全管理条例»
+import LocalLaw.«安徽省».«芜湖市».«芜湖铁画保护和发展条例»
 import LocalLaw.«安徽省».«芜湖市».«行为规范001»
 import LocalLaw.«安徽省».«蚌埠市».«数值规则»
 import LocalLaw.«安徽省».«蚌埠市».«施行日期»
@@ -1091,6 +1147,8 @@ import LocalLaw.«安徽省».«蚌埠市».«条文补录11201»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录12001»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1201»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录12501»
+import LocalLaw.«安徽省».«蚌埠市».«条文补录12701»
+import LocalLaw.«安徽省».«蚌埠市».«条文补录12801»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1301»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1501»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1601»
@@ -1157,6 +1215,7 @@ import LocalLaw.«安徽省».«蚌埠市».«条文补录9601»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录9701»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录9901»
 import LocalLaw.«安徽省».«蚌埠市».«蚌埠市电动自行车管理规定»
+import LocalLaw.«安徽省».«蚌埠市».«蚌埠市龙子湖景区条例»
 import LocalLaw.«安徽省».«蚌埠市».«行为规范001»
 import LocalLaw.«安徽省».«铜陵市».«数值规则»
 import LocalLaw.«安徽省».«铜陵市».«施行日期»
@@ -1173,6 +1232,8 @@ import LocalLaw.«安徽省».«铜陵市».«条文补录1101»
 import LocalLaw.«安徽省».«铜陵市».«条文补录11201»
 import LocalLaw.«安徽省».«铜陵市».«条文补录11801»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1201»
+import LocalLaw.«安徽省».«铜陵市».«条文补录12701»
+import LocalLaw.«安徽省».«铜陵市».«条文补录12801»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1301»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1401»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1501»
@@ -1241,6 +1302,9 @@ import LocalLaw.«安徽省».«铜陵市».«条文补录9701»
 import LocalLaw.«安徽省».«铜陵市».«条文补录9801»
 import LocalLaw.«安徽省».«铜陵市».«行为规范001»
 import LocalLaw.«安徽省».«铜陵市».«铜陵市住宅电梯安全管理条例»
+import LocalLaw.«安徽省».«铜陵市».«铜陵市养犬管理条例»
+import LocalLaw.«安徽省».«铜陵市».«铜陵市城市绿化条例»
+import LocalLaw.«安徽省».«铜陵市».«铜陵市文明行为促进条例»
 import LocalLaw.«安徽省».«阜阳市».«数值规则»
 import LocalLaw.«安徽省».«阜阳市».«施行日期»
 import LocalLaw.«安徽省».«阜阳市».«条文补录001»
@@ -1256,6 +1320,8 @@ import LocalLaw.«安徽省».«阜阳市».«条文补录1101»
 import LocalLaw.«安徽省».«阜阳市».«条文补录11201»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1201»
 import LocalLaw.«安徽省».«阜阳市».«条文补录12301»
+import LocalLaw.«安徽省».«阜阳市».«条文补录12701»
+import LocalLaw.«安徽省».«阜阳市».«条文补录13001»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1301»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1401»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1501»
@@ -1329,7 +1395,10 @@ import LocalLaw.«安徽省».«阜阳市».«条文补录9601»
 import LocalLaw.«安徽省».«阜阳市».«条文补录9701»
 import LocalLaw.«安徽省».«阜阳市».«条文补录9801»
 import LocalLaw.«安徽省».«阜阳市».«行为规范001»
+import LocalLaw.«安徽省».«阜阳市».«阜阳市优化营商环境条例»
+import LocalLaw.«安徽省».«阜阳市».«阜阳市养犬管理条例»
 import LocalLaw.«安徽省».«阜阳市».«阜阳市城镇燃气管理条例»
+import LocalLaw.«安徽省».«阜阳市».«阜阳市文明行为促进条例»
 import LocalLaw.«安徽省».«马鞍山市».«数值规则»
 import LocalLaw.«安徽省».«马鞍山市».«施行日期»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录001»
@@ -1348,6 +1417,8 @@ import LocalLaw.«安徽省».«马鞍山市».«条文补录11201»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1201»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录12301»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录12501»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录12601»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录12701»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1301»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1401»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1501»
@@ -1428,6 +1499,7 @@ import LocalLaw.«安徽省».«黄山市».«条文补录11301»
 import LocalLaw.«安徽省».«黄山市».«条文补录11501»
 import LocalLaw.«安徽省».«黄山市».«条文补录1201»
 import LocalLaw.«安徽省».«黄山市».«条文补录12201»
+import LocalLaw.«安徽省».«黄山市».«条文补录12701»
 import LocalLaw.«安徽省».«黄山市».«条文补录1301»
 import LocalLaw.«安徽省».«黄山市».«条文补录1401»
 import LocalLaw.«安徽省».«黄山市».«条文补录1501»

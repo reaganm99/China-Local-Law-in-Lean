@@ -1,0 +1,17 @@
+{
+  "title": "沈阳市水污染防治条例",
+  "authority": "沈阳市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-07，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a094e4af011711",
+  "total": 64,
+  "articles": [
+    {
+      "number": 36,
+      "part": "向水体排放含热废水时的水温保护要求",
+      "rule": "以有效措施、水温达标和避免危害为三个独立事实。",
+      "claim": "水温达标但未避免危害时，不满足本条所列要求。",
+      "theorem": "LocalLaw.«辽宁省».«沈阳市».«沈阳市水污染防治条例».thermalDischargeFailsIfHarmNotAvoided",
+      "text": "第三十六条　向水体排放含热废水，应当采取有效措施，保证水体的水温符合水生态环境质量标准，避免对珍稀濒危水生生物、水产资源造成危害。"
+    }
+  ]
+}
