@@ -54,3 +54,48 @@ example : ¬ terminatesDeliberation true true true false true := by
   decide
 
 end LocalLaw.«山西省».«朔州市».«朔州市人民代表大会代表议案的提出和处理办法»
+
+
+/- 《朔州市人民代表大会代表议案的提出和处理办法》
+朔州市人民代表大会 · 索引公布日 2019-06-05，施行日 2019-07-01
+https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747ae9dfd212c4
+-/
+
+namespace LocalLaw.«山西省».«朔州市».«朔州市人民代表大会代表议案的提出和处理办法».Extra3
+
+/- 原文
+第三条　代表提出议案是执行代表职务，参加行使国家权力的一项重要工作。
+处理代表议案，是有关机关或者机构的法定职责。
+-/
+
+/- 提出与处理的职责。代表提出议案属于履职并参与行使国家权力，有关机关或机构处理议案属于法定职责 -/
+inductive ProposalAction where
+  | memberSubmission | competentBodyHandling | unrelated
+def proposalRole : ProposalAction → Option (Bool × Bool × Bool)
+  | .memberSubmission => some (true, true, false)
+  | .competentBodyHandling => some (false, false, true)
+  | .unrelated => none
+theorem proposalRoles :
+    proposalRole .memberSubmission = some (true, true, false) ∧
+    proposalRole .competentBodyHandling = some (false, false, true) := by decide
+example : (proposalRole .memberSubmission).isSome = true := by decide
+example : (proposalRole .unrelated).isSome = false := by decide
+
+/- 原文
+第十三条　大会秘书处议案办公室既是大会秘书处的工作机构，又是议案审查委员会的办公室，承办代表议案的具体事宜。
+-/
+
+/- 议案办公室的机构属性和任务。议案办公室同时服务于秘书处和审查委员会并承办具体事宜 -/
+inductive OfficeFunction where
+  | secretariatWork | reviewCommitteeOffice | handleProposalDetails | finalConferenceDecision
+def assignedOfficeFunction : OfficeFunction → Bool
+  | .secretariatWork | .reviewCommitteeOffice | .handleProposalDetails => true
+  | .finalConferenceDecision => false
+theorem proposalOfficeMandates :
+    assignedOfficeFunction .secretariatWork = true ∧
+    assignedOfficeFunction .reviewCommitteeOffice = true ∧
+    assignedOfficeFunction .handleProposalDetails = true := by decide
+example : assignedOfficeFunction .handleProposalDetails = true := by decide
+example : assignedOfficeFunction .finalConferenceDecision = false := by decide
+
+end LocalLaw.«山西省».«朔州市».«朔州市人民代表大会代表议案的提出和处理办法».Extra3

@@ -71,3 +71,111 @@ example : (amount25 1 99999, amount25 1 100000, amount25 1 1000000, amount25 1 1
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国动物防疫法》办法»
+
+
+/- 《北京市实施《中华人民共和国动物防疫法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2024-07-26，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819150444501917e7e90a6745f
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国动物防疫法》办法».Extra1
+
+/- 原文
+第一条　为了实施《中华人民共和国动物防疫法》，结合本市实际情况，制定本办法。
+-/
+
+/- 制定依据。实施上位法并结合北京市实际 -/
+def animalMeasureBasis (implementsNationalLaw reflectsLocalConditions : Bool) : Bool :=
+  implementsNationalLaw && reflectsLocalConditions
+
+theorem animalMeasureBasisRequiresReflectsLocalConditions (implementsNationalLaw : Bool) :
+    animalMeasureBasis implementsNationalLaw false = false := by
+  simp [animalMeasureBasis]
+
+example : animalMeasureBasis true true = true := by decide
+example : animalMeasureBasis true false = false := by decide
+
+/- 原文
+第六条　鼓励社会力量参与动物防疫工作。支持单位和个人参与动物防疫的宣传教育、疫情报告、志愿服务和捐赠等活动。
+鼓励符合条件的行业协会、动物诊疗机构、专业实验室、执业兽医等单位和个人参与强制免疫、动物疫情应急处置、无害化处理、流浪犬猫的控制和处置等动物防疫工作，其中符合政府购买服务条件的，可以纳入政府购买服务指导性目录。
+-/
+
+/- 第一款社会参与。对单位或个人开展宣传教育、志愿服务和捐赠给予支持 -/
+def socialParticipationSupported (organization individual education volunteering donation : Bool) : Bool :=
+  (organization || individual) && (education || volunteering || donation)
+
+theorem individualVolunteeringSupported (organization education donation : Bool) :
+    socialParticipationSupported organization true education true donation = true := by
+  simp [socialParticipationSupported]
+
+example : socialParticipationSupported true false false false true = true := by decide
+example : socialParticipationSupported true false false false false = false := by decide
+
+/- 原文
+第十四条　本市对生猪、牛、羊、鸡、鸭实行定点屠宰、集中检疫。农村地区个人自宰自食的除外。
+-/
+
+/- 适用对象及农村例外。列举五类畜禽；农村个人自宰自食排除该条要求 -/
+inductive SlaughterSpecies where
+  | pig | cattle | sheep | chicken | duck | other
+
+def designatedSlaughterAndInspectionRequired (species : SlaughterSpecies)
+    (rural personalSelfSlaughter ownConsumption : Bool) : Bool :=
+  (match species with
+    | .pig | .cattle | .sheep | .chicken | .duck => true
+    | .other => false) &&
+  !(rural && personalSelfSlaughter && ownConsumption)
+
+theorem ruralPersonalConsumptionExempt (species : SlaughterSpecies) :
+    designatedSlaughterAndInspectionRequired species true true true = false := by
+  cases species <;> rfl
+
+example : designatedSlaughterAndInspectionRequired .duck true true false = true := by decide
+example : designatedSlaughterAndInspectionRequired .cattle true true true = false := by decide
+
+/- 原文
+第十七条　市农业农村部门按照国家规定，统筹考虑城市规划建设等情况，提出禁止家畜家禽活体交易的区域或者场所，报市人民政府批准后向社会公布。
+禁止携带家畜家禽活体乘坐公共电汽车、轨道交通车辆、道路客运车辆等公共交通工具，法律法规另有规定的除外。
+-/
+
+/- 区域公布与乘车例外。提出区域或场所后须经市政府批准方可公布；活体畜禽乘公共交通受禁，法律法规例外除外 -/
+def liveTradeAreaPublicationAllowed (proposedByAgricultureDepartment approvedByCity : Bool) : Bool :=
+  proposedByAgricultureDepartment && approvedByCity
+
+def liveAnimalTransitProhibited (liveLivestockOrPoultry publicTransit statutoryException : Bool) : Bool :=
+  liveLivestockOrPoultry && publicTransit && !statutoryException
+
+theorem statutoryTransportExceptionApplies (live transit : Bool) :
+    liveAnimalTransitProhibited live transit true = false := by
+  simp [liveAnimalTransitProhibited]
+
+example : liveTradeAreaPublicationAllowed true true = true := by decide
+example : liveTradeAreaPublicationAllowed true false = false := by decide
+example : liveAnimalTransitProhibited true true false = true := by decide
+example : liveAnimalTransitProhibited true true true = false := by decide
+
+/- 原文
+第十八条　动物展示、演出、比赛活动的举办者以及互动体验场所的经营者，应当在活动和经营场所显著位置公示依法取得的动物检疫证明、入境货物检验检疫证明和免疫证明，建立并执行免疫、消毒、无害化处理、疫情报告、应急预案等防疫制度。
+活动举办场所和经营场所的提供者应当对检疫证明、免疫证明等文件进行查验，督促活动举办者和经营者落实动物防疫要求。
+动物展示、演出、比赛活动的举办者，应当在活动举办五个工作日前向活动举办地的动物防疫部门报告。
+-/
+
+/- 证明公示、场所提供者文件查验及活动报送期限。用主体类别分配公示与核验职责；展示演出比赛举办者须向属地动物防疫部门提前至少五个工作日报告 -/
+def animalDocumentsDisplayRequired (organizer operator : Bool) : Bool :=
+  organizer || operator
+
+def animalDocumentsVerificationRequired (eventVenueProvider businessVenueProvider : Bool) : Bool :=
+  eventVenueProvider || businessVenueProvider
+
+def animalEventReportOk (organizer reportedToLocalDepartment : Bool) (workingDaysAhead : Nat) :
+    Bool :=
+  !organizer || (reportedToLocalDepartment && decide (5 ≤ workingDaysAhead))
+
+theorem fourWorkingDaysInsufficient (localReport : Bool) :
+    animalEventReportOk true localReport 4 = false := by
+  cases localReport <;> decide
+
+example : animalEventReportOk true true 5 = true := by decide
+example : animalEventReportOk true false 5 = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国动物防疫法》办法».Extra1

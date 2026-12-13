@@ -2,7 +2,7 @@
 
 [返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **19 件**。其中 18 件合计 **740 条**，1 件条数待核。已开始 18 件，含 705 条规则和 18 条施行日。
+候选 **19 件**。其中 18 件合计 **740 条**，1 件条数待核。已开始 18 件，含 715 条规则和 18 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,32 @@
 ### [舟山市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e114b985c58)
 
 索引公布日 2024-06-15，施行日 2024-06-15。
+
+> 第十一条　重点管理区内实行犬只狂犬病免疫和犬只准养登记制度。未经狂犬病免疫和准养登记，任何单位和个人不得饲养犬只。
+> 一般管理区内实行犬只狂犬病免疫制度。
+
+[第 11 条 · 分区免疫与登记制度 · 查看 Lean 形式化](舟山市养犬管理条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分区免疫与登记制度。重点管理区养犬须满足既有免疫和准养登记，一般管理区实行免疫制度 -/
+inductive DogManagementZone where
+  | priority | general
+def dogRequirementsMet (zone : DogManagementZone) (immunized registered : Bool) : Bool :=
+  match zone with
+  | .priority => immunized && registered
+  | .general => immunized
+theorem dogZoneRequirements (i r : Bool) :
+    (dogRequirementsMet .priority i r = true ↔ i = true ∧ r = true) ∧
+    (dogRequirementsMet .general i r = true ↔ i = true) := by
+  cases i <;> cases r <;> decide
+example : dogRequirementsMet .general true false = true := rfl
+example : dogRequirementsMet .priority true false = false := rfl
+```
+
+</details>
 
 > 第三十七条　违反本条例第十三条规定，饲养犬只超过限养数量的，由公安机关责令限期改正，每超养一只处一千元罚款；逾期未改正的，没收超养犬只。
 
@@ -416,6 +442,48 @@ example : advertisingOrSignRuleApplies false false true false false = false := b
 
 </details>
 
+> 第十三条　户外广告设置，应当符合户外广告设置专项规划和户外广告设置技术规范，不得有下列情形：
+> （一）利用交通安全设施、交通标志的；
+> （二）影响市政公共设施、交通安全设施、交通标志、消防设施、消防安全标志使用的，或者妨碍车辆等交通工具及行人通行的；
+> （三）在国家机关、文物保护单位、风景名胜区等建筑控制地带，或者市、县（区）人民政府禁止设置户外广告的区域设置的；
+> （四）妨碍生产或者居民正常生活，损害市容市貌或者影响他人对建（构）筑物合法使用的；
+> （五）超过建（构）筑物限高或者可能危及建（构）筑物安全的；
+> （六）法律、法规禁止的其他情形。
+> 不得在禁止设置户外广告的区域利用临街玻璃向外发布广告。
+
+[第 13 条 · 户外广告设置条件与临街玻璃禁令 · 查看 Lean 形式化](舟山市户外广告和招牌设置管理条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 户外广告设置条件与临街玻璃禁令。须同时符合专项规划和技术规范，且避开六类禁设情形；禁设区域的临街玻璃对外发布另受禁止 -/
+structure OutdoorAdAssessment where
+  planningCompliant : Bool
+  technicalCompliant : Bool
+  usesTrafficFacilityOrSign : Bool
+  interferesWithPublicFacilitiesOrPassage : Bool
+  prohibitedArea : Bool
+  publicOrPrivateInterference : Bool
+  exceedsHeightOrThreatensStructure : Bool
+  otherwiseProhibited : Bool
+def outdoorAdComplies (a : OutdoorAdAssessment) : Bool :=
+  a.planningCompliant && a.technicalCompliant &&
+    !(a.usesTrafficFacilityOrSign || a.interferesWithPublicFacilitiesOrPassage ||
+      a.prohibitedArea || a.publicOrPrivateInterference ||
+      a.exceedsHeightOrThreatensStructure || a.otherwiseProhibited)
+def outwardGlassAdBanned (prohibitedArea usesStreetFacingGlass publishesOutward : Bool) : Bool :=
+  prohibitedArea && usesStreetFacingGlass && publishesOutward
+theorem advertisingRestrictionsApply (a : OutdoorAdAssessment) (h : a.prohibitedArea = true) :
+    outdoorAdComplies a = false ∧ outwardGlassAdBanned a.prohibitedArea true true = true := by
+  simp [outdoorAdComplies, outwardGlassAdBanned, h]
+example : outdoorAdComplies ⟨true, true, false, false, false, false, false, false⟩ = true := rfl
+example : outdoorAdComplies ⟨true, true, false, false, false, true, false, false⟩ = false := rfl
+example : outwardGlassAdBanned false true true = false := rfl
+```
+
+</details>
+
 > 第十六条　大型户外广告设施设置许可由城市管理行政主管部门统一受理，城乡规划等相关部门并联审批。
 > 申请设置大型户外广告设施的单位和个人，应当向城市管理行政主管部门提出申请，并提交下列材料：
 > （一）设置申请表；
@@ -649,6 +717,37 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 索引公布日 2026-08-11，施行日 2026-08-15。
 
+> 第十一条　船舶污染物按照船舶垃圾、生活污水、含油污水、残油（油泥）、含有毒有害液体物质污水、废气、噪声进行分类管理。
+
+[第 11 条 · 船舶污染物分类 · 查看 Lean 形式化](舟山市港口船舶污染物管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 船舶污染物分类。按条文七类分别管理 -/
+inductive VesselWasteStream where
+  | garbage | domesticSewage | oilyWater | residualOil | harmfulLiquidWastewater | exhaust | noise
+inductive PollutionManagementCategory where
+  | garbage | domesticSewage | oilyWater | residualOil | harmfulLiquidWastewater | exhaust | noise
+  deriving DecidableEq
+def vesselPollutionCategory : VesselWasteStream → PollutionManagementCategory
+  | .garbage => .garbage
+  | .domesticSewage => .domesticSewage
+  | .oilyWater => .oilyWater
+  | .residualOil => .residualOil
+  | .harmfulLiquidWastewater => .harmfulLiquidWastewater
+  | .exhaust => .exhaust
+  | .noise => .noise
+theorem vesselWasteStreamsDistinct : Function.Injective vesselPollutionCategory := by
+  intro x y h
+  cases x <;> cases y <;> simp_all [vesselPollutionCategory]
+example : vesselPollutionCategory .noise = .noise := rfl
+example : vesselPollutionCategory .domesticSewage ≠ vesselPollutionCategory .oilyWater := by decide
+```
+
+</details>
+
 > 第二十七条　港口、码头、装卸站以及从事船舶修造的单位应当配备与其装卸货物种类和吞吐能力或者修造船舶能力相适应的船舶污染物接收设施，并使其处于良好状态。
 
 [第 27 条 · 港口、码头、装卸站以及船舶修造单位的接收设施 · 查看 Lean 形式化](舟山市港口船舶污染物管理条例.lean#L11)
@@ -700,9 +799,58 @@ example : PortDisclosure true true true false = false := by decide
 
 </details>
 
+> 第三十九条　本条例所称的船舶，不含军事船舶。
+
+[第 39 条 · 船舶定义排除项 · 查看 Lean 形式化](舟山市港口船舶污染物管理条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 船舶定义排除项。军事船舶不计入本条例所称船舶 -/
+def includedVessel (isVessel militaryVessel : Bool) : Bool :=
+  isVessel && !militaryVessel
+theorem militaryVesselExcluded (v : Bool) : includedVessel v true = false := by
+  cases v <;> rfl
+example : includedVessel true false = true := rfl
+example : includedVessel false false = false := rfl
+```
+
+</details>
+
 ### [舟山市烟花爆竹经营燃放管理规定](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e4416134b)
 
 索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第四条　应急管理部门负责烟花爆竹的安全生产监督管理，依法查处烟花爆竹经营活动中的违法行为。
+> 公安机关负责烟花爆竹的公共安全管理，依法查处烟花爆竹道路运输、燃放等活动中的违法行为，组织销毁、处置没收的烟花爆竹和生产经营单位弃置的废旧烟花爆竹。
+> 民政、生态环境、交通运输、文化和广电旅游体育、市场监管、综合行政执法、供销社等部门和单位，按照各自职责，共同做好烟花爆竹管理的相关工作。
+
+[第 4 条 · 主管部门与职责 · 查看 Lean 形式化](舟山市烟花爆竹经营燃放管理规定.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门与职责。区分应急管理、公安和其他各部门单位的法定分工，处置仅列作职责 -/
+inductive FireworkDuty where
+  | productionSupervision | businessEnforcement | publicSafety | roadEnforcement
+  | dischargeEnforcement | disposalResponsibility | supportingWork
+inductive FireworkAuthority where
+  | emergencyManagement | publicSecurity | supportingEntities
+  deriving DecidableEq
+def fireworkDutyAuthority : FireworkDuty → FireworkAuthority
+  | .productionSupervision | .businessEnforcement => .emergencyManagement
+  | .publicSafety | .roadEnforcement | .dischargeEnforcement | .disposalResponsibility => .publicSecurity
+  | .supportingWork => .supportingEntities
+theorem fireworkEnforcementAssigned :
+    fireworkDutyAuthority .businessEnforcement = .emergencyManagement ∧
+    fireworkDutyAuthority .dischargeEnforcement = .publicSecurity := ⟨rfl, rfl⟩
+example : fireworkDutyAuthority .supportingWork = .supportingEntities := rfl
+example : fireworkDutyAuthority .productionSupervision ≠ .publicSecurity := by decide
+```
+
+</details>
 
 > 第六条　从事烟花爆竹经营活动，应当取得烟花爆竹经营许可证，在核准的地点、时间经营。
 
@@ -721,6 +869,123 @@ theorem operationComplianceRequiresLicense (place time : Bool) :
 
 example : operationCompliance true true true = true := rfl
 example : operationCompliance true false true = false := rfl
+```
+
+</details>
+
+> 第七条　禁止在下列地点燃放烟花爆竹：
+> （一）不可移动文物的保护范围和建设控制地带、历史建筑保护范围内；
+> （二）医疗机构、幼儿园、中小学校、养老机构、儿童福利机构；
+> （三）易燃易爆物品、危险化学品生产、经营、储存单位和其他消防安全重点单位；
+> （四）军事设施保护区；
+> （五）山林、草场等重点防火区；
+> （六）输变电设施安全保护区内；
+> （七）车站、码头、飞机场等交通枢纽以及铁路线路安全保护区内；
+> （八）饮用水源保护区；
+> （九）高层建筑、商品交易市场、宗教活动场所、公墓区、停车场；
+> （十）法律法规以及市、县（区）人民政府规定的禁止燃放烟花爆竹的其他地点。
+> 禁止燃放烟花爆竹的地点，由公安机关组织有关单位设置明显的警示标志，有关单位应当落实并做好安全防范工作。
+
+[第 7 条 · 地点禁令与警示职责 · 查看 Lean 形式化](舟山市烟花爆竹经营燃放管理规定.lean#L81)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地点禁令与警示职责。按所列地点类别识别禁令，禁放地点触发公安机关组织设置警示标志及有关单位落实防范的义务 -/
+inductive FireworkSite where
+  | heritage | publicCareOrSchool | fireSafetyUnit | militaryProtection
+  | firePreventionArea | electricalProtection | transportProtection
+  | waterSourceProtection | buildingMarketWorshipCemeteryParking | otherDesignated
+  | unlisted
+def siteProhibitsDischarge : FireworkSite → Bool
+  | .unlisted => false
+  | _ => true
+def siteWarningDuties (site : FireworkSite) : Bool × Bool :=
+  if siteProhibitsDischarge site then (true, true) else (false, false)
+theorem listedSiteTriggersDuties (site : FireworkSite) (h : site ≠ .unlisted) :
+    siteProhibitsDischarge site = true ∧ siteWarningDuties site = (true, true) := by
+  cases site <;> simp_all [siteProhibitsDischarge, siteWarningDuties]
+example : siteWarningDuties .heritage = (true, true) := rfl
+example : siteWarningDuties .unlisted = (false, false) := rfl
+```
+
+</details>
+
+> 第八条　在重污染天气预警期间，根据应急需要禁止燃放烟花爆竹。
+
+[第 8 条 · 预警禁令 · 查看 Lean 形式化](舟山市烟花爆竹经营燃放管理规定.lean#L113)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预警禁令。重污染天气预警期间按应急需要实施禁令 -/
+def alertDischargeBan (heavyPollutionAlert emergencyNeed : Bool) : Bool :=
+  heavyPollutionAlert && emergencyNeed
+theorem alertBanConditions (a n : Bool) :
+    alertDischargeBan a n = true ↔ a = true ∧ n = true := by
+  cases a <;> cases n <;> decide
+example : alertDischargeBan true true = true := rfl
+example : alertDischargeBan true false = false := rfl
+```
+
+</details>
+
+> 第九条　除本规定第七条、第八条禁止燃放烟花爆竹的地点、时间以外，市、县（区）人民政府可以划定限制燃放烟花爆竹的区域。
+> 在限制燃放烟花爆竹的区域内，除下列情形外，任何单位和个人不得燃放烟花爆竹：
+> （一）农历除夕至正月初五、正月十四至正月十五期间燃放烟花爆竹的；
+> （二）因重大传统节日、重要民俗活动、重大公共活动，市、县（区）人民政府决定举办焰火晚会或者其他大型焰火燃放活动的。
+
+[第 9 条 · 限放划定权限与例外 · 查看 Lean 形式化](舟山市烟花爆竹经营燃放管理规定.lean#L126)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限放划定权限与例外。市、县（区）人民政府可在第七、八条禁放地点和时间之外划定限放区，例外包括指定农历期间及政府决定举办的规定活动 -/
+inductive DesignatingAuthority where
+  | cityGovernment | countyOrDistrictGovernment | other
+def mayDesignateRestrictedZone (authority : DesignatingAuthority) (siteBanned timeBanned : Bool) : Bool :=
+  match authority with
+  | .cityGovernment | .countyOrDistrictGovernment => !siteBanned && !timeBanned
+  | .other => false
+def lunarDischargeException (month day : Nat) (newYearsEve : Bool) : Bool :=
+  newYearsEve || (month == 1 && ((1 ≤ day && day ≤ 5) || (14 ≤ day && day ≤ 15)))
+def restrictedDischargeBan (siteBanned timeBanned restricted lunarPeriod qualifyingEvent governmentDecision : Bool) : Bool :=
+  siteBanned || timeBanned || (restricted && !(lunarPeriod || (qualifyingEvent && governmentDecision)))
+theorem restrictedZoneExceptionsPreserveBan (s t r l e g : Bool) :
+    restrictedDischargeBan s t r l e g = false ↔
+      s = false ∧ t = false ∧ (r = false ∨ l = true ∨ (e = true ∧ g = true)) := by
+  cases s <;> cases t <;> cases r <;> cases l <;> cases e <;> cases g <;> decide
+example : restrictedDischargeBan false false true (lunarDischargeException 1 15 false) false false = false := rfl
+example : restrictedDischargeBan false false true (lunarDischargeException 1 16 false) true false = true := rfl
+example : mayDesignateRestrictedZone .countyOrDistrictGovernment false false = true := rfl
+example : mayDesignateRestrictedZone .cityGovernment false true = false := rfl
+```
+
+</details>
+
+> 第十一条　鼓励村（居）民委员会和住宅小区业主大会，根据国家、省以及本规定，依法将本区域内燃放烟花爆竹的地点、时间和种类、规格纳入村规民约、居民公约等，并做好燃放安全提醒和风险防范工作。
+
+[第 11 条 · 自治纳入与提醒 · 查看 Lean 形式化](舟山市烟花爆竹经营燃放管理规定.lean#L153)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治纳入与提醒。鼓励村（居）民委员会与业主大会依法在本区域规范中纳入燃放地点、时间、种类及规格，并做好提醒和防范 -/
+inductive CommunityBody where
+  | villageOrResidentsCommittee | ownersAssembly | other
+def encouragedCommunityWork (body : CommunityBody) (withinArea lawful : Bool) : Bool :=
+  match body with
+  | .villageOrResidentsCommittee | .ownersAssembly => withinArea && lawful
+  | .other => false
+theorem communityScopeAndLawfulness (b : CommunityBody) (a l : Bool) :
+    encouragedCommunityWork b a l = true ↔ b ≠ .other ∧ a = true ∧ l = true := by
+  cases b <;> cases a <;> cases l <;> simp [encouragedCommunityWork]
+example : encouragedCommunityWork .ownersAssembly true true = true := rfl
+example : encouragedCommunityWork .villageOrResidentsCommittee false true = false := rfl
 ```
 
 </details>
@@ -751,6 +1016,28 @@ theorem noticeRequiredForCoveredServices :
 
 example : noticeRequired .funeral true = true := rfl
 example : noticeRequired .wedding false = false := rfl
+```
+
+</details>
+
+> 第十三条　任何单位和个人均有权劝阻或者举报非法经营、燃放烟花爆竹的行为。
+
+[第 13 条 · 劝阻与举报权 · 查看 Lean 形式化](舟山市烟花爆竹经营燃放管理规定.lean#L170)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 劝阻与举报权。单位和个人均有权对违法经营或违法燃放予以劝阻或者举报 -/
+inductive FireworkObserver where
+  | organization | individual
+def fireworkInterventionRights (_observer : FireworkObserver) (illegalBusiness illegalDischarge : Bool) : Bool × Bool :=
+  if illegalBusiness || illegalDischarge then (true, true) else (false, false)
+theorem fireworkReportingRights (o : FireworkObserver) (b d : Bool) :
+    fireworkInterventionRights o b d = (true, true) ↔ b = true ∨ d = true := by
+  cases o <;> cases b <;> cases d <;> decide
+example : fireworkInterventionRights .individual false true = (true, true) := rfl
+example : fireworkInterventionRights .organization false false = (false, false) := rfl
 ```
 
 </details>
@@ -1009,18 +1296,18 @@ example : qualifiesForTemporaryEntry true true false = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [舟山市养犬管理条例](原文/舟山市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e114b985c58) | 50 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 4 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 5 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [第 7 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 9 条 · 明示途径核对](条文补录2701.lean#L12) · [第 10 条 · 并列行为核对](条文补录2301.lean#L12) · [第 12 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L11) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 14 条 · 并列两项任务](条文补录1101.lean#L13) · [第 15 条 · 日数余量](条文补录001.lean#L14) · [第 16 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 社会公开](条文补录1201.lean#L13) · [第 18 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 19 条 · 日数余量](条文补录001.lean#L27) · [第 20 条 · 日数余量](条文补录001.lean#L41) · [第 21 条 · 鼓励事项](条文补录1501.lean#L12) · [第 22 条 · 及时办理](条文补录1201.lean#L26) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 24 条 · 分项义务](条文补录301.lean#L14) · [第 25 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L12) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 27 条 · 立即办理](条文补录1201.lean#L39) · [第 28 条 · 并列义务](条文补录401.lean#L15) · [第 29 条 · 条件义务](条文补录401.lean#L28) · [第 30 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 32 条 · 分项义务](条文补录301.lean#L40) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 34 条 · 数量下限](条文补录101.lean#L13) · [第 35 条 · 法律法规转致](条文补录1001.lean#L13) · [第 36 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [37](舟山市养犬管理条例.lean#L11) · [第 38 条 · 罚款区间](条文补录001.lean#L59) · [第 39 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 40 条 · 罚款区间](条文补录001.lean#L72) · [第 41 条 · 限期指令核对](条文补录2601.lean#L12) · [第 42 条 · 罚款区间](条文补录001.lean#L86) · [第 43 条 · 罚款区间](条文补录001.lean#L108) · [第 44 条 · 罚款区间](条文补录001.lean#L121) · [第 45 条 · 罚款区间](条文补录001.lean#L134) · [46](舟山市养犬管理条例.lean#L26) · [第 47 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 48 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 49 条 · 期限余量](数值规则.lean#L11) · [第 50 条 · 施行日](条文补录14202.lean#L14) |
+| [舟山市养犬管理条例](原文/舟山市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e114b985c58) | 50 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 4 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 5 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [第 7 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 9 条 · 明示途径核对](条文补录2701.lean#L12) · [第 10 条 · 并列行为核对](条文补录2301.lean#L12) · [11](舟山市养犬管理条例.lean#L66) · [第 12 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L11) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 14 条 · 并列两项任务](条文补录1101.lean#L13) · [第 15 条 · 日数余量](条文补录001.lean#L14) · [第 16 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 社会公开](条文补录1201.lean#L13) · [第 18 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 19 条 · 日数余量](条文补录001.lean#L27) · [第 20 条 · 日数余量](条文补录001.lean#L41) · [第 21 条 · 鼓励事项](条文补录1501.lean#L12) · [第 22 条 · 及时办理](条文补录1201.lean#L26) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 24 条 · 分项义务](条文补录301.lean#L14) · [第 25 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L12) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 27 条 · 立即办理](条文补录1201.lean#L39) · [第 28 条 · 并列义务](条文补录401.lean#L15) · [第 29 条 · 条件义务](条文补录401.lean#L28) · [第 30 条 · 条件义务](条文补录401.lean#L41) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 32 条 · 分项义务](条文补录301.lean#L40) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 34 条 · 数量下限](条文补录101.lean#L13) · [第 35 条 · 法律法规转致](条文补录1001.lean#L13) · [第 36 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [37](舟山市养犬管理条例.lean#L11) · [第 38 条 · 罚款区间](条文补录001.lean#L59) · [第 39 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 40 条 · 罚款区间](条文补录001.lean#L72) · [第 41 条 · 限期指令核对](条文补录2601.lean#L12) · [第 42 条 · 罚款区间](条文补录001.lean#L86) · [第 43 条 · 罚款区间](条文补录001.lean#L108) · [第 44 条 · 罚款区间](条文补录001.lean#L121) · [第 45 条 · 罚款区间](条文补录001.lean#L134) · [46](舟山市养犬管理条例.lean#L26) · [第 47 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 48 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 49 条 · 期限余量](数值规则.lean#L11) · [第 50 条 · 施行日](条文补录14202.lean#L14) |
 | [舟山市制定地方性法规条例](原文/舟山市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905e118f7b573d) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L26) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L38) · [第 6 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 7 条 · 条件义务](条文补录401.lean#L54) · [第 8 条 · 条件义务](条文补录401.lean#L67) · [第 9 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 11 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 12 条 · 条件义务](条文补录401.lean#L80) · [第 13 条 · 邀请职责核对](条文补录2801.lean#L13) · [第 14 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 15 条 · 派员职责核对](条文补录2801.lean#L26) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 17 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 18 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 19 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 20 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 22 条 · 过半数](条文补录101.lean#L28) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 25 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 26 条 · 条件许可行为](条文补录901.lean#L12) · [第 27 条 · 条件义务](条文补录401.lean#L93) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [29](舟山市制定地方性法规条例.lean#L11) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 31 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 33 条 · 派员职责核对](条文补录2801.lean#L39) · [第 34 条 · 邀请职责核对](条文补录2801.lean#L52) · [第 35 条 · 数量下限](条文补录101.lean#L41) · [第 36 条 · 报告报送要求](条文补录2401.lean#L11) · [第 37 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 38 条 · 条件义务](条文补录401.lean#L106) · [第 39 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 40 条 · 过半数](条文补录101.lean#L54) · [第 41 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 42 条 · 可选决策程序](条文补录3101.lean#L54) · [第 43 条 · 可选办理方式](条文补录3101.lean#L68) · [第 44 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 45 条 · 报告报送要求](条文补录2401.lean#L24) · [第 46 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 47 条 · 及时办理](条文补录1201.lean#L52) · [48](舟山市制定地方性法规条例.lean#L25) · [第 49 条 · 期限余量](数值规则.lean#L24) · [第 50 条 · 清单义务适用](条文补录2001.lean#L13) · [第 51 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 52 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 53 条 · 条件义务](条文补录401.lean#L119) · [第 54 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 55 条 · 主体许可行为](条文补录901.lean#L25) · [第 56 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 57 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 58 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 59 条 · 义务](行为规范001.lean#L42) · [第 60 条 · 可选决策程序](条文补录3101.lean#L82) · [第 61 条 · 过半数](条文补录101.lean#L69) · [第 62 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 63 条 · 施行日](条文补录14202.lean#L28) |
 | [舟山市国家级海洋特别保护区管理条例](原文/舟山市国家级海洋特别保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951ad50181b8cc427469f4) | 46 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 6 条 · 并列义务](条文补录401.lean#L132) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 8 条 · 义务](行为规范001.lean#L49) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 11 条 · 主体许可行为](条文补录901.lean#L38) · [第 12 条 · 报批后两项程序核对](条文补录15001.lean#L12) · [第 13 条 · 禁止行为](条文补录001.lean#L148) · [第 14 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 15 条 · 完整前件与指定办理分支](条文补录13201.lean#L11) · [第 16 条 · 规定要求核对](条文补录1401.lean#L13) · [第 17 条 · 规定要求核对](条文补录1401.lean#L26) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L26) · [19](舟山市国家级海洋特别保护区管理条例.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L53) · [第 21 条 · 义务](行为规范001.lean#L57) · [第 22 条 · 义务](行为规范001.lean#L61) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 25 条 · 符合要求核对](条文补录3801.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L65) · [第 27 条 · 行动优先性核对](条文补录2501.lean#L39) · [第 28 条 · 义务](行为规范001.lean#L69) · [第 29 条 · 分项义务](条文补录301.lean#L60) · [第 30 条 · 阶段义务](条文补录501.lean#L15) · [31](舟山市国家级海洋特别保护区管理条例.lean#L28) · [第 32 条 · 期限余量](数值规则.lean#L37) · [第 33 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 34 条 · 明示途径核对](条文补录2701.lean#L25) · [第 35 条 · 征求职责核对](条文补录2801.lean#L65) · [第 36 条 · 并列三项任务](条文补录1101.lean#L26) · [第 37 条 · 责任转致核对](条文补录3301.lean#L12) · [第 38 条 · 罚款区间](条文补录001.lean#L167) · [第 39 条 · 倍数罚款](条文补录101.lean#L87) · [第 40 条 · 罚款区间](条文补录001.lean#L180) · [第 41 条 · 罚款区间](条文补录001.lean#L195) · [第 42 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 43 条 · 任一情形](条文补录001.lean#L210) · [第 45 条 · 可选行为记录](条文补录9901.lean#L12) · [第 46 条 · 施行日](条文补录14202.lean#L45) |
 | [舟山市城市绿化条例](原文/舟山市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b751ee2364a) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L76) · [第 5 条 · 义务](行为规范001.lean#L80) · [第 6 条 · 义务](行为规范001.lean#L84) · [第 7 条 · 规定要求核对](条文补录1401.lean#L39) · [8](舟山市城市绿化条例.lean#L11) · [第 9 条 · 清单义务适用](条文补录2001.lean#L27) · [10](舟山市城市绿化条例.lean#L31) · [第 11 条 · 条件义务](条文补录401.lean#L145) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 13 条 · 义务](行为规范001.lean#L88) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 15 条 · 数量下限](条文补录101.lean#L101) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 17 条 · 并列义务](条文补录401.lean#L158) · [第 18 条 · 可选行为记录](条文补录9901.lean#L31) · [第 19 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 20 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 21 条 · 阶段义务](条文补录501.lean#L28) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 23 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 24 条 · 并列义务](条文补录401.lean#L171) · [第 25 条 · 周期办理](条文补录1201.lean#L65) · [第 26 条 · 禁止](行为规范001.lean#L92) · [第 27 条 · 禁止](行为规范001.lean#L96) · [第 28 条 · 条件义务](条文补录401.lean#L184) · [第 29 条 · 期限余量](数值规则.lean#L56) · [第 30 条 · 工作日数余量](条文补录001.lean#L227) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 32 条 · 禁止行为](条文补录001.lean#L240) · [第 33 条 · 义务](行为规范001.lean#L100) · [第 34 条 · 义务](行为规范001.lean#L104) · [第 35 条 · 法律法规转致](条文补录1001.lean#L26) · [第 36 条 · 罚款区间](条文补录001.lean#L261) · [第 37 条 · 罚款区间](条文补录001.lean#L274) · [第 38 条 · 倍数罚款](条文补录101.lean#L114) · [第 39 条 · 罚款区间](条文补录001.lean#L287) · [第 40 条 · 倍数罚款](条文补录101.lean#L128) · [第 41 条 · 罚款区间](条文补录001.lean#L300) · [第 42 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 43 条 · 施行日](条文补录14202.lean#L59) |
 | [舟山市客运出租汽车管理条例](原文/舟山市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dce16afc23094) | 32 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L81) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 支持事项](条文补录1501.lean#L26) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 8 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 10 条 · 条件义务](条文补录401.lean#L197) · [第 11 条 · 标准规范核对](条文补录1401.lean#L52) · [第 12 条 · 列举情形之一](条文补录301.lean#L98) · [第 13 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 14 条 · 明示必要前提与行为顺序](条文补录23301.lean#L8) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [16](舟山市客运出租汽车管理条例.lean#L11) · [第 17 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 18 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 19 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L28) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 21 条 · 义务](行为规范001.lean#L111) · [第 22 条 · 组织开展活动](条文补录1701.lean#L51) · [第 23 条 · 工作日数余量](条文补录001.lean#L313) · [第 24 条 · 义务](行为规范001.lean#L115) · [第 25 条 · 义务](行为规范001.lean#L119) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 27 条 · 责任转致核对](条文补录3301.lean#L40) · [第 28 条 · 罚款区间](条文补录001.lean#L326) · [第 29 条 · 罚款区间](数值规则.lean#L75) · [第 30 条 · 罚款区间](条文补录001.lean#L340) · [31](舟山市客运出租汽车管理条例.lean#L45) · [第 32 条 · 施行日](条文补录001.lean#L357) |
 | [舟山市居家养老服务促进条例](原文/舟山市居家养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b9fa115017bbe0b42be7f0c) | 53 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L117) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 8 条 · 按项核对明列职责](条文补录9301.lean#L29) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L46) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 11 条 · 义务](行为规范001.lean#L126) · [12](舟山市居家养老服务促进条例.lean#L11) · [第 13 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [14](舟山市居家养老服务促进条例.lean#L26) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 16 条 · 擅自行为限制](条文补录1301.lean#L39) · [第 17 条 · 鼓励事项](条文补录1501.lean#L40) · [第 18 条 · 鼓励事项](条文补录1501.lean#L54) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 20 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 21 条 · 义务](行为规范001.lean#L130) · [第 22 条 · 义务](行为规范001.lean#L134) · [第 23 条 · 适用语境与选择办理](条文补录13801.lean#L45) · [第 24 条 · 鼓励事项](条文补录1501.lean#L68) · [第 25 条 · 鼓励事项](条文补录1501.lean#L82) · [第 26 条 · 义务](行为规范001.lean#L138) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 29 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 30 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 31 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 33 条 · 会同办理](条文补录1201.lean#L78) · [第 34 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [第 35 条 · 义务](行为规范001.lean#L142) · [第 36 条 · 支持事项](条文补录1501.lean#L124) · [第 37 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 38 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 39 条 · 支持事项](条文补录1501.lean#L138) · [第 40 条 · 支持事项](条文补录1501.lean#L152) · [第 41 条 · 职责分工事项](条文补录801.lean#L41) · [第 42 条 · 义务](行为规范001.lean#L146) · [第 43 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 44 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 45 条 · 义务](行为规范001.lean#L150) · [第 46 条 · 会同办理](条文补录1201.lean#L91) · [第 47 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 49 条 · 罚款区间](条文补录001.lean#L370) · [第 50 条 · 罚款区间](数值规则.lean#L91) · [第 51 条 · 按项核对择一事由](条文补录9301.lean#L80) · [第 52 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 53 条 · 施行日](条文补录001.lean#L384) |
-| [舟山市户外广告和招牌设置管理条例](原文/舟山市户外广告和招牌设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401683c0fef040943) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](舟山市户外广告和招牌设置管理条例.lean#L11) · [第 3 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 义务](行为规范001.lean#L157) · [第 6 条 · 义务](行为规范001.lean#L161) · [第 7 条 · 并列原则核对](条文补录1401.lean#L65) · [第 8 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 9 条 · 清单义务适用](条文补录2001.lean#L41) · [第 10 条 · 义务](行为规范001.lean#L165) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 12 条 · 义务](行为规范001.lean#L169) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L41) · [16](舟山市户外广告和招牌设置管理条例.lean#L30) · [第 17 条 · 工作日数余量](条文补录001.lean#L397) · [第 18 条 · 工作日数余量](条文补录001.lean#L411) · [第 19 条 · 数量上限](条文补录101.lean#L142) · [第 20 条 · 条件义务](条文补录401.lean#L210) · [第 21 条 · 工作日数余量](条文补录001.lean#L429) · [第 22 条 · 工作日数余量](条文补录001.lean#L447) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L223) · [第 25 条 · 及时办理](条文补录1201.lean#L104) · [第 26 条 · 工作日数余量](条文补录001.lean#L461) · [第 27 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 28 条 · 期限余量](数值规则.lean#L104) · [第 29 条 · 条件义务](条文补录401.lean#L236) · [第 30 条 · 义务](行为规范001.lean#L173) · [第 31 条 · 法律法规转致](条文补录1001.lean#L39) · [第 32 条 · 罚款区间](条文补录001.lean#L476) · [第 33 条 · 罚款区间](条文补录001.lean#L489) · [第 34 条 · 罚款区间](条文补录001.lean#L502) · [第 35 条 · 罚款区间](条文补录001.lean#L515) · [第 36 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 37 条 · 罚款区间](条文补录001.lean#L529) · [第 38 条 · 罚款区间](条文补录001.lean#L542) · [第 39 条 · 任一情形](条文补录001.lean#L555) · [第 40 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 41 条 · 施行日](条文补录001.lean#L572) |
+| [舟山市户外广告和招牌设置管理条例](原文/舟山市户外广告和招牌设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401683c0fef040943) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](舟山市户外广告和招牌设置管理条例.lean#L11) · [第 3 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 义务](行为规范001.lean#L157) · [第 6 条 · 义务](行为规范001.lean#L161) · [第 7 条 · 并列原则核对](条文补录1401.lean#L65) · [第 8 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 9 条 · 清单义务适用](条文补录2001.lean#L41) · [第 10 条 · 义务](行为规范001.lean#L165) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 12 条 · 义务](行为规范001.lean#L169) · [13](舟山市户外广告和招牌设置管理条例.lean#L78) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 15 条 · 批准或同意等前提](条文补录501.lean#L41) · [16](舟山市户外广告和招牌设置管理条例.lean#L30) · [第 17 条 · 工作日数余量](条文补录001.lean#L397) · [第 18 条 · 工作日数余量](条文补录001.lean#L411) · [第 19 条 · 数量上限](条文补录101.lean#L142) · [第 20 条 · 条件义务](条文补录401.lean#L210) · [第 21 条 · 工作日数余量](条文补录001.lean#L429) · [第 22 条 · 工作日数余量](条文补录001.lean#L447) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 24 条 · 条件义务](条文补录401.lean#L223) · [第 25 条 · 及时办理](条文补录1201.lean#L104) · [第 26 条 · 工作日数余量](条文补录001.lean#L461) · [第 27 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 28 条 · 期限余量](数值规则.lean#L104) · [第 29 条 · 条件义务](条文补录401.lean#L236) · [第 30 条 · 义务](行为规范001.lean#L173) · [第 31 条 · 法律法规转致](条文补录1001.lean#L39) · [第 32 条 · 罚款区间](条文补录001.lean#L476) · [第 33 条 · 罚款区间](条文补录001.lean#L489) · [第 34 条 · 罚款区间](条文补录001.lean#L502) · [第 35 条 · 罚款区间](条文补录001.lean#L515) · [第 36 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 37 条 · 罚款区间](条文补录001.lean#L529) · [第 38 条 · 罚款区间](条文补录001.lean#L542) · [第 39 条 · 任一情形](条文补录001.lean#L555) · [第 40 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 41 条 · 施行日](条文补录001.lean#L572) |
 | [舟山市文明行为促进条例](原文/舟山市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e1d3c1343) | 41 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L133) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 并列两项任务](条文补录1101.lean#L39) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 9 条 · 分项禁止](条文补录301.lean#L149) · [第 10 条 · 分项禁止](条文补录301.lean#L171) · [第 11 条 · 分项禁止](条文补录301.lean#L193) · [第 12 条 · 分项禁止](条文补录301.lean#L215) · [第 13 条 · 分项禁止](条文补录301.lean#L236) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 15 条 · 并列行为核对](条文补录2301.lean#L26) · [第 16 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 17 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L117) · [第 20 条 · 鼓励事项](条文补录1501.lean#L166) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L64) · [23](舟山市文明行为促进条例.lean#L11) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 25 条 · 并列三项任务](条文补录1101.lean#L52) · [第 26 条 · 义务](行为规范001.lean#L180) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L97) · [28](舟山市文明行为促进条例.lean#L28) · [第 29 条 · 分句条件义务](条文补录601.lean#L40) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 31 条 · 会同分工核对](条文补录4401.lean#L12) · [第 32 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 33 条 · 罚款区间](条文补录001.lean#L585) · [第 34 条 · 罚款区间](数值规则.lean#L117) · [第 35 条 · 罚款区间](条文补录001.lean#L598) · [第 36 条 · 罚款区间](条文补录001.lean#L611) · [第 37 条 · 罚款区间](条文补录001.lean#L624) · [第 38 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 40 条 · 义务](行为规范001.lean#L184) · [第 41 条 · 施行日](条文补录14202.lean#L73) |
 | [舟山市普陀山风景名胜区条例](原文/舟山市普陀山风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da14018419aae65810bd) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 义务](行为规范001.lean#L191) · [第 5 条 · 分句明示机构与承办事项](条文补录16201.lean#L46) · [第 6 条 · 义务](行为规范001.lean#L195) · [第 7 条 · 规定要求核对](条文补录1401.lean#L78) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [9](舟山市普陀山风景名胜区条例.lean#L11) · [第 10 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 11 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L52) · [13](舟山市普陀山风景名胜区条例.lean#L27) · [第 14 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 15 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L48) · [第 16 条 · 义务](行为规范001.lean#L199) · [第 17 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 18 条 · 按引导语核对前两项义务](条文补录16301.lean#L113) · [第 19 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L63) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 21 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 24 条 · 义务限定核对·原则要求](条文补录10001.lean#L12) · [第 25 条 · 义务](行为规范001.lean#L203) · [第 26 条 · 义务](行为规范001.lean#L207) · [第 27 条 · 义务](行为规范001.lean#L211) · [第 28 条 · 义务](行为规范001.lean#L215) · [第 29 条 · 义务](行为规范001.lean#L219) · [第 30 条 · 义务](行为规范001.lean#L223) · [第 31 条 · 义务](行为规范001.lean#L227) · [第 32 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 33 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 34 条 · 制定编制主体](条文补录2201.lean#L12) · [第 35 条 · 按项核对明列禁止](条文补录9301.lean#L131) · [第 36 条 · 义务](行为规范001.lean#L231) · [第 38 条 · 罚款区间](数值规则.lean#L130) · [第 39 条 · 罚款区间](条文补录001.lean#L637) · [第 40 条 · 罚款区间](条文补录001.lean#L650) · [第 41 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 43 条 · 施行日](条文补录14202.lean#L87) |
 | [舟山市海岛民宿业促进条例](原文/舟山市海岛民宿业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b4697d610a0) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [2](舟山市海岛民宿业促进条例.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L91) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L180) · [7](舟山市海岛民宿业促进条例.lean#L30) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 9 条 · 义务](行为规范001.lean#L238) · [第 10 条 · 支持事项](条文补录1501.lean#L194) · [第 11 条 · 并列两项任务](条文补录1101.lean#L65) · [第 12 条 · 义务](行为规范001.lean#L242) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 14 条 · 义务](行为规范001.lean#L246) · [第 15 条 · 并列两项任务](条文补录1101.lean#L78) · [第 16 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 17 条 · 任一情形](条文补录001.lean#L664) · [第 18 条 · 依法办理主体核对](条文补录5501.lean#L12) · [19](施行日期.lean#L1) |
-| [舟山市港口船舶污染物管理条例](原文/舟山市港口船舶污染物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b7d8319369c) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 6 条 · 并列三项任务](条文补录1101.lean#L91) · [第 7 条 · 直接负责事项](条文补录801.lean#L71) · [第 8 条 · 分句明示机构与承办事项](条文补录16201.lean#L64) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 10 条 · 鼓励事项](条文补录1501.lean#L208) · [第 12 条 · 规定要求核对](条文补录1401.lean#L104) · [第 13 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 14 条 · 条件义务](条文补录401.lean#L249) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 16 条 · 条件义务](条文补录401.lean#L262) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 18 条 · 规定要求核对](条文补录1401.lean#L117) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 20 条 · 分句条件义务](条文补录601.lean#L66) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 24 条 · 条件义务](条文补录401.lean#L275) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 26 条 · 分句条件义务](条文补录601.lean#L92) · [27](舟山市港口船舶污染物管理条例.lean#L11) · [第 28 条 · 并列义务](条文补录401.lean#L288) · [29](舟山市港口船舶污染物管理条例.lean#L31) · [第 30 条 · 义务](行为规范001.lean#L253) · [第 31 条 · 并列三项任务](条文补录1101.lean#L104) · [第 32 条 · 立即办理](条文补录1201.lean#L143) · [第 33 条 · 法律法规转致](条文补录1001.lean#L65) · [第 34 条 · 罚款区间](数值规则.lean#L143) · [第 35 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 36 条 · 罚款区间](条文补录001.lean#L680) · [第 37 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 38 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 41 条 · 施行日](条文补录27401.lean#L14) |
-| [舟山市烟花爆竹经营燃放管理规定](原文/舟山市烟花爆竹经营燃放管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e4416134b) | 17 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L255) · [第 3 条 · 并列两项任务](条文补录1101.lean#L117) · [第 5 条 · 义务](行为规范001.lean#L260) · [6](舟山市烟花爆竹经营燃放管理规定.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L264) · [12](舟山市烟花爆竹经营燃放管理规定.lean#L25) · [第 14 条 · 责任转致核对](条文补录3301.lean#L68) · [第 15 条 · 罚款区间](数值规则.lean#L156) · [第 16 条 · 罚款区间](条文补录001.lean#L693) · [第 17 条 · 施行日](条文补录14401.lean#L14) |
+| [舟山市港口船舶污染物管理条例](原文/舟山市港口船舶污染物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b7d8319369c) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 6 条 · 并列三项任务](条文补录1101.lean#L91) · [第 7 条 · 直接负责事项](条文补录801.lean#L71) · [第 8 条 · 分句明示机构与承办事项](条文补录16201.lean#L64) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 10 条 · 鼓励事项](条文补录1501.lean#L208) · [11](舟山市港口船舶污染物管理条例.lean#L58) · [第 12 条 · 规定要求核对](条文补录1401.lean#L104) · [第 13 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 14 条 · 条件义务](条文补录401.lean#L249) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 16 条 · 条件义务](条文补录401.lean#L262) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 18 条 · 规定要求核对](条文补录1401.lean#L117) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 20 条 · 分句条件义务](条文补录601.lean#L66) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 24 条 · 条件义务](条文补录401.lean#L275) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 26 条 · 分句条件义务](条文补录601.lean#L92) · [27](舟山市港口船舶污染物管理条例.lean#L11) · [第 28 条 · 并列义务](条文补录401.lean#L288) · [29](舟山市港口船舶污染物管理条例.lean#L31) · [第 30 条 · 义务](行为规范001.lean#L253) · [第 31 条 · 并列三项任务](条文补录1101.lean#L104) · [第 32 条 · 立即办理](条文补录1201.lean#L143) · [第 33 条 · 法律法规转致](条文补录1001.lean#L65) · [第 34 条 · 罚款区间](数值规则.lean#L143) · [第 35 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 36 条 · 罚款区间](条文补录001.lean#L680) · [第 37 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 38 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [39](舟山市港口船舶污染物管理条例.lean#L82) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 41 条 · 施行日](条文补录27401.lean#L14) |
+| [舟山市烟花爆竹经营燃放管理规定](原文/舟山市烟花爆竹经营燃放管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b7e4416134b) | 17 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L255) · [第 3 条 · 并列两项任务](条文补录1101.lean#L117) · [4](舟山市烟花爆竹经营燃放管理规定.lean#L58) · [第 5 条 · 义务](行为规范001.lean#L260) · [6](舟山市烟花爆竹经营燃放管理规定.lean#L11) · [7](舟山市烟花爆竹经营燃放管理规定.lean#L81) · [8](舟山市烟花爆竹经营燃放管理规定.lean#L113) · [9](舟山市烟花爆竹经营燃放管理规定.lean#L126) · [第 10 条 · 义务](行为规范001.lean#L264) · [11](舟山市烟花爆竹经营燃放管理规定.lean#L153) · [12](舟山市烟花爆竹经营燃放管理规定.lean#L25) · [13](舟山市烟花爆竹经营燃放管理规定.lean#L170) · [第 14 条 · 责任转致核对](条文补录3301.lean#L68) · [第 15 条 · 罚款区间](数值规则.lean#L156) · [第 16 条 · 罚款区间](条文补录001.lean#L693) · [第 17 条 · 施行日](条文补录14401.lean#L14) |
 | [舟山市物业管理条例](原文/舟山市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905e10d84b572d) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 原则的逐项及关联记录](条文补录11101.lean#L29) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 协助职责核对](条文补录2801.lean#L78) · [第 7 条 · 义务](行为规范001.lean#L271) · [第 8 条 · 义务](行为规范001.lean#L275) · [第 9 条 · 并列原则分项复核](条文补录5901.lean#L86) · [第 10 条 · 及时办理](条文补录1201.lean#L156) · [第 11 条 · 义务](行为规范001.lean#L279) · [第 12 条 · 并列行为核对](条文补录2301.lean#L40) · [第 13 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 14 条 · 组织实施主体](条文补录2201.lean#L25) · [第 15 条 · 公示公开要求](条文补录2401.lean#L37) · [第 16 条 · 日数余量](条文补录001.lean#L706) · [第 17 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 18 条 · 数量下限](条文补录101.lean#L154) · [第 19 条 · 期限余量](数值规则.lean#L169) · [第 20 条 · 并列行为核对](条文补录2301.lean#L54) · [第 21 条 · 义务限定核对·实施方](条文补录10001.lean#L33) · [第 22 条 · 分项义务](条文补录301.lean#L271) · [第 23 条 · 清单义务适用](条文补录2001.lean#L55) · [第 24 条 · 日数余量](条文补录001.lean#L727) · [第 25 条 · 禁止行为](条文补录001.lean#L743) · [第 26 条 · 任一情形](条文补录001.lean#L763) · [第 27 条 · 日数余量](条文补录001.lean#L782) · [第 28 条 · 数量下限](条文补录101.lean#L167) · [29](舟山市物业管理条例.lean#L11) · [第 30 条 · 条件许可行为](条文补录901.lean#L51) · [第 31 条 · 指导职责核对](条文补录2801.lean#L91) · [第 32 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 33 条 · 可选决策程序](条文补录3101.lean#L110) · [第 34 条 · 条件许可行为](条文补录901.lean#L64) · [第 35 条 · 义务](行为规范001.lean#L283) · [第 36 条 · 层级履行核对](条文补录4701.lean#L13) · [第 37 条 · 清单义务适用](条文补录2001.lean#L69) · [第 38 条 · 义务](行为规范001.lean#L287) · [第 39 条 · 提前量](条文补录101.lean#L179) · [第 40 条 · 日数余量](条文补录001.lean#L796) · [第 41 条 · 数量下限](条文补录101.lean#L195) · [第 42 条 · 义务](行为规范001.lean#L291) · [第 43 条 · 禁止行为](条文补录001.lean#L811) · [第 44 条 · 按引导语核对前两项义务](条文补录16301.lean#L130) · [第 45 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 46 条 · 条件义务](条文补录401.lean#L301) · [第 47 条 · 同一记录办理事项核对](条文补录14201.lean#L11) · [第 48 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 49 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 50 条 · 分项禁止](条文补录301.lean#L299) · [第 51 条 · 分句条件义务](条文补录601.lean#L118) · [52](舟山市物业管理条例.lean#L29) · [第 53 条 · 分句条件义务](条文补录601.lean#L131) · [第 54 条 · 批准或同意等前提](条文补录501.lean#L54) · [第 55 条 · 条件义务](条文补录401.lean#L314) · [第 56 条 · 必经手续要求](条文补录3501.lean#L13) · [第 57 条 · 日数余量](条文补录001.lean#L828) · [第 58 条 · 义务](行为规范001.lean#L295) · [第 59 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 60 条 · 法律法规转致](条文补录1001.lean#L78) · [第 61 条 · 罚款区间](条文补录001.lean#L842) · [第 62 条 · 任一情形](条文补录001.lean#L857) · [第 63 条 · 罚款区间](条文补录001.lean#L873) · [第 64 条 · 罚款区间](条文补录001.lean#L886) · [第 65 条 · 罚款区间](条文补录001.lean#L899) · [第 66 条 · 追责前提及认定核对](条文补录13701.lean#L29) · [第 67 条 · 义务](行为规范001.lean#L299) · [第 68 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 69 条 · 施行日](条文补录14202.lean#L101) |
 | [舟山市瓶装燃气运输与配送管理规定](原文/舟山市瓶装燃气运输与配送管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e0cb4e35bfc) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L329) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 普遍禁止](条文补录701.lean#L40) · [第 7 条 · 规定要求核对](条文补录1401.lean#L143) · [第 8 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 9 条 · 义务](行为规范001.lean#L306) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 11 条 · 义务](行为规范001.lean#L310) · [12](舟山市瓶装燃气运输与配送管理规定.lean#L11) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L143) · [14](舟山市瓶装燃气运输与配送管理规定.lean#L27) · [第 15 条 · 阶段义务](条文补录501.lean#L67) · [第 16 条 · 义务](行为规范001.lean#L314) · [第 17 条 · 分项义务](条文补录301.lean#L345) · [第 18 条 · 并列原则核对](条文补录1401.lean#L156) · [第 19 条 · 条件义务](条文补录401.lean#L327) · [第 20 条 · 义务](行为规范001.lean#L318) · [第 21 条 · 责任转致核对](条文补录3301.lean#L82) · [第 22 条 · 罚款上限](条文补录101.lean#L207) · [第 23 条 · 罚款区间](条文补录001.lean#L913) · [第 24 条 · 罚款区间](数值规则.lean#L183) · [第 25 条 · 任一情形](条文补录001.lean#L928) · [第 26 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 27 条 · 施行日](条文补录14202.lean#L115) |
 | [舟山市电梯安全管理条例](原文/舟山市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2cd1e3e6336a) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L30) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L325) · [第 7 条 · 鼓励事项](条文补录1501.lean#L222) · [第 8 条 · 义务](行为规范001.lean#L329) · [第 9 条 · 义务](行为规范001.lean#L333) · [第 10 条 · 数量下限](条文补录101.lean#L218) · [第 11 条 · 义务](行为规范001.lean#L337) · [第 12 条 · 禁止行为逐份记录核对](条文补录9101.lean#L102) · [第 13 条 · 条件许可行为](条文补录901.lean#L77) · [第 14 条 · 鼓励事项](条文补录1501.lean#L236) · [第 15 条 · 并列行为核对](条文补录2301.lean#L68) · [第 16 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 17 条 · 阶段义务](条文补录501.lean#L80) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 19 条 · 日数余量](条文补录001.lean#L944) · [第 20 条 · 日数余量](条文补录001.lean#L958) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 22 条 · 日数余量](条文补录001.lean#L980) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 24 条 · 日数余量](条文补录001.lean#L994) · [第 25 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 26 条 · 条件义务](条文补录401.lean#L340) · [第 27 条 · 工作日数余量](条文补录001.lean#L1008) · [第 28 条 · 义务](行为规范001.lean#L341) · [29](舟山市电梯安全管理条例.lean#L11) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 31 条 · 义务](行为规范001.lean#L345) · [第 32 条 · 义务](行为规范001.lean#L349) · [第 33 条 · 条件义务](条文补录401.lean#L353) · [第 34 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 35 条 · 条件禁止](条文补录401.lean#L366) · [第 36 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 38 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 39 条 · 责任转致核对](条文补录3301.lean#L96) · [第 40 条 · 罚款区间](条文补录001.lean#L1021) · [第 41 条 · 罚款区间](条文补录001.lean#L1038) · [第 42 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 43 条 · 罚款区间](条文补录001.lean#L1053) · [第 44 条 · 罚款区间](条文补录001.lean#L1066) · [第 45 条 · 罚款上限](条文补录101.lean#L230) · [第 46 条 · 罚款区间](条文补录001.lean#L1080) · [第 47 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 48 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L48) · [第 49 条 · 施行日](条文补录001.lean#L1093) |

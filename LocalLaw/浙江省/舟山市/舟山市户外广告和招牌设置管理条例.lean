@@ -65,3 +65,48 @@ example : firstFourApplicationItems
     ⟨true, true, true, true, false, false, true, true, true⟩ = false := by decide
 
 end LocalLaw.«浙江省».«舟山市».«舟山市户外广告和招牌设置管理条例»
+
+
+/- 《舟山市户外广告和招牌设置管理条例》
+舟山市人民代表大会常务委员会 · 索引公布日 2018-12-20，施行日 2019-05-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401683c0fef040943
+-/
+
+namespace LocalLaw.«浙江省».«舟山市».«舟山市户外广告和招牌设置管理条例».Extra13
+
+/- 原文
+第十三条　户外广告设置，应当符合户外广告设置专项规划和户外广告设置技术规范，不得有下列情形：
+（一）利用交通安全设施、交通标志的；
+（二）影响市政公共设施、交通安全设施、交通标志、消防设施、消防安全标志使用的，或者妨碍车辆等交通工具及行人通行的；
+（三）在国家机关、文物保护单位、风景名胜区等建筑控制地带，或者市、县（区）人民政府禁止设置户外广告的区域设置的；
+（四）妨碍生产或者居民正常生活，损害市容市貌或者影响他人对建（构）筑物合法使用的；
+（五）超过建（构）筑物限高或者可能危及建（构）筑物安全的；
+（六）法律、法规禁止的其他情形。
+不得在禁止设置户外广告的区域利用临街玻璃向外发布广告。
+-/
+
+/- 户外广告设置条件与临街玻璃禁令。须同时符合专项规划和技术规范，且避开六类禁设情形；禁设区域的临街玻璃对外发布另受禁止 -/
+structure OutdoorAdAssessment where
+  planningCompliant : Bool
+  technicalCompliant : Bool
+  usesTrafficFacilityOrSign : Bool
+  interferesWithPublicFacilitiesOrPassage : Bool
+  prohibitedArea : Bool
+  publicOrPrivateInterference : Bool
+  exceedsHeightOrThreatensStructure : Bool
+  otherwiseProhibited : Bool
+def outdoorAdComplies (a : OutdoorAdAssessment) : Bool :=
+  a.planningCompliant && a.technicalCompliant &&
+    !(a.usesTrafficFacilityOrSign || a.interferesWithPublicFacilitiesOrPassage ||
+      a.prohibitedArea || a.publicOrPrivateInterference ||
+      a.exceedsHeightOrThreatensStructure || a.otherwiseProhibited)
+def outwardGlassAdBanned (prohibitedArea usesStreetFacingGlass publishesOutward : Bool) : Bool :=
+  prohibitedArea && usesStreetFacingGlass && publishesOutward
+theorem advertisingRestrictionsApply (a : OutdoorAdAssessment) (h : a.prohibitedArea = true) :
+    outdoorAdComplies a = false ∧ outwardGlassAdBanned a.prohibitedArea true true = true := by
+  simp [outdoorAdComplies, outwardGlassAdBanned, h]
+example : outdoorAdComplies ⟨true, true, false, false, false, false, false, false⟩ = true := rfl
+example : outdoorAdComplies ⟨true, true, false, false, false, true, false, false⟩ = false := rfl
+example : outwardGlassAdBanned false true true = false := rfl
+
+end LocalLaw.«浙江省».«舟山市».«舟山市户外广告和招牌设置管理条例».Extra13

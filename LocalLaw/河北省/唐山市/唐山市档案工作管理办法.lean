@@ -38,3 +38,39 @@ example : substituteCustody true true false true true true = true := rfl
 example : substituteCustody true true true true true false = false := rfl
 
 end LocalLaw.«河北省».«唐山市».«唐山市档案工作管理办法»
+
+
+/- 《唐山市档案工作管理办法》
+唐山市人民代表大会常务委员会 · 索引公布日 1998-11-18
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b06285c18
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市档案工作管理办法».Extra3
+
+/- 原文
+第三条　本办法所称档案，是指单位和个人在政治、军事、经济、科学、技术、教育、文化、宗教等活动中直接形成的对国家和社会具有保存价值的各种文字、数字、符号、图表、声像等形式的历史记录。
+-/
+
+/- 档案定义。档案须为单位或个人活动中直接形成且对国家和社会具有保存价值的历史记录 -/
+def archiveRecord (unit individual direct valuable historical : Bool) : Bool :=
+  (unit || individual) && direct && valuable && historical
+
+theorem valuablePersonalRecordQualifies : archiveRecord false true true true true = true := by decide
+
+example : archiveRecord false true true true true = true := by decide
+example : archiveRecord true false false true true = false := by decide
+
+/- 原文
+第二十三条　中外合资企业、中外合作企业对中方原有档案的利用，由双方在协议（合同）中约定。
+-/
+
+/- 中方原有档案利用。中外合资或中外合作企业利用中方原有档案时，由双方在协议或合同中约定 -/
+def bilateralAgreementRequired (joint cooperative existingChineseArchives : Bool) : Bool :=
+  (joint || cooperative) && existingChineseArchives
+
+theorem cooperativeUseByAgreement : bilateralAgreementRequired false true true = true := by decide
+
+example : bilateralAgreementRequired false true true = true := by decide
+example : bilateralAgreementRequired true false false = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市档案工作管理办法».Extra3

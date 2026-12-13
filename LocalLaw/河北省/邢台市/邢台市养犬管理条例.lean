@@ -41,3 +41,54 @@ example : registrationBarred 1 true true = true := by decide
 example : registrationBarred 4 true false = false := by decide
 
 end LocalLaw.«河北省».«邢台市».«邢台市养犬管理条例»
+
+
+/- 《邢台市养犬管理条例》
+邢台市人民代表大会常务委员会 · 索引公布日 2020-10-15，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d4301756e3abce54023
+-/
+
+namespace LocalLaw.«河北省».«邢台市».«邢台市养犬管理条例».Extra10
+
+/- 原文
+第十条　广播、电视、报刊、网络等媒体应当做好有关养犬管理和养犬卫生防疫知识的宣传工作。
+-/
+
+/- 媒体宣传职责。对广播、电视、报刊、网络等媒体建模养犬管理与卫生防疫知识的宣传义务，限于宣传义务。 -/
+inductive PublicityChannel where
+  | radio | television | periodical | online | otherMedia | nonMedia
+
+def dogPublicityDuties : PublicityChannel → Bool × Bool
+  | .nonMedia => (false, false)
+  | _ => (true, true)
+
+theorem radioHasBothPublicityDuties : dogPublicityDuties .radio = (true, true) := rfl
+
+example : dogPublicityDuties .online = (true, true) := rfl
+example : dogPublicityDuties .nonMedia = (false, false) := rfl
+
+/- 原文
+第十八条　重点管理区内养犬人应每年携带犬只、免疫证明以及养犬登记证到公安机关办理年检手续。
+-/
+
+/- 重点管理区养犬人的年检和携带材料。重点管理区养犬人每年到公安机关办理年检，携带犬只、免疫证明和登记证。 -/
+def annualInspectionOutstanding (ownerInKeyArea checkedThisYear : Bool) : Bool :=
+  ownerInKeyArea && !checkedThisYear
+example : annualInspectionOutstanding true false = true := rfl
+example : annualInspectionOutstanding true true = false := rfl
+
+-- 逐年按同一年检事项核对，以下只检查所需材料和受理机关。
+
+def presentsAnnualInspectionItems
+    (ownerInKeyArea atPublicSecurity bringsDog immunizationCertificate registration : Bool) :
+    Bool :=
+  ownerInKeyArea && atPublicSecurity && bringsDog &&
+    immunizationCertificate && registration
+
+theorem missingRegistrationFailsAnnualInspectionRequirements :
+    presentsAnnualInspectionItems true true true true false = false := rfl
+
+example : presentsAnnualInspectionItems true true true true true = true := rfl
+example : presentsAnnualInspectionItems true false true true true = false := rfl
+
+end LocalLaw.«河北省».«邢台市».«邢台市养犬管理条例».Extra10

@@ -188,6 +188,140 @@ example : check_{tag} (fun _ => false) (fun _ _ _ => true) true false = false :=
 example : check_{tag} (fun _ => true) (fun _ _ _ => false) true false = false := rfl
 example : check_{tag} (fun _ => true) (fun _ _ _ => true) true true = false := rfl'''
 
+PROCEDURE_TAGS={'经':'经指定机关办理的程序前提','未经':'未经批准等前提的核验','报':'报请办理环节与受文机关','提请':'提请议决的对象和环节','向':'向特定机关报告或申请','报请':'报请议决环节与受文机关','提交':'提交审议的机关和环节','报经':'报经批准等前提核验','由':'明示办理机关与程序步骤','':'机关与会议行为对应'}
+PROCEDURE_KINDS=set(PROCEDURE_TAGS.values())
+KINDS.update(PROCEDURE_KINDS)
+PROCEDURE_INTRO='''import Std
+
+/- 仅核对同版本、同一事项中，所引机关和程序行为的对应关系。节选可止于表决、批准等动词。
+提交和报请以提交记录为准，不能替代通过或批准。经、未经两类仅检查指明的程序前提。
+未提供记录不等于已确认没有进行。其余条件、例外、地域、会议届次和后续法律效果另核。 -/
+namespace LocalLaw.Supplement
+
+'''
+PROC_BODY=(r'人民代表大会常务委员会|人民代表大会主席团|人民代表大会专门委员会|人民代表大会|人大常委会|人大主席团|'
+           r'常务委员会主任会议|常委会主任会议|常务委员会|主任会议|大会主席团|主席团会议|主席团|常委会|专门委员会|'
+           r'人大代表|代表大会代表|人民代表大会代表|常务委员会组成人员|常务委员会工作机构|代表团|'
+           r'人民政府|主管部门|行政主管部门|管理委员会|管理机构|行政管理部门|监督管理部门|行政部门|'
+           r'主管机关|登记机关|审批机关|人民法院|人民检察院|主管机构|主管单位|政府有关部门|自治州人民政府')
+PROC_WORDS=(r'审议通过|审议决定|听取和审议|听取并审议|讨论决定|听取和讨论|审核同意|审查批准|审查同意|审核批准|'
+            r'审议批准|表决通过|选举产生|提出申请|作出决定|作出决议|审议表决|讨论通过|审议和批准|组织实施|'
+            r'审核|决定|听取|选举|任命|审议|受理|办理|制定|确定|批准|召集|通过|公布|审查|讨论|表决|备案|核准|'
+            r'报告|监督|同意|撤销|设立|审定|任免|编制|建立|免职|授予|委托|确认|登记|审理|解释|印发|签发|公告|'
+            r'行使|核定|发布|指定|制订|颁发|提名|推荐|提出|颁布|申请|登记备案|备案审查|审查备案|审议修改|提请|签署|评议')
+PROC_HEAD=re.compile(r'(未经|报经|提请|报请|提交|报|向|经|由|)([一-龥、（）、()]{0,38}?(?:'+PROC_BODY+r'))(会议|依法|每年|分别|集体|共同|应当|可以|必须|有权|负责|全体会议|统一|另行|及时|进行)?('+PROC_WORDS+r')')
+PROC_DIRECT=re.compile(r'^(?:(?:本|各|上|下|同|县|市|省|地|区|乡镇|乡|镇|村|州|本市|本省|本区|自治州|自治区|本自治州|本自治区|设区的市|市辖区|本级|同级|上级|下级|县级以上|本届|新一届|上一级|区县|县级|地方|常务委员会|有关|相关|大会|街道|市级|地方各级|市、县|各级|本行政区域|县级以上地方|乡（镇）|市和区|省、市、县|经济特区|省、自治区、直辖市|乡、民族乡、镇|省和设区的市|(?:省|自治区|各|市)级以上|县（市、区）|乡、镇|本级地方|市、县（市、区）|市、区|本级各|各专门|常委会)级?)?(?:'+PROC_BODY+r')$')
+PROC_BAD=re.compile('武|火工|军|防空|警|爆|防范|战备|动员|卫戍|公安|应急防护|刑事|监控|枪|生物|检疫|防疫|病毒|实验|兽|疫|保密|反恐|制毒|安防|侦查|病虫|检测|传染|麻醉|药|医疗|卫生检验|放射|危险|种苗|安检|战时|应急操作|安全检查|血|毒|治安|作战')
+def proc_parse(q):
+    from local_referrals import basis_safe
+    m=PROC_HEAD.fullmatch(q)
+    if not m or not basis_safe(q) or PROC_BAD.search(q):return
+    link,org,mode,step=m.groups()
+    if not basis_safe(org) or re.search('有权|其中|主体|出席|申请|规定|审批的|^由|基因|实验室|辐射|特种设备安全|动物保护|应当|通过|审议|提出|备案|同意|决定|批准|经办|会同|指定|命令|交付|作出|编制|按照|根据|必须|有关的|关于|提名|代表团团长|办理|应由|设立|由|代表大会会议|选举|委托|组织.*实施|或者|受理|要求|确认|职责|以外|审查|审定|依法|有关部门的|所属|授权|登记的|各自|处理|向|之前|立法|报送|审理|采取|发表|编制|提交|审议|确定|制定|提请|不是|但|派驻|登记管理的|报经|监督下|核准|批准的|所在的|建议|名单|^按照|^的|^并|^对|^有权|实际|推荐|依法|牵头|实施|履行|以.*名义|本条例|审批权|批准后|审计|有关机关和|组织的|按|组成的|[^区市县州]的',org):return
+    if not PROC_DIRECT.fullmatch(org):
+        if not link or len(org)>32 or not re.search('部门|机构|委员会|机关|人民政府|人民法院|检察院|单位',org):return
+        if re.search('^一|^两|^三|次|货主|在(?!地)|非|应|要|再|由|于|组织|受|须|已经|向|并|同时|设在|领导|协助|进行|安排|其他|提交|超过|可以|有下列|在.*内|和其|申报|有批准|送|各级.*以上|请|与|具有|后的|行使|通知|职责|代表.*代表|听取|报告|执法人员|范围|认定|许可|有关地方|经|本.*制定|报|执行|领域|出具|行文|讨论|会后|获得',org):return
+    if link in ('经','未经','报经') and step not in ('审核','批准','同意','确认','核准','审议通过','表决通过','审查批准','审议批准','审核同意','讨论通过','选举','任命','审查同意','决定','审议决定','登记','审核批准','审议','审查','核定','通过','讨论','讨论决定'):return
+    if link=='向' and step not in ('报告','申请','提出申请','备案','提请','提出'):return
+    if link in ('报','提交','报请','提请') and step not in ('审批','审议','讨论','通过','表决','审查','批准','决定','审查批准','讨论决定','备案','审议批准','核准','审议决定','同意','审核','审定','确认','核定','审议通过','任命','任免','登记','选举','免职'):return
+    if link not in ('','由') and mode and mode!='会议' and mode!='全体会议':return
+    return PROCEDURE_TAGS[link],link,org,mode or '',step
+def proc_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for line in re.split('[，,。；;：:]',x):
+        for m in re.finditer('未经|报经|提请|报请|提交|报|向|经|由|^',line):
+            z=PROC_HEAD.match(line,m.start())
+            if not z or x.count(z[0])!=1:continue
+            pre=line[:z.start()];post=line[z.end():]
+            if pre and not z[1]:continue
+            if z[4]=='通过' and z[1] not in ('经','报经','未经','提请','报请','提交'):continue
+            if (z[4] in ('监督','审议','报告','批准','同意','决定') and re.match('^(?:下|权|书|机关|或者|与否|前置|法|制度|的方式)',post)):continue
+            if z[1] in ('报','经','由','向') and pre.endswith(('提','转','信','请','交','关于','以','申请','本应','确定','要求','告诉','反','需征','进行','建议','提供','避免','被','监督','确认')):continue
+            if pre and re.search('不|是否|须由|无须|免于|除|无需|否|不得|免予|未经|尚未|未能|没有|拒绝|缺少|应否|不予|已经|不必|应当知道|审查.*的|否定|未$|免$|(?:交|受|自|借|案|理|事|所|但|只有|限|会同|由|仅|负责|送|委托|原|选举|行政|呈|需要|未作|征求|依照|属于|自由|因|规定|告知|自|是|不经|根据|应|向)$',pre):continue
+            if re.match('^(?:人|部门|机关|文件名称|职能|事项|工作机构|会议|规则|权限|权|书|或者|之日|后生效的|委托的|情况|范围|委员|对象|机构|中心|人选|工作委员会|法|制度|单位|结果|标准|办法|名额|程序|期限|实施细则|机关|管理部门|手续|组成|级别|方案的|权力|公报|通知书|结果的|材料|方式|条例|与否|数据|文件的|意见的|期间|议案的|法定)',post):continue
+            if not z[1] and re.search('的(?:情况|立法|事项|机关|文件|决定|报告|规定|结果|规则|意见|程序|内容|要求|人员|办法|对象|制度|相关|代表|方案|条件)|^的|依据.*规定|^实施的',post):continue
+            v=proc_parse(z[0])
+            if v:return [v[0],z[0],list(map(len,v[1:]))]
+def proc_render(tag,kind,quote):
+    typ,link,org,mode,step=proc_parse(quote)
+    assert typ==kind and link+org+mode+step==quote
+    absent=link=='未经'
+    needed='false' if absent else 'true'
+    wrong='true' if absent else 'false'
+    act=({'报':'报送','提请':'提请','提交':'提交','报请':'报请'}.get(link,'')+mode+step)
+    return f'''def check_{tag} (authority phase : String) (sameMatter scope : Bool) (onRecord : Option Bool) : Bool :=
+  authority == "{org}" && phase == "{act}" && sameMatter && scope && onRecord == some {needed}
+theorem rule_{tag} (who act : String) (same scope : Bool) (status : Option Bool) :
+    check_{tag} who act same scope status = true ↔ who = "{org}" ∧ act = "{act}" ∧
+      same = true ∧ scope = true ∧ status = some {needed} := by
+  simp [check_{tag}, and_assoc]
+example : check_{tag} "{org}" "{act}" true true (some {needed}) = true := by decide
+example : check_{tag} "{org}" "{act}" true true (some {wrong}) = false := by decide
+example : check_{tag} "{org}" "{act}" true true none = false := by decide
+example : check_{tag} "另一机关" "{act}" true true (some {needed}) = false := by decide
+example : check_{tag} "{org}" "另一环节" true true (some {needed}) = false := by decide'''
+
+LOCAL_LIMITS={
+    '一次选举单一投票权':r'(?:每一选民(?:或者代表)?(?:只能参加一个选区的选举，)?在一次选举中只有一个投票权。|在一次选举中，每一选民或者代表只有一个投票权，)',
+    '单一选区登记限制':r'每一选民只能在一个选区进行选民登记。',
+    '补选后选区名额上限':r'补选县级和乡(?:级|\(镇\)|（镇）)人民代表大会代表，一个选区(?:在|经)补选代表后，代表不应超过三名。',
+    '乡镇首会两个月期限':r'(?:乡、民族乡、镇|乡镇)人民代表大会每届第一次会议，?在本届人民代表大会代表选(?:出|举完成)后的两个月内举行。',
+    '本地婚假增加日数':r'依法办理结婚登记的夫妻，除享受国家规定的婚假外，增加假期七日。',
+    '三类体育活动举办频率':r'市综合性运动会每四年至少举办一次，县（市）、区运动会每两年至少举办一次，街道、乡（镇）单项体育比赛每年至少举办一次。'}
+LOCAL_LIMIT_KINDS=set(LOCAL_LIMITS)
+KINDS.update(LOCAL_LIMIT_KINDS)
+LIMIT_INTRO='''import Std
+
+/- 选举中按同一主体和同一次选举核对投票权数量，不将其等同于投票次数。资格、实际登记及其他条件另核。
+首会以选出或完成选举后的起算日和两个月届满日作为外部日历输入，不能把两个月换算成固定天数。
+婚假输入为国家规定天数，体育活动次数按本条相应周期统计。 -/
+namespace LocalLaw.Supplement
+
+'''
+def local_limit_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.split('[；;]',body):
+        for item in re.findall(r'[^。]+。',q):
+            for kind,pat in LOCAL_LIMITS.items():
+                m=re.match(pat,item)
+                if m and body.count(m[0])==1:return [kind,m[0],[len(m[0])]]
+def local_limit_render(tag,kind,q):
+    assert re.fullmatch(LOCAL_LIMITS[kind],q)
+    if kind=='本地婚假增加日数':
+        return f'''def localDays_{tag} (lawfulMarriage : Bool) (baseDays : Nat) : Option Nat :=
+  if lawfulMarriage then some (baseDays + 7) else none
+theorem rule_{tag} (ok : Bool) (n : Nat) :
+    localDays_{tag} ok n = some (n+7) ↔ ok = true := by simp [localDays_{tag}]
+example : localDays_{tag} true 4 = some 11 := rfl
+example : localDays_{tag} false 4 = none := rfl'''
+    if kind=='乡镇首会两个月期限':
+        return f'''def onTime_{tag} (firstMeeting : Bool) (firstDay twoMonthEnd held : Nat) : Prop :=
+  firstMeeting = true ∧ firstDay ≤ held ∧ held ≤ twoMonthEnd
+theorem rule_{tag} (a b : Nat) (h : a ≤ b) : onTime_{tag} true a b b :=
+  ⟨rfl, h, Nat.le_refl b⟩
+example : onTime_{tag} true 10 70 10 := ⟨rfl, Nat.le_refl _, by decide⟩
+example : ¬ onTime_{tag} true 10 70 71 := by simp [onTime_{tag}]
+example : ¬ onTime_{tag} true 10 70 9 := by simp [onTime_{tag}]'''
+    if kind=='三类体育活动举办频率':
+        return f'''def frequency_{tag} (cityFourYears countyTwoYears localYear : Nat) : Bool :=
+  decide (1 ≤ cityFourYears ∧ 1 ≤ countyTwoYears ∧ 1 ≤ localYear)
+theorem rule_{tag} (a b c : Nat) :
+    frequency_{tag} a b c = true ↔ 1 ≤ a ∧ 1 ≤ b ∧ 1 ≤ c := by simp [frequency_{tag}]
+example : frequency_{tag} 1 1 1 = true := rfl
+example : frequency_{tag} 3 0 1 = false := rfl
+example : frequency_{tag} 1 2 0 = false := rfl'''
+    target,measure,cmp,limit={
+        '单一选区登记限制':('oneVoter','registrationDistricts','≤',1),
+        '一次选举单一投票权':('qualifiedInThisElection','votingRights','=',1),
+        '补选后选区名额上限':('coveredByElection','totalRepresentativesAfter','≤',3)}[kind]
+    return f'''def limit_{tag} ({target} : Bool) ({measure} : Nat) : Bool :=
+  {target} && decide ({measure} {cmp} {limit})
+theorem rule_{tag} (covered : Bool) (n : Nat) :
+    limit_{tag} covered n = true ↔ covered = true ∧ n {cmp} {limit} := by simp [limit_{tag}]
+example : limit_{tag} true {limit} = true := rfl
+example : limit_{tag} true {limit+1} = false := rfl
+example : limit_{tag} false {limit} = false := rfl'''
+
 INTRO='''import LocalLaw.MeetingTerms
 
 /- 只核对名义年数与两届第一次会议之间的任期时段。以本届第一次会议为起点，
@@ -199,6 +333,8 @@ open LocalLaw.MeetingTerms
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in LOCAL_LIMIT_KINDS:return local_limit_render(tag,kind,quote)
+    if kind in PROCEDURE_KINDS:return proc_render(tag,kind,quote)
     if kind in APPOINT_KINDS:return appoint_render(tag,kind,quote)
     if kind in BALLOT_KINDS:return ballot_render(tag,kind,quote)
     if kind in CHAMBER_KINDS:return chamber_output(tag,kind,quote)

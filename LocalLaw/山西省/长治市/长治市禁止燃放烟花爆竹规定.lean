@@ -44,3 +44,89 @@ example : guardianEducationDuty true true := by unfold guardianEducationDuty; de
 example : ¬ guardianEducationDuty false true := by unfold guardianEducationDuty; decide
 
 end LocalLaw.«山西省».«长治市».«长治市禁止燃放烟花爆竹规定»
+
+
+/- 《长治市禁止燃放烟花爆竹规定》
+长治市人民代表大会常务委员会 · 索引公布日 2019-01-31，施行日 2019-07-01
+https://flk.npc.gov.cn/detail?id=ff8080817321d556017345d1359a1752
+-/
+
+namespace LocalLaw.«山西省».«长治市».«长治市禁止燃放烟花爆竹规定».Extra2
+
+/- 原文
+第二条　本规定所称烟花爆竹，是指烟花爆竹制品和用于生产烟花爆竹的民用黑火药、烟火药、引火线等物品。
+-/
+
+/- 定义范围。成品及所列生产用物品纳入，其他生产用物品须先认定属于同类 -/
+inductive FireworkCategory where
+  | finishedProduct | civilianBlackPowder | pyrotechnicComposition | fuse
+  | analogousProductionMaterial | unrelated
+  deriving DecidableEq
+
+def coveredFirework : FireworkCategory → Bool
+  | .unrelated => false
+  | _ => true
+
+theorem analogousProductionMaterialIncluded :
+    coveredFirework .analogousProductionMaterial = true := rfl
+
+example : coveredFirework .finishedProduct = true := rfl
+example : coveredFirework .unrelated = false := rfl
+
+/- 原文
+第四条　在本规定第三条以外的下列地点，禁止燃放烟花爆竹：
+（一）文物保护单位；
+（二）车站、码头、飞机场等交通枢纽以及铁路线路安全保护区内；
+（三）易燃易爆物品生产、储存单位；
+（四）幼儿园、学校、养老机构、医疗机构；
+（五）输变电设施安全保护区内；
+（六）山林、草原等重点防火区；
+（七）市、县（区）人民政府规定的禁止燃放烟花爆竹的其他地点。
+-/
+
+/- 第三条以外地点的禁放规则。七类地点属于第四条的禁放范围，其余地点不由第四条单独认定 -/
+inductive SiteCategory where
+  | culturalRelicProtectionUnit | transportHubOrRailwayProtectionZone
+  | flammableOrExplosiveProductionOrStorageUnit
+  | kindergartenSchoolElderCareOrMedicalInstitution
+  | transmissionOrTransformationProtectionZone | keyFirePreventionArea
+  | cityOrCountyLevelGovernmentDesignation
+  deriving DecidableEq
+
+def prohibitedByArt4 (withinArt3 : Bool) (categories : List SiteCategory) : Bool :=
+  !withinArt3 && !categories.isEmpty
+
+theorem designatedOutsideArt3Prohibited :
+    prohibitedByArt4 false [.cityOrCountyLevelGovernmentDesignation] = true := rfl
+
+example : prohibitedByArt4 false [.culturalRelicProtectionUnit] = true := rfl
+example : prohibitedByArt4 false [] = false := rfl
+example : prohibitedByArt4 true [.keyFirePreventionArea] = false := rfl
+
+/- 原文
+第十条　违反本规定，未经许可非法生产、经营、储存、运输烟花爆竹的，由有关主管部门按照有关法律、法规的规定处罚。
+-/
+
+/- 非法经营等活动的处罚职责。未经许可非法从事四类活动的，由有关主管部门依相关法律法规处罚 -/
+inductive FireworkActivity where
+  | production | trade | storage | transport | other
+  deriving DecidableEq
+
+inductive Art10Disposition where
+  | competentDepartmentUnderApplicableLaws | outsideArt10
+  deriving DecidableEq
+
+def art10Disposition (activity : FireworkActivity)
+    (licensed otherwiseClassifiedAsIllegal : Bool) : Art10Disposition :=
+  if !licensed && otherwiseClassifiedAsIllegal && activity != .other then
+    .competentDepartmentUnderApplicableLaws
+  else
+    .outsideArt10
+
+theorem unlicensedIllegalTradeReferred :
+    art10Disposition .trade false true = .competentDepartmentUnderApplicableLaws := rfl
+
+example : art10Disposition .storage false true = .competentDepartmentUnderApplicableLaws := rfl
+example : art10Disposition .transport true true = .outsideArt10 := rfl
+
+end LocalLaw.«山西省».«长治市».«长治市禁止燃放烟花爆竹规定».Extra2

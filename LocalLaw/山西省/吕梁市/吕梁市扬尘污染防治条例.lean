@@ -39,3 +39,52 @@ example : dailyDustPenaltyAvailable true true true true true 10 11 800 800 = tru
 example : dailyDustPenaltyAvailable true true true true false 10 11 800 800 = false := by decide
 
 end LocalLaw.«山西省».«吕梁市».«吕梁市扬尘污染防治条例»
+
+
+/- 《吕梁市扬尘污染防治条例》
+吕梁市人民代表大会常务委员会 · 索引公布日 2017-12-14，施行日 2018-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612830349e73bc
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«吕梁市扬尘污染防治条例».Extra15
+
+/- 原文
+第十五条　城乡规划、园林绿化、城市管理、市容环境卫生、经济主管部门等在各自职责范围内对扬尘污染防治实施监督管理。
+-/
+
+/- 扬尘污染防治的部门监管分工。城乡规划等主管部门在各自职责范围内监管扬尘污染防治。 -/
+def article15Supervision (competentDepartment withinRemit : Bool) : Bool :=
+  competentDepartment && withinRemit
+
+theorem dustSupervisionWithinRemit :
+    article15Supervision true true = true := rfl
+
+example : article15Supervision true true = true := rfl
+example : article15Supervision true false = false := rfl
+
+/- 原文
+第十七条　工程建设单位应当履行下列职责：
+1.  对建设工程扬尘污染防治负主体责任；
+2.  在工程预算中列入扬尘污染防治费用，并足额拨付施工单位，专款专用；
+（三）在建设项目环境影响评价文件中包括扬尘污染防治措施；
+（四）在招标文件中要求投标人制定施工现场扬尘污染防治措施，并作为评标内容，在工程承包合同中明确施工单位扬尘污染防治责任。
+-/
+
+/- 工程建设单位的扬尘污染防治职责。建设单位负主体责任，预算列支、足额拨付施工单位并专款专用，环评纳入防治措施，招标文件要求投标人制定措施并纳入评标，承包合同明确施工单位责任。 -/
+def article17DutiesMet (primaryResponsibility budgeted paidInFull earmarked
+    impactAssessmentIncludesMeasures tenderRequiresMeasures evaluationIncludesMeasures
+    contractAssignsResponsibility : Bool) : Bool :=
+  primaryResponsibility && budgeted && paidInFull && earmarked &&
+    impactAssessmentIncludesMeasures && tenderRequiresMeasures &&
+    evaluationIncludesMeasures && contractAssignsResponsibility
+
+theorem constructionDustDutiesAreCumulative :
+    article17DutiesMet true true true true true true true true = true ∧
+    article17DutiesMet true true true false true true true true = false ∧
+    article17DutiesMet true true true true true true false true = false :=
+  ⟨rfl, rfl, rfl⟩
+
+example : article17DutiesMet true true true true true true true true = true := rfl
+example : article17DutiesMet true true true true true true true false = false := rfl
+
+end LocalLaw.«山西省».«吕梁市».«吕梁市扬尘污染防治条例».Extra15

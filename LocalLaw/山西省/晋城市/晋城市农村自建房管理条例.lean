@@ -55,3 +55,28 @@ example : meetsContractorConditions true (.organization false true) .constructio
 example : meetsContractorConditions false (.organization true true) .design = false := rfl
 
 end LocalLaw.«山西省».«晋城市».«晋城市农村自建房管理条例»
+
+
+/- 《晋城市农村自建房管理条例》
+晋城市人民代表大会常务委员会 · 索引公布日 2022-01-17，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff8081817fc0f0f0017fd39125e55385
+-/
+
+namespace LocalLaw.«山西省».«晋城市».«晋城市农村自建房管理条例».Extra30
+
+/- 原文
+第三十条　县（市、区)人民政府应当建立农村自建房用作经营场所的预警、监管、查处工作机制,并将其纳入社会治安综合治理范畴。
+-/
+
+/- 农村自建经营房的县级管理责任。县级政府应建立预警、监管、查处工作机制并纳入社会治安综合治理。 -/
+def countyRequirementsMet
+    (ruralSelfBuilt businessUse warning oversight enforcement integratedGovernance : Bool) : Bool :=
+  !(ruralSelfBuilt && businessUse) || (warning && oversight && enforcement && integratedGovernance)
+
+theorem businessPremisesRequireAllFour (w o e g : Bool) :
+    countyRequirementsMet true true w o e g = (w && o && e && g) := rfl
+
+example : countyRequirementsMet true true true true true true = true := by decide
+example : countyRequirementsMet true true true true false true = false := by decide
+
+end LocalLaw.«山西省».«晋城市».«晋城市农村自建房管理条例».Extra30

@@ -51,3 +51,28 @@ example : materialStorageProhibited false true false = true := rfl
 example : materialStorageProhibited true false true = false := rfl
 
 end LocalLaw.«山西省».«吕梁市».«吕梁市河道管理条例»
+
+
+/- 《吕梁市河道管理条例》
+吕梁市人民代表大会常务委员会 · 索引公布日 2020-08-04，施行日 2020-10-01
+https://flk.npc.gov.cn/detail?id=ff80808175265dd401768ecc78a21143
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«吕梁市河道管理条例».Extra12
+
+/- 原文
+第十二条　对河道管理范围内阻水障碍物，按照“谁设障、谁清除”的原则，由设障者承担清除责任。
+-/
+
+/- 河道管理范围内阻水障碍物。阻水障碍物由设障者负责清除。 -/
+def article12ResponsibleParty (placer : Nat) (withinManagedArea obstructsFlow : Bool) :
+    Option Nat :=
+  if withinManagedArea && obstructsFlow then some placer else none
+
+theorem obstructionRemovalAssignedToPlacer (placer : Nat) :
+    article12ResponsibleParty placer true true = some placer := rfl
+
+example : article12ResponsibleParty 10 true true = some 10 := rfl
+example : article12ResponsibleParty 10 false true = none := rfl
+
+end LocalLaw.«山西省».«吕梁市».«吕梁市河道管理条例».Extra12

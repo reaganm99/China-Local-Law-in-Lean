@@ -50,3 +50,95 @@ example : temporaryOccupationFine true false true 3 = some 6000 := by decide
 example : temporaryOccupationFine true false false 3 = none := by decide
 
 end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市城市园林绿化条例»
+
+
+/- 《乌兰察布市城市园林绿化条例》
+乌兰察布市人民代表大会常务委员会 · 索引公布日 2021-08-18，施行日 2021-10-01
+https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cbb6f6d5004e0
+-/
+
+namespace LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市城市园林绿化条例».Extra19
+
+/- 原文
+第十九条　鼓励、推广和发展多种形式的立体绿化、利用城市地下空间顶板进行绿化，建设符合标准的林荫停车场和设施完善的城市生态廊道以及绿道。
+-/
+
+/- 鼓励推广的绿化形式。涵盖多种立体绿化、地下空间顶板绿化、符合标准的林荫停车场、设施完善的城市生态廊道和绿道 -/
+inductive GreeningProject where
+  | vertical | undergroundRoof | shadedParking (meetsStandards : Bool)
+  | ecologicalCorridor (completeFacilities : Bool) | greenway
+
+def promotedGreening : GreeningProject → Bool
+  | .vertical | .undergroundRoof | .greenway => true
+  | .shadedParking meetsStandards => meetsStandards
+  | .ecologicalCorridor completeFacilities => completeFacilities
+
+theorem shadedParkingNeedsStandards (meetsStandards : Bool) :
+    promotedGreening (.shadedParking meetsStandards) = true ↔ meetsStandards = true :=
+  Iff.rfl
+
+example : promotedGreening .undergroundRoof = true := rfl
+example : promotedGreening (.shadedParking false) = false := rfl
+
+/- 原文
+第二十四条　划入森林资源管理范围内的城市园林绿地占用和临时占用手续，按林业用地报批。
+-/
+
+/- 森林资源管理范围内的城市园林绿地。永久或临时占用均按林业用地报批 -/
+inductive GreenLandUse where
+  | occupy | occupyTemporarily
+
+def forestLandApproval (insideForestManagement : Bool) : GreenLandUse → Bool
+  | .occupy | .occupyTemporarily => insideForestManagement
+
+theorem temporaryForestApproval :
+    forestLandApproval true .occupyTemporarily = true := rfl
+
+example : forestLandApproval true .occupy = true := rfl
+example : forestLandApproval false .occupyTemporarily = false := rfl
+
+/- 原文
+第四十条　违反本条例第十四条规定，建设单位未按照城市园林绿化工程设计方案施工，责令停止施工，限期改正或者采取其他补救措施。
+-/
+
+/- 未按园林绿化设计方案施工。建设单位违反第十四条时，责令停止施工并限期改正或者采取其他补救措施 -/
+inductive DesignViolationFollowUp where
+  | correctByDeadline | otherRemedy
+
+def article40Order (constructionUnit : Bool) (followsDesign : Bool)
+    (followUp : DesignViolationFollowUp) : Option (Bool × DesignViolationFollowUp) :=
+  if constructionUnit && !followsDesign then some (true, followUp) else none
+
+theorem stopAndFollowUp (followUp : DesignViolationFollowUp) :
+    article40Order true false followUp = some (true, followUp) := rfl
+
+example : article40Order true false .otherRemedy = some (true, .otherRemedy) := rfl
+example : article40Order true true .correctByDeadline = none := rfl
+
+/- 原文
+第四十二条　违反本条例第二十二条、第二十三条第一款规定，擅自侵占城市园林绿地，转让、买卖、抵押、租赁、置换城市园林绿地，在城市绿地内进行与绿地保护管理无关的建设或者占用绿地的活动，责令停止违法行为，限期改正，处所占土地价值三倍罚款。
+-/
+
+/- 擅自侵占、处分和违规利用城市园林绿地。对符合条文条件的所列违规行为责令停止、限期改正并处所占土地价值三倍罚款 -/
+inductive GreenLandViolation where
+  | encroachment | transfer | sale | mortgage | lease | exchange
+  | unrelatedConstruction | landOccupyingActivity
+
+structure GreenLandOrder where
+  stopViolation : Bool
+  correctByDeadline : Bool
+  fine : Nat
+  deriving DecidableEq
+
+def article42Order (violation : Option GreenLandViolation)
+    (occupiedValue : Nat) : Option GreenLandOrder :=
+  violation.map fun _ => ⟨true, true, 3 * occupiedValue⟩
+
+theorem mortgageFine (occupiedValue : Nat) :
+    article42Order (some .mortgage) occupiedValue =
+      some ⟨true, true, 3 * occupiedValue⟩ := rfl
+
+example : article42Order (some .lease) 100 = some ⟨true, true, 300⟩ := rfl
+example : article42Order none 100 = none := rfl
+
+end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市城市园林绿化条例».Extra19

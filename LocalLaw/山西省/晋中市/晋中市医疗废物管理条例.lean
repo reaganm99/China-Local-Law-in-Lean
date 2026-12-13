@@ -42,3 +42,37 @@ example : RouteAvoidsSensitiveAreas false false = true := rfl
 example : RouteAvoidsSensitiveAreas false true = false := rfl
 
 end LocalLaw.«山西省».«晋中市».«晋中市医疗废物管理条例»
+
+
+/- 《晋中市医疗废物管理条例》
+晋中市人民代表大会常务委员会 · 索引公布日 2020-04-07，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747affa404133e
+-/
+
+namespace LocalLaw.«山西省».«晋中市».«晋中市医疗废物管理条例».Extra2
+
+/- 原文
+第二条　本条例所称医疗废物，是指医疗卫生机构在医疗、预防、保健以及其他相关活动中产生的具有直接或者间接感染性、毒性以及其他危害性的废物。
+-/
+
+/- 医疗卫生机构所产废物的定义。医疗卫生机构在相关活动所产废物具有任一法定危害即纳入定义。 -/
+def medicalWaste (institution relatedActivity direct indirect toxic other : Bool) : Bool :=
+  institution && relatedActivity && (direct || indirect || toxic || other)
+
+theorem indirectHazardQualifies : medicalWaste true true false true false false = true := by decide
+example : medicalWaste false true true true true true = false := by decide
+example : medicalWaste true true false false false false = false := by decide
+
+/- 原文
+第二十五条　动物诊疗机构、检疫站等产生的医疗废物参照本条例执行。
+-/
+
+/- 参照执行的机构范围。已认定为医疗废物的废物如来自动物诊疗机构、检疫站或同类机构，参照执行。 -/
+def appliesByReference (medical animalClinic quarantineStation similar : Bool) : Bool :=
+  medical && (animalClinic || quarantineStation || similar)
+
+theorem animalClinicCovered : appliesByReference true true false false = true := by decide
+example : appliesByReference true false true false = true := by decide
+example : appliesByReference false true true true = false := by decide
+
+end LocalLaw.«山西省».«晋中市».«晋中市医疗废物管理条例».Extra2

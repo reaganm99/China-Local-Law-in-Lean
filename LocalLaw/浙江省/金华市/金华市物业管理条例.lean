@@ -60,3 +60,30 @@ example : noticePostingSatisfied ⟨true, false⟩ = true := by decide
 example : noticePostingSatisfied ⟨false, false⟩ = false := by decide
 
 end LocalLaw.«浙江省».«金华市».«金华市物业管理条例»
+
+
+/- 《金华市物业管理条例》
+金华市人民代表大会常务委员会 · 索引公布日 2026-04-03，施行日 2026-04-03
+https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dce1ec9e4390f
+-/
+
+namespace LocalLaw.«浙江省».«金华市».«金华市物业管理条例».Extra8
+
+/- 原文
+第八条　房屋所有权人为业主。
+-/
+
+/- 业主身份。房屋所有权人具有业主身份。 -/
+structure PropertyRelation where
+  holdsTitle : Bool
+  occupiesAsTenant : Bool
+
+def qualifiesAsOwner (person : PropertyRelation) : Bool := person.holdsTitle
+
+theorem ownershipDeterminesOwnerStatusForTenants (holdsTitle : Bool) :
+    qualifiesAsOwner ⟨holdsTitle, true⟩ = holdsTitle := rfl
+
+example : qualifiesAsOwner ⟨true, false⟩ = true := by decide
+example : qualifiesAsOwner ⟨false, true⟩ = false := by decide
+
+end LocalLaw.«浙江省».«金华市».«金华市物业管理条例».Extra8

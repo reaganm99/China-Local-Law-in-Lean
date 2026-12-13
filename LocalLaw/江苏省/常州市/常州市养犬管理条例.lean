@@ -57,3 +57,29 @@ example : ¬ ProhibitedDogEntryPenaltyComplies true false false false 200 := by
   decide
 
 end LocalLaw.«江苏省».«常州市».«常州市养犬管理条例»
+
+
+/- 《常州市养犬管理条例》
+常州市人民代表大会常务委员会 · 索引公布日 2024-08-09，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d709a096fb8
+-/
+
+namespace LocalLaw.«江苏省».«常州市».«常州市养犬管理条例».Extra7
+
+/- 原文
+第七条　本市实行犬只狂犬病强制免疫制度。
+犬只出生满九十日起三十日内以及免疫有效期届满前，养犬人应当为犬只免疫接种狂犬病疫苗，并取得动物诊疗机构出具的犬只狂犬病免疫证明。
+-/
+
+/- 养犬人取得免疫证明的义务。在条文规定的初次及续期节点，养犬人应取得动物诊疗机构出具的犬只狂犬病免疫证明。 -/
+def satisfiesCertificateDuty (dutyDue clinicCertificate : Bool) : Bool :=
+  !dutyDue || clinicCertificate
+
+theorem dueCertificateRequiresClinic (clinicCertificate : Bool) :
+    satisfiesCertificateDuty true clinicCertificate = clinicCertificate := by
+  cases clinicCertificate <;> rfl
+
+example : satisfiesCertificateDuty true true = true := rfl
+example : satisfiesCertificateDuty true false = false := rfl
+
+end LocalLaw.«江苏省».«常州市».«常州市养犬管理条例».Extra7

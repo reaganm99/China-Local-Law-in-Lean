@@ -56,3 +56,27 @@ example : ¬ fulfillsResourceSurveyDuties True True True True True False := by
   decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市生态文明之都建设条例»
+
+
+/- 《杭州市生态文明之都建设条例》
+杭州市人民代表大会 · 索引公布日 2025-08-12，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198e027055609e6
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市生态文明之都建设条例».Extra1
+
+/- 原文
+第一条　为了建设生态文明之都，打造美丽中国样本，推进人与自然和谐共生的现代化，根据有关法律、法规，结合本市实际，制定本条例。
+-/
+
+/- 立法目的。以生态文明之都、美丽中国样本和人与自然和谐共生的现代化为立法目标，结合本市实际 -/
+def coversPurposes (ecologicalCity nationalExample harmonyModernization : Bool) : Bool :=
+  ecologicalCity && nationalExample && harmonyModernization
+
+theorem cityGoalRequired (nationalExample harmonyModernization : Bool) :
+    coversPurposes false nationalExample harmonyModernization = false := by rfl
+
+example : coversPurposes true true true = true := by decide
+example : coversPurposes true true false = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市生态文明之都建设条例».Extra1

@@ -38,3 +38,28 @@ example : rescueInjuryWithinFundScope true true false = false := rfl
 example : rescueInjuryWithinFundScope false true true = false := rfl
 
 end LocalLaw.«浙江省».«金华市».«金华市无偿施救规定»
+
+
+/- 《金华市无偿施救规定》
+金华市人民代表大会常务委员会 · 索引公布日 2020-08-12，施行日 2020-09-12
+https://flk.npc.gov.cn/detail?id=ff80808175265dd401752a60170603a4
+-/
+
+namespace LocalLaw.«浙江省».«金华市».«金华市无偿施救规定».Extra4
+
+/- 原文
+第四条　无偿施救人因实施紧急救助行为造成受助人损害的，依法不承担民事责任。
+-/
+
+/- 紧急无偿施救的民事责任。无偿施救人因紧急救助行为造成受助人损害时依法免负民事责任。 -/
+def civilImmunityUnderArticle4 (gratuitous emergency causedRecipientHarm : Bool) : Bool :=
+  gratuitous && emergency && causedRecipientHarm
+
+theorem immunityInEmergencyRequiresGratuitousAid (gratuitous : Bool) :
+    civilImmunityUnderArticle4 gratuitous true true = gratuitous := by
+  cases gratuitous <;> rfl
+
+example : civilImmunityUnderArticle4 true true true = true := by decide
+example : civilImmunityUnderArticle4 true false true = false := by decide
+
+end LocalLaw.«浙江省».«金华市».«金华市无偿施救规定».Extra4

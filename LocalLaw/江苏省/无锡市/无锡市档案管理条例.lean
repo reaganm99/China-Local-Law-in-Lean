@@ -58,3 +58,29 @@ example : barsDepositedArchiveAction false .publish = true := by decide
 example : barsDepositedArchiveAction true .provideToOthers = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市档案管理条例»
+
+
+/- 《无锡市档案管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2011-05-25
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016128873a8d3eab
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市档案管理条例».Extra2
+
+/- 原文
+第二条　本条例所称档案，是指本市行政区域内过去和现在的国家机构、社会组织以及个人从事政治、军事、经济、教育、科学、技术、文化、卫生、体育、宗教等活动直接形成的，对国家和社会有保存价值的各种文字、图表、声像、实物、电子文件等不同形式的历史记录。
+-/
+
+/- 档案定义。记录须在本市行政区域内由活动直接形成，具有国家和社会保存价值。载体形式不单独限制定义。 -/
+def isArchive (withinCity directlyFormed preservationValue : Bool) : Bool :=
+  withinCity && directlyFormed && preservationValue
+
+theorem indirectRecordOutsideDefinition (withinCity preservationValue : Bool) :
+    isArchive withinCity false preservationValue = false := by
+  cases withinCity <;> rfl
+
+example : isArchive true true true = true := rfl
+example : isArchive true true false = false := rfl
+example : isArchive false true true = false := rfl
+
+end LocalLaw.«江苏省».«无锡市».«无锡市档案管理条例».Extra2

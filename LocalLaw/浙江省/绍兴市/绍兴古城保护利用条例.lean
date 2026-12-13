@@ -47,3 +47,27 @@ example : repairArrangement false true true = .outsideScope := by decide
 example : repairArrangement true false false = .outsideScope := by decide
 
 end LocalLaw.«浙江省».«绍兴市».«绍兴古城保护利用条例»
+
+
+/- 《绍兴古城保护利用条例》
+绍兴市人民代表大会常务委员会 · 索引公布日 2018-11-15，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685adc47650fea
+-/
+
+namespace LocalLaw.«浙江省».«绍兴市».«绍兴古城保护利用条例».Extra22
+
+/- 原文
+第二十二条　除依法批准的基础设施和公共服务设施建设外，不得在府山、塔山、蕺山等山体范围内进行与古城保护无关的生产和开发活动，不得侵占、破坏山体，不得擅自砍伐林木，不得倾倒、堆放污染物。
+-/
+
+/- 古城山体活动限制。在所列山体范围内，禁止与古城保护无关的生产开发，但依法批准的基础设施或公共服务设施建设除外。禁止侵占破坏、擅伐林木及倾倒堆放污染物。 -/
+def hillActivityProhibited (inHill unrelatedDevelopment approved facility encroachmentOrDamage unauthorizedFelling pollutionDeposit : Bool) : Bool :=
+  inHill && ((unrelatedDevelopment && !(approved && facility)) || encroachmentOrDamage || unauthorizedFelling || pollutionDeposit)
+
+theorem damageStillProhibited (felling deposit : Bool) : hillActivityProhibited true true true true true felling deposit = true := by
+  rfl
+
+example : hillActivityProhibited true true false true false false false = true := by decide
+example : hillActivityProhibited true true true true false false false = false := by decide
+
+end LocalLaw.«浙江省».«绍兴市».«绍兴古城保护利用条例».Extra22

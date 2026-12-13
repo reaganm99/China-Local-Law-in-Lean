@@ -2,7 +2,7 @@
 
 [返回江苏省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **22 件**。其中 22 件合计 **970 条**，0 件条数待核。已开始 22 件，含 887 条规则和 21 条施行日。
+候选 **22 件**。其中 22 件合计 **970 条**，0 件条数待核。已开始 22 件，含 902 条规则和 21 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -413,6 +413,35 @@ example : mayDesignateHistoricBuilding 30 false true false false false true = fa
 
 索引公布日 2026-10-19，施行日 2026-10-19。
 
+> 第三条　本条例所称垛田，又称垎田、垎岸等，是指在本市里下河地区人工开挖网状深沟，扒取湖荡、沼泽泥土堆垒形成，多面环水、水田交错、形态各异的垛状农田，以及与之相关的传统农业系统、生态系统和文化自然景观。
+
+[第 3 条 · 垛田定义 · 查看 Lean 形式化](泰州市垛田保护条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 垛田定义。垛状农田以里下河地域、形成方式和形态为要素，相关传统农业系统、生态系统及文化自然景观也在定义内 -/
+def qualifiesAsDuoField (inLixiahe artificialNetworkDitches piledLakeOrMarshSoil
+    waterOnSeveralSides interspersedPaddies moundFarmland : Bool) : Bool :=
+  inLixiahe && artificialNetworkDitches && piledLakeOrMarshSoil &&
+    waterOnSeveralSides && interspersedPaddies && moundFarmland
+
+def fallsWithinDuoFieldDefinition (qualifyingFarmland associatedAgriculture
+    associatedEcology associatedLandscape : Bool) : Bool :=
+  qualifyingFarmland || associatedAgriculture || associatedEcology || associatedLandscape
+
+theorem associatedEcosystemIncluded (farmland agriculture landscape : Bool) :
+    fallsWithinDuoFieldDefinition farmland agriculture true landscape = true := by
+  simp [fallsWithinDuoFieldDefinition]
+
+example : qualifiesAsDuoField true true true true true true = true := by decide
+example : qualifiesAsDuoField false true true true true true = false := by decide
+example : fallsWithinDuoFieldDefinition false false false false = false := by decide
+```
+
+</details>
+
 > 第九条　下列镇（街道）和村的垛田区域划为垛田保护区：
 > （一）兴化市千垛镇、沙沟镇、中堡镇、垛田街道；
 > （二）海陵区华港镇港口村、溪西村、溪东村；
@@ -554,6 +583,121 @@ example : visibilitySpeedAndExit 200 = (none, false) := by decide
 
 索引公布日 2026-10-19，施行日 2026-10-19。
 
+> 第八条　禁止在下列地点燃放烟花爆竹：
+> （一）文物保护单位、展览馆、纪念馆、图书馆、博物馆、档案馆等公共文化场所；
+> （二）党政机关、事业单位驻地；
+> （三）幼儿园、学校、医疗机构、敬老院、儿童福利院；
+> （四）商品交易市场，住宅小区；
+> （五）城市机动车道、非机动车道、人行道以及城市快速路沿线；
+> （六）车站、码头等交通枢纽以及铁路线路安全保护区内；
+> （七）城市绿地、河道，饮用水水源保护区；
+> （八）易燃易爆物品生产、储存单位和销售场所，输气（油）设施，架空电力线和通讯线路、有线广播线下方以及输变电设施安全保护区内；
+> （九）法律、法规规定的禁止燃放烟花爆竹的其他地点。
+> 前款规定禁止燃放烟花爆竹的地点，由公安机关设置明显的警示标志。
+
+[第 8 条 · 禁放场所及公示责任 · 查看 Lean 形式化](泰州市市区烟花爆竹燃放管理条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁放场所及公示责任。所列场所及其他依法禁放地点由公安机关设置醒目警示标志 -/
+inductive Venue where
+  | publicCulture | publicAgency | educationMedicalCare | marketOrHousing
+  | roadOrWalkway | transportOrRailProtection | greenSpaceRiverOrSource
+  | regulatedHazardOrUtilitySite | otherwise
+
+def venueRestricted (venue : Venue) (otherLawProhibits : Bool) : Bool :=
+  match venue with
+  | .otherwise => otherLawProhibits
+  | _ => true
+
+def policeSignsDutyMet (venue : Venue) (otherLawProhibits visibleSign : Bool) : Bool :=
+  !venueRestricted venue otherLawProhibits || visibleSign
+
+theorem publicCultureSiteRequiresSign (otherLawProhibits visibleSign : Bool) :
+    policeSignsDutyMet .publicCulture otherLawProhibits visibleSign = visibleSign := rfl
+
+example : policeSignsDutyMet .marketOrHousing false false = false := by decide
+example : policeSignsDutyMet .otherwise false false = true := by decide
+```
+
+</details>
+
+> 第九条　禁止在下列时段内燃放烟花爆竹：
+> （一）中考、高考期间；
+> （二）市人民政府发布的重污染天气预警期间；
+> （三）市、区人民政府发布的重大活动保障期间。
+
+[第 9 条 · 禁放时段 · 查看 Lean 形式化](泰州市市区烟花爆竹燃放管理条例.lean#L96)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁放时段。中高考、依法发布的市级重污染预警和市区政府重大活动保障期间分别触发禁放 -/
+def periodProhibited (entranceExam cityPollutionAlert cityOrDistrictEventProtection : Bool) : Bool :=
+  entranceExam || cityPollutionAlert || cityOrDistrictEventProtection
+
+theorem examPeriodProhibits (alert event : Bool) :
+    periodProhibited true alert event = true := rfl
+
+example : periodProhibited false true false = true := by decide
+example : periodProhibited false false false = false := by decide
+```
+
+</details>
+
+> 第十条　在禁止燃放烟花爆竹的区域、地点和时段外，每日六时至二十二时可以燃放烟花爆竹，其他时间不得燃放。农历腊月二十三至正月十八燃放烟花爆竹不受上述时间的限制。
+
+[第 10 条 · 区域地点时段前置条件 · 查看 Lean 形式化](泰州市市区烟花爆竹燃放管理条例.lean#L113)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域地点时段前置条件。日常钟点限制及节期例外均以区域、地点及其他禁放时段条件为前提 -/
+def timeRuleAllows (prohibitedArea prohibitedVenue prohibitedPeriod regularHours festival : Bool) : Bool :=
+  !(prohibitedArea || prohibitedVenue || prohibitedPeriod) && (regularHours || festival)
+
+theorem festivalDoesNotOverrideAreaRestriction (venue period hours : Bool) :
+    timeRuleAllows true venue period hours true = false := rfl
+
+example : timeRuleAllows false false false false true = true := by decide
+example : timeRuleAllows false false false false false = false := by decide
+```
+
+</details>
+
+> 第十二条　在禁止燃放烟花爆竹的区域内，禁止任何单位和个人销售烟花爆竹。
+> 在禁止燃放烟花爆竹的区域内，本条例施行前已经核发、尚在有效期内的《烟花爆竹经营（批发）许可证》《烟花爆竹经营（零售）许可证》，由原发证部门依法撤回并给予补偿。
+
+[第 12 条 · 销售限制和许可证补偿 · 查看 Lean 形式化](泰州市市区烟花爆竹燃放管理条例.lean#L127)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 销售限制和许可证补偿。禁放区域内禁止销售，原发证部门应依法撤回施行前核发且尚有效的经营许可证并补偿 -/
+inductive SalesPermit where
+  | wholesale | retail | other
+
+def salesProhibited (restrictedArea : Bool) : Prop := restrictedArea = true
+
+def withdrawalAndCompensationDue (area preEffective stillValid : Bool) (license : SalesPermit) : Bool :=
+  area && preEffective && stillValid &&
+    (match license with | .other => false | _ => true)
+
+theorem expiredLicenseExcluded (area pre : Bool) (license : SalesPermit) :
+    withdrawalAndCompensationDue area pre false license = false := by
+  simp [withdrawalAndCompensationDue]
+
+example : withdrawalAndCompensationDue true true true .retail = true := by decide
+example : withdrawalAndCompensationDue true false true .wholesale = false := by decide
+```
+
+</details>
+
 > 第十四条　在禁止燃放烟花爆竹区域内的宾馆、酒店经营者应当承担下列烟花爆竹燃放管理责任：
 > （一）在醒目位置明示禁止燃放烟花爆竹。
 > （二）事先向消费者告知禁止燃放烟花爆竹的有关规定。
@@ -585,6 +729,28 @@ example : ¬ lodgingNoticeRequirementsMet true false true := by
 
 </details>
 
+> 第十五条　从事婚庆、生日、庆典等礼仪服务的经营者在禁止燃放烟花爆竹的区域内提供服务的，应当告知服务对象禁止燃放烟花爆竹的有关规定，并不得为服务对象提供购买、燃放烟花爆竹的相关服务。
+
+[第 15 条 · 礼仪经营者义务 · 查看 Lean 形式化](泰州市市区烟花爆竹燃放管理条例.lean#L149)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 礼仪经营者义务。禁放区内提供礼仪服务时应告知相关规定，并不得提供购买或燃放相关服务 -/
+def etiquetteServiceCompliant (inRestrictedArea isEtiquetteService notified purchaseService
+    dischargeService : Bool) : Bool :=
+  !(inRestrictedArea && isEtiquetteService) || (notified && !purchaseService && !dischargeService)
+
+theorem noticeDoesNotExcusePurchaseService (dischargeService : Bool) :
+    etiquetteServiceCompliant true true true true dischargeService = false := rfl
+
+example : etiquetteServiceCompliant true true true false false = true := by decide
+example : etiquetteServiceCompliant true true false false false = false := by decide
+```
+
+</details>
+
 > 第十六条　任何单位和个人发现违反本条例规定销售、燃放烟花爆竹，有权进行劝阻，或者向公安机关、应急管理等部门举报。
 > 公安机关、应急管理等部门接到举报后，应当及时查处，查证属实的，可以给予举报人奖励。
 
@@ -605,6 +771,27 @@ theorem receivedReportsRequireTimelyHandling (verified : Bool) :
 example : reportResponse true true = (true, true) := by decide
 example : reportResponse true false = (true, false) := by decide
 example : reportResponse false false = (false, false) := by decide
+```
+
+</details>
+
+> 第二十条　负有烟花爆竹燃放管理职责的部门及其工作人员违反本条例规定，玩忽职守、滥用职权、徇私舞弊的，依法给予处分。
+
+[第 20 条 · 管理责任 · 查看 Lean 形式化](泰州市市区烟花爆竹燃放管理条例.lean#L164)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理责任。有管理职责的部门和工作人员违规且有失职、滥权、徇私舞弊之一时依法处分 -/
+def disciplinaryGround (managementDuty violatesRule negligence abuse favoritism : Bool) : Bool :=
+  managementDuty && violatesRule && (negligence || abuse || favoritism)
+
+theorem managementDutyRequired (violation negligence abuse favoritism : Bool) :
+    disciplinaryGround false violation negligence abuse favoritism = false := rfl
+
+example : disciplinaryGround true true false false true = true := by decide
+example : disciplinaryGround true true false false false = false := by decide
 ```
 
 </details>
@@ -997,6 +1184,53 @@ example : requiresGovernmentFireSafetyImprovements true true true true = false :
 
 </details>
 
+> 第二十七条　生产、经营、储存易燃易爆危险品的消防安全重点单位，应当指定掌握工艺流程、具备应急处置能力的有关人员兼职承担专业处置工作，设置辅助应急救援指挥决策的专用资料箱，根据需要配备专用灭火器材、储备专用灭火药剂并保持完好有效；发生事故时，应当立即启动应急救援预案，调派专业处置人员及时采取措施，防止引发爆炸、中毒、环境污染等其他事故，并为消防救援提供技术支持，协助做好堵漏、关阀、输转等应急处置工作。
+
+[第 27 条 · 重点单位人员指定职责 · 查看 Lean 形式化](泰州市消防条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点单位人员指定职责。生产、经营、储存相关危险品的重点单位应指定具备所要求资格的兼职处置人员 -/
+def designationRequired (keyUnit produces trades stores : Bool) : Bool :=
+  keyUnit && (produces || trades || stores)
+
+def designationDutyMet (keyUnit produces trades stores designatedQualifiedPerson : Bool) : Bool :=
+  !designationRequired keyUnit produces trades stores || designatedQualifiedPerson
+
+theorem keyStorageUnitMustDesignate :
+    designationRequired true false false true = true := by decide
+
+example : designationDutyMet true false false true false = false := by decide
+example : designationDutyMet true false false true true = true := by decide
+```
+
+</details>
+
+> 第二十八条　大型商业综合体和生产、经营、储存易燃易爆危险品场所的集中区域组建的消防安全区域联防互助组织，应当建立完善区域联防制度和通讯联络、应急响应机制，共同开展消防安全检查、火灾隐患整改等活动，及时处置初起火灾。
+
+[第 28 条 · 联防组织机制及协作职责 · 查看 Lean 形式化](泰州市消防条例.lean#L77)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 联防组织机制及协作职责。适用的联防互助组织应建立联防制度、联络及应急响应机制，并共同开展检查及整改 -/
+def mutualAidGovernanceMet (regionalRules communication response jointInspections jointRemediation :
+    Bool) : Bool :=
+  regionalRules && communication && response && jointInspections && jointRemediation
+
+theorem communicationMechanismRequired (rules response inspections remediation : Bool) :
+    mutualAidGovernanceMet rules false response inspections remediation = false := by
+  simp [mutualAidGovernanceMet]
+
+example : mutualAidGovernanceMet true true true true true = true := by decide
+example : mutualAidGovernanceMet true true true true false = false := by decide
+```
+
+</details>
+
 > 第三十八条　开发区、工业园区、风景名胜区等各类园区的管理机构依照本级人民政府赋予的职责，做好管理区域内的消防工作，协助人民政府有关部门或者按照授权依法履行消防监督管理职责。
 
 [第 38 条 · 园区管理机构依法履行消防监督管理职责的授权分支 · 查看 Lean 形式化](泰州市消防条例.lean#L33)
@@ -1025,6 +1259,32 @@ example : satisfiesAuthorizedParkSupervisionBranch true false true = false := by
 
 索引公布日 2021-12-10，施行日 2022-03-01。
 
+> 第二条　本市行政区域内的献血、采血、供血、临床用血及其监督管理活动，适用本条例。
+
+[第 2 条 · 地域及事项范围 · 查看 Lean 形式化](泰州市献血条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域及事项范围。限市域内五类活动 -/
+inductive BloodActivity where
+  | donation | collection | supply | clinicalUse | supervision | other
+
+def appliesToActivity (inCity : Bool) (activity : BloodActivity) : Bool :=
+  inCity && match activity with
+  | .other => false
+  | _ => true
+
+theorem outsideCityExcluded (activity : BloodActivity) :
+    appliesToActivity false activity = false := rfl
+
+example : appliesToActivity true .supervision = true := by decide
+example : appliesToActivity true .other = false := by decide
+```
+
+</details>
+
 > 第六条　市、县级市（区）人民政府应当根据本行政区域医疗水平、临床用血需求、人口数量和结构等情况，制定和下达年度献血计划，动员和组织公民献血，并加强监督考核，对年度献血计划完成情况进行通报。
 > 国家机关、企业事业单位、社会团体、高等学校、村民委员会、居民委员会应当按照年度献血计划，动员和组织本单位、本居住区的适龄公民参加献血，保证年度献血计划的完成。
 
@@ -1046,6 +1306,51 @@ theorem missingCompletionReportLeavesDutiesUnfulfilled
 
 example : annualPlanDutiesFulfilled true true true true true = true := by decide
 example : annualPlanDutiesFulfilled true false true true true = false := by decide
+```
+
+</details>
+
+> 第十二条　血站应当开展献血宣传工作，通过设立开放日等活动，普及血液采集、储存、分离、检验和供应等知识，引导社会公众积极参加无偿献血。
+
+[第 12 条 · 血站宣传义务 · 查看 Lean 形式化](泰州市献血条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 血站宣传义务。宣传包含知识普及和引导自愿献血，开放日仅为活动示例 -/
+def outreachDutyMet (providesEducation encouragesUnpaidDonation : Bool) : Bool :=
+  providesEducation && encouragesUnpaidDonation
+
+theorem educationAloneInsufficient : outreachDutyMet true false = false := by decide
+
+example : outreachDutyMet true true = true := by decide
+example : outreachDutyMet false true = false := by decide
+```
+
+</details>
+
+> 第十六条　血站应当向社会公开采血点服务时间、地址、联系方式、投诉举报受理方式及其程序，每月公布采血量、供血量、免交临床用血费用数额等信息。
+> 对组织献血人数较多的单位，血站可以提供预约上门采血服务。
+
+[第 16 条 · 公开义务 · 查看 Lean 形式化](泰州市献血条例.lean#L91)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公开义务。公开采血点时间、地址、联系方式及投诉举报受理方式和程序，并每月发布采血量、供血量及免交费用数额等信息 -/
+def stationDisclosureMet (hours address contact complaintChannel complaintProcedure
+    collectionVolume supplyVolume waivedFees : Bool) : Bool :=
+  hours && address && contact && complaintChannel && complaintProcedure &&
+    collectionVolume && supplyVolume && waivedFees
+
+theorem complaintProcedureRequired (h a c k x y z : Bool) :
+    stationDisclosureMet h a c k false x y z = false := by
+  simp [stationDisclosureMet]
+
+example : stationDisclosureMet true true true true true true true true = true := by decide
+example : stationDisclosureMet true true true true true true true false = false := by decide
 ```
 
 </details>
@@ -1073,6 +1378,55 @@ theorem citizenDonatingAtSiteQualifiesForFreeParking :
 example : qualifiesForFreeParking true false = false := by decide
 example : encouragedToOfferPreferentialService true false true = true := by decide
 example : encouragedToOfferPreferentialService true false false = false := by decide
+```
+
+</details>
+
+> 第三十二条　违反本条例第十八条第二款规定，擅自阻止流动采血车停靠，干扰和妨碍流动采血车正常工作，构成违反治安管理行为的，由公安机关依法予以处罚。
+
+[第 32 条 · 违法责任 · 查看 Lean 形式化](泰州市献血条例.lean#L109)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法责任。擅自阻止停靠并干扰妨碍正常工作且构成治安管理违法时，由公安机关依法处罚 -/
+def policePenaltyTriggered (unauthorizedObstruction interferesWithWork publicOrderOffense : Bool) : Bool :=
+  unauthorizedObstruction && interferesWithWork && publicOrderOffense
+
+theorem publicOrderOffenseRequired (a b : Bool) :
+    policePenaltyTriggered a b false = false := by simp [policePenaltyTriggered]
+
+example : policePenaltyTriggered true true true = true := by decide
+example : policePenaltyTriggered true false true = false := by decide
+```
+
+</details>
+
+> 第三十四条　外国公民、华侨、香港特别行政区居民、澳门特别行政区居民和台湾地区居民在本市无偿献血以及捐献造血干细胞的，享受同等待遇。
+
+[第 34 条 · 同等待遇 · 查看 Lean 形式化](泰州市献血条例.lean#L123)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同等待遇。列举身份人员在本市无偿捐献时享受同等待遇 -/
+inductive ListedDonor where
+  | foreignCitizen | overseasChinese | hongKong | macao | taiwan | other
+
+inductive DonationKind where
+  | unpaidBlood | stemCells | other
+
+def receivesEqualTreatment (inCity : Bool) (person : ListedDonor) (donation : DonationKind) : Bool :=
+  inCity && (match person with | .other => false | _ => true) &&
+    (match donation with | .other => false | _ => true)
+
+theorem localDonationRequired (person : ListedDonor) (donation : DonationKind) :
+    receivesEqualTreatment false person donation = false := rfl
+
+example : receivesEqualTreatment true .taiwan .unpaidBlood = true := by decide
+example : receivesEqualTreatment true .foreignCitizen .other = false := by decide
 ```
 
 </details>
@@ -1348,19 +1702,19 @@ example : requiresPerimeterWarnings .other = false := by decide
 | [泰州市全民健身条例](原文/泰州市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bc62f018585396669132e) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L99) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 5 条 · 职责分工事项](条文补录801.lean#L26) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 7 条 · 各级职责](条文补录701.lean#L53) · [第 8 条 · 并列三项任务](条文补录1101.lean#L169) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L55) · [10](泰州市全民健身条例.lean#L11) · [第 11 条 · 并列两项任务](条文补录1101.lean#L182) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 13 条 · 标准规范核对](条文补录1401.lean#L26) · [第 14 条 · 分句条件义务](条文补录601.lean#L27) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 16 条 · 条件义务](条文补录401.lean#L67) · [第 17 条 · 鼓励事项](条文补录1501.lean#L26) · [第 18 条 · 数量下限](条文补录101.lean#L150) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 20 条 · 义务](行为规范001.lean#L104) · [第 21 条 · 条件义务](条文补录401.lean#L80) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 23 条 · 分项义务](条文补录301.lean#L116) · [第 24 条 · 周期办理](条文补录1201.lean#L39) · [第 25 条 · 义务](行为规范001.lean#L108) · [第 26 条 · 加强工作](条文补录1701.lean#L25) · [第 27 条 · 义务](行为规范001.lean#L112) · [第 28 条 · 义务](行为规范001.lean#L116) · [第 29 条 · 许可条件与方式](条文补录2101.lean#L25) · [30](泰州市全民健身条例.lean#L34) · [第 31 条 · 普遍禁止](条文补录701.lean#L66) · [第 32 条 · 义务](行为规范001.lean#L120) · [第 33 条 · 并列三项任务](条文补录1101.lean#L195) · [第 34 条 · 义务](行为规范001.lean#L124) · [第 35 条 · 并列三项任务](条文补录1101.lean#L208) · [第 36 条 · 周期办理](条文补录1201.lean#L52) · [第 37 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 38 条 · 义务](行为规范001.lean#L128) · [第 39 条 · 办理程度核对](条文补录2501.lean#L26) · [第 40 条 · 鼓励事项](条文补录1501.lean#L40) · [第 41 条 · 法律法规转致](条文补录1001.lean#L52) · [第 42 条 · 倍数罚款](条文补录101.lean#L164) · [第 43 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 44 条 · 罚款区间](数值规则.lean#L42) · [第 45 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 46 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 47 条 · 施行日](条文补录14201.lean#L42) |
 | [泰州市养老服务条例](原文/泰州市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b73968b770412) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L138) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 村居委员会职责](条文补录701.lean#L79) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 7 条 · 会同办理](条文补录1201.lean#L65) · [第 8 条 · 主体许可行为](条文补录901.lean#L51) · [第 9 条 · 分句条件义务](条文补录601.lean#L53) · [第 10 条 · 日数余量](条文补录001.lean#L210) · [第 11 条 · 鼓励事项](条文补录1501.lean#L68) · [第 12 条 · 明示途径核对](条文补录2701.lean#L12) · [第 13 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 14 条 · 清单义务适用](条文补录2001.lean#L13) · [第 15 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 17 条 · 鼓励事项](条文补录1501.lean#L82) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L83) · [19](泰州市养老服务条例.lean#L11) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 21 条 · 义务](行为规范001.lean#L135) · [第 22 条 · 数量下限](条文补录101.lean#L178) · [第 23 条 · 义务](行为规范001.lean#L139) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 26 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 28 条 · 义务](行为规范001.lean#L143) · [第 29 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 31 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 32 条 · 义务](行为规范001.lean#L147) · [第 33 条 · 义务](行为规范001.lean#L151) · [第 34 条 · 义务](行为规范001.lean#L155) · [第 35 条 · 禁止行为](条文补录001.lean#L226) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L155) · [第 38 条 · 条件许可行为](条文补录901.lean#L64) · [第 39 条 · 周期办理](条文补录1201.lean#L104) · [第 40 条 · 义务](行为规范001.lean#L159) · [第 41 条 · 并列两项任务](条文补录1101.lean#L221) · [第 42 条 · 并列三项任务](条文补录1101.lean#L234) · [43](泰州市养老服务条例.lean#L26) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L168) · [第 45 条 · 并列两项任务](条文补录1101.lean#L247) · [第 46 条 · 义务](行为规范001.lean#L163) · [第 47 条 · 义务](行为规范001.lean#L167) · [第 48 条 · 周期办理](条文补录1201.lean#L117) · [第 49 条 · 法律法规转致](条文补录1001.lean#L65) · [第 50 条 · 罚款区间](数值规则.lean#L55) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 53 条 · 施行日](条文补录001.lean#L244) |
 | [泰州市农业面源污染防治条例](原文/泰州市农业面源污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98ec307f07) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [2](泰州市农业面源污染防治条例.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14802.lean#L12) · [第 4 条 · 协调关系核对](条文补录2701.lean#L25) · [第 5 条 · 并列两项任务](条文补录1101.lean#L260) · [第 6 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 7 条 · 及时办理](条文补录1201.lean#L130) · [第 8 条 · 义务](行为规范001.lean#L174) · [第 9 条 · 职责分工事项](条文补录801.lean#L56) · [第 10 条 · 鼓励事项](条文补录1501.lean#L96) · [第 11 条 · 及时办理](条文补录1201.lean#L143) · [第 12 条 · 及时办理](条文补录1201.lean#L156) · [第 13 条 · 义务](行为规范001.lean#L178) · [第 14 条 · 义务](行为规范001.lean#L182) · [第 15 条 · 及时办理](条文补录1201.lean#L169) · [第 16 条 · 义务](行为规范001.lean#L186) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 18 条 · 义务](行为规范001.lean#L190) · [第 19 条 · 义务](行为规范001.lean#L194) · [第 20 条 · 前件合读与禁止行为](条文补录15301.lean#L101) · [第 21 条 · 并列两项任务](条文补录1101.lean#L273) · [第 22 条 · 并列两项任务](条文补录1101.lean#L286) · [第 23 条 · 义务](行为规范001.lean#L198) · [第 24 条 · 义务](行为规范001.lean#L202) · [第 25 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 27 条 · 及时办理](条文补录1201.lean#L182) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L139) · [29](泰州市农业面源污染防治条例.lean#L27) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 31 条 · 并列两项任务](条文补录1101.lean#L299) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 33 条 · 并列两项任务](条文补录1101.lean#L312) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 35 条 · 阶段义务](条文补录501.lean#L54) · [第 36 条 · 法律法规转致](条文补录1001.lean#L104) · [第 37 条 · 罚款区间](数值规则.lean#L69) · [第 38 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 39 条 · 施行日](条文补录14201.lean#L56) |
-| [泰州市制定地方性法规条例](原文/泰州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61f1d4535e7c) | 78 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 10 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 11 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 12 条 · 办理程度核对](条文补录2501.lean#L39) · [第 13 条 · 决定审批主体](条文补录2201.lean#L25) · [第 14 条 · 日数余量](条文补录001.lean#L257) · [第 15 条 · 分句条件义务](条文补录601.lean#L79) · [第 16 条 · 行动时效性核对](条文补录2501.lean#L52) · [第 17 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 18 条 · 可选行为记录](条文补录9901.lean#L12) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 20 条 · 同一记录办理事项核对](条文补录14801.lean#L11) · [第 21 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 22 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 25 条 · 数量下限](条文补录101.lean#L191) · [第 26 条 · 听取职责核对](条文补录2801.lean#L26) · [第 27 条 · 派员职责核对](条文补录2801.lean#L39) · [第 28 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 29 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 30 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [31](泰州市制定地方性法规条例.lean#L11) · [第 32 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 33 条 · 过半数](条文补录101.lean#L204) · [第 34 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 35 条 · 条件许可行为](条文补录901.lean#L77) · [第 36 条 · 条件义务](条文补录401.lean#L93) · [第 37 条 · 决定审批主体](条文补录2201.lean#L38) · [第 38 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 39 条 · 阶段义务](条文补录501.lean#L67) · [第 40 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 41 条 · 制定编制主体](条文补录2201.lean#L51) · [第 43 条 · 派员职责核对](条文补录2801.lean#L52) · [第 44 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 45 条 · 条件义务](条文补录401.lean#L106) · [第 46 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L12) · [第 47 条 · 报告报送要求](条文补录2401.lean#L24) · [第 48 条 · 分句条件义务](条文补录601.lean#L92) · [第 49 条 · 数量下限](条文补录101.lean#L217) · [第 50 条 · 指定事件之前的办理记录](条文补录13601.lean#L10) · [第 51 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [52](泰州市制定地方性法规条例.lean#L26) · [第 53 条 · 过半数](条文补录101.lean#L230) · [第 54 条 · 可选决策程序](条文补录3101.lean#L96) · [第 55 条 · 可选办理方式](条文补录3101.lean#L110) · [第 56 条 · 可选决策程序](条文补录3101.lean#L124) · [第 57 条 · 前件和对应事项之事前办理](条文补录19501.lean#L26) · [第 58 条 · 期限余量](数值规则.lean#L82) · [第 59 条 · 首项明确行为的选择办理](条文补录18401.lean#L11) · [第 60 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 61 条 · 工作日数余量](条文补录001.lean#L272) · [第 62 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 63 条 · 分句条件义务](条文补录601.lean#L105) · [第 64 条 · 过半数](条文补录101.lean#L243) · [第 65 条 · 并列行为核对](条文补录2301.lean#L26) · [第 66 条 · 数量下限](条文补录101.lean#L259) · [第 67 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 68 条 · 加强工作](条文补录1701.lean#L38) · [第 69 条 · 可选组织及规划](条文补录3101.lean#L138) · [第 70 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 71 条 · 义务](行为规范001.lean#L209) · [第 72 条 · 义务](行为规范001.lean#L213) · [第 73 条 · 条件义务](条文补录401.lean#L119) · [第 74 条 · 报告报送要求](条文补录2401.lean#L37) · [第 75 条 · 阶段义务](条文补录501.lean#L80) · [第 76 条 · 主体许可行为](条文补录901.lean#L90) · [第 77 条 · 及时办理](条文补录1201.lean#L195) · [第 78 条 · 施行日](条文补录14201.lean#L70) |
+| [泰州市制定地方性法规条例](原文/泰州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f61f1d4535e7c) | 78 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 10 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 11 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 12 条 · 办理程度核对](条文补录2501.lean#L39) · [第 13 条 · 决定审批主体](条文补录2201.lean#L25) · [第 14 条 · 日数余量](条文补录001.lean#L257) · [第 15 条 · 分句条件义务](条文补录601.lean#L79) · [第 16 条 · 行动时效性核对](条文补录2501.lean#L52) · [第 17 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 18 条 · 可选行为记录](条文补录9901.lean#L12) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 20 条 · 同一记录办理事项核对](条文补录14801.lean#L11) · [第 21 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 22 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 25 条 · 数量下限](条文补录101.lean#L191) · [第 26 条 · 听取职责核对](条文补录2801.lean#L26) · [第 27 条 · 派员职责核对](条文补录2801.lean#L39) · [第 28 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 29 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 30 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [31](泰州市制定地方性法规条例.lean#L11) · [第 32 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 33 条 · 过半数](条文补录101.lean#L204) · [第 34 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 35 条 · 条件许可行为](条文补录901.lean#L77) · [第 36 条 · 条件义务](条文补录401.lean#L93) · [第 37 条 · 决定审批主体](条文补录2201.lean#L38) · [第 38 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 39 条 · 阶段义务](条文补录501.lean#L67) · [第 40 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 41 条 · 制定编制主体](条文补录2201.lean#L51) · [第 42 条 · 机关与会议行为对应](条文补录29201.lean#L8) · [第 43 条 · 派员职责核对](条文补录2801.lean#L52) · [第 44 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 45 条 · 条件义务](条文补录401.lean#L106) · [第 46 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L12) · [第 47 条 · 报告报送要求](条文补录2401.lean#L24) · [第 48 条 · 分句条件义务](条文补录601.lean#L92) · [第 49 条 · 数量下限](条文补录101.lean#L217) · [第 50 条 · 指定事件之前的办理记录](条文补录13601.lean#L10) · [第 51 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [52](泰州市制定地方性法规条例.lean#L26) · [第 53 条 · 过半数](条文补录101.lean#L230) · [第 54 条 · 可选决策程序](条文补录3101.lean#L96) · [第 55 条 · 可选办理方式](条文补录3101.lean#L110) · [第 56 条 · 可选决策程序](条文补录3101.lean#L124) · [第 57 条 · 前件和对应事项之事前办理](条文补录19501.lean#L26) · [第 58 条 · 期限余量](数值规则.lean#L82) · [第 59 条 · 首项明确行为的选择办理](条文补录18401.lean#L11) · [第 60 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 61 条 · 工作日数余量](条文补录001.lean#L272) · [第 62 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 63 条 · 分句条件义务](条文补录601.lean#L105) · [第 64 条 · 过半数](条文补录101.lean#L243) · [第 65 条 · 并列行为核对](条文补录2301.lean#L26) · [第 66 条 · 数量下限](条文补录101.lean#L259) · [第 67 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 68 条 · 加强工作](条文补录1701.lean#L38) · [第 69 条 · 可选组织及规划](条文补录3101.lean#L138) · [第 70 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 71 条 · 义务](行为规范001.lean#L209) · [第 72 条 · 义务](行为规范001.lean#L213) · [第 73 条 · 条件义务](条文补录401.lean#L119) · [第 74 条 · 报告报送要求](条文补录2401.lean#L37) · [第 75 条 · 阶段义务](条文补录501.lean#L80) · [第 76 条 · 主体许可行为](条文补录901.lean#L90) · [第 77 条 · 及时办理](条文补录1201.lean#L195) · [第 78 条 · 施行日](条文补录14201.lean#L70) |
 | [泰州市历史文化名城名镇保护条例](原文/泰州市历史文化名城名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e01672444421) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 结合特定情况办理](条文补录1801.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 并列两项任务](条文补录1101.lean#L325) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 10 条 · 会同办理](条文补录1201.lean#L208) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L46) · [12](泰州市历史文化名城名镇保护条例.lean#L11) · [13](泰州市历史文化名城名镇保护条例.lean#L34) · [第 14 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 15 条 · 并列义务](条文补录401.lean#L132) · [第 16 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 17 条 · 期限余量](数值规则.lean#L96) · [第 18 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 19 条 · 清单义务适用](条文补录2001.lean#L27) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 23 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 25 条 · 禁止行为](条文补录001.lean#L287) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 28 条 · 禁止](行为规范001.lean#L220) · [第 29 条 · 立即办理](条文补录1201.lean#L221) · [第 30 条 · 条件义务](条文补录401.lean#L145) · [第 31 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 32 条 · 分句条件义务](条文补录601.lean#L118) · [第 33 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 34 条 · 主体许可行为](条文补录901.lean#L103) · [第 35 条 · 制定编制主体](条文补录2201.lean#L64) · [第 36 条 · 条件义务](条文补录401.lean#L158) · [第 37 条 · 普遍禁止](条文补录701.lean#L92) · [第 38 条 · 适应关系核对](条文补录2701.lean#L38) · [第 39 条 · 可选办理方式](条文补录3101.lean#L152) · [第 40 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 41 条 · 条件义务](条文补录401.lean#L171) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 43 条 · 依指定依据办理](条文补录1201.lean#L234) · [第 44 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 45 条 · 并列三项任务](条文补录1101.lean#L338) · [第 46 条 · 义务](行为规范001.lean#L224) · [第 48 条 · 罚款区间](条文补录001.lean#L305) · [第 49 条 · 罚款区间](条文补录001.lean#L322) · [第 50 条 · 罚款区间](条文补录001.lean#L339) · [第 51 条 · 罚款区间](条文补录001.lean#L352) · [第 52 条 · 按条内指引核对完整前件与适用依据分支](条文补录18501.lean#L11) · [第 53 条 · 法律法规转致](条文补录1001.lean#L117) · [第 54 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 55 条 · 施行日](条文补录14201.lean#L84) |
-| [泰州市垛田保护条例](原文/泰州市垛田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98a5a27f00) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 加强工作](条文补录1701.lean#L51) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [9](泰州市垛田保护条例.lean#L11) · [第 10 条 · 组织实施主体](条文补录2201.lean#L77) · [第 11 条 · 普遍禁止](条文补录701.lean#L105) · [第 12 条 · 会同办理](条文补录1201.lean#L247) · [第 13 条 · 义务](行为规范001.lean#L231) · [第 14 条 · 及时办理](条文补录1201.lean#L260) · [第 15 条 · 并列义务](条文补录401.lean#L184) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 17 条 · 分句条件义务](条文补录601.lean#L131) · [第 18 条 · 明示途径核对](条文补录2701.lean#L64) · [19](泰州市垛田保护条例.lean#L35) · [第 20 条 · 规划方案核对](条文补录1401.lean#L52) · [第 21 条 · 鼓励事项](条文补录1501.lean#L110) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 23 条 · 并列两项任务](条文补录1101.lean#L351) · [第 24 条 · 清单许可适用](条文补录2001.lean#L41) · [第 25 条 · 并列两项任务](条文补录1101.lean#L364) · [第 26 条 · 罚款区间](数值规则.lean#L110) · [第 27 条 · 罚款区间](条文补录001.lean#L365) · [第 28 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 29 条 · 法律法规转致](条文补录1001.lean#L130) · [第 30 条 · 施行日](条文补录14201.lean#L98) |
+| [泰州市垛田保护条例](原文/泰州市垛田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98a5a27f00) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [3](泰州市垛田保护条例.lean#L82) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 加强工作](条文补录1701.lean#L51) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [9](泰州市垛田保护条例.lean#L11) · [第 10 条 · 组织实施主体](条文补录2201.lean#L77) · [第 11 条 · 普遍禁止](条文补录701.lean#L105) · [第 12 条 · 会同办理](条文补录1201.lean#L247) · [第 13 条 · 义务](行为规范001.lean#L231) · [第 14 条 · 及时办理](条文补录1201.lean#L260) · [第 15 条 · 并列义务](条文补录401.lean#L184) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 17 条 · 分句条件义务](条文补录601.lean#L131) · [第 18 条 · 明示途径核对](条文补录2701.lean#L64) · [19](泰州市垛田保护条例.lean#L35) · [第 20 条 · 规划方案核对](条文补录1401.lean#L52) · [第 21 条 · 鼓励事项](条文补录1501.lean#L110) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 23 条 · 并列两项任务](条文补录1101.lean#L351) · [第 24 条 · 清单许可适用](条文补录2001.lean#L41) · [第 25 条 · 并列两项任务](条文补录1101.lean#L364) · [第 26 条 · 罚款区间](数值规则.lean#L110) · [第 27 条 · 罚款区间](条文补录001.lean#L365) · [第 28 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 29 条 · 法律法规转致](条文补录1001.lean#L130) · [第 30 条 · 施行日](条文补录14201.lean#L98) |
 | [泰州市城市快速路管理条例](原文/泰州市城市快速路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dc561d3aa3a5b) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L155) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L65) · [第 5 条 · 义务](行为规范001.lean#L238) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 7 条 · 禁止行为](条文补录001.lean#L383) · [8](泰州市城市快速路管理条例.lean#L11) · [第 9 条 · 分项禁止](条文补录301.lean#L171) · [10](泰州市城市快速路管理条例.lean#L35) · [第 11 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 12 条 · 法律法规转致](条文补录1001.lean#L143) · [第 13 条 · 罚款区间](条文补录001.lean#L400) · [第 14 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 15 条 · 罚款区间](数值规则.lean#L123) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 17 条 · 施行日](条文补录001.lean#L415) |
-| [泰州市市区烟花爆竹燃放管理条例](原文/泰州市市区烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a9935067f0a) | 22 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 4 条 · 并列三项任务](条文补录1101.lean#L377) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 并列两项任务](条文补录1101.lean#L390) · [第 7 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 11 条 · 阶段义务](条文补录501.lean#L93) · [第 13 条 · 分句条件义务](条文补录601.lean#L144) · [14](泰州市市区烟花爆竹燃放管理条例.lean#L11) · [16](泰州市市区烟花爆竹燃放管理条例.lean#L35) · [第 17 条 · 罚款区间](条文补录001.lean#L428) · [第 18 条 · 罚款区间](条文补录001.lean#L445) · [第 19 条 · 罚款区间](数值规则.lean#L137) · [第 21 条 · 法律法规转致](条文补录1001.lean#L169) · [第 22 条 · 施行日](条文补录14401.lean#L14) |
+| [泰州市市区烟花爆竹燃放管理条例](原文/泰州市市区烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a9935067f0a) | 22 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 4 条 · 并列三项任务](条文补录1101.lean#L377) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 并列两项任务](条文补录1101.lean#L390) · [第 7 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [8](泰州市市区烟花爆竹燃放管理条例.lean#L62) · [9](泰州市市区烟花爆竹燃放管理条例.lean#L96) · [10](泰州市市区烟花爆竹燃放管理条例.lean#L113) · [第 11 条 · 阶段义务](条文补录501.lean#L93) · [12](泰州市市区烟花爆竹燃放管理条例.lean#L127) · [第 13 条 · 分句条件义务](条文补录601.lean#L144) · [14](泰州市市区烟花爆竹燃放管理条例.lean#L11) · [15](泰州市市区烟花爆竹燃放管理条例.lean#L149) · [16](泰州市市区烟花爆竹燃放管理条例.lean#L35) · [第 17 条 · 罚款区间](条文补录001.lean#L428) · [第 18 条 · 罚款区间](条文补录001.lean#L445) · [第 19 条 · 罚款区间](数值规则.lean#L137) · [20](泰州市市区烟花爆竹燃放管理条例.lean#L164) · [第 21 条 · 法律法规转致](条文补录1001.lean#L169) · [第 22 条 · 施行日](条文补录14401.lean#L14) |
 | [泰州市房屋安全管理条例](原文/泰州市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce81320e79) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L194) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 并列四项任务](条文补录1101.lean#L403) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 6 条 · 鼓励事项](条文补录1501.lean#L124) · [第 7 条 · 组织开展职责核对](条文补录2801.lean#L65) · [第 8 条 · 义务](行为规范001.lean#L245) · [第 9 条 · 条件义务](条文补录401.lean#L197) · [第 10 条 · 清单义务适用](条文补录2001.lean#L55) · [第 11 条 · 清单禁止适用](条文补录2001.lean#L69) · [第 12 条 · 条件义务](条文补录401.lean#L210) · [第 13 条 · 周期办理](条文补录1201.lean#L273) · [14](泰州市房屋安全管理条例.lean#L11) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 16 条 · 分句条件义务](条文补录601.lean#L157) · [第 17 条 · 列举情形之一](条文补录301.lean#L212) · [第 18 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 19 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 20 条 · 义务](行为规范001.lean#L249) · [第 21 条 · 期限余量](数值规则.lean#L150) · [第 22 条 · 义务](行为规范001.lean#L253) · [第 23 条 · 条件权利行使](条文补录901.lean#L116) · [第 24 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 25 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 26 条 · 条件义务](条文补录401.lean#L223) · [27](泰州市房屋安全管理条例.lean#L28) · [第 28 条 · 条件禁止](条文补录401.lean#L236) · [第 29 条 · 义务](行为规范001.lean#L257) · [第 30 条 · 并列两项任务](条文补录1101.lean#L416) · [第 31 条 · 条件义务](条文补录401.lean#L249) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L262) · [第 34 条 · 义务](行为规范001.lean#L261) · [第 35 条 · 义务](行为规范001.lean#L265) · [第 36 条 · 罚款区间](条文补录001.lean#L460) · [第 37 条 · 罚款区间](条文补录001.lean#L473) · [第 38 条 · 罚款区间](条文补录001.lean#L486) · [第 39 条 · 罚款区间](条文补录001.lean#L500) · [第 40 条 · 罚款区间](条文补录001.lean#L513) · [第 41 条 · 罚款区间](条文补录001.lean#L526) · [第 42 条 · 罚款区间](条文补录001.lean#L539) · [第 43 条 · 罚款区间](条文补录001.lean#L552) · [第 44 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 46 条 · 独立分句的参照执行与事项核对](条文补录16801.lean#L39) · [第 47 条 · 分项释义同一对象核对](条文补录9201.lean#L26) · [第 48 条 · 施行日](条文补录14201.lean#L112) |
 | [泰州市托育服务条例](原文/泰州市托育服务条例.md) | [法源](https://tzrd.taizhou.gov.cn/dflf/dfxfgtl/art/2024/art_69c5b2908f2c4c7d890fb881eea8c0c8.html) | 46 | [22](泰州市托育服务条例.lean#L16) |
 | [泰州市文明行为条例](原文/泰州市文明行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019076221d8c0566) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L236) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L157) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 6 条 · 并列两项任务](条文补录1101.lean#L429) · [第 7 条 · 并列行为核对](条文补录2301.lean#L40) · [第 8 条 · 义务](行为规范001.lean#L272) · [第 9 条 · 按项核对政策支持](条文补录9301.lean#L63) · [第 10 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 11 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 12 条 · 分项禁止](条文补录301.lean#L253) · [第 13 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 14 条 · 分项禁止](条文补录301.lean#L277) · [第 15 条 · 分项禁止](条文补录301.lean#L299) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 17 条 · 义务](行为规范001.lean#L276) · [第 18 条 · 义务](行为规范001.lean#L280) · [第 19 条 · 义务](行为规范001.lean#L284) · [第 20 条 · 义务](行为规范001.lean#L288) · [第 21 条 · 义务](行为规范001.lean#L292) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 23 条 · 条件权利行使](条文补录901.lean#L129) · [第 24 条 · 义务](行为规范001.lean#L296) · [第 25 条 · 鼓励事项](条文补录1501.lean#L138) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 27 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 29 条 · 鼓励事项](条文补录1501.lean#L152) · [第 30 条 · 鼓励事项](条文补录1501.lean#L166) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 32 条 · 鼓励事项](条文补录1501.lean#L180) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 35 条 · 鼓励事项](条文补录1501.lean#L194) · [第 36 条 · 鼓励事项](条文补录1501.lean#L208) · [第 37 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 39 条 · 义务](行为规范001.lean#L300) · [第 40 条 · 乡镇和街道职责](条文补录701.lean#L170) · [第 41 条 · 村居委员会职责](条文补录701.lean#L183) · [第 42 条 · 可选委托、授权及邀请](条文补录3101.lean#L166) · [第 43 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 44 条 · 义务](行为规范001.lean#L304) · [45](泰州市文明行为条例.lean#L11) · [第 46 条 · 罚款区间](条文补录001.lean#L565) · [第 47 条 · 罚款区间](数值规则.lean#L163) · [第 48 条 · 罚款区间](条文补录001.lean#L578) · [第 49 条 · 罚款区间](条文补录001.lean#L591) · [50](泰州市文明行为条例.lean#L30) · [第 51 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 52 条 · 完整前件与指定办理分支](条文补录13201.lean#L28) · [第 53 条 · 法律法规转致](条文补录1001.lean#L195) · [第 54 条 · 施行日](条文补录14201.lean#L126) |
 | [泰州市标准化条例](原文/泰州市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703ccd492855b8) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L323) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [7](泰州市标准化条例.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 组织开展活动](条文补录1701.lean#L64) · [第 10 条 · 并列行为核对](条文补录2301.lean#L54) · [第 11 条 · 义务](行为规范001.lean#L16) · [第 12 条 · 义务](行为规范001.lean#L20) · [第 13 条 · 义务](行为规范001.lean#L24) · [第 14 条 · 鼓励事项](条文补录1501.lean#L222) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 16 条 · 支持事项](条文补录1501.lean#L236) · [第 17 条 · 鼓励事项](条文补录1501.lean#L250) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L65) · [20](泰州市标准化条例.lean#L28) · [第 21 条 · 并列两项任务](条文补录1101.lean#L442) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 23 条 · 并列两项任务](条文补录1101.lean#L455) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 26 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 29 条 · 周期办理](条文补录1201.lean#L286) · [第 30 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 31 条 · 并列两项任务](条文补录1101.lean#L468) · [第 32 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 34 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 35 条 · 条件许可行为](条文补录901.lean#L142) · [第 36 条 · 组织实施主体](条文补录2201.lean#L90) · [第 37 条 · 授权范围和办理记录](条文补录10901.lean#L12) · [第 38 条 · 特定人义务与承担记录](条文补录21401.lean#L9) · [第 39 条 · 主体权利行使](条文补录901.lean#L155) · [第 40 条 · 限期指令核对](条文补录2601.lean#L12) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 42 条 · 法律法规转致](条文补录1001.lean#L221) · [第 43 条 · 施行日](条文补录14201.lean#L140) |
 | [泰州市水环境保护条例](原文/泰州市水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf52ff0f39) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L339) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 政策表述与方式](条文补录1901.lean#L349) · [第 7 条 · 各级职责](条文补录701.lean#L209) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 9 条 · 加强工作](条文补录1701.lean#L77) · [第 10 条 · 编制文件](条文补录1601.lean#L285) · [11](泰州市水环境保护条例.lean#L11) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 14 条 · 条件禁止](条文补录401.lean#L275) · [第 15 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L299) · [第 17 条 · 按项核对明列禁止](条文补录9301.lean#L80) · [第 18 条 · 分句条件义务](条文补录601.lean#L170) · [第 19 条 · 义务](行为规范001.lean#L311) · [第 20 条 · 直接负责事项](条文补录801.lean#L161) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 23 条 · 并列四项任务](条文补录1101.lean#L481) · [第 24 条 · 并列时效核对](条文补录2301.lean#L68) · [第 25 条 · 条件义务](条文补录401.lean#L288) · [第 26 条 · 义务](行为规范001.lean#L315) · [第 27 条 · 加强工作](条文补录1701.lean#L90) · [第 28 条 · 禁止行为与对象同案核对](条文补录7601.lean#L140) · [第 29 条 · 罚款区间](条文补录001.lean#L611) · [第 30 条 · 任一情形](条文补录001.lean#L624) · [第 31 条 · 罚款区间](条文补录001.lean#L643) · [第 32 条 · 罚款区间](数值规则.lean#L176) · [第 33 条 · 罚款区间](条文补录001.lean#L656) · [第 34 条 · 罚款区间](条文补录001.lean#L672) · [第 35 条 · 罚款区间](条文补录001.lean#L686) · [第 36 条 · 罚款区间](条文补录001.lean#L700) · [37](泰州市水环境保护条例.lean#L33) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 40 条 · 施行日](条文补录14201.lean#L154) |
 | [泰州市河长制工作条例](原文/泰州市河长制工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cc62c90fa3c26) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L355) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 6 条 · 并列两项任务](条文补录1101.lean#L494) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 8 条 · 制度建设动作核对](条文补录7201.lean#L26) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L31) · [第 12 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [15](泰州市河长制工作条例.lean#L11) · [第 16 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 17 条 · 条件义务](条文补录401.lean#L301) · [第 18 条 · 并列两项任务](条文补录1101.lean#L507) · [19](泰州市河长制工作条例.lean#L33) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 21 条 · 并列义务](条文补录401.lean#L314) · [第 22 条 · 并列两项任务](条文补录1101.lean#L520) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 24 条 · 并列三项任务](条文补录1101.lean#L533) · [第 25 条 · 义务](行为规范001.lean#L35) · [第 26 条 · 义务](行为规范001.lean#L39) · [第 27 条 · 并列义务](条文补录401.lean#L327) · [第 28 条 · 周期办理](条文补录1201.lean#L312) · [第 29 条 · 并列义务](条文补录401.lean#L340) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L311) · [第 31 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 32 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L28) · [第 33 条 · 施行日](条文补录14201.lean#L168) |
-| [泰州市消防条例](原文/泰州市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb3df3b8439f) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L371) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 4 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L107) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L337) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 8 条 · 义务](行为规范001.lean#L322) · [第 9 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 10 条 · 清单义务适用](条文补录2001.lean#L83) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 12 条 · 义务](行为规范001.lean#L326) · [第 13 条 · 周期办理](条文补录1201.lean#L325) · [第 14 条 · 义务](行为规范001.lean#L330) · [第 15 条 · 加强工作](条文补录1701.lean#L103) · [第 16 条 · 条件义务](条文补录401.lean#L353) · [第 17 条 · 义务](行为规范001.lean#L334) · [18](泰州市消防条例.lean#L11) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 20 条 · 规定要求核对](条文补录1401.lean#L91) · [第 21 条 · 本法规术语与完整定义的双向比对](条文补录14802.lean#L30) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 23 条 · 条件义务](条文补录401.lean#L366) · [第 24 条 · 列举情形之一](条文补录301.lean#L387) · [第 25 条 · 批准或同意等前提](条文补录501.lean#L106) · [第 26 条 · 并列义务](条文补录401.lean#L379) · [第 29 条 · 提前量](条文补录101.lean#L272) · [第 30 条 · 并列义务](条文补录401.lean#L392) · [第 31 条 · 法律法规转致](条文补录1001.lean#L260) · [第 32 条 · 罚款区间](条文补录001.lean#L713) · [第 33 条 · 罚款区间](条文补录001.lean#L726) · [第 34 条 · 罚款区间](数值规则.lean#L189) · [第 35 条 · 罚款区间](条文补录001.lean#L739) · [第 36 条 · 罚款区间](条文补录001.lean#L752) · [第 37 条 · 履职行为处分核对](条文补录3401.lean#L54) · [38](泰州市消防条例.lean#L33) · [第 39 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 40 条 · 施行日](条文补录14401.lean#L28) |
-| [泰州市献血条例](原文/泰州市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0ac244372932) | 35 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 3 条 · 可选决策程序](条文补录3101.lean#L180) · [第 4 条 · 加强工作](条文补录1701.lean#L116) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L90) · [6](泰州市献血条例.lean#L11) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 8 条 · 鼓励事项](条文补录1501.lean#L264) · [第 9 条 · 义务](行为规范001.lean#L341) · [第 10 条 · 并列两项任务](条文补录1101.lean#L546) · [第 11 条 · 义务](行为规范001.lean#L345) · [第 13 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 14 条 · 鼓励事项](条文补录1501.lean#L278) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 17 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L41) · [第 18 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L72) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 20 条 · 鼓励事项](条文补录1501.lean#L292) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 23 条 · 并列原则核对](条文补录1401.lean#L104) · [第 24 条 · 任一情形](条文补录001.lean#L765) · [第 25 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 26 条 · 指定主体实际经办的核对](条文补录14803.lean#L10) · [第 27 条 · 条件义务](条文补录401.lean#L405) · [第 28 条 · 条件许可行为](条文补录901.lean#L168) · [29](泰州市献血条例.lean#L29) · [第 30 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 31 条 · 法律法规转致](条文补录1001.lean#L273) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L68) · [第 35 条 · 施行日](条文补录14201.lean#L182) |
+| [泰州市消防条例](原文/泰州市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb3df3b8439f) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L371) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 4 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L107) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L337) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 8 条 · 义务](行为规范001.lean#L322) · [第 9 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 10 条 · 清单义务适用](条文补录2001.lean#L83) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 12 条 · 义务](行为规范001.lean#L326) · [第 13 条 · 周期办理](条文补录1201.lean#L325) · [第 14 条 · 义务](行为规范001.lean#L330) · [第 15 条 · 加强工作](条文补录1701.lean#L103) · [第 16 条 · 条件义务](条文补录401.lean#L353) · [第 17 条 · 义务](行为规范001.lean#L334) · [18](泰州市消防条例.lean#L11) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 20 条 · 规定要求核对](条文补录1401.lean#L91) · [第 21 条 · 本法规术语与完整定义的双向比对](条文补录14802.lean#L30) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 23 条 · 条件义务](条文补录401.lean#L366) · [第 24 条 · 列举情形之一](条文补录301.lean#L387) · [第 25 条 · 批准或同意等前提](条文补录501.lean#L106) · [第 26 条 · 并列义务](条文补录401.lean#L379) · [27](泰州市消防条例.lean#L60) · [28](泰州市消防条例.lean#L77) · [第 29 条 · 提前量](条文补录101.lean#L272) · [第 30 条 · 并列义务](条文补录401.lean#L392) · [第 31 条 · 法律法规转致](条文补录1001.lean#L260) · [第 32 条 · 罚款区间](条文补录001.lean#L713) · [第 33 条 · 罚款区间](条文补录001.lean#L726) · [第 34 条 · 罚款区间](数值规则.lean#L189) · [第 35 条 · 罚款区间](条文补录001.lean#L739) · [第 36 条 · 罚款区间](条文补录001.lean#L752) · [第 37 条 · 履职行为处分核对](条文补录3401.lean#L54) · [38](泰州市消防条例.lean#L33) · [第 39 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 40 条 · 施行日](条文补录14401.lean#L28) |
+| [泰州市献血条例](原文/泰州市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0ac244372932) | 35 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [2](泰州市献血条例.lean#L59) · [第 3 条 · 可选决策程序](条文补录3101.lean#L180) · [第 4 条 · 加强工作](条文补录1701.lean#L116) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L90) · [6](泰州市献血条例.lean#L11) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 8 条 · 鼓励事项](条文补录1501.lean#L264) · [第 9 条 · 义务](行为规范001.lean#L341) · [第 10 条 · 并列两项任务](条文补录1101.lean#L546) · [第 11 条 · 义务](行为规范001.lean#L345) · [12](泰州市献血条例.lean#L78) · [第 13 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 14 条 · 鼓励事项](条文补录1501.lean#L278) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [16](泰州市献血条例.lean#L91) · [第 17 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L41) · [第 18 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L72) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 20 条 · 鼓励事项](条文补录1501.lean#L292) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 23 条 · 并列原则核对](条文补录1401.lean#L104) · [第 24 条 · 任一情形](条文补录001.lean#L765) · [第 25 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 26 条 · 指定主体实际经办的核对](条文补录14803.lean#L10) · [第 27 条 · 条件义务](条文补录401.lean#L405) · [第 28 条 · 条件许可行为](条文补录901.lean#L168) · [29](泰州市献血条例.lean#L29) · [第 30 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 31 条 · 法律法规转致](条文补录1001.lean#L273) · [32](泰州市献血条例.lean#L109) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L68) · [34](泰州市献血条例.lean#L123) · [第 35 条 · 施行日](条文补录14201.lean#L182) |
 | [泰州市电力保护条例](原文/泰州市电力保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a5708594131b0) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L407) · [第 3 条 · 适应关系核对](条文补录2701.lean#L103) · [第 4 条 · 并列四项任务](条文补录1101.lean#L559) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 7 条 · 并列两项任务](条文补录1101.lean#L572) · [第 8 条 · 分句条件义务](条文补录601.lean#L183) · [第 9 条 · 及时办理](条文补录1201.lean#L338) · [第 10 条 · 义务](行为规范001.lean#L352) · [第 11 条 · 办理管理主体](条文补录2201.lean#L103) · [第 12 条 · 分项禁止](条文补录301.lean#L423) · [第 13 条 · 擅自行为限制](条文补录1301.lean#L91) · [第 14 条 · 加强工作](条文补录1701.lean#L129) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 17 条 · 分项禁止](条文补录301.lean#L442) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 20 条 · 禁止](行为规范001.lean#L356) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [22](泰州市电力保护条例.lean#L11) · [第 23 条 · 期限余量](数值规则.lean#L202) · [第 24 条 · 义务](行为规范001.lean#L360) · [第 25 条 · 清单义务适用](条文补录2001.lean#L97) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 27 条 · 并列义务](条文补录401.lean#L418) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 29 条 · 义务](行为规范001.lean#L364) · [第 30 条 · 义务](行为规范001.lean#L368) · [第 31 条 · 义务](行为规范001.lean#L372) · [第 32 条 · 并列三项任务](条文补录1101.lean#L585) · [第 33 条 · 并列三项任务](条文补录1101.lean#L598) · [第 34 条 · 罚款区间](条文补录001.lean#L785) · [第 35 条 · 罚款区间](条文补录001.lean#L798) · [第 36 条 · 同版引款前件](条文补录10201.lean#L12) · [第 37 条 · 倍数罚款](条文补录101.lean#L284) · [第 38 条 · 罚款上限](条文补录101.lean#L298) · [39](泰州市电力保护条例.lean#L27) · [第 40 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 41 条 · 法律法规转致](条文补录1001.lean#L286) · [第 42 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 43 条 · 施行日](条文补录14201.lean#L196) |
 | [泰州市电梯安全管理条例](原文/泰州市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e01919d8f12b4708c) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L467) · [第 3 条 · 加强工作](条文补录1701.lean#L142) · [第 4 条 · 直接负责事项](条文补录801.lean#L191) · [第 5 条 · 加强工作](条文补录1701.lean#L155) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 7 条 · 并列三项任务](条文补录1101.lean#L611) · [第 8 条 · 数量下限](条文补录101.lean#L309) · [第 9 条 · 鼓励事项](条文补录1501.lean#L306) · [第 10 条 · 鼓励事项](条文补录1501.lean#L320) · [第 11 条 · 数量下限](条文补录101.lean#L324) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L130) · [13](泰州市电梯安全管理条例.lean#L11) · [第 14 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 15 条 · 日数余量](条文补录001.lean#L811) · [第 16 条 · 清单义务适用](条文补录2001.lean#L111) · [第 17 条 · 数量下限](条文补录101.lean#L340) · [第 18 条 · 许可条件与依据](条文补录2101.lean#L51) · [第 19 条 · 分项禁止](条文补录301.lean#L485) · [第 20 条 · 列举情形之一](条文补录301.lean#L511) · [第 21 条 · 日数余量](条文补录001.lean#L826) · [第 22 条 · 数量下限](条文补录101.lean#L355) · [第 23 条 · 任一情形](条文补录001.lean#L841) · [第 24 条 · 期限余量](数值规则.lean#L218) · [第 25 条 · 数量下限](条文补录101.lean#L375) · [第 26 条 · 义务](行为规范001.lean#L379) · [27](泰州市电梯安全管理条例.lean#L32) · [第 28 条 · 义务](行为规范001.lean#L383) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L376) · [第 30 条 · 立即办理](条文补录1201.lean#L351) · [第 31 条 · 义务](行为规范001.lean#L387) · [第 32 条 · 法律法规转致](条文补录1001.lean#L299) · [第 33 条 · 罚款区间](条文补录001.lean#L858) · [第 34 条 · 罚款区间](条文补录001.lean#L871) · [第 35 条 · 罚款区间](条文补录001.lean#L884) · [第 36 条 · 罚款区间](条文补录001.lean#L897) · [第 37 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 39 条 · 施行日](条文补录001.lean#L914) |
 | [泰州市知识产权促进和保护条例](原文/泰州市知识产权促进和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c97bb20d427ca) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 4 条 · 加强工作](条文补录1701.lean#L168) · [第 5 条 · 职责分工事项](条文补录801.lean#L206) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L389) · [第 8 条 · 明示途径核对](条文补录2701.lean#L116) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 11 条 · 义务](行为规范001.lean#L394) · [第 12 条 · 周期办理](条文补录1201.lean#L364) · [第 13 条 · 义务](行为规范001.lean#L398) · [第 14 条 · 会同办理](条文补录1201.lean#L377) · [第 15 条 · 加强工作](条文补录1701.lean#L181) · [第 16 条 · 会同办理](条文补录1201.lean#L390) · [第 17 条 · 并列两项任务](条文补录1101.lean#L624) · [第 18 条 · 并列两项任务](条文补录1101.lean#L637) · [第 19 条 · 并列两项任务](条文补录1101.lean#L650) · [第 20 条 · 支持事项](条文补录1501.lean#L334) · [第 21 条 · 义务](行为规范001.lean#L402) · [第 22 条 · 会同办理](条文补录1201.lean#L403) · [第 23 条 · 义务](行为规范001.lean#L406) · [24](泰州市知识产权促进和保护条例.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L410) · [第 26 条 · 义务](行为规范001.lean#L414) · [第 27 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 28 条 · 义务](行为规范001.lean#L418) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 30 条 · 协同职责核对](条文补录2801.lean#L91) · [第 31 条 · 并列四项任务](条文补录1101.lean#L663) · [第 32 条 · 义务](行为规范001.lean#L422) · [第 33 条 · 鼓励与支持事项](条文补录1501.lean#L348) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 35 条 · 义务](行为规范001.lean#L426) · [36](泰州市知识产权促进和保护条例.lean#L27) · [37](施行日期.lean#L1) |

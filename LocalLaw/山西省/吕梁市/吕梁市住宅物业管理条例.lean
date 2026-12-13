@@ -36,3 +36,42 @@ example : meetsRequirement (some 59) = false := by decide
 example : meetsRequirement (some 60) = true := by decide
 
 end LocalLaw.«山西省».«吕梁市».«年度公示期限»
+
+
+/- 《吕梁市住宅物业管理条例》
+吕梁市人民代表大会常务委员会 · 索引公布日 2024-11-27，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f093101941a42995561c8
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«吕梁市住宅物业管理条例».Extra6
+
+/- 原文
+第六条　市、县（市、区）人民政府发展和改革、公安、民政、规划和自然资源、生态环境、城市管理、卫生健康、市场监督管理、行政审批、能源、人民防空、消防救援等部门和机构，按照各自职责，做好住宅物业管理相关工作。
+-/
+
+/- 市、县（市、区）住宅物业管理职责。政府有关部门和机构在各自职责范围内做好住宅物业管理相关工作。 -/
+def article6Duty (municipalOrCounty listedBody withinRemit : Bool) : Bool :=
+  municipalOrCounty && listedBody && withinRemit
+
+theorem propertyWorkWithinRemit :
+    article6Duty true true true = true := rfl
+
+example : article6Duty true true false = false := rfl
+example : article6Duty false true true = false := rfl
+
+/- 原文
+第十七条　业主大会自首次业主大会会议表决通过管理规约、业主大会议事规则、选举产生业主委员会之日起成立。
+-/
+
+/- 首届业主大会成立。首次会议表决通过管理规约和大会议事规则并选举产生业主委员会，业主大会自当日起成立。 -/
+def article17EstablishmentDate (firstMeetingDate : Nat)
+    (conventionPassed rulesPassed committeeElected : Bool) : Option Nat :=
+  if conventionPassed && rulesPassed && committeeElected then some firstMeetingDate else none
+
+theorem ownersAssemblyEstablishedOnFirstMeetingDate (day : Nat) :
+    article17EstablishmentDate day true true true = some day := rfl
+
+example : article17EstablishmentDate 4 true true true = some 4 := rfl
+example : article17EstablishmentDate 4 true false true = none := rfl
+
+end LocalLaw.«山西省».«吕梁市».«吕梁市住宅物业管理条例».Extra6

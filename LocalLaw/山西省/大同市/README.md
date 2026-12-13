@@ -2,7 +2,7 @@
 
 [返回山西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **69 件**。其中 66 件合计 **2,394 条**，3 件条数待核。已开始 66 件，含 2263 条规则和 64 条施行日。
+候选 **69 件**。其中 66 件合计 **2,394 条**，3 件条数待核。已开始 66 件，含 2294 条规则和 64 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -282,6 +282,82 @@ example : nominationBar 2 true false = false := rfl
 
 索引公布日 2019-08-09，施行日 2019-10-01。
 
+> 第一条　根据《[中华人民共和国宪法](http://law.npc.gov.cn:87/page/secondbrw.cbs?rid=55&order=1&result=c%3A%5Ctemp%5Ctbs%5CC085052%2Etmp&page=Compindextitle&f=&field=&transword=+%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8&dkall=0&code2=&OpenCondition=FULLTEXT%3D%27%23%CA%B1%D0%A7%D0%D4%3D%2A+AND+%28%23%B0%E4%B2%BC%CA%B1%BC%E4%3E%3D19981130+AND+%23%B0%E4%B2%BC%CA%B1%BC%E4%3C%3D20100308%29+AND+%28%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8%2Ffld%3D%B1%EA%CC%E2%29%27##)》《[中华人民共和国全国人民代表大会和地方各级人民代表大会代表法](http://law.npc.gov.cn:87/page/secondbrw.cbs?rid=55&order=1&result=c%3A%5Ctemp%5Ctbs%5CC085052%2Etmp&page=Compindextitle&f=&field=&transword=+%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8&dkall=0&code2=&OpenCondition=FULLTEXT%3D%27%23%CA%B1%D0%A7%D0%D4%3D%2A+AND+%28%23%B0%E4%B2%BC%CA%B1%BC%E4%3E%3D19981130+AND+%23%B0%E4%B2%BC%CA%B1%BC%E4%3C%3D20100308%29+AND+%28%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8%2Ffld%3D%B1%EA%CC%E2%29%27##)》《山西省实施〈中华人民共和国全国人民代表大会和地方各级人民代表大会代表法〉办法》的有关规定，结合我市实际，制定本办法。
+
+[第 1 条 · 制定依据和地方实际 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定依据和地方实际。列举宪法、代表法及山西省实施办法，并结合本市实际。 -/
+def hasEnactmentBasis (constitution representativeLaw provincialMeasures localCircumstances : Bool) : Bool := constitution && representativeLaw && provincialMeasures && localCircumstances
+theorem hasEnactmentBasisRequiresConstitution (constitution representativeLaw provincialMeasures localCircumstances : Bool) (h : hasEnactmentBasis constitution representativeLaw provincialMeasures localCircumstances = true) :
+    constitution = true := by
+  cases constitution <;> simp_all [hasEnactmentBasis]
+example : hasEnactmentBasis true true true true = true := by decide
+example : hasEnactmentBasis false true true true = false := by decide
+```
+
+</details>
+
+> 第三条　为便于组织、便于活动，市人民代表大会代表按每个选举单位编一个大组，市直单位下派代表另编一个大组。各大组根据代表工作单位或者居住情况划编若干小组。
+
+[第 3 条 · 代表编组 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L81)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表编组。每选举单位一个大组，市直下派代表另组，大组按工作单位或居住情况分小组。 -/
+def compliesGrouping (onePerElectoralUnit separateAssignedGroup workplaceOrResidence : Bool) : Bool := onePerElectoralUnit && separateAssignedGroup && workplaceOrResidence
+theorem compliesGroupingRequiresOnePerElectoralUnit (onePerElectoralUnit separateAssignedGroup workplaceOrResidence : Bool) (h : compliesGrouping onePerElectoralUnit separateAssignedGroup workplaceOrResidence = true) :
+    onePerElectoralUnit = true := by
+  cases onePerElectoralUnit <;> simp_all [compliesGrouping]
+example : compliesGrouping true true true = true := by decide
+example : compliesGrouping false true true = false := by decide
+```
+
+</details>
+
+> 第四条　代表大组的任务和活动内容主要是：安排、组织代表小组的活动；组织代表小组长学习[宪法](http://law.npc.gov.cn:87/page/secondbrw.cbs?rid=55&order=1&result=c%3A%5Ctemp%5Ctbs%5CC085052%2Etmp&page=Compindextitle&f=&field=&transword=+%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8&dkall=0&code2=&OpenCondition=FULLTEXT%3D%27%23%CA%B1%D0%A7%D0%D4%3D%2A+AND+%28%23%B0%E4%B2%BC%CA%B1%BC%E4%3E%3D19981130+AND+%23%B0%E4%B2%BC%CA%B1%BC%E4%3C%3D20100308%29+AND+%28%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8%2Ffld%3D%B1%EA%CC%E2%29%27##)、法律、法规和党的政策，宣传市人民代表大会及其常务委员会的决议、决定；了解、掌握代表小组活动情况；总结交流代表活动经验；反映代表建议、批评和意见。
+
+[第 4 条 · 代表大组主要职责 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L93)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表大组主要职责。代表大组主要职责 -/
+def coversLargeGroupDuties (organizesSmallGroups trainsLeaders publicizesDecisions tracksActivities sharesExperience conveysFeedback : Bool) : Bool := organizesSmallGroups && trainsLeaders && publicizesDecisions && tracksActivities && sharesExperience && conveysFeedback
+theorem coversLargeGroupDutiesRequiresOrganizesSmallGroups (organizesSmallGroups trainsLeaders publicizesDecisions tracksActivities sharesExperience conveysFeedback : Bool) (h : coversLargeGroupDuties organizesSmallGroups trainsLeaders publicizesDecisions tracksActivities sharesExperience conveysFeedback = true) :
+    organizesSmallGroups = true := by
+  cases organizesSmallGroups <;> simp_all [coversLargeGroupDuties]
+example : coversLargeGroupDuties true true true true true true = true := by decide
+example : coversLargeGroupDuties false true true true true true = false := by decide
+```
+
+</details>
+
+> 第五条　代表小组的任务和活动内容主要是：组织代表学习[宪法](http://law.npc.gov.cn:87/page/secondbrw.cbs?rid=55&order=1&result=c%3A%5Ctemp%5Ctbs%5CC085052%2Etmp&page=Compindextitle&f=&field=&transword=+%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8&dkall=0&code2=&OpenCondition=FULLTEXT%3D%27%23%CA%B1%D0%A7%D0%D4%3D%2A+AND+%28%23%B0%E4%B2%BC%CA%B1%BC%E4%3E%3D19981130+AND+%23%B0%E4%B2%BC%CA%B1%BC%E4%3C%3D20100308%29+AND+%28%B4%F3%CD%AC%CA%D0%C8%CB%C3%F1%B4%FA%B1%ED%B4%F3%BB%E1%B3%A3%CE%F1%CE%AF%D4%B1%BB%E1%BC%D3%C7%BF%CD%AC%B4%FA%B1%ED%C1%AA%CF%B5%B3%E4%B7%D6%B7%A2%BB%D3%B4%FA%B1%ED%D7%F7%D3%C3%B5%C4%B0%EC%B7%A8%2Ffld%3D%B1%EA%CC%E2%29%27##)、法律、法规和党的政策；宣传市人民代表大会及其常务委员会的决议、决定；组织代表就地、就近开展视察工作，了解法律、法规和市人民代表大会及其常务委员会决议、决定的贯彻实施情况；交流代表活动经验；了解群众的意见和要求，向代表大组或市人民代表大会常务委员会反映。
+
+[第 5 条 · 代表小组主要职责 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表小组主要职责。群众意见和要求向大组或市人大常委会反映。 -/
+def coversSmallGroupDuties (organizesStudy publicizesDecisions inspectsLocally sharesExperience collectsAndConveysFeedback : Bool) : Bool := organizesStudy && publicizesDecisions && inspectsLocally && sharesExperience && collectsAndConveysFeedback
+theorem coversSmallGroupDutiesRequiresOrganizesStudy (organizesStudy publicizesDecisions inspectsLocally sharesExperience collectsAndConveysFeedback : Bool) (h : coversSmallGroupDuties organizesStudy publicizesDecisions inspectsLocally sharesExperience collectsAndConveysFeedback = true) :
+    organizesStudy = true := by
+  cases organizesStudy <;> simp_all [coversSmallGroupDuties]
+example : coversSmallGroupDuties true true true true true = true := by decide
+example : coversSmallGroupDuties false true true true true = false := by decide
+```
+
+</details>
+
 > 第六条　代表大组和小组的活动，按照市、县、区人民代表大会常务委员会主任会议的安排或本组较多数代表的意见进行。代表大组每半年，代表小组每季度至少活动一次。
 
 [第 6 条 · 代表大组和小组活动安排及频次 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L11)
@@ -316,6 +392,25 @@ example : ¬ groupActivityRequirement false false 1 := by
 
 </details>
 
+> 第八条　市人民代表大会常务委员会编印的《人大工作信息》《大同人大工作》寄发市人民代表大会代表。
+
+[第 8 条 · 向市人大代表寄发两种刊物 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L117)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向市人大代表寄发两种刊物。向市人大代表寄发两种刊物 -/
+def completesMailing (workInformation datongWork : Bool) : Bool := workInformation && datongWork
+theorem completesMailingRequiresWorkInformation (workInformation datongWork : Bool) (h : completesMailing workInformation datongWork = true) :
+    workInformation = true := by
+  cases workInformation <;> simp_all [completesMailing]
+example : completesMailing true true = true := by decide
+example : completesMailing false true = false := by decide
+```
+
+</details>
+
 > 第十四条　市人民代表大会代表参加由本级人民代表大会或者其常务委员会安排的代表活动，代表所在单位按正常出勤对待，享受所在单位的工资和其他待遇；无固定收入的代表，根据实际情况由本级财政给予适当补贴。代表的活动经费，应当列入本级财政预算。
 
 [第 14 条 · 参加本级人大或其常委会安排活动的代表待遇 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L38)
@@ -340,6 +435,28 @@ theorem eligibleRepresentativeSubsidy (legislature standingCommittee : Bool) :
 example : representativeSubsidyApplies true false true false = true := by decide
 example : representativeSubsidyApplies true true false true = false := by decide
 example : representativeSubsidyApplies false true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　市人民代表大会常务委员会人事代表工作委员会承办联系代表工作的具体事务。
+
+[第 15 条 · 代表联系事务承办机关 · 查看 Lean 形式化](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L129)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表联系事务承办机关。由市人大常委会人事代表工作委员会承办。 -/
+inductive ContactOffice where
+  | personnelAndDeputies | generalOffice
+
+def handlesDeputyContact : ContactOffice → Bool
+  | .personnelAndDeputies => true
+  | .generalOffice => false
+theorem generalOfficeNotAssigned : handlesDeputyContact .generalOffice = false := rfl
+example : handlesDeputyContact .personnelAndDeputies = true := rfl
+example : handlesDeputyContact .generalOffice = false := rfl
 ```
 
 </details>
@@ -620,6 +737,25 @@ example : meetsAmendmentSubmissionConditions 10 4 false false true = false := rf
 
 国家库快照版本 4028abcc612777930161287071682e8b。
 
+> 第二条　代表依法向本级人民代表大会提出代表议案，质询案，建议、批评和意见，是执行代表职务，代表人民参与行使国家权力的一项重要工作，是法律赋予代表的权利。
+
+[第 2 条 · 代表向本级大会提出事项的履职性质 · 查看 Lean 形式化](大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表向本级大会提出事项的履职性质。事项包括议案、质询案、建议、批评和意见。 -/
+def exercisesDeputySubmissionRight (isDeputy submittedLawfully ownLevelCongress coveredSubmission : Bool) : Bool := isDeputy && submittedLawfully && ownLevelCongress && coveredSubmission
+theorem exercisesDeputySubmissionRightRequiresIsDeputy (isDeputy submittedLawfully ownLevelCongress coveredSubmission : Bool) (h : exercisesDeputySubmissionRight isDeputy submittedLawfully ownLevelCongress coveredSubmission = true) :
+    isDeputy = true := by
+  cases isDeputy <;> simp_all [exercisesDeputySubmissionRight]
+example : exercisesDeputySubmissionRight true true true true = true := by decide
+example : exercisesDeputySubmissionRight false true true true = false := by decide
+```
+
+</details>
+
 > 第七条　本办法所称代表议案，是指市人民代表大会十名以上的代表联名，向市人民代表大会提出属于市人民代表大会及其常务委员会职权范围内的要求列入市人民代表大会及其常务委员会会议议程的议事原案。
 
 [第 7 条 · 代表议案的界定 · 查看 Lean 形式化](大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.lean#L11)
@@ -676,6 +812,214 @@ example : outOfSessionFiling false true = false := by decide
 
 索引公布日 2019-08-09，施行日 2019-10-01。
 
+> 第一条　为了加强人民防空工程建设，规范人民防空工程建设和管理，增强城市整体防护能力，保护人民生命和财产安全，根据《中华人民共和国国防法》《中华人民共和国人民防空法》《山西省实施〈中华人民共和国人民防空法〉办法》《山西省人民防空工程建设条例》等法律法规，结合本市实际，制定本条例。
+
+[第 1 条 · 制定依据和地方实际 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定依据和地方实际。制定依据和地方实际 -/
+def hasCivilDefenseLegalBasis (nationalDefenseLaw civilDefenseLaw provincialMeasures provincialRegulation localCircumstances : Bool) : Bool := nationalDefenseLaw && civilDefenseLaw && provincialMeasures && provincialRegulation && localCircumstances
+theorem hasCivilDefenseLegalBasisRequiresNationalDefenseLaw (nationalDefenseLaw civilDefenseLaw provincialMeasures provincialRegulation localCircumstances : Bool) (h : hasCivilDefenseLegalBasis nationalDefenseLaw civilDefenseLaw provincialMeasures provincialRegulation localCircumstances = true) :
+    nationalDefenseLaw = true := by
+  cases nationalDefenseLaw <;> simp_all [hasCivilDefenseLegalBasis]
+example : hasCivilDefenseLegalBasis true true true true true = true := by decide
+example : hasCivilDefenseLegalBasis false true true true true = false := by decide
+```
+
+</details>
+
+> 第六条　人民防空工程平时由投资者使用管理，收益归投资者所有，战时由人民政府根据需要统一安排使用。
+
+[第 6 条 · 平时投资者权益 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平时投资者权益。平时投资者使用管理并享有收益。 -/
+def hasPeacetimeInvestorEntitlements (investorManagement investorUse investorRevenue : Bool) : Bool := investorManagement && investorUse && investorRevenue
+theorem hasPeacetimeInvestorEntitlementsRequiresInvestorManagement (investorManagement investorUse investorRevenue : Bool) (h : hasPeacetimeInvestorEntitlements investorManagement investorUse investorRevenue = true) :
+    investorManagement = true := by
+  cases investorManagement <;> simp_all [hasPeacetimeInvestorEntitlements]
+example : hasPeacetimeInvestorEntitlements true true true = true := by decide
+example : hasPeacetimeInvestorEntitlements false true true = false := by decide
+```
+
+</details>
+
+> 第七条　人民防空指挥通信等涉密工程、公用人员掩蔽工程和疏散干道工程的建设，由人民防空主管部门负责组织建设，建设经费列入同级政府财政预算，建设用地应当依法予以保障。
+> 用于防空专业队、医疗救护、物资储备等专用工程，由防空专业队的组建部门和有关单位投资建设。
+
+[第 7 条 · 组织建设项目的预算和用地保障 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织建设项目的预算和用地保障。仅表示本条所列主管部门组织建设项目的预算及依法用地保障。 -/
+def hasPublicProjectSupport (sameLevelBudget lawfulLandProvision : Bool) : Bool := sameLevelBudget && lawfulLandProvision
+theorem hasPublicProjectSupportRequiresSameLevelBudget (sameLevelBudget lawfulLandProvision : Bool) (h : hasPublicProjectSupport sameLevelBudget lawfulLandProvision = true) :
+    sameLevelBudget = true := by
+  cases sameLevelBudget <;> simp_all [hasPublicProjectSupport]
+example : hasPublicProjectSupport true true = true := by decide
+example : hasPublicProjectSupport false true = false := by decide
+```
+
+</details>
+
+> 第八条　工矿企业、科研基地、交通枢纽、通信枢纽、桥梁、水库、仓库、电站（厂）等重要经济目标规划建设，应当服从人民防空需求。并征求有关军事机关和人民防空主管部门的意见。
+
+[第 8 条 · 相关规划的征求意见程序 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 相关规划的征求意见程序。仅表示规划阶段征求两类机关意见。 -/
+def requestedPlanningOpinions (militaryAuthority civilDefenseAuthority : Bool) : Bool := militaryAuthority && civilDefenseAuthority
+theorem requestedPlanningOpinionsRequiresMilitaryAuthority (militaryAuthority civilDefenseAuthority : Bool) (h : requestedPlanningOpinions militaryAuthority civilDefenseAuthority = true) :
+    militaryAuthority = true := by
+  cases militaryAuthority <;> simp_all [requestedPlanningOpinions]
+example : requestedPlanningOpinions true true = true := by decide
+example : requestedPlanningOpinions false true = false := by decide
+```
+
+</details>
+
+> 第十条　依法修建民用建筑防空地下室的，确因地质、地形、施工等条件限制，不能结合地面建筑修建防空地下室的，经市、县人民防空主管部门批准，建设单位应在办理建设工程规划许可证前，依法依规向人民防空主管部门一次性足额缴纳易地建设费。
+
+[第 10 条 · 易地建设费前置手续 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L124)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 易地建设费前置手续。将不能结合地面建筑修建作为外部事实，费用在规划许可证办理前一次缴足。 -/
+def compliesAlternativeFeeProcedure (technicalConstraint approved beforePlanningPermit paidOnceInFull : Bool) : Bool := technicalConstraint && approved && beforePlanningPermit && paidOnceInFull
+theorem compliesAlternativeFeeProcedureRequiresTechnicalConstraint (technicalConstraint approved beforePlanningPermit paidOnceInFull : Bool) (h : compliesAlternativeFeeProcedure technicalConstraint approved beforePlanningPermit paidOnceInFull = true) :
+    technicalConstraint = true := by
+  cases technicalConstraint <;> simp_all [compliesAlternativeFeeProcedure]
+example : compliesAlternativeFeeProcedure true true true true = true := by decide
+example : compliesAlternativeFeeProcedure false true true true = false := by decide
+```
+
+</details>
+
+> 第十一条　对依法应建防空地下室的工程项目，建设单位未提供人民防空主管部门出具的人民防空工程建设审查批准书的；对经批准不修建防空地下室的工程项目，建设单位未提供人民防空主管部门发给的批准文件和足额缴纳易地建设费凭证的，规划和自然资源主管部门不得发给建设工程规划许可证，住房城乡建设主管部门不得发给施工许可证，应急管理部门不得办理相关手续，建设单位不得擅自开工。
+
+[第 11 条 · 审查批准书路径的手续前提 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L136)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审查批准书路径的手续前提。对应依法应建项目，建设单位须提供主管部门出具的审查批准书。 -/
+def canProceedWithRequiredConstruction (reviewApproval availableForReview : Bool) : Bool := reviewApproval && availableForReview
+theorem canProceedWithRequiredConstructionRequiresReviewApproval (reviewApproval availableForReview : Bool) (h : canProceedWithRequiredConstruction reviewApproval availableForReview = true) :
+    reviewApproval = true := by
+  cases reviewApproval <;> simp_all [canProceedWithRequiredConstruction]
+example : canProceedWithRequiredConstruction true true = true := by decide
+example : canProceedWithRequiredConstruction false true = false := by decide
+
+def art11ExemptionDocumentsComplete (approval feeReceipt : Bool) : Bool :=
+  approval && feeReceipt
+theorem art11MissingFeeReceiptBlocksExemptionPath (approval : Bool) :
+    art11ExemptionDocumentsComplete approval false = false := by
+  simp [art11ExemptionDocumentsComplete]
+example : art11ExemptionDocumentsComplete true true = true := rfl
+example : art11ExemptionDocumentsComplete true false = false := rfl
+```
+
+</details>
+
+> 第十二条　除人民防空指挥、通信等涉密工程外，其他人民防空工程设计、施工、监理和防护设备的采购，建设单位应当依法依规实行招标。
+
+[第 12 条 · 招标义务适用场景 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L157)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 招标义务适用场景。涵盖设计、施工、监理和防护设备采购，涉密工程除外。 -/
+def requiresProcurementTender (coveredProcurement nonclassified : Bool) : Bool := coveredProcurement && nonclassified
+theorem requiresProcurementTenderRequiresCoveredProcurement (coveredProcurement nonclassified : Bool) (h : requiresProcurementTender coveredProcurement nonclassified = true) :
+    coveredProcurement = true := by
+  cases coveredProcurement <;> simp_all [requiresProcurementTender]
+example : requiresProcurementTender true true = true := by decide
+example : requiresProcurementTender false true = false := by decide
+```
+
+</details>
+
+> 第十三条　人民防空工程采购和使用的专用设备，应当符合国家规定的标准。
+
+[第 13 条 · 专用设备标准符合性 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L169)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专用设备标准符合性。仅表示采购与使用的专用设备符合国家标准。 -/
+def compliesEquipmentStandards (purchasedEquipmentMeetsStandards usedEquipmentMeetsStandards : Bool) : Bool := purchasedEquipmentMeetsStandards && usedEquipmentMeetsStandards
+theorem compliesEquipmentStandardsRequiresPurchasedEquipmentMeetsStandards (purchasedEquipmentMeetsStandards usedEquipmentMeetsStandards : Bool) (h : compliesEquipmentStandards purchasedEquipmentMeetsStandards usedEquipmentMeetsStandards = true) :
+    purchasedEquipmentMeetsStandards = true := by
+  cases purchasedEquipmentMeetsStandards <;> simp_all [compliesEquipmentStandards]
+example : compliesEquipmentStandards true true = true := by decide
+example : compliesEquipmentStandards false true = false := by decide
+```
+
+</details>
+
+> 第十七条　人民防空工程（包括配套设施及附属工程）建设项目依法享受国防工程和社会公益性建设项目的有关优惠政策。经人民防空主管部门批准建设的人民防空工程免收城市基础设施配套费、散装水泥专项基金、新型墙体材料专项基金等规费。
+
+[第 17 条 · 批准建设项目的规费免收 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L181)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 批准建设项目的规费免收。覆盖城市基础设施配套费、两项基金等原文相应规费。 -/
+def hasFeeExemption (authorityApproved coveredFee : Bool) : Bool := authorityApproved && coveredFee
+theorem hasFeeExemptionRequiresAuthorityApproved (authorityApproved coveredFee : Bool) (h : hasFeeExemption authorityApproved coveredFee = true) :
+    authorityApproved = true := by
+  cases authorityApproved <;> simp_all [hasFeeExemption]
+example : hasFeeExemption true true = true := by decide
+example : hasFeeExemption false true = false := by decide
+```
+
+</details>
+
+> 第十八条　鼓励平时利用人民防空工程为经济建设和人民生活服务。平时利用人民防空工程，不得影响其防空效能。
+> 使用人民防空工程应当报经人民防空主管部门批准并签订相关责任书。使用人民防空工程的单位或个人应当办理《人民防空工程平时使用证》。
+> 人民防空工程使用权发生变更时，应经工程所在地人民防空主管部门备案。
+
+[第 18 条 · 平时使用的登记手续 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L193)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平时使用的登记手续。使用报批、签责任书并办证，使用权变更另报所在地主管部门备案。 -/
+def compliesPeacetimeUsePaperwork (approved responsibilityAgreement useCertificate : Bool) : Bool := approved && responsibilityAgreement && useCertificate
+theorem compliesPeacetimeUsePaperworkRequiresApproved (approved responsibilityAgreement useCertificate : Bool) (h : compliesPeacetimeUsePaperwork approved responsibilityAgreement useCertificate = true) :
+    approved = true := by
+  cases approved <;> simp_all [compliesPeacetimeUsePaperwork]
+example : compliesPeacetimeUsePaperwork true true true = true := by decide
+example : compliesPeacetimeUsePaperwork false true true = false := by decide
+
+def art18ChangeOfUseRightFiled (changed filedWithLocalAuthority : Bool) : Bool :=
+  !changed || filedWithLocalAuthority
+theorem art18ChangedRightRequiresLocalFiling :
+    art18ChangeOfUseRightFiled true false = false := rfl
+example : art18ChangeOfUseRightFiled true true = true := rfl
+example : art18ChangeOfUseRightFiled true false = false := rfl
+```
+
+</details>
+
 > 第十九条　申请办理《人民防空工程平时使用证》，使用单位或个人应当向人民防空主管部门提出申请，并提交下列资料：
 > （一）使用申请书；
 > （二）使用单位法定代表人的合法证件；
@@ -711,6 +1055,164 @@ example : documentsComplete ⟨True, True, True, True, True⟩ := by
 example : ¬ documentsComplete ⟨True, True, True, False, True⟩ := by
   change ¬ (True ∧ True ∧ True ∧ False ∧ True)
   decide
+```
+
+</details>
+
+> 第二十条　平时使用人民防空工程开办工业、商业等经营活动的，应当按照下列规定缴纳人民防空工程使用费：
+> （一）使用国家投资建设的，按照规定缴纳人民防空工程使用费；
+> （二）使用经依法批准结合民用建筑修建的防空地下室的，按照国家和省规定的配套建设面积缴纳人民防空工程使用费；
+> （三）使用以行政划拨方式取得地下空间开发使用权建设的，按照投资比例缴纳人民防空工程使用费。
+> 人民防空工程使用费纳入政府非税收入管理，实行收支两条线。
+
+[第 20 条 · 平时经营使用费的财政管理 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L215)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平时经营使用费的财政管理。使用费按国家投资、结合民用建筑或行政划拨等原文情形计缴，纳入非税收入并实行收支两条线。 -/
+def compliesFeeAccounting (managedAsNonTaxRevenue receiptsAndExpendituresSeparate : Bool) : Bool := managedAsNonTaxRevenue && receiptsAndExpendituresSeparate
+theorem compliesFeeAccountingRequiresManagedAsNonTaxRevenue (managedAsNonTaxRevenue receiptsAndExpendituresSeparate : Bool) (h : compliesFeeAccounting managedAsNonTaxRevenue receiptsAndExpendituresSeparate = true) :
+    managedAsNonTaxRevenue = true := by
+  cases managedAsNonTaxRevenue <;> simp_all [compliesFeeAccounting]
+example : compliesFeeAccounting true true = true := by decide
+example : compliesFeeAccounting false true = false := by decide
+
+inductive Art20ProjectFunding where
+  | stateFunding | approvedCivilBuilding | administrativeAllocation
+
+def art20UseFeeBasis : Art20ProjectFunding → String
+  | .stateFunding => "规定标准"
+  | .approvedCivilBuilding => "国家和省规定的配套建设面积"
+  | .administrativeAllocation => "投资比例"
+theorem art20AdministrativeAllocationUsesInvestmentShare :
+    art20UseFeeBasis .administrativeAllocation = "投资比例" := rfl
+example : art20UseFeeBasis .approvedCivilBuilding = "国家和省规定的配套建设面积" := rfl
+example : art20UseFeeBasis .administrativeAllocation ≠ "规定标准" := by decide
+```
+
+</details>
+
+> 第二十一条　使用人民防空工程的单位和个人不得擅自拆除和改造人民防空工程，确需拆除改造的，必须经原批准建设的人民防空主管部门批准。
+
+[第 21 条 · 拆改审批手续 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L244)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拆改审批手续。确需拆除改造时由原批准建设机关批准。 -/
+def hasRequiredAlterationApproval (proposedAlteration originalApprovingAuthorityConsent : Bool) : Bool := proposedAlteration && originalApprovingAuthorityConsent
+theorem hasRequiredAlterationApprovalRequiresProposedAlteration (proposedAlteration originalApprovingAuthorityConsent : Bool) (h : hasRequiredAlterationApproval proposedAlteration originalApprovingAuthorityConsent = true) :
+    proposedAlteration = true := by
+  cases proposedAlteration <;> simp_all [hasRequiredAlterationApproval]
+example : hasRequiredAlterationApproval true true = true := by decide
+example : hasRequiredAlterationApproval false true = false := by decide
+```
+
+</details>
+
+> 第二十二条　《人民防空工程平时使用证》实行审验制度。使用人应当在审验有效期届满前，接受人民防空主管部门组织的审验。
+
+[第 22 条 · 平时使用证的审验 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L256)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平时使用证的审验。在审验有效期届满前接受主管部门组织的审验。 -/
+def compliesCertificateReview (reviewByCompetentAuthority beforeReviewExpiry : Bool) : Bool := reviewByCompetentAuthority && beforeReviewExpiry
+theorem compliesCertificateReviewRequiresReviewByCompetentAuthority (reviewByCompetentAuthority beforeReviewExpiry : Bool) (h : compliesCertificateReview reviewByCompetentAuthority beforeReviewExpiry = true) :
+    reviewByCompetentAuthority = true := by
+  cases reviewByCompetentAuthority <;> simp_all [compliesCertificateReview]
+example : compliesCertificateReview true true = true := by decide
+example : compliesCertificateReview false true = false := by decide
+```
+
+</details>
+
+> 第二十三条　人民防空工程维护责任划分：
+> （一）人民防空主管部门组织建设的人民防空工程（包括配套设施及其附属工程）由隶属的人民防空主管部门负责；
+> （二）单位和个人投资建设的人民防空工程（包括配套设施及其附属工程），由隶属单位和个人负责；
+> （三）结合民用建筑修建的防空地下室，由工程所有者负责；
+> （四）平时已开发利用的人民防空工程由使用者负责。
+> 人民防空工程维护管理应当按照责任划分，建立岗位责任、消防安全管理、维护保养和档案管理制度。
+
+[第 23 条 · 维护管理制度 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L268)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 维护管理制度。由归属主管部门、归属单位或个人、工程所有者或平时使用者按原文相应情形负责，建立四项制度。 -/
+def hasMaintenanceGovernance (jobResponsibilities fireManagement maintenanceManagement archivesManagement : Bool) : Bool := jobResponsibilities && fireManagement && maintenanceManagement && archivesManagement
+theorem hasMaintenanceGovernanceRequiresJobResponsibilities (jobResponsibilities fireManagement maintenanceManagement archivesManagement : Bool) (h : hasMaintenanceGovernance jobResponsibilities fireManagement maintenanceManagement archivesManagement = true) :
+    jobResponsibilities = true := by
+  cases jobResponsibilities <;> simp_all [hasMaintenanceGovernance]
+example : hasMaintenanceGovernance true true true true = true := by decide
+example : hasMaintenanceGovernance false true true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　禁止以下危害人民防空工程安全和使用效能的行为：
+> （一）擅自占用、拆除、改造损毁人民防空工程；
+> （二）以任何形式阻塞通往人民防空工程口部的道路；
+> （三）在人民防空工程内生产或存放易燃、易爆、放射性和腐蚀性物品；
+> （四）在人民防空工程安全范围内取土、采石、爆破、打桩、挖洞等作业。
+
+[第 24 条 · 禁止擅自占用 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L285)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止擅自占用。仅表示禁止擅自占用这一项。 -/
+def prohibitedOccupation (occupiesFacility withoutAuthorization : Bool) : Bool := occupiesFacility && withoutAuthorization
+theorem prohibitedOccupationRequiresOccupiesFacility (occupiesFacility withoutAuthorization : Bool) (h : prohibitedOccupation occupiesFacility withoutAuthorization = true) :
+    occupiesFacility = true := by
+  cases occupiesFacility <;> simp_all [prohibitedOccupation]
+example : prohibitedOccupation true true = true := by decide
+example : prohibitedOccupation false true = false := by decide
+```
+
+</details>
+
+> 第二十七条　违反本条例，未足额缴纳易地建设费的，由县级以上人民政府人民防空主管部门责令建设单位限期缴纳；逾期不缴纳的，由县级以上人民政府人民防空主管部门申请法院强制执行。
+
+[第 27 条 · 易地建设费强制执行申请前提 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L301)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 易地建设费强制执行申请前提。县级以上主管部门责令限期缴纳，逾期不缴则申请法院强制执行。 -/
+def canRequestJudicialEnforcement (underpaid paymentOrdered timeLimitExpired remainsUnpaid : Bool) : Bool := underpaid && paymentOrdered && timeLimitExpired && remainsUnpaid
+theorem canRequestJudicialEnforcementRequiresUnderpaid (underpaid paymentOrdered timeLimitExpired remainsUnpaid : Bool) (h : canRequestJudicialEnforcement underpaid paymentOrdered timeLimitExpired remainsUnpaid = true) :
+    underpaid = true := by
+  cases underpaid <;> simp_all [canRequestJudicialEnforcement]
+example : canRequestJudicialEnforcement true true true true = true := by decide
+example : canRequestJudicialEnforcement false true true true = false := by decide
+```
+
+</details>
+
+> 第二十八条　违反本条例，人民防空工程施工图设计文件未经审查或审查不合格的，建设单位擅自施工或者擅自变更施工图设计文件进行施工的，由县级以上人民政府人民防空主管部门责令限期改正；逾期不改正的，责令停止施工。
+
+[第 28 条 · 擅自施工整改与停止施工 · 查看 Lean 形式化](大同市人民防空工程建设和管理条例.lean#L313)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 擅自施工整改与停止施工。将未经审查或审查不合格擅自施工或擅自变更后施工归为外部事实。 -/
+def triggersStopWorkOrder (coveredUnauthorizedConstruction correctionOrdered timeLimitExpired remainsUncorrected : Bool) : Bool := coveredUnauthorizedConstruction && correctionOrdered && timeLimitExpired && remainsUncorrected
+theorem triggersStopWorkOrderRequiresCoveredUnauthorizedConstruction (coveredUnauthorizedConstruction correctionOrdered timeLimitExpired remainsUncorrected : Bool) (h : triggersStopWorkOrder coveredUnauthorizedConstruction correctionOrdered timeLimitExpired remainsUncorrected = true) :
+    coveredUnauthorizedConstruction = true := by
+  cases coveredUnauthorizedConstruction <;> simp_all [triggersStopWorkOrder]
+example : triggersStopWorkOrder true true true true = true := by decide
+example : triggersStopWorkOrder false true true true = false := by decide
 ```
 
 </details>
@@ -1918,6 +2420,44 @@ example : mayAdjustTemporaryRoadOccupation false true true = false := by decide
 
 索引公布日 2019-08-09，施行日 2019-10-01。
 
+> 第五条　鼓励采用先进的科学技术，支持施工安全科学技术研究，推广施工安全先进经验及安全防护技术，促进施工安全管理科学化、标准化和规范化。
+
+[第 5 条 · 施工安全科学技术政策覆盖 · 查看 Lean 形式化](大同市建筑安全生产监督管理条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施工安全科学技术政策覆盖。仅表示鼓励、支持和推广的政策事项。 -/
+def promotesConstructionSafetyResearch (encouragesAdvancedScience supportsResearch promotesExperience promotesProtectionTechnology : Bool) : Bool := encouragesAdvancedScience && supportsResearch && promotesExperience && promotesProtectionTechnology
+theorem promotesConstructionSafetyResearchRequiresEncouragesAdvancedScience (encouragesAdvancedScience supportsResearch promotesExperience promotesProtectionTechnology : Bool) (h : promotesConstructionSafetyResearch encouragesAdvancedScience supportsResearch promotesExperience promotesProtectionTechnology = true) :
+    encouragesAdvancedScience = true := by
+  cases encouragesAdvancedScience <;> simp_all [promotesConstructionSafetyResearch]
+example : promotesConstructionSafetyResearch true true true true = true := by decide
+example : promotesConstructionSafetyResearch false true true true = false := by decide
+```
+
+</details>
+
+> 第十五条　建筑施工企业应按标准建立定期和专项安全检查制度，对施工现场的安全生产、文明施工、消防、治安、卫生等工作及各种安全设施、劳动防护用品进行检查，及时消除隐患，保证安全有效。
+
+[第 15 条 · 施工企业检查制度 · 查看 Lean 形式化](大同市建筑安全生产监督管理条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施工企业检查制度。仅表示定期和专项检查、符合标准及及时消除隐患。 -/
+def compliesInspectionGovernance (regularInspections specializedInspections meetsInspectionStandard hazardsAddressedPromptly : Bool) : Bool := regularInspections && specializedInspections && meetsInspectionStandard && hazardsAddressedPromptly
+theorem compliesInspectionGovernanceRequiresRegularInspections (regularInspections specializedInspections meetsInspectionStandard hazardsAddressedPromptly : Bool) (h : compliesInspectionGovernance regularInspections specializedInspections meetsInspectionStandard hazardsAddressedPromptly = true) :
+    regularInspections = true := by
+  cases regularInspections <;> simp_all [compliesInspectionGovernance]
+example : compliesInspectionGovernance true true true true = true := by decide
+example : compliesInspectionGovernance false true true true = false := by decide
+```
+
+</details>
+
 > 第十六条　建筑施工企业应按规定设立安全管理机构或者配备专职安全生产管理人员。
 > 工程项目专职安全管理人员应持证上岗，对本工程项目的安全生产进行监督管理。
 > 建筑施工企业主要负责人和安全生产管理人员必须具备与本单位所从事的建筑施工活动相应的安全生产知识和管理能力。
@@ -1938,6 +2478,45 @@ theorem dedicatedStaffMeetsOrganizationRequirement (managementBody : Bool) :
 
 example : meetsOrganizationRequirement true false = true := by decide
 example : meetsOrganizationRequirement false false = false := by decide
+```
+
+</details>
+
+> 第二十二条　从开工之日起，建筑施工现场应设置符合建筑施工安全检查标准的安全防护设施，经常性维护、保养，并定期检测，保证正常运转。
+> 施工现场各类安全防护用具及施工机械设备，其技术指标和安全生产性能应符合国家标准和行业标准，并接受市住房城乡建设主管部门依法进行的监督管理。
+
+[第 22 条 · 施工现场安全设施管理 · 查看 Lean 形式化](大同市建筑安全生产监督管理条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施工现场安全设施管理。仅表示从开工起设置达标防护设施并经常维护、定期检测。 -/
+def compliesSafetyFacilityManagement (installedFromCommencement conformsInspectionStandard maintained regularlyInspected : Bool) : Bool := installedFromCommencement && conformsInspectionStandard && maintained && regularlyInspected
+theorem compliesSafetyFacilityManagementRequiresInstalledFromCommencement (installedFromCommencement conformsInspectionStandard maintained regularlyInspected : Bool) (h : compliesSafetyFacilityManagement installedFromCommencement conformsInspectionStandard maintained regularlyInspected = true) :
+    installedFromCommencement = true := by
+  cases installedFromCommencement <;> simp_all [compliesSafetyFacilityManagement]
+example : compliesSafetyFacilityManagement true true true true = true := by decide
+example : compliesSafetyFacilityManagement false true true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　建筑施工现场应建立各管理部门和管理人员的安全生产责任制，制定各工种安全技术操作规程和安全达标指标，实行目标管理。
+
+[第 24 条 · 施工现场安全生产责任制与目标管理 · 查看 Lean 形式化](大同市建筑安全生产监督管理条例.lean#L92)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施工现场安全生产责任制与目标管理。仅表示制度、规程、达标指标和管理责任，不表述技术操作。 -/
+def compliesSiteAccountability (departmentsAssigned managersAssigned proceduresEstablished targetIndicators goalManagement : Bool) : Bool := departmentsAssigned && managersAssigned && proceduresEstablished && targetIndicators && goalManagement
+theorem compliesSiteAccountabilityRequiresDepartmentsAssigned (departmentsAssigned managersAssigned proceduresEstablished targetIndicators goalManagement : Bool) (h : compliesSiteAccountability departmentsAssigned managersAssigned proceduresEstablished targetIndicators goalManagement = true) :
+    departmentsAssigned = true := by
+  cases departmentsAssigned <;> simp_all [compliesSiteAccountability]
+example : compliesSiteAccountability true true true true true = true := by decide
+example : compliesSiteAccountability false true true true true = false := by decide
 ```
 
 </details>
@@ -3824,13 +4403,13 @@ example : activityProcedureCompliance true false true false true = false := rfl
 | [大同土林保护条例](原文/大同土林保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817703add201773c9d776e468e) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 直接适用与事项核对](条文补录14201.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L197) · [第 6 条 · 义务](行为规范001.lean#L201) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 8 条 · 义务](行为规范001.lean#L205) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [10](大同土林保护条例.lean#L11) · [11](大同土林保护条例.lean#L34) · [12](大同土林保护条例.lean#L54) · [第 13 条 · 规划方案核对](条文补录1401.lean#L26) · [第 14 条 · 及时办理](条文补录1201.lean#L13) · [第 15 条 · 加强工作](条文补录1701.lean#L12) · [第 16 条 · 义务](行为规范001.lean#L209) · [第 17 条 · 义务](行为规范001.lean#L213) · [第 18 条 · 义务](行为规范001.lean#L217) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 20 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 22 条 · 义务](行为规范001.lean#L221) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 25 条 · 责任转致核对](条文补录3301.lean#L12) · [第 26 条 · 罚款区间](数值规则.lean#L24) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 施行日](条文补录001.lean#L40) |
 | [大同市乡镇人民代表大会工作条例](原文/大同市乡镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172fa1d7ed61d1d) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 3 条 · 清单职权适用](条文补录2001.lean#L13) · [第 4 条 · 行使条件与完整事项](条文补录2101.lean#L12) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L25) · [6](大同市乡镇人民代表大会工作条例.lean#L11) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [8](大同市乡镇人民代表大会工作条例.lean#L32) · [第 9 条 · 比例下限](条文补录101.lean#L13) · [第 10 条 · 办理管理主体](条文补录2201.lean#L38) · [第 11 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 13 条 · 明示途径核对](条文补录2701.lean#L12) · [第 14 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 15 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 16 条 · 义务](行为规范001.lean#L12) · [第 17 条 · 过半数](条文补录101.lean#L28) · [第 18 条 · 前件和对应事项之事前办理](条文补录19501.lean#L8) · [第 19 条 · 条件禁止](条文补录401.lean#L15) · [第 20 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 22 条 · 条件义务](条文补录401.lean#L28) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 25 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 26 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 27 条 · 过半数](条文补录101.lean#L41) · [第 28 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 29 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 31 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 32 条 · 直接负责事项](条文补录801.lean#L26) · [第 33 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 34 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 35 条 · 明示任期相同时段核对](条文补录21801.lean#L8) · [第 36 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 37 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 39 条 · 条件许可行为](条文补录901.lean#L12) · [第 40 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 41 条 · 办理程度核对](条文补录2501.lean#L39) · [第 42 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 43 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 44 条 · 周期办理](条文补录1201.lean#L26) · [第 45 条 · 过半数](条文补录101.lean#L54) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 47 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 48 条 · 列举情形之一](条文补录301.lean#L14) · [第 49 条 · 列举情形之一](条文补录301.lean#L32) · [第 50 条 · 并列行为核对](条文补录2301.lean#L12) · [第 51 条 · 加强工作](条文补录1701.lean#L25) · [第 52 条 · 施行日](条文补录14202.lean#L28) |
 | [大同市人民代表大会常务委员会人事任免办法](原文/大同市人民代表大会常务委员会人事任免办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01965b8992316df3) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 义务](行为规范001.lean#L19) · [第 3 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 4 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [5](大同市人民代表大会常务委员会人事任免办法.lean#L11) · [第 6 条 · 活动期间的办理记录](条文补录13601.lean#L10) · [第 7 条 · 提请或提名与具体人事事项](条文补录23101.lean#L8) · [第 8 条 · 活动期间的办理记录](条文补录13601.lean#L26) · [第 9 条 · 提请或提名与具体人事事项](条文补录23101.lean#L27) · [第 10 条 · 提请或提名与具体人事事项](条文补录23101.lean#L46) · [第 11 条 · 提请或提名与具体人事事项](条文补录23101.lean#L65) · [第 12 条 · 提请或提名与具体人事事项](条文补录23101.lean#L84) · [第 13 条 · 附件内容核对](条文补录3001.lean#L25) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 15 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 16 条 · 阶段义务](条文补录501.lean#L15) · [第 17 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 18 条 · 过半数](条文补录101.lean#L72) · [第 19 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 20 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [21](大同市人民代表大会常务委员会人事任免办法.lean#L25) · [第 22 条 · 决定审批主体](条文补录2201.lean#L51) · [第 23 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 26 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 28 条 · 阶段义务](条文补录501.lean#L28) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 30 条 · 备案报送路径与载明机关](条文补录7801.lean#L25) · [第 31 条 · 可选申请及提议](条文补录3101.lean#L40) · [第 32 条 · 备案报送路径与载明机关](条文补录7801.lean#L40) · [第 33 条 · 提请或提名与具体人事事项](条文补录23101.lean#L103) · [第 34 条 · 报告报送要求](条文补录2401.lean#L11) · [第 35 条 · 提请或提名与具体人事事项](条文补录23101.lean#L122) · [第 36 条 · 附件内容核对](条文补录3001.lean#L38) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 38 条 · 施行日](条文补录14202.lean#L42) |
-| [大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法](原文/大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172fa1fa5131f39) | 16 | [第 2 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [6](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L11) · [第 7 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 11 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L25) · [第 13 条 · 并列行动分别核对](条文补录6001.lean#L70) · [14](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L38) · [第 16 条 · 经准许或通过后的事项时序](条文补录14203.lean#L12) |
-| [大同市人民代表大会常务委员会监督工作条例](原文/大同市人民代表大会常务委员会监督工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612870e2082efa) | 82 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 3 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 6 条 · 并列行为核对](条文补录2301.lean#L26) · [第 7 条 · 并列行为核对](条文补录2301.lean#L40) · [第 8 条 · 依法履行事项核对](条文补录5501.lean#L26) · [第 9 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 11 条 · 期间履责分支核对](条文补录3701.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L38) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 14 条 · 分句条件义务](条文补录601.lean#L40) · [第 15 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 16 条 · 可选委托记录](条文补录9901.lean#L12) · [第 17 条 · 日数余量](条文补录001.lean#L53) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 19 条 · 日数余量](条文补录001.lean#L66) · [第 20 条 · 义务](行为规范001.lean#L228) · [第 21 条 · 义务](行为规范001.lean#L232) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 23 条 · 义务](行为规范001.lean#L236) · [第 24 条 · 义务](行为规范001.lean#L240) · [第 25 条 · 义务](行为规范001.lean#L244) · [第 26 条 · 直接负责事项](条文补录801.lean#L41) · [第 27 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 28 条 · 加强工作](条文补录1701.lean#L38) · [第 29 条 · 听取审议职责核对](条文补录2801.lean#L13) · [第 30 条 · 报告报送要求](条文补录2401.lean#L24) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 32 条 · 义务限定核对·所涉对象](条文补录10001.lean#L12) · [第 33 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 34 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 35 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 36 条 · 可选行为记录](条文补录9901.lean#L31) · [第 37 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 38 条 · 及时办理](条文补录1201.lean#L39) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 40 条 · 期限余量](数值规则.lean#L37) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 42 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 43 条 · 日数余量](条文补录001.lean#L79) · [第 44 条 · 日数余量](条文补录001.lean#L92) · [第 46 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 47 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 48 条 · 条件许可行为](条文补录901.lean#L51) · [第 49 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 50 条 · 主体许可行为](条文补录901.lean#L64) · [第 51 条 · 明确事项核对](条文补录3001.lean#L51) · [第 52 条 · 并列行为核对](条文补录2301.lean#L54) · [第 53 条 · 决定审批主体](条文补录2201.lean#L64) · [第 54 条 · 可选行为记录](条文补录9901.lean#L50) · [第 55 条 · 条件许可行为](条文补录901.lean#L77) · [第 56 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 57 条 · 事后履责分支核对](条文补录3701.lean#L40) · [第 58 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 59 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 60 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 61 条 · 条件义务](条文补录401.lean#L67) · [62](大同市人民代表大会常务委员会监督工作条例.lean#L11) · [第 63 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L11) · [64](大同市人民代表大会常务委员会监督工作条例.lean#L49) · [第 65 条 · 主体许可行为](条文补录901.lean#L90) · [第 66 条 · 条件义务](条文补录401.lean#L80) · [第 67 条 · 主体许可行为](条文补录901.lean#L103) · [第 68 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 69 条 · 在字限定与同案行为核对](条文补录8101.lean#L11) · [第 70 条 · 条件许可行为](条文补录901.lean#L116) · [第 71 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [第 72 条 · 过半数](条文补录101.lean#L85) · [第 73 条 · 公示公开要求](条文补录2401.lean#L37) · [第 74 条 · 并列公开核对](条文补录2301.lean#L68) · [第 75 条 · 并列公开核对](条文补录2301.lean#L82) · [第 76 条 · 公示公开要求](条文补录2401.lean#L50) · [第 77 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 78 条 · 并列行为核对](条文补录2301.lean#L96) · [第 79 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 80 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 81 条 · 义务](行为规范001.lean#L248) · [第 82 条 · 施行日](条文补录27401.lean#L14) |
-| [大同市人民代表大会常务委员会讨论决定重大事项的规定](原文/大同市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287a62003711) | 18 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [5](大同市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11) · [第 7 条 · 可选程序对象核对](条文补录2901.lean#L54) · [8](大同市人民代表大会常务委员会讨论决定重大事项的规定.lean#L41) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 10 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 12 条 · 过半数](条文补录101.lean#L100) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 14 条 · 并列行为核对](条文补录2301.lean#L110) · [第 15 条 · 期限余量](数值规则.lean#L50) · [第 16 条 · 任一情形](条文补录001.lean#L105) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 18 条 · 施行日](条文补录14202.lean#L59) |
+| [大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法](原文/大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172fa1fa5131f39) | 16 | [1](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L69) · [第 2 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [3](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L81) · [4](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L93) · [5](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L105) · [6](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L11) · [第 7 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [8](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L117) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 11 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L25) · [第 13 条 · 并列行动分别核对](条文补录6001.lean#L70) · [14](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L38) · [15](大同市人民代表大会常务委员会加强同代表联系充分发挥代表作用的办法.lean#L129) · [第 16 条 · 经准许或通过后的事项时序](条文补录14203.lean#L12) |
+| [大同市人民代表大会常务委员会监督工作条例](原文/大同市人民代表大会常务委员会监督工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612870e2082efa) | 82 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 3 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 6 条 · 并列行为核对](条文补录2301.lean#L26) · [第 7 条 · 并列行为核对](条文补录2301.lean#L40) · [第 8 条 · 依法履行事项核对](条文补录5501.lean#L26) · [第 9 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 11 条 · 期间履责分支核对](条文补录3701.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L38) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 14 条 · 分句条件义务](条文补录601.lean#L40) · [第 15 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 16 条 · 可选委托记录](条文补录9901.lean#L12) · [第 17 条 · 日数余量](条文补录001.lean#L53) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 19 条 · 日数余量](条文补录001.lean#L66) · [第 20 条 · 义务](行为规范001.lean#L228) · [第 21 条 · 义务](行为规范001.lean#L232) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 23 条 · 义务](行为规范001.lean#L236) · [第 24 条 · 义务](行为规范001.lean#L240) · [第 25 条 · 义务](行为规范001.lean#L244) · [第 26 条 · 直接负责事项](条文补录801.lean#L41) · [第 27 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 28 条 · 加强工作](条文补录1701.lean#L38) · [第 29 条 · 听取审议职责核对](条文补录2801.lean#L13) · [第 30 条 · 报告报送要求](条文补录2401.lean#L24) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 32 条 · 义务限定核对·所涉对象](条文补录10001.lean#L12) · [第 33 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 34 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 35 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 36 条 · 可选行为记录](条文补录9901.lean#L31) · [第 37 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 38 条 · 及时办理](条文补录1201.lean#L39) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 40 条 · 期限余量](数值规则.lean#L37) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 42 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 43 条 · 日数余量](条文补录001.lean#L79) · [第 44 条 · 日数余量](条文补录001.lean#L92) · [第 45 条 · 向特定机关报告或申请](条文补录29201.lean#L8) · [第 46 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 47 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 48 条 · 条件许可行为](条文补录901.lean#L51) · [第 49 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 50 条 · 主体许可行为](条文补录901.lean#L64) · [第 51 条 · 明确事项核对](条文补录3001.lean#L51) · [第 52 条 · 并列行为核对](条文补录2301.lean#L54) · [第 53 条 · 决定审批主体](条文补录2201.lean#L64) · [第 54 条 · 可选行为记录](条文补录9901.lean#L50) · [第 55 条 · 条件许可行为](条文补录901.lean#L77) · [第 56 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 57 条 · 事后履责分支核对](条文补录3701.lean#L40) · [第 58 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 59 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 60 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 61 条 · 条件义务](条文补录401.lean#L67) · [62](大同市人民代表大会常务委员会监督工作条例.lean#L11) · [第 63 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L11) · [64](大同市人民代表大会常务委员会监督工作条例.lean#L49) · [第 65 条 · 主体许可行为](条文补录901.lean#L90) · [第 66 条 · 条件义务](条文补录401.lean#L80) · [第 67 条 · 主体许可行为](条文补录901.lean#L103) · [第 68 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 69 条 · 在字限定与同案行为核对](条文补录8101.lean#L11) · [第 70 条 · 条件许可行为](条文补录901.lean#L116) · [第 71 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [第 72 条 · 过半数](条文补录101.lean#L85) · [第 73 条 · 公示公开要求](条文补录2401.lean#L37) · [第 74 条 · 并列公开核对](条文补录2301.lean#L68) · [第 75 条 · 并列公开核对](条文补录2301.lean#L82) · [第 76 条 · 公示公开要求](条文补录2401.lean#L50) · [第 77 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 78 条 · 并列行为核对](条文补录2301.lean#L96) · [第 79 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 80 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 81 条 · 义务](行为规范001.lean#L248) · [第 82 条 · 施行日](条文补录27401.lean#L14) |
+| [大同市人民代表大会常务委员会讨论决定重大事项的规定](原文/大同市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287a62003711) | 18 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [5](大同市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11) · [第 6 条 · 明示办理机关与程序步骤](条文补录29201.lean#L26) · [第 7 条 · 可选程序对象核对](条文补录2901.lean#L54) · [8](大同市人民代表大会常务委员会讨论决定重大事项的规定.lean#L41) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 10 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 12 条 · 过半数](条文补录101.lean#L100) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 14 条 · 并列行为核对](条文补录2301.lean#L110) · [第 15 条 · 期限余量](数值规则.lean#L50) · [第 16 条 · 任一情形](条文补录001.lean#L105) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 18 条 · 施行日](条文补录14202.lean#L59) |
 | [大同市人民代表大会常务委员会议事规则](原文/大同市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0194073cbbb22917) | 39 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 5 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 6 条 · 可选行为记录](条文补录9901.lean#L69) · [第 7 条 · 过半数](条文补录101.lean#L113) · [第 8 条 · 制定编制主体](条文补录2201.lean#L77) · [第 9 条 · 条件义务](条文补录401.lean#L93) · [第 10 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [第 11 条 · 分句条件义务](条文补录601.lean#L53) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 13 条 · 主体许可行为](条文补录901.lean#L129) · [第 14 条 · 及时办理](条文补录1201.lean#L52) · [第 15 条 · 日数余量](条文补录001.lean#L121) · [第 16 条 · 会议公开和议程暂缓条件](条文补录11401.lean#L11) · [第 17 条 · 条件义务](条文补录401.lean#L106) · [18](大同市人民代表大会常务委员会议事规则.lean#L11) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 21 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 23 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 24 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 26 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 28 条 · 前件和对应事项之期间办理](条文补录19501.lean#L44) · [第 29 条 · 按项核对审议与决定事项](条文补录9301.lean#L29) · [第 30 条 · 及时办理](条文补录1201.lean#L65) · [第 31 条 · 可选决策程序](条文补录3101.lean#L96) · [第 32 条 · 可选委托、授权及邀请](条文补录3101.lean#L110) · [第 33 条 · 前件和对应事项之同时办理](条文补录19501.lean#L62) · [第 34 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [35](大同市人民代表大会常务委员会议事规则.lean#L30) · [第 36 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 37 条 · 义务](行为规范001.lean#L255) · [第 38 条 · 期限余量](数值规则.lean#L63) · [第 39 条 · 施行日](条文补录14202.lean#L76) |
 | [大同市人民代表大会议事规则](原文/大同市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e20a843019e3e5437476663) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 6 条 · 可选决策程序](条文补录3101.lean#L124) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 8 条 · 比例下限](条文补录101.lean#L127) · [第 9 条 · 清单义务适用](条文补录2001.lean#L27) · [10](大同市人民代表大会议事规则.lean#L11) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 14 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 15 条 · 比例下限](条文补录101.lean#L142) · [第 16 条 · 列举事项的分项归属](条文补录12801.lean#L80) · [第 17 条 · 可选组织及规划](条文补录3101.lean#L138) · [第 18 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 19 条 · 可选议事与提交程序](条文补录3101.lean#L152) · [第 20 条 · 决定审批主体](条文补录2201.lean#L90) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 22 条 · 办理程度核对](条文补录2501.lean#L65) · [第 23 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 24 条 · 义务接收对象核对](条文补录2901.lean#L68) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 26 条 · 条件许可行为](条文补录901.lean#L142) · [第 27 条 · 撤回后终止审议或质询](条文补录18601.lean#L9) · [28](大同市人民代表大会议事规则.lean#L33) · [第 29 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 30 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 32 条 · 阶段义务](条文补录501.lean#L41) · [第 33 条 · 阶段义务](条文补录501.lean#L54) · [第 34 条 · 阶段义务](条文补录501.lean#L67) · [第 35 条 · 局部规范选项与范围](条文补录21701.lean#L9) · [第 36 条 · 报告报送要求](条文补录2401.lean#L63) · [第 37 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 38 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 39 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 40 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 41 条 · 并列行为核对](条文补录2301.lean#L124) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L250) · [第 43 条 · 数量下限](条文补录101.lean#L160) · [第 44 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 45 条 · 同句分段核对可选行为与可选行为](条文补录13001.lean#L12) · [第 46 条 · 组织职责核对](条文补录2801.lean#L26) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 48 条 · 事后履责分支核对](条文补录3701.lean#L82) · [第 49 条 · 明示记载内容核对](条文补录3001.lean#L77) · [第 50 条 · 条件义务](条文补录401.lean#L119) · [第 51 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 52 条 · 登记备案要求](条文补录2401.lean#L76) · [第 53 条 · 条件许可行为](条文补录901.lean#L155) · [第 54 条 · 明示记载内容核对](条文补录3001.lean#L90) · [第 55 条 · 条件义务](条文补录401.lean#L132) · [第 56 条 · 条件义务](条文补录401.lean#L145) · [第 57 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 58 条 · 前件和对应事项之事实前提](条文补录19501.lean#L80) · [第 59 条 · 可选事项正反记录核对](条文补录9701.lean#L72) · [第 60 条 · 主体许可行为](条文补录901.lean#L168) · [第 61 条 · 条件义务](条文补录401.lean#L158) · [第 62 条 · 义务](行为规范001.lean#L26) · [第 63 条 · 分句条件义务](条文补录601.lean#L66) · [第 64 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 65 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 66 条 · 前件和对应事项之同时办理](条文补录19501.lean#L98) · [第 67 条 · 明示承办与办理环节](条文补录6501.lean#L282) · [第 68 条 · 投票表决方式与适用事项](条文补录23101.lean#L141) · [第 69 条 · 全体过半数核对](条文补录3601.lean#L12) · [第 70 条 · 分句条件义务](条文补录601.lean#L79) · [第 71 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 72 条 · 施行日](条文补录14202.lean#L93) |
-| [大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法](原文/大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287071682e8b) | 47 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 3 条 · 义务](行为规范001.lean#L262) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 6 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [7](大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.lean#L11) · [第 8 条 · 列举事项的分项归属](条文补录12801.lean#L97) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [10](大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.lean#L32) · [第 11 条 · 并列行为核对](条文补录2301.lean#L138) · [第 12 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 13 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 14 条 · 办理管理主体](条文补录2201.lean#L103) · [第 15 条 · 两类引用要求核对](条文补录5201.lean#L87) · [第 16 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 17 条 · 文件送达要求](条文补录2401.lean#L89) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L298) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L112) · [第 20 条 · 数量上限](条文补录101.lean#L171) · [第 21 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 22 条 · 明示承办与办理环节](条文补录6501.lean#L314) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 24 条 · 可选申请及提议](条文补录3101.lean#L166) · [第 25 条 · 列举事项的分项归属](条文补录12801.lean#L114) · [第 26 条 · 明示记载内容核对](条文补录3001.lean#L103) · [第 27 条 · 决定审批主体](条文补录2201.lean#L116) · [第 28 条 · 条件许可行为](条文补录901.lean#L181) · [第 29 条 · 条件许可行为](条文补录901.lean#L194) · [第 30 条 · 前件和对应事项之事实前提](条文补录19501.lean#L116) · [第 31 条 · 义务](行为规范001.lean#L266) · [第 32 条 · 义务](行为规范001.lean#L270) · [第 33 条 · 义务中的两项关联记录](条文补录11901.lean#L29) · [第 34 条 · 条件义务](条文补录401.lean#L171) · [第 35 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 36 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 37 条 · 期限余量](数值规则.lean#L76) · [第 38 条 · 期间履责分支核对](条文补录3701.lean#L96) · [第 39 条 · 机关承办候选逐项核对](条文补录6601.lean#L58) · [第 40 条 · 条件义务](条文补录401.lean#L184) · [第 41 条 · 阶段义务](条文补录501.lean#L80) · [第 42 条 · 并列行为核对](条文补录2301.lean#L152) · [第 43 条 · 义务](行为规范001.lean#L274) · [第 44 条 · 文件送达要求](条文补录2401.lean#L102) · [第 45 条 · 义务和选项分句分别核对](条文补录10301.lean#L28) · [第 46 条 · 可选申请及提议](条文补录3101.lean#L180) · [第 47 条 · 施行日](条文补录14202.lean#L110) |
-| [大同市人民防空工程建设和管理条例](原文/大同市人民防空工程建设和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201744dda79bb0a00) | 32 | [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 15 条 · 阶段义务](条文补录501.lean#L106) · [第 16 条 · 期限余量](数值规则.lean#L90) · [19](大同市人民防空工程建设和管理条例.lean#L11) · [第 25 条 · 罚款上限](条文补录101.lean#L183) · [第 26 条 · 分句条件义务](条文补录601.lean#L92) · [第 29 条 · 罚款上限](条文补录101.lean#L194) · [30](大同市人民防空工程建设和管理条例.lean#L43) · [第 31 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 32 条 · 施行日](条文补录14202.lean#L127) |
+| [大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法](原文/大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287071682e8b) | 47 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [2](大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.lean#L59) · [第 3 条 · 义务](行为规范001.lean#L262) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 6 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [7](大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.lean#L11) · [第 8 条 · 列举事项的分项归属](条文补录12801.lean#L97) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [10](大同市人民代表大会议案，质询案，建议、批评和意见的提出和办理办法.lean#L32) · [第 11 条 · 并列行为核对](条文补录2301.lean#L138) · [第 12 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 13 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 14 条 · 办理管理主体](条文补录2201.lean#L103) · [第 15 条 · 两类引用要求核对](条文补录5201.lean#L87) · [第 16 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 17 条 · 文件送达要求](条文补录2401.lean#L89) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L298) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L112) · [第 20 条 · 数量上限](条文补录101.lean#L171) · [第 21 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 22 条 · 明示承办与办理环节](条文补录6501.lean#L314) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 24 条 · 可选申请及提议](条文补录3101.lean#L166) · [第 25 条 · 列举事项的分项归属](条文补录12801.lean#L114) · [第 26 条 · 明示记载内容核对](条文补录3001.lean#L103) · [第 27 条 · 决定审批主体](条文补录2201.lean#L116) · [第 28 条 · 条件许可行为](条文补录901.lean#L181) · [第 29 条 · 条件许可行为](条文补录901.lean#L194) · [第 30 条 · 前件和对应事项之事实前提](条文补录19501.lean#L116) · [第 31 条 · 义务](行为规范001.lean#L266) · [第 32 条 · 义务](行为规范001.lean#L270) · [第 33 条 · 义务中的两项关联记录](条文补录11901.lean#L29) · [第 34 条 · 条件义务](条文补录401.lean#L171) · [第 35 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 36 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 37 条 · 期限余量](数值规则.lean#L76) · [第 38 条 · 期间履责分支核对](条文补录3701.lean#L96) · [第 39 条 · 机关承办候选逐项核对](条文补录6601.lean#L58) · [第 40 条 · 条件义务](条文补录401.lean#L184) · [第 41 条 · 阶段义务](条文补录501.lean#L80) · [第 42 条 · 并列行为核对](条文补录2301.lean#L152) · [第 43 条 · 义务](行为规范001.lean#L274) · [第 44 条 · 文件送达要求](条文补录2401.lean#L102) · [第 45 条 · 义务和选项分句分别核对](条文补录10301.lean#L28) · [第 46 条 · 可选申请及提议](条文补录3101.lean#L180) · [第 47 条 · 施行日](条文补录14202.lean#L110) |
+| [大同市人民防空工程建设和管理条例](原文/大同市人民防空工程建设和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201744dda79bb0a00) | 32 | [1](大同市人民防空工程建设和管理条例.lean#L75) · [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [6](大同市人民防空工程建设和管理条例.lean#L87) · [7](大同市人民防空工程建设和管理条例.lean#L99) · [8](大同市人民防空工程建设和管理条例.lean#L112) · [10](大同市人民防空工程建设和管理条例.lean#L124) · [11](大同市人民防空工程建设和管理条例.lean#L136) · [12](大同市人民防空工程建设和管理条例.lean#L157) · [13](大同市人民防空工程建设和管理条例.lean#L169) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 15 条 · 阶段义务](条文补录501.lean#L106) · [第 16 条 · 期限余量](数值规则.lean#L90) · [17](大同市人民防空工程建设和管理条例.lean#L181) · [18](大同市人民防空工程建设和管理条例.lean#L193) · [19](大同市人民防空工程建设和管理条例.lean#L11) · [20](大同市人民防空工程建设和管理条例.lean#L215) · [21](大同市人民防空工程建设和管理条例.lean#L244) · [22](大同市人民防空工程建设和管理条例.lean#L256) · [23](大同市人民防空工程建设和管理条例.lean#L268) · [24](大同市人民防空工程建设和管理条例.lean#L285) · [第 25 条 · 罚款上限](条文补录101.lean#L183) · [第 26 条 · 分句条件义务](条文补录601.lean#L92) · [27](大同市人民防空工程建设和管理条例.lean#L301) · [28](大同市人民防空工程建设和管理条例.lean#L313) · [第 29 条 · 罚款上限](条文补录101.lean#L194) · [30](大同市人民防空工程建设和管理条例.lean#L43) · [第 31 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 32 条 · 施行日](条文补录14202.lean#L127) |
 | [大同市企业集体合同条例](原文/大同市企业集体合同条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174344ce1a97df9) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L129) · [第 6 条 · 分句前提与独立选择许可核查](条文补录19701.lean#L11) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [8](大同市企业集体合同条例.lean#L11) · [第 9 条 · 比例下限](条文补录101.lean#L205) · [第 10 条 · 义务](行为规范001.lean#L281) · [第 11 条 · 义务](行为规范001.lean#L285) · [第 12 条 · 特定人义务与承担记录](条文补录21401.lean#L26) · [13](大同市企业集体合同条例.lean#L33) · [第 14 条 · 比例下限](条文补录101.lean#L221) · [第 15 条 · 日数余量](条文补录001.lean#L134) · [第 16 条 · 期限余量](数值规则.lean#L104) · [第 17 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 18 条 · 提前量](条文补录101.lean#L235) · [第 19 条 · 日数余量](条文补录001.lean#L150) · [第 20 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 22 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 24 条 · 任一情形](条文补录001.lean#L163) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 26 条 · 施行日](条文补录14202.lean#L141) |
 | [大同市企务公开条例](原文/大同市企务公开条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420174346d47237b55) | 16 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 4 条 · 规定要求核对](条文补录1401.lean#L39) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 6 条 · 职责主体与前置条件](条文补录19601.lean#L7) · [第 7 条 · 清单义务适用](条文补录2001.lean#L41) · [8](大同市企务公开条例.lean#L11) · [第 9 条 · 明示途径核对](条文补录2701.lean#L25) · [第 10 条 · 期限余量](数值规则.lean#L117) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L78) · [12](大同市企务公开条例.lean#L37) · [第 13 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 14 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 15 条 · 可选行为记录](条文补录9901.lean#L88) · [第 16 条 · 施行日](条文补录27401.lean#L28) |
 | [大同市促进博物馆发展条例](原文/大同市促进博物馆发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f5b563d63379e) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L70) · [第 3 条 · 直接负责事项](条文补录801.lean#L71) · [第 4 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L12) · [第 5 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 7 条 · 分项义务](条文补录301.lean#L87) · [第 8 条 · 禁止行为与对象同案核对](条文补录7601.lean#L44) · [第 9 条 · 鼓励事项](条文补录1501.lean#L40) · [第 10 条 · 阶段义务](条文补录501.lean#L119) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 12 条 · 主体许可行为](条文补录901.lean#L207) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 14 条 · 期限余量](数值规则.lean#L131) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 可选办理方式](条文补录3101.lean#L194) · [17](大同市促进博物馆发展条例.lean#L11) · [18](大同市促进博物馆发展条例.lean#L36) · [第 19 条 · 条件义务](条文补录401.lean#L197) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 21 条 · 禁止行为](条文补录001.lean#L182) · [第 22 条 · 周期办理](条文补录1201.lean#L78) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 24 条 · 鼓励事项](条文补录1501.lean#L54) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 28 条 · 义务](行为规范001.lean#L292) · [第 29 条 · 施行日](条文补录001.lean#L200) |
@@ -3838,7 +4417,7 @@ example : activityProcedureCompliance true false true false true = false := rfl
 | [大同市农村公路养护管理条例](原文/大同市农村公路养护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612870f0e02f06) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L125) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 列举前两项归类核对](条文补录6101.lean#L79) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 9 条 · 列举前两项归类核对](条文补录6101.lean#L113) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L131) · [第 11 条 · 义务](行为规范001.lean#L306) · [第 12 条 · 及时办理](条文补录1201.lean#L117) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 15 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [第 16 条 · 列举前两项归类核对](条文补录6101.lean#L147) · [17](大同市农村公路养护管理条例.lean#L11) · [第 18 条 · 组织实施主体](条文补录2201.lean#L129) · [第 19 条 · 制定编制主体](条文补录2201.lean#L142) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 21 条 · 办理管理主体](条文补录2201.lean#L155) · [第 22 条 · 义务](行为规范001.lean#L310) · [第 23 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 24 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 25 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L31) · [第 26 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [27](大同市农村公路养护管理条例.lean#L36) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 30 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 31 条 · 组织活动](条文补录1701.lean#L51) · [第 32 条 · 首项核对办理要求](条文补录17501.lean#L33) · [第 33 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 34 条 · 分句条件义务](条文补录601.lean#L118) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 36 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 38 条 · 任一情形](条文补录001.lean#L244) · [第 39 条 · 任一情形](条文补录001.lean#L261) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 41 条 · 参照依据与可比性记录](条文补录13501.lean#L10) · [第 42 条 · 施行日](条文补录14202.lean#L172) |
 | [大同市农村自建房屋质量管理条例](原文/大同市农村自建房屋质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f673fc4761b25) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L141) · [第 3 条 · 加强工作](条文补录1701.lean#L64) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 8 条 · 分句条件义务](条文补录601.lean#L144) · [第 9 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [10](大同市农村自建房屋质量管理条例.lean#L11) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 12 条 · 条件禁止](条文补录401.lean#L223) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L157) · [15](大同市农村自建房屋质量管理条例.lean#L43) · [第 16 条 · 义务](行为规范001.lean#L317) · [第 17 条 · 组织活动](条文补录1701.lean#L77) · [第 18 条 · 义务](行为规范001.lean#L321) · [第 19 条 · 责任转致核对](条文补录3301.lean#L26) · [第 20 条 · 责令事项核对](条文补录2601.lean#L26) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 22 条 · 施行日](条文补录001.lean#L279) |
 | [大同市地下空间规划管理条例](原文/大同市地下空间规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f5c62e7313e93) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 直接适用与事项核对](条文补录14201.lean#L25) · [3](大同市地下空间规划管理条例.lean#L11) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L328) · [第 6 条 · 直接负责事项](条文补录801.lean#L116) · [第 7 条 · 主语或事项与履行记录](条文补录15001.lean#L30) · [第 8 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [9](大同市地下空间规划管理条例.lean#L30) · [第 10 条 · 衔接关系核对](条文补录2701.lean#L77) · [第 11 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 13 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 14 条 · 条件义务](条文补录401.lean#L236) · [第 15 条 · 条件义务](条文补录401.lean#L249) · [第 16 条 · 明示记载内容核对](条文补录3001.lean#L116) · [第 17 条 · 义务与禁止](条文补录601.lean#L170) · [第 18 条 · 条件禁止](条文补录401.lean#L262) · [第 19 条 · 标准规范核对](条文补录1401.lean#L52) · [第 21 条 · 条件义务](条文补录401.lean#L275) · [第 22 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 23 条 · 一致关系核对](条文补录2701.lean#L90) · [第 24 条 · 条件义务](条文补录401.lean#L288) · [第 25 条 · 责任转致核对](条文补录3301.lean#L40) · [第 26 条 · 责令事项核对](条文补录2601.lean#L40) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 28 条 · 施行日](条文补录001.lean#L292) |
-| [大同市地方立法条例](原文/大同市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287a54f53709) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 5 条 · 并列行为核对](条文补录2301.lean#L166) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [7](大同市地方立法条例.lean#L11) · [第 8 条 · 可选程序对象核对](条文补录2901.lean#L82) · [第 9 条 · 可选委托、授权及邀请](条文补录3101.lean#L208) · [第 10 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 11 条 · 月数提前量核对](条文补录3201.lean#L26) · [第 12 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 13 条 · 派员职责核对](条文补录2801.lean#L52) · [第 14 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 15 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 16 条 · 可选议事与提交程序](条文补录3101.lean#L222) · [第 17 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L236) · [第 19 条 · 过半数](条文补录101.lean#L271) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L96) · [第 21 条 · 条件义务](条文补录401.lean#L301) · [第 22 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 23 条 · 阶段义务](条文补录501.lean#L145) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L250) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 26 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 27 条 · 可选议事与提交程序](条文补录3101.lean#L264) · [第 28 条 · 派员职责核对](条文补录2801.lean#L65) · [第 29 条 · 可选委托、授权及邀请](条文补录3101.lean#L278) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 31 条 · 听取职责核对](条文补录2801.lean#L78) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L330) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L82) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 35 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 36 条 · 过半数](条文补录101.lean#L284) · [第 37 条 · 期限余量](数值规则.lean#L160) · [第 38 条 · 文书及材料核对](条文补录3001.lean#L129) · [第 39 条 · 办理管理主体](条文补录2201.lean#L168) · [第 40 条 · 日数余量](条文补录001.lean#L305) · [第 41 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 44 条 · 前一环节结束后的事项时序](条文补录11201.lean#L66) · [第 45 条 · 过半数](条文补录101.lean#L297) · [第 46 条 · 指定主体实际经办的核对](条文补录13901.lean#L146) · [第 47 条 · 条件许可行为](条文补录901.lean#L233) · [第 48 条 · 义务](行为规范001.lean#L335) · [第 49 条 · 行动时效性核对](条文补录2501.lean#L78) · [第 50 条 · 并列行为核对](条文补录2301.lean#L180) · [第 51 条 · 议程前撤回权核对](条文补录3901.lean#L57) · [52](大同市地方立法条例.lean#L29) · [第 53 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 54 条 · 直接适用与事项核对](条文补录14201.lean#L39) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L142) · [第 56 条 · 报告报送要求](条文补录2401.lean#L115) · [第 57 条 · 条件义务](条文补录401.lean#L314) · [第 58 条 · 日数余量](条文补录001.lean#L319) · [第 59 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 60 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 61 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 62 条 · 条件许可行为](条文补录901.lean#L246) · [第 63 条 · 施行日](条文补录14202.lean#L186) |
+| [大同市地方立法条例](原文/大同市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287a54f53709) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 5 条 · 并列行为核对](条文补录2301.lean#L166) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [7](大同市地方立法条例.lean#L11) · [第 8 条 · 可选程序对象核对](条文补录2901.lean#L82) · [第 9 条 · 可选委托、授权及邀请](条文补录3101.lean#L208) · [第 10 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 11 条 · 月数提前量核对](条文补录3201.lean#L26) · [第 12 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 13 条 · 派员职责核对](条文补录2801.lean#L52) · [第 14 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 15 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 16 条 · 可选议事与提交程序](条文补录3101.lean#L222) · [第 17 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L236) · [第 19 条 · 过半数](条文补录101.lean#L271) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L96) · [第 21 条 · 条件义务](条文补录401.lean#L301) · [第 22 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 23 条 · 阶段义务](条文补录501.lean#L145) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L250) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 26 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 27 条 · 可选议事与提交程序](条文补录3101.lean#L264) · [第 28 条 · 派员职责核对](条文补录2801.lean#L65) · [第 29 条 · 可选委托、授权及邀请](条文补录3101.lean#L278) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 31 条 · 听取职责核对](条文补录2801.lean#L78) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L330) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L82) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 35 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 36 条 · 过半数](条文补录101.lean#L284) · [第 37 条 · 期限余量](数值规则.lean#L160) · [第 38 条 · 文书及材料核对](条文补录3001.lean#L129) · [第 39 条 · 办理管理主体](条文补录2201.lean#L168) · [第 40 条 · 日数余量](条文补录001.lean#L305) · [第 41 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 43 条 · 明示办理机关与程序步骤](条文补录29201.lean#L44) · [第 44 条 · 前一环节结束后的事项时序](条文补录11201.lean#L66) · [第 45 条 · 过半数](条文补录101.lean#L297) · [第 46 条 · 指定主体实际经办的核对](条文补录13901.lean#L146) · [第 47 条 · 条件许可行为](条文补录901.lean#L233) · [第 48 条 · 义务](行为规范001.lean#L335) · [第 49 条 · 行动时效性核对](条文补录2501.lean#L78) · [第 50 条 · 并列行为核对](条文补录2301.lean#L180) · [第 51 条 · 议程前撤回权核对](条文补录3901.lean#L57) · [52](大同市地方立法条例.lean#L29) · [第 53 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 54 条 · 直接适用与事项核对](条文补录14201.lean#L39) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L142) · [第 56 条 · 报告报送要求](条文补录2401.lean#L115) · [第 57 条 · 条件义务](条文补录401.lean#L314) · [第 58 条 · 日数余量](条文补录001.lean#L319) · [第 59 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 60 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 61 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 62 条 · 条件许可行为](条文补录901.lean#L246) · [第 63 条 · 施行日](条文补录14202.lean#L186) |
 | [大同市城乡规划条例](原文/大同市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128754502332c) | 91 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 4 条 · 并列义务](条文补录401.lean#L327) · [第 5 条 · 主体权利行使](条文补录901.lean#L259) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 列明范围的单向归入](条文补录19401.lean#L34) · [第 8 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 9 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 10 条 · 组织实施主体](条文补录2201.lean#L181) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 12 条 · 前一环节结束后的事项时序](条文补录11201.lean#L84) · [第 13 条 · 组织实施主体](条文补录2201.lean#L194) · [第 14 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 15 条 · 许可条件与依据](条文补录2101.lean#L103) · [第 16 条 · 组织实施主体](条文补录2201.lean#L207) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 18 条 · 明示依据与义务适用事项](条文补录25501.lean#L9) · [第 19 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 20 条 · 阶段义务](条文补录501.lean#L158) · [第 21 条 · 数量下限](条文补录101.lean#L311) · [第 22 条 · 并列义务](条文补录401.lean#L340) · [23](大同市城乡规划条例.lean#L11) · [第 24 条 · 义务](行为规范001.lean#L342) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L103) · [26](大同市城乡规划条例.lean#L29) · [第 27 条 · 并列原则核对](条文补录1401.lean#L65) · [第 28 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 29 条 · 办理程度核对](条文补录2501.lean#L104) · [第 30 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 31 条 · 制定文件](条文补录1601.lean#L129) · [第 32 条 · 普遍禁止](条文补录701.lean#L40) · [第 33 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 36 条 · 阶段义务](条文补录501.lean#L171) · [第 37 条 · 两项明确义务](条文补录601.lean#L183) · [第 38 条 · 阶段义务](条文补录501.lean#L184) · [第 39 条 · 分句条件义务](条文补录601.lean#L196) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 41 条 · 义务](行为规范001.lean#L346) · [第 42 条 · 文书及材料核对](条文补录3001.lean#L155) · [第 43 条 · 数量上限](条文补录101.lean#L322) · [第 44 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 45 条 · 禁止行为逐份记录核对](条文补录9101.lean#L102) · [第 46 条 · 分句条件义务](条文补录601.lean#L209) · [第 47 条 · 数量上限](条文补录101.lean#L334) · [第 48 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 49 条 · 条件义务](条文补录401.lean#L353) · [第 50 条 · 条件义务](条文补录401.lean#L366) · [第 51 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 52 条 · 数量上限](条文补录101.lean#L345) · [第 53 条 · 阶段义务](条文补录501.lean#L197) · [第 54 条 · 条件义务](条文补录401.lean#L379) · [第 55 条 · 条件禁止](条文补录401.lean#L392) · [第 56 条 · 依法履行事项核对](条文补录5501.lean#L40) · [第 57 条 · 条件义务](条文补录401.lean#L405) · [第 58 条 · 列举前两项分别核对](条文补录6101.lean#L164) · [第 59 条 · 条件义务](条文补录401.lean#L418) · [第 60 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 61 条 · 条件义务](条文补录401.lean#L431) · [第 62 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 63 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 64 条 · 条件义务](条文补录401.lean#L444) · [第 65 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 66 条 · 条件义务](条文补录401.lean#L457) · [第 67 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 68 条 · 条件义务](条文补录401.lean#L470) · [第 69 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 70 条 · 义务](行为规范001.lean#L350) · [第 71 条 · 条件义务](条文补录401.lean#L483) · [第 72 条 · 义务与禁止](条文补录601.lean#L222) · [第 73 条 · 任一情形](条文补录001.lean#L333) · [第 74 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 75 条 · 倍数罚款](条文补录101.lean#L356) · [第 76 条 · 倍数罚款](条文补录101.lean#L375) · [第 77 条 · 任一情形](条文补录001.lean#L352) · [第 78 条 · 分项义务](条文补录301.lean#L157) · [第 79 条 · 责令事项核对](条文补录2601.lean#L54) · [第 80 条 · 限期指令核对](条文补录2601.lean#L68) · [第 81 条 · 分句条件禁止](条文补录601.lean#L235) · [第 82 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 83 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L30) · [第 84 条 · 任一情形](条文补录001.lean#L373) · [第 85 条 · 罚款区间](条文补录001.lean#L390) · [第 86 条 · 罚款区间](数值规则.lean#L173) · [第 87 条 · 罚款区间](条文补录001.lean#L403) · [第 88 条 · 阶段义务](条文补录501.lean#L210) · [第 89 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 90 条 · 条件许可行为](条文补录901.lean#L272) · [第 91 条 · 施行日](条文补录14202.lean#L203) |
 | [大同市城市供水条例](原文/大同市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612813346053c2) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L130) · [10](大同市城市供水条例.lean#L11) · [第 11 条 · 制定编制主体](条文补录2201.lean#L220) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 13 条 · 条件义务](条文补录401.lean#L496) · [第 14 条 · 条件禁止](条文补录401.lean#L509) · [第 15 条 · 任一情形](条文补录001.lean#L416) · [第 16 条 · 履行时间限定核对](条文补录6201.lean#L42) · [第 17 条 · 条件义务](条文补录401.lean#L522) · [第 18 条 · 标准规范核对](条文补录1401.lean#L78) · [第 19 条 · 义务](行为规范001.lean#L357) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 21 条 · 提前量](条文补录101.lean#L389) · [第 22 条 · 普遍禁止](条文补录701.lean#L53) · [23](大同市城市供水条例.lean#L36) · [第 24 条 · 权利行使正反记录核对](条文补录9701.lean#L132) · [第 25 条 · 期限余量](数值规则.lean#L186) · [第 26 条 · 义务](行为规范001.lean#L361) · [第 27 条 · 义务](行为规范001.lean#L365) · [第 28 条 · 义务](行为规范001.lean#L369) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 30 条 · 当时履责分支核对](条文补录3701.lean#L152) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 32 条 · 日数余量](条文补录001.lean#L434) · [第 33 条 · 立即办理](条文补录1201.lean#L156) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 35 条 · 义务](行为规范001.lean#L373) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 37 条 · 分项禁止](条文补录301.lean#L179) · [第 38 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L12) · [第 39 条 · 前件合读与禁止行为](条文补录15301.lean#L83) · [第 40 条 · 阶段义务](条文补录501.lean#L223) · [第 41 条 · 日数余量](条文补录001.lean#L448) · [第 42 条 · 罚款区间](条文补录001.lean#L463) · [第 43 条 · 任一情形](条文补录001.lean#L480) · [第 44 条 · 罚款区间](条文补录001.lean#L497) · [第 45 条 · 责令事项及前提核对](条文补录13701.lean#L47) · [第 46 条 · 罚款区间](条文补录001.lean#L513) · [第 47 条 · 罚款区间](条文补录001.lean#L530) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 49 条 · 施行日](条文补录14202.lean#L217) |
 | [大同市城市供热条例](原文/大同市城市供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201744cac2b5f0808) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L163) · [第 4 条 · 办理程度核对](条文补录2501.lean#L117) · [第 5 条 · 鼓励事项](条文补录1501.lean#L82) · [第 6 条 · 会同分工核对](条文补录4401.lean#L12) · [第 7 条 · 并列行为核对](条文补录2301.lean#L194) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 9 条 · 并列行为核对](条文补录2301.lean#L208) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 11 条 · 阶段义务](条文补录501.lean#L236) · [第 12 条 · 书面方式](条文补录1201.lean#L169) · [第 13 条 · 条件禁止](条文补录401.lean#L535) · [第 14 条 · 任一情形](条文补录001.lean#L550) · [第 15 条 · 阶段义务](条文补录501.lean#L249) · [第 16 条 · 指定事件之后的办理记录](条文补录13601.lean#L42) · [17](大同市城市供热条例.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L380) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 20 条 · 及时办理](条文补录1201.lean#L182) · [第 21 条 · 提前量](条文补录101.lean#L403) · [第 22 条 · 提前量](条文补录101.lean#L414) · [第 23 条 · 义务](行为规范001.lean#L384) · [第 24 条 · 禁止行为](条文补录001.lean#L567) · [第 25 条 · 任一情形](条文补录001.lean#L588) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 27 条 · 会同办理](条文补录1201.lean#L195) · [第 28 条 · 期限余量](数值规则.lean#L200) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 30 条 · 任一情形](条文补录001.lean#L610) · [第 31 条 · 义务](行为规范001.lean#L388) · [第 32 条 · 分句条件义务](条文补录601.lean#L261) · [第 33 条 · 完整引文语境下的选择办理](条文补录17801.lean#L47) · [第 34 条 · 并列义务](条文补录401.lean#L548) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [36](大同市城市供热条例.lean#L41) · [第 37 条 · 义务](行为规范001.lean#L392) · [第 38 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 39 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 40 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 41 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 42 条 · 办理管理主体](条文补录2201.lean#L233) · [第 43 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 44 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 45 条 · 阶段义务](条文补录501.lean#L262) · [第 46 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 47 条 · 禁止](行为规范001.lean#L396) · [第 48 条 · 阶段义务](条文补录501.lean#L275) · [第 49 条 · 禁止行为](条文补录001.lean#L626) · [第 50 条 · 任一情形](条文补录001.lean#L643) · [第 51 条 · 罚款区间](条文补录001.lean#L659) · [第 52 条 · 罚款区间](条文补录001.lean#L678) · [第 53 条 · 罚款区间](条文补录001.lean#L699) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 55 条 · 参照依据与可比性记录](条文补录13501.lean#L26) · [第 56 条 · 施行日](条文补录14202.lean#L231) |
@@ -3851,7 +4430,7 @@ example : activityProcedureCompliance true false true false true = false := rfl
 | [大同市大清河流域生态修复与保护条例](原文/大同市大清河流域生态修复与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d5018963242aa841c1) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域边界与适用事项比对](条文补录14805.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 5 条 · 直接负责事项](条文补录801.lean#L236) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 7 条 · 加强工作](条文补录1701.lean#L116) · [第 8 条 · 协调关系核对](条文补录2701.lean#L168) · [第 11 条 · 统筹职责核对](条文补录2801.lean#L130) · [第 12 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 13 条 · 明示途径核对](条文补录2701.lean#L181) · [第 14 条 · 加强工作](条文补录1701.lean#L129) · [第 15 条 · 条件义务](条文补录401.lean#L639) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [18](大同市大清河流域生态修复与保护条例.lean#L11) · [19](大同市大清河流域生态修复与保护条例.lean#L33) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 23 条 · 报告报送要求](条文补录2401.lean#L141) · [第 24 条 · 责任转致核对](条文补录3301.lean#L110) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 26 条 · 施行日](条文补录001.lean#L940) |
 | [大同市学校校园和周边环境保护条例](原文/大同市学校校园和周边环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017433f8d50f78c0) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 义务](行为规范001.lean#L503) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L42) · [第 8 条 · 阶段义务](条文补录501.lean#L327) · [第 9 条 · 规定要求核对](条文补录1401.lean#L117) · [第 10 条 · 义务](行为规范001.lean#L507) · [第 11 条 · 加强工作](条文补录1701.lean#L142) · [第 12 条 · 义务](行为规范001.lean#L511) · [第 13 条 · 禁止](行为规范001.lean#L515) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L273) · [第 16 条 · 普遍义务](条文补录701.lean#L79) · [17](大同市学校校园和周边环境保护条例.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L519) · [第 19 条 · 并列行为核对](条文补录2301.lean#L264) · [第 20 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L30) · [第 21 条 · 禁止行为](条文补录001.lean#L953) · [第 22 条 · 普遍禁止](条文补录701.lean#L92) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 25 条 · 义务](行为规范001.lean#L523) · [第 26 条 · 义务](行为规范001.lean#L527) · [第 27 条 · 并列义务](条文补录401.lean#L652) · [第 28 条 · 禁止](行为规范001.lean#L531) · [第 29 条 · 禁止行为](条文补录001.lean#L970) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 32 条 · 责令事项核对](条文补录2601.lean#L82) · [33](大同市学校校园和周边环境保护条例.lean#L27) · [第 34 条 · 同版引条前件](条文补录10201.lean#L12) · [第 35 条 · 处分对象及认定核对](条文补录13701.lean#L65) · [第 36 条 · 履职行为行政处分核对](条文补录3401.lean#L26) · [第 37 条 · 条件许可行为](条文补录901.lean#L285) · [第 38 条 · 施行日](条文补录27401.lean#L42) |
 | [大同市市政设施管理条例](原文/大同市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196a4eb5d2a1913) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 3 条 · 直接适用与事项核对](条文补录14201.lean#L67) · [第 4 条 · 职责分工事项](条文补录801.lean#L251) · [5](大同市市政设施管理条例.lean#L11) · [第 6 条 · 组织活动](条文补录1701.lean#L155) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 9 条 · 可选办理方式](条文补录3101.lean#L292) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 12 条 · 条件禁止](条文补录401.lean#L665) · [第 13 条 · 条件义务](条文补录401.lean#L678) · [第 14 条 · 办理管理主体](条文补录2201.lean#L272) · [第 15 条 · 办理程度核对](条文补录2501.lean#L156) · [第 16 条 · 并列行为核对](条文补录2301.lean#L278) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L194) · [第 20 条 · 禁止行为](条文补录001.lean#L986) · [第 21 条 · 禁止行为](条文补录001.lean#L1008) · [第 22 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 23 条 · 分句条件禁止](条文补录601.lean#L404) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 25 条 · 分项义务](条文补录301.lean#L255) · [第 26 条 · 办理程度核对](条文补录2501.lean#L169) · [27](大同市市政设施管理条例.lean#L28) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L417) · [第 29 条 · 条件义务](条文补录401.lean#L691) · [第 30 条 · 及时办理](条文补录1201.lean#L286) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L430) · [第 32 条 · 标准规范核对](条文补录1401.lean#L130) · [第 33 条 · 普遍禁止](条文补录701.lean#L105) · [第 34 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 35 条 · 鼓励事项](条文补录1501.lean#L124) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 37 条 · 义务](行为规范001.lean#L538) · [第 38 条 · 期限余量](数值规则.lean#L265) · [第 39 条 · 分项义务](条文补录301.lean#L275) · [第 40 条 · 分项义务](条文补录301.lean#L297) · [第 42 条 · 禁止行为](条文补录001.lean#L1026) · [第 43 条 · 义务](行为规范001.lean#L542) · [第 44 条 · 禁止](行为规范001.lean#L546) · [第 45 条 · 并列依据核对](条文补录2301.lean#L292) · [第 46 条 · 责任转致核对](条文补录3301.lean#L124) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 48 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 49 条 · 施行日](条文补录14202.lean#L301) |
-| [大同市建筑安全生产监督管理条例](原文/大同市建筑安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174340b76847cea) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 地域和事项](条文补录301.lean#L317) · [第 3 条 · 方针原则的适用记录](条文补录21101.lean#L50) · [第 4 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 7 条 · 指定事件之前的办理记录](条文补录13601.lean#L58) · [第 8 条 · 分句条件禁止](条文补录601.lean#L443) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L102) · [第 10 条 · 期限余量](数值规则.lean#L278) · [第 11 条 · 并列行为核对](条文补录2301.lean#L306) · [第 12 条 · 义务](行为规范001.lean#L553) · [第 13 条 · 义务](行为规范001.lean#L557) · [第 14 条 · 义务](行为规范001.lean#L561) · [16](大同市建筑安全生产监督管理条例.lean#L11) · [第 17 条 · 义务](行为规范001.lean#L565) · [第 18 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 19 条 · 义务与禁止](条文补录601.lean#L456) · [第 20 条 · 登记备案要求](条文补录2401.lean#L154) · [第 21 条 · 禁止](行为规范001.lean#L569) · [第 23 条 · 明示依据与义务适用事项](条文补录25501.lean#L25) · [第 25 条 · 办理管理主体](条文补录2201.lean#L285) · [第 26 条 · 条件下的义务与禁止](条文补录601.lean#L469) · [第 27 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 28 条 · 义务与禁止](条文补录601.lean#L482) · [第 29 条 · 分句条件禁止](条文补录601.lean#L495) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 31 条 · 义务](行为规范001.lean#L573) · [第 32 条 · 分句条件义务](条文补录601.lean#L508) · [第 33 条 · 条件下的义务与禁止](条文补录601.lean#L521) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L286) · [37](大同市建筑安全生产监督管理条例.lean#L28) · [第 38 条 · 施行日](条文补录14202.lean#L315) |
+| [大同市建筑安全生产监督管理条例](原文/大同市建筑安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174340b76847cea) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 地域和事项](条文补录301.lean#L317) · [第 3 条 · 方针原则的适用记录](条文补录21101.lean#L50) · [第 4 条 · 直接负责事项](条文补录801.lean#L266) · [5](大同市建筑安全生产监督管理条例.lean#L55) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 7 条 · 指定事件之前的办理记录](条文补录13601.lean#L58) · [第 8 条 · 分句条件禁止](条文补录601.lean#L443) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L102) · [第 10 条 · 期限余量](数值规则.lean#L278) · [第 11 条 · 并列行为核对](条文补录2301.lean#L306) · [第 12 条 · 义务](行为规范001.lean#L553) · [第 13 条 · 义务](行为规范001.lean#L557) · [第 14 条 · 义务](行为规范001.lean#L561) · [15](大同市建筑安全生产监督管理条例.lean#L67) · [16](大同市建筑安全生产监督管理条例.lean#L11) · [第 17 条 · 义务](行为规范001.lean#L565) · [第 18 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 19 条 · 义务与禁止](条文补录601.lean#L456) · [第 20 条 · 登记备案要求](条文补录2401.lean#L154) · [第 21 条 · 禁止](行为规范001.lean#L569) · [22](大同市建筑安全生产监督管理条例.lean#L79) · [第 23 条 · 明示依据与义务适用事项](条文补录25501.lean#L25) · [24](大同市建筑安全生产监督管理条例.lean#L92) · [第 25 条 · 办理管理主体](条文补录2201.lean#L285) · [第 26 条 · 条件下的义务与禁止](条文补录601.lean#L469) · [第 27 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 28 条 · 义务与禁止](条文补录601.lean#L482) · [第 29 条 · 分句条件禁止](条文补录601.lean#L495) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 31 条 · 义务](行为规范001.lean#L573) · [第 32 条 · 分句条件义务](条文补录601.lean#L508) · [第 33 条 · 条件下的义务与禁止](条文补录601.lean#L521) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L286) · [37](大同市建筑安全生产监督管理条例.lean#L28) · [第 38 条 · 施行日](条文补录14202.lean#L315) |
 | [大同市建筑节能条例](原文/大同市建筑节能条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174686e4f017471d31ac20446) | 40 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域和事项](条文补录301.lean#L334) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 5 条 · 直接负责事项](条文补录801.lean#L281) · [第 6 条 · 义务](行为规范001.lean#L580) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 9 条 · 阶段义务](条文补录501.lean#L340) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 12 条 · 标准规范核对](条文补录1401.lean#L143) · [13](大同市建筑节能条例.lean#L11) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 15 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [第 16 条 · 分句条件义务](条文补录601.lean#L534) · [第 17 条 · 义务](行为规范001.lean#L584) · [第 18 条 · 登记备案要求](条文补录2401.lean#L167) · [第 19 条 · 义务](行为规范001.lean#L588) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 21 条 · 阶段义务](条文补录501.lean#L353) · [第 22 条 · 义务](行为规范001.lean#L592) · [第 23 条 · 数量下限](条文补录101.lean#L526) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L547) · [第 25 条 · 分项义务](条文补录301.lean#L350) · [第 26 条 · 会同办理](条文补录1201.lean#L299) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [28](大同市建筑节能条例.lean#L29) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L117) · [第 30 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L33) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 32 条 · 引导职责核对](条文补录2801.lean#L143) · [第 33 条 · 单类引用要求核对](条文补录5201.lean#L132) · [第 34 条 · 任一情形](条文补录001.lean#L1046) · [第 35 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 36 条 · 罚款区间](数值规则.lean#L292) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 38 条 · 鼓励事项](条文补录1501.lean#L138) · [第 39 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 40 条 · 施行日](条文补录14202.lean#L332) |
 | [大同市御河流域生态保护条例](原文/大同市御河流域生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1a9437077281f) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 本地术语明示范围的正向核对](条文补录27301.lean#L12) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 4 条 · 并列原则核对](条文补录1401.lean#L156) · [第 5 条 · 并列五项任务](条文补录1101.lean#L65) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 7 条 · 义务](行为规范001.lean#L599) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 10 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 12 条 · 层级履行核对](条文补录4701.lean#L73) · [第 13 条 · 并列四项任务](条文补录1101.lean#L78) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L251) · [第 15 条 · 禁止行为](条文补录001.lean#L1069) · [第 16 条 · 并列行为核对](条文补录2301.lean#L320) · [第 17 条 · 办理程度核对](条文补录2501.lean#L182) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L207) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L312) · [20](大同市御河流域生态保护条例.lean#L11) · [21](大同市御河流域生态保护条例.lean#L27) · [第 22 条 · 条件义务](条文补录401.lean#L704) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 24 条 · 组织开展活动](条文补录1701.lean#L168) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 26 条 · 明示途径核对](条文补录2701.lean#L220) · [第 27 条 · 协调关系核对](条文补录2701.lean#L233) · [第 28 条 · 义务](行为规范001.lean#L603) · [第 29 条 · 罚款区间](数值规则.lean#L305) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 31 条 · 施行日](条文补录14202.lean#L346) |
 | [大同市户外广告管理规定](原文/大同市户外广告管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017433f01a2f7c66) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L41) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L181) · [第 4 条 · 单独分句中的履行义务](条文补录16401.lean#L101) · [第 5 条 · 直接负责事项](条文补录801.lean#L296) · [第 6 条 · 制定文件](条文补录1601.lean#L233) · [第 7 条 · 任一情形](条文补录001.lean#L1086) · [第 8 条 · 组织实施主体](条文补录2201.lean#L298) · [第 9 条 · 义务接收对象核对](条文补录2901.lean#L110) · [第 10 条 · 期限余量](数值规则.lean#L320) · [第 11 条 · 条件义务](条文补录401.lean#L717) · [第 12 条 · 条件义务](条文补录401.lean#L730) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 15 条 · 明示记载内容核对](条文补录3001.lean#L181) · [第 16 条 · 擅自行为限制](条文补录1301.lean#L338) · [第 17 条 · 日数余量](条文补录001.lean#L1106) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 19 条 · 禁止](行为规范001.lean#L610) · [20](大同市户外广告管理规定.lean#L11) · [第 21 条 · 日数余量](条文补录001.lean#L1119) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 24 条 · 机构身份与权利行使记录](条文补录13401.lean#L28) · [第 25 条 · 义务](行为规范001.lean#L614) · [第 26 条 · 罚款区间](条文补录001.lean#L1132) · [27](大同市户外广告管理规定.lean#L26) · [第 28 条 · 任一情形](条文补录001.lean#L1149) · [第 29 条 · 施行日](条文补录14202.lean#L360) |

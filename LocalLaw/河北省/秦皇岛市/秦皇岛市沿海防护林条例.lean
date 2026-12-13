@@ -62,3 +62,77 @@ example : ¬ qualifyingForestedLand 1001 199 true true := by
   decide
 
 end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市沿海防护林条例»
+
+
+/- 《秦皇岛市沿海防护林条例》
+秦皇岛市人民代表大会常务委员会 · 索引公布日 2024-07-30，施行日 2024-07-30
+https://flk.npc.gov.cn/detail?id=ff80818191504445019169adc44c371d
+-/
+
+namespace LocalLaw.«河北省».«秦皇岛市».«秦皇岛市沿海防护林条例».Extra2
+
+/- 原文
+第二条　本条例所称沿海防护林，是指在本市海岸高潮线起向陆地延伸一千米范围内和本市沿海国有林场范围内建立的，以防风固沙、水土保持和生物多样性保护为主要功能的沿海森林生态防御体系，具体边界范围由《秦皇岛市沿海防护林保护利用规划》界定。
+除上述范围外，符合全国沿海防护林体系建设工程规划的纵深防护林，应当纳入《秦皇岛市沿海防护林保护利用规划》，依据国家、省有关法律、法规规定落实建设、管理和保护措施。
+-/
+
+/- 规划范围及纵深防护林纳入规则。高潮线向陆地一千米范围与沿海国有林场是规划界定的一般地域范围；范围外符合全国工程规划的纵深防护林应纳入市规划。 -/
+def ordinaryCoastalGeography (landwardMeters : Option Nat) (inCoastalStateForest : Bool) : Bool :=
+  inCoastalStateForest || (landwardMeters.map fun meters => decide (meters ≤ 1000)).getD false
+
+def additionalPlanningRequired (inOrdinaryGeography meetsNationalProjectPlan : Bool) : Bool :=
+  !inOrdinaryGeography && meetsNationalProjectPlan
+
+theorem coastalPlanningBoundaries :
+    ordinaryCoastalGeography (some 1000) false = true ∧
+    additionalPlanningRequired false true = true := by decide
+
+example : ordinaryCoastalGeography (some 1001) true = true := by decide
+example : ordinaryCoastalGeography (some 1001) false = false := by decide
+example : additionalPlanningRequired false false = false := by decide
+
+/- 原文
+第二十四条　在沿海防护林内从事各种活动不得妨害林木的生长，不得造成土地沙化、盐碱化、水土流失和地下水超采，不得破坏沿海防护林的生长环境和防护效能。
+-/
+
+/- 沿海防护林活动禁限。活动妨害林木生长、造成所列土地和水环境后果，或者破坏生长环境或防护效能，任一项即可触发本条禁止。 -/
+def activityProhibited (harmsGrowth desertifies salinizes erodes overdrawsGroundwater
+    harmsGrowthEnvironment harmsProtectiveFunction : Bool) : Bool :=
+  harmsGrowth || desertifies || salinizes || erodes || overdrawsGroundwater ||
+    harmsGrowthEnvironment || harmsProtectiveFunction
+
+theorem anyListedImpactProhibits (a b c d e f g : Bool)
+    (h : a = true ∨ b = true ∨ c = true ∨ d = true ∨ e = true ∨ f = true ∨ g = true) :
+    activityProhibited a b c d e f g = true := by
+  rcases h with h | h | h | h | h | h | h <;> simp [activityProhibited, h]
+
+example : activityProhibited false false false true false false false = true := by decide
+example : activityProhibited false false false false false false false = false := by decide
+
+/- 原文
+第三十一条　违反本条例第二十条规定，破坏或者擅自移动沿海防护林保护标志的，由市、县（区）林业行政主管部门恢复沿海防护林保护标志，所需费用由违法者承担。
+-/
+
+/- 保护标志恢复及费用。破坏或擅自移动保护标志时，市或县（区）林业行政主管部门恢复，违法者承担所需费用。 -/
+inductive ForestMarkAuthority where
+  | municipalOrCountyDistrictForestry
+  deriving DecidableEq
+
+inductive ForestMarkCostBearer where
+  | violator
+  deriving DecidableEq
+
+def markRemedy (damaged moved authorized : Bool) :
+    Option (ForestMarkAuthority × ForestMarkCostBearer) :=
+  if damaged || (moved && !authorized) then
+    some (.municipalOrCountyDistrictForestry, .violator)
+  else none
+
+theorem restorationAndCostFollowViolation (moved authorized : Bool) :
+    markRemedy true moved authorized = some (.municipalOrCountyDistrictForestry, .violator) := by
+  simp [markRemedy]
+
+example : markRemedy false true false = some (.municipalOrCountyDistrictForestry, .violator) := by decide
+example : markRemedy false true true = none := by decide
+
+end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市沿海防护林条例».Extra2

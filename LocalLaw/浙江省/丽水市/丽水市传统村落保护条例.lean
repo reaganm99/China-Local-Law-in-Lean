@@ -48,3 +48,26 @@ example : listedOutsideCovered true true true .use = true := by decide
 example : listedOutsideCovered true true false .protection = false := by decide
 
 end LocalLaw.«浙江省».«丽水市».«丽水市传统村落保护条例»
+
+
+/- 《丽水市传统村落保护条例》
+丽水市人民代表大会常务委员会 · 索引公布日 2019-08-19，施行日 2019-11-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01eeb07553c4
+-/
+
+namespace LocalLaw.«浙江省».«丽水市».«丽水市传统村落保护条例».Extra38
+
+/- 原文
+第三十八条　本条例所称历史环境要素，是指反映村落传统风貌、构成村落特征的要素，包括塔桥亭阁、井泉塘渠、壕沟寨墙、堤垣涵洞、古道驿站、码头驳岸、碑幢刻石、庭院园林、古树名木、传统产业遗存和历史上建造的用于生产、消防、防盗、防御的特殊设施等。
+-/
+
+/- 历史环境要素定义。以是否反映村落传统风貌并构成村落特征建模，保留列举的开放性。 -/
+def historicalEnvironmentElement (traditionalStyle villageCharacter : Bool) : Bool :=
+  traditionalStyle && villageCharacter
+
+theorem traditionalFeaturesTogether : historicalEnvironmentElement true true = true := by decide
+
+example : historicalEnvironmentElement true true = true := by decide
+example : historicalEnvironmentElement true false = false := by decide
+
+end LocalLaw.«浙江省».«丽水市».«丽水市传统村落保护条例».Extra38

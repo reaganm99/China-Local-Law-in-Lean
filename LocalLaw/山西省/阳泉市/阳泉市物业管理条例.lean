@@ -49,3 +49,41 @@ example : ownerCostShare 80 200 500 200 := by unfold ownerCostShare; decide
 example : ¬ ownerCostShare 80 200 500 250 := by unfold ownerCostShare; decide
 
 end LocalLaw.«山西省».«阳泉市».«阳泉市物业管理条例»
+
+
+/- 《阳泉市物业管理条例》
+阳泉市人民代表大会常务委员会 · 索引公布日 2024-04-09，施行日 2024-04-09
+https://flk.npc.gov.cn/detail?id=ff80818190734f1d0191360341b52dd6
+-/
+
+namespace LocalLaw.«山西省».«阳泉市».«阳泉市物业管理条例».Extra8
+
+/- 原文
+第八条　抢险救灾、疫情防控等公共突发事件应对期间，街道办事处、乡（镇）人民政府指导物业服务人依法实施应急处置措施和其他管理措施。
+-/
+
+/- 突发事件应对期间的行政指导。抢险救灾应对期间，街道办事处或乡镇政府指导物业服务人依法实施处置及管理措施。 -/
+inductive GuidanceBody where
+  | subdistrict | township | other
+def shouldGuideDuringDisasterResponse (body : GuidanceBody) (responseUnderway : Bool) : Bool :=
+  responseUnderway && (match body with | .other => false | _ => true)
+theorem disasterResponseGuidance :
+    shouldGuideDuringDisasterResponse .subdistrict true = true ∧
+    shouldGuideDuringDisasterResponse .township true = true := ⟨rfl, rfl⟩
+example : shouldGuideDuringDisasterResponse .township true = true := rfl
+example : shouldGuideDuringDisasterResponse .subdistrict false = false := rfl
+
+/- 原文
+第十一条　房屋的所有权人为业主。
+物业的承租人或者实际使用物业的其他人为物业使用人。
+-/
+
+/- 业主和物业使用人。房屋所有权人属于业主，承租人或其他实际使用物业的人属于物业使用人。 -/
+def propertyRoles (ownsHouse tenant otherActualUser : Bool) : Bool × Bool :=
+  (ownsHouse, tenant || otherActualUser)
+theorem tenantIsPropertyUser (ownsHouse otherActualUser : Bool) :
+    (propertyRoles ownsHouse true otherActualUser).2 = true := rfl
+example : propertyRoles false true false = (false, true) := rfl
+example : propertyRoles false false false ≠ (true, true) := by decide
+
+end LocalLaw.«山西省».«阳泉市».«阳泉市物业管理条例».Extra8

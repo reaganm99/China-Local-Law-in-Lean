@@ -12,6 +12,46 @@
       "claim": "严重违规情形下，向两个会议中的任一会议作出检查即可满足本条的对象要求。",
       "theorem": "LocalLaw.北京市.人大常委会组成人员守则.seriousViolationRequiresReview",
       "text": "第十三条\n常委会组成人员严重违反本守则的，应当向主任会议或常委会会议作出检查。"
+    },
+    {
+      "number": 1,
+      "part": "组成人员学习职责",
+      "rule": "分别记录理论学习、宪法法律法规和方针政策学习、履职知识掌握",
+      "claim": "最后一项条件缺失时，列举要求不能全部满足",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市人大常委会组成人员守则».Extra1.memberStudyRequirementsRequiresKnowledgeAcquired",
+      "text": "第一条　常委会组成人员要努力学习建设有中国特色社会主义的理论，学习宪法、有关的法律、法规和国家的方针政策，掌握行使职权所必备的知识。"
+    },
+    {
+      "number": 2,
+      "part": "履职指导思想",
+      "rule": "分别记录条文列出的履职指导方向",
+      "claim": "最后一项条件缺失时，列举要求不能全部满足",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市人大常委会组成人员守则».Extra1.memberGuidingPrinciplesRequiresCapitalReformAndModernization",
+      "text": "第二条　常委会组成人员在行使职权中，要遵循以下指导思想：坚持建设有中国特色社会主义的理论和党的基本路线，围绕经济建设这个中心，推进社会主义民主和法制建设，巩固和发展安定团结的政治局面，促进社会主义精神文明建设，保证首都改革开放和社会主义现代化建设的顺利进行。"
+    },
+    {
+      "number": 3,
+      "part": "会议日程优先及驻会职责",
+      "rule": "社会活动和可自主安排的工作受会议时间优先约束；驻会成员应集中精力从事常委会工作",
+      "claim": "自主安排的工作与会议冲突时未让位，则该项安排不符要求",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市人大常委会组成人员守则».Extra1.conflictingDiscretionaryWorkMustYield",
+      "text": "第三条　常委会组成人员要根据常委会每年度各次会议的预定日期，妥善安排工作，社会活动和能够自主安排的工作，在时间上要服从常委会会议的需要。\n驻会的组成人员要集中精力从事常委会的工作。"
+    },
+    {
+      "number": 9,
+      "part": "执法检查活动参与职责",
+      "rule": "参加常委会组织的法律法规或决议决定执行情况检查，且要求积极参与",
+      "claim": "常委会组织的法律法规执行情况检查触发参与职责",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市人大常委会组成人员守则».Extra1.statuteInspectionTriggersParticipation",
+      "text": "第九条　常委会组成人员要积极参加常委会组织的检查法律、法规和决议、决定执行情况的活动。"
+    },
+    {
+      "number": 11,
+      "part": "廉洁履职",
+      "rule": "廉洁、克己奉公与勇于反腐分别列入履职要求",
+      "claim": "最后一项条件缺失时，列举要求不能全部满足",
+      "theorem": "LocalLaw.«北京市».«本级».«北京市人大常委会组成人员守则».Extra1.memberIntegrityRequirementsRequiresOpposesCorruption",
+      "text": "第十一条　常委会组成人员要清正廉洁，克己奉公，勇于向腐败现象作斗争。"
     }
   ]
 }

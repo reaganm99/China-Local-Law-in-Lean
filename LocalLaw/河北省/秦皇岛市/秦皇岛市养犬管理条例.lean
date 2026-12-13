@@ -52,3 +52,52 @@ example : confiscationAndFiveYearBanRequired 3 := by
   decide
 
 end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市养犬管理条例»
+
+
+/- 《秦皇岛市养犬管理条例》
+秦皇岛市人民代表大会常务委员会 · 索引公布日 2024-07-30，施行日 2024-07-30
+https://flk.npc.gov.cn/detail?id=ff8081819150458d019169ad96d13902
+-/
+
+namespace LocalLaw.«河北省».«秦皇岛市».«秦皇岛市养犬管理条例».Extra14
+
+/- 原文
+第十四条　本市行政区域内实行犬狂犬病强制免疫制度，养犬人应当依法履行犬狂犬病强制免疫义务。
+初生幼犬满三月龄，养犬人应当携犬到农业农村部门设置的犬狂犬病免疫点或者委托的动物诊疗机构申请接种犬狂犬病疫苗、植入电子标识、登记录入犬主和犬只信息，并取得免疫证明。免疫有效期满前，养犬人应当携犬进行年度犬狂犬病免疫接种。
+犬只注射犬狂犬病疫苗发生严重应激反应的，养犬人应当放弃饲养，交由农业农村部门依法处理。
+-/
+
+/- 犬主犬只登记与免疫证明。本市初生幼犬满三月龄触发登记犬主和犬只信息及取得证明的行政要求。 -/
+def puppyAdministrativeStepsRequired (inCity : Bool) (ageMonths : Nat) : Bool × Bool :=
+  let due := inCity && decide (3 ≤ ageMonths)
+  (due, due)
+
+theorem threeMonthsTriggersAdministrativeSteps :
+    puppyAdministrativeStepsRequired true 3 = (true, true) := by decide
+
+example : puppyAdministrativeStepsRequired true 2 = (false, false) := by decide
+example : puppyAdministrativeStepsRequired false 3 = (false, false) := by decide
+
+/- 原文
+第三十一条　从事犬只养殖、销售、诊疗、美容、寄养等经营活动的企业和个体工商户，应当有固定场所以及笼养或者圈养设施，具备符合法律法规规定的注册登记、动物防疫、环境卫生、城市管理和公共安全条件，建立登记档案并如实记录相关信息。
+从事犬只养殖、销售的，除符合第一款规定外，还应当按照本条例第十四条、第十五条的规定接种犬狂犬病疫苗、植入电子标识，办理养犬登记证并年检。
+-/
+
+/- 犬只经营场所、登记档案及证件。企业和个体工商户经营所列业务须有固定场所、圈笼设施及如实登记档案；养殖或销售业务须办理养犬登记证并年检。 -/
+def premisesAndRecordsCompliant (fixedSite cage pen registered conditionsMet
+    hasRecords recordsAccurate : Bool) : Bool :=
+  fixedSite && (cage || pen) && registered && conditionsMet && hasRecords && recordsAccurate
+
+def dogCertificateAndAnnualInspectionRequired (breeds sells : Bool) : Bool :=
+  breeds || sells
+
+theorem breedingOrSellingTriggersCertificateChecks (breeds sells : Bool)
+    (h : breeds = true ∨ sells = true) :
+    dogCertificateAndAnnualInspectionRequired breeds sells = true := by
+  rcases h with h | h <;> simp [dogCertificateAndAnnualInspectionRequired, h]
+
+example : premisesAndRecordsCompliant true false true true true true true = true := by decide
+example : premisesAndRecordsCompliant true true false true true true false = false := by decide
+example : dogCertificateAndAnnualInspectionRequired false false = false := by decide
+
+end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市养犬管理条例».Extra14

@@ -20,6 +20,14 @@
       "claim": "三个建设方向均具备时，体系方向符合本条所列要求。",
       "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市海洋经济促进条例».marineInnovationDirections",
       "text": "第二十二条　市、县（市、区）人民政府应当坚持科技创新驱动，推动构建企业为主体、市场为导向、产学研深度融合的海洋产业协同创新体系。"
+    },
+    {
+      "number": 16,
+      "part": "水产品流通",
+      "rule": "核查方案是否符合本条列出的电商交易服务平台或冷链物流体系建设支持方向。",
+      "claim": "supportsSeafoodDistribution seafoodProject commercePlatform coldChain = true ↔ seafoodProject = true ∧ (commercePlatform = true ∨ coldChain = true)",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市海洋经济促进条例».Extra16.supportsSeafoodDistributionCriterion",
+      "text": "第十六条　加强海洋牧场、渔港经济区建设，发展种苗繁育、设施渔业和水产品精深加工，扶持远洋渔业发展，支持建设水产品电商交易和服务平台、水产品冷链物流体系，打造高端水产品集散交易中心。"
     }
   ]
 }

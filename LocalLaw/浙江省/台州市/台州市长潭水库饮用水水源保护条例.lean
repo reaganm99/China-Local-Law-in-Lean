@@ -52,3 +52,38 @@ example : strictlyRestricted true false true = false := by decide
 example : strictlyRestricted false false false = false := by decide
 
 end LocalLaw.«浙江省».«台州市».«台州市长潭水库饮用水水源保护条例»
+
+
+/- 《台州市长潭水库饮用水水源保护条例》
+台州市人民代表大会常务委员会 · 索引公布日 2024-06-24，施行日 2024-06-24
+https://flk.npc.gov.cn/detail?id=ff8081819073506301907c9d646d5cf3
+-/
+
+namespace LocalLaw.«浙江省».«台州市».«台州市长潭水库饮用水水源保护条例».Extra16
+
+/- 原文
+第十六条　饮用水水源二级保护区内县道以上公路跨越或者与水体并行的路、桥两侧应当建设防撞栏、桥面径流收集系统等应急防护工程设施，乡道和景观步行道应当做好与饮用水水体的隔离防护。
+-/
+
+/- 饮用水水源二级保护区道路防护职责。二级保护区内跨越水体或与水体并行的县道以上公路路桥两侧应建设应急防护工程设施，乡道和景观步行道应做好饮用水水体隔离防护。 -/
+def roadFacilityDuty (inSecondaryZone countyRoadOrAbove crossesWater parallelsWater : Bool) : Bool :=
+  inSecondaryZone && countyRoadOrAbove && (crossesWater || parallelsWater)
+
+def waterIsolationDuty (inSecondaryZone townshipRoad scenicFootpath : Bool) : Bool :=
+  inSecondaryZone && (townshipRoad || scenicFootpath)
+
+theorem crossingOrParallelTriggersFacilityDuty (crossesWater parallelsWater : Bool) :
+    roadFacilityDuty true true crossesWater parallelsWater = true ↔
+      crossesWater = true ∨ parallelsWater = true := by
+  simp [roadFacilityDuty, Bool.or_eq_true]
+
+theorem scenicFootpathTriggersIsolationDuty (townshipRoad : Bool) :
+    waterIsolationDuty true townshipRoad true = true := by
+  simp [waterIsolationDuty]
+
+example : roadFacilityDuty true true false true = true := by decide
+example : roadFacilityDuty true true false false = false := by decide
+example : waterIsolationDuty true true false = true := by decide
+example : waterIsolationDuty false false true = false := by decide
+
+end LocalLaw.«浙江省».«台州市».«台州市长潭水库饮用水水源保护条例».Extra16

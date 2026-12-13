@@ -56,3 +56,29 @@ example : ¬ JointAssignmentMeetsDesignationRequirement 2 true false := by
   decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市人民代表大会代表建议、批评和意见办理条例»
+
+
+/- 《宁波市人民代表大会代表建议、批评和意见办理条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2017-01-23
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286fa0182dc2
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市人民代表大会代表建议、批评和意见办理条例».Extra2
+
+/- 原文
+第二条　本条例所称代表建议、批评和意见，是指代表在市人民代表大会会议期间和闭会期间向市人民代表大会及其常务委员会提出的对各方面工作的建议、批评和意见，以及市人民代表大会主席团对代表作为议案提出，但不符合议案基本要求，决定作为建议、批评和意见处理的。
+-/
+
+/- 代表建议、批评和意见的定义。代表直接向市人大或其常委会提出，或者由市人大主席团决定转作建议、批评和意见。 -/
+def Qualifies (directFromDeputy toCongressOrStandingCommittee
+    motionFromDeputy failsMotionRequirements presidiumReclassifies : Bool) : Prop :=
+  (directFromDeputy = true ∧ toCongressOrStandingCommittee = true) ∨
+  (motionFromDeputy = true ∧ failsMotionRequirements = true ∧ presidiumReclassifies = true)
+theorem qualifies_iff (a b c d e : Bool) :
+    Qualifies a b c d e ↔ (a && b || c && d && e) = true := by
+  unfold Qualifies
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+example : Qualifies false false true true true := by unfold Qualifies; decide
+example : ¬ Qualifies false true true true false := by unfold Qualifies; decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市人民代表大会代表建议、批评和意见办理条例».Extra2

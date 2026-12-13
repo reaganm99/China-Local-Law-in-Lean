@@ -63,3 +63,30 @@ example : lakeIndustrialLayoutComplies true false true = false := by decide
 example : lakeIndustrialLayoutComplies true true false = false := by decide
 
 end LocalLaw.«江苏省».«宿迁市».«宿迁市骆马湖水环境保护条例»
+
+
+/- 《宿迁市骆马湖水环境保护条例》
+宿迁市人民代表大会常务委员会 · 索引公布日 2026-08-11，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0850947c937ab
+-/
+
+namespace LocalLaw.«江苏省».«宿迁市».«宿迁市骆马湖水环境保护条例».Extra6
+
+/- 原文
+第六条　本市根据依法批准的流域水生态环境保护规划和实际需要，会商徐州市编制本行政区域的骆马湖水生态环境保护规划，明确水环境质量改善目标和各部门在水生态环境保护中的职责。
+-/
+
+/- 骆马湖水生态环境保护规划。本市依依法批准的流域规划和实际需要，会商徐州市编制本行政区域规划，并明确改善目标和部门职责。 -/
+def waterProtectionPlanningCompliant
+    (basedOnApprovedBasinPlan addressesActualNeeds consultedXuzhou
+      preparedForLocalArea specifiesImprovementTargets specifiesDepartmentDuties : Bool) : Bool :=
+  basedOnApprovedBasinPlan && addressesActualNeeds && consultedXuzhou &&
+    preparedForLocalArea && specifiesImprovementTargets && specifiesDepartmentDuties
+
+theorem planningRequiresConsultation :
+    waterProtectionPlanningCompliant true true false true true true = false := by decide
+
+example : waterProtectionPlanningCompliant true true true true true true = true := by decide
+example : waterProtectionPlanningCompliant true true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«宿迁市».«宿迁市骆马湖水环境保护条例».Extra6

@@ -28,3 +28,34 @@ example : timely true 15 := by unfold timely; simp
 example : ¬ timely true 16 := by unfold timely; simp
 
 end LocalLaw.«湖州市».«投诉答复»
+
+
+/- 《湖州市客运出租汽车管理条例》
+湖州市人民代表大会常务委员会 · 索引公布日 2023-08-02，施行日 2023-10-01
+https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a026acd11619f
+-/
+
+namespace LocalLaw.«浙江省».«湖州市».«湖州市客运出租汽车管理条例».Extra7
+
+/- 原文
+第七条　对在抢险救灾等维护社会公共利益活动中表现突出的，或者有救死扶伤、见义勇为等先进事迹的客运出租汽车经营者和驾驶员，按照有关规定给予褒扬激励。
+-/
+
+/- 客运出租汽车褒扬激励。按有关规定向在维护社会公共利益活动中表现突出或有先进事迹的客运出租汽车经营者和驾驶员给予褒扬激励。 -/
+inductive TaxiRole where
+  | operator | driver | other
+  deriving DecidableEq
+
+def commendationApplies (role : TaxiRole) (outstandingPublicInterest advancedDeed : Bool) : Bool :=
+  decide (role ≠ .other) && (outstandingPublicInterest || advancedDeed)
+
+theorem commendationConditions (role : TaxiRole) (outstandingPublicInterest advancedDeed : Bool) :
+    commendationApplies role outstandingPublicInterest advancedDeed = true ↔
+      role ≠ .other ∧ (outstandingPublicInterest = true ∨ advancedDeed = true) := by
+  cases role <;> cases outstandingPublicInterest <;> cases advancedDeed <;> decide
+
+example : commendationApplies .operator true false = true := rfl
+example : commendationApplies .driver false true = true := rfl
+example : commendationApplies .other true true = false := rfl
+
+end LocalLaw.«浙江省».«湖州市».«湖州市客运出租汽车管理条例».Extra7

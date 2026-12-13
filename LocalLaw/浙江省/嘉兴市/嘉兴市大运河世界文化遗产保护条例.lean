@@ -40,3 +40,31 @@ example : heritageConstructionRequirements true true false true true true = true
 example : heritageConstructionRequirements true true false true true false = false := by decide
 
 end LocalLaw.«浙江省».«嘉兴市».«嘉兴市大运河世界文化遗产保护条例»
+
+
+/- 《嘉兴市大运河世界文化遗产保护条例》
+嘉兴市人民代表大会常务委员会 · 索引公布日 2021-10-13，施行日 2021-10-13
+https://flk.npc.gov.cn/detail?id=ff8081817d0978b3017d0cc80b3904e6
+-/
+
+namespace LocalLaw.«浙江省».«嘉兴市».«嘉兴市大运河世界文化遗产保护条例».Extra3
+
+/- 原文
+第三条　大运河遗产保护遵循"统一规划、分级负责、属地管理、合理利用"的原则，维护大运河遗产的真实性、完整性和延续性。
+-/
+
+/- 保护原则及保护目标。保护遵循统一规划、分级负责、属地管理、合理利用，并维护真实性、完整性与延续性 -/
+def meetsCanalProtectionPrinciples
+    (unifiedPlanning tieredResponsibility territorialManagement reasonableUse : Bool) : Bool :=
+  unifiedPlanning && tieredResponsibility && territorialManagement && reasonableUse
+
+def meetsCanalProtectionArticle
+    (observesPrinciples authenticity integrity continuity : Bool) : Bool :=
+  observesPrinciples && authenticity && integrity && continuity
+
+theorem canalProtectionRequiresContinuity :
+    meetsCanalProtectionArticle (meetsCanalProtectionPrinciples true true true true) true true false = false := rfl
+example : meetsCanalProtectionArticle (meetsCanalProtectionPrinciples true true true true) true true true = true := rfl
+example : meetsCanalProtectionArticle (meetsCanalProtectionPrinciples true false true true) true true true = false := rfl
+
+end LocalLaw.«浙江省».«嘉兴市».«嘉兴市大运河世界文化遗产保护条例».Extra3

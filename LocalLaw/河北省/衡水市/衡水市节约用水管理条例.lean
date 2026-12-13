@@ -43,3 +43,41 @@ example : meetsRainwaterRequirements true true true true = true := by decide
 example : meetsRainwaterRequirements true true true false = false := by decide
 
 end LocalLaw.«河北省».«衡水市».«衡水市节约用水管理条例»
+
+
+/- 《衡水市节约用水管理条例》
+衡水市人民代表大会常务委员会 · 索引公布日 2025-08-01，施行日 2025-08-01
+https://flk.npc.gov.cn/detail?id=ff808181987f0dd7019888d5753454f1
+-/
+
+namespace LocalLaw.«河北省».«衡水市».«衡水市节约用水管理条例».Extra27
+
+/- 原文
+第二十七条　市、县级人民政府在农业种植上大力推广节水灌溉、水肥一体化、集雨蓄水、覆盖保墒、抗旱抗逆等旱作节水技术；在农业养殖上大力推广使用节水型养殖技术和尾水处理再利用技术，提高水资源循环利用率。
+-/
+
+/- 市、县级人民政府农业节水推广职责。市、县级人民政府在农业种植与养殖领域推广条文所列节水措施，以提高水资源循环利用率。 -/
+inductive GovernmentLevel where
+  | city | county | other
+
+inductive AgriculturalMeasure where
+  | irrigation | waterFertilizerIntegration | rainwaterStorage
+  | soilMoistureCover | droughtAndStressResistance
+  | waterSavingFarming | tailwaterReuse | unlisted
+
+def expresslyListedPromotion (level : GovernmentLevel) (measure : AgriculturalMeasure) : Bool :=
+  match level with
+  | .other => false
+  | .city | .county =>
+    match measure with
+    | .unlisted => false
+    | _ => true
+
+theorem countyPromotesTailwaterReuse :
+    expresslyListedPromotion .county .tailwaterReuse = true := by decide
+
+example : expresslyListedPromotion .city .rainwaterStorage = true := by decide
+example : expresslyListedPromotion .other .irrigation = false := by decide
+example : expresslyListedPromotion .county .unlisted = false := by decide
+
+end LocalLaw.«河北省».«衡水市».«衡水市节约用水管理条例».Extra27

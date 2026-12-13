@@ -54,3 +54,40 @@ example : meetsAnnualHoursStandard .junior 42 := by unfold meetsAnnualHoursStand
 example : ¬ meetsAnnualHoursStandard .senior 71 := by unfold meetsAnnualHoursStandard; decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市专业技术人员继续教育条例»
+
+
+/- 《包头市专业技术人员继续教育条例》
+包头市人民代表大会常务委员会 · 索引公布日 1999-02-04，施行日 1999-02-04
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d5cf4c14ce
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市专业技术人员继续教育条例».Extra3
+
+/- 原文
+第三条　专业技术人员继续教育（以下简称继续教育）的任务主要是对在职专业技术人员进行新理论、新知识、新技术、新方法的教育，使其知识技能不断得以补充、更新、拓展和提高。
+-/
+
+/- 继续教育的主要任务。在职专业技术人员的继续教育涵盖新理论、新知识、新技术和新方法，旨在补充、更新、拓展、提高知识技能。 -/
+structure EducationTask where
+  newTheory : Bool
+  newKnowledge : Bool
+  newTechnology : Bool
+  newMethods : Bool
+  supplementsSkills : Bool
+  updatesSkills : Bool
+  broadensSkills : Bool
+  improvesSkills : Bool
+
+def meetsMainTask (task : EducationTask) : Bool :=
+  task.newTheory && task.newKnowledge && task.newTechnology && task.newMethods &&
+  task.supplementsSkills && task.updatesSkills && task.broadensSkills && task.improvesSkills
+
+theorem main_task_requires_new_methods (task : EducationTask)
+    (h : meetsMainTask task = true) : task.newMethods = true := by
+  simp [meetsMainTask] at h
+  exact h.1.1.1.1.2
+
+example : meetsMainTask ⟨true, true, true, true, true, true, true, true⟩ = true := by decide
+example : meetsMainTask ⟨true, true, true, false, true, true, true, true⟩ = false := by decide
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市专业技术人员继续教育条例».Extra3

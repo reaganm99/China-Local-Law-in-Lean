@@ -41,3 +41,29 @@ example : villageDisclosure 1 true true = true := by decide
 example : villageDisclosure 0 false false = false := by decide
 
 end LocalLaw.«浙江省».«湖州市».«湖州市法治乡村建设条例»
+
+
+/- 《湖州市法治乡村建设条例》
+湖州市人民代表大会常务委员会 · 索引公布日 2020-10-09，施行日 2020-11-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d430175bb8874bf788f
+-/
+
+namespace LocalLaw.«浙江省».«湖州市».«湖州市法治乡村建设条例».Extra1
+
+/- 原文
+第一条　为了推进新时代法治乡村建设，打造基层治理现代化的示范样本，服务和保障乡村振兴战略实施，根据有关法律、法规，结合本市实际，制定本条例。
+-/
+
+/- 立法目的。推进法治乡村建设、打造基层治理现代化示范样本、服务和保障乡村振兴。 -/
+def ruralPurposes (ruleOfLaw governance revitalization : Bool) : Bool :=
+  ruleOfLaw && governance && revitalization
+
+theorem ruralPurposesComplete (ruleOfLaw governance revitalization : Bool) :
+    ruralPurposes ruleOfLaw governance revitalization = true ↔
+      ruleOfLaw = true ∧ governance = true ∧ revitalization = true := by
+  cases ruleOfLaw <;> cases governance <;> cases revitalization <;> decide
+
+example : ruralPurposes true true true = true := rfl
+example : ruralPurposes true true false = false := rfl
+
+end LocalLaw.«浙江省».«湖州市».«湖州市法治乡村建设条例».Extra1

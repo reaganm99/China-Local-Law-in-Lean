@@ -55,3 +55,39 @@ example : ¬ Article23OutletAllowed true true true false true false := by
   decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市大黑河郊野公园生态保护条例»
+
+
+/- 《呼和浩特市大黑河郊野公园生态保护条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2026-08-03，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056bd8d6d404b
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市大黑河郊野公园生态保护条例».Extra3
+
+/- 原文
+第三条　大黑河郊野公园边界范围东至大黑河与四环路交叉处，西至省道103线，南至南四环，北至南三环，具体四至范围由大黑河郊野公园总体规划确定。
+-/
+
+/- 四至与规划。东至大黑河与四环路交叉处，西至省道103线，南至南四环，北至南三环，具体四至由总体规划确定。 -/
+inductive ParkDirection where
+  | east | west | south | north
+
+def parkBoundaryLandmark : ParkDirection → String
+  | .east => "大黑河与四环路交叉处"
+  | .west => "省道103线"
+  | .south => "南四环"
+  | .north => "南三环"
+
+def specificBoundarySource : String := "大黑河郊野公园总体规划"
+
+theorem article3SetsBoundaryLandmarks :
+    parkBoundaryLandmark .east = "大黑河与四环路交叉处" ∧
+    parkBoundaryLandmark .west = "省道103线" ∧
+    parkBoundaryLandmark .south = "南四环" ∧
+    parkBoundaryLandmark .north = "南三环" ∧
+    specificBoundarySource = "大黑河郊野公园总体规划" := by decide
+
+example : parkBoundaryLandmark .west = "省道103线" := rfl
+example : parkBoundaryLandmark .north ≠ "南四环" := by decide
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市大黑河郊野公园生态保护条例».Extra3

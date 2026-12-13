@@ -69,3 +69,35 @@ example : duotianActivityProhibited true ⟨false, false, false, false, false, t
 example : duotianActivityProhibited false ⟨false, false, false, false, false, true, false⟩ = false := by decide
 
 end LocalLaw.«江苏省».«泰州市».«泰州市垛田保护条例»
+
+
+/- 《泰州市垛田保护条例》
+泰州市人民代表大会常务委员会 · 索引公布日 2026-10-19，施行日 2026-10-19
+https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19a98a5a27f00
+-/
+
+namespace LocalLaw.«江苏省».«泰州市».«泰州市垛田保护条例».Extra3
+
+/- 原文
+第三条　本条例所称垛田，又称垎田、垎岸等，是指在本市里下河地区人工开挖网状深沟，扒取湖荡、沼泽泥土堆垒形成，多面环水、水田交错、形态各异的垛状农田，以及与之相关的传统农业系统、生态系统和文化自然景观。
+-/
+
+/- 垛田定义。垛状农田以里下河地域、形成方式和形态为要素，相关传统农业系统、生态系统及文化自然景观也在定义内 -/
+def qualifiesAsDuoField (inLixiahe artificialNetworkDitches piledLakeOrMarshSoil
+    waterOnSeveralSides interspersedPaddies moundFarmland : Bool) : Bool :=
+  inLixiahe && artificialNetworkDitches && piledLakeOrMarshSoil &&
+    waterOnSeveralSides && interspersedPaddies && moundFarmland
+
+def fallsWithinDuoFieldDefinition (qualifyingFarmland associatedAgriculture
+    associatedEcology associatedLandscape : Bool) : Bool :=
+  qualifyingFarmland || associatedAgriculture || associatedEcology || associatedLandscape
+
+theorem associatedEcosystemIncluded (farmland agriculture landscape : Bool) :
+    fallsWithinDuoFieldDefinition farmland agriculture true landscape = true := by
+  simp [fallsWithinDuoFieldDefinition]
+
+example : qualifiesAsDuoField true true true true true true = true := by decide
+example : qualifiesAsDuoField false true true true true true = false := by decide
+example : fallsWithinDuoFieldDefinition false false false false = false := by decide
+
+end LocalLaw.«江苏省».«泰州市».«泰州市垛田保护条例».Extra3

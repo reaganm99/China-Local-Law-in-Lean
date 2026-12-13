@@ -59,3 +59,38 @@ example : digitalFireProvision (.administration .subdistrict) = .unifiedConstruc
 example : digitalFireProvision .socialParticipants ≠ .unifiedConstructionDuty := by decide
 
 end LocalLaw.«江苏省».«连云港市».«连云港市消防条例»
+
+
+/- 《连云港市消防条例》
+连云港市人民代表大会常务委员会 · 索引公布日 2024-12-09，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b869f206874
+-/
+
+namespace LocalLaw.«江苏省».«连云港市».«连云港市消防条例».Extra11
+
+/- 原文
+第十一条　连云港石化产业基地等化工园区应当统筹考虑规划面积、产业结构和布局、产能规模、重大危险源和事故风险等因素，按照国家和省相关标准，科学规划建设化工消防救援站，确保人员、车辆、装备、器材满足化工园区危险化学品事故救援处置需要。
+-/
+
+/- 化工园区消防站规划的行政考量。园区规划建设化工消防救援站，应统筹考虑条文列明因素，并遵循国家和省相关标准。 -/
+structure StationPlanningReview where
+  siteArea : Bool
+  industryStructureAndLayout : Bool
+  capacity : Bool
+  majorHazardsAndAccidentRisk : Bool
+  nationalStandards : Bool
+  provincialStandards : Bool
+
+def planningReviewComplete (review : StationPlanningReview) : Bool :=
+  review.siteArea && review.industryStructureAndLayout && review.capacity &&
+    review.majorHazardsAndAccidentRisk && review.nationalStandards && review.provincialStandards
+
+theorem bothPlanningStandardsAreRequired {review : StationPlanningReview}
+    (h : planningReviewComplete review = true) :
+    review.nationalStandards = true ∧ review.provincialStandards = true := by
+  simp [planningReviewComplete] at h
+  exact ⟨h.1.2, h.2⟩
+example : planningReviewComplete ⟨true,true,true,true,true,true⟩ = true := by decide
+example : planningReviewComplete ⟨true,true,true,true,true,false⟩ = false := by decide
+
+end LocalLaw.«江苏省».«连云港市».«连云港市消防条例».Extra11

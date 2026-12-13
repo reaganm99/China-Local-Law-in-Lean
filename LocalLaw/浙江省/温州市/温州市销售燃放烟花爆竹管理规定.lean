@@ -54,3 +54,28 @@ example : boundaryPublicationComplete true true = true := by decide
 example : boundaryPublicationComplete true false = false := by decide
 
 end LocalLaw.«浙江省».«温州市».«温州市销售燃放烟花爆竹管理规定»
+
+
+/- 《温州市销售燃放烟花爆竹管理规定》
+温州市人民代表大会常务委员会 · 索引公布日 2021-10-14，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cc0acba751ca9
+-/
+
+namespace LocalLaw.«浙江省».«温州市».«温州市销售燃放烟花爆竹管理规定».Extra6
+
+/- 原文
+第六条　任何单位和个人不得在禁止销售、燃放烟花爆竹区域（地点）储存烟花爆竹制品，但是根据本规定第五条第二款销售、燃放而临时储存的除外。
+在允许燃放烟花爆竹区域（地点），除烟花爆竹经营者和大型焰火燃放活动的组织者外，任何单位和个人储存烟花爆竹制品不得超过三十千克。
+在允许销售烟花爆竹地点从事烟花爆竹零售的经营者储存烟花爆竹制品不得超过许可证载明的限制量。
+-/
+
+/- 零售经营者许可证限制。在允许销售地点开展零售的经营者仍受许可证载明的限制量约束。 -/
+def licenseStorageLimitApplies (retailer permittedSalesPlace : Bool) : Bool :=
+  retailer && permittedSalesPlace
+
+theorem retailerBoundByLicense : licenseStorageLimitApplies true true = true := rfl
+
+example : licenseStorageLimitApplies true false = false := rfl
+example : licenseStorageLimitApplies false true = false := rfl
+
+end LocalLaw.«浙江省».«温州市».«温州市销售燃放烟花爆竹管理规定».Extra6

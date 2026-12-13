@@ -29,3 +29,34 @@ example : harmfulWasteHandled true true false = false := by decide
 example : harmfulWasteHandled true true true = true := by decide
 
 end LocalLaw.«山西省».«晋中市».«晋中市生活垃圾分类管理条例»
+
+
+/- 《晋中市生活垃圾分类管理条例》
+晋中市人民代表大会常务委员会 · 索引公布日 2025-03-31，施行日 2025-07-01
+https://flk.npc.gov.cn/detail?id=ff808181968021090196ad97a00c04fa
+-/
+
+namespace LocalLaw.«山西省».«晋中市».«晋中市生活垃圾分类管理条例».Extra8
+
+/- 原文
+第八条　城市生活垃圾按照可回收物、厨余垃圾、有害垃圾和其他垃圾进行分类。
+农村生活垃圾按照可回收物、有害垃圾、渣土和其他垃圾进行分类。
+-/
+
+/- 城乡生活垃圾分类。城乡均设可回收物、有害垃圾及其他垃圾，城市设厨余垃圾，农村设渣土。 -/
+inductive WasteClass where
+  | recyclable | kitchen | hazardous | rubble | other
+
+def listedWasteClass (urban : Bool) (kind : WasteClass) : Bool :=
+  match kind with
+  | .recyclable | .hazardous | .other => true
+  | .kitchen => urban
+  | .rubble => !urban
+
+theorem kitchenAndRubbleDiffer :
+    listedWasteClass true .kitchen = true ∧ listedWasteClass false .rubble = true := by decide
+example : listedWasteClass false .kitchen = false := by decide
+example : listedWasteClass true .hazardous = true := by decide
+example : listedWasteClass true .rubble = false := by decide
+
+end LocalLaw.«山西省».«晋中市».«晋中市生活垃圾分类管理条例».Extra8

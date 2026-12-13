@@ -28,3 +28,52 @@ def result (forceMajeure : Bool) (sec : Nat) : Option Bool :=
 example : result true 1801 = none ∧ result false 1801 = some false := by decide
 
 end LocalLaw.«河北省».«沧州市».«电梯到场时间»
+
+
+/- 《沧州市电梯安全条例》
+沧州市人民代表大会常务委员会 · 索引公布日 2024-12-05，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f09310193afcf8c6e2aa1
+-/
+
+namespace LocalLaw.«河北省».«沧州市».«沧州市电梯安全条例».Extra14
+
+/- 原文
+第十四条　人员密集公共场所和住宅小区的电梯应当配备视频监控设施，视频监控内容应当至少保存三个月。
+-/
+
+/- 适用场所及录像留存期限。人员密集公共场所和住宅小区的电梯适用至少三个月的留存下限。 -/
+def art14RetentionShortfall
+    (crowdedPublicPlace residentialCompound : Bool) (retainedMonths : Nat) : Bool :=
+  (crowdedPublicPlace || residentialCompound) && decide (retainedMonths < 3)
+
+theorem threeMonthsMeetsRetentionMinimum (crowded residential : Bool) :
+    art14RetentionShortfall crowded residential 3 = false := by
+  cases crowded <;> cases residential <;> rfl
+
+example : art14RetentionShortfall false true 2 = true := rfl
+example : art14RetentionShortfall true false 3 = false := rfl
+example : art14RetentionShortfall false false 2 = false := rfl
+
+/- 原文
+第十五条　电梯使用单位是电梯使用安全的责任单位，其主要负责人是电梯使用安全的第一责任人，对电梯的安全工作全面负责。
+-/
+
+/- 电梯使用安全的责任分配。使用单位是责任单位，其主要负责人是第一责任人并对安全工作全面负责。 -/
+inductive Art15Role where
+  | useUnit | headOfUseUnit | other
+
+def art15ResponsibleUnit : Art15Role → Bool
+  | .useUnit => true
+  | _ => false
+
+def art15PrimaryResponsiblePerson : Art15Role → Bool
+  | .headOfUseUnit => true
+  | _ => false
+
+theorem useUnitHeadHasPrimaryResponsibility :
+    art15PrimaryResponsiblePerson .headOfUseUnit = true := rfl
+
+example : art15ResponsibleUnit .useUnit = true := rfl
+example : art15PrimaryResponsiblePerson .other = false := rfl
+
+end LocalLaw.«河北省».«沧州市».«沧州市电梯安全条例».Extra14

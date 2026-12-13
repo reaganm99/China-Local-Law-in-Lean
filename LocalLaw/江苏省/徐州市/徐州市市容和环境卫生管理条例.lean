@@ -55,3 +55,36 @@ example : facilityWorkAndDeliveryCompliant ⟨true, true, true, true, true, true
   decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市市容和环境卫生管理条例»
+
+
+/- 《徐州市市容和环境卫生管理条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2026-08-11，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0806fc2210f59
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市市容和环境卫生管理条例».Extra3
+
+/- 原文
+第三条　市容和环境卫生管理工作实行统一领导、分级负责、属地管理、公众参与、社会监督的原则。
+-/
+
+/- 市容和环境卫生管理原则。管理工作实行统一领导、分级负责、属地管理、公众参与、社会监督 -/
+structure SanitationGovernance where
+  unifiedLeadership : Bool
+  tieredResponsibility : Bool
+  territorialManagement : Bool
+  publicParticipation : Bool
+  socialOversight : Bool
+
+def followsManagementPrinciples (work : SanitationGovernance) : Bool :=
+  work.unifiedLeadership && work.tieredResponsibility && work.territorialManagement &&
+    work.publicParticipation && work.socialOversight
+
+theorem publicParticipationRequired (leadership tiers territorial oversight : Bool) :
+    followsManagementPrinciples ⟨leadership, tiers, territorial, false, oversight⟩ = false := by
+  cases leadership <;> cases tiers <;> cases territorial <;> rfl
+
+example : followsManagementPrinciples ⟨true, true, true, true, true⟩ = true := by decide
+example : followsManagementPrinciples ⟨true, true, true, true, false⟩ = false := by decide
+
+end LocalLaw.«江苏省».«徐州市».«徐州市市容和环境卫生管理条例».Extra3

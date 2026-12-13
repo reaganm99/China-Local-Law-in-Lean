@@ -48,3 +48,54 @@ example : exhibitionCompliant true true true true true .approval false true = fa
 example : exhibitionCompliant true true false true true .approval true false = false := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市淮海战役红色资源保护条例»
+
+
+/- 《徐州市淮海战役红色资源保护条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2025-02-05，施行日 2025-07-01
+https://flk.npc.gov.cn/detail?id=ff80818194a5cf290195412a6efe20d7
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市淮海战役红色资源保护条例».Extra2
+
+/- 原文
+第二条　淮海战役是解放战争进入重大转折阶段，人民解放军华东野战军、中原野战军以及部分地方武装，在中共中央和中央军委的领导统率下，于一九四八年十一月六日至一九四九年一月十日，在以徐州为中心，东起海州、西止商丘、北至临城、南达淮河的地区与国民党军队进行的一场战略决战，基本解放了长江以北广大地区，为中国人民解放军打过长江去、解放全中国奠定了胜利的基础。
+本市宣传和弘扬淮海战役革命精神，将淮海战役革命精神作为社会主义精神文明建设的重要内容，树立崇尚英雄、缅怀先烈的良好风尚，发挥淮海战役红色资源固本培元、凝心聚力、铸魂育人、推动发展的社会功能。
+-/
+
+/- 革命精神宣传弘扬及红色资源的社会功能。本市宣传弘扬革命精神并纳入精神文明建设，培育崇尚英雄和缅怀先烈的风尚，发挥红色资源的社会功能 -/
+structure CivicPromotion where
+  promotesSpirit : Bool
+  includesInCivicDevelopment : Bool
+  honorsHeroes : Bool
+  commemoratesMartyrs : Bool
+  developsSocialFunctions : Bool
+
+def civicPromotionComplete (action : CivicPromotion) : Bool :=
+  action.promotesSpirit && action.includesInCivicDevelopment &&
+    action.honorsHeroes && action.commemoratesMartyrs && action.developsSocialFunctions
+
+theorem civilizationInclusionRequired
+    (promotes honors commemorates functions : Bool) :
+    civicPromotionComplete ⟨promotes, false, honors, commemorates, functions⟩ = false := by
+  cases promotes <;> rfl
+
+example : civicPromotionComplete ⟨true, true, true, true, true⟩ = true := by decide
+example : civicPromotionComplete ⟨true, true, true, false, true⟩ = false := by decide
+
+/- 原文
+第二十九条　本市将淮海战役红色资源传承弘扬融入旅游节、书香徐州等文化活动，利用机场、车站以及行业窗口、办公楼宇等公共空间，拓展淮海战役红色资源宣传阵地。
+-/
+
+/- 文化活动及公共空间中的传承弘扬。本市将红色资源传承弘扬融入文化活动并利用公共空间拓展宣传阵地 -/
+def outreachMeasuresImplemented (integratedIntoCulturalEvents publicSpacesUsedToExpandOutreach : Bool) :
+    Bool :=
+  integratedIntoCulturalEvents && publicSpacesUsedToExpandOutreach
+
+theorem publicSpaceMeasuresRequired (integrated : Bool) :
+    outreachMeasuresImplemented integrated false = false := by
+  cases integrated <;> rfl
+
+example : outreachMeasuresImplemented true true = true := by decide
+example : outreachMeasuresImplemented false true = false := by decide
+
+end LocalLaw.«江苏省».«徐州市».«徐州市淮海战役红色资源保护条例».Extra2

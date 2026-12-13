@@ -56,3 +56,27 @@ example : ¬ cableInstallationFeeWaived 75 false true := by
   decide
 
 end LocalLaw.«山西省».«太原市».«太原市老年人权益保障办法»
+
+
+/- 《太原市老年人权益保障办法》
+太原市人民代表大会常务委员会 · 索引公布日 2018-12-05，施行日 2018-12-05
+https://flk.npc.gov.cn/detail?id=2c90e5bb692e815501695b22d53b3853
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市老年人权益保障办法».Extra1
+
+/- 原文
+第一条　为保障老年人合法权益，使老年人逐步实现老有所养、老有所医、老有所学、老有所为、老有所乐，根据《中华人民共和国老年人权益保障法》《山西省实施\<中华人民共和国老年人权益保障法\>办法》和其他有关法律、法规，结合本市实际，制定本办法。
+-/
+
+/- 立法目的。以保障老年人合法权益为目的，涵盖赡养、医疗、学习、发挥作用及娱乐。 -/
+inductive Goal where
+  | support | healthcare | learning | contribution | recreation | other
+def statedGoal : Goal → Bool
+  | .support | .healthcare | .learning | .contribution | .recreation => true
+  | .other => false
+theorem learningIsStatedGoal : statedGoal .learning = true := by decide
+example : statedGoal .support = true := by decide
+example : statedGoal .other = false := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市老年人权益保障办法».Extra1

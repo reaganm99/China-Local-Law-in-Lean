@@ -50,3 +50,41 @@ example : policeStationMayDecideDogPenalty true .warning = true := by decide
 example : policeStationMayDecideDogPenalty false .warning = false := by decide
 
 end LocalLaw.«江苏省».«盐城市».«盐城市养犬管理条例»
+
+
+/- 《盐城市养犬管理条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2022-10-10，施行日 2023-03-01
+https://flk.npc.gov.cn/detail?id=ff808181842c27da01843628dec319de
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市养犬管理条例».Extra19
+
+/- 原文
+第十九条　公安机关、农业农村部门应当为犬只登记、免疫等提供便民服务，向社会公布养犬登记办理地点、狂犬病疫苗接种定点机构，逐步实现在同一场所办理狂犬病疫苗接种和养犬登记等业务。
+-/
+
+/- 公布办理地点。核查登记地点及指定机构是否均向社会公布。 -/
+def publishedDogServiceLocations (registrationLocationPublished designatedInstitutionPublished : Bool) : Bool :=
+  registrationLocationPublished && designatedInstitutionPublished
+
+theorem publishedDogServiceLocationsCriterion (registrationLocationPublished designatedInstitutionPublished : Bool) : publishedDogServiceLocations registrationLocationPublished designatedInstitutionPublished = true ↔ registrationLocationPublished = true ∧ designatedInstitutionPublished = true := by
+  simp [publishedDogServiceLocations, Bool.and_eq_true]
+
+example : publishedDogServiceLocations true true = true := by decide
+example : publishedDogServiceLocations true false = false := by decide
+
+/- 原文
+第二十八条　养犬人发现饲养的犬只染疫或者疑似染疫的，应当立即向所在地农业农村部门或者动物疫病预防控制机构报告，并采取隔离等控制措施，协助有关部门和机构依法处置。
+-/
+
+/- 立即报告。养犬人发现染疫或疑似染疫均触发立即报告义务。 -/
+def owesImmediateDogReport (keeper foundInfection foundSuspectedInfection : Bool) : Bool :=
+  keeper && (foundInfection || foundSuspectedInfection)
+
+theorem owesImmediateDogReportCriterion (keeper foundInfection foundSuspectedInfection : Bool) : owesImmediateDogReport keeper foundInfection foundSuspectedInfection = true ↔ keeper = true ∧ (foundInfection = true ∨ foundSuspectedInfection = true) := by
+  simp [owesImmediateDogReport, Bool.and_eq_true, Bool.or_eq_true]
+
+example : owesImmediateDogReport true false true = true := by decide
+example : owesImmediateDogReport false true true = false := by decide
+
+end LocalLaw.«江苏省».«盐城市».«盐城市养犬管理条例».Extra19

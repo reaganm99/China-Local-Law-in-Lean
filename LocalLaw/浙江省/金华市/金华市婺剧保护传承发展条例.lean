@@ -42,3 +42,28 @@ example : stateOwnedTroupeCreation true true true true = true := by decide
 example : stateOwnedTroupeCreation true true false true = false := by decide
 
 end LocalLaw.«浙江省».«金华市».«金华市婺剧保护传承发展条例»
+
+
+/- 《金华市婺剧保护传承发展条例》
+金华市人民代表大会 · 索引公布日 2024-04-09，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f2ccec35a5167
+-/
+
+namespace LocalLaw.«浙江省».«金华市».«金华市婺剧保护传承发展条例».Extra3
+
+/- 原文
+第三条　本条例所称婺剧，俗称“金华戏”，因金华古称婺州而得名，是指以金华话为主音，包含高腔、昆腔、乱弹、徽调、滩簧和时调等多种声腔，具有独特脸谱、服装、道具和表演风格的传统地方戏剧。
+-/
+
+/- 婺剧的定义。以金华话为主音，并具有多种声腔和独特的脸谱、服装、道具及表演风格的传统地方戏剧。 -/
+def isWuOpera (traditionalLocalOpera jinhuaPrimary multipleVocalStyles distinctiveFeatures : Bool) : Bool :=
+  traditionalLocalOpera && jinhuaPrimary && multipleVocalStyles && distinctiveFeatures
+
+theorem wuOperaRequiresJinhuaSpeech (primary : Bool) :
+    isWuOpera true primary true true = primary := by
+  cases primary <;> rfl
+
+example : isWuOpera true true true true = true := by decide
+example : isWuOpera true false true true = false := by decide
+
+end LocalLaw.«浙江省».«金华市».«金华市婺剧保护传承发展条例».Extra3

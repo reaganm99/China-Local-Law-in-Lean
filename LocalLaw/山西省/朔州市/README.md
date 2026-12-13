@@ -2,7 +2,7 @@
 
 [返回山西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **21 件**。其中 21 件合计 **872 条**，0 件条数待核。已开始 21 件，含 829 条规则和 21 条施行日。
+候选 **21 件**。其中 21 件合计 **872 条**，0 件条数待核。已开始 21 件，含 844 条规则和 21 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -103,6 +103,55 @@ example : qualifiesAsMotion true true 0 10 := by
 example : ¬ qualifiesAsMotion true true 0 9 := by
   unfold qualifiesAsMotion
   decide
+```
+
+</details>
+
+> 第三条　代表提出议案是执行代表职务，参加行使国家权力的一项重要工作。
+> 处理代表议案，是有关机关或者机构的法定职责。
+
+[第 3 条 · 提出与处理的职责 · 查看 Lean 形式化](朔州市人民代表大会代表议案的提出和处理办法.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 提出与处理的职责。代表提出议案属于履职并参与行使国家权力，有关机关或机构处理议案属于法定职责 -/
+inductive ProposalAction where
+  | memberSubmission | competentBodyHandling | unrelated
+def proposalRole : ProposalAction → Option (Bool × Bool × Bool)
+  | .memberSubmission => some (true, true, false)
+  | .competentBodyHandling => some (false, false, true)
+  | .unrelated => none
+theorem proposalRoles :
+    proposalRole .memberSubmission = some (true, true, false) ∧
+    proposalRole .competentBodyHandling = some (false, false, true) := by decide
+example : (proposalRole .memberSubmission).isSome = true := by decide
+example : (proposalRole .unrelated).isSome = false := by decide
+```
+
+</details>
+
+> 第十三条　大会秘书处议案办公室既是大会秘书处的工作机构，又是议案审查委员会的办公室，承办代表议案的具体事宜。
+
+[第 13 条 · 议案办公室的机构属性和任务 · 查看 Lean 形式化](朔州市人民代表大会代表议案的提出和处理办法.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 议案办公室的机构属性和任务。议案办公室同时服务于秘书处和审查委员会并承办具体事宜 -/
+inductive OfficeFunction where
+  | secretariatWork | reviewCommitteeOffice | handleProposalDetails | finalConferenceDecision
+def assignedOfficeFunction : OfficeFunction → Bool
+  | .secretariatWork | .reviewCommitteeOffice | .handleProposalDetails => true
+  | .finalConferenceDecision => false
+theorem proposalOfficeMandates :
+    assignedOfficeFunction .secretariatWork = true ∧
+    assignedOfficeFunction .reviewCommitteeOffice = true ∧
+    assignedOfficeFunction .handleProposalDetails = true := by decide
+example : assignedOfficeFunction .handleProposalDetails = true := by decide
+example : assignedOfficeFunction .finalConferenceDecision = false := by decide
 ```
 
 </details>
@@ -214,6 +263,26 @@ example : ¬ temporaryMeeting false 19 100 := by unfold temporaryMeeting; decide
 
 </details>
 
+> 第六条　市人民代表大会会议有三分之二以上的市人大代表出席，方可举行。
+
+[第 6 条 · 会议出席门槛 · 查看 Lean 形式化](朔州市人民代表大会议事规则.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议出席门槛。实际出席人数达到全体代表人数三分之二才达到门槛 -/
+def meetsMeetingQuorum (present total : Nat) : Bool :=
+  decide (2 * total ≤ 3 * present)
+theorem meetingQuorumIff (present total : Nat) :
+    meetsMeetingQuorum present total = true ↔ 2 * total ≤ 3 * present := by
+  simp [meetsMeetingQuorum]
+example : meetsMeetingQuorum 8 12 = true := by decide
+example : meetsMeetingQuorum 7 12 = false := by decide
+```
+
+</details>
+
 > 第十条　市人民代表大会会议举行前，市人大代表按照县（区）组成代表团，驻本市的部队代表编入所在县（区）代表团。
 > 各代表团应当做好市人大代表和列席人员的报到工作。
 > 各代表团全体会议推选代表团团长一人、副团长一至二人。代表团推选代表团团长、副团长会议，由主任会议确定的临时召集人主持。
@@ -260,6 +329,88 @@ theorem exactHalfDoesNotPass (electronic showOfHands : Bool) (present votes : Na
 
 example : presidiumDecision false true 8 7 12 := by unfold presidiumDecision; decide
 example : ¬ presidiumDecision true false 7 7 12 := by unfold presidiumDecision; decide
+```
+
+</details>
+
+> 第二十条　主席团常务主席召集并主持主席团会议。
+
+[第 20 条 · 主席团会议职责 · 查看 Lean 形式化](朔州市人民代表大会议事规则.lean#L86)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主席团会议职责。主席团常务主席召集并主持会议 -/
+inductive PresidiumRole where
+  | standingChair | otherMember
+def article20Assignments : PresidiumRole → List String
+  | .standingChair => ["convene", "preside"]
+  | .otherMember => []
+theorem standingChairDuties :
+    "convene" ∈ article20Assignments .standingChair ∧
+    "preside" ∈ article20Assignments .standingChair := by decide
+example : "preside" ∈ article20Assignments .standingChair := by decide
+example : "convene" ∉ article20Assignments .otherMember := by decide
+```
+
+</details>
+
+> 第二十五条　在举行市人民代表大会会议时，主席团成员在主席台就座，市长、副市长、市中级人民法院院长、市人民检察院检察长也在主席台就座，经主席团同意的其他有关人士，也可在主席台就座。
+> 担任每次代表大会全体会议的执行主席，在主席台前排就座。
+
+[第 25 条 · 主席台就座和前排安排 · 查看 Lean 形式化](朔州市人民代表大会议事规则.lean#L102)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主席台就座和前排安排。规定职务就座主席台，其他有关人士须经主席团同意，全体会议执行主席就座前排 -/
+inductive PlatformRole where
+  | presidiumMember | mayor | deputyMayor | courtPresident | chiefProcurator
+  | plenaryExecutiveChair | otherRelevantPerson
+inductive PlatformSeat where
+  | platform | frontRow
+  deriving DecidableEq
+def platformSeat (approved : Bool) : PlatformRole → Option PlatformSeat
+  | .presidiumMember | .mayor | .deputyMayor | .courtPresident | .chiefProcurator =>
+      some .platform
+  | .plenaryExecutiveChair => some .frontRow
+  | .otherRelevantPerson => if approved then some .platform else none
+theorem platformSeatingRules (approved : Bool) :
+    platformSeat approved .plenaryExecutiveChair = some .frontRow ∧
+    (platformSeat approved .otherRelevantPerson = some .platform ↔ approved = true) := by
+  cases approved <;> decide
+example : platformSeat false .courtPresident = some .platform := by decide
+example : platformSeat false .otherRelevantPerson = none := by decide
+```
+
+</details>
+
+> 第六十二条　代表团或市人大代表联名提出质询案的范围主要是：有关实施宪法、法律、行政法规和地方性法规方面的问题；有关贯彻国家方针、政策方面的问题；有关失职、渎职及决策方面的问题；有关执行上级和本级人民代表大会及其常务委员会的决议、决定方面的问题；其他需要质询的事项。
+
+[第 62 条 · 质询主体与事项范围 · 查看 Lean 形式化](朔州市人民代表大会议事规则.lean#L126)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 质询主体与事项范围。代表团或联名代表可以提出列举事项和其他需要质询的事项 -/
+inductive InquirySubmitter where
+  | delegation | jointMembers | singleMember
+inductive InquiryTopic where
+  | legalImplementation | nationalPolicies | derelictionOrDecisionMaking
+  | congressResolutions | other (requiresInquiry : Bool)
+def withinInquiryScope (who : InquirySubmitter) (topic : InquiryTopic) : Bool :=
+  match who, topic with
+  | .singleMember, _ => false
+  | _, .other needed => needed
+  | _, _ => true
+theorem jointInquiryOtherIssue (needed : Bool) :
+    withinInquiryScope .jointMembers (.other needed) = true ↔ needed = true := by
+  cases needed <;> decide
+example : withinInquiryScope .delegation .congressResolutions = true := by decide
+example : withinInquiryScope .singleMember .nationalPolicies = false := by decide
 ```
 
 </details>
@@ -328,6 +479,56 @@ example : meetsSingleProviderRule true 0 = true := by decide
 
 索引公布日 2021-04-09，施行日 2021-05-01。
 
+> 第八条　本市实行犬只免疫、登记、年审制度，犬只的免疫费用由养犬人自行负担。
+
+[第 8 条 · 养犬管理制度与费用 · 查看 Lean 形式化](朔州市养犬管理条例.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养犬管理制度与费用。实行免疫、登记和年审制度，养犬人自负免疫费用 -/
+inductive DogManagementItem where
+  | immunization | registration | annualReview | salePermit
+def municipalDogManagementApplies : DogManagementItem → Bool
+  | .immunization | .registration | .annualReview => true
+  | .salePermit => false
+def ownerImmunizationCost (amount : Nat) (isOwner : Bool) : Nat :=
+  if isOwner then amount else 0
+theorem dogManagementAndCost (amount : Nat) :
+    municipalDogManagementApplies .immunization = true ∧
+    municipalDogManagementApplies .registration = true ∧
+    municipalDogManagementApplies .annualReview = true ∧
+    ownerImmunizationCost amount true = amount := by
+  simp [municipalDogManagementApplies, ownerImmunizationCost]
+example : ownerImmunizationCost 80 true = 80 := by decide
+example : ownerImmunizationCost 80 false = 0 := by decide
+```
+
+</details>
+
+> 第九条　养犬人应当在犬只出生满三个月或者免疫间隔期满时，将犬只送至依法设立的动物诊疗机构接受狂犬病等免疫接种，取得犬只免疫证明。
+> 免疫有效期满前三十日内，养犬人应当送犬只再次进行免疫。
+
+[第 9 条 · 机构资格与证明 · 查看 Lean 形式化](朔州市养犬管理条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 机构资格与证明。养犬人应前往依法设立的动物诊疗机构并取得免疫证明 -/
+def meetsCertificateRequirements (lawfullyEstablished hasCertificate : Bool) : Bool :=
+  lawfullyEstablished && hasCertificate
+theorem dogCertificateRequirements (lawfullyEstablished hasCertificate : Bool) :
+    meetsCertificateRequirements lawfullyEstablished hasCertificate = true ↔
+      lawfullyEstablished = true ∧ hasCertificate = true := by
+  simp [meetsCertificateRequirements]
+example : meetsCertificateRequirements true true = true := by decide
+example : meetsCertificateRequirements false true = false := by decide
+```
+
+</details>
+
 > 第二十一条　在重点管理区域内养犬，每户限养一只，导盲犬和肢体重残人扶助犬除外。
 > 重点管理区域内犬只生育幼犬的，养犬人应当在幼犬出生后三个月内，将超过限养数量的犬只转让他人饲养或者送交犬只救助站。
 
@@ -386,6 +587,113 @@ theorem overlongLeashFails (leashLengthCm : Rat) (h : 120 < leashLengthCm) :
 
 example : meetsCarrierAndLeashConditions true true 120 = true := by decide
 example : meetsCarrierAndLeashConditions true true 121 = false := by decide
+```
+
+</details>
+
+> 第三十四条　犬只救助站统一饲养救助犬只，按照“一犬一档”的原则，对犬只拍照并且登记犬只的毛色、种类、有无疾病等信息。
+
+[第 34 条 · 救助犬只档案 · 查看 Lean 形式化](朔州市养犬管理条例.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 救助犬只档案。救助站统一饲养并对每只犬逐一建档，归档照片及列举的信息 -/
+def completeRescueFile (individual photo coat breed illnessRecorded : Bool) : Bool :=
+  individual && photo && coat && breed && illnessRecorded
+theorem individualDogFile (individual photo coat breed illnessRecorded : Bool)
+    (complete : completeRescueFile individual photo coat breed illnessRecorded = true) :
+    individual = true ∧ photo = true ∧ coat = true ∧ breed = true ∧ illnessRecorded = true := by
+  simpa [completeRescueFile, Bool.and_eq_true, and_assoc] using complete
+example : completeRescueFile true true true true true = true := by decide
+example : completeRescueFile true false true true true = false := by decide
+```
+
+</details>
+
+> 第三十五条　犬只救助站应当对救助的犬只集中隔离15天，并且进行隔离检疫。犬只健康的，根据体型大小、公母等分类饲养、消毒、免疫、接种；犬只患病的，送到隔离区单独饲养，并且由专业兽医指导进行隔离治疗。
+
+[第 35 条 · 救助站饲养分类职责 · 查看 Lean 形式化](朔州市养犬管理条例.lean#L119)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 救助站饲养分类职责。在饲养安排上，健康犬只按体型大小、公母等分类 -/
+inductive HousingCriterion where
+  | bodySize | sex
+  deriving DecidableEq
+def listedHousingCriteria (healthy : Bool) : List HousingCriterion :=
+  if healthy then [.bodySize, .sex] else []
+theorem healthyDogHousingClasses :
+    HousingCriterion.bodySize ∈ listedHousingCriteria true ∧
+    HousingCriterion.sex ∈ listedHousingCriteria true := by decide
+example : HousingCriterion.sex ∈ listedHousingCriteria true := by decide
+example : HousingCriterion.sex ∉ listedHousingCriteria false := by decide
+```
+
+</details>
+
+> 第三十七条　犬只救助站的专业兽医人员负责日常防疫管理工作，发现犬只有异常死亡的，应当立即报告当地农业农村部门，依法防止犬只传染病和人畜共患病的发生。
+
+[第 37 条 · 异常死亡的报告责任 · 查看 Lean 形式化](朔州市养犬管理条例.lean#L135)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 异常死亡的报告责任。救助站专业兽医人员发现犬只异常死亡时，应立即向当地农业农村部门报告 -/
+def immediateAgricultureReport (stationVeterinarian abnormalDeath : Bool) : Bool :=
+  stationVeterinarian && abnormalDeath
+theorem abnormalDeathReporting (stationVeterinarian abnormalDeath : Bool) :
+    immediateAgricultureReport stationVeterinarian abnormalDeath = true ↔
+      stationVeterinarian = true ∧ abnormalDeath = true := by
+  simp [immediateAgricultureReport]
+example : immediateAgricultureReport true true = true := by decide
+example : immediateAgricultureReport true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　救助犬只在饲养过程中因患病等原因出现死亡的，由救助站出具犬只死亡证明，并且负责将犬只尸体送至无害化处理场所进行处理。
+
+[第 38 条 · 救助站证明与移送责任 · 查看 Lean 形式化](朔州市养犬管理条例.lean#L149)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 救助站证明与移送责任。对饲养期间死亡的救助犬只，救助站出具死亡证明并负责送至无害化处理场所 -/
+def rescueDeathDuties (rescueDog diesDuringCare : Bool) : List String :=
+  if rescueDog && diesDuringCare then ["issue death certificate", "transfer to designated treatment site"]
+  else []
+theorem rescueDeathResponsibilities :
+    "issue death certificate" ∈ rescueDeathDuties true true ∧
+    "transfer to designated treatment site" ∈ rescueDeathDuties true true := by decide
+example : "issue death certificate" ∈ rescueDeathDuties true true := by decide
+example : "transfer to designated treatment site" ∉ rescueDeathDuties true false := by decide
+```
+
+</details>
+
+> 第五十二条　违反本条例规定，进入市场交易的犬只未取得动物检疫合格证明的，由农业农村部门依据有关法律、法规的规定予以处罚。
+
+[第 52 条 · 市场交易的证照执法 · 查看 Lean 形式化](朔州市养犬管理条例.lean#L163)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市场交易的证照执法。犬只进入市场交易而无动物检疫合格证明时，由农业农村部门依有关规定处罚 -/
+def article52AgricultureEnforcement (marketTrade hasCertificate : Bool) : Bool :=
+  marketTrade && !hasCertificate
+theorem uncertifiedDogSaleEnforcement (marketTrade hasCertificate : Bool) :
+    article52AgricultureEnforcement marketTrade hasCertificate = true ↔
+      marketTrade = true ∧ hasCertificate = false := by
+  cases marketTrade <;> cases hasCertificate <;> decide
+example : article52AgricultureEnforcement true false = true := by decide
+example : article52AgricultureEnforcement true true = false := by decide
 ```
 
 </details>
@@ -1009,6 +1317,69 @@ example : fineWithinProvision false 100 100 = false := by decide
 
 索引公布日 2022-02-08，施行日 2022-05-01。
 
+> 第十四条　湿地公园保护的主要内容：
+> （一）水体保护。保护湿地公园及其周边区域的水体与水网形态，改善水质；
+> （二）生物多样性保护。保护国家和地方重点保护动物的繁殖地、停歇地、栖息地，保护植物物种及其生长环境；
+> （三）土地资源保护。保护现有土地资源，提高土地资源的利用率；
+> （四）各级文物保护单位、民俗民间文化、民族文化村以及古文化遗存保护。保护文物古迹、古树名木和反映地域特色的湿地水文化、农耕文化、鸟文化等；
+> （五）其他需要保护的内容。
+
+[第 14 条 · 湿地公园主要保护内容 · 查看 Lean 形式化](朔州市湿地公园保护条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 湿地公园主要保护内容。保护水体、生物多样性、土地资源、所列文化遗产和其他需要保护的内容 -/
+inductive WetlandProtectionSubject where
+  | waterways | biodiversity | landResources | culturalHeritage
+  | other (needsProtection : Bool)
+def coveredForWetlandProtection : WetlandProtectionSubject → Bool
+  | .other needsProtection => needsProtection
+  | _ => true
+theorem wetlandProtectionSubjects (needed : Bool) :
+    coveredForWetlandProtection .waterways = true ∧
+    coveredForWetlandProtection .biodiversity = true ∧
+    coveredForWetlandProtection .landResources = true ∧
+    coveredForWetlandProtection .culturalHeritage = true ∧
+    (coveredForWetlandProtection (.other needed) = true ↔ needed = true) := by
+  cases needed <;> decide
+example : coveredForWetlandProtection .culturalHeritage = true := by decide
+example : coveredForWetlandProtection (.other false) = false := by decide
+```
+
+</details>
+
+> 第二十一条　湿地公园应当通过资源利用的方式可以发展独具特色的湿地生态旅游，带动相关产业的发展，形成产业结构合理、附加值高的湿地资源可持续利用产业链。
+
+[第 21 条 · 湿地资源利用与产业发展目标 · 查看 Lean 形式化](朔州市湿地公园保护条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 湿地资源利用与产业发展目标。通过资源利用可发展特色湿地生态旅游并促进相关产业，目标为可持续利用、结构合理和较高附加值 -/
+inductive WetlandDevelopmentGoal where
+  | developDistinctEcotourism | supportRelatedIndustries
+  | sustainableResourceUse | balancedIndustryStructure | highAddedValue
+  deriving DecidableEq
+def wetlandTourismGoals (throughResourceUse : Bool) : List WetlandDevelopmentGoal :=
+  if throughResourceUse then
+    [.developDistinctEcotourism, .supportRelatedIndustries, .sustainableResourceUse,
+      .balancedIndustryStructure, .highAddedValue]
+  else []
+theorem wetlandTourismDevelopment :
+    WetlandDevelopmentGoal.developDistinctEcotourism ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.supportRelatedIndustries ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.sustainableResourceUse ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.balancedIndustryStructure ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.highAddedValue ∈ wetlandTourismGoals true := by decide
+example : WetlandDevelopmentGoal.highAddedValue ∈ wetlandTourismGoals true := by decide
+example : WetlandDevelopmentGoal.highAddedValue ∉ wetlandTourismGoals false := by decide
+```
+
+</details>
+
 > 第二十三条　根据自然条件和管理需要，湿地公园应当划定保育区、恢复重建区、合理利用区，并实行分区管理。
 > 保育区除开展保护、监测、科学研究等必需的保护管理活动外，不得进行任何与湿地生态系统保护和管理无关的其他活动。
 > 恢复重建区应当开展培育和恢复湿地的相关活动。
@@ -1273,11 +1644,11 @@ example : groundwaterExtractionAllowed false 9 10 = false := by decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [朔州市人民代表大会代表建议、批评和意见的提出和处理办法](原文/朔州市人民代表大会代表建议、批评和意见的提出和处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174686e4f01747ae5fda309db) | 33 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 2 条 · 释义的正向归入](条文补录21201.lean#L12) · [第 3 条 · 并列行为核对](条文补录2301.lean#L12) · [第 4 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L53) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 7 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 8 条 · 比例下限](条文补录101.lean#L13) · [第 9 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [第 10 条 · 条件义务](条文补录401.lean#L15) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 12 条 · 期限余量](数值规则.lean#L11) · [第 13 条 · 职责分配中的具体承办事项](条文补录21501.lean#L9) · [第 14 条 · 义务](行为规范001.lean#L57) · [第 15 条 · 日数余量](条文补录001.lean#L14) · [16](朔州市人民代表大会代表建议、批评和意见的提出和处理办法.lean#L11) · [第 17 条 · 义务](行为规范001.lean#L61) · [第 18 条 · 义务](行为规范001.lean#L65) · [第 19 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 20 条 · 条件义务](条文补录401.lean#L28) · [第 21 条 · 阶段义务](条文补录501.lean#L15) · [22](朔州市人民代表大会代表建议、批评和意见的提出和处理办法.lean#L26) · [第 23 条 · 数量上限](条文补录101.lean#L27) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 26 条 · 办理管理主体](条文补录2201.lean#L12) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 28 条 · 如实提供](条文补录1201.lean#L13) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 31 条 · 主体许可行为](条文补录901.lean#L12) · [第 32 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L12) · [第 33 条 · 施行日](条文补录001.lean#L28) |
-| [朔州市人民代表大会代表议案的提出和处理办法](原文/朔州市人民代表大会代表议案的提出和处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747ae9dfd212c4) | 24 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L27) · [2](朔州市人民代表大会代表议案的提出和处理办法.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 5 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L72) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 10 条 · 过半数](条文补录101.lean#L44) · [第 11 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 12 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 14 条 · 过半数](条文补录101.lean#L57) · [第 15 条 · 并列行为核对](条文补录2301.lean#L26) · [第 16 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 17 条 · 文件送达要求](条文补录2401.lean#L11) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [20](朔州市人民代表大会代表议案的提出和处理办法.lean#L34) · [第 21 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 22 条 · 阶段义务](条文补录501.lean#L28) · [第 23 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 24 条 · 施行日](条文补录001.lean#L41) |
+| [朔州市人民代表大会代表议案的提出和处理办法](原文/朔州市人民代表大会代表议案的提出和处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747ae9dfd212c4) | 24 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L27) · [2](朔州市人民代表大会代表议案的提出和处理办法.lean#L11) · [3](朔州市人民代表大会代表议案的提出和处理办法.lean#L67) · [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 5 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L72) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 10 条 · 过半数](条文补录101.lean#L44) · [第 11 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 12 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [13](朔州市人民代表大会代表议案的提出和处理办法.lean#L85) · [第 14 条 · 过半数](条文补录101.lean#L57) · [第 15 条 · 并列行为核对](条文补录2301.lean#L26) · [第 16 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 17 条 · 文件送达要求](条文补录2401.lean#L11) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [20](朔州市人民代表大会代表议案的提出和处理办法.lean#L34) · [第 21 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 22 条 · 阶段义务](条文补录501.lean#L28) · [第 23 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 24 条 · 施行日](条文补录001.lean#L41) |
 | [朔州市人民代表大会常务委员会议事规则](原文/朔州市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a1384c81ce2c04) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 5 条 · 办理程度核对](条文补录2501.lean#L13) · [第 6 条 · 过半数](条文补录101.lean#L71) · [第 7 条 · 决定审批主体](条文补录2201.lean#L25) · [第 8 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 10 条 · 及时办理](条文补录1201.lean#L26) · [第 11 条 · 分句条件义务](条文补录601.lean#L27) · [第 12 条 · 义务](行为规范001.lean#L79) · [第 13 条 · 分句条件义务](条文补录601.lean#L40) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 15 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 16 条 · 可选行为记录](条文补录9901.lean#L12) · [第 17 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 18 条 · 可选行为记录](条文补录9901.lean#L31) · [19](朔州市人民代表大会常务委员会议事规则.lean#L11) · [第 20 条 · 可选委托记录](条文补录9901.lean#L50) · [第 21 条 · 事项及完整规范内容核对·履行义务](条文补录15201.lean#L11) · [第 22 条 · 可选申请及提议](条文补录3101.lean#L26) · [23](朔州市人民代表大会常务委员会议事规则.lean#L27) · [第 24 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 25 条 · 公告发布主体](条文补录2201.lean#L38) · [第 26 条 · 按项核对审议与决定事项](条文补录14202.lean#L12) · [第 27 条 · 期限余量](数值规则.lean#L26) · [第 28 条 · 可选组织及规划](条文补录3101.lean#L40) · [第 29 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 31 条 · 前件和对应事项之事后办理](条文补录19501.lean#L8) · [第 32 条 · 可选决策程序](条文补录3101.lean#L68) · [第 33 条 · 报告报送要求](条文补录2401.lean#L24) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 35 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 37 条 · 及时办理](条文补录1201.lean#L39) · [第 38 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 39 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 40 条 · 特定发言或表决不受追究](条文补录23201.lean#L8) · [第 41 条 · 可选行为记录](条文补录9901.lean#L69) · [第 43 条 · 条件许可行为](条文补录901.lean#L25) · [第 44 条 · 过半数](条文补录101.lean#L87) · [第 45 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 46 条 · 数量上限](条文补录101.lean#L102) · [第 47 条 · 施行日](条文补录14201.lean#L14) |
-| [朔州市人民代表大会议事规则](原文/朔州市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d11d77042) | 79 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L26) · [4](朔州市人民代表大会议事规则.lean#L11) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 7 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 8 条 · 清单义务适用](条文补录2001.lean#L13) · [第 9 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [10](朔州市人民代表大会议事规则.lean#L27) · [第 11 条 · 全体过半数核对](条文补录3601.lean#L12) · [第 12 条 · 职责清单中适用项目的记录](条文补录12801.lean#L29) · [第 13 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 14 条 · 可选行为记录](条文补录9901.lean#L88) · [第 15 条 · 全体过半数核对](条文补录3601.lean#L28) · [第 16 条 · 明确事项核对](条文补录3001.lean#L12) · [第 17 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [18](朔州市人民代表大会议事规则.lean#L46) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 21 条 · 职责清单中适用项目的记录](条文补录12801.lean#L63) · [第 22 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 23 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 24 条 · 按时办理](条文补录1201.lean#L52) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 27 条 · 文件送达要求](条文补录2401.lean#L37) · [第 28 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 30 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 31 条 · 决定审批主体](条文补录2201.lean#L51) · [第 32 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 33 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 35 条 · 阶段义务](条文补录501.lean#L41) · [第 36 条 · 并列行为核对](条文补录2301.lean#L40) · [第 37 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 38 条 · 阶段义务](条文补录501.lean#L54) · [第 39 条 · 文书及材料核对](条文补录3001.lean#L38) · [第 40 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 41 条 · 报告报送要求](条文补录2401.lean#L50) · [第 42 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 43 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 44 条 · 制定文件](条文补录1601.lean#L12) · [第 45 条 · 主体许可行为](条文补录901.lean#L38) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 47 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 48 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 49 条 · 计量要求的包含式下限](条文补录11701.lean#L11) · [第 50 条 · 组织职责核对](条文补录2801.lean#L13) · [第 51 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 52 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 53 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 54 条 · 登记备案要求](条文补录2401.lean#L63) · [第 55 条 · 联名路径比例下限](条文补录11001.lean#L13) · [第 56 条 · 登记备案要求](条文补录2401.lean#L76) · [第 57 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 58 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 59 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 60 条 · 派员职责核对](条文补录2801.lean#L26) · [第 61 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 63 条 · 分句条件义务](条文补录601.lean#L53) · [第 64 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 65 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 66 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 67 条 · 联名路径比例下限](条文补录11001.lean#L30) · [第 68 条 · 主体许可行为](条文补录901.lean#L51) · [第 69 条 · 条件义务](条文补录401.lean#L41) · [第 70 条 · 报告报送要求](条文补录2401.lean#L89) · [第 71 条 · 代表发言表决范围](条文补录18601.lean#L9) · [第 72 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 73 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 74 条 · 前件和对应事项之同时办理](条文补录19501.lean#L44) · [第 75 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 76 条 · 全体过半数核对](条文补录3601.lean#L44) · [第 77 条 · 公告发布主体](条文补录2201.lean#L64) · [第 78 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 79 条 · 施行日](条文补录14201.lean#L31) |
+| [朔州市人民代表大会议事规则](原文/朔州市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282d11d77042) | 79 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L26) · [4](朔州市人民代表大会议事规则.lean#L11) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [6](朔州市人民代表大会议事规则.lean#L73) · [第 7 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 8 条 · 清单义务适用](条文补录2001.lean#L13) · [第 9 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [10](朔州市人民代表大会议事规则.lean#L27) · [第 11 条 · 全体过半数核对](条文补录3601.lean#L12) · [第 12 条 · 职责清单中适用项目的记录](条文补录12801.lean#L29) · [第 13 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 14 条 · 可选行为记录](条文补录9901.lean#L88) · [第 15 条 · 全体过半数核对](条文补录3601.lean#L28) · [第 16 条 · 明确事项核对](条文补录3001.lean#L12) · [第 17 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [18](朔州市人民代表大会议事规则.lean#L46) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [20](朔州市人民代表大会议事规则.lean#L86) · [第 21 条 · 职责清单中适用项目的记录](条文补录12801.lean#L63) · [第 22 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 23 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 24 条 · 按时办理](条文补录1201.lean#L52) · [25](朔州市人民代表大会议事规则.lean#L102) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 27 条 · 文件送达要求](条文补录2401.lean#L37) · [第 28 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 30 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 31 条 · 决定审批主体](条文补录2201.lean#L51) · [第 32 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 33 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 35 条 · 阶段义务](条文补录501.lean#L41) · [第 36 条 · 并列行为核对](条文补录2301.lean#L40) · [第 37 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 38 条 · 阶段义务](条文补录501.lean#L54) · [第 39 条 · 文书及材料核对](条文补录3001.lean#L38) · [第 40 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 41 条 · 报告报送要求](条文补录2401.lean#L50) · [第 42 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 43 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 44 条 · 制定文件](条文补录1601.lean#L12) · [第 45 条 · 主体许可行为](条文补录901.lean#L38) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 47 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 48 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 49 条 · 计量要求的包含式下限](条文补录11701.lean#L11) · [第 50 条 · 组织职责核对](条文补录2801.lean#L13) · [第 51 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 52 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 53 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 54 条 · 登记备案要求](条文补录2401.lean#L63) · [第 55 条 · 联名路径比例下限](条文补录11001.lean#L13) · [第 56 条 · 登记备案要求](条文补录2401.lean#L76) · [第 57 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 58 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 59 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 60 条 · 派员职责核对](条文补录2801.lean#L26) · [第 61 条 · 明示记载内容核对](条文补录3001.lean#L64) · [62](朔州市人民代表大会议事规则.lean#L126) · [第 63 条 · 分句条件义务](条文补录601.lean#L53) · [第 64 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 65 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 66 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 67 条 · 联名路径比例下限](条文补录11001.lean#L30) · [第 68 条 · 主体许可行为](条文补录901.lean#L51) · [第 69 条 · 条件义务](条文补录401.lean#L41) · [第 70 条 · 报告报送要求](条文补录2401.lean#L89) · [第 71 条 · 代表发言表决范围](条文补录18601.lean#L9) · [第 72 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 73 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 74 条 · 前件和对应事项之同时办理](条文补录19501.lean#L44) · [第 75 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 76 条 · 全体过半数核对](条文补录3601.lean#L44) · [第 77 条 · 公告发布主体](条文补录2201.lean#L64) · [第 78 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 79 条 · 施行日](条文补录14201.lean#L31) |
 | [朔州市住宅小区物业管理条例](原文/朔州市住宅小区物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a83910f6671aa) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 村居委员会职责](条文补录701.lean#L14) · [第 6 条 · 义务](行为规范001.lean#L86) · [第 7 条 · 并列原则核对](条文补录1401.lean#L26) · [第 8 条 · 工作日数余量](条文补录001.lean#L54) · [第 9 条 · 前件和对应事项之事实前提](条文补录19501.lean#L62) · [第 10 条 · 分句条件禁止](条文补录601.lean#L66) · [第 11 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 12 条 · 组织实施主体](条文补录2201.lean#L77) · [第 13 条 · 日数余量](条文补录001.lean#L69) · [第 14 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 15 条 · 组织构成及任职来源](条文补录23101.lean#L8) · [第 16 条 · 日数余量](条文补录001.lean#L85) · [17](朔州市住宅小区物业管理条例.lean#L11) · [第 18 条 · 组织实施主体](条文补录2201.lean#L90) · [第 19 条 · 清单义务适用](条文补录2001.lean#L27) · [第 20 条 · 日数余量](条文补录001.lean#L99) · [第 21 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 22 条 · 列举事项的分项归属](条文补录12801.lean#L80) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 24 条 · 主体许可行为](条文补录901.lean#L64) · [第 25 条 · 条件义务](条文补录401.lean#L54) · [第 26 条 · 数量上限](条文补录101.lean#L114) · [第 27 条 · 期限余量](数值规则.lean#L41) · [第 28 条 · 日数余量](条文补录001.lean#L114) · [第 29 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 30 条 · 清单义务适用](条文补录2001.lean#L41) · [第 31 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 32 条 · 分句条件义务](条文补录601.lean#L79) · [第 33 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 34 条 · 分项禁止](条文补录301.lean#L32) · [第 35 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 36 条 · 日数余量](条文补录001.lean#L130) · [第 37 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 38 条 · 分句条件义务](条文补录601.lean#L92) · [第 39 条 · 日数余量](条文补录001.lean#L145) · [第 40 条 · 日数余量](条文补录001.lean#L160) · [第 41 条 · 指定承办关系与权限](条文补录21501.lean#L31) · [42](朔州市住宅小区物业管理条例.lean#L37) · [第 43 条 · 明确事项核对](条文补录3001.lean#L77) · [第 44 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 45 条 · 分项义务](条文补录301.lean#L53) · [第 46 条 · 禁止行为](条文补录001.lean#L175) · [第 47 条 · 条件义务](条文补录401.lean#L67) · [第 48 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 49 条 · 条件许可行为](条文补录901.lean#L77) · [第 50 条 · 分句条件义务](条文补录601.lean#L105) · [第 51 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 52 条 · 分项禁止](条文补录301.lean#L75) · [第 53 条 · 事后授权分支核对](条文补录3701.lean#L40) · [第 54 条 · 条件许可行为](条文补录901.lean#L90) · [第 55 条 · 条件义务](条文补录401.lean#L80) · [第 56 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 57 条 · 主体权利行使](条文补录901.lean#L103) · [第 58 条 · 条件义务](条文补录401.lean#L93) · [第 59 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 60 条 · 责任转致核对](条文补录3301.lean#L12) · [第 61 条 · 任一情形](条文补录001.lean#L194) · [第 62 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [第 63 条 · 处分对象及认定核对](条文补录13701.lean#L11) · [第 64 条 · 限期指令核对](条文补录2601.lean#L12) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 66 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 67 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 68 条 · 施行日](条文补录001.lean#L210) |
-| [朔州市养犬管理条例](原文/朔州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181799df6140179acff5c182001) | 55 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 4 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 7 条 · 分句条件义务](条文补录601.lean#L118) · [第 10 条 · 日数余量](条文补录001.lean#L223) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 13 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 14 条 · 工作日数余量](条文补录001.lean#L237) · [第 15 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 16 条 · 日数余量](条文补录001.lean#L250) · [第 17 条 · 期限余量](数值规则.lean#L55) · [第 18 条 · 义务](行为规范001.lean#L93) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 20 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L11) · [21](朔州市养犬管理条例.lean#L11) · [22](朔州市养犬管理条例.lean#L36) · [第 23 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 24 条 · 禁令和义务分句分别核对](条文补录10301.lean#L28) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 26 条 · 条件义务](条文补录401.lean#L106) · [第 27 条 · 条件义务](条文补录401.lean#L119) · [第 28 条 · 条件义务](条文补录401.lean#L132) · [第 29 条 · 并列义务](条文补录401.lean#L145) · [第 30 条 · 并列分句核对义务与禁止](条文补录16501.lean#L12) · [第 31 条 · 日数余量](条文补录001.lean#L264) · [第 32 条 · 机构身份与应办事项记录](条文补录14801.lean#L10) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 36 条 · 单项政策用词核对](条文补录14802.lean#L10) · [第 39 条 · 责任转致核对](条文补录3301.lean#L26) · [第 40 条 · 罚款上限](条文补录101.lean#L127) · [第 41 条 · 罚款区间](条文补录001.lean#L280) · [第 42 条 · 罚款上限](条文补录101.lean#L141) · [第 43 条 · 罚款上限](条文补录101.lean#L152) · [第 44 条 · 罚款上限](条文补录101.lean#L163) · [第 45 条 · 任一情形](条文补录001.lean#L293) · [第 46 条 · 罚款上限](条文补录101.lean#L174) · [第 47 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 48 条 · 罚款上限](条文补录101.lean#L188) · [第 49 条 · 罚款区间](条文补录001.lean#L308) · [第 50 条 · 任一情形](条文补录001.lean#L321) · [第 51 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 53 条 · 罚款上限](条文补录101.lean#L199) · [第 54 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 55 条 · 施行日](条文补录14201.lean#L48) |
+| [朔州市养犬管理条例](原文/朔州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181799df6140179acff5c182001) | 55 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 4 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 7 条 · 分句条件义务](条文补录601.lean#L118) · [8](朔州市养犬管理条例.lean#L69) · [9](朔州市养犬管理条例.lean#L90) · [第 10 条 · 日数余量](条文补录001.lean#L223) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 13 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 14 条 · 工作日数余量](条文补录001.lean#L237) · [第 15 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 16 条 · 日数余量](条文补录001.lean#L250) · [第 17 条 · 期限余量](数值规则.lean#L55) · [第 18 条 · 义务](行为规范001.lean#L93) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 20 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L11) · [21](朔州市养犬管理条例.lean#L11) · [22](朔州市养犬管理条例.lean#L36) · [第 23 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 24 条 · 禁令和义务分句分别核对](条文补录10301.lean#L28) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 26 条 · 条件义务](条文补录401.lean#L106) · [第 27 条 · 条件义务](条文补录401.lean#L119) · [第 28 条 · 条件义务](条文补录401.lean#L132) · [第 29 条 · 并列义务](条文补录401.lean#L145) · [第 30 条 · 并列分句核对义务与禁止](条文补录16501.lean#L12) · [第 31 条 · 日数余量](条文补录001.lean#L264) · [第 32 条 · 机构身份与应办事项记录](条文补录14801.lean#L10) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [34](朔州市养犬管理条例.lean#L105) · [35](朔州市养犬管理条例.lean#L119) · [第 36 条 · 单项政策用词核对](条文补录14802.lean#L10) · [37](朔州市养犬管理条例.lean#L135) · [38](朔州市养犬管理条例.lean#L149) · [第 39 条 · 责任转致核对](条文补录3301.lean#L26) · [第 40 条 · 罚款上限](条文补录101.lean#L127) · [第 41 条 · 罚款区间](条文补录001.lean#L280) · [第 42 条 · 罚款上限](条文补录101.lean#L141) · [第 43 条 · 罚款上限](条文补录101.lean#L152) · [第 44 条 · 罚款上限](条文补录101.lean#L163) · [第 45 条 · 任一情形](条文补录001.lean#L293) · [第 46 条 · 罚款上限](条文补录101.lean#L174) · [第 47 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 48 条 · 罚款上限](条文补录101.lean#L188) · [第 49 条 · 罚款区间](条文补录001.lean#L308) · [第 50 条 · 任一情形](条文补录001.lean#L321) · [第 51 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [52](朔州市养犬管理条例.lean#L163) · [第 53 条 · 罚款上限](条文补录101.lean#L199) · [第 54 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 55 条 · 施行日](条文补录14201.lean#L48) |
 | [朔州市农村自建房管理条例](原文/朔州市农村自建房管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fc0f3b7017fd8b6e2971b3e) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 并列三项任务](条文补录1101.lean#L13) · [第 4 条 · 职责分工事项](条文补录801.lean#L26) · [第 5 条 · 层级职责核对](条文补录4701.lean#L13) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 规划方案核对](条文补录1401.lean#L39) · [第 8 条 · 条件义务](条文补录401.lean#L158) · [第 9 条 · 办理程度核对](条文补录2501.lean#L39) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 11 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 12 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 13 条 · 义务](行为规范001.lean#L16) · [第 14 条 · 层级履行核对](条文补录4701.lean#L28) · [15](朔州市农村自建房管理条例.lean#L11) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 17 条 · 义务限定核对·实施方](条文补录10001.lean#L33) · [18](朔州市农村自建房管理条例.lean#L33) · [第 19 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 20 条 · 并列行为核对](条文补录2301.lean#L54) · [第 22 条 · 事项发生阶段核对](条文补录7001.lean#L41) · [第 23 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 24 条 · 并列行为核对](条文补录2301.lean#L68) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 26 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 27 条 · 责任转致核对](条文补录3301.lean#L40) · [第 28 条 · 施行日](条文补录14201.lean#L62) |
 | [朔州市固体废物污染环境防治条例](原文/朔州市固体废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd98625018046207c743594) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 6 条 · 鼓励事项](条文补录1501.lean#L26) · [第 7 条 · 义务](行为规范001.lean#L23) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 10 条 · 义务](行为规范001.lean#L27) · [第 11 条 · 并列三项任务](条文补录1101.lean#L26) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L65) · [14](朔州市固体废物污染环境防治条例.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L31) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 18 条 · 义务](行为规范001.lean#L35) · [第 19 条 · 条件义务](条文补录401.lean#L171) · [第 20 条 · 义务](行为规范001.lean#L39) · [第 21 条 · 鼓励事项](条文补录1501.lean#L54) · [第 22 条 · 鼓励事项](条文补录1501.lean#L68) · [第 23 条 · 明示途径核对](条文补录2701.lean#L38) · [24](朔州市固体废物污染环境防治条例.lean#L42) · [第 25 条 · 层级职责核对](条文补录4701.lean#L43) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 29 条 · 另有约定例外核对](条文补录8001.lean#L11) · [第 30 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 31 条 · 责任转致核对](条文补录3301.lean#L54) · [第 32 条 · 倍数罚款](条文补录101.lean#L210) · [第 33 条 · 条件义务](条文补录401.lean#L184) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 35 条 · 施行日](条文补录14201.lean#L76) |
 | [朔州市地方立法条例](原文/朔州市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019305a3e2707810) | 75 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 9 条 · 义务](行为规范001.lean#L100) · [第 10 条 · 按项核对办理要求](条文补录14202.lean#L29) · [第 11 条 · 可选行为及其限定核对](条文补录7601.lean#L60) · [第 12 条 · 条件义务](条文补录401.lean#L197) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [14](朔州市地方立法条例.lean#L11) · [第 15 条 · 直接负责事项](条文补录801.lean#L41) · [第 16 条 · 义务](行为规范001.lean#L104) · [第 17 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 18 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 19 条 · 明确事项核对](条文补录3001.lean#L90) · [第 20 条 · 组织实施主体](条文补录2201.lean#L103) · [第 21 条 · 行动时效性核对](条文补录2501.lean#L52) · [第 22 条 · 征求职责核对](条文补录2801.lean#L52) · [第 23 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 24 条 · 并列行为核对](条文补录2301.lean#L82) · [第 25 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 29 条 · 主体许可行为](条文补录901.lean#L116) · [第 30 条 · 派员职责核对](条文补录2801.lean#L65) · [第 31 条 · 过半数](条文补录101.lean#L224) · [第 32 条 · 议程及表决前阶段核对](条文补录5101.lean#L26) · [第 33 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 34 条 · 可选程序对象核对](条文补录2901.lean#L68) · [第 35 条 · 可选申请及提议](条文补录3101.lean#L152) · [第 36 条 · 条件义务](条文补录401.lean#L210) · [第 37 条 · 日数余量](条文补录001.lean#L336) · [第 38 条 · 报告报送要求](条文补录2401.lean#L102) · [第 39 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 40 条 · 可选申请及提议](条文补录3101.lean#L166) · [41](朔州市地方立法条例.lean#L31) · [第 42 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 44 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 45 条 · 事项发生阶段核对](条文补录7001.lean#L56) · [第 46 条 · 邀请职责核对](条文补录2801.lean#L78) · [第 47 条 · 数量下限](条文补录101.lean#L238) · [第 48 条 · 条件义务](条文补录401.lean#L223) · [第 49 条 · 可选事项正反记录核对](条文补录9701.lean#L92) · [第 50 条 · 条件义务](条文补录401.lean#L236) · [第 51 条 · 过半数](条文补录101.lean#L250) · [第 52 条 · 可选决策程序](条文补录3101.lean#L180) · [第 53 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 54 条 · 暂缓表决记录](条文补录9901.lean#L107) · [第 55 条 · 完整前件与指定办理分支](条文补录13201.lean#L11) · [第 56 条 · 义务和选项分句分别核对](条文补录10301.lean#L44) · [第 57 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 58 条 · 阶段义务](条文补录501.lean#L67) · [第 59 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L10) · [第 60 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 61 条 · 日数余量](条文补录001.lean#L350) · [第 62 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 63 条 · 期限余量](数值规则.lean#L68) · [第 64 条 · 提请决定与决定记录](条文补录11601.lean#L30) · [第 65 条 · 分句条件义务](条文补录601.lean#L144) · [第 66 条 · 数量下限](条文补录101.lean#L263) · [第 67 条 · 明示记载内容核对](条文补录3001.lean#L103) · [第 68 条 · 及时办理](条文补录1201.lean#L78) · [第 69 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 70 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 71 条 · 日数余量](条文补录001.lean#L365) · [第 72 条 · 所据情况和办理记录](条文补录10901.lean#L63) · [第 73 条 · 义务](行为规范001.lean#L108) · [第 74 条 · 条件义务](条文补录401.lean#L249) · [第 75 条 · 施行日](条文补录14201.lean#L90) |
@@ -1288,7 +1659,7 @@ example : groundwaterExtractionAllowed false 9 10 = false := by decide
 | [朔州市文明行为促进条例](原文/朔州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b807701798cd88f166c50) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 地域和事项](条文补录301.lean#L208) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 7 条 · 办理程度核对](条文补录2501.lean#L91) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 9 条 · 分项义务](条文补录301.lean#L224) · [第 10 条 · 分项义务](条文补录301.lean#L245) · [第 11 条 · 分项义务](条文补录301.lean#L266) · [第 12 条 · 分项义务](条文补录301.lean#L290) · [第 13 条 · 分项义务](条文补录301.lean#L310) · [第 14 条 · 分项义务](条文补录301.lean#L329) · [第 15 条 · 分项义务](条文补录301.lean#L350) · [第 16 条 · 鼓励事项](条文补录1501.lean#L138) · [第 17 条 · 禁止行为](条文补录001.lean#L463) · [第 18 条 · 禁止行为](条文补录001.lean#L481) · [第 19 条 · 禁止行为](条文补录001.lean#L497) · [第 20 条 · 禁止行为](条文补录001.lean#L514) · [第 21 条 · 条件义务](条文补录401.lean#L301) · [22](朔州市文明行为促进条例.lean#L11) · [第 23 条 · 主体权利行使](条文补录901.lean#L129) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [28](朔州市文明行为促进条例.lean#L25) · [第 29 条 · 责任转致核对](条文补录3301.lean#L124) · [第 30 条 · 罚款区间](数值规则.lean#L110) · [第 31 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 32 条 · 法律法规转致](条文补录1001.lean#L104) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 34 条 · 施行日](条文补录14201.lean#L121) |
 | [朔州市桑干河流域生态修复与保护条例](原文/朔州市桑干河流域生态修复与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b5001882ca856da3bc5) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L369) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 7 条 · 并列两项任务](条文补录1101.lean#L117) · [8](朔州市桑干河流域生态修复与保护条例.lean#L11) · [第 9 条 · 条件义务](条文补录401.lean#L314) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 11 条 · 义务](行为规范001.lean#L187) · [第 12 条 · 并列义务](条文补录401.lean#L327) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 14 条 · 明示办理依据和办理记录](条文补录10901.lean#L80) · [第 15 条 · 义务](行为规范001.lean#L191) · [第 16 条 · 义务](行为规范001.lean#L195) · [第 17 条 · 义务](行为规范001.lean#L199) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 19 条 · 义务](行为规范001.lean#L203) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 22 条 · 鼓励事项](条文补录1501.lean#L152) · [第 23 条 · 推进职责核对](条文补录2801.lean#L104) · [第 24 条 · 明示途径核对](条文补录2701.lean#L51) · [第 25 条 · 加强工作](条文补录1701.lean#L38) · [第 26 条 · 加强工作](条文补录1701.lean#L51) · [第 27 条 · 鼓励事项](条文补录1501.lean#L166) · [第 28 条 · 并列三项任务](条文补录1101.lean#L130) · [第 29 条 · 统筹职责核对](条文补录2801.lean#L117) · [第 30 条 · 并列原则核对](条文补录1401.lean#L65) · [第 31 条 · 并列行为核对](条文补录2301.lean#L124) · [第 32 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 33 条 · 会同办理](条文补录1201.lean#L143) · [第 34 条 · 明示途径核对](条文补录2701.lean#L64) · [第 35 条 · 义务](行为规范001.lean#L207) · [第 36 条 · 清单禁止适用](条文补录2001.lean#L55) · [第 37 条 · 分句条件义务](条文补录601.lean#L248) · [第 38 条 · 征求职责核对](条文补录2801.lean#L130) · [第 39 条 · 并列三项任务](条文补录1101.lean#L143) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L77) · [41](朔州市桑干河流域生态修复与保护条例.lean#L26) · [第 42 条 · 并列义务](条文补录401.lean#L340) · [第 43 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 44 条 · 义务](行为规范001.lean#L211) · [第 45 条 · 并列三项任务](条文补录1101.lean#L156) · [第 46 条 · 分句条件义务](条文补录601.lean#L261) · [第 47 条 · 周期办理](条文补录1201.lean#L156) · [第 48 条 · 责任转致核对](条文补录3301.lean#L138) · [第 49 条 · 罚款区间](数值规则.lean#L124) · [第 50 条 · 罚款区间](条文补录001.lean#L530) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 52 条 · 施行日](条文补录14201.lean#L135) |
 | [朔州市森林资源管理条例](原文/朔州市森林资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f93adeb636d5e) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 8 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 9 条 · 层级权限核对](条文补录4701.lean#L58) · [第 10 条 · 按属地及机关层级核对办理主体](条文补录25301.lean#L10) · [第 11 条 · 并列两项任务](条文补录1101.lean#L169) · [第 12 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L41) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 14 条 · 分句条件义务](条文补录601.lean#L274) · [第 15 条 · 数量上限](条文补录101.lean#L274) · [第 16 条 · 擅自行为限制](条文补录14803.lean#L13) · [第 17 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 18 条 · 直接负责事项](条文补录801.lean#L116) · [第 19 条 · 层级履行核对](条文补录4701.lean#L73) · [第 20 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 22 条 · 并列两项任务](条文补录1101.lean#L182) · [23](朔州市森林资源管理条例.lean#L11) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 25 条 · 义务](行为规范001.lean#L218) · [第 26 条 · 办理程度核对](条文补录2501.lean#L143) · [第 27 条 · 规定要求核对](条文补录1401.lean#L78) · [第 30 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L28) · [第 31 条 · 另有规定转致核对](条文补录3301.lean#L152) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 33 条 · 阶段义务](条文补录501.lean#L80) · [第 35 条 · 任一情形](条文补录001.lean#L543) · [第 36 条 · 期限余量](数值规则.lean#L139) · [第 37 条 · 义务](行为规范001.lean#L222) · [第 38 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 39 条 · 责任转致核对](条文补录3301.lean#L166) · [第 40 条 · 责令事项核对](条文补录2601.lean#L26) · [第 41 条 · 倍数罚款](条文补录101.lean#L286) · [42](朔州市森林资源管理条例.lean#L28) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 44 条 · 施行日](条文补录001.lean#L560) |
-| [朔州市湿地公园保护条例](原文/朔州市湿地公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fbb5c82017fd8c3049a57b4) | 32 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 并列原则核对](条文补录1401.lean#L91) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 逐项分工核对](条文补录4301.lean#L60) · [第 7 条 · 并列两项任务](条文补录1101.lean#L195) · [第 8 条 · 表彰适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 12 条 · 会同分工核对](条文补录4401.lean#L28) · [第 13 条 · 规划方案核对](条文补录1401.lean#L104) · [第 15 条 · 并列两项任务](条文补录1101.lean#L208) · [第 16 条 · 义务](行为规范001.lean#L46) · [第 17 条 · 及时办理](条文补录1201.lean#L182) · [第 18 条 · 加强工作](条文补录1701.lean#L64) · [第 19 条 · 普遍禁止](条文补录701.lean#L92) · [第 20 条 · 分句条件义务](条文补录601.lean#L287) · [第 22 条 · 协调关系核对](条文补录2701.lean#L90) · [23](朔州市湿地公园保护条例.lean#L11) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 25 条 · 加强工作](条文补录1701.lean#L77) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L130) · [27](朔州市湿地公园保护条例.lean#L44) · [第 28 条 · 责任转致核对](条文补录3301.lean#L180) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 30 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 32 条 · 施行日](条文补录14201.lean#L149) |
+| [朔州市湿地公园保护条例](原文/朔州市湿地公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fbb5c82017fd8c3049a57b4) | 32 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 并列原则核对](条文补录1401.lean#L91) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 逐项分工核对](条文补录4301.lean#L60) · [第 7 条 · 并列两项任务](条文补录1101.lean#L195) · [第 8 条 · 表彰适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 12 条 · 会同分工核对](条文补录4401.lean#L28) · [第 13 条 · 规划方案核对](条文补录1401.lean#L104) · [14](朔州市湿地公园保护条例.lean#L71) · [第 15 条 · 并列两项任务](条文补录1101.lean#L208) · [第 16 条 · 义务](行为规范001.lean#L46) · [第 17 条 · 及时办理](条文补录1201.lean#L182) · [第 18 条 · 加强工作](条文补录1701.lean#L64) · [第 19 条 · 普遍禁止](条文补录701.lean#L92) · [第 20 条 · 分句条件义务](条文补录601.lean#L287) · [21](朔州市湿地公园保护条例.lean#L97) · [第 22 条 · 协调关系核对](条文补录2701.lean#L90) · [23](朔州市湿地公园保护条例.lean#L11) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 25 条 · 加强工作](条文补录1701.lean#L77) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L130) · [27](朔州市湿地公园保护条例.lean#L44) · [第 28 条 · 责任转致核对](条文补录3301.lean#L180) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 30 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 32 条 · 施行日](条文补录14201.lean#L149) |
 | [朔州市电动自行车管理条例](原文/朔州市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e757ac01781b0c8c8e35cf) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L386) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L90) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 并列义务](条文补录401.lean#L353) · [第 7 条 · 明示途径核对](条文补录2701.lean#L103) · [第 8 条 · 义务](行为规范001.lean#L229) · [第 9 条 · 标准规范核对](条文补录1401.lean#L117) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 11 条 · 分项禁止](条文补录301.lean#L402) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 13 条 · 直接负责事项](条文补录801.lean#L161) · [第 14 条 · 期限余量](数值规则.lean#L153) · [第 15 条 · 分句条件义务](条文补录601.lean#L300) · [第 16 条 · 前件合读与禁止行为](条文补录15301.lean#L101) · [第 17 条 · 日数余量](条文补录001.lean#L573) · [18](朔州市电动自行车管理条例.lean#L11) · [第 19 条 · 任一情形](条文补录001.lean#L586) · [第 20 条 · 前件和对应事项之事实前提](条文补录19501.lean#L80) · [第 21 条 · 主体许可行为](条文补录901.lean#L142) · [第 22 条 · 义务](行为规范001.lean#L233) · [第 23 条 · 明示必要前提与行为顺序](条文补录23301.lean#L8) · [第 24 条 · 分项义务](条文补录301.lean#L422) · [第 25 条 · 禁止行为](条文补录001.lean#L602) · [26](朔州市电动自行车管理条例.lean#L34) · [第 27 条 · 条件义务](条文补录401.lean#L366) · [第 28 条 · 按项核对政策支持](条文补录14202.lean#L46) · [第 29 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 30 条 · 义务](行为规范001.lean#L237) · [第 31 条 · 义务](行为规范001.lean#L241) · [第 32 条 · 禁止行为](条文补录001.lean#L626) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 34 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L45) · [第 35 条 · 任一情形](条文补录001.lean#L646) · [第 36 条 · 任一情形](条文补录001.lean#L665) · [第 37 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L63) · [第 38 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 39 条 · 当场办理](条文补录1201.lean#L195) · [第 40 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [第 41 条 · 施行日](条文补录27401.lean#L14) |
 | [朔州市神头泉域水资源保护条例](原文/朔州市神头泉域水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199614c1a01997fdb1299598e) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L248) · [第 8 条 · 并列三项任务](条文补录1101.lean#L221) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L208) · [第 11 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 12 条 · 会同办理](条文补录1201.lean#L221) · [第 13 条 · 义务](行为规范001.lean#L252) · [第 14 条 · 分项禁止](条文补录301.lean#L446) · [第 15 条 · 分项义务](条文补录301.lean#L472) · [第 16 条 · 加强工作](条文补录1701.lean#L116) · [第 17 条 · 标准规范核对](条文补录1401.lean#L143) · [18](朔州市神头泉域水资源保护条例.lean#L11) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 20 条 · 加强工作](条文补录1701.lean#L129) · [21](朔州市神头泉域水资源保护条例.lean#L28) · [第 22 条 · 职责分工事项](条文补录801.lean#L191) · [第 23 条 · 普遍禁止](条文补录701.lean#L105) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 26 条 · 任一情形](条文补录001.lean#L683) · [第 27 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 28 条 · 及时办理](条文补录1201.lean#L234) · [第 29 条 · 普遍禁止](条文补录701.lean#L118) · [第 30 条 · 条件义务](条文补录401.lean#L379) · [第 31 条 · 条件义务](条文补录401.lean#L392) · [第 32 条 · 在字限定与同案行为核对](条文补录8101.lean#L71) · [第 33 条 · 规定要求核对](条文补录1401.lean#L156) · [第 34 条 · 并列行为核对](条文补录2301.lean#L138) · [第 35 条 · 责任转致核对](条文补录3301.lean#L194) · [第 36 条 · 罚款区间](数值规则.lean#L169) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 38 条 · 明示办理依据和办理记录](条文补录10901.lean#L97) · [第 39 条 · 施行日](条文补录14201.lean#L163) |
 | [朔州市长城及古堡保护条例](原文/朔州市长城及古堡保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f93c6b9480c55) | 28 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L492) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 决定审批主体](条文补录2201.lean#L116) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 7 条 · 鼓励事项](条文补录1501.lean#L180) · [第 8 条 · 组织及个人监督权核对](条文补录4001.lean#L41) · [第 9 条 · 并列义务](条文补录401.lean#L405) · [第 10 条 · 条件下的义务与禁止](条文补录601.lean#L313) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 12 条 · 可选委托、授权及邀请](条文补录3101.lean#L208) · [第 13 条 · 层级履行核对](条文补录4701.lean#L88) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 15 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L194) · [第 17 条 · 同案履行及禁止核对](条文补录6001.lean#L85) · [18](朔州市长城及古堡保护条例.lean#L11) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 20 条 · 与字限定与同案行为核对](条文补录8101.lean#L86) · [第 21 条 · 立即办理](条文补录1201.lean#L247) · [第 22 条 · 义务接收对象核对](条文补录2901.lean#L82) · [第 23 条 · 制定文件](条文补录1601.lean#L181) · [第 24 条 · 周期办理](条文补录1201.lean#L260) · [第 25 条 · 如实提供](条文补录1201.lean#L273) · [第 26 条 · 责任转致核对](条文补录3301.lean#L208) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 28 条 · 施行日](条文补录001.lean#L701) |

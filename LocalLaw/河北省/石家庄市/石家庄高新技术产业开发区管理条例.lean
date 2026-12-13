@@ -49,3 +49,35 @@ example : budgetReviewStepsMet true true true = true := by decide
 example : budgetReviewStepsMet true true false = false := by decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄高新技术产业开发区管理条例»
+
+
+/- 《石家庄高新技术产业开发区管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2026-04-07，施行日 2026-05-01
+https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d906f2fc14afc
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄高新技术产业开发区管理条例».Extra5
+
+/- 原文
+第五条　高新区重点发展人工智能、新一代通信、生物技术、化工新材料等产业，培育壮大新技术、新产品、新业态、新模式，推动数字产业化发展，推动物联网、大数据、人工智能、虚拟现实等技术应用，促进产业向智能化、高端化、绿色化发展。
+-/
+
+/- 数字产业化及明确列举的数字技术应用。推动数字产业化发展，推动物联网、大数据、人工智能、虚拟现实等技术应用 -/
+inductive DigitalTechnology where
+  | ai | nextGenerationCommunications | internetOfThings | bigData | virtualReality | other
+
+def listedDigitalIndustryPriority : DigitalTechnology → Bool
+  | .ai | .nextGenerationCommunications => true
+  | _ => false
+
+def listedDigitalApplication : DigitalTechnology → Bool
+  | .internetOfThings | .bigData | .ai | .virtualReality => true
+  | _ => false
+
+theorem ai_is_both_industry_priority_and_application :
+    listedDigitalIndustryPriority .ai = true ∧ listedDigitalApplication .ai = true := by decide
+
+example : listedDigitalApplication .virtualReality = true := by decide
+example : listedDigitalIndustryPriority .virtualReality = false := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄高新技术产业开发区管理条例».Extra5

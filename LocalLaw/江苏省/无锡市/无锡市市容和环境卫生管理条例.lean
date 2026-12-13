@@ -49,3 +49,39 @@ example : outdoorArrangementComplete true true true true = true := by decide
 example : outdoorArrangementComplete true false true true = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市市容和环境卫生管理条例»
+
+
+/- 《无锡市市容和环境卫生管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0805fab9270b9
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市市容和环境卫生管理条例».Extra3
+
+/- 原文
+第三条　市容环卫管理工作坚持以人为本、城乡统筹、绿色低碳、共治共享的理念，遵循统一领导、分级负责、属地管理、公众参与、社会监督的原则。
+-/
+
+/- 市容环卫管理理念和原则。分别登记四项管理理念和五项工作原则。将公众参与作为原则，将共治共享作为理念。 -/
+inductive ManagementValue where
+  | peopleCentered | urbanRuralCoordination | greenLowCarbon | sharedGovernance
+  | unifiedLeadership | tieredResponsibility | territorialManagement
+  | publicParticipation | societalOversight
+  deriving DecidableEq
+
+def managementConcepts : List ManagementValue :=
+  [.peopleCentered, .urbanRuralCoordination, .greenLowCarbon, .sharedGovernance]
+
+def managementPrinciples : List ManagementValue :=
+  [.unifiedLeadership, .tieredResponsibility, .territorialManagement,
+   .publicParticipation, .societalOversight]
+
+theorem participationAndSharedGovernance :
+    ManagementValue.publicParticipation ∈ managementPrinciples ∧
+    ManagementValue.sharedGovernance ∈ managementConcepts := by
+  decide
+
+example : ManagementValue.greenLowCarbon ∈ managementConcepts := by decide
+example : ManagementValue.greenLowCarbon ∉ managementPrinciples := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市市容和环境卫生管理条例».Extra3

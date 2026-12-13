@@ -43,3 +43,38 @@ example : activityRequirements true false false true true true = false := by dec
 example : activityRequirements false true true true true false = false := by decide
 
 end LocalLaw.«山西省».«晋中市».«晋中市左权县红色文化遗址保护利用条例»
+
+
+/- 《晋中市左权县红色文化遗址保护利用条例》
+晋中市人民代表大会常务委员会 · 索引公布日 2024-10-10，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f09310193059e4bd477d6
+-/
+
+namespace LocalLaw.«山西省».«晋中市».«晋中市左权县红色文化遗址保护利用条例».Extra3
+
+/- 原文
+第三条　本条例所称红色文化遗址，是指左权县（以下简称“县”）遗存的下列反映中国共产党领导中国各族人民进行新民主主义革命，具有历史价值、教育意义、纪念意义的遗址、旧址和纪念设施等：
+（一）八路军前方总部、八路军129师司令部、晋冀鲁豫边区临时参议会、苏亭战斗等重要机构、重要会议、重大战役、重要战斗或者其他重要事件的遗址、旧址；
+（二）丰婆峪邓小平路居、武军寺彭德怀旧居、西河头彭真旧居等故居、旧居、活动地、墓地；
+（三）左权将军殉难处、左权烈士陵园、西山太行新闻烈士纪念碑等烈士陵园和纪念堂馆、纪念碑亭、纪念雕塑、纪念塔祠等纪念设施；
+（四）反映新民主主义革命的其他遗址、旧址和纪念设施等。
+-/
+
+/- 县内红色文化遗址定义。县内遗存具备法定历史关联、历史价值、教育意义、纪念意义并属于所列类别。 -/
+inductive HeritageKind where
+  | institutionOrEvent | residenceActivityOrBurial | memorial | otherRevolutionarySite | unrelated
+
+def isRedHeritage (inCounty historicalConnection historicalValue educational commemorative : Bool)
+    (kind : HeritageKind) : Bool :=
+  inCounty && historicalConnection && historicalValue && educational && commemorative &&
+    (match kind with
+      | .unrelated => false
+      | _ => true)
+
+theorem outsideCountyExcluded (connection value educational commemorative : Bool)
+    (kind : HeritageKind) :
+    isRedHeritage false connection value educational commemorative kind = false := by rfl
+example : isRedHeritage true true true true true .memorial = true := by decide
+example : isRedHeritage true true true false true .residenceActivityOrBurial = false := by decide
+
+end LocalLaw.«山西省».«晋中市».«晋中市左权县红色文化遗址保护利用条例».Extra3

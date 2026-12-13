@@ -66,3 +66,27 @@ example : article22ChargeByThreeMonthAverage true true false true = false := by 
 example : article22ChargeByThreeMonthAverage false false true false = false := by decide
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市城市供水用水管理条例»
+
+
+/- 《邯郸市城市供水用水管理条例》
+邯郸市人民代表大会常务委员会 · 索引公布日 2018-04-12，施行日 2018-05-01
+https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f498d56872c86
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市城市供水用水管理条例».Extra10
+
+/- 原文
+第十条　新安装或者维修后的供水管道及设备，应当进行清洗和消毒，经检验水质合格后，方可供水。
+-/
+
+/- 仅表示新装或维修后供水的检验合格前提。新装或者维修后，水质检验合格是恢复或开始供水的必要条件，其他法定前提由参数表示。 -/
+def supplyConditionsMet (newlyInstalled repaired passedTest otherConditions : Bool) : Bool :=
+  !(newlyInstalled || repaired) || (passedTest && otherConditions)
+
+theorem supply_requires_passing_test (otherConditions : Bool) :
+    supplyConditionsMet false true false otherConditions = false := rfl
+
+example : supplyConditionsMet true false true true = true := rfl
+example : supplyConditionsMet true false false true = false := rfl
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市城市供水用水管理条例».Extra10

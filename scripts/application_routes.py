@@ -149,6 +149,76 @@ def direct_select(text):
         z=direct_parse(q)
         if z:return [z[0],q,list(map(len,z[2:]))]
 
+DISTRICT_RULES={
+    '本市法规与规章的效力位阶':r'市地方性法规的效力高于市(?:人民)?政府规章。',
+    '本市两类规范的地域范围':r'市地方性法规和市人民政府规章，在本市行政区域内适用。',
+    '指定示范区按设区市参照执行':r'(?:济源产城融合示范区|郑州航空港经济综合实验区)(?:、(?:济源产城融合示范区|郑州航空港经济综合实验区))?参照设区的市(?:执行|适用)(?:本条例|本办法)?。',
+    '非家庭成员共同生活关系的参照条件':r'家庭成员以外，?(?:具有[监护抚养扶助寄同居照料、等关系且的]{2,44})?共同生活(?:关系)?的人员?之间实施的?暴力行为的?，参照本(?:条例|办法)(?:的有关|有关|的)?规定执行。',
+    '两类旅游客运的分别管理':r'定线旅游客运按照班车客运管理，非定线旅游客运按照包车客运管理。'}
+DISTRICT_KINDS=set(DISTRICT_RULES)
+KINDS.update(DISTRICT_KINDS)
+DISTRICT_INTRO='''import Std
+
+/- 限于原文明示的位阶比较、地域适用或分类分支。输入须对应同一地方、版本、主体及事项。
+   参照执行仅指此处列明的入口。共同生活和相应关系均按原文认定，不能从未命中推出其他条款不适用。
+   位阶比较不直接裁决具体争议，旅游客运分类不替代许可判断。 -/
+namespace LocalLaw.Supplement
+
+'''
+def district_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+。',x):
+        for kind,rx in DISTRICT_RULES.items():
+            if re.fullmatch(rx,q) and x.count(q)==1:return [kind,q,[len(q)]]
+def district_render(tag,kind,q):
+    assert re.fullmatch(DISTRICT_RULES[kind],q)
+    if kind=='本市法规与规章的效力位阶':
+        return f'''inductive Rank_{tag} where
+  | cityRegulation | governmentRule
+  deriving DecidableEq
+def higher_{tag} (sameCity : Bool) (x y : Rank_{tag}) : Bool :=
+  sameCity && x == .cityRegulation && y == .governmentRule
+theorem rule_{tag} (c : Bool) (x y : Rank_{tag}) :
+    higher_{tag} c x y = true ↔ c = true ∧ x = .cityRegulation ∧ y = .governmentRule := by
+  simp [higher_{tag}, and_assoc]
+example : higher_{tag} true .cityRegulation .governmentRule = true := rfl
+example : higher_{tag} true .governmentRule .cityRegulation = false := rfl
+example : higher_{tag} false .cityRegulation .governmentRule = false := rfl'''
+    if kind=='非家庭成员共同生活关系的参照条件':
+        return f'''def reference_{tag} (member sharedLife relationshipConfirmed violentAct : Bool) : Bool :=
+  !member && sharedLife && relationshipConfirmed && violentAct
+theorem rule_{tag} (m s r v : Bool) :
+    reference_{tag} m s r v = true ↔ m = false ∧ s = true ∧ r = true ∧ v = true := by
+  simp [reference_{tag}, and_assoc]
+example : reference_{tag} false true true true = true := rfl
+example : reference_{tag} true true true true = false := rfl
+example : reference_{tag} false false true true = false := rfl
+example : reference_{tag} false true false true = false := rfl
+example : reference_{tag} false true true false = false := rfl'''
+    if kind=='两类旅游客运的分别管理':
+        return f'''def manage_{tag} (tourism fixedRoute : Bool) : Option String :=
+  if tourism then some (if fixedRoute then "班车客运" else "包车客运") else none
+theorem rule_{tag} (tourism fixedRoute : Bool) :
+    manage_{tag} tourism fixedRoute = some "班车客运" ↔ tourism = true ∧ fixedRoute = true := by
+  cases tourism <;> cases fixedRoute <;> decide
+example : manage_{tag} true true = some "班车客运" := rfl
+example : manage_{tag} true false = some "包车客运" := rfl
+example : manage_{tag} false false = none := rfl'''
+    local=kind=='本市两类规范的地域范围'
+    names=['市地方性法规','市人民政府规章'] if local else q.split('参照')[0].split('、')
+    choices='['+', '.join('"'+v+'"' for v in names)+']'
+    answer='在本市行政区域内适用' if local else '参照设区的市执行'
+    var='localSource' if local else 'district'
+    condition='insideCity' if local else 'matterCovered'
+    return f'''def route_{tag} ({var} : String) ({condition} : Bool) : Option String :=
+  if {var} ∈ {choices} ∧ {condition} = true then some "{answer}" else none
+theorem rule_{tag} (s : String) (ok : Bool) :
+    route_{tag} s ok = some "{answer}" ↔ s ∈ {choices} ∧ ok = true := by
+  simp [route_{tag}]
+example : route_{tag} "{names[0]}" true = some "{answer}" := by decide
+example : route_{tag} "{names[-1]}" false = none := by decide
+example : route_{tag} "未列举对象" true = none := by decide'''
+
 INTRO='''import LocalLaw.ApplicationRoutes
 
 /- 仅核对该分句指定的适用方式。先核实主体、事项、完整地域、版本、其他前提及例外。
@@ -162,6 +232,7 @@ open LocalLaw.ApplicationRoutes
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in DISTRICT_KINDS:return district_render(tag,kind,quote)
     label,code,area,matter,_,_,_,doc,extent,act=direct_parse(quote) if kind in DIRECT_KINDS else scope_parse(quote) if kind in SCOPE_KINDS else route_parse(quote) if kind in ROUTE_KINDS else parse(quote)
     assert kind==label
     region='some "'+area+'"' if area else 'none'

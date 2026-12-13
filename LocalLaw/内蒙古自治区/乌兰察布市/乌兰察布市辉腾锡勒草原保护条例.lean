@@ -52,3 +52,30 @@ example : unauthorizedOffRoadProhibited true true false = false := by decide
 example : unauthorizedOffRoadProhibited true false true = false := by decide
 
 end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市辉腾锡勒草原保护条例»
+
+
+/- 《乌兰察布市辉腾锡勒草原保护条例》
+乌兰察布市人民代表大会常务委员会 · 索引公布日 2025-08-08，施行日 2025-08-08
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cf58c9544d88
+-/
+
+namespace LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市辉腾锡勒草原保护条例».Extra2
+
+/- 原文
+第二条　本条例所指的辉腾锡勒草原，位于乌兰察布市察右中旗南部、察右后旗西南、卓资县北端，地理坐标东经112°26′29″至东经112°43′08″，北纬41°03′37″至北纬41°12′25″，面积235.01平方公里。
+-/
+
+/- 坐标范围与档案面积。以东经和北纬的秒数表达坐标区间，面积以百分之一平方公里计 -/
+def prairieCoordinateWindow (east north : Nat) : Bool :=
+  decide (404789 ≤ east ∧ east ≤ 405788 ∧ 147817 ≤ north ∧ north ≤ 148345)
+
+def prairieAreaHundredthsSqKm : Nat := 23501
+
+theorem prairieCoordinateCorners :
+    prairieCoordinateWindow 404789 147817 = true ∧
+    prairieCoordinateWindow 405788 148345 = true := by decide
+
+example : prairieCoordinateWindow 405000 148000 = true := by decide
+example : prairieCoordinateWindow 404788 148000 = false := by decide
+
+end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市辉腾锡勒草原保护条例».Extra2

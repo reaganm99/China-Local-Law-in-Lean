@@ -62,3 +62,30 @@ example : ¬ entryPenaltyAllowed .otherProhibitedDriver (.fine 50) := by
   decide
 
 end LocalLaw.«江苏省».«宿迁市».«宿迁市城市快速路管理条例»
+
+
+/- 《宿迁市城市快速路管理条例》
+宿迁市人民代表大会常务委员会 · 索引公布日 2025-06-09，施行日 2025-12-01
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197c4c5949b12ad
+-/
+
+namespace LocalLaw.«江苏省».«宿迁市».«宿迁市城市快速路管理条例».Extra9
+
+/- 原文
+第九条　城市快速路的养护、维修单位，应当严格按照国家和省相关技术规范和操作规程，定期对城市快速路进行养护、维修，及时消除安全隐患，确保养护、维修工程质量。
+-/
+
+/- 城市快速路养护维修单位的履责要求。养护维修单位须遵守国家和省有关规范规程，定期养护维修，及时消除安全隐患并确保工程质量。 -/
+def expresswayMaintenanceCompliant
+    (followsNationalRules followsProvincialRules hasPeriodicMaintenance
+      timelyRemovesHazards assuresWorkQuality : Bool) : Bool :=
+  followsNationalRules && followsProvincialRules && hasPeriodicMaintenance &&
+    timelyRemovesHazards && assuresWorkQuality
+
+theorem periodicMaintenanceRequired :
+    expresswayMaintenanceCompliant true true false true true = false := by decide
+
+example : expresswayMaintenanceCompliant true true true true true = true := by decide
+example : expresswayMaintenanceCompliant true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«宿迁市».«宿迁市城市快速路管理条例».Extra9

@@ -92,3 +92,36 @@ example : pilotReplicationPermitted .otherLiaoningArea true false = false := by 
 example : pilotReplicationPermitted .outsideSpecifiedScope true true = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连保税区条例»
+
+
+/- 《大连保税区条例》
+大连市人民代表大会常务委员会 · 索引公布日 2024-04-12，施行日 2024-07-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa5875bc1351e
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连保税区条例».Extra2
+
+/- 原文
+第二条　经国务院批准设立的大连保税区（以下简称保税区）是海关监管下的综合性对外开放的特定经济区域，重点发展国际贸易、转口贸易、商品展示、信息咨询、国际中转、加工和仓储等业务。
+-/
+
+/- 保税区性质及发展重点。以国务院批准、海关监管及开放区域属性描述保税区，枚举明列发展重点。 -/
+structure BondedZoneStatus where
+  approvedByStateCouncil : Bool
+  underCustomsOversight : Bool
+  comprehensiveOpenSpecialEconomicArea : Bool
+def hasArticle2Status (z : BondedZoneStatus) : Bool :=
+  z.approvedByStateCouncil && z.underCustomsOversight && z.comprehensiveOpenSpecialEconomicArea
+inductive Business where
+  | internationalTrade | entrepotTrade | exhibition | informationConsulting
+  | internationalTransit | processing | storage | unlisted
+def namedPriority : Business → Bool
+  | .unlisted => false
+  | _ => true
+theorem tradeAndStorageAreNamedPriorities :
+    namedPriority .internationalTrade = true ∧ namedPriority .storage = true := by decide
+example : hasArticle2Status ⟨true, true, true⟩ = true := by decide
+example : hasArticle2Status ⟨true, false, true⟩ = false := by decide
+example : namedPriority .unlisted = false := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连保税区条例».Extra2

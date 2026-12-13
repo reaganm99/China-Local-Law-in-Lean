@@ -50,3 +50,73 @@ example : compliantLandscapeLighting true true true true true = true := by decid
 example : compliantLandscapeLighting true true true true false = false := by decide
 
 end LocalLaw.«浙江省».«台州市».«台州府城墙保护条例»
+
+
+/- 《台州府城墙保护条例》
+台州市人民代表大会常务委员会 · 索引公布日 2021-10-12，施行日 2021-10-12
+https://flk.npc.gov.cn/detail?id=ff8081817c92ddac017ca1a9c0b17707
+-/
+
+namespace LocalLaw.«浙江省».«台州市».«台州府城墙保护条例».Extra10
+
+/- 原文
+第十条　城墙保护范围内禁止下列行为：
+（一）擅自进行建设工程或者爆破、钻探、挖掘等作业；
+（二）存储、堆放易燃易爆物品；
+（三）从事可能造成城墙潮湿、高温、腐蚀等危害城墙安全的活动；
+（四）在城墙上架设、安装与城墙保护、合理利用无关的设备、装置；
+（五）在城墙上取砖、石以及其他构件；
+（六）擅自在城墙上打桩、挂线、凿孔；
+在城墙或者城墙保护标志上刻划、涂污、张贴、悬挂；
+（八）乱倒垃圾，乱扔废弃物；
+（九）法律、法规规定的其他禁止行为。
+-/
+
+/- 城墙保护范围内可独立形式化的行为禁令。城墙保护范围内禁止未经授权的普通建设工程。另禁止可能造成潮湿、高温或腐蚀等的活动、在城墙上安装无关设备或取走构件、在城墙或保护标志上刻划涂污张贴悬挂、乱倒垃圾或乱扔废弃物，以及其他法定禁止行为。 -/
+def protectedWallConductProhibited
+    (inProtectedArea harmfulToFabric unrelatedInstallation removal
+      markingOrPosting littering otherwiseProhibited : Bool) : Bool :=
+  inProtectedArea && (harmfulToFabric || unrelatedInstallation || removal ||
+    markingOrPosting || littering || otherwiseProhibited)
+
+theorem protectedWallConductProhibited_iff (inProtectedArea harmfulToFabric unrelatedInstallation
+    removal markingOrPosting littering otherwiseProhibited : Bool) :
+    protectedWallConductProhibited inProtectedArea harmfulToFabric unrelatedInstallation removal
+      markingOrPosting littering otherwiseProhibited = true ↔
+    inProtectedArea = true ∧ (harmfulToFabric = true ∨ unrelatedInstallation = true ∨
+      removal = true ∨ markingOrPosting = true ∨ littering = true ∨ otherwiseProhibited = true) := by
+  simp [protectedWallConductProhibited, Bool.and_eq_true, Bool.or_eq_true, or_assoc]
+
+example : protectedWallConductProhibited true false false true false false false = true := by decide
+example : protectedWallConductProhibited false false false true false false false = false := by decide
+example : protectedWallConductProhibited true false false false false false false = false := by decide
+
+def ordinaryWallConstructionProhibited (inProtectedArea projectWithoutAuthorization : Bool) : Bool :=
+  inProtectedArea && projectWithoutAuthorization
+
+theorem ordinaryWallConstructionProhibited_iff (inProtectedArea projectWithoutAuthorization : Bool) :
+    ordinaryWallConstructionProhibited inProtectedArea projectWithoutAuthorization = true ↔
+      inProtectedArea = true ∧ projectWithoutAuthorization = true := by
+  simp [ordinaryWallConstructionProhibited, Bool.and_eq_true]
+
+example : ordinaryWallConstructionProhibited true true = true := by decide
+example : ordinaryWallConstructionProhibited true false = false := by decide
+
+/- 原文
+第十一条　因城墙保护、防洪等特殊情况需要在城墙保护范围内进行工程建设或者爆破、钻探、挖掘等作业的，必须保证城墙的安全，符合文物保护和防洪要求，并严格按照法律、法规和国家有关规定办理审批手续。
+-/
+
+/- 保护范围内特殊需要项目的行政条件。保护范围内因特殊情况需要的项目应同时保证城墙安全、符合文物保护及防洪要求并依法办理审批手续。 -/
+def specialWorkConditions
+    (eligibleNeed wallSafe heritageCompliant floodCompliant approvalComplete : Bool) : Bool :=
+  eligibleNeed && wallSafe && heritageCompliant && floodCompliant && approvalComplete
+
+theorem noApprovalFailsSpecialWorkConditions (eligibleNeed wallSafe heritageCompliant
+    floodCompliant : Bool) :
+    specialWorkConditions eligibleNeed wallSafe heritageCompliant floodCompliant false = false := by
+  simp [specialWorkConditions]
+
+example : specialWorkConditions true true true true true = true := by decide
+example : specialWorkConditions true true true false true = false := by decide
+
+end LocalLaw.«浙江省».«台州市».«台州府城墙保护条例».Extra10

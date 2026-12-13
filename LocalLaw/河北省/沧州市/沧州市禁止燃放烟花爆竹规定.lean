@@ -55,3 +55,47 @@ example : rewardRequired true .pending = false := by decide
 example : rewardRequired false .confirmed = false := by decide
 
 end LocalLaw.«河北省».«沧州市».«沧州市禁止燃放烟花爆竹规定»
+
+
+/- 《沧州市禁止燃放烟花爆竹规定》
+沧州市人民代表大会常务委员会 · 索引公布日 2020-12-03，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817ac3a6dc017ac822c1c21987
+-/
+
+namespace LocalLaw.«河北省».«沧州市».«沧州市禁止燃放烟花爆竹规定».Extra4
+
+/- 原文
+第四条　本市行政区域内，下列地点禁止燃放烟花爆竹：
+（一）机关、事业单位办公场所；
+（二）文物保护单位、公共文化设施；
+（三）车站、码头、飞机场等交通枢纽，高速公路、隧道、高架路、立交桥，轨道交通设施以及铁路线路安全保护区内；
+（四）易燃易爆危险物品生产、储存场所；
+（五）输变电设施安全保护区内；
+（六）医疗机构、养老机构、幼儿园、学校、福利院、殡仪馆；
+（七）森林、公共绿地等重点防火区，大中型水库管理区、饮用水水源保护区；
+（八）商场、集贸市场、风景名胜区、公园等人员密集场所；
+（九）市、县级人民政府规定的其他地点。
+前款所列地点，市、县级人民政府应当组织设置禁止燃放烟花爆竹的统一警示标识，并做好安全提示和防范工作。
+-/
+
+/- 办公场所与公共文化设施的禁放规则及警示标识。机关和事业单位办公场所、文物保护单位和公共文化设施属于禁放地点；市、县级人民政府组织设置统一警示标识。 -/
+inductive Art4Site where
+  | governmentOffice | publicInstitutionOffice | protectedCulturalSite
+  | publicCultureFacility | other
+  deriving DecidableEq
+
+def art4ListedSite : Art4Site → Bool
+  | .governmentOffice | .publicInstitutionOffice
+  | .protectedCulturalSite | .publicCultureFacility => true
+  | .other => false
+
+def art4UniformSignDue (withinCity otherStatutorySite : Bool) (site : Art4Site) : Bool :=
+  withinCity && (art4ListedSite site || otherStatutorySite)
+
+theorem publicCultureSiteIsProhibited :
+    art4ListedSite .publicCultureFacility = true := rfl
+
+example : art4UniformSignDue true false .governmentOffice = true := rfl
+example : art4UniformSignDue false false .governmentOffice = false := rfl
+
+end LocalLaw.«河北省».«沧州市».«沧州市禁止燃放烟花爆竹规定».Extra4

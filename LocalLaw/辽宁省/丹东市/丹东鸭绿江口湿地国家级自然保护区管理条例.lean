@@ -29,3 +29,29 @@ example : inExperimentalZone true false true = false := by decide
 example : inExperimentalZone false false false = false := by decide
 
 end LocalLaw.«辽宁省».«丹东市».«丹东鸭绿江口湿地国家级自然保护区管理条例»
+
+
+/- 《丹东鸭绿江口湿地国家级自然保护区管理条例》
+丹东市人民代表大会常务委员会 · 索引公布日 2018-02-28，施行日 2018-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c501016482015f106a8e
+-/
+
+namespace LocalLaw.«辽宁省».«丹东市».«丹东鸭绿江口湿地国家级自然保护区管理条例».Extra14
+
+/- 原文
+第十四条　自然保护区管理机构应当根据自然保护区候鸟保护的需要，制定环境噪声控制标准和禁止使用声响装置区域，设立标志。
+-/
+
+/- 保护区管理机构的噪声管理事项。依据候鸟保护需要确定环境噪声控制标准及禁止使用声响装置的区域，并设置标志 -/
+def noiseManagementComplete (basedOnProtectionNeeds standardSet
+    deviceProhibitionAreaSet signsInstalled : Bool) : Bool :=
+  basedOnProtectionNeeds && standardSet && deviceProhibitionAreaSet && signsInstalled
+
+theorem noiseManagementRequiresSigns (needs standard area : Bool) :
+    noiseManagementComplete needs standard area false = false := by
+  simp [noiseManagementComplete]
+
+example : noiseManagementComplete true true true true = true := by decide
+example : noiseManagementComplete true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«丹东市».«丹东鸭绿江口湿地国家级自然保护区管理条例».Extra14

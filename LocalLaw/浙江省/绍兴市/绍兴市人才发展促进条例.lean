@@ -46,3 +46,27 @@ example : officialMayBeExempt true true true true false = true := by decide
 example : officialMayBeExempt true true true false false = false := by decide
 
 end LocalLaw.«浙江省».«绍兴市».«绍兴市人才发展促进条例»
+
+
+/- 《绍兴市人才发展促进条例》
+绍兴市人民代表大会常务委员会 · 索引公布日 2024-04-07，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f2cc854cf4001
+-/
+
+namespace LocalLaw.«浙江省».«绍兴市».«绍兴市人才发展促进条例».Extra17
+
+/- 原文
+第十七条　市、县（市、区）人民政府推进实验室、共建研究院、新型研发机构等科创平台高质量发展，鼓励民营人才创业园、人才飞地等建设，支持高等院校、职业学校、科研院所和企业事业单位等用人单位建设院士专家工作站、博士后工作站、博士创新站、企业研发中心、实训基地等平台。
+-/
+
+/- 平台发展与建设。市、县级政府推进科创平台发展，鼓励民营人才创业园及人才飞地建设，支持用人单位建设人才和研发平台。 -/
+def talentPlatformMeasure (government employer sciencePlatform privateTalentPark talentEnclave employerPlatform : Bool) : Nat → Bool :=
+  fun measure => government && ((measure == 0 && sciencePlatform) || (measure == 1 && (privateTalentPark || talentEnclave)) || (measure == 2 && employer && employerPlatform))
+
+theorem employerPlatformSupported : talentPlatformMeasure true true false false false true 2 = true := by
+  decide
+
+example : talentPlatformMeasure true false false false true false 1 = true := by decide
+example : talentPlatformMeasure true false false false false true 2 = false := by decide
+
+end LocalLaw.«浙江省».«绍兴市».«绍兴市人才发展促进条例».Extra17

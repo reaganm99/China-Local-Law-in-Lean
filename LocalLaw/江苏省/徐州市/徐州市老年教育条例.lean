@@ -62,3 +62,39 @@ example : ¬ elderEducationServiceRate False True := by
   decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市老年教育条例»
+
+
+/- 《徐州市老年教育条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2007-07-27
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dd75711c3f
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市老年教育条例».Extra3
+
+/- 原文
+第三条　老年教育是社会公益性事业，是终身教育体系和老龄事业的重要组成部分。
+-/
+
+/- 老年教育的公益属性和体系归属。老年教育是社会公益性事业，并且是终身教育体系和老龄事业的重要组成部分 -/
+inductive EducationAttribute where
+  | publicWelfareUndertaking
+  | essentialPartOfLifelongEducation
+  | essentialPartOfOlderPersonsAffairs
+  | commercialUndertaking
+
+def elderEducationAttributes (category : EducationAttribute) : Bool :=
+  match category with
+  | .publicWelfareUndertaking
+  | .essentialPartOfLifelongEducation
+  | .essentialPartOfOlderPersonsAffairs => true
+  | .commercialUndertaking => false
+
+theorem elderEducationHasAllThreeAttributes :
+    elderEducationAttributes .publicWelfareUndertaking = true ∧
+    elderEducationAttributes .essentialPartOfLifelongEducation = true ∧
+    elderEducationAttributes .essentialPartOfOlderPersonsAffairs = true := by decide
+
+example : elderEducationAttributes .essentialPartOfOlderPersonsAffairs = true := by decide
+example : elderEducationAttributes .commercialUndertaking = false := by decide
+
+end LocalLaw.«江苏省».«徐州市».«徐州市老年教育条例».Extra3

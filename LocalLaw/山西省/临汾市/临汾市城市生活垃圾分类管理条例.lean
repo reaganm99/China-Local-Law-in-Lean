@@ -55,3 +55,32 @@ example : recyclableCollectionComplies false true false false = false := by deci
 example : recyclableCollectionComplies false false true false = false := by decide
 
 end LocalLaw.«山西省».«临汾市».«临汾市城市生活垃圾分类管理条例»
+
+
+/- 《临汾市城市生活垃圾分类管理条例》
+临汾市人民代表大会常务委员会 · 索引公布日 2026-04-20，施行日 2026-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e6ddb2b4238c9
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市城市生活垃圾分类管理条例».Extra8
+
+/- 原文
+第八条　城市生活垃圾按照可回收物、厨余垃圾、有害垃圾和其他垃圾进行分类。
+-/
+
+/- 生活垃圾分类。城市生活垃圾分可回收物、厨余垃圾、有害垃圾、其他垃圾四类。 -/
+inductive WasteCategory where
+  | recyclable | kitchenWaste | hazardousWaste | other
+  deriving DecidableEq
+
+def categoryList : List WasteCategory :=
+  [.recyclable, .kitchenWaste, .hazardousWaste, .other]
+
+theorem classificationHasFourListedCategories (category : WasteCategory) :
+    category ∈ categoryList ∧ categoryList.length = 4 := by
+  cases category <;> decide
+
+example : WasteCategory.hazardousWaste ∈ categoryList := by decide
+example : categoryList.length ≠ 5 := by decide
+
+end LocalLaw.«山西省».«临汾市».«临汾市城市生活垃圾分类管理条例».Extra8

@@ -20,6 +20,22 @@
       "claim": "市、县（市、区）政府对所列项目承担纳入职责",
       "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市农作物秸秆综合利用条例».listedProjectsRequireCoverage",
       "text": "第二十七条　市、县（市、区）人民政府应当将下列秸秆综合利用项目纳入政策优惠和资金补助范围：\n（一）购置秸秆综合利用设备；\n（二）建设秸秆收贮中心（站）；\n（三）研发和推广秸秆综合利用技术和设备；\n（四）利用秸秆作为肥料、燃料、饲料、基料和工业原料。"
+    },
+    {
+      "number": 19,
+      "part": "行政监督主体和事项",
+      "rule": "市、县级生态环境部门牵头协同有关部门，监督禁止露天焚烧和随意弃置秸秆。",
+      "claim": "withinStrawOversight environmentDepartment outdoorBurning arbitraryDisposal = true ↔ environmentDepartment = true ∧ (outdoorBurning = true ∨ arbitraryDisposal = true)",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市农作物秸秆综合利用条例».Extra19.withinStrawOversightCriterion",
+      "text": "第十九条　市、县（市、区）人民政府生态环境部门会同农业农村、城市管理等部门加强对禁止露天焚烧和随意弃置秸秆的监督管理，加大实时监测和执法力度。"
+    },
+    {
+      "number": 28,
+      "part": "表彰奖励对象",
+      "rule": "单位或个人在规定工作中做出突出贡献的，按国家和省有关规定给予表彰奖励。",
+      "claim": "withinStrawRecognition unit person outstandingContribution = true ↔ (unit = true ∨ person = true) ∧ outstandingContribution = true",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市农作物秸秆综合利用条例».Extra19.withinStrawRecognitionCriterion",
+      "text": "第二十八条　对在秸秆综合利用、禁止露天焚烧和随意弃置秸秆工作中做出突出贡献的单位和个人，按照国家和省有关规定给予表彰、奖励。"
     }
   ]
 }

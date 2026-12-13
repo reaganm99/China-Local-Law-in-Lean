@@ -52,3 +52,30 @@ example : triggersCompensation true false false false = false := by decide
 example : triggersCompensation true true true false = false := by decide
 
 end LocalLaw.«浙江省».«衢州市».«衢州市历史文化街区保护条例»
+
+
+/- 《衢州市历史文化街区保护条例》
+衢州市人民代表大会常务委员会 · 索引公布日 2021-06-07，施行日 2021-08-01
+https://flk.npc.gov.cn/detail?id=ff8081817a388fca017a600d6f342722
+-/
+
+namespace LocalLaw.«浙江省».«衢州市».«衢州市历史文化街区保护条例».Extra19
+
+/- 原文
+第十九条　市**、**县(市、区)人民政府应当定期组织有关部门、市历史文化街区保护专家委员会成员对历史文化街区的保护情况进行检查与评估，检查与评估情况应当向本级人民代表大会常务委员会报告。
+-/
+
+/- 历史文化街区保护检查评估及报告。市及县级人民政府定期组织有关部门和保护专家委员会成员开展检查、评估，并向本级人大常委会报告。 -/
+def protectionReviewComplies
+    (regular departments experts inspected assessed reportToSameLevel : Bool) : Bool :=
+  regular && departments && experts && inspected && assessed && reportToSameLevel
+
+theorem review_requires_report_to_same_level (p d e i a : Bool) :
+    protectionReviewComplies p d e i a false = false := by
+  simp [protectionReviewComplies]
+
+example : protectionReviewComplies true true true true true true = true := rfl
+example : protectionReviewComplies true true true true true false = false := rfl
+example : protectionReviewComplies true true false true true true = false := rfl
+
+end LocalLaw.«浙江省».«衢州市».«衢州市历史文化街区保护条例».Extra19

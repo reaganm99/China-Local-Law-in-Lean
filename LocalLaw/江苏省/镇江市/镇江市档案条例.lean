@@ -41,3 +41,33 @@ example : sampleTransferSatisfied true true true false = false := rfl
 example : sampleTransferSatisfied false true false false = true := rfl
 
 end LocalLaw.«江苏省».«镇江市».«镇江市档案条例»
+
+
+/- 《镇江市档案条例》
+镇江市人民代表大会常务委员会 · 索引公布日 2026-08-12，施行日 2026-10-01
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084eab63428c7
+-/
+
+namespace LocalLaw.«江苏省».«镇江市».«镇江市档案条例».Extra3
+
+/- 原文
+第三条　本条例所称档案，是指过去和现在的机关、团体、企业事业单位和其他组织以及个人从事经济、政治、文化、社会、生态文明、军事、外事、科技等活动直接形成的，对国家和社会有保存价值的各种文字、图表、声像、实物、电子数据等不同形式的历史记录。
+-/
+
+/- 档案定义中的形成方式、载体与保存价值。档案须为条例所列主体从事相关活动直接形成且对国家和社会有保存价值的历史记录；载体可为电子数据或其他形式。 -/
+inductive RecordMedium where
+  | writing | chart | audiovisual | object | electronicData | other
+
+def qualifiesAsArchive (_medium : RecordMedium)
+    (directlyFormedByCoveredActivity historicalRecord preservationValue : Bool) : Bool :=
+  directlyFormedByCoveredActivity && historicalRecord && preservationValue
+
+theorem indirectRecordOutsideDefinition (medium : RecordMedium)
+    (historicalRecord preservationValue : Bool) :
+    qualifiesAsArchive medium false historicalRecord preservationValue = false := by
+  rfl
+
+example : qualifiesAsArchive .electronicData true true true = true := by decide
+example : qualifiesAsArchive .writing true true false = false := by decide
+
+end LocalLaw.«江苏省».«镇江市».«镇江市档案条例».Extra3

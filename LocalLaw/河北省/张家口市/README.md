@@ -2,7 +2,7 @@
 
 [返回河北省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **18 件**。其中 18 件合计 **663 条**，0 件条数待核。已开始 18 件，含 625 条规则和 17 条施行日。
+候选 **18 件**。其中 18 件合计 **663 条**，0 件条数待核。已开始 18 件，含 639 条规则和 17 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -183,6 +183,26 @@ example : onlineMeterRequired true 30001 = true := by decide
 
 索引公布日 2020-10-13，施行日 2021-01-01。
 
+> 第十五条　在建筑物外立面或者顶部安装的太阳能板、空调外机、防盗网等设施设备，应当保持安全、整洁、美观。
+
+[第 15 条 · 建筑外立面或顶部设备 · 查看 Lean 形式化](张家口市城市市容和环境卫生管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建筑外立面或顶部设备。在外立面或顶部安装的设备应当保持安全、整洁和美观。 -/
+def equipmentCompliant (exteriorOrRoof safe clean visuallyOrderly : Bool) : Bool :=
+  !exteriorOrRoof || (safe && clean && visuallyOrderly)
+
+theorem equipmentCompliantRule : equipmentCompliant true false true true = false := by decide
+
+example : equipmentCompliant true true true true = true := by decide
+example : equipmentCompliant true true false true = false := by decide
+```
+
+</details>
+
 > 第十七条　城市雕塑及其他景观设施应当保持整洁美观，出现残缺污损、色彩剥蚀等情形的，应当及时更新、修复或者清理。
 
 [第 17 条 · 城市雕塑及其他景观设施的瑕疵处置 · 查看 Lean 形式化](张家口市城市市容和环境卫生管理条例.lean#L11)
@@ -310,6 +330,32 @@ theorem specialProvisionDisplacesGeneralApplication (inCity businessActivity : B
 
 example : localGeneralApplication true true false = true := by decide
 example : localGeneralApplication false true false = false := by decide
+```
+
+</details>
+
+> 第十七条　危险化学品应当储存在专用仓库、专用场地或者专用储存室内，并由专人负责管理。危险化学品商店内只能存放民用小包装的危险化学品。
+> 生产经营单位和学校、科研院所、医疗卫生机构使用、储存危险化学品的，应当符合以下管理要求：
+> （一）根据实验室类别、风险等级配备具有相应专业能力和工作经验的人员负责安全管理；
+> （二）建立健全危险化学品分级分类管理、危险化学品所需相关器皿管理、实验（化验）操作穿戴个人防护用品、进出实验室（化验室）人员登记等安全管理制度；
+> （三）对危险化学品的购买、储存、使用、处置等活动进行全流程监管，采取可靠的安全防护措施；
+> （四）在实验室（化验室）操作岗位设置洗眼器、淋洗器等应急救援器材；
+> （五）建立记录监管情况档案。
+
+[第 17 条 · 危险化学品使用储存单位的行政建档 · 查看 Lean 形式化](张家口市安全生产条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 危险化学品使用储存单位的行政建档。对生产经营单位、学校、科研院所、医疗卫生机构使用或储存危险化学品时，单独建模第五项监管情况记录档案要求。 -/
+def supervisionFileCompliant (coveredEntity uses stores fileEstablished : Bool) : Bool :=
+  !(coveredEntity && (uses || stores)) || fileEstablished
+
+theorem supervisionFileCompliantRule : supervisionFileCompliant true true false false = false := by decide
+
+example : supervisionFileCompliant true true false true = true := by decide
+example : supervisionFileCompliant true false true false = false := by decide
 ```
 
 </details>
@@ -781,6 +827,231 @@ example : ¬ PublicityDutySatisfied true true true false := by
 
 </details>
 
+> 第八条　鼓励单位和个人通过110报警电话等途径，举报非法生产、经营、运输、燃放烟花爆竹的行为。
+
+[第 8 条 · 违法行为举报 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法行为举报。鼓励单位、个人举报非法生产、经营、运输、燃放行为。报警电话只是列举途径之一。 -/
+def reportEncouraged (eligible illegalProduction illegalBusiness illegalTransport illegalUse : Bool) : Bool :=
+  eligible && (illegalProduction || illegalBusiness || illegalTransport || illegalUse)
+
+theorem reportEncouragedRule : reportEncouraged true false false true false = true := by decide
+
+example : reportEncouraged true false false false true = true := by decide
+example : reportEncouraged true false false false false = false := by decide
+```
+
+</details>
+
+> 第九条　未经许可，任何单位和个人不得在禁止燃放烟花爆竹的区域和场所内销售烟花爆竹。
+
+[第 9 条 · 禁放区域和场所内的销售 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L81)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁放区域和场所内的销售。在禁放区域、场所内未获许可销售，属于本条禁止情形。 -/
+def saleBarred (selling prohibitedLocation licensed : Bool) : Bool :=
+  selling && prohibitedLocation && !licensed
+
+theorem saleBarredRule : saleBarred true true true = false := by decide
+
+example : saleBarred true true false = true := by decide
+example : saleBarred true false false = false := by decide
+```
+
+</details>
+
+> 第十一条　从事烟花爆竹批发的企业，应当向生产烟花爆竹的企业采购烟花爆竹，向从事烟花爆竹零售的经营者供应烟花爆竹。从事烟花爆竹零售的经营者，应当向从事烟花爆竹批发的企业采购烟花爆竹。
+> 从事烟花爆竹批发的企业、零售经营者不得采购和销售非法生产、经营的烟花爆竹。
+
+[第 11 条 · 批发、零售供应链 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 批发、零售供应链。批发企业从生产企业采购并向零售经营者供货。零售经营者从批发企业采购。批零各自不得采购或销售非法生产、经营的产品。 -/
+def supplyCompliant (wholesaleFromProducer wholesaleToRetail retailFromWholesale noIllegalPurchaseOrSale : Bool) : Bool :=
+  wholesaleFromProducer && wholesaleToRetail && retailFromWholesale && noIllegalPurchaseOrSale
+
+theorem supplyCompliantRule : supplyCompliant true true true false = false := by decide
+
+example : supplyCompliant true true true true = true := by decide
+example : supplyCompliant true true false true = false := by decide
+```
+
+</details>
+
+> 第十二条　经营的烟花爆竹，应当符合有关技术标准和本市关于准予经营的烟花爆竹规格、品种的规定。
+> 本市准予经营的烟花爆竹规格、品种应当通过政府网站、新闻媒体等途径予以公布。
+
+[第 12 条 · 经营产品及目录公开 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L108)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营产品及目录公开。经营产品须满足技术标准以及市准予经营的规格和品种规定。市准予经营的规格和品种须通过政府网站、新闻媒体等公布。 -/
+def productAndPublicationCompliant (technical approvedSpecification approvedType listPublic : Bool) : Bool :=
+  technical && approvedSpecification && approvedType && listPublic
+
+theorem productAndPublicationCompliantRule : productAndPublicationCompliant false true true true = false := by decide
+
+example : productAndPublicationCompliant true true true true = true := by decide
+example : productAndPublicationCompliant true true true false = false := by decide
+```
+
+</details>
+
+> 第十四条　烟花爆竹批发企业、零售点和临时销售网点应当遵循国家、省市有关安全管理规定，在经营场所明显位置悬挂经营许可证，并按照经营许可证的规定经营烟花爆竹。
+
+[第 14 条 · 经营许可的展示和遵守 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L122)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营许可的展示和遵守。批发企业、零售点、临时网点须遵守适用管理规定，在经营场所明显位置悬挂许可证，并按证经营。 -/
+def siteCompliant (rulesMet licenseDisplayed licenseTermsMet : Bool) : Bool :=
+  rulesMet && licenseDisplayed && licenseTermsMet
+
+theorem siteCompliantRule : siteCompliant true false true = false := by decide
+
+example : siteCompliant true true true = true := by decide
+example : siteCompliant false true true = false := by decide
+```
+
+</details>
+
+> 第十五条　临时销售网点在许可的期限届满后，其经营者应当停止销售，并将未销售的烟花爆竹及时处理，不得继续储存。
+
+[第 15 条 · 临时网点许可期满 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L135)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时网点许可期满。许可期满后须停止销售，及时处理未售物品，且不得继续储存。 -/
+def temporarySiteCompliant (expired stopped timelyDisposition noContinuedStorage : Bool) : Bool :=
+  !expired || (stopped && timelyDisposition && noContinuedStorage)
+
+theorem temporarySiteCompliantRule : temporarySiteCompliant true true true false = false := by decide
+
+example : temporarySiteCompliant true true true true = true := by decide
+example : temporarySiteCompliant true false true true = false := by decide
+```
+
+</details>
+
+> 第十七条　禁止携带烟花爆竹搭乘公共交通工具。
+> 禁止邮寄、快递烟花爆竹，禁止在托运、邮寄、快递的行李、包裹和邮件中夹带烟花爆竹。
+
+[第 17 条 · 公共交通和寄递禁令 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L148)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共交通和寄递禁令。禁止携带乘坐公共交通、邮寄或快递，以及在托运、邮寄和快递物品中夹带。 -/
+def carriageBarred (onPublicTransport mailed courier hiddenInConsignment hiddenInMail hiddenInCourier : Bool) : Bool :=
+  onPublicTransport || mailed || courier || hiddenInConsignment || hiddenInMail || hiddenInCourier
+
+theorem carriageBarredRule : carriageBarred false false false true false false = true := by decide
+
+example : carriageBarred false false true false false false = true := by decide
+example : carriageBarred false false false false false false = false := by decide
+```
+
+</details>
+
+> 第十八条　禁止在下列区域燃放烟花爆竹：
+> （一）桥东区、桥西区、崇礼区及经开区所辖区域；
+> （二）万全区、宣化区、下花园区人民政府所在地的城区；
+> （三）由县级人民政府划定并公布的其他区域。
+
+[第 18 条 · 禁放区域的类别 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L162)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁放区域的类别。桥东、桥西、崇礼、经开区辖区，万全、宣化、下花园区政府所在地城区，以及县政府已划定并公布的其他区域，均为禁放区域。 -/
+def districtProhibition (qiaodong qiaoxi chongli developmentZone wanquanSeat xuanhuaSeat xiahuayuanSeat countyDesignated published : Bool) : Bool :=
+  qiaodong || qiaoxi || chongli || developmentZone || wanquanSeat || xuanhuaSeat || xiahuayuanSeat || (countyDesignated && published)
+
+theorem districtProhibitionRule : districtProhibition false false false false false false false true false = false := by decide
+
+example : districtProhibition false false false false false false false true true = true := by decide
+example : districtProhibition false false false false false false false false true = false := by decide
+```
+
+</details>
+
+> 第十九条　禁止在第十八条规定以外的下列区域和场所燃放烟花爆竹：
+> （一）国家机关办公场所；
+> （二）文物保护单位保护范围和建设控制地带内；
+> （三）医疗机构、养老机构、幼儿园、学校；
+> （四）公共文化单位、公众娱乐场所、商场、集贸市场和其他人员密集场所；
+> （五）车站、机场等交通枢纽以及铁路线路安全保护区；
+> （六）易燃易爆危险物品生产、经营、储存单位及其安全距离范围内；
+> （七）输变电、燃气、燃油等设施安全保护区内和架空通讯线路安全范围内；
+> （八）林地、草原等重点防火区域；
+> （九）法律、法规规定禁止燃放的其他区域和场所。
+> 禁止燃放烟花爆竹的场所应当设置禁放警示标志，并做好安全提示和防范工作。
+
+[第 19 条 · 第十八条以外禁放场所及标示 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L178)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十八条以外禁放场所及标示。第十八条以外九类区域和场所另属禁放范围。禁放场所须设置警示标志并做好提示和防范。 -/
+def additionalSiteProhibition (insideArt18 offices heritage careOrEducation publicOrCrowded transport hazardous siteUtilities forestOrGrass otherByLaw : Bool) : Bool :=
+  !insideArt18 && (offices || heritage || careOrEducation || publicOrCrowded || transport || hazardous || siteUtilities || forestOrGrass || otherByLaw)
+
+theorem additionalSiteProhibitionRule : additionalSiteProhibition true true false false false false false false false false = false := by decide
+
+example : additionalSiteProhibition false false true false false false false false false false = true := by decide
+example : additionalSiteProhibition false false false false false false false false false false = false := by decide
+def signageCompliant (prohibited sign notice prevention : Bool) : Bool :=
+  !prohibited || (sign && notice && prevention)
+
+example : signageCompliant true true false true = false := by decide
+```
+
+</details>
+
+> 第二十条　重污染天气期间，禁止燃放烟花爆竹。
+> 市生态环境部门应当通过新闻媒体及时发布重污染天气预警信息，并提示市民在此期间禁止燃放烟花爆竹。
+
+[第 20 条 · 重污染天气禁放及信息发布 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L205)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重污染天气禁放及信息发布。重污染天气期间禁止燃放。市生态环境部门须通过新闻媒体及时发预警并提示期间禁放。 -/
+def pollutionNoticeCompliant (heavyPollution timelyMediaWarning useBanReminder : Bool) : Bool :=
+  !heavyPollution || (timelyMediaWarning && useBanReminder)
+
+theorem pollutionNoticeCompliantRule : pollutionNoticeCompliant true true false = false := by decide
+
+example : pollutionNoticeCompliant true true true = true := by decide
+example : pollutionNoticeCompliant true false true = false := by decide
+def pollutionUseBarred (heavyPollution : Bool) : Bool :=
+  heavyPollution
+
+example : pollutionUseBarred true = true := by decide
+```
+
+</details>
+
 > 第三十一条　察北管理区、塞北管理区依照本条例执行。
 
 [第 31 条 · 管理区适用范围 · 查看 Lean 形式化](张家口市烟花爆竹安全管理条例.lean#L33)
@@ -929,6 +1200,26 @@ example : feedbackComplete true false = false := by decide
 
 索引公布日 2017-09-28，施行日 2017-12-01。
 
+> 第三条　本条例所称禁牧，是指各级人民政府在规定的期限，划定的草地、林地和湿地等区域，对放养牛、羊等草食牲畜实行全面禁止(全禁）、阶段区域禁止(休牧）、阶段区域交替禁止（轮牧）的管护措施。
+
+[第 3 条 · 禁牧定义 · 查看 Lean 形式化](张家口市禁牧条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁牧定义。规定期限内、政府划定区域内的草食牲畜放养，可适用全禁、休牧或轮牧三类管护措施。 -/
+def grazingControl (inPeriod designated herbivore full seasonal rotational : Bool) : Bool :=
+  inPeriod && designated && herbivore && (full || seasonal || rotational)
+
+theorem grazingControlRule : grazingControl false true true true true true = false := by decide
+
+example : grazingControl true true true false false true = true := by decide
+example : grazingControl true true true false false false = false := by decide
+```
+
+</details>
+
 > 第十一条　在禁牧范围内禁止从事下列活动：
 > (一)放养牛、羊等草食牲畜；
 > (二)擅自移动或者毁坏禁牧标志、界桩、围栏等设施；
@@ -980,6 +1271,32 @@ theorem keepingTriggersPolicySupport (farmInBanArea raisesHerbivorousLivestock :
 
 example : owesPenKeepingPolicySupport true true true = true := rfl
 example : owesPenKeepingPolicySupport true true false = false := rfl
+```
+
+</details>
+
+> 第十七条　当事人逾期不履行行政处罚决定的，作出行政处罚决定的行政机关可以采取下列措施：
+> (一)到期不缴纳罚款的，依据《中华人民共和国行政处罚法》、《中华人民共和国行政强制法》的规定加处罚款或者滞纳金；
+> (二）申请人民法院强制执行。
+
+[第 17 条 · 处罚决定逾期未履行 · 查看 Lean 形式化](张家口市禁牧条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚决定逾期未履行。作出处罚决定的机关可申请法院强制执行。逾期未缴罚款时，加处罚款或滞纳金另受援引法律约束。 -/
+def courtApplication (issuer overdueNonperformance : Bool) : Bool :=
+  issuer && overdueNonperformance
+
+theorem courtApplicationRule : courtApplication true true = true := by decide
+
+example : courtApplication true true = true := by decide
+example : courtApplication false true = false := by decide
+def monetaryAddition (issuer overdueUnpaidFine legalBasis : Bool) : Bool :=
+  issuer && overdueUnpaidFine && legalBasis
+
+example : monetaryAddition true true false = false := by decide
 ```
 
 </details>
@@ -1055,9 +1372,9 @@ example : countyDesignationRequired false false true = false := by decide
 | [张家口堡保护利用条例](原文/张家口堡保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b45d45e040bbf) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 列明范围的单向归入](条文补录19401.lean#L12) · [第 3 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 7 条 · 组织活动](条文补录1701.lean#L12) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 9 条 · 加强工作](条文补录1701.lean#L25) · [第 10 条 · 事后履责分支核对](条文补录3701.lean#L26) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 12 条 · 数量下限](条文补录101.lean#L13) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 14 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 15 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 16 条 · 条件义务](条文补录401.lean#L15) · [第 17 条 · 并列行为核对](条文补录2301.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L16) · [第 19 条 · 逐项禁令核对](条文补录4301.lean#L12) · [20](张家口堡保护利用条例.lean#L11) · [第 21 条 · 并列两项任务](条文补录1101.lean#L13) · [第 22 条 · 并列行为核对](条文补录2301.lean#L26) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 24 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 26 条 · 义务](行为规范001.lean#L20) · [第 27 条 · 义务](行为规范001.lean#L24) · [第 28 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [30](张家口堡保护利用条例.lean#L32) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 32 条 · 罚款区间](数值规则.lean#L11) · [第 33 条 · 罚款区间](条文补录001.lean#L14) · [第 34 条 · 法律法规转致](条文补录1001.lean#L26) · [第 35 条 · 施行日](条文补录001.lean#L27) |
 | [张家口市公共场所控制吸烟条例](原文/张家口市公共场所控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016daa8b993530e7) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 8 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 9 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L27) · [11](张家口市公共场所控制吸烟条例.lean#L11) · [第 12 条 · 层级权限核对](条文补录4701.lean#L13) · [第 13 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 14 条 · 列举禁令的行为命中](条文补录12801.lean#L12) · [15](张家口市公共场所控制吸烟条例.lean#L28) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 17 条 · 罚款区间](数值规则.lean#L24) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 19 条 · 罚款区间](条文补录001.lean#L40) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 21 条 · 施行日](条文补录001.lean#L53) |
 | [张家口市地下水管理条例](原文/张家口市地下水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fc2466ea50b6f) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 配合职责核对](条文补录2801.lean#L13) · [第 5 条 · 健全或完善事项](条文补录1601.lean#L38) · [第 6 条 · 并列义务](条文补录401.lean#L28) · [第 7 条 · 办理程度核对](条文补录14806.lean#L13) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 9 条 · 禁止行为逐份记录核对](条文补录9101.lean#L12) · [10](张家口市地下水管理条例.lean#L11) · [第 11 条 · 并列两项任务](条文补录1101.lean#L26) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 14 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 16 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L12) · [第 17 条 · 加强工作力度核对](条文补录2801.lean#L26) · [18](张家口市地下水管理条例.lean#L27) · [第 19 条 · 层级履行核对](条文补录4701.lean#L28) · [第 20 条 · 加强工作](条文补录1701.lean#L38) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 22 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 24 条 · 禁止行为](条文补录001.lean#L66) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 26 条 · 罚款区间](数值规则.lean#L37) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 28 条 · 罚款区间](条文补录001.lean#L83) · [第 29 条 · 罚款区间](条文补录001.lean#L99) · [第 30 条 · 任一情形](条文补录001.lean#L113) · [第 31 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 32 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 33 条 · 施行日](条文补录001.lean#L129) |
-| [张家口市城市市容和环境卫生管理条例](原文/张家口市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ceefa0ad7ad0) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 决定审批主体](条文补录2201.lean#L12) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L31) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 10 条 · 义务](行为规范001.lean#L39) · [第 11 条 · 主体权利行使](条文补录901.lean#L12) · [第 12 条 · 办理管理主体](条文补录2201.lean#L25) · [第 13 条 · 条件义务](条文补录401.lean#L41) · [第 14 条 · 禁止](行为规范001.lean#L43) · [第 16 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [17](张家口市城市市容和环境卫生管理条例.lean#L11) · [第 18 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 及时办理](条文补录1201.lean#L13) · [第 20 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 21 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 23 条 · 义务](行为规范001.lean#L47) · [第 24 条 · 禁止](行为规范001.lean#L51) · [第 25 条 · 首项核对办理要求](条文补录17501.lean#L33) · [第 26 条 · 规定要求核对](条文补录1401.lean#L39) · [第 27 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [28](张家口市城市市容和环境卫生管理条例.lean#L27) · [第 29 条 · 及时办理](条文补录1201.lean#L26) · [第 30 条 · 普遍义务](条文补录701.lean#L14) · [第 31 条 · 普遍禁止](条文补录701.lean#L27) · [第 32 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 33 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 34 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 35 条 · 条件禁止](条文补录401.lean#L54) · [第 36 条 · 义务](行为规范001.lean#L55) · [第 37 条 · 禁止行为](条文补录001.lean#L142) · [第 38 条 · 办理程度核对](条文补录2501.lean#L39) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 40 条 · 罚款区间](条文补录001.lean#L162) · [第 41 条 · 罚款区间](条文补录001.lean#L176) · [第 42 条 · 罚款区间](条文补录001.lean#L189) · [第 43 条 · 罚款区间](数值规则.lean#L50) · [第 44 条 · 罚款区间](条文补录001.lean#L202) · [第 45 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 47 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 48 条 · 施行日](条文补录001.lean#L215) |
+| [张家口市城市市容和环境卫生管理条例](原文/张家口市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ceefa0ad7ad0) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 决定审批主体](条文补录2201.lean#L12) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L31) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 10 条 · 义务](行为规范001.lean#L39) · [第 11 条 · 主体权利行使](条文补录901.lean#L12) · [第 12 条 · 办理管理主体](条文补录2201.lean#L25) · [第 13 条 · 条件义务](条文补录401.lean#L41) · [第 14 条 · 禁止](行为规范001.lean#L43) · [15](张家口市城市市容和环境卫生管理条例.lean#L53) · [第 16 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [17](张家口市城市市容和环境卫生管理条例.lean#L11) · [第 18 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 及时办理](条文补录1201.lean#L13) · [第 20 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 21 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 23 条 · 义务](行为规范001.lean#L47) · [第 24 条 · 禁止](行为规范001.lean#L51) · [第 25 条 · 首项核对办理要求](条文补录17501.lean#L33) · [第 26 条 · 规定要求核对](条文补录1401.lean#L39) · [第 27 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [28](张家口市城市市容和环境卫生管理条例.lean#L27) · [第 29 条 · 及时办理](条文补录1201.lean#L26) · [第 30 条 · 普遍义务](条文补录701.lean#L14) · [第 31 条 · 普遍禁止](条文补录701.lean#L27) · [第 32 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 33 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 34 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 35 条 · 条件禁止](条文补录401.lean#L54) · [第 36 条 · 义务](行为规范001.lean#L55) · [第 37 条 · 禁止行为](条文补录001.lean#L142) · [第 38 条 · 办理程度核对](条文补录2501.lean#L39) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 40 条 · 罚款区间](条文补录001.lean#L162) · [第 41 条 · 罚款区间](条文补录001.lean#L176) · [第 42 条 · 罚款区间](条文补录001.lean#L189) · [第 43 条 · 罚款区间](数值规则.lean#L50) · [第 44 条 · 罚款区间](条文补录001.lean#L202) · [第 45 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 47 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 48 条 · 施行日](条文补录001.lean#L215) |
 | [张家口市城市绿化条例](原文/张家口市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168974d6f8b013e) | 39 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 职责分工事项](条文补录801.lean#L26) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 6 条 · 逐年办理](条文补录1201.lean#L39) · [第 7 条 · 比例下限](条文补录101.lean#L28) · [第 8 条 · 并列义务](条文补录401.lean#L67) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 10 条 · 层级履行核对](条文补录4701.lean#L43) · [第 11 条 · 条件义务](条文补录401.lean#L80) · [第 12 条 · 分句条件义务](条文补录601.lean#L27) · [第 13 条 · 阶段义务](条文补录501.lean#L28) · [第 14 条 · 条件义务](条文补录401.lean#L93) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 16 条 · 层级履行核对](条文补录4701.lean#L58) · [第 17 条 · 结合关系核对](条文补录2701.lean#L12) · [18](张家口市城市绿化条例.lean#L11) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 21 条 · 及时办理](条文补录1201.lean#L52) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L62) · [第 24 条 · 并列五项任务](条文补录1101.lean#L39) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 26 条 · 禁止](行为规范001.lean#L66) · [第 27 条 · 并列义务](条文补录401.lean#L106) · [第 28 条 · 数量上限](条文补录101.lean#L42) · [第 29 条 · 禁止行为](条文补录001.lean#L228) · [第 30 条 · 任一情形](条文补录001.lean#L249) · [第 31 条 · 倍数罚款](条文补录101.lean#L54) · [32](张家口市城市绿化条例.lean#L30) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 34 条 · 罚款区间](数值规则.lean#L63) · [第 36 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 38 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 39 条 · 施行日](条文补录001.lean#L266) |
-| [张家口市安全生产条例](原文/张家口市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a049a998d60d4) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [2](张家口市安全生产条例.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 4 条 · 各级职责](条文补录701.lean#L40) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 6 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 7 条 · 引导职责核对](条文补录2801.lean#L39) · [第 8 条 · 并列三项任务](条文补录1101.lean#L52) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 10 条 · 并列义务](条文补录401.lean#L119) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 12 条 · 数量下限](条文补录101.lean#L69) · [第 13 条 · 正向行为及其限定核对](条文补录14805.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L73) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 16 条 · 义务](行为规范001.lean#L77) · [第 18 条 · 条件下的义务与禁止](条文补录601.lean#L40) · [第 19 条 · 前件合读与禁止行为](条文补录15301.lean#L29) · [第 20 条 · 义务](行为规范001.lean#L81) · [第 21 条 · 明确要求的前件与履行记录](条文补录17201.lean#L12) · [第 22 条 · 标准规范核对](条文补录1401.lean#L52) · [第 23 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 24 条 · 首项核对列明范围](条文补录17501.lean#L54) · [第 25 条 · 分项义务](条文补录301.lean#L46) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 27 条 · 主语或事项与履行记录](条文补录14802.lean#L12) · [第 28 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 29 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [30](张家口市安全生产条例.lean#L27) · [第 31 条 · 加强工作](条文补录1701.lean#L51) · [第 32 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 34 条 · 并列义务](条文补录401.lean#L132) · [第 35 条 · 逐年办理](条文补录1201.lean#L78) · [第 36 条 · 统筹推进职责核对](条文补录2801.lean#L52) · [第 37 条 · 条件禁止](条文补录401.lean#L145) · [第 38 条 · 明示依据与义务适用事项](条文补录25501.lean#L9) · [第 39 条 · 罚款区间](条文补录001.lean#L279) · [第 40 条 · 罚款区间](条文补录001.lean#L295) · [第 41 条 · 罚款区间](条文补录001.lean#L311) · [第 42 条 · 罚款区间](数值规则.lean#L82) · [第 43 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 44 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 45 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 46 条 · 施行日](条文补录001.lean#L332) |
+| [张家口市安全生产条例](原文/张家口市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a049a998d60d4) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [2](张家口市安全生产条例.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 4 条 · 各级职责](条文补录701.lean#L40) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 6 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 7 条 · 引导职责核对](条文补录2801.lean#L39) · [第 8 条 · 并列三项任务](条文补录1101.lean#L52) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 10 条 · 并列义务](条文补录401.lean#L119) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 12 条 · 数量下限](条文补录101.lean#L69) · [第 13 条 · 正向行为及其限定核对](条文补录14805.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L73) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 16 条 · 义务](行为规范001.lean#L77) · [17](张家口市安全生产条例.lean#L58) · [第 18 条 · 条件下的义务与禁止](条文补录601.lean#L40) · [第 19 条 · 前件合读与禁止行为](条文补录15301.lean#L29) · [第 20 条 · 义务](行为规范001.lean#L81) · [第 21 条 · 明确要求的前件与履行记录](条文补录17201.lean#L12) · [第 22 条 · 标准规范核对](条文补录1401.lean#L52) · [第 23 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 24 条 · 首项核对列明范围](条文补录17501.lean#L54) · [第 25 条 · 分项义务](条文补录301.lean#L46) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 27 条 · 主语或事项与履行记录](条文补录14802.lean#L12) · [第 28 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 29 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [30](张家口市安全生产条例.lean#L27) · [第 31 条 · 加强工作](条文补录1701.lean#L51) · [第 32 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 34 条 · 并列义务](条文补录401.lean#L132) · [第 35 条 · 逐年办理](条文补录1201.lean#L78) · [第 36 条 · 统筹推进职责核对](条文补录2801.lean#L52) · [第 37 条 · 条件禁止](条文补录401.lean#L145) · [第 38 条 · 明示依据与义务适用事项](条文补录25501.lean#L9) · [第 39 条 · 罚款区间](条文补录001.lean#L279) · [第 40 条 · 罚款区间](条文补录001.lean#L295) · [第 41 条 · 罚款区间](条文补录001.lean#L311) · [第 42 条 · 罚款区间](数值规则.lean#L82) · [第 43 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 44 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 45 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 46 条 · 施行日](条文补录001.lean#L332) |
 | [张家口市官厅水库湿地保护条例](原文/张家口市官厅水库湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017249ab5b08635e) | 24 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 并列原则核对](条文补录1401.lean#L65) · [第 4 条 · 配合职责核对](条文补录2801.lean#L65) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 义务](行为规范001.lean#L88) · [第 7 条 · 义务](行为规范001.lean#L92) · [第 8 条 · 义务](行为规范001.lean#L96) · [第 9 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 11 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L12) · [第 12 条 · 数量上限](条文补录101.lean#L81) · [第 13 条 · 义务](行为规范001.lean#L100) · [第 14 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 15 条 · 罚款区间](数值规则.lean#L95) · [16](张家口市官厅水库湿地保护条例.lean#L11) · [第 17 条 · 责令事项及前提核对](条文补录14801.lean#L11) · [第 18 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [19](张家口市官厅水库湿地保护条例.lean#L33) · [第 20 条 · 责令事项及前提核对](条文补录14801.lean#L29) · [第 21 条 · 罚款区间](条文补录001.lean#L345) · [第 22 条 · 罚款区间](条文补录001.lean#L358) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 24 条 · 施行日](条文补录001.lean#L371) |
 | [张家口市快递业条例](原文/张家口市快递业条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a049f1eed6128) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [2](张家口市快递业条例.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 7 条 · 并列两项任务](条文补录1101.lean#L65) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 9 条 · 阶段义务](条文补录501.lean#L41) · [第 10 条 · 条件义务](条文补录401.lean#L158) · [第 11 条 · 义务](行为规范001.lean#L107) · [第 12 条 · 鼓励事项](条文补录1501.lean#L12) · [第 13 条 · 日数余量](条文补录001.lean#L384) · [第 14 条 · 标准规范核对](条文补录1401.lean#L91) · [第 15 条 · 分句条件义务](条文补录601.lean#L53) · [第 16 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 17 条 · 提前量](条文补录101.lean#L93) · [第 18 条 · 义务](行为规范001.lean#L111) · [第 19 条 · 义务](行为规范001.lean#L115) · [第 20 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 21 条 · 两项禁止](条文补录601.lean#L66) · [第 22 条 · 义务](行为规范001.lean#L119) · [第 23 条 · 义务](行为规范001.lean#L123) · [24](张家口市快递业条例.lean#L28) · [第 25 条 · 义务](行为规范001.lean#L127) · [第 26 条 · 义务](行为规范001.lean#L131) · [第 27 条 · 及时办理](条文补录1201.lean#L91) · [第 28 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 29 条 · 义务](行为规范001.lean#L135) · [第 30 条 · 义务](行为规范001.lean#L139) · [第 31 条 · 日数余量](条文补录001.lean#L399) · [第 32 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 33 条 · 罚款区间](条文补录001.lean#L413) · [第 34 条 · 罚款区间](条文补录001.lean#L427) · [第 35 条 · 罚款区间](条文补录001.lean#L441) · [第 36 条 · 责令事项核对](条文补录2601.lean#L12) · [第 37 条 · 罚款区间](条文补录001.lean#L454) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 39 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 40 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [41](施行日期.lean#L1) |
 | [张家口市文明行为促进条例](原文/张家口市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70185764156465d6a) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L71) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 村居委员会职责](条文补录701.lean#L66) · [第 6 条 · 办理程度核对](条文补录2501.lean#L78) · [第 7 条 · 义务](行为规范001.lean#L146) · [第 8 条 · 首项核对政策支持](条文补录17501.lean#L75) · [第 9 条 · 按项核对政策支持](条文补录9301.lean#L29) · [第 10 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [第 11 条 · 同一事项的主体范围与禁止行为](条文补录23501.lean#L28) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 15 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 17 条 · 并列三项任务](条文补录1101.lean#L78) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 19 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 20 条 · 鼓励事项](条文补录1501.lean#L26) · [第 21 条 · 义务](行为规范001.lean#L150) · [22](张家口市文明行为促进条例.lean#L11) · [23](张家口市文明行为促进条例.lean#L27) · [第 24 条 · 主体权利行使](条文补录901.lean#L25) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 26 条 · 罚款区间](数值规则.lean#L108) · [第 27 条 · 罚款区间](条文补录001.lean#L471) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 29 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 30 条 · 施行日](条文补录001.lean#L484) |
@@ -1065,8 +1382,8 @@ example : countyDesignationRequired false false true = false := by decide
 | [张家口市机动车停车场管理条例](原文/张家口市机动车停车场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182fddda5018316a962d0345a) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 7 条 · 并列三项任务](条文补录1101.lean#L91) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 9 条 · 单独分句中的禁止行为](条文补录16401.lean#L65) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 11 条 · 配套多阶段核对](条文补录5601.lean#L24) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 13 条 · 义务与禁止](条文补录601.lean#L92) · [第 14 条 · 规定要求核对](条文补录1401.lean#L117) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 16 条 · 并列义务](条文补录401.lean#L171) · [第 17 条 · 并列禁止记录核对](条文补录10101.lean#L52) · [第 18 条 · 日数余量](条文补录001.lean#L523) · [第 19 条 · 期限余量](数值规则.lean#L134) · [第 20 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 21 条 · 日数余量](条文补录001.lean#L538) · [第 22 条 · 分项义务](条文补录301.lean#L105) · [第 23 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [第 24 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 25 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 26 条 · 指定主体实际经办的核对](条文补录14803.lean#L10) · [27](张家口市机动车停车场管理条例.lean#L11) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 29 条 · 组织职责核对](条文补录2801.lean#L104) · [第 30 条 · 义务与禁止](条文补录601.lean#L105) · [第 31 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [32](张家口市机动车停车场管理条例.lean#L27) · [第 33 条 · 两项禁止](条文补录601.lean#L118) · [第 34 条 · 日数余量](条文补录001.lean#L551) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 36 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 37 条 · 阶段义务](条文补录501.lean#L54) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 39 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 41 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 42 条 · 明示办理依据和办理记录](条文补录10901.lean#L80) · [第 43 条 · 施行日](条文补录001.lean#L567) |
 | [张家口市气候资源保护和开发利用条例](原文/张家口市气候资源保护和开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193afc78a1c2a5a) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L126) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L77) · [第 5 条 · 并列三项任务](条文补录1101.lean#L104) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 8 条 · 并列行为核对](条文补录2301.lean#L54) · [第 9 条 · 禁止](行为规范001.lean#L176) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 12 条 · 组织活动](条文补录1701.lean#L90) · [第 13 条 · 并列两项任务](条文补录1101.lean#L117) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 15 条 · 统筹职责核对](条文补录2801.lean#L117) · [第 16 条 · 义务](行为规范001.lean#L180) · [17](张家口市气候资源保护和开发利用条例.lean#L11) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 19 条 · 层级履行核对](条文补录4701.lean#L73) · [第 20 条 · 并列三项任务](条文补录1101.lean#L130) · [第 21 条 · 并列两项任务](条文补录1101.lean#L143) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 23 条 · 义务与禁止](条文补录601.lean#L131) · [24](张家口市气候资源保护和开发利用条例.lean#L29) · [第 25 条 · 明示办理依据和办理记录](条文补录10901.lean#L97) · [第 26 条 · 施行日](条文补录001.lean#L580) |
 | [张家口市河道和水库管理条例](原文/张家口市河道和水库管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401764b3f5d48612f) | 47 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L143) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 11 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 12 条 · 擅自行为限制](条文补录1301.lean#L78) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L130) · [第 14 条 · 办理程度核对](条文补录2501.lean#L91) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 17 条 · 并列两项任务](条文补录1101.lean#L156) · [第 18 条 · 义务](行为规范001.lean#L187) · [第 19 条 · 层级履行核对](条文补录4701.lean#L88) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 22 条 · 组织开展活动](条文补录1701.lean#L103) · [23](张家口市河道和水库管理条例.lean#L11) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 25 条 · 禁止行为](条文补录001.lean#L593) · [第 26 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [第 27 条 · 条件义务](条文补录401.lean#L184) · [第 28 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 29 条 · 规定要求核对](条文补录1401.lean#L143) · [第 30 条 · 批准或同意等前提](条文补录501.lean#L67) · [第 31 条 · 义务](行为规范001.lean#L191) · [第 32 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 34 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 35 条 · 义务](行为规范001.lean#L195) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 37 条 · 直接负责事项](条文补录801.lean#L101) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 39 条 · 义务](行为规范001.lean#L199) · [40](张家口市河道和水库管理条例.lean#L36) · [第 41 条 · 鼓励事项](条文补录1501.lean#L54) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 43 条 · 罚款区间](数值规则.lean#L148) · [第 44 条 · 倍数罚款](条文补录101.lean#L105) · [第 45 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 46 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 47 条 · 施行日](条文补录001.lean#L615) |
-| [张家口市烟花爆竹安全管理条例](原文/张家口市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01746b6ca0a40ba3) | 32 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [5](张家口市烟花爆竹安全管理条例.lean#L11) · [第 6 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 7 条 · 条件下的两项禁止](条文补录601.lean#L144) · [第 10 条 · 批准或同意等前提](条文补录501.lean#L80) · [第 13 条 · 明示工作方针与并列要求](条文补录25101.lean#L12) · [第 16 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 22 条 · 分句条件义务](条文补录601.lean#L157) · [第 23 条 · 分项义务](条文补录301.lean#L159) · [第 24 条 · 罚款区间](条文补录001.lean#L628) · [第 25 条 · 罚款区间](条文补录001.lean#L641) · [第 26 条 · 罚款区间](条文补录001.lean#L655) · [第 27 条 · 罚款区间](条文补录001.lean#L669) · [第 28 条 · 罚款区间](条文补录001.lean#L682) · [第 29 条 · 罚款区间](数值规则.lean#L161) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L195) · [31](张家口市烟花爆竹安全管理条例.lean#L33) · [第 32 条 · 施行日](条文补录14401.lean#L14) |
+| [张家口市烟花爆竹安全管理条例](原文/张家口市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01746b6ca0a40ba3) | 32 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [5](张家口市烟花爆竹安全管理条例.lean#L11) · [第 6 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 7 条 · 条件下的两项禁止](条文补录601.lean#L144) · [8](张家口市烟花爆竹安全管理条例.lean#L68) · [9](张家口市烟花爆竹安全管理条例.lean#L81) · [第 10 条 · 批准或同意等前提](条文补录501.lean#L80) · [11](张家口市烟花爆竹安全管理条例.lean#L94) · [12](张家口市烟花爆竹安全管理条例.lean#L108) · [第 13 条 · 明示工作方针与并列要求](条文补录25101.lean#L12) · [14](张家口市烟花爆竹安全管理条例.lean#L122) · [15](张家口市烟花爆竹安全管理条例.lean#L135) · [第 16 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [17](张家口市烟花爆竹安全管理条例.lean#L148) · [18](张家口市烟花爆竹安全管理条例.lean#L162) · [19](张家口市烟花爆竹安全管理条例.lean#L178) · [20](张家口市烟花爆竹安全管理条例.lean#L205) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 22 条 · 分句条件义务](条文补录601.lean#L157) · [第 23 条 · 分项义务](条文补录301.lean#L159) · [第 24 条 · 罚款区间](条文补录001.lean#L628) · [第 25 条 · 罚款区间](条文补录001.lean#L641) · [第 26 条 · 罚款区间](条文补录001.lean#L655) · [第 27 条 · 罚款区间](条文补录001.lean#L669) · [第 28 条 · 罚款区间](条文补录001.lean#L682) · [第 29 条 · 罚款区间](数值规则.lean#L161) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L195) · [31](张家口市烟花爆竹安全管理条例.lean#L33) · [第 32 条 · 施行日](条文补录14401.lean#L14) |
 | [张家口市物业管理条例](原文/张家口市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a388fca017a6118f7632ce4) | 75 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 5 条 · 分项义务](条文补录301.lean#L179) · [第 6 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 7 条 · 职责清单中适用项目的记录](条文补录12801.lean#L29) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 10 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 11 条 · 签署事项核对](条文补录3001.lean#L12) · [第 12 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 13 条 · 会同办理事项与权限核对](条文补录9801.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L206) · [第 15 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 18 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 19 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 20 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 21 条 · 并列禁止记录核对](条文补录10101.lean#L72) · [第 22 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 23 条 · 主体许可行为](条文补录901.lean#L51) · [24](张家口市物业管理条例.lean#L11) · [第 25 条 · 日数余量](条文补录001.lean#L698) · [第 26 条 · 并列行为核对](条文补录2301.lean#L68) · [第 27 条 · 期限余量](数值规则.lean#L174) · [第 28 条 · 日数余量](条文补录001.lean#L714) · [第 29 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 30 条 · 村居委员会职责](条文补录701.lean#L118) · [第 31 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 32 条 · 日数余量](条文补录001.lean#L728) · [第 33 条 · 日数余量](条文补录001.lean#L749) · [第 34 条 · 日数余量](条文补录001.lean#L765) · [第 35 条 · 正向行为及其限定核对](条文补录14805.lean#L28) · [第 36 条 · 任一情形](条文补录001.lean#L781) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 38 条 · 日数余量](条文补录001.lean#L798) · [第 39 条 · 日数余量](条文补录001.lean#L812) · [第 40 条 · 条件许可行为](条文补录901.lean#L64) · [42](张家口市物业管理条例.lean#L31) · [第 43 条 · 组织实施主体](条文补录2201.lean#L38) · [第 44 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 45 条 · 义务](行为规范001.lean#L210) · [第 46 条 · 阶段义务](条文补录501.lean#L93) · [第 47 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [第 49 条 · 条件义务](条文补录401.lean#L197) · [第 50 条 · 并列两项任务](条文补录1101.lean#L169) · [第 51 条 · 义务](行为规范001.lean#L214) · [第 52 条 · 提前量](条文补录101.lean#L119) · [第 53 条 · 提前量](条文补录101.lean#L131) · [第 54 条 · 两项禁止](条文补录601.lean#L183) · [第 55 条 · 并列义务](条文补录401.lean#L210) · [第 56 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 57 条 · 分句条件义务](条文补录601.lean#L196) · [第 58 条 · 分句条件义务](条文补录601.lean#L209) · [第 59 条 · 义务](行为规范001.lean#L218) · [第 60 条 · 及时办理](条文补录1201.lean#L117) · [第 61 条 · 分句条件义务](条文补录601.lean#L222) · [第 62 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L45) · [第 63 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 64 条 · 及时办理](条文补录1201.lean#L130) · [第 65 条 · 数量上限](条文补录101.lean#L143) · [第 66 条 · 罚款区间](条文补录001.lean#L827) · [第 67 条 · 罚款区间](条文补录001.lean#L841) · [第 68 条 · 条件许可行为](条文补录901.lean#L77) · [第 69 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 70 条 · 罚款区间](条文补录001.lean#L854) · [第 71 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 72 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 73 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 74 条 · 明示办理依据和办理记录](条文补录10901.lean#L114) · [第 75 条 · 施行日](条文补录001.lean#L867) |
 | [张家口市生活垃圾分类管理条例](原文/张家口市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193afc9abe459fd) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 4 条 · 并列两项任务](条文补录1101.lean#L182) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 11 条 · 条件义务](条文补录401.lean#L223) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 13 条 · 职责分工事项](条文补录801.lean#L146) · [第 14 条 · 规定要求核对](条文补录1401.lean#L156) · [第 15 条 · 两项禁止](条文补录601.lean#L248) · [第 16 条 · 加强工作](条文补录1701.lean#L116) · [第 17 条 · 义务](行为规范001.lean#L225) · [18](张家口市生活垃圾分类管理条例.lean#L11) · [第 19 条 · 县级以上职责](条文补录701.lean#L131) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 21 条 · 普遍义务](条文补录701.lean#L144) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 23 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 24 条 · 将字限定与同案行为核对](条文补录8101.lean#L41) · [第 25 条 · 明示义务主体与共同条件](条文补录27201.lean#L30) · [第 26 条 · 条件权利行使](条文补录901.lean#L90) · [第 28 条 · 会同办理](条文补录1201.lean#L143) · [第 29 条 · 并列两项任务](条文补录1101.lean#L195) · [第 30 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 31 条 · 层级履行核对](条文补录4701.lean#L103) · [第 32 条 · 义务](行为规范001.lean#L229) · [33](张家口市生活垃圾分类管理条例.lean#L32) · [第 34 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [第 36 条 · 明示办理依据和办理记录](条文补录10901.lean#L131) · [第 37 条 · 施行日](条文补录001.lean#L880) |
-| [张家口市禁牧条例](原文/张家口市禁牧条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01624b23587634c6) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L200) · [第 4 条 · 并列原则核对](条文补录1401.lean#L169) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 办理管理主体](条文补录2201.lean#L51) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 8 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L236) · [第 10 条 · 明确事项核对](条文补录3001.lean#L25) · [11](张家口市禁牧条例.lean#L11) · [第 12 条 · 并列三项任务](条文补录1101.lean#L208) · [第 13 条 · 义务](行为规范001.lean#L240) · [14](张家口市禁牧条例.lean#L29) · [第 15 条 · 义务](行为规范001.lean#L244) · [第 16 条 · 罚款区间](数值规则.lean#L187) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 19 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 20 条 · 机构身份与可选事项记录](条文补录14201.lean#L10) |
+| [张家口市禁牧条例](原文/张家口市禁牧条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01624b23587634c6) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L200) · [3](张家口市禁牧条例.lean#L62) · [第 4 条 · 并列原则核对](条文补录1401.lean#L169) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 办理管理主体](条文补录2201.lean#L51) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 8 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L236) · [第 10 条 · 明确事项核对](条文补录3001.lean#L25) · [11](张家口市禁牧条例.lean#L11) · [第 12 条 · 并列三项任务](条文补录1101.lean#L208) · [第 13 条 · 义务](行为规范001.lean#L240) · [14](张家口市禁牧条例.lean#L29) · [第 15 条 · 义务](行为规范001.lean#L244) · [第 16 条 · 罚款区间](数值规则.lean#L187) · [17](张家口市禁牧条例.lean#L75) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 19 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 20 条 · 机构身份与可选事项记录](条文补录14201.lean#L10) |
 | [张家口市蔚县历史文化名城保护管理条例](原文/张家口市蔚县历史文化名城保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf019761d79be679e0) | 41 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 义务](行为规范001.lean#L251) · [第 5 条 · 并列义务](条文补录401.lean#L236) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 7 条 · 加强工作](条文补录1701.lean#L129) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 9 条 · 及时办理](条文补录1201.lean#L156) · [第 10 条 · 义务](行为规范001.lean#L255) · [第 11 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 13 条 · 并列义务](条文补录401.lean#L249) · [第 14 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 15 条 · 禁止行为](条文补录001.lean#L893) · [16](张家口市蔚县历史文化名城保护管理条例.lean#L11) · [第 17 条 · 条件义务](条文补录401.lean#L262) · [第 18 条 · 期限余量](数值规则.lean#L202) · [第 19 条 · 并列依据核对](条文补录2301.lean#L82) · [第 20 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [22](张家口市蔚县历史文化名城保护管理条例.lean#L33) · [第 23 条 · 清单义务适用](条文补录2001.lean#L13) · [第 24 条 · 条件义务](条文补录401.lean#L275) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 26 条 · 义务](行为规范001.lean#L259) · [第 27 条 · 办理程度核对](条文补录2501.lean#L130) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 29 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 30 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 32 条 · 主体许可行为](条文补录901.lean#L103) · [第 33 条 · 并列两项任务](条文补录1101.lean#L221) · [第 34 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 36 条 · 罚款区间](条文补录001.lean#L917) · [第 37 条 · 罚款区间](条文补录001.lean#L930) · [第 38 条 · 罚款区间](条文补录001.lean#L943) · [第 39 条 · 依规办理核对](条文补录3801.lean#L26) · [第 40 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [第 41 条 · 施行日](条文补录001.lean#L956) |

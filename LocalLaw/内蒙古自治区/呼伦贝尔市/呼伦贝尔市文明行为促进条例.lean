@@ -65,3 +65,35 @@ example : priorityEntertainmentNoise true true true false false true = true := b
 example : priorityEntertainmentNoise true true false true true true = false := by decide
 
 end LocalLaw.«内蒙古自治区».«呼伦贝尔市».«呼伦贝尔市文明行为促进条例»
+
+
+/- 《呼伦贝尔市文明行为促进条例》
+呼伦贝尔市人民代表大会常务委员会 · 索引公布日 2020-12-14，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff8081817b63b679017b710d624d07e2
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼伦贝尔市».«呼伦贝尔市文明行为促进条例».Extra25
+
+/- 原文
+第二十五条　倡导无偿献血和自愿捐献造血干细胞、人体组织、器官、遗体等行为。
+-/
+
+/- 公益倡导的无偿和自愿条件。条文倡导无偿献血及自愿进行列举的捐献 -/
+inductive DonationCategory where
+  | blood
+  | otherListedDonation
+
+def donationEncouraged (category : DonationCategory) (unpaid voluntary : Bool) : Bool :=
+  match category with
+  | .blood => unpaid
+  | .otherListedDonation => voluntary
+
+theorem donationEncouraged_depends_on_category (unpaid voluntary : Bool) :
+    donationEncouraged .blood unpaid voluntary = unpaid ∧
+      donationEncouraged .otherListedDonation unpaid voluntary = voluntary := by
+  exact ⟨rfl, rfl⟩
+
+example : donationEncouraged .blood true true = true := by decide
+example : donationEncouraged .otherListedDonation true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼伦贝尔市».«呼伦贝尔市文明行为促进条例».Extra25

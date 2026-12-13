@@ -52,3 +52,35 @@ example : adoptionRoute true false false false true = false := by decide
 example : adoptionRoute false true false true false = false := by decide
 
 end LocalLaw.«浙江省».«嘉兴市».«嘉兴市养犬管理条例»
+
+
+/- 《嘉兴市养犬管理条例》
+嘉兴市人民代表大会常务委员会 · 索引公布日 2021-10-13，施行日 2021-10-13
+https://flk.npc.gov.cn/detail?id=ff8081817d096e43017d0ccf16be04fc
+-/
+
+namespace LocalLaw.«浙江省».«嘉兴市».«嘉兴市养犬管理条例».Extra5
+
+/- 原文
+第五条　重点管理区内实行犬只狂犬病免疫和养犬准养登记制度。未经狂犬病免疫和准养登记，任何单位和个人不得饲养犬只。
+一般管理区内实行犬只狂犬病免疫制度。
+-/
+
+/- 分区养犬行政条件。两类区域均实行免疫制度，重点管理区另要求准养登记，此处仅使用免疫状态 -/
+inductive DogManagementZone where
+  | key
+  | general
+
+def meetsDogKeepingRequirements (zone : DogManagementZone) (immunized registered : Bool) : Bool :=
+  match zone with
+  | .key => immunized && registered
+  | .general => immunized
+
+theorem keyZoneRequiresRegistration :
+    meetsDogKeepingRequirements .key true false = false := rfl
+example : meetsDogKeepingRequirements .key true true = true := rfl
+example : meetsDogKeepingRequirements .key false true = false := rfl
+example : meetsDogKeepingRequirements .general true false = true := rfl
+example : meetsDogKeepingRequirements .general false true = false := rfl
+
+end LocalLaw.«浙江省».«嘉兴市».«嘉兴市养犬管理条例».Extra5

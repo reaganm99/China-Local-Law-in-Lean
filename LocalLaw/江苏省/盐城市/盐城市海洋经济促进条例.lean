@@ -40,3 +40,27 @@ example : marineInnovationAligned true true true = true := by decide
 example : marineInnovationAligned true true false = false := by decide
 
 end LocalLaw.«江苏省».«盐城市».«盐城市海洋经济促进条例»
+
+
+/- 《盐城市海洋经济促进条例》
+盐城市人民代表大会常务委员会 · 索引公布日 2024-12-09，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f093101941b9010836ccd
+-/
+
+namespace LocalLaw.«江苏省».«盐城市».«盐城市海洋经济促进条例».Extra16
+
+/- 原文
+第十六条　加强海洋牧场、渔港经济区建设，发展种苗繁育、设施渔业和水产品精深加工，扶持远洋渔业发展，支持建设水产品电商交易和服务平台、水产品冷链物流体系，打造高端水产品集散交易中心。
+-/
+
+/- 水产品流通。核查方案是否符合本条列出的电商交易服务平台或冷链物流体系建设支持方向。 -/
+def supportsSeafoodDistribution (seafoodProject commercePlatform coldChain : Bool) : Bool :=
+  seafoodProject && (commercePlatform || coldChain)
+
+theorem supportsSeafoodDistributionCriterion (seafoodProject commercePlatform coldChain : Bool) : supportsSeafoodDistribution seafoodProject commercePlatform coldChain = true ↔ seafoodProject = true ∧ (commercePlatform = true ∨ coldChain = true) := by
+  simp [supportsSeafoodDistribution, Bool.and_eq_true, Bool.or_eq_true]
+
+example : supportsSeafoodDistribution true false true = true := by decide
+example : supportsSeafoodDistribution false true true = false := by decide
+
+end LocalLaw.«江苏省».«盐城市».«盐城市海洋经济促进条例».Extra16

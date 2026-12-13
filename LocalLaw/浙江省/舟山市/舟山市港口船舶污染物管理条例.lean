@@ -45,3 +45,49 @@ example : PortDisclosure true true false true = false := by decide
 example : PortDisclosure true true true false = false := by decide
 
 end LocalLaw.«浙江省».«舟山市».«舟山市港口船舶污染物管理条例»
+
+
+/- 《舟山市港口船舶污染物管理条例》
+舟山市人民代表大会常务委员会 · 索引公布日 2026-08-11，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06b7d8319369c
+-/
+
+namespace LocalLaw.«浙江省».«舟山市».«舟山市港口船舶污染物管理条例».Extra11
+
+/- 原文
+第十一条　船舶污染物按照船舶垃圾、生活污水、含油污水、残油（油泥）、含有毒有害液体物质污水、废气、噪声进行分类管理。
+-/
+
+/- 船舶污染物分类。按条文七类分别管理 -/
+inductive VesselWasteStream where
+  | garbage | domesticSewage | oilyWater | residualOil | harmfulLiquidWastewater | exhaust | noise
+inductive PollutionManagementCategory where
+  | garbage | domesticSewage | oilyWater | residualOil | harmfulLiquidWastewater | exhaust | noise
+  deriving DecidableEq
+def vesselPollutionCategory : VesselWasteStream → PollutionManagementCategory
+  | .garbage => .garbage
+  | .domesticSewage => .domesticSewage
+  | .oilyWater => .oilyWater
+  | .residualOil => .residualOil
+  | .harmfulLiquidWastewater => .harmfulLiquidWastewater
+  | .exhaust => .exhaust
+  | .noise => .noise
+theorem vesselWasteStreamsDistinct : Function.Injective vesselPollutionCategory := by
+  intro x y h
+  cases x <;> cases y <;> simp_all [vesselPollutionCategory]
+example : vesselPollutionCategory .noise = .noise := rfl
+example : vesselPollutionCategory .domesticSewage ≠ vesselPollutionCategory .oilyWater := by decide
+
+/- 原文
+第三十九条　本条例所称的船舶，不含军事船舶。
+-/
+
+/- 船舶定义排除项。军事船舶不计入本条例所称船舶 -/
+def includedVessel (isVessel militaryVessel : Bool) : Bool :=
+  isVessel && !militaryVessel
+theorem militaryVesselExcluded (v : Bool) : includedVessel v true = false := by
+  cases v <;> rfl
+example : includedVessel true false = true := rfl
+example : includedVessel false false = false := rfl
+
+end LocalLaw.«浙江省».«舟山市».«舟山市港口船舶污染物管理条例».Extra11

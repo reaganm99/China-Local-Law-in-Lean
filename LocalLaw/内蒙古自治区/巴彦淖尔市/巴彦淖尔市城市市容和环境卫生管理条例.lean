@@ -38,3 +38,29 @@ example : siteWashingAndPaving true true = true := by decide
 example : siteWashingAndPaving false true = false := by decide
 
 end LocalLaw.«内蒙古自治区».«巴彦淖尔市».«巴彦淖尔市城市市容和环境卫生管理条例»
+
+
+/- 《巴彦淖尔市城市市容和环境卫生管理条例》
+巴彦淖尔市人民代表大会常务委员会 · 索引公布日 2019-01-02，施行日 2019-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168ef4ec02f135a
+-/
+
+namespace LocalLaw.«内蒙古自治区».«巴彦淖尔市».«巴彦淖尔市城市市容和环境卫生管理条例».Extra27
+
+/- 原文
+第二十七条　工业、医疗、屠宰、生物制品等产生的垃圾不得混入生活垃圾排放。
+-/
+
+/- 生活垃圾混排禁令。工业、医疗、屠宰、生物制品等来源的垃圾不得混入生活垃圾排放 -/
+def householdWasteMixingProhibited
+    (industrial medical slaughter biologicalProducts otherCovered mixedDischarge : Bool) : Bool :=
+  (industrial || medical || slaughter || biologicalProducts || otherCovered) && mixedDischarge
+
+theorem industrial_waste_mixing_prohibited (medical slaughter biologicalProducts otherCovered : Bool) :
+    householdWasteMixingProhibited true medical slaughter biologicalProducts otherCovered true = true :=
+  rfl
+
+example : householdWasteMixingProhibited false true false false false true = true := rfl
+example : householdWasteMixingProhibited true false false false false false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«巴彦淖尔市».«巴彦淖尔市城市市容和环境卫生管理条例».Extra27

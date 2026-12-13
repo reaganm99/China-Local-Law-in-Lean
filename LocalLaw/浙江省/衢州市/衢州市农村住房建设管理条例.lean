@@ -57,3 +57,52 @@ example : withinRuralHousingLimits 2 221 1000 = true := rfl
 example : withinRuralHousingLimits 2 220 1001 = false := rfl
 
 end LocalLaw.«浙江省».«衢州市».«衢州市农村住房建设管理条例»
+
+
+/- 《衢州市农村住房建设管理条例》
+衢州市人民代表大会常务委员会 · 索引公布日 2021-01-05，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff808081774c7a3d01776c46a9d315ed
+-/
+
+namespace LocalLaw.«浙江省».«衢州市».«衢州市农村住房建设管理条例».Extra12
+
+/- 原文
+第十二条　下列区域不得建设农村住房：
+（一）永久基本农田；— 5 —
+（二）地质灾害危险区；
+（三）饮用水水源一级保护区；
+（四）风景名胜区核心景区；
+（五）河道管理范围；
+（六）法律、法规规定的其他不得进行农村住房建设区域。
+-/
+
+/- 农村住房的选址禁建条件。任一列明的区域属性成立即可触发本条选址禁建。 -/
+def ruralHousingSiteProhibited (basicFarmland geologicalHazard waterSourceCore scenicCore riverManagement otherLegalBan : Bool) : Bool :=
+  basicFarmland || geologicalHazard || waterSourceCore || scenicCore || riverManagement || otherLegalBan
+
+theorem river_management_area_precludes_construction (f g w s o : Bool) :
+    ruralHousingSiteProhibited f g w s true o = true := by
+  simp [ruralHousingSiteProhibited]
+
+example : ruralHousingSiteProhibited true false false false false false = true := rfl
+example : ruralHousingSiteProhibited false false false false false false = false := rfl
+
+/- 原文
+第四十三条　农村危险住房的治理，依照《浙江省房屋使用安全管理条例》的规定执行。
+-/
+
+/- 农村危险住房治理的法源衔接。属于农村住房且属于危险住房时，治理依照《浙江省房屋使用安全管理条例》。 -/
+inductive HousingGovernanceReference where
+  | zhejiangBuildingUseSafetyRegulation
+  deriving DecidableEq
+
+def ruralHousingGovernanceReference (rural dangerous : Bool) : Option HousingGovernanceReference :=
+  if rural && dangerous then some .zhejiangBuildingUseSafetyRegulation else none
+
+theorem ordinary_rural_housing_outside_referral :
+    ruralHousingGovernanceReference true false = none := rfl
+
+example : ruralHousingGovernanceReference true true = some .zhejiangBuildingUseSafetyRegulation := rfl
+example : ruralHousingGovernanceReference false true = none := rfl
+
+end LocalLaw.«浙江省».«衢州市».«衢州市农村住房建设管理条例».Extra12

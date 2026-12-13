@@ -2,7 +2,7 @@
 
 [返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **22 件**。其中 22 件合计 **819 条**，0 件条数待核。已开始 22 件，含 766 条规则和 21 条施行日。
+候选 **22 件**。其中 22 件合计 **819 条**，0 件条数待核。已开始 22 件，含 777 条规则和 21 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -91,6 +91,27 @@ example : expertConsultationMet true false false = false := by decide
 
 </details>
 
+> 第二十二条　除依法批准的基础设施和公共服务设施建设外，不得在府山、塔山、蕺山等山体范围内进行与古城保护无关的生产和开发活动，不得侵占、破坏山体，不得擅自砍伐林木，不得倾倒、堆放污染物。
+
+[第 22 条 · 古城山体活动限制 · 查看 Lean 形式化](绍兴古城保护利用条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 古城山体活动限制。在所列山体范围内，禁止与古城保护无关的生产开发，但依法批准的基础设施或公共服务设施建设除外。禁止侵占破坏、擅伐林木及倾倒堆放污染物。 -/
+def hillActivityProhibited (inHill unrelatedDevelopment approved facility encroachmentOrDamage unauthorizedFelling pollutionDeposit : Bool) : Bool :=
+  inHill && ((unrelatedDevelopment && !(approved && facility)) || encroachmentOrDamage || unauthorizedFelling || pollutionDeposit)
+
+theorem damageStillProhibited (felling deposit : Bool) : hillActivityProhibited true true true true true felling deposit = true := by
+  rfl
+
+example : hillActivityProhibited true true false true false false false = true := by decide
+example : hillActivityProhibited true true true true false false false = false := by decide
+```
+
+</details>
+
 > 第二十五条　列入保护名录的传统民居，其所有权人、使用人应当合法、安全使用传统民居，维护传统民居完好，防止传统民居毁损，不得擅自拆卸、转让构件。
 > 列入保护名录的传统民居需修缮的，所有权人应当及时修缮，所有权人和使用人就修缮另有约定的从其约定。越城区人民政府可以与公有传统民居使用人、非公有传统民居所有权人签订协议，对传统民居的保护义务和享受补助等事项作出约定。补助办法由越城区人民政府另行制定。
 
@@ -126,6 +147,122 @@ example : repairArrangement true false false = .outsideScope := by decide
 
 索引公布日 2022-10-10，施行日 2022-11-01。
 
+> 第一条　为了传承发展"枫桥经验"，在高质量发展中推进共同富裕和市域现代化，根据有关法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](绍兴市“枫桥经验”传承发展条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。传承发展枫桥经验，并在高质量发展中推进共同富裕和市域现代化。 -/
+structure FengqiaoObjectives where
+  developsFengqiaoExperience : Bool
+  highQualityDevelopment : Bool
+  advancesCommonProsperity : Bool
+  advancesMunicipalModernization : Bool
+
+def meetsStatedObjectives (objectives : FengqiaoObjectives) : Bool :=
+  objectives.highQualityDevelopment && objectives.developsFengqiaoExperience &&
+    objectives.advancesCommonProsperity && objectives.advancesMunicipalModernization
+
+theorem listedPurposes (objectives : FengqiaoObjectives) :
+    meetsStatedObjectives objectives = true →
+      objectives.advancesCommonProsperity = true ∧ objectives.advancesMunicipalModernization = true := by
+  simp only [meetsStatedObjectives, Bool.and_eq_true]
+  intro h
+  exact ⟨h.1.2, h.2⟩
+
+example : meetsStatedObjectives ⟨true, true, true, true⟩ = true := by decide
+example : meetsStatedObjectives ⟨true, true, false, true⟩ = false := by decide
+```
+
+</details>
+
+> 第二条　本市行政区域内"枫桥经验"传承发展及其相关工作，适用本条例。
+
+[第 2 条 · 地域与事项范围 · 查看 Lean 形式化](绍兴市“枫桥经验”传承发展条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域与事项范围。市域内的传承发展工作或者相关工作适用本条例。 -/
+def coveredWork (inCity development related : Bool) : Bool :=
+  inCity && (development || related)
+
+theorem outsideCityNotCovered (development related : Bool) : coveredWork false development related = false := by
+  rfl
+
+example : coveredWork true false true = true := by decide
+example : coveredWork false true true = false := by decide
+```
+
+</details>
+
+> 第三条　本条例所称"枫桥经验"，是指源于二十世纪六十年代初由诸暨枫桥干部群众创造的化解矛盾的工作方法，其内涵是坚持和贯彻党的群众路线，在党的领导下，充分发动群众、组织群众、依靠群众解决群众自己的事情，做到小事不出村、大事不出镇、矛盾不上交。
+> 传承发展"枫桥经验"，应当结合本地历史文化传统、经济社会发展实际，守正创新，与时俱进，坚持和发展新时代"枫桥经验"，践行以人民为中心的发展思想，贯彻全过程人民民主理念，做到系统治理、依法治理、综合治理、源头治理，推进基层社会治理现代化。
+
+[第 3 条 · 地方适应与治理原则 · 查看 Lean 形式化](绍兴市“枫桥经验”传承发展条例.lean#L104)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方适应与治理原则。传承发展应结合当地历史文化传统及经济社会实际，并实行系统、依法、综合、源头治理。 -/
+def governancePrinciples (localCulture localConditions systemic lawful integrated atSource : Bool) : Bool :=
+  localCulture && localConditions && systemic && lawful && integrated && atSource
+
+theorem lawfulGovernanceRequired (culture conditions systemic integrated source : Bool) : governancePrinciples culture conditions systemic false integrated source = false := by
+  cases culture <;> cases conditions <;> cases systemic <;> rfl
+
+example : governancePrinciples true true true true true true = true := by decide
+example : governancePrinciples true true true false true true = false := by decide
+```
+
+</details>
+
+> 第四条　市、县（市、区）"枫桥经验"传承发展领导机构组织协调、指导推动"枫桥经验"传承发展工作，做好下列工作：
+> （一）编制规划和制定工作计划，研究"枫桥经验"传承发展重大问题；
+> （二）组织开展理论研究、文化交流和宣传教育；
+> （三）组织开展考核评估、品牌建设和表彰奖励工作；
+> （四）其他"枫桥经验"传承发展相关工作。
+> "枫桥经验"传承发展领导机构各成员单位按照职责开展相关工作，其办事机构负责日常工作。
+
+[第 4 条 · 工作职责 · 查看 Lean 形式化](绍兴市“枫桥经验”传承发展条例.lean#L119)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工作职责。领导机构负责统筹及所列工作，成员单位按职责落实，办事机构负责日常工作。 -/
+inductive FengqiaoRole where
+  | leadership | memberUnit | office
+
+inductive FengqiaoWork where
+  | coordination | planningAndMajorIssues | researchCultureAndEducation
+  | evaluationBrandingAndAwards | otherRelatedWork | dailyOperations
+
+def responsibleForWork (role : FengqiaoRole) (work : FengqiaoWork) (withinDuties : Bool) : Bool :=
+  match role, work with
+  | .leadership, .coordination | .leadership, .planningAndMajorIssues
+  | .leadership, .researchCultureAndEducation | .leadership, .evaluationBrandingAndAwards
+  | .leadership, .otherRelatedWork => true
+  | .memberUnit, _ => withinDuties
+  | .office, .dailyOperations => true
+  | _, _ => false
+
+theorem dailyAndAssignedWork (withinDuties : Bool) :
+    responsibleForWork .office .dailyOperations withinDuties = true ∧
+      responsibleForWork .memberUnit .coordination false = false := by
+  exact ⟨rfl, rfl⟩
+
+example : responsibleForWork .leadership .evaluationBrandingAndAwards false = true := by decide
+example : responsibleForWork .office .evaluationBrandingAndAwards true = false := by decide
+```
+
+</details>
+
 > 第五条　市、县（市、区）人民政府应当将"枫桥经验"传承发展纳入国民经济和社会发展规划纲要，完善工作落实机制，建立基层创新激励制度，并将相关经费列入同级财政预算。
 > 乡镇人民政府、街道办事处按照职责做好辖区内"枫桥经验"传承发展工作。
 > 村（居）民委员会协助乡镇人民政府、街道办事处开展"枫桥经验"传承发展工作。
@@ -148,6 +285,27 @@ theorem article5_budget_required (fundedInSameLevelBudget : Bool) :
 example : article5MunicipalCountyMeasures true true true true = true := rfl
 example : article5MunicipalCountyMeasures true true true false = false := rfl
 example : article5MunicipalCountyMeasures true false true true = false := rfl
+```
+
+</details>
+
+> 第六条　鼓励、支持、引导公民、法人以及其他组织依法有序参与"枫桥经验"传承发展工作。
+
+[第 6 条 · 社会参与 · 查看 Lean 形式化](绍兴市“枫桥经验”传承发展条例.lean#L153)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社会参与。依法且有序参与的公民、法人和其他组织属于鼓励、支持、引导范围。 -/
+def encouragedParticipation (citizen legalPerson otherOrganization lawful orderly : Bool) : Bool :=
+  (citizen || legalPerson || otherOrganization) && lawful && orderly
+
+theorem orderlyParticipationRequired (citizen legalPerson otherOrganization lawful : Bool) : encouragedParticipation citizen legalPerson otherOrganization lawful false = false := by
+  unfold encouragedParticipation; cases ((citizen || legalPerson || otherOrganization) && lawful) <;> rfl
+
+example : encouragedParticipation false true false true true = true := by decide
+example : encouragedParticipation true false false false true = false := by decide
 ```
 
 </details>
@@ -184,9 +342,72 @@ example : article20EducationDutiesMet .partySchoolOrCadreTraining false true tru
 
 </details>
 
+> 第二十二条　鼓励各类文化团体、文艺工作者、文化场所经营单位开展"枫桥经验"主题文艺作品创作、展演展映等活动。
+
+[第 22 条 · 文化活动 · 查看 Lean 形式化](绍兴市“枫桥经验”传承发展条例.lean#L167)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文化活动。鼓励文化团体、文艺工作者和文化场所经营单位开展枫桥经验主题创作及展演展映等活动。 -/
+def encouragedCulture (group artist venue themed relevantActivity : Bool) : Bool :=
+  (group || artist || venue) && themed && relevantActivity
+
+theorem themeRequired (group artist venue activity : Bool) : encouragedCulture group artist venue false activity = false := by
+  unfold encouragedCulture; cases (group || artist || venue) <;> rfl
+
+example : encouragedCulture false true false true true = true := by decide
+example : encouragedCulture true false false false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　每年11月为"枫桥经验"宣传月。
+
+[第 24 条 · 宣传月 · 查看 Lean 形式化](绍兴市“枫桥经验”传承发展条例.lean#L181)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宣传月。每年十一月为枫桥经验宣传月。 -/
+def campaignMonth (month : Nat) : Bool :=
+  month == 11
+
+theorem campaignMonthExactlyNovember (month : Nat) : campaignMonth month = true ↔ month = 11 := by
+  simp [campaignMonth]
+
+example : campaignMonth 11 = true := by decide
+example : campaignMonth 10 = false := by decide
+```
+
+</details>
+
 ### [绍兴市人才发展促进条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f2cc854cf4001)
 
 索引公布日 2024-04-07，施行日 2024-05-01。
+
+> 第十七条　市、县（市、区）人民政府推进实验室、共建研究院、新型研发机构等科创平台高质量发展，鼓励民营人才创业园、人才飞地等建设，支持高等院校、职业学校、科研院所和企业事业单位等用人单位建设院士专家工作站、博士后工作站、博士创新站、企业研发中心、实训基地等平台。
+
+[第 17 条 · 平台发展与建设 · 查看 Lean 形式化](绍兴市人才发展促进条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平台发展与建设。市、县级政府推进科创平台发展，鼓励民营人才创业园及人才飞地建设，支持用人单位建设人才和研发平台。 -/
+def talentPlatformMeasure (government employer sciencePlatform privateTalentPark talentEnclave employerPlatform : Bool) : Nat → Bool :=
+  fun measure => government && ((measure == 0 && sciencePlatform) || (measure == 1 && (privateTalentPark || talentEnclave)) || (measure == 2 && employer && employerPlatform))
+
+theorem employerPlatformSupported : talentPlatformMeasure true true false false false true 2 = true := by
+  decide
+
+example : talentPlatformMeasure true false false false true false 1 = true := by decide
+example : talentPlatformMeasure true false false false false true 2 = false := by decide
+```
+
+</details>
 
 > 第二十八条　加强青年人才引进培养，支持符合条件的青年人才参与重大政策咨询、重大项目论证、重大科技计划项目、重点工程建设、标准制定。
 > 市、县（市、区）人民政府实施的各类人才计划、工程应当安排一定比例名额，用于支持青年人才引进培养。
@@ -630,6 +851,77 @@ example : article4GeneralAssignment .other false = false := by decide
 ### [绍兴市文明行为促进条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f18c17287)
 
 索引公布日 2017-10-31，施行日 2017-12-01。
+
+> 第十四条　公民应当遵守乡风文明行为规范：
+> （一）移风易俗，摒弃陋习，抵制低俗，文明过节，安全祭扫，不搞封建迷信活动，不违反规定燃放烟花爆竹；
+> （二）婚丧嫁娶不噪声扰民，不影响他人正常生活；
+> （三）绿色消费，节约使用资源，不铺张浪费；
+> （四）保护绍兴水乡风貌，保持河道、湖泊等水体干净整洁，不违反规定洗涤、游泳、养殖和捕捞，不在河岸堆放杂物、乱搭乱建。
+
+[第 14 条 · 乡风文明义务 · 查看 Lean 形式化](绍兴市文明行为促进条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡风文明义务。婚丧活动不得扰民或妨碍正常生活，应绿色节约消费并维护水体和河岸环境。 -/
+structure RuralConduct where
+  customsImproved : Bool
+  avoidsVulgarity : Bool
+  civilizedFestivals : Bool
+  safeMemorialVisits : Bool
+  avoidsSuperstition : Bool
+  compliesWithFireworkRules : Bool
+  noiseDisturbs : Bool
+  lifeDisrupted : Bool
+  greenConsumption : Bool
+  resourceSaving : Bool
+  avoidsWaste : Bool
+  protectsWaterTownLandscape : Bool
+  waterKeptClean : Bool
+  compliesWithWaterUseRules : Bool
+  riverbankClear : Bool
+  avoidsUnauthorizedConstruction : Bool
+
+def ruralConduct (conduct : RuralConduct) : Bool :=
+  !conduct.noiseDisturbs && !conduct.lifeDisrupted && conduct.customsImproved &&
+    conduct.avoidsVulgarity && conduct.civilizedFestivals && conduct.safeMemorialVisits &&
+    conduct.avoidsSuperstition && conduct.compliesWithFireworkRules && conduct.greenConsumption &&
+    conduct.resourceSaving && conduct.avoidsWaste && conduct.protectsWaterTownLandscape &&
+    conduct.waterKeptClean && conduct.compliesWithWaterUseRules && conduct.riverbankClear &&
+    conduct.avoidsUnauthorizedConstruction
+
+theorem noiseDisturbanceFails (conduct : RuralConduct) :
+    ruralConduct { conduct with noiseDisturbs := true } = false := by
+  rfl
+
+example : ruralConduct ⟨true, true, true, true, true, true, false, false, true, true, true, true, true, true, true, true⟩ = true := by decide
+example : ruralConduct ⟨true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true⟩ = false := by decide
+```
+
+</details>
+
+> 第十七条　鼓励无偿献血及捐献造血干细胞、遗体、人体器官的行为。
+> 无偿献血的个人及其配偶和直系亲属可以在血液使用方面依法获得优先、优惠待遇。
+
+[第 17 条 · 待遇主体资格 · 查看 Lean 形式化](绍兴市文明行为促进条例.lean#L113)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 待遇主体资格。无偿献血者及其配偶、直系亲属可以依法获得用血优先和优惠待遇。 -/
+def bloodBenefitEligible (unpaidDonor self spouse directRelative legalConditions : Bool) : Bool :=
+  unpaidDonor && (self || spouse || directRelative) && legalConditions
+
+theorem legalConditionsRequired (donor self spouse relative : Bool) : bloodBenefitEligible donor self spouse relative false = false := by
+  unfold bloodBenefitEligible; cases (donor && (self || spouse || relative)) <;> rfl
+
+example : bloodBenefitEligible true false true false true = true := by decide
+example : bloodBenefitEligible true false false false true = false := by decide
+```
+
+</details>
 
 > 第三十五条　违反本条例第七条第二项规定，随地便溺的，可以由综合行政执法部门处五十元罚款。
 
@@ -1334,9 +1626,9 @@ example : mustRequestStopAndAnnounce false false false false true false = false 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [绍兴会稽山古香榧群保护规定](原文/绍兴会稽山古香榧群保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801685ad068de0f91) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [3](绍兴会稽山古香榧群保护规定.lean#L11) · [第 4 条 · 可选办理方式](条文补录3101.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 明示途径核对](条文补录2701.lean#L12) · [第 7 条 · 罚款区间](条文补录001.lean#L14) · [第 8 条 · 罚款区间](条文补录001.lean#L32) · [第 9 条 · 罚款区间](条文补录001.lean#L51) · [第 10 条 · 并列公开核对](条文补录2301.lean#L12) · [第 11 条 · 罚款区间](条文补录001.lean#L65) · [12](绍兴会稽山古香榧群保护规定.lean#L28) · [第 13 条 · 义务](行为规范001.lean#L16) · [第 14 条 · 明示依据与义务适用事项](条文补录25501.lean#L9) · [第 15 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 16 条 · 加强工作](条文补录1701.lean#L12) · [第 17 条 · 期限余量](数值规则.lean#L11) · [第 18 条 · 并列三项任务](条文补录1101.lean#L13) · [第 19 条 · 明示义务主体与共同条件](条文补录27201.lean#L30) · [第 20 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 21 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 22 条 · 支持事项](条文补录1501.lean#L12) · [第 23 条 · 任一情形](条文补录001.lean#L79) · [第 24 条 · 责任转致核对](条文补录3301.lean#L12) · [第 25 条 · 施行日](条文补录14201.lean#L14) |
-| [绍兴古城保护利用条例](原文/绍兴古城保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685adc47650fea) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 条件义务](条文补录401.lean#L15) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 办理管理主体](条文补录2201.lean#L12) · [7](绍兴古城保护利用条例.lean#L11) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L23) · [第 10 条 · 义务](行为规范001.lean#L27) · [第 11 条 · 组织开展活动](条文补录1701.lean#L25) · [第 12 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 13 条 · 义务](行为规范001.lean#L31) · [第 14 条 · 衔接关系核对](条文补录2701.lean#L25) · [第 15 条 · 义务](行为规范001.lean#L35) · [第 16 条 · 阶段义务](条文补录501.lean#L15) · [第 17 条 · 义务](行为规范001.lean#L39) · [第 18 条 · 并列行为核对](条文补录2301.lean#L26) · [第 19 条 · 禁止行为](条文补录001.lean#L96) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 24 条 · 制定编制主体](条文补录2201.lean#L25) · [25](绍兴古城保护利用条例.lean#L26) · [第 26 条 · 义务](行为规范001.lean#L43) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 28 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 31 条 · 条件义务](条文补录401.lean#L28) · [第 32 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 33 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 35 条 · 鼓励事项](条文补录1501.lean#L26) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 37 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 38 条 · 主体许可行为](条文补录901.lean#L12) · [第 39 条 · 逐年办理](条文补录1201.lean#L13) · [第 40 条 · 数量下限](条文补录101.lean#L13) · [第 41 条 · 义务](行为规范001.lean#L47) · [第 42 条 · 义务](行为规范001.lean#L51) · [第 43 条 · 责任转致核对](条文补录3301.lean#L26) · [第 44 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 45 条 · 罚款区间](数值规则.lean#L25) · [第 46 条 · 罚款区间](条文补录001.lean#L114) · [第 47 条 · 罚款区间](条文补录001.lean#L127) · [第 48 条 · 施行日](条文补录14201.lean#L28) |
-| [绍兴市“枫桥经验”传承发展条例](原文/绍兴市“枫桥经验”传承发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d903018419b538f741b5) | 26 | [5](绍兴市“枫桥经验”传承发展条例.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L58) · [第 8 条 · 义务](行为规范001.lean#L62) · [第 9 条 · 明示义务主体与共同条件](条文补录27201.lean#L51) · [第 10 条 · 义务](行为规范001.lean#L66) · [第 11 条 · 义务](行为规范001.lean#L70) · [第 12 条 · 义务](行为规范001.lean#L74) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 15 条 · 义务](行为规范001.lean#L78) · [第 16 条 · 义务](行为规范001.lean#L82) · [第 17 条 · 义务](行为规范001.lean#L86) · [第 18 条 · 明示义务主体与共同条件](条文补录27201.lean#L72) · [第 19 条 · 明示义务主体与共同条件](条文补录27201.lean#L93) · [20](绍兴市“枫桥经验”传承发展条例.lean#L30) · [第 21 条 · 明示义务主体与共同条件](条文补录27201.lean#L114) · [第 23 条 · 明示义务主体与共同条件](条文补录27201.lean#L135) · [第 25 条 · 及时办理](条文补录1201.lean#L26) · [第 26 条 · 施行日](条文补录001.lean#L143) |
-| [绍兴市人才发展促进条例](原文/绍兴市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f2cc854cf4001) | 48 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 并列两项任务](条文补录1101.lean#L26) · [第 8 条 · 义务](行为规范001.lean#L93) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 10 条 · 周期办理](条文补录1201.lean#L39) · [第 11 条 · 加强工作](条文补录1701.lean#L38) · [第 12 条 · 逐年活动所在周核对](条文补录11301.lean#L26) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 14 条 · 编制文件](条文补录1601.lean#L38) · [第 15 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 16 条 · 并列两项任务](条文补录1101.lean#L39) · [第 18 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 19 条 · 并列三项任务](条文补录1101.lean#L52) · [第 20 条 · 并列两项任务](条文补录1101.lean#L65) · [第 21 条 · 层级履行核对](条文补录4701.lean#L28) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 23 条 · 加强工作](条文补录1701.lean#L51) · [第 24 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 25 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 27 条 · 并列三项任务](条文补录1101.lean#L78) · [28](绍兴市人才发展促进条例.lean#L11) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 30 条 · 条件许可行为](条文补录901.lean#L25) · [第 31 条 · 主体许可行为](条文补录901.lean#L38) · [第 32 条 · 鼓励和支持措施的记录](条文补录21101.lean#L12) · [第 33 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 34 条 · 主体许可行为](条文补录901.lean#L51) · [第 35 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 36 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 38 条 · 并列三项任务](条文补录1101.lean#L91) · [第 39 条 · 健全或完善事项](条文补录1601.lean#L90) · [第 40 条 · 两项措施逐项核对](条文补录10401.lean#L88) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 42 条 · 并列两项任务](条文补录1101.lean#L104) · [第 43 条 · 单独分句中的选择办理](条文补录16401.lean#L11) · [第 44 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 45 条 · 并列四项任务](条文补录1101.lean#L117) · [第 46 条 · 建立与健全事项](条文补录1601.lean#L116) · [47](绍兴市人才发展促进条例.lean#L29) · [第 48 条 · 施行日](条文补录001.lean#L156) |
+| [绍兴古城保护利用条例](原文/绍兴古城保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685adc47650fea) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 条件义务](条文补录401.lean#L15) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 办理管理主体](条文补录2201.lean#L12) · [7](绍兴古城保护利用条例.lean#L11) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L23) · [第 10 条 · 义务](行为规范001.lean#L27) · [第 11 条 · 组织开展活动](条文补录1701.lean#L25) · [第 12 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 13 条 · 义务](行为规范001.lean#L31) · [第 14 条 · 衔接关系核对](条文补录2701.lean#L25) · [第 15 条 · 义务](行为规范001.lean#L35) · [第 16 条 · 阶段义务](条文补录501.lean#L15) · [第 17 条 · 义务](行为规范001.lean#L39) · [第 18 条 · 并列行为核对](条文补录2301.lean#L26) · [第 19 条 · 禁止行为](条文补录001.lean#L96) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [22](绍兴古城保护利用条例.lean#L60) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 24 条 · 制定编制主体](条文补录2201.lean#L25) · [25](绍兴古城保护利用条例.lean#L26) · [第 26 条 · 义务](行为规范001.lean#L43) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 28 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 31 条 · 条件义务](条文补录401.lean#L28) · [第 32 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 33 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 35 条 · 鼓励事项](条文补录1501.lean#L26) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 37 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 38 条 · 主体许可行为](条文补录901.lean#L12) · [第 39 条 · 逐年办理](条文补录1201.lean#L13) · [第 40 条 · 数量下限](条文补录101.lean#L13) · [第 41 条 · 义务](行为规范001.lean#L47) · [第 42 条 · 义务](行为规范001.lean#L51) · [第 43 条 · 责任转致核对](条文补录3301.lean#L26) · [第 44 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 45 条 · 罚款区间](数值规则.lean#L25) · [第 46 条 · 罚款区间](条文补录001.lean#L114) · [第 47 条 · 罚款区间](条文补录001.lean#L127) · [第 48 条 · 施行日](条文补录14201.lean#L28) |
+| [绍兴市“枫桥经验”传承发展条例](原文/绍兴市“枫桥经验”传承发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d903018419b538f741b5) | 26 | [1](绍兴市“枫桥经验”传承发展条例.lean#L65) · [2](绍兴市“枫桥经验”传承发展条例.lean#L90) · [3](绍兴市“枫桥经验”传承发展条例.lean#L104) · [4](绍兴市“枫桥经验”传承发展条例.lean#L119) · [5](绍兴市“枫桥经验”传承发展条例.lean#L11) · [6](绍兴市“枫桥经验”传承发展条例.lean#L153) · [第 7 条 · 义务](行为规范001.lean#L58) · [第 8 条 · 义务](行为规范001.lean#L62) · [第 9 条 · 明示义务主体与共同条件](条文补录27201.lean#L51) · [第 10 条 · 义务](行为规范001.lean#L66) · [第 11 条 · 义务](行为规范001.lean#L70) · [第 12 条 · 义务](行为规范001.lean#L74) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 15 条 · 义务](行为规范001.lean#L78) · [第 16 条 · 义务](行为规范001.lean#L82) · [第 17 条 · 义务](行为规范001.lean#L86) · [第 18 条 · 明示义务主体与共同条件](条文补录27201.lean#L72) · [第 19 条 · 明示义务主体与共同条件](条文补录27201.lean#L93) · [20](绍兴市“枫桥经验”传承发展条例.lean#L30) · [第 21 条 · 明示义务主体与共同条件](条文补录27201.lean#L114) · [22](绍兴市“枫桥经验”传承发展条例.lean#L167) · [第 23 条 · 明示义务主体与共同条件](条文补录27201.lean#L135) · [24](绍兴市“枫桥经验”传承发展条例.lean#L181) · [第 25 条 · 及时办理](条文补录1201.lean#L26) · [第 26 条 · 施行日](条文补录001.lean#L143) |
+| [绍兴市人才发展促进条例](原文/绍兴市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f2cc854cf4001) | 48 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 并列两项任务](条文补录1101.lean#L26) · [第 8 条 · 义务](行为规范001.lean#L93) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 10 条 · 周期办理](条文补录1201.lean#L39) · [第 11 条 · 加强工作](条文补录1701.lean#L38) · [第 12 条 · 逐年活动所在周核对](条文补录11301.lean#L26) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 14 条 · 编制文件](条文补录1601.lean#L38) · [第 15 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 16 条 · 并列两项任务](条文补录1101.lean#L39) · [17](绍兴市人才发展促进条例.lean#L59) · [第 18 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 19 条 · 并列三项任务](条文补录1101.lean#L52) · [第 20 条 · 并列两项任务](条文补录1101.lean#L65) · [第 21 条 · 层级履行核对](条文补录4701.lean#L28) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 23 条 · 加强工作](条文补录1701.lean#L51) · [第 24 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 25 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 27 条 · 并列三项任务](条文补录1101.lean#L78) · [28](绍兴市人才发展促进条例.lean#L11) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 30 条 · 条件许可行为](条文补录901.lean#L25) · [第 31 条 · 主体许可行为](条文补录901.lean#L38) · [第 32 条 · 鼓励和支持措施的记录](条文补录21101.lean#L12) · [第 33 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 34 条 · 主体许可行为](条文补录901.lean#L51) · [第 35 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 36 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 38 条 · 并列三项任务](条文补录1101.lean#L91) · [第 39 条 · 健全或完善事项](条文补录1601.lean#L90) · [第 40 条 · 两项措施逐项核对](条文补录10401.lean#L88) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 42 条 · 并列两项任务](条文补录1101.lean#L104) · [第 43 条 · 单独分句中的选择办理](条文补录16401.lean#L11) · [第 44 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 45 条 · 并列四项任务](条文补录1101.lean#L117) · [第 46 条 · 建立与健全事项](条文补录1601.lean#L116) · [47](绍兴市人才发展促进条例.lean#L29) · [第 48 条 · 施行日](条文补录001.lean#L156) |
 | [绍兴市制定地方性法规条例](原文/绍兴市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281080bb50e2) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L100) · [第 6 条 · 条件义务](条文补录401.lean#L41) · [第 7 条 · 条件义务](条文补录401.lean#L54) · [第 8 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 10 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L67) · [第 12 条 · 邀请职责核对](条文补录2801.lean#L26) · [第 13 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 14 条 · 派员职责核对](条文补录2801.lean#L39) · [第 15 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 17 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 18 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 20 条 · 过半数](条文补录101.lean#L24) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 22 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 23 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 24 条 · 条件许可行为](条文补录901.lean#L64) · [第 25 条 · 条件义务](条文补录401.lean#L80) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [27](绍兴市制定地方性法规条例.lean#L11) · [第 28 条 · 会议议程入口核对](条文补录5101.lean#L40) · [29](绍兴市制定地方性法规条例.lean#L36) · [第 30 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 31 条 · 派员职责核对](条文补录2801.lean#L52) · [第 32 条 · 邀请职责核对](条文补录2801.lean#L65) · [第 33 条 · 数量下限](条文补录101.lean#L37) · [第 34 条 · 报告报送要求](条文补录2401.lean#L11) · [第 35 条 · 按项核对可选方式](条文补录9301.lean#L29) · [第 36 条 · 条件义务](条文补录401.lean#L93) · [第 37 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 38 条 · 过半数](条文补录101.lean#L50) · [第 39 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 40 条 · 完整前件与指定办理分支](条文补录13201.lean#L11) · [第 41 条 · 可选办理方式](条文补录3101.lean#L68) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 43 条 · 报告报送要求](条文补录2401.lean#L24) · [第 44 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 45 条 · 及时办理](条文补录1201.lean#L52) · [第 46 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 47 条 · 期限余量](数值规则.lean#L38) · [第 48 条 · 清单义务适用](条文补录2001.lean#L13) · [第 49 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 50 条 · 条件义务](条文补录401.lean#L106) · [第 51 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 52 条 · 主体许可行为](条文补录901.lean#L77) · [第 53 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 54 条 · 义务](行为规范001.lean#L104) · [第 55 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 56 条 · 决定审批主体](条文补录2201.lean#L38) · [第 57 条 · 施行日](条文补录14201.lean#L42) |
 | [绍兴市名人文化资源保护利用条例](原文/绍兴市名人文化资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a13f3b020637d) | 33 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L40) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 层级职责核对](条文补录4701.lean#L43) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 并列两项任务](条文补录1101.lean#L130) · [第 8 条 · 专家库的设立记录](条文补录12001.lean#L12) · [第 9 条 · 制定编制主体](条文补录2201.lean#L51) · [第 10 条 · 鼓励事项](条文补录1501.lean#L40) · [第 11 条 · 义务](行为规范001.lean#L111) · [第 12 条 · 普遍禁止](条文补录701.lean#L14) · [第 13 条 · 并列行为核对](条文补录2301.lean#L40) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [15](绍兴市名人文化资源保护利用条例.lean#L11) · [第 16 条 · 清单职责适用](条文补录2001.lean#L27) · [17](绍兴市名人文化资源保护利用条例.lean#L48) · [第 18 条 · 两项禁止](条文补录601.lean#L27) · [第 19 条 · 支持事项](条文补录1501.lean#L54) · [第 20 条 · 层级履行核对](条文补录4701.lean#L58) · [第 21 条 · 义务](行为规范001.lean#L115) · [第 22 条 · 并列两项任务](条文补录1101.lean#L143) · [第 23 条 · 义务](行为规范001.lean#L119) · [第 24 条 · 鼓励事项](条文补录1501.lean#L68) · [第 25 条 · 并列四项任务](条文补录1101.lean#L156) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 27 条 · 并列三项任务](条文补录1101.lean#L169) · [第 28 条 · 并列两项任务](条文补录1101.lean#L182) · [第 29 条 · 加强工作](条文补录1701.lean#L64) · [第 30 条 · 阶段义务](条文补录501.lean#L41) · [第 31 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 32 条 · 罚款区间](数值规则.lean#L51) · [第 33 条 · 施行日](条文补录001.lean#L169) |
 | [绍兴市城市轨道交通管理条例](原文/绍兴市城市轨道交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb134a017de1783ca80f51) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L31) · [第 3 条 · 职责分工事项](条文补录801.lean#L41) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 5 条 · 制定编制主体](条文补录2201.lean#L64) · [第 6 条 · 义务](行为规范001.lean#L126) · [第 7 条 · 义务](行为规范001.lean#L130) · [第 8 条 · 协调关系核对](条文补录2701.lean#L51) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 10 条 · 标准规范核对](条文补录1401.lean#L26) · [第 11 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 12 条 · 义务](行为规范001.lean#L134) · [第 13 条 · 义务与禁止](条文补录601.lean#L40) · [第 14 条 · 制定文件](条文补录1601.lean#L129) · [第 15 条 · 条件义务](条文补录401.lean#L119) · [第 16 条 · 阶段义务](条文补录501.lean#L54) · [第 17 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L138) · [第 19 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 20 条 · 前件合读与禁止行为](条文补录15301.lean#L47) · [第 21 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 22 条 · 条件义务](条文补录401.lean#L132) · [第 23 条 · 周期办理](条文补录1201.lean#L65) · [第 24 条 · 义务](行为规范001.lean#L142) · [第 25 条 · 义务](行为规范001.lean#L146) · [第 26 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 27 条 · 清单义务适用](条文补录2001.lean#L41) · [28](绍兴市城市轨道交通管理条例.lean#L11) · [第 29 条 · 义务](行为规范001.lean#L150) · [第 30 条 · 条件义务](条文补录401.lean#L145) · [第 31 条 · 条件义务](条文补录401.lean#L158) · [第 32 条 · 义务](行为规范001.lean#L154) · [第 33 条 · 义务](行为规范001.lean#L158) · [第 34 条 · 分项禁止](条文补录301.lean#L47) · [第 35 条 · 禁止行为](条文补录001.lean#L182) · [36](绍兴市城市轨道交通管理条例.lean#L29) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 38 条 · 加强工作](条文补录1701.lean#L77) · [第 39 条 · 义务](行为规范001.lean#L162) · [第 40 条 · 数量下限](条文补录101.lean#L65) · [第 41 条 · 并列四项任务](条文补录1101.lean#L195) · [第 42 条 · 加强工作](条文补录1701.lean#L90) · [第 43 条 · 并列行为核对](条文补录2301.lean#L54) · [第 44 条 · 义务](行为规范001.lean#L166) · [第 45 条 · 责任转致核对](条文补录3301.lean#L54) · [第 46 条 · 罚款区间](条文补录001.lean#L200) · [第 47 条 · 罚款区间](数值规则.lean#L64) · [第 48 条 · 罚款区间](条文补录001.lean#L218) · [第 49 条 · 罚款区间](条文补录001.lean#L233) · [第 50 条 · 任一情形](条文补录001.lean#L251) · [第 51 条 · 罚款区间](条文补录001.lean#L267) · [第 52 条 · 罚款区间](条文补录001.lean#L280) · [第 53 条 · 施行日](条文补录001.lean#L295) |
@@ -1344,7 +1636,7 @@ example : mustRequestStopAndAnnounce false false false false true false = false 
 | [绍兴市大运河世界文化遗产保护条例](原文/绍兴市大运河世界文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e885374016e9207a4d07437) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L93) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 组织活动](条文补录1701.lean#L103) · [第 5 条 · 职责分工事项](条文补录801.lean#L56) · [第 6 条 · 义务](行为规范001.lean#L200) · [第 7 条 · 规划方案核对](条文补录1401.lean#L52) · [第 8 条 · 义务](行为规范001.lean#L204) · [第 9 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 10 条 · 义务](行为规范001.lean#L208) · [第 11 条 · 分句条件义务](条文补录601.lean#L92) · [第 12 条 · 分句条件义务](条文补录601.lean#L105) · [第 13 条 · 义务](行为规范001.lean#L212) · [第 14 条 · 义务](行为规范001.lean#L216) · [第 15 条 · 阶段义务](条文补录501.lean#L67) · [16](绍兴市大运河世界文化遗产保护条例.lean#L11) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 18 条 · 协调关系核对](条文补录2701.lean#L90) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 20 条 · 符合要求核对](条文补录3801.lean#L12) · [第 21 条 · 禁止行为](条文补录001.lean#L376) · [第 22 条 · 规定要求核对](条文补录1401.lean#L65) · [第 23 条 · 层级履行核对](条文补录4701.lean#L73) · [第 24 条 · 并列四项任务](条文补录1101.lean#L221) · [第 25 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 26 条 · 责任转致核对](条文补录3301.lean#L82) · [第 27 条 · 任一情形](条文补录001.lean#L393) · [第 28 条 · 罚款区间](数值规则.lean#L90) · [第 29 条 · 罚款区间](条文补录001.lean#L410) · [第 30 条 · 施行日](条文补录14201.lean#L73) |
 | [绍兴市居家养老服务条例](原文/绍兴市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc0ba561f1b52) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L113) · [第 3 条 · 加强工作](条文补录1701.lean#L116) · [4](绍兴市居家养老服务条例.lean#L11) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [6](绍兴市居家养老服务条例.lean#L31) · [第 7 条 · 衔接关系核对](条文补录2701.lean#L103) · [第 8 条 · 义务](行为规范001.lean#L223) · [第 9 条 · 分句条件义务](条文补录601.lean#L118) · [第 10 条 · 义务](行为规范001.lean#L227) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 12 条 · 分句条件义务](条文补录601.lean#L131) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 14 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 17 条 · 分句条件禁止](条文补录601.lean#L144) · [第 18 条 · 条件许可行为](条文补录901.lean#L90) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 20 条 · 并列两项任务](条文补录1101.lean#L234) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 22 条 · 层级履行核对](条文补录4701.lean#L88) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 24 条 · 并列两项任务](条文补录1101.lean#L247) · [第 25 条 · 并列三项任务](条文补录1101.lean#L260) · [第 26 条 · 数量下限](条文补录101.lean#L88) · [第 27 条 · 健全或完善事项](条文补录1601.lean#L168) · [第 28 条 · 逐项权利行使核对](条文补录7901.lean#L12) · [第 29 条 · 支持职责核对](条文补录2801.lean#L91) · [第 30 条 · 并列四项任务](条文补录1101.lean#L273) · [第 31 条 · 义务](行为规范001.lean#L231) · [第 32 条 · 义务](行为规范001.lean#L235) · [第 33 条 · 层级履行核对](条文补录4701.lean#L103) · [第 34 条 · 并列三项任务](条文补录1101.lean#L286) · [第 35 条 · 会同办理](条文补录1201.lean#L91) · [第 36 条 · 责任转致核对](条文补录3301.lean#L96) · [第 37 条 · 罚款区间](数值规则.lean#L103) · [第 38 条 · 罚款区间](条文补录001.lean#L425) · [第 39 条 · 施行日](条文补录001.lean#L438) |
 | [绍兴市市容和环境卫生管理规定](原文/绍兴市市容和环境卫生管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b38189b0f90) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L130) · [第 3 条 · 层级职责核对](条文补录4701.lean#L118) · [4](绍兴市市容和环境卫生管理规定.lean#L11) · [第 5 条 · 及时办理](条文补录1201.lean#L104) · [第 6 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 7 条 · 罚款区间](条文补录001.lean#L451) · [第 8 条 · 并列义务](条文补录401.lean#L184) · [第 9 条 · 罚款区间](条文补录001.lean#L470) · [第 10 条 · 罚款区间](条文补录001.lean#L485) · [第 11 条 · 罚款区间](条文补录001.lean#L499) · [第 12 条 · 罚款区间](条文补录001.lean#L514) · [第 13 条 · 罚款区间](条文补录001.lean#L529) · [第 14 条 · 罚款区间](条文补录001.lean#L545) · [第 15 条 · 罚款区间](条文补录001.lean#L560) · [第 16 条 · 罚款区间](数值规则.lean#L116) · [第 17 条 · 罚款区间](条文补录001.lean#L574) · [第 18 条 · 罚款区间](条文补录001.lean#L589) · [第 19 条 · 罚款上限](条文补录101.lean#L99) · [第 20 条 · 罚款区间](条文补录001.lean#L603) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 22 条 · 罚款区间](条文补录001.lean#L618) · [第 23 条 · 罚款区间](条文补录001.lean#L632) · [第 24 条 · 罚款区间](条文补录001.lean#L646) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L181) · [第 26 条 · 职责分工事项](条文补录801.lean#L71) · [第 27 条 · 罚款区间](条文补录001.lean#L660) · [第 28 条 · 责任转致核对](条文补录3301.lean#L110) · [第 29 条 · 施行日](条文补录14201.lean#L87) |
-| [绍兴市文明行为促进条例](原文/绍兴市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f18c17287) | 43 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L146) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L26) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 义务](行为规范001.lean#L242) · [第 7 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 8 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 9 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L96) · [第 11 条 · 条件下的义务与禁止](条文补录601.lean#L157) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L113) · [第 13 条 · 列举前两项分别核对](条文补录6101.lean#L130) · [第 15 条 · 并列行为核对](条文补录2301.lean#L82) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 18 条 · 并列两项任务](条文补录1101.lean#L299) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 22 条 · 推进职责核对](条文补录2801.lean#L104) · [第 23 条 · 加强工作](条文补录1701.lean#L129) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 25 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 26 条 · 推进职责核对](条文补录2801.lean#L117) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 29 条 · 鼓励事项](条文补录1501.lean#L96) · [第 30 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 32 条 · 条件权利行使](条文补录901.lean#L103) · [第 33 条 · 并列三项任务](条文补录1101.lean#L312) · [第 34 条 · 责任转致核对](条文补录3301.lean#L124) · [35](绍兴市文明行为促进条例.lean#L11) · [第 36 条 · 罚款区间](条文补录001.lean#L674) · [第 37 条 · 罚款区间](条文补录001.lean#L687) · [第 38 条 · 罚款区间](数值规则.lean#L130) · [第 39 条 · 罚款区间](条文补录001.lean#L701) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 41 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [42](绍兴市文明行为促进条例.lean#L35) · [第 43 条 · 施行日](条文补录001.lean#L714) |
+| [绍兴市文明行为促进条例](原文/绍兴市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f18c17287) | 43 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L146) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L26) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 义务](行为规范001.lean#L242) · [第 7 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 8 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 9 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L96) · [第 11 条 · 条件下的义务与禁止](条文补录601.lean#L157) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L113) · [第 13 条 · 列举前两项分别核对](条文补录6101.lean#L130) · [14](绍兴市文明行为促进条例.lean#L71) · [第 15 条 · 并列行为核对](条文补录2301.lean#L82) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L83) · [17](绍兴市文明行为促进条例.lean#L113) · [第 18 条 · 并列两项任务](条文补录1101.lean#L299) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 22 条 · 推进职责核对](条文补录2801.lean#L104) · [第 23 条 · 加强工作](条文补录1701.lean#L129) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 25 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 26 条 · 推进职责核对](条文补录2801.lean#L117) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 29 条 · 鼓励事项](条文补录1501.lean#L96) · [第 30 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 32 条 · 条件权利行使](条文补录901.lean#L103) · [第 33 条 · 并列三项任务](条文补录1101.lean#L312) · [第 34 条 · 责任转致核对](条文补录3301.lean#L124) · [35](绍兴市文明行为促进条例.lean#L11) · [第 36 条 · 罚款区间](条文补录001.lean#L674) · [第 37 条 · 罚款区间](条文补录001.lean#L687) · [第 38 条 · 罚款区间](数值规则.lean#L130) · [第 39 条 · 罚款区间](条文补录001.lean#L701) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 41 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [42](绍兴市文明行为促进条例.lean#L35) · [第 43 条 · 施行日](条文补录001.lean#L714) |
 | [绍兴市村庄规划建设条例](原文/绍兴市村庄规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b101752af6319004ce) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L138) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 义务](行为规范001.lean#L249) · [第 6 条 · 义务](行为规范001.lean#L253) · [第 7 条 · 条件义务](条文补录401.lean#L197) · [8](绍兴市村庄规划建设条例.lean#L11) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 10 条 · 数量下限](条文补录101.lean#L111) · [第 11 条 · 日数余量](条文补录001.lean#L727) · [第 12 条 · 阶段禁止](条文补录501.lean#L80) · [第 13 条 · 并列行为核对](条文补录2301.lean#L96) · [第 14 条 · 普遍禁止](条文补录701.lean#L53) · [第 15 条 · 规划方案核对](条文补录1401.lean#L78) · [第 16 条 · 办理程度核对](条文补录2501.lean#L78) · [第 17 条 · 条件义务](条文补录401.lean#L210) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 20 条 · 乡镇和街道职责](条文补录701.lean#L79) · [21](绍兴市村庄规划建设条例.lean#L27) · [第 22 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 23 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 24 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 25 条 · 分句条件义务](条文补录601.lean#L170) · [第 26 条 · 周期办理](条文补录1201.lean#L117) · [第 27 条 · 协调关系核对](条文补录2701.lean#L129) · [第 28 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 29 条 · 规划方案核对](条文补录1401.lean#L91) · [第 30 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 31 条 · 工作日数余量](条文补录001.lean#L740) · [第 32 条 · 可选办理方式](条文补录3101.lean#L82) · [第 33 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 34 条 · 期限余量](数值规则.lean#L143) · [第 35 条 · 义务](行为规范001.lean#L257) · [第 36 条 · 层级履行核对](条文补录4701.lean#L133) · [第 37 条 · 责任转致核对](条文补录3301.lean#L152) · [第 38 条 · 任一情形](条文补录001.lean#L756) · [第 39 条 · 罚款区间](条文补录001.lean#L773) · [第 40 条 · 条件许可行为](条文补录901.lean#L116) · [第 41 条 · 施行日](条文补录001.lean#L786) |
 | [绍兴市水资源保护条例](原文/绍兴市水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06b3841970f91) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L162) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 5 条 · 依规办理核对](条文补录3801.lean#L26) · [第 6 条 · 并列三项任务](条文补录1101.lean#L325) · [第 7 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 8 条 · 办理程度核对](条文补录2501.lean#L91) · [第 9 条 · 列举情形之一](条文补录301.lean#L178) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 11 条 · 阶段义务](条文补录501.lean#L93) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L38) · [13](绍兴市水资源保护条例.lean#L11) · [第 14 条 · 周期办理](条文补录1201.lean#L130) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L220) · [16](绍兴市水资源保护条例.lean#L33) · [第 17 条 · 层级权限核对](条文补录4701.lean#L148) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 19 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 20 条 · 分句条件义务](条文补录601.lean#L196) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 24 条 · 并列两项任务](条文补录1101.lean#L338) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 26 条 · 并列四项任务](条文补录1101.lean#L351) · [第 27 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 28 条 · 及时办理](条文补录1201.lean#L143) · [第 29 条 · 义务](行为规范001.lean#L264) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 31 条 · 列举情形之一](条文补录301.lean#L202) · [第 32 条 · 责任转致核对](条文补录3301.lean#L166) · [第 33 条 · 罚款区间](数值规则.lean#L158) · [第 34 条 · 罚款区间](条文补录001.lean#L799) · [第 35 条 · 罚款上限](条文补录101.lean#L126) · [第 36 条 · 罚款区间](条文补录001.lean#L812) · [第 37 条 · 罚款区间](条文补录001.lean#L825) · [第 38 条 · 倍数罚款](条文补录101.lean#L137) · [第 39 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 40 条 · 施行日](条文补录14201.lean#L101) |
 | [绍兴市浙东唐诗之路文化资源保护和利用条例](原文/绍兴市浙东唐诗之路文化资源保护和利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b1401881ea0a731477a) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L221) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [4](绍兴市浙东唐诗之路文化资源保护和利用条例.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 办理程度核对](条文补录2501.lean#L104) · [第 7 条 · 委员会的设立记录](条文补录12001.lean#L27) · [第 8 条 · 主体权利行使](条文补录901.lean#L129) · [第 9 条 · 建立与健全事项](条文补录1601.lean#L246) · [第 10 条 · 条件下的义务与禁止](条文补录601.lean#L209) · [第 11 条 · 登记备案要求](条文补录2401.lean#L37) · [第 12 条 · 义务](行为规范001.lean#L271) · [第 13 条 · 义务](行为规范001.lean#L275) · [第 14 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 15 条 · 加强工作](条文补录1701.lean#L142) · [第 16 条 · 加强工作](条文补录1701.lean#L155) · [第 17 条 · 义务](行为规范001.lean#L279) · [第 18 条 · 立即办理](条文补录1201.lean#L156) · [19](绍兴市浙东唐诗之路文化资源保护和利用条例.lean#L35) · [第 20 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 21 条 · 统筹推进职责核对](条文补录2801.lean#L130) · [第 22 条 · 加强工作](条文补录1701.lean#L168) · [第 23 条 · 加强工作](条文补录1701.lean#L181) · [第 24 条 · 并列三项任务](条文补录1101.lean#L364) · [第 25 条 · 推进职责核对](条文补录2801.lean#L143) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 27 条 · 并列四项任务](条文补录1101.lean#L377) · [第 28 条 · 加强工作](条文补录1701.lean#L194) · [第 29 条 · 责任转致核对](条文补录3301.lean#L180) · [第 30 条 · 罚款区间](数值规则.lean#L171) · [第 31 条 · 罚款区间](条文补录001.lean#L839) · [第 32 条 · 施行日](条文补录001.lean#L852) |

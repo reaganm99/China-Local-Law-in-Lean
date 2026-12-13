@@ -68,3 +68,32 @@ example : determineWasteResponsibleRole (some .constructionSite) = .construction
 example : determineWasteResponsibleRole (some .marketOrTown) ≠ .operator := by decide
 
 end LocalLaw.«辽宁省».«丹东市».«丹东市农村垃圾管理条例»
+
+
+/- 《丹东市农村垃圾管理条例》
+丹东市人民代表大会常务委员会 · 索引公布日 2020-04-20，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff80808171b9f1300171c90f054c08f8
+-/
+
+namespace LocalLaw.«辽宁省».«丹东市».«丹东市农村垃圾管理条例».Extra32
+
+/- 原文
+第三十二条　违反本条例第二十一条规定的，依照《中华人民共和国动物防疫法》第七十五条的规定予以处罚。
+-/
+
+/- 第二十一条违规的处罚依据。按档案原文将违反第二十一条的行为转介至《中华人民共和国动物防疫法》第七十五条 -/
+structure PenaltyReference where
+  law : String
+  article : Nat
+  deriving DecidableEq
+
+def ruralWastePenaltyReference (violatesArticle21 : Bool) : Option PenaltyReference :=
+  if violatesArticle21 then some ⟨"中华人民共和国动物防疫法", 75⟩ else none
+
+theorem article21ViolationRefersToArticle75 :
+    (ruralWastePenaltyReference true).map PenaltyReference.article = some 75 := rfl
+
+example : ruralWastePenaltyReference true = some ⟨"中华人民共和国动物防疫法", 75⟩ := by decide
+example : ruralWastePenaltyReference false = none := by decide
+
+end LocalLaw.«辽宁省».«丹东市».«丹东市农村垃圾管理条例».Extra32

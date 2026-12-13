@@ -40,3 +40,28 @@ example : usesExistingPenalty true false = false := by decide
 example : usesExistingPenalty false true = false := by decide
 
 end LocalLaw.«内蒙古自治区».«巴彦淖尔市».«巴彦淖尔市乌梁素海流域生态保护条例»
+
+
+/- 《巴彦淖尔市乌梁素海流域生态保护条例》
+巴彦淖尔市人民代表大会常务委员会 · 索引公布日 2026-08-07，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0572b02523bc1
+-/
+
+namespace LocalLaw.«内蒙古自治区».«巴彦淖尔市».«巴彦淖尔市乌梁素海流域生态保护条例».Extra3
+
+/- 原文
+第三条　流域生态保护坚持中国共产党的领导，贯彻习近平生态文明思想，以铸牢中华民族共同体意识为主线，遵循生态优先、绿色发展，统筹谋划、协同推进，量水而行、节水为重，因地制宜、分类施策的原则。
+-/
+
+/- 生态保护规划原则。流域规划兼顾生态优先、协同、节水和因地制宜 -/
+def basinPlanningPrinciples (ecologyPriority coordinated waterConservation tailored : Bool) : Bool :=
+  ecologyPriority && coordinated && waterConservation && tailored
+
+theorem fails_without_water_conservation (ecologyPriority coordinated tailored : Bool) :
+    basinPlanningPrinciples ecologyPriority coordinated false tailored = false := by
+  cases ecologyPriority <;> cases coordinated <;> rfl
+
+example : basinPlanningPrinciples true true true true = true := rfl
+example : basinPlanningPrinciples true false true true = false := rfl
+
+end LocalLaw.«内蒙古自治区».«巴彦淖尔市».«巴彦淖尔市乌梁素海流域生态保护条例».Extra3

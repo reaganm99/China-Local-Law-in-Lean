@@ -44,3 +44,30 @@ example : registrationApplicationPermitted .passed = true := rfl
 example : registrationApplicationPermitted .notOrganized = false := rfl
 
 end LocalLaw.«山西省».«长治市».«长治市农村自建房管理条例»
+
+
+/- 《长治市农村自建房管理条例》
+长治市人民代表大会常务委员会 · 索引公布日 2021-10-09，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dc770cb650751
+-/
+
+namespace LocalLaw.«山西省».«长治市».«长治市农村自建房管理条例».Extra15
+
+/- 原文
+第十五条　农村自建房建筑活动应当执行房屋建设相关标准、规范和操作规程等，确保工程质量和安全。
+-/
+
+/- 农村自建房施工义务。建筑活动须执行相关标准、规范及操作规程等，并确保工程质量和安全 -/
+def art15Satisfied (followsStandards followsSpecifications followsProcedures
+    followsOtherApplicableRequirements ensuresQuality ensuresSafety : Bool) : Bool :=
+  followsStandards && followsSpecifications && followsProcedures &&
+    followsOtherApplicableRequirements && ensuresQuality && ensuresSafety
+
+theorem constructionSafetyIsRequired (standards specifications procedures other quality : Bool) :
+    art15Satisfied standards specifications procedures other quality false = false := by
+  simp [art15Satisfied]
+
+example : art15Satisfied true true true true true true = true := rfl
+example : art15Satisfied true false true true true true = false := rfl
+
+end LocalLaw.«山西省».«长治市».«长治市农村自建房管理条例».Extra15

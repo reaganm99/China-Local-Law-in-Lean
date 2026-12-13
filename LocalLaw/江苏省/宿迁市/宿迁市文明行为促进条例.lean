@@ -47,3 +47,51 @@ example : socialServiceDiscretionEligible true true false true = false := by dec
 example : socialServiceDiscretionEligible true true true false = false := by decide
 
 end LocalLaw.«江苏省».«宿迁市».«宿迁市文明行为促进条例»
+
+
+/- 《宿迁市文明行为促进条例》
+宿迁市人民代表大会常务委员会 · 索引公布日 2024-12-10，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f093101941baaa5466e31
+-/
+
+namespace LocalLaw.«江苏省».«宿迁市».«宿迁市文明行为促进条例».Extra12
+
+/- 原文
+第十二条　倡导和鼓励个人无偿献血、捐献造血干细胞、志愿捐献遗体（组织）、器官。
+无偿献血、成功捐献造血干细胞、遗体（组织）、器官的，本人以及其亲属按照法律、法规规定享受优待或者礼遇。
+-/
+
+/- 志愿捐献的倡导及优待礼遇。倡导个人无偿献血及志愿捐献造血干细胞、遗体或组织、器官。本人及亲属在完成条文所列捐献后依法享受适用的优待或礼遇。 -/
+inductive DonationKind where
+  | unpaidBlood
+  | stemCells
+  | bodyOrTissue
+  | organs
+  deriving DecidableEq
+
+def donationEncouraged (kind : DonationKind) (voluntary : Bool) : Bool :=
+  match kind with
+  | .unpaidBlood | .stemCells | .bodyOrTissue | .organs => voluntary
+
+inductive RelationshipToDonor where
+  | donor
+  | relative
+  | other
+  deriving DecidableEq
+
+def donationBenefitApplies
+    (kind : DonationKind) (relationship : RelationshipToDonor)
+    (completed applicableLawProvidesBenefit : Bool) : Bool :=
+  match kind with
+  | .unpaidBlood | .stemCells | .bodyOrTissue | .organs =>
+      completed && applicableLawProvidesBenefit && decide (relationship ≠ .other)
+
+theorem stemCellIntentAloneDoesNotQualify :
+    donationEncouraged .stemCells true = true ∧
+    donationBenefitApplies .stemCells .donor false true = false := by decide
+
+example : donationBenefitApplies .organs .relative true true = true := by decide
+example : donationBenefitApplies .unpaidBlood .other true true = false := by decide
+example : donationBenefitApplies .bodyOrTissue .donor true false = false := by decide
+
+end LocalLaw.«江苏省».«宿迁市».«宿迁市文明行为促进条例».Extra12

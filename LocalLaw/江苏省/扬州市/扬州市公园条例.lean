@@ -51,3 +51,58 @@ example : article39CanEnter true true true .other = false := by decide
 example : article39CanEnter true true false .guideDog = false := by decide
 
 end LocalLaw.«江苏省».«扬州市».«扬州市公园条例»
+
+
+/- 《扬州市公园条例》
+扬州市人民代表大会常务委员会 · 索引公布日 2026-08-12，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084e53b27285d
+-/
+
+namespace LocalLaw.«江苏省».«扬州市».«扬州市公园条例».Extra2
+
+/- 原文
+第二条　公园是指具备良好绿化环境和较完善设施，向公众开放的，以休憩、健身、游览、娱乐为主要功能的公共场所，包括开放式管理公园和封闭式管理公园。
+-/
+
+/- 公园定义。良好绿化、较完善设施、向公众开放和主要功能共同限定公共场所，两种管理方式均纳入。 -/
+inductive ParkManagement where
+  | openPark | enclosed
+
+def parkQualifies (publicPlace goodGreening adequateFacilities publicAccess
+    recreation fitness sightseeing entertainment : Bool) (_management : ParkManagement) : Bool :=
+  publicPlace && goodGreening && adequateFacilities && publicAccess &&
+    (recreation || fitness || sightseeing || entertainment)
+
+theorem qualifyingParkUnderEitherManagement (management : ParkManagement) :
+    parkQualifies true true true true false true false false management = true := rfl
+
+example : parkQualifies true true true true false false true false .enclosed = true := rfl
+example : parkQualifies true true true false true false false false .openPark = false := rfl
+
+/- 原文
+第十七条　社区公园照明和亮化设施的建设、维护，纳入市政路灯系统统一管理。
+-/
+
+/- 社区公园照明设施管理。社区公园照明和亮化设施的建设、维护纳入市政路灯系统。 -/
+inductive LightingFacility where
+  | illumination | decorative | other
+
+inductive FacilityWork where
+  | construction | maintenance | other
+
+def municipalStreetlightManagement (communityPark : Bool)
+    (facility : LightingFacility) (work : FacilityWork) : Bool :=
+  communityPark && (match facility with
+    | .illumination | .decorative => true
+    | .other => false) && (match work with
+    | .construction | .maintenance => true
+    | .other => false)
+
+theorem communityParkLightingWorkCovered :
+    municipalStreetlightManagement true .illumination .construction = true ∧
+    municipalStreetlightManagement true .decorative .maintenance = true := ⟨rfl, rfl⟩
+
+example : municipalStreetlightManagement true .decorative .construction = true := rfl
+example : municipalStreetlightManagement false .illumination .maintenance = false := rfl
+
+end LocalLaw.«江苏省».«扬州市».«扬州市公园条例».Extra2

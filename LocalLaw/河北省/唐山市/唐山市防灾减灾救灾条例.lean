@@ -52,3 +52,26 @@ example : warningIncludesListedFields true true true true true true = true := rf
 example : warningIncludesListedFields true true false true true true = false := rfl
 
 end LocalLaw.«河北省».«唐山市».«唐山市防灾减灾救灾条例»
+
+
+/- 《唐山市防灾减灾救灾条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2021-04-06，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880179072293905d31
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市防灾减灾救灾条例».Extra3
+
+/- 原文
+第三条　防灾减灾救灾工作贯彻以人民为中心的发展思想，坚持以防为主、防抗救相结合，坚持常态减灾和非常态救灾相统一，努力实现从注重灾后救助向注重灾前预防转变，从应对单一灾种向综合减灾转变，从减少灾害损失向减轻灾害风险转变，全面提升全社会抵御自然灾害的综合防范能力。
+-/
+
+/- 防灾减灾救灾工作原则。以人民为中心，以预防为主，结合防抗救，统筹常态减灾和非常态救灾，并把灾前预防、综合减灾和风险减轻作为转变方向 -/
+def disasterWorkPrinciples (peopleCentered preventionFirst integratedResponse coordinatedModes beforeDisaster multipleHazards riskReduction : Bool) : Bool :=
+  peopleCentered && preventionFirst && integratedResponse && coordinatedModes && beforeDisaster && multipleHazards && riskReduction
+
+theorem allGuidingPrinciplesMeetModel : disasterWorkPrinciples true true true true true true true = true := by decide
+
+example : disasterWorkPrinciples true true true true true true true = true := by decide
+example : disasterWorkPrinciples true true true true false true true = false := by decide
+
+end LocalLaw.«河北省».«唐山市».«唐山市防灾减灾救灾条例».Extra3

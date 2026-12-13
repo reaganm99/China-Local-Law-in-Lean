@@ -2,7 +2,7 @@
 
 [返回山西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **21 件**。其中 20 件合计 **769 条**，1 件条数待核。已开始 20 件，含 729 条规则和 20 条施行日。
+候选 **21 件**。其中 20 件合计 **769 条**，1 件条数待核。已开始 20 件，含 743 条规则和 20 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,26 @@
 ### [阳泉市住宅专项维修资金管理办法](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017697d0023d296f)
 
 索引公布日 2020-08-07，施行日 2021-01-01。
+
+> 第三条　住宅专项维修资金管理实行专户存储、专款专用、所有权人决策、政府监督的原则。
+
+[第 3 条 · 管理原则 · 查看 Lean 形式化](阳泉市住宅专项维修资金管理办法.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。专户存储、专款专用、所有权人决策及政府监督四项并列。 -/
+def managementPrinciples (separateAccount earmarked ownerDecision oversight : Bool) : Bool :=
+  separateAccount && earmarked && ownerDecision && oversight
+theorem managementRequiresOwnerDecision (a b d : Bool) :
+    managementPrinciples a b false d = false := by
+  cases a <;> cases b <;> cases d <;> rfl
+example : managementPrinciples true true true true = true := rfl
+example : managementPrinciples true true true false = false := rfl
+```
+
+</details>
 
 > 第十七条　下列资金应当分摊计入住宅专项维修资金相关业主分户账使用:
 > （一）住宅专项维修资金的存储利息；
@@ -78,6 +98,122 @@ theorem lossRequiresReturn :
 example : balanceTreatment .ownershipTransfer = .followsOwnership := rfl
 example : balanceTreatment .ownershipTransfer ≠ .returnUnderNationalRules := by decide
 example : balanceTreatment .other = .unspecified := rfl
+```
+
+</details>
+
+> 第二十条　住宅共用部位的维修和更新、改造的情形包括:
+> （一）屋面防水层破损，顶层房间渗漏的；
+> 楼房外墙出现雨水渗漏，引起外墙内表面浸湿的；
+> 楼房外墙外装饰层出现裂缝、脱落或者空鼓率超过国家相应标准、规范的规定值的；
+> 建筑保温层出现破损或者脱落，建筑保温不良引起外墙内表面出现潮湿、结露、结霜或者霉变的；
+> 外墙及楼梯间、公共走廊涂饰层出现开裂、锈渍、起泡、翘皮、脱落、污染的；
+> 公共区域窗台、门廊挑檐、楼梯踏步及扶手、维护墙、院门等出现破损的；
+> 公共区域门窗或者窗纱破损的；
+> 其他需要维修和更新、改造的情形。
+
+[第 20 条 · 住宅共用部位 · 查看 Lean 形式化](阳泉市住宅专项维修资金管理办法.lean#L86)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 住宅共用部位。列举损坏类型，另以其他确需维修、更新或改造承接。 -/
+inductive Article20Case where
+  | damagedRoofWaterproofingAndTopFloorLeak
+  | rainLeakDampensInteriorWall
+  | exteriorFinishCrackedDetachedOrHollowAboveStandard
+  | damagedInsulationOrResultingWallDampness
+  | coating
+  | publicFixtures
+  | publicDoorsWindows
+  | other
+def commonPartRepair (c : Article20Case) (otherQualifies : Bool) : Bool :=
+  let listed := match c with
+    | .damagedRoofWaterproofingAndTopFloorLeak => true
+    | .rainLeakDampensInteriorWall => true
+    | .exteriorFinishCrackedDetachedOrHollowAboveStandard => true
+    | .damagedInsulationOrResultingWallDampness => true
+    | .coating => true
+    | .publicFixtures => true
+    | .publicDoorsWindows => true
+    | .other => otherQualifies
+  listed
+theorem commonPartRepairListed : commonPartRepair .damagedRoofWaterproofingAndTopFloorLeak false = true := rfl
+example : commonPartRepair .publicDoorsWindows false = true := rfl
+example : commonPartRepair .other false = false := rfl
+```
+
+</details>
+
+> 第二十三条　住宅共用部位、共用设施设备的维修和更新、改造费用，应当按照下列规定分摊：
+> 用于两户或者两户以上住宅、非住宅的共用部位、共用设施设备的维修和更新、改造费用，由相关业主按照各自拥有物业建筑面积的比例分摊；
+> 可办理不动产登记的车库、地下室，其共用部位、共用设施设备的维修和更新、改造费用，由所有权人按照所拥有车库、地下室建筑面积的比例分摊；
+> （三）尚未售出的商品住宅、非住宅，由开发建设单位按照尚未售出商品住宅、非住宅的建筑面积，分摊维修和更新、改造费用。
+
+[第 23 条 · 维修费用分摊 · 查看 Lean 形式化](阳泉市住宅专项维修资金管理办法.lean#L123)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 维修费用分摊。相关业主、可登记车库地下室的所有权人及未售物业开发建设单位分别按对应建筑面积分摊。 -/
+inductive ShareBasis where
+  | ownerProperty | registrableGarageOrBasement | developerUnsold
+-- Divide this numerator by the total eligible floor area.
+def chargeShareNumerator (basis : ShareBasis) (cost property garageOrBasement unsold : Nat) : Nat :=
+  let area := match basis with
+    | .ownerProperty => property
+    | .registrableGarageOrBasement => garageOrBasement
+    | .developerUnsold => unsold
+  cost * area
+theorem zeroAreaShare (cost ownerArea garageArea : Nat) :
+    chargeShareNumerator .developerUnsold cost ownerArea garageArea 0 = 0 := by
+  simp [chargeShareNumerator]
+example : chargeShareNumerator .ownerProperty 120 15 45 0 = 30 * 60 := by decide
+example : chargeShareNumerator .registrableGarageOrBasement 120 15 45 0 ≠ 30 * 60 := by decide
+```
+
+</details>
+
+> 第二十八条　发生下列危及房屋安全和业主人身财产安全的紧急情况之一的，申请人可以直接申请使用住宅专项维修资金：
+> 屋面、外墙渗漏的；
+> 楼体外立面存在脱落危险的；
+> 电梯故障的；
+> 消防设施设备故障的；
+> 产权属于业主的二次供水水泵运行中断的；
+> 排水设施堵塞、爆裂的；
+> 供配电系统中涉及的共用设施设备发生故障，造成停电或者漏电的；
+> （八）其他危及房屋使用和人身财产安全的紧急情况。
+
+[第 28 条 · 直接申请的紧急事由 · 查看 Lean 形式化](阳泉市住宅专项维修资金管理办法.lean#L146)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 直接申请的紧急事由。列举申请使用维修资金的行政事由，其他情况须满足原文紧急危险条件。 -/
+inductive Article28Case where
+  | roofOrWallLeak
+  | facadeFall
+  | elevatorFault
+  | ownerOwnedSecondaryWaterPumpOutage
+  | drainageFault
+  | sharedPowerFaultCausesOutageOrLeakage
+  | other
+def directRepairApplication (c : Article28Case) (otherQualifies : Bool) : Bool :=
+  let listed := match c with
+    | .roofOrWallLeak => true
+    | .facadeFall => true
+    | .elevatorFault => true
+    | .ownerOwnedSecondaryWaterPumpOutage => true
+    | .drainageFault => true
+    | .sharedPowerFaultCausesOutageOrLeakage => true
+    | .other => otherQualifies
+  listed
+theorem directRepairApplicationListed : directRepairApplication .roofOrWallLeak false = true := rfl
+example : directRepairApplication .sharedPowerFaultCausesOutageOrLeakage false = true := rfl
+example : directRepairApplication .other false = false := rfl
 ```
 
 </details>
@@ -557,6 +693,48 @@ example : smokingSiteMeetsDuties true true true = false := by decide
 
 索引公布日 2024-04-09，施行日 2024-04-09。
 
+> 第八条　抢险救灾、疫情防控等公共突发事件应对期间，街道办事处、乡（镇）人民政府指导物业服务人依法实施应急处置措施和其他管理措施。
+
+[第 8 条 · 突发事件应对期间的行政指导 · 查看 Lean 形式化](阳泉市物业管理条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 突发事件应对期间的行政指导。抢险救灾应对期间，街道办事处或乡镇政府指导物业服务人依法实施处置及管理措施。 -/
+inductive GuidanceBody where
+  | subdistrict | township | other
+def shouldGuideDuringDisasterResponse (body : GuidanceBody) (responseUnderway : Bool) : Bool :=
+  responseUnderway && (match body with | .other => false | _ => true)
+theorem disasterResponseGuidance :
+    shouldGuideDuringDisasterResponse .subdistrict true = true ∧
+    shouldGuideDuringDisasterResponse .township true = true := ⟨rfl, rfl⟩
+example : shouldGuideDuringDisasterResponse .township true = true := rfl
+example : shouldGuideDuringDisasterResponse .subdistrict false = false := rfl
+```
+
+</details>
+
+> 第十一条　房屋的所有权人为业主。
+> 物业的承租人或者实际使用物业的其他人为物业使用人。
+
+[第 11 条 · 业主和物业使用人 · 查看 Lean 形式化](阳泉市物业管理条例.lean#L77)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 业主和物业使用人。房屋所有权人属于业主，承租人或其他实际使用物业的人属于物业使用人。 -/
+def propertyRoles (ownsHouse tenant otherActualUser : Bool) : Bool × Bool :=
+  (ownsHouse, tenant || otherActualUser)
+theorem tenantIsPropertyUser (ownsHouse otherActualUser : Bool) :
+    (propertyRoles ownsHouse true otherActualUser).2 = true := rfl
+example : propertyRoles false true false = (false, true) := rfl
+example : propertyRoles false false false ≠ (true, true) := by decide
+```
+
+</details>
+
 > 第十三条　业主大会由物业管理区域内的全体业主组成，代表和维护全体业主在物业管理中的合法权益。
 > 一个物业管理区域成立一个业主大会。
 > 只有一个业主的，由其履行业主大会、业主委员会职责。
@@ -703,6 +881,27 @@ example : LessorDefaultApplies true false true false = false := by decide
 
 索引公布日 2021-12-09，施行日 2022-01-01。
 
+> 第六条　文化和旅游、退役军人事务、规划和自然资源、公安、城市管理等部门和单位，按照各自职责做好红色文化资源保护传承工作。
+
+[第 6 条 · 各部门职责 · 查看 Lean 形式化](阳泉市红色文化资源保护传承条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 各部门职责。列举主管部门及其他单位依职责承担保护传承工作。 -/
+inductive PreservationBody where
+  | cultureTourism | veteransAffairs | planningResources | publicSecurity | cityManagement | other
+def preservationDuty (body : PreservationBody) (withinRemit otherRelevant : Bool) : Bool :=
+  withinRemit && (match body with | .other => otherRelevant | _ => true)
+theorem preservationFollowsRemit (body : PreservationBody) (otherRelevant : Bool) :
+    preservationDuty body false otherRelevant = false := rfl
+example : preservationDuty .cultureTourism true false = true := rfl
+example : preservationDuty .other true false = false := rfl
+```
+
+</details>
+
 > 第十条　市、县(区)人民政府文化和旅游行政主管部门会同同级退役军人事务行政主管部门、档案和史志研究机构根据红色文化资源调查认定的实际情况，确定备选名单，按照有关规定经批准后，由市、县（区）人民政府公布本级红色文化资源保护名录。
 > 县（区）人民政府应当在列入保护名录的有关红色文化资源设置保护标志。
 
@@ -726,6 +925,51 @@ example : publicationTriggered true true false = false := rfl
 
 </details>
 
+> 第十二条　在列入保护名录的红色文化资源保护范围内，不得从事下列行为:
+> 1.  在旧址、遗址、故居、旧居上刻划、涂抹；
+> 2.  擅自设置、刻划、涂抹、损毁、移动、拆除红色文化资源保护标志；
+> （三）倾倒、焚烧垃圾和其他废弃物；
+> （四）采石、采矿、挖沙、开荒、砍伐、取土；
+> （五）生产、储存或者使用易燃、易爆、腐蚀性等物品；
+> （六）擅自进行建设工程或者爆破、钻探、挖掘等作业；
+> （七）擅自改建、扩建、迁移、损毁、拆除旧址、遗址、故居、旧居；
+> （八）以歪曲、贬损、丑化等方式利用红色文化资源；
+> （九）其他影响、危害、破坏红色文化资源的行为。
+
+[第 12 条 · 列名资源保护范围内的民事行政禁止 · 查看 Lean 形式化](阳泉市红色文化资源保护传承条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列名资源保护范围内的民事行政禁止。刻划涂抹、擅动保护标志、处置废弃物、采挖砍伐、擅建、擅改遗址及贬损性使用等列举行为受到禁止。 -/
+inductive Article12Case where
+  | defaceSite
+  | tamperSigns
+  | dumpOrBurnWaste
+  | extractOrClear
+  | unauthorizedConstruction
+  | alterProtectedSite
+  | derogatoryUse
+  | other
+def heritageConductProhibited (c : Article12Case) (withinScope otherQualifies : Bool) : Bool :=
+  let listed := match c with
+    | .defaceSite => true
+    | .tamperSigns => true
+    | .dumpOrBurnWaste => true
+    | .extractOrClear => true
+    | .unauthorizedConstruction => true
+    | .alterProtectedSite => true
+    | .derogatoryUse => true
+    | .other => otherQualifies
+  withinScope && listed
+theorem heritageConductProhibitedListed : heritageConductProhibited .defaceSite true false = true := rfl
+example : heritageConductProhibited .derogatoryUse true false = true := rfl
+example : heritageConductProhibited .other true false = false := rfl
+```
+
+</details>
+
 > 第十七条　国有红色文化资源应当向公众免费开放。
 > 除法律规定不宜公开的外，红色文化资源档案和相关数据信息应当向社会公开，便于公众查询。
 
@@ -745,6 +989,34 @@ theorem statutoryExceptionBlocksDisclosure (resourceArchive relatedData : Bool) 
 
 example : disclosureRequired false true false = true := rfl
 example : disclosureRequired true false true = false := rfl
+```
+
+</details>
+
+> 第三十一条　本条例所称红色文化资源，是指五四运动以来，中国共产党领导团结各族人民在革命、建设、改革过程中形成的具有历史价值、教育意义、纪念意义的下列资源：
+> （一）"中共创建第一城"、"百团大战"、"七亘大捷"等重大事件、会议、战役的旧址、遗址、纪念设施或者场所等；
+> （二）重要人物的故居、旧居、活动地、墓地、殉难地和遗物、事迹等；
+> （三）重要文献、手稿、文电、报刊、声像资料和代表性实物等档案；
+> （四）其他具有代表性的红色文化资源。
+
+[第 31 条 · 资源定义 · 查看 Lean 形式化](阳泉市红色文化资源保护传承条例.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 资源定义。资源须具备历史时期、形成背景及原文所定价值或意义，并属于列举类别或有代表性的其他资源。 -/
+inductive HeritageResource where
+  | eventSite | personMaterial | archive | other
+def qualifiesHeritage (category : HeritageResource)
+    (sinceMayFourth historicalContext significance representative : Bool) : Bool :=
+  sinceMayFourth && historicalContext && significance &&
+    (match category with | .other => representative | _ => true)
+theorem heritageNeedsContext (category : HeritageResource) (period significance representative : Bool) :
+    qualifiesHeritage category period false significance representative = false := by
+  cases period <;> rfl
+example : qualifiesHeritage .archive true true true false = true := rfl
+example : qualifiesHeritage .other true true true false = false := rfl
 ```
 
 </details>
@@ -878,6 +1150,25 @@ example : mustEstablishFireSafetySystem false true true = false := by decide
 
 索引公布日 2020-04-13，施行日 2020-07-01。
 
+> 第五条　[城乡集中供热专项规划由市、县供热行政主管部门会同发展和改革、]{.mark}工业和信息化、[规划和自然资源、生态环境、住房和城乡建设等有关部门共同编制，经批准后组织实施。]{.mark}
+
+[第 5 条 · 专项规划的编制与实施 · 查看 Lean 形式化](阳泉市集中供热条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项规划的编制与实施。市县供热主管部门会同列举部门共同编制，批准后组织实施。 -/
+def planMayBeImplemented (heatAuthority jointDepartments approved : Bool) : Bool :=
+  heatAuthority && jointDepartments && approved
+theorem noImplementationBeforeApproval (a b : Bool) :
+    planMayBeImplemented a b false = false := by cases a <;> cases b <;> rfl
+example : planMayBeImplemented true true true = true := rfl
+example : planMayBeImplemented true false true = false := rfl
+```
+
+</details>
+
 > 第八条　集中供热工程竣工验收时，建设单位应当通知供热行政主管部门参加；在验收合格之日起十五日内，建设单位应当将集中供热工程竣工验收资料等有关档案，报住房和城乡建设行政主管部门备案。
 > 集中供热工程未经验收或者验收不合格的[，不得]{.mark}交付[使用。]{.mark}
 
@@ -921,6 +1212,102 @@ theorem bothRoomsAtThreshold :
 example : violatesRoomTemperatureFloor true false false 18 17 = true := by decide
 example : violatesRoomTemperatureFloor true true false 17 18 = false := by decide
 example : violatesRoomTemperatureFloor true false true 17 18 = false := by decide
+```
+
+</details>
+
+> 第二十四条　未经供热企业同意，热用户不得有下列影响供热设施正常运行的行为:
+> 1.  室内装修或者其他设施严重遮挡散热器；
+> 2.  私自锁闭楼道、管道井等公共区域，阻碍供热企业工作人员检查、维护、抢修供热设施；
+> （三）私自增设散热器、供热管道热交换装置，私自扩大用热面积或者私接入网；
+> （四）私自排放或者取用供热用水；
+> （五）私自改变采暖方式和用热性质；
+> （六）其他影响供热设施正常运行的行为。
+
+[第 24 条 · 热用户的行为限制 · 查看 Lean 形式化](阳泉市集中供热条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 热用户的行为限制。未经供热企业同意时，列举的妨碍、改变等行为及其他影响正常运行的行为受到禁止。 -/
+inductive Article24Case where
+  | obstructRadiator
+  | lockSharedAccess
+  | unauthorizedNetworkChanges
+  | takeHeatingWater
+  | alterUse
+  | other
+def heatingUserProhibited (c : Article24Case) (consent otherQualifies : Bool) : Bool :=
+  let listed := match c with
+    | .obstructRadiator => true
+    | .lockSharedAccess => true
+    | .unauthorizedNetworkChanges => true
+    | .takeHeatingWater => true
+    | .alterUse => true
+    | .other => otherQualifies
+  !consent && listed
+theorem heatingUserProhibitedListed : heatingUserProhibited .obstructRadiator false false = true := rfl
+example : heatingUserProhibited .alterUse false false = true := rfl
+example : heatingUserProhibited .other false false = false := rfl
+```
+
+</details>
+
+> 第三十条　有下列情形之一，供热企业不承担室内温度不达标准责任，不予退还热费：
+> 1.  热用户违反本条例第十七条第二款规定，危害、损毁供热设施的；
+> 2.  热用户违反本条例第二十四条规定，影响供热设施正常运行的；
+> 3.  其他不可抗力因素。
+
+[第 30 条 · 室温不达标责任与热费 · 查看 Lean 形式化](阳泉市集中供热条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 室温不达标责任与热费。用户违反指定条款并危害或影响设施，或者遇不可抗力时，该条免除供热企业责任且不退费。 -/
+inductive Article30Case where
+  | damageUnder17
+  | disruptionUnder24
+  | forceMajeure
+  | other
+def heatLiabilityAndRefundException (c : Article30Case) : Bool :=
+  let listed := match c with
+    | .damageUnder17 => true
+    | .disruptionUnder24 => true
+    | .forceMajeure => true
+    | .other => false
+  listed
+theorem heatLiabilityAndRefundExceptionListed : heatLiabilityAndRefundException .damageUnder17 = true := rfl
+example : heatLiabilityAndRefundException .forceMajeure = true := rfl
+example : heatLiabilityAndRefundException .other = false := rfl
+```
+
+</details>
+
+> 第三十九条　本条例中下列用语的含义:
+> 1.  两部制热价，指的是热价由基本热价和计量热价两部分构成。基本热价，也就是供暖基础费，基本热价=现行建筑面积热价×规定的基本热价比例；计量热价，根据热用量收取，计量热价=（现行建筑面积热价×规定的计量热价比例）÷单位面积耗热量。分户计量用户需要交纳的取暖费用=基本热费＋计量热费=基本热价×供热面积＋计量热价×热表读数；
+> 2.  建筑围护结构，指的是围合建筑空间四周的墙体、门、窗等，构成建筑空间,抵御环境不利影响的构件(也包括某些配件)。
+
+[第 39 条 · 两部制热价和建筑围护结构 · 查看 Lean 形式化](阳泉市集中供热条例.lean#L121)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两部制热价和建筑围护结构。按面积计基础费、按热表读数计计量费，围护结构包括围合且抵御环境影响的构件及相关配件。 -/
+def meteredHeatingChargeDenominator (ratioScale unitHeat : Nat) : Nat :=
+  ratioScale * unitHeat
+
+-- The charge is the numerator divided by meteredHeatingChargeDenominator.
+def meteredHeatingChargeNumerator (areaRate basicRatio meterRatio unitHeat area reading : Nat) : Nat :=
+  areaRate * basicRatio * area * unitHeat + areaRate * meterRatio * reading
+def buildingEnvelopeComponent (enclosesAndProtects associatedAccessory : Bool) : Bool :=
+  enclosesAndProtects || associatedAccessory
+theorem zeroMeterReadingCharge :
+    meteredHeatingChargeNumerator 20 1 1 2 10 0 = 100 * meteredHeatingChargeDenominator 2 2 := by decide
+example : meteredHeatingChargeNumerator 20 1 1 2 10 6 = 130 * meteredHeatingChargeDenominator 2 2 := by decide
+example : buildingEnvelopeComponent false false = false := rfl
 ```
 
 </details>
@@ -1071,7 +1458,7 @@ example : ¬ listedBreachCorrection true .other := by
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [阳泉市住宅专项维修资金管理办法](原文/阳泉市住宅专项维修资金管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017697d0023d296f) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 6 条 · 并列两项任务](条文补录1101.lean#L13) · [第 7 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 8 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 9 条 · 层级履行核对](条文补录4701.lean#L13) · [第 10 条 · 义务](行为规范001.lean#L27) · [第 11 条 · 期限余量](数值规则.lean#L11) · [第 12 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 13 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 16 条 · 业主参与及过半同意](条文补录201.lean#L30) · [17](阳泉市住宅专项维修资金管理办法.lean#L11) · [18](阳泉市住宅专项维修资金管理办法.lean#L36) · [第 19 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 22 条 · 可选办理方式](条文补录3101.lean#L12) · [第 24 条 · 列举禁令的行为命中](条文补录12801.lean#L12) · [第 25 条 · 制定编制主体](条文补录2201.lean#L12) · [第 26 条 · 业主参与及过半同意](条文补录201.lean#L47) · [第 27 条 · 业主参与及过半同意](条文补录201.lean#L69) · [第 29 条 · 工作日数余量](条文补录001.lean#L14) · [第 30 条 · 数量下限](条文补录101.lean#L13) · [第 31 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 32 条 · 条件义务](条文补录401.lean#L15) · [第 33 条 · 并列义务](条文补录401.lean#L28) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 35 条 · 加强工作](条文补录1701.lean#L12) · [第 36 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 37 条 · 责任转致核对](条文补录3301.lean#L12) · [第 38 条 · 刑事责任分支](条文补录14802.lean#L13) · [第 39 条 · 罚款上限](条文补录101.lean#L30) · [第 40 条 · 日数余量](条文补录001.lean#L35) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 43 条 · 施行日](条文补录14201.lean#L14) |
+| [阳泉市住宅专项维修资金管理办法](原文/阳泉市住宅专项维修资金管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017697d0023d296f) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [3](阳泉市住宅专项维修资金管理办法.lean#L73) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 6 条 · 并列两项任务](条文补录1101.lean#L13) · [第 7 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 8 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 9 条 · 层级履行核对](条文补录4701.lean#L13) · [第 10 条 · 义务](行为规范001.lean#L27) · [第 11 条 · 期限余量](数值规则.lean#L11) · [第 12 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 13 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 16 条 · 业主参与及过半同意](条文补录201.lean#L30) · [17](阳泉市住宅专项维修资金管理办法.lean#L11) · [18](阳泉市住宅专项维修资金管理办法.lean#L36) · [第 19 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [20](阳泉市住宅专项维修资金管理办法.lean#L86) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 22 条 · 可选办理方式](条文补录3101.lean#L12) · [23](阳泉市住宅专项维修资金管理办法.lean#L123) · [第 24 条 · 列举禁令的行为命中](条文补录12801.lean#L12) · [第 25 条 · 制定编制主体](条文补录2201.lean#L12) · [第 26 条 · 业主参与及过半同意](条文补录201.lean#L47) · [第 27 条 · 业主参与及过半同意](条文补录201.lean#L69) · [28](阳泉市住宅专项维修资金管理办法.lean#L146) · [第 29 条 · 工作日数余量](条文补录001.lean#L14) · [第 30 条 · 数量下限](条文补录101.lean#L13) · [第 31 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 32 条 · 条件义务](条文补录401.lean#L15) · [第 33 条 · 并列义务](条文补录401.lean#L28) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 35 条 · 加强工作](条文补录1701.lean#L12) · [第 36 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 37 条 · 责任转致核对](条文补录3301.lean#L12) · [第 38 条 · 刑事责任分支](条文补录14802.lean#L13) · [第 39 条 · 罚款上限](条文补录101.lean#L30) · [第 40 条 · 日数余量](条文补录001.lean#L35) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 43 条 · 施行日](条文补录14201.lean#L14) |
 | [阳泉市农村自建房屋质量管理办法](原文/阳泉市农村自建房屋质量管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fc0f3b7017fd8d053a81d43) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 5 条 · 义务](行为规范001.lean#L34) · [第 6 条 · 义务](行为规范001.lean#L38) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 8 条 · 办理程度核对](条文补录2501.lean#L13) · [第 9 条 · 规划方案核对](条文补录1401.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L42) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 12 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 13 条 · 条件禁止](条文补录401.lean#L41) · [第 14 条 · 义务](行为规范001.lean#L46) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 16 条 · 及时办理](条文补录1201.lean#L13) · [第 17 条 · 并列两项任务](条文补录1101.lean#L26) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 19 条 · 责任转致核对](条文补录3301.lean#L26) · [20](阳泉市农村自建房屋质量管理办法.lean#L11) · [第 21 条 · 罚款区间](数值规则.lean#L26) · [第 22 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 23 条 · 层级履行核对](条文补录4701.lean#L28) · [第 24 条 · 施行日](条文补录001.lean#L48) |
 | [阳泉市地方立法条例](原文/阳泉市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190a667d4dd58a3) | 78 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 4 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 6 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 7 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L53) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 12 条 · 条件义务](条文补录401.lean#L54) · [第 13 条 · 可选行为逐份记录核对](条文补录9101.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L57) · [第 15 条 · 公示公开要求](条文补录2401.lean#L11) · [第 16 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 17 条 · 分句条件义务](条文补录601.lean#L27) · [第 18 条 · 办理管理主体](条文补录2201.lean#L25) · [第 19 条 · 可选行为记录](条文补录9901.lean#L12) · [第 20 条 · 并列行为核对](条文补录2301.lean#L12) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 22 条 · 阶段义务](条文补录501.lean#L15) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 24 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 25 条 · 条件义务](条文补录401.lean#L67) · [第 26 条 · 主体许可行为](条文补录901.lean#L12) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 28 条 · 过半数](条文补录101.lean#L41) · [第 29 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 30 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 31 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 32 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L11) · [第 33 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 34 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 35 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 37 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 38 条 · 派员职责核对](条文补录2801.lean#L26) · [第 39 条 · 条件义务](条文补录401.lean#L80) · [第 40 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 41 条 · 单独分句中的选择办理](条文补录16401.lean#L11) · [第 42 条 · 会议承办候选逐项核对](条文补录6601.lean#L10) · [第 43 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 44 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 45 条 · 报告报送要求](条文补录2401.lean#L24) · [46](阳泉市地方立法条例.lean#L13) · [第 47 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 48 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 49 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 50 条 · 过半数](条文补录101.lean#L55) · [第 51 条 · 可选办理方式](条文补录3101.lean#L54) · [第 52 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L28) · [第 53 条 · 可选决策程序](条文补录3101.lean#L68) · [第 54 条 · 可选组织及规划](条文补录3101.lean#L82) · [第 55 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 56 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 57 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 58 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L12) · [第 59 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 60 条 · 过半数](条文补录101.lean#L69) · [第 62 条 · 条件义务](条文补录401.lean#L93) · [第 63 条 · 义务](行为规范001.lean#L61) · [第 64 条 · 分句条件义务](条文补录601.lean#L40) · [第 65 条 · 择一事由和适用性核对](条文补录7901.lean#L28) · [第 66 条 · 主体权利行使](条文补录901.lean#L25) · [第 67 条 · 日数余量](条文补录001.lean#L61) · [第 68 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 69 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 70 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 71 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 72 条 · 日数余量](条文补录001.lean#L75) · [第 73 条 · 条件义务](条文补录401.lean#L106) · [第 74 条 · 日数余量](条文补录001.lean#L89) · [第 75 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 76 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 77 条 · 义务](行为规范001.lean#L65) · [第 78 条 · 施行日](条文补录14201.lean#L28) |
 | [阳泉市城市供水和节约用水管理条例](原文/阳泉市城市供水和节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199614c1a0199802c38825bb0) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 机构身份与职责记录](条文补录14801.lean#L10) · [第 6 条 · 会同办理](条文补录1201.lean#L26) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 13 条 · 决定审批主体](条文补录2201.lean#L38) · [第 14 条 · 义务](行为规范001.lean#L72) · [第 15 条 · 日数余量](条文补录001.lean#L103) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 分句条件义务](条文补录601.lean#L53) · [18](阳泉市城市供水和节约用水管理条例.lean#L11) · [第 19 条 · 提前量](条文补录101.lean#L83) · [第 20 条 · 阶段义务](条文补录501.lean#L28) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 22 条 · 分项禁止](条文补录301.lean#L46) · [第 23 条 · 义务](行为规范001.lean#L76) · [第 24 条 · 条件义务](条文补录401.lean#L119) · [第 25 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 26 条 · 阶段义务](条文补录501.lean#L41) · [第 27 条 · 鼓励事项](条文补录1501.lean#L12) · [第 28 条 · 鼓励事项](条文补录1501.lean#L26) · [第 29 条 · 义务](行为规范001.lean#L80) · [第 30 条 · 并列两项任务](条文补录1101.lean#L39) · [第 31 条 · 义务](行为规范001.lean#L84) · [第 32 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 33 条 · 办理程度核对](条文补录2501.lean#L26) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 35 条 · 行动优先性核对](条文补录2501.lean#L39) · [第 36 条 · 鼓励事项](条文补录1501.lean#L40) · [第 37 条 · 责任转致核对](条文补录3301.lean#L40) · [第 38 条 · 罚款区间](条文补录001.lean#L117) · [第 39 条 · 罚款区间](条文补录001.lean#L133) · [第 40 条 · 罚款区间](条文补录001.lean#L146) · [第 41 条 · 罚款区间](数值规则.lean#L43) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L39) · [43](阳泉市城市供水和节约用水管理条例.lean#L27) · [第 44 条 · 施行日](条文补录14201.lean#L42) |
@@ -1081,14 +1468,14 @@ example : ¬ listedBreachCorrection true .other := by
 | [阳泉市智能网联汽车管理办法](原文/阳泉市智能网联汽车管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cce7f027466b2) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L156) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 8 条 · 分句条件义务](条文补录601.lean#L131) · [第 9 条 · 条件许可行为](条文补录901.lean#L51) · [第 11 条 · 义务](行为规范001.lean#L160) · [第 12 条 · 规定要求核对](条文补录1401.lean#L65) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 14 条 · 全部条件](条文补录001.lean#L317) · [第 15 条 · 义务](行为规范001.lean#L164) · [第 16 条 · 逐项禁令核对](条文补录4301.lean#L124) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 18 条 · 分项义务](条文补录301.lean#L188) · [第 19 条 · 鼓励和支持措施的记录](条文补录21101.lean#L12) · [第 20 条 · 鼓励事项](条文补录1501.lean#L110) · [21](阳泉市智能网联汽车管理办法.lean#L11) · [第 22 条 · 义务](行为规范001.lean#L168) · [第 23 条 · 首项明确行为的履行义务](条文补录18401.lean#L62) · [第 24 条 · 义务](行为规范001.lean#L172) · [第 25 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 26 条 · 期限余量](数值规则.lean#L82) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 29 条 · 责任转致核对](条文补录3301.lean#L96) · [30](阳泉市智能网联汽车管理办法.lean#L27) · [第 31 条 · 条件义务](条文补录401.lean#L184) · [第 32 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 33 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 36 条 · 施行日](条文补录001.lean#L338) |
 | [阳泉市机动车和非道路移动机械排放污染防治条例](原文/阳泉市机动车和非道路移动机械排放污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a1819e841e1efa) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 并列两项任务](条文补录1101.lean#L182) · [第 5 条 · 阶段义务](条文补录501.lean#L80) · [第 6 条 · 鼓励事项](条文补录1501.lean#L124) · [第 7 条 · 并列义务](条文补录401.lean#L197) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 9 条 · 条件义务](条文补录401.lean#L210) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L26) · [11](阳泉市机动车和非道路移动机械排放污染防治条例.lean#L11) · [第 12 条 · 主体许可行为](条文补录901.lean#L64) · [第 13 条 · 分项义务](条文补录301.lean#L210) · [第 14 条 · 期限余量](数值规则.lean#L98) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 16 条 · 层级权限核对](条文补录4701.lean#L133) · [第 17 条 · 周期办理](条文补录1201.lean#L91) · [第 18 条 · 义务](行为规范001.lean#L179) · [第 19 条 · 社会公开](条文补录1201.lean#L104) · [第 20 条 · 责任转致核对](条文补录3301.lean#L110) · [第 21 条 · 倍数罚款](条文补录101.lean#L126) · [第 22 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 23 条 · 限期指令核对](条文补录2601.lean#L12) · [第 24 条 · 罚款区间](条文补录001.lean#L351) · [25](阳泉市机动车和非道路移动机械排放污染防治条例.lean#L30) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 27 条 · 施行日](条文补录14201.lean#L84) |
 | [阳泉市爱国卫生条例](原文/阳泉市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017451a86dc00f2c) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 4 条 · 阶段义务](条文补录501.lean#L93) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 7 条 · 按引导语核对前两项义务](条文补录16301.lean#L96) · [8](阳泉市爱国卫生条例.lean#L11) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 10 条 · 明文义务的履行记录](条文补录19201.lean#L11) · [第 11 条 · 并列三项任务](条文补录1101.lean#L195) · [第 12 条 · 结合特定情况办理](条文补录1801.lean#L77) · [第 13 条 · 并列行动分别核对](条文补录6001.lean#L85) · [第 14 条 · 并列四项任务](条文补录1101.lean#L208) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 17 条 · 标准规范核对](条文补录1401.lean#L78) · [第 18 条 · 加强工作](条文补录1701.lean#L64) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 21 条 · 首项明确行为的履行义务](条文补录18401.lean#L79) · [第 22 条 · 职责分工事项](条文补录801.lean#L56) · [第 23 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [24](阳泉市爱国卫生条例.lean#L28) · [第 25 条 · 周期办理](条文补录1201.lean#L117) · [第 26 条 · 并列义务](条文补录401.lean#L223) · [第 27 条 · 社会公开](条文补录1201.lean#L130) · [第 28 条 · 阶段义务](条文补录501.lean#L106) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 30 条 · 及时办理](条文补录1201.lean#L143) · [第 31 条 · 法律法规转致](条文补录1001.lean#L130) · [第 32 条 · 罚款区间](条文补录001.lean#L364) · [第 33 条 · 罚款区间](数值规则.lean#L113) · [第 34 条 · 罚款区间](条文补录001.lean#L377) · [第 35 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 36 条 · 施行日](条文补录001.lean#L391) |
-| [阳泉市物业管理条例](原文/阳泉市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0191360341b52dd6) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L229) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 村居委员会职责](条文补录701.lean#L92) · [第 7 条 · 义务](行为规范001.lean#L186) · [第 9 条 · 主体权利行使](条文补录901.lean#L77) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 12 条 · 义务](行为规范001.lean#L190) · [13](阳泉市物业管理条例.lean#L11) · [第 14 条 · 条件许可行为](条文补录901.lean#L90) · [第 15 条 · 业主参与及分类表决](条文补录201.lean#L92) · [第 16 条 · 分项义务](条文补录301.lean#L247) · [第 17 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 18 条 · 日数余量](条文补录001.lean#L404) · [第 19 条 · 日数余量](条文补录001.lean#L418) · [第 20 条 · 分项禁止](条文补录301.lean#L268) · [第 21 条 · 期限余量](数值规则.lean#L126) · [第 22 条 · 日数余量](条文补录001.lean#L433) · [第 23 条 · 分项义务](条文补录301.lean#L291) · [第 24 条 · 日数余量](条文补录001.lean#L450) · [第 25 条 · 数量上限](条文补录101.lean#L140) · [第 26 条 · 条件义务](条文补录401.lean#L236) · [第 27 条 · 日数余量](条文补录001.lean#L464) · [第 28 条 · 周期办理](条文补录1201.lean#L156) · [第 29 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 30 条 · 义务](行为规范001.lean#L194) · [第 31 条 · 日数余量](条文补录001.lean#L477) · [第 32 条 · 阶段义务](条文补录501.lean#L119) · [第 33 条 · 日数余量](条文补录001.lean#L497) · [第 34 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 35 条 · 鼓励事项](条文补录1501.lean#L152) · [第 36 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 38 条 · 义务](行为规范001.lean#L198) · [第 39 条 · 分句条件义务](条文补录601.lean#L144) · [第 40 条 · 分项禁止](条文补录301.lean#L319) · [第 41 条 · 提前量](条文补录101.lean#L152) · [第 42 条 · 分句条件义务](条文补录601.lean#L157) · [第 43 条 · 并列时效核对](条文补录2301.lean#L54) · [第 44 条 · 义务](行为规范001.lean#L202) · [第 45 条 · 义务](行为规范001.lean#L206) · [第 46 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 47 条 · 分项禁止](条文补录301.lean#L341) · [第 48 条 · 条件下的两项禁止](条文补录601.lean#L170) · [第 49 条 · 义务](行为规范001.lean#L210) · [第 50 条 · 主体许可行为](条文补录901.lean#L103) · [51](阳泉市物业管理条例.lean#L30) · [第 52 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 53 条 · 责任转致核对](条文补录3301.lean#L124) · [第 54 条 · 任一情形](条文补录001.lean#L511) · [第 55 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 56 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 58 条 · 同版术语与属类核对](条文补录14803.lean#L12) · [第 59 条 · 可选参照与事项核对](条文补录8501.lean#L11) · [第 60 条 · 施行日](条文补录14201.lean#L98) |
+| [阳泉市物业管理条例](原文/阳泉市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0191360341b52dd6) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L229) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 村居委员会职责](条文补录701.lean#L92) · [第 7 条 · 义务](行为规范001.lean#L186) · [8](阳泉市物业管理条例.lean#L62) · [第 9 条 · 主体权利行使](条文补录901.lean#L77) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L39) · [11](阳泉市物业管理条例.lean#L77) · [第 12 条 · 义务](行为规范001.lean#L190) · [13](阳泉市物业管理条例.lean#L11) · [第 14 条 · 条件许可行为](条文补录901.lean#L90) · [第 15 条 · 业主参与及分类表决](条文补录201.lean#L92) · [第 16 条 · 分项义务](条文补录301.lean#L247) · [第 17 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 18 条 · 日数余量](条文补录001.lean#L404) · [第 19 条 · 日数余量](条文补录001.lean#L418) · [第 20 条 · 分项禁止](条文补录301.lean#L268) · [第 21 条 · 期限余量](数值规则.lean#L126) · [第 22 条 · 日数余量](条文补录001.lean#L433) · [第 23 条 · 分项义务](条文补录301.lean#L291) · [第 24 条 · 日数余量](条文补录001.lean#L450) · [第 25 条 · 数量上限](条文补录101.lean#L140) · [第 26 条 · 条件义务](条文补录401.lean#L236) · [第 27 条 · 日数余量](条文补录001.lean#L464) · [第 28 条 · 周期办理](条文补录1201.lean#L156) · [第 29 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 30 条 · 义务](行为规范001.lean#L194) · [第 31 条 · 日数余量](条文补录001.lean#L477) · [第 32 条 · 阶段义务](条文补录501.lean#L119) · [第 33 条 · 日数余量](条文补录001.lean#L497) · [第 34 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 35 条 · 鼓励事项](条文补录1501.lean#L152) · [第 36 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 38 条 · 义务](行为规范001.lean#L198) · [第 39 条 · 分句条件义务](条文补录601.lean#L144) · [第 40 条 · 分项禁止](条文补录301.lean#L319) · [第 41 条 · 提前量](条文补录101.lean#L152) · [第 42 条 · 分句条件义务](条文补录601.lean#L157) · [第 43 条 · 并列时效核对](条文补录2301.lean#L54) · [第 44 条 · 义务](行为规范001.lean#L202) · [第 45 条 · 义务](行为规范001.lean#L206) · [第 46 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 47 条 · 分项禁止](条文补录301.lean#L341) · [第 48 条 · 条件下的两项禁止](条文补录601.lean#L170) · [第 49 条 · 义务](行为规范001.lean#L210) · [第 50 条 · 主体许可行为](条文补录901.lean#L103) · [51](阳泉市物业管理条例.lean#L30) · [第 52 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 53 条 · 责任转致核对](条文补录3301.lean#L124) · [第 54 条 · 任一情形](条文补录001.lean#L511) · [第 55 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 56 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 58 条 · 同版术语与属类核对](条文补录14803.lean#L12) · [第 59 条 · 可选参照与事项核对](条文补录8501.lean#L11) · [第 60 条 · 施行日](条文补录14201.lean#L98) |
 | [阳泉市电动自行车管理条例](原文/阳泉市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f93ed62a77176) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L369) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 并列原则核对](条文补录1401.lean#L91) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 8 条 · 义务](行为规范001.lean#L217) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 10 条 · 规定要求核对](条文补录1401.lean#L104) · [第 11 条 · 分项义务](条文补录301.lean#L385) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 13 条 · 分项禁止](条文补录301.lean#L403) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 15 条 · 鼓励事项](条文补录1501.lean#L166) · [第 16 条 · 期限余量](数值规则.lean#L139) · [第 17 条 · 明示必要前提与行为顺序](条文补录23301.lean#L8) · [第 18 条 · 义务](行为规范001.lean#L221) · [第 19 条 · 分句条件义务](条文补录601.lean#L183) · [第 20 条 · 日数余量](条文补录001.lean#L528) · [第 21 条 · 任一情形](条文补录001.lean#L542) · [第 22 条 · 任一情形](条文补录001.lean#L559) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 年满周岁](条文补录101.lean#L164) · [第 25 条 · 禁止行为](条文补录001.lean#L576) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 27 条 · 加强工作](条文补录1701.lean#L77) · [第 28 条 · 未满周岁](条文补录101.lean#L184) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 30 条 · 条件义务](条文补录401.lean#L249) · [第 31 条 · 规定要求核对](条文补录1401.lean#L117) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L143) · [33](阳泉市电动自行车管理条例.lean#L11) · [第 34 条 · 条件义务](条文补录401.lean#L262) · [第 35 条 · 禁止行为](条文补录001.lean#L598) · [第 36 条 · 首项明确行为的行使权利](条文补录18401.lean#L96) · [第 37 条 · 责任转致核对](条文补录3301.lean#L138) · [38](阳泉市电动自行车管理条例.lean#L27) · [第 39 条 · 处罚条件及认定核对](条文补录13701.lean#L65) · [第 40 条 · 任一情形](条文补录001.lean#L617) · [第 41 条 · 任一情形](条文补录001.lean#L636) · [第 42 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L29) · [第 43 条 · 罚款区间](条文补录001.lean#L652) · [第 44 条 · 当场办理](条文补录1201.lean#L169) · [第 45 条 · 罚款区间](条文补录001.lean#L665) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 47 条 · 施行日](条文补录001.lean#L678) |
 | [阳泉市电梯安全管理条例](原文/阳泉市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019305a9cde97860) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 4 条 · 分项义务](条文补录301.lean#L424) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 6 条 · 义务](行为规范001.lean#L228) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 9 条 · 鼓励事项](条文补录1501.lean#L180) · [第 10 条 · 数量下限](条文补录101.lean#L196) · [第 11 条 · 适应关系核对](条文补录2701.lean#L51) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 13 条 · 阶段义务](条文补录501.lean#L132) · [第 14 条 · 阶段义务](条文补录501.lean#L145) · [15](阳泉市电梯安全管理条例.lean#L11) · [第 16 条 · 数量下限](条文补录101.lean#L208) · [第 17 条 · 数量下限](条文补录101.lean#L228) · [第 18 条 · 义务](行为规范001.lean#L232) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 20 条 · 禁止行为](条文补录001.lean#L691) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 22 条 · 列举情形之一](条文补录301.lean#L446) · [第 23 条 · 另有约定援引核对](条文补录8001.lean#L11) · [第 24 条 · 已有规定转致核对](条文补录3301.lean#L152) · [第 25 条 · 罚款区间](条文补录001.lean#L712) · [第 26 条 · 罚款区间](数值规则.lean#L154) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 28 条 · 施行日](条文补录001.lean#L725) |
-| [阳泉市红色文化资源保护传承条例](原文/阳泉市红色文化资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4e7cd79d6b46) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 5 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 7 条 · 主体权利行使](条文补录901.lean#L116) · [第 8 条 · 层级履行核对](条文补录4701.lean#L148) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L207) · [10](阳泉市红色文化资源保护传承条例.lean#L11) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 13 条 · 决定审批主体](条文补录2201.lean#L64) · [第 14 条 · 分项义务](条文补录301.lean#L468) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 16 条 · 条件许可行为](条文补录901.lean#L129) · [17](阳泉市红色文化资源保护传承条例.lean#L27) · [第 18 条 · 鼓励事项](条文补录1501.lean#L194) · [第 19 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 20 条 · 并列两项任务](条文补录1101.lean#L221) · [第 21 条 · 鼓励与支持事项](条文补录1501.lean#L208) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 25 条 · 鼓励事项](条文补录1501.lean#L222) · [第 26 条 · 已有规定转致核对](条文补录3301.lean#L166) · [第 27 条 · 罚款区间](数值规则.lean#L167) · [第 28 条 · 罚款区间](条文补录001.lean#L738) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 32 条 · 施行日](条文补录001.lean#L753) |
+| [阳泉市红色文化资源保护传承条例](原文/阳泉市红色文化资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4e7cd79d6b46) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 5 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [6](阳泉市红色文化资源保护传承条例.lean#L53) · [第 7 条 · 主体权利行使](条文补录901.lean#L116) · [第 8 条 · 层级履行核对](条文补录4701.lean#L148) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L207) · [10](阳泉市红色文化资源保护传承条例.lean#L11) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L90) · [12](阳泉市红色文化资源保护传承条例.lean#L67) · [第 13 条 · 决定审批主体](条文补录2201.lean#L64) · [第 14 条 · 分项义务](条文补录301.lean#L468) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 16 条 · 条件许可行为](条文补录901.lean#L129) · [17](阳泉市红色文化资源保护传承条例.lean#L27) · [第 18 条 · 鼓励事项](条文补录1501.lean#L194) · [第 19 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 20 条 · 并列两项任务](条文补录1101.lean#L221) · [第 21 条 · 鼓励与支持事项](条文补录1501.lean#L208) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 25 条 · 鼓励事项](条文补录1501.lean#L222) · [第 26 条 · 已有规定转致核对](条文补录3301.lean#L166) · [第 27 条 · 罚款区间](数值规则.lean#L167) · [第 28 条 · 罚款区间](条文补录001.lean#L738) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L195) · [31](阳泉市红色文化资源保护传承条例.lean#L105) · [第 32 条 · 施行日](条文补录001.lean#L753) |
 | [阳泉市道路交通安全管理条例](原文/阳泉市道路交通安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163eda6dafb6dd5) | 47 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 3 条 · 并列三项任务](条文补录1101.lean#L234) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 机构身份与应办事项记录](条文补录14801.lean#L28) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 9 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 10 条 · 阶段义务](条文补录501.lean#L158) · [11](阳泉市道路交通安全管理条例.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L239) · [第 13 条 · 普遍禁止](条文补录701.lean#L131) · [第 14 条 · 单独分句中的选择办理](条文补录16401.lean#L29) · [第 15 条 · 义务](行为规范001.lean#L243) · [第 16 条 · 条件义务](条文补录401.lean#L275) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 18 条 · 义务](行为规范001.lean#L247) · [第 19 条 · 分句条件义务](条文补录601.lean#L222) · [第 20 条 · 及时办理](条文补录1201.lean#L182) · [第 21 条 · 义务](行为规范001.lean#L251) · [第 22 条 · 制定编制主体](条文补录2201.lean#L77) · [第 23 条 · 两项禁止](条文补录601.lean#L235) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 25 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 26 条 · 按条内指引核对完整前件与适用依据分支](条文补录18501.lean#L62) · [第 27 条 · 分项义务](条文补录301.lean#L489) · [第 28 条 · 分项义务](条文补录301.lean#L514) · [第 29 条 · 分项义务](条文补录301.lean#L533) · [第 30 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 31 条 · 分项义务](条文补录301.lean#L552) · [第 32 条 · 制定文件](条文补录1601.lean#L233) · [第 33 条 · 制定编制主体](条文补录2201.lean#L90) · [第 34 条 · 分句条件义务](条文补录601.lean#L248) · [35](阳泉市道路交通安全管理条例.lean#L27) · [第 36 条 · 义务与禁止](条文补录601.lean#L261) · [第 37 条 · 义务](行为规范001.lean#L255) · [第 38 条 · 并列义务](条文补录401.lean#L288) · [第 39 条 · 普遍禁止](条文补录701.lean#L144) · [第 40 条 · 责任转致核对](条文补录3301.lean#L180) · [第 41 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 42 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 43 条 · 当场办理](条文补录1201.lean#L195) · [第 44 条 · 分句条件义务](条文补录601.lean#L274) · [第 45 条 · 罚款区间](数值规则.lean#L180) · [第 46 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 47 条 · 施行日](条文补录001.lean#L766) |
 | [阳泉市野外用火管理规定](原文/阳泉市野外用火管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019cbbdf0a152da4) | 19 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L572) · [第 3 条 · 直接负责事项](条文补录801.lean#L116) · [第 4 条 · 明示办理主体与职责范围](条文补录27201.lean#L30) · [第 5 条 · 层级履行核对](条文补录4701.lean#L163) · [第 6 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [7](阳泉市野外用火管理规定.lean#L11) · [第 8 条 · 及时办理](条文补录1201.lean#L208) · [9](阳泉市野外用火管理规定.lean#L40) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 11 条 · 制定文件](条文补录1601.lean#L246) · [第 13 条 · 并列三项任务](条文补录1101.lean#L247) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L259) · [第 15 条 · 责任转致核对](条文补录3301.lean#L194) · [第 16 条 · 罚款区间](数值规则.lean#L194) · [第 17 条 · 罚款区间](条文补录001.lean#L779) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 19 条 · 施行日](条文补录001.lean#L794) |
-| [阳泉市集中供热条例](原文/阳泉市集中供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747b0bb12d136e) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L589) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 4 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [第 6 条 · 规划方案核对](条文补录1401.lean#L143) · [第 7 条 · 擅自行为限制](条文补录1301.lean#L169) · [8](阳泉市集中供热条例.lean#L11) · [第 9 条 · 条件义务](条文补录401.lean#L301) · [第 10 条 · 阶段义务](条文补录501.lean#L171) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 12 条 · 办理管理主体](条文补录2201.lean#L103) · [第 13 条 · 按项核对办理规定](条文补录14202.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L262) · [第 15 条 · 条件义务](条文补录401.lean#L314) · [第 16 条 · 条件义务](条文补录401.lean#L327) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 18 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 19 条 · 许可条件与依据](条文补录2101.lean#L38) · [20](阳泉市集中供热条例.lean#L26) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L287) · [第 22 条 · 分项义务](条文补录301.lean#L605) · [第 23 条 · 义务](行为规范001.lean#L266) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 26 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 27 条 · 义务](行为规范001.lean#L270) · [第 28 条 · 条件许可行为](条文补录901.lean#L142) · [第 29 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 32 条 · 义务](行为规范001.lean#L274) · [第 33 条 · 可选申请及提议](条文补录3101.lean#L110) · [第 34 条 · 罚款区间](条文补录001.lean#L807) · [第 35 条 · 罚款区间](数值规则.lean#L207) · [第 36 条 · 罚款区间](条文补录001.lean#L824) · [第 37 条 · 任一情形](条文补录001.lean#L842) · [第 38 条 · 履职行为行政处分核对](条文补录3401.lean#L54) · [第 40 条 · 施行日](条文补录001.lean#L858) |
+| [阳泉市集中供热条例](原文/阳泉市集中供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747b0bb12d136e) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L589) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 4 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [5](阳泉市集中供热条例.lean#L54) · [第 6 条 · 规划方案核对](条文补录1401.lean#L143) · [第 7 条 · 擅自行为限制](条文补录1301.lean#L169) · [8](阳泉市集中供热条例.lean#L11) · [第 9 条 · 条件义务](条文补录401.lean#L301) · [第 10 条 · 阶段义务](条文补录501.lean#L171) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 12 条 · 办理管理主体](条文补录2201.lean#L103) · [第 13 条 · 按项核对办理规定](条文补录14202.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L262) · [第 15 条 · 条件义务](条文补录401.lean#L314) · [第 16 条 · 条件义务](条文补录401.lean#L327) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 18 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 19 条 · 许可条件与依据](条文补录2101.lean#L38) · [20](阳泉市集中供热条例.lean#L26) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L287) · [第 22 条 · 分项义务](条文补录301.lean#L605) · [第 23 条 · 义务](行为规范001.lean#L266) · [24](阳泉市集中供热条例.lean#L66) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 26 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 27 条 · 义务](行为规范001.lean#L270) · [第 28 条 · 条件许可行为](条文补录901.lean#L142) · [第 29 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [30](阳泉市集中供热条例.lean#L97) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 32 条 · 义务](行为规范001.lean#L274) · [第 33 条 · 可选申请及提议](条文补录3101.lean#L110) · [第 34 条 · 罚款区间](条文补录001.lean#L807) · [第 35 条 · 罚款区间](数值规则.lean#L207) · [第 36 条 · 罚款区间](条文补录001.lean#L824) · [第 37 条 · 任一情形](条文补录001.lean#L842) · [第 38 条 · 履职行为行政处分核对](条文补录3401.lean#L54) · [39](阳泉市集中供热条例.lean#L121) · [第 40 条 · 施行日](条文补录001.lean#L858) |
 | [阳泉市非物质文化遗产条例](原文/阳泉市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1819381391f60) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L629) · [第 3 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [4](阳泉市非物质文化遗产条例.lean#L11) · [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L157) · [第 7 条 · 主体许可行为](条文补录901.lean#L155) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 9 条 · 并列公开核对](条文补录2301.lean#L82) · [第 10 条 · 并列原则核对](条文补录1401.lean#L156) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L116) · [第 12 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 14 条 · 加强工作](条文补录1701.lean#L90) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 16 条 · 层级履行核对](条文补录4701.lean#L178) · [第 17 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 18 条 · 政策表述与资格](条文补录1901.lean#L139) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 20 条 · 周期办理](条文补录1201.lean#L221) · [第 21 条 · 鼓励事项](条文补录1501.lean#L264) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 24 条 · 责任转致核对](条文补录3301.lean#L208) · [25](施行日期.lean#L1) |
-| [阳泉市黑热病防治规定](原文/阳泉市黑热病防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880177fc4a3e88160a) | 20 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L29) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 组织职责核对](条文补录2801.lean#L78) · [第 5 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [6](阳泉市黑热病防治规定.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L281) · [第 8 条 · 并列两项任务](条文补录1101.lean#L260) · [第 9 条 · 阶段义务](条文补录501.lean#L184) · [第 11 条 · 单独分句中的履行义务](条文补录16401.lean#L83) · [第 13 条 · 阶段禁止](条文补录501.lean#L197) · [第 14 条 · 条件义务](条文补录401.lean#L340) · [第 15 条 · 罚款上限](条文补录101.lean#L244) · [第 16 条 · 罚款区间](数值规则.lean#L223) · [第 17 条 · 罚款上限](条文补录101.lean#L255) · [18](阳泉市黑热病防治规定.lean#L51) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 20 条 · 施行日](条文补录14201.lean#L112) |
+| [阳泉市黑热病防治规定](原文/阳泉市黑热病防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880177fc4a3e88160a) | 20 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L29) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 组织职责核对](条文补录2801.lean#L78) · [第 5 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [6](阳泉市黑热病防治规定.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L281) · [第 8 条 · 并列两项任务](条文补录1101.lean#L260) · [第 9 条 · 阶段义务](条文补录501.lean#L184) · [第 11 条 · 单独分句中的履行义务](条文补录16401.lean#L83) · [第 12 条 · 向特定机关报告或申请](条文补录29201.lean#L8) · [第 13 条 · 阶段禁止](条文补录501.lean#L197) · [第 14 条 · 条件义务](条文补录401.lean#L340) · [第 15 条 · 罚款上限](条文补录101.lean#L244) · [第 16 条 · 罚款区间](数值规则.lean#L223) · [第 17 条 · 罚款上限](条文补录101.lean#L255) · [18](阳泉市黑热病防治规定.lean#L51) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 20 条 · 施行日](条文补录14201.lean#L112) |
 | [阳泉市富硒农业发展促进条例](原文/阳泉市富硒农业发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019cbbadcda87e5f) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L145) · [第 5 条 · 层级职责核对](条文补录4701.lean#L88) · [第 6 条 · 义务](行为规范001.lean#L149) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 8 条 · 并列三项任务](条文补录1101.lean#L78) · [第 9 条 · 条件义务](条文补录401.lean#L171) · [第 10 条 · 并列四项任务](条文补录1101.lean#L91) · [第 11 条 · 加强工作](条文补录1701.lean#L51) · [第 12 条 · 并列三项任务](条文补录1101.lean#L104) · [第 13 条 · 并列三项任务](条文补录1101.lean#L117) · [第 14 条 · 并列三项任务](条文补录1101.lean#L130) · [第 15 条 · 层级履行核对](条文补录4701.lean#L103) · [第 16 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 并列两项任务](条文补录1101.lean#L143) · [第 18 条 · 层级履行核对](条文补录4701.lean#L118) · [第 19 条 · 并列四项任务](条文补录1101.lean#L156) · [第 20 条 · 并列两项任务](条文补录1101.lean#L169) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 22 条 · 已有规定转致核对](条文补录3301.lean#L68) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 24 条 · 施行日](条文补录001.lean#L304) |
 | [阳泉市滹沱河流域生态修复与保护条例](原文/阳泉市滹沱河流域生态修复与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0185295e263b2962) | 待核 | — |

@@ -64,3 +64,32 @@ example : ¬ impoundmentNoticeConforms false true true 6 5 := by
   decide
 
 end LocalLaw.«浙江省».«丽水市».«丽水市城市养犬管理规定»
+
+
+/- 《丽水市城市养犬管理规定》
+丽水市人民代表大会常务委员会 · 索引公布日 2026-10-19，施行日 2026-10-19
+https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a215bbbccc260a
+-/
+
+namespace LocalLaw.«浙江省».«丽水市».«丽水市城市养犬管理规定».Extra18
+
+/- 原文
+第十八条　养犬登记证有效期至犬只狂犬病免疫间隔期届满之日。养犬人应当于养犬登记有效期届满前，凭养犬登记证和犬只狂犬病免疫证明向综合行政执法部门申请办理延续登记。
+-/
+
+/- 登记期限及延续申请。以档案所定届满日表达登记证期限，并检查在届满前向主管部门提交两种凭证。 -/
+def registrationWithinEndDate (day expiry : Nat) : Bool :=
+  decide (day ≤ expiry)
+
+def renewalApplication (day expiry : Nat) (registration certificate correctOffice : Bool) : Bool :=
+  decide (day < expiry) && registration && certificate && correctOffice
+
+theorem expiryDayBoundary (day : Nat) :
+    registrationWithinEndDate day day = true ∧
+    renewalApplication day day true true true = false := by
+  simp [registrationWithinEndDate, renewalApplication]
+
+example : renewalApplication 9 10 true true true = true := by decide
+example : renewalApplication 9 10 true false true = false := by decide
+
+end LocalLaw.«浙江省».«丽水市».«丽水市城市养犬管理规定».Extra18

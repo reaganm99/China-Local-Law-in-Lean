@@ -52,3 +52,29 @@ example : productionFacilityProhibited .experimental false true false false fals
 example : productionFacilityProhibited .experimental true true false true false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«呼伦贝尔市».«内蒙古大兴安岭汗马国家级自然保护区条例»
+
+
+/- 《内蒙古大兴安岭汗马国家级自然保护区条例》
+呼伦贝尔市人民代表大会常务委员会 · 索引公布日 2018-10-29，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167e9a782d34883
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼伦贝尔市».«内蒙古大兴安岭汗马国家级自然保护区条例».Extra2
+
+/- 原文
+第二条　保护区位于内蒙古自治区根河市境内,属于大型森林生态系统类型自然保护区。保护区面积、界线以国务院批准的面积、界线为准。
+-/
+
+/- 保护区面积与界线。面积与界线均以国务院批准为准 -/
+def approvedExtent (areaMatches boundaryMatches : Bool) : Bool :=
+  areaMatches && boundaryMatches
+
+theorem approvedExtent_requires_both (areaMatches boundaryMatches : Bool) :
+    approvedExtent areaMatches boundaryMatches = true ↔
+      areaMatches = true ∧ boundaryMatches = true := by
+  cases areaMatches <;> cases boundaryMatches <;> decide
+
+example : approvedExtent true true = true := by decide
+example : approvedExtent true false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«呼伦贝尔市».«内蒙古大兴安岭汗马国家级自然保护区条例».Extra2

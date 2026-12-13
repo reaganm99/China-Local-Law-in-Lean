@@ -2,7 +2,7 @@
 
 [返回内蒙古自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **26 件**。其中 26 件合计 **1,180 条**，0 件条数待核。已开始 26 件，含 1114 条规则和 26 条施行日。
+候选 **26 件**。其中 26 件合计 **1,180 条**，0 件条数待核。已开始 26 件，含 1141 条规则和 26 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,58 @@
 ### [鄂尔多斯市不可移动文物保护条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a289e72b06bd2)
 
 索引公布日 2025-10-14，施行日 2025-10-14。
+
+> 第三条　不可移动文物保护工作坚持中国共产党的领导，以铸牢中华民族共同体意识为工作主线，培育和践行社会主义核心价值观，贯彻落实保护第一、加强管理、挖掘价值、有效利用、让文物活起来的工作要求，遵循政府主导、社会参与、属地管理、分级负责的原则。
+
+[第 3 条 · 保护工作四项治理原则 · 查看 Lean 形式化](鄂尔多斯市不可移动文物保护条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护工作四项治理原则。不可移动文物保护依政府主导、社会参与、属地管理和分级负责开展。 -/
+def followsProtectionGovernance (governmentLed publicParticipation territorialManagement tieredResponsibility : Bool) : Bool :=
+  governmentLed && publicParticipation && territorialManagement && tieredResponsibility
+
+theorem followsProtectionGovernance_requires_governmentLed (publicParticipation territorialManagement tieredResponsibility : Bool) : followsProtectionGovernance false publicParticipation territorialManagement tieredResponsibility = false := by
+  rfl
+
+example : followsProtectionGovernance true true true true = true := by decide
+example : followsProtectionGovernance false true true true = false := by decide
+```
+
+</details>
+
+> 第十四条　在文物保护单位保护范围内禁止下列行为：
+> （一）擅自进行建设工程或者爆破、钻探、挖掘等作业；
+> （二）采石、采矿、开荒、采土、采砂、采伐；
+> （三）攀爬、踩踏、刻划、涂污、损坏文物；
+> （四）擅自迁移、拆除、修缮、改（扩）建不可移动文物；
+> （五）损毁或者擅自移动文物保护单位标志；
+> （六）损坏文物保护设施；
+> （七）储存易燃易爆、放射性、腐蚀性等危害文物保护单位安全的物品；
+> （八）擅自设置广告设施、修建人造景点；
+> （九）排放污染物，随意倾倒、焚烧垃圾或者其他废物；
+> （十）法律、法规规定的其他情形。
+> 因特殊情况需要在文物保护单位的保护范围和建设控制地带进行建设工程或者爆破、钻探、挖掘等作业的，应当依法履行审批程序，并且保证文物保护单位的安全。
+
+[第 14 条 · 保护范围内损害文物、标志或者保护设施 · 查看 Lean 形式化](鄂尔多斯市不可移动文物保护条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护范围内损害文物、标志或者保护设施。保护范围内攀爬、踩踏、刻划、涂污或损坏文物，损毁或擅自移动保护单位标志，损坏保护设施，属于禁止行为。 -/
+def prohibitedHeritageConduct (inProtectedArea harmsRelic destroysMarker movesMarkerWithoutPermission damagesFacility : Bool) : Bool :=
+  inProtectedArea && (harmsRelic || destroysMarker || movesMarkerWithoutPermission || damagesFacility)
+
+theorem prohibitedHeritageConduct_on_satisfied_conditions : prohibitedHeritageConduct true false false true false = true := by decide
+
+example : prohibitedHeritageConduct true false false true false = true := by decide
+example : prohibitedHeritageConduct false true true true true = false := by decide
+```
+
+</details>
 
 > 第二十三条　自然人、法人和非法人组织可以通过以下方式参与不可移动文物保护：
 > （一）成立志愿组织，开展志愿服务；
@@ -525,6 +577,70 @@ example : localGovernmentDuties true true false = false := by decide
 
 </details>
 
+> 第五条　市、旗区人民政府应急管理部门负责危险化学品安全监督管理的综合工作，履行下列职责：
+> （一）负责化工、化学制药生产经营单位安全监督管理；
+> （二）对新建、改建、扩建生产、储存危险化学品（包括危险化学品长输管道）的建设项目进行安全条件审查；
+> （三）核发危险化学品安全生产许可证、危险化学品安全使用许可证和危险化学品经营许可证；
+> （四）负责危险化学品登记工作；
+> （五）指导非药品类易制毒化学品生产经营监督管理工作；
+> （六）建立危险化学品安全生产应急管理机制，规划建设危险化学品专业救援力量；
+> （七）法律、法规规定的其他职责。
+
+[第 5 条 · 登记职责 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L196)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 登记职责。市、旗区人民政府应急管理部门承担登记职责。 -/
+def handlesRegistration (isCityOrBannerDistrict isEmergencyManagement : Bool) : Bool :=
+  isCityOrBannerDistrict && isEmergencyManagement
+
+theorem handlesRegistration_requires_isCityOrBannerDistrict (isEmergencyManagement : Bool) : handlesRegistration false isEmergencyManagement = false := by
+  rfl
+
+example : handlesRegistration true true = true := by decide
+example : handlesRegistration false true = false := by decide
+```
+
+</details>
+
+> 第六条　市、旗区人民政府相关部门在危险化学品安全监督管理工作中应当履行下列职责：
+> （一）公安机关负责危险化学品的公共安全管理，管控剧毒、易制爆危险化学品的流向，核发剧毒化学品购买许可证、剧毒化学品道路运输通行证，并负责危险化学品运输车辆的道路交通安全管理；
+> （二）市场监督管理部门负责危险化学品特种设备的安全监督管理，负责危险化学品及其包装物、容器（不包括储存危险化学品的固定式大型储罐）生产企业的工业产品生产许可证监督管理；
+> （三）生态环境主管部门负责废弃危险化学品处置的监督管理。依照职责分工调查危险化学品环境污染事故和生态破坏事件，负责危险化学品事故现场的应急环境监测；
+> （四）交通运输主管部门负责危险化学品道路运输活动安全监督管理，负责危险化学品道路运输许可以及运输工具的安全监督管理，负责危险化学品道路运输企业驾驶人员、押运人员的资格认定。铁路主管部门负责危险化学品铁路运输及其运输工具的安全监督管理。民用航空主管部门负责危险化学品航空运输以及航空运输企业及其运输工具的安全监督管理；
+> （五）卫生健康主管部门负责危险化学品单位从业人员的职业健康监督管理，负责医疗卫生机构危险化学品使用、储存的安全监督管理，负责组织、协调危险化学品事故受伤人员的医疗救援工作；
+> （六）自然资源主管部门负责将危险化学品建设项目以及化工园区、储存危险化学品的专门区域和周边安全控制距离等有关内容纳入国土空间规划；
+> （七）工业和信息化主管部门负责落实危险化学品生产、储存的行业规划、布局，绿色氢氨醇产业园区规划布局，指导重点区域、重点产业、重点企业的运行和协调，负责化工园区认定相关工作，推动落后工艺、产能退出；
+> （八）住房和城乡建设主管部门负责新建、改建、扩建和拆除生产、储存危险化学品的建设项目土木工程、建筑工程、线路管道、设备安装和装修工程的安全生产监督管理，负责危险化学品建设项目消防设计审查、消防验收工作；
+> （九）能源主管部门负责石油天然气长输管道（不包含城镇燃气管道和油气田集输管网、炼油、化工企业厂区内管道）安全生产监督管理，监督管道企业落实安全生产责任制，负责制定和实施绿氢产业发展规划和产业政策措施，负责可再生能源制氢、绿氢长输管道、绿氢加氢站建设项目核准或者备案，负责绿氢长输管道保护工作；
+> （十）发展改革部门按照权限负责危险化学品生产、储存建设项目的审批、核准和备案；
+> （十一）人力资源和社会保障主管部门负责职业培训机构化学实验室等涉及危险化学品使用的安全监督管理；
+> （十二）邮政管理部门负责寄递危险化学品的邮政、快递企业的监督管理；
+> （十三）海关负责危险化学品进出境监督管理工作，依法对进出境危险化学品及其包装实施合格评定。
+> 教育体育、科学技术、农牧、商务、文化和旅游、林业和草原、水行政等部门应当按照各自职责做好危险化学品的安全监督管理工作。
+> 相关安全监督管理职责未明确部门时，由市、旗区人民政府安全生产委员会提出意见，报本级人民政府批准后确定监督管理部门。
+
+[第 6 条 · 职责未明确部门的确定程序 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L217)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职责未明确部门的确定程序。职责未明确时，由本级安全生产委员会提出意见，经本级人民政府批准确定部门。 -/
+def mayDesignateRegulator (responsibilityUnassigned committeeProposed governmentApproved : Bool) : Bool :=
+  responsibilityUnassigned && committeeProposed && governmentApproved
+
+theorem mayDesignateRegulator_requires_responsibilityUnassigned (committeeProposed governmentApproved : Bool) : mayDesignateRegulator false committeeProposed governmentApproved = false := by
+  rfl
+
+example : mayDesignateRegulator true true true = true := by decide
+example : mayDesignateRegulator false true true = false := by decide
+```
+
+</details>
+
 > 第七条　负有危险化学品安全监督管理职责的部门，应当把本部门负责监督管理的危险化学品单位其他配套和附属设施纳入安全监管范围。其他有关部门应当把本部门主管行业领域的生产经营单位涉及危险化学品的配套和附属设施等纳入安全监管范围。
 
 [第 7 条 · 配套和附属设施监管管辖 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L59)
@@ -575,6 +691,28 @@ example : leadershipResponsibilities true true false = false := by decide
 
 </details>
 
+> 第九条　鼓励危险化学品单位按照新的国家标准或者行业标准更新、改造涉及危险化学品的工艺、技术、设备、设施。
+> 对在危险化学品安全管理工作中取得显著成绩的单位和个人给予奖励。
+
+[第 9 条 · 安全管理奖励 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L246)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 安全管理奖励。安全管理工作中成绩显著的单位或个人获得奖励。 -/
+def earnsManagementAward (unitOrIndividual notableSafetyManagementAchievement : Bool) : Bool :=
+  unitOrIndividual && notableSafetyManagementAchievement
+
+theorem earnsManagementAward_requires_unitOrIndividual (notableSafetyManagementAchievement : Bool) : earnsManagementAward false notableSafetyManagementAchievement = false := by
+  rfl
+
+example : earnsManagementAward true true = true := by decide
+example : earnsManagementAward false true = false := by decide
+```
+
+</details>
+
 > 第十条　新闻、出版、广播、电视、报刊、网络等单位应当开展危险化学品安全生产公益性宣传教育。
 
 [第 10 条 · 公益性宣传教育 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L95)
@@ -593,6 +731,369 @@ theorem publicInterestEducation_iff (educates servesPublicInterest : Bool) :
 
 example : publicInterestEducation true true = true := by decide
 example : publicInterestEducation true false = false := by decide
+```
+
+</details>
+
+> 第十二条　新建、扩建危险化学品生产建设项目应当进入化工园区，电解制氢等可再生能源类和为其他行业配套的危险化学品建设项目除外。
+
+[第 12 条 · 园区准入及法定例外 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L261)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 园区准入及法定例外。新建或扩建生产建设项目原则上入园，本条列明的例外排除该要求。 -/
+def mustEnterIndustrialPark (newOrExpandedProductionProject outsideStatutoryExceptions : Bool) : Bool :=
+  newOrExpandedProductionProject && outsideStatutoryExceptions
+
+theorem mustEnterIndustrialPark_requires_newOrExpandedProductionProject (outsideStatutoryExceptions : Bool) : mustEnterIndustrialPark false outsideStatutoryExceptions = false := by
+  rfl
+
+example : mustEnterIndustrialPark true true = true := by decide
+example : mustEnterIndustrialPark false true = false := by decide
+```
+
+</details>
+
+> 第十三条　市人民政府应急管理部门会同工业和信息化、发展改革、自然资源、交通运输、生态环境、市场监督管理等有关部门和公安机关编制本行政区域内危险化学品禁止、限制和控制目录，经市人民政府批准后向社会公布。
+> 化工园区应当制定符合园区产业定位，适应区域特点、地方实际的危险化学品禁止、限制和控制目录。
+
+[第 13 条 · 市级目录公布程序 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L275)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市级目录公布程序。市应急管理部门会同有关部门编制目录，市政府批准后向社会公布。 -/
+def mayPublishCityDirectory (jointlyPreparedByCityDepartments approvedByCityGovernment : Bool) : Bool :=
+  jointlyPreparedByCityDepartments && approvedByCityGovernment
+
+theorem mayPublishCityDirectory_requires_jointlyPreparedByCityDepartments (approvedByCityGovernment : Bool) : mayPublishCityDirectory false approvedByCityGovernment = false := by
+  rfl
+
+example : mayPublishCityDirectory true true = true := by decide
+example : mayPublishCityDirectory false true = false := by decide
+```
+
+</details>
+
+> 第十六条　危险化学品单位应当将安全风险分级管控和隐患排查治理双重预防机制融入安全生产标准化机制，定期评估管理体系运行情况：
+> （一）落实全过程安全风险管理制度，对装置工艺开发、规划设计、装置开车与停车、生产运行、检修与维修、变更、废弃处置、应急管理等全生命周期和作业过程实施安全风险管理；
+> （二）落实安全风险分级管控制度，选择适用的危害辨识和风险评估方法，对辨识出的危害进行风险分级，制定管控措施；
+> （三）落实安全风险隐患排查治理制度，定期检查安全风险管控情况，排查治理生产安全事故隐患；
+> （四）落实生产安全事故隐患治理报送制度，对排查出的重大事故隐患应当立即向负有危险化学品安全监督管理职责的部门报告，并按要求报送重大事故隐患产生原因、危害程度、风险评估结果和治理方案。
+
+[第 16 条 · 重大事故隐患报告 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L290)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大事故隐患报告。排查出重大事故隐患时立即向主管部门报告。 -/
+def requiresImmediateHazardReporting (isRegulatedEntity identifiedMajorIncidentHazard : Bool) : Bool :=
+  isRegulatedEntity && identifiedMajorIncidentHazard
+
+theorem requiresImmediateHazardReporting_requires_isRegulatedEntity (identifiedMajorIncidentHazard : Bool) : requiresImmediateHazardReporting false identifiedMajorIncidentHazard = false := by
+  rfl
+
+example : requiresImmediateHazardReporting true true = true := by decide
+example : requiresImmediateHazardReporting false true = false := by decide
+```
+
+</details>
+
+> 第二十条　危险化学品生产、储存单位应当设置符合国家标准、行业标准规定的自动化仪表系统，实现自动控制和安全控制。
+
+[第 20 条 · 自动化仪表制度适用主体 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L308)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自动化仪表制度适用主体。生产或储存单位负有符合国家标准、行业标准的仪表系统设置义务。 -/
+def owesStandardsCompliantSystem (isProducer isStorageEntity : Bool) : Bool :=
+  isProducer || isStorageEntity
+
+theorem owesStandardsCompliantSystem_follows_from_isProducer (isStorageEntity : Bool) : owesStandardsCompliantSystem true isStorageEntity = true := by
+  rfl
+
+example : owesStandardsCompliantSystem true false = true := by decide
+example : owesStandardsCompliantSystem false false = false := by decide
+```
+
+</details>
+
+> 第二十三条　危险化学品单位应当制定生产运行阶段的装置开停车、非计划检维修、操作参数异常、非正常操作或者设备设施故障以及其他存在能量意外释放风险情况等异常工况的处置程序，岗位操作人员应当经过异常工况识别与处置能力培训、异常工况处置演练，建立完善岗位操作人员紧急停车、人员撤离等授权机制。
+
+[第 23 条 · 岗位培训和演练义务 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L322)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 岗位培训和演练义务。相关单位的岗位操作人员应接受异常工况能力培训和处置演练。 -/
+def requiresOperatorTrainingAndDrill (isRegulatedEntity isPostOperator : Bool) : Bool :=
+  isRegulatedEntity && isPostOperator
+
+theorem requiresOperatorTrainingAndDrill_requires_isRegulatedEntity (isPostOperator : Bool) : requiresOperatorTrainingAndDrill false isPostOperator = false := by
+  rfl
+
+example : requiresOperatorTrainingAndDrill true true = true := by decide
+example : requiresOperatorTrainingAndDrill false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　危险化学品单位应当加强设备设施管理：
+> （一）建立设备完好性管理制度，明确设备设计、采购、安装、运行维护、检验和测试、预防性维护、缺陷管理、泄漏管理、数据库管理等要求；
+> （二）建立设备设施检修维修规程、巡回检查制度和预防性维护管理程序，对设备设施缺陷的辨识、分析、报告、处理进行管理，对泄漏检测、报告、处理、消除实施管理；
+> （三）建立设备设施数据库，将设备全生命周期管理的相关文件、档案、信息、数据等纳入数据库集中管理。
+
+[第 24 条 · 设备档案集中管理 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L336)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设备档案集中管理。相关单位应建立设备设施数据库并集中管理全生命周期相关档案。 -/
+def satisfiesEquipmentRecordsDuty (hasEquipmentDatabase centralizesLifecycleRecords : Bool) : Bool :=
+  hasEquipmentDatabase && centralizesLifecycleRecords
+
+theorem satisfiesEquipmentRecordsDuty_requires_hasEquipmentDatabase (centralizesLifecycleRecords : Bool) : satisfiesEquipmentRecordsDuty false centralizesLifecycleRecords = false := by
+  rfl
+
+example : satisfiesEquipmentRecordsDuty true true = true := by decide
+example : satisfiesEquipmentRecordsDuty false true = false := by decide
+```
+
+</details>
+
+> 第二十五条　危险化学品生产、储存单位应当采取下列措施，防止危险化学品泄漏：
+> （一）定期对生产、储存危险化学品的易泄漏部位进行检测，岗位操作人员巡检、排查，及时维修或者更换存在安全隐患的设备；
+> （二）对维修或者更换后的设备进行防泄漏检验；
+> （三）可能发生严重泄漏的设备应当安装能及时切断泄漏源的防护装置；
+> （四）不得在毒性程度极度危害介质的设备、管线上带压作业；
+> （五）不得在易燃易爆、高压蒸汽等管线上进行带压密封和带压开孔作业。
+
+[第 25 条 · 检验义务触发条件 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L353)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 检验义务触发条件。生产、储存单位维修或更换设备后须进行防泄漏检验。 -/
+def requiresPostWorkInspection (isProducerOrStorageEntity equipmentRepairedOrReplaced : Bool) : Bool :=
+  isProducerOrStorageEntity && equipmentRepairedOrReplaced
+
+theorem requiresPostWorkInspection_requires_isProducerOrStorageEntity (equipmentRepairedOrReplaced : Bool) : requiresPostWorkInspection false equipmentRepairedOrReplaced = false := by
+  rfl
+
+example : requiresPostWorkInspection true true = true := by decide
+example : requiresPostWorkInspection false true = false := by decide
+```
+
+</details>
+
+> 第二十六条　涉及重点监管的危险化学品、重点监管的危险化工工艺、危险化学品重大危险源的危险化学品单位应当设置控制、报警、联锁安全仪表系统：
+> （一）根据安全仪表系统功能性和完整性要求，按照安全技术文件设计和实现安全仪表功能，制定安装调试和联合确认计划、维护计划和规程；
+> （二）制定过程报警管理制度，加强基本过程控制系统的维护和管理，保证自动控制的投用率，设计和设置有毒有害与可燃气体检测报警系统。
+
+[第 26 条 · 安全仪表设置义务适用类别 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L372)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 安全仪表设置义务适用类别。涉及三类重点监管对象中任一类的单位承担设置义务。 -/
+def subjectToSystemRequirement (priorityRegulatedSubstance priorityRegulatedProcess majorHazardSource : Bool) : Bool :=
+  priorityRegulatedSubstance || priorityRegulatedProcess || majorHazardSource
+
+theorem subjectToSystemRequirement_follows_from_priorityRegulatedSubstance (priorityRegulatedProcess majorHazardSource : Bool) : subjectToSystemRequirement true priorityRegulatedProcess majorHazardSource = true := by
+  rfl
+
+example : subjectToSystemRequirement true false false = true := by decide
+example : subjectToSystemRequirement false false false = false := by decide
+```
+
+</details>
+
+> 第二十八条　危险化学品单位应当建立承包商安全管理制度：
+> （一）实施承包商资质管理，明确承包商安全管理部门、承包商管理流程、承包商选择、安全协议、入厂（场）管理、教育培训、开工准备、施工安全、考核评价等要求；
+> （二）将承包商纳入本单位安全管理，强化作业现场和作业活动安全监督检查；
+> （三）未对检维修人员进行安全告知、技术交底，未经培训或者培训不合格的，禁止检维修作业；
+> （四）建立危险化学品单位负责人对承包商的包保责任制，签订责任状，考核包保责任落实情况并强化履职考核。
+
+[第 28 条 · 承包检维修准入 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L388)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 承包检维修准入。安全告知、技术交底和培训合格均为本条准入条件。 -/
+def meetsContractorEntryConditions (safetyNotice technicalBriefing trained passed : Bool) : Bool :=
+  safetyNotice && technicalBriefing && trained && passed
+
+theorem meetsContractorEntryConditions_requires_safetyNotice (technicalBriefing trained passed : Bool) : meetsContractorEntryConditions false technicalBriefing trained passed = false := by
+  rfl
+
+example : meetsContractorEntryConditions true true true true = true := by decide
+example : meetsContractorEntryConditions true true true false = false := by decide
+```
+
+</details>
+
+> 第三十条　危险化学品单位生产、采购的危险特性尚未确定的化学品，应当将其样品送至有关鉴定机构进行物理危险性、毒性和环境危害性鉴定。经鉴定属于危险化学品的，应当采取以下措施：
+> （一）将鉴定结果报送危险化学品登记机构和属地负有危险化学品安全监督管理职责的部门；
+> （二）按照危险化学品安全管理的法律、法规和国家标准、行业标准的规定管理该化学品。
+
+[第 30 条 · 鉴定结果双重报送 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L406)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 鉴定结果双重报送。鉴定属于危险化学品的，结果报送登记机构和属地主管部门。 -/
+def completesDeterminationReporting (reportedToRegistry reportedToLocalRegulator : Bool) : Bool :=
+  reportedToRegistry && reportedToLocalRegulator
+
+theorem completesDeterminationReporting_requires_reportedToRegistry (reportedToLocalRegulator : Bool) : completesDeterminationReporting false reportedToLocalRegulator = false := by
+  rfl
+
+example : completesDeterminationReporting true true = true := by decide
+example : completesDeterminationReporting false true = false := by decide
+```
+
+</details>
+
+> 第三十一条　危险化学品应当储存在专用仓库、专用场地或者专用储存室，并按照国家标准、行业标准规定的储存方法、储存数量和安全距离，实行分类、分隔储存。
+> 危险化学品专用仓库、专用场地或者专用储存室应当符合法律、法规和国家标准、行业标准的安全、消防要求，设置明显标志，专人管理。危险化学品出入库应当核查登记，并定期检查核对。
+> 剧毒化学品应当在专用仓库、专用场地或者专用储存室内单独存放，严格执行双人领取、双人使用、双人双锁、双人保管、双账本管理制度。
+> 大型油气存储基地应当配备气体检测、紧急切断、视频监控、雷电预警等系统和安全风险智能化管控平台。中小油气储存单位应当配备气体检测、紧急切断和视频监控系统。
+
+[第 31 条 · 出入库登记及定期核对 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L422)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 出入库登记及定期核对。出入库应核查登记并定期检查核对。 -/
+def satisfiesInventoryRecordDuty (checksAndRegistersMovements reconcilesPeriodically : Bool) : Bool :=
+  checksAndRegistersMovements && reconcilesPeriodically
+
+theorem satisfiesInventoryRecordDuty_requires_checksAndRegistersMovements (reconcilesPeriodically : Bool) : satisfiesInventoryRecordDuty false reconcilesPeriodically = false := by
+  rfl
+
+example : satisfiesInventoryRecordDuty true true = true := by decide
+example : satisfiesInventoryRecordDuty false true = false := by decide
+```
+
+</details>
+
+> 第三十二条　任何单位和个人不得向未经依法许可从事危险化学品生产、经营活动的企业采购危险化学品，不得经营无化学品安全技术说明书和化学品安全标签的危险化学品，不得擅自更改化学品安全技术说明书和化学品安全标签。
+
+[第 32 条 · 许可采购及经营文件 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L439)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 许可采购及经营文件。采购须从依法获许可的生产经营企业进行，经营须具安全技术说明书和安全标签，禁止擅改该等文件。 -/
+def meetsSourcingAndDocumentRules (licensedSupplier safetyDataSheet safetyLabel unauthorizedEdit : Bool) : Bool :=
+  licensedSupplier && safetyDataSheet && safetyLabel && !unauthorizedEdit
+
+theorem meetsSourcingAndDocumentRules_on_satisfied_conditions : meetsSourcingAndDocumentRules true true true false = true := by decide
+
+example : meetsSourcingAndDocumentRules true true true false = true := by decide
+example : meetsSourcingAndDocumentRules true true true true = false := by decide
+```
+
+</details>
+
+> 第三十三条　危险化学品运输应当执行法律、法规有关危险货物运输的规定和国家标准、行业标准。
+> 危险化学品运输单位应当依法取得危险货物运输许可资质，驾驶人员、装卸管理人员和押运人员应当经交通运输主管部门考试合格，并取得从业资格。
+
+[第 33 条 · 运输单位和指定人员资质 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L452)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 运输单位和指定人员资质。运输单位取得运输资质，驾驶、装卸管理和押运人员经考试合格并取得从业资格。 -/
+def meetsTransportQualificationRules (licensedCarrier designatedPersonnelPassedExam designatedPersonnelQualified : Bool) : Bool :=
+  licensedCarrier && designatedPersonnelPassedExam && designatedPersonnelQualified
+
+theorem meetsTransportQualificationRules_requires_licensedCarrier (designatedPersonnelPassedExam designatedPersonnelQualified : Bool) : meetsTransportQualificationRules false designatedPersonnelPassedExam designatedPersonnelQualified = false := by
+  rfl
+
+example : meetsTransportQualificationRules true true true = true := by decide
+example : meetsTransportQualificationRules false true true = false := by decide
+```
+
+</details>
+
+> 第三十五条　危险化学品生产、储存单位转产、停产、停业的，应当制定处置方案，妥善处置生产装置、储存设施以及库存的危险化学品，不得倾倒、丢弃和随意堆放。处置方案应当报所在地旗区人民政府应急管理、工业和信息化、生态环境等有关部门和公安机关备案。
+> 危险化学品生产装置、储存设施的拆除，应当由具有相应资质的施工单位承担。
+
+[第 35 条 · 处置方案备案与拆除资质 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L467)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处置方案备案与拆除资质。转产、停产、停业单位制定处置方案并向列明属地机关备案，拆除由有资质者承担。 -/
+def meetsClosureAdministrationRules (preparedDisposalPlan filedWithLocalAuthorities qualifiedDemolitionProviderWhereApplicable : Bool) : Bool :=
+  preparedDisposalPlan && filedWithLocalAuthorities && qualifiedDemolitionProviderWhereApplicable
+
+theorem meetsClosureAdministrationRules_requires_preparedDisposalPlan (filedWithLocalAuthorities qualifiedDemolitionProviderWhereApplicable : Bool) : meetsClosureAdministrationRules false filedWithLocalAuthorities qualifiedDemolitionProviderWhereApplicable = false := by
+  rfl
+
+example : meetsClosureAdministrationRules true true true = true := by decide
+example : meetsClosureAdministrationRules false true true = false := by decide
+```
+
+</details>
+
+> 第三十六条　废弃危险化学品的处置，依照有关环境保护的法律、行政法规和国家有关规定执行，依法进行无害化处理或者交由具有相关资质的危险废物利用处置单位处置，不得擅自倾倒、丢弃和随意堆放。
+> 从事废弃危险化学品收集、储存、利用、处置活动的单位应当建立安全管理规章制度，设置安全管理机构并配备专职安全管理人员，采取可靠的安全措施。
+
+[第 36 条 · 从业单位的组织管理 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L482)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 从业单位的组织管理。相关从业单位建立安全管理规章制度、设置安全管理机构并配备专职人员。 -/
+def meetsWasteEntityGovernance (hasSafetyRules hasSafetyManagementBody hasFullTimeSafetyStaff : Bool) : Bool :=
+  hasSafetyRules && hasSafetyManagementBody && hasFullTimeSafetyStaff
+
+theorem meetsWasteEntityGovernance_requires_hasSafetyRules (hasSafetyManagementBody hasFullTimeSafetyStaff : Bool) : meetsWasteEntityGovernance false hasSafetyManagementBody hasFullTimeSafetyStaff = false := by
+  rfl
+
+example : meetsWasteEntityGovernance true true true = true := by decide
+example : meetsWasteEntityGovernance false true true = false := by decide
+```
+
+</details>
+
+> 第三十九条　危险化学品单位应当开展安全风险评估和应急资源普查，针对可能发生的事故特点和危害，制定危险化学品事故应急救援预案、处置方案和应急处置卡，应急救援预案应当与所在地人民政府、所在化工园区的应急救援预案相衔接。
+> 危险化学品单位应当制定应急救援预案演练计划，每年至少组织一次综合应急救援预案演练或者危险化学品专项应急救援预案演练，每半年至少组织一次现场处置方案演练。危险化学品单位应当开展应急演练评估。
+
+[第 39 条 · 演练周期和评估 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L497)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 演练周期和评估。每年至少一次综合或专项演练，每半年至少一次现场处置方案演练并开展评估。 -/
+def meetsDrillIntervals (general special firstHalf secondHalf : Nat) (evaluated : Bool) : Bool :=
+  decide (1 ≤ general + special ∧ 1 ≤ firstHalf ∧ 1 ≤ secondHalf) && evaluated
+
+theorem annual_comprehensive_drill_suffices_with_other_requirements :
+    meetsDrillIntervals 1 0 1 1 true = true := by decide
+
+example : meetsDrillIntervals 0 1 1 1 true = true := by decide
+example : meetsDrillIntervals 1 0 2 0 true = false := by decide
 ```
 
 </details>
@@ -641,6 +1142,54 @@ example : administrativeInterview true true false true = true := by decide
 example : administrativeInterview true true true false = true := by decide
 example : administrativeInterview false true true true = false := by decide
 example : administrativeInterview true true false false = false := by decide
+```
+
+</details>
+
+> 第四十五条　市、旗区人民政府及其负有危险化学品监督管理职责的部门应当加强危险化学品信息监管，对生产、储存、使用、经营、运输、废弃处置等环节进行全过程信息化管理和监控，实现互联互通、信息共享。
+> 危险化学品单位、化工园区所在经济技术开发区（园区）应当加强危险化学品信息化建设，建立重大危险源安全监测预警系统，实现信息化安全监测、监控和预警，并与有关部门实现互联互通。
+
+[第 45 条 · 监管主体信息互通 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L512)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监管主体信息互通。市、旗区政府及主管部门实施各环节信息化管理，实现互联互通和信息共享。 -/
+def meetsAuthorityInformationDuty (lifecycleInformationManagement interconnected informationShared : Bool) : Bool :=
+  lifecycleInformationManagement && interconnected && informationShared
+
+theorem meetsAuthorityInformationDuty_requires_lifecycleInformationManagement (interconnected informationShared : Bool) : meetsAuthorityInformationDuty false interconnected informationShared = false := by
+  rfl
+
+example : meetsAuthorityInformationDuty true true true = true := by decide
+example : meetsAuthorityInformationDuty false true true = false := by decide
+```
+
+</details>
+
+> 第四十六条　有关负有危险化学品安全监督管理职责的部门依照职责分工实施监督管理：
+> （一）危险化学品生产、储存企业厂区内装卸危险化学品的安全管理由应急管理部门监督管理；运输企业装卸危险化学品的安全管理由交通运输部门监督管理；
+> （二）按照国家、自治区有关规定，本市行政区域内合建的加油加气站建设项目的安全条件审查、安全设施设计审查、经营许可证颁发及其监督管理的具体办法，由市应急管理部门会同住房和城乡建设主管部门制定，报市人民政府批准后实施；
+> （三）电解制氢等可再生能源项目由能源主管部门会同有关部门负责安全监管；
+> （四）危险化学品生产、储存、经营和运输单位以外的其他单位储存危险化学品构成重大危险源的安全管理，由负有危险化学品监督管理职责的部门依据重大危险源管理有关规定实施监督管理；
+> （五）涉及危险化学品生产、储存、使用的中试项目，由科研机构、技术研发机构的主管部门依据国家、自治区的有关规定实施监督管理。
+
+[第 46 条 · 合建加油加气站具体办法审批程序 · 查看 Lean 形式化](鄂尔多斯市危险化学品安全管理条例.lean#L527)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 合建加油加气站具体办法审批程序。市应急管理部门会同住建主管部门制定，报市人民政府批准后实施。 -/
+def mayImplementJointStationRules (jointlyDraftedByEmergencyAndHousing approvedByCityGovernment : Bool) : Bool :=
+  jointlyDraftedByEmergencyAndHousing && approvedByCityGovernment
+
+theorem mayImplementJointStationRules_requires_jointlyDraftedByEmergencyAndHousing (approvedByCityGovernment : Bool) : mayImplementJointStationRules false approvedByCityGovernment = false := by
+  rfl
+
+example : mayImplementJointStationRules true true = true := by decide
+example : mayImplementJointStationRules false true = false := by decide
 ```
 
 </details>
@@ -767,6 +1316,26 @@ example : ¬ landscapingRemedyComplies true true true 100 11 := by
 
 索引公布日 2026-08-06，施行日 2026-08-15。
 
+> 第十二条　对未完成年度大气污染物排放总量控制指标或者未完成生态环境质量目标的旗区，依法暂停审批该旗区新增重点大气污染物排放总量的建设项目的生态环境影响报告书、生态环境影响报告表。
+
+[第 12 条 · 环评审批暂停 · 查看 Lean 形式化](鄂尔多斯市大气污染防治条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 环评审批暂停。旗区未完成年度控排指标或生态环境质量目标时，依法暂停审批该旗区新增重点排放总量项目的环评书或表。 -/
+def suspendsImpactAssessmentApproval (missedAnnualCap missedQualityTarget inAffectedDistrict addsKeyEmissions isImpactReportOrForm : Bool) : Bool :=
+  (missedAnnualCap || missedQualityTarget) && inAffectedDistrict && addsKeyEmissions && isImpactReportOrForm
+
+theorem suspendsImpactAssessmentApproval_on_satisfied_conditions : suspendsImpactAssessmentApproval false true true true true = true := by decide
+
+example : suspendsImpactAssessmentApproval false true true true true = true := by decide
+example : suspendsImpactAssessmentApproval true false true false true = false := by decide
+```
+
+</details>
+
 > 第十三条　市人民政府生态环境主管部门在收到建设项目生态环境影响报告书后，除国家规定不予公开的情形外，应当全文公开；发现建设项目未充分征求公众意见的，应当责成建设单位征求公众意见。
 
 [第 13 条 · 报告书公开与公众意见 · 查看 Lean 形式化](鄂尔多斯市大气污染防治条例.lean#L11)
@@ -817,6 +1386,27 @@ theorem eitherPollutionAttributeRequiresRestriction (ash sulfur : Bool) :
 example : restrictSaleAndUse true false true = true := by decide
 example : restrictSaleAndUse true false false = false := by decide
 example : restrictSaleAndUse false true true = false := by decide
+```
+
+</details>
+
+> 第五十一条　本市与呼和浩特市、包头市、乌兰察布市共同推动呼包鄂乌区域大气污染防治科研合作，组织开展区域大气污染成因、溯源和防治政策、标准、措施等重大问题的联合研究，推动大气污染防治技术成果共享，加强技术交流和联合培训，提高区域大气污染防治水平。
+
+[第 51 条 · 区域科研协作 · 查看 Lean 形式化](鄂尔多斯市大气污染防治条例.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域科研协作。鄂尔多斯与呼和浩特、包头、乌兰察布推动联合研究、成果共享、技术交流和联合培训。 -/
+def meetsRegionalResearchCooperation (jointResearch resultsSharing technicalExchange jointTraining : Bool) : Bool :=
+  jointResearch && resultsSharing && technicalExchange && jointTraining
+
+theorem meetsRegionalResearchCooperation_requires_jointResearch (resultsSharing technicalExchange jointTraining : Bool) : meetsRegionalResearchCooperation false resultsSharing technicalExchange jointTraining = false := by
+  rfl
+
+example : meetsRegionalResearchCooperation true true true true = true := by decide
+example : meetsRegionalResearchCooperation false true true true = false := by decide
 ```
 
 </details>
@@ -1495,6 +2085,27 @@ example : waterDuties true true false = false := by rfl
 
 索引公布日 2024-04-10，施行日 2024-06-01。
 
+> 第三条　阿尔巴斯绒山羊遗传资源保护和产业发展应当坚持党委领导、政府主导、多元参与、保护优先、高效利用、科技支撑、绿色发展的原则，实现经济效益、社会效益和生态效益的统一。
+
+[第 3 条 · 治理主体原则 · 查看 Lean 形式化](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 治理主体原则。本条关于党委领导、政府主导和多元参与的原则共同适用。 -/
+def followsResourceGovernance (partyLeadership governmentDirection diverseParticipation : Bool) : Bool :=
+  partyLeadership && governmentDirection && diverseParticipation
+
+theorem followsResourceGovernance_requires_partyLeadership (governmentDirection diverseParticipation : Bool) : followsResourceGovernance false governmentDirection diverseParticipation = false := by
+  rfl
+
+example : followsResourceGovernance true true true = true := by decide
+example : followsResourceGovernance false true true = false := by decide
+```
+
+</details>
+
 > 第四条　市、有关旗区人民政府应当将阿尔巴斯绒山羊遗传资源保护和产业发展纳入本级国民经济和社会发展规划，所需经费列入本级财政预算，用于养殖基础设施建设、良种和优质羊绒补贴、品种选育、实验研究、品牌创建、市场培育等遗传资源保护、利用和产业发展。
 
 [第 4 条 · 市及有关旗区政府的规划与预算义务 · 查看 Lean 形式化](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L11)
@@ -1514,6 +2125,27 @@ theorem planningBudgetIncludesFunds (includedInPlan fundsInBudget : Bool)
 
 example : planningBudgetComplete true true = true := by decide
 example : planningBudgetComplete true false = false := by decide
+```
+
+</details>
+
+> 第六条　市、有关旗区人民政府对在阿尔巴斯绒山羊遗传资源保护、利用中做出显著成绩的单位和个人，按照有关规定给予表彰和奖励。
+
+[第 6 条 · 表彰奖励 · 查看 Lean 形式化](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰奖励。市及有关旗区人民政府按有关规定对保护或利用中成绩显著的单位和个人给予表彰和奖励。 -/
+def qualifiesForRecognition (responsibleGovernment eligibleEntity protectsOrUtilizes notableAchievement meetsRules : Bool) : Bool :=
+  responsibleGovernment && eligibleEntity && protectsOrUtilizes && notableAchievement && meetsRules
+
+theorem qualifiesForRecognition_requires_responsibleGovernment (eligibleEntity protectsOrUtilizes notableAchievement meetsRules : Bool) : qualifiesForRecognition false eligibleEntity protectsOrUtilizes notableAchievement meetsRules = false := by
+  rfl
+
+example : qualifiesForRecognition true true true true true = true := by decide
+example : qualifiesForRecognition true true true false true = false := by decide
 ```
 
 </details>
@@ -1630,16 +2262,16 @@ example : mustOrganizePeriodicJointInspections .other = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [鄂尔多斯市不可移动文物保护条例](原文/鄂尔多斯市不可移动文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a289e72b06bd2) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 5 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [第 6 条 · 制度建立和完善分项核对](条文补录7201.lean#L11) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 8 条 · 并列行为核对](条文补录2301.lean#L12) · [第 9 条 · 按项核对明列职责](条文补录9301.lean#L12) · [第 10 条 · 并列行为核对](条文补录2301.lean#L26) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 12 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 13 条 · 分项义务](条文补录301.lean#L36) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 16 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 17 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 19 条 · 标准规范核对](条文补录1401.lean#L13) · [第 20 条 · 条件义务](条文补录401.lean#L28) · [第 21 条 · 阶段义务](条文补录501.lean#L15) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L13) · [23](鄂尔多斯市不可移动文物保护条例.lean#L11) · [第 24 条 · 按项核对可选方式](条文补录9301.lean#L29) · [第 25 条 · 加强工作](条文补录1701.lean#L12) · [第 26 条 · 并列两项任务](条文补录1101.lean#L13) · [第 27 条 · 加强工作](条文补录1701.lean#L25) · [28](鄂尔多斯市不可移动文物保护条例.lean#L32) · [第 29 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 30 条 · 清单许可适用](条文补录2001.lean#L13) · [第 31 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 32 条 · 罚款区间](数值规则.lean#L11) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 34 条 · 施行日](条文补录14201.lean#L14) |
+| [鄂尔多斯市不可移动文物保护条例](原文/鄂尔多斯市不可移动文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a289e72b06bd2) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [3](鄂尔多斯市不可移动文物保护条例.lean#L61) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 5 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [第 6 条 · 制度建立和完善分项核对](条文补录7201.lean#L11) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 8 条 · 并列行为核对](条文补录2301.lean#L12) · [第 9 条 · 按项核对明列职责](条文补录9301.lean#L12) · [第 10 条 · 并列行为核对](条文补录2301.lean#L26) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 12 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 13 条 · 分项义务](条文补录301.lean#L36) · [14](鄂尔多斯市不可移动文物保护条例.lean#L75) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 16 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 17 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 19 条 · 标准规范核对](条文补录1401.lean#L13) · [第 20 条 · 条件义务](条文补录401.lean#L28) · [第 21 条 · 阶段义务](条文补录501.lean#L15) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L13) · [23](鄂尔多斯市不可移动文物保护条例.lean#L11) · [第 24 条 · 按项核对可选方式](条文补录9301.lean#L29) · [第 25 条 · 加强工作](条文补录1701.lean#L12) · [第 26 条 · 并列两项任务](条文补录1101.lean#L13) · [第 27 条 · 加强工作](条文补录1701.lean#L25) · [28](鄂尔多斯市不可移动文物保护条例.lean#L32) · [第 29 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 30 条 · 清单许可适用](条文补录2001.lean#L13) · [第 31 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 32 条 · 罚款区间](数值规则.lean#L11) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 34 条 · 施行日](条文补录14201.lean#L14) |
 | [鄂尔多斯市中小学校幼儿园规划建设条例](原文/鄂尔多斯市中小学校幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a289f1d816be3) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 8 条 · 并列行为核对](条文补录2301.lean#L40) · [第 9 条 · 阶段义务](条文补录501.lean#L28) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 11 条 · 文书及材料核对](条文补录3001.lean#L12) · [12](鄂尔多斯市中小学校幼儿园规划建设条例.lean#L11) · [第 13 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 16 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 17 条 · 并列义务](条文补录401.lean#L41) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L12) · [21](鄂尔多斯市中小学校幼儿园规划建设条例.lean#L34) · [第 22 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 23 条 · 条件义务](条文补录401.lean#L54) · [第 24 条 · 条件禁令分支核对](条文补录3701.lean#L26) · [25](鄂尔多斯市中小学校幼儿园规划建设条例.lean#L62) · [第 26 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 27 条 · 条件义务](条文补录401.lean#L67) · [第 28 条 · 责令事项核对](条文补录2601.lean#L12) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 30 条 · 施行日](条文补录14201.lean#L28) |
 | [鄂尔多斯市人民代表大会及其常务委员会立法条例](原文/鄂尔多斯市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190955350d70556) | 74 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 4 条 · 制定编制主体](条文补录2201.lean#L12) · [第 5 条 · 清单义务适用](条文补录2001.lean#L27) · [第 6 条 · 义务](行为规范001.lean#L98) · [第 7 条 · 并列两项任务](条文补录1101.lean#L26) · [第 8 条 · 制定编制主体](条文补录2201.lean#L25) · [第 9 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 11 条 · 阶段义务](条文补录501.lean#L41) · [第 12 条 · 按时办理](条文补录1201.lean#L13) · [第 13 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L54) · [第 15 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 16 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 18 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 19 条 · 分句条件义务](条文补录601.lean#L14) · [第 20 条 · 协调职责核对](条文补录2801.lean#L26) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 23 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 24 条 · 派员职责核对](条文补录2801.lean#L39) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 29 条 · 过半数](条文补录101.lean#L13) · [第 30 条 · 条件义务](条文补录401.lean#L80) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 32 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 33 条 · 分句条件义务](条文补录601.lean#L27) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 35 条 · 可选行为记录](条文补录9901.lean#L12) · [第 36 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 37 条 · 条件义务](条文补录401.lean#L93) · [第 38 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 39 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 40 条 · 派员职责核对](条文补录2801.lean#L52) · [第 41 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 42 条 · 报告报送要求](条文补录2401.lean#L11) · [43](鄂尔多斯市人民代表大会及其常务委员会立法条例.lean#L13) · [第 44 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 45 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 46 条 · 暂缓表决记录](条文补录9901.lean#L31) · [第 47 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 48 条 · 可选决策程序](条文补录3101.lean#L68) · [第 49 条 · 过半数](条文补录101.lean#L26) · [第 50 条 · 可选办理方式](条文补录3101.lean#L82) · [第 51 条 · 前件和对应事项之事前办理](条文补录19501.lean#L26) · [第 52 条 · 日数余量](条文补录001.lean#L14) · [第 53 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 54 条 · 登记备案要求](条文补录2401.lean#L24) · [第 55 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 56 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 58 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 59 条 · 过半数](条文补录101.lean#L42) · [第 60 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 61 条 · 并列行为核对](条文补录2301.lean#L54) · [第 62 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 63 条 · 未通过议案重新提出](条文补录18601.lean#L26) · [第 64 条 · 义务](行为规范001.lean#L102) · [第 65 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 66 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 67 条 · 条件义务](条文补录401.lean#L106) · [第 68 条 · 主体许可行为](条文补录901.lean#L12) · [第 69 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 70 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 71 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 72 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 73 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 74 条 · 施行日](条文补录14201.lean#L42) |
 | [鄂尔多斯市停车场建设管理条例](原文/鄂尔多斯市停车场建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0194009522040333) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 并列两项任务](条文补录1101.lean#L39) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 主体权利行使](条文补录901.lean#L25) · [8](鄂尔多斯市停车场建设管理条例.lean#L11) · [第 9 条 · 阶段义务](条文补录501.lean#L67) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 11 条 · 组织活动](条文补录1701.lean#L38) · [第 12 条 · 标准规范核对](条文补录1401.lean#L26) · [第 13 条 · 并列行为核对](条文补录2301.lean#L68) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 15 条 · 可选行为记录](条文补录9901.lean#L50) · [第 16 条 · 鼓励事项](条文补录1501.lean#L26) · [第 17 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [18](鄂尔多斯市停车场建设管理条例.lean#L36) · [第 19 条 · 条件义务](条文补录401.lean#L119) · [第 20 条 · 制定编制主体](条文补录2201.lean#L38) · [第 21 条 · 加强工作](条文补录1701.lean#L51) · [第 22 条 · 义务](行为规范001.lean#L109) · [第 23 条 · 期限余量](数值规则.lean#L26) · [第 24 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 25 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 26 条 · 条件义务](条文补录401.lean#L132) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 28 条 · 分项义务](条文补录301.lean#L56) · [第 29 条 · 禁止行为](条文补录001.lean#L28) · [第 30 条 · 禁止](行为规范001.lean#L113) · [第 31 条 · 鼓励事项](条文补录1501.lean#L40) · [第 32 条 · 义务](行为规范001.lean#L117) · [第 33 条 · 义务](行为规范001.lean#L121) · [第 34 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 35 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 36 条 · 罚款区间](条文补录001.lean#L49) · [第 37 条 · 罚款区间](条文补录001.lean#L62) · [第 38 条 · 罚款区间](条文补录001.lean#L80) · [第 39 条 · 罚款区间](条文补录001.lean#L97) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 41 条 · 施行日](条文补录001.lean#L111) |
 | [鄂尔多斯市养犬管理条例](原文/鄂尔多斯市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8adb8018923c6d9c927df) | 44 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L26) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 职责分工事项](条文补录801.lean#L41) · [第 5 条 · 社会公开](条文补录1201.lean#L26) · [第 6 条 · 明示途径核对](条文补录2701.lean#L64) · [第 7 条 · 条件许可行为](条文补录901.lean#L38) · [第 8 条 · 分项义务](条文补录301.lean#L77) · [第 9 条 · 分项义务](条文补录301.lean#L97) · [第 10 条 · 分项义务](条文补录301.lean#L117) · [第 11 条 · 分项义务](条文补录301.lean#L138) · [第 12 条 · 协助职责核对](条文补录2801.lean#L65) · [第 14 条 · 日数余量](条文补录001.lean#L124) · [第 15 条 · 日数余量](条文补录001.lean#L140) · [第 16 条 · 日数余量](条文补录001.lean#L157) · [第 17 条 · 清单义务适用](条文补录2001.lean#L41) · [18](鄂尔多斯市养犬管理条例.lean#L11) · [19](鄂尔多斯市养犬管理条例.lean#L43) · [第 20 条 · 期限余量](数值规则.lean#L40) · [第 21 条 · 日数余量](条文补录001.lean#L173) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 23 条 · 分项义务](条文补录301.lean#L157) · [第 24 条 · 分项义务](条文补录301.lean#L181) · [第 25 条 · 条件义务](条文补录401.lean#L145) · [第 26 条 · 立即办理](条文补录1201.lean#L39) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 29 条 · 义务](行为规范001.lean#L128) · [第 30 条 · 日数余量](条文补录001.lean#L189) · [第 31 条 · 分句前提与独立义务核查](条文补录19701.lean#L11) · [第 32 条 · 义务](行为规范001.lean#L132) · [第 33 条 · 前件合读与禁止行为](条文补录15301.lean#L83) · [第 35 条 · 罚款区间](条文补录001.lean#L203) · [第 36 条 · 罚款区间](条文补录001.lean#L216) · [第 37 条 · 罚款区间](条文补录001.lean#L229) · [第 38 条 · 罚款区间](条文补录001.lean#L242) · [第 39 条 · 罚款区间](条文补录001.lean#L255) · [第 40 条 · 罚款区间](条文补录001.lean#L269) · [第 41 条 · 罚款区间](条文补录001.lean#L282) · [第 42 条 · 罚款区间](条文补录001.lean#L295) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 44 条 · 施行日](条文补录001.lean#L308) |
 | [鄂尔多斯市养老服务条例](原文/鄂尔多斯市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a289ecad409a7) | 63 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L203) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 办理程度核对](条文补录2501.lean#L26) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 9 条 · 分句条件义务](条文补录601.lean#L40) · [第 10 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 11 条 · 支持事项](条文补录1501.lean#L54) · [第 12 条 · 禁止](行为规范001.lean#L12) · [第 13 条 · 并列四项任务](条文补录1101.lean#L52) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 17 条 · 义务](行为规范001.lean#L16) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 19 条 · 鼓励事项](条文补录1501.lean#L68) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 21 条 · 义务](行为规范001.lean#L20) · [第 22 条 · 各级职责](条文补录701.lean#L14) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 25 条 · 义务](行为规范001.lean#L24) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 27 条 · 义务](行为规范001.lean#L28) · [第 28 条 · 义务](行为规范001.lean#L32) · [第 29 条 · 义务](行为规范001.lean#L36) · [第 30 条 · 义务](行为规范001.lean#L40) · [第 31 条 · 义务](行为规范001.lean#L44) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L55) · [34](鄂尔多斯市养老服务条例.lean#L11) · [第 35 条 · 并列两项任务](条文补录1101.lean#L65) · [第 36 条 · 分句条件义务](条文补录601.lean#L53) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 38 条 · 义务](行为规范001.lean#L48) · [第 39 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 41 条 · 比例下限](条文补录101.lean#L55) · [第 42 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 44 条 · 并列行为核对](条文补录2301.lean#L82) · [第 45 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 46 条 · 并列两项任务](条文补录1101.lean#L78) · [第 47 条 · 义务](行为规范001.lean#L52) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 49 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 50 条 · 机构身份与应办事项记录](条文补录14801.lean#L10) · [第 51 条 · 阶段义务](条文补录501.lean#L80) · [第 52 条 · 并列三项任务](条文补录1101.lean#L91) · [第 53 条 · 健全或完善事项](条文补录1601.lean#L116) · [第 54 条 · 并列两项任务](条文补录1101.lean#L104) · [55](鄂尔多斯市养老服务条例.lean#L28) · [第 56 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 57 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 58 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 59 条 · 责令事项核对](条文补录2601.lean#L26) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 61 条 · 同版引款前件](条文补录10201.lean#L12) · [第 62 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 63 条 · 施行日](条文补录14201.lean#L56) |
 | [鄂尔多斯市农村牧区人居环境治理条例](原文/鄂尔多斯市农村牧区人居环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05722454f47b3) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 并重原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 义务](行为规范001.lean#L139) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 7 条 · 特定人义务与承担记录](条文补录21401.lean#L9) · [第 8 条 · 义务](行为规范001.lean#L143) · [第 9 条 · 协调关系核对](条文补录2701.lean#L77) · [第 10 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 11 条 · 标准规范核对](条文补录1401.lean#L39) · [第 12 条 · 可选行为记录](条文补录9901.lean#L69) · [第 13 条 · 义务](行为规范001.lean#L147) · [14](鄂尔多斯市农村牧区人居环境治理条例.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L151) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 17 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 18 条 · 办理程度核对](条文补录2501.lean#L65) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 20 条 · 义务](行为规范001.lean#L155) · [第 21 条 · 分项义务](条文补录301.lean#L220) · [第 23 条 · 义务](行为规范001.lean#L159) · [第 24 条 · 义务](行为规范001.lean#L163) · [25](鄂尔多斯市农村牧区人居环境治理条例.lean#L31) · [第 26 条 · 义务](行为规范001.lean#L167) · [第 27 条 · 义务](行为规范001.lean#L171) · [第 28 条 · 条件下的义务与禁止](条文补录601.lean#L66) · [第 29 条 · 并列两项任务](条文补录1101.lean#L117) · [第 30 条 · 义务](行为规范001.lean#L175) · [第 31 条 · 列举前两项禁止核对](条文补录6101.lean#L28) · [第 32 条 · 义务](行为规范001.lean#L179) · [第 33 条 · 鼓励事项](条文补录1501.lean#L124) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 35 条 · 义务](行为规范001.lean#L183) · [第 36 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L29) · [第 37 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 38 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 39 条 · 清单义务适用](条文补录2001.lean#L55) · [第 40 条 · 组织职责核对](条文补录2801.lean#L91) · [第 41 条 · 义务](行为规范001.lean#L187) · [第 42 条 · 标准规范核对](条文补录1401.lean#L52) · [第 43 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 44 条 · 周期办理](条文补录1201.lean#L65) · [第 45 条 · 列举前两项禁止核对](条文补录6101.lean#L45) · [第 46 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 47 条 · 罚款区间](数值规则.lean#L53) · [第 48 条 · 罚款区间](条文补录001.lean#L321) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 50 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 51 条 · 施行日](条文补录14201.lean#L70) |
-| [鄂尔多斯市危险化学品安全管理条例](原文/鄂尔多斯市危险化学品安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194009224c70d81) | 59 | [1](鄂尔多斯市危险化学品安全管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L240) · [3](鄂尔多斯市危险化学品安全管理条例.lean#L26) · [4](鄂尔多斯市危险化学品安全管理条例.lean#L42) · [7](鄂尔多斯市危险化学品安全管理条例.lean#L59) · [8](鄂尔多斯市危险化学品安全管理条例.lean#L79) · [10](鄂尔多斯市危险化学品安全管理条例.lean#L95) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 14 条 · 制定文件](条文补录1601.lean#L155) · [第 15 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 17 条 · 义务](行为规范001.lean#L194) · [第 18 条 · 并列两项任务](条文补录1101.lean#L130) · [第 19 条 · 义务](行为规范001.lean#L198) · [第 21 条 · 义务](行为规范001.lean#L202) · [第 22 条 · 义务](行为规范001.lean#L206) · [第 27 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 29 条 · 并列三项任务](条文补录1101.lean#L143) · [第 34 条 · 义务](行为规范001.lean#L210) · [第 37 条 · 义务](行为规范001.lean#L214) · [第 38 条 · 义务](行为规范001.lean#L218) · [第 40 条 · 并列三项任务](条文补录1101.lean#L156) · [第 41 条 · 并列义务](条文补录401.lean#L158) · [第 42 条 · 立即办理](条文补录1201.lean#L78) · [43](鄂尔多斯市危险化学品安全管理条例.lean#L110) · [44](鄂尔多斯市危险化学品安全管理条例.lean#L125) · [第 47 条 · 数量下限](条文补录101.lean#L70) · [第 48 条 · 条件义务](条文补录401.lean#L171) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L39) · [50](鄂尔多斯市危险化学品安全管理条例.lean#L144) · [51](鄂尔多斯市危险化学品安全管理条例.lean#L164) · [第 52 条 · 义务](行为规范001.lean#L222) · [第 53 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 54 条 · 罚款区间](条文补录001.lean#L337) · [第 55 条 · 罚款区间](数值规则.lean#L66) · [第 56 条 · 罚款区间](条文补录001.lean#L350) · [第 57 条 · 罚款区间](条文补录001.lean#L363) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 59 条 · 施行日](条文补录001.lean#L376) |
+| [鄂尔多斯市危险化学品安全管理条例](原文/鄂尔多斯市危险化学品安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194009224c70d81) | 59 | [1](鄂尔多斯市危险化学品安全管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L240) · [3](鄂尔多斯市危险化学品安全管理条例.lean#L26) · [4](鄂尔多斯市危险化学品安全管理条例.lean#L42) · [5](鄂尔多斯市危险化学品安全管理条例.lean#L196) · [6](鄂尔多斯市危险化学品安全管理条例.lean#L217) · [7](鄂尔多斯市危险化学品安全管理条例.lean#L59) · [8](鄂尔多斯市危险化学品安全管理条例.lean#L79) · [9](鄂尔多斯市危险化学品安全管理条例.lean#L246) · [10](鄂尔多斯市危险化学品安全管理条例.lean#L95) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [12](鄂尔多斯市危险化学品安全管理条例.lean#L261) · [13](鄂尔多斯市危险化学品安全管理条例.lean#L275) · [第 14 条 · 制定文件](条文补录1601.lean#L155) · [第 15 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [16](鄂尔多斯市危险化学品安全管理条例.lean#L290) · [第 17 条 · 义务](行为规范001.lean#L194) · [第 18 条 · 并列两项任务](条文补录1101.lean#L130) · [第 19 条 · 义务](行为规范001.lean#L198) · [20](鄂尔多斯市危险化学品安全管理条例.lean#L308) · [第 21 条 · 义务](行为规范001.lean#L202) · [第 22 条 · 义务](行为规范001.lean#L206) · [23](鄂尔多斯市危险化学品安全管理条例.lean#L322) · [24](鄂尔多斯市危险化学品安全管理条例.lean#L336) · [25](鄂尔多斯市危险化学品安全管理条例.lean#L353) · [26](鄂尔多斯市危险化学品安全管理条例.lean#L372) · [第 27 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [28](鄂尔多斯市危险化学品安全管理条例.lean#L388) · [第 29 条 · 并列三项任务](条文补录1101.lean#L143) · [30](鄂尔多斯市危险化学品安全管理条例.lean#L406) · [31](鄂尔多斯市危险化学品安全管理条例.lean#L422) · [32](鄂尔多斯市危险化学品安全管理条例.lean#L439) · [33](鄂尔多斯市危险化学品安全管理条例.lean#L452) · [第 34 条 · 义务](行为规范001.lean#L210) · [35](鄂尔多斯市危险化学品安全管理条例.lean#L467) · [36](鄂尔多斯市危险化学品安全管理条例.lean#L482) · [第 37 条 · 义务](行为规范001.lean#L214) · [第 38 条 · 义务](行为规范001.lean#L218) · [39](鄂尔多斯市危险化学品安全管理条例.lean#L497) · [第 40 条 · 并列三项任务](条文补录1101.lean#L156) · [第 41 条 · 并列义务](条文补录401.lean#L158) · [第 42 条 · 立即办理](条文补录1201.lean#L78) · [43](鄂尔多斯市危险化学品安全管理条例.lean#L110) · [44](鄂尔多斯市危险化学品安全管理条例.lean#L125) · [45](鄂尔多斯市危险化学品安全管理条例.lean#L512) · [46](鄂尔多斯市危险化学品安全管理条例.lean#L527) · [第 47 条 · 数量下限](条文补录101.lean#L70) · [第 48 条 · 条件义务](条文补录401.lean#L171) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L39) · [50](鄂尔多斯市危险化学品安全管理条例.lean#L144) · [51](鄂尔多斯市危险化学品安全管理条例.lean#L164) · [第 52 条 · 义务](行为规范001.lean#L222) · [第 53 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 54 条 · 罚款区间](条文补录001.lean#L337) · [第 55 条 · 罚款区间](数值规则.lean#L66) · [第 56 条 · 罚款区间](条文补录001.lean#L350) · [第 57 条 · 罚款区间](条文补录001.lean#L363) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 59 条 · 施行日](条文补录001.lean#L376) |
 | [鄂尔多斯市城市园林绿化条例](原文/鄂尔多斯市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a325550a52ee6) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 并列三项任务](条文补录1101.lean#L169) · [第 7 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 10 条 · 会同办理](条文补录1201.lean#L104) · [第 11 条 · 会同办理](条文补录1201.lean#L117) · [第 12 条 · 禁止](行为规范001.lean#L229) · [第 13 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 14 条 · 并列行为核对](条文补录2301.lean#L96) · [第 15 条 · 比例下限](条文补录101.lean#L89) · [第 16 条 · 并列行为核对](条文补录2301.lean#L110) · [17](鄂尔多斯市城市园林绿化条例.lean#L11) · [第 18 条 · 当时履责分支核对](条文补录3701.lean#L82) · [第 19 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 20 条 · 义务](行为规范001.lean#L233) · [第 21 条 · 日数余量](条文补录001.lean#L389) · [第 22 条 · 义务](行为规范001.lean#L237) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 24 条 · 分句条件义务](条文补录601.lean#L79) · [第 25 条 · 阶段义务](条文补录501.lean#L93) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 28 条 · 提前量](条文补录101.lean#L106) · [第 29 条 · 禁止](行为规范001.lean#L241) · [第 30 条 · 禁止](行为规范001.lean#L245) · [第 31 条 · 禁止行为](条文补录001.lean#L402) · [第 32 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 33 条 · 加强工作](条文补录1701.lean#L64) · [第 34 条 · 处罚转致核对](条文补录3301.lean#L68) · [35](鄂尔多斯市城市园林绿化条例.lean#L32) · [第 36 条 · 罚款区间](数值规则.lean#L79) · [第 37 条 · 任一情形](条文补录001.lean#L425) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 40 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 41 条 · 可选参照与事项核对](条文补录8501.lean#L53) · [第 42 条 · 施行日](条文补录14201.lean#L84) |
-| [鄂尔多斯市大气污染防治条例](原文/鄂尔多斯市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05722a4b93a4f) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L258) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 4 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L101) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 7 条 · 义务](行为规范001.lean#L252) · [第 8 条 · 主体权利行使](条文补录901.lean#L51) · [第 9 条 · 引导职责核对](条文补录2801.lean#L104) · [第 10 条 · 并列义务](条文补录401.lean#L184) · [第 11 条 · 制定文件](条文补录1601.lean#L194) · [13](鄂尔多斯市大气污染防治条例.lean#L11) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L256) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 17 条 · 数量下限](条文补录101.lean#L120) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 20 条 · 会同办理](条文补录1201.lean#L130) · [第 21 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 22 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 23 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 24 条 · 及时办理](条文补录1201.lean#L143) · [第 25 条 · 鼓励事项](条文补录1501.lean#L152) · [第 26 条 · 明示途径核对](条文补录2701.lean#L103) · [第 27 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 28 条 · 职责分工事项](条文补录801.lean#L116) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 30 条 · 义务](行为规范001.lean#L260) · [第 31 条 · 条件义务](条文补录401.lean#L197) · [第 32 条 · 办理程度核对](条文补录2501.lean#L91) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 34 条 · 行动优先性核对](条文补录2501.lean#L104) · [第 35 条 · 并列两项任务](条文补录1101.lean#L182) · [第 36 条 · 授权范围和办理记录](条文补录10901.lean#L29) · [第 37 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 38 条 · 并列三项任务](条文补录1101.lean#L195) · [第 39 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 40 条 · 义务](行为规范001.lean#L264) · [第 41 条 · 义务](行为规范001.lean#L268) · [第 42 条 · 并列行为核对](条文补录2301.lean#L124) · [第 43 条 · 鼓励事项](条文补录1501.lean#L166) · [第 44 条 · 清单义务适用](条文补录2001.lean#L69) · [第 45 条 · 义务](行为规范001.lean#L272) · [46](鄂尔多斯市大气污染防治条例.lean#L31) · [第 47 条 · 并列两项任务](条文补录1101.lean#L208) · [第 48 条 · 义务](行为规范001.lean#L276) · [第 49 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 50 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 52 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 53 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 54 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 55 条 · 罚款区间](数值规则.lean#L92) · [第 56 条 · 罚款区间](条文补录001.lean#L445) · [第 57 条 · 罚款区间](条文补录001.lean#L458) · [第 58 条 · 罚款区间](条文补录001.lean#L471) · [第 59 条 · 罚款区间](条文补录001.lean#L484) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 61 条 · 施行日](条文补录14201.lean#L98) |
+| [鄂尔多斯市大气污染防治条例](原文/鄂尔多斯市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a05722a4b93a4f) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L258) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 4 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L101) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 7 条 · 义务](行为规范001.lean#L252) · [第 8 条 · 主体权利行使](条文补录901.lean#L51) · [第 9 条 · 引导职责核对](条文补录2801.lean#L104) · [第 10 条 · 并列义务](条文补录401.lean#L184) · [第 11 条 · 制定文件](条文补录1601.lean#L194) · [12](鄂尔多斯市大气污染防治条例.lean#L61) · [13](鄂尔多斯市大气污染防治条例.lean#L11) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L256) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 17 条 · 数量下限](条文补录101.lean#L120) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 20 条 · 会同办理](条文补录1201.lean#L130) · [第 21 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 22 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 23 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 24 条 · 及时办理](条文补录1201.lean#L143) · [第 25 条 · 鼓励事项](条文补录1501.lean#L152) · [第 26 条 · 明示途径核对](条文补录2701.lean#L103) · [第 27 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 28 条 · 职责分工事项](条文补录801.lean#L116) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 30 条 · 义务](行为规范001.lean#L260) · [第 31 条 · 条件义务](条文补录401.lean#L197) · [第 32 条 · 办理程度核对](条文补录2501.lean#L91) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 34 条 · 行动优先性核对](条文补录2501.lean#L104) · [第 35 条 · 并列两项任务](条文补录1101.lean#L182) · [第 36 条 · 授权范围和办理记录](条文补录10901.lean#L29) · [第 37 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 38 条 · 并列三项任务](条文补录1101.lean#L195) · [第 39 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 40 条 · 义务](行为规范001.lean#L264) · [第 41 条 · 义务](行为规范001.lean#L268) · [第 42 条 · 并列行为核对](条文补录2301.lean#L124) · [第 43 条 · 鼓励事项](条文补录1501.lean#L166) · [第 44 条 · 清单义务适用](条文补录2001.lean#L69) · [第 45 条 · 义务](行为规范001.lean#L272) · [46](鄂尔多斯市大气污染防治条例.lean#L31) · [第 47 条 · 并列两项任务](条文补录1101.lean#L208) · [第 48 条 · 义务](行为规范001.lean#L276) · [第 49 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 50 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [51](鄂尔多斯市大气污染防治条例.lean#L74) · [第 52 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 53 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 54 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 55 条 · 罚款区间](数值规则.lean#L92) · [第 56 条 · 罚款区间](条文补录001.lean#L445) · [第 57 条 · 罚款区间](条文补录001.lean#L458) · [第 58 条 · 罚款区间](条文补录001.lean#L471) · [第 59 条 · 罚款区间](条文补录001.lean#L484) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 61 条 · 施行日](条文补录14201.lean#L98) |
 | [鄂尔多斯市天然气开发生态环境保护条例](原文/鄂尔多斯市天然气开发生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a057246051480b) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L274) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 4 条 · 义务](行为规范001.lean#L283) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L27) · [第 6 条 · 义务](行为规范001.lean#L287) · [第 7 条 · 主体权利行使](条文补录901.lean#L64) · [第 8 条 · 条件禁止](条文补录401.lean#L210) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 10 条 · 并列行为核对](条文补录2301.lean#L138) · [11](鄂尔多斯市天然气开发生态环境保护条例.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L291) · [第 13 条 · 报告报送要求](条文补录2401.lean#L37) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 16 条 · 义务](行为规范001.lean#L295) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 19 条 · 任一情形](条文补录001.lean#L497) · [第 20 条 · 义务](行为规范001.lean#L299) · [第 21 条 · 义务](行为规范001.lean#L303) · [第 22 条 · 禁令和义务分句分别核对](条文补录10301.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L223) · [第 24 条 · 义务和禁令分句分别核对](条文补录10301.lean#L28) · [第 25 条 · 义务](行为规范001.lean#L307) · [第 26 条 · 条件义务](条文补录401.lean#L236) · [第 27 条 · 并列三项任务](条文补录1101.lean#L221) · [第 28 条 · 义务](行为规范001.lean#L311) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 31 条 · 施行日](条文补录14201.lean#L112) |
 | [鄂尔多斯市居民住宅区消防安全管理条例](原文/鄂尔多斯市居民住宅区消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cf5d49474dfa) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 4 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [5](鄂尔多斯市居民住宅区消防安全管理条例.lean#L11) · [第 6 条 · 并列义务](条文补录401.lean#L249) · [第 7 条 · 结合特定情况办理](条文补录1801.lean#L38) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 9 条 · 分项义务](条文补录301.lean#L291) · [第 10 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 11 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 12 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 13 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L318) · [第 15 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [16](鄂尔多斯市居民住宅区消防安全管理条例.lean#L28) · [第 17 条 · 清单义务适用](条文补录2001.lean#L83) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 19 条 · 条件义务](条文补录401.lean#L262) · [第 20 条 · 鼓励事项](条文补录1501.lean#L180) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 22 条 · 标准规范核对](条文补录1401.lean#L65) · [第 23 条 · 周期办理](条文补录1201.lean#L169) · [第 24 条 · 数量下限](条文补录101.lean#L131) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 26 条 · 条件义务](条文补录401.lean#L275) · [第 27 条 · 条件禁止](条文补录401.lean#L288) · [第 28 条 · 首项核对明列禁止](条文补录17501.lean#L33) · [第 29 条 · 并列四项任务](条文补录1101.lean#L234) · [第 30 条 · 及时办理](条文补录1201.lean#L182) · [第 31 条 · 及时办理](条文补录1201.lean#L195) · [第 32 条 · 推进职责核对](条文补录2801.lean#L117) · [第 33 条 · 加强工作](条文补录1701.lean#L77) · [第 34 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L11) · [第 35 条 · 罚款区间](条文补录001.lean#L515) · [第 36 条 · 罚款区间](数值规则.lean#L105) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 38 条 · 施行日](条文补录001.lean#L530) |
 | [鄂尔多斯市平安建设条例](原文/鄂尔多斯市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192ae02a1f60877) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L314) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 5 条 · 分项义务](条文补录301.lean#L330) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 9 条 · 办理程度核对](条文补录2501.lean#L117) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 11 条 · 义务](行为规范001.lean#L325) · [第 12 条 · 并列四项任务](条文补录1101.lean#L247) · [第 13 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 14 条 · 义务](行为规范001.lean#L329) · [第 15 条 · 义务](行为规范001.lean#L333) · [第 16 条 · 并列三项任务](条文补录1101.lean#L260) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 20 条 · 完整引文语境下的履行义务](条文补录17801.lean#L47) · [第 21 条 · 并列两项任务](条文补录1101.lean#L273) · [22](鄂尔多斯市平安建设条例.lean#L11) · [第 23 条 · 并列两项任务](条文补录1101.lean#L286) · [第 24 条 · 会同办理](条文补录1201.lean#L208) · [第 25 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 27 条 · 加强工作](条文补录1701.lean#L90) · [第 28 条 · 并列两项任务](条文补录1101.lean#L299) · [第 29 条 · 并列两项任务](条文补录1101.lean#L312) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 31 条 · 并列两项任务](条文补录1101.lean#L325) · [第 32 条 · 并列两项任务](条文补录1101.lean#L338) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L246) · [第 34 条 · 当时履责分支核对](条文补录3701.lean#L138) · [第 35 条 · 办理程度核对](条文补录2501.lean#L130) · [第 36 条 · 健全或完善事项](条文补录1601.lean#L259) · [第 37 条 · 并列三项任务](条文补录1101.lean#L351) · [第 38 条 · 推进职责核对](条文补录2801.lean#L130) · [第 39 条 · 义务](行为规范001.lean#L337) · [第 40 条 · 办理程度核对](条文补录2501.lean#L143) · [第 41 条 · 并列两项任务](条文补录1101.lean#L364) · [第 42 条 · 条件许可行为](条文补录901.lean#L77) · [第 43 条 · 依指定依据办理](条文补录1201.lean#L221) · [第 44 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [45](鄂尔多斯市平安建设条例.lean#L38) · [第 46 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 48 条 · 施行日](条文补录001.lean#L543) |
@@ -1653,6 +2285,6 @@ example : mustOrganizePeriodicJointInspections .other = false := by decide
 | [鄂尔多斯市生态环境保护条例](原文/鄂尔多斯市生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05721d74947aa) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L494) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L126) · [第 4 条 · 鼓励事项](条文补录1501.lean#L278) · [第 5 条 · 义务](行为规范001.lean#L423) · [第 6 条 · 并列两项任务](条文补录1101.lean#L637) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L312) · [第 8 条 · 义务](行为规范001.lean#L427) · [第 9 条 · 条件义务](条文补录401.lean#L405) · [第 10 条 · 逐年办理](条文补录1201.lean#L325) · [第 11 条 · 义务](行为规范001.lean#L431) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L100) · [第 13 条 · 义务](行为规范001.lean#L435) · [第 14 条 · 衔接关系核对](条文补录2701.lean#L207) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L220) · [第 16 条 · 义务](行为规范001.lean#L439) · [第 17 条 · 义务](行为规范001.lean#L443) · [第 18 条 · 义务](行为规范001.lean#L447) · [第 19 条 · 并列四项任务](条文补录1101.lean#L650) · [第 20 条 · 列明范围的单向归入](条文补录19401.lean#L12) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L247) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L181) · [第 24 条 · 义务](行为规范001.lean#L451) · [第 25 条 · 明示途径核对](条文补录2701.lean#L233) · [第 26 条 · 周期办理](条文补录1201.lean#L338) · [第 27 条 · 分句条件义务](条文补录601.lean#L261) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 29 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 30 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 31 条 · 阶段义务](条文补录501.lean#L119) · [第 32 条 · 遵照依据核对](条文补录2701.lean#L246) · [第 33 条 · 义务](行为规范001.lean#L455) · [第 35 条 · 义务](行为规范001.lean#L459) · [第 36 条 · 义务](行为规范001.lean#L463) · [第 37 条 · 义务](行为规范001.lean#L467) · [第 38 条 · 规定要求核对](条文补录1401.lean#L169) · [第 39 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 40 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 41 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 43 条 · 加强工作](条文补录1701.lean#L233) · [第 44 条 · 义务](行为规范001.lean#L471) · [第 45 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 47 条 · 条件下的义务与禁止](条文补录601.lean#L274) · [第 48 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 50 条 · 加强工作](条文补录1701.lean#L246) · [52](鄂尔多斯市生态环境保护条例.lean#L11) · [第 53 条 · 加强工作](条文补录1701.lean#L259) · [第 54 条 · 处罚转致核对](条文补录3301.lean#L152) · [第 55 条 · 罚款区间](数值规则.lean#L164) · [第 56 条 · 罚款区间](条文补录001.lean#L652) · [57](鄂尔多斯市生态环境保护条例.lean#L30) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 59 条 · 施行日](条文补录14201.lean#L168) |
 | [鄂尔多斯市电梯安全管理条例](原文/鄂尔多斯市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818073c85f018092079fe85aa9) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L510) · [第 3 条 · 加强工作](条文补录1701.lean#L272) · [第 4 条 · 直接负责事项](条文补录801.lean#L221) · [第 5 条 · 义务](行为规范001.lean#L478) · [第 6 条 · 鼓励事项](条文补录1501.lean#L292) · [7](鄂尔多斯市电梯安全管理条例.lean#L11) · [第 8 条 · 规定要求核对](条文补录1401.lean#L182) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 10 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 11 条 · 禁止事项正反记录核对](条文补录9701.lean#L252) · [第 12 条 · 分句条件义务](条文补录601.lean#L287) · [第 13 条 · 义务](行为规范001.lean#L482) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 15 条 · 阶段义务](条文补录501.lean#L132) · [16](鄂尔多斯市电梯安全管理条例.lean#L33) · [第 17 条 · 清单义务适用](条文补录2001.lean#L139) · [第 18 条 · 鼓励事项](条文补录1501.lean#L306) · [第 19 条 · 任一情形](条文补录001.lean#L665) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 21 条 · 书面方式](条文补录1201.lean#L351) · [第 22 条 · 列举情形之一](条文补录301.lean#L527) · [第 23 条 · 期限余量](数值规则.lean#L177) · [第 24 条 · 工作日数余量](条文补录001.lean#L682) · [第 25 条 · 直接负责事项](条文补录801.lean#L236) · [第 26 条 · 制定编制主体](条文补录2201.lean#L51) · [第 27 条 · 规定要求核对](条文补录1401.lean#L195) · [第 28 条 · 条件许可行为](条文补录901.lean#L129) · [第 29 条 · 可选办理依据核对](条文补录6301.lean#L26) · [第 30 条 · 鼓励事项](条文补录1501.lean#L320) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 32 条 · 加强工作](条文补录1701.lean#L285) · [第 33 条 · 并列义务](条文补录401.lean#L418) · [第 34 条 · 任一情形](条文补录001.lean#L701) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L402) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 38 条 · 行动与明示依据核对](条文补录2501.lean#L260) · [第 39 条 · 立即办理](条文补录1201.lean#L364) · [第 40 条 · 阶段义务](条文补录501.lean#L145) · [第 41 条 · 阶段义务](条文补录501.lean#L158) · [第 42 条 · 处罚转致核对](条文补录3301.lean#L166) · [第 43 条 · 罚款区间](条文补录001.lean#L718) · [第 44 条 · 罚款区间](条文补录001.lean#L731) · [第 45 条 · 罚款区间](条文补录001.lean#L744) · [第 46 条 · 罚款区间](条文补录001.lean#L757) · [第 47 条 · 罚款区间](条文补录001.lean#L777) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 49 条 · 罚款区间](条文补录001.lean#L793) · [第 50 条 · 责令事项核对](条文补录2601.lean#L54) · [第 51 条 · 罚款区间](条文补录001.lean#L810) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 53 条 · 施行日](条文补录14201.lean#L182) |
 | [鄂尔多斯市绿色矿山建设管理条例](原文/鄂尔多斯市绿色矿山建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05723a07347cc) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 标准规范核对](条文补录1401.lean#L208) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 6 条 · 职责分工事项](条文补录801.lean#L251) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 8 条 · 协调关系核对](条文补录2701.lean#L259) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L441) · [10](鄂尔多斯市绿色矿山建设管理条例.lean#L11) · [第 11 条 · 条件义务](条文补录401.lean#L431) · [第 12 条 · 条件义务](条文补录401.lean#L444) · [第 13 条 · 义务](行为规范001.lean#L489) · [第 14 条 · 义务](行为规范001.lean#L493) · [第 15 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 17 条 · 义务](行为规范001.lean#L497) · [第 18 条 · 义务](行为规范001.lean#L501) · [第 19 条 · 义务](行为规范001.lean#L505) · [第 20 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 21 条 · 清单义务适用](条文补录2001.lean#L153) · [第 22 条 · 分句条件义务](条文补录601.lean#L313) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L272) · [第 24 条 · 义务](行为规范001.lean#L509) · [第 25 条 · 及时办理](条文补录1201.lean#L377) · [第 26 条 · 义务](行为规范001.lean#L513) · [第 27 条 · 并列行为核对](条文补录2301.lean#L236) · [第 28 条 · 义务](行为规范001.lean#L517) · [第 29 条 · 义务](行为规范001.lean#L521) · [第 30 条 · 义务](行为规范001.lean#L525) · [第 31 条 · 义务](行为规范001.lean#L529) · [第 32 条 · 义务](行为规范001.lean#L533) · [第 33 条 · 行动与明示依据核对](条文补录2501.lean#L273) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L454) · [第 35 条 · 遵照依据核对](条文补录2701.lean#L285) · [第 36 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L467) · [第 38 条 · 义务](行为规范001.lean#L537) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 40 条 · 义务](行为规范001.lean#L541) · [第 41 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [第 42 条 · 处罚转致核对](条文补录3301.lean#L180) · [第 43 条 · 罚款区间](数值规则.lean#L190) · [第 44 条 · 限期指令核对](条文补录2601.lean#L68) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 46 条 · 施行日](条文补录14201.lean#L196) |
-| [鄂尔多斯市阿尔巴斯绒山羊保护条例](原文/鄂尔多斯市阿尔巴斯绒山羊保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f609315e05128) | 32 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L548) · [4](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 7 条 · 并列两项任务](条文补录1101.lean#L663) · [第 8 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [10](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L27) · [第 11 条 · 并列义务](条文补录401.lean#L457) · [第 12 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 13 条 · 并列四项任务](条文补录1101.lean#L676) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 15 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L334) · [第 17 条 · 加强工作](条文补录1701.lean#L298) · [第 18 条 · 并列四项任务](条文补录1101.lean#L689) · [第 19 条 · 并列义务](条文补录401.lean#L470) · [第 20 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 21 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 22 条 · 并列两项任务](条文补录1101.lean#L702) · [第 23 条 · 并列四项任务](条文补录1101.lean#L715) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 25 条 · 明示义务主体与共同条件](条文补录27201.lean#L51) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 28 条 · 加强工作](条文补录1701.lean#L311) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L119) · [第 30 条 · 罚款区间](数值规则.lean#L203) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 32 条 · 施行日](条文补录001.lean#L826) |
+| [鄂尔多斯市阿尔巴斯绒山羊保护条例](原文/鄂尔多斯市阿尔巴斯绒山羊保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f609315e05128) | 32 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L548) · [3](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L53) · [4](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [6](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L67) · [第 7 条 · 并列两项任务](条文补录1101.lean#L663) · [第 8 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [10](鄂尔多斯市阿尔巴斯绒山羊保护条例.lean#L27) · [第 11 条 · 并列义务](条文补录401.lean#L457) · [第 12 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 13 条 · 并列四项任务](条文补录1101.lean#L676) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 15 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L334) · [第 17 条 · 加强工作](条文补录1701.lean#L298) · [第 18 条 · 并列四项任务](条文补录1101.lean#L689) · [第 19 条 · 并列义务](条文补录401.lean#L470) · [第 20 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 21 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 22 条 · 并列两项任务](条文补录1101.lean#L702) · [第 23 条 · 并列四项任务](条文补录1101.lean#L715) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 25 条 · 明示义务主体与共同条件](条文补录27201.lean#L51) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 28 条 · 加强工作](条文补录1701.lean#L311) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L119) · [第 30 条 · 罚款区间](数值规则.lean#L203) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 32 条 · 施行日](条文补录001.lean#L826) |
 | [鄂尔多斯市集中式饮用水水源保护条例](原文/鄂尔多斯市集中式饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a057231cbf7cfb) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L566) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 直接负责事项](条文补录801.lean#L281) · [第 5 条 · 直接负责事项](条文补录801.lean#L296) · [第 6 条 · 并列两项任务](条文补录1101.lean#L728) · [第 7 条 · 并列义务](条文补录401.lean#L483) · [第 8 条 · 会同办理义务核对](条文补录4401.lean#L44) · [第 9 条 · 规定要求核对](条文补录1401.lean#L221) · [第 10 条 · 制定编制主体](条文补录2201.lean#L64) · [第 11 条 · 条件义务](条文补录401.lean#L496) · [第 12 条 · 义务](行为规范001.lean#L548) · [第 13 条 · 公示公开要求](条文补录2401.lean#L89) · [第 14 条 · 标准规范核对](条文补录1401.lean#L234) · [第 15 条 · 制定编制主体](条文补录2201.lean#L77) · [第 16 条 · 条件义务](条文补录401.lean#L509) · [第 17 条 · 普遍禁止](条文补录701.lean#L53) · [第 18 条 · 禁止行为](条文补录001.lean#L839) · [第 19 条 · 分项禁止](条文补录301.lean#L583) · [第 20 条 · 分项禁止](条文补录301.lean#L605) · [第 21 条 · 明示途径核对](条文补录2701.lean#L298) · [第 22 条 · 规划方案核对](条文补录1401.lean#L247) · [第 23 条 · 并列两项任务](条文补录1101.lean#L741) · [第 24 条 · 公示公开要求](条文补录2401.lean#L102) · [第 25 条 · 建立或设立事项](条文补录1601.lean#L480) · [第 26 条 · 义务](行为规范001.lean#L552) · [27](鄂尔多斯市集中式饮用水水源保护条例.lean#L11) · [第 28 条 · 分项义务](条文补录301.lean#L626) · [第 29 条 · 分项义务](条文补录301.lean#L648) · [第 30 条 · 分项义务](条文补录301.lean#L669) · [第 31 条 · 义务](行为规范001.lean#L556) · [第 32 条 · 处罚转致核对](条文补录3301.lean#L194) · [第 33 条 · 罚款区间](数值规则.lean#L216) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 35 条 · 施行日](条文补录14201.lean#L210) |
 | [鄂尔多斯市黄河河道管理条例](原文/鄂尔多斯市黄河河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05723fa9c7d2b) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L57) · [第 3 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L324) · [5](鄂尔多斯市黄河河道管理条例.lean#L11) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 7 条 · 标准规范核对](条文补录1401.lean#L260) · [第 8 条 · 并列行为核对](条文补录2301.lean#L250) · [第 9 条 · 阶段义务](条文补录501.lean#L171) · [第 10 条 · 条件禁止](条文补录401.lean#L522) · [第 11 条 · 条件禁止](条文补录401.lean#L535) · [第 12 条 · 并列原则分项复核](条文补录5901.lean#L71) · [第 13 条 · 条件义务](条文补录401.lean#L548) · [第 14 条 · 组织职责核对](条文补录2801.lean#L221) · [第 15 条 · 加强工作](条文补录1701.lean#L337) · [第 16 条 · 义务](行为规范001.lean#L563) · [第 17 条 · 分项禁止](条文补录301.lean#L692) · [第 18 条 · 首项核对办理要求](条文补录17501.lean#L54) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 20 条 · 禁止事项明示除外核对](条文补录8601.lean#L47) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L215) · [第 22 条 · 义务](行为规范001.lean#L567) · [第 23 条 · 义务](行为规范001.lean#L571) · [第 24 条 · 数量上限](条文补录101.lean#L154) · [第 25 条 · 分项义务](条文补录301.lean#L715) · [第 26 条 · 并列两项任务](条文补录1101.lean#L754) · [第 27 条 · 规定要求核对](条文补录1401.lean#L273) · [第 28 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 29 条 · 加强工作](条文补录1701.lean#L350) · [第 30 条 · 制度建设动作核对](条文补录7201.lean#L71) · [第 32 条 · 条件义务](条文补录401.lean#L561) · [第 33 条 · 公示公开要求](条文补录2401.lean#L115) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L493) · [35](鄂尔多斯市黄河河道管理条例.lean#L28) · [第 36 条 · 组织及个人监督权核对](条文补录4001.lean#L11) · [第 37 条 · 处理依据转引核对](条文补录13701.lean#L137) · [第 38 条 · 罚款区间](数值规则.lean#L229) · [第 39 条 · 罚款区间](条文补录001.lean#L858) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 41 条 · 施行日](条文补录14201.lean#L224) |

@@ -45,3 +45,63 @@ example : retaliationConsequences false true false false = (true, false) := rfl
 example : retaliationConsequences false false false true = (false, false) := rfl
 
 end LocalLaw.«江苏省».«徐州市».«徐州市人大常委会关于办理市人大代表建议、批评和意见的办法»
+
+
+/- 《徐州市人大常委会关于办理市人大代表建议、批评和意见的办法》
+徐州市人民代表大会常务委员会 · 索引公布日 2024-12-09，施行日 2025-02-01
+https://flk.npc.gov.cn/detail?id=ff8081819ae8b564019aed7e766f3655
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市人大常委会关于办理市人大代表建议、批评和意见的办法».Extra2
+
+/- 原文
+第二条　本办法所称建议、批评和意见包括：代表在市人民代表大会会议期间提出的建议、批评和意见；代表在市人民代表大会闭会期间提出的建议、批评和意见。
+-/
+
+/- 代表建议、批评和意见的提出期间。市人大代表在会议期间或者闭会期间提出的建议、批评和意见均纳入办法 -/
+inductive SubmissionPeriod where
+  | inSession | betweenSessions | outsideCityCongressCalendar
+
+def coveredSubmission (isCityDeputy isSuggestionCriticismOrOpinion : Bool)
+    (period : SubmissionPeriod) : Bool :=
+  isCityDeputy && isSuggestionCriticismOrOpinion &&
+    match period with
+    | .inSession | .betweenSessions => true
+    | .outsideCityCongressCalendar => false
+
+theorem coveredDuringOrBetweenSessions :
+    coveredSubmission true true .inSession = true ∧
+    coveredSubmission true true .betweenSessions = true := by decide
+
+example : coveredSubmission true true .betweenSessions = true := by decide
+example : coveredSubmission false true .inSession = false := by decide
+
+/- 原文
+第二十条　市人民政府、市中级人民法院、市人民检察院和市人民代表大会常务委员会代表工作机构每年向市人民代表大会常务委员会报告代表建议、批评和意见的办理情况。
+-/
+
+/- 向市人大常委会年度报告办理情况。市人民政府、市中级人民法院、市人民检察院和市人大常委会代表工作机构每年负有报告义务 -/
+inductive ReportingBody where
+  | cityGovernment | intermediateCourt | cityProcuratorate | deputyWorkOffice | other
+
+inductive Recipient where
+  | cityStandingCommittee | other
+
+def annualHandlingReportRequired (body : ReportingBody) (recipient : Recipient) : Bool :=
+  match body, recipient with
+  | .cityGovernment, .cityStandingCommittee
+  | .intermediateCourt, .cityStandingCommittee
+  | .cityProcuratorate, .cityStandingCommittee
+  | .deputyWorkOffice, .cityStandingCommittee => true
+  | _, _ => false
+
+theorem fourBodiesReportAnnually :
+    annualHandlingReportRequired .cityGovernment .cityStandingCommittee = true ∧
+    annualHandlingReportRequired .intermediateCourt .cityStandingCommittee = true ∧
+    annualHandlingReportRequired .cityProcuratorate .cityStandingCommittee = true ∧
+    annualHandlingReportRequired .deputyWorkOffice .cityStandingCommittee = true := by decide
+
+example : annualHandlingReportRequired .intermediateCourt .cityStandingCommittee = true := by decide
+example : annualHandlingReportRequired .cityGovernment .other = false := by decide
+
+end LocalLaw.«江苏省».«徐州市».«徐州市人大常委会关于办理市人大代表建议、批评和意见的办法».Extra2

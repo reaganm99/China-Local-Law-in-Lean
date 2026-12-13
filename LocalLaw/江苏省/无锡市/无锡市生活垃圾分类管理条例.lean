@@ -49,3 +49,44 @@ example : nearbyTreatmentAllowed true false true true true true true = true := b
 example : nearbyTreatmentAllowed true false true false true true true = false := by decide
 
 end LocalLaw.«江苏省».«无锡市».«无锡市生活垃圾分类管理条例»
+
+
+/- 《无锡市生活垃圾分类管理条例》
+无锡市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a080601d340ed1
+-/
+
+namespace LocalLaw.«江苏省».«无锡市».«无锡市生活垃圾分类管理条例».Extra3
+
+/- 原文
+第三条　生活垃圾分类管理遵循政府推动、全民参与、城乡统筹、属地管理、因地制宜、简便易行的原则，按照循序渐进、分步实施的步骤推进，提高生活垃圾减量化、资源化、无害化处理水平。
+-/
+
+/- 垃圾分类管理原则、实施步骤和目标。分别登记政府推动等六项原则，循序渐进和分步实施两项步骤要求，以及减量化、资源化、无害化处理三项目标。 -/
+inductive ClassificationPolicy where
+  | governmentPromotion | universalParticipation | urbanRuralCoordination
+  | territorialManagement | localAdaptation | simplicity
+  | gradualProgress | phasedImplementation
+  | wasteReduction | resourceRecovery | harmlessTreatment
+  deriving DecidableEq
+
+def classificationPrinciples : List ClassificationPolicy :=
+  [.governmentPromotion, .universalParticipation, .urbanRuralCoordination,
+   .territorialManagement, .localAdaptation, .simplicity]
+
+def implementationSteps : List ClassificationPolicy :=
+  [.gradualProgress, .phasedImplementation]
+
+def treatmentGoals : List ClassificationPolicy :=
+  [.wasteReduction, .resourceRecovery, .harmlessTreatment]
+
+theorem localAdaptationAndPhasedImplementation :
+    ClassificationPolicy.localAdaptation ∈ classificationPrinciples ∧
+    ClassificationPolicy.phasedImplementation ∈ implementationSteps ∧
+    ClassificationPolicy.harmlessTreatment ∈ treatmentGoals := by
+  decide
+
+example : ClassificationPolicy.resourceRecovery ∈ treatmentGoals := by decide
+example : ClassificationPolicy.resourceRecovery ∉ implementationSteps := by decide
+
+end LocalLaw.«江苏省».«无锡市».«无锡市生活垃圾分类管理条例».Extra3

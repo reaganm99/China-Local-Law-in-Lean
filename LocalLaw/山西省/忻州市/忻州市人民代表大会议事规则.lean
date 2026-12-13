@@ -41,3 +41,29 @@ example : byElectionCountAllowed 2 3 = true := rfl
 example : byElectionCountAllowed 3 2 = false := rfl
 
 end LocalLaw.«山西省».«忻州市».«忻州市人民代表大会议事规则»
+
+
+/- 《忻州市人民代表大会议事规则》
+忻州市人民代表大会 · 索引公布日 2025-06-12，施行日 2025-06-12
+https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f898a76e290b
+-/
+
+namespace LocalLaw.«山西省».«忻州市».«忻州市人民代表大会议事规则».Extra14
+
+/- 原文
+第十四条　代表大会会议主席团成员在代表中产生。
+除每届代表大会第一次会议外，市人民政府组成人员，市监察委员会、市中级人民法院和市人民检察院的负责人不担任主席团成员职务。
+-/
+
+/- 主席团成员的代表身份与任职限制。以代表身份、是否为本届首次会议及是否担任条文列举职务核查资格。 -/
+def meetsPresidiumEligibility (deputy firstMeeting listedOffice : Bool) : Bool :=
+  deputy && (firstMeeting || !listedOffice)
+
+theorem firstMeetingStillRequiresDeputy (listedOffice : Bool) :
+    meetsPresidiumEligibility false true listedOffice = false := rfl
+
+example : meetsPresidiumEligibility true true true = true := rfl
+example : meetsPresidiumEligibility true false true = false := rfl
+example : meetsPresidiumEligibility true false false = true := rfl
+
+end LocalLaw.«山西省».«忻州市».«忻州市人民代表大会议事规则».Extra14

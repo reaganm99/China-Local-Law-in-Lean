@@ -62,3 +62,101 @@ example : (amount39 1 9999999, amount39 1 10000000, amount39 1 50000000, amount3
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国反恐怖主义法》办法»
+
+
+/- 《北京市实施《中华人民共和国反恐怖主义法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2023-07-28，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a15cf42c84b89
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国反恐怖主义法》办法».Extra4
+
+/- 原文
+第四条　反恐怖主义工作应当依法进行，尊重和保障人权，维护公民和组织的合法权益。
+-/
+
+/- 依法履职和权利保障。分别检查依法进行、尊重保障人权及维护公民与组织合法权益 -/
+def publicAuthorityRightsRequirements (lawful humanRightsRespected humanRightsProtected citizenInterestsProtected organizationInterestsProtected : Bool) : Bool :=
+  lawful && humanRightsRespected && humanRightsProtected && citizenInterestsProtected && organizationInterestsProtected
+
+theorem publicAuthorityRightsRequirementsRequiresOrganizationInterestsProtected (lawful humanRightsRespected humanRightsProtected citizenInterestsProtected : Bool) :
+    publicAuthorityRightsRequirements lawful humanRightsRespected humanRightsProtected citizenInterestsProtected false = false := by
+  simp [publicAuthorityRightsRequirements]
+
+example : publicAuthorityRightsRequirements true true true true true = true := by decide
+example : publicAuthorityRightsRequirements true true true true false = false := by decide
+
+/- 原文
+第五条　市、区反恐怖主义工作领导机构，在上级反恐怖主义工作领导机构的领导和指挥下，负责制定和组织实施反恐怖主义工作规划、预案、措施，建立健全跨部门情报信息工作机制，指挥对恐怖事件的应对处置，组织开展反恐怖主义宣传教育，加强专业队伍建设，监督反恐怖主义工作责任落实等工作。
+市、区反恐怖主义工作领导机构的日常工作由其办事机构承担。
+-/
+
+/- 第二款日常工作的承担机构。市级或区级领导机构的日常工作由其办事机构承担 -/
+inductive AdministrativeLevel where
+  | city | district
+  deriving DecidableEq
+
+inductive AdministrativeOffice where
+  | standingOffice (level : AdministrativeLevel)
+  deriving DecidableEq
+
+def routineWorkOffice (cityLevel : Bool) : AdministrativeOffice :=
+  if cityLevel then .standingOffice .city else .standingOffice .district
+
+theorem cityAndDistrictUseOwnOffice :
+    routineWorkOffice true = .standingOffice .city ∧
+      routineWorkOffice false = .standingOffice .district :=
+  ⟨rfl, rfl⟩
+
+example : routineWorkOffice true = .standingOffice .city := by decide
+example : routineWorkOffice true ≠ .standingOffice .district := by decide
+
+/- 原文
+第十一条　市、区人民政府应当按照事权划分，建立健全反恐怖主义工作经费保障机制，将反恐怖主义工作经费列入本级财政预算。
+-/
+
+/- 分级财政责任。按事权划分建立经费保障机制并将经费列入本级财政预算 -/
+def cityDistrictBudgetRequirements (responsibilityAllocationFollowed fundingMechanismEstablished ownLevelBudgetIncluded : Bool) : Bool :=
+  responsibilityAllocationFollowed && fundingMechanismEstablished && ownLevelBudgetIncluded
+
+theorem cityDistrictBudgetRequirementsRequiresOwnLevelBudgetIncluded (responsibilityAllocationFollowed fundingMechanismEstablished : Bool) :
+    cityDistrictBudgetRequirements responsibilityAllocationFollowed fundingMechanismEstablished false = false := by
+  simp [cityDistrictBudgetRequirements]
+
+example : cityDistrictBudgetRequirements true true true = true := by decide
+example : cityDistrictBudgetRequirements true true false = false := by decide
+
+/- 原文
+第二十二条　民用无人驾驶航空器系统销售者应当销售符合有关强制性国家标准的产品；对公安机关、国家安全机关开展有关调查工作予以协助配合。
+-/
+
+/- 第一分句销售条件。民用无人驾驶航空器系统销售者销售符合有关强制性国家标准的产品 -/
+def droneSaleStandardOk (seller productMeetsMandatoryStandards : Bool) : Bool :=
+  !seller || productMeetsMandatoryStandards
+
+theorem sellerMustMeetMandatoryStandards :
+    droneSaleStandardOk true false = false := rfl
+
+example : droneSaleStandardOk true true = true := by decide
+example : droneSaleStandardOk true false = false := by decide
+
+/- 原文
+第二十九条　互联网服务提供者应当依法落实网络安全、信息内容监督制度和安全技术防范措施，防止含有恐怖主义、极端主义内容的信息传播；发现含有恐怖主义、极端主义内容的信息的，应当立即停止传输，保存相关记录，删除相关信息，并向公安机关或者有关部门报告。
+提供商品销售或者住宿、即时递送、机动车租赁等信息服务的互联网服务提供者，应当为公安机关、国家安全机关依法进行防范、调查恐怖活动，提供技术接口和解密等技术支持与协助。
+公安机关、国家安全机关、有关部门和单位、个人在履行反恐怖主义工作职责、义务过程中知悉的个人隐私、个人信息、商业秘密、保密商务信息等，应当依法予以保密，不得泄露或者非法向他人提供。
+-/
+
+/- 第三款保密义务。履职或履行义务中知悉受保护信息的，应依法保密，不得泄露或非法提供 -/
+def protectedInformationDutyOk (learnedInDuty protectedInformation preservedConfidence
+    leaked providedUnlawfully : Bool) : Bool :=
+  !(learnedInDuty && protectedInformation) ||
+    (preservedConfidence && !leaked && !providedUnlawfully)
+
+theorem protectedInformationLeakViolatesDuty (preserved unlawful : Bool) :
+    protectedInformationDutyOk true true preserved true unlawful = false := by
+  simp [protectedInformationDutyOk]
+
+example : protectedInformationDutyOk true true true false false = true := by decide
+example : protectedInformationDutyOk true true true false true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国反恐怖主义法》办法».Extra4

@@ -2,7 +2,7 @@
 
 [返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **23 件**。其中 23 件合计 **842 条**，0 件条数待核。已开始 23 件，含 767 条规则和 22 条施行日。
+候选 **23 件**。其中 23 件合计 **842 条**，0 件条数待核。已开始 23 件，含 771 条规则和 22 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -1240,6 +1240,31 @@ example : majorExpenseChargedToSpecialFund false false = false := rfl
 
 </details>
 
+> 第二十二条　轨道交通站点、人行天桥和人行地下通道等公共场所自动扶梯、自动人行道的维护保养，管理责任人优先选择制造单位或者其委托的依照特种设备安全法取得相应许可的单位进行。
+
+[第 22 条 · 公共场所自动扶梯和自动人行道维护保养单位优先选任 · 查看 Lean 形式化](台州市电梯安全管理规定.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共场所自动扶梯和自动人行道维护保养单位优先选任。管理责任人应优先选择制造单位，或制造单位委托且依法取得相应许可的单位。 -/
+def preferredMaintenanceProvider
+    (qualifyingPublicEquipment manufacturer delegatedByManufacturer appropriatelyLicensed : Bool) : Bool :=
+  qualifyingPublicEquipment && (manufacturer || (delegatedByManufacturer && appropriatelyLicensed))
+
+theorem delegatedCandidateNeedsLicense (delegatedByManufacturer appropriatelyLicensed : Bool) :
+    preferredMaintenanceProvider true false delegatedByManufacturer appropriatelyLicensed = true ↔
+      delegatedByManufacturer = true ∧ appropriatelyLicensed = true := by
+  simp [preferredMaintenanceProvider, Bool.and_eq_true]
+
+example : preferredMaintenanceProvider true true false false = true := by decide
+example : preferredMaintenanceProvider true false true true = true := by decide
+example : preferredMaintenanceProvider true false true false = false := by decide
+```
+
+</details>
+
 ### [台州市职业教育校企合作促进条例](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018bd0e2eb723bef)
 
 索引公布日 2023-10-13，施行日 2024-01-01。
@@ -1366,6 +1391,38 @@ example : meetsMinimum false .classIII = true := by decide
 
 </details>
 
+> 第十六条　饮用水水源二级保护区内县道以上公路跨越或者与水体并行的路、桥两侧应当建设防撞栏、桥面径流收集系统等应急防护工程设施，乡道和景观步行道应当做好与饮用水水体的隔离防护。
+
+[第 16 条 · 饮用水水源二级保护区道路防护职责 · 查看 Lean 形式化](台州市长潭水库饮用水水源保护条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 饮用水水源二级保护区道路防护职责。二级保护区内跨越水体或与水体并行的县道以上公路路桥两侧应建设应急防护工程设施，乡道和景观步行道应做好饮用水水体隔离防护。 -/
+def roadFacilityDuty (inSecondaryZone countyRoadOrAbove crossesWater parallelsWater : Bool) : Bool :=
+  inSecondaryZone && countyRoadOrAbove && (crossesWater || parallelsWater)
+
+def waterIsolationDuty (inSecondaryZone townshipRoad scenicFootpath : Bool) : Bool :=
+  inSecondaryZone && (townshipRoad || scenicFootpath)
+
+theorem crossingOrParallelTriggersFacilityDuty (crossesWater parallelsWater : Bool) :
+    roadFacilityDuty true true crossesWater parallelsWater = true ↔
+      crossesWater = true ∨ parallelsWater = true := by
+  simp [roadFacilityDuty, Bool.or_eq_true]
+
+theorem scenicFootpathTriggersIsolationDuty (townshipRoad : Bool) :
+    waterIsolationDuty true townshipRoad true = true := by
+  simp [waterIsolationDuty]
+
+example : roadFacilityDuty true true false true = true := by decide
+example : roadFacilityDuty true true false false = false := by decide
+example : waterIsolationDuty true true false = true := by decide
+example : waterIsolationDuty false false true = false := by decide
+```
+
+</details>
+
 > 第十八条　台州市人民政府和黄岩区人民政府应当加强政策扶持，鼓励和支持饮用水水源保护区内居民通过转移就业、外出务工、外迁安家等形式，减少人为活动对饮用水水源环境的影响。
 > 台州市人民政府和黄岩区人民政府应当对饮用水水源一级保护区内的居民实行外迁，鼓励对二级保护区内的单位和居民实行外迁。严格限制饮用水水源保护区以外人口迁入，法律、法规另有规定的除外。
 > 居民外迁专项资金由黄岩区人民政府和用水区的县级人民政府财政共同承担，具体办法由台州市人民政府制定。
@@ -1429,6 +1486,80 @@ example : inListedScope false .wallRemains .management = false := by decide
 
 </details>
 
+> 第十条　城墙保护范围内禁止下列行为：
+> （一）擅自进行建设工程或者爆破、钻探、挖掘等作业；
+> （二）存储、堆放易燃易爆物品；
+> （三）从事可能造成城墙潮湿、高温、腐蚀等危害城墙安全的活动；
+> （四）在城墙上架设、安装与城墙保护、合理利用无关的设备、装置；
+> （五）在城墙上取砖、石以及其他构件；
+> （六）擅自在城墙上打桩、挂线、凿孔；
+> 在城墙或者城墙保护标志上刻划、涂污、张贴、悬挂；
+> （八）乱倒垃圾，乱扔废弃物；
+> （九）法律、法规规定的其他禁止行为。
+
+[第 10 条 · 城墙保护范围内可独立形式化的行为禁令 · 查看 Lean 形式化](台州府城墙保护条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城墙保护范围内可独立形式化的行为禁令。城墙保护范围内禁止未经授权的普通建设工程。另禁止可能造成潮湿、高温或腐蚀等的活动、在城墙上安装无关设备或取走构件、在城墙或保护标志上刻划涂污张贴悬挂、乱倒垃圾或乱扔废弃物，以及其他法定禁止行为。 -/
+def protectedWallConductProhibited
+    (inProtectedArea harmfulToFabric unrelatedInstallation removal
+      markingOrPosting littering otherwiseProhibited : Bool) : Bool :=
+  inProtectedArea && (harmfulToFabric || unrelatedInstallation || removal ||
+    markingOrPosting || littering || otherwiseProhibited)
+
+theorem protectedWallConductProhibited_iff (inProtectedArea harmfulToFabric unrelatedInstallation
+    removal markingOrPosting littering otherwiseProhibited : Bool) :
+    protectedWallConductProhibited inProtectedArea harmfulToFabric unrelatedInstallation removal
+      markingOrPosting littering otherwiseProhibited = true ↔
+    inProtectedArea = true ∧ (harmfulToFabric = true ∨ unrelatedInstallation = true ∨
+      removal = true ∨ markingOrPosting = true ∨ littering = true ∨ otherwiseProhibited = true) := by
+  simp [protectedWallConductProhibited, Bool.and_eq_true, Bool.or_eq_true, or_assoc]
+
+example : protectedWallConductProhibited true false false true false false false = true := by decide
+example : protectedWallConductProhibited false false false true false false false = false := by decide
+example : protectedWallConductProhibited true false false false false false false = false := by decide
+
+def ordinaryWallConstructionProhibited (inProtectedArea projectWithoutAuthorization : Bool) : Bool :=
+  inProtectedArea && projectWithoutAuthorization
+
+theorem ordinaryWallConstructionProhibited_iff (inProtectedArea projectWithoutAuthorization : Bool) :
+    ordinaryWallConstructionProhibited inProtectedArea projectWithoutAuthorization = true ↔
+      inProtectedArea = true ∧ projectWithoutAuthorization = true := by
+  simp [ordinaryWallConstructionProhibited, Bool.and_eq_true]
+
+example : ordinaryWallConstructionProhibited true true = true := by decide
+example : ordinaryWallConstructionProhibited true false = false := by decide
+```
+
+</details>
+
+> 第十一条　因城墙保护、防洪等特殊情况需要在城墙保护范围内进行工程建设或者爆破、钻探、挖掘等作业的，必须保证城墙的安全，符合文物保护和防洪要求，并严格按照法律、法规和国家有关规定办理审批手续。
+
+[第 11 条 · 保护范围内特殊需要项目的行政条件 · 查看 Lean 形式化](台州府城墙保护条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护范围内特殊需要项目的行政条件。保护范围内因特殊情况需要的项目应同时保证城墙安全、符合文物保护及防洪要求并依法办理审批手续。 -/
+def specialWorkConditions
+    (eligibleNeed wallSafe heritageCompliant floodCompliant approvalComplete : Bool) : Bool :=
+  eligibleNeed && wallSafe && heritageCompliant && floodCompliant && approvalComplete
+
+theorem noApprovalFailsSpecialWorkConditions (eligibleNeed wallSafe heritageCompliant
+    floodCompliant : Bool) :
+    specialWorkConditions eligibleNeed wallSafe heritageCompliant floodCompliant false = false := by
+  simp [specialWorkConditions]
+
+example : specialWorkConditions true true true true true = true := by decide
+example : specialWorkConditions true true true false true = false := by decide
+```
+
+</details>
+
 > 第十七条　城墙的景观照明应当采用安全低温、环保节能的照明方式。安装的照明设施或者智能化应用设施应当与城墙景观相协调，不得破坏城墙的结构和风貌。
 
 [第 17 条 · 照明方式与设施安装 · 查看 Lean 形式化](台州府城墙保护条例.lean#L37)
@@ -1477,7 +1608,7 @@ example : compliantLandscapeLighting true true true true false = false := by dec
 | [台州市浙东唐诗之路文化资源保护和利用条例](原文/台州市浙东唐诗之路文化资源保护和利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b5001881ea69c405751) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域和事项](条文补录301.lean#L584) · [第 3 条 · 并列原则核对](条文补录1401.lean#L143) · [4](台州市浙东唐诗之路文化资源保护和利用条例.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 办理程度核对](条文补录2501.lean#L104) · [第 7 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 8 条 · 主体权利行使](条文补录901.lean#L64) · [第 9 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 10 条 · 登记备案要求](条文补录2401.lean#L50) · [第 11 条 · 条件下的义务与禁止](条文补录601.lean#L66) · [第 12 条 · 登记备案要求](条文补录2401.lean#L63) · [第 13 条 · 义务](行为规范001.lean#L230) · [第 14 条 · 义务](行为规范001.lean#L234) · [15](台州市浙东唐诗之路文化资源保护和利用条例.lean#L29) · [第 16 条 · 加强工作](条文补录1701.lean#L142) · [第 17 条 · 加强工作](条文补录1701.lean#L155) · [第 18 条 · 义务](行为规范001.lean#L238) · [第 19 条 · 立即办理](条文补录1201.lean#L208) · [第 20 条 · 并列三项任务](条文补录1101.lean#L156) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 22 条 · 统筹推进职责核对](条文补录2801.lean#L182) · [第 23 条 · 加强工作](条文补录1701.lean#L168) · [第 24 条 · 并列两项任务](条文补录1101.lean#L169) · [第 25 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 26 条 · 并列三项任务](条文补录1101.lean#L182) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 28 条 · 制定文件](条文补录1601.lean#L207) · [第 29 条 · 并列两项任务](条文补录1101.lean#L195) · [第 30 条 · 加强工作](条文补录1701.lean#L181) · [第 31 条 · 责任转致核对](条文补录3301.lean#L138) · [第 32 条 · 罚款区间](条文补录001.lean#L849) · [第 33 条 · 罚款区间](数值规则.lean#L136) · [第 34 条 · 施行日](条文补录14201.lean#L87) |
 | [台州市海洋塑料废弃物治理规定](原文/台州市海洋塑料废弃物治理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198e0574de82928) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [2](台州市海洋塑料废弃物治理规定.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 5 条 · 加强工作](条文补录1701.lean#L194) · [第 6 条 · 分项义务](条文补录301.lean#L602) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 8 条 · 义务](行为规范001.lean#L245) · [第 9 条 · 主体许可行为](条文补录901.lean#L77) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L221) · [第 11 条 · 鼓励事项](条文补录1501.lean#L264) · [第 12 条 · 并列三项任务](条文补录1101.lean#L208) · [第 13 条 · 并列两项任务](条文补录1101.lean#L221) · [第 14 条 · 条件义务](条文补录401.lean#L288) · [第 15 条 · 义务](行为规范001.lean#L249) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 18 条 · 加强工作](条文补录1701.lean#L207) · [第 19 条 · 鼓励事项](条文补录1501.lean#L278) · [第 20 条 · 鼓励事项](条文补录1501.lean#L292) · [第 21 条 · 并列四项任务](条文补录1101.lean#L234) · [第 22 条 · 并列两项任务](条文补录1101.lean#L247) · [第 23 条 · 加强工作](条文补录1701.lean#L220) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 25 条 · 责任转致核对](条文补录3301.lean#L152) · [26](台州市海洋塑料废弃物治理规定.lean#L27) · [第 27 条 · 施行日](条文补录001.lean#L862) |
 | [台州市物业管理条例](原文/台州市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dce11a3f83c5c) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L57) · [第 3 条 · 加强工作](条文补录1701.lean#L233) · [第 4 条 · 分项义务](条文补录301.lean#L626) · [第 5 条 · 主体许可行为](条文补录901.lean#L90) · [第 6 条 · 义务](行为规范001.lean#L256) · [第 7 条 · 并列两项任务](条文补录1101.lean#L260) · [第 8 条 · 并列行为核对](条文补录2301.lean#L40) · [第 9 条 · 义务](行为规范001.lean#L260) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 11 条 · 日数余量](条文补录001.lean#L875) · [第 12 条 · 条件禁令分支核对](条文补录3701.lean#L110) · [第 13 条 · 条件义务](条文补录401.lean#L301) · [第 14 条 · 办理管理主体](条文补录2201.lean#L77) · [第 15 条 · 工作日数余量](条文补录001.lean#L891) · [第 16 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 17 条 · 可选行为记录](条文补录9901.lean#L31) · [18](台州市物业管理条例.lean#L11) · [第 19 条 · 分项义务](条文补录301.lean#L651) · [第 20 条 · 禁止行为](条文补录001.lean#L910) · [第 21 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 23 条 · 义务](行为规范001.lean#L264) · [第 24 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 25 条 · 可选决策程序](条文补录3101.lean#L96) · [第 26 条 · 期限余量](数值规则.lean#L149) · [第 27 条 · 可选决策程序](条文补录3101.lean#L110) · [第 28 条 · 任一情形](条文补录001.lean#L932) · [第 29 条 · 比例下限](条文补录101.lean#L122) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 31 条 · 日数余量](条文补录001.lean#L949) · [第 32 条 · 工作日数余量](条文补录001.lean#L962) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 34 条 · 公示公开要求](条文补录2401.lean#L76) · [第 35 条 · 并列义务](条文补录401.lean#L314) · [第 36 条 · 条件义务](条文补录401.lean#L327) · [第 37 条 · 日数余量](条文补录001.lean#L978) · [第 38 条 · 条件义务](条文补录401.lean#L340) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 40 条 · 分项禁止](条文补录301.lean#L676) · [第 41 条 · 义务](行为规范001.lean#L268) · [第 42 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 43 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 44 条 · 义务与禁止](条文补录601.lean#L79) · [45](台州市物业管理条例.lean#L28) · [第 46 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 47 条 · 会同分工核对](条文补录4401.lean#L60) · [第 48 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 49 条 · 义务](行为规范001.lean#L272) · [第 50 条 · 周期办理](条文补录1201.lean#L234) · [第 51 条 · 义务](行为规范001.lean#L276) · [第 52 条 · 义务](行为规范001.lean#L280) · [第 53 条 · 责任转致核对](条文补录3301.lean#L166) · [第 54 条 · 罚款区间](条文补录001.lean#L993) · [第 55 条 · 罚款区间](条文补录001.lean#L1006) · [第 56 条 · 罚款区间](条文补录001.lean#L1019) · [第 57 条 · 罚款区间](条文补录001.lean#L1032) · [第 58 条 · 罚款区间](条文补录001.lean#L1048) · [第 59 条 · 施行日](条文补录14201.lean#L101) |
-| [台州市电梯安全管理规定](原文/台州市电梯安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96165a7f1016168d003f000c2) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [2](台州市电梯安全管理规定.lean#L11) · [第 3 条 · 加强工作](条文补录1701.lean#L246) · [第 4 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 义务](行为规范001.lean#L287) · [第 6 条 · 义务](行为规范001.lean#L291) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 8 条 · 义务](行为规范001.lean#L295) · [第 9 条 · 条件义务](条文补录401.lean#L353) · [第 10 条 · 标准规范核对](条文补录1401.lean#L156) · [第 11 条 · 条件禁令分支核对](条文补录3701.lean#L124) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 13 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 14 条 · 按引导语核对前两项义务](条文补录16301.lean#L164) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L247) · [第 16 条 · 阶段义务](条文补录501.lean#L54) · [17](台州市电梯安全管理规定.lean#L49) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 19 条 · 分项禁止](条文补录301.lean#L703) · [第 20 条 · 日数余量](条文补录001.lean#L1063) · [第 21 条 · 清单义务适用](条文补录2001.lean#L83) · [第 23 条 · 期限余量](数值规则.lean#L163) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 27 条 · 义务](行为规范001.lean#L299) · [第 28 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 29 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 30 条 · 数量上限](条文补录101.lean#L137) · [第 31 条 · 并列三项任务](条文补录1101.lean#L273) · [第 32 条 · 法律法规转致](条文补录1001.lean#L117) · [第 33 条 · 罚款区间](条文补录001.lean#L1079) · [第 34 条 · 罚款区间](条文补录001.lean#L1094) · [第 35 条 · 罚款区间](条文补录001.lean#L1111) · [第 36 条 · 施行日](条文补录001.lean#L1127) |
+| [台州市电梯安全管理规定](原文/台州市电梯安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96165a7f1016168d003f000c2) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [2](台州市电梯安全管理规定.lean#L11) · [第 3 条 · 加强工作](条文补录1701.lean#L246) · [第 4 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 义务](行为规范001.lean#L287) · [第 6 条 · 义务](行为规范001.lean#L291) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 8 条 · 义务](行为规范001.lean#L295) · [第 9 条 · 条件义务](条文补录401.lean#L353) · [第 10 条 · 标准规范核对](条文补录1401.lean#L156) · [第 11 条 · 条件禁令分支核对](条文补录3701.lean#L124) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 13 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 14 条 · 按引导语核对前两项义务](条文补录16301.lean#L164) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L247) · [第 16 条 · 阶段义务](条文补录501.lean#L54) · [17](台州市电梯安全管理规定.lean#L49) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 19 条 · 分项禁止](条文补录301.lean#L703) · [第 20 条 · 日数余量](条文补录001.lean#L1063) · [第 21 条 · 清单义务适用](条文补录2001.lean#L83) · [22](台州市电梯安全管理规定.lean#L78) · [第 23 条 · 期限余量](数值规则.lean#L163) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 27 条 · 义务](行为规范001.lean#L299) · [第 28 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 29 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 30 条 · 数量上限](条文补录101.lean#L137) · [第 31 条 · 并列三项任务](条文补录1101.lean#L273) · [第 32 条 · 法律法规转致](条文补录1001.lean#L117) · [第 33 条 · 罚款区间](条文补录001.lean#L1079) · [第 34 条 · 罚款区间](条文补录001.lean#L1094) · [第 35 条 · 罚款区间](条文补录001.lean#L1111) · [第 36 条 · 施行日](条文补录001.lean#L1127) |
 | [台州市职业教育校企合作促进条例](原文/台州市职业教育校企合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018bd0e2eb723bef) | 25 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 地域和事项](条文补录301.lean#L724) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 分项义务](条文补录301.lean#L742) · [第 5 条 · 并列两项任务](条文补录1101.lean#L286) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L475) · [9](台州市职业教育校企合作促进条例.lean#L11) · [第 10 条 · 制定编制主体](条文补录2201.lean#L90) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 12 条 · 义务](行为规范001.lean#L16) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L260) · [第 14 条 · 鼓励事项](条文补录1501.lean#L306) · [第 15 条 · 许可条件与方式](条文补录2101.lean#L90) · [第 16 条 · 条件授权分支核对](条文补录3701.lean#L138) · [17](台州市职业教育校企合作促进条例.lean#L48) · [第 18 条 · 条件许可行为](条文补录901.lean#L103) · [第 19 条 · 推进职责核对](条文补录2801.lean#L221) · [第 20 条 · 鼓励事项](条文补录1501.lean#L320) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 23 条 · 责任转致核对](条文补录3301.lean#L180) · [第 24 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [第 25 条 · 施行日](条文补录14201.lean#L115) |
-| [台州市长潭水库饮用水水源保护条例](原文/台州市长潭水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301907c9d646d5cf3) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 义务](行为规范001.lean#L306) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L310) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 公示公开要求](条文补录2401.lean#L89) · [第 10 条 · 普遍禁止](条文补录701.lean#L92) · [11](台州市长潭水库饮用水水源保护条例.lean#L11) · [第 12 条 · 分项义务](条文补录301.lean#L765) · [第 13 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 14 条 · 义务](行为规范001.lean#L314) · [第 15 条 · 义务](行为规范001.lean#L318) · [第 17 条 · 义务](行为规范001.lean#L322) · [18](台州市长潭水库饮用水水源保护条例.lean#L36) · [第 19 条 · 组织活动](条文补录1701.lean#L259) · [第 20 条 · 义务](行为规范001.lean#L326) · [第 21 条 · 义务](行为规范001.lean#L330) · [第 22 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 23 条 · 法律法规转致](条文补录1001.lean#L130) · [第 24 条 · 适用语境与选择办理](条文补录14601.lean#L11) · [第 25 条 · 罚款区间](条文补录001.lean#L1140) · [第 26 条 · 罚款区间](数值规则.lean#L181) · [第 27 条 · 履职行为处分核对](条文补录3401.lean#L68) · [第 28 条 · 施行日](条文补录14201.lean#L129) |
-| [台州府城墙保护条例](原文/台州府城墙保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92ddac017ca1a9c0b17707) | 28 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [2](台州府城墙保护条例.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 5 条 · 分工和事项分别核对](条文补录14801.lean#L10) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 7 条 · 鼓励事项](条文补录1501.lean#L334) · [第 8 条 · 分句条件义务](条文补录601.lean#L144) · [第 9 条 · 公示公开要求](条文补录2401.lean#L102) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 13 条 · 条件义务](条文补录401.lean#L366) · [第 14 条 · 事前履责分支核对](条文补录3701.lean#L152) · [第 15 条 · 组织实施主体](条文补录2201.lean#L103) · [第 16 条 · 条件义务](条文补录401.lean#L379) · [17](台州府城墙保护条例.lean#L37) · [第 18 条 · 条件义务](条文补录401.lean#L392) · [第 19 条 · 加强工作](条文补录1701.lean#L272) · [第 20 条 · 义务](行为规范001.lean#L337) · [第 21 条 · 禁止](行为规范001.lean#L341) · [第 22 条 · 及时办理](条文补录1201.lean#L273) · [第 23 条 · 义务](行为规范001.lean#L345) · [第 24 条 · 罚款区间](数值规则.lean#L194) · [第 25 条 · 罚款区间](条文补录001.lean#L1154) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 27 条 · 责任转致核对](条文补录3301.lean#L194) · [第 28 条 · 施行日](条文补录14201.lean#L143) |
+| [台州市长潭水库饮用水水源保护条例](原文/台州市长潭水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301907c9d646d5cf3) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 并列原则核对](条文补录1401.lean#L182) · [第 4 条 · 义务](行为规范001.lean#L306) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L310) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 公示公开要求](条文补录2401.lean#L89) · [第 10 条 · 普遍禁止](条文补录701.lean#L92) · [11](台州市长潭水库饮用水水源保护条例.lean#L11) · [第 12 条 · 分项义务](条文补录301.lean#L765) · [第 13 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 14 条 · 义务](行为规范001.lean#L314) · [第 15 条 · 义务](行为规范001.lean#L318) · [16](台州市长潭水库饮用水水源保护条例.lean#L65) · [第 17 条 · 义务](行为规范001.lean#L322) · [18](台州市长潭水库饮用水水源保护条例.lean#L36) · [第 19 条 · 组织活动](条文补录1701.lean#L259) · [第 20 条 · 义务](行为规范001.lean#L326) · [第 21 条 · 义务](行为规范001.lean#L330) · [第 22 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 23 条 · 法律法规转致](条文补录1001.lean#L130) · [第 24 条 · 适用语境与选择办理](条文补录14601.lean#L11) · [第 25 条 · 罚款区间](条文补录001.lean#L1140) · [第 26 条 · 罚款区间](数值规则.lean#L181) · [第 27 条 · 履职行为处分核对](条文补录3401.lean#L68) · [第 28 条 · 施行日](条文补录14201.lean#L129) |
+| [台州府城墙保护条例](原文/台州府城墙保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c92ddac017ca1a9c0b17707) | 28 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [2](台州府城墙保护条例.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 5 条 · 分工和事项分别核对](条文补录14801.lean#L10) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 7 条 · 鼓励事项](条文补录1501.lean#L334) · [第 8 条 · 分句条件义务](条文补录601.lean#L144) · [第 9 条 · 公示公开要求](条文补录2401.lean#L102) · [10](台州府城墙保护条例.lean#L63) · [11](台州府城墙保护条例.lean#L106) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 13 条 · 条件义务](条文补录401.lean#L366) · [第 14 条 · 事前履责分支核对](条文补录3701.lean#L152) · [第 15 条 · 组织实施主体](条文补录2201.lean#L103) · [第 16 条 · 条件义务](条文补录401.lean#L379) · [17](台州府城墙保护条例.lean#L37) · [第 18 条 · 条件义务](条文补录401.lean#L392) · [第 19 条 · 加强工作](条文补录1701.lean#L272) · [第 20 条 · 义务](行为规范001.lean#L337) · [第 21 条 · 禁止](行为规范001.lean#L341) · [第 22 条 · 及时办理](条文补录1201.lean#L273) · [第 23 条 · 义务](行为规范001.lean#L345) · [第 24 条 · 罚款区间](数值规则.lean#L194) · [第 25 条 · 罚款区间](条文补录001.lean#L1154) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 27 条 · 责任转致核对](条文补录3301.lean#L194) · [第 28 条 · 施行日](条文补录14201.lean#L143) |

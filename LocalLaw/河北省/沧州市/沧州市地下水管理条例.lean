@@ -53,3 +53,32 @@ example : isOverexploitedArea 101 100 true true false = false := rfl
 example : isOverexploitedArea 100 100 true true true = false := rfl
 
 end LocalLaw.«河北省».«沧州市».«沧州市地下水管理条例»
+
+
+/- 《沧州市地下水管理条例》
+沧州市人民代表大会常务委员会 · 索引公布日 2023-12-05，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca535b1366c78
+-/
+
+namespace LocalLaw.«河北省».«沧州市».«沧州市地下水管理条例».Extra22
+
+/- 原文
+第二十二条　禁止通过暗管、渗井、渗坑和机井等排放、倾倒、灌注或者利用无防渗措施的沟渠、坑塘等输送、存贮含有毒有害污染物的废水、污水以及其他废弃物，防止造成地下水污染。
+-/
+
+/- 含有毒有害污染物的废弃物与条文禁止条件。对已确认属于本条所列方式的处置，禁止条件覆盖含有毒有害污染物的废水、污水和其他废弃物。 -/
+inductive Art22Material where
+  | wastewater | sewage | otherWaste | unrelated
+
+def art22Prohibited (listedConduct harmfulPollutants : Bool) (material : Art22Material) : Bool :=
+  match material with
+  | .wastewater | .sewage | .otherWaste => listedConduct && harmfulPollutants
+  | .unrelated => false
+
+theorem listedConductUsesSameConditionForSewageAndOtherWaste (harmful : Bool) :
+    art22Prohibited true harmful .sewage = art22Prohibited true harmful .otherWaste := rfl
+
+example : art22Prohibited true true .wastewater = true := rfl
+example : art22Prohibited true false .otherWaste = false := rfl
+
+end LocalLaw.«河北省».«沧州市».«沧州市地下水管理条例».Extra22

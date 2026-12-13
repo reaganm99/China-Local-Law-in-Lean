@@ -46,3 +46,35 @@ example : slurryUtilization false false true = true := by decide
 example : slurryUtilization false true false = false := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市建筑垃圾管理条例»
+
+
+/- 《杭州市建筑垃圾管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2025-04-07，施行日 2025-05-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601964819a2242388
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市建筑垃圾管理条例».Extra3
+
+/- 原文
+第三条　建筑垃圾管理遵循减量化、资源化、无害化和“谁产生、谁负责、谁付费”的原则，实行统筹协调、属地负责、分类处理、全程监管的管理体系。
+-/
+
+/- 建筑垃圾管理原则与体系。列明减量化、资源化、无害化及产生者负责和付费原则，以及统筹协调、属地负责、分类处理、全程监管的管理体系 -/
+def alignsWithWasteManagementPrinciples
+    (reduction recovery harmlessTreatment generatorResponsible generatorPays : Bool) : Bool :=
+  reduction && recovery && harmlessTreatment && generatorResponsible && generatorPays
+
+def hasWasteManagementSystem
+    (coordination localResponsibility classifiedProcessing oversightThroughout : Bool) : Bool :=
+  coordination && localResponsibility && classifiedProcessing && oversightThroughout
+
+theorem generatorResponsibilityRequired (reduction recovery harmlessTreatment : Bool) :
+    alignsWithWasteManagementPrinciples reduction recovery harmlessTreatment false true = false := by
+  simp [alignsWithWasteManagementPrinciples]
+
+example : alignsWithWasteManagementPrinciples true true true true true = true := by decide
+example : alignsWithWasteManagementPrinciples true true true true false = false := by decide
+example : hasWasteManagementSystem true true true true = true := by decide
+example : hasWasteManagementSystem true true false true = false := by decide
+
+end LocalLaw.«浙江省».«杭州市».«杭州市建筑垃圾管理条例».Extra3

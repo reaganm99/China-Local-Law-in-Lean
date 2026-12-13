@@ -42,3 +42,33 @@ example : article26Aggravation true false false = false := by decide
 example : article26Aggravation false true true = false := by decide
 
 end LocalLaw.«浙江省».«温州市».«温州市文明行为促进条例»
+
+
+/- 《温州市文明行为促进条例》
+温州市人民代表大会常务委员会 · 索引公布日 2018-12-13，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb67fb08180168129dddc4014b
+-/
+
+namespace LocalLaw.«浙江省».«温州市».«温州市文明行为促进条例».Extra8
+
+/- 原文
+第八条　鼓励和支持公民无偿献血和捐献造血干细胞、遗体、人体器官（组织）。
+-/
+
+/- 公民捐献倡导。条文鼓励和支持公民无偿献血以及捐献造血干细胞、遗体、人体器官和组织。 -/
+inductive DonationAct where
+  | blood (unpaid : Bool)
+  | hematopoieticStemCells | body | organ | humanTissue
+
+def donationEncouragedAndSupported (citizen : Bool) (act : DonationAct) : Bool :=
+  citizen && match act with
+    | .blood unpaid => unpaid
+    | .hematopoieticStemCells | .body | .organ | .humanTissue => true
+
+theorem unpaidBloodDonationSupported :
+    donationEncouragedAndSupported true (.blood true) = true := rfl
+
+example : donationEncouragedAndSupported true .humanTissue = true := rfl
+example : donationEncouragedAndSupported true (.blood false) = false := rfl
+
+end LocalLaw.«浙江省».«温州市».«温州市文明行为促进条例».Extra8

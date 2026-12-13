@@ -2,7 +2,7 @@
 
 [返回内蒙古自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **65 件**。其中 63 件合计 **2,483 条**，2 件条数待核。已开始 63 件，含 2354 条规则和 62 条施行日。
+候选 **65 件**。其中 63 件合计 **2,483 条**，2 件条数待核。已开始 63 件，含 2380 条规则和 62 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -931,6 +931,68 @@ example : art2EducationalPair false true = false := by decide
 
 </details>
 
+> 第三条　市和旗县区人民政府领导本行政区域内的国防教育工作。驻地军事机关协助和支持地方人民政府开展国防教育。
+
+[第 3 条 · 领导分工 · 查看 Lean 形式化](呼和浩特市国防教育条例.lean#L147)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 领导分工。市及旗县区政府领导本区域国防教育，驻地军事机关提供协助和支持。 -/
+inductive Category3 where
+  | municipalGovernmentLead
+  | bannerGovernmentLead
+  | countyGovernmentLead
+  | districtGovernmentLead
+  | residentMilitarySupport
+  | residentMilitaryLead
+
+def coveredByArticle3 : Category3 → Bool
+  | .municipalGovernmentLead => true
+  | .bannerGovernmentLead => true
+  | .countyGovernmentLead => true
+  | .districtGovernmentLead => true
+  | .residentMilitarySupport => true
+  | .residentMilitaryLead => false
+
+theorem article3CoversListedCases : coveredByArticle3 .municipalGovernmentLead = true ∧ coveredByArticle3 .bannerGovernmentLead = true ∧ coveredByArticle3 .countyGovernmentLead = true ∧ coveredByArticle3 .districtGovernmentLead = true ∧ coveredByArticle3 .residentMilitarySupport = true ∧ coveredByArticle3 .residentMilitaryLead = false := by decide
+
+example : coveredByArticle3 .municipalGovernmentLead = true := rfl
+example : coveredByArticle3 .residentMilitaryLead = false := rfl
+```
+
+</details>
+
+> 第四条　市人民政府以国防教育联席会议的形式实施对国防教育的组织领导。联席会议每年至少召开一次，召集人由市长或者副市长担任。
+> 联席会议的具体工作由市人民政府国防教育工作机构承办。
+
+[第 4 条 · 联席会议 · 查看 Lean 形式化](呼和浩特市国防教育条例.lean#L173)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 联席会议。每年至少召开一次联席会议，由市长或副市长召集，市政府国防教育工作机构承办具体工作。 -/
+inductive SessionConvener where
+  | mayor | deputyMayor | staffMember
+
+def permittedConvener : SessionConvener → Bool
+  | .mayor | .deputyMayor => true
+  | .staffMember => false
+
+def annualSessionSatisfied (count : Nat) (convener : SessionConvener) : Bool :=
+  decide (1 ≤ count) && permittedConvener convener
+
+theorem article4RequiresAnnualMeeting (convener : SessionConvener) :
+    annualSessionSatisfied 0 convener = false := rfl
+
+example : annualSessionSatisfied 1 .deputyMayor = true := rfl
+example : annualSessionSatisfied 2 .staffMember = false := rfl
+```
+
+</details>
+
 > 第六条　有关行政部门和单位结合各自职能履行下列职责:
 > （一）教育行政部门应当将国防教育列入教育工作计划，加强对学校国防教育的组织、指导、监督和考核；
 > （二）民政、人力资源和社会保障、司法行政部门应当结合拥军优属、安置转业复员退伍军人、法制宣传开展国防教育活动；
@@ -954,6 +1016,142 @@ theorem art6NeedsSpecialProgram (column : Bool) :
 
 example : art6MediaFormats true true = true := by decide
 example : art6MediaFormats false true = false := by decide
+```
+
+</details>
+
+> 第七条　国防教育分为重点教育和普及教育。对国家机关、社会团体的工作人员，企业事业单位、基层群众性自治组织的负责人，民兵和预备役人员，高等院校、高级中学和相当于高级中学的学生进行重点教育；对其他人员进行普及教育。
+> 国家机关、社会团体、学校和其他企业事业单位负责人，应当履行国防教育的组织领导责任，并带头参加国防教育活动。
+
+[第 7 条 · 教育对象分流 · 查看 Lean 形式化](呼和浩特市国防教育条例.lean#L195)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育对象分流。规定的人员接受重点教育，其他人员接受普及教育。机关、社会团体、学校等单位负责人承担组织领导责任并带头参与。 -/
+inductive Category7 where
+  | stateOrganStaff
+  | socialGroupStaff
+  | enterpriseHead
+  | institutionHead
+  | autonomousOrganizationHead
+  | militiaMember
+  | reservist
+  | higherEducationStudent
+  | seniorSecondaryStudent
+  | equivalentSecondaryStudent
+  | otherPerson
+
+def coveredByArticle7 : Category7 → Bool
+  | .stateOrganStaff => true
+  | .socialGroupStaff => true
+  | .enterpriseHead => true
+  | .institutionHead => true
+  | .autonomousOrganizationHead => true
+  | .militiaMember => true
+  | .reservist => true
+  | .higherEducationStudent => true
+  | .seniorSecondaryStudent => true
+  | .equivalentSecondaryStudent => true
+  | .otherPerson => false
+
+theorem article7CoversListedCases : coveredByArticle7 .stateOrganStaff = true ∧ coveredByArticle7 .socialGroupStaff = true ∧ coveredByArticle7 .enterpriseHead = true ∧ coveredByArticle7 .institutionHead = true ∧ coveredByArticle7 .autonomousOrganizationHead = true ∧ coveredByArticle7 .militiaMember = true ∧ coveredByArticle7 .reservist = true ∧ coveredByArticle7 .higherEducationStudent = true ∧ coveredByArticle7 .seniorSecondaryStudent = true ∧ coveredByArticle7 .equivalentSecondaryStudent = true ∧ coveredByArticle7 .otherPerson = false := by decide
+
+example : coveredByArticle7 .stateOrganStaff = true := rfl
+example : coveredByArticle7 .otherPerson = false := rfl
+```
+
+</details>
+
+> 第八条　重点教育的对象应当学习国防理论、国防建设、国防科技、国防法律法规、国防形势与任务和武装力量建设等知识，并掌握一定的军事技能。
+> 普及教育的对象应当学习国防历史、国防常识、国防形势、国防法律法规、国家安全、公共安全和民族团结等基本知识。
+
+[第 8 条 · 普及教育主题 · 查看 Lean 形式化](呼和浩特市国防教育条例.lean#L232)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 普及教育主题。普及教育对象学习国防历史、常识、形势、法律法规，以及国家安全、公共安全和民族团结等基本知识。 -/
+inductive Category8 where
+  | defenseHistory
+  | defenseBasics
+  | defenseSituation
+  | defenseLaw
+  | nationalSafety
+  | publicSafety
+  | ethnicUnity
+  | commercialAccounting
+
+def coveredByArticle8 : Category8 → Bool
+  | .defenseHistory => true
+  | .defenseBasics => true
+  | .defenseSituation => true
+  | .defenseLaw => true
+  | .nationalSafety => true
+  | .publicSafety => true
+  | .ethnicUnity => true
+  | .commercialAccounting => false
+
+theorem article8CoversListedCases : coveredByArticle8 .defenseHistory = true ∧ coveredByArticle8 .defenseBasics = true ∧ coveredByArticle8 .defenseSituation = true ∧ coveredByArticle8 .defenseLaw = true ∧ coveredByArticle8 .nationalSafety = true ∧ coveredByArticle8 .publicSafety = true ∧ coveredByArticle8 .ethnicUnity = true ∧ coveredByArticle8 .commercialAccounting = false := by decide
+
+example : coveredByArticle8 .defenseHistory = true := rfl
+example : coveredByArticle8 .commercialAccounting = false := rfl
+```
+
+</details>
+
+> 第十二条　小学和初级中学应当将国防教育的内容纳入有关课程，采取课堂教学与课外教学相结合的方法，通过少年军校、军事夏令营等形式对学生进行国防教育。
+
+[第 12 条 · 学校适用范围 · 查看 Lean 形式化](呼和浩特市国防教育条例.lean#L263)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校适用范围。小学和初中将国防教育纳入有关课程，采用课堂和课外教学相结合的方式。 -/
+inductive Category12 where
+  | primary
+  | juniorSecondary
+  | university
+
+def coveredByArticle12 : Category12 → Bool
+  | .primary => true
+  | .juniorSecondary => true
+  | .university => false
+
+theorem article12CoversListedCases : coveredByArticle12 .primary = true ∧ coveredByArticle12 .juniorSecondary = true ∧ coveredByArticle12 .university = false := by decide
+
+example : coveredByArticle12 .primary = true := rfl
+example : coveredByArticle12 .university = false := rfl
+```
+
+</details>
+
+> 第十四条　民兵、预备役人员应当结合政治教育、组织整顿、军事训练、执行勤务、征兵工作以及重大节日进行国防教育。
+
+[第 14 条 · 教育结合场合 · 查看 Lean 形式化](呼和浩特市国防教育条例.lean#L283)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育结合场合。对民兵及预备役人员开展教育可结合政治教育、重大节日等本条所列场合。 -/
+inductive Category14 where
+  | politicalEducation
+  | majorHoliday
+  | privateCommercialPromotion
+
+def coveredByArticle14 : Category14 → Bool
+  | .politicalEducation => true
+  | .majorHoliday => true
+  | .privateCommercialPromotion => false
+
+theorem article14CoversListedCases : coveredByArticle14 .politicalEducation = true ∧ coveredByArticle14 .majorHoliday = true ∧ coveredByArticle14 .privateCommercialPromotion = false := by decide
+
+example : coveredByArticle14 .politicalEducation = true := rfl
+example : coveredByArticle14 .privateCommercialPromotion = false := rfl
 ```
 
 </details>
@@ -997,6 +1195,37 @@ theorem art21MediaRequiresMaterials (materials : Bool) :
 
 example : art21PublicityWork true true = true := by decide
 example : art21PublicityWork true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　市国防教育工作机构负责组织、协调有关单位从热爱国防教育事业、具备国防知识和必要的军事技能人员中选拔专兼职教员。根据需要聘用军地有关专家学者，组建国防教育讲师团，为普及和加强国防教育提供师资保障。
+
+[第 22 条 · 师资组织 · 查看 Lean 形式化](呼和浩特市国防教育条例.lean#L303)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 师资组织。市工作机构组织协调有关单位选拔专兼职教员，并可按需聘请军地有关专家学者组建讲师团。 -/
+inductive Category22 where
+  | municipalCoordination
+  | fullTimeInstructor
+  | partTimeInstructor
+  | expertsAsNeeded
+  | automaticAppointment
+
+def coveredByArticle22 : Category22 → Bool
+  | .municipalCoordination => true
+  | .fullTimeInstructor => true
+  | .partTimeInstructor => true
+  | .expertsAsNeeded => true
+  | .automaticAppointment => false
+
+theorem article22CoversListedCases : coveredByArticle22 .municipalCoordination = true ∧ coveredByArticle22 .fullTimeInstructor = true ∧ coveredByArticle22 .partTimeInstructor = true ∧ coveredByArticle22 .expertsAsNeeded = true ∧ coveredByArticle22 .automaticAppointment = false := by decide
+
+example : coveredByArticle22 .municipalCoordination = true := rfl
+example : coveredByArticle22 .automaticAppointment = false := rfl
 ```
 
 </details>
@@ -1856,6 +2085,39 @@ example : jointPreventionWorkComplete true false true = false := by decide
 ### [呼和浩特市大黑河郊野公园生态保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056bd8d6d404b)
 
 索引公布日 2026-08-03，施行日 2026-08-15。
+
+> 第三条　大黑河郊野公园边界范围东至大黑河与四环路交叉处，西至省道103线，南至南四环，北至南三环，具体四至范围由大黑河郊野公园总体规划确定。
+
+[第 3 条 · 四至与规划 · 查看 Lean 形式化](呼和浩特市大黑河郊野公园生态保护条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 四至与规划。东至大黑河与四环路交叉处，西至省道103线，南至南四环，北至南三环，具体四至由总体规划确定。 -/
+inductive ParkDirection where
+  | east | west | south | north
+
+def parkBoundaryLandmark : ParkDirection → String
+  | .east => "大黑河与四环路交叉处"
+  | .west => "省道103线"
+  | .south => "南四环"
+  | .north => "南三环"
+
+def specificBoundarySource : String := "大黑河郊野公园总体规划"
+
+theorem article3SetsBoundaryLandmarks :
+    parkBoundaryLandmark .east = "大黑河与四环路交叉处" ∧
+    parkBoundaryLandmark .west = "省道103线" ∧
+    parkBoundaryLandmark .south = "南四环" ∧
+    parkBoundaryLandmark .north = "南三环" ∧
+    specificBoundarySource = "大黑河郊野公园总体规划" := by decide
+
+example : parkBoundaryLandmark .west = "省道103线" := rfl
+example : parkBoundaryLandmark .north ≠ "南四环" := by decide
+```
+
+</details>
 
 > 第十七条　市和土默特左旗、玉泉区、赛罕区人民政府林业草原、生态环境、水务、农牧等部门，应当对大黑河郊野公园生态保护区域内的动物、植物、水环境等实施动态监测，定期开展林草地防火以及病虫害防治工作，评价生态环境适宜性，并制定保护措施。
 
@@ -3285,6 +3547,253 @@ example : applyExternalPenaltyRule false .specific = false := by decide
 
 索引公布日 2010-12-20，施行日 2010-12-20。
 
+> 第二条　社会治安综合治理是全社会的责任，各级人民政府要组织社会各方面的力量，依靠广大人民群众，运用政治、经济、行政、法律、文化、教育等手段，通过打击、防范、教育、管理、建设、改造等方面的工作，整治社会治安，预防和减少犯罪，创造稳定的社会环境。
+
+[第 2 条 · 治理手段 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 治理手段。各级政府应组织社会各方力量、依靠群众，可运用政治、经济、行政、法律、文化和教育手段。 -/
+inductive Category2 where
+  | political
+  | economic
+  | administrative
+  | legal
+  | cultural
+  | educational
+  | inventoryAudit
+
+def coveredByArticle2 : Category2 → Bool
+  | .political => true
+  | .economic => true
+  | .administrative => true
+  | .legal => true
+  | .cultural => true
+  | .educational => true
+  | .inventoryAudit => false
+
+theorem article2CoversListedCases : coveredByArticle2 .political = true ∧ coveredByArticle2 .economic = true ∧ coveredByArticle2 .administrative = true ∧ coveredByArticle2 .legal = true ∧ coveredByArticle2 .cultural = true ∧ coveredByArticle2 .educational = true ∧ coveredByArticle2 .inventoryAudit = false := by decide
+
+example : coveredByArticle2 .political = true := rfl
+example : coveredByArticle2 .inventoryAudit = false := rfl
+```
+
+</details>
+
+> 第三条　社会治安综合治理，要实行谁主管谁负责；打防并举，标本兼治，重在治本；条块结合，以块为主，属地管理的原则。
+
+[第 3 条 · 责任与属地原则 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L88)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责任与属地原则。主管者负责，打防并举，标本兼治且重在治本，并实行条块结合、以块为主、属地管理。 -/
+inductive Category3 where
+  | supervisorAccountability
+  | enforcementAndPrevention
+  | symptomsAndCauses
+  | priorityToCauses
+  | functionalTerritorialCoordination
+  | territorialPriority
+  | territorialAdministration
+  | centralizedOnly
+
+def coveredByArticle3 : Category3 → Bool
+  | .supervisorAccountability => true
+  | .enforcementAndPrevention => true
+  | .symptomsAndCauses => true
+  | .priorityToCauses => true
+  | .functionalTerritorialCoordination => true
+  | .territorialPriority => true
+  | .territorialAdministration => true
+  | .centralizedOnly => false
+
+theorem article3CoversListedCases : coveredByArticle3 .supervisorAccountability = true ∧ coveredByArticle3 .enforcementAndPrevention = true ∧ coveredByArticle3 .symptomsAndCauses = true ∧ coveredByArticle3 .priorityToCauses = true ∧ coveredByArticle3 .functionalTerritorialCoordination = true ∧ coveredByArticle3 .territorialPriority = true ∧ coveredByArticle3 .territorialAdministration = true ∧ coveredByArticle3 .centralizedOnly = false := by decide
+
+example : coveredByArticle3 .supervisorAccountability = true := rfl
+example : coveredByArticle3 .centralizedOnly = false := rfl
+```
+
+</details>
+
+> 第四条　国家机关、社会团体、企业事业单位，要建立、健全内部安全责任制。责任制要同责任人的政治荣誉、经济利益相结合，作为考核政绩、评选先进、晋级的重要内容。
+
+[第 4 条 · 考核用途 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L118)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 考核用途。单位将责任制与责任人政治荣誉和经济利益相结合，纳入政绩考核、评先和晋级。 -/
+inductive Category4 where
+  | performanceAssessment
+  | modelSelection
+  | promotion
+  | publicProcurement
+
+def coveredByArticle4 : Category4 → Bool
+  | .performanceAssessment => true
+  | .modelSelection => true
+  | .promotion => true
+  | .publicProcurement => false
+
+theorem article4CoversListedCases : coveredByArticle4 .performanceAssessment = true ∧ coveredByArticle4 .modelSelection = true ∧ coveredByArticle4 .promotion = true ∧ coveredByArticle4 .publicProcurement = false := by decide
+
+example : coveredByArticle4 .performanceAssessment = true := rfl
+example : coveredByArticle4 .publicProcurement = false := rfl
+```
+
+</details>
+
+> 第七条　公安司法部门要依法打击危害社会治安的刑事犯罪分子，查处、取缔卖淫嫖娼、制作贩卖传播淫秽物品、拐卖妇女儿童、种吸贩毒品、聚众赌博和利用封建迷信骗财害人的犯罪活动，加强法制宣传、安全预防、治安管理和罪犯改造等工作。
+
+[第 7 条 · 法制宣传 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L140)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法制宣传。公安司法部门应加强法制宣传。 -/
+inductive Category7 where
+  | publicSecurity
+  | justiceDepartment
+  | privateBusiness
+
+def coveredByArticle7 : Category7 → Bool
+  | .publicSecurity => true
+  | .justiceDepartment => true
+  | .privateBusiness => false
+
+theorem article7CoversListedCases : coveredByArticle7 .publicSecurity = true ∧ coveredByArticle7 .justiceDepartment = true ∧ coveredByArticle7 .privateBusiness = false := by decide
+
+example : coveredByArticle7 .publicSecurity = true := rfl
+example : coveredByArticle7 .privateBusiness = false := rfl
+```
+
+</details>
+
+> 第十条　家长或者监护人要加强对未成年人和被监护人的教育、管理，认真履行家长和监护人的责任。
+
+[第 10 条 · 教育管理责任 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L160)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育管理责任。家长或监护人应加强对未成年人和被监护人的教育、管理，履行相应责任。 -/
+inductive Category10 where
+  | parent
+  | guardian
+  | unrelatedPerson
+
+def coveredByArticle10 : Category10 → Bool
+  | .parent => true
+  | .guardian => true
+  | .unrelatedPerson => false
+
+theorem article10CoversListedCases : coveredByArticle10 .parent = true ∧ coveredByArticle10 .guardian = true ∧ coveredByArticle10 .unrelatedPerson = false := by decide
+
+example : coveredByArticle10 .parent = true := rfl
+example : coveredByArticle10 .unrelatedPerson = false := rfl
+```
+
+</details>
+
+> 第十一条　国家机关、社会团体、企业事业单位、居民委员会、村民委员会要建立健全治安保卫组织，制定治安防范措施，做好防盗、防火、防破坏、防治安灾害事故等工作。
+> 人民武装部门和民兵组织要参与维护社会治安工作。
+
+[第 11 条 · 组织建设职责 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L180)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织建设职责。国家机关、社会团体、企事业单位、居委会及村委会应建立健全治安保卫组织。 -/
+inductive Category11 where
+  | stateOrgan
+  | socialGroup
+  | enterprise
+  | publicInstitution
+  | residentsCommittee
+  | villagersCommittee
+  | individualResident
+
+def coveredByArticle11 : Category11 → Bool
+  | .stateOrgan => true
+  | .socialGroup => true
+  | .enterprise => true
+  | .publicInstitution => true
+  | .residentsCommittee => true
+  | .villagersCommittee => true
+  | .individualResident => false
+
+theorem article11CoversListedCases : coveredByArticle11 .stateOrgan = true ∧ coveredByArticle11 .socialGroup = true ∧ coveredByArticle11 .enterprise = true ∧ coveredByArticle11 .publicInstitution = true ∧ coveredByArticle11 .residentsCommittee = true ∧ coveredByArticle11 .villagersCommittee = true ∧ coveredByArticle11 .individualResident = false := by decide
+
+example : coveredByArticle11 .stateOrgan = true := rfl
+example : coveredByArticle11 .individualResident = false := rfl
+```
+
+</details>
+
+> 第十二条　街道办事处、乡镇人民政府要充分发挥居民委员会、村民委员会在维护社会治安工作中的作用。
+
+[第 12 条 · 基层委员会参与 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L209)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层委员会参与。街道办事处和乡镇政府应充分发挥居委会、村委会在维护治安中的作用。 -/
+inductive Category12 where
+  | subdistrictOffice
+  | townshipGovernment
+  | townGovernment
+  | privateEmployer
+
+def coveredByArticle12 : Category12 → Bool
+  | .subdistrictOffice => true
+  | .townshipGovernment => true
+  | .townGovernment => true
+  | .privateEmployer => false
+
+theorem article12CoversListedCases : coveredByArticle12 .subdistrictOffice = true ∧ coveredByArticle12 .townshipGovernment = true ∧ coveredByArticle12 .townGovernment = true ∧ coveredByArticle12 .privateEmployer = false := by decide
+
+example : coveredByArticle12 .subdistrictOffice = true := rfl
+example : coveredByArticle12 .privateEmployer = false := rfl
+```
+
+</details>
+
+> 第十三条　公安派出所会同居民委员会，根据居民住宅区的实际情况，划分责任区，采取有效看护办法，预防刑事、治安案件的发生。
+
+[第 13 条 · 住宅区工作协作主体 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L231)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 住宅区工作协作主体。公安派出所会同居委会承担本条住宅区预防工作。 -/
+inductive Category13 where
+  | policeStation
+  | residentsCommittee
+  | propertyDeveloper
+
+def coveredByArticle13 : Category13 → Bool
+  | .policeStation => true
+  | .residentsCommittee => true
+  | .propertyDeveloper => false
+
+theorem article13CoversListedCases : coveredByArticle13 .policeStation = true ∧ coveredByArticle13 .residentsCommittee = true ∧ coveredByArticle13 .propertyDeveloper = false := by decide
+
+example : coveredByArticle13 .policeStation = true := rfl
+example : coveredByArticle13 .propertyDeveloper = false := rfl
+```
+
+</details>
+
 > 第十四条　街道办事处、乡镇人民政府要建立健全人民调解组织，充分发挥人民调解组织的作用。
 > 基层人民法院要加强对人民调解组织的业务指导。
 
@@ -3315,6 +3824,179 @@ example : fulfillsMediationDuty .basicCourt true true false = false := rfl
 
 </details>
 
+> 第十五条　加强治安防范，建立、健全防范网络：
+> （一）公安机关负责主要街道巡逻和重点公共场所的治安保卫工作；
+> （二）街道办事处组织管区内的治安防范工作，并配合公安派出所加强街巷巡逻；
+> （三）居民委员会应配合公安派出所，组织居民区（院）的治安防范工作；
+> （四）村民委员会配合公安派出所组织本村的治安防范工作。
+
+[第 15 条 · 社区组织分工 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L251)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社区组织分工。街道办事处、居委会和村委会分别组织管区、居民区和本村的治安防范工作。 -/
+inductive Category15 where
+  | officeJurisdiction
+  | committeeResidentialArea
+  | committeeVillage
+  | committeeOtherVillage
+
+def coveredByArticle15 : Category15 → Bool
+  | .officeJurisdiction => true
+  | .committeeResidentialArea => true
+  | .committeeVillage => true
+  | .committeeOtherVillage => false
+
+theorem article15CoversListedCases : coveredByArticle15 .officeJurisdiction = true ∧ coveredByArticle15 .committeeResidentialArea = true ∧ coveredByArticle15 .committeeVillage = true ∧ coveredByArticle15 .committeeOtherVillage = false := by decide
+
+example : coveredByArticle15 .officeJurisdiction = true := rfl
+example : coveredByArticle15 .committeeOtherVillage = false := rfl
+```
+
+</details>
+
+> 第十六条　宾馆、饭店、舞厅、旅游点、放像馆、影剧院、商场、火车站、汽车站、民航机场等公共场所，都要配备专职、兼职保卫人员或者保安服务人员，维护社会治安和公共秩序。
+
+[第 16 条 · 公共场所人员选项 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L277)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共场所人员选项。条文列举的公共场所应配备专职或兼职保卫人员，或者保安服务人员。 -/
+inductive Category16 where
+  | fullTimeSecurityStaff
+  | partTimeSecurityStaff
+  | securityServiceStaff
+  | ordinaryCustomer
+
+def coveredByArticle16 : Category16 → Bool
+  | .fullTimeSecurityStaff => true
+  | .partTimeSecurityStaff => true
+  | .securityServiceStaff => true
+  | .ordinaryCustomer => false
+
+theorem article16CoversListedCases : coveredByArticle16 .fullTimeSecurityStaff = true ∧ coveredByArticle16 .partTimeSecurityStaff = true ∧ coveredByArticle16 .securityServiceStaff = true ∧ coveredByArticle16 .ordinaryCustomer = false := by decide
+
+example : coveredByArticle16 .fullTimeSecurityStaff = true := rfl
+example : coveredByArticle16 .ordinaryCustomer = false := rfl
+```
+
+</details>
+
+> 第十七条　商业网点集中的街道、集贸市场、大型商场等地域，由公安部门负责、工商、税务、物价、标准计量、卫生防疫、城管等部门参加，组成联防组织，共同维护市场秩序。
+
+[第 17 条 · 协调分工 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L299)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 协调分工。市场秩序协调由公安负责，工商、税务、物价、标准计量、卫生防疫和城管等部门参加。 -/
+inductive Category17 where
+  | publicSecurityLead
+  | commerceParticipant
+  | taxParticipant
+  | priceParticipant
+  | metrologyParticipant
+  | publicHealthParticipant
+  | urbanManagementParticipant
+  | publicHealthLead
+
+def coveredByArticle17 : Category17 → Bool
+  | .publicSecurityLead => true
+  | .commerceParticipant => true
+  | .taxParticipant => true
+  | .priceParticipant => true
+  | .metrologyParticipant => true
+  | .publicHealthParticipant => true
+  | .urbanManagementParticipant => true
+  | .publicHealthLead => false
+
+theorem article17CoversListedCases : coveredByArticle17 .publicSecurityLead = true ∧ coveredByArticle17 .commerceParticipant = true ∧ coveredByArticle17 .taxParticipant = true ∧ coveredByArticle17 .priceParticipant = true ∧ coveredByArticle17 .metrologyParticipant = true ∧ coveredByArticle17 .publicHealthParticipant = true ∧ coveredByArticle17 .urbanManagementParticipant = true ∧ coveredByArticle17 .publicHealthLead = false := by decide
+
+example : coveredByArticle17 .publicSecurityLead = true := rfl
+example : coveredByArticle17 .publicHealthLead = false := rfl
+```
+
+</details>
+
+> 第十九条　加强单位内部治安保卫工作，确保公共财产安全和生产经营活动的正常进行：
+> （一）坚持门卫、值班、夜间巡逻制度；
+> （二）严格执行枪支弹药和管制刀具的管理制度；
+> （三）严格执行易燃、易爆、剧毒、放射源等危险物品的生产、贮存、运输、使用、保管、销售的有关管理规定；
+> （四）严格执行现金、票证的管理、使用规定；
+> （五）严格执行稀有金属材料、贵重非金属材料及其产品的管理制度；
+> （六）严格执行国家文物管理制度；
+> （七）严格执行废旧金属收购管理制度；
+> （八）财政、金融、保险等部门要加强护卫力量，要害部位应安装安全技术防范设施；
+> （九）配备设置相应的消防器材、设备和设施，消除火险隐患，预防火灾事故的发生；
+> （十）加强职工思想政治工作，调解内部纠纷，化解内部矛盾，预防违法犯罪。
+
+[第 19 条 · 单位内部民事管理 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L329)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位内部民事管理。单位应遵守现金票证、稀有金属及贵重非金属材料及产品、文物和废旧金属收购管理规定，并开展职工思想政治工作及内部纠纷调解。 -/
+inductive Category19 where
+  | cashAndVouchers
+  | rareAndValuableMaterials
+  | culturalRelics
+  | scrapMetalPurchasing
+  | staffEducation
+  | internalDisputeMediation
+  | consumerProductPricing
+
+def coveredByArticle19 : Category19 → Bool
+  | .cashAndVouchers => true
+  | .rareAndValuableMaterials => true
+  | .culturalRelics => true
+  | .scrapMetalPurchasing => true
+  | .staffEducation => true
+  | .internalDisputeMediation => true
+  | .consumerProductPricing => false
+
+theorem article19CoversListedCases : coveredByArticle19 .cashAndVouchers = true ∧ coveredByArticle19 .rareAndValuableMaterials = true ∧ coveredByArticle19 .culturalRelics = true ∧ coveredByArticle19 .scrapMetalPurchasing = true ∧ coveredByArticle19 .staffEducation = true ∧ coveredByArticle19 .internalDisputeMediation = true ∧ coveredByArticle19 .consumerProductPricing = false := by decide
+
+example : coveredByArticle19 .cashAndVouchers = true := rfl
+example : coveredByArticle19 .consumerProductPricing = false := rfl
+```
+
+</details>
+
+> 第二十三条　报纸、广播、电视等新闻部门，要及时宣传报道勇于同违法犯罪分子作斗争和维护社会治安的先进人物的事迹。
+
+[第 23 条 · 及时报道责任 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L367)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 及时报道责任。新闻部门应及时报道勇于与违法犯罪分子作斗争和维护社会治安的先进人物事迹。 -/
+inductive Category23 where
+  | newspaper
+  | radio
+  | television
+  | privateDiary
+
+def coveredByArticle23 : Category23 → Bool
+  | .newspaper => true
+  | .radio => true
+  | .television => true
+  | .privateDiary => false
+
+theorem article23CoversListedCases : coveredByArticle23 .newspaper = true ∧ coveredByArticle23 .radio = true ∧ coveredByArticle23 .television = true ∧ coveredByArticle23 .privateDiary = false := by decide
+
+example : coveredByArticle23 .newspaper = true := rfl
+example : coveredByArticle23 .privateDiary = false := rfl
+```
+
+</details>
+
 > 第二十五条　执法机关人员，必须严格依法办事，不得徇私舞弊，要各司其职，相互配合，保护公民合法权益，维护社会治安。
 
 [第 25 条 · 依法履职、协作与公民权益保护 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L34)
@@ -3334,6 +4016,58 @@ theorem favoritismDefeatsDuties (lawful assigned cooperation rights : Bool) :
 
 example : fulfillsSelectedOfficialDuties true false true true true = true := rfl
 example : fulfillsSelectedOfficialDuties true false true true false = false := rfl
+```
+
+</details>
+
+> 第二十七条　对与违法犯罪分子作斗争受伤的公民，各医疗单位必须积极抢救治疗。
+
+[第 27 条 · 医疗单位的救助义务 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L389)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 医疗单位的救助义务。医疗单位应积极救助治疗因与违法犯罪分子作斗争而受伤的公民。 -/
+def article27Duty (medicalUnit citizen injured dueToIntervention : Bool) : Bool :=
+  medicalUnit && citizen && injured && dueToIntervention
+
+theorem article27RequiresCausalInjury (unit citizen injury cause : Bool)
+    (duty : article27Duty unit citizen injury cause = true) :
+    injury = true ∧ cause = true := by
+  cases unit <;> cases citizen <;> cases injury <;> cases cause <;> simp_all [article27Duty]
+
+example : article27Duty true true true true = true := rfl
+example : article27Duty true true true false = false := rfl
+```
+
+</details>
+
+> 第二十八条　对见义勇为受伤致残的公民，各级人民政府及有关部门根据致残程度和有关规定，妥善解决其工作、医疗和生活等问题。
+
+[第 28 条 · 致残后的政府协调事项 · 查看 Lean 形式化](呼和浩特市社会治安综合治理条例.lean#L405)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 致残后的政府协调事项。各级政府及有关部门依致残程度和有关规定妥善解决见义勇为致残公民的工作、医疗、生活等问题。 -/
+inductive Category28 where
+  | work
+  | medicalCare
+  | dailyLiving
+  | propertyTransfer
+
+def coveredByArticle28 : Category28 → Bool
+  | .work => true
+  | .medicalCare => true
+  | .dailyLiving => true
+  | .propertyTransfer => false
+
+theorem article28CoversListedCases : coveredByArticle28 .work = true ∧ coveredByArticle28 .medicalCare = true ∧ coveredByArticle28 .dailyLiving = true ∧ coveredByArticle28 .propertyTransfer = false := by decide
+
+example : coveredByArticle28 .work = true := rfl
+example : coveredByArticle28 .propertyTransfer = false := rfl
 ```
 
 </details>
@@ -3668,6 +4402,45 @@ example : followsExistingPenalty false true = false := by
 
 索引公布日 2023-06-07，施行日 2023-07-01。
 
+> 第二条　街道办事处是区人民政府的派出机关，在辖区内承担公共服务、公共管理、公共安全等工作，依法履行综合管理、统筹协调、应急处置和行政执法等职责，反映居民的意见和要求。
+
+[第 2 条 · 机构性质及职责 · 查看 Lean 形式化](呼和浩特市街道办事处工作条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 机构性质及职责。街道办事处为区政府派出机关，在辖区内承担公共服务、管理、安全等工作，依法履行综合管理、统筹协调、应急处置、行政执法等职责，反映居民意见要求。 -/
+inductive Category2 where
+  | publicServices
+  | publicAdministration
+  | publicSafety
+  | generalManagement
+  | coordination
+  | emergencyResponse
+  | administrativeEnforcement
+  | representingResidentViews
+  | judicialAdjudication
+
+def coveredByArticle2 : Category2 → Bool
+  | .publicServices => true
+  | .publicAdministration => true
+  | .publicSafety => true
+  | .generalManagement => true
+  | .coordination => true
+  | .emergencyResponse => true
+  | .administrativeEnforcement => true
+  | .representingResidentViews => true
+  | .judicialAdjudication => false
+
+theorem article2CoversListedCases : coveredByArticle2 .publicServices = true ∧ coveredByArticle2 .publicAdministration = true ∧ coveredByArticle2 .publicSafety = true ∧ coveredByArticle2 .generalManagement = true ∧ coveredByArticle2 .coordination = true ∧ coveredByArticle2 .emergencyResponse = true ∧ coveredByArticle2 .administrativeEnforcement = true ∧ coveredByArticle2 .representingResidentViews = true ∧ coveredByArticle2 .judicialAdjudication = false := by decide
+
+example : coveredByArticle2 .publicServices = true := rfl
+example : coveredByArticle2 .judicialAdjudication = false := rfl
+```
+
+</details>
+
 > 第三十条　街道办事处应当统筹协调驻区单位向居民有序开放文化、体育、生活、养老助残等服务资源，参与社区服务、环境治理、社会治安综合治理等活动；驻区单位应当予以支持。
 
 [第 30 条 · 驻区单位服务资源开放的统筹协调 · 查看 Lean 形式化](呼和浩特市街道办事处工作条例.lean#L11)
@@ -3915,7 +4688,7 @@ example : innovationServiceInScope true false .nonprofessional = false := by dec
 | [呼和浩特市中心城区环城水带保护条例](原文/呼和浩特市中心城区环城水带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191504445019192b8d3a90ee6) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](呼和浩特市中心城区环城水带保护条例.lean#L11) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 组织开展活动](条文补录1701.lean#L12) · [第 7 条 · 权利行使对象核对](条文补录2901.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 9 条 · 规定要求核对](条文补录1401.lean#L13) · [第 10 条 · 条件义务](条文补录401.lean#L28) · [第 11 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [12](呼和浩特市中心城区环城水带保护条例.lean#L36) · [第 13 条 · 阶段义务](条文补录501.lean#L15) · [第 14 条 · 分句条件禁止](条文补录601.lean#L14) · [第 15 条 · 及时办理](条文补录1201.lean#L13) · [第 16 条 · 义务](行为规范001.lean#L154) · [第 17 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 18 条 · 标准规范核对](条文补录1401.lean#L26) · [第 19 条 · 条件义务](条文补录401.lean#L41) · [第 20 条 · 规定要求核对](条文补录1401.lean#L39) · [第 21 条 · 禁止行为](条文补录001.lean#L14) · [第 22 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 罚款区间](条文补录001.lean#L38) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 27 条 · 施行日](条文补录001.lean#L52) |
 | [呼和浩特市人民代表大会代表工作条例](原文/呼和浩特市人民代表大会代表工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191b5823169278c) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 3 条 · 为字限定与同案行为核对](条文补录8101.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L161) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 6 条 · 清单义务适用](条文补录2001.lean#L13) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [8](呼和浩特市人民代表大会代表工作条例.lean#L11) · [第 9 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 10 条 · 职责清单中适用项目的记录](条文补录12801.lean#L29) · [第 11 条 · 所列节点之前的承办核对](条文补录10601.lean#L12) · [第 12 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 13 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 15 条 · 阶段义务](条文补录501.lean#L28) · [第 16 条 · 阶段义务](条文补录501.lean#L41) · [第 17 条 · 主体许可行为](条文补录901.lean#L12) · [第 18 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 19 条 · 主体许可行为](条文补录901.lean#L25) · [第 20 条 · 主体许可行为](条文补录901.lean#L38) · [第 21 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 22 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 24 条 · 监督主体与受监督对象](条文补录23201.lean#L8) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 28 条 · 条件许可行为](条文补录901.lean#L51) · [第 29 条 · 直接负责事项](条文补录801.lean#L26) · [第 31 条 · 义务](行为规范001.lean#L165) · [第 32 条 · 主体权利行使](条文补录901.lean#L64) · [第 33 条 · 数量上限](条文补录101.lean#L13) · [第 34 条 · 任一情形](条文补录001.lean#L65) · [第 35 条 · 列举情形之一](条文补录301.lean#L14) · [第 36 条 · 任一情形](条文补录001.lean#L84) · [第 37 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 38 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [39](呼和浩特市人民代表大会代表工作条例.lean#L25) · [第 40 条 · 当时授权分支核对](条文补录3701.lean#L12) · [第 41 条 · 及时办理](条文补录1201.lean#L26) · [第 42 条 · 条件与规范方向核对](条文补录14803.lean#L11) · [第 43 条 · 办理管理主体](条文补录2201.lean#L12) · [第 44 条 · 可选参照与事项核对](条文补录8501.lean#L11) · [第 45 条 · 施行日](条文补录14201.lean#L14) |
 | [呼和浩特市人民代表大会及其常务委员会立法条例](原文/呼和浩特市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301909154ac8e74e3) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 及时办理](条文补录1201.lean#L39) · [第 4 条 · 主语或事项与履行记录](条文补录14802.lean#L12) · [第 5 条 · 清单义务适用](条文补录2001.lean#L27) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L16) · [第 8 条 · 制定编制主体](条文补录2201.lean#L25) · [第 9 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 可选申请及提议](条文补录3101.lean#L40) · [第 11 条 · 会同职责核对](条文补录2801.lean#L26) · [第 12 条 · 阶段义务](条文补录501.lean#L54) · [第 13 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 14 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 16 条 · 制定文件](条文补录1601.lean#L25) · [第 17 条 · 可选行为及其限定核对](条文补录7601.lean#L28) · [第 18 条 · 分句条件义务](条文补录601.lean#L27) · [第 19 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 23 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 24 条 · 派员职责核对](条文补录2801.lean#L39) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 29 条 · 过半数](条文补录101.lean#L25) · [第 30 条 · 条件许可行为](条文补录901.lean#L77) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 32 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 33 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 34 条 · 日数提前量核对](条文补录3201.lean#L26) · [35](呼和浩特市人民代表大会及其常务委员会立法条例.lean#L11) · [第 36 条 · 派员职责核对](条文补录2801.lean#L52) · [第 37 条 · 邀请职责核对](条文补录2801.lean#L65) · [第 38 条 · 条件义务](条文补录401.lean#L67) · [第 39 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 40 条 · 报告报送要求](条文补录2401.lean#L11) · [第 41 条 · 数量下限](条文补录101.lean#L38) · [第 42 条 · 过半数](条文补录101.lean#L49) · [第 43 条 · 可选决策程序](条文补录3101.lean#L110) · [第 44 条 · 可选决策程序](条文补录3101.lean#L124) · [第 45 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 46 条 · 可选决策程序](条文补录3101.lean#L138) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 48 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 49 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 50 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 51 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 53 条 · 过半数](条文补录101.lean#L66) · [第 54 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 55 条 · 并列行为核对](条文补录2301.lean#L12) · [第 56 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [57](呼和浩特市人民代表大会及其常务委员会立法条例.lean#L27) · [第 58 条 · 义务](行为规范001.lean#L20) · [第 59 条 · 所列节点之后的承办核对](条文补录10601.lean#L29) · [第 60 条 · 可选行为逐份记录核对](条文补录9101.lean#L12) · [第 61 条 · 条件义务](条文补录401.lean#L80) · [第 62 条 · 决定审批主体](条文补录2201.lean#L38) · [第 63 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 64 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 65 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 66 条 · 文内指定范围与直接适用](条文补录21301.lean#L11) · [第 67 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 68 条 · 施行日](条文补录14201.lean#L31) |
-| [呼和浩特市人民代表大会常务委员会工作条例](原文/呼和浩特市人民代表大会常务委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701854248df5f0f94) | 57 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 8 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 10 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 12 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [13](呼和浩特市人民代表大会常务委员会工作条例.lean#L11) · [14](呼和浩特市人民代表大会常务委员会工作条例.lean#L28) · [第 15 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 16 条 · 按项核对审议与决定事项](条文补录9301.lean#L29) · [第 17 条 · 活动期间的办理记录](条文补录13601.lean#L10) · [第 18 条 · 活动期间的办理记录](条文补录13601.lean#L26) · [第 19 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 20 条 · 行使条件与完整事项](条文补录2101.lean#L38) · [第 21 条 · 立即办理](条文补录1201.lean#L52) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L152) · [第 23 条 · 条件许可行为](条文补录901.lean#L90) · [第 24 条 · 过半数](条文补录101.lean#L79) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 27 条 · 并列行为核对](条文补录2301.lean#L26) · [第 28 条 · 阶段义务](条文补录501.lean#L67) · [第 29 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 30 条 · 分句条件义务](条文补录601.lean#L40) · [第 31 条 · 报告报送要求](条文补录2401.lean#L24) · [第 32 条 · 过半数](条文补录101.lean#L92) · [第 33 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 34 条 · 指定承办关系与权限](条文补录21501.lean#L9) · [第 35 条 · 协同办理与事项范围](条文补录21501.lean#L31) · [第 37 条 · 可选委托、授权及邀请](条文补录3101.lean#L166) · [第 38 条 · 职责清单中适用项目的记录](条文补录12801.lean#L80) · [第 39 条 · 职责分配中的具体承办事项](条文补录21501.lean#L53) · [第 40 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 41 条 · 可选议事与提交程序](条文补录3101.lean#L180) · [第 42 条 · 机构定位的正向归入](条文补录21201.lean#L34) · [第 43 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [第 44 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 45 条 · 领导关系与事项归属](条文补录23201.lean#L29) · [第 47 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 48 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 49 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 50 条 · 义务](行为规范001.lean#L27) · [第 51 条 · 并列四项任务](条文补录1101.lean#L13) · [第 52 条 · 听取职责核对](条文补录2801.lean#L78) · [第 53 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 55 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 56 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 57 条 · 施行日](条文补录14201.lean#L48) |
+| [呼和浩特市人民代表大会常务委员会工作条例](原文/呼和浩特市人民代表大会常务委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701854248df5f0f94) | 57 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 8 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 10 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 11 条 · 机关与会议行为对应](条文补录29201.lean#L8) · [第 12 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [13](呼和浩特市人民代表大会常务委员会工作条例.lean#L11) · [14](呼和浩特市人民代表大会常务委员会工作条例.lean#L28) · [第 15 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 16 条 · 按项核对审议与决定事项](条文补录9301.lean#L29) · [第 17 条 · 活动期间的办理记录](条文补录13601.lean#L10) · [第 18 条 · 活动期间的办理记录](条文补录13601.lean#L26) · [第 19 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 20 条 · 行使条件与完整事项](条文补录2101.lean#L38) · [第 21 条 · 立即办理](条文补录1201.lean#L52) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L152) · [第 23 条 · 条件许可行为](条文补录901.lean#L90) · [第 24 条 · 过半数](条文补录101.lean#L79) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 27 条 · 并列行为核对](条文补录2301.lean#L26) · [第 28 条 · 阶段义务](条文补录501.lean#L67) · [第 29 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 30 条 · 分句条件义务](条文补录601.lean#L40) · [第 31 条 · 报告报送要求](条文补录2401.lean#L24) · [第 32 条 · 过半数](条文补录101.lean#L92) · [第 33 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 34 条 · 指定承办关系与权限](条文补录21501.lean#L9) · [第 35 条 · 协同办理与事项范围](条文补录21501.lean#L31) · [第 37 条 · 可选委托、授权及邀请](条文补录3101.lean#L166) · [第 38 条 · 职责清单中适用项目的记录](条文补录12801.lean#L80) · [第 39 条 · 职责分配中的具体承办事项](条文补录21501.lean#L53) · [第 40 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 41 条 · 可选议事与提交程序](条文补录3101.lean#L180) · [第 42 条 · 机构定位的正向归入](条文补录21201.lean#L34) · [第 43 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [第 44 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 45 条 · 领导关系与事项归属](条文补录23201.lean#L29) · [第 47 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 48 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 49 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 50 条 · 义务](行为规范001.lean#L27) · [第 51 条 · 并列四项任务](条文补录1101.lean#L13) · [第 52 条 · 听取职责核对](条文补录2801.lean#L78) · [第 53 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 55 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 56 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 57 条 · 施行日](条文补录14201.lean#L48) |
 | [呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定](原文/呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f51f2093514ee) | 15 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 5 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 6 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 7 条 · 可选程序对象核对](条文补录2901.lean#L68) · [8](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11) · [9](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L32) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 11 条 · 条件许可行为](条文补录901.lean#L103) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [13](呼和浩特市人民代表大会常务委员会讨论决定重大事项的规定.lean#L53) · [第 14 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 15 条 · 施行日](条文补录14201.lean#L65) |
 | [呼和浩特市人民代表大会常务委员会议事规则](原文/呼和浩特市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f51ef26ed7062) | 39 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L12) · [第 2 条 · 义务](行为规范001.lean#L34) · [第 3 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L38) · [第 5 条 · 决定审批主体](条文补录2201.lean#L51) · [第 6 条 · 过半数](条文补录101.lean#L105) · [第 7 条 · 制定编制主体](条文补录2201.lean#L64) · [第 8 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 10 条 · 及时办理](条文补录1201.lean#L65) · [第 11 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 12 条 · 及时办理](条文补录1201.lean#L78) · [13](呼和浩特市人民代表大会常务委员会议事规则.lean#L11) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L82) · [16](呼和浩特市人民代表大会常务委员会议事规则.lean#L27) · [第 17 条 · 附件内容核对](条文补录3001.lean#L25) · [第 18 条 · 阶段义务](条文补录501.lean#L80) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L194) · [第 20 条 · 议程及表决前阶段核对](条文补录5101.lean#L26) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 22 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 23 条 · 可选组织及规划](条文补录3101.lean#L208) · [第 24 条 · 条件许可行为](条文补录901.lean#L116) · [第 25 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 26 条 · 选项中的两项关联记录](条文补录11901.lean#L12) · [第 27 条 · 及时办理](条文补录1201.lean#L91) · [第 28 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 29 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 30 条 · 分句条件义务](条文补录601.lean#L53) · [第 31 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 32 条 · 撤回后终止审议或质询](条文补录18601.lean#L26) · [第 33 条 · 代表发言表决范围](条文补录18601.lean#L44) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 35 条 · 过半数](条文补录101.lean#L121) · [第 36 条 · 修正案优先表决](条文补录18601.lean#L61) · [第 37 条 · 投票表决方式与适用事项](条文补录23101.lean#L8) · [第 38 条 · 适用语境与选择办理](条文补录13801.lean#L28) · [第 39 条 · 施行日](条文补录14201.lean#L79) |
 | [呼和浩特市人民代表大会议事规则](原文/呼和浩特市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bc9bbbe25258) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 4 条 · 工作措施与目标分列核对](条文补录14203.lean#L12) · [第 5 条 · 决定审批主体](条文补录2201.lean#L77) · [第 6 条 · 办理程度核对](条文补录2501.lean#L26) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 8 条 · 按项核对审议与决定事项](条文补录9301.lean#L80) · [第 9 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 10 条 · 可选行为记录](条文补录9901.lean#L12) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 12 条 · 比例下限](条文补录101.lean#L136) · [第 13 条 · 按项核对列明工作](条文补录9301.lean#L97) · [第 14 条 · 可选行为记录](条文补录9901.lean#L31) · [第 15 条 · 可选行为记录](条文补录9901.lean#L50) · [第 16 条 · 过半数](条文补录101.lean#L151) · [第 17 条 · 备选经办方的同案记录](条文补录12401.lean#L42) · [第 18 条 · 按项核对审议与决定事项](条文补录9301.lean#L114) · [第 19 条 · 报告报送要求](条文补录2401.lean#L37) · [第 20 条 · 过半数](条文补录101.lean#L165) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 22 条 · 实际情况和需要核对](条文补录7401.lean#L26) · [第 23 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 26 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [27](呼和浩特市人民代表大会议事规则.lean#L11) · [第 28 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 29 条 · 组织实施主体](条文补录2201.lean#L90) · [第 30 条 · 过半数](条文补录101.lean#L179) · [31](呼和浩特市人民代表大会议事规则.lean#L35) · [第 32 条 · 可选委托、授权及邀请](条文补录3101.lean#L222) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 34 条 · 议程及表决前阶段核对](条文补录5101.lean#L68) · [第 35 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 36 条 · 义务](行为规范001.lean#L172) · [第 37 条 · 报告报送要求](条文补录2401.lean#L50) · [第 38 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 39 条 · 决定审批主体](条文补录2201.lean#L103) · [第 40 条 · 阶段义务](条文补录501.lean#L93) · [第 41 条 · 报告报送要求](条文补录2401.lean#L63) · [第 42 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 43 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 44 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 45 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 46 条 · 数量下限](条文补录101.lean#L195) · [第 47 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 48 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 49 条 · 可选程序对象核对](条文补录2901.lean#L96) · [第 50 条 · 备案报送路径与载明机关](条文补录7801.lean#L25) · [第 51 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 52 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 53 条 · 明示记载内容核对](条文补录3001.lean#L77) · [第 54 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 55 条 · 可选行为记录](条文补录9901.lean#L69) · [第 56 条 · 主体许可行为](条文补录901.lean#L129) · [第 57 条 · 条件义务](条文补录401.lean#L93) · [第 58 条 · 义务](行为规范001.lean#L176) · [第 59 条 · 特定发言或表决不受追究](条文补录23201.lean#L50) · [第 60 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 61 条 · 可选行为记录](条文补录9901.lean#L88) · [第 62 条 · 过半数](条文补录101.lean#L212) · [第 63 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 64 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 65 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 66 条 · 及时办理](条文补录1201.lean#L104) · [第 67 条 · 施行日](条文补录001.lean#L104) |
@@ -3927,7 +4700,7 @@ example : innovationServiceInScope true false .nonprofessional = false := by dec
 | [呼和浩特市再生水利用管理条例](原文/呼和浩特市再生水利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a2d7212e9264d) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L89) · [3](呼和浩特市再生水利用管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 6 条 · 并列五项任务](条文补录1101.lean#L91) · [第 7 条 · 义务](行为规范001.lean#L224) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 10 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 11 条 · 阶段义务](条文补录501.lean#L132) · [第 12 条 · 分句条件义务](条文补录601.lean#L131) · [第 13 条 · 条件义务](条文补录401.lean#L132) · [第 14 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 15 条 · 提前量](条文补录101.lean#L254) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 17 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 18 条 · 条件义务](条文补录401.lean#L145) · [第 19 条 · 分项义务](条文补录301.lean#L105) · [第 20 条 · 禁止行为](条文补录001.lean#L343) · [第 21 条 · 任一情形](条文补录001.lean#L362) · [第 22 条 · 罚款区间](条文补录001.lean#L378) · [第 23 条 · 罚款区间](数值规则.lean#L52) · [第 24 条 · 罚款区间](条文补录001.lean#L391) · [第 25 条 · 罚款区间](条文补录001.lean#L404) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 27 条 · 施行日](条文补录14201.lean#L141) |
 | [呼和浩特市博物馆发展促进条例](原文/呼和浩特市博物馆发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190914495cb0448) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L125) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 义务](行为规范001.lean#L231) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 8 条 · 统筹职责核对](条文补录2801.lean#L117) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 11 条 · 标准规范核对](条文补录1401.lean#L78) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 13 条 · 义务](行为规范001.lean#L235) · [第 14 条 · 并列依据核对](条文补录2301.lean#L54) · [第 15 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 16 条 · 推动职责核对](条文补录2801.lean#L130) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 18 条 · 并列两项任务](条文补录1101.lean#L104) · [第 19 条 · 义务](行为规范001.lean#L239) · [第 20 条 · 纳入或列入事项](条文补录1601.lean#L64) · [21](呼和浩特市博物馆发展促进条例.lean#L11) · [第 22 条 · 文书及材料核对](条文补录3001.lean#L90) · [第 23 条 · 条件义务](条文补录401.lean#L158) · [第 24 条 · 可选行为记录](条文补录9901.lean#L164) · [第 25 条 · 可选手段及所属事项核对](条文补录9001.lean#L26) · [第 26 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 29 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 30 条 · 鼓励事项](条文补录1501.lean#L68) · [第 31 条 · 并列四项任务](条文补录1101.lean#L117) · [第 32 条 · 对字限定与同案行为核对](条文补录8101.lean#L86) · [第 33 条 · 对字限定与同案行为核对](条文补录8101.lean#L101) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 35 条 · 并列三项任务](条文补录1101.lean#L130) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 38 条 · 组织及个人监督权核对](条文补录4001.lean#L11) · [第 39 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 40 条 · 组织职责核对](条文补录2801.lean#L143) · [第 41 条 · 加强工作](条文补录1701.lean#L64) · [第 42 条 · 义务](行为规范001.lean#L243) · [第 43 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 45 条 · 施行日](条文补录001.lean#L419) |
 | [呼和浩特市古树名木保护条例](原文/呼和浩特市古树名木保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed8d0951f2297) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 6 条 · 并列四项任务](条文补录1101.lean#L143) · [第 7 条 · 分句条件义务](条文补录601.lean#L144) · [第 8 条 · 鼓励事项](条文补录1501.lean#L82) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 10 条 · 及时办理](条文补录1201.lean#L143) · [第 11 条 · 按项核对办理规定](条文补录9301.lean#L165) · [第 12 条 · 义务](行为规范001.lean#L250) · [第 13 条 · 义务](行为规范001.lean#L254) · [第 14 条 · 日数余量](条文补录001.lean#L432) · [第 15 条 · 义务](行为规范001.lean#L258) · [第 16 条 · 义务](行为规范001.lean#L262) · [第 17 条 · 及时办理](条文补录1201.lean#L156) · [第 18 条 · 义务](行为规范001.lean#L266) · [第 19 条 · 普遍禁止](条文补录701.lean#L53) · [20](呼和浩特市古树名木保护条例.lean#L11) · [第 21 条 · 禁止行为](条文补录001.lean#L456) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 23 条 · 义务](行为规范001.lean#L270) · [第 24 条 · 期限余量](数值规则.lean#L65) · [第 25 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 26 条 · 罚款区间](条文补录001.lean#L475) · [第 27 条 · 罚款区间](条文补录001.lean#L488) · [第 28 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 29 条 · 施行日](条文补录14201.lean#L155) |
-| [呼和浩特市国防教育条例](原文/呼和浩特市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e5c4671be) | 26 | [1](呼和浩特市国防教育条例.lean#L11) · [2](呼和浩特市国防教育条例.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [6](呼和浩特市国防教育条例.lean#L41) · [第 9 条 · 数量下限](条文补录101.lean#L265) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 11 条 · 义务](行为规范001.lean#L45) · [第 13 条 · 义务](行为规范001.lean#L49) · [第 15 条 · 义务](行为规范001.lean#L53) · [第 16 条 · 主体许可行为](条文补录901.lean#L168) · [第 17 条 · 义务](行为规范001.lean#L57) · [18](呼和浩特市国防教育条例.lean#L61) · [第 19 条 · 义务](行为规范001.lean#L61) · [第 20 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [21](呼和浩特市国防教育条例.lean#L75) · [第 23 条 · 义务](行为规范001.lean#L65) · [24](呼和浩特市国防教育条例.lean#L90) · [25](呼和浩特市国防教育条例.lean#L105) · [26](呼和浩特市国防教育条例.lean#L123) |
+| [呼和浩特市国防教育条例](原文/呼和浩特市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e5c4671be) | 26 | [1](呼和浩特市国防教育条例.lean#L11) · [2](呼和浩特市国防教育条例.lean#L26) · [3](呼和浩特市国防教育条例.lean#L147) · [4](呼和浩特市国防教育条例.lean#L173) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [6](呼和浩特市国防教育条例.lean#L41) · [7](呼和浩特市国防教育条例.lean#L195) · [8](呼和浩特市国防教育条例.lean#L232) · [第 9 条 · 数量下限](条文补录101.lean#L265) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 11 条 · 义务](行为规范001.lean#L45) · [12](呼和浩特市国防教育条例.lean#L263) · [第 13 条 · 义务](行为规范001.lean#L49) · [14](呼和浩特市国防教育条例.lean#L283) · [第 15 条 · 义务](行为规范001.lean#L53) · [第 16 条 · 主体许可行为](条文补录901.lean#L168) · [第 17 条 · 义务](行为规范001.lean#L57) · [18](呼和浩特市国防教育条例.lean#L61) · [第 19 条 · 义务](行为规范001.lean#L61) · [第 20 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [21](呼和浩特市国防教育条例.lean#L75) · [22](呼和浩特市国防教育条例.lean#L303) · [第 23 条 · 义务](行为规范001.lean#L65) · [24](呼和浩特市国防教育条例.lean#L90) · [25](呼和浩特市国防教育条例.lean#L105) · [26](呼和浩特市国防教育条例.lean#L123) |
 | [呼和浩特市地名管理条例](原文/呼和浩特市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f93c5268159e7) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L113) · [第 4 条 · 条件义务](条文补录401.lean#L171) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 义务](行为规范001.lean#L277) · [第 7 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 8 条 · 义务](行为规范001.lean#L281) · [第 9 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [11](呼和浩特市地名管理条例.lean#L11) · [第 12 条 · 期限余量](数值规则.lean#L78) · [第 13 条 · 日数余量](条文补录001.lean#L502) · [第 14 条 · 授权范围和办理记录](条文补录10901.lean#L80) · [第 15 条 · 符合要求核对](条文补录3801.lean#L12) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 17 条 · 规定要求核对](条文补录1401.lean#L91) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 22 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 23 条 · 规定要求核对](条文补录1401.lean#L104) · [24](呼和浩特市地名管理条例.lean#L37) · [第 25 条 · 禁止](行为规范001.lean#L285) · [第 26 条 · 任一情形](条文补录001.lean#L517) · [第 27 条 · 工作日数余量](条文补录001.lean#L534) · [第 28 条 · 鼓励事项](条文补录1501.lean#L110) · [第 29 条 · 义务](行为规范001.lean#L289) · [第 30 条 · 条件义务](条文补录401.lean#L184) · [第 31 条 · 罚款区间](条文补录001.lean#L547) · [第 32 条 · 限期指令核对](条文补录2601.lean#L26) · [第 33 条 · 倍数罚款](条文补录101.lean#L276) · [第 34 条 · 罚款区间](条文补录001.lean#L560) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 36 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 37 条 · 施行日](条文补录14201.lean#L169) |
 | [呼和浩特市城乡规划条例](原文/呼和浩特市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f751dd2d103fc) | 76 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 3 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 4 条 · 各级职责](条文补录701.lean#L66) · [第 5 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 7 条 · 并列三项任务](条文补录1101.lean#L156) · [第 8 条 · 直接负责事项](条文补录801.lean#L161) · [9](呼和浩特市城乡规划条例.lean#L11) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 11 条 · 事前履责分支核对](条文补录3701.lean#L110) · [第 12 条 · 阶段义务](条文补录501.lean#L145) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L199) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 15 条 · 分项义务](条文补录301.lean#L142) · [第 16 条 · 可选组织及规划](条文补录3101.lean#L250) · [第 17 条 · 阶段义务](条文补录501.lean#L158) · [第 18 条 · 阶段义务](条文补录501.lean#L171) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 20 条 · 数量下限](条文补录101.lean#L290) · [第 21 条 · 义务](行为规范001.lean#L296) · [22](呼和浩特市城乡规划条例.lean#L31) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 24 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 26 条 · 公示公开要求](条文补录2401.lean#L89) · [第 27 条 · 条件义务](条文补录401.lean#L197) · [第 28 条 · 义务](行为规范001.lean#L300) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 30 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 31 条 · 如实提供](条文补录1201.lean#L182) · [第 32 条 · 事前履责分支核对](条文补录3701.lean#L124) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 34 条 · 数量上限](条文补录101.lean#L302) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 36 条 · 数量上限](条文补录101.lean#L313) · [第 37 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 38 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 39 条 · 数量上限](条文补录101.lean#L327) · [第 40 条 · 条件许可行为](条文补录901.lean#L181) · [第 41 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 42 条 · 数量上限](条文补录101.lean#L339) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 44 条 · 阶段义务](条文补录501.lean#L184) · [第 45 条 · 数量下限](条文补录101.lean#L350) · [第 46 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 47 条 · 阶段义务](条文补录501.lean#L197) · [第 48 条 · 向字限定与同案行为核对](条文补录8101.lean#L116) · [第 49 条 · 阶段义务](条文补录501.lean#L210) · [第 50 条 · 数量上限](条文补录101.lean#L362) · [第 51 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 52 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 53 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 54 条 · 两项禁止](条文补录601.lean#L157) · [第 55 条 · 条件义务](条文补录401.lean#L210) · [第 56 条 · 并列行为核对](条文补录2301.lean#L68) · [第 57 条 · 条件义务](条文补录401.lean#L223) · [第 58 条 · 任一情形](条文补录001.lean#L573) · [第 59 条 · 按项核对办理要求](条文补录9301.lean#L216) · [第 60 条 · 分句条件义务](条文补录601.lean#L170) · [第 61 条 · 义务](行为规范001.lean#L304) · [第 62 条 · 义务](行为规范001.lean#L308) · [第 63 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 64 条 · 义务与禁止](条文补录601.lean#L183) · [第 65 条 · 阶段义务](条文补录501.lean#L223) · [第 66 条 · 并列公开核对](条文补录2301.lean#L82) · [第 67 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 68 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 69 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 70 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 71 条 · 条件义务](条文补录401.lean#L236) · [第 72 条 · 罚款区间](数值规则.lean#L92) · [第 73 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 74 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 75 条 · 主体许可行为](条文补录901.lean#L194) · [第 76 条 · 施行日](条文补录14201.lean#L183) |
 | [呼和浩特市城市中小学幼儿园规划建设条例](原文/呼和浩特市城市中小学幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d99878a017db836458c5557) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 列明范围的单向归入](条文补录19401.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 4 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 5 条 · 适应关系核对](条文补录2701.lean#L51) · [6](呼和浩特市城市中小学幼儿园规划建设条例.lean#L11) · [第 7 条 · 阶段义务](条文补录501.lean#L236) · [第 8 条 · 清单义务适用](条文补录2001.lean#L83) · [9](呼和浩特市城市中小学幼儿园规划建设条例.lean#L27) · [第 10 条 · 当时履责分支核对](条文补录3701.lean#L138) · [第 11 条 · 办理管理主体](条文补录2201.lean#L129) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [14](呼和浩特市城市中小学幼儿园规划建设条例.lean#L62) · [第 15 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 17 条 · 限期指令核对](条文补录2601.lean#L40) · [第 18 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 21 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 23 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 24 条 · 可选事项正反记录核对](条文补录9701.lean#L252) · [第 25 条 · 施行日](条文补录14201.lean#L197) |
@@ -3941,7 +4714,7 @@ example : innovationServiceInScope true false .nonprofessional = false := by dec
 | [呼和浩特市基本菜田保护条例](原文/呼和浩特市基本菜田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282dd8b6712c) | 31 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L333) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 义务](行为规范001.lean#L476) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 6 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 8 条 · 当时履责分支核对](条文补录3701.lean#L194) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 11 条 · 分句条件义务](条文补录601.lean#L326) · [第 12 条 · 义务](行为规范001.lean#L480) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 15 条 · 义务](行为规范001.lean#L484) · [第 16 条 · 条件义务](条文补录401.lean#L418) · [第 17 条 · 完整前件与排除分支](条文补录13201.lean#L11) · [第 18 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [19](呼和浩特市基本菜田保护条例.lean#L11) · [第 20 条 · 依法办理主体核对](条文补录5501.lean#L26) · [21](呼和浩特市基本菜田保护条例.lean#L36) · [第 22 条 · 责令事项核对](条文补录2601.lean#L82) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 24 条 · 明示途径核对](条文补录2701.lean#L103) · [第 25 条 · 罚款上限](条文补录101.lean#L453) · [第 26 条 · 明列经办方与办理记录](条文补录12401.lean#L72) · [第 27 条 · 赔偿和致损归属核对](条文补录13701.lean#L227) · [第 28 条 · 罚款区间](数值规则.lean#L201) · [第 29 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 30 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 31 条 · 施行日](条文补录14201.lean#L295) |
 | [呼和浩特市大气污染防治条例](原文/呼和浩特市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056bd2ae53327) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L349) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 5 条 · 公示公开要求](条文补录2401.lean#L128) · [第 6 条 · 职责分工事项](条文补录801.lean#L251) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L491) · [第 10 条 · 及时办理](条文补录1201.lean#L234) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 12 条 · 分句条件义务](条文补录601.lean#L352) · [第 13 条 · 主体权利行使](条文补录901.lean#L220) · [第 14 条 · 层级职责核对](条文补录4701.lean#L73) · [第 15 条 · 义务](行为规范001.lean#L495) · [第 16 条 · 办理程度核对](条文补录2501.lean#L182) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 18 条 · 义务](行为规范001.lean#L499) · [第 19 条 · 义务](行为规范001.lean#L503) · [第 20 条 · 普遍禁止](条文补录701.lean#L79) · [第 21 条 · 主体许可行为](条文补录901.lean#L233) · [第 22 条 · 并列行为核对](条文补录2301.lean#L180) · [第 23 条 · 分句条件禁止](条文补录601.lean#L365) · [第 24 条 · 鼓励事项](条文补录1501.lean#L152) · [第 25 条 · 义务](行为规范001.lean#L507) · [第 26 条 · 分句条件义务](条文补录601.lean#L378) · [第 27 条 · 义务](行为规范001.lean#L511) · [第 28 条 · 义务](行为规范001.lean#L515) · [第 29 条 · 数量下限](条文补录101.lean#L464) · [30](呼和浩特市大气污染防治条例.lean#L11) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 32 条 · 义务](行为规范001.lean#L519) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 34 条 · 多项原则分项复核](条文补录5901.lean#L56) · [35](呼和浩特市大气污染防治条例.lean#L27) · [第 37 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 38 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 39 条 · 处理依据转引核对](条文补录13701.lean#L245) · [第 40 条 · 罚款区间](数值规则.lean#L214) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 42 条 · 施行日](条文补录14201.lean#L309) |
 | [呼和浩特市大青山前坡生态保护条例](原文/呼和浩特市大青山前坡生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e81550169d7e42be56e82) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L207) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L82) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 10 条 · 义务](行为规范001.lean#L526) · [第 11 条 · 条件义务](条文补录401.lean#L431) · [第 12 条 · 条件义务](条文补录401.lean#L444) · [第 13 条 · 清单禁止适用](条文补录2001.lean#L139) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 16 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [18](呼和浩特市大青山前坡生态保护条例.lean#L11) · [第 19 条 · 行动合法性核对](条文补录2501.lean#L195) · [第 20 条 · 按项核对办理要求](条文补录9301.lean#L267) · [21](呼和浩特市大青山前坡生态保护条例.lean#L26) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 23 条 · 首项核对明列禁止](条文补录17501.lean#L12) · [第 24 条 · 规定要求核对](条文补录1401.lean#L195) · [第 25 条 · 明示途径核对](条文补录2701.lean#L116) · [第 26 条 · 罚款区间](条文补录001.lean#L1191) · [第 27 条 · 罚款区间](条文补录001.lean#L1204) · [第 28 条 · 罚款区间](数值规则.lean#L227) · [第 29 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 30 条 · 处罚转致核对](条文补录3301.lean#L96) · [第 31 条 · 施行日](条文补录14201.lean#L323) |
-| [呼和浩特市大黑河郊野公园生态保护条例](原文/呼和浩特市大黑河郊野公园生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056bd8d6d404b) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L281) · [第 6 条 · 直接负责事项](条文补录801.lean#L296) · [第 7 条 · 并列义务](条文补录401.lean#L457) · [第 8 条 · 加强工作](条文补录1701.lean#L77) · [第 9 条 · 权利行使对象核对](条文补录2901.lean#L124) · [第 10 条 · 义务](行为规范001.lean#L533) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 12 条 · 清单禁止适用](条文补录2001.lean#L153) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L247) · [第 14 条 · 条件义务](条文补录401.lean#L470) · [第 15 条 · 义务](行为规范001.lean#L537) · [第 16 条 · 禁止行为](条文补录001.lean#L1218) · [17](呼和浩特市大黑河郊野公园生态保护条例.lean#L11) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 19 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 21 条 · 义务](行为规范001.lean#L541) · [第 22 条 · 义务](行为规范001.lean#L545) · [23](呼和浩特市大黑河郊野公园生态保护条例.lean#L34) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L221) · [第 25 条 · 分句条件义务](条文补录601.lean#L391) · [第 26 条 · 行动与明示依据核对](条文补录2501.lean#L208) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 28 条 · 处理依据转引核对](条文补录13701.lean#L263) · [第 29 条 · 罚款区间](条文补录001.lean#L1243) · [第 30 条 · 罚款区间](数值规则.lean#L240) · [第 31 条 · 任一情形](条文补录001.lean#L1257) · [第 32 条 · 施行日](条文补录14201.lean#L337) |
+| [呼和浩特市大黑河郊野公园生态保护条例](原文/呼和浩特市大黑河郊野公园生态保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056bd8d6d404b) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [3](呼和浩特市大黑河郊野公园生态保护条例.lean#L68) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L281) · [第 6 条 · 直接负责事项](条文补录801.lean#L296) · [第 7 条 · 并列义务](条文补录401.lean#L457) · [第 8 条 · 加强工作](条文补录1701.lean#L77) · [第 9 条 · 权利行使对象核对](条文补录2901.lean#L124) · [第 10 条 · 义务](行为规范001.lean#L533) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 12 条 · 清单禁止适用](条文补录2001.lean#L153) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L247) · [第 14 条 · 条件义务](条文补录401.lean#L470) · [第 15 条 · 义务](行为规范001.lean#L537) · [第 16 条 · 禁止行为](条文补录001.lean#L1218) · [17](呼和浩特市大黑河郊野公园生态保护条例.lean#L11) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 19 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 21 条 · 义务](行为规范001.lean#L541) · [第 22 条 · 义务](行为规范001.lean#L545) · [23](呼和浩特市大黑河郊野公园生态保护条例.lean#L34) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L221) · [第 25 条 · 分句条件义务](条文补录601.lean#L391) · [第 26 条 · 行动与明示依据核对](条文补录2501.lean#L208) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 28 条 · 处理依据转引核对](条文补录13701.lean#L263) · [第 29 条 · 罚款区间](条文补录001.lean#L1243) · [第 30 条 · 罚款区间](数值规则.lean#L240) · [第 31 条 · 任一情形](条文补录001.lean#L1257) · [第 32 条 · 施行日](条文补录14201.lean#L337) |
 | [呼和浩特市实施《中华人民共和国工会法》办法](原文/呼和浩特市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2865d6067a9b) | 32 | [第 1 条 · 并列立法目的及地方背景](条文补录7101.lean#L326) · [第 2 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 3 条 · 支持职责核对](条文补录2801.lean#L195) · [第 4 条 · 分项义务](条文补录301.lean#L365) · [第 5 条 · 普遍禁止](条文补录701.lean#L92) · [第 6 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 7 条 · 主体许可行为](条文补录901.lean#L246) · [第 8 条 · 禁止](行为规范001.lean#L72) · [第 9 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [10](呼和浩特市实施《中华人民共和国工会法》办法.lean#L11) · [第 11 条 · 可选行为记录](条文补录9901.lean#L183) · [第 12 条 · 可选事项正反记录核对](条文补录9701.lean#L392) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 14 条 · 阶段义务](条文补录501.lean#L353) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [18](呼和浩特市实施《中华人民共和国工会法》办法.lean#L28) · [第 19 条 · 并列行动分别核对](条文补录6001.lean#L55) · [第 20 条 · 依规办理核对](条文补录3801.lean#L96) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 22 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L31) · [第 23 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L228) · [第 25 条 · 分项义务](条文补录301.lean#L385) · [第 26 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 28 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 30 条 · 处理依据转引核对](条文补录13701.lean#L281) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 32 条 · 施行日](条文补录18101.lean#L28) |
 | [呼和浩特市客运出租汽车管理条例](原文/呼和浩特市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b48d6e88c0b15) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 地域和事项](条文补录301.lean#L406) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L311) · [第 5 条 · 义务](行为规范001.lean#L552) · [第 6 条 · 主语或事项与履行记录](条文补录14202.lean#L30) · [第 7 条 · 义务](行为规范001.lean#L556) · [第 8 条 · 义务](行为规范001.lean#L560) · [第 9 条 · 制定编制主体](条文补录2201.lean#L181) · [第 10 条 · 日数余量](条文补录001.lean#L1274) · [第 11 条 · 可选办理方式](条文补录3101.lean#L278) · [第 12 条 · 清单义务适用](条文补录2001.lean#L167) · [第 13 条 · 任一情形](条文补录001.lean#L1287) · [第 14 条 · 列举情形之一](条文补录301.lean#L423) · [第 15 条 · 分项义务](条文补录301.lean#L444) · [16](呼和浩特市客运出租汽车管理条例.lean#L11) · [第 17 条 · 擅自行为限制](条文补录1301.lean#L247) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L147) · [第 19 条 · 条件许可行为](条文补录901.lean#L259) · [第 20 条 · 按引导语核对前两项义务](条文补录16301.lean#L198) · [第 21 条 · 分项义务](条文补录301.lean#L468) · [第 22 条 · 按引导语核对前两项义务](条文补录16301.lean#L215) · [第 23 条 · 分项义务](条文补录301.lean#L488) · [第 24 条 · 任一情形](条文补录001.lean#L1304) · [第 25 条 · 任一情形](条文补录001.lean#L1326) · [第 26 条 · 规定要求核对](条文补录1401.lean#L208) · [第 28 条 · 义务](行为规范001.lean#L564) · [第 29 条 · 义务](行为规范001.lean#L568) · [第 30 条 · 义务](行为规范001.lean#L572) · [第 31 条 · 义务](行为规范001.lean#L576) · [第 32 条 · 义务](行为规范001.lean#L580) · [第 33 条 · 义务](行为规范001.lean#L584) · [34](呼和浩特市客运出租汽车管理条例.lean#L36) · [第 35 条 · 义务](行为规范001.lean#L588) · [第 36 条 · 义务](行为规范001.lean#L592) · [第 37 条 · 处罚转致核对](条文补录3301.lean#L110) · [第 38 条 · 条件义务](条文补录401.lean#L483) · [第 39 条 · 罚款区间](条文补录001.lean#L1342) · [第 40 条 · 罚款区间](条文补录001.lean#L1360) · [第 41 条 · 罚款区间](条文补录001.lean#L1373) · [第 42 条 · 罚款区间](条文补录001.lean#L1386) · [第 43 条 · 限期指令核对](条文补录2601.lean#L96) · [第 44 条 · 罚款区间](数值规则.lean#L253) · [第 45 条 · 任一情形](条文补录001.lean#L1401) · [第 46 条 · 罚款区间](条文补录001.lean#L1418) · [第 47 条 · 罚款区间](条文补录001.lean#L1439) · [第 48 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 49 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 50 条 · 施行日](条文补录14201.lean#L351) |
 | [呼和浩特市就业促进条例](原文/呼和浩特市就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b48c9a7fb0ee5) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域和事项](条文补录301.lean#L518) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L126) · [第 4 条 · 鼓励事项](条文补录1501.lean#L166) · [第 5 条 · 并列三项任务](条文补录1101.lean#L169) · [第 6 条 · 职责分工事项](条文补录801.lean#L326) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 8 条 · 当时履责分支核对](条文补录3701.lean#L222) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L432) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 11 条 · 工作措施与目标分列核对](条文补录14203.lean#L31) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L452) · [第 13 条 · 工作措施与目标分列核对](条文补录14203.lean#L50) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 15 条 · 并列两项任务](条文补录1101.lean#L182) · [第 16 条 · 加强工作](条文补录1701.lean#L90) · [第 17 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 18 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [22](呼和浩特市就业促进条例.lean#L11) · [第 23 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 24 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 25 条 · 并列四项任务](条文补录1101.lean#L195) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 27 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 28 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 29 条 · 分句条件义务](条文补录601.lean#L404) · [第 30 条 · 条件义务](条文补录401.lean#L496) · [第 31 条 · 职责分工事项](条文补录801.lean#L341) · [第 32 条 · 如实提供](条文补录1201.lean#L260) · [第 33 条 · 制度建设动作核对](条文补录7201.lean#L71) · [第 34 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 35 条 · 制度建设动作核对](条文补录7201.lean#L86) · [第 36 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 38 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 39 条 · 实际情况和需要核对](条文补录7401.lean#L56) · [第 40 条 · 结合特定情况办理](条文补录1801.lean#L90) · [第 41 条 · 加强工作](条文补录1701.lean#L103) · [第 42 条 · 数量下限](条文补录101.lean#L478) · [第 43 条 · 阶段义务](条文补录501.lean#L366) · [第 44 条 · 并列三项任务](条文补录1101.lean#L208) · [第 45 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 46 条 · 义务履行逐份记录核对](条文补录9101.lean#L246) · [第 47 条 · 前件合读与禁止行为](条文补录15301.lean#L209) · [48](呼和浩特市就业促进条例.lean#L33) · [第 49 条 · 并列两项任务](条文补录1101.lean#L221) · [第 50 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 51 条 · 并列义务](条文补录401.lean#L509) · [第 52 条 · 加强工作](条文补录1701.lean#L116) · [第 53 条 · 加强工作](条文补录1701.lean#L129) · [第 54 条 · 明列经办方与办理记录](条文补录12401.lean#L87) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 56 条 · 处理依据转引核对](条文补录13701.lean#L299) · [第 57 条 · 施行日](条文补录001.lean#L1453) |
@@ -3961,17 +4734,17 @@ example : innovationServiceInScope true false .nonprofessional = false := by dec
 | [呼和浩特市湿地保护条例](原文/呼和浩特市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b493019ed8d11474229c) | 24 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L47) · [2](呼和浩特市湿地保护条例.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L240) · [第 4 条 · 直接负责事项](条文补录801.lean#L506) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L260) · [第 6 条 · 会同办理](条文补录1201.lean#L429) · [第 7 条 · 许可条件与依据](条文补录2101.lean#L168) · [8](呼和浩特市湿地保护条例.lean#L36) · [第 9 条 · 普遍禁止](条文补录701.lean#L170) · [第 10 条 · 制度建设动作核对](条文补录7201.lean#L101) · [第 11 条 · 许可条件与方式](条文补录2101.lean#L181) · [第 12 条 · 并列行为核对](条文补录2301.lean#L236) · [第 13 条 · 阶段义务](条文补录501.lean#L483) · [第 14 条 · 条件履责分支核对](条文补录3701.lean#L292) · [第 15 条 · 分句条件义务](条文补录601.lean#L586) · [第 16 条 · 阶段义务](条文补录501.lean#L496) · [第 17 条 · 直接负责事项](条文补录801.lean#L521) · [第 18 条 · 义务](行为规范001.lean#L140) · [第 19 条 · 擅自行为禁止核对](条文补录15001.lean#L10) · [第 20 条 · 处理依据转引核对](条文补录13701.lean#L443) · [第 21 条 · 责令停止事项核对](条文补录8901.lean#L26) · [第 22 条 · 限期指令核对](条文补录2601.lean#L110) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 24 条 · 施行日](条文补录14201.lean#L494) |
 | [呼和浩特市烟花爆竹安全管理条例](原文/呼和浩特市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056d364e334a6) | 31 | [1](呼和浩特市烟花爆竹安全管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L741) · [4](呼和浩特市烟花爆竹安全管理条例.lean#L26) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L183) · [第 6 条 · 义务](行为规范001.lean#L765) · [7](呼和浩特市烟花爆竹安全管理条例.lean#L42) · [第 8 条 · 义务](行为规范001.lean#L769) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L181) · [第 11 条 · 禁止](行为规范001.lean#L773) · [第 12 条 · 明示工作方针与并列要求](条文补录25101.lean#L12) · [第 13 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 14 条 · 义务](行为规范001.lean#L777) · [第 15 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [第 16 条 · 明确适用的标准或规范](条文补录25501.lean#L25) · [第 17 条 · 前件合读与履行义务](条文补录16002.lean#L11) · [20](呼和浩特市烟花爆竹安全管理条例.lean#L57) · [第 21 条 · 会同办理](条文补录1201.lean#L442) · [第 22 条 · 行为限制对象与共同例外](条文补录27201.lean#L9) · [第 23 条 · 并列义务](条文补录401.lean#L691) · [第 24 条 · 条件义务](条文补录401.lean#L704) · [第 26 条 · 地方行动与政策成效分开记录](条文补录16001.lean#L12) · [第 28 条 · 罚款区间](数值规则.lean#L398) · [第 29 条 · 罚款区间](条文补录001.lean#L1951) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 31 条 · 施行日](条文补录001.lean#L1964) |
 | [呼和浩特市燃气管理条例](原文/呼和浩特市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018caf2c75ad2a35) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L48) · [第 3 条 · 本地文件明列的适用事项或地域](条文补录23901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L784) · [第 5 条 · 直接负责事项](条文补录801.lean#L536) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L131) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L428) · [第 8 条 · 义务](行为规范001.lean#L788) · [第 9 条 · 义务](行为规范001.lean#L792) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L233) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L632) · [第 12 条 · 条件义务](条文补录401.lean#L717) · [第 13 条 · 同案履行及禁止核对](条文补录6001.lean#L145) · [第 14 条 · 日数余量](条文补录001.lean#L1977) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 16 条 · 并列行为核对](条文补录2301.lean#L250) · [第 17 条 · 办理管理主体](条文补录2201.lean#L220) · [第 18 条 · 分句条件义务](条文补录601.lean#L599) · [19](呼和浩特市燃气管理条例.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L796) · [第 21 条 · 遵照依据核对](条文补录2701.lean#L246) · [第 22 条 · 分句条件禁止](条文补录601.lean#L612) · [第 23 条 · 义务](行为规范001.lean#L800) · [第 24 条 · 同一记录可选事项核对](条文补录6701.lean#L267) · [第 25 条 · 义务](行为规范001.lean#L804) · [第 26 条 · 义务](行为规范001.lean#L808) · [第 27 条 · 禁止](行为规范001.lean#L812) · [第 28 条 · 分项义务](条文补录301.lean#L757) · [第 29 条 · 分项义务](条文补录301.lean#L779) · [第 30 条 · 分项义务](条文补录301.lean#L806) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 32 条 · 阶段义务](条文补录501.lean#L509) · [第 33 条 · 数量下限](条文补录101.lean#L544) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 35 条 · 禁止行为](条文补录001.lean#L1991) · [第 36 条 · 分项义务](条文补录301.lean#L827) · [37](呼和浩特市燃气管理条例.lean#L40) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L652) · [第 39 条 · 义务](行为规范001.lean#L816) · [第 40 条 · 义务](行为规范001.lean#L820) · [第 41 条 · 禁止行为](条文补录001.lean#L2016) · [第 42 条 · 日数余量](条文补录001.lean#L2035) · [第 43 条 · 周期办理](条文补录1201.lean#L455) · [第 44 条 · 分项义务](条文补录301.lean#L849) · [第 45 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L199) · [第 46 条 · 义务与禁止](条文补录601.lean#L625) · [第 47 条 · 期限余量](数值规则.lean#L411) · [第 48 条 · 义务](行为规范001.lean#L824) · [第 49 条 · 义务](行为规范001.lean#L828) · [第 50 条 · 条件义务](条文补录401.lean#L730) · [第 51 条 · 条件下的义务与禁止](条文补录601.lean#L638) · [第 52 条 · 条件许可行为](条文补录901.lean#L363) · [第 53 条 · 处罚转致核对](条文补录3301.lean#L138) · [第 54 条 · 罚款区间](条文补录001.lean#L2052) · [第 55 条 · 罚款区间](条文补录001.lean#L2069) · [第 56 条 · 罚款区间](条文补录001.lean#L2082) · [第 57 条 · 列举行为处分核对](条文补录3401.lean#L68) · [第 58 条 · 分项释义同一对象核对](条文补录9201.lean#L56) · [第 59 条 · 施行日](条文补录14201.lean#L508) |
-| [呼和浩特市爱国卫生工作条例](原文/呼和浩特市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282003126189) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L83) · [第 2 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 4 条 · 义务](行为规范001.lean#L835) · [5](呼和浩特市爱国卫生工作条例.lean#L11) · [第 6 条 · 逐年办理](条文补录1201.lean#L468) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 8 条 · 义务](行为规范001.lean#L839) · [第 9 条 · 并列两项任务](条文补录1101.lean#L338) · [第 10 条 · 义务](行为规范001.lean#L843) · [第 11 条 · 义务](行为规范001.lean#L847) · [第 12 条 · 适用语境与履行义务](条文补录13801.lean#L215) · [第 13 条 · 义务](行为规范001.lean#L851) · [14](呼和浩特市爱国卫生工作条例.lean#L28) · [第 15 条 · 义务](行为规范001.lean#L855) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 17 条 · 义务](行为规范001.lean#L859) · [第 18 条 · 并列两项任务](条文补录1101.lean#L351) · [第 19 条 · 义务](行为规范001.lean#L863) · [第 20 条 · 义务](行为规范001.lean#L867) · [第 21 条 · 按引导语核对前两项义务](条文补录16301.lean#L249) · [第 22 条 · 列举前两项分别核对](条文补录6101.lean#L215) · [第 23 条 · 义务](行为规范001.lean#L871) · [第 24 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L10) · [第 25 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 27 条 · 期限余量](数值规则.lean#L424) · [第 28 条 · 完整引文语境下的履行义务](条文补录17801.lean#L47) · [第 29 条 · 义务](行为规范001.lean#L875) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L283) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 32 条 · 先义务后禁止分句核对](条文补录4901.lean#L46) · [第 33 条 · 义务](行为规范001.lean#L879) · [第 34 条 · 并列三项任务](条文补录1101.lean#L364) · [第 35 条 · 应为事项正反记录核对](条文补录9701.lean#L672) · [第 36 条 · 开展活动](条文补录1701.lean#L298) · [第 37 条 · 数量下限](条文补录101.lean#L556) · [第 38 条 · 义务](行为规范001.lean#L883) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 40 条 · 相邻行为分别核对权利与可选行为](条文补录17701.lean#L12) · [第 41 条 · 日数余量](条文补录001.lean#L2099) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 43 条 · 罚款区间](条文补录001.lean#L2113) · [第 44 条 · 罚款区间](条文补录001.lean#L2126) · [第 45 条 · 罚款区间](条文补录001.lean#L2139) · [第 46 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L45) · [第 47 条 · 施行日](条文补录14201.lean#L522) |
+| [呼和浩特市爱国卫生工作条例](原文/呼和浩特市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282003126189) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L83) · [第 2 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 4 条 · 义务](行为规范001.lean#L835) · [5](呼和浩特市爱国卫生工作条例.lean#L11) · [第 6 条 · 逐年办理](条文补录1201.lean#L468) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 8 条 · 义务](行为规范001.lean#L839) · [第 9 条 · 并列两项任务](条文补录1101.lean#L338) · [第 10 条 · 义务](行为规范001.lean#L843) · [第 11 条 · 义务](行为规范001.lean#L847) · [第 12 条 · 适用语境与履行义务](条文补录13801.lean#L215) · [第 13 条 · 义务](行为规范001.lean#L851) · [14](呼和浩特市爱国卫生工作条例.lean#L28) · [第 15 条 · 义务](行为规范001.lean#L855) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 17 条 · 义务](行为规范001.lean#L859) · [第 18 条 · 并列两项任务](条文补录1101.lean#L351) · [第 19 条 · 义务](行为规范001.lean#L863) · [第 20 条 · 义务](行为规范001.lean#L867) · [第 21 条 · 按引导语核对前两项义务](条文补录16301.lean#L249) · [第 22 条 · 列举前两项分别核对](条文补录6101.lean#L215) · [第 23 条 · 义务](行为规范001.lean#L871) · [第 24 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L10) · [第 25 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 26 条 · 明示义务与依据的逐项核对](条文补录29501.lean#L9) · [第 27 条 · 期限余量](数值规则.lean#L424) · [第 28 条 · 完整引文语境下的履行义务](条文补录17801.lean#L47) · [第 29 条 · 义务](行为规范001.lean#L875) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L283) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 32 条 · 先义务后禁止分句核对](条文补录4901.lean#L46) · [第 33 条 · 义务](行为规范001.lean#L879) · [第 34 条 · 并列三项任务](条文补录1101.lean#L364) · [第 35 条 · 应为事项正反记录核对](条文补录9701.lean#L672) · [第 36 条 · 开展活动](条文补录1701.lean#L298) · [第 37 条 · 数量下限](条文补录101.lean#L556) · [第 38 条 · 义务](行为规范001.lean#L883) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 40 条 · 相邻行为分别核对权利与可选行为](条文补录17701.lean#L12) · [第 41 条 · 日数余量](条文补录001.lean#L2099) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 43 条 · 罚款区间](条文补录001.lean#L2113) · [第 44 条 · 罚款区间](条文补录001.lean#L2126) · [第 45 条 · 罚款区间](条文补录001.lean#L2139) · [第 46 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L45) · [第 47 条 · 施行日](条文补录14201.lean#L522) |
 | [呼和浩特市生物制造产业创新发展促进条例](原文/呼和浩特市生物制造产业创新发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a118decf6b7e98) | 30 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L867) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L259) · [第 4 条 · 加强工作](条文补录1701.lean#L311) · [第 5 条 · 直接负责事项](条文补录801.lean#L551) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L278) · [第 7 条 · 义务](行为规范001.lean#L890) · [第 8 条 · 义务](行为规范001.lean#L894) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 10 条 · 根据实际情况办理](条文补录1801.lean#L142) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L441) · [12](呼和浩特市生物制造产业创新发展促进条例.lean#L11) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 14 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 15 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L145) · [第 16 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 17 条 · 加强工作](条文补录1701.lean#L324) · [第 18 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L45) · [第 19 条 · 加强工作](条文补录1701.lean#L337) · [第 20 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L62) · [第 21 条 · 并列三项任务](条文补录1101.lean#L377) · [第 22 条 · 并列三项任务](条文补录1101.lean#L390) · [第 23 条 · 并列两项任务](条文补录1101.lean#L403) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 25 条 · 加强工作](条文补录1701.lean#L350) · [第 26 条 · 明示义务主体与共同条件](条文补录27201.lean#L30) · [27](呼和浩特市生物制造产业创新发展促进条例.lean#L28) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L364) · [30](施行日期.lean#L1) |
 | [呼和浩特市电动自行车消防安全管理条例](原文/呼和浩特市电动自行车消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f939018600a41e2a2f68) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L521) · [第 2 条 · 地域和事项](条文补录301.lean#L884) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L297) · [第 4 条 · 加强工作](条文补录1701.lean#L363) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L282) · [第 6 条 · 分项义务](条文补录301.lean#L900) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L454) · [第 9 条 · 并列义务](条文补录401.lean#L743) · [10](呼和浩特市电动自行车消防安全管理条例.lean#L11) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 12 条 · 单独分句中的禁止行为](条文补录16401.lean#L65) · [第 13 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 14 条 · 鼓励事项](条文补录1501.lean#L236) · [第 15 条 · 鼓励事项](条文补录1501.lean#L250) · [第 16 条 · 鼓励事项](条文补录1501.lean#L264) · [第 17 条 · 正向行为及其限定核对](条文补录14805.lean#L12) · [第 18 条 · 分项义务](条文补录301.lean#L920) · [第 19 条 · 分项义务](条文补录301.lean#L939) · [第 20 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 21 条 · 鼓励事项](条文补录1501.lean#L278) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 23 条 · 禁止行为](条文补录001.lean#L2152) · [第 24 条 · 周期办理](条文补录1201.lean#L481) · [25](呼和浩特市电动自行车消防安全管理条例.lean#L36) · [第 26 条 · 罚款区间](条文补录001.lean#L2171) · [第 27 条 · 罚款区间](数值规则.lean#L438) · [第 28 条 · 罚款区间](条文补录001.lean#L2184) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 30 条 · 参照执行与事项核对](条文补录8501.lean#L235) · [第 31 条 · 施行日](条文补录14401.lean#L28) |
-| [呼和浩特市社会治安综合治理条例](原文/呼和浩特市社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a465528d7) | 34 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 5 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 6 条 · 直接适用与事项核对](条文补录8501.lean#L249) · [第 8 条 · 地方措施的行为与目标分别核实](条文补录24101.lean#L50) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L442) · [14](呼和浩特市社会治安综合治理条例.lean#L11) · [第 18 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L316) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 21 条 · 并列原则分项复核](条文补录5901.lean#L146) · [第 22 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L82) · [第 24 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [25](呼和浩特市社会治安综合治理条例.lean#L34) · [第 26 条 · 明列依据与办理记录核对](条文补录14801.lean#L11) · [第 29 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L216) · [第 30 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L233) · [第 31 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 32 条 · 期限余量](数值规则.lean#L451) · [第 33 条 · 明示办理依据和办理记录](条文补录10901.lean#L148) · [第 34 条 · 施行日](条文补录14401.lean#L42) |
+| [呼和浩特市社会治安综合治理条例](原文/呼和浩特市社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a465528d7) | 34 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [2](呼和浩特市社会治安综合治理条例.lean#L60) · [3](呼和浩特市社会治安综合治理条例.lean#L88) · [4](呼和浩特市社会治安综合治理条例.lean#L118) · [第 5 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 6 条 · 直接适用与事项核对](条文补录8501.lean#L249) · [7](呼和浩特市社会治安综合治理条例.lean#L140) · [第 8 条 · 地方措施的行为与目标分别核实](条文补录24101.lean#L50) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L442) · [10](呼和浩特市社会治安综合治理条例.lean#L160) · [11](呼和浩特市社会治安综合治理条例.lean#L180) · [12](呼和浩特市社会治安综合治理条例.lean#L209) · [13](呼和浩特市社会治安综合治理条例.lean#L231) · [14](呼和浩特市社会治安综合治理条例.lean#L11) · [15](呼和浩特市社会治安综合治理条例.lean#L251) · [16](呼和浩特市社会治安综合治理条例.lean#L277) · [17](呼和浩特市社会治安综合治理条例.lean#L299) · [第 18 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L316) · [19](呼和浩特市社会治安综合治理条例.lean#L329) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 21 条 · 并列原则分项复核](条文补录5901.lean#L146) · [第 22 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L82) · [23](呼和浩特市社会治安综合治理条例.lean#L367) · [第 24 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [25](呼和浩特市社会治安综合治理条例.lean#L34) · [第 26 条 · 明列依据与办理记录核对](条文补录14801.lean#L11) · [27](呼和浩特市社会治安综合治理条例.lean#L389) · [28](呼和浩特市社会治安综合治理条例.lean#L405) · [第 29 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L216) · [第 30 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L233) · [第 31 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 32 条 · 期限余量](数值规则.lean#L451) · [第 33 条 · 明示办理依据和办理记录](条文补录10901.lean#L148) · [第 34 条 · 施行日](条文补录14401.lean#L42) |
 | [呼和浩特市社会治理促进条例](原文/呼和浩特市社会治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0185424ded0a4dd1) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 地域和事项](条文补录301.lean#L958) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L72) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L92) · [第 5 条 · 直接负责事项](条文补录801.lean#L566) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L335) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L467) · [第 8 条 · 义务](行为规范001.lean#L901) · [第 9 条 · 并列行动分别核对](条文补录6001.lean#L160) · [第 10 条 · 推动职责核对](条文补录2801.lean#L273) · [第 11 条 · 并列行为核对](条文补录2301.lean#L264) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L354) · [第 14 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L164) · [第 16 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L373) · [第 17 条 · 两项禁止](条文补录601.lean#L651) · [第 19 条 · 推进职责核对](条文补录2801.lean#L286) · [第 20 条 · 义务](行为规范001.lean#L905) · [第 21 条 · 义务](行为规范001.lean#L909) · [第 22 条 · 义务](行为规范001.lean#L913) · [第 23 条 · 义务](行为规范001.lean#L917) · [第 24 条 · 义务](行为规范001.lean#L921) · [第 25 条 · 义务](行为规范001.lean#L925) · [第 26 条 · 并列两项任务](条文补录1101.lean#L416) · [第 27 条 · 职责分工事项](条文补录801.lean#L581) · [第 28 条 · 并列三项任务](条文补录1101.lean#L429) · [第 29 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 30 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L183) · [第 31 条 · 义务](行为规范001.lean#L929) · [第 32 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 33 条 · 义务](行为规范001.lean#L933) · [第 34 条 · 义务](行为规范001.lean#L937) · [第 35 条 · 乡镇和街道职责](条文补录701.lean#L248) · [第 36 条 · 义务](行为规范001.lean#L941) · [第 37 条 · 义务](行为规范001.lean#L945) · [第 38 条 · 义务](行为规范001.lean#L949) · [第 39 条 · 可选行为记录](条文补录9901.lean#L221) · [第 40 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L392) · [第 41 条 · 鼓励与支持事项](条文补录1501.lean#L292) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L299) · [43](呼和浩特市社会治理促进条例.lean#L11) · [第 44 条 · 许可条件与方式](条文补录2101.lean#L194) · [第 45 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L411) · [第 46 条 · 乡镇和街道职责](条文补录701.lean#L261) · [第 47 条 · 义务](行为规范001.lean#L953) · [第 48 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L430) · [第 49 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L202) · [第 50 条 · 乡镇和街道职责](条文补录701.lean#L274) · [第 51 条 · 分句条件义务](条文补录601.lean#L664) · [第 52 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L221) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 54 条 · 鼓励事项](条文补录1501.lean#L306) · [第 55 条 · 乡镇和街道职责](条文补录701.lean#L287) · [第 56 条 · 并列两项任务](条文补录1101.lean#L442) · [第 57 条 · 同一记录办理事项核对](条文补录6701.lean#L315) · [第 58 条 · 列举情形之一](条文补录301.lean#L974) · [第 59 条 · 及时办理](条文补录1201.lean#L494) · [第 60 条 · 处罚转致核对](条文补录3301.lean#L152) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L390) · [62](呼和浩特市社会治理促进条例.lean#L43) · [第 63 条 · 施行日](条文补录001.lean#L2197) |
 | [呼和浩特市科学技术进步促进条例](原文/呼和浩特市科学技术进步促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281ffee76185) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 地域和事项](条文补录301.lean#L995) · [第 3 条 · 层级职责核对](条文补录4701.lean#L103) · [第 4 条 · 职责分工事项](条文补录801.lean#L596) · [第 5 条 · 并列两项任务](条文补录1101.lean#L455) · [第 6 条 · 直接负责事项](条文补录801.lean#L611) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [第 8 条 · 工作措施与目标分列核对](条文补录14203.lean#L69) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 11 条 · 并列两项任务](条文补录1101.lean#L468) · [第 12 条 · 工作措施与目标分列核对](条文补录14203.lean#L88) · [第 13 条 · 义务](行为规范001.lean#L147) · [第 14 条 · 指定主体实际经办的核对](条文补录13901.lean#L197) · [第 15 条 · 并列两项任务](条文补录1101.lean#L481) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L335) · [17](呼和浩特市科学技术进步促进条例.lean#L11) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L507) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L318) · [第 22 条 · 鼓励事项](条文补录1501.lean#L320) · [第 23 条 · 同案两步履行核对](条文补录6001.lean#L175) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 25 条 · 并列公开核对](条文补录2301.lean#L278) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L677) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L259) · [28](呼和浩特市科学技术进步促进条例.lean#L26) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 31 条 · 施行日](条文补录14201.lean#L536) |
 | [呼和浩特市网络虚假信息治理办法](原文/呼和浩特市网络虚假信息治理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056c5b1d433e7) | 26 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L65) · [第 2 条 · 地域和事项](条文补录301.lean#L1011) · [第 4 条 · 并列四项任务](条文补录1101.lean#L494) · [第 5 条 · 直接负责事项](条文补录801.lean#L626) · [第 6 条 · 并列三项任务](条文补录1101.lean#L507) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 9 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L331) · [第 11 条 · 分句条件禁止](条文补录601.lean#L690) · [第 12 条 · 单独分句中的履行义务](条文补录16401.lean#L101) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L703) · [第 14 条 · 及时办理](条文补录1201.lean#L520) · [第 15 条 · 义务](行为规范001.lean#L960) · [16](呼和浩特市网络虚假信息治理办法.lean#L11) · [第 17 条 · 履行双限定核对](条文补录6201.lean#L58) · [第 18 条 · 及时办理](条文补录1201.lean#L533) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L480) · [第 20 条 · 义务](行为规范001.lean#L964) · [第 21 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L429) · [23](呼和浩特市网络虚假信息治理办法.lean#L39) · [第 24 条 · 处罚条件及认定核对](条文补录13701.lean#L461) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 26 条 · 施行日](条文补录001.lean#L2210) |
 | [呼和浩特市耕地污染防治办法](原文/呼和浩特市耕地污染防治办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a056be00604074) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L566) · [第 2 条 · 地域和事项](条文补录301.lean#L1028) · [第 3 条 · 原则适用核对](条文补录3801.lean#L152) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L214) · [第 5 条 · 职责分工事项](条文补录801.lean#L641) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L116) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L493) · [第 8 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L112) · [9](呼和浩特市耕地污染防治办法.lean#L11) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L266) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L131) · [第 13 条 · 主语或事项与履行记录](条文补录14202.lean#L48) · [第 14 条 · 结合特定情况办理](条文补录1801.lean#L155) · [第 15 条 · 工作措施与目标分列核对](条文补录14203.lean#L107) · [第 16 条 · 首项核对办理要求](条文补录17501.lean#L54) · [第 17 条 · 按引导语核对前两项义务](条文补录16301.lean#L283) · [第 18 条 · 会同办理](条文补录1201.lean#L546) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 21 条 · 义务](行为规范001.lean#L971) · [22](呼和浩特市耕地污染防治办法.lean#L25) · [第 23 条 · 处理依据转引核对](条文补录13701.lean#L479) · [第 24 条 · 罚款上限](条文补录101.lean#L568) · [第 25 条 · 罚款区间](条文补录001.lean#L2223) · [第 26 条 · 罚款区间](数值规则.lean#L464) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 28 条 · 施行日](条文补录14201.lean#L550) |
 | [呼和浩特市节约用水管理条例](原文/呼和浩特市节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2d716f8d186f) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L581) · [第 2 条 · 地域和事项](条文补录301.lean#L1044) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L161) · [第 4 条 · 加强工作](条文补录1701.lean#L376) · [第 5 条 · 直接负责事项](条文补录801.lean#L656) · [第 6 条 · 组织开展职责核对](条文补录2801.lean#L299) · [第 7 条 · 义务](行为规范001.lean#L978) · [第 8 条 · 两项义务分句核对](条文补录4901.lean#L63) · [第 9 条 · 明确事项核对](条文补录3001.lean#L103) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L146) · [第 11 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 12 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 14 条 · 阶段义务](条文补录501.lean#L522) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L351) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L348) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 18 条 · 制定编制主体](条文补录2201.lean#L233) · [第 19 条 · 并列义务](条文补录401.lean#L756) · [第 20 条 · 条件许可行为](条文补录901.lean#L376) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L190) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 23 条 · 周期办理](条文补录1201.lean#L559) · [第 24 条 · 鼓励事项](条文补录1501.lean#L334) · [第 25 条 · 制定编制主体](条文补录2201.lean#L246) · [第 26 条 · 组织职责核对](条文补录2801.lean#L312) · [第 27 条 · 并列行为核对](条文补录2301.lean#L292) · [第 28 条 · 并列行为核对](条文补录2301.lean#L306) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L507) · [30](呼和浩特市节约用水管理条例.lean#L11) · [第 31 条 · 可选办理方式](条文补录3101.lean#L292) · [第 32 条 · 普遍禁止](条文补录701.lean#L300) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L497) · [第 34 条 · 任一情形](条文补录001.lean#L2238) · [第 35 条 · 限期指令核对](条文补录2601.lean#L124) · [第 36 条 · 罚款区间](条文补录001.lean#L2253) · [第 37 条 · 罚款区间](数值规则.lean#L477) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 39 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 40 条 · 施行日](条文补录14201.lean#L564) |
 | [呼和浩特市草原丝绸之路公园文化轴带保护条例](原文/呼和浩特市草原丝绸之路公园文化轴带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101929d662a5a518a) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L596) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L71) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L692) · [第 4 条 · 加强工作](条文补录1701.lean#L389) · [第 5 条 · 直接负责事项](条文补录801.lean#L671) · [第 6 条 · 组织开展活动](条文补录1701.lean#L402) · [第 7 条 · 鼓励事项](条文补录1501.lean#L348) · [第 8 条 · 主体权利行使](条文补录901.lean#L389) · [第 9 条 · 分句条件义务](条文补录601.lean#L716) · [第 10 条 · 规定要求核对](条文补录1401.lean#L325) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L181) · [第 12 条 · 规划方案核对](条文补录1401.lean#L338) · [第 13 条 · 规划方案核对](条文补录1401.lean#L351) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L194) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L712) · [第 16 条 · 义务](行为规范001.lean#L985) · [第 17 条 · 义务](行为规范001.lean#L989) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 19 条 · 义务](行为规范001.lean#L993) · [第 20 条 · 统筹职责核对](条文补录2801.lean#L325) · [第 21 条 · 鼓励事项](条文补录1501.lean#L362) · [第 22 条 · 条件义务](条文补录401.lean#L769) · [第 23 条 · 并列两项任务](条文补录1101.lean#L520) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L520) · [25](呼和浩特市草原丝绸之路公园文化轴带保护条例.lean#L11) · [第 26 条 · 罚款区间](数值规则.lean#L492) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 28 条 · 施行日](条文补录001.lean#L2268) |
-| [呼和浩特市街道办事处工作条例](原文/呼和浩特市街道办事处工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018923ab464a274b) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L611) · [第 3 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 4 条 · 层级履行核对](条文补录4701.lean#L118) · [第 5 条 · 义务](行为规范001.lean#L1000) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L732) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L338) · [第 8 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 9 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L100) · [第 10 条 · 会同职责核对](条文补录2801.lean#L351) · [第 11 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 12 条 · 分项义务](条文补录301.lean#L1060) · [第 13 条 · 适用语境与禁止行为](条文补录13801.lean#L232) · [第 14 条 · 义务](行为规范001.lean#L1004) · [第 15 条 · 办理程度核对](条文补录2501.lean#L364) · [第 16 条 · 实际情况和需要核对](条文补录7401.lean#L116) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L205) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L354) · [第 19 条 · 配合职责核对](条文补录2801.lean#L364) · [第 20 条 · 配合职责核对](条文补录2801.lean#L377) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L372) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L347) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L272) · [第 24 条 · 并列三项任务](条文补录1101.lean#L533) · [第 25 条 · 分工和事项分别核对](条文补录6801.lean#L100) · [第 26 条 · 分句条件义务](条文补录601.lean#L729) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L285) · [第 28 条 · 并列两项任务](条文补录1101.lean#L546) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [30](呼和浩特市街道办事处工作条例.lean#L11) · [第 31 条 · 推动职责核对](条文补录2801.lean#L390) · [32](呼和浩特市街道办事处工作条例.lean#L28) · [第 33 条 · 及时办理](条文补录1201.lean#L572) · [第 34 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L132) · [第 35 条 · 应为事项正反记录核对](条文补录9701.lean#L752) · [第 36 条 · 鼓励支持职责核对](条文补录2801.lean#L403) · [第 37 条 · 层级履行核对](条文补录4701.lean#L133) · [第 38 条 · 并列两项任务](条文补录1101.lean#L559) · [第 39 条 · 健全或完善事项](条文补录1601.lean#L506) · [第 40 条 · 并列行为核对](条文补录2301.lean#L320) · [第 41 条 · 加强工作](条文补录1701.lean#L415) · [第 42 条 · 纳入或列入事项](条文补录1601.lean#L519) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L532) · [第 44 条 · 可选组织及规划](条文补录3101.lean#L306) · [第 45 条 · 责令事项及前提核对](条文补录13701.lean#L515) · [第 46 条 · 责令事项及前提核对](条文补录13701.lean#L533) · [第 47 条 · 责令改正事项核对](条文补录8901.lean#L41) · [第 48 条 · 前件和对应事项之事实前提](条文补录19501.lean#L98) · [第 49 条 · 施行日](条文补录001.lean#L2281) |
+| [呼和浩特市街道办事处工作条例](原文/呼和浩特市街道办事处工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018923ab464a274b) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L611) · [2](呼和浩特市街道办事处工作条例.lean#L55) · [第 3 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 4 条 · 层级履行核对](条文补录4701.lean#L118) · [第 5 条 · 义务](行为规范001.lean#L1000) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L732) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L338) · [第 8 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 9 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L100) · [第 10 条 · 会同职责核对](条文补录2801.lean#L351) · [第 11 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 12 条 · 分项义务](条文补录301.lean#L1060) · [第 13 条 · 适用语境与禁止行为](条文补录13801.lean#L232) · [第 14 条 · 义务](行为规范001.lean#L1004) · [第 15 条 · 办理程度核对](条文补录2501.lean#L364) · [第 16 条 · 实际情况和需要核对](条文补录7401.lean#L116) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L205) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L354) · [第 19 条 · 配合职责核对](条文补录2801.lean#L364) · [第 20 条 · 配合职责核对](条文补录2801.lean#L377) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L372) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L347) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L272) · [第 24 条 · 并列三项任务](条文补录1101.lean#L533) · [第 25 条 · 分工和事项分别核对](条文补录6801.lean#L100) · [第 26 条 · 分句条件义务](条文补录601.lean#L729) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L285) · [第 28 条 · 并列两项任务](条文补录1101.lean#L546) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [30](呼和浩特市街道办事处工作条例.lean#L11) · [第 31 条 · 推动职责核对](条文补录2801.lean#L390) · [32](呼和浩特市街道办事处工作条例.lean#L28) · [第 33 条 · 及时办理](条文补录1201.lean#L572) · [第 34 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L132) · [第 35 条 · 应为事项正反记录核对](条文补录9701.lean#L752) · [第 36 条 · 鼓励支持职责核对](条文补录2801.lean#L403) · [第 37 条 · 层级履行核对](条文补录4701.lean#L133) · [第 38 条 · 并列两项任务](条文补录1101.lean#L559) · [第 39 条 · 健全或完善事项](条文补录1601.lean#L506) · [第 40 条 · 并列行为核对](条文补录2301.lean#L320) · [第 41 条 · 加强工作](条文补录1701.lean#L415) · [第 42 条 · 纳入或列入事项](条文补录1601.lean#L519) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L532) · [第 44 条 · 可选组织及规划](条文补录3101.lean#L306) · [第 45 条 · 责令事项及前提核对](条文补录13701.lean#L515) · [第 46 条 · 责令事项及前提核对](条文补录13701.lean#L533) · [第 47 条 · 责令改正事项核对](条文补录8901.lean#L41) · [第 48 条 · 前件和对应事项之事实前提](条文补录19501.lean#L98) · [第 49 条 · 施行日](条文补录001.lean#L2281) |
 | [呼和浩特市长城保护条例](原文/呼和浩特市长城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c018543d6ec5e4fa6) | 32 | [1](呼和浩特市长城保护条例.lean#L11) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L87) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L191) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L363) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L377) · [第 6 条 · 直接负责事项](条文补录801.lean#L686) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L545) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L558) · [第 9 条 · 明示途径核对](条文补录2701.lean#L298) · [第 10 条 · 义务](行为规范001.lean#L1011) · [第 11 条 · 义务](行为规范001.lean#L1015) · [第 12 条 · 条件许可行为](条文补录901.lean#L402) · [第 13 条 · 义务](行为规范001.lean#L1019) · [14](呼和浩特市长城保护条例.lean#L34) · [第 15 条 · 条件下的义务与禁止](条文补录601.lean#L742) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L772) · [第 17 条 · 分项义务](条文补录301.lean#L1083) · [第 18 条 · 协调关系核对](条文补录2701.lean#L311) · [第 19 条 · 义务](行为规范001.lean#L1023) · [第 20 条 · 加强工作](条文补录1701.lean#L428) · [第 21 条 · 条件义务](条文补录401.lean#L782) · [第 22 条 · 条件义务](条文补录401.lean#L795) · [第 23 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 24 条 · 逐项禁令核对](条文补录4301.lean#L92) · [第 25 条 · 擅自行为限制](条文补录1301.lean#L533) · [第 26 条 · 义务](行为规范001.lean#L1027) · [第 27 条 · 阶段义务](条文补录501.lean#L535) · [第 28 条 · 处罚转致核对](条文补录3301.lean#L166) · [第 29 条 · 罚款区间](数值规则.lean#L505) · [第 30 条 · 罚款区间](条文补录001.lean#L2294) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 32 条 · 施行日](条文补录001.lean#L2308) |
 | [呼和浩特市院前医疗急救服务条例](原文/呼和浩特市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b48cfb225681b) | 40 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L83) · [第 2 条 · 地域和事项](条文补录301.lean#L1104) · [第 5 条 · 义务](行为规范001.lean#L1034) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L571) · [第 7 条 · 职责分工事项](条文补录801.lean#L701) · [第 8 条 · 义务](行为规范001.lean#L1038) · [第 10 条 · 明示途径核对](条文补录2701.lean#L324) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 12 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 13 条 · 分项义务](条文补录301.lean#L1122) · [第 14 条 · 分项义务](条文补录301.lean#L1147) · [第 15 条 · 整句前提与履行义务](条文补录27101.lean#L11) · [16](呼和浩特市院前医疗急救服务条例.lean#L11) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L585) · [18](呼和浩特市院前医疗急救服务条例.lean#L28) · [第 19 条 · 义务](行为规范001.lean#L1042) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L755) · [第 21 条 · 条件义务](条文补录401.lean#L808) · [第 22 条 · 义务](行为规范001.lean#L1046) · [第 23 条 · 义务](行为规范001.lean#L1050) · [第 24 条 · 鼓励事项](条文补录1501.lean#L376) · [第 25 条 · 义务](行为规范001.lean#L1054) · [第 26 条 · 首项核对办理要求](条文补录17501.lean#L96) · [第 27 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 28 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L31) · [第 29 条 · 禁止行为](条文补录001.lean#L2321) · [第 30 条 · 加强工作](条文补录1701.lean#L441) · [第 31 条 · 可选组织及规划](条文补录3101.lean#L320) · [第 32 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L83) · [第 33 条 · 罚款区间](条文补录001.lean#L2343) · [第 34 条 · 罚款区间](条文补录001.lean#L2360) · [第 35 条 · 罚款区间](数值规则.lean#L518) · [第 36 条 · 罚款区间](条文补录001.lean#L2373) · [第 37 条 · 罚款区间](条文补录001.lean#L2386) · [第 38 条 · 首项核对列明范围](条文补录17501.lean#L117) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 40 条 · 施行日](条文补录001.lean#L2402) |
 | [呼和浩特经济技术开发区条例](原文/呼和浩特经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197be4a14796ab1) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L626) · [第 2 条 · 本地文件明列的适用事项或地域](条文补录23901.lean#L25) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L206) · [第 4 条 · 义务](行为规范001.lean#L1061) · [第 5 条 · 直接负责事项](条文补录801.lean#L716) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L598) · [第 7 条 · 分项义务](条文补录301.lean#L1170) · [第 8 条 · 义务](行为规范001.lean#L1065) · [第 9 条 · 义务](行为规范001.lean#L1069) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 11 条 · 并列原则分项复核](条文补录5901.lean#L221) · [第 12 条 · 可选行为记录](条文补录9901.lean#L240) · [第 13 条 · 指定主体实际经办的核对](条文补录13901.lean#L231) · [第 14 条 · 义务](行为规范001.lean#L1073) · [15](呼和浩特经济技术开发区条例.lean#L11) · [第 16 条 · 义务](行为规范001.lean#L1077) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L792) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L416) · [第 19 条 · 适用语境与履行义务](条文补录13801.lean#L249) · [第 20 条 · 授权范围和办理记录](条文补录10901.lean#L165) · [第 21 条 · 鼓励事项](条文补录1501.lean#L390) · [第 22 条 · 办理程度核对](条文补录2501.lean#L390) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 24 条 · 加强工作](条文补录1701.lean#L454) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L461) · [第 26 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L152) · [第 27 条 · 推动职责核对](条文补录2801.lean#L429) · [第 28 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L380) · [第 30 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L49) · [第 31 条 · 加强工作力度核对](条文补录2801.lean#L442) · [32](呼和浩特经济技术开发区条例.lean#L32) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L597) · [第 34 条 · 工作措施与目标分列核对](条文补录14203.lean#L126) · [第 35 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L240) · [第 36 条 · 义务](行为规范001.lean#L1081) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L610) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L623) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L636) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L396) · [第 41 条 · 建立与健全事项](条文补录1601.lean#L649) · [第 42 条 · 加强工作力度核对](条文补录2801.lean#L455) · [第 43 条 · 会同职责核对](条文补录2801.lean#L468) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L768) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L662) · [第 46 条 · 建立与健全事项](条文补录1601.lean#L675) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 48 条 · 参照执行与事项核对](条文补录8501.lean#L263) · [第 49 条 · 施行日](条文补录001.lean#L2415) |

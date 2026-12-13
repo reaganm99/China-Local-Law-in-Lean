@@ -42,3 +42,36 @@ example : listedOrganizationRequirements true true true true true true true true
 example : listedOrganizationRequirements true true true true true true true true true false true = false := by decide
 
 end LocalLaw.«山西省».«晋城市».«晋城市养老服务条例»
+
+
+/- 《晋城市养老服务条例》
+晋城市人民代表大会常务委员会 · 索引公布日 2020-12-03，施行日 2021-05-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880177fc6c205c1727
+-/
+
+namespace LocalLaw.«山西省».«晋城市».«晋城市养老服务条例».Extra23
+
+/- 原文
+第二十三条　鼓励、引导和规范企业和社会组织建设智慧居家养老服务平台，提供紧急呼叫、远程健康监护、紧急援助、居家安防、家政预约、助餐助浴、辅助出行、代缴代购等服务项目。
+-/
+
+/- 智慧居家养老平台的建设主体及部分服务。体现对企业和社会组织建设平台及其家政、助餐助浴、辅助出行、代缴代购服务的鼓励、引导和规范。 -/
+inductive PlatformBuilder where
+  | enterprise | socialOrganization | other
+  deriving DecidableEq
+
+inductive HomeService where
+  | housekeeping | mealAndBathAssistance | mobilityAssistance | paymentAndPurchase
+  | other
+  deriving DecidableEq
+
+def listedPlatformService (builder : PlatformBuilder) (service : HomeService) : Bool :=
+  decide (builder ≠ .other) && decide (service ≠ .other)
+
+theorem enterpriseHousekeepingCovered :
+    listedPlatformService .enterprise .housekeeping = true := by decide
+
+example : listedPlatformService .socialOrganization .mobilityAssistance = true := by decide
+example : listedPlatformService .other .housekeeping = false := by decide
+
+end LocalLaw.«山西省».«晋城市».«晋城市养老服务条例».Extra23

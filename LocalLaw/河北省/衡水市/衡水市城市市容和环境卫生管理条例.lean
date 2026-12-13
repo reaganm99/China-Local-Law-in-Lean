@@ -46,3 +46,28 @@ example : meetsCoverRequirement .container false = false := by decide
 example : meetsCoverRequirement .treatmentSite false = true := by decide
 
 end LocalLaw.«河北省».«衡水市».«衡水市城市市容和环境卫生管理条例»
+
+
+/- 《衡水市城市市容和环境卫生管理条例》
+衡水市人民代表大会常务委员会 · 索引公布日 2019-09-28，施行日 2019-12-01
+https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eda62f7b160c3
+-/
+
+namespace LocalLaw.«河北省».«衡水市».«衡水市城市市容和环境卫生管理条例».Extra3
+
+/- 原文
+第三条　城市市容和环境卫生管理实行统一领导、分级负责、属地管理、公众参与、社会监督、以人为本相结合的原则。
+-/
+
+/- 城市市容和环境卫生管理原则。六项原则共同适用。 -/
+def combinedPrinciples (unified tiered territorial participation social people : Bool) : Bool :=
+  unified && tiered && territorial && participation && social && people
+
+theorem missingPublicParticipation (unified tiered territorial social people : Bool) :
+    combinedPrinciples unified tiered territorial false social people = false := by
+  simp [combinedPrinciples]
+
+example : combinedPrinciples true true true true true true = true := by decide
+example : combinedPrinciples true false true true true true = false := by decide
+
+end LocalLaw.«河北省».«衡水市».«衡水市城市市容和环境卫生管理条例».Extra3

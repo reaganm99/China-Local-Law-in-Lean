@@ -41,3 +41,28 @@ example : satisfiesMountainReporting false true = true := by decide
 example : satisfiesMountainReporting false false = false := by decide
 
 end LocalLaw.«江苏省».«镇江市».«镇江市山体保护条例»
+
+
+/- 《镇江市山体保护条例》
+镇江市人民代表大会常务委员会 · 索引公布日 2026-08-12，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a084f165343603
+-/
+
+namespace LocalLaw.«江苏省».«镇江市».«镇江市山体保护条例».Extra12
+
+/- 原文
+第十二条　一级、二级山体保护名录以外的山体列入三级山体保护名录。
+-/
+
+/- 三级山体保护名录的归类。山体不在一级名录且不在二级名录时，应列入三级名录。 -/
+def mustListInTierThree (isMountain inTierOne inTierTwo : Bool) : Bool :=
+  isMountain && !inTierOne && !inTierTwo
+
+theorem tierTwoExcludesResidualListing (inTierOne : Bool) :
+    mustListInTierThree true inTierOne true = false := by
+  cases inTierOne <;> decide
+
+example : mustListInTierThree true false false = true := by decide
+example : mustListInTierThree true true false = false := by decide
+
+end LocalLaw.«江苏省».«镇江市».«镇江市山体保护条例».Extra12

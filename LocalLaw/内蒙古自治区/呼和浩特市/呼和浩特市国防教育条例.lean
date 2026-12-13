@@ -134,3 +134,193 @@ example : art26StartReached 20110228 = false := by decide
 example : art26StartReached 20110302 = true := by decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市国防教育条例»
+
+
+/- 《呼和浩特市国防教育条例》
+呼和浩特市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161282e5c4671be
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e5c4671be
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市国防教育条例».Extra3
+
+/- 原文
+第三条　市和旗县区人民政府领导本行政区域内的国防教育工作。驻地军事机关协助和支持地方人民政府开展国防教育。
+-/
+
+/- 领导分工。市及旗县区政府领导本区域国防教育，驻地军事机关提供协助和支持。 -/
+inductive Category3 where
+  | municipalGovernmentLead
+  | bannerGovernmentLead
+  | countyGovernmentLead
+  | districtGovernmentLead
+  | residentMilitarySupport
+  | residentMilitaryLead
+
+def coveredByArticle3 : Category3 → Bool
+  | .municipalGovernmentLead => true
+  | .bannerGovernmentLead => true
+  | .countyGovernmentLead => true
+  | .districtGovernmentLead => true
+  | .residentMilitarySupport => true
+  | .residentMilitaryLead => false
+
+theorem article3CoversListedCases : coveredByArticle3 .municipalGovernmentLead = true ∧ coveredByArticle3 .bannerGovernmentLead = true ∧ coveredByArticle3 .countyGovernmentLead = true ∧ coveredByArticle3 .districtGovernmentLead = true ∧ coveredByArticle3 .residentMilitarySupport = true ∧ coveredByArticle3 .residentMilitaryLead = false := by decide
+
+example : coveredByArticle3 .municipalGovernmentLead = true := rfl
+example : coveredByArticle3 .residentMilitaryLead = false := rfl
+
+/- 原文
+第四条　市人民政府以国防教育联席会议的形式实施对国防教育的组织领导。联席会议每年至少召开一次，召集人由市长或者副市长担任。
+联席会议的具体工作由市人民政府国防教育工作机构承办。
+-/
+
+/- 联席会议。每年至少召开一次联席会议，由市长或副市长召集，市政府国防教育工作机构承办具体工作。 -/
+inductive SessionConvener where
+  | mayor | deputyMayor | staffMember
+
+def permittedConvener : SessionConvener → Bool
+  | .mayor | .deputyMayor => true
+  | .staffMember => false
+
+def annualSessionSatisfied (count : Nat) (convener : SessionConvener) : Bool :=
+  decide (1 ≤ count) && permittedConvener convener
+
+theorem article4RequiresAnnualMeeting (convener : SessionConvener) :
+    annualSessionSatisfied 0 convener = false := rfl
+
+example : annualSessionSatisfied 1 .deputyMayor = true := rfl
+example : annualSessionSatisfied 2 .staffMember = false := rfl
+
+/- 原文
+第七条　国防教育分为重点教育和普及教育。对国家机关、社会团体的工作人员，企业事业单位、基层群众性自治组织的负责人，民兵和预备役人员，高等院校、高级中学和相当于高级中学的学生进行重点教育；对其他人员进行普及教育。
+国家机关、社会团体、学校和其他企业事业单位负责人，应当履行国防教育的组织领导责任，并带头参加国防教育活动。
+-/
+
+/- 教育对象分流。规定的人员接受重点教育，其他人员接受普及教育。机关、社会团体、学校等单位负责人承担组织领导责任并带头参与。 -/
+inductive Category7 where
+  | stateOrganStaff
+  | socialGroupStaff
+  | enterpriseHead
+  | institutionHead
+  | autonomousOrganizationHead
+  | militiaMember
+  | reservist
+  | higherEducationStudent
+  | seniorSecondaryStudent
+  | equivalentSecondaryStudent
+  | otherPerson
+
+def coveredByArticle7 : Category7 → Bool
+  | .stateOrganStaff => true
+  | .socialGroupStaff => true
+  | .enterpriseHead => true
+  | .institutionHead => true
+  | .autonomousOrganizationHead => true
+  | .militiaMember => true
+  | .reservist => true
+  | .higherEducationStudent => true
+  | .seniorSecondaryStudent => true
+  | .equivalentSecondaryStudent => true
+  | .otherPerson => false
+
+theorem article7CoversListedCases : coveredByArticle7 .stateOrganStaff = true ∧ coveredByArticle7 .socialGroupStaff = true ∧ coveredByArticle7 .enterpriseHead = true ∧ coveredByArticle7 .institutionHead = true ∧ coveredByArticle7 .autonomousOrganizationHead = true ∧ coveredByArticle7 .militiaMember = true ∧ coveredByArticle7 .reservist = true ∧ coveredByArticle7 .higherEducationStudent = true ∧ coveredByArticle7 .seniorSecondaryStudent = true ∧ coveredByArticle7 .equivalentSecondaryStudent = true ∧ coveredByArticle7 .otherPerson = false := by decide
+
+example : coveredByArticle7 .stateOrganStaff = true := rfl
+example : coveredByArticle7 .otherPerson = false := rfl
+
+/- 原文
+第八条　重点教育的对象应当学习国防理论、国防建设、国防科技、国防法律法规、国防形势与任务和武装力量建设等知识，并掌握一定的军事技能。
+普及教育的对象应当学习国防历史、国防常识、国防形势、国防法律法规、国家安全、公共安全和民族团结等基本知识。
+-/
+
+/- 普及教育主题。普及教育对象学习国防历史、常识、形势、法律法规，以及国家安全、公共安全和民族团结等基本知识。 -/
+inductive Category8 where
+  | defenseHistory
+  | defenseBasics
+  | defenseSituation
+  | defenseLaw
+  | nationalSafety
+  | publicSafety
+  | ethnicUnity
+  | commercialAccounting
+
+def coveredByArticle8 : Category8 → Bool
+  | .defenseHistory => true
+  | .defenseBasics => true
+  | .defenseSituation => true
+  | .defenseLaw => true
+  | .nationalSafety => true
+  | .publicSafety => true
+  | .ethnicUnity => true
+  | .commercialAccounting => false
+
+theorem article8CoversListedCases : coveredByArticle8 .defenseHistory = true ∧ coveredByArticle8 .defenseBasics = true ∧ coveredByArticle8 .defenseSituation = true ∧ coveredByArticle8 .defenseLaw = true ∧ coveredByArticle8 .nationalSafety = true ∧ coveredByArticle8 .publicSafety = true ∧ coveredByArticle8 .ethnicUnity = true ∧ coveredByArticle8 .commercialAccounting = false := by decide
+
+example : coveredByArticle8 .defenseHistory = true := rfl
+example : coveredByArticle8 .commercialAccounting = false := rfl
+
+/- 原文
+第十二条　小学和初级中学应当将国防教育的内容纳入有关课程，采取课堂教学与课外教学相结合的方法，通过少年军校、军事夏令营等形式对学生进行国防教育。
+-/
+
+/- 学校适用范围。小学和初中将国防教育纳入有关课程，采用课堂和课外教学相结合的方式。 -/
+inductive Category12 where
+  | primary
+  | juniorSecondary
+  | university
+
+def coveredByArticle12 : Category12 → Bool
+  | .primary => true
+  | .juniorSecondary => true
+  | .university => false
+
+theorem article12CoversListedCases : coveredByArticle12 .primary = true ∧ coveredByArticle12 .juniorSecondary = true ∧ coveredByArticle12 .university = false := by decide
+
+example : coveredByArticle12 .primary = true := rfl
+example : coveredByArticle12 .university = false := rfl
+
+/- 原文
+第十四条　民兵、预备役人员应当结合政治教育、组织整顿、军事训练、执行勤务、征兵工作以及重大节日进行国防教育。
+-/
+
+/- 教育结合场合。对民兵及预备役人员开展教育可结合政治教育、重大节日等本条所列场合。 -/
+inductive Category14 where
+  | politicalEducation
+  | majorHoliday
+  | privateCommercialPromotion
+
+def coveredByArticle14 : Category14 → Bool
+  | .politicalEducation => true
+  | .majorHoliday => true
+  | .privateCommercialPromotion => false
+
+theorem article14CoversListedCases : coveredByArticle14 .politicalEducation = true ∧ coveredByArticle14 .majorHoliday = true ∧ coveredByArticle14 .privateCommercialPromotion = false := by decide
+
+example : coveredByArticle14 .politicalEducation = true := rfl
+example : coveredByArticle14 .privateCommercialPromotion = false := rfl
+
+/- 原文
+第二十二条　市国防教育工作机构负责组织、协调有关单位从热爱国防教育事业、具备国防知识和必要的军事技能人员中选拔专兼职教员。根据需要聘用军地有关专家学者，组建国防教育讲师团，为普及和加强国防教育提供师资保障。
+-/
+
+/- 师资组织。市工作机构组织协调有关单位选拔专兼职教员，并可按需聘请军地有关专家学者组建讲师团。 -/
+inductive Category22 where
+  | municipalCoordination
+  | fullTimeInstructor
+  | partTimeInstructor
+  | expertsAsNeeded
+  | automaticAppointment
+
+def coveredByArticle22 : Category22 → Bool
+  | .municipalCoordination => true
+  | .fullTimeInstructor => true
+  | .partTimeInstructor => true
+  | .expertsAsNeeded => true
+  | .automaticAppointment => false
+
+theorem article22CoversListedCases : coveredByArticle22 .municipalCoordination = true ∧ coveredByArticle22 .fullTimeInstructor = true ∧ coveredByArticle22 .partTimeInstructor = true ∧ coveredByArticle22 .expertsAsNeeded = true ∧ coveredByArticle22 .automaticAppointment = false := by decide
+
+example : coveredByArticle22 .municipalCoordination = true := rfl
+example : coveredByArticle22 .automaticAppointment = false := rfl
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市国防教育条例».Extra3

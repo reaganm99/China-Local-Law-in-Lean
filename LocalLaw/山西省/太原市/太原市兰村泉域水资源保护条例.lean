@@ -44,3 +44,35 @@ example : explorationPrerequisites true true = true := by decide
 example : explorationPrerequisites false true = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市兰村泉域水资源保护条例»
+
+
+/- 《太原市兰村泉域水资源保护条例》
+太原市人民代表大会常务委员会 · 索引公布日 2026-08-10，施行日 2026-08-10
+https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a180a0a7c81555
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市兰村泉域水资源保护条例».Extra2
+
+/- 原文
+第二条　兰村泉域水资源保护区范围：
+东边界：太原市与阳泉市、晋中市行政区划边界。
+南边界：从王封村起向东经三给村、杨家峪村、孟家井村至张家河村。
+西边界：沿柳林河与狮子河分水岭向南至王封村。
+北边界：太原市与忻州市行政区划边界。
+-/
+
+/- 保护区边界。四个方向分别依法定行政区划线、村落经过顺序和分水岭确定。 -/
+inductive Direction where
+  | east | south | west | north
+def boundaryMarkers : Direction → List String
+  | .east => ["太原市与阳泉市、晋中市行政区划边界"]
+  | .south => ["王封村", "三给村", "杨家峪村", "孟家井村", "张家河村"]
+  | .west => ["柳林河与狮子河分水岭", "王封村"]
+  | .north => ["太原市与忻州市行政区划边界"]
+theorem southBoundaryEndpoints :
+    (boundaryMarkers .south).head? = some "王封村" ∧
+    (boundaryMarkers .south).getLast? = some "张家河村" := by decide
+example : "王封村" ∈ boundaryMarkers .west := by decide
+example : "王封村" ∉ boundaryMarkers .north := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市兰村泉域水资源保护条例».Extra2

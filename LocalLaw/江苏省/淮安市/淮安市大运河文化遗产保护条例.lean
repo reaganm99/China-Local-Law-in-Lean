@@ -60,3 +60,38 @@ example : inheritorRecommendationRequired true false true = true := by decide
 example : inheritorRecognitionRequired false true = false := by decide
 
 end LocalLaw.«江苏省».«淮安市».«淮安市大运河文化遗产保护条例»
+
+
+/- 《淮安市大运河文化遗产保护条例》
+淮安市人民代表大会常务委员会 · 索引公布日 2026-08-13，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08439b0782fa8
+-/
+
+namespace LocalLaw.«江苏省».«淮安市».«淮安市大运河文化遗产保护条例».Extra3
+
+/- 原文
+第三条　本市大运河世界文化遗产的保护范围和要求以申报世界遗产文本《中国大运河》为准。列入各级文物保护单位的大运河文化遗产的保护范围和建设控制地带以各级人民政府划定并公布的为准。其他列入淮安市大运河文化遗产保护名录的大运河文化遗产保护范围以淮安市大运河文化遗产保护规划为准。
+-/
+
+/- 世界遗产、文保单位及名录其他遗产的保护范围依据。按经认定的类别选择对应的文件；另列世界遗产保护要求和文保单位建设控制地带依据。 -/
+inductive CanalHeritage where
+  | world | protectedUnit | otherListed
+inductive BoundarySource where
+  | nomination | publishedGovernmentBoundary | cityProtectionPlan
+  deriving DecidableEq
+def protectionRangeSource : CanalHeritage → BoundarySource
+  | .world => .nomination
+  | .protectedUnit => .publishedGovernmentBoundary
+  | .otherListed => .cityProtectionPlan
+def protectionRequirementSource : CanalHeritage → Option BoundarySource
+  | .world => some .nomination
+  | _ => none
+def constructionControlSource : CanalHeritage → Option BoundarySource
+  | .protectedUnit => some .publishedGovernmentBoundary
+  | _ => none
+theorem listedOtherUsesProtectionPlan :
+    protectionRangeSource .otherListed = .cityProtectionPlan := rfl
+example : protectionRequirementSource .world = some .nomination := rfl
+example : constructionControlSource .protectedUnit ≠ some .cityProtectionPlan := by decide
+
+end LocalLaw.«江苏省».«淮安市».«淮安市大运河文化遗产保护条例».Extra3

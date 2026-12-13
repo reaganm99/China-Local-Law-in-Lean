@@ -20,6 +20,38 @@
       "claim": "当事人已履行处罚决定时，无论期限与救济状态如何，均未满足本条所列申请条件。",
       "theorem": "LocalLaw.«山西省».«大同市».«大同市建筑安全生产监督管理条例».compliancePrecludesEnforcementApplication",
       "text": "第三十七条　当事人对行政处罚决定不服的，可以依法申请行政复议或者提起行政诉讼，逾期不申请复议，又不起诉也不履行处罚决定的，由作出处罚决定的机关申请人民法院强制执行。"
+    },
+    {
+      "number": 5,
+      "part": "施工安全科学技术政策覆盖",
+      "rule": "仅表示鼓励、支持和推广的政策事项。",
+      "claim": "规则成立时首列要件成立。",
+      "theorem": "LocalLaw.«山西省».«大同市».«大同市建筑安全生产监督管理条例».Extra5.promotesConstructionSafetyResearchRequiresEncouragesAdvancedScience",
+      "text": "第五条　鼓励采用先进的科学技术，支持施工安全科学技术研究，推广施工安全先进经验及安全防护技术，促进施工安全管理科学化、标准化和规范化。"
+    },
+    {
+      "number": 15,
+      "part": "施工企业检查制度",
+      "rule": "仅表示定期和专项检查、符合标准及及时消除隐患。",
+      "claim": "规则成立时首列要件成立。",
+      "theorem": "LocalLaw.«山西省».«大同市».«大同市建筑安全生产监督管理条例».Extra5.compliesInspectionGovernanceRequiresRegularInspections",
+      "text": "第十五条　建筑施工企业应按标准建立定期和专项安全检查制度，对施工现场的安全生产、文明施工、消防、治安、卫生等工作及各种安全设施、劳动防护用品进行检查，及时消除隐患，保证安全有效。"
+    },
+    {
+      "number": 22,
+      "part": "施工现场安全设施管理",
+      "rule": "仅表示从开工起设置达标防护设施并经常维护、定期检测。",
+      "claim": "规则成立时首列要件成立。",
+      "theorem": "LocalLaw.«山西省».«大同市».«大同市建筑安全生产监督管理条例».Extra5.compliesSafetyFacilityManagementRequiresInstalledFromCommencement",
+      "text": "第二十二条　从开工之日起，建筑施工现场应设置符合建筑施工安全检查标准的安全防护设施，经常性维护、保养，并定期检测，保证正常运转。\n施工现场各类安全防护用具及施工机械设备，其技术指标和安全生产性能应符合国家标准和行业标准，并接受市住房城乡建设主管部门依法进行的监督管理。"
+    },
+    {
+      "number": 24,
+      "part": "施工现场安全生产责任制与目标管理",
+      "rule": "仅表示制度、规程、达标指标和管理责任，不表述技术操作。",
+      "claim": "规则成立时首列要件成立。",
+      "theorem": "LocalLaw.«山西省».«大同市».«大同市建筑安全生产监督管理条例».Extra5.compliesSiteAccountabilityRequiresDepartmentsAssigned",
+      "text": "第二十四条　建筑施工现场应建立各管理部门和管理人员的安全生产责任制，制定各工种安全技术操作规程和安全达标指标，实行目标管理。"
     }
   ]
 }

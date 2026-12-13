@@ -42,3 +42,30 @@ example : expiryDutiesMet true true true = true := by decide
 example : expiryDutiesMet true true false = false := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市城市市容和环境卫生管理条例»
+
+
+/- 《苏州市城市市容和环境卫生管理条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2023-12-11，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ca420dd965682
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市城市市容和环境卫生管理条例».Extra3
+
+/- 原文
+第三条　市容环卫管理工作坚持以人民为中心，遵循统一领导、分级负责、属地管理、公众参与、社会监督相结合的原则。
+-/
+
+/- 市容环卫管理原则。以人民为中心，并结合统一领导、分级负责、属地管理、公众参与和社会监督 -/
+def followsManagementPrinciples
+    (peopleCentered unifiedLeadership tieredResponsibility territorialManagement
+      publicParticipation socialOversight : Bool) : Bool :=
+  peopleCentered && unifiedLeadership && tieredResponsibility &&
+    territorialManagement && publicParticipation && socialOversight
+
+theorem all_principles_satisfy_management_rule :
+    followsManagementPrinciples true true true true true true = true := rfl
+
+example : followsManagementPrinciples true true true true true true = true := rfl
+example : followsManagementPrinciples true true true true false true = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市城市市容和环境卫生管理条例».Extra3

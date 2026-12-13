@@ -54,3 +54,38 @@ example : properConstructionReportRecipient false .standingCommittee = false := 
 example : properConstructionReportRecipient true .other = false := rfl
 
 end LocalLaw.«浙江省».«湖州市».«湖州市生态文明典范城市建设促进条例»
+
+
+/- 《湖州市生态文明典范城市建设促进条例》
+湖州市人民代表大会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06b294fc64177
+-/
+
+namespace LocalLaw.«浙江省».«湖州市».«湖州市生态文明典范城市建设促进条例».Extra9
+
+/- 原文
+第九条　本市以生态文明典范城市建设纲要为统领，发挥规划体系的引领、指导和约束作用，以高品质生态环境支撑高质量发展，绘就“在湖州看见美丽中国”的幸福图景。
+-/
+
+/- 建设纲要和规划体系。以建设纲要统领，并发挥规划体系的引领、指导和约束作用。 -/
+def planningFramework (outlineLeadership leads guides constrains : Bool) : Bool :=
+  outlineLeadership && leads && guides && constrains
+
+theorem planningRequiresOutline (outlineLeadership : Bool) :
+    planningFramework outlineLeadership true true true = true ↔ outlineLeadership = true := by
+  cases outlineLeadership <;> decide
+
+example : planningFramework true true true true = true := rfl
+example : planningFramework true true true false = false := rfl
+
+def ecologicalDevelopmentObjective (qualityEnvironmentSupportsDevelopment realizesVision : Bool) : Bool :=
+  qualityEnvironmentSupportsDevelopment && realizesVision
+
+theorem ecologicalObjectiveIncludesSupport (realizesVision : Bool) :
+    ecologicalDevelopmentObjective false realizesVision = false := by
+  rfl
+
+example : ecologicalDevelopmentObjective true true = true := rfl
+example : ecologicalDevelopmentObjective false true = false := rfl
+
+end LocalLaw.«浙江省».«湖州市».«湖州市生态文明典范城市建设促进条例».Extra9

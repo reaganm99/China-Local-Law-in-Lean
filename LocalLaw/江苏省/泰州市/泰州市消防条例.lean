@@ -47,3 +47,46 @@ example : satisfiesAuthorizedParkSupervisionBranch true true true = true := by d
 example : satisfiesAuthorizedParkSupervisionBranch true false true = false := by decide
 
 end LocalLaw.«江苏省».«泰州市».«泰州市消防条例»
+
+
+/- 《泰州市消防条例》
+泰州市人民代表大会常务委员会 · 索引公布日 2023-04-10，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb3df3b8439f
+-/
+
+namespace LocalLaw.«江苏省».«泰州市».«泰州市消防条例».Extra27
+
+/- 原文
+第二十七条　生产、经营、储存易燃易爆危险品的消防安全重点单位，应当指定掌握工艺流程、具备应急处置能力的有关人员兼职承担专业处置工作，设置辅助应急救援指挥决策的专用资料箱，根据需要配备专用灭火器材、储备专用灭火药剂并保持完好有效；发生事故时，应当立即启动应急救援预案，调派专业处置人员及时采取措施，防止引发爆炸、中毒、环境污染等其他事故，并为消防救援提供技术支持，协助做好堵漏、关阀、输转等应急处置工作。
+-/
+
+/- 重点单位人员指定职责。生产、经营、储存相关危险品的重点单位应指定具备所要求资格的兼职处置人员 -/
+def designationRequired (keyUnit produces trades stores : Bool) : Bool :=
+  keyUnit && (produces || trades || stores)
+
+def designationDutyMet (keyUnit produces trades stores designatedQualifiedPerson : Bool) : Bool :=
+  !designationRequired keyUnit produces trades stores || designatedQualifiedPerson
+
+theorem keyStorageUnitMustDesignate :
+    designationRequired true false false true = true := by decide
+
+example : designationDutyMet true false false true false = false := by decide
+example : designationDutyMet true false false true true = true := by decide
+
+/- 原文
+第二十八条　大型商业综合体和生产、经营、储存易燃易爆危险品场所的集中区域组建的消防安全区域联防互助组织，应当建立完善区域联防制度和通讯联络、应急响应机制，共同开展消防安全检查、火灾隐患整改等活动，及时处置初起火灾。
+-/
+
+/- 联防组织机制及协作职责。适用的联防互助组织应建立联防制度、联络及应急响应机制，并共同开展检查及整改 -/
+def mutualAidGovernanceMet (regionalRules communication response jointInspections jointRemediation :
+    Bool) : Bool :=
+  regionalRules && communication && response && jointInspections && jointRemediation
+
+theorem communicationMechanismRequired (rules response inspections remediation : Bool) :
+    mutualAidGovernanceMet rules false response inspections remediation = false := by
+  simp [mutualAidGovernanceMet]
+
+example : mutualAidGovernanceMet true true true true true = true := by decide
+example : mutualAidGovernanceMet true true true true false = false := by decide
+
+end LocalLaw.«江苏省».«泰州市».«泰州市消防条例».Extra27

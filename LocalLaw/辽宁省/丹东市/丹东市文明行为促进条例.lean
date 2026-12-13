@@ -39,3 +39,52 @@ example : mayAdjustAfterService true true true true = true := by decide
 example : mayAdjustAfterService true true true false = false := by decide
 
 end LocalLaw.«辽宁省».«丹东市».«丹东市文明行为促进条例»
+
+
+/- 《丹东市文明行为促进条例》
+丹东市人民代表大会常务委员会 · 索引公布日 2021-04-16，施行日 2021-06-01
+https://flk.npc.gov.cn/detail?id=ff80818179b2b3250179c536146d0814
+-/
+
+namespace LocalLaw.«辽宁省».«丹东市».«丹东市文明行为促进条例».Extra18
+
+/- 原文
+第十八条　鼓励公民无偿献血，捐献造血干细胞、遗体和人体器官(组织)。
+-/
+
+/- 对公民捐献行为的鼓励。将无偿献血、造血干细胞捐献、遗体捐献和人体器官或组织捐献列为鼓励事项 -/
+inductive DonationActivity where
+  | blood (unpaid : Bool) | hematopoieticStemCells | body | humanOrganOrTissue | other
+
+def citizenDonationEncouraged : DonationActivity → Bool
+  | .blood unpaid => unpaid
+  | .hematopoieticStemCells | .body | .humanOrganOrTissue => true
+  | .other => false
+
+theorem unpaidBloodDonationEncouraged : citizenDonationEncouraged (.blood true) = true := rfl
+
+example : citizenDonationEncouraged .body = true := by decide
+example : citizenDonationEncouraged (.blood false) = false := by decide
+
+/- 原文
+第四十一条　对违反本条例规定的不文明行为，依照《中华人民共和国治安管理处罚法》《中华人民共和国道路交通安全法》《辽宁省道路交通安全违法行为罚款执行标准规定》《辽宁省养犬管理规定》《辽宁省爱国卫生管理条例》《辽宁省城市市容和环境卫生管理规定》《辽宁省城市园林绿化管理办法》等法律、法规、规章的规定处理。
+-/
+
+/- 不文明行为的规范转介。违反本条例的不文明行为按适用的外部法律、法规或规章处理，适用性由外部规范确定 -/
+inductive HandlingNorm where
+  | publicSecurity | trafficSafety | provincialTrafficFines | dogManagement
+  | patrioticHealth | cityAppearanceAndSanitation | urbanGreening
+  | otherLawRegulationOrRule
+  deriving DecidableEq
+
+def uncivilConductReferral (violatesOrdinance : Bool)
+    (applicableNorms : List HandlingNorm) : List HandlingNorm :=
+  if violatesOrdinance then applicableNorms else []
+
+theorem referralRequiresOrdinanceViolation (norms : List HandlingNorm) :
+    uncivilConductReferral false norms = [] := rfl
+
+example : uncivilConductReferral true [.dogManagement] = [.dogManagement] := by decide
+example : uncivilConductReferral false [.urbanGreening] = [] := by decide
+
+end LocalLaw.«辽宁省».«丹东市».«丹东市文明行为促进条例».Extra18

@@ -41,3 +41,55 @@ example : eventWeatherCompliance true true false false false = false := by decid
 example : eventWeatherCompliance true false false false false = true := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市气象灾害防御条例»
+
+
+/- 《包头市气象灾害防御条例》
+包头市人民代表大会常务委员会 · 索引公布日 2026-09-20，施行日 2026-11-01
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a118e651b20e1b
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市气象灾害防御条例».Extra3
+
+/- 原文
+第三条　气象灾害防御工作坚持中国共产党的领导，以铸牢中华民族共同体意识为主线，遵循以人为本、科学防御、部门联动、社会参与、预防为主、防抗结合、统筹规划、分工合作、分级负责的原则。
+-/
+
+/- 气象灾害防御的工作原则。工作原则包括党的领导、以铸牢中华民族共同体意识为主线，以及条文列举的九项原则。 -/
+inductive GovernancePrinciple where
+  | partyLeadership | nationalCommunity | peopleFirst | scienceBased
+  | departmentCoordination | publicParticipation | preventionFirst
+  | preventionAndResponse | integratedPlanning | divisionAndCooperation | tieredAccountability
+  deriving DecidableEq
+
+def coversPrinciples (principles : List GovernancePrinciple) : Bool :=
+  ([.partyLeadership, .nationalCommunity, .peopleFirst, .scienceBased,
+    .departmentCoordination, .publicParticipation, .preventionFirst,
+    .preventionAndResponse, .integratedPlanning, .divisionAndCooperation,
+    .tieredAccountability] : List GovernancePrinciple).all (fun p => principles.contains p)
+
+theorem missing_tiered_accountability (principles : List GovernancePrinciple)
+    (h : GovernancePrinciple.tieredAccountability ∉ principles) :
+    coversPrinciples principles = false := by
+  simp [coversPrinciples, List.all_cons, h]
+
+example : coversPrinciples [.partyLeadership, .nationalCommunity, .peopleFirst, .scienceBased,
+    .departmentCoordination, .publicParticipation, .preventionFirst, .preventionAndResponse,
+    .integratedPlanning, .divisionAndCooperation, .tieredAccountability] = true := by decide
+example : coversPrinciples [.preventionFirst] = false := by decide
+
+/- 原文
+第十五条　大型建设工程、重点工程、爆炸和火灾危险环境、人员密集场所等项目应当进行雷电灾害风险评估，以确保公共安全。
+-/
+
+/- 三类工程或场所的行政评估义务。大型建设工程、重点工程、人员密集场所应当进行雷电灾害风险评估。 -/
+def requiresAssessment (largeConstruction keyProject crowdedVenue : Bool) : Bool :=
+  largeConstruction || keyProject || crowdedVenue
+
+theorem key_project_requires_assessment (largeConstruction crowdedVenue : Bool) :
+    requiresAssessment largeConstruction true crowdedVenue = true := by
+  simp [requiresAssessment]
+
+example : requiresAssessment false false true = true := by decide
+example : requiresAssessment false false false = false := by decide
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市气象灾害防御条例».Extra3

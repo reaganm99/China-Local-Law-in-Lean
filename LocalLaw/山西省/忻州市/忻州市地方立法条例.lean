@@ -40,3 +40,41 @@ example : art50MustPublishForComment true true true true = false := by decide
 example : art50MustPublishForComment true true false false = false := by decide
 
 end LocalLaw.«山西省».«忻州市».«忻州市地方立法条例»
+
+
+/- 《忻州市地方立法条例》
+忻州市人民代表大会 · 索引公布日 2024-08-06，施行日 2024-08-06
+https://flk.npc.gov.cn/detail?id=ff80818191d60d4101920454bec423c9
+-/
+
+namespace LocalLaw.«山西省».«忻州市».«忻州市地方立法条例».Extra32
+
+/- 原文
+第三十二条　经市人民代表大会全体会议表决未获通过的法规，如果提案人认为必须制定该法规，应当按照本章规定的程序重新提出。
+-/
+
+/- 大会全体会议未通过后的重新提出义务。全体会议未通过且提案人仍认为必须制定时，应按本章程序重新提出。 -/
+def mustResubmitUnderCongressChapter (passed proposerDeemsNecessary : Bool) : Bool :=
+  !passed && proposerDeemsNecessary
+
+theorem rejectedCongressDraftMustBeResubmitted :
+    mustResubmitUnderCongressChapter false true = true := rfl
+
+example : mustResubmitUnderCongressChapter true true = false := rfl
+example : mustResubmitUnderCongressChapter false false = false := rfl
+
+/- 原文
+第五十八条　经常务委员会全体会议表决未获通过的法规，如果提案人认为必须制定该法规，可以按照本章规定的程序重新提出。
+-/
+
+/- 常委会全体会议未通过后的重新提出权限。全体会议未通过且提案人仍认为必须制定时，可以按本章程序重新提出。 -/
+def mayResubmitUnderCommitteeChapter (passed proposerDeemsNecessary : Bool) : Bool :=
+  !passed && proposerDeemsNecessary
+
+theorem rejectedCommitteeDraftMayBeResubmitted :
+    mayResubmitUnderCommitteeChapter false true = true := rfl
+
+example : mayResubmitUnderCommitteeChapter false false = false := rfl
+example : mayResubmitUnderCommitteeChapter true true = false := rfl
+
+end LocalLaw.«山西省».«忻州市».«忻州市地方立法条例».Extra32

@@ -55,3 +55,28 @@ example : mayApproveEarlyRestoration true true true false = false := rfl
 example : restorationFollowUp true true false = false := rfl
 
 end LocalLaw.«江苏省».«南通市».«南通市生态环境损害赔偿程序规定»
+
+
+/- 《南通市生态环境损害赔偿程序规定》
+南通市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a084109b2e20d4
+-/
+
+namespace LocalLaw.«江苏省».«南通市».«南通市生态环境损害赔偿程序规定».Extra2
+
+/- 原文
+第二条　本规定所称生态环境损害，是指因污染环境、破坏生态造成大气、地表水、地下水、土壤、森林等环境要素和植物、动物、微生物等生物要素的不利改变，以及上述要素构成的生态系统功能退化。
+-/
+
+/- 生态环境损害的定义。污染环境或者破坏生态造成环境要素或生物要素的不利改变，或者造成生态系统功能退化，构成本条所称损害。 -/
+def ecologicalDamage (pollution destruction environmentalChange biologicalChange degradation : Bool) : Bool :=
+  (pollution || destruction) && (environmentalChange || biologicalChange || degradation)
+
+theorem damage_requires_cause_and_effect (p d e b g : Bool) :
+    ecologicalDamage p d e b g = true ↔ (p = true ∨ d = true) ∧ (e = true ∨ b = true ∨ g = true) := by
+  cases p <;> cases d <;> cases e <;> cases b <;> cases g <;> decide
+
+example : ecologicalDamage false true false false true = true := by decide
+example : ecologicalDamage false false true true true = false := by decide
+
+end LocalLaw.«江苏省».«南通市».«南通市生态环境损害赔偿程序规定».Extra2

@@ -39,3 +39,44 @@ example : eligibleForFreeUse false true true true = true := by decide
 example : eligibleForFreeUse true false true false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«通辽市».«通辽市蒙古族音乐类非物质文化遗产保护条例»
+
+
+/- 《通辽市蒙古族音乐类非物质文化遗产保护条例》
+通辽市人民代表大会常务委员会 · 索引公布日 2024-06-06，施行日 2024-06-06
+https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190952c593616d1
+-/
+
+namespace LocalLaw.«内蒙古自治区».«通辽市».«通辽市蒙古族音乐类非物质文化遗产保护条例».Extra10
+
+/- 原文
+第十条　对尚未列入名录的蒙古族音乐类非物质文化遗产项目，鼓励和扶持有条件的公民、法人和其他组织开展抢救、记录、传承等保护工作。
+-/
+
+/- 未列入名录的蒙古族音乐类非物质文化遗产项目。具备条件的公民、法人或者其他组织，对未列入名录的此类项目开展抢救、记录、传承等保护工作，属于本条鼓励和扶持的范围。 -/
+inductive HeritageActor where
+  | citizen | legalPerson | otherOrganization | outsideClasses
+
+inductive ProtectionWork where
+  | salvage | recording | transmission | other (protective : Bool)
+
+def recognizedHeritageActor : HeritageActor → Bool
+  | .outsideClasses => false
+  | _ => true
+
+def protectionWorkCovered : ProtectionWork → Bool
+  | .other protective => protective
+  | _ => true
+
+def eligibleForHeritageSupport (mongolianMusicHeritage listed qualified : Bool)
+    (actor : HeritageActor) (work : ProtectionWork) : Bool :=
+  mongolianMusicHeritage && !listed && qualified &&
+    recognizedHeritageActor actor && protectionWorkCovered work
+
+theorem qualifiedCitizenRecordingQualifies :
+    eligibleForHeritageSupport true false true .citizen .recording = true := rfl
+
+example : eligibleForHeritageSupport true false true .legalPerson .transmission = true := by decide
+example : eligibleForHeritageSupport true true true .legalPerson .transmission = false := by decide
+example : eligibleForHeritageSupport true false false .otherOrganization .salvage = false := by decide
+
+end LocalLaw.«内蒙古自治区».«通辽市».«通辽市蒙古族音乐类非物质文化遗产保护条例».Extra10

@@ -40,3 +40,26 @@ example : publicParking true false true true = true := by decide
 example : publicParking false true false true = false := by decide
 
 end LocalLaw.«河北省».«张家口市».«张家口市城市市容和环境卫生管理条例»
+
+
+/- 《张家口市城市市容和环境卫生管理条例》
+张家口市人民代表大会常务委员会 · 索引公布日 2020-10-13，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff80808175265dd40175ceefa0ad7ad0
+-/
+
+namespace LocalLaw.«河北省».«张家口市».«张家口市城市市容和环境卫生管理条例».Extra15
+
+/- 原文
+第十五条　在建筑物外立面或者顶部安装的太阳能板、空调外机、防盗网等设施设备，应当保持安全、整洁、美观。
+-/
+
+/- 建筑外立面或顶部设备。在外立面或顶部安装的设备应当保持安全、整洁和美观。 -/
+def equipmentCompliant (exteriorOrRoof safe clean visuallyOrderly : Bool) : Bool :=
+  !exteriorOrRoof || (safe && clean && visuallyOrderly)
+
+theorem equipmentCompliantRule : equipmentCompliant true false true true = false := by decide
+
+example : equipmentCompliant true true true true = true := by decide
+example : equipmentCompliant true true false true = false := by decide
+
+end LocalLaw.«河北省».«张家口市».«张家口市城市市容和环境卫生管理条例».Extra15

@@ -50,3 +50,44 @@ example : passesDismissalRestriction true true true = true := rfl
 example : passesDismissalRestriction true false true = false := rfl
 
 end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市见义勇为人员奖励和权益保障条例»
+
+
+/- 《乌兰察布市见义勇为人员奖励和权益保障条例》
+乌兰察布市人民代表大会常务委员会 · 索引公布日 2025-08-08，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cf5422724cfb
+-/
+
+namespace LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市见义勇为人员奖励和权益保障条例».Extra3
+
+/- 原文
+第三条　见义勇为行为的确认、见义勇为人员的奖励和权益保障工作坚持中国共产党的领导，以铸牢中华民族共同体意识为工作主线，坚持公开、公正、及时，遵循精神鼓励、物质奖励、抚恤优待和社会保障相结合的原则。
+-/
+
+/- 工作原则。三类工作均须遵循所列领导、主线、程序和激励保障原则 -/
+structure RecognitionPrinciples where
+  partyLeadership : Bool
+  communityAwareness : Bool
+  openProcess : Bool
+  fairProcess : Bool
+  timely : Bool
+  moralEncouragement : Bool
+  materialReward : Bool
+  preferentialCare : Bool
+  socialSecurity : Bool
+
+def followsRecognitionPrinciples (p : RecognitionPrinciples) : Prop :=
+  p.partyLeadership = true ∧ p.communityAwareness = true ∧
+  p.openProcess = true ∧ p.fairProcess = true ∧ p.timely = true ∧
+  p.moralEncouragement = true ∧ p.materialReward = true ∧
+  p.preferentialCare = true ∧ p.socialSecurity = true
+
+theorem timelinessRequired {p : RecognitionPrinciples}
+    (h : followsRecognitionPrinciples p) : p.timely = true :=
+  h.2.2.2.2.1
+
+example : followsRecognitionPrinciples ⟨true,true,true,true,true,true,true,true,true⟩ :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+example : ¬ followsRecognitionPrinciples ⟨true,true,true,true,false,true,true,true,true⟩ :=
+  fun h => Bool.noConfusion (timelinessRequired h)
+
+end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市见义勇为人员奖励和权益保障条例».Extra3

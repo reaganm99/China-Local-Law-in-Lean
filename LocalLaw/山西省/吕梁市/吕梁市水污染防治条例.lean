@@ -54,3 +54,33 @@ example : meetsCentralDischargeConditions true true = true := by decide
 example : meetsCentralDischargeConditions true false = false := by decide
 
 end LocalLaw.«山西省».«吕梁市».«吕梁市水污染防治条例»
+
+
+/- 《吕梁市水污染防治条例》
+吕梁市人民代表大会常务委员会 · 索引公布日 2019-12-02，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172e03cdda116d7
+-/
+
+namespace LocalLaw.«山西省».«吕梁市».«吕梁市水污染防治条例».Extra19
+
+/- 原文
+第十九条　规模化畜禽养殖场（小区）、屠宰场应当配套建设畜禽粪便、污水综合利用或者无害化处理设施，并保障其正常运行，保证污水达标排放。
+-/
+
+/- 规模化畜禽养殖场（小区）及屠宰场的配套环保义务。应配建畜禽粪便和污水综合利用或无害化处理设施，保障正常运行及污水达标排放。 -/
+def article19DutyMet (reuseFacility treatmentFacility operational compliantDischarge : Bool) :
+    Bool :=
+  (reuseFacility || treatmentFacility) && operational && compliantDischarge
+
+theorem facilityAlternativeRequiresOperationAndCompliantDischarge
+    (reuseFacility treatmentFacility : Bool) :
+    article19DutyMet reuseFacility treatmentFacility true true =
+      (reuseFacility || treatmentFacility) ∧
+    article19DutyMet reuseFacility treatmentFacility false true = false ∧
+    article19DutyMet reuseFacility treatmentFacility true false = false := by
+  cases reuseFacility <;> cases treatmentFacility <;> decide
+
+example : article19DutyMet false true true true = true := rfl
+example : article19DutyMet true false true false = false := rfl
+
+end LocalLaw.«山西省».«吕梁市».«吕梁市水污染防治条例».Extra19

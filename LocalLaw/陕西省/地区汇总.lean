@@ -67,6 +67,7 @@ import LocalLaw.«陕西省».«咸阳市».«条文补录2601»
 import LocalLaw.«陕西省».«咸阳市».«条文补录2701»
 import LocalLaw.«陕西省».«咸阳市».«条文补录2801»
 import LocalLaw.«陕西省».«咸阳市».«条文补录2901»
+import LocalLaw.«陕西省».«咸阳市».«条文补录29301»
 import LocalLaw.«陕西省».«咸阳市».«条文补录3001»
 import LocalLaw.«陕西省».«咸阳市».«条文补录301»
 import LocalLaw.«陕西省».«咸阳市».«条文补录3101»
@@ -182,6 +183,7 @@ import LocalLaw.«陕西省».«商洛市».«条文补录2601»
 import LocalLaw.«陕西省».«商洛市».«条文补录2701»
 import LocalLaw.«陕西省».«商洛市».«条文补录2801»
 import LocalLaw.«陕西省».«商洛市».«条文补录2901»
+import LocalLaw.«陕西省».«商洛市».«条文补录29301»
 import LocalLaw.«陕西省».«商洛市».«条文补录3001»
 import LocalLaw.«陕西省».«商洛市».«条文补录301»
 import LocalLaw.«陕西省».«商洛市».«条文补录3101»
@@ -321,6 +323,7 @@ import LocalLaw.«陕西省».«安康市».«条文补录2701»
 import LocalLaw.«陕西省».«安康市».«条文补录27501»
 import LocalLaw.«陕西省».«安康市».«条文补录2801»
 import LocalLaw.«陕西省».«安康市».«条文补录2901»
+import LocalLaw.«陕西省».«安康市».«条文补录29301»
 import LocalLaw.«陕西省».«安康市».«条文补录301»
 import LocalLaw.«陕西省».«安康市».«条文补录3101»
 import LocalLaw.«陕西省».«安康市».«条文补录3201»
@@ -443,6 +446,7 @@ import LocalLaw.«陕西省».«宝鸡市».«条文补录2601»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录2701»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录2801»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录2901»
+import LocalLaw.«陕西省».«宝鸡市».«条文补录29301»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录301»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录3101»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录3201»
@@ -560,6 +564,7 @@ import LocalLaw.«陕西省».«延安市».«条文补录2701»
 import LocalLaw.«陕西省».«延安市».«条文补录27201»
 import LocalLaw.«陕西省».«延安市».«条文补录2801»
 import LocalLaw.«陕西省».«延安市».«条文补录2901»
+import LocalLaw.«陕西省».«延安市».«条文补录29301»
 import LocalLaw.«陕西省».«延安市».«条文补录301»
 import LocalLaw.«陕西省».«延安市».«条文补录3101»
 import LocalLaw.«陕西省».«延安市».«条文补录3201»
@@ -798,6 +803,9 @@ import LocalLaw.«陕西省».«本级».«条文补录27201»
 import LocalLaw.«陕西省».«本级».«条文补录27501»
 import LocalLaw.«陕西省».«本级».«条文补录2801»
 import LocalLaw.«陕西省».«本级».«条文补录2901»
+import LocalLaw.«陕西省».«本级».«条文补录29201»
+import LocalLaw.«陕西省».«本级».«条文补录29301»
+import LocalLaw.«陕西省».«本级».«条文补录29501»
 import LocalLaw.«陕西省».«本级».«条文补录3001»
 import LocalLaw.«陕西省».«本级».«条文补录301»
 import LocalLaw.«陕西省».«本级».«条文补录302»
@@ -937,6 +945,7 @@ import LocalLaw.«陕西省».«榆林市».«条文补录2601»
 import LocalLaw.«陕西省».«榆林市».«条文补录2701»
 import LocalLaw.«陕西省».«榆林市».«条文补录2801»
 import LocalLaw.«陕西省».«榆林市».«条文补录2901»
+import LocalLaw.«陕西省».«榆林市».«条文补录29301»
 import LocalLaw.«陕西省».«榆林市».«条文补录301»
 import LocalLaw.«陕西省».«榆林市».«条文补录3101»
 import LocalLaw.«陕西省».«榆林市».«条文补录3201»
@@ -1062,6 +1071,7 @@ import LocalLaw.«陕西省».«汉中市».«条文补录2601»
 import LocalLaw.«陕西省».«汉中市».«条文补录2701»
 import LocalLaw.«陕西省».«汉中市».«条文补录2801»
 import LocalLaw.«陕西省».«汉中市».«条文补录2901»
+import LocalLaw.«陕西省».«汉中市».«条文补录29301»
 import LocalLaw.«陕西省».«汉中市».«条文补录301»
 import LocalLaw.«陕西省».«汉中市».«条文补录3101»
 import LocalLaw.«陕西省».«汉中市».«条文补录3201»
@@ -1178,6 +1188,7 @@ import LocalLaw.«陕西省».«渭南市».«条文补录2601»
 import LocalLaw.«陕西省».«渭南市».«条文补录2701»
 import LocalLaw.«陕西省».«渭南市».«条文补录2801»
 import LocalLaw.«陕西省».«渭南市».«条文补录2901»
+import LocalLaw.«陕西省».«渭南市».«条文补录29301»
 import LocalLaw.«陕西省».«渭南市».«条文补录3001»
 import LocalLaw.«陕西省».«渭南市».«条文补录301»
 import LocalLaw.«陕西省».«渭南市».«条文补录3101»
@@ -1363,6 +1374,9 @@ import LocalLaw.«陕西省».«西安市».«条文补录2701»
 import LocalLaw.«陕西省».«西安市».«条文补录27201»
 import LocalLaw.«陕西省».«西安市».«条文补录2801»
 import LocalLaw.«陕西省».«西安市».«条文补录2901»
+import LocalLaw.«陕西省».«西安市».«条文补录29101»
+import LocalLaw.«陕西省».«西安市».«条文补录29201»
+import LocalLaw.«陕西省».«西安市».«条文补录29301»
 import LocalLaw.«陕西省».«西安市».«条文补录3001»
 import LocalLaw.«陕西省».«西安市».«条文补录301»
 import LocalLaw.«陕西省».«西安市».«条文补录302»
@@ -1516,6 +1530,7 @@ import LocalLaw.«陕西省».«铜川市».«条文补录2601»
 import LocalLaw.«陕西省».«铜川市».«条文补录2701»
 import LocalLaw.«陕西省».«铜川市».«条文补录2801»
 import LocalLaw.«陕西省».«铜川市».«条文补录2901»
+import LocalLaw.«陕西省».«铜川市».«条文补录29301»
 import LocalLaw.«陕西省».«铜川市».«条文补录3001»
 import LocalLaw.«陕西省».«铜川市».«条文补录301»
 import LocalLaw.«陕西省».«铜川市».«条文补录3101»

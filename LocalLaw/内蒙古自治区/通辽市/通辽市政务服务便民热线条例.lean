@@ -71,3 +71,36 @@ example : ¬ RepeatRequestGuidanceRequired true false true true false true := by
   decide
 
 end LocalLaw.«内蒙古自治区».«通辽市».«通辽市政务服务便民热线条例»
+
+
+/- 《通辽市政务服务便民热线条例》
+通辽市人民代表大会常务委员会 · 索引公布日 2024-08-01，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff8081819150458d019192d1f8b818c3
+-/
+
+namespace LocalLaw.«内蒙古自治区».«通辽市».«通辽市政务服务便民热线条例».Extra10
+
+/- 原文
+第十条　热线受理本市行政管辖范围内的政务服务、经济调节、市场监管、社会管理、公共服务、生态环境保护等领域的各类非紧急诉求。
+-/
+
+/- 热线受理范围。属于本市行政管辖且属于相关政务领域的非紧急诉求纳入受理范围。条文领域列举为开放式。 -/
+inductive HotlineField where
+  | governmentServices | economicRegulation | marketOversight | socialAdministration
+  | publicServices | environmentalProtection | other (withinScope : Bool)
+
+def hotlineFieldCovered : HotlineField → Bool
+  | .other withinScope => withinScope
+  | _ => true
+
+def hotlineAccepts (localJurisdiction urgent : Bool) (field : HotlineField) : Bool :=
+  localJurisdiction && !urgent && hotlineFieldCovered field
+
+theorem localNonEmergencyEnvironmentalRequestQualifies :
+    hotlineAccepts true false .environmentalProtection = true := rfl
+
+example : hotlineAccepts true true .publicServices = false := by decide
+example : hotlineAccepts false false .marketOversight = false := by decide
+example : hotlineAccepts true false (.other true) = true := by decide
+
+end LocalLaw.«内蒙古自治区».«通辽市».«通辽市政务服务便民热线条例».Extra10

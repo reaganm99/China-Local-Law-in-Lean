@@ -51,3 +51,37 @@ example : waterFeeObligations true false false = (true, false) := by decide
 example : waterFeeObligations true true true = (false, true) := by decide
 
 end LocalLaw.«浙江省».«宁波市».«宁波市水资源管理条例»
+
+
+/- 《宁波市水资源管理条例》
+宁波市人民代表大会常务委员会 · 索引公布日 2010-08-11
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c120c2a80
+-/
+
+namespace LocalLaw.«浙江省».«宁波市».«宁波市水资源管理条例».Extra3
+
+/- 原文
+第三条　水资源属于国家所有。农村集体经济组织的水塘和由农村集体经济组织修建管理的水库中的水，归该农村集体经济组织使用。
+-/
+
+/- 水资源所有权及农村集体经济组织使用权。水资源属国家所有。对组织水塘及由同一组织修建且管理的水库，规定该组织的使用权。 -/
+inductive WaterOwner where
+  | state | collective | other
+  deriving DecidableEq
+
+def ownershipRecordMatches (resourceInScope : Bool) (recordedOwner : WaterOwner) : Bool :=
+  resourceInScope && recordedOwner == .state
+
+example : ownershipRecordMatches true .state = true := rfl
+example : ownershipRecordMatches true .collective = false := rfl
+example : ownershipRecordMatches false .state = false := rfl
+-- 使用权和所有权分别核对。下列三个输入须针对同一农村集体经济组织。
+def CollectiveUse (ownPond builtReservoir managesReservoir : Bool) : Prop :=
+  ownPond = true ∨ (builtReservoir = true ∧ managesReservoir = true)
+theorem management_alone_insufficient : ¬ CollectiveUse false false true := by
+  unfold CollectiveUse
+  decide
+example : CollectiveUse false true true := by unfold CollectiveUse; decide
+example : ¬ CollectiveUse false true false := by unfold CollectiveUse; decide
+
+end LocalLaw.«浙江省».«宁波市».«宁波市水资源管理条例».Extra3

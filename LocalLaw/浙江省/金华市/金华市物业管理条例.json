@@ -20,6 +20,14 @@
       "claim": "仅在信息平台发布不满足张贴要求",
       "theorem": "LocalLaw.«浙江省».«金华市».«金华市物业管理条例».onlinePublicationAloneInsufficient",
       "text": "第五十二条　本条例规定的公示、公告，应当在物业服务区域内显著位置公开张贴，也可以通过微信等信息平台予以发布。"
+    },
+    {
+      "number": 8,
+      "part": "业主身份",
+      "rule": "房屋所有权人具有业主身份。",
+      "claim": "在租住关系存在时，有无房屋所有权仍决定本条业主身份。",
+      "theorem": "LocalLaw.«浙江省».«金华市».«金华市物业管理条例».Extra8.ownershipDeterminesOwnerStatusForTenants",
+      "text": "第八条　房屋所有权人为业主。"
     }
   ]
 }

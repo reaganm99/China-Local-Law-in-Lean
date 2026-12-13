@@ -43,3 +43,43 @@ example : emergencyProtectionRequired true true = false := by decide
 example : emergencyProtectionRequired false false = false := by decide
 
 end LocalLaw.«江苏省».«淮安市».«淮安国家历史文化名城保护条例»
+
+
+/- 《淮安国家历史文化名城保护条例》
+淮安市人民代表大会常务委员会 · 索引公布日 2025-12-01，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019b736b4f6d0c55
+-/
+
+namespace LocalLaw.«江苏省».«淮安市».«淮安国家历史文化名城保护条例».Extra7
+
+/- 原文
+第七条　经市人民政府批准，淮安区人民政府会同市住房和城乡建设等部门建立专家咨询工作机制，遴选有关城市规划、建设、文化、文物、水利、交通、园林、消防以及法律等方面的专家组成国家历史文化名城保护专家咨询委员会，参与保护规划、保护名录、建设管理等重大议题和重要项目的评估论证，并提供相关工作建议。
+-/
+
+/- 专家咨询机制的设立主体及参与事项。以市政府批准为设立前提，由淮安区政府会同市住建等部门设立；委员会参与重大议题和重要项目的评估论证并提出建议。 -/
+def consultationMechanismComplies
+    (cityApproved districtLed municipalDepartmentsParticipate : Bool) : Bool :=
+  cityApproved && districtLed && municipalDepartmentsParticipate
+inductive ConsultationMatter where
+  | majorIssue | importantProject | otherMatter
+def assignedExpertReview : ConsultationMatter → Bool
+  | .majorIssue | .importantProject => true
+  | .otherMatter => false
+theorem approvalRequiredForConsultationMechanism (lead joint : Bool) :
+    consultationMechanismComplies false lead joint = false := rfl
+example : consultationMechanismComplies true true true = true := rfl
+example : consultationMechanismComplies true true false = false := rfl
+
+/- 原文
+第二十六条　本市其他县（区）人民政府，参照本条例规定的淮安区人民政府具体保护职责，做好本行政区域内的历史文化保护工作。
+-/
+
+/- 其他县区政府参照履职的地域范围。其他县区政府在本行政区域内参照淮安区政府的具体保护职责开展历史文化保护。 -/
+def refersToHuaianDuties (isOtherCountyOrDistrict inOwnArea : Bool) : Bool :=
+  isOtherCountyOrDistrict && inOwnArea
+theorem otherGovernmentRefersWithinOwnArea :
+    refersToHuaianDuties true true = true := rfl
+example : refersToHuaianDuties true true = true := rfl
+example : refersToHuaianDuties true false = false := rfl
+
+end LocalLaw.«江苏省».«淮安市».«淮安国家历史文化名城保护条例».Extra7

@@ -48,3 +48,27 @@ example : mustAcceptAndMaintainCommonFacilities true true true false = false := 
 example : mustAcceptAndMaintainCommonFacilities true false true true = false := by decide
 
 end LocalLaw.«浙江省».«嘉兴市».«嘉兴市住宅物业管理条例»
+
+
+/- 《嘉兴市住宅物业管理条例》
+嘉兴市人民代表大会常务委员会 · 索引公布日 2026-04-02，施行日 2026-04-02
+https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dce048a1937d9
+-/
+
+namespace LocalLaw.«浙江省».«嘉兴市».«嘉兴市住宅物业管理条例».Extra2
+
+/- 原文
+第二条　本条例所称住宅物业管理（以下简称物业管理），是指住宅物业业主选聘物业服务人，按照物业服务合同的约定，对建筑物及其附属设施的维修养护、环境卫生和相关秩序的管理维护。
+-/
+
+/- 住宅物业管理定义。业主选聘物业服务人，并按物业服务合同维护建筑物及附属设施、环境卫生和相关秩序 -/
+def qualifiesAsResidentialPropertyManagement
+    (selectedByOwners pursuantToContract facilityMaintenance sanitation orderMaintenance : Bool) : Bool :=
+  selectedByOwners && pursuantToContract && facilityMaintenance && sanitation && orderMaintenance
+
+theorem propertyManagementRequiresContract :
+    qualifiesAsResidentialPropertyManagement true false true true true = false := rfl
+example : qualifiesAsResidentialPropertyManagement true true true true true = true := rfl
+example : qualifiesAsResidentialPropertyManagement false true true true true = false := rfl
+
+end LocalLaw.«浙江省».«嘉兴市».«嘉兴市住宅物业管理条例».Extra2

@@ -53,3 +53,32 @@ example : ¬ penaltyRegistrationBar 4 False := by
   decide
 
 end LocalLaw.«浙江省».«舟山市».«舟山市养犬管理条例»
+
+
+/- 《舟山市养犬管理条例》
+舟山市人民代表大会常务委员会 · 索引公布日 2024-06-15，施行日 2024-06-15
+https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e114b985c58
+-/
+
+namespace LocalLaw.«浙江省».«舟山市».«舟山市养犬管理条例».Extra11
+
+/- 原文
+第十一条　重点管理区内实行犬只狂犬病免疫和犬只准养登记制度。未经狂犬病免疫和准养登记，任何单位和个人不得饲养犬只。
+一般管理区内实行犬只狂犬病免疫制度。
+-/
+
+/- 分区免疫与登记制度。重点管理区养犬须满足既有免疫和准养登记，一般管理区实行免疫制度 -/
+inductive DogManagementZone where
+  | priority | general
+def dogRequirementsMet (zone : DogManagementZone) (immunized registered : Bool) : Bool :=
+  match zone with
+  | .priority => immunized && registered
+  | .general => immunized
+theorem dogZoneRequirements (i r : Bool) :
+    (dogRequirementsMet .priority i r = true ↔ i = true ∧ r = true) ∧
+    (dogRequirementsMet .general i r = true ↔ i = true) := by
+  cases i <;> cases r <;> decide
+example : dogRequirementsMet .general true false = true := rfl
+example : dogRequirementsMet .priority true false = false := rfl
+
+end LocalLaw.«浙江省».«舟山市».«舟山市养犬管理条例».Extra11

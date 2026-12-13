@@ -42,3 +42,47 @@ example : communityOrganizationScope false true false false = true := by decide
 example : communityOrganizationScope false true true false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市物业管理条例»
+
+
+/- 《乌兰察布市物业管理条例》
+乌兰察布市人民代表大会常务委员会 · 索引公布日 2025-10-11，施行日 2025-10-11
+https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a29b13b2e756b
+-/
+
+namespace LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市物业管理条例».Extra8
+
+/- 原文
+第八条　同一个物业管理区域内的业主大会会议筹备组，由业主、建设单位、苏木乡镇人民政府、街道办事处和嘎查村民委员会、社区居民委员会的代表组成，筹备组成员人数应为单数，其中业主代表人数不低于总人数的一半，筹备组组长由苏木乡镇人民政府、街道办事处代表担任。
+-/
+
+/- 业主大会会议筹备组组成。组员涵盖所列来源，人数为奇数，业主不少于一半，组长来自苏木乡镇政府或街道办事处 -/
+inductive PreparatoryRepresentative where
+  | owner | developer | township | subdistrict | village | community
+  deriving DecidableEq
+
+def compliantPreparatoryGroup (members : List PreparatoryRepresentative)
+    (leader : PreparatoryRepresentative) : Prop :=
+  let owners := (members.filter (· == .owner)).length
+  2 * owners ≥ members.length ∧ members.length % 2 = 1 ∧
+  .owner ∈ members ∧ .developer ∈ members ∧
+  (.township ∈ members ∨ .subdistrict ∈ members) ∧
+  (.village ∈ members ∨ .community ∈ members) ∧
+  leader ∈ members ∧ (leader = .township ∨ leader = .subdistrict)
+
+theorem ownersStrictMajority {members : List PreparatoryRepresentative}
+    {leader : PreparatoryRepresentative} (h : compliantPreparatoryGroup members leader) :
+    members.length < 2 * (members.filter (· == .owner)).length := by
+  have half := h.1
+  have odd := h.2.1
+  omega
+
+example : compliantPreparatoryGroup
+    [.owner,.owner,.owner,.developer,.township,.village,.owner] .township := by
+  unfold compliantPreparatoryGroup
+  decide
+example : ¬ compliantPreparatoryGroup
+    [.owner,.owner,.owner,.developer,.township,.village,.owner] .developer := by
+  unfold compliantPreparatoryGroup
+  decide
+
+end LocalLaw.«内蒙古自治区».«乌兰察布市».«乌兰察布市物业管理条例».Extra8

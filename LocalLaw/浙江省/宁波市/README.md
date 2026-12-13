@@ -2,7 +2,7 @@
 
 [返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **104 件**。其中 102 件合计 **4,128 条**，2 件条数待核。已开始 102 件，含 3911 条规则和 101 条施行日。
+候选 **104 件**。其中 102 件合计 **4,128 条**，2 件条数待核。已开始 102 件，含 3923 条规则和 101 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -377,6 +377,29 @@ example : ¬ theoryTeacherEducationAndPractice true false := by
 ### [宁波市人民代表大会代表建议、批评和意见办理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286fa0182dc2)
 
 索引公布日 2017-01-23。
+
+> 第二条　本条例所称代表建议、批评和意见，是指代表在市人民代表大会会议期间和闭会期间向市人民代表大会及其常务委员会提出的对各方面工作的建议、批评和意见，以及市人民代表大会主席团对代表作为议案提出，但不符合议案基本要求，决定作为建议、批评和意见处理的。
+
+[第 2 条 · 代表建议、批评和意见的定义 · 查看 Lean 形式化](宁波市人民代表大会代表建议、批评和意见办理条例.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表建议、批评和意见的定义。代表直接向市人大或其常委会提出，或者由市人大主席团决定转作建议、批评和意见。 -/
+def Qualifies (directFromDeputy toCongressOrStandingCommittee
+    motionFromDeputy failsMotionRequirements presidiumReclassifies : Bool) : Prop :=
+  (directFromDeputy = true ∧ toCongressOrStandingCommittee = true) ∨
+  (motionFromDeputy = true ∧ failsMotionRequirements = true ∧ presidiumReclassifies = true)
+theorem qualifies_iff (a b c d e : Bool) :
+    Qualifies a b c d e ↔ (a && b || c && d && e) = true := by
+  unfold Qualifies
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+example : Qualifies false false true true true := by unfold Qualifies; decide
+example : ¬ Qualifies false true true true false := by unfold Qualifies; decide
+```
+
+</details>
 
 > 第八条　代表建议、批评和意见应当实事求是，简明扼要，做到有情况、有分析、有具体意见。
 > 代表建议、批评和意见应当一事一件，一般应使用统一印制的代表建议、批评和意见专用纸，并由代表亲笔签名；在代表身份得到电子认证前提下，也可以通过市人大常委会代表建议、批评和意见专用网提出。
@@ -3703,6 +3726,52 @@ example : timelyNoticeRequired true true false = false := by decide
 
 索引公布日 2004-12-20。
 
+> 第四条　无居民海岛属于国家所有，林地或土地依照法律规定已属于集体所有的除外。
+
+[第 4 条 · 无居民海岛所有权 · 查看 Lean 形式化](宁波市无居民海岛管理条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无居民海岛所有权。无居民海岛的一般所有权归国家，依法已归集体所有的林地或土地除外。 -/
+inductive IslandProperty where
+  | forestLand | otherLand | remainingIsland
+def IsStateOwned : IslandProperty → Bool → Bool
+  | .forestLand, collective | .otherLand, collective => !collective
+  | .remainingIsland, _ => true
+theorem collective_exception_requires_legal_title (kind : IslandProperty) :
+    IsStateOwned kind false = true := by cases kind <;> rfl
+example : IsStateOwned .remainingIsland true = true := rfl
+example : IsStateOwned .forestLand true = false := rfl
+```
+
+</details>
+
+> 第十二条　旅游、娱乐项目的无居民海岛使用权最高期限为四十年，其他项目为五十年。
+
+[第 12 条 · 使用权最长期限 · 查看 Lean 形式化](宁波市无居民海岛管理条例.lean#L81)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 使用权最长期限。旅游、娱乐项目的最高期限为四十年，其他项目为五十年。 -/
+inductive ProjectKind where
+  | tourism | entertainment | other
+def MaxYears : ProjectKind → Nat
+  | .tourism | .entertainment => 40
+  | .other => 50
+def WithinMaximum (kind : ProjectKind) (years : Nat) : Prop := years ≤ MaxYears kind
+theorem forty_one_year_boundary :
+    ¬ WithinMaximum .tourism 41 ∧ ¬ WithinMaximum .entertainment 41 ∧
+      WithinMaximum .other 41 := by unfold WithinMaximum; decide
+example : WithinMaximum .tourism 40 := by unfold WithinMaximum; decide
+example : ¬ WithinMaximum .other 51 := by unfold WithinMaximum; decide
+```
+
+</details>
+
 > 第十三条　申请利用无居民海岛应当具备下列条件：
 > 1.  利用项目符合无居民海岛保护与利用规划；
 > 2.  利用项目已通过环境影响评价；
@@ -3758,6 +3827,35 @@ theorem qualificationOrIdentityProofSuffices (qualificationProof identityProof :
 
 example : islandUseMaterialsComplete true false true true true true true true = true := by decide
 example : islandUseMaterialsComplete true true false false true true true true = false := by decide
+```
+
+</details>
+
+> 第二十条　未经有关行政主管部门依法批准不得在无居民海岛从事下列行为：
+> （一）采挖砂石、取土、爆破；
+> （二）砍伐林木和垦荒种植；
+> （三）捕鸟、采拾鸟蛋、损毁鸟巢。
+
+[第 20 条 · 无居民海岛指定活动的事前批准要求 · 查看 Lean 形式化](宁波市无居民海岛管理条例.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无居民海岛指定活动的事前批准要求。本条列举的活动应先获得有关行政主管部门依法批准。以活动种类作为报批判断的输入。 -/
+inductive IslandActivity where
+  | quarrying | soilRemoval | blasting | treeFelling | clearanceAndCultivation
+  | birdCapture | eggCollection | nestDamage | other
+def ArticleRestricts : IslandActivity → Bool
+  | .other => false
+  | _ => true
+def Prohibited (activity : IslandActivity) (competentAuthority lawfulApproval : Bool) : Bool :=
+  ArticleRestricts activity && !(competentAuthority && lawfulApproval)
+theorem listed_activities_require_lawful_approval (activity : IslandActivity)
+    (listed : ArticleRestricts activity = true) :
+    Prohibited activity true false = true := by simp [Prohibited, listed]
+example : Prohibited .treeFelling false true = true := rfl
+example : Prohibited .eggCollection true true = false := rfl
 ```
 
 </details>
@@ -4069,6 +4167,37 @@ example : lightningProtectionComplies false true true true = false := by decide
 ### [宁波市水资源管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c120c2a80)
 
 索引公布日 2010-08-11。
+
+> 第三条　水资源属于国家所有。农村集体经济组织的水塘和由农村集体经济组织修建管理的水库中的水，归该农村集体经济组织使用。
+
+[第 3 条 · 水资源所有权及农村集体经济组织使用权 · 查看 Lean 形式化](宁波市水资源管理条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水资源所有权及农村集体经济组织使用权。水资源属国家所有。对组织水塘及由同一组织修建且管理的水库，规定该组织的使用权。 -/
+inductive WaterOwner where
+  | state | collective | other
+  deriving DecidableEq
+
+def ownershipRecordMatches (resourceInScope : Bool) (recordedOwner : WaterOwner) : Bool :=
+  resourceInScope && recordedOwner == .state
+
+example : ownershipRecordMatches true .state = true := rfl
+example : ownershipRecordMatches true .collective = false := rfl
+example : ownershipRecordMatches false .state = false := rfl
+-- 使用权和所有权分别核对。下列三个输入须针对同一农村集体经济组织。
+def CollectiveUse (ownPond builtReservoir managesReservoir : Bool) : Prop :=
+  ownPond = true ∨ (builtReservoir = true ∧ managesReservoir = true)
+theorem management_alone_insufficient : ¬ CollectiveUse false false true := by
+  unfold CollectiveUse
+  decide
+example : CollectiveUse false true true := by unfold CollectiveUse; decide
+example : ¬ CollectiveUse false true false := by unfold CollectiveUse; decide
+```
+
+</details>
 
 > 第十七条　凡利用水工程或机械提水设施直接从江河、溪流、渠道、湖泊、水库取水或开采地下水的单位和个人，除法律、法规规定不需要申请或免予申请取水许可证的以外，均应当执行取水许可制度，按照国家规定的程序向取水口所在地县（市）、区水行政主管部门申请办理取水许可证。
 
@@ -5206,6 +5335,93 @@ example : fulfillsPublicFacilityDuties .free false = false := rfl
 
 索引公布日 2021-04-08，施行日 2021-07-01。
 
+> 第三条　本市海曙区、江北区、鄞州区内实行城市化管理的区域为禁止经营、燃放烟花爆竹地区，具体范围的确定或者调整由市人民政府依法决定，并向社会公告。
+> 县（市）和镇海区、北仑区、奉化区禁止经营、燃放烟花爆竹的区域或者限制经营、燃放烟花爆竹的区域、期限，由当地人民政府根据本地实际依法决定，并向社会公告。
+> 在春节、重大庆典活动或者重大公共活动期间，需要在禁止或者限制经营、燃放烟花爆竹的地区举行焰火燃放活动的，由市或者区县（市）人民政府依法决定，并向社会公告。
+
+[第 3 条 · 区域决定和公告职责 · 查看 Lean 形式化](宁波市经营燃放烟花爆竹安全管理规定.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域决定和公告职责。市政府决定或调整三个区内实行城市化管理的禁区具体范围，其他区县（市）对其管辖区域的禁限区和期限依法决定。节庆等特别活动由市或区县（市）政府依法决定。各类决定向社会公告。 -/
+inductive AreaDecision where
+  | urbanBoundary | localRestriction | specialEvent
+inductive GovernmentLevel where
+  | municipal | countyLevel
+def HasAuthority : AreaDecision → GovernmentLevel → Bool
+  | .urbanBoundary, .municipal | .localRestriction, .countyLevel | .specialEvent, _ => true
+  | _, _ => false
+def MeetsProcedure (decision : AreaDecision) (level : GovernmentLevel)
+    (lawful publiclyAnnounced : Bool) : Bool :=
+  HasAuthority decision level && lawful && publiclyAnnounced
+theorem announcement_required (decision level lawful) :
+    MeetsProcedure decision level lawful false = false := by simp [MeetsProcedure]
+example : MeetsProcedure .specialEvent .countyLevel true true = true := rfl
+example : MeetsProcedure .urbanBoundary .countyLevel true true = false := rfl
+```
+
+</details>
+
+> 第四条　禁止在下列地点燃放烟花爆竹：
+> （一）文物保护单位；
+> （二）车站、码头、机场等交通枢纽以及铁路线路安全保护区内；
+> （三）易燃易爆物品生产、储存单位；
+> （四）输变电设施安全保护区内；
+> （五）机关、中小学校、幼儿园、医疗机构、养老服务机构；
+> （六）山林、草原等重点防火区；
+> （七）商品交易市场；
+> （八）高层建筑；
+> （九）市和区县（市）人民政府确定并公布的其他地点。
+> 前款规定的禁止燃放烟花爆竹的具体范围，由公安机关会同有关部门划定，并设置警示标志。禁止燃放烟花爆竹地点的有关单位，应当做好本单位的安全看护工作。
+
+[第 4 条 · 法定禁放地点和范围划定职责 · 查看 Lean 形式化](宁波市经营燃放烟花爆竹安全管理规定.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法定禁放地点和范围划定职责。枚举本条明确列示的地点类别，其他地点须经有权政府确定并公布。公安机关会同有关部门划定具体范围并设置警示标志，有关单位承担本单位安全看护。 -/
+inductive SiteKind where
+  | heritage | transportHubOrRailZone | flammableOrExplosiveFacility
+  | powerProtectionZone | publicServiceInstitution | firePreventionZone
+  | commodityMarket | highRise | other
+def ListedSite : SiteKind → Bool → Bool → Bool
+  | .other, designated, published => designated && published
+  | _, _, _ => true
+def BoundaryDutiesMet (policeDelineated consultedDepartments warningSigns : Bool) : Bool :=
+  policeDelineated && consultedDepartments && warningSigns
+def SiteDutyMet (covered safetyCare : Bool) : Bool := !covered || safetyCare
+theorem other_requires_publication (designated : Bool) :
+    ListedSite .other designated false = false := by simp [ListedSite]
+example : ListedSite .commodityMarket false false = true := rfl
+example : BoundaryDutiesMet true false true = false := rfl
+example : SiteDutyMet true false = false := rfl
+```
+
+</details>
+
+> 第五条　市人民政府发布重污染天气预警期间，本市行政区域内一律禁止燃放烟花爆竹。
+
+[第 5 条 · 重污染天气预警期间的禁放条件 · 查看 Lean 形式化](宁波市经营燃放烟花爆竹安全管理规定.lean#L118)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重污染天气预警期间的禁放条件。市政府发布的重污染天气预警生效期间，禁放规则适用于宁波全市行政区域。 -/
+def WarningProhibition (inCity municipalAlertActive : Bool) : Bool :=
+  inCity && municipalAlertActive
+theorem warning_and_location_required (inCity alert : Bool) :
+    WarningProhibition inCity alert = true ↔ inCity = true ∧ alert = true := by
+  cases inCity <;> cases alert <;> decide
+example : WarningProhibition true true = true := rfl
+example : WarningProhibition true false = false := rfl
+```
+
+</details>
+
 > 第七条　机关、团体、企事业单位和其他组织，应当开展依法、文明、安全燃放烟花爆竹的宣传教育活动。
 > 中小学校应当对学生进行文明、安全燃放烟花爆竹的教育。
 > 广播、电视、报刊等新闻媒体，应当做好烟花爆竹安全管理的公益性宣传教育工作。
@@ -5235,6 +5451,82 @@ theorem mediaOrganizationKeepsBothDuties (isPrimaryOrSecondarySchool : Bool) :
 example : (publicityDuties true false true).publicInterestEducation = true := by decide
 example : (publicityDuties true false true).studentEducation = false := by decide
 example : (publicityDuties true true false).studentEducation = true := by decide
+```
+
+</details>
+
+> 第八条　烟花爆竹的批发、零售经营业务，由应急管理部门依法予以许可。
+> 应急管理部门应当按照总量控制、保障安全、合理布局的原则设置烟花爆竹零售网点。
+> 烟花爆竹批发经营企业应当在经营许可证规定的区域范围内从事经营活动。
+> 烟花爆竹零售经营者应当在规定的经营时间或者许可的经营期限届满后停止经营，其未销售的烟花爆竹应当由批发企业回购或者代为保管，不得自行存放。
+
+[第 8 条 · 经营许可和经营期限等行政条件 · 查看 Lean 形式化](宁波市经营燃放烟花爆竹安全管理规定.lean#L131)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营许可和经营期限等行政条件。应急管理部门依法许可并按总量控制、保障安全和合理布局设置零售网点。批发须在许可区域内，零售经营时间或许可期限届满后应停止。剩余库存须由批发企业回购或代管，零售经营者不得自行存放。 -/
+def PermitCondition (emergencyDepartment lawfulPermit : Bool) : Bool :=
+  emergencyDepartment && lawfulPermit
+def OutletPlacement (quantityControlled safetyEnsured reasonablyLocated : Bool) : Bool :=
+  quantityControlled && safetyEnsured && reasonablyLocated
+def WholesaleCondition (permitted withinPermittedArea : Bool) : Bool :=
+  permitted && withinPermittedArea
+def RetailMustStop (operatingTimeEnded permitPeriodEnded : Bool) : Bool :=
+  operatingTimeEnded || permitPeriodEnded
+def StockDisposition (hasRemaining wholesalerRepurchased wholesalerHolds selfStored : Bool) : Bool :=
+  !hasRemaining || ((wholesalerRepurchased || wholesalerHolds) && !selfStored)
+theorem either_expiry_requires_stop (timeTerm permitTerm : Bool)
+    (expired : timeTerm = true ∨ permitTerm = true) :
+    RetailMustStop timeTerm permitTerm = true := by
+  rcases expired with h | h <;> simp [RetailMustStop, h]
+example : WholesaleCondition true true = true := rfl
+example : RetailMustStop false true = true := rfl
+example : StockDisposition true true false true = false := rfl
+```
+
+</details>
+
+> 第十条　应急管理、公安、市场监督管理等部门应当根据烟花爆竹安全质量的国家标准和实际情况，确定禁止在本市经营、燃放的烟花爆竹的种类，经市人民政府批准后予以公布。
+
+[第 10 条 · 禁止种类的确定、批准和公布程序 · 查看 Lean 形式化](宁波市经营燃放烟花爆竹安全管理规定.lean#L157)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止种类的确定、批准和公布程序。有关部门按照国家安全质量标准及实际情况确定禁止种类，报市人民政府批准后公布。 -/
+def PublicationPrerequisites (departmentsDetermined nationalStandards
+    actualCircumstances municipalApproval : Bool) : Bool :=
+  departmentsDetermined && nationalStandards && actualCircumstances && municipalApproval
+theorem approval_required_for_publication (determined standards circumstances) :
+    PublicationPrerequisites determined standards circumstances false = false := by
+  simp [PublicationPrerequisites]
+example : PublicationPrerequisites true true true true = true := rfl
+example : PublicationPrerequisites true true true false = false := rfl
+```
+
+</details>
+
+> 第十五条　单位和个人违法生产、运输、储存烟花爆竹的，由应急管理、公安、市场监督管理、交通运输等部门根据各自职责依照有关法律、法规的规定处理。
+
+[第 15 条 · 违法行为处理的部门职责 · 查看 Lean 形式化](宁波市经营燃放烟花爆竹安全管理规定.lean#L171)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法行为处理的部门职责。对单位或个人被认定的违法生产、运输或储存，由相关部门在职责范围内依法处理。 -/
+def AdministrativeHandling (unlawfulProduction unlawfulTransport unlawfulStorage
+    withinDepartmentRemit legalBasis : Bool) : Bool :=
+  (unlawfulProduction || unlawfulTransport || unlawfulStorage) &&
+    withinDepartmentRemit && legalBasis
+theorem no_handling_outside_remit (production transport storage basis : Bool) :
+    AdministrativeHandling production transport storage false basis = false := by
+  simp [AdministrativeHandling]
+example : AdministrativeHandling false true false true true = true := rfl
+example : AdministrativeHandling true false false false true = false := rfl
 ```
 
 </details>
@@ -6196,7 +6488,7 @@ example : inListedZone true false true false = false := by decide
 | [宁波大榭开发区条例](原文/宁波大榭开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ba67e2a1e) | 29 | [第 1 条 · 制定目的与明列依据核对](条文补录12201.lean#L11) · [第 2 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 5 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 8 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 10 条 · 按项核对政策支持](条文补录9301.lean#L29) · [11](宁波大榭开发区条例.lean#L11) · [第 12 条 · 清单许可适用](条文补录2001.lean#L27) · [第 13 条 · 义务](行为规范001.lean#L46) · [第 14 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 16 条 · 义务](行为规范001.lean#L50) · [第 17 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L26) · [第 19 条 · 鼓励事项](条文补录1501.lean#L40) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 21 条 · 并列行为核对](条文补录2301.lean#L12) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 23 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [24](宁波大榭开发区条例.lean#L32) · [第 25 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 26 条 · 义务](行为规范001.lean#L54) · [第 27 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 28 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 29 条 · 施行日](条文补录14201.lean#L59) |
 | [宁波市专利管理条例](原文/宁波市专利管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286e8d192cc5) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 加强工作](条文补录1701.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 6 条 · 并列三项任务](条文补录1101.lean#L65) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 9 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 10 条 · 须事先办理手续](条文补录1301.lean#L52) · [第 11 条 · 期限余量](数值规则.lean#L26) · [第 12 条 · 比例下限](条文补录101.lean#L13) · [13](宁波市专利管理条例.lean#L11) · [14](宁波市专利管理条例.lean#L32) · [第 15 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 17 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 18 条 · 条件义务](条文补录401.lean#L28) · [第 19 条 · 条件义务](条文补录401.lean#L41) · [第 20 条 · 分句条件禁止](条文补录601.lean#L14) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 22 条 · 义务与禁止](条文补录601.lean#L27) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 24 条 · 直接负责事项](条文补录801.lean#L26) · [第 25 条 · 政策表述与事项](条文补录14816.lean#L13) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 27 条 · 罚款区间](条文补录001.lean#L14) · [第 28 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 30 条 · 施行日](条文补录14201.lean#L76) |
 | [宁波市中等职业教育条例](原文/宁波市中等职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286bf8e32a6c) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 4 条 · 鼓励事项](条文补录1501.lean#L54) · [第 5 条 · 义务](行为规范001.lean#L61) · [第 7 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 8 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 9 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 10 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 11 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 12 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 13 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 14 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 15 条 · 义务](行为规范001.lean#L65) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 17 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 18 条 · 两项禁止](条文补录601.lean#L40) · [第 19 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [20](宁波市中等职业教育条例.lean#L11) · [第 21 条 · 单类引用要求核对](条文补录5201.lean#L42) · [22](宁波市中等职业教育条例.lean#L25) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L84) · [第 27 条 · 组织实施主体](条文补录2201.lean#L25) · [第 28 条 · 职责分工事项](条文补录801.lean#L41) · [第 29 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L102) · [第 31 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 33 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 34 条 · 鼓励事项](条文补录1501.lean#L68) · [第 35 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 36 条 · 列举条件择一核对](条文补录4201.lean#L67) · [第 37 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 38 条 · 赔偿和致损归属核对](条文补录13701.lean#L11) · [第 39 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 41 条 · 施行日](条文补录14201.lean#L90) |
-| [宁波市人民代表大会代表建议、批评和意见办理条例](原文/宁波市人民代表大会代表建议、批评和意见办理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286fa0182dc2) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 3 条 · 并列两项任务](条文补录1101.lean#L78) · [第 4 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L198) · [第 6 条 · 主体权利行使](条文补录901.lean#L38) · [第 7 条 · 明示途径核对](条文补录2701.lean#L38) · [8](宁波市人民代表大会代表建议、批评和意见办理条例.lean#L11) · [第 9 条 · 办理管理主体](条文补录2201.lean#L38) · [第 10 条 · 分句条件义务](条文补录601.lean#L53) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 12 条 · 义务](行为规范001.lean#L202) · [13](宁波市人民代表大会代表建议、批评和意见办理条例.lean#L34) · [第 14 条 · 日数余量](条文补录001.lean#L27) · [第 15 条 · 期限余量](数值规则.lean#L41) · [第 16 条 · 义务](行为规范001.lean#L206) · [第 17 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L210) · [第 19 条 · 条件义务](条文补录401.lean#L54) · [第 20 条 · 分句条件义务](条文补录601.lean#L66) · [第 21 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 22 条 · 义务](行为规范001.lean#L214) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 24 条 · 并列义务](条文补录401.lean#L67) · [第 25 条 · 义务](行为规范001.lean#L218) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 办理管理主体](条文补录2201.lean#L51) · [第 28 条 · 义务](行为规范001.lean#L222) · [第 29 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 31 条 · 组织职责核对](条文补录2801.lean#L13) · [第 32 条 · 及时办理](条文补录1201.lean#L39) · [第 33 条 · 逐年办理](条文补录1201.lean#L52) · [第 34 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 35 条 · 参照依据与可比性记录](条文补录13501.lean#L10) · [第 36 条 · 施行日](条文补录14201.lean#L107) |
+| [宁波市人民代表大会代表建议、批评和意见办理条例](原文/宁波市人民代表大会代表建议、批评和意见办理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286fa0182dc2) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [2](宁波市人民代表大会代表建议、批评和意见办理条例.lean#L69) · [第 3 条 · 并列两项任务](条文补录1101.lean#L78) · [第 4 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L198) · [第 6 条 · 主体权利行使](条文补录901.lean#L38) · [第 7 条 · 明示途径核对](条文补录2701.lean#L38) · [8](宁波市人民代表大会代表建议、批评和意见办理条例.lean#L11) · [第 9 条 · 办理管理主体](条文补录2201.lean#L38) · [第 10 条 · 分句条件义务](条文补录601.lean#L53) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 12 条 · 义务](行为规范001.lean#L202) · [13](宁波市人民代表大会代表建议、批评和意见办理条例.lean#L34) · [第 14 条 · 日数余量](条文补录001.lean#L27) · [第 15 条 · 期限余量](数值规则.lean#L41) · [第 16 条 · 义务](行为规范001.lean#L206) · [第 17 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L210) · [第 19 条 · 条件义务](条文补录401.lean#L54) · [第 20 条 · 分句条件义务](条文补录601.lean#L66) · [第 21 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 22 条 · 义务](行为规范001.lean#L214) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 24 条 · 并列义务](条文补录401.lean#L67) · [第 25 条 · 义务](行为规范001.lean#L218) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 办理管理主体](条文补录2201.lean#L51) · [第 28 条 · 义务](行为规范001.lean#L222) · [第 29 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 31 条 · 组织职责核对](条文补录2801.lean#L13) · [第 32 条 · 及时办理](条文补录1201.lean#L39) · [第 33 条 · 逐年办理](条文补录1201.lean#L52) · [第 34 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 35 条 · 参照依据与可比性记录](条文补录13501.lean#L10) · [第 36 条 · 施行日](条文补录14201.lean#L107) |
 | [宁波市人民调解条例](原文/宁波市人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280f093e4f68) | 36 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L40) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 并列两项任务](条文补录1101.lean#L91) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 清单职责适用](条文补录2001.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L229) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 9 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L68) · [第 11 条 · 义务](行为规范001.lean#L233) · [第 12 条 · 主体许可行为](条文补录901.lean#L51) · [第 13 条 · 期限余量](数值规则.lean#L54) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 15 条 · 义务](行为规范001.lean#L237) · [第 16 条 · 明示主体的整句选择办理](条文补录14901.lean#L11) · [17](宁波市人民调解条例.lean#L11) · [第 18 条 · 条件义务](条文补录401.lean#L80) · [第 19 条 · 阶段义务](条文补录501.lean#L28) · [第 20 条 · 条件许可行为](条文补录901.lean#L64) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 23 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 24 条 · 列举情形之一](条文补录301.lean#L57) · [第 25 条 · 主体许可行为](条文补录901.lean#L77) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 28 条 · 义务](行为规范001.lean#L241) · [29](宁波市人民调解条例.lean#L34) · [第 30 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 31 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 32 条 · 任一情形](条文补录001.lean#L40) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 34 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 36 条 · 施行日](条文补录14201.lean#L124) |
 | [宁波市企业工资集体协商条例](原文/宁波市企业工资集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161f3ff361f1ab2) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 5 条 · 义务](行为规范001.lean#L248) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 并列义务](条文补录401.lean#L93) · [第 8 条 · 数量下限](条文补录101.lean#L29) · [第 9 条 · 过半数](条文补录101.lean#L42) · [第 10 条 · 工作日数余量](条文补录001.lean#L56) · [第 11 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 14 条 · 工作日数余量](条文补录001.lean#L69) · [第 15 条 · 条件许可行为](条文补录901.lean#L90) · [第 16 条 · 工作日数余量](条文补录001.lean#L82) · [17](宁波市企业工资集体协商条例.lean#L11) · [18](宁波市企业工资集体协商条例.lean#L34) · [第 19 条 · 数量上限](条文补录101.lean#L56) · [第 20 条 · 工作日数余量](条文补录001.lean#L96) · [第 21 条 · 禁止行为](条文补录001.lean#L110) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 24 条 · 加强工作](条文补录1701.lean#L25) · [第 25 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 26 条 · 前件合读与禁止行为](条文补录15301.lean#L11) · [第 27 条 · 主体许可行为](条文补录901.lean#L103) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 29 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 30 条 · 可选议事与提交程序](条文补录3101.lean#L96) · [第 32 条 · 前件合读与禁止行为](条文补录15301.lean#L29) · [第 33 条 · 义务](行为规范001.lean#L252) · [第 34 条 · 日数余量](条文补录001.lean#L128) · [第 35 条 · 期限余量](数值规则.lean#L69) · [第 36 条 · 条件义务](条文补录401.lean#L106) · [第 37 条 · 条件许可行为](条文补录901.lean#L116) · [第 38 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 39 条 · 条件许可行为](条文补录901.lean#L129) · [第 40 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 41 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 42 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L65) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 44 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 45 条 · 施行日](条文补录001.lean#L142) |
 | [宁波市企业技术秘密保护条例](原文/宁波市企业技术秘密保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b500187e59d7ad64f79) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L76) · [第 3 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [5](宁波市企业技术秘密保护条例.lean#L11) · [6](宁波市企业技术秘密保护条例.lean#L25) · [第 7 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 8 条 · 条件义务](条文补录401.lean#L119) · [第 9 条 · 义务](行为规范001.lean#L259) · [第 10 条 · 义务](行为规范001.lean#L263) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 12 条 · 义务](行为规范001.lean#L267) · [第 13 条 · 支持事项](条文补录1501.lean#L96) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 15 条 · 及时办理](条文补录1201.lean#L65) · [第 16 条 · 许可条件与方式](条文补录2101.lean#L90) · [第 17 条 · 明示条件分句·追责前提及认定核对](条文补录15501.lean#L83) · [第 18 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 19 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [第 20 条 · 施行日](条文补录001.lean#L155) |
@@ -6252,19 +6544,19 @@ example : inListedZone true false true false = false := by decide
 | [宁波市文物保护管理条例](原文/宁波市文物保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b7d2529f9) | 30 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L138) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L72) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L459) · [第 4 条 · 授权范围和办理记录](条文补录10901.lean#L114) · [第 5 条 · 及时办理](条文补录1201.lean#L923) · [第 6 条 · 义务](行为规范002.lean#L617) · [第 7 条 · 明示途径核对](条文补录2701.lean#L480) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L376) · [第 9 条 · 义务](行为规范002.lean#L621) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L318) · [第 11 条 · 前件合读与选择办理](条文补录15301.lean#L479) · [第 12 条 · 并列行为核对](条文补录2301.lean#L334) · [13](宁波市文物保护管理条例.lean#L11) · [14](宁波市文物保护管理条例.lean#L27) · [第 15 条 · 并列义务](条文补录401.lean#L1341) · [第 16 条 · 办理管理主体](条文补录2201.lean#L324) · [第 17 条 · 普遍禁止](条文补录701.lean#L209) · [第 18 条 · 义务](行为规范002.lean#L625) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 20 条 · 期限余量](数值规则.lean#L695) · [第 21 条 · 义务](行为规范002.lean#L629) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L497) · [第 23 条 · 履行时间限定核对](条文补录6201.lean#L58) · [第 24 条 · 依规办理核对](条文补录3801.lean#L180) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 26 条 · 罚款区间](条文补录002.lean#L329) · [第 27 条 · 罚款区间](条文补录002.lean#L342) · [第 28 条 · 罚款区间](条文补录002.lean#L355) · [第 29 条 · 责令改正事项核对](条文补录8901.lean#L26) · [第 30 条 · 施行日](条文补录14201.lean#L556) |
 | [宁波市施工噪声污染防治规定](原文/宁波市施工噪声污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a13e1f7f63999) | 14 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L641) · [第 2 条 · 地域和事项](条文补录301.lean#L1617) · [第 3 条 · 规定要求核对](条文补录1401.lean#L572) · [4](宁波市施工噪声污染防治规定.lean#L11) · [第 5 条 · 主体许可行为](条文补录901.lean#L519) · [第 6 条 · 提前量](条文补录101.lean#L700) · [第 7 条 · 明示途径核对](条文补录2701.lean#L493) · [第 8 条 · 条件许可行为](条文补录901.lean#L532) · [第 9 条 · 职责分工事项](条文补录801.lean#L476) · [第 10 条 · 会同办理](条文补录1201.lean#L936) · [第 11 条 · 并列五项任务](条文补录1101.lean#L559) · [第 12 条 · 主体权利行使](条文补录901.lean#L545) · [第 13 条 · 罚款区间](数值规则.lean#L712) · [第 14 条 · 施行日](条文补录002.lean#L369) |
 | [宁波市旅游景区条例](原文/宁波市旅游景区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280e532e4eba) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L656) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L334) · [第 3 条 · 并列原则核对](条文补录1401.lean#L585) · [第 4 条 · 直接负责事项](条文补录801.lean#L491) · [第 5 条 · 鼓励事项](条文补录1501.lean#L558) · [第 6 条 · 义务](行为规范002.lean#L636) · [第 7 条 · 规划方案核对](条文补录1401.lean#L598) · [第 8 条 · 义务](行为规范002.lean#L640) · [第 9 条 · 规划方案核对](条文补录1401.lean#L611) · [第 10 条 · 分句条件义务](条文补录601.lean#L1041) · [第 11 条 · 条件义务](条文补录401.lean#L1354) · [12](宁波市旅游景区条例.lean#L11) · [第 13 条 · 禁止行为](条文补录002.lean#L382) · [第 14 条 · 分句条件义务](条文补录601.lean#L1054) · [第 15 条 · 当时履责分支核对](条文补录3701.lean#L292) · [第 16 条 · 清单义务适用](条文补录2001.lean#L139) · [第 17 条 · 义务](行为规范002.lean#L644) · [第 18 条 · 义务](行为规范002.lean#L648) · [第 19 条 · 分项义务](条文补录301.lean#L1636) · [第 20 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 21 条 · 并列义务](条文补录401.lean#L1367) · [第 22 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 23 条 · 义务](行为规范002.lean#L652) · [第 24 条 · 并列行为核对](条文补录2301.lean#L348) · [第 25 条 · 提前量](条文补录101.lean#L714) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 27 条 · 并列行为核对](条文补录2301.lean#L362) · [第 28 条 · 按引导语核对前两项的归属](条文补录16301.lean#L351) · [第 29 条 · 有外部责任规定时转引](条文补录10501.lean#L297) · [第 30 条 · 罚款区间](数值规则.lean#L728) · [第 31 条 · 分句条件义务](条文补录601.lean#L1067) · [32](宁波市旅游景区条例.lean#L27) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 34 条 · 施行日](条文补录14201.lean#L570) |
-| [宁波市无居民海岛管理条例](原文/宁波市无居民海岛管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280806ec49f0) | 32 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L53) · [第 3 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L506) · [第 6 条 · 原则适用核对](条文补录3801.lean#L194) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 9 条 · 明确事项核对](条文补录3001.lean#L64) · [第 10 条 · 条件义务](条文补录401.lean#L1380) · [第 11 条 · 首项明确行为的履行义务](条文补录18401.lean#L113) · [13](宁波市无居民海岛管理条例.lean#L11) · [14](宁波市无居民海岛管理条例.lean#L32) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L533) · [第 16 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 18 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 19 条 · 会同分工核对](条文补录4401.lean#L44) · [第 21 条 · 禁止行为](条文补录002.lean#L400) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L208) · [第 23 条 · 明示办理主体与职责范围](条文补录27201.lean#L9) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L468) · [第 25 条 · 主体许可行为](条文补录901.lean#L558) · [第 26 条 · 罚款区间](条文补录002.lean#L419) · [第 27 条 · 罚款区间](数值规则.lean#L745) · [第 28 条 · 罚款区间](条文补录002.lean#L432) · [第 29 条 · 罚款区间](条文补录002.lean#L447) · [第 30 条 · 处罚条件及认定核对](条文补录13701.lean#L83) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 32 条 · 施行日](条文补录14201.lean#L584) |
+| [宁波市无居民海岛管理条例](原文/宁波市无居民海岛管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280806ec49f0) | 32 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L53) · [第 3 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [4](宁波市无居民海岛管理条例.lean#L66) · [第 5 条 · 直接负责事项](条文补录801.lean#L506) · [第 6 条 · 原则适用核对](条文补录3801.lean#L194) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 9 条 · 明确事项核对](条文补录3001.lean#L64) · [第 10 条 · 条件义务](条文补录401.lean#L1380) · [第 11 条 · 首项明确行为的履行义务](条文补录18401.lean#L113) · [12](宁波市无居民海岛管理条例.lean#L81) · [13](宁波市无居民海岛管理条例.lean#L11) · [14](宁波市无居民海岛管理条例.lean#L32) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L533) · [第 16 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 18 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 19 条 · 会同分工核对](条文补录4401.lean#L44) · [20](宁波市无居民海岛管理条例.lean#L98) · [第 21 条 · 禁止行为](条文补录002.lean#L400) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L208) · [第 23 条 · 明示办理主体与职责范围](条文补录27201.lean#L9) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L468) · [第 25 条 · 主体许可行为](条文补录901.lean#L558) · [第 26 条 · 罚款区间](条文补录002.lean#L419) · [第 27 条 · 罚款区间](数值规则.lean#L745) · [第 28 条 · 罚款区间](条文补录002.lean#L432) · [第 29 条 · 罚款区间](条文补录002.lean#L447) · [第 30 条 · 处罚条件及认定核对](条文补录13701.lean#L83) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 32 条 · 施行日](条文补录14201.lean#L584) |
 | [宁波市档案工作条例](原文/宁波市档案工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebae6a8596fff) | 45 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L156) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L66) · [第 3 条 · 义务](行为规范002.lean#L659) · [第 4 条 · 并列工作原则逐项记录](条文补录11101.lean#L29) · [第 5 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L72) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L85) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L389) · [第 8 条 · 按明文援引核对办理](条文补录9401.lean#L202) · [第 9 条 · 分工和事项分别核对](条文补录6801.lean#L100) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L493) · [第 11 条 · 义务](行为规范002.lean#L663) · [第 12 条 · 义务](行为规范002.lean#L667) · [第 13 条 · 阶段义务](条文补录501.lean#L535) · [14](宁波市档案工作条例.lean#L11) · [第 15 条 · 制定编制主体](条文补录2201.lean#L337) · [第 16 条 · 明确事项核对](条文补录3001.lean#L77) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L207) · [第 18 条 · 义务](行为规范002.lean#L671) · [第 19 条 · 义务](行为规范002.lean#L675) · [第 20 条 · 期限余量](数值规则.lean#L758) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L1080) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L1093) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L481) · [24](宁波市档案工作条例.lean#L27) · [第 25 条 · 完整前件与适用依据分支](条文补录14803.lean#L28) · [第 26 条 · 及时办理](条文补录1201.lean#L949) · [第 27 条 · 义务](行为规范002.lean#L679) · [第 28 条 · 决定审批主体](条文补录2201.lean#L350) · [第 29 条 · 义务](行为规范002.lean#L683) · [第 30 条 · 遵照依据核对](条文补录2701.lean#L506) · [第 31 条 · 义务](行为规范002.lean#L687) · [第 32 条 · 义务限定核对·行为方式](条文补录10001.lean#L54) · [第 33 条 · 条件义务](条文补录401.lean#L1393) · [第 34 条 · 条件义务](条文补录401.lean#L1406) · [第 35 条 · 规定要求核对](条文补录1401.lean#L624) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 37 条 · 两类引用要求核对](条文补录5201.lean#L222) · [第 38 条 · 任一情形](条文补录002.lean#L461) · [第 39 条 · 按引导语核对前两项的归属](条文补录16301.lean#L368) · [第 40 条 · 事项与原文指定办理方](条文补录18801.lean#L96) · [第 41 条 · 明列前提下的处罚条件及认定核对](条文补录17101.lean#L11) · [第 42 条 · 阶段义务](条文补录501.lean#L548) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 45 条 · 施行日](条文补录14201.lean#L598) |
 | [宁波市殡葬管理条例](原文/宁波市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c1e1b4cbd) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L671) · [第 2 条 · 地域和事项](条文补录301.lean#L1657) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 4 条 · 义务](行为规范002.lean#L694) · [第 5 条 · 首项明确行为的履行义务](条文补录18401.lean#L130) · [6](宁波市殡葬管理条例.lean#L11) · [第 7 条 · 条件义务](条文补录401.lean#L1419) · [第 8 条 · 数量上限](条文补录101.lean#L727) · [第 9 条 · 条件义务](条文补录401.lean#L1432) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 11 条 · 义务](行为规范002.lean#L698) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 13 条 · 条件义务](条文补录401.lean#L1445) · [第 14 条 · 规定要求核对](条文补录1401.lean#L637) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L124) · [第 16 条 · 批准或同意等前提](条文补录501.lean#L561) · [第 17 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 19 条 · 并列行为核对](条文补录2301.lean#L376) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L533) · [22](宁波市殡葬管理条例.lean#L37) · [第 23 条 · 明列经办方与办理记录](条文补录12401.lean#L57) · [第 24 条 · 并列行为核对](条文补录2301.lean#L390) · [第 25 条 · 处理依据转引核对](条文补录13701.lean#L101) · [第 26 条 · 罚款区间](条文补录002.lean#L481) · [第 27 条 · 明列经办方与办理记录](条文补录12401.lean#L72) · [第 28 条 · 罚款区间](数值规则.lean#L777) · [第 29 条 · 处分对象及认定核对](条文补录13701.lean#L119) · [第 30 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 31 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L45) · [第 32 条 · 明确转引的办理依据及事项](条文补录21601.lean#L10) · [第 33 条 · 施行日](条文补录14201.lean#L612) |
 | [宁波市民办教育促进条例](原文/宁波市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280aa8334be5) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L686) · [第 2 条 · 地域和事项](条文补录301.lean#L1673) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L506) · [第 5 条 · 职责分工事项](条文补录801.lean#L521) · [第 6 条 · 规划方案核对](条文补录1401.lean#L650) · [第 7 条 · 可选委托、授权及邀请](条文补录3101.lean#L278) · [第 8 条 · 条件义务](条文补录401.lean#L1458) · [第 9 条 · 按明文援引核对办理](条文补录9401.lean#L221) · [第 10 条 · 义务](行为规范001.lean#L72) · [第 11 条 · 分句条件义务](条文补录601.lean#L1106) · [第 12 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L402) · [14](宁波市民办教育促进条例.lean#L11) · [第 15 条 · 并列行为核对](条文补录2301.lean#L404) · [第 16 条 · 义务](行为规范001.lean#L76) · [第 17 条 · 义务](行为规范001.lean#L80) · [第 18 条 · 义务](行为规范001.lean#L84) · [20](宁波市民办教育促进条例.lean#L29) · [第 21 条 · 分句条件义务](条文补录601.lean#L1119) · [第 22 条 · 义务](行为规范001.lean#L88) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L519) · [第 24 条 · 义务](行为规范001.lean#L92) · [第 25 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [第 26 条 · 制定编制主体](条文补录2201.lean#L363) · [第 27 条 · 主体许可行为](条文补录901.lean#L571) · [第 28 条 · 事项与原文指定办理方](条文补录18801.lean#L113) · [第 29 条 · 条件义务](条文补录401.lean#L1471) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L519) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 32 条 · 条件许可行为](条文补录901.lean#L584) · [第 33 条 · 按明文援引核对办理](条文补录9401.lean#L240) · [第 34 条 · 条件义务](条文补录401.lean#L1484) · [第 35 条 · 阶段义务](条文补录501.lean#L574) · [第 36 条 · 有外部责任规定时转引](条文补录10501.lean#L316) · [第 37 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L45) · [第 38 条 · 限期指令核对](条文补录2601.lean#L166) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 40 条 · 施行日](条文补录14201.lean#L626) |
 | [宁波市气候资源开发利用和保护条例](原文/宁波市气候资源开发利用和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282e50a771b1) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L701) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 并列原则核对](条文补录1401.lean#L663) · [第 4 条 · 义务](行为规范002.lean#L705) · [第 5 条 · 直接负责事项](条文补录801.lean#L536) · [第 6 条 · 义务](行为规范002.lean#L709) · [第 7 条 · 义务](行为规范002.lean#L713) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L129) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L962) · [第 11 条 · 义务](行为规范002.lean#L717) · [第 12 条 · 明确事项核对](条文补录3001.lean#L90) · [13](宁波市气候资源开发利用和保护条例.lean#L11) · [第 14 条 · 听取职责核对](条文补录2801.lean#L221) · [第 15 条 · 条件义务](条文补录401.lean#L1497) · [第 16 条 · 鼓励事项](条文补录1501.lean#L572) · [第 17 条 · 鼓励事项](条文补录1501.lean#L586) · [第 18 条 · 义务](行为规范002.lean#L721) · [第 19 条 · 义务](行为规范002.lean#L725) · [第 20 条 · 指定主体实际经办的核对](条文补录13901.lean#L146) · [第 21 条 · 义务](行为规范002.lean#L729) · [第 22 条 · 义务](行为规范002.lean#L733) · [第 23 条 · 义务](行为规范002.lean#L737) · [第 24 条 · 可选办理方式](条文补录3101.lean#L292) · [第 25 条 · 义务](行为规范002.lean#L741) · [第 26 条 · 当时履责分支核对](条文补录3701.lean#L320) · [第 27 条 · 办理程度核对](条文补录2501.lean#L234) · [第 28 条 · 加强工作](条文补录1701.lean#L272) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L975) · [第 30 条 · 阶段义务](条文补录501.lean#L587) · [31](宁波市气候资源开发利用和保护条例.lean#L39) · [第 32 条 · 义务](行为规范002.lean#L745) · [第 33 条 · 义务](行为规范002.lean#L749) · [第 34 条 · 有外部责任规定时转引](条文补录10501.lean#L335) · [第 35 条 · 罚款区间](数值规则.lean#L790) · [第 36 条 · 责令事项及前提核对](条文补录14804.lean#L11) · [第 37 条 · 分项释义同一对象核对](条文补录9201.lean#L191) · [第 38 条 · 施行日](条文补录002.lean#L494) |
 | [宁波市气象灾害防御条例](原文/宁波市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebadb4ce56dba) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L716) · [第 2 条 · 地域和事项](条文补录301.lean#L1689) · [第 3 条 · 多项原则分项复核](条文补录14203.lean#L26) · [第 4 条 · 义务](行为规范002.lean#L756) · [第 5 条 · 职责分工事项](条文补录801.lean#L551) · [第 6 条 · 并列义务](条文补录401.lean#L1510) · [第 7 条 · 鼓励事项](条文补录1501.lean#L600) · [第 8 条 · 义务](行为规范002.lean#L760) · [第 9 条 · 义务](行为规范002.lean#L764) · [第 10 条 · 义务](行为规范002.lean#L768) · [第 11 条 · 义务](行为规范002.lean#L772) · [第 12 条 · 义务](行为规范002.lean#L776) · [第 13 条 · 禁止](行为规范002.lean#L780) · [第 14 条 · 条件义务](条文补录401.lean#L1523) · [第 15 条 · 义务](行为规范002.lean#L784) · [第 16 条 · 义务](行为规范002.lean#L788) · [第 17 条 · 义务](行为规范002.lean#L792) · [第 18 条 · 阶段义务](条文补录501.lean#L600) · [第 19 条 · 义务](行为规范002.lean#L796) · [21](宁波市气象灾害防御条例.lean#L11) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L415) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L1132) · [第 24 条 · 鼓励事项](条文补录1501.lean#L614) · [第 25 条 · 义务](行为规范002.lean#L800) · [第 26 条 · 明示的遵守事项与依据](条文补录25501.lean#L9) · [27](宁波市气象灾害防御条例.lean#L32) · [第 28 条 · 分句条件禁止](条文补录601.lean#L1145) · [第 29 条 · 义务](行为规范002.lean#L804) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 31 条 · 义务](行为规范002.lean#L808) · [第 32 条 · 有外部责任规定时转引](条文补录10501.lean#L354) · [第 33 条 · 罚款区间](数值规则.lean#L803) · [第 34 条 · 列举情形择一核对](条文补录4201.lean#L207) · [第 35 条 · 施行日](条文补录14201.lean#L640) |
-| [宁波市水资源管理条例](原文/宁波市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c120c2a80) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L731) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L208) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 5 条 · 分工和明示地域核对](条文补录6801.lean#L115) · [第 6 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 7 条 · 并列行为核对](条文补录2301.lean#L418) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 10 条 · 会同办理](条文补录1201.lean#L988) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 12 条 · 分句条件义务](条文补录601.lean#L1158) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 14 条 · 会同分工核对](条文补录4401.lean#L60) · [第 15 条 · 普遍禁止](条文补录701.lean#L222) · [第 16 条 · 条件义务](条文补录401.lean#L1536) · [17](宁波市水资源管理条例.lean#L11) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L306) · [第 19 条 · 列举情形之一](条文补录301.lean#L1707) · [第 20 条 · 条件义务](条文补录401.lean#L1549) · [21](宁波市水资源管理条例.lean#L36) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L237) · [第 23 条 · 办理管理主体](条文补录2201.lean#L376) · [第 24 条 · 义务](行为规范002.lean#L815) · [第 25 条 · 分句条件义务](条文补录601.lean#L1171) · [第 26 条 · 义务履行逐份记录核对](条文补录14819.lean#L12) · [第 27 条 · 分句条件义务](条文补录601.lean#L1184) · [第 28 条 · 事前履责分支核对](条文补录3701.lean#L334) · [第 29 条 · 禁止行为与对象同案核对](条文补录7601.lean#L300) · [第 30 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 31 条 · 分句条件义务](条文补录601.lean#L1197) · [第 32 条 · 责令事项及前提核对](条文补录13701.lean#L137) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L385) · [第 34 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L62) · [第 35 条 · 罚款区间](数值规则.lean#L819) · [第 36 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L263) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 38 条 · 施行日](条文补录14201.lean#L654) |
+| [宁波市水资源管理条例](原文/宁波市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c120c2a80) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L731) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L208) · [3](宁波市水资源管理条例.lean#L64) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 5 条 · 分工和明示地域核对](条文补录6801.lean#L115) · [第 6 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 7 条 · 并列行为核对](条文补录2301.lean#L418) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 10 条 · 会同办理](条文补录1201.lean#L988) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 12 条 · 分句条件义务](条文补录601.lean#L1158) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 14 条 · 会同分工核对](条文补录4401.lean#L60) · [第 15 条 · 普遍禁止](条文补录701.lean#L222) · [第 16 条 · 条件义务](条文补录401.lean#L1536) · [17](宁波市水资源管理条例.lean#L11) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L306) · [第 19 条 · 列举情形之一](条文补录301.lean#L1707) · [第 20 条 · 条件义务](条文补录401.lean#L1549) · [21](宁波市水资源管理条例.lean#L36) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L237) · [第 23 条 · 办理管理主体](条文补录2201.lean#L376) · [第 24 条 · 义务](行为规范002.lean#L815) · [第 25 条 · 分句条件义务](条文补录601.lean#L1171) · [第 26 条 · 义务履行逐份记录核对](条文补录14819.lean#L12) · [第 27 条 · 分句条件义务](条文补录601.lean#L1184) · [第 28 条 · 事前履责分支核对](条文补录3701.lean#L334) · [第 29 条 · 禁止行为与对象同案核对](条文补录7601.lean#L300) · [第 30 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 31 条 · 分句条件义务](条文补录601.lean#L1197) · [第 32 条 · 责令事项及前提核对](条文补录13701.lean#L137) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L385) · [第 34 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L62) · [第 35 条 · 罚款区间](数值规则.lean#L819) · [第 36 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L263) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 38 条 · 施行日](条文补录14201.lean#L654) |
 | [宁波市河道管理条例](原文/宁波市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d1e327f3224fe) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L746) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L348) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 4 条 · 义务](行为规范002.lean#L822) · [第 5 条 · 职责分工事项](条文补录801.lean#L566) · [第 6 条 · 机构身份与可选事项记录](条文补录14811.lean#L10) · [第 7 条 · 义务](行为规范002.lean#L826) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L428) · [第 9 条 · 条件下的义务与禁止](条文补录601.lean#L1210) · [10](宁波市河道管理条例.lean#L11) · [第 11 条 · 义务](行为规范002.lean#L830) · [第 12 条 · 义务](行为规范002.lean#L834) · [第 13 条 · 并列行为核对](条文补录2301.lean#L432) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L441) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L348) · [第 16 条 · 义务](行为规范002.lean#L838) · [第 17 条 · 义务](行为规范002.lean#L842) · [第 18 条 · 义务](行为规范002.lean#L846) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 20 条 · 义务](行为规范002.lean#L850) · [第 21 条 · 分项禁止](条文补录301.lean#L1728) · [第 22 条 · 条件禁止](条文补录401.lean#L1562) · [第 23 条 · 条件禁止](条文补录401.lean#L1575) · [第 24 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 25 条 · 数量上限](条文补录101.lean#L740) · [第 26 条 · 日数余量](条文补录002.lean#L507) · [第 27 条 · 适用语境与履行义务](条文补录14821.lean#L96) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L532) · [第 29 条 · 公示公开要求](条文补录2401.lean#L76) · [第 30 条 · 义务](行为规范002.lean#L854) · [第 31 条 · 条件义务](条文补录401.lean#L1588) · [32](宁波市河道管理条例.lean#L27) · [第 33 条 · 义务](行为规范002.lean#L858) · [第 34 条 · 主体权利行使](条文补录901.lean#L597) · [第 35 条 · 义务](行为规范002.lean#L862) · [第 36 条 · 有外部责任规定时转引](条文补录10501.lean#L373) · [第 37 条 · 罚款区间](条文补录002.lean#L521) · [第 38 条 · 罚款区间](数值规则.lean#L832) · [第 39 条 · 按引导语核对前两项的归属](条文补录16301.lean#L402) · [第 40 条 · 施行日](条文补录14201.lean#L668) |
 | [宁波市法制宣传教育条例](原文/宁波市法制宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280cabf34d26) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L761) · [第 2 条 · 地域和事项](条文补录301.lean#L1750) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 5 条 · 清单职责适用](条文补录2001.lean#L153) · [第 6 条 · 并列义务](条文补录401.lean#L1601) · [第 7 条 · 义务](行为规范001.lean#L99) · [第 8 条 · 义务](行为规范001.lean#L103) · [第 9 条 · 根据实际情况办理](条文补录1801.lean#L454) · [第 10 条 · 办理程度核对](条文补录2501.lean#L247) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L532) · [第 12 条 · 分工和事项分别核对](条文补录6801.lean#L130) · [第 13 条 · 结合特定情况办理](条文补录1801.lean#L467) · [第 14 条 · 直接负责事项](条文补录801.lean#L581) · [第 15 条 · 职责分工事项](条文补录801.lean#L596) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L551) · [第 17 条 · 分工和事项分别核对](条文补录6801.lean#L145) · [第 18 条 · 结合特定情况办理](条文补录1801.lean#L480) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 20 条 · 鼓励事项](条文补录1501.lean#L628) · [21](宁波市法制宣传教育条例.lean#L11) · [第 22 条 · 结合情形核对](条文补录2701.lean#L545) · [第 23 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [24](宁波市法制宣传教育条例.lean#L28) · [第 25 条 · 阶段义务](条文补录501.lean#L613) · [第 26 条 · 义务](行为规范001.lean#L107) · [第 27 条 · 表彰奖励适用对象核对](条文补录4801.lean#L87) · [第 28 条 · 事项与原文指定办理方](条文补录18801.lean#L130) · [第 29 条 · 施行日](条文补录14201.lean#L682) |
 | [宁波市法治乡村建设促进条例](原文/宁波市法治乡村建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fc96f456499a) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L776) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 3 条 · 原则适用核对](条文补录3801.lean#L222) · [第 4 条 · 义务](行为规范002.lean#L869) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L160) · [第 7 条 · 义务](行为规范002.lean#L873) · [第 8 条 · 义务](行为规范002.lean#L877) · [第 9 条 · 并列义务](条文补录401.lean#L1614) · [10](宁波市法治乡村建设促进条例.lean#L11) · [第 11 条 · 制度建设动作核对](条文补录7201.lean#L86) · [12](宁波市法治乡村建设促进条例.lean#L32) · [第 13 条 · 分句条件禁止](条文补录601.lean#L1223) · [第 14 条 · 日数余量](条文补录002.lean#L535) · [第 15 条 · 行动合法性核对](条文补录2501.lean#L260) · [第 16 条 · 期限余量](数值规则.lean#L845) · [第 17 条 · 义务](行为规范002.lean#L881) · [第 18 条 · 逐项权限核对](条文补录4301.lean#L92) · [第 19 条 · 明确事项核对](条文补录3001.lean#L103) · [第 20 条 · 义务](行为规范002.lean#L885) · [第 21 条 · 并列两项任务](条文补录1101.lean#L572) · [第 22 条 · 会同办理](条文补录1201.lean#L1001) · [第 23 条 · 义务](行为规范002.lean#L889) · [第 24 条 · 义务](行为规范002.lean#L893) · [第 25 条 · 义务](行为规范002.lean#L897) · [第 26 条 · 义务](行为规范002.lean#L901) · [第 27 条 · 义务](行为规范002.lean#L905) · [第 28 条 · 会同办理义务核对](条文补录4401.lean#L76) · [第 29 条 · 义务](行为规范002.lean#L909) · [第 30 条 · 有外部责任规定时转引](条文补录10501.lean#L392) · [第 31 条 · 分句条件义务](条文补录601.lean#L1236) · [第 32 条 · 任一情形](条文补录002.lean#L551) · [第 33 条 · 可选参照与事项核对](条文补录8501.lean#L123) · [第 34 条 · 施行日](条文补录002.lean#L567) |
 | [宁波市燃气管理条例](原文/宁波市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174cdafa25e0895) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L791) · [2](宁波市燃气管理条例.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L676) · [第 4 条 · 加强工作](条文补录1701.lean#L285) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L248) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 10 条 · 标准规范核对](条文补录1401.lean#L689) · [第 11 条 · 日数余量](条文补录002.lean#L580) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 13 条 · 清单义务适用](条文补录2001.lean#L167) · [第 14 条 · 清单义务适用](条文补录2001.lean#L181) · [第 15 条 · 义务和义务分句分别核对](条文补录10301.lean#L60) · [第 16 条 · 期限余量](数值规则.lean#L859) · [第 17 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 18 条 · 条件义务](条文补录401.lean#L1627) · [第 19 条 · 并列义务](条文补录401.lean#L1640) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1249) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L545) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 23 条 · 并列义务](条文补录401.lean#L1653) · [第 24 条 · 禁止](行为规范002.lean#L916) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L1262) · [第 26 条 · 日数余量](条文补录002.lean#L594) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L1275) · [第 28 条 · 逐项履行和适用性核对](条文补录7901.lean#L78) · [29](宁波市燃气管理条例.lean#L27) · [第 30 条 · 分项禁止](条文补录301.lean#L1766) · [第 31 条 · 义务](行为规范002.lean#L920) · [第 32 条 · 条件义务](条文补录401.lean#L1666) · [第 33 条 · 单项政策用词核对](条文补录6401.lean#L143) · [第 34 条 · 条件履责分支核对](条文补录3701.lean#L362) · [第 35 条 · 分项禁止](条文补录301.lean#L1785) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L569) · [第 37 条 · 为字限定与同案行为核对](条文补录8101.lean#L86) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L1288) · [第 39 条 · 义务](行为规范002.lean#L924) · [第 40 条 · 义务与禁止](条文补录601.lean#L1301) · [第 41 条 · 提前量](条文补录101.lean#L753) · [第 42 条 · 日数余量](条文补录002.lean#L609) · [第 43 条 · 义务限定核对·实施方](条文补录10001.lean#L96) · [第 44 条 · 条件许可行为](条文补录901.lean#L610) · [第 45 条 · 并列三项任务](条文补录1101.lean#L585) · [第 46 条 · 并列义务](条文补录401.lean#L1679) · [第 47 条 · 义务](行为规范002.lean#L928) · [第 48 条 · 义务](行为规范002.lean#L932) · [第 49 条 · 并列两项任务](条文补录1101.lean#L598) · [第 50 条 · 立即办理](条文补录1201.lean#L1014) · [第 51 条 · 义务](行为规范002.lean#L936) · [第 52 条 · 行动合法性核对](条文补录2501.lean#L273) · [第 53 条 · 立即办理](条文补录1201.lean#L1027) · [第 54 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L79) · [第 55 条 · 鼓励事项](条文补录1501.lean#L642) · [第 56 条 · 有外部责任规定时转引](条文补录10501.lean#L411) · [第 57 条 · 罚款区间](条文补录002.lean#L623) · [第 58 条 · 罚款区间](条文补录002.lean#L636) · [第 59 条 · 罚款区间](条文补录002.lean#L649) · [第 60 条 · 释义及其明列示例核对](条文补录9201.lean#L206) · [第 61 条 · 施行日](条文补录14201.lean#L696) |
 | [宁波市爱国卫生条例](原文/宁波市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612860044b1f29) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L806) · [第 2 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L120) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L164) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L558) · [第 6 条 · 职责清单中适用项目的记录](条文补录12801.lean#L114) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L163) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L571) · [第 9 条 · 义务](行为规范002.lean#L943) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L475) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L584) · [第 12 条 · 义务](行为规范002.lean#L947) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L261) · [第 14 条 · 并列两项任务](条文补录1101.lean#L611) · [第 15 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L65) · [第 16 条 · 日数余量](条文补录002.lean#L665) · [第 17 条 · 并列义务](条文补录401.lean#L1692) · [第 18 条 · 同一义务下的连续要求记录](条文补录14801.lean#L11) · [第 19 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L43) · [第 20 条 · 义务](行为规范002.lean#L951) · [第 21 条 · 鼓励事项](条文补录1501.lean#L656) · [22](宁波市爱国卫生条例.lean#L11) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L1040) · [第 24 条 · 罚款区间](条文补录002.lean#L680) · [第 25 条 · 罚款区间](条文补录002.lean#L693) · [第 26 条 · 罚款区间](数值规则.lean#L872) · [27](宁波市爱国卫生条例.lean#L26) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L559) · [第 29 条 · 施行日](条文补录14201.lean#L710) |
-| [宁波市献血条例](原文/宁波市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee801731383ea5829d1) | 33 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1810) · [第 3 条 · 鼓励事项](条文补录1501.lean#L670) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 5 条 · 机构定位的正向归入](条文补录21201.lean#L56) · [第 6 条 · 职责分工事项](条文补录801.lean#L611) · [第 7 条 · 鼓励事项](条文补录1501.lean#L684) · [第 8 条 · 义务](行为规范002.lean#L958) · [第 9 条 · 义务](行为规范002.lean#L962) · [第 10 条 · 义务](行为规范002.lean#L966) · [第 11 条 · 协助职责核对](条文补录2801.lean#L234) · [第 12 条 · 并列义务](条文补录401.lean#L1705) · [第 13 条 · 义务](行为规范002.lean#L970) · [第 14 条 · 完整引文语境下的选择办理](条文补录17801.lean#L83) · [第 16 条 · 明示义务主体与共同条件](条文补录27201.lean#L30) · [第 18 条 · 阶段义务](条文补录501.lean#L626) · [19](宁波市献血条例.lean#L11) · [20](宁波市献血条例.lean#L29) · [第 21 条 · 义务](行为规范002.lean#L974) · [第 22 条 · 义务](行为规范002.lean#L978) · [第 23 条 · 义务](行为规范002.lean#L982) · [第 24 条 · 阶段义务](条文补录501.lean#L639) · [第 25 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L60) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 28 条 · 任一情形](条文补录002.lean#L706) · [第 29 条 · 处罚转致核对](条文补录3301.lean#L362) · [第 30 条 · 倍数罚款](条文补录101.lean#L766) · [第 31 条 · 独立分句的参照执行与事项核对](条文补录16801.lean#L67) · [第 33 条 · 施行日](条文补录14201.lean#L724) |
+| [宁波市献血条例](原文/宁波市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee801731383ea5829d1) | 33 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1810) · [第 3 条 · 鼓励事项](条文补录1501.lean#L670) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 5 条 · 机构定位的正向归入](条文补录21201.lean#L56) · [第 6 条 · 职责分工事项](条文补录801.lean#L611) · [第 7 条 · 鼓励事项](条文补录1501.lean#L684) · [第 8 条 · 义务](行为规范002.lean#L958) · [第 9 条 · 义务](行为规范002.lean#L962) · [第 10 条 · 义务](行为规范002.lean#L966) · [第 11 条 · 协助职责核对](条文补录2801.lean#L234) · [第 12 条 · 并列义务](条文补录401.lean#L1705) · [第 13 条 · 义务](行为规范002.lean#L970) · [第 14 条 · 完整引文语境下的选择办理](条文补录17801.lean#L83) · [第 15 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [第 16 条 · 明示义务主体与共同条件](条文补录27201.lean#L30) · [第 18 条 · 阶段义务](条文补录501.lean#L626) · [19](宁波市献血条例.lean#L11) · [20](宁波市献血条例.lean#L29) · [第 21 条 · 义务](行为规范002.lean#L974) · [第 22 条 · 义务](行为规范002.lean#L978) · [第 23 条 · 义务](行为规范002.lean#L982) · [第 24 条 · 阶段义务](条文补录501.lean#L639) · [第 25 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L60) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 28 条 · 任一情形](条文补录002.lean#L706) · [第 29 条 · 处罚转致核对](条文补录3301.lean#L362) · [第 30 条 · 倍数罚款](条文补录101.lean#L766) · [第 31 条 · 独立分句的参照执行与事项核对](条文补录16801.lean#L67) · [第 33 条 · 施行日](条文补录14201.lean#L724) |
 | [宁波市环境污染防治规定](原文/宁波市环境污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016a9abcd89409e2) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L821) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 3 条 · 义务](行为规范002.lean#L989) · [第 4 条 · 并列义务](条文补录401.lean#L1718) · [第 5 条 · 义务](行为规范002.lean#L993) · [第 6 条 · 义务](行为规范002.lean#L997) · [第 7 条 · 义务](行为规范002.lean#L1001) · [第 8 条 · 义务](行为规范002.lean#L1005) · [第 9 条 · 义务](行为规范002.lean#L1009) · [第 10 条 · 公示公开要求](条文补录2401.lean#L89) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L558) · [第 12 条 · 分句条件义务](条文补录601.lean#L1314) · [第 13 条 · 行动与明示依据核对](条文补录2501.lean#L286) · [第 14 条 · 义务](行为规范002.lean#L1013) · [第 15 条 · 主体许可行为](条文补录901.lean#L623) · [第 16 条 · 阶段义务](条文补录501.lean#L652) · [第 17 条 · 并列行为核对](条文补录2301.lean#L446) · [第 18 条 · 阶段禁止](条文补录501.lean#L665) · [第 19 条 · 义务](行为规范002.lean#L1017) · [第 20 条 · 如实提供](条文补录1201.lean#L1053) · [第 21 条 · 登记备案要求](条文补录2401.lean#L102) · [第 22 条 · 提前量](条文补录101.lean#L780) · [第 23 条 · 分项义务](条文补录301.lean#L1826) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L624) · [第 25 条 · 阶段义务](条文补录501.lean#L678) · [27](宁波市环境污染防治规定.lean#L11) · [第 28 条 · 罚款区间](数值规则.lean#L885) · [第 29 条 · 责令事项核对](条文补录2601.lean#L180) · [第 30 条 · 罚款区间](条文补录002.lean#L724) · [第 31 条 · 罚款区间](条文补录002.lean#L737) · [第 32 条 · 罚款区间](条文补录002.lean#L751) · [第 33 条 · 罚款区间](条文补录002.lean#L765) · [第 34 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L281) · [35](宁波市环境污染防治规定.lean#L26) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L572) · [第 37 条 · 施行日](条文补录002.lean#L778) |
 | [宁波市生产经营单位安全生产主体责任规定](原文/宁波市生产经营单位安全生产主体责任规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fca67be44a98) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L836) · [第 2 条 · 地域及另有规定](条文补录301.lean#L1849) · [第 3 条 · 义务](行为规范002.lean#L1024) · [第 4 条 · 义务](行为规范002.lean#L1028) · [第 5 条 · 分项义务](条文补录301.lean#L1867) · [第 6 条 · 首项核对办理要求](条文补录17501.lean#L159) · [第 7 条 · 规定要求核对](条文补录1401.lean#L702) · [第 8 条 · 义务](行为规范002.lean#L1032) · [第 9 条 · 并列分句核对可选行为与义务](条文补录16501.lean#L12) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L587) · [第 11 条 · 义务](行为规范002.lean#L1036) · [第 12 条 · 义务](行为规范002.lean#L1040) · [第 13 条 · 禁止行为](条文补录002.lean#L791) · [第 14 条 · 条件义务](条文补录401.lean#L1731) · [第 15 条 · 适用语境与履行义务](条文补录13801.lean#L181) · [第 16 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L215) · [第 18 条 · 清单义务适用](条文补录2001.lean#L195) · [第 19 条 · 规定要求核对](条文补录1401.lean#L715) · [第 20 条 · 义务](行为规范002.lean#L1044) · [第 21 条 · 义务](行为规范002.lean#L1048) · [22](宁波市生产经营单位安全生产主体责任规定.lean#L11) · [第 23 条 · 义务](行为规范002.lean#L1052) · [第 24 条 · 义务](行为规范002.lean#L1056) · [第 25 条 · 义务](行为规范002.lean#L1060) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 27 条 · 责任转致核对](条文补录3301.lean#L376) · [第 28 条 · 罚款区间](数值规则.lean#L898) · [第 29 条 · 罚款区间](条文补录002.lean#L814) · [第 30 条 · 罚款区间](条文补录002.lean#L827) · [第 31 条 · 罚款区间](条文补录002.lean#L844) · [32](宁波市生产经营单位安全生产主体责任规定.lean#L29) · [第 33 条 · 施行日](条文补录002.lean#L858) |
 | [宁波市生活垃圾分类管理条例](原文/宁波市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c238d565e351f) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L851) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L117) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L84) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L491) · [第 5 条 · 加强工作](条文补录1701.lean#L298) · [第 6 条 · 职责分工事项](条文补录801.lean#L626) · [第 7 条 · 义务](行为规范002.lean#L1067) · [第 8 条 · 义务](行为规范002.lean#L1071) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L1066) · [第 10 条 · 义务](行为规范002.lean#L1075) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L232) · [第 12 条 · 义务](行为规范002.lean#L1079) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L493) · [第 14 条 · 义务](行为规范002.lean#L1083) · [第 15 条 · 条件义务](条文补录401.lean#L1744) · [第 16 条 · 并列义务](条文补录401.lean#L1757) · [第 17 条 · 单独分句中的禁止行为](条文补录16401.lean#L155) · [第 18 条 · 事项与原文指定办理方](条文补录18801.lean#L147) · [第 19 条 · 政策表述与资格](条文补录1901.lean#L517) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L249) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L173) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L376) · [第 23 条 · 条件义务](条文补录401.lean#L1770) · [第 24 条 · 组织实施主体](条文补录2201.lean#L389) · [第 25 条 · 并列行为核对](条文补录2301.lean#L460) · [第 26 条 · 义务](行为规范002.lean#L1087) · [第 27 条 · 分项义务](条文补录301.lean#L1893) · [第 28 条 · 分句条件义务](条文补录601.lean#L1327) · [第 29 条 · 条件义务](条文补录401.lean#L1783) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 31 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L267) · [第 32 条 · 鼓励事项](条文补录1501.lean#L698) · [第 33 条 · 分项义务](条文补录301.lean#L1914) · [第 34 条 · 条件义务](条文补录401.lean#L1796) · [第 35 条 · 条件义务](条文补录401.lean#L1809) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L597) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L610) · [第 38 条 · 义务](行为规范002.lean#L1091) · [第 39 条 · 并列三项任务](条文补录1101.lean#L624) · [第 40 条 · 同一记录办理事项核对](条文补录6701.lean#L507) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 42 条 · 义务](行为规范002.lean#L1095) · [第 43 条 · 义务](行为规范002.lean#L1099) · [第 44 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 45 条 · 义务](行为规范002.lean#L1103) · [第 46 条 · 义务](行为规范002.lean#L1107) · [第 47 条 · 并列行为核对](条文补录2301.lean#L474) · [第 48 条 · 主体权利行使](条文补录901.lean#L636) · [第 49 条 · 责任转致核对](条文补录3301.lean#L390) · [第 50 条 · 罚款区间](条文补录002.lean#L871) · [51](宁波市生活垃圾分类管理条例.lean#L11) · [第 52 条 · 罚款区间](条文补录002.lean#L885) · [第 53 条 · 任一情形](条文补录002.lean#L902) · [第 54 条 · 罚款区间](数值规则.lean#L911) · [第 55 条 · 罚款区间](条文补录002.lean#L920) · [56](宁波市生活垃圾分类管理条例.lean#L40) · [第 57 条 · 处分对象与直接责任核对](条文补录8701.lean#L75) · [第 58 条 · 地方文件明列术语与完整释义](条文补录24001.lean#L12) · [第 59 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 60 条 · 施行日](条文补录002.lean#L936) |
@@ -6277,7 +6569,7 @@ example : inListedZone true false true false = false := by decide
 | [宁波市科技创新条例](原文/宁波市科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601964821c133240c) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L926) · [第 2 条 · 地域和事项](条文补录302.lean#L14) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L183) · [第 4 条 · 并列两项任务](条文补录1101.lean#L702) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L838) · [第 7 条 · 鼓励事项](条文补录1501.lean#L852) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 9 条 · 并列四项任务](条文补录1101.lean#L715) · [第 10 条 · 首项明确行为的履行义务](条文补录18401.lean#L164) · [第 11 条 · 并列行为核对](条文补录2301.lean#L516) · [第 12 条 · 根据实际情况办理](条文补录1801.lean#L558) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L677) · [第 14 条 · 支持事项](条文补录1501.lean#L866) · [第 15 条 · 支持事项](条文补录1501.lean#L880) · [第 16 条 · 义务](行为规范001.lean#L114) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L266) · [第 18 条 · 主体许可行为](条文补录901.lean#L688) · [第 19 条 · 前件合读与选择办理](条文补录15301.lean#L695) · [第 20 条 · 义务](行为规范001.lean#L118) · [第 21 条 · 并列四项任务](条文补录1101.lean#L728) · [第 22 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 23 条 · 并列行为核对](条文补录2301.lean#L530) · [第 24 条 · 并列行为核对](条文补录2301.lean#L544) · [第 25 条 · 工作措施与目标分列核对](条文补录10401.lean#L164) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L649) · [第 27 条 · 明示途径核对](条文补录2701.lean#L584) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L643) · [第 29 条 · 两项义务分句核对](条文补录4901.lean#L97) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L657) · [第 31 条 · 并列三项任务](条文补录1101.lean#L741) · [第 32 条 · 会同办理义务核对](条文补录4401.lean#L92) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L571) · [第 34 条 · 实施事项](条文补录1701.lean#L376) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L183) · [第 36 条 · 主语或事项与履行记录](条文补录10701.lean#L247) · [第 37 条 · 并列两项任务](条文补录1101.lean#L754) · [第 38 条 · 支持事项](条文补录1501.lean#L894) · [39](宁波市科技创新条例.lean#L11) · [第 40 条 · 会同办理](条文补录1201.lean#L1170) · [第 41 条 · 明列依据与办理记录核对](条文补录7401.lean#L206) · [第 42 条 · 义务](行为规范001.lean#L122) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L713) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L671) · [第 45 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L164) · [第 46 条 · 义务](行为规范001.lean#L126) · [第 47 条 · 会同办理](条文补录1201.lean#L1183) · [48](宁波市科技创新条例.lean#L28) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 50 条 · 并列两项任务](条文补录1101.lean#L767) · [第 51 条 · 鼓励事项](条文补录1501.lean#L908) · [第 52 条 · 政策表述与事项](条文补录1901.lean#L685) · [第 53 条 · 义务](行为规范001.lean#L130) · [第 54 条 · 义务](行为规范001.lean#L134) · [第 55 条 · 建立或设立事项](条文补录1601.lean#L675) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L688) · [第 57 条 · 单独分句中的选择办理](条文补录16401.lean#L191) · [第 58 条 · 并列四项任务](条文补录1101.lean#L780) · [第 59 条 · 前件合读与履行义务](条文补录15301.lean#L731) · [第 60 条 · 并列行为核对](条文补录2301.lean#L558) · [第 61 条 · 义务](行为规范001.lean#L138) · [第 62 条 · 责任转致核对](条文补录3301.lean#L446) · [第 63 条 · 明示前提的承办核对](条文补录10601.lean#L97) · [第 64 条 · 履职行为处分核对](条文补录3401.lean#L152) · [第 65 条 · 施行日](条文补录14201.lean#L752) |
 | [宁波市精神卫生条例](原文/宁波市精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285fff421f25) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L941) · [第 2 条 · 地域边界与适用事项比对](条文补录15002.lean#L11) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L539) · [第 4 条 · 鼓励事项](条文补录1501.lean#L922) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L749) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L650) · [第 7 条 · 并列四项任务](条文补录1101.lean#L793) · [8](宁波市精神卫生条例.lean#L11) · [第 9 条 · 规定要求核对](条文补录1401.lean#L793) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L283) · [第 11 条 · 义务](行为规范003.lean#L152) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L1196) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L267) · [第 14 条 · 并列行为核对](条文补录2301.lean#L572) · [第 15 条 · 义务](行为规范003.lean#L156) · [第 16 条 · 义务](行为规范003.lean#L160) · [第 17 条 · 义务](行为规范003.lean#L164) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 19 条 · 义务](行为规范003.lean#L168) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 21 条 · 义务](行为规范003.lean#L172) · [第 22 条 · 明示前提的承办核对](条文补录14807.lean#L12) · [第 23 条 · 条件义务](条文补录402.lean#L106) · [第 24 条 · 条件义务](条文补录402.lean#L119) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L663) · [第 26 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L62) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L767) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L785) · [第 29 条 · 主体权利行使](条文补录901.lean#L701) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L803) · [第 31 条 · 条件义务](条文补录402.lean#L132) · [第 32 条 · 阶段义务](条文补录501.lean#L756) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L821) · [第 34 条 · 分句条件义务](条文补录601.lean#L1457) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L839) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L857) · [第 37 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L284) · [第 38 条 · 条件许可行为](条文补录901.lean#L714) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L221) · [第 40 条 · 义务](行为规范003.lean#L176) · [第 41 条 · 义务](行为规范003.lean#L180) · [第 42 条 · 鼓励事项](条文补录1501.lean#L936) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L875) · [44](宁波市精神卫生条例.lean#L28) · [第 45 条 · 罚款区间](数值规则.lean#L981) · [第 46 条 · 任一情形](条文补录002.lean#L1322) · [第 47 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L28) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 49 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L299) · [第 50 条 · 施行日](条文补录14201.lean#L766) |
 | [宁波市终身教育促进条例](原文/宁波市终身教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280b5c044c44) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L956) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L460) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L202) · [第 4 条 · 办理管理主体](条文补录2201.lean#L441) · [第 5 条 · 义务](行为规范001.lean#L145) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L287) · [第 7 条 · 办理程度核对](条文补录2501.lean#L325) · [第 8 条 · 鼓励事项](条文补录1501.lean#L950) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L699) · [第 10 条 · 义务](行为规范001.lean#L149) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L273) · [第 12 条 · 直接负责事项](条文补录801.lean#L671) · [13](宁波市终身教育促进条例.lean#L11) · [第 14 条 · 义务](行为规范001.lean#L153) · [第 15 条 · 并列三项任务](条文补录1101.lean#L806) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L713) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L467) · [第 18 条 · 会同办理义务核对](条文补录4401.lean#L108) · [第 19 条 · 义务](行为规范001.lean#L157) · [第 20 条 · 纳入或列入事项](条文补录1601.lean#L701) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L584) · [第 22 条 · 规定要求核对](条文补录1401.lean#L806) · [第 23 条 · 义务](行为规范001.lean#L161) · [第 24 条 · 并列两项任务](条文补录1101.lean#L819) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L727) · [26](宁波市终身教育促进条例.lean#L32) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L741) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L555) · [第 29 条 · 组织开展职责核对](条文补录2801.lean#L286) · [第 30 条 · 及时办理](条文补录1201.lean#L1209) · [第 31 条 · 工作措施与目标分列核对](条文补录10401.lean#L202) · [第 32 条 · 列举行为处分核对](条文补录3401.lean#L166) · [第 33 条 · 施行日](条文补录14201.lean#L780) |
-| [宁波市经营燃放烟花爆竹安全管理规定](原文/宁波市经营燃放烟花爆竹安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fc9b110a49e4) | 18 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 地域和事项](条文补录302.lean#L30) · [第 6 条 · 义务](行为规范003.lean#L187) · [7](宁波市经营燃放烟花爆竹安全管理规定.lean#L11) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L1470) · [第 11 条 · 分项义务](条文补录302.lean#L46) · [第 12 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L48) · [第 13 条 · 分句条件义务](条文补录601.lean#L1483) · [第 14 条 · 罚款区间](数值规则.lean#L994) · [16](宁波市经营燃放烟花爆竹安全管理规定.lean#L37) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 18 条 · 施行日](条文补录14401.lean#L28) |
+| [宁波市经营燃放烟花爆竹安全管理规定](原文/宁波市经营燃放烟花爆竹安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fc9b110a49e4) | 18 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 地域和事项](条文补录302.lean#L30) · [3](宁波市经营燃放烟花爆竹安全管理规定.lean#L65) · [4](宁波市经营燃放烟花爆竹安全管理规定.lean#L87) · [5](宁波市经营燃放烟花爆竹安全管理规定.lean#L118) · [第 6 条 · 义务](行为规范003.lean#L187) · [7](宁波市经营燃放烟花爆竹安全管理规定.lean#L11) · [8](宁波市经营燃放烟花爆竹安全管理规定.lean#L131) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L1470) · [10](宁波市经营燃放烟花爆竹安全管理规定.lean#L157) · [第 11 条 · 分项义务](条文补录302.lean#L46) · [第 12 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L48) · [第 13 条 · 分句条件义务](条文补录601.lean#L1483) · [第 14 条 · 罚款区间](数值规则.lean#L994) · [15](宁波市经营燃放烟花爆竹安全管理规定.lean#L171) · [16](宁波市经营燃放烟花爆竹安全管理规定.lean#L37) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 18 条 · 施行日](条文补录14401.lean#L28) |
 | [宁波市职业技能培训条例](原文/宁波市职业技能培训条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819bdff260019be4a9df5e2275) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L971) · [第 2 条 · 地域和事项](条文补录302.lean#L65) · [第 3 条 · 多项原则分项复核](条文补录14203.lean#L41) · [第 4 条 · 加强工作](条文补录1701.lean#L389) · [第 5 条 · 机构定位的正向归入](条文补录21201.lean#L78) · [第 6 条 · 鼓励事项](条文补录1501.lean#L964) · [第 7 条 · 明示途径核对](条文补录2701.lean#L597) · [第 8 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 9 条 · 加强工作](条文补录1701.lean#L402) · [第 10 条 · 义务](行为规范003.lean#L194) · [第 11 条 · 义务](行为规范003.lean#L198) · [第 12 条 · 支持事项](条文补录1501.lean#L978) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L714) · [第 14 条 · 支持事项](条文补录1501.lean#L992) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L755) · [第 16 条 · 并列行为核对](条文补录2301.lean#L586) · [17](宁波市职业技能培训条例.lean#L11) · [第 18 条 · 义务](行为规范003.lean#L202) · [第 19 条 · 义务](行为规范003.lean#L206) · [第 20 条 · 义务](行为规范003.lean#L210) · [第 21 条 · 义务](行为规范003.lean#L214) · [第 22 条 · 支持职责核对](条文补录2801.lean#L299) · [第 23 条 · 义务](行为规范003.lean#L218) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L1222) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L769) · [第 26 条 · 义务](行为规范003.lean#L222) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L783) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L676) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L727) · [第 30 条 · 并列两项任务](条文补录1101.lean#L832) · [第 31 条 · 并列三项任务](条文补录1101.lean#L845) · [第 32 条 · 职责分工事项](条文补录801.lean#L686) · [第 33 条 · 义务](行为规范003.lean#L226) · [第 34 条 · 鼓励事项](条文补录1501.lean#L1006) · [35](宁波市职业技能培训条例.lean#L32) · [第 36 条 · 义务](行为规范003.lean#L230) · [第 37 条 · 义务](行为规范003.lean#L234) · [第 38 条 · 责任转致核对](条文补录3301.lean#L474) · [第 39 条 · 罚款区间](数值规则.lean#L1009) · [第 40 条 · 罚款区间](条文补录002.lean#L1342) · [第 41 条 · 施行日](条文补录002.lean#L1358) |
 | [宁波市职业教育校企合作促进条例](原文/宁波市职业教育校企合作促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175bf15db7379ad) | 27 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L192) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L236) · [第 3 条 · 地域和事项](条文补录302.lean#L82) · [第 4 条 · 并列原则核对](条文补录1401.lean#L819) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L740) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L205) · [第 7 条 · 义务](行为规范001.lean#L168) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L183) · [第 9 条 · 数量上限](条文补录101.lean#L793) · [第 10 条 · 鼓励事项](条文补录1501.lean#L1020) · [第 11 条 · 分句条件义务](条文补录601.lean#L1496) · [第 12 条 · 主体许可行为](条文补录901.lean#L727) · [第 13 条 · 义务](行为规范001.lean#L172) · [14](宁波市职业教育校企合作促进条例.lean#L11) · [第 15 条 · 可选行为记录](条文补录9901.lean#L88) · [第 16 条 · 可选办理方式](条文补录3101.lean#L348) · [17](宁波市职业教育校企合作促进条例.lean#L42) · [第 18 条 · 并列两项任务](条文补录1101.lean#L858) · [第 19 条 · 义务](行为规范001.lean#L176) · [第 20 条 · 并列义务](条文补录402.lean#L145) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 22 条 · 义务](行为规范001.lean#L180) · [第 23 条 · 义务](行为规范001.lean#L184) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L282) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 26 条 · 处分对象与直接责任核对](条文补录8701.lean#L91) · [第 27 条 · 施行日](条文补录14201.lean#L794) |
 | [宁波市节约能源条例](原文/宁波市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280e576f4ebe) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L986) · [第 2 条 · 地域和事项](条文补录302.lean#L98) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L221) · [第 4 条 · 义务](行为规范003.lean#L241) · [第 5 条 · 并列义务](条文补录402.lean#L158) · [第 6 条 · 直接负责事项](条文补录801.lean#L701) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L1034) · [第 8 条 · 村居委员会职责](条文补录701.lean#L300) · [第 9 条 · 两项措施逐项核对](条文补录10401.lean#L221) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [11](宁波市节约能源条例.lean#L11) · [第 12 条 · 会同办理](条文补录1201.lean#L1235) · [第 13 条 · 鼓励事项](条文补录1501.lean#L1048) · [第 14 条 · 标准规范核对](条文补录1401.lean#L832) · [第 15 条 · 义务](行为规范003.lean#L245) · [第 16 条 · 义务](行为规范003.lean#L249) · [第 17 条 · 鼓励事项](条文补录1501.lean#L1062) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L797) · [第 19 条 · 义务](行为规范003.lean#L253) · [第 20 条 · 义务](行为规范003.lean#L257) · [第 21 条 · 列举情形之一](条文补录302.lean#L114) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L811) · [第 23 条 · 阶段义务](条文补录501.lean#L769) · [第 24 条 · 会同办理](条文补录1201.lean#L1248) · [第 25 条 · 行动与明示依据核对](条文补录2501.lean#L338) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L1509) · [第 27 条 · 义务](行为规范003.lean#L261) · [第 28 条 · 工作措施与目标分列核对](条文补录14815.lean#L12) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L753) · [第 30 条 · 对字限定与同案行为核对](条文补录8101.lean#L116) · [第 31 条 · 义务](行为规范003.lean#L265) · [第 32 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L202) · [第 33 条 · 义务](行为规范003.lean#L269) · [第 34 条 · 义务](行为规范003.lean#L273) · [第 35 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L77) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L825) · [第 37 条 · 义务](行为规范003.lean#L277) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L839) · [第 39 条 · 指定主体实际经办的核对](条文补录13901.lean#L197) · [第 40 条 · 有外部责任规定时转引](条文补录10501.lean#L487) · [第 41 条 · 罚款区间](数值规则.lean#L1024) · [第 42 条 · 罚款区间](条文补录002.lean#L1371) · [第 43 条 · 罚款区间](条文补录002.lean#L1384) · [44](宁波市节约能源条例.lean#L29) · [第 45 条 · 罚款区间](条文补录002.lean#L1397) · [第 46 条 · 责令事项核对](条文补录2601.lean#L194) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L624) · [第 48 条 · 分项释义同一对象核对](条文补录9201.lean#L251) · [第 49 条 · 施行日](条文补录14201.lean#L808) |

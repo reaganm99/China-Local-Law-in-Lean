@@ -30,3 +30,49 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«山西省».«运城市».«草案征求意见»
+
+
+/- 《运城市人民代表大会及其常务委员会立法条例》
+运城市人民代表大会常务委员会 · 索引公布日 2025-04-01，施行日 2025-04-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196af4ff71c7494
+-/
+
+namespace LocalLaw.«山西省».«运城市».«运城市人民代表大会及其常务委员会立法条例».Extra18
+
+/- 原文
+第十八条　立法规划和年度立法计划中的项目一般分为正式项目和预备项目。年度立法计划的正式项目的内容一般包括：项目名称、提案人、起草单位、送审时间等。
+-/
+
+/- 规划及年度计划项目。正式与预备为一般项目类别，年度正式项目通常记载所列四项信息。 -/
+inductive PlannedProjectKind where
+  | formal | preparatory
+  deriving DecidableEq
+inductive FormalProjectField where
+  | projectName | sponsor | draftingBody | submissionTime
+  deriving DecidableEq
+def usualProjectKinds : List PlannedProjectKind := [.formal, .preparatory]
+def usualAnnualFields : PlannedProjectKind → List FormalProjectField
+  | .formal => [.projectName, .sponsor, .draftingBody, .submissionTime]
+  | .preparatory => []
+theorem submissionTimeListedForFormalProject :
+    FormalProjectField.submissionTime ∈ usualAnnualFields .formal := by decide
+example : PlannedProjectKind.preparatory ∈ usualProjectKinds := by decide
+example : FormalProjectField.submissionTime ∉ usualAnnualFields .preparatory := by decide
+
+/- 原文
+第三十四条　经市人民代表大会全体会议表决未获得通过的法规案，如果提案人认为必须制定该法规，应当按照本章规定的程序重新提出。
+-/
+
+/- 未获通过法规案的重新提出。全体会议表决未通过且提案人认为必须制定时，应依本章程序重新提出。 -/
+inductive PlenaryVote where
+  | passed | failed | notHeld
+def mustResubmitUnderChapter (vote : PlenaryVote) (sponsorDeemsNecessary : Bool) : Bool :=
+  match vote with
+  | .failed => sponsorDeemsNecessary
+  | _ => false
+theorem failedVoteAndNecessityRequiresResubmission :
+    mustResubmitUnderChapter .failed true = true := rfl
+example : mustResubmitUnderChapter .failed false = false := rfl
+example : mustResubmitUnderChapter .passed true = false := rfl
+
+end LocalLaw.«山西省».«运城市».«运城市人民代表大会及其常务委员会立法条例».Extra18

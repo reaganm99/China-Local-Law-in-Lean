@@ -61,3 +61,53 @@ example : ¬ permittedCandidateCount 1 2 := by
   decide
 
 end LocalLaw.«山西省».«临汾市».«临汾市人民代表大会议事规则»
+
+
+/- 《临汾市人民代表大会议事规则》
+临汾市人民代表大会 · 索引公布日 2024-06-13，施行日 2024-06-13
+https://flk.npc.gov.cn/detail?id=ff808181907351a50190953cc9a80be9
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市人民代表大会议事规则».Extra1
+
+/- 原文
+第一条　为了保障和规范市人民代表大会依法行使职权，根据宪法、地方各级人民代表大会和地方各级人民政府组织法等法律规定，结合本市实践，制定本规则。
+-/
+
+/- 制定目的和依据。保障及规范市人大依法行使职权，依据包括宪法和地方组织法，并结合本市实践。 -/
+inductive Basis where
+  | constitution | localOrganizationLaw | otherLaw | localPractice
+  deriving DecidableEq
+
+def statedSource (basis : Basis) : Bool :=
+  basis == .constitution || basis == .localOrganizationLaw || basis == .localPractice
+
+theorem statedBasisIncludesNamedLaws :
+    statedSource .constitution = true ∧ statedSource .localOrganizationLaw = true := by
+  decide
+
+example : statedSource .localPractice = true := by decide
+example : statedSource .otherLaw = false := by decide
+
+/- 原文
+第十六条　市人民代表大会主席团成员在代表中产生。
+除每届代表大会第一次会议外，市人民政府组成人员、市监察委员会、市中级人民法院和市人民检察院负责人一般不担任主席团成员职务。
+-/
+
+/- 主席团人选。成员从代表中产生。每届第一次会议以外，列举职务人员一般不担任。 -/
+inductive PresidiumStatus where
+  | notRepresentative | ordinarilyExcluded | withinOrdinaryPool
+  deriving DecidableEq
+
+def presidiumStatus (representative firstMeeting listedOffice : Bool) : PresidiumStatus :=
+  if !representative then .notRepresentative
+  else if !firstMeeting && listedOffice then .ordinarilyExcluded
+  else .withinOrdinaryPool
+
+theorem firstMeetingLiftsOrdinaryRoleRestriction :
+    presidiumStatus true true true = .withinOrdinaryPool := by decide
+
+example : presidiumStatus true false true = .ordinarilyExcluded := by decide
+example : presidiumStatus false true false = .notRepresentative := by decide
+
+end LocalLaw.«山西省».«临汾市».«临汾市人民代表大会议事规则».Extra1

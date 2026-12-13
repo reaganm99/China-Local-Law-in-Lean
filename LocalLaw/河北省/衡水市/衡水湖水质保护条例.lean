@@ -48,3 +48,28 @@ example : ruralWasteChain true true true true = true := by decide
 example : ruralWasteChain true true false true = false := by decide
 
 end LocalLaw.«河北省».«衡水市».«衡水湖水质保护条例»
+
+
+/- 《衡水湖水质保护条例》
+衡水市人民代表大会常务委员会 · 索引公布日 2018-09-20，施行日 2019-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9688824190168a7177ae60854
+-/
+
+namespace LocalLaw.«河北省».«衡水市».«衡水湖水质保护条例».Extra29
+
+/- 原文
+第二十九条　除治安、海事、渔政、抢险、工程等工作船只外，禁止非清洁能源的机动船只进入衡水湖。
+-/
+
+/- 衡水湖机动船只准入限制。非清洁能源机动船只进入衡水湖受禁止，条文所指工作船只除外。 -/
+def entryProhibited (entering motorized cleanEnergy exemptWorkVessel : Bool) : Bool :=
+  entering && motorized && !cleanEnergy && !exemptWorkVessel
+
+theorem ordinaryNonCleanMotorboatEntryProhibited :
+    entryProhibited true true false false = true := by decide
+
+example : entryProhibited true true true false = false := by decide
+example : entryProhibited true true false true = false := by decide
+example : entryProhibited true false false false = false := by decide
+
+end LocalLaw.«河北省».«衡水市».«衡水湖水质保护条例».Extra29

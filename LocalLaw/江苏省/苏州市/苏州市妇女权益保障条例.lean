@@ -44,3 +44,32 @@ example : facilityMaintenanceBasis false = .owner := by decide
 example : facilityMaintenanceBasis true ≠ .owner := by decide
 
 end LocalLaw.«江苏省».«苏州市».«苏州市妇女权益保障条例»
+
+
+/- 《苏州市妇女权益保障条例》
+苏州市人民代表大会常务委员会 · 索引公布日 2020-08-10，施行日 2020-10-01
+https://flk.npc.gov.cn/detail?id=ff80808174a08f0e0174a0ca8d500150
+-/
+
+namespace LocalLaw.«江苏省».«苏州市».«苏州市妇女权益保障条例».Extra2
+
+/- 原文
+第二条　依法保障妇女在政治、经济、文化、教育、社会、人身、婚姻家庭等方面的权益是全社会的共同责任。
+-/
+
+/- 共同责任。依法保障妇女权益是各社会主体的共同责任，覆盖条文列举领域 -/
+inductive RightsField where
+  | political | economic | cultural | educational | social | personal | marriageFamily | other
+  deriving DecidableEq
+
+def sharedProtectionDuty (isSocietyMember : Bool) (hasLegalBasis : Bool)
+    (_ : RightsField) : Bool :=
+  isSocietyMember && hasLegalBasis
+
+theorem members_share_protection_duty (f : RightsField) :
+    sharedProtectionDuty true true f = true := rfl
+
+example : sharedProtectionDuty true true .educational = true := rfl
+example : sharedProtectionDuty true false .marriageFamily = false := rfl
+
+end LocalLaw.«江苏省».«苏州市».«苏州市妇女权益保障条例».Extra2

@@ -63,3 +63,32 @@ example : ¬ corridorFineAuthorized true true true 201 := by
   decide
 
 end LocalLaw.«河北省».«承德市».«承德市文明行为促进条例»
+
+
+/- 《承德市文明行为促进条例》
+承德市人民代表大会常务委员会 · 索引公布日 2021-12-01，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e052947d10ca1
+-/
+
+namespace LocalLaw.«河北省».«承德市».«承德市文明行为促进条例».Extra16
+
+/- 原文
+第十六条　鼓励无偿献血和自愿捐献造血干细胞、遗体及器官，无偿献血者及其配偶、父母、子女在使用血液时，依法保障合法权益。
+-/
+
+/- 无偿献血者及其家属的权益主体。按无偿献血者与用血人的关系识别依法保障的主体范围。 -/
+inductive RelationToDonor where
+  | donor | spouse | parent | child | other
+
+def bloodUseRightsClause (unpaidDonation usesBlood : Bool) (relation : RelationToDonor) : Bool :=
+  unpaidDonation && usesBlood &&
+    (match relation with
+     | .donor | .spouse | .parent | .child => true
+     | .other => false)
+
+theorem donorsChildCovered : bloodUseRightsClause true true .child = true := rfl
+
+example : bloodUseRightsClause true true .spouse = true := rfl
+example : bloodUseRightsClause true true .other = false := rfl
+
+end LocalLaw.«河北省».«承德市».«承德市文明行为促进条例».Extra16

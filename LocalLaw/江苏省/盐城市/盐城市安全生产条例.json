@@ -20,6 +20,62 @@
       "claim": "年度演练次数即使达标，未进行重点生产经营单位演练抽查仍不满足合并条件。",
       "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».annualEmergencyDutiesRequireSpotChecks",
       "text": "第五十五条　市、县（市、区）人民政府及其负有安全生产监督管理职责的部门，镇人民政府、街道办事处以及开发区、工业园区、港区等功能区的管理机构应当针对可能发生的生产安全事故的特点和危害，进行风险辨识和评估，制定相应的生产安全事故应急救援预案，每年至少组织一次生产安全事故应急救援演练，并对本行政区域内重点生产经营单位生产安全事故应急救援演练进行抽查。"
+    },
+    {
+      "number": 10,
+      "part": "第三、四项",
+      "rule": "同时核查资金投入和管理机构或人员配备。",
+      "claim": "meetsFundingAndStaffing funded institution dedicated partTime = true ↔ funded = true ∧ ((institution = true ∨ dedicated = true) ∨ partTime = true)",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».Extra10.meetsFundingAndStaffingCriterion",
+      "text": "第十条　生产经营单位应当具备下列安全生产条件：\n（一）生产经营场所和设施、设备符合安全技术标准以及国家、省相关规定，生产经营布局满足安全防护距离的要求，功能分区布置合理，公共配套设施和安全保障设施配备完善；\n（二）落实全员安全生产责任制，建立全体职工参与的安全生产工作机制，健全安全生产规章制度、安全生产操作规程和应急救援预案；\n（三）保证安全生产所必需的资金投入；\n（四）设置安全生产管理机构，或者配备专、兼职安全生产管理人员；\n（五）主要负责人和安全生产管理人员等具备相应的安全生产知识和管理能力；\n（六）配备符合规定的劳动防护用品；\n（七）法律、法规以及国家标准、行业标准规定的其他条件。"
+    },
+    {
+      "number": 13,
+      "part": "第四项",
+      "rule": "核查生产经营单位的技术机构或技术人员是否承担安全生产科研职责。",
+      "claim": "owesSafetyResearch unit institution technician = true ↔ unit = true ∧ (institution = true ∨ technician = true)",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».Extra10.owesSafetyResearchCriterion",
+      "text": "第十三条　生产经营单位的技术机构和技术人员应当履行下列安全生产职责：\n（一）参与制定并实施本单位的安全操作规程、安全技术标准，保障产品或者工艺设计符合安全生产要求；\n（二）组织制定并实施本单位安全生产技术措施、隐患整改技术措施、事故应急救援技术措施；\n（三）检查本单位生产经营中存在的事故隐患和安全技术问题并及时组织处理；\n（四）开展安全生产科学技术研究；\n（五）法律、法规规定的其他安全生产职责。"
+    },
+    {
+      "number": 14,
+      "part": "第一项布置当班工作",
+      "rule": "班组长和现场带班人员各须布置当班安全生产工作。",
+      "claim": "owesShiftPlanning unit teamLeader shiftSupervisor = true ↔ unit = true ∧ (teamLeader = true ∨ shiftSupervisor = true)",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».Extra10.owesShiftPlanningCriterion",
+      "text": "第十四条　生产经营单位班组长和现场带班人员应当履行下列安全生产职责：\n（一）布置当班安全生产工作，组织检查确认作业场所、设施、设备、工具以及防护用品等符合要求；\n（二）巡回检查作业环境、安全设施以及生产系统，及时排查并按照规定处理生产安全事故隐患；\n（三）模范遵守安全操作规程，制止和纠正不安全行为。"
+    },
+    {
+      "number": 28,
+      "part": "第一款受托方资质",
+      "rule": "条款所列检修委托中，受托单位或个人不具备相应资质时触发禁止。",
+      "claim": "prohibitedMaintenanceCommission coveredCommission qualified = true ↔ coveredCommission = true ∧ qualified = false",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».Extra10.prohibitedMaintenanceCommissionCriterion",
+      "text": "第二十八条　危险化学品生产经营单位在设备检修中进行动火作业、动土作业、受限空间作业、盲板抽堵作业、高处作业、吊装作业、临时用电作业、断路作业等，应当遵守有关规定，不得委托不具备相应资质的单位或者个人进行相关作业。\n鼓励危险化学品生产经营单位对动火作业实施第三方监督。"
+    },
+    {
+      "number": 29,
+      "part": "第二款专职安全管理人员优先录用",
+      "rule": "中级及以上化工专业技术职称或相关注册资格是专职岗位优先录用的两条鼓励路径。",
+      "claim": "encouragedSafetyHire coveredEmployer dedicatedRole technicalTitle engineerCredential = true ↔ coveredEmployer = true ∧ dedicatedRole = true ∧ (technicalTitle = true ∨ engineerCredential = true)",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».Extra10.encouragedSafetyHireCriterion",
+      "text": "第二十九条　鼓励和支持危险化学品生产企业的主要负责人、分管安全生产的负责人通过教育培训取得化工类专业大专及以上学历。\n鼓励危险化学品生产企业优先录用具备中级及以上化工专业技术职称或者化工安全类注册安全工程师资格的人员担任专职安全管理人员；优先录用具备化工职业教育背景或者普通高中及以上学历的人员从事生产性岗位工作，组织其参加危险化学品安全培训并通过专业考核。"
+    },
+    {
+      "number": 30,
+      "part": "使用单位行政合规",
+      "rule": "相关法律法规、国家和行业标准的符合性与建立健全两类内部规范是并行要求。",
+      "claim": "meetsUseGovernance laws standards managementRules procedures = true ↔ laws = true ∧ standards = true ∧ managementRules = true ∧ procedures = true",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».Extra10.meetsUseGovernanceCriterion",
+      "text": "第三十条　任何单位使用危险化学品，应当符合法律、法规的规定和国家标准、行业标准的要求，并根据所使用的危险化学品的种类、危险特性以及使用量和使用方式，建立、健全使用危险化学品的安全管理规章制度和安全操作规程。"
+    },
+    {
+      "number": 56,
+      "part": "第一款演练频次及报送",
+      "rule": "本款所列单位按半年核查演练频次，情况报送市或县级政府有监督管理职责的部门。",
+      "claim": "meetsDrillAdministration drilledThisHalfYear cityReport countyReport = true ↔ drilledThisHalfYear = true ∧ (cityReport = true ∨ countyReport = true)",
+      "theorem": "LocalLaw.«江苏省».«盐城市».«盐城市安全生产条例».Extra10.meetsDrillAdministrationCriterion",
+      "text": "第五十六条　易燃易爆物品、危险化学品等危险物品的生产、经营、储存、运输单位，金属冶炼、建筑施工单位，以及宾馆、商场、娱乐场所、旅游景区等人员密集的经营单位，应当至少每半年组织一次生产安全事故应急救援演练，并将演练情况报送市或者县（市、区）人民政府负有安全生产监督管理职责的部门。\n规模较大、危险性较高的易燃易爆物品、危险化学品等危险物品的生产、经营、储存、运输单位应当成立应急处置技术组，应急处置技术组实行每天二十四小时应急值班。"
     }
   ]
 }

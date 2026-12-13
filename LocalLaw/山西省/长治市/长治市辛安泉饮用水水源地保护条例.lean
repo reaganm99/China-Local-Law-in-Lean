@@ -56,3 +56,38 @@ example : newPermitMeasure 101 100 false = .suspend := by decide
 example : newPermitMeasure 80 100 false = .noQuotaMeasure := by decide
 
 end LocalLaw.«山西省».«长治市».«长治市辛安泉饮用水水源地保护条例»
+
+
+/- 《长治市辛安泉饮用水水源地保护条例》
+长治市人民代表大会常务委员会 · 索引公布日 2024-12-05，施行日 2024-12-05
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b84ede7685d
+-/
+
+namespace LocalLaw.«山西省».«长治市».«长治市辛安泉饮用水水源地保护条例».Extra18
+
+/- 原文
+第十八条　生态环境主管部门定期对辛安泉饮用水水源保护区、水源补给区以及供水单位周边区域的环境状况和污染风险进行调查评估，筛查可能存在的污染风险因素，并采取相应的风险防范措施。
+-/
+
+/- 生态环境主管部门对水源相关区域的职责。定期调查评估三类区域的环境状况和污染风险，筛查风险因素并采取相应防范措施 -/
+inductive WaterSourceArea where
+  | protectionZone | rechargeZone | waterSupplierSurroundings | other
+  deriving DecidableEq
+
+def art18DistinguishedArea (area : WaterSourceArea) : Bool :=
+  area != .other
+
+def art18DutySatisfied (area : WaterSourceArea)
+    (periodicConditionAssessment periodicRiskAssessment screenedRiskFactors
+      tookCorrespondingPrecautions : Bool) : Bool :=
+  !art18DistinguishedArea area ||
+    (periodicConditionAssessment && periodicRiskAssessment && screenedRiskFactors &&
+      tookCorrespondingPrecautions)
+
+theorem waterSupplierSurroundingsNeedScreening :
+    art18DutySatisfied .waterSupplierSurroundings true true false true = false := rfl
+
+example : art18DutySatisfied .protectionZone true true true true = true := rfl
+example : art18DutySatisfied .rechargeZone true true true false = false := rfl
+
+end LocalLaw.«山西省».«长治市».«长治市辛安泉饮用水水源地保护条例».Extra18

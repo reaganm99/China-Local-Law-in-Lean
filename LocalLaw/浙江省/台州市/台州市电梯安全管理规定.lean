@@ -65,3 +65,31 @@ example : majorExpenseChargedToSpecialFund true true = false := rfl
 example : majorExpenseChargedToSpecialFund false false = false := rfl
 
 end LocalLaw.«浙江省».«台州市».«台州市电梯安全管理规定»
+
+
+/- 《台州市电梯安全管理规定》
+台州市人民代表大会常务委员会 · 索引公布日 2017-12-15，施行日 2018-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96165a7f1016168d003f000c2
+-/
+
+namespace LocalLaw.«浙江省».«台州市».«台州市电梯安全管理规定».Extra22
+
+/- 原文
+第二十二条　轨道交通站点、人行天桥和人行地下通道等公共场所自动扶梯、自动人行道的维护保养，管理责任人优先选择制造单位或者其委托的依照特种设备安全法取得相应许可的单位进行。
+-/
+
+/- 公共场所自动扶梯和自动人行道维护保养单位优先选任。管理责任人应优先选择制造单位，或制造单位委托且依法取得相应许可的单位。 -/
+def preferredMaintenanceProvider
+    (qualifyingPublicEquipment manufacturer delegatedByManufacturer appropriatelyLicensed : Bool) : Bool :=
+  qualifyingPublicEquipment && (manufacturer || (delegatedByManufacturer && appropriatelyLicensed))
+
+theorem delegatedCandidateNeedsLicense (delegatedByManufacturer appropriatelyLicensed : Bool) :
+    preferredMaintenanceProvider true false delegatedByManufacturer appropriatelyLicensed = true ↔
+      delegatedByManufacturer = true ∧ appropriatelyLicensed = true := by
+  simp [preferredMaintenanceProvider, Bool.and_eq_true]
+
+example : preferredMaintenanceProvider true true false false = true := by decide
+example : preferredMaintenanceProvider true false true true = true := by decide
+example : preferredMaintenanceProvider true false true false = false := by decide
+
+end LocalLaw.«浙江省».«台州市».«台州市电梯安全管理规定».Extra22

@@ -56,3 +56,77 @@ example : acceptanceReportingComplete .passed true true = true := rfl
 example : acceptanceReportingComplete .passed true false = false := rfl
 
 end LocalLaw.«山西省».«临汾市».«临汾市农村自建房屋质量管理办法»
+
+
+/- 《临汾市农村自建房屋质量管理办法》
+临汾市人民代表大会常务委员会 · 索引公布日 2020-12-12，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880177fc75dcc61763
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市农村自建房屋质量管理办法».Extra4
+
+/- 原文
+第四条　农村自建房屋建筑活动应当执行国家、省制定的农村自建房屋建设相关标准、规范和操作规程。
+-/
+
+/- 建筑活动合规。农村自建房屋建筑活动应执行国家和省相关标准、规范及操作规程。 -/
+def buildingActivityComplies (nationalRequirements provincialRequirements : Bool) : Bool :=
+  nationalRequirements && provincialRequirements
+
+theorem provincialComplianceAlsoRequired : buildingActivityComplies true false = false := by decide
+
+example : buildingActivityComplies true true = true := by decide
+example : buildingActivityComplies false true = false := by decide
+
+/- 原文
+第六条　市人民政府住房和城乡建设主管部门、规划和自然资源部门、农业农村部门、市场监管部门等在各自职责范围内依法做好农村自建房屋质量管理相关工作。
+-/
+
+/- 市政府部门职责。列举部门等应在各自职责范围内依法开展质量管理相关工作。 -/
+def departmentDuty (qualityManagement withinOwnRemit : Bool) : Bool :=
+  qualityManagement && withinOwnRemit
+
+theorem dutyRequiresOwnRemit : departmentDuty true false = false := by decide
+
+example : departmentDuty true true = true := by decide
+example : departmentDuty false true = false := by decide
+
+/- 原文
+第十一条　农村自建房屋设计、施工、监理、材料供应单位或者个人依法承担相应的建设工程质量责任，并对所承揽的工程质量终身负责。
+-/
+
+/- 工程质量责任。设计、施工、监理、材料供应单位或者个人依法承担相应质量责任，对所承揽工程质量终身负责。 -/
+inductive WorkRole where
+  | design | construction | supervision | materialSupply | other
+  deriving DecidableEq
+
+def lifelongQualityResponsibility (role : WorkRole) (contractedProject : Bool) : Bool :=
+  contractedProject && !(role == .other)
+
+theorem contractedListedWorkCarriesLifelongResponsibility :
+    lifelongQualityResponsibility .design true = true ∧
+    lifelongQualityResponsibility .construction true = true ∧
+    lifelongQualityResponsibility .supervision true = true ∧
+    lifelongQualityResponsibility .materialSupply true = true := by decide
+
+example : lifelongQualityResponsibility .construction false = false := by decide
+example : lifelongQualityResponsibility .other true = false := by decide
+
+/- 原文
+第十七条　承建方应当严格按照设计图纸、施工技术标准和操作规程施工，不得无图施工或者擅自变更设计图纸施工，不得使用不符合质量要求的建筑材料和建筑构件。
+-/
+
+/- 承建方施工合规。施工须严格遵守图纸、技术标准及操作规程，禁止无图、擅改图纸及使用质量不合格的材料或构件。 -/
+def contractorComplies (hasDrawings followsDrawings unauthorizedChange meetsTechnicalStandards
+    followsProcedures qualifyingMaterials qualifyingComponents : Bool) : Bool :=
+  hasDrawings && followsDrawings && !unauthorizedChange && meetsTechnicalStandards &&
+    followsProcedures && qualifyingMaterials && qualifyingComponents
+
+theorem drawingsRequiredForConstruction :
+    contractorComplies false true false true true true true = false := by decide
+
+example : contractorComplies true true false true true true true = true := by decide
+example : contractorComplies true true true true true true true = false := by decide
+example : contractorComplies true true false true true true false = false := by decide
+
+end LocalLaw.«山西省».«临汾市».«临汾市农村自建房屋质量管理办法».Extra4

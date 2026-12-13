@@ -2,7 +2,7 @@
 
 [返回浙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **24 件**。其中 21 件合计 **560 条**，3 件条数待核。已开始 21 件，含 494 条规则和 19 条施行日。
+候选 **24 件**。其中 21 件合计 **560 条**，3 件条数待核。已开始 21 件，含 502 条规则和 20 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,27 @@
 ### [嘉兴市住宅物业管理条例](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dce048a1937d9)
 
 索引公布日 2026-04-02，施行日 2026-04-02。
+
+> 第二条　本条例所称住宅物业管理（以下简称物业管理），是指住宅物业业主选聘物业服务人，按照物业服务合同的约定，对建筑物及其附属设施的维修养护、环境卫生和相关秩序的管理维护。
+
+[第 2 条 · 住宅物业管理定义 · 查看 Lean 形式化](嘉兴市住宅物业管理条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 住宅物业管理定义。业主选聘物业服务人，并按物业服务合同维护建筑物及附属设施、环境卫生和相关秩序 -/
+def qualifiesAsResidentialPropertyManagement
+    (selectedByOwners pursuantToContract facilityMaintenance sanitation orderMaintenance : Bool) : Bool :=
+  selectedByOwners && pursuantToContract && facilityMaintenance && sanitation && orderMaintenance
+
+theorem propertyManagementRequiresContract :
+    qualifiesAsResidentialPropertyManagement true false true true true = false := rfl
+example : qualifiesAsResidentialPropertyManagement true true true true true = true := rfl
+example : qualifiesAsResidentialPropertyManagement false true true true true = false := rfl
+```
+
+</details>
 
 > 第二十七条　首套房屋交付之日起两年后尚未出售的规划用于停放汽车的车位、车库，业主提出租赁要求的，应当出租。分期开发的，以本期首套房屋交付之日起算。
 
@@ -347,6 +368,35 @@ example : coveredDistinctiveCulture (.other false) = false := by decide
 
 索引公布日 2021-10-13，施行日 2021-10-13。
 
+> 第五条　重点管理区内实行犬只狂犬病免疫和养犬准养登记制度。未经狂犬病免疫和准养登记，任何单位和个人不得饲养犬只。
+> 一般管理区内实行犬只狂犬病免疫制度。
+
+[第 5 条 · 分区养犬行政条件 · 查看 Lean 形式化](嘉兴市养犬管理条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分区养犬行政条件。两类区域均实行免疫制度，重点管理区另要求准养登记，此处仅使用免疫状态 -/
+inductive DogManagementZone where
+  | key
+  | general
+
+def meetsDogKeepingRequirements (zone : DogManagementZone) (immunized registered : Bool) : Bool :=
+  match zone with
+  | .key => immunized && registered
+  | .general => immunized
+
+theorem keyZoneRequiresRegistration :
+    meetsDogKeepingRequirements .key true false = false := rfl
+example : meetsDogKeepingRequirements .key true true = true := rfl
+example : meetsDogKeepingRequirements .key false true = false := rfl
+example : meetsDogKeepingRequirements .general true false = true := rfl
+example : meetsDogKeepingRequirements .general false true = false := rfl
+```
+
+</details>
+
 > 第十一条　养犬准养登记有效期为一年。养犬人应当于养犬准养登记有效期届满三十日前，凭养犬准养登记证明和狂犬病免疫证明向养犬主管部门申请办理延续。
 > 养犬准养登记证明、犬牌、犬只电子身份标识毁损或者灭失的，养犬人应当申请补发或者重新植入。
 
@@ -537,6 +587,25 @@ example : priorConsultationRequired false true .largeFolkCultureEvent = false :=
 
 索引公布日 2022-04-02，施行日 2022-05-01。
 
+> 第一条　为了加强危险化学品的安全管理，防止和减少危险化学品事故，保障人民群众生命财产安全，保护环境，根据《中华人民共和国安全生产法》、国务院《危险化学品安全管理条例》等法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](嘉兴市危险化学品安全管理条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。将管理、事故防控、生命财产安全和环境保护作为并列目的 -/
+def coversLegislativePurposes (management accidentPrevention publicSafety environmentalProtection : Bool) : Bool :=
+  management && accidentPrevention && publicSafety && environmentalProtection
+theorem purposeIncludesEnvironmentalProtection :
+    coversLegislativePurposes true true true false = false := rfl
+example : coversLegislativePurposes true true true true = true := rfl
+example : coversLegislativePurposes false true true true = false := rfl
+```
+
+</details>
+
 > 第二条　本市行政区域内危险化学品的生产、贮存、使用、经营、运输和废弃处置的安全管理，适用本条例。
 > 危险化学品的具体范围，按照国务院应急管理部门会同有关部门确定、公布的目录执行。
 
@@ -596,6 +665,138 @@ theorem budgetAuthorityMustDischargeAllThreeDuties (body : AdministrativeBody)
 example : meetsFirstParagraphDuties .developmentZoneCommittee true true true = true := rfl
 example : meetsFirstParagraphDuties .portZoneCommittee true true false = false := rfl
 example : hasFirstParagraphDuties .townshipGovernment = false := rfl
+```
+
+</details>
+
+> 第七条　市、县（市、区）人民政府应当统筹规划，合理布局用于危险化学品生产、贮存的化工园区（集聚区）。
+> 鼓励工业园区划定区域，专门用于危险化学品使用单位装卸和贮存危险化学品。
+
+[第 7 条 · 政府规划职责与园区鼓励事项 · 查看 Lean 形式化](嘉兴市危险化学品安全管理条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府规划职责与园区鼓励事项。市级及县级政府承担统筹规划和合理布局职责，工业园区划区属于鼓励事项 -/
+inductive PlanningActor where
+  | municipalGovernment
+  | countyLevelGovernment
+  | industrialPark
+  | other
+  deriving DecidableEq
+
+inductive PlanningRule where
+  | coordinatePlanningAndLayout
+  | encourageDesignatedArea
+  | noRule
+  deriving DecidableEq
+
+def planningRule : PlanningActor → PlanningRule
+  | .municipalGovernment | .countyLevelGovernment => .coordinatePlanningAndLayout
+  | .industrialPark => .encourageDesignatedArea
+  | .other => .noRule
+
+theorem industrialParkHasEncouragement :
+    planningRule .industrialPark = .encourageDesignatedArea := rfl
+example : planningRule .municipalGovernment = .coordinatePlanningAndLayout := rfl
+example : planningRule .countyLevelGovernment = .coordinatePlanningAndLayout := rfl
+example : planningRule .other ≠ .coordinatePlanningAndLayout := by decide
+```
+
+</details>
+
+> 第八条　禁止在化工园区（集聚区）外新建、改建、扩建危险化学品生产、贮存项目，加油（气、氢）站、港口（铁路、航空）危险化学品建设项目、危险化学品输送管道和危险化学品使用单位的配套项目除外。
+
+[第 8 条 · 项目区位禁止 · 查看 Lean 形式化](嘉兴市危险化学品安全管理条例.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 项目区位禁止。将原文适用的新建、改建或扩建项目及法定例外资格作为已判定的输入 -/
+def projectLocationProhibited (coveredProject outsidePark statutoryException : Bool) : Bool :=
+  coveredProject && outsidePark && !statutoryException
+theorem coveredOutsideProjectProhibited :
+    projectLocationProhibited true true false = true := rfl
+example : projectLocationProhibited true false false = false := rfl
+example : projectLocationProhibited true true true = false := rfl
+example : projectLocationProhibited false true false = false := rfl
+```
+
+</details>
+
+> 第十二条　贮存危险化学品的场所（包括专用仓库、专用场地、专用贮存室）设置应当符合国家规定，并经过安全评价。市应急管理部门根据法律、行政法规和有关国家标准、行业标准，会同有关部门制定专用场地和专用贮存室安全管理的具体规范，报市人民政府批准后公布实施。
+> 贮存剧毒、易制爆危险化学品的场所，还应当符合法律、法规、规章以及有关公共安全行业标准的要求。
+
+[第 12 条 · 场所行政要求与规范制定程序 · 查看 Lean 形式化](嘉兴市危险化学品安全管理条例.lean#L125)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 场所行政要求与规范制定程序。以符合国家规定和通过安全评价为一般条件，特殊类别另须满足适用标准要求，专题规范由应急管理部门会同有关部门制定并经市政府批准后公布实施 -/
+def storageAdministrativeRequirements
+    (nationalCompliance assessment specialCategory additionalCompliance : Bool) : Bool :=
+  nationalCompliance && assessment && (!specialCategory || additionalCompliance)
+
+def municipalStandardsProcedure
+    (draftedJointly municipalApprovalBeforePublication publishedForImplementation : Bool) : Bool :=
+  draftedJointly && municipalApprovalBeforePublication && publishedForImplementation
+
+theorem specialStorageRequiresAdditionalCompliance :
+    storageAdministrativeRequirements true true true false = false := rfl
+example : storageAdministrativeRequirements true true false false = true := rfl
+example : storageAdministrativeRequirements true false false true = false := rfl
+example : municipalStandardsProcedure true true true = true := rfl
+example : municipalStandardsProcedure true false true = false := rfl
+```
+
+</details>
+
+> 第十三条　从事危险化学品运输的，应当依法取得有关运输许可证，配备专职安全管理人员，并向市场监督管理部门办理登记手续。
+> 禁止危险化学品运输车辆挂靠经营。
+
+[第 13 条 · 运输经营行政条件 · 查看 Lean 形式化](嘉兴市危险化学品安全管理条例.lean#L146)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 运输经营行政条件。运输经营须具备依法取得的运输许可、专职安全管理人员和市场监督管理登记，并排除挂靠经营 -/
+def transportAdministrativeRequirements
+    (licensed fullTimeSafetyStaff marketRegistration affiliatedOperation : Bool) : Bool :=
+  licensed && fullTimeSafetyStaff && marketRegistration && !affiliatedOperation
+
+theorem affiliationFailsTransportRequirements :
+    transportAdministrativeRequirements true true true true = false := rfl
+example : transportAdministrativeRequirements true true true false = true := rfl
+example : transportAdministrativeRequirements true false true false = false := rfl
+example : transportAdministrativeRequirements true true false false = false := rfl
+```
+
+</details>
+
+> 第二十条　本条例自2022年5月1日起施行。
+> —
+> 1
+> —
+> —
+> 1
+> —
+
+[第 20 条 · 施行日 · 查看 Lean 形式化](嘉兴市危险化学品安全管理条例.lean#L162)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。以年月日的八位整数比较施行起点。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def reachesCommencement (yyyymmdd : Nat) : Bool :=
+  20220501 ≤ yyyymmdd
+theorem commencementIncludesMayFirst : reachesCommencement 20220501 = true := by decide
+example : reachesCommencement 20220430 = false := by decide
+example : reachesCommencement 20220502 = true := by decide
 ```
 
 </details>
@@ -756,6 +957,31 @@ example : ¬ Article10MayFell (TreeInterventionGround False True False) True Tru
 ### [嘉兴市大运河世界文化遗产保护条例](https://flk.npc.gov.cn/detail?id=ff8081817d0978b3017d0cc80b3904e6)
 
 索引公布日 2021-10-13，施行日 2021-10-13。
+
+> 第三条　大运河遗产保护遵循"统一规划、分级负责、属地管理、合理利用"的原则，维护大运河遗产的真实性、完整性和延续性。
+
+[第 3 条 · 保护原则及保护目标 · 查看 Lean 形式化](嘉兴市大运河世界文化遗产保护条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护原则及保护目标。保护遵循统一规划、分级负责、属地管理、合理利用，并维护真实性、完整性与延续性 -/
+def meetsCanalProtectionPrinciples
+    (unifiedPlanning tieredResponsibility territorialManagement reasonableUse : Bool) : Bool :=
+  unifiedPlanning && tieredResponsibility && territorialManagement && reasonableUse
+
+def meetsCanalProtectionArticle
+    (observesPrinciples authenticity integrity continuity : Bool) : Bool :=
+  observesPrinciples && authenticity && integrity && continuity
+
+theorem canalProtectionRequiresContinuity :
+    meetsCanalProtectionArticle (meetsCanalProtectionPrinciples true true true true) true true false = false := rfl
+example : meetsCanalProtectionArticle (meetsCanalProtectionPrinciples true true true true) true true true = true := rfl
+example : meetsCanalProtectionArticle (meetsCanalProtectionPrinciples true false true true) true true true = false := rfl
+```
+
+</details>
 
 > 第十一条　市、县两级文物主管部门应当根据市大运河遗产保护规划设置大运河遗产标志牌以及大运河遗产区、缓冲区边界界桩，并建立大运河遗产所在地标识系统，向公众提供真实、完整的大运河遗产信息。
 
@@ -1323,18 +1549,18 @@ example : noFumeNotationOffice true false true = none := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [嘉兴市住宅物业管理条例](原文/嘉兴市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dce048a1937d9) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L16) · [第 7 条 · 义务](行为规范001.lean#L20) · [第 8 条 · 日数余量](条文补录001.lean#L14) · [第 9 条 · 日数余量](条文补录001.lean#L28) · [第 10 条 · 日数余量](条文补录001.lean#L41) · [第 11 条 · 日数余量](条文补录001.lean#L55) · [第 12 条 · 清单义务适用](条文补录2001.lean#L13) · [第 13 条 · 期限余量](数值规则.lean#L11) · [第 14 条 · 日数余量](条文补录001.lean#L68) · [第 15 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 16 条 · 条件义务](条文补录401.lean#L15) · [第 17 条 · 数量下限](条文补录101.lean#L13) · [第 18 条 · 条件许可行为](条文补录901.lean#L12) · [第 19 条 · 任一情形](条文补录001.lean#L82) · [第 20 条 · 可选办理方式](条文补录3101.lean#L12) · [第 21 条 · 列举情形之一](条文补录301.lean#L14) · [第 22 条 · 条件义务](条文补录401.lean#L28) · [第 23 条 · 列举情形之一](条文补录301.lean#L36) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 25 条 · 日数余量](条文补录001.lean#L99) · [第 26 条 · 逐年办理](条文补录1201.lean#L13) · [27](嘉兴市住宅物业管理条例.lean#L11) · [第 28 条 · 数量上限](条文补录101.lean#L26) · [第 29 条 · 义务](行为规范001.lean#L24) · [第 30 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 31 条 · 义务](行为规范001.lean#L28) · [32](嘉兴市住宅物业管理条例.lean#L30) · [第 33 条 · 责任转致核对](条文补录3301.lean#L12) · [第 34 条 · 罚款区间](条文补录001.lean#L114) · [第 35 条 · 罚款区间](条文补录001.lean#L127) · [第 36 条 · 罚款区间](条文补录001.lean#L140) · [第 37 条 · 罚款区间](条文补录001.lean#L154) · [第 38 条 · 罚款区间](条文补录001.lean#L167) · [第 39 条 · 罚款区间](条文补录001.lean#L180) · [第 40 条 · 罚款区间](条文补录001.lean#L193) · [第 41 条 · 罚款区间](条文补录001.lean#L206) · [第 42 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 43 条 · 施行日](条文补录14201.lean#L14) |
+| [嘉兴市住宅物业管理条例](原文/嘉兴市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dce048a1937d9) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](嘉兴市住宅物业管理条例.lean#L61) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L16) · [第 7 条 · 义务](行为规范001.lean#L20) · [第 8 条 · 日数余量](条文补录001.lean#L14) · [第 9 条 · 日数余量](条文补录001.lean#L28) · [第 10 条 · 日数余量](条文补录001.lean#L41) · [第 11 条 · 日数余量](条文补录001.lean#L55) · [第 12 条 · 清单义务适用](条文补录2001.lean#L13) · [第 13 条 · 期限余量](数值规则.lean#L11) · [第 14 条 · 日数余量](条文补录001.lean#L68) · [第 15 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 16 条 · 条件义务](条文补录401.lean#L15) · [第 17 条 · 数量下限](条文补录101.lean#L13) · [第 18 条 · 条件许可行为](条文补录901.lean#L12) · [第 19 条 · 任一情形](条文补录001.lean#L82) · [第 20 条 · 可选办理方式](条文补录3101.lean#L12) · [第 21 条 · 列举情形之一](条文补录301.lean#L14) · [第 22 条 · 条件义务](条文补录401.lean#L28) · [第 23 条 · 列举情形之一](条文补录301.lean#L36) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 25 条 · 日数余量](条文补录001.lean#L99) · [第 26 条 · 逐年办理](条文补录1201.lean#L13) · [27](嘉兴市住宅物业管理条例.lean#L11) · [第 28 条 · 数量上限](条文补录101.lean#L26) · [第 29 条 · 义务](行为规范001.lean#L24) · [第 30 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 31 条 · 义务](行为规范001.lean#L28) · [32](嘉兴市住宅物业管理条例.lean#L30) · [第 33 条 · 责任转致核对](条文补录3301.lean#L12) · [第 34 条 · 罚款区间](条文补录001.lean#L114) · [第 35 条 · 罚款区间](条文补录001.lean#L127) · [第 36 条 · 罚款区间](条文补录001.lean#L140) · [第 37 条 · 罚款区间](条文补录001.lean#L154) · [第 38 条 · 罚款区间](条文补录001.lean#L167) · [第 39 条 · 罚款区间](条文补录001.lean#L180) · [第 40 条 · 罚款区间](条文补录001.lean#L193) · [第 41 条 · 罚款区间](条文补录001.lean#L206) · [第 42 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 43 条 · 施行日](条文补录14201.lean#L14) |
 | [嘉兴市住房租赁管理若干规定](原文/嘉兴市住房租赁管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163fc6b468b71ae) | 14 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 义务](行为规范001.lean#L35) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 5 条 · 禁止](行为规范001.lean#L39) · [6](嘉兴市住房租赁管理若干规定.lean#L11) · [7](嘉兴市住房租赁管理若干规定.lean#L35) · [第 8 条 · 条件义务](条文补录401.lean#L54) · [第 9 条 · 工作日数余量](条文补录001.lean#L219) · [第 10 条 · 法律法规转致](条文补录1001.lean#L13) · [第 11 条 · 责令事项核对](条文补录2601.lean#L12) · [第 12 条 · 罚款区间](条文补录001.lean#L233) · [第 13 条 · 罚款区间](数值规则.lean#L24) · [第 14 条 · 施行日](条文补录001.lean#L246) |
 | [嘉兴市儿童友好城市建设促进条例](原文/嘉兴市儿童友好城市建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12cba7019f3ba4db0936d3) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L56) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 6 条 · 并列四项任务](条文补录1101.lean#L13) · [第 7 条 · 并列两项任务](条文补录1101.lean#L26) · [第 8 条 · 当时履责分支核对](条文补录3701.lean#L12) · [9](嘉兴市儿童友好城市建设促进条例.lean#L11) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 11 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 13 条 · 推动职责核对](条文补录2801.lean#L13) · [第 14 条 · 并列两项任务](条文补录1101.lean#L39) · [第 15 条 · 加强工作](条文补录1701.lean#L12) · [第 16 条 · 并列三项任务](条文补录1101.lean#L52) · [第 17 条 · 层级履行核对](条文补录4701.lean#L13) · [第 18 条 · 并列两项任务](条文补录1101.lean#L65) · [第 19 条 · 并列两项任务](条文补录1101.lean#L78) · [第 20 条 · 并列三项任务](条文补录1101.lean#L91) · [21](嘉兴市儿童友好城市建设促进条例.lean#L28) · [第 22 条 · 分项义务](条文补录301.lean#L73) · [第 23 条 · 并列五项任务](条文补录1101.lean#L104) · [第 24 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L46) · [第 26 条 · 加强工作](条文补录1701.lean#L25) · [第 27 条 · 加强工作](条文补录1701.lean#L38) · [第 28 条 · 并列两项任务](条文补录1101.lean#L117) · [第 29 条 · 并列四项任务](条文补录1101.lean#L130) · [第 30 条 · 层级履行核对](条文补录4701.lean#L28) · [第 31 条 · 并列两项任务](条文补录1101.lean#L143) · [第 32 条 · 层级履行核对](条文补录4701.lean#L43) · [第 33 条 · 施行日](条文补录001.lean#L259) |
 | [嘉兴市全民健身服务保障条例](原文/嘉兴市全民健身服务保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b5001881e4f3ff04ff8) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L92) · [第 3 条 · 并列四项任务](条文补录1101.lean#L156) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 6 条 · 规定要求核对](条文补录1401.lean#L13) · [第 7 条 · 分项义务](条文补录301.lean#L109) · [第 8 条 · 分句条件义务](条文补录601.lean#L14) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L13) · [10](嘉兴市全民健身服务保障条例.lean#L11) · [第 11 条 · 分项义务](条文补录301.lean#L127) · [第 12 条 · 制定编制主体](条文补录2201.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L53) · [第 14 条 · 义务](行为规范001.lean#L57) · [第 15 条 · 义务](行为规范001.lean#L61) · [第 16 条 · 义务](行为规范001.lean#L65) · [第 17 条 · 并列两项任务](条文补录1101.lean#L169) · [第 18 条 · 统筹职责核对](条文补录2801.lean#L26) · [第 19 条 · 并列两项任务](条文补录1101.lean#L182) · [第 20 条 · 并列两项任务](条文补录1101.lean#L195) · [第 21 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 22 条 · 并列两项任务](条文补录1101.lean#L208) · [第 23 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 24 条 · 责任转致核对](条文补录3301.lean#L26) · [第 25 条 · 罚款区间](数值规则.lean#L37) · [26](嘉兴市全民健身服务保障条例.lean#L42) · [第 27 条 · 施行日](条文补录001.lean#L272) |
 | [嘉兴市公共文化服务均衡发展促进条例](原文/嘉兴市公共文化服务均衡发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019449be89040717) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L147) · [第 3 条 · 村居委员会职责](条文补录701.lean#L14) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 并列公开核对](条文补录2301.lean#L12) · [第 6 条 · 组织活动](条文补录1701.lean#L51) · [第 7 条 · 标准规范核对](条文补录1401.lean#L26) · [第 8 条 · 条件义务](条文补录401.lean#L67) · [第 9 条 · 加强工作](条文补录1701.lean#L64) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L27) · [11](嘉兴市公共文化服务均衡发展促进条例.lean#L11) · [第 12 条 · 分项义务](条文补录301.lean#L164) · [第 13 条 · 各级职责](条文补录701.lean#L27) · [第 14 条 · 并列两项任务](条文补录1101.lean#L221) · [第 15 条 · 义务](行为规范001.lean#L72) · [第 16 条 · 指导职责核对](条文补录2801.lean#L39) · [第 17 条 · 支持职责核对](条文补录2801.lean#L52) · [18](嘉兴市公共文化服务均衡发展促进条例.lean#L36) · [第 19 条 · 并列两项任务](条文补录1101.lean#L234) · [第 20 条 · 鼓励事项](条文补录1501.lean#L12) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 22 条 · 义务](行为规范001.lean#L76) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 25 条 · 施行日](条文补录001.lean#L285) |
-| [嘉兴市养犬管理条例](原文/嘉兴市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d096e43017d0ccf16be04fc) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 4 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 6 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L83) · [第 8 条 · 分项义务](条文补录301.lean#L184) · [第 9 条 · 日数余量](条文补录001.lean#L298) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L27) · [11](嘉兴市养犬管理条例.lean#L11) · [第 12 条 · 期限余量](数值规则.lean#L52) · [第 13 条 · 条件义务](条文补录401.lean#L80) · [第 14 条 · 分项义务](条文补录301.lean#L207) · [第 15 条 · 分项义务](条文补录301.lean#L226) · [第 16 条 · 条件义务](条文补录401.lean#L93) · [17](嘉兴市养犬管理条例.lean#L32) · [第 18 条 · 责任转致核对](条文补录3301.lean#L40) · [第 19 条 · 罚款区间](条文补录001.lean#L312) · [第 20 条 · 罚款区间](条文补录001.lean#L325) · [第 21 条 · 罚款区间](条文补录001.lean#L338) · [第 22 条 · 罚款区间](条文补录001.lean#L351) · [第 23 条 · 罚款上限](条文补录101.lean#L37) · [第 24 条 · 罚款区间](条文补录001.lean#L365) · [第 25 条 · 责令事项核对](条文补录2601.lean#L26) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 27 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 28 条 · 施行日](条文补录14201.lean#L28) |
+| [嘉兴市养犬管理条例](原文/嘉兴市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d096e43017d0ccf16be04fc) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 4 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [5](嘉兴市养犬管理条例.lean#L65) · [第 6 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L83) · [第 8 条 · 分项义务](条文补录301.lean#L184) · [第 9 条 · 日数余量](条文补录001.lean#L298) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L27) · [11](嘉兴市养犬管理条例.lean#L11) · [第 12 条 · 期限余量](数值规则.lean#L52) · [第 13 条 · 条件义务](条文补录401.lean#L80) · [第 14 条 · 分项义务](条文补录301.lean#L207) · [第 15 条 · 分项义务](条文补录301.lean#L226) · [第 16 条 · 条件义务](条文补录401.lean#L93) · [17](嘉兴市养犬管理条例.lean#L32) · [第 18 条 · 责任转致核对](条文补录3301.lean#L40) · [第 19 条 · 罚款区间](条文补录001.lean#L312) · [第 20 条 · 罚款区间](条文补录001.lean#L325) · [第 21 条 · 罚款区间](条文补录001.lean#L338) · [第 22 条 · 罚款区间](条文补录001.lean#L351) · [第 23 条 · 罚款上限](条文补录101.lean#L37) · [第 24 条 · 罚款区间](条文补录001.lean#L365) · [第 25 条 · 责令事项核对](条文补录2601.lean#L26) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 27 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 28 条 · 施行日](条文补录14201.lean#L28) |
 | [嘉兴市制定地方性法规条例](原文/嘉兴市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905dfe16f35b58) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 4 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L90) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 7 条 · 条件义务](条文补录401.lean#L106) · [第 8 条 · 条件义务](条文补录401.lean#L119) · [第 9 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 11 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 12 条 · 条件义务](条文补录401.lean#L132) · [第 13 条 · 邀请职责核对](条文补录2801.lean#L65) · [第 14 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 15 条 · 派员职责核对](条文补录2801.lean#L78) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 17 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 18 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 19 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 20 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 22 条 · 过半数](条文补录101.lean#L51) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 25 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 26 条 · 条件许可行为](条文补录901.lean#L25) · [第 27 条 · 条件义务](条文补录401.lean#L145) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [29](嘉兴市制定地方性法规条例.lean#L11) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L26) · [31](嘉兴市制定地方性法规条例.lean#L28) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 33 条 · 派员职责核对](条文补录2801.lean#L91) · [第 34 条 · 邀请职责核对](条文补录2801.lean#L104) · [第 35 条 · 数量下限](条文补录101.lean#L64) · [第 36 条 · 报告报送要求](条文补录2401.lean#L11) · [第 37 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 38 条 · 条件义务](条文补录401.lean#L158) · [第 39 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 40 条 · 过半数](条文补录101.lean#L77) · [第 41 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 42 条 · 可选决策程序](条文补录3101.lean#L68) · [第 43 条 · 可选办理方式](条文补录3101.lean#L82) · [第 44 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 45 条 · 报告报送要求](条文补录2401.lean#L24) · [第 46 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 47 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 48 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 49 条 · 期限余量](数值规则.lean#L66) · [第 50 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 51 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 52 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 53 条 · 清单义务适用](条文补录2001.lean#L27) · [第 54 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 55 条 · 条件义务](条文补录401.lean#L171) · [第 56 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 57 条 · 主体许可行为](条文补录901.lean#L38) · [第 58 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 59 条 · 义务](行为规范001.lean#L94) · [第 60 条 · 可选决策程序](条文补录3101.lean#L96) · [第 61 条 · 过半数](条文补录101.lean#L92) · [第 62 条 · 施行日](条文补录14201.lean#L42) |
 | [嘉兴市南湖保护条例](原文/嘉兴市南湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014efb401905e064ea35ba1) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 擅自行为限制](条文补录1301.lean#L13) · [第 4 条 · 协同职责核对](条文补录2801.lean#L117) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 7 条 · 义务](行为规范001.lean#L101) · [第 8 条 · 分项义务](条文补录301.lean#L249) · [第 9 条 · 规划方案核对](条文补录1401.lean#L39) · [第 10 条 · 义务](行为规范001.lean#L105) · [第 11 条 · 义务](行为规范001.lean#L109) · [第 12 条 · 义务](行为规范001.lean#L113) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 14 条 · 义务](行为规范001.lean#L117) · [第 15 条 · 义务](行为规范001.lean#L121) · [第 16 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [18](嘉兴市南湖保护条例.lean#L11) · [第 19 条 · 直接禁止行为](条文补录14802.lean#L13) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [21](嘉兴市南湖保护条例.lean#L38) · [第 22 条 · 义务](行为规范001.lean#L125) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 24 条 · 责任转致核对](条文补录3301.lean#L54) · [第 25 条 · 罚款区间](数值规则.lean#L79) · [第 26 条 · 罚款上限](条文补录101.lean#L110) · [第 27 条 · 罚款区间](条文补录001.lean#L382) · [第 28 条 · 罚款区间](条文补录001.lean#L396) · [第 29 条 · 罚款区间](条文补录001.lean#L409) · [第 30 条 · 罚款区间](条文补录001.lean#L423) · [第 31 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 32 条 · 施行日](条文补录14201.lean#L59) |
-| [嘉兴市危险化学品安全管理条例](原文/嘉兴市危险化学品安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501804efda436040a) | 20 | [2](嘉兴市危险化学品安全管理条例.lean#L11) · [3](嘉兴市危险化学品安全管理条例.lean#L28) · [第 4 条 · 职责分工事项](条文补录801.lean#L71) · [第 5 条 · 并列义务](条文补录401.lean#L184) · [第 6 条 · 义务](行为规范001.lean#L132) · [第 9 条 · 周期办理](条文补录1201.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L136) · [第 11 条 · 义务](行为规范001.lean#L140) · [第 14 条 · 分项义务](条文补录301.lean#L272) · [第 15 条 · 义务](行为规范001.lean#L144) · [第 16 条 · 责任转致核对](条文补录3301.lean#L68) · [第 17 条 · 罚款区间](条文补录001.lean#L436) · [第 18 条 · 罚款区间](条文补录001.lean#L449) · [第 19 条 · 罚款区间](数值规则.lean#L92) |
+| [嘉兴市危险化学品安全管理条例](原文/嘉兴市危险化学品安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817fd9862501804efda436040a) | 20 | [1](嘉兴市危险化学品安全管理条例.lean#L70) · [2](嘉兴市危险化学品安全管理条例.lean#L11) · [3](嘉兴市危险化学品安全管理条例.lean#L28) · [第 4 条 · 职责分工事项](条文补录801.lean#L71) · [第 5 条 · 并列义务](条文补录401.lean#L184) · [第 6 条 · 义务](行为规范001.lean#L132) · [7](嘉兴市危险化学品安全管理条例.lean#L82) · [8](嘉兴市危险化学品安全管理条例.lean#L112) · [第 9 条 · 周期办理](条文补录1201.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L136) · [第 11 条 · 义务](行为规范001.lean#L140) · [12](嘉兴市危险化学品安全管理条例.lean#L125) · [13](嘉兴市危险化学品安全管理条例.lean#L146) · [第 14 条 · 分项义务](条文补录301.lean#L272) · [第 15 条 · 义务](行为规范001.lean#L144) · [第 16 条 · 责任转致核对](条文补录3301.lean#L68) · [第 17 条 · 罚款区间](条文补录001.lean#L436) · [第 18 条 · 罚款区间](条文补录001.lean#L449) · [第 19 条 · 罚款区间](数值规则.lean#L92) · [20](嘉兴市危险化学品安全管理条例.lean#L162) |
 | [嘉兴市城乡网格化服务管理条例](原文/嘉兴市城乡网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d170bdb018d530651c26381) | 26 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L292) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 5 条 · 鼓励事项](条文补录1501.lean#L54) · [6](嘉兴市城乡网格化服务管理条例.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L151) · [第 9 条 · 条件许可行为](条文补录901.lean#L51) · [第 10 条 · 义务](行为规范001.lean#L155) · [第 11 条 · 义务与禁止](条文补录601.lean#L40) · [第 12 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 13 条 · 禁止行为](条文补录001.lean#L462) · [第 14 条 · 分句条件义务](条文补录601.lean#L53) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 16 条 · 义务](行为规范001.lean#L159) · [第 17 条 · 义务](行为规范001.lean#L163) · [第 18 条 · 为字限定与同案行为核对](条文补录8101.lean#L26) · [第 19 条 · 会同办理事项与权限核对](条文补录9801.lean#L12) · [20](嘉兴市城乡网格化服务管理条例.lean#L29) · [第 21 条 · 义务](行为规范001.lean#L167) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 23 条 · 已有规定转致核对](条文补录3301.lean#L82) · [第 24 条 · 同版引条前件](条文补录10201.lean#L12) · [第 25 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 26 条 · 施行日](条文补录001.lean#L480) |
 | [嘉兴市城市绿化条例](原文/嘉兴市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018575b157775b16) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 直接负责事项](条文补录801.lean#L86) · [第 4 条 · 会同办理](条文补录1201.lean#L39) · [第 5 条 · 义务](行为规范001.lean#L174) · [第 6 条 · 日数余量](条文补录001.lean#L493) · [第 7 条 · 义务](行为规范001.lean#L178) · [8](嘉兴市城市绿化条例.lean#L11) · [第 9 条 · 规定要求核对](条文补录1401.lean#L52) · [10](嘉兴市城市绿化条例.lean#L45) · [第 11 条 · 数量上限](条文补录101.lean#L121) · [第 12 条 · 禁止行为](条文补录001.lean#L507) · [第 13 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 14 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 15 条 · 会同分工核对](条文补录4401.lean#L12) · [第 16 条 · 并列三项任务](条文补录1101.lean#L247) · [第 17 条 · 责任转致核对](条文补录3301.lean#L96) · [第 18 条 · 罚款区间](数值规则.lean#L105) · [第 19 条 · 罚款区间](条文补录001.lean#L525) · [第 20 条 · 罚款区间](条文补录001.lean#L539) · [第 21 条 · 施行日](条文补录001.lean#L552) |
-| [嘉兴市大运河世界文化遗产保护条例](原文/嘉兴市大运河世界文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d0978b3017d0cc80b3904e6) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L310) · [第 4 条 · 义务](行为规范001.lean#L185) · [第 5 条 · 职责分工事项](条文补录801.lean#L101) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 7 条 · 层级履行核对](条文补录4701.lean#L58) · [第 8 条 · 义务](行为规范001.lean#L189) · [第 9 条 · 规划方案核对](条文补录1401.lean#L65) · [第 10 条 · 清单义务适用](条文补录2001.lean#L41) · [11](嘉兴市大运河世界文化遗产保护条例.lean#L11) · [12](嘉兴市大运河世界文化遗产保护条例.lean#L26) · [第 13 条 · 协调关系核对](条文补录2701.lean#L25) · [第 14 条 · 层级履行核对](条文补录4701.lean#L73) · [第 15 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 16 条 · 已有规定转致核对](条文补录3301.lean#L110) · [第 17 条 · 法律法规转致](条文补录1001.lean#L26) · [第 18 条 · 罚款区间](数值规则.lean#L118) · [第 19 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 20 条 · 组织实施主体](条文补录2201.lean#L25) · [第 21 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 22 条 · 施行日](条文补录14201.lean#L73) |
+| [嘉兴市大运河世界文化遗产保护条例](原文/嘉兴市大运河世界文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d0978b3017d0cc80b3904e6) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L310) · [3](嘉兴市大运河世界文化遗产保护条例.lean#L53) · [第 4 条 · 义务](行为规范001.lean#L185) · [第 5 条 · 职责分工事项](条文补录801.lean#L101) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 7 条 · 层级履行核对](条文补录4701.lean#L58) · [第 8 条 · 义务](行为规范001.lean#L189) · [第 9 条 · 规划方案核对](条文补录1401.lean#L65) · [第 10 条 · 清单义务适用](条文补录2001.lean#L41) · [11](嘉兴市大运河世界文化遗产保护条例.lean#L11) · [12](嘉兴市大运河世界文化遗产保护条例.lean#L26) · [第 13 条 · 协调关系核对](条文补录2701.lean#L25) · [第 14 条 · 层级履行核对](条文补录4701.lean#L73) · [第 15 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 16 条 · 已有规定转致核对](条文补录3301.lean#L110) · [第 17 条 · 法律法规转致](条文补录1001.lean#L26) · [第 18 条 · 罚款区间](数值规则.lean#L118) · [第 19 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 20 条 · 组织实施主体](条文补录2201.lean#L25) · [第 21 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 22 条 · 施行日](条文补录14201.lean#L73) |
 | [嘉兴市居家养老服务条例](原文/嘉兴市居家养老服务条例.md) | [法源](https://www.jxrenda.gov.cn/dflf/fgqw/202503/t20250306_3112086.shtml) | 37 | [11](嘉兴市居家养老服务条例.lean#L14) |
 | [嘉兴市文明行为促进条例](原文/嘉兴市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e885374016e910bc80b6855) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L329) · [第 3 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 5 条 · 鼓励事项](条文补录1501.lean#L68) · [第 6 条 · 义务](行为规范001.lean#L196) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 9 条 · 鼓励事项](条文补录1501.lean#L82) · [10](嘉兴市文明行为促进条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L200) · [第 12 条 · 提前量](条文补录101.lean#L134) · [13](嘉兴市文明行为促进条例.lean#L42) · [第 14 条 · 并列三项任务](条文补录1101.lean#L260) · [第 15 条 · 层级履行核对](条文补录4701.lean#L88) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 17 条 · 主体许可行为](条文补录901.lean#L64) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 19 条 · 义务](行为规范001.lean#L204) · [第 20 条 · 责任转致核对](条文补录3301.lean#L124) · [第 21 条 · 罚款区间](条文补录001.lean#L565) · [第 22 条 · 罚款区间](条文补录001.lean#L583) · [第 23 条 · 罚款区间](数值规则.lean#L131) · [第 24 条 · 制定编制主体](条文补录2201.lean#L38) · [第 25 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 26 条 · 施行日](条文补录001.lean#L602) |
 | [嘉兴市智能网联车辆道路测试与应用促进条例](原文/嘉兴市智能网联车辆道路测试与应用促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dce0118552f83) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 义务](行为规范001.lean#L211) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L215) · [第 7 条 · 社会公开](条文补录1201.lean#L52) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L65) · [9](嘉兴市智能网联车辆道路测试与应用促进条例.lean#L11) · [第 10 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 13 条 · 义务](行为规范001.lean#L219) · [第 14 条 · 支持事项](条文补录1501.lean#L96) · [第 15 条 · 义务](行为规范001.lean#L223) · [第 16 条 · 义务](行为规范001.lean#L227) · [第 17 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 18 条 · 义务](行为规范001.lean#L231) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 20 条 · 立即办理](条文补录1201.lean#L78) · [第 21 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 22 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [23](嘉兴市智能网联车辆道路测试与应用促进条例.lean#L26) · [第 24 条 · 鼓励事项](条文补录1501.lean#L110) · [第 25 条 · 层级履行核对](条文补录4701.lean#L103) · [第 26 条 · 责任转致核对](条文补录3301.lean#L138) · [第 27 条 · 列举情形之一](条文补录301.lean#L345) · [第 28 条 · 任一情形](条文补录001.lean#L615) · [第 29 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 30 条 · 施行日](条文补录001.lean#L633) |

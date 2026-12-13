@@ -86,3 +86,29 @@ example : sortingResponse false true true ≠ .mayRejectAndMustReport := by deci
 
 
 end LocalLaw.«辽宁省».«大连市».«大连市生活垃圾分类管理条例»
+
+
+/- 《大连市生活垃圾分类管理条例》
+大连市人民代表大会常务委员会 · 索引公布日 2020-10-19，施行日 2020-12-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d430175974dd34d6784
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市生活垃圾分类管理条例».Extra3
+
+/- 原文
+第三条　本市生活垃圾按照可回收物、厨余垃圾、有害垃圾、其他垃圾标准分类。
+-/
+
+/- 生活垃圾的法定分类。按条文明列的四类建立分类标准枚举。 -/
+inductive WasteStandard where
+  | recyclable | kitchen | hazardous | other
+  deriving DecidableEq
+def classificationStandards : List WasteStandard :=
+  [.recyclable, .kitchen, .hazardous, .other]
+theorem allFourStandardsListed (s : WasteStandard) :
+    s ∈ classificationStandards := by
+  cases s <;> decide
+example : WasteStandard.kitchen ∈ classificationStandards := by decide
+example : WasteStandard.hazardous ∉ classificationStandards.take 2 := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市生活垃圾分类管理条例».Extra3

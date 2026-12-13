@@ -58,3 +58,62 @@ example : vegetationActivityProhibited true false false true true false = false 
 example : vegetationActivityProhibited false false true false false false = false := rfl
 
 end LocalLaw.«山西省».«朔州市».«朔州市湿地公园保护条例»
+
+
+/- 《朔州市湿地公园保护条例》
+朔州市人民代表大会常务委员会 · 索引公布日 2022-02-08，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff8081817fbb5c82017fd8c3049a57b4
+-/
+
+namespace LocalLaw.«山西省».«朔州市».«朔州市湿地公园保护条例».Extra14
+
+/- 原文
+第十四条　湿地公园保护的主要内容：
+（一）水体保护。保护湿地公园及其周边区域的水体与水网形态，改善水质；
+（二）生物多样性保护。保护国家和地方重点保护动物的繁殖地、停歇地、栖息地，保护植物物种及其生长环境；
+（三）土地资源保护。保护现有土地资源，提高土地资源的利用率；
+（四）各级文物保护单位、民俗民间文化、民族文化村以及古文化遗存保护。保护文物古迹、古树名木和反映地域特色的湿地水文化、农耕文化、鸟文化等；
+（五）其他需要保护的内容。
+-/
+
+/- 湿地公园主要保护内容。保护水体、生物多样性、土地资源、所列文化遗产和其他需要保护的内容 -/
+inductive WetlandProtectionSubject where
+  | waterways | biodiversity | landResources | culturalHeritage
+  | other (needsProtection : Bool)
+def coveredForWetlandProtection : WetlandProtectionSubject → Bool
+  | .other needsProtection => needsProtection
+  | _ => true
+theorem wetlandProtectionSubjects (needed : Bool) :
+    coveredForWetlandProtection .waterways = true ∧
+    coveredForWetlandProtection .biodiversity = true ∧
+    coveredForWetlandProtection .landResources = true ∧
+    coveredForWetlandProtection .culturalHeritage = true ∧
+    (coveredForWetlandProtection (.other needed) = true ↔ needed = true) := by
+  cases needed <;> decide
+example : coveredForWetlandProtection .culturalHeritage = true := by decide
+example : coveredForWetlandProtection (.other false) = false := by decide
+
+/- 原文
+第二十一条　湿地公园应当通过资源利用的方式可以发展独具特色的湿地生态旅游，带动相关产业的发展，形成产业结构合理、附加值高的湿地资源可持续利用产业链。
+-/
+
+/- 湿地资源利用与产业发展目标。通过资源利用可发展特色湿地生态旅游并促进相关产业，目标为可持续利用、结构合理和较高附加值 -/
+inductive WetlandDevelopmentGoal where
+  | developDistinctEcotourism | supportRelatedIndustries
+  | sustainableResourceUse | balancedIndustryStructure | highAddedValue
+  deriving DecidableEq
+def wetlandTourismGoals (throughResourceUse : Bool) : List WetlandDevelopmentGoal :=
+  if throughResourceUse then
+    [.developDistinctEcotourism, .supportRelatedIndustries, .sustainableResourceUse,
+      .balancedIndustryStructure, .highAddedValue]
+  else []
+theorem wetlandTourismDevelopment :
+    WetlandDevelopmentGoal.developDistinctEcotourism ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.supportRelatedIndustries ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.sustainableResourceUse ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.balancedIndustryStructure ∈ wetlandTourismGoals true ∧
+    WetlandDevelopmentGoal.highAddedValue ∈ wetlandTourismGoals true := by decide
+example : WetlandDevelopmentGoal.highAddedValue ∈ wetlandTourismGoals true := by decide
+example : WetlandDevelopmentGoal.highAddedValue ∉ wetlandTourismGoals false := by decide
+
+end LocalLaw.«山西省».«朔州市».«朔州市湿地公园保护条例».Extra14

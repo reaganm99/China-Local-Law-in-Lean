@@ -48,3 +48,43 @@ example : canApplyForCreditRepair true true true false = true := by decide
 example : canApplyForCreditRepair true true false false = false := by decide
 
 end LocalLaw.«河北省».«承德市».«承德市社会信用促进条例»
+
+
+/- 《承德市社会信用促进条例》
+承德市人民代表大会常务委员会 · 索引公布日 2024-04-12，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ee63a29186972
+-/
+
+namespace LocalLaw.«河北省».«承德市».«承德市社会信用促进条例».Extra23
+
+/- 原文
+第二十三条　对信用状况良好的社会信用主体，有关部门在法定权限范围内采取下列激励措施：
+（一）在政府采购、招标投标、财政性资金项目安排、公共资源配置、荣誉评选等活动中，同等条件下列为优先选择对象；
+（二）在日常监管中，合理降低抽查比例和频次；
+（三）对于从事非营利性的民生工程项目，根据有关规定给予政策支持；
+（四）在信用门户网站等媒体宣传推介；
+（五）国家、省和市规定的其他激励措施。
+-/
+
+/- 良好信用主体的激励。在法定权限和良好信用前提下，按措施检查原文所列条件。 -/
+inductive CreditIncentive where
+  | priority | reducedChecks | publicProjectSupport | publicity | otherEstablished
+
+def creditIncentiveApplies (goodCredit withinAuthority : Bool) (measure : CreditIncentive)
+    (listedActivity equalTerms reasonable routine nonprofit livelihood rules authorizedMedia established : Bool) :
+    Bool :=
+  goodCredit && withinAuthority &&
+    (match measure with
+     | .priority => listedActivity && equalTerms
+     | .reducedChecks => reasonable && routine
+     | .publicProjectSupport => nonprofit && livelihood && rules
+     | .publicity => authorizedMedia
+     | .otherEstablished => established)
+
+theorem priorityNeedsAuthority :
+    creditIncentiveApplies true false .priority true true false false false false false false false = false := rfl
+
+example : creditIncentiveApplies true true .priority true true false false false false false false false = true := rfl
+example : creditIncentiveApplies true true .priority true false false false false false false false false = false := rfl
+
+end LocalLaw.«河北省».«承德市».«承德市社会信用促进条例».Extra23

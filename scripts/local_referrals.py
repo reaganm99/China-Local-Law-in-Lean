@@ -113,6 +113,60 @@ def basis_select(text):
         z=basis_parse(q)
         if z:return [z[0],q,list(map(len,z[2:]))]
 
+SOURCE_LABELS={'combined':'地方条文所列复数依据的逐项核对','explicit':'明示义务与依据的逐项核对'}
+SOURCE_KINDS=set(SOURCE_LABELS.values())
+KINDS.update(SOURCE_KINDS)
+SOURCE_INTRO='''import Std
+
+/- 只翻译本条的依据核对环节。对每个列明层级或类别，先依原文核实适用版本、同一事项、行为与前提。
+   true 表示该项记录已核对并且符合，false 表示核对后发现不符，none 表示待查。
+   只有各项都有肯定记录才完成本分支。记录不足、单项不符或其他分支均不能据此得出法律责任。
+   部分节选止于依据，所涉具体行为、适用条件和例外须依归档原文另核。 -/
+namespace LocalLaw.Supplement
+
+'''
+SOURCE_FORM=re.compile(r'(应当严格|应当依法|应当|必须|均应|应|须|严格|)(按照|依照|符合|遵守|执行|根据|依据|按)((?:国家|法律|本省|本市|国务院|省|自治区|市)(?:(?:、|和|及|与)(?:行政法规|地方性法规|法规|规章|省|本省|本市|市|自治区|本自治区))*)(的?(?:有关|相关)?(?:规定|要求|标准|程序))')
+def source_parse(q):
+    r=SOURCE_FORM.fullmatch(q)
+    if not r or not basis_safe(q):return
+    levels=re.split('[、和及与]',r[3])
+    if len(levels)>3 or len(set(levels))!=len(levels):return
+    explicit=r[1] in ('应当严格','应当依法','应当','必须','均应','应','须')
+    if len(levels)==1 and not explicit:return
+    if r[2] in ('根据','依据') and not explicit:return
+    if r[2]=='按' and not explicit:return
+    return SOURCE_LABELS['explicit' if explicit else 'combined'],levels,r[1]+r[2],r[4]
+def source_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',x):
+        for m in SOURCE_FORM.finditer(seg):
+            q=m[0]
+            if x.count(q)!=1:continue
+            front,tail=seg[:m.start()],seg[m.end():]
+            if re.search('不得|禁止|是否|免于|违反|不按照|未按照|未依照|不符合|拒不|不再|没有|无需|除非|免予|不予|可以不|不应|未能|无须|尚未|取消|严禁|无法|禁止|未依|不按|不依|(?:不|未|须经|无|非|或|除|有无|须报|以外|能否|不再|或者|委托|及其|及|已|，但|规定应|不是|是指|尚|均未|难以|未经|不必|可不|不能|没有|责令|应否|应具备的|鼓励|建议|因|但|不需|其他)$',front):continue
+            if re.match('^(?:第|的(?:条件|资格|其他|情形|要求|范围|行为|有关|例外|内容|相关|规定|事项|，)|除外|之一|，但|，不得|，不再|，除|，否则|，未|，还应|，或者|，并不|或者|、|和|与|以外|另有|中|及|有权|的除外|的以外|的其他)',tail):continue
+            if re.search('另有规定|除外|，但|不符合|未按照|不得|视为|是否|之一|下列|^的.*[，、].*的|未依法|有.*情形的，|违反.*规定|未依照',tail):continue
+            z=source_parse(q)
+            if z:return [z[0],q,[len(z[1]),len(z[2]),len(z[3])]]
+def source_render(tag,kind,quote):
+    label,groups,op,ref=source_parse(quote)
+    assert kind==label
+    xs='['+', '.join('"'+g+'"' for g in groups)+']'
+    return f'''def bases_{tag} : List String := {xs}
+def ready_{tag} (sameMatter applicable exceptionFound : Bool)
+    (evidence : String → String → String → Option Bool) : Bool :=
+  sameMatter && applicable && !exceptionFound &&
+    (bases_{tag}.all fun level => evidence level "{ref}" "{op}" == some true)
+theorem rule_{tag} (s a e : Bool) (r : String → String → String → Option Bool) :
+    ready_{tag} s a e r = true ↔ s = true ∧ a = true ∧ e = false ∧
+      ∀ level ∈ bases_{tag}, r level "{ref}" "{op}" = some true := by
+  simp [ready_{tag}, List.all_eq_true, and_assoc]
+example : ready_{tag} true true false (fun _ _ _ => some true) = true := by decide
+example : ready_{tag} true true false (fun l _ _ => if l == "{groups[-1]}" then none else some true) = false := by decide
+example : ready_{tag} true true false (fun l _ _ => some (l != "{groups[0]}")) = false := by decide
+example : ready_{tag} true true true (fun _ _ _ => some true) = false := by decide
+example : ready_{tag} false true false (fun _ _ _ => some true) = false := by decide'''
+
 INTRO='''import LocalLaw.LocalReferrals
 
 /- 只核对本地转引事项的办理记录。事项的条件、主体、例外和程序均应按原文另核。
@@ -124,6 +178,7 @@ open LocalLaw.LocalReferrals
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in SOURCE_KINDS:return source_render(tag,kind,quote)
     typ,mode,who,link,basis,act=basis_parse(quote) if kind in BASIS_KINDS else cite_parse(quote) if kind in CITE_KINDS else parse(quote)
     assert typ==kind
     if kind in BASIS_KINDS:assert quote==who+link+basis

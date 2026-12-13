@@ -45,3 +45,39 @@ example : mayAdjustFineThroughService true true true true true = true := by deci
 example : mayAdjustFineThroughService true true true false true = false := by decide
 
 end LocalLaw.«浙江省».«丽水市».«丽水市文明行为促进条例»
+
+
+/- 《丽水市文明行为促进条例》
+丽水市人民代表大会常务委员会 · 索引公布日 2020-08-14，施行日 2020-11-01
+https://flk.npc.gov.cn/detail?id=ff80808174bf97d20174cd743c93087f
+-/
+
+namespace LocalLaw.«浙江省».«丽水市».«丽水市文明行为促进条例».Extra1
+
+/- 原文
+第一条　为了培育和践行社会主义核心价值观，推进"绿水青山就是金山银山"理念在丽水的实践，促进文明行为，提升公民文明素质和社会文明水平，根据有关法律、法规，结合本市实际，制定本条例。
+-/
+
+/- 立法目的。并列建模价值观、生态理念和文明行为三类立法目标。 -/
+def civicPurposes (values ecology conduct : Bool) : Bool :=
+  values && ecology && conduct
+
+theorem civicPurposesTogether : civicPurposes true true true = true := by decide
+
+example : civicPurposes true true true = true := by decide
+example : civicPurposes true false true = false := by decide
+
+/- 原文
+第十条　本市重点治理与全国文明城市形象不相符、人民群众反映突出的不文明行为。
+-/
+
+/- 重点治理。以文明城市形象不符且群众反映突出刻画重点治理。 -/
+def priorityConduct (imageMismatch prominentComplaints : Bool) : Bool :=
+  imageMismatch && prominentComplaints
+
+theorem priorityWhenBoth : priorityConduct true true = true := by decide
+
+example : priorityConduct true false = false := by decide
+example : priorityConduct false true = false := by decide
+
+end LocalLaw.«浙江省».«丽水市».«丽水市文明行为促进条例».Extra1

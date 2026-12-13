@@ -42,3 +42,48 @@ example : seniorReadingDutyMet true true false = true := by decide
 example : seniorReadingDutyMet true false false = false := by decide
 
 end LocalLaw.«浙江省».«温州市».«温州市全民阅读促进条例»
+
+
+/- 《温州市全民阅读促进条例》
+温州市人民代表大会常务委员会 · 索引公布日 2021-12-06，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de1578bf70e43
+-/
+
+namespace LocalLaw.«浙江省».«温州市».«温州市全民阅读促进条例».Extra5
+
+/- 原文
+第五条　市、县(市、区)设立全民阅读指导委员会,负责指导、协调和推进本行政区域内全民阅读促进工作。全民阅读指导委员会办事机构设在本级新闻出版主管部门。
+-/
+
+/- 市与县级全民阅读机构。市和县级均设立指导委员会，由其负责本区域的指导、协调和推进工作，办事机构设于本级新闻出版主管部门。 -/
+inductive ReadingLevel where
+  | city | county | township
+
+inductive ReadingDuty where
+  | guide | coordinate | advance
+
+inductive ReadingDepartment where
+  | pressAndPublication
+
+def readingCommitteeEstablished : ReadingLevel → Bool
+  | .city | .county => true
+  | .township => false
+
+def readingCommitteeDuties (level : ReadingLevel) (withinRegion : Bool) :
+    List ReadingDuty :=
+  if readingCommitteeEstablished level && withinRegion then
+    [.guide, .coordinate, .advance]
+  else []
+
+def readingOfficeHost (level : ReadingLevel) :
+    Option (ReadingLevel × ReadingDepartment) :=
+  if readingCommitteeEstablished level then some (level, .pressAndPublication) else none
+
+theorem countyCommitteeDuties :
+    readingCommitteeDuties .county true = [.guide, .coordinate, .advance] := rfl
+
+example : readingOfficeHost .city = some (.city, .pressAndPublication) := rfl
+example : readingCommitteeDuties .county false = [] := rfl
+example : readingOfficeHost .township = none := rfl
+
+end LocalLaw.«浙江省».«温州市».«温州市全民阅读促进条例».Extra5

@@ -60,3 +60,32 @@ example : mustListForEnvironmentalRisk 99 false false false false = false := by 
 example : mustListForEnvironmentalRisk 0 false true false false = true := by decide
 
 end LocalLaw.«江苏省».«宿迁市».«宿迁市工业固体废物污染环境防治条例»
+
+
+/- 《宿迁市工业固体废物污染环境防治条例》
+宿迁市人民代表大会常务委员会 · 索引公布日 2026-08-11，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0850a389837c5
+-/
+
+namespace LocalLaw.«江苏省».«宿迁市».«宿迁市工业固体废物污染环境防治条例».Extra11
+
+/- 原文
+第十一条　在生态保护红线区域、永久基本农田集中区域、大运河宿迁段核心监控区和其他需要特别保护的区域，禁止建设工业固体废物集中贮存、利用、处置的设施、场所。
+-/
+
+/- 工业固体废物集中设施和场所的选址限制。四类特别保护区域内禁止建设工业固体废物集中贮存、利用或处置设施、场所。 -/
+def constructionProhibited
+    (centralIndustrialWasteSite inEcologicalRedline inConcentratedPermanentFarmland
+      inCanalCoreZone inOtherSpecialProtectionZone : Bool) : Bool :=
+  centralIndustrialWasteSite &&
+    (inEcologicalRedline || inConcentratedPermanentFarmland ||
+      inCanalCoreZone || inOtherSpecialProtectionZone)
+
+theorem canalCoreZoneConstructionProhibited :
+    constructionProhibited true false false true false = true := by decide
+
+example : constructionProhibited true false true false false = true := by decide
+example : constructionProhibited true false false false false = false := by decide
+example : constructionProhibited false true true true true = false := by decide
+
+end LocalLaw.«江苏省».«宿迁市».«宿迁市工业固体废物污染环境防治条例».Extra11

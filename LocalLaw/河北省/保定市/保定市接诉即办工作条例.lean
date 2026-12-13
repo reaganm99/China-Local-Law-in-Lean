@@ -50,3 +50,26 @@ example : dissatisfactionResponse true true false = (true, false) := by decide
 example : dissatisfactionResponse false true false = (false, false) := by decide
 
 end LocalLaw.«河北省».«保定市».«保定市接诉即办工作条例»
+
+
+/- 《保定市接诉即办工作条例》
+保定市人民代表大会常务委员会 · 索引公布日 2022-10-08，施行日 2022-11-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9f6018407e413b86600
+-/
+
+namespace LocalLaw.«河北省».«保定市».«保定市接诉即办工作条例».Extra9
+
+/- 原文
+第九条　本市积极参与建立京津冀热线联动机制，对与群众生活密切相关的诉求提供服务。
+-/
+
+/- 热线联动与服务范围。本市积极参与建立京津冀热线联动机制，对与群众生活密切相关的诉求提供服务。 -/
+def hotlineDuties (closelyRelatedToDailyLife : Bool) : Bool × Bool :=
+  (true, closelyRelatedToDailyLife)
+
+theorem relatedClaimGetsService : hotlineDuties true = (true, true) := rfl
+
+example : (hotlineDuties true).2 = true := by decide
+example : (hotlineDuties false).2 = false := by decide
+
+end LocalLaw.«河北省».«保定市».«保定市接诉即办工作条例».Extra9

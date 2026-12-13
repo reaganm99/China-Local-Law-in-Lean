@@ -57,3 +57,38 @@ example : ¬ roadExcavationCompliant True True True False True True := by
   exact (roadExcavation_requires_both_plans_and_prior_approval h ⟨trivial, trivial⟩ trivial).2.1
 
 end LocalLaw.«江苏省».«扬州市».«扬州古城保护条例»
+
+
+/- 《扬州古城保护条例》
+扬州市人民代表大会常务委员会 · 索引公布日 2016-12-10
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127db40bc1a22
+-/
+
+namespace LocalLaw.«江苏省».«扬州市».«扬州古城保护条例».Extra6
+
+/- 原文
+第六条　广陵区人民政府、邗江区人民政府和蜀冈-瘦西湖风景名胜区管理委员会，负责本区域的扬州古城保护工作。
+-/
+
+/- 古城保护属地职责。广陵区政府、邗江区政府和景区管委会分别负责本区域的扬州古城保护。 -/
+inductive ProtectionAuthority where
+  | guanglingGovernment | hanjiangGovernment | scenicAreaCommittee | other
+
+inductive ProtectionArea where
+  | guangling | hanjiang | scenicArea | other
+
+def oldCityProtectionResponsibility (authority : ProtectionAuthority)
+    (area : ProtectionArea) : Bool :=
+  match authority, area with
+  | .guanglingGovernment, .guangling => true
+  | .hanjiangGovernment, .hanjiang => true
+  | .scenicAreaCommittee, .scenicArea => true
+  | _, _ => false
+
+theorem scenicCommitteeResponsibleWithinArea :
+    oldCityProtectionResponsibility .scenicAreaCommittee .scenicArea = true := rfl
+
+example : oldCityProtectionResponsibility .hanjiangGovernment .hanjiang = true := rfl
+example : oldCityProtectionResponsibility .guanglingGovernment .hanjiang = false := rfl
+
+end LocalLaw.«江苏省».«扬州市».«扬州古城保护条例».Extra6

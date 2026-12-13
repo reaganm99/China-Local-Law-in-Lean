@@ -56,3 +56,34 @@ example : villageCleanlinessAndKeeping true true true true true true = true := r
 example : villageCleanlinessAndKeeping true false true true true true = false := rfl
 
 end LocalLaw.«河北省».«衡水市».«衡水市文明行为促进条例»
+
+
+/- 《衡水市文明行为促进条例》
+衡水市人民代表大会常务委员会 · 索引公布日 2023-06-08，施行日 2023-09-01
+https://flk.npc.gov.cn/detail?id=ff80818188c8adb801890b0a20e5597f
+-/
+
+namespace LocalLaw.«河北省».«衡水市».«衡水市文明行为促进条例».Extra23
+
+/- 原文
+第二十三条　鼓励和支持公民无偿献血和自愿捐献造血干细胞、人体器官（组织）、遗体，依法保障捐献者本人及其配偶和直系亲属的合法权益。
+-/
+
+/- 捐献者及其亲属权益保障。依法保障捐献者本人、配偶及直系亲属的合法权益。 -/
+inductive Relationship where
+  | donor | spouse | linealRelative | other
+  deriving DecidableEq
+
+def protectedRight (relationship : Relationship) (lawful : Bool) : Bool :=
+  lawful && match relationship with
+    | .donor | .spouse | .linealRelative => true
+    | .other => false
+
+theorem spouseInProtectedScope :
+    protectedRight .spouse true = true := by decide
+
+example : protectedRight .linealRelative true = true := by decide
+example : protectedRight .other true = false := by decide
+example : protectedRight .donor false = false := by decide
+
+end LocalLaw.«河北省».«衡水市».«衡水市文明行为促进条例».Extra23

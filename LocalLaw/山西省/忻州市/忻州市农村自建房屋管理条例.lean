@@ -41,3 +41,62 @@ example : dutyToOrganizeAcceptance true false = false := by decide
 example : dutyToOrganizeAcceptance false true = false := by decide
 
 end LocalLaw.«山西省».«忻州市».«忻州市农村自建房屋管理条例»
+
+
+/- 《忻州市农村自建房屋管理条例》
+忻州市人民代表大会常务委员会 · 索引公布日 2022-04-06，施行日 2022-07-01
+https://flk.npc.gov.cn/detail?id=ff808181813cacea01814765c09d2a34
+-/
+
+namespace LocalLaw.«山西省».«忻州市».«忻州市农村自建房屋管理条例».Extra10
+
+/- 原文
+第十条　对生存条件恶劣、生态环境脆弱、自然灾害频发、重大项目建设以及人口流失特别严重，拟实施搬迁撤并的村庄，严格限制建房活动。
+-/
+
+/- 拟搬迁撤并村庄的建房限制。以条文所列情形和拟实施搬迁撤并为输入。 -/
+def strictBuildingRestriction (listedCondition plannedRelocation : Bool) : Bool :=
+  listedCondition && plannedRelocation
+
+theorem plannedRelocationRestrictsConstruction :
+    strictBuildingRestriction true true = true := rfl
+
+example : strictBuildingRestriction true false = false := rfl
+example : strictBuildingRestriction false true = false := rfl
+
+/- 原文
+第十二条　农村自建房屋建筑活动应当执行房屋建设相关标准、规范和操作规程等，确保工程质量和安全。
+-/
+
+/- 建设标准、规范和规程的遵守义务。按三类要求核查其中列举义务的符合情况。 -/
+def followsListedConstructionRequirements (standards norms procedures : Bool) : Bool :=
+  standards && norms && procedures
+
+theorem missingStandardPrecludesCompliance (norms procedures : Bool) :
+    followsListedConstructionRequirements false norms procedures = false := rfl
+
+example : followsListedConstructionRequirements true true true = true := rfl
+example : followsListedConstructionRequirements true false true = false := rfl
+
+/- 原文
+第二十条　农村自建房屋确需改变使用用途用于经营活动的，房屋所有权人应当对房屋质量安全是否符合用途改变后的要求进行技术鉴定，鉴定合格后方可办理相关经营手续。
+-/
+
+/- 改作经营用途的鉴定门槛。将房屋所有权人的鉴定义务与办理经营手续的鉴定条件分别表示。 -/
+structure UseChange where
+  neededForBusiness : Bool
+  assessmentPassed : Bool
+
+def ownerMustArrangeAssessment (change : UseChange) : Bool := change.neededForBusiness
+
+def meetsBusinessAssessmentGate (change : UseChange) : Bool :=
+  !change.neededForBusiness || change.assessmentPassed
+
+theorem failedAssessmentBlocksBusinessProcedures :
+    meetsBusinessAssessmentGate ⟨true, false⟩ = false := rfl
+
+example : ownerMustArrangeAssessment ⟨true, false⟩ = true := rfl
+example : meetsBusinessAssessmentGate ⟨true, true⟩ = true := rfl
+example : ownerMustArrangeAssessment ⟨false, false⟩ = false := rfl
+
+end LocalLaw.«山西省».«忻州市».«忻州市农村自建房屋管理条例».Extra10

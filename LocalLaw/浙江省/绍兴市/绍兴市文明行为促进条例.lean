@@ -58,3 +58,70 @@ example : ¬ art42FineAdjustmentPermitted true true true false := by
   decide
 
 end LocalLaw.«浙江省».«绍兴市».«绍兴市文明行为促进条例»
+
+
+/- 《绍兴市文明行为促进条例》
+绍兴市人民代表大会常务委员会 · 索引公布日 2017-10-31，施行日 2017-12-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f18c17287
+-/
+
+namespace LocalLaw.«浙江省».«绍兴市».«绍兴市文明行为促进条例».Extra14
+
+/- 原文
+第十四条　公民应当遵守乡风文明行为规范：
+（一）移风易俗，摒弃陋习，抵制低俗，文明过节，安全祭扫，不搞封建迷信活动，不违反规定燃放烟花爆竹；
+（二）婚丧嫁娶不噪声扰民，不影响他人正常生活；
+（三）绿色消费，节约使用资源，不铺张浪费；
+（四）保护绍兴水乡风貌，保持河道、湖泊等水体干净整洁，不违反规定洗涤、游泳、养殖和捕捞，不在河岸堆放杂物、乱搭乱建。
+-/
+
+/- 乡风文明义务。婚丧活动不得扰民或妨碍正常生活，应绿色节约消费并维护水体和河岸环境。 -/
+structure RuralConduct where
+  customsImproved : Bool
+  avoidsVulgarity : Bool
+  civilizedFestivals : Bool
+  safeMemorialVisits : Bool
+  avoidsSuperstition : Bool
+  compliesWithFireworkRules : Bool
+  noiseDisturbs : Bool
+  lifeDisrupted : Bool
+  greenConsumption : Bool
+  resourceSaving : Bool
+  avoidsWaste : Bool
+  protectsWaterTownLandscape : Bool
+  waterKeptClean : Bool
+  compliesWithWaterUseRules : Bool
+  riverbankClear : Bool
+  avoidsUnauthorizedConstruction : Bool
+
+def ruralConduct (conduct : RuralConduct) : Bool :=
+  !conduct.noiseDisturbs && !conduct.lifeDisrupted && conduct.customsImproved &&
+    conduct.avoidsVulgarity && conduct.civilizedFestivals && conduct.safeMemorialVisits &&
+    conduct.avoidsSuperstition && conduct.compliesWithFireworkRules && conduct.greenConsumption &&
+    conduct.resourceSaving && conduct.avoidsWaste && conduct.protectsWaterTownLandscape &&
+    conduct.waterKeptClean && conduct.compliesWithWaterUseRules && conduct.riverbankClear &&
+    conduct.avoidsUnauthorizedConstruction
+
+theorem noiseDisturbanceFails (conduct : RuralConduct) :
+    ruralConduct { conduct with noiseDisturbs := true } = false := by
+  rfl
+
+example : ruralConduct ⟨true, true, true, true, true, true, false, false, true, true, true, true, true, true, true, true⟩ = true := by decide
+example : ruralConduct ⟨true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true⟩ = false := by decide
+
+/- 原文
+第十七条　鼓励无偿献血及捐献造血干细胞、遗体、人体器官的行为。
+无偿献血的个人及其配偶和直系亲属可以在血液使用方面依法获得优先、优惠待遇。
+-/
+
+/- 待遇主体资格。无偿献血者及其配偶、直系亲属可以依法获得用血优先和优惠待遇。 -/
+def bloodBenefitEligible (unpaidDonor self spouse directRelative legalConditions : Bool) : Bool :=
+  unpaidDonor && (self || spouse || directRelative) && legalConditions
+
+theorem legalConditionsRequired (donor self spouse relative : Bool) : bloodBenefitEligible donor self spouse relative false = false := by
+  unfold bloodBenefitEligible; cases (donor && (self || spouse || relative)) <;> rfl
+
+example : bloodBenefitEligible true false true false true = true := by decide
+example : bloodBenefitEligible true false false false true = false := by decide
+
+end LocalLaw.«浙江省».«绍兴市».«绍兴市文明行为促进条例».Extra14

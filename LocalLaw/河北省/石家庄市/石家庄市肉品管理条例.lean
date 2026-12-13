@@ -69,3 +69,79 @@ example : recordkeepingMet true false true true true false false := by
   decide
 
 end LocalLaw.«河北省».«石家庄市».«石家庄市肉品管理条例»
+
+
+/- 《石家庄市肉品管理条例》
+石家庄市人民代表大会常务委员会 · 索引公布日 2025-04-07，施行日 2025-04-07
+https://flk.npc.gov.cn/detail?id=ff808181927f12760196186b6fe5388f
+-/
+
+namespace LocalLaw.«河北省».«石家庄市».«石家庄市肉品管理条例».Extra4
+
+/- 原文
+第四条　猪、牛、羊、鸡实行定点屠宰、集中检疫，其肉品实行定点批发、城区内定位销售。
+-/
+
+/- 列举畜禽及肉品的定点管理。猪、牛、羊、鸡实行定点屠宰、集中检疫，肉品定点批发且城区内定位销售 -/
+inductive MeatSpecies where
+  | pig | cattle | sheep | chicken | other
+  deriving DecidableEq
+
+def designatedMeatManagement : MeatSpecies → Bool
+  | .pig | .cattle | .sheep | .chicken => true
+  | .other => false
+
+def locatedRetail (species : MeatSpecies) (inUrbanArea : Bool) : Bool :=
+  designatedMeatManagement species && inUrbanArea
+
+theorem listed_products_require_located_urban_sale (species : MeatSpecies)
+    (listed : species ≠ .other) : locatedRetail species true = true := by
+  cases species
+  all_goals first | rfl | exact False.elim (listed rfl)
+
+example : locatedRetail .chicken true = true := by decide
+example : locatedRetail .pig false = false := by decide
+
+/- 原文
+第八条　动物卫生监督机构负责畜禽及其肉品的检疫。
+-/
+
+/- 检疫行政职责归属。动物卫生监督机构负责畜禽及其肉品的检疫 -/
+inductive InspectionSubject where
+  | livestockAndPoultry | meatProducts | unrelated
+inductive InspectionAuthority where
+  | animalHealthSupervision
+  deriving DecidableEq
+
+def inspectionAuthority : InspectionSubject → Option InspectionAuthority
+  | .livestockAndPoultry | .meatProducts => some .animalHealthSupervision
+  | .unrelated => none
+
+theorem livestock_and_meat_share_quarantine_authority :
+    inspectionAuthority .livestockAndPoultry = some .animalHealthSupervision ∧
+    inspectionAuthority .meatProducts = some .animalHealthSupervision := by decide
+
+example : inspectionAuthority .meatProducts = some .animalHealthSupervision := by decide
+example : inspectionAuthority .unrelated ≠ some .animalHealthSupervision := by decide
+
+/- 原文
+第十条　县级动物卫生监督机构依法向定点屠宰厂（点）派驻（出）官方兽医，按有关法律、法规规定实施检疫。
+对屠宰检疫合格的肉品，由官方兽医出具检疫证明，并监督屠宰厂、点在畜禽肉品或者规定的肉品包装物上加施检疫标志；对检疫不合格的肉品，监督屠宰企业按国家有关规定进行无害化处理或销毁。
+-/
+
+/- 派驻及检疫结果对应的行政职责。县级动物卫生监督机构向定点场所派驻或派出官方兽医，官方兽医对合格品出具证明并监督加施标志，对不合格品监督依法处理或销毁 -/
+inductive InspectionFollowup where
+  | issueCertificateAndSuperviseMark | superviseLawfulDisposition
+  deriving DecidableEq
+
+def inspectionFollowup (passed : Bool) : InspectionFollowup :=
+  if passed then .issueCertificateAndSuperviseMark else .superviseLawfulDisposition
+
+theorem passing_inspection_requires_certificate_and_mark (passed : Bool) :
+    inspectionFollowup passed = .issueCertificateAndSuperviseMark ↔ passed = true := by
+  cases passed <;> decide
+
+example : inspectionFollowup true = .issueCertificateAndSuperviseMark := by decide
+example : inspectionFollowup false = .superviseLawfulDisposition := by decide
+
+end LocalLaw.«河北省».«石家庄市».«石家庄市肉品管理条例».Extra4

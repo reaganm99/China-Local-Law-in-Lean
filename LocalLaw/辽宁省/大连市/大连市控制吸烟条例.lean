@@ -71,3 +71,32 @@ example : smokingControlReferral .smokingControlInquiry false = false := by deci
 example : smokingControlReferral .other true = false := by decide
 
 end LocalLaw.«辽宁省».«大连市».«大连市控制吸烟条例»
+
+
+/- 《大连市控制吸烟条例》
+大连市人民代表大会常务委员会 · 索引公布日 2021-04-09，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179c51a155b0350
+-/
+
+namespace LocalLaw.«辽宁省».«大连市».«大连市控制吸烟条例».Extra5
+
+/- 原文
+第五条　市及区（市）县爱国卫生运动委员会，在本级人民政府的领导下，组织、指导本行政区域内控制吸烟工作，研究和协调解决控制吸烟工作的重大问题。
+-/
+
+/- 爱国卫生运动委员会的控烟职责。市及区市县委员会在本级人民政府领导下，负责辖区控烟工作的组织、指导及重大问题研究和协调。 -/
+inductive CommitteeLevel where
+  | municipality | district | countyLevelCity | county | other
+inductive TobaccoControlDuty where
+  | organize | guide | studyMajorIssues | coordinateMajorIssues
+  deriving DecidableEq
+def committeeDuties : CommitteeLevel → List TobaccoControlDuty
+  | .municipality | .district | .countyLevelCity | .county =>
+    [.organize, .guide, .studyMajorIssues, .coordinateMajorIssues]
+  | .other => []
+theorem countyCommitteeCoordinatesMajorIssues :
+    TobaccoControlDuty.coordinateMajorIssues ∈ committeeDuties .county := by decide
+example : TobaccoControlDuty.guide ∈ committeeDuties .municipality := by decide
+example : TobaccoControlDuty.organize ∉ committeeDuties .other := by decide
+
+end LocalLaw.«辽宁省».«大连市».«大连市控制吸烟条例».Extra5

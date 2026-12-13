@@ -43,3 +43,33 @@ example : supervisionResponse true false false false = false := by decide
 example : supervisionResponse true true false true = true := by decide
 
 end LocalLaw.«内蒙古自治区».«乌海市».«乌海市城市综合管理条例»
+
+
+/- 《乌海市城市综合管理条例》
+乌海市人民代表大会常务委员会 · 索引公布日 2024-12-10，施行日 2024-12-10
+https://flk.npc.gov.cn/detail?id=ff808181927f12760194009c94800eb5
+-/
+
+namespace LocalLaw.«内蒙古自治区».«乌海市».«乌海市城市综合管理条例».Extra3
+
+/- 原文
+第三条　本条例所规范的城市综合管理的范围是：市政公用设施运行、市容环境卫生管理、园林绿化管理等方面的全部工作；市、区人民政府依法确定的与城市管理密切相关、需要纳入统一管理的公共空间秩序管理、违法建设治理、环境保护管理、交通管理、应急管理等方面的部分工作。
+-/
+
+/- 城市综合管理的范围。市政公用设施运行、市容环卫和园林绿化全量纳入。条例所列密切相关领域中的部分工作，由市、区政府依法确定并根据统一管理需要纳入。 -/
+inductive WorkArea where
+  | utility | sanitation | greenery | related
+  deriving DecidableEq
+
+def withinScope (area : WorkArea) (lawfullyDesignated needsUnifiedManagement : Bool) : Bool :=
+  match area with
+  | .utility | .sanitation | .greenery => true
+  | .related => lawfullyDesignated && needsUnifiedManagement
+
+theorem utilityWorkCovered (designated needed : Bool) :
+    withinScope .utility designated needed = true := rfl
+
+example : withinScope .greenery false false = true := rfl
+example : withinScope .related true false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«乌海市».«乌海市城市综合管理条例».Extra3

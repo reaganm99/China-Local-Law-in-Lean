@@ -42,3 +42,45 @@ example : promptHandlingRequired false true = false := by decide
 example : promptHandlingRequired true false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市街道办事处工作条例»
+
+
+/- 《呼和浩特市街道办事处工作条例》
+呼和浩特市人民代表大会常务委员会 · 索引公布日 2023-06-07，施行日 2023-07-01
+https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018923ab464a274b
+-/
+
+namespace LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市街道办事处工作条例».Extra2
+
+/- 原文
+第二条　街道办事处是区人民政府的派出机关，在辖区内承担公共服务、公共管理、公共安全等工作，依法履行综合管理、统筹协调、应急处置和行政执法等职责，反映居民的意见和要求。
+-/
+
+/- 机构性质及职责。街道办事处为区政府派出机关，在辖区内承担公共服务、管理、安全等工作，依法履行综合管理、统筹协调、应急处置、行政执法等职责，反映居民意见要求。 -/
+inductive Category2 where
+  | publicServices
+  | publicAdministration
+  | publicSafety
+  | generalManagement
+  | coordination
+  | emergencyResponse
+  | administrativeEnforcement
+  | representingResidentViews
+  | judicialAdjudication
+
+def coveredByArticle2 : Category2 → Bool
+  | .publicServices => true
+  | .publicAdministration => true
+  | .publicSafety => true
+  | .generalManagement => true
+  | .coordination => true
+  | .emergencyResponse => true
+  | .administrativeEnforcement => true
+  | .representingResidentViews => true
+  | .judicialAdjudication => false
+
+theorem article2CoversListedCases : coveredByArticle2 .publicServices = true ∧ coveredByArticle2 .publicAdministration = true ∧ coveredByArticle2 .publicSafety = true ∧ coveredByArticle2 .generalManagement = true ∧ coveredByArticle2 .coordination = true ∧ coveredByArticle2 .emergencyResponse = true ∧ coveredByArticle2 .administrativeEnforcement = true ∧ coveredByArticle2 .representingResidentViews = true ∧ coveredByArticle2 .judicialAdjudication = false := by decide
+
+example : coveredByArticle2 .publicServices = true := rfl
+example : coveredByArticle2 .judicialAdjudication = false := rfl
+
+end LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市街道办事处工作条例».Extra2

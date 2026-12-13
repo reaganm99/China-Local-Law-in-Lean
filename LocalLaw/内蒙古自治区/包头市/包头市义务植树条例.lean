@@ -46,3 +46,28 @@ example : ¬ meetsAnnualPlantingWorkload true 2 0 := by
   decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市义务植树条例»
+
+
+/- 《包头市义务植树条例》
+包头市人民代表大会常务委员会 · 索引公布日 2025-08-07，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198cbbd46215c12
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市义务植树条例».Extra4
+
+/- 原文
+第四条　每年的四月份为全市义务植树月。
+-/
+
+/- 全市义务植树月。每年四月为全市义务植树月。 -/
+def isTreePlantingMonth (month : Nat) : Bool :=
+  month == 4
+
+theorem tree_planting_month_iff (month : Nat) :
+    isTreePlantingMonth month = true ↔ month = 4 := by
+  simp [isTreePlantingMonth]
+
+example : isTreePlantingMonth 4 = true := by decide
+example : isTreePlantingMonth 5 = false := by decide
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市义务植树条例».Extra4

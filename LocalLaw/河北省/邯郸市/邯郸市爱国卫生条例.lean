@@ -53,3 +53,27 @@ example : ¬ disciplinaryRuleTriggered true false false true false true := by
   decide
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市爱国卫生条例»
+
+
+/- 《邯郸市爱国卫生条例》
+邯郸市人民代表大会常务委员会 · 索引公布日 2024-04-05，施行日 2024-06-01
+https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ebb6044fd6755
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市爱国卫生条例».Extra8
+
+/- 原文
+第八条　在发生重大传染病疫情、突发公共卫生事件和自然灾害时，爱卫会应当组织动员全社会参与爱国卫生活动，落实群防、群控、群治措施。
+-/
+
+/- 仅表示自然灾害触发的组织动员职责。自然灾害发生时，爱卫会应当组织并动员社会参与。 -/
+def organizationDutyMet (disaster organized mobilized : Bool) : Bool :=
+  !disaster || (organized && mobilized)
+
+theorem disaster_without_organization (mobilized : Bool) :
+    organizationDutyMet true false mobilized = false := rfl
+
+example : organizationDutyMet true true true = true := rfl
+example : organizationDutyMet true true false = false := rfl
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市爱国卫生条例».Extra8

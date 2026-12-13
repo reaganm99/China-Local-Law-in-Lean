@@ -61,3 +61,29 @@ example : coveredResidentialRate .other .water = false := rfl
 example : coveredResidentialRate .townshipCenter .other = false := rfl
 
 end LocalLaw.«浙江省».«衢州市».«衢州市居家养老服务条例»
+
+
+/- 《衢州市居家养老服务条例》
+衢州市人民代表大会常务委员会 · 索引公布日 2021-10-11，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc0b134d11aa4
+-/
+
+namespace LocalLaw.«浙江省».«衢州市».«衢州市居家养老服务条例».Extra26
+
+/- 原文
+第二十六条　充分利用网格化服务管理手段，发挥联村（社区）服务团队、联户党员、志愿者、物业服务企业的作用，为老年人提供居家养老志愿服务。
+-/
+
+/- 网格化服务管理下的居家养老志愿服务。以网格化服务管理为手段，发挥联村社区服务团队、联户党员、志愿者和物业服务企业的作用。模型表达服务安排所包含的要素。 -/
+def homeCareVolunteerArrangement
+    (gridManagement villageTeam householdPartyMembers volunteers propertyProviders elderlyHomeCare : Bool) : Bool :=
+  gridManagement && villageTeam && householdPartyMembers && volunteers && propertyProviders && elderlyHomeCare
+
+theorem coordination_requires_volunteer_home_care (g t p v h : Bool) :
+    homeCareVolunteerArrangement g t p v h false = false := by
+  simp [homeCareVolunteerArrangement]
+
+example : homeCareVolunteerArrangement true true true true true true = true := rfl
+example : homeCareVolunteerArrangement false true true true true true = false := rfl
+
+end LocalLaw.«浙江省».«衢州市».«衢州市居家养老服务条例».Extra26

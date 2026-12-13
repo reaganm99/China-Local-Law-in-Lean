@@ -30,3 +30,28 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«河北省».«秦皇岛市».«草案征求意见»
+
+
+/- 《秦皇岛市制定地方性法规条例》
+秦皇岛市人民代表大会 · 索引公布日 2024-07-30，施行日 2024-07-30
+https://flk.npc.gov.cn/detail?id=ff8081819150415e019169911bee3e06
+-/
+
+namespace LocalLaw.«河北省».«秦皇岛市».«秦皇岛市制定地方性法规条例».Extra8
+
+/- 原文
+第八条　常务委员会每届任期的第一年编制本届立法规划；每年的第四季度拟订下一年度的立法计划。
+-/
+
+/- 常委会立法工作时间。每届任期第一年编制本届规划，每年第四季度拟订下一年度计划。 -/
+def legislativePlanningSchedule (termYear quarter : Nat) : Bool × Bool :=
+  (termYear == 1, quarter == 4)
+
+theorem firstYearFourthQuarterSchedulesBoth :
+    legislativePlanningSchedule 1 4 = (true, true) := by decide
+
+example : legislativePlanningSchedule 1 3 = (true, false) := by decide
+example : legislativePlanningSchedule 2 4 = (false, true) := by decide
+example : legislativePlanningSchedule 2 3 = (false, false) := by decide
+
+end LocalLaw.«河北省».«秦皇岛市».«秦皇岛市制定地方性法规条例».Extra8

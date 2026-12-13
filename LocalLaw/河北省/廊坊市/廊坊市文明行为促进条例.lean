@@ -72,3 +72,28 @@ example : ¬ AccessibilityUpkeep true true true false := by
   simp [AccessibilityUpkeep]
 
 end LocalLaw.«河北省».«廊坊市».«廊坊市文明行为促进条例»
+
+
+/- 《廊坊市文明行为促进条例》
+廊坊市人民代表大会常务委员会 · 索引公布日 2019-07-25，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016daa6f02a03073
+-/
+
+namespace LocalLaw.«河北省».«廊坊市».«廊坊市文明行为促进条例».Extra33
+
+/- 原文
+第三十三条　在禁止燃放烟花爆竹的时间、地点燃放烟花爆竹的，由公安机关按照相关法律法规的规定处罚。
+-/
+
+/- 禁放情形的行政处罚归属。在禁放时间、地点燃放烟花爆竹，由公安机关依相关法律法规处理。使用已判定属于禁放时间地点的输入。 -/
+inductive FireworksDisposition where
+  | noArticle33Penalty | publicSecurityUnderApplicableLaw
+def article33Disposition (litFireworks atProhibitedTimeAndPlace : Bool) : FireworksDisposition :=
+  if litFireworks && atProhibitedTimeAndPlace then .publicSecurityUnderApplicableLaw
+  else .noArticle33Penalty
+theorem publicSecurityHandlesProhibitedFireworks :
+    article33Disposition true true = .publicSecurityUnderApplicableLaw := rfl
+example : article33Disposition true false = .noArticle33Penalty := rfl
+example : article33Disposition false true = .noArticle33Penalty := rfl
+
+end LocalLaw.«河北省».«廊坊市».«廊坊市文明行为促进条例».Extra33

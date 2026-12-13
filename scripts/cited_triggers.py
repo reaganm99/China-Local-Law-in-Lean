@@ -33,6 +33,30 @@ def select(text):
         r=parse(q)
         if r and x.count(q)==1:return [r[0],q,[*r[1:4],len(r[4])]]
 
+BRANCH_KINDS={'同一地方版本的明示违条条件','同一地方版本的明示违款条件','同一地方版本的明示违项条件'}
+KINDS.update(BRANCH_KINDS)
+BRANCH_OPEN=re.compile(r'违反本(?:条例|办法|规定|规则|实施办法|实施细则|细则)第'+D+r'条(?:第'+D+r'款)?(?:第(?:（'+D+r'）|'+D+r')项)?(?:的?规定)?(?:的)?[，：]')
+def branch_parse(q):
+    match=BRANCH_OPEN.fullmatch(q)
+    if not match:return
+    article,paragraph,item,plain=match.groups()
+    ns=[]
+    for s in (article,paragraph,item or plain):
+        n=number(s) if s else 0
+        if s and (not 0<n<1000 or cn(n)!=s):return
+        ns.append(n)
+    label='同一地方版本的明示违项条件' if ns[2] else '同一地方版本的明示违款条件' if ns[1] else '同一地方版本的明示违条条件'
+    return label,*ns,'同条后文中与本项引用对应的全部附加条件'
+def branch_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    header=re.fullmatch('第'+D+'条',text.split('　',1)[0].strip())
+    if not header:return
+    for sentence in re.split('[。；;]',body):
+        m=BRANCH_OPEN.match(sentence)
+        if not m or m.end()==len(sentence) or body.count(m[0])!=1:continue
+        info=branch_parse(m[0])
+        if info and info[1]<number(header[1]):return [info[0],m[0],list(info[1:4])]
+
 INTRO='''import LocalLaw.CitedTriggers
 
 /- 只核对与本法规同一版本的引条前件。所引条款是否适用、是否违反以及其余前提
@@ -47,7 +71,7 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    label,a,b,c,rest=parse(quote)
+    label,a,b,c,rest=branch_parse(quote) if kind in BRANCH_KINDS else parse(quote)
     version,k=tag.split('_')
     assert kind==label and 0<a<int(k) and re.fullmatch('[0-9a-f]{12}',version)
     return f'''def check_{tag} : Rule :=

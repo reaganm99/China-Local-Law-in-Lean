@@ -42,3 +42,49 @@ example : followSpecificPenalty true false true = true := by decide
 example : followSpecificPenalty false true true = false := by decide
 
 end LocalLaw.«内蒙古自治区».«乌海市».«乌海市地下水保护条例»
+
+
+/- 《乌海市地下水保护条例》
+乌海市人民代表大会常务委员会 · 索引公布日 2026-08-05，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0573abf017fb8
+-/
+
+namespace LocalLaw.«内蒙古自治区».«乌海市».«乌海市地下水保护条例».Extra15
+
+/- 原文
+第十五条　禁止通过渗井、渗坑、天然裂隙、溶洞或者国家禁止的其他方式排放放射性废液。
+-/
+
+/- 以法规规定的方式排放放射性废液。对本条列举以及国家禁止的其他排放方式，禁止以该方式排放放射性废液。 -/
+def dischargeProhibited
+    (radioactiveWastewater listedMethod nationallyProhibitedMethod : Bool) : Bool :=
+  radioactiveWastewater && (listedMethod || nationallyProhibitedMethod)
+
+theorem nationalProhibitionSuffices :
+    dischargeProhibited true false true = true := rfl
+
+example : dischargeProhibited true true false = true := rfl
+example : dischargeProhibited false true true = false := rfl
+
+/- 原文
+第二十三条　饮用水水源一级保护区周边应当设置隔离防护设施，实行封闭式管理。
+取水口和一级保护区应当安装视频监控系统，并实现与供水单位、水行政、生态环境、公安等部门联网。
+-/
+
+/- 饮用水水源一级保护区的封闭管理。一级保护区实行封闭式管理。本模型限于管理义务。 -/
+inductive WaterZone where
+  | primary | secondary | other
+  deriving DecidableEq
+
+def closedManagementRequired (zone : WaterZone) : Bool :=
+  match zone with
+  | .primary => true
+  | _ => false
+
+theorem primaryZoneRequiresClosedManagement :
+    closedManagementRequired .primary = true := rfl
+
+example : closedManagementRequired .primary ≠ false := by decide
+example : closedManagementRequired .secondary = false := rfl
+
+end LocalLaw.«内蒙古自治区».«乌海市».«乌海市地下水保护条例».Extra15

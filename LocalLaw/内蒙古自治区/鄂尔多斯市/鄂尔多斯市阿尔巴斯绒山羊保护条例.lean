@@ -40,3 +40,41 @@ example : applicationSupportRequired true true true = true := by decide
 example : applicationSupportRequired true true false = false := by decide
 
 end LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市阿尔巴斯绒山羊保护条例»
+
+
+/- 《鄂尔多斯市阿尔巴斯绒山羊保护条例》
+鄂尔多斯市人民代表大会常务委员会 · 索引公布日 2024-04-10，施行日 2024-06-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f609315e05128
+-/
+
+namespace LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市阿尔巴斯绒山羊保护条例».Extra3
+
+/- 原文
+第三条　阿尔巴斯绒山羊遗传资源保护和产业发展应当坚持党委领导、政府主导、多元参与、保护优先、高效利用、科技支撑、绿色发展的原则，实现经济效益、社会效益和生态效益的统一。
+-/
+
+/- 治理主体原则。本条关于党委领导、政府主导和多元参与的原则共同适用。 -/
+def followsResourceGovernance (partyLeadership governmentDirection diverseParticipation : Bool) : Bool :=
+  partyLeadership && governmentDirection && diverseParticipation
+
+theorem followsResourceGovernance_requires_partyLeadership (governmentDirection diverseParticipation : Bool) : followsResourceGovernance false governmentDirection diverseParticipation = false := by
+  rfl
+
+example : followsResourceGovernance true true true = true := by decide
+example : followsResourceGovernance false true true = false := by decide
+
+/- 原文
+第六条　市、有关旗区人民政府对在阿尔巴斯绒山羊遗传资源保护、利用中做出显著成绩的单位和个人，按照有关规定给予表彰和奖励。
+-/
+
+/- 表彰奖励。市及有关旗区人民政府按有关规定对保护或利用中成绩显著的单位和个人给予表彰和奖励。 -/
+def qualifiesForRecognition (responsibleGovernment eligibleEntity protectsOrUtilizes notableAchievement meetsRules : Bool) : Bool :=
+  responsibleGovernment && eligibleEntity && protectsOrUtilizes && notableAchievement && meetsRules
+
+theorem qualifiesForRecognition_requires_responsibleGovernment (eligibleEntity protectsOrUtilizes notableAchievement meetsRules : Bool) : qualifiesForRecognition false eligibleEntity protectsOrUtilizes notableAchievement meetsRules = false := by
+  rfl
+
+example : qualifiesForRecognition true true true true true = true := by decide
+example : qualifiesForRecognition true true true false true = false := by decide
+
+end LocalLaw.«内蒙古自治区».«鄂尔多斯市».«鄂尔多斯市阿尔巴斯绒山羊保护条例».Extra3

@@ -716,6 +716,14 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = local_referrals.BASIS_INTRO
     if model is scoped_acts and all(r[2] in scoped_acts.PARTY_KINDS for r in records):
         intro = scoped_acts.PARTY_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.PROCEDURE_KINDS for r in records):
+        intro = meeting_terms.PROCEDURE_INTRO
+    if model is application_routes and all(r[2] in application_routes.DISTRICT_KINDS for r in records):
+        intro = application_routes.DISTRICT_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.LOCAL_LIMIT_KINDS for r in records):
+        intro = meeting_terms.LIMIT_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.SOURCE_KINDS for r in records):
+        intro = local_referrals.SOURCE_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -871,6 +879,16 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = local_definitions.term_list_select(text)
         elif model is assigned_offices and kind in assigned_offices.NAMED_ROLE_KINDS:
             found = assigned_offices.named_stage_select(text)
+        elif model is cited_triggers and kind in cited_triggers.BRANCH_KINDS:
+            found = cited_triggers.branch_select(text)
+        elif model is meeting_terms and kind in meeting_terms.PROCEDURE_KINDS:
+            found = meeting_terms.proc_select(text)
+        elif model is application_routes and kind in application_routes.DISTRICT_KINDS:
+            found = application_routes.district_select(text)
+        elif model is meeting_terms and kind in meeting_terms.LOCAL_LIMIT_KINDS:
+            found = meeting_terms.local_limit_select(text)
+        elif model is local_referrals and kind in local_referrals.SOURCE_KINDS:
+            found = local_referrals.source_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

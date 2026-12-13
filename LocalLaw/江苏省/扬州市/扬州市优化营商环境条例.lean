@@ -47,3 +47,29 @@ example : channelRestrictionViolatesRule 2 false true = true := by decide
 example : channelRestrictionViolatesRule 3 true true = false := by decide
 
 end LocalLaw.«江苏省».«扬州市».«扬州市优化营商环境条例»
+
+
+/- 《扬州市优化营商环境条例》
+扬州市人民代表大会常务委员会 · 索引公布日 2024-12-12，施行日 2025-03-01
+https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901953ad451883fe8
+-/
+
+namespace LocalLaw.«江苏省».«扬州市».«扬州市优化营商环境条例».Extra9
+
+/- 原文
+第九条　规范招商引资行为，积极构建高水平招商引资新模式，建设公开透明的咨询对接平台，打造“投资好地方”招商引资品牌。
+-/
+
+/- 招商引资建设职责。本条要求规范招商行为、构建招商新模式、建设公开透明的咨询对接平台及打造指定品牌。 -/
+def investmentPromotionDutiesMet (regulatedConduct newModel consultationPlatform
+    publicPlatform transparentPlatform designatedBrand : Bool) : Bool :=
+  regulatedConduct && newModel && consultationPlatform && publicPlatform &&
+    transparentPlatform && designatedBrand
+
+theorem investmentPlatformMustBeTransparent :
+    investmentPromotionDutiesMet true true true true false true = false := rfl
+
+example : investmentPromotionDutiesMet true true true true true true = true := rfl
+example : investmentPromotionDutiesMet true true true true true false = false := rfl
+
+end LocalLaw.«江苏省».«扬州市».«扬州市优化营商环境条例».Extra9
