@@ -48,6 +48,43 @@ def select(text):
         q=s+'。'
         r=parse(q)
         if r and x.count(q)==1:return [r[0],q,list(map(len,r[2:]))]
+
+ENACT_LABEL={'standard':'地方制定条款所引依据','circumstance':'地方制定条款中的本地实际'}
+ENACT_KINDS=set(ENACT_LABEL.values())
+KINDS.update(ENACT_KINDS)
+def enact_parse(q):
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if not q.endswith('。') or q.count('。')!=1 or len(q)>475:return
+    if any(p.search(q) for p in (SKIP,FILTER,EXTRA)):return
+    if re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff\[\]{}]|\.mark|PAGE|http|�|[：:;；]|审批流程|医疗技术|生物技术|疫苗|实验|标本|消毒|安检|弹药|恐怖|发射装置|设施装备|化验|试验室|军事|武力|武器|装备|操作|培养|种质|临床|应当|可以|必须|不得|另有|前款|下列|是指|所称|定义为|具体方式|作战|血液|安全防范|防治技术|病虫|微生物|传染|疫情|炸药|药品生产|成分|制作工艺|防御设施|毒剂|种苗|化学品|技术规范|战时|安防|警务|攻击|菌种|检测技术|枪|病原|危险物品|配备|预警技术|预防技术|技术参数',q):return
+    m=re.fullmatch(r'(.+)[，,]((?:特)?(?:制定|制订|修订)本(?:条例|规定|规则|办法|细则|实施细则|实施办法|决定|守则|议事规则|自治条例|规程|准则))。',q)
+    if not m:return
+    scope,action=m.groups()
+    delim=q[m.end(1)]
+    local=re.fullmatch(r'(.+?[，,])(结合|联系|根据)([^，,]{1,60}(?:实际|实际情况|实际需要|具体情况|具体实际|实际和需要|具体实际情况))',scope)
+    source=re.fullmatch(r'((?:为了?.{4,250}[，,])?)(根据|依照|依据|按照|遵照)(.{3,265})',scope)
+    if local:
+        lead,op,left=local.groups()
+        if not re.search('法规|《|条例|法律|依据|制定|为了|^为|有关规定|根据|按照|依照',lead):return
+        mode='circumstance'
+    elif source:
+        lead,op,left=source.groups()
+        if not re.search('法|条例|《|规则|决定|办法|规定|规章',left) or re.search('结合|本地实际|实际情况|联系|本省实际|本市实际|本自治区实际|，为',left):return
+        mode='standard'
+    else:return
+    if not all(balanced(s) for s in (lead,left,action)):return
+    return ENACT_LABEL[mode],mode,lead,op,left,delim,action
+
+def enact_select(text):
+    if not text.startswith('第一条　'):return
+    q=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if '。' not in q:return
+    q=q.partition('。')[0]+'。'
+    r=enact_parse(q)
+    if r:return [r[0],q,list(map(len,r[2:]))]
+
+
 INTRO='''import LocalLaw.BasisActions
 
 /- 按原文确认办理记录是否依据所列授权、事实或规则。外部先核实完整适用条件、例外与办理主体。
@@ -62,7 +99,10 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    typ,mode,lead,op,left,delim,action=parse(quote)
+    typ,mode,lead,op,left,delim,action=enact_parse(quote) if kind in ENACT_KINDS else parse(quote)
+    if kind in ENACT_KINDS:
+        assert lead+op+left+delim+action+'。'==quote
+        lead=lead or '本法规的制定背景与适用版本'
     assert kind==typ
     a,b=('beyondRemit','pending') if mode=='authorization' else ('recorded','recorded')
     c,d=('differentFacts','pending') if mode=='circumstance' else ('recorded','recorded')

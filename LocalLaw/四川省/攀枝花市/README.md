@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **9 件**。其中 9 件合计 **389 条**，0 件条数待核。已开始 9 件，含 352 条规则和 9 条施行日。
+候选 **9 件**。其中 9 件合计 **389 条**，0 件条数待核。已开始 9 件，含 372 条规则和 9 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,159 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [四川攀枝花苏铁国家级自然保护区条例](https://flk.npc.gov.cn/detail?id=ff80818191d616940191df04759f1d4a)
+
+索引公布日 2024-08-01，施行日 2024-10-01。
+
+> 第十二条　市人民政府自然资源主管部门以自然保护区为独立登记单元开展自然资源统一确权登记，依法界定各类自然资源资产产权主体。
+
+[第 12 条 · 自然资源统一确权登记 · 查看 Lean 形式化](四川攀枝花苏铁国家级自然保护区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自然资源统一确权登记。市人民政府自然资源主管部门以保护区为独立登记单元开展自然资源统一确权登记。 -/
+def ReserveRegistrationCompliance (cityResourcesDepartment : Bool) (independentReserveUnit : Bool) : Bool :=
+  cityResourcesDepartment && independentReserveUnit
+
+theorem reserveRegistrationComplianceBoundary : ReserveRegistrationCompliance true false = false := by decide
+
+example : ReserveRegistrationCompliance true false = false := by decide
+example : ReserveRegistrationCompliance true true = true := by decide
+```
+
+</details>
+
+> 第十四条　自然保护区分为核心保护区和一般控制区，实行分区管控。
+
+[第 14 条 · 保护区分区 · 查看 Lean 形式化](四川攀枝花苏铁国家级自然保护区条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护区分区。自然保护区划分核心保护区和一般控制区，按分区管控。 -/
+inductive ReserveZone where
+  | core
+  | general
+  deriving DecidableEq
+
+inductive ReserveControl where
+  | coreProtection
+  | generalControl
+  deriving DecidableEq
+
+def reserveControl : ReserveZone → ReserveControl
+  | .core => .coreProtection
+  | .general => .generalControl
+
+theorem coreAndGeneralControlDiffer :
+    reserveControl .core ≠ reserveControl .general := by decide
+
+example : reserveControl .core = .coreProtection := by decide
+example : reserveControl .general ≠ .coreProtection := by decide
+```
+
+</details>
+
+> 第十五条　核心保护区内禁止人为活动，但符合法律法规，坚持自然生态原则，确保主要保护对象和生态环境不受损害的下列活动除外：
+> （一）管护巡护、保护执法、调查监测、防灾减灾、应急救援等活动；
+> （二）因有害生物防治、外来物种入侵等特殊情况，开展病害动植物清理等活动；
+> （三）经批准的科学研究观测、调查活动；
+> （四）自然保护区设立之前已有的民生基础设施和其他线性基础设施的运行维护；
+> （五）法律、法规允许的其他活动。
+
+[第 15 条 · 核心保护区第三项科研例外 · 查看 Lean 形式化](四川攀枝花苏铁国家级自然保护区条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 核心保护区第三项科研例外。科研观测、调查适用例外须经批准、符合法律法规、坚持自然生态原则并确保主要保护对象和生态环境不受损害。 -/
+def CoreResearchException (approved : Bool) (lawful : Bool) (ecologicalPrinciples : Bool) (protectsObjects : Bool) (protectsEnvironment : Bool) : Bool :=
+  approved && lawful && ecologicalPrinciples && protectsObjects && protectsEnvironment
+
+theorem coreResearchExceptionBoundary : CoreResearchException true true true true false = false := by decide
+
+example : CoreResearchException true true true true false = false := by decide
+example : CoreResearchException true true true true true = true := by decide
+```
+
+</details>
+
+> 第十六条　一般控制区内禁止开发性、生产性建设活动，但对生态功能不造成破坏的下列有限人为活动除外：
+> （一）核心保护区允许开展的活动；
+> （二）保护站点、巡护路网、防火通道和隔离带、森林消防水池等保护基础设施建设；
+> （三）为改善森林结构，开展的与自然保护区保护目标一致的森林抚育活动；
+> （四）自然教育、生态旅游、生态体验、文化展示等活动及其配套的基础设施建设；
+> （五）法律、法规允许的其他活动。
+
+[第 16 条 · 一般控制区第四项有限人为活动 · 查看 Lean 形式化](四川攀枝花苏铁国家级自然保护区条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般控制区第四项有限人为活动。本项所列活动及配套建设须以不破坏生态功能为例外条件。 -/
+def GeneralEducationTourismException (listedActivityOrSupport : Bool) (damagesEcologicalFunction : Bool) : Bool :=
+  listedActivityOrSupport && !damagesEcologicalFunction
+
+theorem generalEducationTourismExceptionBoundary : GeneralEducationTourismException true true = false := by decide
+
+example : GeneralEducationTourismException true true = false := by decide
+example : GeneralEducationTourismException true false = true := by decide
+```
+
+</details>
+
+> 第十七条　自然保护区内禁止从事下列活动：
+> （一）砍伐、放牧、狩猎、捕捞、采药、开垦、烧荒、开矿、采石、挖沙等活动，法律、行政法规另有规定的除外；
+> （二）新建、扩建坟墓；
+> （三）未取得采集证或者未按照采集证的规定在自然保护区内采集攀枝花苏铁、云南梧桐等国家重点保护野生植物；
+> （四）擅自移动或者破坏自然保护区界标；
+> （五）擅自移动或者破坏自然保护区安全隔离设施、标识牌、监控系统、监测设备、供水供电等保护设施和保护标志；
+> （六）其他法律、法规禁止的行为。
+
+[第 17 条 · 第二项坟墓建设禁令 · 查看 Lean 形式化](四川攀枝花苏铁国家级自然保护区条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项坟墓建设禁令。自然保护区内禁止新建或者扩建坟墓。 -/
+def GraveConstructionProhibition (inReserve : Bool) (newGrave : Bool) (expanding : Bool) : Bool :=
+  inReserve && (newGrave || expanding)
+
+theorem graveConstructionProhibitionBoundary : GraveConstructionProhibition true false true = true := by decide
+
+example : GraveConstructionProhibition true false true = true := by decide
+example : GraveConstructionProhibition false false true = false := by decide
+```
+
+</details>
+
+> 第二十七条　本条例自2024年10月1日起施行。
+
+[第 27 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20241001 day
+
+theorem boundary : ¬ started 20240930 ∧ started 20241001 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
 
 ### [攀枝花市地方立法条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612823bc8665de)
 
@@ -115,6 +268,56 @@ theorem disposalIntakeProhibitedRule (industrial domestic : Bool) :
 
 example : disposalIntakeProhibited false false true = true := by decide
 example : disposalIntakeProhibited false false false = false := by decide
+```
+
+</details>
+
+### [攀枝花市城市绿化条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828ccd96b9a)
+
+索引公布日 2017-12-05，施行日 2018-03-01。
+
+> 第十八条　城市建成区内，除绿化用地外的其他空置土地，因特殊情况暂不开发使用的，鼓励土地使用权人进行临时绿化。
+
+[第 18 条 · 临时绿化的鼓励条件 · 查看 Lean 形式化](攀枝花市城市绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时绿化的鼓励条件。城市建成区内除绿化用地外的空置土地因特殊情况暂不开发使用时，鼓励土地使用权人开展临时绿化。 -/
+def TemporaryGreeningEncouraged (rightHolder : Bool) (builtUp : Bool) (vacant : Bool) (greeningLand : Bool) (specialTemporaryNonUse : Bool) : Bool :=
+  rightHolder && builtUp && vacant && !greeningLand && specialTemporaryNonUse
+
+theorem temporaryGreeningEncouragedBoundary : TemporaryGreeningEncouraged true true true true true = false := by decide
+
+example : TemporaryGreeningEncouraged true true true true true = false := by decide
+example : TemporaryGreeningEncouraged true true true false true = true := by decide
+```
+
+</details>
+
+> 第二十八条　违反本条例第十六条第二款、第三款规定，由城市绿化主管部门责令限期补报或者改正；逾期未完成的，按照下列规定处罚：
+> （一）建设单位未按规定报送绿化工程竣工验收资料的，处五千元以上二万元以下罚款；
+> （二）建设单位未在建设项目的显著位置公示绿地平面图的，处五千元以上二万元以下罚款。
+
+[第 28 条 · 第一项竣工验收资料罚款 · 查看 Lean 形式化](攀枝花市城市绿化条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项竣工验收资料罚款。建设单位未按规定报送竣工验收资料，经责令限期补报后逾期未完成的，处五千元以上二万元以下罚款。 -/
+def acceptanceFineInRange (reportMissing ordered overdueIncomplete : Bool)
+    (yuan : Nat) : Bool :=
+  reportMissing && ordered && overdueIncomplete && decide (5000 ≤ yuan ∧ yuan ≤ 20000)
+
+theorem acceptanceFineEndpoints :
+    acceptanceFineInRange true true true 5000 = true ∧
+    acceptanceFineInRange true true true 20000 = true := by decide
+
+example : acceptanceFineInRange true true true 10000 = true := by decide
+example : acceptanceFineInRange true true true 20001 = false := by decide
+example : acceptanceFineInRange true true false 10000 = false := by decide
 ```
 
 </details>
@@ -236,6 +439,290 @@ theorem projectPlanningPrinciplesRule (genuineNeed ecologicalSafety : Bool) :
 
 example : projectPlanningPrinciples true true true = true := by decide
 example : projectPlanningPrinciples true true false = false := by decide
+```
+
+</details>
+
+### [攀枝花市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0423dbe1651a0)
+
+索引公布日 2026-08-03，施行日 2026-08-15。
+
+> 第八条　维护公共秩序，遵守下列行为规范：
+> （一）在公共场所着装得体，言行举止文明；
+> （二）不在图书馆、纪念馆、博物馆、影剧院、医院、学校等公共场所和公共交通工具内高声喧哗，使用电话和其他电子设备不影响他人；
+> （三）等候服务依次排队，不插队不拥挤，礼让老、弱、病、残、孕和携带婴幼儿等需要帮助的人员，保持公共场所社交距离；
+> （四）开展露天演唱、广场舞等娱乐、健身、宣传活动时遵守噪声污染防治相关规定，合理选择场地、时间，控制音量，不干扰他人正常生活、工作和学习；不在城市市区噪声敏感建筑物集中区域进行高声喧闹等产生社会生活噪声污染的活动；
+> （五）不从建（构）筑物内向外抛掷物品，不在建（构）筑物无安全防护的空间悬挂或者搁置危及他人安全的物品；
+> （六）不在城区道路、交通路口向过往车辆或者行人发放传单、卡片等宣传品；
+> （七）按照规定饲养宠物，不虐待、遗弃宠物；饲养犬只的，应当按照规定接种狂犬病疫苗；携带犬只出户的，应当按照规定佩戴犬牌、拴挂犬只免疫标志并采取系犬绳等措施，防止犬只伤人、疫病传播；
+> （八）观看演出、赛事、展览及参加其他群众性活动时遵守活动规定，服从现场管理；
+> （九）发生突发事件，服从现场指挥，不聚集、不围观，配合应急处置，如实报告情况，不造谣、不信谣、不传谣；
+> （十）不躺卧公共凳椅，不占用无障碍设施，不占用应急疏散通道和安全出口；
+> （十一）不侵占、挪用或者故意损毁道路交通、文化体育、环境卫生、园林景观等公共设施；
+> （十二）其他维护公共秩序的文明行为规范。
+
+[第 8 条 · 第八项群众性活动现场规范 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第八项群众性活动现场规范。参加群众性活动应同时遵守活动规定与服从现场管理。 -/
+def EventCompliance (rules : Bool) (management : Bool) : Bool :=
+  rules && management
+
+theorem eventComplianceBoundary : EventCompliance true false = false := by decide
+
+example : EventCompliance true false = false := by decide
+example : EventCompliance true true = true := by decide
+```
+
+</details>
+
+> 第九条　维护公共卫生，遵守下列行为规范：
+> （一）不随地吐痰、吐口香糖、便溺，不乱倒污水，不随意丢弃纸屑、塑料袋、烟蒂、病死动物等废弃物，分类收集、定点投放生活垃圾；
+> （二）按照规定携带宠物外出，管理宠物不随处便溺，携带清洁用具及时清除宠物排泄物；
+> （三）在公共场所咳嗽、打喷嚏时遮掩口鼻并主动避让他人，患有传染性呼吸道疾病时佩戴口罩，履行传染病防治义务，主动配合防治工作，如实提供有关情况；
+> （四）不在禁止吸烟的场所吸烟或者使用产生烟雾的香烟替代品；
+> （五）文明如厕，自觉维护公共厕所清洁卫生；
+> （六）不在城镇道路、建（构）筑物、树木及其他设施设备上乱涂、乱画、乱刻或者擅自贴印、喷涂广告和挂置宣传物品；
+> （七）其他维护公共卫生的文明行为规范。
+
+[第 9 条 · 第四项禁烟场所规定 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项禁烟场所规定。禁烟场所内不得吸烟或者使用产生烟雾的香烟替代品。 -/
+def SmokingVenueProhibition (venue : Bool) (smoking : Bool) (smokySubstitute : Bool) : Bool :=
+  venue && (smoking || smokySubstitute)
+
+theorem smokingVenueProhibitionBoundary : SmokingVenueProhibition true false true = true := by decide
+
+example : SmokingVenueProhibition true false true = true := by decide
+example : SmokingVenueProhibition false true false = false := by decide
+```
+
+</details>
+
+> 第十一条　文明出行，遵守下列行为规范：
+> （一）遵守交通规则，按照交通信号灯指示和道路标志、标线通行；
+> （二）驾驶机动车行经交通路口、人行横道或者积水、泥泞、易产生扬尘的道路时，应当减速慢行，避让行人或者非机动车驾驶人；主动避让执行紧急任务的警车、消防车、救护车、工程救险车等特种车辆和校车，遇前方车辆排队等候或者缓慢行驶时不穿插等候车辆，规范使用灯光和喇叭；
+> （三）驾驶非机动车遵守有关交通安全的规定，驾乘电动自行车按照规定佩戴安全头盔，靠车行道的右侧行驶；
+> （四）行人在人行道内行走，通过路口或者横过公路，走人行横道、过街天桥、地下通道等过街设施，不跨越道路隔离设施；
+> （五）规范有序停放车辆，不占用人行道、盲道、应急车道、消防通道和无障碍停车位，不持续占用公共免费停车泊位和住宅小区等物业管理区域停放车辆，不随意停车上下人，不在公交站点违规停车，不在公共充电桩的充电位置停放燃油汽车或者非充电时停放新能源汽车；
+> （六）驾乘车辆时不向车外抛物、吐痰；
+> （七）乘坐公共交通工具时，依次候车，先下后上，不得干扰驾驶员安全驾驶，不食用有刺激性气味的食物，主动为老、弱、病、残、孕和携带婴幼儿等需要帮助的乘客让座；
+> （八）爱护共享交通工具，规范有序使用和停放；
+> （九）从事快递、外卖行业的人员，不随意堆放分拣快递、外卖等物品影响车辆、行人通行；
+> （十）其他维护道路交通文明的行为规范。
+
+[第 11 条 · 第九项快递外卖堆放分拣 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第九项快递外卖堆放分拣。从业人员随意堆放分拣物品并影响车辆或行人通行时触发禁止。 -/
+def DeliveryObstruction (worker : Bool) (arbitraryBlocks : Bool) (vehicle : Bool) (pedestrian : Bool) : Bool :=
+  worker && arbitraryBlocks && (vehicle || pedestrian)
+
+theorem deliveryObstructionBoundary : DeliveryObstruction true true false true = true := by decide
+
+example : DeliveryObstruction true true false true = true := by decide
+example : DeliveryObstruction true true false false = false := by decide
+```
+
+</details>
+
+> 第十四条　维护社区文明，遵守下列行为规范：
+> （一）邻里间和睦共处、互帮互助，尊重他人隐私和生活方式，不干扰他人正常生活，依法依规化解矛盾纠纷，自觉遵守居民公约；
+> （二）不违规搭建建（构）筑物，不私拉电线、缆线、管线，不在公共楼道、小区及周边绿地等公共区域堆放杂物或者停放车辆，不在公共设施上晾晒物品，不占用采光井、管道井；
+> （三）不在公共门厅、疏散走道、楼梯间、安全出口停放电动自行车或者为电动自行车充电，不用电梯轿厢运载电动自行车；
+> （四）合理、安全使用社区公共空间和公共设施设备；
+> （五）停车不堵塞消防车通道，不妨碍道路通行；
+> （六）不以设置地锁、地桩等形式抢占公共停车位，不私设电动车辆充电设施设备；
+> （七）不擅自改变住宅、车库、绿地或者其他附属设施的使用性质；
+> （八）操办丧葬活动不妨害社会公共秩序，不侵犯他人合法权益，不在城镇道路、居民区和其他公共区域焚烧、抛撒丧葬祭奠物品；
+> （九）房屋装修按照规定控制噪声、粉尘以及施工时间，不影响小区环境和他人生活、学习，按照规定堆放、处置装修垃圾；
+> （十）在室内使用电器、乐器或者进行其他娱乐、体育锻炼等活动的，应当控制音量或者采取其他有效措施，不得制造噪声干扰他人正常生活；
+> （十一）其他维护社区文明的行为规范。
+
+[第 14 条 · 第六项公共停车位 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第六项公共停车位。不得使用地锁或地桩抢占公共停车位。 -/
+def PublicParkingOccupation (publicSpace : Bool) (seizing : Bool) (lock : Bool) (bollard : Bool) : Bool :=
+  publicSpace && seizing && (lock || bollard)
+
+theorem publicParkingOccupationBoundary : PublicParkingOccupation true true false true = true := by decide
+
+example : PublicParkingOccupation true true false true = true := by decide
+example : PublicParkingOccupation false true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　维护网络文明，遵守下列行为规范：
+> （一）文明互动，理性表达；
+> （二）尊重他人合法权益，保护公民个人信息，拒绝网络暴力；
+> （三）不编造、发布和传播虚假、低俗、淫秽、暴力、恐怖等信息，抵制网络谣言和不良信息；
+> （四）不参与涉及色情、赌博、暴力的网络游戏；
+> （五）其他维护网络文明的行为规范。
+
+[第 17 条 · 第三项虚假信息传播 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项虚假信息传播。不得编造、发布或传播虚假信息。 -/
+def FalseInformationProhibition (falseInfo : Bool) (fabricating : Bool) (publishing : Bool) (spreading : Bool) : Bool :=
+  falseInfo && (fabricating || publishing || spreading)
+
+theorem falseInformationProhibitionBoundary : FalseInformationProhibition true false false true = true := by decide
+
+example : FalseInformationProhibition true false false true = true := by decide
+example : FalseInformationProhibition true false false false = false := by decide
+```
+
+</details>
+
+> 第十八条　文明就医，尊重医务人员，配合诊疗，不影响医疗机构正常秩序；通过合法途径处理医疗纠纷，依法维权、文明维权。
+
+[第 18 条 · 医疗纠纷处理途径 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L121)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 医疗纠纷处理途径。处理医疗纠纷应通过合法途径。 -/
+def MedicalDisputeChannelViolation (medicalDispute : Bool) (lawfulChannel : Bool) : Bool :=
+  medicalDispute && !lawfulChannel
+
+theorem medicalDisputeChannelViolationBoundary : MedicalDisputeChannelViolation true false = true := by decide
+
+example : MedicalDisputeChannelViolation true false = true := by decide
+example : MedicalDisputeChannelViolation true true = false := by decide
+```
+
+</details>
+
+> 第十九条　学校、家庭、社会加强文明礼仪教育，传承弘扬中华优秀传统文化，尊师重教，尊重爱护学生。
+
+[第 19 条 · 文明礼仪教育主体 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L134)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文明礼仪教育主体。学校、家庭和社会分别属于加强文明礼仪教育的主体。 -/
+def EtiquetteEducationActor (school : Bool) (family : Bool) (society : Bool) : Bool :=
+  school || family || society
+
+theorem etiquetteEducationActorBoundary : EtiquetteEducationActor false true false = true := by decide
+
+example : EtiquetteEducationActor false true false = true := by decide
+example : EtiquetteEducationActor false false false = false := by decide
+```
+
+</details>
+
+> 第二十条　加强森林草原资源的保护，严格遵守森林草原防灭火法律法规和省、市、县（区）人民政府发布的命令、规定，不在森林草原防火期内违反规定野外用火。
+
+[第 20 条 · 森林草原防火期野外用火 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L147)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 森林草原防火期野外用火。在森林草原防火期内违反规定野外用火适用本条的野外用火禁止。 -/
+def FirePeriodViolation (firePeriod : Bool) (outdoorFire : Bool) (violatesRules : Bool) : Bool :=
+  firePeriod && outdoorFire && violatesRules
+
+theorem firePeriodViolationBoundary : FirePeriodViolation true true false = false := by decide
+
+example : FirePeriodViolation true true false = false := by decide
+example : FirePeriodViolation true true true = true := by decide
+```
+
+</details>
+
+> 第二十一条　接受国防教育，增强国防意识，保护国防设施。关怀、尊重军人军属，自觉遵守、执行军人军属优待规定。
+
+[第 21 条 · 军人军属优待规定 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L160)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 军人军属优待规定。对适用的优待规定应当遵守并执行。 -/
+def MilitaryFamilyPreferenceViolation (applicable : Bool) (observes : Bool) (implements : Bool) : Bool :=
+  applicable && !(observes && implements)
+
+theorem militaryFamilyPreferenceViolationBoundary : MilitaryFamilyPreferenceViolation true true false = true := by decide
+
+example : MilitaryFamilyPreferenceViolation true true false = true := by decide
+example : MilitaryFamilyPreferenceViolation true true true = false := by decide
+```
+
+</details>
+
+> 第二十二条　自觉维护民族团结，尊重民族风俗习惯。
+
+[第 22 条 · 民族团结与民族风俗 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L173)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民族团结与民族风俗。本条要求维护民族团结并尊重民族风俗习惯。 -/
+def EthnicSolidarityCompliance (solidarity : Bool) (respectsCustoms : Bool) : Bool :=
+  solidarity && respectsCustoms
+
+theorem ethnicSolidarityComplianceBoundary : EthnicSolidarityCompliance true false = false := by decide
+
+example : EthnicSolidarityCompliance true false = false := by decide
+example : EthnicSolidarityCompliance true true = true := by decide
+```
+
+</details>
+
+> 第二十三条　倡导和鼓励下列行为：
+> （一）符合条件的社会组织，依法对污染观音岩引水工程、晃桥水库等水源保护区环境、破坏水源保护区生态，损害社会公共利益的行为提起诉讼；
+> （二）树立良好的饮食风尚，倡导聚餐使用公筷公勺；
+> （三）在公共场所保持社交距离，科学佩戴口罩；
+> （四）坚持低碳、绿色生活方式，合理使用免费提供的公共产品和服务；
+> （五）选择鲜花祭祀、植树祭祀、网上祭祀等文明祭祀方式，减少森林草原火灾隐患；
+> （六）主动参与赈灾捐赠、扶贫、助残、救孤、济困以及助老、助学、助医等公益活动，为社会弱势群体提供帮助；
+> （七）实施与自身能力相符的见义勇为；
+> （八）注册成为志愿者，参加志愿服务活动和依法成立志愿服务组织；
+> （九）无偿献血和自愿捐献造血干细胞、器官（组织）及遗体；
+> （十）为需要急救的人员拨打急救电话，具备急救技能的人员对需要急救的人员实施紧急现场救护；
+> （十一）利用适宜场所、设施设立爱心服务点，为环卫工人等需要帮助的人员提供便利服务；
+> （十二）为老年人、残疾人提供优先、优惠和无障碍服务；
+> （十三）有条件的沿街单位向社会开放停车位和厕所；
+> （十四）符合条件的社会组织、公民依法设立犬只等动物收容场所；
+> （十五）增强城市主人翁意识和开放包容意识，自觉维护攀枝花文明形象。
+
+[第 23 条 · 第一项水源保护公益诉讼倡导 · 查看 Lean 形式化](攀枝花市文明行为促进条例.lean#L186)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项水源保护公益诉讼倡导。符合条件的社会组织可以被倡导依法就水源保护区环境污染或生态破坏且损害社会公共利益的行为提起诉讼。 -/
+def WaterPublicInterestSuit (eligible : Bool) (lawful : Bool) (pollution : Bool) (ecologicalDamage : Bool) (publicHarm : Bool) : Bool :=
+  eligible && lawful && (pollution || ecologicalDamage) && publicHarm
+
+theorem waterPublicInterestSuitBoundary : WaterPublicInterestSuit true true true false false = false := by decide
+
+example : WaterPublicInterestSuit true true true false false = false := by decide
+example : WaterPublicInterestSuit true true false true true = true := by decide
 ```
 
 </details>
@@ -455,43 +942,18 @@ example : projectProcedureSatisfied false true true false true = false := by dec
 
 </details>
 
-### [四川攀枝花苏铁国家级自然保护区条例](https://flk.npc.gov.cn/detail?id=ff80818191d616940191df04759f1d4a)
-
-索引公布日 2024-08-01。
-
-> 第二十七条　本条例自2024年10月1日起施行。
-
-[第 27 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20241001 day
-
-theorem boundary : ¬ started 20240930 ∧ started 20241001 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [攀枝花市地方立法条例](原文/攀枝花市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612823bc8665de) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L57) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 7 条 · 并列行为核对](条文补录2301.lean#L26) · [第 8 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 9 条 · 主体许可行为](条文补录901.lean#L12) · [第 10 条 · 直接负责事项](条文补录801.lean#L11) · [第 11 条 · 明确事项核对](条文补录3001.lean#L12) · [第 12 条 · 制定编制主体](条文补录2201.lean#L12) · [第 13 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 14 条 · 办理管理主体](条文补录2201.lean#L25) · [第 15 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 16 条 · 列举情形之一](条文补录301.lean#L14) · [第 17 条 · 条件义务](条文补录401.lean#L41) · [第 18 条 · 适用语境与履行义务](条文补录14803.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L54) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 21 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 26 条 · 并列行为核对](条文补录2301.lean#L40) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 28 条 · 指定事件之后的办理记录](条文补录14801.lean#L10) · [第 29 条 · 条件义务](条文补录401.lean#L67) · [第 30 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 31 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 33 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 35 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 37 条 · 条件义务](条文补录401.lean#L80) · [第 38 条 · 阶段义务](条文补录501.lean#L28) · [第 39 条 · 报告报送要求](条文补录2401.lean#L11) · [40](攀枝花市地方立法条例.lean#L13) · [第 41 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 42 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 43 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 44 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 45 条 · 指定事件之后的办理记录](条文补录14801.lean#L26) · [第 46 条 · 日数余量](条文补录001.lean#L14) · [第 47 条 · 条件义务](条文补录401.lean#L93) · [第 48 条 · 指定事件之后的办理记录](条文补录13601.lean#L26) · [第 51 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 52 条 · 主体许可行为](条文补录901.lean#L25) · [第 53 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 55 条 · 同句分段核对可选行为与可选行为](条文补录14802.lean#L12) · [第 56 条 · 日数余量](条文补录001.lean#L29) · [第 57 条 · 主体许可行为](条文补录901.lean#L38) · [第 58 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 59 条 · 条件许可行为](条文补录901.lean#L51) · [第 60 条 · 同句分段核对义务与可选行为](条文补录14802.lean#L30) · [第 61 条 · 施行日](条文补录14201.lean#L28) |
+| [四川攀枝花苏铁国家级自然保护区条例](原文/四川攀枝花苏铁国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d616940191df04759f1d4a) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 5 条 · 鼓励事项](条文补录1501.lean#L12) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 7 条 · 并列义务](条文补录401.lean#L15) · [第 8 条 · 政策表述与资格](条文补录1901.lean#L13) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L38) · [12](四川攀枝花苏铁国家级自然保护区条例.lean#L11) · [第 13 条 · 并列行为核对](条文补录2301.lean#L12) · [14](四川攀枝花苏铁国家级自然保护区条例.lean#L24) · [15](四川攀枝花苏铁国家级自然保护区条例.lean#L49) · [16](四川攀枝花苏铁国家级自然保护区条例.lean#L67) · [17](四川攀枝花苏铁国家级自然保护区条例.lean#L85) · [第 18 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 义务](行为规范001.lean#L42) · [第 20 条 · 可选行为记录](条文补录9901.lean#L12) · [第 21 条 · 义务](行为规范001.lean#L46) · [第 22 条 · 义务](行为规范001.lean#L50) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 24 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 25 条 · 法律法规转致](条文补录1001.lean#L13) · [第 26 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [27](施行日期.lean#L1) |
+| [攀枝花市地方立法条例](原文/攀枝花市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612823bc8665de) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L57) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 7 条 · 并列行为核对](条文补录2301.lean#L26) · [第 8 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 9 条 · 主体许可行为](条文补录901.lean#L12) · [第 10 条 · 直接负责事项](条文补录801.lean#L11) · [第 11 条 · 明确事项核对](条文补录3001.lean#L12) · [第 12 条 · 制定编制主体](条文补录2201.lean#L12) · [第 13 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 14 条 · 办理管理主体](条文补录2201.lean#L25) · [第 15 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 16 条 · 列举情形之一](条文补录301.lean#L14) · [第 17 条 · 条件义务](条文补录401.lean#L41) · [第 18 条 · 适用语境与履行义务](条文补录14803.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L54) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 21 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 24 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 26 条 · 并列行为核对](条文补录2301.lean#L40) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 28 条 · 指定事件之后的办理记录](条文补录14801.lean#L10) · [第 29 条 · 条件义务](条文补录401.lean#L67) · [第 30 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 31 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 33 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 34 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 35 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 37 条 · 条件义务](条文补录401.lean#L80) · [第 38 条 · 阶段义务](条文补录501.lean#L28) · [第 39 条 · 报告报送要求](条文补录2401.lean#L11) · [40](攀枝花市地方立法条例.lean#L13) · [第 41 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 42 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 43 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 44 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 45 条 · 指定事件之后的办理记录](条文补录14801.lean#L26) · [第 46 条 · 日数余量](条文补录001.lean#L14) · [第 47 条 · 条件义务](条文补录401.lean#L93) · [第 48 条 · 指定事件之后的办理记录](条文补录13601.lean#L26) · [第 51 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 52 条 · 主体许可行为](条文补录901.lean#L25) · [第 53 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 55 条 · 同句分段核对可选行为与可选行为](条文补录14802.lean#L12) · [第 56 条 · 日数余量](条文补录001.lean#L29) · [第 57 条 · 主体许可行为](条文补录901.lean#L38) · [第 58 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 59 条 · 条件许可行为](条文补录901.lean#L51) · [第 60 条 · 同句分段核对义务与可选行为](条文补录14802.lean#L30) · [第 61 条 · 施行日](条文补录14201.lean#L28) |
 | [攀枝花市城市市容和环境卫生管理条例](原文/攀枝花市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0423da4dd5e16) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [4](攀枝花市城市市容和环境卫生管理条例.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 8 条 · 并列三项任务](条文补录1101.lean#L13) · [第 9 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 10 条 · 标准规范核对](条文补录1401.lean#L26) · [第 11 条 · 分项义务](条文补录301.lean#L35) · [第 12 条 · 条件义务](条文补录401.lean#L106) · [第 13 条 · 禁止](行为规范001.lean#L64) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 15 条 · 禁止](行为规范001.lean#L68) · [第 16 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 17 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 19 条 · 义务](行为规范001.lean#L72) · [第 20 条 · 并列行为核对](条文补录2301.lean#L54) · [21](攀枝花市城市市容和环境卫生管理条例.lean#L26) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 禁止行为](条文补录001.lean#L43) · [第 25 条 · 并列行为核对](条文补录2301.lean#L82) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 27 条 · 并列两项任务](条文补录1101.lean#L26) · [第 28 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 29 条 · 义务](行为规范001.lean#L76) · [第 30 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 32 条 · 直接负责事项](条文补录801.lean#L26) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 35 条 · 义务](行为规范001.lean#L80) · [第 36 条 · 禁止](行为规范001.lean#L84) · [第 37 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [38](攀枝花市城市市容和环境卫生管理条例.lean#L47) · [第 39 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 40 条 · 主体许可行为](条文补录901.lean#L64) · [第 41 条 · 并列两项任务](条文补录1101.lean#L39) · [第 42 条 · 责任转致核对](条文补录3301.lean#L26) · [第 43 条 · 罚款区间](条文补录001.lean#L64) · [第 44 条 · 罚款区间](条文补录001.lean#L87) · [第 45 条 · 罚款区间](数值规则.lean#L11) · [第 46 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 47 条 · 施行日](条文补录14201.lean#L45) |
+| [攀枝花市城市绿化条例](原文/攀枝花市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828ccd96b9a) | 36 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L91) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 主体许可行为](条文补录901.lean#L77) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L95) · [第 9 条 · 条件义务](条文补录401.lean#L119) · [第 10 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 11 条 · 比例下限](条文补录101.lean#L13) · [第 12 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 14 条 · 比例下限](条文补录101.lean#L32) · [第 15 条 · 条件义务](条文补录401.lean#L132) · [第 16 条 · 日数余量](条文补录001.lean#L102) · [第 17 条 · 数量下限](条文补录101.lean#L46) · [18](攀枝花市城市绿化条例.lean#L11) · [第 19 条 · 义务](行为规范001.lean#L99) · [第 20 条 · 义务](行为规范001.lean#L103) · [第 21 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 22 条 · 列举情形之一](条文补录301.lean#L56) · [第 23 条 · 普遍禁止](条文补录701.lean#L14) · [第 24 条 · 数量上限](条文补录101.lean#L59) · [第 25 条 · 任一情形](条文补录001.lean#L117) · [第 26 条 · 禁止行为](条文补录001.lean#L133) · [第 27 条 · 罚款区间](条文补录001.lean#L158) · [28](攀枝花市城市绿化条例.lean#L24) · [第 29 条 · 罚款区间](数值规则.lean#L24) · [第 30 条 · 倍数罚款](条文补录101.lean#L73) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 32 条 · 罚款区间](条文补录001.lean#L171) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录15001.lean#L12) · [第 36 条 · 施行日](条文补录001.lean#L188) |
 | [攀枝花市安宁河流域保护条例](原文/攀枝花市安宁河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba420dc018ba78d78680b19) | 70 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 4 条 · 职责分工事项](条文补录801.lean#L56) · [第 5 条 · 义务](行为规范001.lean#L110) · [6](攀枝花市安宁河流域保护条例.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L114) · [第 8 条 · 义务](行为规范001.lean#L118) · [第 9 条 · 义务](行为规范001.lean#L122) · [第 10 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 11 条 · 周期办理](条文补录1201.lean#L26) · [第 12 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 13 条 · 条件禁止](条文补录401.lean#L145) · [第 14 条 · 分句条件义务](条文补录601.lean#L40) · [第 15 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 16 条 · 会同办理](条文补录1201.lean#L39) · [第 17 条 · 阶段义务](条文补录501.lean#L41) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 19 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 20 条 · 义务](行为规范001.lean#L126) · [第 21 条 · 分项禁止](条文补录301.lean#L75) · [第 22 条 · 义务](行为规范001.lean#L130) · [第 23 条 · 义务](行为规范001.lean#L134) · [第 24 条 · 义务](行为规范001.lean#L138) · [第 25 条 · 义务](行为规范001.lean#L142) · [26](攀枝花市安宁河流域保护条例.lean#L31) · [第 27 条 · 分句条件义务](条文补录601.lean#L53) · [第 28 条 · 义务](行为规范001.lean#L146) · [第 29 条 · 义务](行为规范001.lean#L150) · [第 30 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 31 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 32 条 · 义务](行为规范001.lean#L154) · [第 33 条 · 义务](行为规范001.lean#L158) · [34](攀枝花市安宁河流域保护条例.lean#L46) · [35](攀枝花市安宁河流域保护条例.lean#L63) · [第 36 条 · 义务](行为规范001.lean#L162) · [第 37 条 · 义务](行为规范001.lean#L166) · [第 38 条 · 加强工作](条文补录1701.lean#L25) · [39](攀枝花市安宁河流域保护条例.lean#L78) · [第 40 条 · 义务](行为规范001.lean#L170) · [第 41 条 · 明确事项核对](条文补录3001.lean#L25) · [第 42 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 43 条 · 义务](行为规范001.lean#L174) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 45 条 · 义务](行为规范001.lean#L178) · [第 46 条 · 义务](行为规范001.lean#L182) · [第 47 条 · 义务](行为规范001.lean#L186) · [第 48 条 · 义务](行为规范001.lean#L190) · [第 49 条 · 义务](行为规范001.lean#L194) · [第 50 条 · 义务](行为规范001.lean#L198) · [第 51 条 · 义务](行为规范001.lean#L202) · [第 52 条 · 义务](行为规范001.lean#L206) · [第 53 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 54 条 · 义务](行为规范001.lean#L210) · [第 55 条 · 义务](行为规范001.lean#L214) · [第 56 条 · 义务](行为规范001.lean#L218) · [第 57 条 · 义务](行为规范001.lean#L222) · [第 58 条 · 义务](行为规范001.lean#L226) · [第 59 条 · 义务](行为规范001.lean#L230) · [第 60 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 61 条 · 鼓励事项](条文补录1501.lean#L54) · [第 62 条 · 阶段义务](条文补录501.lean#L54) · [第 63 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 64 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 65 条 · 义务](行为规范001.lean#L234) · [第 66 条 · 明示主体的整句履行义务](条文补录15003.lean#L11) · [第 67 条 · 法律法规转致](条文补录1001.lean#L78) · [第 68 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 69 条 · 罚款区间](数值规则.lean#L37) · [第 70 条 · 施行日](条文补录001.lean#L201) |
+| [攀枝花市文明行为促进条例](原文/攀枝花市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0423dbe1651a0) | 41 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 规定要求核对](条文补录1401.lean#L39) · [8](攀枝花市文明行为促进条例.lean#L11) · [9](攀枝花市文明行为促进条例.lean#L36) · [第 10 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [11](攀枝花市文明行为促进条例.lean#L56) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 13 条 · 按项核对办理规定](条文补录9301.lean#L29) · [14](攀枝花市文明行为促进条例.lean#L79) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L46) · [17](攀枝花市文明行为促进条例.lean#L103) · [18](攀枝花市文明行为促进条例.lean#L121) · [19](攀枝花市文明行为促进条例.lean#L134) · [20](攀枝花市文明行为促进条例.lean#L147) · [21](攀枝花市文明行为促进条例.lean#L160) · [22](攀枝花市文明行为促进条例.lean#L173) · [23](攀枝花市文明行为促进条例.lean#L186) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 25 条 · 分句条件义务](条文补录601.lean#L66) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 28 条 · 鼓励事项](条文补录1501.lean#L82) · [第 29 条 · 并列三项任务](条文补录1101.lean#L52) · [第 30 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 31 条 · 义务](行为规范001.lean#L31) · [第 32 条 · 制定文件](条文补录1601.lean#L90) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 34 条 · 村居委员会职责](条文补录701.lean#L27) · [第 35 条 · 办理程度核对](条文补录2501.lean#L78) · [第 36 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 37 条 · 及时办理](条文补录1201.lean#L52) · [第 38 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 39 条 · 责任转致核对](条文补录3301.lean#L40) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 41 条 · 施行日](条文补录14401.lean#L14) |
 | [攀枝花市森林草原防灭火条例](原文/攀枝花市森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176928d1edb2149) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [2](攀枝花市森林草原防灭火条例.lean#L11) · [3](攀枝花市森林草原防灭火条例.lean#L26) · [4](攀枝花市森林草原防灭火条例.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [7](攀枝花市森林草原防灭火条例.lean#L56) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 9 条 · 义务](行为规范001.lean#L241) · [10](攀枝花市森林草原防灭火条例.lean#L71) · [第 12 条 · 首项核对明列职责](条文补录17501.lean#L12) · [第 13 条 · 指定主体实际经办的核对](条文补录15002.lean#L10) · [第 14 条 · 义务](行为规范001.lean#L245) · [第 15 条 · 条件义务](条文补录401.lean#L158) · [第 16 条 · 明确事项核对](条文补录3001.lean#L38) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 18 条 · 可选决策程序](条文补录3101.lean#L82) · [第 19 条 · 义务](行为规范001.lean#L249) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 22 条 · 两项禁止](条文补录601.lean#L79) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 25 条 · 可选办理方式](条文补录3101.lean#L96) · [第 26 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 27 条 · 主体许可行为](条文补录901.lean#L90) · [第 29 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 30 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L12) · [第 31 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 33 条 · 禁止行为](条文补录001.lean#L214) · [第 34 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 35 条 · 立即办理](条文补录1201.lean#L78) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 37 条 · 明示主体的整句履行义务](条文补录15003.lean#L28) · [第 38 条 · 阶段义务](条文补录501.lean#L67) · [第 39 条 · 并列行为核对](条文补录2301.lean#L96) · [第 40 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 41 条 · 事项发生阶段核对](条文补录7001.lean#L41) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 43 条 · 及时办理](条文补录1201.lean#L91) · [第 44 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 45 条 · 责任转致核对](条文补录3301.lean#L54) · [第 46 条 · 罚款区间](条文补录001.lean#L233) · [第 47 条 · 罚款区间](条文补录001.lean#L246) · [第 48 条 · 罚款区间](数值规则.lean#L50) · [第 50 条 · 施行日](条文补录001.lean#L259) |
-| [攀枝花市观音岩引水工程管理规定](原文/攀枝花市观音岩引水工程管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017be8dd8fdd4895) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [3](攀枝花市观音岩引水工程管理规定.lean#L11) · [4](攀枝花市观音岩引水工程管理规定.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L256) · [第 6 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [7](攀枝花市观音岩引水工程管理规定.lean#L41) · [第 8 条 · 并列两项任务](条文补录1101.lean#L65) · [第 9 条 · 政策表述与资格](条文补录1901.lean#L69) · [第 10 条 · 表彰奖励适用对象核对](条文补录4801.lean#L27) · [第 11 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 12 条 · 标准规范核对](条文补录1401.lean#L52) · [13](攀枝花市观音岩引水工程管理规定.lean#L65) · [第 14 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 15 条 · 两项禁止](条文补录601.lean#L118) · [第 18 条 · 适用语境与禁止行为](条文补录15003.lean#L45) · [第 19 条 · 条件下的义务与禁止](条文补录601.lean#L131) · [第 20 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 21 条 · 罚款区间](条文补录001.lean#L272) · [第 22 条 · 罚款区间](数值规则.lean#L63) · [第 23 条 · 罚款区间](条文补录001.lean#L287) · [第 24 条 · 罚款区间](条文补录001.lean#L302) · [第 25 条 · 罚款区间](条文补录001.lean#L317) · [第 26 条 · 罚款区间](条文补录001.lean#L332) · [第 28 条 · 可选参照与事项核对](条文补录8501.lean#L81) · [第 29 条 · 施行日](条文补录001.lean#L347) |
-| [四川攀枝花苏铁国家级自然保护区条例](原文/四川攀枝花苏铁国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d616940191df04759f1d4a) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 5 条 · 鼓励事项](条文补录1501.lean#L12) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 7 条 · 并列义务](条文补录401.lean#L15) · [第 8 条 · 政策表述与资格](条文补录1901.lean#L13) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L38) · [第 13 条 · 并列行为核对](条文补录2301.lean#L12) · [第 18 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 义务](行为规范001.lean#L42) · [第 20 条 · 可选行为记录](条文补录9901.lean#L12) · [第 21 条 · 义务](行为规范001.lean#L46) · [第 22 条 · 义务](行为规范001.lean#L50) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 24 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 25 条 · 法律法规转致](条文补录1001.lean#L13) · [第 26 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [27](施行日期.lean#L1) |
+| [攀枝花市观音岩引水工程管理规定](原文/攀枝花市观音岩引水工程管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7f8c017be8dd8fdd4895) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [3](攀枝花市观音岩引水工程管理规定.lean#L11) · [4](攀枝花市观音岩引水工程管理规定.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L256) · [第 6 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [7](攀枝花市观音岩引水工程管理规定.lean#L41) · [第 8 条 · 并列两项任务](条文补录1101.lean#L65) · [第 9 条 · 政策表述与资格](条文补录1901.lean#L69) · [第 10 条 · 表彰奖励适用对象核对](条文补录4801.lean#L27) · [第 11 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 12 条 · 标准规范核对](条文补录1401.lean#L52) · [13](攀枝花市观音岩引水工程管理规定.lean#L65) · [第 14 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 15 条 · 两项禁止](条文补录601.lean#L118) · [第 16 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L12) · [第 18 条 · 适用语境与禁止行为](条文补录15003.lean#L45) · [第 19 条 · 条件下的义务与禁止](条文补录601.lean#L131) · [第 20 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 21 条 · 罚款区间](条文补录001.lean#L272) · [第 22 条 · 罚款区间](数值规则.lean#L63) · [第 23 条 · 罚款区间](条文补录001.lean#L287) · [第 24 条 · 罚款区间](条文补录001.lean#L302) · [第 25 条 · 罚款区间](条文补录001.lean#L317) · [第 26 条 · 罚款区间](条文补录001.lean#L332) · [第 28 条 · 可选参照与事项核对](条文补录8501.lean#L81) · [第 29 条 · 施行日](条文补录001.lean#L347) |
 | [攀枝花市噪声污染防治条例](原文/攀枝花市噪声污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a79b34dd05a2) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 鼓励事项](条文补录1501.lean#L26) · [第 8 条 · 适用语境与行使权利](条文补录13801.lean#L11) · [第 9 条 · 加强工作](条文补录1701.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 活动期间的办理记录](条文补录13601.lean#L10) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L20) · [第 14 条 · 条件义务](条文补录401.lean#L28) · [第 15 条 · 义务](行为规范001.lean#L24) · [第 16 条 · 分句条件义务](条文补录601.lean#L14) · [第 17 条 · 明示主体的整句选择办理](条文补录14901.lean#L11) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 20 条 · 符合要求核对](条文补录3801.lean#L12) · [第 21 条 · 义务限定核对·行为方式](条文补录10001.lean#L12) · [第 22 条 · 明示途径核对](条文补录2701.lean#L12) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 24 条 · 明示途径核对](条文补录2701.lean#L25) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 26 条 · 法律法规转致](条文补录1001.lean#L26) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 施行日](条文补录14201.lean#L14) |
-| [攀枝花市城市绿化条例](原文/攀枝花市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612828ccd96b9a) | 36 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L91) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 主体许可行为](条文补录901.lean#L77) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L95) · [第 9 条 · 条件义务](条文补录401.lean#L119) · [第 10 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 11 条 · 比例下限](条文补录101.lean#L13) · [第 12 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 14 条 · 比例下限](条文补录101.lean#L32) · [第 15 条 · 条件义务](条文补录401.lean#L132) · [第 16 条 · 日数余量](条文补录001.lean#L102) · [第 17 条 · 数量下限](条文补录101.lean#L46) · [第 19 条 · 义务](行为规范001.lean#L99) · [第 20 条 · 义务](行为规范001.lean#L103) · [第 21 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 22 条 · 列举情形之一](条文补录301.lean#L56) · [第 23 条 · 普遍禁止](条文补录701.lean#L14) · [第 24 条 · 数量上限](条文补录101.lean#L59) · [第 25 条 · 任一情形](条文补录001.lean#L117) · [第 26 条 · 禁止行为](条文补录001.lean#L133) · [第 27 条 · 罚款区间](条文补录001.lean#L158) · [第 29 条 · 罚款区间](数值规则.lean#L24) · [第 30 条 · 倍数罚款](条文补录101.lean#L73) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 32 条 · 罚款区间](条文补录001.lean#L171) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录15001.lean#L12) · [第 36 条 · 施行日](条文补录001.lean#L188) |
-| [攀枝花市文明行为促进条例](原文/攀枝花市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0423dbe1651a0) | 41 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 规定要求核对](条文补录1401.lean#L39) · [第 10 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 13 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 25 条 · 分句条件义务](条文补录601.lean#L66) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 28 条 · 鼓励事项](条文补录1501.lean#L82) · [第 29 条 · 并列三项任务](条文补录1101.lean#L52) · [第 30 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 31 条 · 义务](行为规范001.lean#L31) · [第 32 条 · 制定文件](条文补录1601.lean#L90) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 34 条 · 村居委员会职责](条文补录701.lean#L27) · [第 35 条 · 办理程度核对](条文补录2501.lean#L78) · [第 36 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 37 条 · 及时办理](条文补录1201.lean#L52) · [第 38 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 39 条 · 责任转致核对](条文补录3301.lean#L40) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 41 条 · 施行日](条文补录14401.lean#L14) |

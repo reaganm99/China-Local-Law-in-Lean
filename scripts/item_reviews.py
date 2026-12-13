@@ -138,6 +138,46 @@ example : review check_{tag} 1 ⟨fun _ => .yes, .yes, fun _ _ => .yes, fun _ _ 
     .notMatched := by rfl'''
 
 
+# 复核原列第一项所在的具体类别，不由单项推断整张清单或法律后果。
+PART_LABEL={m:'列举首项与共同条件之'+v for m,v in LABELS.items()}
+PART_KINDS=set(PART_LABEL.values())
+KINDS.update(PART_KINDS)
+def part_parse(q):
+    from duty_evidence import REVIEW_ONLY
+    from scoped_acts import balanced
+    from conditional_routes import PROCEDURAL_AVOID
+    marks=list(MARK.finditer(q))
+    if len(marks)!=1 or (marks[0][1] or marks[0][2])!='一':return
+    m=marks[0]
+    head=q[:m.start()].rstrip('\\\ue004')
+    body=q[m.end():].rstrip('\\\ue004')
+    if not 4<=len(head)<=215 or not 3<=len(body)<=205:return
+    if head[-1] not in '：:。' or body[-1] not in '。;；':return
+    if any(p.search(q) for p in (SKIP,FILTER,EXTRA,PROCEDURAL_AVOID)):return
+    if any(REVIEW_ONLY.search(y[:-1]) or not balanced(y) for y in [head,body]):return
+    if not re.search('下列|如下|以下|包括|条件|范围|措施|内容|划分|原则|情形|职责|职权|义务|权利|分工|主要是|工作|项目|分别|对象|事项|要求|规定|标准|办法|行为|办法|制度|监督|程序|活动|方式|种类|作出|含义|区域|责任|情节|属于|指|分为',head):return
+    if re.search('弹|枪|暴力|强制措施|伤害|安全技术|剧毒|破坏|警察|治安防范|检查技术|设施配置|防护|防御|部署|抢救|安保|军|危险物品|火灾|灭火|侦察|反恐|暴恐|易爆|威胁|治安保卫|危险化学|现场处置|设施安装|警报|实战|安全保卫|发射|设置.*装置|药用|生物制|药品|疾病诊断|施药|禁毒|毒品|种苗|繁殖|胚胎|生物防|病虫|兽药|取样|防治操作|养殖技术|动物疫|安全防范|设备操作|设备使用|警务|病原|消毒|病毒|防疫|处置规程|技术规程|安检|射击|安防|烟花|消防器材|监测技术|合成|抢险|动物病|医疗技术|转基因|疾病防|医疗救护|捕杀|实验|培养|医疗机构.*诊疗|救治|采血|样本|手术|甄别手段|疫情|生物安全|制备|保密|易燃',q):return
+    if re.search('下列|以下情形|如下|其中之一|另有规定|前一项|前项|^（|[，、和及与或]$',body[:-1]):return
+    if head.endswith('。') and '下列' not in head and '以下' not in head:return
+    code=role(head)
+    if code not in ('ban','trigger','agenda','legislation','role','duty','support','right','task','option','standard','include'):code='include'
+    if re.search('之一|违反|责令|赔偿|未履行|罚款|处罚|未依|未按|在下列|下列.*(?:范围内|的除外|情形的|可以|由|应当|不得|禁止)|不具有|除外|没有|不适用|不符合|免于|例外|下列.*人员|之一|以下.*条件的',head):code='include'
+    if code=='duty' and re.search('有权|可以|不[得应]|应当.*(?:处以|鼓励|支持)|选择|行为之一',head+body):code='include'
+    return PART_LABEL[code],code,head,body
+
+def part_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    marks=list(MARK.finditer(x))
+    for i,m in enumerate(marks[:-1]):
+        if (m[1] or m[2])!='一' or (marks[i+1][1] or marks[i+1][2])!='二':continue
+        prefix=x[:m.start()].rstrip('\\\ue004')
+        if not prefix:continue
+        start=prefix[:-1].rfind('。')+1
+        q=x[start:marks[i+1].start()].strip('\\\ue004')
+        if x.count(q)!=1:continue
+        r=part_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ItemReviews
 
 /- 对照引导语和原列顺序，仅核对指定的完整分项。适用主体、共同前提、例外、证据关联、
@@ -152,6 +192,10 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in PART_KINDS:
+        label,code,head,item=part_parse(quote)
+        assert label==kind
+        return first_item_render(tag,code,head,item)
     label,code,head,items,_=first_item_parse(quote) if kind in FIRST_KINDS else parse(quote)
     if kind in FIRST_KINDS:
         assert label==kind and len(items)==1

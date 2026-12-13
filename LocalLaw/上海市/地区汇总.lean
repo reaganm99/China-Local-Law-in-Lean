@@ -44,6 +44,7 @@ import LocalLaw.«上海市».«本级».«上海市区和乡镇人民代表大�
 import LocalLaw.«上海市».«本级».«上海市华侨权益保护条例»
 import LocalLaw.«上海市».«本级».«上海市历史文化名镇保护条例»
 import LocalLaw.«上海市».«本级».«上海市反不正当竞争条例»
+import LocalLaw.«上海市».«本级».«上海市反间谍安全防范条例»
 import LocalLaw.«上海市».«本级».«上海市发展方式绿色转型促进条例»
 import LocalLaw.«上海市».«本级».«上海市各级人民代表大会常务委员会监督条例»
 import LocalLaw.«上海市».«本级».«上海市国防教育条例»
@@ -53,9 +54,12 @@ import LocalLaw.«上海市».«本级».«上海市妇女权益保障条例»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国义务教育法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国农业技术推广法》办法»
+import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国农民专业合作社法》办法»
+import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国反恐怖主义法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国国家通用语言文字法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国归侨侨眷权益保护法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国教师法》办法»
+import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国村民委员会组织法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国残疾人保障法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国突发事件应对法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施宪法宣誓制度办法»
@@ -226,6 +230,15 @@ import LocalLaw.«上海市».«本级».«条文补录17701»
 import LocalLaw.«上海市».«本级».«条文补录17801»
 import LocalLaw.«上海市».«本级».«条文补录17901»
 import LocalLaw.«上海市».«本级».«条文补录1801»
+import LocalLaw.«上海市».«本级».«条文补录18101»
+import LocalLaw.«上海市».«本级».«条文补录18201»
+import LocalLaw.«上海市».«本级».«条文补录18301»
+import LocalLaw.«上海市».«本级».«条文补录18401»
+import LocalLaw.«上海市».«本级».«条文补录18501»
+import LocalLaw.«上海市».«本级».«条文补录18601»
+import LocalLaw.«上海市».«本级».«条文补录18701»
+import LocalLaw.«上海市».«本级».«条文补录18801»
+import LocalLaw.«上海市».«本级».«条文补录18901»
 import LocalLaw.«上海市».«本级».«条文补录1901»
 import LocalLaw.«上海市».«本级».«条文补录1902»
 import LocalLaw.«上海市».«本级».«条文补录1903»

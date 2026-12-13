@@ -149,6 +149,71 @@ def frame_route_select(text):
         if r:return [r[0],q,list(map(len,r[2:]))]
 
 
+# 只确定本句明示的转引、职责分配或程序分支，前款和本条所列各项均作为外部条件。
+PROCEDURAL_LABEL={k:'按条内指引核对'+v for k,v in LABEL.items()}
+PROCEDURAL_KINDS=set(PROCEDURAL_LABEL.values())
+KINDS.update(PROCEDURAL_KINDS)
+PROCEDURAL_AVOID=re.compile('危害设施|军事|安保措施|保卫工作|试剂|设防|技术参数|布控|武警|判定标准|应急处置|报警|生物防治|检验技术|技术处置|技术设备|警力|防范设施|处置技术|技术防范|制毒|种苗|病虫|枪|毒株|检测设施|预警|作业规程|装备配备|用药|患者|送医|手术|育苗|爆竹|警务|手段|救治|种质|临床|操作方法|诊疗|治疗方案|化学品|警卫|防治技术|病媒|防火设施|监测设备|监测装置|现场处置|装置使用|安全设备|呼吸机|采集血|采样|活体|疫病|试验|种植技术|培养方法|生产技术')
+def procedural_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q) or q[-1] not in '。；' or '，' not in q:return
+    if re.search('除外|但书|但是|不在此限|另有约定|处置办法另行|明确除外|免予|不受.*限制|所称|是指|以下情形之一的除外|本条所称|未履行.*的情形|是否.*的情形|之一的行为|不承担|^但|^除.*外|[，、和及]的，',q):return
+    for m in reversed(list(re.finditer(r'(?:的|时|以后|以前|之后|之前|完成后|成立后|完毕后|终结后|期间|批准后|通过后|结束后|届满后|公布后|发布后|收到后|施行后|审议后|备案后|送达后|表决前|以前|表决后|申请后|同意后|确认后|审查后|决定后|无效后|期满后|受理后|撤回后|未通过|不一致|另有规定|法律法规已有规定|尚未构成犯罪|未构成犯罪)，',q))):
+        left,right=q[:m.end()-1],q[m.end():-1]
+        if not 3<=len(left)<=195 or not 3<=len(right)<=165 or not balanced(left) or not balanced(right):continue
+        if re.search('的，|后，|时，|[，、的或和与及在后前]$|，(?:其|并可|也可|应当|不得|但|另|未|不再|由|本|如|若|其他|否则|经|逾期|可以|情节|对|方可|并由|有关|造成|应予|仍|发生|依照上|涉及|市|县|省)|之一的|不予以.*除外|应当.*的规定|必须.*方可|除.*以外',right):continue
+        if re.search('已经.*的，.*的，|^(?:所称|或者由|以此|即|以及|至于|是|同时还有|前项是|属于|即使|也就是说)|，(?:责令|处以|应当|必须|不得|可以|由.*予以|处以|给予|没收|吊销|免予|仍不|拒不|依法追究).+的，',left):continue
+        if re.search('^(?:从其规定|执行其规定|从其约定|依照|按照|参照|适用|根据|按其|依其|依照其|依有关|按规定|按国家|按有关|按本|依本|分别依照|遵照|按照其|依《|依照《|依其|依照国家)',right) and re.search('从其规定|从其约定|规定|办法|条例|规章|法律|法规|有关要求|程序|规定执行|约定|细则|标准|第.+条|》',right):
+            mode='referral'
+        elif re.search('^由.{2,95}(?:机关|单位|主体|委员会|政府|部门|局|组织|机构|办事处|代表大会|人员|当事人|司法机关|企业|人|个人|主席团|主任会议|会议|法院|检察院|处|会|经营者|主管|市县|有关方面|执法队|团体|其所在单位)',right) and not re.search('^由于|^由此|负责的|^由其.*的规定|^由其.*的行为|^由.*组成$|可以|有权|不得|不予|禁止',right):
+            mode='assignment'
+        elif re.search('^(?:不予|不再|不适用|不纳入|不列入|不受理|不得列入)',right):mode='exclusion'
+        elif len(MARK.findall(right))==1 and not re.search('依法应当|必须的|认为必须|不得不|可以不|可以免|应当.*的情形|应当承担的|不应当|批准.*方可|方可|所有权|禁止性|不可以|履行其应当|明知|法定应当|应当知道|认为应当|认为可以|可以依法决定是否|所禁止|不履行|下列|规定应当|应当的|属于|授权的|未按|机关有权.*的规定|是否应当',right):
+            hit=MARK.search(right)
+            if hit.start()>60 or len(right)-hit.end()<2 or not balanced(right[:hit.start()]) or re.search('[的不未所为有及与须或将按向]$',right[:hit.start()]):continue
+            if hit[0] not in ('应当','必须','可以','不得','有权'):continue
+            mode=MODES[hit[0]]
+        else:continue
+        return PROCEDURAL_LABEL[mode],mode,left,right
+
+def procedural_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；。]',x):
+        if '，' not in q or x.count(q)!=1:continue
+        r=procedural_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
+# 按明写“由”的事项及指定主体分开核对，包含分工、共同主体和后续步骤的右侧保留整段。
+ALLOCATION_KIND='事项与原文指定办理方'
+ALLOCATION_KINDS={ALLOCATION_KIND}
+KINDS.update(ALLOCATION_KINDS)
+ASSIGNED_TO=re.compile('部门|机关|委员会|政府|单位|组织|机构|检察院|法院|执法局|代表大会|办事处|建设者|经营者|管理者|使用者|负责人|用人单位|总工会|工会|法制委|主席团|代表团|会议|权利人|选民|各级|代表|管理局|村民|居民|个人|市长|县长|行政主管|人民团体|公民|社会团体|社区|公司|管理人|企业|业主|银行|当事人|学校|机关|投资人|经办人|双方|所有者|产权人|承包人|承租人|监护人|利害关系人|执法人员|当事各方|职工|本级财政|同级财政|主管人员|服务中心|管理处|管理所|收费站|管理办公室')
+ASSIGNED_ACTION=re.compile('签[署发订]|办[理结]|决定|裁决|行使|负责|报[送告批]|指定|审[议查核批定]|表决|组织|提出|主持|进行|批准|选举|受理|设[立置]|推[选荐]|实[行施]|监[督管]|管[理辖]|制定|编制|公布|发布|解释|提供|承担|负担|确[定认]|划定|委托|考核|保障|撤销|作出|支付|安排|保管|处理|发[放布给]|执行|追究|给予|给付|出具|处理|登记|制发|任免|核[定准发]|收取|计算|负担|征收|收回|出资|列入|通知|退还|收缴|检查|验收|予以|责令|查处|处罚|处以|没收|纠正|补偿|赔偿|实施|表彰|奖励|聘任|颁发|授权|拨付|支出|编入|选派|负责|召集|推举|提请|命名|解决|协调|协商|认定|作出|调查|备案|主持|依法|会同|统一|分别|具体|按照|依照|根据')
+def allocation_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q) or q[-1] not in '。；':return
+    if re.search('所称|是指|可以|有权|应当|必须|或者由|另由|也由|可由|不得|不应|不由|应由|禁止|严禁|不予|除外|另有规定|免于|例外|且由|须由|但|方可|取决于|是否|自由|理由|案由|事由|由于|经由|原因由|由此|所在单位的同意|免予|，可由|有下列|下列|交由|以便|享有|不再|无权|适用范围|名额由.*组成|无须|非经|不得已|当且仅当',q):return
+    if q.count('由')!=1:return
+    left,tail=q[:-1].split('由')
+    if not 2<=len(left)<=155 or not 4<=len(tail)<=189 or not balanced(left) or not balanced(tail):return
+    if left.endswith(('，并','，再','，且','或','或者','的内容为','须','应','可','仍','要','不','除','并','原','委托','规定由','授权','批准','决定','确定','要求','指定','规定的','之一是','指','以','改','为','是','同意','经','委派','许可','需','因','所','责成','按','支持','允许','依法','安排','经，','通过','由','受','享','及','与','和','的权利','将','认为','涉及','鼓励','，也','只有','必须','选择','对','委任','负责','从','通知','、','允许','适用','属','擅自','依照','按照')):return
+    if left.startswith(('未经','但是','除','所称','被','对于未','经由','规定由','依照前','经批准可','施行前已','前款是','确认','违法所得，')):return
+    if re.search('，(?:并|及|连同|不服|仍不|当事人可以|拒不|逾期|依法通过)|应予|方能|免除|^(?:授权|负责|允许|禁止|决定|提请|要求|鼓励|规定|督促)',left):return
+    if re.search(r'^(?:于|此|其自|原来|以上|下列|此项|[，、]|一人以上的|其他法律)|(?:的|后|前|时|组成|构成|之一|，|、|情形|条件|内|劳动者|情况下|人员|所需|负责人|期限|规定的范围|其中|以上|以下|除外|为止|等)$|的，|后，|时，|前，|，(?:另|其他|除|若|未|县|经|如|逾期|仍|本|并由|拒|情节|对|构成|依法追究|其|发生|以上|属于)|必须|组成的|改为|取得的|经.*批准方',tail):return
+    start=tail.split('，',1)[0]
+    who=ASSIGNED_TO.search(start)
+    if not who or who.start()>69 or not ASSIGNED_ACTION.search(start[who.end():]):return
+    return ALLOCATION_KIND,'assignment',left,'由'+tail
+
+def allocation_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；。]',x):
+        if '由' not in q or x.count(q)!=1:continue
+        r=allocation_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ConditionalRoutes
 
 /- 仅判断完整条件成立时是否进入相应后件。前件内的否定、并列、择一、期限和交叉引用须整体核实。
@@ -161,8 +226,8 @@ open LocalLaw.ConditionalRoutes
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,left,right=frame_route_parse(quote) if kind in FRAME_ROUTE_KINDS else case_parse(quote) if kind in CASE_KINDS else parse(quote)
-    assert typ==kind and quote==left+'，'+right+quote[-1] and quote[-1] in '。；'
+    typ,mode,left,right=allocation_parse(quote) if kind in ALLOCATION_KINDS else procedural_parse(quote) if kind in PROCEDURAL_KINDS else frame_route_parse(quote) if kind in FRAME_ROUTE_KINDS else case_parse(quote) if kind in CASE_KINDS else parse(quote)
+    assert typ==kind and quote==left+('' if kind in ALLOCATION_KINDS else '，')+right+quote[-1] and quote[-1] in '。；'
     ans=OUT[mode]
     return f'''def check_{tag} : Rule :=
   ⟨"{left}", "{right}", .{mode}⟩

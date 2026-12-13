@@ -79,6 +79,32 @@ def frame_select(text):
         r=frame_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+# 单字“应”“须”只认明确的谓语。按整句取主体和场合，保持包括方式在内的全部原词。
+SHORT_LABEL={m:'单字义务词与'+v for m,v in LABEL.items()}
+SHORT_KINDS=set(SHORT_LABEL.values())
+KINDS.update(SHORT_KINDS)
+SHORT_MARK=re.compile(r'(?<![供响反适相对接呼感答顺效照策支迎报关配理允需必无不毋尽])(?:应(?![急用届聘邀诉征试付对变景答当允约该声运采者])|须(?!知|要))')
+SHORT_ACT=re.compile('依法|经|按|依|依照|由|遵守|遵循|接受|提[供交出请高]|报告|设|遵照|及时|在|于|向|为|对|于|与|以|从|到|办理|报|将|予以|采取|符合|征得|做好|建立|负|加强|参加|保证|保障|实行|协助|配合|明确|定期|组织|履行|进行|具[备有]|公开|给予|发[布给]|公布|告知|缴纳|交纳|承担|纳入|制[订定]|依据|根据|采[用取]|出[具示]|持[有证]|签[订署]|落[实户]|列[入为]|安排|保护|充分|通过|积极|尽[快力]|确保|纳[入税]|同[时步]|保[持管留]|编制|事先|先行|先经|立即|自[行收接]|尊重|听取|注明|说明|确定|结合|本着|坚持|改正|赔偿|补偿|如实|尽到|避[免让]|加[以大]|委托|送[交达]|经[过由]|审查|严格|主动|提[前请]|登记|直接|宣传|落实|通知|包括|上报|履行|准[时备]|载[明入]|附[有具]|把|同意|合理|写明|达到|调查|优先|考虑|保[密证]|参照|执行|参加|列席|妥善|尊重|开展|分别|尽量|规定|共同|视|同时|根据|准予|推[进行]|及时|清理|负担|公告|设立|标[明示]|按照')
+def short_parse(q):
+    from scoped_acts import balanced
+    if not review_segment(q) or len(SHORT_MARK.findall(q))!=1:return
+    m=SHORT_MARK.search(q)
+    pre,op,body=q[:m.start()],m[0],q[m.end():-1]
+    if not 2<=len(pre)<=160 or not 3<=len(body)<=176 or not balanced(pre) or not balanced(body):return
+    if not SHORT_ACT.match(body):return
+    if re.search(r'应当|必须|有权|可以|不得|禁止|严禁|无须|是否|所称|是指|知悉|下列|另有|拒不|不应|不须|未按|免于|免予|除外|例外|违反|责令|罚款|处罚|予以认定|不承担|才可|才能|方可|未履行|未依|追究|不履行|应缴|应交|应付|未能|属于|但|审批的|不符合|规定应|认为应|未经|如果|标本|培育|接种|火灾|试验|安保|警务|警戒|防范设施|技术操作|病虫|设备操作|应急处置|治安防范|作业规程|临床|生物防治|危险品|安全设备|预警',q):return
+    if re.search(r'^(?:其他|明知|除|未|所谓|涉及|判断|是|属于|凡未|所谓)|(?:[是的和且未或不按能其及并与为所指知有应、]|规定|告知|约定|知道|明确|要求|判断|决定|可预见|否则|认定|属于|认同|负责|审查|审定|办理|必须|需要|享有|尤其|同意|知道|关于|是否|已|必须|符合|所谓|提出|包括|认为)$',pre):return
+    if re.search(r'的，|，(?:其|但|由|区|市|省|县|未|本|视为|否则|并由|乡|政府|他人|可以|还应|各|当事人|如|若|有关|应当|对方|不再|经|均|任何|同时由)|(?:后|才|前|时|的|中|如下|期间|之一|包括|以上的|之内|时限内|条件下|批准后|为准的|例外|的事项|的范围|的内容|的责任)$',body):return
+    mode='condition' if '的，' in pre else 'event' if re.search('时，|后，|前，|期间|过程中|之日|时$',pre) else 'subject'
+    return SHORT_LABEL[mode],mode,pre,op,body
+
+def short_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',x):
+        if not SHORT_MARK.search(q) or x.count(q)!=1:continue
+        r=short_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.DutyEvidence
 
 /- 本句按同一事项和原文完整要求核对支持与反向记录。外部核对主体、条件、例外和材料含义，
@@ -93,7 +119,7 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    typ,mode,pre,op,body=frame_parse(quote) if kind in FRAME_KINDS else parse(quote)
+    typ,mode,pre,op,body=short_parse(quote) if kind in SHORT_KINDS else frame_parse(quote) if kind in FRAME_KINDS else parse(quote)
     assert pre+op+body+quote[-1]==quote
     assert kind==typ
     a,b=('frameAbsent','pending') if mode=='event' else ('supports','supports')

@@ -2,7 +2,7 @@
 
 [返回广西壮族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **406 条**，0 件条数待核。已开始 10 件，含 380 条规则和 10 条施行日。
+候选 **10 件**。其中 10 件合计 **406 条**，0 件条数待核。已开始 10 件，含 392 条规则和 10 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -592,6 +592,116 @@ example : marketInspectionCompliant true true false = false := by decide
 
 </details>
 
+### [来宾市北之江流域水资源保护条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019aa07b5f6b72ef)
+
+索引公布日 2025-09-30，施行日 2025-09-30。
+
+> 第八条　市、北之江流域县（区）、乡（镇）实行河长制，分级分段组织领导本行政区域内北之江流域水资源保护工作，健全工作机制，确立目标管理，强化考核问责。
+> 北之江流域村民委员会、居民委员会协助做好本区域内河流的管护、巡查等相关工作，及时上报发现的违法活动。
+
+[第 8 条 · 基层委员会上报义务 · 查看 Lean 形式化](来宾市北之江流域水资源保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层委员会上报义务。流域内村民委员会和居民委员会应及时上报发现的违法活动 -/
+inductive RiverCommittee where
+  | village | residents | other
+def mustPromptlyReportRiverViolation (committee : RiverCommittee) (inBasin violationDiscovered : Bool) : Bool :=
+  match committee with
+  | .village | .residents => inBasin && violationDiscovered
+  | .other => false
+theorem residentCommitteeMustReportDiscoveredViolation :
+    mustPromptlyReportRiverViolation .residents true true = true := by decide
+example : mustPromptlyReportRiverViolation .village true true = true := by decide
+example : mustPromptlyReportRiverViolation .village true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　市、北之江流域县（区）人民政府渔业行政主管部门应当依照北之江流域水资源保护规划、北之江水功能区划等有关要求，科学指导北之江流域的水产养殖，积极推广洁水养殖技术，推行生态养殖模式。
+> 在北之江流域内从事水产养殖生产的单位或者个人应当合理投饵、施肥、使用药物，防止造成水污染和生态破坏。禁止在北之江流域的河流、湖泊、水库等自然水体中进行造成水域环境污染的投饲养殖或者其他可能造成水体严重污染的水产养殖。
+
+[第 32 条 · 水产养殖指导职责 · 查看 Lean 形式化](来宾市北之江流域水资源保护条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水产养殖指导职责。市与流域县区人民政府渔业行政主管部门应依据保护规划、水功能区划等要求指导水产养殖 -/
+def meetsAquacultureGuidanceRequirements (fisheriesAuthority protectionPlan waterFunctionZoning otherApplicableRequirements : Bool) : Bool :=
+  fisheriesAuthority && protectionPlan && waterFunctionZoning && otherApplicableRequirements
+theorem guidanceMustRespectWaterFunctionZoning :
+    meetsAquacultureGuidanceRequirements true true false true = false := by decide
+example : meetsAquacultureGuidanceRequirements true true true true = true := by decide
+example : meetsAquacultureGuidanceRequirements true false true true = false := by decide
+```
+
+</details>
+
+> 第四十四条　违反本条例第二十二条第二款规定侵占林地、擅自改变林地用途或者毁林开垦的，进行非更新性、非抚育性砍伐和其他破坏水源涵养林、护岸林以及其他植被行为的，由县级以上人民政府林业主管部门依照有关法律、法规处罚。
+
+[第 44 条 · 林业主管部门依有关法律法规处罚的权限 · 查看 Lean 形式化](来宾市北之江流域水资源保护条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 林业主管部门依有关法律法规处罚的权限。对符合所列林地或植被违法情形的行为，由县级以上林业主管部门依有关法律法规处罚 -/
+def hasForestrySanctionAuthority (forestryDepartment countyOrAbove coveredViolation applicableLegalBasis : Bool) : Bool :=
+  forestryDepartment && countyOrAbove && coveredViolation && applicableLegalBasis
+theorem forestrySanctionRequiresCountyLevelOrAbove :
+    hasForestrySanctionAuthority true false true true = false := by decide
+example : hasForestrySanctionAuthority true true true true = true := by decide
+example : hasForestrySanctionAuthority true true false true = false := by decide
+```
+
+</details>
+
+### [来宾市城市二次供水管理条例（试行）](https://flk.npc.gov.cn/detail?id=ff80818187c296200187f0a3de1879d3)
+
+索引公布日 2023-04-12，施行日 2023-06-01。
+
+> 第三条　本条例所称城市二次供水，是指当城市居民生活用水对水压、水量的要求超过城市公共供水管网能力时，将城市公共供水经储存、加压后再供给用户的供水方式。
+> 城市二次供水设施，是指为二次供水设置的水泵房、水箱（水池）、水泵机组、阀门、电控装置、消毒设备、压力水容器、供水管道、自动控制与监视系统等相关设备，包括建筑区划红线至二次供水设备的引入管道和用户终端计量装置（城市公共供水接入点除外）。
+
+[第 3 条 · 二次供水方式定义 · 查看 Lean 形式化](来宾市城市二次供水管理条例（试行）.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 二次供水方式定义。当地居民生活用水的水压或水量需求超出公共供水管网能力时，公共供水经储存及加压后供用户使用 -/
+def secondarySupply (pressureDemandExceeds volumeDemandExceeds publicWater stored pressurized supplied : Bool) : Bool :=
+  (pressureDemandExceeds || volumeDemandExceeds) && publicWater && stored && pressurized && supplied
+theorem storageWithoutPressurizationInsufficient :
+    secondarySupply true true true true false true = false := by decide
+example : secondarySupply true false true true true true = true := by decide
+example : secondarySupply false false true true true true = false := by decide
+```
+
+</details>
+
+> 第十四条　城市二次供水设施不得与消防、非生活用水等设施混用，水泵房应当独立设置，配套设置防入侵的技防、物防安全防范系统，实行封闭管理。
+
+[第 14 条 · 设施分设要求 · 查看 Lean 形式化](来宾市城市二次供水管理条例（试行）.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设施分设要求。二次供水设施不得与消防或非生活用水设施混用，水泵房须独立设置 -/
+def meetsSeparationRequirement (sharedWithFireFacilities sharedWithNonDomesticWater independentPumpRoom : Bool) : Bool :=
+  !sharedWithFireFacilities && !sharedWithNonDomesticWater && independentPumpRoom
+theorem independentPumpRoomDoesNotCureSharing :
+    meetsSeparationRequirement true false true = false := by decide
+example : meetsSeparationRequirement false false true = true := by decide
+example : meetsSeparationRequirement false false false = false := by decide
+```
+
+</details>
+
 ### [来宾市忻城土司文化遗产保护条例](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101638a6c7c263433)
 
 索引公布日 2017-12-01，施行日 2018-01-01。
@@ -747,6 +857,97 @@ example : tusiLandscapeFineAuthorized true 40001 = false := by decide
 
 </details>
 
+### [来宾市秸秆露天禁烧和综合利用管理条例](https://flk.npc.gov.cn/detail?id=ff8081817cdb0404017cde30053c0f43)
+
+索引公布日 2021-10-09，施行日 2021-11-01。
+
+> 第三条　秸秆露天禁烧和综合利用坚持政府主导、社会参与、源头防控、因地制宜、疏堵结合的原则。
+
+[第 3 条 · 五项原则 · 查看 Lean 形式化](来宾市秸秆露天禁烧和综合利用管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 五项原则。秸秆露天禁烧与综合利用须同时遵循五项列举原则 -/
+def followsStrawManagementPrinciples (governmentLeadership publicParticipation sourcePrevention localAdaptation guidanceAndRestriction : Bool) : Bool :=
+  governmentLeadership && publicParticipation && sourcePrevention && localAdaptation && guidanceAndRestriction
+theorem sourcePreventionRequired :
+    followsStrawManagementPrinciples true true false true true = false := by decide
+example : followsStrawManagementPrinciples true true true true true = true := by decide
+example : followsStrawManagementPrinciples true true true false true = false := by decide
+```
+
+</details>
+
+> 第二十一条　市、县（市、区）人民政府农业农村主管部门负责秸秆肥料化利用相关工作，根据不同类型秸秆的生物特性和当地实际情况，引导农业生产经营者将秸秆科学还田，推进秸秆还田方式的转变和农机农艺融合，提升秸秆还田效果。
+
+[第 21 条 · 肥料化利用主管职责 · 查看 Lean 形式化](来宾市秸秆露天禁烧和综合利用管理条例.lean#L23)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 肥料化利用主管职责。市和县级人民政府农业农村主管部门负责秸秆肥料化相关工作 -/
+inductive FertilizerUseAuthority where
+  | cityAgriculture | countyAgriculture | other
+def responsibleForFertilizerUse : FertilizerUseAuthority → Bool
+  | .cityAgriculture | .countyAgriculture => true
+  | .other => false
+theorem countyAgricultureDepartmentResponsible :
+    responsibleForFertilizerUse .countyAgriculture = true := by decide
+example : responsibleForFertilizerUse .cityAgriculture = true := by decide
+example : responsibleForFertilizerUse .other = false := by decide
+```
+
+</details>
+
+> 第二十四条　市、县（市、区）人民政府农业农村主管部门负责秸秆基料化利用相关工作，积极发展以当地秸秆为基料的食用菌生产和秸秆育苗等生产。
+
+[第 24 条 · 基料化利用主管职责 · 查看 Lean 形式化](来宾市秸秆露天禁烧和综合利用管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基料化利用主管职责。市和县级人民政府农业农村主管部门负责秸秆基料化利用相关工作 -/
+inductive SubstrateOversightLevel where
+  | city | county | township
+def responsibleForSubstrateUse (level : SubstrateOversightLevel) (isAgricultureDepartment : Bool) : Bool :=
+  match level with
+  | .city | .county => isAgricultureDepartment
+  | .township => false
+theorem countyLevelAloneInsufficientForSubstrateOversight :
+    responsibleForSubstrateUse .county false = false := by decide
+example : responsibleForSubstrateUse .city true = true := by decide
+example : responsibleForSubstrateUse .township true = false := by decide
+```
+
+</details>
+
+> 第二十九条　市、县（市、区）人民政府糖业发展主管部门或者县（市、区）人民政府确定的监督管理部门和科技主管部门按照各自职责，负责指导制糖及相关企业加大技术改造，增强机收糖料蔗能力，推进带叶进厂、蔗叶燃料化利用等试点，科学制定糖料蔗砍、收计划，提升糖料蔗机械化作业比例。
+
+[第 29 条 · 职责范围内的企业指导 · 查看 Lean 形式化](来宾市秸秆露天禁烧和综合利用管理条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职责范围内的企业指导。糖业发展部门或县级指定监管部门及科技主管部门按各自职责开展企业指导 -/
+inductive SugarcaneGuidanceAuthority where
+  | sugarDevelopment | countyDesignatedSupervisor | scienceAndTechnology | other
+def guidesSugarEnterprises (authority : SugarcaneGuidanceAuthority) (withinRemit : Bool) : Bool :=
+  match authority with
+  | .sugarDevelopment | .countyDesignatedSupervisor | .scienceAndTechnology => withinRemit
+  | .other => false
+theorem scienceGuidanceRequiresAssignedRemit :
+    guidesSugarEnterprises .scienceAndTechnology false = false := by decide
+example : guidesSugarEnterprises .countyDesignatedSupervisor true = true := by decide
+example : guidesSugarEnterprises .other true = false := by decide
+```
+
+</details>
+
 ### [来宾市立法条例](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019aa07e194d7306)
 
 按索引 2025-09-30 公布版本，2025-09-30 施行。
@@ -778,6 +979,68 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [来宾市高层建筑消防安全管理条例](https://flk.npc.gov.cn/detail?id=ff8080816f8ed853016f8f48312a01e2)
+
+索引公布日 2019-12-06，施行日 2020-01-01。
+
+> 第三条　高层建筑消防安全管理贯彻预防为主、防消结合的方针，按照政府统一领导、部门依法监管、责任主体全面负责、社会共同参与的原则，实行科学管理，落实消防安全责任制。
+
+[第 3 条 · 管理原则及责任制 · 查看 Lean 形式化](来宾市高层建筑消防安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则及责任制。高层建筑消防安全管理应遵循政府领导、依法监管、主体负责和社会参与原则并落实责任制 -/
+def meetsFireGovernanceRequirements (governmentLeadership lawfulOversight responsibleParties publicParticipation accountabilitySystem : Bool) : Bool :=
+  governmentLeadership && lawfulOversight && responsibleParties && publicParticipation && accountabilitySystem
+theorem accountabilitySystemRequired :
+    meetsFireGovernanceRequirements true true true true false = false := by decide
+example : meetsFireGovernanceRequirements true true true true true = true := by decide
+example : meetsFireGovernanceRequirements true false true true true = false := by decide
+```
+
+</details>
+
+> 第十八条　高层建筑消防安全责任人依照法律规定或者约定履行相关高层建筑共用消防设施维护保养职责，确保共用消防设施、器材完好有效。
+> 高层建筑共用消防设施、器材维护保养记录和检测报告应当留档备查。
+
+[第 18 条 · 共用消防设施及器材档案 · 查看 Lean 形式化](来宾市高层建筑消防安全管理条例.lean#L23)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 共用消防设施及器材档案。维修保养记录与检测报告均应留档备查 -/
+def meetsSharedFireEquipmentArchiveDuty (maintenanceRecordsArchived inspectionReportsArchived : Bool) : Bool :=
+  maintenanceRecordsArchived && inspectionReportsArchived
+theorem inspectionReportsAlsoRequired :
+    meetsSharedFireEquipmentArchiveDuty true false = false := by decide
+example : meetsSharedFireEquipmentArchiveDuty true true = true := by decide
+example : meetsSharedFireEquipmentArchiveDuty false true = false := by decide
+```
+
+</details>
+
+> 第二十六条　禁止堵塞、封闭、占用高层建筑疏散通道、安全出口，禁止在高层建筑内部及地下部分公共楼梯间、公共通道停放任何车辆或者堆放杂物等妨碍安全疏散、逃生的行为。
+
+[第 26 条 · 疏散通道和安全出口的畅通义务 · 查看 Lean 形式化](来宾市高层建筑消防安全管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 疏散通道和安全出口的畅通义务。高层建筑内疏散通道和安全出口均不得堵塞、封闭或占用 -/
+def violatesEvacuationAccessRule (isHighRise passageImpaired exitImpaired : Bool) : Bool :=
+  isHighRise && (passageImpaired || exitImpaired)
+theorem exitOccupationAloneProhibited :
+    violatesEvacuationAccessRule true false true = true := by decide
+example : violatesEvacuationAccessRule true true false = true := by decide
+example : violatesEvacuationAccessRule true false false = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -787,10 +1050,10 @@ example : remaining true false false 29 = none := by decide
 | [来宾市停车场管理条例](原文/来宾市停车场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c27da01842c987ee80109) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 并列四项任务](条文补录1101.lean#L13) · [第 6 条 · 职责分工事项](条文补录801.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L16) · [第 9 条 · 并列行为核对](条文补录2301.lean#L12) · [第 10 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L20) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L12) · [13](来宾市停车场管理条例.lean#L11) · [第 14 条 · 分项义务](条文补录301.lean#L14) · [15](来宾市停车场管理条例.lean#L31) · [第 16 条 · 逐项权限核对](条文补录4301.lean#L12) · [第 17 条 · 并列依据核对](条文补录2301.lean#L26) · [第 18 条 · 条件下的义务与禁止](条文补录601.lean#L14) · [第 19 条 · 两项禁止](条文补录601.lean#L27) · [第 20 条 · 义务](行为规范001.lean#L24) · [第 21 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 22 条 · 依规办理核对](条文补录3801.lean#L12) · [23](来宾市停车场管理条例.lean#L46) · [第 24 条 · 分项义务](条文补录301.lean#L34) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [26](来宾市停车场管理条例.lean#L68) · [第 27 条 · 政策表述与资格](条文补录1901.lean#L13) · [第 28 条 · 义务](行为规范001.lean#L28) · [29](来宾市停车场管理条例.lean#L83) · [第 30 条 · 条件义务](条文补录401.lean#L15) · [第 31 条 · 制定文件](条文补录1601.lean#L12) · [第 32 条 · 列举情形之一](条文补录301.lean#L59) · [第 33 条 · 普遍禁止](条文补录701.lean#L14) · [第 34 条 · 义务](行为规范001.lean#L32) · [第 35 条 · 分项义务](条文补录301.lean#L81) · [第 36 条 · 分项义务](条文补录301.lean#L104) · [第 37 条 · 两项禁止](条文补录601.lean#L40) · [第 38 条 · 法律法规转致](条文补录1001.lean#L13) · [39](来宾市停车场管理条例.lean#L98) · [第 40 条 · 罚款区间](数值规则.lean#L11) · [41](来宾市停车场管理条例.lean#L112) · [第 42 条 · 任一情形](条文补录001.lean#L14) · [43](来宾市停车场管理条例.lean#L126) · [44](来宾市停车场管理条例.lean#L139) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 46 条 · 可选参照与事项核对](条文补录8501.lean#L25) · [第 47 条 · 施行日](条文补录001.lean#L30) |
 | [来宾市公共消防设施管理条例](原文/来宾市公共消防设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019efe3c04f85c55) | 30 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [2](来宾市公共消防设施管理条例.lean#L11) · [第 3 条 · 加强工作](条文补录1701.lean#L25) · [第 4 条 · 并列义务](条文补录401.lean#L54) · [第 5 条 · 并列义务](条文补录401.lean#L67) · [6](来宾市公共消防设施管理条例.lean#L29) · [7](来宾市公共消防设施管理条例.lean#L43) · [第 8 条 · 擅自行为限制](条文补录1301.lean#L13) · [9](来宾市公共消防设施管理条例.lean#L58) · [第 10 条 · 标准规范核对](条文补录1401.lean#L26) · [第 11 条 · 条件义务](条文补录401.lean#L80) · [第 12 条 · 直接负责事项](条文补录801.lean#L26) · [第 13 条 · 分句条件义务](条文补录601.lean#L53) · [第 14 条 · 规定要求核对](条文补录1401.lean#L39) · [第 15 条 · 办理管理主体](条文补录2201.lean#L12) · [16](来宾市公共消防设施管理条例.lean#L72) · [第 17 条 · 分句条件义务](条文补录601.lean#L66) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 19 条 · 完整引文语境下的选择办理](条文补录17801.lean#L29) · [20](来宾市公共消防设施管理条例.lean#L87) · [第 21 条 · 义务](行为规范001.lean#L54) · [22](来宾市公共消防设施管理条例.lean#L102) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 25 条 · 分项禁止](条文补录301.lean#L147) · [26](来宾市公共消防设施管理条例.lean#L115) · [27](来宾市公共消防设施管理条例.lean#L128) · [第 28 条 · 条件义务](条文补录401.lean#L93) · [第 29 条 · 罚款区间](条文补录001.lean#L85) · [30](施行日期.lean#L1) |
 | [来宾市农贸市场管理条例](原文/来宾市农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f5cecf061454b) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L169) · [3](来宾市农贸市场管理条例.lean#L11) · [第 4 条 · 层级职责核对](条文补录4701.lean#L13) · [5](来宾市农贸市场管理条例.lean#L27) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L25) · [7](来宾市农贸市场管理条例.lean#L45) · [第 8 条 · 并列两项任务](条文补录1101.lean#L26) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 10 条 · 并列三项任务](条文补录1101.lean#L39) · [第 11 条 · 分句条件禁止](条文补录601.lean#L105) · [第 12 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L61) · [第 14 条 · 会同办理](条文补录1201.lean#L26) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 分项义务](条文补录301.lean#L185) · [第 17 条 · 提前量](条文补录101.lean#L13) · [18](来宾市农贸市场管理条例.lean#L58) · [19](来宾市农贸市场管理条例.lean#L81) · [第 20 条 · 清单义务适用](条文补录2001.lean#L41) · [22](来宾市农贸市场管理条例.lean#L99) · [第 23 条 · 数量下限](条文补录101.lean#L25) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 25 条 · 规定要求核对](条文补录1401.lean#L52) · [第 26 条 · 禁止事项明示除外核对](条文补录8601.lean#L29) · [第 27 条 · 义务](行为规范001.lean#L65) · [第 28 条 · 法律法规转致](条文补录1001.lean#L52) · [第 29 条 · 罚款区间](条文补录001.lean#L101) · [第 30 条 · 罚款区间](条文补录001.lean#L115) · [第 31 条 · 罚款区间](数值规则.lean#L40) · [第 32 条 · 罚款区间](条文补录001.lean#L131) · [第 33 条 · 罚款区间](条文补录001.lean#L147) · [第 34 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 35 条 · 施行日](条文补录001.lean#L161) |
+| [来宾市北之江流域水资源保护条例](原文/来宾市北之江流域水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019aa07b5f6b72ef) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L72) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L76) · [8](来宾市北之江流域水资源保护条例.lean#L11) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L80) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 适应关系核对](条文补录2701.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L84) · [第 14 条 · 条件义务](条文补录401.lean#L106) · [第 15 条 · 明示途径核对](条文补录2701.lean#L38) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 19 条 · 并列行为核对](条文补录2301.lean#L54) · [第 20 条 · 分句条件义务](条文补录601.lean#L118) · [第 21 条 · 阶段义务](条文补录501.lean#L28) · [第 22 条 · 明示途径核对](条文补录2701.lean#L51) · [第 23 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 24 条 · 阶段义务](条文补录501.lean#L41) · [第 25 条 · 禁止行为](条文补录001.lean#L174) · [第 26 条 · 加强工作](条文补录1701.lean#L38) · [第 27 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 29 条 · 规定要求核对](条文补录1401.lean#L65) · [第 30 条 · 鼓励事项](条文补录1501.lean#L40) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L52) · [32](来宾市北之江流域水资源保护条例.lean#L28) · [第 33 条 · 并列三项任务](条文补录1101.lean#L52) · [第 34 条 · 禁止行为](条文补录001.lean#L191) · [第 35 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 37 条 · 分句条件义务](条文补录601.lean#L131) · [第 38 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 39 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 40 条 · 及时办理](条文补录1201.lean#L52) · [第 41 条 · 义务](行为规范001.lean#L88) · [第 42 条 · 法律法规转致](条文补录1001.lean#L65) · [第 43 条 · 列举行为择一核对](条文补录4201.lean#L11) · [44](来宾市北之江流域水资源保护条例.lean#L41) · [第 45 条 · 罚款区间](条文补录001.lean#L208) · [第 46 条 · 罚款区间](数值规则.lean#L53) · [第 47 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 48 条 · 施行日](条文补录14201.lean#L14) |
+| [来宾市城市二次供水管理条例（试行）](原文/来宾市城市二次供水管理条例（试行）.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c296200187f0a3de1879d3) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L205) · [3](来宾市城市二次供水管理条例（试行）.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L78) · [第 5 条 · 加强工作](条文补录1701.lean#L51) · [第 6 条 · 机构身份与职责记录](条文补录14803.lean#L10) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 8 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 9 条 · 牵头方与会同方的同案记录](条文补录14801.lean#L12) · [第 10 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 11 条 · 并列行为核对](条文补录2301.lean#L68) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L69) · [14](来宾市城市二次供水管理条例（试行）.lean#L24) · [第 15 条 · 条件禁止](条文补录401.lean#L119) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 17 条 · 分项义务](条文补录301.lean#L221) · [第 18 条 · 义务](行为规范001.lean#L95) · [第 19 条 · 义务](行为规范001.lean#L99) · [第 20 条 · 条件义务](条文补录401.lean#L132) · [第 21 条 · 义务](行为规范001.lean#L103) · [第 22 条 · 分句条件义务](条文补录601.lean#L144) · [第 23 条 · 两项禁止](条文补录601.lean#L157) · [第 24 条 · 法律法规转致](条文补录1001.lean#L78) · [第 25 条 · 任一情形](条文补录001.lean#L222) · [第 26 条 · 罚款上限](条文补录101.lean#L45) · [第 27 条 · 罚款区间](数值规则.lean#L66) · [第 28 条 · 罚款区间](条文补录001.lean#L237) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 30 条 · 施行日](条文补录001.lean#L250) |
 | [来宾市忻城土司文化遗产保护条例](原文/来宾市忻城土司文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101638a6c7c263433) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L244) · [3](来宾市忻城土司文化遗产保护条例.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [5](来宾市忻城土司文化遗产保护条例.lean#L26) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 7 条 · 实际情况和需要核对](条文补录7401.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L110) · [第 9 条 · 义务](行为规范001.lean#L114) · [第 10 条 · 义务](行为规范001.lean#L118) · [第 11 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L122) · [第 13 条 · 义务](行为规范001.lean#L126) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 15 条 · 组织实施主体](条文补录2201.lean#L25) · [第 16 条 · 加强工作](条文补录1701.lean#L64) · [第 17 条 · 会同分工核对](条文补录4401.lean#L12) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [19](来宾市忻城土司文化遗产保护条例.lean#L39) · [第 20 条 · 阶段义务](条文补录501.lean#L54) · [第 21 条 · 及时办理](条文补录1201.lean#L65) · [第 22 条 · 义务](行为规范001.lean#L130) · [第 23 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [24](来宾市忻城土司文化遗产保护条例.lean#L54) · [第 25 条 · 义务](行为规范001.lean#L134) · [第 26 条 · 条件义务](条文补录401.lean#L145) · [第 27 条 · 按项核对可选方式](条文补录9301.lean#L46) · [第 28 条 · 禁止行为](条文补录001.lean#L263) · [29](来宾市忻城土司文化遗产保护条例.lean#L68) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 31 条 · 义务](行为规范001.lean#L138) · [第 32 条 · 义务](行为规范001.lean#L142) · [33](来宾市忻城土司文化遗产保护条例.lean#L81) · [第 34 条 · 制定文件](条文补录1601.lean#L38) · [第 35 条 · 法律法规转致](条文补录1001.lean#L104) · [第 36 条 · 罚款区间](条文补录001.lean#L279) · [第 37 条 · 罚款区间](数值规则.lean#L79) · [38](来宾市忻城土司文化遗产保护条例.lean#L98) · [第 39 条 · 施行日](条文补录001.lean#L295) |
+| [来宾市秸秆露天禁烧和综合利用管理条例](原文/来宾市秸秆露天禁烧和综合利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cdb0404017cde30053c0f43) | 35 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L260) · [3](来宾市秸秆露天禁烧和综合利用管理条例.lean#L11) · [第 4 条 · 层级职责核对](条文补录4701.lean#L43) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L149) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 9 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 鼓励事项](条文补录1501.lean#L68) · [第 11 条 · 分句条件义务](条文补录601.lean#L170) · [第 12 条 · 并列义务](条文补录401.lean#L158) · [第 13 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 15 条 · 并列行为核对](条文补录2301.lean#L82) · [第 16 条 · 义务](行为规范001.lean#L153) · [第 17 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 18 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 19 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L12) · [第 20 条 · 并列三项任务](条文补录1101.lean#L65) · [21](来宾市秸秆露天禁烧和综合利用管理条例.lean#L23) · [第 22 条 · 层级职责核对](条文补录4701.lean#L58) · [第 23 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [24](来宾市秸秆露天禁烧和综合利用管理条例.lean#L38) · [第 25 条 · 层级职责核对](条文补录4701.lean#L73) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 27 条 · 直接负责事项](条文补录801.lean#L71) · [第 28 条 · 层级履行核对](条文补录4701.lean#L88) · [29](来宾市秸秆露天禁烧和综合利用管理条例.lean#L54) · [第 30 条 · 层级履行核对](条文补录4701.lean#L103) · [第 31 条 · 责任转致核对](条文补录3301.lean#L12) · [第 32 条 · 任一情形](条文补录001.lean#L308) · [第 33 条 · 罚款区间](数值规则.lean#L93) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 35 条 · 施行日](条文补录14201.lean#L28) |
 | [来宾市立法条例](原文/来宾市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019aa07e194d7306) | 77 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L277) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 7 条 · 义务](行为规范001.lean#L160) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 11 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L12) · [第 12 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 13 条 · 直接负责事项](条文补录801.lean#L86) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 15 条 · 主体许可行为](条文补录901.lean#L12) · [第 16 条 · 义务](行为规范001.lean#L164) · [第 17 条 · 义务](行为规范001.lean#L168) · [第 18 条 · 并列义务](条文补录401.lean#L171) · [第 19 条 · 明示途径核对](条文补录2701.lean#L64) · [第 20 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 21 条 · 条件义务](条文补录401.lean#L184) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 24 条 · 组织活动](条文补录1701.lean#L77) · [第 25 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 27 条 · 完整引文语境下的履行义务](条文补录17801.lean#L47) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 派员职责核对](条文补录2801.lean#L26) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 33 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 34 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 35 条 · 过半数](条文补录101.lean#L58) · [第 36 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 37 条 · 条件义务](条文补录401.lean#L197) · [第 38 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 39 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 40 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 41 条 · 派员职责核对](条文补录2801.lean#L39) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 43 条 · 条件义务](条文补录401.lean#L210) · [第 44 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 45 条 · 报告报送要求](条文补录2401.lean#L11) · [第 46 条 · 报告报送要求](条文补录2401.lean#L24) · [47](来宾市立法条例.lean#L13) · [第 48 条 · 事项及完整规范内容核对·选择办理](条文补录15201.lean#L11) · [第 49 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 50 条 · 过半数](条文补录101.lean#L71) · [第 51 条 · 可选办理方式](条文补录3101.lean#L68) · [第 52 条 · 决定审批主体](条文补录2201.lean#L38) · [第 53 条 · 可选决策程序](条文补录3101.lean#L82) · [第 54 条 · 日数余量](条文补录001.lean#L327) · [第 55 条 · 条件义务](条文补录401.lean#L223) · [第 56 条 · 日数余量](条文补录001.lean#L341) · [第 57 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 58 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 59 条 · 会同机构与办理环节](条文补录14802.lean#L11) · [第 60 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 61 条 · 日数余量](条文补录001.lean#L356) · [第 62 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 63 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 64 条 · 条件义务](条文补录401.lean#L236) · [第 65 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 66 条 · 日数余量](条文补录001.lean#L369) · [第 67 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 68 条 · 条件义务](条文补录401.lean#L249) · [第 69 条 · 主体许可行为](条文补录901.lean#L25) · [第 70 条 · 义务](行为规范001.lean#L172) · [第 71 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 72 条 · 义务](行为规范001.lean#L176) · [第 73 条 · 主体许可行为](条文补录901.lean#L38) · [第 74 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 75 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 76 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 77 条 · 施行日](条文补录14201.lean#L42) |
+| [来宾市高层建筑消防安全管理条例](原文/来宾市高层建筑消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f8ed853016f8f48312a01e2) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [3](来宾市高层建筑消防安全管理条例.lean#L11) · [第 4 条 · 并列义务](条文补录401.lean#L262) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 7 条 · 办理管理主体](条文补录2201.lean#L51) · [第 8 条 · 并列两项任务](条文补录1101.lean#L78) · [第 9 条 · 村居委员会职责](条文补录701.lean#L53) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 11 条 · 逐项分工核对](条文补录4301.lean#L28) · [第 12 条 · 分句条件义务](条文补录601.lean#L209) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 15 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [18](来宾市高层建筑消防安全管理条例.lean#L23) · [第 19 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 21 条 · 鼓励事项](条文补录1501.lean#L82) · [第 22 条 · 条件义务](条文补录401.lean#L275) · [第 23 条 · 明示主体的整句选择办理](条文补录14901.lean#L11) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L78) · [26](来宾市高层建筑消防安全管理条例.lean#L36) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 28 条 · 法律法规转致](条文补录1001.lean#L130) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 30 条 · 罚款区间](数值规则.lean#L106) · [第 31 条 · 罚款区间](条文补录001.lean#L383) · [第 32 条 · 罚款区间](条文补录001.lean#L396) · [第 33 条 · 罚款区间](条文补录001.lean#L409) · [第 34 条 · 任一情形](条文补录001.lean#L422) · [第 35 条 · 罚款区间](条文补录001.lean#L437) · [第 36 条 · 施行日](条文补录001.lean#L450) |
 | [来宾市公共文化体育设施管理条例](原文/来宾市公共文化体育设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4df370176fa0269820706) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 4 条 · 并列义务](条文补录401.lean#L28) · [第 5 条 · 鼓励事项](条文补录1501.lean#L12) · [第 6 条 · 并列行为核对](条文补录2301.lean#L40) · [第 7 条 · 加强工作](条文补录1701.lean#L12) · [第 8 条 · 清单职责适用](条文补录2001.lean#L13) · [第 9 条 · 清单职责适用](条文补录2001.lean#L27) · [第 10 条 · 按项核对列明工作](条文补录9301.lean#L29) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 12 条 · 分项义务](条文补录301.lean#L126) · [第 13 条 · 日数余量](条文补录001.lean#L43) · [第 14 条 · 条件义务](条文补录401.lean#L41) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 16 条 · 义务](行为规范001.lean#L39) · [第 17 条 · 义务](行为规范001.lean#L43) · [第 18 条 · 义务](行为规范001.lean#L47) · [第 19 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 20 条 · 同句分段核对义务与禁止](条文补录13001.lean#L12) · [第 21 条 · 鼓励事项](条文补录1501.lean#L26) · [第 22 条 · 义务履行逐份记录核对](条文补录14804.lean#L12) · [第 23 条 · 禁止行为](条文补录001.lean#L56) · [第 24 条 · 法律法规转致](条文补录1001.lean#L39) · [第 25 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 26 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 27 条 · 罚款区间](数值规则.lean#L27) · [第 28 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 29 条 · 施行日](条文补录001.lean#L72) |
-| [来宾市北之江流域水资源保护条例](原文/来宾市北之江流域水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019aa07b5f6b72ef) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L72) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L76) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L80) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 适应关系核对](条文补录2701.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L84) · [第 14 条 · 条件义务](条文补录401.lean#L106) · [第 15 条 · 明示途径核对](条文补录2701.lean#L38) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 19 条 · 并列行为核对](条文补录2301.lean#L54) · [第 20 条 · 分句条件义务](条文补录601.lean#L118) · [第 21 条 · 阶段义务](条文补录501.lean#L28) · [第 22 条 · 明示途径核对](条文补录2701.lean#L51) · [第 23 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 24 条 · 阶段义务](条文补录501.lean#L41) · [第 25 条 · 禁止行为](条文补录001.lean#L174) · [第 26 条 · 加强工作](条文补录1701.lean#L38) · [第 27 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 29 条 · 规定要求核对](条文补录1401.lean#L65) · [第 30 条 · 鼓励事项](条文补录1501.lean#L40) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 33 条 · 并列三项任务](条文补录1101.lean#L52) · [第 34 条 · 禁止行为](条文补录001.lean#L191) · [第 35 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 37 条 · 分句条件义务](条文补录601.lean#L131) · [第 38 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 39 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 40 条 · 及时办理](条文补录1201.lean#L52) · [第 41 条 · 义务](行为规范001.lean#L88) · [第 42 条 · 法律法规转致](条文补录1001.lean#L65) · [第 43 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 45 条 · 罚款区间](条文补录001.lean#L208) · [第 46 条 · 罚款区间](数值规则.lean#L53) · [第 47 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 48 条 · 施行日](条文补录14201.lean#L14) |
-| [来宾市城市二次供水管理条例（试行）](原文/来宾市城市二次供水管理条例（试行）.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c296200187f0a3de1879d3) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L205) · [第 4 条 · 并列原则核对](条文补录1401.lean#L78) · [第 5 条 · 加强工作](条文补录1701.lean#L51) · [第 6 条 · 机构身份与职责记录](条文补录14803.lean#L10) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 8 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 9 条 · 牵头方与会同方的同案记录](条文补录14801.lean#L12) · [第 10 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 11 条 · 并列行为核对](条文补录2301.lean#L68) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 15 条 · 条件禁止](条文补录401.lean#L119) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 17 条 · 分项义务](条文补录301.lean#L221) · [第 18 条 · 义务](行为规范001.lean#L95) · [第 19 条 · 义务](行为规范001.lean#L99) · [第 20 条 · 条件义务](条文补录401.lean#L132) · [第 21 条 · 义务](行为规范001.lean#L103) · [第 22 条 · 分句条件义务](条文补录601.lean#L144) · [第 23 条 · 两项禁止](条文补录601.lean#L157) · [第 24 条 · 法律法规转致](条文补录1001.lean#L78) · [第 25 条 · 任一情形](条文补录001.lean#L222) · [第 26 条 · 罚款上限](条文补录101.lean#L45) · [第 27 条 · 罚款区间](数值规则.lean#L66) · [第 28 条 · 罚款区间](条文补录001.lean#L237) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 30 条 · 施行日](条文补录001.lean#L250) |
-| [来宾市秸秆露天禁烧和综合利用管理条例](原文/来宾市秸秆露天禁烧和综合利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cdb0404017cde30053c0f43) | 35 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L260) · [第 4 条 · 层级职责核对](条文补录4701.lean#L43) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L149) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 9 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 鼓励事项](条文补录1501.lean#L68) · [第 11 条 · 分句条件义务](条文补录601.lean#L170) · [第 12 条 · 并列义务](条文补录401.lean#L158) · [第 13 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 15 条 · 并列行为核对](条文补录2301.lean#L82) · [第 16 条 · 义务](行为规范001.lean#L153) · [第 17 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 18 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 19 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L12) · [第 20 条 · 并列三项任务](条文补录1101.lean#L65) · [第 22 条 · 层级职责核对](条文补录4701.lean#L58) · [第 23 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [第 25 条 · 层级职责核对](条文补录4701.lean#L73) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 27 条 · 直接负责事项](条文补录801.lean#L71) · [第 28 条 · 层级履行核对](条文补录4701.lean#L88) · [第 30 条 · 层级履行核对](条文补录4701.lean#L103) · [第 31 条 · 责任转致核对](条文补录3301.lean#L12) · [第 32 条 · 任一情形](条文补录001.lean#L308) · [第 33 条 · 罚款区间](数值规则.lean#L93) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 35 条 · 施行日](条文补录14201.lean#L28) |
-| [来宾市高层建筑消防安全管理条例](原文/来宾市高层建筑消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f8ed853016f8f48312a01e2) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 4 条 · 并列义务](条文补录401.lean#L262) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 7 条 · 办理管理主体](条文补录2201.lean#L51) · [第 8 条 · 并列两项任务](条文补录1101.lean#L78) · [第 9 条 · 村居委员会职责](条文补录701.lean#L53) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 11 条 · 逐项分工核对](条文补录4301.lean#L28) · [第 12 条 · 分句条件义务](条文补录601.lean#L209) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 15 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 19 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 21 条 · 鼓励事项](条文补录1501.lean#L82) · [第 22 条 · 条件义务](条文补录401.lean#L275) · [第 23 条 · 明示主体的整句选择办理](条文补录14901.lean#L11) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 28 条 · 法律法规转致](条文补录1001.lean#L130) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 30 条 · 罚款区间](数值规则.lean#L106) · [第 31 条 · 罚款区间](条文补录001.lean#L383) · [第 32 条 · 罚款区间](条文补录001.lean#L396) · [第 33 条 · 罚款区间](条文补录001.lean#L409) · [第 34 条 · 任一情形](条文补录001.lean#L422) · [第 35 条 · 罚款区间](条文补录001.lean#L437) · [第 36 条 · 施行日](条文补录001.lean#L450) |

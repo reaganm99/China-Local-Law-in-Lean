@@ -2,7 +2,7 @@
 
 [返回广西壮族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **15 件**。其中 14 件合计 **507 条**，1 件条数待核。已开始 14 件，含 472 条规则和 13 条施行日。
+候选 **15 件**。其中 14 件合计 **507 条**，1 件条数待核。已开始 14 件，含 490 条规则和 13 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -149,6 +149,94 @@ theorem lakePersonalFarmBoatRule (v a d n : Bool) : lakePersonalFarmBoat v a d n
 
 example : lakePersonalFarmBoat true false true true false = true := by decide
 example : lakePersonalFarmBoat true false true true true = false := by decide
+```
+
+</details>
+
+### [百色市农贸市场管理条例](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b68fbbce133d9)
+
+索引公布日 2025-12-09，施行日 2025-12-09。
+
+> 第十三条　在农贸市场土地使用权招标、拍卖、挂牌文件中，应当载明土地使用权、房屋所有权不得擅自分割转让的内容。
+
+[第 13 条 · 农贸市场用地交易文件 · 查看 Lean 形式化](百色市农贸市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农贸市场用地交易文件。招标、拍卖、挂牌文件均须载明土地使用权与房屋所有权不得擅自分割转让。 -/
+def marketTransferNoticeRule (landUseRestriction buildingOwnershipRestriction : Bool) : Bool := landUseRestriction && buildingOwnershipRestriction
+
+theorem marketTransferNotice (landUseRestriction buildingOwnershipRestriction : Bool) (h : marketTransferNoticeRule landUseRestriction buildingOwnershipRestriction = true) : buildingOwnershipRestriction = true := by
+  cases buildingOwnershipRestriction <;> simp_all [marketTransferNoticeRule]
+
+example : marketTransferNoticeRule true true = true := by decide
+example : marketTransferNoticeRule true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　农贸市场经营管理者应当履行下列经营管理职责：
+> （一）建立并落实市场经营服务、治安、消防、环境卫生、食品安全、诚信经营、消费者纠纷投诉受理、突发事件报告和应急处置等管理制度，接受有关行政管理部门的监督；
+> （二）查验经营者的营业执照、许可证件和其他有关证明文件，建立经营者档案。对自产自销农产品的农民进行登记管理；
+> （三）在显著位置设置公示栏，公布农贸市场经营管理者基本信息、服务项目、收费标准、市场管理制度、食品安全信息、投诉举报电话等信息；
+> （四）按照农贸市场建设规范设置商品分类经营区域和市场摊位；
+> （五）设置经检定合格的复检计量器具，督促经营者使用与其经营事项相适应经检定合格的计量器具，并不得收取费用；
+> （六）依法配备相应的检验设备和人员，或者委托具有资质的食品检验机构，对经营者销售的食用农产品进行抽样检验或者快速检测；
+> （七）设置活禽经营区域的，应当按照动物防疫条件的相关要求分隔设置存放区、宰杀区、售卖区，配备通风、无害化处理等设施设备，设置排污通道，实行休市消毒或者市场区域轮休消毒制度；
+> （八）指定人员负责病媒生物预防控制工作，完善和落实防范、消除病媒生物的制度和措施；
+> （九）根据经营面积配备足量的专业保洁人员，及时清理市场内的垃圾、杂物、积水，保持市场内干净整洁，无乱挂乱吊、无乱堆乱放、无积水外溢、无垃圾散落；
+> （十）制止经营者随意摆摊设点、超摊（店）范围经营；
+> （十一）按照标准安装视频安防设施，并确保正常运行；
+> （十二）设立消费维权联络站，为解决消费者权益争议提供便利，配合消费者权益保护委员会对消费者投诉进行调查调解；
+> （十三）协助有关行政主管部门依法监督管理市场，制止经营者制售假冒伪劣商品和其他违法违规行为并报告有关部门；
+> （十四）法律、法规规定的其他职责。
+
+[第 22 条 · 农贸市场管理者证照查验与登记 · 查看 Lean 形式化](百色市农贸市场管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农贸市场管理者证照查验与登记。查验营业执照、许可证件和相关证明，建立经营者档案，并登记自产自销农户。 -/
+def marketManagerRecordsRule (businessLicenceChecked permitsChecked supportingDocumentsChecked sellerFilesKept selfProducerRecordsKept : Bool) : Bool := businessLicenceChecked && permitsChecked && supportingDocumentsChecked && sellerFilesKept && selfProducerRecordsKept
+
+theorem marketManagerRecords (businessLicenceChecked permitsChecked supportingDocumentsChecked sellerFilesKept selfProducerRecordsKept : Bool) (h : marketManagerRecordsRule businessLicenceChecked permitsChecked supportingDocumentsChecked sellerFilesKept selfProducerRecordsKept = true) : selfProducerRecordsKept = true := by
+  cases selfProducerRecordsKept <;> simp_all [marketManagerRecordsRule]
+
+example : marketManagerRecordsRule true true true true true = true := by decide
+example : marketManagerRecordsRule true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　农贸市场经营者应当遵守下列规定：
+> （一）依法办理营业执照、许可证件等相关证照，并在其经营场所的显著位置悬挂。销售自产农产品的农民除外；
+> （二）遵守合同约定和市场管理制度，服从管理；
+> （三）按照划行归市要求在指定的地点、区域从事经营活动，不得随意摆摊设点、超摊（店）范围经营；
+> （四）对销售的商品或者提供的服务实行明码标价；
+> （五）经营活禽应当实行存放区、宰杀区、售卖区相分离制度。对活禽销售区实行定期清栏、休市消毒或者区域消毒；
+> （六）消费者要求提供购货凭证的，应当予以提供；
+> （七）使用与经营事项相适应经检定合格的计量器具，不得将非商品本身的物品计入商品净含量；
+> （八）及时清理经营所产生的垃圾、杂物、积水，保持市场内通道畅通、摊（店）卫生整洁、物品堆放整齐；
+> （九）不得销售国家法律、法规禁止销售的商品（产品）；
+> （十）遵守法律、法规的其他规定。
+
+[第 23 条 · 农贸市场经营者提供购货凭证 · 查看 Lean 形式化](百色市农贸市场管理条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农贸市场经营者提供购货凭证。消费者提出凭证要求时，经营者应当提供。 -/
+def marketPurchaseReceiptRule (consumerRequested sellerProvided : Bool) : Bool := !consumerRequested || sellerProvided
+
+theorem marketPurchaseReceipt (consumerRequested sellerProvided : Bool) (h : consumerRequested = true) : marketPurchaseReceiptRule consumerRequested sellerProvided = sellerProvided := by
+  simp [marketPurchaseReceiptRule, h]
+
+example : marketPurchaseReceiptRule true true = true := by decide
+example : marketPurchaseReceiptRule true false = false := by decide
 ```
 
 </details>
@@ -313,6 +401,287 @@ example : youjiangEffectiveDate 20201231 = false := by decide
 
 </details>
 
+### [百色市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b690039a3343c)
+
+索引公布日 2025-12-09，施行日 2025-12-09。
+
+> 第三条　市容和环境卫生管理工作坚持以人为本、属地管理、科学高效、公众参与的原则。
+
+[第 3 条 · 市容和环境卫生管理原则 · 查看 Lean 形式化](百色市市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市容和环境卫生管理原则。坚持以人为本、属地管理、科学高效、公众参与。 -/
+def sanitationPrinciplesRule (peopleCentered territorialManagement scientificEfficient publicParticipation : Bool) : Bool := peopleCentered && territorialManagement && scientificEfficient && publicParticipation
+
+theorem sanitationPrinciples (peopleCentered territorialManagement scientificEfficient publicParticipation : Bool) (h : sanitationPrinciplesRule peopleCentered territorialManagement scientificEfficient publicParticipation = true) : publicParticipation = true := by
+  cases publicParticipation <;> simp_all [sanitationPrinciplesRule]
+
+example : sanitationPrinciplesRule true true true true = true := by decide
+example : sanitationPrinciplesRule true true true false = false := by decide
+```
+
+</details>
+
+> 第六条　提倡和鼓励居民委员会、住宅小区业主大会依法制定维护市容和环境卫生的公约，协助、组织、动员、指导社区内单位和居民积极参加市容和环境卫生管理活动，对社区内违反市容和环境卫生管理规定的行为进行监督、劝阻、举报。
+
+[第 6 条 · 社区公约的政策倡导 · 查看 Lean 形式化](百色市市容和环境卫生管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社区公约的政策倡导。提倡和鼓励居民委员会或住宅小区业主大会依法制定维护市容和环境卫生公约。 -/
+def communitySanitationCompactRule (residentsCommittee ownersAssembly lawfulCompact : Bool) : Bool := (residentsCommittee || ownersAssembly) && lawfulCompact
+
+theorem communitySanitationCompact (residentsCommittee ownersAssembly lawfulCompact : Bool) (h : ownersAssembly = true) : communitySanitationCompactRule residentsCommittee ownersAssembly lawfulCompact = lawfulCompact := by
+  simp [communitySanitationCompactRule, h]
+
+example : communitySanitationCompactRule false true true = true := by decide
+example : communitySanitationCompactRule true false false = false := by decide
+```
+
+</details>
+
+> 第十一条　城市照明设施的所有权人或者管理者，应当保持照明设施完好，出现破损、污损或者其他影响市容情形的，应当及时修复、清洁或者更换。
+
+[第 11 条 · 照明设施损污处置 · 查看 Lean 形式化](百色市市容和环境卫生管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 照明设施损污处置。照明设施破损、污损或出现其他影响市容情形时，所有权人或管理者须及时修复、清洁或者更换。 -/
+def lightingResponseRule (affectsAppearance timelyRepair timelyCleaning timelyReplacement : Bool) : Bool := !affectsAppearance || timelyRepair || timelyCleaning || timelyReplacement
+
+theorem lightingResponse (affectsAppearance timelyRepair timelyCleaning timelyReplacement : Bool) (h : timelyReplacement = true) : lightingResponseRule affectsAppearance timelyRepair timelyCleaning timelyReplacement = true := by
+  simp [lightingResponseRule, h]
+
+example : lightingResponseRule true false false true = true := by decide
+example : lightingResponseRule true false false false = false := by decide
+```
+
+</details>
+
+> 第二十四条　建设工程施工场地与市政道路连接的道路应当硬化，场内应当设置集水池、沉淀池、排水沟，出口处应当设置冲洗平台冲洗车辆。
+
+[第 24 条 · 施工场地道路与排水、冲洗设施 · 查看 Lean 形式化](百色市市容和环境卫生管理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施工场地道路与排水、冲洗设施。连接市政道路的道路应硬化，场内设置集水池、沉淀池及排水沟，出口应设冲洗平台冲洗车辆。 -/
+def constructionSiteDrainageRule (connectorPaved collectionPool sedimentationPool drainageDitch exitWashPlatform vehiclesWashedAtExit : Bool) : Bool := connectorPaved && collectionPool && sedimentationPool && drainageDitch && exitWashPlatform && vehiclesWashedAtExit
+
+theorem constructionSiteDrainage (connectorPaved collectionPool sedimentationPool drainageDitch exitWashPlatform vehiclesWashedAtExit : Bool) (h : constructionSiteDrainageRule connectorPaved collectionPool sedimentationPool drainageDitch exitWashPlatform vehiclesWashedAtExit = true) : vehiclesWashedAtExit = true := by
+  cases vehiclesWashedAtExit <;> simp_all [constructionSiteDrainageRule]
+
+example : constructionSiteDrainageRule true true true true true true = true := by decide
+example : constructionSiteDrainageRule true true true true true false = false := by decide
+```
+
+</details>
+
+### [百色市德保矮马遗传资源保护与利用条例](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dbdc0f6000c81)
+
+索引公布日 2026-04-03，施行日 2026-05-01。
+
+> 第一条　为了加强德保矮马遗传资源保护与利用，根据《中华人民共和国畜牧法》等法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的与依据 · 查看 Lean 形式化](百色市德保矮马遗传资源保护与利用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的与依据。立法目的涵盖保护和利用，并以畜牧法等法律法规为依据、结合本市实际。 -/
+def ponyEnactmentBasisRule (protectResources useResources statutoryBasis localConditions : Bool) : Bool := protectResources && useResources && statutoryBasis && localConditions
+
+theorem ponyEnactmentBasis (protectResources useResources statutoryBasis localConditions : Bool) (h : ponyEnactmentBasisRule protectResources useResources statutoryBasis localConditions = true) : localConditions = true := by
+  cases localConditions <;> simp_all [ponyEnactmentBasisRule]
+
+example : ponyEnactmentBasisRule true true true true = true := by decide
+example : ponyEnactmentBasisRule true true true false = false := by decide
+```
+
+</details>
+
+> 第三条　德保矮马遗传资源的保护与利用应当坚持政府主导、多元参与、保护优先、合理利用、可持续发展的原则。
+
+[第 3 条 · 保护与利用的原则 · 查看 Lean 形式化](百色市德保矮马遗传资源保护与利用条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护与利用的原则。实行政府主导、多元参与、保护优先、合理利用、可持续发展。 -/
+def ponyGovernancePrinciplesRule (governmentLed diverseParticipation conservationFirst reasonableUse sustainableDevelopment : Bool) : Bool := governmentLed && diverseParticipation && conservationFirst && reasonableUse && sustainableDevelopment
+
+theorem ponyGovernancePrinciples (governmentLed diverseParticipation conservationFirst reasonableUse sustainableDevelopment : Bool) (h : ponyGovernancePrinciplesRule governmentLed diverseParticipation conservationFirst reasonableUse sustainableDevelopment = true) : sustainableDevelopment = true := by
+  cases sustainableDevelopment <;> simp_all [ponyGovernancePrinciplesRule]
+
+example : ponyGovernancePrinciplesRule true true true true true = true := by decide
+example : ponyGovernancePrinciplesRule true true true true false = false := by decide
+```
+
+</details>
+
+> 第六条　百色市、德保县人民政府应当严格实行畜禽遗传资源保护制度，采取活体保种与遗传材料保存相结合的方式，加强德保矮马遗传资源保护。
+
+[第 6 条 · 市县政府施行制度义务 · 查看 Lean 形式化](百色市德保矮马遗传资源保护与利用条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市县政府施行制度义务。百色市和德保县人民政府应严格实行畜禽遗传资源保护制度。 -/
+def ponyProtectionSystemRule (isBaiseGovernment isDebaoGovernment implementsProtectionSystem : Bool) : Bool := !(isBaiseGovernment || isDebaoGovernment) || implementsProtectionSystem
+
+theorem ponyProtectionSystem (isBaiseGovernment isDebaoGovernment implementsProtectionSystem : Bool) (h : isDebaoGovernment = true) : ponyProtectionSystemRule isBaiseGovernment isDebaoGovernment implementsProtectionSystem = implementsProtectionSystem := by
+  simp [ponyProtectionSystemRule, h]
+
+example : ponyProtectionSystemRule true false true = true := by decide
+example : ponyProtectionSystemRule false true false = false := by decide
+```
+
+</details>
+
+> 第七条　百色市、德保县人民政府农业农村主管部门应当加强德保矮马遗传资源登记管理，定期组织开展德保矮马遗传资源调查与统计工作，掌握德保矮马种群规模、质量、结构、分布等基础信息。
+
+[第 7 条 · 农业农村主管部门登记调查职责 · 查看 Lean 形式化](百色市德保矮马遗传资源保护与利用条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业农村主管部门登记调查职责。加强登记管理，定期组织调查和统计。 -/
+def ponyRegistrationSurveyRule (registrationManaged periodicSurvey periodicStatistics : Bool) : Bool := registrationManaged && periodicSurvey && periodicStatistics
+
+theorem ponyRegistrationSurvey (registrationManaged periodicSurvey periodicStatistics : Bool) (h : ponyRegistrationSurveyRule registrationManaged periodicSurvey periodicStatistics = true) : periodicStatistics = true := by
+  cases periodicStatistics <;> simp_all [ponyRegistrationSurveyRule]
+
+example : ponyRegistrationSurveyRule true true true = true := by decide
+example : ponyRegistrationSurveyRule true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　鼓励和支持高等学校、科研机构、企业加强德保矮马遗传资源保护与利用的研究，推动研究成果的转化应用。
+
+[第 13 条 · 成果转化的政策支持 · 查看 Lean 形式化](百色市德保矮马遗传资源保护与利用条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 成果转化的政策支持。鼓励和支持高校、科研机构、企业开展有关研究并推动成果转化应用。 -/
+def ponyResearchSupportRule (encouraged supported promotesApplication : Bool) : Bool := encouraged && supported && promotesApplication
+
+theorem ponyResearchSupport (encouraged supported promotesApplication : Bool) (h : ponyResearchSupportRule encouraged supported promotesApplication = true) : promotesApplication = true := by
+  cases promotesApplication <;> simp_all [ponyResearchSupportRule]
+
+example : ponyResearchSupportRule true true true = true := by decide
+example : ponyResearchSupportRule true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　鼓励和支持涉马行业协会依法参与德保矮马遗传资源保护与利用，发挥其在行业服务、行业自律和行业协调等方面的作用。
+
+[第 16 条 · 涉马行业协会参与的政策支持 · 查看 Lean 形式化](百色市德保矮马遗传资源保护与利用条例.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 涉马行业协会参与的政策支持。鼓励和支持涉马行业协会依法参与保护与利用。 -/
+def ponyAssociationParticipationRule (isEquineAssociation encouraged supported lawfulParticipation : Bool) : Bool := isEquineAssociation && encouraged && supported && lawfulParticipation
+
+theorem ponyAssociationParticipation (isEquineAssociation encouraged supported lawfulParticipation : Bool) (h : ponyAssociationParticipationRule isEquineAssociation encouraged supported lawfulParticipation = true) : lawfulParticipation = true := by
+  cases lawfulParticipation <;> simp_all [ponyAssociationParticipationRule]
+
+example : ponyAssociationParticipationRule true true true true = true := by decide
+example : ponyAssociationParticipationRule true true true false = false := by decide
+```
+
+</details>
+
+> 第二十条　本条例自2026年5月1日起施行。
+
+[第 20 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260501 day
+
+theorem boundary : ¬ started 20260430 ∧ started 20260501 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
+### [百色市扬尘污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181813ca99901814814db923c57)
+
+索引公布日 2022-04-11，施行日 2022-10-01。
+
+> 第十一条　房屋或者其他建（构）筑物拆除施工，除遵守本条例第九条规定外，还应当采取下列防尘措施：
+> （一）配备并使用防风抑尘设备；
+> （二）采取持续加压喷淋措施；
+> （三）人口密集区、临街区拆除作业设置防护排架，并外挂密目式防尘安全网；
+> （四）采用爆破方式拆除的，在爆破作业区外围洒水喷淋，爆破后立即采取相应防尘措施；
+> （五）拆除工程完成后不能及时开工建设的，采取覆盖、洒水等防尘措施。
+
+[第 11 条 · 拆除工程完工后待建期防尘 · 查看 Lean 形式化](百色市扬尘污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拆除工程完工后待建期防尘。完成拆除后不能及时开工建设时，采取覆盖、洒水等防尘措施。 -/
+def demolitionWaitingDustRule (demolitionComplete constructionDelayed covered watered otherDustControl : Bool) : Bool := !(demolitionComplete && constructionDelayed) || covered || watered || otherDustControl
+
+theorem demolitionWaitingDust (demolitionComplete constructionDelayed covered watered otherDustControl : Bool) (h : covered = true) : demolitionWaitingDustRule demolitionComplete constructionDelayed covered watered otherDustControl = true := by
+  simp [demolitionWaitingDustRule, h]
+
+example : demolitionWaitingDustRule true true true false false = true := by decide
+example : demolitionWaitingDustRule true true false false false = false := by decide
+```
+
+</details>
+
+> 第十八条　开矿采石及其加工作业，应当采取下列防尘措施：
+> （一）开采作业采用自带收尘器的钻孔设备，在爆破环节采取水泡泥除尘、湿式喷淋除尘等措施；
+> （二）产生粉尘的生产设备、生产环节采取封闭负压除尘措施或者其他有效除尘措施；
+> （三）矿石输送应当采用封闭输送带，并对上、下料口进行密闭；矿石装卸应当采取密闭措施，并采取喷淋等降尘措施。
+
+[第 18 条 · 矿石输送环节防尘 · 查看 Lean 形式化](百色市扬尘污染防治条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 矿石输送环节防尘。矿石输送采用封闭输送带，上料口和下料口密闭。 -/
+def oreConveyanceDustRule (enclosedConveyor sealedLoadingInlet sealedDischargeOutlet : Bool) : Bool := enclosedConveyor && sealedLoadingInlet && sealedDischargeOutlet
+
+theorem oreConveyanceDust (enclosedConveyor sealedLoadingInlet sealedDischargeOutlet : Bool) (h : oreConveyanceDustRule enclosedConveyor sealedLoadingInlet sealedDischargeOutlet = true) : sealedDischargeOutlet = true := by
+  cases sealedDischargeOutlet <;> simp_all [oreConveyanceDustRule]
+
+example : oreConveyanceDustRule true true true = true := by decide
+example : oreConveyanceDustRule true true false = false := by decide
+```
+
+</details>
+
 ### [百色市澄碧河水库水质保护条例](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b68486c282aa0)
 
 索引公布日 2025-12-09，施行日 2025-12-09。
@@ -441,47 +810,22 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
-### [百色市德保矮马遗传资源保护与利用条例](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dbdc0f6000c81)
-
-索引公布日 2026-04-03。
-
-> 第二十条　本条例自2026年5月1日起施行。
-
-[第 20 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260501 day
-
-theorem boundary : ¬ started 20260430 ∧ started 20260501 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [百色市万峰湖保护条例](原文/百色市万峰湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a01863a4209e941b5) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](百色市万峰湖保护条例.lean#L11) · [3](百色市万峰湖保护条例.lean#L26) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 并列两项任务](条文补录1101.lean#L13) · [第 6 条 · 分项义务](条文补录301.lean#L14) · [第 7 条 · 分项义务](条文补录301.lean#L34) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 两项义务分句核对](条文补录4901.lean#L12) · [12](百色市万峰湖保护条例.lean#L42) · [第 13 条 · 义务](行为规范001.lean#L16) · [第 14 条 · 并列依据核对](条文补录2301.lean#L12) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 16 条 · 义务](行为规范001.lean#L20) · [第 17 条 · 禁止行为](条文补录001.lean#L14) · [18](百色市万峰湖保护条例.lean#L57) · [19](百色市万峰湖保护条例.lean#L76) · [第 20 条 · 制定编制主体](条文补录2201.lean#L12) · [第 21 条 · 并列义务](条文补录401.lean#L15) · [第 22 条 · 并列义务](条文补录401.lean#L28) · [第 23 条 · 加强工作](条文补录1701.lean#L12) · [第 24 条 · 鼓励事项](条文补录1501.lean#L26) · [第 25 条 · 并列两项任务](条文补录1101.lean#L26) · [第 27 条 · 并列两项任务](条文补录1101.lean#L39) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 29 条 · 责任转致核对](条文补录3301.lean#L12) · [第 30 条 · 罚款区间](数值规则.lean#L11) · [31](百色市万峰湖保护条例.lean#L91) · [第 32 条 · 施行日](条文补录001.lean#L35) |
+| [百色市万峰湖保护条例](原文/百色市万峰湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a01863a4209e941b5) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](百色市万峰湖保护条例.lean#L11) · [3](百色市万峰湖保护条例.lean#L26) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 并列两项任务](条文补录1101.lean#L13) · [第 6 条 · 分项义务](条文补录301.lean#L14) · [第 7 条 · 分项义务](条文补录301.lean#L34) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 两项义务分句核对](条文补录4901.lean#L12) · [12](百色市万峰湖保护条例.lean#L42) · [第 13 条 · 义务](行为规范001.lean#L16) · [第 14 条 · 并列依据核对](条文补录2301.lean#L12) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 16 条 · 义务](行为规范001.lean#L20) · [第 17 条 · 禁止行为](条文补录001.lean#L14) · [18](百色市万峰湖保护条例.lean#L57) · [19](百色市万峰湖保护条例.lean#L76) · [第 20 条 · 制定编制主体](条文补录2201.lean#L12) · [第 21 条 · 并列义务](条文补录401.lean#L15) · [第 22 条 · 并列义务](条文补录401.lean#L28) · [第 23 条 · 加强工作](条文补录1701.lean#L12) · [第 24 条 · 鼓励事项](条文补录1501.lean#L26) · [第 25 条 · 并列两项任务](条文补录1101.lean#L26) · [第 26 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 27 条 · 并列两项任务](条文补录1101.lean#L39) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 29 条 · 责任转致核对](条文补录3301.lean#L12) · [第 30 条 · 罚款区间](数值规则.lean#L11) · [31](百色市万峰湖保护条例.lean#L91) · [第 32 条 · 施行日](条文补录001.lean#L35) |
+| [百色市农贸市场管理条例](原文/百色市农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b68fbbce133d9) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L93) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 并列两项任务](条文补录1101.lean#L52) · [第 8 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 9 条 · 分句条件禁止](条文补录601.lean#L40) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 11 条 · 条件禁止](条文补录401.lean#L54) · [第 12 条 · 依法办理主体核对](条文补录5501.lean#L12) · [13](百色市农贸市场管理条例.lean#L11) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 15 条 · 数量上限](条文补录101.lean#L41) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 17 条 · 分项义务](条文补录301.lean#L109) · [第 18 条 · 提前量](条文补录101.lean#L53) · [第 19 条 · 义务](行为规范001.lean#L50) · [第 20 条 · 义务与禁止](条文补录601.lean#L53) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L52) · [22](百色市农贸市场管理条例.lean#L24) · [23](百色市农贸市场管理条例.lean#L51) · [第 24 条 · 义务](行为规范001.lean#L54) · [第 25 条 · 法律法规转致](条文补录1001.lean#L13) · [第 26 条 · 罚款区间](数值规则.lean#L40) · [第 27 条 · 罚款区间](条文补录001.lean#L91) · [第 28 条 · 罚款区间](条文补录001.lean#L104) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 30 条 · 施行日](条文补录14201.lean#L14) |
 | [百色市右江流域水环境保护条例](原文/百色市右江流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b69091de434df) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 决定审批主体](条文补录2201.lean#L25) · [3](百色市右江流域水环境保护条例.lean#L11) · [第 4 条 · 单项政策用词核对](条文补录6401.lean#L10) · [5](百色市右江流域水环境保护条例.lean#L25) · [第 6 条 · 公示公开要求](条文补录2401.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L61) · [第 8 条 · 许可条件与依据](条文补录2101.lean#L12) · [第 9 条 · 鼓励事项](条文补录1501.lean#L40) · [第 10 条 · 义务](行为规范001.lean#L65) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 12 条 · 分句条件义务](条文补录601.lean#L66) · [第 13 条 · 并列义务](条文补录401.lean#L67) · [第 14 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 15 条 · 义务](行为规范001.lean#L69) · [16](百色市右江流域水环境保护条例.lean#L43) · [第 17 条 · 义务与禁止](条文补录601.lean#L79) · [18](百色市右江流域水环境保护条例.lean#L58) · [第 19 条 · 及时办理](条文补录1201.lean#L13) · [第 20 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [21](百色市右江流域水环境保护条例.lean#L73) · [第 22 条 · 组织活动](条文补录1701.lean#L25) · [第 23 条 · 办理程度核对](条文补录2501.lean#L26) · [第 24 条 · 加强工作](条文补录1701.lean#L38) · [第 25 条 · 加强工作](条文补录1701.lean#L51) · [第 26 条 · 依指定依据办理](条文补录1201.lean#L26) · [第 27 条 · 禁止行为](条文补录001.lean#L117) · [第 28 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 29 条 · 直接负责事项](条文补录801.lean#L56) · [第 30 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 31 条 · 阶段义务](条文补录501.lean#L15) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L12) · [33](百色市右江流域水环境保护条例.lean#L89) · [第 34 条 · 加强工作](条文补录1701.lean#L64) · [第 35 条 · 并列三项任务](条文补录1101.lean#L65) · [第 36 条 · 法律法规转致](条文补录1001.lean#L39) · [第 37 条 · 罚款区间](条文补录001.lean#L136) · [第 38 条 · 罚款区间](条文补录001.lean#L149) · [第 39 条 · 罚款区间](数值规则.lean#L53) · [第 40 条 · 罚款区间](条文补录001.lean#L164) · [第 41 条 · 任一情形](条文补录001.lean#L177) · [第 42 条 · 定义的列明主体择一核对](条文补录7301.lean#L26) · [43](百色市右江流域水环境保护条例.lean#L104) |
+| [百色市市容和环境卫生管理条例](原文/百色市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b690039a3343c) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L149) · [3](百色市市容和环境卫生管理条例.lean#L11) · [第 4 条 · 层级职责核对](条文补录4701.lean#L13) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [6](百色市市容和环境卫生管理条例.lean#L24) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 8 条 · 决定审批主体](条文补录2201.lean#L51) · [第 9 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 10 条 · 并列行为核对](条文补录2301.lean#L26) · [11](百色市市容和环境卫生管理条例.lean#L37) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L54) · [第 14 条 · 并列公开核对](条文补录2301.lean#L40) · [第 15 条 · 加强工作](条文补录1701.lean#L77) · [第 16 条 · 并列两项任务](条文补录1101.lean#L78) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 18 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 20 条 · 义务中的两项关联记录](条文补录14801.lean#L12) · [第 21 条 · 并列义务](条文补录401.lean#L132) · [第 22 条 · 禁止行为](条文补录001.lean#L279) · [第 23 条 · 禁止](行为规范001.lean#L103) · [24](百色市市容和环境卫生管理条例.lean#L50) · [第 25 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 27 条 · 公示公开要求](条文补录2401.lean#L24) · [第 28 条 · 机构身份与应办事项记录](条文补录14802.lean#L10) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 30 条 · 义务](行为规范001.lean#L107) · [第 31 条 · 法律法规转致](条文补录1001.lean#L65) · [第 32 条 · 罚款区间](条文补录001.lean#L303) · [第 33 条 · 罚款区间](条文补录001.lean#L316) · [第 34 条 · 罚款区间](条文补录001.lean#L331) · [第 35 条 · 罚款区间](条文补录001.lean#L345) · [第 36 条 · 罚款区间](条文补录001.lean#L358) · [第 37 条 · 罚款区间](数值规则.lean#L80) · [第 38 条 · 罚款区间](条文补录001.lean#L371) · [第 39 条 · 罚款区间](条文补录001.lean#L385) · [第 40 条 · 罚款区间](条文补录001.lean#L398) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 42 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 43 条 · 施行日](条文补录14201.lean#L28) |
+| [百色市德保矮马遗传资源保护与利用条例](原文/百色市德保矮马遗传资源保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dbdc0f6000c81) | 20 | [1](百色市德保矮马遗传资源保护与利用条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L165) · [3](百色市德保矮马遗传资源保护与利用条例.lean#L24) · [第 4 条 · 主体许可行为](条文补录901.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [6](百色市德保矮马遗传资源保护与利用条例.lean#L37) · [7](百色市德保矮马遗传资源保护与利用条例.lean#L50) · [第 8 条 · 并列两项任务](条文补录1101.lean#L91) · [第 9 条 · 加强工作](条文补录1701.lean#L90) · [第 10 条 · 鼓励事项](条文补录1501.lean#L54) · [第 11 条 · 并列两项任务](条文补录1101.lean#L104) · [第 12 条 · 义务](行为规范001.lean#L114) · [13](百色市德保矮马遗传资源保护与利用条例.lean#L63) · [第 14 条 · 并列两项任务](条文补录1101.lean#L117) · [第 15 条 · 鼓励事项](条文补录1501.lean#L68) · [16](百色市德保矮马遗传资源保护与利用条例.lean#L76) · [第 17 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L12) · [第 18 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L64) · [20](施行日期.lean#L1) |
+| [百色市扬尘污染防治条例](原文/百色市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813ca99901814814db923c57) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L182) · [第 3 条 · 层级职责核对](条文补录4701.lean#L28) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 义务](行为规范001.lean#L121) · [第 6 条 · 并列四项任务](条文补录1101.lean#L130) · [第 7 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 8 条 · 义务](行为规范001.lean#L125) · [第 9 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 10 条 · 清单义务适用](条文补录2001.lean#L27) · [11](百色市扬尘污染防治条例.lean#L11) · [第 12 条 · 清单义务适用](条文补录2001.lean#L41) · [第 13 条 · 层级履行核对](条文补录4701.lean#L43) · [第 14 条 · 清单义务适用](条文补录2001.lean#L55) · [第 15 条 · 清单义务适用](条文补录2001.lean#L69) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L105) · [18](百色市扬尘污染防治条例.lean#L29) · [第 19 条 · 分句条件义务](条文补录601.lean#L118) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 21 条 · 制定文件](条文补录1601.lean#L77) · [第 22 条 · 加强工作](条文补录1701.lean#L103) · [第 23 条 · 义务](行为规范001.lean#L129) · [第 24 条 · 罚款区间](条文补录001.lean#L414) · [第 25 条 · 罚款区间](条文补录001.lean#L430) · [第 26 条 · 罚款区间](数值规则.lean#L93) · [第 27 条 · 已有规定转致核对](条文补录3301.lean#L68) · [第 28 条 · 施行日](条文补录14201.lean#L42) |
 | [百色市澄碧河水库水质保护条例](原文/百色市澄碧河水库水质保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b68486c282aa0) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [2](百色市澄碧河水库水质保护条例.lean#L11) · [3](百色市澄碧河水库水质保护条例.lean#L25) · [第 4 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 5 条 · 普遍禁止](条文补录701.lean#L27) · [第 6 条 · 加强工作](条文补录1701.lean#L155) · [7](百色市澄碧河水库水质保护条例.lean#L39) · [第 8 条 · 分项义务](条文补录301.lean#L199) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 10 条 · 按项核对可选方式](条文补录9301.lean#L63) · [第 11 条 · 规划方案核对](条文补录1401.lean#L65) · [第 12 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 13 条 · 标准规范核对](条文补录1401.lean#L78) · [第 14 条 · 禁止行为](条文补录001.lean#L540) · [第 15 条 · 禁止行为](条文补录001.lean#L556) · [第 16 条 · 禁止行为](条文补录001.lean#L571) · [17](百色市澄碧河水库水质保护条例.lean#L59) · [第 18 条 · 条件义务](条文补录401.lean#L158) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 20 条 · 条件义务](条文补录401.lean#L171) · [第 21 条 · 规定要求核对](条文补录1401.lean#L91) · [第 22 条 · 并列义务](条文补录401.lean#L184) · [第 23 条 · 鼓励支持职责核对](条文补录2801.lean#L13) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 25 条 · 义务](行为规范001.lean#L136) · [第 26 条 · 工作日数余量](条文补录001.lean#L587) · [第 27 条 · 任一情形](条文补录001.lean#L601) · [第 28 条 · 罚款区间](条文补录001.lean#L620) · [第 29 条 · 罚款区间](数值规则.lean#L119) · [第 30 条 · 责任转致核对](条文补录3301.lean#L82) · [第 31 条 · 施行日](条文补录14201.lean#L56) |
-| [百色市立法条例](原文/百色市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b684d02c22acc) | 82 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L28) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 11 条 · 义务](行为规范001.lean#L143) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 13 条 · 另有规定转致核对](条文补录3301.lean#L96) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 15 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L12) · [第 16 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 18 条 · 义务](行为规范001.lean#L147) · [第 19 条 · 办理管理主体](条文补录2201.lean#L64) · [第 20 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 21 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 22 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 23 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 25 条 · 日数余量](条文补录001.lean#L634) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 28 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 29 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 30 条 · 派员职责核对](条文补录2801.lean#L26) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 36 条 · 过半数](条文补录101.lean#L86) · [第 38 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 39 条 · 条件义务](条文补录401.lean#L197) · [第 40 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 41 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 42 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 43 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 44 条 · 派员职责核对](条文补录2801.lean#L39) · [第 45 条 · 条件义务](条文补录401.lean#L210) · [第 46 条 · 阶段义务](条文补录501.lean#L93) · [第 47 条 · 报告报送要求](条文补录2401.lean#L50) · [48](百色市立法条例.lean#L13) · [第 49 条 · 事前授权分支核对](条文补录3701.lean#L96) · [第 50 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 51 条 · 过半数](条文补录101.lean#L99) · [第 52 条 · 可选决策程序](条文补录3101.lean#L54) · [第 53 条 · 可选办理方式](条文补录3101.lean#L68) · [第 54 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 55 条 · 决定审批主体](条文补录2201.lean#L77) · [第 56 条 · 可选决策程序](条文补录3101.lean#L82) · [第 58 条 · 日数余量](条文补录001.lean#L648) · [第 59 条 · 条件义务](条文补录401.lean#L223) · [第 60 条 · 日数余量](条文补录001.lean#L662) · [第 61 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 62 条 · 限定方式与选择办理](条文补录13801.lean#L28) · [第 63 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 64 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 65 条 · 过半数](条文补录101.lean#L112) · [第 66 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 67 条 · 条件义务](条文补录401.lean#L236) · [第 68 条 · 条件义务](条文补录401.lean#L249) · [第 69 条 · 直接负责事项](条文补录801.lean#L161) · [第 70 条 · 条件义务](条文补录401.lean#L262) · [第 71 条 · 日数余量](条文补录001.lean#L677) · [第 72 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 73 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 74 条 · 主体许可行为](条文补录901.lean#L51) · [第 75 条 · 义务](行为规范001.lean#L151) · [第 76 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 77 条 · 义务](行为规范001.lean#L155) · [第 78 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 79 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 80 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 81 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 82 条 · 施行日](条文补录14201.lean#L70) |
+| [百色市立法条例](原文/百色市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b684d02c22acc) | 82 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L28) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 11 条 · 义务](行为规范001.lean#L143) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 13 条 · 另有规定转致核对](条文补录3301.lean#L96) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 15 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L12) · [第 16 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 18 条 · 义务](行为规范001.lean#L147) · [第 19 条 · 办理管理主体](条文补录2201.lean#L64) · [第 20 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 21 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 22 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 23 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 24 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 25 条 · 日数余量](条文补录001.lean#L634) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 28 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 29 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 30 条 · 派员职责核对](条文补录2801.lean#L26) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 36 条 · 过半数](条文补录101.lean#L86) · [第 38 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 39 条 · 条件义务](条文补录401.lean#L197) · [第 40 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 41 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 42 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 43 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 44 条 · 派员职责核对](条文补录2801.lean#L39) · [第 45 条 · 条件义务](条文补录401.lean#L210) · [第 46 条 · 阶段义务](条文补录501.lean#L93) · [第 47 条 · 报告报送要求](条文补录2401.lean#L50) · [48](百色市立法条例.lean#L13) · [第 49 条 · 事前授权分支核对](条文补录3701.lean#L96) · [第 50 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 51 条 · 过半数](条文补录101.lean#L99) · [第 52 条 · 可选决策程序](条文补录3101.lean#L54) · [第 53 条 · 可选办理方式](条文补录3101.lean#L68) · [第 54 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 55 条 · 决定审批主体](条文补录2201.lean#L77) · [第 56 条 · 可选决策程序](条文补录3101.lean#L82) · [第 57 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 58 条 · 日数余量](条文补录001.lean#L648) · [第 59 条 · 条件义务](条文补录401.lean#L223) · [第 60 条 · 日数余量](条文补录001.lean#L662) · [第 61 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 62 条 · 限定方式与选择办理](条文补录13801.lean#L28) · [第 63 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 64 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 65 条 · 过半数](条文补录101.lean#L112) · [第 66 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 67 条 · 条件义务](条文补录401.lean#L236) · [第 68 条 · 条件义务](条文补录401.lean#L249) · [第 69 条 · 直接负责事项](条文补录801.lean#L161) · [第 70 条 · 条件义务](条文补录401.lean#L262) · [第 71 条 · 日数余量](条文补录001.lean#L677) · [第 72 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 73 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 74 条 · 主体许可行为](条文补录901.lean#L51) · [第 75 条 · 义务](行为规范001.lean#L151) · [第 76 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 77 条 · 义务](行为规范001.lean#L155) · [第 78 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 79 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 80 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 81 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 82 条 · 施行日](条文补录14201.lean#L70) |
 | [百色市停车场管理条例](原文/百色市停车场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016ce225cb1c1d83) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 8 条 · 适用语境与履行义务](条文补录14403.lean#L28) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 10 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 12 条 · 条件禁止](条文补录401.lean#L41) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 14 条 · 义务](行为规范001.lean#L27) · [第 15 条 · 禁止](行为规范001.lean#L31) · [第 16 条 · 当时履责分支核对](条文补录3701.lean#L12) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 18 条 · 义务](行为规范001.lean#L39) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 21 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 22 条 · 义务](行为规范001.lean#L43) · [第 23 条 · 主体许可行为](条文补录901.lean#L12) · [第 24 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 25 条 · 分项义务](条文补录301.lean#L53) · [第 26 条 · 数量下限](条文补录101.lean#L13) · [第 27 条 · 分句条件义务](条文补录601.lean#L14) · [第 28 条 · 列举情形之一](条文补录301.lean#L73) · [第 29 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 30 条 · 指定主体实际经办的核对](条文补录14402.lean#L10) · [第 31 条 · 清单义务适用](条文补录2001.lean#L13) · [第 32 条 · 数量上限](条文补录101.lean#L24) · [第 33 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 34 条 · 分句条件义务](条文补录601.lean#L27) · [第 35 条 · 责任转致核对](条文补录3301.lean#L40) · [第 36 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 37 条 · 罚款区间](条文补录001.lean#L48) · [第 38 条 · 罚款区间](数值规则.lean#L25) · [第 39 条 · 罚款区间](条文补录001.lean#L61) · [第 40 条 · 罚款区间](条文补录001.lean#L76) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 42 条 · 施行日](条文补录14401.lean#L14) |
-| [百色市农贸市场管理条例](原文/百色市农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b68fbbce133d9) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L93) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 并列两项任务](条文补录1101.lean#L52) · [第 8 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 9 条 · 分句条件禁止](条文补录601.lean#L40) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 11 条 · 条件禁止](条文补录401.lean#L54) · [第 12 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 15 条 · 数量上限](条文补录101.lean#L41) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 17 条 · 分项义务](条文补录301.lean#L109) · [第 18 条 · 提前量](条文补录101.lean#L53) · [第 19 条 · 义务](行为规范001.lean#L50) · [第 20 条 · 义务与禁止](条文补录601.lean#L53) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 24 条 · 义务](行为规范001.lean#L54) · [第 25 条 · 法律法规转致](条文补录1001.lean#L13) · [第 26 条 · 罚款区间](数值规则.lean#L40) · [第 27 条 · 罚款区间](条文补录001.lean#L91) · [第 28 条 · 罚款区间](条文补录001.lean#L104) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 30 条 · 施行日](条文补录14201.lean#L14) |
 | [百色市城市绿化条例](原文/百色市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec018552d5dbc3525a) | 36 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 4 条 · 职责分工事项](条文补录801.lean#L71) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 6 条 · 主体权利行使](条文补录901.lean#L25) · [第 7 条 · 义务](行为规范001.lean#L76) · [第 8 条 · 义务](行为规范001.lean#L80) · [第 9 条 · 条件义务](条文补录401.lean#L80) · [第 10 条 · 阶段义务](条文补录501.lean#L28) · [第 11 条 · 阶段义务](条文补录501.lean#L41) · [第 12 条 · 条件义务](条文补录401.lean#L93) · [第 13 条 · 期限余量](数值规则.lean#L66) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 16 条 · 规定要求核对](条文补录1401.lean#L39) · [第 17 条 · 义务](行为规范001.lean#L84) · [第 18 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 19 条 · 制定编制主体](条文补录2201.lean#L38) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 21 条 · 分项义务](条文补录301.lean#L129) · [第 22 条 · 禁止](行为规范001.lean#L88) · [第 23 条 · 禁止](行为规范001.lean#L92) · [第 24 条 · 条件义务](条文补录401.lean#L106) · [第 25 条 · 条件义务](条文补录401.lean#L119) · [第 26 条 · 禁止](行为规范001.lean#L96) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 28 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 29 条 · 禁止行为](条文补录001.lean#L194) · [第 30 条 · 法律法规转致](条文补录1001.lean#L52) · [第 31 条 · 罚款区间](条文补录001.lean#L212) · [第 32 条 · 罚款区间](条文补录001.lean#L225) · [第 33 条 · 罚款区间](条文补录001.lean#L238) · [第 34 条 · 罚款区间](条文补录001.lean#L251) · [第 35 条 · 可选行为记录](条文补录9901.lean#L12) · [第 36 条 · 施行日](条文补录001.lean#L266) |
-| [百色市市容和环境卫生管理条例](原文/百色市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b690039a3343c) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L149) · [第 4 条 · 层级职责核对](条文补录4701.lean#L13) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 8 条 · 决定审批主体](条文补录2201.lean#L51) · [第 9 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 10 条 · 并列行为核对](条文补录2301.lean#L26) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L54) · [第 14 条 · 并列公开核对](条文补录2301.lean#L40) · [第 15 条 · 加强工作](条文补录1701.lean#L77) · [第 16 条 · 并列两项任务](条文补录1101.lean#L78) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 18 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 20 条 · 义务中的两项关联记录](条文补录14801.lean#L12) · [第 21 条 · 并列义务](条文补录401.lean#L132) · [第 22 条 · 禁止行为](条文补录001.lean#L279) · [第 23 条 · 禁止](行为规范001.lean#L103) · [第 25 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 27 条 · 公示公开要求](条文补录2401.lean#L24) · [第 28 条 · 机构身份与应办事项记录](条文补录14802.lean#L10) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 30 条 · 义务](行为规范001.lean#L107) · [第 31 条 · 法律法规转致](条文补录1001.lean#L65) · [第 32 条 · 罚款区间](条文补录001.lean#L303) · [第 33 条 · 罚款区间](条文补录001.lean#L316) · [第 34 条 · 罚款区间](条文补录001.lean#L331) · [第 35 条 · 罚款区间](条文补录001.lean#L345) · [第 36 条 · 罚款区间](条文补录001.lean#L358) · [第 37 条 · 罚款区间](数值规则.lean#L80) · [第 38 条 · 罚款区间](条文补录001.lean#L371) · [第 39 条 · 罚款区间](条文补录001.lean#L385) · [第 40 条 · 罚款区间](条文补录001.lean#L398) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 42 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 43 条 · 施行日](条文补录14201.lean#L28) |
-| [百色市德保矮马遗传资源保护与利用条例](原文/百色市德保矮马遗传资源保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dbdc0f6000c81) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L165) · [第 4 条 · 主体许可行为](条文补录901.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 8 条 · 并列两项任务](条文补录1101.lean#L91) · [第 9 条 · 加强工作](条文补录1701.lean#L90) · [第 10 条 · 鼓励事项](条文补录1501.lean#L54) · [第 11 条 · 并列两项任务](条文补录1101.lean#L104) · [第 12 条 · 义务](行为规范001.lean#L114) · [第 14 条 · 并列两项任务](条文补录1101.lean#L117) · [第 15 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L12) · [第 18 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L64) · [20](施行日期.lean#L1) |
-| [百色市扬尘污染防治条例](原文/百色市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181813ca99901814814db923c57) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L182) · [第 3 条 · 层级职责核对](条文补录4701.lean#L28) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 义务](行为规范001.lean#L121) · [第 6 条 · 并列四项任务](条文补录1101.lean#L130) · [第 7 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 8 条 · 义务](行为规范001.lean#L125) · [第 9 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 10 条 · 清单义务适用](条文补录2001.lean#L27) · [第 12 条 · 清单义务适用](条文补录2001.lean#L41) · [第 13 条 · 层级履行核对](条文补录4701.lean#L43) · [第 14 条 · 清单义务适用](条文补录2001.lean#L55) · [第 15 条 · 清单义务适用](条文补录2001.lean#L69) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 19 条 · 分句条件义务](条文补录601.lean#L118) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 21 条 · 制定文件](条文补录1601.lean#L77) · [第 22 条 · 加强工作](条文补录1701.lean#L103) · [第 23 条 · 义务](行为规范001.lean#L129) · [第 24 条 · 罚款区间](条文补录001.lean#L414) · [第 25 条 · 罚款区间](条文补录001.lean#L430) · [第 26 条 · 罚款区间](数值规则.lean#L93) · [第 27 条 · 已有规定转致核对](条文补录3301.lean#L68) · [第 28 条 · 施行日](条文补录14201.lean#L42) |
 | [百色市旧石器时代遗址保护条例](原文/百色市旧石器时代遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a8ab2c4017a8e4fb0180419) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 加强工作](条文补录1701.lean#L116) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 8 条 · 加强工作](条文补录1701.lean#L129) · [第 9 条 · 公示公开要求](条文补录2401.lean#L37) · [第 10 条 · 并列两项任务](条文补录1101.lean#L143) · [第 11 条 · 组织活动](条文补录1701.lean#L142) · [第 12 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 13 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 16 条 · 禁止行为](条文补录001.lean#L447) · [第 17 条 · 可选行为记录](条文补录9901.lean#L31) · [第 18 条 · 协调关系核对](条文补录2701.lean#L25) · [第 20 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 21 条 · 立即办理](条文补录1201.lean#L39) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 23 条 · 阶段义务](条文补录501.lean#L67) · [第 24 条 · 鼓励事项](条文补录1501.lean#L82) · [第 25 条 · 法律法规转致](条文补录1001.lean#L78) · [第 26 条 · 罚款上限](条文补录101.lean#L64) · [第 27 条 · 罚款上限](条文补录101.lean#L75) · [第 28 条 · 罚款区间](条文补录001.lean#L471) · [第 29 条 · 罚款区间](数值规则.lean#L106) · [第 30 条 · 罚款区间](条文补录001.lean#L484) · [第 31 条 · 任一情形](条文补录001.lean#L497) · [第 32 条 · 施行日](条文补录001.lean#L514) |
 | [百色市海绵城市建设管理条例](原文/百色市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a255dc4127fb9) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 规划方案核对](条文补录1401.lean#L52) · [第 8 条 · 阶段义务](条文补录501.lean#L80) · [第 9 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 10 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 11 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 12 条 · 分句条件义务](条文补录601.lean#L131) · [第 13 条 · 并列义务](条文补录401.lean#L145) · [第 14 条 · 分句条件义务](条文补录601.lean#L144) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 17 条 · 义务限定核对·依据或标准](条文补录14803.lean#L12) · [第 18 条 · 施行日](条文补录001.lean#L527) |
 | [百色市芒果产业发展条例](原文/百色市芒果产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f5ce76d0941ad) | 39 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L220) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 加强工作](条文补录1701.lean#L168) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L162) · [第 7 条 · 并列两项任务](条文补录1101.lean#L156) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 9 条 · 加强工作](条文补录1701.lean#L181) · [第 10 条 · 并列两项任务](条文补录1101.lean#L169) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 14 条 · 加强工作](条文补录1701.lean#L194) · [第 15 条 · 会同办理](条文补录1201.lean#L52) · [第 16 条 · 并列三项任务](条文补录1101.lean#L182) · [第 17 条 · 鼓励事项](条文补录1501.lean#L96) · [第 18 条 · 规定要求核对](条文补录1401.lean#L117) · [第 19 条 · 加强工作](条文补录1701.lean#L207) · [第 20 条 · 义务](行为规范001.lean#L166) · [第 21 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 22 条 · 并列两项任务](条文补录1101.lean#L195) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 24 条 · 义务](行为规范001.lean#L170) · [第 25 条 · 条件义务](条文补录401.lean#L275) · [第 26 条 · 同案两步履行核对](条文补录6001.lean#L70) · [第 27 条 · 并列两项任务](条文补录1101.lean#L208) · [第 28 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [第 29 条 · 并列行动分别核对](条文补录6001.lean#L85) · [第 30 条 · 并列三项任务](条文补录1101.lean#L221) · [第 31 条 · 并列三项任务](条文补录1101.lean#L234) · [第 32 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 33 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 34 条 · 并列两项任务](条文补录1101.lean#L247) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 36 条 · 义务](行为规范001.lean#L174) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 39 条 · 施行日](条文补录001.lean#L691) |

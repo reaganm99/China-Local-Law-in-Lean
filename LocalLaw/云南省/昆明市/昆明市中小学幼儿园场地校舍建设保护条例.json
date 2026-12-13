@@ -1,0 +1,17 @@
+{
+  "title": "昆明市中小学幼儿园场地校舍建设保护条例",
+  "authority": "昆明市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc61277793016127d2de191219",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2de191219",
+  "total": 30,
+  "articles": [
+    {
+      "number": 2,
+      "part": "学校与幼儿园定义",
+      "rule": "法定类别的全日制学校或幼儿园须依法举办",
+      "claim": "两项条件均须成立",
+      "theorem": "LocalLaw.«云南省».«昆明市».«昆明市中小学幼儿园场地校舍建设保护条例».coveredSchoolDefinitionRequiresFulltimelistedtype",
+      "text": "第二条　本条例所称中小学、幼儿园，包括国家、企业事业单位、社会团体、其他社会组织、公民个人以及中外合作依法举办的全日制普通中学、小学、幼儿园、中等职业学校和特殊教育学校。"
+    }
+  ]
+}

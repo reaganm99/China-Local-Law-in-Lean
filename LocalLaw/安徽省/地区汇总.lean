@@ -49,6 +49,8 @@ import LocalLaw.«安徽省».«亳州市».«条文补录17401»
 import LocalLaw.«安徽省».«亳州市».«条文补录17501»
 import LocalLaw.«安徽省».«亳州市».«条文补录17901»
 import LocalLaw.«安徽省».«亳州市».«条文补录1801»
+import LocalLaw.«安徽省».«亳州市».«条文补录18201»
+import LocalLaw.«安徽省».«亳州市».«条文补录18701»
 import LocalLaw.«安徽省».«亳州市».«条文补录1901»
 import LocalLaw.«安徽省».«亳州市».«条文补录2101»
 import LocalLaw.«安徽省».«亳州市».«条文补录2201»
@@ -102,6 +104,7 @@ import LocalLaw.«安徽省».«六安市».«六安市人民代表大会及其�
 import LocalLaw.«安徽省».«六安市».«六安市优化营商环境条例»
 import LocalLaw.«安徽省».«六安市».«六安市养犬管理条例»
 import LocalLaw.«安徽省».«六安市».«六安市城市管理行政执法条例»
+import LocalLaw.«安徽省».«六安市».«六安市城市绿化条例»
 import LocalLaw.«安徽省».«六安市».«六安市文明行为促进条例»
 import LocalLaw.«安徽省».«六安市».«六安市海绵城市建设管理条例»
 import LocalLaw.«安徽省».«六安市».«六安市燃放烟花爆竹管理条例»
@@ -146,6 +149,8 @@ import LocalLaw.«安徽省».«六安市».«条文补录1701»
 import LocalLaw.«安徽省».«六安市».«条文补录17501»
 import LocalLaw.«安徽省».«六安市».«条文补录17901»
 import LocalLaw.«安徽省».«六安市».«条文补录1801»
+import LocalLaw.«安徽省».«六安市».«条文补录18401»
+import LocalLaw.«安徽省».«六安市».«条文补录18501»
 import LocalLaw.«安徽省».«六安市».«条文补录1901»
 import LocalLaw.«安徽省».«六安市».«条文补录2001»
 import LocalLaw.«安徽省».«六安市».«条文补录2101»
@@ -199,16 +204,20 @@ import LocalLaw.«安徽省».«六安市».«条文补录9701»
 import LocalLaw.«安徽省».«六安市».«条文补录9801»
 import LocalLaw.«安徽省».«六安市».«行为规范001»
 import LocalLaw.«安徽省».«合肥市».«合肥市中小学校学生人身伤害事故预防与处理条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市全民健身场地设施条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市养犬管理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市城市轨道交通条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市市区义务教育阶段学校规划建设的规定»
 import LocalLaw.«安徽省».«合肥市».«合肥市市政设施管理条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市市直机关公务员转任办法»
 import LocalLaw.«安徽省».«合肥市».«合肥市拥军优属条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市民兵预备役工作条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市水工程管理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市燃放烟花爆竹管理规定»
 import LocalLaw.«安徽省».«合肥市».«合肥市献血条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市社会治安综合治理条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市防震减灾条例»
 import LocalLaw.«安徽省».«合肥市».«数值规则»
 import LocalLaw.«安徽省».«合肥市».«施行日期»
 import LocalLaw.«安徽省».«合肥市».«条文补录001»
@@ -284,6 +293,11 @@ import LocalLaw.«安徽省».«合肥市».«条文补录17701»
 import LocalLaw.«安徽省».«合肥市».«条文补录17801»
 import LocalLaw.«安徽省».«合肥市».«条文补录17901»
 import LocalLaw.«安徽省».«合肥市».«条文补录1801»
+import LocalLaw.«安徽省».«合肥市».«条文补录18401»
+import LocalLaw.«安徽省».«合肥市».«条文补录18501»
+import LocalLaw.«安徽省».«合肥市».«条文补录18701»
+import LocalLaw.«安徽省».«合肥市».«条文补录18801»
+import LocalLaw.«安徽省».«合肥市».«条文补录18901»
 import LocalLaw.«安徽省».«合肥市».«条文补录1901»
 import LocalLaw.«安徽省».«合肥市».«条文补录2001»
 import LocalLaw.«安徽省».«合肥市».«条文补录201»
@@ -415,6 +429,7 @@ import LocalLaw.«安徽省».«安庆市».«条文补录17201»
 import LocalLaw.«安徽省».«安庆市».«条文补录17501»
 import LocalLaw.«安徽省».«安庆市».«条文补录17801»
 import LocalLaw.«安徽省».«安庆市».«条文补录17901»
+import LocalLaw.«安徽省».«安庆市».«条文补录18501»
 import LocalLaw.«安徽省».«安庆市».«条文补录1901»
 import LocalLaw.«安徽省».«安庆市».«条文补录2001»
 import LocalLaw.«安徽省».«安庆市».«条文补录2101»
@@ -512,6 +527,7 @@ import LocalLaw.«安徽省».«宣城市».«条文补录1701»
 import LocalLaw.«安徽省».«宣城市».«条文补录17201»
 import LocalLaw.«安徽省».«宣城市».«条文补录17901»
 import LocalLaw.«安徽省».«宣城市».«条文补录1801»
+import LocalLaw.«安徽省».«宣城市».«条文补录18201»
 import LocalLaw.«安徽省».«宣城市».«条文补录1901»
 import LocalLaw.«安徽省».«宣城市».«条文补录2001»
 import LocalLaw.«安徽省».«宣城市».«条文补录2101»
@@ -622,6 +638,8 @@ import LocalLaw.«安徽省».«宿州市».«条文补录17201»
 import LocalLaw.«安徽省».«宿州市».«条文补录17401»
 import LocalLaw.«安徽省».«宿州市».«条文补录17901»
 import LocalLaw.«安徽省».«宿州市».«条文补录1801»
+import LocalLaw.«安徽省».«宿州市».«条文补录18401»
+import LocalLaw.«安徽省».«宿州市».«条文补录18901»
 import LocalLaw.«安徽省».«宿州市».«条文补录1901»
 import LocalLaw.«安徽省».«宿州市».«条文补录2001»
 import LocalLaw.«安徽省».«宿州市».«条文补录2101»
@@ -817,6 +835,15 @@ import LocalLaw.«安徽省».«本级».«条文补录17701»
 import LocalLaw.«安徽省».«本级».«条文补录17801»
 import LocalLaw.«安徽省».«本级».«条文补录17901»
 import LocalLaw.«安徽省».«本级».«条文补录1801»
+import LocalLaw.«安徽省».«本级».«条文补录18101»
+import LocalLaw.«安徽省».«本级».«条文补录18201»
+import LocalLaw.«安徽省».«本级».«条文补录18301»
+import LocalLaw.«安徽省».«本级».«条文补录18401»
+import LocalLaw.«安徽省».«本级».«条文补录18501»
+import LocalLaw.«安徽省».«本级».«条文补录18601»
+import LocalLaw.«安徽省».«本级».«条文补录18701»
+import LocalLaw.«安徽省».«本级».«条文补录18801»
+import LocalLaw.«安徽省».«本级».«条文补录18901»
 import LocalLaw.«安徽省».«本级».«条文补录1901»
 import LocalLaw.«安徽省».«本级».«条文补录2001»
 import LocalLaw.«安徽省».«本级».«条文补录201»
@@ -1074,6 +1101,7 @@ import LocalLaw.«安徽省».«淮北市».«条文补录1701»
 import LocalLaw.«安徽省».«淮北市».«条文补录17501»
 import LocalLaw.«安徽省».«淮北市».«条文补录17901»
 import LocalLaw.«安徽省».«淮北市».«条文补录1801»
+import LocalLaw.«安徽省».«淮北市».«条文补录18401»
 import LocalLaw.«安徽省».«淮北市».«条文补录1901»
 import LocalLaw.«安徽省».«淮北市».«条文补录2001»
 import LocalLaw.«安徽省».«淮北市».«条文补录201»
@@ -1219,6 +1247,9 @@ import LocalLaw.«安徽省».«淮南市».«条文补录17701»
 import LocalLaw.«安徽省».«淮南市».«条文补录17801»
 import LocalLaw.«安徽省».«淮南市».«条文补录17901»
 import LocalLaw.«安徽省».«淮南市».«条文补录1801»
+import LocalLaw.«安徽省».«淮南市».«条文补录18101»
+import LocalLaw.«安徽省».«淮南市».«条文补录18501»
+import LocalLaw.«安徽省».«淮南市».«条文补录18801»
 import LocalLaw.«安徽省».«淮南市».«条文补录1901»
 import LocalLaw.«安徽省».«淮南市».«条文补录2001»
 import LocalLaw.«安徽省».«淮南市».«条文补录201»
@@ -1351,6 +1382,7 @@ import LocalLaw.«安徽省».«滁州市».«条文补录1701»
 import LocalLaw.«安徽省».«滁州市».«条文补录17201»
 import LocalLaw.«安徽省».«滁州市».«条文补录17901»
 import LocalLaw.«安徽省».«滁州市».«条文补录1801»
+import LocalLaw.«安徽省».«滁州市».«条文补录18801»
 import LocalLaw.«安徽省».«滁州市».«条文补录1901»
 import LocalLaw.«安徽省».«滁州市».«条文补录2001»
 import LocalLaw.«安徽省».«滁州市».«条文补录2101»
@@ -1458,6 +1490,7 @@ import LocalLaw.«安徽省».«芜湖市».«条文补录16801»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1701»
 import LocalLaw.«安徽省».«芜湖市».«条文补录17901»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1801»
+import LocalLaw.«安徽省».«芜湖市».«条文补录18201»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1901»
 import LocalLaw.«安徽省».«芜湖市».«条文补录2001»
 import LocalLaw.«安徽省».«芜湖市».«条文补录2101»
@@ -1574,6 +1607,7 @@ import LocalLaw.«安徽省».«蚌埠市».«条文补录17401»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录17501»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录17901»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1801»
+import LocalLaw.«安徽省».«蚌埠市».«条文补录18501»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录1901»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录2001»
 import LocalLaw.«安徽省».«蚌埠市».«条文补录201»
@@ -1692,6 +1726,8 @@ import LocalLaw.«安徽省».«铜陵市».«条文补录17201»
 import LocalLaw.«安徽省».«铜陵市».«条文补录17301»
 import LocalLaw.«安徽省».«铜陵市».«条文补录17901»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1801»
+import LocalLaw.«安徽省».«铜陵市».«条文补录18201»
+import LocalLaw.«安徽省».«铜陵市».«条文补录18701»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1901»
 import LocalLaw.«安徽省».«铜陵市».«条文补录2001»
 import LocalLaw.«安徽省».«铜陵市».«条文补录201»
@@ -1810,6 +1846,7 @@ import LocalLaw.«安徽省».«阜阳市».«条文补录17501»
 import LocalLaw.«安徽省».«阜阳市».«条文补录17801»
 import LocalLaw.«安徽省».«阜阳市».«条文补录17901»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1801»
+import LocalLaw.«安徽省».«阜阳市».«条文补录18201»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1901»
 import LocalLaw.«安徽省».«阜阳市».«条文补录2001»
 import LocalLaw.«安徽省».«阜阳市».«条文补录2101»
@@ -1933,6 +1970,9 @@ import LocalLaw.«安徽省».«马鞍山市».«条文补录1701»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录17501»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录17901»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1801»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录18201»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录18401»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录18501»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1901»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录2001»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录2101»
@@ -2046,6 +2086,7 @@ import LocalLaw.«安徽省».«黄山市».«条文补录16901»
 import LocalLaw.«安徽省».«黄山市».«条文补录1701»
 import LocalLaw.«安徽省».«黄山市».«条文补录17501»
 import LocalLaw.«安徽省».«黄山市».«条文补录1801»
+import LocalLaw.«安徽省».«黄山市».«条文补录18401»
 import LocalLaw.«安徽省».«黄山市».«条文补录1901»
 import LocalLaw.«安徽省».«黄山市».«条文补录2101»
 import LocalLaw.«安徽省».«黄山市».«条文补录2201»

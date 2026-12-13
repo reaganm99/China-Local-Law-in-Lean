@@ -1,0 +1,25 @@
+{
+  "title": "长春市人民代表大会常务委员会主任会议工作规则",
+  "authority": "长春市人民代表大会常务委员会",
+  "version": "索引公布日 2023-04-14，施行日 2023-04-14",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818187c29b140188243ee0bb74e1",
+  "total": 16,
+  "articles": [
+    {
+      "number": 2,
+      "part": "主任会议组成人员",
+      "rule": "主任、副主任和秘书长属于组成人员",
+      "claim": "副秘书长这一职务并不属于列举职务",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会常务委员会主任会议工作规则».deputySecretaryRoleExcluded",
+      "text": "第二条　主任会议由常务委员会主任、副主任和秘书长组成。"
+    },
+    {
+      "number": 8,
+      "part": "议题提出与确定权限",
+      "rule": "议题由秘书长或其委托的副秘书长提出并报主任或受委托主持的副主任确定",
+      "claim": "未经有权主持者确定不能完成议题程序",
+      "theorem": "LocalLaw.«吉林省».«长春市».«长春市人民代表大会常务委员会主任会议工作规则».meetingAgendaAuthorityRequiresConfirmedByChairOrPresidingDelegate",
+      "text": "第八条　主任会议的议题，由秘书长或者秘书长委托的副秘书长综合主任会议组成人员、专门委员会和常务委员会办事机构、工作机构提请审议决定的事项，提出议题建议，报请主任或者主任委托主持会议的副主任确定。"
+    }
+  ]
+}

@@ -153,6 +153,41 @@ def implementation_select(text):
         if r:return [r[0],q,list(map(len,r[1:]))]
 
 
+# 仅核对明文写出的地方政策行动或工作原则。政策目标另行核实。
+DIRECT_KIND='专门事项的工作原则与地方行动'
+DIRECT_KINDS={DIRECT_KIND}
+KINDS.update(DIRECT_KINDS)
+DIRECT_ACT=re.compile('坚持|遵循|实行|推行|鼓励|提倡|倡导|支持|引导|加强|保障|保护|促进|建立健全|建立|健全|完善|推进|推动|维护|落实|统筹|开展|组织实施|实施|制定|编制|提高|执行|设立|监督|审查|审议|听取|组织开展|采取|贯彻|协调|参与|协助|履行|行使|享有|承担|协同|负责|主管|适用|禁止|接受|尊重|提请|公开|公布|提供|指导')
+DIRECT_PARTY=re.compile(r'(?:本[市省县州区盟旗]|自治区|特区|全[省市区州县]|街道|乡镇|政府|机关|组织|单位|部门|协会|公司|工会|机构|法院|检察院|代表团|代表|主席团|会议|成员|当事人|主任|主席|常委会|委员会|代表大会|办公室|办事处|管理局|行政局|行业协会|学校|企业|社团|个人|公民|居民|中心|社区|旅游者|消费者|劳动者|经营者|建设者|管理者|管理人|人民团体|工作人员|责任人|所有人|业主|工作|制度|管理|保障|治理|建设|发展|服务|监督|行政执法|保护|人民|公民|产品|人员|税务局|自治州|联合会|各方|双方|主体|职工|组织者|代表小组|行业|主席会议|市长|普查|地方立法|立法|全社会|城乡规划|选举|审计|财政|居委会|村委会|管理处|合作社|学校|单位和个人|行政区域内|本行政区域内|本省行政区域内|本市行政区域内)(?:依法|统一|共同|分别|直接|具体|主要|全面|积极|优先|严格|分级|定期|负责|按照职责分工|按照各自职责|按职责分工|依职权|自愿|在各自职责范围内|协同|，)?$')
+def direct_parse(q):
+    from duty_evidence import review_segment
+    from conditional_routes import PROCEDURAL_AVOID
+    from scoped_acts import balanced
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q):return
+    if re.search('应当|必须|不得|严禁|可以|下列|除外|但|是指|所称|属于|必须|有权|所规定|是否|有关规定执行|另有|免于|行政处罚|处罚|责令|罚款|赔偿|违反|不予|非经|不适用|刑事|应予|技术措施|警力|技术标准|处置|发射|警察|警务|器械|安防|消防设施|技术要求|防范措施|巡逻|实战|监测|试验|病虫|采集|种苗|生物|患者|临床|诊疗|毒品|涉密|爆|警戒|医疗技术|转运|抢险|抢救|应急救援|有害物|治疗|诊断|处方|预防接种|医学|动物疾病|化验|农药|救护|输血|种植|诊治|天然疫|安全保卫|设备维护|防护|试验|合成|作战|炮|灭火|病害|风险评估|侦查|公安.*巡查|边防|检查站|新技术|技术规程|国家安全|火灾|技术服务',q):return
+    for m in DIRECT_ACT.finditer(q):
+        actor,verb,obj=q[:m.start()],m[0],q[m.end():-1]
+        if not 3<=len(obj)<=192 or not balanced(actor) or not balanced(obj):continue
+        if actor:
+            if len(actor)>115 or not DIRECT_PARTY.search(actor) or re.search('^(?:[为对向由从因按将经除把如随于或未被凡让与是及自]|根据|支持|鼓励|接受|依照|依法成立|通过|取得|受理|申请|建立|采取|要求|由|违反|其他|本条例|本办法|本规定|不|具体|制定|受)|，|由|关于|须|依照|采取|对.*的|取得|报送|审查|提交|设在|提请|交付|委托|指定|申请|批准|决定|涉及|通知|不.*的|配合|组织开展|协助|鼓励|行使|奖励|指导|服务于|引导|是.*的|未按|可以|按照.*进行|下达|受理|依法设立|需要|任命|协商|监督检查|实行|主持|属于|设立|履行|编制|制定|赋予|代表提出|的规定|成立|依照.*规定|交由|职责是|受.*委托|是.*机构|规定的|其他.*的',actor):continue
+        elif verb not in ('坚持','遵循','提倡','鼓励','倡导','支持','加强','推进','推动','建立健全','健全','完善','维护','促进','引导','推行'):continue
+        if verb in ('禁止','适用','享有','主管'):continue
+        if verb=='负责' and obj.startswith(('人','的','制','部门','单位','机构','同志','领导','组织的')):continue
+        if re.search(r'^(?:[，的、及与和或中为是按由对等性]|范围|区域|管理部门|工作机构|主体是|主管部门|机关|办公室|机构|职责是|委员会|单位|的规定|项目的|行政机关|负责人|工作由|部门)|(?:的|时|前|以后|期间|以后|之后|后|情况下|情形|情形之一|条件下|为准|以上|以下|境内|等|之一|除外|之日|范围内|的规定的)$|的，|后，|时，|前，|，(?:经|其|由|如|若|但|未|本|其他|属|需要|县|市|省|区|乡|涉及|主管|具体|另|任何|当事人|有关|对于|还|则|不得|应|可以|各级|对其|必要时|或者由|依照|按照|其中|特别是|有关|上级)|是指|另行规定|不适用|由.*(?:承担|负责|管理|办理|确定|制定|规定|决定|批准)|未依法|必须|不属于|按规定办理|的权利和义务|的机关|的行政区域|的部门|作为.*依据|由.*组成|及其.*部门负责|，对.*的|按照.*规定执行|有.*情形之|工作实行|范围是|职责是|权利是|情形是|办法是|，是|负责.*的职责|另有规定|是.*机构',obj):continue
+        if verb not in ('坚持','遵循','提倡','鼓励','倡导','支持','引导','加强','推进','推动','履行','行使','负责','接受','实行','推行') and re.search('的.*(?:监督|管理|依法|参照|依照|按照|负责|主管|条件|履行|管理部门|组成|制定|依据|承担|实行|进行|适用|编制|建设单位|范围|提供|权限|是|应|由|委员会|规定)|[是由]|按照|作为|负责|主管|管理部门|经费',obj):continue
+        if re.search('(?:的|按|由|经|委托|涉及|及其|确定|以下|为|是|，)$',actor) or re.search('^.+?(?:负责|主管|是指|依照|按照|属于|为准|依照|履行职责|具体办法另|另行|有权|不得|设在|批准后|授权|经.*批准|条件下|合同的|负有|依照本|适用于|承担责任|的范围|必须|所需|行政区域内.*[是由])',obj):continue
+        if re.search('^(?:听取|督促|[0-9]|审查|依法享有|负责|采取|行使|要求|保障|【|履行)|组织和教育|交.*审议|落实.*职责|提出.*建议|报告及|自用工|按照.*规定|经.*同意|享有政治权利|国家规定|从业人员的|负有|讨论决定|代表提出|以下称|任免|关于|对所属|引导.*企业|提出.*的|检查.*代表|依托|权力机关的|有关工作.*政府|委托',actor):continue
+        if len(actor)>33 and not re.fullmatch('[^，、和及]{1,23}(?:、[^，及]{1,32}){1,10}(?:等部门|主管部门|管理部门|部门|组织|单位|政府)',actor):continue
+        if not actor and verb in ('支持','坚持','加强','促进') and re.search('所需|行政机关|的条件|^法律|提请|管理部门|范围|从事|，由|安全生产|成立|工作中|违反',obj):continue
+        return DIRECT_KIND,actor,verb,'','',obj
+
+def direct_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',x):
+        if not DIRECT_ACT.search(q) or x.count(q)!=1:continue
+        r=direct_parse(q)
+        if r:return [r[0],q,list(map(len,r[1:]))]
+
 INTRO='''import LocalLaw.PolicyMeasures
 
 /- 只核对明列的工作措施。主体省略时，结合完整条文核实主体、权限、条件和例外。
@@ -167,8 +202,8 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    typ,head,verb,link,second,act=implementation_parse(quote) if kind in IMPLEMENT_KINDS else local_parse(quote) if kind in LOCAL_KINDS else parse(quote)
-    if kind in LOCAL_KINDS|IMPLEMENT_KINDS:
+    typ,head,verb,link,second,act=direct_parse(quote) if kind in DIRECT_KINDS else implementation_parse(quote) if kind in IMPLEMENT_KINDS else local_parse(quote) if kind in LOCAL_KINDS else parse(quote)
+    if kind in LOCAL_KINDS|IMPLEMENT_KINDS|DIRECT_KINDS:
         assert head+verb+link+second+act+quote[-1]==quote
         head=head or "本分句适用的主体和语境，由原条文核定"
     assert typ==kind

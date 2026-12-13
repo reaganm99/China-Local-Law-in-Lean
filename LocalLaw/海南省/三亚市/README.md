@@ -2,7 +2,7 @@
 
 [返回海南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **19 件**。其中 17 件合计 **624 条**，2 件条数待核。已开始 17 件，含 580 条规则和 16 条施行日。
+候选 **19 件**。其中 17 件合计 **624 条**，2 件条数待核。已开始 17 件，含 601 条规则和 16 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -310,6 +310,134 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+### [三亚市历史文化名镇名村保护条例](https://flk.npc.gov.cn/detail?id=ff808181799df4000179b256fbbe23a4)
+
+索引公布日 2021-05-06，施行日 2021-06-01。
+
+> 第三条　历史文化名镇、名村的保护应当遵循科学规划、严格保护、合理利用的原则，保持其传统格局、历史风貌和空间尺度，维护[历史文化遗产](https://baike.sogou.com/lemma/ShowInnerLink.htm?lemmaId=73991280&ss_c=ssc.citiao.link)的真实性、完整性和延续性。
+
+[第 3 条 · 保护原则 · 查看 Lean 形式化](三亚市历史文化名镇名村保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护原则。保护应遵循科学规划、严格保护、合理利用 -/
+def protectionPrinciplesMet (scientificPlanning strictProtection reasonableUse : Bool) : Bool :=
+  scientificPlanning && strictProtection && reasonableUse
+
+theorem protectionPrinciplesMet_of_conditions (p s u : Bool) (hp : p = true) (hs : s = true) (hu : u = true) :
+    protectionPrinciplesMet p s u = true := by
+  simp [protectionPrinciplesMet, hp, hs, hu]
+
+example : protectionPrinciplesMet true true true = true := by decide
+example : protectionPrinciplesMet true false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　鼓励、支持崖州区人民政府、历史建筑所在地的村（居）民委员会或者参与历史文化名镇、名村保护性开发利用的投资者，通过租赁、收购、置换等方式依法流转历史建筑的所有权或者使用权。
+
+[第 24 条 · 列举主体依法流转历史建筑权利 · 查看 Lean 形式化](三亚市历史文化名镇名村保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列举主体依法流转历史建筑权利。鼓励列举主体依法流转历史建筑的所有权或使用权 -/
+def encouragedHistoricTransfer (eligibleParty lawful ownership useRight : Bool) : Bool :=
+  eligibleParty && lawful && (ownership || useRight)
+
+theorem encouragedHistoricTransfer_of_conditions (p l : Bool) (hp : p = true) (hl : l = true) :
+    encouragedHistoricTransfer p l false true = true := by
+  simp [encouragedHistoricTransfer, hp, hl]
+
+example : encouragedHistoricTransfer true true false true = true := by decide
+example : encouragedHistoricTransfer true false false true = false := by decide
+```
+
+</details>
+
+### [三亚市旅游市场严重失信联合惩戒若干规定](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e444a81e71156)
+
+索引公布日 2026-04-24，施行日 2026-06-01。
+
+> 第三条　旅游经营者及其从业人员实施下列违法行为之一，性质恶劣、情节严重、社会危害较大，被处以较重的行政处罚的或者构成犯罪，被处以刑罚或者免予刑事处罚的，应当将其列入旅游市场严重失信主体名单：
+> （一）以故意隐匿、伪造、变造材料等不正当手段取得许可证、批准文件，或者伪造、变造许可证、批准文件；
+> （二）未依法取得许可从事旅游经营服务活动；
+> （三）因经营的旅游设施、设备不符合法定标准或者未按规定履行安全管理职责等情形，导致发生安全事故；
+> （四）旅游景区超过核定最大承载量接待旅游者，未按照规定公告、报告，未及时采取疏导、分流等措施，或者违反规定提供游览项目；
+> （五）旅行社擅自改变约定的旅游行程安排、拒不履行约定的义务、降低约定的服务标准、加收服务费用或者以其他方式违反旅游服务合同约定，损害旅游者合法权益；
+> （六）销售海鲜、水果、旅游特产及其他商品时，强迫购物或者采取短斤缺两、以假充真、以次充好、以不合格商品冒充合格商品等方式欺诈旅游者；
+> （七）提供婚纱摄影、海鲜餐饮、汽车租赁、房屋租赁等服务或者低空、高速、水上、潜水等旅游项目服务时，对其服务作虚假或者引人误解的商业宣传，误导、欺骗旅游者；
+> （八）采用给予财物或者其他手段贿赂他人，以谋取交易机会或者竞争优势；
+> （九）提供商品或者服务时，利用虚假或者使人误解的价格手段，诱骗旅游者与其进行交易；
+> （十）法律、法规和国家有关规定中规定的其他应当列入旅游市场严重失信主体名单的违法行为。
+
+[第 3 条 · 行政处罚路径 · 查看 Lean 形式化](三亚市旅游市场严重失信联合惩戒若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚路径。旅游经营者及其从业人员实施列举违法行为，性质恶劣、情节严重、社会危害较大且受到较重行政处罚时应列入名单 -/
+def listingOnAdministrativePenalty (tourismActor listedViolation egregious serious substantialHarm heavierPenalty : Bool) : Bool :=
+  tourismActor && listedViolation && egregious && serious && substantialHarm && heavierPenalty
+
+theorem listingOnAdministrativePenalty_of_conditions (s h p : Bool) (hs : s = true) (hh : h = true) (hp : p = true) :
+    listingOnAdministrativePenalty true true true s h p = true := by
+  simp [listingOnAdministrativePenalty, hs, hh, hp]
+
+example : listingOnAdministrativePenalty true true true true true true = true := by decide
+example : listingOnAdministrativePenalty true true true true false true = false := by decide
+```
+
+</details>
+
+> 第五条　旅游经营者及其从业人员因受到行政处罚而应当被列入旅游市场严重失信主体名单的，旅游市场有关主管部门应当基于“谁处罚、谁列入”的原则，在作出行政处罚决定时作出列入决定。
+> 旅游经营者及其从业人员因构成犯罪，被处以刑罚或者免予刑事处罚而应当被列入旅游市场严重失信主体名单的，人民法院应当与旅游市场有关主管部门建立生效法律文书推送机制，由旅游市场有关主管部门作出列入决定。
+
+[第 5 条 · 行政处罚路径的决定主体和时点 · 查看 Lean 形式化](三亚市旅游市场严重失信联合惩戒若干规定.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚路径的决定主体和时点。应因行政处罚列入时，作出处罚的旅游市场有关主管部门应同时作出列入决定 -/
+def administrativeListingProcedure (sameAuthority simultaneousDecision : Bool) : Bool :=
+  sameAuthority && simultaneousDecision
+
+theorem administrativeListingProcedure_of_conditions (a t : Bool) (ha : a = true) (ht : t = true) :
+    administrativeListingProcedure a t = true := by
+  simp [administrativeListingProcedure, ha, ht]
+
+example : administrativeListingProcedure true true = true := by decide
+example : administrativeListingProcedure true false = false := by decide
+```
+
+</details>
+
+> 第十七条　本规定自2026年6月1日起施行。
+
+[第 17 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260601 day
+
+theorem boundary : ¬ started 20260531 ∧ started 20260601 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
 ```
 
 </details>
@@ -627,6 +755,229 @@ example : parkingOtherLiability true false true true = (false, true, true) := by
 
 </details>
 
+### [三亚市烟花爆竹燃放安全管理规定](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166af6317b108ae)
+
+索引公布日 2018-09-27，施行日 2019-01-01。
+
+> 第一条　为了加强烟花爆竹燃放安全管理，防止环境污染，保障公共安全和人身、财产安全，根据《烟花爆竹安全管理条例》和有关法律、法规的规定，结合本市实际，制定本规定。
+
+[第 1 条 · 立法目的中的环境目标 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的中的环境目标。立法目的包括防止环境污染 -/
+def pollutionAndManagementAims (pollution management : Bool) : Bool :=
+  pollution && management
+
+theorem pollutionAndManagementAims_of_conditions (p m : Bool) (hp : p = true) (hm : m = true) :
+    pollutionAndManagementAims p m = true := by
+  simp [pollutionAndManagementAims, hp, hm]
+
+example : pollutionAndManagementAims true true = true := by decide
+example : pollutionAndManagementAims true false = false := by decide
+```
+
+</details>
+
+> 第二条　本规定适用于本市行政区域内的烟花爆竹燃放安全管理工作，法律、法规另有规定的，从其规定。
+
+[第 2 条 · 地域及特别规定 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域及特别规定。本市行政区域内的相关管理适用本规定，法律法规另有规定时从其规定 -/
+def localManagementRuleApplies (withinCity concernsManagement otherProvision : Bool) : Bool :=
+  withinCity && concernsManagement && !otherProvision
+
+theorem localManagementRuleApplies_of_conditions (withinCity concernsManagement otherProvision : Bool)
+    (hCity : withinCity = true) (hManagement : concernsManagement = true)
+    (hProvision : otherProvision = false) :
+    localManagementRuleApplies withinCity concernsManagement otherProvision = true := by
+  simp [localManagementRuleApplies, hCity, hManagement, hProvision]
+
+example : localManagementRuleApplies true true false = true := by decide
+example : localManagementRuleApplies true true true = false := by decide
+```
+
+</details>
+
+> 第四条　在本市主城区范围内，禁止燃放烟花爆竹。
+> 对本市主城区范围的界定、调整以及需要对燃放烟花爆竹的区域和时间作临时特别规定的，由市人民政府决定并向社会公告。
+
+[第 4 条 · 临时规定的决定与公告 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临时规定的决定与公告。市人民政府决定临时特别规定并向社会公告 -/
+def temporaryRuleProcedure (cityDecision publicAnnouncement : Bool) : Bool :=
+  cityDecision && publicAnnouncement
+
+theorem temporaryRuleProcedure_of_conditions (d a : Bool) (hd : d = true) (ha : a = true) :
+    temporaryRuleProcedure d a = true := by
+  simp [temporaryRuleProcedure, hd, ha]
+
+example : temporaryRuleProcedure true true = true := by decide
+example : temporaryRuleProcedure true false = false := by decide
+```
+
+</details>
+
+> 第五条　禁止在本规定第四条规定区域以外的下列区域或场所燃放烟花爆竹：
+> （一）国家机关办公场所；
+> （二）车站、码头、飞机场等交通枢纽以及铁路线路安全保护区；
+> （三）文物保护单位、重要军事设施所在地；
+> （四）易燃易爆物品生产、储存单位；
+> （五）医疗机构、养老机构；
+> （六）幼儿园、学校、科研机构；
+> （七）公园、商场、文化娱乐场所、集贸市场及其他人员密集场所；
+> （八）输变电设施安全保护区内；
+> （九）山林等重点防火区；
+> （十）市人民政府规定禁止燃放烟花爆竹的其他区域。
+> 禁止燃放烟花爆竹的区域或场所应当设置禁放警示标识，并做好安全提示和防范工作。
+
+[第 5 条 · 禁放标识 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁放标识。禁放区域或场所应设置禁放警示标识 -/
+def missingProhibitionSign (prohibitedSite signPosted : Bool) : Bool :=
+  prohibitedSite && !signPosted
+
+theorem missingProhibitionSign_of_conditions (p s : Bool) (hp : p = true) (hs : s = false) :
+    missingProhibitionSign p s = true := by
+  simp [missingProhibitionSign, hp, hs]
+
+example : missingProhibitionSign true false = true := by decide
+example : missingProhibitionSign false false = false := by decide
+```
+
+</details>
+
+> 第六条　举办焰火晚会以及其他大型焰火燃放活动的，主办单位应当按规定向公安机关提出申请，经公安机关许可后，可在指定时间、指定地点燃放。
+
+[第 6 条 · 大型活动审批 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 大型活动审批。主办单位按规定申请，公安机关许可后可按指定时间和地点燃放 -/
+def eventApprovalConditions (applied approved specifiedTime specifiedPlace : Bool) : Bool :=
+  applied && approved && specifiedTime && specifiedPlace
+
+theorem eventApprovalConditions_of_conditions (t p : Bool) (ht : t = true) (hp : p = true) :
+    eventApprovalConditions true true t p = true := by
+  simp [eventApprovalConditions, ht, hp]
+
+example : eventApprovalConditions true true true true = true := by decide
+example : eventApprovalConditions true true false true = false := by decide
+```
+
+</details>
+
+> 第七条　在禁止燃放烟花爆竹的区域或场所内，不得销售烟花爆竹。
+
+[第 7 条 · 禁放场所销售 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁放场所销售。禁放区域或场所内禁止销售烟花爆竹 -/
+def saleFallsUnderProhibition (prohibitedSite fireworkSale : Bool) : Bool :=
+  prohibitedSite && fireworkSale
+
+theorem saleFallsUnderProhibition_of_conditions (s f : Bool) (hs : s = true) (hf : f = true) :
+    saleFallsUnderProhibition s f = true := by
+  simp [saleFallsUnderProhibition, hs, hf]
+
+example : saleFallsUnderProhibition true true = true := by decide
+example : saleFallsUnderProhibition false true = false := by decide
+```
+
+</details>
+
+> 第八条　燃放烟花爆竹时，应当按照燃放说明安全地燃放，不得有下列行为：
+> （一）向行人、车辆、航空器、建筑物、公共绿地和人群密集场所抛掷点燃的烟花爆竹；
+> （二）在居民住宅楼的阳台、窗台、室内、楼道、屋顶燃放或者抛掷烟花爆竹;
+> （三）妨碍行人、车辆、航空器安全通行；
+> （四）对准或者指向易燃易爆的物品燃放；
+> （五）其他危害公共安全和人身、财产安全的行为。
+> 限制民事行为能力人和无民事行为能力人燃放烟花爆竹，应当由监护人或者其他完全民事行为能力人陪同。
+
+[第 8 条 · 陪同义务 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L115)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 陪同义务。无或限制民事行为能力的燃放者应由监护人或其他完全民事行为能力人陪同 -/
+def requiredEscortMissing (requiresEscort guardianPresent otherFullyCapableEscort : Bool) : Bool :=
+  requiresEscort && !(guardianPresent || otherFullyCapableEscort)
+
+theorem requiredEscortMissing_of_conditions (r g c : Bool) (hr : r = true) (hg : g = false) (hc : c = false) :
+    requiredEscortMissing r g c = true := by
+  simp [requiredEscortMissing, hr, hg, hc]
+
+example : requiredEscortMissing true false false = true := by decide
+example : requiredEscortMissing true false true = false := by decide
+```
+
+</details>
+
+> 第九条　婚丧嫁娶事务应当移风易俗，可以使用电子炮等烟花爆竹替代品。
+> 在本市禁止燃放烟花爆竹区域承办婚庆服务的酒店、宾馆等经营者，应当向举办婚礼的公民提前告知禁止燃放烟花爆竹的规定，并对燃放烟花爆竹的行为予以劝阻。
+
+[第 9 条 · 婚庆经营者提前告知 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L136)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 婚庆经营者提前告知。禁放区域内承办婚庆服务的经营者应提前告知禁放规定 -/
+def weddingAdvanceNoticeMissing (prohibitedArea weddingService advanceNotice : Bool) : Bool :=
+  prohibitedArea && weddingService && !advanceNotice
+
+theorem weddingAdvanceNoticeMissing_of_conditions (n : Bool) (hn : n = false) :
+    weddingAdvanceNoticeMissing true true n = true := by
+  simp [weddingAdvanceNoticeMissing, hn]
+
+example : weddingAdvanceNoticeMissing true true false = true := by decide
+example : weddingAdvanceNoticeMissing true true true = false := by decide
+```
+
+</details>
+
+> 第十四条　违法生产、经营、储存、运输烟花爆竹的，由安全生产监督管理、工商行政管理、公安、交通、质量技术监督等主管部门按照有关法律、法规的规定处罚。
+
+[第 14 条 · 违法行为的处罚依据 · 查看 Lean 形式化](三亚市烟花爆竹燃放安全管理规定.lean#L152)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法行为的处罚依据。对条文所列违法行为，由主管部门依法处罚 -/
+def enforcementPrerequisites (coveredViolation competentAuthority statutoryBasis : Bool) : Bool :=
+  coveredViolation && competentAuthority && statutoryBasis
+
+theorem enforcementPrerequisites_of_conditions (c b : Bool) (hc : c = true) (hb : b = true) :
+    enforcementPrerequisites true c b = true := by
+  simp [enforcementPrerequisites, hc, hb]
+
+example : enforcementPrerequisites true true true = true := by decide
+example : enforcementPrerequisites true false true = false := by decide
+```
+
+</details>
+
 ### [三亚市爱国卫生管理办法](https://flk.npc.gov.cn/detail?id=ff8081818b1e77eb018b239ef64d0e10)
 
 索引公布日 2023-09-21，施行日 2023-09-21。
@@ -855,27 +1206,75 @@ example : ¬ hygieneCommenced 20181231 := by unfold hygieneCommenced; decide
 
 </details>
 
-### [三亚市旅游市场严重失信联合惩戒若干规定](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e444a81e71156)
+### [三亚市白鹭公园保护管理规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c97b34d11)
 
-索引公布日 2026-04-24。
+索引公布日 2015-09-28。
 
-> 第十七条　本规定自2026年6月1日起施行。
+> 第三条　白鹭公园是公益性的城市基础设施，是改善区域性生态环境的公共绿地，是供公众游览、休憩、观赏的场所。
+> 白鹭公园的保护管理区域为：东至凤凰路，西至临春河岸，南至椰景蓝岸小区，北至新风路、图书馆，占地面积26.7公顷。
 
-[第 17 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+[第 3 条 · 公园保护管理区域的四至 · 查看 Lean 形式化](三亚市白鹭公园保护管理规定.lean#L11)
 
 <details>
 <summary>展开本条 Lean 代码</summary>
 
 ```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260601 day
+/- 公园保护管理区域的四至。东至凤凰路，西至临春河岸，南至椰景蓝岸小区，北至新风路、图书馆 -/
+def parkBoundaryMatches (eastPhoenixRoad westLinchunRiver southYejingLanan northXinfengAndLibrary : Bool) : Bool :=
+  eastPhoenixRoad && westLinchunRiver && southYejingLanan && northXinfengAndLibrary
 
-theorem boundary : ¬ started 20260531 ∧ started 20260601 := by
-  unfold started reached
-  decide
+theorem parkBoundaryMatches_of_conditions (e w s n : Bool) (he : e = true) (hw : w = true) (hs : s = true) (hn : n = true) :
+    parkBoundaryMatches e w s n = true := by
+  simp [parkBoundaryMatches, he, hw, hs, hn]
 
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
+example : parkBoundaryMatches true true true true = true := by decide
+example : parkBoundaryMatches true false true true = false := by decide
+```
+
+</details>
+
+> 第十二条　根据《声环境质量标准》（GB3096-2008）1类标准，在白鹭公园内，6：00-22：00时段，噪声控制在55分贝以下；22:00至次日6：00时段，噪声控制在45分贝以下。
+
+[第 12 条 · 时段限值 · 查看 Lean 形式化](三亚市白鹭公园保护管理规定.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 时段限值。按午夜起算的分钟数，用六时及二十二时切换昼夜限值 -/
+def parkNoiseLimit (minuteOfDay : Fin 1440) : Nat :=
+  if 360 ≤ minuteOfDay.val ∧ minuteOfDay.val < 1320 then 55 else 45
+
+theorem park_noise_limit_at_night_start : parkNoiseLimit 1320 = 45 := by decide
+example : parkNoiseLimit 1319 = 55 := by decide
+example : parkNoiseLimit 1320 ≠ 55 := by decide
+example : parkNoiseLimit 359 = 45 ∧ parkNoiseLimit 360 = 55 := by decide
+```
+
+</details>
+
+> 第十七条　除下列车辆外，其他机动车辆和电动自行车不得进入公园：
+> （一）老、幼、病、残者专用的非机动车辆；
+> （二）正在执行公务的消防、救护、工程抢险等车辆；
+> （三）其他经白鹭公园管理机构批准进入的工作用车。
+> 前款规定的车辆应当按照公园管理机构的要求行驶和停放，并注意安全。
+
+[第 17 条 · 通行例外 · 查看 Lean 形式化](三亚市白鹭公园保护管理规定.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 通行例外。例外包括老幼病残者专用非机动车、正在执行公务的列举车辆和经批准进入的其他工作用车 -/
+def parkVehicleEntryException (specialNonmotorVehicle onOfficialDuty approvedOtherWorkVehicle : Bool) : Bool :=
+  specialNonmotorVehicle || onOfficialDuty || approvedOtherWorkVehicle
+
+theorem parkVehicleEntryException_of_conditions (a : Bool) (ha : a = true) :
+    parkVehicleEntryException false false a = true := by
+  simp [parkVehicleEntryException, ha]
+
+example : parkVehicleEntryException false false true = true := by decide
+example : parkVehicleEntryException false false false = false := by decide
 ```
 
 </details>
@@ -887,21 +1286,21 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [三亚市公园条例](原文/三亚市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101722fe57b4652dd) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [3](三亚市公园条例.lean#L11) · [4](三亚市公园条例.lean#L26) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 明确事项核对](条文补录3001.lean#L12) · [8](三亚市公园条例.lean#L41) · [第 9 条 · 义务](行为规范001.lean#L81) · [第 10 条 · 普遍禁止](条文补录701.lean#L14) · [第 11 条 · 阶段义务](条文补录501.lean#L28) · [第 12 条 · 义务](行为规范001.lean#L85) · [第 13 条 · 规定要求核对](条文补录1401.lean#L26) · [第 14 条 · 普遍禁止](条文补录701.lean#L27) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L52) · [16](三亚市公园条例.lean#L60) · [第 17 条 · 义务](行为规范001.lean#L89) · [18](三亚市公园条例.lean#L77) · [19](三亚市公园条例.lean#L97) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 21 条 · 规定要求核对](条文补录1401.lean#L39) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 23 条 · 触发事实下的禁令记录](条文补录12301.lean#L13) · [第 24 条 · 条件义务](条文补录401.lean#L54) · [第 25 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [26](三亚市公园条例.lean#L116) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L13) · [29](三亚市公园条例.lean#L142) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 31 条 · 罚款区间](条文补录001.lean#L74) · [第 32 条 · 同版引条前件](条文补录10201.lean#L30) · [第 33 条 · 罚款区间](条文补录001.lean#L87) · [第 34 条 · 罚款区间](条文补录001.lean#L100) · [第 35 条 · 罚款区间](数值规则.lean#L37) · [第 36 条 · 罚款区间](条文补录001.lean#L113) · [第 37 条 · 罚款区间](条文补录001.lean#L127) · [38](三亚市公园条例.lean#L175) · [39](三亚市公园条例.lean#L193) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 41 条 · 施行日](条文补录001.lean#L149) |
-| [三亚市制定地方性法规条例](原文/三亚市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818196802109019685a5177d1f2d) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 5 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L96) · [第 9 条 · 按项核对地方立法事项](条文补录9301.lean#L12) · [第 10 条 · 分句条件义务](条文补录601.lean#L66) · [第 11 条 · 可选决策程序](条文补录3101.lean#L12) · [第 12 条 · 义务](行为规范001.lean#L100) · [第 13 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 14 条 · 办理程度核对](条文补录2501.lean#L26) · [第 15 条 · 明确事项核对](条文补录3001.lean#L25) · [第 16 条 · 义务](行为规范001.lean#L104) · [第 17 条 · 义务](行为规范001.lean#L108) · [第 18 条 · 义务](行为规范001.lean#L112) · [第 19 条 · 制定编制主体](条文补录2201.lean#L12) · [第 20 条 · 分句条件义务](条文补录601.lean#L79) · [第 21 条 · 征求职责核对](条文补录2801.lean#L26) · [第 22 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L67) · [第 24 条 · 听取职责核对](条文补录2801.lean#L39) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 27 条 · 条件义务](条文补录401.lean#L80) · [第 28 条 · 分句条件义务](条文补录601.lean#L92) · [第 29 条 · 条件许可行为](条文补录901.lean#L25) · [第 30 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 32 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 34 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 35 条 · 过半数](条文补录101.lean#L38) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 37 条 · 阶段义务](条文补录501.lean#L41) · [第 38 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 39 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 40 条 · 条件义务](条文补录401.lean#L93) · [第 41 条 · 阶段义务](条文补录501.lean#L54) · [42](三亚市制定地方性法规条例.lean#L13) · [第 43 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 44 条 · 过半数](条文补录101.lean#L51) · [第 45 条 · 可选办理方式](条文补录3101.lean#L82) · [第 46 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 47 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 48 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 49 条 · 日数余量](条文补录001.lean#L162) · [第 50 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 51 条 · 公告发布主体](条文补录2201.lean#L25) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 53 条 · 过半数](条文补录101.lean#L65) · [第 54 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 55 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 56 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 57 条 · 任一情形](条文补录001.lean#L176) · [第 58 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 59 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 60 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 62 条 · 日数余量](条文补录001.lean#L193) · [第 63 条 · 分句条件义务](条文补录601.lean#L105) · [第 64 条 · 主体许可行为](条文补录901.lean#L38) · [第 65 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 66 条 · 日数余量](条文补录001.lean#L206) · [第 67 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 68 条 · 并列两项任务](条文补录1101.lean#L52) · [第 69 条 · 加强工作](条文补录1701.lean#L12) · [第 70 条 · 加强工作](条文补录1701.lean#L25) · [第 71 条 · 施行日](条文补录14201.lean#L14) |
+| [三亚市制定地方性法规条例](原文/三亚市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818196802109019685a5177d1f2d) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 5 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L96) · [第 8 条 · 首项明确行为的选择办理](条文补录18401.lean#L28) · [第 9 条 · 按项核对地方立法事项](条文补录9301.lean#L12) · [第 10 条 · 分句条件义务](条文补录601.lean#L66) · [第 11 条 · 可选决策程序](条文补录3101.lean#L12) · [第 12 条 · 义务](行为规范001.lean#L100) · [第 13 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 14 条 · 办理程度核对](条文补录2501.lean#L26) · [第 15 条 · 明确事项核对](条文补录3001.lean#L25) · [第 16 条 · 义务](行为规范001.lean#L104) · [第 17 条 · 义务](行为规范001.lean#L108) · [第 18 条 · 义务](行为规范001.lean#L112) · [第 19 条 · 制定编制主体](条文补录2201.lean#L12) · [第 20 条 · 分句条件义务](条文补录601.lean#L79) · [第 21 条 · 征求职责核对](条文补录2801.lean#L26) · [第 22 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L67) · [第 24 条 · 听取职责核对](条文补录2801.lean#L39) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 27 条 · 条件义务](条文补录401.lean#L80) · [第 28 条 · 分句条件义务](条文补录601.lean#L92) · [第 29 条 · 条件许可行为](条文补录901.lean#L25) · [第 30 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 32 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 34 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 35 条 · 过半数](条文补录101.lean#L38) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 37 条 · 阶段义务](条文补录501.lean#L41) · [第 38 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 39 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 40 条 · 条件义务](条文补录401.lean#L93) · [第 41 条 · 阶段义务](条文补录501.lean#L54) · [42](三亚市制定地方性法规条例.lean#L13) · [第 43 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 44 条 · 过半数](条文补录101.lean#L51) · [第 45 条 · 可选办理方式](条文补录3101.lean#L82) · [第 46 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 47 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 48 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 49 条 · 日数余量](条文补录001.lean#L162) · [第 50 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 51 条 · 公告发布主体](条文补录2201.lean#L25) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 53 条 · 过半数](条文补录101.lean#L65) · [第 54 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 55 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 56 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 57 条 · 任一情形](条文补录001.lean#L176) · [第 58 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 59 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 60 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 61 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 62 条 · 日数余量](条文补录001.lean#L193) · [第 63 条 · 分句条件义务](条文补录601.lean#L105) · [第 64 条 · 主体许可行为](条文补录901.lean#L38) · [第 65 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 66 条 · 日数余量](条文补录001.lean#L206) · [第 67 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 68 条 · 并列两项任务](条文补录1101.lean#L52) · [第 69 条 · 加强工作](条文补录1701.lean#L12) · [第 70 条 · 加强工作](条文补录1701.lean#L25) · [第 71 条 · 施行日](条文补录14201.lean#L14) |
+| [三亚市历史文化名镇名村保护条例](原文/三亚市历史文化名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181799df4000179b256fbbe23a4) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [3](三亚市历史文化名镇名村保护条例.lean#L11) · [第 4 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L119) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 9 条 · 组织开展活动](条文补录1701.lean#L38) · [第 10 条 · 义务](行为规范001.lean#L123) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 13 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 14 条 · 办理管理主体](条文补录2201.lean#L38) · [第 15 条 · 分句条件义务](条文补录601.lean#L118) · [第 16 条 · 义务](行为规范001.lean#L127) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 18 条 · 直接负责事项](条文补录801.lean#L71) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 22 条 · 分项义务](条文补录301.lean#L47) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L131) · [24](三亚市历史文化名镇名村保护条例.lean#L26) · [第 25 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 26 条 · 义务](行为规范001.lean#L131) · [第 27 条 · 义务](行为规范001.lean#L135) · [第 28 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 29 条 · 义务](行为规范001.lean#L139) · [第 30 条 · 义务](行为规范001.lean#L143) · [第 31 条 · 义务](行为规范001.lean#L147) · [第 32 条 · 义务](行为规范001.lean#L151) · [第 33 条 · 并列义务](条文补录401.lean#L106) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 35 条 · 任一情形](条文补录001.lean#L219) · [第 36 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 37 条 · 罚款区间](条文补录001.lean#L237) · [第 38 条 · 罚款区间](数值规则.lean#L50) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 40 条 · 施行日](条文补录001.lean#L252) |
+| [三亚市旅游市场严重失信联合惩戒若干规定](原文/三亚市旅游市场严重失信联合惩戒若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e444a81e71156) | 17 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接负责事项](条文补录801.lean#L116) · [3](三亚市旅游市场严重失信联合惩戒若干规定.lean#L11) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [5](三亚市旅游市场严重失信联合惩戒若干规定.lean#L36) · [第 6 条 · 条件义务](条文补录401.lean#L158) · [第 7 条 · 工作日数余量](条文补录001.lean#L383) · [第 8 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 10 条 · 工作日数余量](条文补录001.lean#L397) · [第 11 条 · 工作日数余量](条文补录001.lean#L410) · [第 12 条 · 分句条件义务](条文补录601.lean#L157) · [第 13 条 · 工作日数余量](条文补录001.lean#L430) · [第 14 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 16 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [17](施行日期.lean#L1) |
 | [三亚市机动车停车场管理条例](原文/三亚市机动车停车场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9846017e965f2a304ac3) | 49 | [1](三亚市机动车停车场管理条例.lean#L11) · [2](三亚市机动车停车场管理条例.lean#L26) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 4 条 · 村居委员会职责](条文补录701.lean#L40) · [第 5 条 · 清单职责适用](条文补录2001.lean#L41) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 义务](行为规范001.lean#L180) · [第 8 条 · 义务](行为规范001.lean#L184) · [第 9 条 · 并列义务](条文补录401.lean#L171) · [第 10 条 · 义务](行为规范001.lean#L188) · [第 11 条 · 并列义务](条文补录401.lean#L184) · [第 12 条 · 义务](行为规范001.lean#L192) · [第 13 条 · 明确事项核对](条文补录3001.lean#L38) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 15 条 · 办理管理主体](条文补录2201.lean#L64) · [第 16 条 · 阶段义务](条文补录501.lean#L67) · [17](三亚市机动车停车场管理条例.lean#L46) · [第 18 条 · 可选办理方式](条文补录3101.lean#L96) · [第 19 条 · 条件下的义务与禁止](条文补录601.lean#L183) · [第 20 条 · 义务](行为规范001.lean#L196) · [第 21 条 · 义务](行为规范001.lean#L200) · [22](三亚市机动车停车场管理条例.lean#L73) · [23](三亚市机动车停车场管理条例.lean#L93) · [第 24 条 · 任一情形](条文补录001.lean#L444) · [第 25 条 · 及时办理](条文补录1201.lean#L91) · [26](三亚市机动车停车场管理条例.lean#L124) · [27](三亚市机动车停车场管理条例.lean#L147) · [第 28 条 · 义务](行为规范001.lean#L204) · [第 29 条 · 义务](行为规范001.lean#L208) · [第 30 条 · 办理管理主体](条文补录2201.lean#L77) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 32 条 · 数量下限](条文补录101.lean#L106) · [第 33 条 · 清单义务适用](条文补录2001.lean#L55) · [第 34 条 · 分项义务](条文补录301.lean#L112) · [第 35 条 · 数量上限](条文补录101.lean#L129) · [第 36 条 · 分项禁止](条文补录301.lean#L135) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L69) · [38](三亚市机动车停车场管理条例.lean#L163) · [39](三亚市机动车停车场管理条例.lean#L181) · [第 40 条 · 任一情形](条文补录001.lean#L462) · [第 41 条 · 同版引款前件](条文补录10201.lean#L48) · [42](三亚市机动车停车场管理条例.lean#L203) · [第 43 条 · 罚款区间](条文补录001.lean#L481) · [第 44 条 · 罚款区间](条文补录001.lean#L498) · [第 45 条 · 罚款区间](数值规则.lean#L76) · [第 46 条 · 任一情形](条文补录001.lean#L512) · [47](三亚市机动车停车场管理条例.lean#L223) · [第 48 条 · 义务](行为规范001.lean#L212) · [第 49 条 · 施行日](条文补录001.lean#L528) |
+| [三亚市烟花爆竹燃放安全管理规定](原文/三亚市烟花爆竹燃放安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166af6317b108ae) | 18 | [1](三亚市烟花爆竹燃放安全管理规定.lean#L11) · [2](三亚市烟花爆竹燃放安全管理规定.lean#L26) · [第 3 条 · 直接负责事项](条文补录801.lean#L161) · [4](三亚市烟花爆竹燃放安全管理规定.lean#L43) · [5](三亚市烟花爆竹燃放安全管理规定.lean#L59) · [6](三亚市烟花爆竹燃放安全管理规定.lean#L85) · [7](三亚市烟花爆竹燃放安全管理规定.lean#L100) · [8](三亚市烟花爆竹燃放安全管理规定.lean#L115) · [9](三亚市烟花爆竹燃放安全管理规定.lean#L136) · [第 10 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 11 条 · 罚款区间](条文补录001.lean#L541) · [第 12 条 · 罚款区间](数值规则.lean#L106) · [第 13 条 · 罚款区间](条文补录001.lean#L554) · [14](三亚市烟花爆竹燃放安全管理规定.lean#L152) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 17 条 · 办理管理主体](条文补录2201.lean#L90) · [第 18 条 · 施行日](条文补录001.lean#L567) |
 | [三亚市爱国卫生管理办法](原文/三亚市爱国卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b1e77eb018b239ef64d0e10) | 50 | [1](三亚市爱国卫生管理办法.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L221) · [3](三亚市爱国卫生管理办法.lean#L26) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 明示途径核对](条文补录2701.lean#L25) · [第 7 条 · 阶段义务](条文补录501.lean#L80) · [8](三亚市爱国卫生管理办法.lean#L43) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 10 条 · 办理管理主体](条文补录2201.lean#L103) · [第 11 条 · 分项义务](条文补录301.lean#L237) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 13 条 · 义务](行为规范001.lean#L234) · [第 14 条 · 义务](行为规范001.lean#L238) · [第 15 条 · 并列三项任务](条文补录1101.lean#L130) · [第 16 条 · 并列三项任务](条文补录1101.lean#L143) · [17](三亚市爱国卫生管理办法.lean#L57) · [第 18 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [19](三亚市爱国卫生管理办法.lean#L75) · [第 20 条 · 并列两项任务](条文补录1101.lean#L156) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 23 条 · 并列五项任务](条文补录1101.lean#L169) · [第 24 条 · 数量下限](条文补录101.lean#L149) · [25](三亚市爱国卫生管理办法.lean#L90) · [第 26 条 · 义务](行为规范001.lean#L242) · [27](三亚市爱国卫生管理办法.lean#L105) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 30 条 · 禁止行为](条文补录001.lean#L580) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 33 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 35 条 · 并列三项任务](条文补录1101.lean#L182) · [第 36 条 · 及时办理](条文补录1201.lean#L143) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 38 条 · 阶段义务](条文补录501.lean#L93) · [第 39 条 · 罚款区间](条文补录001.lean#L600) · [第 40 条 · 罚款区间](数值规则.lean#L119) · [第 41 条 · 罚款区间](条文补录001.lean#L613) · [42](三亚市爱国卫生管理办法.lean#L123) · [第 43 条 · 罚款区间](条文补录001.lean#L626) · [第 44 条 · 罚款区间](条文补录001.lean#L640) · [第 45 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L12) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L117) · [48](三亚市爱国卫生管理办法.lean#L137) · [第 49 条 · 办理管理主体](条文补录2201.lean#L116) · [50](三亚市爱国卫生管理办法.lean#L151) |
+| [三亚市白鹭公园保护管理规定](原文/三亚市白鹭公园保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c97b34d11) | 31 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [3](三亚市白鹭公园保护管理规定.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L191) · [第 5 条 · 义务](行为规范001.lean#L268) · [第 6 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 7 条 · 工作日数余量](条文补录001.lean#L740) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 9 条 · 禁止](行为规范001.lean#L272) · [第 10 条 · 禁止](行为规范001.lean#L276) · [第 11 条 · 义务](行为规范001.lean#L280) · [12](三亚市白鹭公园保护管理规定.lean#L27) · [第 13 条 · 规划方案核对](条文补录1401.lean#L78) · [第 14 条 · 义务](行为规范001.lean#L284) · [第 15 条 · 及时办理](条文补录1201.lean#L182) · [第 16 条 · 制定文件](条文补录1601.lean#L129) · [17](三亚市白鹭公园保护管理规定.lean#L40) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 19 条 · 分项禁止](条文补录301.lean#L309) · [第 20 条 · 罚款区间](条文补录001.lean#L754) · [第 21 条 · 同版引条前件](条文补录10201.lean#L66) · [第 22 条 · 罚款区间](数值规则.lean#L146) · [第 23 条 · 条件许可行为](条文补录901.lean#L64) · [第 24 条 · 罚款区间](条文补录001.lean#L767) · [第 25 条 · 罚款区间](条文补录001.lean#L780) · [第 26 条 · 罚款区间](条文补录001.lean#L793) · [第 27 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 28 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 30 条 · 办理管理主体](条文补录2201.lean#L129) · [第 31 条 · 施行日](条文补录14201.lean#L42) |
 | [三亚市中小学校幼儿园规划建设条例](原文/三亚市中小学校幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019676a837052851) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 4 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 数量下限](条文补录101.lean#L13) · [第 7 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L19) · [第 9 条 · 书面方式](条文补录1201.lean#L13) · [第 10 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 11 条 · 书面方式](条文补录1201.lean#L26) · [第 12 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L23) · [第 14 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 15 条 · 直接禁止行为](条文补录15001.lean#L13) · [第 16 条 · 办理程度核对](条文补录2501.lean#L13) · [第 17 条 · 分句条件义务](条文补录601.lean#L14) · [第 18 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 19 条 · 数量上限](条文补录101.lean#L26) · [第 20 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 22 条 · 条件义务](条文补录401.lean#L15) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 24 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 分句条件义务](条文补录601.lean#L40) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 32 条 · 罚款区间](数值规则.lean#L11) · [第 33 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 34 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L11) · [第 35 条 · 施行日](条文补录001.lean#L14) |
-| [三亚市乡村民宿促进和管理条例](原文/三亚市乡村民宿促进和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2f36df20344f) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L31) · [第 3 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 并列五项任务](条文补录1101.lean#L13) · [第 8 条 · 义务](行为规范001.lean#L30) · [第 9 条 · 并列四项任务](条文补录1101.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L34) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L38) · [第 14 条 · 并列三项任务](条文补录1101.lean#L39) · [第 15 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 规定要求核对](条文补录1401.lean#L13) · [第 17 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L46) · [第 19 条 · 义务](行为规范001.lean#L50) · [第 21 条 · 义务](行为规范001.lean#L54) · [第 22 条 · 义务](行为规范001.lean#L58) · [第 23 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 24 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 25 条 · 任一情形](条文补录001.lean#L27) · [第 26 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 27 条 · 义务](行为规范001.lean#L62) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 30 条 · 义务](行为规范001.lean#L66) · [第 31 条 · 义务](行为规范001.lean#L70) · [第 32 条 · 分句条件义务](条文补录601.lean#L53) · [第 33 条 · 并列义务](条文补录401.lean#L41) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 36 条 · 同版引条前件](条文补录10201.lean#L12) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 38 条 · 任一情形](条文补录001.lean#L44) · [第 39 条 · 期限余量](数值规则.lean#L24) · [第 40 条 · 义务](行为规范001.lean#L74) · [第 41 条 · 施行日](条文补录001.lean#L61) |
-| [三亚市历史文化名镇名村保护条例](原文/三亚市历史文化名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181799df4000179b256fbbe23a4) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 4 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L119) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 9 条 · 组织开展活动](条文补录1701.lean#L38) · [第 10 条 · 义务](行为规范001.lean#L123) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 13 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 14 条 · 办理管理主体](条文补录2201.lean#L38) · [第 15 条 · 分句条件义务](条文补录601.lean#L118) · [第 16 条 · 义务](行为规范001.lean#L127) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 18 条 · 直接负责事项](条文补录801.lean#L71) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 22 条 · 分项义务](条文补录301.lean#L47) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 25 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 26 条 · 义务](行为规范001.lean#L131) · [第 27 条 · 义务](行为规范001.lean#L135) · [第 28 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 29 条 · 义务](行为规范001.lean#L139) · [第 30 条 · 义务](行为规范001.lean#L143) · [第 31 条 · 义务](行为规范001.lean#L147) · [第 32 条 · 义务](行为规范001.lean#L151) · [第 33 条 · 并列义务](条文补录401.lean#L106) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 35 条 · 任一情形](条文补录001.lean#L219) · [第 36 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 37 条 · 罚款区间](条文补录001.lean#L237) · [第 38 条 · 罚款区间](数值规则.lean#L50) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 40 条 · 施行日](条文补录001.lean#L252) |
+| [三亚市乡村民宿促进和管理条例](原文/三亚市乡村民宿促进和管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2f36df20344f) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L31) · [第 3 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 并列五项任务](条文补录1101.lean#L13) · [第 8 条 · 义务](行为规范001.lean#L30) · [第 9 条 · 并列四项任务](条文补录1101.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L34) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L38) · [第 14 条 · 并列三项任务](条文补录1101.lean#L39) · [第 15 条 · 义务](行为规范001.lean#L42) · [第 16 条 · 规定要求核对](条文补录1401.lean#L13) · [第 17 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L46) · [第 19 条 · 义务](行为规范001.lean#L50) · [第 20 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L54) · [第 22 条 · 义务](行为规范001.lean#L58) · [第 23 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 24 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 25 条 · 任一情形](条文补录001.lean#L27) · [第 26 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 27 条 · 义务](行为规范001.lean#L62) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 30 条 · 义务](行为规范001.lean#L66) · [第 31 条 · 义务](行为规范001.lean#L70) · [第 32 条 · 分句条件义务](条文补录601.lean#L53) · [第 33 条 · 并列义务](条文补录401.lean#L41) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 36 条 · 同版引条前件](条文补录10201.lean#L12) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 38 条 · 任一情形](条文补录001.lean#L44) · [第 39 条 · 期限余量](数值规则.lean#L24) · [第 40 条 · 义务](行为规范001.lean#L74) · [第 41 条 · 施行日](条文补录001.lean#L61) |
 | [三亚市扬尘污染防治办法](原文/三亚市扬尘污染防治办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f30774dfc1255) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L67) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 5 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 8 条 · 清单义务适用](条文补录2001.lean#L13) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 10 条 · 数量下限](条文补录101.lean#L82) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 12 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 13 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 15 条 · 清单义务适用](条文补录2001.lean#L27) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 17 条 · 分句条件义务](条文补录601.lean#L144) · [第 18 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 19 条 · 制定文件](条文补录1601.lean#L51) · [第 20 条 · 义务](行为规范001.lean#L158) · [第 21 条 · 义务](行为规范001.lean#L162) · [第 22 条 · 职责分工事项](条文补录801.lean#L101) · [第 23 条 · 制度建设动作核对](条文补录7201.lean#L26) · [第 24 条 · 条件义务](条文补录401.lean#L119) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 26 条 · 罚款区间](条文补录001.lean#L265) · [第 27 条 · 罚款区间](条文补录001.lean#L278) · [第 28 条 · 罚款区间](条文补录001.lean#L291) · [第 29 条 · 罚款区间](条文补录001.lean#L304) · [第 30 条 · 罚款区间](条文补录001.lean#L317) · [第 31 条 · 罚款区间](数值规则.lean#L63) · [第 32 条 · 罚款区间](条文补录001.lean#L331) · [第 33 条 · 罚款区间](条文补录001.lean#L344) · [第 34 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 35 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 36 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 37 条 · 办理管理主体](条文补录2201.lean#L51) · [第 38 条 · 施行日](条文补录001.lean#L357) |
 | [三亚市文明行为促进条例](原文/三亚市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bfbd76cf2340) | 18 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 3 条 · 并列三项任务](条文补录1101.lean#L65) · [第 4 条 · 义务](行为规范001.lean#L169) · [第 5 条 · 分项义务](条文补录301.lean#L83) · [第 7 条 · 并列两项任务](条文补录1101.lean#L78) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 10 条 · 并列三项任务](条文补录1101.lean#L91) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 12 条 · 鼓励事项](条文补录1501.lean#L26) · [第 13 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 14 条 · 并列义务](条文补录401.lean#L132) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 16 条 · 义务](行为规范001.lean#L173) · [第 17 条 · 条件义务](条文补录401.lean#L145) · [第 18 条 · 施行日](条文补录001.lean#L370) |
-| [三亚市旅游市场严重失信联合惩戒若干规定](原文/三亚市旅游市场严重失信联合惩戒若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e20afae019e444a81e71156) | 17 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接负责事项](条文补录801.lean#L116) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 6 条 · 条件义务](条文补录401.lean#L158) · [第 7 条 · 工作日数余量](条文补录001.lean#L383) · [第 8 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 10 条 · 工作日数余量](条文补录001.lean#L397) · [第 11 条 · 工作日数余量](条文补录001.lean#L410) · [第 12 条 · 分句条件义务](条文补录601.lean#L157) · [第 13 条 · 工作日数余量](条文补录001.lean#L430) · [第 14 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 16 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [17](施行日期.lean#L1) |
 | [三亚市河道管理条例](原文/三亚市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cf8f80c55187) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L160) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 加强工作](条文补录1701.lean#L51) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 10 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 11 条 · 并列义务](条文补录401.lean#L197) · [第 12 条 · 条件义务](条文补录401.lean#L210) · [第 13 条 · 会同办理](条文补录1201.lean#L117) · [第 14 条 · 列举情形之一](条文补录301.lean#L179) · [第 15 条 · 并列三项任务](条文补录1101.lean#L104) · [第 16 条 · 条件义务](条文补录401.lean#L223) · [第 17 条 · 义务](行为规范001.lean#L219) · [第 18 条 · 周期办理](条文补录1201.lean#L130) · [第 19 条 · 义务](行为规范001.lean#L223) · [第 20 条 · 义务](行为规范001.lean#L227) · [第 21 条 · 转引依据与办理记录](条文补录14801.lean#L10) · [第 22 条 · 规划方案核对](条文补录1401.lean#L65) · [第 23 条 · 明确事项核对](条文补录3001.lean#L51) · [第 24 条 · 分项禁止](条文补录301.lean#L200) · [第 25 条 · 并列两项任务](条文补录1101.lean#L117) · [第 26 条 · 并列义务](条文补录401.lean#L236) · [第 27 条 · 罚款区间](数值规则.lean#L91) · [第 28 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 30 条 · 施行日](条文补录14201.lean#L28) |
-| [三亚市烟花爆竹燃放安全管理规定](原文/三亚市烟花爆竹燃放安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166af6317b108ae) | 18 | [第 3 条 · 直接负责事项](条文补录801.lean#L161) · [第 10 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 11 条 · 罚款区间](条文补录001.lean#L541) · [第 12 条 · 罚款区间](数值规则.lean#L106) · [第 13 条 · 罚款区间](条文补录001.lean#L554) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 17 条 · 办理管理主体](条文补录2201.lean#L90) · [第 18 条 · 施行日](条文补录001.lean#L567) |
 | [三亚市电梯安全管理规定](原文/三亚市电梯安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018eeed0c8aa43e2) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 加强工作](条文补录1701.lean#L64) · [第 4 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 义务](行为规范001.lean#L249) · [第 6 条 · 并列两项任务](条文补录1101.lean#L195) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 8 条 · 义务](行为规范001.lean#L253) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 10 条 · 鼓励事项](条文补录1501.lean#L54) · [第 11 条 · 并列两项任务](条文补录1101.lean#L208) · [第 12 条 · 两项禁止](条文补录601.lean#L196) · [第 13 条 · 日数余量](条文补录001.lean#L657) · [第 14 条 · 并列两项任务](条文补录1101.lean#L221) · [第 15 条 · 主体许可行为](条文补录901.lean#L51) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 17 条 · 数量下限](条文补录101.lean#L161) · [第 18 条 · 分项义务](条文补录301.lean#L262) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 20 条 · 分项禁止](条文补录301.lean#L282) · [第 21 条 · 期限余量](数值规则.lean#L132) · [第 23 条 · 日数余量](条文补录001.lean#L676) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 25 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 26 条 · 并列义务](条文补录401.lean#L249) · [第 27 条 · 立即办理](条文补录1201.lean#L169) · [第 28 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 29 条 · 义务](行为规范001.lean#L257) · [第 30 条 · 义务](行为规范001.lean#L261) · [第 31 条 · 罚款区间](条文补录001.lean#L692) · [第 32 条 · 罚款区间](条文补录001.lean#L707) · [第 33 条 · 罚款上限](条文补录101.lean#L184) · [第 34 条 · 责令事项及前提核对](条文补录13701.lean#L47) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 37 条 · 施行日](条文补录001.lean#L727) |
-| [三亚市白鹭公园保护管理规定](原文/三亚市白鹭公园保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280c97b34d11) | 31 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 4 条 · 职责分工事项](条文补录801.lean#L191) · [第 5 条 · 义务](行为规范001.lean#L268) · [第 6 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 7 条 · 工作日数余量](条文补录001.lean#L740) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 9 条 · 禁止](行为规范001.lean#L272) · [第 10 条 · 禁止](行为规范001.lean#L276) · [第 11 条 · 义务](行为规范001.lean#L280) · [第 13 条 · 规划方案核对](条文补录1401.lean#L78) · [第 14 条 · 义务](行为规范001.lean#L284) · [第 15 条 · 及时办理](条文补录1201.lean#L182) · [第 16 条 · 制定文件](条文补录1601.lean#L129) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 19 条 · 分项禁止](条文补录301.lean#L309) · [第 20 条 · 罚款区间](条文补录001.lean#L754) · [第 21 条 · 同版引条前件](条文补录10201.lean#L66) · [第 22 条 · 罚款区间](数值规则.lean#L146) · [第 23 条 · 条件许可行为](条文补录901.lean#L64) · [第 24 条 · 罚款区间](条文补录001.lean#L767) · [第 25 条 · 罚款区间](条文补录001.lean#L780) · [第 26 条 · 罚款区间](条文补录001.lean#L793) · [第 27 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 28 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 30 条 · 办理管理主体](条文补录2201.lean#L129) · [第 31 条 · 施行日](条文补录14201.lean#L42) |
 | [三亚市餐厨垃圾管理规定](原文/三亚市餐厨垃圾管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b1e7932018b2373d36f141c) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L337) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 义务](行为规范001.lean#L291) · [第 7 条 · 并列行为核对](条文补录2301.lean#L12) · [第 8 条 · 许可条件与依据](条文补录2101.lean#L51) · [第 9 条 · 并列公开核对](条文补录2301.lean#L26) · [第 10 条 · 清单义务适用](条文补录2001.lean#L69) · [第 11 条 · 办理管理主体](条文补录2201.lean#L142) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 13 条 · 分项义务](条文补录301.lean#L353) · [第 14 条 · 分项义务](条文补录301.lean#L374) · [第 15 条 · 分项义务](条文补录301.lean#L392) · [第 16 条 · 禁止行为](条文补录001.lean#L812) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 18 条 · 任一情形](条文补录001.lean#L832) · [第 19 条 · 义务](行为规范001.lean#L295) · [第 20 条 · 义务与禁止](条文补录601.lean#L222) · [第 21 条 · 义务](行为规范001.lean#L299) · [第 22 条 · 义务](行为规范001.lean#L303) · [第 23 条 · 条件义务](条文补录401.lean#L262) · [第 24 条 · 罚款区间](条文补录001.lean#L852) · [第 25 条 · 罚款区间](条文补录001.lean#L865) · [第 26 条 · 罚款区间](条文补录001.lean#L880) · [第 27 条 · 责令事项核对](条文补录2601.lean#L12) · [第 28 条 · 罚款区间](条文补录001.lean#L895) · [第 29 条 · 罚款区间](数值规则.lean#L159) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 31 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [第 32 条 · 办理管理主体](条文补录2201.lean#L155) · [第 33 条 · 施行日](条文补录14201.lean#L56) |
 | [三亚市餐饮业油烟污染防治办法](原文/三亚市餐饮业油烟污染防治办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f31c794e116be) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L412) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 清单义务适用](条文补录2001.lean#L83) · [第 6 条 · 职责分工事项](条文补录801.lean#L221) · [第 7 条 · 义务](行为规范001.lean#L310) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 9 条 · 规定要求核对](条文补录1401.lean#L91) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L275) · [第 12 条 · 义务](行为规范001.lean#L314) · [第 13 条 · 义务与禁止](条文补录601.lean#L235) · [第 14 条 · 义务](行为规范001.lean#L318) · [第 16 条 · 义务与禁止](条文补录601.lean#L248) · [第 17 条 · 可选办理方式](条文补录3101.lean#L110) · [第 18 条 · 并列行为核对](条文补录2301.lean#L40) · [第 19 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 20 条 · 条件义务](条文补录401.lean#L288) · [第 21 条 · 并列两项任务](条文补录1101.lean#L234) · [第 22 条 · 罚款区间](数值规则.lean#L172) · [第 23 条 · 罚款上限](条文补录101.lean#L195) · [第 24 条 · 罚款区间](条文补录001.lean#L912) · [第 25 条 · 罚款上限](条文补录101.lean#L206) · [第 26 条 · 罚款区间](条文补录001.lean#L925) · [第 27 条 · 责令事项及前提核对](条文补录13701.lean#L101) · [第 28 条 · 处理依据转引核对](条文补录13701.lean#L119) · [第 29 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 30 条 · 处理依据转引核对](条文补录13701.lean#L137) · [第 31 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 32 条 · 办理管理主体](条文补录2201.lean#L168) · [第 33 条 · 施行日](条文补录001.lean#L938) |
-| [三沙市人民代表大会常务委员会议事规则](原文/三沙市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fc76182f07438) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 6 条 · 办理程度核对](条文补录2501.lean#L52) · [第 7 条 · 可选议事与提交程序](条文补录3101.lean#L124) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 11 条 · 过半数](条文补录101.lean#L217) · [第 12 条 · 义务](行为规范001.lean#L12) · [第 13 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 16 条 · 条件义务](条文补录401.lean#L301) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 18 条 · 制定编制主体](条文补录2201.lean#L181) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L152) · [第 21 条 · 条件义务](条文补录401.lean#L314) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选行为记录](条文补录9901.lean#L12) · [第 25 条 · 按项核对审议与决定事项](条文补录9301.lean#L63) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L166) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 28 条 · 并列行为核对](条文补录2301.lean#L54) · [第 29 条 · 报告报送要求](条文补录2401.lean#L11) · [第 30 条 · 可选行为记录](条文补录9901.lean#L31) · [第 31 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 32 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 33 条 · 条件义务](条文补录401.lean#L327) · [第 34 条 · 条件许可行为](条文补录901.lean#L77) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 39 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 40 条 · 过半数](条文补录101.lean#L231) · [第 41 条 · 公告发布主体](条文补录2201.lean#L194) · [第 42 条 · 施行日](条文补录14201.lean#L70) |
+| [三沙市人民代表大会常务委员会议事规则](原文/三沙市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fc76182f07438) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 6 条 · 办理程度核对](条文补录2501.lean#L52) · [第 7 条 · 可选议事与提交程序](条文补录3101.lean#L124) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 11 条 · 过半数](条文补录101.lean#L217) · [第 12 条 · 义务](行为规范001.lean#L12) · [第 13 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 16 条 · 条件义务](条文补录401.lean#L301) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 18 条 · 制定编制主体](条文补录2201.lean#L181) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L152) · [第 21 条 · 条件义务](条文补录401.lean#L314) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 24 条 · 可选行为记录](条文补录9901.lean#L12) · [第 25 条 · 按项核对审议与决定事项](条文补录9301.lean#L63) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L166) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 28 条 · 并列行为核对](条文补录2301.lean#L54) · [第 29 条 · 报告报送要求](条文补录2401.lean#L11) · [第 30 条 · 可选行为记录](条文补录9901.lean#L31) · [第 31 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 32 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 33 条 · 条件义务](条文补录401.lean#L327) · [第 34 条 · 条件许可行为](条文补录901.lean#L77) · [第 35 条 · 撤回后终止审议或质询](条文补录18601.lean#L26) · [第 36 条 · 代表发言表决范围](条文补录18601.lean#L44) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 39 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 40 条 · 过半数](条文补录101.lean#L231) · [第 41 条 · 公告发布主体](条文补录2201.lean#L194) · [第 42 条 · 施行日](条文补录14201.lean#L70) |
 | [三亚市三亚河保护管理规定](原文/三亚市三亚河保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e3404aa017e43e984c21571) | 待核 | — |
 | [三亚市山体保护条例](原文/三亚市山体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e3404aa017e43ef73081581) | 待核 | — |

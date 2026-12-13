@@ -2,7 +2,7 @@
 
 [返回广西壮族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 14 件合计 **512 条**，0 件条数待核。已开始 14 件，含 483 条规则和 14 条施行日。
+候选 **14 件**。其中 14 件合计 **512 条**，0 件条数待核。已开始 14 件，含 494 条规则和 14 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -79,6 +79,140 @@ theorem productiveSafeguardingRequiresDemand (representative productive : Bool) 
 
 example : productiveSafeguardingForCraft true true true = true := by decide
 example : productiveSafeguardingForCraft false true true = false := by decide
+```
+
+</details>
+
+### [防城港市公共汽车客运管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01680c4803790064)
+
+索引公布日 2018-12-12，施行日 2019-03-01。
+
+> 第九条　公共汽车客运发展规划，按照属地管理原则，由市、县（市）交通运输主管部门会同发展和改革、规划、公安、国土资源、工信、城市管理等主管部门根据城市发展和社会公众基本出行需求统一编制，报本级人民政府批准后实施。
+
+[第 9 条 · 公交客运发展规划编制及实施 · 查看 Lean 形式化](防城港市公共汽车客运管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公交客运发展规划编制及实施。交通运输主管部门按属地会同相关部门，依据城市发展和公众基本出行需求统一编制，经本级政府批准后实施。 -/
+def planningImplementationProcessCheck (territorialJointPreparation basedOnCityDevelopment basedOnBasicTravelNeeds approvedBySameLevelGovernmentBeforeImplementation : Bool) : Bool :=
+  territorialJointPreparation && basedOnCityDevelopment && basedOnBasicTravelNeeds && approvedBySameLevelGovernmentBeforeImplementation
+
+theorem planningImplementationProcess (territorialJointPreparation basedOnCityDevelopment basedOnBasicTravelNeeds approvedBySameLevelGovernmentBeforeImplementation : Bool) :
+    planningImplementationProcessCheck territorialJointPreparation basedOnCityDevelopment basedOnBasicTravelNeeds approvedBySameLevelGovernmentBeforeImplementation = true ↔ territorialJointPreparation = true ∧ basedOnCityDevelopment = true ∧ basedOnBasicTravelNeeds = true ∧ approvedBySameLevelGovernmentBeforeImplementation = true := by
+  simp [planningImplementationProcessCheck, Bool.and_eq_true, and_assoc]
+
+example : planningImplementationProcessCheck true true true true = true := by decide
+example : planningImplementationProcessCheck true true true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　交通运输主管部门开展监督检查，不得妨碍运营企业正常的运营活动，不得滥用职权、徇私舞弊、乱收费和乱罚款。
+
+[第 38 条 · 交通运输监督检查行为约束 · 查看 Lean 形式化](防城港市公共汽车客运管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交通运输监督检查行为约束。检查不得妨碍正常运营、滥用职权、徇私舞弊、乱收费或者乱罚款。 -/
+def inspectionConductMeetsLimitsCheck (normalOperationsUnobstructed noAbuseOfPower noFavoritismOrFraud noImproperFees noImproperFines : Bool) : Bool :=
+  normalOperationsUnobstructed && noAbuseOfPower && noFavoritismOrFraud && noImproperFees && noImproperFines
+
+theorem inspectionConductMeetsLimits (normalOperationsUnobstructed noAbuseOfPower noFavoritismOrFraud noImproperFees noImproperFines : Bool) :
+    inspectionConductMeetsLimitsCheck normalOperationsUnobstructed noAbuseOfPower noFavoritismOrFraud noImproperFees noImproperFines = true ↔ normalOperationsUnobstructed = true ∧ noAbuseOfPower = true ∧ noFavoritismOrFraud = true ∧ noImproperFees = true ∧ noImproperFines = true := by
+  simp [inspectionConductMeetsLimitsCheck, Bool.and_eq_true, and_assoc]
+
+example : inspectionConductMeetsLimitsCheck true true true true true = true := by decide
+example : inspectionConductMeetsLimitsCheck true true true true false = false := by decide
+```
+
+</details>
+
+### [防城港市养犬管理规定](https://flk.npc.gov.cn/detail?id=ff808181927f12760195b7ccd0e76286)
+
+索引公布日 2024-12-09，施行日 2025-05-01。
+
+> 第五条　公安机关负责养犬管理工作，建立全市统一的养犬管理信息系统，负责重点管理区的犬只准养登记和狂犬控制、处置，依法查处违法违规养犬行为。
+> 农业农村主管部门负责犬只免疫和一般管理区的养犬信息采集，指导和监督犬只尸体无害化处理以及犬只经营、收容救助等场所的防疫工作。
+> 城市管理综合执法部门负责犬只收容场所的监督管理工作，查处养犬影响市容环境卫生的行为，控制、处置重点管理区的流浪犬。
+> 卫生健康主管部门负责预防狂犬病健康教育、人患狂犬病疫情监测，做好人用狂犬病疫苗接种以及狂犬病人救治的监督管理工作。
+> 发展改革、教育、财政、自然资源、住房城乡建设、市场监督管理、文化旅游等部门在各自职责范围内做好养犬监督管理工作。
+
+[第 5 条 · 公安机关养犬行政职责 · 查看 Lean 形式化](防城港市养犬管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公安机关养犬行政职责。公安机关建立全市统一的养犬管理信息系统，并负责重点管理区的犬只准养登记。 -/
+def policeAdministrativeDutiesMetCheck (establishedCitywideSystem handledKeyZoneRegistration : Bool) : Bool :=
+  establishedCitywideSystem && handledKeyZoneRegistration
+
+theorem policeAdministrativeDutiesMet (establishedCitywideSystem handledKeyZoneRegistration : Bool) :
+    policeAdministrativeDutiesMetCheck establishedCitywideSystem handledKeyZoneRegistration = true ↔ establishedCitywideSystem = true ∧ handledKeyZoneRegistration = true := by
+  simp [policeAdministrativeDutiesMetCheck, Bool.and_eq_true]
+
+example : policeAdministrativeDutiesMetCheck true true = true := by decide
+example : policeAdministrativeDutiesMetCheck true false = false := by decide
+```
+
+</details>
+
+> 第八条　本市对犬只实施狂犬病全面免疫。
+> 饲养犬只的，应当自犬只出生满九十日起十五日内或者犬只狂犬病免疫有效期届满前，到农业农村主管部门确定的接种狂犬病疫苗的动物诊疗机构或者站点为犬只接种疫苗，并领取犬只狂犬病免疫证明。狂犬病疫苗接种费用由养犬人承担。
+> 农业农村主管部门应当定期向社会公布接种狂犬病疫苗的机构或者站点，根据实际情况组织动物防疫员等进村入户为犬只接种狂犬病疫苗。
+
+[第 8 条 · 接种机构或者站点的公告职责 · 查看 Lean 形式化](防城港市养犬管理规定.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 接种机构或者站点的公告职责。农业农村主管部门应当定期向社会公布相应机构或者站点。 -/
+inductive SiteNotice where
+  | absent
+  | internal
+  | oneTimePublic
+  | periodicPublic
+  deriving DecidableEq
+
+def satisfiesSiteNotice (notice : SiteNotice) : Bool :=
+  match notice with
+  | .periodicPublic => true
+  | _ => false
+
+theorem periodicPublicationRequired (notice : SiteNotice) :
+    satisfiesSiteNotice notice = true ↔ notice = .periodicPublic := by
+  cases notice <;> simp [satisfiesSiteNotice]
+
+example : satisfiesSiteNotice .periodicPublic = true := by decide
+example : satisfiesSiteNotice .oneTimePublic = false := by decide
+```
+
+</details>
+
+> 第十条　一般管理区实行养犬信息管理制度。农业农村主管部门可以委托疫苗接种机构、接种点或者动物防疫员承担一般管理区养犬信息采集工作。
+> 承担养犬信息采集的机构或者人员应当在向养犬人发放犬只狂犬病免疫证明时，将犬只相关信息纳入养犬管理信息系统，发放犬只标识牌，养犬人应当予以配合，并为犬只佩戴犬只标识牌。
+
+[第 10 条 · 一般管理区信息采集程序 · 查看 Lean 形式化](防城港市养犬管理规定.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般管理区信息采集程序。发放证明时，采集方应同步录入信息并发放标识牌。 -/
+def collectionAtCertificateIssuanceCheck (informationEnteredAtIssuance tagIssuedAtIssuance : Bool) : Bool :=
+  informationEnteredAtIssuance && tagIssuedAtIssuance
+
+theorem collectionAtCertificateIssuance (informationEnteredAtIssuance tagIssuedAtIssuance : Bool) :
+    collectionAtCertificateIssuanceCheck informationEnteredAtIssuance tagIssuedAtIssuance = true ↔ informationEnteredAtIssuance = true ∧ tagIssuedAtIssuance = true := by
+  simp [collectionAtCertificateIssuanceCheck, Bool.and_eq_true]
+
+example : collectionAtCertificateIssuanceCheck true true = true := by decide
+example : collectionAtCertificateIssuanceCheck true false = false := by decide
 ```
 
 </details>
@@ -213,6 +347,100 @@ theorem floodwayAloneBarsDisposalSite (roadRail other : Bool) :
 
 example : disposalSiteForbidden false false false false false false false true = true := by decide
 example : disposalSiteForbidden false false false false false false false false = false := by decide
+```
+
+</details>
+
+### [防城港市小广告发布管理条例](https://flk.npc.gov.cn/detail?id=ff8081817a8ab219017a8e5605d80399)
+
+索引公布日 2021-06-10，施行日 2021-08-01。
+
+> 第三条　本条例所称的小广告发布，是指通过张贴、喷涂、刻画、悬挂、摆放、散发等方式，在公共场所、公共设施、城市道路、建（构）筑物、树木等载体上发布图文、卡片等小幅广告的行为,不包括设置大型户外广告、门面招牌、楼宇标识、公益广告等行为。
+
+[第 3 条 · 小广告发布定义及排除项 · 查看 Lean 形式化](防城港市小广告发布管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 小广告发布定义及排除项。在所列载体上以所列方式发布小幅广告的行为，排除明确列举的其他广告设置行为。 -/
+def smallAdPublication (coveredMethod coveredCarrier smallFormat excludedDisplay : Bool) : Bool :=
+  coveredMethod && coveredCarrier && smallFormat && !excludedDisplay
+
+theorem excludedDisplayOutsideScope (method carrier format : Bool) :
+    smallAdPublication method carrier format true = false := by
+  simp [smallAdPublication]
+
+example : smallAdPublication true true true false = true := by decide
+example : smallAdPublication true true true true = false := by decide
+```
+
+</details>
+
+> 第四条　小广告发布管理工作实行统筹协调、属地负责、突出重点、疏堵结合、公众参与的原则。
+
+[第 4 条 · 小广告发布管理原则 · 查看 Lean 形式化](防城港市小广告发布管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 小广告发布管理原则。管理工作实行统筹协调、属地负责、突出重点、疏堵结合、公众参与。 -/
+def managementPrinciplesCompleteCheck (coordinated territorial focused guidanceAndControl publicParticipation : Bool) : Bool :=
+  coordinated && territorial && focused && guidanceAndControl && publicParticipation
+
+theorem managementPrinciplesComplete (coordinated territorial focused guidanceAndControl publicParticipation : Bool) :
+    managementPrinciplesCompleteCheck coordinated territorial focused guidanceAndControl publicParticipation = true ↔ coordinated = true ∧ territorial = true ∧ focused = true ∧ guidanceAndControl = true ∧ publicParticipation = true := by
+  simp [managementPrinciplesCompleteCheck, Bool.and_eq_true, and_assoc]
+
+example : managementPrinciplesCompleteCheck true true true true true = true := by decide
+example : managementPrinciplesCompleteCheck true true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　小广告发布的内容应当真实、合法，表现形式健康，符合社会主义核心价值观。
+> 禁止任何单位和个人发布涉赌、涉黄、涉毒、涉枪、金融诈骗、非法行医等涉嫌违法犯罪的小广告。
+> 违反前款规定，由公安机关、市场监督管理、卫生健康等主管部门依照有关法律、法规规定进行查处。
+
+[第 15 条 · 小广告内容及表现形式 · 查看 Lean 形式化](防城港市小广告发布管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 小广告内容及表现形式。内容真实、合法，形式健康，并符合社会主义核心价值观。 -/
+def contentStandardsMetCheck (truthful lawful wholesome consistentWithCoreValues : Bool) : Bool :=
+  truthful && lawful && wholesome && consistentWithCoreValues
+
+theorem contentStandardsMet (truthful lawful wholesome consistentWithCoreValues : Bool) :
+    contentStandardsMetCheck truthful lawful wholesome consistentWithCoreValues = true ↔ truthful = true ∧ lawful = true ∧ wholesome = true ∧ consistentWithCoreValues = true := by
+  simp [contentStandardsMetCheck, Bool.and_eq_true, and_assoc]
+
+example : contentStandardsMetCheck true true true true = true := by decide
+example : contentStandardsMetCheck true true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　违反本条例规定，应当受到城市管理主管部门罚款处罚的，违法行为人可以向城市管理主管部门申请参加清理违法小广告等社会服务，经城市管理主管部门同意并完成相应社会服务的，可以减免罚款。
+
+[第 18 条 · 社会服务与罚款减免 · 查看 Lean 形式化](防城港市小广告发布管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社会服务与罚款减免。对于应受城市管理主管部门罚款处罚的行为人，申请社会服务、经同意并完成后，可以减免罚款。 -/
+def fineReliefEligibleCheck (cityFineApplicable requestedService approvedService completedService : Bool) : Bool :=
+  cityFineApplicable && requestedService && approvedService && completedService
+
+theorem fineReliefEligible (cityFineApplicable requestedService approvedService completedService : Bool) :
+    fineReliefEligibleCheck cityFineApplicable requestedService approvedService completedService = true ↔ cityFineApplicable = true ∧ requestedService = true ∧ approvedService = true ∧ completedService = true := by
+  simp [fineReliefEligibleCheck, Bool.and_eq_true, and_assoc]
+
+example : fineReliefEligibleCheck true true true true = true := by decide
+example : fineReliefEligibleCheck true true true false = false := by decide
 ```
 
 </details>
@@ -459,6 +687,63 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [防城港市防城江流域水环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081817cdb024e017cde363bb00ee4)
+
+索引公布日 2021-10-11，施行日 2021-12-01。
+
+> 第十条　生态环境、水行政、农业农村等主管部门在职责范围内履行监督管理职责，逐步建立防城江流域视频监控体系，加强对防城江流域水环境情况监测，定期在政府网站公布有关信息。
+
+[第 10 条 · 防城江流域水环境监测信息公开 · 查看 Lean 形式化](防城港市防城江流域水环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防城江流域水环境监测信息公开。有关主管部门在职责范围内加强监测，并定期在政府网站公布有关信息。 -/
+def waterMonitoringDisclosureCheck (withinAssignedDuties monitoringStrengthened periodicGovernmentWebsiteDisclosure : Bool) : Bool :=
+  withinAssignedDuties && monitoringStrengthened && periodicGovernmentWebsiteDisclosure
+
+theorem waterMonitoringDisclosure (withinAssignedDuties monitoringStrengthened periodicGovernmentWebsiteDisclosure : Bool) :
+    waterMonitoringDisclosureCheck withinAssignedDuties monitoringStrengthened periodicGovernmentWebsiteDisclosure = true ↔ withinAssignedDuties = true ∧ monitoringStrengthened = true ∧ periodicGovernmentWebsiteDisclosure = true := by
+  simp [waterMonitoringDisclosureCheck, Bool.and_eq_true, and_assoc]
+
+example : waterMonitoringDisclosureCheck true true true = true := by decide
+example : waterMonitoringDisclosureCheck true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　沿江集镇、木头滩拦河坝下游至入海口部分区域划定为合理利用区。
+
+[第 16 条 · 防城江合理利用区划定 · 查看 Lean 形式化](防城港市防城江流域水环境保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防城江合理利用区划定。沿江集镇和木头滩拦河坝下游至入海口的部分区域划入合理利用区。 -/
+inductive RiverArea where
+  | riversideTown
+  | downstream (withinDesignatedPart : Bool)
+  | other
+
+def article16ReasonableUseArea (area : RiverArea) : Bool :=
+  match area with
+  | .riversideTown => true
+  | .downstream withinDesignatedPart => withinDesignatedPart
+  | .other => false
+
+theorem designatedDownstreamAreaIncluded (selected : Bool) :
+    (article16ReasonableUseArea .riversideTown &&
+      article16ReasonableUseArea (.downstream selected)) = true ↔ selected = true := by
+  cases selected <;> decide
+
+example : article16ReasonableUseArea .riversideTown = true := by decide
+example : article16ReasonableUseArea (.downstream false) = false := by decide
+```
+
+</details>
+
 ### [防城港市海域污染防治规定](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a254bfeb05ddf)
 
 索引公布日 2025-10-13。
@@ -491,16 +776,16 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [防城港市京族文化保护条例](原文/防城港市京族文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019efe2dc86d5d8f) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [3](防城港市京族文化保护条例.lean#L11) · [第 4 条 · 规定要求核对](条文补录1401.lean#L13) · [第 5 条 · 并列两项任务](条文补录1101.lean#L13) · [第 6 条 · 分项义务](条文补录301.lean#L30) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [10](防城港市京族文化保护条例.lean#L26) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 12 条 · 编制文件](条文补录1601.lean#L12) · [第 13 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [14](防城港市京族文化保护条例.lean#L41) · [第 15 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 17 条 · 义务](行为规范001.lean#L16) · [第 18 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 20 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 21 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 23 条 · 法律法规转致](条文补录1001.lean#L13) · [第 24 条 · 罚款区间](数值规则.lean#L11) · [第 25 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 26 条 · 施行日](条文补录14201.lean#L14) |
+| [防城港市公共汽车客运管理条例](原文/防城港市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01680c4803790064) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 鼓励事项](条文补录1501.lean#L54) · [第 4 条 · 层级履行核对](条文补录4701.lean#L13) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 8 条 · 推进职责核对](条文补录2801.lean#L13) · [9](防城港市公共汽车客运管理条例.lean#L11) · [第 10 条 · 明确事项核对](条文补录3001.lean#L12) · [第 11 条 · 数量下限](条文补录101.lean#L13) · [第 12 条 · 条件义务](条文补录401.lean#L15) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L15) · [第 15 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 16 条 · 数量上限](条文补录101.lean#L24) · [第 17 条 · 并列行为核对](条文补录2301.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L23) · [第 19 条 · 条件许可行为](条文补录901.lean#L12) · [第 20 条 · 全部条件](条文补录001.lean#L56) · [第 21 条 · 期限余量](数值规则.lean#L37) · [第 22 条 · 数量上限](条文补录101.lean#L37) · [第 23 条 · 列举情形之一](条文补录301.lean#L55) · [第 24 条 · 日数余量](条文补录001.lean#L77) · [第 25 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 26 条 · 分项义务](条文补录301.lean#L75) · [第 27 条 · 分项义务](条文补录301.lean#L100) · [第 28 条 · 阶段义务](条文补录501.lean#L28) · [第 29 条 · 分项义务](条文补录301.lean#L121) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 31 条 · 规定要求核对](条文补录1401.lean#L26) · [第 32 条 · 办理程度核对](条文补录2501.lean#L13) · [第 33 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 34 条 · 义务](行为规范001.lean#L27) · [第 35 条 · 义务](行为规范001.lean#L31) · [第 36 条 · 主体许可行为](条文补录901.lean#L25) · [第 37 条 · 工作日数余量](条文补录001.lean#L92) · [38](防城港市公共汽车客运管理条例.lean#L26) · [第 39 条 · 责任转致核对](条文补录3301.lean#L12) · [第 40 条 · 罚款区间](条文补录001.lean#L106) · [第 41 条 · 任一情形](条文补录001.lean#L119) · [第 42 条 · 罚款区间](条文补录001.lean#L137) · [第 43 条 · 罚款区间](条文补录001.lean#L151) · [第 44 条 · 任一情形](条文补录001.lean#L164) · [第 45 条 · 罚款上限](条文补录101.lean#L49) · [第 46 条 · 罚款区间](条文补录001.lean#L180) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 48 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 49 条 · 施行日](条文补录14201.lean#L45) |
+| [防城港市养犬管理规定](原文/防城港市养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760195b7ccd0e76286) | 27 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [5](防城港市养犬管理规定.lean#L11) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 7 条 · 社会公开](条文补录1201.lean#L13) · [8](防城港市养犬管理规定.lean#L30) · [第 9 条 · 日数余量](条文补录001.lean#L193) · [10](防城港市养犬管理规定.lean#L56) · [第 11 条 · 期限余量](数值规则.lean#L52) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 13 条 · 日数余量](条文补录001.lean#L208) · [第 14 条 · 分项义务](条文补录301.lean#L144) · [第 15 条 · 分项义务](条文补录301.lean#L163) · [第 16 条 · 分句条件义务](条文补录601.lean#L53) · [第 17 条 · 禁止行为](条文补录001.lean#L223) · [第 18 条 · 分项义务](条文补录301.lean#L182) · [第 19 条 · 数量上限](条文补录101.lean#L65) · [第 20 条 · 按项核对明列禁止](条文补录9301.lean#L12) · [第 21 条 · 主体许可行为](条文补录901.lean#L38) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 23 条 · 法律法规转致](条文补录1001.lean#L65) · [第 24 条 · 罚款区间](条文补录001.lean#L243) · [第 25 条 · 罚款区间](条文补录001.lean#L262) · [第 26 条 · 罚款区间](条文补录001.lean#L279) · [第 27 条 · 施行日](条文补录001.lean#L293) |
 | [防城港市城市市容和环境卫生管理条例](原文/防城港市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01638a9b0e414b76) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L217) · [3](防城港市城市市容和环境卫生管理条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 义务](行为规范001.lean#L45) · [第 7 条 · 义务](行为规范001.lean#L49) · [第 8 条 · 义务](行为规范001.lean#L53) · [第 9 条 · 适用语境与行使权利](条文补录13801.lean#L28) · [第 10 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 13 条 · 决定审批主体](条文补录2201.lean#L12) · [第 14 条 · 分句条件义务](条文补录601.lean#L118) · [第 15 条 · 标准规范核对](条文补录1401.lean#L52) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 17 条 · 标准规范核对](条文补录1401.lean#L65) · [第 18 条 · 标准规范核对](条文补录1401.lean#L78) · [第 19 条 · 义务](行为规范001.lean#L57) · [第 20 条 · 条件义务](条文补录401.lean#L67) · [第 21 条 · 禁止](行为规范001.lean#L61) · [第 22 条 · 普遍禁止](条文补录701.lean#L66) · [第 23 条 · 普遍禁止](条文补录701.lean#L79) · [第 24 条 · 须事先取得批准](条文补录1301.lean#L52) · [第 25 条 · 禁止行为](条文补录001.lean#L387) · [第 26 条 · 两项禁止](条文补录601.lean#L144) · [第 27 条 · 分项义务](条文补录301.lean#L233) · [第 28 条 · 禁止行为](条文补录001.lean#L404) · [第 29 条 · 普遍义务](条文补录701.lean#L92) · [第 30 条 · 义务](行为规范001.lean#L65) · [第 31 条 · 禁止行为](条文补录001.lean#L421) · [32](防城港市城市市容和环境卫生管理条例.lean#L26) · [第 33 条 · 并列行为核对](条文补录2301.lean#L40) · [第 34 条 · 数量下限](条文补录101.lean#L93) · [第 35 条 · 阶段义务](条文补录501.lean#L41) · [第 36 条 · 条件义务](条文补录401.lean#L80) · [第 37 条 · 条件义务](条文补录401.lean#L93) · [第 38 条 · 普遍禁止](条文补录701.lean#L105) · [第 39 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 40 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 41 条 · 法律法规转致](条文补录1001.lean#L104) · [第 42 条 · 罚款区间](条文补录001.lean#L441) · [第 43 条 · 罚款区间](条文补录001.lean#L454) · [第 44 条 · 罚款区间](条文补录001.lean#L468) · [第 45 条 · 罚款区间](条文补录001.lean#L482) · [第 46 条 · 罚款区间](条文补录001.lean#L495) · [第 47 条 · 罚款区间](条文补录001.lean#L508) · [第 48 条 · 罚款区间](条文补录001.lean#L521) · [第 49 条 · 罚款区间](数值规则.lean#L79) · [第 50 条 · 罚款区间](条文补录001.lean#L535) · [第 51 条 · 罚款区间](条文补录001.lean#L549) · [第 52 条 · 罚款区间](条文补录001.lean#L563) · [第 53 条 · 罚款区间](条文补录001.lean#L577) · [第 54 条 · 罚款区间](条文补录001.lean#L590) · [第 55 条 · 罚款区间](条文补录001.lean#L604) · [第 56 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 57 条 · 罚款区间](条文补录001.lean#L617) · [第 58 条 · 罚款区间](条文补录001.lean#L631) · [第 59 条 · 罚款区间](条文补录001.lean#L644) · [第 60 条 · 罚款区间](条文补录001.lean#L658) · [第 61 条 · 罚款区间](条文补录001.lean#L672) · [第 62 条 · 罚款区间](条文补录001.lean#L685) · [第 63 条 · 罚款区间](条文补录001.lean#L698) · [第 64 条 · 罚款区间](条文补录001.lean#L711) · [第 65 条 · 罚款区间](条文补录001.lean#L724) · [第 66 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 67 条 · 施行日](条文补录001.lean#L737) |
 | [防城港市城市建筑垃圾管理条例](原文/防城港市城市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2b3250179d0f8d94e1e72) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L251) · [3](防城港市城市建筑垃圾管理条例.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 10 条 · 规定要求核对](条文补录1401.lean#L91) · [第 11 条 · 分项义务](条文补录301.lean#L267) · [第 12 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 14 条 · 义务](行为规范001.lean#L72) · [第 15 条 · 分项义务](条文补录301.lean#L288) · [第 16 条 · 日数余量](条文补录001.lean#L750) · [第 17 条 · 禁止](行为规范001.lean#L76) · [第 18 条 · 分项义务](条文补录301.lean#L309) · [第 19 条 · 分项义务](条文补录301.lean#L331) · [20](防城港市城市建筑垃圾管理条例.lean#L31) · [第 21 条 · 义务](行为规范001.lean#L80) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [23](防城港市城市建筑垃圾管理条例.lean#L47) · [第 24 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 25 条 · 分项义务](条文补录301.lean#L352) · [第 26 条 · 提前量](条文补录101.lean#L105) · [第 27 条 · 前件与履行记录](条文补录10701.lean#L48) · [第 28 条 · 层级履行核对](条文补录4701.lean#L28) · [第 29 条 · 鼓励事项](条文补录1501.lean#L96) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 31 条 · 条件义务](条文补录401.lean#L106) · [第 32 条 · 法律法规转致](条文补录1001.lean#L117) · [第 33 条 · 罚款区间](数值规则.lean#L92) · [第 34 条 · 罚款区间](条文补录001.lean#L765) · [第 35 条 · 罚款区间](条文补录001.lean#L778) · [第 36 条 · 罚款区间](条文补录001.lean#L791) · [第 37 条 · 罚款区间](条文补录001.lean#L804) · [第 38 条 · 罚款区间](条文补录001.lean#L820) · [第 39 条 · 罚款区间](条文补录001.lean#L833) · [第 40 条 · 任一情形](条文补录001.lean#L846) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 42 条 · 施行日](条文补录001.lean#L863) |
+| [防城港市小广告发布管理条例](原文/防城港市小广告发布管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a8ab219017a8e5605d80399) | 20 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L371) · [3](防城港市小广告发布管理条例.lean#L11) · [4](防城港市小广告发布管理条例.lean#L26) · [第 5 条 · 并列两项任务](条文补录1101.lean#L91) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 条件义务](条文补录401.lean#L119) · [第 8 条 · 义务](行为规范001.lean#L87) · [第 9 条 · 并列义务](条文补录401.lean#L132) · [第 10 条 · 义务](行为规范001.lean#L91) · [第 11 条 · 直接负责事项](条文补录801.lean#L101) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 13 条 · 办理管理主体](条文补录2201.lean#L25) · [第 14 条 · 罚款区间](数值规则.lean#L105) · [15](防城港市小广告发布管理条例.lean#L41) · [第 16 条 · 须事先办理手续](条文补录1301.lean#L65) · [第 17 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [18](防城港市小广告发布管理条例.lean#L58) · [第 19 条 · 列举情形择一核对](条文补录4201.lean#L81) · [第 20 条 · 施行日](条文补录001.lean#L876) |
 | [防城港市机动车停车管理条例](原文/防城港市机动车停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018c32c241c51803) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [2](防城港市机动车停车管理条例.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 加强工作](条文补录1701.lean#L51) · [6](防城港市机动车停车管理条例.lean#L28) · [第 7 条 · 义务](行为规范001.lean#L98) · [第 8 条 · 条件义务](条文补录401.lean#L145) · [第 9 条 · 并列两项任务](条文补录1101.lean#L104) · [10](防城港市机动车停车管理条例.lean#L62) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L12) · [12](防城港市机动车停车管理条例.lean#L84) · [第 13 条 · 条件义务](条文补录401.lean#L158) · [第 14 条 · 条件义务](条文补录401.lean#L171) · [第 15 条 · 数量下限](条文补录101.lean#L117) · [第 16 条 · 并列原则核对](条文补录1401.lean#L104) · [第 17 条 · 条件许可行为](条文补录901.lean#L51) · [18](防城港市机动车停车管理条例.lean#L103) · [19](防城港市机动车停车管理条例.lean#L130) · [第 20 条 · 条件义务](条文补录401.lean#L184) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L26) · [22](防城港市机动车停车管理条例.lean#L151) · [第 23 条 · 条件义务](条文补录401.lean#L197) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 26 条 · 列举情形之一](条文补录301.lean#L387) · [第 27 条 · 分项义务](条文补录301.lean#L409) · [第 28 条 · 数量上限](条文补录101.lean#L129) · [第 29 条 · 禁止行为](条文补录001.lean#L889) · [第 30 条 · 指导职责核对](条文补录2801.lean#L26) · [第 31 条 · 政策表述与资格](条文补录1901.lean#L83) · [第 32 条 · 条件禁止](条文补录401.lean#L210) · [第 33 条 · 法律法规转致](条文补录1001.lean#L130) · [第 34 条 · 罚款区间](数值规则.lean#L119) · [第 35 条 · 罚款区间](条文补录001.lean#L909) · [第 36 条 · 罚款区间](条文补录001.lean#L924) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 38 条 · 施行日](条文补录001.lean#L941) |
 | [防城港市立法条例](原文/防城港市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019efe27cd525aa7) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L28) · [第 4 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 5 条 · 义务](行为规范001.lean#L135) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 8 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L12) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 10 条 · 义务](行为规范001.lean#L139) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 12 条 · 义务](行为规范001.lean#L143) · [第 13 条 · 义务](行为规范001.lean#L147) · [第 14 条 · 条件义务](条文补录401.lean#L236) · [第 15 条 · 办理管理主体](条文补录2201.lean#L38) · [第 16 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 17 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 18 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 19 条 · 条件义务](条文补录401.lean#L249) · [第 20 条 · 组织职责核对](条文补录2801.lean#L65) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 23 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 25 条 · 派员职责核对](条文补录2801.lean#L78) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 28 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 29 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 31 条 · 过半数](条文补录101.lean#L158) · [第 32 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 33 条 · 条件义务](条文补录401.lean#L262) · [第 34 条 · 日数余量](条文补录001.lean#L1055) · [第 35 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 36 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 37 条 · 过半数](条文补录101.lean#L171) · [第 38 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 39 条 · 可选决策程序](条文补录3101.lean#L54) · [第 40 条 · 可选办理方式](条文补录3101.lean#L68) · [第 41 条 · 决定审批主体](条文补录2201.lean#L51) · [第 42 条 · 派员职责核对](条文补录2801.lean#L91) · [第 43 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 44 条 · 条件义务](条文补录401.lean#L275) · [第 45 条 · 阶段义务](条文补录501.lean#L54) · [第 46 条 · 报告报送要求](条文补录2401.lean#L24) · [47](防城港市立法条例.lean#L13) · [第 48 条 · 事前授权分支核对](条文补录3701.lean#L68) · [第 49 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 50 条 · 可选决策程序](条文补录3101.lean#L82) · [第 51 条 · 日数余量](条文补录001.lean#L1069) · [第 52 条 · 条件义务](条文补录401.lean#L288) · [第 53 条 · 办理管理主体](条文补录2201.lean#L64) · [第 54 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 56 条 · 会同机构与办理环节](条文补录7501.lean#L41) · [第 57 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 58 条 · 过半数](条文补录101.lean#L185) · [第 59 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 61 条 · 及时办理](条文补录1201.lean#L52) · [第 62 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 63 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 64 条 · 直接负责事项](条文补录801.lean#L131) · [第 65 条 · 条件义务](条文补录401.lean#L301) · [第 66 条 · 主体许可行为](条文补录901.lean#L77) · [第 67 条 · 义务](行为规范001.lean#L151) · [第 68 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 69 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 70 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 71 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 72 条 · 施行日](条文补录14201.lean#L59) |
+| [防城港市防城江流域水环境保护条例](原文/防城港市防城江流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cdb024e017cde363bb00ee4) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 决定审批主体](条文补录2201.lean#L77) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 5 条 · 分项义务](条文补录301.lean#L474) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 9 条 · 义务](行为规范001.lean#L158) · [10](防城港市防城江流域水环境保护条例.lean#L11) · [第 11 条 · 并列义务](条文补录401.lean#L314) · [第 12 条 · 义务](行为规范001.lean#L162) · [第 13 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 14 条 · 数量下限](条文补录101.lean#L198) · [第 15 条 · 数量下限](条文补录101.lean#L211) · [16](防城港市防城江流域水环境保护条例.lean#L26) · [第 17 条 · 组织活动](条文补录1701.lean#L64) · [第 18 条 · 加强工作](条文补录1701.lean#L77) · [第 19 条 · 并列两项任务](条文补录1101.lean#L130) · [第 20 条 · 禁止行为](条文补录001.lean#L1083) · [第 21 条 · 禁止行为](条文补录001.lean#L1103) · [第 22 条 · 分项禁止](条文补录301.lean#L496) · [第 23 条 · 制定编制主体](条文补录2201.lean#L90) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 25 条 · 组织活动](条文补录1701.lean#L90) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 27 条 · 义务](行为规范001.lean#L166) · [第 28 条 · 鼓励事项](条文补录1501.lean#L152) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 32 条 · 义务](行为规范001.lean#L170) · [第 33 条 · 条件义务](条文补录401.lean#L327) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 35 条 · 责任转致核对](条文补录3301.lean#L54) · [第 36 条 · 罚款区间](条文补录001.lean#L1128) · [第 37 条 · 罚款区间](条文补录001.lean#L1141) · [第 38 条 · 罚款区间](条文补录001.lean#L1154) · [第 39 条 · 任一情形](条文补录001.lean#L1167) · [第 40 条 · 罚款区间](条文补录001.lean#L1182) · [第 41 条 · 罚款区间](条文补录001.lean#L1195) · [第 42 条 · 罚款区间](数值规则.lean#L145) · [第 43 条 · 罚款区间](条文补录001.lean#L1209) · [第 44 条 · 任一情形](条文补录001.lean#L1224) · [第 45 条 · 施行日](条文补录14402.lean#L14) |
 | [防城港市人民代表大会常务委员会关于查处非法开采海砂的规定](原文/防城港市人民代表大会常务委员会关于查处非法开采海砂的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ada9fbf018b080bdbb82967) | 15 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 普遍禁止](条文补录701.lean#L14) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 5 条 · 普遍禁止](条文补录701.lean#L40) · [第 6 条 · 登记备案要求](条文补录2401.lean#L11) · [第 7 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L44) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 9 条 · 罚款区间](条文补录001.lean#L14) · [第 10 条 · 罚款区间](条文补录001.lean#L28) · [第 11 条 · 分句条件义务](条文补录601.lean#L14) · [第 12 条 · 罚款区间](数值规则.lean#L24) · [第 13 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 14 条 · 法律法规转致](条文补录1001.lean#L39) · [第 15 条 · 施行日](条文补录14201.lean#L28) |
 | [防城港市优化营商环境规定](原文/防城港市优化营商环境规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819014e99a0190529a047351e8) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 3 条 · 并列两项任务](条文补录1101.lean#L26) · [第 4 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 6 条 · 并列两项任务](条文补录1101.lean#L39) · [第 7 条 · 并列三项任务](条文补录1101.lean#L52) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 10 条 · 健全或完善事项](条文补录1601.lean#L64) · [第 11 条 · 并列两项任务](条文补录1101.lean#L65) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 14 条 · 并列两项任务](条文补录1101.lean#L78) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 18 条 · 适用语境与选择办理](条文补录13801.lean#L11) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 20 条 · 施行日](条文补录001.lean#L43) |
-| [防城港市公共汽车客运管理条例](原文/防城港市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01680c4803790064) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 鼓励事项](条文补录1501.lean#L54) · [第 4 条 · 层级履行核对](条文补录4701.lean#L13) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 8 条 · 推进职责核对](条文补录2801.lean#L13) · [第 10 条 · 明确事项核对](条文补录3001.lean#L12) · [第 11 条 · 数量下限](条文补录101.lean#L13) · [第 12 条 · 条件义务](条文补录401.lean#L15) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L15) · [第 15 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 16 条 · 数量上限](条文补录101.lean#L24) · [第 17 条 · 并列行为核对](条文补录2301.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L23) · [第 19 条 · 条件许可行为](条文补录901.lean#L12) · [第 20 条 · 全部条件](条文补录001.lean#L56) · [第 21 条 · 期限余量](数值规则.lean#L37) · [第 22 条 · 数量上限](条文补录101.lean#L37) · [第 23 条 · 列举情形之一](条文补录301.lean#L55) · [第 24 条 · 日数余量](条文补录001.lean#L77) · [第 25 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 26 条 · 分项义务](条文补录301.lean#L75) · [第 27 条 · 分项义务](条文补录301.lean#L100) · [第 28 条 · 阶段义务](条文补录501.lean#L28) · [第 29 条 · 分项义务](条文补录301.lean#L121) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 31 条 · 规定要求核对](条文补录1401.lean#L26) · [第 32 条 · 办理程度核对](条文补录2501.lean#L13) · [第 33 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 34 条 · 义务](行为规范001.lean#L27) · [第 35 条 · 义务](行为规范001.lean#L31) · [第 36 条 · 主体许可行为](条文补录901.lean#L25) · [第 37 条 · 工作日数余量](条文补录001.lean#L92) · [第 39 条 · 责任转致核对](条文补录3301.lean#L12) · [第 40 条 · 罚款区间](条文补录001.lean#L106) · [第 41 条 · 任一情形](条文补录001.lean#L119) · [第 42 条 · 罚款区间](条文补录001.lean#L137) · [第 43 条 · 罚款区间](条文补录001.lean#L151) · [第 44 条 · 任一情形](条文补录001.lean#L164) · [第 45 条 · 罚款上限](条文补录101.lean#L49) · [第 46 条 · 罚款区间](条文补录001.lean#L180) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 48 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 49 条 · 施行日](条文补录14201.lean#L45) |
-| [防城港市养犬管理规定](原文/防城港市养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760195b7ccd0e76286) | 27 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 7 条 · 社会公开](条文补录1201.lean#L13) · [第 9 条 · 日数余量](条文补录001.lean#L193) · [第 11 条 · 期限余量](数值规则.lean#L52) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 13 条 · 日数余量](条文补录001.lean#L208) · [第 14 条 · 分项义务](条文补录301.lean#L144) · [第 15 条 · 分项义务](条文补录301.lean#L163) · [第 16 条 · 分句条件义务](条文补录601.lean#L53) · [第 17 条 · 禁止行为](条文补录001.lean#L223) · [第 18 条 · 分项义务](条文补录301.lean#L182) · [第 19 条 · 数量上限](条文补录101.lean#L65) · [第 20 条 · 按项核对明列禁止](条文补录9301.lean#L12) · [第 21 条 · 主体许可行为](条文补录901.lean#L38) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 23 条 · 法律法规转致](条文补录1001.lean#L65) · [第 24 条 · 罚款区间](条文补录001.lean#L243) · [第 25 条 · 罚款区间](条文补录001.lean#L262) · [第 26 条 · 罚款区间](条文补录001.lean#L279) · [第 27 条 · 施行日](条文补录001.lean#L293) |
 | [防城港市农贸市场管理条例](原文/防城港市农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c283a01842c645aeb0086) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L201) · [第 3 条 · 定义的列明主体择一核对](条文补录7301.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 鼓励事项](条文补录1501.lean#L68) · [第 8 条 · 政策表述与资格](条文补录1901.lean#L41) · [第 9 条 · 分句条件禁止](条文补录601.lean#L66) · [第 10 条 · 分句条件义务](条文补录601.lean#L79) · [第 11 条 · 条件禁止](条文补录401.lean#L28) · [第 12 条 · 义务](行为规范001.lean#L38) · [第 13 条 · 标准规范核对](条文补录1401.lean#L39) · [第 14 条 · 分句条件义务](条文补录601.lean#L92) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 全部条件](条文补录001.lean#L306) · [第 17 条 · 条件义务](条文补录401.lean#L41) · [第 18 条 · 提前量](条文补录101.lean#L82) · [第 19 条 · 并列行为核对](条文补录2301.lean#L26) · [第 20 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 21 条 · 禁止行为](条文补录001.lean#L323) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 24 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 26 条 · 分句条件义务](条文补录601.lean#L105) · [第 27 条 · 法律法规转致](条文补录1001.lean#L78) · [第 28 条 · 罚款区间](条文补录001.lean#L343) · [第 29 条 · 罚款区间](数值规则.lean#L66) · [第 30 条 · 罚款区间](条文补录001.lean#L356) · [第 31 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 33 条 · 施行日](条文补录001.lean#L374) |
-| [防城港市小广告发布管理条例](原文/防城港市小广告发布管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a8ab219017a8e5605d80399) | 20 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L371) · [第 5 条 · 并列两项任务](条文补录1101.lean#L91) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 条件义务](条文补录401.lean#L119) · [第 8 条 · 义务](行为规范001.lean#L87) · [第 9 条 · 并列义务](条文补录401.lean#L132) · [第 10 条 · 义务](行为规范001.lean#L91) · [第 11 条 · 直接负责事项](条文补录801.lean#L101) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 13 条 · 办理管理主体](条文补录2201.lean#L25) · [第 14 条 · 罚款区间](数值规则.lean#L105) · [第 16 条 · 须事先办理手续](条文补录1301.lean#L65) · [第 17 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 19 条 · 列举情形择一核对](条文补录4201.lean#L81) · [第 20 条 · 施行日](条文补录001.lean#L876) |
 | [防城港市海域污染防治规定](原文/防城港市海域污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a254bfeb05ddf) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 4 条 · 统筹职责核对](条文补录2801.lean#L39) · [第 5 条 · 条件义务](条文补录401.lean#L223) · [第 6 条 · 分项义务](条文补录301.lean#L433) · [第 7 条 · 标准规范核对](条文补录1401.lean#L117) · [第 8 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L105) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 11 条 · 义务](行为规范001.lean#L109) · [第 12 条 · 义务](行为规范001.lean#L113) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 14 条 · 法律法规转致](条文补录1001.lean#L156) · [第 15 条 · 罚款区间](条文补录001.lean#L954) · [第 16 条 · 罚款区间](条文补录001.lean#L967) · [17](施行日期.lean#L1) |
 | [防城港市海岸带保护条例](原文/防城港市海岸带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f8ed853016f8f3d03e40107) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L456) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 并列三项任务](条文补录1101.lean#L117) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 鼓励事项](条文补录1501.lean#L124) · [第 7 条 · 义务](行为规范001.lean#L120) · [第 8 条 · 规划方案核对](条文补录1401.lean#L143) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 14 条 · 鼓励事项](条文补录1501.lean#L138) · [第 15 条 · 义务](行为规范001.lean#L124) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 18 条 · 直接禁止行为](条文补录14801.lean#L13) · [第 19 条 · 禁止行为与对象同案核对](条文补录7601.lean#L76) · [第 20 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 21 条 · 禁止行为](条文补录001.lean#L980) · [第 22 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 24 条 · 同句分段核对禁止与禁止](条文补录13001.lean#L12) · [第 25 条 · 督促职责核对](条文补录2801.lean#L52) · [第 26 条 · 义务](行为规范001.lean#L128) · [第 27 条 · 及时办理](条文补录1201.lean#L39) · [第 28 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 30 条 · 责任转致核对](条文补录3301.lean#L26) · [第 31 条 · 条件许可行为](条文补录901.lean#L64) · [第 32 条 · 罚款区间](条文补录001.lean#L999) · [第 33 条 · 处理依据转引核对](条文补录14401.lean#L11) · [第 34 条 · 罚款区间](条文补录001.lean#L1012) · [第 35 条 · 罚款区间](条文补录001.lean#L1025) · [第 36 条 · 期限余量](数值规则.lean#L132) · [第 37 条 · 罚款上限](条文补录101.lean#L147) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 39 条 · 本法规术语与完整定义的双向比对](条文补录15001.lean#L12) · [第 40 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 41 条 · 施行日](条文补录001.lean#L1042) |
-| [防城港市防城江流域水环境保护条例](原文/防城港市防城江流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cdb024e017cde363bb00ee4) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 决定审批主体](条文补录2201.lean#L77) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 5 条 · 分项义务](条文补录301.lean#L474) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 9 条 · 义务](行为规范001.lean#L158) · [第 11 条 · 并列义务](条文补录401.lean#L314) · [第 12 条 · 义务](行为规范001.lean#L162) · [第 13 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 14 条 · 数量下限](条文补录101.lean#L198) · [第 15 条 · 数量下限](条文补录101.lean#L211) · [第 17 条 · 组织活动](条文补录1701.lean#L64) · [第 18 条 · 加强工作](条文补录1701.lean#L77) · [第 19 条 · 并列两项任务](条文补录1101.lean#L130) · [第 20 条 · 禁止行为](条文补录001.lean#L1083) · [第 21 条 · 禁止行为](条文补录001.lean#L1103) · [第 22 条 · 分项禁止](条文补录301.lean#L496) · [第 23 条 · 制定编制主体](条文补录2201.lean#L90) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 25 条 · 组织活动](条文补录1701.lean#L90) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 27 条 · 义务](行为规范001.lean#L166) · [第 28 条 · 鼓励事项](条文补录1501.lean#L152) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 32 条 · 义务](行为规范001.lean#L170) · [第 33 条 · 条件义务](条文补录401.lean#L327) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 35 条 · 责任转致核对](条文补录3301.lean#L54) · [第 36 条 · 罚款区间](条文补录001.lean#L1128) · [第 37 条 · 罚款区间](条文补录001.lean#L1141) · [第 38 条 · 罚款区间](条文补录001.lean#L1154) · [第 39 条 · 任一情形](条文补录001.lean#L1167) · [第 40 条 · 罚款区间](条文补录001.lean#L1182) · [第 41 条 · 罚款区间](条文补录001.lean#L1195) · [第 42 条 · 罚款区间](数值规则.lean#L145) · [第 43 条 · 罚款区间](条文补录001.lean#L1209) · [第 44 条 · 任一情形](条文补录001.lean#L1224) · [第 45 条 · 施行日](条文补录14402.lean#L14) |

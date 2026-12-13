@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **491 条**，0 件条数待核。已开始 12 件，含 447 条规则和 11 条施行日。
+候选 **12 件**。其中 12 件合计 **491 条**，0 件条数待核。已开始 12 件，含 470 条规则和 11 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -206,6 +206,212 @@ example : art37 false false = false := by decide
 
 </details>
 
+### [广安市城乡污水处理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a24ba9aea705c)
+
+索引公布日 2025-10-10，施行日 2026-01-01。
+
+> 第五条　市、县（市、区）人民政府住房城乡建设部门是城镇污水处理主管部门，负责辖区内城镇污水处理工作的指导和监督管理；市人民政府生态环境部门及其派出机构是农村生活污水处理主管部门，负责辖区内农村生活污水处理工作的指导和监督管理。
+> 市、县（市、区）人民政府发展改革、财政、自然资源规划、水务、农业农村、经济信息化、卫生健康、城市管理、应急管理、审计、公安等有关部门依照本条例和其他有关法律法规的规定，在各自职责范围内负责城乡污水处理监督管理相关工作。
+
+[第 5 条 · 第一款城镇污水处理主管部门 · 查看 Lean 形式化](广安市城乡污水处理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款城镇污水处理主管部门。市、县级住房城乡建设部门负责辖区内城镇污水处理工作的指导和监督管理。 -/
+def urbanWastewaterOversightApplies (housingAuthority withinArea urbanTreatment : Bool) : Bool :=
+  housingAuthority && withinArea && urbanTreatment
+
+theorem urbanWastewaterOversight (housingAuthority withinArea urbanTreatment : Bool) (h : urbanTreatment = false) :
+    urbanWastewaterOversightApplies housingAuthority withinArea urbanTreatment = false := by
+  simp [urbanWastewaterOversightApplies, *]
+
+example : urbanWastewaterOversightApplies true true true = true := by decide
+example : urbanWastewaterOversightApplies true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　污水集中处理设施运营维护单位应当依照法律法规规定，履行下列义务：
+> （一）建立健全运营维护管理、安全生产和水质检验等制度，规范配备运行操作和维护人员，组织开展日常巡查、维修和养护，保障污水处理设施安全稳定运行；
+> （二）不得擅自停运全部或者部分污水处理设施，因检修等原因确需停运的，应当在九十个工作日前向污水处理主管部门报告，说明停运原因、时限及应急措施；
+> （三）保证监测设备正常运行，依法开展自行监测，并保存好完整的原始记录、检测报告，不得擅自关停在线监测设备，禁止篡改、伪造监测数据；
+> （四）严格执行国家和地方污染物排放标准，确保出水水质达标，并按规定向污水处理主管部门报送水质和水量、主要污染物削减量等信息；
+> （五）确保恶臭污染治理设备、噪声振动污染控制设备等完备和正常运行，防止产生新的污染；
+> （六）安装视频监控设备，配备消防设施、安全防护栏、防滑梯、警示牌及救生装备等，保障作业安全；
+> （七）建立健全污水处理设施建设、运行、主要污染物减排档案，不得虚报、瞒报、拒报、迟报、漏报本条例规定的各项资料；
+> （八）其他法律法规规定的义务。
+
+[第 23 条 · 第二项停运报告期限 · 查看 Lean 形式化](广安市城乡污水处理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项停运报告期限。因检修等原因确需停运的，应提前至少九十个工作日向主管部门报告。 -/
+def shutdownReportTimely (workingDaysBefore : Nat) : Bool :=
+  decide (90 ≤ workingDaysBefore)
+
+theorem shutdownReportOnBoundary : shutdownReportTimely 90 = true := by decide
+
+example : shutdownReportTimely 91 = true := by decide
+example : shutdownReportTimely 89 = false := by decide
+```
+
+</details>
+
+> 第二十四条　公共污水管网运营维护单位应当依照法律法规规定，履行下列义务：
+> （一）加强污水管网日常维护，定期巡视、清淤、检修，防止雨污混接、外水入侵等问题，确保管网正常运行；
+> （二）在管网主要节点和敏感区域安装流量、化学需氧量、氨氮、pH值等在线监测设备，发现问题及时处置；
+> （三）其他法律法规规定的义务。
+
+[第 24 条 · 第二项发现问题后的义务 · 查看 Lean 形式化](广安市城乡污水处理条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项发现问题后的义务。公共污水管网运营维护单位发现问题应及时处置。 -/
+def networkIssueResponseApplies (networkOperator issueFound : Bool) : Bool :=
+  networkOperator && issueFound
+
+theorem networkIssueResponse (networkOperator issueFound : Bool) (h : issueFound = false) :
+    networkIssueResponseApplies networkOperator issueFound = false := by
+  simp [networkIssueResponseApplies, *]
+
+example : networkIssueResponseApplies true true = true := by decide
+example : networkIssueResponseApplies true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　违反本条例第二十九条第一款规定，排水单位或者个人不缴纳污水处理费的，由市、县（市、区）人民政府依法确定的行政执法部门责令限期缴纳，逾期拒不缴纳的，按照欠缴污水处理费数额确定处罚倍数进行相应的罚款：
+> （一）欠缴数额不足五万元的，处应缴数额一倍的罚款；
+> （二）欠缴数额在五万元以上不足十万元的，处应缴数额一点五倍的罚款；
+> （三）欠缴数额在十万元以上不足二十万元的，处应缴数额二倍的罚款；
+> （四）欠缴数额在二十万元以上不足五十万元的，处应缴数额二点五倍的罚款；
+> （五）欠缴数额在五十万元以上的，处应缴数额三倍的罚款。
+
+[第 42 条 · 罚款适用条件和倍数 · 查看 Lean 形式化](广安市城乡污水处理条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 罚款适用条件和倍数。限期缴纳后逾期拒缴才按欠费档次罚款。将倍数以两倍整数表示。 -/
+def wastewaterFineTwiceMultiplier (arrearsYuan : Nat)
+    (orderedToPay overdueRefusal : Bool) : Option Nat :=
+  if orderedToPay && overdueRefusal then
+    if arrearsYuan < 50000 then some 2
+    else if arrearsYuan < 100000 then some 3
+    else if arrearsYuan < 200000 then some 4
+    else if arrearsYuan < 500000 then some 5
+    else some 6
+  else none
+
+theorem overdueFineAtFiftyThousand :
+    wastewaterFineTwiceMultiplier 50000 true true = some 3 := by decide
+
+example : wastewaterFineTwiceMultiplier 49999 true true = some 2 := by decide
+example : wastewaterFineTwiceMultiplier 100000 true true = some 4 := by decide
+example : wastewaterFineTwiceMultiplier 200000 true true = some 5 := by decide
+example : wastewaterFineTwiceMultiplier 500000 true true = some 6 := by decide
+example : wastewaterFineTwiceMultiplier 500000 true false = none := by decide
+```
+
+</details>
+
+> 第四十六条　本条例自2026年1月1日起施行。
+
+[第 46 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260101 day
+
+theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
+### [广安市城市公共汽车客运安全规定](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7988f1c82422)
+
+索引公布日 2019-05-28，施行日 2019-07-01。
+
+> 第四条　城市公共汽车驾驶人应当保护乘车人的人身财产安全，遵守下列规定:
+> （一）遵守道路交通安全法律、法规，按照操作规范安全驾驶、文明驾驶；
+> （二）不得在饮酒后驾驶城市公共汽车；
+> （三）不得在服用国家管制的精神药品或者麻醉药品后驾驶城市公共汽车；
+> （四）不得在患有妨碍安全驾驶机动车的疾病或者过度疲劳时驾驶城市公共汽车；
+> （五）不得在驾驶过程中使用手持电话或者收听音乐、看电视；
+> （六）遇乘车人辱骂、拉拽、殴打或者其他妨碍安全驾驶的行为时，不得与乘车人发生冲突，当乘车人的行为直接危害安全驾驶时，应当立即安全停车并报警；
+> （七）发生突发事件时应当妥善处置并及时报警，保护乘车人安全，不得先于乘车人弃车逃离；
+> （八）按照规定的时段、线路和站点运营，不得追抢客源、滞站揽客；
+> （九）维护城市公共汽车车厢内的正常乘车秩序。
+> 违反前款规定的，由公安机关或者城市公共交通主管部门依法处理；构成犯罪的，依法追究刑事责任。
+
+[第 4 条 · 第一款第八项 · 查看 Lean 形式化](广安市城市公共汽车客运安全规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款第八项。驾驶人按规定时段、线路和站点运营。 -/
+def busOperatingPlanApplies (scheduledTime scheduledRoute scheduledStops : Bool) : Bool :=
+  scheduledTime && scheduledRoute && scheduledStops
+
+theorem busOperatingPlan (scheduledTime scheduledRoute scheduledStops : Bool) (h : scheduledRoute = false) :
+    busOperatingPlanApplies scheduledTime scheduledRoute scheduledStops = false := by
+  simp [busOperatingPlanApplies, *]
+
+example : busOperatingPlanApplies true true true = true := by decide
+example : busOperatingPlanApplies true false true = false := by decide
+```
+
+</details>
+
+> 第五条　乘车人应当文明乘车，不得有下列行为:
+> （一）辱骂、拉拽、殴打或者以其他方式故意伤害驾驶人；
+> （二）抢夺方向盘、变速杆等操纵装置；
+> （三）携带易燃、易爆、有毒（害）等危险物品；
+> （四）非法携带枪支、弹药或者国家规定的管制器具；
+> （五）携带未经安全包装的易碎、尖锐物品；
+> （六）携带有严重异味的物品；
+> （七）殴打、追逐、辱骂其他乘车人，或者起哄闹事；
+> （八）不按规定强行上下车；
+> （九）向车外抛洒物品；
+> （十）其他妨碍城市公共汽车客运安全、扰乱乘车秩序的行为。
+> 违反前款规定的，由公安机关依法处理；构成犯罪的，依法追究刑事责任。
+
+[第 5 条 · 第一款第九项 · 查看 Lean 形式化](广安市城市公共汽车客运安全规定.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款第九项。乘车人不得向车外抛洒物品。 -/
+def passengerOutsideDisposalApplies (passenger throwsOutside : Bool) : Bool :=
+  passenger && throwsOutside
+
+theorem passengerOutsideDisposal (passenger throwsOutside : Bool) (h : throwsOutside = false) :
+    passengerOutsideDisposalApplies passenger throwsOutside = false := by
+  simp [passengerOutsideDisposalApplies, *]
+
+example : passengerOutsideDisposalApplies true true = true := by decide
+example : passengerOutsideDisposalApplies true false = false := by decide
+```
+
+</details>
+
 ### [广安市城市绿化条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc4798321e4a)
 
 索引公布日 2019-12-03，施行日 2020-01-01。
@@ -379,6 +585,462 @@ def art49 (existingLegalLiability appliesExistingLiability : Bool) : Bool :=
 theorem art49TriggeredDuty : art49 true false = false := by decide
 example : art49 true true = true := by decide
 example : art49 true false = false := by decide
+```
+
+</details>
+
+### [广安市市容环境卫生条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc4dfc631ed5)
+
+索引公布日 2019-12-03，施行日 2020-01-01。
+
+> 第四条　市、县级人民政府城市管理行政执法、住房和城乡建设主管部门（以下统称市容环境卫生主管部门）按照职责分工，主管本行政区域内市容环境卫生工作。
+> 市、县级人民政府发展改革、教体、公安、民政、财政、城乡规划、生态环境、交通运输、水务、商务、旅游、卫生健康、市场监督管理、邮政等部门，按照各自职责，依法管理市容环境卫生工作。
+
+[第 4 条 · 第一款 · 查看 Lean 形式化](广安市市容环境卫生条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。市、县级市容环境卫生主管部门按职责分工主管本行政区域的工作。 -/
+def sanitationJurisdictionApplies (competentDepartment withinArea assignedDuty : Bool) : Bool :=
+  competentDepartment && withinArea && assignedDuty
+
+theorem sanitationJurisdiction (competentDepartment withinArea assignedDuty : Bool) (h : withinArea = false) :
+    sanitationJurisdictionApplies competentDepartment withinArea assignedDuty = false := by
+  simp [sanitationJurisdictionApplies, *]
+
+example : sanitationJurisdictionApplies true true true = true := by decide
+example : sanitationJurisdictionApplies true false true = false := by decide
+```
+
+</details>
+
+> 第十三条　城市主、次干道临街建（构）筑物及设施所有权人或者管理人，应当按照城市容貌标准定期清洗或者粉刷、修饰建（构）筑物及设施外立面，出现破损、污渍的，及时整修、清洁。
+
+[第 13 条 · 外立面及时整修、清洁 · 查看 Lean 形式化](广安市市容环境卫生条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 外立面及时整修、清洁。主次干道临街建构筑物及设施的所有权人或管理人，遇外立面破损或污渍须及时整修、清洁。 -/
+def facadePromptMaintenanceApplies (frontage owner manager damaged stained : Bool) : Bool :=
+  frontage && (owner || manager) && (damaged || stained)
+
+theorem facadePromptMaintenance (frontage owner manager damaged stained : Bool) (h : frontage = true) (hm : manager = true) (hs : stained = true) :
+    facadePromptMaintenanceApplies frontage owner manager damaged stained = true := by
+  simp [facadePromptMaintenanceApplies, *]
+
+example : facadePromptMaintenanceApplies true false true false true = true := by decide
+example : facadePromptMaintenanceApplies false true false true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　本条例所称的主、次干道的范围，由市、县级人民政府按照城市道路标准划定并公告。
+
+[第 41 条 · 主次干道划定并公告 · 查看 Lean 形式化](广安市市容环境卫生条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主次干道划定并公告。市、县级人民政府按城市道路标准划定主次干道范围并公告。 -/
+def roadScopePublishedApplies (localGovernment byRoadStandard announced : Bool) : Bool :=
+  localGovernment && byRoadStandard && announced
+
+theorem roadScopePublished (localGovernment byRoadStandard announced : Bool) (h : announced = false) :
+    roadScopePublishedApplies localGovernment byRoadStandard announced = false := by
+  simp [roadScopePublishedApplies, *]
+
+example : roadScopePublishedApplies true true true = true := by decide
+example : roadScopePublishedApplies true true false = false := by decide
+```
+
+</details>
+
+### [广安市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181844232f701855cd4c76e3919)
+
+索引公布日 2022-10-09，施行日 2022-12-01。
+
+> 第十条　对在文明行为促进工作中作出突出贡献的单位和个人给予表扬和奖励。
+
+[第 10 条 · 表扬和奖励条件 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表扬和奖励条件。在文明行为促进工作中作出突出贡献的单位和个人获得表扬和奖励。 -/
+def civilityRecognitionApplies (unit individual outstandingContribution : Bool) : Bool :=
+  (unit || individual) && outstandingContribution
+
+theorem civilityRecognition (unit individual outstandingContribution : Bool) (h : individual = true) (hc : outstandingContribution = true) :
+    civilityRecognitionApplies unit individual outstandingContribution = true := by
+  simp [civilityRecognitionApplies, *]
+
+example : civilityRecognitionApplies true false true = true := by decide
+example : civilityRecognitionApplies false true false = false := by decide
+```
+
+</details>
+
+> 第十二条　倡导践行传统美德：
+> （一）以文明礼貌、助人为乐、爱护公物、保护环境、遵纪守法为主要内容的社会公德；
+> （二）以爱岗敬业、诚实守信、办事公道、热情服务、奉献社会为主要内容的职业道德；
+> （三）以尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里互助为主要内容的家庭美德；
+> （四）以爱国奉献、明礼遵规、勤劳善良、宽厚正直、自强自律为主要内容的个人品德。
+
+[第 12 条 · 第三项家庭美德 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项家庭美德。将邻里互助列入倡导践行的家庭美德。 -/
+def neighborHelpEncouragedApplies (neighborAssistance familyVirtueCategory : Bool) : Bool :=
+  neighborAssistance && familyVirtueCategory
+
+theorem neighborHelpEncouraged (neighborAssistance familyVirtueCategory : Bool) (h : neighborAssistance = true) :
+    neighborHelpEncouragedApplies neighborAssistance familyVirtueCategory = familyVirtueCategory := by
+  simp [neighborHelpEncouragedApplies, *]
+
+example : neighborHelpEncouragedApplies true true = true := by decide
+example : neighborHelpEncouragedApplies true false = false := by decide
+```
+
+</details>
+
+> 第十三条　弘扬社会正气，鼓励下列行为：
+> （一）见义勇为、抢险救灾、救死扶伤、尊崇英烈、拥军优属，依法制止违法犯罪行为；
+> （二）参与文化教育、生态环保、社会治理、文明劝导、爱国卫生等志愿服务活动；
+> （三）为需要帮助人员拨打救助电话，并提供必要帮助；
+> （四）无偿献血，捐献造血干细胞、遗体和人体器官（组织）；
+> （五）其他弘扬社会正气的文明行为。
+
+[第 13 条 · 第二项志愿服务 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项志愿服务。鼓励参与文化教育或生态环保等志愿服务活动。 -/
+def specifiedVolunteeringApplies (volunteering culturalEducation environmentalProtection : Bool) : Bool :=
+  volunteering && (culturalEducation || environmentalProtection)
+
+theorem specifiedVolunteering (volunteering culturalEducation environmentalProtection : Bool) (h : volunteering = true) (he : environmentalProtection = true) :
+    specifiedVolunteeringApplies volunteering culturalEducation environmentalProtection = true := by
+  simp [specifiedVolunteeringApplies, *]
+
+example : specifiedVolunteeringApplies true false true = true := by decide
+example : specifiedVolunteeringApplies false true true = false := by decide
+```
+
+</details>
+
+> 第十四条　在公共秩序方面，遵守下列规范：
+> （一）着装整洁得体，遵从公序良俗；
+> （二）言行举止得体，提倡说普通话，倡导文明用语，不说粗话脏话；
+> （三）自觉文明排队，保持适当距离，不扎堆、不插队、不推挤，礼让老、弱、病、残、孕和携带婴幼儿等需要帮助的人员；
+> （四）上下楼梯靠右通行，文明乘坐电梯；
+> （五）不占用、阻断、损坏盲道；
+> （六）合理使用公共资源，不霸占、躺卧公共座椅；
+> （七）开展商业经营、健身娱乐等活动时，自觉遵守噪声防治相关规定，不得造成噪声污染，避免噪音扰民；
+> （八）文明养犬，自觉遵守养犬相关规定；
+> （九）遇到突发事件，听从现场指挥，配合应急处置；
+> （十）其他维护公共秩序的文明行为规范。
+
+[第 14 条 · 第三项文明排队 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项文明排队。文明排队时保持适当距离，不扎堆、不插队、不推挤。 -/
+def orderlyQueueApplies (adequateDistance crowding cutting pushing : Bool) : Bool :=
+  adequateDistance && !crowding && !cutting && !pushing
+
+theorem orderlyQueue (adequateDistance crowding cutting pushing : Bool) (h : cutting = true) :
+    orderlyQueueApplies adequateDistance crowding cutting pushing = false := by
+  simp [orderlyQueueApplies, *]
+
+example : orderlyQueueApplies true false false false = true := by decide
+example : orderlyQueueApplies true false true false = false := by decide
+```
+
+</details>
+
+> 第十五条　在公共卫生方面，遵守下列规范：
+> （一）维护公共场所干净、整洁，不乱吐口痰，不乱扔垃圾；
+> （二）爱护和合理使用环境卫生设施；
+> （三）参与垃圾减量，减少垃圾生成，垃圾分类投放；
+> （四）不在禁烟区域吸烟（含电子烟），在非禁烟区域吸烟时应当合理避开他人，有未成年人、孕妇在场时不吸烟；
+> （五）不在禁止区域、禁止时段露天烧烤、燃放烟花爆竹及孔明灯；
+> （六）不随地便溺，文明如厕，保持公共厕所卫生；
+> （七）在医院、影剧院、商场等公共场所按照规定佩戴口罩、扫健康码、测量体温，咳嗽、打喷嚏时遮掩口鼻并主动避开他人；
+> （八）履行传染病防治相关义务，主动配合执行预防、控制以及应急处理；
+> （九）其他维护公共卫生的文明行为规范。
+
+[第 15 条 · 第三项垃圾分类投放 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项垃圾分类投放。投放垃圾时应分类投放。 -/
+def sortedWasteDisposalApplies (discardingWaste sortingWaste : Bool) : Bool :=
+  !discardingWaste || sortingWaste
+
+theorem sortedWasteDisposal (discardingWaste sortingWaste : Bool) (h : discardingWaste = true) :
+    sortedWasteDisposalApplies discardingWaste sortingWaste = sortingWaste := by
+  simp [sortedWasteDisposalApplies, *]
+
+example : sortedWasteDisposalApplies true true = true := by decide
+example : sortedWasteDisposalApplies true false = false := by decide
+```
+
+</details>
+
+> 第十六条　在文明交通方面，遵守下列规范：
+> 机动车、非机动车、行人各行其道，主动避让执行紧急任务的警车、消防车、救护车、工程抢险车等车辆；
+> 机动车、非机动车行经人行横道时应当减速慢行，遇行人正在通过人行横道时应当停车礼让行人；
+> （三）车辆通过积水、泥泞、碎石或者易产生扬尘路段时减速慢行，避免妨碍他人；
+> （四）公交车、出租车、网约车文明载客、规范服务，不甩客、欺客和拒载；
+> （五）行人通过道路时不闯红灯，不翻越护栏；
+> （六）乘客主动遵守公共交通乘车秩序，维护驾驶人员安全驾驶，主动文明让座，不得携带违禁物品和有刺激性气味的物品；
+> （七）机动车、非机动车驾乘人员不得向车外抛物；
+> （八）驾驶和乘坐摩托车、电动自行车时，佩戴安全头盔，不超员；
+> （九）摩托车、电动自行车不得加装遮阳伞、雨棚等妨碍安全行车的装置；
+> （十）文明使用共享交通工具，爱护共享交通工具及安全设施，不得乱停乱放，不得故意破坏、损毁或采用隐藏、私自加锁等方式占用；
+> （十一）车辆应当停放在停车场或者规定的停车泊位；
+> （十二）不违规占用公共停车泊位；
+> （十三）其他维护交通文明的行为规范。
+
+[第 16 条 · 第十一项车辆停放地点 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L114)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十一项车辆停放地点。车辆应停放在停车场或者规定的停车泊位。 -/
+def permittedParkingLocationApplies (parkingLot designatedSpace : Bool) : Bool :=
+  parkingLot || designatedSpace
+
+theorem permittedParkingLocation (parkingLot designatedSpace : Bool) (h : designatedSpace = true) :
+    permittedParkingLocationApplies parkingLot designatedSpace = true := by
+  simp [permittedParkingLocationApplies, *]
+
+example : permittedParkingLocationApplies false true = true := by decide
+example : permittedParkingLocationApplies false false = false := by decide
+```
+
+</details>
+
+> 第十九条　在社区文明方面，遵守下列规范：
+> （一）不占用楼梯间、楼道、巷道、绿地等公共空间；
+> （二）不占用、堵塞、封闭消防通道、疏散通道和避难场所；
+> （三）规范有序停放车辆，自觉做到电动车不上楼、不入户、在指定位置充电；
+> （四）不在公共区域内擅自设置地桩、地锁或者其他障碍物阻碍机动车停放和通行；
+> （五）不在规定区域外焚烧、抛撒丧葬祭奠物品等，不在规定的殡葬、吊唁场所之外搭设灵棚；
+> （六）进行装饰装修应当遵守相关规定，避免干扰他人正常生活和工作；
+> （七）不从高层建（构）筑物或者其他高空处向外抛掷物品；
+> （八）其他维护社区文明的行为规范。
+
+[第 19 条 · 第一项公共空间 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L142)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项公共空间。社区公共楼道不得占用。 -/
+def communityCorridorObstructionApplies (sharedCommunityCorridor occupied : Bool) : Bool :=
+  sharedCommunityCorridor && occupied
+
+theorem communityCorridorObstruction (sharedCommunityCorridor occupied : Bool) (h : occupied = false) :
+    communityCorridorObstructionApplies sharedCommunityCorridor occupied = false := by
+  simp [communityCorridorObstructionApplies, *]
+
+example : communityCorridorObstructionApplies true true = true := by decide
+example : communityCorridorObstructionApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　在网络文明方面，遵守下列规范：
+> （一）文明上网，理性表达，抵制谩骂、侮辱、诽谤、恐吓、人肉搜索、恶意诋毁等网络暴力行为；
+> （二）传播先进文化，不编造、发布和传播虚假、恐怖、暴力、色情、低俗或者损害国家、集体以及他人合法权益等不良信息；
+> （三）尊重他人隐私，维护网络安全，不窥探、传播他人私密信息；
+> （四）网络运营者应当传播健康文明信息，营造良好网络生态；
+> （五）引导未成年人安全、合理使用网络；
+> （六）其他维护网络文明的行为规范。
+
+[第 21 条 · 第三项私密信息 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L165)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项私密信息。不得窥探、传播他人私密信息。 -/
+def privateInformationIntrusionApplies (anotherPersonsPrivateInformation snooping spreading : Bool) : Bool :=
+  anotherPersonsPrivateInformation && (snooping || spreading)
+
+theorem privateInformationIntrusion (anotherPersonsPrivateInformation snooping spreading : Bool) (h : anotherPersonsPrivateInformation = true) (hs : spreading = true) :
+    privateInformationIntrusionApplies anotherPersonsPrivateInformation snooping spreading = true := by
+  simp [privateInformationIntrusionApplies, *]
+
+example : privateInformationIntrusionApplies true true false = true := by decide
+example : privateInformationIntrusionApplies true false false = false := by decide
+```
+
+</details>
+
+> 第二十三条　在医疗秩序方面，遵守下列规范：
+> （一）在医疗服务场所保持安静，遵守医疗秩序，尊重医护人员和其他就医者，配合医务人员开展诊疗活动；
+> （二）遵守医疗服务行为规范及各种诊疗制度，尊重患者，用语文明，对患者的隐私和个人信息保密，不侵害患者合法权益；
+> （三）文明、理性表达诉求，依法依规通过协商、调解、诉讼等途径解决医患纠纷，不妨碍医务人员正常工作，反对“医闹”等破坏医疗秩序的行为；
+> （四）其他维护医疗秩序的行为规范。
+
+[第 23 条 · 第三项纠纷解决途径 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L186)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项纠纷解决途径。医患纠纷应依法依规通过协商、调解、诉讼等途径解决。 -/
+def medicalDisputeChannelsApplies (lawful negotiation mediation litigation : Bool) : Bool :=
+  lawful && (negotiation || mediation || litigation)
+
+theorem medicalDisputeChannels (lawful negotiation mediation litigation : Bool) (h : lawful = true) (hm : mediation = true) :
+    medicalDisputeChannelsApplies lawful negotiation mediation litigation = true := by
+  simp [medicalDisputeChannelsApplies, *]
+
+example : medicalDisputeChannelsApplies true false true false = true := by decide
+example : medicalDisputeChannelsApplies false true false false = false := by decide
+```
+
+</details>
+
+> 第二十四条　在生态文明方面，遵守下列规范：
+> （一）积极参加义务植树活动，爱护花草树木，保护森林资源；
+> （二）在林区遵守防火安全规定，防火期不在森林防火区野外用火；
+> （三）不违规占用堤岸、滩涂或者采挖砂石；
+> （四）不向河流、湖泊、湿地等水体倾倒垃圾或者违规排放污水；
+> （五）不在露天焚烧沥青、油毡、橡胶、塑料、皮革、垃圾以及其他产生有毒有害烟尘和气体的物质；
+> （六）不在城市非指定区域熏制腊肉、香肠等腌腊制品；
+> （七）不非法伤害、捕捉、猎杀、买卖和食用野生动物，不非法买卖、使用野生动物制品；
+> （八）不在禁渔区、禁渔期进行垂钓、捕捞，不使用炸鱼、毒鱼、电鱼等破坏渔业资源的方法进行捕捞；
+> （九）其他维护生态文明的行为规范。
+
+[第 24 条 · 第四项水体垃圾倾倒 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L205)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项水体垃圾倾倒。不得向河流、湖泊、湿地等水体倾倒垃圾。 -/
+def waterBodyWasteDumpingApplies (waterBody dumpingWaste : Bool) : Bool :=
+  waterBody && dumpingWaste
+
+theorem waterBodyWasteDumping (waterBody dumpingWaste : Bool) (h : dumpingWaste = false) :
+    waterBodyWasteDumpingApplies waterBody dumpingWaste = false := by
+  simp [waterBodyWasteDumpingApplies, *]
+
+example : waterBodyWasteDumpingApplies true true = true := by decide
+example : waterBodyWasteDumpingApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　在保护传承广安特色优秀文化资源方面，倡导和鼓励下列行为：
+> （一）缅怀邓小平丰功伟绩，坚定“一定要把广安建设好”的信心；
+> （二）讲好革命故事，弘扬红岩精神，传承红色基因；
+> （三）挖掘和传承巴文化、賨人文化、宋元文化、三线建设文化等地方特色文化，赓续广安文脉；
+> （四）保护和传承渠江船工号子、华蓥山滑竿抬幺妹、宕渠双竹连响等非物质文化遗产；
+> （五）保护和利用“邓小平故居”“广安白塔”等文物。
+
+[第 27 条 · 第四项非物质文化遗产 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L229)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项非物质文化遗产。倡导和鼓励保护、传承渠江船工号子、华蓥山滑竿抬幺妹及宕渠双竹连响。 -/
+def localIntangibleHeritageApplies (protecting transmitting listedHeritage : Bool) : Bool :=
+  listedHeritage && (protecting || transmitting)
+
+theorem localIntangibleHeritage (protecting transmitting listedHeritage : Bool) (h : transmitting = true) (hl : listedHeritage = true) :
+    localIntangibleHeritageApplies protecting transmitting listedHeritage = true := by
+  simp [localIntangibleHeritageApplies, *]
+
+example : localIntangibleHeritageApplies false true true = true := by decide
+example : localIntangibleHeritageApplies true false false = false := by decide
+```
+
+</details>
+
+> 第三十六条　市、县级精神文明建设指导机构的办事机构指导有关部门建立文明行为记录制度，对见义勇为、志愿服务、慈善公益等文明行为信息和受到行政处罚的不文明行为信息进行记录，依照有关法律法规加强文明行为信息的使用。
+
+[第 36 条 · 文明行为记录制度的记录范围 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L249)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文明行为记录制度的记录范围。记录志愿服务等文明行为信息及受到行政处罚的不文明行为信息。 -/
+def civilityRecordScopeApplies (volunteerService uncivilBehavior administrativePenalty : Bool) : Bool :=
+  volunteerService || (uncivilBehavior && administrativePenalty)
+
+theorem civilityRecordScope (volunteerService uncivilBehavior administrativePenalty : Bool) (h : volunteerService = false) (hp : administrativePenalty = false) :
+    civilityRecordScopeApplies volunteerService uncivilBehavior administrativePenalty = false := by
+  simp [civilityRecordScopeApplies, *]
+
+example : civilityRecordScopeApplies false true true = true := by decide
+example : civilityRecordScopeApplies false true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　新闻媒体加强文明行为和文明行为促进工作的公益性宣传和舆论监督，对文明行为、先进事迹进行褒扬，对不文明行为进行批评，依法曝光。
+
+[第 38 条 · 媒体褒扬职责 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L264)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 媒体褒扬职责。新闻媒体对文明行为及先进事迹进行褒扬。 -/
+def mediaCommendationScopeApplies (newsMedium civilConduct exemplaryDeeds : Bool) : Bool :=
+  newsMedium && (civilConduct || exemplaryDeeds)
+
+theorem mediaCommendationScope (newsMedium civilConduct exemplaryDeeds : Bool) (h : newsMedium = true) (he : exemplaryDeeds = true) :
+    mediaCommendationScopeApplies newsMedium civilConduct exemplaryDeeds = true := by
+  simp [mediaCommendationScopeApplies, *]
+
+example : mediaCommendationScopeApplies true false true = true := by decide
+example : mediaCommendationScopeApplies false true false = false := by decide
+```
+
+</details>
+
+> 第四十条　行为人因实施不文明行为，多次受到行政处理仍不改正的，负责处理的行政机关可以依法在一定范围内公开其不文明行为，但是应当依法保护行为人的个人隐私和其他合法权益。
+
+[第 40 条 · 依法公开及权益保护 · 查看 Lean 形式化](广安市文明行为促进条例.lean#L279)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法公开及权益保护。对多次受到行政处理仍不改正的不文明行为，负责处理的行政机关依法在一定范围内公开时应保护个人隐私和其他合法权益。 -/
+def uncivilConductDisclosureApplies (repeatedTreatment stillUncorrected responsibleAgency lawfulLimitedPublication rightsProtected : Bool) : Bool :=
+  repeatedTreatment && stillUncorrected && responsibleAgency && lawfulLimitedPublication && rightsProtected
+
+theorem uncivilConductDisclosure (repeatedTreatment stillUncorrected responsibleAgency lawfulLimitedPublication rightsProtected : Bool) (h : rightsProtected = false) :
+    uncivilConductDisclosureApplies repeatedTreatment stillUncorrected responsibleAgency lawfulLimitedPublication rightsProtected = false := by
+  simp [uncivilConductDisclosureApplies, *]
+
+example : uncivilConductDisclosureApplies true true true true true = true := by decide
+example : uncivilConductDisclosureApplies true true true true false = false := by decide
 ```
 
 </details>
@@ -653,31 +1315,6 @@ example : art53 true false = false := by decide
 
 </details>
 
-### [广安市城乡污水处理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a24ba9aea705c)
-
-索引公布日 2025-10-10。
-
-> 第四十六条　本条例自2026年1月1日起施行。
-
-[第 46 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
-
-<details>
-<summary>展开本条 Lean 代码</summary>
-
-```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260101 day
-
-theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
-  unfold started reached
-  decide
-
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
-```
-
-</details>
-
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -686,13 +1323,13 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [广安市人民代表大会及其常务委员会立法条例](原文/广安市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965ceb57bf2307) | 70 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 11 条 · 按项核对地方立法事项](条文补录9301.lean#L12) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 14 条 · 主体许可行为](条文补录901.lean#L12) · [第 15 条 · 办理程度核对](条文补录2501.lean#L13) · [第 16 条 · 分项义务](条文补录301.lean#L14) · [第 17 条 · 组织活动](条文补录1701.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L23) · [第 19 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 21 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 23 条 · 任一情形](条文补录001.lean#L14) · [第 24 条 · 并列行为核对](条文补录2301.lean#L12) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 26 条 · 条件义务](条文补录401.lean#L15) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 28 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 32 条 · 并列行为核对](条文补录2301.lean#L26) · [第 33 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 34 条 · 过半数](条文补录101.lean#L13) · [第 35 条 · 条件义务](条文补录401.lean#L28) · [第 36 条 · 条件义务](条文补录401.lean#L41) · [第 37 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 38 条 · 明确事项核对](条文补录3001.lean#L12) · [第 39 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 41 条 · 条件义务](条文补录401.lean#L54) · [第 42 条 · 阶段义务](条文补录501.lean#L15) · [第 43 条 · 报告报送要求](条文补录2401.lean#L11) · [44](广安市人民代表大会及其常务委员会立法条例.lean#L13) · [第 45 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 46 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 47 条 · 议程及表决前阶段核对](条文补录5101.lean#L68) · [第 48 条 · 可选决策程序](条文补录3101.lean#L54) · [第 49 条 · 全体过半数核对](条文补录3601.lean#L12) · [第 50 条 · 可选办理方式](条文补录3101.lean#L68) · [第 51 条 · 日数余量](条文补录001.lean#L31) · [第 52 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 53 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 54 条 · 日数余量](条文补录001.lean#L45) · [第 56 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L12) · [第 57 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 58 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 59 条 · 办理管理主体](条文补录2201.lean#L12) · [第 60 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 61 条 · 加强工作](条文补录1701.lean#L25) · [第 62 条 · 条件义务](条文补录401.lean#L67) · [第 63 条 · 可选组织及规划](条文补录3101.lean#L82) · [第 64 条 · 条件许可行为](条文补录901.lean#L25) · [第 65 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 66 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 67 条 · 办理程度核对](条文补录2501.lean#L26) · [第 68 条 · 办理管理主体](条文补录2201.lean#L25) · [第 69 条 · 标准规范核对](条文补录1401.lean#L13) · [第 70 条 · 施行日](条文补录14201.lean#L14) |
 | [广安市公共餐具饮具消毒管理条例](原文/广安市公共餐具饮具消毒管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175643bdbe93385) | 38 | [1](广安市公共餐具饮具消毒管理条例.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 规定要求核对](条文补录1401.lean#L26) · [4](广安市公共餐具饮具消毒管理条例.lean#L22) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [6](广安市公共餐具饮具消毒管理条例.lean#L34) · [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 9 条 · 条件禁止](条文补录401.lean#L80) · [第 10 条 · 数量下限](条文补录101.lean#L26) · [第 11 条 · 分项义务](条文补录301.lean#L33) · [第 12 条 · 数量下限](条文补录101.lean#L43) · [第 14 条 · 鼓励事项](条文补录1501.lean#L12) · [第 16 条 · 条件义务](条文补录401.lean#L93) · [第 17 条 · 分项义务](条文补录301.lean#L56) · [第 18 条 · 加强工作](条文补录1701.lean#L38) · [第 20 条 · 数量下限](条文补录101.lean#L62) · [第 21 条 · 列举情形之一](条文补录301.lean#L77) · [第 22 条 · 并列义务](条文补录401.lean#L106) · [23](广安市公共餐具饮具消毒管理条例.lean#L45) · [第 24 条 · 期限余量](数值规则.lean#L11) · [第 25 条 · 条件禁止](条文补录401.lean#L119) · [第 26 条 · 普遍禁止](条文补录701.lean#L14) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L13) · [28](广安市公共餐具饮具消毒管理条例.lean#L56) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L12) · [30](广安市公共餐具饮具消毒管理条例.lean#L67) · [第 31 条 · 罚款区间](条文补录001.lean#L58) · [第 32 条 · 罚款区间](条文补录001.lean#L81) · [第 33 条 · 罚款区间](条文补录001.lean#L104) · [35](广安市公共餐具饮具消毒管理条例.lean#L91) · [第 36 条 · 法律法规转致](条文补录1001.lean#L13) · [37](广安市公共餐具饮具消毒管理条例.lean#L102) · [第 38 条 · 施行日](条文补录001.lean#L117) |
+| [广安市城乡污水处理条例](原文/广安市城乡污水处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a24ba9aea705c) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [5](广安市城乡污水处理条例.lean#L11) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 7 条 · 并列三项任务](条文补录1101.lean#L26) · [第 8 条 · 并列行为核对](条文补录2301.lean#L40) · [第 9 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L60) · [第 10 条 · 义务](行为规范001.lean#L30) · [第 11 条 · 标准规范核对](条文补录1401.lean#L52) · [第 12 条 · 行动优先性核对](条文补录2501.lean#L39) · [第 13 条 · 阶段义务](条文补录501.lean#L28) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 15 条 · 并列义务](条文补录401.lean#L132) · [第 16 条 · 义务](行为规范001.lean#L34) · [第 17 条 · 并列两项任务](条文补录1101.lean#L39) · [第 18 条 · 许可条件与依据](条文补录2101.lean#L25) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 21 条 · 日数余量](条文补录001.lean#L130) · [第 22 条 · 并列行为核对](条文补录2301.lean#L54) · [23](广安市城乡污水处理条例.lean#L27) · [24](广安市城乡污水处理条例.lean#L48) · [第 25 条 · 义务](行为规范001.lean#L38) · [第 26 条 · 义务](行为规范001.lean#L42) · [第 27 条 · 立即办理](条文补录1201.lean#L26) · [第 28 条 · 义务](行为规范001.lean#L46) · [第 29 条 · 逐年办理](条文补录1201.lean#L39) · [第 30 条 · 义务](行为规范001.lean#L50) · [第 31 条 · 义务](行为规范001.lean#L54) · [第 32 条 · 义务](行为规范001.lean#L58) · [第 33 条 · 义务](行为规范001.lean#L62) · [第 34 条 · 义务](行为规范001.lean#L66) · [第 35 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 36 条 · 周期办理](条文补录1201.lean#L52) · [第 37 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 38 条 · 任一情形](条文补录001.lean#L143) · [第 39 条 · 罚款区间](条文补录001.lean#L164) · [第 40 条 · 罚款区间](条文补录001.lean#L177) · [第 41 条 · 罚款区间](条文补录001.lean#L190) · [42](广安市城乡污水处理条例.lean#L66) · [第 43 条 · 罚款区间](条文补录001.lean#L203) · [第 44 条 · 罚款区间](条文补录001.lean#L216) · [第 45 条 · 层级履行核对](条文补录4701.lean#L13) · [46](施行日期.lean#L1) |
+| [广安市城市公共汽车客运安全规定](原文/广安市城市公共汽车客运安全规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7988f1c82422) | 10 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 已有规定转致核对](条文补录3301.lean#L26) · [4](广安市城市公共汽车客运安全规定.lean#L11) · [5](广安市城市公共汽车客运安全规定.lean#L36) · [第 6 条 · 主体许可行为](条文补录901.lean#L38) · [第 7 条 · 罚款区间](数值规则.lean#L26) · [第 8 条 · 并列四项任务](条文补录1101.lean#L52) · [第 9 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 10 条 · 施行日](条文补录14201.lean#L28) |
 | [广安市城市绿化条例](原文/广安市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc4798321e4a) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [3](广安市城市绿化条例.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L51) · [6](广安市城市绿化条例.lean#L22) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [9](广安市城市绿化条例.lean#L35) · [第 10 条 · 条件义务](条文补录401.lean#L145) · [第 11 条 · 条件义务](条文补录401.lean#L158) · [第 12 条 · 比例下限](条文补录101.lean#L74) · [第 13 条 · 比例下限](条文补录101.lean#L88) · [第 14 条 · 数量下限](条文补录101.lean#L106) · [第 15 条 · 数量下限](条文补录101.lean#L117) · [第 16 条 · 数量下限](条文补录101.lean#L132) · [第 17 条 · 比例下限](条文补录101.lean#L150) · [18](广安市城市绿化条例.lean#L50) · [第 19 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 21 条 · 擅自行为限制](条文补录1301.lean#L13) · [第 22 条 · 明确事项核对](条文补录3001.lean#L25) · [第 23 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 24 条 · 两项禁止](条文补录601.lean#L14) · [第 25 条 · 条件义务](条文补录401.lean#L171) · [26](广安市城市绿化条例.lean#L69) · [第 27 条 · 规划方案核对](条文补录1401.lean#L65) · [第 28 条 · 比例下限](条文补录101.lean#L167) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 30 条 · 鼓励事项](条文补录1501.lean#L26) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 32 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 33 条 · 期限余量](数值规则.lean#L47) · [34](广安市城市绿化条例.lean#L82) · [第 35 条 · 两类引用要求核对](条文补录5201.lean#L27) · [36](广安市城市绿化条例.lean#L101) · [第 37 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 38 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 39 条 · 条件义务](条文补录401.lean#L184) · [第 40 条 · 禁止行为](条文补录001.lean#L229) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 42 条 · 义务](行为规范001.lean#L73) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 44 条 · 分句条件义务](条文补录601.lean#L27) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [49](广安市城市绿化条例.lean#L116) · [第 50 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 51 条 · 施行日](条文补录14201.lean#L42) |
+| [广安市市容环境卫生条例](原文/广安市市容环境卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc4dfc631ed5) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 直接负责事项](条文补录801.lean#L26) · [4](广安市市容环境卫生条例.lean#L11) · [第 5 条 · 会同办理事项与权限核对](条文补录9801.lean#L12) · [第 6 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 7 条 · 办理程度核对](条文补录2501.lean#L78) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 指定主体实际经办的核对](条文补录14804.lean#L10) · [第 10 条 · 规划方案核对](条文补录1401.lean#L78) · [第 11 条 · 分项义务](条文补录301.lean#L98) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [13](广安市市容环境卫生条例.lean#L27) · [第 14 条 · 分项义务](条文补录301.lean#L116) · [第 15 条 · 禁止行为](条文补录001.lean#L249) · [第 16 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 19 条 · 义务](行为规范001.lean#L80) · [第 20 条 · 义务](行为规范001.lean#L84) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 22 条 · 可选行为记录](条文补录9901.lean#L12) · [第 23 条 · 分句条件义务](条文补录601.lean#L40) · [第 24 条 · 主语或事项与履行记录](条文补录14803.lean#L12) · [第 25 条 · 适应关系核对](条文补录2701.lean#L51) · [第 26 条 · 禁止行为](条文补录001.lean#L268) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 28 条 · 并列行为核对](条文补录2301.lean#L68) · [第 29 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 31 条 · 标准规范核对](条文补录1401.lean#L91) · [第 32 条 · 制定编制主体](条文补录2201.lean#L38) · [第 33 条 · 同一义务下的连续要求记录](条文补录14801.lean#L11) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 35 条 · 罚款区间](条文补录001.lean#L292) · [第 36 条 · 罚款区间](数值规则.lean#L68) · [第 37 条 · 处罚条件及认定核对](条文补录14401.lean#L11) · [第 38 条 · 处罚条件及认定核对](条文补录14401.lean#L29) · [第 39 条 · 同版引条前件](条文补录10201.lean#L12) · [第 40 条 · 处理依据转引核对](条文补录14802.lean#L11) · [41](广安市市容环境卫生条例.lean#L42) · [第 42 条 · 施行日](条文补录14402.lean#L14) |
+| [广安市文明行为促进条例](原文/广安市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855cd4c76e3919) | 42 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L136) · [第 3 条 · 符合关系核对](条文补录2701.lean#L64) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 7 条 · 周期办理](条文补录1201.lean#L65) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [10](广安市文明行为促进条例.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L12) · [12](广安市文明行为促进条例.lean#L26) · [13](广安市文明行为促进条例.lean#L45) · [14](广安市文明行为促进条例.lean#L65) · [15](广安市文明行为促进条例.lean#L90) · [16](广安市文明行为促进条例.lean#L114) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L46) · [19](广安市文明行为促进条例.lean#L142) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L63) · [21](广安市文明行为促进条例.lean#L165) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L80) · [23](广安市文明行为促进条例.lean#L186) · [24](广安市文明行为促进条例.lean#L205) · [第 25 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 26 条 · 按项核对办理规定](条文补录9301.lean#L114) · [27](广安市文明行为促进条例.lean#L229) · [第 28 条 · 加强工作](条文补录1701.lean#L51) · [第 29 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 30 条 · 主体许可行为](条文补录901.lean#L51) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 32 条 · 办理程度核对](条文补录2501.lean#L91) · [第 33 条 · 鼓励事项](条文补录1501.lean#L40) · [第 34 条 · 分句条件义务](条文补录601.lean#L53) · [第 35 条 · 适用语境与行使权利](条文补录14403.lean#L11) · [36](广安市文明行为促进条例.lean#L249) · [第 37 条 · 鼓励事项](条文补录1501.lean#L54) · [38](广安市文明行为促进条例.lean#L264) · [第 39 条 · 处罚条件及认定核对](条文补录14401.lean#L47) · [40](广安市文明行为促进条例.lean#L279) · [第 41 条 · 完整前件与指定办理分支](条文补录13201.lean#L11) · [第 42 条 · 施行日](条文补录14402.lean#L28) |
 | [广安市集中式饮用水安全管理条例](原文/广安市集中式饮用水安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f062e7273) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [2](广安市集中式饮用水安全管理条例.lean#L11) · [第 3 条 · 地域和事项](条文补录301.lean#L198) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 公示公开要求](条文补录2401.lean#L50) · [第 9 条 · 并列义务](条文补录401.lean#L249) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 11 条 · 可选申请及提议](条文补录3101.lean#L96) · [第 12 条 · 并列行为核对](条文补录2301.lean#L82) · [第 13 条 · 制度运行与推行核对](条文补录15001.lean#L11) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 15 条 · 期限余量](数值规则.lean#L115) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 18 条 · 层级履行核对](条文补录4701.lean#L133) · [19](广安市集中式饮用水安全管理条例.lean#L23) · [20](广安市集中式饮用水安全管理条例.lean#L34) · [21](广安市集中式饮用水安全管理条例.lean#L45) · [第 22 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 23 条 · 规定要求核对](条文补录1401.lean#L143) · [第 24 条 · 规定要求核对](条文补录1401.lean#L156) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 26 条 · 阶段义务](条文补录501.lean#L54) · [第 27 条 · 义务](行为规范001.lean#L113) · [第 28 条 · 并列义务](条文补录401.lean#L262) · [第 29 条 · 周期办理](条文补录1201.lean#L104) · [第 30 条 · 义务](行为规范001.lean#L117) · [第 31 条 · 阶段义务](条文补录501.lean#L67) · [第 32 条 · 法律法规转致](条文补录1001.lean#L104) · [第 33 条 · 履职行为行政处分核对](条文补录3401.lean#L12) · [35](广安市集中式饮用水安全管理条例.lean#L56) · [第 36 条 · 罚款上限](条文补录101.lean#L211) · [第 37 条 · 责令事项核对](条文补录2601.lean#L12) · [38](广安市集中式饮用水安全管理条例.lean#L68) · [39](广安市集中式饮用水安全管理条例.lean#L79) |
 | [邓小平故里历史文化遗存保护条例](原文/邓小平故里历史文化遗存保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017ddabf8b8c21b4) | 54 | [1](邓小平故里历史文化遗存保护条例.lean#L11) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [6](邓小平故里历史文化遗存保护条例.lean#L23) · [7](邓小平故里历史文化遗存保护条例.lean#L39) · [第 8 条 · 层级履行核对](条文补录4701.lean#L148) · [第 9 条 · 组织及个人监督权核对](条文补录4001.lean#L56) · [第 10 条 · 分句条件义务](条文补录601.lean#L105) · [第 11 条 · 分项义务](条文补录301.lean#L214) · [第 12 条 · 分句条件禁止](条文补录601.lean#L118) · [第 13 条 · 义务](行为规范001.lean#L124) · [14](邓小平故里历史文化遗存保护条例.lean#L50) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 16 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 17 条 · 许可条件与依据](条文补录2101.lean#L38) · [第 18 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 19 条 · 普遍禁止](条文补录701.lean#L40) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 21 条 · 备案报送与收件事实](条文补录11601.lean#L13) · [22](邓小平故里历史文化遗存保护条例.lean#L61) · [第 23 条 · 禁止行为与对象同案核对](条文补录7601.lean#L124) · [第 24 条 · 依法许可事项核对](条文补录5501.lean#L12) · [第 25 条 · 协调关系核对](条文补录2701.lean#L129) · [第 26 条 · 并列两项任务](条文补录1101.lean#L91) · [第 27 条 · 并列行为核对](条文补录2301.lean#L96) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 29 条 · 禁止行为](条文补录001.lean#L394) · [第 30 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [31](邓小平故里历史文化遗存保护条例.lean#L73) · [第 32 条 · 办理程度核对](条文补录2501.lean#L117) · [第 33 条 · 义务](行为规范001.lean#L128) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 36 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 40 条 · 义务](行为规范001.lean#L132) · [第 41 条 · 义务](行为规范001.lean#L136) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 43 条 · 可选行为记录](条文补录9901.lean#L31) · [第 44 条 · 义务](行为规范001.lean#L140) · [第 45 条 · 两项禁止](条文补录601.lean#L131) · [第 46 条 · 分项禁止](条文补录301.lean#L238) · [第 47 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 48 条 · 罚款区间](条文补录001.lean#L419) · [第 49 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 50 条 · 罚款区间](数值规则.lean#L130) · [第 51 条 · 法律法规转致](条文补录1001.lean#L117) · [第 52 条 · 义务](行为规范001.lean#L144) · [53](邓小平故里历史文化遗存保护条例.lean#L84) · [第 54 条 · 施行日](条文补录14201.lean#L70) |
-| [广安市城乡污水处理条例](原文/广安市城乡污水处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a24ba9aea705c) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 7 条 · 并列三项任务](条文补录1101.lean#L26) · [第 8 条 · 并列行为核对](条文补录2301.lean#L40) · [第 9 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L60) · [第 10 条 · 义务](行为规范001.lean#L30) · [第 11 条 · 标准规范核对](条文补录1401.lean#L52) · [第 12 条 · 行动优先性核对](条文补录2501.lean#L39) · [第 13 条 · 阶段义务](条文补录501.lean#L28) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 15 条 · 并列义务](条文补录401.lean#L132) · [第 16 条 · 义务](行为规范001.lean#L34) · [第 17 条 · 并列两项任务](条文补录1101.lean#L39) · [第 18 条 · 许可条件与依据](条文补录2101.lean#L25) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 21 条 · 日数余量](条文补录001.lean#L130) · [第 22 条 · 并列行为核对](条文补录2301.lean#L54) · [第 25 条 · 义务](行为规范001.lean#L38) · [第 26 条 · 义务](行为规范001.lean#L42) · [第 27 条 · 立即办理](条文补录1201.lean#L26) · [第 28 条 · 义务](行为规范001.lean#L46) · [第 29 条 · 逐年办理](条文补录1201.lean#L39) · [第 30 条 · 义务](行为规范001.lean#L50) · [第 31 条 · 义务](行为规范001.lean#L54) · [第 32 条 · 义务](行为规范001.lean#L58) · [第 33 条 · 义务](行为规范001.lean#L62) · [第 34 条 · 义务](行为规范001.lean#L66) · [第 35 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 36 条 · 周期办理](条文补录1201.lean#L52) · [第 37 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 38 条 · 任一情形](条文补录001.lean#L143) · [第 39 条 · 罚款区间](条文补录001.lean#L164) · [第 40 条 · 罚款区间](条文补录001.lean#L177) · [第 41 条 · 罚款区间](条文补录001.lean#L190) · [第 43 条 · 罚款区间](条文补录001.lean#L203) · [第 44 条 · 罚款区间](条文补录001.lean#L216) · [第 45 条 · 层级履行核对](条文补录4701.lean#L13) · [46](施行日期.lean#L1) |
-| [广安市城市公共汽车客运安全规定](原文/广安市城市公共汽车客运安全规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7988f1c82422) | 10 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 6 条 · 主体许可行为](条文补录901.lean#L38) · [第 7 条 · 罚款区间](数值规则.lean#L26) · [第 8 条 · 并列四项任务](条文补录1101.lean#L52) · [第 9 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 10 条 · 施行日](条文补录14201.lean#L28) |
-| [广安市市容环境卫生条例](原文/广安市市容环境卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc4dfc631ed5) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 会同办理事项与权限核对](条文补录9801.lean#L12) · [第 6 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 7 条 · 办理程度核对](条文补录2501.lean#L78) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 指定主体实际经办的核对](条文补录14804.lean#L10) · [第 10 条 · 规划方案核对](条文补录1401.lean#L78) · [第 11 条 · 分项义务](条文补录301.lean#L98) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 14 条 · 分项义务](条文补录301.lean#L116) · [第 15 条 · 禁止行为](条文补录001.lean#L249) · [第 16 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 19 条 · 义务](行为规范001.lean#L80) · [第 20 条 · 义务](行为规范001.lean#L84) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 22 条 · 可选行为记录](条文补录9901.lean#L12) · [第 23 条 · 分句条件义务](条文补录601.lean#L40) · [第 24 条 · 主语或事项与履行记录](条文补录14803.lean#L12) · [第 25 条 · 适应关系核对](条文补录2701.lean#L51) · [第 26 条 · 禁止行为](条文补录001.lean#L268) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 28 条 · 并列行为核对](条文补录2301.lean#L68) · [第 29 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 31 条 · 标准规范核对](条文补录1401.lean#L91) · [第 32 条 · 制定编制主体](条文补录2201.lean#L38) · [第 33 条 · 同一义务下的连续要求记录](条文补录14801.lean#L11) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 35 条 · 罚款区间](条文补录001.lean#L292) · [第 36 条 · 罚款区间](数值规则.lean#L68) · [第 37 条 · 处罚条件及认定核对](条文补录14401.lean#L11) · [第 38 条 · 处罚条件及认定核对](条文补录14401.lean#L29) · [第 39 条 · 同版引条前件](条文补录10201.lean#L12) · [第 40 条 · 处理依据转引核对](条文补录14802.lean#L11) · [第 42 条 · 施行日](条文补录14402.lean#L14) |
-| [广安市文明行为促进条例](原文/广安市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701855cd4c76e3919) | 42 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L136) · [第 3 条 · 符合关系核对](条文补录2701.lean#L64) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 7 条 · 周期办理](条文补录1201.lean#L65) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 25 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 26 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 28 条 · 加强工作](条文补录1701.lean#L51) · [第 29 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 30 条 · 主体许可行为](条文补录901.lean#L51) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 32 条 · 办理程度核对](条文补录2501.lean#L91) · [第 33 条 · 鼓励事项](条文补录1501.lean#L40) · [第 34 条 · 分句条件义务](条文补录601.lean#L53) · [第 35 条 · 适用语境与行使权利](条文补录14403.lean#L11) · [第 37 条 · 鼓励事项](条文补录1501.lean#L54) · [第 39 条 · 处罚条件及认定核对](条文补录14401.lean#L47) · [第 41 条 · 完整前件与指定办理分支](条文补录13201.lean#L11) · [第 42 条 · 施行日](条文补录14402.lean#L28) |
 | [广安市海绵城市建设管理条例](原文/广安市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ca56239e05648) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 4 条 · 统筹推进职责核对](条文补录2801.lean#L13) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 7 条 · 及时办理](条文补录1201.lean#L78) · [第 8 条 · 并列义务](条文补录401.lean#L197) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 10 条 · 规定要求核对](条文补录1401.lean#L104) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 12 条 · 层级履行核对](条文补录4701.lean#L28) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 14 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 16 条 · 义务](行为规范001.lean#L91) · [第 17 条 · 条件禁令分支核对](条文补录3701.lean#L26) · [第 18 条 · 决定审批主体](条文补录2201.lean#L51) · [第 19 条 · 分项义务](条文补录301.lean#L153) · [第 20 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 21 条 · 分句条件义务](条文补录601.lean#L66) · [第 22 条 · 登记备案要求](条文补录2401.lean#L24) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 24 条 · 层级履行核对](条文补录4701.lean#L43) · [第 25 条 · 并列两项任务](条文补录1101.lean#L65) · [第 26 条 · 并列两项任务](条文补录1101.lean#L78) · [第 27 条 · 会同办理](条文补录1201.lean#L91) · [第 28 条 · 追责前提及认定核对](条文补录13701.lean#L11) · [第 29 条 · 罚款区间](数值规则.lean#L88) · [第 30 条 · 法律法规转致](条文补录1001.lean#L78) · [第 31 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L317) |
 | [广安市红色资源保护传承条例](原文/广安市红色资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194064b66241e79) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 层级职责核对](条文补录4701.lean#L58) · [第 6 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 7 条 · 直接负责事项](条文补录801.lean#L56) · [第 8 条 · 登记备案要求](条文补录2401.lean#L37) · [第 9 条 · 条件义务](条文补录401.lean#L210) · [第 10 条 · 条件义务](条文补录401.lean#L223) · [第 11 条 · 数量下限](条文补录101.lean#L180) · [第 12 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 14 条 · 阶段义务](条文补录501.lean#L41) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 20 条 · 并列原则核对](条文补录1401.lean#L117) · [第 21 条 · 加强工作](条文补录1701.lean#L64) · [第 22 条 · 层级履行核对](条文补录4701.lean#L73) · [第 23 条 · 加强工作](条文补录1701.lean#L77) · [第 24 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 26 条 · 层级履行核对](条文补录4701.lean#L88) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 28 条 · 结合情形核对](条文补录2701.lean#L90) · [第 29 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 30 条 · 加强工作](条文补录1701.lean#L90) · [第 31 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 32 条 · 加强工作](条文补录1701.lean#L103) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 34 条 · 施行日](条文补录001.lean#L330) |
 | [广安市西溪河岸线保护条例](原文/广安市西溪河岸线保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e7ac344017e8f28848d0088) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 数量下限](条文补录101.lean#L196) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 层级职责核对](条文补录4701.lean#L103) · [第 6 条 · 分项义务](条文补录301.lean#L174) · [第 7 条 · 鼓励事项](条文补录1501.lean#L68) · [第 8 条 · 明示途径核对](条文补录2701.lean#L103) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 10 条 · 义务](行为规范001.lean#L98) · [第 11 条 · 清单义务适用](条文补录2001.lean#L13) · [第 12 条 · 条件义务](条文补录401.lean#L236) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 14 条 · 禁止行为](条文补录001.lean#L343) · [第 15 条 · 规划方案核对](条文补录1401.lean#L130) · [第 16 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 21 条 · 日数余量](条文补录001.lean#L366) · [第 22 条 · 层级职责核对](条文补录4701.lean#L118) · [第 23 条 · 义务与禁止](条文补录601.lean#L92) · [第 24 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 25 条 · 义务](行为规范001.lean#L102) · [第 26 条 · 义务](行为规范001.lean#L106) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 28 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 29 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 30 条 · 罚款区间](条文补录001.lean#L379) · [第 31 条 · 罚款区间](数值规则.lean#L102) · [第 33 条 · 施行日](条文补录14201.lean#L56) |

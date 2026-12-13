@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **408 条**，0 件条数待核。已开始 11 件，含 387 条规则和 11 条施行日。
+候选 **11 件**。其中 11 件合计 **408 条**，0 件条数待核。已开始 11 件，含 397 条规则和 11 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -387,6 +387,262 @@ example : article42Commenced 2018 6 30 = false := by decide
 
 </details>
 
+### [德阳市大气污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13e79250e3a48)
+
+索引公布日 2026-08-05，施行日 2026-08-15。
+
+> 第十二条　经济和信息化、公安、自然资源、生态环境、住房城乡建设、城市管理、交通运输、水利等部门在各自职责范围内对扬尘污染防治实施监督管理，具体办法由市人民政府组织制定。
+
+[第 12 条 · 扬尘防治监督管理的部门分工 · 查看 Lean 形式化](德阳市大气污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 扬尘防治监督管理的部门分工。所列部门在各自职责范围内实施监督管理，具体办法由市人民政府组织制定。 -/
+def dustOversight (listedDepartment withinRemit : Bool) : Bool :=
+  listedDepartment && withinRemit
+
+theorem dustOversight_iff (listedDepartment withinRemit : Bool) :
+    dustOversight listedDepartment withinRemit = true ↔ listedDepartment = true ∧ withinRemit = true := by
+  simp [dustOversight, Bool.and_eq_true]
+
+example : dustOversight true true = true := by decide
+example : dustOversight true false = false := by decide
+```
+
+</details>
+
+> 第二十条　机动车应当按照规定进行排放检验，排放检验不合格的，公安机关交通管理部门不予办理登记。
+
+[第 20 条 · 排放检验不合格的机动车登记 · 查看 Lean 形式化](德阳市大气污染防治条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 排放检验不合格的机动车登记。机动车应按规定进行排放检验，排放检验不合格的，公安机关交通管理部门不予办理登记。 -/
+def refuseVehicleRegistration (motorVehicle failedInspection : Bool) : Bool :=
+  motorVehicle && failedInspection
+
+theorem refuseVehicleRegistration_iff (motorVehicle failedInspection : Bool) :
+    refuseVehicleRegistration motorVehicle failedInspection = true ↔ motorVehicle = true ∧ failedInspection = true := by
+  simp [refuseVehicleRegistration, Bool.and_eq_true]
+
+example : refuseVehicleRegistration true true = true := by decide
+example : refuseVehicleRegistration true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　鼓励对秸秆、落叶等进行肥料化、饲料化、能源化、工业原料化、食用菌基料化等综合利用，推广先进适用技术，建设收储运体系，加大对秸秆还田、收集一体化农业机械的财政补贴力度。
+> 任何单位和个人不得在市、县（市、区）人民政府禁止的区域或者时段内燃放烟花爆竹、露天烧烤食品；禁止在人口集中地区、机场周围、交通干线附近以及省级以上人民政府划定的其他区域和规定的时段露天焚烧秸秆、落叶等产生烟尘污染的物质。
+> 禁止在城区范围、人口集中地区和其他依法需要特殊保护的区域焚烧沥青、油毡、橡胶、塑料、皮革、垃圾等产生有毒有害烟尘和恶臭的物质。
+
+[第 34 条 · 政府禁止区域或时段的露天食品烧烤 · 查看 Lean 形式化](德阳市大气污染防治条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府禁止区域或时段的露天食品烧烤。任何单位和个人不得在市、县（市、区）人民政府禁止的区域或者时段内露天烧烤食品。 -/
+def outdoorFoodBarbecueProhibited (outdoorFoodBarbecue inProhibitedArea inProhibitedPeriod : Bool) : Bool :=
+  outdoorFoodBarbecue && (inProhibitedArea || inProhibitedPeriod)
+
+theorem outdoorFoodBarbecueProhibited_iff (outdoorFoodBarbecue inProhibitedArea inProhibitedPeriod : Bool) :
+    outdoorFoodBarbecueProhibited outdoorFoodBarbecue inProhibitedArea inProhibitedPeriod = true ↔ outdoorFoodBarbecue = true ∧ (inProhibitedArea = true ∨ inProhibitedPeriod = true) := by
+  simp [outdoorFoodBarbecueProhibited, Bool.and_eq_true, Bool.or_eq_true]
+
+example : outdoorFoodBarbecueProhibited true true true = true := by decide
+example : outdoorFoodBarbecueProhibited false true true = false := by decide
+```
+
+</details>
+
+> 第三十八条　市和区（市、县）人民政府应当依据重污染天气的预警等级及时启动应急预案，按照预警级别可以采取下列应急措施：
+> （一）责令有关企业停产或者限产；
+> （二）限制部分机动车行驶；
+> （三）禁止燃放烟花爆竹；
+> （四）停止工地土石方作业、建筑物拆除施工；
+> （五）停止露天烧烤；
+> （六）停止幼儿园和学校组织的户外活动或者教学活动，停止养老院、福利院组织的户外活动；
+> （七）停止组织露天体育比赛活动以及其他露天举办的群体性活动；
+> （八）组织开展人工影响天气作业等应急措施；
+> （九）增加城市道路机械化清扫和冲洗频次；
+> （十）停止使用施工现场部分非道路移动机械；
+> （十一）停止在房屋建设、房屋修缮、大型商业建筑装修、防水作业、外立面改造作业和道路画线、道路沥青铺设、管道以及栏杆喷涂作业中使用有机溶剂；
+> （十二）停止在汽车维修喷涂作业中使用有机溶剂；
+> （十三）法律法规规定的其他应急措施。
+
+[第 38 条 · 重污染天气应急预案启动 · 查看 Lean 形式化](德阳市大气污染防治条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重污染天气应急预案启动。市和区（市、县）人民政府应当依据重污染天气的预警等级及时启动应急预案。 -/
+def activateWeatherResponse (coveredGovernment heavyPollutionAlertLevelSet : Bool) : Bool :=
+  coveredGovernment && heavyPollutionAlertLevelSet
+
+theorem activateWeatherResponse_iff (coveredGovernment heavyPollutionAlertLevelSet : Bool) :
+    activateWeatherResponse coveredGovernment heavyPollutionAlertLevelSet = true ↔ coveredGovernment = true ∧ heavyPollutionAlertLevelSet = true := by
+  simp [activateWeatherResponse, Bool.and_eq_true]
+
+example : activateWeatherResponse true true = true := by decide
+example : activateWeatherResponse true false = false := by decide
+```
+
+</details>
+
+> 第四十条　本市应当与成都市、眉山市、资阳市建立下列大气污染联合防治制度机制：
+> （一）联席会议制度。定期召开联席会议，落实国家以及四川省大气污染联防联控要求，共同执行会议决定，协调推进区域内大气污染防治相关重点工作；
+> （二）大气环境监测机制。完善区域大气环境综合观测网，构建区域大气监测多源大数据综合诊断分析系统以及技术方法体系；
+> （三）联合执法工作机制。在秸秆焚烧等领域以及夏季臭氧防控、冬季污染防治攻坚重点时段，开展跨区域联合巡查执法；
+> （四）重污染天气联合应对机制。在重污染天气时段以及国家举办重大活动期间，同步实施污染物减排措施；
+> （五）大气污染防治资源共享机制。
+> 加强科研合作与技术培训，组织开展联合调研和科研工作，推动大气污染防治技术成果共享。
+
+[第 40 条 · 德阳与成都、眉山、资阳的重污染天气联合应对 · 查看 Lean 形式化](德阳市大气污染防治条例.lean#L86)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 德阳与成都、眉山、资阳的重污染天气联合应对。在重污染天气时段以及国家举办重大活动期间，四市同步实施污染物减排措施。 -/
+def coordinateEmissionReduction (underFourCityMechanism heavyPollutionPeriod nationalMajorEvent : Bool) : Bool :=
+  underFourCityMechanism && (heavyPollutionPeriod || nationalMajorEvent)
+
+theorem coordinateEmissionReduction_iff (underFourCityMechanism heavyPollutionPeriod nationalMajorEvent : Bool) :
+    coordinateEmissionReduction underFourCityMechanism heavyPollutionPeriod nationalMajorEvent = true ↔ underFourCityMechanism = true ∧ (heavyPollutionPeriod = true ∨ nationalMajorEvent = true) := by
+  simp [coordinateEmissionReduction, Bool.and_eq_true, Bool.or_eq_true]
+
+example : coordinateEmissionReduction true true true = true := by decide
+example : coordinateEmissionReduction false true true = false := by decide
+```
+
+</details>
+
+### [德阳市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e93f9f743a4)
+
+索引公布日 2026-08-05，施行日 2026-08-15。
+
+> 第二十四条　倡导和鼓励下列行为：
+> （一）见义勇为；
+> （二）紧急救助；
+> （三）志愿服务；
+> （四）慈善公益；
+> （五）无偿献血，依法捐献造血干细胞、人体器官（组织）、遗体；
+> （六）弘扬德孝文化，培育和传承良好家训家风；
+> （七）社会互助，拥军优属，关爱特殊群体；
+> （八）低碳生活，绿色出行；
+> （九）文明节俭办理婚丧祭贺等事宜；
+> （十）其他有益于促进社会文明的行为。
+
+[第 24 条 · 条文明列倡导与鼓励的志愿服务和低碳绿色行为 · 查看 Lean 形式化](德阳市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条文明列倡导与鼓励的志愿服务和低碳绿色行为。条文明确将志愿服务、低碳生活和绿色出行列入倡导和鼓励的行为。 -/
+inductive SelectedConduct where
+  | volunteering
+  | lowCarbonLiving
+  | greenTravel
+  | unrelated
+  deriving DecidableEq
+
+def expresslyEncouraged : SelectedConduct → Bool
+  | .volunteering | .lowCarbonLiving | .greenTravel => true
+  | .unrelated => false
+
+theorem volunteeringEncouraged : expresslyEncouraged .volunteering = true := rfl
+
+example : expresslyEncouraged .greenTravel = true := rfl
+example : expresslyEncouraged .unrelated = false := rfl
+```
+
+</details>
+
+> 第四十一条　违反本条例实施不文明行为应当受到行政处罚、当事人拒不改正或者多次违反的，有关行政执法部门依法从重处罚。
+
+[第 41 条 · 不文明行为行政处罚的从重条件 · 查看 Lean 形式化](德阳市文明行为促进条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 不文明行为行政处罚的从重条件。违反条例实施的不文明行为应当受到行政处罚，且当事人拒不改正或多次违反的，执法部门依法从重处罚。 -/
+def aggravateCivilityPenalty (punishableViolation refusesCorrection repeatedViolation : Bool) : Bool :=
+  punishableViolation && (refusesCorrection || repeatedViolation)
+
+theorem aggravateCivilityPenalty_iff (punishableViolation refusesCorrection repeatedViolation : Bool) :
+    aggravateCivilityPenalty punishableViolation refusesCorrection repeatedViolation = true ↔ punishableViolation = true ∧ (refusesCorrection = true ∨ repeatedViolation = true) := by
+  simp [aggravateCivilityPenalty, Bool.and_eq_true, Bool.or_eq_true]
+
+example : aggravateCivilityPenalty true true true = true := by decide
+example : aggravateCivilityPenalty false true true = false := by decide
+```
+
+</details>
+
+### [德阳市海绵城市建设管理条例](https://flk.npc.gov.cn/detail?id=ff8081818793dad60187bc7607120bf5)
+
+索引公布日 2023-04-04，施行日 2023-05-01。
+
+> 第二十五条　建设、设计、施工图审查、施工、监理、工程质量检测、运营维护等单位有违反本条例规定行为的，依照《中华人民共和国城乡规划法》《中华人民共和国建筑法》《中华人民共和国防洪法》和国务院《建设工程质量管理条例》等法律法规的规定追究法律责任，并由住房城乡建设主管部门依照国家规定记入建筑市场信用监管系统。
+
+[第 25 条 · 建筑市场信用监管系统记载 · 查看 Lean 形式化](德阳市海绵城市建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建筑市场信用监管系统记载。条例所列单位有违反条例规定的行为，由住房城乡建设主管部门依国家规定记入建筑市场信用监管系统。 -/
+def recordConstructionCreditViolation (coveredEntity violatesOrdinance : Bool) : Bool :=
+  coveredEntity && violatesOrdinance
+
+theorem recordConstructionCreditViolation_iff (coveredEntity violatesOrdinance : Bool) :
+    recordConstructionCreditViolation coveredEntity violatesOrdinance = true ↔ coveredEntity = true ∧ violatesOrdinance = true := by
+  simp [recordConstructionCreditViolation, Bool.and_eq_true]
+
+example : recordConstructionCreditViolation true true = true := by decide
+example : recordConstructionCreditViolation true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　本条例相关用语的含义：
+> （一）雨水年径流总量控制率，是指通过自然与人工强化的渗透、蓄滞、净化等方式控制城市建设下垫面的降雨径流，得到控制的年均降雨量与年均降雨总量的比值。
+> （二）海绵城市设施，是指采用自然或者人工模拟自然生态系统控制城市雨水径流的设施，包括城市水系，包括且不限于建筑与小区、道路与广场、停车场、公园绿地、排水设施中的下列设施：
+> 1.透水铺装、绿地屋顶、下沉式绿地、生物滞留设施（雨水花园、生物滞留池等）、渗透塘、渗井等蓄滞渗透设施；
+> 2.湿塘、蓄水池、雨水罐等集蓄利用设施；
+> 3.调节塘、调节池等调节设施；
+> 4.植草沟、渗管、渗渠等转输设施；
+> 5.植被缓冲带、初期雨水弃流设施、人工土壤渗滤、雨水湿地等净化设施。
+> （三）非常规水资源，是指除地表水、地下水资源以外，雨水、再生水等经过处理后可以再生利用的水源。
+
+[第 27 条 · 非常规水资源定义 · 查看 Lean 形式化](德阳市海绵城市建设管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非常规水资源定义。非常规水资源是指地表水和地下水资源以外、经过处理后可以再生利用的水源。 -/
+def unconventionalWater (surface groundwater reusableAfterTreatment : Bool) : Bool :=
+  !surface && !groundwater && reusableAfterTreatment
+
+theorem unconventionalWater_iff (surface groundwater reusableAfterTreatment : Bool) :
+    unconventionalWater surface groundwater reusableAfterTreatment = true ↔
+      surface = false ∧ groundwater = false ∧ reusableAfterTreatment = true := by
+  cases surface <;> cases groundwater <;> cases reusableAfterTreatment <;> decide
+
+example : unconventionalWater false false true = true := by decide
+example : unconventionalWater false true true = false := by decide
+```
+
+</details>
+
 ### [德阳市物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01940646ce42216e)
 
 索引公布日 2024-12-10，施行日 2025-03-01。
@@ -408,6 +664,34 @@ theorem ownersAndOwnerOrganizationsBothParticipate : rule4 true true true true t
 
 example : rule4 true true true true true true = true := by decide
 example : rule4 true true true true false true = false := by decide
+```
+
+</details>
+
+### [德阳市社区治理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a24a6af02564d)
+
+索引公布日 2025-10-21，施行日 2025-12-01。
+
+> 第十四条　市、县（市、区）人民政府应当推进社会治安综合治理中心规范化建设，完善社会治安风险防控体系，推动治安防控力量下沉，建设平安和谐社区。
+> 发挥社区工作者、人民调解员和志愿者作用，引入社会工作者、法律工作者和心理咨询师等专业力量，预防和化解家庭、邻里、物业等矛盾纠纷。
+> 依托12345政务服务便民热线，完善民生呼叫响应机制，推进居民合理诉求和社区治理共性问题及时有效解决。
+
+[第 14 条 · 依托12345热线的民生呼叫响应 · 查看 Lean 形式化](德阳市社区治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依托12345热线的民生呼叫响应。依托12345政务服务便民热线完善民生呼叫响应机制，推进居民合理诉求和社区治理共性问题及时有效解决。 -/
+def hotlineResolutionTarget (via12345 reasonableResidentRequest sharedGovernanceProblem : Bool) : Bool :=
+  via12345 && (reasonableResidentRequest || sharedGovernanceProblem)
+
+theorem hotlineResolutionTarget_iff (via12345 reasonableResidentRequest sharedGovernanceProblem : Bool) :
+    hotlineResolutionTarget via12345 reasonableResidentRequest sharedGovernanceProblem = true ↔ via12345 = true ∧ (reasonableResidentRequest = true ∨ sharedGovernanceProblem = true) := by
+  simp [hotlineResolutionTarget, Bool.and_eq_true, Bool.or_eq_true]
+
+example : hotlineResolutionTarget true true true = true := by decide
+example : hotlineResolutionTarget false true true = false := by decide
 ```
 
 </details>
@@ -447,10 +731,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [德阳市优化营商环境条例](原文/德阳市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2687ea352f7b) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 5 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L16) · [8](德阳市优化营商环境条例.lean#L11) · [第 9 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [第 10 条 · 可选办理方式](条文补录3101.lean#L82) · [第 11 条 · 并列两项任务](条文补录1101.lean#L13) · [第 12 条 · 义务](行为规范001.lean#L20) · [第 13 条 · 并列两项任务](条文补录1101.lean#L26) · [第 14 条 · 义务](行为规范001.lean#L24) · [第 15 条 · 义务](行为规范001.lean#L28) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [17](德阳市优化营商环境条例.lean#L24) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 20 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 22 条 · 并列三项任务](条文补录1101.lean#L39) · [第 23 条 · 义务与禁止](条文补录601.lean#L14) · [第 24 条 · 并列四项任务](条文补录1101.lean#L52) · [第 25 条 · 并列两项任务](条文补录1101.lean#L65) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 27 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 28 条 · 义务](行为规范001.lean#L32) · [第 29 条 · 加强工作](条文补录1701.lean#L25) · [第 30 条 · 条件许可行为](条文补录901.lean#L38) · [第 31 条 · 健全或完善事项](条文补录1601.lean#L12) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 33 条 · 义务](行为规范001.lean#L36) · [第 34 条 · 并列义务](条文补录401.lean#L93) · [第 35 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 36 条 · 条件权利行使](条文补录901.lean#L51) · [37](德阳市优化营商环境条例.lean#L38) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L13) · [39](德阳市优化营商环境条例.lean#L51) · [第 40 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 41 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 42 条 · 及时办理](条文补录1201.lean#L39) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L13) · [45](德阳市优化营商环境条例.lean#L65) · [46](德阳市优化营商环境条例.lean#L85) · [47](德阳市优化营商环境条例.lean#L101) · [第 48 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 49 条 · 责任转致核对](条文补录3301.lean#L12) · [第 50 条 · 限期指令核对](条文补录2601.lean#L12) · [51](德阳市优化营商环境条例.lean#L119) · [第 52 条 · 施行日](条文补录001.lean#L43) |
 | [德阳市华强沟水库饮用水水源保护条例](原文/德阳市华强沟水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0424d77620cac) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](德阳市华强沟水库饮用水水源保护条例.lean#L11) · [第 3 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 并列两项任务](条文补录1101.lean#L78) · [第 7 条 · 义务](行为规范001.lean#L43) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 9 条 · 分项义务](条文补录301.lean#L30) · [第 10 条 · 义务](行为规范001.lean#L47) · [第 11 条 · 义务](行为规范001.lean#L51) · [第 12 条 · 义务](行为规范001.lean#L55) · [第 13 条 · 条件义务](条文补录401.lean#L106) · [第 14 条 · 法律法规转致](条文补录1001.lean#L13) · [第 15 条 · 罚款区间](条文补录001.lean#L56) · [第 16 条 · 罚款区间](条文补录001.lean#L69) · [第 17 条 · 罚款区间](数值规则.lean#L11) · [第 18 条 · 罚款区间](条文补录001.lean#L82) · [第 19 条 · 任一情形](条文补录001.lean#L95) · [第 20 条 · 施行日](条文补录14201.lean#L31) |
 | [德阳市城市管理条例](原文/德阳市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0424d76ff5257) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [3](德阳市城市管理条例.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L26) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 8 条 · 规划方案核对](条文补录1401.lean#L13) · [第 9 条 · 加强工作](条文补录1701.lean#L51) · [第 10 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 11 条 · 普遍禁止](条文补录701.lean#L14) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [13](德阳市城市管理条例.lean#L24) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L26) · [15](德阳市城市管理条例.lean#L42) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 17 条 · 两项禁止](条文补录601.lean#L40) · [第 18 条 · 禁止](行为规范001.lean#L62) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 20 条 · 禁止行为](条文补录001.lean#L115) · [21](德阳市城市管理条例.lean#L57) · [第 22 条 · 鼓励事项](条文补录1501.lean#L12) · [第 23 条 · 禁止行为](条文补录001.lean#L133) · [第 24 条 · 并列四项任务](条文补录1101.lean#L91) · [第 25 条 · 义务](行为规范001.lean#L66) · [第 26 条 · 当时授权分支核对](条文补录3701.lean#L40) · [第 27 条 · 工作日数余量](条文补录001.lean#L151) · [第 28 条 · 义务](行为规范001.lean#L70) · [第 29 条 · 期限余量](数值规则.lean#L24) · [第 30 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 32 条 · 罚款区间](条文补录001.lean#L165) · [第 33 条 · 责令事项核对](条文补录2601.lean#L26) · [第 34 条 · 罚款区间](条文补录001.lean#L178) · [第 35 条 · 罚款区间](条文补录001.lean#L193) · [第 36 条 · 罚款区间](条文补录001.lean#L207) · [第 37 条 · 罚款区间](条文补录001.lean#L222) · [第 38 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 39 条 · 罚款区间](条文补录001.lean#L235) · [40](德阳市城市管理条例.lean#L74) · [第 41 条 · 可选行为逐份记录核对](条文补录9101.lean#L12) · [42](德阳市城市管理条例.lean#L89) |
+| [德阳市大气污染防治条例](原文/德阳市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13e79250e3a48) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L48) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 并列三项任务](条文补录1101.lean#L104) · [第 6 条 · 组织实施主体](条文补录2201.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L77) · [第 8 条 · 义务](行为规范001.lean#L81) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 11 条 · 报批后两项程序核对](条文补录4501.lean#L25) · [12](德阳市大气污染防治条例.lean#L11) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 14 条 · 直接负责事项](条文补录801.lean#L41) · [第 15 条 · 登记备案要求](条文补录2401.lean#L50) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 17 条 · 义务](行为规范001.lean#L85) · [第 18 条 · 条件义务](条文补录401.lean#L119) · [第 19 条 · 鼓励事项](条文补录1501.lean#L26) · [20](德阳市大气污染防治条例.lean#L26) · [第 21 条 · 条件义务](条文补录401.lean#L132) · [第 22 条 · 许可条件与依据](条文补录2101.lean#L38) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 24 条 · 义务](行为规范001.lean#L89) · [第 25 条 · 并列行为核对](条文补录2301.lean#L82) · [第 26 条 · 阶段义务](条文补录501.lean#L41) · [第 27 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 28 条 · 条件义务](条文补录401.lean#L145) · [第 29 条 · 分句条件义务](条文补录601.lean#L53) · [第 30 条 · 阶段义务](条文补录501.lean#L54) · [第 31 条 · 条件下的义务与禁止](条文补录601.lean#L66) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 33 条 · 及时办理](条文补录1201.lean#L52) · [34](德阳市大气污染防治条例.lean#L41) · [第 35 条 · 条件义务](条文补录401.lean#L158) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 37 条 · 义务与禁止](条文补录601.lean#L79) · [38](德阳市大气污染防治条例.lean#L58) · [第 39 条 · 加强工作力度核对](条文补录2801.lean#L52) · [40](德阳市大气污染防治条例.lean#L86) · [第 41 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 43 条 · 责任转致核对](条文补录3301.lean#L26) · [第 44 条 · 罚款区间](数值规则.lean#L38) · [第 45 条 · 罚款区间](条文补录001.lean#L248) · [第 46 条 · 罚款区间](条文补录001.lean#L262) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 48 条 · 施行日](条文补录14402.lean#L14) |
+| [德阳市文明行为促进条例](原文/德阳市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e93f9f743a4) | 44 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 7 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L103) · [第 9 条 · 义务](行为规范001.lean#L107) · [第 10 条 · 义务](行为规范001.lean#L111) · [第 11 条 · 义务](行为规范001.lean#L115) · [第 12 条 · 义务](行为规范001.lean#L119) · [第 13 条 · 义务](行为规范001.lean#L123) · [第 14 条 · 加强工作](条文补录1701.lean#L77) · [第 15 条 · 分项义务](条文补录301.lean#L83) · [第 16 条 · 分项义务](条文补录301.lean#L106) · [第 17 条 · 分项义务](条文补录301.lean#L127) · [第 18 条 · 分项义务](条文补录301.lean#L148) · [第 19 条 · 分项义务](条文补录301.lean#L170) · [第 20 条 · 分项义务](条文补录301.lean#L192) · [第 21 条 · 分项义务](条文补录301.lean#L213) · [第 22 条 · 分项义务](条文补录301.lean#L233) · [第 23 条 · 分项义务](条文补录301.lean#L252) · [24](德阳市文明行为促进条例.lean#L11) · [第 25 条 · 层级履行核对](条文补录4701.lean#L43) · [第 26 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 27 条 · 阶段义务](条文补录501.lean#L67) · [第 28 条 · 条件许可行为](条文补录901.lean#L64) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 31 条 · 并列四项任务](条文补录1101.lean#L117) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 33 条 · 义务](行为规范001.lean#L127) · [第 34 条 · 加强工作](条文补录1701.lean#L90) · [第 35 条 · 层级履行核对](条文补录4701.lean#L58) · [第 36 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 37 条 · 鼓励事项](条文补录1501.lean#L40) · [第 38 条 · 鼓励事项](条文补录1501.lean#L54) · [第 39 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 40 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L11) · [41](德阳市文明行为促进条例.lean#L42) · [第 42 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 43 条 · 任一情形](条文补录001.lean#L295) · [第 44 条 · 施行日](条文补录14201.lean#L45) |
+| [德阳市海绵城市建设管理条例](原文/德阳市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793dad60187bc7607120bf5) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 8 条 · 义务](行为规范001.lean#L134) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 办理程度核对](条文补录2501.lean#L26) · [第 11 条 · 明确事项核对](条文补录3001.lean#L25) · [第 12 条 · 分句条件义务](条文补录601.lean#L105) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 15 条 · 阶段义务](条文补录501.lean#L80) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L138) · [第 19 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 20 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 21 条 · 义务](行为规范001.lean#L142) · [第 22 条 · 义务](行为规范001.lean#L146) · [第 23 条 · 将字限定与同案行为核对](条文补录8101.lean#L26) · [第 24 条 · 责任转致核对](条文补录3301.lean#L68) · [25](德阳市海绵城市建设管理条例.lean#L11) · [第 26 条 · 处理依据转引核对](条文补录14401.lean#L11) · [27](德阳市海绵城市建设管理条例.lean#L26) · [第 28 条 · 施行日](条文补录001.lean#L313) |
 | [德阳市物业管理条例](原文/德阳市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01940646ce42216e) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [4](德阳市物业管理条例.lean#L11) · [第 5 条 · 并列义务](条文补录401.lean#L171) · [第 6 条 · 分项义务](条文补录301.lean#L272) · [第 7 条 · 直接负责事项](条文补录801.lean#L101) · [第 8 条 · 分项义务](条文补录301.lean#L296) · [第 9 条 · 义务](行为规范001.lean#L153) · [第 10 条 · 条件下的义务与禁止](条文补录601.lean#L118) · [第 11 条 · 两项禁止](条文补录601.lean#L131) · [第 12 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 13 条 · 日数余量](条文补录001.lean#L326) · [第 14 条 · 数量下限](条文补录101.lean#L39) · [第 15 条 · 报告报送要求](条文补录2401.lean#L63) · [第 16 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 任一情形](条文补录001.lean#L341) · [第 18 条 · 数量上限](条文补录101.lean#L54) · [第 19 条 · 可选行为及其限定核对](条文补录7601.lean#L156) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 21 条 · 期限余量](数值规则.lean#L51) · [第 22 条 · 并列原则核对](条文补录1401.lean#L26) · [第 23 条 · 及时办理](条文补录1201.lean#L65) · [第 24 条 · 数量下限](条文补录101.lean#L67) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 26 条 · 制定编制主体](条文补录2201.lean#L25) · [第 27 条 · 制定文件](条文补录1601.lean#L90) · [第 28 条 · 制定文件](条文补录1601.lean#L103) · [第 29 条 · 罚款区间](条文补录001.lean#L358) · [第 30 条 · 施行日](条文补录001.lean#L373) |
-| [德阳市大气污染防治条例](原文/德阳市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13e79250e3a48) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L48) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 并列三项任务](条文补录1101.lean#L104) · [第 6 条 · 组织实施主体](条文补录2201.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L77) · [第 8 条 · 义务](行为规范001.lean#L81) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 11 条 · 报批后两项程序核对](条文补录4501.lean#L25) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 14 条 · 直接负责事项](条文补录801.lean#L41) · [第 15 条 · 登记备案要求](条文补录2401.lean#L50) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 17 条 · 义务](行为规范001.lean#L85) · [第 18 条 · 条件义务](条文补录401.lean#L119) · [第 19 条 · 鼓励事项](条文补录1501.lean#L26) · [第 21 条 · 条件义务](条文补录401.lean#L132) · [第 22 条 · 许可条件与依据](条文补录2101.lean#L38) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 24 条 · 义务](行为规范001.lean#L89) · [第 25 条 · 并列行为核对](条文补录2301.lean#L82) · [第 26 条 · 阶段义务](条文补录501.lean#L41) · [第 27 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 28 条 · 条件义务](条文补录401.lean#L145) · [第 29 条 · 分句条件义务](条文补录601.lean#L53) · [第 30 条 · 阶段义务](条文补录501.lean#L54) · [第 31 条 · 条件下的义务与禁止](条文补录601.lean#L66) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 33 条 · 及时办理](条文补录1201.lean#L52) · [第 35 条 · 条件义务](条文补录401.lean#L158) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 37 条 · 义务与禁止](条文补录601.lean#L79) · [第 39 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 41 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 43 条 · 责任转致核对](条文补录3301.lean#L26) · [第 44 条 · 罚款区间](数值规则.lean#L38) · [第 45 条 · 罚款区间](条文补录001.lean#L248) · [第 46 条 · 罚款区间](条文补录001.lean#L262) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 48 条 · 施行日](条文补录14402.lean#L14) |
+| [德阳市社区治理条例](原文/德阳市社区治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a24a6af02564d) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列两项任务](条文补录1101.lean#L130) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 组织活动](条文补录1701.lean#L103) · [第 6 条 · 并列六项任务](条文补录1101.lean#L143) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 8 条 · 并列两项任务](条文补录1101.lean#L156) · [第 9 条 · 并列两项任务](条文补录1101.lean#L169) · [第 10 条 · 并列两项任务](条文补录1101.lean#L182) · [第 11 条 · 协助职责核对](条文补录2801.lean#L65) · [第 12 条 · 并列四项任务](条文补录1101.lean#L195) · [第 13 条 · 并列义务](条文补录401.lean#L184) · [14](德阳市社区治理条例.lean#L11) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 17 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 18 条 · 鼓励事项](条文补录1501.lean#L82) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 20 条 · 法律法规转致](条文补录1001.lean#L52) · [第 21 条 · 可选参照与事项核对](条文补录8501.lean#L67) · [第 22 条 · 施行日](条文补录001.lean#L386) |
 | [德阳市孝文化资源保护传承条例](原文/德阳市孝文化资源保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a153993e893a5d) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L40) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 4 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 义务](行为规范001.lean#L96) · [第 7 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 8 条 · 层级职责核对](条文补录4701.lean#L13) · [第 9 条 · 直接负责事项](条文补录801.lean#L71) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 11 条 · 层级履行核对](条文补录4701.lean#L28) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 13 条 · 分项禁止](条文补录301.lean#L64) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 15 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 16 条 · 结合情形核对](条文补录2701.lean#L38) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 18 条 · 加强工作](条文补录1701.lean#L64) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 20 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 21 条 · 责任转致核对](条文补录3301.lean#L54) · [第 22 条 · 罚款区间](条文补录001.lean#L280) · [第 23 条 · 完整前件与指定办理分支](条文补录13201.lean#L11) · [24](施行日期.lean#L1) |
-| [德阳市文明行为促进条例](原文/德阳市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e93f9f743a4) | 44 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 7 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L103) · [第 9 条 · 义务](行为规范001.lean#L107) · [第 10 条 · 义务](行为规范001.lean#L111) · [第 11 条 · 义务](行为规范001.lean#L115) · [第 12 条 · 义务](行为规范001.lean#L119) · [第 13 条 · 义务](行为规范001.lean#L123) · [第 14 条 · 加强工作](条文补录1701.lean#L77) · [第 15 条 · 分项义务](条文补录301.lean#L83) · [第 16 条 · 分项义务](条文补录301.lean#L106) · [第 17 条 · 分项义务](条文补录301.lean#L127) · [第 18 条 · 分项义务](条文补录301.lean#L148) · [第 19 条 · 分项义务](条文补录301.lean#L170) · [第 20 条 · 分项义务](条文补录301.lean#L192) · [第 21 条 · 分项义务](条文补录301.lean#L213) · [第 22 条 · 分项义务](条文补录301.lean#L233) · [第 23 条 · 分项义务](条文补录301.lean#L252) · [第 25 条 · 层级履行核对](条文补录4701.lean#L43) · [第 26 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 27 条 · 阶段义务](条文补录501.lean#L67) · [第 28 条 · 条件许可行为](条文补录901.lean#L64) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 31 条 · 并列四项任务](条文补录1101.lean#L117) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 33 条 · 义务](行为规范001.lean#L127) · [第 34 条 · 加强工作](条文补录1701.lean#L90) · [第 35 条 · 层级履行核对](条文补录4701.lean#L58) · [第 36 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 37 条 · 鼓励事项](条文补录1501.lean#L40) · [第 38 条 · 鼓励事项](条文补录1501.lean#L54) · [第 39 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 40 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L11) · [第 42 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 43 条 · 任一情形](条文补录001.lean#L295) · [第 44 条 · 施行日](条文补录14201.lean#L45) |
-| [德阳市海绵城市建设管理条例](原文/德阳市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818793dad60187bc7607120bf5) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 8 条 · 义务](行为规范001.lean#L134) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 办理程度核对](条文补录2501.lean#L26) · [第 11 条 · 明确事项核对](条文补录3001.lean#L25) · [第 12 条 · 分句条件义务](条文补录601.lean#L105) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 15 条 · 阶段义务](条文补录501.lean#L80) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L138) · [第 19 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 20 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 21 条 · 义务](行为规范001.lean#L142) · [第 22 条 · 义务](行为规范001.lean#L146) · [第 23 条 · 将字限定与同案行为核对](条文补录8101.lean#L26) · [第 24 条 · 责任转致核对](条文补录3301.lean#L68) · [第 26 条 · 处理依据转引核对](条文补录14401.lean#L11) · [第 28 条 · 施行日](条文补录001.lean#L313) |
-| [德阳市社区治理条例](原文/德阳市社区治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a24a6af02564d) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列两项任务](条文补录1101.lean#L130) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 组织活动](条文补录1701.lean#L103) · [第 6 条 · 并列六项任务](条文补录1101.lean#L143) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 8 条 · 并列两项任务](条文补录1101.lean#L156) · [第 9 条 · 并列两项任务](条文补录1101.lean#L169) · [第 10 条 · 并列两项任务](条文补录1101.lean#L182) · [第 11 条 · 协助职责核对](条文补录2801.lean#L65) · [第 12 条 · 并列四项任务](条文补录1101.lean#L195) · [第 13 条 · 并列义务](条文补录401.lean#L184) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 17 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 18 条 · 鼓励事项](条文补录1501.lean#L82) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 20 条 · 法律法规转致](条文补录1001.lean#L52) · [第 21 条 · 可选参照与事项核对](条文补录8501.lean#L67) · [第 22 条 · 施行日](条文补录001.lean#L386) |
 | [德阳市绵竹年画保护条例](原文/德阳市绵竹年画保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e01b3ee33533a) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 4 条 · 清单义务适用](条文补录2001.lean#L13) · [第 5 条 · 加强工作](条文补录1701.lean#L116) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 8 条 · 义务](行为规范001.lean#L160) · [第 9 条 · 数量下限](条文补录101.lean#L80) · [第 10 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 11 条 · 条件义务](条文补录401.lean#L197) · [第 12 条 · 周期办理](条文补录1201.lean#L78) · [第 13 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 14 条 · 按项核对政策支持](条文补录9301.lean#L80) · [第 15 条 · 加强工作](条文补录1701.lean#L129) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 17 条 · 义务](行为规范001.lean#L164) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 19 条 · 义务](行为规范001.lean#L168) · [第 20 条 · 条件义务](条文补录401.lean#L210) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 23 条 · 法律法规转致](条文补录1001.lean#L65) · [第 24 条 · 责令事项核对](条文补录2601.lean#L40) · [第 25 条 · 罚款区间](数值规则.lean#L66) · [第 26 条 · 任一情形](条文补录001.lean#L399) · [第 27 条 · 组织实施主体](条文补录2201.lean#L38) · [第 28 条 · 施行日](条文补录14201.lean#L59) |

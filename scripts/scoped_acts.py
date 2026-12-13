@@ -397,6 +397,36 @@ def clause_select(text):
             if r:return [r[0],sub,list(map(len,r[2:]))]
 
 
+# 多分句中独立的首项行为。后文例外、择一分支及省略的主体必须回到原条核实。
+INITIAL_LABEL={m:'首项明确行为的'+v for m,v in NAMES.items()}
+INITIAL_KINDS=set(INITIAL_LABEL.values())
+KINDS.update(INITIAL_KINDS)
+INITIAL_INCOMPLETE=re.compile(r'记载的|依据$|依法$|依照$|上述$|为准$|[对与在给由是及的就为从向以或和将按把后前于]$|如下$|之日起$|条件下$|在场$|前提下$|情况下$|之上$|完成时$|可以的$|手续后$|规定时间$|根据.*要求$|按照.*(?:需要|安排|标准|分工|办法|要求|情况|程序|权限|方案|规程|计划|原则|职责|决定|特点|部署|规定)$|(?:事项|情况|期限|标准|原则|方式|情形|范围|条件|材料|职责|行为|证明|对象|义务|权利|内容)之一$')
+def initial_parse(q):
+    if not q.endswith('，'):return
+    r=clause_parse(q)
+    if not r:return
+    _,mode,context,party,op,qual,act=r
+    if not party and not context:return
+    if INITIAL_INCOMPLETE.search(act) or '，' in act or re.search('不受|以外|下列|除外|反对|不能|不再|法规另有|相比|其他条件|所需|但是|属于|作出决定的|，[（(]|依照前款|未经.*批准的',q):return
+    if re.match('依照|按照|根据|按|依据|经|在|从|自|对|于|向|由|以|采取|将|为|通过|按照|结合|报请',act) and not re.search('编制|提供|发[布给放]|签[订署]|提交|报[告送备批]|履行|办理|受理|公[布示开]|送达|支付|退还|审[议查核批]|征求|协商|作出|申报|出具|出示|处理|通[报知]|答复|登记|缴纳|考核|检查|备案|调查|保护|告知|核实|落实|赔偿|补偿|评估|处罚|移交|检[查测]|查处|实施|提[请出]|制定|组织|实行|管理|确定|批准|审定|监督|建设|报告|转交|服务|执行|开展|给予|听取|[具拥]有|征得|完善|收取|安装|依照.*执行|作出|维护|支持|保障|采取.*措施|制定|统计|宣传|设[立置]|建立|计划|同意|安排',act):return
+    if not re.search('加强|规范|参加|执行|召开|配合|完善|采取|建立|出席|设立|禁止|从事|发布|制定|组织|保护|改变|执行|调查|移送|办理|保障|确保|检查|使用|行使|要求|收取|占用|管理|签订|履行|报送|如实|登记|提交|作出|审议|报告|开展|收集|购[置买]|发放|补偿|尊重|提出|提供|告知|进行|遵守|核实|协助|保存|负责|推进|公[布示开]|鼓励|支持|推进|建设|准备|落实|宣传|缴纳|协商|监督|备[案查]|配备|受理|听取|提供|审[核查批]|设置|实行|同意|编制|审批|维护|公布|送达|行使|移交|听取|提交|坚持|记录|保存|申请|纳入|列入|通知|处理|符合|取得|清理|承担|调查|制定|征求|审查|赔偿|签署|答复|保证|制止|整改|安排|教育|优先|实施|执行|发[布给]|核定|报[告批]|委托|引导|推动|参与|标明|采用|通报|检查|查处|支付|履行|接受|说明|保持|处[理置]|退还|认可|说明|送交|撤销|参照|开发|公布|修改|限定|利用|完成|标注|评估',act):return
+    if re.search(r'^(?:将|把)',act) and not re.search('纳入|放在|列入|报送|告知|移交|送交|交给|报告|通报|提供|提交|公示|公布|公开|转送|抄送|交由|送达|退还|予以',act):return
+    if re.search(r'^采取(?:以下|如下)|^(?:通过|按照|按|依照|根据|依|以|在|对|为|由|经).*(?:方式|管理的要求|情形|情况|渠道|形式|方法|优势|中|事项|范围|资料|主要内容|的规定|保护的需要|特点|职责|情况变化|程序|的意见|分工|条件|有关标准|职责权限|水平|程度|行政区域|人员|载体|实际|批准|原则|需要|、管理|同意|，)$|^对.{1,130}的(?:监督|安全|服务|管理|检查|使用|履行|保护|建设|执行|审议|审查|实施)$|^采取(?:有效|相应|必要|有力)?措施$|临床|患者|人体器官|防治技术|药物|枪|探测装置|技术处置|调查技术|病原|危险化学|制毒|应急救援设备|警戒|技术防范|施放|除害|现场勘验|有害生物|控制设备|操作规程|医疗处置|服用|处方',act):return
+    return INITIAL_LABEL[mode],mode,context,party,op,qual,act
+
+def initial_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；;。]',x):
+        m=WORD.search(q)
+        if not m:continue
+        j=q.find('，',m.end())
+        if j<0:continue
+        part,tail=q[:j+1],q[j+1:]
+        if x.count(part)!=1 or re.match(r'或者|或由|也可选择|也可以选择|方可|才可|才能|可以选择|否则|除.*外|以便|为期',tail):continue
+        r=initial_parse(part)
+        if r:return [r[0],part,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ScopedActs
 
 /- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
@@ -409,7 +439,9 @@ open LocalLaw.ScopedActs
 
 '''
 def render_clause(tag,kind,quote):
-    if kind in CLAUSE_KINDS:
+    if kind in INITIAL_KINDS:
+        typ,mode,context,party,op,qual,act=initial_parse(quote)
+    elif kind in CLAUSE_KINDS:
         typ,mode,context,party,op,qual,act=clause_parse(quote)
     elif kind in GROUP_ACT_KINDS:
         typ,mode,context,party,op,qual,act=group_act_parse(quote)
@@ -422,10 +454,10 @@ def render_clause(tag,kind,quote):
     else:
         typ,mode,context,party,op,qual,act=admin_parse(quote) if kind in ADMIN_KINDS else parse(quote)
     assert typ==kind and (context+'，' if context else '')+party+op+qual+act+quote[-1]==quote and quote[-1] in '。；;，'
-    if kind in LEAD_KINDS|UNIT_KINDS|CLAUSE_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
+    if kind in LEAD_KINDS|UNIT_KINDS|CLAUSE_KINDS|INITIAL_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
         context=(context+'，' if context else '')+party
         party='本分句依上下文确定的适用主体'
-    if kind in UNIT_KINDS|GROUP_ACT_KINDS|CLAUSE_KINDS and not context:
+    if kind in UNIT_KINDS|GROUP_ACT_KINDS|CLAUSE_KINDS|INITIAL_KINDS and not context:
         context='本条适用范围与共同条件'
     if kind in GROUP_ACT_KINDS and not party:
         context,_,party=context.rpartition('，')
