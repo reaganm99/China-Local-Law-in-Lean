@@ -1663,6 +1663,7 @@ import LocalLaw.«吉林省».«长春市».«条文补录4401»
 import LocalLaw.«吉林省».«长春市».«条文补录4501»
 import LocalLaw.«吉林省».«长春市».«条文补录4701»
 import LocalLaw.«吉林省».«长春市».«条文补录4801»
+import LocalLaw.«吉林省».«长春市».«条文补录48102»
 import LocalLaw.«吉林省».«长春市».«条文补录4901»
 import LocalLaw.«吉林省».«长春市».«条文补录5001»
 import LocalLaw.«吉林省».«长春市».«条文补录501»

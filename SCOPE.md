@@ -24,7 +24,7 @@ python3 -B scripts/article_index.py --export /tmp/local-law-articles.jsonl
 
 快照中有 13,179 件可连续定位，共 554,904 个条号，另有 617 件未列入索引。核对天津村委会、乌鲁木齐道路照明、陕西道路交通安全和高新技术产业四份原文后，识别行首不换行空格或特殊排版符号，补回 50 个条号。另有天津防震减灾、山东地名、秦皇岛海岸线、青海供用电四份快照因多条连排只识别出第一条，均转为待核。
 
-地区统计沿用已登记模型的版本。其中《山西省人口和计划生育条例》的存档无法连续定位，手工登记版本可计 48 条。《江西省人口与计划生育条例》的存档有 67 条，手工登记版本有 51 条。两项合计使地区统计比原文索引多 32 条。不能跨版本直接套用条号。
+地区统计沿用已登记模型的版本。其中《山西省人口和计划生育条例》的存档无法连续定位，手工登记版本可计 48 条。《江西省人口与计划生育条例》的存档有 67 条，手工登记版本有 51 条。这两件合计增加 32 条。温州生态园条例的登记版另扣除 24 条，地区统计合计比原文索引多 8 条。不能跨版本直接套用条号。
 
 ## 目录快照
 
@@ -276,3 +276,51 @@ python3 -B scripts/refresh.py --verify
 ### 博尔塔拉蒙古自治州停车场条例
 
 [原文](LocalLaw/新疆维吾尔自治区/本级/原文/博尔塔拉蒙古自治州城市机动车停车场管理条例.md)载明，博尔塔拉蒙古自治州有关立法部门于 2023 年 8 月 31 日通过该条例，新疆维吾尔自治区有关立法部门于 9 月 28 日批准。原档沿用题录位置，29 个条号及统计归入[博尔塔拉蒙古自治州](LocalLaw/新疆维吾尔自治区/博尔塔拉蒙古自治州/)。生成时核对版本 ID、原文校验值和两次会议记录。
+
+## 登记版本与旧快照分开处理
+
+下列四件的逐部文件已采用与本地旧快照不同的版本。补译按登记版条次，保留原有五处登记和旧快照，不把新版条号归到旧版正文。引文中的省略号表示省去的部分，条文适用范围、外部事实和未译分支须另核。每个条号有一处部分翻译即可进入统计。
+
+| 登记版 | 版本说明 | 原有条号 | 本次补译条数 |
+|---|---|---|---:|
+| [天津市文明行为促进条例](https://www.tjftz.gov.cn/contents/7221/383822.html) | 2019年3月29日通过，2026年11月27日修正 | 58、73 | 79 |
+| [山西省人口和计划生育条例](https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/flfg/dfxfg/202505/t20250509_9831056.shtml) | 2021年9月29日第二次修订 | 25 | 47 |
+| [江西省人口与计划生育条例](https://www.quannan.gov.cn/qnxxxgk/wsjkxx/202501/ae41a9684125499799de1b202db63d5f.shtml) | 2021年9月29日第四次修正 | 31 | 50 |
+| [广西壮族自治区人口和计划生育条例](https://www.gxrd.gov.cn/html/art191909.html) | 2026年9月24日第五次修正 | 27 | 49 |
+
+江西的登记版另对照了[修正记录](https://jxx.nc.gov.cn/jxxrmzf/lvyjf/202111/e43649d25728462d8a295ce5d5ab8678.shtml)。广西沿用原登记页，补译另附公布文本链接。
+
+### 原文校勘
+
+补录 48102 将归档原句和对照材料分列。按版本 ID、条号和该条归档文本的 SHA-256 值检查对应关系。校勘后的日期只用于起算比较，不据此认定现行效力。仅有转载材料的日期保留复核说明。表格只译分类及并列条件，原档的断行及疑字未作覆盖修改。
+
+| 法规 | 条号 | 补译范围 | 对照材料 |
+|---|---:|---|---|
+| [江苏省生态公益林条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ab0d47a25) | 35 | 20070201 | [材料1](https://faolex.fao.org/docs/pdf/chn140583.pdf#page=1)、[材料2](https://www.jsrd.gov.cn/qwfb/sjfg/200812/t20081231_1221043.shtml) |
+| [浙江省建设工程监理管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285521ca148a) | 34 | 19991001 | [材料1](https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-24-17.pdf#page=1) |
+| [浙江省旅游条例](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198e020498508ef) | 51 | 20251001 | [材料1](https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202508/t20250804_961558.htm)、[材料2](https://zjrb.zjol.com.cn/html/2025-08/02/content_3841511.htm?div=-1) |
+| [大同市煤炭资源保护办法](https://flk.npc.gov.cn/detail?id=ff808081736ba74201744c66b5d40735) | 49 | 20070101 | [材料1](https://www.chinaacc.com/new/63/74/117/2006/11/wa73053514415111600221412-0.htm)、[材料2](https://www.lvga.com/fagui/jjl/zbtb/972892.shtml) |
+| [长春市轨道交通管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f69d4036ff) | 57 | 20150701 | [材料1](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=59050) |
+| [黑龙江省涉案物价格鉴证条例](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ed499ebb83e34) | 32 | 20041201 | [材料1](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=68492) |
+| [黑龙江省电力设施建设与保护条例](https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ed4d260c94293) | 20 | 表头及植物类别 | [材料1](https://wb.flk.npc.gov.cn/dfxfg/PDF/b2795ff37b824508a99637e54200c5fe.pdf#page=4) |
+| [福建省航道条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fd82033e83) | 47 | 20100101 | [材料1](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=15671)、[材料2](https://zyghj.quanzhou.gov.cn/xxgk/zdxxgk/hdsygsggl/202307/W020230728635509422528.pdf#page=8) |
+| [湖南省实施《中华人民共和国突发事件应对法》办法](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176938f6b721774) | 45 | 20100101 | [材料1](https://www.hunan.gov.cn/hnszf/xxgk/yjgl/flfg_1/201301/t20130108_4866588.html)、[材料2](https://hunan.gov.cn/hnszf/xxgk/yjgl/flfg_1/201301/t20130108_4866550.html) |
+| [四川省《中华人民共和国义务教育法》实施办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612824981a66dc) | 64 | 20140901 | [材料1](https://falvdb.com/law/codex/acts/357247-%E5%9B%9B%E5%B7%9D%E7%9C%81%E3%80%8A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E6%B3%95%E3%80%8B%E5%AE%9E%E6%96%BD%E5%8A%9E%E6%B3%95)、[材料2](https://www.huibaoshu.com/fagui/177958912662472.html) |
+| [四川省涉案财物价格鉴证管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288518ed3d0a) | 28 | 20000101 | [材料1](https://www.110.com/fagui/law_402064.html)、[材料2](https://www.haolvshi.com.cn/flfgk/2083.html) |
+| [贵州省企业民主管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ce9c300e8a) | 37 | 20090101 | [材料1](https://www.laodongfa.com/stadata/bmgz/7103.html)、[材料2](https://falvdb.com/law/codex/acts/340514-%25E8%25B4%25B5%25E5%25B7%259E%25E7%259C%2581%25E4%25BC%2581%25E4%25B8%259A%25E6%25B0%2591%25E4%25B8%25BB%25E7%25AE%25A1%25E7%2590%2586%25E6%259D%25A1%25E4%25BE%258B) |
+| [云南省体育设施管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e92f6a2887) | 20 | 罚款上缴 | [材料1](https://www.sport.gov.cn/gdnps/files/c25525205/25525217.pdf#page=4) |
+
+### 温州生态园条例的版本更正
+
+[镜像](LocalLaw/浙江省/本级/原文/浙江省温州生态园保护管理条例.md)的题头记录了通过和修正时间，但自目录第一章起与[另一件法规](LocalLaw/浙江省/本级/原文/浙江省绿色低碳转型促进条例.md)正文完全一致。原始文件及其校验表保留。错误快照下的 39 条旧登记单独列在下方，保留代码以便定位，不计入本条例。
+
+[原公布文本](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3096/site/attach/0/959c33b0fa4b45dcba1a7f0015e789ba.pdf#page=1)共 29 条。[2026 年修改决定第四部分](https://zjrb.zjol.com.cn/html/2026-09/03/content_3928383.htm?div=-1)修正第七、十、十四、十六条，删除第二十八条。按决定整理为 28 条，原第二十九条前移一位。尚未取得重新公布的整合文本作逐字比对。[登记版](LocalLaw/浙江省/本级/浙江省温州生态园保护管理条例.lean)的中文节选只列定位词，注释说明本次翻译的范围。
+
+本次更正把分母从错误快照的 52 条调整为 28 条。原已登记的 39 个号码中 19 个重新翻译，另 20 个超出正确条次。原缺少的 13 个号码中实际补入 9 个，另 4 个超出条次。
+
+<details>
+<summary>保留但排除于统计之外的错配记录</summary>
+
+[旧第 2 条](LocalLaw/浙江省/本级/条文补录302.lean#L698) · [旧第 4 条](LocalLaw/浙江省/本级/行为规范001.lean#L911) · [旧第 5 条](LocalLaw/浙江省/本级/行为规范001.lean#L915) · [旧第 6 条](LocalLaw/浙江省/本级/条文补录1701.lean#L662) · [旧第 9 条](LocalLaw/浙江省/本级/条文补录4301.lean#L220) · [旧第 10 条](LocalLaw/浙江省/本级/行为规范001.lean#L919) · [旧第 11 条](LocalLaw/浙江省/本级/条文补录2501.lean#L637) · [旧第 12 条](LocalLaw/浙江省/本级/条文补录1101.lean#L949) · [旧第 13 条](LocalLaw/浙江省/本级/行为规范001.lean#L923) · [旧第 15 条](LocalLaw/浙江省/本级/行为规范001.lean#L927) · [旧第 18 条](LocalLaw/浙江省/本级/条文补录2701.lean#L688) · [旧第 19 条](LocalLaw/浙江省/本级/行为规范001.lean#L931) · [旧第 20 条](LocalLaw/浙江省/本级/条文补录1801.lean#L831) · [旧第 21 条](LocalLaw/浙江省/本级/行为规范001.lean#L935) · [旧第 24 条](LocalLaw/浙江省/本级/条文补录1101.lean#L962) · [旧第 25 条](LocalLaw/浙江省/本级/条文补录1501.lean#L1412) · [旧第 26 条](LocalLaw/浙江省/本级/条文补录702.lean#L495) · [旧第 27 条](LocalLaw/浙江省/本级/行为规范001.lean#L939) · [旧第 28 条](LocalLaw/浙江省/本级/条文补录1801.lean#L844) · [旧第 29 条](LocalLaw/浙江省/本级/条文补录1101.lean#L975) · [旧第 30 条](LocalLaw/浙江省/本级/行为规范001.lean#L943) · [旧第 31 条](LocalLaw/浙江省/本级/条文补录702.lean#L508) · [旧第 32 条](LocalLaw/浙江省/本级/行为规范001.lean#L947) · [旧第 34 条](LocalLaw/浙江省/本级/行为规范001.lean#L951) · [旧第 35 条](LocalLaw/浙江省/本级/行为规范001.lean#L955) · [旧第 36 条](LocalLaw/浙江省/本级/条文补录1201.lean#L1781) · [旧第 37 条](LocalLaw/浙江省/本级/条文补录4401.lean#L76) · [旧第 38 条](LocalLaw/浙江省/本级/行为规范001.lean#L959) · [旧第 39 条](LocalLaw/浙江省/本级/条文补录1701.lean#L675) · [旧第 40 条](LocalLaw/浙江省/本级/行为规范001.lean#L963) · [旧第 41 条](LocalLaw/浙江省/本级/条文补录1501.lean#L1426) · [旧第 42 条](LocalLaw/浙江省/本级/条文补录1901.lean#L1483) · [旧第 43 条](LocalLaw/浙江省/本级/条文补录4401.lean#L92) · [旧第 44 条](LocalLaw/浙江省/本级/行为规范001.lean#L967) · [旧第 45 条](LocalLaw/浙江省/本级/行为规范001.lean#L971) · [旧第 46 条](LocalLaw/浙江省/本级/条文补录1901.lean#L1497) · [旧第 47 条](LocalLaw/浙江省/本级/条文补录1501.lean#L1440) · [旧第 49 条](LocalLaw/浙江省/本级/行为规范001.lean#L975) · [旧第 51 条](LocalLaw/浙江省/本级/条文补录1801.lean#L857)
+
+</details>

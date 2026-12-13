@@ -2,7 +2,7 @@
 
 [返回江西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **220 件**。其中 210 件合计 **9,563 条**，10 件条数待核。已开始 210 件，含 9305 条规则和 208 条施行日。
+候选 **220 件**。其中 210 件合计 **9,563 条**，10 件条数待核。已开始 210 件，含 9354 条规则和 209 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -16,9 +16,708 @@
 
 2021年9月29日第四次修正。
 
+> 第一条　为了优化人口结构，提高人口素质，实现人口与经济、社会、资源、环境的协调发展，推行计划生育……维护公民合法权益，促进家庭幸福与社会和谐，根据《中华人民共和国人口与计划生育法》以及其他有关法律、行政法规的规定，结合本省实际，制定本条……
+
+[第 1 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 立法目的中结构优化、素质提升、长期均衡与权益保护
+def branch_cc5568450941_1 (structureImproved populationQuality balancedLongTerm protectedInterests : Bool) : Bool :=
+  structureImproved && (populationQuality && (balancedLongTerm && protectedInterests))
+
+theorem rule_cc5568450941_1 (structureImproved populationQuality balancedLongTerm protectedInterests : Bool) :
+    branch_cc5568450941_1 structureImproved populationQuality balancedLongTerm protectedInterests = true ↔
+      structureImproved = true ∧ (populationQuality = true ∧ (balancedLongTerm = true ∧ protectedInterests = true)) := by
+  simp [branch_cc5568450941_1]
+example : branch_cc5568450941_1 true true true true = true := by decide
+example : branch_cc5568450941_1 false true true true = false := by decide
+example : branch_cc5568450941_1 true false true true = false := by decide
+example : branch_cc5568450941_1 true true false true = false := by decide
+example : branch_cc5568450941_1 true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　户籍或者居住在本省行政区域内的中国公民、本省行政区域内的机关、社会团体、企业事业单位和其他组织，应当遵守本条例。
+
+[第 2 条 · 遵守执行核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的遵守执行核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_2 : Rule := ⟨"户籍或者居住在本省行政区域内的中国公民、本省行政区域内的机关、社会团体、企业事业单位和其他组织，", none, .observe, "本条例",
+    "本条例", [], none⟩
+theorem rule_cc5568450941_2 (e : Evidence) :
+    review check_cc5568450941_2 e = .unmet ↔ gap check_cc5568450941_2 e :=
+  gap_iff check_cc5568450941_2 e
+example : tests check_cc5568450941_2 =
+    [.met, .pending, .pending, .pending, .pending, .pending, .unmet, .met, .pending, .pending, .outside, .pending, .met] := by rfl
+```
+
+</details>
+
+> 第三条　实行计划生育是国家的基本国策。公民有合法生育的权利，也有依法实行计划生育的义务。夫妻双方在实行计划生育中负有共同的责任。公民实行计划生育的合法权益受法律保护。提倡……
+
+[第 3 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 夫妻双方共同负担计划生育责任，两方纳入同一责任关系
+def branch_cc5568450941_3 (spouseA spouseB sharedResponsibility : Bool) : Bool :=
+  spouseA && (spouseB && sharedResponsibility)
+
+theorem rule_cc5568450941_3 (spouseA spouseB sharedResponsibility : Bool) :
+    branch_cc5568450941_3 spouseA spouseB sharedResponsibility = true ↔
+      spouseA = true ∧ (spouseB = true ∧ sharedResponsibility = true) := by
+  simp [branch_cc5568450941_3]
+example : branch_cc5568450941_3 true true true = true := by decide
+example : branch_cc5568450941_3 false true true = false := by decide
+example : branch_cc5568450941_3 true false true = false := by decide
+example : branch_cc5568450941_3 true true false = false := by decide
+```
+
+</details>
+
+> 第四条　开展人口与计划生育工作，应当坚持与发展经济、帮助群众勤劳致富、建设文明幸福家庭相结合，坚持与增加妇女受教育和就业机会、增进妇女健康、提高妇女地位相结合。……
+
+[第 4 条 · 核对同一事项的多项行动记录 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L120)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的核对同一事项的多项行动记录。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_4 : Rule :=
+  ⟨"开展人口与计划生育工作，应当", ["坚持与发展经济、帮助群众勤劳致富、建设文明幸福家庭相结合", "坚持与增加妇女受教育和就业机会、增进妇女健康、提高妇女地位相结合"]⟩
+theorem rule_cc5568450941_4 (e : Evidence) :
+    (review check_cc5568450941_4 e = .supported ↔
+      check_cc5568450941_4.actions ≠ [] ∧ e.scope check_cc5568450941_4.context = .yes ∧ e.linked = .yes ∧
+      ∀ s ∈ check_cc5568450941_4.actions, e.action s = .yes) ∧
+    (review check_cc5568450941_4 e = .gap ↔
+      check_cc5568450941_4.actions ≠ [] ∧ e.scope check_cc5568450941_4.context = .yes ∧ e.linked = .yes ∧
+      ∃ s ∈ check_cc5568450941_4.actions, e.action s = .no) :=
+  outcomes check_cc5568450941_4 e
+example : tests check_cc5568450941_4 =
+    [.outside, .pending, .unrelated, .pending, .supported, .gap, .pending, .gap,
+     .gap, .pending, .pending, .gap, .gap, .empty] := by rfl
+```
+
+</details>
+
+> 第五条　各级人民政府及其工作人员在推行人口与计划生育工作中应当依法行政，文明执法，不得侵犯公民的合法权益。……
+
+[第 5 条 · 对应履行行为与禁止行为 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L144)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的对应履行行为与禁止行为。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_5 : Rule :=
+  ⟨"各级人民政府及其工作人员在推行人口与计划生育工作中", "依法行政，文明执法", "侵犯公民的合法权益"⟩
+theorem rule_cc5568450941_5 (e : Evidence) :
+    (review check_cc5568450941_5 e = .bothMet ↔
+      e.scope check_cc5568450941_5.context = .yes ∧ e.linked = .yes ∧
+      e.performed check_cc5568450941_5.required = .yes ∧ e.occurred check_cc5568450941_5.forbidden = .no) ∧
+    (review check_cc5568450941_5 e = .bothFailed ↔
+      e.scope check_cc5568450941_5.context = .yes ∧ e.linked = .yes ∧
+      e.performed check_cc5568450941_5.required = .no ∧ e.occurred check_cc5568450941_5.forbidden = .yes) :=
+  outcomes check_cc5568450941_5 e
+example : tests check_cc5568450941_5 =
+    [.outside, .pending, .unrelated, .pending, .banConflict, .bothMet, .banPending,
+     .bothFailed, .dutyMissing, .dutyMissingBanPending, .conflictDutyPending,
+     .dutyPending, .pending] := by rfl
+```
+
+</details>
+
+> 第六条　各级人民政府应当将人口与计划生育事业费纳入本级财政预算，并逐步增加投入，保证人口与计划生育工作的正常开展。……
+
+[第 6 条 · 各级职责 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L168)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的各级职责。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_6 : Rule := ⟨.localLevels, "各级人民政府", "将人口与计划生育事业费纳入本级财政预算，并逐步增加投入，保证人口与计划生育工作的正常开展", false⟩
+theorem rule_cc5568450941_6 (xs : List Entry) :
+    review check_cc5568450941_6 xs = .conflict ↔ ∃ x ∈ xs, contrary check_cc5568450941_6 x :=
+  witness _ _
+example : tests check_cc5568450941_6 .township .province .street =
+    [.clear, .conflict, .outside, .pending, .pending, .outside, .outside, .conflict] := by rfl
+```
+
+</details>
+
+> 第七条　工会、共青团、妇联和计划生育协会等社会团体、企业事业单位、其他组织和公民应当协助人民政府开展人口与计划生育工作。
+
+[第 7 条 · 协助职责核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L184)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的协助职责核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_7 : Rule := ⟨"工会、共青团、妇联和计划生育协会等社会团体、企业事业单位、其他组织和公民", .assistance, "协助", "人民政府开展人口与计划生育工作"⟩
+theorem rule_cc5568450941_7 (e : Evidence) :
+    review check_cc5568450941_7 e = .met ↔ fulfilled check_cc5568450941_7 e :=
+  met_iff check_cc5568450941_7 e
+example : tests check_cc5568450941_7 =
+    [.pending, .pending, .met, .pending, .pending, .pending, .pending, .met, .met, .outside, .wrongTask, .missing, .pending, .pending, .pending] := by rfl
+```
+
+</details>
+
+> 第八条　实行生育登记服务制度。生育子女的夫妻……到夫妻一方户籍所在地或者经常居住地的乡镇人民政府……享受免费基本项目的计划生育技术服务，接受生殖保健服务……
+
+[第 8 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L199)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 生育子女夫妻分娩前后可通过网上系统登记，现场办理另核
+def branch_cc5568450941_8 (coupleChildbirth beforeDelivery afterDelivery onlineSystem : Bool) : Bool :=
+  coupleChildbirth && ((beforeDelivery || afterDelivery) && onlineSystem)
+
+theorem rule_cc5568450941_8 (coupleChildbirth beforeDelivery afterDelivery onlineSystem : Bool) :
+    branch_cc5568450941_8 coupleChildbirth beforeDelivery afterDelivery onlineSystem = true ↔
+      coupleChildbirth = true ∧ ((beforeDelivery = true ∨ afterDelivery = true) ∧ onlineSystem = true) := by
+  simp [branch_cc5568450941_8]
+example : branch_cc5568450941_8 true false true true = true := by decide
+example : branch_cc5568450941_8 false false true true = false := by decide
+example : branch_cc5568450941_8 true true false true = true := by decide
+example : branch_cc5568450941_8 true false false true = false := by decide
+example : branch_cc5568450941_8 true false true false = false := by decide
+```
+
+</details>
+
+> 第九条　已生育三个子女的夫妻，有子女死亡或者……经鉴定为残疾的，可以……再生育。依法收养子女的夫妻或者再婚夫妻，可以生育三个子女……
+
+[第 9 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L220)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 已育三个子女且有子女死亡或经鉴定残疾的等额再生育资格，第三条条件由外部核实
+def branch_cc5568450941_9 (threeChildren death assessedDisability articleThree : Bool) : Bool :=
+  threeChildren && ((death || assessedDisability) && articleThree)
+
+theorem rule_cc5568450941_9 (threeChildren death assessedDisability articleThree : Bool) :
+    branch_cc5568450941_9 threeChildren death assessedDisability articleThree = true ↔
+      threeChildren = true ∧ ((death = true ∨ assessedDisability = true) ∧ articleThree = true) := by
+  simp [branch_cc5568450941_9]
+example : branch_cc5568450941_9 true false true true = true := by decide
+example : branch_cc5568450941_9 false false true true = false := by decide
+example : branch_cc5568450941_9 true true false true = true := by decide
+example : branch_cc5568450941_9 true false false true = false := by decide
+example : branch_cc5568450941_9 true false true false = false := by decide
+```
+
+</details>
+
+> 第十条　……机构应当开展产前筛查和产前诊断工作，预防或者减少出生缺陷发生，提高出生婴儿健康水平……对产前诊断胎儿患有严重遗传性疾病或者严重缺陷的孕妇，应当提出终止妊娠的医学建议。县级以上人民政府卫生……
+
+[第 10 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L241)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 经县级以上卫生健康部门许可的机构开展两项产前服务的职责
+def branch_cc5568450941_10 (medicalInstitution authorizedByHealth prenatalScreening prenatalDiagnosis : Bool) : Bool :=
+  medicalInstitution && (authorizedByHealth && (prenatalScreening && prenatalDiagnosis))
+
+theorem rule_cc5568450941_10 (medicalInstitution authorizedByHealth prenatalScreening prenatalDiagnosis : Bool) :
+    branch_cc5568450941_10 medicalInstitution authorizedByHealth prenatalScreening prenatalDiagnosis = true ↔
+      medicalInstitution = true ∧ (authorizedByHealth = true ∧ (prenatalScreening = true ∧ prenatalDiagnosis = true)) := by
+  simp [branch_cc5568450941_10]
+example : branch_cc5568450941_10 true true true true = true := by decide
+example : branch_cc5568450941_10 false true true true = false := by decide
+example : branch_cc5568450941_10 true false true true = false := by decide
+example : branch_cc5568450941_10 true true false true = false := by decide
+example : branch_cc5568450941_10 true true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　禁止任何单位和个人采取技术手段对胎儿进行性别鉴定。但是，对怀疑胎儿可能为伴性遗传病等其他疾病，医学上确有需要进行性别鉴定的，由县级以上人民政府卫生……主管部门批准，到省人民政府卫生……
+
+[第 11 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L262)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 性别鉴定一般禁止的例外须同时满足疾病疑虑、医学必要、指定机构证明、主管部门批准和指定实施机构要求
+def branch_cc5568450941_11 (suspectedDisease medicallyNeeded designatedCertificate healthApproval provincialDesignee : Bool) : Bool :=
+  suspectedDisease && (medicallyNeeded && (designatedCertificate && (healthApproval && provincialDesignee)))
+
+theorem rule_cc5568450941_11 (suspectedDisease medicallyNeeded designatedCertificate healthApproval provincialDesignee : Bool) :
+    branch_cc5568450941_11 suspectedDisease medicallyNeeded designatedCertificate healthApproval provincialDesignee = true ↔
+      suspectedDisease = true ∧ (medicallyNeeded = true ∧ (designatedCertificate = true ∧ (healthApproval = true ∧ provincialDesignee = true))) := by
+  simp [branch_cc5568450941_11]
+example : branch_cc5568450941_11 true true true true true = true := by decide
+example : branch_cc5568450941_11 false true true true true = false := by decide
+example : branch_cc5568450941_11 true false true true true = false := by decide
+example : branch_cc5568450941_11 true true false true true = false := by decide
+example : branch_cc5568450941_11 true true true false true = false := by decide
+example : branch_cc5568450941_11 true true true true false = false := by decide
+```
+
+</details>
+
+> 第十二条　禁止非医学需要的性别选择性引产……禁止任何单位和个人组织、介绍妊娠妇女进行非医学需要的胎儿性别鉴定或者选择性别的人工终止妊娠手术。省卫生……药品监督主管部门应当分别制定针对运用有关技术手段进行胎儿性别鉴定、人工终止妊娠手术、终止妊娠药品的管理制度，并定期组织检……
+
+[第 12 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L284)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 组织或介绍孕妇实施所列非医学需要行为的禁止范围
+def branch_cc5568450941_12 (nonMedical organizer intermediary sexIdentification sexSelectiveTermination : Bool) : Bool :=
+  nonMedical && ((organizer || intermediary) && (sexIdentification || sexSelectiveTermination))
+
+theorem rule_cc5568450941_12 (nonMedical organizer intermediary sexIdentification sexSelectiveTermination : Bool) :
+    branch_cc5568450941_12 nonMedical organizer intermediary sexIdentification sexSelectiveTermination = true ↔
+      nonMedical = true ∧ ((organizer = true ∨ intermediary = true) ∧ (sexIdentification = true ∨ sexSelectiveTermination = true)) := by
+  simp [branch_cc5568450941_12]
+example : branch_cc5568450941_12 true false true false true = true := by decide
+example : branch_cc5568450941_12 false false true false true = false := by decide
+example : branch_cc5568450941_12 true true false false true = true := by decide
+example : branch_cc5568450941_12 true false false false true = false := by decide
+example : branch_cc5568450941_12 true false true true false = true := by decide
+example : branch_cc5568450941_12 true false true false false = false := by decide
+```
+
+</details>
+
+> 第十三条　……各级人民政府应当创造条件，保障公民知情选择安全、有效、适宜的避孕节育措施。……
+
+[第 13 条 · 各级职责 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L307)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的各级职责。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_13 : Rule := ⟨.localLevels, "各级人民政府", "创造条件，保障公民知情选择安全、有效、适宜的避孕节育措施", false⟩
+theorem rule_cc5568450941_13 (xs : List Entry) :
+    review check_cc5568450941_13 xs = .conflict ↔ ∃ x ∈ xs, contrary check_cc5568450941_13 x :=
+  witness _ _
+example : tests check_cc5568450941_13 .township .province .street =
+    [.clear, .conflict, .outside, .pending, .pending, .outside, .outside, .conflict] := by rfl
+```
+
+</details>
+
+> 第十四条　……主管部门负责计划生育技术服务、优生管理和指导工作……医疗卫生机构应当针对育龄人群开展优生优育知识宣传教育，对育龄妇女开展围孕期、孕产期保健服务，承担计划生育、优生优育、生殖保健的咨询、指导和技术服务，规范开展不孕不育症诊……
+
+[第 14 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L322)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 卫生健康主管部门对所列两项工作承担管理和指导职责
+def branch_cc5568450941_14 (healthAuthority serviceManagement serviceGuidance eugenicsManagement eugenicsGuidance : Bool) : Bool :=
+  healthAuthority && (serviceManagement && (serviceGuidance && (eugenicsManagement && eugenicsGuidance)))
+
+theorem rule_cc5568450941_14 (healthAuthority serviceManagement serviceGuidance eugenicsManagement eugenicsGuidance : Bool) :
+    branch_cc5568450941_14 healthAuthority serviceManagement serviceGuidance eugenicsManagement eugenicsGuidance = true ↔
+      healthAuthority = true ∧ (serviceManagement = true ∧ (serviceGuidance = true ∧ (eugenicsManagement = true ∧ eugenicsGuidance = true))) := by
+  simp [branch_cc5568450941_14]
+example : branch_cc5568450941_14 true true true true true = true := by decide
+example : branch_cc5568450941_14 false true true true true = false := by decide
+example : branch_cc5568450941_14 true false true true true = false := by decide
+example : branch_cc5568450941_14 true true false true true = false := by decide
+example : branch_cc5568450941_14 true true true false true = false := by decide
+example : branch_cc5568450941_14 true true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　各级财政应当保证国家规定免费的计划生育技术服务项目所需费用，但已……生育保险的国家工作人员、事业单位和各类企业职工除外。免费提供的技术服务范围包括……一般避孕药具、环孕检、放置和取出宫内节育器、绝育手术、人工终止妊娠手术。国家工作人员、事业单位和各类企业职工的计划生育医疗……
+
+[第 15 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L344)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 各级财政保障国家免费服务费用，排除已参加生育保险的三类列明人员
+def branch_cc5568450941_15 (stateFreeItem maternityInsured stateWorker institutionStaff enterpriseEmployee : Bool) : Bool :=
+  stateFreeItem && (!maternityInsured || (!stateWorker && (!institutionStaff && !enterpriseEmployee)))
+
+theorem rule_cc5568450941_15 (stateFreeItem maternityInsured stateWorker institutionStaff enterpriseEmployee : Bool) :
+    branch_cc5568450941_15 stateFreeItem maternityInsured stateWorker institutionStaff enterpriseEmployee = true ↔
+      stateFreeItem = true ∧ (maternityInsured = false ∨ (stateWorker = false ∧ (institutionStaff = false ∧ enterpriseEmployee = false))) := by
+  simp [branch_cc5568450941_15]
+example : branch_cc5568450941_15 true false false false false = true := by decide
+example : branch_cc5568450941_15 false false false false false = false := by decide
+example : branch_cc5568450941_15 true false false false true = true := by decide
+example : branch_cc5568450941_15 true true false false true = false := by decide
+example : branch_cc5568450941_15 true true false false false = true := by decide
+example : branch_cc5568450941_15 true true true false false = false := by decide
+example : branch_cc5568450941_15 true true false true false = false := by decide
+```
+
+</details>
+
+> 第十六条　……禁止销售国家免费提供的计划生育避孕药具。
+
+[第 16 条 · 直接禁止行为 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L368)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的直接禁止行为。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_16 : Rule := ⟨.direct, "", "", "销售国家免费提供的计划生育避孕药具"⟩
+theorem rule_cc5568450941_16 (e : Evidence) :
+    review check_cc5568450941_16 e = .conflict ↔ conflictFacts check_cc5568450941_16 e :=
+  conflict_iff check_cc5568450941_16 e
+example : tests check_cc5568450941_16 =
+    [.conflict, .conflict, .conflict, .conflict, .notTriggered, .notTriggered, .pending, .pending] := by rfl
+```
+
+</details>
+
+> 第十七条　经依法鉴定属计划生育手术引起并发症的，由县级以上人民政府卫生……健康主管部门指定的医疗……机构进行治疗，治疗费按照节育手术费支付办法处理……
+
+[第 17 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L383)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 依法鉴定的相关并发症交指定机构治疗并按所引办法处理费用
+def branch_cc5568450941_17 (assessedComplication linkedToProcedure designatedProvider statutoryPayment : Bool) : Bool :=
+  assessedComplication && (linkedToProcedure && (designatedProvider && statutoryPayment))
+
+theorem rule_cc5568450941_17 (assessedComplication linkedToProcedure designatedProvider statutoryPayment : Bool) :
+    branch_cc5568450941_17 assessedComplication linkedToProcedure designatedProvider statutoryPayment = true ↔
+      assessedComplication = true ∧ (linkedToProcedure = true ∧ (designatedProvider = true ∧ statutoryPayment = true)) := by
+  simp [branch_cc5568450941_17]
+example : branch_cc5568450941_17 true true true true = true := by decide
+example : branch_cc5568450941_17 false true true true = false := by decide
+example : branch_cc5568450941_17 true false true true = false := by decide
+example : branch_cc5568450941_17 true true false true = false := by decide
+example : branch_cc5568450941_17 true true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　……县级以上人民政府应当根据上级人民政府制定的人口发展规划和本行政区域的实际，制定本行政区域的人口发展规划，将其纳入国民经济和社会发展计划，同时根据人口发展规划制定人口与计划生育实施方案并组织实施。……
+
+[第 18 条 · 县级以上职责 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L405)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的县级以上职责。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_18 : Rule := ⟨.countyUp, "县级以上人民政府", "根据上级人民政府制定的人口发展规划和本行政区域的实际，制定本行政区域的人口发展规划，将其纳入国民经济和社会发展计划，同时根据人口发展规划制定人口与计划生育实施方案并组织实施", false⟩
+theorem rule_cc5568450941_18 (xs : List Entry) :
+    review check_cc5568450941_18 xs = .conflict ↔ ∃ x ∈ xs, contrary check_cc5568450941_18 x :=
+  witness _ _
+example : tests check_cc5568450941_18 .county .province .township =
+    [.clear, .conflict, .outside, .pending, .pending, .outside, .outside, .conflict] := by rfl
+```
+
+</details>
+
+> 第十九条　县级以上人民政府卫生健康主管部门负责本行政区域内的计划生育工作和与计划生育有关的人口工作……(二)在当地人民政府领导下，负责实施人口与计划生育实施方案的日常工作，开展经常性的宣传教育、综……
+
+[第 19 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L420)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上卫生健康部门属地职责包括计划生育和相关人口工作
+def branch_cc5568450941_19 (countyHealth ownTerritory familyPlanning relatedPopulationWork : Bool) : Bool :=
+  countyHealth && (ownTerritory && (familyPlanning || relatedPopulationWork))
+
+theorem rule_cc5568450941_19 (countyHealth ownTerritory familyPlanning relatedPopulationWork : Bool) :
+    branch_cc5568450941_19 countyHealth ownTerritory familyPlanning relatedPopulationWork = true ↔
+      countyHealth = true ∧ (ownTerritory = true ∧ (familyPlanning = true ∨ relatedPopulationWork = true)) := by
+  simp [branch_cc5568450941_19]
+example : branch_cc5568450941_19 true true false true = true := by decide
+example : branch_cc5568450941_19 false true false true = false := by decide
+example : branch_cc5568450941_19 true false false true = false := by decide
+example : branch_cc5568450941_19 true true true false = true := by decide
+example : branch_cc5568450941_19 true true false false = false := by decide
+```
+
+</details>
+
+> 第二十条　县级以上人民政府应当建立人口与计划生育工作协调制度。……
+
+[第 20 条 · 县级以上职责 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L442)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的县级以上职责。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_20 : Rule := ⟨.countyUp, "县级以上人民政府", "建立人口与计划生育工作协调制度", false⟩
+theorem rule_cc5568450941_20 (xs : List Entry) :
+    review check_cc5568450941_20 xs = .conflict ↔ ∃ x ∈ xs, contrary check_cc5568450941_20 x :=
+  witness _ _
+example : tests check_cc5568450941_20 .county .province .township =
+    [.clear, .conflict, .outside, .pending, .pending, .outside, .outside, .conflict] := by rfl
+```
+
+</details>
+
+> 第二十一条　实行人口与计划生育情况通报制度。县级以上人民政府公安机关应当在每月初将新生儿户籍登记资料通报同级卫生……主管部门。县级以上人民政府民政部门应当在每月初将婚姻登记和收养登记相关资料通报同级卫生……
+
+[第 21 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L457)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上公安机关月初向同级卫生健康部门通报新生儿登记资料
+def branch_cc5568450941_21 (countyPolice monthStart newbornRegistration peerHealth : Bool) : Bool :=
+  countyPolice && (monthStart && (newbornRegistration && peerHealth))
+
+theorem rule_cc5568450941_21 (countyPolice monthStart newbornRegistration peerHealth : Bool) :
+    branch_cc5568450941_21 countyPolice monthStart newbornRegistration peerHealth = true ↔
+      countyPolice = true ∧ (monthStart = true ∧ (newbornRegistration = true ∧ peerHealth = true)) := by
+  simp [branch_cc5568450941_21]
+example : branch_cc5568450941_21 true true true true = true := by decide
+example : branch_cc5568450941_21 false true true true = false := by decide
+example : branch_cc5568450941_21 true false true true = false := by decide
+example : branch_cc5568450941_21 true true false true = false := by decide
+example : branch_cc5568450941_21 true true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　……机构住院分娩实行实名登记制度。产妇分娩所在医疗……机构应当在每季度末将产妇姓名等相关情况向当地……卫生健康主管部门报告……
+
+[第 22 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L478)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 分娩机构季度末向当地卫生健康部门报告产妇姓名等规定信息
+def branch_cc5568450941_22 (deliveryFacility quarterEnd requiredDetails localHealth : Bool) : Bool :=
+  deliveryFacility && (quarterEnd && (requiredDetails && localHealth))
+
+theorem rule_cc5568450941_22 (deliveryFacility quarterEnd requiredDetails localHealth : Bool) :
+    branch_cc5568450941_22 deliveryFacility quarterEnd requiredDetails localHealth = true ↔
+      deliveryFacility = true ∧ (quarterEnd = true ∧ (requiredDetails = true ∧ localHealth = true)) := by
+  simp [branch_cc5568450941_22]
+example : branch_cc5568450941_22 true true true true = true := by decide
+example : branch_cc5568450941_22 false true true true = false := by decide
+example : branch_cc5568450941_22 true false true true = false := by decide
+example : branch_cc5568450941_22 true true false true = false := by decide
+example : branch_cc5568450941_22 true true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　乡(镇)人民政府、街道办事处负责管理本辖区的人口与计划生育工作，设立人口和计划生育工作机构并配备专职计划生育工作人员。
+
+[第 23 条 · 机构身份与职责记录 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L500)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的机构身份与职责记录。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_23 : Rule :=
+  ⟨"乡(镇)人民政府、街道办事处", "管理本辖区的人口与计划生育工作，设立人口和计划生育工作机构并配备专职计划生育工作人员", .responsible⟩
+theorem rule_cc5568450941_23 (e : Evidence) :
+    review check_cc5568450941_23 e = finding check_cc5568450941_23.role true ↔ e.sameCase = true ∧
+    e.identity check_cc5568450941_23.office = .yes ∧ e.jurisdiction = .yes ∧
+    e.withinRemit check_cc5568450941_23.remit = .yes ∧ e.conditions = .yes ∧
+    e.action check_cc5568450941_23.office check_cc5568450941_23.remit = .yes :=
+  seen_iff check_cc5568450941_23 e
+example : tests check_cc5568450941_23 =
+    [.carriedOut, .absent, .pending, .outside, .outside, .pending, .outside, .pending,
+     .outside, .pending, .outside, .pending] := by rfl
+```
+
+</details>
+
+> 第二十四条　村(居)民委员会应当依法做好人口与计划生育工作，……
+
+[第 24 条 · 正向行为及其限定核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L521)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的正向行为及其限定核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_24 : Rule :=
+  ⟨"村(居)民委员会", .duty, (some "依法"), "做好", "人口与计划生育工作"⟩
+theorem rule_cc5568450941_24 (e : Evidence) :
+    review check_cc5568450941_24 e = .fulfilled ∨ review check_cc5568450941_24 e = .exercised ∨
+      review check_cc5568450941_24 e = .prohibited ↔ occurred check_cc5568450941_24 e :=
+  event_iff check_cc5568450941_24 e
+example : tests check_cc5568450941_24 =
+    [.fulfilled, .outside, .pending, .missing, .pending, .missing, .pending, .missing, .pending,
+     .missing, .pending, .missing, .missing] := by rfl
+```
+
+</details>
+
+> 第二十五条　……城市人口与计划生育工作应当依托社区、面向家庭，广泛开展计划生育综合服务。
+
+[第 25 条 · 应为事项正反记录核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L541)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的应为事项正反记录核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_25 : Rule :=
+  ⟨"城市人口与计划生育工作", .duty, "依托社区、面向家庭，广泛开展计划生育综合服务"⟩
+theorem rule_cc5568450941_25 (e : Evidence) :
+    (review check_cc5568450941_25 e = present check_cc5568450941_25.mode ↔ eligible check_cc5568450941_25 e ∧
+      e.confirms check_cc5568450941_25.conduct = .yes ∧ e.refutes check_cc5568450941_25.conduct = .no) ∧
+    (review check_cc5568450941_25 e = absent check_cc5568450941_25.mode ↔ eligible check_cc5568450941_25 e ∧
+      e.confirms check_cc5568450941_25.conduct = .no ∧ e.refutes check_cc5568450941_25.conduct = .yes) ∧
+    (review check_cc5568450941_25 e = .conflict ↔ eligible check_cc5568450941_25 e ∧
+      e.confirms check_cc5568450941_25.conduct = .yes ∧ e.refutes check_cc5568450941_25.conduct = .yes) :=
+  outcomes check_cc5568450941_25 e
+example : tests check_cc5568450941_25 =
+    [.outside, .pending, .excepted, .pending, .unrelated, .pending, .conflict,
+     .performed, .pending, .omitted, .noEvidence, .pending, .pending, .pending, .pending] := by rfl
+```
+
+</details>
+
+> 第二十六条　本省行政区域内的机关、社会团体、企业事业单位和其他组织负有做好本单位人口与计划生育工作的责任，保证奖惩与优待等措施的落实……
+
+[第 26 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L563)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 省内列明组织做好本单位工作并落实奖惩和优待措施
+def branch_cc5568450941_26 (inProvince coveredOrganization inhouseWork rewardsPenalties preferentialMeasures : Bool) : Bool :=
+  inProvince && (coveredOrganization && (inhouseWork && (rewardsPenalties && preferentialMeasures)))
+
+theorem rule_cc5568450941_26 (inProvince coveredOrganization inhouseWork rewardsPenalties preferentialMeasures : Bool) :
+    branch_cc5568450941_26 inProvince coveredOrganization inhouseWork rewardsPenalties preferentialMeasures = true ↔
+      inProvince = true ∧ (coveredOrganization = true ∧ (inhouseWork = true ∧ (rewardsPenalties = true ∧ preferentialMeasures = true))) := by
+  simp [branch_cc5568450941_26]
+example : branch_cc5568450941_26 true true true true true = true := by decide
+example : branch_cc5568450941_26 false true true true true = false := by decide
+example : branch_cc5568450941_26 true false true true true = false := by decide
+example : branch_cc5568450941_26 true true false true true = false := by decide
+example : branch_cc5568450941_26 true true true false true = false := by decide
+example : branch_cc5568450941_26 true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　……部门应当组织开展人口与计划生育宣传教育工作。大众传媒应当开展人口与计划生育的社会公益性宣传……
+
+[第 27 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L585)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 列明部门组织人口与计划生育宣传教育
+def branch_cc5568450941_27 (namedDepartments populationOutreach planningEducation : Bool) : Bool :=
+  namedDepartments && (populationOutreach && planningEducation)
+
+theorem rule_cc5568450941_27 (namedDepartments populationOutreach planningEducation : Bool) :
+    branch_cc5568450941_27 namedDepartments populationOutreach planningEducation = true ↔
+      namedDepartments = true ∧ (populationOutreach = true ∧ planningEducation = true) := by
+  simp [branch_cc5568450941_27]
+example : branch_cc5568450941_27 true true true = true := by decide
+example : branch_cc5568450941_27 false true true = false := by decide
+example : branch_cc5568450941_27 true false true = false := by decide
+example : branch_cc5568450941_27 true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　人口与计划生育统计工作必须严格执行统计法律、法规的规定，……
+
+[第 28 条 · 办理程度核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L606)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的办理程度核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_28 : Rule := ⟨"人口与计划生育统计工作", .quality, "严格", "执行统计法律、法规的规定"⟩
+theorem rule_cc5568450941_28 (e : Evidence) :
+    review check_cc5568450941_28 e = .met ↔ fulfilled check_cc5568450941_28 e :=
+  met_iff check_cc5568450941_28 e
+example : tests check_cc5568450941_28 =
+    [.pending, .pending, .pending, .met, .pending, .omitted, .defect, .pending, .pending, .pending, .outside, .pending] := by rfl
+```
+
+</details>
+
+> 第二十九条　流动人口的计划生育工作由其户籍所在地和现居住地的人民政府共同管理，以现居住地管理为主。
+
+[第 29 条 · 指定主体共同办理的核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L622)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的指定主体共同办理的核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_29 : Rule :=
+  ⟨"流动人口的计划生育工作由", "其户籍所在地和现居住地的人民政府", "共同管理，以现居住地管理为主", .coordination⟩
+theorem rule_cc5568450941_29 (e : Evidence) :
+    completed check_cc5568450941_29 e = true ↔ e.sameMatter = true ∧ e.conditions check_cc5568450941_29.scope = .yes ∧
+    e.identity check_cc5568450941_29.office = .yes ∧ e.jurisdiction = .yes ∧
+    e.isResponsible check_cc5568450941_29.office check_cc5568450941_29.task = .yes ∧
+    e.recorded check_cc5568450941_29.office check_cc5568450941_29.task = .yes ∧ routeCheck check_cc5568450941_29.route e = .yes :=
+  completed_iff check_cc5568450941_29 e
+example : tests check_cc5568450941_29 =
+    [true, false, false, false, false, false, false, true, true, false] := by rfl
+```
+
+</details>
+
+> 第三十条　县级以上人民政府及有关部门制定相关惠民政策时，应当优先考虑计划生育家庭。
+
+[第 30 条 · 阶段义务 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L642)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的阶段义务。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_30 : Clause := .duty "县级以上人民政府及有关部门制定相关惠民政策时" "" "优先考虑计划生育家庭"
+theorem rule_cc5568450941_30 (f : Key → Fact) :
+    evaluate check_cc5568450941_30 f = .opposed ↔ Opposed check_cc5568450941_30 f :=
+  opposed_iff _ _
+example : probes check_cc5568450941_30 =
+    (.aligned, .opposed, .aligned, .actionPending, .outside, .scopePending) := by decide
+```
+
+</details>
+
 > 第三十一条　……增加产假九十日，并给予男方护理假三十日;……
 
-[第 31 条 · （产假和护理假） · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L17)
+[第 31 条 · （产假和护理假） · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L37)
 
 <details>
 <summary>展开本条 Lean 代码</summary>
@@ -33,6 +732,473 @@ theorem allocation_iff (m n : Nat) (h : m + n = 120) :
   omega
 
 example : meets 90 30 ∧ ¬ meets 91 29 := by unfold meets; decide
+```
+
+</details>
+
+> 第三十二条　国家工作人员、事业单位和各类企业职工接受……机构的证明，可按照下列规定休假，假期工资、奖金照发，福利待遇不变……(一)放置宫内节育器的，休假三日，七日内不安排重体力劳动……
+
+[第 32 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L657)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 列明职工凭医疗卫生机构证明休假期间工资奖金照发且福利不变，假期长度另核
+def branch_cc5568450941_32 (eligibleEmployee coveredProcedure providerProof wages bonuses welfare : Bool) : Bool :=
+  eligibleEmployee && (coveredProcedure && (providerProof && (wages && (bonuses && welfare))))
+
+theorem rule_cc5568450941_32 (eligibleEmployee coveredProcedure providerProof wages bonuses welfare : Bool) :
+    branch_cc5568450941_32 eligibleEmployee coveredProcedure providerProof wages bonuses welfare = true ↔
+      eligibleEmployee = true ∧ (coveredProcedure = true ∧ (providerProof = true ∧ (wages = true ∧ (bonuses = true ∧ welfare = true)))) := by
+  simp [branch_cc5568450941_32]
+example : branch_cc5568450941_32 true true true true true true = true := by decide
+example : branch_cc5568450941_32 false true true true true true = false := by decide
+example : branch_cc5568450941_32 true false true true true true = false := by decide
+example : branch_cc5568450941_32 true true false true true true = false := by decide
+example : branch_cc5568450941_32 true true true false true true = false := by decide
+example : branch_cc5568450941_32 true true true true false true = false := by decide
+example : branch_cc5568450941_32 true true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十三条　县级以上人民政府……教育、住房、就业等支持措施，减轻家庭生育、养育、教育负担……
+
+[第 33 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L680)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府减轻家庭负担所列财政、教育、住房、就业支持
+def branch_cc5568450941_33 (countyGovernment financial education housing employment : Bool) : Bool :=
+  countyGovernment && (financial && (education && (housing && employment)))
+
+theorem rule_cc5568450941_33 (countyGovernment financial education housing employment : Bool) :
+    branch_cc5568450941_33 countyGovernment financial education housing employment = true ↔
+      countyGovernment = true ∧ (financial = true ∧ (education = true ∧ (housing = true ∧ employment = true))) := by
+  simp [branch_cc5568450941_33]
+example : branch_cc5568450941_33 true true true true true = true := by decide
+example : branch_cc5568450941_33 false true true true true = false := by decide
+example : branch_cc5568450941_33 true false true true true = false := by decide
+example : branch_cc5568450941_33 true true false true true = false := by decide
+example : branch_cc5568450941_33 true true true false true = false := by decide
+example : branch_cc5568450941_33 true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　县级以上人民政府应当根据……当地实际情况……综合采取规划、土地、住房、财政、金融、人才等措施，推动建立普惠托育服务体系……
+
+[第 34 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L702)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府结合当地实际将照护纳入规划并推动普惠托育
+def branch_cc5568450941_34 (countyGovernment localContext childcareInPlan inclusiveService : Bool) : Bool :=
+  countyGovernment && (localContext && (childcareInPlan && inclusiveService))
+
+theorem rule_cc5568450941_34 (countyGovernment localContext childcareInPlan inclusiveService : Bool) :
+    branch_cc5568450941_34 countyGovernment localContext childcareInPlan inclusiveService = true ↔
+      countyGovernment = true ∧ (localContext = true ∧ (childcareInPlan = true ∧ inclusiveService = true)) := by
+  simp [branch_cc5568450941_34]
+example : branch_cc5568450941_34 true true true true = true := by decide
+example : branch_cc5568450941_34 false true true true = false := by decide
+example : branch_cc5568450941_34 true false true true = false := by decide
+example : branch_cc5568450941_34 true true false true = false := by decide
+example : branch_cc5568450941_34 true true true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　……服务设施及配套安全设施……不少于十个托位的标准……服务设施及配套安全设施……
+
+[第 35 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L723)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 居住区按标准配建照护及安全设施，新增托位比例另核
+def branch_cc5568450941_35 (residentialArea standardChildcare safetyFacilities : Bool) : Bool :=
+  residentialArea && (standardChildcare && safetyFacilities)
+
+theorem rule_cc5568450941_35 (residentialArea standardChildcare safetyFacilities : Bool) :
+    branch_cc5568450941_35 residentialArea standardChildcare safetyFacilities = true ↔
+      residentialArea = true ∧ (standardChildcare = true ∧ safetyFacilities = true) := by
+  simp [branch_cc5568450941_35]
+example : branch_cc5568450941_35 true true true = true := by decide
+example : branch_cc5568450941_35 false true true = false := by decide
+example : branch_cc5568450941_35 true false true = false := by decide
+example : branch_cc5568450941_35 true true false = false := by decide
+```
+
+</details>
+
+> 第三十六条　……农村居民中的独生子女父母或者生育两个女孩的父母，按照国家规定由人民政府发给奖励扶助金。……
+
+[第 36 条 · 单类引用要求核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L744)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的单类引用要求核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_36 : Rule :=
+  ⟨"农村居民中的独生子女父母或者生育两个女孩的父母，", "按照国家规定", .national, none, "由人民政府发给奖励扶助金"⟩
+theorem rule_cc5568450941_36 (e : Evidence) :
+    review check_cc5568450941_36 e = .conforms ↔ aligned check_cc5568450941_36 e :=
+  aligned_iff check_cc5568450941_36 e
+example : tests check_cc5568450941_36 =
+    [.conforms, .discrepancy, .pending, .conforms, .conforms, .discrepancy, .pending, .pending,
+     .conforms, .conforms, .outside, .differentAction, .needsReview, .pending] := by rfl
+```
+
+</details>
+
+> 第三十七条　在国家提倡一对夫妻生育一个子女期间，只生育一个子女……患病住院的，其子女所在单位应当……的护理假。护理假期间……
+
+[第 37 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L761)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 独生子女政策期间只育一孩的夫妻因病住院，由子女单位每年给适当护理假
+def branch_cc5568450941_37 (oneChildPeriod oneChildOnly illnessHospitalization childEmployer annualCareLeave : Bool) : Bool :=
+  oneChildPeriod && (oneChildOnly && (illnessHospitalization && (childEmployer && annualCareLeave)))
+
+theorem rule_cc5568450941_37 (oneChildPeriod oneChildOnly illnessHospitalization childEmployer annualCareLeave : Bool) :
+    branch_cc5568450941_37 oneChildPeriod oneChildOnly illnessHospitalization childEmployer annualCareLeave = true ↔
+      oneChildPeriod = true ∧ (oneChildOnly = true ∧ (illnessHospitalization = true ∧ (childEmployer = true ∧ annualCareLeave = true))) := by
+  simp [branch_cc5568450941_37]
+example : branch_cc5568450941_37 true true true true true = true := by decide
+example : branch_cc5568450941_37 false true true true true = false := by decide
+example : branch_cc5568450941_37 true false true true true = false := by decide
+example : branch_cc5568450941_37 true true false true true = false := by decide
+example : branch_cc5568450941_37 true true true false true = false := by decide
+example : branch_cc5568450941_37 true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　在国家提倡一对夫妻生育一个子女期间，农村获得《独生子女父母光荣证》的夫妻和双女户家庭，享受下列优待……(一)优先列为重点扶持对象，在……(二)在劳务输出时优先推荐其家庭劳动力……
+
+[第 38 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L783)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 政策期间农村领证夫妻和农村双女户两类优待对象
+def branch_cc5568450941_38 (policyPeriod rural certifiedCouple twoDaughterHousehold : Bool) : Bool :=
+  policyPeriod && (rural && (certifiedCouple || twoDaughterHousehold))
+
+theorem rule_cc5568450941_38 (policyPeriod rural certifiedCouple twoDaughterHousehold : Bool) :
+    branch_cc5568450941_38 policyPeriod rural certifiedCouple twoDaughterHousehold = true ↔
+      policyPeriod = true ∧ (rural = true ∧ (certifiedCouple = true ∨ twoDaughterHousehold = true)) := by
+  simp [branch_cc5568450941_38]
+example : branch_cc5568450941_38 true true false true = true := by decide
+example : branch_cc5568450941_38 false true false true = false := by decide
+example : branch_cc5568450941_38 true false false true = false := by decide
+example : branch_cc5568450941_38 true true true false = true := by decide
+example : branch_cc5568450941_38 true true false false = false := by decide
+```
+
+</details>
+
+> 第三十九条　提倡和鼓励男方到农村的女方家庭结婚落户，女方所在地应当准予落户。
+
+[第 39 条 · 主语或事项与履行记录 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L806)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的主语或事项与履行记录。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_39 : Rule :=
+  ⟨"提倡和鼓励男方到农村的女方家庭结婚落户，女方所在地", .subject, "应当准予落户"⟩
+theorem rule_cc5568450941_39 (e : Evidence) :
+    review check_cc5568450941_39 e = .supports ↔ e.scope check_cc5568450941_39.lead = .yes ∧
+      e.subject check_cc5568450941_39.lead = .yes ∧ frameMatches check_cc5568450941_39 e = .yes ∧ e.excepted = .no ∧
+      found check_cc5568450941_39 e true = true ∧ found check_cc5568450941_39 e false = false :=
+  support_iff check_cc5568450941_39 e
+example : tests check_cc5568450941_39 =
+    [.supports, .outside, .pending, .unrelated, .pending, .exception, .pending,
+     .noRecord, .rebuts, .conflict, .conflict, .supports, .noRecord, .supports,
+     .supports, .supports, .supports, .supports] := by rfl
+```
+
+</details>
+
+> 第四十条　……社会福利、社会救助等……社会保障制度，促进人口与计划生育工作……独女户、二女绝育户解决生活困难……
+
+[第 40 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L826)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 农村独女户、二女绝育户生活困难的社会救助分支
+def branch_cc5568450941_40 (rural onlyDaughter twoDaughtersSterilized socialAssistance : Bool) : Bool :=
+  rural && ((onlyDaughter || twoDaughtersSterilized) && socialAssistance)
+
+theorem rule_cc5568450941_40 (rural onlyDaughter twoDaughtersSterilized socialAssistance : Bool) :
+    branch_cc5568450941_40 rural onlyDaughter twoDaughtersSterilized socialAssistance = true ↔
+      rural = true ∧ ((onlyDaughter = true ∨ twoDaughtersSterilized = true) ∧ socialAssistance = true) := by
+  simp [branch_cc5568450941_40]
+example : branch_cc5568450941_40 true false true true = true := by decide
+example : branch_cc5568450941_40 false false true true = false := by decide
+example : branch_cc5568450941_40 true true false true = true := by decide
+example : branch_cc5568450941_40 true false false true = false := by decide
+example : branch_cc5568450941_40 true false true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　在国家提倡一对夫妻生育一个子女期间，获得《独生子女父母光荣证》的夫妻，独生子女发生意外伤残、死亡，其父母不再生育或者收养子女的，应当按照国家和省有关规定获得扶助……
+
+[第 41 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L847)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 政策期间领证夫妻的独生子女发生意外伤残或死亡后，父母不再生育收养的扶助资格
+def branch_cc5568450941_41 (policyCertificate accidentalDisability death noFurtherBirth noAdoption : Bool) : Bool :=
+  policyCertificate && ((accidentalDisability || death) && (noFurtherBirth && noAdoption))
+
+theorem rule_cc5568450941_41 (policyCertificate accidentalDisability death noFurtherBirth noAdoption : Bool) :
+    branch_cc5568450941_41 policyCertificate accidentalDisability death noFurtherBirth noAdoption = true ↔
+      policyCertificate = true ∧ ((accidentalDisability = true ∨ death = true) ∧ (noFurtherBirth = true ∧ noAdoption = true)) := by
+  simp [branch_cc5568450941_41]
+example : branch_cc5568450941_41 true false true true true = true := by decide
+example : branch_cc5568450941_41 false false true true true = false := by decide
+example : branch_cc5568450941_41 true true false true true = true := by decide
+example : branch_cc5568450941_41 true false false true true = false := by decide
+example : branch_cc5568450941_41 true false true false true = false := by decide
+example : branch_cc5568450941_41 true false true true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　对模范实行计划生育单位和人口与计划生育工作成绩显著的单位和个人，应当给予表彰、奖励，具体办法由省人民政府另行制定。……
+
+[第 42 条 · 明示承办与办理环节 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L870)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的明示承办与办理环节。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_42 : Rule :=
+  ⟨"对模范实行计划生育单位和人口与计划生育工作成绩显著的单位和个人，应当给予表彰、奖励，具体办法", false, .government, "省人民政府", .drafting, "另行制定"⟩
+theorem rule_cc5568450941_42 (e : Evidence) :
+    review check_cc5568450941_42 e = .matched ↔ confirmed check_cc5568450941_42 e :=
+  matched_iff check_cc5568450941_42 e
+example : tests check_cc5568450941_42 =
+    [.matched, .wrongStep, .wrongOffice, .bothWrong, .pending, .pending,
+     .outside, .pending, .missing, .pending, .matched, .wrongOffice, .wrongOffice,
+     .wrongStep, .wrongStep, .wrongStep, .wrongStep, .wrongStep] := by rfl
+```
+
+</details>
+
+> 第四十三条　县级以上人民政府可以设立人口与计划生育奖励专项经费，用于对实行计划生育公民的奖励和社会保障。……
+
+[第 43 条 · 许可条件与完整事项 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L889)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的许可条件与完整事项。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_43 : Rule := ⟨.may, none, some "县级以上人民政府", .none, "设立人口与计划生育奖励专项经费，用于对实行计划生育公民的奖励和社会保障"⟩
+theorem rule_cc5568450941_43 (e : Evidence) :
+    review check_cc5568450941_43 e = .allowed ↔ established check_cc5568450941_43 e :=
+  established_iff check_cc5568450941_43 e
+example : tests check_cc5568450941_43 =
+    [.allowed, .outside, .outside, .allowed, .allowed, .allowed, .allowed, .pending, .outside] := by rfl
+```
+
+</details>
+
+> 第四十四条　……一万元以上三万元以下罚款……
+
+[第 44 条 · 罚款区间 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L905)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅在本款罚款分支适用的前提下比较金额上下限，不判断是否处罚或其他制裁。
+def check_cc5568450941_44 := inBand 1000000 3000000
+theorem rule_cc5568450941_44 (fen : Nat) :
+    check_cc5568450941_44 fen = true ↔ 1000000 ≤ fen ∧ fen - 1000000 ≤ 2000000 :=
+  offset_iff 1000000 3000000 fen (by decide)
+example : (check_cc5568450941_44 999999, check_cc5568450941_44 1000000, check_cc5568450941_44 3000000, check_cc5568450941_44 3000001) =
+    (false, true, true, false) := by decide
+```
+
+</details>
+
+> 第四十五条　……一万元以上两万元以下罚款……
+
+[第 45 条 · 罚款区间 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L921)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅在本款罚款分支适用的前提下比较金额上下限，不判断是否处罚或其他制裁。
+def check_cc5568450941_45 := inBand 1000000 2000000
+theorem rule_cc5568450941_45 (fen : Nat) :
+    check_cc5568450941_45 fen = true ↔ 1000000 ≤ fen ∧ fen - 1000000 ≤ 1000000 :=
+  offset_iff 1000000 2000000 fen (by decide)
+example : (check_cc5568450941_45 999999, check_cc5568450941_45 1000000, check_cc5568450941_45 2000000, check_cc5568450941_45 2000001) =
+    (false, true, true, false) := by decide
+```
+
+</details>
+
+> 第四十六条　……两倍以上五倍以下罚款……
+
+[第 46 条 · 倍数罚款 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L937)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的倍数罚款。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_46 := scaledBand 2 5
+theorem rule_cc5568450941_46 (base paid : Nat) :
+    check_cc5568450941_46 base paid = true ↔ 0 < base ∧ 2 * base ≤ paid ∧
+      paid - 2 * base ≤ 3 * base :=
+  scaled_offset 2 5 base paid (by decide)
+example : (check_cc5568450941_46 101 201, check_cc5568450941_46 101 202, check_cc5568450941_46 101 505, check_cc5568450941_46 101 506, check_cc5568450941_46 0 0) =
+    (false, true, true, false, false) := by decide
+```
+
+</details>
+
+> 第四十七条　违反本条例规定，不履行协助计划生育管理义务的部门或者单位，由人民政府责令改正，并予以通报批评……对直接负责的主管人员和其他直接责任人员依法给予处分……
+
+[第 47 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L953)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 部门或单位未履行协助义务时由政府责改并通报批评
+def branch_cc5568450941_47 (department unit assistanceBreach ordersCorrection publicCriticism : Bool) : Bool :=
+  (department || unit) && (assistanceBreach && (ordersCorrection && publicCriticism))
+
+theorem rule_cc5568450941_47 (department unit assistanceBreach ordersCorrection publicCriticism : Bool) :
+    branch_cc5568450941_47 department unit assistanceBreach ordersCorrection publicCriticism = true ↔
+      (department = true ∨ unit = true) ∧ (assistanceBreach = true ∧ (ordersCorrection = true ∧ publicCriticism = true)) := by
+  simp [branch_cc5568450941_47]
+example : branch_cc5568450941_47 true false true true true = true := by decide
+example : branch_cc5568450941_47 false false true true true = false := by decide
+example : branch_cc5568450941_47 false true true true true = true := by decide
+example : branch_cc5568450941_47 false true false true true = false := by decide
+example : branch_cc5568450941_47 false true true false true = false := by decide
+example : branch_cc5568450941_47 false true true true false = false := by decide
+```
+
+</details>
+
+> 第四十八条　经依法鉴定因施行计划生育手术造成身体伤害系施行手术单位过错所致，受术者的治疗费由施行手术的单位承担，施行手术的单位还应当依法承担相应的民事责任……构成医疗事故的，按照国家有关医疗事故处理的规定执行……
+
+[第 48 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L975)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 经依法鉴定伤害因施术单位过错造成时该单位承担治疗费，其他责任另核
+def branch_cc5568450941_48 (lawfulAssessment proceduralInjury providerFault providerPays : Bool) : Bool :=
+  lawfulAssessment && (proceduralInjury && (providerFault && providerPays))
+
+theorem rule_cc5568450941_48 (lawfulAssessment proceduralInjury providerFault providerPays : Bool) :
+    branch_cc5568450941_48 lawfulAssessment proceduralInjury providerFault providerPays = true ↔
+      lawfulAssessment = true ∧ (proceduralInjury = true ∧ (providerFault = true ∧ providerPays = true)) := by
+  simp [branch_cc5568450941_48]
+example : branch_cc5568450941_48 true true true true = true := by decide
+example : branch_cc5568450941_48 false true true true = false := by decide
+example : branch_cc5568450941_48 true false true true = false := by decide
+example : branch_cc5568450941_48 true true false true = false := by decide
+example : branch_cc5568450941_48 true true true false = false := by decide
+```
+
+</details>
+
+> 第四十九条　计划生育工作人员有下列情形之一的，由其所在单位或者上级主管……有违法所得的，没收违法所得:……对举报人口与计划生育工作中弄虚作假、徇私舞弊等行为的……
+
+[第 49 条 · 适用条件与行为分支 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L996)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 工作人员有列明情形且有违法所得时没收所得，处分另核
+def branch_cc5568450941_49 (planningStaff listedMisconduct illegalProceeds confiscation : Bool) : Bool :=
+  planningStaff && (listedMisconduct && (illegalProceeds && confiscation))
+
+theorem rule_cc5568450941_49 (planningStaff listedMisconduct illegalProceeds confiscation : Bool) :
+    branch_cc5568450941_49 planningStaff listedMisconduct illegalProceeds confiscation = true ↔
+      planningStaff = true ∧ (listedMisconduct = true ∧ (illegalProceeds = true ∧ confiscation = true)) := by
+  simp [branch_cc5568450941_49]
+example : branch_cc5568450941_49 true true true true = true := by decide
+example : branch_cc5568450941_49 false true true true = false := by decide
+example : branch_cc5568450941_49 true false true true = false := by decide
+example : branch_cc5568450941_49 true true false true = false := by decide
+example : branch_cc5568450941_49 true true true false = false := by decide
+```
+
+</details>
+
+> 第五十条　违反本条例规定构成犯罪的，依法追究刑事责任。
+
+[第 50 条 · 追责前提及认定核对 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L1018)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的追责前提及认定核对。适用前提、是否属于例外及其他款项另核。
+def check_cc5568450941_50 : Rule :=
+  ⟨"违反本条例规定构成犯罪的", "依法追究刑事责任", .liability⟩
+theorem rule_cc5568450941_50 (e : Evidence) :
+    inspectCase check_cc5568450941_50 e = .documented ↔ e.sameMatter = true ∧
+    e.facts check_cc5568450941_50.situation = .yes ∧ e.responseScope check_cc5568450941_50.response = .yes ∧
+    e.exceptionApplies = .no ∧ additional check_cc5568450941_50.branch e = .yes ∧
+    e.record check_cc5568450941_50.branch check_cc5568450941_50.response = .yes :=
+  documented_iff check_cc5568450941_50 e
+example : tests check_cc5568450941_50 =
+    [.documented, .otherCase, .notTriggered, .pending, .otherCase, .pending,
+     .exception, .pending, .unrecorded, .pending, .documented, .documented, .pending] := by rfl
+```
+
+</details>
+
+> 第五十一条　本条例自2009年5月1日起施行。
+
+[第 51 条 · 施行日 · 查看 Lean 形式化](江西省人口与计划生育条例.lean#L1039)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 只比较所引起算日，公布事件由外部提供。起算日不代表修正时间或现行效力。
+def check_cc5568450941_51 := reached 20090501
+theorem rule_cc5568450941_51 (d : Nat) (h : check_cc5568450941_51 d) (later : Nat) (le : d ≤ later) :
+    check_cc5568450941_51 later := reached_later h le
+example : ¬ check_cc5568450941_51 20090430 ∧ check_cc5568450941_51 20090501 := by
+  unfold check_cc5568450941_51 reached
+  decide
 ```
 
 </details>
@@ -425,7 +1591,7 @@ example : article18Prohibited false false 0 .washAtDock = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [江西省人口与计划生育条例](原文/江西省人口与计划生育条例.md) | [法源](https://www.quannan.gov.cn/qnxxxgk/wsjkxx/202501/ae41a9684125499799de1b202db63d5f.shtml) | 51 | [31](江西省人口与计划生育条例.lean#L17) |
+| [江西省人口与计划生育条例](原文/江西省人口与计划生育条例.md) | [法源](https://www.quannan.gov.cn/qnxxxgk/wsjkxx/202501/ae41a9684125499799de1b202db63d5f.shtml) | 51 | [1](江西省人口与计划生育条例.lean#L60) · [2](江西省人口与计划生育条例.lean#L82) · [3](江西省人口与计划生育条例.lean#L98) · [4](江西省人口与计划生育条例.lean#L120) · [5](江西省人口与计划生育条例.lean#L144) · [6](江西省人口与计划生育条例.lean#L168) · [7](江西省人口与计划生育条例.lean#L184) · [8](江西省人口与计划生育条例.lean#L199) · [9](江西省人口与计划生育条例.lean#L220) · [10](江西省人口与计划生育条例.lean#L241) · [11](江西省人口与计划生育条例.lean#L262) · [12](江西省人口与计划生育条例.lean#L284) · [13](江西省人口与计划生育条例.lean#L307) · [14](江西省人口与计划生育条例.lean#L322) · [15](江西省人口与计划生育条例.lean#L344) · [16](江西省人口与计划生育条例.lean#L368) · [17](江西省人口与计划生育条例.lean#L383) · [18](江西省人口与计划生育条例.lean#L405) · [19](江西省人口与计划生育条例.lean#L420) · [20](江西省人口与计划生育条例.lean#L442) · [21](江西省人口与计划生育条例.lean#L457) · [22](江西省人口与计划生育条例.lean#L478) · [23](江西省人口与计划生育条例.lean#L500) · [24](江西省人口与计划生育条例.lean#L521) · [25](江西省人口与计划生育条例.lean#L541) · [26](江西省人口与计划生育条例.lean#L563) · [27](江西省人口与计划生育条例.lean#L585) · [28](江西省人口与计划生育条例.lean#L606) · [29](江西省人口与计划生育条例.lean#L622) · [30](江西省人口与计划生育条例.lean#L642) · [31](江西省人口与计划生育条例.lean#L37) · [32](江西省人口与计划生育条例.lean#L657) · [33](江西省人口与计划生育条例.lean#L680) · [34](江西省人口与计划生育条例.lean#L702) · [35](江西省人口与计划生育条例.lean#L723) · [36](江西省人口与计划生育条例.lean#L744) · [37](江西省人口与计划生育条例.lean#L761) · [38](江西省人口与计划生育条例.lean#L783) · [39](江西省人口与计划生育条例.lean#L806) · [40](江西省人口与计划生育条例.lean#L826) · [41](江西省人口与计划生育条例.lean#L847) · [42](江西省人口与计划生育条例.lean#L870) · [43](江西省人口与计划生育条例.lean#L889) · [44](江西省人口与计划生育条例.lean#L905) · [45](江西省人口与计划生育条例.lean#L921) · [46](江西省人口与计划生育条例.lean#L937) · [47](江西省人口与计划生育条例.lean#L953) · [48](江西省人口与计划生育条例.lean#L975) · [49](江西省人口与计划生育条例.lean#L996) · [50](江西省人口与计划生育条例.lean#L1018) · [51](江西省人口与计划生育条例.lean#L1039) |
 | [江西省人民代表大会常务委员会关于政府规章设定罚款限额的规定](原文/江西省人民代表大会常务委员会关于政府规章设定罚款限额的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818bd27b26018bdc0e45163ae4) | 5 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L29) · [2](江西省人民代表大会常务委员会关于政府规章设定罚款限额的规定.lean#L11) · [第 3 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [4](江西省人民代表大会常务委员会关于政府规章设定罚款限额的规定.lean#L37) · [第 5 条 · 施行日](条文补录14202.lean#L146) |
 | [江西省人民代表大会常务委员会组成人员守则](原文/江西省人民代表大会常务委员会组成人员守则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d4101920aa60c153b76) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 释义的正向归入](条文补录21201.lean#L56) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 4 条 · 义务](行为规范001.lean#L127) · [第 5 条 · 办理程度核对](条文补录2501.lean#L52) · [第 6 条 · 原则适用核对](条文补录3801.lean#L12) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 8 条 · 义务](行为规范001.lean#L131) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [10](江西省人民代表大会常务委员会组成人员守则.lean#L11) · [第 11 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [12](江西省人民代表大会常务委员会组成人员守则.lean#L28) · [第 13 条 · 义务](行为规范001.lean#L135) · [第 14 条 · 义务](行为规范001.lean#L139) · [第 15 条 · 办理程度核对](条文补录2501.lean#L65) · [第 16 条 · 义务](行为规范001.lean#L143) · [第 17 条 · 义务](行为规范001.lean#L147) · [第 18 条 · 施行日](条文补录18101.lean#L31) |
 | [江西省保护人民代表大会代表人身自由的规定](原文/江西省保护人民代表大会代表人身自由的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db001920a9d7e8d243d) | 11 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 立即办理](条文补录1201.lean#L91) · [第 4 条 · 阶段义务](条文补录501.lean#L132) · [5](江西省保护人民代表大会代表人身自由的规定.lean#L11) · [第 6 条 · 明示记载内容核对](条文补录3001.lean#L90) · [7](江西省保护人民代表大会代表人身自由的规定.lean#L41) · [第 8 条 · 前件和对应事项之事后办理](条文补录19501.lean#L116) · [9](江西省保护人民代表大会代表人身自由的规定.lean#L70) · [第 10 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 11 条 · 施行日](条文补录14202.lean#L295) |

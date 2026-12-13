@@ -744,6 +744,127 @@ def match_sentence(model, text, record):
             return record
 
 
+# 归档校勘只对列明的版本、条号、哈希和参数有效。
+ERRATA_KINDS = {'校勘施行日', '表列距离的并列条件', '罚款的全额上缴与财政层级'}
+ARCHIVE_ERRATA = {
+    ('4028abcc612777930161283ab0d47a25', 35): (
+        'c6c540c0afe5e9b4872bd08e42b856c45315cd17274ad2c66e2e2e07368ab6ca',
+        '校勘施行日', [20070201],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。',
+        ['https://faolex.fao.org/docs/pdf/chn140583.pdf#page=1', 'https://www.jsrd.gov.cn/qwfb/sjfg/200812/t20081231_1221043.shtml']),
+    ('4028abcc612777930161285521ca148a', 34): (
+        '25f929ddbff2dbcc0aeb8a04672c9cf0687b1849d302e9854bda46ed046e6ca2',
+        '校勘施行日', [19991001],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。',
+        ['https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1999-24-17.pdf#page=1']),
+    ('ff80818198a7eafa0198e020498508ef', 51): (
+        'c8db7e0c54e83813c87d05be9a120c0e3178184e3bdec795e36e9d94e4cf91ae',
+        '校勘施行日', [20251001],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。',
+        ['https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202508/t20250804_961558.htm', 'https://zjrb.zjol.com.cn/html/2025-08/02/content_3841511.htm?div=-1']),
+    ('ff808081736ba74201744c66b5d40735', 49): (
+        '82de14e4b818cdb0c1233d4d6d1bb1a4e942f75080088ede48ec61115b340c2f',
+        '校勘施行日', [20070101],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。所列材料为转载，限于所示日期的对照，仍待原始公报复核。',
+        ['https://www.chinaacc.com/new/63/74/117/2006/11/wa73053514415111600221412-0.htm', 'https://www.lvga.com/fagui/jjl/zbtb/972892.shtml']),
+    ('4028abcc61277793016127f69d4036ff', 57): (
+        '19908e464d87ffcef9220da59effd783b701edfb2d53377cc246f9232771eb91',
+        '校勘施行日', [20150701],
+        '归档止于“本条”。按对应通过和批准记录及对照文本第五十七条补核日期。',
+        ['https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=59050']),
+    ('ff8080816ecb2302016ed499ebb83e34', 32): (
+        '3cf9b4558309ebe7ea94913b0ce57b89c056cf820181f26478e03debc070790f',
+        '校勘施行日', [20041201],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。',
+        ['https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=68492']),
+    ('ff8080816ecb2302016ed4d260c94293', 20): (
+        'a0c56054fcf01e1bd625588d1b905b872824d3de0cac5b0f0a6b3e517e9c9227',
+        '表列距离的并列条件', [],
+        '仅译表头及分类关系。水平和垂直条件均需达到。本条表格在档案中有断行，不解读电压标签。适用行、对应工况的实测距离和同一行的三个最低值均由外部核定，使用同一单位。',
+        ['https://wb.flk.npc.gov.cn/dfxfg/PDF/b2795ff37b824508a99637e54200c5fe.pdf#page=4']),
+    ('4028abcc61277793016127fd82033e83', 47): (
+        '713f0039330d62d8449668d3987fcef688b4be73a7c09775e3a066ec30fc0510',
+        '校勘施行日', [20100101],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。',
+        ['https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=15671', 'https://zyghj.quanzhou.gov.cn/xxgk/zdxxgk/hdsygsggl/202307/W020230728635509422528.pdf#page=8']),
+    ('ff80808175265dd40176938f6b721774', 45): (
+        '5113623c84bd8310fd2bad65c9a750e299bc179e1b56836a3e8fcda48bd0c028',
+        '校勘施行日', [20100101],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。',
+        ['https://www.hunan.gov.cn/hnszf/xxgk/yjgl/flfg_1/201301/t20130108_4866588.html', 'https://hunan.gov.cn/hnszf/xxgk/yjgl/flfg_1/201301/t20130108_4866550.html']),
+    ('4028abcc6127779301612824981a66dc', 64): (
+        '6351e8675f14b7008f5c62aa43d61afb447c243745107ce0ddf1c7f4bccebf19',
+        '校勘施行日', [20140901],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。所列材料为转载，限于所示日期的对照，仍待原始公报复核。',
+        ['https://falvdb.com/law/codex/acts/357247-%E5%9B%9B%E5%B7%9D%E7%9C%81%E3%80%8A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E6%B3%95%E3%80%8B%E5%AE%9E%E6%96%BD%E5%8A%9E%E6%B3%95', 'https://www.huibaoshu.com/fagui/177958912662472.html']),
+    ('4028abcc612777930161288518ed3d0a', 28): (
+        '084826d4ea5998d92c1cde7c575f5e3e6ca43009fcaf45d6863093003aa469c6',
+        '校勘施行日', [20000101],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。所列材料为转载，限于所示日期的对照，仍待原始公报复核。',
+        ['https://www.110.com/fagui/law_402064.html', 'https://www.haolvshi.com.cn/flfgk/2083.html']),
+    ('4028abcc61277793016127ce9c300e8a', 37): (
+        '602284fffd38e0fa5f82c4c78e764a10ca5c181ca402c16eceafc9d3dc85f0dc',
+        '校勘施行日', [20090101],
+        '归档字形有缺损。按对照材料核对末条所指起算日，不以修订日期替代。所列材料为转载，限于所示日期的对照，仍待原始公报复核。',
+        ['https://www.laodongfa.com/stadata/bmgz/7103.html', 'https://falvdb.com/law/codex/acts/340514-%25E8%25B4%25B5%25E5%25B7%259E%25E7%259C%2581%25E4%25BC%2581%25E4%25B8%259A%25E6%25B0%2591%25E4%25B8%25BB%25E7%25AE%25A1%25E7%2590%2586%25E6%259D%25A1%25E4%25BE%258B']),
+    ('4028abcc61277793016127e92f6a2887', 20): (
+        '65254505f4109f7a5d37429ce2ff89195fc5a570891ec050adfb9d3200df9ea8',
+        '罚款的全额上缴与财政层级', [],
+        '归档中的“罚敖”按体育主管部门所载文本第二十条对照为罚款。仅在本条罚款成立且金额已知时，检查全部缴同级地方财政的两个条件。',
+        ['https://www.sport.gov.cn/gdnps/files/c25525205/25525217.pdf#page=4']),
+}
+
+
+def reviewed_segment(uid, k, title, text, kind, quote, values, tag, render):
+    expected, classification, params, note, urls = ARCHIVE_ERRATA[uid, k]
+    if (kind != classification or params != values
+            or quote != text.split('　', 1)[1].splitlines()[0]
+            or hashlib.sha256(text.encode()).hexdigest() != expected):
+        raise ValueError((uid, k, '校勘与归档条文不符'))
+    cite = '\n'.join('对照材料 ' + url for url in urls)
+    original = text.splitlines()[0]
+    if kind == '表列距离的并列条件':
+        original = '\n'.join(text.splitlines()[:8]) + '\n……'
+    segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n归档原文节选\n{original}\n{note}\n{cite}\n-/\n'
+    label = kind
+    if kind == '校勘施行日':
+        label = '施行日'
+        core = render(tag, label, values)
+    elif kind == '罚款的全额上缴与财政层级':
+        core = f"""def check_{tag} (fine paid : Nat) (sameLevelLocalTreasury : Bool) : Prop :=
+  paid = fine ∧ sameLevelLocalTreasury = true
+
+theorem rule_{tag} (fine paid : Nat) (sameLevelLocalTreasury : Bool) :
+    check_{tag} fine paid sameLevelLocalTreasury →
+    (paid < fine ∨ sameLevelLocalTreasury = false) → False := by
+  rintro ⟨amount, recipient⟩ (short | wrong)
+  · exact (Nat.ne_of_lt short) amount
+  · simp [recipient] at wrong
+
+example : check_{tag} 100 100 true := by unfold check_{tag}; decide
+example : ¬ check_{tag} 100 99 true := by unfold check_{tag}; decide
+example : ¬ check_{tag} 100 100 false := by unfold check_{tag}; decide"""
+    else:
+        # 规定表列的第一类植物及其他植物二选一。不给断行的电压标签补数字。
+        core = f"""def check_{tag} (firstCategory : Bool)
+    (horizontal vertical minHorizontal minListed minOther : Nat) : Prop :=
+  minHorizontal ≤ horizontal ∧
+  (if firstCategory then minListed else minOther) ≤ vertical
+
+theorem rule_{tag} (listed : Bool) (h v mh ml mo : Nat) :
+    check_{tag} listed h v mh ml mo ↔
+    mh ≤ h ∧ ((listed = true ∧ ml ≤ v) ∨ (listed = false ∧ mo ≤ v)) := by
+  cases listed <;> simp [check_{tag}]
+
+-- 数字仅测试分支，不代表电压行的实际距离。
+example : check_{tag} true 10 5 10 5 8 := by unfold check_{tag}; decide
+example : ¬ check_{tag} false 10 5 10 5 8 := by unfold check_{tag}; decide
+example : check_{tag} false 10 8 10 5 8 := by unfold check_{tag}; decide
+example : ¬ check_{tag} true 9 8 10 5 8 := by unfold check_{tag}; decide"""
+    return label, segment + core + '\n\n'
+
+
+
 def generate(file, city, inv, ids, names, out, imports, module):
     records = json.loads(file.read_text())
     # 单一规则族保留原来的文件和行号。多种规则族并存时，各类仍各自校对原文和生成定理。
@@ -934,6 +1055,17 @@ def _generate_group(file, records, city, inv, ids, names, out, imports, module):
         text = article(raw,marks,k)
         if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
+        if kind in ERRATA_KINDS:
+            tag = hashlib.sha256(uid.encode()).hexdigest()[:12]+'_'+str(k)
+            name = 'LocalLaw.Supplement.rule_'+tag
+            if name in names:
+                raise ValueError(name)
+            label, segment = reviewed_segment(uid, k, title, text, kind, quote, values, tag, render)
+            names.add(name)
+            law['model'][k] = (path,text,label,line)
+            code.append(segment)
+            line += segment.count('\n')
+            continue
         if kind in START_LABELS or kind == '原文指定施行日':
             found = (commencement_fragment(text) or local_start(text) or printed_start(text) or direct_calendar_start(text) or headed_start(text)) if k == len(marks) else None
         elif model is scoped_acts and kind in scoped_acts.ADMIN_KINDS:

@@ -2,7 +2,7 @@
 
 [返回山西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **216 件**。其中 205 件合计 **8,559 条**，11 件条数待核。已开始 205 件，含 8309 条规则和 203 条施行日。
+候选 **216 件**。其中 205 件合计 **8,559 条**，11 件条数待核。已开始 205 件，含 8355 条规则和 204 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -533,9 +533,602 @@ example : respectsApplicantCharges ⟨false, false, true, false, false⟩ = fals
 
 2021年9月29日第二次修订。
 
+> 第一条　为了促进人口长期均衡发展，实现人口与经济、社会、资源、环境协调……发展，根据《中华人民共和国人口与计划生育法》等有关法律、行政法规，结合本省实际，制定本条例……
+
+[第 1 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 立法目的中长期均衡和协调发展与依据、本省实际的并列关系
+def branch_d7fa891ed120_1 (balancedPopulation coordinatedDevelopment statutoryBasis localContext : Bool) : Bool :=
+  balancedPopulation && (coordinatedDevelopment && (statutoryBasis && localContext))
+
+theorem rule_d7fa891ed120_1 (balancedPopulation coordinatedDevelopment statutoryBasis localContext : Bool) :
+    branch_d7fa891ed120_1 balancedPopulation coordinatedDevelopment statutoryBasis localContext = true ↔
+      balancedPopulation = true ∧ (coordinatedDevelopment = true ∧ (statutoryBasis = true ∧ localContext = true)) := by
+  simp [branch_d7fa891ed120_1]
+example : branch_d7fa891ed120_1 true true true true = true := by decide
+example : branch_d7fa891ed120_1 false true true true = false := by decide
+example : branch_d7fa891ed120_1 true false true true = false := by decide
+example : branch_d7fa891ed120_1 true true false true = false := by decide
+example : branch_d7fa891ed120_1 true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　……本省行政区域内的机关、社会团体、企业事业单位和其他组织……户籍在本省的公民……流动人口的计划生育工作由其户籍所在地和现居住地的人民政府共同负责管理，以现居住地为主……
+
+[第 2 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 本省内列明组织与本省户籍公民分别构成适用范围，流动人口另核
+def branch_d7fa891ed120_2 (inProvince listedOrg citizen provincialHousehold : Bool) : Bool :=
+  (inProvince && listedOrg) || (citizen && provincialHousehold)
+
+theorem rule_d7fa891ed120_2 (inProvince listedOrg citizen provincialHousehold : Bool) :
+    branch_d7fa891ed120_2 inProvince listedOrg citizen provincialHousehold = true ↔
+      (inProvince = true ∧ listedOrg = true) ∨ (citizen = true ∧ provincialHousehold = true) := by
+  simp [branch_d7fa891ed120_2]
+example : branch_d7fa891ed120_2 true true false false = true := by decide
+example : branch_d7fa891ed120_2 false true false false = false := by decide
+example : branch_d7fa891ed120_2 true false false false = false := by decide
+example : branch_d7fa891ed120_2 false false true true = true := by decide
+example : branch_d7fa891ed120_2 false false false true = false := by decide
+example : branch_d7fa891ed120_2 false false true false = false := by decide
+```
+
+</details>
+
+> 第三条　……当坚持人口与发展综合决策，坚持国家指导与群众自愿、宣传教育与利益导向、依法管理与优质服务相结合，采取综合措施，调控人口数量，提高人口素质，推动实现适度生育水平，优化人口……
+
+[第 3 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L91)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 人口与发展综合决策和国家指导、群众自愿结合的原则
+def branch_d7fa891ed120_3 (integratedDecisions govtGuidance publicVolition : Bool) : Bool :=
+  integratedDecisions && (govtGuidance && publicVolition)
+
+theorem rule_d7fa891ed120_3 (integratedDecisions govtGuidance publicVolition : Bool) :
+    branch_d7fa891ed120_3 integratedDecisions govtGuidance publicVolition = true ↔
+      integratedDecisions = true ∧ (govtGuidance = true ∧ publicVolition = true) := by
+  simp [branch_d7fa891ed120_3]
+example : branch_d7fa891ed120_3 true true true = true := by decide
+example : branch_d7fa891ed120_3 false true true = false := by decide
+example : branch_d7fa891ed120_3 true false true = false := by decide
+example : branch_d7fa891ed120_3 true true false = false := by decide
+```
+
+</details>
+
+> 第四条　公民有依法实行计划生育的义务。公民实行计划生育享有的合法权益受法律保护……
+
+[第 4 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L111)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 公民实行计划生育中合法权益的保护范围
+def branch_d7fa891ed120_4 (citizen lawfulFamilyPlanning legalInterest : Bool) : Bool :=
+  citizen && (lawfulFamilyPlanning && legalInterest)
+
+theorem rule_d7fa891ed120_4 (citizen lawfulFamilyPlanning legalInterest : Bool) :
+    branch_d7fa891ed120_4 citizen lawfulFamilyPlanning legalInterest = true ↔
+      citizen = true ∧ (lawfulFamilyPlanning = true ∧ legalInterest = true) := by
+  simp [branch_d7fa891ed120_4]
+example : branch_d7fa891ed120_4 true true true = true := by decide
+example : branch_d7fa891ed120_4 false true true = false := by decide
+example : branch_d7fa891ed120_4 true false true = false := by decide
+example : branch_d7fa891ed120_4 true true false = false := by decide
+```
+
+</details>
+
+> 第五条　县级以上人民政府应当将人口发展规划纳入国民经济和社会发展规划……制定和完善有利于统筹解决人口数量、素质、结构等问题的政策，组织、协调有关部门共同做好人口和计划生育工作……
+
+[第 5 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L131)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府同时纳入发展规划和本级预算的事项
+def branch_d7fa891ed120_5 (countyOrHigher populationPlanInDevelopment costsInBudget : Bool) : Bool :=
+  countyOrHigher && (populationPlanInDevelopment && costsInBudget)
+
+theorem rule_d7fa891ed120_5 (countyOrHigher populationPlanInDevelopment costsInBudget : Bool) :
+    branch_d7fa891ed120_5 countyOrHigher populationPlanInDevelopment costsInBudget = true ↔
+      countyOrHigher = true ∧ (populationPlanInDevelopment = true ∧ costsInBudget = true) := by
+  simp [branch_d7fa891ed120_5]
+example : branch_d7fa891ed120_5 true true true = true := by decide
+example : branch_d7fa891ed120_5 false true true = false := by decide
+example : branch_d7fa891ed120_5 true false true = false := by decide
+example : branch_d7fa891ed120_5 true true false = false := by decide
+```
+
+</details>
+
+> 第六条　县级以上人民政府应当采取……积极生育支持措施……普惠托育服务体系，发展……
+
+[第 6 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L151)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府生育支持、普惠托育与家政服务三项措施
+def branch_d7fa891ed120_6 (countyOrHigher birthSupport inclusiveChildcare domesticServices : Bool) : Bool :=
+  countyOrHigher && (birthSupport && (inclusiveChildcare && domesticServices))
+
+theorem rule_d7fa891ed120_6 (countyOrHigher birthSupport inclusiveChildcare domesticServices : Bool) :
+    branch_d7fa891ed120_6 countyOrHigher birthSupport inclusiveChildcare domesticServices = true ↔
+      countyOrHigher = true ∧ (birthSupport = true ∧ (inclusiveChildcare = true ∧ domesticServices = true)) := by
+  simp [branch_d7fa891ed120_6]
+example : branch_d7fa891ed120_6 true true true true = true := by decide
+example : branch_d7fa891ed120_6 false true true true = false := by decide
+example : branch_d7fa891ed120_6 true false true true = false := by decide
+example : branch_d7fa891ed120_6 true true false true = false := by decide
+example : branch_d7fa891ed120_6 true true true false = false := by decide
+```
+
+</details>
+
+> 第七条　……人口和计划生育工作目标管理责任制的实施情况，应当作为考核各级人民政府及其主要负责人政绩的重要内容。
+
+[第 7 条 · 主语或事项与履行记录 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L174)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的主语或事项与履行记录。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_7 : Rule :=
+  ⟨"人口和计划生育工作目标管理责任制的实施情况，", .subject, "应当作为考核各级人民政府及其主要负责人政绩的重要内容"⟩
+theorem rule_d7fa891ed120_7 (e : Evidence) :
+    review check_d7fa891ed120_7 e = .supports ↔ e.scope check_d7fa891ed120_7.lead = .yes ∧
+      e.subject check_d7fa891ed120_7.lead = .yes ∧ frameMatches check_d7fa891ed120_7 e = .yes ∧ e.excepted = .no ∧
+      found check_d7fa891ed120_7 e true = true ∧ found check_d7fa891ed120_7 e false = false :=
+  support_iff check_d7fa891ed120_7 e
+example : tests check_d7fa891ed120_7 =
+    [.supports, .outside, .pending, .unrelated, .pending, .exception, .pending,
+     .noRecord, .rebuts, .conflict, .conflict, .supports, .noRecord, .supports,
+     .supports, .supports, .supports, .supports] := by rfl
+```
+
+</details>
+
+> 第八条　……县级以上人民政府其他部门应当根据职责分工，做好有关的人口和计划生育工作。
+
+[第 8 条 · 县级以上职责 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L195)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的县级以上职责。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_8 : Rule := ⟨.countyUp, "县级以上人民政府其他部门", "根据职责分工，做好有关的人口和计划生育工作", false⟩
+theorem rule_d7fa891ed120_8 (xs : List Entry) :
+    review check_d7fa891ed120_8 xs = .conflict ↔ ∃ x ∈ xs, contrary check_d7fa891ed120_8 x :=
+  witness _ _
+example : tests check_d7fa891ed120_8 .county .province .township =
+    [.clear, .conflict, .outside, .pending, .pending, .outside, .outside, .conflict] := by rfl
+```
+
+</details>
+
+> 第九条　村民委员会、居民委员会应当依法做好人口……机关、社会团体、企业事业单位和其他组织应当安排必要的……做好本单位的人口……
+
+[第 9 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L210)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 列明单位安排必要经费并做好本单位工作，村居委会职责另核
+def branch_d7fa891ed120_9 (governmentBody socialGroup enterpriseOrInstitution otherOrg funding inhouseWork : Bool) : Bool :=
+  (governmentBody || (socialGroup || (enterpriseOrInstitution || otherOrg))) && (funding && inhouseWork)
+
+theorem rule_d7fa891ed120_9 (governmentBody socialGroup enterpriseOrInstitution otherOrg funding inhouseWork : Bool) :
+    branch_d7fa891ed120_9 governmentBody socialGroup enterpriseOrInstitution otherOrg funding inhouseWork = true ↔
+      (governmentBody = true ∨ (socialGroup = true ∨ (enterpriseOrInstitution = true ∨ otherOrg = true))) ∧ (funding = true ∧ inhouseWork = true) := by
+  simp [branch_d7fa891ed120_9]
+example : branch_d7fa891ed120_9 true false false false true true = true := by decide
+example : branch_d7fa891ed120_9 false false false false true true = false := by decide
+example : branch_d7fa891ed120_9 false true false false true true = true := by decide
+example : branch_d7fa891ed120_9 false false true false true true = true := by decide
+example : branch_d7fa891ed120_9 false false false true true true = true := by decide
+example : branch_d7fa891ed120_9 false false false true false true = false := by decide
+example : branch_d7fa891ed120_9 false false false true true false = false := by decide
+```
+
+</details>
+
+> 第十条　工会、共产主义青年团、妇女联合会……和计划生育协会等社会团体、企业事业单位、其他组织以及公民，应当协助……人民政府开展人口和计划生育工作……
+
+[第 10 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L233)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 列明组织或公民协助政府工作的义务
+def branch_d7fa891ed120_10 (socialOrg enterpriseOrInstitution otherOrg citizen assistsGovt : Bool) : Bool :=
+  (socialOrg || (enterpriseOrInstitution || (otherOrg || citizen))) && assistsGovt
+
+theorem rule_d7fa891ed120_10 (socialOrg enterpriseOrInstitution otherOrg citizen assistsGovt : Bool) :
+    branch_d7fa891ed120_10 socialOrg enterpriseOrInstitution otherOrg citizen assistsGovt = true ↔
+      (socialOrg = true ∨ (enterpriseOrInstitution = true ∨ (otherOrg = true ∨ citizen = true))) ∧ assistsGovt = true := by
+  simp [branch_d7fa891ed120_10]
+example : branch_d7fa891ed120_10 true false false false true = true := by decide
+example : branch_d7fa891ed120_10 false false false false true = false := by decide
+example : branch_d7fa891ed120_10 false true false false true = true := by decide
+example : branch_d7fa891ed120_10 false false true false true = true := by decide
+example : branch_d7fa891ed120_10 false false false true true = true := by decide
+example : branch_d7fa891ed120_10 false false false true false = false := by decide
+```
+
+</details>
+
+> 第十一条　提倡适龄婚育、优生优育。一对夫妻可以生育三个子女。夫妻现有三个子女，其中一个子女因意外原因或者患有非遗传性疾病，经鉴定为残疾的，可以再生育一个子女……再婚夫妻再婚前生育的子女，不合并计算……
+
+[第 11 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L255)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 已有三个子女，其中同一子女因规定原因被鉴定残疾的再生育一人分支
+def branch_d7fa891ed120_11 (threeChildren accident nonHereditary assessedDisability : Bool) : Bool :=
+  threeChildren && ((accident || nonHereditary) && assessedDisability)
+
+theorem rule_d7fa891ed120_11 (threeChildren accident nonHereditary assessedDisability : Bool) :
+    branch_d7fa891ed120_11 threeChildren accident nonHereditary assessedDisability = true ↔
+      threeChildren = true ∧ ((accident = true ∨ nonHereditary = true) ∧ assessedDisability = true) := by
+  simp [branch_d7fa891ed120_11]
+example : branch_d7fa891ed120_11 true false true true = true := by decide
+example : branch_d7fa891ed120_11 false false true true = false := by decide
+example : branch_d7fa891ed120_11 true true false true = true := by decide
+example : branch_d7fa891ed120_11 true false false true = false := by decide
+example : branch_d7fa891ed120_11 true false true false = false := by decide
+```
+
+</details>
+
+> 第十二条　……子女的，应当到一方户籍所在地或者现居住地村（居）民委员会免费办理生育服务登记……提供真实、有效的证明材料……
+
+[第 12 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L276)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 一方户籍地或现居地村居办理及网上申请两种途径，材料另核
+def branch_d7fa891ed120_12 (birth online localCommittee registeredPlace currentResidence : Bool) : Bool :=
+  birth && (online || (localCommittee && (registeredPlace || currentResidence)))
+
+theorem rule_d7fa891ed120_12 (birth online localCommittee registeredPlace currentResidence : Bool) :
+    branch_d7fa891ed120_12 birth online localCommittee registeredPlace currentResidence = true ↔
+      birth = true ∧ (online = true ∨ (localCommittee = true ∧ (registeredPlace = true ∨ currentResidence = true))) := by
+  simp [branch_d7fa891ed120_12]
+example : branch_d7fa891ed120_12 true false true false true = true := by decide
+example : branch_d7fa891ed120_12 false false true false true = false := by decide
+example : branch_d7fa891ed120_12 true true false false false = true := by decide
+example : branch_d7fa891ed120_12 true false false false false = false := by decide
+example : branch_d7fa891ed120_12 true false false false true = false := by decide
+example : branch_d7fa891ed120_12 true false true true false = true := by decide
+example : branch_d7fa891ed120_12 true false true false false = false := by decide
+```
+
+</details>
+
+> 第十三条　县级以上人民政府应当……提高生育服务……管理规范化、便利化水平……
+
+[第 13 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L299)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府提高登记管理规范化与便利化水平
+def branch_d7fa891ed120_13 (countyOrHigher standardization convenience : Bool) : Bool :=
+  countyOrHigher && (standardization && convenience)
+
+theorem rule_d7fa891ed120_13 (countyOrHigher standardization convenience : Bool) :
+    branch_d7fa891ed120_13 countyOrHigher standardization convenience = true ↔
+      countyOrHigher = true ∧ (standardization = true ∧ convenience = true) := by
+  simp [branch_d7fa891ed120_13]
+example : branch_d7fa891ed120_13 true true true = true := by decide
+example : branch_d7fa891ed120_13 false true true = false := by decide
+example : branch_d7fa891ed120_13 true false true = false := by decide
+example : branch_d7fa891ed120_13 true true false = false := by decide
+```
+
+</details>
+
+> 第十四条　各级人民政府应当……健全计划生育服务网络……推进各级妇幼保健机构标准化建设和规范化管理，加强……
+
+[第 14 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L319)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 各级政府健全服务网络并推进妇幼机构标准化和规范管理
+def branch_d7fa891ed120_14 (government serviceNetwork standardizedFacilities normalizedManagement : Bool) : Bool :=
+  government && (serviceNetwork && (standardizedFacilities && normalizedManagement))
+
+theorem rule_d7fa891ed120_14 (government serviceNetwork standardizedFacilities normalizedManagement : Bool) :
+    branch_d7fa891ed120_14 government serviceNetwork standardizedFacilities normalizedManagement = true ↔
+      government = true ∧ (serviceNetwork = true ∧ (standardizedFacilities = true ∧ normalizedManagement = true)) := by
+  simp [branch_d7fa891ed120_14]
+example : branch_d7fa891ed120_14 true true true true = true := by decide
+example : branch_d7fa891ed120_14 false true true true = false := by decide
+example : branch_d7fa891ed120_14 true false true true = false := by decide
+example : branch_d7fa891ed120_14 true true false true = false := by decide
+example : branch_d7fa891ed120_14 true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　实行计划生育的育龄夫妻免费享受国家规定的基本项目的计划生育技术服务……
+
+[第 15 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L340)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 实行计划生育的育龄夫妻免费享受国家基本项目的条件
+def branch_d7fa891ed120_15 (reproductiveAgeCouple practicingPolicy basicStateItem : Bool) : Bool :=
+  reproductiveAgeCouple && (practicingPolicy && basicStateItem)
+
+theorem rule_d7fa891ed120_15 (reproductiveAgeCouple practicingPolicy basicStateItem : Bool) :
+    branch_d7fa891ed120_15 reproductiveAgeCouple practicingPolicy basicStateItem = true ↔
+      reproductiveAgeCouple = true ∧ (practicingPolicy = true ∧ basicStateItem = true) := by
+  simp [branch_d7fa891ed120_15]
+example : branch_d7fa891ed120_15 true true true = true := by decide
+example : branch_d7fa891ed120_15 false true true = false := by decide
+example : branch_d7fa891ed120_15 true false true = false := by decide
+example : branch_d7fa891ed120_15 true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　医疗卫生机构施行计划生育手术……应当严格遵守与执业有关的法律、法规、规章、技术常规、职业道德规范和管理制度，保障受术者的……安全和健康。禁止个体行医者和未取得执业资格的人员施行计划生育手术……
+
+[第 16 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L360)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 医疗卫生机构开展本条服务的执业规范、职业道德和管理制度要求
+def branch_d7fa891ed120_16 (provider coveredProcedure professionalRules ethics managementRules : Bool) : Bool :=
+  provider && (coveredProcedure && (professionalRules && (ethics && managementRules)))
+
+theorem rule_d7fa891ed120_16 (provider coveredProcedure professionalRules ethics managementRules : Bool) :
+    branch_d7fa891ed120_16 provider coveredProcedure professionalRules ethics managementRules = true ↔
+      provider = true ∧ (coveredProcedure = true ∧ (professionalRules = true ∧ (ethics = true ∧ managementRules = true))) := by
+  simp [branch_d7fa891ed120_16]
+example : branch_d7fa891ed120_16 true true true true true = true := by decide
+example : branch_d7fa891ed120_16 false true true true true = false := by decide
+example : branch_d7fa891ed120_16 true false true true true = false := by decide
+example : branch_d7fa891ed120_16 true true false true true = false := by decide
+example : branch_d7fa891ed120_16 true true true false true = false := by decide
+example : branch_d7fa891ed120_16 true true true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　各级人民政府应当采取措施，健全出生缺陷防治网络，落实三级预防措施，做好出生缺陷患儿基本医疗和康复救助工作……
+
+[第 17 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L382)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 各级政府落实防治网络、三级预防和医疗康复救助
+def branch_d7fa891ed120_17 (government preventionNetwork threeLevels basicCare rehabilitationAid : Bool) : Bool :=
+  government && (preventionNetwork && (threeLevels && (basicCare && rehabilitationAid)))
+
+theorem rule_d7fa891ed120_17 (government preventionNetwork threeLevels basicCare rehabilitationAid : Bool) :
+    branch_d7fa891ed120_17 government preventionNetwork threeLevels basicCare rehabilitationAid = true ↔
+      government = true ∧ (preventionNetwork = true ∧ (threeLevels = true ∧ (basicCare = true ∧ rehabilitationAid = true))) := by
+  simp [branch_d7fa891ed120_17]
+example : branch_d7fa891ed120_17 true true true true true = true := by decide
+example : branch_d7fa891ed120_17 false true true true true = false := by decide
+example : branch_d7fa891ed120_17 true false true true true = false := by decide
+example : branch_d7fa891ed120_17 true true false true true = false := by decide
+example : branch_d7fa891ed120_17 true true true false true = false := by decide
+example : branch_d7fa891ed120_17 true true true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　医疗卫生机构及其……工作：（一）……普及避孕、节育、优生、优育和生殖保健知识……
+
+[第 18 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L404)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 医疗卫生机构或其人员承担第一项知识普及及咨询工作
+def branch_d7fa891ed120_18 (provider staff education consultation : Bool) : Bool :=
+  (provider || staff) && (education && consultation)
+
+theorem rule_d7fa891ed120_18 (provider staff education consultation : Bool) :
+    branch_d7fa891ed120_18 provider staff education consultation = true ↔
+      (provider = true ∨ staff = true) ∧ (education = true ∧ consultation = true) := by
+  simp [branch_d7fa891ed120_18]
+example : branch_d7fa891ed120_18 true false true true = true := by decide
+example : branch_d7fa891ed120_18 false false true true = false := by decide
+example : branch_d7fa891ed120_18 false true true true = true := by decide
+example : branch_d7fa891ed120_18 false true false true = false := by decide
+example : branch_d7fa891ed120_18 false true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　……已经怀孕的，应当告知其终止妊娠。……
+
+[第 19 条 · 分句条件义务 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L426)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的分句条件义务。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_19 : Branch := ⟨.d, "已经怀孕的", "", "告知其终止妊娠", ""⟩
+theorem rule_d7fa891ed120_19 (e) :
+    evaluate check_d7fa891ed120_19 e = .opposed ↔ Violated check_d7fa891ed120_19 e :=
+  conflict_iff _ _
+example : tests check_d7fa891ed120_19 =
+    (.aligned, .aligned, .opposed, .opposed, .actionPending, .outside, .scopePending, .outside) := by rfl
+```
+
+</details>
+
+> 第二十条　……国家实施一对夫妻可以生育三个子女政策之前……符合本条例规定……要求生育的，由受术者提出申请，经县（市、区）人民政府卫生……
+
+[第 20 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L441)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 三孩政策前的规定情形下，符合生育要求且由受术者本人申请。后续程序另核
+def branch_d7fa891ed120_20 (beforePolicy previousProcedure eligible requestByRecipient : Bool) : Bool :=
+  beforePolicy && (previousProcedure && (eligible && requestByRecipient))
+
+theorem rule_d7fa891ed120_20 (beforePolicy previousProcedure eligible requestByRecipient : Bool) :
+    branch_d7fa891ed120_20 beforePolicy previousProcedure eligible requestByRecipient = true ↔
+      beforePolicy = true ∧ (previousProcedure = true ∧ (eligible = true ∧ requestByRecipient = true)) := by
+  simp [branch_d7fa891ed120_20]
+example : branch_d7fa891ed120_20 true true true true = true := by decide
+example : branch_d7fa891ed120_20 false true true true = false := by decide
+example : branch_d7fa891ed120_20 true false true true = false := by decide
+example : branch_d7fa891ed120_20 true true false true = false := by decide
+example : branch_d7fa891ed120_20 true true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　……经依法鉴定确因计划生育手术引起并发症的，给予免费治疗，治疗费用由……不能从事重体力劳动的，所在单位或者乡（镇）人民政府、街道办事处应当在工作和生活上予以照顾；丧失劳动能力、生活确有困难的，民政部门……
+
+[第 21 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L462)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 三孩政策前经法定鉴定符合所列因果关系时免费治疗并由县级政府负担
+def branch_d7fa891ed120_21 (beforePolicy legallyAssessed causalComplication freeCare countyPays : Bool) : Bool :=
+  beforePolicy && (legallyAssessed && (causalComplication && (freeCare && countyPays)))
+
+theorem rule_d7fa891ed120_21 (beforePolicy legallyAssessed causalComplication freeCare countyPays : Bool) :
+    branch_d7fa891ed120_21 beforePolicy legallyAssessed causalComplication freeCare countyPays = true ↔
+      beforePolicy = true ∧ (legallyAssessed = true ∧ (causalComplication = true ∧ (freeCare = true ∧ countyPays = true))) := by
+  simp [branch_d7fa891ed120_21]
+example : branch_d7fa891ed120_21 true true true true true = true := by decide
+example : branch_d7fa891ed120_21 false true true true true = false := by decide
+example : branch_d7fa891ed120_21 true false true true true = false := by decide
+example : branch_d7fa891ed120_21 true true false true true = false := by decide
+example : branch_d7fa891ed120_21 true true true false true = false := by decide
+example : branch_d7fa891ed120_21 true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　严禁利用超声技术和其他技术手段进行非医学需要的胎儿性别鉴定；严禁非医学需要的选择性别的人工终止妊娠……
+
+[第 22 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L484)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 两类禁止行为共同受非医学需要限定
+def branch_d7fa891ed120_22 (nonMedical sexIdentification selectiveTermination : Bool) : Bool :=
+  nonMedical && (sexIdentification || selectiveTermination)
+
+theorem rule_d7fa891ed120_22 (nonMedical sexIdentification selectiveTermination : Bool) :
+    branch_d7fa891ed120_22 nonMedical sexIdentification selectiveTermination = true ↔
+      nonMedical = true ∧ (sexIdentification = true ∨ selectiveTermination = true) := by
+  simp [branch_d7fa891ed120_22]
+example : branch_d7fa891ed120_22 true false true = true := by decide
+example : branch_d7fa891ed120_22 false false true = false := by decide
+example : branch_d7fa891ed120_22 true true false = true := by decide
+example : branch_d7fa891ed120_22 true false false = false := by decide
+```
+
+</details>
+
+> 第二十三条　县级以上人民政府卫生健康主管部门负责……避孕药具发放、供应的管理……
+
+[第 23 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L504)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上卫生健康部门管理国家免费药具的发放与供应
+def branch_d7fa891ed120_23 (countyOrHigher healthAuthority stateFreeItems distributionManaged supplyManaged : Bool) : Bool :=
+  countyOrHigher && (healthAuthority && (stateFreeItems && (distributionManaged && supplyManaged)))
+
+theorem rule_d7fa891ed120_23 (countyOrHigher healthAuthority stateFreeItems distributionManaged supplyManaged : Bool) :
+    branch_d7fa891ed120_23 countyOrHigher healthAuthority stateFreeItems distributionManaged supplyManaged = true ↔
+      countyOrHigher = true ∧ (healthAuthority = true ∧ (stateFreeItems = true ∧ (distributionManaged = true ∧ supplyManaged = true))) := by
+  simp [branch_d7fa891ed120_23]
+example : branch_d7fa891ed120_23 true true true true true = true := by decide
+example : branch_d7fa891ed120_23 false true true true true = false := by decide
+example : branch_d7fa891ed120_23 true false true true true = false := by decide
+example : branch_d7fa891ed120_23 true true false true true = false := by decide
+example : branch_d7fa891ed120_23 true true true false true = false := by decide
+example : branch_d7fa891ed120_23 true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　妇女怀孕、生育和哺乳期间，按照国家和本省有关规定享受特殊劳动保护并可以获得帮助和补偿……人民政府应当保障妇女就业合法权益，为因生育影响就业的妇女提供就业服务……
+
+[第 24 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L526)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 三个保护期间内用人单位实施列明降薪辞退或解约的禁止分支
+def branch_d7fa891ed120_24 (pregnant childbirth nursing wageCut dismissal contractEnded : Bool) : Bool :=
+  (pregnant || (childbirth || nursing)) && (wageCut || (dismissal || contractEnded))
+
+theorem rule_d7fa891ed120_24 (pregnant childbirth nursing wageCut dismissal contractEnded : Bool) :
+    branch_d7fa891ed120_24 pregnant childbirth nursing wageCut dismissal contractEnded = true ↔
+      (pregnant = true ∨ (childbirth = true ∨ nursing = true)) ∧ (wageCut = true ∨ (dismissal = true ∨ contractEnded = true)) := by
+  simp [branch_d7fa891ed120_24]
+example : branch_d7fa891ed120_24 true false false false false true = true := by decide
+example : branch_d7fa891ed120_24 false false false false false true = false := by decide
+example : branch_d7fa891ed120_24 false true false false false true = true := by decide
+example : branch_d7fa891ed120_24 false false true false false true = true := by decide
+example : branch_d7fa891ed120_24 false false true true false false = true := by decide
+example : branch_d7fa891ed120_24 false false true false false false = false := by decide
+example : branch_d7fa891ed120_24 false false true false true false = true := by decide
+```
+
+</details>
+
 > 第二十五条第二款　符合本条例规定生育且子女不满三周岁的，夫妻双方所在单位分别给予每年十五日的育儿假。……
 
-[第 25 条 · 第二款 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L16)
+[第 25 条 · 第二款 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L24)
 
 <details>
 <summary>展开本条 Lean 代码</summary>
@@ -551,6 +1144,563 @@ theorem both_iff (lawful : Bool) (months : Nat) :
 
 example : annual true 35 = some (15, 15) := by decide
 example : annual true 36 = none ∧ annual false 35 = none := by decide
+```
+
+</details>
+
+> 第二十六条　县级以上人民政府应当将婴幼儿照护服务纳入经济社会发展规划……完善土地、住房、财政、金融、人才等支持措施……鼓励和引导社会力量兴办托育机构，支持幼儿园和机关、企业事业单位、社区提供托育服务，支持……
+
+[第 26 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L549)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府将照护纳入发展规划并落实支持和多元供给
+def branch_d7fa891ed120_26 (countyOrHigher childcareInPlan supportMeasures diverseProvision : Bool) : Bool :=
+  countyOrHigher && (childcareInPlan && (supportMeasures && diverseProvision))
+
+theorem rule_d7fa891ed120_26 (countyOrHigher childcareInPlan supportMeasures diverseProvision : Bool) :
+    branch_d7fa891ed120_26 countyOrHigher childcareInPlan supportMeasures diverseProvision = true ↔
+      countyOrHigher = true ∧ (childcareInPlan = true ∧ (supportMeasures = true ∧ diverseProvision = true)) := by
+  simp [branch_d7fa891ed120_26]
+example : branch_d7fa891ed120_26 true true true true = true := by decide
+example : branch_d7fa891ed120_26 false true true true = false := by decide
+example : branch_d7fa891ed120_26 true false true true = false := by decide
+example : branch_d7fa891ed120_26 true true false true = false := by decide
+example : branch_d7fa891ed120_26 true true true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　托育机构的设置和服务应当符合托育服务相关标准和规范，并……县级以上人民政府应当加强对托育机构的监管，建立健全登记备案、信息公示、评估、应急处置等监管制度……
+
+[第 27 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L570)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 托育机构设置服务达标及向县级卫生健康部门依法备案
+def branch_d7fa891ed120_27 (childcareProvider meetsStandards countyHealthFiling : Bool) : Bool :=
+  childcareProvider && (meetsStandards && countyHealthFiling)
+
+theorem rule_d7fa891ed120_27 (childcareProvider meetsStandards countyHealthFiling : Bool) :
+    branch_d7fa891ed120_27 childcareProvider meetsStandards countyHealthFiling = true ↔
+      childcareProvider = true ∧ (meetsStandards = true ∧ countyHealthFiling = true) := by
+  simp [branch_d7fa891ed120_27]
+example : branch_d7fa891ed120_27 true true true = true := by decide
+example : branch_d7fa891ed120_27 false true true = false := by decide
+example : branch_d7fa891ed120_27 true false true = false := by decide
+example : branch_d7fa891ed120_27 true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　县级以上人民政府应当在城乡社区建设改造中……建设与常住人口规模相适应的婴幼儿活动场所及配套服务设施。公共场所……应当按照规定配置母婴设施……
+
+[第 28 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L590)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 城乡社区建设改造时配套与常住人口相适应的活动场所和设施
+def branch_d7fa891ed120_28 (countyOrHigher communityWorks capacityMatched activitySpace facilities : Bool) : Bool :=
+  countyOrHigher && (communityWorks && (capacityMatched && (activitySpace && facilities)))
+
+theorem rule_d7fa891ed120_28 (countyOrHigher communityWorks capacityMatched activitySpace facilities : Bool) :
+    branch_d7fa891ed120_28 countyOrHigher communityWorks capacityMatched activitySpace facilities = true ↔
+      countyOrHigher = true ∧ (communityWorks = true ∧ (capacityMatched = true ∧ (activitySpace = true ∧ facilities = true))) := by
+  simp [branch_d7fa891ed120_28]
+example : branch_d7fa891ed120_28 true true true true true = true := by decide
+example : branch_d7fa891ed120_28 false true true true true = false := by decide
+example : branch_d7fa891ed120_28 true false true true true = false := by decide
+example : branch_d7fa891ed120_28 true true false true true = false := by decide
+example : branch_d7fa891ed120_28 true true true false true = false := by decide
+example : branch_d7fa891ed120_28 true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　县级以上人民政府应当加强对家庭婴幼儿照护的支持和指导，增强家庭的科学育儿能力。医疗卫生机构应当按照规定为婴幼儿家庭开展预防接种、疾病防控等服务，提供膳食营养、生长发育等……
+
+[第 29 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L612)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府向婴幼儿家庭提供支持和指导
+def branch_d7fa891ed120_29 (countyOrHigher familySupport familyGuidance : Bool) : Bool :=
+  countyOrHigher && (familySupport && familyGuidance)
+
+theorem rule_d7fa891ed120_29 (countyOrHigher familySupport familyGuidance : Bool) :
+    branch_d7fa891ed120_29 countyOrHigher familySupport familyGuidance = true ↔
+      countyOrHigher = true ∧ (familySupport = true ∧ familyGuidance = true) := by
+  simp [branch_d7fa891ed120_29]
+example : branch_d7fa891ed120_29 true true true = true := by decide
+example : branch_d7fa891ed120_29 false true true = false := by decide
+example : branch_d7fa891ed120_29 true false true = false := by decide
+example : branch_d7fa891ed120_29 true true false = false := by decide
+```
+
+</details>
+
+> 第三十条　在国家提倡一对夫妻生育一个子女期间，自愿终身只生育或者依法只收养一个子女的夫妻，领取《独生子女父母光荣证》的，享受下列奖励和优待……周岁止，非农业人口从领取《独生子女父母光荣证》起到独生子女……
+
+[第 30 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L632)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 独生子女政策期间符合终身生育或收养限定且领证的奖励优待范围
+def branch_d7fa891ed120_30 (policyPeriod voluntaryOnlyBirth lawfulOnlyAdoption certificate : Bool) : Bool :=
+  policyPeriod && ((voluntaryOnlyBirth || lawfulOnlyAdoption) && certificate)
+
+theorem rule_d7fa891ed120_30 (policyPeriod voluntaryOnlyBirth lawfulOnlyAdoption certificate : Bool) :
+    branch_d7fa891ed120_30 policyPeriod voluntaryOnlyBirth lawfulOnlyAdoption certificate = true ↔
+      policyPeriod = true ∧ ((voluntaryOnlyBirth = true ∨ lawfulOnlyAdoption = true) ∧ certificate = true) := by
+  simp [branch_d7fa891ed120_30]
+example : branch_d7fa891ed120_30 true false true true = true := by decide
+example : branch_d7fa891ed120_30 false false true true = false := by decide
+example : branch_d7fa891ed120_30 true true false true = true := by decide
+example : branch_d7fa891ed120_30 true false false true = false := by decide
+example : branch_d7fa891ed120_30 true false true false = false := by decide
+```
+
+</details>
+
+> 第三十一条　……条规定享受奖励和优待的夫妻，一方或者双方为农业人口的，还享受下列优待……在项目、资金、技术等方面予以扶持……水利、科技、供销等部门在技术服务、提供信息、农业生产资料供应等方面予以优待；（三）在劳务输出或者招工时，同等条件下……
+
+[第 31 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L653)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 符合第三十条且至少一方属农业人口的项目、资金及技术优先扶持
+def branch_d7fa891ed120_31 (articleThirty eitherRural projectPriority fundingPriority technicalPriority : Bool) : Bool :=
+  articleThirty && (eitherRural && (projectPriority && (fundingPriority && technicalPriority)))
+
+theorem rule_d7fa891ed120_31 (articleThirty eitherRural projectPriority fundingPriority technicalPriority : Bool) :
+    branch_d7fa891ed120_31 articleThirty eitherRural projectPriority fundingPriority technicalPriority = true ↔
+      articleThirty = true ∧ (eitherRural = true ∧ (projectPriority = true ∧ (fundingPriority = true ∧ technicalPriority = true))) := by
+  simp [branch_d7fa891ed120_31]
+example : branch_d7fa891ed120_31 true true true true true = true := by decide
+example : branch_d7fa891ed120_31 false true true true true = false := by decide
+example : branch_d7fa891ed120_31 true false true true true = false := by decide
+example : branch_d7fa891ed120_31 true true false true true = false := by decide
+example : branch_d7fa891ed120_31 true true true false true = false := by decide
+example : branch_d7fa891ed120_31 true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　在国家提倡一对夫妻生育一个子女期间，夫妻符合规定可以生育第二个子女，但自愿终身只生育一个子女，领取《独生子女父母光荣证》且子女满……元的一次性奖励金；夫妻双方均为农业人口的……
+
+[第 32 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L675)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 政策期间可生二孩而自愿终身只育一孩、持证、子女满十周岁且双方均农业人口的特别奖励分支
+def branch_d7fa891ed120_32 (policyPeriod allowedSecond voluntaryOnlyChild certificate ageTen bothRural : Bool) : Bool :=
+  policyPeriod && (allowedSecond && (voluntaryOnlyChild && (certificate && (ageTen && bothRural))))
+
+theorem rule_d7fa891ed120_32 (policyPeriod allowedSecond voluntaryOnlyChild certificate ageTen bothRural : Bool) :
+    branch_d7fa891ed120_32 policyPeriod allowedSecond voluntaryOnlyChild certificate ageTen bothRural = true ↔
+      policyPeriod = true ∧ (allowedSecond = true ∧ (voluntaryOnlyChild = true ∧ (certificate = true ∧ (ageTen = true ∧ bothRural = true)))) := by
+  simp [branch_d7fa891ed120_32]
+example : branch_d7fa891ed120_32 true true true true true true = true := by decide
+example : branch_d7fa891ed120_32 false true true true true true = false := by decide
+example : branch_d7fa891ed120_32 true false true true true true = false := by decide
+example : branch_d7fa891ed120_32 true true false true true true = false := by decide
+example : branch_d7fa891ed120_32 true true true false true true = false := by decide
+example : branch_d7fa891ed120_32 true true true true false true = false := by decide
+example : branch_d7fa891ed120_32 true true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十三条　在国家提倡一对夫妻生育一个子女期间，自愿终身只生育或者依法只收养一个子女，且领取《独生子女父母光荣证》的夫妻，独生子女死亡或者被依法鉴定为二级以上残疾的，由人民政府按照……
+
+[第 33 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L698)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 已满足本条前段政策期间、生育收养与领证条件时，一次性补助的死亡或法定残疾等级条件
+def branch_d7fa891ed120_33 (eligibleCertificate childDied gradeTwoOrAbove : Bool) : Bool :=
+  eligibleCertificate && (childDied || gradeTwoOrAbove)
+
+theorem rule_d7fa891ed120_33 (eligibleCertificate childDied gradeTwoOrAbove : Bool) :
+    branch_d7fa891ed120_33 eligibleCertificate childDied gradeTwoOrAbove = true ↔
+      eligibleCertificate = true ∧ (childDied = true ∨ gradeTwoOrAbove = true) := by
+  simp [branch_d7fa891ed120_33]
+example : branch_d7fa891ed120_33 true false true = true := by decide
+example : branch_d7fa891ed120_33 false false true = false := by decide
+example : branch_d7fa891ed120_33 true true false = true := by decide
+example : branch_d7fa891ed120_33 true false false = false := by decide
+```
+
+</details>
+
+> 第三十四条　夫妻双方均为农业人口，在国家提倡一对夫妻生育两个子女之前，符合计划生育法律、法规和政策规定生育，在国家提倡一对夫妻生育两个子女之后没有生育或者收养子女且具有下列情形之一……
+
+[第 34 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L718)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 双方均农业人口，在二孩政策前依法生育、其后未再生育收养，年满六十且符合所列情形。国家另有规定时排除本分支
+def branch_d7fa891ed120_34 (bothRural compliantBefore noBirthAfter noAdoptionAfter listedCase ageSixty otherStateRule : Bool) : Bool :=
+  bothRural && (compliantBefore && (noBirthAfter && (noAdoptionAfter && (listedCase && (ageSixty && !otherStateRule)))))
+
+theorem rule_d7fa891ed120_34 (bothRural compliantBefore noBirthAfter noAdoptionAfter listedCase ageSixty otherStateRule : Bool) :
+    branch_d7fa891ed120_34 bothRural compliantBefore noBirthAfter noAdoptionAfter listedCase ageSixty otherStateRule = true ↔
+      bothRural = true ∧ (compliantBefore = true ∧ (noBirthAfter = true ∧ (noAdoptionAfter = true ∧ (listedCase = true ∧ (ageSixty = true ∧ otherStateRule = false))))) := by
+  simp [branch_d7fa891ed120_34]
+example : branch_d7fa891ed120_34 true true true true true true false = true := by decide
+example : branch_d7fa891ed120_34 false true true true true true false = false := by decide
+example : branch_d7fa891ed120_34 true false true true true true false = false := by decide
+example : branch_d7fa891ed120_34 true true false true true true false = false := by decide
+example : branch_d7fa891ed120_34 true true true false true true false = false := by decide
+example : branch_d7fa891ed120_34 true true true true false true false = false := by decide
+example : branch_d7fa891ed120_34 true true true true true false false = false := by decide
+example : branch_d7fa891ed120_34 true true true true true true true = false := by decide
+```
+
+</details>
+
+> 第三十五条　独生子女父母奖励费、一次性奖励金、特别扶助金以及奖励扶助金的具体发放办法由省人民政府制定。
+
+[第 35 条 · 制定编制主体 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L743)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的制定编制主体。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_35 : Rule := ⟨"独生子女父母奖励费、一次性奖励金、特别扶助金以及奖励扶助金的具体发放办法", "省人民政府", .prepare, "制定", false, false⟩
+theorem rule_d7fa891ed120_35 (e : Evidence) :
+    review check_d7fa891ed120_35 e = .missing ↔ gap check_d7fa891ed120_35 e :=
+  gap_iff check_d7fa891ed120_35 e
+example : tests check_d7fa891ed120_35 =
+    [.missing, .missing, .met, .missing, .missing, .missing, .missing, .missing, .met, .met, .outside, .pending, .pending] := by rfl
+```
+
+</details>
+
+> 第三十六条　夫妻领取《独生子女父母光荣证》，享受各项优待和奖励后生育或者收养第二个子女的，收回证件，并从生育或者收养第二个子女之月起停止享受……
+
+[第 36 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L758)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 已领证并享受待遇后生育或收养第二个子女，收证并自当月停享
+def branch_d7fa891ed120_36 (certified benefitsReceived secondBirth secondAdoption : Bool) : Bool :=
+  certified && (benefitsReceived && (secondBirth || secondAdoption))
+
+theorem rule_d7fa891ed120_36 (certified benefitsReceived secondBirth secondAdoption : Bool) :
+    branch_d7fa891ed120_36 certified benefitsReceived secondBirth secondAdoption = true ↔
+      certified = true ∧ (benefitsReceived = true ∧ (secondBirth = true ∨ secondAdoption = true)) := by
+  simp [branch_d7fa891ed120_36]
+example : branch_d7fa891ed120_36 true true false true = true := by decide
+example : branch_d7fa891ed120_36 false true false true = false := by decide
+example : branch_d7fa891ed120_36 true false false true = false := by decide
+example : branch_d7fa891ed120_36 true true true false = true := by decide
+example : branch_d7fa891ed120_36 true true false false = false := by decide
+```
+
+</details>
+
+> 第三十七条　完成人口和计划生育工作目标管理责任指标的人民政府及其主要负责人，以及在人口和计划生育工作中做出显著成绩的单位和个人，由上级人民政府……按照有关规定给予奖励……
+
+[第 37 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L779)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 上级政府奖励的达标政府及主要负责人、显著成绩单位或个人两类
+def branch_d7fa891ed120_37 (government leadOfficer targetMet unitOrPerson outstanding : Bool) : Bool :=
+  ((government || leadOfficer) && targetMet) || (unitOrPerson && outstanding)
+
+theorem rule_d7fa891ed120_37 (government leadOfficer targetMet unitOrPerson outstanding : Bool) :
+    branch_d7fa891ed120_37 government leadOfficer targetMet unitOrPerson outstanding = true ↔
+      ((government = true ∨ leadOfficer = true) ∧ targetMet = true) ∨ (unitOrPerson = true ∧ outstanding = true) := by
+  simp [branch_d7fa891ed120_37]
+example : branch_d7fa891ed120_37 true false true false false = true := by decide
+example : branch_d7fa891ed120_37 false false true false false = false := by decide
+example : branch_d7fa891ed120_37 false true true false false = true := by decide
+example : branch_d7fa891ed120_37 false true false false false = false := by decide
+example : branch_d7fa891ed120_37 false false false true true = true := by decide
+example : branch_d7fa891ed120_37 false false false false true = false := by decide
+example : branch_d7fa891ed120_37 false false false true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　……县级以上人民政府及其部门制定与人口有关的规范性文件时，应当统筹考虑人口和计划生育工作。
+
+[第 38 条 · 阶段义务 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L803)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的阶段义务。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_38 : Clause := .duty "县级以上人民政府及其部门制定与人口有关的规范性文件时" "" "统筹考虑人口和计划生育工作"
+theorem rule_d7fa891ed120_38 (f : Key → Fact) :
+    evaluate check_d7fa891ed120_38 f = .opposed ↔ Opposed check_d7fa891ed120_38 f :=
+  opposed_iff _ _
+example : probes check_d7fa891ed120_38 =
+    (.aligned, .opposed, .aligned, .actionPending, .outside, .scopePending) := by decide
+```
+
+</details>
+
+> 第三十九条　县级以上人民政府应当建立人口……信息资源共享制度……部门应当加强协作……
+
+[第 39 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L818)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 县级以上政府建立信息共享制度，列明部门加强协作
+def branch_d7fa891ed120_39 (countyOrHigher sharingSystem namedAgencies cooperate : Bool) : Bool :=
+  countyOrHigher && (sharingSystem && (namedAgencies && cooperate))
+
+theorem rule_d7fa891ed120_39 (countyOrHigher sharingSystem namedAgencies cooperate : Bool) :
+    branch_d7fa891ed120_39 countyOrHigher sharingSystem namedAgencies cooperate = true ↔
+      countyOrHigher = true ∧ (sharingSystem = true ∧ (namedAgencies = true ∧ cooperate = true)) := by
+  simp [branch_d7fa891ed120_39]
+example : branch_d7fa891ed120_39 true true true true = true := by decide
+example : branch_d7fa891ed120_39 false true true true = false := by decide
+example : branch_d7fa891ed120_39 true false true true = false := by decide
+example : branch_d7fa891ed120_39 true true false true = false := by decide
+example : branch_d7fa891ed120_39 true true true false = false := by decide
+```
+
+</details>
+
+> 第四十条　乡（镇）人民政府、街道办事处应当……人口和计划生育工作专职人员，负责人口和计划生育的具体工作。城市建立属地管理、单位负责、居民自治、社区服务的人口和计划生育服务和管理机制……
+
+[第 40 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L839)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 乡镇或街道配备至少一名专职人员，人数和专职身份须对应
+def branch_d7fa891ed120_40 (township streetOffice fullTime atLeastOne : Bool) : Bool :=
+  (township || streetOffice) && (fullTime && atLeastOne)
+
+theorem rule_d7fa891ed120_40 (township streetOffice fullTime atLeastOne : Bool) :
+    branch_d7fa891ed120_40 township streetOffice fullTime atLeastOne = true ↔
+      (township = true ∨ streetOffice = true) ∧ (fullTime = true ∧ atLeastOne = true) := by
+  simp [branch_d7fa891ed120_40]
+example : branch_d7fa891ed120_40 true false true true = true := by decide
+example : branch_d7fa891ed120_40 false false true true = false := by decide
+example : branch_d7fa891ed120_40 false true true true = true := by decide
+example : branch_d7fa891ed120_40 false true false true = false := by decide
+example : branch_d7fa891ed120_40 false true true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　各级人民政府及其工作人员应当按照法律、法规规定的职责和程序开展人口和计划生育工作，不得侵犯公民的合法权益。……
+
+[第 41 条 · 义务与禁止 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L861)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的义务与禁止。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_41 : Branch := ⟨.db, "", "各级人民政府及其工作人员", "按照法律、法规规定的职责和程序开展人口和计划生育工作", "侵犯公民的合法权益"⟩
+theorem rule_d7fa891ed120_41 (e) :
+    evaluate check_d7fa891ed120_41 e = .opposed ↔ Violated check_d7fa891ed120_41 e :=
+  conflict_iff _ _
+example : tests check_d7fa891ed120_41 =
+    (.opposed, .aligned, .opposed, .opposed, .actionPending, .outside, .scopePending, .opposed) := by rfl
+```
+
+</details>
+
+> 第四十二条　……律、法规，将人口和计划生育工作纳入村（居）民自治内容，教育和督促村（居）民履行计划生育义务……人口和计划生育服务员，承办人口和计划生育的具体工作。村民委员会人口和计划生育服务员的报酬应当不低于所在村民委员会的主要负责人报……
+
+[第 42 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L876)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 村居委会宣传、纳入自治和教育督促的并列职责
+def branch_d7fa891ed120_42 (village urbanCommittee publicity selfGovernance education supervision : Bool) : Bool :=
+  (village || urbanCommittee) && (publicity && (selfGovernance && (education && supervision)))
+
+theorem rule_d7fa891ed120_42 (village urbanCommittee publicity selfGovernance education supervision : Bool) :
+    branch_d7fa891ed120_42 village urbanCommittee publicity selfGovernance education supervision = true ↔
+      (village = true ∨ urbanCommittee = true) ∧ (publicity = true ∧ (selfGovernance = true ∧ (education = true ∧ supervision = true))) := by
+  simp [branch_d7fa891ed120_42]
+example : branch_d7fa891ed120_42 true false true true true true = true := by decide
+example : branch_d7fa891ed120_42 false false true true true true = false := by decide
+example : branch_d7fa891ed120_42 false true true true true true = true := by decide
+example : branch_d7fa891ed120_42 false true false true true true = false := by decide
+example : branch_d7fa891ed120_42 false true true false true true = false := by decide
+example : branch_d7fa891ed120_42 false true true true false true = false := by decide
+example : branch_d7fa891ed120_42 false true true true true false = false := by decide
+```
+
+</details>
+
+> 第四十三条　机关、社会团体、企业事业单位和其他组织的人口和计划生育工作，由其法定代表人或者主要负责人负责。……
+
+[第 43 条 · 明列事项的承办核对 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L901)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的明列事项的承办核对。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_43 : Rule :=
+  ⟨"机关、社会团体、企业事业单位和其他组织的人口和计划生育工作", .matter, "其法定代表人或者主要负责人负责"⟩
+theorem rule_d7fa891ed120_43 (e : Evidence) :
+    review check_d7fa891ed120_43 e = .recorded ↔ e.scope check_d7fa891ed120_43.context = .yes ∧ e.sameCase = .yes ∧
+      permittedStage check_d7fa891ed120_43 e = .yes ∧ e.office check_d7fa891ed120_43.handling = .yes ∧
+      e.action check_d7fa891ed120_43.handling = .yes :=
+  recorded_iff check_d7fa891ed120_43 e
+example : tests check_d7fa891ed120_43 =
+    [.recorded, .outside, .pending, .unrelated, .pending, .wrongActor, .pending,
+     .noRecord, .pending, .recorded, .recorded, .recorded, .recorded, .recorded, .recorded] := by rfl
+```
+
+</details>
+
+> 第四十四条　……任何组织和个人不得虚报、瞒报、伪造、篡改人口和计划生育统计数据。
+
+[第 44 条 · 普遍禁止 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L921)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 仅核对节选中的普遍禁止。适用前提、是否属于例外及其他款项另核。
+def check_d7fa891ed120_44 : Rule := ⟨.publicActors, "任何组织和个人", "虚报、瞒报、伪造、篡改人口和计划生育统计数据", true⟩
+theorem rule_d7fa891ed120_44 (xs : List Entry) :
+    review check_d7fa891ed120_44 xs = .conflict ↔ ∃ x ∈ xs, contrary check_d7fa891ed120_44 x :=
+  witness _ _
+example : tests check_d7fa891ed120_44 .unit .person .other =
+    [.conflict, .clear, .outside, .pending, .pending, .outside, .outside, .conflict] := by rfl
+```
+
+</details>
+
+> 第四十五条　……有下列行为之一的，由县级以上人民政府卫生健康主管部门责令改正，给予警告，没收违法所得；违法所得一万元以上的，处违法所得二倍以上六倍以下的罚款；没有违法所得或者违法所得不……
+
+[第 45 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L936)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 列明违法行为由县级以上卫生健康部门责改、警告并没收违法所得，金额分支另核
+def branch_d7fa891ed120_45 (violation listedAct countyHealth correction warning confiscateProceeds : Bool) : Bool :=
+  violation && (listedAct && (countyHealth && (correction && (warning && confiscateProceeds))))
+
+theorem rule_d7fa891ed120_45 (violation listedAct countyHealth correction warning confiscateProceeds : Bool) :
+    branch_d7fa891ed120_45 violation listedAct countyHealth correction warning confiscateProceeds = true ↔
+      violation = true ∧ (listedAct = true ∧ (countyHealth = true ∧ (correction = true ∧ (warning = true ∧ confiscateProceeds = true)))) := by
+  simp [branch_d7fa891ed120_45]
+example : branch_d7fa891ed120_45 true true true true true true = true := by decide
+example : branch_d7fa891ed120_45 false true true true true true = false := by decide
+example : branch_d7fa891ed120_45 true false true true true true = false := by decide
+example : branch_d7fa891ed120_45 true true false true true true = false := by decide
+example : branch_d7fa891ed120_45 true true true false true true = false := by decide
+example : branch_d7fa891ed120_45 true true true true false true = false := by decide
+example : branch_d7fa891ed120_45 true true true true true false = false := by decide
+```
+
+</details>
+
+> 第四十六条　托育机构违反托育服务相关标准和规范的，由卫生健康主管部门责令改正，给予警告；拒不改正的，处五千元以上五万元以下的罚款；情节严重的，责令停止托育服务，并处五万元以上十万元……
+
+[第 46 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L959)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 违反托育标准且经责改拒改时的罚款前件，严重情节另核
+def branch_d7fa891ed120_46 (childcareProvider breach correctionOrder refused : Bool) : Bool :=
+  childcareProvider && (breach && (correctionOrder && refused))
+
+theorem rule_d7fa891ed120_46 (childcareProvider breach correctionOrder refused : Bool) :
+    branch_d7fa891ed120_46 childcareProvider breach correctionOrder refused = true ↔
+      childcareProvider = true ∧ (breach = true ∧ (correctionOrder = true ∧ refused = true)) := by
+  simp [branch_d7fa891ed120_46]
+example : branch_d7fa891ed120_46 true true true true = true := by decide
+example : branch_d7fa891ed120_46 false true true true = false := by decide
+example : branch_d7fa891ed120_46 true false true true = false := by decide
+example : branch_d7fa891ed120_46 true true false true = false := by decide
+example : branch_d7fa891ed120_46 true true true false = false := by decide
+```
+
+</details>
+
+> 第四十七条　……不履行协助人口和计划生育管理义务的……由县级以上人民政府责令改正，并给予通报批评；对直接负责的主管人员和其他直接责任人员依法给予处分……
+
+[第 47 条 · 适用条件与行为分支 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L980)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 不履行协助义务由县级以上政府责改并通报批评，人员责任另核
+def branch_d7fa891ed120_47 (assistanceDue nonperformance countyGovt correction publicCriticism : Bool) : Bool :=
+  assistanceDue && (nonperformance && (countyGovt && (correction && publicCriticism)))
+
+theorem rule_d7fa891ed120_47 (assistanceDue nonperformance countyGovt correction publicCriticism : Bool) :
+    branch_d7fa891ed120_47 assistanceDue nonperformance countyGovt correction publicCriticism = true ↔
+      assistanceDue = true ∧ (nonperformance = true ∧ (countyGovt = true ∧ (correction = true ∧ publicCriticism = true))) := by
+  simp [branch_d7fa891ed120_47]
+example : branch_d7fa891ed120_47 true true true true true = true := by decide
+example : branch_d7fa891ed120_47 false true true true true = false := by decide
+example : branch_d7fa891ed120_47 true false true true true = false := by decide
+example : branch_d7fa891ed120_47 true true false true true = false := by decide
+example : branch_d7fa891ed120_47 true true true false true = false := by decide
+example : branch_d7fa891ed120_47 true true true true false = false := by decide
+```
+
+</details>
+
+> 第四十八条　本条例自公布之日起施行。
+
+[第 48 条 · 施行日 · 查看 Lean 形式化](山西省人口和计划生育条例.lean#L1003)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+-- 只比较所引起算日，公布事件由外部提供。起算日不代表修正时间或现行效力。
+def check_d7fa891ed120_48 (published day : Nat) := reached published day
+theorem rule_d7fa891ed120_48 (published d later : Nat) (h : check_d7fa891ed120_48 published d) (le : d ≤ later) :
+    check_d7fa891ed120_48 published later := reached_later h le
+example : ¬ check_d7fa891ed120_48 20240229 20240228 := by
+  unfold check_d7fa891ed120_48 reached
+  decide
+example : check_d7fa891ed120_48 20240229 20240229 ∧ check_d7fa891ed120_48 20240229 20240301 := by
+  unfold check_d7fa891ed120_48 reached
+  decide
 ```
 
 </details>
@@ -12396,7 +13546,7 @@ example : overdraftPlanFilingConditions true true false = false := rfl
 | [山西省乡镇人民代表大会工作条例](原文/山西省乡镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601941a9e20c973ff) | 54 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 3 条 · 本级或同级预算列入核对](条文补录12101.lean#L11) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 5 条 · 每届会议任期起止核对](条文补录4601.lean#L10) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 7 条 · 清单职权适用](条文补录2001.lean#L13) · [第 8 条 · 可选决策程序](条文补录3101.lean#L40) · [第 9 条 · 数量下限](条文补录101.lean#L31) · [第 10 条 · 比例下限](条文补录101.lean#L43) · [第 11 条 · 条件许可行为](条文补录901.lean#L25) · [第 12 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 13 条 · 清单义务适用](条文补录2001.lean#L27) · [14](山西省乡镇人民代表大会工作条例.lean#L11) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 16 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 17 条 · 可选申请及提议](条文补录3101.lean#L68) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 19 条 · 分句条件义务](条文补录601.lean#L53) · [第 20 条 · 决定审批主体](条文补录2201.lean#L25) · [第 21 条 · 如实提供](条文补录1201.lean#L13) · [第 22 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 23 条 · 组织职责核对](条文补录2801.lean#L26) · [24](山西省乡镇人民代表大会工作条例.lean#L33) · [第 25 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 27 条 · 行使条件与完整事项](条文补录2101.lean#L38) · [第 28 条 · 向字限定与同案行为核对](条文补录14201.lean#L11) · [第 29 条 · 过半数](条文补录101.lean#L57) · [第 30 条 · 数量上限](条文补录101.lean#L71) · [第 31 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 32 条 · 分项义务](条文补录301.lean#L70) · [第 33 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 34 条 · 全体过半数核对](条文补录3601.lean#L12) · [第 35 条 · 向特定机关报告或申请](条文补录29201.lean#L8) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 37 条 · 分项义务](条文补录301.lean#L96) · [第 38 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 39 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 40 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 41 条 · 直接负责事项](条文补录801.lean#L56) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 43 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 44 条 · 组织和机构的层级门槛](条文补录36301.lean#L11) · [第 45 条 · 决定审批主体](条文补录2201.lean#L38) · [第 46 条 · 义务](行为规范002.lean#L163) · [第 47 条 · 条件许可行为](条文补录901.lean#L38) · [第 48 条 · 参加职责核对](条文补录2801.lean#L39) · [第 49 条 · 条件权利行使](条文补录901.lean#L51) · [第 50 条 · 按时办理](条文补录1201.lean#L26) · [第 51 条 · 过半数](条文补录101.lean#L84) · [第 52 条 · 过半数](条文补录101.lean#L97) · [第 53 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 54 条 · 施行日](条文补录001.lean#L106) |
 | [山西省五台山文化景观保护条例](原文/山西省五台山文化景观保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190a64c1a3556b3) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 义务](行为规范002.lean#L170) · [第 5 条 · 并列义务](条文补录401.lean#L67) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 8 条 · 主体权利行使](条文补录901.lean#L64) · [第 9 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 10 条 · 义务](行为规范002.lean#L174) · [第 11 条 · 普遍禁止](条文补录701.lean#L40) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 13 条 · 规划方案核对](条文补录1401.lean#L26) · [第 14 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 16 条 · 编制文件](条文补录1601.lean#L90) · [17](山西省五台山文化景观保护条例.lean#L11) · [第 18 条 · 义务](行为规范002.lean#L178) · [第 19 条 · 条件下的义务与禁止](条文补录601.lean#L66) · [第 20 条 · 普遍禁止](条文补录701.lean#L53) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 22 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 23 条 · 并列两项任务](条文补录1101.lean#L65) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 26 条 · 并列两项任务](条文补录1101.lean#L78) · [第 27 条 · 并列三项任务](条文补录1101.lean#L91) · [第 28 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 29 条 · 制定文件](条文补录1601.lean#L103) · [第 30 条 · 并列行为核对](条文补录2301.lean#L12) · [31](山西省五台山文化景观保护条例.lean#L26) · [第 32 条 · 义务](行为规范002.lean#L182) · [第 33 条 · 法律行政法规转致](条文补录1001.lean#L78) · [第 34 条 · 罚款区间](数值规则.lean#L37) · [第 35 条 · 罚款区间](条文补录001.lean#L119) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 37 条 · 施行日](条文补录001.lean#L132) |
 | [山西省人力资源市场条例](原文/山西省人力资源市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199614c1a01997e797d3d4f8d) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L117) · [第 3 条 · 义务](行为规范002.lean#L189) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L8) · [第 6 条 · 义务](行为规范002.lean#L193) · [第 7 条 · 义务](行为规范002.lean#L197) · [第 8 条 · 许可条件与方式](条文补录2101.lean#L51) · [第 9 条 · 义务](行为规范002.lean#L201) · [第 10 条 · 义务](行为规范002.lean#L205) · [第 11 条 · 义务](行为规范002.lean#L209) · [第 12 条 · 义务](行为规范002.lean#L213) · [第 13 条 · 义务](行为规范002.lean#L217) · [第 14 条 · 义务](行为规范002.lean#L221) · [第 15 条 · 义务](行为规范002.lean#L225) · [第 16 条 · 义务](行为规范002.lean#L229) · [第 17 条 · 义务](行为规范002.lean#L233) · [第 18 条 · 义务](行为规范002.lean#L237) · [第 19 条 · 义务](行为规范002.lean#L241) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 22 条 · 主体许可行为](条文补录901.lean#L77) · [第 23 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 25 条 · 阶段义务](条文补录501.lean#L28) · [第 26 条 · 禁止行为](条文补录001.lean#L145) · [第 27 条 · 同案两步履行核对](条文补录6001.lean#L25) · [28](山西省人力资源市场条例.lean#L11) · [第 29 条 · 禁止行为](条文补录001.lean#L165) · [30](山西省人力资源市场条例.lean#L38) · [第 31 条 · 义务](行为规范002.lean#L245) · [第 32 条 · 义务](行为规范002.lean#L249) · [第 33 条 · 并列行为核对](条文补录2301.lean#L26) · [第 34 条 · 义务](行为规范002.lean#L253) · [第 35 条 · 法律行政法规转致](条文补录1001.lean#L104) · [第 36 条 · 罚款区间](数值规则.lean#L50) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 38 条 · 施行日](条文补录001.lean#L188) |
-| [山西省人口和计划生育条例](原文/山西省人口和计划生育条例.md) | [法源](https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/flfg/dfxfg/202505/t20250509_9831056.shtml) | 48 | [25](山西省人口和计划生育条例.lean#L16) |
+| [山西省人口和计划生育条例](原文/山西省人口和计划生育条例.md) | [法源](https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/flfg/dfxfg/202505/t20250509_9831056.shtml) | 48 | [1](山西省人口和计划生育条例.lean#L48) · [2](山西省人口和计划生育条例.lean#L69) · [3](山西省人口和计划生育条例.lean#L91) · [4](山西省人口和计划生育条例.lean#L111) · [5](山西省人口和计划生育条例.lean#L131) · [6](山西省人口和计划生育条例.lean#L151) · [7](山西省人口和计划生育条例.lean#L174) · [8](山西省人口和计划生育条例.lean#L195) · [9](山西省人口和计划生育条例.lean#L210) · [10](山西省人口和计划生育条例.lean#L233) · [11](山西省人口和计划生育条例.lean#L255) · [12](山西省人口和计划生育条例.lean#L276) · [13](山西省人口和计划生育条例.lean#L299) · [14](山西省人口和计划生育条例.lean#L319) · [15](山西省人口和计划生育条例.lean#L340) · [16](山西省人口和计划生育条例.lean#L360) · [17](山西省人口和计划生育条例.lean#L382) · [18](山西省人口和计划生育条例.lean#L404) · [19](山西省人口和计划生育条例.lean#L426) · [20](山西省人口和计划生育条例.lean#L441) · [21](山西省人口和计划生育条例.lean#L462) · [22](山西省人口和计划生育条例.lean#L484) · [23](山西省人口和计划生育条例.lean#L504) · [24](山西省人口和计划生育条例.lean#L526) · [25](山西省人口和计划生育条例.lean#L24) · [26](山西省人口和计划生育条例.lean#L549) · [27](山西省人口和计划生育条例.lean#L570) · [28](山西省人口和计划生育条例.lean#L590) · [29](山西省人口和计划生育条例.lean#L612) · [30](山西省人口和计划生育条例.lean#L632) · [31](山西省人口和计划生育条例.lean#L653) · [32](山西省人口和计划生育条例.lean#L675) · [33](山西省人口和计划生育条例.lean#L698) · [34](山西省人口和计划生育条例.lean#L718) · [35](山西省人口和计划生育条例.lean#L743) · [36](山西省人口和计划生育条例.lean#L758) · [37](山西省人口和计划生育条例.lean#L779) · [38](山西省人口和计划生育条例.lean#L803) · [39](山西省人口和计划生育条例.lean#L818) · [40](山西省人口和计划生育条例.lean#L839) · [41](山西省人口和计划生育条例.lean#L861) · [42](山西省人口和计划生育条例.lean#L876) · [43](山西省人口和计划生育条例.lean#L901) · [44](山西省人口和计划生育条例.lean#L921) · [45](山西省人口和计划生育条例.lean#L936) · [46](山西省人口和计划生育条例.lean#L959) · [47](山西省人口和计划生育条例.lean#L980) · [48](山西省人口和计划生育条例.lean#L1003) |
 | [山西省人工影响天气管理条例](原文/山西省人工影响天气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101941a979b7465f5) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L133) · [第 3 条 · 义务](行为规范002.lean#L260) · [4](山西省人工影响天气管理条例.lean#L11) · [第 5 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [第 6 条 · 义务](行为规范002.lean#L264) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L42) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 9 条 · 义务](行为规范002.lean#L268) · [第 10 条 · 许可条件与依据](条文补录2101.lean#L64) · [第 11 条 · 义务](行为规范002.lean#L272) · [第 12 条 · 全部条件](条文补录001.lean#L201) · [第 13 条 · 义务](行为规范002.lean#L276) · [第 14 条 · 全部条件](条文补录001.lean#L219) · [第 15 条 · 列举情形之一](条文补录301.lean#L150) · [第 16 条 · 制定编制主体](条文补录2201.lean#L51) · [17](山西省人工影响天气管理条例.lean#L40) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 19 条 · 义务](行为规范002.lean#L280) · [第 20 条 · 义务](行为规范002.lean#L284) · [第 21 条 · 及时办理](条文补录1201.lean#L39) · [第 22 条 · 义务](行为规范002.lean#L288) · [第 23 条 · 条件许可行为](条文补录901.lean#L90) · [第 24 条 · 义务](行为规范002.lean#L292) · [第 25 条 · 义务](行为规范002.lean#L296) · [第 26 条 · 义务](行为规范002.lean#L300) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 28 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L26) · [第 29 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 30 条 · 分项禁止](条文补录301.lean#L172) · [第 31 条 · 义务](行为规范002.lean#L304) · [第 32 条 · 法律行政法规转致](条文补录1001.lean#L130) · [第 33 条 · 罚款区间](数值规则.lean#L63) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 35 条 · 施行日](条文补录001.lean#L238) |
 | [山西省人才市场管理条例](原文/山西省人才市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ee2af22df7) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 4 条 · 义务](行为规范002.lean#L311) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 统筹职责核对](条文补录2801.lean#L65) · [第 8 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 9 条 · 批准或同意等前提](条文补录501.lean#L41) · [第 10 条 · 并列原则核对](条文补录1401.lean#L39) · [第 11 条 · 期限余量](数值规则.lean#L76) · [第 12 条 · 条件禁止](条文补录401.lean#L80) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 14 条 · 义务](行为规范002.lean#L315) · [第 15 条 · 阶段义务](条文补录501.lean#L54) · [第 16 条 · 条件义务](条文补录401.lean#L93) · [第 17 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 18 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [20](山西省人才市场管理条例.lean#L11) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 22 条 · 主体许可行为](条文补录901.lean#L103) · [第 23 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 24 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 26 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [第 27 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L12) · [第 28 条 · 事后履责分支核对](条文补录3701.lean#L26) · [第 29 条 · 阶段义务](条文补录501.lean#L67) · [第 30 条 · 逐项禁令核对](条文补录4301.lean#L60) · [第 31 条 · 禁止](行为规范002.lean#L319) · [第 32 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 33 条 · 义务](行为规范002.lean#L323) · [第 34 条 · 规定要求核对](条文补录1401.lean#L52) · [第 35 条 · 工作日数余量](条文补录001.lean#L251) · [第 36 条 · 条件权利行使](条文补录901.lean#L116) · [第 37 条 · 条件义务](条文补录401.lean#L106) · [第 38 条 · 条件义务](条文补录401.lean#L119) · [39](山西省人才市场管理条例.lean#L33) · [第 40 条 · 罚款区间](条文补录001.lean#L265) · [第 41 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 42 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 43 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 44 条 · 履职行为行政处分核对](条文补录3401.lean#L26) · [第 45 条 · 可选行为逐份记录核对](条文补录9101.lean#L12) · [第 46 条 · 施行日](条文补录14202.lean#L56) |
 | [山西省人民代表大会代表建议、批评和意见的提出和处理办法](原文/山西省人民代表大会代表建议、批评和意见的提出和处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b338e72017b37db7c1f083a) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 并列义务](条文补录401.lean#L132) · [第 5 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 6 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 7 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 8 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 9 条 · 义务](行为规范002.lean#L330) · [第 10 条 · 任一情形](条文补录001.lean#L285) · [第 11 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 12 条 · 义务](行为规范002.lean#L334) · [第 13 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 14 条 · 比例下限](条文补录101.lean#L112) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 16 条 · 条件义务](条文补录401.lean#L145) · [第 17 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 18 条 · 办理管理主体](条文补录2201.lean#L64) · [第 19 条 · 分句条件义务](条文补录601.lean#L92) · [第 20 条 · 期限余量](数值规则.lean#L92) · [第 21 条 · 义务](行为规范002.lean#L338) · [第 22 条 · 义务](行为规范002.lean#L342) · [第 23 条 · 加强工作](条文补录1701.lean#L38) · [第 24 条 · 义务](行为规范002.lean#L346) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 26 条 · 条件义务](条文补录401.lean#L158) · [第 27 条 · 通知告知要求](条文补录2401.lean#L24) · [第 28 条 · 通知告知要求](条文补录2401.lean#L37) · [第 29 条 · 义务](行为规范002.lean#L350) · [第 30 条 · 数量上限](条文补录101.lean#L125) · [31](山西省人民代表大会代表建议、批评和意见的提出和处理办法.lean#L11) · [第 32 条 · 条件义务](条文补录401.lean#L171) · [第 33 条 · 义务](行为规范002.lean#L354) · [第 34 条 · 任一情形](条文补录001.lean#L305) · [第 35 条 · 义务](行为规范002.lean#L358) · [36](山西省人民代表大会代表建议、批评和意见的提出和处理办法.lean#L27) · [第 37 条 · 清单义务适用](条文补录2001.lean#L41) · [第 38 条 · 分句条件义务](条文补录601.lean#L105) · [第 39 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 40 条 · 清单义务适用](条文补录2001.lean#L55) · [第 41 条 · 阶段义务](条文补录501.lean#L80) · [第 42 条 · 义务](行为规范002.lean#L362) · [第 43 条 · 义务](行为规范002.lean#L366) · [第 44 条 · 分句条件义务](条文补录601.lean#L118) · [第 45 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 46 条 · 可选行为记录](条文补录9901.lean#L12) · [第 47 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 48 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 49 条 · 施行日](条文补录001.lean#L321) |
