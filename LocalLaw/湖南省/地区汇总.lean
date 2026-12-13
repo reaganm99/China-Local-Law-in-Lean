@@ -829,6 +829,8 @@ import LocalLaw.«湖南省».«本级».«条文补录45001»
 import LocalLaw.«湖南省».«本级».«条文补录4501»
 import LocalLaw.«湖南省».«本级».«条文补录45101»
 import LocalLaw.«湖南省».«本级».«条文补录45401»
+import LocalLaw.«湖南省».«本级».«条文补录46201»
+import LocalLaw.«湖南省».«本级».«条文补录46401»
 import LocalLaw.«湖南省».«本级».«条文补录4701»
 import LocalLaw.«湖南省».«本级».«条文补录4801»
 import LocalLaw.«湖南省».«本级».«条文补录4901»

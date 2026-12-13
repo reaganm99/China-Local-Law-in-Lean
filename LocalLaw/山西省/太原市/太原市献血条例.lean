@@ -209,3 +209,63 @@ example : militaryBloodStationRulesApply true .collection = true := by decide
 example : militaryBloodStationRulesApply true .other = false := by decide
 
 end LocalLaw.«山西省».«太原市».«太原市献血条例».Extra2
+
+
+/- 《太原市献血条例》
+太原市人民代表大会常务委员会 · 施行日 2015-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281c31d05d52
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市献血条例».Extra18
+
+/- 原文
+第十八条　全血献血者每次可以献二百毫升至四百毫升血液，间隔时间不少于六个月；单采血小板献血者每次可以献一至两个治疗单位，间隔时间不少于两周；单采血小板后与全血献血间隔时间不少于四周；全血献血后与单采血小板献血间隔时间不少于三个月。
+-/
+
+/- 第十八条所列记录的单位与间隔。以两次记录的先后类别选取法定单位。全血按毫升，单采血小板按治疗单位。外部核实实足月数或周数，二者不折算。只比对本版文字，不判断个人是否适合献血。 -/
+inductive DonationKind where
+  | whole
+  | platelets
+
+inductive TimeUnit where
+  | months
+  | weeks
+  deriving DecidableEq
+
+def recordedAmount (kind : DonationKind) (amount : Nat) : Bool :=
+  match kind with
+  | .whole => decide (200 ≤ amount ∧ amount ≤ 400)
+  | .platelets => decide (amount = 1 ∨ amount = 2)
+
+def intervalRequirement : DonationKind → DonationKind → TimeUnit × Nat
+  | .whole, .whole => (.months, 6)
+  | .platelets, .platelets => (.weeks, 2)
+  | .platelets, .whole => (.weeks, 4)
+  | .whole, .platelets => (.months, 3)
+
+def intervalFits (earlier later : DonationKind) (unit : TimeUnit) (elapsed : Nat) : Bool :=
+  let bound := intervalRequirement earlier later
+  decide (unit = bound.1 ∧ bound.2 ≤ elapsed)
+
+theorem crossKindUnits (unit : TimeUnit) (n : Nat) :
+    intervalFits .platelets .whole unit n = true ↔ unit = .weeks ∧ 4 ≤ n := by
+  simp [intervalFits, intervalRequirement]
+
+theorem oppositeDirection (unit : TimeUnit) (n : Nat) :
+    intervalFits .whole .platelets unit n = true ↔ unit = .months ∧ 3 ≤ n := by
+  simp [intervalFits, intervalRequirement]
+
+example : intervalFits .whole .whole .months 6 = true := by decide
+example : intervalFits .whole .whole .months 5 = false := by decide
+example : intervalFits .platelets .platelets .weeks 2 = true := by decide
+example : intervalFits .platelets .platelets .weeks 1 = false := by decide
+example : intervalFits .platelets .whole .weeks 4 = true := by decide
+example : intervalFits .platelets .whole .months 4 = false := by decide
+example : intervalFits .whole .platelets .months 3 = true := by decide
+example : intervalFits .whole .platelets .weeks 3 = false := by decide
+example : recordedAmount .whole 200 = true ∧ recordedAmount .whole 400 = true := by decide
+example : recordedAmount .whole 199 = false ∧ recordedAmount .whole 401 = false := by decide
+example : recordedAmount .platelets 1 = true ∧ recordedAmount .platelets 2 = true := by decide
+example : recordedAmount .platelets 0 = false ∧ recordedAmount .platelets 3 = false := by decide
+
+end LocalLaw.«山西省».«太原市».«太原市献血条例».Extra18

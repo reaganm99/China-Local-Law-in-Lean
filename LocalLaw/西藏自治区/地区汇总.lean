@@ -803,6 +803,8 @@ import LocalLaw.«西藏自治区».«本级».«条文补录4301»
 import LocalLaw.«西藏自治区».«本级».«条文补录4401»
 import LocalLaw.«西藏自治区».«本级».«条文补录44501»
 import LocalLaw.«西藏自治区».«本级».«条文补录4501»
+import LocalLaw.«西藏自治区».«本级».«条文补录46301»
+import LocalLaw.«西藏自治区».«本级».«条文补录46401»
 import LocalLaw.«西藏自治区».«本级».«条文补录4701»
 import LocalLaw.«西藏自治区».«本级».«条文补录4801»
 import LocalLaw.«西藏自治区».«本级».«条文补录4901»

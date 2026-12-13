@@ -146,3 +146,33 @@ example : cityBloodAgencyReimbursement true false false false true true true = t
 example : cityBloodAgencyReimbursement true false false false true false true = false := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市无偿献血条例».Extra6
+
+
+/- 《徐州市无偿献血条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2022-01-20，施行日 2022-03-01
+https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017efc5889bd7a60
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市无偿献血条例».Extra12
+
+/- 原文
+第十二条　采供血机构对献血者每次采集全血量一般为二百毫升，最多不得超过四百毫升，两次采集间隔不得少于六个月。
+-/
+
+/- 第十二条所列的一般数额与强制界限。仅比较两次全血记录的条文上限和最小间隔，已确认的正数毫升量及完整月间隔由外部提供。一般数额单独标记，不作为最低量。结果不判断个体适格性或给出医疗建议。 -/
+def ordinaryAmount (ml : Nat) : Bool := ml == 200
+
+def withinStatutoryBounds (ml elapsedMonths : Nat) : Bool :=
+  decide (ml ≤ 400 ∧ 6 ≤ elapsedMonths)
+
+theorem outsideStatutoryBounds (ml elapsedMonths : Nat) :
+    withinStatutoryBounds ml elapsedMonths = false ↔ 400 < ml ∨ elapsedMonths < 6 := by
+  simp only [withinStatutoryBounds, decide_eq_false_iff_not]
+  omega
+
+example : ordinaryAmount 200 = true := by decide
+example : ordinaryAmount 400 = false ∧ withinStatutoryBounds 400 6 = true := by decide
+example : withinStatutoryBounds 401 6 = false := by decide
+example : withinStatutoryBounds 200 5 = false := by decide
+
+end LocalLaw.«江苏省».«徐州市».«徐州市无偿献血条例».Extra12

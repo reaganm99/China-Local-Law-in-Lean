@@ -1363,6 +1363,8 @@ import LocalLaw.«河南省».«本级».«条文补录45001»
 import LocalLaw.«河南省».«本级».«条文补录4501»
 import LocalLaw.«河南省».«本级».«条文补录45601»
 import LocalLaw.«河南省».«本级».«条文补录45701»
+import LocalLaw.«河南省».«本级».«条文补录46401»
+import LocalLaw.«河南省».«本级».«条文补录46402»
 import LocalLaw.«河南省».«本级».«条文补录4701»
 import LocalLaw.«河南省».«本级».«条文补录4801»
 import LocalLaw.«河南省».«本级».«条文补录4901»

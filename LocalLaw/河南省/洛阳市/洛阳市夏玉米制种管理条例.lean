@@ -104,3 +104,33 @@ example : seedBaseCompliance14 true true true 100 1 = true := by decide
 example : seedBaseCompliance14 true true true 101 1 = false := by decide
 
 end LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例».Extra8
+
+
+/- 《洛阳市夏玉米制种管理条例》
+洛阳市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161284b17f709ee
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161284b17f709ee
+-/
+
+namespace LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例».Extra7
+
+/- 原文
+第七条　夏玉米制种应按照育种者种子、原原种、原种、杂交种的四级程序生产种子。
+-/
+
+/- 第七条四级名称与次序。仅比对档案所列的四个级别名称、数量及先后。实际种子分类与生产事实须另核。 -/
+def gradeSchedule : List String := ["育种者种子", "原原种", "原种", "杂交种"]
+
+def matchesSchedule (record : List String) : Bool :=
+  decide (record = gradeSchedule)
+
+theorem fourNamedGrades (record : List String) (h : matchesSchedule record = true) :
+    record.length = 4 := by
+  have eq : record = gradeSchedule := of_decide_eq_true h
+  rw [eq]
+  rfl
+
+example : matchesSchedule ["育种者种子", "原原种", "原种", "杂交种"] = true := by decide
+example : matchesSchedule ["育种者种子", "原种", "原原种", "杂交种"] = false := by decide
+example : matchesSchedule ["育种者种子", "原种", "杂交种"] = false := by decide
+
+end LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例».Extra7
