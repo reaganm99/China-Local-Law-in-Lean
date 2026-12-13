@@ -322,3 +322,38 @@ example : triggersStopWorkOrder true true true true = true := by decide
 example : triggersStopWorkOrder false true true true = false := by decide
 
 end LocalLaw.«山西省».«大同市».«大同市人民防空工程建设和管理条例».Extra1
+
+
+/- 《大同市人民防空工程建设和管理条例》
+大同市人民代表大会常务委员会 · 索引公布日 2019-08-09，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=ff808081736ba74201744dda79bb0a00
+-/
+
+namespace LocalLaw.«山西省».«大同市».«大同市人民防空工程建设和管理条例».Extra3
+
+/- 原文
+第三条　本条例所称人民防空工程属于国防工程，包括为战时人员与物资掩蔽、人民防空指挥、医疗救护等需要单独修建的地下防护建筑，以及结合地面建筑修建的战时可用于防空的地下室（以下简称防空地下室）和结合地下空间开发兼顾人民防空功能的地下工程以及与其配套的地下通道、出入口、口部伪装房等附属设施。
+-/
+
+/- 工程及附属设施的行政范围节选。独立人防工程、随地面建筑配建工程及结合地下空间开发并兼顾人防功能的工程，连同依法归属的配套附属设施，纳入本条例的人防工程分类。 -/
+inductive CivilDefenseProjectClass where
+  | standaloneCivilDefenseProject | pairedWithSurfaceDevelopment
+  | undergroundDevelopmentWithCivilDefenseFunction | unrelated
+  deriving DecidableEq
+
+def classifiedCivilDefenseProject (project : CivilDefenseProjectClass) : Bool :=
+  project != .unrelated
+
+def coveredProjectAttachment (project : CivilDefenseProjectClass) (supportsProject : Bool) : Bool :=
+  classifiedCivilDefenseProject project && supportsProject
+
+theorem civilDefenseAttachmentScopeIff (project : CivilDefenseProjectClass) (supportsProject : Bool) :
+    coveredProjectAttachment project supportsProject = true ↔
+      project ≠ .unrelated ∧ supportsProject = true := by
+  cases project <;> cases supportsProject <;> decide
+
+example : coveredProjectAttachment .pairedWithSurfaceDevelopment true = true := by decide
+example : coveredProjectAttachment .undergroundDevelopmentWithCivilDefenseFunction false = false := by decide
+example : coveredProjectAttachment .unrelated true = false := by decide
+
+end LocalLaw.«山西省».«大同市».«大同市人民防空工程建设和管理条例».Extra3

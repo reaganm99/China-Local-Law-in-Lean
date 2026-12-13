@@ -770,7 +770,17 @@ import LocalLaw.«西藏自治区».«本级».«条文补录34602»
 import LocalLaw.«西藏自治区».«本级».«条文补录34801»
 import LocalLaw.«西藏自治区».«本级».«条文补录34901»
 import LocalLaw.«西藏自治区».«本级».«条文补录3501»
+import LocalLaw.«西藏自治区».«本级».«条文补录36301»
+import LocalLaw.«西藏自治区».«本级».«条文补录36302»
+import LocalLaw.«西藏自治区».«本级».«条文补录36401»
+import LocalLaw.«西藏自治区».«本级».«条文补录36402»
+import LocalLaw.«西藏自治区».«本级».«条文补录36501»
+import LocalLaw.«西藏自治区».«本级».«条文补录36701»
+import LocalLaw.«西藏自治区».«本级».«条文补录36801»
+import LocalLaw.«西藏自治区».«本级».«条文补录36901»
 import LocalLaw.«西藏自治区».«本级».«条文补录3701»
+import LocalLaw.«西藏自治区».«本级».«条文补录37301»
+import LocalLaw.«西藏自治区».«本级».«条文补录37302»
 import LocalLaw.«西藏自治区».«本级».«条文补录3801»
 import LocalLaw.«西藏自治区».«本级».«条文补录3901»
 import LocalLaw.«西藏自治区».«本级».«条文补录4001»

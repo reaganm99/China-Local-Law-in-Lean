@@ -1,0 +1,22 @@
+import Std
+
+/- 以下只翻译节选的明示条件。同一事项各时间点按先后顺序编号，任期终点只核对原条所指的
+   事件，不另推当日的截止时刻。合同整年按十二个月计。协商是否平等、是否依法及是否有
+   特别约定均由外部核实。“通常期限”只检查一般规则，例外留待另核。 -/
+namespace LocalLaw.Supplement
+
+/- 《青海省企业工资集体协商条例》
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612800cc6a4233
+原文节选
+第十一条（节选）　协商代表的任期，自协商代表产生之日起至工资集体合同履行期满之日止。
+协商代表的任期起止或授权期限
+-/
+-- 任期起于代表产生之日，终点为条文所指合同履行期满之日。
+def negotiatorTerm_2e4dd505878b_11 (chosen expiry proposedStart proposedEnd : Nat) : Bool :=
+  chosen == proposedStart && expiry == proposedEnd
+theorem rule_2e4dd505878b_11 : negotiatorTerm_2e4dd505878b_11 2 8 2 8 = true ∧ negotiatorTerm_2e4dd505878b_11 2 8 1 8 = false := by decide
+example : negotiatorTerm_2e4dd505878b_11 2 8 2 8 = true := by decide
+example : negotiatorTerm_2e4dd505878b_11 2 8 1 8 = false := by decide
+example : negotiatorTerm_2e4dd505878b_11 2 8 2 9 = false := by decide
+
+end LocalLaw.Supplement

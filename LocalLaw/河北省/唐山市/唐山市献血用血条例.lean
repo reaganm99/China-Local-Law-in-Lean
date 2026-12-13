@@ -196,3 +196,30 @@ example : priceAuthoritySanctionTriggered true true = true := by decide
 example : priceAuthoritySanctionTriggered true false = false := by decide
 
 end LocalLaw.«河北省».«唐山市».«唐山市献血用血条例».Extra3
+
+
+/- 《唐山市献血用血条例》
+唐山市人民代表大会常务委员会 · 索引公布日 2010-10-08，施行日 2010-10-08
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161287b5a18379d
+-/
+
+namespace LocalLaw.«河北省».«唐山市».«唐山市献血用血条例».Extra13
+
+/- 原文
+第十三条　采供血机构对献血者每次采集全血的数量为二百毫升至四百毫升，两次采集全血的间隔不得少于六个月。
+机采血小板（一个单位）的，每次间隔不少于一个月。机采血小板后再献全血的，间隔应当不少于一个月。
+禁止对献血者超量或者在间隔期内采集血液。
+-/
+
+/- 第三款。采供血机构不得对献血者超量或者在法定间隔期内采集血液。 -/
+def bloodCollectionProhibited13
+    (bloodCollectionInstitution collectsFromDonor exceedsLegalQuantity withinLegalInterval : Bool) : Bool :=
+  bloodCollectionInstitution && collectsFromDonor && (exceedsLegalQuantity || withinLegalInterval)
+
+theorem intervalAloneTriggersCollectionBan13 :
+    bloodCollectionProhibited13 true true false true = true := rfl
+example : bloodCollectionProhibited13 true true true false = true := rfl
+example : bloodCollectionProhibited13 true true false false = false := rfl
+example : bloodCollectionProhibited13 true false true true = false := rfl
+
+end LocalLaw.«河北省».«唐山市».«唐山市献血用血条例».Extra13

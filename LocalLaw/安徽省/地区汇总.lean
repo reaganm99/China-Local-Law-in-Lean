@@ -1026,6 +1026,15 @@ import LocalLaw.«安徽省».«本级».«条文补录34901»
 import LocalLaw.«安徽省».«本级».«条文补录35001»
 import LocalLaw.«安徽省».«本级».«条文补录35002»
 import LocalLaw.«安徽省».«本级».«条文补录3501»
+import LocalLaw.«安徽省».«本级».«条文补录36301»
+import LocalLaw.«安徽省».«本级».«条文补录36401»
+import LocalLaw.«安徽省».«本级».«条文补录36402»
+import LocalLaw.«安徽省».«本级».«条文补录36403»
+import LocalLaw.«安徽省».«本级».«条文补录36701»
+import LocalLaw.«安徽省».«本级».«条文补录36702»
+import LocalLaw.«安徽省».«本级».«条文补录36801»
+import LocalLaw.«安徽省».«本级».«条文补录37001»
+import LocalLaw.«安徽省».«本级».«条文补录37002»
 import LocalLaw.«安徽省».«本级».«条文补录3701»
 import LocalLaw.«安徽省».«本级».«条文补录3801»
 import LocalLaw.«安徽省».«本级».«条文补录3901»

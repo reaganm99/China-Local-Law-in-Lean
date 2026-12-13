@@ -800,6 +800,14 @@ import LocalLaw.«湖北省».«本级».«条文补录34901»
 import LocalLaw.«湖北省».«本级».«条文补录35001»
 import LocalLaw.«湖北省».«本级».«条文补录3501»
 import LocalLaw.«湖北省».«本级».«条文补录3601»
+import LocalLaw.«湖北省».«本级».«条文补录36101»
+import LocalLaw.«湖北省».«本级».«条文补录36301»
+import LocalLaw.«湖北省».«本级».«条文补录36302»
+import LocalLaw.«湖北省».«本级».«条文补录36303»
+import LocalLaw.«湖北省».«本级».«条文补录36401»
+import LocalLaw.«湖北省».«本级».«条文补录36402»
+import LocalLaw.«湖北省».«本级».«条文补录36403»
+import LocalLaw.«湖北省».«本级».«条文补录36501»
 import LocalLaw.«湖北省».«本级».«条文补录3701»
 import LocalLaw.«湖北省».«本级».«条文补录3801»
 import LocalLaw.«湖北省».«本级».«条文补录3901»

@@ -193,6 +193,13 @@ def read_law(p, c, title, uid, total):
         elif (p == c and title.startswith(c) and head.startswith(re.sub(r'\s', '', title))
               and '会议' in head and CHECKED_OFFICE_ABBREVIATIONS.get(uid) == hashlib.sha256(data).hexdigest()):
             office = c+'人民代表大会常务委员会'
+        # 此份广西档案的题头和正文没有会议说明。以同一国家库版本的原文哈希、
+        # 题头的机关简称和已登记的第八、十三条所属机关全称核对，仅展开本件简称。
+        elif (p == c == '广西壮族自治区' and total == 29
+              and title == '广西壮族自治区实施《中华人民共和国集会游行示威法》办法'
+              and uid == '4028abcc61277793016127f233853202'
+              and hashlib.sha256(data).hexdigest() == '9e0ee27359102a4cd1d55a105d6e95e34fcf8dc35fa4f180dd878004b2e86dcc'):
+            office = c+'人民代表大会常务委员会'
     marks = list(LABEL.finditer(raw))
     if not total or [ORDERED.get(''.join(x[1].split())) for x in marks] != list(range(1,total+1)):
         raise ValueError((title, '条号不连续'))
@@ -243,6 +250,18 @@ def direct_calendar_start(text):
     try: d=date(*map(int,m.groups()))
     except ValueError:return
     if 1900<=d.year<=2100:return ['原文指定施行日',m[0],[int(d.strftime('%Y%m%d'))]]
+
+
+def headed_start(text):
+    # 只处理完整、明示的起算句。去掉独立的条目小标题和 Markdown 星号，不以题录补字。
+    src = re.sub(r'[\s\u200b\ufeff]', '', text.split('　',1)[1])
+    bare = re.sub(r'^(?:〔施行(?:日期|时间)〕|\*\*)', '', src, count=1)
+    if bare != src:
+        return local_start('　'+bare) or direct_calendar_start('　'+bare)
+    if bare == '本办法自通过之日起实行。':
+        return ['通过起施行',bare,[]]
+    if bare == '本规定自1981年１月１日起与中华人民共和国婚姻法同时施行。':
+        return ['原文指定施行日',bare,[19810101]]
 
 
 def printed_start(text):
@@ -808,6 +827,32 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = meeting_terms.LOCAL_RANGE_INTRO
     if model is office_remits and all(r[2] in office_remits.EVENT_PAIR_KINDS for r in records):
         intro = office_remits.EVENT_PAIR_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.CIVIC_TRIGGER_KINDS for r in records):
+        intro = meeting_terms.CIVIC_TRIGGER_INTRO
+    if model is assigned_offices and all(r[2] in assigned_offices.LOCAL_LINK_KINDS for r in records):
+        intro = assigned_offices.LOCAL_LINK_INTRO
+    if model is office_remits and all(r[2] in office_remits.ACTION_MODE_KINDS for r in records):
+        intro = office_remits.ACTION_MODE_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.BARGAIN_KINDS for r in records):
+        intro = meeting_terms.BARGAIN_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.PAYMENT_TERM_KINDS for r in records):
+        intro = meeting_terms.PAYMENT_TERM_INTRO
+    if model is office_remits and all(r[2] in office_remits.LOCAL_EVIDENCE_KINDS for r in records):
+        intro = office_remits.LOCAL_EVIDENCE_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.DECISION_STEP_KINDS for r in records):
+        intro = local_referrals.DECISION_STEP_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.PRICE_SCOPE_KINDS for r in records):
+        intro = meeting_terms.PRICE_SCOPE_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.AREA_LIMIT_KINDS for r in records):
+        intro = meeting_terms.AREA_LIMIT_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.BALLOT_STEPS_KINDS for r in records):
+        intro = meeting_terms.BALLOT_STEPS_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.SUBJECT_PARITY_KINDS for r in records):
+        intro = meeting_terms.SUBJECT_PARITY_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.LISTED_CATEGORIES_KINDS for r in records):
+        intro = meeting_terms.LISTED_CATEGORIES_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.RECORD_CONDITIONS_KINDS for r in records):
+        intro = meeting_terms.RECORD_CONDITIONS_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -824,7 +869,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
         if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
         if kind in START_LABELS or kind == '原文指定施行日':
-            found = (commencement_fragment(text) or local_start(text) or printed_start(text) or direct_calendar_start(text)) if k == len(marks) else None
+            found = (commencement_fragment(text) or local_start(text) or printed_start(text) or direct_calendar_start(text) or headed_start(text)) if k == len(marks) else None
         elif model is scoped_acts and kind in scoped_acts.ADMIN_KINDS:
             found = scoped_acts.admin_select(independent_sentences(text))
         elif model is office_remits and kind in office_remits.PUBLIC_KINDS:
@@ -1039,6 +1084,32 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = meeting_terms.local_range_select(text)
         elif model is office_remits and kind in office_remits.EVENT_PAIR_KINDS:
             found = office_remits.event_pair_select(text)
+        elif model is meeting_terms and kind in meeting_terms.CIVIC_TRIGGER_KINDS:
+            found = meeting_terms.civic_trigger_select(text)
+        elif model is assigned_offices and kind in assigned_offices.LOCAL_LINK_KINDS:
+            found = assigned_offices.local_link_select(text)
+        elif model is office_remits and kind in office_remits.ACTION_MODE_KINDS:
+            found = office_remits.action_mode_select(text)
+        elif model is meeting_terms and kind in meeting_terms.BARGAIN_KINDS:
+            found = meeting_terms.bargain_select(text)
+        elif model is meeting_terms and kind in meeting_terms.PAYMENT_TERM_KINDS:
+            found = meeting_terms.payment_term_select(text)
+        elif model is office_remits and kind in office_remits.LOCAL_EVIDENCE_KINDS:
+            found = office_remits.local_evidence_select(text)
+        elif model is local_referrals and kind in local_referrals.DECISION_STEP_KINDS:
+            found = local_referrals.decision_step_select(text)
+        elif model is meeting_terms and kind in meeting_terms.PRICE_SCOPE_KINDS:
+            found = meeting_terms.price_scope_select(text)
+        elif model is meeting_terms and kind in meeting_terms.AREA_LIMIT_KINDS:
+            found = meeting_terms.area_limit_select(text)
+        elif model is meeting_terms and kind in meeting_terms.BALLOT_STEPS_KINDS:
+            found = meeting_terms.ballot_steps_select(text)
+        elif model is meeting_terms and kind in meeting_terms.SUBJECT_PARITY_KINDS:
+            found = meeting_terms.subject_parity_select(text)
+        elif model is meeting_terms and kind in meeting_terms.LISTED_CATEGORIES_KINDS:
+            found = meeting_terms.listed_categories_select(text)
+        elif model is meeting_terms and kind in meeting_terms.RECORD_CONDITIONS_KINDS:
+            found = meeting_terms.record_conditions_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

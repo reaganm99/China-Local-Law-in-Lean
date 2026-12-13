@@ -846,6 +846,499 @@ example : residentMeeting_{tag} true 18 = true := by decide
 example : residentMeeting_{tag} true 17 = false := by decide
 example : residentMeeting_{tag} false 20 = false := by decide'''
 
+CIVIC_TRIGGER_KINDS=set(["适用地域与法定责任主体","行政申请、例外和通知","违法事由与价格例外","地方事项的权利保障与职责"])
+KINDS.update(CIVIC_TRIGGER_KINDS)
+CIVIC_TRIGGER_INTRO='''import Std
+
+/- 按地方条款核对行政职责、适用条件和例外。每项输入取自同一事项，均须事先核实。
+   仅译所引分支。未满足本项条件不推断相反结论，其他许可、违法或责任要件须另核。 -/
+namespace LocalLaw.Supplement
+
+'''
+CIVIC_TRIGGER_RECORDS=[
+    ("适用地域与法定责任主体", "凡在本自治区行政区域内的公共道路和露天公共场所举行集会、游行、示威，必须遵守《中华人民共和国集会游行示威法》和本办法。", "publicVenue", "inRegion coveredActivity publicRoad publicOpenSpace", "inRegion && coveredActivity && (publicRoad || publicOpenSpace)", "1110", "1100 0111 1011", "只核本款所列地点和活动是否同时落入两项遵守要求。"),
+    ("适用地域与法定责任主体", "公民行使集会、游行、示威的权利，各级人民政府应当依法予以保障。", "protectedExercise", "citizen exercisingRight localGovernment", "citizen && exercisingRight && localGovernment", "111", "110 011 101", "所核的是政府依法保障义务的主体及公民行使权利这一前提。"),
+    ("适用地域与法定责任主体", "公民在行使集会、游行、示威的权利的时候，必须遵守宪法和法律，", "dualCompliance", "constitutional statutory", "constitutional && statutory", "11", "10 01", "限于本款的公民行使权利情形。只核前两项遵守要求。"),
+    ("行政申请、例外和通知", "举行集会、游行、示威，必须依法向主管机关提出申请并获得许可。但依照《中华人民共和国集会游行示威法》有关规定不需申请的除外。", "applicationBranch", "covered exempt filedWithAuthority permissionGranted", "covered && !exempt && filedWithAuthority && permissionGranted", "1011", "1111 1001 1010", "只核常规申请分支。外部已确认免申请时退出该分支，不判为违法。"),
+    ("行政申请、例外和通知", "主管机关接到集会、游行、示威申请书后，应当在申请举行日期的二日前，将许可或者不许可的决定书面通知其负责人。不许可的，应当说明理由。", "writtenReply", "received timely written toOrganizer permitted explained", "received && timely && written && toOrganizer && (permitted || explained)", "111101", "111100 110111 101111", "按普通程序已决定的申请。时限由外部按所列日期核实，拒绝决定另需说明理由，未译逾期与送达例外。"),
+    ("行政申请、例外和通知", "申请举行集会、游行、示威要求解决具体问题的，主管机关接到申请书后，可以通知有关机关或者单位同申请集会、游行、示威的负责人协商解决问题，并可以将申请举行的时间推迟五日。", "mayConsult", "specificIssue received competentAuthority", "specificIssue && received && competentAuthority", "111", "011 101 110", "仅核启动协商通知的权限条件。协商不是必经程序，本项不计算推迟期限。"),
+    ("行政申请、例外和通知", "集会、游行、示威的负责人在提出申请后接到主管机关通知前，可以撤回申请；", "withdrawal", "organizer submitted notified", "organizer && submitted && !notified", "110", "111 100 010", "只核负责人在本条规定时间段内撤回申请的权利。"),
+    ("适用地域与法定责任主体", "对于依法举行的集会、游行、示威，主管机关应当派出人民警察维护交通秩序和社会秩序，保障集会、游行、示威的顺利进行。", "dualOrder", "trafficOrder socialOrder", "trafficOrder && socialOrder", "11", "10 01", "在活动依法举行、主体已经确定的前提下，只核法定职责同时覆盖两类秩序。"),
+    ("适用地域与法定责任主体", "集会、游行、示威的负责人必须负责维持集会、游行、示威的秩序，保证集会、游行、示威按照主管机关许可的事项进行。", "organizerDuties", "maintainsOrder withinPermit", "maintainsOrder && withinPermit", "11", "10 01", "已核实主体为负责人且存在许可，分别核对秩序责任和许可范围。"),
+    ("适用地域与法定责任主体", "举行集会、游行、示威违反《中华人民共和国集会游行示威法》和本办法的，依法追究集会、游行、示威负责人和直接责任人的法律责任。", "accountableRole", "breachEstablished leader directlyResponsible", "breachEstablished && (leader || directlyResponsible)", "101", "100 011", "仅核已认定违反所引规定后列举的两类对象，具体责任另核。"),
+    ("行政申请、例外和通知", "外国人未经主管机关批准，不得参加中国公民在本自治区行政区域内举行的集会、游行、示威。", "attendanceBan", "foreignPerson heldByCitizens inRegion approved", "foreignPerson && heldByCitizens && inRegion && !approved", "1110", "1111 1100 0110", "只核参加所列活动的禁止条件，批准状态必须已核实。"),
+    ("适用地域与法定责任主体", "本办法具体应用中的问题，由自治区人民政府负责解释。", "interpretation", "specificApplication regionalGovernment", "specificApplication && regionalGovernment", "11", "10 01", "解释事项限定为本办法的具体应用，核对解释机关身份。"),
+    ("违法事由与价格例外", "对以营利为目的，聚众赌博或者以赌博为业的，依法追究刑事责任。", "profitGambling", "forProfit gathersGamblers occupational", "forProfit && (gathersGamblers || occupational)", "110", "100 011", "仅核地方条款列出的营利目的与两项行为之一，不作刑事定性。"),
+    ("违法事由与价格例外", "经营者不得以排挤竞争对手或者独占市场为目的，在依法降价处理鲜活商品、季节性商品、积压商品或者因清偿债务、转产、拆迁、歇业等原因降价销售商品外，以低于成本的价格倾销。", "belowCost", "operator exclusion monopoly lawfulClearance listedOtherReason belowCostDumping", "operator && (exclusion || monopoly) && !lawfulClearance && !listedOtherReason && belowCostDumping", "110001", "110101 101011 100001 110000", "两类降价例外均按原文和具体事实先行核实，只判断本项禁止条件。"),
+    ("违法事由与价格例外", "经营者以排挤竞争对手为目的，低于成本价格销售商品的，监督检查部门应责令其改正。", "mustOrderCorrection", "competentInspector operator purposeOfExclusion belowCostSale", "competentInspector && operator && purposeOfExclusion && belowCostSale", "1111", "1110 1101 0111", "只判断所引地方条款责令改正的职责触发条件。"),
+    ("地方事项的权利保障与职责", "依法设置、使用无线电台和研制、生产、进口、销售、维修无线电发射设备的，其合法权益依法予以保护。", "legitimateInterest", "listedStationActivity listedEquipmentActivity lawfulActivity legitimateRight", "(listedStationActivity || listedEquipmentActivity) && lawfulActivity && legitimateRight", "0111", "0101 1001 0011", "针对条文明列的合法活动核对权益保护范围，不涉及设备操作。"),
+    ("地方事项的权利保障与职责", "无线电管理机构应当及时依法查处。", "timelyReview", "competentAgency timely handledAccordingToLaw", "competentAgency && timely && handledAccordingToLaw", "111", "110 101", "以本条规定的干扰情形和相应报告已经核实为前提，仅核承办机关及办理要求。"),
+    ("地方事项的权利保障与职责", "所收集的个人图像、身份识别信息只能用于维护公共安全的目的；取得个人授权的除外。", "purposeLimit", "coveredData authorized publicSafetyPurpose", "coveredData && !authorized && !publicSafetyPurpose", "100", "101 110 000", "只核所列信息使用超出目的且未授权的情形，授权的内容和有效性另行核实。"),
+    ("地方事项的权利保障与职责", "确需使用的，应当报省保密部门审核同意，", "priorReview", "necessityEstablished submittedToProvince approval", "necessityEstablished && submittedToProvince && approval", "111", "101 110", "只核确有需要分支中的报审机关及审核同意，其他条件不在本项内。"),
+    ("地方事项的权利保障与职责", "符合国土空间规划，并与产业布局、旅游发展、生态保护需要相适应，", "planningFit", "spatialPlan industry tourism ecology", "spatialPlan && industry && tourism && ecology", "1111", "1110 1101 1011 0111", "农村公路规划只核对国土空间规划及三项衔接要求。"),
+    ("地方事项的权利保障与职责", "电费、燃气费按照居民生活用电、用气价格执行。", "residentialPricing", "commonProperty coveredUse electricity gas", "commonProperty && coveredUse && (electricity || gas)", "1110", "1100 0111 1011", "只核本款共用部位或设施、指定用途下居民价格的适用范围。水费另核。"),
+]
+def civic_trigger_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,q,name,fields,expr,yes,no,note in CIVIC_TRIGGER_RECORDS:
+        if src.count(q)!=1 or any(r.search(q) for r in (SKIP,FILTER,EXTRA)):continue
+        pos=src.index(q)
+        if pos and src[pos-1] not in '。；，：、）〕':continue
+        return [label,q,[len(fields.split()),len(q)]]
+def civic_trigger_render(tag,kind,quote):
+    ((label,q,name,fields,expr,yes,no,note),)=[x for x in CIVIC_TRIGGER_RECORDS if x[0]==kind and x[1]==quote]
+    func=f'{name}_{tag}'
+    def case(bits):
+        return func+' '+' '.join('true' if bit=='1' else 'false' for bit in bits)
+    bad=no.split()
+    checks=[case(yes)+' = true']+[case(bits)+' = false' for bits in bad]
+    tests='\n'.join('example : '+check+' := by decide' for check in checks)
+    return f'''-- {note}
+def {func} ({fields} : Bool) : Bool :=
+  {expr}
+theorem rule_{tag} : {checks[0]} ∧ {checks[1]} := by decide
+{tests}'''
+
+BARGAIN_KINDS={'工资协商与集体合同的适用分支','协商代表的任期起止或授权期限','补选、选区与表决期间','明示费用与负担人'}
+KINDS.update(BARGAIN_KINDS)
+BARGAIN_INTRO='''import Std
+
+/- 以下只翻译节选的明示条件。同一事项各时间点按先后顺序编号，任期终点只核对原条所指的
+   事件，不另推当日的截止时刻。合同整年按十二个月计。协商是否平等、是否依法及是否有
+   特别约定均由外部核实。“通常期限”只检查一般规则，例外留待另核。 -/
+namespace LocalLaw.Supplement
+
+'''
+BARGAIN_TABLE=[
+    ('明示费用与负担人',r'犬只的狂犬病强制免疫费用由养犬人承担。'),
+    ('补选、选区与表决期间',r'(?:补选(?:出缺)?代表时，代表候选人的名额同应选代表的名额相等|补选的?代表(?:的任期，|，其任期)到本届人民代表大会届满为止|县乡两级人大代表资格被终止后出缺的代表名额，由原选区进行补选|乡、民族乡、镇人民代表大会代表在任期内因故出缺，由原选区补选|乡、民族乡、镇人民代表大会代表任期从每届人民代表大会举行第一次会议开始，到下一届人民代表大会举行第一次会议为止。补选代表的任期，从其代表资格被确认开始，到下一届人民代表大会举行第一次会议为止|每一选区可划分若干选民小组，推选正、副组长各一人，负责组织选举活动|乡镇每届人民代表大会第一次会议通过的代表资格审查委员会，行使职权至本届人民代表大会任期届满为止)。'),
+    ('协商代表的任期起止或授权期限',r'协商代表(?:的任期，?自协商代表产生之日起至工资集体(?:协商)?合同履行期满之日止|履行(?:代表)?职责的期限，?由被代表方确定，但最长至集体合同(?:有效)?期满[为时]为?止)。'),
+    ('工资协商与集体合同的适用分支',r'(?:工资专项集体合同有效期为一至三年|集体合同的期限为一至三年。专项集体合同的期限为一年|集体合同期限一般为一至三年，专项集体合同另有规定的除外|(?:工资)?集体合同(?:期限届满|期满)或(?:者)?(?:双方)?(?:约定的终止条件出现|出现约定的终止条件)，(?:该集体合同|工资集体合同|合同)即行终止|职工方和企业方均可提出工资集体协商要约|有两个以上（含两个）集体合同可以适用时，除集体合同有特别约定外，优先适用对劳动者更为有利的集体合同|本条例所称工资集体协商[，,](?:是)?指职工方[与和]企业方[^。；]{10,100}签订工资(?:专项)?集体合同的行为|(?:在)?集体合同有效期内，?企业法定代表人(?:或者双方协商代表)?的变更，不影响集体合同的效力|集体合同是企业职工一方与企业就[^。；]{4,56}通过平等协商订立的书面协议|企业和企业工会通过平等协商建立集体合同监督检查机构，负责对集体合同的履行情况进行监督检查|协商双方的首席代表在集体协商期间轮流主持协商会议并负责集体协商的组织协调工作)。')]
+def bargain_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for kind,pattern in BARGAIN_TABLE:
+        m=re.search(pattern,src)
+        if m and (not m.start() or src[m.start()-1]=='。') and src.count(m[0])==1:
+            return [kind,m[0],[len(m[0])]]
+def bargain_render(tag,kind,quote):
+    def render(name,args,body,good,bad,note):
+        fn=name+'_'+tag
+        checks=[fn+' '+item+' = '+val for tests,val in ((good,'true'),(bad,'false')) for item in tests]
+        return (f'-- {note}\ndef {fn} {args} : Bool :=\n  {body}\n'
+                +f'theorem rule_{tag} : {checks[0]} ∧ {checks[len(good)]} := by decide\n'
+                +'\n'.join('example : '+check+' := by decide' for check in checks))
+    if quote.startswith('犬只'):
+        return render('feePayer','(coveredFee : Bool) (keeper billed : Nat)','coveredFee && keeper == billed',['true 3 3'],['true 3 2','false 3 3'],'只核本项费用的负担人。两个编号表示同一犬只的养犬人及被计费人，不涉及医疗操作。')
+    if '候选人的名额' in quote:
+        return render('equalSeats','(byElection : Bool) (candidates vacancies : Nat)','byElection && candidates == vacancies',['true 2 2'],['true 1 2','true 3 2','false 2 2'],'只核补选时的名额要求，其他选举方式另核。')
+    if '补选代表的任期，从' in quote:
+        return render('delegateTerm','(replacement : Bool) (first confirmed nextFirst proposedStart proposedEnd : Nat)',
+            '(if replacement then confirmed else first) == proposedStart && nextFirst == proposedEnd',
+            ['true 1 6 12 6 12','false 1 6 12 1 12'],['true 1 6 12 1 12','false 1 6 12 1 11'],'比较本届首次会议、补选资格确认、下届首次会议与拟定的两个任期端点。')
+    if '原选区' in quote:
+        return render('districtByElection','(specifiedVacancy : Bool) (original current : Nat)','specifiedVacancy && original == current',['true 5 5'],['true 5 4','false 5 5'],'以原文规定的出缺情形已经核实为前提，只核补选选区是否一致。')
+    if '至本届' in quote or '到本届' in quote:
+        return render('currentTermEnd','(applies : Bool) (currentExpiry givenEnd : Nat)','applies && currentExpiry == givenEnd',['true 11 11'],['true 11 12','false 11 11'],'只核本条特定身份对应本届届满这一终点，不把补选或任职日作为新一届的起点。')
+    if '选民小组' in quote:
+        return render('groupOfficers','(chair deputy : Nat)','chair == 1 && deputy == 1',['1 1'],['2 0','0 2','1 2'],'只对已经划分的小组核对正、副组长，不由合计两人推定各有一人。')
+    if '被代表方确定' in quote:
+        return render('delegatedTerm','(chosenByConstituency : Bool) (endDay expiry : Nat)','chosenByConstituency && decide (endDay ≤ expiry)',['true 3 5','true 5 5'],['false 3 5','true 6 5'],'同时核实期限由谁确定及其上限。')
+    if '自协商代表产生之日' in quote:
+        return render('negotiatorTerm','(chosen expiry proposedStart proposedEnd : Nat)','chosen == proposedStart && expiry == proposedEnd',['2 8 2 8'],['2 8 1 8','2 8 2 9'],'任期起于代表产生之日，终点为条文所指合同履行期满之日。')
+    if '专项集体合同的期限为一年' in quote:
+        return render('specialTerm','(special : Bool) (months : Nat)','if special then months == 12 else decide (12 ≤ months ∧ months ≤ 36)',['true 12','false 36'],['true 36','false 11','false 37'],'一般合同和专项合同期限分支分别检查。')
+    if '一般为一至三年' in quote:
+        return render('ordinaryWindow','(specialOverride : Bool) (months : Nat)','!specialOverride && decide (12 ≤ months ∧ months ≤ 36)',['false 12','false 36'],['true 24','false 11','false 37'],'只判断一般规则是否适用且满足。特别规定优先时不据此判断期限。')
+    if '一至三年' in quote:
+        return render('wageTerm','(months : Nat)','decide (12 ≤ months ∧ months ≤ 36)',['12','36'],['11','37'],'工资专项集体合同期限的两个端点均含本数。')
+    if '即行终止' in quote:
+        return render('agreementEnds','(expired agreedConditionOccurred : Bool)','expired || agreedConditionOccurred',['true false','false true'],['false false'],'到期及约定终止条件发生分别构成独立事由。')
+    if '均可提出' in quote:
+        return render('mayPropose','(employeeParty enterpriseParty : Bool)','employeeParty || enterpriseParty',['true false','false true'],['false false'],'任一方可以发出要约，无须两方共同提出。')
+    if '优先适用' in quote:
+        return render('preferredContract','(applicableCount : Nat) (specialAgreement moreFavourable : Bool)','decide (2 ≤ applicableCount) && !specialAgreement && moreFavourable',['2 false true'],['1 false true','2 true true','2 false false'],'优惠程度由外部按劳动者利益比较。仅核无特别约定的一般优先规则。')
+    if '不影响' in quote:
+        return render('contractContinuity','(effective coveredChange changedSolelyForThatReason : Bool)','effective && coveredChange && !changedSolelyForThatReason',['true true false'],['true true true','false true false'],'核实合同有效期间发生原文列举的变更且未仅以此改变合同效力。')
+    if '书面协议' in quote:
+        return render('collectiveAgreement','(employeeSide enterpriseSide coveredIssue equalNegotiation written : Bool)','employeeSide && enterpriseSide && coveredIssue && equalNegotiation && written',['true true true true true'],['true true true true false','true true true false true'],'核对签约双方、议题、平等协商和书面形式。')
+    if '监督检查机构' in quote:
+        return render('contractOversight','(enterprise union equalConsultation bodyCreated monitorsPerformance : Bool)','enterprise && union && equalConsultation && bodyCreated && monitorsPerformance',['true true true true true'],['true false true true true','true true true true false'],'核对企业与企业工会平等协商设立的机构及其履行监督职责。')
+    if '轮流主持' in quote:
+        return render('rotatingChair','(previousSide actualSide leadRepresentative : Bool)','previousSide != actualSide && leadRepresentative',['true false true','false true true'],['true true true','true false false'],'限非首次会议的两方轮流主持要求，不决定首场主持人。')
+    if '本条例所称工资集体协商' not in quote:raise ValueError(quote)
+    agree='协商一致' in quote
+    return render('wageNegotiation','(employeeSide enterpriseSide wages lawfulDiscussion signed'+(' consensus' if agree else '')+' : Bool)',
+        'employeeSide && enterpriseSide && wages && lawfulDiscussion && signed'+(' && consensus' if agree else ''),
+        ['true true true true true'+(' true' if agree else '')],
+        ['true true true true false'+(' true' if agree else ''),'false true true true true'+(' true' if agree else '')]+(['true true true true true false'] if agree else []),
+        '核对双方、范围内的报酬议题、按原文要求的协商和指定合同的签订。明示协商一致时另核该前提。')
+
+PAYMENT_TERM_KINDS={'退休人员缴费与待遇条件','按超出部分分档计算估价费','教育专项支出下限','补偿期间、支出承担与调换方式','学生待遇的比较对象和相同事项'}
+KINDS.update(PAYMENT_TERM_KINDS)
+PAYMENT_TERM_INTRO='''import Std
+
+/- 数额或期限只按档案所列口径核算，不表示现行费率或个人可得待遇。
+   年份和月数按原文口径由外部核实。起止日期已核实的事项才进入比较。
+   金额优先用整数等比例放大，未规定舍入时不另行舍入。 -/
+namespace LocalLaw.Supplement
+
+'''
+PAYMENT_CLAUSES=[
+    ('退休人员缴费与待遇条件',r'参加基本医疗保险的退休人员，按下列办法享受基本医疗保险统筹基金支付待遇和个人账户待遇：（1）累计缴费年限，男性满三十年、女性满二十五年的，按照本条例规定标准足额享受基本医疗保险待遇；（2）累计缴费年限未达到前项规定的，每减少一年，其享受的基本医疗保险待遇标准相应降低百分之三。'),
+    ('按超出部分分档计算估价费',r'估价费标准按照赃物的估价金额计收：一千元以下的，收三十元；超过一千元至十万元的，其超过部分按1％收费；超过十万元至五十万元的，其超过部分按0\.9％收费；超过五十万元至一百万元的，其超过部分按0\.7％收费；超过一百万元至五百万元的，其超过部分按0\.5％收费；超过五百万元的，其超过部分按0\.3％收费。'),
+    ('教育专项支出下限',r'教师继续教育所需经费，按不低于在职教师工资总额的２％在年度教育事业费中专项列支。'),
+    ('补偿期间、支出承担与调换方式',r'(?:停产停业期限的确定[:：]?\(?1\)采用产权调换方式补偿的，从签订征收补偿协议并交付被征收房屋之日起，到安置房屋交付的次月止；|女职工生育或者流产的医疗费用，按照生育保险规定的项目和标准从生育保险基金中支付；未参加生育保险或欠缴生育保险费的，由用人单位支付。|企业职工（代表）大会所需经费，在企业管理费中列支。|旁听人员食宿及交通费用自理。|旁听公民的交通、食宿等费用自理。)'),
+    ('学生待遇的比较对象和相同事项',r'[^。；]{0,28}民办学校的(?:受教育者|学生)[^；。]{1,100}与同级同类公办学校[^；。]{0,30}同等的?权利。')]
+def payment_term_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,pattern in PAYMENT_CLAUSES:
+        m=re.match(pattern,src)
+        if m and src.count(m[0])==1:
+            return [label,m[0],[len(m[0])]]
+def payment_term_render(tag,kind,quote):
+    if kind=='按超出部分分档计算估价费':
+        return f'''-- 输入为整元估价，返回千分之一元数。每档仅对落在该档内的金额计费。
+def valuationFee_{tag} (yuan : Nat) : Nat :=
+  30000 + (min yuan 100000 - 1000) * 10 + (min yuan 500000 - 100000) * 9 +
+  (min yuan 1000000 - 500000) * 7 + (min yuan 5000000 - 1000000) * 5 +
+  (yuan - 5000000) * 3
+theorem rule_{tag} (x : Nat) (h : x ≤ 1000) :
+    valuationFee_{tag} x = 30000 := by unfold valuationFee_{tag}; omega
+example : valuationFee_{tag} 1000 = 30000 := by decide
+example : valuationFee_{tag} 1001 = 30010 := by decide
+example : valuationFee_{tag} 100000 = 1020000 := by decide
+example : valuationFee_{tag} 100001 = 1020009 := by decide
+example : valuationFee_{tag} 500001 = 4620007 := by decide
+example : valuationFee_{tag} 1000001 = 8120005 := by decide
+example : valuationFee_{tag} 5000001 = 28120003 := by decide
+example : valuationFee_{tag} 100001 ≠ 100001 * 9 := by decide'''
+    if kind=='退休人员缴费与待遇条件':
+        return f'''-- 已参保退休人员的整年情形。补缴时由外部传入核定后的年数，不倒推补缴前的支付资格。
+def insuranceReduction_{tag} (male : Bool) (creditedYears : Nat) : Nat :=
+  3 * ((if male then 30 else 25) - creditedYears)
+theorem rule_{tag} (m : Bool) (y : Nat) :
+    insuranceReduction_{tag} m y = 0 ↔ (if m then 30 else 25) ≤ y := by
+  cases m <;> simp [insuranceReduction_{tag}] <;> omega
+example : insuranceReduction_{tag} true 30 = 0 := by decide
+example : insuranceReduction_{tag} true 29 = 3 := by decide
+example : insuranceReduction_{tag} false 24 = 3 := by decide
+example : insuranceReduction_{tag} false 25 = 0 := by decide
+example : insuranceReduction_{tag} true 25 ≠ 0 := by decide'''
+    if kind=='教育专项支出下限':
+        return f'''def continuingEducation_{tag} (annualEducationBudget earmarked : Bool) (activePayroll expenses : Nat) : Bool :=
+  annualEducationBudget && earmarked && decide (2 * activePayroll ≤ 100 * expenses)
+theorem rule_{tag} (p e : Nat) :
+    continuingEducation_{tag} true true p e = true ↔ 2*p ≤ 100*e := by simp [continuingEducation_{tag}]
+example : continuingEducation_{tag} true true 10000 200 = true := by decide
+example : continuingEducation_{tag} true true 10001 200 = false := by decide
+example : continuingEducation_{tag} true false 10000 201 = false := by decide'''
+    if quote.startswith('女职工'):
+        return f'''-- 仅核第一款的支付人，项目和标准另核。
+def benefitPayer_{tag} (covered insured inArrears : Bool) : Option String :=
+  if !covered then none else if !insured || inArrears then some "用人单位" else some "生育保险基金"
+theorem rule_{tag} (insured : Bool) : benefitPayer_{tag} true insured true = some "用人单位" := by
+  cases insured <;> decide
+example : benefitPayer_{tag} true true false = some "生育保险基金" := by decide
+example : benefitPayer_{tag} true false false = some "用人单位" := by decide
+example : benefitPayer_{tag} false true false = none := by decide'''
+    if quote.startswith('停产'):
+        return f'''-- 仅核产权调换。起点按两事都已完成之日核对，终点按连续月份编号的次月核对。
+def businessInterval_{tag} (swap : Bool) (signed delivered resettlementMonth firstDay lastMonth : Nat) : Bool :=
+  swap && firstDay == max signed delivered && lastMonth == resettlementMonth + 1
+theorem rule_{tag} (a b m : Nat) :
+    businessInterval_{tag} true a b m (max a b) (m+1) = true := by simp [businessInterval_{tag}]
+example : businessInterval_{tag} true 4 6 18 6 19 = true := by decide
+example : businessInterval_{tag} true 4 6 18 4 19 = false := by decide
+example : businessInterval_{tag} true 4 6 18 6 18 = false := by decide'''
+    if quote.startswith('企业职工'):
+        return f'''def congressExpense_{tag} (employeeMeeting representativeMeeting : Bool) (account : String) : Bool :=
+  (employeeMeeting || representativeMeeting) && account == "企业管理费"
+theorem rule_{tag} (s : String) : congressExpense_{tag} true false s = true ↔ s = "企业管理费" := by simp [congressExpense_{tag}]
+example : congressExpense_{tag} false true "企业管理费" = true := by decide
+example : congressExpense_{tag} true false "其他" = false := by decide
+example : congressExpense_{tag} false false "企业管理费" = false := by decide'''
+    if quote.startswith('旁听'):
+        return f'''-- 只译明确点名的食宿、交通费用，其他费用未作排除。
+def observerBill_{tag} (observer payer : Nat) (mealsLodging transport : Bool) : Bool :=
+  observer == payer && (mealsLodging || transport)
+theorem rule_{tag} (x y : Nat) : observerBill_{tag} x y false true = true ↔ x = y := by simp [observerBill_{tag}]
+example : observerBill_{tag} 2 2 true false = true := by decide
+example : observerBill_{tag} 2 1 true false = false := by decide
+example : observerBill_{tag} 2 2 false false = false := by decide'''
+    return f'''-- 学生须符合引文中的学校与就读条件，比较同一事项的权利标准。
+def schoolParity_{tag} (eligiblePrivate publicPeer namedMatter : Bool)
+    (level peerLevel category peerCategory right peerRight : Nat) : Bool :=
+  eligiblePrivate && publicPeer && namedMatter && level == peerLevel &&
+    category == peerCategory && right == peerRight
+theorem rule_{tag} (x y a b : Nat) :
+    schoolParity_{tag} true true true x x y y a b = true ↔ a = b := by simp [schoolParity_{tag}]
+example : schoolParity_{tag} true true true 2 2 6 6 1 1 = true := by decide
+example : schoolParity_{tag} true true true 2 3 6 6 1 1 = false := by decide
+example : schoolParity_{tag} true true true 2 2 6 6 1 2 = false := by decide'''
+
+PRICE_SCOPE_KINDS=set(["农村供电适用价类","农机通行费免缴范围","生育保险基金支付情形","灵活就业参保登记申请","参会占用工时待遇保障","履职占用工时待遇保障","基本养老保险缴费中断后权益","职工工伤免责协议的效力","最低生活保障给付条件","因灾临时生活救助条件","受灾人员救助情形","增加抚养费的请求权","隔代赡养的义务条件","农村义务性筹资筹劳费用豁免","维修资金来源对应所有权","邮政运邮车辆减缴条件","技术合同认定登记的保密义务主体","医疗保障基金与罚没款项归集","见义勇为荣誉待遇等级"])
+KINDS.update(PRICE_SCOPE_KINDS)
+PRICE_SCOPE_INTRO='''import Std
+
+/- 核对各条明示的主体、行为和待遇条件，事实均针对同一当事人和同一笔事项。
+   结果为假只表示本项条件或配对未成立，不排除其他规定。分类和事实由原文及具体材料确定。 -/
+namespace LocalLaw.Supplement
+
+'''
+PRICE_SCOPE_RECORDS=[
+    ("农村供电适用价类", "农村灌溉排水和农村供水的用电按照农业生产用电价格执行。", "farmRate", "ruralIrrigationDrainage ruralWaterSupply agriculturalRate", "(ruralIrrigationDrainage || ruralWaterSupply) && agriculturalRate", "101", "001 100 010", "核对属于两类农业用电之一且执行农业生产电价的记录。"),
+    ("农机通行费免缴范围", "农民专业合作社运输鲜活农产品的车辆及跨区作业的农业机械，免缴车辆通行费。", "freePassage", "coopVehicle freshFarmTransport farmMachine crossRegion", "(coopVehicle && freshFarmTransport) || (farmMachine && crossRegion)", "1100", "1000 0010 0101", "只判定本条列明的两项免缴事由。运输主体与货物须匹配同一车辆。"),
+    ("农机通行费免缴范围", "进行跨区作业的牧草收割机、运输牧草收割机的车辆，在本省范围内免交车辆通行费。", "provincialExemption", "inProvince harvester crossRegion carriesHarvester", "inProvince && ((harvester && crossRegion) || carriesHarvester)", "1110", "0110 0001 1100", "按省域限制核对收割机本机与运载车辆。跨区作业条件针对第一项。"),
+    ("生育保险基金支付情形", "失业前参加生育保险并连续缴费的女职工，在领取失业救济金期间发生的符合规定的生育医疗费用，从生育保险基金中支付。", "fundPays", "femaleWorker insuredBeforeJobLoss paidContinuously duringRelief qualifyingBirthCare", "femaleWorker && insuredBeforeJobLoss && paidContinuously && duringRelief && qualifyingBirthCare", "11111", "11101 11011 11110 10111", "判定给定费用是否符合本条从生育保险基金支付的情形，连续缴费等事实由外部认定。"),
+    ("灵活就业参保登记申请", "灵活就业人员持有效身份证件和相关资料到当地医疗保险经办机构申请办理职工基本医疗保险参保登记手续。", "enrollRequest", "flexibleWorker validID relevantDocuments localAgent employeePlanRequest", "flexibleWorker && validID && relevantDocuments && localAgent && employeePlanRequest", "11111", "10111 11011 11101 11110", "判定申请主体、材料、经办地和申请险种是否具备，申请结果另计。"),
+    ("参会占用工时待遇保障", "职工代表因参加职工代表大会及其组织的活动而占用法定工作时间的，其工资福利等待遇不受影响。", "repBenefits", "delegate congress organizedActivity statutoryWorkTime", "delegate && (congress || organizedActivity) && statutoryWorkTime", "1101", "1001 0101 1010", "核对待遇不受影响的启动条件。工时须由该次会议或大会组织的活动占用。"),
+    ("履职占用工时待遇保障", "职工代表因履行代表职权而占用工作时间的，其工资福利及其他待遇不受影响。", "repDutyBenefits", "employeeRepresentative exercisingMandate usesWorkTime", "employeeRepresentative && exercisingMandate && usesWorkTime", "111", "101 110 011", "核对工资福利等受到保障的情形。只计算履行代表职权所占的工作时间。"),
+    ("基本养老保险缴费中断后权益", "职工、城镇个体劳动者缴纳基本养老保险费中断的，其个人账户继续保留，储存额继续计息。", "retainAndAccrue", "employee urbanSelfEmployed interrupted accountKept interestContinued", "(employee || urbanSelfEmployed) && interrupted && accountKept && interestContinued", "01111", "10110 01101 00111 10011", "核对适用人群、断缴事实和两项权益是否同时落实，未涵盖其他继续计息事由。"),
+    ("职工工伤免责协议的效力", "用人单位不得与职工订立免除或者减轻其对职工因工伤亡依法应当承担责任的任何协议。用人单位违反以上规定与职工订立的协议无效。", "voidWorkAgreement", "employerEmployeeAgreement statutoryWorkLiability waiver reduction", "employerEmployeeAgreement && statutoryWorkLiability && (waiver || reduction)", "1110", "1100 0101 1010", "限同一用人单位与职工所订协议，判断本条无效事由。法定因工伤亡责任另核。"),
+    ("最低生活保障给付条件", "对共同生活的家庭成员人均收入低于当地最低生活保障标准，且符合当地最低生活保障家庭财产状况规定的宁夏户籍家庭，给予最低生活保障。", "ningxiaMinimum", "ningxiaRegistration perCapitaStrictlyBelow localAssetsPass", "ningxiaRegistration && perCapitaStrictlyBelow && localAssetsPass", "111", "110 101 011", "适用本条须同时满足地域、收入与财产条件。收入仅按共同生活成员核算，等于标准不算低于。"),
+    ("因灾临时生活救助条件", "对遭受自然灾害侵害，自救能力弱、生活困难、急需救助的受灾人员，给予因灾临时生活困难救助。", "temporaryAid", "disasterVictim limitedSelfHelp hardship urgentNeed", "disasterVictim && limitedSelfHelp && hardship && urgentNeed", "1111", "0111 1011 1101 1110", "各条件由救助事实给出，只核对本条临时生活困难救助对象。"),
+    ("受灾人员救助情形", "对因自然灾害使基本生活受到影响或者生命财产安全面临威胁的人员，给予受灾人员救助。", "disasterAid", "naturalDisaster subsistenceAffected lifeOrPropertyThreatened", "naturalDisaster && (subsistenceAffected || lifeOrPropertyThreatened)", "101", "011 100", "两项影响都按该自然灾害所致认定，任一项满足即可。"),
+    ("增加抚养费的请求权", "夫妻离婚后子女随母亲生活的，女方可根据子女的生活、教育等实际需要，要求男方增加抚养费。", "increaseRequest", "divorced childWithMother actualNeeds", "divorced && childWithMother && actualNeeds", "111", "011 101 110", "女方以子女生活、教育等实际需要为据，可向男方提出增加请求。无自动增加的结论。"),
+    ("隔代赡养的义务条件", "有负担能力的孙子女、外孙子女，对于子女已经死亡或者子女无力赡养的祖父母、外祖父母，有赡养的义务。", "grandchildDuty", "grandparentRelation ableToSupport childrenDeceased childrenUnable", "grandparentRelation && ableToSupport && (childrenDeceased || childrenUnable)", "1101", "1001 0101 1100", "亲属关系包括内外祖孙。祖辈子女是否死亡或无力赡养作为外部事实。"),
+    ("农村义务性筹资筹劳费用豁免", "农村残疾人、残疾人家庭的未成年子女不承担义务性筹资筹劳费用。", "fundingExemption", "ruralDisabled childInDisabledFamily minor mandatoryContribution", "(ruralDisabled || (childInDisabledFamily && minor)) && mandatoryContribution", "0111", "0101 0011 1000", "本条不承担费用的情形仅及义务性筹资筹劳，未成年条件作用于子女。"),
+    ("维修资金来源对应所有权", "业主缴存的维修资金属于全体业主所有；从公有住房售房款中提取的维修资金属于公有住房售房单位所有。", "repairFundTitle", "ownerDeposit extractedPublicSale allOwners publicSeller", "(ownerDeposit && allOwners) || (extractedPublicSale && publicSeller)", "1010", "1001 0110 0011", "核对单笔资金来源和主张的权属是否对应一项明示配对。款源及主张各自按单一类别提供。"),
+    ("邮政运邮车辆减缴条件", "带有邮政专用标志的运邮车辆通过收费公路、桥梁时，减缴车辆通行费。", "postalToll", "postalMark carriesMail tollRoad bridge", "postalMark && carriesMail && (tollRoad || bridge)", "1110", "0110 1100 1001", "仅处理第一句的减缴情形，通行设施按本条收费路桥范围核实。其他证件不在本定义内。"),
+    ("技术合同认定登记的保密义务主体", "技术合同认定登记机构及其工作人员对涉及国家秘密及约定了保密义务的技术合同，承担保密义务。", "contractActors", "registrationBody staffMember coveredContract", "(registrationBody || staffMember) && coveredContract", "101", "001 010 100", "仅判定负有保密义务的主体范围。该技术合同是否满足原文保密条件整体作为前提。"),
+    ("医疗保障基金与罚没款项归集", "退回的基金退回原医疗保障基金财政专户；罚款、没收的违法所得依法上缴国库。", "fundDestination", "fundReturned fine confiscatedIncome originalAccount treasury", "(fundReturned && originalAccount) || ((fine || confiscatedIncome) && treasury)", "10010", "10001 01010 00110", "核对单笔资金的类型和应缴账户。款项及收款账户按各自的唯一分类输入。"),
+    ("见义勇为荣誉待遇等级", "被授予省“见义勇为英雄”称号的人员享受省级劳动模范待遇，被授予省、市“见义勇为模范”称号的人员享受市级劳动模范待遇。", "honorLevel", "provinceHero provinceModel cityModel provinceBenefits cityBenefits", "(provinceHero && provinceBenefits) || ((provinceModel || cityModel) && cityBenefits)", "01001", "10001 01010 00110", "以单次授予的省英雄、省模范或市模范称号及相应待遇为输入，核对等级配对。"),
+]
+def price_scope_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,q,name,fields,expr,yes,no,note in PRICE_SCOPE_RECORDS:
+        if src.count(q)!=1 or any(r.search(q) for r in (SKIP,FILTER,EXTRA)):continue
+        pos=src.index(q)
+        if pos and src[pos-1] not in '。；，：、）〕':continue
+        return [label,q,[len(fields.split()),len(q)]]
+def price_scope_render(tag,kind,quote):
+    ((label,q,name,fields,expr,yes,no,note),)=[x for x in PRICE_SCOPE_RECORDS if x[0]==kind and x[1]==quote]
+    func=f'{name}_{tag}'
+    def case(bits):
+        return func+' '+' '.join('true' if bit=='1' else 'false' for bit in bits)
+    bad=no.split()
+    checks=[case(yes)+' = true']+[case(bits)+' = false' for bits in bad]
+    tests='\n'.join('example : '+check+' := by decide' for check in checks)
+    return f'''-- {note}
+def {func} ({fields} : Bool) : Bool :=
+  {expr}
+theorem rule_{tag} : {checks[0]} ∧ {checks[1]} := by decide
+{tests}'''
+
+AREA_LIMIT_KINDS=set(["城镇个体劳动者的养老缴费比例","养老个人账户比例与来源","年度技术转让所得分段待遇","规划年限因规划类别而异","采矿许可年限与建设规模","年度绿化劳动的两种完成方式","年度绿化劳动的地域差异","集体合同届满前提出续订或重签","两种临时规划许可失效事由","农村宅基地处数与各区面积上限","选举资格年龄及政治权利例外","缴纳渔业资源增殖保护费","采矿权使用费不足一平方公里的计算","两类彩票留成的分别提取","公路用地以外的建筑控制区"])
+KINDS.update(AREA_LIMIT_KINDS)
+AREA_LIMIT_INTRO='''import Std
+
+/- 各项只处理明示分支和已查明事实。仅按所列单位比较，未对零头或例外作推断。 -/
+namespace LocalLaw.Supplement
+
+'''
+AREA_LIMIT_ROWS=[
+    ["城镇个体劳动者的养老缴费比例","城镇个体劳动者按本人缴费基数的百分之二十五缴纳基本养老保险费。","pensionDue","(urbanSelfEmployed : Bool) (contributionBase payment : Nat)","urbanSelfEmployed && decide (100 * payment = 25 * contributionBase)","对个人缴纳的基本养老保险费精确交叉相乘，金额单位相同。",["true 1200 300"],["true 1200 301","false 1200 300"]],
+    ["养老个人账户比例与来源","参保人员的基本养老保险个人账户按本人缴费工资的百分之八建立，由个人缴费形成。","personalAccount","(insured fundedByIndividual : Bool) (contributionWage credited : Nat)","insured && fundedByIndividual && decide (100 * credited = 8 * contributionWage)","仅核个人账户建立时的缴费工资比例与资金来源，金额同单位。",["true true 3000 240"],["true false 3000 240","true true 3000 239"]],
+    ["年度技术转让所得分段待遇","在一个纳税年度内，企业技术转让所得不超过500万元的部分，免征企业所得税；超过500万元的部分，减半征收企业所得税。","transferParts","(annualYuan exemptPart halfRatePart : Nat)","exemptPart == min annualYuan 5000000 && halfRatePart == annualYuan - 5000000","按同一纳税年度企业技术转让所得整元数，核对免征部分与按减半征收处理的所得部分。两个分量均非税额。",["5000000 5000000 0","5000001 5000000 1","100 100 0"],["5000001 0 5000001","5000001 5000000 0"]],
+    ["规划年限因规划类别而异","乡(镇)域规划期限为十年至十五年，集镇建设规划和村庄建设规划期限为五年至十年。","localPlan","(plan : String) (years : Nat)","(plan == \"乡(镇)域\" && decide (10 ≤ years ∧ years ≤ 15)) ||\n    ((plan == \"集镇建设\" || plan == \"村庄建设\") && decide (5 ≤ years ∧ years ≤ 10))","只核对三类规划的整年期限，两端均包含。",["\"乡(镇)域\" 15","\"集镇建设\" 5","\"村庄建设\" 10"],["\"集镇建设\" 11","\"乡(镇)域\" 9","\"乡(镇)域\" 16","\"村庄建设\" 4"]],
+    ["采矿许可年限与建设规模","采石取土企业的采矿许可证有效期按照矿山建设规模，大型十年至三十年、中型五年至二十年、小型三年至十年。","miningYears","(scale : String) (years : Nat)","(scale == \"大型\" && decide (10 ≤ years ∧ years ≤ 30)) ||\n    (scale == \"中型\" && decide (5 ≤ years ∧ years ≤ 20)) ||\n    (scale == \"小型\" && decide (3 ≤ years ∧ years ≤ 10))","仅核采石取土企业的采矿证，规模已按建设标准认定。",["\"大型\" 30","\"中型\" 5","\"小型\" 3"],["\"小型\" 11","\"中型\" 21","\"大型\" 9","\"大型\" 31"]],
+    ["年度绿化劳动的两种完成方式","履行义务植树的公民，除对十一岁至十七岁的青少年，可根据实际情况，就近安排参加力所能及的义务植树活动外，每人每年应植树不少于３棵，或者完成相当于两个劳动日的绿化工作量。","treeOrWork","(obligated : Bool) (age trees : Nat) (twoDayEquivalent : Bool)","obligated && !(decide (11 ≤ age ∧ age ≤ 17)) && (decide (3 ≤ trees) || twoDayEquivalent)","核对每人每年普通分支。十一至十七岁另行安排，未通过普通分支不代表未履行义务。",["true 18 3 false","true 22 0 true"],["true 17 3 true","true 11 3 false","true 20 2 false","false 20 3 true"]],
+    ["年度绿化劳动的地域差异","凡是条件具备的地方，履行植树义务的公民，平原地区每人每年植树不少于三棵，山区、丘陵区、沙荒区每人每年植树不少于五棵；或者参加相应的育苗、整地、管护和其他绿化劳动。","regionalTrees","(feasible obligated : Bool) (area : String) (trees : Nat) (otherWork : Bool)","feasible && obligated && (otherWork || (area == \"平原\" && decide (3 ≤ trees)) ||\n    ((area == \"山区\" || area == \"丘陵区\" || area == \"沙荒区\") && decide (5 ≤ trees)))","按同一公民同一年度输入。其他方式须已认定属于相应的绿化劳动。",["true true \"平原\" 3 false","true true \"山区\" 5 false","true true \"丘陵区\" 0 true"],["true true \"沙荒区\" 4 false","true true \"平原\" 2 false","false true \"平原\" 3 false"]],
+    ["集体合同届满前提出续订或重签","集体合同期满或者双方约定的终止条件出现，集体合同即行终止。集体合同期满前3个月内，合同双方均可向对方提出重新签订或续订集体合同的要求。","collectiveContract","(expired agreedEnd : Bool) (remainingMonths : Nat) (party newOrRenew : Bool)","!expired && !agreedEnd && party && newOrRenew && decide (1 ≤ remainingMonths ∧ remainingMonths ≤ 3)","只核未终止的集体合同距届满尚余一至三整个月时，双方任一方向对方提出重新签订或续订的情形。不处理零头月份和已终止后的请求。",["false false 3 true true","false false 1 true true"],["false false 4 true true","false true 2 true true","false false 2 false true"]],
+    ["两种临时规划许可失效事由","取得临时用地规划许可证后六个月内，未申请办理临时用地手续的，该许可证失效。取得临时建设工程规划许可证后六个月内，未开工建设的，该许可证失效。","temporaryLapse","(landPermit : Bool) (completedMonths : Nat) (appliedInTime startedInTime : Bool)","decide (6 ≤ completedMonths) && (if landPermit then !appliedInTime else !startedInTime)","真指临时用地规划许可，假指临时建设工程规划许可。自取得后已经过的整月数及六个月期内是否申请、开工均须核实。",["true 6 false true","false 6 true false"],["true 5 false false","true 6 true false","false 6 false true"]],
+    ["农村宅基地处数与各区面积上限","农村村民每户只能有一处宅基地，城市郊区、平原每户不超过一百三十三平方米，川地、塬地每户不超过二百平方米，山地、丘陵地每户不超过二百六十七平方米。","housePlot","(count : Nat) (area : String) (squareMetres : Nat)","count == 1 && (((area == \"城市郊区\" || area == \"平原\") && decide (squareMetres ≤ 133)) ||\n    ((area == \"川地\" || area == \"塬地\") && decide (squareMetres ≤ 200)) ||\n    ((area == \"山地\" || area == \"丘陵地\") && decide (squareMetres ≤ 267)))","以已经有宅基地的农村村民户为前提，按一户一处和整平方米数核对面积上限。",["1 \"平原\" 133","1 \"川地\" 200","1 \"山地\" 267"],["2 \"山地\" 1","1 \"城市郊区\" 134","1 \"塬地\" 201","1 \"丘陵地\" 268"]],
+    ["选举资格年龄及政治权利例外","年满十八周岁的中华人民共和国公民，不分民族、种族、性别、职业、家庭出身、宗教信仰、教育程度、财产状况和居住期限，都有选举权和被选举权。依照法律被剥夺了政治权利的人没有选举权和被选举权。","voteAndStand","(citizen : Bool) (age : Nat) (lawfullyDeprived : Bool)","citizen && decide (18 ≤ age) && !lawfullyDeprived","仅核本条明示的两项权利的共同条件。年龄按周岁，依法剥夺政治权利的事实由外部认定。",["true 18 false"],["true 17 false","true 18 true","false 19 false"]],
+    ["缴纳渔业资源增殖保护费","渔业资源增殖保护费，为年捕捞总产值（以国家不变价计算）的百分之四，由捕捞者在办理捕捞许可证时一次缴纳。","fisheryFee","(byFisher singlePayment onLicensing : Bool) (annualValue fee : Nat)","byFisher && singlePayment && onLicensing && decide (100 * fee = 4 * annualValue)","年产值按国家不变价核定。核对缴款人、缴款次数、办理时点及金额比例。",["true true true 3500 140"],["true true true 3500 141","true false true 3500 140","true true false 3500 140"]],
+    ["采矿权使用费不足一平方公里的计算","采矿权使用费按照矿区范围的面积逐年缴纳，标准为每平方公里每年一千元；不足一平方公里的，按实际面积收费。","smallMine","(annual : Bool) (squareMetres feeMilliYuan : Nat)","annual && decide (0 < squareMetres ∧ squareMetres < 1000000) && feeMilliYuan == squareMetres","仅核不足一平方公里的正面积，面积取整平方米，年费使用千分之一元作单位，未作金额舍入。",["true 500000 500000","true 999999 999999"],["true 500000 1000000","true 1000000 1000000","false 500000 500000"]],
+    ["两类彩票留成的分别提取","市（州）、县（市、区）每年从福利彩票、体育彩票公益金留成中分别提取百分之十，用于残疾人康复、教育、维权、专项救助和体育事业等。","lotteryShares","(localLevel permittedUse : Bool) (welfare sports fromWelfare fromSports : Nat)","localLevel && permittedUse && decide (10 * fromWelfare = welfare ∧ 10 * fromSports = sports)","按列举的市县层级和同年金额，分别核对两类公益金留成，规定用途由外部核实。",["true true 200 100 20 10"],["true true 200 100 10 20","true false 200 100 20 10","false true 200 100 20 10"]],
+    ["公路用地以外的建筑控制区","县道、乡道两侧自边沟（截水沟、坡脚护坡道）外缘起不少于一米的范围为农村公路用地；自公路用地外缘起县道不少于十米、乡道不少于五米的范围为建筑控制区。","roadWidths","(county : Bool) (landMetres controlMetres : Nat)","decide (1 ≤ landMetres ∧ (if county then 10 else 5) ≤ controlMetres)","真为县道，假为乡道。分别自沟等外缘、公路用地外缘测得两段宽度，整米比较。",["true 1 10","false 1 5"],["true 1 9","false 2 4","true 0 10"]],
+]
+def area_limit_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,q,*_ in AREA_LIMIT_ROWS:
+        if src.startswith(q) and src.count(q)==1:return [label,q,[len(q)]]
+def area_limit_render(tag,kind,quote):
+    ((label,q,name,fields,expr,note,yes,no),)=[x for x in AREA_LIMIT_ROWS if x[0]==kind and x[1]==quote]
+    func=f'{name}_{tag}'
+    checks=[func+' '+z+' = true' for z in yes]+[func+' '+z+' = false' for z in no]
+    tests='\n'.join('example : '+check+' := by decide' for check in checks)
+    return f'''-- {note}
+def {func} {fields} : Bool :=
+  {expr}
+theorem rule_{tag} : {checks[0]} ∧ {checks[len(yes)]} := by decide
+{tests}'''
+
+BALLOT_STEPS_KINDS=set(["有修正案时的表决先后","有修正案时的表决先后","有修正案时的表决先后","预选改变候选人排序依据","预选改变候选人排序依据","书面质询的形式和内容","书面质询的形式和内容","解释与相应法规同等效力","解释与相应法规同等效力","按选区提名代表候选人","按选区提名代表候选人","按候选职务合计所得票数","选区选举工作小组人数","换届候选人女性比例下限","列席人员发言与表决权","常务委员会会议履职保障","同一职务先免后任的表决顺序","全程电子化登记的材料效力","政务信息资源与纸质文书的效力","受要约方的答复与拒绝条件","主任会议的召集主体"])
+KINDS.update(BALLOT_STEPS_KINDS)
+BALLOT_STEPS_INTRO='''import Std
+
+/- 各项只处理明示分支和已查明事实。仅按所列单位比较，未对零头或例外作推断。 -/
+namespace LocalLaw.Supplement
+
+'''
+BALLOT_STEPS_ROWS=[
+    ["有修正案时的表决先后","交付表决的议案，如果有修正案的先表决修正案。","amendmentFirst","(related : Bool) (amendment main : Nat)","related && decide (amendment < main)","对同一交付表决事项，以投票序号核对相关修正案是否先于原案。没有修正案不适用本分支。",["true 1 2"],["true 2 1","true 1 1","false 1 2"]],
+    ["有修正案时的表决先后","大会全体会议表决议案和决议、决定草案，有修正案的先表决修正案。","amendmentFirst","(related : Bool) (amendment main : Nat)","related && decide (amendment < main)","对同一交付表决事项，以投票序号核对相关修正案是否先于原案。没有修正案不适用本分支。",["true 1 2"],["true 2 1","true 1 1","false 1 2"]],
+    ["有修正案时的表决先后","交付表决的议案，如果有相关修正案的，先表决修正案。","amendmentFirst","(related : Bool) (amendment main : Nat)","related && decide (amendment < main)","对同一交付表决事项，以投票序号核对相关修正案是否先于原案。没有修正案不适用本分支。",["true 1 2"],["true 2 1","true 1 1","false 1 2"]],
+    ["预选改变候选人排序依据","代表候选人名单以姓名笔画排列。经过预选确定的候选人，按得票多少的顺序排列。","preselectionKey","(preselected : Bool) (criterion : String)","criterion == (if preselected then \"得票多少\" else \"姓名笔画\")","核对排序依据。笔划与笔画在输入中统一，不推断同票时的先后。",["true \"得票多少\"","false \"姓名笔画\""],["true \"姓名笔画\"","false \"得票多少\""]],
+    ["预选改变候选人排序依据","各项职务的正式候选人名单按姓名笔划顺序排列。经过预选的，按得票多少的顺序排列。","preselectionKey","(preselected : Bool) (criterion : String)","criterion == (if preselected then \"得票多少\" else \"姓名笔画\")","核对排序依据。笔划与笔画在输入中统一，不推断同票时的先后。",["true \"得票多少\"","false \"姓名笔画\""],["true \"姓名笔画\"","false \"得票多少\""]],
+    ["书面质询的形式和内容","质询案以书面方式提出，写明质询对象、质询的问题和内容。","writtenInquiry","(written identifiesTarget specifiesQuestion setsOutContent : Bool)","written && identifiesTarget && specifiesQuestion && setsOutContent","各项按同一质询案核实，不处理提出人数和受理程序。",["true true true true"],["false true true true","true false true true","true true false true","true true true false"]],
+    ["书面质询的形式和内容","质询案以书面方式提出，写明质询的对象、质询的问题和内容。","writtenInquiry","(written identifiesTarget specifiesQuestion setsOutContent : Bool)","written && identifiesTarget && specifiesQuestion && setsOutContent","各项按同一质询案核实，不处理提出人数和受理程序。",["true true true true"],["false true true true","true false true true","true true false true","true true true false"]],
+    ["解释与相应法规同等效力","地方性法规、自治条例、单行条例的解释同地方性法规、自治条例、单行条例具有同等效力。","interpretationParity","(authorized : Bool) (instrument : String) (interpretationRank originalRank : Nat)","authorized && (instrument == \"地方性法规\" || instrument == \"自治条例\" || instrument == \"单行条例\") && interpretationRank == originalRank","以原条指定主体作出的同一法规解释为前提，比较效力类别的编号，不把解释和原文内容等同。",["true \"地方性法规\" 2 2","true \"自治条例\" 3 3"],["true \"单行条例\" 3 4","false \"自治条例\" 3 3","true \"其他\" 2 2"]],
+    ["解释与相应法规同等效力","常务委员会作出的地方性法规、自治条例和单行条例解释同地方性法规、自治条例和单行条例具有同等效力。","interpretationParity","(authorized : Bool) (instrument : String) (interpretationRank originalRank : Nat)","authorized && (instrument == \"地方性法规\" || instrument == \"自治条例\" || instrument == \"单行条例\") && interpretationRank == originalRank","以原条指定主体作出的同一法规解释为前提，比较效力类别的编号，不把解释和原文内容等同。",["true \"地方性法规\" 2 2","true \"自治条例\" 3 3"],["true \"单行条例\" 3 4","false \"自治条例\" 3 3","true \"其他\" 2 2"]],
+    ["按选区提名代表候选人","人民代表大会的代表候选人，按选区提名产生。","nominationDistrict","(byDistrict : Bool) (candidateDistrict nominatingDistrict : Nat)","byDistrict && candidateDistrict == nominatingDistrict","核对代表候选人提名方式与所涉选区是否对应。选区编号由外部提供。",["true 3 3"],["false 3 3","true 3 4"]],
+    ["按选区提名代表候选人","代表候选人按选区提名产生。","nominationDistrict","(byDistrict : Bool) (candidateDistrict nominatingDistrict : Nat)","byDistrict && candidateDistrict == nominatingDistrict","核对代表候选人提名方式与所涉选区是否对应。选区编号由外部提供。",["true 3 3"],["false 3 3","true 3 4"]],
+    ["按候选职务合计所得票数","在投票选举中，委员候选人的得票数，将其获得的主任、副主任、委员的票数相加，计算为所得票数；副主任候选人的得票数，将其获得的主任、副主任的票数相加，计算为所得票数；主任候选人的得票数，只计算主任的得票数。","votesForPost","(candidate : String) (chair deputy member credited : Nat)","(candidate == \"委员\" && credited == chair + deputy + member) ||\n    (candidate == \"副主任\" && credited == chair + deputy) ||\n    (candidate == \"主任\" && credited == chair)","对同一候选人按参选职务选取票数分量，计入有效票数由外部给定。",["\"委员\" 5 3 2 10","\"副主任\" 5 3 2 8","\"主任\" 5 3 2 5"],["\"副主任\" 5 3 2 10","\"委员\" 5 3 2 8","\"主任\" 5 3 2 8"]],
+    ["选区选举工作小组人数","各选区设选举工作小组，作为选举委员会的派出机构，由五至七人组成。","electionTeam","(districtLevel dispatchedByCommission : Bool) (members : Nat)","districtLevel && dispatchedByCommission && decide (5 ≤ members ∧ members ≤ 7)","仅核对选区层级、机构归属和小组人数，后文职责另核。",["true true 5","true true 7"],["true true 4","true true 8","true false 6"]],
+    ["换届候选人女性比例下限","在地方各级人民代表大会换届选举时，省、设区的市人民代表大会代表候选人中，妇女比例不低于百分之二十五，逐步达到百分之三十，县、乡两级人民代表大会代表候选人中，妇女比例不低于百分之二十五。","candidateShare","(listedLevel renewal : Bool) (total women : Nat)","listedLevel && renewal && decide (0 < total ∧ women ≤ total ∧ total ≤ 4 * women)","只核所列各级换届候选人中妇女比例下限，逐步达到的目标另计。",["true true 12 3","true true 13 4"],["true true 13 3","true true 0 0","false true 12 3","true true 12 13"]],
+    ["列席人员发言与表决权","列席常务委员会会议的人员有发言权，但无表决权。","nonvotingRights","(attendingWithoutSeat speechRight voteRight : Bool)","attendingWithoutSeat && speechRight && !voteRight","核对列席者的权利组合，是否实际发言不作条件。",["true true false"],["true true true","true false false","false true false"]],
+    ["常务委员会会议履职保障","常务委员会组成人员，在常务委员会会议上的发言和表决，不受法律追究。","protectedSpeechOrVote","(member atStandingMeeting speaking voting : Bool)","member && atStandingMeeting && (speaking || voting)","核对本条不受法律追究的身份、场合和行为范围。",["true true true false","true true false true"],["false true false true","true false true false","true true false false"]],
+    ["同一职务先免后任的表决顺序","同一职务的人员任免，先进行免职表决，再进行任职表决。","removeThenAppoint","(removalPost appointmentPost removalStep appointmentStep : Nat)","removalPost == appointmentPost && decide (removalStep < appointmentStep)","核对同一职务的两次表决序号。职务不同则本条顺序分支不适用。",["4 4 1 2"],["4 4 2 1","4 4 1 1","4 5 1 2"]],
+    ["全程电子化登记的材料效力","全程电子化登记中，加具电子签名的电子文件、电子档案与纸质形式材料具有同等法律效力。","signedElectronic","(fullyElectronic signedDocument file archive : Bool) (digitalRank paperRank : Nat)","fullyElectronic && signedDocument && (file || archive) && digitalRank == paperRank","同一事项的材料已分类，电子签名是否有效由外部核实。比较法律效力类别编号。",["true true true false 3 3","true true false true 3 3"],["true false true false 3 3","true true true false 3 4","false true false true 3 3"]],
+    ["政务信息资源与纸质文书的效力","政务部门通过全省统一的政务信息资源共享开放基础设施获取的政务信息资源，与纸质文书具有同等效力。","informationParity","(governmentAgency provincialPlatform : Bool) (dataRank paperRank : Nat)","governmentAgency && provincialPlatform && dataRank == paperRank","限政务部门从指定平台获取的信息资源，核对相应纸质文书与该资源的效力类别。",["true true 2 2"],["false true 2 2","true false 2 2","true true 3 2"]],
+    ["受要约方的答复与拒绝条件","受要约方无正当理由不得拒绝，并应当自收到要约书之日起二十日内给予答复。","offerResponse","(refusal justified answered : Bool) (elapsedDays : Nat)","(!refusal || justified) && answered && decide (elapsedDays ≤ 20)","自收件起按适用规则核算经过日数。即使拒绝有正当理由也核对答复时间。",["false false true 20","true true true 19"],["true false true 18","true true true 21","false true false 10"]],
+    ["主任会议的召集主体","常务委员会主任、副主任、秘书长组成主任会议，处理常务委员会的重要日常工作。主任会议由主任召集或者由主任委托副主任召集并主持。","callMeeting","(chairCalls delegated deputyCalls deputyPresides : Bool)","chairCalls || (delegated && deputyCalls && deputyPresides)","核对两条召集路径。后一项须由主任委托，同一副主任召集并主持。",["true false false false","false true true true"],["false false true true","false true true false"]],
+]
+def ballot_steps_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,q,*_ in BALLOT_STEPS_ROWS:
+        if src.startswith(q) and src.count(q)==1:return [label,q,[len(q)]]
+def ballot_steps_render(tag,kind,quote):
+    ((label,q,name,fields,expr,note,yes,no),)=[x for x in BALLOT_STEPS_ROWS if x[0]==kind and x[1]==quote]
+    func=f'{name}_{tag}'
+    checks=[func+' '+z+' = true' for z in yes]+[func+' '+z+' = false' for z in no]
+    tests='\n'.join('example : '+check+' := by decide' for check in checks)
+    return f'''-- {note}
+def {func} {fields} : Bool :=
+  {expr}
+theorem rule_{tag} : {checks[0]} ∧ {checks[len(yes)]} := by decide
+{tests}'''
+
+SUBJECT_PARITY_KINDS=set(["企业适用用地政策的比较对象","企业适用用地政策的比较对象","两类学校的法律地位","两类学校的法律地位","民办学校教师与学生的法律地位","土地承包经营权首次登记申请","家庭承包的农户身份","林木林地国家所有的例外","封山育林成果的默认归属","社会团体编制与机构规格例外","宾馆饭店公用事业收费标准","居民供热用水结算价格","婚内共同财产的平等权利","禁渔期捕捞的一般禁止与例外","档案收集与保管的属地对应","集体合同的协商与书面要件","技术交易费款及支付方式","非物质文化遗产权益保护","贵州省义务植树活动季","经营者受侵害后的救济方式"])
+KINDS.update(SUBJECT_PARITY_KINDS)
+SUBJECT_PARITY_INTRO='''import Std
+
+/- 各项只处理明示分支和已查明事实。仅按所列单位比较，未对零头或例外作推断。 -/
+namespace LocalLaw.Supplement
+
+'''
+SUBJECT_PARITY_ROWS=[
+    ["企业适用用地政策的比较对象","台湾同胞投资企业与本省其他企业同等适用相关用地政策。","landPolicy","(taiwanInvested provincialPeer sameMatter : Bool) (policy peerPolicy : Nat)","taiwanInvested && provincialPeer && sameMatter && policy == peerPolicy","核对同一用地事项两类企业适用的政策编号是否一致，不推断具体供地结果。",["true true true 4 4"],["true true true 4 5","true false true 4 4","true true false 4 4"]],
+    ["企业适用用地政策的比较对象","台湾同胞投资企业与本省企业同等适用相关用地政策。","landPolicy","(taiwanInvested provincialPeer sameMatter : Bool) (policy peerPolicy : Nat)","taiwanInvested && provincialPeer && sameMatter && policy == peerPolicy","核对同一用地事项两类企业适用的政策编号是否一致，不推断具体供地结果。",["true true true 4 4"],["true true true 4 5","true false true 4 4","true true false 4 4"]],
+    ["两类学校的法律地位","民办教育事业属于公益性事业，是社会主义教育事业的组成部分。民办学校与公办学校具有同等的法律地位。","schoolStatus","(privateSchool publicPeer : Bool) (privateStatus publicStatus : Nat)","privateSchool && publicPeer && privateStatus == publicStatus","核对学校类别及法律地位编码是否相同，不推定补助金额等具体待遇。",["true true 3 3"],["false true 3 3","true true 3 2"]],
+    ["两类学校的法律地位","民办学校与公办学校具有同等的法律地位。","schoolStatus","(privateSchool publicPeer : Bool) (privateStatus publicStatus : Nat)","privateSchool && publicPeer && privateStatus == publicStatus","核对学校类别及法律地位编码是否相同，不推定补助金额等具体待遇。",["true true 3 3"],["false true 3 3","true true 3 2"]],
+    ["民办学校教师与学生的法律地位","民办学校的教师、受教育者与公办学校的教师、受教育者具有同等的法律地位。","schoolMember","(privateAndPublic : Bool) (role peerRole : String) (status peerStatus : Nat)","privateAndPublic && (role == \"教师\" || role == \"受教育者\") && role == peerRole && status == peerStatus","分别在民办学校和公办学校内选取同类人员比较法律地位。",["true \"教师\" \"教师\" 2 2","true \"受教育者\" \"受教育者\" 4 4"],["true \"教师\" \"受教育者\" 2 2","true \"教师\" \"教师\" 2 3"]],
+    ["土地承包经营权首次登记申请","以家庭承包方式取得的土地承包经营权，由发包方持土地承包经营合同等材料申请首次登记。","firstRegistration","(familyContract grantor initial contractAndMaterials : Bool)","familyContract && grantor && initial && contractAndMaterials","核对申请人是发包方、权利取得方式、登记类型和合同等材料，其他审查条件另计。",["true true true true"],["true false true true","true true false true","true true true false"]],
+    ["家庭承包的农户身份","家庭承包的承包方是本集体经济组织的农户。","contractHousehold","(familyContract farmHousehold : Bool) (membership grantingCollective : Nat)","familyContract && farmHousehold && membership == grantingCollective","只核对家庭承包中农户的成员组织与发包集体一致。",["true true 1 1"],["true true 1 2","true false 1 1"]],
+    ["林木林地国家所有的例外","森林、林木、林地属国家所有，但法律规定属于集体所有的森林、林木、林地和个人所有的林木除外。","forestDefault","(asset : String) (lawfulCollective privateTrees : Bool)","(asset == \"森林\" || asset == \"林木\" || asset == \"林地\") && !lawfulCollective && !(asset == \"林木\" && privateTrees)","判断本条国有一般分支，法定集体所有权及个人林木权属由外部先核实。",["\"森林\" false false","\"林地\" false false","\"林木\" false false"],["\"林木\" false true","\"林地\" true false","\"其他\" false false"]],
+    ["封山育林成果的默认归属","封山育林期满，封山育林成果归属林地经营使用权人所有，法律另有规定或者当事人另有约定的除外。","forestResult","(termEnded legalException agreedException : Bool) (rightHolder claimant : Nat)","termEnded && !legalException && !agreedException && rightHolder == claimant","核对封山育林期满后的一般归属。两类例外的具体权属另定。",["true false false 7 7"],["true true false 7 7","true false true 7 7","true false false 7 8","false false false 7 7"]],
+    ["社会团体编制与机构规格例外","学会、协会、基金会等社会团体不核定人员编制和确定机构规格，但国家和本省有特别规定的除外。","staffingDefault","(socialBody specialRule quotaAssigned rankAssigned : Bool)","socialBody && !specialRule && !quotaAssigned && !rankAssigned","只判一般分支的两项要求。国家和本省有无特别规定先行核实。",["true false false false"],["true true false false","true false true false","true false false true"]],
+    ["宾馆饭店公用事业收费标准","宾馆饭店实行与一般工业企业同等的用水、用电、用气、用热收费标准。","hotelUtility","(hotel generalIndustry : Bool) (service : String) (rate industrialRate : Nat)","hotel && generalIndustry && ([\"水\", \"电\", \"气\", \"热\"] : List String).contains service && rate == industrialRate","比较同一种公用事业项目的收费标准编号，不比较最终账单。",["true true \"水\" 2 2","true true \"热\" 1 1"],["true true \"电\" 1 3","true true \"其他\" 2 2","true false \"气\" 3 3"]],
+    ["居民供热用水结算价格","向居民供热的用水价格，按照居民生活用水价格结算。","residentialWater","(toResidents forHeating : Bool) (settled domesticWater : Nat)","toResidents && forHeating && settled == domesticWater","只比较同一地区同期供热用水结算价和居民生活用水单价，以同一单位输入。",["true true 3 3"],["true true 4 3","false true 3 3","true false 3 3"]],
+    ["婚内共同财产的平等权利","妇女对夫妻共同财产享有与其配偶平等的占有、使用、收益、处分的权利，不受双方收入状况等情形影响。","maritalEquality","(joint : Bool) (power : String) (woman spouse : Nat)","joint && ([\"占有\", \"使用\", \"收益\", \"处分\"] : List String).contains power && woman == spouse","核对同一项共同财产权能的权利标准，双方收入不进入比较。",["true \"收益\" 5 5","true \"占有\" 3 3"],["true \"处分\" 3 4","false \"使用\" 3 3"]],
+    ["禁渔期捕捞的一般禁止与例外","在禁渔期禁止一切捕捞活动，人工养殖的除外。","closedSeason","(inSeason fishing artificialCulture : Bool)","inSeason && fishing && !artificialCulture","只判定本条一般禁止是否覆盖该活动，排除人工养殖不等于获得其他许可。",["true true false"],["true true true","false true false","true false false"]],
+    ["档案收集与保管的属地对应","居民委员会、村民委员会的档案管理人员，负责收集、保管本居民委员会、村民委员会的档案。","committeeArchive","(archivist : Bool) (committee recordsOwner : Nat) (action : String)","archivist && committee == recordsOwner && (action == \"收集\" || action == \"保管\")","管理人员须属于原文两类委员会之一，核对具体职责和档案归属。",["true 2 2 \"收集\"","true 3 3 \"保管\""],["true 2 3 \"保管\"","false 3 3 \"保管\"","true 3 3 \"销毁\""]],
+    ["集体合同的协商与书面要件","集体合同是企业职工一方与企业就劳动标准等事项平等协商签订的书面协议。","collectiveTerms","(staffAndEnterprise laborMatters equalNegotiation signedWritten : Bool)","staffAndEnterprise && laborMatters && equalNegotiation && signedWritten","限企业职工一方与本企业，核对原文定义要件，不判定合同生效。",["true true true true"],["false true true true","true true false true","true true true false"]],
+    ["技术交易费款及支付方式","技术交易的价款、报酬或使用费及其支付方式，由技术交易各方协商议定。","technologyBill","(fee : String) (amountAgreed paymentAgreed : Bool)","(fee == \"价款\" || fee == \"报酬\" || fee == \"使用费\") && amountAgreed && paymentAgreed","协商议定须由本交易各方完成，金额与支付方式分开核对。",["\"报酬\" true true","\"使用费\" true true"],["\"报酬\" true false","\"价款\" false true","\"其他\" true true"]],
+    ["非物质文化遗产权益保护","非物质文化遗产的知识产权及其基于传统知识、民间文艺所产生的其他权利，依法予以保护。","heritageInterest","(intangibleHeritage intellectualProperty otherRight traditionalKnowledge folkArt : Bool)","intangibleHeritage && (intellectualProperty || (otherRight && (traditionalKnowledge || folkArt)))","核对明示保护范围，传统知识或民间文艺须为该项其他权利的产生基础。",["true true false false false","true false true true false","true false true false true"],["true false true false false","false true false false false"]],
+    ["贵州省义务植树活动季","每年第一季度为贵州省义务植树活动季。","guizhouSeason","(inGuizhou : Bool) (month : Nat)","inGuizhou && decide (1 ≤ month ∧ month ≤ 3)","适用于公历有效月份，只核对法定活动季的范围。",["true 1","true 3"],["true 4","false 3","true 0"]],
+    ["经营者受侵害后的救济方式","经营者的合法权益不受侵犯。经营者对侵犯其合法权益的行为有检举、申诉和控告的权利。","operatorRemedy","(operator rightsInfringed : Bool) (remedy : String)","operator && rightsInfringed && ([\"检举\", \"申诉\", \"控告\"] : List String).contains remedy","核对受侵害的经营者可采用的列明方式，不处理受理结果。",["true true \"申诉\"","true true \"检举\""],["true false \"控告\"","false true \"申诉\"","true true \"其他\""]],
+]
+def subject_parity_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,q,*_ in SUBJECT_PARITY_ROWS:
+        if src.startswith(q) and src.count(q)==1:return [label,q,[len(q)]]
+def subject_parity_render(tag,kind,quote):
+    ((label,q,name,fields,expr,note,yes,no),)=[x for x in SUBJECT_PARITY_ROWS if x[0]==kind and x[1]==quote]
+    func=f'{name}_{tag}'
+    checks=[func+' '+z+' = true' for z in yes]+[func+' '+z+' = false' for z in no]
+    tests='\n'.join('example : '+check+' := by decide' for check in checks)
+    return f'''-- {note}
+def {func} {fields} : Bool :=
+  {expr}
+theorem rule_{tag} : {checks[0]} ∧ {checks[len(yes)]} := by decide
+{tests}'''
+
+LISTED_CATEGORIES_KINDS=set(["志愿服务领域的明示范围","近亲属关系的明示范围","阳宗海主要入湖河道范围","延安革命遗址的列明单位","公共数据开放类型","劳动与社会保障监察方式","乡镇基层机关的明示范围","临床用血互助与援助类型","管理人员的记录监督阶段","林木种苗的种植或繁殖材料","林业生产和国土绿化材料","可利用的气候资源类型","可利用的气候资源类型","科研项目主持人的自主权","流动人口信息采集项目","地方标准制定流程中的环节","示范区先行启动区的五镇范围","行政执法监督事项的明示范围","数据流通交易主体变动事由","工作日期限用语"])
+KINDS.update(LISTED_CATEGORIES_KINDS)
+LISTED_CATEGORIES_INTRO='''import Std
+
+/- 各项只处理明示分支和已查明事实。仅按所列单位比较，未对零头或例外作推断。 -/
+namespace LocalLaw.Supplement
+
+'''
+LISTED_CATEGORIES_ROWS=[
+    ["志愿服务领域的明示范围","志愿服务的范围主要包括扶贫济困、帮老助幼、帮残助弱、支教助学、环境保护、科普宣传、医疗卫生、文化服务、平安创建、法律援助、应急救援、心理抚慰、社区服务、大型赛（展）会等社会公益服务。","volunteerActivity","(socialBenefit : Bool) (item : String)","socialBenefit && ([\"扶贫济困\", \"帮老助幼\", \"帮残助弱\", \"支教助学\", \"环境保护\", \"科普宣传\", \"医疗卫生\", \"文化服务\", \"平安创建\", \"法律援助\", \"应急救援\", \"心理抚慰\", \"社区服务\", \"大型赛（展）会\"] : List String).contains item","仅核社会公益服务的列举项。未列明项不作扩大推断。",["true \"扶贫济困\"","true \"大型赛（展）会\""],["false \"扶贫济困\"","true \"未列项目\""]],
+    ["近亲属关系的明示范围","本办法所指近亲属包括：配偶、父母、子女、兄弟姐妹、祖父母、外祖父母、孙子女、外孙子女。","kinship","(relationToPerson : Bool) (item : String)","relationToPerson && ([\"配偶\", \"父母\", \"子女\", \"兄弟姐妹\", \"祖父母\", \"外祖父母\", \"孙子女\", \"外孙子女\"] : List String).contains item","给定相对本人的属实关系，核对是否为列明的近亲属。未列明项不作扩大推断。",["true \"配偶\"","true \"外孙子女\""],["false \"配偶\"","true \"未列项目\""]],
+    ["阳宗海主要入湖河道范围","本条例所称阳宗海主要入湖河道包括：阳宗大河、七星河、鲁西冲河、东排浸沟。","inflow","(yangzongLake : Bool) (item : String)","yangzongLake && ([\"阳宗大河\", \"七星河\", \"鲁西冲河\", \"东排浸沟\"] : List String).contains item","核对所指水体及主要入湖河道名称。未列明项不作扩大推断。",["true \"阳宗大河\"","true \"东排浸沟\""],["false \"阳宗大河\"","true \"未列项目\""]],
+    ["延安革命遗址的列明单位","本条例所称延安革命遗址，是特指国务院公布的全国重点文物保护单位，包括凤凰山麓革命旧址、杨家岭革命旧址、枣园革命旧址、王家坪革命旧址、陕甘宁边区政府旧址、陕甘宁边区参议会会场旧址、中国共产党六届六中全会旧址、岭山寺塔（延安宝塔）。","historicSite","(nationallyListed : Bool) (item : String)","nationallyListed && ([\"凤凰山麓革命旧址\", \"杨家岭革命旧址\", \"枣园革命旧址\", \"王家坪革命旧址\", \"陕甘宁边区政府旧址\", \"陕甘宁边区参议会会场旧址\", \"中国共产党六届六中全会旧址\", \"岭山寺塔（延安宝塔）\"] : List String).contains item","另核是否属国务院公布的全国重点文物保护单位。未列明项不作扩大推断。",["true \"凤凰山麓革命旧址\"","true \"岭山寺塔（延安宝塔）\""],["false \"凤凰山麓革命旧址\"","true \"未列项目\""]],
+    ["公共数据开放类型","公共数据按照开放类型分为无条件开放、有条件开放和不予开放三种类型。","openingCategory","(publicData : Bool) (item : String)","publicData && ([\"无条件开放\", \"有条件开放\", \"不予开放\"] : List String).contains item","核对公共数据开放分类标签，未决定具体数据应归何类。未列明项不作扩大推断。",["true \"无条件开放\"","true \"不予开放\""],["false \"无条件开放\"","true \"未列项目\""]],
+    ["劳动与社会保障监察方式","劳动和社会保障监察采取日常检查、专项检查和年度审查等方式。","laborInspection","(laborAndSocialSecurity : Bool) (item : String)","laborAndSocialSecurity && ([\"日常检查\", \"专项检查\", \"年度审查\"] : List String).contains item","限劳动和社会保障监察的列举方式。未列明项不作扩大推断。",["true \"日常检查\"","true \"年度审查\""],["false \"日常检查\"","true \"未列项目\""]],
+    ["乡镇基层机关的明示范围","乡镇（包括乡、民族乡、镇）人民代表大会是基层国家权力机关，是地方国家政权的重要基础，是实现基层民主的有效形式。","grassrootsBody","(peoplesCongress : Bool) (item : String)","peoplesCongress && ([\"乡\", \"民族乡\", \"镇\"] : List String).contains item","判定原文称为基层国家权力机关的三类乡镇人民代表大会。未列明项不作扩大推断。",["true \"乡\"","true \"镇\""],["false \"乡\"","true \"未列项目\""]],
+    ["临床用血互助与援助类型","医疗临床用血，实行公民个人储血、家庭成员互助、单位互助和社会援助相结合的用血制度。","clinicalSupport","(clinicalUse : Bool) (item : String)","clinicalUse && ([\"公民个人储血\", \"家庭成员互助\", \"单位互助\", \"社会援助\"] : List String).contains item","仅判定属于临床用血制度组成方式之一，不涉及具体医疗操作。未列明项不作扩大推断。",["true \"公民个人储血\"","true \"社会援助\""],["false \"公民个人储血\"","true \"未列项目\""]],
+    ["管理人员的记录监督阶段","监督行政执法全过程记录制度落实情况，主要包括依法以文字、音像等形式，对执法活动的启动、调查取证、审核、决定、送达、执行等进行全过程记录并归档，全过程留痕和可回溯管理等情况。","recordStage","(enforcementRecordReview : Bool) (item : String)","enforcementRecordReview && ([\"启动\", \"调查取证\", \"审核\", \"决定\", \"送达\", \"执行\"] : List String).contains item","限全过程记录监督中明确列出的执法阶段，归档与留痕要求另核。未列明项不作扩大推断。",["true \"启动\"","true \"执行\""],["false \"启动\"","true \"未列项目\""]],
+    ["林木种苗的种植或繁殖材料","本条例所称林木种苗，是指林木的种子和苗木，包括籽粒、果实、根、茎、苗、芽、叶、花等种植材料或者繁殖材料。","treeMaterial","(plantingOrPropagationOfTrees : Bool) (item : String)","plantingOrPropagationOfTrees && ([\"籽粒\", \"果实\", \"根\", \"茎\", \"苗\", \"芽\", \"叶\", \"花\"] : List String).contains item","材料须属原文规定的林木种植或繁殖材料。未列明项不作扩大推断。",["true \"籽粒\"","true \"花\""],["false \"籽粒\"","true \"未列项目\""]],
+    ["林业生产和国土绿化材料","本条例所称林木种苗是指用于林业生产和国土绿化的籽粒、果实、根、茎、苗、芽、叶、花等种植材料或者繁殖材料。","treePlanting","(forestryGreeningMaterial : Bool) (item : String)","forestryGreeningMaterial && ([\"籽粒\", \"果实\", \"根\", \"茎\", \"苗\", \"芽\", \"叶\", \"花\"] : List String).contains item","先核实林业生产和国土绿化的用途及种植或繁殖材料属性。未列明项不作扩大推断。",["true \"籽粒\"","true \"花\""],["false \"籽粒\"","true \"未列项目\""]],
+    ["可利用的气候资源类型","本条例所称的气候资源，是指可以被人类生产和生活利用的太阳辐射、热量、云水、风和大气成分等自然物质和能量。","climateResource","(usableForProductionAndLife : Bool) (item : String)","usableForProductionAndLife && ([\"太阳辐射\", \"热量\", \"云水\", \"风\", \"大气成分\"] : List String).contains item","限可被人类生产和生活利用的自然物质和能量。未列明项不作扩大推断。",["true \"太阳辐射\"","true \"大气成分\""],["false \"太阳辐射\"","true \"未列项目\""]],
+    ["可利用的气候资源类型","本条例所称气候资源，是指可以被人类生产和生活利用的太阳辐射、热量、风、云水和大气成分等能量和自然物质。","climateResource","(usableForProductionAndLife : Bool) (item : String)","usableForProductionAndLife && ([\"太阳辐射\", \"热量\", \"风\", \"云水\", \"大气成分\"] : List String).contains item","限可被人类生产和生活利用的自然物质和能量。未列明项不作扩大推断。",["true \"太阳辐射\"","true \"大气成分\""],["false \"太阳辐射\"","true \"未列项目\""]],
+    ["科研项目主持人的自主权","科技项目实行项目主持人负责制。项目主持人享有技术路线决策权、科研计划执行权、科研人员聘用权、经费支配权等科研自主权，并对经费使用的合法性、真实性负责。","researchAutonomy","(projectLeader : Bool) (item : String)","projectLeader && ([\"技术路线决策权\", \"科研计划执行权\", \"科研人员聘用权\", \"经费支配权\"] : List String).contains item","仅核给定科技项目的主持人所享科研自主权，另有经费责任。未列明项不作扩大推断。",["true \"技术路线决策权\"","true \"经费支配权\""],["false \"技术路线决策权\"","true \"未列项目\""]],
+    ["流动人口信息采集项目","流动人口信息采集项目包括：姓名、性别、民族、出生日期、公民身份号码、政治面貌、本人相片、常住户口所在地住址、居住地住址、联系方式等信息。","fieldName","(coveredPopulation : Bool) (item : String)","coveredPopulation && ([\"姓名\", \"性别\", \"民族\", \"出生日期\", \"公民身份号码\", \"政治面貌\", \"本人相片\", \"常住户口所在地住址\", \"居住地住址\", \"联系方式\"] : List String).contains item","仅判定字段类型是否被列举，无具体个人数据，也不判定采集授权。未列明项不作扩大推断。",["true \"姓名\"","true \"联系方式\""],["false \"姓名\"","true \"未列项目\""]],
+    ["地方标准制定流程中的环节","地方标准的制定程序包括：申请、立项、起草、征求意见、技术审查、审核、编号、批准发布、备案。","standardStep","(localStandard : Bool) (item : String)","localStandard && ([\"申请\", \"立项\", \"起草\", \"征求意见\", \"技术审查\", \"审核\", \"编号\", \"批准发布\", \"备案\"] : List String).contains item","仅核对环节是否属于本条列明的地方标准制定程序。未列明项不作扩大推断。",["true \"申请\"","true \"备案\""],["false \"申请\"","true \"未列项目\""]],
+    ["示范区先行启动区的五镇范围","示范区先行启动区包括吴江区黎里镇，青浦区金泽镇、朱家角镇，嘉善县西塘镇、姚庄镇。","townRegion","(initialZone : Bool) (item : String)","initialZone && ([\"吴江区黎里镇\", \"青浦区金泽镇\", \"青浦区朱家角镇\", \"嘉善县西塘镇\", \"嘉善县姚庄镇\"] : List String).contains item","按引文中的区县补齐同组镇名前缀，只核对先行启动区，不用于水乡客厅范围。未列明项不作扩大推断。",["true \"吴江区黎里镇\"","true \"嘉善县姚庄镇\""],["false \"吴江区黎里镇\"","true \"未列项目\""]],
+    ["行政执法监督事项的明示范围","行政执法监督主要包括：行政执法重要制度落实情况、行政执法责任制落实情况、严格规范公正文明执法情况，以及依法应当监督的其他内容。","reviewItems","(administrativeReview : Bool) (item : String)","administrativeReview && ([\"行政执法重要制度落实情况\", \"行政执法责任制落实情况\", \"严格规范公正文明执法情况\"] : List String).contains item","核对行政执法监督列明的三项，其他依法纳入的事项另核。未列明项不作扩大推断。",["true \"行政执法重要制度落实情况\"","true \"严格规范公正文明执法情况\""],["false \"行政执法重要制度落实情况\"","true \"未列项目\""]],
+    ["数据流通交易主体变动事由","数据流通交易主体发生合并、分立、解散、被宣告破产，相关权利和义务依法依规转移。","transferEvent","(dataTradingParticipant : Bool) (item : String)","dataTradingParticipant && ([\"合并\", \"分立\", \"解散\", \"被宣告破产\"] : List String).contains item","只判定依法依规转移相关权利义务的触发事由。未列明项不作扩大推断。",["true \"合并\"","true \"被宣告破产\""],["false \"合并\"","true \"未列项目\""]],
+    ["工作日期限用语","本条例所称的“五日”“十日”均指工作日。","workingDays","(countsBusinessDays : Bool) (item : String)","countsBusinessDays && ([\"五日\", \"十日\"] : List String).contains item","给定期限词与是否按工作日计算，核对两项术语的口径。未列明项不作扩大推断。",["true \"五日\"","true \"十日\""],["false \"五日\"","true \"未列项目\""]],
+]
+def listed_categories_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,q,*_ in LISTED_CATEGORIES_ROWS:
+        if src.startswith(q) and src.count(q)==1:return [label,q,[len(q)]]
+def listed_categories_render(tag,kind,quote):
+    ((label,q,name,fields,expr,note,yes,no),)=[x for x in LISTED_CATEGORIES_ROWS if x[0]==kind and x[1]==quote]
+    func=f'{name}_{tag}'
+    checks=[func+' '+z+' = true' for z in yes]+[func+' '+z+' = false' for z in no]
+    tests='\n'.join('example : '+check+' := by decide' for check in checks)
+    return f'''-- {note}
+def {func} {fields} : Bool :=
+  {expr}
+theorem rule_{tag} : {checks[0]} ∧ {checks[len(yes)]} := by decide
+{tests}'''
+
+RECORD_CONDITIONS_KINDS=set(["行政决定规定起算时刻的例外","预告登记权利及其事项范围","村民年龄计算日期及出生日期依据","民办教育与学校组织属性","土地开发和项目建设规划要求","开标主持与列席人员","勘察设计资质与承接业务范围","优先股股东表决与管理限制"])
+KINDS.update(RECORD_CONDITIONS_KINDS)
+RECORD_CONDITIONS_INTRO='''import Std
+
+/- 各项只处理明示分支和已查明事实。仅按所列单位比较，未对零头或例外作推断。 -/
+namespace LocalLaw.Supplement
+
+'''
+RECORD_CONDITIONS_ROWS=[
+    ["行政决定规定起算时刻的例外","期间以时、日、月、年计算，期间开始的时或者日不计算在内。期间届满的最后一日为法定节假日的，以法定节假日后的第一日为期间届满的日期。期间不包括在途时间。期间从行政决定公布或者送达之日起计算，但行政决定载明起算时间的除外。","decisionStart","(explicitTime : Bool) (specified applicableNotice selected : Nat)","selected == (if explicitTime then specified else applicableNotice)","仅核起算依据。公布或送达的适用日期先核定，与载明的特殊起算时间按同一时间轴比较。计期间规则另核。",["true 8 3 8","false 8 3 3"],["true 8 3 3","false 8 3 8"]],
+    ["预告登记权利及其事项范围","取得预告登记的权利人，就预告登记的事项享有对抗第三人的权利，并就房屋交付享有优先请求的权利。","advanceNotice","(registered : Bool) (entry matter : Nat) (thirdParty deliveryPriority : Bool)","registered && ((entry == matter && thirdParty) || deliveryPriority)","给定预告登记权利人，第一项对抗第三人须系同一事项。第二项只核对应房屋交付的优先请求。",["true 3 3 true false","true 3 3 false true"],["true 3 4 true false","false 3 3 false true"]],
+    ["村民年龄计算日期及出生日期依据","有选举权和被选举权的村民的出生日期以身份证或者户籍登记为准，计算年龄的时间截止到选举日。","villagerAge","(eligible : Bool) (source : String) (cutoff electionDate : Nat)","eligible && (source == \"身份证\" || source == \"户籍登记\") && cutoff == electionDate","核对有两项选举权利的村民的出生日期依据和年龄计算截止日，日期编号由外部提供。",["true \"身份证\" 8 8","true \"户籍登记\" 8 8"],["true \"身份证\" 7 8","false \"身份证\" 8 8","true \"其他\" 8 8"]],
+    ["民办教育与学校组织属性","民办教育事业属于社会公益性事业，是社会主义教育事业的组成部分。民办学校属于非企业性质的社会组织。","privateSchoolForm","(privateSchool socialOrganization enterprise : Bool)","privateSchool && socialOrganization && !enterprise","只核对后一句所述民办学校的组织性质，不涉及其他资格。",["true true false"],["true true true","true false false"]],
+    ["土地开发和项目建设规划要求","开发区的土地开发、基础设施及投资项目建设，按照开发区总体规划和控制性详细规划进行。","zonePlan","(zoneProject masterPlan regulatoryPlan : Bool)","zoneProject && masterPlan && regulatoryPlan","对原文所列开发区建设事项，核对两项规划的要求是否同时满足。",["true true true"],["true true false","true false true"]],
+    ["开标主持与列席人员","开标由招标人主持，所有投标人以及被邀请的相关行政监督部门参加。","bidOpening","(host tenderer : Nat) (allBidders invitedDepartments : Bool)","host == tenderer && allBidders && invitedDepartments","主持者须为本次招标人，两组参与事实分别就所有投标人和受邀相关部门核定。",["2 2 true true"],["2 3 true true","2 2 false true","2 2 true false"]],
+    ["勘察设计资质与承接业务范围","取得勘察、设计资质的单位，按照规定可以承接与其资质等级确定的业务范围相应的工程咨询、技术服务业务。","qualifiedServices","(qualified withinGrade meetsRules : Bool) (service : String)","qualified && withinGrade && meetsRules && (service == \"工程咨询\" || service == \"技术服务\")","资格和等级范围分别按原文认定，仅核对列明的业务许可情形。",["true true true \"工程咨询\"","true true true \"技术服务\""],["true false true \"技术服务\"","false true true \"工程咨询\"","true true true \"其他\""]],
+    ["优先股股东表决与管理限制","法人股、社会个人股为优先股。优先股按约定股利率先于普通股取得股利，优先股股东不参与企业管理，无表决权。","preferredShares","(share : String) (participates canVote : Bool)","(share == \"法人股\" || share == \"社会个人股\") && !participates && !canVote","只核对明列两种优先股的管理及表决限制，股利顺位与股利率另核。",["\"法人股\" false false","\"社会个人股\" false false"],["\"法人股\" true false","\"社会个人股\" false true","\"普通股\" false false"]],
+]
+def record_conditions_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,q,*_ in RECORD_CONDITIONS_ROWS:
+        if src.startswith(q) and src.count(q)==1:return [label,q,[len(q)]]
+def record_conditions_render(tag,kind,quote):
+    ((label,q,name,fields,expr,note,yes,no),)=[x for x in RECORD_CONDITIONS_ROWS if x[0]==kind and x[1]==quote]
+    func=f'{name}_{tag}'
+    checks=[func+' '+z+' = true' for z in yes]+[func+' '+z+' = false' for z in no]
+    tests='\n'.join('example : '+check+' := by decide' for check in checks)
+    return f'''-- {note}
+def {func} {fields} : Bool :=
+  {expr}
+theorem rule_{tag} : {checks[0]} ∧ {checks[len(yes)]} := by decide
+{tests}'''
+
 INTRO='''import LocalLaw.MeetingTerms
 
 /- 只核对名义年数与两届第一次会议之间的任期时段。以本届第一次会议为起点，
@@ -857,6 +1350,15 @@ open LocalLaw.MeetingTerms
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in RECORD_CONDITIONS_KINDS:return record_conditions_render(tag,kind,quote)
+    if kind in LISTED_CATEGORIES_KINDS:return listed_categories_render(tag,kind,quote)
+    if kind in SUBJECT_PARITY_KINDS:return subject_parity_render(tag,kind,quote)
+    if kind in BALLOT_STEPS_KINDS:return ballot_steps_render(tag,kind,quote)
+    if kind in AREA_LIMIT_KINDS:return area_limit_render(tag,kind,quote)
+    if kind in PRICE_SCOPE_KINDS:return price_scope_render(tag,kind,quote)
+    if kind in PAYMENT_TERM_KINDS:return payment_term_render(tag,kind,quote)
+    if kind in BARGAIN_KINDS:return bargain_render(tag,kind,quote)
+    if kind in CIVIC_TRIGGER_KINDS:return civic_trigger_render(tag,kind,quote)
     if kind in LOCAL_RANGE_KINDS:return local_range_render(tag,kind,quote)
     if kind in COUNCIL_TEST_KINDS:return council_test_render(tag,kind,quote)
     if kind in BALLOT_DETAIL_KINDS:return ballot_detail_render(tag,kind,quote)

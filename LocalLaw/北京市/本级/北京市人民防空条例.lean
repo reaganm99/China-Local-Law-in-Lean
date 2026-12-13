@@ -74,3 +74,56 @@ example : staffMisconductResponse true false = (.criminalLiability, false) := by
 example : staffMisconductResponse false true = (.administrativeDiscipline, true) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市人民防空条例».Extra25
+
+
+/- 《北京市人民防空条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161280dd4aa4e42
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280dd4aa4e42
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市人民防空条例».Extra9
+
+/- 原文
+第九条　本市是人民防空重点城市。以下地区和目标是人民防空防护重点：
+（一）市区和其他人口密集区；
+（二）重要的工矿企业、科研基地、桥梁、交通枢纽、通信枢纽、仓库、储罐、发电厂、配电站、水库和供水、供热、供气设施等重要经济目标；
+（三）重要文物保护单位；
+（四）广播电视台站等重要目标。
+具体防护重点由市人民政府和北京卫戍区确定。
+-/
+
+/- 具体保护重点的行政确定机关。具体重点由北京市人民政府与北京卫戍区确定 -/
+def civilDefensePriorityDesignationAuthorized
+    (specificDesignation municipalGovernmentParticipates beijingGarrisonParticipates : Bool) : Bool :=
+  specificDesignation && municipalGovernmentParticipates && beijingGarrisonParticipates
+
+theorem priorityDesignationRequiresBothAuthorities (city : Bool) :
+    civilDefensePriorityDesignationAuthorized true city false = false := by
+  simp [civilDefensePriorityDesignationAuthorized]
+
+example : civilDefensePriorityDesignationAuthorized true true true = true := by decide
+example : civilDefensePriorityDesignationAuthorized true false true = false := by decide
+
+/- 原文
+第二十一条　鼓励平时利用人民防空工程为经济建设和人民生活服务。平时利用人民防空工程，不得影响其防空效能。
+-/
+
+/- 依法平时利用的倡导及效能约束。鼓励平时将人防工程用于经济建设或人民生活服务，平时利用不得影响依法应保有的效能 -/
+inductive PeacetimePublicUse where
+  | economicDevelopment | communityLife | other
+
+def peacetimeCivilDefenseUseEncouraged (civilDefenseProject peacetime preservesLegalFunction : Bool)
+    (purpose : PeacetimePublicUse) : Bool :=
+  civilDefenseProject && peacetime && preservesLegalFunction &&
+    match purpose with
+    | .economicDevelopment | .communityLife => true
+    | .other => false
+
+theorem peacetimeCivilDefenseUseCondition :
+    peacetimeCivilDefenseUseEncouraged true true true .economicDevelopment = true ∧
+    peacetimeCivilDefenseUseEncouraged true true true .communityLife = true := by decide
+
+example : peacetimeCivilDefenseUseEncouraged true true true .communityLife = true := by decide
+example : peacetimeCivilDefenseUseEncouraged true true false .economicDevelopment = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市人民防空条例».Extra9

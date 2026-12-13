@@ -789,7 +789,17 @@ import LocalLaw.«湖南省».«本级».«条文补录34802»
 import LocalLaw.«湖南省».«本级».«条文补录35001»
 import LocalLaw.«湖南省».«本级».«条文补录3501»
 import LocalLaw.«湖南省».«本级».«条文补录3601»
+import LocalLaw.«湖南省».«本级».«条文补录36301»
+import LocalLaw.«湖南省».«本级».«条文补录36401»
+import LocalLaw.«湖南省».«本级».«条文补录36402»
+import LocalLaw.«湖南省».«本级».«条文补录36403»
+import LocalLaw.«湖南省».«本级».«条文补录36501»
+import LocalLaw.«湖南省».«本级».«条文补录36601»
+import LocalLaw.«湖南省».«本级».«条文补录36801»
 import LocalLaw.«湖南省».«本级».«条文补录3701»
+import LocalLaw.«湖南省».«本级».«条文补录37101»
+import LocalLaw.«湖南省».«本级».«条文补录37201»
+import LocalLaw.«湖南省».«本级».«条文补录37401»
 import LocalLaw.«湖南省».«本级».«条文补录3801»
 import LocalLaw.«湖南省».«本级».«条文补录3901»
 import LocalLaw.«湖南省».«本级».«条文补录4001»
@@ -919,6 +929,7 @@ import LocalLaw.«湖南省».«株洲市».«条文补录30501»
 import LocalLaw.«湖南省».«株洲市».«条文补录3101»
 import LocalLaw.«湖南省».«株洲市».«条文补录3201»
 import LocalLaw.«湖南省».«株洲市».«条文补录3301»
+import LocalLaw.«湖南省».«株洲市».«条文补录36501»
 import LocalLaw.«湖南省».«株洲市».«条文补录401»
 import LocalLaw.«湖南省».«株洲市».«条文补录4101»
 import LocalLaw.«湖南省».«株洲市».«条文补录4201»

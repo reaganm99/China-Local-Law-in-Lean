@@ -179,3 +179,76 @@ example : animalEventReportOk true true 5 = true := by decide
 example : animalEventReportOk true false 5 = false := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国动物防疫法》办法».Extra1
+
+
+/- 《北京市实施《中华人民共和国动物防疫法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2024-07-26，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819150444501917e7e90a6745f
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国动物防疫法》办法».Extra7
+
+/- 原文
+第七条　本市推动完善与天津市、河北省以及其他相关省市的动物防疫工作协作机制，加强风险评估、疫病净化、动物检疫、监测预警、行政执法等方面的交流合作，推进信息共享，共同做好区域动物防疫联防协作工作。
+-/
+
+/- 跨区域动物防疫的行政合作。本市推动与天津、河北及其他相关省市的行政合作机制并推进信息共享 -/
+inductive AnimalHealthPartner where
+  | tianjin | hebei | otherRelevantProvinceOrCity | unrelated
+
+def jointAnimalHealthAdministration (beijingAuthority : Bool) (partner : AnimalHealthPartner)
+    (administrativeCooperation informationSharing : Bool) : Bool :=
+  beijingAuthority && administrativeCooperation && informationSharing &&
+    match partner with
+    | .unrelated => false
+    | _ => true
+
+theorem animalHealthPartnerScope :
+    jointAnimalHealthAdministration true .otherRelevantProvinceOrCity true true = true ∧
+    jointAnimalHealthAdministration true .unrelated true true = false := by decide
+
+example : jointAnimalHealthAdministration true .hebei true true = true := by decide
+example : jointAnimalHealthAdministration true .tianjin true false = false := by decide
+
+/- 原文
+第十二条　鼓励动物饲养场建立统一的生物安全管理体系和规定动物疫病监测体系，有计划地控制和净化重点动物疫病，建设无规定动物疫病生物安全隔离区、动物疫病净化场。
+-/
+
+/- 动物饲养场建立制度的倡导。倡导的主体为动物饲养场，条列倡导事项包括设立统一生物安全管理体系及法定动物疫病监测体系 -/
+inductive FarmGovernanceMeasure where
+  | unifiedSafetyGovernance | statutoryDiseaseMonitoringGovernance | other
+
+def farmGovernanceEncouraged (animalFarm : Bool) (measure : FarmGovernanceMeasure) : Bool :=
+  animalFarm && match measure with
+  | .unifiedSafetyGovernance | .statutoryDiseaseMonitoringGovernance => true
+  | .other => false
+
+theorem farmGovernanceEncouragementBranches :
+    farmGovernanceEncouraged true .unifiedSafetyGovernance = true ∧
+    farmGovernanceEncouraged true .statutoryDiseaseMonitoringGovernance = true := by decide
+
+example : farmGovernanceEncouraged true .statutoryDiseaseMonitoringGovernance = true := by decide
+example : farmGovernanceEncouraged false .unifiedSafetyGovernance = false := by decide
+
+/- 原文
+第二十六条　实验动物防疫有特殊要求的，按照实验动物管理的有关规定执行。
+-/
+
+/- 特殊防疫要求适用的规范。实验动物防疫有特殊要求时按实验动物管理有关规定执行 -/
+inductive RegulatedAnimalUse where
+  | laboratory | other
+
+def specialAnimalManagementRulesApply (animalUse : RegulatedAnimalUse)
+    (specialAnimalHealthRequirement : Bool) : Bool :=
+  match animalUse with
+  | .laboratory => specialAnimalHealthRequirement
+  | .other => false
+
+theorem specialAnimalGovernanceScope :
+    specialAnimalManagementRulesApply .laboratory true = true ∧
+    specialAnimalManagementRulesApply .other true = false := by decide
+
+example : specialAnimalManagementRulesApply .laboratory true = true := by decide
+example : specialAnimalManagementRulesApply .laboratory false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国动物防疫法》办法».Extra7

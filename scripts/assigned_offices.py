@@ -459,6 +459,77 @@ example : officeCapacity_{tag} 2 8 (fun _ _ => some ["{form}"])
 example : officeCapacity_{tag} 2 8 (fun _ _ => some []) (fun _ _ _ => some true){test} = false := by decide
 example : officeCapacity_{tag} 2 8 (fun _ _ => some ["{form}"]) (fun n _ _ => some (n == 3)){test} = false := by decide{neg}'''
 
+LOCAL_LINK_KINDS={'上下级机关和本级机构的对应','组织和机构的层级门槛','所在地和有关机构的地域对应'}
+KINDS.update(LOCAL_LINK_KINDS)
+LOCAL_LINK_INTRO='''import Std
+
+/- 只检查节选明示的机构类别与层级、地点之间的关系。完整条文另核事项、管辖和例外。
+   “上一级”取外部已核定的直接隶属关系，“上级”及“下级”取严格上、下级关系。
+   “同级、本级”核对同一层级，机关相同与否另核。“所在地”以原文指明的地点归属为准。
+   层级只用于题定地方体系。乡、县、地、省分别用 1、2、3、4 表示，县级以上包含县级。
+   “各级”仅查已确认实际设置的层级。遇到相同短语重复使用时按各处的对象分别判断，
+   不据此把机关与其部门、成员、工作人员或代表视为同一主体。 -/
+namespace LocalLaw.Supplement
+
+'''
+LOCAL_LINK_ORG='人民政府 地方人民政府 人民代表大会常务委员会 人民代表大会 人大常委会 选举委员会 国家权力机关 国家机关 公安机关 价格鉴证机构 见义勇为确认机构 工会 地方总工会 总工会 工会劳动法律监督委员会 地质矿产主管部门 红十字会 地方红十字会 地方各级人民代表大会 的地方各级人民代表大会 各级工会 财政 财政预算 政府预算 一般公共预算 防汛指挥机构 交通运输主管部门 网信部门 宣传部门 精神文明建设指导委员会 气象主管机构 科学技术协会 农业技术推广机构 社会治安综合治理委员会 国防教育领导机构 国防教育委员会 民政部门 劳动行政部门 行政机关 司法机关 主管部门 法院 人民法院 人民检察院 人民防空主管部门 人民防空行政主管部门 国防动员委员会 残疾人联合会 领导干部 办事机构 劳动保障行政部门 森林草原部门 文化部门 行政区域 城乡规划主管部门 劳动争议仲裁委员会 综治部门 财政部门 执法机关 工商行政管理部门 环境保护主管部门'.split()
+LOCAL_LINK_RE=re.compile(r'(上一级|上级|下级|本级|同级|所在地|县级以上|县级|各级|乡镇|乡级|省级|县以上)('+'|'.join(sorted(LOCAL_LINK_ORG,key=lambda s:(-len(s),s)))+r')')
+def local_link_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1]);choices=[]
+    for m in LOCAL_LINK_RE.finditer(src):
+        level,org=m.groups()
+        if any(r.search(m[0]) for r in (SKIP,FILTER,EXTRA)):continue
+        before,after=src[:m.start()],src[m.end():]
+        if before.rfind('《')>before.rfind('》') or re.search(r'非|未设|未经|全国|中央|低于|高于|及以上|及以下|省级以上|不含|不包括|不是|不属于',before[-5:]):continue
+        if org=='行政区域' or ('各级' in org and level!='县级以上'):continue
+        if org=='领导干部' and level not in ('县级','县级以上'):continue
+        if level=='各级' and before.endswith(('以上','以下','地方','本省','本自治区')):continue
+        if org=='财政' and after.startswith(('局','部门','厅')):continue
+        if org=='人民代表大会' and after.startswith(('常务委员会','常委会')):continue
+        if org=='主管部门' and level not in ('上一级','上级','下级','同级','本级'):continue
+        if level=='所在地':kind='所在地和有关机构的地域对应'
+        elif level in ('上一级','上级','下级','本级','同级'):kind='上下级机关和本级机构的对应'
+        else:kind='组织和机构的层级门槛'
+        choices.append([kind,m[0],[len(level),len(org)]])
+    return max(choices,key=lambda row:int(row[0]!='组织和机构的层级门槛'),default=None)
+def local_link_render(tag,kind,quote):
+    level,org=LOCAL_LINK_RE.fullmatch(quote).groups()
+    if kind=='组织和机构的层级门槛':
+        lo,hi={'乡级':(1,1),'乡镇':(1,1),'县级':(2,2),'县级以上':(2,4),'县以上':(2,4),'各级':(1,4),'省级':(4,4)}[level]
+        if org in ('地方各级人民代表大会','的地方各级人民代表大会'):org='人民代表大会'
+        if org=='各级工会':org='工会'
+        return f'''def inLocalRange_{tag} (n : Nat) (known : Nat → String → Option Bool) : Bool :=
+  decide ({lo} ≤ n ∧ n ≤ {hi} ∧ known n "{org}" = some true)
+theorem rule_{tag} (n : Nat) (r : Nat → String → Option Bool) :
+    inLocalRange_{tag} n r = true ↔ {lo} ≤ n ∧ n ≤ {hi} ∧ r n "{org}" = some true := by simp [inLocalRange_{tag}]
+example : inLocalRange_{tag} {lo} (fun _ k => some (k == "{org}")) = true := by decide
+example : inLocalRange_{tag} {hi} (fun _ _ => some true) = true := by decide
+example : inLocalRange_{tag} {lo-1} (fun _ _ => some true) = false := by decide
+example : inLocalRange_{tag} {hi+1} (fun _ _ => some true) = false := by decide
+example : inLocalRange_{tag} {lo} (fun _ _ => none) = false := by decide'''
+    if level in ('所在地','同级','本级'):
+        var='area' if level=='所在地' else 'tier'
+        return f'''def matchReference_{tag} (reference {var} : Nat) (types : List String) : Bool :=
+  decide (reference = {var} ∧ "{org}" ∈ types)
+theorem rule_{tag} (x y : Nat) (ts : List String) (h : x ≠ y) :
+    matchReference_{tag} x y ts = false := by simp [matchReference_{tag}, h]
+example : matchReference_{tag} 2 2 ["{org}"] = true := by decide
+example : matchReference_{tag} 2 3 ["{org}"] = false := by decide
+example : matchReference_{tag} 2 2 [] = false := by decide'''
+    relation='directParent' if level=='上一级' else 'superior'
+    args='candidate reference' if level=='下级' else 'reference candidate'
+    x,y=(8,3) if level=='下级' else (3,8)
+    return f'''-- 关系表按下位、上位的顺序记录。机构编号的大小没有层级含义。
+def officeLink_{tag} (reference candidate : Nat) (category : Nat → String)
+    ({relation} : Nat → Nat → Option Bool) : Bool :=
+  decide (reference ≠ candidate ∧ category candidate = "{org}" ∧ {relation} {args} = some true)
+theorem rule_{tag} (n : Nat) (c : Nat → String) (r : Nat → Nat → Option Bool) :
+    officeLink_{tag} n n c r = false := by simp [officeLink_{tag}]
+example : officeLink_{tag} 3 8 (fun _ => "{org}") (fun a b => some (a == {x} && b == {y})) = true := by decide
+example : officeLink_{tag} 8 3 (fun _ => "{org}") (fun a b => some (a == {x} && b == {y})) = false := by decide
+example : officeLink_{tag} 3 8 (fun _ => "{org}") (fun _ _ => none) = false := by decide'''
+
 INTRO='''import LocalLaw.AssignedOffices
 
 /- 仅核对引文指明的承办机构与办理环节。适用条件、管辖、授权、下一环节和法律后果另核。
@@ -471,6 +542,7 @@ open LocalLaw.AssignedOffices
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in LOCAL_LINK_KINDS:return local_link_render(tag,kind,quote)
     if kind in OFFICE_CAPACITY_KINDS:return office_capacity_render(tag,kind,quote)
     if kind in LISTED_BODY_KINDS:return listed_body_render(tag,kind,quote)
     if kind in PUBLIC_TIER_KINDS:return public_tier_render(tag,kind,quote)

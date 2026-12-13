@@ -160,3 +160,75 @@ example : protectedInformationDutyOk true true true false false = true := by dec
 example : protectedInformationDutyOk true true true false true = false := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国反恐怖主义法》办法».Extra4
+
+
+/- 《北京市实施《中华人民共和国反恐怖主义法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2023-07-28，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a15cf42c84b89
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国反恐怖主义法》办法».Extra10
+
+/- 原文
+第十条　本市在国家反恐怖主义工作领导机构的指导下，建立反恐怖主义工作跨行政区域合作机制，加强与天津市、河北省以及有关省、自治区、直辖市的反恐怖主义工作沟通与合作，推动建立数据资源共享、情报信息互通、应对处置联动的工作机制，开展联合应急演练，增强反恐怖主义工作实效。
+-/
+
+/- 政府跨行政区合作的组织依据。北京市在国家有关工作领导机构指导下与所列省级行政区建立跨行政区合作机制 -/
+inductive RegionalPublicAdministrationPartner where
+  | tianjin | hebei | otherRelevantProvincialRegion | unrelated
+
+def authorizedInterregionalCooperation (underNationalGuidance : Bool)
+    (partner : RegionalPublicAdministrationPartner) (jointMechanismEstablished : Bool) : Bool :=
+  underNationalGuidance && jointMechanismEstablished &&
+    match partner with
+    | .unrelated => false
+    | _ => true
+
+theorem interregionalCooperationAuthority :
+    authorizedInterregionalCooperation true .hebei true = true ∧
+    authorizedInterregionalCooperation false .hebei true = false := by decide
+
+example : authorizedInterregionalCooperation true .otherRelevantProvincialRegion true = true := by decide
+example : authorizedInterregionalCooperation true .unrelated true = false := by decide
+
+/- 原文
+第十二条　本市构建首都功能核心区等重点地区的一体化防控工作体系，落实反恐怖主义安全防范工作措施，加强智能防控系统建设，整合力量资源，开展常态化巡控，防范、化解涉恐风险隐患，强化日常基础工作，完善应急响应处置机制，确保重点地区安全。
+-/
+
+/- 指定重点地区的行政协调职责。北京市对依法指定的重点地区建立一体化工作机制并完善应急响应处置机制 -/
+def integratedPublicAdministrationRequired (beijingAuthority designatedKeyArea : Bool)
+    (integratedWorkMechanism emergencyResponseGovernance : Bool) : Bool :=
+  beijingAuthority && designatedKeyArea && integratedWorkMechanism && emergencyResponseGovernance
+
+theorem keyDistrictPublicAdministrationScope
+    (work response : Bool) :
+    integratedPublicAdministrationRequired true false work response = false := by
+  simp [integratedPublicAdministrationRequired]
+
+example : integratedPublicAdministrationRequired true true true true = true := by decide
+example : integratedPublicAdministrationRequired true true true false = false := by decide
+
+/- 原文
+第二十七条　邮政、快递企业应当对客户身份进行查验和登记，按照规定对寄递物品采取过机安检、开封验视等安全防范措施，并登记物品信息。
+邮政、快递企业应当在寄递物品处理场所配备安全检查设备，安排具备专门知识和技能的人员，对从外埠进入本市的寄递物品按照规定进行安全检查。
+-/
+
+/- 邮政快递企业身份及物品登记。邮政或快递企业应查验并登记客户身份并登记寄递物品信息 -/
+inductive DeliveryBusiness where
+  | postal | expressCourier | other
+
+def deliveryRegistrationCompliant (business : DeliveryBusiness)
+    (identityVerified customerRegistered itemRegistered : Bool) : Bool :=
+  identityVerified && customerRegistered && itemRegistered &&
+    match business with
+    | .postal | .expressCourier => true
+    | .other => false
+
+theorem postalAndCourierRegistrationScope :
+    deliveryRegistrationCompliant .postal true true true = true ∧
+    deliveryRegistrationCompliant .expressCourier true true true = true := by decide
+
+example : deliveryRegistrationCompliant .expressCourier true true true = true := by decide
+example : deliveryRegistrationCompliant .postal true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国反恐怖主义法》办法».Extra10

@@ -647,6 +647,79 @@ example : referenceCondition_{tag} 1 2 (fun _ _ => some 7) (fun _ _ _ _ => some 
 example : referenceCondition_{tag} 1 2 (fun _ _ => none) (fun _ _ _ _ => some {expected}) = none := by decide
 example : referenceCondition_{tag} 1 2 (fun _ _ => some 7) (fun _ _ _ _ => none) = none := by decide'''
 
+DECISION_STEP_KINDS={'报批和提交手续的对象','许可、同意及未获批准的前提','先行手续与后续事项的时间顺序'}
+KINDS.update(DECISION_STEP_KINDS)
+DECISION_STEP_INTRO='''import Std
+
+/- 只验证手续在同一事项上的完成状态或时间条件，不决定原行为本身是否合法。
+   办理人、机关、选择关系、材料和有效期间等按全条核实。否定条件要求有明确的否定事实。
+   报请批准并不等于已获批准。出现先后关系时由外部提供同一时间轴上的事件顺序编号。
+   仅当原文出现“后”或“前”才核对严格顺序，未指定期限时不增加天数限制。 -/
+namespace LocalLaw.Supplement
+
+'''
+DECISION_PARTIES='国务院 省人民政府 本级人民政府 学校或者其他教育机构 有权部门 国家安全机关 公安机关 相关部门 有关部门 人民警察 省级人民政府 国家 主管机关 主管部门 省保密部门 工会 单位领导 省农业农村部门 发言人 国家或者省 有关主管部门 所在单位 著作权人 权利人 人民政府 审批机关'.split()
+DECISION_EVENTS='批准 同意 许可 审查 登记 核准 核实 认定 授权 签字 审核 审批 备案 验收 确认'.split()
+DECISION_RULE=re.compile('(未取得|未经|必须经|报经|报请|报|经过|经|取得|办理)(依法|建设工程规划|行政|资格|首次|房屋所有权初始|'+
+                         '|'.join(sorted(DECISION_PARTIES,key=lambda x:(-len(x),x)))+')?('+'|'.join(DECISION_EVENTS)+')(后|前)?')
+def decision_step_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in DECISION_RULE.finditer(src):
+        trigger,office,event,when=m.groups();q=m[0]
+        left=src[:m.start()];right=src[m.end():]
+        if src.count(q)!=1 or any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):continue
+        if re.search('未|无须|不必|不再|是否|不需要|未经|无需|免于|不得|不予|未曾|非|不|擅自|应否|事实|不另行|在未|可以不',left[-3:]):continue
+        if re.match('证|机关|人|员|机构|的单位|权|部门|材料|条件|申请|范围|程序|手续|事项|要求|文件|名义|模式|制度|办法|权限|标准|状态|职责|管理|信息|结果|备案|登记|批复|书|资格|费用|和批准|许可|决定|时间|调整|目录',right):continue
+        if trigger in ('报','报请','报经','办理') and not office and event not in ('批准','登记','备案'):continue
+        if trigger=='报' and left.endswith(('通','汇','申','上','填')):continue
+        if trigger in ('未取得','取得') and event not in ('许可','授权','批准','同意','认定'):continue
+        if when and trigger in ('未经','未取得','报','报请','报经','办理'):continue
+        if trigger=='经' and left.endswith(('已经','由','通','须要','曾','则未')):continue
+        if when:label='先行手续与后续事项的时间顺序'
+        elif trigger in ('报','报请','报经','办理'):label='报批和提交手续的对象'
+        else:label='许可、同意及未获批准的前提'
+        return [label,q,[len(trigger),len(office or ''),len(event),int(when is not None)]]
+def decision_step_render(tag,kind,quote):
+    trigger,office,event,when=DECISION_RULE.fullmatch(quote).groups()
+    if office in DECISION_PARTIES:
+        role=office
+    else:
+        role='原条所指办理主体'
+        event=(office or '')+event
+    if when:
+        rel='<' if when=='后' else '>'
+        t=6 if when=='后' else 4
+        return f'''def orderedStep_{tag} (i now : Nat) (stamp : Nat → String → String → Option Nat) : Bool :=
+  match stamp i "{role}" "{event}" with
+  | some atStep => decide (atStep {rel} now)
+  | none => false
+theorem rule_{tag} (i t : Nat) (s : Nat → String → String → Option Nat) (h : s i "{role}" "{event}" = some t) :
+    orderedStep_{tag} i t s = false := by simp [orderedStep_{tag}, h]
+example : orderedStep_{tag} 2 {t} (fun _ _ _ => some 5) = true := by decide
+example : orderedStep_{tag} 2 5 (fun _ _ _ => some 5) = false := by decide
+example : orderedStep_{tag} 2 {t} (fun _ _ _ => none) = false := by decide'''
+    if trigger in ('报','报请','报经','办理'):
+        # 本项只核对是否提出相应手续，不把报送当作审批结果。
+        mode='办理' if trigger=='办理' else '报请'
+        return f'''def requestedStep_{tag} (i : Nat) (log : Nat → String → String → List String) : Bool :=
+  (log i "{role}" "{mode}").contains "{event}"
+theorem rule_{tag} (i : Nat) (r : Nat → String → String → List String) :
+    requestedStep_{tag} i r = true ↔ "{event}" ∈ r i "{role}" "{mode}" := by simp [requestedStep_{tag}]
+example : requestedStep_{tag} 1 (fun i n t => if i == 1 && n == "{role}" && t == "{mode}" then ["{event}"] else []) = true := by decide
+example : requestedStep_{tag} 2 (fun i _ _ => if i == 1 then ["{event}"] else []) = false := by decide
+example : requestedStep_{tag} 1 (fun _ _ _ => []) = false := by decide'''
+    expected='false' if trigger in ('未经','未取得') else 'true'
+    opposite='false' if expected=='true' else 'true'
+    return f'''def decisionStatus_{tag} (i : Nat) (record : Nat → String → String → Option Bool) : Bool :=
+  decide (record i "{role}" "{event}" = some {expected})
+theorem rule_{tag} (i : Nat) (r : Nat → String → String → Option Bool)
+    (h : r i "{role}" "{event}" = none) : decisionStatus_{tag} i r = false := by simp [decisionStatus_{tag}, h]
+example : decisionStatus_{tag} 3 (fun i s k =>
+    if i == 3 && s == "{role}" && k == "{event}" then some {expected} else none) = true := by decide
+example : decisionStatus_{tag} 3 (fun _ _ _ => some {opposite}) = false := by decide
+example : decisionStatus_{tag} 3 (fun _ _ _ => none) = false := by decide'''
+
 INTRO='''import LocalLaw.LocalReferrals
 
 /- 只核对本地转引事项的办理记录。事项的条件、主体、例外和程序均应按原文另核。
@@ -658,6 +731,7 @@ open LocalLaw.LocalReferrals
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in DECISION_STEP_KINDS:return decision_step_render(tag,kind,quote)
     if kind in EXTERNAL_TEST_KINDS:return external_test_render(tag,kind,quote)
     if kind in CITE_LINK_KINDS:return cite_link_render(tag,kind,quote)
     if kind in BIND_KINDS:return bind_render(tag,kind,quote)

@@ -1138,6 +1138,118 @@ example : activityPair_{tag} 2 (fun n k => some ((n == 2 && k == "{l}") || (n ==
 example : activityPair_{tag} 2 (fun _ k => if k == "{r}" then some true else none) =
     (none, some true) := by decide'''
 
+ACTION_MODE_KINDS={'办理行为及其法定或书面要求','公开、自愿或无偿等行为限定','办事时间与组织方式的限定'}
+KINDS.update(ACTION_MODE_KINDS)
+ACTION_MODE_INTRO='''import Std
+
+/- 将原文片段里的行为与限定条件绑定在同一事项、同一行为记录上。
+   例如有申请记录但书面形式不明时，不能确认“书面申请”。未申请不等于违规，
+   并且不能用另一事项的书面记录补正。本节仅判断经限定的行为是否得到证实。
+   “及时、定期、依法”等按外部核实的原条要求取值，不设置原文没有的具体期限。
+   不据本项推断整句的许可、禁止或责任，若原文有否定、例外或多个行为须分别核对。 -/
+namespace LocalLaw.Supplement
+
+'''
+ACTION_MODE_A='依法 依法依规 合法 按规定 按照规定 按照有关规定 依照规定 按有关规定 书面'.split()
+ACTION_MODE_B='免费 公开 自愿 自主 无偿 直接 间接 独立 优先 共同 严格 如实 专门'.split()
+ACTION_MODE_C='联合 统一 分别 单独 提前 立即 及时 当场 逐级 事先 定期 先行 集中 自行 按时 亲自 限期 同时'.split()
+ACTION_MODE_STEPS='取得 获取 登记 注册 许可 批准 核准 审核 审查 选举 推荐 推选 提名 选派 聘请 选派 告知 通知 申请 申报 报告 上报 提交 报送 签订 订立 签署 出具 印制 认定 划定 公示 公告 公开 发布 出版 予以公布 制定 修订 组织 开展 举行 召开 执行 实施 处理 检查 监督 管理 配合 协助 指导 办理 保障 保护 查处 行使 履行 享有 参与 享受 担任 决定 确定 提出 受理 提供 支付 承担 执业 从事 制止 捐献 参加 审议 处罚 解聘 录用 招聘 安置 划拨 涉及 经营 生产 供应 销售 交纳 缴纳 缴存 征收 免收 免缴 免交 免征 免除 承包 使用 享用 利用 开放 携带 乘坐 进入 游览 参观 维修 出版 分配 配置 设立 设置 组建 撤销 核发 办证 纳入 建立 执行 确认 评估 调查 听取 公布 备案 收取 退还 返还 转让 移送 所有 持有 发放 赔偿 补偿 处置 通报 说明 答复 答辩 决策 选拔 禁止 履约 访问 核验 查验 报批 查阅 呈报 认领 审批 申领 领取 送达 查询 开具 签发 承诺 记载 记录 填写 披露 编制 变更 办结 评定 规划 培训 评价 审理 授权 委托 送交 确认 审定 列支 列入 命名 受托 选择 调解 示范 补贴'.split()
+ACTION_MODE_RE=re.compile('('+'|'.join(sorted(ACTION_MODE_A+ACTION_MODE_B+ACTION_MODE_C,key=lambda x:(-len(x),x)))+')('+'|'.join(sorted(set(ACTION_MODE_STEPS)-{'涉及','禁止'},key=lambda x:(-len(x),x)))+')')
+def action_mode_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in ACTION_MODE_RE.finditer(src):
+        mode,verb=m.groups();q=m[0]
+        if src.count(q)!=1 or any(r.search(q) for r in (SKIP,FILTER,EXTRA)):continue
+        if re.search('未|不|非|是否|不得|无须|禁止|拒绝|应否|违法',src[max(0,m.start()-4):m.start()]):continue
+        after=src[m.end():]
+        if re.match('人员|人|者|权|企业|机构|单位|部门|机关|员|站|章程|书|证|大会|制度|事项|程序|办法|主体|管理部门|处|法|合同法|区域|要求|中心|体制|技术|委员会|服务机构|专业|条件|范围|标准|资格|问题|有限公司|业|批复|信息系统|系统|机制|性|点|用地|许可证|文件|档案|设备|设施|器械',after):continue
+        if q=='独立利用' and after.startswith('价值'):continue
+        if re.match('军事|民兵|训练|防空警报|施用|预防接种|病原|畜禽遗传|动物疫病|恐怖活动|危险品|射击|武装|演练|试鸣|采血',after):continue
+        if mode==verb or q in ('合法取得','集中使用','独立承担','自行决定','公开出版') and re.match('物|的报|期刊|的报刊',after):continue
+        if mode in ('间接','直接') and verb in ('经济','负责','管理','损失','监督'):continue
+        if mode=='书面' and verb not in ('报告','通知','告知','申请','答复','说明','提交','提出','委托','授权','承诺','答辩'):continue
+        label=('办理行为及其法定或书面要求' if mode in ACTION_MODE_A else
+               '公开、自愿或无偿等行为限定' if mode in ACTION_MODE_B else '办事时间与组织方式的限定')
+        for obj in ('个人所得税','行政许可权','集体合同','代表小组会议','使用权','服务费用','加入工会','不动产登记','会议','劳动合同','紧急救援','人力资源服务','履职情况','公共交通工具','辅助器具','导盲犬','市内公共交通工具','有关业务','公共文化服务','个人基本信息'):
+            if after.startswith(obj) and not re.match('人|法|者|性|大会|工作|机构|条例|证|会议|员|管理|部门|办公室|登记|主体|候选人',after[len(obj):]):
+                q+=obj
+                break
+        return [label,q,[len(mode),len(q)-len(mode)]]
+def action_mode_render(tag,kind,quote):
+    mode=ACTION_MODE_RE.match(quote)[1]
+    verb=quote[len(mode):]
+    return f'''def qualifiedEvent_{tag} (matter : Nat) (events : List Nat)
+    (belongs : Nat → Nat → Bool) (act : Nat → String) (verified : Nat → String → Option Bool) : Bool :=
+  events.any fun e => belongs e matter && act e == "{verb}" && verified e "{mode}" == some true
+theorem rule_{tag} (i e : Nat) (b : Nat → Nat → Bool) (a : Nat → String) (v : Nat → String → Option Bool) :
+    qualifiedEvent_{tag} i [e] b a v = true ↔
+      b e i = true ∧ a e = "{verb}" ∧ v e "{mode}" = some true := by
+  simp [qualifiedEvent_{tag}, and_assoc]
+example : qualifiedEvent_{tag} 5 [1] (fun e i => e == 1 && i == 5) (fun _ => "{verb}")
+    (fun _ k => some (k == "{mode}")) = true := by decide
+example : qualifiedEvent_{tag} 5 [1,2] (fun e _ => e == 1) (fun _ => "{verb}")
+    (fun e _ => some (e == 2)) = false := by decide
+example : qualifiedEvent_{tag} 5 [1] (fun _ _ => true) (fun _ => "{verb}") (fun _ _ => none) = false := by decide'''
+
+LOCAL_EVIDENCE_KINDS={'法定作为要求与同一事项的履行状态','禁止行为及违反条件的核对','可选择行为与授权范围核对'}
+KINDS.update(LOCAL_EVIDENCE_KINDS)
+LOCAL_EVIDENCE_INTRO='''import Std
+
+/- 只核所列行为分支。须按完整条文先核实主体、适用事实、所引外部规则、期限、其他分支和例外。
+   记录按主体和事项分别查找。行为原句分成开头词和余下文字两部分，二者必须合读，不把列举拆成独立义务。
+   对义务、禁令，结果 some true 表示已证实本项不符合，some false 表示已证实本项符合。
+   外部事实必须来自同一主体同一事项。未核、不适用或事实缺失一律返回 none。
+   许可分支只判断拟议活动是否落入授权表述，不把没有选择行使解释为违约。 -/
+namespace LocalLaw.Supplement
+
+'''
+LOCAL_EVIDENCE_OPS='应当 必须 不得 禁止 严禁 可以'.split()
+LOCAL_EVIDENCE_ACTS='向 对 以 在 由 将 与 为 就 从 根据 按照 依照 凭 通过 报 依法 及时 立即 如实 协同 共同 分别 临时 无偿 使用 采用 设立 设置 取得 列入 实行 服从 申请 接受 委托 协助 组织 安排 参与 参加 协商 承担 追究 建立 采取 进行 允许 载明 说明 办理 给予 具备 具有 符合 包括 遵循 遵守 保护 保持 保证 保障 提供 公开 配合 督促 负责 公告 发布 附具 附有 开展 听取 提出 明确 注意 配备 申请 加强 驳回 直接 选择 减免 减少 减轻 返还 告知 退还 拒绝 免予 决定 占用 侵占 妨碍 阻碍 干扰 侵害 收取 损害 侵犯 伪造 变造 改变 泄露 贬低 歧视 拖欠 转让 出借 载客 从事 擅自 非法 违规 强制 委派 实施 培训 统筹 结合 鼓励 维护 着重 支持 包含 缴纳 坚持 享受 接受 利用 报告 审核 取消 适用 登记 处理 移送 提请 要求 批准 纳入 明示 征得 建设 订立 制定 公布 完善 领取 停止'.split()
+LOCAL_EVIDENCE_RE=re.compile('('+'|'.join(LOCAL_EVIDENCE_OPS)+')('+'|'.join(sorted(LOCAL_EVIDENCE_ACTS,key=lambda s:(-len(s),s)))+r')([一-龥、（）]{2,42})(?=[。；，])')
+LOCAL_EVIDENCE_OMIT=re.compile('违法|关键岗位|除害|隔离|无害化|官兵|集中销毁|配种|辐射|妊娠|防渗|防溢|行猎|火攻|陷阱|烟熏|猎捕|征兵|反恐|枪|防空|人防|战时|平战|防护|军事|武装|民兵|预备役|作战|战备|兵役|军|动员|警报|战斗|武器|演练|安防|生物|物种|防疫|检疫|畜禽|动物|繁殖|养殖|种子|育种|种植|疫|处置措施|病毒|化学|血|医疗|医师|急救|麻醉|临床|传染|剂量|病|医药|药物|药品|用药|遗传|基因|接种|试剂|品种|技术|监控|安全防范|安保|反间谍|数据安全|网络安全|防御|防护|飞行|侦察|防范|安全检查|检查站|危险|爆|技术|设备|装置|警戒|制止|射线|毒|应急|作业|安全控制|检测|消防|储存|器械|生殖|器官|灭火|防治|防灾|实战|选址|灾害|训练|执勤|检验|仪器|施工图|生产工艺|生产过程|无线电|放射|感染|实验|处方|取样|操作|制备|灭杀|灭菌|播种|防控|公安检查|敏感信息|销毁|种苗|产品检验|通行证|干扰源|采取强制')
+def local_evidence_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in LOCAL_EVIDENCE_RE.finditer(src):
+        op,act,obj=m.groups();q=m[0];left=src[max(0,m.start()-6):m.start()];right=src[m.end():]
+        if src.count(q)!=1 or any(x.search(q) for x in (SKIP,FILTER,EXTRA,LOCAL_EVIDENCE_OMIT)):continue
+        if re.search('违反|无须|拒不|不得|未|不$|是否|其他依法|可以|不必|非|或者|应否|不予|以内|规定的|视为|被|是指|包含|以及|应当|不得不|[其该需除或与所将仍可]$|必要的',left):continue
+        if re.search('^的|^、|^和|^者|^或|^且|^并|^及|^了|^是|^此|^能|^等|^有权|[的或之内时前后由为中除和期并其而在与于、]$|之日起|除外|以外|但|之一|下列|列举|其他情形|按照下|以下|以上|必要时|时候|可以|应当|必须|禁止|不得|规定的除外|另有规定|未能|由此|之一|符合下|条件下|其他依法|有关情形|之日|期间|时限|不予|根据需要$|规定时间|视为|下述|行为人$|的人$|的单位$|的工作$|的场所$|的规定$|有关规定$|有关要求$|办法$|适用范围$|工作人员$|的活动$|的部分$|的项目$|工作需要$|条件的|使用人$|^责人|的要求$|以便|发生时',obj):continue
+        if obj.count('（')!=obj.count('）') or obj.endswith('等'):continue
+        if act in ('向','对','以','在','由','将','与','为','就','从','根据','按照','依照','凭','通过','结合','经','报') and not re.search('提供|办理|公布|登记|审批|许可|通知|公示|移送|报送|提出|处理|协助|决定|组织|申请|负担|报告|负责|实施|支付|发放|给予|安排|监督|执行|查处|通报|备案|缴纳|确认|保护|建立|开展|列入|明确|提交|退还|收取|交纳|征收|认定|申报|审核|订立|表示|设置|补偿|赔偿|签订|使用|推选|协商|承担|检查|妨碍|解释|免除|履行|查阅|参加|委托|退回|退费|受理|撤销|适用|审议|救助|制定|返还|保障|公告|标明|告知|征求|记录|出具|注明|核准|开具|指定|听取|答复|公开',obj):continue
+        if obj.endswith(('约定的其他事项','其他事项','的其他工作')) or q in ('应当依法进行','应当保持稳定','应当统筹规划','可以按照指定路线在通道内通行','可以采用金黄色标志线标志','应当在决定许可通知书上注明'):continue
+        if act=='负责' and obj.startswith(('人','任')):continue
+        if right.startswith('，才能') or right.startswith('，方可'):continue
+        label=('法定作为要求与同一事项的履行状态' if op in ('应当','必须') else '可选择行为与授权范围核对' if op=='可以' else '禁止行为及违反条件的核对')
+        return [label,q,[len(act),len(obj)]]
+def local_evidence_render(tag,kind,quote):
+    op,act,obj=LOCAL_EVIDENCE_RE.match(quote+'。').groups()
+    if op=='可以':
+        return f'''def optionBranch_{tag} (actor matter : Nat) (authority : Nat → Nat → Option Bool)
+    (proposal : Nat → Nat → String × String) : Bool :=
+  decide (authority actor matter = some true ∧ proposal actor matter = ("{act}", "{obj}"))
+theorem rule_{tag} (a m : Nat) (h : Nat → Nat → Option Bool) (p : Nat → Nat → String × String)
+    (unknown : h a m = none) : optionBranch_{tag} a m h p = false := by simp [optionBranch_{tag}, unknown]
+example : optionBranch_{tag} 2 5 (fun _ _ => some true) (fun _ _ => ("{act}", "{obj}")) = true := by decide
+example : optionBranch_{tag} 2 5 (fun a _ => some (a == 3)) (fun _ _ => ("{act}", "{obj}")) = false := by decide
+example : optionBranch_{tag} 2 5 (fun _ _ => some true) (fun _ _ => ("{act}", "")) = false := by decide'''
+    breach='false' if op in ('应当','必须') else 'true'
+    other='true' if breach=='false' else 'false'
+    fn=('omission_' if breach=='false' else 'forbidden_')+tag
+    return f'''def {fn} (actor matter : Nat) (eligible : Nat → Nat → Option Bool)
+    (record : Nat → Nat → String → String → Option Bool) : Option Bool :=
+  if eligible actor matter = some true then (record actor matter "{act}" "{obj}").map (· == {breach})
+  else none
+theorem rule_{tag} (a m : Nat) (e : Nat → Nat → Option Bool) (r : Nat → Nat → String → String → Option Bool)
+    (applies : e a m = some true) (fact : r a m "{act}" "{obj}" = some {breach}) :
+    {fn} a m e r = some true := by simp [{fn}, applies, fact]
+example : {fn} 2 7 (fun _ _ => some true) (fun a i k v =>
+    if a == 2 && i == 7 && k == "{act}" && v == "{obj}" then some {breach} else none) = some true := by decide
+example : {fn} 2 7 (fun _ _ => some true) (fun _ _ _ _ => some {other}) = some false := by decide
+example : {fn} 2 7 (fun _ _ => some false) (fun _ _ _ _ => some {breach}) = none := by decide
+example : {fn} 2 7 (fun _ _ => some true) (fun a _ _ _ => if a == 1 then some {breach} else none) = none := by decide'''
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -1149,6 +1261,8 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in LOCAL_EVIDENCE_KINDS:return local_evidence_render(tag,kind,quote)
+    if kind in ACTION_MODE_KINDS:return action_mode_render(tag,kind,quote)
     if kind in EVENT_PAIR_KINDS:return event_pair_render(tag,kind,quote)
     if kind in GUIDING_ROLE_KINDS:return guiding_role_render(tag,kind,quote)
     if kind in LOCAL_DUTY_KINDS:return local_duty_render(tag,kind,quote)
