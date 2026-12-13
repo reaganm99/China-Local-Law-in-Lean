@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **19 件**。其中 19 件合计 **752 条**，0 件条数待核。已开始 19 件，含 659 条规则和 16 条施行日。
+候选 **19 件**。其中 19 件合计 **752 条**，0 件条数待核。已开始 19 件，含 675 条规则和 19 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,468 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [潮州市促进茶产业高质量发展条例](https://flk.npc.gov.cn/detail?id=ff808181927f127601967fae3a6b3ad4)
+
+索引公布日 2025-04-11，施行日 2025-05-21。
+
+> 第九条　市、县（区）人民政府可以按照国家和省有关规定，对下列在茶产业高质量发展工作中做出显著成绩的单位和个人，给予表彰或者奖励：
+> （一）获得良好农业规范、食品安全管理体系认证以及绿色食品、有机产品等认证的单位和个人；
+> （二）产品质量管理先进和产品质量达到国际先进水平、成绩显著的单位和个人；
+> （三）长期从事茶叶生产加工技术推广，并做出突出贡献的农业技术推广单位和个人；
+> （四）主要技术经济指标居省内领先水平，推动了区域产业结构调整和优化升级，提高了企业和相关行业竞争能力，为本区域同行所认可的茶叶生产企业；
+> （五）在保护农业环境，推动茶树生态种植，实现茶叶加工绿色生产方面做出显著成绩的单位和个人；
+> （六）其他在促进茶产业高质量发展工作中做出显著成绩的单位和个人。
+
+[第 9 条 · 首款及第二项 · 查看 Lean 形式化](潮州市促进茶产业高质量发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 首款及第二项。按国家和省规定，质量管理先进、质量达到国际先进水平且成绩显著的单位或个人，可以由市、县区政府表彰或奖励。 -/
+def qualityAwardRequiresAchievementCheck (nationalProvincialRules advancedManagement advancedInternationalQuality significant : Bool) : Bool :=
+  nationalProvincialRules && advancedManagement && advancedInternationalQuality && significant
+
+theorem QualityAwardRequiresAchievement (nationalProvincialRules advancedManagement advancedInternationalQuality significant : Bool)
+    (h : qualityAwardRequiresAchievementCheck nationalProvincialRules advancedManagement advancedInternationalQuality significant = true) : significant = true := by
+  simp [qualityAwardRequiresAchievementCheck] at h
+  exact h.2
+
+example : qualityAwardRequiresAchievementCheck true true true true = true := rfl
+example : qualityAwardRequiresAchievementCheck true true false true = false := rfl
+```
+
+</details>
+
+> 第十二条　市、县（区）人民政府有关主管部门应当按照各自职责，健全茶产业人才工作体制机制，支持茶产业专业人员的培养、引进和服务：
+> （一）加强职业教育和继续教育，组织开展茶叶种植、加工、营销等技能培训、返乡创业就业培训和职业技能培训，组织技能等级认定和专项职业能力考核；
+> （二）鼓励、支持普通高校、职业院校开设茶产业相关专业，加大茶产业专业人才培养力度，鼓励普通高校、职业院校毕业生到茶叶产区就业创业或者从事涉茶产业；
+> （三）加强茶产业推广技术人才培养，鼓励支持举办茶叶种植、加工、评茶、茶艺等技能大赛；
+> （四）引导各类主体在茶产业全链条创业创新，引入现代管理、经营理念、业态模式，培育茶产业领军人才、技术团队。
+
+[第 12 条 · 第一项人才培养 · 查看 Lean 形式化](潮州市促进茶产业高质量发展条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项人才培养。有关主管部门依职责加强教育、组织技能培训并组织技能等级认定和专项职业能力考核。 -/
+def trainingIncludesOccupationalAssessmentCheck (education training skillsRecognition occupationalAssessment : Bool) : Bool :=
+  education && training && skillsRecognition && occupationalAssessment
+
+theorem TrainingIncludesOccupationalAssessment (education training skillsRecognition occupationalAssessment : Bool)
+    (h : trainingIncludesOccupationalAssessmentCheck education training skillsRecognition occupationalAssessment = true) : occupationalAssessment = true := by
+  simp [trainingIncludesOccupationalAssessmentCheck] at h
+  exact h.2
+
+example : trainingIncludesOccupationalAssessmentCheck true true true true = true := rfl
+example : trainingIncludesOccupationalAssessmentCheck true true true false = false := rfl
+```
+
+</details>
+
+> 第十三条　市、县（区）人民政府鼓励培育茶叶龙头企业，鼓励和支持茶叶生产经营主体发展生产、加工、销售一体化经营。
+> 支持茶叶生产经营主体建设茶叶全产业链，培育茶鲜叶采摘、除草、施肥、病虫害防控等专业化服务组织。
+> 鼓励创新和推广符合茶叶产区生产经营的管理模式，推动形成企业带动，生产基地、仓储设施、加工流通等各环节经营主体有机衔接、分工协作、协调配合的全产业链发展格局。
+
+[第 13 条 · 第一款一体化经营 · 查看 Lean 形式化](潮州市促进茶产业高质量发展条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款一体化经营。本款鼓励支持茶叶生产经营主体发展生产、加工、销售一体化经营。 -/
+def integratedOperationIncludesSalesCheck (teaOperator production processing sales : Bool) : Bool :=
+  teaOperator && production && processing && sales
+
+theorem IntegratedOperationIncludesSales (teaOperator production processing sales : Bool)
+    (h : integratedOperationIncludesSalesCheck teaOperator production processing sales = true) : sales = true := by
+  simp [integratedOperationIncludesSalesCheck] at h
+  exact h.2
+
+example : integratedOperationIncludesSalesCheck true true true true = true := rfl
+example : integratedOperationIncludesSalesCheck true true true false = false := rfl
+```
+
+</details>
+
+> 第二十条　茶鲜叶生产企业、农民专业合作社、农业社会化服务组织应当建立茶鲜叶生产记录，如实记载下列事项：
+> （一）使用农业投入品的名称、来源、用法、用量和使用、停用的日期；
+> （二）茶树病虫害的发生和防治情况；
+> （三）茶鲜叶的采摘日期。
+> 茶鲜叶生产记录应当至少保存二年。禁止伪造、变造茶鲜叶生产记录。
+> 鼓励其他茶鲜叶生产者建立茶鲜叶生产记录。
+
+[第 20 条 · 第二款保存及真实性要求 · 查看 Lean 形式化](潮州市促进茶产业高质量发展条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款保存及真实性要求。茶鲜叶生产记录须至少保存二年且不得伪造、变造。 -/
+def teaRecordCompliant (years : Nat) (forged altered : Bool) : Bool :=
+  decide (2 ≤ years) && !forged && !altered
+
+theorem RecordsKeptAtLeastTwoYears (years : Nat) (forged altered : Bool)
+    (h : teaRecordCompliant years forged altered = true) : 2 ≤ years := by
+  simp [teaRecordCompliant] at h
+  exact h.1.1
+
+example : teaRecordCompliant 2 false false = true := rfl
+example : teaRecordCompliant 1 false false = false := rfl
+example : teaRecordCompliant 2 false true = false := rfl
+```
+
+</details>
+
+### [潮州市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181844232f7018556536beb2d7b)
+
+索引公布日 2022-12-16，施行日 2023-01-01。
+
+> 第十条　在遵循公共场所文明礼仪方面，自觉遵守下列规定：
+> （一）在公共场所着装整洁得体，言行举止文明有礼；
+> （二）等候服务依次排队，遵守公共场所设置的文明引导标识；
+> （三）爱护公共设施，不得侵占、损毁或者以不恰当方式使用公共设施；
+> （四）在公共场所不得大声喧哗，控制手机及其他电子产品外放音量，避免干扰他人；开展歌舞、健身、宣传等活动，应合理选择场地、时间，遵守噪声管理有关规定；
+> （五）参加展览会、博览会、图书馆阅览等公众活动和文艺观演、体育观赛等，应当遵守活动现场秩序，服从文明引导；成年人应当教育、引导随行未成年人遵循文明礼仪；
+> （六）遇突发事件应当服从现场指挥，配合应急处理，不盲目聚集围观；
+> （七）其他公共场所文明行为规范。
+
+[第 10 条 · 第二项等候服务 · 查看 Lean 形式化](潮州市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项等候服务。等候服务需依次排队并遵守文明引导标识。 -/
+def queueFollowsSignsCheck (queues followsSigns : Bool) : Bool :=
+  queues && followsSigns
+
+theorem QueueFollowsSigns (queues followsSigns : Bool) (h : queueFollowsSignsCheck queues followsSigns = true) : followsSigns = true := by
+  simp [queueFollowsSignsCheck] at h
+  exact h.2
+
+example : queueFollowsSignsCheck true true = true := rfl
+example : queueFollowsSignsCheck true false = false := rfl
+```
+
+</details>
+
+> 第十一条　在维护公共卫生方面，自觉遵守下列规定：
+> （一）维护公共场所干净、整洁；
+> （二）依法依规分类投放垃圾和排污；
+> （三）不在禁止吸烟的场所、区域和公共交通工具内吸烟；
+> （四）在公共场所咳嗽、打喷嚏时遮掩口鼻，呼吸道传染性疾病患者外出时佩戴口罩；
+> （五）不随地吐痰、便溺、乱扔烟头和其他废弃物；
+> （六）不在禁止露天焚烧的区域焚烧秸杆、落叶、杂草等产生烟尘污染的物质；
+> （七）不在城市建成区内违规饲养家禽家畜；
+> （八）不在交通护栏、电力设施等公共设施上晾晒衣物；
+> （九）临街商铺坐店经营，保持门前市容和环境卫生整洁、责任区内的设施、设备和绿地整洁；
+> （十）不占用公共空间、占道经营、乱摆乱卖、乱贴乱挂；
+> （十一）摊档不得违规排放废气、污水，污染路面；
+> （十二）洗车场所不占用步行道，不违规排放污水，妨碍通行；
+> （十三）农贸市场要及时进行清扫保洁，避免出现积水、异味、暴露性垃圾；
+> （十四）其他公共卫生文明行为规范。
+
+[第 11 条 · 第三项禁烟 · 查看 Lean 形式化](潮州市文明行为促进条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项禁烟。吸烟地点为禁烟场所、禁烟区域或公共交通工具之一时，触发本项禁止。 -/
+def transitSmokingProhibitedCheck (smokes venue zone transit : Bool) : Bool :=
+  smokes && (venue || zone || transit)
+
+theorem TransitSmokingProhibited (smokes venue zone transit : Bool) (h : transitSmokingProhibitedCheck smokes venue zone transit = true) : smokes = true := by
+  simp [transitSmokingProhibitedCheck] at h
+  exact h.1
+
+example : transitSmokingProhibitedCheck true false false true = true := rfl
+example : transitSmokingProhibitedCheck true false false false = false := rfl
+```
+
+</details>
+
+> 第十二条　在维护交通安全与秩序、文明出行方面，自觉遵守下列规定：
+> （一）按照交通信号灯、交通标志、交通标线和交通警察的指挥通行；
+> （二）驾驶机动车通过没有交通信号的交叉路口、行经人行横道和积水路段时，减速慢行，遵守让行有关规定；
+> （三）驾驶机动车按规定鸣喇叭、使用灯光，遇到停车排队等候或者缓慢行驶时依次交替通行；
+> （四）驾驶机动车遇到正在执行紧急任务的警车、消防车、救护车、工程救险车应当主动让行，非紧急情况不得占用应急车道；
+> （五）驾驶非机动车在非机动车道内或者道路两侧行驶，不逆行，不乱穿马路；
+> （六）驾驶、乘坐机动车按规定使用安全带，驾驶、乘坐摩托车、电动自行车按规定佩戴安全头盔；
+> （七）车辆不得乱停乱放，不得以设置地锁、地桩等障碍物的方式占用停车位、盲道、消防车通道等，妨碍其他车辆和行人通行；
+> （八）出租车驾驶员按照规定使用计价器，不拒载，不途中甩客，不故意绕道行驶；
+> （九）警车、消防车、救护车、工程救险车非执行紧急任务时，不使用警报器、标志灯具，不享有道路优先通行权；
+> （十）乘坐公共交通工具应有序候车，主动为老、弱、病、孕、幼、残等需要帮助的乘客让座，不妨碍安全驾驶；
+> （十一）驾驶机动车不随意变更车道，不疲劳驾驶，不向道路上抛撒物品，不拨打接听手持电话；
+> （十二）共享出行工具运营企业及时清理违规停放、存在安全隐患和不能使用的车辆；
+> （十三）行人不得在人行横道、过街设施坐卧、停留或者嬉闹，不得跨越或者倚坐道路隔离设施，不得在机动车道兜售、发放物品；
+> （十四）其他交通文明行为规范。
+
+[第 12 条 · 第八项出租车服务 · 查看 Lean 形式化](潮州市文明行为促进条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第八项出租车服务。出租车驾驶员应按规定计价，且不拒载、不甩客、不故意绕道。 -/
+def taxiAvoidsDeliberateDetoursCheck (usesMeter accepts continuesRide avoidsDetours : Bool) : Bool :=
+  usesMeter && accepts && continuesRide && avoidsDetours
+
+theorem TaxiAvoidsDeliberateDetours (usesMeter accepts continuesRide avoidsDetours : Bool) (h : taxiAvoidsDeliberateDetoursCheck usesMeter accepts continuesRide avoidsDetours = true) : avoidsDetours = true := by
+  simp [taxiAvoidsDeliberateDetoursCheck] at h
+  exact h.2
+
+example : taxiAvoidsDeliberateDetoursCheck true true true true = true := rfl
+example : taxiAvoidsDeliberateDetoursCheck true true true false = false := rfl
+```
+
+</details>
+
+> 第十三条　在维护城乡社区公共文明方面，自觉遵守下列规定：
+> （一）遵守村规民约、居民公约、社区管理规约，配合社区工作者、物业服务企业依法依规开展服务和管理工作；
+> （二）邻里之间和睦相处，依法、友善处理矛盾纠纷；
+> （三）不从建筑物、构筑物内向外抛掷物品；
+> （四）不违法违规搭建建筑物、构筑物；
+> （五）遵守电动车消防安全管理有关规定，将电动车停放在安全地点，确保充电安全，不在建筑物内的共用通道、电梯间、楼梯间、安全出口处等公共区域停放电动自行车、电动摩托车和电动三轮车或者为其充电；
+> （六）进行装修装饰作业，应当自觉遵守作业、作息时间和噪声管理等有关规定；
+> （七）爱护社区公共绿地和设施，不占用公共绿地，不损坏公共设施；
+> （八）文明开展民俗活动；
+> （九）其他社区文明行为规范。
+
+[第 13 条 · 第五项共用区域 · 查看 Lean 形式化](潮州市文明行为促进条例.lean#L91)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五项共用区域。在建筑物公共区域停放所列电动车或为其充电均属于本项禁止。 -/
+def sharedAreaVehicleActivityRequiredCheck (sharedArea coveredVehicle parking charging : Bool) : Bool :=
+  sharedArea && coveredVehicle && (parking || charging)
+
+theorem SharedAreaVehicleActivityRequired (sharedArea coveredVehicle parking charging : Bool) (h : sharedAreaVehicleActivityRequiredCheck sharedArea coveredVehicle parking charging = true) : parking = true ∨ charging = true := by
+  simp [sharedAreaVehicleActivityRequiredCheck] at h
+  exact h.2
+
+example : sharedAreaVehicleActivityRequiredCheck true true false true = true := rfl
+example : sharedAreaVehicleActivityRequiredCheck true true false false = false := rfl
+```
+
+</details>
+
+### [潮州市生物多样性保护条例](https://flk.npc.gov.cn/detail?id=ff80818191d6169401921cf511473b45)
+
+索引公布日 2024-08-12，施行日 2024-09-01。
+
+> 第一条　为了促进和保护生物多样性，推进生态文明建设，实现人与自然和谐共生，根据《中华人民共和国环境保护法》《中华人民共和国野生动物保护法》《中华人民共和国野生植物保护条例》等法律法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](潮州市生物多样性保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。立法兼顾生物多样性保护、生态文明建设与人与自然和谐共生。 -/
+def purposeIncludesCoexistenceCheck (protects advancesEcology coexistence : Bool) : Bool :=
+  protects && advancesEcology && coexistence
+
+theorem PurposeIncludesCoexistence (protects advancesEcology coexistence : Bool)
+    (h : purposeIncludesCoexistenceCheck protects advancesEcology coexistence = true) : coexistence = true := by
+  simp [purposeIncludesCoexistenceCheck] at h
+  exact h.2
+
+example : purposeIncludesCoexistenceCheck true true true = true := rfl
+example : purposeIncludesCoexistenceCheck true true false = false := rfl
+```
+
+</details>
+
+> 第二条　本条例适用于本市行政区域内生物多样性的保护、利用和管理等活动。
+> 本条例所称生物多样性，是指动物、植物、微生物与环境形成的生态复合体以及与此相关的各种生态过程的总和，包括生态系统多样性、物种多样性和基因多样性。
+
+[第 2 条 · 第一款适用范围 · 查看 Lean 形式化](潮州市生物多样性保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款适用范围。市内开展的保护、利用或管理活动属于第一款范围。 -/
+def scopeRequiresCoveredActivityCheck (inCity conservation use management : Bool) : Bool :=
+  inCity && (conservation || use || management)
+
+theorem ScopeRequiresCoveredActivity (inCity conservation use management : Bool)
+    (h : scopeRequiresCoveredActivityCheck inCity conservation use management = true) : (conservation = true ∨ use = true) ∨ management = true := by
+  simp [scopeRequiresCoveredActivityCheck] at h
+  exact h.2
+
+example : scopeRequiresCoveredActivityCheck true false false true = true := rfl
+example : scopeRequiresCoveredActivityCheck false true false false = false := rfl
+```
+
+</details>
+
+> 第三条　生物多样性保护应当遵循保护优先、持续利用、科学管理、公众参与、惠益分享的原则。
+
+[第 3 条 · 保护原则 · 查看 Lean 形式化](潮州市生物多样性保护条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护原则。同时检验保护优先、持续利用、科学管理、公众参与和惠益分享。 -/
+def principlesRequireBenefitSharingCheck (priority sustainable scientific publicParticipation benefitSharing : Bool) : Bool :=
+  priority && sustainable && scientific && publicParticipation && benefitSharing
+
+theorem PrinciplesRequireBenefitSharing (priority sustainable scientific publicParticipation benefitSharing : Bool)
+    (h : principlesRequireBenefitSharingCheck priority sustainable scientific publicParticipation benefitSharing = true) : benefitSharing = true := by
+  simp [principlesRequireBenefitSharingCheck] at h
+  exact h.2
+
+example : principlesRequireBenefitSharingCheck true true true true true = true := rfl
+example : principlesRequireBenefitSharingCheck true true true true false = false := rfl
+```
+
+</details>
+
+> 第四条　市、县（区）人民政府应当将生物多样性保护内容纳入国民经济和社会发展规划、国土空间规划等相关规划，组织相关部门编制生物多样性保护规划或者行动计划，并公布实施。
+
+[第 4 条 · 地方政府规划义务 · 查看 Lean 形式化](潮州市生物多样性保护条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方政府规划义务。纳入相关规划，组织编制保护规划或行动计划，并公布实施。 -/
+def planningRequiresPublicationCheck (incorporated conservationPlan actionPlan publishedImplemented : Bool) : Bool :=
+  incorporated && (conservationPlan || actionPlan) && publishedImplemented
+
+theorem PlanningRequiresPublication (incorporated conservationPlan actionPlan publishedImplemented : Bool)
+    (h : planningRequiresPublicationCheck incorporated conservationPlan actionPlan publishedImplemented = true) : publishedImplemented = true := by
+  simp [planningRequiresPublicationCheck] at h
+  exact h.2
+
+example : planningRequiresPublicationCheck true false true true = true := rfl
+example : planningRequiresPublicationCheck true true false false = false := rfl
+```
+
+</details>
+
+### [潮州市红色文化资源保护利用条例](https://flk.npc.gov.cn/detail?id=ff8081817e8f9b80017e958986fe36b8)
+
+索引公布日 2021-12-16，施行日 2022-01-01。
+
+> 第三条　本条例所称红色文化资源是指新民主主义革命、社会主义革命和建设、改革开放以来，传播马克思主义和中国共产党团结带领人民进行革命活动所形成的具有纪念、教育意义或者史料价值的旧址、遗址、遗迹、建筑、纪念设施和可移动实物，以及新中国成立后兴建的与新民主主义革命、社会主义革命和建设、改革开放有关的纪念设施。包括：
+> （一）重要机构旧址、重要事件旧址、重要战役战斗遗址；
+> （二）重要领导人的故居、旧居、活动地、纪念设施及其遗物；
+> （三）革命烈士事迹发生地、烈士纪念设施或墓地，包括新中国成立后兴建的涉及新民主主义革命的各类纪念馆、陈列馆、纪念园、纪念碑、纪念亭、烈士陵园等纪念设施；
+> （四）反映革命历史、革命精神的重要文献资料和其他代表性可移动实物；
+> （五）法律法规规定需要保护利用的其他红色文化资源。
+
+[第 3 条 · 第一句历史形成类资源 · 查看 Lean 形式化](潮州市红色文化资源保护利用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一句历史形成类资源。历史形成类资源须具备规定历史渊源，并具有纪念、教育意义或史料价值之一。 -/
+def historicResourceRequiresValueCheck (historicalOrigin coveredForm memorial educational historicalEvidence : Bool) : Bool :=
+  historicalOrigin && coveredForm && (memorial || educational || historicalEvidence)
+
+theorem HistoricResourceRequiresValue (historicalOrigin coveredForm memorial educational historicalEvidence : Bool)
+    (h : historicResourceRequiresValueCheck historicalOrigin coveredForm memorial educational historicalEvidence = true) : (memorial = true ∨ educational = true) ∨ historicalEvidence = true := by
+  simp [historicResourceRequiresValueCheck] at h
+  exact h.2
+
+example : historicResourceRequiresValueCheck true true false true false = true := rfl
+example : historicResourceRequiresValueCheck true true false false false = false := rfl
+```
+
+</details>
+
+> 第十二条　任何单位或者个人认为红色文化资源应当列入保护名录的，可以向红色文化资源所在地的县（区）人民政府文化主管部门或者党史工作部门提出申报建议，并提供相关依据。
+
+[第 12 条 · 申报建议 · 查看 Lean 形式化](潮州市红色文化资源保护利用条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申报建议。认为资源应当列名的单位或个人可向所在地县区文化主管部门或者党史工作部门提出建议，并提供依据。 -/
+def listingProposalRequiresEvidenceCheck (supportsListing localCultureOffice localPartyHistoryOffice evidence : Bool) : Bool :=
+  supportsListing && (localCultureOffice || localPartyHistoryOffice) && evidence
+
+theorem ListingProposalRequiresEvidence (supportsListing localCultureOffice localPartyHistoryOffice evidence : Bool)
+    (h : listingProposalRequiresEvidenceCheck supportsListing localCultureOffice localPartyHistoryOffice evidence = true) : evidence = true := by
+  simp [listingProposalRequiresEvidenceCheck] at h
+  exact h.2
+
+example : listingProposalRequiresEvidenceCheck true false true true = true := rfl
+example : listingProposalRequiresEvidenceCheck true true false false = false := rfl
+```
+
+</details>
+
+> 第十七条　红色文化资源保护利用经费应当重点保障列入保护名录的项目，并主要用于以下支出：
+> （一）红色文化资源保护规划编制；
+> （二）红色文化资源调查、认定、档案管理；
+> （三）保护单位标志制作、设置；
+> （四）不可移动红色文化资源的修缮和抢救性保护；
+> （五）可移动红色文化资源的征集、收购、修复等；
+> （六）聘请红色文化资源保护管理人员；
+> （七）促进红色文化资源传承利用的项目申报；
+> （八）红色文化资源的理论和应用研究；
+> （九）对红色文化资源保护作出突出贡献的单位和个人的奖励；
+> （十）红色文化资源保护方面的其他支出。
+> 保护利用经费实行专款专用，接受财政、审计监督。
+
+[第 17 条 · 经费专项使用和监督 · 查看 Lean 形式化](潮州市红色文化资源保护利用条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经费专项使用和监督。保护利用经费实行专款专用，并接受财政和审计监督。 -/
+def fundsRequireAuditCheck (earmarked fiscalOversight auditOversight : Bool) : Bool :=
+  earmarked && fiscalOversight && auditOversight
+
+theorem FundsRequireAudit (earmarked fiscalOversight auditOversight : Bool)
+    (h : fundsRequireAuditCheck earmarked fiscalOversight auditOversight = true) : auditOversight = true := by
+  simp [fundsRequireAuditCheck] at h
+  exact h.2
+
+example : fundsRequireAuditCheck true true true = true := rfl
+example : fundsRequireAuditCheck true true false = false := rfl
+```
+
+</details>
+
+> 第二十四条　红色文化资源应当按照产权情况确定保护责任人：
+> （一）红色文化资源为国有的，其使用人或者实际管理人为保护责任人；
+> （二）红色文化资源为非国有的，其所有权人为保护责任人。所有权人、使用人、实际管理人另有约定的，从其约定；
+> （三）红色文化资源的所有权人、使用人、实际管理人均不明确的，红色文化资源所在地的县（区）人民政府为保护责任人。
+
+[第 24 条 · 第三项政府兜底 · 查看 Lean 形式化](潮州市红色文化资源保护利用条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项政府兜底。所有权人、使用人、实际管理人均不明确时，资源所在地县区政府负责保护。 -/
+def fallbackRequiresUnknownManagerCheck (ownerUnknown userUnknown managerUnknown : Bool) : Bool :=
+  ownerUnknown && userUnknown && managerUnknown
+
+theorem FallbackRequiresUnknownManager (ownerUnknown userUnknown managerUnknown : Bool)
+    (h : fallbackRequiresUnknownManagerCheck ownerUnknown userUnknown managerUnknown = true) : managerUnknown = true := by
+  simp [fallbackRequiresUnknownManagerCheck] at h
+  exact h.2
+
+example : fallbackRequiresUnknownManagerCheck true true true = true := rfl
+example : fallbackRequiresUnknownManagerCheck true true false = false := rfl
+```
+
+</details>
 
 ### [潮州市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a2068e9d027a74)
 
@@ -43,9 +505,12 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [潮州市促进茶产业高质量发展条例](原文/潮州市促进茶产业高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967fae3a6b3ad4) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 并列六项任务](条文补录1101.lean#L13) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 10 条 · 加强工作](条文补录1701.lean#L12) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 14 条 · 并列三项任务](条文补录1101.lean#L26) · [第 15 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 17 条 · 鼓励事项](条文补录1501.lean#L26) · [第 18 条 · 清单义务适用](条文补录2001.lean#L13) · [第 19 条 · 分项禁止](条文补录301.lean#L14) · [第 21 条 · 加强工作](条文补录1701.lean#L25) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 24 条 · 数量下限](条文补录101.lean#L13) · [第 25 条 · 规定要求核对](条文补录1401.lean#L13) · [第 26 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 27 条 · 分项义务](条文补录301.lean#L33) · [第 28 条 · 禁止行为](条文补录001.lean#L14) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 30 条 · 层级履行核对](条文补录4701.lean#L28) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 33 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 34 条 · 鼓励职责核对](条文补录2801.lean#L13) · [第 35 条 · 鼓励事项](条文补录1501.lean#L54) · [第 36 条 · 罚款区间](条文补录001.lean#L30) · [第 37 条 · 罚款区间](条文补录001.lean#L44) · [第 38 条 · 罚款区间](数值规则.lean#L11) · [第 40 条 · 施行日](条文补录001.lean#L57) |
+| [潮州市促进茶产业高质量发展条例](原文/潮州市促进茶产业高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601967fae3a6b3ad4) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 并列六项任务](条文补录1101.lean#L13) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [9](潮州市促进茶产业高质量发展条例.lean#L11) · [第 10 条 · 加强工作](条文补录1701.lean#L12) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L12) · [12](潮州市促进茶产业高质量发展条例.lean#L33) · [13](潮州市促进茶产业高质量发展条例.lean#L53) · [第 14 条 · 并列三项任务](条文补录1101.lean#L26) · [第 15 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 17 条 · 鼓励事项](条文补录1501.lean#L26) · [第 18 条 · 清单义务适用](条文补录2001.lean#L13) · [第 19 条 · 分项禁止](条文补录301.lean#L14) · [20](潮州市促进茶产业高质量发展条例.lean#L71) · [第 21 条 · 加强工作](条文补录1701.lean#L25) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 24 条 · 数量下限](条文补录101.lean#L13) · [第 25 条 · 规定要求核对](条文补录1401.lean#L13) · [第 26 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 27 条 · 分项义务](条文补录301.lean#L33) · [第 28 条 · 禁止行为](条文补录001.lean#L14) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 30 条 · 层级履行核对](条文补录4701.lean#L28) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 33 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 34 条 · 鼓励职责核对](条文补录2801.lean#L13) · [第 35 条 · 鼓励事项](条文补录1501.lean#L54) · [第 36 条 · 罚款区间](条文补录001.lean#L30) · [第 37 条 · 罚款区间](条文补录001.lean#L44) · [第 38 条 · 罚款区间](数值规则.lean#L11) · [第 40 条 · 施行日](条文补录001.lean#L57) |
+| [潮州市文明行为促进条例](原文/潮州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018556536beb2d7b) | 47 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L232) · [第 3 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 6 条 · 直接负责事项](条文补录801.lean#L116) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 8 条 · 并列两项任务](条文补录1101.lean#L260) · [第 9 条 · 义务](行为规范001.lean#L126) · [10](潮州市文明行为促进条例.lean#L11) · [11](潮州市文明行为促进条例.lean#L33) · [12](潮州市文明行为促进条例.lean#L62) · [13](潮州市文明行为促进条例.lean#L91) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L148) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L165) · [第 23 条 · 义务](行为规范001.lean#L130) · [第 24 条 · 阶段义务](条文补录501.lean#L93) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 30 条 · 主体许可行为](条文补录901.lean#L77) · [第 32 条 · 并列三项任务](条文补录1101.lean#L273) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 34 条 · 鼓励与支持事项](条文补录1501.lean#L166) · [第 35 条 · 鼓励事项](条文补录1501.lean#L180) · [第 36 条 · 阶段义务](条文补录501.lean#L106) · [第 37 条 · 条件义务](条文补录401.lean#L236) · [第 38 条 · 鼓励事项](条文补录1501.lean#L194) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 41 条 · 条件许可行为](条文补录901.lean#L90) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 43 条 · 责令事项核对](条文补录2601.lean#L40) · [第 44 条 · 罚款区间](数值规则.lean#L111) · [第 45 条 · 责令事项核对](条文补录2601.lean#L54) · [第 47 条 · 施行日](条文补录001.lean#L546) |
+| [潮州市生物多样性保护条例](原文/潮州市生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d6169401921cf511473b45) | 32 | [1](潮州市生物多样性保护条例.lean#L11) · [2](潮州市生物多样性保护条例.lean#L27) · [3](潮州市生物多样性保护条例.lean#L44) · [4](潮州市生物多样性保护条例.lean#L60) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 8 条 · 主体权利行使](条文补录901.lean#L103) · [第 16 条 · 并列三项任务](条文补录1101.lean#L338) · [第 17 条 · 层级履行核对](条文补录4701.lean#L148) · [第 18 条 · 并列两项任务](条文补录1101.lean#L351) · [第 19 条 · 条件义务](条文补录401.lean#L249) · [第 20 条 · 条件义务](条文补录401.lean#L262) · [第 21 条 · 义务](行为规范001.lean#L167) · [第 22 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 24 条 · 义务](行为规范001.lean#L171) · [第 26 条 · 义务](行为规范001.lean#L175) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 31 条 · 罚款区间](数值规则.lean#L124) · [第 32 条 · 施行日](条文补录001.lean#L585) |
+| [潮州市红色文化资源保护利用条例](原文/潮州市红色文化资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9b80017e958986fe36b8) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L338) · [3](潮州市红色文化资源保护利用条例.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 村居委员会职责](条文补录701.lean#L105) · [第 6 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 会同职责核对](条文补录2801.lean#L91) · [第 8 条 · 禁止](行为规范001.lean#L197) · [第 9 条 · 办理管理主体](条文补录2201.lean#L116) · [第 10 条 · 登记备案要求](条文补录2401.lean#L76) · [第 11 条 · 数量下限](条文补录101.lean#L136) · [12](潮州市红色文化资源保护利用条例.lean#L32) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 14 条 · 义务](行为规范001.lean#L201) · [第 15 条 · 义务](行为规范001.lean#L205) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L259) · [17](潮州市红色文化资源保护利用条例.lean#L48) · [第 18 条 · 规划方案核对](条文补录1401.lean#L130) · [第 19 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L103) · [第 22 条 · 禁止行为](条文补录001.lean#L688) · [24](潮州市红色文化资源保护利用条例.lean#L75) · [第 25 条 · 义务](行为规范001.lean#L209) · [第 26 条 · 分项义务](条文补录301.lean#L355) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L195) · [第 28 条 · 条件义务](条文补录401.lean#L327) · [第 29 条 · 及时办理](条文补录1201.lean#L208) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 31 条 · 免费办理](条文补录1201.lean#L221) · [第 32 条 · 并列两项任务](条文补录1101.lean#L403) · [第 33 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 34 条 · 鼓励事项](条文补录1501.lean#L306) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 36 条 · 条件许可行为](条文补录901.lean#L116) · [第 37 条 · 分句条件义务](条文补录601.lean#L144) · [第 38 条 · 层级履行核对](条文补录4701.lean#L163) · [第 39 条 · 列举行为处分核对](条文补录3401.lean#L54) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 44 条 · 施行日](条文补录001.lean#L709) |
 | [潮州市凤凰山区域生态环境保护条例](原文/潮州市凤凰山区域生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176930eae9f22eb) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 决定审批主体](条文补录2201.lean#L12) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 7 条 · 并列义务](条文补录401.lean#L15) · [第 8 条 · 逐年办理](条文补录1201.lean#L13) · [第 9 条 · 工作日数余量](条文补录001.lean#L70) · [第 10 条 · 加强工作](条文补录1701.lean#L38) · [第 11 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 12 条 · 数量下限](条文补录101.lean#L27) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 15 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 16 条 · 并列三项任务](条文补录1101.lean#L39) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 18 条 · 并列四项任务](条文补录1101.lean#L52) · [第 19 条 · 并列两项任务](条文补录1101.lean#L65) · [第 20 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 21 条 · 分句条件义务](条文补录601.lean#L27) · [第 22 条 · 规划方案核对](条文补录1401.lean#L26) · [第 23 条 · 条件义务](条文补录401.lean#L28) · [第 25 条 · 分项禁止](条文补录301.lean#L51) · [第 26 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 27 条 · 责令事项核对](条文补录2601.lean#L12) · [第 28 条 · 罚款区间](数值规则.lean#L24) · [第 29 条 · 罚款区间](条文补录001.lean#L85) · [第 30 条 · 施行日](条文补录001.lean#L105) |
-| [潮州市制定地方性法规条例](原文/潮州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d6169401921cebf6d33aee) | 82 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L28) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 10 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 11 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 12 条 · 报告报送要求](条文补录2401.lean#L11) · [第 13 条 · 阶段义务](条文补录501.lean#L15) · [第 14 条 · 义务](行为规范001.lean#L12) · [第 15 条 · 义务](行为规范001.lean#L16) · [第 16 条 · 报告报送要求](条文补录2401.lean#L24) · [第 17 条 · 职责分工事项](条文补录801.lean#L26) · [第 18 条 · 制定编制主体](条文补录2201.lean#L25) · [第 19 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L20) · [第 21 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 23 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 24 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 27 条 · 并列行为核对](条文补录2301.lean#L12) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 30 条 · 派员职责核对](条文补录2801.lean#L26) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 36 条 · 过半数](条文补录101.lean#L39) · [第 37 条 · 日数余量](条文补录001.lean#L118) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 39 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 40 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 41 条 · 条件义务](条文补录401.lean#L41) · [第 42 条 · 并列行为核对](条文补录2301.lean#L26) · [第 43 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 44 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 45 条 · 阶段义务](条文补录501.lean#L28) · [第 46 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 48 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 49 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 50 条 · 条件义务](条文补录401.lean#L54) · [第 51 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 52 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 53 条 · 派员职责核对](条文补录2801.lean#L39) · [第 54 条 · 阶段义务](条文补录501.lean#L41) · [第 55 条 · 听取职责核对](条文补录2801.lean#L52) · [第 56 条 · 报告报送要求](条文补录2401.lean#L37) · [第 57 条 · 报告报送要求](条文补录2401.lean#L50) · [第 58 条 · 数量下限](条文补录101.lean#L52) · [第 59 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 60 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 61 条 · 过半数](条文补录101.lean#L65) · [第 62 条 · 可选决策程序](条文补录3101.lean#L82) · [第 63 条 · 日数余量](条文补录001.lean#L132) · [第 64 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 65 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 66 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 67 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 69 条 · 过半数](条文补录101.lean#L80) · [第 71 条 · 期限余量](数值规则.lean#L38) · [第 72 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 73 条 · 机构身份与可选事项记录](条文补录13401.lean#L10) · [第 74 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 75 条 · 阶段义务](条文补录501.lean#L54) · [第 76 条 · 条件义务](条文补录401.lean#L67) · [第 77 条 · 日数余量](条文补录001.lean#L146) · [第 78 条 · 条件义务](条文补录401.lean#L80) · [第 79 条 · 报告报送要求](条文补录2401.lean#L63) · [第 80 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 81 条 · 直接适用与事项核对](条文补录8501.lean#L25) |
+| [潮州市制定地方性法规条例](原文/潮州市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d6169401921cebf6d33aee) | 82 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L28) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 10 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 11 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 12 条 · 报告报送要求](条文补录2401.lean#L11) · [第 13 条 · 阶段义务](条文补录501.lean#L15) · [第 14 条 · 义务](行为规范001.lean#L12) · [第 15 条 · 义务](行为规范001.lean#L16) · [第 16 条 · 报告报送要求](条文补录2401.lean#L24) · [第 17 条 · 职责分工事项](条文补录801.lean#L26) · [第 18 条 · 制定编制主体](条文补录2201.lean#L25) · [第 19 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L20) · [第 21 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 23 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 24 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 27 条 · 并列行为核对](条文补录2301.lean#L12) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 30 条 · 派员职责核对](条文补录2801.lean#L26) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 34 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 36 条 · 过半数](条文补录101.lean#L39) · [第 37 条 · 日数余量](条文补录001.lean#L118) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 39 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 40 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 41 条 · 条件义务](条文补录401.lean#L41) · [第 42 条 · 并列行为核对](条文补录2301.lean#L26) · [第 43 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 44 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 45 条 · 阶段义务](条文补录501.lean#L28) · [第 46 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 48 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 49 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 50 条 · 条件义务](条文补录401.lean#L54) · [第 51 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 52 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 53 条 · 派员职责核对](条文补录2801.lean#L39) · [第 54 条 · 阶段义务](条文补录501.lean#L41) · [第 55 条 · 听取职责核对](条文补录2801.lean#L52) · [第 56 条 · 报告报送要求](条文补录2401.lean#L37) · [第 57 条 · 报告报送要求](条文补录2401.lean#L50) · [第 58 条 · 数量下限](条文补录101.lean#L52) · [第 59 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 60 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 61 条 · 过半数](条文补录101.lean#L65) · [第 62 条 · 可选决策程序](条文补录3101.lean#L82) · [第 63 条 · 日数余量](条文补录001.lean#L132) · [第 64 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 65 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 66 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 67 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 69 条 · 过半数](条文补录101.lean#L80) · [第 71 条 · 期限余量](数值规则.lean#L38) · [第 72 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 73 条 · 机构身份与可选事项记录](条文补录13401.lean#L10) · [第 74 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 75 条 · 阶段义务](条文补录501.lean#L54) · [第 76 条 · 条件义务](条文补录401.lean#L67) · [第 77 条 · 日数余量](条文补录001.lean#L146) · [第 78 条 · 条件义务](条文补录401.lean#L80) · [第 79 条 · 报告报送要求](条文补录2401.lean#L63) · [第 80 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 81 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 82 条 · 施行日](条文补录14201.lean#L14) |
 | [潮州市历史文化名城保护条例](原文/潮州市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a21039c7b17ebb) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 层级职责核对](条文补录4701.lean#L43) · [第 5 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L27) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 11 条 · 鼓励事项](条文补录1501.lean#L82) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 13 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 14 条 · 并列三项任务](条文补录1101.lean#L78) · [第 15 条 · 义务](行为规范001.lean#L31) · [第 16 条 · 并列义务](条文补录401.lean#L93) · [第 17 条 · 分项义务](条文补录301.lean#L74) · [第 18 条 · 清单义务适用](条文补录2001.lean#L27) · [第 20 条 · 义务](行为规范001.lean#L35) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 22 条 · 按项核对择一事由](条文补录9301.lean#L80) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 24 条 · 及时办理](条文补录1201.lean#L26) · [第 25 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 26 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 27 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 28 条 · 制度建设动作核对](条文补录7201.lean#L26) · [第 29 条 · 条件义务](条文补录401.lean#L106) · [第 30 条 · 清单义务适用](条文补录2001.lean#L41) · [第 31 条 · 清单义务适用](条文补录2001.lean#L55) · [第 32 条 · 清单义务适用](条文补录2001.lean#L69) · [第 33 条 · 条件义务](条文补录401.lean#L119) · [第 34 条 · 许可条件与方式](条文补录2101.lean#L38) · [第 35 条 · 期限余量](数值规则.lean#L51) · [第 36 条 · 并列方式核对](条文补录2301.lean#L40) · [第 37 条 · 分句条件义务](条文补录601.lean#L53) · [第 38 条 · 条件义务](条文补录401.lean#L132) · [第 39 条 · 禁止行为](条文补录001.lean#L159) · [第 40 条 · 工作日数余量](条文补录001.lean#L177) · [第 41 条 · 适应关系核对](条文补录2701.lean#L25) · [第 42 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 45 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 46 条 · 罚款区间](条文补录001.lean#L192) · [第 47 条 · 罚款区间](条文补录001.lean#L205) · [第 48 条 · 罚款区间](条文补录001.lean#L219) · [第 49 条 · 施行日](条文补录001.lean#L232) |
 | [潮州市古茶树保护条例](原文/潮州市古茶树保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a6ec9bec538c8) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 6 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 主体权利行使](条文补录901.lean#L12) · [第 8 条 · 办理管理主体](条文补录2201.lean#L38) · [第 9 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 10 条 · 组织实施主体](条文补录2201.lean#L51) · [第 11 条 · 普遍禁止](条文补录701.lean#L27) · [第 13 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 14 条 · 无偿办理](条文补录1201.lean#L39) · [第 16 条 · 阶段义务](条文补录501.lean#L67) · [第 17 条 · 分项禁止](条文补录301.lean#L96) · [第 18 条 · 条件义务](条文补录401.lean#L145) · [第 19 条 · 工作日数余量](条文补录001.lean#L245) · [第 20 条 · 并列两项任务](条文补录1101.lean#L91) · [第 22 条 · 责令事项核对](条文补录2601.lean#L26) · [第 23 条 · 罚款区间](数值规则.lean#L68) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 施行日](条文补录001.lean#L259) |
 | [潮州市城市市容和环境卫生管理条例](原文/潮州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a2068e9d027a74) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 4 条 · 加强工作](条文补录1701.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 8 条 · 并列五项任务](条文补录1101.lean#L104) · [第 9 条 · 并列义务](条文补录401.lean#L158) · [第 10 条 · 义务与禁止](条文补录601.lean#L66) · [第 11 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 12 条 · 分项义务](条文补录301.lean#L119) · [第 13 条 · 义务](行为规范001.lean#L42) · [第 14 条 · 会同办理](条文补录1201.lean#L52) · [第 15 条 · 标准规范核对](条文补录1401.lean#L52) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 条件义务](条文补录401.lean#L171) · [第 18 条 · 及时办理](条文补录1201.lean#L65) · [第 19 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 20 条 · 禁止](行为规范001.lean#L46) · [第 21 条 · 两项禁止](条文补录601.lean#L79) · [第 22 条 · 及时办理](条文补录1201.lean#L78) · [第 23 条 · 禁止](行为规范001.lean#L50) · [第 24 条 · 义务](行为规范001.lean#L54) · [第 25 条 · 日数余量](条文补录001.lean#L272) · [第 26 条 · 分项禁止](条文补录301.lean#L142) · [第 27 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 28 条 · 条件义务](条文补录401.lean#L184) · [第 29 条 · 日数余量](条文补录001.lean#L289) · [第 30 条 · 禁止](行为规范001.lean#L58) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 33 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 34 条 · 普遍禁止](条文补录701.lean#L40) · [第 35 条 · 标准规范核对](条文补录1401.lean#L65) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 37 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 38 条 · 义务](行为规范001.lean#L62) · [第 39 条 · 义务与禁止](条文补录601.lean#L92) · [第 40 条 · 义务](行为规范001.lean#L66) · [第 41 条 · 并列义务](条文补录401.lean#L197) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 43 条 · 普遍禁止](条文补录701.lean#L53) · [第 44 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 45 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 46 条 · 条件下的义务与禁止](条文补录601.lean#L105) · [第 47 条 · 禁止行为](条文补录001.lean#L304) · [第 48 条 · 免费办理](条文补录1201.lean#L91) · [第 51 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 53 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 54 条 · 法律行政法规转致](条文补录1001.lean#L39) · [55](施行日期.lean#L1) |
@@ -53,12 +518,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [潮州市志愿服务促进条例](原文/潮州市志愿服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bde4a8dbb6618) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L178) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 4 条 · 并列两项任务](条文补录1101.lean#L156) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 6 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 8 条 · 开展活动](条文补录1701.lean#L90) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 12 条 · 清单义务适用](条文补录2001.lean#L83) · [第 13 条 · 鼓励事项](条文补录1501.lean#L96) · [第 14 条 · 并列义务](条文补录401.lean#L210) · [第 15 条 · 鼓励事项](条文补录1501.lean#L110) · [第 16 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 18 条 · 主体许可行为](条文补录901.lean#L51) · [第 19 条 · 阶段义务](条文补录501.lean#L80) · [第 20 条 · 并列两项任务](条文补录1101.lean#L169) · [第 21 条 · 规定要求核对](条文补录1401.lean#L78) · [第 22 条 · 施行日](条文补录001.lean#L352) |
 | [潮州市扬尘污染防治条例](原文/潮州市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d40168832621da18ac) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L57) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 义务](行为规范001.lean#L88) · [第 7 条 · 明确事项核对](条文补录3001.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L92) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 15 条 · 明示途径核对](条文补录2701.lean#L38) · [第 16 条 · 分项义务](条文补录301.lean#L197) · [第 18 条 · 行动优先性核对](条文补录2501.lean#L65) · [第 19 条 · 并列行为核对](条文补录2301.lean#L54) · [第 20 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 21 条 · 义务](行为规范001.lean#L96) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 23 条 · 义务](行为规范001.lean#L100) · [第 24 条 · 分句条件义务](条文补录601.lean#L131) · [第 25 条 · 义务](行为规范001.lean#L104) · [第 27 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 28 条 · 罚款区间](条文补录001.lean#L365) · [第 29 条 · 罚款区间](条文补录001.lean#L384) · [第 30 条 · 罚款区间](条文补录001.lean#L397) · [第 31 条 · 罚款区间](条文补录001.lean#L410) · [第 32 条 · 罚款区间](条文补录001.lean#L423) · [第 33 条 · 罚款区间](数值规则.lean#L83) · [第 34 条 · 罚款区间](条文补录001.lean#L436) · [第 35 条 · 罚款区间](条文补录001.lean#L449) · [第 36 条 · 罚款区间](条文补录001.lean#L462) · [第 37 条 · 罚款区间](条文补录001.lean#L475) · [第 38 条 · 罚款区间](条文补录001.lean#L488) · [第 39 条 · 施行日](条文补录001.lean#L501) |
 | [潮州市文化旅游促进条例](原文/潮州市文化旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f4d0de1a674ed) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L216) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 鼓励事项](条文补录1501.lean#L124) · [第 7 条 · 并列三项任务](条文补录1101.lean#L182) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 9 条 · 并列两项任务](条文补录1101.lean#L195) · [第 10 条 · 层级履行核对](条文补录4701.lean#L58) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 12 条 · 期限余量](数值规则.lean#L96) · [第 13 条 · 并列义务](条文补录401.lean#L223) · [第 14 条 · 加强工作](条文补录1701.lean#L116) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 16 条 · 加强工作](条文补录1701.lean#L129) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 18 条 · 并列五项任务](条文补录1101.lean#L208) · [第 19 条 · 按项核对政策支持](条文补录9301.lean#L97) · [第 20 条 · 支持事项](条文补录1501.lean#L152) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 23 条 · 层级履行核对](条文补录4701.lean#L73) · [第 24 条 · 会同办理](条文补录1201.lean#L104) · [第 25 条 · 会同办理](条文补录1201.lean#L117) · [第 26 条 · 并列两项任务](条文补录1101.lean#L221) · [第 27 条 · 义务](行为规范001.lean#L111) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 31 条 · 义务](行为规范001.lean#L115) · [第 32 条 · 条件许可行为](条文补录901.lean#L64) · [第 33 条 · 规定要求核对](条文补录1401.lean#L91) · [第 34 条 · 层级履行核对](条文补录4701.lean#L88) · [第 35 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 36 条 · 义务](行为规范001.lean#L119) · [第 37 条 · 健全或完善事项](条文补录1601.lean#L129) · [第 38 条 · 义务接收对象核对](条文补录2901.lean#L68) · [第 39 条 · 并列两项任务](条文补录1101.lean#L234) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 42 条 · 禁止行为](条文补录001.lean#L514) · [第 43 条 · 并列两项任务](条文补录1101.lean#L247) · [第 44 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 45 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 46 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 47 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 48 条 · 施行日](条文补录001.lean#L533) |
-| [潮州市文明行为促进条例](原文/潮州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018556536beb2d7b) | 47 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L232) · [第 3 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 6 条 · 直接负责事项](条文补录801.lean#L116) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 8 条 · 并列两项任务](条文补录1101.lean#L260) · [第 9 条 · 义务](行为规范001.lean#L126) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L148) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L165) · [第 23 条 · 义务](行为规范001.lean#L130) · [第 24 条 · 阶段义务](条文补录501.lean#L93) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 30 条 · 主体许可行为](条文补录901.lean#L77) · [第 32 条 · 并列三项任务](条文补录1101.lean#L273) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 34 条 · 鼓励与支持事项](条文补录1501.lean#L166) · [第 35 条 · 鼓励事项](条文补录1501.lean#L180) · [第 36 条 · 阶段义务](条文补录501.lean#L106) · [第 37 条 · 条件义务](条文补录401.lean#L236) · [第 38 条 · 鼓励事项](条文补录1501.lean#L194) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 41 条 · 条件许可行为](条文补录901.lean#L90) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 43 条 · 责令事项核对](条文补录2601.lean#L40) · [第 44 条 · 罚款区间](数值规则.lean#L111) · [第 45 条 · 责令事项核对](条文补录2601.lean#L54) · [第 47 条 · 施行日](条文补录001.lean#L546) |
 | [潮州市潮剧保护传承条例](原文/潮州市潮剧保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9b80017e9569dd383537) | 26 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L249) · [第 3 条 · 按项核对列明范围](条文补录9301.lean#L182) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 加强工作](条文补录1701.lean#L142) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 周期办理](条文补录1201.lean#L143) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 10 条 · 义务](行为规范001.lean#L137) · [第 11 条 · 层级履行核对](条文补录4701.lean#L103) · [第 12 条 · 加强工作](条文补录1701.lean#L155) · [第 13 条 · 层级履行核对](条文补录4701.lean#L118) · [第 14 条 · 加强工作](条文补录1701.lean#L168) · [第 15 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 16 条 · 义务](行为规范001.lean#L141) · [第 17 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 18 条 · 鼓励事项](条文补录1501.lean#L208) · [第 19 条 · 支持事项](条文补录1501.lean#L222) · [第 20 条 · 加强工作](条文补录1701.lean#L181) · [第 21 条 · 加强工作](条文补录1701.lean#L194) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 23 条 · 层级履行核对](条文补录4701.lean#L133) · [第 24 条 · 加强工作](条文补录1701.lean#L207) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 26 条 · 施行日](条文补录001.lean#L559) |
 | [潮州市潮州菜传承与产业促进条例](原文/潮州市潮州菜传承与产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b500187f95b17e60695) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 4 条 · 义务](行为规范001.lean#L148) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 6 条 · 义务](行为规范001.lean#L152) · [第 7 条 · 加强工作](条文补录1701.lean#L220) · [第 8 条 · 数量下限](条文补录101.lean#L94) · [第 9 条 · 义务](行为规范001.lean#L156) · [第 10 条 · 支持事项](条文补录1501.lean#L236) · [第 11 条 · 加强工作](条文补录1701.lean#L233) · [第 12 条 · 并列两项任务](条文补录1101.lean#L286) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 14 条 · 并列三项任务](条文补录1101.lean#L299) · [第 15 条 · 并列行为核对](条文补录2301.lean#L68) · [第 16 条 · 政策表述与资格](条文补录1901.lean#L195) · [第 17 条 · 并列两项任务](条文补录1101.lean#L312) · [第 18 条 · 并列三项任务](条文补录1101.lean#L325) · [第 19 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 20 条 · 政策表述与资格](条文补录1901.lean#L209) · [第 21 条 · 义务](行为规范001.lean#L160) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 24 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 26 条 · 施行日](条文补录001.lean#L572) |
-| [潮州市生物多样性保护条例](原文/潮州市生物多样性保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d6169401921cf511473b45) | 32 | [第 6 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 8 条 · 主体权利行使](条文补录901.lean#L103) · [第 16 条 · 并列三项任务](条文补录1101.lean#L338) · [第 17 条 · 层级履行核对](条文补录4701.lean#L148) · [第 18 条 · 并列两项任务](条文补录1101.lean#L351) · [第 19 条 · 条件义务](条文补录401.lean#L249) · [第 20 条 · 条件义务](条文补录401.lean#L262) · [第 21 条 · 义务](行为规范001.lean#L167) · [第 22 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 24 条 · 义务](行为规范001.lean#L171) · [第 26 条 · 义务](行为规范001.lean#L175) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 31 条 · 罚款区间](数值规则.lean#L124) · [第 32 条 · 施行日](条文补录001.lean#L585) |
 | [潮州市电力设施建设与保护条例](原文/潮州市电力设施建设与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173effc20673ddc) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L265) · [第 3 条 · 加强工作](条文补录1701.lean#L246) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 6 条 · 并列三项任务](条文补录1101.lean#L364) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 8 条 · 普遍禁止](条文补录701.lean#L79) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 12 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 14 条 · 规定要求核对](条文补录1401.lean#L104) · [第 15 条 · 规定要求核对](条文补录1401.lean#L117) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 17 条 · 阶段义务](条文补录501.lean#L119) · [第 18 条 · 条件义务](条文补录401.lean#L275) · [第 19 条 · 条件义务](条文补录401.lean#L288) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 21 条 · 分项禁止](条文补录301.lean#L283) · [第 22 条 · 办理程度核对](条文补录2501.lean#L130) · [第 23 条 · 条件义务](条文补录401.lean#L301) · [第 24 条 · 清单义务适用](条文补录2001.lean#L97) · [第 25 条 · 提前量](条文补录101.lean#L113) · [第 26 条 · 日数余量](条文补录001.lean#L598) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 28 条 · 条件义务](条文补录401.lean#L314) · [第 29 条 · 禁止行为](条文补录001.lean#L612) · [第 30 条 · 期限余量](数值规则.lean#L137) · [第 31 条 · 数量下限](条文补录101.lean#L124) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 34 条 · 罚款区间](条文补录001.lean#L635) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 36 条 · 罚款区间](条文补录001.lean#L648) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 38 条 · 施行日](条文补录001.lean#L662) |
 | [潮州市畲族文化保护条例](原文/潮州市畲族文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181791b8077017979e0bd823b02) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L302) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 5 条 · 义务](行为规范001.lean#L182) · [第 6 条 · 直接负责事项](条文补录801.lean#L161) · [第 7 条 · 报批后两项程序核对](条文补录4501.lean#L25) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 9 条 · 制定编制主体](条文补录2201.lean#L77) · [第 10 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 11 条 · 表彰奖励适用对象核对](条文补录4801.lean#L42) · [第 12 条 · 决定审批主体](条文补录2201.lean#L90) · [第 13 条 · 通过字限定与同案行为核对](条文补录8101.lean#L11) · [第 14 条 · 义务](行为规范001.lean#L186) · [第 15 条 · 鼓励事项](条文补录1501.lean#L264) · [第 16 条 · 义务](行为规范001.lean#L190) · [第 17 条 · 决定审批主体](条文补录2201.lean#L103) · [第 18 条 · 分项义务](条文补录301.lean#L318) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L278) · [第 20 条 · 普遍禁止](条文补录701.lean#L92) · [第 21 条 · 并列两项任务](条文补录1101.lean#L377) · [第 22 条 · 并列两项任务](条文补录1101.lean#L390) · [第 23 条 · 鼓励事项](条文补录1501.lean#L292) · [第 24 条 · 鼓励职责核对](条文补录2801.lean#L78) · [第 25 条 · 会同办理](条文补录1201.lean#L182) · [第 26 条 · 罚款区间](数值规则.lean#L151) · [第 27 条 · 施行日](条文补录001.lean#L675) |
-| [潮州市红色文化资源保护利用条例](原文/潮州市红色文化资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9b80017e958986fe36b8) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L338) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 村居委员会职责](条文补录701.lean#L105) · [第 6 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 会同职责核对](条文补录2801.lean#L91) · [第 8 条 · 禁止](行为规范001.lean#L197) · [第 9 条 · 办理管理主体](条文补录2201.lean#L116) · [第 10 条 · 登记备案要求](条文补录2401.lean#L76) · [第 11 条 · 数量下限](条文补录101.lean#L136) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 14 条 · 义务](行为规范001.lean#L201) · [第 15 条 · 义务](行为规范001.lean#L205) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 18 条 · 规划方案核对](条文补录1401.lean#L130) · [第 19 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L103) · [第 22 条 · 禁止行为](条文补录001.lean#L688) · [第 25 条 · 义务](行为规范001.lean#L209) · [第 26 条 · 分项义务](条文补录301.lean#L355) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L195) · [第 28 条 · 条件义务](条文补录401.lean#L327) · [第 29 条 · 及时办理](条文补录1201.lean#L208) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 31 条 · 免费办理](条文补录1201.lean#L221) · [第 32 条 · 并列两项任务](条文补录1101.lean#L403) · [第 33 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 34 条 · 鼓励事项](条文补录1501.lean#L306) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 36 条 · 条件许可行为](条文补录901.lean#L116) · [第 37 条 · 分句条件义务](条文补录601.lean#L144) · [第 38 条 · 层级履行核对](条文补录4701.lean#L163) · [第 39 条 · 列举行为处分核对](条文补录3401.lean#L54) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 44 条 · 施行日](条文补录001.lean#L709) |
-| [潮州市韩江流域水环境保护条例](原文/潮州市韩江流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016be029219731f7) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L216) · [第 7 条 · 义务](行为规范001.lean#L220) · [第 8 条 · 办理管理主体](条文补录2201.lean#L129) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 10 条 · 决定审批主体](条文补录2201.lean#L142) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 12 条 · 逐年办理](条文补录1201.lean#L234) · [第 13 条 · 义务](行为规范001.lean#L224) · [第 14 条 · 工作日数余量](条文补录001.lean#L722) · [第 15 条 · 义务](行为规范001.lean#L228) · [第 16 条 · 普遍禁止](条文补录701.lean#L118) · [第 17 条 · 条件禁止](条文补录401.lean#L340) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 19 条 · 义务](行为规范001.lean#L232) · [第 20 条 · 并列义务](条文补录401.lean#L353) · [第 21 条 · 义务](行为规范001.lean#L236) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 23 条 · 义务](行为规范001.lean#L240) · [第 24 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 25 条 · 并列义务](条文补录401.lean#L366) · [第 26 条 · 组织活动](条文补录1701.lean#L259) · [第 27 条 · 义务](行为规范001.lean#L244) · [第 29 条 · 义务](行为规范001.lean#L248) · [第 30 条 · 义务](行为规范001.lean#L252) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 33 条 · 加强工作](条文补录1701.lean#L272) · [第 35 条 · 罚款区间](条文补录001.lean#L737) · [第 36 条 · 罚款区间](条文补录001.lean#L754) · [第 37 条 · 罚款区间](条文补录001.lean#L768) · [第 38 条 · 罚款区间](条文补录001.lean#L785) · [第 39 条 · 罚款区间](条文补录001.lean#L798) · [第 40 条 · 罚款区间](数值规则.lean#L164) |
-| [潮州市黄冈河流域水环境保护条例](原文/潮州市黄冈河流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016be02e630a3242) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 义务](行为规范001.lean#L259) · [第 5 条 · 职责分工事项](条文补录801.lean#L206) · [第 6 条 · 义务](行为规范001.lean#L263) · [第 7 条 · 义务](行为规范001.lean#L267) · [第 8 条 · 办理管理主体](条文补录2201.lean#L155) · [第 9 条 · 义务](行为规范001.lean#L271) · [第 10 条 · 决定审批主体](条文补录2201.lean#L168) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 12 条 · 义务](行为规范001.lean#L275) · [第 13 条 · 义务](行为规范001.lean#L279) · [第 14 条 · 条件权利行使](条文补录901.lean#L129) · [第 15 条 · 义务](行为规范001.lean#L283) · [第 17 条 · 义务](行为规范001.lean#L287) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 19 条 · 义务](行为规范001.lean#L291) · [第 20 条 · 义务](行为规范001.lean#L295) · [第 21 条 · 条件禁止](条文补录401.lean#L379) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 24 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 25 条 · 义务](行为规范001.lean#L299) · [第 26 条 · 义务](行为规范001.lean#L303) · [第 27 条 · 义务](行为规范001.lean#L307) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 29 条 · 义务](行为规范001.lean#L311) · [第 30 条 · 义务](行为规范001.lean#L315) · [第 31 条 · 义务](行为规范001.lean#L319) · [第 32 条 · 义务](行为规范001.lean#L323) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 35 条 · 义务](行为规范001.lean#L327) · [第 36 条 · 义务](行为规范001.lean#L331) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 38 条 · 义务](行为规范001.lean#L335) · [第 39 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 40 条 · 义务](行为规范001.lean#L339) · [第 41 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 42 条 · 义务](行为规范001.lean#L343) · [第 43 条 · 列举行为处分核对](条文补录3401.lean#L68) · [第 44 条 · 罚款区间](条文补录001.lean#L814) · [第 45 条 · 罚款区间](条文补录001.lean#L831) · [第 46 条 · 罚款区间](条文补录001.lean#L844) · [第 47 条 · 罚款区间](条文补录001.lean#L858) · [第 48 条 · 罚款区间](条文补录001.lean#L875) · [第 49 条 · 罚款区间](条文补录001.lean#L888) · [第 50 条 · 罚款区间](数值规则.lean#L177) · [第 51 条 · 罚款区间](条文补录001.lean#L904) · [第 52 条 · 适用语境与选择办理](条文补录13801.lean#L79) |
+| [潮州市韩江流域水环境保护条例](原文/潮州市韩江流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016be029219731f7) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L216) · [第 7 条 · 义务](行为规范001.lean#L220) · [第 8 条 · 办理管理主体](条文补录2201.lean#L129) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 10 条 · 决定审批主体](条文补录2201.lean#L142) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 12 条 · 逐年办理](条文补录1201.lean#L234) · [第 13 条 · 义务](行为规范001.lean#L224) · [第 14 条 · 工作日数余量](条文补录001.lean#L722) · [第 15 条 · 义务](行为规范001.lean#L228) · [第 16 条 · 普遍禁止](条文补录701.lean#L118) · [第 17 条 · 条件禁止](条文补录401.lean#L340) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 19 条 · 义务](行为规范001.lean#L232) · [第 20 条 · 并列义务](条文补录401.lean#L353) · [第 21 条 · 义务](行为规范001.lean#L236) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 23 条 · 义务](行为规范001.lean#L240) · [第 24 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 25 条 · 并列义务](条文补录401.lean#L366) · [第 26 条 · 组织活动](条文补录1701.lean#L259) · [第 27 条 · 义务](行为规范001.lean#L244) · [第 29 条 · 义务](行为规范001.lean#L248) · [第 30 条 · 义务](行为规范001.lean#L252) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 33 条 · 加强工作](条文补录1701.lean#L272) · [第 35 条 · 罚款区间](条文补录001.lean#L737) · [第 36 条 · 罚款区间](条文补录001.lean#L754) · [第 37 条 · 罚款区间](条文补录001.lean#L768) · [第 38 条 · 罚款区间](条文补录001.lean#L785) · [第 39 条 · 罚款区间](条文补录001.lean#L798) · [第 40 条 · 罚款区间](数值规则.lean#L164) · [第 41 条 · 施行日](条文补录14201.lean#L28) |
+| [潮州市黄冈河流域水环境保护条例](原文/潮州市黄冈河流域水环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016be02e630a3242) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 义务](行为规范001.lean#L259) · [第 5 条 · 职责分工事项](条文补录801.lean#L206) · [第 6 条 · 义务](行为规范001.lean#L263) · [第 7 条 · 义务](行为规范001.lean#L267) · [第 8 条 · 办理管理主体](条文补录2201.lean#L155) · [第 9 条 · 义务](行为规范001.lean#L271) · [第 10 条 · 决定审批主体](条文补录2201.lean#L168) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 12 条 · 义务](行为规范001.lean#L275) · [第 13 条 · 义务](行为规范001.lean#L279) · [第 14 条 · 条件权利行使](条文补录901.lean#L129) · [第 15 条 · 义务](行为规范001.lean#L283) · [第 17 条 · 义务](行为规范001.lean#L287) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 19 条 · 义务](行为规范001.lean#L291) · [第 20 条 · 义务](行为规范001.lean#L295) · [第 21 条 · 条件禁止](条文补录401.lean#L379) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 24 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 25 条 · 义务](行为规范001.lean#L299) · [第 26 条 · 义务](行为规范001.lean#L303) · [第 27 条 · 义务](行为规范001.lean#L307) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 29 条 · 义务](行为规范001.lean#L311) · [第 30 条 · 义务](行为规范001.lean#L315) · [第 31 条 · 义务](行为规范001.lean#L319) · [第 32 条 · 义务](行为规范001.lean#L323) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 35 条 · 义务](行为规范001.lean#L327) · [第 36 条 · 义务](行为规范001.lean#L331) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 38 条 · 义务](行为规范001.lean#L335) · [第 39 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 40 条 · 义务](行为规范001.lean#L339) · [第 41 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 42 条 · 义务](行为规范001.lean#L343) · [第 43 条 · 列举行为处分核对](条文补录3401.lean#L68) · [第 44 条 · 罚款区间](条文补录001.lean#L814) · [第 45 条 · 罚款区间](条文补录001.lean#L831) · [第 46 条 · 罚款区间](条文补录001.lean#L844) · [第 47 条 · 罚款区间](条文补录001.lean#L858) · [第 48 条 · 罚款区间](条文补录001.lean#L875) · [第 49 条 · 罚款区间](条文补录001.lean#L888) · [第 50 条 · 罚款区间](数值规则.lean#L177) · [第 51 条 · 罚款区间](条文补录001.lean#L904) · [第 52 条 · 适用语境与选择办理](条文补录13801.lean#L79) · [第 53 条 · 施行日](条文补录14201.lean#L42) |

@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 14 件合计 **502 条**，0 件条数待核。已开始 14 件，含 405 条规则和 11 条施行日。
+候选 **14 件**。其中 14 件合计 **502 条**，0 件条数待核。已开始 14 件，含 417 条规则和 12 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -45,6 +45,323 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [韶关市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175f9b58ddf2d10)
+
+索引公布日 2020-08-04，施行日 2020-10-01。
+
+> 第八条　文明行为促进是全社会的共同责任。任何组织或者个人应当结合自身实际，积极参与文明行为促进工作。
+> 2.  文明行为规范
+
+[第 8 条 · 组织和个人 · 查看 Lean 形式化](韶关市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织和个人。组织与个人均负参与义务，参与方式应结合自身实际。 -/
+inductive Art8Participant where
+  | organization | individual
+
+def art8Complies (_ : Art8Participant) (participates fitsCircumstances : Bool) : Bool :=
+  participates && fitsCircumstances
+
+theorem organizationsAndIndividualsMustParticipate (actor : Art8Participant)
+    (fitsCircumstances : Bool) : art8Complies actor false fitsCircumstances = false := by
+  rfl
+
+example : art8Complies .organization true true = true := by decide
+example : art8Complies .individual true false = false := by decide
+```
+
+</details>
+
+> 第十三条　公民应当爱护公共环境，自觉遵守下列文明行为规范：
+> 1.  不大声喧哗、争吵、谩骂；
+> （二）不采摘花草、践踏公共绿地、花圃等；
+> （三）不占用公共场所，不损坏公用设施，不躺卧公共座椅；
+> （四）不在办公楼道、电梯等公共场所内吸烟；
+> （五）不违规摆设摊点、占道经营；
+> （六）其他公共环境文明行为。
+
+[第 13 条 · 公共环境文明行为中列明的五项 · 查看 Lean 形式化](韶关市文明行为促进条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共环境文明行为中列明的五项。以不喧哗争吵谩骂、不破坏花草绿地、不侵占破坏公共设施及躺卧座椅、不在所列公共场所内吸烟、不违规设摊经营的分项判断作为输入。 -/
+def art13Complies (avoidsDisturbance protectsGreenery respectsPublicSpace avoidsIndoorSmoking avoidsUnauthorizedVending : Bool) : Bool :=
+  avoidsDisturbance && protectsGreenery && respectsPublicSpace && avoidsIndoorSmoking && avoidsUnauthorizedVending
+
+theorem publicEnvironmentRequiresQuiet (avoidsDisturbance protectsGreenery respectsPublicSpace avoidsIndoorSmoking avoidsUnauthorizedVending : Bool)
+    (h : art13Complies avoidsDisturbance protectsGreenery respectsPublicSpace avoidsIndoorSmoking avoidsUnauthorizedVending = true) : avoidsDisturbance = true := by
+  simp only [art13Complies, Bool.and_eq_true] at h
+  exact h.1.1.1.1
+
+example : art13Complies true true true true true = true := by decide
+example : art13Complies false true true true true = false := by decide
+```
+
+</details>
+
+> 第十四条　公民应当维护公共卫生，自觉遵守下列文明行为规范：
+> （一）在公共场所咳嗽、打喷嚏时遮掩口鼻，患有呼吸道传染性疾病的外出时应当佩戴口罩；
+> （二）文明如厕，维护公共厕所的清洁卫生；
+> （三）遛狗时应当使用牵引绳，给犬只佩戴嘴套，主动避让行人，并即时清理其排泄物；
+> （四）其他公共卫生文明行为。
+
+[第 14 条 · 第三项遛犬规范 · 查看 Lean 形式化](韶关市文明行为促进条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项遛犬规范。遛犬应使用牵引绳、给犬只佩戴嘴套、主动避让行人并即时清理排泄物。 -/
+def art14Complies (usesLeash usesMuzzle yieldsToPedestrians cleansUpImmediately : Bool) : Bool :=
+  usesLeash && usesMuzzle && yieldsToPedestrians && cleansUpImmediately
+
+theorem dogWalkingRequiresLeash (usesLeash usesMuzzle yieldsToPedestrians cleansUpImmediately : Bool)
+    (h : art14Complies usesLeash usesMuzzle yieldsToPedestrians cleansUpImmediately = true) : usesLeash = true := by
+  simp only [art14Complies, Bool.and_eq_true] at h
+  exact h.1.1.1
+
+example : art14Complies true true true true = true := by decide
+example : art14Complies false true true true = false := by decide
+```
+
+</details>
+
+### [韶关市烟花爆竹燃放安全管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801686069dd7715a8)
+
+索引公布日 2018-12-10，施行日 2018-12-10。
+
+> 第二条　本市行政区域内烟花爆竹的经营、运输、燃放等活动，适用本条例。
+> 本市行政区域内禁止生产烟花爆竹。
+
+[第 2 条 · 行政区域内经营、运输、燃放和生产 · 查看 Lean 形式化](韶关市烟花爆竹燃放安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政区域内经营、运输、燃放和生产。在本市地域内，经营、运输、燃放适用本条例，生产另受禁止。 -/
+inductive Art2Activity where
+  | trade | transport | discharge | manufacture
+
+def art2Rule (inCity : Bool) (activity : Art2Activity) : Option Bool :=
+  if inCity then
+    match activity with
+    | .manufacture => some false
+    | .trade | .transport | .discharge => some true
+  else none
+
+theorem localManufactureIsProhibited :
+    art2Rule true .manufacture = some false ∧
+      art2Rule true .transport = some true := by decide
+
+example : art2Rule true .trade = some true := by decide
+example : art2Rule false .manufacture = none := by decide
+```
+
+</details>
+
+> 第四条　市、县(市、区)人民政府应当定期组织公安、安全生产监督管理、质量监督检验、工商行政管理、邮政管理和交通运输等部门开展烟花爆竹安全监督检查，对烟花爆竹安全隐患进行排查处理，打击非法经营、储存、运输烟花爆竹的行为。烟花爆竹相关行业协会应当积极配合有关部门开展烟花爆竹安全监督检查。
+
+[第 4 条 · 属地政府和行业协会的行政职责 · 查看 Lean 形式化](韶关市烟花爆竹燃放安全管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 属地政府和行业协会的行政职责。市、县级政府定期组织检查、排查处理隐患、查处列明的非法行为，相关行业协会配合检查。 -/
+def art4Complies (periodicInspection addressesHazards addressesIllegalActivity associationCooperates : Bool) : Bool :=
+  periodicInspection && addressesHazards && addressesIllegalActivity && associationCooperates
+
+theorem oversightRequiresPeriodicInspection (periodicInspection addressesHazards addressesIllegalActivity associationCooperates : Bool)
+    (h : art4Complies periodicInspection addressesHazards addressesIllegalActivity associationCooperates = true) : periodicInspection = true := by
+  simp only [art4Complies, Bool.and_eq_true] at h
+  exact h.1.1.1
+
+example : art4Complies true true true true = true := by decide
+example : art4Complies false true true true = false := by decide
+```
+
+</details>
+
+> 第六条　安全生产监督管理部门应当建立烟花爆竹经营企业档案，公安部门应当建立烟花爆竹运输企业、运输车辆档案。
+
+[第 6 条 · 两部门分别建档 · 查看 Lean 形式化](韶关市烟花爆竹燃放安全管理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两部门分别建档。安全生产监督管理部门建立经营企业档案，公安部门建立运输企业与运输车辆档案。 -/
+def art6Complies (businessRegister carrierRegister vehicleRegister : Bool) : Bool :=
+  businessRegister && carrierRegister && vehicleRegister
+
+theorem fireworksRegistersIncludeOperators (businessRegister carrierRegister vehicleRegister : Bool)
+    (h : art6Complies businessRegister carrierRegister vehicleRegister = true) : businessRegister = true := by
+  simp only [art6Complies, Bool.and_eq_true] at h
+  exact h.1.1
+
+example : art6Complies true true true = true := by decide
+example : art6Complies false true true = false := by decide
+```
+
+</details>
+
+### [韶关市皇岗山芙蓉山莲花山保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bdbd3490e30d2)
+
+索引公布日 2019-04-12，施行日 2019-07-01。
+
+> 第二条　本条例适用于本市城区内皇岗山（含鸡公山）、芙蓉山、莲花山（含稔菇山）以及田心工区（以下简称"三山"）的保护、规划、利用和管理，以及在"三山"游览、休闲、科学考察和进行文化教育等活动。
+> "三山"具体范围由市人民政府批准的"三山"保护规划确定。
+> "三山"的四至边界线应当设置界标或者其他边界标识。
+
+[第 2 条 · 保护规划和边界标识 · 查看 Lean 形式化](韶关市皇岗山芙蓉山莲花山保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护规划和边界标识。由市政府批准的规划确定范围，并在四至边界线上设置界标或其他边界标识。 -/
+def art2Complies (planApprovedByCity hasBoundaryMarkers : Bool) : Bool :=
+  planApprovedByCity && hasBoundaryMarkers
+
+theorem mountainBoundariesRequireApprovedPlan (planApprovedByCity hasBoundaryMarkers : Bool)
+    (h : art2Complies planApprovedByCity hasBoundaryMarkers = true) : planApprovedByCity = true := by
+  simp only [art2Complies, Bool.and_eq_true] at h
+  exact h.1
+
+example : art2Complies true true = true := by decide
+example : art2Complies false true = false := by decide
+```
+
+</details>
+
+> 第三条　"三山"的保护和利用应当遵循保护优先、科学规划、合理利用、统一管理、持续发展的原则。
+
+[第 3 条 · 保护和利用的五项原则 · 查看 Lean 形式化](韶关市皇岗山芙蓉山莲花山保护条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护和利用的五项原则。以是否符合保护优先、科学规划、合理利用、统一管理、持续发展为分项输入。 -/
+def art3Complies (protectionPriority scientificPlanning reasonableUse unifiedManagement sustainability : Bool) : Bool :=
+  protectionPriority && scientificPlanning && reasonableUse && unifiedManagement && sustainability
+
+theorem mountainUseRequiresProtectionPriority (protectionPriority scientificPlanning reasonableUse unifiedManagement sustainability : Bool)
+    (h : art3Complies protectionPriority scientificPlanning reasonableUse unifiedManagement sustainability = true) : protectionPriority = true := by
+  simp only [art3Complies, Bool.and_eq_true] at h
+  exact h.1.1.1.1
+
+example : art3Complies true true true true true = true := by decide
+example : art3Complies false true true true true = false := by decide
+```
+
+</details>
+
+> 第四条　市人民政府应当秉持"林在城中、城在林中、融城于山、融[山于]{.mark}城、山城相融、山水相融"的建设理念，利用"三山"自然风景资源，建设可供公众游览、休闲、科学考察和进行文化教育等活动的城市森林公园。
+
+[第 4 条 · 市政府设置城市森林公园 · 查看 Lean 形式化](韶关市皇岗山芙蓉山莲花山保护条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市政府设置城市森林公园。以利用三山自然风景资源建园和向公众开放相关活动的情况为输入。 -/
+def art4Complies (usesMountainScenery isUrbanForestPark supportsPublicVisits supportsLeisure supportsScientificVisits supportsCulturalEducation : Bool) : Bool :=
+  usesMountainScenery && isUrbanForestPark && supportsPublicVisits && supportsLeisure && supportsScientificVisits && supportsCulturalEducation
+
+theorem forestParkUsesMountainScenery (usesMountainScenery isUrbanForestPark supportsPublicVisits supportsLeisure supportsScientificVisits supportsCulturalEducation : Bool)
+    (h : art4Complies usesMountainScenery isUrbanForestPark supportsPublicVisits supportsLeisure supportsScientificVisits supportsCulturalEducation = true) : usesMountainScenery = true := by
+  simp only [art4Complies, Bool.and_eq_true] at h
+  exact h.1.1.1.1.1
+
+example : art4Complies true true true true true true = true := by decide
+example : art4Complies false true true true true true = false := by decide
+```
+
+</details>
+
+### [韶关市野外用火管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167f9293f426955)
+
+索引公布日 2018-10-16，施行日 2019-01-01。
+
+> 第四条　野外用火管理工作实行各级人民政府行政首长负责制。各级人民政府主要负责人是野外用火管理工作第一责任人，承担主要领导责任；分管负责人是主要责任人，承担直接领导责任。
+> 各级人民政府应当建立健全森林防火责任追究制度，依法签订森林防火责任书，并将野外用火管理工作纳入目标管理考核范围。
+> 县级以上人民政府应当建立跨区域、跨部门的森林防火联防机制，确定联防区域，制定联防制度和措施，实行信息共享，加强监督检查，共同做好森林防火工作，并将野外用火管理工作经费纳入财政预算。
+
+[第 4 条 · 各级政府共通的责任管理义务 · 查看 Lean 形式化](韶关市野外用火管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 各级政府共通的责任管理义务。建立健全防火责任追究制度、依法签订防火责任书，并将野外用火管理纳入考核。 -/
+def art4Complies (accountabilitySystem signedResponsibilityDocuments includedInAssessment : Bool) : Bool :=
+  accountabilitySystem && signedResponsibilityDocuments && includedInAssessment
+
+theorem fireAccountabilityRequiresSystem (accountabilitySystem signedResponsibilityDocuments includedInAssessment : Bool)
+    (h : art4Complies accountabilitySystem signedResponsibilityDocuments includedInAssessment = true) : accountabilitySystem = true := by
+  simp only [art4Complies, Bool.and_eq_true] at h
+  exact h.1.1
+
+example : art4Complies true true true = true := by decide
+example : art4Complies false true true = false := by decide
+```
+
+</details>
+
+> 第六条　乡镇人民政府、街道办事处应当加强野外用火的日常监督管理，按照森林防火责任规定，做好森林防火工作，指导、支持和帮助村民委员会、居民委员会开展群众性的消防工作。
+> 村民委员会、居民委员会应当依法确定消防安全管理人，组织制定防火安全公约，进行防火安全检查。
+
+[第 6 条 · 村民委员会、居民委员会的防火管理 · 查看 Lean 形式化](韶关市野外用火管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民委员会、居民委员会的防火管理。依法确定管理人员，组织制定防火安全公约并进行防火安全检查。 -/
+def art6Complies (appointedManager organizedSafetyConvention conductedSafetyInspections : Bool) : Bool :=
+  appointedManager && organizedSafetyConvention && conductedSafetyInspections
+
+theorem committeeFireSafetyRequiresManager (appointedManager organizedSafetyConvention conductedSafetyInspections : Bool)
+    (h : art6Complies appointedManager organizedSafetyConvention conductedSafetyInspections = true) : appointedManager = true := by
+  simp only [art6Complies, Bool.and_eq_true] at h
+  exact h.1.1
+
+example : art6Complies true true true = true := by decide
+example : art6Complies false true true = false := by decide
+```
+
+</details>
+
+> 第七条　森林、林木、林地的经营单位和个人，以及森林防火区内的工矿企业等相关单位，应当根据实际情况配备护林人员,负责其经营范围内的森林防火工作，承担森林防火责任。
+
+[第 7 条 · 经营者及森林防火区内相关单位 · 查看 Lean 形式化](韶关市野外用火管理条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营者及森林防火区内相关单位。森林、林木、林地经营者以及森林防火区内相关单位应按实际配备护林人员，并负责其经营范围内的森林防火。 -/
+def art7Complies
+    (forestOperator relatedUnitInZone adequateStaff carriesResponsibility : Bool) : Bool :=
+  !(forestOperator || relatedUnitInZone) || (adequateStaff && carriesResponsibility)
+
+theorem forestOperatorsRequireStaffing (relatedUnitInZone carriesResponsibility : Bool) :
+    art7Complies true relatedUnitInZone false carriesResponsibility = false := by
+  cases relatedUnitInZone <;> cases carriesResponsibility <;> decide
+
+example : art7Complies false true true true = true := by decide
+example : art7Complies false true true false = false := by decide
+```
+
+</details>
+
 ### [韶关市传统村落保护条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a206938ac34a01)
 
 索引公布日 2026-10-12。
@@ -76,17 +393,17 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [韶关市制定地方性法规条例](原文/韶关市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193042791086d37) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 7 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 8 条 · 报告报送要求](条文补录2401.lean#L11) · [第 9 条 · 阶段义务](条文补录501.lean#L28) · [第 10 条 · 义务](行为规范001.lean#L44) · [第 11 条 · 报告报送要求](条文补录2401.lean#L24) · [第 12 条 · 职责分工事项](条文补录801.lean#L71) · [第 13 条 · 制定编制主体](条文补录2201.lean#L38) · [第 14 条 · 义务](行为规范001.lean#L48) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 16 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 19 条 · 并列行为核对](条文补录2301.lean#L26) · [第 20 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 22 条 · 派员职责核对](条文补录2801.lean#L26) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 26 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 28 条 · 过半数](条文补录101.lean#L13) · [第 29 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 30 条 · 条件义务](条文补录401.lean#L54) · [第 31 条 · 并列行为核对](条文补录2301.lean#L40) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 34 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 37 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 38 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 39 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 40 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 41 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 42 条 · 派员职责核对](条文补录2801.lean#L52) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 44 条 · 阶段义务](条文补录501.lean#L41) · [第 45 条 · 听取职责核对](条文补录2801.lean#L65) · [第 46 条 · 报告报送要求](条文补录2401.lean#L37) · [第 47 条 · 报告报送要求](条文补录2401.lean#L50) · [48](韶关市制定地方性法规条例.lean#L13) · [第 49 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 50 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 51 条 · 过半数](条文补录101.lean#L26) · [第 52 条 · 可选决策程序](条文补录3101.lean#L96) · [第 53 条 · 可选决策程序](条文补录3101.lean#L110) · [第 54 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 55 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 56 条 · 日数余量](条文补录001.lean#L203) · [第 57 条 · 及时办理](条文补录1201.lean#L65) · [第 58 条 · 登记备案要求](条文补录2401.lean#L63) · [第 59 条 · 日数余量](条文补录001.lean#L217) · [第 60 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 61 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 62 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 63 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 64 条 · 过半数](条文补录101.lean#L39) · [第 65 条 · 日数余量](条文补录001.lean#L230) · [第 67 条 · 条件义务](条文补录401.lean#L67) · [第 68 条 · 报告报送要求](条文补录2401.lean#L76) · [第 69 条 · 条件义务](条文补录401.lean#L80) · [第 70 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 71 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) |
+| [韶关市制定地方性法规条例](原文/韶关市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193042791086d37) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 7 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 8 条 · 报告报送要求](条文补录2401.lean#L11) · [第 9 条 · 阶段义务](条文补录501.lean#L28) · [第 10 条 · 义务](行为规范001.lean#L44) · [第 11 条 · 报告报送要求](条文补录2401.lean#L24) · [第 12 条 · 职责分工事项](条文补录801.lean#L71) · [第 13 条 · 制定编制主体](条文补录2201.lean#L38) · [第 14 条 · 义务](行为规范001.lean#L48) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 16 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 19 条 · 并列行为核对](条文补录2301.lean#L26) · [第 20 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 22 条 · 派员职责核对](条文补录2801.lean#L26) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 26 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 28 条 · 过半数](条文补录101.lean#L13) · [第 29 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 30 条 · 条件义务](条文补录401.lean#L54) · [第 31 条 · 并列行为核对](条文补录2301.lean#L40) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 34 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 37 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 38 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 39 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 40 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 41 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 42 条 · 派员职责核对](条文补录2801.lean#L52) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 44 条 · 阶段义务](条文补录501.lean#L41) · [第 45 条 · 听取职责核对](条文补录2801.lean#L65) · [第 46 条 · 报告报送要求](条文补录2401.lean#L37) · [第 47 条 · 报告报送要求](条文补录2401.lean#L50) · [48](韶关市制定地方性法规条例.lean#L13) · [第 49 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 50 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 51 条 · 过半数](条文补录101.lean#L26) · [第 52 条 · 可选决策程序](条文补录3101.lean#L96) · [第 53 条 · 可选决策程序](条文补录3101.lean#L110) · [第 54 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 55 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 56 条 · 日数余量](条文补录001.lean#L203) · [第 57 条 · 及时办理](条文补录1201.lean#L65) · [第 58 条 · 登记备案要求](条文补录2401.lean#L63) · [第 59 条 · 日数余量](条文补录001.lean#L217) · [第 60 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 61 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 62 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 63 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 64 条 · 过半数](条文补录101.lean#L39) · [第 65 条 · 日数余量](条文补录001.lean#L230) · [第 67 条 · 条件义务](条文补录401.lean#L67) · [第 68 条 · 报告报送要求](条文补录2401.lean#L76) · [第 69 条 · 条件义务](条文补录401.lean#L80) · [第 70 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 71 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 72 条 · 施行日](条文补录14201.lean#L14) |
+| [韶关市文明行为促进条例](原文/韶关市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175f9b58ddf2d10) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L284) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 村居委员会职责](条文补录701.lean#L53) · [第 7 条 · 职责分工事项](条文补录801.lean#L146) · [8](韶关市文明行为促进条例.lean#L11) · [第 9 条 · 健全或完善事项](条文补录1601.lean#L116) · [第 10 条 · 义务](行为规范001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L73) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L12) · [13](韶关市文明行为促进条例.lean#L30) · [14](韶关市文明行为促进条例.lean#L52) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 21 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 23 条 · 鼓励事项](条文补录1501.lean#L54) · [第 24 条 · 鼓励事项](条文补录1501.lean#L68) · [第 26 条 · 鼓励事项](条文补录1501.lean#L82) · [第 27 条 · 组织开展活动](条文补录1701.lean#L103) · [第 28 条 · 并列行为核对](条文补录2301.lean#L68) · [第 29 条 · 周期办理](条文补录1201.lean#L156) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 31 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 32 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 33 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 37 条 · 义务](行为规范001.lean#L77) · [第 38 条 · 开展活动](条文补录1701.lean#L116) · [第 39 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 40 条 · 普遍禁止](条文补录701.lean#L66) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 44 条 · 施行日](条文补录001.lean#L362) |
+| [韶关市烟花爆竹燃放安全管理条例](原文/韶关市烟花爆竹燃放安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801686069dd7715a8) | 28 | [2](韶关市烟花爆竹燃放安全管理条例.lean#L11) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L79) · [4](韶关市烟花爆竹燃放安全管理条例.lean#L34) · [第 5 条 · 批准或同意等前提](条文补录501.lean#L54) · [6](韶关市烟花爆竹燃放安全管理条例.lean#L50) · [第 7 条 · 义务](行为规范001.lean#L84) · [第 10 条 · 义务](行为规范001.lean#L88) · [第 11 条 · 社会公开](条文补录1201.lean#L169) · [第 24 条 · 罚款区间](条文补录001.lean#L375) · [第 26 条 · 罚款区间](数值规则.lean#L65) |
+| [韶关市皇岗山芙蓉山莲花山保护条例](原文/韶关市皇岗山芙蓉山莲花山保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bdbd3490e30d2) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [2](韶关市皇岗山芙蓉山莲花山保护条例.lean#L11) · [3](韶关市皇岗山芙蓉山莲花山保护条例.lean#L29) · [4](韶关市皇岗山芙蓉山莲花山保护条例.lean#L45) · [第 11 条 · 数量下限](条文补录101.lean#L115) · [第 22 条 · 禁止行为](条文补录001.lean#L568) · [第 23 条 · 分项禁止](条文补录301.lean#L340) · [第 24 条 · 罚款区间](数值规则.lean#L109) · [第 25 条 · 罚款区间](条文补录001.lean#L587) · [第 26 条 · 罚款区间](条文补录001.lean#L600) |
+| [韶关市野外用火管理条例](原文/韶关市野外用火管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167f9293f426955) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L381) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [4](韶关市野外用火管理条例.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [6](韶关市野外用火管理条例.lean#L29) · [7](韶关市野外用火管理条例.lean#L46) · [第 8 条 · 义务](行为规范001.lean#L156) · [第 9 条 · 禁止行为](条文补录001.lean#L627) · [第 10 条 · 提前量](条文补录101.lean#L143) · [第 13 条 · 县级以上职责](条文补录701.lean#L92) · [第 14 条 · 可选办理方式](条文补录3101.lean#L138) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 16 条 · 义务](行为规范001.lean#L160) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 18 条 · 罚款区间](条文补录001.lean#L647) · [第 19 条 · 罚款区间](数值规则.lean#L122) · [第 20 条 · 罚款区间](条文补录001.lean#L660) · [第 21 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 22 条 · 施行日](条文补录001.lean#L674) |
 | [韶关市传统村落保护条例](原文/韶关市传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a206938ac34a01) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 8 条 · 行使条件与完整事项](条文补录2101.lean#L12) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 10 条 · 日数余量](条文补录001.lean#L14) · [第 11 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 12 条 · 普遍禁止](条文补录701.lean#L14) · [第 13 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 14 条 · 会同办理](条文补录1201.lean#L13) · [第 15 条 · 普遍禁止](条文补录701.lean#L27) · [第 17 条 · 并列行为核对](条文补录2301.lean#L12) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 21 条 · 分句条件义务](条文补录601.lean#L14) · [第 22 条 · 并列三项任务](条文补录1101.lean#L13) · [第 23 条 · 并列两项任务](条文补录1101.lean#L26) · [第 24 条 · 层级履行核对](条文补录4701.lean#L13) · [第 25 条 · 罚款区间](条文补录001.lean#L29) · [第 26 条 · 罚款区间](条文补录001.lean#L42) · [第 27 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L13) · [29](施行日期.lean#L1) |
 | [韶关市农村住房建设管理条例](原文/韶关市农村住房建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017692d816bc2265) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L32) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L19) · [第 8 条 · 组织实施主体](条文补录2201.lean#L12) · [第 10 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 11 条 · 并列义务](条文补录401.lean#L15) · [第 12 条 · 协调关系核对](条文补录2701.lean#L12) · [第 13 条 · 可选决策程序](条文补录3101.lean#L12) · [第 15 条 · 行动优先性核对](条文补录2501.lean#L13) · [第 16 条 · 无偿办理](条文补录1201.lean#L26) · [第 17 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 18 条 · 分句条件义务](条文补录601.lean#L27) · [第 19 条 · 条件禁止](条文补录401.lean#L28) · [第 20 条 · 并列两项任务](条文补录1101.lean#L39) · [第 21 条 · 任一情形](条文补录001.lean#L55) · [第 22 条 · 条件义务](条文补录401.lean#L41) · [第 23 条 · 阶段义务](条文补录501.lean#L15) · [第 24 条 · 条件许可行为](条文补录901.lean#L12) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 27 条 · 任一情形](条文补录001.lean#L76) · [第 28 条 · 制定文件](条文补录1601.lean#L12) · [第 29 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 30 条 · 并列原则核对](条文补录1401.lean#L13) · [第 31 条 · 禁止](行为规范001.lean#L23) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 34 条 · 责令事项核对](条文补录2601.lean#L12) · [第 35 条 · 同版引款前件](条文补录10201.lean#L12) · [第 36 条 · 处罚转致核对](条文补录3301.lean#L26) · [第 37 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 38 条 · 可选办理方式](条文补录3101.lean#L26) · [第 39 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 40 条 · 施行日](条文补录001.lean#L93) |
 | [韶关市农村消防条例](原文/韶关市农村消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965c6e2b8e1808) | 26 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 3 条 · 加强工作](条文补录1701.lean#L25) · [第 4 条 · 分项义务](条文补录301.lean#L48) · [第 5 条 · 分项义务](条文补录301.lean#L70) · [第 6 条 · 分项义务](条文补录301.lean#L90) · [第 7 条 · 分项义务](条文补录301.lean#L111) · [第 8 条 · 分项义务](条文补录301.lean#L131) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 11 条 · 标准规范核对](条文补录1401.lean#L26) · [第 12 条 · 加强工作](条文补录1701.lean#L38) · [第 13 条 · 加强工作](条文补录1701.lean#L51) · [第 14 条 · 并列两项任务](条文补录1101.lean#L52) · [第 15 条 · 义务](行为规范001.lean#L30) · [第 16 条 · 规定要求核对](条文补录1401.lean#L39) · [第 17 条 · 分项义务](条文补录301.lean#L151) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 21 条 · 禁止行为](条文补录001.lean#L106) · [第 22 条 · 及时办理](条文补录1201.lean#L52) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 24 条 · 罚款区间](数值规则.lean#L11) · [第 25 条 · 罚款区间](条文补录001.lean#L124) · [第 26 条 · 施行日](条文补录001.lean#L138) |
 | [韶关市农村饮用水水源保护条例](原文/韶关市农村饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e957414a13605) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 义务](行为规范001.lean#L37) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 组织开展活动](条文补录1701.lean#L64) · [第 7 条 · 主体许可行为](条文补录901.lean#L25) · [第 8 条 · 组织职责核对](条文补录2801.lean#L13) · [第 9 条 · 并列原则核对](条文补录1401.lean#L65) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 11 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 12 条 · 组织实施主体](条文补录2201.lean#L25) · [第 13 条 · 两项禁止](条文补录601.lean#L53) · [第 14 条 · 禁止行为与对象同案核对](条文补录7601.lean#L28) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 16 条 · 禁止行为](条文补录001.lean#L151) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 18 条 · 鼓励事项](条文补录1501.lean#L26) · [第 19 条 · 标准规范核对](条文补录1401.lean#L78) · [第 20 条 · 加强工作](条文补录1701.lean#L77) · [第 21 条 · 分项义务](条文补录301.lean#L172) · [第 22 条 · 分项义务](条文补录301.lean#L191) · [第 23 条 · 分项义务](条文补录301.lean#L209) · [第 25 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 27 条 · 制定文件](条文补录1601.lean#L51) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 30 条 · 罚款区间](数值规则.lean#L24) · [第 31 条 · 罚款区间](条文补录001.lean#L173) · [第 32 条 · 施行日](条文补录001.lean#L190) |
 | [韶关市城市绿地管理条例](原文/韶关市城市绿地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736e08018dcac7b1585aa1) | 29 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L227) · [第 3 条 · 加强工作](条文补录1701.lean#L90) · [第 4 条 · 职责分工事项](条文补录801.lean#L86) · [第 5 条 · 办理管理主体](条文补录2201.lean#L51) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 7 条 · 社会公开](条文补录1201.lean#L78) · [第 8 条 · 规划方案核对](条文补录1401.lean#L91) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 13 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 15 条 · 层级履行核对](条文补录4701.lean#L28) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 19 条 · 日数余量](条文补录001.lean#L243) · [第 20 条 · 数量上限](条文补录101.lean#L53) · [第 22 条 · 义务](行为规范001.lean#L55) · [第 23 条 · 免费办理](条文补录1201.lean#L91) · [第 24 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 25 条 · 禁止行为](条文补录001.lean#L259) · [第 26 条 · 层级履行核对](条文补录4701.lean#L43) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 28 条 · 罚款区间](数值规则.lean#L37) · [第 29 条 · 施行日](条文补录001.lean#L280) |
 | [韶关市建筑垃圾管理条例](原文/韶关市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fda1840c514a) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L244) · [第 3 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 职责分工事项](条文补录801.lean#L101) · [第 7 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 8 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 及时办理](条文补录1201.lean#L104) · [第 10 条 · 明示途径核对](条文补录2701.lean#L38) · [第 11 条 · 义务](行为规范001.lean#L62) · [第 12 条 · 数量下限](条文补录101.lean#L65) · [第 13 条 · 分句条件义务](条文补录601.lean#L79) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 16 条 · 及时办理](条文补录1201.lean#L117) · [第 18 条 · 并列义务](条文补录401.lean#L93) · [第 19 条 · 并列行为核对](条文补录2301.lean#L54) · [第 20 条 · 分项义务](条文补录301.lean#L261) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 23 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 25 条 · 直接负责事项](条文补录801.lean#L116) · [第 26 条 · 直接负责事项](条文补录801.lean#L131) · [第 27 条 · 督促职责核对](条文补录2801.lean#L78) · [第 28 条 · 会同办理](条文补录1201.lean#L143) · [第 29 条 · 并列两项任务](条文补录1101.lean#L65) · [第 30 条 · 分句条件义务](条文补录601.lean#L105) · [第 31 条 · 普遍禁止](条文补录701.lean#L40) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 33 条 · 罚款区间](条文补录001.lean#L293) · [第 34 条 · 罚款区间](数值规则.lean#L52) · [第 35 条 · 罚款区间](条文补录001.lean#L307) · [第 36 条 · 责令事项核对](条文补录2601.lean#L26) · [第 37 条 · 罚款区间](条文补录001.lean#L321) · [第 38 条 · 罚款区间](条文补录001.lean#L335) · [第 39 条 · 追责前提及认定核对](条文补录13701.lean#L11) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 41 条 · 施行日](条文补录001.lean#L349) |
-| [韶关市文明行为促进条例](原文/韶关市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175f9b58ddf2d10) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L284) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 村居委员会职责](条文补录701.lean#L53) · [第 7 条 · 职责分工事项](条文补录801.lean#L146) · [第 9 条 · 健全或完善事项](条文补录1601.lean#L116) · [第 10 条 · 义务](行为规范001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L73) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 21 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 23 条 · 鼓励事项](条文补录1501.lean#L54) · [第 24 条 · 鼓励事项](条文补录1501.lean#L68) · [第 26 条 · 鼓励事项](条文补录1501.lean#L82) · [第 27 条 · 组织开展活动](条文补录1701.lean#L103) · [第 28 条 · 并列行为核对](条文补录2301.lean#L68) · [第 29 条 · 周期办理](条文补录1201.lean#L156) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 31 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 32 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 33 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 37 条 · 义务](行为规范001.lean#L77) · [第 38 条 · 开展活动](条文补录1701.lean#L116) · [第 39 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 40 条 · 普遍禁止](条文补录701.lean#L66) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 44 条 · 施行日](条文补录001.lean#L362) |
-| [韶关市烟花爆竹燃放安全管理条例](原文/韶关市烟花爆竹燃放安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801686069dd7715a8) | 28 | [第 3 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 5 条 · 批准或同意等前提](条文补录501.lean#L54) · [第 7 条 · 义务](行为规范001.lean#L84) · [第 10 条 · 义务](行为规范001.lean#L88) · [第 11 条 · 社会公开](条文补录1201.lean#L169) · [第 24 条 · 罚款区间](条文补录001.lean#L375) · [第 26 条 · 罚款区间](数值规则.lean#L65) |
 | [韶关市燃气管理条例](原文/韶关市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019bda5fc4cd6f6b) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 加强工作](条文补录1701.lean#L129) · [第 4 条 · 职责分工事项](条文补录801.lean#L161) · [第 5 条 · 义务](行为规范001.lean#L95) · [第 6 条 · 义务](行为规范001.lean#L99) · [第 7 条 · 并列两项任务](条文补录1101.lean#L78) · [第 8 条 · 分句条件义务](条文补录601.lean#L118) · [第 9 条 · 规划方案核对](条文补录1401.lean#L104) · [第 10 条 · 层级履行核对](条文补录4701.lean#L58) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 12 条 · 并列义务](条文补录401.lean#L106) · [第 13 条 · 义务](行为规范001.lean#L103) · [第 16 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 17 条 · 禁止](行为规范001.lean#L107) · [第 18 条 · 全部条件](条文补录001.lean#L388) · [第 19 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 20 条 · 期限余量](数值规则.lean#L78) · [第 21 条 · 义务](行为规范001.lean#L111) · [第 22 条 · 分项义务](条文补录301.lean#L300) · [第 23 条 · 禁止行为](条文补录001.lean#L406) · [第 24 条 · 禁止行为](条文补录001.lean#L431) · [第 25 条 · 分项义务](条文补录301.lean#L321) · [第 26 条 · 数量下限](条文补录101.lean#L86) · [第 27 条 · 立即办理](条文补录1201.lean#L182) · [第 28 条 · 会同办理](条文补录1201.lean#L195) · [第 29 条 · 清单义务适用](条文补录2001.lean#L13) · [第 30 条 · 立即办理](条文补录1201.lean#L208) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 32 条 · 罚款区间](条文补录001.lean#L451) · [第 33 条 · 罚款区间](条文补录001.lean#L464) · [第 34 条 · 罚款区间](条文补录001.lean#L479) · [第 35 条 · 罚款区间](条文补录001.lean#L492) · [第 36 条 · 罚款区间](条文补录001.lean#L505) · [第 37 条 · 罚款上限](条文补录101.lean#L104) · [第 38 条 · 施行日](条文补录001.lean#L522) |
 | [韶关市珠玑古巷保护条例](原文/韶关市珠玑古巷保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f4cec938161b5) | 31 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 并列原则核对](条文补录1401.lean#L117) · [第 5 条 · 义务](行为规范001.lean#L118) · [第 6 条 · 义务](行为规范001.lean#L122) · [第 7 条 · 直接负责事项](条文补录801.lean#L176) · [第 8 条 · 清单职责适用](条文补录2001.lean#L27) · [第 9 条 · 并列行为核对](条文补录2301.lean#L82) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L126) · [第 12 条 · 制定文件](条文补录1601.lean#L155) · [第 13 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 14 条 · 义务](行为规范001.lean#L130) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 17 条 · 禁止事项明示除外核对](条文补录8601.lean#L29) · [第 18 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 21 条 · 义务](行为规范001.lean#L134) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 23 条 · 禁止行为](条文补录001.lean#L535) · [第 24 条 · 义务](行为规范001.lean#L138) · [第 25 条 · 制定文件](条文补录1601.lean#L168) · [第 26 条 · 按项核对政策支持](条文补录9301.lean#L63) · [第 27 条 · 鼓励事项](条文补录1501.lean#L96) · [第 28 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 29 条 · 同版引款前件](条文补录10201.lean#L30) · [第 30 条 · 罚款区间](数值规则.lean#L91) · [第 31 条 · 施行日](条文补录001.lean#L555) |
-| [韶关市皇岗山芙蓉山莲花山保护条例](原文/韶关市皇岗山芙蓉山莲花山保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016bdbd3490e30d2) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 11 条 · 数量下限](条文补录101.lean#L115) · [第 22 条 · 禁止行为](条文补录001.lean#L568) · [第 23 条 · 分项禁止](条文补录301.lean#L340) · [第 24 条 · 罚款区间](数值规则.lean#L109) · [第 25 条 · 罚款区间](条文补录001.lean#L587) · [第 26 条 · 罚款区间](条文补录001.lean#L600) |
 | [韶关市红色资源保护条例](原文/韶关市红色资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01855675a52e6bdd) | 40 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L40) · [第 4 条 · 原则适用核对](条文补录3801.lean#L40) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 6 条 · 直接负责事项](条文补录801.lean#L191) · [第 7 条 · 主体权利行使](条文补录901.lean#L38) · [第 8 条 · 层级履行核对](条文补录4701.lean#L73) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 10 条 · 义务](行为规范001.lean#L145) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 12 条 · 会同职责核对](条文补录2801.lean#L91) · [第 13 条 · 数量下限](条文补录101.lean#L129) · [第 14 条 · 条件义务](条文补录401.lean#L119) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 16 条 · 登记备案要求](条文补录2401.lean#L89) · [第 17 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 19 条 · 条件义务](条文补录401.lean#L132) · [第 20 条 · 规划方案核对](条文补录1401.lean#L130) · [第 21 条 · 条件义务](条文补录401.lean#L145) · [第 22 条 · 义务](行为规范001.lean#L149) · [第 23 条 · 许可条件与依据](条文补录2101.lean#L51) · [第 25 条 · 分项义务](条文补录301.lean#L362) · [第 26 条 · 条件许可行为](条文补录901.lean#L51) · [第 28 条 · 并列原则核对](条文补录1401.lean#L143) · [第 29 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L12) · [第 30 条 · 规划方案核对](条文补录1401.lean#L156) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 34 条 · 并列三项任务](条文补录1101.lean#L91) · [第 35 条 · 明确事项核对](条文补录3001.lean#L12) · [第 36 条 · 责令事项核对](条文补录2601.lean#L40) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 40 条 · 施行日](条文补录001.lean#L614) |
-| [韶关市野外用火管理条例](原文/韶关市野外用火管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167f9293f426955) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L381) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 8 条 · 义务](行为规范001.lean#L156) · [第 9 条 · 禁止行为](条文补录001.lean#L627) · [第 10 条 · 提前量](条文补录101.lean#L143) · [第 13 条 · 县级以上职责](条文补录701.lean#L92) · [第 14 条 · 可选办理方式](条文补录3101.lean#L138) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 16 条 · 义务](行为规范001.lean#L160) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 18 条 · 罚款区间](条文补录001.lean#L647) · [第 19 条 · 罚款区间](数值规则.lean#L122) · [第 20 条 · 罚款区间](条文补录001.lean#L660) · [第 21 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 22 条 · 施行日](条文补录001.lean#L674) |

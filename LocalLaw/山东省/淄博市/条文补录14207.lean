@@ -1,0 +1,28 @@
+import LocalLaw.ScopedActs
+
+/- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
+上下文和主体按最后一处逗号分段定位，须合读。若一侧省略，使用前置语整体定位并另行核对。只有在同一事件中同时核实行为及方式，才确认行为命中。
+否定、并列、择一、数量、时点和程序等内部条件由外部依原文核实。未命中不能直接推出合法或违法。
+本组区分义务、禁止、权利和可选行为。自动节选，待人工复核。 -/
+
+namespace LocalLaw.Supplement
+open LocalLaw.ScopedActs
+
+/- 《淄博市国土绿化条例》
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec067fb377b40
+原文节选
+第十九条（节选）　国土绿化建设工程应当进行施工设计。
+适用语境与履行义务
+-/
+def check_4eb250060ce2_19 : Rule :=
+  ⟨"国土绿化建设工程", "国土绿化建设工程", "", "进行施工设计", .duty⟩
+theorem rule_4eb250060ce2_19 (e : Evidence) :
+    review check_4eb250060ce2_19 e = outcome check_4eb250060ce2_19.mode true ↔ e.sameEvent = true ∧
+    e.applies check_4eb250060ce2_19.context = .yes ∧ e.party check_4eb250060ce2_19.subject = .yes ∧ e.exempt = .no ∧
+    e.performance check_4eb250060ce2_19.action = .yes ∧ qualification check_4eb250060ce2_19 e = .yes :=
+  review_iff check_4eb250060ce2_19 e
+example : tests check_4eb250060ce2_19 =
+    [.performed, .outside, .outside, .pending, .outside, .pending, .exception, .pending,
+     .missing, .pending, .performed, .performed] := by rfl
+
+end LocalLaw.Supplement

@@ -167,6 +167,14 @@ def read_law(p, c, title, uid, total):
     if not header:
         raise ValueError(title)
     office = header[1].strip().replace('人大常委会', '人民代表大会常务委员会')
+    # 部分档案将“人民代表大会常务委员会”写为“人大常务委员会”。
+    # 只对照该地的题录、原文标题及同一地区会议通过说明，不改档案和制定地区。
+    if office == c+'人大常务委员会':
+        head = re.sub(r'[\s*#>\u200b\ufeff]', '', raw.split('---', 2)[-1]).split('第一条')[0][:1800]
+        meeting = re.escape(c) + (r'第?[一二三四五六七八九十]+届(?:人民代表大会常务委员会|人民代表大会常委会|人大常委会)'
+                                  r'第[一二三四五六七八九十]+次会议(?:审议|表决)?通过')
+        if head.startswith(re.sub(r'\s', '', title)) and re.search(meeting, head):
+            office = c+'人民代表大会常务委员会'
     marks = list(LABEL.finditer(raw))
     if not total or [ORDERED.get(''.join(x[1].split())) for x in marks] != list(range(1,total+1)):
         raise ValueError((title, '条号不连续'))
@@ -178,6 +186,25 @@ def article(raw, marks, k):
     block = re.split(r'(?m)^[\s#>*]*第[零一二三四五六七八九十百]+[编章节]',raw[start:end])[0]
     lines = [s.strip(' \t\u3000\ufeff\u200b#>*') for s in block.splitlines()]
     return '第'+cn(k)+'条　'+'\n'.join(filter(None,lines))
+
+
+def commencement_fragment(text):
+    """只翻译末条首句的起算条件。修订时间与原始起算日期可以不同。"""
+    body = text.split('　', 1)[1]
+    first = re.sub(r'[\s\u200b\ufeff]', '', body.partition('。')[0]) + '。'
+    if '。' not in body:
+        return
+    match = re.fullmatch(r'本(?:条例|办法|规定|规则|决定|细则|实施办法)自(公布之日|[0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日)起(?:施行|实施)。', first)
+    if not match:
+        return
+    if match[1] == '公布之日':
+        return ['公布起施行', first, []]
+    try:
+        d = date(*map(int, re.findall(r'[0-9]+', match[1])))
+    except ValueError:
+        return
+    if d.year >= 1900:
+        return ['原文指定施行日', first, [int(d.strftime('%Y%m%d'))]]
 
 
 def choose(text, eff, last):
@@ -238,7 +265,17 @@ open LocalLaw.Numeric
 def render(tag, kind, vals):
     f = 'check_' + tag
     th = 'rule_' + tag
-    if kind == '施行日':
+    if kind == '公布起施行':
+        return f"""def {f} (published day : Nat) := reached published day
+theorem {th} (published d later : Nat) (h : {f} published d) (le : d ≤ later) :
+    {f} published later := reached_later h le
+example : ¬ {f} 20240229 20240228 := by
+  unfold {f} reached
+  decide
+example : {f} 20240229 20240229 ∧ {f} 20240229 20240301 := by
+  unfold {f} reached
+  decide"""
+    if kind in ('施行日', '原文指定施行日'):
         start, = vals
         prev = (date(start//10000, start//100%100, start%100)-timedelta(days=1)).strftime('%Y%m%d')
         return f'''def {f} := reached {start}
@@ -586,7 +623,9 @@ def generate(file, city, inv, ids, names, out, imports, module):
         text = article(raw,marks,k)
         if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
-        if model is criteria:
+        if kind in ('公布起施行', '原文指定施行日'):
+            found = commencement_fragment(text) if k == len(marks) else None
+        elif model is criteria:
             found = criteria.select(text,prov,city)
         else:
             found = model.select(text) if model else choose(text,law['eff'],k==len(marks))
@@ -598,7 +637,14 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records, district_remit, no_unilateral, event_clauses, stated_aims, local_regimes, defined_subjects, action_basis, joint_offices, qualified_events, paired_principles, filing_routes, numbered_reviews, external_choices, case_roles, occasion_rules, drafting_context, office_mandates, application_routes, express_exceptions, disciplinary_roles, linked_duties, correction_orders, listed_methods, record_sets, term_cases, item_reviews, referenced_acts, mixed_conduct, action_rows, concordance, mandate_checks, option_routes, qualified_conduct, ban_records, cited_triggers, twin_clauses, policy_measures, fallback_routes, handling_stages, duty_evidence, version_terms, basis_actions, joint_signatures, principle_records, record_order, annual_events, open_sessions, stated_exceptions, referral_steps, measure_limits, paired_choices, linked_acts, creation_records, budget_entries, enactment_purpose, event_criteria, acting_authority, conditional_pairs, distributed_roles, local_definitions, enumerated_tests, scope_boundaries, paired_norms, public_actors, conditional_routes, action_checklist, office_remits, local_referrals, event_windows, consequence_checks, scoped_acts, named_offices):
+        if kind in ('公布起施行', '原文指定施行日'):
+            label = '施行日'
+            text = '第'+cn(k)+'条（节选）　'+quote
+            note = ('公布日由调用者按原文所指的公布事件提供。示例日期仅用于边界测试。' if kind == '公布起施行'
+                    else '使用条文明写的起始日期。题录中的修订施行日期可能不同。')
+            segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{note}\n仅判断该日起算条件，不推断现行效力、例外、修订或旧法废止。\n-/\n'
+            segment += render(tag,kind,values)+'\n\n'
+        elif model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records, district_remit, no_unilateral, event_clauses, stated_aims, local_regimes, defined_subjects, action_basis, joint_offices, qualified_events, paired_principles, filing_routes, numbered_reviews, external_choices, case_roles, occasion_rules, drafting_context, office_mandates, application_routes, express_exceptions, disciplinary_roles, linked_duties, correction_orders, listed_methods, record_sets, term_cases, item_reviews, referenced_acts, mixed_conduct, action_rows, concordance, mandate_checks, option_routes, qualified_conduct, ban_records, cited_triggers, twin_clauses, policy_measures, fallback_routes, handling_stages, duty_evidence, version_terms, basis_actions, joint_signatures, principle_records, record_order, annual_events, open_sessions, stated_exceptions, referral_steps, measure_limits, paired_choices, linked_acts, creation_records, budget_entries, enactment_purpose, event_criteria, acting_authority, conditional_pairs, distributed_roles, local_definitions, enumerated_tests, scope_boundaries, paired_norms, public_actors, conditional_routes, action_checklist, office_remits, local_referrals, event_windows, consequence_checks, scoped_acts, named_offices):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'

@@ -25,6 +25,10 @@ import LocalLaw.«河南省».«三门峡市».«条文补录13401»
 import LocalLaw.«河南省».«三门峡市».«条文补录13801»
 import LocalLaw.«河南省».«三门峡市».«条文补录13901»
 import LocalLaw.«河南省».«三门峡市».«条文补录1401»
+import LocalLaw.«河南省».«三门峡市».«条文补录14201»
+import LocalLaw.«河南省».«三门峡市».«条文补录14202»
+import LocalLaw.«河南省».«三门峡市».«条文补录14203»
+import LocalLaw.«河南省».«三门峡市».«条文补录14204»
 import LocalLaw.«河南省».«三门峡市».«条文补录1501»
 import LocalLaw.«河南省».«三门峡市».«条文补录1601»
 import LocalLaw.«河南省».«三门峡市».«条文补录1701»
@@ -113,6 +117,7 @@ import LocalLaw.«河南省».«信阳市».«条文补录13701»
 import LocalLaw.«河南省».«信阳市».«条文补录13801»
 import LocalLaw.«河南省».«信阳市».«条文补录13901»
 import LocalLaw.«河南省».«信阳市».«条文补录1401»
+import LocalLaw.«河南省».«信阳市».«条文补录14201»
 import LocalLaw.«河南省».«信阳市».«条文补录1501»
 import LocalLaw.«河南省».«信阳市».«条文补录1601»
 import LocalLaw.«河南省».«信阳市».«条文补录1701»
@@ -177,6 +182,8 @@ import LocalLaw.«河南省».«信阳市».«条文补录9601»
 import LocalLaw.«河南省».«信阳市».«条文补录9701»
 import LocalLaw.«河南省».«信阳市».«条文补录9901»
 import LocalLaw.«河南省».«信阳市».«行为规范001»
+import LocalLaw.«河南省».«南阳市».«南阳市优化营商环境条例»
+import LocalLaw.«河南省».«南阳市».«南阳市文明行为促进条例»
 import LocalLaw.«河南省».«南阳市».«南阳市电梯安全管理条例»
 import LocalLaw.«河南省».«南阳市».«数值规则»
 import LocalLaw.«河南省».«南阳市».«施行日期»
@@ -200,6 +207,7 @@ import LocalLaw.«河南省».«南阳市».«条文补录13701»
 import LocalLaw.«河南省».«南阳市».«条文补录13801»
 import LocalLaw.«河南省».«南阳市».«条文补录13901»
 import LocalLaw.«河南省».«南阳市».«条文补录1401»
+import LocalLaw.«河南省».«南阳市».«条文补录14201»
 import LocalLaw.«河南省».«南阳市».«条文补录1501»
 import LocalLaw.«河南省».«南阳市».«条文补录1601»
 import LocalLaw.«河南省».«南阳市».«条文补录1701»
@@ -256,6 +264,8 @@ import LocalLaw.«河南省».«南阳市».«条文补录9401»
 import LocalLaw.«河南省».«南阳市».«条文补录9601»
 import LocalLaw.«河南省».«南阳市».«条文补录9701»
 import LocalLaw.«河南省».«南阳市».«行为规范001»
+import LocalLaw.«河南省».«周口市».«周口市文明行为促进条例»
+import LocalLaw.«河南省».«周口市».«周口市淮阳龙湖保护条例»
 import LocalLaw.«河南省».«周口市».«数值规则»
 import LocalLaw.«河南省».«周口市».«施行日期»
 import LocalLaw.«河南省».«周口市».«条文补录001»
@@ -281,6 +291,7 @@ import LocalLaw.«河南省».«周口市».«条文补录13701»
 import LocalLaw.«河南省».«周口市».«条文补录13801»
 import LocalLaw.«河南省».«周口市».«条文补录13901»
 import LocalLaw.«河南省».«周口市».«条文补录1401»
+import LocalLaw.«河南省».«周口市».«条文补录14201»
 import LocalLaw.«河南省».«周口市».«条文补录1501»
 import LocalLaw.«河南省».«周口市».«条文补录1601»
 import LocalLaw.«河南省».«周口市».«条文补录1701»
@@ -336,7 +347,11 @@ import LocalLaw.«河南省».«周口市».«条文补录9201»
 import LocalLaw.«河南省».«周口市».«条文补录9301»
 import LocalLaw.«河南省».«周口市».«条文补录9601»
 import LocalLaw.«河南省».«周口市».«条文补录9701»
+import LocalLaw.«河南省».«周口市».«河南周口国家农业高新技术产业示范区发展促进条例»
 import LocalLaw.«河南省».«周口市».«行为规范001»
+import LocalLaw.«河南省».«商丘市».«商丘古城保护条例»
+import LocalLaw.«河南省».«商丘市».«商丘市农田机井沟渠管护条例»
+import LocalLaw.«河南省».«商丘市».«商丘市城市供水条例»
 import LocalLaw.«河南省».«商丘市».«数值规则»
 import LocalLaw.«河南省».«商丘市».«施行日期»
 import LocalLaw.«河南省».«商丘市».«条文补录001»
@@ -359,6 +374,7 @@ import LocalLaw.«河南省».«商丘市».«条文补录1301»
 import LocalLaw.«河南省».«商丘市».«条文补录13401»
 import LocalLaw.«河南省».«商丘市».«条文补录13901»
 import LocalLaw.«河南省».«商丘市».«条文补录1401»
+import LocalLaw.«河南省».«商丘市».«条文补录14201»
 import LocalLaw.«河南省».«商丘市».«条文补录1501»
 import LocalLaw.«河南省».«商丘市».«条文补录1601»
 import LocalLaw.«河南省».«商丘市».«条文补录1701»
@@ -425,6 +441,9 @@ import LocalLaw.«河南省».«商丘市».«条文补录9601»
 import LocalLaw.«河南省».«商丘市».«条文补录9701»
 import LocalLaw.«河南省».«商丘市».«条文补录9901»
 import LocalLaw.«河南省».«商丘市».«行为规范001»
+import LocalLaw.«河南省».«安阳市».«安阳市中小学校幼儿园规划建设条例»
+import LocalLaw.«河南省».«安阳市».«安阳市城镇居民二次供水条例»
+import LocalLaw.«河南省».«安阳市».«安阳市政务服务条例»
 import LocalLaw.«河南省».«安阳市».«数值规则»
 import LocalLaw.«河南省».«安阳市».«施行日期»
 import LocalLaw.«河南省».«安阳市».«条文补录001»
@@ -441,6 +460,7 @@ import LocalLaw.«河南省».«安阳市».«条文补录13701»
 import LocalLaw.«河南省».«安阳市».«条文补录13801»
 import LocalLaw.«河南省».«安阳市».«条文补录13901»
 import LocalLaw.«河南省».«安阳市».«条文补录1401»
+import LocalLaw.«河南省».«安阳市».«条文补录14201»
 import LocalLaw.«河南省».«安阳市».«条文补录1501»
 import LocalLaw.«河南省».«安阳市».«条文补录1601»
 import LocalLaw.«河南省».«安阳市».«条文补录1701»
@@ -510,7 +530,10 @@ import LocalLaw.«河南省».«安阳市».«条文补录9401»
 import LocalLaw.«河南省».«安阳市».«条文补录9601»
 import LocalLaw.«河南省».«安阳市».«条文补录9701»
 import LocalLaw.«河南省».«安阳市».«行为规范001»
+import LocalLaw.«河南省».«平顶山市».«平顶山市优化营商环境条例»
 import LocalLaw.«河南省».«平顶山市».«平顶山市住宅电梯安全管理条例»
+import LocalLaw.«河南省».«平顶山市».«平顶山市文明行为促进条例»
+import LocalLaw.«河南省».«平顶山市».«平顶山市汝瓷文化保护条例»
 import LocalLaw.«河南省».«平顶山市».«数值规则»
 import LocalLaw.«河南省».«平顶山市».«施行日期»
 import LocalLaw.«河南省».«平顶山市».«条文补录001»
@@ -531,6 +554,7 @@ import LocalLaw.«河南省».«平顶山市».«条文补录1301»
 import LocalLaw.«河南省».«平顶山市».«条文补录13701»
 import LocalLaw.«河南省».«平顶山市».«条文补录13901»
 import LocalLaw.«河南省».«平顶山市».«条文补录1401»
+import LocalLaw.«河南省».«平顶山市».«条文补录14201»
 import LocalLaw.«河南省».«平顶山市».«条文补录1501»
 import LocalLaw.«河南省».«平顶山市».«条文补录1601»
 import LocalLaw.«河南省».«平顶山市».«条文补录1701»
@@ -588,6 +612,10 @@ import LocalLaw.«河南省».«平顶山市».«条文补录9701»
 import LocalLaw.«河南省».«平顶山市».«条文补录9801»
 import LocalLaw.«河南省».«平顶山市».«行为规范001»
 import LocalLaw.«河南省».«开封市».«开封市中小学校幼儿园规划建设条例»
+import LocalLaw.«河南省».«开封市».«开封市城区停车管理条例»
+import LocalLaw.«河南省».«开封市».«开封市文明行为促进条例»
+import LocalLaw.«河南省».«开封市».«开封市文物保护条例»
+import LocalLaw.«河南省».«开封市».«开封市海绵城市建设管理条例»
 import LocalLaw.«河南省».«开封市».«数值规则»
 import LocalLaw.«河南省».«开封市».«施行日期»
 import LocalLaw.«河南省».«开封市».«条文补录001»
@@ -612,6 +640,7 @@ import LocalLaw.«河南省».«开封市».«条文补录13701»
 import LocalLaw.«河南省».«开封市».«条文补录13801»
 import LocalLaw.«河南省».«开封市».«条文补录13901»
 import LocalLaw.«河南省».«开封市».«条文补录1401»
+import LocalLaw.«河南省».«开封市».«条文补录14201»
 import LocalLaw.«河南省».«开封市».«条文补录1501»
 import LocalLaw.«河南省».«开封市».«条文补录1601»
 import LocalLaw.«河南省».«开封市».«条文补录1701»
@@ -678,6 +707,8 @@ import LocalLaw.«河南省».«开封市».«条文补录9801»
 import LocalLaw.«河南省».«开封市».«条文补录9901»
 import LocalLaw.«河南省».«开封市».«行为规范001»
 import LocalLaw.«河南省».«新乡市».«数值规则»
+import LocalLaw.«河南省».«新乡市».«新乡市城市绿化条例»
+import LocalLaw.«河南省».«新乡市».«新乡市户外广告设置管理条例»
 import LocalLaw.«河南省».«新乡市».«施行日期»
 import LocalLaw.«河南省».«新乡市».«条文补录001»
 import LocalLaw.«河南省».«新乡市».«条文补录10001»
@@ -700,6 +731,7 @@ import LocalLaw.«河南省».«新乡市».«条文补录13201»
 import LocalLaw.«河南省».«新乡市».«条文补录13801»
 import LocalLaw.«河南省».«新乡市».«条文补录13901»
 import LocalLaw.«河南省».«新乡市».«条文补录1401»
+import LocalLaw.«河南省».«新乡市».«条文补录14201»
 import LocalLaw.«河南省».«新乡市».«条文补录1501»
 import LocalLaw.«河南省».«新乡市».«条文补录1601»
 import LocalLaw.«河南省».«新乡市».«条文补录1701»
@@ -814,6 +846,10 @@ import LocalLaw.«河南省».«本级».«条文补录13701»
 import LocalLaw.«河南省».«本级».«条文补录13801»
 import LocalLaw.«河南省».«本级».«条文补录13901»
 import LocalLaw.«河南省».«本级».«条文补录1401»
+import LocalLaw.«河南省».«本级».«条文补录14201»
+import LocalLaw.«河南省».«本级».«条文补录14202»
+import LocalLaw.«河南省».«本级».«条文补录14203»
+import LocalLaw.«河南省».«本级».«条文补录14204»
 import LocalLaw.«河南省».«本级».«条文补录1501»
 import LocalLaw.«河南省».«本级».«条文补录1601»
 import LocalLaw.«河南省».«本级».«条文补录1701»
@@ -959,6 +995,7 @@ import LocalLaw.«河南省».«洛阳市».«条文补录13701»
 import LocalLaw.«河南省».«洛阳市».«条文补录13801»
 import LocalLaw.«河南省».«洛阳市».«条文补录13901»
 import LocalLaw.«河南省».«洛阳市».«条文补录1401»
+import LocalLaw.«河南省».«洛阳市».«条文补录14201»
 import LocalLaw.«河南省».«洛阳市».«条文补录1501»
 import LocalLaw.«河南省».«洛阳市».«条文补录1601»
 import LocalLaw.«河南省».«洛阳市».«条文补录1701»
@@ -1042,9 +1079,12 @@ import LocalLaw.«河南省».«洛阳市».«条文补录9601»
 import LocalLaw.«河南省».«洛阳市».«条文补录9701»
 import LocalLaw.«河南省».«洛阳市».«条文补录9801»
 import LocalLaw.«河南省».«洛阳市».«条文补录9901»
+import LocalLaw.«河南省».«洛阳市».«洛阳市《文物保护法》实施细则»
 import LocalLaw.«河南省».«洛阳市».«洛阳市企业职工民主权利保障条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市保护和奖励维护社会治安见义勇为人员条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市停车管理条例»
+import LocalLaw.«河南省».«洛阳市».«洛阳市历史文化名城保护条例»
+import LocalLaw.«河南省».«洛阳市».«洛阳市城市中小学校幼儿园规划建设管理条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市夏玉米制种管理条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市矿产资源管理办法»
 import LocalLaw.«河南省».«洛阳市».«行为规范001»
@@ -1067,6 +1107,7 @@ import LocalLaw.«河南省».«漯河市».«条文补录1301»
 import LocalLaw.«河南省».«漯河市».«条文补录13801»
 import LocalLaw.«河南省».«漯河市».«条文补录13901»
 import LocalLaw.«河南省».«漯河市».«条文补录1401»
+import LocalLaw.«河南省».«漯河市».«条文补录14201»
 import LocalLaw.«河南省».«漯河市».«条文补录1501»
 import LocalLaw.«河南省».«漯河市».«条文补录1601»
 import LocalLaw.«河南省».«漯河市».«条文补录1701»
@@ -1132,6 +1173,10 @@ import LocalLaw.«河南省».«漯河市».«条文补录9601»
 import LocalLaw.«河南省».«漯河市».«条文补录9701»
 import LocalLaw.«河南省».«漯河市».«条文补录9801»
 import LocalLaw.«河南省».«漯河市».«条文补录9901»
+import LocalLaw.«河南省».«漯河市».«漯河市城乡规划条例»
+import LocalLaw.«河南省».«漯河市».«漯河市扬尘污染防治条例»
+import LocalLaw.«河南省».«漯河市».«漯河市文明行为促进条例»
+import LocalLaw.«河南省».«漯河市».«漯河市沙澧河风景名胜区条例»
 import LocalLaw.«河南省».«漯河市».«行为规范001»
 import LocalLaw.«河南省».«濮阳市».«数值规则»
 import LocalLaw.«河南省».«濮阳市».«施行日期»
@@ -1157,6 +1202,7 @@ import LocalLaw.«河南省».«濮阳市».«条文补录13501»
 import LocalLaw.«河南省».«濮阳市».«条文补录13801»
 import LocalLaw.«河南省».«濮阳市».«条文补录13901»
 import LocalLaw.«河南省».«濮阳市».«条文补录1401»
+import LocalLaw.«河南省».«濮阳市».«条文补录14201»
 import LocalLaw.«河南省».«濮阳市».«条文补录1501»
 import LocalLaw.«河南省».«濮阳市».«条文补录1601»
 import LocalLaw.«河南省».«濮阳市».«条文补录1701»
@@ -1225,6 +1271,9 @@ import LocalLaw.«河南省».«濮阳市».«条文补录9701»
 import LocalLaw.«河南省».«濮阳市».«条文补录9801»
 import LocalLaw.«河南省».«濮阳市».«条文补录9901»
 import LocalLaw.«河南省».«濮阳市».«濮阳市地方立法条例»
+import LocalLaw.«河南省».«濮阳市».«濮阳市大气污染防治条例»
+import LocalLaw.«河南省».«濮阳市».«濮阳市文明行为促进条例»
+import LocalLaw.«河南省».«濮阳市».«濮阳市马颊河保护条例»
 import LocalLaw.«河南省».«濮阳市».«行为规范001»
 import LocalLaw.«河南省».«焦作市».«数值规则»
 import LocalLaw.«河南省».«焦作市».«施行日期»
@@ -1253,6 +1302,7 @@ import LocalLaw.«河南省».«焦作市».«条文补录13501»
 import LocalLaw.«河南省».«焦作市».«条文补录13601»
 import LocalLaw.«河南省».«焦作市».«条文补录13801»
 import LocalLaw.«河南省».«焦作市».«条文补录1401»
+import LocalLaw.«河南省».«焦作市».«条文补录14201»
 import LocalLaw.«河南省».«焦作市».«条文补录1501»
 import LocalLaw.«河南省».«焦作市».«条文补录1601»
 import LocalLaw.«河南省».«焦作市».«条文补录1701»
@@ -1317,7 +1367,11 @@ import LocalLaw.«河南省».«焦作市».«条文补录9301»
 import LocalLaw.«河南省».«焦作市».«条文补录9401»
 import LocalLaw.«河南省».«焦作市».«条文补录9601»
 import LocalLaw.«河南省».«焦作市».«条文补录9701»
+import LocalLaw.«河南省».«焦作市».«焦作市全域旅游促进条例»
+import LocalLaw.«河南省».«焦作市».«焦作市养老服务促进条例»
 import LocalLaw.«河南省».«焦作市».«焦作市地方立法条例»
+import LocalLaw.«河南省».«焦作市».«焦作市大气污染防治条例»
+import LocalLaw.«河南省».«焦作市».«焦作市文明行为促进条例»
 import LocalLaw.«河南省».«焦作市».«行为规范001»
 import LocalLaw.«河南省».«许昌市».«数值规则»
 import LocalLaw.«河南省».«许昌市».«施行日期»
@@ -1340,6 +1394,7 @@ import LocalLaw.«河南省».«许昌市».«条文补录13201»
 import LocalLaw.«河南省».«许昌市».«条文补录13801»
 import LocalLaw.«河南省».«许昌市».«条文补录13901»
 import LocalLaw.«河南省».«许昌市».«条文补录1401»
+import LocalLaw.«河南省».«许昌市».«条文补录14201»
 import LocalLaw.«河南省».«许昌市».«条文补录1501»
 import LocalLaw.«河南省».«许昌市».«条文补录1601»
 import LocalLaw.«河南省».«许昌市».«条文补录1701»
@@ -1403,6 +1458,9 @@ import LocalLaw.«河南省».«许昌市».«条文补录9601»
 import LocalLaw.«河南省».«许昌市».«条文补录9701»
 import LocalLaw.«河南省».«许昌市».«条文补录9801»
 import LocalLaw.«河南省».«许昌市».«行为规范001»
+import LocalLaw.«河南省».«许昌市».«许昌市中心城区河湖水系保护条例»
+import LocalLaw.«河南省».«许昌市».«许昌市城乡规划条例»
+import LocalLaw.«河南省».«许昌市».«许昌市城市市容和环境卫生管理条例»
 import LocalLaw.«河南省».«许昌市».«许昌市政务服务条例»
 import LocalLaw.«河南省».«郑州市».«数值规则»
 import LocalLaw.«河南省».«郑州市».«施行日期»
@@ -1442,6 +1500,7 @@ import LocalLaw.«河南省».«郑州市».«条文补录13701»
 import LocalLaw.«河南省».«郑州市».«条文补录13801»
 import LocalLaw.«河南省».«郑州市».«条文补录13901»
 import LocalLaw.«河南省».«郑州市».«条文补录1401»
+import LocalLaw.«河南省».«郑州市».«条文补录14201»
 import LocalLaw.«河南省».«郑州市».«条文补录1501»
 import LocalLaw.«河南省».«郑州市».«条文补录1601»
 import LocalLaw.«河南省».«郑州市».«条文补录1701»
@@ -1528,6 +1587,8 @@ import LocalLaw.«河南省».«郑州市».«条文补录9701»
 import LocalLaw.«河南省».«郑州市».«条文补录9801»
 import LocalLaw.«河南省».«郑州市».«条文补录9901»
 import LocalLaw.«河南省».«郑州市».«行为规范001»
+import LocalLaw.«河南省».«郑州市».«郑州市公路路政管理条例»
+import LocalLaw.«河南省».«郑州市».«郑州市农村财务管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市科学技术投入条例»
 import LocalLaw.«河南省».«郑州市».«郑州市轨道交通条例»
 import LocalLaw.«河南省».«驻马店市».«数值规则»
@@ -1554,6 +1615,7 @@ import LocalLaw.«河南省».«驻马店市».«条文补录13701»
 import LocalLaw.«河南省».«驻马店市».«条文补录13801»
 import LocalLaw.«河南省».«驻马店市».«条文补录13901»
 import LocalLaw.«河南省».«驻马店市».«条文补录1401»
+import LocalLaw.«河南省».«驻马店市».«条文补录14201»
 import LocalLaw.«河南省».«驻马店市».«条文补录1501»
 import LocalLaw.«河南省».«驻马店市».«条文补录1601»
 import LocalLaw.«河南省».«驻马店市».«条文补录1701»
@@ -1614,6 +1676,10 @@ import LocalLaw.«河南省».«驻马店市».«条文补录9401»
 import LocalLaw.«河南省».«驻马店市».«条文补录9701»
 import LocalLaw.«河南省».«驻马店市».«条文补录9801»
 import LocalLaw.«河南省».«驻马店市».«行为规范001»
+import LocalLaw.«河南省».«驻马店市».«驻马店市中小学校幼儿园规划建设条例»
+import LocalLaw.«河南省».«驻马店市».«驻马店市城市公共汽车客运条例»
+import LocalLaw.«河南省».«驻马店市».«驻马店市市政设施管理条例»
+import LocalLaw.«河南省».«驻马店市».«驻马店市文明行为促进条例»
 import LocalLaw.«河南省».«鹤壁市».«数值规则»
 import LocalLaw.«河南省».«鹤壁市».«施行日期»
 import LocalLaw.«河南省».«鹤壁市».«条文补录001»
@@ -1639,6 +1705,7 @@ import LocalLaw.«河南省».«鹤壁市».«条文补录13701»
 import LocalLaw.«河南省».«鹤壁市».«条文补录13801»
 import LocalLaw.«河南省».«鹤壁市».«条文补录13901»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1401»
+import LocalLaw.«河南省».«鹤壁市».«条文补录14201»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1501»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1601»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1701»
@@ -1705,3 +1772,6 @@ import LocalLaw.«河南省».«鹤壁市».«条文补录9501»
 import LocalLaw.«河南省».«鹤壁市».«条文补录9601»
 import LocalLaw.«河南省».«鹤壁市».«条文补录9701»
 import LocalLaw.«河南省».«鹤壁市».«行为规范001»
+import LocalLaw.«河南省».«鹤壁市».«鹤壁市卫河保护条例»
+import LocalLaw.«河南省».«鹤壁市».«鹤壁市大气污染防治条例»
+import LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例»

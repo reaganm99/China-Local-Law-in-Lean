@@ -51,6 +51,8 @@ import LocalLaw.«河北省».«保定市».«条文补录13701»
 import LocalLaw.«河北省».«保定市».«条文补录13801»
 import LocalLaw.«河北省».«保定市».«条文补录13901»
 import LocalLaw.«河北省».«保定市».«条文补录1401»
+import LocalLaw.«河北省».«保定市».«条文补录14201»
+import LocalLaw.«河北省».«保定市».«条文补录14202»
 import LocalLaw.«河北省».«保定市».«条文补录1501»
 import LocalLaw.«河北省».«保定市».«条文补录1601»
 import LocalLaw.«河北省».«保定市».«条文补录1701»
@@ -199,6 +201,8 @@ import LocalLaw.«河北省».«唐山市».«条文补录13701»
 import LocalLaw.«河北省».«唐山市».«条文补录13801»
 import LocalLaw.«河北省».«唐山市».«条文补录13901»
 import LocalLaw.«河北省».«唐山市».«条文补录1401»
+import LocalLaw.«河北省».«唐山市».«条文补录14201»
+import LocalLaw.«河北省».«唐山市».«条文补录14202»
 import LocalLaw.«河北省».«唐山市».«条文补录1501»
 import LocalLaw.«河北省».«唐山市».«条文补录1601»
 import LocalLaw.«河北省».«唐山市».«条文补录1701»
@@ -310,6 +314,8 @@ import LocalLaw.«河北省».«廊坊市».«条文补录13201»
 import LocalLaw.«河北省».«廊坊市».«条文补录13801»
 import LocalLaw.«河北省».«廊坊市».«条文补录13901»
 import LocalLaw.«河北省».«廊坊市».«条文补录1401»
+import LocalLaw.«河北省».«廊坊市».«条文补录14201»
+import LocalLaw.«河北省».«廊坊市».«条文补录14202»
 import LocalLaw.«河北省».«廊坊市».«条文补录1501»
 import LocalLaw.«河北省».«廊坊市».«条文补录1601»
 import LocalLaw.«河北省».«廊坊市».«条文补录1701»
@@ -403,6 +409,7 @@ import LocalLaw.«河北省».«张家口市».«条文补录13701»
 import LocalLaw.«河北省».«张家口市».«条文补录13801»
 import LocalLaw.«河北省».«张家口市».«条文补录13901»
 import LocalLaw.«河北省».«张家口市».«条文补录1401»
+import LocalLaw.«河北省».«张家口市».«条文补录14201»
 import LocalLaw.«河北省».«张家口市».«条文补录1501»
 import LocalLaw.«河北省».«张家口市».«条文补录1601»
 import LocalLaw.«河北省».«张家口市».«条文补录1701»
@@ -514,6 +521,8 @@ import LocalLaw.«河北省».«承德市».«条文补录13701»
 import LocalLaw.«河北省».«承德市».«条文补录13801»
 import LocalLaw.«河北省».«承德市».«条文补录13901»
 import LocalLaw.«河北省».«承德市».«条文补录1401»
+import LocalLaw.«河北省».«承德市».«条文补录14201»
+import LocalLaw.«河北省».«承德市».«条文补录14202»
 import LocalLaw.«河北省».«承德市».«条文补录1501»
 import LocalLaw.«河北省».«承德市».«条文补录1601»
 import LocalLaw.«河北省».«承德市».«条文补录1701»
@@ -635,6 +644,13 @@ import LocalLaw.«河北省».«本级».«条文补录13701»
 import LocalLaw.«河北省».«本级».«条文补录13801»
 import LocalLaw.«河北省».«本级».«条文补录13901»
 import LocalLaw.«河北省».«本级».«条文补录1401»
+import LocalLaw.«河北省».«本级».«条文补录14201»
+import LocalLaw.«河北省».«本级».«条文补录14202»
+import LocalLaw.«河北省».«本级».«条文补录14203»
+import LocalLaw.«河北省».«本级».«条文补录14204»
+import LocalLaw.«河北省».«本级».«条文补录14205»
+import LocalLaw.«河北省».«本级».«条文补录14206»
+import LocalLaw.«河北省».«本级».«条文补录14207»
 import LocalLaw.«河北省».«本级».«条文补录1501»
 import LocalLaw.«河北省».«本级».«条文补录1601»
 import LocalLaw.«河北省».«本级».«条文补录1701»
@@ -966,6 +982,8 @@ import LocalLaw.«河北省».«沧州市».«条文补录1301»
 import LocalLaw.«河北省».«沧州市».«条文补录13701»
 import LocalLaw.«河北省».«沧州市».«条文补录13901»
 import LocalLaw.«河北省».«沧州市».«条文补录1401»
+import LocalLaw.«河北省».«沧州市».«条文补录14201»
+import LocalLaw.«河北省».«沧州市».«条文补录14202»
 import LocalLaw.«河北省».«沧州市».«条文补录1501»
 import LocalLaw.«河北省».«沧州市».«条文补录1601»
 import LocalLaw.«河北省».«沧州市».«条文补录1701»
@@ -1079,6 +1097,10 @@ import LocalLaw.«河北省».«石家庄市».«条文补录13701»
 import LocalLaw.«河北省».«石家庄市».«条文补录13801»
 import LocalLaw.«河北省».«石家庄市».«条文补录13901»
 import LocalLaw.«河北省».«石家庄市».«条文补录1401»
+import LocalLaw.«河北省».«石家庄市».«条文补录14201»
+import LocalLaw.«河北省».«石家庄市».«条文补录14202»
+import LocalLaw.«河北省».«石家庄市».«条文补录14203»
+import LocalLaw.«河北省».«石家庄市».«条文补录14204»
 import LocalLaw.«河北省».«石家庄市».«条文补录1501»
 import LocalLaw.«河北省».«石家庄市».«条文补录1601»
 import LocalLaw.«河北省».«石家庄市».«条文补录1701»
@@ -1228,6 +1250,8 @@ import LocalLaw.«河北省».«秦皇岛市».«条文补录13701»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录13801»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录13901»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1401»
+import LocalLaw.«河北省».«秦皇岛市».«条文补录14201»
+import LocalLaw.«河北省».«秦皇岛市».«条文补录14202»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1501»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1601»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1701»
@@ -1349,6 +1373,8 @@ import LocalLaw.«河北省».«衡水市».«条文补录13701»
 import LocalLaw.«河北省».«衡水市».«条文补录13801»
 import LocalLaw.«河北省».«衡水市».«条文补录13901»
 import LocalLaw.«河北省».«衡水市».«条文补录1401»
+import LocalLaw.«河北省».«衡水市».«条文补录14201»
+import LocalLaw.«河北省».«衡水市».«条文补录14202»
 import LocalLaw.«河北省».«衡水市».«条文补录1501»
 import LocalLaw.«河北省».«衡水市».«条文补录1601»
 import LocalLaw.«河北省».«衡水市».«条文补录1701»
@@ -1453,6 +1479,8 @@ import LocalLaw.«河北省».«邢台市».«条文补录13701»
 import LocalLaw.«河北省».«邢台市».«条文补录13801»
 import LocalLaw.«河北省».«邢台市».«条文补录13901»
 import LocalLaw.«河北省».«邢台市».«条文补录1401»
+import LocalLaw.«河北省».«邢台市».«条文补录14201»
+import LocalLaw.«河北省».«邢台市».«条文补录14202»
 import LocalLaw.«河北省».«邢台市».«条文补录1501»
 import LocalLaw.«河北省».«邢台市».«条文补录1601»
 import LocalLaw.«河北省».«邢台市».«条文补录1701»
@@ -1574,6 +1602,8 @@ import LocalLaw.«河北省».«邯郸市».«条文补录13701»
 import LocalLaw.«河北省».«邯郸市».«条文补录13801»
 import LocalLaw.«河北省».«邯郸市».«条文补录13901»
 import LocalLaw.«河北省».«邯郸市».«条文补录1401»
+import LocalLaw.«河北省».«邯郸市».«条文补录14201»
+import LocalLaw.«河北省».«邯郸市».«条文补录14202»
 import LocalLaw.«河北省».«邯郸市».«条文补录1501»
 import LocalLaw.«河北省».«邯郸市».«条文补录1601»
 import LocalLaw.«河北省».«邯郸市».«条文补录1701»
