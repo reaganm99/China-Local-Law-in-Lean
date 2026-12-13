@@ -125,8 +125,10 @@ import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会�
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会常务委员会任免国家机关工作人员条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会常务委员会议事规则»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会议事规则»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市全域旅游发展促进条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市养犬管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市城乡规划条例»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市城市管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市塑料购物袋管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市市容环境卫生管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市拉鲁湿地国家级自然保护区管理条例»
@@ -136,6 +138,7 @@ import LocalLaw.«西藏自治区».«拉萨市».«拉萨市机动车停车场�
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市民族团结进步条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市水利工程管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市爱国卫生管理条例»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市绿化条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市网格化服务管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«数值规则»
 import LocalLaw.«西藏自治区».«拉萨市».«施行日期»
@@ -687,6 +690,9 @@ import LocalLaw.«西藏自治区».«本级».«条文补录25401»
 import LocalLaw.«西藏自治区».«本级».«条文补录25501»
 import LocalLaw.«西藏自治区».«本级».«条文补录2601»
 import LocalLaw.«西藏自治区».«本级».«条文补录2701»
+import LocalLaw.«西藏自治区».«本级».«条文补录27201»
+import LocalLaw.«西藏自治区».«本级».«条文补录27401»
+import LocalLaw.«西藏自治区».«本级».«条文补录27501»
 import LocalLaw.«西藏自治区».«本级».«条文补录2801»
 import LocalLaw.«西藏自治区».«本级».«条文补录2901»
 import LocalLaw.«西藏自治区».«本级».«条文补录3001»

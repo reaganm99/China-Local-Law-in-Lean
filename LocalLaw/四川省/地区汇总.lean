@@ -1010,6 +1010,7 @@ import LocalLaw.«四川省».«德阳市».«条文补录9901»
 import LocalLaw.«四川省».«德阳市».«行为规范001»
 import LocalLaw.«四川省».«成都市».«成都市《中华人民共和国河道管理条例》实施办法»
 import LocalLaw.«四川省».«成都市».«成都市《中华人民共和国献血法》实施办法»
+import LocalLaw.«四川省».«成都市».«成都市人民代表大会常务委员会任免国家机关工作人员条例»
 import LocalLaw.«四川省».«成都市».«成都市人民代表大会常务委员会执法检查条例»
 import LocalLaw.«四川省».«成都市».«成都市供水管理条例»
 import LocalLaw.«四川省».«成都市».«成都市公共场所控制吸烟条例»
@@ -1018,7 +1019,10 @@ import LocalLaw.«四川省».«成都市».«成都市养犬管理条例»
 import LocalLaw.«四川省».«成都市».«成都市城乡规划条例»
 import LocalLaw.«四川省».«成都市».«成都市妇女权益保障条例»
 import LocalLaw.«四川省».«成都市».«成都市实施《中华人民共和国集会游行示威法》办法»
+import LocalLaw.«四川省».«成都市».«成都市市容和环境卫生管理条例»
+import LocalLaw.«四川省».«成都市».«成都市建设施工现场管理条例»
 import LocalLaw.«四川省».«成都市».«成都市摩托车管理规定»
+import LocalLaw.«四川省».«成都市».«成都市文明行为促进条例»
 import LocalLaw.«四川省».«成都市».«成都市未成年人安全保护条例»
 import LocalLaw.«四川省».«成都市».«成都市消防条例»
 import LocalLaw.«四川省».«成都市».«成都市烟花爆竹燃放管理规定»
@@ -1158,6 +1162,7 @@ import LocalLaw.«四川省».«成都市».«条文补录2501»
 import LocalLaw.«四川省».«成都市».«条文补录25401»
 import LocalLaw.«四川省».«成都市».«条文补录2601»
 import LocalLaw.«四川省».«成都市».«条文补录2701»
+import LocalLaw.«四川省».«成都市».«条文补录27201»
 import LocalLaw.«四川省».«成都市».«条文补录2801»
 import LocalLaw.«四川省».«成都市».«条文补录2901»
 import LocalLaw.«四川省».«成都市».«条文补录3001»
@@ -1293,6 +1298,7 @@ import LocalLaw.«四川省».«攀枝花市».«条文补录23501»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2401»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2501»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2701»
+import LocalLaw.«四川省».«攀枝花市».«条文补录27201»
 import LocalLaw.«四川省».«攀枝花市».«条文补录3001»
 import LocalLaw.«四川省».«攀枝花市».«条文补录301»
 import LocalLaw.«四川省».«攀枝花市».«条文补录3101»
@@ -1536,6 +1542,10 @@ import LocalLaw.«四川省».«本级».«条文补录25401»
 import LocalLaw.«四川省».«本级».«条文补录25501»
 import LocalLaw.«四川省».«本级».«条文补录2601»
 import LocalLaw.«四川省».«本级».«条文补录2701»
+import LocalLaw.«四川省».«本级».«条文补录27201»
+import LocalLaw.«四川省».«本级».«条文补录27301»
+import LocalLaw.«四川省».«本级».«条文补录27401»
+import LocalLaw.«四川省».«本级».«条文补录27501»
 import LocalLaw.«四川省».«本级».«条文补录2801»
 import LocalLaw.«四川省».«本级».«条文补录2901»
 import LocalLaw.«四川省».«本级».«条文补录3001»
@@ -1818,6 +1828,7 @@ import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录2301»
 import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录2401»
 import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录2501»
 import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录2701»
+import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录27201»
 import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录3001»
 import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录301»
 import LocalLaw.«四川省».«甘孜藏族自治州».«条文补录3101»
@@ -1911,6 +1922,7 @@ import LocalLaw.«四川省».«眉山市».«条文补录23501»
 import LocalLaw.«四川省».«眉山市».«条文补录2401»
 import LocalLaw.«四川省».«眉山市».«条文补录2501»
 import LocalLaw.«四川省».«眉山市».«条文补录2701»
+import LocalLaw.«四川省».«眉山市».«条文补录27201»
 import LocalLaw.«四川省».«眉山市».«条文补录2801»
 import LocalLaw.«四川省».«眉山市».«条文补录2901»
 import LocalLaw.«四川省».«眉山市».«条文补录3001»
@@ -2610,6 +2622,7 @@ import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录2501
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录25201»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录25301»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录2701»
+import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录27201»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录2801»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录3101»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录3201»

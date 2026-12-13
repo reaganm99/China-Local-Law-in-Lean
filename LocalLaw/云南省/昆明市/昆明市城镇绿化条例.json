@@ -1,0 +1,25 @@
+{
+  "title": "昆明市城镇绿化条例",
+  "authority": "昆明市人民代表大会常务委员会",
+  "version": "索引公布日 2026-09-30，施行日 2026-09-30",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13d22b5222a1c",
+  "total": 47,
+  "articles": [
+    {
+      "number": 8,
+      "part": "植树月",
+      "rule": "每年一月和六月为植树月。",
+      "claim": "一月和六月均符合植树月判定。",
+      "theorem": "LocalLaw.«云南省».«昆明市».«昆明市城镇绿化条例».januaryAndJuneArePlantingMonths",
+      "text": "第八条　每年的一月和六月为植树月。"
+    },
+    {
+      "number": 20,
+      "part": "苗木产业发展",
+      "rule": "以满足城镇绿化建设需要为目的，鼓励和扶持单位和个人发展苗木产业。",
+      "claim": "个人发展苗木产业属于鼓励扶持范围。",
+      "theorem": "LocalLaw.«云南省».«昆明市».«昆明市城镇绿化条例».individualNurseryDevelopmentIsSupported",
+      "text": "第二十条　鼓励、扶持单位和个人发展苗木产业，以满足城镇绿化建设的需要。"
+    }
+  ]
+}

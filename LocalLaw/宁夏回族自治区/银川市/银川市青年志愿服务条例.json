@@ -1,0 +1,25 @@
+{
+  "title": "银川市青年志愿服务条例",
+  "authority": "银川市人民代表大会常务委员会",
+  "version": "施行日 2004-11-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825cb976839",
+  "total": 30,
+  "articles": [
+    {
+      "number": 19,
+      "part": "志愿服务重点对象",
+      "rule": "残疾人、老年人、优抚对象以及其他有特殊困难且需要帮助的社会成员属于重点对象。",
+      "claim": "其他社会成员同时存在特殊困难和帮助需要时，属于重点对象。",
+      "theorem": "LocalLaw.«宁夏回族自治区».«银川市».«银川市青年志愿服务条例».specialDifficultyAndNeedQualifyForPriority",
+      "text": "第十九条　志愿服务的重点对象是残疾人、老年人、优抚对象和其他有特殊困难需要帮助的社会成员。"
+    },
+    {
+      "number": 30,
+      "part": "施行日期",
+      "rule": "条例自2004年11月1日起实行。以年月日编码比较该条所载时间边界。",
+      "claim": "2004年11月1日达到条文所定的起始日期。",
+      "theorem": "LocalLaw.«宁夏回族自治区».«银川市».«银川市青年志愿服务条例».volunteerRegulationStartsOnNovemberFirst",
+      "text": "第三十条　条例自2004年11月1日起实行。"
+    }
+  ]
+}

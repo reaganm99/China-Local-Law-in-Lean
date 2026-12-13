@@ -21,6 +21,7 @@ import LocalLaw.«吉林省».«吉林市».«吉林市无规定动物疫病区�
 import LocalLaw.«吉林省».«吉林市».«吉林市档案管理条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市森林资源管理条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市殡葬管理条例»
+import LocalLaw.«吉林省».«吉林市».«吉林市民办教育促进条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市气象灾害防御条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市水土保持条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市河道管理条例»
@@ -30,6 +31,7 @@ import LocalLaw.«吉林省».«吉林市».«吉林市爱国卫生工作条例�
 import LocalLaw.«吉林省».«吉林市».«吉林市物业管理条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市电梯安全管理条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市科学技术协会条例»
+import LocalLaw.«吉林省».«吉林市».«吉林市科学技术进步条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市绿化管理条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市防洪条例»
 import LocalLaw.«吉林省».«吉林市».«吉林市餐厨垃圾管理条例»
@@ -417,6 +419,9 @@ import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录2101»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录2201»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录23601»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录2401»
+import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录27101»
+import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录27201»
+import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录27501»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录301»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录3101»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录3701»
@@ -597,6 +602,11 @@ import LocalLaw.«吉林省».«本级».«条文补录25401»
 import LocalLaw.«吉林省».«本级».«条文补录25501»
 import LocalLaw.«吉林省».«本级».«条文补录2601»
 import LocalLaw.«吉林省».«本级».«条文补录2701»
+import LocalLaw.«吉林省».«本级».«条文补录27101»
+import LocalLaw.«吉林省».«本级».«条文补录27201»
+import LocalLaw.«吉林省».«本级».«条文补录27301»
+import LocalLaw.«吉林省».«本级».«条文补录27401»
+import LocalLaw.«吉林省».«本级».«条文补录27501»
 import LocalLaw.«吉林省».«本级».«条文补录2801»
 import LocalLaw.«吉林省».«本级».«条文补录2901»
 import LocalLaw.«吉林省».«本级».«条文补录3001»
@@ -747,6 +757,7 @@ import LocalLaw.«吉林省».«松原市».«条文补录2401»
 import LocalLaw.«吉林省».«松原市».«条文补录2501»
 import LocalLaw.«吉林省».«松原市».«条文补录25301»
 import LocalLaw.«吉林省».«松原市».«条文补录2701»
+import LocalLaw.«吉林省».«松原市».«条文补录27201»
 import LocalLaw.«吉林省».«松原市».«条文补录2801»
 import LocalLaw.«吉林省».«松原市».«条文补录2901»
 import LocalLaw.«吉林省».«松原市».«条文补录3001»
@@ -1117,6 +1128,7 @@ import LocalLaw.«吉林省».«辽源市».«条文补录23601»
 import LocalLaw.«吉林省».«辽源市».«条文补录23701»
 import LocalLaw.«吉林省».«辽源市».«条文补录2501»
 import LocalLaw.«吉林省».«辽源市».«条文补录2701»
+import LocalLaw.«吉林省».«辽源市».«条文补录27201»
 import LocalLaw.«吉林省».«辽源市».«条文补录2801»
 import LocalLaw.«吉林省».«辽源市».«条文补录3001»
 import LocalLaw.«吉林省».«辽源市».«条文补录301»
@@ -1259,6 +1271,8 @@ import LocalLaw.«吉林省».«通化市».«条文补录2401»
 import LocalLaw.«吉林省».«通化市».«条文补录2501»
 import LocalLaw.«吉林省».«通化市».«条文补录2601»
 import LocalLaw.«吉林省».«通化市».«条文补录2701»
+import LocalLaw.«吉林省».«通化市».«条文补录27201»
+import LocalLaw.«吉林省».«通化市».«条文补录27501»
 import LocalLaw.«吉林省».«通化市».«条文补录2801»
 import LocalLaw.«吉林省».«通化市».«条文补录2901»
 import LocalLaw.«吉林省».«通化市».«条文补录3001»
@@ -1468,6 +1482,9 @@ import LocalLaw.«吉林省».«长春市».«条文补录25301»
 import LocalLaw.«吉林省».«长春市».«条文补录25501»
 import LocalLaw.«吉林省».«长春市».«条文补录2601»
 import LocalLaw.«吉林省».«长春市».«条文补录2701»
+import LocalLaw.«吉林省».«长春市».«条文补录27101»
+import LocalLaw.«吉林省».«长春市».«条文补录27201»
+import LocalLaw.«吉林省».«长春市».«条文补录27401»
 import LocalLaw.«吉林省».«长春市».«条文补录2801»
 import LocalLaw.«吉林省».«长春市».«条文补录2901»
 import LocalLaw.«吉林省».«长春市».«条文补录3001»
@@ -1573,9 +1590,13 @@ import LocalLaw.«吉林省».«长春市».«长春市无规定动物疫病区�
 import LocalLaw.«吉林省».«长春市».«长春市档案安全保护条例»
 import LocalLaw.«吉林省».«长春市».«长春市档案征集条例»
 import LocalLaw.«吉林省».«长春市».«长春市森林资源管理条例»
+import LocalLaw.«吉林省».«长春市».«长春市残疾人保障若干规定»
 import LocalLaw.«吉林省».«长春市».«长春市水土保持条例»
 import LocalLaw.«吉林省».«长春市».«长春市燃放烟花爆竹安全管理条例»
+import LocalLaw.«吉林省».«长春市».«长春市社会急救医疗管理条例»
 import LocalLaw.«吉林省».«长春市».«长春市社会科学优秀成果奖励条例»
+import LocalLaw.«吉林省».«长春市».«长春市精神卫生条例»
 import LocalLaw.«吉林省».«长春市».«长春市街道办事处工作条例»
 import LocalLaw.«吉林省».«长春市».«长春市陆生野生动物保护条例»
 import LocalLaw.«吉林省».«长春市».«长春市预算审查监督条例»
+import LocalLaw.«吉林省».«长春市».«长春汽车经济技术开发区条例»

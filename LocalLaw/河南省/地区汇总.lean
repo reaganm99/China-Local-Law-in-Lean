@@ -391,6 +391,7 @@ import LocalLaw.«河南省».«周口市».«条文补录2301»
 import LocalLaw.«河南省».«周口市».«条文补录2401»
 import LocalLaw.«河南省».«周口市».«条文补录2501»
 import LocalLaw.«河南省».«周口市».«条文补录2701»
+import LocalLaw.«河南省».«周口市».«条文补录27201»
 import LocalLaw.«河南省».«周口市».«条文补录2801»
 import LocalLaw.«河南省».«周口市».«条文补录3001»
 import LocalLaw.«河南省».«周口市».«条文补录301»
@@ -632,6 +633,7 @@ import LocalLaw.«河南省».«安阳市».«条文补录2401»
 import LocalLaw.«河南省».«安阳市».«条文补录2501»
 import LocalLaw.«河南省».«安阳市».«条文补录2601»
 import LocalLaw.«河南省».«安阳市».«条文补录2701»
+import LocalLaw.«河南省».«安阳市».«条文补录27501»
 import LocalLaw.«河南省».«安阳市».«条文补录2801»
 import LocalLaw.«河南省».«安阳市».«条文补录3001»
 import LocalLaw.«河南省».«安阳市».«条文补录301»
@@ -752,6 +754,7 @@ import LocalLaw.«河南省».«平顶山市».«条文补录2301»
 import LocalLaw.«河南省».«平顶山市».«条文补录23601»
 import LocalLaw.«河南省».«平顶山市».«条文补录2501»
 import LocalLaw.«河南省».«平顶山市».«条文补录2701»
+import LocalLaw.«河南省».«平顶山市».«条文补录27501»
 import LocalLaw.«河南省».«平顶山市».«条文补录2801»
 import LocalLaw.«河南省».«平顶山市».«条文补录2901»
 import LocalLaw.«河南省».«平顶山市».«条文补录3001»
@@ -1231,6 +1234,11 @@ import LocalLaw.«河南省».«本级».«条文补录25401»
 import LocalLaw.«河南省».«本级».«条文补录25501»
 import LocalLaw.«河南省».«本级».«条文补录2601»
 import LocalLaw.«河南省».«本级».«条文补录2701»
+import LocalLaw.«河南省».«本级».«条文补录27101»
+import LocalLaw.«河南省».«本级».«条文补录27201»
+import LocalLaw.«河南省».«本级».«条文补录27301»
+import LocalLaw.«河南省».«本级».«条文补录27401»
+import LocalLaw.«河南省».«本级».«条文补录27501»
 import LocalLaw.«河南省».«本级».«条文补录2801»
 import LocalLaw.«河南省».«本级».«条文补录2901»
 import LocalLaw.«河南省».«本级».«条文补录3001»
@@ -1525,6 +1533,8 @@ import LocalLaw.«河南省».«洛阳市».«洛阳市企业职工民主权利�
 import LocalLaw.«河南省».«洛阳市».«洛阳市住宅物业管理条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市保护和奖励维护社会治安见义勇为人员条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市停车管理条例»
+import LocalLaw.«河南省».«洛阳市».«洛阳市关林保护条例»
+import LocalLaw.«河南省».«洛阳市».«洛阳市养犬管理条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市历史文化名城保护条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市城市中小学校幼儿园规划建设管理条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市城市河渠管理条例»
@@ -1537,9 +1547,11 @@ import LocalLaw.«河南省».«洛阳市».«洛阳市汉魏故城保护条例�
 import LocalLaw.«河南省».«洛阳市».«洛阳市燃气管理条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市矿产资源管理办法»
 import LocalLaw.«河南省».«洛阳市».«洛阳市社会团体登记管理办法»
+import LocalLaw.«河南省».«洛阳市».«洛阳市科学技术进步条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市道路交通安全条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市邙山陵墓群保护条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市隋唐洛阳城遗址保护条例»
+import LocalLaw.«河南省».«洛阳市».«洛阳市集中供热条例»
 import LocalLaw.«河南省».«洛阳市».«洛阳市集会游行示威若干规定»
 import LocalLaw.«河南省».«洛阳市».«洛阳市龙门石窟保护管理条例»
 import LocalLaw.«河南省».«洛阳市».«行为规范001»
@@ -2162,6 +2174,7 @@ import LocalLaw.«河南省».«郑州市».«条文补录24101»
 import LocalLaw.«河南省».«郑州市».«条文补录2501»
 import LocalLaw.«河南省».«郑州市».«条文补录2601»
 import LocalLaw.«河南省».«郑州市».«条文补录2701»
+import LocalLaw.«河南省».«郑州市».«条文补录27201»
 import LocalLaw.«河南省».«郑州市».«条文补录2801»
 import LocalLaw.«河南省».«郑州市».«条文补录2901»
 import LocalLaw.«河南省».«郑州市».«条文补录3001»
@@ -2244,13 +2257,17 @@ import LocalLaw.«河南省».«郑州市».«郑州市医疗卫生设施规划�
 import LocalLaw.«河南省».«郑州市».«郑州市古树名木及古树后备资源保护条例»
 import LocalLaw.«河南省».«郑州市».«郑州市城市中小学校幼儿园规划建设管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市城市公有房屋管理条例»
+import LocalLaw.«河南省».«郑州市».«郑州市城市养犬管理条例»
+import LocalLaw.«河南省».«郑州市».«郑州市城市房地产市场管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市城市道路交通安全管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市实施《中华人民共和国工会法》办法»
 import LocalLaw.«河南省».«郑州市».«郑州市嵩山历史建筑群保护管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市教育督导条例»
 import LocalLaw.«河南省».«郑州市».«郑州市物业管理条例»
+import LocalLaw.«河南省».«郑州市».«郑州市确定土地权属条例»
 import LocalLaw.«河南省».«郑州市».«郑州市社会急救医疗条例»
 import LocalLaw.«河南省».«郑州市».«郑州市科学技术投入条例»
+import LocalLaw.«河南省».«郑州市».«郑州市科学技术普及条例»
 import LocalLaw.«河南省».«郑州市».«郑州市轨道交通条例»
 import LocalLaw.«河南省».«郑州市».«郑州市郑韩故城遗址保护条例»
 import LocalLaw.«河南省».«郑州市».«郑州市集会游行示威规定»
@@ -2440,6 +2457,7 @@ import LocalLaw.«河南省».«鹤壁市».«条文补录2401»
 import LocalLaw.«河南省».«鹤壁市».«条文补录2501»
 import LocalLaw.«河南省».«鹤壁市».«条文补录2601»
 import LocalLaw.«河南省».«鹤壁市».«条文补录2701»
+import LocalLaw.«河南省».«鹤壁市».«条文补录27201»
 import LocalLaw.«河南省».«鹤壁市».«条文补录2801»
 import LocalLaw.«河南省».«鹤壁市».«条文补录2901»
 import LocalLaw.«河南省».«鹤壁市».«条文补录3001»

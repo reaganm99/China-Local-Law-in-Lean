@@ -1,0 +1,17 @@
+{
+  "title": "贵阳市建设工程抗震管理办法",
+  "authority": "贵阳市人民代表大会常务委员会",
+  "version": "索引公布日 2021-06-07，施行日 2021-06-07",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d377cf7178",
+  "total": 31,
+  "articles": [
+    {
+      "number": 6,
+      "part": "抗震管理与抗震设防工程经费归集",
+      "rule": "管理工作经费列入同级财政预算，设防工程投资经费纳入工程总概算",
+      "claim": "两类经费有各自的归集科目",
+      "theorem": "LocalLaw.«贵州省».«贵阳市».«贵阳市建设工程抗震管理办法».seismicBudgetDependsOnExpenseKind",
+      "text": "第六条　建设工程抗震管理所需工作经费列入本级财政预算，抗震设防工程投资所需经费纳入工程总概算。"
+    }
+  ]
+}

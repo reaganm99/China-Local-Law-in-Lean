@@ -2,7 +2,7 @@
 
 [返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **66 件**。其中 66 件合计 **2,842 条**，0 件条数待核。已开始 66 件，含 2642 条规则和 64 条施行日。
+候选 **66 件**。其中 66 件合计 **2,842 条**，0 件条数待核。已开始 66 件，含 2676 条规则和 64 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -1237,6 +1237,151 @@ example : leasedHousingRepairProcedure true true false true = false := by decide
 
 </details>
 
+### [郑州市城市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017ed8b0dadb503c)
+
+索引公布日 2022-01-01，施行日 2022-01-01。
+
+> 第八条　养犬实行强制免疫制度。单位和个人养犬，应当按有关规定定期到依法设立的动物防疫机构对犬只进行检疫、防疫，办理免疫证明。
+> 禁止冒用、涂改、伪造、转让、买卖免疫证明。
+
+[第 8 条 · 免疫证明管理 · 查看 Lean 形式化](郑州市城市养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 免疫证明管理。禁止冒用、涂改、伪造、转让或买卖免疫证明。 -/
+def dogCertificateMisuseApplies (impersonated altered forged transferred traded : Bool) : Bool :=
+  impersonated || altered || forged || transferred || traded
+
+theorem dogCertificateMisuse (impersonated altered forged traded : Bool) : dogCertificateMisuseApplies impersonated altered forged true traded = true := by
+  simp [dogCertificateMisuseApplies]
+
+example : dogCertificateMisuseApplies false false true false false = true := by decide
+example : dogCertificateMisuseApplies false false false false false = false := by decide
+```
+
+</details>
+
+> 第二十条　养犬单位或者个人，发现所养犬只有狂犬病征兆时，应当立即将犬只送至动物防疫机构留验观察，严禁丢弃。动物防疫机构对确认为狂犬病的犬只，应当立即捕杀，并对犬尸作无害化处理。留验观察和对犬尸作无害化处理的费用，由养犬人承担。
+
+[第 20 条 · 养犬人的费用承担 · 查看 Lean 形式化](郑州市城市养犬管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养犬人的费用承担。留验观察和无害化处理费用由养犬人承担。 -/
+def dogOwnerCostLiabilityApplies (inspectionCost disposalCost : Bool) : Bool :=
+  inspectionCost || disposalCost
+
+theorem dogOwnerCostLiability (disposal : Bool) : dogOwnerCostLiabilityApplies true disposal = true := by
+  simp [dogOwnerCostLiabilityApplies]
+
+example : dogOwnerCostLiabilityApplies false true = true := by decide
+example : dogOwnerCostLiabilityApplies false false = false := by decide
+```
+
+</details>
+
+> 第二十五条　冒用、涂改、伪造、转让、买卖养犬证、犬只标识或者免疫证明的，由城市管理行政执法部门处以二千元罚款，有违法所得的，没收违法所得。
+
+[第 25 条 · 养犬凭证违法行为的罚款和没收 · 查看 Lean 形式化](郑州市城市养犬管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养犬凭证违法行为的罚款和没收。冒用、涂改、伪造、转让或买卖指定凭证或标识，由城管行政执法部门处二千元罚款，有违法所得时没收。 -/
+def dogDocumentProceedsForfeitureApplies (listedViolation illegalProceeds : Bool) : Bool :=
+  listedViolation && illegalProceeds
+
+theorem dogDocumentProceedsForfeiture (violation : Bool) : dogDocumentProceedsForfeitureApplies violation false = false := by
+  simp [dogDocumentProceedsForfeitureApplies]
+
+example : dogDocumentProceedsForfeitureApplies true true = true := by decide
+example : dogDocumentProceedsForfeitureApplies true false = false := by decide
+
+def dogDocumentFine (listedViolation : Bool) : Nat :=
+  if listedViolation then 2000 else 0
+
+example : dogDocumentFine true = 2000 := by decide
+example : dogDocumentFine false = 0 := by decide
+```
+
+</details>
+
+### [郑州市城市房地产市场管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284d8b470c45)
+
+索引公布日 2010-12-20。
+
+> 第八条　土地使用权转让的，其地上建筑物、其他附着物随之转移。
+> 地上建筑物、其他附着物所有权转让的，其使用范围内的土地使用权随之转让。但地上建筑物、其他附着物作为动产转让的除外。
+
+[第 8 条 · 房地一并转让 · 查看 Lean 形式化](郑州市城市房地产市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 房地一并转让。转让土地使用权时地上物随转；转让地上物所有权时使用范围内土地使用权随转，但作为动产转让时除外。 -/
+def buildingTransferCarriesLandApplies (attachmentOwnershipTransfers asMovable : Bool) : Bool :=
+  attachmentOwnershipTransfers && !asMovable
+
+theorem buildingTransferCarriesLand (transfers : Bool) : buildingTransferCarriesLandApplies transfers true = false := by
+  simp [buildingTransferCarriesLandApplies]
+
+example : buildingTransferCarriesLandApplies true false = true := by decide
+example : buildingTransferCarriesLandApplies true true = false := by decide
+
+def landTransferCarriesAttachments (landUseTransfers hasAttachments : Bool) : Bool :=
+  landUseTransfers && hasAttachments
+```
+
+</details>
+
+> 第十条　转让房产必须持有房屋所有权证，预售商品房必须持有商品房预售许可证。
+
+[第 10 条 · 房产转让和商品房预售的凭证 · 查看 Lean 形式化](郑州市城市房地产市场管理条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 房产转让和商品房预售的凭证。房产转让须持房屋所有权证，商品房预售须持商品房预售许可证。 -/
+def realEstateRequiredDocumentsApplies (transfersProperty presellsCommercialHousing ownershipCertificate presalePermit : Bool) : Bool :=
+  (!transfersProperty || ownershipCertificate) && (!presellsCommercialHousing || presalePermit)
+
+theorem realEstateRequiredDocuments  : realEstateRequiredDocumentsApplies true true true false = false := by
+  simp [realEstateRequiredDocumentsApplies]
+
+example : realEstateRequiredDocumentsApplies true true true true = true := by decide
+example : realEstateRequiredDocumentsApplies true true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　共有的房地产抵押，抵押人应取得其他共有人的书面同意。
+
+[第 25 条 · 共有房地产抵押 · 查看 Lean 形式化](郑州市城市房地产市场管理条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 共有房地产抵押。抵押人须取得其他共有人的书面同意。 -/
+def coownedMortgageConsentApplies (coowned othersWrittenConsent : Bool) : Bool :=
+  !coowned || othersWrittenConsent
+
+theorem coownedMortgageConsent  : coownedMortgageConsentApplies true false = false := by
+  simp [coownedMortgageConsentApplies]
+
+example : coownedMortgageConsentApplies true true = true := by decide
+example : coownedMortgageConsentApplies true false = false := by decide
+```
+
+</details>
+
 ### [郑州市城市道路交通安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ed8c881971f2c)
 
 索引公布日 2022-01-01，施行日 2022-01-01。
@@ -1808,6 +1953,501 @@ example : propertyEmergencyOrganizationComplies true false true true true true =
 
 </details>
 
+### [郑州市确定土地权属条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284884950791)
+
+国家库快照版本 4028abcc612777930161284884950791。
+
+> 第七条　城市市区的土地属国有土地，但经县级以上人民政府依照法律、法规及国家有关规定划定或确认为农民集体所有的土地除外。
+
+[第 7 条 · 市区土地所有权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市区土地所有权。市区土地原则上属国有，依法划定或确认为集体所有者除外。 -/
+def urbanCollectiveExceptionApplies (urban recognizedCollective : Bool) : Bool :=
+  urban && !recognizedCollective
+
+theorem urbanCollectiveException  : urbanCollectiveExceptionApplies true true = false := by
+  simp [urbanCollectiveExceptionApplies]
+
+example : urbanCollectiveExceptionApplies true false = true := by decide
+example : urbanCollectiveExceptionApplies true true = false := by decide
+```
+
+</details>
+
+> 第八条　土地改革时未分配给农民、没有发给农民所有权证的土地，包括耕地、林地、荒山、沙地、水面、滩涂等属国有土地。
+
+[第 8 条 · 土地改革时未分配土地的所有权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 土地改革时未分配土地的所有权。未分配且未发给农民所有权证的土地属国有。 -/
+def unallocatedReformLandApplies (distributed issuedCertificate : Bool) : Bool :=
+  !distributed && !issuedCertificate
+
+theorem unallocatedReformLand  : unallocatedReformLandApplies true false = false := by
+  simp [unallocatedReformLandApplies]
+
+example : unallocatedReformLandApplies false false = true := by decide
+example : unallocatedReformLandApplies true false = false := by decide
+```
+
+</details>
+
+> 第九条　农村和城市郊区中国家依法接收、没收、代管、征收、征购、收归国家所有的土地及房产占地属国有土地。
+
+[第 9 条 · 农村或市郊土地及房产占地的所有权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村或市郊土地及房产占地的所有权。农村、市郊土地或房产占地经条列方式依法归国家时，属国有。 -/
+def ruralStateLandApplies (ruralOrSuburban acquiredByListedLegalMeans : Bool) : Bool :=
+  ruralOrSuburban && acquiredByListedLegalMeans
+
+theorem ruralStateLand  : ruralStateLandApplies false true = false := by
+  simp [ruralStateLandApplies]
+
+example : ruralStateLandApplies true true = true := by decide
+example : ruralStateLandApplies false true = false := by decide
+```
+
+</details>
+
+> 第十条　经县级以上人民政府批准已征收的农民集体所有的土地属国有土地。
+
+[第 10 条 · 已经征收的原集体所有土地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已经征收的原集体所有土地。县级以上政府批准且已完成征收的原集体土地属国有。 -/
+def completedCollectiveExpropriationApplies (collective approved completed : Bool) : Bool :=
+  collective && approved && completed
+
+theorem completedCollectiveExpropriation (collective approved : Bool) : completedCollectiveExpropriationApplies collective approved false = false := by
+  simp [completedCollectiveExpropriationApplies]
+
+example : completedCollectiveExpropriationApplies true true true = true := by decide
+example : completedCollectiveExpropriationApplies true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　农民集体整建制被撤销，其人口全部转为非农业户口的，该农民集体所有的土地属国有土地。
+> 城市非农业户口居民的私房占用城市市区的土地属国有土地。
+
+[第 11 条 · 集体建制撤销和市区私房占地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集体建制撤销和市区私房占地。集体建制撤销且人口全部转为非农业户口时，原集体土地属国有；城市非农业户口居民的市区私房占地属国有。 -/
+def urbanPrivateHouseLandApplies (collectiveLand collectiveDissolved allConverted urbanPrivateHouse urbanNonAgriculturalResident : Bool) : Bool :=
+  (collectiveLand && collectiveDissolved && allConverted) || (urbanPrivateHouse && urbanNonAgriculturalResident)
+
+theorem urbanPrivateHouseLand (collectiveLand collectiveDissolved allConverted : Bool) : urbanPrivateHouseLandApplies collectiveLand collectiveDissolved allConverted true true = true := by
+  simp [urbanPrivateHouseLandApplies]
+
+example : urbanPrivateHouseLandApplies true true true false false = true := by decide
+example : urbanPrivateHouseLandApplies true true false false false = false := by decide
+```
+
+</details>
+
+> 第十二条　全民所有制单位、城镇集体所有制单位同农民集体经济组织兴办联营企业，经县级以上人民政府批准使用集体所有的土地，按国家建设征收土地的规定实行征收的，确认为国有土地。
+
+[第 12 条 · 特定联营企业占用集体土地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特定联营企业占用集体土地。符合单位组合、经县级以上政府批准用地并按国家建设规定征收的，确认为国有。 -/
+def jointEnterpriseStateLandApplies (qualifyingJointEnterprise approvedCollectiveUse acquiredUnderStateConstructionRules : Bool) : Bool :=
+  qualifyingJointEnterprise && approvedCollectiveUse && acquiredUnderStateConstructionRules
+
+theorem jointEnterpriseStateLand (enterprise approval : Bool) : jointEnterpriseStateLandApplies enterprise approval false = false := by
+  simp [jointEnterpriseStateLandApplies]
+
+example : jointEnterpriseStateLandApplies true true true = true := by decide
+example : jointEnterpriseStateLandApplies true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　县级以上人民政府主管部门直接管理的公路用地和水利设施用地，属国有土地。
+> 铁路用地及其留用地，属国有土地。
+> 国有电力、通讯设施用地属国家所有。但国有电力、通讯杆塔占用农民集体所有的土地，未办理征收手续的，土地仍属农民集体所有。
+
+[第 18 条 · 公路、水利、铁路、电力和通讯用地所有权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L96)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公路、水利、铁路、电力和通讯用地所有权。主管部门直接管理的公路水利用地及铁路用地和留用地属国有。国有电力通讯设施用地亦属国有，未经征收的集体土地杆塔占地除外。 -/
+def publicInfrastructureStateLandApplies (directRoadOrWater railwayOrReserve statePowerOrTelecom towerOnCollective completedAcquisition : Bool) : Bool :=
+  directRoadOrWater || railwayOrReserve || (statePowerOrTelecom && (!towerOnCollective || completedAcquisition))
+
+theorem publicInfrastructureStateLand  : publicInfrastructureStateLandApplies false false true true false = false := by
+  simp [publicInfrastructureStateLandApplies]
+
+example : publicInfrastructureStateLandApplies false true false false false = true := by decide
+example : publicInfrastructureStateLandApplies false false true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　军队使用的土地，除借用农民集体所有的土地外，属国有土地。
+
+[第 19 条 · 借用农民集体土地的所有权例外 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 借用农民集体土地的所有权例外。属于农民集体且以借用方式使用的土地，适用本条的例外。 -/
+def article19StateOwnershipApplies (coveredUse borrowedFromFarmerCollective : Bool) : Bool :=
+  coveredUse && !borrowedFromFarmerCollective
+
+theorem borrowedCollectiveLandExcludedFromStateClassification (coveredUse : Bool) :
+    article19StateOwnershipApplies coveredUse true = false := by
+  simp [article19StateOwnershipApplies]
+
+example : article19StateOwnershipApplies true false = true := by decide
+example : article19StateOwnershipApplies true true = false := by decide
+```
+
+</details>
+
+> 第二十条　全民所有制单位经营管理的农牧场、林场（含园林场和园艺场）、渔场、劳改场、劳教场使用的土地，属国有土地。
+
+[第 20 条 · 列举场所用地的所有权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L127)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列举场所用地的所有权。全民所有制单位经营管理条列场所的用地属国有。 -/
+def stateManagedSiteLandApplies (listedSite stateUnitManages : Bool) : Bool :=
+  listedSite && stateUnitManages
+
+theorem stateManagedSiteLand (site : Bool) : stateManagedSiteLandApplies site false = false := by
+  simp [stateManagedSiteLandApplies]
+
+example : stateManagedSiteLandApplies true true = true := by decide
+example : stateManagedSiteLandApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　土地使用权确认给直接合法使用土地的单位或个人。直接使用土地的单位不具备法人资格的，土地使用权确认给具备法人资格的上级单位。
+
+[第 24 条 · 确认土地使用权给直接使用者 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L141)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 确认土地使用权给直接使用者。直接合法使用者原则上取得确认，无法人资格的直接使用单位转由具备法人资格的上级单位取得。 -/
+def lawfulDirectLandUserApplies (lawfulDirectUse individual userIsLegalPerson superiorIsLegalPerson : Bool) : Bool :=
+  lawfulDirectUse && (individual || userIsLegalPerson || superiorIsLegalPerson)
+
+theorem lawfulDirectLandUser (lawful : Bool) : lawfulDirectLandUserApplies lawful false false false = false := by
+  simp [lawfulDirectLandUserApplies]
+
+example : lawfulDirectLandUserApplies true false false true = true := by decide
+example : lawfulDirectLandUserApplies true false false false = false := by decide
+
+def landUseConfirmsToSuperior (lawful directUserIsUnit directUnitIsLegalPerson superiorIsLegalPerson : Bool) : Bool :=
+  lawful && directUserIsUnit && !directUnitIsLegalPerson && superiorIsLegalPerson
+
+def landUseConfirmsToDirectUser (lawful individual legalEntity : Bool) : Bool :=
+  lawful && (individual || legalEntity)
+```
+
+</details>
+
+> 第二十五条　由产权所有者合法使用和管理地上建筑物、构筑物所占用土地及其附属用地，其土地使用权确认给产权所有者。
+> 房产管理部门的直管公房占地及其附属用地，土地使用权确认给市或县（市）房产管理部门，但座落在机关、企事业单位院内并被该单位合法使用的直管公房占地，不属房产管理部门征用的，土地使用权确认给现使用单位。
+
+[第 25 条 · 建筑物及直管公房土地使用权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L161)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建筑物及直管公房土地使用权。正当使用管理的产权人取得建筑物占地及附属用地使用权；直管公房通常确认给房管部门，院内由所属单位合法使用且未被房管部门征用的公房占地确认给该单位。 -/
+def publicHousingOccupierApplies (directlyManaged insideInstitution lawfulUse acquiredByHousingAuthority : Bool) : Bool :=
+  directlyManaged && insideInstitution && lawfulUse && !acquiredByHousingAuthority
+
+theorem publicHousingOccupier (managed inside lawful : Bool) : publicHousingOccupierApplies managed inside lawful true = false := by
+  simp [publicHousingOccupierApplies]
+
+example : publicHousingOccupierApplies true true true false = true := by decide
+example : publicHousingOccupierApplies true true true true = false := by decide
+
+def housingAuthorityLandUse (managed inside lawful acquired : Bool) : Bool :=
+  managed && !publicHousingOccupierApplies managed inside lawful acquired
+
+def buildingOwnerLandUse (owns lawfullyUsesAndManages : Bool) : Bool :=
+  owns && lawfullyUsesAndManages
+```
+
+</details>
+
+> 第二十六条　在机关、企事业单位所使用的土地范围内设置的其他行政管理单位和服务性单位其使用的土地符合批准用途，并对地上建筑物拥有产权的，土地使用权确认给现使用单位。
+> 经批准建造的公用设施占用其他单位的土地，其土地使用权确认给该设施管理部门。
+
+[第 26 条 · 其他行政与服务单位及公共设施用地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L182)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他行政与服务单位及公共设施用地。院内设置的行政或服务单位符合批准用途并拥有建筑物产权时确认给现用单位；经批准建造并占用其他单位土地的公用设施确认给管理部门。 -/
+def approvedPublicFacilityManagerApplies (approvedFacility otherUnitLand : Bool) : Bool :=
+  approvedFacility && otherUnitLand
+
+theorem approvedPublicFacilityManager  : approvedPublicFacilityManagerApplies true true = true := by
+  simp [approvedPublicFacilityManagerApplies]
+
+example : approvedPublicFacilityManagerApplies true true = true := by decide
+example : approvedPublicFacilityManagerApplies false true = false := by decide
+
+def embeddedUnitLandUse (listedUnit withinHostLand approvedUse ownsBuilding : Bool) : Bool :=
+  listedUnit && withinHostLand && approvedUse && ownsBuilding
+```
+
+</details>
+
+> 第二十八条　两个以上单位或者个人共有一幢建筑物的，同一建筑群体内的建筑物产权分属两个以上单位或个人所有的，凡能够划清各自使用的土地范围的，分别确认土地使用权；无法划分使用范围的土地和公共用地，可确认土地共有使用权。
+
+[第 28 条 · 多主体产权的建筑物用地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L200)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 多主体产权的建筑物用地。可分清范围的土地分别确认使用权，范围不可划分或属于公共用地的可确认共有使用权。 -/
+def sharedBuildingLandUseApplies (multiOwner divisible commonLand : Bool) : Bool :=
+  multiOwner && (!divisible || commonLand)
+
+theorem sharedBuildingLandUse  : sharedBuildingLandUseApplies true true true = true := by
+  simp [sharedBuildingLandUseApplies]
+
+example : sharedBuildingLandUseApplies true false false = true := by decide
+example : sharedBuildingLandUseApplies true true false = false := by decide
+
+def separateBuildingLandUse (multiOwner divisible commonLand : Bool) : Bool :=
+  multiOwner && divisible && !commonLand
+```
+
+</details>
+
+> 第二十九条　国家接收、划拨、征用的水利工程、电力工程和公用设施用地，其土地使用权确认给管理单位。
+
+[第 29 条 · 水利、电力工程和公用设施用地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L217)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水利、电力工程和公用设施用地。国家依列举方式取得的三类项目用地确认给管理单位。 -/
+def publicWorksLandManagerApplies (listedProject stateReceivedAllocatedOrRequisitioned : Bool) : Bool :=
+  listedProject && stateReceivedAllocatedOrRequisitioned
+
+theorem publicWorksLandManager (taken : Bool) : publicWorksLandManagerApplies false taken = false := by
+  simp [publicWorksLandManagerApplies]
+
+example : publicWorksLandManagerApplies true true = true := by decide
+example : publicWorksLandManagerApplies false true = false := by decide
+```
+
+</details>
+
+> 第三十条　依法接收、征用、划拨的铁路、公路、机场及其设施用地，土地使用权确认给管理单位。
+
+[第 30 条 · 交通用地及设施土地使用权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L231)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交通用地及设施土地使用权。依法接收、征用或划拨的铁路、公路、机场及设施用地的使用权确认给管理单位。 -/
+def transportLandManagerApplies (listedTransportLand legalListedAcquisition : Bool) : Bool :=
+  listedTransportLand && legalListedAcquisition
+
+theorem transportLandManager (listed : Bool) : transportLandManagerApplies listed false = false := by
+  simp [transportLandManagerApplies]
+
+example : transportLandManagerApplies true true = true := by decide
+example : transportLandManagerApplies true false = false := by decide
+```
+
+</details>
+
+> 第三十一条　军事设施用地，依照接收、征用或划拨手续确认土地使用权，其土地使用权变更的，经上级批准，并报市、县（市）人民政府土地管理部门变更登记，土地使用权确认给现用地者。
+
+[第 31 条 · 土地使用权变更的批准与登记条件 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L245)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 土地使用权变更的批准与登记条件。本条适用范围内的用地发生使用权变更时，经上级批准并报市、县（市）政府土地管理部门办理变更登记，确认给现用地者。 -/
+def article31ChangeConfirmationApplies
+    (coveredLand useRightChanged superiorApproval changeRegistration : Bool) : Bool :=
+  coveredLand && useRightChanged && superiorApproval && changeRegistration
+
+theorem landUseChangeRequiresSuperiorApproval (coveredLand useRightChanged changeRegistration : Bool) :
+    article31ChangeConfirmationApplies coveredLand useRightChanged false changeRegistration = false := by
+  simp [article31ChangeConfirmationApplies]
+
+example : article31ChangeConfirmationApplies true true true true = true := by decide
+example : article31ChangeConfirmationApplies true true true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　国有农牧场、林场（含园林场和园艺场）、渔场和劳改场、劳教场使用管理的国有土地，土地使用权确认给管理单位。
+
+[第 32 条 · 国有场所的用地确认 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L261)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国有场所的用地确认。列举国有场所使用管理的国有土地确认给管理单位。 -/
+def stateSiteLandManagerApplies (listedStateSite usesAndManages stateLand : Bool) : Bool :=
+  listedStateSite && usesAndManages && stateLand
+
+theorem stateSiteLandManager (site manages : Bool) : stateSiteLandManagerApplies site manages false = false := by
+  simp [stateSiteLandManagerApplies]
+
+example : stateSiteLandManagerApplies true true true = true := by decide
+example : stateSiteLandManagerApplies true true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　华侨在城市的房屋，华侨自用或由其亲属、委托代理人使用的房屋，其土地使用权确认给房屋产权人。
+
+[第 34 条 · 华侨城市房屋土地使用权 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L275)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 华侨城市房屋土地使用权。华侨城市房屋由本人、亲属或委托代理人使用的，使用权确认给产权人。 -/
+def overseasHouseOwnerApplies (overseasOwnedUrbanHouse ownUse relativeUse authorizedAgentUse : Bool) : Bool :=
+  overseasOwnedUrbanHouse && (ownUse || relativeUse || authorizedAgentUse)
+
+theorem overseasHouseOwner  : overseasHouseOwnerApplies true false true false = true := by
+  simp [overseasHouseOwnerApplies]
+
+example : overseasHouseOwnerApplies true false false true = true := by decide
+example : overseasHouseOwnerApplies true false false false = false := by decide
+```
+
+</details>
+
+> 第三十五条　由房产管理部门代管的房屋，其土地使用权确认给房产管理部门。代管关系结束后，其使用权相应转移。
+
+[第 35 条 · 房产管理部门代管房屋 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L289)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 房产管理部门代管房屋。代管关系存续时确认给房产管理部门，结束后使用权相应转移。 -/
+def managedHousingTransferApplies (wasManaged managementEnded : Bool) : Bool :=
+  wasManaged && managementEnded
+
+theorem managedHousingTransfer (managed : Bool) : managedHousingTransferApplies managed false = false := by
+  simp [managedHousingTransferApplies]
+
+example : managedHousingTransferApplies true true = true := by decide
+example : managedHousingTransferApplies true false = false := by decide
+
+def housingDepartmentLandUse (wasManaged managementEnded : Bool) : Bool :=
+  wasManaged && !managementEnded
+```
+
+</details>
+
+> 第四十三条　乡（镇）、村在集体所有的土地上修建并管理的道路、水利、电力、通讯等设施用地，分别属于乡（镇）、村农民集体所有。
+
+[第 43 条 · 乡镇村修建并管理的集体设施 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L306)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡镇村修建并管理的集体设施。在集体土地上修建且管理列举设施的乡镇或村农民集体分别享有相应所有权。 -/
+def collectiveFacilityLandApplies (collectiveLand listedFacility builtByTownOrVillage managedByBuilder : Bool) : Bool :=
+  collectiveLand && listedFacility && builtByTownOrVillage && managedByBuilder
+
+theorem collectiveFacilityLand (land facility built : Bool) : collectiveFacilityLandApplies land facility built false = false := by
+  simp [collectiveFacilityLandApplies]
+
+example : collectiveFacilityLandApplies true true true true = true := by decide
+example : collectiveFacilityLandApplies true true true false = false := by decide
+```
+
+</details>
+
+> 第四十六条　全民所有制单位或城市集体所有制单位与农民集体经济组织、农民集体经济组织与农民集体经济组织联办的企事业单位使用的农民集体土地，按照乡（镇）、村建设用地的规定办理的，其集体土地使用权确认给联办企事业单位。
+
+[第 46 条 · 联办企事业单位使用集体土地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L320)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 联办企事业单位使用集体土地。条列单位组合联办的单位使用农民集体土地并按乡镇村建设用地规定办理的，确认给联办单位。 -/
+def jointOrganizationCollectiveLandApplies (listedJointOrganization usesCollectiveLand followedRuralConstructionRules : Bool) : Bool :=
+  listedJointOrganization && usesCollectiveLand && followedRuralConstructionRules
+
+theorem jointOrganizationCollectiveLand (joint usesLand : Bool) : jointOrganizationCollectiveLandApplies joint usesLand false = false := by
+  simp [jointOrganizationCollectiveLandApplies]
+
+example : jointOrganizationCollectiveLandApplies true true true = true := by decide
+example : jointOrganizationCollectiveLandApplies true true false = false := by decide
+```
+
+</details>
+
+> 第五十一条　通过购买、继承、接受馈赠房屋取得宅基地的，使用者符合使用宅基地条件的，确认其集体土地使用权。
+
+[第 51 条 · 因取得房屋而取得宅基地 · 查看 Lean 形式化](郑州市确定土地权属条例.lean#L334)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 因取得房屋而取得宅基地。购买、继承或受赠房屋取得宅基地且符合宅基地使用条件的，确认集体土地使用权。 -/
+def housingAcquisitionHomesteadApplies (obtainedThroughListedHouseTransfer meetsHomesteadConditions : Bool) : Bool :=
+  obtainedThroughListedHouseTransfer && meetsHomesteadConditions
+
+theorem housingAcquisitionHomestead (acquired : Bool) : housingAcquisitionHomesteadApplies acquired false = false := by
+  simp [housingAcquisitionHomesteadApplies]
+
+example : housingAcquisitionHomesteadApplies true true = true := by decide
+example : housingAcquisitionHomesteadApplies true false = false := by decide
+```
+
+</details>
+
 ### [郑州市社会急救医疗条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0ed45f017a5)
 
 索引公布日 2019-01-22，施行日 2019-01-22。
@@ -1913,6 +2553,102 @@ example : ¬ qualifiesForTaxRefund false 200001 := by
 example : ¬ qualifiesForTaxRefund true 199999 := by
   unfold qualifiesForTaxRefund
   decide
+```
+
+</details>
+
+### [郑州市科学技术普及条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612851aade1165)
+
+索引公布日 2010-12-20。
+
+> 第八条　科普工作的对象是全体公民，重点是青少年、农民、工人、国家机关工作人员以及企事业单位管理人员。
+
+[第 8 条 · 科普工作的重点对象 · 查看 Lean 形式化](郑州市科学技术普及条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普工作的重点对象。全体公民是科普对象，青少年、农民、工人、国家机关工作人员和企事业单位管理人员是重点。 -/
+def scienceOutreachPriorityApplies (youth farmer worker governmentStaff organizationManager : Bool) : Bool :=
+  youth || farmer || worker || governmentStaff || organizationManager
+
+theorem scienceOutreachPriority (youth farmer worker staff : Bool) : scienceOutreachPriorityApplies youth farmer worker staff true = true := by
+  simp [scienceOutreachPriorityApplies]
+
+example : scienceOutreachPriorityApplies false true false false false = true := by decide
+example : scienceOutreachPriorityApplies false false false false false = false := by decide
+```
+
+</details>
+
+> 第十五条　大专院校、科研单位应当结合自身特点，组织开展科普活动，有条件的教育科研设施、科研基地、实验室应当有组织地向社会开放。
+
+[第 15 条 · 高校科研单位的科普和开放义务 · 查看 Lean 形式化](郑州市科学技术普及条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高校科研单位的科普和开放义务。高校和科研单位应结合自身特点组织科普，有条件的教育科研设施、基地及实验室应有组织向社会开放。 -/
+def organizedResearchOpeningApplies (listedFacility suitableForOpening : Bool) : Bool :=
+  listedFacility && suitableForOpening
+
+theorem organizedResearchOpening (facility : Bool) : organizedResearchOpeningApplies facility false = false := by
+  simp [organizedResearchOpeningApplies]
+
+example : organizedResearchOpeningApplies true true = true := by decide
+example : organizedResearchOpeningApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　每年11月11日所属的一周为本市"科普活动周"。社会各界应根据"科普活动周"确定的主题开展科普活动。
+
+[第 22 条 · 科普活动周主题义务 · 查看 Lean 形式化](郑州市科学技术普及条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普活动周主题义务。十一月十一日所在周是科普活动周，社会各界应按该周确定的主题开展科普活动。 -/
+-- 日期归属采用当年的周历。核对活动主题时不另加举办日期条件。
+def scienceWeek (calendarWeek : Nat → Nat → Nat) (week : Nat) : Bool :=
+  decide (week = calendarWeek 11 11)
+
+def scienceOutreachWeekThemeApplies (heldActivity followsSelectedTheme : Bool) : Bool :=
+  heldActivity && followsSelectedTheme
+
+theorem scienceOutreachWeekTheme (held follows : Bool) :
+    scienceOutreachWeekThemeApplies held follows = true ↔ held = true ∧ follows = true := by
+  simp [scienceOutreachWeekThemeApplies]
+
+example : scienceWeek (fun m d => if m = 11 ∧ d = 11 then 46 else 45) 46 = true := by decide
+example : scienceWeek (fun _ _ => 46) 45 = false := by decide
+example : scienceOutreachWeekThemeApplies true true = true := by decide
+example : scienceOutreachWeekThemeApplies true false = false := by decide
+example : scienceOutreachWeekThemeApplies false true = false := by decide
+```
+
+</details>
+
+> 第三十二条　科普工作者依法抵制反科学、伪科学，同封建迷信、愚昧落后现象作斗争的行为受法律保护。
+
+[第 32 条 · 科普工作者行为保护 · 查看 Lean 形式化](郑州市科学技术普及条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科普工作者行为保护。科普工作者依法实施所列抵制行为时受到法律保护。 -/
+def lawfulScienceOutreachProtectionApplies (scienceOutreachWorker listedConduct lawful : Bool) : Bool :=
+  scienceOutreachWorker && listedConduct && lawful
+
+theorem lawfulScienceOutreachProtection (worker conduct : Bool) : lawfulScienceOutreachProtectionApplies worker conduct false = false := by
+  simp [lawfulScienceOutreachProtectionApplies]
+
+example : lawfulScienceOutreachProtectionApplies true true true = true := by decide
+example : lawfulScienceOutreachProtectionApplies true true false = false := by decide
 ```
 
 </details>
@@ -2095,18 +2831,22 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [郑州市中医药发展促进条例](原文/郑州市中医药发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b9cce03da359c) | 49 | [1](郑州市中医药发展促进条例.lean#L11) · [2](郑州市中医药发展促进条例.lean#L23) · [3](郑州市中医药发展促进条例.lean#L36) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L176) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L25) · [9](郑州市中医药发展促进条例.lean#L48) · [10](郑州市中医药发展促进条例.lean#L61) · [11](郑州市中医药发展促进条例.lean#L74) · [12](郑州市中医药发展促进条例.lean#L87) · [13](郑州市中医药发展促进条例.lean#L100) · [第 14 条 · 义务](行为规范001.lean#L180) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 16 条 · 义务](行为规范001.lean#L184) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 18 条 · 会同办理](条文补录1201.lean#L39) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 20 条 · 并列两项任务](条文补录1101.lean#L39) · [21](郑州市中医药发展促进条例.lean#L113) · [22](郑州市中医药发展促进条例.lean#L125) · [23](郑州市中医药发展促进条例.lean#L138) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 25 条 · 规定要求核对](条文补录1401.lean#L13) · [第 26 条 · 支持事项](条文补录1501.lean#L40) · [27](郑州市中医药发展促进条例.lean#L152) · [第 28 条 · 加强工作](条文补录1701.lean#L25) · [第 29 条 · 并列两项任务](条文补录1101.lean#L52) · [第 30 条 · 义务](行为规范001.lean#L188) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 32 条 · 义务](行为规范001.lean#L192) · [第 33 条 · 义务](行为规范001.lean#L196) · [第 34 条 · 义务](行为规范001.lean#L200) · [第 35 条 · 义务](行为规范001.lean#L204) · [36](郑州市中医药发展促进条例.lean#L164) · [第 37 条 · 义务](行为规范001.lean#L208) · [第 38 条 · 义务](行为规范001.lean#L212) · [第 39 条 · 并列两项任务](条文补录1101.lean#L65) · [第 40 条 · 义务](行为规范001.lean#L216) · [第 41 条 · 并列两项任务](条文补录1101.lean#L78) · [第 42 条 · 会同办理](条文补录1201.lean#L52) · [第 43 条 · 义务](行为规范001.lean#L220) · [第 44 条 · 阶段义务](条文补录501.lean#L28) · [第 45 条 · 并列三项任务](条文补录1101.lean#L91) · [46](郑州市中医药发展促进条例.lean#L176) · [47](郑州市中医药发展促进条例.lean#L189) · [第 48 条 · 法律法规转致](条文补录1001.lean#L78) · [第 49 条 · 施行日](条文补录001.lean#L67) |
 | [郑州市中小学校学生人身伤害事故预防与处理条例](原文/郑州市中小学校学生人身伤害事故预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ed8ee518d64e2) | 43 | [1](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L65) · [第 3 条 · 直接负责事项](条文补录801.lean#L71) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 5 条 · 两项义务分句核对](条文补录4901.lean#L12) · [6](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L23) · [第 7 条 · 分项义务](条文补录301.lean#L81) · [第 8 条 · 义务](行为规范001.lean#L227) · [9](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L35) · [第 10 条 · 义务](行为规范001.lean#L231) · [第 11 条 · 标准规范核对](条文补录1401.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L235) · [第 13 条 · 义务](行为规范001.lean#L239) · [第 14 条 · 加强工作](条文补录1701.lean#L38) · [第 15 条 · 义务](行为规范001.lean#L243) · [第 16 条 · 义务](行为规范001.lean#L247) · [17](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L48) · [第 18 条 · 义务](行为规范001.lean#L251) · [第 19 条 · 义务](行为规范001.lean#L255) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 21 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 23 条 · 法律转致](条文补录1001.lean#L91) · [24](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L60) · [25](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L82) · [第 26 条 · 条件义务](条文补录401.lean#L80) · [27](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L98) · [第 28 条 · 事后授权分支核对](条文补录3701.lean#L26) · [第 29 条 · 条件义务](条文补录401.lean#L93) · [第 30 条 · 条件义务](条文补录401.lean#L106) · [第 31 条 · 及时办理](条文补录1201.lean#L65) · [第 32 条 · 日数余量](条文补录001.lean#L80) · [第 33 条 · 期限余量](数值规则.lean#L24) · [34](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L110) · [35](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L122) · [36](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L136) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L104) · [38](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L151) · [39](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L163) · [40](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L175) · [41](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L192) · [42](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L204) · [43](郑州市中小学校学生人身伤害事故预防与处理条例.lean#L216) |
 | [郑州市公路路政管理条例](原文/郑州市公路路政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284851cf0760) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 3 条 · 职责分工事项](条文补录801.lean#L116) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 5 条 · 地域和事项](条文补录301.lean#L271) · [第 6 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 7 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 9 条 · 禁止行为](条文补录001.lean#L350) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 13 条 · 规定要求核对](条文补录1401.lean#L91) · [第 14 条 · 禁止](行为规范001.lean#L366) · [第 15 条 · 限定方式与禁止行为](条文补录14406.lean#L11) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L91) · [20](郑州市公路路政管理条例.lean#L11) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 22 条 · 数量下限](条文补录101.lean#L46) · [23](郑州市公路路政管理条例.lean#L26) · [第 24 条 · 明确要求的前件与履行记录](条文补录17201.lean#L12) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 26 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 27 条 · 处罚条件及认定核对](条文补录14401.lean#L11) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 29 条 · 司法机关追究分支](条文补录1001.lean#L195) · [第 30 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L28) · [第 31 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [32](郑州市公路路政管理条例.lean#L40) · [第 33 条 · 指定主体实际经办的核对](条文补录14404.lean#L10) · [第 34 条 · 施行日](条文补录14402.lean#L14) |
-| [郑州市农村财务管理条例](原文/郑州市农村财务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838d9737856) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 办理管理主体](条文补录2201.lean#L77) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 6 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L12) · [10](郑州市农村财务管理条例.lean#L11) · [第 11 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 12 条 · 阶段义务](条文补录501.lean#L80) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 17 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 19 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L84) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 22 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L102) · [第 23 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 24 条 · 日数余量](条文补录001.lean#L369) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 26 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 27 条 · 条件权利行使](条文补录901.lean#L64) · [第 29 条 · 直接负责事项](条文补录801.lean#L176) · [第 30 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 32 条 · 义务](行为规范001.lean#L373) · [第 33 条 · 任一情形](条文补录001.lean#L382) · [第 34 条 · 罚款区间](数值规则.lean#L93) · [35](郑州市农村财务管理条例.lean#L28) · [第 36 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 37 条 · 条件许可行为](条文补录901.lean#L77) · [第 38 条 · 转引依据与办理记录](条文补录14403.lean#L10) · [第 39 条 · 施行日](条文补录14402.lean#L31) |
+| [郑州市农村财务管理条例](原文/郑州市农村财务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838d9737856) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 办理管理主体](条文补录2201.lean#L77) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 6 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L12) · [10](郑州市农村财务管理条例.lean#L11) · [第 11 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 12 条 · 阶段义务](条文补录501.lean#L80) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 17 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 19 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L84) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 22 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L102) · [第 23 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 24 条 · 日数余量](条文补录001.lean#L369) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 26 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 27 条 · 条件权利行使](条文补录901.lean#L64) · [第 28 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 29 条 · 直接负责事项](条文补录801.lean#L176) · [第 30 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 32 条 · 义务](行为规范001.lean#L373) · [第 33 条 · 任一情形](条文补录001.lean#L382) · [第 34 条 · 罚款区间](数值规则.lean#L93) · [35](郑州市农村财务管理条例.lean#L28) · [第 36 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 37 条 · 条件许可行为](条文补录901.lean#L77) · [第 38 条 · 转引依据与办理记录](条文补录14403.lean#L10) · [第 39 条 · 施行日](条文补录14402.lean#L31) |
 | [郑州市医疗卫生设施规划建设管理条例](原文/郑州市医疗卫生设施规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019a81affd6116a5) | 27 | [1](郑州市医疗卫生设施规划建设管理条例.lean#L11) · [2](郑州市医疗卫生设施规划建设管理条例.lean#L23) · [3](郑州市医疗卫生设施规划建设管理条例.lean#L35) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 并列原则核对](条文补录1401.lean#L104) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 8 条 · 数量下限](条文补录101.lean#L159) · [9](郑州市医疗卫生设施规划建设管理条例.lean#L47) · [第 10 条 · 义务](行为规范001.lean#L391) · [第 11 条 · 两项禁止](条文补录601.lean#L157) · [12](郑州市医疗卫生设施规划建设管理条例.lean#L60) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L25) · [14](郑州市医疗卫生设施规划建设管理条例.lean#L72) · [15](郑州市医疗卫生设施规划建设管理条例.lean#L86) · [16](郑州市医疗卫生设施规划建设管理条例.lean#L100) · [第 17 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [第 18 条 · 可选办理方式](条文补录3101.lean#L12) · [第 19 条 · 标准规范核对](条文补录1401.lean#L117) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L169) · [22](郑州市医疗卫生设施规划建设管理条例.lean#L112) · [23](郑州市医疗卫生设施规划建设管理条例.lean#L124) · [第 24 条 · 并列义务](条文补录401.lean#L197) · [第 25 条 · 任一情形](条文补录001.lean#L502) · [第 26 条 · 列举行为处分核对](条文补录3401.lean#L54) · [27](郑州市医疗卫生设施规划建设管理条例.lean#L142) |
 | [郑州市古树名木及古树后备资源保护条例](原文/郑州市古树名木及古树后备资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d4c417e017d5065a76f0a87) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 完整前件与适用依据分支](条文补录13201.lean#L45) · [3](郑州市古树名木及古树后备资源保护条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L77) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 7 条 · 鼓励事项](条文补录1501.lean#L138) · [第 8 条 · 义务](行为规范001.lean#L425) · [第 9 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 10 条 · 义务](行为规范001.lean#L429) · [第 11 条 · 工作日数余量](条文补录001.lean#L575) · [第 12 条 · 义务](行为规范001.lean#L433) · [第 13 条 · 义务](行为规范001.lean#L437) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 15 条 · 组织实施主体](条文补录2201.lean#L90) · [第 16 条 · 义务](行为规范001.lean#L441) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 18 条 · 日数余量](条文补录001.lean#L590) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [20](郑州市古树名木及古树后备资源保护条例.lean#L25) · [第 21 条 · 义务](行为规范001.lean#L445) · [第 22 条 · 同句分段核对义务与禁止](条文补录15002.lean#L12) · [第 23 条 · 义务](行为规范001.lean#L449) · [第 24 条 · 义务](行为规范001.lean#L453) · [第 25 条 · 并列两项任务](条文补录1101.lean#L221) · [第 26 条 · 周期办理](条文补录1201.lean#L130) · [第 27 条 · 禁止行为](条文补录001.lean#L604) · [第 28 条 · 分项禁止](条文补录301.lean#L319) · [第 29 条 · 制定文件](条文补录1601.lean#L155) · [第 30 条 · 期限余量](数值规则.lean#L129) · [第 31 条 · 分项义务](条文补录301.lean#L341) · [第 32 条 · 条件义务](条文补录401.lean#L223) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 34 条 · 相邻行为分别核对禁止与禁止](条文补录17701.lean#L12) · [第 35 条 · 及时办理](条文补录1201.lean#L143) · [第 36 条 · 条件禁止](条文补录401.lean#L236) · [37](郑州市古树名木及古树后备资源保护条例.lean#L44) · [第 38 条 · 法律法规转致](条文补录1001.lean#L247) · [第 39 条 · 罚款区间](条文补录001.lean#L625) · [第 40 条 · 罚款区间](条文补录001.lean#L638) · [第 41 条 · 罚款区间](条文补录001.lean#L653) · [第 42 条 · 罚款区间](条文补录001.lean#L666) · [第 43 条 · 罚款区间](条文补录001.lean#L679) · [第 44 条 · 罚款区间](条文补录001.lean#L692) · [第 45 条 · 罚款区间](条文补录001.lean#L705) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 47 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 48 条 · 施行日](条文补录001.lean#L718) |
 | [郑州市城市中小学校幼儿园规划建设管理条例](原文/郑州市城市中小学校幼儿园规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf97d20174c34a4fcb014a) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [2](郑州市城市中小学校幼儿园规划建设管理条例.lean#L11) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 4 条 · 并列义务](条文补录401.lean#L379) · [第 5 条 · 并列原则核对](条文补录1401.lean#L143) · [第 6 条 · 按分工核对职责与协同记录](条文补录12601.lean#L43) · [第 7 条 · 擅自行为禁止核对](条文补录6901.lean#L25) · [第 8 条 · 阶段义务](条文补录501.lean#L145) · [第 9 条 · 分项义务](条文补录301.lean#L424) · [第 10 条 · 数量上限](条文补录101.lean#L343) · [第 11 条 · 规定要求核对](条文补录1401.lean#L156) · [第 12 条 · 阶段义务](条文补录501.lean#L158) · [第 13 条 · 鼓励事项](条文补录1501.lean#L152) · [第 14 条 · 并列行为核对](条文补录2301.lean#L68) · [第 15 条 · 规划方案核对](条文补录1401.lean#L169) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 17 条 · 条件义务](条文补录401.lean#L392) · [第 18 条 · 必经手续要求](条文补录3501.lean#L27) · [第 19 条 · 责令改正主体](条文补录2201.lean#L168) · [第 20 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 22 条 · 处分对象及认定核对](条文补录13701.lean#L47) · [第 23 条 · 施行日](条文补录14201.lean#L126) |
 | [郑州市城市公有房屋管理条例](原文/郑州市城市公有房屋管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a81afe135191c) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [3](郑州市城市公有房屋管理条例.lean#L11) · [第 4 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 5 条 · 职责分工事项](条文补录801.lean#L311) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 9 条 · 直接负责事项](条文补录801.lean#L326) · [第 10 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 11 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L138) · [第 12 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L113) · [第 13 条 · 前件和对应事项之事实前提](条文补录19501.lean#L62) · [第 14 条 · 按明文援引核对办理](条文补录9401.lean#L107) · [第 15 条 · 直接负责事项](条文补录801.lean#L341) · [第 16 条 · 前件和对应事项之事实前提](条文补录19501.lean#L80) · [第 17 条 · 登记备案要求](条文补录2401.lean#L24) · [第 18 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 19 条 · 擅自行为限制](条文补录1301.lean#L286) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 21 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L156) · [第 22 条 · 明示同意或批准门槛核对](条文补录6901.lean#L40) · [第 23 条 · 任一情形](条文补录001.lean#L1076) · [第 24 条 · 同一主体整组行为的选择办理](条文补录17001.lean#L11) · [第 25 条 · 可选办理依据核对](条文补录6301.lean#L26) · [第 26 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 28 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L174) · [第 29 条 · 另有规定例外核对](条文补录8001.lean#L26) · [30](郑州市城市公有房屋管理条例.lean#L25) · [第 31 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L192) · [第 32 条 · 办理管理主体](条文补录2201.lean#L194) · [第 33 条 · 禁止行为与对象同案核对](条文补录14814.lean#L12) · [第 34 条 · 分项禁止](条文补录301.lean#L522) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 36 条 · 完整前件与排除分支](条文补录13201.lean#L62) · [第 37 条 · 及时办理](条文补录1201.lean#L247) · [第 38 条 · 未办手续禁止分支](条文补录3501.lean#L41) · [39](郑州市城市公有房屋管理条例.lean#L45) · [第 40 条 · 及时办理](条文补录1201.lean#L260) · [41](郑州市城市公有房屋管理条例.lean#L59) · [第 42 条 · 制定编制主体](条文补录2201.lean#L207) · [第 43 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [44](郑州市城市公有房屋管理条例.lean#L73) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 46 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 47 条 · 任一情形](条文补录001.lean#L1095) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 49 条 · 条件许可行为](条文补录901.lean#L207) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 51 条 · 参照执行与事项核对](条文补录8501.lean#L137) · [第 52 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 53 条 · 施行日](条文补录14201.lean#L168) |
+| [郑州市城市养犬管理条例](原文/郑州市城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017ed8b0dadb503c) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 5 条 · 义务履行逐份记录核对](条文补录14815.lean#L12) · [第 6 条 · 阶段义务](条文补录501.lean#L197) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [8](郑州市城市养犬管理条例.lean#L11) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 10 条 · 全部条件](条文补录001.lean#L1113) · [第 11 条 · 工作日数余量](条文补录001.lean#L1131) · [第 12 条 · 条件义务](条文补录401.lean#L444) · [第 13 条 · 公示公开要求](条文补录2401.lean#L37) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 15 条 · 日数余量](条文补录001.lean#L1148) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 17 条 · 明示途径核对](条文补录2701.lean#L77) · [第 18 条 · 分项义务](条文补录301.lean#L543) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [20](郑州市城市养犬管理条例.lean#L26) · [第 21 条 · 期限余量](数值规则.lean#L183) · [第 22 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 23 条 · 阶段义务](条文补录501.lean#L210) · [第 24 条 · 罚款区间](条文补录001.lean#L1164) · [25](郑州市城市养犬管理条例.lean#L40) · [第 26 条 · 罚款区间](条文补录001.lean#L1177) · [第 27 条 · 罚款区间](条文补录001.lean#L1190) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 32 条 · 可选参照与事项核对](条文补录8501.lean#L151) · [第 33 条 · 施行日](条文补录14201.lean#L182) |
+| [郑州市城市房地产市场管理条例](原文/郑州市城市房地产市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284d8b470c45) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 4 条 · 加强工作](条文补录1701.lean#L116) · [第 5 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 6 条 · 按分工核对职责与配合记录](条文补录12601.lean#L59) · [第 7 条 · 同版术语与属类核对](条文补录10801.lean#L29) · [8](郑州市城市房地产市场管理条例.lean#L11) · [第 9 条 · 任一情形](条文补录001.lean#L1361) · [10](郑州市城市房地产市场管理条例.lean#L29) · [第 11 条 · 登记备案要求](条文补录2401.lean#L50) · [第 12 条 · 并列行为核对](条文补录2301.lean#L124) · [第 13 条 · 提前量](条文补录101.lean#L421) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 15 条 · 分项义务](条文补录301.lean#L588) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 17 条 · 条件义务](条文补录401.lean#L522) · [第 18 条 · 期限余量](数值规则.lean#L224) · [第 19 条 · 前件合读与禁止行为](条文补录15301.lean#L281) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 21 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 22 条 · 列举事项的分项归属](条文补录12801.lean#L114) · [第 23 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L114) · [第 24 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [25](郑州市城市房地产市场管理条例.lean#L43) · [第 26 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L210) · [第 27 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 28 条 · 无偿办理](条文补录1201.lean#L299) · [第 29 条 · 条件禁止](条文补录401.lean#L535) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L95) · [第 31 条 · 法律法规转致](条文补录1001.lean#L429) · [第 32 条 · 条内完整释义与用语一致性](条文补录19401.lean#L52) · [第 33 条 · 任一情形](条文补录001.lean#L1382) · [第 34 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 35 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L228) · [第 36 条 · 公示公开要求](条文补录2401.lean#L63) · [第 37 条 · 签署事项核对](条文补录3001.lean#L51) · [第 38 条 · 列明范围的单向归入](条文补录19401.lean#L70) · [第 39 条 · 清单许可适用](条文补录2001.lean#L55) · [第 40 条 · 分项义务](条文补录301.lean#L607) · [第 41 条 · 义务](行为规范001.lean#L563) · [第 42 条 · 条件义务](条文补录401.lean#L548) · [第 43 条 · 罚款区间](条文补录001.lean#L1400) · [第 44 条 · 罚款区间](条文补录001.lean#L1413) · [第 45 条 · 限期指令核对](条文补录2601.lean#L26) · [第 46 条 · 罚款区间](条文补录001.lean#L1426) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 48 条 · 分句条件义务](条文补录601.lean#L365) · [第 49 条 · 条件许可行为](条文补录901.lean#L220) · [第 50 条 · 条件许可行为](条文补录901.lean#L233) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 52 条 · 明确转引的办理依据及事项](条文补录21601.lean#L10) · [第 53 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 54 条 · 施行日](条文补录14201.lean#L224) |
 | [郑州市城市道路交通安全管理条例](原文/郑州市城市道路交通安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ed8c881971f2c) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [2](郑州市城市道路交通安全管理条例.lean#L11) · [第 3 条 · 义务](行为规范001.lean#L608) · [第 4 条 · 直接负责事项](条文补录801.lean#L416) · [5](郑州市城市道路交通安全管理条例.lean#L31) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 8 条 · 行动合法性核对](条文补录2501.lean#L182) · [第 9 条 · 义务和禁令分句分别核对](条文补录10301.lean#L92) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 11 条 · 制定编制主体](条文补录2201.lean#L298) · [第 12 条 · 义务](行为规范001.lean#L612) · [第 13 条 · 普遍禁止](条文补录701.lean#L53) · [第 14 条 · 条件义务](条文补录401.lean#L626) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 16 条 · 数量下限](条文补录101.lean#L433) · [第 17 条 · 条件义务](条文补录401.lean#L639) · [18](郑州市城市道路交通安全管理条例.lean#L57) · [第 19 条 · 条件义务](条文补录401.lean#L652) · [第 20 条 · 同句分段核对义务与义务](条文补录13001.lean#L66) · [第 21 条 · 擅自行为限制](条文补录1301.lean#L468) · [第 22 条 · 年满周岁](条文补录101.lean#L450) · [第 23 条 · 并列禁止记录核对](条文补录10101.lean#L32) · [第 24 条 · 分句条件禁止](条文补录601.lean#L443) · [第 25 条 · 行动与明示依据核对](条文补录2501.lean#L195) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 30 条 · 条件义务](条文补录401.lean#L665) · [第 31 条 · 期限余量](数值规则.lean#L252) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 34 条 · 完整前件与指定办理分支](条文补录13201.lean#L79) · [第 35 条 · 相邻行为分别核对可选行为与可选行为](条文补录17701.lean#L48) · [第 36 条 · 处罚转致核对](条文补录3301.lean#L96) · [第 37 条 · 任一情形](条文补录001.lean#L1506) · [第 38 条 · 罚款区间](条文补录001.lean#L1528) · [第 39 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 40 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L130) · [第 41 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L147) · [第 42 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 43 条 · 指定事件之后的办理记录](条文补录13601.lean#L26) · [第 44 条 · 施行日](条文补录14201.lean#L252) |
 | [郑州市实施《中华人民共和国工会法》办法](原文/郑州市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d48c8d1399) | 46 | [1](郑州市实施《中华人民共和国工会法》办法.lean#L11) · [第 2 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 4 条 · 单类引用要求核对](条文补录5201.lean#L102) · [第 5 条 · 机构身份与权利行使记录](条文补录13401.lean#L10) · [第 6 条 · 并列行为核对](条文补录2301.lean#L166) · [7](郑州市实施《中华人民共和国工会法》办法.lean#L23) · [8](郑州市实施《中华人民共和国工会法》办法.lean#L35) · [第 9 条 · 两项禁止](条文补录601.lean#L495) · [10](郑州市实施《中华人民共和国工会法》办法.lean#L47) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 12 条 · 适用语境与行使权利](条文补录13801.lean#L96) · [第 13 条 · 条件权利行使](条文补录901.lean#L298) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 15 条 · 单类引用要求核对](条文补录5201.lean#L117) · [第 16 条 · 完整前件与行权分支](条文补录13201.lean#L96) · [第 17 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [18](郑州市实施《中华人民共和国工会法》办法.lean#L59) · [19](郑州市实施《中华人民共和国工会法》办法.lean#L71) · [第 20 条 · 单类引用要求核对](条文补录5201.lean#L132) · [第 21 条 · 同案两步履行核对](条文补录6001.lean#L55) · [22](郑州市实施《中华人民共和国工会法》办法.lean#L85) · [第 23 条 · 两类引用要求核对](条文补录5201.lean#L147) · [第 24 条 · 听取职责核对](条文补录2801.lean#L117) · [第 25 条 · 制度建设动作核对](条文补录7201.lean#L71) · [26](郑州市实施《中华人民共和国工会法》办法.lean#L97) · [第 27 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 28 条 · 义务](行为规范001.lean#L66) · [第 29 条 · 并列两项任务](条文补录1101.lean#L286) · [第 30 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 31 条 · 听取职责核对](条文补录2801.lean#L130) · [第 32 条 · 阶段义务](条文补录501.lean#L288) · [33](郑州市实施《中华人民共和国工会法》办法.lean#L110) · [34](郑州市实施《中华人民共和国工会法》办法.lean#L122) · [35](郑州市实施《中华人民共和国工会法》办法.lean#L134) · [第 36 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 37 条 · 可选行为记录](条文补录9901.lean#L69) · [第 38 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 39 条 · 两项禁止](条文补录601.lean#L508) · [第 40 条 · 义务履行逐份记录核对](条文补录9101.lean#L228) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 42 条 · 明列依据与办理记录核对](条文补录7401.lean#L131) · [43](郑州市实施《中华人民共和国工会法》办法.lean#L146) · [第 44 条 · 义务](行为规范001.lean#L70) · [第 45 条 · 地域和事项](条文补录301.lean#L725) · [第 46 条 · 施行日](条文补录14201.lean#L280) |
 | [郑州市嵩山历史建筑群保护管理条例](原文/郑州市嵩山历史建筑群保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174c43e993f03ab) | 32 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [2](郑州市嵩山历史建筑群保护管理条例.lean#L11) · [3](郑州市嵩山历史建筑群保护管理条例.lean#L37) · [第 4 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 6 条 · 普遍禁止](条文补录701.lean#L66) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 普遍禁止](条文补录701.lean#L79) · [第 9 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [第 10 条 · 分句条件义务](条文补录601.lean#L547) · [第 11 条 · 义务](行为规范001.lean#L642) · [第 12 条 · 义务](行为规范001.lean#L646) · [第 13 条 · 义务](行为规范001.lean#L650) · [第 14 条 · 及时办理](条文补录1201.lean#L338) · [第 15 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L165) · [第 16 条 · 指定事件之后的办理记录](条文补录13601.lean#L42) · [第 17 条 · 并列行为核对](条文补录2301.lean#L180) · [第 18 条 · 前件与履行记录](条文补录10701.lean#L228) · [第 19 条 · 并列两项任务](条文补录1101.lean#L299) · [第 20 条 · 禁止行为](条文补录001.lean#L1732) · [第 21 条 · 禁止行为](条文补录001.lean#L1754) · [第 22 条 · 分句条件义务](条文补录601.lean#L560) · [第 23 条 · 并列行为核对](条文补录2301.lean#L194) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 25 条 · 义务](行为规范001.lean#L654) · [第 26 条 · 义务](行为规范001.lean#L658) · [第 27 条 · 罚款区间](数值规则.lean#L295) · [第 28 条 · 罚款区间](条文补录001.lean#L1776) · [第 29 条 · 罚款区间](条文补录001.lean#L1792) · [第 30 条 · 处罚条件及认定核对](条文补录13701.lean#L83) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 32 条 · 施行日](条文补录14201.lean#L311) |
 | [郑州市教育督导条例](原文/郑州市教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d8f13917d6) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [3](郑州市教育督导条例.lean#L11) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L146) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L146) · [第 6 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 7 条 · 列举前两项归类核对](条文补录6101.lean#L164) · [第 8 条 · 并列义务](条文补录401.lean#L964) · [第 9 条 · 全部条件](条文补录001.lean#L2279) · [第 10 条 · 指定办理主体与事项](条文补录19601.lean#L7) · [第 11 条 · 逐项职权核对](条文补录4301.lean#L28) · [第 12 条 · 办理管理主体](条文补录2201.lean#L363) · [第 13 条 · 义务和权利分句分别核对](条文补录10301.lean#L124) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [15](郑州市教育督导条例.lean#L34) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 17 条 · 主体许可行为](条文补录901.lean#L363) · [第 18 条 · 清单许可适用](条文补录2001.lean#L139) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L832) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 21 条 · 义务](行为规范001.lean#L839) · [第 22 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L66) · [第 23 条 · 期限余量](数值规则.lean#L404) · [第 24 条 · 义务](行为规范001.lean#L843) · [第 25 条 · 列举情形择一核对](条文补录4201.lean#L221) · [第 26 条 · 前件和对应事项之事实前提](条文补录19501.lean#L98) · [第 27 条 · 列举情形择一核对](条文补录4201.lean#L235) · [第 28 条 · 施行日](条文补录14201.lean#L426) |
 | [郑州市物业管理条例](原文/郑州市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bf35874017c179318343d1d) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L491) · [第 2 条 · 地域和事项](条文补录301.lean#L1157) · [第 3 条 · 适用语境与履行义务](条文补录14819.lean#L130) · [4](郑州市物业管理条例.lean#L11) · [第 5 条 · 机构身份与应办事项记录](条文补录14812.lean#L46) · [第 6 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L955) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 9 条 · 鼓励事项](条文补录1501.lean#L306) · [第 10 条 · 可选行为及其限定核对](条文补录7601.lean#L492) · [11](郑州市物业管理条例.lean#L31) · [第 12 条 · 指定主体共同办理的核对](条文补录14811.lean#L95) · [第 13 条 · 适用语境与禁止行为](条文补录14819.lean#L147) · [第 14 条 · 日数余量](条文补录001.lean#L2622) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L641) · [第 16 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L33) · [第 17 条 · 前件合读与选择办理](条文补录15301.lean#L659) · [第 18 条 · 列举首项与共同条件之按项核对办理要求](条文补录18701.lean#L54) · [第 19 条 · 数量下限](条文补录101.lean#L542) · [第 20 条 · 完整前件与应办分支](条文补录14803.lean#L45) · [第 21 条 · 指定主体实际经办的核对](条文补录14811.lean#L112) · [第 22 条 · 正向行为及其限定核对](条文补录14814.lean#L28) · [第 23 条 · 机构身份与应办事项记录](条文补录14812.lean#L64) · [第 24 条 · 指定主体实际经办的核对](条文补录14811.lean#L129) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L334) · [第 26 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L75) · [第 27 条 · 日数余量](条文补录001.lean#L2639) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 29 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L215) · [第 30 条 · 指定事件之前的办理记录](条文补录14807.lean#L90) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1014) · [第 32 条 · 期限余量](数值规则.lean#L507) · [第 33 条 · 日数余量](条文补录001.lean#L2656) · [第 34 条 · 加强工作](条文补录1701.lean#L272) · [第 35 条 · 适用语境与选择办理](条文补录14819.lean#L164) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L299) · [第 37 条 · 按引导语核对前两项的归属](条文补录16301.lean#L232) · [第 38 条 · 条件义务](条文补录401.lean#L1055) · [第 39 条 · 同一义务下的连续要求记录](条文补录14801.lean#L11) · [第 40 条 · 适用语境与选择办理](条文补录14819.lean#L181) · [第 41 条 · 同一对象的两项工作措施分别核实](条文补录24101.lean#L12) · [第 42 条 · 数量上限](条文补录101.lean#L556) · [第 43 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 44 条 · 分句条件禁止](条文补录601.lean#L898) · [第 45 条 · 条件授权分支核对](条文补录3701.lean#L348) · [第 46 条 · 前件合读与履行义务](条文补录15301.lean#L677) · [第 47 条 · 条件义务](条文补录401.lean#L1068) · [第 48 条 · 普遍禁止](条文补录701.lean#L157) · [第 49 条 · 阶段义务](条文补录501.lean#L444) · [第 50 条 · 前件合读与履行义务](条文补录15301.lean#L695) · [第 51 条 · 义务](行为规范001.lean#L959) · [第 52 条 · 适用语境与履行义务](条文补录14819.lean#L198) · [第 53 条 · 并列原则核对](条文补录1401.lean#L377) · [第 54 条 · 完整前件与应办分支](条文补录14803.lean#L62) · [第 55 条 · 义务](行为规范001.lean#L963) · [第 56 条 · 禁止行为与对象同案核对](条文补录7601.lean#L508) · [第 57 条 · 阶段义务](条文补录501.lean#L457) · [第 58 条 · 制度建设动作核对](条文补录7201.lean#L116) · [第 59 条 · 并列行为核对](条文补录2301.lean#L250) · [第 60 条 · 前件合读与履行义务](条文补录15301.lean#L713) · [第 61 条 · 条件义务](条文补录401.lean#L1081) · [第 62 条 · 数量上限](条文补录101.lean#L569) · [63](郑州市物业管理条例.lean#L62) · [第 64 条 · 阶段义务](条文补录501.lean#L470) · [第 65 条 · 法律法规转致](条文补录1001.lean#L689) · [第 66 条 · 罚款区间](条文补录001.lean#L2671) · [第 67 条 · 罚款区间](条文补录001.lean#L2684) · [第 68 条 · 罚款区间](条文补录001.lean#L2697) · [第 69 条 · 刑事责任分支](条文补录1001.lean#L702) · [第 70 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L96) · [第 71 条 · 直接适用与事项核对](条文补录15001.lean#L11) · [第 72 条 · 施行日](条文补录14201.lean#L524) |
-| [郑州市社会急救医疗条例](原文/郑州市社会急救医疗条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0ed45f017a5) | 39 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L66) · [第 3 条 · 地域和事项](条文补录301.lean#L1174) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L532) · [第 6 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L31) · [第 7 条 · 鼓励事项](条文补录1501.lean#L334) · [第 8 条 · 首项核对列明范围](条文补录17501.lean#L96) · [第 9 条 · 分项义务](条文补录301.lean#L1190) · [第 10 条 · 分项义务](条文补录301.lean#L1213) · [第 11 条 · 标准规范核对](条文补录1401.lean#L390) · [第 12 条 · 义务](行为规范001.lean#L1012) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L545) · [第 14 条 · 直接负责事项](条文补录801.lean#L566) · [第 15 条 · 制定文件](条文补录1601.lean#L558) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 19 条 · 数量下限](条文补录101.lean#L582) · [第 20 条 · 条件义务](条文补录401.lean#L1133) · [第 21 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L66) · [第 22 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 23 条 · 提前量](条文补录101.lean#L594) · [第 24 条 · 公示公开要求](条文补录2401.lean#L115) · [第 25 条 · 禁止行为](条文补录002.lean#L82) · [第 26 条 · 义务](行为规范001.lean#L1016) · [第 27 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L571) · [第 29 条 · 标准规范核对](条文补录1401.lean#L403) · [第 30 条 · 分句条件义务](条文补录601.lean#L976) · [32](郑州市社会急救医疗条例.lean#L11) · [第 33 条 · 首项核对办理要求](条文补录17501.lean#L117) · [第 34 条 · 罚款区间](数值规则.lean#L547) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L266) · [第 36 条 · 罚款区间](条文补录002.lean#L103) · [第 37 条 · 任一情形](条文补录002.lean#L123) · [第 38 条 · 首项核对列明范围](条文补录17501.lean#L138) · [第 39 条 · 刑事责任分支](条文补录14405.lean#L13) |
+| [郑州市确定土地权属条例](原文/郑州市确定土地权属条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284884950791) | 58 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L210) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 办理管理主体](条文补录2201.lean#L480) · [第 4 条 · 办理管理主体](条文补录2201.lean#L493) · [第 5 条 · 完整前件与适用依据分支](条文补录13201.lean#L113) · [第 6 条 · 阶段义务](条文补录501.lean#L483) · [7](郑州市确定土地权属条例.lean#L11) · [8](郑州市确定土地权属条例.lean#L25) · [9](郑州市确定土地权属条例.lean#L39) · [10](郑州市确定土地权属条例.lean#L53) · [11](郑州市确定土地权属条例.lean#L67) · [12](郑州市确定土地权属条例.lean#L82) · [第 13 条 · 前件和对应事项之事实前提](条文补录19501.lean#L116) · [第 14 条 · 单类引用要求核对](条文补录5201.lean#L252) · [第 15 条 · 同一事项的主体范围与行使权利](条文补录23501.lean#L11) · [第 16 条 · 列举情形择一核对](条文补录4201.lean#L277) · [第 17 条 · 前件和对应事项之事前办理](条文补录19501.lean#L134) · [18](郑州市确定土地权属条例.lean#L96) · [19](郑州市确定土地权属条例.lean#L112) · [20](郑州市确定土地权属条例.lean#L127) · [第 21 条 · 前件和对应事项之事实前提](条文补录19501.lean#L152) · [第 22 条 · 分句前提与独立行权核查](条文补录19701.lean#L45) · [第 23 条 · 办理管理主体](条文补录2201.lean#L506) · [24](郑州市确定土地权属条例.lean#L141) · [25](郑州市确定土地权属条例.lean#L161) · [26](郑州市确定土地权属条例.lean#L182) · [第 27 条 · 完整前件与适用依据分支](条文补录13201.lean#L130) · [28](郑州市确定土地权属条例.lean#L200) · [29](郑州市确定土地权属条例.lean#L217) · [30](郑州市确定土地权属条例.lean#L231) · [31](郑州市确定土地权属条例.lean#L245) · [32](郑州市确定土地权属条例.lean#L261) · [第 33 条 · 指定事件之后的办理记录](条文补录13601.lean#L58) · [34](郑州市确定土地权属条例.lean#L275) · [35](郑州市确定土地权属条例.lean#L289) · [第 36 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 37 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L30) · [第 38 条 · 另有规定例外核对](条文补录8001.lean#L71) · [第 39 条 · 前件和对应事项之事实前提](条文补录19501.lean#L170) · [第 40 条 · 首项核对办理规定](条文补录17501.lean#L75) · [第 41 条 · 前件和对应事项之事实前提](条文补录19501.lean#L188) · [第 42 条 · 前件和对应事项之事实前提](条文补录19501.lean#L206) · [43](郑州市确定土地权属条例.lean#L306) · [第 44 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L232) · [第 45 条 · 完整前件与适用依据分支](条文补录13201.lean#L147) · [46](郑州市确定土地权属条例.lean#L320) · [第 47 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L48) · [第 48 条 · 按项核对办理规定](条文补录9301.lean#L216) · [第 49 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L66) · [第 50 条 · 前件和对应事项之事实前提](条文补录19501.lean#L224) · [51](郑州市确定土地权属条例.lean#L334) · [第 52 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L84) · [第 53 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L284) · [第 54 条 · 按项核对办理要求](条文补录9301.lean#L233) · [第 55 条 · 完整前件与指定办理分支](条文补录13201.lean#L164) · [第 56 条 · 完整前件与适用依据分支](条文补录13201.lean#L181) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 58 条 · 施行日](条文补录14201.lean#L566) |
+| [郑州市社会急救医疗条例](原文/郑州市社会急救医疗条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0ed45f017a5) | 39 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L66) · [第 3 条 · 地域和事项](条文补录301.lean#L1174) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L532) · [第 6 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L31) · [第 7 条 · 鼓励事项](条文补录1501.lean#L334) · [第 8 条 · 首项核对列明范围](条文补录17501.lean#L96) · [第 9 条 · 分项义务](条文补录301.lean#L1190) · [第 10 条 · 分项义务](条文补录301.lean#L1213) · [第 11 条 · 标准规范核对](条文补录1401.lean#L390) · [第 12 条 · 义务](行为规范001.lean#L1012) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L545) · [第 14 条 · 直接负责事项](条文补录801.lean#L566) · [第 15 条 · 制定文件](条文补录1601.lean#L558) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 18 条 · 行为限制对象与共同例外](条文补录27201.lean#L30) · [第 19 条 · 数量下限](条文补录101.lean#L582) · [第 20 条 · 条件义务](条文补录401.lean#L1133) · [第 21 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L66) · [第 22 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 23 条 · 提前量](条文补录101.lean#L594) · [第 24 条 · 公示公开要求](条文补录2401.lean#L115) · [第 25 条 · 禁止行为](条文补录002.lean#L82) · [第 26 条 · 义务](行为规范001.lean#L1016) · [第 27 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L571) · [第 29 条 · 标准规范核对](条文补录1401.lean#L403) · [第 30 条 · 分句条件义务](条文补录601.lean#L976) · [32](郑州市社会急救医疗条例.lean#L11) · [第 33 条 · 首项核对办理要求](条文补录17501.lean#L117) · [第 34 条 · 罚款区间](数值规则.lean#L547) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L266) · [第 36 条 · 罚款区间](条文补录002.lean#L103) · [第 37 条 · 任一情形](条文补录002.lean#L123) · [第 38 条 · 首项核对列明范围](条文补录17501.lean#L138) · [第 39 条 · 刑事责任分支](条文补录14405.lean#L13) |
 | [郑州市科学技术投入条例](原文/郑州市科学技术投入条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c8f86209cf) | 40 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L228) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L318) · [第 5 条 · 直接负责事项](条文补录801.lean#L581) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 7 条 · 办理管理主体](条文补录2201.lean#L519) · [第 8 条 · 直接适用与事项核对](条文补录8501.lean#L375) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L354) · [第 10 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L183) · [第 12 条 · 义务履行逐份记录核对](条文补录9101.lean#L372) · [第 14 条 · 明列事项的承办核对](条文补录10601.lean#L114) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L390) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L391) · [17](郑州市科学技术投入条例.lean#L11) · [19](郑州市科学技术投入条例.lean#L47) · [第 20 条 · 单类引用要求核对](条文补录5201.lean#L267) · [第 21 条 · 鼓励事项](条文补录1501.lean#L348) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L282) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L297) · [第 24 条 · 明列依据与办理记录核对](条文补录7401.lean#L161) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L372) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 27 条 · 两类引用要求核对](条文补录5201.lean#L312) · [第 28 条 · 义务限定核对·用途限定](条文补录10001.lean#L54) · [第 29 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 30 条 · 依指定依据办理](条文补录1201.lean#L559) · [第 31 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L408) · [第 33 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L390) · [第 34 条 · 义务和禁令分句分别核对](条文补录10301.lean#L156) · [第 35 条 · 周期办理](条文补录1201.lean#L572) · [第 36 条 · 处分对象及认定核对](条文补录13701.lean#L173) · [第 37 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L249) · [第 38 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L113) · [第 39 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 40 条 · 施行日](条文补录14201.lean#L583) |
+| [郑州市科学技术普及条例](原文/郑州市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612851aade1165) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L84) · [第 3 条 · 地域和事项](条文补录301.lean#L1235) · [第 4 条 · 办理管理主体](条文补录2201.lean#L532) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 6 条 · 并列三项任务](条文补录1101.lean#L481) · [第 7 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [8](郑州市科学技术普及条例.lean#L11) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L301) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L148) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L1079) · [第 12 条 · 清单许可适用](条文补录2001.lean#L153) · [第 13 条 · 行使条件与完整事项](条文补录2101.lean#L207) · [第 14 条 · 义务](行为规范001.lean#L99) · [15](郑州市科学技术普及条例.lean#L25) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L220) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L233) · [第 18 条 · 义务](行为规范001.lean#L103) · [第 19 条 · 加强工作](条文补录1701.lean#L285) · [第 20 条 · 并列两项任务](条文补录1101.lean#L494) · [第 21 条 · 遵照依据核对](条文补录2701.lean#L246) · [22](郑州市科学技术普及条例.lean#L39) · [第 23 条 · 列举前两项归类核对](条文补录6101.lean#L215) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L584) · [第 25 条 · 办理程度核对](条文补录2501.lean#L299) · [第 26 条 · 义务限定核对·接收方](条文补录10001.lean#L75) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L1092) · [第 28 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L408) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L426) · [第 30 条 · 逐项权利核对](条文补录4301.lean#L44) · [第 31 条 · 分项义务](条文补录301.lean#L1251) · [32](郑州市科学技术普及条例.lean#L61) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L749) · [第 34 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L102) · [第 35 条 · 并列义务](条文补录401.lean#L1146) · [第 36 条 · 可选组织及规划](条文补录3101.lean#L180) · [第 37 条 · 义务](行为规范001.lean#L107) · [第 38 条 · 义务](行为规范001.lean#L111) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L715) · [第 40 条 · 责令改正事项核对](条文补录8901.lean#L56) · [第 41 条 · 处分对象及认定核对](条文补录13701.lean#L191) · [第 42 条 · 机关承办候选逐项核对](条文补录6601.lean#L58) · [第 43 条 · 义务履行逐份记录核对](条文补录9101.lean#L444) · [第 44 条 · 施行日](条文补录14201.lean#L597) |
 | [郑州市轨道交通条例](原文/郑州市轨道交通条例.md) | [法源](https://www.zzrd.gov.cn/law/show.aspx?nid=101) | 63 | [35](郑州市轨道交通条例.lean#L11) |
 | [郑州市郑韩故城遗址保护条例](原文/郑州市郑韩故城遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174c4416dd603d4) | 39 | [1](郑州市郑韩故城遗址保护条例.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L431) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L191) · [第 4 条 · 直接负责事项](条文补录801.lean#L626) · [第 5 条 · 义务](行为规范001.lean#L1097) · [第 6 条 · 义务](行为规范001.lean#L1101) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 8 条 · 禁止](行为规范001.lean#L1105) · [第 9 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L42) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L623) · [第 11 条 · 普遍禁止](条文补录701.lean#L222) · [第 12 条 · 单独分句中的履行义务](条文补录16401.lean#L119) · [第 13 条 · 规定要求核对](条文补录1401.lean#L429) · [第 14 条 · 条件义务](条文补录401.lean#L1211) · [第 15 条 · 义务](行为规范001.lean#L1109) · [第 16 条 · 阶段义务](条文补录501.lean#L522) · [第 17 条 · 义务](行为规范001.lean#L1113) · [第 18 条 · 义务](行为规范001.lean#L1117) · [第 19 条 · 义务](行为规范001.lean#L1121) · [第 20 条 · 义务](行为规范001.lean#L1125) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L1028) · [第 22 条 · 禁止行为](条文补录002.lean#L238) · [第 23 条 · 义务](行为规范001.lean#L1129) · [第 24 条 · 列举前两项归类核对](条文补录6101.lean#L232) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L354) · [第 26 条 · 办理管理主体](条文补录2201.lean#L584) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L376) · [第 28 条 · 义务](行为规范001.lean#L1133) · [第 29 条 · 义务](行为规范001.lean#L1137) · [第 30 条 · 组织实施主体](条文补录2201.lean#L597) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L839) · [第 32 条 · 符合要求核对](条文补录3801.lean#L166) · [第 33 条 · 义务](行为规范001.lean#L1141) · [第 34 条 · 义务](行为规范001.lean#L1145) · [第 35 条 · 法律法规转致](条文补录1001.lean#L754) · [第 36 条 · 罚款区间](数值规则.lean#L600) · [第 37 条 · 任一情形](条文补录002.lean#L263) · [第 38 条 · 列举行为处分核对](条文补录3401.lean#L194) · [第 39 条 · 施行日](条文补录14201.lean#L653) |
 | [郑州市集会游行示威规定](原文/郑州市集会游行示威规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612844c35b042d) | 37 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L566) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L445) · [第 3 条 · 义务](行为规范001.lean#L1152) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L331) · [第 5 条 · 同案履行及禁止核对](条文补录6001.lean#L160) · [6](郑州市集会游行示威规定.lean#L11) · [第 7 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 8 条 · 列举禁令的行为命中](条文补录12801.lean#L165) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L372) · [第 10 条 · 分项义务](条文补录301.lean#L1333) · [第 11 条 · 条件义务](条文补录401.lean#L1224) · [第 12 条 · 立即办理](条文补录1201.lean#L598) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L1041) · [第 14 条 · 任一情形](条文补录002.lean#L282) · [第 15 条 · 任一情形](条文补录002.lean#L301) · [第 16 条 · 期限余量](数值规则.lean#L617) · [第 17 条 · 及时办理](条文补录1201.lean#L611) · [第 18 条 · 单项禁止记录核对](条文补录10101.lean#L72) · [第 19 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L283) · [第 20 条 · 禁止](行为规范001.lean#L1156) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L857) · [第 22 条 · 可选决策程序](条文补录3101.lean#L194) · [第 23 条 · 任一情形](条文补录002.lean#L318) · [第 25 条 · 明确转引的办理依据及事项](条文补录21601.lean#L26) · [第 26 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L335) · [27](郑州市集会游行示威规定.lean#L39) · [第 28 条 · 禁止行为](条文补录002.lean#L335) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L1170) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L604) · [第 31 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L352) · [第 32 条 · 条件义务](条文补录401.lean#L1237) · [第 33 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L101) · [第 34 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L119) · [第 35 条 · 须事先取得批准](条文补录1301.lean#L1183) · [第 36 条 · 完整前件与适用依据分支](条文补录13201.lean#L198) · [第 37 条 · 施行日](条文补录14201.lean#L667) |
@@ -2125,10 +2865,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [郑州市城乡规划管理条例](原文/郑州市城乡规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a080aec13f75ad) | 87 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 3 条 · 分项义务](条文补录301.lean#L362) · [第 4 条 · 办理程度核对](条文补录2501.lean#L78) · [第 5 条 · 并列行为核对](条文补录2301.lean#L54) · [第 6 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 7 条 · 本级或同级预算列入核对](条文补录12101.lean#L11) · [第 8 条 · 直接负责事项](条文补录801.lean#L236) · [第 9 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 10 条 · 组织实施主体](条文补录2201.lean#L129) · [第 11 条 · 阶段义务](条文补录501.lean#L132) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 13 条 · 分句条件义务](条文补录601.lean#L183) · [第 14 条 · 组织职责核对](条文补录2801.lean#L52) · [第 15 条 · 办理程度核对](条文补录2501.lean#L91) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 17 条 · 许可条件与依据](条文补录2101.lean#L90) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 19 条 · 数量下限](条文补录101.lean#L237) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 21 条 · 任一情形](条文补录001.lean#L744) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 23 条 · 规划方案核对](条文补录1401.lean#L130) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 25 条 · 分句条件义务](条文补录601.lean#L209) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 27 条 · 条件许可行为](条文补录901.lean#L142) · [第 28 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 29 条 · 办理管理主体](条文补录2201.lean#L142) · [第 30 条 · 数量上限](条文补录101.lean#L249) · [第 31 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 33 条 · 禁止行为逐份记录核对](条文补录9101.lean#L138) · [第 34 条 · 分句条件义务](条文补录601.lean#L222) · [第 35 条 · 数量上限](条文补录101.lean#L260) · [第 36 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 37 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L11) · [第 38 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 39 条 · 日数余量](条文补录001.lean#L761) · [第 40 条 · 条件义务](条文补录401.lean#L314) · [第 41 条 · 日数余量](条文补录001.lean#L775) · [第 42 条 · 分项义务](条文补录301.lean#L382) · [第 43 条 · 分项义务](条文补录301.lean#L403) · [第 44 条 · 期限余量](数值规则.lean#L144) · [第 45 条 · 条件义务](条文补录401.lean#L327) · [第 46 条 · 数量上限](条文补录101.lean#L271) · [第 47 条 · 条件义务](条文补录401.lean#L340) · [第 48 条 · 数量上限](条文补录101.lean#L284) · [第 49 条 · 制定编制主体](条文补录2201.lean#L155) · [第 50 条 · 义务](行为规范001.lean#L471) · [第 51 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 52 条 · 数量下限](条文补录101.lean#L295) · [第 53 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L120) · [第 54 条 · 条件禁止](条文补录401.lean#L353) · [第 55 条 · 义务](行为规范001.lean#L475) · [第 56 条 · 日数余量](条文补录001.lean#L792) · [第 57 条 · 日数余量](条文补录001.lean#L806) · [第 58 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 59 条 · 日数余量](条文补录001.lean#L826) · [第 60 条 · 数量上限](条文补录101.lean#L306) · [第 61 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 62 条 · 并列义务](条文补录401.lean#L366) · [第 63 条 · 直接负责事项](条文补录801.lean#L251) · [第 64 条 · 直接负责事项](条文补录801.lean#L266) · [第 65 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 66 条 · 行使条件与完整事项](条文补录2101.lean#L103) · [第 67 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 68 条 · 明列前提下的处罚条件及认定核对](条文补录17101.lean#L11) · [第 69 条 · 条件权利行使](条文补录901.lean#L155) · [第 70 条 · 及时办理](条文补录1201.lean#L182) · [第 71 条 · 主体权利行使](条文补录901.lean#L168) · [第 72 条 · 任一情形](条文补录001.lean#L841) · [第 73 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 74 条 · 倍数罚款](条文补录101.lean#L317) · [第 75 条 · 条件许可行为](条文补录901.lean#L181) · [第 76 条 · 罚款区间](条文补录001.lean#L857) · [第 77 条 · 罚款区间](条文补录001.lean#L870) · [第 78 条 · 立即办理](条文补录1201.lean#L195) · [第 80 条 · 数量下限](条文补录101.lean#L331) · [第 81 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 82 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 83 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 84 条 · 按参照援引核对办理](条文补录9401.lean#L88) · [第 85 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 87 条 · 施行日](条文补录14201.lean#L112) |
 | [郑州市城市供水管理条例](原文/郑州市城市供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01745717badc13e8) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L443) · [第 3 条 · 直接负责事项](条文补录801.lean#L281) · [第 4 条 · 并列原则核对](条文补录1401.lean#L182) · [第 5 条 · 组织职责核对](条文补录2801.lean#L65) · [第 6 条 · 鼓励事项](条文补录1501.lean#L166) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 10 条 · 鼓励事项](条文补录1501.lean#L180) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 12 条 · 条件义务](条文补录401.lean#L405) · [第 13 条 · 擅自行为限制](条文补录1301.lean#L208) · [第 14 条 · 分句条件义务](条文补录601.lean#L248) · [第 15 条 · 日数余量](条文补录001.lean#L884) · [第 16 条 · 并列行为核对](条文补录2301.lean#L82) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 21 条 · 及时办理](条文补录1201.lean#L208) · [第 22 条 · 分句条件义务](条文补录601.lean#L261) · [第 23 条 · 条件义务](条文补录401.lean#L418) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 25 条 · 履行时间限定核对](条文补录6201.lean#L42) · [第 26 条 · 义务](行为规范001.lean#L482) · [第 27 条 · 义务](行为规范001.lean#L486) · [第 28 条 · 义务与禁止](条文补录601.lean#L274) · [第 29 条 · 提前量](条文补录101.lean#L356) · [第 30 条 · 明示途径核对](条文补录2701.lean#L64) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 32 条 · 签署事项核对](条文补录3001.lean#L38) · [第 33 条 · 期限余量](数值规则.lean#L157) · [第 34 条 · 工作日数余量](条文补录001.lean#L898) · [第 35 条 · 普遍禁止](条文补录701.lean#L40) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 37 条 · 周期办理](条文补录1201.lean#L221) · [第 38 条 · 条件许可行为](条文补录901.lean#L194) · [第 39 条 · 禁止行为](条文补录001.lean#L911) · [第 40 条 · 日数余量](条文补录001.lean#L931) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 42 条 · 擅自行为限制](条文补录1301.lean#L247) · [第 43 条 · 当时履责分支核对](条文补录3701.lean#L82) · [第 44 条 · 擅自行为限制](条文补录1301.lean#L260) · [第 45 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 46 条 · 办理场合与履行记录](条文补录14805.lean#L12) · [第 47 条 · 并列行为核对](条文补录2301.lean#L96) · [第 48 条 · 同一记录可选事项核对](条文补录6701.lean#L91) · [第 49 条 · 义务](行为规范001.lean#L490) · [第 50 条 · 提前量](条文补录101.lean#L369) · [第 52 条 · 条件下的两项义务](条文补录601.lean#L287) · [第 54 条 · 义务](行为规范001.lean#L494) · [第 55 条 · 罚款区间](条文补录001.lean#L945) · [第 56 条 · 罚款区间](条文补录001.lean#L958) · [第 57 条 · 罚款区间](条文补录001.lean#L971) · [第 58 条 · 罚款区间](条文补录001.lean#L994) · [第 59 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 61 条 · 条内完整释义与用语一致性](条文补录19401.lean#L34) · [第 62 条 · 施行日](条文补录14201.lean#L140) |
 | [郑州市城市公共汽车客运条例](原文/郑州市城市公共汽车客运条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175f96baa762bbd) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L460) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 原则适用核对](条文补录3801.lean#L40) · [第 5 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 6 条 · 直接负责事项](条文补录801.lean#L296) · [第 7 条 · 规划方案核对](条文补录1401.lean#L195) · [第 8 条 · 义务](行为规范001.lean#L501) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 10 条 · 阶段义务](条文补录501.lean#L171) · [第 11 条 · 同句分段核对可选行为与义务](条文补录13001.lean#L30) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 13 条 · 分句条件义务](条文补录601.lean#L300) · [第 14 条 · 条件义务](条文补录401.lean#L431) · [第 15 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 16 条 · 组织活动](条文补录1701.lean#L103) · [第 17 条 · 履行时间限定核对](条文补录6201.lean#L58) · [第 18 条 · 禁止](行为规范001.lean#L505) · [第 19 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 21 条 · 办理程度核对](条文补录2501.lean#L117) · [第 22 条 · 义务](行为规范001.lean#L509) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L72) · [第 24 条 · 阶段义务](条文补录501.lean#L184) · [第 25 条 · 义务](行为规范001.lean#L513) · [第 26 条 · 提前量](条文补录101.lean#L381) · [第 27 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 28 条 · 清单义务适用](条文补录2001.lean#L41) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 30 条 · 事前履责分支核对](条文补录3701.lean#L96) · [第 31 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 33 条 · 义务](行为规范001.lean#L517) · [第 34 条 · 义务](行为规范001.lean#L521) · [第 35 条 · 分项义务](条文补录301.lean#L476) · [第 36 条 · 及时办理](条文补录1201.lean#L234) · [第 37 条 · 分项义务](条文补录301.lean#L500) · [第 38 条 · 制定编制主体](条文补录2201.lean#L181) · [第 39 条 · 义务](行为规范001.lean#L525) · [第 40 条 · 义务](行为规范001.lean#L529) · [第 41 条 · 日数余量](条文补录001.lean#L1007) · [第 42 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 43 条 · 义务](行为规范001.lean#L533) · [第 44 条 · 义务](行为规范001.lean#L537) · [第 45 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L96) · [第 46 条 · 条件下的两项禁止](条文补录601.lean#L313) · [第 47 条 · 禁止行为](条文补录001.lean#L1020) · [第 48 条 · 义务](行为规范001.lean#L541) · [第 49 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 50 条 · 法律法规转致](条文补录1001.lean#L325) · [第 51 条 · 罚款区间](条文补录001.lean#L1043) · [第 52 条 · 罚款区间](数值规则.lean#L170) · [第 53 条 · 罚款区间](条文补录001.lean#L1059) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 55 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 56 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 57 条 · 施行日](条文补录14201.lean#L154) |
-| [郑州市城市养犬管理条例](原文/郑州市城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017ed8b0dadb503c) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 5 条 · 义务履行逐份记录核对](条文补录14815.lean#L12) · [第 6 条 · 阶段义务](条文补录501.lean#L197) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 10 条 · 全部条件](条文补录001.lean#L1113) · [第 11 条 · 工作日数余量](条文补录001.lean#L1131) · [第 12 条 · 条件义务](条文补录401.lean#L444) · [第 13 条 · 公示公开要求](条文补录2401.lean#L37) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 15 条 · 日数余量](条文补录001.lean#L1148) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 17 条 · 明示途径核对](条文补录2701.lean#L77) · [第 18 条 · 分项义务](条文补录301.lean#L543) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 21 条 · 期限余量](数值规则.lean#L183) · [第 22 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 23 条 · 阶段义务](条文补录501.lean#L210) · [第 24 条 · 罚款区间](条文补录001.lean#L1164) · [第 26 条 · 罚款区间](条文补录001.lean#L1177) · [第 27 条 · 罚款区间](条文补录001.lean#L1190) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 32 条 · 可选参照与事项核对](条文补录8501.lean#L151) · [第 33 条 · 施行日](条文补录14201.lean#L182) |
 | [郑州市城市园林绿化条例](原文/郑州市城市园林绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601930955368c5fd9) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L165) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 4 条 · 直接负责事项](条文补录801.lean#L356) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 6 条 · 引导职责核对](条文补录2801.lean#L91) · [第 7 条 · 鼓励事项](条文补录1501.lean#L194) · [第 8 条 · 经准许或通过后的事项时序](条文补录11201.lean#L30) · [第 9 条 · 阶段禁止](条文补录501.lean#L223) · [第 10 条 · 义务和义务分句分别核对](条文补录10301.lean#L76) · [第 11 条 · 数量下限](条文补录101.lean#L393) · [第 12 条 · 分句条件义务](条文补录601.lean#L326) · [第 14 条 · 首项核对办理规定](条文补录17501.lean#L12) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L273) · [第 17 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 19 条 · 阶段义务](条文补录501.lean#L236) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 22 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 24 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 27 条 · 会同办理](条文补录1201.lean#L286) · [第 28 条 · 数量上限](条文补录101.lean#L409) · [第 29 条 · 征求职责核对](条文补录2801.lean#L104) · [第 30 条 · 禁止行为与对象同案核对](条文补录7601.lean#L172) · [第 31 条 · 禁止行为](条文补录001.lean#L1204) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 33 条 · 条件义务](条文补录401.lean#L457) · [第 35 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 36 条 · 列举禁令的行为命中](条文补录12801.lean#L97) · [第 37 条 · 条件义务](条文补录401.lean#L470) · [第 38 条 · 批准或同意等前提](条文补录501.lean#L249) · [第 39 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 40 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 41 条 · 期限余量](数值规则.lean#L197) · [第 42 条 · 条件义务](条文补录401.lean#L483) · [第 43 条 · 法律法规转致](条文补录1001.lean#L403) · [第 44 条 · 罚款区间](条文补录001.lean#L1226) · [第 45 条 · 罚款区间](条文补录001.lean#L1244) · [第 46 条 · 限期指令核对](条文补录2601.lean#L12) · [第 47 条 · 罚款区间](条文补录001.lean#L1257) · [第 48 条 · 罚款区间](条文补录001.lean#L1273) · [第 49 条 · 列举行为行政处分核对](条文补录3401.lean#L68) · [第 50 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 51 条 · 施行日](条文补录14201.lean#L196) |
 | [郑州市城市市容和环境卫生管理条例](原文/郑州市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a080accc751ff6) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L179) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L371) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 9 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 11 条 · 办理管理主体](条文补录2201.lean#L220) · [第 12 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [第 13 条 · 义务](行为规范001.lean#L548) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 15 条 · 履行时间限定核对](条文补录6201.lean#L74) · [第 16 条 · 禁止](行为规范001.lean#L552) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 18 条 · 禁止](行为规范001.lean#L556) · [第 19 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 21 条 · 履行时间限定核对](条文补录6201.lean#L90) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 26 条 · 条件义务](条文补录401.lean#L496) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 28 条 · 禁止行为与对象同案核对](条文补录7601.lean#L252) · [第 29 条 · 禁止行为](条文补录001.lean#L1286) · [第 30 条 · 并列行为核对](条文补录2301.lean#L110) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 32 条 · 同句分段核对禁止与义务](条文补录13001.lean#L48) · [第 33 条 · 分句条件义务](条文补录601.lean#L352) · [第 34 条 · 并列原则核对](条文补录1401.lean#L208) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 36 条 · 办理管理主体](条文补录2201.lean#L233) · [第 37 条 · 条件义务](条文补录401.lean#L509) · [第 38 条 · 制定编制主体](条文补录2201.lean#L246) · [第 39 条 · 制定编制主体](条文补录2201.lean#L259) · [第 41 条 · 分项义务](条文补录301.lean#L568) · [第 43 条 · 标准规范核对](条文补录1401.lean#L221) · [第 44 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 45 条 · 鼓励与支持事项](条文补录1501.lean#L208) · [第 46 条 · 擅自行为限制](条文补录1301.lean#L429) · [第 47 条 · 责任转致核对](条文补录3301.lean#L82) · [第 48 条 · 罚款区间](条文补录001.lean#L1307) · [第 49 条 · 任一情形](条文补录001.lean#L1331) · [第 50 条 · 罚款区间](条文补录001.lean#L1348) · [第 51 条 · 罚款区间](数值规则.lean#L211) · [第 52 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 54 条 · 制定编制主体](条文补录2201.lean#L272) · [第 55 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 56 条 · 施行日](条文补录14201.lean#L210) |
-| [郑州市城市房地产市场管理条例](原文/郑州市城市房地产市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284d8b470c45) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 4 条 · 加强工作](条文补录1701.lean#L116) · [第 5 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 6 条 · 按分工核对职责与配合记录](条文补录12601.lean#L59) · [第 7 条 · 同版术语与属类核对](条文补录10801.lean#L29) · [第 9 条 · 任一情形](条文补录001.lean#L1361) · [第 11 条 · 登记备案要求](条文补录2401.lean#L50) · [第 12 条 · 并列行为核对](条文补录2301.lean#L124) · [第 13 条 · 提前量](条文补录101.lean#L421) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 15 条 · 分项义务](条文补录301.lean#L588) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 17 条 · 条件义务](条文补录401.lean#L522) · [第 18 条 · 期限余量](数值规则.lean#L224) · [第 19 条 · 前件合读与禁止行为](条文补录15301.lean#L281) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 21 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 22 条 · 列举事项的分项归属](条文补录12801.lean#L114) · [第 23 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L114) · [第 24 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 26 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L210) · [第 27 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 28 条 · 无偿办理](条文补录1201.lean#L299) · [第 29 条 · 条件禁止](条文补录401.lean#L535) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L95) · [第 31 条 · 法律法规转致](条文补录1001.lean#L429) · [第 32 条 · 条内完整释义与用语一致性](条文补录19401.lean#L52) · [第 33 条 · 任一情形](条文补录001.lean#L1382) · [第 34 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 35 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L228) · [第 36 条 · 公示公开要求](条文补录2401.lean#L63) · [第 37 条 · 签署事项核对](条文补录3001.lean#L51) · [第 38 条 · 列明范围的单向归入](条文补录19401.lean#L70) · [第 39 条 · 清单许可适用](条文补录2001.lean#L55) · [第 40 条 · 分项义务](条文补录301.lean#L607) · [第 41 条 · 义务](行为规范001.lean#L563) · [第 42 条 · 条件义务](条文补录401.lean#L548) · [第 43 条 · 罚款区间](条文补录001.lean#L1400) · [第 44 条 · 罚款区间](条文补录001.lean#L1413) · [第 45 条 · 限期指令核对](条文补录2601.lean#L26) · [第 46 条 · 罚款区间](条文补录001.lean#L1426) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 48 条 · 分句条件义务](条文补录601.lean#L365) · [第 49 条 · 条件许可行为](条文补录901.lean#L220) · [第 50 条 · 条件许可行为](条文补录901.lean#L233) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 52 条 · 明确转引的办理依据及事项](条文补录21601.lean#L10) · [第 53 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 54 条 · 施行日](条文补录14201.lean#L224) |
 | [郑州市城市房地产开发经营管理条例](原文/郑州市城市房地产开发经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d902f117e6) | 46 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L193) · [第 3 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 4 条 · 直接负责事项](条文补录801.lean#L386) · [第 5 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 6 条 · 行动优先性核对](条文补录2501.lean#L143) · [第 7 条 · 分句条件义务](条文补录601.lean#L378) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 9 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 10 条 · 条件义务](条文补录401.lean#L561) · [第 11 条 · 义务与禁止](条文补录601.lean#L391) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 13 条 · 鼓励事项](条文补录1501.lean#L222) · [第 14 条 · 分项义务](条文补录301.lean#L630) · [第 15 条 · 符合要求核对](条文补录3801.lean#L68) · [第 16 条 · 分句条件义务](条文补录601.lean#L404) · [第 18 条 · 主体许可行为](条文补录901.lean#L246) · [第 19 条 · 条件义务](条文补录401.lean#L574) · [第 20 条 · 分句条件义务](条文补录601.lean#L417) · [第 21 条 · 条件禁止](条文补录401.lean#L587) · [第 22 条 · 期限余量](数值规则.lean#L238) · [第 23 条 · 义务](行为规范001.lean#L570) · [第 24 条 · 事前履责分支核对](条文补录3701.lean#L152) · [第 25 条 · 义务](行为规范001.lean#L574) · [第 26 条 · 义务](行为规范001.lean#L578) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L166) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 30 条 · 义务](行为规范001.lean#L582) · [第 31 条 · 阶段义务](条文补录501.lean#L262) · [第 32 条 · 义务](行为规范001.lean#L586) · [第 33 条 · 日数余量](条文补录001.lean#L1440) · [第 34 条 · 职责分工事项](条文补录801.lean#L401) · [第 35 条 · 加强工作](条文补录1701.lean#L129) · [第 36 条 · 罚款区间](条文补录001.lean#L1454) · [第 37 条 · 同版引条前件](条文补录10201.lean#L12) · [第 38 条 · 责令停止事项核对](条文补录8901.lean#L26) · [第 39 条 · 同版引条前件](条文补录10201.lean#L30) · [第 40 条 · 责令限期改正事项核对](条文补录8901.lean#L41) · [第 41 条 · 罚款区间](条文补录001.lean#L1467) · [第 42 条 · 罚款区间](条文补录001.lean#L1480) · [第 43 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 44 条 · 列举行为行政处分核对](条文补录3401.lean#L82) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 46 条 · 施行日](条文补录14201.lean#L238) |
 | [郑州市城市更新条例](原文/郑州市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d1a63e028091a) | 39 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L120) · [第 2 条 · 地域和事项](条文补录301.lean#L650) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L113) · [第 4 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 5 条 · 清单义务适用](条文补录2001.lean#L69) · [第 6 条 · 义务](行为规范001.lean#L593) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 8 条 · 办理程度核对](条文补录2501.lean#L156) · [第 9 条 · 义务](行为规范001.lean#L597) · [第 10 条 · 并列两项任务](条文补录1101.lean#L234) · [第 11 条 · 衔接关系核对](条文补录2701.lean#L90) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 13 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 14 条 · 清单权利适用](条文补录2001.lean#L83) · [第 15 条 · 分句条件义务](条文补录601.lean#L430) · [第 16 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 18 条 · 义务](行为规范001.lean#L601) · [第 19 条 · 条件义务](条文补录401.lean#L600) · [第 20 条 · 必经手续要求](条文补录3501.lean#L55) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 22 条 · 公示公开要求](条文补录2401.lean#L76) · [第 23 条 · 依规办理核对](条文补录3801.lean#L82) · [第 24 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 25 条 · 事后授权分支核对](条文补录3701.lean#L194) · [第 26 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 28 条 · 制定编制主体](条文补录2201.lean#L285) · [第 29 条 · 条件义务](条文补录401.lean#L613) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 31 条 · 可选办理方式](条文补录3101.lean#L124) · [第 32 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 33 条 · 制定文件](条文补录1601.lean#L246) · [第 34 条 · 办理程度核对](条文补录2501.lean#L169) · [第 35 条 · 相邻行为分别核对权利与义务](条文补录17701.lean#L30) · [第 36 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 37 条 · 法律法规转致](条文补录1001.lean#L481) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 39 条 · 施行日](条文补录001.lean#L1493) |
 | [郑州市大气污染防治条例](原文/郑州市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a080aba044758c) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 5 条 · 公示公开要求](条文补录2401.lean#L89) · [第 6 条 · 义务](行为规范001.lean#L619) · [第 7 条 · 义务](行为规范001.lean#L623) · [第 8 条 · 并列五项任务](条文补录1101.lean#L247) · [第 9 条 · 层级履行核对](条文补录4701.lean#L13) · [第 10 条 · 制定文件](条文补录1601.lean#L285) · [第 11 条 · 义务](行为规范001.lean#L627) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 14 条 · 条件权利行使](条文补录901.lean#L259) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 16 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 17 条 · 并列行为核对](条文补录2301.lean#L138) · [第 18 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 19 条 · 并列两项任务](条文补录1101.lean#L260) · [第 20 条 · 行动合法性核对](条文补录2501.lean#L208) · [第 21 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 22 条 · 批准或同意等前提](条文补录501.lean#L275) · [第 23 条 · 义务](行为规范001.lean#L631) · [第 24 条 · 条件义务](条文补录401.lean#L678) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 26 条 · 会同办理](条文补录1201.lean#L312) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 29 条 · 适用语境与禁止行为](条文补录13801.lean#L79) · [第 30 条 · 条件禁止](条文补录401.lean#L691) · [第 31 条 · 前件合读与禁止行为](条文补录15301.lean#L371) · [第 32 条 · 主体许可行为](条文补录901.lean#L272) · [第 33 条 · 职责分工事项](条文补录801.lean#L431) · [第 34 条 · 并列义务](条文补录401.lean#L704) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 37 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 38 条 · 义务](行为规范001.lean#L635) · [第 39 条 · 分项义务](条文补录301.lean#L666) · [第 40 条 · 并列行为核对](条文补录2301.lean#L152) · [第 41 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 43 条 · 分句条件义务](条文补录601.lean#L482) · [第 44 条 · 明示途径核对](条文补录2701.lean#L116) · [第 45 条 · 条件义务](条文补录401.lean#L717) · [第 46 条 · 条件履责分支核对](条文补录3701.lean#L236) · [第 47 条 · 明确要求的前件与履行记录](条文补录17201.lean#L30) · [第 48 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 50 条 · 并列主体禁令核对](条文补录5401.lean#L11) · [第 51 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 52 条 · 司法机关追究分支](条文补录1001.lean#L507) · [第 53 条 · 任一情形](条文补录001.lean#L1541) · [第 54 条 · 处罚条件及认定核对](条文补录13701.lean#L65) · [第 55 条 · 罚款区间](条文补录001.lean#L1559) · [第 56 条 · 罚款区间](数值规则.lean#L265) · [第 57 条 · 列举行为处分核对](条文补录3401.lean#L96) · [第 58 条 · 施行日](条文补录14201.lean#L266) |
@@ -2151,8 +2889,6 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [郑州市燃气管理条例](原文/郑州市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193095199f12019) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L476) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 3 条 · 地域和事项](条文补录301.lean#L1100) · [第 4 条 · 直接负责事项](条文补录801.lean#L536) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 7 条 · 规划方案核对](条文补录1401.lean#L351) · [第 8 条 · 办理管理主体](条文补录2201.lean#L415) · [第 9 条 · 条件授权分支核对](条文补录3701.lean#L320) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L885) · [第 11 条 · 两类引用要求核对](条文补录5201.lean#L237) · [第 12 条 · 禁止](行为规范001.lean#L928) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L975) · [第 14 条 · 义务](行为规范001.lean#L932) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L215) · [第 16 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 17 条 · 提前量](条文补录101.lean#L518) · [第 18 条 · 义务](行为规范001.lean#L936) · [第 19 条 · 分项义务](条文补录301.lean#L1116) · [第 20 条 · 提前量](条文补录101.lean#L530) · [第 21 条 · 明示必要前提与行为顺序](条文补录23301.lean#L24) · [第 22 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 23 条 · 分项义务](条文补录301.lean#L1136) · [第 24 条 · 行动合法性核对](条文补录2501.lean#L260) · [第 25 条 · 并列行为核对](条文补录2301.lean#L236) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L988) · [第 27 条 · 擅自行为限制](条文补录1301.lean#L1001) · [第 28 条 · 同一记录可选事项核对](条文补录6701.lean#L283) · [第 29 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L318) · [第 30 条 · 工作日数余量](条文补录001.lean#L2510) · [第 31 条 · 期限余量](数值规则.lean#L494) · [第 32 条 · 义务](行为规范001.lean#L940) · [第 33 条 · 办理管理主体](条文补录2201.lean#L428) · [第 34 条 · 禁止行为](条文补录001.lean#L2524) · [第 35 条 · 日数余量](条文补录001.lean#L2546) · [第 36 条 · 同案两步履行核对](条文补录6001.lean#L130) · [第 37 条 · 禁止](行为规范001.lean#L944) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L336) · [第 39 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L336) · [第 40 条 · 义务](行为规范001.lean#L948) · [第 41 条 · 标准规范核对](条文补录1401.lean#L364) · [第 42 条 · 禁止行为](条文补录001.lean#L2561) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L605) · [第 44 条 · 可选办理方式](条文补录3101.lean#L166) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L623) · [第 46 条 · 任一情形](条文补录001.lean#L2582) · [第 47 条 · 罚款区间](条文补录001.lean#L2605) · [第 48 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 49 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L198) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L676) · [第 51 条 · 分项释义同一对象核对](条文补录9201.lean#L86) · [第 52 条 · 可选行为逐份记录核对](条文补录9101.lean#L282) · [第 53 条 · 施行日](条文补录14201.lean#L510) |
 | [郑州市生态林管理条例](原文/郑州市生态林管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a080ad234f759b) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L84) · [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L102) · [第 4 条 · 协调关系核对](条文补录2701.lean#L194) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L506) · [第 6 条 · 直接负责事项](条文补录801.lean#L551) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 8 条 · 义务](行为规范001.lean#L970) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L273) · [第 10 条 · 办理管理主体](条文补录2201.lean#L441) · [第 11 条 · 组织实施主体](条文补录2201.lean#L454) · [第 12 条 · 分句条件义务](条文补录601.lean#L911) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L207) · [第 14 条 · 另有约定例外核对](条文补录8001.lean#L56) · [第 15 条 · 并列行动分别核对](条文补录6001.lean#L145) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L520) · [第 18 条 · 义务](行为规范001.lean#L974) · [第 19 条 · 鼓励事项](条文补录1501.lean#L320) · [第 21 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L164) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L731) · [第 23 条 · 并列义务](条文补录401.lean#L1094) · [第 24 条 · 及时办理](条文补录1201.lean#L533) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1027) · [第 27 条 · 禁止行为](条文补录002.lean#L14) · [第 28 条 · 条件义务](条文补录401.lean#L1107) · [第 29 条 · 分句条件义务](条文补录601.lean#L924) · [第 30 条 · 条件义务](条文补录401.lean#L1120) · [第 31 条 · 决定审批主体](条文补录2201.lean#L467) · [第 32 条 · 列举前两项归类核对](条文补录6101.lean#L198) · [第 33 条 · 原列首项的适用要件与按项核对列明范围](条文补录21901.lean#L12) · [第 34 条 · 普遍禁止](条文补录701.lean#L170) · [第 35 条 · 限期指令核对](条文补录2601.lean#L82) · [第 36 条 · 任一情形](条文补录002.lean#L37) · [第 37 条 · 罚款区间](数值规则.lean#L521) · [第 38 条 · 任一情形](条文补录002.lean#L52) · [第 39 条 · 责令事项及前提核对](条文补录13701.lean#L137) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 41 条 · 条件履责分支核对](条文补录3701.lean#L362) · [第 42 条 · 按引导语核对前两项的归属](条文补录16301.lean#L249) · [第 43 条 · 施行日](条文补录14201.lean#L538) |
 | [郑州市矿产资源管理条例](原文/郑州市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174c38ea10702a9) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L521) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L152) · [第 3 条 · 直接禁止行为](条文补录14818.lean#L13) · [第 4 条 · 办理程度核对](条文补录2501.lean#L286) · [第 5 条 · 义务](行为规范001.lean#L981) · [第 6 条 · 协助职责核对](条文补录2801.lean#L182) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L524) · [第 8 条 · 明示办理依据核对](条文补录6301.lean#L74) · [第 9 条 · 主体权利行使](条文补录901.lean#L480) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L937) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L1040) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1053) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L300) · [第 14 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L354) · [第 15 条 · 所列节点之后的承办核对](条文补录10601.lean#L63) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L950) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L376) · [第 18 条 · 义务](行为规范001.lean#L985) · [第 19 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 20 条 · 按明文援引核对办理](条文补录9401.lean#L164) · [第 21 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 22 条 · 义务](行为规范001.lean#L989) · [第 23 条 · 义务](行为规范001.lean#L993) · [第 24 条 · 义务](行为规范001.lean#L997) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L315) · [第 26 条 · 制定文件](条文补录1601.lean#L519) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L1066) · [第 28 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 29 条 · 期限余量](数值规则.lean#L534) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L963) · [第 32 条 · 依指定依据办理](条文补录1201.lean#L546) · [第 33 条 · 义务](行为规范001.lean#L1001) · [第 34 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [第 35 条 · 正向行为及其限定核对](条文补录7601.lean#L540) · [第 36 条 · 义务和义务分句分别核对](条文补录10301.lean#L140) · [第 38 条 · 义务](行为规范001.lean#L1005) · [第 39 条 · 处理依据转引核对](条文补录13701.lean#L155) · [第 40 条 · 任一情形](条文补录002.lean#L67) · [第 41 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 42 条 · 明列事项的承办核对](条文补录10601.lean#L97) · [第 43 条 · 施行日](条文补录14201.lean#L552) |
-| [郑州市确定土地权属条例](原文/郑州市确定土地权属条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284884950791) | 58 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L210) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 办理管理主体](条文补录2201.lean#L480) · [第 4 条 · 办理管理主体](条文补录2201.lean#L493) · [第 5 条 · 完整前件与适用依据分支](条文补录13201.lean#L113) · [第 6 条 · 阶段义务](条文补录501.lean#L483) · [第 13 条 · 前件和对应事项之事实前提](条文补录19501.lean#L116) · [第 14 条 · 单类引用要求核对](条文补录5201.lean#L252) · [第 15 条 · 同一事项的主体范围与行使权利](条文补录23501.lean#L11) · [第 16 条 · 列举情形择一核对](条文补录4201.lean#L277) · [第 17 条 · 前件和对应事项之事前办理](条文补录19501.lean#L134) · [第 21 条 · 前件和对应事项之事实前提](条文补录19501.lean#L152) · [第 22 条 · 分句前提与独立行权核查](条文补录19701.lean#L45) · [第 23 条 · 办理管理主体](条文补录2201.lean#L506) · [第 27 条 · 完整前件与适用依据分支](条文补录13201.lean#L130) · [第 33 条 · 指定事件之后的办理记录](条文补录13601.lean#L58) · [第 36 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 37 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L30) · [第 38 条 · 另有规定例外核对](条文补录8001.lean#L71) · [第 39 条 · 前件和对应事项之事实前提](条文补录19501.lean#L170) · [第 40 条 · 首项核对办理规定](条文补录17501.lean#L75) · [第 41 条 · 前件和对应事项之事实前提](条文补录19501.lean#L188) · [第 42 条 · 前件和对应事项之事实前提](条文补录19501.lean#L206) · [第 44 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L232) · [第 45 条 · 完整前件与适用依据分支](条文补录13201.lean#L147) · [第 47 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L48) · [第 48 条 · 按项核对办理规定](条文补录9301.lean#L216) · [第 49 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L66) · [第 50 条 · 前件和对应事项之事实前提](条文补录19501.lean#L224) · [第 52 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L84) · [第 53 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L284) · [第 54 条 · 按项核对办理要求](条文补录9301.lean#L233) · [第 55 条 · 完整前件与指定办理分支](条文补录13201.lean#L164) · [第 56 条 · 完整前件与适用依据分支](条文补录13201.lean#L181) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 58 条 · 施行日](条文补录14201.lean#L566) |
-| [郑州市科学技术普及条例](原文/郑州市科学技术普及条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612851aade1165) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L84) · [第 3 条 · 地域和事项](条文补录301.lean#L1235) · [第 4 条 · 办理管理主体](条文补录2201.lean#L532) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 6 条 · 并列三项任务](条文补录1101.lean#L481) · [第 7 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L301) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L148) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L1079) · [第 12 条 · 清单许可适用](条文补录2001.lean#L153) · [第 13 条 · 行使条件与完整事项](条文补录2101.lean#L207) · [第 14 条 · 义务](行为规范001.lean#L99) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L220) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L233) · [第 18 条 · 义务](行为规范001.lean#L103) · [第 19 条 · 加强工作](条文补录1701.lean#L285) · [第 20 条 · 并列两项任务](条文补录1101.lean#L494) · [第 21 条 · 遵照依据核对](条文补录2701.lean#L246) · [第 23 条 · 列举前两项归类核对](条文补录6101.lean#L215) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L584) · [第 25 条 · 办理程度核对](条文补录2501.lean#L299) · [第 26 条 · 义务限定核对·接收方](条文补录10001.lean#L75) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L1092) · [第 28 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L408) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L426) · [第 30 条 · 逐项权利核对](条文补录4301.lean#L44) · [第 31 条 · 分项义务](条文补录301.lean#L1251) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L749) · [第 34 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L102) · [第 35 条 · 并列义务](条文补录401.lean#L1146) · [第 36 条 · 可选组织及规划](条文补录3101.lean#L180) · [第 37 条 · 义务](行为规范001.lean#L107) · [第 38 条 · 义务](行为规范001.lean#L111) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L715) · [第 40 条 · 责令改正事项核对](条文补录8901.lean#L56) · [第 41 条 · 处分对象及认定核对](条文补录13701.lean#L191) · [第 42 条 · 机关承办候选逐项核对](条文补录6601.lean#L58) · [第 43 条 · 义务履行逐份记录核对](条文补录9101.lean#L444) · [第 44 条 · 施行日](条文补录14201.lean#L597) |
 | [郑州市节约用水条例](原文/郑州市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174bf97d20174c386b6dd0222) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 地域和事项](条文补录301.lean#L1271) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L41) · [第 4 条 · 加强工作](条文补录1701.lean#L298) · [第 5 条 · 机构职责及分工核对](条文补录8401.lean#L26) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L767) · [第 7 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 8 条 · 组织实施主体](条文补录2201.lean#L545) · [第 9 条 · 义务](行为规范001.lean#L1023) · [第 10 条 · 义务](行为规范001.lean#L1027) · [第 11 条 · 备案报送路径与载明机关](条文补录7801.lean#L25) · [第 12 条 · 义务](行为规范001.lean#L1031) · [第 13 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 14 条 · 义务](行为规范001.lean#L1035) · [第 15 条 · 条件义务](条文补录401.lean#L1159) · [第 16 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L102) · [第 17 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L120) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L250) · [第 19 条 · 办理管理主体](条文补录2201.lean#L558) · [第 20 条 · 义务](行为规范001.lean#L1039) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 22 条 · 分句条件义务](条文补录601.lean#L989) · [第 23 条 · 普遍禁止](条文补录701.lean#L209) · [第 24 条 · 义务](行为规范001.lean#L1043) · [第 25 条 · 分句条件义务](条文补录601.lean#L1002) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L318) · [第 27 条 · 阶段义务](条文补录501.lean#L496) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L1105) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L1118) · [第 30 条 · 条件义务](条文补录401.lean#L1172) · [第 31 条 · 行动优先性核对](条文补录2501.lean#L312) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L1015) · [第 33 条 · 根据实际情况办理](条文补录1801.lean#L168) · [第 34 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 35 条 · 正向行为及其限定核对](条文补录7601.lean#L556) · [第 36 条 · 层级履行核对](条文补录4701.lean#L58) · [第 37 条 · 条件义务](条文补录401.lean#L1185) · [第 38 条 · 列举条件择一核对](条文补录4201.lean#L291) · [第 39 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L202) · [第 40 条 · 罚款区间](条文补录002.lean#L140) · [第 41 条 · 罚款区间](条文补录002.lean#L161) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L572) · [第 43 条 · 罚款区间](数值规则.lean#L560) · [第 44 条 · 罚款区间](条文补录002.lean#L176) · [第 45 条 · 单独分句中的选择办理](条文补录16401.lean#L101) · [第 46 条 · 列举行为行政处分核对](条文补录3401.lean#L180) · [第 47 条 · 施行日](条文补录14201.lean#L611) |
 | [郑州市规范城市客运行为若干规定](原文/郑州市规范城市客运行为若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e01858153327f0c1c) | 16 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L246) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L389) · [第 3 条 · 须事先办理手续](条文补录1301.lean#L1131) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L1144) · [第 5 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L62) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L597) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L785) · [第 8 条 · 前件合读与选择办理](条文补录15301.lean#L803) · [第 9 条 · 任一情形](条文补录002.lean#L190) · [第 10 条 · 罚款区间](数值规则.lean#L574) · [第 11 条 · 罚款区间](条文补录002.lean#L206) · [第 12 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L266) · [第 13 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 14 条 · 条件义务](条文补录401.lean#L1198) · [第 15 条 · 参照执行与事项核对](条文补录8501.lean#L403) · [第 16 条 · 施行日](条文补录14201.lean#L625) |
 | [郑州市贾鲁河保护条例](原文/郑州市贾鲁河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a080adbd032002) | 53 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L417) · [第 3 条 · 并列原则核对](条文补录1401.lean#L416) · [第 4 条 · 直接负责事项](条文补录801.lean#L596) · [第 5 条 · 直接负责事项](条文补录801.lean#L611) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L221) · [第 7 条 · 义务](行为规范001.lean#L1050) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 9 条 · 与字限定与同案行为核对](条文补录8101.lean#L56) · [第 10 条 · 办理程度核对](条文补录2501.lean#L325) · [第 11 条 · 义务](行为规范001.lean#L1054) · [第 12 条 · 义务](行为规范001.lean#L1058) · [第 13 条 · 义务](行为规范001.lean#L1062) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L240) · [第 15 条 · 义务](行为规范001.lean#L1066) · [第 16 条 · 阶段义务](条文补录501.lean#L509) · [第 17 条 · 义务](行为规范001.lean#L1070) · [第 18 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 19 条 · 行动合法性核对](条文补录2501.lean#L338) · [第 20 条 · 分项义务](条文补录301.lean#L1287) · [第 21 条 · 加强工作力度核对](条文补录2801.lean#L221) · [第 22 条 · 办理程度核对](条文补录2501.lean#L351) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 24 条 · 擅自行为限制](条文补录14818.lean#L26) · [第 25 条 · 及时办理](条文补录1201.lean#L585) · [第 26 条 · 办理程度核对](条文补录2501.lean#L364) · [第 27 条 · 会同分工核对](条文补录4401.lean#L12) · [第 28 条 · 制定编制主体](条文补录2201.lean#L571) · [第 29 条 · 分项禁止](条文补录301.lean#L1308) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L1157) · [第 31 条 · 义务](行为规范001.lean#L1074) · [第 32 条 · 义务](行为规范001.lean#L1078) · [第 33 条 · 义务](行为规范001.lean#L1082) · [第 34 条 · 组织活动](条文补录1701.lean#L311) · [第 35 条 · 加强工作](条文补录1701.lean#L324) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L821) · [第 37 条 · 选项和禁令分句分别核对](条文补录10301.lean#L172) · [第 38 条 · 根据实际情况办理](条文补录1801.lean#L194) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L588) · [第 40 条 · 并列两项任务](条文补录1101.lean#L507) · [第 41 条 · 并列两项任务](条文补录1101.lean#L520) · [第 42 条 · 义务](行为规范001.lean#L1086) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [第 44 条 · 制定文件](条文补录1601.lean#L610) · [第 45 条 · 义务](行为规范001.lean#L1090) · [第 46 条 · 鼓励事项](条文补录1501.lean#L362) · [第 47 条 · 加强工作](条文补录1701.lean#L337) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 49 条 · 法律法规转致](条文补录1001.lean#L728) · [第 50 条 · 罚款区间](数值规则.lean#L587) · [第 51 条 · 罚款区间](条文补录002.lean#L222) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L741) · [第 53 条 · 施行日](条文补录14201.lean#L639) |

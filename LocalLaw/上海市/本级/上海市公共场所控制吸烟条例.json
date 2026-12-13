@@ -1,0 +1,17 @@
+{
+  "title": "上海市公共场所控制吸烟条例",
+  "authority": "上海市人民代表大会常务委员会",
+  "version": "索引公布日 2022-10-28，施行日 2022-10-28",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181868d680801869272ed1b7e85",
+  "total": 23,
+  "articles": [
+    {
+      "number": 3,
+      "part": "控烟工作的治理原则",
+      "rule": "以合取表示条例并列列出的场所限定、分类管理、单位负责、公众参与和综合治理。",
+      "claim": "缺少公众参与的方案未同时体现五项原则。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市公共场所控制吸烟条例».lackOfPublicParticipationFailsPrinciples",
+      "text": "第三条　本市控烟工作实行“限定场所、分类管理、单位负责、公众参与、综合治理”的原则。"
+    }
+  ]
+}

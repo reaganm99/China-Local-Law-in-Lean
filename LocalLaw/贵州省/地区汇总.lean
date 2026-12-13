@@ -53,6 +53,7 @@ import LocalLaw.«贵州省».«六盘水市».«条文补录2401»
 import LocalLaw.«贵州省».«六盘水市».«条文补录2501»
 import LocalLaw.«贵州省».«六盘水市».«条文补录2601»
 import LocalLaw.«贵州省».«六盘水市».«条文补录2701»
+import LocalLaw.«贵州省».«六盘水市».«条文补录27201»
 import LocalLaw.«贵州省».«六盘水市».«条文补录2801»
 import LocalLaw.«贵州省».«六盘水市».«条文补录2901»
 import LocalLaw.«贵州省».«六盘水市».«条文补录3001»
@@ -361,6 +362,11 @@ import LocalLaw.«贵州省».«本级».«条文补录25401»
 import LocalLaw.«贵州省».«本级».«条文补录25501»
 import LocalLaw.«贵州省».«本级».«条文补录2601»
 import LocalLaw.«贵州省».«本级».«条文补录2701»
+import LocalLaw.«贵州省».«本级».«条文补录27101»
+import LocalLaw.«贵州省».«本级».«条文补录27201»
+import LocalLaw.«贵州省».«本级».«条文补录27301»
+import LocalLaw.«贵州省».«本级».«条文补录27401»
+import LocalLaw.«贵州省».«本级».«条文补录27501»
 import LocalLaw.«贵州省».«本级».«条文补录2801»
 import LocalLaw.«贵州省».«本级».«条文补录2901»
 import LocalLaw.«贵州省».«本级».«条文补录3001»
@@ -750,14 +756,18 @@ import LocalLaw.«贵州省».«贵阳市».«贵阳市农村生活垃圾治理�
 import LocalLaw.«贵州省».«贵阳市».«贵阳市医疗急救条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市城市市容和环境卫生管理办法»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市城市节约用水管理条例»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市城镇养犬管理条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市大数据安全管理条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市实施《中华人民共和国国家通用语言文字法》办法»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市市政设施管理办法»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市建设工程抗震管理办法»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市政府数据共享开放条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市消防条例»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市烟花爆竹安全管理办法»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市物业管理规定»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市生态公益林补偿办法»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市社区戒毒康复条例»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市禁止选择性终止妊娠规定»
 import LocalLaw.«贵州省».«遵义市».«数值规则»
 import LocalLaw.«贵州省».«遵义市».«施行日期»
 import LocalLaw.«贵州省».«遵义市».«条文补录001»
@@ -1042,6 +1052,7 @@ import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录2
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录2501»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录25401»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录25501»
+import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录27201»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录2801»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录3101»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录3201»
@@ -1135,6 +1146,7 @@ import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录2
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录23501»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录2401»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录2501»
+import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录27401»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录2801»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录3101»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录3201»
@@ -1207,6 +1219,7 @@ import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补�
 import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补录2301»
 import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补录2401»
 import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补录2501»
+import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补录27501»
 import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补录2801»
 import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补录3101»
 import LocalLaw.«贵州省».«黔西南布依族苗族自治州».«条文补录3201»

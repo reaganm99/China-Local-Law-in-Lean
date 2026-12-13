@@ -79,6 +79,43 @@ def select(text):
         info=parse(q)
         if info and x.count(q)==1:return [info[0],q,list(map(len,info[1:]))]
 
+NAMED_ROLE_KINDS={'原句承办机关与指定办理环节','原句可选承办机关与办理环节'}
+KINDS.update(NAMED_ROLE_KINDS)
+NAMED_STAGE=re.compile(r'((?:可以|应当|必须)?)由([^，,。；;：:由]{0,48}?)'+options(ROLES)+
+    r'(依法予以|统一组织|依法组织|另行组织|向社会|统一|直接|具体|分别|共同|依职权|依法|及时|予以|另行|集中|负责组织|牵头|负责|依照有关规定|按照有关规定|按照规定)?'+
+    options(STEPS))
+def named_stage_parse(q):
+    from local_referrals import basis_safe
+    m=NAMED_STAGE.match(q)
+    if not m or not basis_safe(q):return
+    ctx,base,role,adv,step=m.groups()
+    tail=q[m.end():]
+    actor=base+role
+    if len(actor)>48 or not basis_safe(actor) or not basis_safe((adv or '')+step+tail):return
+    if re.search('(?:^或者|^或|^自贸区以外|在(?!地)|征兵|成立|施行|委派|委任|国家机关工作人员|办完|当事人|及其常务委员会|起草|拿到|向|^相关的|按照|受托|任命|授权|[^区市县州]的|同意|提名|主持|负责|指定|委托|同级的|政府确定|提出|代表大会代表|组成人员|通过|报请|提交|提请|报送|邀请|依照|经办|移交|指派|代理|委派|批准|审议|要求|决定|审查|组成|召开|组织.*参加|成立|牵头|进行|确认|选举|安排|召集|制定|受理|担任|和其他|需要|会同|领导|组织实施|分级|可以|共同|报经|负责人|部门及|办理|设立|公布|发布|部门或者|协助|机关或|以及|根据|人民政府和|机关、|本条|通知|聘请|指定|派出|协商|出席|确定|调查|实施|委派|形成|主持|协同|提议|[，：]|承办|[及和与、]$)',base):return
+    if not base and role in ('组织','会议','机构','部门','机关','单位','委员会','办公室','政府'):return
+    if step in ('组织','负责','作出','承担','管理','实施','发放','执行','办理','主持','协调','受理','指派','提出','确定','交付','处理','提交','提请','负责组织','指定') and not tail:return
+    if re.search('征兵|训练|戒严|武装|军事|征集|行政强制|刑事|侦查|追究|缴获|公安|保密|警|医|药|毒|治安|国家安全|火工|爆|武|枪|动员|民兵|安防|防护|防范|安全检查|生物|军|战时|验收技术|动物|疫|传染|血|防空|安检|监视|监控|网络|放射|病害|实验|诊断|兽|植物|样品|检测|菌|种苗|繁殖|检验|操作|病虫|防治|有害|品种|危险|枪|救治|射击|防盗|恐怖|实验室|弹药|化学',q):return
+    if tail and re.search('^(?:的|人|制|后|事项|机关|部门|单位|工作机构|通过的|并由|期限|前|时|以下|下列)|[，；。]|不得|除.*外|另有|前项|但|其他|由.*决定|关于|权力|另行规定的|是指|以下|以上|[^，]的[，。]|(?:的|后|时|内|之日|以来|期间|同时|之中|之日起|之前|之后|之前|期限|[、及和与或]|之内|为准|为主|结果|之一|由|前|如下|如下事项|负责|会同|程序|前提下|权限|职权|区间|等)$',tail):return
+    if step=='责令' and not re.fullmatch('(?:限期|立即|停止违法行为，)?(?:改正|整改|纠正|改正违法行为|停止违法行为|恢复原状|补办手续|退还|停止侵害)',tail):return
+    return ('原句可选承办机关与办理环节' if ctx=='可以' else '原句承办机关与指定办理环节'),ctx,base,role,adv or '',step,tail
+def named_stage_select(text):
+    if '由' not in text:return
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for sentence in re.split('[。；;]',x):
+        for m in NAMED_STAGE.finditer(sentence):
+            pre=sentence[:m.start()]
+            if re.search('^(?:由[^，]{0,50}的)|不得|不应|不是|不予|不能|不再|禁止|不必|除外|应否|是否|未经|无需|无须|无需|但|免于|否决|拒绝|不由|可以不|不宜|原则上|无权|否定|未经|依照.*规定的其他|已经|本应|许可的|未按|其他情形|另有规定|可以.{1,20}$|(?:可|应|所|理|案|事|原|缘|借|按|能|根据|须|认为|被|规定|与|经|受|含|自|非|无|其他|已经|已|如|需|不|未|自由|必须经|是|指|让|因|责任|检查|以|之前|或者|除)$',pre):continue
+            action=re.split('[，,：:]',sentence[m.end():])[0]
+            if re.search('^(?:的|负责的|实施的|人|制|通过的|前|后|权|条件|确定的|职权|权限|范围|期限|时|事项|或者|之日|工作机构|下列|规则|会议|机构|机关|组织的|人员|部门)|的$|(?:后|前|时|后方可|后报|之一|之日起|后再|后由|后向|为准|为主|之内|之日|期间|同时)$|共同.*的|，但|不予',action):continue
+            if re.search('另有规定|除外|，但|依据.*的决定|不同意|的由|的其他|不按照|不予|不得|交由.*的，|由.*的事项|是否',sentence[m.start():]):continue
+            if re.search('监督下|^下|的(?:重大事项|条例|立法项目|决定|报告|规定|文件|议案|事项|批准|程序|地方性法规|人员|申请|情形|计划|方案|其他|方式|办法|责任|材料|期限|意见|命令|目录|权利|通告|建议)|^(?:的|和|及|或者|人员|期限|名单|权|职责|授权|内容)|后方|自.*之日起',action):continue
+            if m[5]=='负责' and action.startswith(('人','的','制')):continue
+            for q in dict.fromkeys([m[0]+action,m[0]]):
+                if x.count(q)!=1:continue
+                z=named_stage_parse(q)
+                if z:return [z[0],q,list(map(len,z[1:]))]
+
 INTRO='''import LocalLaw.AssignedOffices
 
 /- 仅核对引文指明的承办机构与办理环节。适用条件、管辖、授权、下一环节和法律后果另核。
@@ -91,7 +128,7 @@ open LocalLaw.AssignedOffices
 '''
 
 def render_clause(tag,kind,quote):
-    label,ctx,base,role,adverb,step,tail=parse(quote)
+    label,ctx,base,role,adverb,step,tail=named_stage_parse(quote) if kind in NAMED_ROLE_KINDS else parse(quote)
     assert label==kind
     office=ROLES[role]
     phase=STEPS[step]

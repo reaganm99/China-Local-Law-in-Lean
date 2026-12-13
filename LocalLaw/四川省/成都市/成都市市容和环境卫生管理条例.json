@@ -1,0 +1,17 @@
+{
+  "title": "成都市市容和环境卫生管理条例",
+  "authority": "成都市人民代表大会常务委员会",
+  "version": "索引公布日 2018-10-11，施行日 2018-10-11",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf217c693efe",
+  "total": 74,
+  "articles": [
+    {
+      "number": 5,
+      "part": "市容和环境卫生管理原则",
+      "rule": "以五个独立分量表示条文并列的五项原则。",
+      "claim": "符合本条须同时涵盖五项原则。",
+      "theorem": "LocalLaw.«四川省».«成都市».«成都市市容和环境卫生管理条例».hasCityAppearancePrinciples_iff",
+      "text": "第五条　本市市容和环境卫生管理工作实行统一领导、分级负责、属地管理、公众参与、社会监督的原则。"
+    }
+  ]
+}

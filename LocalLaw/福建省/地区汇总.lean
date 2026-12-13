@@ -66,6 +66,7 @@ import LocalLaw.«福建省».«三明市».«条文补录2401»
 import LocalLaw.«福建省».«三明市».«条文补录2501»
 import LocalLaw.«福建省».«三明市».«条文补录2601»
 import LocalLaw.«福建省».«三明市».«条文补录2701»
+import LocalLaw.«福建省».«三明市».«条文补录27401»
 import LocalLaw.«福建省».«三明市».«条文补录2801»
 import LocalLaw.«福建省».«三明市».«条文补录2901»
 import LocalLaw.«福建省».«三明市».«条文补录301»
@@ -463,6 +464,8 @@ import LocalLaw.«福建省».«宁德市».«条文补录2301»
 import LocalLaw.«福建省».«宁德市».«条文补录2401»
 import LocalLaw.«福建省».«宁德市».«条文补录2501»
 import LocalLaw.«福建省».«宁德市».«条文补录2701»
+import LocalLaw.«福建省».«宁德市».«条文补录27201»
+import LocalLaw.«福建省».«宁德市».«条文补录27301»
 import LocalLaw.«福建省».«宁德市».«条文补录2801»
 import LocalLaw.«福建省».«宁德市».«条文补录2901»
 import LocalLaw.«福建省».«宁德市».«条文补录301»
@@ -681,6 +684,11 @@ import LocalLaw.«福建省».«本级».«条文补录25401»
 import LocalLaw.«福建省».«本级».«条文补录25501»
 import LocalLaw.«福建省».«本级».«条文补录2601»
 import LocalLaw.«福建省».«本级».«条文补录2701»
+import LocalLaw.«福建省».«本级».«条文补录27101»
+import LocalLaw.«福建省».«本级».«条文补录27201»
+import LocalLaw.«福建省».«本级».«条文补录27301»
+import LocalLaw.«福建省».«本级».«条文补录27401»
+import LocalLaw.«福建省».«本级».«条文补录27501»
 import LocalLaw.«福建省».«本级».«条文补录2801»
 import LocalLaw.«福建省».«本级».«条文补录2901»
 import LocalLaw.«福建省».«本级».«条文补录3001»
@@ -1143,6 +1151,7 @@ import LocalLaw.«福建省».«福州市».«条文补录25301»
 import LocalLaw.«福建省».«福州市».«条文补录25401»
 import LocalLaw.«福建省».«福州市».«条文补录2601»
 import LocalLaw.«福建省».«福州市».«条文补录2701»
+import LocalLaw.«福建省».«福州市».«条文补录27201»
 import LocalLaw.«福建省».«福州市».«条文补录2801»
 import LocalLaw.«福建省».«福州市».«条文补录2901»
 import LocalLaw.«福建省».«福州市».«条文补录3001»
@@ -1215,15 +1224,19 @@ import LocalLaw.«福建省».«福州市».«条文补录9701»
 import LocalLaw.«福建省».«福州市».«条文补录9801»
 import LocalLaw.«福建省».«福州市».«条文补录9901»
 import LocalLaw.«福建省».«福州市».«福州保税区条例»
+import LocalLaw.«福建省».«福州市».«福州市专利保护与促进若干规定»
 import LocalLaw.«福建省».«福州市».«福州市中小学校学生安全防范和伤害事故处理条例»
 import LocalLaw.«福建省».«福州市».«福州市人民代表大会代表建议、批评和意见处理办法»
 import LocalLaw.«福建省».«福州市».«福州市人民代表大会常务委员会立法听证办法»
 import LocalLaw.«福建省».«福州市».«福州市人民代表大会议事规则»
 import LocalLaw.«福建省».«福州市».«福州市人民防空警报设施管理办法»
 import LocalLaw.«福建省».«福州市».«福州市保护城市中学小学幼儿园建设用地若干规定»
+import LocalLaw.«福建省».«福州市».«福州市保障台湾同胞投资权益若干规定»
+import LocalLaw.«福建省».«福州市».«福州市全日制民办教育若干规定»
 import LocalLaw.«福建省».«福州市».«福州市农业技术推广若干规定»
 import LocalLaw.«福建省».«福州市».«福州市历史文化名城保护条例»
 import LocalLaw.«福建省».«福州市».«福州市城乡规划条例»
+import LocalLaw.«福建省».«福州市».«福州市城市公园管理办法»
 import LocalLaw.«福建省».«福州市».«福州市城市养犬管理条例»
 import LocalLaw.«福建省».«福州市».«福州市城市内河管理条例»
 import LocalLaw.«福建省».«福州市».«福州市寿山石资源保护办法»

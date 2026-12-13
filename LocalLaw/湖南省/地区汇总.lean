@@ -172,6 +172,7 @@ import LocalLaw.«湖南省».«岳阳市».«条文补录2501»
 import LocalLaw.«湖南省».«岳阳市».«条文补录25301»
 import LocalLaw.«湖南省».«岳阳市».«条文补录2601»
 import LocalLaw.«湖南省».«岳阳市».«条文补录2701»
+import LocalLaw.«湖南省».«岳阳市».«条文补录27401»
 import LocalLaw.«湖南省».«岳阳市».«条文补录2801»
 import LocalLaw.«湖南省».«岳阳市».«条文补录2901»
 import LocalLaw.«湖南省».«岳阳市».«条文补录3001»
@@ -497,6 +498,7 @@ import LocalLaw.«湖南省».«怀化市».«条文补录2301»
 import LocalLaw.«湖南省».«怀化市».«条文补录2501»
 import LocalLaw.«湖南省».«怀化市».«条文补录25301»
 import LocalLaw.«湖南省».«怀化市».«条文补录2701»
+import LocalLaw.«湖南省».«怀化市».«条文补录27401»
 import LocalLaw.«湖南省».«怀化市».«条文补录2801»
 import LocalLaw.«湖南省».«怀化市».«条文补录2901»
 import LocalLaw.«湖南省».«怀化市».«条文补录3001»
@@ -710,6 +712,10 @@ import LocalLaw.«湖南省».«本级».«条文补录25301»
 import LocalLaw.«湖南省».«本级».«条文补录25501»
 import LocalLaw.«湖南省».«本级».«条文补录2601»
 import LocalLaw.«湖南省».«本级».«条文补录2701»
+import LocalLaw.«湖南省».«本级».«条文补录27101»
+import LocalLaw.«湖南省».«本级».«条文补录27201»
+import LocalLaw.«湖南省».«本级».«条文补录27401»
+import LocalLaw.«湖南省».«本级».«条文补录27501»
 import LocalLaw.«湖南省».«本级».«条文补录2801»
 import LocalLaw.«湖南省».«本级».«条文补录2901»
 import LocalLaw.«湖南省».«本级».«条文补录3001»
@@ -942,6 +948,7 @@ import LocalLaw.«湖南省».«永州市».«条文补录2301»
 import LocalLaw.«湖南省».«永州市».«条文补录2401»
 import LocalLaw.«湖南省».«永州市».«条文补录2501»
 import LocalLaw.«湖南省».«永州市».«条文补录2701»
+import LocalLaw.«湖南省».«永州市».«条文补录27201»
 import LocalLaw.«湖南省».«永州市».«条文补录2801»
 import LocalLaw.«湖南省».«永州市».«条文补录2901»
 import LocalLaw.«湖南省».«永州市».«条文补录301»
@@ -1064,6 +1071,7 @@ import LocalLaw.«湖南省».«湘潭市».«条文补录2401»
 import LocalLaw.«湖南省».«湘潭市».«条文补录2501»
 import LocalLaw.«湖南省».«湘潭市».«条文补录2601»
 import LocalLaw.«湖南省».«湘潭市».«条文补录2701»
+import LocalLaw.«湖南省».«湘潭市».«条文补录27101»
 import LocalLaw.«湖南省».«湘潭市».«条文补录2801»
 import LocalLaw.«湖南省».«湘潭市».«条文补录2901»
 import LocalLaw.«湖南省».«湘潭市».«条文补录3001»
@@ -1200,6 +1208,7 @@ import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录2
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录2501»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录25301»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录25501»
+import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录27201»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录2801»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录2901»
 import LocalLaw.«湖南省».«湘西土家族苗族自治州».«条文补录3101»
@@ -1759,6 +1768,8 @@ import LocalLaw.«湖南省».«长沙市».«条文补录25301»
 import LocalLaw.«湖南省».«长沙市».«条文补录25401»
 import LocalLaw.«湖南省».«长沙市».«条文补录2601»
 import LocalLaw.«湖南省».«长沙市».«条文补录2701»
+import LocalLaw.«湖南省».«长沙市».«条文补录27101»
+import LocalLaw.«湖南省».«长沙市».«条文补录27501»
 import LocalLaw.«湖南省».«长沙市».«条文补录2801»
 import LocalLaw.«湖南省».«长沙市».«条文补录2901»
 import LocalLaw.«湖南省».«长沙市».«条文补录3001»
@@ -1832,6 +1843,8 @@ import LocalLaw.«湖南省».«长沙市».«条文补录9801»
 import LocalLaw.«湖南省».«长沙市».«条文补录9901»
 import LocalLaw.«湖南省».«长沙市».«浏阳河管理条例»
 import LocalLaw.«湖南省».«长沙市».«行为规范001»
+import LocalLaw.«湖南省».«长沙市».«长沙市人民代表大会及其常务委员会制定地方性法规条例»
+import LocalLaw.«湖南省».«长沙市».«长沙市人民代表大会常务委员会立法听证办法»
 import LocalLaw.«湖南省».«长沙市».«长沙市公路管理规定»
 import LocalLaw.«湖南省».«长沙市».«长沙市关于集会游行示威的规定»
 import LocalLaw.«湖南省».«长沙市».«长沙市养犬管理条例»
@@ -1845,8 +1858,10 @@ import LocalLaw.«湖南省».«长沙市».«长沙市平安建设条例»
 import LocalLaw.«湖南省».«长沙市».«长沙市机动车和非道路移动机械排放污染防治条例»
 import LocalLaw.«湖南省».«长沙市».«长沙市株树桥水库饮用水水源保护条例»
 import LocalLaw.«湖南省».«长沙市».«长沙市湿地保护条例»
+import LocalLaw.«湖南省».«长沙市».«长沙市炭河里遗址保护条例»
 import LocalLaw.«湖南省».«长沙市».«长沙市烟花爆竹安全生产与产业引导条例»
 import LocalLaw.«湖南省».«长沙市».«长沙市爱国卫生工作若干规定»
 import LocalLaw.«湖南省».«长沙市».«长沙市轨道交通条例»
 import LocalLaw.«湖南省».«长沙市».«长沙市院前医疗急救管理条例»
 import LocalLaw.«湖南省».«长沙市».«长沙市餐饮业油烟污染防治若干规定»
+import LocalLaw.«湖南省».«长沙市».«长沙铜官窑遗址保护条例»

@@ -752,6 +752,98 @@ example : check_{tag} "不属列明类别" true true false true = none := by dec
 example : check_{tag} "个人" false true false true = none := by decide
 example : check_{tag} "{org}" true true true true = none := by decide'''
 
+EXACT_OPS={k:'整句前提与'+v for k,v in NAMES.items()}
+EXACT_KINDS=set(EXACT_OPS.values())
+KINDS.update(EXACT_KINDS)
+EXACT_SHAPE=re.compile(r'([^。：:;；]{1,122}?)(应当|必须|不得|可以|有权)([^。；;：:]{2,268})[。；;]')
+def entire_parse(q):
+    from local_referrals import basis_safe
+    if not basis_safe(q) or re.search('应令|损失由|安全检查|信息基础设施安全|预警装置|防范技术|技术参数|警卫|治安防控|安保工作|警务|药品|药材|供血|生物|监控|武术|保密|麻醉|成瘾|燃放|浓度|饲养|易燃|技术防范|防护|防盗|毒性|致害|病虫|捕杀|检验检疫|防治技术|传染|防控技术|安检|侦查|禁毒|消防设施|侵入|爆|监视|技术操作|涉枪|武装|军事|检测|下列|有以下|条例所称|是指|指的是|情形之一|，但|除外|另有规定|另行规定|能够|适用本|，除|不予|免于|免除|无须|无需|不应|不必|依据.*有关规定的，|是否|处罚|罚款|处以|违法|责令|违反|追究|，并由|未按|规定应当|应当知道|应当具备|规定的其他|包括|不得已|知道或者|经由|有权机关|有权利|提出的.*可以.*的，|有下列|允许.*可以',q):return
+    x=EXACT_SHAPE.fullmatch(q)
+    if not x or len(re.findall('应当|必须|不得|有权|可以|禁止|严禁|鼓励',q))!=1:return
+    prefix,op,action=x.groups()
+    if not basis_safe(prefix) or not basis_safe(action):return
+    if re.search('(?:不|无|未|所|有|可|应|是否|指|或|规定|以及|要求|包括|认为|使|须|按照|依照|根据|是|无须|，但|被|准许|有权|享|和|与|及|的其他|对|提醒|告知|保证|督促|建议|否|内|以及其他|称|有权利|按|除|其他|属|组织开展|作为|何种|提出|审查|、|确定|等|设|受|没有|需|并非|向|，为|，对|关于|属于|明确|引导|确认|说明|含)$|^（[一二三四五六七八九十\d]+）|^(?:对.*的|.*事项|.*的行为|[不无]|凡|由于|按照规定|本条例|规定|其中|除|第一项|其他|依法|有权|对于|在.{0,5})$|以及其他|符合.*的.*之一|单位或者个人在|除.*之外',prefix):return
+    if re.search('^(?:不|、|等|由|和|或|指|提出的|的|包括|是|有下列|依照前|按照前|具有下列|按照下列|[，,]|采取以下)|例外|审批的，|情形|的除外|属于[，。]|另行|[，、及和与或]$|的，|，(?:.*由.*承担|并由|由|或者|对.*的|其|经批准|经同意|经.*后|按照.*的|可|其他|对于|自|其中|以及其他|有条件的|该|未|如|其他|任何|但|因|由此|则|涉及|经批准的|经.*同意|县级|各地|不|使|还需|没有|除|如有|否则)|之外|以及其他.*的|(?:按|按照|没有|确定为|其他|以下|的情形|的行为|范围内|需要|办法由|已经|违反|内的|的|以外|之内|属|属于|之一)$',action):return
+    subject=prefix.split('，')[-1]
+    if not subject or not re.search(r'(?:政府|单位|组织|人|机构|主管|委员会|企业|公司|部门|协会|学校|团体|机关|场所|代表|个人|办事处|经营者|主体|公民|专门委员会|社会组织|所有者|街道办|居民|委员|农民|会议|村民|人员|当事人|成员|业主|法人|平台|管理者|负责人|权利人|参与者|申请者|出租方|承租方|一方|各方|设施|管理方|户|经营户|有关方面|管理局|理事会|常委会|总工会|工会|行业|媒体|报刊|城市|规划|项目|村民小组|有关各方|企业事业单位|集体|大专院校|公安|法院|检察院|代表大会|组织者|执法人员|学生|乡镇|公用企事业单位|各级政府|工作人员|乡（镇）|村（居）民委员会|县（市、区）|管理处|管理站|医院|各界|委托方|公共场所|职工|志愿者|董事会|社团|会|办|局|中心|监管部门|人民团体|社|市民|承包方|经营单位|社区|申请人|政府及其有关部门|乡、镇|管理机关|土地使用者|所有权人|权人|教育机构|新闻媒介|相关方|组织机构|职能部门|市|本省|本区|机关团体|自治区|特区|经营主体|群众|职能机构|代表团|合作社|城市管理者|业主大会|服务者)$',subject):return
+    ctx=prefix[:-(len(subject)+1)] if prefix!=subject else ''
+    if ctx and not basis_safe(ctx):return
+    if not basis_safe(subject):return
+    match=MANNER.match(action)
+    how=match[0] if match and len(action)>len(match[0])+2 else ''
+    return EXACT_OPS[OPS[op]],OPS[op],ctx,subject,op,how,action[len(how):]
+def entire_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall('[^。；;]+[。；;]',x):
+        if not EXACT_SHAPE.fullmatch(q) or x.count(q)!=1:continue
+        z=entire_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
+PARTY_ROLES={'应当':'duty','必须':'duty','有义务':'duty','可以':'choice','不得':'ban','有权':'right','负责':'remit'}
+PARTY_FIND={'remit':('已见履职记录','未见履职记录'),'duty':('已记载履行','缺履行记录'),'choice':('已作选择','未作选择'),'right':('已行使','未行使'),'ban':('记载受限行为','未见受限行为')}
+PARTY_LABELS=dict(zip(PARTY_FIND,['明示办理主体与职责范围','明示义务主体与共同条件','行使选择权的主体范围','权利行使者与适用条件','行为限制对象与共同例外']))
+PARTY_KINDS=set(PARTY_LABELS.values())
+KINDS.update(PARTY_KINDS)
+PARTY_INTRO='''import Std
+
+/- 此处仅翻译明示的主体范围、规范类型及必要前提。核实身份时采用原文所列的完整称谓或并列分项。
+命中一项只表明当事人在列明的主体范围内。共同办理、上下级分工、地域、时间及其他条件依归档全文核实。
+recorded 以原句节选关联同一条号下的行为记录。若节选止于职责词，具体行为和限定方式仍按原句整体核对。不能据此判断法律责任。
+-/
+namespace LocalLaw.Supplement
+
+'''
+PARTY_RX=re.compile(r'([^，,：:。；;]{2,74}?)(应当|必须|有义务|可以|不得|有权(?!利|人|限|机关|部门|单位|属|机构|方|转让|证|益|组织|者)|负责(?!人|的|制|部门|单位))')
+PARTY_END=re.compile(r'(?:机关|委员会|政府|办事处|管理处|主管部门|部门|机构|办公室|常委会|行政机关|企业|公司|协会|团体|中心|代表大会|大专院校|银行|法庭|法院|检察院|学校|单位|组织|单位和个人|公民|经营者|代表|委员|当事人|职工|个人|业主|使用人|居民|村民|所有人|管理人|委托人|代理人|申请人|用人单位|开办者|代理机构|家长|承包人|承包方|发包方|监护人|提供者|成员|工会|从业人员|管理者|组成人员|合作社|服务者|负责人|工作人员|调解员|教师|志愿者|学生|承租人|出租人|经营户|乡镇|行政相对人|义务人|权利人|董事会|理事会|幼儿园|新闻媒体|人民团体|行业协会|报刊|行政管理局|局|城镇居民|市民|消费者|建设者|法人|职能机构|开发商|物业服务人|养犬人|登记人|议案提出人|用户|人民代表|业主大会|社员|未成年人|企事业单位|投标人|招标人|采购人|受托人|建设方|销售者|生产者|自然人|学校|保护机构|经营方|乡（镇）人民政府|社区|管理委员会|社会公众)$')
+def party_parse(q):
+    from local_referrals import basis_safe
+    m=PARTY_RX.match(q)
+    if not m or not basis_safe(q):return
+    who,op=m.groups()
+    if not PARTY_END.search(who) or re.search(r'^(?:如|其|经|为|除|由|凡|依|在|对|向|因|使|关于|下列|有下列|进行|建立|未经|未依法|从|要求|根据|属于|按照|非|是|本条例|接受|符合|给予|涉及|有[一二三四五十]|与|并|同|将|或者|按|协助|但|、)|其中|按照|应当|规定|委托的|决定|依法|经批准|有下列|负责|涉及|设立|建立|需要|事项|取消|工作由|原则|提出|免除|有权|有义务|以外|以上的|必须|违法|其他有关的|且|未经|职责|属于|另有|同意|有责任|是指|取得|指定|办理|超过|达到|享受|违反|上报|可能|组织.*实施|的有关|申请.*由|前款|除外|本条|实行|不属于|接受|其他情形|形成|明确|指导|委托.*办理|及其[^、]*的|有关的|分工|会同|根据|设在|分级|选举|经费|予以|按照|设区的市人民政府确定|授权|是|同时',who):return
+    if re.search('传染|疾病|兽医|屠宰|种群|饲养|监测|蚕种|监控|检测设备|非现场|装置|仪器|警示设备|卡口|易燃|安全防护|装备|血站|射击|联网|警|火工|公安全|安全检查|安全保卫|安防|网络|毒|警报|战时|治安|安全防范|实验|生物|畜禽|医药|医疗|预警|安全监控|生化|武装|民兵|枪|弹药|军事|国防|防空|军队|部队|战备|检测|病毒|种子|危险|危化|反恐|疫情|防疫|防治|动植物|执勤|侦察|保密|烟花|爆|防护|消防设施|警戒|公安|放射|紧急避险|病害',q):return
+    groups=who.split('或者') if who.count('或者')==1 else who.split('、')
+    if re.search('与|以及|和|及其|街道办事处和|蚕种|等部门|等单位',who) or len(groups)<2 or not all(PARTY_END.search(a) and basis_safe(a) for a in groups) or len(groups)>7 or any(w in who for w in '的（）') or who.startswith(('各','本','县级','省','国家','市','所有','任何')):groups=[who]
+    if len(groups)==1 and who in ('任何单位和个人','单位和个人','任何组织和个人','组织和个人','单位或者个人','任何单位或者个人'):groups=[('组织' if '组织' in who else '单位'),'个人']
+    action=q[m.end():]
+    if not action and len(groups)==1 and not re.search('及其|以上|各级|以及|、|或者|有关部门|[和与].+(?:政府|部门|机构|组织|单位|人员)',who):return
+    if action and re.search('规定$|^在.{0,46}(?:的|前|时|后|期间|基础上|范围内|节点|内)$|根据.*(?:需要|规定|要求|特点|规划|职责|标准)$|^(?:按照|依照).*?(?:规定|需要|要求|标准|办法|期限)$|^(?:结合|按照|根据|依据)[^，]*$|条件下$|^(?:依照|按|对|对于|自|按照|通过|在)[^，]*[前后的时内上]$|下列|：|时$|内$|为下|(?:之前|以后|之后|过程中|之日起|根据需要)$',action):return
+    if action and (not basis_safe(action) or re.search('(?:之一|另行|除外|另有|其他.*的|情形|的，|的$|[和与及、]$|法律责任|处罚|追究|^不|^的|^人|^制|^承担的|^有下列|^或者|^者|^应当|^予以.*的|应当|不得|必须|可以|有权|，但|下列|是指)',action)):return
+    role=PARTY_ROLES[op]
+    return PARTY_LABELS[role],role,who,op,groups,action
+def party_select(text):
+    from office_remits import role_excerpt
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',x):
+        m=PARTY_RX.match(seg)
+        if not m or x.count(m[0])!=1:continue
+        tail=seg[m.end():]
+        if len(tail)<2 or re.search('^(?:应当|必须|的|人|制|[，、]|不得|有权|权利|无须|也不|或者|不|参与的|负责的|未|已经|通过的)|的除外|的情形|，但|应当.*的，|应当履行的|；|可以.*的，|^(?:指导|实施|负责|管理|组织|注册|办理|审批|处理|执行|承担|出具|提供|批准|核准|行使)的|的(?:部门|事项|机构|人员|组织|情况|行为)[，、]|之一$|的$',tail):continue
+        full=role_excerpt(seg,m[0])
+        for q in dict.fromkeys([full,m[0]]):
+            z=party_parse(q)
+            if z:return [z[0],q,[len(z[2]),len(z[3]),len(z[4]),len(z[5])]]
+def party_render(tag,kind,quote):
+    typ,role,who,op,groups,action=party_parse(quote)
+    assert typ==kind and who+op+action==quote
+    labels='['+', '.join('"'+x+'"' for x in groups)+']'
+    yes,no=PARTY_FIND[role]
+    return f'''def subjects_{tag} : List String := {labels}
+def check_{tag} (party : String) (sameCase termsMet exception : Bool) (recorded : String → Bool) : Option String :=
+  if party ∈ subjects_{tag} ∧ sameCase ∧ termsMet ∧ ¬exception then
+    some (if recorded "{quote}" then "{yes}" else "{no}")
+  else none
+theorem rule_{tag} (p : String) (same applicable exempt : Bool) (done : String → Bool) :
+    (check_{tag} p same applicable exempt done).isSome = true ↔
+      p ∈ subjects_{tag} ∧ same = true ∧ applicable = true ∧ exempt = false := by
+  simp [check_{tag}]
+example : check_{tag} "{groups[0]}" true true false (fun _ => true) = some "{yes}" := by decide
+example : check_{tag} "{groups[-1]}" true true false (fun _ => false) = some "{no}" := by decide
+example : check_{tag} "未列入" true true false (fun _ => true) = none := by decide
+example : check_{tag} "{groups[0]}" true true true (fun _ => true) = none := by decide
+example : check_{tag} "{groups[0]}" false true false (fun _ => true) = none := by decide'''
+
 INTRO='''import LocalLaw.ScopedActs
 
 /- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
@@ -764,10 +856,13 @@ open LocalLaw.ScopedActs
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in PARTY_KINDS:return party_render(tag,kind,quote)
     if kind in HOLDERS_KINDS:return holder_render(tag,kind,quote)
     suffix=''
     if kind in RELATION_KINDS:return relation_render(tag,kind,quote)
-    if kind in PUBLIC_KINDS:
+    if kind in EXACT_KINDS:
+        typ,mode,context,party,op,qual,act=entire_parse(quote)
+    elif kind in PUBLIC_KINDS:
         typ,mode,context,party,op,qual,act=public_parse(quote)
     elif kind in REQUIREMENT_KINDS:
         typ,mode,context,party,op,qual,act,suffix=requirement_parse(quote)

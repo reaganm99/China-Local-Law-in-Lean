@@ -82,6 +82,7 @@ import LocalLaw.«广东省».«东莞市».«条文补录2401»
 import LocalLaw.«广东省».«东莞市».«条文补录2501»
 import LocalLaw.«广东省».«东莞市».«条文补录2601»
 import LocalLaw.«广东省».«东莞市».«条文补录2701»
+import LocalLaw.«广东省».«东莞市».«条文补录27201»
 import LocalLaw.«广东省».«东莞市».«条文补录2801»
 import LocalLaw.«广东省».«东莞市».«条文补录2901»
 import LocalLaw.«广东省».«东莞市».«条文补录3001»
@@ -211,6 +212,7 @@ import LocalLaw.«广东省».«中山市».«条文补录2401»
 import LocalLaw.«广东省».«中山市».«条文补录2501»
 import LocalLaw.«广东省».«中山市».«条文补录2601»
 import LocalLaw.«广东省».«中山市».«条文补录2701»
+import LocalLaw.«广东省».«中山市».«条文补录27401»
 import LocalLaw.«广东省».«中山市».«条文补录2801»
 import LocalLaw.«广东省».«中山市».«条文补录2901»
 import LocalLaw.«广东省».«中山市».«条文补录3001»
@@ -522,6 +524,9 @@ import LocalLaw.«广东省».«广州市».«广州市公共休闲场地安全�
 import LocalLaw.«广东省».«广州市».«广州市公园条例»
 import LocalLaw.«广东省».«广州市».«广州市养犬管理条例»
 import LocalLaw.«广东省».«广州市».«广州市南沙新区条例»
+import LocalLaw.«广东省».«广州市».«广州市地方性法规制定办法»
+import LocalLaw.«广东省».«广州市».«广州市控制吸烟条例»
+import LocalLaw.«广东省».«广州市».«广州市森林公园管理条例»
 import LocalLaw.«广东省».«广州市».«广州市殡葬管理规定»
 import LocalLaw.«广东省».«广州市».«广州市烟花爆竹安全管理规定»
 import LocalLaw.«广东省».«广州市».«广州市生猪屠宰和生猪产品流通管理条例»
@@ -530,6 +535,7 @@ import LocalLaw.«广东省».«广州市».«广州市禁止滥食野生动物�
 import LocalLaw.«广东省».«广州市».«广州市绣花式城市治理规定»
 import LocalLaw.«广东省».«广州市».«广州市野生动物放生管理规定»
 import LocalLaw.«广东省».«广州市».«广州市销售燃放烟花爆竹管理规定»
+import LocalLaw.«广东省».«广州市».«广州市预防职务犯罪条例»
 import LocalLaw.«广东省».«广州市».«广州早茶传承保护规定»
 import LocalLaw.«广东省».«广州市».«广州经济技术开发区条例»
 import LocalLaw.«广东省».«广州市».«数值规则»
@@ -666,6 +672,9 @@ import LocalLaw.«广东省».«广州市».«条文补录2501»
 import LocalLaw.«广东省».«广州市».«条文补录25301»
 import LocalLaw.«广东省».«广州市».«条文补录2601»
 import LocalLaw.«广东省».«广州市».«条文补录2701»
+import LocalLaw.«广东省».«广州市».«条文补录27101»
+import LocalLaw.«广东省».«广州市».«条文补录27201»
+import LocalLaw.«广东省».«广州市».«条文补录27301»
 import LocalLaw.«广东省».«广州市».«条文补录2801»
 import LocalLaw.«广东省».«广州市».«条文补录2901»
 import LocalLaw.«广东省».«广州市».«条文补录3001»
@@ -1141,6 +1150,10 @@ import LocalLaw.«广东省».«本级».«条文补录25401»
 import LocalLaw.«广东省».«本级».«条文补录25501»
 import LocalLaw.«广东省».«本级».«条文补录2601»
 import LocalLaw.«广东省».«本级».«条文补录2701»
+import LocalLaw.«广东省».«本级».«条文补录27101»
+import LocalLaw.«广东省».«本级».«条文补录27201»
+import LocalLaw.«广东省».«本级».«条文补录27401»
+import LocalLaw.«广东省».«本级».«条文补录27501»
 import LocalLaw.«广东省».«本级».«条文补录2801»
 import LocalLaw.«广东省».«本级».«条文补录2901»
 import LocalLaw.«广东省».«本级».«条文补录3001»
@@ -1445,6 +1458,7 @@ import LocalLaw.«广东省».«汕头市».«条文补录2401»
 import LocalLaw.«广东省».«汕头市».«条文补录2501»
 import LocalLaw.«广东省».«汕头市».«条文补录25401»
 import LocalLaw.«广东省».«汕头市».«条文补录2701»
+import LocalLaw.«广东省».«汕头市».«条文补录27201»
 import LocalLaw.«广东省».«汕头市».«条文补录2801»
 import LocalLaw.«广东省».«汕头市».«条文补录2901»
 import LocalLaw.«广东省».«汕头市».«条文补录3001»
@@ -2029,12 +2043,16 @@ import LocalLaw.«广东省».«深圳市».«深圳市公用事业特许经营�
 import LocalLaw.«广东省».«深圳市».«深圳市养犬管理条例»
 import LocalLaw.«广东省».«深圳市».«深圳市员工工资支付条例»
 import LocalLaw.«广东省».«深圳市».«深圳市学校安全管理条例»
+import LocalLaw.«广东省».«深圳市».«深圳市安全管理条例»
 import LocalLaw.«广东省».«深圳市».«深圳市实施《中华人民共和国人民调解法》办法»
 import LocalLaw.«广东省».«深圳市».«深圳市实施《中华人民共和国人民防空法》办法»
+import LocalLaw.«广东省».«深圳市».«深圳市市、区人民代表大会常务委员会执法检查条例»
 import LocalLaw.«广东省».«深圳市».«深圳市建设工程质量管理条例»
 import LocalLaw.«广东省».«深圳市».«深圳市法律援助条例»
 import LocalLaw.«广东省».«深圳市».«深圳市海上交通安全条例»
 import LocalLaw.«广东省».«深圳市».«深圳市涉案物品价格鉴证条例»
+import LocalLaw.«广东省».«深圳市».«深圳市生态公益林条例»
+import LocalLaw.«广东省».«深圳市».«深圳市生活垃圾分类管理条例»
 import LocalLaw.«广东省».«深圳市».«深圳市畜禽屠宰与检疫检验管理条例»
 import LocalLaw.«广东省».«深圳市».«深圳市职业训练条例»
 import LocalLaw.«广东省».«深圳市».«深圳市节约用水条例»
@@ -2909,6 +2927,7 @@ import LocalLaw.«广东省».«韶关市».«条文补录25301»
 import LocalLaw.«广东省».«韶关市».«条文补录25501»
 import LocalLaw.«广东省».«韶关市».«条文补录2601»
 import LocalLaw.«广东省».«韶关市».«条文补录2701»
+import LocalLaw.«广东省».«韶关市».«条文补录27201»
 import LocalLaw.«广东省».«韶关市».«条文补录2801»
 import LocalLaw.«广东省».«韶关市».«条文补录2901»
 import LocalLaw.«广东省».«韶关市».«条文补录3001»

@@ -166,6 +166,26 @@ def gloss_select(text):
         z=gloss_parse(q)
         if z:return [z[0],q,list(map(len,z[1:]))]
 
+TERM_LIST='本地术语明示范围的正向核对'
+TERM_LIST_KINDS={TERM_LIST}
+KINDS.update(TERM_LIST_KINDS)
+TERM_LIST_RX=re.compile(r'(本(?:条例|办法|规定|规则|实施办法|细则|章|条)所称(?:的)?)([^，,:：。；;]{1,49}?)(，?(?:是指|系指|均指|主要包括|包括|包含|是|指))(?:([^。；;]{3,355}))[。；;]')
+def term_list_parse(q):
+    from local_referrals import basis_safe
+    m=TERM_LIST_RX.fullmatch(q)
+    if not m or not all(basis_safe(s) for s in [q,m[2],m[4]]):return
+    if re.search('（一）|五日|十日|畜禽|种苗|繁殖|下列|主要是|，但|但不|除外|除.*外|不包括|不包含|未列|不属|不含|除去|限于|以下简称|所谓|不适用|另有|由.+确定|按照|根据|以下术语|下述|另行|其他情形|应当|可以|不得|必须|禁止|还应|烟花|毒|爆|武|军|防空|防治|疾病|血|植物|药|生物|化学|执法设备|实验|射击|管制|化验|实验室|危险|种子|种质|放射|检疫|安防|治安|网络安全|监控|传染|公安|警|疫病|菌|遗传|育种|饲养|育苗|制品|病害|传播途径|物种|捕杀|有害|害虫|动物|剂量|兽医|医学|检验|侵入|配方|操作|血液|动员|武器|安检|燃气|燃放|枪|秘密|侦查|技术防范|监测|人防',q):return
+    pre,term,op,scope=m.groups()
+    if re.search('^(?:的|以下|其他|各种|上述|有关)|是|所指|主要|指的|又称|是指|包括|是指|各项|具体|另|分为|所称|管理的|[与和及或的]$',term):return
+    if re.search('^(?:的|向|为指|以下|指|具体|有下列)|是指|另指|特指|所称|另定|；|主要是|不应|禁止|^由.*规定|另有|除.*外',scope):return
+    return TERM_LIST,pre,term,op,scope
+def term_list_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall('[^。；;]+[。；;]',x):
+        if not q.startswith('本') or not q.endswith('。') or x.count(q)!=1:continue
+        z=term_list_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
 INTRO='''import LocalLaw.LocalDefinitions
 
 /- 仅检查本地定义与个案用语的一致性。按引文限定的法规、章、条或款核对用语范围。
@@ -180,6 +200,10 @@ open LocalLaw.LocalDefinitions
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in TERM_LIST_KINDS:
+        typ,pre,term,op,scope=term_list_parse(quote)
+        assert typ==kind and pre+term+op+scope+quote[-1]==quote
+        return include_render(tag,term,scope)
     if kind in GROUP_TERM_KINDS:
         typ,term,link,meaning=group_term_parse(quote)
         assert typ==kind and quote.startswith(term+link+meaning)

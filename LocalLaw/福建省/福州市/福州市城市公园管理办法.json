@@ -1,0 +1,17 @@
+{
+  "title": "福州市城市公园管理办法",
+  "authority": "福州市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc6127779301612864a98b239a",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc6127779301612864a98b239a",
+  "total": 33,
+  "articles": [
+    {
+      "number": 10,
+      "part": "公园建设中有关税费的减免范围",
+      "rule": "依照税法和城市园林绿化法规对园林绿化部分及非营业性建设项目免收有关税费",
+      "claim": "上位规则条件具备时两类项目均可适用免收规则",
+      "theorem": "LocalLaw.«福建省».«福州市».«福州市城市公园管理办法».eitherListedParkConstructionQualifies",
+      "text": "第十条　公园建设中的园林绿化部分和非营业性建设项目，依照税法和城市园林绿化法规免收有关税费。"
+    }
+  ]
+}

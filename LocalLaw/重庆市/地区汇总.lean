@@ -182,6 +182,11 @@ import LocalLaw.«重庆市».«本级».«条文补录25401»
 import LocalLaw.«重庆市».«本级».«条文补录25501»
 import LocalLaw.«重庆市».«本级».«条文补录2601»
 import LocalLaw.«重庆市».«本级».«条文补录2701»
+import LocalLaw.«重庆市».«本级».«条文补录27101»
+import LocalLaw.«重庆市».«本级».«条文补录27201»
+import LocalLaw.«重庆市».«本级».«条文补录27301»
+import LocalLaw.«重庆市».«本级».«条文补录27401»
+import LocalLaw.«重庆市».«本级».«条文补录27501»
 import LocalLaw.«重庆市».«本级».«条文补录2801»
 import LocalLaw.«重庆市».«本级».«条文补录2901»
 import LocalLaw.«重庆市».«本级».«条文补录3001»
@@ -286,6 +291,7 @@ import LocalLaw.«重庆市».«本级».«重庆市优化营商环境条例»
 import LocalLaw.«重庆市».«本级».«重庆市促进科技成果转化条例»
 import LocalLaw.«重庆市».«本级».«重庆市信访条例»
 import LocalLaw.«重庆市».«本级».«重庆市停车管理条例»
+import LocalLaw.«重庆市».«本级».«重庆市公共场所控制吸烟条例»
 import LocalLaw.«重庆市».«本级».«重庆市公园管理条例»
 import LocalLaw.«重庆市».«本级».«重庆市公安机关警务辅助人员条例»
 import LocalLaw.«重庆市».«本级».«重庆市公路管理条例»
@@ -294,6 +300,7 @@ import LocalLaw.«重庆市».«本级».«重庆市军事设施保护条例»
 import LocalLaw.«重庆市».«本级».«重庆市农村初级卫生保健条例»
 import LocalLaw.«重庆市».«本级».«重庆市动物防疫条例»
 import LocalLaw.«重庆市».«本级».«重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例»
+import LocalLaw.«重庆市».«本级».«重庆市医疗机构管理条例»
 import LocalLaw.«重庆市».«本级».«重庆市单位内部治安保卫工作条例»
 import LocalLaw.«重庆市».«本级».«重庆市历史文化名城名镇名村保护条例»
 import LocalLaw.«重庆市».«本级».«重庆市反间谍工作条例»
@@ -302,6 +309,7 @@ import LocalLaw.«重庆市».«本级».«重庆市各级人民代表大会常�
 import LocalLaw.«重庆市».«本级».«重庆市国家教育考试条例»
 import LocalLaw.«重庆市».«本级».«重庆市国防动员条例»
 import LocalLaw.«重庆市».«本级».«重庆市国防教育条例»
+import LocalLaw.«重庆市».«本级».«重庆市地质灾害防治条例»
 import LocalLaw.«重庆市».«本级».«重庆市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》细则»
 import LocalLaw.«重庆市».«本级».«重庆市实施《中华人民共和国农业技术推广法》办法»
 import LocalLaw.«重庆市».«本级».«重庆市实施《中华人民共和国国家通用语言文字法》办法»
@@ -321,6 +329,7 @@ import LocalLaw.«重庆市».«本级».«重庆市档案条例»
 import LocalLaw.«重庆市».«本级».«重庆市植物检疫条例»
 import LocalLaw.«重庆市».«本级».«重庆市民兵预备役工作条例»
 import LocalLaw.«重庆市».«本级».«重庆市河道管理条例»
+import LocalLaw.«重庆市».«本级».«重庆市爱国卫生条例»
 import LocalLaw.«重庆市».«本级».«重庆市献血条例»
 import LocalLaw.«重庆市».«本级».«重庆市禁毒条例»
 import LocalLaw.«重庆市».«本级».«重庆市科学技术协会条例»

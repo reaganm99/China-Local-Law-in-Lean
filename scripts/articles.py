@@ -213,6 +213,20 @@ def local_start(text):
     except ValueError:return
     if 1900<=d.year<=2100:return ['原文指定施行日',q,[int(d.strftime('%Y%m%d'))]]
 
+def direct_calendar_start(text):
+    """仅末条明示的日期或公布事件。不从题录倒推，也不默改缺字或疑似 OCR 日期。"""
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    head=r'本(?:条例|办法|规定|选举办法|规则|决定|实施办法|自治条例|议事规则|实施细则|《办法》)(?:（原称《[^。；，》]{1,52}》）)?'
+    issuer=r'(?:市人大常委会|市人民代表大会常务委员会)'
+    event=re.match(head+r'自'+issuer+r'?公布之日起(?:施行|实行|实施)(?:[。，；]|$)',body)
+    if event:return ['公布起施行',event[0],[]]
+    m=re.match(head+r'(?:经[\u4e00-\u9fff]{2,13}人民代表大会常务委员会(?:修订|批准后?)，?)?(?:自|从|于|由)([0-9０-９]{4})年([0-9０-９]{1,2})月([0-9０-９]{1,2})日(?:起|开始)?(?:施行|实施|执行|生效|实行)(?:[。，,；;]|$)',body)
+    if not m:return
+    try: d=date(*map(int,m.groups()))
+    except ValueError:return
+    if 1900<=d.year<=2100:return ['原文指定施行日',m[0],[int(d.strftime('%Y%m%d'))]]
+
+
 def printed_start(text):
     """末条中明确印出的日期。兼容全角数字、末句没有句号以及起算句省略“自”的版式。"""
     body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
@@ -700,6 +714,8 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = scoped_acts.HOLDERS_INTRO
     if model is local_referrals and all(r[2] in local_referrals.BASIS_KINDS for r in records):
         intro = local_referrals.BASIS_INTRO
+    if model is scoped_acts and all(r[2] in scoped_acts.PARTY_KINDS for r in records):
+        intro = scoped_acts.PARTY_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -716,7 +732,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
         if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
         if kind in START_LABELS or kind == '原文指定施行日':
-            found = (commencement_fragment(text) or local_start(text) or printed_start(text)) if k == len(marks) else None
+            found = (commencement_fragment(text) or local_start(text) or printed_start(text) or direct_calendar_start(text)) if k == len(marks) else None
         elif model is scoped_acts and kind in scoped_acts.ADMIN_KINDS:
             found = scoped_acts.admin_select(independent_sentences(text))
         elif model is office_remits and kind in office_remits.PUBLIC_KINDS:
@@ -847,6 +863,14 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = scoped_acts.holder_select(text)
         elif model is local_referrals and kind in local_referrals.BASIS_KINDS:
             found = local_referrals.basis_select(text)
+        elif model is scoped_acts and kind in scoped_acts.EXACT_KINDS:
+            found = scoped_acts.entire_select(text)
+        elif model is scoped_acts and kind in scoped_acts.PARTY_KINDS:
+            found = scoped_acts.party_select(text)
+        elif model is local_definitions and kind in local_definitions.TERM_LIST_KINDS:
+            found = local_definitions.term_list_select(text)
+        elif model is assigned_offices and kind in assigned_offices.NAMED_ROLE_KINDS:
+            found = assigned_offices.named_stage_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:
