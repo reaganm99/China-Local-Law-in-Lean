@@ -178,6 +178,37 @@ def part_select(text):
         r=part_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+SPECIFIC_LABEL={code:'原列首项的适用要件与'+title for code,title in LABELS.items()}
+SPECIFIC_KINDS=set(SPECIFIC_LABEL.values())
+KINDS.update(SPECIFIC_KINDS)
+def specific_parse(q):
+    from scoped_acts import claim_safe,balanced
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if any(p.search(q) for p in (SKIP,FILTER,EXTRA)):return
+    m=re.fullmatch(r'([^。：:；;]{3,194})[：:](?:（一）|\(一\))([^。；;：:]{2,258})[。；;]',q)
+    if not m:return
+    prefix,body=m.groups()
+    if not balanced(prefix) or not balanced(body):return
+    if not all(claim_safe(s+'。') if len(s)>=7 else claim_safe(s+'共同限定。') for s in (prefix,body)):return
+    if re.search(r'^(?:[及和或与，、]|但|以上|下同|前款所指|或者|以及)|[、或和及与]$|(?:另有|之一的除外|本项除外|上款除外|原则上|不适用|除.*外|不能|对下列.*不予|不包括|不包含|有下列.*可以不|不再|不必|免于|免予|下列.*禁止.*除外|前款.*除外|依法给予|不应当|无需|涉及下列|方可|无下列|否定|不承担|有以下.*免|之一的.*除外)',prefix):return
+    if re.search('^([，、及和或]|以下|下列|其中|其余|以上|以及|或者|前款|前项|前者|本项|其他|另有)|[，、或和与及]$|另有规定|除外|不适用|有下列|（二）|下列|处罚决定|构成犯罪|不得不|另行规定|法律责任的',body):return
+    if '之一' in prefix or re.search('情形|条件|有下列|违反|处罚|未按|有以下|具有|具备|不符合|未履行|未取得|赔偿|罚款|义务人|责令|资质|未办理|给予|严重|以下.*的，|未依|未在|追究|有权|支持|鼓励|可以|术语|用语|含义|是指|分别|分类|对象|范围|权利',prefix):code='include'
+    elif re.search('禁止(?:从事|实施|有|进行)?(?:下列|以下)|不得(?:从事|有|实施|进行|采取)?(?:下列|以下)',prefix) and not re.search('可以|应当|必须|不得|禁止',body):code='ban'
+    elif re.search('下列职责|以下职责|下列职权|下列工作|履行.*职责|负责.*工作',prefix):code='role'
+    elif re.search('应当|必须|应遵守|应提交|应提供|应符合|应载明|应具备|应履行|应加盖|应采取|应写明|应做到',prefix) and not re.search('可以|有权|以下人员|下列人员|应当.*给予|应当.*作为|应当.*符合.*条件|不得|鼓励|支持|禁止|其中一项|任选|自主选择|有条件|参照|对下列|下列.*应当|以下.*应当|应当.*之一|下列.*情形|以下.*情形|出现|视为|不予|下列.*的，|未按照|未取得',prefix+body):code='duty'
+    else:code='include'
+    return SPECIFIC_LABEL[code],code,prefix,body
+def specific_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    marks=list(MARK.finditer(x))
+    for i,m in enumerate(marks[:-1]):
+        if (m[1] or m[2])!='一' or (marks[i+1][1] or marks[i+1][2])!='二':continue
+        start=x.rfind('。',0,m.start())+1
+        q=x[start:marks[i+1].start()].strip('\\\ue004')
+        if x.count(q)!=1:continue
+        z=specific_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
 INTRO='''import LocalLaw.ItemReviews
 
 /- 对照引导语和原列顺序，仅核对指定的完整分项。适用主体、共同前提、例外、证据关联、
@@ -192,6 +223,10 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in SPECIFIC_KINDS:
+        label,code,head,item=specific_parse(quote)
+        assert label==kind
+        return first_item_render(tag,code,head,item)
     if kind in PART_KINDS:
         label,code,head,item=part_parse(quote)
         assert label==kind

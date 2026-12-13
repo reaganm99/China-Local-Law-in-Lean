@@ -1,0 +1,33 @@
+{
+  "title": "西安市城市管理综合行政执法条例",
+  "authority": "西安市人民代表大会常务委员会",
+  "version": "索引公布日 2021-01-18，施行日 2021-01-18",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80808177e75f88017863d5025e1041",
+  "total": 42,
+  "articles": [
+    {
+      "number": 2,
+      "part": "适用地域与执法类型",
+      "rule": "适用于西安市的城市管理综合行政执法工作",
+      "claim": "(covered : Bool) : article2Rule false covered = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市城市管理综合行政执法条例».article2Criterion",
+      "text": "第二条　本条例适用于本市的城市管理综合行政执法（以下简称城管执法）工作。"
+    },
+    {
+      "number": 11,
+      "part": "原部门的处罚决定无效条件",
+      "rule": "原行政管理部门仍行使已经相对集中的处罚权时，其处罚决定无效",
+      "claim": "(exercised : Bool) : article11Rule false exercised = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市城市管理综合行政执法条例».article11Criterion",
+      "text": "第十一条　已相对集中行使的行政处罚权，原行政管理部门不再行使；仍行使已相对集中的行政处罚权的，作出的行政处罚决定无效。\n行政管理部门不因行政处罚权的相对集中而改变其他行政管理及监督职责。"
+    },
+    {
+      "number": 27,
+      "part": "逾期不履行行政处罚后的执行途径",
+      "rule": "逾期未履行的，城管执法部门可依法自行强制执行或者申请法院执行",
+      "claim": "(agency court : Bool) : article27Rule false agency court = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市城市管理综合行政执法条例».article27Criterion",
+      "text": "第二十七条　当事人逾期不履行行政处罚决定的，城管执法部门可依法强制执行或者申请人民法院强制执行。"
+    }
+  ]
+}

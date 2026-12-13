@@ -2,7 +2,7 @@
 
 [返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 17 件合计 **478 条**，0 件条数待核。已开始 17 件，含 446 条规则和 15 条施行日。
+候选 **17 件**。其中 17 件合计 **478 条**，0 件条数待核。已开始 17 件，含 457 条规则和 16 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -39,6 +39,73 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+### [湘潭市住宅小区电动车充电和停放安全管理若干规定](https://flk.npc.gov.cn/detail?id=ff808181927f1276019324d605ee3b8c)
+
+索引公布日 2024-10-25，施行日 2024-12-01。
+
+> 第六条　未依法履行电动车充电和停放安全管理责任的单位，有下列情形之一的，市、县（市、区）人民政府根据情节轻重，可以采用通报、督办等形式督促其限期整改。
+> （一）电动车充电和停放安全管理工作相关措施未落实到位的；
+> （二）本地区本系统在一年内连续发生电动车充电和停放安全事故的；
+> （三）对群众反映强烈的电动车充电和停放安全问题，没有采取有效措施的；
+> （四）无正当理由拒不接受监督检查的；
+> （五）其他需要督促整改的情形。
+
+[第 6 条 · 安全管理整改行政程序 · 查看 Lean 形式化](湘潭市住宅小区电动车充电和停放安全管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 安全管理整改行政程序。未依法履责且出现所列情形之一，市、县级人民政府可依情节督促限期整改 -/
+def mayUrgeRectification (cityOrCountyGovernment failedDuty measuresIncomplete
+    repeatedIncidentsWithinYear strongPublicConcern noEffectiveMeasures
+    refusedInspection legitimateReason otherGround : Bool) : Bool :=
+  cityOrCountyGovernment && failedDuty &&
+    (measuresIncomplete || repeatedIncidentsWithinYear ||
+      (strongPublicConcern && noEffectiveMeasures) ||
+      (refusedInspection && !legitimateReason) || otherGround)
+
+theorem unjustifiedRefusalSupportsRectification :
+    mayUrgeRectification true true false false false false true false false = true := rfl
+
+example : mayUrgeRectification true true true false false false false false false = true := by decide
+example : mayUrgeRectification true true false false false false true true false = false := by decide
+```
+
+</details>
+
+> 第八条　本规定所称电动车，包括电动自行车、电动摩托车、电动三轮车。
+> 本规定自2024年12月1日起施行。
+
+[第 8 条 · 施行日 · 查看 Lean 形式化](湘潭市住宅小区电动车充电和停放安全管理若干规定.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。列举电动自行车、电动摩托车、电动三轮车，自2024年12月1日起施行。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+inductive VehicleKind where
+  | electricBicycle | electricMotorcycle | electricTricycle | other
+
+def enumeratedElectricVehicle (kind : VehicleKind) : Bool :=
+  match kind with
+  | .other => false
+  | _ => true
+
+def fromCommencement (calendarDate : Nat) : Bool :=
+  decide (20241201 ≤ calendarDate)
+
+theorem commencementBoundary :
+    fromCommencement 20241201 = true ∧ fromCommencement 20241130 = false := by decide
+
+example : enumeratedElectricVehicle .electricTricycle = true := by decide
+example : enumeratedElectricVehicle .other = false := by decide
+example : fromCommencement 20241201 = true := by decide
+example : fromCommencement 20241130 = false := by decide
 ```
 
 </details>
@@ -87,6 +154,195 @@ theorem naturalResourcesInArea : coveredEnforcement true (some .naturalResources
 example : coveredEnforcement false (some .tourism) = false := by decide
 example : coveredEnforcement true none = false := by decide
 example : coveredEnforcement true (some .forestry) = true := by decide
+```
+
+</details>
+
+### [湘潭市居家养老服务若干规定](https://flk.npc.gov.cn/detail?id=ff80818199855cba01998f96ad0314e7)
+
+索引公布日 2025-09-01，施行日 2025-10-29。
+
+> 第十条　落实基本医疗卫生服务制度，加强对居家老年人健康服务保障：
+> （一）建立健全家庭医生签约制度，优化家庭医生签约服务模式，落实签约老年人在就医、用药、转诊等方面的政策；
+> （二）支持基层医疗机构以合并等模式开展医养结合服务，支持基层医疗机构与养老服务设施一并设置；
+> （三）支持有条件的医疗机构为老年人特别是失能老年人提供居家护理服务和家庭病床、上门巡诊等医疗服务；
+> （四）推动提供居家养老服务的机构与周边医疗机构开展签约服务，为老年人提供常见病、多发病、慢性病的中医诊疗、康复、中医健康状态辨识与评估、咨询指导、健康管理等服务；
+> （五）落实老年人医疗服务优待政策，为老年人特别是高龄、特殊困难老年人提供预约就诊、急诊急救服务；
+> （六）根据国、省规定推进长期护理保险制度，为符合条件参保老年人的基本生活照料和与之密切相关的医疗护理提供服务或资金保障；
+> （七）国家规定的其他基本医疗卫生服务。
+
+[第 10 条 · 长期护理保险的基本生活照料保障 · 查看 Lean 形式化](湘潭市居家养老服务若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 长期护理保险的基本生活照料保障。依国省规定推进长期护理保险，对符合条件的参保老年人的基本生活照料提供服务或资金保障 -/
+def basicLivingCareCoverage (olderResident enrolled eligible : Bool) : Bool :=
+  olderResident && enrolled && eligible
+
+theorem basicLivingCareCoverageNeedsEnrollment (olderResident eligible : Bool) :
+    basicLivingCareCoverage olderResident false eligible = false := by
+  simp [basicLivingCareCoverage]
+
+example : basicLivingCareCoverage true true true = true := by decide
+example : basicLivingCareCoverage true true false = false := by decide
+```
+
+</details>
+
+### [湘潭市平安建设条例](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018586458ed01f2a)
+
+索引公布日 2022-12-01，施行日 2023-01-01。
+
+> 第三条　平安建设遵循总体国家安全观，坚持以人民为中心，完善党委领导、政府负责、民主协商、社会协同、公众参与、法治保障、科技支撑的社会治理体系，形成共建共治共享的社会治理格局。
+
+[第 3 条 · 社会治理原则 · 查看 Lean 形式化](湘潭市平安建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社会治理原则。治理体系包括民主协商和公众参与 -/
+def governance (party government consultation cooperation publicParticipation legalSupport technology : Bool) : Bool :=
+  party && government && consultation && cooperation && publicParticipation && legalSupport && technology
+
+theorem governanceNeedsPublicParticipation (a b c d e f : Bool) :
+    governance a b c d false e f = false := by simp [governance]
+
+example : governance true true true true true true true = true := by decide
+example : governance true true true true false true true = false := by decide
+```
+
+</details>
+
+> 第十三条　市、县（市、区）人民政府、乡（镇）人民政府、街道办事处应当对重大社会风险隐患及时挂牌督办，对引发突发事件的，做好应急响应。
+
+[第 13 条 · 重大社会风险隐患督办 · 查看 Lean 形式化](湘潭市平安建设条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大社会风险隐患督办。列明的地方政府和街道办事处须及时挂牌督办重大社会风险隐患 -/
+inductive RiskAuthority where
+  | cityGovernment | countyLevelGovernment | townshipGovernment | streetOffice | other
+
+def timelyListedSupervision (authority : RiskAuthority) (majorRisk : Bool) : Bool :=
+  match authority with
+  | .other => false
+  | _ => majorRisk
+
+theorem streetOfficeSupervisesMajorRisk :
+    timelyListedSupervision .streetOffice true = true := rfl
+
+example : timelyListedSupervision .townshipGovernment true = true := by decide
+example : timelyListedSupervision .other true = false := by decide
+```
+
+</details>
+
+> 第二十二条　公安、网信、文旅广体、金融监管、工业和信息化等主管部门应当按照职责加强网络监管和治理，建立健全网络综合防控体系，开展网络安全宣传教育，加强公民个人信息保护，预防和惩治网络违法犯罪行为。
+> 网络运营者应当履行网络安全主体责任，制定网络安全应急预案，保障网络数据安全和用户信息安全，防范网络安全风险。
+
+[第 22 条 · 主管部门个人信息保护职责 · 查看 Lean 形式化](湘潭市平安建设条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管部门个人信息保护职责。列举的主管部门按职责加强公民个人信息保护 -/
+inductive InformationAuthority where
+  | publicSecurity | cyberspace | cultureTourismSports | financialRegulation | industryInformation
+
+def personalInformationProtection (authority : InformationAuthority) (withinDuties : Bool) : Bool :=
+  match authority with
+  | .publicSecurity | .cyberspace | .cultureTourismSports | .financialRegulation | .industryInformation =>
+    withinDuties
+
+theorem cyberspaceAuthorityProtectsPersonalInformation :
+    personalInformationProtection .cyberspace true = true := rfl
+
+example : personalInformationProtection .financialRegulation true = true := by decide
+example : personalInformationProtection .industryInformation false = false := by decide
+```
+
+</details>
+
+> 第三十四条　工会、共青团、妇联、残联、工商联等群团组织和人民团体，以及消保委、商会、行业协会、民办非企业单位等，结合各自职责协助有关部门维护社会治安秩序，参与纠纷解决。
+
+[第 34 条 · 社会组织参与纠纷解决 · 查看 Lean 形式化](湘潭市平安建设条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社会组织参与纠纷解决。群团组织、人民团体及所列其他组织结合职责参与纠纷解决 -/
+inductive DisputeOrganization where
+  | massOrganization | peoplesGroup | consumerCouncil | chamberOfCommerce
+  | industryAssociation | privateNonEnterprise | outsideListedCategories
+
+def participatesInDisputeResolution (organization : DisputeOrganization)
+    (withinDuties : Bool) : Bool :=
+  match organization with
+  | .outsideListedCategories => false
+  | _ => withinDuties
+
+theorem industryAssociationParticipatesInDisputeResolution :
+    participatesInDisputeResolution .industryAssociation true = true := rfl
+
+example : participatesInDisputeResolution .consumerCouncil true = true := by decide
+example : participatesInDisputeResolution .industryAssociation false = false := by decide
+```
+
+</details>
+
+> 第三十八条　物业服务企业应当协助公安和其他有关部门做好其服务区域内的安全防范工作，可以根据相关单位的委托，协助开展治安巡查、居住登记、社区治理等平安建设工作，并依照物业服务合同履行维护公共秩序的职责。
+
+[第 38 条 · 受委托协助社区治理 · 查看 Lean 形式化](湘潭市平安建设条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 受委托协助社区治理。物业服务企业可以根据相关单位委托协助社区治理 -/
+def mayAssistCommunityGovernance (propertyServiceEnterprise entrustedByRelevantUnit : Bool) : Bool :=
+  propertyServiceEnterprise && entrustedByRelevantUnit
+
+theorem communityGovernancePermissionNeedsEntrustment (enterprise : Bool) :
+    mayAssistCommunityGovernance enterprise false = false := by simp [mayAssistCommunityGovernance]
+
+example : mayAssistCommunityGovernance true true = true := by decide
+example : mayAssistCommunityGovernance true false = false := by decide
+```
+
+</details>
+
+> 第四十八条　有关单位未依法履行平安建设责任，有下列情形之一的，市、县（市、区）平安建设组织协调机构根据情节轻重，分别采取通报、约谈、督办等形式进行督导，督促其限期整改。
+> （一）不重视平安建设，相关工作措施落实不力，本地区本系统本单位基层基础工作薄弱，治安秩序严重混乱或者社会矛盾突出的；
+> （二）本地区本系统本单位在较短时间内连续发生重大刑事案件、群体性事件、公共安全事件的；
+> （三）本地区本系统本单位发生特别重大刑事案件、群体性事件、公共安全事件的；
+> （四）本地区本单位平安建设工作考核评价不合格、不达标的；
+> （五）对群众反映强烈的社会治安重点地区和突出公共安全、治安问题等，没有采取有效措施或者出现反弹的；
+> （六）其他需要督促整改的情形。
+
+[第 48 条 · 考核评价未达标的整改程序 · 查看 Lean 形式化](湘潭市平安建设条例.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 考核评价未达标的整改程序。有关单位未依法履责并且考核评价不合格或不达标时，市、县级协调机构督促限期整改 -/
+def evaluationGroundForRectification (cityOrCountyCoordinator failedLegalDuty
+    evaluationUnqualified evaluationBelowStandard : Bool) : Bool :=
+  cityOrCountyCoordinator && failedLegalDuty && (evaluationUnqualified || evaluationBelowStandard)
+
+theorem evaluationGroundRequiresFailureOfDuty (authority unqualified belowStandard : Bool) :
+    evaluationGroundForRectification authority false unqualified belowStandard = false := by
+  simp [evaluationGroundForRectification]
+
+example : evaluationGroundForRectification true true false true = true := by decide
+example : evaluationGroundForRectification true true false false = false := by decide
 ```
 
 </details>
@@ -456,6 +712,89 @@ example : withinElevatorScope false true false false = false := by decide
 
 </details>
 
+### [湘潭市韶山灌区工程管护条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ed6a30817848)
+
+索引公布日 2026-11-06，施行日 2026-12-01。
+
+> 第二十条　灌区内按照属地原则，建立市、受益县（市、区）、乡镇三级河长制，分级分段组织领导本行政区域内灌区的水资源保护、水域岸线管理、水污染防治、水环境治理、水生态修复、防护林剪修养护、执法监督等工作。
+
+[第 20 条 · 灌区河长制层级 · 查看 Lean 形式化](湘潭市韶山灌区工程管护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 灌区河长制层级。灌区建立市、受益县级和乡镇三级河长制 -/
+inductive RiverChiefLevel where
+  | city | benefitingCountyLevel | township | other
+
+def irrigationRiverChiefTier (level : RiverChiefLevel) : Bool :=
+  match level with
+  | .other => false
+  | _ => true
+
+theorem benefitingCountyIsRiverChiefTier :
+    irrigationRiverChiefTier .benefitingCountyLevel = true := rfl
+
+example : irrigationRiverChiefTier .township = true := by decide
+example : irrigationRiverChiefTier .other = false := by decide
+```
+
+</details>
+
+> 第二十五条　水府庙水库是灌区主水源，灌区内结瓜水库、河坝、塘堰、提灌站、泉井等向用水户提供的水源是灌区基础水源。
+
+[第 25 条 · 主水源与基础水源 · 查看 Lean 形式化](湘潭市韶山灌区工程管护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主水源与基础水源。水府庙水库为主水源，灌区内列举设施向用水户提供的水源属于基础水源 -/
+inductive WaterSource where
+  | shuifumiaoReservoir | jieguaReservoir | riverDam | pond | pumpingStation | springWell | other
+
+def isMainSource (source : WaterSource) : Bool :=
+  match source with
+  | .shuifumiaoReservoir => true
+  | _ => false
+
+def isListedBasicSource (source : WaterSource) (insideDistrict suppliesUsers : Bool) : Bool :=
+  match source with
+  | .jieguaReservoir | .riverDam | .pond | .pumpingStation | .springWell =>
+    insideDistrict && suppliesUsers
+  | _ => false
+
+theorem supplyingPondIsBasicSource : isListedBasicSource .pond true true = true := rfl
+
+example : isMainSource .shuifumiaoReservoir = true := by decide
+example : isListedBasicSource .pond true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　灌区内的取水工程应根据有关规定取得取水许可，依照国家技术标准安装取用水计量设施，保证计量设施正常运行，并按照规定填报取用水统计报表。
+
+[第 26 条 · 取水工程许可和报表 · 查看 Lean 形式化](湘潭市韶山灌区工程管护条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 取水工程许可和报表。灌区内取水工程应取得许可、按标准配置计量设施并保证运行、按规定填报统计报表 -/
+def withdrawalRequirementsMet (hasPermit standardMeterInstalled
+    meterOperating reportsFiledAsRequired : Bool) : Bool :=
+  hasPermit && standardMeterInstalled && meterOperating && reportsFiledAsRequired
+
+theorem withdrawalRequirementsNeedPermit (installed running reported : Bool) :
+    withdrawalRequirementsMet false installed running reported = false := rfl
+
+example : withdrawalRequirementsMet true true true true = true := by decide
+example : withdrawalRequirementsMet true true true false = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -463,19 +802,19 @@ example : withinElevatorScope false true false false = false := by decide
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [湘潭市人民代表大会及其常务委员会制定地方性法规条例](原文/湘潭市人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016859cd0bc20f07) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 4 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 5 条 · 按项核对地方立法事项](条文补录9301.lean#L12) · [第 6 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 7 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 8 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 9 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 10 条 · 派员职责核对](条文补录2801.lean#L13) · [第 11 条 · 明列经办方与办理记录](条文补录14801.lean#L12) · [第 12 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 13 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 14 条 · 议程及表决前阶段核对](条文补录5101.lean#L26) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 19 条 · 决定审批主体](条文补录2201.lean#L12) · [第 20 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 21 条 · 前一环节结束后的事项时序](条文补录14806.lean#L12) · [第 22 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 23 条 · 派员职责核对](条文补录2801.lean#L26) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L12) · [28](湘潭市人民代表大会及其常务委员会制定地方性法规条例.lean#L13) · [第 29 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 30 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 31 条 · 暂缓表决记录](条文补录9901.lean#L12) · [第 32 条 · 过半数](条文补录101.lean#L26) · [第 33 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 35 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 36 条 · 过半数](条文补录101.lean#L41) · [第 37 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 38 条 · 办理程度核对](条文补录2501.lean#L13) · [第 39 条 · 主体许可行为](条文补录901.lean#L12) · [第 40 条 · 完整前件与应办分支](条文补录14803.lean#L11) · [第 41 条 · 同句分段核对义务与可选行为](条文补录14805.lean#L12) · [第 42 条 · 并列行为核对](条文补录2301.lean#L12) · [第 43 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 44 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 45 条 · 日数余量](条文补录001.lean#L45) · [第 46 条 · 阶段义务](条文补录501.lean#L28) · [第 47 条 · 明示承办与办理环节](条文补录14802.lean#L10) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 49 条 · 阶段义务](条文补录501.lean#L41) · [第 50 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 51 条 · 指定事件之后的办理记录](条文补录14202.lean#L10) |
+| [湘潭市住宅小区电动车充电和停放安全管理若干规定](原文/湘潭市住宅小区电动车充电和停放安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019324d605ee3b8c) | 8 | [第 1 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 2 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 3 条 · 分项义务](条文补录301.lean#L14) · [第 4 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 5 条 · 前件合读与行使权利](条文补录15301.lean#L11) · [6](湘潭市住宅小区电动车充电和停放安全管理若干规定.lean#L11) · [第 7 条 · 法律法规转致](条文补录1001.lean#L26) · [8](湘潭市住宅小区电动车充电和停放安全管理若干规定.lean#L35) |
 | [湘潭市实施《湖南省韶山风景名胜区条例》办法](原文/湘潭市实施《湖南省韶山风景名胜区条例》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283474017d3127c2f0184f) | 23 | [1](湘潭市实施《湖南省韶山风景名胜区条例》办法.lean#L11) · [第 2 条 · 直接负责事项](条文补录801.lean#L56) · [第 3 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 4 条 · 义务](行为规范001.lean#L117) · [第 5 条 · 普遍义务](条文补录701.lean#L40) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 8 条 · 清单义务适用](条文补录2001.lean#L13) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 13 条 · 义务](行为规范001.lean#L121) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 15 条 · 制度建立和完善分项核对](条文补录7201.lean#L41) · [第 16 条 · 并列四项任务](条文补录1101.lean#L39) · [第 17 条 · 禁止行为](条文补录001.lean#L255) · [18](湘潭市实施《湖南省韶山风景名胜区条例》办法.lean#L24) · [第 19 条 · 罚款区间](数值规则.lean#L56) · [第 20 条 · 罚款区间](条文补录001.lean#L278) · [第 21 条 · 任一情形](条文补录001.lean#L300) · [第 22 条 · 责令事项核对](条文补录2601.lean#L12) · [第 23 条 · 施行日](条文补录001.lean#L318) |
+| [湘潭市居家养老服务若干规定](原文/湘潭市居家养老服务若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199855cba01998f96ad0314e7) | 20 | [第 1 条 · 地域和事项](条文补录301.lean#L70) · [第 2 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 3 条 · 义务](行为规范001.lean#L128) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L40) · [第 7 条 · 加强工作](条文补录1701.lean#L25) · [第 8 条 · 层级履行核对](条文补录4701.lean#L13) · [第 9 条 · 统筹职责核对](条文补录2801.lean#L39) · [10](湘潭市居家养老服务若干规定.lean#L11) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 12 条 · 义务](行为规范001.lean#L132) · [第 13 条 · 鼓励事项](条文补录1501.lean#L54) · [第 14 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 15 条 · 义务](行为规范001.lean#L136) · [第 16 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 19 条 · 义务](行为规范001.lean#L140) · [第 20 条 · 施行日](条文补录001.lean#L331) |
+| [湘潭市平安建设条例](原文/湘潭市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018586458ed01f2a) | 50 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L87) · [3](湘潭市平安建设条例.lean#L11) · [第 4 条 · 机构身份与应办事项记录](条文补录14804.lean#L10) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 并列两项任务](条文补录1101.lean#L52) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 11 条 · 分句条件义务](条文补录601.lean#L66) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L77) · [13](湘潭市平安建设条例.lean#L25) · [第 14 条 · 义务](行为规范001.lean#L16) · [第 16 条 · 加强工作](条文补录1701.lean#L38) · [第 18 条 · 义务](行为规范001.lean#L20) · [第 19 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 20 条 · 加强工作](条文补录1701.lean#L51) · [第 21 条 · 条件禁止](条文补录401.lean#L119) · [22](湘潭市平安建设条例.lean#L44) · [第 23 条 · 并列两项任务](条文补录1101.lean#L65) · [第 24 条 · 并列两项任务](条文补录1101.lean#L78) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 26 条 · 义务](行为规范001.lean#L24) · [第 27 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 28 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L28) · [第 31 条 · 加强工作](条文补录1701.lean#L64) · [第 32 条 · 义务](行为规范001.lean#L32) · [第 33 条 · 义务](行为规范001.lean#L36) · [34](湘潭市平安建设条例.lean#L64) · [第 35 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 36 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [38](湘潭市平安建设条例.lean#L85) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 40 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 41 条 · 义务](行为规范001.lean#L40) · [第 42 条 · 义务](行为规范001.lean#L44) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 46 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 47 条 · 可选组织及规划](条文补录3101.lean#L54) · [48](湘潭市平安建设条例.lean#L99) · [第 49 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 50 条 · 施行日](条文补录14401.lean#L14) |
 | [湘潭市文明行为促进条例](原文/湘潭市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a1ed69375c764c) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L103) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 4 条 · 村居委员会职责](条文补录701.lean#L66) · [第 5 条 · 并列三项任务](条文补录1101.lean#L91) · [第 6 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 8 条 · 鼓励事项](条文补录1501.lean#L96) · [第 9 条 · 条件义务](条文补录401.lean#L132) · [第 10 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 11 条 · 鼓励事项](条文补录1501.lean#L110) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 14 条 · 鼓励事项](条文补录1501.lean#L124) · [15](湘潭市文明行为促进条例.lean#L11) · [16](湘潭市文明行为促进条例.lean#L32) · [第 17 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 19 条 · 选项中的两项关联记录](条文补录11901.lean#L12) · [第 20 条 · 备案报送与收件事实](条文补录11601.lean#L13) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L31) · [第 23 条 · 可选组织及规划](条文补录3101.lean#L68) · [第 24 条 · 并列四项任务](条文补录1101.lean#L104) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 26 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 27 条 · 义务](行为规范001.lean#L51) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 29 条 · 阶段义务](条文补录501.lean#L67) · [第 30 条 · 条件义务](条文补录401.lean#L145) · [第 31 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 32 条 · 完整前件与可选分支](条文补录14803.lean#L28) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 34 条 · 鼓励事项](条文补录1501.lean#L138) · [第 35 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 36 条 · 制定编制主体](条文补录2201.lean#L38) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 38 条 · 施行日](条文补录14401.lean#L28) |
 | [湘潭市村庄规划建设管理条例](原文/湘潭市村庄规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4df370176f9cc95e90651) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [2](湘潭市村庄规划建设管理条例.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 清单职责适用](条文补录2001.lean#L27) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L49) · [第 10 条 · 义务](行为规范001.lean#L147) · [第 11 条 · 数量下限](条文补录101.lean#L201) · [第 12 条 · 期限余量](数值规则.lean#L87) · [第 13 条 · 条件义务](条文补录401.lean#L158) · [第 14 条 · 义务](行为规范001.lean#L151) · [第 15 条 · 规划方案核对](条文补录1401.lean#L52) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 17 条 · 义务](行为规范001.lean#L155) · [第 18 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 19 条 · 工作日数余量](条文补录001.lean#L422) · [第 20 条 · 工作日数余量](条文补录001.lean#L436) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 23 条 · 禁止行为](条文补录001.lean#L452) · [第 24 条 · 义务](行为规范001.lean#L159) · [第 25 条 · 规划方案核对](条文补录1401.lean#L65) · [第 26 条 · 健全或完善事项](条文补录1601.lean#L194) · [第 27 条 · 任一情形](条文补录001.lean#L468) · [第 28 条 · 任一情形](条文补录001.lean#L487) · [第 29 条 · 数量下限](条文补录101.lean#L214) · [第 30 条 · 数量上限](条文补录101.lean#L231) · [31](湘潭市村庄规划建设管理条例.lean#L31) · [第 32 条 · 责令事项核对](条文补录2601.lean#L26) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 34 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 35 条 · 施行日](条文补录001.lean#L507) |
 | [湘潭市烟花爆竹管理若干规定](原文/湘潭市烟花爆竹管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0a441ba9d6c75) | 17 | [1](湘潭市烟花爆竹管理若干规定.lean#L11) · [2](湘潭市烟花爆竹管理若干规定.lean#L30) · [3](湘潭市烟花爆竹管理若干规定.lean#L58) · [4](湘潭市烟花爆竹管理若干规定.lean#L76) · [5](湘潭市烟花爆竹管理若干规定.lean#L96) · [第 6 条 · 条件义务](条文补录401.lean#L171) · [第 7 条 · 义务](行为规范001.lean#L166) · [第 8 条 · 普遍禁止](条文补录701.lean#L92) · [第 9 条 · 罚款区间](条文补录001.lean#L520) · [第 10 条 · 如实提供](条文补录1201.lean#L91) · [第 11 条 · 义务](行为规范001.lean#L170) · [12](湘潭市烟花爆竹管理若干规定.lean#L120) · [13](湘潭市烟花爆竹管理若干规定.lean#L136) · [第 14 条 · 并列两项任务](条文补录1101.lean#L117) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 16 条 · 法律法规转致](条文补录1001.lean#L65) · [17](施行日期.lean#L1) |
 | [湘潭市电梯安全管理条例](原文/湘潭市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018de4a922191b72) | 19 | [1](湘潭市电梯安全管理条例.lean#L11) · [第 2 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 3 条 · 义务](行为规范001.lean#L177) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 5 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L181) · [第 7 条 · 罚款区间](条文补录001.lean#L577) · [第 8 条 · 触发事实下的义务记录](条文补录12301.lean#L30) · [第 9 条 · 罚款区间](条文补录001.lean#L595) · [第 10 条 · 分项禁止](条文补录301.lean#L140) · [第 11 条 · 期限余量](数值规则.lean#L115) · [第 12 条 · 罚款区间](条文补录001.lean#L620) · [第 13 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 14 条 · 罚款区间](条文补录001.lean#L639) · [第 15 条 · 逐年办理](条文补录1201.lean#L156) · [第 16 条 · 罚款区间](条文补录001.lean#L658) · [第 17 条 · 并列三项任务](条文补录1101.lean#L130) · [第 18 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 19 条 · 施行日](条文补录001.lean#L674) |
+| [湘潭市韶山灌区工程管护条例](原文/湘潭市韶山灌区工程管护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ed6a30817848) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 清单职责适用](条文补录2001.lean#L83) · [第 6 条 · 清单职责适用](条文补录2001.lean#L97) · [第 7 条 · 公示公开要求](条文补录2401.lean#L37) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 9 条 · 并列两项任务](条文补录1101.lean#L143) · [第 10 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 12 条 · 及时办理](条文补录1201.lean#L169) · [第 13 条 · 征求职责核对](条文补录2801.lean#L65) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 15 条 · 组织职责核对](条文补录2801.lean#L78) · [第 16 条 · 办理管理主体](条文补录2201.lean#L51) · [第 17 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [20](湘潭市韶山灌区工程管护条例.lean#L11) · [第 21 条 · 制度建设动作核对](条文补录7201.lean#L56) · [第 22 条 · 并列行为核对](条文补录2301.lean#L26) · [第 23 条 · 禁止行为](条文补录001.lean#L687) · [第 24 条 · 逐项禁令核对](条文补录4301.lean#L28) · [25](湘潭市韶山灌区工程管护条例.lean#L30) · [26](湘潭市韶山灌区工程管护条例.lean#L54) · [第 27 条 · 编制文件](条文补录1601.lean#L246) · [第 28 条 · 并列行为核对](条文补录2301.lean#L40) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 30 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 31 条 · 罚款区间](数值规则.lean#L128) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 33 条 · 罚款区间](条文补录001.lean#L706) · [第 34 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 35 条 · 施行日](条文补录14201.lean#L42) |
 | [湘潭市中小学校园餐管理若干规定](原文/湘潭市中小学校园餐管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019b87cb28116a63) | 14 | [第 1 条 · 地域和事项](条文补录301.lean#L34) · [第 2 条 · 直接负责事项](条文补录801.lean#L11) · [第 3 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 4 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 6 条 · 公示公开要求](条文补录2401.lean#L11) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 8 条 · 分句条件义务](条文补录601.lean#L14) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 10 条 · 并列两项任务](条文补录1101.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L58) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 13 条 · 法律法规转致](条文补录1001.lean#L13) · [第 14 条 · 施行日](条文补录001.lean#L32) |
-| [湘潭市住宅小区电动车充电和停放安全管理若干规定](原文/湘潭市住宅小区电动车充电和停放安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019324d605ee3b8c) | 8 | [第 1 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 2 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 3 条 · 分项义务](条文补录301.lean#L14) · [第 4 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 5 条 · 前件合读与行使权利](条文补录15301.lean#L11) · [第 7 条 · 法律法规转致](条文补录1001.lean#L26) |
 | [湘潭市促进科技成果转化若干规定](原文/湘潭市促进科技成果转化若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019324bf3fb96bbc) | 9 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 鼓励事项](条文补录1501.lean#L12) · [第 3 条 · 义务](行为规范001.lean#L65) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 7 条 · 比例下限](条文补录101.lean#L56) · [第 8 条 · 鼓励事项](条文补录1501.lean#L26) · [第 9 条 · 施行日](条文补录001.lean#L59) |
 | [湘潭市历史建筑和历史文化街区保护条例](原文/湘潭市历史建筑和历史文化街区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e33ae861b09c3) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L52) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 职责分工事项](条文补录801.lean#L26) · [第 6 条 · 会同办理](条文补录1201.lean#L13) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 9 条 · 公示公开要求](条文补录2401.lean#L24) · [第 10 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 并列三项任务](条文补录1101.lean#L26) · [第 12 条 · 按项核对择一事由](条文补录9301.lean#L29) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 14 条 · 条件义务](条文补录401.lean#L54) · [第 15 条 · 期限余量](数值规则.lean#L11) · [第 16 条 · 条件义务](条文补录401.lean#L67) · [第 17 条 · 主体许可行为](条文补录901.lean#L25) · [第 18 条 · 数量上限](条文补录101.lean#L70) · [第 19 条 · 制定编制主体](条文补录2201.lean#L25) · [第 20 条 · 主体许可行为](条文补录901.lean#L38) · [第 21 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 22 条 · 分句条件义务](条文补录601.lean#L27) · [第 23 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 25 条 · 普遍禁止](条文补录701.lean#L27) · [第 26 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 27 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 28 条 · 条件义务](条文补录401.lean#L80) · [第 29 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 30 条 · 会同办理](条文补录1201.lean#L26) · [第 31 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 33 条 · 禁止](行为规范001.lean#L72) · [第 34 条 · 条件义务](条文补录401.lean#L93) · [第 35 条 · 按项核对列明范围](条文补录9301.lean#L63) · [第 36 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 37 条 · 社会公开](条文补录1201.lean#L39) · [第 38 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 39 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 40 条 · 罚款区间](条文补录001.lean#L72) · [第 41 条 · 罚款区间](条文补录001.lean#L88) · [第 42 条 · 法律法规转致](条文补录1001.lean#L39) · [第 43 条 · 施行日](条文补录14201.lean#L14) |
 | [湘潭市城市绿化条例](原文/湘潭市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e33a48b3405d9) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 4 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 义务](行为规范001.lean#L79) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 办理程度核对](条文补录2501.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L83) · [第 11 条 · 按项核对择一事由](条文补录9301.lean#L80) · [第 12 条 · 义务](行为规范001.lean#L87) · [第 13 条 · 比例下限](条文补录101.lean#L83) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 15 条 · 明确事项核对](条文补录3001.lean#L12) · [第 16 条 · 义务](行为规范001.lean#L91) · [第 17 条 · 数量下限](条文补录101.lean#L98) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 19 条 · 规定要求核对](条文补录1401.lean#L26) · [第 20 条 · 比例下限](条文补录101.lean#L112) · [第 21 条 · 符合要求核对](条文补录3801.lean#L12) · [第 22 条 · 比例下限](条文补录101.lean#L127) · [第 23 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 24 条 · 按项核对明列职责](条文补录9301.lean#L97) · [第 25 条 · 条件义务](条文补录401.lean#L106) · [第 26 条 · 数量上限](条文补录101.lean#L141) · [第 27 条 · 数量下限](条文补录101.lean#L154) · [第 28 条 · 数量下限](条文补录101.lean#L166) · [第 29 条 · 禁止](行为规范001.lean#L95) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 31 条 · 逐年办理](条文补录1201.lean#L65) · [第 32 条 · 按项核对明列禁止](条文补录9301.lean#L114) · [第 33 条 · 加强工作](条文补录1701.lean#L12) · [第 34 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 35 条 · 阶段义务](条文补录501.lean#L54) · [第 36 条 · 义务](行为规范001.lean#L99) · [第 37 条 · 会同分工核对](条文补录4401.lean#L12) · [第 38 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L10) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 42 条 · 罚款区间](数值规则.lean#L27) · [第 43 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 44 条 · 按条内指引核对完整前件与适用依据分支](条文补录18501.lean#L11) · [第 45 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 46 条 · 施行日](条文补录14201.lean#L28) |
 | [湘潭市大气污染防治若干规定](原文/湘潭市大气污染防治若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0b20346cc3de5) | 16 | [第 1 条 · 义务](行为规范001.lean#L106) · [第 2 条 · 日数余量](条文补录001.lean#L101) · [第 3 条 · 义务](行为规范001.lean#L110) · [第 4 条 · 期限余量](数值规则.lean#L42) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 6 条 · 会同办理](条文补录1201.lean#L78) · [第 7 条 · 罚款区间](条文补录001.lean#L115) · [第 8 条 · 罚款区间](条文补录001.lean#L131) · [第 9 条 · 罚款区间](条文补录001.lean#L146) · [第 10 条 · 罚款区间](条文补录001.lean#L161) · [第 11 条 · 罚款区间](条文补录001.lean#L181) · [第 12 条 · 罚款区间](条文补录001.lean#L195) · [第 13 条 · 罚款区间](条文补录001.lean#L209) · [第 14 条 · 工作日数余量](条文补录001.lean#L226) · [第 15 条 · 责任转致核对](条文补录3301.lean#L26) · [第 16 条 · 施行日](条文补录001.lean#L242) |
-| [湘潭市居家养老服务若干规定](原文/湘潭市居家养老服务若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199855cba01998f96ad0314e7) | 20 | [第 1 条 · 地域和事项](条文补录301.lean#L70) · [第 2 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 3 条 · 义务](行为规范001.lean#L128) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 6 条 · 鼓励事项](条文补录1501.lean#L40) · [第 7 条 · 加强工作](条文补录1701.lean#L25) · [第 8 条 · 层级履行核对](条文补录4701.lean#L13) · [第 9 条 · 统筹职责核对](条文补录2801.lean#L39) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 12 条 · 义务](行为规范001.lean#L132) · [第 13 条 · 鼓励事项](条文补录1501.lean#L54) · [第 14 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 15 条 · 义务](行为规范001.lean#L136) · [第 16 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 19 条 · 义务](行为规范001.lean#L140) · [第 20 条 · 施行日](条文补录001.lean#L331) |
-| [湘潭市平安建设条例](原文/湘潭市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018586458ed01f2a) | 50 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L87) · [第 4 条 · 机构身份与应办事项记录](条文补录14804.lean#L10) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 并列两项任务](条文补录1101.lean#L52) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 11 条 · 分句条件义务](条文补录601.lean#L66) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 14 条 · 义务](行为规范001.lean#L16) · [第 16 条 · 加强工作](条文补录1701.lean#L38) · [第 18 条 · 义务](行为规范001.lean#L20) · [第 19 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 20 条 · 加强工作](条文补录1701.lean#L51) · [第 21 条 · 条件禁止](条文补录401.lean#L119) · [第 23 条 · 并列两项任务](条文补录1101.lean#L65) · [第 24 条 · 并列两项任务](条文补录1101.lean#L78) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 26 条 · 义务](行为规范001.lean#L24) · [第 27 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 28 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L28) · [第 31 条 · 加强工作](条文补录1701.lean#L64) · [第 32 条 · 义务](行为规范001.lean#L32) · [第 33 条 · 义务](行为规范001.lean#L36) · [第 35 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 36 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 40 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 41 条 · 义务](行为规范001.lean#L40) · [第 42 条 · 义务](行为规范001.lean#L44) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 46 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 47 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 49 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 50 条 · 施行日](条文补录14401.lean#L14) |
 | [湘潭市机动车停车管理若干规定](原文/湘潭市机动车停车管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d62db00191ee70553962ad) | 15 | [第 1 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 2 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 5 条 · 罚款区间](条文补录001.lean#L344) · [第 6 条 · 明示主体的整句选择办理](条文补录14901.lean#L28) · [第 7 条 · 工作日数余量](条文补录001.lean#L360) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 9 条 · 罚款区间](条文补录001.lean#L373) · [第 10 条 · 数量上限](条文补录101.lean#L182) · [第 11 条 · 罚款区间](数值规则.lean#L69) · [第 12 条 · 列举情形之一](条文补录301.lean#L120) · [第 13 条 · 罚款区间](条文补录001.lean#L394) · [第 14 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 15 条 · 施行日](条文补录001.lean#L409) |
 | [湘潭市爱国卫生条例](原文/湘潭市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016cd64c33c91801) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域边界与适用事项比对](条文补录15001.lean#L11) · [第 3 条 · 指定主体实际经办的核对](条文补录14402.lean#L10) · [第 4 条 · 清单义务适用](条文补录2001.lean#L41) · [第 5 条 · 职责分工事项](条文补录801.lean#L101) · [第 6 条 · 清单义务适用](条文补录2001.lean#L55) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L67) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L152) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 13 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 14 条 · 鼓励事项](条文补录1501.lean#L166) · [第 15 条 · 周期办理](条文补录1201.lean#L117) · [第 16 条 · 明示途径核对](条文补录2701.lean#L25) · [第 17 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 18 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 19 条 · 清单义务适用](条文补录2001.lean#L69) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 21 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 22 条 · 直接负责事项](条文补录801.lean#L116) · [第 23 条 · 规定要求核对](条文补录1401.lean#L78) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 25 条 · 组织活动](条文补录1701.lean#L77) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 29 条 · 周期办理](条文补录1201.lean#L130) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 32 条 · 阶段义务](条文补录501.lean#L80) · [第 33 条 · 及时办理](条文补录1201.lean#L143) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 35 条 · 主体权利行使](条文补录901.lean#L51) · [第 36 条 · 罚款区间](条文补录001.lean#L536) · [第 37 条 · 罚款区间](数值规则.lean#L101) · [第 38 条 · 罚款区间](条文补录001.lean#L550) · [第 39 条 · 施行日](条文补录001.lean#L564) |
-| [湘潭市韶山灌区工程管护条例](原文/湘潭市韶山灌区工程管护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ed6a30817848) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 清单职责适用](条文补录2001.lean#L83) · [第 6 条 · 清单职责适用](条文补录2001.lean#L97) · [第 7 条 · 公示公开要求](条文补录2401.lean#L37) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 9 条 · 并列两项任务](条文补录1101.lean#L143) · [第 10 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 12 条 · 及时办理](条文补录1201.lean#L169) · [第 13 条 · 征求职责核对](条文补录2801.lean#L65) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 15 条 · 组织职责核对](条文补录2801.lean#L78) · [第 16 条 · 办理管理主体](条文补录2201.lean#L51) · [第 17 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 21 条 · 制度建设动作核对](条文补录7201.lean#L56) · [第 22 条 · 并列行为核对](条文补录2301.lean#L26) · [第 23 条 · 禁止行为](条文补录001.lean#L687) · [第 24 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 27 条 · 编制文件](条文补录1601.lean#L246) · [第 28 条 · 并列行为核对](条文补录2301.lean#L40) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 30 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 31 条 · 罚款区间](数值规则.lean#L128) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 33 条 · 罚款区间](条文补录001.lean#L706) · [第 34 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 35 条 · 施行日](条文补录14201.lean#L42) |

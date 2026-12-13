@@ -108,6 +108,40 @@ example : ¬ included_{tag} ⟨false, true, fun _ => .yes, fun _ => .yes, fun _ 
   intro h
   cases h.1'''
 
+GROUP_TERM_KINDS={'范围含有明示项目','分类列举的正向归入','释义的正向归入','机构定位的正向归入'}
+KINDS.update(GROUP_TERM_KINDS)
+GROUP_TERM_LINK=re.compile('，?是指|，?主要包括|，?包括|，?包含|，?划分为|，?分为|是(?=[^，]*?(?:机关|机构|组织|团体|主管部门|法定代表人|工作部门|责任主体|企业法人|责任人|权力机关|执行机关|自治机关|管理部门|公共机构|自治组织|国家机关|办事机构|执行机构|工作机构)(?:，|[。；;]))')
+def group_term_parse(q):
+    from policy_measures import GUIDE_GUARD
+    from conditional_routes import PROCEDURAL_AVOID,STEP_BLOCK
+    from scoped_acts import balanced
+    from duty_evidence import review_segment
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q) or STEP_BLOCK.search(q) or GUIDE_GUARD.search(q):return
+    if re.search('或者其他.*的除外|所列除外|前提是|不得|可以|不包括|不包含|另有|另行|除外|但|下列|以下情形|不受|有下列|不是|并非|不得|不属于|不适用|至少|应当|必须|一般包括|一般分为|部分为|具体分为|主要分为|依法分为|可分为|应分为|划分为.*的，|分别为|方可|不应|是否|具体由|未列入|除.*外|不属|应包括|在内的|指的是|之日起|规定的情形|例外|未按|义务|，经批准|尚未|有权|违反|依法给予|，未经|并处',q):return
+    m=GROUP_TERM_LINK.search(q)
+    if not m:return
+    term,link,detail=q[:m.start()],m[0],q[m.end():-1]
+    if not 2<=len(term)<=135 or not balanced(term) or not balanced(detail):return
+    if re.search('^(?:[与或为按经从由在如因以对给和未不并将提请无有]|关于|任何|依照|依照|根据|按照|以及|其中|除|但是|在本|同时|为了|凡是|旨在|通过|以及|各级.*负责|接受|依照|凡|提交|指定|其他|鼓励|提倡|，|具体|第[一二三四五六七八九十]+条|[0-9])|(?:[的或及将可须要，、未非无不与和按为因向由应分以到并]|是|包括|至少|还|可以|工作中|以下|应当|受理|应予|关于|例如|不得|内容为|一般|必须|其|也|主要|原则上|以上|同时|分别|决定|仅|并且|依照|有关|必要时|设立|通常|需要|依法|适用|按照|凡|此外|已|以及|负责|予以|既|符合)$|有下列|，|若干|根据|规定的内容|各自|规定.*按照|实施.*时|项目所需|已经|负责.*工作|涉及|不予|保证|事宜|要求|担任|开展|程序中|视为|按照|依照|提请|申请|负责|具有|使用.*时|遵守|履行|实施.*的行为|认定|认为|属于|设立|符合|提供|执行|按.*规定|提交|需要.*的|主管部门.*负责|纳入|涉及|同意|约定',term):return
+    if link=='是':
+        detail=detail.split('，')[0]
+        if not balanced(detail) or re.search('不是|其一|也是|依据.*规定|之一|认为|属于',detail):return
+        kind='机构定位的正向归入'
+    elif '指' in link:kind='释义的正向归入'
+    elif '分为' in link:kind='分类列举的正向归入'
+    else:kind='范围含有明示项目'
+    if len(detail)<2 or re.search('^(?:[的或、和及且，]|下列|以下|如下|其中|上述|本条|本款|前条|前款|等|之一|其他|指|是指|依前款|亦称)|(?:[，、及和的前后时或与]|期间|工作中|之一|以后|过程|情况下|范围内|程序后|之内|以前|情形|包括|规定的|年龄以上|期限内|之后|除外|下列|以下简称|之前)$|，(?:其|由|有权|负责|并按|不|设区|采取|涉及|按照|依法|其中|主管|负责|对|除|有关部门|在.*内|并由|称为|具体|上述|需要|依照|凡|适用|分别|以及.*由|另|组织|包括|承担|所需|依本|经营者|政府|实行|县级|本条|本市|本省|本条例|市|区|省|指|实施|公布|申请|制定|执行|使用|应|属于|经批准|根据|前款|享受|本级|在此|其他|后者|分为)|的，|制定.*规定|负责.*工作|由.*(?:承担|负责|组织|核定|确定|实施|规定|处理|办理)|，并.*行使|有权|必须|另行规定|备案后|本条例.*执行|承担.*责任|禁止|计算方法|应予|时，|后，|前，|为准|处以|给予|罚款|行使.*职权|负有|有义务|不予|处罚|认定为|予以|向.*报送|承担.*职责|本办法.*办理',detail):return
+    if ('分为' in link or '包' in link) and '，' in detail:return
+    if '分为' in link and not re.search('、|和|与|或|及',detail):return
+    return kind,term,link,detail
+
+def group_term_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if not GROUP_TERM_LINK.search(q) or x.count(q)!=1:continue
+        z=group_term_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
 INTRO='''import LocalLaw.LocalDefinitions
 
 /- 仅检查本地定义与个案用语的一致性。按引文限定的法规、章、条或款核对用语范围。
@@ -122,6 +156,11 @@ open LocalLaw.LocalDefinitions
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in GROUP_TERM_KINDS:
+        typ,term,link,meaning=group_term_parse(quote)
+        assert typ==kind and quote.startswith(term+link+meaning)
+        if link=='是':term,meaning=meaning,term
+        return include_render(tag,term,meaning)
     if kind in DEFINITION_KINDS:
         typ,prefix,term,link,meaning=description_parse(quote)
         assert typ==kind and prefix+term+link+meaning+quote[-1]==quote

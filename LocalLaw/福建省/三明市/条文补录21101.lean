@@ -1,0 +1,31 @@
+import LocalLaw.PolicyMeasures
+
+/- 只核对明列的工作措施。主体省略时，结合完整条文核实主体、权限、条件和例外。
+按同一对象分别举证。开展措施和实际结果分开记录，缺乏目标实现的证据不等于没有采取措施。
+鼓励、提倡和支持不能据此推导接受方负有强制义务。自动节选，待人工复核。
+-/
+
+namespace LocalLaw.Supplement
+open LocalLaw.PolicyMeasures
+open LocalLaw.Conditional (Fact)
+
+/- 《三明市东牙溪和薯沙溪水库饮用水水源保护条例》
+https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a185786c693324
+原文节选
+第三条（节选）　东牙溪和薯沙溪水库是三明市区重要饮用水水源，水库功能优先保障饮用水供水安全，兼顾防洪等，保障基本生态用水。
+地方治理明确措施的记录
+-/
+def check_c728bf1fa98c_3 : Rule :=
+  ⟨"东牙溪和薯沙溪水库是三明市区重要饮用水水源，水库功能优先", ["保障"], "饮用水供水安全"⟩
+theorem rule_c728bf1fa98c_3 (e : Evidence) (f : String → Fact) :
+    ((review check_c728bf1fa98c_3 e).1 = .recorded ↔
+      check_c728bf1fa98c_3.verbs ≠ [] ∧ e.scope check_c728bf1fa98c_3.context = .yes ∧
+      e.sameSubject check_c728bf1fa98c_3.subject = .yes ∧
+      ∀ v ∈ check_c728bf1fa98c_3.verbs, e.measure v check_c728bf1fa98c_3.subject = .yes) ∧
+    review check_c728bf1fa98c_3 {e with outcome := f} = ((review check_c728bf1fa98c_3 e).1, f check_c728bf1fa98c_3.subject) :=
+  ⟨recorded_iff check_c728bf1fa98c_3 e, outcome_independent check_c728bf1fa98c_3 e f⟩
+example : tests check_c728bf1fa98c_3 =
+    [.outside, .pending, .unrelated, .pending, .recorded, .recorded, .recorded,
+     .gap, .pending, .recorded, .gap, .recorded, .pending] := by rfl
+
+end LocalLaw.Supplement

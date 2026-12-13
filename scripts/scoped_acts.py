@@ -495,6 +495,101 @@ def distinct_select(text):
         z=distinct_parse(q)
         if z:return [z[0],q,list(map(len,z[2:]))]
 
+ENTRIES={'享有':'right','享受':'right','有权':'right','有义务':'duty','负有':'duty','有责任':'duty','有权利':'right'}
+CLAIM_LABEL={'right':'特定人享有权益或待遇的条件','duty':'特定人义务与承担记录'}
+CLAIM_KINDS=set(CLAIM_LABEL.values())
+KINDS.update(CLAIM_KINDS)
+CLAIM_INTRO='''import LocalLaw.ScopedActs
+
+/- 仅核对节选中明示的一项权利、待遇或义务。原文中的主体和前置限定共同确定对象，还要核实法定条件和例外。
+待遇以实际享受为行使记录，未使用不表示无权。资格、并列事项、后续处置和执行结果依原文另核。
+引用的规范不在这里展开，自动节选待复核。 -/
+namespace LocalLaw.Supplement
+open LocalLaw.ScopedActs
+
+'''
+CLAIM_OP=re.compile('享有|享受|(?<![所拥持占具])有权利?|有义务|负有|有责任')
+def claim_safe(q):
+    from duty_evidence import review_segment
+    from policy_measures import GUIDE_GUARD
+    from conditional_routes import PROCEDURAL_AVOID,STEP_BLOCK
+    return review_segment(q) and not any(p.search(q) for p in (GUIDE_GUARD,PROCEDURAL_AVOID,STEP_BLOCK))
+
+def claim_parse(q):
+    if not claim_safe(q) or re.search('除外|另有|，但|不适用|免予|所称|有下列|不再|方可|才可|不应|是否|未能|不得|不符合|不享受|不能|不负|不予|未享受|不能|免于|无须|必须|无权|除.*外|原则上|下列|但是|拒绝|减免.*的，|不按|视为|须经|不受|不履行|危害|行政处罚|，若|否则|申请.*被拒|享有.*权利的|负有.*义务的|依法追究|不因|被取消|取消.*资格',q):return
+    m=CLAIM_OP.search(q)
+    if not m:return
+    left,op,body=q[:m.start()],m[0],q[m.end():-1]
+    if not 2<=len(left)<=192 or not balanced(left):return
+    if re.search(r'^(?:不|除|但|无|对未|或者|为了|确认|核实|通过|鼓励|支持|保障|保护|维护|对拒绝)|(?:[的与及为须除非所以非而属和未在不向被无将其按从即要或、是]|拥有|已经|只有|才|不应|保证|保障|负责|使其|确认|要求|明确|认定|同意|属于|承担|指导|建议|符合|批准|通知|督促|取消|并非|指定|剥夺|禁止|申请|停止|检查|知道|决定|列入|审查|保护|授予|应予|符合|确定|以前|以及|之后|报请|视为|理解|依照|根据|按照|允许|有|其中|监督|接受|继续为|提出|扶持|依法对|让|协助|经|授予|未曾|没有|获得|维护|保障其|确保|侵犯|内容|主要|提供|在于|需要|所|均应当|限制|有关|说明|支持|赋予|认为|告诉|法律规定|其所|取消其|保留|允许)$|申请享|建议|保证|应当保障|剥夺|妨碍|侵害|侵犯|督促|确认其|使其|必须|规定.*有权|所谓|影响.*依法|禁止|资格审查|依法保护|停止|取消|是否|核实|不得|中止|限制.*依法|决定是否|有义务|负有|享有|享受|不再',left):return
+    if op.startswith('有权') and re.search(r'^(?:属|人|部门|机关|组织|机构|者|利人|利的|的|单位|证|并|和义务|和责任|和权利|、|债权|作出决定的机关|处分的|问题|审核的|要求的|处理的)',body):return
+    if op=='负有' and not re.search('义务|责任|职责',body):return
+    ctx,_,party=left.rpartition('，')
+    if not balanced(ctx) or not balanced(party):return
+    # 只在后段是独立句意时才切开，保留同一权利的完整限定。
+    match=re.search('，(?:(?:并|还|同时)?(?:有义务|应当|可以|不得|负有|必须|也有|有权|有责任|享有|履行|承担|享受)|任何|有关部门|有关机关|当地|人民政府|县级|所在地|对其|其合法|受理|公安机关|并接受|同时要|并承担|并履行|由|发现|各级|也可以|依照.*规定给予|也应|前款|符合条件|用人单位|组织或者|对于|其他单位|享有.*权利|承担.*义务|组织和个人)',body)
+    act=body[:match.start()] if match else body
+    rest=body[len(act):]
+    if not 2<=len(act)<=210 or not balanced(act):return
+    if re.search('^(?:[，、的与和者]|属于|期限|下列|义务的|范围|人员|单位|机构|管辖权的|有关部门|法律规定的$|有关规定的|并|职责的|管理职责的|法律责任的|主管部门|监督职责的|人|是否|领导责任的)|(?:[、与或和的及前后时在为与]|义务的|下列|享有|待遇的|部门|时间内|人员|机关|单位|机构|范围内|期间|义务人|除外|以前|之日|情形|时间|以下|资格的|范围|同期|权利的|责任的|条件下|为止|之一|其|有关规定)$|有义务|应当|可以|不得|必须|有权|负有|享[有受]|履行.*义务|责任人员|责任部门|，.*[应须由]|的，|后，|，但|，不|，其|，如果|，由|，享|并承担|并履行|，承担|，受|，根据|，享受|，未|，另|，除|，其他|，在|，县|，任何|，也|，各|，按照|，本|，并|，依法|，或者|，依据|，实行|，对|，同时|，具体|，禁止|，履行|，享有|，有关|，参加|承担.*义务|按.*规定执行|是指|由.*确定|以及相应的义务|和义务|和责任',act):return
+    if op=='负有' and not act.endswith(('责任','职责','义务')):return
+    mode=ENTRIES[op]
+    return CLAIM_LABEL[mode],mode,ctx,party,op,'',act,rest
+
+def claim_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if x.count(q)!=1 or not CLAIM_OP.search(q):continue
+        z=claim_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
+REQUIREMENT_KINDS={'局部规范明示行为与前置范围','局部规范选项与范围','局部禁止事项与适用对象'}
+REQUIREMENT_INTRO='''import LocalLaw.ScopedActs
+
+/- 只核对节选直接提出的一项要求、禁止或许可。主体、共同限定、例外及后续分支结合原条文核实。
+有适用范围但未点明主体时，执行者以同条上下文为准。对事项本身的限制也须查明适用对象。
+复合行为须依原文确定并列、选择和先后关系，不从未选择许可推断违法。自动节选待复核。 -/
+namespace LocalLaw.Supplement
+open LocalLaw.ScopedActs
+
+'''
+KINDS.update(REQUIREMENT_KINDS)
+REQUIREMENT_OP=re.compile('应当|不得|可以|必须|禁止|严禁|(?<![相适反征效回响供对感支呼答接策顺照])应(?=依法|依照|履行|提供|接受|协助|及时|配合|遵守|保证|责令|确定|建立|执行|设置|保障|提交|采[取用]|设立|检查|安排|将|为|征求|要求|经|实行|加强|组织|做好|公开|公布|办理|具备|以|向|在|予以|进行|制定|确保|按|当|自|妥善|参加|报|符合|如实|明确|定期|负责|保护|尊重|承担|科学|维护|通知|登记|于|对|积极|坚持|遵循|缴纳|支付|按照|签订|优先|设|制订|完成|发放|举行|根据)')
+def requirement_parse(q):
+    if not claim_safe(q) or re.search('应否|是否|免于|不予|不受|有权|不再|不必|不应|无需|视为|无须|无权|并非|例外|从其|原则上|除外|，但|除.*外|另有|但是|另行规定|不得不|本条所|要求其|责令.*的，|拒绝|依法追究|尚未|没有履行|不履行|未履行|涉及.*的除|下列|有下列|之一的|规定的情形|本条例所称|也就是说|是指|如有|或者可以|或可|方可|才能|才可|才准|在此限|未经批准的，|超过.*期限的，|所称|未按.*依法|解释为|包括.*应当|可以不|不得以.*为由不|指的是|定义|禁止性|违法.*行政处罚|警告|罚款|有管辖权|不得.*应当.*的|没有.*的，|不得.*除非|属于.*的情形',q):return
+    m=REQUIREMENT_OP.search(q)
+    if not m:return
+    op=m[0]
+    left,body=q[:m.start()],q[m.end():-1]
+    if re.search('突发事件应对|应对工作|应对管理|应对活动|应对能力|应对协作|事件应对|应对措施|应对体系|应对机制|应对突发|应对规划|应对自然|应对重大|应对极端|应对气候|应对情况|应对预案|应对处置|应对条例|应对相关|应对批次|应对工作|其他应当|其他必须|其他可以|属于应|属于必须|属应|现场保护|防范设施|边防|应缴纳的|应支付的|应承担的|应采取的|应履行的|应提供的|应当承担的|应当缴纳的|应当支付的|应当具备的|应当提供的|应当符合的|应进行的|可以取得的|其他不得|应当接受的|应当出具的|可否|边境|应当履行的|应当采取的|任何.*不得以|封山育林的|[，,]高新区应|[，,].{1,18}应(?:予以|支付|安排|缴纳|经|对|办理|为|当|按|根据)|应.*的.*费，|应当.*的地区|应当.*的地方',q):return
+    if op=='应' and ('应' in body or '可' in left or re.search('^对(?:法|的|工作|活动|制度|处置|突发|灾害|体系|规划|法律|能力|准备|方案|预案|措施|部门|机制|条例)',body)):return
+    if len(left)>185 or not balanced(left):return
+    if re.search('^([、，]|或者|除|其中|如|若|如果|但|本条所称|虽然|未按照|拒不|为防止|采取.*方式|上列|对未|属于|有关规定|有以下|是否)|(?:[、与和及或因把对为等有从将不按以向无非未在须是拟所依应欲属的]|其中|采取|认为|明确|指定|只有|包括|指导|支持|保障|应予|作为|提出|告知|视为|责令|通知|建议|批准|另行|决定|法律规定|确认|授予|提交|委托|享有|属于|同意|鼓励|未经|提醒|需要|保证|依照|遵守|按照|要求|申请|承诺|行使|履行|承担|具有|说明|列入|确保|出现|适用|注明|保护|记载|有义务|证明|依法对|禁止|不得|根本|国家规定|规定|指明|下列|督促|鉴定|受理|明确规定|以及|知道|指示|列明|保障|执行|私自|对其|根据|认定|采用|解释|授权|通知其|有权|提出|表示|有以下|确定|对方认为|补足|具备|发现|提出|承担|执行|提请|擅自|未能|知道|知悉|办理|具有|以外|违反|载明|交付|属于|代表提出|记录|确定为|经|含|有权要求|是否|声明)$|未依法|包括|知道|不符合|尚未|认定为|违反.*规定|不履行|表示|认为|拒绝|要求其|未及时|提出.*异议|答复.*情况|超过规定|没有.*依法|知悉|应否',left):return
+    if op in ('禁止','严禁') and left and not left.endswith(('，','内','期间','场所','中','上','区')):return
+    if not left and op not in ('禁止','严禁','不得','应当','必须'):return
+    if op in ('禁止','不得','严禁') and re.search('^(?:[或和性，、及的]|范围|区域|场所|使用的|目录|规定|情形|内容|标志|标识|物品|牌|时间|事项|不|区|期间|地点|者)|禁止.*的区域|的情形|性规定|的禁止|禁止.*行为$',body):return
+    end=re.search(r'[，,](?:(?:仍|也|并|还|又|同时|均|且|亦|但)?(?:应当|不得|可以|必须|禁止|严禁)|并由|并经|其余|经批准后|当事人|市人民政府|所在地|县级|由|未经|对未|经查|违反|逾期|无法|不能|否则|报送后|拒不|乡镇|有关部门|其他.*(?:应当|不得)|其.*(?:应当|不得)|授权|涉及|属地|各级|任何|需要.*的|市、|经有|对.*(?:应当|不得)|有.*的，|除|若|并将|如|已|尚|本(?:条|级|市|省|办法)|其中|不得|对拒绝|其他单位|对超过|对其|没有|具体|前款|必要时|符合.*的|被|确有|当.*时|不具备|未取得|不符合|达不到|未能|构成|特殊情况|情节|属于|申请人|经其|未按|鼓励|也可|实际|不愿|确需|仍不|未履行|当事人|造成|并于|或者由|在.*时，)',body)
+    act=body[:end.start()] if end else body
+    suffix=body[len(act):]
+    if not balanced(act) or len(act)<2 or len(act)>211: return
+    if re.search(r'^(?:[，、及与的和或且]|以及|范围|下列|之一|属于|行为的|作为.*的|事项|规定的|不予|另行|列举|情形|不再|除外|免除|其他|其余|从事.*行为的|包括.*事项的)|(?:[，、及和或与的于将时前后在按向把对由为]|包括|标准的|时间内|日内|以内|期限内|期间内|期限|之后|以前|期间|情形|之一|工作中|活动中|之后|下列|以外|范围|为止|之后|要求下|前提下|任职期间|基础上|程序|工作日内|依法|具体|原则|按照|依据|根据|职责范围内|区域内|时间|为限|之日起|为主|依照|职责分工|结合实际|实际情况|情况下|必要时|条件|措施的|需要|规定|内容|领导下|情况下|情形下|依照|协商后|同时|有关|权限内|管理部门|在内|选举委员会|采用|加强|负责|分别|之内|范围内|操作规程|有关部门|机构|工作日|一定比例|依规定|根据规定|标准|要求|遵守|程序办理的|选择|之前)$|应当|不得|可以|禁止|必须|严禁|的，|时，|前，|后，|视为|依法予以.*处罚|符合.*的规定的|，(?:其|或由|由|相关|并委托|但|仍|各|有权|可以|需|并由|其他|另|属于|在此期间|涉及|无|对拒|报请.*决定|如|凡|未|不得|经批准|应|可|申请人|主管部门|接受.*的|任何|若|未经|其中|法律|国务院|公安|乡|学校|省|国家|组织.*的|不得|市|县|作为|企业|相关|享受|管理单位|建设单位|被|当事人|有困难|前款|并处|参加.*的|同时由|也|当|不经)|处以|处.*罚款|不再|予以处罚|责令.*改正的',act):return
+    if suffix and re.search('^(?:在|按|根据|依据|依照|经|于|从|本着|针对|对|以|结合|就|向|对于|为|通过|由|将|遵循|采取|按照|会同|自|随|优先|因|符合|考虑|遵照|按照各自)',act) and not re.search('提出|出具|作出|建立|完善|接受|开展|办理|缴纳|履行|收取|安排|支付|组织实施|申请|保存|查明|调查|核实|核对|核算|配合|提供|送达|处理|公告|公示|公布|说明|答复|报告|征求|通知|发放|审查|审批|上报|编制|授予|制定|补办|移交|报送|申请|登记|提请|采取.*措施|设置|完成|监督|进行|留存|参加|培训|报批|说明|公告|核定|使用|给予|签订|审议|报请|立案|报备|备案|落实|告知|交付|记录|保障|维护|保护|更正|提交|听取|补偿|表决|处理|查处|报送|审查|列入|确认|公开|重新|建设|检查|受理|查阅|批准|缴费|作出|服务|管理|协商|纳入|出示|报.*批准',act):return
+    if suffix and re.search('^，(?:否则|或者|且|的|审批后|并经.*方|如.*不得|经批准后.*才|若|不符合|确有|确需|无法|必要时|有困难|不具备|未履行|未按|逾期|未取得|不能)',suffix):return
+    ctx,_,party=left.rpartition('，')
+    if not balanced(party) or not balanced(ctx):return
+    mode='duty' if op=='应' else OPS[op]
+    kind={'duty':'局部规范明示行为与前置范围','choice':'局部规范选项与范围','ban':'局部禁止事项与适用对象'}[mode]
+    qual=MANNER.match(act)
+    mod=qual[0] if qual and len(act)-qual.end()>=4 and not act[qual.end():].startswith(('的','性','、','或','，','和')) else ''
+    return kind,mode,ctx,party,op,mod,act[len(mod):],suffix
+
+def requirement_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if not REQUIREMENT_OP.search(q) or x.count(q)!=1:continue
+        z=requirement_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
 INTRO='''import LocalLaw.ScopedActs
 
 /- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
@@ -508,7 +603,11 @@ open LocalLaw.ScopedActs
 '''
 def render_clause(tag,kind,quote):
     suffix=''
-    if kind in DISTINCT_KINDS:
+    if kind in REQUIREMENT_KINDS:
+        typ,mode,context,party,op,qual,act,suffix=requirement_parse(quote)
+    elif kind in CLAIM_KINDS:
+        typ,mode,context,party,op,qual,act,suffix=claim_parse(quote)
+    elif kind in DISTINCT_KINDS:
         typ,mode,context,party,op,qual,act,suffix=distinct_parse(quote)
     elif kind in ENTITLEMENT_KINDS:
         typ,mode,context,party,op,qual,act,suffix=entitlement_parse(quote)
@@ -527,10 +626,10 @@ def render_clause(tag,kind,quote):
     else:
         typ,mode,context,party,op,qual,act=admin_parse(quote) if kind in ADMIN_KINDS else parse(quote)
     assert typ==kind and (context+'，' if context else '')+party+op+qual+act+suffix+quote[-1]==quote and quote[-1] in '。；;，'
-    if kind in LEAD_KINDS|UNIT_KINDS|CLAUSE_KINDS|INITIAL_KINDS|ENTITLEMENT_KINDS|DISTINCT_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
+    if kind in LEAD_KINDS|UNIT_KINDS|CLAUSE_KINDS|INITIAL_KINDS|ENTITLEMENT_KINDS|DISTINCT_KINDS|CLAIM_KINDS|REQUIREMENT_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
         context=(context+'，' if context else '')+party
         party='本分句依上下文确定的适用主体'
-    if kind in UNIT_KINDS|GROUP_ACT_KINDS|CLAUSE_KINDS|INITIAL_KINDS|ENTITLEMENT_KINDS|DISTINCT_KINDS and not context:
+    if kind in UNIT_KINDS|GROUP_ACT_KINDS|CLAUSE_KINDS|INITIAL_KINDS|ENTITLEMENT_KINDS|DISTINCT_KINDS|CLAIM_KINDS|REQUIREMENT_KINDS and not context:
         context='本条适用范围与共同条件'
     if kind in GROUP_ACT_KINDS and not party:
         context,_,party=context.rpartition('，')

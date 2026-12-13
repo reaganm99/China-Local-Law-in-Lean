@@ -93,6 +93,30 @@ def route_select(text):
         r=route_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+SCOPE_LINK={k:'文内指定范围与'+name for k,name in zip(['direct','exclude','byReference','optional'],['直接适用','排除适用','参照适用','可选参照适用'])}
+SCOPE_KINDS=set(SCOPE_LINK.values())
+KINDS.update(SCOPE_KINDS)
+def scope_parse(q):
+    from policy_measures import GUIDE_GUARD
+    from conditional_routes import PROCEDURAL_AVOID,STEP_BLOCK
+    from scoped_acts import balanced
+    from duty_evidence import review_segment
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q) or STEP_BLOCK.search(q) or GUIDE_GUARD.search(q):return
+    if re.search('除外|但|另有|是否|可否|未按|本条所称|所指|除.*外|优先|不再|不受|不符合|应按|不予|下列|暂不|不得|不应|可以不|选择适用|参照执行.*除外|应当按照|依照.*规定办理|原则上|另行|尚未|尚不|不宜|暂时|暂缓|也可以|可以选择|不参照|限制适用|不依|不应当|并不|，若|，如|，否则|所称|不包括|不参|禁止|适用性|适用范围|适用时|适用的|适用条件|发生冲突|按照|依据|根据|同时适用|更有利|不直接|从其|从新|应否',q):return
+    m=re.fullmatch(r'(.{3,224}?)(，?)(可以参照适用|可参照适用|参照适用|不适用|适用)(本条例|本规定|本办法|本决定|本细则|《[^《》]{3,73}》|本条例第[一二三四五六七八九十百零千〇0-9]+条(?:第[一二三四五六七八九十百零千〇0-9]+款)?)(的有关规定|相关规定|的相关规定|有关规定|的规定|关于[^，。；;]{2,56}的规定)?[。；;]',q)
+    if not m:return
+    matter,sep,rel,doc,ext=m.groups('')
+    if not all(balanced(x) for x in [matter,doc,ext]) or re.search('^(?:但|如|若|当事人认为|可以|由|并|应当|按照|前款所称|是指|，)|(?:[、，和与及未不无将非且或得仅]|另行|依据|依照|可以|需要|有权|也|一般|应当|禁止|暂时|另行|不能|直接|一并|仍然|可|应|须|必须|规定为|选择|除|参照|原则上|区别|比照|不得|拟|尚|属于|不再|负责|得以|暂|方可|比照|依照|视情况|不予|一律|继续|有关规定|同样|准予|是|一并|暂缓)$|若干规定|适用|是否|是指|涉及.*法律|另作|可以|应当|必须|参照|禁止|决定.*是否|认为|依照|未规定|没有规定|无规定|或者由|有关规定的',matter):return
+    code={'不适用':'exclude','适用':'direct','参照适用':'byReference','可以参照适用':'optional','可参照适用':'optional'}[rel]
+    return SCOPE_LINK[code],code,'',matter,sep,'',rel,doc,ext,''
+
+def scope_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if '适用' not in q or x.count(q)!=1:continue
+        z=scope_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
 INTRO='''import LocalLaw.ApplicationRoutes
 
 /- 仅核对该分句指定的适用方式。先核实主体、事项、完整地域、版本、其他前提及例外。
@@ -106,7 +130,7 @@ open LocalLaw.ApplicationRoutes
 '''
 
 def render_clause(tag,kind,quote):
-    label,code,area,matter,_,_,_,doc,extent,act=route_parse(quote) if kind in ROUTE_KINDS else parse(quote)
+    label,code,area,matter,_,_,_,doc,extent,act=scope_parse(quote) if kind in SCOPE_KINDS else route_parse(quote) if kind in ROUTE_KINDS else parse(quote)
     assert kind==label
     region='some "'+area+'"' if area else 'none'
     relevant=extent in ('的有关规定','有关规定','的相关规定','相关规定')

@@ -1,0 +1,17 @@
+{
+  "title": "岳阳市扬尘污染防治条例",
+  "authority": "岳阳市人民代表大会常务委员会",
+  "version": "索引公布日 2025-10-11，施行日 2025-10-11",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a963bec8552c8",
+  "total": 38,
+  "articles": [
+    {
+      "number": 35,
+      "part": "城市管理主管部门综合执法的确定程序",
+      "rule": "依省城市综合管理条例，经市或县级政府确定由城市管理主管部门综合执法时，适用该确定。",
+      "claim": "缺少市或县级政府的确定时，本条的适用条件不成立。",
+      "theorem": "LocalLaw.«湖南省».«岳阳市».«岳阳市扬尘污染防治条例».designatedEnforcementRequiresGovernmentDecision",
+      "text": "第三十五条　根据《湖南省城市综合管理条例》有关规定，经市、县（市、区）人民政府确定应当由城市管理主管部门综合执法的，从其规定。"
+    }
+  ]
+}

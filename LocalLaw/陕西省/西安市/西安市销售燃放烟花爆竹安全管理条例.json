@@ -1,0 +1,105 @@
+{
+  "title": "西安市销售燃放烟花爆竹安全管理条例",
+  "authority": "西安市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc612777930161284916dd081a",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161284916dd081a",
+  "total": 20,
+  "articles": [
+    {
+      "number": 1,
+      "part": "立法目的中的安全保障",
+      "rule": "保障国家、集体财产以及公民人身和财产安全",
+      "claim": "(state collective property : Bool) : article1Rule state collective false property = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article1Criterion",
+      "text": "第一条　为加强销售、燃放烟花爆竹的安全管理，保障国家、集体财产和公民人身、财产安全，减少环境污染，维护社会秩序，根据国务院《烟花爆竹安全管理条例》及有关法律法规，结合本市实际，制定本条例。"
+    },
+    {
+      "number": 4,
+      "part": "限制区域划定和公告",
+      "rule": "阎良、临潼及市辖县的限制区域由区县人民政府划定并公告",
+      "claim": "(designated : Bool) : article4Rule designated false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article4Criterion",
+      "text": "第四条　本市行政区域内的国家机关、学校、幼儿园、医院、疗养院、影剧院、博物馆、图书馆、商场、机场、车站、文物保护单位、风景名胜区、林地、贮木场、仓库、加油站、煤气站、液化气站、天然气站等重点消防单位的场地及周边安全距离以内区域，为禁止销售、燃放烟花爆竹的区域。\n前款以外的新城、碑林、莲湖、雁塔、灞桥、未央、长安等\n行政区内的城市建成区，为限制销售、燃放烟花爆竹的区域。\n阎良区、临潼区及市辖县限制销售、燃放烟花爆竹的区域，由区县人民政府划定并公告。"
+    },
+    {
+      "number": 5,
+      "part": "禁止区域的销售禁令",
+      "rule": "已认定为禁止区域内不得销售",
+      "claim": ": article5Rule true true = true",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article5Criterion",
+      "text": "第五条　禁止销售、燃放烟花爆竹的区域，任何单位和个人不得销售、燃放烟花爆竹。"
+    },
+    {
+      "number": 6,
+      "part": "销售期间",
+      "rule": "以除夕前十日为销售窗口起点，以正月十五为终点，两个边界均含",
+      "claim": "(start : Bool) : article6Rule start false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article6Criterion",
+      "text": "第六条　烟花爆竹销售的时间为农历除夕前十日至农历正月十五期间，其他时间禁止销售。\n限制销售、燃放烟花爆竹的区域，农历除夕至农历正月十五期间可以燃放烟花爆竹，其他时间禁止燃放。"
+    },
+    {
+      "number": 7,
+      "part": "交通秩序",
+      "rule": "燃放不得影响交通秩序",
+      "claim": "(discharge : Bool) : article7Rule discharge false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article7Criterion",
+      "text": "第七条　燃放烟花爆竹，不得向行人、车辆、建筑物、构筑物和人群密集场所投掷，不得影响交通秩序。\n禁止在居住区的楼道、阳台燃放烟花爆竹。"
+    },
+    {
+      "number": 8,
+      "part": "大型活动申请与领证",
+      "rule": "大型焰火活动主办单位向公安机关申请并领取许可证",
+      "claim": "(applied : Bool) : article8Rule applied false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article8Criterion",
+      "text": "第八条　举行焰火晚会以及其他大型焰火燃放活动的，主办单位应当向公安机关提出申请，领取《焰火燃放许可证》，并按照许可证规定的时间、地点、环境、活动性质、规模以及燃放烟花爆竹的种类、规格、数量、燃放安全规程和经许可的燃放作业方案进行。"
+    },
+    {
+      "number": 9,
+      "part": "统一经营主体",
+      "rule": "归口经营由市供销合作联社承担，批发由其所属日杂公司承担",
+      "claim": "(administers : Bool) : article9Rule administers false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article9Criterion",
+      "text": "第九条　烟花爆竹由市供销合作联社实行统一归口经营。烟花爆竹批发业务由市供销合作联社所属的日杂公司统一经营。"
+    },
+    {
+      "number": 10,
+      "part": "零售许可与登记",
+      "rule": "零售经营以取得市安全生产监督管理部门核发的许可证并持证完成工商登记为前提",
+      "claim": "(licensed : Bool) : article10Rule licensed false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article10Criterion",
+      "text": "第十条　从事烟花爆竹零售经营者的经营布点，由市安全生产监督管理部门会同市供销合作联社、市公安机关和市工商行政\n管理部门按有关规定统一布设。\n从事烟花爆竹零售的经营者，应当取得市安全生产监督管理部门核发的烟花爆竹经营许可证，并持烟花爆竹经营许可证到工商行政管理部门办理登记手续后，方可从事烟花爆竹经营活动。"
+    },
+    {
+      "number": 11,
+      "part": "准许品种的确定程序",
+      "rule": "市公安机关会同市供销合作联社依国家有关规定确定准许品种",
+      "claim": "(police rules : Bool) : article11Rule police false rules = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article11Criterion",
+      "text": "第十一条　本市允许销售、燃放烟花爆竹的品种，由市公安机关会同市供销合作联社按照国家有关规定确定。各种灵敏度高、危险性较大的品种禁止销售、燃放。"
+    },
+    {
+      "number": 12,
+      "part": "转介适用范围",
+      "rule": "生产、储存、采购、运输四类活动适用国务院条例的规定",
+      "claim": "(production storage transport : Bool) : article12Rule production storage true transport = true",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article12Criterion",
+      "text": "第十二条　生产、储存、采购、运输烟花爆竹应当遵守国务院《烟花爆竹安全管理条例》的规定。"
+    },
+    {
+      "number": 18,
+      "part": "受理举报后的行政处分",
+      "rule": "受理后未尽查处职责时，对直接负责主管人员和其他直接责任人员给予处分",
+      "claim": "(accepted neglected : Bool) : article18Rule accepted neglected false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article18Criterion",
+      "text": "第十八条　安全生产监督、公安等有关行政管理部门受理举报后，有关工作人员未尽职责查处的，对直接负责的主管人员和其他直接责任人员给予行政处分。"
+    },
+    {
+      "number": 19,
+      "part": "行政处罚救济",
+      "rule": "对行政处罚决定不服，可依法申请复议或提起行政诉讼",
+      "claim": "(review litigation : Bool) : article19Rule false review litigation = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例».article19Criterion",
+      "text": "第十九条　当事人对行政处罚决定不服的，可依法申请行政复议或者提起行政诉讼。"
+    }
+  ]
+}

@@ -668,6 +668,14 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = conditional_routes.STEP_INTRO
     if model is office_remits and all(r[2] in office_remits.MANDATE_KINDS for r in records):
         intro = office_remits.MANDATE_INTRO
+    if model is scoped_acts and all(r[2] in scoped_acts.CLAIM_KINDS for r in records):
+        intro = scoped_acts.CLAIM_INTRO
+    if model is office_remits and all(r[2] in office_remits.PORTFOLIO_KINDS for r in records):
+        intro = office_remits.PORTFOLIO_INTRO
+    if model is scoped_acts and all(r[2] in scoped_acts.REQUIREMENT_KINDS for r in records):
+        intro = scoped_acts.REQUIREMENT_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.BALLOT_KINDS for r in records):
+        intro = meeting_terms.BALLOT_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -767,6 +775,24 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = office_remits.mandate_select(text)
         elif model is scoped_acts and kind in scoped_acts.DISTINCT_KINDS:
             found = scoped_acts.distinct_select(text)
+        elif model is policy_measures and kind in policy_measures.GUIDE_KINDS:
+            found = policy_measures.guide_select(text)
+        elif model is local_definitions and kind in local_definitions.GROUP_TERM_KINDS:
+            found = local_definitions.group_term_select(text)
+        elif model is application_routes and kind in application_routes.SCOPE_KINDS:
+            found = application_routes.scope_select(text)
+        elif model is scoped_acts and kind in scoped_acts.CLAIM_KINDS:
+            found = scoped_acts.claim_select(text)
+        elif model is office_remits and kind in office_remits.PORTFOLIO_KINDS:
+            found = office_remits.portfolio_select(text)
+        elif model is local_referrals and kind in local_referrals.CITE_KINDS:
+            found = local_referrals.cite_select(text)
+        elif model is scoped_acts and kind in scoped_acts.REQUIREMENT_KINDS:
+            found = scoped_acts.requirement_select(text)
+        elif model is meeting_terms and kind in meeting_terms.BALLOT_KINDS:
+            found = meeting_terms.ballot_select(text)
+        elif model is item_reviews and kind in item_reviews.SPECIFIC_KINDS:
+            found = item_reviews.specific_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

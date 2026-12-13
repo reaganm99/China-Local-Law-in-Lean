@@ -1,0 +1,73 @@
+{
+  "title": "西安市中等职业技术教育条例",
+  "authority": "西安市人民代表大会常务委员会",
+  "version": "索引公布日 2024-10-30，施行日 2024-10-30",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181927f127601944f1cf4092a00",
+  "total": 41,
+  "articles": [
+    {
+      "number": 2,
+      "part": "地域和主体适用范围",
+      "rule": "本市行政区域内中职机构、用人单位及有关机关、团体、单位和个人适用",
+      "claim": "(covered : Bool) : article2Rule false covered = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article2Criterion",
+      "text": "第二条　本市行政区域内的中等职业教育机构、用人单位和有关机关、团体、单位及个人，均应遵守本条例。"
+    },
+    {
+      "number": 3,
+      "part": "中等职业教育的构成",
+      "rule": "初中基础上的高中阶段职业教育或职业培训机构的中级职业培训",
+      "claim": "(training : Bool) : article3Rule true true training false = true",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article3Criterion",
+      "text": "第三条　本条例所称中等职业教育是指：\n（一）在初级中等普通教育基础上实施的高中阶段的职业教育，包括：中等专业学校、技工学校、职业中等专业学校和职业高级中学教育；\n（二）职业培训机构的中级职业培训。"
+    },
+    {
+      "number": 14,
+      "part": "两类学校的学制",
+      "rule": "职业中专招收初中毕业生为三年，高中毕业生为两年。职高和技校招收初中毕业生为两至三年，高中毕业生为一至两年",
+      "claim": ": article14Rule true true 3 = true",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article14Criterion",
+      "text": "第十四条　职业中等专业学校招收初中毕业生，学制三年；招收高中毕业生，学制二年。\n职业高级中学、技工学校招收初中毕业生，学制二至三年；招收高中毕业生，学制一至二年。\n职业培训机构的学制由办学单位自定。"
+    },
+    {
+      "number": 15,
+      "part": "中职机构的办学制度",
+      "rule": "校长负责制与依法享有的专业设置、教师聘任和经费使用自主权",
+      "claim": "(program hiring budget : Bool) : article15Rule false program hiring budget = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article15Criterion",
+      "text": "第十五条　中等职业教育机构，实行校长负责制，依法享有专业设置、教师聘任、经费使用等办学自主权。"
+    },
+    {
+      "number": 26,
+      "part": "组织教学的国家文件依据",
+      "rule": "应按照国家教学大纲及课程计划组织教学",
+      "claim": "(syllabus : Bool) : article26Rule syllabus false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article26Criterion",
+      "text": "第二十六条　中等职业教育机构要按照国家教学大纲和课程计划组织教学。教学要面向社会实际需要，加强基础教学，突出实践性教学环节，强化职业技能训练，增强教学内容的实用性和适应性。"
+    },
+    {
+      "number": 33,
+      "part": "两类证书的颁发条件",
+      "rule": "毕结业证要求修业期满并考试合格，职业资格证要求职业资格鉴定机构考试考核合格",
+      "claim": "(completed passed assessment : Bool) : article33Rule true completed passed assessment = assessment",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article33Criterion",
+      "text": "第三十三条　中等职业教育机构的学生修业期满，经考试合格的，发给毕（结）业证书。\n中等职业教育机构的学生（员），经职业资格鉴定机构考试、考核，合格者发给相应的职业资格证书。\n毕（结）业证书和职业资格证书是中等职业教育机构毕（结）业生就业资格的凭证。"
+    },
+    {
+      "number": 34,
+      "part": "毕业生就业方式",
+      "rule": "毕业结业生就业面向社会，并采用双向选择和自主择业",
+      "claim": "(openMarket selection : Bool) : article34Rule openMarket selection false = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article34Criterion",
+      "text": "第三十四条　中等职业教育机构毕（结）业生的就业，面向社会，实行双向选择、自主择业。"
+    },
+    {
+      "number": 39,
+      "part": "违规发证的撤销及没收",
+      "rule": "违规向未经考核或考核未通过者发证，应宣布无效、责令收回，有违法所得时没收",
+      "claim": "(proceeds confiscation : Bool) : article39Rule true true true true proceeds confiscation = false",
+      "theorem": "LocalLaw.«陕西省».«西安市».«西安市中等职业技术教育条例».article39Criterion",
+      "text": "第三十九条　违反本条例规定，对未经考试考核或者考试考核不合格的学生颁发学历证书、培训证书和职业资格证书的，由教育行政部门或者人力资源和社会保障行政部门或者其他有关行政主管部门宣布证书无效，并责令收回证书；有违法所得的，没收违法所得。"
+    }
+  ]
+}

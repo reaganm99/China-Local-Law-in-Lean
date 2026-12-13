@@ -1,0 +1,17 @@
+{
+  "title": "长沙市城市中小学校幼儿园规划建设管理条例",
+  "authority": "长沙市人民代表大会常务委员会",
+  "version": "索引公布日 2022-12-02，施行日 2022-12-02",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181857bc62f0185863a30881b02",
+  "total": 22,
+  "articles": [
+    {
+      "number": 2,
+      "part": "学校和幼儿园规划建设",
+      "rule": "按地域、机构类别及事项判断是否纳入。",
+      "claim": "位于县级政府所在地城镇的幼儿园建设纳入。",
+      "theorem": "LocalLaw.«湖南省».«长沙市».«长沙市城市中小学校幼儿园规划建设管理条例».countySeatKindergartenConstructionCovered",
+      "text": "第二条　本市市区和县（市）人民政府所在地的城镇中小学校、幼儿园的规划和建设均应遵守本条例。"
+    }
+  ]
+}

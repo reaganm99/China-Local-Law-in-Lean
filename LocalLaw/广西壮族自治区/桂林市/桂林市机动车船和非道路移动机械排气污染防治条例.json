@@ -1,0 +1,17 @@
+{
+  "title": "桂林市机动车船和非道路移动机械排气污染防治条例",
+  "authority": "桂林市人民代表大会常务委员会",
+  "version": "索引公布日 2020-10-10，施行日 2020-12-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808081752b7d430175d0ad846306e1",
+  "total": 33,
+  "articles": [
+    {
+      "number": 16,
+      "part": "机动船舶发动机及有关设备的排放检验",
+      "rule": "运营须经船舶检验机构检验且符合法定排放标准。",
+      "claim": "未经船舶检验机构检验不能满足本条运营排放条件。",
+      "theorem": "LocalLaw.«广西壮族自治区».«桂林市».«桂林市机动车船和非道路移动机械排气污染防治条例».operationRequiresInspectionByShipInspectionBody",
+      "text": "第十六条　机动船舶发动机及有关设备应当由船舶检验机构进行排放检验，经检验符合法定排放标准的，方可运营。"
+    }
+  ]
+}

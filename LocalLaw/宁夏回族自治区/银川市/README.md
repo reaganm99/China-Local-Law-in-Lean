@@ -2,7 +2,7 @@
 
 [返回宁夏回族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **59 件**。其中 57 件合计 **1,992 条**，2 件条数待核。已开始 57 件，含 1861 条规则和 55 条施行日。
+候选 **59 件**。其中 57 件合计 **1,992 条**，2 件条数待核。已开始 57 件，含 1899 条规则和 55 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -699,6 +699,77 @@ example : choosesAvailableRemedy27 true false false = false := by decide
 
 </details>
 
+### [银川市停车场规划建设和车辆停放管理条例](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f3b36f616b18)
+
+索引公布日 2025-08-14，施行日 2025-08-14。
+
+> 第二条　本市行政区域内停车场的规划建设和车辆停放管理适用本条例。
+> 公共交通、道路客货运输、危险化学品运输等机动车辆的专用停车场，不适用本条例。
+
+[第 2 条 · 停车条例适用范围及专用场排除 · 查看 Lean 形式化](银川市停车场规划建设和车辆停放管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 停车条例适用范围及专用场排除。位于本市行政区域、涉及停车场规划建设或车辆停放管理、不属于条文排除的专用停车场均应满足。 -/
+def parkingRegulationScope (withinMunicipality parkingPlanningConstructionOrManagement outsideDedicatedParkingException : Bool) : Bool :=
+  withinMunicipality && parkingPlanningConstructionOrManagement && outsideDedicatedParkingException
+
+theorem parkingRegulationScope_iff (withinMunicipality parkingPlanningConstructionOrManagement outsideDedicatedParkingException : Bool) :
+    parkingRegulationScope withinMunicipality parkingPlanningConstructionOrManagement outsideDedicatedParkingException = true ↔ withinMunicipality = true ∧ parkingPlanningConstructionOrManagement = true ∧ outsideDedicatedParkingException = true := by
+  simp [parkingRegulationScope, Bool.and_eq_true, and_assoc]
+
+example : parkingRegulationScope true true true = true := by decide
+example : parkingRegulationScope false true true = false := by decide
+```
+
+</details>
+
+> 第四十条　县（市）区城市管理主管部门施划非机动车道路临时停放区（点），并加强非机动车道路临时停放区（点）的日常管理。
+
+[第 40 条 · 城市管理主管部门两项工作 · 查看 Lean 形式化](银川市停车场规划建设和车辆停放管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市管理主管部门两项工作。施划非机动车道路临时停放区、加强日常管理均应满足。 -/
+def temporaryRoadParkingDuties (areasMarked dayToDayManagementStrengthened : Bool) : Bool :=
+  areasMarked && dayToDayManagementStrengthened
+
+theorem temporaryRoadParkingDuties_iff (areasMarked dayToDayManagementStrengthened : Bool) :
+    temporaryRoadParkingDuties areasMarked dayToDayManagementStrengthened = true ↔ areasMarked = true ∧ dayToDayManagementStrengthened = true := by
+  simp [temporaryRoadParkingDuties, Bool.and_eq_true]
+
+example : temporaryRoadParkingDuties true true = true := by decide
+example : temporaryRoadParkingDuties false true = false := by decide
+```
+
+</details>
+
+> 第四十三条　沿街单位应当规范、有序停放非机动车，对在本单位的城市市容和环境卫生责任区内随意停放非机动车的，应当予以劝阻，引导行为人停放至非机动车停放区（点）。
+
+[第 43 条 · 责任区内随意停放的处置 · 查看 Lean 形式化](银川市停车场规划建设和车辆停放管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责任区内随意停放的处置。予以劝阻、引导行为人停放至非机动车停放区均应满足。 -/
+def irregularParkingResponse (improperParkingDiscouraged personDirectedToParkingArea : Bool) : Bool :=
+  improperParkingDiscouraged && personDirectedToParkingArea
+
+theorem irregularParkingResponse_iff (improperParkingDiscouraged personDirectedToParkingArea : Bool) :
+    irregularParkingResponse improperParkingDiscouraged personDirectedToParkingArea = true ↔ improperParkingDiscouraged = true ∧ personDirectedToParkingArea = true := by
+  simp [irregularParkingResponse, Bool.and_eq_true]
+
+example : irregularParkingResponse true true = true := by decide
+example : irregularParkingResponse false true = false := by decide
+```
+
+</details>
+
 ### [银川市公共安全监控报警系统管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281fd0f56150)
 
 索引公布日 2009-10-14，施行日 2009-11-01。
@@ -963,6 +1034,154 @@ example : enforcementApplicationAvailable35 true false true false = false := by 
 
 </details>
 
+### [银川市学生校外就餐休息场所卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c6d6636626512)
+
+索引公布日 2021-09-28，施行日 2021-09-28。
+
+> 第一条　为加强我市学生校外就餐休息场所卫生管理，保障学生的饮食安全和身体健康，根据《中华人民共和国食品安全法》、《中华人民共和国传染病防治法》以及国务院《公共场所卫生管理条例》等法律、法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的中保障学生的两项利益 · 查看 Lean 形式化](银川市学生校外就餐休息场所卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的中保障学生的两项利益。饮食安全、身体健康均应满足。 -/
+def studentProtectionObjectives (dietarySafety physicalHealth : Bool) : Bool :=
+  dietarySafety && physicalHealth
+
+theorem studentProtectionObjectives_iff (dietarySafety physicalHealth : Bool) :
+    studentProtectionObjectives dietarySafety physicalHealth = true ↔ dietarySafety = true ∧ physicalHealth = true := by
+  simp [studentProtectionObjectives, Bool.and_eq_true]
+
+example : studentProtectionObjectives true true = true := by decide
+example : studentProtectionObjectives false true = false := by decide
+```
+
+</details>
+
+> 第七条　学生校外就餐休息场所应当建立并执行从业人员健康管理制度。每年进行健康检查，取得健康证明后方可从事经营活动。患有痢疾、伤寒、甲型病毒性肝炎、戊型病毒性肝炎等消化道传染病的人员，以及患有活动性肺结核、化脓性或者渗出性皮肤病等疾病的人员，治愈前不得从事学生校外就餐休息经营活动和服务工作。经营者和从业人员出现发热、咳嗽、腹泻、呕吐等病症时，应立即离开工作岗位，待治愈后方可重新上岗。
+
+[第 7 条 · 从业人员健康管理与凭证手续 · 查看 Lean 形式化](银川市学生校外就餐休息场所卫生管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 从业人员健康管理与凭证手续。建立健康管理制度、执行健康管理制度、年度检查、经营活动前取得健康证明均应满足。 -/
+def workerHealthAdministration (systemEstablished systemImplemented annualCheck certificateObtained : Bool) : Bool :=
+  systemEstablished && systemImplemented && annualCheck && certificateObtained
+
+theorem workerHealthAdministration_iff (systemEstablished systemImplemented annualCheck certificateObtained : Bool) :
+    workerHealthAdministration systemEstablished systemImplemented annualCheck certificateObtained = true ↔ systemEstablished = true ∧ systemImplemented = true ∧ annualCheck = true ∧ certificateObtained = true := by
+  simp [workerHealthAdministration, Bool.and_eq_true, and_assoc]
+
+example : workerHealthAdministration true true true true = true := by decide
+example : workerHealthAdministration false true true true = false := by decide
+```
+
+</details>
+
+> 第十条　从业人员应当养成良好的个人卫生习惯，在加工食品时应当遵守下列规定：
+> （一）穿戴清洁的工作衣、帽，佩戴口罩，头发置于帽内;
+> （二）不得留长指甲、涂指甲油、戴戒指;
+> （三）禁止在校外就餐场所吸烟；
+> （四）接触直接入口食品前、处理食品原料后、便后应用流动水洗手及消毒；
+> （五）不得有面对食品打喷嚏、咳嗽以及其他有碍食品卫生的行为。
+
+[第 10 条 · 加工时工衣、帽、口罩和饰物要求 · 查看 Lean 形式化](银川市学生校外就餐休息场所卫生管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 加工时工衣、帽、口罩和饰物要求。清洁工衣、清洁工帽、佩戴口罩、头发置于帽内、不留长指甲、不涂指甲油、不戴戒指均应满足。 -/
+def foodHandlerAttire (cleanClothes cleanCap mask hairInsideCap shortNails noPolish noRings : Bool) : Bool :=
+  cleanClothes && cleanCap && mask && hairInsideCap && shortNails && noPolish && noRings
+
+theorem foodHandlerAttire_iff (cleanClothes cleanCap mask hairInsideCap shortNails noPolish noRings : Bool) :
+    foodHandlerAttire cleanClothes cleanCap mask hairInsideCap shortNails noPolish noRings = true ↔ cleanClothes = true ∧ cleanCap = true ∧ mask = true ∧ hairInsideCap = true ∧ shortNails = true ∧ noPolish = true ∧ noRings = true := by
+  simp [foodHandlerAttire, Bool.and_eq_true, and_assoc]
+
+example : foodHandlerAttire true true true true true true true = true := by decide
+example : foodHandlerAttire false true true true true true true = false := by decide
+```
+
+</details>
+
+> 第十一条　有专人负责采购符合食品安全标准的食品，并索要凭证，做好记录。
+
+[第 11 条 · 食品采购责任和记录 · 查看 Lean 形式化](银川市学生校外就餐休息场所卫生管理条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 食品采购责任和记录。专人负责、符合食品安全标准、索要凭证、做好记录均应满足。 -/
+def foodProcurement (assignedBuyer meetsFoodSafetyStandards documentsRequested recordsKept : Bool) : Bool :=
+  assignedBuyer && meetsFoodSafetyStandards && documentsRequested && recordsKept
+
+theorem foodProcurement_iff (assignedBuyer meetsFoodSafetyStandards documentsRequested recordsKept : Bool) :
+    foodProcurement assignedBuyer meetsFoodSafetyStandards documentsRequested recordsKept = true ↔ assignedBuyer = true ∧ meetsFoodSafetyStandards = true ∧ documentsRequested = true ∧ recordsKept = true := by
+  simp [foodProcurement, Bool.and_eq_true, and_assoc]
+
+example : foodProcurement true true true true = true := by decide
+example : foodProcurement false true true true = false := by decide
+```
+
+</details>
+
+> 第十二条　禁止采购和加工以下食品：
+> （一）腐败变质、油脂酸败、霉变生虫、污秽不洁、混有异物、掺假掺杂或者感官性状异常的食品；
+> （二）致病性微生物、农药残留、兽药残留、重金属、污染物质以及其他危害人体健康的物质含量超过食品安全标准限量的食品；
+> （三）未经动物卫生监督机构检疫或者检疫不合格的肉类，肉类制品；
+> （四）病死、毒死或者死因不明的禽、畜、水产动物及其制品食品；
+> （五）超过保质期限的食品；
+> （六）无食品生产经营许可证和食品出厂检验合格证或者其他合格证明的生产经营者供应的食品；
+> （七）其他不符合食品安全标准和卫生要求的。
+
+[第 12 条 · 第五项保质期限门槛 · 查看 Lean 形式化](银川市学生校外就餐休息场所卫生管理条例.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五项保质期限门槛。食品超过保质期限时，须停止采购和加工该食品。 -/
+def foodShelfLife (expired neitherProcuredNorProcessed : Bool) : Bool :=
+  !expired || neitherProcuredNorProcessed
+
+theorem foodShelfLife_required (neitherProcuredNorProcessed : Bool) :
+    foodShelfLife true neitherProcuredNorProcessed = true ↔ neitherProcuredNorProcessed = true := by
+  simp [foodShelfLife]
+
+example : foodShelfLife true true = true := by decide
+example : foodShelfLife true false = false := by decide
+```
+
+</details>
+
+> 第十四条　学生校外就餐休息场所应当建立食物中毒及其他食源性疾患、公共场所危害事故、传染病暴发流行等报告制度。发现以上情况应及时向当地卫生健康主管部门、市场监督管理部门和疾病预防控制机构报告，协助医疗机构救治病人，保留造成食物中毒的食品及其原料、工具、设备和现场，配合卫生健康等相关部门的调查。
+
+[第 14 条 · 发现所列情况时的及时报告对象 · 查看 Lean 形式化](银川市学生校外就餐休息场所卫生管理条例.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 发现所列情况时的及时报告对象。及时报告当地卫生健康主管部门、及时报告市场监督管理部门、及时报告疾病预防控制机构均应满足。 -/
+def incidentReports (healthDepartmentNotified marketRegulatorNotified diseaseControlNotified : Bool) : Bool :=
+  healthDepartmentNotified && marketRegulatorNotified && diseaseControlNotified
+
+theorem incidentReports_iff (healthDepartmentNotified marketRegulatorNotified diseaseControlNotified : Bool) :
+    incidentReports healthDepartmentNotified marketRegulatorNotified diseaseControlNotified = true ↔ healthDepartmentNotified = true ∧ marketRegulatorNotified = true ∧ diseaseControlNotified = true := by
+  simp [incidentReports, Bool.and_eq_true, and_assoc]
+
+example : incidentReports true true true = true := by decide
+example : incidentReports false true true = false := by decide
+```
+
+</details>
+
 ### [银川市电梯使用安全条例](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166512df75502a1)
 
 2018年6月27日通过，2018年9月14日宁夏回族自治区人大常委会批准。
@@ -985,6 +1204,487 @@ theorem notice_at_deadline_iff (handlingHours : Nat) :
 example : meetsDeadlines 24 48 := by unfold meetsDeadlines; decide
 example : ¬ meetsDeadlines 24 49 := by unfold meetsDeadlines; decide
 example : ¬ meetsDeadlines 25 48 := by unfold meetsDeadlines; decide
+```
+
+</details>
+
+### [银川市防空地下室建设和管理办法](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dd02dc0153a36)
+
+索引公布日 2024-01-30，施行日 2024-01-30。
+
+> 第一条　为了加强银川市防空地下室建设和管理，提高城市防空抗毁能力，保护国家和人民生命财产安全，根据《中华人民共和国人民防空法》和《宁夏回族自治区实施〈中华人民共和国人民防空法〉办法》等法律、法规的规定，结合本市实际，制定本办法。
+
+[第 1 条 · 立法目的中建设和管理两项工作 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的中建设和管理两项工作。加强建设、加强管理均应满足。 -/
+def basementGovernanceObjectives (strengthenConstruction strengthenManagement : Bool) : Bool :=
+  strengthenConstruction && strengthenManagement
+
+theorem basementGovernanceObjectives_iff (strengthenConstruction strengthenManagement : Bool) :
+    basementGovernanceObjectives strengthenConstruction strengthenManagement = true ↔ strengthenConstruction = true ∧ strengthenManagement = true := by
+  simp [basementGovernanceObjectives, Bool.and_eq_true]
+
+example : basementGovernanceObjectives true true = true := by decide
+example : basementGovernanceObjectives false true = false := by decide
+```
+
+</details>
+
+> 第三条　本市行政区域内防空地下室的建设和管理适用本办法。
+
+[第 3 条 · 办法地域及事项范围 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 办法地域及事项范围。本市行政区域内、防空地下室的建设或者管理均应满足。 -/
+def basementAdministrativeScope (withinMunicipality constructionOrManagement : Bool) : Bool :=
+  withinMunicipality && constructionOrManagement
+
+theorem basementAdministrativeScope_iff (withinMunicipality constructionOrManagement : Bool) :
+    basementAdministrativeScope withinMunicipality constructionOrManagement = true ↔ withinMunicipality = true ∧ constructionOrManagement = true := by
+  simp [basementAdministrativeScope, Bool.and_eq_true]
+
+example : basementAdministrativeScope true true = true := by decide
+example : basementAdministrativeScope false true = false := by decide
+```
+
+</details>
+
+> 第四条　银川市人民防空主管部门（以下简称市人防主管部门）按照有关法律、法规，负责本市行政区域内防空地下室建设和管理工作。
+
+[第 4 条 · 市主管部门的建设管理职责 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市主管部门的建设管理职责。属于本市区域的防空地下室建设管理事项时，须由市人民防空主管部门负责。 -/
+def municipalAdministration (withinMunicipalScope municipalDepartmentResponsible : Bool) : Bool :=
+  !withinMunicipalScope || municipalDepartmentResponsible
+
+theorem municipalAdministration_required (municipalDepartmentResponsible : Bool) :
+    municipalAdministration true municipalDepartmentResponsible = true ↔ municipalDepartmentResponsible = true := by
+  simp [municipalAdministration]
+
+example : municipalAdministration true true = true := by decide
+example : municipalAdministration true false = false := by decide
+```
+
+</details>
+
+> 第五条　防空地下室建设和管理应当坚持长期准备、重点建设、平战结合的方针，贯彻与经济建设协调发展，与城市建设相结合的原则。
+
+[第 5 条 · 与经济建设和城市建设的协调原则 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 与经济建设和城市建设的协调原则。与经济建设协调发展、与城市建设相结合均应满足。 -/
+def developmentCoordination (coordinatedWithEconomy integratedWithUrbanDevelopment : Bool) : Bool :=
+  coordinatedWithEconomy && integratedWithUrbanDevelopment
+
+theorem developmentCoordination_iff (coordinatedWithEconomy integratedWithUrbanDevelopment : Bool) :
+    developmentCoordination coordinatedWithEconomy integratedWithUrbanDevelopment = true ↔ coordinatedWithEconomy = true ∧ integratedWithUrbanDevelopment = true := by
+  simp [developmentCoordination, Bool.and_eq_true]
+
+example : developmentCoordination true true = true := by decide
+example : developmentCoordination false true = false := by decide
+```
+
+</details>
+
+> 第七条　新建民用建筑，建设单位应当按照国家规定的标准修建防空地下室。
+
+[第 7 条 · 新建民用建筑的建设义务 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建民用建筑的建设义务。新建民用建筑时，须由建设单位按照国家标准修建防空地下室。 -/
+def newCivilBuildingDuty (newCivilBuilding compliantBasementBuilt : Bool) : Bool :=
+  !newCivilBuilding || compliantBasementBuilt
+
+theorem newCivilBuildingDuty_required (compliantBasementBuilt : Bool) :
+    newCivilBuildingDuty true compliantBasementBuilt = true ↔ compliantBasementBuilt = true := by
+  simp [newCivilBuildingDuty]
+
+example : newCivilBuildingDuty true true = true := by decide
+example : newCivilBuildingDuty true false = false := by decide
+```
+
+</details>
+
+> 第八条　凡符合本办法第七条规定的防空地下室建设项目，自然资源主管部门应当纳入项目总体规划，建设单位应当将人防建设经费列入建设项目总投资。
+
+[第 8 条 · 符合第七条项目的规划和经费手续 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L86)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 符合第七条项目的规划和经费手续。由自然资源主管部门纳入总体规划、由建设单位将人防建设经费列入项目总投资均应满足。 -/
+def projectPlanAndBudget (includedInOverallPlan costIncludedInInvestment : Bool) : Bool :=
+  includedInOverallPlan && costIncludedInInvestment
+
+theorem projectPlanAndBudget_iff (includedInOverallPlan costIncludedInInvestment : Bool) :
+    projectPlanAndBudget includedInOverallPlan costIncludedInInvestment = true ↔ includedInOverallPlan = true ∧ costIncludedInInvestment = true := by
+  simp [projectPlanAndBudget, Bool.and_eq_true]
+
+example : projectPlanAndBudget true true = true := by decide
+example : projectPlanAndBudget false true = false := by decide
+```
+
+</details>
+
+> 第九条　承担防空地下室设计任务的单位应当具有人防工程设计资质。
+
+[第 9 条 · 承担设计任务单位的资质 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L101)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 承担设计任务单位的资质。单位承担设计任务时，须具备人防工程设计资质。 -/
+def designQualification (undertakesDesign holdsRequiredQualification : Bool) : Bool :=
+  !undertakesDesign || holdsRequiredQualification
+
+theorem designQualification_required (holdsRequiredQualification : Bool) :
+    designQualification true holdsRequiredQualification = true ↔ holdsRequiredQualification = true := by
+  simp [designQualification]
+
+example : designQualification true true = true := by decide
+example : designQualification true false = false := by decide
+```
+
+</details>
+
+> 第十二条　建设单位需要变更防空地下室设计的，一般性技术变更，应当经原设计单位同意；任何单位和个人不得批准减少应当建设防空地下室面积或者降低防空地下室的防护标准。
+
+[第 12 条 · 一般性设计变更的同意手续 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L116)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般性设计变更的同意手续。建设单位拟作一般性技术变更时，须取得原设计单位同意。 -/
+def ordinaryDesignChange (ordinaryTechnicalChange originalDesignerAgreed : Bool) : Bool :=
+  !ordinaryTechnicalChange || originalDesignerAgreed
+
+theorem ordinaryDesignChange_required (originalDesignerAgreed : Bool) :
+    ordinaryDesignChange true originalDesignerAgreed = true ↔ originalDesignerAgreed = true := by
+  simp [ordinaryDesignChange]
+
+example : ordinaryDesignChange true true = true := by decide
+example : ordinaryDesignChange true false = false := by decide
+```
+
+</details>
+
+> 第十四条　防空地下室工程竣工后，由市人防主管部门会同有关部门按照基本建设程序进行验收；未经市人防主管部门验收或者验收不合格的，防空地下室不得交付使用。
+
+[第 14 条 · 交付使用的验收门槛 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L131)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交付使用的验收门槛。交付使用时，须通过市人防主管部门验收。 -/
+def deliveryAcceptance (deliveredForUse municipalAcceptancePassed : Bool) : Bool :=
+  !deliveredForUse || municipalAcceptancePassed
+
+theorem deliveryAcceptance_required (municipalAcceptancePassed : Bool) :
+    deliveryAcceptance true municipalAcceptancePassed = true ↔ municipalAcceptancePassed = true := by
+  simp [deliveryAcceptance]
+
+example : deliveryAcceptance true true = true := by decide
+example : deliveryAcceptance true false = false := by decide
+```
+
+</details>
+
+> 第十六条　新建民用建筑因地质、施工等客观条件不适于修建防空地下室的，按照《宁夏回族自治区实施〈中华人民共和国人民防空法〉办法》第十二条的规定报批和缴纳防空地下室易地建设费。
+> 防空地下室易地建设费应当全额纳入人防经费预算管理，统筹安排并专项用于易地建设人防工程。
+
+[第 16 条 · 易地建设费的预算和用途 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L146)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 易地建设费的预算和用途。全额纳入人防经费预算管理、统筹安排、专项用于易地建设人防工程均应满足。 -/
+def relocationFeeBudget (fullyBudgeted centrallyArranged earmarkedForRelocation : Bool) : Bool :=
+  fullyBudgeted && centrallyArranged && earmarkedForRelocation
+
+theorem relocationFeeBudget_iff (fullyBudgeted centrallyArranged earmarkedForRelocation : Bool) :
+    relocationFeeBudget fullyBudgeted centrallyArranged earmarkedForRelocation = true ↔ fullyBudgeted = true ∧ centrallyArranged = true ∧ earmarkedForRelocation = true := by
+  simp [relocationFeeBudget, Bool.and_eq_true, and_assoc]
+
+example : relocationFeeBudget true true true = true := by decide
+example : relocationFeeBudget false true true = false := by decide
+```
+
+</details>
+
+> 第十七条　依法应当缴纳防空地下室易地建设费的，由市人防主管部门对建筑面积和缴费金额进行审核。
+> 建设单位应当在办理建设工程规划许可证之前全额缴纳防空地下室易地建设费。
+
+[第 17 条 · 依法缴费时的审核和缴费顺序 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L162)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法缴费时的审核和缴费顺序。市人防主管部门审核建筑面积、市人防主管部门审核缴费金额、建设单位在办理规划许可前全额缴费均应满足。 -/
+def relocationFeeProcedure (areaReviewed amountReviewed paidInFullBeforePlanningPermit : Bool) : Bool :=
+  areaReviewed && amountReviewed && paidInFullBeforePlanningPermit
+
+theorem relocationFeeProcedure_iff (areaReviewed amountReviewed paidInFullBeforePlanningPermit : Bool) :
+    relocationFeeProcedure areaReviewed amountReviewed paidInFullBeforePlanningPermit = true ↔ areaReviewed = true ∧ amountReviewed = true ∧ paidInFullBeforePlanningPermit = true := by
+  simp [relocationFeeProcedure, Bool.and_eq_true, and_assoc]
+
+example : relocationFeeProcedure true true true = true := by decide
+example : relocationFeeProcedure false true true = false := by decide
+```
+
+</details>
+
+> 第二十条　严禁下列侵害防空地下室的行为：
+> （一）在防空地下室内生产和储存易燃、易爆、剧毒、腐蚀性和放射性等危险物品；
+> （二）向防空地下室排入废水、废气或者倾倒废弃物；
+> （三）堵塞防空地下室的连接通道、进出口或者通风口；
+> （四）改变防空地下室的主体结构；
+> （五）在防空地下室安全范围内进行爆破、采石等危害防空地下室安全的行为；
+> （六）其它危害防空地下室安全和降低防空效能的行为。
+
+[第 20 条 · 第二项排放及倾倒禁令 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L178)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项排放及倾倒禁令。行为涉及该办法管理的防空地下室时，须避免向其排入废水、废气或倾倒废弃物。 -/
+def noWasteDischarge (subjectToBasementRules noWasteDischarged : Bool) : Bool :=
+  !subjectToBasementRules || noWasteDischarged
+
+theorem noWasteDischarge_required (noWasteDischarged : Bool) :
+    noWasteDischarge true noWasteDischarged = true ↔ noWasteDischarged = true := by
+  simp [noWasteDischarge]
+
+example : noWasteDischarge true true = true := by decide
+example : noWasteDischarge true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　因城市建设或者特殊需要有下列行为的，经市人防主管部门批准，并采取相应的防范措施后方可进行：
+> （一）在防空地下室安全范围内埋设管线和修建建筑物；
+> （二）改造防空地下室内部非主体结构。
+
+[第 21 条 · 实施所列行为时的程序门槛 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L199)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实施所列行为时的程序门槛。获得市人防主管部门批准、采取相应防范措施均应满足。 -/
+def specialWorkApproval (municipalApproval preventiveMeasuresTaken : Bool) : Bool :=
+  municipalApproval && preventiveMeasuresTaken
+
+theorem specialWorkApproval_iff (municipalApproval preventiveMeasuresTaken : Bool) :
+    specialWorkApproval municipalApproval preventiveMeasuresTaken = true ↔ municipalApproval = true ∧ preventiveMeasuresTaken = true := by
+  simp [specialWorkApproval, Bool.and_eq_true]
+
+example : specialWorkApproval true true = true := by decide
+example : specialWorkApproval false true = false := by decide
+```
+
+</details>
+
+> 第二十二条　任何单位和个人不得破坏或者擅自拆除防空地下室及其附属设施，确需拆除的，应当经市人防主管部门批准，并由拆除者补建、维修或者补偿。
+
+[第 22 条 · 确需拆除时的批准和后续责任 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L216)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 确需拆除时的批准和后续责任。取得市人防主管部门批准、由拆除者补建、维修或者补偿均应满足。 -/
+def necessaryDemolition (municipalApproval rebuiltRepairedOrCompensated : Bool) : Bool :=
+  municipalApproval && rebuiltRepairedOrCompensated
+
+theorem necessaryDemolition_iff (municipalApproval rebuiltRepairedOrCompensated : Bool) :
+    necessaryDemolition municipalApproval rebuiltRepairedOrCompensated = true ↔ municipalApproval = true ∧ rebuiltRepairedOrCompensated = true := by
+  simp [necessaryDemolition, Bool.and_eq_true]
+
+example : necessaryDemolition true true = true := by decide
+example : necessaryDemolition false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　违反本办法规定的，依照《中华人民共和国人民防空法》和《宁夏回族自治区实施〈中华人民共和国人民防空法〉办法》的规定予以处罚。
+
+[第 24 条 · 处罚所据规范 · 查看 Lean 形式化](银川市防空地下室建设和管理办法.lean#L231)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚所据规范。违反本办法规定时，须依条文援引的法律及自治区实施办法予以处罚。 -/
+def penaltyReference (violationOfMeasures penaltyBasedOnCitedLaws : Bool) : Bool :=
+  !violationOfMeasures || penaltyBasedOnCitedLaws
+
+theorem penaltyReference_required (penaltyBasedOnCitedLaws : Bool) :
+    penaltyReference true penaltyBasedOnCitedLaws = true ↔ penaltyBasedOnCitedLaws = true := by
+  simp [penaltyReference]
+
+example : penaltyReference true true = true := by decide
+example : penaltyReference true false = false := by decide
+```
+
+</details>
+
+### [银川市预防和制止家庭暴力条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612820586761ed)
+
+索引公布日 2009-11-26，施行日 2010-01-01。
+
+> 第一条　为了预防和制止家庭暴力，保护家庭成员的合法权益，维护家庭和睦和社会稳定，根据有关法律、法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 条例所列保护和维护目的 · 查看 Lean 形式化](银川市预防和制止家庭暴力条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条例所列保护和维护目的。预防和制止家庭暴力、保护家庭成员合法权益、维护家庭和睦、维护社会稳定均应满足。 -/
+def familyProtectionObjectives (preventAndStopViolence protectLawfulRights preserveFamilyHarmony maintainSocialStability : Bool) : Bool :=
+  preventAndStopViolence && protectLawfulRights && preserveFamilyHarmony && maintainSocialStability
+
+theorem familyProtectionObjectives_iff (preventAndStopViolence protectLawfulRights preserveFamilyHarmony maintainSocialStability : Bool) :
+    familyProtectionObjectives preventAndStopViolence protectLawfulRights preserveFamilyHarmony maintainSocialStability = true ↔ preventAndStopViolence = true ∧ protectLawfulRights = true ∧ preserveFamilyHarmony = true ∧ maintainSocialStability = true := by
+  simp [familyProtectionObjectives, Bool.and_eq_true, and_assoc]
+
+example : familyProtectionObjectives true true true true = true := by decide
+example : familyProtectionObjectives false true true true = false := by decide
+```
+
+</details>
+
+> 第二条　本条例所称家庭暴力，是指行为人以殴打、捆绑、残害、强行限制人身自由或者其他手段，给其家庭成员的身体、精神等方面造成一定伤害后果的行为。
+> 本条例所称家庭成员，包括配偶、子女、父母、兄弟姐妹、祖父母、外祖父母、孙子女（外孙子女）、儿媳（女婿）、公婆（岳父母）等成员。
+
+[第 2 条 · 定义中的家庭成员关系和伤害后果 · 查看 Lean 形式化](银川市预防和制止家庭暴力条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 定义中的家庭成员关系和伤害后果。属于条文所称行为、对象为家庭成员、造成身体或精神等方面的伤害后果均应满足。 -/
+def domesticViolenceScope (coveredConduct familyMemberAffected bodilyOrMentalHarm : Bool) : Bool :=
+  coveredConduct && familyMemberAffected && bodilyOrMentalHarm
+
+theorem domesticViolenceScope_iff (coveredConduct familyMemberAffected bodilyOrMentalHarm : Bool) :
+    domesticViolenceScope coveredConduct familyMemberAffected bodilyOrMentalHarm = true ↔ coveredConduct = true ∧ familyMemberAffected = true ∧ bodilyOrMentalHarm = true := by
+  simp [domesticViolenceScope, Bool.and_eq_true, and_assoc]
+
+example : domesticViolenceScope true true true = true := by decide
+example : domesticViolenceScope false true true = false := by decide
+```
+
+</details>
+
+> 第三条　预防和制止家庭暴力应当贯彻预防为主、综合治理的方针，实行教育和惩罚相结合的原则。
+
+[第 3 条 · 预防治理方针及原则 · 查看 Lean 形式化](银川市预防和制止家庭暴力条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预防治理方针及原则。预防为主、综合治理、教育与惩罚相结合均应满足。 -/
+def preventionPrinciples (preventionPrioritized comprehensiveGovernance educationAndPunishmentCombined : Bool) : Bool :=
+  preventionPrioritized && comprehensiveGovernance && educationAndPunishmentCombined
+
+theorem preventionPrinciples_iff (preventionPrioritized comprehensiveGovernance educationAndPunishmentCombined : Bool) :
+    preventionPrinciples preventionPrioritized comprehensiveGovernance educationAndPunishmentCombined = true ↔ preventionPrioritized = true ∧ comprehensiveGovernance = true ∧ educationAndPunishmentCombined = true := by
+  simp [preventionPrinciples, Bool.and_eq_true, and_assoc]
+
+example : preventionPrinciples true true true = true := by decide
+example : preventionPrinciples false true true = false := by decide
+```
+
+</details>
+
+> 第八条　市、县（区、市）民政部门应当在救助管理站附设家庭暴力庇护中心，为需要救助的家庭暴力受害人提供临时性救助。
+
+[第 8 条 · 民政部门的站点设置和临时救助 · 查看 Lean 形式化](银川市预防和制止家庭暴力条例.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民政部门的站点设置和临时救助。在救助管理站附设庇护中心、向有需要的受害人提供临时性救助均应满足。 -/
+def temporaryShelterDuties (shelterAtAssistanceStation temporaryAssistanceProvided : Bool) : Bool :=
+  shelterAtAssistanceStation && temporaryAssistanceProvided
+
+theorem temporaryShelterDuties_iff (shelterAtAssistanceStation temporaryAssistanceProvided : Bool) :
+    temporaryShelterDuties shelterAtAssistanceStation temporaryAssistanceProvided = true ↔ shelterAtAssistanceStation = true ∧ temporaryAssistanceProvided = true := by
+  simp [temporaryShelterDuties, Bool.and_eq_true]
+
+example : temporaryShelterDuties true true = true := by decide
+example : temporaryShelterDuties false true = false := by decide
+```
+
+</details>
+
+> 第十七条　处理因家庭暴力引起的纠纷和案件，应当尊重和保护当事人的隐私。
+
+[第 17 条 · 纠纷与案件处理中的隐私 · 查看 Lean 形式化](银川市预防和制止家庭暴力条例.lean#L72)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 纠纷与案件处理中的隐私。处理因家庭暴力引起的纠纷或案件时，须尊重和保护当事人隐私。 -/
+def partyPrivacy (handlingRelatedDisputeOrCase privacyRespectedAndProtected : Bool) : Bool :=
+  !handlingRelatedDisputeOrCase || privacyRespectedAndProtected
+
+theorem partyPrivacy_required (privacyRespectedAndProtected : Bool) :
+    partyPrivacy true privacyRespectedAndProtected = true ↔ privacyRespectedAndProtected = true := by
+  simp [partyPrivacy]
+
+example : partyPrivacy true true = true := by decide
+example : partyPrivacy true false = false := by decide
+```
+
+</details>
+
+> 第十八条　工会、共青团、妇联、老龄委、残联等社会团体组织、村（居）民委员会和当事人所在单位，对家庭暴力的投诉和保护请求不及时处理，对家庭暴力行为不及时劝阻，有关部门应当对责任人给予批评教育；造成后果的，依法追究责任。
+
+[第 18 条 · 造成后果时的责任追究 · 查看 Lean 形式化](银川市预防和制止家庭暴力条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 造成后果时的责任追究。条文所列组织或单位出现所列未及时处理或劝阻情形并造成后果时，须依法追究责任。 -/
+def responsibilityForConsequences (coveredOmissionCausedConsequences responsibilityPursuedByLaw : Bool) : Bool :=
+  !coveredOmissionCausedConsequences || responsibilityPursuedByLaw
+
+theorem responsibilityForConsequences_required (responsibilityPursuedByLaw : Bool) :
+    responsibilityForConsequences true responsibilityPursuedByLaw = true ↔ responsibilityPursuedByLaw = true := by
+  simp [responsibilityForConsequences]
+
+example : responsibilityForConsequences true true = true := by decide
+example : responsibilityForConsequences true false = false := by decide
 ```
 
 </details>
@@ -1022,14 +1722,17 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [银川市中小学生人身伤害事故防范与处理条例](原文/银川市中小学生人身伤害事故防范与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612823a62c65c6) | 36 | [1](银川市中小学生人身伤害事故防范与处理条例.lean#L11) · [2](银川市中小学生人身伤害事故防范与处理条例.lean#L24) · [3](银川市中小学生人身伤害事故防范与处理条例.lean#L37) · [4](银川市中小学生人身伤害事故防范与处理条例.lean#L50) · [第 5 条 · 职责分工事项](条文补录801.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L70) · [第 7 条 · 义务](行为规范001.lean#L74) · [第 8 条 · 义务](行为规范001.lean#L78) · [9](银川市中小学生人身伤害事故防范与处理条例.lean#L63) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 11 条 · 周期办理](条文补录1201.lean#L26) · [第 12 条 · 分句条件义务](条文补录601.lean#L14) · [13](银川市中小学生人身伤害事故防范与处理条例.lean#L76) · [第 14 条 · 规定要求核对](条文补录1401.lean#L13) · [15](银川市中小学生人身伤害事故防范与处理条例.lean#L90) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 17 条 · 立即办理](条文补录1201.lean#L39) · [18](银川市中小学生人身伤害事故防范与处理条例.lean#L104) · [第 19 条 · 签署事项核对](条文补录3001.lean#L12) · [第 20 条 · 阶段禁止](条文补录501.lean#L41) · [第 21 条 · 报告报送要求](条文补录2401.lean#L11) · [第 22 条 · 分句条件义务](条文补录601.lean#L40) · [23](银川市中小学生人身伤害事故防范与处理条例.lean#L118) · [第 24 条 · 任一情形](条文补录001.lean#L31) · [25](银川市中小学生人身伤害事故防范与处理条例.lean#L134) · [第 26 条 · 条件义务](条文补录401.lean#L41) · [第 27 条 · 行动合法性核对](条文补录2501.lean#L13) · [28](银川市中小学生人身伤害事故防范与处理条例.lean#L147) · [第 29 条 · 司法机关追究分支](条文补录1001.lean#L26) · [30](银川市中小学生人身伤害事故防范与处理条例.lean#L161) · [31](银川市中小学生人身伤害事故防范与处理条例.lean#L177) · [32](银川市中小学生人身伤害事故防范与处理条例.lean#L190) · [第 33 条 · 依指定依据办理](条文补录1201.lean#L52) · [34](银川市中小学生人身伤害事故防范与处理条例.lean#L203) · [35](银川市中小学生人身伤害事故防范与处理条例.lean#L221) · [第 36 条 · 施行日](条文补录14401.lean#L14) |
 | [银川市人民防空警报通信管理条例](原文/银川市人民防空警报通信管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a01638fdeb5c851ae) | 28 | [1](银川市人民防空警报通信管理条例.lean#L11) · [2](银川市人民防空警报通信管理条例.lean#L24) · [3](银川市人民防空警报通信管理条例.lean#L37) · [5](银川市人民防空警报通信管理条例.lean#L51) · [6](银川市人民防空警报通信管理条例.lean#L64) · [第 7 条 · 直接负责事项](条文补录801.lean#L41) · [第 8 条 · 加强工作](条文补录1701.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L85) · [10](银川市人民防空警报通信管理条例.lean#L77) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L53) · [12](银川市人民防空警报通信管理条例.lean#L90) · [13](银川市人民防空警报通信管理条例.lean#L103) · [第 14 条 · 两项禁止](条文补录601.lean#L66) · [15](银川市人民防空警报通信管理条例.lean#L116) · [第 16 条 · 日数余量](条文补录001.lean#L67) · [17](银川市人民防空警报通信管理条例.lean#L130) · [19](银川市人民防空警报通信管理条例.lean#L143) · [20](银川市人民防空警报通信管理条例.lean#L156) · [第 21 条 · 配合职责核对](条文补录2801.lean#L65) · [22](银川市人民防空警报通信管理条例.lean#L170) · [23](银川市人民防空警报通信管理条例.lean#L183) · [第 24 条 · 罚款区间](数值规则.lean#L24) · [25](银川市人民防空警报通信管理条例.lean#L197) · [26](银川市人民防空警报通信管理条例.lean#L210) · [27](银川市人民防空警报通信管理条例.lean#L223) · [第 28 条 · 施行日](条文补录001.lean#L80) |
+| [银川市停车场规划建设和车辆停放管理条例](原文/银川市停车场规划建设和车辆停放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f3b36f616b18) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [2](银川市停车场规划建设和车辆停放管理条例.lean#L11) · [第 3 条 · 并列三项任务](条文补录1101.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 鼓励事项](条文补录1501.lean#L40) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 7 条 · 并列公开核对](条文补录2301.lean#L26) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L119) · [第 10 条 · 分句条件义务](条文补录601.lean#L79) · [第 11 条 · 分句条件义务](条文补录601.lean#L92) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 13 条 · 分句条件义务](条文补录601.lean#L105) · [第 14 条 · 分句条件义务](条文补录601.lean#L118) · [第 15 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 16 条 · 擅自行为限制](条文补录1301.lean#L117) · [第 17 条 · 条件义务](条文补录401.lean#L106) · [第 18 条 · 可选办理方式](条文补录3101.lean#L40) · [第 19 条 · 义务](行为规范001.lean#L123) · [第 20 条 · 鼓励事项](条文补录1501.lean#L54) · [第 21 条 · 义务](行为规范001.lean#L127) · [第 22 条 · 期限余量](数值规则.lean#L55) · [第 23 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 24 条 · 禁止](行为规范001.lean#L131) · [第 25 条 · 禁止](行为规范001.lean#L135) · [第 26 条 · 义务](行为规范001.lean#L139) · [第 27 条 · 数量下限](条文补录101.lean#L53) · [第 28 条 · 分项义务](条文补录301.lean#L51) · [第 29 条 · 条件义务](条文补录401.lean#L119) · [第 30 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 31 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 32 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L143) · [第 34 条 · 义务](行为规范001.lean#L147) · [第 35 条 · 并列义务](条文补录401.lean#L132) · [第 36 条 · 条件义务](条文补录401.lean#L145) · [第 37 条 · 两项禁止](条文补录601.lean#L131) · [第 38 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 39 条 · 条件义务](条文补录401.lean#L158) · [40](银川市停车场规划建设和车辆停放管理条例.lean#L27) · [第 41 条 · 分项义务](条文补录301.lean#L74) · [第 42 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [43](银川市停车场规划建设和车辆停放管理条例.lean#L42) · [第 44 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 45 条 · 罚款区间](条文补录001.lean#L106) · [第 46 条 · 任一情形](条文补录001.lean#L122) · [第 47 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 48 条 · 罚款区间](条文补录001.lean#L139) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 50 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 51 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 52 条 · 施行日](条文补录14201.lean#L59) |
 | [银川市公共安全监控报警系统管理条例](原文/银川市公共安全监控报警系统管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281fd0f56150) | 32 | [1](银川市公共安全监控报警系统管理条例.lean#L11) · [第 3 条 · 按分工核对各方职责与具体任务](条文补录14806.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [5](银川市公共安全监控报警系统管理条例.lean#L24) · [第 6 条 · 义务](行为规范001.lean#L161) · [第 7 条 · 办理程度核对](条文补录2501.lean#L52) · [8](银川市公共安全监控报警系统管理条例.lean#L37) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 10 条 · 条件义务](条文补录401.lean#L184) · [第 11 条 · 完整前件与指定办理分支](条文补录14804.lean#L11) · [12](银川市公共安全监控报警系统管理条例.lean#L63) · [第 13 条 · 标准规范核对](条文补录1401.lean#L39) · [第 14 条 · 两项禁止](条文补录601.lean#L157) · [第 15 条 · 会同办理](条文补录1201.lean#L104) · [第 16 条 · 期限余量](数值规则.lean#L98) · [第 17 条 · 日数余量](条文补录001.lean#L182) · [第 18 条 · 条件义务](条文补录401.lean#L197) · [第 19 条 · 数量下限](条文补录101.lean#L100) · [第 20 条 · 禁止行为](条文补录001.lean#L195) · [第 21 条 · 禁止行为](条文补录001.lean#L213) · [22](银川市公共安全监控报警系统管理条例.lean#L76) · [第 23 条 · 条件义务](条文补录401.lean#L210) · [第 24 条 · 数量下限](条文补录101.lean#L118) · [第 25 条 · 义务](行为规范001.lean#L165) · [第 26 条 · 罚款区间](条文补录001.lean#L229) · [第 27 条 · 罚款区间](条文补录001.lean#L247) · [第 28 条 · 罚款区间](条文补录001.lean#L260) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [31](银川市公共安全监控报警系统管理条例.lean#L89) · [第 32 条 · 施行日](条文补录14401.lean#L28) |
 | [银川市劳动保障监察条例](原文/银川市劳动保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612885c91b3d89) | 37 | [1](银川市劳动保障监察条例.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [4](银川市劳动保障监察条例.lean#L24) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 将字限定与同案行为核对](条文补录8101.lean#L26) · [第 7 条 · 义务](行为规范001.lean#L198) · [第 8 条 · 加强工作](条文补录1701.lean#L51) · [第 9 条 · 逐项分工核对](条文补录4301.lean#L12) · [第 10 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L68) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [13](银川市劳动保障监察条例.lean#L37) · [第 14 条 · 分项义务](条文补录301.lean#L271) · [第 15 条 · 分项义务](条文补录301.lean#L291) · [16](银川市劳动保障监察条例.lean#L50) · [第 17 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [18](银川市劳动保障监察条例.lean#L63) · [第 19 条 · 工作日数余量](条文补录001.lean#L419) · [第 20 条 · 日数余量](条文补录001.lean#L432) · [第 21 条 · 数量上限](条文补录101.lean#L172) · [第 22 条 · 日数余量](条文补录001.lean#L450) · [第 23 条 · 期限余量](数值规则.lean#L158) · [第 24 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 25 条 · 条件义务](条文补录401.lean#L301) · [第 26 条 · 罚款区间](条文补录001.lean#L463) · [第 27 条 · 任一情形](条文补录001.lean#L479) · [第 28 条 · 罚款区间](条文补录001.lean#L496) · [第 29 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 30 条 · 罚款区间](条文补录001.lean#L509) · [第 31 条 · 罚款区间](条文补录001.lean#L525) · [第 32 条 · 罚款区间](条文补录001.lean#L538) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 34 条 · 处罚条件及认定核对](条文补录13701.lean#L83) · [35](银川市劳动保障监察条例.lean#L76) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 37 条 · 施行日](条文补录14201.lean#L129) |
+| [银川市学生校外就餐休息场所卫生管理条例](原文/银川市学生校外就餐休息场所卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c6d6636626512) | 18 | [1](银川市学生校外就餐休息场所卫生管理条例.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 5 条 · 机构身份与职责记录](条文补录14810.lean#L10) · [第 6 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [7](银川市学生校外就餐休息场所卫生管理条例.lean#L26) · [第 8 条 · 登记备案要求](条文补录2401.lean#L76) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [10](银川市学生校外就餐休息场所卫生管理条例.lean#L41) · [11](银川市学生校外就餐休息场所卫生管理条例.lean#L61) · [12](银川市学生校外就餐休息场所卫生管理条例.lean#L76) · [第 13 条 · 制定文件](条文补录1601.lean#L142) · [14](银川市学生校外就餐休息场所卫生管理条例.lean#L98) · [第 15 条 · 处罚转致核对](条文补录3301.lean#L96) · [第 16 条 · 条件许可行为](条文补录901.lean#L12) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 18 条 · 施行日](条文补录14201.lean#L241) |
 | [银川市电梯使用安全条例](原文/银川市电梯使用安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166512df75502a1) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L26) · [第 3 条 · 并列三项任务](条文补录1101.lean#L416) · [第 4 条 · 直接负责事项](条文补录801.lean#L461) · [第 5 条 · 并列两项任务](条文补录1101.lean#L429) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L259) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 10 条 · 义务](行为规范001.lean#L705) · [第 12 条 · 义务](行为规范001.lean#L709) · [第 13 条 · 数量下限](条文补录101.lean#L362) · [第 14 条 · 分项义务](条文补录301.lean#L984) · [第 15 条 · 主体许可行为](条文补录901.lean#L181) · [第 16 条 · 禁止行为](条文补录001.lean#L2423) · [第 17 条 · 日数余量](条文补录001.lean#L2442) · [第 18 条 · 义务](行为规范001.lean#L713) · [第 19 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 20 条 · 义务](行为规范001.lean#L717) · [第 21 条 · 分句条件义务](条文补录601.lean#L690) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 23 条 · 加强工作](条文补录1701.lean#L194) · [24](银川市电梯使用安全条例.lean#L15) · [第 25 条 · 列举情形之一](条文补录301.lean#L1003) · [第 26 条 · 工作日数余量](条文补录001.lean#L2457) · [第 27 条 · 工作日数余量](条文补录001.lean#L2471) · [第 28 条 · 并列三项任务](条文补录1101.lean#L442) · [第 29 条 · 立即办理](条文补录1201.lean#L507) · [第 30 条 · 立即办理](条文补录1201.lean#L520) · [第 31 条 · 义务](行为规范001.lean#L721) · [第 32 条 · 处理依据转引核对](条文补录13701.lean#L317) · [第 33 条 · 罚款区间](条文补录001.lean#L2485) · [第 34 条 · 罚款区间](条文补录001.lean#L2506) · [第 35 条 · 罚款区间](条文补录001.lean#L2519) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L559) · [第 37 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 38 条 · 施行日](条文补录001.lean#L2532) |
-| [银川市中小学校幼儿园用地规划和保护条例](原文/银川市中小学校幼儿园用地规划和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a2d7b28bc) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 阶段义务](条文补录501.lean#L15) · [第 6 条 · 阶段义务](条文补录501.lean#L28) · [第 7 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 8 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 9 条 · 分项义务](条文补录301.lean#L31) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 11 条 · 条件义务](条文补录401.lean#L28) · [第 12 条 · 办理管理主体](条文补录2201.lean#L12) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 14 条 · 禁止](行为规范001.lean#L63) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 18 条 · 前置时点下的禁令记录](条文补录12301.lean#L13) · [第 19 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 22 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 23 条 · 责令事项核对](条文补录2601.lean#L12) · [第 24 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 25 条 · 任一情形](条文补录001.lean#L14) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 28 条 · 施行日](条文补录14201.lean#L14) |
+| [银川市防空地下室建设和管理办法](原文/银川市防空地下室建设和管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dd02dc0153a36) | 27 | [1](银川市防空地下室建设和管理办法.lean#L11) · [3](银川市防空地下室建设和管理办法.lean#L26) · [4](银川市防空地下室建设和管理办法.lean#L41) · [5](银川市防空地下室建设和管理办法.lean#L56) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L348) · [7](银川市防空地下室建设和管理办法.lean#L71) · [8](银川市防空地下室建设和管理办法.lean#L86) · [9](银川市防空地下室建设和管理办法.lean#L101) · [第 10 条 · 并列行为核对](条文补录2301.lean#L222) · [第 11 条 · 分句条件禁止](条文补录601.lean#L729) · [12](银川市防空地下室建设和管理办法.lean#L116) · [第 13 条 · 标准规范核对](条文补录1401.lean#L403) · [14](银川市防空地下室建设和管理办法.lean#L131) · [第 15 条 · 期限余量](数值规则.lean#L532) · [16](银川市防空地下室建设和管理办法.lean#L146) · [17](银川市防空地下室建设和管理办法.lean#L162) · [第 18 条 · 义务](行为规范001.lean#L785) · [20](银川市防空地下室建设和管理办法.lean#L178) · [21](银川市防空地下室建设和管理办法.lean#L199) · [22](银川市防空地下室建设和管理办法.lean#L216) · [第 23 条 · 条件义务](条文补录401.lean#L977) · [24](银川市防空地下室建设和管理办法.lean#L231) · [第 25 条 · 条件许可行为](条文补录901.lean#L194) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L624) · [第 27 条 · 施行日](条文补录14201.lean#L493) |
+| [银川市预防和制止家庭暴力条例](原文/银川市预防和制止家庭暴力条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612820586761ed) | 20 | [1](银川市预防和制止家庭暴力条例.lean#L11) · [2](银川市预防和制止家庭暴力条例.lean#L26) · [3](银川市预防和制止家庭暴力条例.lean#L42) · [第 4 条 · 义务](行为规范001.lean#L45) · [第 5 条 · 并列主体权利核对](条文补录5401.lean#L11) · [第 6 条 · 分项义务](条文补录301.lean#L1038) · [第 7 条 · 分项义务](条文补录301.lean#L1056) · [8](银川市预防和制止家庭暴力条例.lean#L57) · [第 9 条 · 分项义务](条文补录301.lean#L1074) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [第 11 条 · 督促职责核对](条文补录2801.lean#L260) · [第 12 条 · 阶段义务](条文补录501.lean#L353) · [第 13 条 · 义务与禁止](条文补录601.lean#L755) · [第 14 条 · 及时办理](条文补录1201.lean#L559) · [第 15 条 · 义务](行为规范001.lean#L49) · [第 16 条 · 加强工作](条文补录1701.lean#L220) · [17](银川市预防和制止家庭暴力条例.lean#L72) · [18](银川市预防和制止家庭暴力条例.lean#L87) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L676) · [第 20 条 · 施行日](条文补录14401.lean#L42) |
+| [银川市中小学校幼儿园用地规划和保护条例](原文/银川市中小学校幼儿园用地规划和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a2d7b28bc) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 阶段义务](条文补录501.lean#L15) · [第 6 条 · 阶段义务](条文补录501.lean#L28) · [第 7 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 8 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 9 条 · 分项义务](条文补录301.lean#L31) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 11 条 · 条件义务](条文补录401.lean#L28) · [第 12 条 · 办理管理主体](条文补录2201.lean#L12) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 14 条 · 禁止](行为规范001.lean#L63) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 18 条 · 前置时点下的禁令记录](条文补录12301.lean#L13) · [第 19 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 22 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 23 条 · 责令事项核对](条文补录2601.lean#L12) · [第 24 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 25 条 · 任一情形](条文补录001.lean#L14) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 27 条 · 范围含有明示项目](条文补录21201.lean#L12) · [第 28 条 · 施行日](条文补录14201.lean#L14) |
 | [银川市人民代表大会及其常务委员会立法程序规定](原文/银川市人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161284fbea60f8e) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 4 条 · 首项明确行为的选择办理](条文补录18401.lean#L11) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 7 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 8 条 · 派员职责核对](条文补录2801.lean#L13) · [第 9 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 10 条 · 过半数](条文补录101.lean#L13) · [第 11 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 13 条 · 条件义务](条文补录401.lean#L54) · [第 14 条 · 阶段义务](条文补录501.lean#L54) · [第 15 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 16 条 · 过半数](条文补录101.lean#L26) · [第 17 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 18 条 · 听取职责核对](条文补录2801.lean#L26) · [第 19 条 · 派员职责核对](条文补录2801.lean#L39) · [第 20 条 · 义务分支的明文例外](条文补录11501.lean#L12) · [第 21 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 22 条 · 公告发布主体](条文补录2201.lean#L25) · [第 23 条 · 择一事由的触发](条文补录12801.lean#L12) · [第 24 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 25 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 26 条 · 过半数](条文补录101.lean#L40) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 28 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 29 条 · 条件义务](条文补录401.lean#L67) · [第 30 条 · 主体许可行为](条文补录901.lean#L25) · [第 31 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 32 条 · 并列行为核对](条文补录2301.lean#L12) · [第 33 条 · 议程前撤回权核对](条文补录3901.lean#L27) · [第 34 条 · 分句前提与独立义务核查](条文补录19701.lean#L11) · [第 35 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 36 条 · 办理程度核对](条文补录2501.lean#L26) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 38 条 · 明确事项核对](条文补录3001.lean#L25) · [第 39 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 40 条 · 施行日](条文补录14201.lean#L28) |
 | [银川市人民代表大会常务委员会讨论决定重大事项条例](原文/银川市人民代表大会常务委员会讨论决定重大事项条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0162b79b3e8c3804) | 18 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录14802.lean#L11) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 5 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 6 条 · 可选办理方式](条文补录3101.lean#L26) · [第 7 条 · 清单义务适用](条文补录2001.lean#L13) · [第 8 条 · 决定审批主体](条文补录2201.lean#L38) · [第 9 条 · 条件义务](条文补录401.lean#L80) · [第 10 条 · 期限余量](数值规则.lean#L11) · [第 11 条 · 组织职责核对](条文补录2801.lean#L52) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 13 条 · 及时办理](条文补录1201.lean#L65) · [第 14 条 · 日数余量](条文补录001.lean#L53) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 16 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 18 条 · 施行日](条文补录14201.lean#L45) |
-| [银川市促进非公有制经济发展条例](原文/银川市促进非公有制经济发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612821f01963c5) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L92) · [第 5 条 · 义务](行为规范001.lean#L96) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 10 条 · 普遍禁止](条文补录701.lean#L14) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 13 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 14 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 15 条 · 条件许可行为](条文补录901.lean#L38) · [第 16 条 · 期限余量](数值规则.lean#L40) · [第 17 条 · 义务](行为规范001.lean#L100) · [第 18 条 · 义务](行为规范001.lean#L104) · [第 20 条 · 阶段禁止](条文补录501.lean#L67) · [第 21 条 · 鼓励事项](条文补录1501.lean#L12) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 24 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 25 条 · 义务](行为规范001.lean#L108) · [第 26 条 · 县级以上职责](条文补录701.lean#L27) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 28 条 · 两项措施逐项核对](条文补录10401.lean#L50) · [第 29 条 · 鼓励事项](条文补录1501.lean#L26) · [第 30 条 · 条件义务](条文补录401.lean#L93) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 32 条 · 擅自行为限制](条文补录1301.lean#L91) · [第 33 条 · 阶段禁止](条文补录501.lean#L80) · [第 34 条 · 义务](行为规范001.lean#L112) · [第 35 条 · 条件权利行使](条文补录901.lean#L51) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 38 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 39 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 41 条 · 施行日](条文补录001.lean#L93) |
-| [银川市停车场规划建设和车辆停放管理条例](原文/银川市停车场规划建设和车辆停放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f3b36f616b18) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 3 条 · 并列三项任务](条文补录1101.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 鼓励事项](条文补录1501.lean#L40) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 7 条 · 并列公开核对](条文补录2301.lean#L26) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 义务](行为规范001.lean#L119) · [第 10 条 · 分句条件义务](条文补录601.lean#L79) · [第 11 条 · 分句条件义务](条文补录601.lean#L92) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 13 条 · 分句条件义务](条文补录601.lean#L105) · [第 14 条 · 分句条件义务](条文补录601.lean#L118) · [第 15 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 16 条 · 擅自行为限制](条文补录1301.lean#L117) · [第 17 条 · 条件义务](条文补录401.lean#L106) · [第 18 条 · 可选办理方式](条文补录3101.lean#L40) · [第 19 条 · 义务](行为规范001.lean#L123) · [第 20 条 · 鼓励事项](条文补录1501.lean#L54) · [第 21 条 · 义务](行为规范001.lean#L127) · [第 22 条 · 期限余量](数值规则.lean#L55) · [第 23 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 24 条 · 禁止](行为规范001.lean#L131) · [第 25 条 · 禁止](行为规范001.lean#L135) · [第 26 条 · 义务](行为规范001.lean#L139) · [第 27 条 · 数量下限](条文补录101.lean#L53) · [第 28 条 · 分项义务](条文补录301.lean#L51) · [第 29 条 · 条件义务](条文补录401.lean#L119) · [第 30 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 31 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 32 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 33 条 · 义务](行为规范001.lean#L143) · [第 34 条 · 义务](行为规范001.lean#L147) · [第 35 条 · 并列义务](条文补录401.lean#L132) · [第 36 条 · 条件义务](条文补录401.lean#L145) · [第 37 条 · 两项禁止](条文补录601.lean#L131) · [第 38 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 39 条 · 条件义务](条文补录401.lean#L158) · [第 41 条 · 分项义务](条文补录301.lean#L74) · [第 42 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 44 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 45 条 · 罚款区间](条文补录001.lean#L106) · [第 46 条 · 任一情形](条文补录001.lean#L122) · [第 47 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 48 条 · 罚款区间](条文补录001.lean#L139) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 50 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 51 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 52 条 · 施行日](条文补录14201.lean#L59) |
+| [银川市促进非公有制经济发展条例](原文/银川市促进非公有制经济发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612821f01963c5) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L92) · [第 5 条 · 义务](行为规范001.lean#L96) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 7 条 · 并列两项任务](条文补录1101.lean#L13) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 10 条 · 普遍禁止](条文补录701.lean#L14) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 12 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 13 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 14 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 15 条 · 条件许可行为](条文补录901.lean#L38) · [第 16 条 · 期限余量](数值规则.lean#L40) · [第 17 条 · 义务](行为规范001.lean#L100) · [第 18 条 · 义务](行为规范001.lean#L104) · [第 20 条 · 阶段禁止](条文补录501.lean#L67) · [第 21 条 · 鼓励事项](条文补录1501.lean#L12) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 24 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 25 条 · 义务](行为规范001.lean#L108) · [第 26 条 · 县级以上职责](条文补录701.lean#L27) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 28 条 · 两项措施逐项核对](条文补录10401.lean#L50) · [第 29 条 · 鼓励事项](条文补录1501.lean#L26) · [第 30 条 · 条件义务](条文补录401.lean#L93) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 32 条 · 擅自行为限制](条文补录1301.lean#L91) · [第 33 条 · 阶段禁止](条文补录501.lean#L80) · [第 34 条 · 义务](行为规范001.lean#L112) · [第 35 条 · 条件权利行使](条文补录901.lean#L51) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 38 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 39 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 41 条 · 施行日](条文补录001.lean#L93) |
 | [银川市全民义务植树条例](原文/银川市全民义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dd02b100939be) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L92) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 5 条 · 职责分工事项](条文补录801.lean#L71) · [第 6 条 · 村居委员会职责](条文补录701.lean#L40) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L11) · [第 13 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 15 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 16 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 17 条 · 条件或办理时点对应的完整前件与可选分支](条文补录17401.lean#L45) · [第 18 条 · 条件许可行为](条文补录901.lean#L64) · [第 19 条 · 条件许可行为](条文补录901.lean#L77) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 21 条 · 施行日](条文补录14201.lean#L73) |
 | [银川市全民健身条例](原文/银川市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c746d70c408eb) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L108) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 并列三项任务](条文补录1101.lean#L39) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 8 条 · 层级履行核对](条文补录4701.lean#L13) · [第 9 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 11 条 · 周期办理](条文补录1201.lean#L78) · [第 12 条 · 义务](行为规范001.lean#L154) · [第 13 条 · 数量下限](条文补录101.lean#L73) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 15 条 · 鼓励事项](条文补录1501.lean#L68) · [第 16 条 · 禁止行为](条文补录001.lean#L152) · [第 17 条 · 列明范围的单向归入](条文补录19401.lean#L12) · [第 18 条 · 普遍禁止](条文补录701.lean#L53) · [第 19 条 · 统筹职责核对](条文补录2801.lean#L91) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 21 条 · 两项禁止](条文补录601.lean#L144) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 23 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 24 条 · 分项义务](条文补录301.lean#L124) · [第 25 条 · 期限余量](数值规则.lean#L70) · [第 26 条 · 提前量](条文补录101.lean#L87) · [第 27 条 · 鼓励事项](条文补录1501.lean#L82) · [第 28 条 · 主体许可行为](条文补录901.lean#L90) · [第 29 条 · 并列义务](条文补录401.lean#L171) · [第 30 条 · 加强工作](条文补录1701.lean#L25) · [第 31 条 · 层级履行核对](条文补录4701.lean#L28) · [第 32 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 33 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 35 条 · 周期办理](条文补录1201.lean#L91) · [第 36 条 · 可选行为及其限定核对](条文补录7601.lean#L44) · [第 37 条 · 条件许可行为](条文补录901.lean#L103) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 41 条 · 组织活动](条文补录1701.lean#L38) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 43 条 · 法律行政法规转致](条文补录1001.lean#L78) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 45 条 · 限期指令核对](条文补录2601.lean#L26) · [第 46 条 · 处分对象及认定核对](条文补录14805.lean#L11) · [第 47 条 · 施行日](条文补录001.lean#L169) |
 | [银川市公共场所控制吸烟条例](原文/银川市公共场所控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825d79b6846) | 15 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 3 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 4 条 · 单项禁止记录核对](条文补录14803.lean#L12) · [第 5 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 7 条 · 分项义务](条文补录301.lean#L146) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 10 条 · 分项义务](条文补录301.lean#L166) · [第 11 条 · 分句前提与独立行权核查](条文补录19701.lean#L28) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 13 条 · 罚款区间](数值规则.lean#L83) · [第 14 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 15 条 · 施行日](条文补录14201.lean#L87) |
@@ -1048,15 +1751,14 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [银川市城市房地产开发经营管理条例](原文/银川市城市房地产开发经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194072170bc25be) | 46 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L65) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 3 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 4 条 · 职责分工事项](条文补录801.lean#L221) · [第 5 条 · 同案履行及禁止核对](条文补录6001.lean#L100) · [第 6 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 7 条 · 并列行为核对](条文补录2301.lean#L54) · [第 8 条 · 日数余量](条文补录001.lean#L1172) · [第 9 条 · 日数余量](条文补录001.lean#L1189) · [第 10 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 11 条 · 并列禁止记录核对](条文补录10101.lean#L32) · [第 12 条 · 规定要求核对](条文补录1401.lean#L247) · [第 13 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 15 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 16 条 · 义务](行为规范001.lean#L365) · [第 17 条 · 分句条件义务](条文补录601.lean#L326) · [第 18 条 · 可选事项明示除外核对](条文补录8601.lean#L65) · [第 19 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 20 条 · 办理管理主体](条文补录2201.lean#L168) · [第 21 条 · 日数余量](条文补录001.lean#L1203) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 23 条 · 日数余量](条文补录001.lean#L1216) · [第 24 条 · 条件义务](条文补录401.lean#L574) · [第 25 条 · 签署事项核对](条文补录3001.lean#L64) · [第 26 条 · 条件下的两项禁止](条文补录601.lean#L352) · [第 27 条 · 分项义务](条文补录301.lean#L530) · [第 28 条 · 日数余量](条文补录001.lean#L1230) · [第 29 条 · 禁止行为与对象同案核对](条文补录7601.lean#L172) · [第 30 条 · 日数余量](条文补录001.lean#L1243) · [第 31 条 · 全部条件](条文补录001.lean#L1256) · [第 32 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 33 条 · 义务](行为规范001.lean#L369) · [第 34 条 · 登记备案要求](条文补录2401.lean#L50) · [第 35 条 · 义务](行为规范001.lean#L373) · [第 36 条 · 期限余量](数值规则.lean#L278) · [第 37 条 · 登记备案要求](条文补录2401.lean#L63) · [第 38 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 40 条 · 罚款区间](条文补录001.lean#L1276) · [第 41 条 · 责令事项核对](条文补录2601.lean#L82) · [第 42 条 · 责令事项核对](条文补录2601.lean#L96) · [第 43 条 · 罚款区间](条文补录001.lean#L1289) · [第 44 条 · 追责前提及认定核对](条文补录13701.lean#L263) · [第 45 条 · 参照执行与事项核对](条文补录8501.lean#L95) · [第 46 条 · 施行日](条文补录001.lean#L1302) |
 | [银川市城市更新条例](原文/银川市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198f3af5b241062) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L551) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 职责分工事项](条文补录801.lean#L236) · [第 6 条 · 加强工作](条文补录1701.lean#L116) · [第 7 条 · 义务](行为规范001.lean#L380) · [第 8 条 · 加强工作](条文补录1701.lean#L129) · [第 9 条 · 鼓励事项](条文补录1501.lean#L152) · [第 10 条 · 并列两项任务](条文补录1101.lean#L104) · [第 11 条 · 会同办理](条文补录1201.lean#L247) · [第 12 条 · 义务](行为规范001.lean#L384) · [第 13 条 · 并列行为核对](条文补录2301.lean#L68) · [第 14 条 · 会同职责核对](条文补录2801.lean#L143) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 18 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 20 条 · 义务](行为规范001.lean#L388) · [第 21 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 23 条 · 并列义务](条文补录401.lean#L587) · [第 24 条 · 支持事项](条文补录1501.lean#L166) · [第 25 条 · 周期办理](条文补录1201.lean#L260) · [第 26 条 · 列举情形择一核对](条文补录4201.lean#L95) · [第 27 条 · 许可条件与依据](条文补录2101.lean#L38) · [第 28 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 30 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 31 条 · 加强工作](条文补录1701.lean#L142) · [第 32 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 33 条 · 相邻行为分别核对权利与义务](条文补录17701.lean#L12) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 35 条 · 法律法规转致](条文补录1001.lean#L247) · [第 36 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 37 条 · 施行日](条文补录001.lean#L1315) |
 | [银川市城市绿化管理条例](原文/银川市城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a15da5891a7749) | 24 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 3 条 · 鼓励事项](条文补录1501.lean#L180) · [第 4 条 · 职责分工事项](条文补录801.lean#L251) · [第 5 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 7 条 · 当时履责分支核对](条文补录3701.lean#L82) · [第 8 条 · 阶段义务](条文补录501.lean#L171) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 10 条 · 义务](行为规范001.lean#L395) · [第 11 条 · 按项核对明列禁止](条文补录9301.lean#L114) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 13 条 · 擅自行为限制](条文补录1301.lean#L338) · [第 14 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 15 条 · 当时履责分支核对](条文补录3701.lean#L110) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 17 条 · 并列三项任务](条文补录1101.lean#L117) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 19 条 · 协同原则与两端核对](条文补录7701.lean#L41) · [第 20 条 · 罚款区间](数值规则.lean#L291) · [第 21 条 · 罚款区间](条文补录001.lean#L1328) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 23 条 · 法律法规转致](条文补录1001.lean#L273) · [第 24 条 · 施行日](条文补录001.lean#L1344) |
-| [银川市学生校外就餐休息场所卫生管理条例](原文/银川市学生校外就餐休息场所卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c6d6636626512) | 18 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 5 条 · 机构身份与职责记录](条文补录14810.lean#L10) · [第 6 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 8 条 · 登记备案要求](条文补录2401.lean#L76) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 13 条 · 制定文件](条文补录1601.lean#L142) · [第 15 条 · 处罚转致核对](条文补录3301.lean#L96) · [第 16 条 · 条件许可行为](条文补录901.lean#L12) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 18 条 · 施行日](条文补录14201.lean#L241) |
-| [银川市市政设施管理条例](原文/银川市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c6d5dc2ca4af6) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域边界与适用事项比对](条文补录15002.lean#L11) · [第 3 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 5 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 7 条 · 经准许或通过后的事项时序](条文补录15001.lean#L12) · [第 9 条 · 可选办理方式](条文补录3101.lean#L82) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 11 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 12 条 · 指定事件之后的办理记录](条文补录14808.lean#L10) · [第 13 条 · 义务](行为规范001.lean#L402) · [第 14 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L62) · [第 16 条 · 条件禁止](条文补录401.lean#L600) · [第 17 条 · 同句分段核对禁止与禁止](条文补录13001.lean#L12) · [第 18 条 · 分项义务](条文补录301.lean#L568) · [第 19 条 · 决定审批主体](条文补录2201.lean#L181) · [第 20 条 · 前件合读与选择办理](条文补录15301.lean#L245) · [第 21 条 · 义务](行为规范001.lean#L406) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 23 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 24 条 · 完整前件与应办分支](条文补录13201.lean#L45) · [第 26 条 · 加强工作](条文补录1701.lean#L155) · [第 27 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 28 条 · 符合要求核对](条文补录3801.lean#L54) · [第 29 条 · 分项义务](条文补录301.lean#L591) · [第 30 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 31 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 32 条 · 制度运行与推行核对](条文补录7201.lean#L101) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 34 条 · 首项核对明列禁止](条文补录17501.lean#L33) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 36 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 37 条 · 义务](行为规范001.lean#L410) · [第 38 条 · 办理管理主体](条文补录2201.lean#L194) · [第 39 条 · 加强工作](条文补录1701.lean#L168) · [第 40 条 · 及时办理](条文补录1201.lean#L273) · [第 41 条 · 条件义务](条文补录401.lean#L613) · [第 42 条 · 数量下限](条文补录101.lean#L234) · [第 43 条 · 适用语境与履行义务](条文补录14812.lean#L11) · [第 44 条 · 并列行为核对](条文补录2301.lean#L82) · [第 45 条 · 法律法规转致](条文补录1001.lean#L299) · [第 46 条 · 罚款区间](条文补录001.lean#L1357) · [第 47 条 · 罚款区间](数值规则.lean#L304) · [第 48 条 · 罚款区间](条文补录001.lean#L1371) · [第 49 条 · 罚款区间](条文补录001.lean#L1384) · [第 50 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 51 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L45) · [第 52 条 · 施行日](条文补录001.lean#L1399) |
+| [银川市市政设施管理条例](原文/银川市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c6d5dc2ca4af6) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域边界与适用事项比对](条文补录15002.lean#L11) · [第 3 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 4 条 · 机构定位的正向归入](条文补录21201.lean#L34) · [第 5 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 7 条 · 经准许或通过后的事项时序](条文补录15001.lean#L12) · [第 9 条 · 可选办理方式](条文补录3101.lean#L82) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 11 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 12 条 · 指定事件之后的办理记录](条文补录14808.lean#L10) · [第 13 条 · 义务](行为规范001.lean#L402) · [第 14 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L62) · [第 16 条 · 条件禁止](条文补录401.lean#L600) · [第 17 条 · 同句分段核对禁止与禁止](条文补录13001.lean#L12) · [第 18 条 · 分项义务](条文补录301.lean#L568) · [第 19 条 · 决定审批主体](条文补录2201.lean#L181) · [第 20 条 · 前件合读与选择办理](条文补录15301.lean#L245) · [第 21 条 · 义务](行为规范001.lean#L406) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 23 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 24 条 · 完整前件与应办分支](条文补录13201.lean#L45) · [第 26 条 · 加强工作](条文补录1701.lean#L155) · [第 27 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 28 条 · 符合要求核对](条文补录3801.lean#L54) · [第 29 条 · 分项义务](条文补录301.lean#L591) · [第 30 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 31 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 32 条 · 制度运行与推行核对](条文补录7201.lean#L101) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 34 条 · 首项核对明列禁止](条文补录17501.lean#L33) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 36 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 37 条 · 义务](行为规范001.lean#L410) · [第 38 条 · 办理管理主体](条文补录2201.lean#L194) · [第 39 条 · 加强工作](条文补录1701.lean#L168) · [第 40 条 · 及时办理](条文补录1201.lean#L273) · [第 41 条 · 条件义务](条文补录401.lean#L613) · [第 42 条 · 数量下限](条文补录101.lean#L234) · [第 43 条 · 适用语境与履行义务](条文补录14812.lean#L11) · [第 44 条 · 并列行为核对](条文补录2301.lean#L82) · [第 45 条 · 法律法规转致](条文补录1001.lean#L299) · [第 46 条 · 罚款区间](条文补录001.lean#L1357) · [第 47 条 · 罚款区间](数值规则.lean#L304) · [第 48 条 · 罚款区间](条文补录001.lean#L1371) · [第 49 条 · 罚款区间](条文补录001.lean#L1384) · [第 50 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 51 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L45) · [第 52 条 · 施行日](条文补录001.lean#L1399) |
 | [银川市建筑垃圾管理条例](原文/银川市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037e0822225a5) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L609) · [第 3 条 · 职责分工事项](条文补录801.lean#L266) · [第 4 条 · 统筹职责核对](条文补录2801.lean#L169) · [第 5 条 · 并列原则核对](条文补录1401.lean#L260) · [第 6 条 · 义务](行为规范001.lean#L417) · [第 7 条 · 条件义务](条文补录401.lean#L626) · [第 8 条 · 禁止](行为规范001.lean#L421) · [第 9 条 · 义务](行为规范001.lean#L425) · [第 10 条 · 工作日数余量](条文补录001.lean#L1412) · [第 11 条 · 义务](行为规范001.lean#L429) · [第 12 条 · 条件义务](条文补录401.lean#L639) · [第 13 条 · 义务](行为规范001.lean#L433) · [第 14 条 · 分项义务](条文补录301.lean#L626) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 17 条 · 层级履行核对](条文补录4701.lean#L103) · [第 18 条 · 列举禁令的行为命中](条文补录12801.lean#L80) · [第 19 条 · 义务](行为规范001.lean#L437) · [第 20 条 · 分项义务](条文补录301.lean#L646) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 23 条 · 条件义务](条文补录401.lean#L652) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 25 条 · 制定文件](条文补录1601.lean#L155) · [第 26 条 · 鼓励事项](条文补录1501.lean#L194) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 28 条 · 法律法规转致](条文补录1001.lean#L312) · [第 29 条 · 任一情形](条文补录001.lean#L1430) · [第 30 条 · 罚款区间](数值规则.lean#L318) · [第 31 条 · 罚款区间](条文补录001.lean#L1446) · [第 32 条 · 任一情形](条文补录001.lean#L1459) · [第 33 条 · 罚款区间](条文补录001.lean#L1477) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 35 条 · 施行日](条文补录14201.lean#L255) |
 | [银川市建筑节能管理条例](原文/银川市建筑节能管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128152b5a55d8) | 43 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 3 条 · 直接负责事项](条文补录801.lean#L281) · [第 4 条 · 层级履行核对](条文补录4701.lean#L118) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 7 条 · 符合要求核对](条文补录3801.lean#L68) · [第 8 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 9 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 10 条 · 并列行为核对](条文补录2301.lean#L96) · [第 11 条 · 条件义务](条文补录401.lean#L665) · [第 12 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 13 条 · 行动与明示依据核对](条文补录2501.lean#L143) · [第 14 条 · 条件义务](条文补录401.lean#L678) · [第 15 条 · 义务](行为规范001.lean#L444) · [第 16 条 · 依规办理核对](条文补录3801.lean#L82) · [第 17 条 · 分句条件义务](条文补录601.lean#L378) · [第 18 条 · 义务](行为规范001.lean#L448) · [第 19 条 · 分句条件禁止](条文补录601.lean#L391) · [第 20 条 · 阶段义务](条文补录501.lean#L184) · [第 21 条 · 明示并列义务同案核对](条文补录8801.lean#L27) · [第 22 条 · 完整前件与适用依据分支](条文补录13201.lean#L62) · [第 23 条 · 分项义务](条文补录301.lean#L666) · [第 24 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 25 条 · 当时履责分支核对](条文补录3701.lean#L138) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 27 条 · 适用语境与履行义务](条文补录13801.lean#L96) · [第 28 条 · 实际情况和需要核对](条文补录7401.lean#L71) · [第 29 条 · 并列行为核对](条文补录2301.lean#L110) · [第 30 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 31 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 33 条 · 义务](行为规范001.lean#L452) · [第 34 条 · 处理依据转引核对](条文补录13701.lean#L281) · [第 35 条 · 任一情形](条文补录001.lean#L1492) · [第 36 条 · 任一情形](条文补录001.lean#L1507) · [第 37 条 · 罚款区间](条文补录001.lean#L1523) · [第 38 条 · 罚款区间](数值规则.lean#L331) · [第 39 条 · 任一情形](条文补录001.lean#L1538) · [第 40 条 · 责令事项核对](条文补录2601.lean#L110) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 43 条 · 施行日](条文补录14201.lean#L269) |
 | [银川市志愿服务促进条例](原文/银川市志愿服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a15d9f14bf76bc) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L686) · [第 3 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 5 条 · 并列两项任务](条文补录1101.lean#L130) · [第 6 条 · 并列两项任务](条文补录1101.lean#L143) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 8 条 · 阶段义务](条文补录501.lean#L197) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 11 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 12 条 · 如实提供](条文补录1201.lean#L286) · [第 13 条 · 条件义务](条文补录401.lean#L691) · [第 14 条 · 所据情况和办理记录](条文补录10901.lean#L63) · [第 15 条 · 并列两项任务](条文补录1101.lean#L156) · [第 16 条 · 组织开展活动](条文补录1701.lean#L181) · [第 17 条 · 义务](行为规范001.lean#L459) · [第 18 条 · 阶段义务](条文补录501.lean#L210) · [第 19 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 20 条 · 鼓励事项](条文补录1501.lean#L208) · [第 21 条 · 单类引用要求核对](条文补录5201.lean#L72) · [22](施行日期.lean#L1) |
 | [银川市户外广告设施设置管理条例](原文/银川市户外广告设施设置管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef416f6ce27be) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L83) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 遵照依据核对](条文补录2701.lean#L194) · [第 6 条 · 数量下限](条文补录101.lean#L245) · [第 7 条 · 规定要求核对](条文补录1401.lean#L273) · [第 8 条 · 批准或同意等前提](条文补录501.lean#L223) · [第 9 条 · 制度运行与推行核对](条文补录14809.lean#L41) · [第 10 条 · 分项义务](条文补录301.lean#L702) · [第 11 条 · 期限余量](数值规则.lean#L344) · [第 12 条 · 日数余量](条文补录001.lean#L1554) · [第 13 条 · 分句条件义务](条文补录601.lean#L417) · [第 14 条 · 规定要求核对](条文补录1401.lean#L286) · [第 15 条 · 数量上限](条文补录101.lean#L257) · [第 16 条 · 条件义务](条文补录401.lean#L704) · [第 17 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 18 条 · 禁止](行为规范001.lean#L466) · [第 19 条 · 任一情形](条文补录001.lean#L1573) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 21 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L96) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 23 条 · 日数余量](条文补录001.lean#L1594) · [第 24 条 · 数量下限](条文补录101.lean#L269) · [第 25 条 · 及时办理](条文补录1201.lean#L299) · [第 26 条 · 及时办理](条文补录1201.lean#L312) · [第 27 条 · 数量上限](条文补录101.lean#L282) · [第 28 条 · 触发事实下的义务记录](条文补录12301.lean#L30) · [第 30 条 · 公示公开要求](条文补录2401.lean#L89) · [第 31 条 · 日数余量](条文补录001.lean#L1608) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 33 条 · 条件或办理时点对应的完整前件与行权分支](条文补录17401.lean#L62) · [第 34 条 · 日数余量](条文补录001.lean#L1623) · [第 35 条 · 及时办理](条文补录1201.lean#L325) · [第 36 条 · 罚款区间](条文补录001.lean#L1637) · [第 37 条 · 罚款区间](条文补录001.lean#L1653) · [第 38 条 · 罚款区间](条文补录001.lean#L1669) · [第 39 条 · 罚款区间](条文补录001.lean#L1682) · [第 40 条 · 罚款区间](条文补录001.lean#L1695) · [第 42 条 · 列举情形择一核对](条文补录4201.lean#L109) · [第 43 条 · 施行日](条文补录14201.lean#L283) |
 | [银川市房地产经纪管理条例](原文/银川市房地产经纪管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612820f21b629c) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L96) · [第 3 条 · 职责分工事项](条文补录801.lean#L311) · [第 4 条 · 日数余量](条文补录001.lean#L1708) · [第 5 条 · 期限余量](数值规则.lean#L357) · [第 6 条 · 并列两项任务](条文补录1101.lean#L169) · [第 7 条 · 义务](行为规范001.lean#L473) · [第 8 条 · 制定编制主体](条文补录2201.lean#L207) · [第 9 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 10 条 · 义务](行为规范001.lean#L477) · [第 11 条 · 条件义务](条文补录401.lean#L717) · [第 12 条 · 单项禁止记录核对](条文补录10101.lean#L72) · [第 13 条 · 须事先取得同意](条文补录1301.lean#L403) · [第 14 条 · 两项禁止](条文补录601.lean#L430) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 16 条 · 禁止行为](条文补录001.lean#L1729) · [第 17 条 · 任一情形](条文补录001.lean#L1748) · [第 18 条 · 禁止](行为规范001.lean#L481) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 20 条 · 罚款区间](条文补录001.lean#L1769) · [第 21 条 · 罚款区间](条文补录001.lean#L1782) · [第 22 条 · 罚款区间](条文补录001.lean#L1795) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 24 条 · 施行日](条文补录14201.lean#L297) |
 | [银川市房屋租赁管理条例](原文/银川市房屋租赁管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128568c2715e3) | 35 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 4 条 · 任一情形](条文补录001.lean#L1808) · [第 5 条 · 村居委员会职责](条文补录701.lean#L92) · [第 6 条 · 分句条件义务](条文补录601.lean#L443) · [第 7 条 · 日数余量](条文补录001.lean#L1823) · [第 8 条 · 完整引文语境下的履行义务](条文补录17801.lean#L47) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 12 条 · 任一情形](条文补录001.lean#L1836) · [第 13 条 · 完整引文语境下的履行义务](条文补录17801.lean#L65) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L166) · [第 17 条 · 禁止事项正反记录核对](条文补录9701.lean#L212) · [第 18 条 · 配合职责核对](条文补录2801.lean#L182) · [第 19 条 · 义务](行为规范001.lean#L488) · [第 20 条 · 义务](行为规范001.lean#L492) · [第 21 条 · 义务](行为规范001.lean#L496) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 23 条 · 义务](行为规范001.lean#L500) · [第 24 条 · 分项义务](条文补录301.lean#L724) · [第 25 条 · 分项义务](条文补录301.lean#L745) · [第 26 条 · 罚款区间](条文补录001.lean#L1854) · [第 27 条 · 罚款上限](条文补录101.lean#L294) · [第 28 条 · 罚款区间](数值规则.lean#L370) · [第 29 条 · 罚款区间](条文补录001.lean#L1867) · [第 30 条 · 任一情形](条文补录001.lean#L1881) · [第 31 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 32 条 · 条件许可行为](条文补录901.lean#L142) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 34 条 · 前件和对应事项之事实前提](条文补录19501.lean#L62) · [第 35 条 · 施行日](条文补录14201.lean#L311) |
-| [银川市文明行为促进条例](原文/银川市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d2f9017b3ed8300d084f) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L766) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 5 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L75) · [第 6 条 · 义务](行为规范001.lean#L19) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 8 条 · 按引导语核对前两项义务](条文补录16301.lean#L130) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L147) · [第 10 条 · 首项核对办理要求](条文补录17501.lean#L54) · [第 11 条 · 并列三项任务](条文补录1101.lean#L182) · [第 12 条 · 两项措施逐项核对](条文补录10401.lean#L107) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 14 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 15 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 16 条 · 条件义务](条文补录401.lean#L730) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 19 条 · 并列两项任务](条文补录1101.lean#L195) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 21 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 22 条 · 分项义务](条文补录301.lean#L783) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L338) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 26 条 · 登记备案要求](条文补录2401.lean#L102) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 28 条 · 制定文件](条文补录1601.lean#L233) · [第 29 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 30 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L299) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 35 条 · 条件或办理时点对应的完整前件与可选分支](条文补录17401.lean#L79) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 37 条 · 施行日](条文补录14201.lean#L325) |
+| [银川市文明行为促进条例](原文/银川市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b39d2f9017b3ed8300d084f) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L766) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 5 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L75) · [第 6 条 · 义务](行为规范001.lean#L19) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 8 条 · 按引导语核对前两项义务](条文补录16301.lean#L130) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L147) · [第 10 条 · 首项核对办理要求](条文补录17501.lean#L54) · [第 11 条 · 并列三项任务](条文补录1101.lean#L182) · [第 12 条 · 两项措施逐项核对](条文补录10401.lean#L107) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 14 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 15 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 16 条 · 条件义务](条文补录401.lean#L730) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 19 条 · 并列两项任务](条文补录1101.lean#L195) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 21 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 22 条 · 分项义务](条文补录301.lean#L783) · [第 23 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 24 条 · 依指定依据办理](条文补录1201.lean#L338) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 26 条 · 登记备案要求](条文补录2401.lean#L102) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 28 条 · 制定文件](条文补录1601.lean#L233) · [第 29 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 30 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L299) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 35 条 · 条件或办理时点对应的完整前件与可选分支](条文补录17401.lean#L79) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 37 条 · 施行日](条文补录14201.lean#L325) |
 | [银川市旅游促进条例](原文/银川市旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c6e37bd0d13f5) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L804) · [第 3 条 · 直接负责事项](条文补录801.lean#L326) · [第 4 条 · 规划方案核对](条文补录1401.lean#L299) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 6 条 · 会同办理](条文补录1201.lean#L351) · [第 7 条 · 规定要求核对](条文补录1401.lean#L312) · [第 8 条 · 义务](行为规范001.lean#L507) · [第 9 条 · 并列两项任务](条文补录1101.lean#L208) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 11 条 · 义务](行为规范001.lean#L511) · [第 12 条 · 指定主体共同办理的核对](条文补录13901.lean#L112) · [第 13 条 · 两项措施逐项核对](条文补录10401.lean#L126) · [第 14 条 · 义务](行为规范001.lean#L515) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 16 条 · 义务](行为规范001.lean#L519) · [第 17 条 · 并列三项任务](条文补录1101.lean#L221) · [第 18 条 · 义务](行为规范001.lean#L523) · [第 19 条 · 并列三项任务](条文补录1101.lean#L234) · [第 20 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L207) · [第 24 条 · 义务](行为规范001.lean#L527) · [第 25 条 · 并列行为核对](条文补录2301.lean#L124) · [第 26 条 · 及时办理](条文补录1201.lean#L364) · [第 27 条 · 罚款区间](数值规则.lean#L383) · [第 28 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L47) · [第 29 条 · 施行日](条文补录14201.lean#L339) |
 | [银川市智慧城市建设促进条例](原文/银川市智慧城市建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612816a76a574f) | 44 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L101) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L72) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L120) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 6 条 · 职责分工事项](条文补录801.lean#L341) · [第 7 条 · 层级履行核对](条文补录4701.lean#L133) · [第 8 条 · 并列两项任务](条文补录1101.lean#L247) · [第 9 条 · 并列原则核对](条文补录1401.lean#L325) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 11 条 · 分句条件禁止](条文补录601.lean#L482) · [第 12 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L138) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L220) · [第 14 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 15 条 · 条件义务](条文补录401.lean#L743) · [第 16 条 · 并列三项任务](条文补录1101.lean#L260) · [第 17 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 18 条 · 及时办理](条文补录1201.lean#L377) · [第 19 条 · 义务](行为规范001.lean#L534) · [第 20 条 · 义务](行为规范001.lean#L538) · [第 21 条 · 普遍禁止](条文补录701.lean#L118) · [第 22 条 · 阶段义务](条文补录501.lean#L236) · [第 23 条 · 两项禁止](条文补录601.lean#L495) · [第 24 条 · 义务](行为规范001.lean#L542) · [第 25 条 · 层级履行核对](条文补录4701.lean#L148) · [第 26 条 · 并列两项任务](条文补录1101.lean#L273) · [第 27 条 · 并列两项任务](条文补录1101.lean#L286) · [第 28 条 · 并列两项任务](条文补录1101.lean#L299) · [第 29 条 · 层级履行核对](条文补录4701.lean#L163) · [第 30 条 · 层级履行核对](条文补录4701.lean#L178) · [第 31 条 · 并列两项任务](条文补录1101.lean#L312) · [第 32 条 · 办理程度核对](条文补录2501.lean#L156) · [第 33 条 · 层级履行核对](条文补录4701.lean#L193) · [第 34 条 · 直接负责事项](条文补录801.lean#L356) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 37 条 · 制度运行与推行核对](条文补录7201.lean#L116) · [第 38 条 · 义务与禁止](条文补录601.lean#L508) · [第 39 条 · 制定编制主体](条文补录2201.lean#L220) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 41 条 · 罚款区间](数值规则.lean#L396) · [第 42 条 · 已有规定转致核对](条文补录3301.lean#L110) · [第 43 条 · 分项释义同一对象核对](条文补录9201.lean#L101) · [第 44 条 · 施行日](条文补录14201.lean#L353) |
 | [银川市机动车排气污染防治条例](原文/银川市机动车排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a037cb1c2a474b) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 4 条 · 职责分工事项](条文补录801.lean#L371) · [第 5 条 · 义务](行为规范001.lean#L549) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 11 条 · 条件禁止](条文补录401.lean#L756) · [第 12 条 · 社会公开](条文补录1201.lean#L390) · [第 13 条 · 阶段义务](条文补录501.lean#L249) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 15 条 · 主体许可行为](条文补录901.lean#L155) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 17 条 · 责令事项核对](条文补录2601.lean#L124) · [第 18 条 · 罚款区间](数值规则.lean#L410) · [第 19 条 · 罚款区间](条文补录001.lean#L1896) · [第 20 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 21 条 · 施行日](条文补录14201.lean#L367) |
@@ -1068,14 +1770,12 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [银川市物业管理条例](原文/银川市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192d731a668352a) | 76 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L155) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L151) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L116) · [第 4 条 · 职责分工事项](条文补录801.lean#L446) · [第 5 条 · 机构身份与可选事项记录](条文补录13401.lean#L46) · [第 6 条 · 并列两项任务](条文补录1101.lean#L351) · [第 7 条 · 并列行为核对](条文补录2301.lean#L180) · [第 8 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 9 条 · 义务](行为规范001.lean#L619) · [第 10 条 · 日数余量](条文补录001.lean#L2204) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 13 条 · 办理管理主体](条文补录2201.lean#L246) · [第 15 条 · 阶段义务](条文补录501.lean#L314) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 17 条 · 定义的属类与限定语核对](条文补录7301.lean#L131) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 19 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 20 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 21 条 · 期限余量](数值规则.lean#L492) · [第 22 条 · 日数余量](条文补录001.lean#L2218) · [第 23 条 · 阶段义务](条文补录501.lean#L327) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 25 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 26 条 · 组织职责核对](条文补录2801.lean#L208) · [第 27 条 · 逐项履行和适用性核对](条文补录7901.lean#L45) · [第 28 条 · 日数余量](条文补录001.lean#L2240) · [第 29 条 · 日数余量](条文补录001.lean#L2259) · [第 30 条 · 任一情形](条文补录001.lean#L2273) · [第 31 条 · 任一情形](条文补录001.lean#L2291) · [第 32 条 · 日数余量](条文补录001.lean#L2314) · [第 33 条 · 分句条件义务](条文补录601.lean#L573) · [第 34 条 · 按项核对明列职责](条文补录9301.lean#L199) · [第 35 条 · 义务与禁止](条文补录601.lean#L586) · [第 36 条 · 主语或事项与履行记录](条文补录14807.lean#L12) · [第 37 条 · 禁止](行为规范001.lean#L623) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 39 条 · 并列两项任务](条文补录1101.lean#L364) · [第 40 条 · 义务](行为规范001.lean#L627) · [第 41 条 · 制度运行与推行核对](条文补录7201.lean#L131) · [第 42 条 · 日数余量](条文补录001.lean#L2329) · [第 43 条 · 主体许可行为](条文补录901.lean#L168) · [第 44 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L30) · [第 45 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 46 条 · 义务](行为规范001.lean#L631) · [第 47 条 · 义务](行为规范001.lean#L635) · [第 48 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 49 条 · 义务](行为规范001.lean#L639) · [第 51 条 · 义务](行为规范001.lean#L643) · [第 52 条 · 提前量](条文补录101.lean#L316) · [第 53 条 · 分句条件义务](条文补录601.lean#L599) · [第 54 条 · 义务](行为规范001.lean#L647) · [第 55 条 · 分句条件义务](条文补录601.lean#L612) · [第 56 条 · 分句条件义务](条文补录601.lean#L625) · [第 57 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 58 条 · 分项禁止](条文补录301.lean#L893) · [第 59 条 · 条件履责分支核对](条文补录3701.lean#L194) · [第 60 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 61 条 · 及时办理](条文补录1201.lean#L455) · [第 62 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 63 条 · 条件下的两项义务](条文补录601.lean#L638) · [第 64 条 · 数量上限](条文补录101.lean#L330) · [第 65 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 66 条 · 逐年办理](条文补录1201.lean#L468) · [第 67 条 · 分句条件义务](条文补录601.lean#L651) · [第 68 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 69 条 · 任一情形](条文补录001.lean#L2343) · [第 70 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 71 条 · 罚款区间](条文补录001.lean#L2367) · [第 72 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 74 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 75 条 · 义务](行为规范001.lean#L651) · [第 76 条 · 施行日](条文补录14201.lean#L423) |
 | [银川市生活垃圾分类管理条例](原文/银川市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a037de5aef4984) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L48) · [第 3 条 · 首项核对办理规定](条文补录17501.lean#L96) · [第 4 条 · 地域和事项](条文补录301.lean#L922) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L350) · [第 7 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 8 条 · 并列两项任务](条文补录1101.lean#L377) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L182) · [第 10 条 · 并列四项任务](条文补录1101.lean#L390) · [第 11 条 · 鼓励事项](条文补录1501.lean#L320) · [第 12 条 · 义务](行为规范001.lean#L658) · [第 13 条 · 标准规范核对](条文补录1401.lean#L390) · [第 14 条 · 条件义务](条文补录401.lean#L847) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L664) · [第 16 条 · 义务](行为规范001.lean#L662) · [第 17 条 · 条件义务](条文补录401.lean#L860) · [第 18 条 · 义务](行为规范001.lean#L666) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L481) · [第 20 条 · 义务](行为规范001.lean#L670) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 22 条 · 义务](行为规范001.lean#L674) · [第 23 条 · 鼓励事项](条文补录1501.lean#L334) · [第 24 条 · 义务](行为规范001.lean#L678) · [第 25 条 · 所据情况和办理记录](条文补录10901.lean#L97) · [第 26 条 · 制度运行与推行核对](条文补录14809.lean#L56) · [第 27 条 · 分项义务](条文补录301.lean#L938) · [第 28 条 · 义务](行为规范001.lean#L682) · [第 29 条 · 社会公开](条文补录1201.lean#L494) · [第 30 条 · 义务](行为规范001.lean#L686) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 32 条 · 并列行为核对](条文补录2301.lean#L194) · [第 33 条 · 数量上限](条文补录101.lean#L342) · [第 34 条 · 分项义务](条文补录301.lean#L961) · [第 35 条 · 并列义务](条文补录401.lean#L873) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 37 条 · 条件义务](条文补录401.lean#L886) · [第 38 条 · 并列义务](条文补录401.lean#L899) · [第 39 条 · 并列义务](条文补录401.lean#L912) · [第 40 条 · 义务](行为规范001.lean#L690) · [第 41 条 · 义务](行为规范001.lean#L694) · [第 42 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 43 条 · 义务](行为规范001.lean#L698) · [第 44 条 · 并列两项任务](条文补录1101.lean#L403) · [第 45 条 · 条件下的两项义务](条文补录601.lean#L677) · [第 46 条 · 工作日数余量](条文补录001.lean#L2383) · [第 47 条 · 罚款区间](条文补录001.lean#L2397) · [第 48 条 · 罚款区间](数值规则.lean#L506) · [第 49 条 · 罚款区间](条文补录001.lean#L2410) · [第 50 条 · 法律法规转致](条文补录1001.lean#L533) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 52 条 · 分项释义同一对象核对](条文补录9201.lean#L131) · [第 53 条 · 施行日](条文补录14201.lean#L437) |
 | [银川市荣誉市民称号授予办法](原文/银川市荣誉市民称号授予办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128131272539d) | 9 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L84) · [第 2 条 · 列明范围的单向归入](条文补录19401.lean#L56) · [第 3 条 · 择一事由和适用性核对](条文补录7901.lean#L62) · [第 4 条 · 送交审议或审核与办理记录](条文补录11601.lean#L30) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 7 条 · 可选议事与提交程序](条文补录3101.lean#L138) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 9 条 · 施行日](条文补录18101.lean#L14) |
-| [银川市行政执法责任制条例](原文/银川市行政执法责任制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281ec7c86028) | 31 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 3 条 · 义务](行为规范001.lean#L728) · [第 4 条 · 制定文件](条文补录1601.lean#L376) · [第 5 条 · 分句明示机构与承办事项](条文补录16201.lean#L46) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 7 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 8 条 · 条件义务](条文补录401.lean#L925) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L402) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L428) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L441) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 16 条 · 按引导语核对前两项义务](条文补录16301.lean#L215) · [第 17 条 · 禁止行为](条文补录001.lean#L2545) · [第 18 条 · 办理程度核对](条文补录2501.lean#L195) · [第 20 条 · 直接负责事项](条文补录801.lean#L476) · [第 21 条 · 条件义务](条文补录401.lean#L938) · [第 22 条 · 公告发布主体](条文补录2201.lean#L259) · [第 23 条 · 文书及材料核对](条文补录3001.lean#L77) · [第 24 条 · 明列前提下的处分对象及认定核对](条文补录17101.lean#L11) · [第 25 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 26 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L46) · [第 27 条 · 按项核对办理规定](条文补录9301.lean#L216) · [第 28 条 · 后续时点下的义务记录](条文补录12301.lean#L47) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 30 条 · 明示办理依据和办理记录](条文补录10901.lean#L114) · [第 31 条 · 施行日](条文补录14201.lean#L451) |
+| [银川市行政执法责任制条例](原文/银川市行政执法责任制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281ec7c86028) | 31 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 3 条 · 义务](行为规范001.lean#L728) · [第 4 条 · 制定文件](条文补录1601.lean#L376) · [第 5 条 · 分句明示机构与承办事项](条文补录16201.lean#L46) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 7 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 8 条 · 条件义务](条文补录401.lean#L925) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L402) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L428) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L441) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 14 条 · 机构定位的正向归入](条文补录21201.lean#L56) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 16 条 · 按引导语核对前两项义务](条文补录16301.lean#L215) · [第 17 条 · 禁止行为](条文补录001.lean#L2545) · [第 18 条 · 办理程度核对](条文补录2501.lean#L195) · [第 19 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L9) · [第 20 条 · 直接负责事项](条文补录801.lean#L476) · [第 21 条 · 条件义务](条文补录401.lean#L938) · [第 22 条 · 公告发布主体](条文补录2201.lean#L259) · [第 23 条 · 文书及材料核对](条文补录3001.lean#L77) · [第 24 条 · 明列前提下的处分对象及认定核对](条文补录17101.lean#L11) · [第 25 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 26 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L46) · [第 27 条 · 按项核对办理规定](条文补录9301.lean#L216) · [第 28 条 · 后续时点下的义务记录](条文补录12301.lean#L47) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 30 条 · 明示办理依据和办理记录](条文补录10901.lean#L114) · [第 31 条 · 施行日](条文补录14201.lean#L451) |
 | [银川市西夏陵世界文化遗产保护条例](原文/银川市西夏陵世界文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019ed9f62ac3533f) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 并列工作原则逐项记录](条文补录11101.lean#L29) · [第 4 条 · 义务](行为规范001.lean#L735) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L208) · [第 6 条 · 义务](行为规范001.lean#L739) · [第 7 条 · 义务](行为规范001.lean#L743) · [第 8 条 · 义务](行为规范001.lean#L747) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L101) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 13 条 · 义务](行为规范001.lean#L751) · [第 14 条 · 禁止行为](条文补录001.lean#L2565) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 16 条 · 分句条件义务](条文补录601.lean#L703) · [第 17 条 · 通知告知要求](条文补录2401.lean#L115) · [第 18 条 · 日数余量](条文补录001.lean#L2588) · [第 19 条 · 义务](行为规范001.lean#L755) · [第 20 条 · 并列行为核对](条文补录2301.lean#L208) · [第 21 条 · 可选行为记录](条文补录9901.lean#L31) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L716) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 25 条 · 义务](行为规范001.lean#L759) · [第 26 条 · 义务](行为规范001.lean#L763) · [第 27 条 · 条件义务](条文补录401.lean#L951) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 29 条 · 并列两项任务](条文补录1101.lean#L455) · [第 30 条 · 法律法规转致](条文补录1001.lean#L572) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L585) · [第 32 条 · 罚款上限](条文补录101.lean#L391) · [第 33 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 34 条 · 罚款区间](条文补录001.lean#L2602) · [第 35 条 · 罚款上限](条文补录101.lean#L402) · [第 36 条 · 罚款区间](数值规则.lean#L519) · [第 37 条 · 分项释义同一对象核对](条文补录9201.lean#L146) · [第 38 条 · 施行日](条文补录14201.lean#L465) |
 | [银川市贺兰山岩画保护条例](原文/银川市贺兰山岩画保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288395e23c02) | 29 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L156) · [第 3 条 · 职责分工事项](条文补录801.lean#L491) · [第 4 条 · 义务](行为规范001.lean#L770) · [第 5 条 · 明文义务的履行记录](条文补录19201.lean#L11) · [第 6 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 7 条 · 义务](行为规范001.lean#L774) · [第 8 条 · 义务](行为规范001.lean#L778) · [第 9 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L232) · [第 10 条 · 禁止行为](条文补录002.lean#L14) · [第 12 条 · 禁止行为与对象同案核对](条文补录7601.lean#L348) · [第 13 条 · 立即办理](条文补录1201.lean#L533) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 15 条 · 条件义务](条文补录401.lean#L964) · [第 16 条 · 禁止事项明示除外核对](条文补录8601.lean#L83) · [第 17 条 · 指定主体实际经办的核对](条文补录13901.lean#L129) · [第 18 条 · 追责前提及认定核对](条文补录13701.lean#L335) · [第 19 条 · 责令事项及前提核对](条文补录13701.lean#L353) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 21 条 · 责令事项核对](条文补录2601.lean#L166) · [第 22 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L96) · [第 23 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 24 条 · 赔偿和致损归属核对](条文补录13701.lean#L371) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 27 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L113) · [第 28 条 · 参照执行与事项核对](条文补录8501.lean#L165) · [第 29 条 · 施行日](条文补录14201.lean#L479) |
-| [银川市防空地下室建设和管理办法](原文/银川市防空地下室建设和管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018dd02dc0153a36) | 27 | [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L348) · [第 10 条 · 并列行为核对](条文补录2301.lean#L222) · [第 11 条 · 分句条件禁止](条文补录601.lean#L729) · [第 13 条 · 标准规范核对](条文补录1401.lean#L403) · [第 15 条 · 期限余量](数值规则.lean#L532) · [第 18 条 · 义务](行为规范001.lean#L785) · [第 23 条 · 条件义务](条文补录401.lean#L977) · [第 25 条 · 条件许可行为](条文补录901.lean#L194) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L624) · [第 27 条 · 施行日](条文补录14201.lean#L493) |
 | [银川市院前医疗急救服务条例](原文/银川市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad9400b019adcf307371db6) | 34 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L65) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L66) · [第 3 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L48) · [第 4 条 · 加强工作](条文补录1701.lean#L207) · [第 5 条 · 直接负责事项](条文补录801.lean#L506) · [第 6 条 · 义务](行为规范001.lean#L792) · [第 7 条 · 义务](行为规范001.lean#L796) · [第 8 条 · 首项核对列明范围](条文补录17501.lean#L117) · [第 9 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L66) · [第 10 条 · 阶段义务](条文补录501.lean#L340) · [第 11 条 · 义务](行为规范001.lean#L800) · [第 12 条 · 鼓励与支持事项](条文补录1501.lean#L362) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 14 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L84) · [第 15 条 · 参加职责核对](条文补录2801.lean#L221) · [第 16 条 · 周期办理](条文补录1201.lean#L546) · [第 17 条 · 义务](行为规范001.lean#L804) · [第 18 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L102) · [第 19 条 · 任一情形](条文补录002.lean#L33) · [第 20 条 · 义务与禁止](条文补录601.lean#L742) · [第 21 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L120) · [第 22 条 · 禁止行为](条文补录002.lean#L52) · [第 23 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L138) · [第 24 条 · 首项核对办理要求](条文补录17501.lean#L138) · [第 25 条 · 推进职责核对](条文补录2801.lean#L234) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L247) · [第 27 条 · 义务](行为规范001.lean#L808) · [第 28 条 · 鼓励事项](条文补录1501.lean#L376) · [第 29 条 · 并列公开核对](条文补录2301.lean#L236) · [第 30 条 · 法律法规转致](条文补录1001.lean#L637) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L650) · [第 32 条 · 倍数罚款](条文补录101.lean#L413) · [第 33 条 · 首项核对列明范围](条文补录17501.lean#L159) · [第 34 条 · 施行日](条文补录002.lean#L73) |
 | [银川市青年志愿服务条例](原文/银川市青年志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825cb976839) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 地域和事项](条文补录301.lean#L1022) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L161) · [第 4 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L174) · [第 5 条 · 定义的属类与限定语核对](条文补录7301.lean#L176) · [第 6 条 · 定义的属类与限定语核对](条文补录7301.lean#L191) · [第 7 条 · 前一环节结束后的事项时序](条文补录11201.lean#L66) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 9 条 · 义务](行为规范001.lean#L26) · [第 10 条 · 两项政策用词核对](条文补录6401.lean#L48) · [第 11 条 · 办理程度核对](条文补录2501.lean#L221) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L250) · [第 15 条 · 年满周岁](条文补录101.lean#L427) · [第 16 条 · 按项核对权利行使](条文补录9301.lean#L233) · [第 17 条 · 数量下限](条文补录101.lean#L441) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L114) · [第 20 条 · 可选办理方式](条文补录3101.lean#L152) · [第 21 条 · 义务](行为规范001.lean#L30) · [第 22 条 · 按引导语核对前两项的归属](条文补录16301.lean#L249) · [第 23 条 · 普遍禁止](条文补录701.lean#L170) · [第 24 条 · 义务](行为规范001.lean#L34) · [第 25 条 · 按引导语核对前两项的归属](条文补录16301.lean#L266) · [第 26 条 · 义务](行为规范001.lean#L38) · [第 27 条 · 条件许可行为](条文补录901.lean#L207) · [第 28 条 · 司法机关追究分支](条文补录1001.lean#L663) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L389) |
-| [银川市预防和制止家庭暴力条例](原文/银川市预防和制止家庭暴力条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612820586761ed) | 20 | [第 4 条 · 义务](行为规范001.lean#L45) · [第 5 条 · 并列主体权利核对](条文补录5401.lean#L11) · [第 6 条 · 分项义务](条文补录301.lean#L1038) · [第 7 条 · 分项义务](条文补录301.lean#L1056) · [第 9 条 · 分项义务](条文补录301.lean#L1074) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [第 11 条 · 督促职责核对](条文补录2801.lean#L260) · [第 12 条 · 阶段义务](条文补录501.lean#L353) · [第 13 条 · 义务与禁止](条文补录601.lean#L755) · [第 14 条 · 及时办理](条文补录1201.lean#L559) · [第 15 条 · 义务](行为规范001.lean#L49) · [第 16 条 · 加强工作](条文补录1701.lean#L220) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L676) · [第 20 条 · 施行日](条文补录14401.lean#L42) |
-| [银川市餐厨垃圾管理条例](原文/银川市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037cc43d32434) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L179) · [第 3 条 · 条内完整释义与用语一致性](条文补录19401.lean#L78) · [第 4 条 · 职责分工事项](条文补录801.lean#L521) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L155) · [第 8 条 · 并列两项任务](条文补录1101.lean#L468) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L380) · [第 10 条 · 清单义务适用](条文补录2001.lean#L69) · [第 11 条 · 数量下限](条文补录101.lean#L459) · [第 12 条 · 义务](行为规范001.lean#L815) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L236) · [第 14 条 · 分项义务](条文补录301.lean#L1092) · [第 15 条 · 禁止行为](条文补录002.lean#L86) · [第 16 条 · 分项义务](条文补录301.lean#L1111) · [第 17 条 · 禁止行为](条文补录002.lean#L103) · [第 18 条 · 分项义务](条文补录301.lean#L1129) · [第 19 条 · 禁止行为](条文补录002.lean#L119) · [第 20 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [第 21 条 · 义务](行为规范001.lean#L819) · [第 22 条 · 直接负责事项](条文补录801.lean#L536) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 24 条 · 制定编制主体](条文补录2201.lean#L272) · [第 25 条 · 提前量](条文补录101.lean#L476) · [第 26 条 · 法律法规转致](条文补录1001.lean#L689) · [第 27 条 · 责令事项核对](条文补录2601.lean#L180) · [第 28 条 · 罚款区间](数值规则.lean#L545) · [第 29 条 · 罚款区间](条文补录002.lean#L134) · [第 30 条 · 罚款区间](条文补录002.lean#L151) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L283) · [第 32 条 · 罚款区间](条文补录002.lean#L166) · [第 33 条 · 处罚条件及认定核对](条文补录13701.lean#L407) · [第 34 条 · 罚款上限](条文补录101.lean#L487) · [第 35 条 · 罚款区间](条文补录002.lean#L181) · [第 36 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 37 条 · 列举行为行政处分核对](条文补录3401.lean#L26) · [第 38 条 · 施行日](条文补录14201.lean#L507) |
-| [银川经济技术开发区条例](原文/银川经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612815dfd956a9) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 3 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 5 条 · 义务限定核对·所涉对象](条文补录10001.lean#L117) · [第 6 条 · 明示办理依据和办理记录](条文补录10901.lean#L131) · [第 7 条 · 清单职权适用](条文补录2001.lean#L83) · [第 8 条 · 清单职权适用](条文补录2001.lean#L97) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 10 条 · 并列原则核对](条文补录1401.lean#L416) · [第 11 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 12 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 14 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 16 条 · 经准许或通过后的事项时序](条文补录11201.lean#L84) · [第 18 条 · 协助职责核对](条文补录2801.lean#L273) · [第 19 条 · 义务](行为规范001.lean#L56) · [第 20 条 · 司法机关追究分支](条文补录1001.lean#L702) · [第 21 条 · 施行日](条文补录14201.lean#L521) |
+| [银川市餐厨垃圾管理条例](原文/银川市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037cc43d32434) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L179) · [第 3 条 · 条内完整释义与用语一致性](条文补录19401.lean#L78) · [第 4 条 · 职责分工事项](条文补录801.lean#L521) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L155) · [第 7 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 8 条 · 并列两项任务](条文补录1101.lean#L468) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L380) · [第 10 条 · 清单义务适用](条文补录2001.lean#L69) · [第 11 条 · 数量下限](条文补录101.lean#L459) · [第 12 条 · 义务](行为规范001.lean#L815) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L236) · [第 14 条 · 分项义务](条文补录301.lean#L1092) · [第 15 条 · 禁止行为](条文补录002.lean#L86) · [第 16 条 · 分项义务](条文补录301.lean#L1111) · [第 17 条 · 禁止行为](条文补录002.lean#L103) · [第 18 条 · 分项义务](条文补录301.lean#L1129) · [第 19 条 · 禁止行为](条文补录002.lean#L119) · [第 20 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [第 21 条 · 义务](行为规范001.lean#L819) · [第 22 条 · 直接负责事项](条文补录801.lean#L536) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 24 条 · 制定编制主体](条文补录2201.lean#L272) · [第 25 条 · 提前量](条文补录101.lean#L476) · [第 26 条 · 法律法规转致](条文补录1001.lean#L689) · [第 27 条 · 责令事项核对](条文补录2601.lean#L180) · [第 28 条 · 罚款区间](数值规则.lean#L545) · [第 29 条 · 罚款区间](条文补录002.lean#L134) · [第 30 条 · 罚款区间](条文补录002.lean#L151) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L283) · [第 32 条 · 罚款区间](条文补录002.lean#L166) · [第 33 条 · 处罚条件及认定核对](条文补录13701.lean#L407) · [第 34 条 · 罚款上限](条文补录101.lean#L487) · [第 35 条 · 罚款区间](条文补录002.lean#L181) · [第 36 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 37 条 · 列举行为行政处分核对](条文补录3401.lean#L26) · [第 38 条 · 施行日](条文补录14201.lean#L507) |
+| [银川经济技术开发区条例](原文/银川经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612815dfd956a9) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 3 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 5 条 · 义务限定核对·所涉对象](条文补录10001.lean#L117) · [第 6 条 · 明示办理依据和办理记录](条文补录10901.lean#L131) · [第 7 条 · 清单职权适用](条文补录2001.lean#L83) · [第 8 条 · 清单职权适用](条文补录2001.lean#L97) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 10 条 · 并列原则核对](条文补录1401.lean#L416) · [第 11 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 12 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 13 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [第 14 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 16 条 · 经准许或通过后的事项时序](条文补录11201.lean#L84) · [第 18 条 · 协助职责核对](条文补录2801.lean#L273) · [第 19 条 · 义务](行为规范001.lean#L56) · [第 20 条 · 司法机关追究分支](条文补录1001.lean#L702) · [第 21 条 · 施行日](条文补录14201.lean#L521) |
 | [银川市政公用事业特许经营管理条例](原文/银川市政公用事业特许经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825e1946852) | 待核 | — |
 | [银川市流动人口服务管理条例](原文/银川市流动人口服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e279992166) | 待核 | — |

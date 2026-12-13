@@ -200,7 +200,7 @@ def mandate_select(text):
         if z:return [z[0],q,list(map(len,z[1:]))]
 
 def mandate_render(tag,kind,quote):
-    label,context,who,act=mandate_parse(quote)
+    label,context,who,act=portfolio_parse(quote) if kind in PORTFOLIO_KINDS else mandate_parse(quote)
     assert label==kind and who in quote and (act in quote or act.replace("，","") in quote.replace("，",""))
     return f'''def check_{tag} : Rule :=
   ⟨"{who}", "{act}", .responsible⟩
@@ -218,6 +218,62 @@ example : tests check_{tag} =
      .outside, .pending, .outside, .pending] := by rfl
 example (e : Evidence) : applies_{tag} (fun _ => false) e = false := rfl'''
 
+PORTFOLIO_KINDS={'职责分配中的具体承办事项','指定承办关系与权限','协同办理与事项范围','监督、指导与职权范围'}
+PORTFOLIO_INTRO='''import LocalLaw.OfficeRemits
+
+/- 核对明示分工下的办理记录。条文列出多个主体或多项职责时按原文另核共同条件、职责界限和地域权限。
+协助、指导、监督等仅以相应行为为准，不能据此认定承担全部事务或得出有无过错的结论。
+只处理一个明确的分句。自动节选待人工复核。 -/
+namespace LocalLaw.Supplement
+open LocalLaw.OfficeRemits
+
+'''
+KINDS.update(PORTFOLIO_KINDS)
+PORTFOLIO_NAME=re.compile(r'(?:政府|部门|机关|机构|单位|办公室|办事处|人民委员会|民委员会|委会|专门委员会|委员会|常委会|主席团|人民代表大会|代表小组|代表团|代表大会|管理处|管委会|会议|议事会|理事会|人大|工会|科协|商会|学会|协会|红十字会|基金会|联合会|机关|组织|团体|企业|院校|学校|银行|信用社|集团|合作社|公司|村委会|负责人|管理人|使用人|所有人|权利人|申请人|经营者|管理者|当事人|经营户|所有权人|村民|居民|业主|公民|职工|监护人|受托人|产权人|社会组织|服务中心|工作组|领导小组|监督员|执法人员|中心|总工会|秘书长|厅|局|院|法庭|法官|检察官|办|管理站|工委|办事机构|主任|村民小组|委员会成员|村（居）民|居（村）民|人民代表|合作组织|各区县|基层组织|监察机构|管理机构|企业事业单位|公司|各街道|服务人|行业主管部门|工作部门|各乡镇)(?:（以下(?:简称|统称|称)[^（）]{2,42}）)?$')
+PORTFOLIO_OP=re.compile('负责(?!人|制|的)|协助|配合|指导|协调|领导|监督管理|监督检查|组织实施|管理和监督|统一管理|承担|履行|行使|受理|主管(?!部门|机关|单位|机构|人员|领导|局|厅|处|责任|的|工作|业务|范围|行业)')
+def portfolio_parse(q):
+    from scoped_acts import claim_safe,balanced
+    if not claim_safe(q) or re.search('或者由|或由|和由|不由|并由|但职工|不得|禁止|除.*外|不负责|不承担|不作为|处分|不再|应负|原则上|是否|价格主管部门依法给予|依法追究|认为|另有|拒绝|未履行|不履行|仍不|欠缴|处以|可以|没有|所称|例外|，但|如果|，若|属于|管理制度|由.*负责的|实行.*负责制|违反|由其决定|民事责任|行政处罚|依法给予|有权|问责|赔偿|法律责任|未按|责令|免于|免责|方可|未能|除外|权利和义务|不受|承担责任|受到|情形之一',q):return
+    for idx,unit in enumerate(q[:-1].split('，')):
+        if len(unit)<5:continue
+        context='，'.join(q[:-1].split('，')[:idx])
+        if not balanced(context) or not balanced(unit) or re.search('其中|虽|，但|对未|不符合|未经|之前|报告.*的|提请|所称|之一|设立.*的，|[、和及与或]$',context):continue
+        # X由Y负责（或承担），只分配X这一事项，保留其他共同条件。
+        f=re.fullmatch(r'([^由]{0,118})由([^由]{2,106}?)(?:分别|统一|共同|具体|分级|逐级|依法|按照职责分工)?(?:负责|承担|管理|实施|主管|办理|执行|组织|组织实施|负责办理|负责实施|负责管理|负责组织|负责协调|分别负责|负责解释|行使)',unit)
+        if f and not unit.endswith('负责解释'):
+            topic,who=f.groups()
+            act=topic or context
+            if not topic:context=''
+            if act and not act.startswith(('但','属于','其中')) and not act.endswith(('是','可','由','具体','分别','不','或','或者','而','需','通常','主要')) and len(act)>=3 and balanced(who) and balanced(act) and PORTFOLIO_NAME.search(who) and not re.search('^(?:依照|根据|按照|协助|指导|指定|行政区域内|在|[与和或、])|(?:[与由或并的应向后前及和须时]|承担|统一|依法|有权|可以|一并|负责|期间|期限内|另行|负责组织|分别|范围内|应当|等|活动中|需要|根据|按照|共同)$|，由|应当|负责(?!人)|决定.*由|按照上述',act) and not re.search('按照|根据|牵头|会同|领导下|批准|指导|委托|依照|负责(?!人)|指定.*的|在.*内|行使',who):
+                return '指定承办关系与权限',context,who,act
+        for m in PORTFOLIO_OP.finditer(unit):
+            prefix,op,t=unit[:m.start()],m[0],unit[m.end():]
+            if not 2<=len(prefix)<=144 or not 2<=len(t)<=180:continue
+            task_context=context
+            if '由' in prefix:
+                if prefix.count('由')!=1:continue
+                item,prefix=prefix.split('由')
+                if not (item or context) or not balanced(item) or item.endswith(('理','自','原','应','或','可以','的','是','需','也','须','来源','仍','事','按照','并','应当','要求','经','得','批准')):continue
+                task_context=('，'.join(s for s in [context,item] if s))
+            who=re.sub('(?:按照各自职责|按照职责分工|依照各自职责|按照规定|依照规定|应当|应|依法|分别|具体|共同|依职责|统一|分工|分级|直接|主要|及时|可以|按规定|协同|集中|日常|独立|主动|全面|积极|一并|按照职责|按照分工|各自|必须|分别依法)+$','',prefix)
+            if '教育职工' in who or '是' in who or '在' in who.replace('所在地','') or re.search('^(?:配合|确保|接受|保证|协助|对应|积极|支持|推动|同|从事|参与|受委托|组织.*参加|鼓励|选举|因|以及|当|设立|加强|所需|组织和|负责|根据|保障|赋予|明确|由|具有|应|取得|提出|有权|推选|召集|核定|管理.*工作|实行|任免|出席|列席|提名|拟订|联系|通过|督促|有关主管部门应)|依托|执行情况|联系代表|代表.*行使|立法活动|保证|核电厂|为其|搜救中心|作出|履行|承包.*的',who):continue
+            if t.startswith(('下的','下开展','下工作','下负责','下协助','下实施','下进行','下履行','下对','下按照','下办理','下制定','其管理职能中','职权的','法定职责的','管理职能中')) or t.endswith(('领导下','管理权力的机构','工作机构','日常工作中','职责范围内','工作时','监督下','管理活动中','职能中','下工作','代表大会','管理权利的机构')):continue
+            if not PORTFOLIO_NAME.search(who) or not balanced(who) or not balanced(t):continue
+            if re.search('^(?:由|向|为|对|经|按照|依照|根据|支持|受|被|报|委托|指定|且|协助|在|组织开展|鼓励|接受|授权|配合|服从|交|请|要求|承担|责成|督促|指导|属于|将|禁止|听取|以及|除|申请|通过|同意|应当|协同|会同|协商|，)|[：，]|对|向|指导|协助|申请|提交|通知|报送|决定|会同|承担|负责(?!人)|监督指导|督促|任命|交由|属于|提请|按照.*规定|要求.*|属于|履行|派出.*参加|所需|保护.*的|应当|制定|负责.*工作|选举|支持|不得|接受|享有|有权',who):continue
+            if re.search('^(?:[、，和应及的或与者]|人员|人选|负责人|制度|机制|机关|主体|法定职责的|工作中|行为的|者|事项的|办法|范围|部门|机关|工作机构|体制|职责是|责任制|下列|制度|员|条例)|(?:[和与、及或的时后前向在为]|办法|程序|部门|机关|政府|人员|当事人|期间|情形|之一|区域内|范围内|情况下|授权|负责|指导下|组织下|领导下|之后|之前|期限内|时间内|批准|工作中|申请后|履行|为主|领导|分别|根据|依照|依法|按照|执行的|内设机构|所属单位|应当|承担|公布的|建设单位|工作机构|委托|统一|依法对|进行|要求|范围|牵头|为限|管理机构|决定|条件下|行为的)$|应当|必须|可以|另行规定|认定为|由.*负责|是指|所需|依法给予|主管部门负责|由.*承担|依法负有|不履行|监督管理部门(?!的工作)|未按',t):continue
+            if op=='负责' and (t.startswith(('人','制','的')) or '负责' in t):continue
+            if op in ('指导','协调','领导','承担','行使','履行','监督检查','受理','监督管理','配合') and re.match('^(?:小组|机关|机构|部门|单位|人员|工作|员|权|委员会|班子|干部|职责|制|责任|义务|公职|机构|机关|或|办公室|程序|和|制度|人|者|站|条例)',t):continue
+            if op in ('履行','行使','承担') and not re.search('工作|职责|权|义务|任务|职能|经费|费用|职务|责任',t):continue
+            act=prefix[len(who):]+op+t
+            kind='职责分配中的具体承办事项' if op in ('负责','主管','组织实施','履行','行使','受理','承担') else '协同办理与事项范围' if op in ('协助','配合','协调') else '监督、指导与职权范围'
+            return kind,task_context,who,act
+def portfolio_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if x.count(q)!=1 or not (PORTFOLIO_OP.search(q) or '由' in q):continue
+        z=portfolio_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -229,7 +285,7 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
-    if kind in MANDATE_KINDS:return mandate_render(tag,kind,quote)
+    if kind in MANDATE_KINDS|PORTFOLIO_KINDS:return mandate_render(tag,kind,quote)
     if kind in OFFICIAL_KINDS:
         typ,mode,who,op,what=official_parse(quote)
     elif kind in OFFICE_KINDS:

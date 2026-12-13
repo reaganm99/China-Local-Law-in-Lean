@@ -2,7 +2,7 @@
 
 [返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **512 条**，0 件条数待核。已开始 11 件，含 480 条规则和 11 条施行日。
+候选 **11 件**。其中 11 件合计 **512 条**，0 件条数待核。已开始 11 件，含 500 条规则和 11 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -172,6 +172,395 @@ def fineWithinCap (overdue : Bool) (cost amount : Nat) : Bool := overdue && deci
 theorem fineWithinCap_boundary (c : Nat) : fineWithinCap true c (2 * c) = true := by simp [fineWithinCap]
 example : fineWithinCap true 100 199 = true := by decide
 example : fineWithinCap true 100 201 = false := by decide
+```
+
+</details>
+
+### [张掖市和美乡村建设条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04106e04003db)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第十二条　根据乡村的历史文化、发展现状、区位条件、资源禀赋、产业基础，合理确定村庄发展类型，分类推进和美乡村建设。
+
+[第 12 条 · 村庄发展类型的分类建设 · 查看 Lean 形式化](张掖市和美乡村建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村庄发展类型的分类建设。依历史文化、发展现状、区位、资源及产业基础确定村庄类型并分类推进建设。 -/
+def villageClassificationApplied (history development location resources industry classifiedImplementation : Bool) : Bool :=
+  history && development && location && resources && industry && classifiedImplementation
+
+theorem villageClassificationAppliedCases : villageClassificationApplied true true true true true true = true ∧ villageClassificationApplied true true true true false true = false := by decide
+
+example : villageClassificationApplied true true true true true true = true := by decide
+example : villageClassificationApplied true true true true false true = false := by decide
+```
+
+</details>
+
+### [张掖市城市绿化管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b501107af5478)
+
+索引公布日 2025-12-03，施行日 2026-01-01。
+
+> 第十九条　绿化管理责任人应当履行下列职责，并且在显著位置设置公示牌，向社会公开绿化管理责任及管护内容等信息，接受社会监督：
+> （一）按照相关标准和技术规范实施浇灌、施肥、修剪、有害生物防治、绿化设施日常维护，并做好绿化废弃物处置；
+> （二）发现损害城市绿化行为的，及时劝阻、制止、报告城市绿化行政主管部门或者其他相关部门和单位；
+> （三）植物死亡的，及时予以补植；
+> （四）发现树木妨碍交通，危害人身、财产、建筑物、相关设施安全的，及时采取措施消除安全隐患；
+> （五）在危险区域设置警示标识，配备救援设备，加强安全监管；
+> （六）建立养护管理档案；
+> （七）其他法定和约定的职责。
+
+[第 19 条 · 绿化管理责任信息公示 · 查看 Lean 形式化](张掖市城市绿化管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 绿化管理责任信息公示。在显著位置设置公示牌，向社会公开管护内容及管理责任等信息。 -/
+def greenMaintenanceDisclosure (prominentSign responsibilityPublished carePublished : Bool) : Bool :=
+  prominentSign && responsibilityPublished && carePublished
+
+theorem greenMaintenanceDisclosureCases : greenMaintenanceDisclosure true true true = true ∧ greenMaintenanceDisclosure true true false = false := by decide
+
+example : greenMaintenanceDisclosure true true true = true := by decide
+example : greenMaintenanceDisclosure true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　有下列情形之一且树木无法迁移或者无迁移价值又确需砍伐的，应当事先征得树木产权人或者管理责任人的同意，经城市绿化行政主管部门批准后方可砍伐，并按照国家有关规定补植树木或者采取其他补救措施。
+> （一）树木对人身、居住和交通安全或者其他设施构成威胁的；
+> （二）树木严重影响居民采光、通风的；
+> （三）城市建设需要；
+> （四）法律、法规规定的其他情形。
+
+[第 24 条 · 城市绿化树木砍伐审批 · 查看 Lean 形式化](张掖市城市绿化管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市绿化树木砍伐审批。有列举事由、无法迁移或无迁移价值且确需砍伐时，须先经产权人或责任人同意并获主管部门批准。 -/
+def treeFellingAllowed (listedGround movable hasRelocationValue necessary ownerConsent managerConsent approved : Bool) : Bool :=
+  listedGround && (!movable || !hasRelocationValue) && necessary && (ownerConsent || managerConsent) && approved
+
+theorem treeFellingAllowedCases : treeFellingAllowed true false true true true false true = true ∧ treeFellingAllowed true false true true true false false = false := by decide
+
+example : treeFellingAllowed true false true true true false true = true := by decide
+example : treeFellingAllowed true false true true true false false = false := by decide
+```
+
+</details>
+
+> 第二十八条　城市绿化禁止使用未经植物检疫、带有危险性病虫害的林木种苗和其他繁殖材料进行育苗或者种植。
+> 城市绿化行政主管部门发现城市绿地发生林业有害生物危害时，及时报告林草主管部门进行有害生物防治。
+> 林草主管部门应当加强城市绿地内有害生物调查、监测和预报工作，做好防治技术指导和服务工作。
+
+[第 28 条 · 城市绿地发现危害后的部门报告 · 查看 Lean 形式化](张掖市城市绿化管理条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市绿地发现危害后的部门报告。城市绿化行政主管部门发现城市绿地林业有害生物危害时，及时报告林草主管部门。 -/
+def forestryReportDue (urbanGreenSpace hazardDiscovered : Bool) : Bool :=
+  urbanGreenSpace && hazardDiscovered
+
+theorem forestryReportDueCases : forestryReportDue true true = true ∧ forestryReportDue true false = false := by decide
+
+example : forestryReportDue true true = true := by decide
+example : forestryReportDue true false = false := by decide
+```
+
+</details>
+
+### [张掖市城市道路交通管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a040f9456e5691)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第七条　对严重道路交通违法行为实行有奖举报制度，举报属实的，公安机关依照相关规定给予举报人奖励。
+
+[第 7 条 · 严重道路交通违法举报 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 严重道路交通违法举报。举报属实方触发公安机关依规奖励。 -/
+def rewardDue (serious reportVerified : Bool) : Bool :=
+  serious && reportVerified
+
+theorem rewardDueCases : rewardDue true true = true ∧ rewardDue true false = false := by decide
+
+example : rewardDue true true = true := by decide
+example : rewardDue true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　机动车、非机动车在城市道路上发生仅涉及轻微财产损失的交通事故，未造成人员伤亡和建筑物、公共设施或者其他设施损坏，且基本事实清楚、车辆可以移动的，当事人应当在确保安全的情况下，对现场采取拍照、录像或者标划事故车辆位置等方式固定证据后迅速撤离现场，将车辆移至不妨碍交通的安全地点，自行协商处理或者报警等候处理。
+
+[第 24 条 · 城市道路轻微财产事故现场撤离 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市道路轻微财产事故现场撤离。当且仅当符合所列事故条件且能够安全地固定证据后，触发此条迅速撤离程序。 -/
+def promptRemovalDue (urbanRoad minorPropertyOnly noInjuries noFacilityDamage factsClear movable safe evidenceRecorded : Bool) : Bool :=
+  urbanRoad && minorPropertyOnly && noInjuries && noFacilityDamage && factsClear && movable && safe && evidenceRecorded
+
+theorem promptRemovalDueCases : promptRemovalDue true true true true true true true true = true ∧ promptRemovalDue true true true true true false true true = false := by decide
+
+example : promptRemovalDue true true true true true true true true = true := by decide
+example : promptRemovalDue true true true true true false true true = false := by decide
+```
+
+</details>
+
+> 第三十五条　住房和城乡建设部门会同公安机关交通管理部门建立城市停车引导系统，鼓励社会资本建设智慧停车系统，方便群众在线查询和预约停车。
+
+[第 35 条 · 城市停车引导系统建设机关 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市停车引导系统建设机关。住建部门会同公安机关交通管理部门建立系统。 -/
+def parkingGuidanceCoordination (housingDepartment trafficPolice : Bool) : Bool :=
+  housingDepartment && trafficPolice
+
+theorem parkingGuidanceCoordinationCases : parkingGuidanceCoordination true true = true ∧ parkingGuidanceCoordination true false = false := by decide
+
+example : parkingGuidanceCoordination true true = true := by decide
+example : parkingGuidanceCoordination true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　属于非机动车的电动车应当在非机动车道行驶，最高时速不得超过十五公里。属于机动车的电动车应当在机动车道最右侧行驶，最高时速不得超过四十公里。
+
+[第 42 条 · 电动车行驶车道及速度 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 电动车行驶车道及速度。机动车类限机动车道最右侧且时速至多四十，非机动车类限非机动车道且时速至多十五。 -/
+def electricTravelAllowed (motor rightmostMotorLane nonMotorLane : Bool) (speedKmh : Nat) : Bool :=
+  if motor then rightmostMotorLane && decide (speedKmh ≤ 40) else nonMotorLane && decide (speedKmh ≤ 15)
+
+theorem electricTravelAllowedCases : electricTravelAllowed true true false 40 = true ∧ electricTravelAllowed true true false 41 = false := by decide
+
+example : electricTravelAllowed true true false 40 = true := by decide
+example : electricTravelAllowed true true false 41 = false := by decide
+```
+
+</details>
+
+> 第四十四条　二轮电动车参照非机动车停放规定停放，三轮、四轮及以上车轮的电动车参照机动车停放规定停放。
+
+[第 44 条 · 二轮及以上电动车停车参照规则 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 二轮及以上电动车停车参照规则。二轮参照非机动车，三轮及以上参照机动车。 -/
+def usesMotorParkingRules (wheels : Nat) : Bool :=
+  decide (3 ≤ wheels)
+
+theorem usesMotorParkingRulesCases : usesMotorParkingRules 3 = true ∧ usesMotorParkingRules 2 = false := by decide
+
+example : usesMotorParkingRules 3 = true := by decide
+example : usesMotorParkingRules 2 = false := by decide
+```
+
+</details>
+
+> 第四十八条　警务辅助人员在公安民警的指导和监督下，协助疏导交通，劝阻、纠正交通违法行为，维护交通事故现场秩序，采集交通违法信息，开展交通安全宣传教育及其他辅助性警务活动。
+> 城市管理综合执法协管人员在执法人员的指导和监督下，协助做好劝阻、纠正违法建设、占道经营、非机动车乱停乱放及其他影响市容市貌和交通秩序的违法行为，开展城市管理的宣传教育及其他执法辅助事务。
+
+[第 48 条 · 城管综合执法协管人员辅助活动 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城管综合执法协管人员辅助活动。城管协管人员开展辅助活动须受执法人员指导和监督。 -/
+def urbanAssistantOversight (guided supervised : Bool) : Bool :=
+  guided && supervised
+
+theorem urbanAssistantOversightCases : urbanAssistantOversight true true = true ∧ urbanAssistantOversight true false = false := by decide
+
+example : urbanAssistantOversight true true = true := by decide
+example : urbanAssistantOversight true false = false := by decide
+```
+
+</details>
+
+> 第五十二条　违反本条例第十三条第二款规定的，由公安机关交通管理部门责令停止违法行为，恢复原状，拒不改正的，可以按照设置、撤除、影响使用泊位的数量，处每个泊位一千元罚款。
+
+[第 52 条 · 第十三条第二款按泊位数量计罚 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十三条第二款按泊位数量计罚。违反所引条款且拒不改正的，公安交管部门可以按每泊位一千元罚款，零表示未触发本项罚款。 -/
+def parkingSpacePermittedFine (violation refusalToCorrect : Bool) (spaces : Nat) : Nat :=
+  if violation && refusalToCorrect then 1000 * spaces else 0
+
+theorem parkingSpacePermittedFineCases : parkingSpacePermittedFine true true 3 = 3000 ∧ parkingSpacePermittedFine true false 3 = 0 := by decide
+
+example : parkingSpacePermittedFine true true 3 = 3000 := by decide
+example : parkingSpacePermittedFine true false 3 = 0 := by decide
+```
+
+</details>
+
+> 第五十三条　违反本条例第十六条第二款规定的，由公安机关交通管理部门责令限期改正，拒不执行的，处一千元罚款。
+
+[第 53 条 · 第十六条第二款拒不执行限期改正 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十六条第二款拒不执行限期改正。违反所引条款并拒不执行限期改正命令，处一千元罚款。 -/
+def deadlineRefusalFine (violation refusalToComply : Bool) : Nat :=
+  if violation && refusalToComply then 1000 else 0
+
+theorem deadlineRefusalFineCases : deadlineRefusalFine true true = 1000 ∧ deadlineRefusalFine true false = 0 := by decide
+
+example : deadlineRefusalFine true true = 1000 := by decide
+example : deadlineRefusalFine true false = 0 := by decide
+```
+
+</details>
+
+> 第五十四条　违反本条例第十八条第二款规定的，由公安机关交通管理部门对机动车驾驶人给予口头警告，对拒绝改正或驾驶人不在现场的，处一百元罚款。
+
+[第 54 条 · 第十八条第二款罚款条件 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L116)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十八条第二款罚款条件。违反所引条款时，拒绝改正或驾驶人不在现场的罚款一百元。 -/
+def driverCorrectionFine (violation refused driverPresent : Bool) : Nat :=
+  if violation && (refused || !driverPresent) then 100 else 0
+
+theorem driverCorrectionFineCases : driverCorrectionFine true false false = 100 ∧ driverCorrectionFine true false true = 0 := by decide
+
+example : driverCorrectionFine true false false = 100 := by decide
+example : driverCorrectionFine true false true = 0 := by decide
+```
+
+</details>
+
+> 第五十七条　违反本条例第二十二条第（一）、（二）项规定的，由公安机关交通管理部门对机动车驾驶人处二百元罚款；
+> 违反本条例第二十二条第（三）项规定，在禁止鸣喇叭区域或者路段鸣喇叭的，由公安机关交通管理部门对机动车驾驶人依法给予处罚；
+> 违反本条例第二十二条第（四）项规定的，由公安机关交通管理部门对机动车驾驶人处一百元罚款。
+
+[第 57 条 · 第二十二条第一、二、四项定额罚款 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L129)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十二条第一、二、四项定额罚款。第一项和第二项处二百元，第四项处一百元。其他项用零表示未规定定额。 -/
+def article22FixedFine (clause : Nat) : Nat :=
+  if clause == 1 || clause == 2 then 200 else if clause == 4 then 100 else 0
+
+theorem article22FixedFineCases : article22FixedFine 1 = 200 ∧ article22FixedFine 3 = 0 := by decide
+
+example : article22FixedFine 1 = 200 := by decide
+example : article22FixedFine 3 = 0 := by decide
+```
+
+</details>
+
+> 第五十九条　违反本条例第二十四条规定，执法人员到达现场后，对应当自行撤离而未撤离的，记录事故情况后责令当事人撤离现场；对拒不撤离的，依法强制撤离；造成交通堵塞的，对驾驶人处二百元罚款。
+
+[第 59 条 · 应撤未撤事故中的责令撤离 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L144)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应撤未撤事故中的责令撤离。执法人员到场后，对应自行撤离而未撤离的，记录事故情况后责令撤离。 -/
+def removalOrderDue (officerArrived removalRequired alreadyRemoved accidentRecorded : Bool) : Bool :=
+  officerArrived && removalRequired && !alreadyRemoved && accidentRecorded
+
+theorem removalOrderDueCases : removalOrderDue true true false true = true ∧ removalOrderDue true true false false = false := by decide
+
+example : removalOrderDue true true false true = true := by decide
+example : removalOrderDue true true false false = false := by decide
+```
+
+</details>
+
+> 第六十三条　违反本条例第四十三条第（一）、（二）、（三）项规定的，由公安机关交通管理部门对属于非机动车的电动车驾驶人处五十元罚款，对属于机动车的电动车驾驶人处二百元罚款。
+
+[第 63 条 · 第四十三条前三项电动车驾驶人罚款 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L157)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四十三条前三项电动车驾驶人罚款。违反第四十三条第一至第三项时，非机动车类五十元，机动车类二百元。 -/
+def electricDriverFine (violation motor : Bool) : Nat :=
+  if violation then (if motor then 200 else 50) else 0
+
+theorem electricDriverFineCases : electricDriverFine true false = 50 ∧ electricDriverFine false false = 0 := by decide
+
+example : electricDriverFine true false = 50 := by decide
+example : electricDriverFine false false = 0 := by decide
+```
+
+</details>
+
+> 第六十四条　车辆驾驶人因违反本条例相关规定被依法扣留车辆的，应当场出具扣留凭证，并告知当事人在法定期限内到公安机关交通管理部门接受处理。
+> 公安机关交通管理部门对扣留车辆及随车物品应当妥善保管，不得使用。
+
+[第 64 条 · 依法扣留车辆时的现场手续 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L170)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法扣留车辆时的现场手续。扣留时应当场出具凭证并告知法定期限内向公安交管部门接受处理。 -/
+def detentionProcedureMet (onsiteReceipt noticeWithDeadlineAndAgency : Bool) : Bool :=
+  onsiteReceipt && noticeWithDeadlineAndAgency
+
+theorem detentionProcedureMetCases : detentionProcedureMet true true = true ∧ detentionProcedureMet true false = false := by decide
+
+example : detentionProcedureMet true true = true := by decide
+example : detentionProcedureMet true false = false := by decide
+```
+
+</details>
+
+> 第六十五条　本条例所涉行政执法部门及其工作人员违法行使职权，侵犯公民、法人和非法人组织合法权益的，由所在单位或上级主管部门对直接负责的主管人员和其他责任人员给予纪律处分，构成犯罪的，依法追究刑事责任。
+
+[第 65 条 · 行政执法违法行使职权的纪律处分 · 查看 Lean 形式化](张掖市城市道路交通管理条例.lean#L184)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政执法违法行使职权的纪律处分。违法行使职权且侵犯合法权益时，对直接负责的主管人员和其他责任人员给予纪律处分。 -/
+def disciplineTriggered (unlawfulExercise lawfulInterestsViolated : Bool) : Bool :=
+  unlawfulExercise && lawfulInterestsViolated
+
+theorem disciplineTriggeredCases : disciplineTriggered true true = true ∧ disciplineTriggered true false = false := by decide
+
+example : disciplineTriggered true true = true := by decide
+example : disciplineTriggered true false = false := by decide
 ```
 
 </details>
@@ -369,6 +758,56 @@ example : encouragement true false true = false := by decide
 
 </details>
 
+### [张掖市社会信用体系建设促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04106003b03ca)
+
+索引公布日 2026-08-06，施行日 2026-08-15。
+
+> 第三十五条　任何组织和个人不得实施以下行为：
+> （一）越权查询社会信用信息；
+> （二）窃取、篡改、虚构、隐匿、违规删除社会信用信息；
+> （三）泄露未经授权公开的社会信用信息；
+> （四）泄露涉及国家秘密、商业秘密、个人隐私的社会信用信息；
+> （五）违反国家规定获取或者出售社会信用信息；
+> （六）法律、法规和国家规定禁止的其他行为。
+
+[第 35 条 · 信用信息披露禁止情形 · 查看 Lean 形式化](张掖市社会信用体系建设促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 信用信息披露禁止情形。禁止泄露未经授权公开的信息及涉及国家秘密、商业秘密或个人隐私的信用信息。 -/
+def creditDisclosureProhibited (unauthorized nationalSecret tradeSecret personalPrivacy : Bool) : Bool :=
+  unauthorized || nationalSecret || tradeSecret || personalPrivacy
+
+theorem creditDisclosureProhibitedCases : creditDisclosureProhibited false false false true = true ∧ creditDisclosureProhibited false false false false = false := by decide
+
+example : creditDisclosureProhibited false false false true = true := by decide
+example : creditDisclosureProhibited false false false false = false := by decide
+```
+
+</details>
+
+> 第五十三条　公共信用信息管理部门、信用服务机构以及其他企业事业单位等在社会信用信息采集、归集、披露、使用等过程中侵犯信用主体合法权益的，依法承担民事责任。
+
+[第 53 条 · 社会信用信息处理中侵权的民事责任 · 查看 Lean 形式化](张掖市社会信用体系建设促进条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社会信用信息处理中侵权的民事责任。所列主体在社会信用信息处理过程中侵犯信用主体合法权益的，依法承担民事责任。 -/
+def creditCivilLiability (coveredActor creditProcessing rightsViolated : Bool) : Bool :=
+  coveredActor && creditProcessing && rightsViolated
+
+theorem creditCivilLiabilityCases : creditCivilLiability true true true = true ∧ creditCivilLiability true true false = false := by decide
+
+example : creditCivilLiability true true true = true := by decide
+example : creditCivilLiability true true false = false := by decide
+```
+
+</details>
+
 ### [张掖市立法条例](https://flk.npc.gov.cn/detail?id=ff808181907350630190919604607725)
 
 索引公布日 2024-06-12，施行日 2024-06-12。
@@ -514,12 +953,12 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [张掖七彩丹霞保护条例](原文/张掖七彩丹霞保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a041023f5c5714) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [4](张掖七彩丹霞保护条例.lean#L11) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 7 条 · 社会公开](条文补录1201.lean#L13) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 9 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 10 条 · 条件义务](条文补录401.lean#L15) · [第 11 条 · 普遍禁止](条文补录701.lean#L14) · [第 12 条 · 禁止行为](条文补录001.lean#L14) · [第 13 条 · 条件义务](条文补录401.lean#L28) · [第 14 条 · 义务](行为规范001.lean#L27) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 17 条 · 义务](行为规范001.lean#L31) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 19 条 · 及时办理](条文补录1201.lean#L26) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 21 条 · 罚款区间](数值规则.lean#L11) · [22](张掖七彩丹霞保护条例.lean#L21) · [第 23 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [24](张掖七彩丹霞保护条例.lean#L31) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 26 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 27 条 · 施行日](条文补录14201.lean#L14) |
 | [张掖市农田防护林建设管理条例](原文/张掖市农田防护林建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a04104f53f5740) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L26) · [3](张掖市农田防护林建设管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 健全或完善事项](条文补录1601.lean#L38) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 7 条 · 加强工作](条文补录1701.lean#L12) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 9 条 · 会同办理](条文补录1201.lean#L39) · [第 10 条 · 会同办理](条文补录1201.lean#L52) · [第 11 条 · 并列原则核对](条文补录1401.lean#L13) · [12](张掖市农田防护林建设管理条例.lean#L21) · [第 13 条 · 并列两项任务](条文补录1101.lean#L13) · [第 14 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 15 条 · 并列两项任务](条文补录1101.lean#L26) · [第 16 条 · 条件义务](条文补录401.lean#L41) · [第 17 条 · 组织活动](条文补录1701.lean#L25) · [18](张掖市农田防护林建设管理条例.lean#L31) · [第 19 条 · 直接禁止行为](条文补录14803.lean#L13) · [第 20 条 · 明示办理依据核对](条文补录6301.lean#L10) · [21](张掖市农田防护林建设管理条例.lean#L42) · [22](张掖市农田防护林建设管理条例.lean#L52) · [第 23 条 · 并列两项任务](条文补录1101.lean#L39) · [第 24 条 · 禁止行为](条文补录001.lean#L31) · [第 25 条 · 办理程度核对](条文补录2501.lean#L13) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 27 条 · 倍数罚款](条文补录101.lean#L13) · [28](张掖市农田防护林建设管理条例.lean#L64) · [第 29 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 30 条 · 罚款区间](数值规则.lean#L27) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 32 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 33 条 · 施行日](条文补录14401.lean#L14) |
+| [张掖市和美乡村建设条例](原文/张掖市和美乡村建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04106e04003db) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L38) · [第 8 条 · 义务](行为规范001.lean#L42) · [第 9 条 · 义务](行为规范001.lean#L46) · [第 10 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L50) · [12](张掖市和美乡村建设条例.lean#L11) · [第 13 条 · 并列两项任务](条文补录1101.lean#L52) · [第 14 条 · 义务](行为规范001.lean#L54) · [第 15 条 · 义务](行为规范001.lean#L58) · [第 16 条 · 义务](行为规范001.lean#L62) · [第 17 条 · 义务](行为规范001.lean#L66) · [第 18 条 · 义务](行为规范001.lean#L70) · [第 19 条 · 义务](行为规范001.lean#L74) · [第 20 条 · 义务](行为规范001.lean#L78) · [第 21 条 · 义务](行为规范001.lean#L82) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 23 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 24 条 · 并列两项任务](条文补录1101.lean#L65) · [第 25 条 · 义务](行为规范001.lean#L86) · [第 26 条 · 并列三项任务](条文补录1101.lean#L78) · [第 27 条 · 义务](行为规范001.lean#L90) · [第 28 条 · 义务](行为规范001.lean#L94) · [第 29 条 · 各级职责](条文补录701.lean#L27) · [第 30 条 · 各级职责](条文补录701.lean#L40) · [第 31 条 · 义务](行为规范001.lean#L98) · [第 32 条 · 加强工作](条文补录1701.lean#L38) · [第 33 条 · 义务](行为规范001.lean#L102) · [第 34 条 · 义务](行为规范001.lean#L106) · [第 35 条 · 义务](行为规范001.lean#L110) · [第 36 条 · 义务](行为规范001.lean#L114) · [第 37 条 · 义务](行为规范001.lean#L118) · [第 38 条 · 义务](行为规范001.lean#L122) · [第 39 条 · 义务](行为规范001.lean#L126) · [第 40 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L130) · [第 42 条 · 义务](行为规范001.lean#L134) · [第 43 条 · 鼓励职责核对](条文补录2801.lean#L26) · [第 44 条 · 加强工作](条文补录1701.lean#L51) · [第 45 条 · 义务](行为规范001.lean#L138) · [第 46 条 · 义务](行为规范001.lean#L142) · [第 47 条 · 义务](行为规范001.lean#L146) · [第 48 条 · 罚款区间](条文补录001.lean#L48) · [第 49 条 · 罚款上限](条文补录101.lean#L28) · [第 50 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 51 条 · 罚款区间](数值规则.lean#L42) · [第 52 条 · 罚款区间](条文补录001.lean#L61) · [第 53 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 54 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 55 条 · 施行日](条文补录14201.lean#L28) |
+| [张掖市城市绿化管理条例](原文/张掖市城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b501107af5478) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 9 条 · 条件义务](条文补录401.lean#L80) · [第 10 条 · 义务](行为规范001.lean#L187) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 12 条 · 组织实施主体](条文补录2201.lean#L25) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 条件禁止](条文补录401.lean#L106) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 16 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 17 条 · 义务](行为规范001.lean#L191) · [第 18 条 · 制度运行与推行核对](条文补录14801.lean#L11) · [19](张掖市城市绿化管理条例.lean#L11) · [第 20 条 · 禁止](行为规范001.lean#L195) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 23 条 · 禁止](行为规范001.lean#L199) · [24](张掖市城市绿化管理条例.lean#L31) · [第 25 条 · 在字限定与同案行为核对](条文补录8101.lean#L26) · [第 26 条 · 禁止行为](条文补录001.lean#L152) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L77) · [28](张掖市城市绿化管理条例.lean#L48) · [第 29 条 · 义务](行为规范001.lean#L203) · [第 30 条 · 加强工作](条文补录1701.lean#L90) · [第 31 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 32 条 · 罚款区间](数值规则.lean#L55) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 35 条 · 另有规定援引核对](条文补录8001.lean#L146) · [第 36 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 38 条 · 施行日](条文补录001.lean#L173) |
+| [张掖市城市道路交通管理条例](原文/张掖市城市道路交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a040f9456e5691) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 机构身份与职责记录](条文补录14802.lean#L10) · [第 5 条 · 并列两项任务](条文补录1101.lean#L117) · [第 6 条 · 推进职责核对](条文补录2801.lean#L52) · [7](张掖市城市道路交通管理条例.lean#L11) · [第 8 条 · 加强工作](条文补录1701.lean#L103) · [第 9 条 · 编制文件](条文补录1601.lean#L90) · [第 10 条 · 并列两项任务](条文补录1101.lean#L130) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 12 条 · 禁止](行为规范001.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L119) · [第 14 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 15 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 16 条 · 及时办理](条文补录1201.lean#L117) · [第 17 条 · 明示主体的整句选择办理](条文补录14901.lean#L28) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 19 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 21 条 · 义务](行为规范001.lean#L16) · [第 22 条 · 分项义务](条文补录301.lean#L14) · [第 23 条 · 分项义务](条文补录301.lean#L33) · [24](张掖市城市道路交通管理条例.lean#L24) · [第 25 条 · 并列义务](条文补录401.lean#L132) · [第 26 条 · 主体许可行为](条文补录901.lean#L12) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 28 条 · 义务](行为规范001.lean#L20) · [第 29 条 · 条件禁止](条文补录401.lean#L145) · [第 30 条 · 年满周岁](条文补录101.lean#L63) · [第 31 条 · 组织活动](条文补录1701.lean#L116) · [第 32 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 33 条 · 可选办理方式](条文补录3101.lean#L12) · [第 34 条 · 可选办理方式](条文补录3101.lean#L26) · [35](张掖市城市道路交通管理条例.lean#L37) · [第 36 条 · 加强工作](条文补录1701.lean#L129) · [第 37 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 38 条 · 制定编制主体](条文补录2201.lean#L38) · [第 39 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 40 条 · 鼓励事项](条文补录1501.lean#L12) · [第 41 条 · 行动合法性核对](条文补录2501.lean#L65) · [42](张掖市城市道路交通管理条例.lean#L50) · [第 43 条 · 分项义务](条文补录301.lean#L55) · [44](张掖市城市道路交通管理条例.lean#L63) · [第 45 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 46 条 · 并列两项任务](条文补录1101.lean#L143) · [第 47 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [48](张掖市城市道路交通管理条例.lean#L76) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 50 条 · 并列四项任务](条文补录1101.lean#L156) · [第 51 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [52](张掖市城市道路交通管理条例.lean#L90) · [53](张掖市城市道路交通管理条例.lean#L103) · [54](张掖市城市道路交通管理条例.lean#L116) · [第 55 条 · 限期指令核对](条文补录2601.lean#L12) · [第 56 条 · 同版引条前件](条文补录10201.lean#L12) · [57](张掖市城市道路交通管理条例.lean#L129) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L104) · [59](张掖市城市道路交通管理条例.lean#L144) · [第 60 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 61 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 62 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [63](张掖市城市道路交通管理条例.lean#L157) · [64](张掖市城市道路交通管理条例.lean#L170) · [65](张掖市城市道路交通管理条例.lean#L184) · [第 66 条 · 法律法规转致](条文补录1001.lean#L117) · [第 67 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 68 条 · 施行日](条文补录14201.lean#L42) |
 | [张掖市文明行为促进条例](原文/张掖市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0410387b903a5) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L92) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 4 条 · 村居委员会职责](条文补录701.lean#L105) · [第 5 条 · 并列两项任务](条文补录1101.lean#L195) · [6](张掖市文明行为促进条例.lean#L11) · [7](张掖市文明行为促进条例.lean#L28) · [8](张掖市文明行为促进条例.lean#L48) · [9](张掖市文明行为促进条例.lean#L66) · [第 10 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 11 条 · 逐项履行和适用性核对](条文补录7901.lean#L31) · [12](张掖市文明行为促进条例.lean#L86) · [第 13 条 · 逐项履行和适用性核对](条文补录7901.lean#L49) · [14](张掖市文明行为促进条例.lean#L103) · [15](张掖市文明行为促进条例.lean#L117) · [第 16 条 · 并列三项任务](条文补录1101.lean#L208) · [第 17 条 · 并列两项任务](条文补录1101.lean#L221) · [第 18 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L69) · [22](张掖市文明行为促进条例.lean#L134) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 24 条 · 层级履行核对](条文补录4701.lean#L58) · [第 25 条 · 罚款区间](数值规则.lean#L81) · [第 26 条 · 罚款区间](条文补录001.lean#L305) · [第 27 条 · 罚款区间](条文补录001.lean#L319) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 29 条 · 另有规定援引核对](条文补录8001.lean#L161) · [第 30 条 · 施行日](条文补录14201.lean#L70) |
+| [张掖市社会信用体系建设促进条例](原文/张掖市社会信用体系建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04106003b03ca) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域及另有规定](条文补录301.lean#L109) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 6 条 · 加强工作](条文补录1701.lean#L142) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 9 条 · 义务](行为规范001.lean#L245) · [第 10 条 · 义务](行为规范001.lean#L249) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 12 条 · 并列两项任务](条文补录1101.lean#L234) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 16 条 · 并列两项任务](条文补录1101.lean#L247) · [第 17 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 19 条 · 加强工作](条文补录1701.lean#L155) · [第 20 条 · 加强工作](条文补录1701.lean#L168) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L181) · [第 22 条 · 并列三项任务](条文补录1101.lean#L260) · [第 23 条 · 办理程度核对](条文补录2501.lean#L91) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 25 条 · 义务](行为规范001.lean#L253) · [第 26 条 · 义务](行为规范001.lean#L257) · [第 27 条 · 义务](行为规范001.lean#L261) · [第 28 条 · 义务](行为规范001.lean#L265) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 30 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 31 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 32 条 · 征求职责核对](条文补录2801.lean#L104) · [第 33 条 · 义务](行为规范001.lean#L269) · [第 34 条 · 可选办理方式](条文补录3101.lean#L40) · [35](张掖市社会信用体系建设促进条例.lean#L11) · [第 36 条 · 义务](行为规范001.lean#L273) · [第 37 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 38 条 · 清单许可适用](条文补录2001.lean#L13) · [第 39 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 40 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 41 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 42 条 · 清单义务适用](条文补录2001.lean#L27) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 44 条 · 适用语境与行使权利](条文补录13801.lean#L79) · [第 45 条 · 并列义务](条文补录401.lean#L210) · [第 46 条 · 期限余量](数值规则.lean#L94) · [第 47 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 48 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 49 条 · 可选行为记录](条文补录9901.lean#L12) · [第 50 条 · 会同办理](条文补录1201.lean#L156) · [第 51 条 · 两项禁止](条文补录601.lean#L144) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L156) · [53](张掖市社会信用体系建设促进条例.lean#L30) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 55 条 · 另有规定援引核对](条文补录8001.lean#L176) · [第 56 条 · 施行日](条文补录14201.lean#L84) |
 | [张掖市立法条例](原文/张掖市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190919604607725) | 70 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [2](张掖市立法条例.lean#L11) · [第 3 条 · 法律转致](条文补录1001.lean#L182) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L280) · [第 6 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [7](张掖市立法条例.lean#L21) · [第 8 条 · 办理管理主体](条文补录2201.lean#L51) · [第 9 条 · 义务](行为规范001.lean#L284) · [第 10 条 · 主体许可行为](条文补录901.lean#L25) · [第 11 条 · 全部条件](条文补录001.lean#L332) · [第 12 条 · 义务](行为规范001.lean#L288) · [第 13 条 · 义务](行为规范001.lean#L292) · [第 14 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [15](张掖市立法条例.lean#L31) · [第 16 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 18 条 · 行动时效性核对](条文补录2501.lean#L104) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 20 条 · 前件与履行记录](条文补录10701.lean#L120) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 22 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 23 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 24 条 · 派员职责核对](条文补录2801.lean#L117) · [第 25 条 · 决定审批主体](条文补录2201.lean#L64) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 过半数](条文补录101.lean#L134) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 29 条 · 议程及表决前阶段核对](条文补录5101.lean#L26) · [第 30 条 · 条件义务](条文补录401.lean#L223) · [第 31 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 32 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 34 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 36 条 · 可选决策程序](条文补录3101.lean#L82) · [第 37 条 · 派员职责核对](条文补录2801.lean#L130) · [第 38 条 · 数量下限](条文补录101.lean#L148) · [第 39 条 · 报告报送要求](条文补录2401.lean#L37) · [第 40 条 · 阶段义务](条文补录501.lean#L28) · [第 41 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 42 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 43 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 44 条 · 办理管理主体](条文补录2201.lean#L77) · [45](张掖市立法条例.lean#L47) · [第 46 条 · 日数余量](条文补录001.lean#L351) · [第 47 条 · 条件义务](条文补录401.lean#L236) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 49 条 · 可选事项正反记录核对](条文补录9701.lean#L92) · [第 50 条 · 决定审批主体](条文补录2201.lean#L90) · [第 51 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 52 条 · 期限余量](数值规则.lean#L108) · [第 53 条 · 日数余量](条文补录001.lean#L364) · [第 54 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 55 条 · 条件许可行为](条文补录901.lean#L38) · [56](张掖市立法条例.lean#L57) · [第 57 条 · 义务](行为规范001.lean#L296) · [第 58 条 · 公告发布主体](条文补录2201.lean#L103) · [第 59 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 60 条 · 条件许可行为](条文补录901.lean#L51) · [第 61 条 · 条件义务](条文补录401.lean#L249) · [第 62 条 · 及时办理](条文补录1201.lean#L169) · [63](张掖市立法条例.lean#L67) · [第 64 条 · 条件义务](条文补录401.lean#L262) · [第 65 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 66 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 67 条 · 义务](行为规范001.lean#L300) · [第 68 条 · 义务](行为规范001.lean#L304) · [第 69 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 70 条 · 施行日](条文补录14201.lean#L98) |
-| [张掖市和美乡村建设条例](原文/张掖市和美乡村建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04106e04003db) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L38) · [第 8 条 · 义务](行为规范001.lean#L42) · [第 9 条 · 义务](行为规范001.lean#L46) · [第 10 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 11 条 · 义务](行为规范001.lean#L50) · [第 13 条 · 并列两项任务](条文补录1101.lean#L52) · [第 14 条 · 义务](行为规范001.lean#L54) · [第 15 条 · 义务](行为规范001.lean#L58) · [第 16 条 · 义务](行为规范001.lean#L62) · [第 17 条 · 义务](行为规范001.lean#L66) · [第 18 条 · 义务](行为规范001.lean#L70) · [第 19 条 · 义务](行为规范001.lean#L74) · [第 20 条 · 义务](行为规范001.lean#L78) · [第 21 条 · 义务](行为规范001.lean#L82) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 23 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 24 条 · 并列两项任务](条文补录1101.lean#L65) · [第 25 条 · 义务](行为规范001.lean#L86) · [第 26 条 · 并列三项任务](条文补录1101.lean#L78) · [第 27 条 · 义务](行为规范001.lean#L90) · [第 28 条 · 义务](行为规范001.lean#L94) · [第 29 条 · 各级职责](条文补录701.lean#L27) · [第 30 条 · 各级职责](条文补录701.lean#L40) · [第 31 条 · 义务](行为规范001.lean#L98) · [第 32 条 · 加强工作](条文补录1701.lean#L38) · [第 33 条 · 义务](行为规范001.lean#L102) · [第 34 条 · 义务](行为规范001.lean#L106) · [第 35 条 · 义务](行为规范001.lean#L110) · [第 36 条 · 义务](行为规范001.lean#L114) · [第 37 条 · 义务](行为规范001.lean#L118) · [第 38 条 · 义务](行为规范001.lean#L122) · [第 39 条 · 义务](行为规范001.lean#L126) · [第 40 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L130) · [第 42 条 · 义务](行为规范001.lean#L134) · [第 43 条 · 鼓励职责核对](条文补录2801.lean#L26) · [第 44 条 · 加强工作](条文补录1701.lean#L51) · [第 45 条 · 义务](行为规范001.lean#L138) · [第 46 条 · 义务](行为规范001.lean#L142) · [第 47 条 · 义务](行为规范001.lean#L146) · [第 48 条 · 罚款区间](条文补录001.lean#L48) · [第 49 条 · 罚款上限](条文补录101.lean#L28) · [第 50 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 51 条 · 罚款区间](数值规则.lean#L42) · [第 52 条 · 罚款区间](条文补录001.lean#L61) · [第 53 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 54 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 55 条 · 施行日](条文补录14201.lean#L28) |
 | [张掖市地下水管理条例](原文/张掖市地下水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd4019928555cb7723b) | 30 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L153) · [第 7 条 · 公示公开要求](条文补录2401.lean#L11) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 9 条 · 适应关系核对](条文补录2701.lean#L25) · [第 10 条 · 并列行为核对](条文补录2301.lean#L12) · [第 11 条 · 统筹职责核对](条文补录2801.lean#L39) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L157) · [第 14 条 · 规定要求核对](条文补录1401.lean#L26) · [第 15 条 · 健全或完善事项](条文补录1601.lean#L64) · [第 16 条 · 行动优先性核对](条文补录2501.lean#L26) · [第 17 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 18 条 · 并列四项任务](条文补录1101.lean#L91) · [第 19 条 · 办理程度核对](条文补录2501.lean#L39) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 23 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 25 条 · 层级履行核对](条文补录4701.lean#L13) · [第 26 条 · 加强工作](条文补录1701.lean#L64) · [第 27 条 · 加强工作](条文补录1701.lean#L77) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 29 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 30 条 · 施行日](条文补录001.lean#L74) |
 | [张掖市城市管理条例](原文/张掖市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a1a9b0168556c0) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 5 条 · 并列义务](条文补录401.lean#L54) · [第 6 条 · 并列五项任务](条文补录1101.lean#L104) · [第 7 条 · 协调关系核对](条文补录2701.lean#L38) · [第 8 条 · 禁止](行为规范001.lean#L164) · [第 9 条 · 数量上限](条文补录101.lean#L39) · [第 10 条 · 条件义务](条文补录401.lean#L67) · [第 11 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L168) · [第 13 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 14 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L172) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 19 条 · 周期办理](条文补录1201.lean#L78) · [第 20 条 · 规划方案核对](条文补录1401.lean#L39) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 22 条 · 及时办理](条文补录1201.lean#L91) · [第 23 条 · 义务](行为规范001.lean#L176) · [第 24 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 25 条 · 义务](行为规范001.lean#L180) · [第 26 条 · 适用语境与履行义务](条文补录14804.lean#L11) · [第 27 条 · 公告发布主体](条文补录2201.lean#L12) · [第 28 条 · 罚款区间](条文补录001.lean#L87) · [第 29 条 · 罚款区间](条文补录001.lean#L100) · [第 30 条 · 罚款区间](条文补录001.lean#L113) · [第 31 条 · 罚款区间](条文补录001.lean#L126) · [第 32 条 · 罚款区间](条文补录001.lean#L139) · [第 33 条 · 罚款上限](条文补录101.lean#L52) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 35 条 · 另有规定援引核对](条文补录8001.lean#L116) · [36](施行日期.lean#L1) |
-| [张掖市城市绿化管理条例](原文/张掖市城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b501107af5478) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 9 条 · 条件义务](条文补录401.lean#L80) · [第 10 条 · 义务](行为规范001.lean#L187) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 12 条 · 组织实施主体](条文补录2201.lean#L25) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 条件禁止](条文补录401.lean#L106) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 16 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 17 条 · 义务](行为规范001.lean#L191) · [第 18 条 · 制度运行与推行核对](条文补录14801.lean#L11) · [第 20 条 · 禁止](行为规范001.lean#L195) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 23 条 · 禁止](行为规范001.lean#L199) · [第 25 条 · 在字限定与同案行为核对](条文补录8101.lean#L26) · [第 26 条 · 禁止行为](条文补录001.lean#L152) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 29 条 · 义务](行为规范001.lean#L203) · [第 30 条 · 加强工作](条文补录1701.lean#L90) · [第 31 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 32 条 · 罚款区间](数值规则.lean#L55) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 35 条 · 另有规定援引核对](条文补录8001.lean#L146) · [第 36 条 · 参照执行与事项核对](条文补录8501.lean#L11) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 38 条 · 施行日](条文补录001.lean#L173) |
-| [张掖市城市道路交通管理条例](原文/张掖市城市道路交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a040f9456e5691) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 机构身份与职责记录](条文补录14802.lean#L10) · [第 5 条 · 并列两项任务](条文补录1101.lean#L117) · [第 6 条 · 推进职责核对](条文补录2801.lean#L52) · [第 8 条 · 加强工作](条文补录1701.lean#L103) · [第 9 条 · 编制文件](条文补录1601.lean#L90) · [第 10 条 · 并列两项任务](条文补录1101.lean#L130) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 12 条 · 禁止](行为规范001.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L119) · [第 14 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 15 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 16 条 · 及时办理](条文补录1201.lean#L117) · [第 17 条 · 明示主体的整句选择办理](条文补录14901.lean#L28) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 19 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 21 条 · 义务](行为规范001.lean#L16) · [第 22 条 · 分项义务](条文补录301.lean#L14) · [第 23 条 · 分项义务](条文补录301.lean#L33) · [第 25 条 · 并列义务](条文补录401.lean#L132) · [第 26 条 · 主体许可行为](条文补录901.lean#L12) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 28 条 · 义务](行为规范001.lean#L20) · [第 29 条 · 条件禁止](条文补录401.lean#L145) · [第 30 条 · 年满周岁](条文补录101.lean#L63) · [第 31 条 · 组织活动](条文补录1701.lean#L116) · [第 32 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 33 条 · 可选办理方式](条文补录3101.lean#L12) · [第 34 条 · 可选办理方式](条文补录3101.lean#L26) · [第 36 条 · 加强工作](条文补录1701.lean#L129) · [第 37 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 38 条 · 制定编制主体](条文补录2201.lean#L38) · [第 39 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 40 条 · 鼓励事项](条文补录1501.lean#L12) · [第 41 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 43 条 · 分项义务](条文补录301.lean#L55) · [第 45 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 46 条 · 并列两项任务](条文补录1101.lean#L143) · [第 47 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 50 条 · 并列四项任务](条文补录1101.lean#L156) · [第 51 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 55 条 · 限期指令核对](条文补录2601.lean#L12) · [第 56 条 · 同版引条前件](条文补录10201.lean#L12) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 60 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 61 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 62 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 66 条 · 法律法规转致](条文补录1001.lean#L117) · [第 67 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 68 条 · 施行日](条文补录14201.lean#L42) |
 | [张掖市大气污染防治条例](原文/张掖市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a040fe9f2d0362) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L76) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L210) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L214) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 9 条 · 并列五项任务](条文补录1101.lean#L169) · [第 10 条 · 层级履行核对](条文补录4701.lean#L28) · [第 11 条 · 层级履行核对](条文补录4701.lean#L43) · [第 12 条 · 普遍禁止](条文补录701.lean#L66) · [第 13 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L218) · [第 15 条 · 并列三项任务](条文补录1101.lean#L182) · [第 16 条 · 并列义务](条文补录401.lean#L158) · [第 17 条 · 义务](行为规范001.lean#L222) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 20 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 23 条 · 义务](行为规范001.lean#L226) · [第 24 条 · 分句条件义务](条文补录601.lean#L53) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 27 条 · 分句条件义务](条文补录601.lean#L79) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 31 条 · 条件禁止](条文补录401.lean#L171) · [第 32 条 · 分句条件义务](条文补录601.lean#L92) · [第 33 条 · 义务](行为规范001.lean#L230) · [第 34 条 · 普遍禁止](条文补录701.lean#L79) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 36 条 · 及时办理](条文补录1201.lean#L130) · [第 37 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 38 条 · 明示途径核对](条文补录2701.lean#L90) · [第 39 条 · 数量下限](条文补录101.lean#L78) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 42 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 43 条 · 义务](行为规范001.lean#L234) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 45 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 46 条 · 健全或完善事项](条文补录1601.lean#L142) · [第 47 条 · 公示公开要求](条文补录2401.lean#L24) · [第 48 条 · 条件义务](条文补录401.lean#L184) · [第 49 条 · 分句条件义务](条文补录601.lean#L118) · [第 50 条 · 义务](行为规范001.lean#L238) · [第 51 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 52 条 · 条件禁止](条文补录401.lean#L197) · [第 53 条 · 倍数罚款](条文补录101.lean#L90) · [第 54 条 · 倍数罚款](条文补录101.lean#L106) · [第 55 条 · 罚款区间](条文补录001.lean#L186) · [第 56 条 · 任一情形](条文补录001.lean#L202) · [第 57 条 · 罚款区间](条文补录001.lean#L217) · [第 58 条 · 罚款区间](条文补录001.lean#L232) · [第 59 条 · 倍数罚款](条文补录101.lean#L120) · [第 60 条 · 处罚条件及认定核对](条文补录13701.lean#L65) · [第 61 条 · 罚款区间](条文补录001.lean#L245) · [第 62 条 · 罚款区间](数值规则.lean#L68) · [第 63 条 · 罚款区间](条文补录001.lean#L258) · [第 64 条 · 罚款区间](条文补录001.lean#L276) · [第 65 条 · 罚款区间](条文补录001.lean#L290) · [第 66 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 68 条 · 责任转致核对](条文补录3301.lean#L12) · [第 69 条 · 施行日](条文补录14201.lean#L56) |
-| [张掖市社会信用体系建设促进条例](原文/张掖市社会信用体系建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04106003b03ca) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域及另有规定](条文补录301.lean#L109) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 6 条 · 加强工作](条文补录1701.lean#L142) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 9 条 · 义务](行为规范001.lean#L245) · [第 10 条 · 义务](行为规范001.lean#L249) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 12 条 · 并列两项任务](条文补录1101.lean#L234) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 16 条 · 并列两项任务](条文补录1101.lean#L247) · [第 17 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 19 条 · 加强工作](条文补录1701.lean#L155) · [第 20 条 · 加强工作](条文补录1701.lean#L168) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L181) · [第 22 条 · 并列三项任务](条文补录1101.lean#L260) · [第 23 条 · 办理程度核对](条文补录2501.lean#L91) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 25 条 · 义务](行为规范001.lean#L253) · [第 26 条 · 义务](行为规范001.lean#L257) · [第 27 条 · 义务](行为规范001.lean#L261) · [第 28 条 · 义务](行为规范001.lean#L265) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 30 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 31 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 32 条 · 征求职责核对](条文补录2801.lean#L104) · [第 33 条 · 义务](行为规范001.lean#L269) · [第 34 条 · 可选办理方式](条文补录3101.lean#L40) · [第 36 条 · 义务](行为规范001.lean#L273) · [第 37 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 38 条 · 清单许可适用](条文补录2001.lean#L13) · [第 39 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 40 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 41 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 42 条 · 清单义务适用](条文补录2001.lean#L27) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 44 条 · 适用语境与行使权利](条文补录13801.lean#L79) · [第 45 条 · 并列义务](条文补录401.lean#L210) · [第 46 条 · 期限余量](数值规则.lean#L94) · [第 47 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 48 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 49 条 · 可选行为记录](条文补录9901.lean#L12) · [第 50 条 · 会同办理](条文补录1201.lean#L156) · [第 51 条 · 两项禁止](条文补录601.lean#L144) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 55 条 · 另有规定援引核对](条文补录8001.lean#L176) · [第 56 条 · 施行日](条文补录14201.lean#L84) |

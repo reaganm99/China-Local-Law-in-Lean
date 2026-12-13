@@ -2,7 +2,7 @@
 
 [返回陕西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 14 件合计 **475 条**，0 件条数待核。已开始 14 件，含 437 条规则和 14 条施行日。
+候选 **14 件**。其中 14 件合计 **475 条**，0 件条数待核。已开始 14 件，含 457 条规则和 14 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -84,6 +84,102 @@ example : isEncouragedLogisticsBase true true false true = false := by decide
 
 </details>
 
+### [铜川市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0194e49809b73d66)
+
+索引公布日 2024-12-31，施行日 2025-05-01。
+
+> 第九条　犬只收容留检场所应当建立、健全犬只防疫、鼓励领养及无害化处理等管理制度；不得从事犬只繁殖、非法营利活动；对收容的犬只，能够查明的，应当及时通知养犬人在十五日内认领，未认领的，视为遗弃犬；无人领养的无主犬，由犬只收容留检场所处理。
+
+[第 9 条 · 可查明养犬人的收容犬认领 · 查看 Lean 形式化](铜川市养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 可查明养犬人的收容犬认领。可查明养犬人且通知后的十五日认领期限已经届满，仍未认领的收容犬视为遗弃犬。 -/
+def deemedAbandoned (ownerIdentified notified claimed : Bool) (elapsedDays : Nat) : Bool :=
+  ownerIdentified && notified && !claimed && decide (15 ≤ elapsedDays)
+
+theorem unclaimedAtDeadlineDeemedAbandoned : deemedAbandoned true true false 15 = true := by decide
+
+example : deemedAbandoned true true false 16 = true := by decide
+example : deemedAbandoned true true false 14 = false := by decide
+example : deemedAbandoned true true true 16 = false := by decide
+```
+
+</details>
+
+> 第十三条　养犬人、犬只经营机构、动物诊疗机构和犬只收容留检场所等单位和个人，发现犬只染疫或者疑似染疫的，应当立即向农业农村部门或者动物疫病预防控制机构报告，并迅速采取隔离等控制措施，防止疫情传播。
+
+[第 13 条 · 发现染疫或疑似染疫时的报告程序 · 查看 Lean 形式化](铜川市养犬管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 发现染疫或疑似染疫时的报告程序。发现犬只染疫或疑似染疫时，应立即向农业农村部门或动物疫病预防控制机构报告。 -/
+def satisfiesReportDuty (known suspected immediate agriculture animalDiseaseControl : Bool) : Bool :=
+  !(known || suspected) || (immediate && (agriculture || animalDiseaseControl))
+
+theorem suspectedCasePromptReportToAgriculture :
+    satisfiesReportDuty false true true true false = true := by decide
+
+example : satisfiesReportDuty false true true false true = true := by decide
+example : satisfiesReportDuty false true false true false = false := by decide
+example : satisfiesReportDuty true false true false false = false := by decide
+```
+
+</details>
+
+> 第十四条　从事犬只销售、美容、诊疗等经营活动的，应当遵守下列规定：
+> （一）不得违反规定占用道路、桥梁等公共场所从事犬只经营活动；
+> （二）不得在住宅小区居民用房从事犬只美容、诊疗等经营活动；
+> （三）符合规定的防疫条件，依法建立健全并严格执行管理制度。
+> （四）诊疗从业人员应当具有相应资质；
+> （五）具备良好的排污、隔音设施；
+> （六）不得销售本条例规定的烈性犬、大型犬和未接种狂犬病疫苗的犬只，并建立销售档案；
+> （七）法律、法规的其他规定。
+
+[第 14 条 · 住宅小区居民用房的经营限制 · 查看 Lean 形式化](铜川市养犬管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 住宅小区居民用房的经营限制。犬只美容或诊疗业务在住宅小区居民用房内经营时属于第二项禁止情形。 -/
+def residentialGroomingIsProhibitedRule (residentialUnit grooming treatment : Bool) : Bool :=
+  residentialUnit && (grooming || treatment)
+
+theorem residentialGroomingIsProhibited (a : Bool) : residentialGroomingIsProhibitedRule true true a = true := by
+  simp [residentialGroomingIsProhibitedRule]
+
+example : residentialGroomingIsProhibitedRule true false true = true := by decide
+example : residentialGroomingIsProhibitedRule false true true = false := by decide
+```
+
+</details>
+
+> 第十七条　违反本条例第七条第一款、第八条第三款规定，未定期为犬只进行狂犬病免疫接种或者未依法对死亡犬只进行无害化处理的，由农业农村部门依照《中华人民共和国动物防疫法》、《陕西省实施〈中华人民共和国动物防疫法〉办法》等规定进行处理。
+
+[第 17 条 · 农业农村部门的处理职责 · 查看 Lean 形式化](铜川市养犬管理条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业农村部门的处理职责。未落实本条指明的任一义务，由农业农村部门依法处理。 -/
+def eitherSpecifiedViolationReferredToAgricultureRule (omittedPeriodicDuty omittedDisposalDuty : Bool) : Bool :=
+  omittedPeriodicDuty || omittedDisposalDuty
+
+theorem eitherSpecifiedViolationReferredToAgriculture (a : Bool) : eitherSpecifiedViolationReferredToAgricultureRule a true = true := by
+  simp [eitherSpecifiedViolationReferredToAgricultureRule]
+
+example : eitherSpecifiedViolationReferredToAgricultureRule true false = true := by decide
+example : eitherSpecifiedViolationReferredToAgricultureRule false false = false := by decide
+```
+
+</details>
+
 ### [铜川市地方立法条例](https://flk.npc.gov.cn/detail?id=ff8081819150444501919713659a1a8e)
 
 按索引 2024-08-06 公布版本，2024-08-06 施行。
@@ -111,6 +207,295 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+### [铜川市城市生活饮用水二次供水管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01684f532ed70bde)
+
+索引公布日 2018-08-24，施行日 2018-12-01。
+
+> 第二条　本条例所称城市生活饮用水二次供水（以下简称二次供水），是指通过二次供水设施将城市公共供水储存、加压后提供给用户的供水方式。
+> 本条例所称二次供水设施，是指从城市公共供水管网取水点阀门位置至用户计量水表前设施的总称，包括泵房、水箱（池）、水泵、阀门、电控装置、消毒设备、压力水容器、供水管道等设施。
+
+[第 2 条 · 二次供水方式的定义 · 查看 Lean 形式化](铜川市城市生活饮用水二次供水管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 二次供水方式的定义。公共供水通过设施储存、加压后向用户提供，缺少加压不满足定义。 -/
+def secondarySupplyRequiresPressureRule (publicSupply throughFacilities stored pressurized delivered : Bool) : Bool :=
+  publicSupply && throughFacilities && stored && pressurized && delivered
+
+theorem secondarySupplyRequiresPressure (a b c d : Bool) : secondarySupplyRequiresPressureRule a b c false d = false := by
+  simp [secondarySupplyRequiresPressureRule]
+
+example : secondarySupplyRequiresPressureRule true true true true true = true := by decide
+example : secondarySupplyRequiresPressureRule true true true false true = false := by decide
+```
+
+</details>
+
+> 第九条　二次供水设施的设计方案须经卫生主管部门和供水单位参与技术审查。
+
+[第 9 条 · 技术审查参与方 · 查看 Lean 形式化](铜川市城市生活饮用水二次供水管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 技术审查参与方。卫生主管部门与供水单位均须参与设计方案的技术审查。 -/
+def designReviewRequiresSupplierRule (healthAuthority supplier : Bool) : Bool :=
+  healthAuthority && supplier
+
+theorem designReviewRequiresSupplier (a : Bool) : designReviewRequiresSupplierRule a false = false := by
+  simp [designReviewRequiresSupplierRule]
+
+example : designReviewRequiresSupplierRule true true = true := by decide
+example : designReviewRequiresSupplierRule true false = false := by decide
+```
+
+</details>
+
+> 第十条　二次供水设施的设计、施工，应当执行国家和本省有关规范和标准，并符合下列要求:
+> （一）水表出户、一户一表、计量到户；
+> （二）储水设施的容积、加压设施、管道口径符合与城市公共供水管网连接的条件和管理要求；
+> （三）储水设施应当独立设置，生活饮用水、消防用水不得合用储水设施；
+> （四）储水设施应当密封，防鼠、防尘、防渗漏、耐腐蚀；
+> （五）涉水材料应当符合国家和本省相关质量标准和饮用水卫生标准，不得使用国家和本省明令禁止或淘汰的管材、配件、设备以及其他非环保储水设施；
+> （六）储水设施和泵房周围2米范围内不得有污水管线，10米范围内不得设置化粪池、渗水井和其他有污染的设施，不得堆放有毒、有害、易腐蚀物质；
+> （七）二次供水设施周边应当设置必要的安防设施；
+> （八）法律、法规和规章规定的其他要求。
+
+[第 10 条 · 第一项计量要求 · 查看 Lean 形式化](铜川市城市生活饮用水二次供水管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项计量要求。水表出户、一户一表和计量到户均是第一项的条件。 -/
+def meteringRequiresHouseholdMeasurementRule (outside onePerHousehold householdMeasurement : Bool) : Bool :=
+  outside && onePerHousehold && householdMeasurement
+
+theorem meteringRequiresHouseholdMeasurement (a b : Bool) : meteringRequiresHouseholdMeasurementRule a b false = false := by
+  simp [meteringRequiresHouseholdMeasurementRule]
+
+example : meteringRequiresHouseholdMeasurementRule true true true = true := by decide
+example : meteringRequiresHouseholdMeasurementRule true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　二次供水设施完工后，建设单位应当按照有关技术规范，进行冲洗、试压、消毒等，经具有法定资质的水质检测机构检测合格并出具《水质检测报告》。
+
+[第 11 条 · 完工后的水质检测报告 · 查看 Lean 形式化](铜川市城市生活饮用水二次供水管理条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 完工后的水质检测报告。合格报告须由具备法定资质的检测机构在检测合格后出具。 -/
+def waterReportRequiresQualifiedTesterRule (qualified passed reportIssued : Bool) : Bool :=
+  qualified && passed && reportIssued
+
+theorem waterReportRequiresQualifiedTester (a b : Bool) : waterReportRequiresQualifiedTesterRule false a b = false := by
+  simp [waterReportRequiresQualifiedTesterRule]
+
+example : waterReportRequiresQualifiedTesterRule true true true = true := by decide
+example : waterReportRequiresQualifiedTesterRule false true true = false := by decide
+```
+
+</details>
+
+> 第十四条　二次供水设施运行维护管理单位应当建立健全二次供水设施运行维护管理工作制度、服务规范和安全操作规程，并遵守下列规定：
+> （一）在用水低谷时间蓄水；
+> （二）水泵机组运行噪音不得高于国家规定的环境噪声标准；
+> （三）屋顶水箱及裸露在外的二次供水设施应当按照规范和异常寒冷天气正常供水的要求，采取防污、防腐、防冻措施；
+> （四）及时修复、更新锈蚀、损坏、老化的二次供水设施及部件；
+> （五）落实治安防范责任和突发事件应急管理措施，对二次供水设施实施封闭式管理；
+> （六）建立二次供水设施运行维护管理档案，对运行情况、故障处理、清洗、消毒、检验、更新改造等逐一记录归档。
+
+[第 14 条 · 运行维护档案 · 查看 Lean 形式化](铜川市城市生活饮用水二次供水管理条例.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 运行维护档案。运行情况、故障处理、清洗、消毒、检验、更新改造须逐一记录归档。 -/
+def maintenanceArchiveRequiresInspectionRule (operation faults cleaning disinfection inspection upgrades : Bool) : Bool :=
+  operation && faults && cleaning && disinfection && inspection && upgrades
+
+theorem maintenanceArchiveRequiresInspection (a b c d e : Bool) : maintenanceArchiveRequiresInspectionRule a b c d false e = false := by
+  simp [maintenanceArchiveRequiresInspectionRule]
+
+example : maintenanceArchiveRequiresInspectionRule true true true true true true = true := by decide
+example : maintenanceArchiveRequiresInspectionRule true true true true false true = false := by decide
+```
+
+</details>
+
+> 第十八条　直接从事二次供水设施运行维护、清洗消毒等工作的人员应当经卫生知识培训和健康检查，取得健康合格证明后方可上岗，并每年进行一次健康检查。
+
+[第 18 条 · 直接作业人员的上岗前资格 · 查看 Lean 形式化](铜川市城市生活饮用水二次供水管理条例.lean#L96)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 直接作业人员的上岗前资格。直接作业人员须完成卫生知识培训及健康检查并取得健康合格证明后才可上岗。 -/
+def directWorkRequiresHealthCertificateRule (training examined certificate : Bool) : Bool :=
+  training && examined && certificate
+
+theorem directWorkRequiresHealthCertificate (a b : Bool) : directWorkRequiresHealthCertificateRule a b false = false := by
+  simp [directWorkRequiresHealthCertificateRule]
+
+example : directWorkRequiresHealthCertificateRule true true true = true := by decide
+example : directWorkRequiresHealthCertificateRule true true false = false := by decide
+```
+
+</details>
+
+### [铜川市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176095bb87d3266)
+
+索引公布日 2020-08-11，施行日 2020-08-11。
+
+> 第四条　市、区（县）精神文明建设指导委员会统一领导、统筹推进本区域内的文明行为促进工作，其所属的精神文明建设工作机构负责组织实施、指导协调、督促检查、评估考核等工作。
+
+[第 4 条 · 指导委员会的统筹职责 · 查看 Lean 形式化](铜川市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 指导委员会的统筹职责。市或区县指导委员会对本区域文明行为促进工作负有统一领导和统筹推进职责。 -/
+def districtCommitteeCoordinatesLocalWorkRule (cityCommittee districtOrCountyCommittee withinJurisdiction : Bool) : Bool :=
+  (cityCommittee || districtOrCountyCommittee) && withinJurisdiction
+
+theorem districtCommitteeCoordinatesLocalWork  : districtCommitteeCoordinatesLocalWorkRule false true true = true := by rfl
+
+example : districtCommitteeCoordinatesLocalWorkRule true false true = true := by decide
+example : districtCommitteeCoordinatesLocalWorkRule true false false = false := by decide
+```
+
+</details>
+
+> 第十一条　公民应当自觉维护社区文明，遵守下列规定：
+> 不得乱搭乱建，不得在建筑物的阳台外、窗外、屋顶、楼道等空间吊挂、堆放物品；
+> （二）有序停放车辆，不得占用、堵塞消防通道和车库出入口；
+> （三）在室内进行装修装饰作业、使用电器乐器、健身娱乐等活动时，合理安排时间、采取有效措施，避免干扰他人正常生活；
+> （四）夜间出入楼宇，应当控制声响，降低对他人的影响。
+
+[第 11 条 · 社区停车 · 查看 Lean 形式化](铜川市文明行为促进条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社区停车。有序停放且未占用、堵塞消防通道或车库出入口，才符合停车项要求。 -/
+def garageObstructionViolatesParkingRuleRule (orderly obstructsFireLane obstructsGarageAccess : Bool) : Bool :=
+  orderly && !(obstructsFireLane || obstructsGarageAccess)
+
+theorem garageObstructionViolatesParkingRule (a b : Bool) : garageObstructionViolatesParkingRuleRule a b true = false := by
+  simp [garageObstructionViolatesParkingRuleRule]
+
+example : garageObstructionViolatesParkingRuleRule true false false = true := by decide
+example : garageObstructionViolatesParkingRuleRule true false true = false := by decide
+```
+
+</details>
+
+> 第十八条　公民应当文明饲养宠物，不得干扰他人正常生活，不得虐待、遗弃宠物，依法处理因宠物引起的纠纷。
+> 携带犬只出户应当妥善管理，避免伤害或者影响他人，并遵守下列规范：
+> 由完全民事行为能力人用牵引带牵领；
+> （二）乘坐电梯或者上下楼梯，主动避让他人；
+> （三）即时清理犬只排放的粪便；
+> （四）不得携带宠物犬乘坐公共交通工具或者进入明令禁止宠物入内的场所。
+
+[第 18 条 · 犬只出户的牵领 · 查看 Lean 形式化](铜川市文明行为促进条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 犬只出户的牵领。牵领人须有完全民事行为能力，并须使用牵引带。 -/
+def leashRequiredWhenLeadingDogRule (fullCivilCapacity usesLeash : Bool) : Bool :=
+  fullCivilCapacity && usesLeash
+
+theorem leashRequiredWhenLeadingDog (a : Bool) : leashRequiredWhenLeadingDogRule a false = false := by
+  simp [leashRequiredWhenLeadingDogRule]
+
+example : leashRequiredWhenLeadingDogRule true true = true := by decide
+example : leashRequiredWhenLeadingDogRule false true = false := by decide
+```
+
+</details>
+
+> 第二十条　公民应当文明使用互联网，遵德守法、理性表达，不得攻击谩骂、污蔑、歧视他人，自觉维护良好网络秩序。
+
+[第 20 条 · 互联网文明表达禁止行为 · 查看 Lean 形式化](铜川市文明行为促进条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 互联网文明表达禁止行为。攻击谩骂、污蔑或歧视他人均属于本条禁止行为。 -/
+def defamationFallsUnderOnlineProhibitionRule (online abuse defamation discrimination : Bool) : Bool :=
+  online && (abuse || defamation || discrimination)
+
+theorem defamationFallsUnderOnlineProhibition (a b : Bool) : defamationFallsUnderOnlineProhibitionRule true a true b = true := by
+  simp [defamationFallsUnderOnlineProhibitionRule]
+
+example : defamationFallsUnderOnlineProhibitionRule true false false true = true := by decide
+example : defamationFallsUnderOnlineProhibitionRule true false false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　倡导下列文明生活方式：
+> 文明用餐，实行分餐制、使用公勺公筷，不浪费食物，不酗酒；
+> （二）健康生活，锻炼身体、讲究卫生；
+> （三）绿色出行，优先乘坐、使用公共交通工具；
+> （四）节约水、电、气、油等公共资源；
+> （五）分类投放生活垃圾；
+> （六）文明、节俭办理喜庆或者丧葬祭扫事宜，减少对他人正常生活的干扰；
+> （七）培养日常阅读习惯。
+
+[第 21 条 · 绿色出行倡导 · 查看 Lean 形式化](铜川市文明行为促进条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 绿色出行倡导。优先乘坐或使用公共交通工具属于本条倡导的绿色出行方式。 -/
+def priorityPublicTransitIsEncouragedRule (prioritizesTransit ridesTransit usesTransit : Bool) : Bool :=
+  prioritizesTransit && (ridesTransit || usesTransit)
+
+theorem priorityPublicTransitIsEncouraged  : priorityPublicTransitIsEncouragedRule true false true = true := by rfl
+
+example : priorityPublicTransitIsEncouragedRule true true false = true := by decide
+example : priorityPublicTransitIsEncouragedRule false true true = false := by decide
+```
+
+</details>
+
+> 第三十九条　违反本条例规定应当受到行政罚款处罚的，违法行为人通过自愿参加与文明行为促进工作相关的社会服务等方式，主动消除或者减轻违法行为危害后果的，行政执法部门可以依法从轻或者减轻罚款处罚。
+
+[第 39 条 · 罚款裁量 · 查看 Lean 形式化](铜川市文明行为促进条例.lean#L95)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 罚款裁量。应受行政罚款处罚且违法行为人以规定方式主动消除或减轻危害后果时，行政执法部门可以依法从轻或减轻罚款。 -/
+def mitigationRequiresActiveRemediationRule (fineApplicable throughRelevantMeans eliminated reduced : Bool) : Bool :=
+  fineApplicable && throughRelevantMeans && (eliminated || reduced)
+
+theorem mitigationRequiresActiveRemediation (a b : Bool) : mitigationRequiresActiveRemediationRule a b false false = false := by
+  simp [mitigationRequiresActiveRemediationRule]
+
+example : mitigationRequiresActiveRemediationRule true true false true = true := by decide
+example : mitigationRequiresActiveRemediationRule true true false false = false := by decide
 ```
 
 </details>
@@ -360,6 +745,96 @@ example : usesCentralizedApprovalService true false = false := by decide
 
 </details>
 
+### [铜川市生活垃圾分类管理条例](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fd656d4923479)
+
+索引公布日 2026-08-03，施行日 2026-08-15。
+
+> 第三条　本条例所称生活垃圾，是指在日常生活中或者为日常生活提供服务的活动中产生的固体废物，以及法律法规规定视为生活垃圾的固体废物。
+
+[第 3 条 · 生活垃圾的认定 · 查看 Lean 形式化](铜川市生活垃圾分类管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 生活垃圾的认定。固体废物由日常生活或其服务活动产生，或者依法视为生活垃圾，即可归入生活垃圾。 -/
+def statutoryDesignationSufficesForSolidWasteRule (solid daily service designated : Bool) : Bool :=
+  solid && (daily || service || designated)
+
+theorem statutoryDesignationSufficesForSolidWaste  : statutoryDesignationSufficesForSolidWasteRule true false false true = true := by rfl
+
+example : statutoryDesignationSufficesForSolidWasteRule true false true false = true := by decide
+example : statutoryDesignationSufficesForSolidWasteRule false true true true = false := by decide
+```
+
+</details>
+
+> 第四条　生活垃圾分为以下四类：
+> （一）可回收物，指适宜回收利用的生活垃圾，包括纸类、塑料、金属、玻璃、织物等；
+> （二）有害垃圾，指对人体健康或者自然环境造成直接或者潜在危害的生活垃圾，包括废电池、消毒剂、过期药品、废荧光灯管、水银体温计等；
+> （三）厨余垃圾，指易腐烂的、含有机质的生活垃圾，分为家庭厨余垃圾、餐厨垃圾和其他厨余垃圾，包括剩菜剩饭、菜帮菜叶、瓜皮果核、食物残渣等；
+> （四）其他垃圾，指除可回收物、有害垃圾、厨余垃圾外的生活垃圾。
+
+[第 4 条 · 其他垃圾的排除条件 · 查看 Lean 形式化](铜川市生活垃圾分类管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他垃圾的排除条件。属于生活垃圾且可回收、有害和厨余三类均不适用时，归入其他垃圾。 -/
+def recyclableWasteExcludedFromOtherRule (domestic recyclable harmful kitchen : Bool) : Bool :=
+  domestic && !(recyclable || harmful || kitchen)
+
+theorem recyclableWasteExcludedFromOther (a b c : Bool) : recyclableWasteExcludedFromOtherRule a true b c = false := by
+  simp [recyclableWasteExcludedFromOtherRule]
+
+example : recyclableWasteExcludedFromOtherRule true false false false = true := by decide
+example : recyclableWasteExcludedFromOtherRule true true false false = false := by decide
+```
+
+</details>
+
+> 第四十六条　政府鼓励、支持生活垃圾分类新技术、新工艺、新材料、新装备的研发利用，推进运用信息网络等科技手段提高生活垃圾分类管理智能化水平。
+
+[第 46 条 · 政府鼓励支持的研发和利用 · 查看 Lean 形式化](铜川市生活垃圾分类管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府鼓励支持的研发和利用。符合生活垃圾分类用途且属于列举的新技术、新工艺、新材料或新装备的研发利用属于鼓励支持范围。 -/
+def newEquipmentDevelopmentInSupportScopeRule (forClassification newTechnology newProcess newMaterial newEquipment developmentOrUse : Bool) : Bool :=
+  forClassification && (newTechnology || newProcess || newMaterial || newEquipment) && developmentOrUse
+
+theorem newEquipmentDevelopmentInSupportScope  : newEquipmentDevelopmentInSupportScopeRule true false false false true true = true := by rfl
+
+example : newEquipmentDevelopmentInSupportScopeRule true false true false false true = true := by decide
+example : newEquipmentDevelopmentInSupportScopeRule false false true false false true = false := by decide
+```
+
+</details>
+
+> 第五十六条　经国务院或者省级人民政府批准设立的各类开发区依照市人民政府授权，在本区域内履行生活垃圾分类管理职责。
+
+[第 56 条 · 开发区履职权限 · 查看 Lean 形式化](铜川市生活垃圾分类管理条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发区履职权限。国务院或省级人民政府批准设立的开发区，经市人民政府授权在本区域履职。 -/
+def zoneDutiesRequireCityAuthorizationRule (stateCouncil provincial cityAuthorization inZone : Bool) : Bool :=
+  (stateCouncil || provincial) && cityAuthorization && inZone
+
+theorem zoneDutiesRequireCityAuthorization (a b c : Bool) : zoneDutiesRequireCityAuthorizationRule a b false c = false := by
+  simp [zoneDutiesRequireCityAuthorizationRule]
+
+example : zoneDutiesRequireCityAuthorizationRule false true true true = true := by decide
+example : zoneDutiesRequireCityAuthorizationRule true false true false = false := by decide
+```
+
+</details>
+
 ### [铜川市野生鸟类保护规定](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a28e6bb120221)
 
 索引公布日 2025-09-29，施行日 2025-09-29。
@@ -545,16 +1020,16 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [铜川市中医药发展促进条例](原文/铜川市中医药发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c9e4e41390d15) | 16 | [1](铜川市中医药发展促进条例.lean#L11) · [第 2 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L16) · [第 6 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [7](铜川市中医药发展促进条例.lean#L24) · [8](铜川市中医药发展促进条例.lean#L40) · [第 9 条 · 并列两项任务](条文补录1101.lean#L13) · [第 10 条 · 义务](行为规范001.lean#L20) · [第 11 条 · 义务](行为规范001.lean#L24) · [第 12 条 · 义务](行为规范001.lean#L28) · [第 13 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 14 条 · 支持事项](条文补录1501.lean#L12) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 16 条 · 施行日](条文补录001.lean#L14) |
+| [铜川市养犬管理条例](原文/铜川市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0194e49809b73d66) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 3 条 · 周期办理](条文补录1201.lean#L13) · [第 4 条 · 分项义务](条文补录301.lean#L62) · [第 5 条 · 明示途径核对](条文补录2701.lean#L12) · [第 6 条 · 直接禁止行为](条文补录14805.lean#L13) · [第 7 条 · 日数余量](条文补录001.lean#L27) · [第 8 条 · 期限余量](数值规则.lean#L11) · [9](铜川市养犬管理条例.lean#L11) · [第 10 条 · 分项义务](条文补录301.lean#L85) · [第 11 条 · 完整前件与应办分支](条文补录14801.lean#L11) · [第 12 条 · 分项义务](条文补录301.lean#L106) · [13](铜川市养犬管理条例.lean#L25) · [14](铜川市养犬管理条例.lean#L40) · [第 15 条 · 任一情形](条文补录001.lean#L42) · [第 16 条 · 罚款区间](条文补录001.lean#L65) · [17](铜川市养犬管理条例.lean#L61) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 19 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 20 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 21 条 · 施行日](条文补录001.lean#L81) |
 | [铜川市地方立法条例](原文/铜川市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150444501919713659a1a8e) | 83 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 并列两项任务](条文补录1101.lean#L26) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 7 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 9 条 · 可选决策程序](条文补录3101.lean#L12) · [第 10 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 12 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 13 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 14 条 · 派员职责核对](条文补录2801.lean#L13) · [第 15 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 17 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 18 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 20 条 · 过半数](条文补录101.lean#L13) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 22 条 · 条件义务](条文补录401.lean#L15) · [第 23 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 24 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 25 条 · 可选行为记录](条文补录9901.lean#L12) · [第 26 条 · 派员职责核对](条文补录2801.lean#L26) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 28 条 · 条件义务](条文补录401.lean#L28) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 30 条 · 阶段义务](条文补录501.lean#L15) · [第 31 条 · 条件履责分支核对](条文补录3701.lean#L12) · [32](铜川市地方立法条例.lean#L13) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 34 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 35 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 36 条 · 过半数](条文补录101.lean#L26) · [第 37 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 38 条 · 可选办理方式](条文补录3101.lean#L82) · [第 39 条 · 条件义务](条文补录401.lean#L41) · [第 40 条 · 及时办理](条文补录1201.lean#L26) · [第 41 条 · 及时办理](条文补录1201.lean#L39) · [第 42 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 43 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 44 条 · 主体许可行为](条文补录901.lean#L12) · [第 45 条 · 决定审批主体](条文补录2201.lean#L12) · [第 46 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 47 条 · 过半数](条文补录101.lean#L41) · [第 48 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 49 条 · 制定编制主体](条文补录2201.lean#L25) · [第 50 条 · 决定审批主体](条文补录2201.lean#L38) · [第 51 条 · 义务](行为规范001.lean#L35) · [第 52 条 · 衔接关系核对](条文补录2701.lean#L25) · [第 53 条 · 阶段义务](条文补录501.lean#L28) · [第 54 条 · 清单义务适用](条文补录2001.lean#L13) · [第 55 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 56 条 · 未通过议案重新提出](条文补录18601.lean#L26) · [第 57 条 · 数量下限](条文补录101.lean#L54) · [第 58 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 59 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 60 条 · 条件义务](条文补录401.lean#L54) · [第 61 条 · 义务](行为规范001.lean#L39) · [第 62 条 · 阶段义务](条文补录501.lean#L41) · [第 63 条 · 义务](行为规范001.lean#L43) · [第 64 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 65 条 · 义务](行为规范001.lean#L47) · [第 66 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 67 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 71 条 · 当时授权分支核对](条文补录3701.lean#L26) · [第 72 条 · 过半数](条文补录101.lean#L66) · [第 73 条 · 主体权利行使](条文补录901.lean#L25) · [第 74 条 · 任一情形](条文补录001.lean#L94) · [第 75 条 · 日数余量](条文补录001.lean#L112) · [第 76 条 · 日数余量](条文补录001.lean#L125) · [第 77 条 · 前件和对应事项之同时办理](条文补录19501.lean#L8) · [第 78 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 79 条 · 条件许可行为](条文补录901.lean#L38) · [第 80 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 81 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 82 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 83 条 · 施行日](条文补录14201.lean#L14) |
+| [铜川市城市生活饮用水二次供水管理条例](原文/铜川市城市生活饮用水二次供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01684f532ed70bde) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](铜川市城市生活饮用水二次供水管理条例.lean#L11) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 鼓励事项](条文补录1501.lean#L26) · [第 6 条 · 社会公开](条文补录1201.lean#L52) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 8 条 · 条件义务](条文补录401.lean#L67) · [9](铜川市城市生活饮用水二次供水管理条例.lean#L26) · [10](铜川市城市生活饮用水二次供水管理条例.lean#L40) · [11](铜川市城市生活饮用水二次供水管理条例.lean#L62) · [第 12 条 · 条件禁止](条文补录401.lean#L80) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L13) · [14](铜川市城市生活饮用水二次供水管理条例.lean#L76) · [第 15 条 · 义务](行为规范001.lean#L54) · [第 16 条 · 禁止行为与对象同案核对](条文补录7601.lean#L28) · [第 17 条 · 标准规范核对](条文补录1401.lean#L13) · [18](铜川市城市生活饮用水二次供水管理条例.lean#L96) · [第 19 条 · 义务](行为规范001.lean#L58) · [第 20 条 · 工作日数余量](条文补录001.lean#L138) · [第 21 条 · 并列义务](条文补录401.lean#L93) · [第 22 条 · 条件义务](条文补录401.lean#L106) · [第 23 条 · 义务](行为规范001.lean#L62) · [第 24 条 · 罚款区间](条文补录001.lean#L152) · [第 25 条 · 罚款区间](条文补录001.lean#L165) · [第 26 条 · 罚款区间](数值规则.lean#L26) · [第 27 条 · 罚款区间](条文补录001.lean#L179) · [第 28 条 · 罚款区间](条文补录001.lean#L192) · [第 29 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 30 条 · 法律法规转致](条文补录1001.lean#L39) · [第 31 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 32 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 33 条 · 施行日](条文补录001.lean#L206) |
+| [铜川市文明行为促进条例](原文/铜川市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176095bb87d3266) | 42 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L143) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [4](铜川市文明行为促进条例.lean#L11) · [第 5 条 · 村居委员会职责](条文补录701.lean#L27) · [第 6 条 · 义务](行为规范001.lean#L92) · [第 7 条 · 义务](行为规范001.lean#L96) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L12) · [第 10 条 · 两项禁止](条文补录601.lean#L14) · [11](铜川市文明行为促进条例.lean#L24) · [第 12 条 · 规定要求核对](条文补录1401.lean#L26) · [第 13 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L100) · [第 15 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 16 条 · 义务](行为规范001.lean#L104) · [第 17 条 · 加强工作](条文补录1701.lean#L12) · [18](铜川市文明行为促进条例.lean#L42) · [第 19 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [20](铜川市文明行为促进条例.lean#L61) · [21](铜川市文明行为促进条例.lean#L75) · [第 22 条 · 按项核对政策支持](条文补录9301.lean#L29) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 25 条 · 鼓励事项](条文补录1501.lean#L54) · [第 26 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 28 条 · 鼓励事项](条文补录1501.lean#L82) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 30 条 · 鼓励事项](条文补录1501.lean#L96) · [第 31 条 · 村居委员会职责](条文补录701.lean#L40) · [第 32 条 · 工作措施与目标分列核对](条文补录14804.lean#L12) · [第 33 条 · 义务](行为规范001.lean#L108) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 35 条 · 条件许可行为](条文补录901.lean#L64) · [第 36 条 · 主体许可行为](条文补录901.lean#L77) · [第 37 条 · 任一情形](条文补录001.lean#L263) · [第 38 条 · 罚款区间](数值规则.lean#L52) · [39](铜川市文明行为促进条例.lean#L95) · [第 40 条 · 法律法规转致](条文补录1001.lean#L52) · [第 41 条 · 处分对象及认定核对](条文补录14802.lean#L29) · [第 42 条 · 施行日](条文补录14201.lean#L45) |
 | [铜川市河道管理条例](原文/铜川市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019348e3feb67dab) | 42 | [1](铜川市河道管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L159) · [3](铜川市河道管理条例.lean#L24) · [第 4 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 5 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 6 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [8](铜川市河道管理条例.lean#L38) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 11 条 · 制定编制主体](条文补录2201.lean#L51) · [第 12 条 · 条件禁止](条文补录401.lean#L132) · [第 13 条 · 分句条件义务](条文补录601.lean#L27) · [第 14 条 · 并列两项任务](条文补录1101.lean#L52) · [第 15 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [16](铜川市河道管理条例.lean#L51) · [17](铜川市河道管理条例.lean#L72) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 19 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L12) · [20](铜川市河道管理条例.lean#L89) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L52) · [22](铜川市河道管理条例.lean#L107) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 24 条 · 组织实施主体](条文补录2201.lean#L64) · [第 25 条 · 条件义务](条文补录401.lean#L145) · [第 26 条 · 周期办理](条文补录1201.lean#L78) · [第 27 条 · 义务](行为规范001.lean#L115) · [第 28 条 · 并列两项任务](条文补录1101.lean#L65) · [29](铜川市河道管理条例.lean#L120) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 31 条 · 罚款区间](条文补录001.lean#L278) · [32](铜川市河道管理条例.lean#L136) · [第 33 条 · 罚款区间](数值规则.lean#L65) · [第 34 条 · 罚款区间](条文补录001.lean#L294) · [第 35 条 · 罚款区间](条文补录001.lean#L307) · [第 36 条 · 法律法规转致](条文补录1001.lean#L65) · [第 37 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 38 条 · 条件许可行为](条文补录901.lean#L90) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L78) · [40](铜川市河道管理条例.lean#L149) · [41](铜川市河道管理条例.lean#L162) · [第 42 条 · 施行日](条文补录14201.lean#L62) |
+| [铜川市生活垃圾分类管理条例](原文/铜川市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fd656d4923479) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L191) · [3](铜川市生活垃圾分类管理条例.lean#L11) · [4](铜川市生活垃圾分类管理条例.lean#L24) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 6 条 · 并列三项任务](条文补录1101.lean#L91) · [第 7 条 · 直接负责事项](条文补录801.lean#L71) · [第 8 条 · 决定审批主体](条文补录2201.lean#L77) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 10 条 · 并列两项任务](条文补录1101.lean#L104) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 12 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L78) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 17 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 18 条 · 标准规范核对](条文补录1401.lean#L39) · [第 19 条 · 条件义务](条文补录401.lean#L158) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 22 条 · 并列三项任务](条文补录1101.lean#L117) · [第 23 条 · 并列两项任务](条文补录1101.lean#L130) · [第 24 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 25 条 · 标准规范核对](条文补录1401.lean#L52) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 27 条 · 加强工作](条文补录1701.lean#L25) · [第 28 条 · 组织活动](条文补录1701.lean#L38) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 30 条 · 政策表述与方式](条文补录1901.lean#L97) · [第 31 条 · 义务](行为规范001.lean#L137) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 33 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 34 条 · 义务](行为规范001.lean#L141) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 37 条 · 明示途径核对](条文补录2701.lean#L90) · [第 38 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 39 条 · 条件许可行为](条文补录901.lean#L103) · [第 40 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 41 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 42 条 · 条件许可行为](条文补录901.lean#L116) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 44 条 · 义务](行为规范001.lean#L145) · [第 45 条 · 加强工作](条文补录1701.lean#L51) · [46](铜川市生活垃圾分类管理条例.lean#L42) · [第 47 条 · 鼓励事项](条文补录1501.lean#L110) · [第 48 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 49 条 · 分句条件义务](条文补录601.lean#L66) · [第 50 条 · 义务](行为规范001.lean#L149) · [第 51 条 · 罚款区间](条文补录001.lean#L334) · [第 52 条 · 罚款区间](数值规则.lean#L94) · [第 53 条 · 责令事项核对](条文补录2601.lean#L12) · [第 54 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 55 条 · 处分对象及认定核对](条文补录13701.lean#L11) · [56](铜川市生活垃圾分类管理条例.lean#L55) · [第 57 条 · 施行日](条文补录14201.lean#L76) |
 | [铜川市野生鸟类保护规定](原文/铜川市野生鸟类保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a28e6bb120221) | 10 | [1](铜川市野生鸟类保护规定.lean#L11) · [2](铜川市野生鸟类保护规定.lean#L24) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 5 条 · 机构身份与可选事项记录](条文补录13401.lean#L28) · [第 6 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 7 条 · 分项禁止](条文补录301.lean#L39) · [8](铜川市野生鸟类保护规定.lean#L37) · [9](铜川市野生鸟类保护规定.lean#L50) · [第 10 条 · 施行日](条文补录14201.lean#L90) |
 | [铜川市陕甘边根据地照金革命旧址保护条例](原文/铜川市陕甘边根据地照金革命旧址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b2e8d017f7a12035d5ec9) | 41 | [1](铜川市陕甘边根据地照金革命旧址保护条例.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [3](铜川市陕甘边根据地照金革命旧址保护条例.lean#L24) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 7 条 · 义务](行为规范001.lean#L167) · [第 8 条 · 直接负责事项](条文补录801.lean#L101) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 10 条 · 表彰奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 组织及个人监督权核对](条文补录4001.lean#L26) · [第 12 条 · 义务](行为规范001.lean#L171) · [第 13 条 · 普遍禁止](条文补录701.lean#L66) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 15 条 · 并列两项任务](条文补录1101.lean#L169) · [第 16 条 · 明确事项核对](条文补录3001.lean#L12) · [第 17 条 · 分项义务](条文补录301.lean#L285) · [第 18 条 · 适用语境与选择办理](条文补录13801.lean#L79) · [第 19 条 · 条件义务](条文补录401.lean#L171) · [第 20 条 · 禁止行为](条文补录001.lean#L362) · [第 21 条 · 并列依据核对](条文补录2301.lean#L26) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 23 条 · 禁止行为与对象同案核对](条文补录7601.lean#L76) · [第 24 条 · 办理管理主体](条文补录2201.lean#L90) · [第 25 条 · 办理管理主体](条文补录2201.lean#L103) · [第 26 条 · 阶段义务](条文补录501.lean#L106) · [第 27 条 · 分项义务](条文补录301.lean#L307) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 31 条 · 罚款上限](条文补录101.lean#L79) · [第 32 条 · 罚款区间](条文补录001.lean#L383) · [第 33 条 · 罚款区间](数值规则.lean#L109) · [第 34 条 · 罚款区间](条文补录001.lean#L398) · [第 35 条 · 罚款区间](条文补录001.lean#L411) · [第 36 条 · 罚款区间](条文补录001.lean#L424) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 38 条 · 法律法规转致](条文补录1001.lean#L117) · [39](铜川市陕甘边根据地照金革命旧址保护条例.lean#L42) · [第 40 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 41 条 · 施行日](条文补录14201.lean#L107) |
-| [铜川市养犬管理条例](原文/铜川市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0194e49809b73d66) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 3 条 · 周期办理](条文补录1201.lean#L13) · [第 4 条 · 分项义务](条文补录301.lean#L62) · [第 5 条 · 明示途径核对](条文补录2701.lean#L12) · [第 6 条 · 直接禁止行为](条文补录14805.lean#L13) · [第 7 条 · 日数余量](条文补录001.lean#L27) · [第 8 条 · 期限余量](数值规则.lean#L11) · [第 10 条 · 分项义务](条文补录301.lean#L85) · [第 11 条 · 完整前件与应办分支](条文补录14801.lean#L11) · [第 12 条 · 分项义务](条文补录301.lean#L106) · [第 15 条 · 任一情形](条文补录001.lean#L42) · [第 16 条 · 罚款区间](条文补录001.lean#L65) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 19 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 20 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 21 条 · 施行日](条文补录001.lean#L81) |
-| [铜川市城市生活饮用水二次供水管理条例](原文/铜川市城市生活饮用水二次供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01684f532ed70bde) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 鼓励事项](条文补录1501.lean#L26) · [第 6 条 · 社会公开](条文补录1201.lean#L52) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 8 条 · 条件义务](条文补录401.lean#L67) · [第 12 条 · 条件禁止](条文补录401.lean#L80) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 15 条 · 义务](行为规范001.lean#L54) · [第 16 条 · 禁止行为与对象同案核对](条文补录7601.lean#L28) · [第 17 条 · 标准规范核对](条文补录1401.lean#L13) · [第 19 条 · 义务](行为规范001.lean#L58) · [第 20 条 · 工作日数余量](条文补录001.lean#L138) · [第 21 条 · 并列义务](条文补录401.lean#L93) · [第 22 条 · 条件义务](条文补录401.lean#L106) · [第 23 条 · 义务](行为规范001.lean#L62) · [第 24 条 · 罚款区间](条文补录001.lean#L152) · [第 25 条 · 罚款区间](条文补录001.lean#L165) · [第 26 条 · 罚款区间](数值规则.lean#L26) · [第 27 条 · 罚款区间](条文补录001.lean#L179) · [第 28 条 · 罚款区间](条文补录001.lean#L192) · [第 29 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 30 条 · 法律法规转致](条文补录1001.lean#L39) · [第 31 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 32 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 33 条 · 施行日](条文补录001.lean#L206) |
 | [铜川市大气污染防治条例](原文/铜川市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd656c2a13830) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L127) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 5 条 · 公示公开要求](条文补录2401.lean#L11) · [第 6 条 · 及时办理](条文补录1201.lean#L65) · [第 7 条 · 义务](行为规范001.lean#L69) · [第 8 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 9 条 · 指定事件之后的办理记录](条文补录14803.lean#L10) · [第 10 条 · 并列义务](条文补录401.lean#L119) · [第 11 条 · 并列两项任务](条文补录1101.lean#L39) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 16 条 · 主体许可行为](条文补录901.lean#L51) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L73) · [第 19 条 · 并列行为核对](条文补录2301.lean#L12) · [第 20 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 21 条 · 义务](行为规范001.lean#L77) · [第 22 条 · 义务](行为规范001.lean#L81) · [第 23 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 25 条 · 阶段义务](条文补录501.lean#L54) · [第 26 条 · 义务](行为规范001.lean#L85) · [第 27 条 · 罚款区间](数值规则.lean#L39) · [第 28 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 29 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 30 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 31 条 · 罚款区间](条文补录001.lean#L219) · [第 32 条 · 罚款区间](条文补录001.lean#L237) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 34 条 · 罚款区间](条文补录001.lean#L250) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 36 条 · 责任转致核对](条文补录3301.lean#L26) · [第 37 条 · 施行日](条文补录14201.lean#L31) |
-| [铜川市文明行为促进条例](原文/铜川市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176095bb87d3266) | 42 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L143) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 村居委员会职责](条文补录701.lean#L27) · [第 6 条 · 义务](行为规范001.lean#L92) · [第 7 条 · 义务](行为规范001.lean#L96) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L12) · [第 10 条 · 两项禁止](条文补录601.lean#L14) · [第 12 条 · 规定要求核对](条文补录1401.lean#L26) · [第 13 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L100) · [第 15 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 16 条 · 义务](行为规范001.lean#L104) · [第 17 条 · 加强工作](条文补录1701.lean#L12) · [第 19 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 22 条 · 按项核对政策支持](条文补录9301.lean#L29) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 25 条 · 鼓励事项](条文补录1501.lean#L54) · [第 26 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 28 条 · 鼓励事项](条文补录1501.lean#L82) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 30 条 · 鼓励事项](条文补录1501.lean#L96) · [第 31 条 · 村居委员会职责](条文补录701.lean#L40) · [第 32 条 · 工作措施与目标分列核对](条文补录14804.lean#L12) · [第 33 条 · 义务](行为规范001.lean#L108) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 35 条 · 条件许可行为](条文补录901.lean#L64) · [第 36 条 · 主体许可行为](条文补录901.lean#L77) · [第 37 条 · 任一情形](条文补录001.lean#L263) · [第 38 条 · 罚款区间](数值规则.lean#L52) · [第 40 条 · 法律法规转致](条文补录1001.lean#L52) · [第 41 条 · 处分对象及认定核对](条文补录14802.lean#L29) · [第 42 条 · 施行日](条文补录14201.lean#L45) |
 | [铜川市海绵城市建设管理条例](原文/铜川市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018eb6478bd34be9) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录15001.lean#L12) · [第 3 条 · 地域和事项](条文补录301.lean#L175) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 7 条 · 并列四项任务](条文补录1101.lean#L78) · [第 8 条 · 职责分工事项](条文补录801.lean#L56) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 10 条 · 义务](行为规范001.lean#L122) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 13 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L67) · [第 15 条 · 罚款区间](数值规则.lean#L78) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 17 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 18 条 · 阶段义务](条文补录501.lean#L80) · [第 19 条 · 义务](行为规范001.lean#L126) · [第 20 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 21 条 · 禁止](行为规范001.lean#L130) · [第 22 条 · 相邻行为分别核对权利与可选行为](条文补录17701.lean#L12) · [第 23 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 25 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 26 条 · 施行日](条文补录001.lean#L321) |
-| [铜川市生活垃圾分类管理条例](原文/铜川市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fd656d4923479) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L191) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 6 条 · 并列三项任务](条文补录1101.lean#L91) · [第 7 条 · 直接负责事项](条文补录801.lean#L71) · [第 8 条 · 决定审批主体](条文补录2201.lean#L77) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 10 条 · 并列两项任务](条文补录1101.lean#L104) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 12 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L78) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 17 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 18 条 · 标准规范核对](条文补录1401.lean#L39) · [第 19 条 · 条件义务](条文补录401.lean#L158) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 22 条 · 并列三项任务](条文补录1101.lean#L117) · [第 23 条 · 并列两项任务](条文补录1101.lean#L130) · [第 24 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 25 条 · 标准规范核对](条文补录1401.lean#L52) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 27 条 · 加强工作](条文补录1701.lean#L25) · [第 28 条 · 组织活动](条文补录1701.lean#L38) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 30 条 · 政策表述与方式](条文补录1901.lean#L97) · [第 31 条 · 义务](行为规范001.lean#L137) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 33 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 34 条 · 义务](行为规范001.lean#L141) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 37 条 · 明示途径核对](条文补录2701.lean#L90) · [第 38 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 39 条 · 条件许可行为](条文补录901.lean#L103) · [第 40 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 41 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 42 条 · 条件许可行为](条文补录901.lean#L116) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 44 条 · 义务](行为规范001.lean#L145) · [第 45 条 · 加强工作](条文补录1701.lean#L51) · [第 47 条 · 鼓励事项](条文补录1501.lean#L110) · [第 48 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 49 条 · 分句条件义务](条文补录601.lean#L66) · [第 50 条 · 义务](行为规范001.lean#L149) · [第 51 条 · 罚款区间](条文补录001.lean#L334) · [第 52 条 · 罚款区间](数值规则.lean#L94) · [第 53 条 · 责令事项核对](条文补录2601.lean#L12) · [第 54 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 55 条 · 处分对象及认定核对](条文补录13701.lean#L11) · [第 57 条 · 施行日](条文补录14201.lean#L76) |
 | [铜川市耀州窑陶瓷发展促进条例](原文/铜川市耀州窑陶瓷发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a16154000d23ad) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L207) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 6 条 · 列举条件择一核对](条文补录4201.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L156) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 9 条 · 会同办理](条文补录1201.lean#L91) · [第 10 条 · 并列两项任务](条文补录1101.lean#L143) · [第 11 条 · 加强工作](条文补录1701.lean#L77) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 13 条 · 支持事项](条文补录1501.lean#L124) · [第 14 条 · 义务](行为规范001.lean#L160) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 16 条 · 分项义务](条文补录301.lean#L223) · [第 17 条 · 分项义务](条文补录301.lean#L242) · [第 18 条 · 分项义务](条文补录301.lean#L264) · [第 19 条 · 并列三项任务](条文补录1101.lean#L156) · [第 20 条 · 加强工作](条文补录1701.lean#L90) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 22 条 · 施行日](条文补录001.lean#L349) |
 | [铜川市饮用水水源地保护条例](原文/铜川市饮用水水源地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a28ea00490d39) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L328) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 5 条 · 制定文件](条文补录1601.lean#L129) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 7 条 · 加强工作](条文补录1701.lean#L103) · [第 8 条 · 分项义务](条文补录301.lean#L344) · [第 9 条 · 及时办理](条文补录1201.lean#L104) · [第 10 条 · 并列义务](条文补录401.lean#L184) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 12 条 · 罚款区间](数值规则.lean#L124) · [第 13 条 · 罚款区间](条文补录001.lean#L440) · [第 14 条 · 罚款区间](条文补录001.lean#L457) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 18 条 · 施行日](条文补录001.lean#L471) |
 | [铜川市魏长城保护条例](原文/铜川市魏长城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a16149da290480) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L364) · [第 3 条 · 配合职责核对](条文补录2801.lean#L39) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 7 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 9 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 10 条 · 可选委托、授权及邀请](条文补录3101.lean#L110) · [第 11 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L178) · [第 14 条 · 普遍禁止](条文补录701.lean#L79) · [第 15 条 · 清单禁止适用](条文补录2001.lean#L27) · [第 16 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 17 条 · 推进职责核对](条文补录2801.lean#L52) · [第 18 条 · 组织开展活动](条文补录1701.lean#L116) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 24 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 26 条 · 责任转致核对](条文补录3301.lean#L68) · [27](施行日期.lean#L1) |

@@ -208,6 +208,10 @@ import LocalLaw.«西藏自治区».«拉萨市».«条文补录19501»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2001»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录201»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2101»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录21101»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录21401»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录21501»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录21701»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2201»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2301»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2401»
@@ -407,8 +411,12 @@ import LocalLaw.«西藏自治区».«昌都市».«数值规则»
 import LocalLaw.«西藏自治区».«昌都市».«施行日期»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市地方立法条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市城市绿化条例»
+import LocalLaw.«西藏自治区».«昌都市».«昌都市市容环境卫生管理条例»
+import LocalLaw.«西藏自治区».«昌都市».«昌都市河道采砂管理条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市爱国卫生管理条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市红色资源保护传承条例»
+import LocalLaw.«西藏自治区».«昌都市».«昌都市芒康盐井古盐田保护条例»
+import LocalLaw.«西藏自治区».«昌都市».«昌都市饮用水水源地保护条例»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录001»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录10001»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1001»
@@ -633,6 +641,14 @@ import LocalLaw.«西藏自治区».«本级».«条文补录19601»
 import LocalLaw.«西藏自治区».«本级».«条文补录19701»
 import LocalLaw.«西藏自治区».«本级».«条文补录2001»
 import LocalLaw.«西藏自治区».«本级».«条文补录2101»
+import LocalLaw.«西藏自治区».«本级».«条文补录21101»
+import LocalLaw.«西藏自治区».«本级».«条文补录21201»
+import LocalLaw.«西藏自治区».«本级».«条文补录21401»
+import LocalLaw.«西藏自治区».«本级».«条文补录21501»
+import LocalLaw.«西藏自治区».«本级».«条文补录21601»
+import LocalLaw.«西藏自治区».«本级».«条文补录21701»
+import LocalLaw.«西藏自治区».«本级».«条文补录21801»
+import LocalLaw.«西藏自治区».«本级».«条文补录21901»
 import LocalLaw.«西藏自治区».«本级».«条文补录2201»
 import LocalLaw.«西藏自治区».«本级».«条文补录2301»
 import LocalLaw.«西藏自治区».«本级».«条文补录2401»
@@ -828,8 +844,12 @@ import LocalLaw.«西藏自治区».«林芝市».«条文补录9701»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录9801»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录9901»
 import LocalLaw.«西藏自治区».«林芝市».«林芝市人民代表大会常务委员会议事规则»
+import LocalLaw.«西藏自治区».«林芝市».«林芝市人民代表大会议事规则»
 import LocalLaw.«西藏自治区».«林芝市».«林芝市出租房安全管理条例»
+import LocalLaw.«西藏自治区».«林芝市».«林芝市地方立法条例»
+import LocalLaw.«西藏自治区».«林芝市».«林芝市市容和环境卫生管理条例»
 import LocalLaw.«西藏自治区».«林芝市».«林芝市生态公益林保护条例»
+import LocalLaw.«西藏自治区».«林芝市».«林芝市红色文化资源保护利用条例»
 import LocalLaw.«西藏自治区».«林芝市».«林芝市雅鲁藏布江保护条例»
 import LocalLaw.«西藏自治区».«林芝市».«行为规范001»
 import LocalLaw.«西藏自治区».«那曲市».«数值规则»
@@ -926,3 +946,4 @@ import LocalLaw.«西藏自治区».«那曲市».«那曲市人民代表大会�
 import LocalLaw.«西藏自治区».«那曲市».«那曲市制定地方性法规条例»
 import LocalLaw.«西藏自治区».«那曲市».«那曲市市容和环境卫生管理条例»
 import LocalLaw.«西藏自治区».«那曲市».«那曲市文明行为促进条例»
+import LocalLaw.«西藏自治区».«那曲市».«那曲市那曲冬虫夏草保护管理条例»

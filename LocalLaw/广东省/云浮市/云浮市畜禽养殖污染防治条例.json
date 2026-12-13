@@ -1,0 +1,17 @@
+{
+  "title": "云浮市畜禽养殖污染防治条例",
+  "authority": "云浮市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-15，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a2107a00bc381a",
+  "total": 34,
+  "articles": [
+    {
+      "number": 33,
+      "part": "条例所用数值界限",
+      "rule": "“以上”和“以下”分别表示含本数的下界和上界。",
+      "claim": "界限本数同时满足以上和以下。",
+      "theorem": "LocalLaw.«广东省».«云浮市».«云浮市畜禽养殖污染防治条例».bothBoundsIncludeTheStatedNumber",
+      "text": "第三十三条　本条例所称的以上、以下包含本数。"
+    }
+  ]
+}
