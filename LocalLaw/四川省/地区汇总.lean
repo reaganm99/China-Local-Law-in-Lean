@@ -1696,6 +1696,15 @@ import LocalLaw.«四川省».«本级».«条文补录4001»
 import LocalLaw.«四川省».«本级».«条文补录401»
 import LocalLaw.«四川省».«本级».«条文补录402»
 import LocalLaw.«四川省».«本级».«条文补录403»
+import LocalLaw.«四川省».«本级».«条文补录41201»
+import LocalLaw.«四川省».«本级».«条文补录41501»
+import LocalLaw.«四川省».«本级».«条文补录41502»
+import LocalLaw.«四川省».«本级».«条文补录41503»
+import LocalLaw.«四川省».«本级».«条文补录41601»
+import LocalLaw.«四川省».«本级».«条文补录41602»
+import LocalLaw.«四川省».«本级».«条文补录41603»
+import LocalLaw.«四川省».«本级».«条文补录41701»
+import LocalLaw.«四川省».«本级».«条文补录41901»
 import LocalLaw.«四川省».«本级».«条文补录4201»
 import LocalLaw.«四川省».«本级».«条文补录4301»
 import LocalLaw.«四川省».«本级».«条文补录4401»

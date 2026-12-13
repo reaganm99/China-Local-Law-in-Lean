@@ -1135,7 +1135,12 @@ import LocalLaw.«辽宁省».«本级».«条文补录3901»
 import LocalLaw.«辽宁省».«本级».«条文补录39101»
 import LocalLaw.«辽宁省».«本级».«条文补录4001»
 import LocalLaw.«辽宁省».«本级».«条文补录401»
+import LocalLaw.«辽宁省».«本级».«条文补录40201»
 import LocalLaw.«辽宁省».«本级».«条文补录402»
+import LocalLaw.«辽宁省».«本级».«条文补录40301»
+import LocalLaw.«辽宁省».«本级».«条文补录40401»
+import LocalLaw.«辽宁省».«本级».«条文补录41701»
+import LocalLaw.«辽宁省».«本级».«条文补录41901»
 import LocalLaw.«辽宁省».«本级».«条文补录4201»
 import LocalLaw.«辽宁省».«本级».«条文补录4301»
 import LocalLaw.«辽宁省».«本级».«条文补录4401»

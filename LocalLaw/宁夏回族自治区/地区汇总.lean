@@ -919,6 +919,15 @@ import LocalLaw.«宁夏回族自治区».«本级».«条文补录39101»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录39201»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录39301»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录401»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41401»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41501»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41502»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41503»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41504»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41601»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41602»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41701»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录41901»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录4201»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录4801»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录5001»

@@ -1859,6 +1859,17 @@ import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录39301»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录39302»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录39303»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录401»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录40401»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录40901»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41401»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41501»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41502»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41601»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41602»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41603»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41701»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41801»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录41901»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4201»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4301»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录4401»
