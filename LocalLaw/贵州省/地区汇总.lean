@@ -13,6 +13,7 @@ import LocalLaw.«贵州省».«六盘水市».«条文补录10701»
 import LocalLaw.«贵州省».«六盘水市».«条文补录10901»
 import LocalLaw.«贵州省».«六盘水市».«条文补录11101»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1201»
+import LocalLaw.«贵州省».«六盘水市».«条文补录12401»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1301»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1401»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1501»
@@ -88,6 +89,7 @@ import LocalLaw.«贵州省».«安顺市».«条文补录10701»
 import LocalLaw.«贵州省».«安顺市».«条文补录10901»
 import LocalLaw.«贵州省».«安顺市».«条文补录1101»
 import LocalLaw.«贵州省».«安顺市».«条文补录1201»
+import LocalLaw.«贵州省».«安顺市».«条文补录12501»
 import LocalLaw.«贵州省».«安顺市».«条文补录1301»
 import LocalLaw.«贵州省».«安顺市».«条文补录1401»
 import LocalLaw.«贵州省».«安顺市».«条文补录1501»
@@ -174,6 +176,11 @@ import LocalLaw.«贵州省».«本级».«条文补录11601»
 import LocalLaw.«贵州省».«本级».«条文补录11801»
 import LocalLaw.«贵州省».«本级».«条文补录1201»
 import LocalLaw.«贵州省».«本级».«条文补录1202»
+import LocalLaw.«贵州省».«本级».«条文补录12101»
+import LocalLaw.«贵州省».«本级».«条文补录12201»
+import LocalLaw.«贵州省».«本级».«条文补录12301»
+import LocalLaw.«贵州省».«本级».«条文补录12401»
+import LocalLaw.«贵州省».«本级».«条文补录12501»
 import LocalLaw.«贵州省».«本级».«条文补录1301»
 import LocalLaw.«贵州省».«本级».«条文补录1302»
 import LocalLaw.«贵州省».«本级».«条文补录1401»
@@ -299,6 +306,8 @@ import LocalLaw.«贵州省».«毕节市».«条文补录11201»
 import LocalLaw.«贵州省».«毕节市».«条文补录11501»
 import LocalLaw.«贵州省».«毕节市».«条文补录11601»
 import LocalLaw.«贵州省».«毕节市».«条文补录1201»
+import LocalLaw.«贵州省».«毕节市».«条文补录12201»
+import LocalLaw.«贵州省».«毕节市».«条文补录12301»
 import LocalLaw.«贵州省».«毕节市».«条文补录1301»
 import LocalLaw.«贵州省».«毕节市».«条文补录1401»
 import LocalLaw.«贵州省».«毕节市».«条文补录1501»
@@ -385,6 +394,11 @@ import LocalLaw.«贵州省».«贵阳市».«条文补录11201»
 import LocalLaw.«贵州省».«贵阳市».«条文补录11501»
 import LocalLaw.«贵州省».«贵阳市».«条文补录11601»
 import LocalLaw.«贵州省».«贵阳市».«条文补录1201»
+import LocalLaw.«贵州省».«贵阳市».«条文补录12101»
+import LocalLaw.«贵州省».«贵阳市».«条文补录12201»
+import LocalLaw.«贵州省».«贵阳市».«条文补录12301»
+import LocalLaw.«贵州省».«贵阳市».«条文补录12401»
+import LocalLaw.«贵州省».«贵阳市».«条文补录12501»
 import LocalLaw.«贵州省».«贵阳市».«条文补录1301»
 import LocalLaw.«贵州省».«贵阳市».«条文补录1401»
 import LocalLaw.«贵州省».«贵阳市».«条文补录1501»
@@ -486,6 +500,8 @@ import LocalLaw.«贵州省».«遵义市».«条文补录11201»
 import LocalLaw.«贵州省».«遵义市».«条文补录11301»
 import LocalLaw.«贵州省».«遵义市».«条文补录11901»
 import LocalLaw.«贵州省».«遵义市».«条文补录1201»
+import LocalLaw.«贵州省».«遵义市».«条文补录12201»
+import LocalLaw.«贵州省».«遵义市».«条文补录12401»
 import LocalLaw.«贵州省».«遵义市».«条文补录1301»
 import LocalLaw.«贵州省».«遵义市».«条文补录1401»
 import LocalLaw.«贵州省».«遵义市».«条文补录1501»
@@ -570,6 +586,9 @@ import LocalLaw.«贵州省».«铜仁市».«条文补录1101»
 import LocalLaw.«贵州省».«铜仁市».«条文补录11101»
 import LocalLaw.«贵州省».«铜仁市».«条文补录11601»
 import LocalLaw.«贵州省».«铜仁市».«条文补录1201»
+import LocalLaw.«贵州省».«铜仁市».«条文补录12201»
+import LocalLaw.«贵州省».«铜仁市».«条文补录12401»
+import LocalLaw.«贵州省».«铜仁市».«条文补录12501»
 import LocalLaw.«贵州省».«铜仁市».«条文补录1301»
 import LocalLaw.«贵州省».«铜仁市».«条文补录1401»
 import LocalLaw.«贵州省».«铜仁市».«条文补录1501»

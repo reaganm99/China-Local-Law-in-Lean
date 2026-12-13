@@ -152,6 +152,8 @@ import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录11201»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录11501»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1201»
+import LocalLaw.«宁夏回族自治区».«固原市».«条文补录12201»
+import LocalLaw.«宁夏回族自治区».«固原市».«条文补录12401»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1401»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1501»
@@ -444,6 +446,8 @@ import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录10601»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录10901»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1201»
+import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录12201»
+import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录12301»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1401»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1501»
@@ -527,6 +531,10 @@ import LocalLaw.«宁夏回族自治区».«银川市».«条文补录11201»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录11501»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录11601»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1201»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录12101»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录12201»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录12301»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录12401»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1301»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1401»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1501»

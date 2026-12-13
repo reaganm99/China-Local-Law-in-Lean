@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 5 件，含 48 条规则和 1 条施行日。
+候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 5 件，含 52 条规则和 1 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -396,6 +396,117 @@ example : publicityCondition true true false false false true false = false := b
 
 </details>
 
+### [延边朝鲜族自治州立法规定](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267)
+
+索引公布日 2024-06-11，施行日 2024-06-11。
+
+> 第七条　代表大会根据下列情况可以制定自治条例和单行条例：
+> （一）国家法律、行政法规或者吉林省地方性法规原则规定，根据自治州实际需要作出具体规定的；
+> （二）除国家专属立法权外，国家法律、行政法规及吉林省地方性法规没有规定，而根据自治州政治、经济、文化等各项事业发展情况需要制定的；
+> （三）根据自治州民族特点对国家法律、行政法规或者吉林省地方性法规的规定需要作出变通规定的；
+> （四）代表大会认为有必要制定的。
+
+[第 7 条 · 自治条例和单行条例的制定事由 · 查看 Lean 形式化](延边朝鲜族自治州立法规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自治条例和单行条例的制定事由。代表大会可因需具体化上位规范原则规定、填补非国家专属立法的规范空白、按民族特点变通或自行认定必要而制定 -/
+def mayEnactAutonomousRule
+    (needsLocalSpecification exclusiveNationalPower noNationalOrProvincialRule
+     developmentNeedsRule needsEthnicAdaptation congressDeemsNecessary : Bool) : Bool :=
+  needsLocalSpecification ||
+    (!exclusiveNationalPower && noNationalOrProvincialRule && developmentNeedsRule) ||
+    needsEthnicAdaptation || congressDeemsNecessary
+
+theorem exclusivePowerBlocksGapGround :
+    mayEnactAutonomousRule false true true true false false = false := by decide
+
+example : mayEnactAutonomousRule false false true true false false = true := by decide
+example : mayEnactAutonomousRule false false true false false false = false := by decide
+```
+
+</details>
+
+> 第八条　代表大会及其常务委员会可以依照立法法的规定，行使设区的市制定地方性法规的职权，根据下列情况可以对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规：
+> （一）为执行法律、行政法规和吉林省地方性法规的规定，需要根据自治州实际情况作出具体规定的；
+> （二）属于地方性事务，需要制定地方性法规的；
+> （三）除国家专属立法权外，国家尚未制定法律、行政法规的。
+
+[第 8 条 · 地方性法规的事项范围和制定事由 · 查看 Lean 形式化](延边朝鲜族自治州立法规定.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方性法规的事项范围和制定事由。按本条属于设区的市立法职权范围的事项，还须符合三项制定事由之一 -/
+def mayEnactLocalRegulation
+    (withinSubjectCompetence needsLocalImplementation localMatterNeedsRegulation
+     exclusiveNationalPower noNationalLawOrAdministrativeRegulation : Bool) : Bool :=
+  withinSubjectCompetence &&
+    (needsLocalImplementation || localMatterNeedsRegulation ||
+      (!exclusiveNationalPower && noNationalLawOrAdministrativeRegulation))
+
+theorem absenceOfNationalRuleWithinCompetence :
+    mayEnactLocalRegulation true false false false true = true := by decide
+
+example : mayEnactLocalRegulation true false true true false = true := by decide
+example : mayEnactLocalRegulation false true true false true = false := by decide
+```
+
+</details>
+
+> 第二十三条　法规案经过常务委员会会议两次审议，各方面意见比较一致时，可以就法规草案和关于提请审议法规草案的议案进行表决，决定是否列入代表大会会议议程。
+> 调整事项较为单一或者部分修改的法规案，各方面意见比较一致，或者遇有紧急情形的，也可以经常务委员会会议一次审议即交付表决，决定是否列入代表大会会议议程。
+> 不列入代表大会会议议程的法规案，常务委员会应当向提案人说明。
+
+[第 23 条 · 交付表决决定是否列入代表大会会议议程 · 查看 Lean 形式化](延边朝鲜族自治州立法规定.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交付表决决定是否列入代表大会会议议程。两次审议且意见比较一致时可以交付表决；一次审议时，事项较单一或部分修改且意见比较一致，或者有紧急情形的，也可以交付表决 -/
+def mayVoteOnCongressAgenda
+    (readings : Nat) (singleIssue partialAmendment broadAgreement urgent : Bool) : Bool :=
+  (decide (readings = 2) && broadAgreement) ||
+    (decide (readings = 1) && (((singleIssue || partialAmendment) && broadAgreement) || urgent))
+
+theorem urgencyRequiresOneReadingForExpeditedVote :
+    mayVoteOnCongressAgenda 0 false false false true = false := by decide
+
+example : mayVoteOnCongressAgenda 1 false false false true = true := by decide
+example : mayVoteOnCongressAgenda 1 true false false false = false := by decide
+example : mayVoteOnCongressAgenda 2 false false true false = true := by decide
+```
+
+</details>
+
+> 第三十五条　未付表决需要进一步修改的法规草案，由主任会议交有关专门委员会同有关部门根据审议意见进行修改，并在下次或者以后的常务委员会会议审议之前作修改意见的报告。
+> 交付代表大会或者常务委员会全体会议表决未获通过的法规案，如果提案人认为必须制定法规，可以按照规定的程序重新提出，由主席团或者主任会议决定是否列入会议议程。
+
+[第 35 条 · 未获通过后的重新提案 · 查看 Lean 形式化](延边朝鲜族自治州立法规定.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未获通过后的重新提案。法规案经代表大会或者常务委员会全体会议表决未获通过，提案人认为必须制定的，可以按规定程序重新提出 -/
+def mayResubmitRejectedBill
+    (putToPlenaryVote passed proposerDeemsNecessary : Bool) : Bool :=
+  putToPlenaryVote && !passed && proposerDeemsNecessary
+
+theorem rejectedBillMayBeResubmittedIfNecessary :
+    mayResubmitRejectedBill true false true = true := by decide
+
+example : mayResubmitRejectedBill true false true = true := by decide
+example : mayResubmitRejectedBill false false true = false := by decide
+example : mayResubmitRejectedBill true false false = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -406,4 +517,4 @@ example : publicityCondition true true false false false true false = false := b
 | [延边朝鲜族自治州城市管理条例](原文/延边朝鲜族自治州城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190d810d3fd346d) | 45 | [6](延边朝鲜族自治州城市管理条例.lean#L11) · [11](延边朝鲜族自治州城市管理条例.lean#L27) · [18](延边朝鲜族自治州城市管理条例.lean#L44) · [25](延边朝鲜族自治州城市管理条例.lean#L59) |
 | [延边朝鲜族自治州安全生产条例](原文/延边朝鲜族自治州安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9) | 48 | [10](延边朝鲜族自治州安全生产条例.lean#L11) · [32](延边朝鲜族自治州安全生产条例.lean#L26) · [34](延边朝鲜族自治州安全生产条例.lean#L43) · [45](延边朝鲜族自治州安全生产条例.lean#L58) |
 | [延边朝鲜族自治州文明行为促进条例](原文/延边朝鲜族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d) | 55 | [15](延边朝鲜族自治州文明行为促进条例.lean#L11) · [16](延边朝鲜族自治州文明行为促进条例.lean#L32) · [45](延边朝鲜族自治州文明行为促进条例.lean#L55) · [47](延边朝鲜族自治州文明行为促进条例.lean#L75) |
-| [延边朝鲜族自治州立法规定](原文/延边朝鲜族自治州立法规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 10 条 · 联名路径人数下限](条文补录11001.lean#L30) · [第 11 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 13 条 · 报告报送要求](条文补录2401.lean#L11) · [第 14 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 15 条 · 数量下限](条文补录101.lean#L13) · [第 17 条 · 清单义务适用](条文补录2001.lean#L13) · [第 18 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 19 条 · 可选行为记录](条文补录9901.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 报告报送要求](条文补录2401.lean#L24) · [第 24 条 · 清单义务适用](条文补录2001.lean#L27) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 26 条 · 条件义务](条文补录401.lean#L15) · [第 27 条 · 主体权利行使](条文补录901.lean#L12) · [第 28 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 29 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 30 条 · 可选决策程序](条文补录3101.lean#L40) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 32 条 · 办理管理主体](条文补录2201.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L28) · [第 34 条 · 比例下限](条文补录101.lean#L25) · [第 36 条 · 期限余量](数值规则.lean#L11) · [第 37 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 39 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 40 条 · 过半数](条文补录101.lean#L40) · [第 41 条 · 列举情形之一](条文补录301.lean#L14) · [第 42 条 · 主体许可行为](条文补录901.lean#L25) |
+| [延边朝鲜族自治州立法规定](原文/延边朝鲜族自治州立法规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L12) · [7](延边朝鲜族自治州立法规定.lean#L11) · [8](延边朝鲜族自治州立法规定.lean#L33) · [第 9 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 10 条 · 联名路径人数下限](条文补录11001.lean#L30) · [第 11 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 13 条 · 报告报送要求](条文补录2401.lean#L11) · [第 14 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 15 条 · 数量下限](条文补录101.lean#L13) · [第 17 条 · 清单义务适用](条文补录2001.lean#L13) · [第 18 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 19 条 · 可选行为记录](条文补录9901.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 报告报送要求](条文补录2401.lean#L24) · [23](延边朝鲜族自治州立法规定.lean#L54) · [第 24 条 · 清单义务适用](条文补录2001.lean#L27) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 26 条 · 条件义务](条文补录401.lean#L15) · [第 27 条 · 主体权利行使](条文补录901.lean#L12) · [第 28 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 29 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 30 条 · 可选决策程序](条文补录3101.lean#L40) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 32 条 · 办理管理主体](条文补录2201.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L28) · [第 34 条 · 比例下限](条文补录101.lean#L25) · [35](延边朝鲜族自治州立法规定.lean#L73) · [第 36 条 · 期限余量](数值规则.lean#L11) · [第 37 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 39 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 40 条 · 过半数](条文补录101.lean#L40) · [第 41 条 · 列举情形之一](条文补录301.lean#L14) · [第 42 条 · 主体许可行为](条文补录901.lean#L25) |

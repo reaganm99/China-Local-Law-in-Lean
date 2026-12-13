@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **24 件**。其中 23 件合计 **523 条**，1 件条数待核。已开始 23 件，含 415 条规则和 17 条施行日。
+候选 **24 件**。其中 23 件合计 **523 条**，1 件条数待核。已开始 23 件，含 426 条规则和 17 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -46,6 +46,281 @@ example : shortfall 2 = 0 := by decide
 
 </details>
 
+### [四平市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8a06bad54e63)
+
+索引公布日 2023-12-19，施行日 2024-01-01。
+
+> 第十一条　公民应当维护校园秩序，遵守下列规定：
+> （一）教师应当关爱学生，不得歧视、侮辱、体罚学生，不得收受学生和家长礼品礼金；
+> （二）学生应当遵守学校规章制度，尊重教师，友爱同学，不得校园欺凌、打架、吸烟、酗酒、赌博、吸毒；
+> （三）学生及家长不得实施扰乱教学秩序和危害教师人身安全的行为。
+
+[第 11 条 · 第一项教师禁止行为 · 查看 Lean 形式化](四平市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项教师禁止行为。教师不得歧视、侮辱、体罚学生，也不得收受学生和家长的礼品礼金。 -/
+def observesTeacherProhibitions (discriminates insults corporalPunishment acceptsGifts :
+    Bool) : Bool :=
+  !discriminates && !insults && !corporalPunishment && !acceptsGifts
+
+theorem giftsRemainProhibited (acceptsGifts : Bool) :
+    observesTeacherProhibitions false false false acceptsGifts = !acceptsGifts := by
+  rfl
+
+example : observesTeacherProhibitions false false false false = true := by decide
+example : observesTeacherProhibitions false false false true = false := by decide
+```
+
+</details>
+
+> 第十二条　公民应当维护家庭和睦，遵守下列规定：
+> （一）夫妻互相忠实，互相尊重，互相关爱；
+> （二）尊敬长辈，经常关心、看望、照料老人；
+> （三）关爱未成年人身心健康，培养良好行为习惯；
+> （四）不得实施家庭暴力、虐待或遗弃家庭成员。
+
+[第 12 条 · 第一项夫妻相互义务 · 查看 Lean 形式化](四平市文明行为促进条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项夫妻相互义务。夫妻应当互相忠实、尊重和关爱。 -/
+def observesSpousalDuties (mutualFidelity mutualRespect mutualCare : Bool) : Bool :=
+  mutualFidelity && mutualRespect && mutualCare
+
+theorem mutualCareCompletesSpousalDuties (mutualCare : Bool) :
+    observesSpousalDuties true true mutualCare = mutualCare := by
+  rfl
+
+example : observesSpousalDuties true true true = true := by decide
+example : observesSpousalDuties true true false = false := by decide
+```
+
+</details>
+
+### [四平市机动车停车条例](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017452809cf0105d)
+
+索引公布日 2020-06-23，施行日 2020-08-01。
+
+> 第七条　建设单位应当按照国家有关规定及相关工程建设标准建设公共停车场和专用停车场；配套建设的停车场，应当与主体工程同步设计，同步施工，同时验收，同时交付使用。
+> 自然资源部门应当在作出建设项目规划审批前，征求公安机关交通管理部门对公共停车场和专用停车场设计方案的意见，并会同住建、公安机关交通管理部门对公共停车场进行交通影响评价。
+
+[第 7 条 · 第一款配套停车场 · 查看 Lean 形式化](四平市机动车停车条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款配套停车场。配套停车场与主体工程在设计、施工、验收和交付四个阶段同步。 -/
+def parkingSynchronized (design construction acceptance handover : Bool) : Bool :=
+  design && construction && acceptance && handover
+
+theorem handoverCompletesSynchronization (handover : Bool) :
+    parkingSynchronized true true true handover = handover := by
+  rfl
+
+example : parkingSynchronized true true true true = true := by decide
+example : parkingSynchronized true true true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　违反本条例第十七条第一款规定，在城市道路停车泊位内未按照规定停车的，由公安机关交通管理部门依照《中华人民共和国道路交通安全法》有关规定处罚。
+> 违反第二款规定，在城市道路停车泊位以外的人行道上停车的，由公安机关交通管理部门处二百元罚款。
+
+[第 26 条 · 第二款人行道停车 · 查看 Lean 形式化](四平市机动车停车条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款人行道停车。城市道路停车泊位以外的人行道违法停车适用二百元罚款。 -/
+def sidewalkParkingFine (parked onSidewalk inCityRoadBay : Bool) : Option Nat :=
+  if parked && onSidewalk && !inCityRoadBay then some 200 else none
+
+theorem outsideBaySidewalkFine (inCityRoadBay : Bool) :
+    sidewalkParkingFine true true inCityRoadBay =
+      (if inCityRoadBay then none else some 200) := by
+  cases inCityRoadBay <;> rfl
+
+example : sidewalkParkingFine true true false = some 200 := by decide
+example : sidewalkParkingFine true true true = none := by decide
+```
+
+</details>
+
+> 第二十九条　违反本条例第二十条规定，在城市道路或者其他公共场所停放废弃机动车的，由公安机关交通管理部门或者城市管理行政执法部门将废弃机动车拖移至不妨碍交通的地点或者本部门指定的地点。
+
+[第 29 条 · 拖移地点及适用场所 · 查看 Lean 形式化](四平市机动车停车条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拖移地点及适用场所。在城市道路或其他公共场所停放废弃机动车而违反第二十条时，拖移目的地须不妨碍交通或由本部门指定。 -/
+def validAbandonedVehicleTow (violatesArticle20 onCityRoad inOtherPublicPlace
+    clearsTraffic departmentDesignated : Bool) : Bool :=
+  violatesArticle20 && (onCityRoad || inOtherPublicPlace) &&
+    (clearsTraffic || departmentDesignated)
+
+theorem eitherTowDestinationSuffices
+    (onCityRoad inOtherPublicPlace clearsTraffic departmentDesignated : Bool)
+    (place : (onCityRoad || inOtherPublicPlace) = true) :
+    validAbandonedVehicleTow true onCityRoad inOtherPublicPlace clearsTraffic
+      departmentDesignated = (clearsTraffic || departmentDesignated) := by
+  unfold validAbandonedVehicleTow
+  rw [place]
+  rfl
+
+example : validAbandonedVehicleTow true false true false true = true := by decide
+example : validAbandonedVehicleTow true true false false false = false := by decide
+```
+
+</details>
+
+### [四平市爱国卫生条例](https://flk.npc.gov.cn/detail?id=ff80818187c29b50018828eb748f2159)
+
+索引公布日 2023-04-12，施行日 2023-04-15。
+
+> 第二十一条　爱国卫生运动实行责任人制度。责任人按照下列规定确定：
+> （一）市、县（市）区主次干道由市容和环境卫生主管部门负责；
+> （二）机关、团体、部队、企事业单位以及个体经营者对其管理区域负责；
+> （三）居民住宅区由物业服务企业负责；没有物业管理的，由所在地街道办事处或乡（镇）人民政府负责；
+> （四）公园、广场、绿地、道路、桥梁、人行天桥、人行地下通道由管理单位或者市容和环境卫生主管部门负责；
+> （五）车站、公交站点、停车场、旅游景点、文化娱乐场所、工业区、仓储区等场所，由管理单位或者经营单位负责；
+> （六）集贸市场由市场主办者或者经营者负责；
+> （七）举行大型户外活动的，由组织者负责；
+> （八）施工工地由施工单位负责，待建地块由土地使用权人负责，拆迁工地由拆迁实施主体负责。
+> 按照前款规定无法确定责任人的，由属地人民政府确定。
+
+[第 21 条 · 第一款第三项居民住宅区 · 查看 Lean 形式化](四平市爱国卫生条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款第三项居民住宅区。有物业管理时由物业服务企业负责，否则由属地街道办事处或乡镇政府负责。 -/
+inductive HousingResponsible where
+  | propertyCompany | subdistrictOffice | townshipGovernment | other
+  deriving DecidableEq
+
+def eligibleHousingResponsible (managed : Bool) : HousingResponsible → Bool
+  | .propertyCompany => managed
+  | .subdistrictOffice | .townshipGovernment => !managed
+  | .other => false
+
+theorem housingResponsibilityFollowsManagement (managed : Bool) :
+    eligibleHousingResponsible managed .propertyCompany = managed ∧
+    eligibleHousingResponsible managed .subdistrictOffice = !managed ∧
+    eligibleHousingResponsible managed .townshipGovernment = !managed := by
+  exact ⟨rfl, rfl, rfl⟩
+
+example : eligibleHousingResponsible false .townshipGovernment = true := by decide
+example : eligibleHousingResponsible true .subdistrictOffice = false := by decide
+```
+
+</details>
+
+> 第三十三条　爱国卫生监督考核主要采取专业监督与社会监督相结合、定期检查与随机抽查相结合、明查与暗访相结合的方式。
+
+[第 33 条 · 主要监督考核方式 · 查看 Lean 形式化](四平市爱国卫生条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主要监督考核方式。主要方式包括专业与社会监督、定期检查与随机抽查、明查与暗访三组组合。 -/
+def allMainAssessmentMethods (professional social regular random announced unannounced :
+    Bool) : Bool :=
+  (professional && social) && (regular && random) && (announced && unannounced)
+
+theorem finalInspectionPairCompletesMethods (announced unannounced : Bool) :
+    allMainAssessmentMethods true true true true announced unannounced =
+      (announced && unannounced) := by
+  rfl
+
+example : allMainAssessmentMethods true true true true true true = true := by decide
+example : allMainAssessmentMethods true true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　有关单位和组织不履行爱国卫生职责和义务或者未达到环境卫生要求的，由爱卫会视情节予以通报批评，并责令限期改正。
+
+[第 34 条 · 限期改正的触发条件 · 查看 Lean 形式化](四平市爱国卫生条例.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限期改正的触发条件。有关单位和组织未履责或未达到环境卫生要求时，由爱卫会责令限期改正。 -/
+def correctionOrderTriggered (relevantEntity fulfilledDuties metStandard : Bool) : Bool :=
+  relevantEntity && (!fulfilledDuties || !metStandard)
+
+theorem unmetStandardStillTriggersCorrection (metStandard : Bool) :
+    correctionOrderTriggered true true metStandard = !metStandard := by
+  rfl
+
+example : correctionOrderTriggered true true false = true := by decide
+example : correctionOrderTriggered true true true = false := by decide
+```
+
+</details>
+
+### [四平市网络信息发布规定](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019410a0583d4810)
+
+索引公布日 2024-12-13，施行日 2025-01-01。
+
+> 第七条　网络信息发布平台发现其传输的信息属于本规定第五条规定违法网络信息的，应当依法立即停止传输，采取消除等处置措施，防止信息扩散，保存有关记录，向网信、公安等部门报告，并应当对网络信息发布者依法依约采取警示整改、限制功能、暂停更新、关闭账号等措施。
+> 网络信息发布平台发现其传输的信息属于本规定第六条规定不良网络信息的，应当依法依约立即采取处置措施，保存有关记录，向网信部门报告。
+
+[第 7 条 · 第二款平台发现不良网络信息后的程序 · 查看 Lean 形式化](四平市网络信息发布规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款平台发现不良网络信息后的程序。平台发现其传输的信息属于第六条规定的不良网络信息后，应立即依法依约处置、保留有关记录，并向网信部门报告。 -/
+def adverseInformationProcedureMet (found immediatelyHandled retainedRecords reported :
+    Bool) : Bool :=
+  !found || (immediatelyHandled && retainedRecords && reported)
+
+theorem reportCompletesHandlingProcess (reported : Bool) :
+    adverseInformationProcedureMet true true true reported = reported := by
+  rfl
+
+example : adverseInformationProcedureMet true true true true = true := by decide
+example : adverseInformationProcedureMet true true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　违反本规定第八条第一款规定，网络信息发布平台未按照相关部门的要求采取措施处置违法网络信息的，由网信、公安等部门依照有关法律法规规定予以处罚。
+
+[第 13 条 · 行政处罚分支 · 查看 Lean 形式化](四平市网络信息发布规定.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚分支。网络信息发布平台违反第八条第一款，未按照相关部门要求处置违法网络信息的，进入本条行政处罚分支。 -/
+def noncompliancePenaltyApplies (platform orderedUnderArticle8 complied : Bool) : Bool :=
+  platform && orderedUnderArticle8 && !complied
+
+theorem compliantHandlingExcludesPenalty (platform orderedUnderArticle8 : Bool) :
+    noncompliancePenaltyApplies platform orderedUnderArticle8 true = false := by
+  cases platform <;> cases orderedUnderArticle8 <;> rfl
+
+example : noncompliancePenaltyApplies true true false = true := by decide
+example : noncompliancePenaltyApplies true false false = false := by decide
+```
+
+</details>
+
 ### [四平玉米主食化产业促进条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a0468f1185b3e)
 
 索引公布日 2025-09-29。
@@ -78,6 +353,10 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [四平市市区住宅小区物业管理监督规定](原文/四平市市区住宅小区物业管理监督规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e7b6d9df74932) | 17 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 5 条 · 阶段义务](条文补录501.lean#L28) · [第 6 条 · 会同办理事项与权限核对](条文补录9801.lean#L30) · [第 7 条 · 义务](行为规范001.lean#L97) · [第 9 条 · 义务](行为规范001.lean#L101) · [第 10 条 · 义务](行为规范001.lean#L105) · [第 12 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [13](四平市市区住宅小区物业管理监督规定.lean#L12) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 17 条 · 施行日](条文补录001.lean#L472) |
+| [四平市文明行为促进条例](原文/四平市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8a06bad54e63) | 20 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L295) · [第 3 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 5 条 · 禁止行为](条文补录001.lean#L568) · [第 6 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 7 条 · 禁止行为](条文补录001.lean#L587) · [第 10 条 · 逐项履行和适用性核对](条文补录7901.lean#L31) · [11](四平市文明行为促进条例.lean#L11) · [12](四平市文明行为促进条例.lean#L30) · [第 13 条 · 逐项履行和适用性核对](条文补录7901.lean#L47) · [第 14 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 16 条 · 加强工作](条文补录1701.lean#L12) · [第 17 条 · 并列四项任务](条文补录1101.lean#L26) · [第 18 条 · 主体权利行使](条文补录901.lean#L51) · [第 19 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 20 条 · 施行日](条文补录001.lean#L608) |
+| [四平市机动车停车条例](原文/四平市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017452809cf0105d) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 层级履行核对](条文补录4701.lean#L28) · [7](四平市机动车停车条例.lean#L11) · [第 9 条 · 分项义务](条文补录301.lean#L312) · [第 10 条 · 比例下限](条文补录101.lean#L176) · [第 11 条 · 义务](行为规范001.lean#L126) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 13 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 15 条 · 条件下的义务与禁止](条文补录601.lean#L92) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 18 条 · 禁止行为](条文补录001.lean#L621) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 20 条 · 任一情形](条文补录001.lean#L637) · [第 23 条 · 罚款区间](条文补录001.lean#L654) · [第 24 条 · 罚款区间](数值规则.lean#L142) · [第 25 条 · 罚款区间](条文补录001.lean#L667) · [26](四平市机动车停车条例.lean#L27) · [29](四平市机动车停车条例.lean#L44) |
+| [四平市爱国卫生条例](原文/四平市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b50018828eb748f2159) | 40 | [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 主体许可行为](条文补录901.lean#L77) · [第 6 条 · 并列两项任务](条文补录1101.lean#L39) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 10 条 · 组织职责核对](条文补录2801.lean#L52) · [第 11 条 · 义务](行为规范001.lean#L171) · [第 12 条 · 义务](行为规范001.lean#L175) · [第 13 条 · 义务](行为规范001.lean#L179) · [第 14 条 · 义务](行为规范001.lean#L183) · [第 17 条 · 禁令和权利分句分别核对](条文补录10301.lean#L12) · [第 18 条 · 分句条件义务](条文补录601.lean#L118) · [第 19 条 · 分项义务](条文补录301.lean#L373) · [第 20 条 · 分项义务](条文补录301.lean#L396) · [21](四平市爱国卫生条例.lean#L11) · [第 22 条 · 禁止行为](条文补录001.lean#L695) · [第 24 条 · 义务](行为规范001.lean#L187) · [第 26 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 27 条 · 义务](行为规范001.lean#L191) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 29 条 · 义务](行为规范001.lean#L195) · [第 32 条 · 纳入或列入事项](条文补录1601.lean#L116) · [33](四平市爱国卫生条例.lean#L43) · [34](四平市爱国卫生条例.lean#L60) · [第 35 条 · 并列义务](条文补录401.lean#L288) · [第 36 条 · 罚款区间](条文补录001.lean#L714) · [第 37 条 · 罚款区间](条文补录001.lean#L732) · [第 38 条 · 罚款区间](数值规则.lean#L172) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 40 条 · 施行日](条文补录001.lean#L745) |
+| [四平市网络信息发布规定](原文/四平市网络信息发布规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019410a0583d4810) | 15 | [第 2 条 · 地域和事项](条文补录301.lean#L457) · [第 4 条 · 按项核对政策支持](条文补录9301.lean#L97) · [7](四平市网络信息发布规定.lean#L11) · [第 8 条 · 条件义务](条文补录401.lean#L301) · [第 9 条 · 加强工作](条文补录1701.lean#L25) · [第 10 条 · 履行双限定核对](条文补录6201.lean#L10) · [第 11 条 · 义务](行为规范001.lean#L220) · [13](四平市网络信息发布规定.lean#L28) · [第 14 条 · 条件义务](条文补录401.lean#L314) · [第 15 条 · 施行日](条文补录001.lean#L784) |
 | [四平市乡村人居环境治理条例](原文/四平市乡村人居环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e052671d50cf1) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 5 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 办理程度核对](条文补录2501.lean#L13) · [第 8 条 · 义务](行为规范001.lean#L16) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 11 条 · 条件许可行为](条文补录901.lean#L12) · [第 12 条 · 义务](行为规范001.lean#L24) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 16 条 · 许可条件与方式](条文补录2101.lean#L12) · [第 17 条 · 比例下限](条文补录101.lean#L13) · [第 18 条 · 禁止行为](条文补录001.lean#L14) · [第 19 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 20 条 · 限期指令核对](条文补录2601.lean#L12) · [第 21 条 · 罚款区间](条文补录001.lean#L33) · [第 22 条 · 罚款上限](条文补录101.lean#L32) · [第 23 条 · 罚款区间](数值规则.lean#L11) · [第 24 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 25 条 · 施行日](条文补录001.lean#L48) |
 | [四平市人民代表大会常务委员会立法条例](原文/四平市人民代表大会常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e241e62131) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L31) · [第 8 条 · 分项义务](条文补录301.lean#L14) · [第 9 条 · 阶段义务](条文补录501.lean#L15) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 11 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 13 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 14 条 · 条件许可行为](条文补录901.lean#L25) · [第 15 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 17 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 18 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 20 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 22 条 · 派员职责核对](条文补录2801.lean#L13) · [第 23 条 · 数量下限](条文补录101.lean#L45) · [第 24 条 · 报告报送要求](条文补录2401.lean#L11) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 27 条 · 过半数](条文补录101.lean#L57) · [第 29 条 · 期限余量](数值规则.lean#L24) · [第 30 条 · 日数余量](条文补录001.lean#L61) · [第 31 条 · 日数余量](条文补录001.lean#L75) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 33 条 · 列举情形之一](条文补录301.lean#L32) · [第 34 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 35 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 37 条 · 日数余量](条文补录001.lean#L88) · [第 39 条 · 条件义务](条文补录401.lean#L41) · [第 40 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 41 条 · 条件义务](条文补录401.lean#L54) · [第 42 条 · 另有规定转致核对](条文补录3301.lean#L26) |
 | [四平市养犬管理条例](原文/四平市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727936ba7d7792) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 并列两项任务](条文补录1101.lean#L13) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L38) · [第 6 条 · 可选组织及规划](条文补录3101.lean#L40) · [第 7 条 · 鼓励事项](条文补录1501.lean#L12) · [第 9 条 · 日数余量](条文补录001.lean#L103) · [第 10 条 · 期限余量](数值规则.lean#L37) · [第 11 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 12 条 · 日数余量](条文补录001.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L42) · [第 14 条 · 日数余量](条文补录001.lean#L131) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 18 条 · 立即办理](条文补录1201.lean#L13) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L26) · [第 20 条 · 分项义务](条文补录301.lean#L53) · [第 21 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 23 条 · 同版引款前件](条文补录10201.lean#L12) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 25 条 · 罚款区间](条文补录001.lean#L146) · [第 26 条 · 罚款区间](条文补录001.lean#L159) · [第 27 条 · 罚款区间](条文补录001.lean#L172) · [第 29 条 · 制定文件](条文补录1601.lean#L25) · [第 30 条 · 施行日](条文补录001.lean#L185) |
@@ -89,15 +368,11 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [四平市小广告发布管理规定](原文/四平市小广告发布管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019410a6ba7748ec) | 10 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 5 条 · 分句条件义务](条文补录601.lean#L53) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 7 条 · 罚款区间](数值规则.lean#L103) · [第 8 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 9 条 · 条件义务](条文补录401.lean#L184) · [第 10 条 · 施行日](条文补录001.lean#L459) |
 | [四平市市区挖掘管理条例](原文/四平市市区挖掘管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817703add201773960a97a43da) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 4 条 · 义务](行为规范001.lean#L112) · [第 5 条 · 分句条件义务](条文补录601.lean#L66) · [第 6 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 7 条 · 条件义务](条文补录401.lean#L197) · [第 8 条 · 分句条件义务](条文补录601.lean#L79) · [第 9 条 · 可选办理方式](条文补录3101.lean#L54) · [第 10 条 · 条件义务](条文补录401.lean#L210) · [第 11 条 · 分项义务](条文补录301.lean#L153) · [第 12 条 · 立即办理](条文补录1201.lean#L39) · [第 13 条 · 条件义务](条文补录401.lean#L223) · [第 14 条 · 条件义务](条文补录401.lean#L236) · [第 15 条 · 工作日数余量](条文补录001.lean#L485) · [第 16 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 17 条 · 条件义务](条文补录401.lean#L249) · [第 18 条 · 及时办理](条文补录1201.lean#L52) · [第 19 条 · 罚款区间](条文补录001.lean#L499) · [第 20 条 · 罚款区间](条文补录001.lean#L515) · [第 21 条 · 罚款区间](数值规则.lean#L116) · [第 22 条 · 可选参照与事项核对](条文补录8501.lean#L109) · [第 23 条 · 施行日](条文补录001.lean#L528) |
 | [四平市市区饮用水水源地保护条例](原文/四平市市区饮用水水源地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1853f48ad2e97) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 3 条 · 义务](行为规范001.lean#L119) · [第 4 条 · 主体权利行使](条文补录901.lean#L38) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 6 条 · 清单义务适用](条文补录2001.lean#L13) · [第 7 条 · 清单义务适用](条文补录2001.lean#L27) · [第 8 条 · 分项义务](条文补录301.lean#L174) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 11 条 · 明示途径核对](条文补录2701.lean#L25) · [第 12 条 · 分项义务](条文补录301.lean#L191) · [第 13 条 · 分项义务](条文补录301.lean#L211) · [第 14 条 · 分项义务](条文补录301.lean#L231) · [第 15 条 · 协助职责核对](条文补录2801.lean#L39) · [第 16 条 · 分项义务](条文补录301.lean#L251) · [第 17 条 · 分项义务](条文补录301.lean#L275) · [第 18 条 · 罚款区间](条文补录001.lean#L541) · [第 19 条 · 罚款区间](数值规则.lean#L129) · [第 20 条 · 罚款区间](条文补录001.lean#L554) · [第 21 条 · 同版引条前件](条文补录10201.lean#L30) · [第 22 条 · 罚款上限](条文补录101.lean#L165) |
-| [四平市文明行为促进条例](原文/四平市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8a06bad54e63) | 20 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L295) · [第 3 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 5 条 · 禁止行为](条文补录001.lean#L568) · [第 6 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 7 条 · 禁止行为](条文补录001.lean#L587) · [第 10 条 · 逐项履行和适用性核对](条文补录7901.lean#L31) · [第 13 条 · 逐项履行和适用性核对](条文补录7901.lean#L47) · [第 14 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 16 条 · 加强工作](条文补录1701.lean#L12) · [第 17 条 · 并列四项任务](条文补录1101.lean#L26) · [第 18 条 · 主体权利行使](条文补录901.lean#L51) · [第 19 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 20 条 · 施行日](条文补录001.lean#L608) |
-| [四平市机动车停车条例](原文/四平市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017452809cf0105d) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 层级履行核对](条文补录4701.lean#L28) · [第 9 条 · 分项义务](条文补录301.lean#L312) · [第 10 条 · 比例下限](条文补录101.lean#L176) · [第 11 条 · 义务](行为规范001.lean#L126) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 13 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 15 条 · 条件下的义务与禁止](条文补录601.lean#L92) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 18 条 · 禁止行为](条文补录001.lean#L621) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 20 条 · 任一情形](条文补录001.lean#L637) · [第 23 条 · 罚款区间](条文补录001.lean#L654) · [第 24 条 · 罚款区间](数值规则.lean#L142) · [第 25 条 · 罚款区间](条文补录001.lean#L667) |
 | [四平市河道管理条例](原文/四平市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a175e7d2b25595) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L336) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 6 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 7 条 · 义务](行为规范001.lean#L133) · [第 8 条 · 义务](行为规范001.lean#L137) · [第 9 条 · 义务](行为规范001.lean#L141) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 12 条 · 条件义务](条文补录401.lean#L262) · [第 14 条 · 条件许可行为](条文补录901.lean#L64) · [第 15 条 · 条件义务](条文补录401.lean#L275) · [第 16 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 17 条 · 罚款区间](数值规则.lean#L155) |
 | [四平市海绵城市建设管理条例](原文/四平市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70184a36d492f36ba) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L148) · [第 6 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 8 条 · 义务](行为规范001.lean#L152) · [第 9 条 · 办理程度核对](条文补录2501.lean#L78) · [第 10 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 11 条 · 分项义务](条文补录301.lean#L353) · [第 12 条 · 决定审批主体](条文补录2201.lean#L38) · [第 13 条 · 义务](行为规范001.lean#L156) · [第 14 条 · 义务](行为规范001.lean#L160) · [第 15 条 · 禁止](行为规范001.lean#L164) · [第 16 条 · 必经手续要求](条文补录3501.lean#L13) · [第 18 条 · 施行日](条文补录001.lean#L682) |
-| [四平市爱国卫生条例](原文/四平市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b50018828eb748f2159) | 40 | [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 主体许可行为](条文补录901.lean#L77) · [第 6 条 · 并列两项任务](条文补录1101.lean#L39) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 10 条 · 组织职责核对](条文补录2801.lean#L52) · [第 11 条 · 义务](行为规范001.lean#L171) · [第 12 条 · 义务](行为规范001.lean#L175) · [第 13 条 · 义务](行为规范001.lean#L179) · [第 14 条 · 义务](行为规范001.lean#L183) · [第 17 条 · 禁令和权利分句分别核对](条文补录10301.lean#L12) · [第 18 条 · 分句条件义务](条文补录601.lean#L118) · [第 19 条 · 分项义务](条文补录301.lean#L373) · [第 20 条 · 分项义务](条文补录301.lean#L396) · [第 22 条 · 禁止行为](条文补录001.lean#L695) · [第 24 条 · 义务](行为规范001.lean#L187) · [第 26 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 27 条 · 义务](行为规范001.lean#L191) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 29 条 · 义务](行为规范001.lean#L195) · [第 32 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 35 条 · 并列义务](条文补录401.lean#L288) · [第 36 条 · 罚款区间](条文补录001.lean#L714) · [第 37 条 · 罚款区间](条文补录001.lean#L732) · [第 38 条 · 罚款区间](数值规则.lean#L172) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 40 条 · 施行日](条文补录001.lean#L745) |
 | [四平市物质文化遗产保护条例](原文/四平市物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e7b712ead29a1) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L418) · [第 4 条 · 并列三项任务](条文补录1101.lean#L52) · [第 5 条 · 层级履行核对](条文补录4701.lean#L43) · [第 6 条 · 并列两项任务](条文补录1101.lean#L65) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 8 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 9 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 10 条 · 分项义务](条文补录301.lean#L435) · [第 12 条 · 义务](行为规范001.lean#L202) · [第 14 条 · 并列原则分项复核](条文补录5901.lean#L26) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 20 条 · 同版引条前件](条文补录10201.lean#L48) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 24 条 · 施行日](条文补录001.lean#L758) |
 | [四平市矛盾纠纷化解条例](原文/四平市矛盾纠纷化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666f9c58e513d) | 18 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 5 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 6 条 · 并列行为核对](条文补录2301.lean#L12) · [第 7 条 · 条件下的义务与禁止](条文补录601.lean#L131) · [第 8 条 · 主体许可行为](条文补录901.lean#L90) · [第 9 条 · 同一记录可选事项核对](条文补录6701.lean#L75) · [第 10 条 · 义务](行为规范001.lean#L209) · [第 11 条 · 义务](行为规范001.lean#L213) · [第 12 条 · 分句条件义务](条文补录601.lean#L144) · [第 13 条 · 可选行为及其限定核对](条文补录7601.lean#L76) · [第 15 条 · 鼓励事项](条文补录1501.lean#L26) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 17 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 18 条 · 施行日](条文补录001.lean#L771) |
-| [四平市网络信息发布规定](原文/四平市网络信息发布规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019410a0583d4810) | 15 | [第 2 条 · 地域和事项](条文补录301.lean#L457) · [第 4 条 · 按项核对政策支持](条文补录9301.lean#L97) · [第 8 条 · 条件义务](条文补录401.lean#L301) · [第 9 条 · 加强工作](条文补录1701.lean#L25) · [第 10 条 · 履行双限定核对](条文补录6201.lean#L10) · [第 11 条 · 义务](行为规范001.lean#L220) · [第 14 条 · 条件义务](条文补录401.lean#L314) · [第 15 条 · 施行日](条文补录001.lean#L784) |
 | [四平市辽河流域协同保护条例](原文/四平市辽河流域协同保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8a18b1b4515c) | 19 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 5 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 8 条 · 配合职责核对](条文补录2801.lean#L65) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 10 条 · 普遍禁止](条文补录701.lean#L14) · [第 11 条 · 义务](行为规范001.lean#L227) · [第 12 条 · 办理程度核对](条文补录2501.lean#L91) · [第 13 条 · 罚款区间](数值规则.lean#L185) · [第 14 条 · 罚款区间](条文补录001.lean#L797) · [第 15 条 · 罚款区间](条文补录001.lean#L813) · [第 16 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 19 条 · 施行日](条文补录001.lean#L829) |
 | [四平市黑土地保护条例](原文/四平市黑土地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019666f2aff80354) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L474) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 8 条 · 并列行为核对](条文补录2301.lean#L26) · [第 9 条 · 主体许可行为](条文补录901.lean#L103) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 11 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 13 条 · 条件义务](条文补录401.lean#L327) · [第 14 条 · 逐项禁令核对](条文补录4301.lean#L44) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 17 条 · 施行日](条文补录001.lean#L842) |
-| [四平玉米主食化产业促进条例](原文/四平玉米主食化产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a0468f1185b3e) | 21 | [第 2 条 · 地域和事项](条文补录301.lean#L491) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 义务](行为规范001.lean#L234) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 并列三项任务](条文补录1101.lean#L78) · [第 8 条 · 义务](行为规范001.lean#L238) · [第 9 条 · 义务](行为规范001.lean#L242) · [第 10 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 12 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 14 条 · 义务](行为规范001.lean#L246) · [第 15 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 16 条 · 并列三项任务](条文补录1101.lean#L91) · [第 17 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 19 条 · 按项核对政策支持](条文补录9301.lean#L148) · [第 20 条 · 义务](行为规范001.lean#L250) · [21](施行日期.lean#L1) |
+| [四平玉米主食化产业促进条例](原文/四平玉米主食化产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a0468f1185b3e) | 21 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L491) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 义务](行为规范001.lean#L234) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 并列三项任务](条文补录1101.lean#L78) · [第 8 条 · 义务](行为规范001.lean#L238) · [第 9 条 · 义务](行为规范001.lean#L242) · [第 10 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 12 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 14 条 · 义务](行为规范001.lean#L246) · [第 15 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 16 条 · 并列三项任务](条文补录1101.lean#L91) · [第 17 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 19 条 · 按项核对政策支持](条文补录9301.lean#L148) · [第 20 条 · 义务](行为规范001.lean#L250) · [21](施行日期.lean#L1) |
 | [四平市社会信用条例](原文/四平市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180adcdb90180d0be895061ed) | 待核 | — |

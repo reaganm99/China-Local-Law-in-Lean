@@ -25,6 +25,11 @@ import LocalLaw.«青海省».«本级».«条文补录11701»
 import LocalLaw.«青海省».«本级».«条文补录11901»
 import LocalLaw.«青海省».«本级».«条文补录12001»
 import LocalLaw.«青海省».«本级».«条文补录1201»
+import LocalLaw.«青海省».«本级».«条文补录12101»
+import LocalLaw.«青海省».«本级».«条文补录12201»
+import LocalLaw.«青海省».«本级».«条文补录12301»
+import LocalLaw.«青海省».«本级».«条文补录12401»
+import LocalLaw.«青海省».«本级».«条文补录12501»
 import LocalLaw.«青海省».«本级».«条文补录1301»
 import LocalLaw.«青海省».«本级».«条文补录1401»
 import LocalLaw.«青海省».«本级».«条文补录1501»
@@ -187,6 +192,9 @@ import LocalLaw.«青海省».«海东市».«条文补录10901»
 import LocalLaw.«青海省».«海东市».«条文补录1101»
 import LocalLaw.«青海省».«海东市».«条文补录11301»
 import LocalLaw.«青海省».«海东市».«条文补录1201»
+import LocalLaw.«青海省».«海东市».«条文补录12101»
+import LocalLaw.«青海省».«海东市».«条文补录12201»
+import LocalLaw.«青海省».«海东市».«条文补录12501»
 import LocalLaw.«青海省».«海东市».«条文补录1301»
 import LocalLaw.«青海省».«海东市».«条文补录1401»
 import LocalLaw.«青海省».«海东市».«条文补录1501»
@@ -489,6 +497,9 @@ import LocalLaw.«青海省».«西宁市».«条文补录11301»
 import LocalLaw.«青海省».«西宁市».«条文补录11701»
 import LocalLaw.«青海省».«西宁市».«条文补录11801»
 import LocalLaw.«青海省».«西宁市».«条文补录1201»
+import LocalLaw.«青海省».«西宁市».«条文补录12201»
+import LocalLaw.«青海省».«西宁市».«条文补录12301»
+import LocalLaw.«青海省».«西宁市».«条文补录12401»
 import LocalLaw.«青海省».«西宁市».«条文补录1301»
 import LocalLaw.«青海省».«西宁市».«条文补录1401»
 import LocalLaw.«青海省».«西宁市».«条文补录1501»
