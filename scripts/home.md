@@ -28,14 +28,11 @@
 
 {directory}
 
-<details>
-<summary>展开 31 个省级地区的法规数量与条号明细</summary>
+### 31 个省级地区的法规数量与条号明细
 
 各地区均包含本级及下辖市、州。点击地区名称可查看各地明细。
 
 {regions}
-
-</details>
 
 [法规清单](data/inventory.csv) · [条号索引](data/条号索引.csv) · [按条查询和导出](SCOPE.md#按条查阅) · [原文校验表](LocalLaw/原文校验表.csv)
 
