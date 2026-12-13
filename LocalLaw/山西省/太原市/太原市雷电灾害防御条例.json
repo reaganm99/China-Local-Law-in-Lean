@@ -20,6 +20,22 @@
       "claim": "发现隐患后缺少报告时，即使已及时通知被检测单位，也未履行本条两项义务",
       "theorem": "LocalLaw.«山西省».«太原市».«太原市雷电灾害防御条例».hazardResponseFailsWithoutReport",
       "text": "第二十一条　防雷检测单位在检测中发现防雷装置存在安全隐患的，应当及时通知被检测单位，并向相应防雷管理机构报告。"
+    },
+    {
+      "number": 16,
+      "part": "全文",
+      "rule": "所列工程主管部门管理本领域建设工程防雷。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市雷电灾害防御条例».Extra16.lightningDepartmentDuty16Positive",
+      "text": "第十六条　房屋建筑、市政基础设施、公路、水路、铁路、民航、水利、电力、核电、通信等建设工程的主管部门，负责相应领域内建设工程的防雷管理。"
+    },
+    {
+      "number": 17,
+      "part": "全文",
+      "rule": "建设防雷工程质量安全责任由法定参与单位承担。",
+      "claim": "所列事实满足定义时适用。",
+      "theorem": "LocalLaw.«山西省».«太原市».«太原市雷电灾害防御条例».Extra16.lightningProjectResponsibility17Positive",
+      "text": "第十七条　建设工程设计、施工、监理、检测单位以及业主单位等承担防雷工程质量安全责任。"
     }
   ]
 }

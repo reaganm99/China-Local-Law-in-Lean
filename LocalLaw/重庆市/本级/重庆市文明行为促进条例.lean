@@ -81,3 +81,39 @@ example : mayRecord true false true true false = true := rfl
 example : mayRecord true true false true false = false := rfl
 
 end LocalLaw.«重庆市».«重庆市文明行为促进条例»
+
+
+/- 《重庆市文明行为促进条例》
+重庆市人民代表大会 · 索引公布日 2021-01-25，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff808081777d0c940177b428b6202725
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市文明行为促进条例».Extra20
+
+/- 原文
+第二十条　文明使用网络方面，遵守下列行为规范：
+（一）传播先进文化，抵制虚假、恐怖、暴力、色情、低俗等不良信息；
+（二）尊重知识产权，不剽窃他人作品；
+（三）尊重他人隐私，不窥探、传播他人私密信息；
+（四）文明互动、理性表达，抵制谩骂、侮辱、诽谤、恐吓、人肉搜索、恶意诋毁等网络暴力行为；
+（五）其他文明使用网络的行为规范。
+-/
+
+/- 文明用网规范。遵守宣传、知识产权、隐私、理性表达、反网络暴力和其他文明规范。 -/
+def civilOnlineConduct (promotesConstructiveContent rejectsHarmfulInformation respectsCopyright respectsPrivacy engagesCivilly rejectsOnlineHarassment followsOtherCivilConductRules : Bool) : Bool :=
+  promotesConstructiveContent && rejectsHarmfulInformation && respectsCopyright && respectsPrivacy && engagesCivilly && rejectsOnlineHarassment && followsOtherCivilConductRules
+
+theorem civilOnlineConductIff (promotesConstructiveContent rejectsHarmfulInformation respectsCopyright respectsPrivacy engagesCivilly rejectsOnlineHarassment followsOtherCivilConductRules : Bool) :
+    civilOnlineConduct promotesConstructiveContent rejectsHarmfulInformation respectsCopyright respectsPrivacy engagesCivilly rejectsOnlineHarassment followsOtherCivilConductRules = true ↔ promotesConstructiveContent = true ∧ rejectsHarmfulInformation = true ∧ respectsCopyright = true ∧ respectsPrivacy = true ∧ engagesCivilly = true ∧ rejectsOnlineHarassment = true ∧ followsOtherCivilConductRules = true := by
+  simp [civilOnlineConduct, Bool.and_eq_true, and_assoc]
+
+example : civilOnlineConduct true true true true true true true = true := by decide
+example : civilOnlineConduct false true true true true true true = false := by decide
+example : civilOnlineConduct true false true true true true true = false := by decide
+example : civilOnlineConduct true true false true true true true = false := by decide
+example : civilOnlineConduct true true true false true true true = false := by decide
+example : civilOnlineConduct true true true true false true true = false := by decide
+example : civilOnlineConduct true true true true true false true = false := by decide
+example : civilOnlineConduct true true true true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市文明行为促进条例».Extra20

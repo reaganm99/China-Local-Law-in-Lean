@@ -41,3 +41,35 @@ example : creditRecordingComplete true true = true := by decide
 example : creditRecordingComplete true false = false := by decide
 
 end LocalLaw.«重庆市».«本级».«重庆市优化营商环境条例»
+
+
+/- 《重庆市优化营商环境条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2021-03-31，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880178ca1542267f8d
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市优化营商环境条例».Extra52
+
+/- 原文
+第五十二条　本市通过国际贸易"单一窗口"，为申报人提供进出口货物申报、运输工具申报、税费支付、贸易许可和原产地证书申领等全流程电子化服务，完善在线收付汇、出口退税申报等功能，支持扩大跨部门联网核查监管证件范围。
+本市依托国际贸易"单一窗口"，推动跨境跨区域合作，推进全链条信息共享和业务协同，促进信息互联互通，便利企业开展跨境业务。
+-/
+
+/- 贸易单一窗口服务。提供电子申报、税费支付及证书申请，完善外汇和出口退税，扩大联网核验并推进跨境跨区协作共享。 -/
+def externalTradeSingleWindowServices (electronicGoodsAndVehicleDeclarations electronicDutyPayments electronicPermitAndOriginApplications onlineForeignExchangeAndRefunds broaderInteragencyVerification crossBorderRegionalCooperation fullChainInformationSharing : Bool) : Bool :=
+  electronicGoodsAndVehicleDeclarations && electronicDutyPayments && electronicPermitAndOriginApplications && onlineForeignExchangeAndRefunds && broaderInteragencyVerification && crossBorderRegionalCooperation && fullChainInformationSharing
+
+theorem externalTradeSingleWindowServicesIff (electronicGoodsAndVehicleDeclarations electronicDutyPayments electronicPermitAndOriginApplications onlineForeignExchangeAndRefunds broaderInteragencyVerification crossBorderRegionalCooperation fullChainInformationSharing : Bool) :
+    externalTradeSingleWindowServices electronicGoodsAndVehicleDeclarations electronicDutyPayments electronicPermitAndOriginApplications onlineForeignExchangeAndRefunds broaderInteragencyVerification crossBorderRegionalCooperation fullChainInformationSharing = true ↔ electronicGoodsAndVehicleDeclarations = true ∧ electronicDutyPayments = true ∧ electronicPermitAndOriginApplications = true ∧ onlineForeignExchangeAndRefunds = true ∧ broaderInteragencyVerification = true ∧ crossBorderRegionalCooperation = true ∧ fullChainInformationSharing = true := by
+  simp [externalTradeSingleWindowServices, Bool.and_eq_true, and_assoc]
+
+example : externalTradeSingleWindowServices true true true true true true true = true := by decide
+example : externalTradeSingleWindowServices false true true true true true true = false := by decide
+example : externalTradeSingleWindowServices true false true true true true true = false := by decide
+example : externalTradeSingleWindowServices true true false true true true true = false := by decide
+example : externalTradeSingleWindowServices true true true false true true true = false := by decide
+example : externalTradeSingleWindowServices true true true true false true true = false := by decide
+example : externalTradeSingleWindowServices true true true true true false true = false := by decide
+example : externalTradeSingleWindowServices true true true true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市优化营商环境条例».Extra52

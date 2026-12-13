@@ -2,7 +2,7 @@
 
 [返回福建省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **82 件**。其中 71 件合计 **2,427 条**，11 件条数待核。已开始 71 件，含 2346 条规则和 70 条施行日。
+候选 **82 件**。其中 71 件合计 **2,427 条**，11 件条数待核。已开始 71 件，含 2357 条规则和 70 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,61 @@
 ### [福州保税区条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e3f131d75)
 
 国家库快照版本 4028abcc612777930161285e3f131d75。
+
+> 第二条
+> 经中华人民共和国国务院批准，在福州市经济技术开发区内设立福州保税区(以下简称保税区)。保税区位于福州市马尾港，是一个封闭式的综合性对外开放区域。
+> 保税区与非保税区(指中国境内的其他地区，下同)之间的分界线设置完善的隔离设施。
+
+[第 2 条 · 保税区设区和边界 · 查看 Lean 形式化](福州保税区条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保税区设区和边界。国务院批准设于福州市经济技术开发区马尾港，作为封闭开放区域与其他境内地区之间设法定隔离。 -/
+def fuzhouBondedZoneStatus (stateCouncilApproval inFuzhouDevelopmentZone inMaweiPort closedComprehensiveOpenArea boundaryFacilitiesInPlace : Bool) : Bool :=
+  stateCouncilApproval && inFuzhouDevelopmentZone && inMaweiPort && closedComprehensiveOpenArea && boundaryFacilitiesInPlace
+
+theorem fuzhouBondedZoneStatusIff (stateCouncilApproval inFuzhouDevelopmentZone inMaweiPort closedComprehensiveOpenArea boundaryFacilitiesInPlace : Bool) :
+    fuzhouBondedZoneStatus stateCouncilApproval inFuzhouDevelopmentZone inMaweiPort closedComprehensiveOpenArea boundaryFacilitiesInPlace = true ↔ stateCouncilApproval = true ∧ inFuzhouDevelopmentZone = true ∧ inMaweiPort = true ∧ closedComprehensiveOpenArea = true ∧ boundaryFacilitiesInPlace = true := by
+  simp [fuzhouBondedZoneStatus, Bool.and_eq_true, and_assoc]
+
+example : fuzhouBondedZoneStatus true true true true true = true := by decide
+example : fuzhouBondedZoneStatus false true true true true = false := by decide
+example : fuzhouBondedZoneStatus true false true true true = false := by decide
+example : fuzhouBondedZoneStatus true true false true true = false := by decide
+example : fuzhouBondedZoneStatus true true true false true = false := by decide
+example : fuzhouBondedZoneStatus true true true true false = false := by decide
+```
+
+</details>
+
+> 第三条　  保税区主要发展对外贸易、转口贸易、出口加工、仓储运输业务。
+> 保税区允许从事金融、保险、期货、商品展销及其它为保税区生产生活服务的业务。
+
+[第 3 条 · 业务范围 · 查看 Lean 形式化](福州保税区条例.lean#L127)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 业务范围。对外贸易、转口贸易、出口加工、仓储运输为主要业务；金融保险等服务亦可开展。 -/
+inductive BondedBusiness where
+  | foreignTrade | entrepotTrade | exportProcessing | warehouseTransport | financeInsuranceFutures
+  | businessExhibition | otherSupportingService | unrelated
+  deriving DecidableEq
+def coreBondedBusiness : BondedBusiness → Bool
+  | .foreignTrade | .entrepotTrade | .exportProcessing | .warehouseTransport => true
+  | _ => false
+def permittedBondedBusiness (business : BondedBusiness) : Bool := business != .unrelated
+theorem bondedZoneCoreBusinessIff :
+    coreBondedBusiness .financeInsuranceFutures = false ∧
+    permittedBondedBusiness .financeInsuranceFutures = true := by decide
+example : coreBondedBusiness .exportProcessing = true := by decide
+example : permittedBondedBusiness .unrelated = false := by decide
+```
+
+</details>
 
 > 第十条
 > 转口贸易的货物在保税区内储存不得超过一年。如有特殊情况，经海关批准可适当延长，但延长期限最多不得超过一年。
@@ -53,6 +108,177 @@ example : ¬ reexportStorageAllowed 13 true false := by
 example : ¬ reexportStorageAllowed 25 true true := by
   unfold reexportStorageAllowed
   decide
+```
+
+</details>
+
+> 第十一条
+> 允许在保税区内进行货物分级、包装、分装、挑选、贴商标等商业性简单加工。
+
+[第 11 条 · 简单加工许可条件 · 查看 Lean 形式化](福州保税区条例.lean#L147)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 简单加工许可条件。区内货物分级、包装、分装、挑选、贴商标等商业性简单加工允许。 -/
+def bondedSimpleProcessing (insideBondedZone listedOrSimilarCommercialSimpleProcessing : Bool) : Bool :=
+  insideBondedZone && listedOrSimilarCommercialSimpleProcessing
+
+theorem bondedSimpleProcessingIff (insideBondedZone listedOrSimilarCommercialSimpleProcessing : Bool) :
+    bondedSimpleProcessing insideBondedZone listedOrSimilarCommercialSimpleProcessing = true ↔ insideBondedZone = true ∧ listedOrSimilarCommercialSimpleProcessing = true := by
+  simp [bondedSimpleProcessing, Bool.and_eq_true]
+
+example : bondedSimpleProcessing true true = true := by decide
+example : bondedSimpleProcessing false true = false := by decide
+example : bondedSimpleProcessing true false = false := by decide
+```
+
+</details>
+
+> 第十六条
+> 企业可依法自行确定机构、人员编制和工资分配形式；企业所需职工，可自行招收、招聘，也可委托管委会有关部门代为招收、招聘，但须依法与职工签订书面劳动合同，搞好劳动保护，实行劳动保险。
+
+[第 16 条 · 招聘和劳动保护 · 查看 Lean 形式化](福州保税区条例.lean#L164)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 招聘和劳动保护。企业可自行或委托招聘，须与职工书面订立劳动合同并实行劳动保护和劳动保险。 -/
+def bondedWorkforceProtection (bondedZoneEnterprise employeeHired lawfulWrittenContract laborProtection laborInsurance : Bool) : Bool :=
+  !(bondedZoneEnterprise && employeeHired) || (lawfulWrittenContract && laborProtection && laborInsurance)
+theorem bondedWorkforceProtectionRequired (lawfulWrittenContract laborProtection laborInsurance : Bool) :
+    bondedWorkforceProtection true true lawfulWrittenContract laborProtection laborInsurance = true ↔ lawfulWrittenContract = true ∧ laborProtection = true ∧ laborInsurance = true := by
+  simp [bondedWorkforceProtection, Bool.and_eq_true, and_assoc]
+example : bondedWorkforceProtection true true true true true = true := by decide
+example : bondedWorkforceProtection true true false true true = false := by decide
+```
+
+</details>
+
+> 第二十一条
+> 企业经批准，可在境内外发行股票、债券，并可向境外筹借外汇资金。
+
+[第 21 条 · 发行筹资的行政批准条件 · 查看 Lean 形式化](福州保税区条例.lean#L178)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 发行筹资的行政批准条件。区内企业获批后可在境内外发行股票债券并向境外借汇。 -/
+def bondedEnterpriseFinancingPermission (coveredEnterprise requiredApproval coveredSecuritiesIssueOrForeignBorrowing : Bool) : Bool :=
+  coveredEnterprise && requiredApproval && coveredSecuritiesIssueOrForeignBorrowing
+
+theorem bondedEnterpriseFinancingPermissionIff (coveredEnterprise requiredApproval coveredSecuritiesIssueOrForeignBorrowing : Bool) :
+    bondedEnterpriseFinancingPermission coveredEnterprise requiredApproval coveredSecuritiesIssueOrForeignBorrowing = true ↔ coveredEnterprise = true ∧ requiredApproval = true ∧ coveredSecuritiesIssueOrForeignBorrowing = true := by
+  simp [bondedEnterpriseFinancingPermission, Bool.and_eq_true, and_assoc]
+
+example : bondedEnterpriseFinancingPermission true true true = true := by decide
+example : bondedEnterpriseFinancingPermission false true true = false := by decide
+example : bondedEnterpriseFinancingPermission true false true = false := by decide
+example : bondedEnterpriseFinancingPermission true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　  保税区内允许以外币计价和结算。
+
+[第 22 条 · 外币计价结算许可条件 · 查看 Lean 形式化](福州保税区条例.lean#L196)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 外币计价结算许可条件。保税区内允许外币计价及结算。 -/
+def bondedZoneForeignCurrencyPermission (withinZone foreignCurrencyPricingOrSettlement : Bool) : Bool :=
+  withinZone && foreignCurrencyPricingOrSettlement
+
+theorem bondedZoneForeignCurrencyPermissionIff (withinZone foreignCurrencyPricingOrSettlement : Bool) :
+    bondedZoneForeignCurrencyPermission withinZone foreignCurrencyPricingOrSettlement = true ↔ withinZone = true ∧ foreignCurrencyPricingOrSettlement = true := by
+  simp [bondedZoneForeignCurrencyPermission, Bool.and_eq_true]
+
+example : bondedZoneForeignCurrencyPermission true true = true := by decide
+example : bondedZoneForeignCurrencyPermission false true = false := by decide
+example : bondedZoneForeignCurrencyPermission true false = false := by decide
+```
+
+</details>
+
+> 第二十三条
+> 从境外运入保税区的货物，除国家另有规定外，免征关税和进口环节增值税、消费税，或者保税。
+> 保税区内生产性的基础设施建设项目所需的机器、设备和其他基建物资，区内企业自用的生产、管理设备和自用合理数量的办公用品所需的维修零配件，生产用燃料、建设生产厂房、仓储设施所需的物资、设备，予以免税。
+> 保税区内行政管理机构进口自用合理数量的管理设备和办公用品及其所需的维修零配件，予以免税。
+
+[第 23 条 · 境外入区税务和设备用途分类 · 查看 Lean 形式化](福州保税区条例.lean#L212)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 境外入区税务和设备用途分类。境外货物一般按免税或保税处理，国家另有规定者除外；生产基建、区内企业自用及区内行政机构合理自用的列明设备用品依各自用途归入免税分支。 -/
+inductive BondedImportTreatment where
+  | listedPurposeExemption | normalExemptOrBonded | noSpecificTreatment
+  deriving DecidableEq
+inductive BondedGoodsUse where
+  | productiveInfrastructure | listedEnterpriseUse | reasonableAgencyUse | other
+  deriving DecidableEq
+def bondedImportTreatment (entersFromAbroad nationalException : Bool) (use : BondedGoodsUse) : BondedImportTreatment :=
+  if use != .other then .listedPurposeExemption
+  else if entersFromAbroad && !nationalException then .normalExemptOrBonded
+  else .noSpecificTreatment
+theorem listedPurposeBondedExemptionIff (entersFromAbroad nationalException : Bool) (use : BondedGoodsUse) :
+    bondedImportTreatment entersFromAbroad nationalException use = .listedPurposeExemption ↔
+    use = .productiveInfrastructure ∨ use = .listedEnterpriseUse ∨ use = .reasonableAgencyUse := by
+  cases entersFromAbroad <;> cases nationalException <;> cases use <;> decide
+example : bondedImportTreatment true false .other = .normalExemptOrBonded := by decide
+example : bondedImportTreatment true true .other ≠ .normalExemptOrBonded := by decide
+example : bondedImportTreatment false false .listedEnterpriseUse = .listedPurposeExemption := by decide
+```
+
+</details>
+
+> 第二十五条
+> 从非保税区进入保税区的货物，符合出口条件的，视同出口，除国家另有规定外，免征生产环节的增值税、消费税或退还已征的增值税、消费税。
+
+[第 25 条 · 境内入区视同出口 · 查看 Lean 形式化](福州保税区条例.lean#L238)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 境内入区视同出口。非保税区进入且符合出口条件，视同出口；无国家另行规定时适用生产环节增值税消费税免退。 -/
+def deemedBondedExport (nonBondedOrigin exportConditions : Bool) : Bool :=
+  nonBondedOrigin && exportConditions
+def bondedProductionTaxRelief (nonBondedOrigin exportConditions nationalException : Bool) : Bool :=
+  deemedBondedExport nonBondedOrigin exportConditions && !nationalException
+theorem domesticEntryTaxException (nonBondedOrigin exportConditions : Bool) :
+    bondedProductionTaxRelief nonBondedOrigin exportConditions true = false := by simp [bondedProductionTaxRelief]
+example : bondedProductionTaxRelief true true false = true := by decide
+example : bondedProductionTaxRelief true false false = false := by decide
+example : deemedBondedExport true true = true := by decide
+```
+
+</details>
+
+> 第二十七条
+> 保税区的土地使用权实行有偿有期出让制度，但地下资源、矿藏物、埋藏物和市政公用设施除外。
+
+[第 27 条 · 土地使用权出让 · 查看 Lean 形式化](福州保税区条例.lean#L254)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 土地使用权出让。区内土地使用权有偿有期，地下资源矿藏埋藏物及市政公用设施例外。 -/
+inductive BondedLandAsset where
+  | ordinaryLandRight | undergroundResource | mineral | buriedProperty | municipalUtility
+  deriving DecidableEq
+def compensatedTermTransfer (asset : BondedLandAsset) : Bool := asset == .ordinaryLandRight
+theorem bondedLandTransferIff (asset : BondedLandAsset) :
+    compensatedTermTransfer asset = true ↔ asset = .ordinaryLandRight := by simp [compensatedTermTransfer]
+example : compensatedTermTransfer .ordinaryLandRight = true := by decide
+example : compensatedTermTransfer .municipalUtility = false := by decide
 ```
 
 </details>
@@ -118,6 +344,29 @@ example : ¬ overnightStayException true false true := by
 example : ¬ overnightStayException false true true := by
   unfold overnightStayException
   decide
+```
+
+</details>
+
+> 第三十四条　  本条例应用解释权属福州市人民政府。
+
+[第 34 条 · 应用解释权限 · 查看 Lean 形式化](福州保税区条例.lean#L269)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应用解释权限。本条例应用解释由福州市政府负责。 -/
+def bondedZoneInterpretationAuthority (applicationInterpretationOfThisOrdinance fuzhouMunicipalGovernment : Bool) : Bool :=
+  applicationInterpretationOfThisOrdinance && fuzhouMunicipalGovernment
+
+theorem bondedZoneInterpretationAuthorityIff (applicationInterpretationOfThisOrdinance fuzhouMunicipalGovernment : Bool) :
+    bondedZoneInterpretationAuthority applicationInterpretationOfThisOrdinance fuzhouMunicipalGovernment = true ↔ applicationInterpretationOfThisOrdinance = true ∧ fuzhouMunicipalGovernment = true := by
+  simp [bondedZoneInterpretationAuthority, Bool.and_eq_true]
+
+example : bondedZoneInterpretationAuthority true true = true := by decide
+example : bondedZoneInterpretationAuthority false true = false := by decide
+example : bondedZoneInterpretationAuthority true false = false := by decide
 ```
 
 </details>
@@ -2857,6 +3106,29 @@ example : timelyOrder26 false true true = false := rfl
 
 国家库快照版本 4028abcc61277793016127ed8d152d48。
 
+> 第八条
+> 禁止向机场排水沟排放油类、酸液、碱液以及未经消毒处理的含病原体污水。
+
+[第 8 条 · 机场排水沟保护 · 查看 Lean 形式化](福州长乐国际机场保护条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 机场排水沟保护。禁止向机场排水沟排放油酸碱及未经消毒的含病原体污水，只建模禁止范围。 -/
+def airportDrainDischargeBanned (intoAirportDrain oilAcidOrAlkali pathogenWastewater disinfected : Bool) : Bool :=
+  intoAirportDrain && (oilAcidOrAlkali || (pathogenWastewater && !disinfected))
+theorem airportDrainPollutionBanIff (pathogenWastewater disinfected : Bool) :
+    airportDrainDischargeBanned true false pathogenWastewater disinfected = true ↔
+    pathogenWastewater = true ∧ disinfected = false := by
+  cases pathogenWastewater <;> cases disinfected <;> decide
+example : airportDrainDischargeBanned true false true false = true := by decide
+example : airportDrainDischargeBanned true false true true = false := by decide
+example : airportDrainDischargeBanned true true false true = true := by decide
+```
+
+</details>
+
 > 第三十三条　机场管理机构发现违反本条例规定的行为，应当及时报告有关部门，有关行政主管部门应当在接到报告后24小时内到达违法现场，处理违法行为。
 
 [第 33 条 · 机场管理机构报告与行政主管部门到场处理 · 查看 Lean 形式化](福州长乐国际机场保护条例.lean#L11)
@@ -3109,7 +3381,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [福州保税区条例](原文/福州保税区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e3f131d75) | 35 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [第 4 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 5 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 6 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 7 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 8 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L9) · [第 9 条 · 备案报送与收件事实](条文补录11601.lean#L13) · [10](福州保税区条例.lean#L11) · [第 12 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 13 条 · 前件和对应事项之事后办理](条文补录19501.lean#L8) · [第 14 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 17 条 · 行使条件与完整事项](条文补录2101.lean#L12) · [第 18 条 · 所引规范类别与依据范围](条文补录31701.lean#L9) · [第 19 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 20 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [第 24 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 26 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 28 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 29 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 31 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [32](福州保税区条例.lean#L45) · [33](福州保税区条例.lean#L70) · [第 35 条 · 施行日](条文补录14201.lean#L14) |
+| [福州保税区条例](原文/福州保税区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285e3f131d75) | 35 | [第 1 条 · 立法目的中相邻的多项目标](条文补录23701.lean#L11) · [2](福州保税区条例.lean#L106) · [3](福州保税区条例.lean#L127) · [第 4 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 5 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 6 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 7 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 8 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L9) · [第 9 条 · 备案报送与收件事实](条文补录11601.lean#L13) · [10](福州保税区条例.lean#L11) · [11](福州保税区条例.lean#L147) · [第 12 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 13 条 · 前件和对应事项之事后办理](条文补录19501.lean#L8) · [第 14 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L10) · [16](福州保税区条例.lean#L164) · [第 17 条 · 行使条件与完整事项](条文补录2101.lean#L12) · [第 18 条 · 所引规范类别与依据范围](条文补录31701.lean#L9) · [第 19 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 20 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [21](福州保税区条例.lean#L178) · [22](福州保税区条例.lean#L196) · [23](福州保税区条例.lean#L212) · [第 24 条 · 另有规定例外核对](条文补录8001.lean#L26) · [25](福州保税区条例.lean#L238) · [第 26 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [27](福州保税区条例.lean#L254) · [第 28 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 29 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 31 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [32](福州保税区条例.lean#L45) · [33](福州保税区条例.lean#L70) · [34](福州保税区条例.lean#L269) · [第 35 条 · 施行日](条文补录14201.lean#L14) |
 | [福州市专利保护与促进若干规定](原文/福州市专利保护与促进若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612812a1115328) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 并列三项任务](条文补录1101.lean#L13) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L138) · [第 6 条 · 义务](行为规范001.lean#L142) · [第 7 条 · 制定编制主体](条文补录2201.lean#L12) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [9](福州市专利保护与促进若干规定.lean#L11) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 14 条 · 可选申请及提议](条文补录3101.lean#L12) · [第 15 条 · 义务](行为规范001.lean#L146) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 17 条 · 期限余量](数值规则.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L150) · [第 19 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [第 20 条 · 当时授权分支核对](条文补录3701.lean#L12) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 22 条 · 施行日](条文补录14201.lean#L31) |
 | [福州市中小学校学生安全防范和伤害事故处理条例](原文/福州市中小学校学生安全防范和伤害事故处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612805e14b478f) | 33 | [1](福州市中小学校学生安全防范和伤害事故处理条例.lean#L11) · [2](福州市中小学校学生安全防范和伤害事故处理条例.lean#L23) · [3](福州市中小学校学生安全防范和伤害事故处理条例.lean#L38) · [第 4 条 · 义务](行为规范001.lean#L157) · [5](福州市中小学校学生安全防范和伤害事故处理条例.lean#L51) · [6](福州市中小学校学生安全防范和伤害事故处理条例.lean#L64) · [第 7 条 · 义务](行为规范001.lean#L161) · [8](福州市中小学校学生安全防范和伤害事故处理条例.lean#L76) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [10](福州市中小学校学生安全防范和伤害事故处理条例.lean#L89) · [第 11 条 · 义务与禁止](条文补录601.lean#L14) · [第 12 条 · 两项禁止](条文补录601.lean#L27) · [第 13 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 14 条 · 条件禁止](条文补录401.lean#L28) · [第 15 条 · 直接负责事项](条文补录801.lean#L11) · [16](福州市中小学校学生安全防范和伤害事故处理条例.lean#L112) · [第 17 条 · 分句条件义务](条文补录601.lean#L40) · [第 18 条 · 期限余量](数值规则.lean#L24) · [第 19 条 · 禁止行为](条文补录001.lean#L34) · [第 20 条 · 分句条件义务](条文补录601.lean#L53) · [第 21 条 · 分句条件义务](条文补录601.lean#L66) · [第 22 条 · 任一情形](条文补录001.lean#L50) · [第 23 条 · 任一情形](条文补录001.lean#L74) · [24](福州市中小学校学生安全防范和伤害事故处理条例.lean#L126) · [第 25 条 · 任一情形](条文补录001.lean#L92) · [26](福州市中小学校学生安全防范和伤害事故处理条例.lean#L145) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L39) · [31](福州市中小学校学生安全防范和伤害事故处理条例.lean#L158) · [32](福州市中小学校学生安全防范和伤害事故处理条例.lean#L171) · [33](福州市中小学校学生安全防范和伤害事故处理条例.lean#L185) |
 | [福州市人民代表大会代表建议、批评和意见处理办法](原文/福州市人民代表大会代表建议、批评和意见处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807e70949c9) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](福州市人民代表大会代表建议、批评和意见处理办法.lean#L11) · [3](福州市人民代表大会代表建议、批评和意见处理办法.lean#L27) · [4](福州市人民代表大会代表建议、批评和意见处理办法.lean#L46) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [6](福州市人民代表大会代表建议、批评和意见处理办法.lean#L60) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L168) · [第 9 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 10 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L172) · [第 12 条 · 工作日数余量](条文补录001.lean#L108) · [第 13 条 · 期限余量](数值规则.lean#L39) · [第 14 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 15 条 · 工作日数余量](条文补录001.lean#L122) · [第 16 条 · 并列义务](条文补录401.lean#L41) · [第 17 条 · 义务](行为规范001.lean#L176) · [第 18 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 19 条 · 条件义务](条文补录401.lean#L54) · [第 20 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 21 条 · 数量上限](条文补录101.lean#L13) · [第 22 条 · 条件义务](条文补录401.lean#L67) · [第 23 条 · 说明与告知内容核对](条文补录3001.lean#L12) · [第 24 条 · 并列行为核对](条文补录2301.lean#L12) · [第 25 条 · 工作日数余量](条文补录001.lean#L137) · [第 26 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 28 条 · 阶段义务](条文补录501.lean#L15) · [第 29 条 · 义务](行为规范001.lean#L180) · [30](福州市人民代表大会代表建议、批评和意见处理办法.lean#L77) · [第 31 条 · 并列两项任务](条文补录1101.lean#L26) · [第 32 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 33 条 · 参照依据与可比性记录](条文补录13501.lean#L10) · [第 34 条 · 施行日](条文补录14201.lean#L45) |
@@ -3148,7 +3420,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [福州市轨道交通条例](原文/福州市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f4b9a834d9) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 地域和事项](条文补录301.lean#L869) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L176) · [第 4 条 · 并列原则核对](条文补录1401.lean#L273) · [第 5 条 · 义务](行为规范001.lean#L934) · [第 6 条 · 直接负责事项](条文补录801.lean#L551) · [第 7 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 8 条 · 鼓励事项](条文补录1501.lean#L348) · [第 9 条 · 并列两项任务](条文补录1101.lean#L429) · [第 10 条 · 义务](行为规范001.lean#L938) · [第 11 条 · 规划方案核对](条文补录1401.lean#L286) · [第 12 条 · 结合情形核对](条文补录2701.lean#L220) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L233) · [第 14 条 · 符合要求核对](条文补录3801.lean#L250) · [第 15 条 · 明示途径核对](条文补录2701.lean#L246) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L820) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L181) · [第 18 条 · 制定编制主体](条文补录2201.lean#L441) · [第 19 条 · 并列行为核对](条文补录2301.lean#L250) · [第 20 条 · 分句条件义务](条文补录601.lean#L833) · [第 21 条 · 义务](行为规范001.lean#L942) · [第 22 条 · 义务](行为规范001.lean#L946) · [第 23 条 · 义务](行为规范001.lean#L950) · [第 24 条 · 工作日数余量](条文补录001.lean#L2247) · [第 25 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L79) · [第 26 条 · 义务](行为规范001.lean#L954) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 28 条 · 并列行为核对](条文补录2301.lean#L264) · [第 29 条 · 擅自行为限制](条文补录1301.lean#L429) · [第 30 条 · 可选申请及提议](条文补录3101.lean#L334) · [第 31 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L45) · [32](福州市轨道交通条例.lean#L11) · [第 33 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L301) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 35 条 · 依法办理主体核对](条文补录5501.lean#L110) · [第 36 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 37 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 38 条 · 阶段义务](条文补录501.lean#L340) · [第 39 条 · 禁止行为](条文补录001.lean#L2268) · [第 40 条 · 禁止行为](条文补录001.lean#L2286) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 42 条 · 条件义务](条文补录401.lean#L847) · [第 43 条 · 前件合读与选择办理](条文补录15301.lean#L407) · [第 44 条 · 及时办理](条文补录1201.lean#L429) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 46 条 · 罚款区间](条文补录001.lean#L2309) · [第 47 条 · 同版引款前件](条文补录10201.lean#L12) · [第 48 条 · 条件权利行使](条文补录901.lean#L506) · [第 49 条 · 罚款区间](条文补录001.lean#L2327) · [第 50 条 · 罚款区间](数值规则.lean#L579) · [第 51 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L113) · [第 52 条 · 罚款区间](条文补录001.lean#L2341) · [第 53 条 · 罚款区间](条文补录001.lean#L2357) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L845) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L858) · [第 56 条 · 施行日](条文补录14401.lean#L28) |
 | [福州市除四害条例](原文/福州市除四害条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9b7d03a77) | 29 | [1](福州市除四害条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L917) · [第 3 条 · 授权范围和办理记录](条文补录10901.lean#L63) · [第 4 条 · 直接负责事项](条文补录801.lean#L581) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 6 条 · 义务](行为规范001.lean#L1014) · [第 7 条 · 义务](行为规范001.lean#L1018) · [第 8 条 · 义务](行为规范001.lean#L1022) · [第 9 条 · 直接负责事项](条文补录801.lean#L596) · [第 10 条 · 分工和事项分别核对](条文补录6801.lean#L55) · [第 11 条 · 义务](行为规范001.lean#L1026) · [第 12 条 · 义务](行为规范001.lean#L1030) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L455) · [第 14 条 · 办理事项与权限核对](条文补录9801.lean#L174) · [第 15 条 · 办理事项与权限核对](条文补录9801.lean#L192) · [第 16 条 · 义务](行为规范001.lean#L1034) · [第 17 条 · 按项核对办理要求](条文补录9301.lean#L369) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [第 19 条 · 日数余量](条文补录001.lean#L2426) · [第 20 条 · 同案两步履行核对](条文补录6001.lean#L160) · [第 21 条 · 日数余量](条文补录001.lean#L2440) · [第 22 条 · 主体许可行为](条文补录901.lean#L519) · [第 23 条 · 义务](行为规范001.lean#L1038) · [第 24 条 · 义务](行为规范001.lean#L1042) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 26 条 · 罚款区间](数值规则.lean#L597) · [第 27 条 · 处理依据转引核对](条文补录13701.lean#L119) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L897) · [第 29 条 · 施行日](条文补录14201.lean#L617) |
 | [福州市食用农产品质量安全管理办法](原文/福州市食用农产品质量安全管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286085741fa2) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L626) · [第 2 条 · 规定要求核对](条文补录1401.lean#L312) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L278) · [第 4 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [第 5 条 · 义务](行为规范001.lean#L1087) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L285) · [第 8 条 · 标准规范核对](条文补录1401.lean#L325) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L468) · [11](福州市食用农产品质量安全管理办法.lean#L11) · [12](福州市食用农产品质量安全管理办法.lean#L22) · [第 13 条 · 分句前提与独立义务核查](条文补录19701.lean#L62) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 15 条 · 同句分段核对义务与义务](条文补录13001.lean#L48) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L426) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 18 条 · 并列行动分别核对](条文补录6001.lean#L190) · [第 19 条 · 并列两项任务](条文补录1101.lean#L494) · [第 20 条 · 义务](行为规范001.lean#L1091) · [第 21 条 · 限期指令核对](条文补录2601.lean#L82) · [第 22 条 · 罚款区间](条文补录001.lean#L2575) · [第 23 条 · 罚款区间](数值规则.lean#L657) · [第 24 条 · 罚款区间](条文补录001.lean#L2589) · [第 25 条 · 处罚条件及认定核对](条文补录13701.lean#L155) · [26](福州市食用农产品质量安全管理办法.lean#L33) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L962) · [第 28 条 · 施行日](条文补录14201.lean#L659) |
-| [福州长乐国际机场保护条例](原文/福州长乐国际机场保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed8d152d48) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L641) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L81) · [第 3 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 4 条 · 并列行为核对](条文补录2301.lean#L292) · [第 5 条 · 日数余量](条文补录001.lean#L2603) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L273) · [第 10 条 · 禁止分支的明文例外](条文补录11501.lean#L30) · [第 11 条 · 义务](行为规范001.lean#L1098) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 13 条 · 书面方式](条文补录1201.lean#L494) · [第 14 条 · 书面方式](条文补录1201.lean#L507) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 19 条 · 条件义务](条文补录401.lean#L912) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L386) · [第 22 条 · 当时履责分支核对](条文补录3701.lean#L194) · [第 23 条 · 罚款区间](数值规则.lean#L671) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L442) · [第 25 条 · 责令停止事项核对](条文补录8901.lean#L26) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L24) · [第 27 条 · 罚款区间](条文补录001.lean#L2617) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L458) · [第 29 条 · 罚款区间](条文补录001.lean#L2630) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L474) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L490) · [第 32 条 · 追责前提及认定核对](条文补录13701.lean#L173) · [33](福州长乐国际机场保护条例.lean#L11) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L975) · [第 35 条 · 公告发布主体](条文补录2201.lean#L467) · [第 36 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 37 条 · 施行日](条文补录14201.lean#L673) |
+| [福州长乐国际机场保护条例](原文/福州长乐国际机场保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed8d152d48) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L641) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L81) · [第 3 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 4 条 · 并列行为核对](条文补录2301.lean#L292) · [第 5 条 · 日数余量](条文补录001.lean#L2603) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L520) · [8](福州长乐国际机场保护条例.lean#L36) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L273) · [第 10 条 · 禁止分支的明文例外](条文补录11501.lean#L30) · [第 11 条 · 义务](行为规范001.lean#L1098) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 13 条 · 书面方式](条文补录1201.lean#L494) · [第 14 条 · 书面方式](条文补录1201.lean#L507) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 19 条 · 条件义务](条文补录401.lean#L912) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L386) · [第 22 条 · 当时履责分支核对](条文补录3701.lean#L194) · [第 23 条 · 罚款区间](数值规则.lean#L671) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L442) · [第 25 条 · 责令停止事项核对](条文补录8901.lean#L26) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L24) · [第 27 条 · 罚款区间](条文补录001.lean#L2617) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L458) · [第 29 条 · 罚款区间](条文补录001.lean#L2630) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L474) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L490) · [第 32 条 · 追责前提及认定核对](条文补录13701.lean#L173) · [33](福州长乐国际机场保护条例.lean#L11) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L975) · [第 35 条 · 公告发布主体](条文补录2201.lean#L467) · [第 36 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 37 条 · 施行日](条文补录14201.lean#L673) |
 | [福清融侨经济技术开发区条例](原文/福清融侨经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128657a262458) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L656) · [2](福清融侨经济技术开发区条例.lean#L11) · [3](福清融侨经济技术开发区条例.lean#L23) · [第 4 条 · 列举事项的分项归属](条文补录12801.lean#L165) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 6 条 · 列举事项的分项归属](条文补录12801.lean#L182) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [8](福清融侨经济技术开发区条例.lean#L35) · [第 9 条 · 遵守执行核对](条文补录3801.lean#L292) · [第 10 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L403) · [第 11 条 · 办理程度核对](条文补录2501.lean#L247) · [第 12 条 · 并列行为核对](条文补录2301.lean#L306) · [13](福清融侨经济技术开发区条例.lean#L47) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L146) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L298) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L264) · [17](福清融侨经济技术开发区条例.lean#L60) · [第 18 条 · 义务](行为规范001.lean#L123) · [第 19 条 · 明列事项的承办核对](条文补录10601.lean#L165) · [第 20 条 · 同案两步履行核对](条文补录6001.lean#L205) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L282) · [第 22 条 · 义务](行为规范001.lean#L127) · [第 23 条 · 义务](行为规范001.lean#L131) · [第 24 条 · 可选办理方式](条文补录3101.lean#L348) · [25](福清融侨经济技术开发区条例.lean#L71) · [26](福清融侨经济技术开发区条例.lean#L85) · [27](福清融侨经济技术开发区条例.lean#L96) · [第 28 条 · 可选行为记录](条文补录9901.lean#L183) · [第 29 条 · 义务分支的明文例外](条文补录11501.lean#L48) · [30](福清融侨经济技术开发区条例.lean#L111) · [第 31 条 · 前件和对应事项之事实前提](条文补录19501.lean#L260) · [第 32 条 · 数量上限](条文补录101.lean#L516) · [第 33 条 · 明列依据与办理记录核对](条文补录7401.lean#L161) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L311) · [第 35 条 · 决定审批主体](条文补录2201.lean#L480) · [第 36 条 · 可选办理依据核对](条文补录6301.lean#L90) · [37](福清融侨经济技术开发区条例.lean#L124) · [第 38 条 · 直接适用与事项核对](条文补录8501.lean#L277) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L506) · [第 40 条 · 施行日](条文补录14401.lean#L42) |
 | [福州市人民代表大会及其常务委员会立法条例](原文/福州市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019666ba2eb74c11) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 5 条 · 义务](行为规范001.lean#L187) · [第 6 条 · 义务](行为规范001.lean#L191) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 8 条 · 可选决策程序](条文补录3101.lean#L40) · [第 9 条 · 义务](行为规范001.lean#L195) · [第 10 条 · 义务](行为规范001.lean#L199) · [第 11 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 14 条 · 日数余量](条文补录001.lean#L153) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 16 条 · 明示途径核对](条文补录2701.lean#L25) · [第 17 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 18 条 · 明确事项核对](条文补录3001.lean#L25) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 21 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 22 条 · 义务和选项分句分别核对](条文补录10301.lean#L60) · [第 23 条 · 派员职责核对](条文补录2801.lean#L13) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 26 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 28 条 · 过半数](条文补录101.lean#L26) · [第 29 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 30 条 · 条件义务](条文补录401.lean#L80) · [第 31 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 32 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 34 条 · 条件许可行为](条文补录901.lean#L12) · [第 35 条 · 可选议事与提交程序](条文补录3101.lean#L96) · [第 36 条 · 派员职责核对](条文补录2801.lean#L26) · [第 37 条 · 分句条件义务](条文补录601.lean#L79) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 39 条 · 征求职责核对](条文补录2801.lean#L39) · [第 40 条 · 报告报送要求](条文补录2401.lean#L11) · [第 41 条 · 数量下限](条文补录101.lean#L39) · [第 42 条 · 条件义务](条文补录401.lean#L93) · [第 43 条 · 过半数](条文补录101.lean#L50) · [第 44 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 45 条 · 可选决策程序](条文补录3101.lean#L110) · [第 46 条 · 暂缓表决记录](条文补录9901.lean#L12) · [第 47 条 · 可选决策程序](条文补录3101.lean#L124) · [第 48 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 49 条 · 期限余量](数值规则.lean#L53) · [第 50 条 · 及时办理](条文补录1201.lean#L13) · [第 51 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 52 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 53 条 · 主体许可行为](条文补录901.lean#L25) · [第 54 条 · 过半数](条文补录101.lean#L63) · [第 55 条 · 地方解释的效力层级](条文补录18601.lean#L26) · [第 56 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 57 条 · 条件义务](条文补录401.lean#L106) · [第 58 条 · 日数余量](条文补录001.lean#L166) · [第 59 条 · 义务](行为规范001.lean#L203) · [第 60 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 61 条 · 按条内指引核对完整前件与适用依据分支](条文补录18501.lean#L28) · [第 62 条 · 可选议事与提交程序](条文补录3101.lean#L138) · [第 63 条 · 条件许可行为](条文补录901.lean#L38) · [第 64 条 · 提请决定与决定记录](条文补录11601.lean#L30) · [第 65 条 · 公告发布主体](条文补录2201.lean#L25) · [第 66 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 67 条 · 主体许可行为](条文补录901.lean#L51) · [第 68 条 · 条件义务](条文补录401.lean#L119) · [第 69 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 70 条 · 机构身份与可选事项记录](条文补录13401.lean#L10) · [第 71 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 72 条 · 施行日](条文补录14201.lean#L59) |
 | [福州市人民代表大会常务委员会任免国家机关工作人员条例](原文/福州市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430175725471de42e9) | 29 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 4 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 5 条 · 办理管理主体](条文补录2201.lean#L38) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 10 条 · 报告报送要求](条文补录2401.lean#L24) · [第 11 条 · 在字限定与同案行为核对](条文补录14801.lean#L11) · [第 12 条 · 条件义务](条文补录401.lean#L132) · [第 13 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 14 条 · 分句条件义务](条文补录601.lean#L92) · [第 15 条 · 条件义务](条文补录401.lean#L145) · [第 16 条 · 条件义务](条文补录401.lean#L158) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 18 条 · 行使条件与完整事项](条文补录2101.lean#L64) · [第 19 条 · 暂缓表决记录](条文补录9901.lean#L31) · [第 20 条 · 撤回后终止审议或质询](条文补录18601.lean#L43) · [第 21 条 · 可选办理方式](条文补录3101.lean#L152) · [第 22 条 · 过半数](条文补录101.lean#L78) · [第 23 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 24 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 25 条 · 阶段义务](条文补录501.lean#L28) · [第 26 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 27 条 · 许可条件与方式](条文补录2101.lean#L77) · [第 28 条 · 分句条件义务](条文补录601.lean#L105) · [第 29 条 · 施行日](条文补录14201.lean#L76) |

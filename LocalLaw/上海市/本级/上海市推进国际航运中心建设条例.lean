@@ -42,3 +42,23 @@ example : specialPlanRequirements true true true = true := by decide
 example : specialPlanRequirements true true false = false := by decide
 
 end LocalLaw.«上海市».«上海市推进国际航运中心建设条例»
+
+
+/- 《上海市推进国际航运中心建设条例》
+上海市人民代表大会常务委员会 · 索引公布日 2024-12-31，施行日 2025-02-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601954b29a07e771f
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市推进国际航运中心建设条例».Extra21
+
+/- 原文
+第二十一条　本市发挥中国（上海）自由贸易试验区临港新片区制度创新优势，为“中国洋山港”国际船舶登记提供便利服务。
+-/
+
+/- 全文。依托临港制度创新便利中国洋山港国际船舶登记。 -/
+def internationalShipRegistrationHelp21 (lingangNewArea chinaYangshanRegistration convenienceService : Bool) : Bool := lingangNewArea && chinaYangshanRegistration && convenienceService
+theorem internationalShipRegistrationHelp21Positive : internationalShipRegistrationHelp21 true true true = true := rfl
+example : internationalShipRegistrationHelp21 true true true = true := rfl
+example : internationalShipRegistrationHelp21 true false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市推进国际航运中心建设条例».Extra21

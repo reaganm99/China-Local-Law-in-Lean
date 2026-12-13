@@ -59,3 +59,27 @@ example : (replyDuty .cannotResolveOrAdopt).explainSpecificReasonsTruthfully = t
 example : (replyDuty .resolvedOrAdopted).implement = false := rfl
 
 end LocalLaw.«天津市».«本级».«天津市人民代表大会代表建议、批评和意见工作条例»
+
+
+/- 《天津市人民代表大会代表建议、批评和意见工作条例》
+天津市人民代表大会常务委员会 · 索引公布日 2022-12-01，施行日 2022-12-01
+https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e6d1acd
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市人民代表大会代表建议、批评和意见工作条例».Extra5
+
+/- 原文
+第五条　代表要围绕改革发展稳定大局和人民群众普遍关注的问题，积极提出建议、批评和意见。
+-/
+
+/- 代表建议批评意见的着眼点。代表围绕改革发展稳定和群众普遍关注问题积极建言 -/
+def deputyProposalSubjectMatter (peopleCongressDeputy reformDevelopmentStability publicConcern proposal criticism opinion : Bool) : Bool :=
+  peopleCongressDeputy && (reformDevelopmentStability || publicConcern) && (proposal || criticism || opinion)
+
+theorem deputyProposalSubjectMatterBoundary :
+    deputyProposalSubjectMatter true true true true true true = true ∧ deputyProposalSubjectMatter false true true true true true = false := by decide
+
+example : deputyProposalSubjectMatter true true true true true true = true := by decide
+example : deputyProposalSubjectMatter false true true true true true = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市人民代表大会代表建议、批评和意见工作条例».Extra5

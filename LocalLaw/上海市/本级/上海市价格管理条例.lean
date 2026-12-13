@@ -62,3 +62,23 @@ example : seriousPriceViolation 0 20000 false false false false false false = tr
 example : seriousPriceViolation 0 0 true false false false false false = false := by decide
 
 end LocalLaw.«上海市».«本级».«上海市价格管理条例»
+
+
+/- 《上海市价格管理条例》
+上海市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161285cc89f1c03
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161285cc89f1c03
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市价格管理条例».Extra7
+
+/- 原文
+第七条　行业协会或者行业价格协调组织接受价格主管部门的指导、监督或者委托，配合价格主管部门依法做好本行业的价格协调和监督工作。
+-/
+
+/- 全文。行业组织受价格机关指导监督或委托，配合行业价格协调监督。 -/
+def industryPriceCoordination7 (industryAssociation priceCoordinationOrganization guidance supervision entrustment supportsCoordination : Bool) : Bool := (industryAssociation || priceCoordinationOrganization) && (guidance || supervision || entrustment) && supportsCoordination
+theorem industryPriceCoordination7Positive : industryPriceCoordination7 false true true false false true = true := rfl
+example : industryPriceCoordination7 false true true false false true = true := rfl
+example : industryPriceCoordination7 false true false false false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市价格管理条例».Extra7

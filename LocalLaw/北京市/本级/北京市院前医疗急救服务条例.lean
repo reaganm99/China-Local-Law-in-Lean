@@ -123,3 +123,27 @@ example : (amount58 2 4999999, amount58 2 5000000, amount58 2 10000000, amount58
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市院前医疗急救服务条例»
+
+
+/- 《北京市院前医疗急救服务条例》
+北京市人民代表大会常务委员会 · 索引公布日 2021-05-27，施行日 2021-05-27
+https://flk.npc.gov.cn/detail?id=ff80818179f5d52f0179f8ce9aea01c8
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市院前医疗急救服务条例».Extra29
+
+/- 原文
+第二十九条　院前医疗急救机构应当为有需要的急、危、重患者提供搬抬服务，患者家属和现场相关人员应当予以配合。
+-/
+
+/- 搬抬服务与协助义务。院前急救机构应为需要搬抬的急危重患者提供服务，家属及现场相关人员配合 -/
+def prehospitalPatientMovementService (prehospitalService urgentCriticalOrSeverePatient movementAssistanceNeeded : Bool) : Bool :=
+  prehospitalService && urgentCriticalOrSeverePatient && movementAssistanceNeeded
+
+theorem prehospitalPatientMovementServiceBoundary :
+    prehospitalPatientMovementService true true true = true ∧ prehospitalPatientMovementService true true false = false := by decide
+
+example : prehospitalPatientMovementService true true true = true := by decide
+example : prehospitalPatientMovementService true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市院前医疗急救服务条例».Extra29

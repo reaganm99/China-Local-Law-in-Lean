@@ -318,3 +318,58 @@ example : disciplineGround true false false = true := rfl
 example : disciplineGround false false false = false := rfl
 
 end LocalLaw.«重庆市».«本级».«重庆市植物检疫条例»
+
+
+/- 《重庆市植物检疫条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2018-11-30，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167a6da320b1f35
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市植物检疫条例».Extra6
+
+/- 原文
+第六条　农业植物检疫和林业植物检疫分工范围如下：
+（一）农业植物检疫范围：粮、棉、油（不含木本油料）、麻、桑、茶、糖、菜、烟、水果、食用菌、绿肥等植物、植物的各部分，包括种子、苗木和其他繁殖材料，以及来源于上述植物，未经加工或者虽经加工仍有可能传播疫情的植物产品。
+（二）林业植物检疫范围：乔木、灌木、竹类、干果、花卉、中药材、木本油料、香料、牧草和用于绿化的地被植物等林业植物、植物的各部分，包括种子、苗木和其他繁殖材料，以及来源于上述植物，未经加工或者虽经加工仍有可能传播疫情的植物产品。
+-/
+
+/- 农业和林业检疫分工。按条文所列农业或林业植物类别确定行政管辖，采用1表示农业、2表示林业、0表示不适用。 -/
+inductive PlantOriginCategory where
+  | agricultural | forestry | other
+  deriving DecidableEq
+def plantQuarantineJurisdiction : PlantOriginCategory → Nat
+  | .agricultural => 1
+  | .forestry => 2
+  | .other => 0
+theorem plantQuarantineJurisdictionClassification : plantQuarantineJurisdiction .agricultural = 1 := by rfl
+example : plantQuarantineJurisdiction .agricultural = 1 := by decide
+example : plantQuarantineJurisdiction .other ≠ 1 := by decide
+
+/- 原文
+第十五条　疫区、疫点内，可能被检疫性有害生物污染的生产机械、运输工具、场地和仓库等，其所有者、经营者应当在植物检疫机构的监督和指导下及时清洗、消毒。
+-/
+
+/- 疫区疫点管理义务。在划定区域且认定有污染风险时，所有者经营者在检疫机构监督指导下及时履行法定处置。 -/
+def plantInspectionAdministrativeCompliance (designatedAffectedArea potentiallyContaminatedCoveredAsset inspectionAgencySupervision inspectionAgencyGuidance timelyLawfulTreatment : Bool) : Bool :=
+  !(designatedAffectedArea && potentiallyContaminatedCoveredAsset) || (inspectionAgencySupervision && inspectionAgencyGuidance && timelyLawfulTreatment)
+theorem plantInspectionAdministrativeComplianceRequired (inspectionAgencySupervision inspectionAgencyGuidance timelyLawfulTreatment : Bool) :
+    plantInspectionAdministrativeCompliance true true inspectionAgencySupervision inspectionAgencyGuidance timelyLawfulTreatment = true ↔ inspectionAgencySupervision = true ∧ inspectionAgencyGuidance = true ∧ timelyLawfulTreatment = true := by
+  simp [plantInspectionAdministrativeCompliance, Bool.and_eq_true, and_assoc]
+example : plantInspectionAdministrativeCompliance true true true true true = true := by decide
+example : plantInspectionAdministrativeCompliance true true false true true = false := by decide
+
+/- 原文
+第三十四条　本条例所称的植物产品，是指来源于植物未经加工或者虽经加工但仍有可能传播病虫害的产品，包括粮食、豆、棉花、油、麻、烟草、籽仁、干果、鲜果、蔬菜、花卉、生药材、木材、木质包装材料、饲料等。
+-/
+
+/- 植物产品定义。来源于植物且未经加工，或者虽经加工仍可能传播病虫害，属植物产品。 -/
+def regulatedPlantProduct (plantOrigin unprocessed processedCanSpreadPestOrDisease : Bool) : Bool :=
+  plantOrigin && (unprocessed || processedCanSpreadPestOrDisease)
+theorem regulatedPlantProductIff (plantOrigin unprocessed processedCanSpreadPestOrDisease : Bool) :
+    regulatedPlantProduct plantOrigin unprocessed processedCanSpreadPestOrDisease = true ↔
+    plantOrigin = true ∧ (unprocessed = true ∨ processedCanSpreadPestOrDisease = true) := by
+  simp [regulatedPlantProduct, Bool.and_eq_true, Bool.or_eq_true]
+example : regulatedPlantProduct true false true = true := by decide
+example : regulatedPlantProduct true false false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市植物检疫条例».Extra6

@@ -32,3 +32,27 @@ example : (daysLeft15 2 false 2, daysLeft15 2 false 3, daysLeft15 2 false 4, day
     (some 1, some 0, some (-1), none) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国城市居民委员会组织法》办法»
+
+
+/- 《北京市实施《中华人民共和国城市居民委员会组织法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2026-07-31，施行日 2026-12-01
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0570acb60460f
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国城市居民委员会组织法》办法».Extra37
+
+/- 原文
+第三十七条　本市分级分类开展覆盖居民委员会成员以及其他社区工作者、居务监督委员会成员的教育培训，帮助提升政治素质、法治意识、政策水平和服务能力。
+-/
+
+/- 居民委员会及相关人员分级培训。市分级分类培训居委会成员、其他社区工作者及居务监督委员会成员 -/
+def communityWorkerPublicTraining (municipalTraining tailoredByLevelAndCategory residentCommitteeMember communityWorker communityOversightMember : Bool) : Bool :=
+  municipalTraining && tailoredByLevelAndCategory && (residentCommitteeMember || communityWorker || communityOversightMember)
+
+theorem communityWorkerPublicTrainingBoundary :
+    communityWorkerPublicTraining true true true true true = true ∧ communityWorkerPublicTraining true false true true true = false := by decide
+
+example : communityWorkerPublicTraining true true true true true = true := by decide
+example : communityWorkerPublicTraining true false true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国城市居民委员会组织法》办法».Extra37

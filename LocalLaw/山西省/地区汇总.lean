@@ -1904,6 +1904,17 @@ import LocalLaw.«山西省».«本级».«条文补录32903»
 import LocalLaw.«山西省».«本级».«条文补录33001»
 import LocalLaw.«山西省».«本级».«条文补录3301»
 import LocalLaw.«山西省».«本级».«条文补录3401»
+import LocalLaw.«山西省».«本级».«条文补录34101»
+import LocalLaw.«山西省».«本级».«条文补录34201»
+import LocalLaw.«山西省».«本级».«条文补录34301»
+import LocalLaw.«山西省».«本级».«条文补录34401»
+import LocalLaw.«山西省».«本级».«条文补录34501»
+import LocalLaw.«山西省».«本级».«条文补录34502»
+import LocalLaw.«山西省».«本级».«条文补录34601»
+import LocalLaw.«山西省».«本级».«条文补录34602»
+import LocalLaw.«山西省».«本级».«条文补录34701»
+import LocalLaw.«山西省».«本级».«条文补录34702»
+import LocalLaw.«山西省».«本级».«条文补录34801»
 import LocalLaw.«山西省».«本级».«条文补录3501»
 import LocalLaw.«山西省».«本级».«条文补录3601»
 import LocalLaw.«山西省».«本级».«条文补录3701»

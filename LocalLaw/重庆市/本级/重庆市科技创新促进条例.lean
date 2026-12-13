@@ -79,3 +79,32 @@ example : comprehensiveEvaluation True True True True := by unfold comprehensive
 example : ¬ comprehensiveEvaluation True True False True := by unfold comprehensiveEvaluation; decide
 
 end LocalLaw.«重庆市».«重庆市科技创新促进条例»
+
+
+/- 《重庆市科技创新促进条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2021-11-25，施行日 2022-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818093af5c0180ca682da12299
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市科技创新促进条例».Extra50
+
+/- 原文
+第五十条　本市建立军地科技协同创新机制，协调军地共用重大科研基地和基础设施布局建设，支持各类创新资源参与国防科技创新，推动军地科技资源双向开放共享、技术交流和成果双向转化应用。
+-/
+
+/- 军地科技协作行政职责。建立协作机制，协调科研基础设施与资源开放，推动交流和成果转化。仅核对行政机制。 -/
+def civilMilitaryResearchGovernance (collaborationMechanism coordinatesResearchFacilities supportsResourceParticipation twoWayResourceSharing researchExchangeAndTransfer : Bool) : Bool :=
+  collaborationMechanism && coordinatesResearchFacilities && supportsResourceParticipation && twoWayResourceSharing && researchExchangeAndTransfer
+
+theorem civilMilitaryResearchGovernanceIff (collaborationMechanism coordinatesResearchFacilities supportsResourceParticipation twoWayResourceSharing researchExchangeAndTransfer : Bool) :
+    civilMilitaryResearchGovernance collaborationMechanism coordinatesResearchFacilities supportsResourceParticipation twoWayResourceSharing researchExchangeAndTransfer = true ↔ collaborationMechanism = true ∧ coordinatesResearchFacilities = true ∧ supportsResourceParticipation = true ∧ twoWayResourceSharing = true ∧ researchExchangeAndTransfer = true := by
+  simp [civilMilitaryResearchGovernance, Bool.and_eq_true, and_assoc]
+
+example : civilMilitaryResearchGovernance true true true true true = true := by decide
+example : civilMilitaryResearchGovernance false true true true true = false := by decide
+example : civilMilitaryResearchGovernance true false true true true = false := by decide
+example : civilMilitaryResearchGovernance true true false true true = false := by decide
+example : civilMilitaryResearchGovernance true true true false true = false := by decide
+example : civilMilitaryResearchGovernance true true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市科技创新促进条例».Extra50

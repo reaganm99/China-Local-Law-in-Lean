@@ -1,0 +1,17 @@
+{
+  "title": "天津市控制吸烟条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2012-03-28",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf10800ef5",
+  "total": 27,
+  "articles": [
+    {
+      "number": 9,
+      "part": "公务及大型公共活动控烟",
+      "rule": "公务和大型公共活动不吸烟不备烟不敬烟",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市控制吸烟条例».publicEventsTobaccoRuleBoundary",
+      "text": "第九条　在各类公务和大型公共活动中不吸烟、不备烟、不敬烟。"
+    }
+  ]
+}

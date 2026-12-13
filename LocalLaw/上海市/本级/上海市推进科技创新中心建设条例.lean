@@ -51,3 +51,23 @@ example : canExcludeFromAnnualPerformancePay false false false false = false := 
 example : canExcludeFromAnnualPerformancePay true true true true = false := by decide
 
 end LocalLaw.«上海市».«上海市推进科技创新中心建设条例»
+
+
+/- 《上海市推进科技创新中心建设条例》
+上海市人民代表大会 · 索引公布日 2020-01-20，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff80808171e9e18101727e2e7c047dd7
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市推进科技创新中心建设条例».Extra3
+
+/- 原文
+第三条　本市按照国家战略部署，将上海建设成为创新主体活跃、创新人才集聚、创新能力突出、创新生态优良的综合性、开放型具有全球影响力的科技创新中心，成为科技创新重要策源地、自主创新战略高地和全球创新网络重要枢纽，为我国建设世界科技强国提供重要支撑。
+-/
+
+/- 发展目标。依国家部署建设开放综合的科技创新中心，推动主体、人才、能力与生态建设。 -/
+def scienceHubGoals3 (nationalStrategy activeInnovators talentConcentration innovationCapacity openEcosystem : Bool) : Bool := nationalStrategy && activeInnovators && talentConcentration && innovationCapacity && openEcosystem
+theorem scienceHubGoals3Positive : scienceHubGoals3 true true true true true = true := rfl
+example : scienceHubGoals3 true true true true true = true := rfl
+example : scienceHubGoals3 true false true true true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市推进科技创新中心建设条例».Extra3

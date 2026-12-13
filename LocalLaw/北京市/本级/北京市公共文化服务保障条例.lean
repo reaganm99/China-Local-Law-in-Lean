@@ -63,3 +63,27 @@ example : minimumOpeningHoursMet 42 40 42 := by unfold minimumOpeningHoursMet; d
 example : ¬ minimumOpeningHoursMet 41 40 42 := by unfold minimumOpeningHoursMet; decide
 
 end LocalLaw.«北京市».«公共文化服务保障»
+
+
+/- 《北京市公共文化服务保障条例》
+北京市人民代表大会常务委员会 · 索引公布日 2022-09-23，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183f41bbb253c81
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市公共文化服务保障条例».Extra35
+
+/- 原文
+第三十五条　本市传承古都文化，通过公共文化服务展现和阐释文物、历史建筑、历史文化街区、历史河湖水系、城址遗存等历史文化遗产所承载的文化内涵和时代价值。
+-/
+
+/- 公共文化服务展现古都遗产职责。通过公共文化服务呈现文物历史建筑历史街区水系及城址遗存的文化价值 -/
+def publicCultureHeritagePresentation (publicCulturalService listedHistoricHeritage interpretsCulturalAndContemporaryValue : Bool) : Bool :=
+  publicCulturalService && listedHistoricHeritage && interpretsCulturalAndContemporaryValue
+
+theorem publicCultureHeritagePresentationBoundary :
+    publicCultureHeritagePresentation true true true = true ∧ publicCultureHeritagePresentation true true false = false := by decide
+
+example : publicCultureHeritagePresentation true true true = true := by decide
+example : publicCultureHeritagePresentation true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市公共文化服务保障条例».Extra35

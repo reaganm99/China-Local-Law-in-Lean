@@ -133,3 +133,133 @@ example : enforcementApplication true true true true = true := rfl
 example : enforcementApplication false true true true = false := rfl
 
 end LocalLaw.«重庆市».«本级».«重庆市民兵预备役工作条例»
+
+
+/- 《重庆市民兵预备役工作条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2026-07-30，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05acda9da5ccc
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市民兵预备役工作条例».Extra7
+
+/- 原文
+第七条　符合预备役条件的公民，经选拔补充成为预备役人员，预编到现役部队或者编入预备役部队服预备役。
+凡十八周岁至三十五周岁符合服兵役条件的男性公民（以下称适龄人员），除应征服现役和预备役的以外，编入民兵组织。
+民兵分为基干民兵和普通民兵。二十八周岁以下的退出现役的士兵和经过军事训练的人员，以及选定参加军事训练的人员，编为基干民兵；其余十八周岁至三十五周岁符合服兵役条件的男性公民，编为普通民兵。
+根据需要，吸收女性公民参加基干民兵。
+少数民族自治地区的基干民兵的年龄可以适当放宽。
+-/
+
+/- 普通编入年龄范围和身份。十八至三十五岁的适龄男性，符合服役条件且未应征现役或预备役时列入民兵。基干吸纳及自治地区放宽属另列分支。 -/
+def militiaGeneralEnrollment (male eligibleForService activeOrReserveService : Bool) (age : Nat) : Bool :=
+  male && eligibleForService && !activeOrReserveService && decide (18 ≤ age ∧ age ≤ 35)
+theorem ageRangeForOrdinaryEnrolment (age : Nat) :
+    militiaGeneralEnrollment true true false age = true ↔ 18 ≤ age ∧ age ≤ 35 := by
+  simp [militiaGeneralEnrollment]
+example : militiaGeneralEnrollment true true false 35 = true := by decide
+example : militiaGeneralEnrollment true true false 36 = false := by decide
+example : militiaGeneralEnrollment true true true 18 = false := by decide
+
+/- 原文
+第十三条　基干民兵的政治教育，采取集中教育与其它方式相结合的办法进行，集中教育纳入军事训练计划，与军事训练统一实施。
+-/
+
+/- 政治教育组织。集中教育与其他方式结合，纳入统一计划与实施。仅核对组织安排。 -/
+def militiaPoliticalEducationGovernance (combinesGroupAndOtherTeaching includedInTrainingPlan implementedTogether : Bool) : Bool :=
+  combinesGroupAndOtherTeaching && includedInTrainingPlan && implementedTogether
+
+theorem militiaPoliticalEducationGovernanceIff (combinesGroupAndOtherTeaching includedInTrainingPlan implementedTogether : Bool) :
+    militiaPoliticalEducationGovernance combinesGroupAndOtherTeaching includedInTrainingPlan implementedTogether = true ↔ combinesGroupAndOtherTeaching = true ∧ includedInTrainingPlan = true ∧ implementedTogether = true := by
+  simp [militiaPoliticalEducationGovernance, Bool.and_eq_true, and_assoc]
+
+example : militiaPoliticalEducationGovernance true true true = true := by decide
+example : militiaPoliticalEducationGovernance false true true = false := by decide
+example : militiaPoliticalEducationGovernance true false true = false := by decide
+example : militiaPoliticalEducationGovernance true true false = false := by decide
+
+/- 原文
+第十五条　民兵组织的年度军事训练任务，由市人民政府和重庆警备区下达，区县（自治县）人民政府和军事领导指挥机关应当按要求完成任务。因特殊情况需要减少、免除当年训练任务的，须经市人民政府和重庆警备区批准。
+-/
+
+/- 年度任务下达及减免。市政府与警备区下达任务，区县履行；特殊情况需两者批准方可减免。 -/
+def militiaTaskRelief (exceptionalCircumstances cityApproved garrisonApproved : Bool) : Bool :=
+  exceptionalCircumstances && cityApproved && garrisonApproved
+theorem militiaTaskReliefApprovalIff (exceptionalCircumstances cityApproved garrisonApproved : Bool) :
+    militiaTaskRelief exceptionalCircumstances cityApproved garrisonApproved = true ↔
+    exceptionalCircumstances = true ∧ cityApproved = true ∧ garrisonApproved = true := by
+  simp [militiaTaskRelief, Bool.and_eq_true, and_assoc]
+example : militiaTaskRelief true true true = true := by decide
+example : militiaTaskRelief true true false = false := by decide
+
+/- 原文
+第十七条　各区县（自治县）应当建立民兵训练基地。训练基地由区县（自治县）人民武装部管理和使用。
+民兵的军事训练必须在训练基地集中进行。
+-/
+
+/- 训练基地行政职责。区县建立基地，县级人武部管理使用，培训在基地集中实施。仅核对机构职责和范围。 -/
+def countyTrainingSiteAdministration (countyEstablishesBase countyArmedForcesDepartmentManages designatedBaseUsed : Bool) : Bool :=
+  countyEstablishesBase && countyArmedForcesDepartmentManages && designatedBaseUsed
+
+theorem countyTrainingSiteAdministrationIff (countyEstablishesBase countyArmedForcesDepartmentManages designatedBaseUsed : Bool) :
+    countyTrainingSiteAdministration countyEstablishesBase countyArmedForcesDepartmentManages designatedBaseUsed = true ↔ countyEstablishesBase = true ∧ countyArmedForcesDepartmentManages = true ∧ designatedBaseUsed = true := by
+  simp [countyTrainingSiteAdministration, Bool.and_eq_true, and_assoc]
+
+example : countyTrainingSiteAdministration true true true = true := by decide
+example : countyTrainingSiteAdministration false true true = false := by decide
+example : countyTrainingSiteAdministration true false true = false := by decide
+example : countyTrainingSiteAdministration true true false = false := by decide
+
+/- 原文
+第十八条　民兵军事训练的教材、器材及其他必需物资，由军事领导指挥机关分级负责保障。
+-/
+
+/- 保障职责分配。培训物资由军事领导指挥机关按层级承担保障责任。 -/
+def trainingLogisticsAdministrativeAssignment (responsibleCommandAuthority tieredAssignment coversNecessaryTrainingResources : Bool) : Bool :=
+  responsibleCommandAuthority && tieredAssignment && coversNecessaryTrainingResources
+
+theorem trainingLogisticsAdministrativeAssignmentIff (responsibleCommandAuthority tieredAssignment coversNecessaryTrainingResources : Bool) :
+    trainingLogisticsAdministrativeAssignment responsibleCommandAuthority tieredAssignment coversNecessaryTrainingResources = true ↔ responsibleCommandAuthority = true ∧ tieredAssignment = true ∧ coversNecessaryTrainingResources = true := by
+  simp [trainingLogisticsAdministrativeAssignment, Bool.and_eq_true, and_assoc]
+
+example : trainingLogisticsAdministrativeAssignment true true true = true := by decide
+example : trainingLogisticsAdministrativeAssignment false true true = false := by decide
+example : trainingLogisticsAdministrativeAssignment true false true = false := by decide
+example : trainingLogisticsAdministrativeAssignment true true false = false := by decide
+
+/- 原文
+第二十八条　区县（自治县）的民兵、预备役工作财政预算经费，由区县（自治县）人民武装部统一使用，专项用于专职人民武装干部和民兵的军事训练，组织预备役登记及预备役人员选拔补充，以及上级军事领导指挥机关组织的重大活动等。
+各乡（镇）、街道办事处民兵、预备役工作经费，专项用于开展基层民兵、预备役工作。
+-/
+
+/- 专款预算管理。区县预算由县级人武部统一使用并专款专用，乡镇街道预算专用于基层工作。 -/
+def militiaBudgetAdministration (countyArmedForcesDepartmentManagesCountyFunds countyFundsEarmarkedForListedPurposes townshipFundsEarmarkedForGrassrootsWork : Bool) : Bool :=
+  countyArmedForcesDepartmentManagesCountyFunds && countyFundsEarmarkedForListedPurposes && townshipFundsEarmarkedForGrassrootsWork
+
+theorem militiaBudgetAdministrationIff (countyArmedForcesDepartmentManagesCountyFunds countyFundsEarmarkedForListedPurposes townshipFundsEarmarkedForGrassrootsWork : Bool) :
+    militiaBudgetAdministration countyArmedForcesDepartmentManagesCountyFunds countyFundsEarmarkedForListedPurposes townshipFundsEarmarkedForGrassrootsWork = true ↔ countyArmedForcesDepartmentManagesCountyFunds = true ∧ countyFundsEarmarkedForListedPurposes = true ∧ townshipFundsEarmarkedForGrassrootsWork = true := by
+  simp [militiaBudgetAdministration, Bool.and_eq_true, and_assoc]
+
+example : militiaBudgetAdministration true true true = true := by decide
+example : militiaBudgetAdministration false true true = false := by decide
+example : militiaBudgetAdministration true false true = false := by decide
+example : militiaBudgetAdministration true true false = false := by decide
+
+/- 原文
+第三十八条　民兵的权利义务、工作职责、纪律及违纪责任，由重庆警备区制定。
+-/
+
+/- 制定权限。重庆警备区制定权利义务、职责、纪律与责任规则。 -/
+def militiaAdministrativeRulemaking (rulesIssuedByChongqingGarrison coversRightsAndDuties coversWorkResponsibilities coversDisciplineAndLiability : Bool) : Bool :=
+  rulesIssuedByChongqingGarrison && coversRightsAndDuties && coversWorkResponsibilities && coversDisciplineAndLiability
+
+theorem militiaAdministrativeRulemakingIff (rulesIssuedByChongqingGarrison coversRightsAndDuties coversWorkResponsibilities coversDisciplineAndLiability : Bool) :
+    militiaAdministrativeRulemaking rulesIssuedByChongqingGarrison coversRightsAndDuties coversWorkResponsibilities coversDisciplineAndLiability = true ↔ rulesIssuedByChongqingGarrison = true ∧ coversRightsAndDuties = true ∧ coversWorkResponsibilities = true ∧ coversDisciplineAndLiability = true := by
+  simp [militiaAdministrativeRulemaking, Bool.and_eq_true, and_assoc]
+
+example : militiaAdministrativeRulemaking true true true true = true := by decide
+example : militiaAdministrativeRulemaking false true true true = false := by decide
+example : militiaAdministrativeRulemaking true false true true = false := by decide
+example : militiaAdministrativeRulemaking true true false true = false := by decide
+example : militiaAdministrativeRulemaking true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市民兵预备役工作条例».Extra7

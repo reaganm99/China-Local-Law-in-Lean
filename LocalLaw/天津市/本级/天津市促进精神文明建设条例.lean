@@ -33,3 +33,27 @@ example : ¬ priorityEmploymentAidRequired true false false := by
   decide
 
 end LocalLaw.«天津市».«天津市促进精神文明建设条例»
+
+
+/- 《天津市促进精神文明建设条例》
+天津市人民代表大会常务委员会 · 索引公布日 2018-11-21，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c5e79fa63291
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市促进精神文明建设条例».Extra29
+
+/- 原文
+第二十九条　加强军民共建精神文明，广泛开展拥军优属、拥政爱民活动，巩固发展军政军民团结。
+-/
+
+/- 军民共建精神文明政策。加强双方精神文明共建及军人优属等社会活动 -/
+def civilMilitaryPublicCultureCooperation (civilMilitaryCooperation publicCivicDevelopment communitySupportProgram : Bool) : Bool :=
+  civilMilitaryCooperation && publicCivicDevelopment && communitySupportProgram
+
+theorem civilMilitaryPublicCultureCooperationBoundary :
+    civilMilitaryPublicCultureCooperation true true true = true ∧ civilMilitaryPublicCultureCooperation true true false = false := by decide
+
+example : civilMilitaryPublicCultureCooperation true true true = true := by decide
+example : civilMilitaryPublicCultureCooperation true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市促进精神文明建设条例».Extra29

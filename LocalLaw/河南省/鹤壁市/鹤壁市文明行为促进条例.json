@@ -36,6 +36,14 @@
       "claim": "对英雄烈士仅崇尚而未捍卫，不能满足人物部分的要求。",
       "theorem": "LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例».Extra4.honoring_without_defending_martyrs_is_insufficient",
       "text": "第十七条　学习和尊重中华文明史和中国革命史，崇尚和捍卫杰出历史人物、英雄烈士和模范人物。"
+    },
+    {
+      "number": 21,
+      "part": "公民捐献的倡导与鼓励",
+      "rule": "倡导和鼓励公民无偿献血、捐献造血干细胞及人体器官。",
+      "claim": "公民献血须符合无偿条件才受本条倡导；造血干细胞及人体器官捐献按明列类别判断。",
+      "theorem": "LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例».Extra21.unpaidBloodDonationAdvocacyIff",
+      "text": "第二十一条　倡导和鼓励公民无偿献血，捐献造血干细胞和人体器官。"
     }
   ]
 }

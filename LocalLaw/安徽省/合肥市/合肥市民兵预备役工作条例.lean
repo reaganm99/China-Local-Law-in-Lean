@@ -264,3 +264,49 @@ example : interpretationCompetence true true = true := by decide
 example : interpretationCompetence true false = false := by decide
 
 end LocalLaw.«安徽省».«合肥市».«合肥市民兵预备役工作条例»
+
+
+/- 《合肥市民兵预备役工作条例》
+合肥市人民代表大会常务委员会 · 施行日 1999-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161283621907602
+-/
+
+namespace LocalLaw.«安徽省».«合肥市».«合肥市民兵预备役工作条例».Extra10
+
+/- 原文
+第十条　民兵、预备役人员应当依法参加军事训练。
+民兵的军事训练由县、区人民武装部组织实施。专职人民武装干部的军事训练，由军分区组织实施。预备役人员的军事训练，由预备役部队组织实施。
+-/
+
+/- 训练组织机关的行政分工。民兵、预备役人员依法参加；民兵、专职干部及预备役人员的组织机关各异。 -/
+inductive ServiceMemberCategory where
+  | militia | professionalCadre | reservist
+inductive TrainingAuthority where
+  | countyArmedForcesDepartment | militarySubdistrict | reserveFormation
+  deriving DecidableEq
+def trainingAuthority : ServiceMemberCategory → TrainingAuthority
+  | .militia => .countyArmedForcesDepartment
+  | .professionalCadre => .militarySubdistrict
+  | .reservist => .reserveFormation
+theorem trainingCompetentOrganization : trainingAuthority .professionalCadre = .militarySubdistrict := by rfl
+example : trainingAuthority .militia = .countyArmedForcesDepartment := by decide
+example : trainingAuthority .reservist ≠ .militarySubdistrict := by decide
+
+/- 原文
+第十九条　民兵战备执勤的主要任务是：战时配合部队作战，担负各项战斗勤务；平时配合公安机关维护社会治安。
+民兵应当完成上级赋予的抢险救灾等紧急任务。
+-/
+
+/- 平时协助行政义务节选。平时依法配合治安维护，并完成上级交付的抢险救灾等紧急任务。 -/
+def militiaCivilSupportResponsibilities (peacetimePublicSafetyCoordination completesAssignedEmergencyRelief : Bool) : Bool :=
+  peacetimePublicSafetyCoordination && completesAssignedEmergencyRelief
+
+theorem militiaCivilSupportResponsibilitiesIff (peacetimePublicSafetyCoordination completesAssignedEmergencyRelief : Bool) :
+    militiaCivilSupportResponsibilities peacetimePublicSafetyCoordination completesAssignedEmergencyRelief = true ↔ peacetimePublicSafetyCoordination = true ∧ completesAssignedEmergencyRelief = true := by
+  simp [militiaCivilSupportResponsibilities, Bool.and_eq_true]
+
+example : militiaCivilSupportResponsibilities true true = true := by decide
+example : militiaCivilSupportResponsibilities false true = false := by decide
+example : militiaCivilSupportResponsibilities true false = false := by decide
+
+end LocalLaw.«安徽省».«合肥市».«合肥市民兵预备役工作条例».Extra10

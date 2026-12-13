@@ -46,3 +46,28 @@ example : ¬ supervisionMeetsArticle false true false := by decide
 example : ¬ supervisionMeetsArticle false false true := by decide
 
 end LocalLaw.«北京市».«大型群众性活动安全管理»
+
+
+/- 《北京市大型群众性活动安全管理条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc612777930161286ccd862b2e
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ccd862b2e
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市大型群众性活动安全管理条例».Extra32
+
+/- 原文
+第三十二条　公安机关根据公共安全的需要，可以组织对进入大型活动场所的车辆和人员所携带物品进行安全检查。
+实施安全检查的工作人员，不得从事与安全检查无关的活动，不得实施侵犯受检查人合法权益的行为。
+-/
+
+/- 检查职责及受检查人权益。公安机关因公共安全需要可组织检查，工作人员不得从事无关活动或侵害合法权益 -/
+def majorEventInspectionScopeAndRights (majorPublicEvent inspectionPersonnel unrelatedActivity violatesLegalRights : Bool) : Bool :=
+  majorPublicEvent && inspectionPersonnel && (unrelatedActivity || violatesLegalRights)
+
+theorem majorEventInspectionScopeAndRightsBoundary :
+    majorEventInspectionScopeAndRights true true true true = true ∧ majorEventInspectionScopeAndRights true false true true = false := by decide
+
+example : majorEventInspectionScopeAndRights true true true true = true := by decide
+example : majorEventInspectionScopeAndRights true false true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市大型群众性活动安全管理条例».Extra32

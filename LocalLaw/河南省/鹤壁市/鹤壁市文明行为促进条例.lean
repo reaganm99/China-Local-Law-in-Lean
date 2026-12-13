@@ -101,3 +101,38 @@ example : historicalCivicConduct ⟨true, true⟩ ⟨true, true⟩
     ⟨true, true⟩ ⟨true, false⟩ ⟨true, true⟩ = false := rfl
 
 end LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例».Extra4
+
+
+/- 《鹤壁市文明行为促进条例》
+鹤壁市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f273f63546c
+-/
+
+namespace LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例».Extra21
+
+/- 原文
+第二十一条　倡导和鼓励公民无偿献血，捐献造血干细胞和人体器官。
+-/
+
+/- 公民捐献的倡导与鼓励。倡导和鼓励公民无偿献血、捐献造血干细胞及人体器官。 -/
+inductive DonationCategory where
+  | blood | hematopoieticStemCells | humanOrgan | other
+
+def donationEncouraged (citizen unpaidBloodDonation : Bool) (donation : DonationCategory) : Bool :=
+  citizen && match donation with
+  | .blood => unpaidBloodDonation
+  | .hematopoieticStemCells | .humanOrgan => true
+  | .other => false
+
+theorem unpaidBloodDonationAdvocacyIff (citizen unpaidBloodDonation : Bool) :
+    donationEncouraged citizen unpaidBloodDonation .blood = true ↔
+      citizen = true ∧ unpaidBloodDonation = true := by
+  simp [donationEncouraged, Bool.and_eq_true]
+
+example : donationEncouraged true true .blood = true := by decide
+example : donationEncouraged true false .blood = false := by decide
+example : donationEncouraged true true .hematopoieticStemCells = true := by decide
+example : donationEncouraged true true .humanOrgan = true := by decide
+example : donationEncouraged true true .other = false := by decide
+
+end LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例».Extra21

@@ -163,3 +163,34 @@ example : reservePenaltyEnforcement true false false false = true := by decide
 example : reservePenaltyEnforcement true true false false = false := by decide
 
 end LocalLaw.«上海市».«本级».«上海市民兵预备役工作条例»
+
+
+/- 《上海市民兵预备役工作条例》
+上海市人民代表大会常务委员会 · 索引公布日 2007-10-10
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f72f6337a7
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市民兵预备役工作条例».Extra8
+
+/- 原文
+第八条　民兵预备役人员的编组工作应当根据有利于组织领导、有利于提高质量、有利于执行任务、有利于均衡负担的原则，按照现役部队预编预备役人员、预备役部队预备役人员、基干民兵、普通民兵的顺序进行。
+-/
+
+/- 行政原则。行政编组原则包含组织领导、质量、任务执行及负担均衡。 -/
+def militiaAdministrativePrinciples8 (administrativeOrganization organizationalLeadership personnelQuality taskReadiness balancedBurden : Bool) : Bool := administrativeOrganization && organizationalLeadership && personnelQuality && taskReadiness && balancedBurden
+theorem militiaAdministrativePrinciples8Positive : militiaAdministrativePrinciples8 true true true true true = true := rfl
+example : militiaAdministrativePrinciples8 true true true true true = true := rfl
+example : militiaAdministrativePrinciples8 true true true true false = false := rfl
+
+/- 原文
+第十条　民兵组织和预备役部队每年进行一次组织整顿，并应当接受上海警备区、区县人民武装部和预备役部队上级军事机关的指导和验收。
+-/
+
+/- 年度验收程序。组织整顿每年一次，接受规定机关指导验收。 -/
+def annualAdministrativeReviewComplies10 (competentReview : Bool) (annualOccurrences : Nat) : Bool :=
+  competentReview && decide (annualOccurrences = 1)
+theorem annualAdministrativeReview10 : annualAdministrativeReviewComplies10 true 1 = true := by decide
+example : annualAdministrativeReviewComplies10 true 2 = false := by decide
+example : annualAdministrativeReviewComplies10 false 1 = false := by decide
+
+end LocalLaw.«上海市».«本级».«上海市民兵预备役工作条例».Extra8

@@ -58,3 +58,55 @@ example : (amount53 4 9999999, amount53 4 10000000, amount53 4 50000000, amount5
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市种子条例»
+
+
+/- 《北京市种子条例》
+北京市人民代表大会 · 索引公布日 2022-01-10，施行日 2022-04-01
+https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e7690bb9e3173
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市种子条例».Extra18
+
+/- 原文
+第十八条　育种创新应当围绕提高自主创新能力，坚持市场导向、企业主体、产学研用结合。
+-/
+
+/- 育种创新组织原则。提高自主创新能力，坚持市场导向、企业主体和产学研用结合 -/
+def breedingInnovationPolicyFramework (independentInnovation marketOrientation enterprisePrimary crossSectorCollaboration : Bool) : Bool :=
+  independentInnovation && marketOrientation && enterprisePrimary && crossSectorCollaboration
+
+theorem breedingInnovationPolicyFrameworkBoundary :
+    breedingInnovationPolicyFramework true true true true = true ∧ breedingInnovationPolicyFramework true true true false = false := by decide
+
+example : breedingInnovationPolicyFramework true true true true = true := by decide
+example : breedingInnovationPolicyFramework true true true false = false := by decide
+
+/- 原文
+第二十条　支持科研机构、高等院校重点开展育种的基础性、前沿性研究和应用技术研究以及生物育种技术研究，支持常规农作物、林木育种等研究，提高育种基础创新能力。
+-/
+
+/- 科研机构和高校的研究支持政策。支持科研机构高校开展所列农业林木育种研究 -/
+def publicBreedingResearchSupport (researchInstitute university basicResearch frontierResearch appliedResearch conventionalCropOrTreeResearch : Bool) : Bool :=
+  (researchInstitute || university) && (basicResearch || frontierResearch || appliedResearch || conventionalCropOrTreeResearch)
+
+theorem publicBreedingResearchSupportBoundary :
+    publicBreedingResearchSupport true true true true true true = true ∧ publicBreedingResearchSupport false false true true true true = false := by decide
+
+example : publicBreedingResearchSupport true true true true true true = true := by decide
+example : publicBreedingResearchSupport false false true true true true = false := by decide
+
+/- 原文
+第二十一条　支持种子企业通过组建创新联盟、产学研用创新联合体和共设研发基金、共建实验室等方式，与科研机构、高等院校在育种关键共性技术创新、优异基因挖掘、新种质创制、新品种培育等方面开展创新合作。
+-/
+
+/- 种子企业和科研机构高校协作。支持种企通过创新组织、研发基金和实验室等与科研机构、高校协作 -/
+def seedResearchCollaborationSupport (seedEnterprise researchInstitute university alliance jointOrganization sharedResearchFund sharedLaboratory : Bool) : Bool :=
+  seedEnterprise && (researchInstitute || university) && (alliance || jointOrganization || sharedResearchFund || sharedLaboratory)
+
+theorem seedResearchCollaborationSupportBoundary :
+    seedResearchCollaborationSupport true true true true true true true = true ∧ seedResearchCollaborationSupport false true true true true true true = false := by decide
+
+example : seedResearchCollaborationSupport true true true true true true true = true := by decide
+example : seedResearchCollaborationSupport false true true true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市种子条例».Extra18

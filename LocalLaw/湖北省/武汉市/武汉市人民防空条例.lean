@@ -223,3 +223,43 @@ example : hasReachedCommencement 20040801 = true := by decide
 example : hasReachedCommencement 20040731 = false := by decide
 
 end LocalLaw.«湖北省».«武汉市».«武汉市人民防空条例»
+
+
+/- 《武汉市人民防空条例》
+武汉市人民代表大会常务委员会 · 索引公布日 2025-06-23，施行日 2025-06-23
+https://flk.npc.gov.cn/detail?id=ff808181981b4d9801982fffed6e6a36
+-/
+
+namespace LocalLaw.«湖北省».«武汉市».«武汉市人民防空条例».Extra7
+
+/- 原文
+第七条　城市的地下交通干线以及其他地下工程的规划与建设，应当兼顾人民防空的需要，其口部等关键部位和重要设施应当符合人民防空防护标准；有条件的，还应当与邻近的人民防空工程相连通，逐步形成城市地下防护空间体系。
+-/
+
+/- 地下工程规划责任。城市地下交通干线及其他地下工程须兼顾法定防护要求，符合标准并依法落实具备条件时的衔接。 -/
+def undergroundProjectProtectivePlanning (coveredUndergroundProject planningAddressesProtection importantPartsMeetApplicableStandards requiredConnectionWhereFeasible : Bool) : Bool :=
+  !(coveredUndergroundProject) || (planningAddressesProtection && importantPartsMeetApplicableStandards && requiredConnectionWhereFeasible)
+theorem undergroundProjectProtectivePlanningRequired (planningAddressesProtection importantPartsMeetApplicableStandards requiredConnectionWhereFeasible : Bool) :
+    undergroundProjectProtectivePlanning true planningAddressesProtection importantPartsMeetApplicableStandards requiredConnectionWhereFeasible = true ↔ planningAddressesProtection = true ∧ importantPartsMeetApplicableStandards = true ∧ requiredConnectionWhereFeasible = true := by
+  simp [undergroundProjectProtectivePlanning, Bool.and_eq_true, and_assoc]
+example : undergroundProjectProtectivePlanning true true true true = true := by decide
+example : undergroundProjectProtectivePlanning true false true true = false := by decide
+
+/- 原文
+第二十四条　人民防空指挥通信、警报网络应当逐步与军队的侦察、预警系统形成一体化网络，并与地方电信网相连通，平时应当为城市防灾救灾和应急救援服务。
+-/
+
+/- 平时公共应急服务节选。平时警报网络服务于城市防灾救灾和应急救援，仅建模公共服务义务的内容。 -/
+def peacetimeWarningNetworkPublicServices (civilDisasterPrevention disasterRelief emergencyRescue : Bool) : Bool :=
+  civilDisasterPrevention && disasterRelief && emergencyRescue
+
+theorem peacetimeWarningNetworkPublicServicesIff (civilDisasterPrevention disasterRelief emergencyRescue : Bool) :
+    peacetimeWarningNetworkPublicServices civilDisasterPrevention disasterRelief emergencyRescue = true ↔ civilDisasterPrevention = true ∧ disasterRelief = true ∧ emergencyRescue = true := by
+  simp [peacetimeWarningNetworkPublicServices, Bool.and_eq_true, and_assoc]
+
+example : peacetimeWarningNetworkPublicServices true true true = true := by decide
+example : peacetimeWarningNetworkPublicServices false true true = false := by decide
+example : peacetimeWarningNetworkPublicServices true false true = false := by decide
+example : peacetimeWarningNetworkPublicServices true true false = false := by decide
+
+end LocalLaw.«湖北省».«武汉市».«武汉市人民防空条例».Extra7

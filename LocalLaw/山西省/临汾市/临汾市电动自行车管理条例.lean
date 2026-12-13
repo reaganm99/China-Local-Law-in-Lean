@@ -41,3 +41,23 @@ example : warningThenReleaseRequired true true false = true := rfl
 example : warningThenReleaseRequired true false false = false := rfl
 
 end LocalLaw.«山西省».«临汾市».«临汾市电动自行车管理条例»
+
+
+/- 《临汾市电动自行车管理条例》
+临汾市人民代表大会常务委员会 · 索引公布日 2021-10-13，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817d0ea263017d12223054077f
+-/
+
+namespace LocalLaw.«山西省».«临汾市».«临汾市电动自行车管理条例».Extra33
+
+/- 原文
+第三十三条　鼓励单位和居民小区采取技术防范措施防止电动自行车在楼梯间等公共区域停放、充电。
+-/
+
+/- 行政倡导。鼓励单位居民小区防止电动自行车在楼梯间等公共区域停放充电。 -/
+def sharedAreaElectricCyclePrevention33 (organization residentialCompound publicArea electricBicycle parking charging : Bool) : Bool := (organization || residentialCompound) && publicArea && electricBicycle && (parking || charging)
+theorem sharedAreaElectricCyclePrevention33Positive : sharedAreaElectricCyclePrevention33 false true true true false true = true := rfl
+example : sharedAreaElectricCyclePrevention33 false true true true false true = true := rfl
+example : sharedAreaElectricCyclePrevention33 false true false true false true = false := rfl
+
+end LocalLaw.«山西省».«临汾市».«临汾市电动自行车管理条例».Extra33

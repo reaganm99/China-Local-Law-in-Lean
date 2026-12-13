@@ -403,3 +403,59 @@ example : ¬ civilMobilisationCommencedBy 20150131 := by
   decide
 
 end LocalLaw.«天津市».«本级».«天津市实施《中华人民共和国国防动员法》办法»
+
+
+/- 《天津市实施《中华人民共和国国防动员法》办法》
+天津市人民代表大会常务委员会 · 索引公布日 2014-12-23
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d5fe6314ff
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市实施《中华人民共和国国防动员法》办法».Extra14
+
+/- 原文
+第十四条　市和区县国防动员委员会，应当根据国防动员实施预案，按计划组织国防动员演练。
+国防动员演练可以专门进行，也可以结合军队演习和应急演练进行。
+市和区县国防动员委员会，应当组织任务单位、保障对象进行供需对接训练。
+军队有关部门应当将国防动员实施预案纳入战备计划，按照职责组织实施。
+-/
+
+/- 按照预案组织法定演练的行政职责。市区县国防动员委员会依据实施预案按计划组织 -/
+def mobilizationCommitteeAdministrativeResponsibility (municipalDistrictCountyCommittee validImplementationPlan scheduledAdministrativeOrganization : Bool) : Bool :=
+  municipalDistrictCountyCommittee && validImplementationPlan && scheduledAdministrativeOrganization
+
+theorem mobilizationCommitteeAdministrativeResponsibilityBoundary :
+    mobilizationCommitteeAdministrativeResponsibility true true true = true ∧ mobilizationCommitteeAdministrativeResponsibility true true false = false := by decide
+
+example : mobilizationCommitteeAdministrativeResponsibility true true true = true := by decide
+example : mobilizationCommitteeAdministrativeResponsibility true true false = false := by decide
+
+/- 原文
+第三十二条　市和区县人民政府及军事机关，应当制定人员、物资疏散隐蔽方案，定期组织训练演练。
+-/
+
+/- 政府及军事机关法定预案职责。市区县政府及军事机关承担条列人员物资预案的制定与定期组织职责 -/
+def governmentCoordinationForPreparedness (municipalDistrictCountyGovernment militaryAuthority preparednessPlan regularAdministrativeReview : Bool) : Bool :=
+  (municipalDistrictCountyGovernment || militaryAuthority) && preparednessPlan && regularAdministrativeReview
+
+theorem governmentCoordinationForPreparednessBoundary :
+    governmentCoordinationForPreparedness true true true true = true ∧ governmentCoordinationForPreparedness true true true false = false := by decide
+
+example : governmentCoordinationForPreparedness true true true true = true := by decide
+example : governmentCoordinationForPreparedness true true true false = false := by decide
+
+/- 原文
+第三十五条　交通运输、邮政、电信、医药卫生、食品和粮食供应、工程建筑、能源化工、大型水利设施、民用核设施、新闻媒体、国防科研生产和市政设施保障等单位，应当依法担负国防勤务。
+前款规定的单位，平时应当按照专业对口、人员精干、应急有效的原则组建专业保障队伍，配备相关专业技术装备器材，定期进行训练演练，提高专业保障队伍快速动员和执行国防勤务能力。
+-/
+
+/- 承担国防勤务的法定行业主体。条列服务保障单位依法履行法定国防勤务 -/
+def civilianEntitiesNationalServiceDuty (listedCivilSupportEntity statutoryNationalServiceDuty : Bool) : Bool :=
+  listedCivilSupportEntity && statutoryNationalServiceDuty
+
+theorem civilianEntitiesNationalServiceDutyBoundary :
+    civilianEntitiesNationalServiceDuty true true = true ∧ civilianEntitiesNationalServiceDuty true false = false := by decide
+
+example : civilianEntitiesNationalServiceDuty true true = true := by decide
+example : civilianEntitiesNationalServiceDuty true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市实施《中华人民共和国国防动员法》办法».Extra14

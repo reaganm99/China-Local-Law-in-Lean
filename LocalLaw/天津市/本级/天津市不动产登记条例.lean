@@ -55,3 +55,27 @@ example : collectiveApplicant .withinVillage true ≠ .villageGroups := by decid
 example : collectiveApplicant .township false = .townshipOrganization := rfl
 
 end LocalLaw.«天津市».«本级».«天津市不动产登记条例»
+
+
+/- 《天津市不动产登记条例》
+天津市人民代表大会常务委员会 · 索引公布日 2019-05-30，施行日 2019-05-30
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaccbfdc6b2c
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市不动产登记条例».Extra78
+
+/- 原文
+第七十八条　本条例实施前依法制作的不动产登记簿、核发的各类不动产权属证书、登记证明继续有效。
+-/
+
+/- 旧有登记簿证书和证明的过渡有效。施行前依法制作核发的登记簿、产权证和登记证明继续有效 -/
+def previousPropertyRecordsValidity (legallyMadeBeforeCommencement propertyRegister titleCertificate registrationProof : Bool) : Bool :=
+  legallyMadeBeforeCommencement && (propertyRegister || titleCertificate || registrationProof)
+
+theorem previousPropertyRecordsValidityBoundary :
+    previousPropertyRecordsValidity true true true true = true ∧ previousPropertyRecordsValidity false true true true = false := by decide
+
+example : previousPropertyRecordsValidity true true true true = true := by decide
+example : previousPropertyRecordsValidity false true true true = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市不动产登记条例».Extra78

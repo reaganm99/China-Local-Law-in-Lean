@@ -59,12 +59,14 @@ import LocalLaw.«上海市».«本级».«上海市司法鉴定管理条例»
 import LocalLaw.«上海市».«本级».«上海市各级人民代表大会常务委员会监督条例»
 import LocalLaw.«上海市».«本级».«上海市国防教育条例»
 import LocalLaw.«上海市».«本级».«上海市地下空间规划建设条例»
+import LocalLaw.«上海市».«本级».«上海市地名管理条例»
 import LocalLaw.«上海市».«本级».«上海市地方金融监督管理条例»
 import LocalLaw.«上海市».«本级».«上海市城市更新条例»
 import LocalLaw.«上海市».«本级».«上海市外商投资条例»
 import LocalLaw.«上海市».«本级».«上海市大气污染防治条例»
 import LocalLaw.«上海市».«本级».«上海市妇女权益保障条例»
 import LocalLaw.«上海市».«本级».«上海市学前教育与托育服务条例»
+import LocalLaw.«上海市».«本级».«上海市安全生产条例»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国义务教育法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法»
 import LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国农业技术推广法》办法»
@@ -111,6 +113,7 @@ import LocalLaw.«上海市».«本级».«上海市气象条例»
 import LocalLaw.«上海市».«本级».«上海市水上搜寻救助条例»
 import LocalLaw.«上海市».«本级».«上海市水产养殖保护规定»
 import LocalLaw.«上海市».«本级».«上海市法律援助若干规定»
+import LocalLaw.«上海市».«本级».«上海市消防条例»
 import LocalLaw.«上海市».«本级».«上海市清真食品管理条例»
 import LocalLaw.«上海市».«本级».«上海市漕河泾新兴技术开发区条例»
 import LocalLaw.«上海市».«本级».«上海市烟花爆竹安全管理条例»
@@ -130,6 +133,7 @@ import LocalLaw.«上海市».«本级».«上海市红十字会条例»
 import LocalLaw.«上海市».«本级».«上海市红色资源传承弘扬和保护利用条例»
 import LocalLaw.«上海市».«本级».«上海市终身教育促进条例»
 import LocalLaw.«上海市».«本级».«上海市经济技术开发区条例»
+import LocalLaw.«上海市».«本级».«上海市罢免和补选各级人民代表大会代表程序的规定»
 import LocalLaw.«上海市».«本级».«上海市老年人权益保障条例»
 import LocalLaw.«上海市».«本级».«上海市职业教育条例»
 import LocalLaw.«上海市».«本级».«上海市职业病防治条例»
@@ -140,6 +144,7 @@ import LocalLaw.«上海市».«本级».«上海市道路交通管理条例»
 import LocalLaw.«上海市».«本级».«上海市遗体捐献条例»
 import LocalLaw.«上海市».«本级».«上海市野生动物保护条例»
 import LocalLaw.«上海市».«本级».«上海市防汛条例»
+import LocalLaw.«上海市».«本级».«上海市集体合同条例»
 import LocalLaw.«上海市».«本级».«上海市非物质文化遗产保护条例»
 import LocalLaw.«上海市».«本级».«上海市音像制品管理条例»
 import LocalLaw.«上海市».«本级».«上海市预防未成年人犯罪条例»

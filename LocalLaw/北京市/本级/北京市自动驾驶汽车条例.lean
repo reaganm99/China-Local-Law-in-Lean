@@ -61,3 +61,27 @@ example : (amount46 1 999999, amount46 1 1000000, amount46 1 3000000, amount46 1
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市自动驾驶汽车条例»
+
+
+/- 《北京市自动驾驶汽车条例》
+北京市人民代表大会常务委员会 · 索引公布日 2024-12-31，施行日 2025-04-01
+https://flk.npc.gov.cn/detail?id=ff808181927f093101944eefd46737e1
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市自动驾驶汽车条例».Extra33
+
+/- 原文
+第三十三条　自动驾驶汽车发生故障，驶出可以通行的区域、道路，或者出现其他可能影响交通安全的情形，驾驶人或者安全员应当采取人工接管、开启危险警示灯、降低行驶速度、将车辆行驶至不妨碍交通的地方停放等措施降低事故风险。
+-/
+
+/- 异常情形的驾驶人安全员责任。故障、驶出开放区域道路或其他风险发生时，驾驶人或安全员应采取降低风险措施 -/
+def automatedVehicleRiskResponseDuty (automatedVehicle driver safetyOfficer vehicleFault leavesPermittedAreaOrRoad otherTrafficRisk : Bool) : Bool :=
+  automatedVehicle && (driver || safetyOfficer) && (vehicleFault || leavesPermittedAreaOrRoad || otherTrafficRisk)
+
+theorem automatedVehicleRiskResponseDutyBoundary :
+    automatedVehicleRiskResponseDuty true true true true true true = true ∧ automatedVehicleRiskResponseDuty false true true true true true = false := by decide
+
+example : automatedVehicleRiskResponseDuty true true true true true true = true := by decide
+example : automatedVehicleRiskResponseDuty false true true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市自动驾驶汽车条例».Extra33

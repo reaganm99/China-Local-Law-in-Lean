@@ -52,3 +52,39 @@ example : ¬ plantingFineWithinArticle false false 100 200 := by
   decide
 
 end LocalLaw.«天津市».«天津市义务植树条例»
+
+
+/- 《天津市义务植树条例》
+天津市人民代表大会常务委员会 · 索引公布日 2010-09-25，施行日 2010-09-25
+https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bcb44b2f7d
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市义务植树条例».Extra20
+
+/- 原文
+第二十条　义务栽植的树木、花草，由所有权人或者管护责任人负责养护管理。
+-/
+
+/- 义务栽植的后续管护。义务栽植的树木花草由所有权人或管护责任人养护 -/
+def voluntaryPlantingCareDuty (statutoryPlanting owner steward : Bool) : Bool :=
+  statutoryPlanting && (owner || steward)
+
+theorem plantedTreeMaintenanceBoundary : voluntaryPlantingCareDuty true false true = true := by decide
+
+example : voluntaryPlantingCareDuty true true false = true := by decide
+example : voluntaryPlantingCareDuty true false false = false := by decide
+
+/- 原文
+第二十六条　不按期缴纳绿化费的，从逾期之日起，按日加收千分之二的滞纳金。
+-/
+
+/- 逾期日滞纳金。逾期后按日加收本金千分之二，模型表示未作货币舍入的千分量 -/
+def lateGreeningChargeMilli (unpaidPrincipal overdueDays : Nat) : Nat :=
+  2 * unpaidPrincipal * overdueDays
+
+theorem greeningFeeLateChargeBoundary : lateGreeningChargeMilli 1000 1 = 2000 ∧ lateGreeningChargeMilli 1000 0 = 0 := by decide
+
+example : lateGreeningChargeMilli 550 2 = 2200 := by decide
+example : lateGreeningChargeMilli 550 2 ≠ 1100 := by decide
+
+end LocalLaw.«天津市».«本级».«天津市义务植树条例».Extra20

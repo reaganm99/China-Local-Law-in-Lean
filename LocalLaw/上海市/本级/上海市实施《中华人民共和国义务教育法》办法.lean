@@ -57,3 +57,23 @@ example : meetsTeacherSalaryFloor 100 100 := by unfold meetsTeacherSalaryFloor; 
 example : ¬ meetsTeacherSalaryFloor 99 100 := by unfold meetsTeacherSalaryFloor; decide
 
 end LocalLaw.«上海市».«上海市实施《中华人民共和国义务教育法》办法»
+
+
+/- 《上海市实施《中华人民共和国义务教育法》办法》
+上海市人民代表大会常务委员会 · 索引公布日 2024-09-27，施行日 2024-09-28
+https://flk.npc.gov.cn/detail?id=ff808181927f1276019319d6bfb2030d
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国义务教育法》办法».Extra4
+
+/- 原文
+第四条　本市将义务教育事业纳入全市国民经济和社会发展规划。
+-/
+
+/- 全文。义务教育纳入本市国民经济和社会发展规划。 -/
+def compulsoryEducationPlanning4 (cityPlan economicSocialDevelopment compulsoryEducationIncluded : Bool) : Bool := cityPlan && economicSocialDevelopment && compulsoryEducationIncluded
+theorem compulsoryEducationPlanning4Positive : compulsoryEducationPlanning4 true true true = true := rfl
+example : compulsoryEducationPlanning4 true true true = true := rfl
+example : compulsoryEducationPlanning4 true true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国义务教育法》办法».Extra4

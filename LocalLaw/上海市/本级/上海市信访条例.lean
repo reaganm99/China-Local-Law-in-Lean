@@ -51,3 +51,33 @@ example : repeatComplaintBarred false true true true true = true := rfl
 example : repeatComplaintBarred false true false true true = false := rfl
 
 end LocalLaw.«上海市».«本级».«上海市信访条例»
+
+
+/- 《上海市信访条例》
+上海市人民代表大会常务委员会 · 索引公布日 2018-05-24，施行日 2018-06-01
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc0a8d7932d4
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市信访条例».Extra16
+
+/- 原文
+第十六条　依法应当通过行政许可等行政程序处理或者依法可以通过诉讼、仲裁、行政复议等法定途径解决的事项，信访人应当依照法定程序向有关国家机关或者机构提出。
+-/
+
+/- 全文。属行政程序及司法仲裁复议途径的依法向相应机关或机构提出。 -/
+def petitionLegalRoute16 (administrativeProcedure litigation arbitration reconsideration appropriateAuthority statutoryProcess : Bool) : Bool := (administrativeProcedure || litigation || arbitration || reconsideration) && appropriateAuthority && statutoryProcess
+theorem petitionLegalRoute16Positive : petitionLegalRoute16 false false true true true true = true := rfl
+example : petitionLegalRoute16 false false true true true true = true := rfl
+example : petitionLegalRoute16 false false true true true false = false := rfl
+
+/- 原文
+第四十七条　信访工作机构对前来走访的传染病患者、疑似传染病患者，应当通知市和区卫生等部门按照《中华人民共和国传染病防治法》的有关规定处理。
+-/
+
+/- 机关通知程序。来访者患者或疑似患者情形，信访机构通知市区卫生部门依法处理。 -/
+def petitionHealthNotification47 (petitionOffice onsiteVisitor infected suspected notifiedHealthDepartments : Bool) : Bool := petitionOffice && onsiteVisitor && (infected || suspected) && notifiedHealthDepartments
+theorem petitionHealthNotification47Positive : petitionHealthNotification47 true true false true true = true := rfl
+example : petitionHealthNotification47 true true false true true = true := rfl
+example : petitionHealthNotification47 true true false true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市信访条例».Extra16

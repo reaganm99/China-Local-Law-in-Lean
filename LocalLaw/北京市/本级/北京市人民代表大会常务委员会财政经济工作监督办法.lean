@@ -27,3 +27,45 @@ example : (daysLeft57 1 false 19, daysLeft57 1 false 20, daysLeft57 1 false 21, 
     (some 1, some 0, some (-1), none) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会财政经济工作监督办法»
+
+
+/- 《北京市人民代表大会常务委员会财政经济工作监督办法》
+北京市人民代表大会常务委员会 · 索引公布日 2026-07-31，施行日 2026-09-01
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056eea2e53688
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会财政经济工作监督办法».Extra60
+
+/- 原文
+第六十条　常务委员会应当在任期届满前的一年内，结合听取和审议国有资产管理情况综合报告开展专题询问，其他年份在听取和审议国有资产管理情况专项报告时可以根据需要开展专题询问。
+-/
+
+/- 国资报告的专题询问时点。任期届满前一年须结合综合报告询问，其他年听审专项报告可按需询问 -/
+-- 第一项为应开展的专题询问，第二项为按需开展的权限。两项均为假时不从本款推出禁令。
+def stateAssetSpecialInquiryTiming (finalTermYear comprehensiveAssetReport specialAssetReport inquiryNeeded : Bool) : Bool × Bool :=
+  (finalTermYear && comprehensiveAssetReport, !finalTermYear && specialAssetReport && inquiryNeeded)
+
+theorem stateAssetSpecialInquiryTimingBoundary (s n : Bool) :
+    stateAssetSpecialInquiryTiming true true s n = (true, false) := by
+  simp [stateAssetSpecialInquiryTiming]
+
+example : stateAssetSpecialInquiryTiming true true true true = (true, false) := by decide
+example : stateAssetSpecialInquiryTiming true false true true = (false, false) := by decide
+example : stateAssetSpecialInquiryTiming false false true true = (false, true) := by decide
+example : stateAssetSpecialInquiryTiming false false true false = (false, false) := by decide
+
+/- 原文
+第六十三条　常务委员会围绕年度国有资产管理情况报告议题组织开展专题调查研究，形成专题调查研究报告。
+-/
+
+/- 常委会国有资产专题调查研究。围绕年度国有资产管理报告开展专题调查研究并形成报告 -/
+def annualStateAssetInvestigationReport (standingCommittee annualStateAssetTopic conductsSpecialStudy producesResearchReport : Bool) : Bool :=
+  standingCommittee && annualStateAssetTopic && conductsSpecialStudy && producesResearchReport
+
+theorem annualStateAssetInvestigationReportBoundary :
+    annualStateAssetInvestigationReport true true true true = true ∧ annualStateAssetInvestigationReport true true true false = false := by decide
+
+example : annualStateAssetInvestigationReport true true true true = true := by decide
+example : annualStateAssetInvestigationReport true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会财政经济工作监督办法».Extra60

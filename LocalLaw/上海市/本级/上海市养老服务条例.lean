@@ -47,3 +47,43 @@ example : ¬ elderCareParity false true false false := by
   cases publicFacilityParityIndependentOfBasicServices false true false false rfl h
 
 end LocalLaw.«上海市».«本级».«上海市养老服务条例»
+
+
+/- 《上海市养老服务条例》
+上海市人民代表大会常务委员会 · 索引公布日 2023-12-28，施行日 2023-12-28
+https://flk.npc.gov.cn/detail?id=ff8081818def544c018dfa12238e7105
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市养老服务条例».Extra20
+
+/- 原文
+第二十条　居家养老服务，主要是通过上门、远程支持等方式，为老年人在其住所内提供的生活照料、常用临床护理等照护服务及其他支持性服务。
+-/
+
+/- 服务范围。居家养老通过上门或远程方式向住所在家老人提供照料和支持。 -/
+def homeCareDefinition20 (olderResident servicesInResidence homeVisit remoteSupport coveredCare : Bool) : Bool := olderResident && servicesInResidence && (homeVisit || remoteSupport) && coveredCare
+theorem homeCareDefinition20Positive : homeCareDefinition20 true true false true true = true := rfl
+example : homeCareDefinition20 true true false true true = true := rfl
+example : homeCareDefinition20 true false false true true = false := rfl
+
+/- 原文
+第二十六条　社区养老服务，主要是依托社区养老服务设施或者场所，为老年人提供的日间照护、短期托养、助餐等服务以及其他支持性服务。
+-/
+
+/- 全文。社区养老依托设施场所提供日照、短托、助餐和支持服务。 -/
+def communityCareDefinition26 (olderRecipient communityFacility dayCare shortStay meals supportService : Bool) : Bool := olderRecipient && communityFacility && (dayCare || shortStay || meals || supportService)
+theorem communityCareDefinition26Positive : communityCareDefinition26 true true false false false true = true := rfl
+example : communityCareDefinition26 true true false false false true = true := rfl
+example : communityCareDefinition26 true false false false false true = false := rfl
+
+/- 原文
+第七十二条　养老服务机构对依法登记、备案承诺、履约服务、质量安全、应急管理、消防安全等承担主体责任，其主要负责人是第一责任人。
+-/
+
+/- 全文。养老服务机构对列举事项承担主体责任，主要负责人是第一责任人。 -/
+def elderServiceAccountability72 (eldercareInstitution coveredComplianceDuty institutionResponsible primaryOfficerResponsible : Bool) : Bool := eldercareInstitution && coveredComplianceDuty && (institutionResponsible || primaryOfficerResponsible)
+theorem elderServiceAccountability72Positive : elderServiceAccountability72 true true false true = true := rfl
+example : elderServiceAccountability72 true true false true = true := rfl
+example : elderServiceAccountability72 true false false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市养老服务条例».Extra20

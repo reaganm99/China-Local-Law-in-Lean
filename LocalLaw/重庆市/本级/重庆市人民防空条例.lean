@@ -329,3 +329,44 @@ example : enforcementObstructionCompliance true true = true := by decide
 example : enforcementObstructionCompliance true false = false := by decide
 
 end LocalLaw.«重庆市».«本级».«重庆市人民防空条例»
+
+
+/- 《重庆市人民防空条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2010-07-30
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286962b12800
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市人民防空条例».Extra2
+
+/- 原文
+第二条　人民防空是国家根据国防需要，动员、组织群众防范和减轻空袭危害采取的防护措施。主要包括修建人民防空工程和通信、警报设施，对重要经济目标的防护，组建群众防空组织，开展群众防空教育，做好疏散准备等。
+-/
+
+/- 公共防护措施定义。国家按国防需要动员组织群众开展减轻空袭危害的公共防护。模型只核对目的及行政组织。 -/
+def civilAirDefenseAdministrativeScope (nationallyOrganized publicParticipation preventsOrReducesHarmToCivilians : Bool) : Bool :=
+  nationallyOrganized && publicParticipation && preventsOrReducesHarmToCivilians
+
+theorem civilAirDefenseAdministrativeScopeIff (nationallyOrganized publicParticipation preventsOrReducesHarmToCivilians : Bool) :
+    civilAirDefenseAdministrativeScope nationallyOrganized publicParticipation preventsOrReducesHarmToCivilians = true ↔ nationallyOrganized = true ∧ publicParticipation = true ∧ preventsOrReducesHarmToCivilians = true := by
+  simp [civilAirDefenseAdministrativeScope, Bool.and_eq_true, and_assoc]
+
+example : civilAirDefenseAdministrativeScope true true true = true := by decide
+example : civilAirDefenseAdministrativeScope false true true = false := by decide
+example : civilAirDefenseAdministrativeScope true false true = false := by decide
+example : civilAirDefenseAdministrativeScope true true false = false := by decide
+
+/- 原文
+第二十四条　人民防空警报台由市人民防空主管部门根据规划设立，区县（自治县）人民防空主管部门负责组织实施，有设台任务的单位按规定进行安装。
+安装人民防空通信、警报设施，有关单位或个人应当提供方便，不得阻挠。
+-/
+
+/- 地方机关和相关单位的行政分工。仅核对市主管部门依规划履职、区县组织实施和相关单位按规定配合，不涉及操作细节。 -/
+def civilWarningAuthorityResponsibilities (coveredWarningInstallationProject cityAuthorityFollowsPlan countyAuthorityOrganizes assignedUnitPerformsDuty relatedPersonsFacilitate : Bool) : Bool :=
+  !(coveredWarningInstallationProject) || (cityAuthorityFollowsPlan && countyAuthorityOrganizes && assignedUnitPerformsDuty && relatedPersonsFacilitate)
+theorem civilWarningAuthorityResponsibilitiesRequired (cityAuthorityFollowsPlan countyAuthorityOrganizes assignedUnitPerformsDuty relatedPersonsFacilitate : Bool) :
+    civilWarningAuthorityResponsibilities true cityAuthorityFollowsPlan countyAuthorityOrganizes assignedUnitPerformsDuty relatedPersonsFacilitate = true ↔ cityAuthorityFollowsPlan = true ∧ countyAuthorityOrganizes = true ∧ assignedUnitPerformsDuty = true ∧ relatedPersonsFacilitate = true := by
+  simp [civilWarningAuthorityResponsibilities, Bool.and_eq_true, and_assoc]
+example : civilWarningAuthorityResponsibilities true true true true true = true := by decide
+example : civilWarningAuthorityResponsibilities true false true true true = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市人民防空条例».Extra2

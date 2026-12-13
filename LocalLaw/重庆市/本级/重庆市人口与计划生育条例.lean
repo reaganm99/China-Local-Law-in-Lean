@@ -62,3 +62,50 @@ example : assistancePriorityApplies true true = true := by decide
 example : assistancePriorityApplies false true = false := by decide
 
 end LocalLaw.«重庆市».«本级».«重庆市人口与计划生育条例»
+
+
+/- 《重庆市人口与计划生育条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2021-11-25，施行日 2021-11-25
+https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de10e7acd2b0a
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市人口与计划生育条例».Extra17
+
+/- 原文
+第十七条　计划生育科学研究、宣传教育、药具管理和技术服务等机构负责人口与计划生育科学技术研究、宣传教育、免费避孕药具供应、技术服务和生殖保健工作。
+-/
+
+/- 计划生育机构职责。所列机构承担科研宣传、免费药具供应、技术服务及保健工作的组织管理。 -/
+def familyPlanningInstitutionMandate (research publicEducation freeSupplyAdministration technicalServiceAdministration reproductiveHealthAdministration : Bool) : Bool :=
+  research && publicEducation && freeSupplyAdministration && technicalServiceAdministration && reproductiveHealthAdministration
+
+theorem familyPlanningInstitutionMandateIff (research publicEducation freeSupplyAdministration technicalServiceAdministration reproductiveHealthAdministration : Bool) :
+    familyPlanningInstitutionMandate research publicEducation freeSupplyAdministration technicalServiceAdministration reproductiveHealthAdministration = true ↔ research = true ∧ publicEducation = true ∧ freeSupplyAdministration = true ∧ technicalServiceAdministration = true ∧ reproductiveHealthAdministration = true := by
+  simp [familyPlanningInstitutionMandate, Bool.and_eq_true, and_assoc]
+
+example : familyPlanningInstitutionMandate true true true true true = true := by decide
+example : familyPlanningInstitutionMandate false true true true true = false := by decide
+example : familyPlanningInstitutionMandate true false true true true = false := by decide
+example : familyPlanningInstitutionMandate true true false true true = false := by decide
+example : familyPlanningInstitutionMandate true true true false true = false := by decide
+example : familyPlanningInstitutionMandate true true true true false = false := by decide
+
+/- 原文
+第二十七条　职工接受计划生育手术的，享受国家规定的假期，计划生育手术假期视为工作时间。计划生育手术住院期间确需护理的，根据手术单位建议，给予其配偶护理假，护理假视为工作时间。
+-/
+
+/- 职工假期与配偶护理假。职工接受条文所指手术，享受国家规定的假期并视为工作时间。住院期间确需护理且手术单位提出建议时，配偶享受计入工作时间的护理假。 -/
+def familyPlanningLeaveAsWork (employee coveredProcedure nationalLeaveDay : Bool) : Bool :=
+  employee && coveredProcedure && nationalLeaveDay
+example : familyPlanningLeaveAsWork true true true = true := by decide
+example : familyPlanningLeaveAsWork true true false = false := by decide
+def spouseCareLeaveAsWork (inpatient necessaryCare recommendedByProvider : Bool) : Bool :=
+  inpatient && necessaryCare && recommendedByProvider
+theorem spouseCareLeaveRequirements (inpatient necessaryCare recommendedByProvider : Bool) :
+    spouseCareLeaveAsWork inpatient necessaryCare recommendedByProvider = true ↔
+    inpatient = true ∧ necessaryCare = true ∧ recommendedByProvider = true := by
+  simp [spouseCareLeaveAsWork, Bool.and_eq_true, and_assoc]
+example : spouseCareLeaveAsWork true true true = true := by decide
+example : spouseCareLeaveAsWork true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市人口与计划生育条例».Extra17

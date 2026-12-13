@@ -542,3 +542,43 @@ example : originalCommencementReached 20140201 = true := by decide
 example : originalCommencementReached 20140131 = false := by decide
 
 end LocalLaw.«广东省».«广州市».«广州市人民防空管理规定»
+
+
+/- 《广州市人民防空管理规定》
+广州市人民代表大会常务委员会 · 索引公布日 2021-10-20，施行日 2021-10-20
+https://flk.npc.gov.cn/detail?id=ff8081817cea645d017cfedd039d49f6
+-/
+
+namespace LocalLaw.«广东省».«广州市».«广州市人民防空管理规定».Extra27
+
+/- 原文
+第二十七条　民用建筑的新建、扩建以及涉及人民防空工程的改建，应当按照以下规定同步配套修建防空地下室：
+（一）十层以上或者基础埋置深度三米以上的民用建筑，应当按照不低于地面首层建筑面积修建防空地下室；
+（二）除第（一）项规定以外的其他民用建筑，地面建筑总面积在两千平方米以上的，应当按照地面总建筑面积的百分之五修建防空地下室。
+开发区、工业园区、保税区等各类经济功能区和重要经济目标区内除前款第（一）项规定以外的民用建筑，且属于相同建设单位的，可以按照一次性规划地面总建筑面积的百分之五集中修建防空地下室。
+民用建筑防空地下室应当按照国家、省、市规定的标准同步修建。
+-/
+
+/- 民用建设项目行政责任节选。民用建筑新改扩建属规定适用项目时，须同步配套建设并符合国家省市标准。 -/
+def civilBuildingCompanionFacilityCompliance (coveredCivilConstruction applicableConstructionDuty companionFacilityBuiltConcurrently followsNationalProvincialAndMunicipalStandards : Bool) : Bool :=
+  !(coveredCivilConstruction && applicableConstructionDuty) || (companionFacilityBuiltConcurrently && followsNationalProvincialAndMunicipalStandards)
+theorem civilBuildingCompanionFacilityComplianceRequired (companionFacilityBuiltConcurrently followsNationalProvincialAndMunicipalStandards : Bool) :
+    civilBuildingCompanionFacilityCompliance true true companionFacilityBuiltConcurrently followsNationalProvincialAndMunicipalStandards = true ↔ companionFacilityBuiltConcurrently = true ∧ followsNationalProvincialAndMunicipalStandards = true := by
+  simp [civilBuildingCompanionFacilityCompliance, Bool.and_eq_true]
+example : civilBuildingCompanionFacilityCompliance true true true true = true := by decide
+example : civilBuildingCompanionFacilityCompliance true true false true = false := by decide
+
+/- 原文
+第二十八条　地下交通干线、地下过街隧道和地下管线综合管沟等地下空间应当按照人民防空的有关规定和要求设防。其他单建式地下空间，按照人民防空工程规范标准修建的面积比例不得低于总建筑面积的百分之五十。
+-/
+
+/- 地下空间项目行政责任节选。地下交通干线、过街隧道、地下综合管沟及相关单建空间均需按对应的法定要求审查合规。 -/
+def undergroundSpaceRegulatoryCompliance (coveredUndergroundSpace followsApplicableCivilDefenseRequirements : Bool) : Bool :=
+  !(coveredUndergroundSpace) || (followsApplicableCivilDefenseRequirements)
+theorem undergroundSpaceRegulatoryComplianceRequired (followsApplicableCivilDefenseRequirements : Bool) :
+    undergroundSpaceRegulatoryCompliance true followsApplicableCivilDefenseRequirements = true ↔ followsApplicableCivilDefenseRequirements = true := by
+  simp [undergroundSpaceRegulatoryCompliance]
+example : undergroundSpaceRegulatoryCompliance true true = true := by decide
+example : undergroundSpaceRegulatoryCompliance true false = false := by decide
+
+end LocalLaw.«广东省».«广州市».«广州市人民防空管理规定».Extra27

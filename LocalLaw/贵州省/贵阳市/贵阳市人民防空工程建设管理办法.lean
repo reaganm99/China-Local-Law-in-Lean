@@ -108,3 +108,87 @@ example : civilDefenceStarts 20210607 = true := by decide
 example : civilDefenceStarts 20210606 = false := by decide
 
 end LocalLaw.«贵州省».«贵阳市».«贵阳市人民防空工程建设管理办法»
+
+
+/- 《贵阳市人民防空工程建设管理办法》
+贵阳市人民代表大会常务委员会 · 索引公布日 2021-06-07，施行日 2021-06-07
+https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d0f4d77970
+-/
+
+namespace LocalLaw.«贵州省».«贵阳市».«贵阳市人民防空工程建设管理办法».Extra11
+
+/- 原文
+第十一条　城镇私有住宅按照原房原面积维修改造和农村修建私有住宅，可以不修建防空地下室，免缴易地建设费。
+-/
+
+/- 私宅建设配建和费用例外。城镇旧私宅按原房原面积维修改造或农村新建私宅，可免建免缴。 -/
+def privateHomeCivilDefenseWaiver (urbanPrivateRepairOriginalHouseAndArea ruralPrivateConstruction : Bool) : Bool :=
+  urbanPrivateRepairOriginalHouseAndArea || ruralPrivateConstruction
+theorem privateHomeCivilDefenseExemption (urbanPrivateRepairOriginalHouseAndArea : Bool) :
+    privateHomeCivilDefenseWaiver urbanPrivateRepairOriginalHouseAndArea true = true := by simp [privateHomeCivilDefenseWaiver]
+example : privateHomeCivilDefenseWaiver true false = true := by decide
+example : privateHomeCivilDefenseWaiver false false = false := by decide
+
+/- 原文
+第十八条　不得在人防工程内生产、储存易燃、易爆、剧毒、腐蚀性、放射性物品。
+-/
+
+/- 危险品禁止的适用条件。人防工程内不得生产或储存条文所列危险品。 -/
+def dangerousMaterialCivilDefenseBan (insideCivilDefenseWorks listedHazardousMaterial productionOrStorage : Bool) : Bool :=
+  insideCivilDefenseWorks && listedHazardousMaterial && productionOrStorage
+
+theorem dangerousMaterialCivilDefenseBanIff (insideCivilDefenseWorks listedHazardousMaterial productionOrStorage : Bool) :
+    dangerousMaterialCivilDefenseBan insideCivilDefenseWorks listedHazardousMaterial productionOrStorage = true ↔ insideCivilDefenseWorks = true ∧ listedHazardousMaterial = true ∧ productionOrStorage = true := by
+  simp [dangerousMaterialCivilDefenseBan, Bool.and_eq_true, and_assoc]
+
+example : dangerousMaterialCivilDefenseBan true true true = true := by decide
+example : dangerousMaterialCivilDefenseBan false true true = false := by decide
+example : dangerousMaterialCivilDefenseBan true false true = false := by decide
+example : dangerousMaterialCivilDefenseBan true true false = false := by decide
+
+/- 原文
+第十九条　不得在人防工程安全防护范围内进行爆破、钻探、开渠等危及人防工程的作业，不得占用、堵塞和破坏人防工程出入口，禁止向人防工程内部及其孔口附近排泄废气、废水和倾倒废弃物。
+-/
+
+/- 禁止事项的行政范围。安全防护范围内禁止危害工程的作业，禁止占堵毁损出入口，内部和孔口附近禁止排放、倾倒。 -/
+def facilityProtectionProhibition (insideProtectionArea hazardousWork obstructsOrDamagesEntrance
+    insideFacilityOrNearOpening dischargeOrDump : Bool) : Bool :=
+  (insideProtectionArea && hazardousWork) || obstructsOrDamagesEntrance ||
+    (insideFacilityOrNearOpening && dischargeOrDump)
+theorem civilDefenseDumpingBanScope (insideFacilityOrNearOpening dischargeOrDump : Bool) :
+    facilityProtectionProhibition false false false insideFacilityOrNearOpening dischargeOrDump = true ↔
+    insideFacilityOrNearOpening = true ∧ dischargeOrDump = true := by
+  simp [facilityProtectionProhibition, Bool.and_eq_true]
+example : facilityProtectionProhibition false false true false false = true := by decide
+example : facilityProtectionProhibition false false false false true = false := by decide
+
+/- 原文
+第二十四条　人防工程除重要指挥和通信枢纽工程外，平时应当尽量利用，为经济建设和人民生活服务。
+-/
+
+/- 平时使用范围。非重要指挥及通信枢纽工程平时尽量用于经济建设和民生。 -/
+def peacetimeUseEncouraged (importantCommand importantCommunications : Bool) : Bool :=
+  !(importantCommand || importantCommunications)
+theorem peacetimeCivilDefenseUseScopeIff (importantCommand importantCommunications : Bool) :
+    peacetimeUseEncouraged importantCommand importantCommunications = true ↔
+    importantCommand = false ∧ importantCommunications = false := by
+  cases importantCommand <;> cases importantCommunications <;> decide
+example : peacetimeUseEncouraged false false = true := by decide
+example : peacetimeUseEncouraged true false = false := by decide
+
+/- 原文
+第二十五条　人防公用工程的开发利用由人民防空主管部门负责。单位人防工程优先由建设单位使用，单位不使用的，人民防空主管部门可以与单位协商调整使用。
+-/
+
+/- 公用及单位工程开发利用。公用工程由主管部门负责，单位工程建设单位优先用，未使用时主管部门可以协商调整。 -/
+inductive FacilityUseAllocation where
+  | publicAuthorityManages | developerPriority | consultativeAdjustment
+  deriving DecidableEq
+def facilityUseAllocation (publicWork developerUses : Bool) : FacilityUseAllocation :=
+  if publicWork then .publicAuthorityManages
+  else if developerUses then .developerPriority else .consultativeAdjustment
+theorem unitCivilDefenseUseAllocation : facilityUseAllocation false false = .consultativeAdjustment := by rfl
+example : facilityUseAllocation false true = .developerPriority := by decide
+example : facilityUseAllocation true false ≠ .consultativeAdjustment := by decide
+
+end LocalLaw.«贵州省».«贵阳市».«贵阳市人民防空工程建设管理办法».Extra11

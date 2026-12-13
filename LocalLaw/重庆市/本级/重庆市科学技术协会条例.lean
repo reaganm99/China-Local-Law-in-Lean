@@ -70,3 +70,30 @@ example : protectedPropertyViolation false false false true = true := by decide
 example : protectedPropertyViolation false false false false = false := by decide
 
 end LocalLaw.«重庆市».«重庆市科学技术协会条例»
+
+
+/- 《重庆市科学技术协会条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2010-07-30
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b22c729a5
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市科学技术协会条例».Extra9
+
+/- 原文
+第九条　农村专业技术协会是农村基层科协的组成部分，由区县（自治县）和乡、镇科协进行管理。
+-/
+
+/- 农村专业技术协会管理。作为基层科协组成，由县级和乡镇科协管理。 -/
+def ruralScienceAssociationGovernance (constituentPartOfRuralScienceAssociation countyAssociationManages townshipAssociationManages : Bool) : Bool :=
+  constituentPartOfRuralScienceAssociation && countyAssociationManages && townshipAssociationManages
+
+theorem ruralScienceAssociationGovernanceIff (constituentPartOfRuralScienceAssociation countyAssociationManages townshipAssociationManages : Bool) :
+    ruralScienceAssociationGovernance constituentPartOfRuralScienceAssociation countyAssociationManages townshipAssociationManages = true ↔ constituentPartOfRuralScienceAssociation = true ∧ countyAssociationManages = true ∧ townshipAssociationManages = true := by
+  simp [ruralScienceAssociationGovernance, Bool.and_eq_true, and_assoc]
+
+example : ruralScienceAssociationGovernance true true true = true := by decide
+example : ruralScienceAssociationGovernance false true true = false := by decide
+example : ruralScienceAssociationGovernance true false true = false := by decide
+example : ruralScienceAssociationGovernance true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市科学技术协会条例».Extra9

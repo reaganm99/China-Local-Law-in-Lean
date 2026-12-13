@@ -30,3 +30,23 @@ example : rigidExpenseHardship true true true 19 20 5 5 = true := by decide
 example : rigidExpenseHardship true true false 19 20 5 5 = false := by decide
 
 end LocalLaw.«上海市».«上海市社会救助条例»
+
+
+/- 《上海市社会救助条例》
+上海市人民代表大会常务委员会 · 索引公布日 2024-12-31，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01955fc0738f62e9
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市社会救助条例».Extra9
+
+/- 原文
+第九条　本市对最低生活保障家庭、最低生活保障边缘家庭、刚性支出困难家庭、特困人员、自然灾害受灾人员和临时救助对象，根据其家庭经济状况或者实际困难，分类给予相应的社会救助。
+-/
+
+/- 全文。对列举对象依家庭经济状况或实际困难分类救助。 -/
+def socialAssistanceClassification9 (listedEligibleGroup householdEconomicCircumstances actualHardship tailoredAid : Bool) : Bool := listedEligibleGroup && (householdEconomicCircumstances || actualHardship) && tailoredAid
+theorem socialAssistanceClassification9Positive : socialAssistanceClassification9 true false true true = true := rfl
+example : socialAssistanceClassification9 true false true true = true := rfl
+example : socialAssistanceClassification9 true false false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市社会救助条例».Extra9

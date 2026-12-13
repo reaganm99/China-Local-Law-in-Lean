@@ -987,6 +987,15 @@ import LocalLaw.«广西壮族自治区».«本级».«条文补录32602»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录32603»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录32901»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录3301»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34201»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34301»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34401»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34501»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34502»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34601»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34801»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录34901»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录35001»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录3501»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录3701»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录3801»

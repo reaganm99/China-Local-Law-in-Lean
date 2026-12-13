@@ -84,3 +84,32 @@ example : reportDutiesSatisfied true false true true false = false := by decide
 example : reportDutiesSatisfied false false true false false = true := by decide
 
 end LocalLaw.«重庆市».«重庆市平安建设条例»
+
+
+/- 《重庆市平安建设条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2025-11-28，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b210c186f5f69
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市平安建设条例».Extra5
+
+/- 原文
+第五条　本市建立健全与周边地区以及其他流入本市人口较多地区的平安建设合作机制，在信息共享、重大风险防范化解、突发事件应急处置等方面加强合作，促进平安建设协同发展。
+-/
+
+/- 跨区平安建设。与周边和人口较多流入地建立机制，协作信息、风险防化、应急处置。 -/
+def crossRegionPeacebuilding (neighboringAndHighMigrationOriginAreas cooperationMechanism informationSharing jointRiskPrevention emergencyCooperation : Bool) : Bool :=
+  neighboringAndHighMigrationOriginAreas && cooperationMechanism && informationSharing && jointRiskPrevention && emergencyCooperation
+
+theorem crossRegionPeacebuildingIff (neighboringAndHighMigrationOriginAreas cooperationMechanism informationSharing jointRiskPrevention emergencyCooperation : Bool) :
+    crossRegionPeacebuilding neighboringAndHighMigrationOriginAreas cooperationMechanism informationSharing jointRiskPrevention emergencyCooperation = true ↔ neighboringAndHighMigrationOriginAreas = true ∧ cooperationMechanism = true ∧ informationSharing = true ∧ jointRiskPrevention = true ∧ emergencyCooperation = true := by
+  simp [crossRegionPeacebuilding, Bool.and_eq_true, and_assoc]
+
+example : crossRegionPeacebuilding true true true true true = true := by decide
+example : crossRegionPeacebuilding false true true true true = false := by decide
+example : crossRegionPeacebuilding true false true true true = false := by decide
+example : crossRegionPeacebuilding true true false true true = false := by decide
+example : crossRegionPeacebuilding true true true false true = false := by decide
+example : crossRegionPeacebuilding true true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市平安建设条例».Extra5

@@ -96,3 +96,50 @@ example : article30ProperProposer false true 26 5 = false := by decide
 example : article30ProperProposer false false 25 5 = false := by decide
 
 end LocalLaw.«重庆市».«重庆市各级人民代表大会常务委员会人事任免工作条例»
+
+
+/- 《重庆市各级人民代表大会常务委员会人事任免工作条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2022-06-10，施行日 2022-06-10
+https://flk.npc.gov.cn/detail?id=ff80818181951ad50181ad5a94a56962
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市各级人民代表大会常务委员会人事任免工作条例».Extra3
+
+/- 原文
+第三条　本市各级人大常委会坚持中国共产党的领导，坚持以马克思列宁主义、毛泽东思想、邓小平理论、"三个代表"重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导，依照宪法和法律规定行使任免权。
+-/
+
+/- 任免权行使原则。本市各级常委会坚持党的领导及规定的思想指导，依法依宪行使任免权。 -/
+def appointmentGovernancePrinciples (standingCommittee partyLeadership prescribedIdeologicalGuidance constitutionalAuthority statutoryProcedure : Bool) : Bool :=
+  standingCommittee && partyLeadership && prescribedIdeologicalGuidance && constitutionalAuthority && statutoryProcedure
+
+theorem appointmentGovernancePrinciplesIff (standingCommittee partyLeadership prescribedIdeologicalGuidance constitutionalAuthority statutoryProcedure : Bool) :
+    appointmentGovernancePrinciples standingCommittee partyLeadership prescribedIdeologicalGuidance constitutionalAuthority statutoryProcedure = true ↔ standingCommittee = true ∧ partyLeadership = true ∧ prescribedIdeologicalGuidance = true ∧ constitutionalAuthority = true ∧ statutoryProcedure = true := by
+  simp [appointmentGovernancePrinciples, Bool.and_eq_true, and_assoc]
+
+example : appointmentGovernancePrinciples true true true true true = true := by decide
+example : appointmentGovernancePrinciples false true true true true = false := by decide
+example : appointmentGovernancePrinciples true false true true true = false := by decide
+example : appointmentGovernancePrinciples true true false true true = false := by decide
+example : appointmentGovernancePrinciples true true true false true = false := by decide
+example : appointmentGovernancePrinciples true true true true false = false := by decide
+
+/- 原文
+第五条　本市各级人大常委会人事任免工作机构在人大常委会的领导下，负责有关决定任免、任免、批准任免等事项的具体工作。
+-/
+
+/- 任免工作机构分工。常委会领导下由工作机构具体负责决定任免、任免及批准任免。 -/
+def appointmentAdministrativeWork (underStandingCommitteeLeadership handlesDecidedAppointmentsAndRemovals handlesAppointmentsAndRemovals handlesApprovalOfAppointmentsAndRemovals : Bool) : Bool :=
+  underStandingCommitteeLeadership && handlesDecidedAppointmentsAndRemovals && handlesAppointmentsAndRemovals && handlesApprovalOfAppointmentsAndRemovals
+
+theorem appointmentAdministrativeWorkIff (underStandingCommitteeLeadership handlesDecidedAppointmentsAndRemovals handlesAppointmentsAndRemovals handlesApprovalOfAppointmentsAndRemovals : Bool) :
+    appointmentAdministrativeWork underStandingCommitteeLeadership handlesDecidedAppointmentsAndRemovals handlesAppointmentsAndRemovals handlesApprovalOfAppointmentsAndRemovals = true ↔ underStandingCommitteeLeadership = true ∧ handlesDecidedAppointmentsAndRemovals = true ∧ handlesAppointmentsAndRemovals = true ∧ handlesApprovalOfAppointmentsAndRemovals = true := by
+  simp [appointmentAdministrativeWork, Bool.and_eq_true, and_assoc]
+
+example : appointmentAdministrativeWork true true true true = true := by decide
+example : appointmentAdministrativeWork false true true true = false := by decide
+example : appointmentAdministrativeWork true false true true = false := by decide
+example : appointmentAdministrativeWork true true false true = false := by decide
+example : appointmentAdministrativeWork true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市各级人民代表大会常务委员会人事任免工作条例».Extra3

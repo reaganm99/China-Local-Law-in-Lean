@@ -1,0 +1,17 @@
+{
+  "title": "天津市湿地保护条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2023-11-29，施行日 2024-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661ed1ae3880",
+  "total": 50,
+  "articles": [
+    {
+      "number": 44,
+      "part": "离任自然资源审计纳入湿地事项",
+      "rule": "保护修复和管理情况依法纳入领导干部离任审计",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市湿地保护条例».wetlandOfficerExitAuditBoundary",
+      "text": "第四十四条　湿地的保护、修复和管理情况，依法纳入领导干部自然资源资产离任审计。"
+    }
+  ]
+}

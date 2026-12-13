@@ -25,3 +25,23 @@ example : projectRequirementsMet false true true true true = true := by decide
 example : projectRequirementsMet true false true false true = false := by decide
 
 end LocalLaw.«上海市».«上海市漕河泾新兴技术开发区条例»
+
+
+/- 《上海市漕河泾新兴技术开发区条例》
+上海市人民代表大会常务委员会 · 索引公布日 2024-12-31，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601955fc907042cc9
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市漕河泾新兴技术开发区条例».Extra8
+
+/- 原文
+第八条　上海市漕河泾新兴技术开发区发展总公司（以下简称开发区总公司）根据本条例和经批准的开发区发展规划，从事开发区的相关工作。
+-/
+
+/- 全文。漕河泾开发区总公司依据获批规划在开发区开展相关工作。 -/
+def developmentCompanyMandate8 (namedDevelopmentCompany approvedDevelopmentPlan developmentZoneWork : Bool) : Bool := namedDevelopmentCompany && approvedDevelopmentPlan && developmentZoneWork
+theorem developmentCompanyMandate8Positive : developmentCompanyMandate8 true true true = true := rfl
+example : developmentCompanyMandate8 true true true = true := rfl
+example : developmentCompanyMandate8 true false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市漕河泾新兴技术开发区条例».Extra8

@@ -27,3 +27,23 @@ example : stationMinimum 1 := by unfold stationMinimum; decide
 example : ¬ stationMinimum 0 := by unfold stationMinimum; decide
 
 end LocalLaw.«上海市».«上海市预防未成年人犯罪条例»
+
+
+/- 《上海市预防未成年人犯罪条例》
+上海市人民代表大会常务委员会 · 索引公布日 2022-02-18，施行日 2022-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818364da140184079108763296
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市预防未成年人犯罪条例».Extra34
+
+/- 原文
+第三十四条　本市探索青少年事务社会工作者驻校或者联系学校工作机制，依托青少年事务社会工作站点及青少年事务社会工作者协助中小学校开展道德法治教育、生命教育、心理健康教育、毒品预防教育、行为矫治等活动。
+-/
+
+/- 行政协作。探索青少年社工驻校或联系机制，协助学校开展各类教育。 -/
+def youthWorkerSchoolRole34 (youthSocialWorker stationedAtSchool schoolContact assistsSchoolWithEducation : Bool) : Bool := youthSocialWorker && (stationedAtSchool || schoolContact) && assistsSchoolWithEducation
+theorem youthWorkerSchoolRole34Positive : youthWorkerSchoolRole34 true false true true = true := rfl
+example : youthWorkerSchoolRole34 true false true true = true := rfl
+example : youthWorkerSchoolRole34 true false false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市预防未成年人犯罪条例».Extra34

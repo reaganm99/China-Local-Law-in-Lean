@@ -58,3 +58,46 @@ example : ¬ officialCandidateRange 3 7 := moreThanDoubleFailsCandidateRange 3 7
 example : ¬ officialCandidateRange 4 5 := by unfold officialCandidateRange; decide
 
 end LocalLaw.«上海市».«本级».«上海市区和乡镇人民代表大会代表直接选举实施细则»
+
+
+/- 《上海市区和乡镇人民代表大会代表直接选举实施细则》
+上海市人民代表大会常务委员会 · 索引公布日 2021-03-24，施行日 2021-04-01
+https://flk.npc.gov.cn/detail?id=ff8081817c63656c017c78b05bc75e9e
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市区和乡镇人民代表大会代表直接选举实施细则».Extra13
+
+/- 原文
+第十三条　中国人民解放军驻沪部队的代表名额，由所在区人民代表大会常务委员会根据驻军建制或者人数与驻军有关领导机关、人民武装部协商决定。
+-/
+
+/- 代表名额决定程序。驻沪部队名额由所在区人大常委会依法协商决定。 -/
+def stationedDeputyAllocation13 (districtStandingCommittee stationedUnitQuota consultation : Bool) : Bool := districtStandingCommittee && stationedUnitQuota && consultation
+theorem stationedDeputyAllocation13Positive : stationedDeputyAllocation13 true true true = true := rfl
+example : stationedDeputyAllocation13 true true true = true := rfl
+example : stationedDeputyAllocation13 true true false = false := rfl
+
+/- 原文
+第三十七条　投票日期从选举日起，一般为一至三天。
+-/
+
+/- 全文。自选举日起计算，通常安排一至三日；本条未列出例外的具体条件。 -/
+def inOrdinaryVotingWindow37 (electionDay scheduledFirstDay scheduledDays day : Nat) : Bool :=
+  decide (scheduledFirstDay = electionDay ∧ 1 ≤ scheduledDays ∧ scheduledDays ≤ 3 ∧
+    scheduledFirstDay ≤ day ∧ day < scheduledFirstDay + scheduledDays)
+theorem ordinaryVotingThirdDay37 : inOrdinaryVotingWindow37 20 20 3 22 = true := by decide
+example : inOrdinaryVotingWindow37 20 20 1 20 = true := by decide
+example : inOrdinaryVotingWindow37 20 20 3 23 = false := by decide
+example : inOrdinaryVotingWindow37 20 21 3 22 = false := by decide
+
+/- 原文
+第三十八条　选民凭选民证领取选票。选举一律采用无记名投票的方法。
+-/
+
+/- 全文。凭选民证领取并以无记名方式投票。 -/
+def directElectionBallot38 (voterCredential secretBallot : Bool) : Bool := voterCredential && secretBallot
+theorem directElectionBallot38Positive : directElectionBallot38 true true = true := rfl
+example : directElectionBallot38 true true = true := rfl
+example : directElectionBallot38 true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市区和乡镇人民代表大会代表直接选举实施细则».Extra13

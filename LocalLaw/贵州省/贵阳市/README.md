@@ -2,7 +2,7 @@
 
 [返回贵州省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **71 件**。其中 70 件合计 **2,349 条**，1 件条数待核。已开始 70 件，含 2278 条规则和 66 条施行日。
+候选 **71 件**。其中 70 件合计 **2,349 条**，1 件条数待核。已开始 70 件，含 2283 条规则和 66 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -137,6 +137,115 @@ theorem civilDefenceAwardTrue (organizationOrIndividual significantAchievement :
   simp [civilDefenceAward]
 example : civilDefenceAward true true = true := by decide
 example : civilDefenceAward true false = false := by decide
+```
+
+</details>
+
+> 第十一条　城镇私有住宅按照原房原面积维修改造和农村修建私有住宅，可以不修建防空地下室，免缴易地建设费。
+
+[第 11 条 · 私宅建设配建和费用例外 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L121)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 私宅建设配建和费用例外。城镇旧私宅按原房原面积维修改造或农村新建私宅，可免建免缴。 -/
+def privateHomeCivilDefenseWaiver (urbanPrivateRepairOriginalHouseAndArea ruralPrivateConstruction : Bool) : Bool :=
+  urbanPrivateRepairOriginalHouseAndArea || ruralPrivateConstruction
+theorem privateHomeCivilDefenseExemption (urbanPrivateRepairOriginalHouseAndArea : Bool) :
+    privateHomeCivilDefenseWaiver urbanPrivateRepairOriginalHouseAndArea true = true := by simp [privateHomeCivilDefenseWaiver]
+example : privateHomeCivilDefenseWaiver true false = true := by decide
+example : privateHomeCivilDefenseWaiver false false = false := by decide
+```
+
+</details>
+
+> 第十八条　不得在人防工程内生产、储存易燃、易爆、剧毒、腐蚀性、放射性物品。
+
+[第 18 条 · 危险品禁止的适用条件 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L133)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 危险品禁止的适用条件。人防工程内不得生产或储存条文所列危险品。 -/
+def dangerousMaterialCivilDefenseBan (insideCivilDefenseWorks listedHazardousMaterial productionOrStorage : Bool) : Bool :=
+  insideCivilDefenseWorks && listedHazardousMaterial && productionOrStorage
+
+theorem dangerousMaterialCivilDefenseBanIff (insideCivilDefenseWorks listedHazardousMaterial productionOrStorage : Bool) :
+    dangerousMaterialCivilDefenseBan insideCivilDefenseWorks listedHazardousMaterial productionOrStorage = true ↔ insideCivilDefenseWorks = true ∧ listedHazardousMaterial = true ∧ productionOrStorage = true := by
+  simp [dangerousMaterialCivilDefenseBan, Bool.and_eq_true, and_assoc]
+
+example : dangerousMaterialCivilDefenseBan true true true = true := by decide
+example : dangerousMaterialCivilDefenseBan false true true = false := by decide
+example : dangerousMaterialCivilDefenseBan true false true = false := by decide
+example : dangerousMaterialCivilDefenseBan true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　不得在人防工程安全防护范围内进行爆破、钻探、开渠等危及人防工程的作业，不得占用、堵塞和破坏人防工程出入口，禁止向人防工程内部及其孔口附近排泄废气、废水和倾倒废弃物。
+
+[第 19 条 · 禁止事项的行政范围 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L150)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止事项的行政范围。安全防护范围内禁止危害工程的作业，禁止占堵毁损出入口，内部和孔口附近禁止排放、倾倒。 -/
+def facilityProtectionProhibition (insideProtectionArea hazardousWork obstructsOrDamagesEntrance
+    insideFacilityOrNearOpening dischargeOrDump : Bool) : Bool :=
+  (insideProtectionArea && hazardousWork) || obstructsOrDamagesEntrance ||
+    (insideFacilityOrNearOpening && dischargeOrDump)
+theorem civilDefenseDumpingBanScope (insideFacilityOrNearOpening dischargeOrDump : Bool) :
+    facilityProtectionProhibition false false false insideFacilityOrNearOpening dischargeOrDump = true ↔
+    insideFacilityOrNearOpening = true ∧ dischargeOrDump = true := by
+  simp [facilityProtectionProhibition, Bool.and_eq_true]
+example : facilityProtectionProhibition false false true false false = true := by decide
+example : facilityProtectionProhibition false false false false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　人防工程除重要指挥和通信枢纽工程外，平时应当尽量利用，为经济建设和人民生活服务。
+
+[第 24 条 · 平时使用范围 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L166)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平时使用范围。非重要指挥及通信枢纽工程平时尽量用于经济建设和民生。 -/
+def peacetimeUseEncouraged (importantCommand importantCommunications : Bool) : Bool :=
+  !(importantCommand || importantCommunications)
+theorem peacetimeCivilDefenseUseScopeIff (importantCommand importantCommunications : Bool) :
+    peacetimeUseEncouraged importantCommand importantCommunications = true ↔
+    importantCommand = false ∧ importantCommunications = false := by
+  cases importantCommand <;> cases importantCommunications <;> decide
+example : peacetimeUseEncouraged false false = true := by decide
+example : peacetimeUseEncouraged true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　人防公用工程的开发利用由人民防空主管部门负责。单位人防工程优先由建设单位使用，单位不使用的，人民防空主管部门可以与单位协商调整使用。
+
+[第 25 条 · 公用及单位工程开发利用 · 查看 Lean 形式化](贵阳市人民防空工程建设管理办法.lean#L180)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公用及单位工程开发利用。公用工程由主管部门负责，单位工程建设单位优先用，未使用时主管部门可以协商调整。 -/
+inductive FacilityUseAllocation where
+  | publicAuthorityManages | developerPriority | consultativeAdjustment
+  deriving DecidableEq
+def facilityUseAllocation (publicWork developerUses : Bool) : FacilityUseAllocation :=
+  if publicWork then .publicAuthorityManages
+  else if developerUses then .developerPriority else .consultativeAdjustment
+theorem unitCivilDefenseUseAllocation : facilityUseAllocation false false = .consultativeAdjustment := by rfl
+example : facilityUseAllocation false true = .developerPriority := by decide
+example : facilityUseAllocation true false ≠ .consultativeAdjustment := by decide
 ```
 
 </details>
@@ -2244,7 +2353,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [贵阳市人民调解条例](原文/贵阳市人民调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d2603f713f) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [4](贵阳市人民调解条例.lean#L11) · [5](贵阳市人民调解条例.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L282) · [第 7 条 · 义务](行为规范001.lean#L286) · [第 8 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L290) · [第 10 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 12 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 13 条 · 禁止行为](条文补录001.lean#L42) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 18 条 · 可选事项明示除外核对](条文补录8601.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L41) · [第 20 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 21 条 · 清单义务适用](条文补录2001.lean#L13) · [第 22 条 · 可选事项明示除外核对](条文补录8601.lean#L29) · [第 23 条 · 可选办理方式](条文补录3101.lean#L26) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 25 条 · 条件许可行为](条文补录901.lean#L12) · [第 26 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 27 条 · 分项义务](条文补录301.lean#L30) · [第 28 条 · 分项义务](条文补录301.lean#L50) · [第 29 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 30 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L12) · [第 31 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 32 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 33 条 · 施行日](条文补录14201.lean#L28) |
-| [贵阳市人民防空工程建设管理办法](原文/贵阳市人民防空工程建设管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d0f4d77970) | 37 | [1](贵阳市人民防空工程建设管理办法.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L70) · [第 3 条 · 行政区域与归属范围](条文补录32001.lean#L8) · [4](贵阳市人民防空工程建设管理办法.lean#L22) · [5](贵阳市人民防空工程建设管理办法.lean#L35) · [6](贵阳市人民防空工程建设管理办法.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L297) · [第 8 条 · 义务](行为规范001.lean#L301) · [第 9 条 · 组织实施主体](条文补录2201.lean#L25) · [第 10 条 · 周期办理](条文补录1201.lean#L26) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 13 条 · 数量下限](条文补录101.lean#L13) · [第 14 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 16 条 · 义务](行为规范001.lean#L305) · [第 17 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [第 20 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L9) · [第 21 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 26 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L25) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 30 条 · 明示不符合或违反情形的依据核验](条文补录32002.lean#L9) · [第 31 条 · 罚款区间](数值规则.lean#L33) · [第 32 条 · 所引规范类别与依据范围](条文补录32003.lean#L9) · [33](贵阳市人民防空工程建设管理办法.lean#L61) · [34](贵阳市人民防空工程建设管理办法.lean#L74) · [35](贵阳市人民防空工程建设管理办法.lean#L87) · [第 36 条 · 主体许可行为](条文补录901.lean#L25) · [37](贵阳市人民防空工程建设管理办法.lean#L100) |
+| [贵阳市人民防空工程建设管理办法](原文/贵阳市人民防空工程建设管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183c9d0f4d77970) | 37 | [1](贵阳市人民防空工程建设管理办法.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L70) · [第 3 条 · 行政区域与归属范围](条文补录32001.lean#L8) · [4](贵阳市人民防空工程建设管理办法.lean#L22) · [5](贵阳市人民防空工程建设管理办法.lean#L35) · [6](贵阳市人民防空工程建设管理办法.lean#L48) · [第 7 条 · 义务](行为规范001.lean#L297) · [第 8 条 · 义务](行为规范001.lean#L301) · [第 9 条 · 组织实施主体](条文补录2201.lean#L25) · [第 10 条 · 周期办理](条文补录1201.lean#L26) · [11](贵阳市人民防空工程建设管理办法.lean#L121) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 13 条 · 数量下限](条文补录101.lean#L13) · [第 14 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 16 条 · 义务](行为规范001.lean#L305) · [第 17 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [18](贵阳市人民防空工程建设管理办法.lean#L133) · [19](贵阳市人民防空工程建设管理办法.lean#L150) · [第 20 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L9) · [第 21 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [24](贵阳市人民防空工程建设管理办法.lean#L166) · [25](贵阳市人民防空工程建设管理办法.lean#L180) · [第 26 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L25) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 30 条 · 明示不符合或违反情形的依据核验](条文补录32002.lean#L9) · [第 31 条 · 罚款区间](数值规则.lean#L33) · [第 32 条 · 所引规范类别与依据范围](条文补录32003.lean#L9) · [33](贵阳市人民防空工程建设管理办法.lean#L61) · [34](贵阳市人民防空工程建设管理办法.lean#L74) · [35](贵阳市人民防空工程建设管理办法.lean#L87) · [第 36 条 · 主体许可行为](条文补录901.lean#L25) · [37](贵阳市人民防空工程建设管理办法.lean#L100) |
 | [贵阳市住房租赁管理条例](原文/贵阳市住房租赁管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a17c2a96db3410) | 38 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L312) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 义务](行为规范001.lean#L316) · [第 8 条 · 分项义务](条文补录301.lean#L86) · [9](贵阳市住房租赁管理条例.lean#L11) · [第 10 条 · 任一情形](条文补录001.lean#L60) · [第 11 条 · 鼓励事项](条文补录1501.lean#L40) · [第 12 条 · 日数余量](条文补录001.lean#L77) · [第 13 条 · 期限余量](数值规则.lean#L51) · [第 14 条 · 分项义务](条文补录301.lean#L106) · [第 15 条 · 分项义务](条文补录301.lean#L127) · [第 16 条 · 日数余量](条文补录001.lean#L92) · [第 17 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 21 条 · 办理管理主体](条文补录2201.lean#L38) · [第 22 条 · 并列行为核对](条文补录2301.lean#L26) · [第 23 条 · 工作日数余量](条文补录001.lean#L106) · [第 24 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 25 条 · 禁止](行为规范001.lean#L320) · [第 26 条 · 义务](行为规范001.lean#L324) · [第 27 条 · 义务](行为规范001.lean#L328) · [第 28 条 · 义务](行为规范001.lean#L332) · [第 29 条 · 义务](行为规范001.lean#L336) · [第 30 条 · 义务](行为规范001.lean#L340) · [第 31 条 · 并列两项任务](条文补录1101.lean#L13) · [第 32 条 · 及时办理](条文补录1201.lean#L39) · [第 33 条 · 罚款区间](条文补录001.lean#L121) · [第 34 条 · 罚款区间](条文补录001.lean#L137) · [第 35 条 · 罚款区间](条文补录001.lean#L153) · [第 36 条 · 处分对象及认定核对](条文补录13701.lean#L11) · [第 37 条 · 法律法规转致](条文补录1001.lean#L13) · [第 38 条 · 施行日](条文补录14201.lean#L42) |
 | [贵阳市停车场条例](原文/贵阳市停车场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001880894b12d5774) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 3 条 · 分项义务](条文补录301.lean#L162) · [第 4 条 · 分项义务](条文补录301.lean#L183) · [第 5 条 · 义务](行为规范001.lean#L366) · [第 6 条 · 义务](行为规范001.lean#L370) · [第 7 条 · 同句分段核对可选行为与义务](条文补录14806.lean#L12) · [第 8 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L374) · [第 10 条 · 逐项权限核对](条文补录4301.lean#L28) · [第 11 条 · 义务](行为规范001.lean#L378) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 13 条 · 日数余量](条文补录001.lean#L184) · [第 14 条 · 数量下限](条文补录101.lean#L24) · [第 15 条 · 分项义务](条文补录301.lean#L203) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L46) · [17](贵阳市停车场条例.lean#L15) · [第 18 条 · 政策表述与资格](条文补录1901.lean#L55) · [第 19 条 · 禁止行为](条文补录001.lean#L200) · [第 20 条 · 义务](行为规范001.lean#L382) · [第 21 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 22 条 · 条件义务](条文补录401.lean#L80) · [第 23 条 · 并列公开核对](条文补录2301.lean#L40) · [第 24 条 · 日数余量](条文补录001.lean#L219) · [第 25 条 · 罚款区间](条文补录001.lean#L239) · [第 26 条 · 罚款区间](条文补录001.lean#L252) · [第 27 条 · 罚款区间](条文补录001.lean#L278) · [第 28 条 · 罚款区间](条文补录001.lean#L291) · [第 29 条 · 处分对象及认定核对](条文补录13701.lean#L47) · [第 30 条 · 法律法规转致](条文补录1001.lean#L26) · [第 31 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L304) |
 | [贵阳市健康医疗大数据应用发展条例](原文/贵阳市健康医疗大数据应用发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183c9d4510f76a0) | 31 | [1](贵阳市健康医疗大数据应用发展条例.lean#L11) · [2](贵阳市健康医疗大数据应用发展条例.lean#L22) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L19) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 主体权利行使](条文补录901.lean#L51) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [9](贵阳市健康医疗大数据应用发展条例.lean#L35) · [第 10 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L23) · [第 14 条 · 义务](行为规范001.lean#L27) · [第 15 条 · 义务](行为规范001.lean#L31) · [第 16 条 · 鼓励事项](条文补录1501.lean#L68) · [第 17 条 · 义务](行为规范001.lean#L35) · [第 18 条 · 义务](行为规范001.lean#L39) · [第 19 条 · 义务](行为规范001.lean#L43) · [第 20 条 · 职责分工事项](条文补录801.lean#L56) · [第 21 条 · 义务](行为规范001.lean#L47) · [第 22 条 · 义务](行为规范001.lean#L51) · [第 23 条 · 义务](行为规范001.lean#L55) · [第 24 条 · 鼓励事项](条文补录1501.lean#L82) · [第 25 条 · 加强工作力度核对](条文补录2801.lean#L13) · [26](贵阳市健康医疗大数据应用发展条例.lean#L49) · [27](贵阳市健康医疗大数据应用发展条例.lean#L62) · [28](贵阳市健康医疗大数据应用发展条例.lean#L82) · [29](贵阳市健康医疗大数据应用发展条例.lean#L102) · [30](贵阳市健康医疗大数据应用发展条例.lean#L115) · [31](贵阳市健康医疗大数据应用发展条例.lean#L129) |

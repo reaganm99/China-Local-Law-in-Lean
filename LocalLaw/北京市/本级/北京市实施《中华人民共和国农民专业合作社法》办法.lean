@@ -154,3 +154,41 @@ example : excludedFromFiscalSupport 50 100 False True True := by
   decide
 
 end LocalLaw.«北京市».«农民专业合作社»
+
+
+/- 《北京市实施《中华人民共和国农民专业合作社法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2025-05-30，施行日 2025-05-30
+https://flk.npc.gov.cn/detail?id=ff808181971b86bf01978c3aeabd19cd
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国农民专业合作社法》办法».Extra30
+
+/- 原文
+第三十条　本市将农民专业合作社纳入企业信用信息系统，对农民专业合作社实施信用监管。
+-/
+
+/- 纳入信用系统的主体范围。将农民专业合作社纳入企业信用信息系统并实施信用监管 -/
+def farmersCooperativeCreditOversight (farmersProfessionalCooperative municipalEnterpriseCreditSystem creditOversight : Bool) : Bool :=
+  farmersProfessionalCooperative && municipalEnterpriseCreditSystem && creditOversight
+
+theorem farmersCooperativeCreditOversightBoundary :
+    farmersCooperativeCreditOversight true true true = true ∧ farmersCooperativeCreditOversight true true false = false := by decide
+
+example : farmersCooperativeCreditOversight true true true = true := by decide
+example : farmersCooperativeCreditOversight true true false = false := by decide
+
+/- 原文
+第四十六条　本市将农民专业合作社信息平台建设纳入全市信息化体系，通过信息化手段为农民专业合作社及其成员提供相关生产经营信息服务。
+-/
+
+/- 农民专业合作社经营信息服务。市级信息化纳入合作社信息平台，并向合作社和成员提供生产经营信息 -/
+def cooperativeInformationService (municipalInformationSystem cooperativePlatform farmersCooperative cooperativeMember businessInformationService : Bool) : Bool :=
+  municipalInformationSystem && cooperativePlatform && (farmersCooperative || cooperativeMember) && businessInformationService
+
+theorem cooperativeInformationServiceBoundary :
+    cooperativeInformationService true true true true true = true ∧ cooperativeInformationService true true true true false = false := by decide
+
+example : cooperativeInformationService true true true true true = true := by decide
+example : cooperativeInformationService true true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国农民专业合作社法》办法».Extra30

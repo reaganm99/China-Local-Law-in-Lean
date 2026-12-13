@@ -499,3 +499,34 @@ example : designSupervisionEnforcementCheck true true = true := by decide
 example : designSupervisionEnforcementCheck true false = false := by decide
 
 end LocalLaw.«广东省».«深圳市».«深圳市实施《中华人民共和国人民防空法》办法»
+
+
+/- 《深圳市实施《中华人民共和国人民防空法》办法》
+深圳市人民代表大会常务委员会 · 索引公布日 2021-12-07，施行日 2021-12-07
+https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e953f077a32a2
+-/
+
+namespace LocalLaw.«广东省».«深圳市».«深圳市实施《中华人民共和国人民防空法》办法».Extra17
+
+/- 原文
+第十七条　人民防空工程建设规划确定的设防区域内建设项目，应当执行规划确定的人民防空工程建设标准。其他建设项目应当按照下列标准，修建符合人民防空规范要求的防空地下室或者防空工程：
+（一）新建十层以上或者基础埋深超过三米的九层以下民用建筑，不低于地面首层建筑面积；
+（二）新建基础埋深小于三米的九层以下民用建筑，不低于地面以上总建筑面积的百分之五；
+（三）建筑面积大于八百平方米的地下空间开发项目，不低于地下总建筑面积的百分之五十。
+地铁、隧道等地下交通干线，供水、排水、供电、供气、通信等地下管道的共同沟应当按照人民防空规范全线设防。
+具备条件的人民防空工程，应当与附近人民防空通道相连接。
+-/
+
+/- 建设项目行政标准分流节选。设防规划区执行规划标准；其他适用建设项目按分类法定标准办理；地下交通和共同沟依规范，具备条件时按规定衔接。 -/
+def civilDefensePlanningCompliance (inPlannedDefenseArea followsPlanningStandard followsOtherApplicableStandard
+    coveredUndergroundNetwork meetsNetworkRules feasibleConnection connected : Bool) : Bool :=
+  (if inPlannedDefenseArea then followsPlanningStandard else followsOtherApplicableStandard) &&
+  (!coveredUndergroundNetwork || meetsNetworkRules) && (!feasibleConnection || connected)
+theorem plannedCivilDefenseConstructionCompliance (followsPlanningStandard followsOtherApplicableStandard : Bool) :
+    civilDefensePlanningCompliance true followsPlanningStandard followsOtherApplicableStandard false false false false = true ↔
+    followsPlanningStandard = true := by simp [civilDefensePlanningCompliance]
+example : civilDefensePlanningCompliance true true false false false false false = true := by decide
+example : civilDefensePlanningCompliance true false true false false false false = false := by decide
+example : civilDefensePlanningCompliance false false true true false false false = false := by decide
+
+end LocalLaw.«广东省».«深圳市».«深圳市实施《中华人民共和国人民防空法》办法».Extra17

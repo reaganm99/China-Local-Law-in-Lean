@@ -307,6 +307,158 @@ example : linkedEntity_{tag} 2 3 (fun _ t => t == "{obj}") (fun x y _ => some (x
 example : linkedEntity_{tag} 3 2 (fun _ t => t == "{obj}") (fun x y _ => some (x == 2 && y == 3)) = false := by decide
 example : linkedEntity_{tag} 2 3 (fun _ _ => true) (fun _ _ _ => none) = false := by decide'''
 
+PUBLIC_TIER_KINDS={'政府或议事机关在地方层级中的位置'}
+KINDS.update(PUBLIC_TIER_KINDS)
+PUBLIC_TIER_INTRO='''import Std
+
+/- 只译所引地方机关名称自身的机关类别和层级。“县级以上”包括县级。
+   输入层级按乡、县、地、省分别编码为 1、2、3、4，仅在地方行政层次中核对。
+   “各级”以辖区内实际设置该类机关的层级为准。对部门、办公机构、人员和授权关系，
+   仅核对名称中所指的政府、代表大会或常委会，不将其代入从属单位的职责。
+   州、市、区的具体行政等级及辖区归属、条款对其他主体的规定和适用条件由外部核实。 -/
+namespace LocalLaw.Supplement
+
+'''
+PUBLIC_TIER_PATTERN=re.compile(r'(县级以上地方各级|县级以上各级|县级以上地方|县级以上|乡（镇）|乡\(镇\)|乡镇|县级|乡级|省级|各级|省|自治区|县)(人民代表大会常务委员会|人民代表大会常委会|人大常委会|人民代表大会|人民政府)')
+def public_tier_range(group):
+    return {'乡镇':(1,1),'乡（镇）':(1,1),'乡(镇)':(1,1),'乡级':(1,1),'县级':(2,2),'县':(2,2),'省级':(4,4),'自治区':(4,4),'省':(4,4),'各级':(1,4)}.get(group,(2,4))
+def public_tier_select(text):
+    from consequence_checks import SKIP,EXTRA,FILTER
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in PUBLIC_TIER_PATTERN.finditer(src):
+        q=m[0]
+        if src.count(q)!=1 or any(r.search(q) for r in (SKIP,EXTRA,FILTER)):continue
+        if src.rfind('《',0,m.start())>src.rfind('》',0,m.start()):continue
+        if re.search('自治$|省级以上$|以上地方$|以上$|中央$|全国$|县级及以上$|县级以下$|县级以上各级$|乡级以上$|乡级以下$',src[:m.start()]):continue
+        if ('乡' in m[1] and ('常务' in m[2] or '常委' in m[2])) or re.match('常务委|常委|常设|及以上',src[m.end():]):continue
+        return ['政府或议事机关在地方层级中的位置',q,list(public_tier_range(m[1]))]
+def public_tier_render(tag,kind,quote):
+    lvl,body=PUBLIC_TIER_PATTERN.fullmatch(quote).groups()
+    lo,hi=public_tier_range(lvl)
+    if body.endswith('常委会'):body='人民代表大会常务委员会'
+    other='人民代表大会' if body!='人民代表大会' else '人民政府'
+    return f'''def publicBody_{tag} (tier : Nat) (body : String) (inTerritory existsAtTier : Bool) : Bool :=
+  decide ({lo} ≤ tier ∧ tier ≤ {hi} ∧ body = "{body}" ∧ inTerritory = true ∧ existsAtTier = true)
+theorem rule_{tag} (n : Nat) (b : String) :
+    publicBody_{tag} n b true true = true ↔ {lo} ≤ n ∧ n ≤ {hi} ∧ b = "{body}" := by simp [publicBody_{tag}]
+example : publicBody_{tag} {lo} "{body}" true true = true := by decide
+example : publicBody_{tag} {hi} "{body}" true true = true := by decide
+example : publicBody_{tag} {lo-1} "{body}" true true = false := by decide
+example : publicBody_{tag} {hi+1} "{body}" true true = false := by decide
+example : publicBody_{tag} {lo} "{other}" true true = false := by decide
+example : publicBody_{tag} {lo} "{body}" false true = false := by decide'''
+
+LISTED_BODY_KINDS={'地方条款列举的两类主体及其身份归属'}
+KINDS.update(LISTED_BODY_KINDS)
+LISTED_BODY_INTRO='''import Std
+
+/- 只译条款并列提到的两类主体。保留左、右两个位置，分别核实同一主体是否属于这一类。
+   核对表须先结合辖区、限定词、上下文和例外。未核实的身份记为 none，不等同于明确不具备。
+   两项可同时成立。列出的主体未必承担同一角色，不推断所列两类已穷尽全部主体，
+   也不将涉及多个主体的共同活动解释成一方即可进行。 -/
+namespace LocalLaw.Supplement
+
+'''
+LISTED_BODY_TERMS='科学技术研究开发机构 研究开发机构 科学研究机构 科研院所 高等院校 高等学校 大中专院校 大专院校 高级中学 中等职业学校 职业学校 中小学校 高等职业学校 职业院校 中等学校 小学 中学 学校 小学生 中学生 农业科研单位 有关学校 农业技术推广机构 群众性科技组织 农民技术人员 社会团体 国家机关 机关 人民团体 群众团体 企业 社会组织 基层组织 社会团体组织 公民 法人 其他组织 自然人 非法人组织 国家工作人员 工作人员 科研机构 科技人员 科研人员 医疗机构 医疗卫生机构 保险公司 金融机构 企事业单位 企业事业单位 事业单位 广播电台 电视台 报社 报刊社 新闻机构 新闻媒体 广播电视台 法律服务机构 仲裁机构 行业协会 协会 群团组织 社会团体组织 城市居民委员会 居民委员会 村民委员会 工会 共青团 妇联 家庭 个人 单位 有关单位 其他生产经营者 经营者 消费者 所有人 管理人 使用人 经营人 生产者 销售者 投资者 用人单位 职工 劳动者 用工单位 劳务派遣单位 用人单位及其工作人员 政府 党委 人民政府 公安机关 国家安全机关 司法机关 行政机关 有关机关 监察机关 审判机关 司法行政机关 检察机关 人民法院 人民检察院 专门委员会 工作委员会 常务委员会 主任会议 办事机构 工作机构 办公厅 主任 副主任 主任委员 副主任委员 委员 代表 秘书长 副秘书长 宗教团体 宗教院校 宗教活动场所 承包方 发包方 公共服务机构 公共场所经营者 乡镇人民政府 街道办事处 管理机构 服务机构 专业机构 专业人员 行业组织 单位负责人 家长 监护人 组织 有关部门 部门 相关部门 有关组织 委托人 代理人 村民 居民'.split()
+LISTED_BODY_P='|'.join(sorted(set(LISTED_BODY_TERMS),key=lambda s:(-len(s),s)))
+LISTED_BODY_RE=re.compile(f'({LISTED_BODY_P})(、|和|与|或|或者|以及)({LISTED_BODY_P})')
+def listed_body_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in LISTED_BODY_RE.finditer(src):
+        left,sep,right=m.groups()
+        q=m[0]
+        if left==right or src.count(q)!=1 or any(r.search(q) for r in (SKIP,EXTRA,FILTER)):continue
+        if re.match(r'主任委员|办事机构|工作人员|副主任|的?组织[建领结管者工机行]|长|法|部队|管理部门|制度|管理机构|性质|用户|成员|关系|法律|管理人员|总数|负责人|代表大会|委员会|协会|组织化|器官|经济|资格|工作人员|信用|服务机构|经营者|注册|组织机构|工作者|行为人|权|名义|团体|代表|机构|协商|职业|人身|户口|用地|情况|职工|办公|办公厅|信息|数量|领导|生活|财产|所得|资本|档案|资金|业务|职责|监督|责任|主管|及其工作人员|能力|议案|网络|书记|工资|工作站|集体|所有|工作人员|违法|行为',src[m.end():]):continue
+        if left in ('单位','个人','部门','政府','组织','机关','代表','主任','学校','企业','公民','工作人员','委员','居民') and m.start() and not re.search(r'(?:[，；：。）、]|有关|其他|各|任何|或者|所有|鼓励|支持|对|由|向|各级|保护|相关|允许|禁止|监督|以及|和|与|为|参加|组织|引导|协助|会同|所在|动员|涉及|的|同级|区内|本省|各类|或)$',src[:m.start()]):continue
+        if right=='组织' or left=='组织':continue
+        if right in ('个人','公民','单位','企业','部门','政府','学校','代表','居民','委员','工作人员','机关','主任') and not re.match('、|，|。|；|的|应当|可以|依法|或者|不得|必须|等|和|在|有权|以及|与|按照|依照|有|共同|均|为|参加|对|负有|应|：|也|都|享有|由|因|从事|向|提供|承担|设立|开展|负责|利用|不',src[m.end():]):continue
+        return ['地方条款列举的两类主体及其身份归属',q,[len(left),len(right)]]
+def listed_body_render(tag,kind,quote):
+    a,sep,b=LISTED_BODY_RE.fullmatch(quote).groups()
+    return f'''def listedBodies_{tag} (who : Nat) (check : Nat → String → Option Bool) : Option Bool × Option Bool :=
+  (check who "{a}", check who "{b}")
+theorem rule_{tag} (i : Nat) (r : Nat → String → Option Bool) :
+    listedBodies_{tag} i r = (some true, some false) ↔
+      r i "{a}" = some true ∧ r i "{b}" = some false := by simp [listedBodies_{tag}]
+example : listedBodies_{tag} 2 (fun i s => some (i == 2 && s == "{a}")) = (some true, some false) := by decide
+example : listedBodies_{tag} 2 (fun _ s => some (s == "{b}")) = (some false, some true) := by decide
+example : listedBodies_{tag} 3 (fun i _ => some (i == 2)) = (some false, some false) := by decide
+example : listedBodies_{tag} 2 (fun _ s => if s == "{a}" then some true else none) = (some true, none) := by decide'''
+
+OFFICE_CAPACITY_KINDS={'办理机构的职能领域和组织类别','机关与事项之间明示的程序关系'}
+KINDS.update(OFFICE_CAPACITY_KINDS)
+OFFICE_CAPACITY_INTRO='''import Std
+
+/- 只核对条文所指机构的组织类别、职能领域和原文直接给出的关系。
+   同一机构可有不同职能。按机构编号和事项分别核实，不能以其他机构的职能补足。
+   例如，向某机关报告与由该机关批准分开核实。没有截取程序动词时不推断谁有审批权。
+   对所属部门、工作人员、机构成员等，只核对其上文所指机构身份。人员资格及实体处理另核。
+   外部身份表由适用辖区和时点的档案提供，未知结果不能用于确认身份。 -/
+namespace LocalLaw.Supplement
+
+'''
+OFFICE_AREAS='林业草原 林业 农业农村 农业 渔业 水行政 水利 建设 教育 交通运输 交通 公安 卫生健康 卫生计生 卫生 计划生育 水务 商务 经济和信息化 地质矿产 自然资源 生态环境 环境保护 住房城乡建设 住房和城乡建设 民政 文化和旅游 文化 旅游 体育 财政 司法 社会保险 劳动保障 人力资源社会保障 人力资源和社会保障 市场监督 市场监管 国防教育 人民防空 气象 应急管理 城乡规划 土地管理 林业和草原 医疗保障 无线电管理 消防救援 发展改革 发展和改革 道路运输 水上交通安全 规划 价格 邮政 物业管理 工商 食品安全 城市管理 科技 科学技术 经济贸易 税务 新闻出版 广播电视 计量 广播影视 铁路 海洋 行政执法 档案 网络安全和信息化'.split()
+OFFICE_TERMS={x+y:(x,y) for x in OFFICE_AREAS for y in ('主管部门','行政主管部门','行政部门','管理部门','主管机关','监督部门','监督管理部门','工作部门','管理机构','部门')}
+OFFICE_TERMS.update({x+y:(x,y) for x,y in [
+    ('国家安全','机关'),('公安','机关'),('检察','机关'),('司法','机关'),('税务','机关'),
+    ('审计','机关'),('审判','机关'),('监察','机关'),('行政执法','机关'),('行政复议','机关'),
+    ('行政处罚','实施机关'),('出入境管理','机构'),('社会保险','经办机构'),
+    ('选举','委员会'),('人民调解','委员会'),('审判','委员会'),('伦理审查','委员会'),
+    ('国防教育','委员会'),('残疾人工作','委员会'),('法律监督','委员会'),
+    ('国防教育','领导机构'),('国防教育','工作机构'),('卫生监督','机构'),('计量检定','机构'),
+    ('人民防空','办公室'),('专业技术','鉴定委员会'),('劳动能力','鉴定委员会'),
+    ('专家咨询','委员会'),('机关事务','管理机构'),('街道','办事处'),('社会工作','服务机构'),
+    ('公共信用','服务机构'),('医疗卫生','机构'),('医疗','机构'),('养老','服务机构'),
+    ('法律援助','机构'),('劳动争议','仲裁委员会'),('医疗保健','机构'),('工会劳动法律监督','委员会'),
+    ('人民代表大会','常务委员会'),('业主','委员会'),('村民','委员会'),('居民','委员会'),
+    ('仲裁','委员会'),('城市管理','综合执法部门'),('教育','联席会议')]})
+OFFICE_CAPACITY_RE=re.compile('(?:'+'|'.join(sorted(OFFICE_TERMS,key=lambda q:(-len(q),q)))+')')
+OFFICE_CAPACITY_LINKS={'经':('批准','同意','许可','审核','核准','确认','认定','指定','授权'),
+                      '向':('申请','申报','报告','备案','反映','报送','提交','咨询','投诉','举报'),
+                      '由':('批准','同意','组织','负责','决定','指定','处理','实施','办理','受理','认定'),
+                      '报':('备案','批准','核准','审查','审核')}
+def office_capacity_parts(q):
+    if q in OFFICE_TERMS:return (*OFFICE_TERMS[q],None)
+    key=next(s for s in OFFICE_CAPACITY_LINKS[q[0]] if q.endswith(s))
+    return (*OFFICE_TERMS[q[1:-len(key)]],q[0]+'…'+key)
+def office_capacity_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1]);matches=[]
+    for m in OFFICE_CAPACITY_RE.finditer(src):
+        q=m[0]
+        if any(r.search(q) for r in (SKIP,FILTER,EXTRA)):continue
+        before,after=src[:m.start()],src[m.end():]
+        if before.rfind('《')>before.rfind('》') or re.match('化|性|名称登记|设置规划',after):continue
+        if re.search('非|不是|不含|不视为|不作为|不属于|不纳入|非属|不包括',before[-5:]) or before.endswith(('军事','军队','国务院','兽','畜牧兽','畜牧','动物','土壤','犯罪','其他专门','综合行政','全国','香港','外国','境外')):continue
+        if q in ('居民委员会','村民委员会') and after.startswith(('组织法','选举办法')):continue
+        label='办理机构的职能领域和组织类别'
+        if before and before[-1] in OFFICE_CAPACITY_LINKS and not re.search('不|不得|未|拒绝|已报|是否|无需|必须先行向|不再|没有|无须',before[-5:]):
+            step=next((x for x in OFFICE_CAPACITY_LINKS[before[-1]] if after.startswith(x)),None)
+            if step and not after[len(step):].startswith(('的机构','人员','权','书','机关','人','负责人','单位')):
+                q=before[-1]+q+step
+                label='机关与事项之间明示的程序关系'
+        if src.count(q)!=1:continue
+        sector,form,link=office_capacity_parts(q)
+        matches.append([label,q,[len(sector),len(form),int(bool(link))]])
+    return max(matches,key=lambda row:(row[2][-1],len(row[1])),default=None)
+def office_capacity_render(tag,kind,quote):
+    sector,form,link=office_capacity_parts(quote)
+    extra=' (step : Nat → Nat → String → Option Bool)' if link else ''
+    relation=f' ∧ step body matter "{link}" = some true' if link else ''
+    test=f' (fun n i k => some (n == 2 && i == 8 && k == "{link}"))' if link else ''
+    neg=f'\nexample : officeCapacity_{tag} 2 8 (fun _ _ => some ["{form}"]) (fun _ _ _ => some true) (fun _ _ _ => some false) = false := by decide' if link else ''
+    return f'''def officeCapacity_{tag} (body matter : Nat) (types : Nat → Nat → Option (List String))
+    (area : Nat → Nat → String → Option Bool){extra} : Bool :=
+  decide (((types body matter).getD []).contains "{form}" = true ∧ area body matter "{sector}" = some true{relation})
+theorem rule_{tag} (body matter : Nat) (types : Nat → Nat → Option (List String))
+    (area : Nat → Nat → String → Option Bool){extra} (missing : area body matter "{sector}" = none) :
+    officeCapacity_{tag} body matter types area{' step' if link else ''} = false := by simp [officeCapacity_{tag}, missing]
+example : officeCapacity_{tag} 2 8 (fun _ _ => some ["{form}"])
+    (fun n i k => some (n == 2 && i == 8 && k == "{sector}")){test} = true := by decide
+example : officeCapacity_{tag} 2 8 (fun _ _ => some []) (fun _ _ _ => some true){test} = false := by decide
+example : officeCapacity_{tag} 2 8 (fun _ _ => some ["{form}"]) (fun n _ _ => some (n == 3)){test} = false := by decide{neg}'''
+
 INTRO='''import LocalLaw.AssignedOffices
 
 /- 仅核对引文指明的承办机构与办理环节。适用条件、管辖、授权、下一环节和法律后果另核。
@@ -319,6 +471,9 @@ open LocalLaw.AssignedOffices
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in OFFICE_CAPACITY_KINDS:return office_capacity_render(tag,kind,quote)
+    if kind in LISTED_BODY_KINDS:return listed_body_render(tag,kind,quote)
+    if kind in PUBLIC_TIER_KINDS:return public_tier_render(tag,kind,quote)
     if kind in REL_LOCAL_KINDS:return rel_local_render(tag,kind,quote)
     if kind in DEPT_KINDS:return dept_render(tag,kind,quote)
     if kind in LOCAL_PARTY_KINDS:return local_party_render(tag,kind,quote)

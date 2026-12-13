@@ -228,3 +228,46 @@ example : (amount56 1 999999, amount56 1 1000000, amount56 1 5000000, amount56 1
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市土壤污染防治条例»
+
+
+/- 《北京市土壤污染防治条例》
+北京市人民代表大会常务委员会 · 索引公布日 2022-09-23，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183ee15cac9236c
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市土壤污染防治条例».Extra35
+
+/- 原文
+第三十五条　土壤污染状况普查、详查和监测、现场检查、用地筛查等发现的可能存在较高土壤污染风险的地块，未进行土壤污染状况调查的，不宜规划为住宅用地、商业服务用地以及中小学、医疗卫生社会福利设施等公共管理与公共服务用地。
+-/
+
+/- 未调查高风险土地的规划限制。筛查发现可能较高污染风险且未调查地块，不宜规划为条列住宅商业或公共服务用途 -/
+def higherSoilRiskPlanningUnsuitable (identifiedPotentialHighRisk completedSoilInvestigation residentialUse commercialUse listedPublicServiceUse : Bool) : Bool :=
+  identifiedPotentialHighRisk && !completedSoilInvestigation && (residentialUse || commercialUse || listedPublicServiceUse)
+
+theorem higherSoilRiskPlanningUnsuitableBoundary :
+    higherSoilRiskPlanningUnsuitable true false true true true = true ∧ higherSoilRiskPlanningUnsuitable true true true true true = false := by decide
+
+example : higherSoilRiskPlanningUnsuitable true false true true true = true := by decide
+example : higherSoilRiskPlanningUnsuitable true true true true true = false := by decide
+
+/- 原文
+第三十七条　应当完成但未完成土壤污染状况调查的，或者土壤中污染物含量超过建设用地土壤污染风险管控标准筛选值且尚未完成土壤污染风险评估的，禁止开工建设任何与土壤污染风险管控和修复无关的项目。
+-/
+
+/- 未完成调查评估时的开工禁止。依法应调查未完成或超过筛选值且尚未评估的，禁止与土壤污染风险管控和修复无关的项目开工 -/
+def commencingSoilProjectProhibited
+    (requiredInvestigation completedInvestigation exceedsScreeningThreshold completedRiskAssessment
+      riskControlProject remediationProject : Bool) : Bool :=
+  ((requiredInvestigation && !completedInvestigation) ||
+    (exceedsScreeningThreshold && !completedRiskAssessment)) &&
+    !(riskControlProject || remediationProject)
+
+theorem soilRemediationCommencementException :
+    commencingSoilProjectProhibited true false false false true false = false ∧
+    commencingSoilProjectProhibited true false false false false true = false := by decide
+
+example : commencingSoilProjectProhibited false false true false false false = true := by decide
+example : commencingSoilProjectProhibited false false true true false false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市土壤污染防治条例».Extra35

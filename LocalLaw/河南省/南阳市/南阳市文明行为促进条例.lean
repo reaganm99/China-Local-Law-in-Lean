@@ -84,3 +84,36 @@ example : localPromotionImplemented .guanzhuang true true true = true := by deci
 example : localPromotionImplemented .yahe true false true = false := by decide
 
 end LocalLaw.«河南省».«南阳市».«南阳市文明行为促进条例».Extra43
+
+
+/- 《南阳市文明行为促进条例》
+南阳市人民代表大会常务委员会 · 索引公布日 2021-06-07，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff8081817a763f82017a7938398d016a
+-/
+
+namespace LocalLaw.«河南省».«南阳市».«南阳市文明行为促进条例».Extra24
+
+/- 原文
+第二十四条　鼓励公民无偿献血，捐献造血干细胞、遗体、人体器官（组织），依法保障捐献者的合法权益。
+-/
+
+/- 全文。鼓励公民无偿献血及捐献造血干细胞、遗体、人体器官或组织，并依法保障捐献者合法权益。 -/
+inductive DonationKind24 where
+  | blood | hematopoieticCells | body | organOrTissue | other
+
+def donationEncouraged24 (citizen unpaid : Bool) (kind : DonationKind24) : Bool :=
+  citizen && (match kind with
+    | .blood => unpaid
+    | .hematopoieticCells | .body | .organOrTissue => true
+    | .other => false)
+
+def protectDonorRight24 (qualifiesAsDonor rightIsLawful : Bool) : Bool :=
+  qualifiesAsDonor && rightIsLawful
+
+theorem unpaidBloodEncouraged24 : donationEncouraged24 true true .blood = true := rfl
+example : donationEncouraged24 true false .blood = false := rfl
+example : donationEncouraged24 true false .body = true := rfl
+example : protectDonorRight24 true true = true := rfl
+example : protectDonorRight24 true false = false := rfl
+
+end LocalLaw.«河南省».«南阳市».«南阳市文明行为促进条例».Extra24

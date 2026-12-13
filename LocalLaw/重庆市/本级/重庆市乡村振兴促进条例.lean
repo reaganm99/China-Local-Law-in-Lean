@@ -62,3 +62,32 @@ example : qualifiesForTransfer true false true true true = false := rfl
 example : qualifiesForTransfer true true false true true = false := rfl
 
 end LocalLaw.«重庆市».«重庆市乡村振兴促进条例»
+
+
+/- 《重庆市乡村振兴促进条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2022-07-22，施行日 2022-09-01
+https://flk.npc.gov.cn/detail?id=ff8081818225750b01827c235399073b
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市乡村振兴促进条例».Extra6
+
+/- 原文
+第六条　村民委员会、农村集体经济组织、新型农业经营主体和服务主体等在乡镇人民政府的指导下，组织、动员农民积极参与乡村振兴，发挥农民的积极性、主动性、创造性。
+-/
+
+/- 农民参与的组织职责。村委会、集体和各类经营服务主体受乡镇政府指导，组织动员农民并发挥其主体性。 -/
+def ruralRevitalizationParticipation (coveredVillageOrEconomicOrganization townshipGuidance organizesFarmers mobilizesActiveParticipation promotesFarmerInitiativeAndCreativity : Bool) : Bool :=
+  coveredVillageOrEconomicOrganization && townshipGuidance && organizesFarmers && mobilizesActiveParticipation && promotesFarmerInitiativeAndCreativity
+
+theorem ruralRevitalizationParticipationIff (coveredVillageOrEconomicOrganization townshipGuidance organizesFarmers mobilizesActiveParticipation promotesFarmerInitiativeAndCreativity : Bool) :
+    ruralRevitalizationParticipation coveredVillageOrEconomicOrganization townshipGuidance organizesFarmers mobilizesActiveParticipation promotesFarmerInitiativeAndCreativity = true ↔ coveredVillageOrEconomicOrganization = true ∧ townshipGuidance = true ∧ organizesFarmers = true ∧ mobilizesActiveParticipation = true ∧ promotesFarmerInitiativeAndCreativity = true := by
+  simp [ruralRevitalizationParticipation, Bool.and_eq_true, and_assoc]
+
+example : ruralRevitalizationParticipation true true true true true = true := by decide
+example : ruralRevitalizationParticipation false true true true true = false := by decide
+example : ruralRevitalizationParticipation true false true true true = false := by decide
+example : ruralRevitalizationParticipation true true false true true = false := by decide
+example : ruralRevitalizationParticipation true true true false true = false := by decide
+example : ruralRevitalizationParticipation true true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市乡村振兴促进条例».Extra6

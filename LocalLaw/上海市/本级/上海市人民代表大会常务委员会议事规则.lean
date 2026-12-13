@@ -42,3 +42,23 @@ example : ¬ secondSpeechWithinTime 6 := by
   decide
 
 end LocalLaw.«上海市».«上海市人民代表大会常务委员会议事规则»
+
+
+/- 《上海市人民代表大会常务委员会议事规则》
+上海市人民代表大会常务委员会 · 索引公布日 2022-09-22，施行日 2022-09-22
+https://flk.npc.gov.cn/detail?id=ff808181868d68080186979786606ba8
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会议事规则».Extra13
+
+/- 原文
+第十三条　列席常务委员会会议的人员有发言权，没有表决权。
+-/
+
+/- 全文。列席常委会会议人员可发言，无表决权。 -/
+def standingCommitteeObserverRights13 (observer maySpeak mayVote : Bool) : Bool := observer && maySpeak && !mayVote
+theorem standingCommitteeObserverRights13Positive : standingCommitteeObserverRights13 true true false = true := rfl
+example : standingCommitteeObserverRights13 true true false = true := rfl
+example : standingCommitteeObserverRights13 true true true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会议事规则».Extra13

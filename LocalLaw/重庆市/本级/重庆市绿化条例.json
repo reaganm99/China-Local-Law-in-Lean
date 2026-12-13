@@ -28,6 +28,14 @@
       "claim": "五万元符合单位罚款上限，超过人员罚款上限。",
       "theorem": "LocalLaw.«重庆市».«重庆市绿化条例».unitMaximumExceedsIndividualMaximum",
       "text": "第二十七条　违反本条例第二十五条的规定，擅自批准砍伐古树名木和天然原生珍贵树木的，追缴树木或其变卖所得，对擅自批准砍伐的人员处以一千元以下罚款，对擅自批准砍伐的单位处以五万元以下罚款。"
+    },
+    {
+      "number": 32,
+      "part": "含本数规则",
+      "rule": "本条例的以下、以上均含本数。",
+      "claim": "上下界在临界值均通过。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市绿化条例».Extra32.greeningCountIncludesBoundary",
+      "text": "第三十二条　本条例所界定数量有以下、以上的，均含本数。"
     }
   ]
 }

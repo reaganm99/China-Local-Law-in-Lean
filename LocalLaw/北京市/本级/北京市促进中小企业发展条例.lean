@@ -101,3 +101,27 @@ example : firstLoanInterestSubsidy true false true = false := by decide
 example : firstLoanInterestSubsidy true true false = false := by decide
 
 end LocalLaw.«北京市».«中小企业发展»
+
+
+/- 《北京市促进中小企业发展条例》
+北京市人民代表大会常务委员会 · 索引公布日 2020-09-25，施行日 2020-12-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f88017857a30dbe74ea
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市促进中小企业发展条例».Extra41
+
+/- 原文
+第四十一条　本市树立对中小企业及企业家的正向激励导向，营造鼓励创新、宽容失败的文化和社会氛围，对企业创新发展中出现的失败、失误给予更多理解、包容、帮助。
+-/
+
+/- 对中小企业创新的政策支持。对中小企业和企业家作正向激励，对创新中失误失败给予理解包容帮助 -/
+def positiveIncentivesForSMEs (smallMediumEnterprise entrepreneur innovativeActivity positiveIncentive supportAfterSetback : Bool) : Bool :=
+  (smallMediumEnterprise || entrepreneur) && innovativeActivity && (positiveIncentive || supportAfterSetback)
+
+theorem positiveIncentivesForSMEsBoundary :
+    positiveIncentivesForSMEs true true true true true = true ∧ positiveIncentivesForSMEs true true false true true = false := by decide
+
+example : positiveIncentivesForSMEs true true true true true = true := by decide
+example : positiveIncentivesForSMEs true true false true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市促进中小企业发展条例».Extra41

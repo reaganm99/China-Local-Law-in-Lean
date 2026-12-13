@@ -61,3 +61,31 @@ example : motionEnds false false false true false 20 = true := by decide
 example : motionEnds true false true true false 20 = false := by decide
 
 end LocalLaw.«重庆市».«本级».«重庆市人民代表大会代表议案工作条例»
+
+
+/- 《重庆市人民代表大会代表议案工作条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2022-06-10，施行日 2022-08-01
+https://flk.npc.gov.cn/detail?id=ff80818181800c690181805ee30c0720
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市人民代表大会代表议案工作条例».Extra3
+
+/- 原文
+第三条　代表提出议案是执行代表职务，参加行使国家权力的重要工作。
+处理代表议案是本市有关机关、组织的法定职责。
+-/
+
+/- 代表议案职责。代表提出议案属执行代表职务、参加行使国家权力，有关机关组织依法办理。 -/
+def congressMotionProcessing (representativeMotionInOfficialCapacity concernedAgencyOrOrganization processedAsStatutoryDuty : Bool) : Bool :=
+  representativeMotionInOfficialCapacity && concernedAgencyOrOrganization && processedAsStatutoryDuty
+
+theorem congressMotionProcessingIff (representativeMotionInOfficialCapacity concernedAgencyOrOrganization processedAsStatutoryDuty : Bool) :
+    congressMotionProcessing representativeMotionInOfficialCapacity concernedAgencyOrOrganization processedAsStatutoryDuty = true ↔ representativeMotionInOfficialCapacity = true ∧ concernedAgencyOrOrganization = true ∧ processedAsStatutoryDuty = true := by
+  simp [congressMotionProcessing, Bool.and_eq_true, and_assoc]
+
+example : congressMotionProcessing true true true = true := by decide
+example : congressMotionProcessing false true true = false := by decide
+example : congressMotionProcessing true false true = false := by decide
+example : congressMotionProcessing true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市人民代表大会代表议案工作条例».Extra3

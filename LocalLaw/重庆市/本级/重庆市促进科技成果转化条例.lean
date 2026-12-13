@@ -85,3 +85,25 @@ example : annualAwardComplies 100 21 false = false := by decide
 example : annualAwardComplies 100 21 true = true := by decide
 
 end LocalLaw.«重庆市».«重庆市促进科技成果转化条例»
+
+
+/- 《重庆市促进科技成果转化条例》
+重庆市人民代表大会常务委员会 · 索引公布日 1999-07-29
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161280858f74a4d
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市促进科技成果转化条例».Extra18
+
+/- 原文
+第十八条　科研机构、高等学校的技术转让收入免征营业税。服务于各行业的技术成果转让、技术培训、技术咨询、技术服务、技术承包所取得的技术性服务收入免征企业所得税。
+-/
+
+/- 历史文本税收豁免。科研机构高校技术转让收入免营业税；条文列明技术性服务收入免企业所得税。不判断现行效力。 -/
+def archivedTechnologyTaxExemptions (researchOrHigherEdTransferIncome coveredTechnicalServiceIncome : Bool) : Bool × Bool :=
+  (researchOrHigherEdTransferIncome, coveredTechnicalServiceIncome)
+theorem legacyScienceIncomeTaxTreatment :
+    archivedTechnologyTaxExemptions true false = (true, false) := by rfl
+example : archivedTechnologyTaxExemptions false true = (false, true) := by decide
+example : archivedTechnologyTaxExemptions false true ≠ (true, true) := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市促进科技成果转化条例».Extra18

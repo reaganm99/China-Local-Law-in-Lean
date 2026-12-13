@@ -26,3 +26,23 @@ example : titleReviewConditionsMet true false true = false := by decide
 example : titleReviewConditionsMet false true true = false := by decide
 
 end LocalLaw.«上海市».«上海市高等教育促进条例»
+
+
+/- 《上海市高等教育促进条例》
+上海市人民代表大会常务委员会 · 索引公布日 2017-12-28，施行日 2018-03-15
+https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01622d74e5f52f88
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市高等教育促进条例».Extra51
+
+/- 原文
+第五十一条　本条例有关高等学校的规定适用于其他高等教育机构和经批准承担研究生教育任务的科学研究机构，但是对高等学校专门适用的规定除外。
+-/
+
+/- 全文。高校一般规定适用其他高等机构及获批承担研究生教育的科研机构，专门规定除外。 -/
+def higherEducationExtension51 (otherHigherEducationInstitution authorizedGraduateResearchInstitution universitySpecificRule : Bool) : Bool := (otherHigherEducationInstitution || authorizedGraduateResearchInstitution) && !universitySpecificRule
+theorem higherEducationExtension51Positive : higherEducationExtension51 false true false = true := rfl
+example : higherEducationExtension51 false true false = true := rfl
+example : higherEducationExtension51 false true true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市高等教育促进条例».Extra51

@@ -100,3 +100,27 @@ example : ¬ presidiumDecisionThresholds 8 6 4 := by
   decide
 
 end LocalLaw.«重庆市».«重庆市乡镇人民代表大会工作条例»
+
+
+/- 《重庆市乡镇人民代表大会工作条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2016-03-31
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853eab11379
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市乡镇人民代表大会工作条例».Extra44
+
+/- 原文
+第四十四条　乡、民族乡、镇人民代表大会代表根据主席团的安排，围绕经济社会发展和关系人民群众切身利益、社会普遍关注的重大问题，听取本级人民政府情况通报，对本级人民政府和有关单位的工作开展视察、执法检查、专题调研和评议等活动。
+代表在前款各项活动中不直接处理问题。
+-/
+
+/- 代表活动范围。主席团安排乡镇人大代表听取汇报、监督调研、评议等；不得在活动中直接处理问题。 -/
+def townshipConstituencyActivities (underPresidiumArrangement representativeCoveredActivity focusesOnPublicIssues doesNotHandleIssuesDirectly : Bool) : Bool :=
+  !(underPresidiumArrangement && representativeCoveredActivity) || (focusesOnPublicIssues && doesNotHandleIssuesDirectly)
+theorem townshipConstituencyActivitiesRequired (focusesOnPublicIssues doesNotHandleIssuesDirectly : Bool) :
+    townshipConstituencyActivities true true focusesOnPublicIssues doesNotHandleIssuesDirectly = true ↔ focusesOnPublicIssues = true ∧ doesNotHandleIssuesDirectly = true := by
+  simp [townshipConstituencyActivities, Bool.and_eq_true]
+example : townshipConstituencyActivities true true true true = true := by decide
+example : townshipConstituencyActivities true true false true = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市乡镇人民代表大会工作条例».Extra44

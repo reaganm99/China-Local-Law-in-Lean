@@ -556,6 +556,97 @@ example : bound_{tag} true (fun _ => true) (fun _ _ _ _ => some {other}) = false
 example : bound_{tag} true (fun _ => true) (fun _ _ _ _ => none) = false := by decide
 example : bound_{tag} true (fun _ => false) (fun _ _ _ _ => some {val}) = false := by decide{extra}'''
 
+CITE_LINK_KINDS={'明示文件的援引方式与条款定位'}
+KINDS.update(CITE_LINK_KINDS)
+CITE_LINK_INTRO='''import Std
+
+/- 仅译地方条款如何援引一份具名文件。核对同一事项所用的文件、条款范围和使用方式。
+   “根据、依据”只标为依据，不推断是立法依据还是具体办理依据。“参照”与依照执行分别处理。
+   条号为空表示这个引文未限定到具体条，不表示援引全文。上下文、其他依据、文件版本和效力须另核。
+   最后一项外部记录为同一事项以该方式实际援引指定范围是否已经核实。未核不通过本项核对。
+   这里不翻译所引文件本身。 -/
+namespace LocalLaw.Supplement
+
+'''
+CITE_LINK_RE=re.compile(r'(根据|依据|依照|按照|参照|遵守|执行|符合|按)《([\u4e00-\u9fa5（）]{3,58})》((?:第[○〇零一二三四五六七八九十百千0-9]+[条款项]){0,3})(?:的?(?:有关|相关)?规定)?')
+def cite_link_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in CITE_LINK_RE.finditer(src):
+        q=m[0]
+        if src.count(q)!=1 or re.search('不$|未$|违反$|没有$|是否$|未能$',src[:m.start()]):continue
+        if re.match('[第至]|之[一二三四五六七八九十]|、第',src[m.end():]):continue
+        if any(r.search(q) for r in (SKIP,FILTER,EXTRA)):continue
+        if re.search('民兵|技术|军|反间谍|作业|检测|检验',q):continue
+        return ['明示文件的援引方式与条款定位',q,[len(q)]]
+def cite_link_render(tag,kind,quote):
+    op,title,clause=CITE_LINK_RE.fullmatch(quote).groups()
+    mode={'依照':'依照','按照':'依照','按':'依照','根据':'依据','依据':'依据'}.get(op,op)
+    alt='参照' if mode!='参照' else '依照'
+    args=f'"{title}" "{clause}"'
+    return f'''def namedReference_{tag} (matter : Nat) (mode : String)
+    (record : Nat → String → String → String → Option Bool) : Bool :=
+  decide (mode = "{mode}" ∧ record matter mode {args} = some true)
+theorem rule_{tag} (m : Nat) (r : Nat → String → String → String → Option Bool) :
+    namedReference_{tag} m "{mode}" r = true ↔ r m "{mode}" {args} = some true := by simp [namedReference_{tag}]
+example : namedReference_{tag} 1 "{mode}" (fun i _ t c => some (i == 1 && t == "{title}" && c == "{clause}")) = true := by decide
+example : namedReference_{tag} 2 "{mode}" (fun i _ _ _ => some (i == 1)) = false := by decide
+example : namedReference_{tag} 1 "{alt}" (fun _ _ _ _ => some true) = false := by decide
+example : namedReference_{tag} 1 "{mode}" (fun _ _ _ _ => none) = false := by decide'''
+
+EXTERNAL_TEST_KINDS={'外部依据限定的动作与遵循情况','明示规范层次和符合性','原文指向的特定程序或职责分工'}
+KINDS.update(EXTERNAL_TEST_KINDS)
+EXTERNAL_TEST_INTRO='''import Std
+
+/- 只核对地方条文引用的依据与具体事项之间的对应。原文未给文件名时，由外部识别
+   同一事项实际适用的规定、版本和条款。不得把一般规定推定为国家标准或其他特定层级。
+   规范索引须对应同一事项和依据，核验的是该事项是否满足原文片段，非整条义务或处罚。
+   对“未按规定”等负面条件，只在已核实未遵循时成立，未确认或查错事项均返回 none。
+   “各自职责”按办理主体单独核对，不用一方的权限替代另一方。 -/
+namespace LocalLaw.Supplement
+
+'''
+EXTERNAL_STEPS='办理 履行 上报 报批 缴纳 交纳 缴付 上缴 发放 免税 审批 注册 登记 审核 申请 核发 认定 提交 保管 公示 申领 报告 选聘 交付 报送 批准 报请 支付 补偿 赔偿 列支 返还 支取 筹集 公布 纳入 聘用 报销 设立 提取 享受 公开 免收 分配 分担 报备 核算 结算 退还 缴存 缴交 核定 取得 告知 发布'.split()
+EXTERNAL_BY_ACTION=re.compile(r'(未按照|未按|不按照|不按|按照|依照|按|根据|遵照)((?:国家和自治区|国家和省|国家|本条例|本办法|自治区|本省|国务院|省|前款|本章|本条|财政部门)?(?:相关|有关)?规定)(?:予以|及时|统一|定期|分别|直接|依法|严格)?('+'|'.join(sorted(set(EXTERNAL_STEPS)))+r')')
+EXTERNAL_BY_LEVEL=re.compile(r'(不符合|未达到|不遵守|违反|符合|达到|依照|执行|遵守|按照|适用|参照|依据|根据|按)((?:国家|地方|行业|企业|食品安全|国家安全|国家强制性|国家推荐性|强制性国家|法定|国家有关|行业有关|地方有关)(?:标准|条件|要求|程序|资格|权限|职权|职责)|(?:国家和自治区|国家和省|国家|自治区|国务院|省|本条例|本办法|本规定|本条|本章|本款|前款|前条|法律、法规|法律、行政法规|法律|国家有关部门)(?:的)?(?:有关|相关)?规定|各自职责|职责分工|法定职权和程序|各自的职责|职责权限)')
+EXTERNAL_NOT={'未按照','未按','不按照','不按','不符合','未达到','不遵守','违反'}
+def external_test_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for pat in (EXTERNAL_BY_ACTION,EXTERNAL_BY_LEVEL):
+        for m in pat.finditer(src):
+            q=m[0]
+            if src.count(q)!=1 or any(r.search(q) for r in (SKIP,EXTRA,FILTER)):continue
+            if re.search('未|无须|非|无需|不必|没有|禁止|拒不|不得|是否|无权|无法|违反|不|避免|未能|以外|未曾|依照|无故|未按|不按|非经|除非|从未|未予|不得擅自|擅自',src[max(0,m.start()-2):m.start()]):continue
+            if re.search(r'未|不曾|是否|未能|不得|没有|不予|并非|不$|禁止',src[max(0,m.start()-3):m.start()]):continue
+            if m[1]=='参照':continue
+            if pat==EXTERNAL_BY_ACTION:
+                if re.match('人|者|情况|下|的[法律]|部门|机关|单位',src[m.end():]):continue
+                label='外部依据限定的动作与遵循情况'
+            else:
+                if re.match('的?(?:时间|期限|条件|标准|程序|要求|情形|范围|事项|内容|权限|日期|数额|职责|办法)|[性化]|管理部门|主管|以外',src[m.end():]):continue
+                label='原文指向的特定程序或职责分工' if any(x in q for x in ('职','程序','权限')) else '明示规范层次和符合性'
+            return [label,q,[len(m[2]),int(m[1] in EXTERNAL_NOT)]]
+def external_test_render(tag,kind,quote):
+    m=EXTERNAL_BY_ACTION.fullmatch(quote) or EXTERNAL_BY_LEVEL.fullmatch(quote)
+    key=m[2]
+    phase=m[3] if m.lastindex==3 else '本项'
+    expected='false' if m[1] in EXTERNAL_NOT else 'true'
+    opposite='false' if expected=='true' else 'true'
+    return f'''def referenceCondition_{tag} (who matter : Nat) (basis : Nat → String → Option Nat)
+    (complies : Nat → Nat → Nat → String → Option Bool) : Option Bool :=
+  match basis matter "{key}" with
+  | none => none
+  | some ruleId => (complies who matter ruleId "{phase}").map (· == {expected})
+theorem rule_{tag} (w i n : Nat) (b : Nat → String → Option Nat) (r : Nat → Nat → Nat → String → Option Bool)
+    (h : b i "{key}" = some n) (hr : r w i n "{phase}" = some {expected}) :
+    referenceCondition_{tag} w i b r = some true := by simp [referenceCondition_{tag}, h, hr]
+example : referenceCondition_{tag} 1 2 (fun i k => if i == 2 && k == "{key}" then some 7 else none)
+    (fun w i n p => if w == 1 && i == 2 && n == 7 && p == "{phase}" then some {expected} else none) = some true := by decide
+example : referenceCondition_{tag} 1 2 (fun _ _ => some 7) (fun _ _ _ _ => some {opposite}) = some false := by decide
+example : referenceCondition_{tag} 1 2 (fun _ _ => none) (fun _ _ _ _ => some {expected}) = none := by decide
+example : referenceCondition_{tag} 1 2 (fun _ _ => some 7) (fun _ _ _ _ => none) = none := by decide'''
+
 INTRO='''import LocalLaw.LocalReferrals
 
 /- 只核对本地转引事项的办理记录。事项的条件、主体、例外和程序均应按原文另核。
@@ -567,6 +658,8 @@ open LocalLaw.LocalReferrals
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in EXTERNAL_TEST_KINDS:return external_test_render(tag,kind,quote)
+    if kind in CITE_LINK_KINDS:return cite_link_render(tag,kind,quote)
     if kind in BIND_KINDS:return bind_render(tag,kind,quote)
     if kind in REMEDY_KINDS:return remedy_render(tag,kind,quote)
     if kind in INTRA_KINDS:return intra_render(tag,kind,quote)

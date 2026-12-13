@@ -164,6 +164,22 @@
       "claim": "(d : Nat) : hasReachedCommencement d = decide (20040801 ≤ d)",
       "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市人民防空条例».hasReachedCommencementRule",
       "text": "第四十条　本条例自2004年8月1日起施行。"
+    },
+    {
+      "number": 7,
+      "part": "地下工程规划责任",
+      "rule": "城市地下交通干线及其他地下工程须兼顾法定防护要求，符合标准并依法落实具备条件时的衔接。",
+      "claim": "满足本条适用条件时，各项所列职责均须履行。",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市人民防空条例».Extra7.undergroundProjectProtectivePlanningRequired",
+      "text": "第七条　城市的地下交通干线以及其他地下工程的规划与建设，应当兼顾人民防空的需要，其口部等关键部位和重要设施应当符合人民防空防护标准；有条件的，还应当与邻近的人民防空工程相连通，逐步形成城市地下防护空间体系。"
+    },
+    {
+      "number": 24,
+      "part": "平时公共应急服务节选",
+      "rule": "平时警报网络服务于城市防灾救灾和应急救援，仅建模公共服务义务的内容。",
+      "claim": "所示条件应同时满足，缺少任一项则规则所定义的合规判断不成立。",
+      "theorem": "LocalLaw.«湖北省».«武汉市».«武汉市人民防空条例».Extra7.peacetimeWarningNetworkPublicServicesIff",
+      "text": "第二十四条　人民防空指挥通信、警报网络应当逐步与军队的侦察、预警系统形成一体化网络，并与地方电信网相连通，平时应当为城市防灾救灾和应急救援服务。"
     }
   ]
 }

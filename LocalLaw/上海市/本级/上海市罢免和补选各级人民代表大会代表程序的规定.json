@@ -1,0 +1,17 @@
+{
+  "title": "上海市罢免和补选各级人民代表大会代表程序的规定",
+  "authority": "上海市人民代表大会常务委员会",
+  "version": "索引公布日 2023-12-28，施行日 2023-12-28",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d784e8b281887",
+  "total": 30,
+  "articles": [
+    {
+      "number": 27,
+      "part": "任期终点",
+      "rule": "补选代表的任期终点为本届人民代表大会届满日。",
+      "claim": "跨入下一届后不能以补选延续上一届任期。",
+      "theorem": "LocalLaw.«上海市».«本级».«上海市罢免和补选各级人民代表大会代表程序的规定».replacementCannotExtendTerm27",
+      "text": "第二十七条　补选的代表，其任期到本届人民代表大会届满为止。"
+    }
+  ]
+}

@@ -96,3 +96,40 @@ example : lateFeeInThousandths 100 3 = 1500 := by decide
 example : lateFeeInThousandths 100 250 = 100000 := by decide
 
 end LocalLaw.«重庆市».«重庆市工会条例»
+
+
+/- 《重庆市工会条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2011-11-29
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876d2a934be
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市工会条例».Extra42
+
+/- 原文
+第四十二条　工会合并，其经费、财产归合并后的工会所有；工会分立，其经费、财产按建会职工人数比例分割；工会撤销，其经费、财产由上一级工会处置。
+-/
+
+/- 工会财产处分。合并归新工会，分立按建会职工人数比例分割，撤销由上级处置。用乘积相等检验整数单位份额，不擅自规定舍入。 -/
+inductive UnionReorganization where
+  | merger | division | dissolution
+inductive UnionPropertyDisposition where
+  | vestsInMergedUnion | byFoundingWorkforceProportion | handledBySuperiorUnion
+  deriving DecidableEq
+def unionPropertyDisposition : UnionReorganization → UnionPropertyDisposition
+  | .merger => .vestsInMergedUnion
+  | .division => .byFoundingWorkforceProportion
+  | .dissolution => .handledBySuperiorUnion
+def exactUnionDivisionShare (totalProperty allWorkers thisUnionWorkers proposedShare : Nat) : Bool :=
+  decide (0 < allWorkers ∧ thisUnionWorkers ≤ allWorkers ∧
+    proposedShare * allWorkers = totalProperty * thisUnionWorkers)
+theorem unionDivisionShareIff (totalProperty allWorkers thisUnionWorkers proposedShare : Nat) :
+    exactUnionDivisionShare totalProperty allWorkers thisUnionWorkers proposedShare = true ↔
+    0 < allWorkers ∧ thisUnionWorkers ≤ allWorkers ∧
+      proposedShare * allWorkers = totalProperty * thisUnionWorkers := by
+  simp [exactUnionDivisionShare]
+example : exactUnionDivisionShare 300 12 4 100 = true := by decide
+example : exactUnionDivisionShare 300 12 4 150 = false := by decide
+example : unionPropertyDisposition .merger = .vestsInMergedUnion := by decide
+example : unionPropertyDisposition .dissolution = .handledBySuperiorUnion := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市工会条例».Extra42

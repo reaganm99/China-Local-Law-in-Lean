@@ -1,0 +1,17 @@
+{
+  "title": "重庆市环境保护条例",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2026-07-30，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a05ac7e19e123d",
+  "total": 102,
+  "articles": [
+    {
+      "number": 41,
+      "part": "责任人不明的处置职责",
+      "rule": "责任人不明的法定放射性物质和危险废物，由当地县级政府核实后负责处置。",
+      "claim": "满足本条适用条件时，各项所列职责均须履行。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市环境保护条例».unassignedHazardousWasteAdministrationRequired",
+      "text": "第四十一条　对责任人不明的放射性同位素、放射性废物、危险废物，由当地区县（自治县）人民政府核实后负责处置。"
+    }
+  ]
+}

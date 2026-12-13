@@ -788,6 +788,26 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = assigned_offices.REL_LOCAL_INTRO
     if model is meeting_terms and all(r[2] in meeting_terms.BALLOT_DETAIL_KINDS for r in records):
         intro = meeting_terms.BALLOT_DETAIL_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.CITE_LINK_KINDS for r in records):
+        intro = local_referrals.CITE_LINK_INTRO
+    if model is office_remits and all(r[2] in office_remits.LOCAL_DUTY_KINDS for r in records):
+        intro = office_remits.LOCAL_DUTY_INTRO
+    if model is assigned_offices and all(r[2] in assigned_offices.PUBLIC_TIER_KINDS for r in records):
+        intro = assigned_offices.PUBLIC_TIER_INTRO
+    if model is assigned_offices and all(r[2] in assigned_offices.LISTED_BODY_KINDS for r in records):
+        intro = assigned_offices.LISTED_BODY_INTRO
+    if model is office_remits and all(r[2] in office_remits.GUIDING_ROLE_KINDS for r in records):
+        intro = office_remits.GUIDING_ROLE_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.EXTERNAL_TEST_KINDS for r in records):
+        intro = local_referrals.EXTERNAL_TEST_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.COUNCIL_TEST_KINDS for r in records):
+        intro = meeting_terms.COUNCIL_TEST_INTRO
+    if model is assigned_offices and all(r[2] in assigned_offices.OFFICE_CAPACITY_KINDS for r in records):
+        intro = assigned_offices.OFFICE_CAPACITY_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.LOCAL_RANGE_KINDS for r in records):
+        intro = meeting_terms.LOCAL_RANGE_INTRO
+    if model is office_remits and all(r[2] in office_remits.EVENT_PAIR_KINDS for r in records):
+        intro = office_remits.EVENT_PAIR_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -999,6 +1019,26 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = assigned_offices.rel_local_select(text)
         elif model is meeting_terms and kind in meeting_terms.BALLOT_DETAIL_KINDS:
             found = meeting_terms.ballot_detail_select(text)
+        elif model is local_referrals and kind in local_referrals.CITE_LINK_KINDS:
+            found = local_referrals.cite_link_select(text)
+        elif model is office_remits and kind in office_remits.LOCAL_DUTY_KINDS:
+            found = office_remits.local_duty_select(text)
+        elif model is assigned_offices and kind in assigned_offices.PUBLIC_TIER_KINDS:
+            found = assigned_offices.public_tier_select(text)
+        elif model is assigned_offices and kind in assigned_offices.LISTED_BODY_KINDS:
+            found = assigned_offices.listed_body_select(text)
+        elif model is office_remits and kind in office_remits.GUIDING_ROLE_KINDS:
+            found = office_remits.guiding_role_select(text)
+        elif model is local_referrals and kind in local_referrals.EXTERNAL_TEST_KINDS:
+            found = local_referrals.external_test_select(text)
+        elif model is meeting_terms and kind in meeting_terms.COUNCIL_TEST_KINDS:
+            found = meeting_terms.council_test_select(text)
+        elif model is assigned_offices and kind in assigned_offices.OFFICE_CAPACITY_KINDS:
+            found = assigned_offices.office_capacity_select(text)
+        elif model is meeting_terms and kind in meeting_terms.LOCAL_RANGE_KINDS:
+            found = meeting_terms.local_range_select(text)
+        elif model is office_remits and kind in office_remits.EVENT_PAIR_KINDS:
+            found = office_remits.event_pair_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

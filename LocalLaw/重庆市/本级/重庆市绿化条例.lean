@@ -55,3 +55,26 @@ example : withinFineCap false 1000 := by unfold withinFineCap; decide
 example : ¬ withinFineCap true 50001 := by unfold withinFineCap; decide
 
 end LocalLaw.«重庆市».«重庆市绿化条例»
+
+
+/- 《重庆市绿化条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2024-05-30，施行日 2024-05-30
+https://flk.npc.gov.cn/detail?id=ff8081819014efb40190489e7f5c520a
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市绿化条例».Extra32
+
+/- 原文
+第三十二条　本条例所界定数量有以下、以上的，均含本数。
+-/
+
+/- 含本数规则。本条例的以下、以上均含本数。 -/
+def greeningCountBound (isMinimum : Bool) (value boundary : Nat) : Bool :=
+  if isMinimum then decide (boundary ≤ value) else decide (value ≤ boundary)
+theorem greeningCountIncludesBoundary (boundary : Nat) :
+    greeningCountBound true boundary boundary = true ∧ greeningCountBound false boundary boundary = true := by
+  simp [greeningCountBound]
+example : greeningCountBound true 3 3 = true := by decide
+example : greeningCountBound true 2 3 = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市绿化条例».Extra32

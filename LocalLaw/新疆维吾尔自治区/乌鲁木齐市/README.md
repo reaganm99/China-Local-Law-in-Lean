@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **42 件**。其中 41 件合计 **1,443 条**，1 件条数待核。已开始 41 件，含 1398 条规则和 39 条施行日。
+候选 **42 件**。其中 41 件合计 **1,443 条**，1 件条数待核。已开始 41 件，含 1403 条规则和 40 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -1779,6 +1779,102 @@ example : withinLightningProtectionDefinition .unrelated = false := rfl
 
 国家库快照版本 2c90e5ba6a291d8f016d6739fb99606a。
 
+> 第六条　管委会对高新区的集中开发建设区、科技园区、工业园区、创业园区和出口加工可实行封闭式管理。
+
+[第 6 条 · 管理授权行政适用条件 · 查看 Lean 形式化](乌鲁木齐市高新技术产业开发区管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理授权行政适用条件。管委会对条文明列开发区、园区及出口加工区可实行封闭管理。模型仅核对主管权限及适用区域。 -/
+def developmentZoneManagementAuthority (zoneManagementCommittee listedDevelopmentArea : Bool) : Bool :=
+  zoneManagementCommittee && listedDevelopmentArea
+
+theorem developmentZoneManagementAuthorityIff (zoneManagementCommittee listedDevelopmentArea : Bool) :
+    developmentZoneManagementAuthority zoneManagementCommittee listedDevelopmentArea = true ↔ zoneManagementCommittee = true ∧ listedDevelopmentArea = true := by
+  simp [developmentZoneManagementAuthority, Bool.and_eq_true]
+
+example : developmentZoneManagementAuthority true true = true := by decide
+example : developmentZoneManagementAuthority false true = false := by decide
+example : developmentZoneManagementAuthority true false = false := by decide
+```
+
+</details>
+
+> 第八条　高新区所在区（县）人民政府和市政府各工作部门应为高新区的发展创造良好的投资与经营环境，高新区应支持所在区（县）发展经济，配合市政府各工作部门的工作。
+
+[第 8 条 · 区县和市级部门协作 · 查看 Lean 形式化](乌鲁木齐市高新技术产业开发区管理条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区县和市级部门协作。区县政府及市部门改善投资经营环境，高新区支持属地区县并配合市政府部门。 -/
+def highTechZoneGovernmentSupport (districtImprovesInvestmentEnvironment cityDepartmentsImproveBusinessEnvironment zoneSupportsDistrictEconomy zoneCooperatesWithMunicipalDepartments : Bool) : Bool :=
+  districtImprovesInvestmentEnvironment && cityDepartmentsImproveBusinessEnvironment && zoneSupportsDistrictEconomy && zoneCooperatesWithMunicipalDepartments
+
+theorem highTechZoneGovernmentSupportIff (districtImprovesInvestmentEnvironment cityDepartmentsImproveBusinessEnvironment zoneSupportsDistrictEconomy zoneCooperatesWithMunicipalDepartments : Bool) :
+    highTechZoneGovernmentSupport districtImprovesInvestmentEnvironment cityDepartmentsImproveBusinessEnvironment zoneSupportsDistrictEconomy zoneCooperatesWithMunicipalDepartments = true ↔ districtImprovesInvestmentEnvironment = true ∧ cityDepartmentsImproveBusinessEnvironment = true ∧ zoneSupportsDistrictEconomy = true ∧ zoneCooperatesWithMunicipalDepartments = true := by
+  simp [highTechZoneGovernmentSupport, Bool.and_eq_true, and_assoc]
+
+example : highTechZoneGovernmentSupport true true true true = true := by decide
+example : highTechZoneGovernmentSupport false true true true = false := by decide
+example : highTechZoneGovernmentSupport true false true true = false := by decide
+example : highTechZoneGovernmentSupport true true false true = false := by decide
+example : highTechZoneGovernmentSupport true true true false = false := by decide
+```
+
+</details>
+
+> 第十二条　管委会所属的工作部门可依法对管理中发现的违法行为予以行政处罚。
+
+[第 12 条 · 行政处罚权限条件 · 查看 Lean 形式化](乌鲁木齐市高新技术产业开发区管理条例.lean#L93)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚权限条件。管委会工作部门对管理中发现违法可依法处罚。 -/
+def highTechZoneAdministrativePenaltyScope (committeeDepartment violationFoundDuringManagement lawfulPenaltyAuthority : Bool) : Bool :=
+  committeeDepartment && violationFoundDuringManagement && lawfulPenaltyAuthority
+
+theorem highTechZoneAdministrativePenaltyScopeIff (committeeDepartment violationFoundDuringManagement lawfulPenaltyAuthority : Bool) :
+    highTechZoneAdministrativePenaltyScope committeeDepartment violationFoundDuringManagement lawfulPenaltyAuthority = true ↔ committeeDepartment = true ∧ violationFoundDuringManagement = true ∧ lawfulPenaltyAuthority = true := by
+  simp [highTechZoneAdministrativePenaltyScope, Bool.and_eq_true, and_assoc]
+
+example : highTechZoneAdministrativePenaltyScope true true true = true := by decide
+example : highTechZoneAdministrativePenaltyScope false true true = false := by decide
+example : highTechZoneAdministrativePenaltyScope true false true = false := by decide
+example : highTechZoneAdministrativePenaltyScope true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　土地使用权出让或转让的受让人，可依法将其受让的土地使用权用于抵押、担保。
+
+[第 18 条 · 土地使用权抵押担保 · 查看 Lean 形式化](乌鲁木齐市高新技术产业开发区管理条例.lean#L110)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 土地使用权抵押担保。出让或转让取得的土地使用权，可由受让人依法用于抵押和担保。 -/
+def landRightSecurityPermission (transferee rightObtainedByGrantOrTransfer lawfulMortgageOrSecurity : Bool) : Bool :=
+  transferee && rightObtainedByGrantOrTransfer && lawfulMortgageOrSecurity
+
+theorem landRightSecurityPermissionIff (transferee rightObtainedByGrantOrTransfer lawfulMortgageOrSecurity : Bool) :
+    landRightSecurityPermission transferee rightObtainedByGrantOrTransfer lawfulMortgageOrSecurity = true ↔ transferee = true ∧ rightObtainedByGrantOrTransfer = true ∧ lawfulMortgageOrSecurity = true := by
+  simp [landRightSecurityPermission, Bool.and_eq_true, and_assoc]
+
+example : landRightSecurityPermission true true true = true := by decide
+example : landRightSecurityPermission false true true = false := by decide
+example : landRightSecurityPermission true false true = false := by decide
+example : landRightSecurityPermission true true false = false := by decide
+```
+
+</details>
+
 > 第二十条　在高新区投资兴办各类企、事业项目或从事高新技术企业，应当向管委会提出申请，按规定权限审查批准后，依法办理工商登记和税务登记等手续。
 
 [第 20 条 · 高新区项目办理登记 · 查看 Lean 形式化](乌鲁木齐市高新技术产业开发区管理条例.lean#L11)
@@ -1827,6 +1923,47 @@ theorem projectProhibition_of_environmental_and_technical_conditions
 example : projectProhibition true false true false true = true := by decide
 example : projectProhibition false false true false true = false := by decide
 example : projectProhibition true true false true false = true := by decide
+```
+
+</details>
+
+> 第三十条　高新区开办创业园区，为归国留学人员、国内外科技人员、高学位获得者创业发展提供优惠条件。
+
+[第 30 条 · 创业园优惠服务 · 查看 Lean 形式化](乌鲁木齐市高新技术产业开发区管理条例.lean#L127)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 创业园优惠服务。高新区开办创业园，为所列回国留学、国内外科技及高学位人员创业提供优惠。 -/
+def highTechStartupParkSupport (eligibleEntrepreneur coveredStartupDevelopment preferentialConditionsProvided : Bool) : Bool :=
+  !(eligibleEntrepreneur && coveredStartupDevelopment) || (preferentialConditionsProvided)
+theorem highTechStartupParkSupportRequired (preferentialConditionsProvided : Bool) :
+    highTechStartupParkSupport true true preferentialConditionsProvided = true ↔ preferentialConditionsProvided = true := by
+  simp [highTechStartupParkSupport]
+example : highTechStartupParkSupport true true true = true := by decide
+example : highTechStartupParkSupport true true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　条例自公布之日起施行。
+> —1—
+
+[第 32 条 · 施行日 · 查看 Lean 形式化](乌鲁木齐市高新技术产业开发区管理条例.lean#L140)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。原文自公布日施行；题录未载绝对公布日期，模型以已查明的公布日为输入，核对相邻日。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def highTechZoneOrdinanceEffective (publication currentDay : Nat) : Bool := decide (publication ≤ currentDay)
+theorem highTechZonePublicationBoundary (previousDay : Nat) :
+    highTechZoneOrdinanceEffective (previousDay + 1) (previousDay + 1) = true ∧
+    highTechZoneOrdinanceEffective (previousDay + 1) previousDay = false := by
+  simp [highTechZoneOrdinanceEffective]
+example : highTechZoneOrdinanceEffective 51 51 = true := by decide
+example : highTechZoneOrdinanceEffective 51 50 = false := by decide
 ```
 
 </details>
@@ -2218,7 +2355,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [乌鲁木齐市节约用水管理条例](原文/乌鲁木齐市节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cd2f293274b06) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L777) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 5 条 · 直接负责事项](条文补录801.lean#L296) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 7 条 · 表彰适用对象核对](条文补录4801.lean#L27) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [10](乌鲁木齐市节约用水管理条例.lean#L11) · [第 11 条 · 条件义务](条文补录401.lean#L509) · [第 12 条 · 期限余量](数值规则.lean#L347) · [第 13 条 · 条件义务](条文补录401.lean#L522) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 15 条 · 义务](行为规范001.lean#L440) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 17 条 · 编制文件](条文补录1601.lean#L272) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 19 条 · 分句条件义务](条文补录601.lean#L443) · [第 20 条 · 标准规范核对](条文补录1401.lean#L234) · [第 21 条 · 并列行为核对](条文补录2301.lean#L250) · [第 22 条 · 周期办理](条文补录1201.lean#L247) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 25 条 · 可选办理方式](条文补录3101.lean#L166) · [第 26 条 · 并列义务](条文补录401.lean#L535) · [第 27 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 29 条 · 层级履行核对](条文补录4701.lean#L58) · [第 30 条 · 层级履行核对](条文补录4701.lean#L73) · [第 31 条 · 鼓励事项](条文补录1501.lean#L138) · [第 32 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 35 条 · 同案履行及禁止核对](条文补录6001.lean#L115) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 37 条 · 罚款区间](条文补录001.lean#L1592) · [第 38 条 · 罚款区间](条文补录001.lean#L1605) · [第 39 条 · 罚款区间](条文补录001.lean#L1618) · [第 40 条 · 罚款区间](条文补录001.lean#L1631) · [第 41 条 · 罚款区间](条文补录001.lean#L1644) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 43 条 · 处罚条件及认定核对](条文补录13701.lean#L191) · [第 44 条 · 分项释义同一对象核对](条文补录9201.lean#L71) · [第 45 条 · 施行日](条文补录001.lean#L1659) |
 | [乌鲁木齐市道路交通安全管理条例](原文/乌鲁木齐市道路交通安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9444e39f6) | 27 | [1](乌鲁木齐市道路交通安全管理条例.lean#L11) · [第 2 条 · 义务](行为规范001.lean#L470) · [第 3 条 · 层级职责核对](条文补录4701.lean#L88) · [第 4 条 · 直接负责事项](条文补录801.lean#L311) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 6 条 · 义务](行为规范001.lean#L474) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L482) · [8](乌鲁木齐市道路交通安全管理条例.lean#L24) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L298) · [10](乌鲁木齐市道路交通安全管理条例.lean#L37) · [第 11 条 · 义务](行为规范001.lean#L478) · [12](乌鲁木齐市道路交通安全管理条例.lean#L50) · [第 13 条 · 并列主体的行为义务](条文补录14804.lean#L11) · [14](乌鲁木齐市道路交通安全管理条例.lean#L63) · [第 15 条 · 清单义务适用](条文补录2001.lean#L111) · [16](乌鲁木齐市道路交通安全管理条例.lean#L76) · [第 17 条 · 义务](行为规范001.lean#L482) · [18](乌鲁木齐市道路交通安全管理条例.lean#L95) · [第 19 条 · 任一情形](条文补录001.lean#L1706) · [第 20 条 · 罚款区间](条文补录001.lean#L1728) · [第 21 条 · 罚款区间](数值规则.lean#L375) · [22](乌鲁木齐市道路交通安全管理条例.lean#L114) · [23](乌鲁木齐市道路交通安全管理条例.lean#L127) · [24](乌鲁木齐市道路交通安全管理条例.lean#L140) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L299) · [26](乌鲁木齐市道路交通安全管理条例.lean#L153) · [第 27 条 · 施行日](条文补录14201.lean#L387) |
 | [乌鲁木齐市防雷减灾管理条例](原文/乌鲁木齐市防雷减灾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f285e69511161) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 直接负责事项](条文补录801.lean#L341) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L116) · [第 5 条 · 加强工作](条文补录1701.lean#L90) · [第 6 条 · 地方治理明确措施的记录](条文补录21101.lean#L88) · [第 7 条 · 义务](行为规范001.lean#L516) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 9 条 · 义务](行为规范001.lean#L520) · [第 10 条 · 两项禁止](条文补录601.lean#L508) · [11](乌鲁木齐市防雷减灾管理条例.lean#L11) · [第 12 条 · 首项核对办理要求](条文补录17501.lean#L33) · [第 13 条 · 并列行为核对](条文补录2301.lean#L278) · [第 14 条 · 规定要求核对](条文补录1401.lean#L260) · [第 15 条 · 制度运行与推行核对](条文补录14803.lean#L26) · [第 16 条 · 义务](行为规范001.lean#L524) · [第 17 条 · 通知告知要求](条文补录2401.lean#L50) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 19 条 · 规定要求核对](条文补录1401.lean#L273) · [第 20 条 · 义务](行为规范001.lean#L528) · [第 21 条 · 阶段义务](条文补录501.lean#L210) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 24 条 · 及时办理](条文补录1201.lean#L273) · [第 25 条 · 立即办理](条文补录1201.lean#L286) · [第 26 条 · 义务](行为规范001.lean#L532) · [第 27 条 · 义务](行为规范001.lean#L536) · [第 28 条 · 义务](行为规范001.lean#L540) · [第 29 条 · 罚款区间](条文补录001.lean#L1780) · [第 30 条 · 罚款区间](数值规则.lean#L402) · [第 31 条 · 罚款上限](条文补录101.lean#L390) · [第 32 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L28) · [第 33 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L10) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 35 条 · 施行日](条文补录14201.lean#L401) |
-| [乌鲁木齐市高新技术产业开发区管理条例](原文/乌鲁木齐市高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6739fb99606a) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 本地文件明列的适用事项或地域](条文补录23901.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 10 条 · 义务](行为规范001.lean#L65) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 13 条 · 地方治理明确措施的记录](条文补录21101.lean#L107) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 15 条 · 组织实施主体](条文补录2201.lean#L311) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 19 条 · 前件和对应事项之事后办理](条文补录19501.lean#L80) · [20](乌鲁木齐市高新技术产业开发区管理条例.lean#L11) · [第 21 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L372) · [第 22 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L390) · [23](乌鲁木齐市高新技术产业开发区管理条例.lean#L31) · [第 24 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L408) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L9) · [第 27 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 28 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 29 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [第 31 条 · 单项政策用词核对](条文补录6401.lean#L29) |
+| [乌鲁木齐市高新技术产业开发区管理条例](原文/乌鲁木齐市高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6739fb99606a) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 本地文件明列的适用事项或地域](条文补录23901.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [6](乌鲁木齐市高新技术产业开发区管理条例.lean#L59) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L10) · [8](乌鲁木齐市高新技术产业开发区管理条例.lean#L75) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 10 条 · 义务](行为规范001.lean#L65) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [12](乌鲁木齐市高新技术产业开发区管理条例.lean#L93) · [第 13 条 · 地方治理明确措施的记录](条文补录21101.lean#L107) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 15 条 · 组织实施主体](条文补录2201.lean#L311) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [18](乌鲁木齐市高新技术产业开发区管理条例.lean#L110) · [第 19 条 · 前件和对应事项之事后办理](条文补录19501.lean#L80) · [20](乌鲁木齐市高新技术产业开发区管理条例.lean#L11) · [第 21 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L372) · [第 22 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L390) · [23](乌鲁木齐市高新技术产业开发区管理条例.lean#L31) · [第 24 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L408) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L9) · [第 27 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 28 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 29 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [30](乌鲁木齐市高新技术产业开发区管理条例.lean#L127) · [第 31 条 · 单项政策用词核对](条文补录6401.lean#L29) · [32](乌鲁木齐市高新技术产业开发区管理条例.lean#L140) |
 | [乌鲁木齐甘泉堡经济技术开发区（工业区）条例](原文/乌鲁木齐甘泉堡经济技术开发区（工业区）条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a22501818abeb43a5d3b) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [2](乌鲁木齐甘泉堡经济技术开发区（工业区）条例.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L286) · [4](乌鲁木齐甘泉堡经济技术开发区（工业区）条例.lean#L32) · [第 5 条 · 分项义务](条文补录301.lean#L14) · [第 6 条 · 健全或完善事项](条文补录1601.lean#L337) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 10 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 11 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L389) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 19 条 · 制定文件](条文补录1601.lean#L402) · [第 20 条 · 规定要求核对](条文补录1401.lean#L299) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L142) · [第 22 条 · 明示途径核对](条文补录2701.lean#L181) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 24 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 25 条 · 司法机关追究分支](条文补录1001.lean#L338) · [第 26 条 · 施行日](条文补录14201.lean#L415) |
 | [乌鲁木齐经济技术开发区管理条例](原文/乌鲁木齐经济技术开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017627435d0b5665) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [2](乌鲁木齐经济技术开发区管理条例.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 推进职责核对](条文补录2801.lean#L104) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 6 条 · 并列原则分项复核](条文补录5901.lean#L131) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 8 条 · 分项义务](条文补录301.lean#L39) · [第 9 条 · 可选行为及其限定核对](条文补录7601.lean#L316) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L348) · [12](乌鲁木齐经济技术开发区管理条例.lean#L25) · [13](乌鲁木齐经济技术开发区管理条例.lean#L48) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [15](乌鲁木齐经济技术开发区管理条例.lean#L75) · [16](乌鲁木齐经济技术开发区管理条例.lean#L96) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [18](乌鲁木齐经济技术开发区管理条例.lean#L127) · [第 19 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L216) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L428) · [第 21 条 · 施行日](条文补录14201.lean#L429) |
 | [乌鲁木齐高新技术产业开发区管理条例](原文/乌鲁木齐高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017627495d074a3d) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [2](乌鲁木齐高新技术产业开发区管理条例.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 4 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L75) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 6 条 · 并列原则分项复核](条文补录5901.lean#L146) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 8 条 · 分项义务](条文补录301.lean#L64) · [第 9 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 11 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [13](乌鲁木齐高新技术产业开发区管理条例.lean#L25) · [14](乌鲁木齐高新技术产业开发区管理条例.lean#L50) · [第 15 条 · 鼓励事项](条文补录1501.lean#L152) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 17 条 · 促进职责核对](条文补录2801.lean#L130) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L441) · [第 23 条 · 施行日](条文补录14201.lean#L443) |

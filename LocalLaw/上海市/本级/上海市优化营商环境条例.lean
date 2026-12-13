@@ -37,3 +37,23 @@ example : supervisionDuties true true true = (true, true) := rfl
 example : supervisionDuties true true false = (true, false) := rfl
 
 end LocalLaw.«上海市».«本级».«上海市优化营商环境条例»
+
+
+/- 《上海市优化营商环境条例》
+上海市人民代表大会常务委员会 · 索引公布日 2025-11-26，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819c46fcc5019c51574b614bc1
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市优化营商环境条例».Extra40
+
+/- 原文
+第四十条　本市探索建筑师负责制，在可行性研究、规划方案、设计方案、招标投标、施工图设计文件、工程管理、竣工验收等环节优化管理流程，发挥建筑师专业优势和全过程技术主导作用。
+-/
+
+/- 全文。探索建筑师负责制，优化从可研到竣工等管理环节。 -/
+def architectResponsibilityPilot40 (municipalPilot architectLeads feasibility planning design bidding construction acceptance : Bool) : Bool := municipalPilot && architectLeads && (feasibility || planning || design || bidding || construction || acceptance)
+theorem architectResponsibilityPilot40Positive : architectResponsibilityPilot40 true true false false false false false true = true := rfl
+example : architectResponsibilityPilot40 true true false false false false false true = true := rfl
+example : architectResponsibilityPilot40 true false false false false false false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市优化营商环境条例».Extra40

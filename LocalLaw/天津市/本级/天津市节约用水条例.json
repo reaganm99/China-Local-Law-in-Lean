@@ -1,0 +1,17 @@
+{
+  "title": "天津市节约用水条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2021-07-30，施行日 2021-07-30",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a435dcf263f",
+  "total": 60,
+  "articles": [
+    {
+      "number": 33,
+      "part": "地热水的利用后回灌合规义务",
+      "rule": "单位利用地热水后必须依法回灌并满足回灌水质标准",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市节约用水条例».geothermalWaterReinjectionDutyBoundary",
+      "text": "第三十三条　取用地热水的单位，有条件的应当对地热水进行梯级开发利用，地热水利用后必须进行回灌，回灌水质应当符合回灌标准。"
+    }
+  ]
+}

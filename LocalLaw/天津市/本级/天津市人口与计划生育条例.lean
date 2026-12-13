@@ -43,3 +43,27 @@ example : annualCareLeave 59 true true = 0 := by decide
 example : annualCareLeave 70 false true = 0 := by decide
 
 end LocalLaw.«天津市».«天津市人口与计划生育条例»
+
+
+/- 《天津市人口与计划生育条例》
+天津市人民代表大会常务委员会 · 索引公布日 2021-11-29，施行日 2021-11-29
+https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e5bbc4a1a8f
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市人口与计划生育条例».Extra40
+
+/- 原文
+第四十条　本条例所称的城镇居民、农村居民，依照居民户口登记簿确定。
+-/
+
+/- 城乡居民认定依据。城镇或农村居民依居民户口登记簿判定 -/
+def householdRegisterResidentClassification (populationPlanningProvision classifiesUrbanResident classifiesRuralResident basedOnHouseholdRegister : Bool) : Bool :=
+  populationPlanningProvision && (classifiesUrbanResident || classifiesRuralResident) && basedOnHouseholdRegister
+
+theorem householdRegisterResidentClassificationBoundary :
+    householdRegisterResidentClassification true true true true = true ∧ householdRegisterResidentClassification true true true false = false := by decide
+
+example : householdRegisterResidentClassification true true true true = true := by decide
+example : householdRegisterResidentClassification true true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市人口与计划生育条例».Extra40

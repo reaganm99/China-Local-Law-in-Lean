@@ -61,3 +61,27 @@ example : ¬ insuranceTermsMeetMinimum 10 9 5 := by decide
 example : ¬ insuranceTermsMeetMinimum 10 10 4 := by decide
 
 end LocalLaw.«北京市».«建设工程质量»
+
+
+/- 《北京市建设工程质量条例》
+北京市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127fafb053bde
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fafb053bde
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市建设工程质量条例».Extra105
+
+/- 原文
+第一百零五条　抢险救灾及其他临时性房屋建筑、农民自建低层住宅的建设活动和军事建设工程的管理，不适用本条例。
+-/
+
+/- 建设工程条例的排除范围。抢险救灾及其他临时房屋、农民自建低层住宅及军事建设工程管理不适用 -/
+def exceptionalConstructionExcluded (constructionManagement emergencyTemporaryBuilding otherTemporaryBuilding farmerSelfBuiltLowRise militaryConstruction : Bool) : Bool :=
+  constructionManagement && (emergencyTemporaryBuilding || otherTemporaryBuilding || farmerSelfBuiltLowRise || militaryConstruction)
+
+theorem exceptionalConstructionExcludedBoundary :
+    exceptionalConstructionExcluded true true true true true = true ∧ exceptionalConstructionExcluded false true true true true = false := by decide
+
+example : exceptionalConstructionExcluded true true true true true = true := by decide
+example : exceptionalConstructionExcluded false true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市建设工程质量条例».Extra105

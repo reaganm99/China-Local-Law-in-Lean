@@ -20,6 +20,14 @@
       "claim": "住院的六十周岁老年人，其独生子女年度护理假天数比非独生子女多十日。",
       "theorem": "LocalLaw.«天津市».«天津市人口与计划生育条例».onlyChildReceivesTenMoreCareDays",
       "text": "第二十六条　六十周岁以上的老年人患病住院的，其子女所在单位应当支持护理照料，给予独生子女每年累计二十日、非独生子女每年累计十日的护理假。"
+    },
+    {
+      "number": 40,
+      "part": "城乡居民认定依据",
+      "rule": "城镇或农村居民依居民户口登记簿判定",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市人口与计划生育条例».Extra40.householdRegisterResidentClassificationBoundary",
+      "text": "第四十条　本条例所称的城镇居民、农村居民，依照居民户口登记簿确定。"
     }
   ]
 }

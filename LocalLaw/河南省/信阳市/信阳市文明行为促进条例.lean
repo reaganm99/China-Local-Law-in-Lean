@@ -75,3 +75,35 @@ example : statesEncouragementForCitizenCommemoration .nationalMemorialDay = some
 example : statesEncouragementForCitizenCommemoration .other = none := rfl
 
 end LocalLaw.«河南省».«信阳市».«信阳市文明行为促进条例».Extra19
+
+
+/- 《信阳市文明行为促进条例》
+信阳市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08e77a80a6d66
+-/
+
+namespace LocalLaw.«河南省».«信阳市».«信阳市文明行为促进条例».Extra20
+
+/- 原文
+第二十条　鼓励公民无偿献血，自愿捐献造血干细胞、人体器官、组织。
+-/
+
+/- 公民献血和其他列举捐献的倡导范围。鼓励公民无偿献血，鼓励公民自愿捐献造血干细胞、人体器官或人体组织 -/
+inductive DonationKind where
+  | blood | hematopoieticStemCells | organ | tissue | other
+
+def donationEncouraged (citizen : Bool) (kind : DonationKind) (unpaid voluntary : Bool) : Bool :=
+  citizen && match kind with
+  | .blood => unpaid
+  | .hematopoieticStemCells | .organ | .tissue => voluntary
+  | .other => false
+
+theorem donationEncouragementBranches :
+    donationEncouraged true .blood true true = true ∧
+    donationEncouraged true .blood false true = false ∧
+    donationEncouraged true .organ true false = false := by decide
+
+example : donationEncouraged true .hematopoieticStemCells true true = true := by decide
+example : donationEncouraged true .other true true = false := by decide
+
+end LocalLaw.«河南省».«信阳市».«信阳市文明行为促进条例».Extra20

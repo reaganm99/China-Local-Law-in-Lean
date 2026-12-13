@@ -2,7 +2,7 @@
 
 [返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **53 件**。其中 53 件合计 **1,968 条**，0 件条数待核。已开始 53 件，含 1910 条规则和 53 条施行日。
+候选 **53 件**。其中 53 件合计 **1,968 条**，0 件条数待核。已开始 53 件，含 1914 条规则和 53 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -58,6 +58,104 @@ theorem unapprovedSpecimensMustBeTransferred (retentionNeeded fewSpecimens : Boo
 
 example : transferRequired true true true false := by unfold transferRequired; decide
 example : ¬ transferRequired true true true true := by unfold transferRequired; decide
+```
+
+</details>
+
+> 第四十七条　非法经营（含收购、贩运、转手倒卖）文物，情节严重构成犯罪的，以投机倒把罪论处。
+
+[第 47 条 · 历史文本罪名适用条件 · 查看 Lean 形式化](洛阳市《文物保护法》实施细则.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 历史文本罪名适用条件。归档条文对非法经营文物、情节严重且构罪的情形列为投机倒把罪。 -/
+def archivedIllegalAntiquitiesTradeRule (culturalRelic illegalTrade seriousCircumstances constitutesCrime : Bool) : Bool :=
+  culturalRelic && illegalTrade && seriousCircumstances && constitutesCrime
+
+theorem archivedIllegalAntiquitiesTradeRuleIff (culturalRelic illegalTrade seriousCircumstances constitutesCrime : Bool) :
+    archivedIllegalAntiquitiesTradeRule culturalRelic illegalTrade seriousCircumstances constitutesCrime = true ↔ culturalRelic = true ∧ illegalTrade = true ∧ seriousCircumstances = true ∧ constitutesCrime = true := by
+  simp [archivedIllegalAntiquitiesTradeRule, Bool.and_eq_true, and_assoc]
+
+example : archivedIllegalAntiquitiesTradeRule true true true true = true := by decide
+example : archivedIllegalAntiquitiesTradeRule false true true true = false := by decide
+example : archivedIllegalAntiquitiesTradeRule true false true true = false := by decide
+example : archivedIllegalAntiquitiesTradeRule true true false true = false := by decide
+example : archivedIllegalAntiquitiesTradeRule true true true false = false := by decide
+```
+
+</details>
+
+> 第四十九条　走私不属于珍贵文物的一般文物出口，以走私罪论处。
+
+[第 49 条 · 走私一般文物出口的处理 · 查看 Lean 形式化](洛阳市《文物保护法》实施细则.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 走私一般文物出口的处理。归档条文对非珍贵的一般文物走私出口以走私罪论处。 -/
+def archivedGeneralRelicExportSmuggling (ordinaryNonPreciousRelic smuggled exported : Bool) : Bool :=
+  ordinaryNonPreciousRelic && smuggled && exported
+
+theorem archivedGeneralRelicExportSmugglingIff (ordinaryNonPreciousRelic smuggled exported : Bool) :
+    archivedGeneralRelicExportSmuggling ordinaryNonPreciousRelic smuggled exported = true ↔ ordinaryNonPreciousRelic = true ∧ smuggled = true ∧ exported = true := by
+  simp [archivedGeneralRelicExportSmuggling, Bool.and_eq_true, and_assoc]
+
+example : archivedGeneralRelicExportSmuggling true true true = true := by decide
+example : archivedGeneralRelicExportSmuggling false true true = false := by decide
+example : archivedGeneralRelicExportSmuggling true false true = false := by decide
+example : archivedGeneralRelicExportSmuggling true true false = false := by decide
+```
+
+</details>
+
+> 第五十条　哄抢施工、生产中出土的文物，以抢夺罪论处。
+
+[第 50 条 · 哄抢出土文物的处理 · 查看 Lean 形式化](洛阳市《文物保护法》实施细则.lean#L88)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 哄抢出土文物的处理。归档条文将施工生产中出土文物被哄抢的行为以抢夺罪论处。 -/
+def archivedExcavatedRelicSeizure (culturalRelic unearthedDuringConstructionOrProduction seizedByCrowd : Bool) : Bool :=
+  culturalRelic && unearthedDuringConstructionOrProduction && seizedByCrowd
+
+theorem archivedExcavatedRelicSeizureIff (culturalRelic unearthedDuringConstructionOrProduction seizedByCrowd : Bool) :
+    archivedExcavatedRelicSeizure culturalRelic unearthedDuringConstructionOrProduction seizedByCrowd = true ↔ culturalRelic = true ∧ unearthedDuringConstructionOrProduction = true ∧ seizedByCrowd = true := by
+  simp [archivedExcavatedRelicSeizure, Bool.and_eq_true, and_assoc]
+
+example : archivedExcavatedRelicSeizure true true true = true := by decide
+example : archivedExcavatedRelicSeizure false true true = false := by decide
+example : archivedExcavatedRelicSeizure true false true = false := by decide
+example : archivedExcavatedRelicSeizure true true false = false := by decide
+```
+
+</details>
+
+> 第五十一条　国家工作人员玩忽职守，致使文物被盗、被毁、流失，造成重大损失的，以玩忽职守罪论处。
+
+[第 51 条 · 职务过失与重大损失 · 查看 Lean 形式化](洛阳市《文物保护法》实施细则.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 职务过失与重大损失。归档条文将国家工作人员玩忽职守致文物被盗毁或流失并造成重大损失的行为以玩忽职守罪处理。 -/
+def archivedRelicNeglectLiability (governmentFunctionary neglectOfDuty causesTheftDestructionOrLoss majorLoss : Bool) : Bool :=
+  governmentFunctionary && neglectOfDuty && causesTheftDestructionOrLoss && majorLoss
+
+theorem archivedRelicNeglectLiabilityIff (governmentFunctionary neglectOfDuty causesTheftDestructionOrLoss majorLoss : Bool) :
+    archivedRelicNeglectLiability governmentFunctionary neglectOfDuty causesTheftDestructionOrLoss majorLoss = true ↔ governmentFunctionary = true ∧ neglectOfDuty = true ∧ causesTheftDestructionOrLoss = true ∧ majorLoss = true := by
+  simp [archivedRelicNeglectLiability, Bool.and_eq_true, and_assoc]
+
+example : archivedRelicNeglectLiability true true true true = true := by decide
+example : archivedRelicNeglectLiability false true true true = false := by decide
+example : archivedRelicNeglectLiability true false true true = false := by decide
+example : archivedRelicNeglectLiability true true false true = false := by decide
+example : archivedRelicNeglectLiability true true true false = false := by decide
 ```
 
 </details>
@@ -3509,7 +3607,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [洛阳市《文物保护法》实施细则](原文/洛阳市《文物保护法》实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f623a49e22e59) | 57 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14403.lean#L11) · [第 2 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 3 条 · 列举的两种以上主体身份](条文补录31801.lean#L8) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 5 条 · 指定主体实际经办的核对](条文补录14404.lean#L10) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 7 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 8 条 · 特定人义务与承担记录](条文补录21401.lean#L9) · [第 9 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 10 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 12 条 · 前件合读与禁止行为](条文补录15301.lean#L11) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 阶段禁止](条文补录501.lean#L15) · [第 15 条 · 办理管理主体](条文补录2201.lean#L12) · [16](洛阳市《文物保护法》实施细则.lean#L11) · [第 17 条 · 直接负责事项](条文补录801.lean#L11) · [第 18 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 19 条 · 分句前提与独立选择许可核查](条文补录19701.lean#L11) · [第 20 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 21 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [22](洛阳市《文物保护法》实施细则.lean#L27) · [第 23 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 24 条 · 适用语境与禁止行为](条文补录14406.lean#L11) · [第 25 条 · 办理管理主体](条文补录2201.lean#L25) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 27 条 · 指定主体实际经办的核对](条文补录14404.lean#L27) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 31 条 · 指定主体实际经办的核对](条文补录14404.lean#L44) · [第 32 条 · 列举的两种以上主体身份](条文补录31801.lean#L23) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 34 条 · 必经手续要求](条文补录3501.lean#L13) · [第 35 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 36 条 · 并列主体的禁止行为](条文补录14405.lean#L11) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 38 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 39 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 40 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 41 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 43 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 44 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 45 条 · 任一情形](条文补录001.lean#L14) · [第 46 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L9) · [第 48 条 · 任一情形](条文补录001.lean#L30) · [第 52 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 53 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L84) · [第 54 条 · 条件许可行为](条文补录901.lean#L12) · [第 55 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 56 条 · 办理管理主体](条文补录2201.lean#L38) · [第 57 条 · 施行日](条文补录14402.lean#L14) |
+| [洛阳市《文物保护法》实施细则](原文/洛阳市《文物保护法》实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f623a49e22e59) | 57 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14403.lean#L11) · [第 2 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 3 条 · 列举的两种以上主体身份](条文补录31801.lean#L8) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 5 条 · 指定主体实际经办的核对](条文补录14404.lean#L10) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 7 条 · 机构定位的正向归入](条文补录21201.lean#L12) · [第 8 条 · 特定人义务与承担记录](条文补录21401.lean#L9) · [第 9 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 10 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 12 条 · 前件合读与禁止行为](条文补录15301.lean#L11) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 阶段禁止](条文补录501.lean#L15) · [第 15 条 · 办理管理主体](条文补录2201.lean#L12) · [16](洛阳市《文物保护法》实施细则.lean#L11) · [第 17 条 · 直接负责事项](条文补录801.lean#L11) · [第 18 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 19 条 · 分句前提与独立选择许可核查](条文补录19701.lean#L11) · [第 20 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 21 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [22](洛阳市《文物保护法》实施细则.lean#L27) · [第 23 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 24 条 · 适用语境与禁止行为](条文补录14406.lean#L11) · [第 25 条 · 办理管理主体](条文补录2201.lean#L25) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 27 条 · 指定主体实际经办的核对](条文补录14404.lean#L27) · [第 28 条 · 可选行为记录](条文补录9901.lean#L12) · [第 29 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 31 条 · 指定主体实际经办的核对](条文补录14404.lean#L44) · [第 32 条 · 列举的两种以上主体身份](条文补录31801.lean#L23) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 34 条 · 必经手续要求](条文补录3501.lean#L13) · [第 35 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 36 条 · 并列主体的禁止行为](条文补录14405.lean#L11) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 38 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 39 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 40 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 41 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 43 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 44 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 45 条 · 任一情形](条文补录001.lean#L14) · [第 46 条 · 部门的职能领域与原文称谓](条文补录32101.lean#L9) · [47](洛阳市《文物保护法》实施细则.lean#L53) · [第 48 条 · 任一情形](条文补录001.lean#L30) · [49](洛阳市《文物保护法》实施细则.lean#L71) · [50](洛阳市《文物保护法》实施细则.lean#L88) · [51](洛阳市《文物保护法》实施细则.lean#L105) · [第 52 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 53 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L84) · [第 54 条 · 条件许可行为](条文补录901.lean#L12) · [第 55 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 56 条 · 办理管理主体](条文补录2201.lean#L38) · [第 57 条 · 施行日](条文补录14402.lean#L14) |
 | [洛阳市中小学校学生人身伤害事故预防与处理条例](原文/洛阳市中小学校学生人身伤害事故预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d438cb134e) | 37 | [1](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [3](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [5](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L41) · [第 6 条 · 原则适用核对](条文补录3801.lean#L12) · [第 7 条 · 组织职责核对](条文补录2801.lean#L13) · [第 8 条 · 分项义务](条文补录301.lean#L46) · [第 9 条 · 分项义务](条文补录301.lean#L66) · [10](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L56) · [第 11 条 · 标准规范核对](条文补录1401.lean#L26) · [12](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L71) · [13](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L103) · [14](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L120) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 16 条 · 明示途径核对](条文补录2701.lean#L12) · [第 17 条 · 立即办理](条文补录1201.lean#L26) · [第 18 条 · 条件义务](条文补录401.lean#L54) · [第 19 条 · 期限余量](数值规则.lean#L24) · [第 20 条 · 可选办理方式](条文补录3101.lean#L26) · [第 21 条 · 数量上限](条文补录101.lean#L13) · [22](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L137) · [23](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L150) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L26) · [25](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L165) · [26](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L195) · [第 27 条 · 任一情形](条文补录001.lean#L47) · [28](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L210) · [第 29 条 · 事后授权分支核对](条文补录3701.lean#L40) · [30](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L225) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L52) · [34](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L240) · [35](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L259) · [36](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L282) · [37](洛阳市中小学校学生人身伤害事故预防与处理条例.lean#L297) |
 | [洛阳市人民代表大会及其常务委员会地方立法程序规定](原文/洛阳市人民代表大会及其常务委员会地方立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2889411d8) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](洛阳市人民代表大会及其常务委员会地方立法程序规定.lean#L11) · [第 3 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L198) · [第 7 条 · 明列经办方与办理记录](条文补录14801.lean#L12) · [第 8 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 9 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 10 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 11 条 · 可选行为记录](条文补录9901.lean#L31) · [第 12 条 · 条件义务](条文补录401.lean#L80) · [第 13 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 14 条 · 并列行为核对](条文补录2301.lean#L40) · [第 15 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [16](洛阳市人民代表大会及其常务委员会地方立法程序规定.lean#L27) · [第 17 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 18 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 20 条 · 可选行为记录](条文补录9901.lean#L50) · [第 21 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 23 条 · 过半数](条文补录101.lean#L25) · [第 24 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 25 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 27 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 28 条 · 办理场合与履行记录](条文补录10701.lean#L66) · [第 29 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 30 条 · 条件义务](条文补录401.lean#L93) · [第 31 条 · 报告报送要求](条文补录2401.lean#L11) · [32](洛阳市人民代表大会及其常务委员会地方立法程序规定.lean#L55) · [第 33 条 · 阶段义务](条文补录501.lean#L54) · [第 34 条 · 听取职责核对](条文补录2801.lean#L39) · [第 35 条 · 可选行为记录](条文补录9901.lean#L69) · [第 36 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [37](洛阳市人民代表大会及其常务委员会地方立法程序规定.lean#L70) · [第 38 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 39 条 · 过半数](条文补录101.lean#L38) · [第 40 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 41 条 · 期限余量](数值规则.lean#L57) · [第 42 条 · 条件义务](条文补录401.lean#L106) · [第 43 条 · 施行日](条文补录14201.lean#L42) |
 | [洛阳市企业职工民主权利保障条例](原文/洛阳市企业职工民主权利保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e39f7922a9) | 28 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14810.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14814.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录14803.lean#L11) · [第 4 条 · 机构身份与职责记录](条文补录14819.lean#L10) · [第 5 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 6 条 · 适用语境与履行义务](条文补录14831.lean#L11) · [第 7 条 · 同句分段核对权利与义务](条文补录14822.lean#L12) · [第 8 条 · 正向行为及其限定核对](条文补录14826.lean#L12) · [第 9 条 · 机构身份与应办事项记录](条文补录14819.lean#L28) · [第 10 条 · 参照依据与可比性记录](条文补录14815.lean#L10) · [第 11 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L33) · [第 12 条 · 主语或事项与履行记录](条文补录14809.lean#L12) · [第 13 条 · 适用语境与禁止行为](条文补录14831.lean#L28) · [14](洛阳市企业职工民主权利保障条例.lean#L11) · [第 15 条 · 同句分段核对义务与禁止](条文补录14822.lean#L30) · [16](洛阳市企业职工民主权利保障条例.lean#L36) · [第 17 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 适用语境与履行义务](条文补录14831.lean#L45) · [第 19 条 · 指定主体实际经办的核对](条文补录14818.lean#L10) · [第 20 条 · 主语或事项与履行记录](条文补录14809.lean#L30) · [第 21 条 · 完整前件与应办分支](条文补录14807.lean#L11) · [第 22 条 · 所引规范类别与依据范围](条文补录31701.lean#L9) · [第 23 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 24 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 25 条 · 刑事责任分支](条文补录14829.lean#L13) · [第 26 条 · 处分对象及认定核对](条文补录14808.lean#L11) · [第 27 条 · 参照依据与可比性记录](条文补录14815.lean#L26) · [第 28 条 · 施行日](条文补录14201.lean#L56) |

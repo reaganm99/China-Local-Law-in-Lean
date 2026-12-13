@@ -48,3 +48,23 @@ example : tailingsWorkProhibited true 2999 .reconstruction false = true := by de
 example : tailingsWorkProhibited true 3001 .expansion false = false := by decide
 
 end LocalLaw.«江苏省».«南京市».«南京市长江岸线保护条例»
+
+
+/- 《南京市长江岸线保护条例》
+南京市人民代表大会常务委员会 · 索引公布日 2022-10-11，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181842c261c018431fb83b31226
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市长江岸线保护条例».Extra50
+
+/- 原文
+第五十条　加强长江岸线智慧监管系统建设，建立跨行业、跨地区的岸线资源信息整合与共享机制，运用大数据、物联网、岸坡土体位移定点监测与遥感遥测等先进技术，实现岸线保护的实时监测监控、科学精准研判和远程调度管理。
+-/
+
+/- 行政协作。长江岸线监管建立跨行业跨地区资源数据整合共享。 -/
+def yangtzeShorelineDataGovernance50 (shorelineRegulatorySystem crossIndustry crossDistrict integratesAndSharesData : Bool) : Bool := shorelineRegulatorySystem && crossIndustry && crossDistrict && integratesAndSharesData
+theorem yangtzeShorelineDataGovernance50Positive : yangtzeShorelineDataGovernance50 true true true true = true := rfl
+example : yangtzeShorelineDataGovernance50 true true true true = true := rfl
+example : yangtzeShorelineDataGovernance50 true true true false = false := rfl
+
+end LocalLaw.«江苏省».«南京市».«南京市长江岸线保护条例».Extra50

@@ -35,3 +35,27 @@ example : registrationComplies .change 30 true false = false := by decide
 example : registrationComplies .termination 31 true true = false := by decide
 
 end LocalLaw.«天津市».«天津市城镇企业职工养老保险条例»
+
+
+/- 《天津市城镇企业职工养老保险条例》
+天津市人民代表大会常务委员会 · 索引公布日 2010-09-25，施行日 2010-09-25
+https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef89a2ae42ea5
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市城镇企业职工养老保险条例».Extra16
+
+/- 原文
+第十六条　基本养老保险个人账户储存额，每年参考银行同期城乡居民储蓄存款利率计算利息。
+-/
+
+/- 个人养老账户计息参照。每年参照同期城乡居民银行储蓄利率计算 -/
+def pensionAccountAnnualInterest (basicPensionPersonalBalance annualAccrual contemporaneousResidentSavingsRateReference : Bool) : Bool :=
+  basicPensionPersonalBalance && annualAccrual && contemporaneousResidentSavingsRateReference
+
+theorem pensionAccountAnnualInterestBoundary :
+    pensionAccountAnnualInterest true true true = true ∧ pensionAccountAnnualInterest true true false = false := by decide
+
+example : pensionAccountAnnualInterest true true true = true := by decide
+example : pensionAccountAnnualInterest true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市城镇企业职工养老保险条例».Extra16

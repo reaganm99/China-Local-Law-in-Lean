@@ -48,3 +48,27 @@ example : routeAvailableWithoutIndependentRegistration (.communityFiling true) =
 example : routeAvailableWithoutIndependentRegistration (.communityFiling false) = false := rfl
 
 end LocalLaw.«天津市».«天津市志愿服务条例»
+
+
+/- 《天津市志愿服务条例》
+天津市人民代表大会常务委员会 · 索引公布日 2017-11-28，施行日 2017-12-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f333372a4
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市志愿服务条例».Extra20
+
+/- 原文
+第二十条　志愿服务活动范围主要包括：扶贫助困、支教助学、扶老助幼、帮孤助残，社区服务、文化服务、展会服务、赛事服务，生态保护、环境维护、医疗救护、心理疏导，治安防范、交通疏导、应急救援、法律援助，文明宣传、科普宣传、普法宣传、健康宣传，以及其他社会公益服务活动。
+-/
+
+/- 志愿服务的主要公益范围。扶贫助困、社区文体、生态保护、应急救援、法律援助和宣传等公益活动 -/
+def volunteerServiceEligibleActivities (volunteerService supportsVulnerablePeople communityCulturalService environmentalProtection emergencyAssistance legalAid educationOutreach otherPublicWelfare : Bool) : Bool :=
+  volunteerService && (supportsVulnerablePeople || communityCulturalService || environmentalProtection || emergencyAssistance || legalAid || educationOutreach || otherPublicWelfare)
+
+theorem volunteerServiceEligibleActivitiesBoundary :
+    volunteerServiceEligibleActivities true true true true true true true true = true ∧ volunteerServiceEligibleActivities false true true true true true true true = false := by decide
+
+example : volunteerServiceEligibleActivities true true true true true true true true = true := by decide
+example : volunteerServiceEligibleActivities false true true true true true true true = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市志愿服务条例».Extra20

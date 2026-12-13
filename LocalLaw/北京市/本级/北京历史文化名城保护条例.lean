@@ -189,3 +189,29 @@ example : (daysLeft29 1 false 29, daysLeft29 1 false 30, daysLeft29 1 false 31, 
     (some 1, some 0, some (-1), none) := by decide
 
 end LocalLaw.«北京市».«本级».«北京历史文化名城保护条例»
+
+
+/- 《北京历史文化名城保护条例》
+北京市人民代表大会 · 索引公布日 2021-01-27，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f8801786859faa717f1
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京历史文化名城保护条例».Extra15
+
+/- 原文
+第十五条　本市以连线、成片方式对保护对象实施整体保护，对保护对象周边传统风貌、空间环境的建筑高度和建筑形态、景观视廊、生态景观以及其他相关要素实施管控。
+-/
+
+/- 历史风貌周边保护的空间和对象范围。以连线、成片方式整体保护，对周边传统风貌和空间环境的建筑高度形态、景观视廊生态景观等管控 -/
+def historicSurroundingsControlled
+    (aroundProtectedObject buildingHeightOrForm landscapeSightline ecologicalLandscape relatedElement : Bool) : Bool :=
+  aroundProtectedObject && (buildingHeightOrForm || landscapeSightline || ecologicalLandscape || relatedElement)
+
+theorem historicSettingIndividualElementCoverage :
+    historicSurroundingsControlled true true false false false = true ∧
+    historicSurroundingsControlled true false true false false = true := by decide
+
+example : historicSurroundingsControlled true false false true false = true := by decide
+example : historicSurroundingsControlled false true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京历史文化名城保护条例».Extra15

@@ -52,3 +52,23 @@ example : ¬ jointInvitationRequired 1 := by
   decide
 
 end LocalLaw.«上海市».«上海市人民建议征集若干规定»
+
+
+/- 《上海市人民建议征集若干规定》
+上海市人民代表大会常务委员会 · 索引公布日 2021-06-23，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff8081817d99878a017dbd9f82ac6129
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市人民建议征集若干规定».Extra5
+
+/- 原文
+第五条　本市各级国家机关是开展人民建议征集工作的主体，应当将人民建议征集作为贯彻落实"人民城市人民建，人民城市为人民"重要理念的工作方式方法，根据需要确定负责人民建议征集的工作机构，或者配备从事人民建议征集工作的人员，并保障工作所需经费。
+-/
+
+/- 全文。国家机关负责建议征集，按需明确机构或人员并保障经费。 -/
+def publicSuggestionsDuties5 (stateOrgan designatesUnit assignsPersonnel fundsWork : Bool) : Bool := stateOrgan && (designatesUnit || assignsPersonnel) && fundsWork
+theorem publicSuggestionsDuties5Positive : publicSuggestionsDuties5 true false true true = true := rfl
+example : publicSuggestionsDuties5 true false true true = true := rfl
+example : publicSuggestionsDuties5 true false true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市人民建议征集若干规定».Extra5

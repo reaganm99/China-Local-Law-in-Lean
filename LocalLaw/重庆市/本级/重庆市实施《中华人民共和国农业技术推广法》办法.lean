@@ -115,3 +115,46 @@ example : ¬ FineWithinRange 100 501 := by
   decide
 
 end LocalLaw.«重庆市».«重庆市实施《中华人民共和国农业技术推广法》办法»
+
+
+/- 《重庆市实施《中华人民共和国农业技术推广法》办法》
+重庆市人民代表大会常务委员会 · 索引公布日 2016-09-29，施行日 2016-09-29
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbdae5fb2bab
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市实施《中华人民共和国农业技术推广法》办法».Extra9
+
+/- 原文
+第九条　农业技术推广实行以国家农业技术推广机构为主，农业科研单位、有关院校及群众性科技组织、农民技术员相结合的推广体系。
+-/
+
+/- 农业技术推广体制。国家推广机构为主，并结合科研院校、群众科技组织和农民技术员。 -/
+def agriculturalExtensionGovernance (nationalExtensionAgenciesLead researchAndEducationalBodiesParticipate communityScienceOrganizationsParticipate farmerTechniciansParticipate : Bool) : Bool :=
+  nationalExtensionAgenciesLead && researchAndEducationalBodiesParticipate && communityScienceOrganizationsParticipate && farmerTechniciansParticipate
+
+theorem agriculturalExtensionGovernanceIff (nationalExtensionAgenciesLead researchAndEducationalBodiesParticipate communityScienceOrganizationsParticipate farmerTechniciansParticipate : Bool) :
+    agriculturalExtensionGovernance nationalExtensionAgenciesLead researchAndEducationalBodiesParticipate communityScienceOrganizationsParticipate farmerTechniciansParticipate = true ↔ nationalExtensionAgenciesLead = true ∧ researchAndEducationalBodiesParticipate = true ∧ communityScienceOrganizationsParticipate = true ∧ farmerTechniciansParticipate = true := by
+  simp [agriculturalExtensionGovernance, Bool.and_eq_true, and_assoc]
+
+example : agriculturalExtensionGovernance true true true true = true := by decide
+example : agriculturalExtensionGovernance false true true true = false := by decide
+example : agriculturalExtensionGovernance true false true true = false := by decide
+example : agriculturalExtensionGovernance true true false true = false := by decide
+example : agriculturalExtensionGovernance true true true false = false := by decide
+
+/- 原文
+第三十一条　乡、镇农业技术推广机构的试验基地、推广服务设施、生产资料及其他资产，由国家投资购置的属国家所有；由乡、镇农业技术推广机构购置的，属乡、镇农业技术推广机构所有。
+-/
+
+/- 乡镇推广资产权属。国家投资购置归国家，机构自行购置归乡镇机构。科目1表示国家、2表示乡镇单位。 -/
+inductive ExtensionAssetPurchase where
+  | stateFunded | townshipAgencyPurchased
+  deriving DecidableEq
+def extensionAssetOwner : ExtensionAssetPurchase → Nat
+  | .stateFunded => 1
+  | .townshipAgencyPurchased => 2
+theorem extensionAssetOwnerClassification : extensionAssetOwner .stateFunded = 1 := by rfl
+example : extensionAssetOwner .stateFunded = 1 := by decide
+example : extensionAssetOwner .townshipAgencyPurchased ≠ 1 := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市实施《中华人民共和国农业技术推广法》办法».Extra9

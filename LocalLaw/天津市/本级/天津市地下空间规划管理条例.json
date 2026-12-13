@@ -1,0 +1,17 @@
+{
+  "title": "天津市地下空间规划管理条例",
+  "authority": "天津市人民代表大会常务委员会",
+  "version": "索引公布日 2018-12-14，施行日 2018-12-14",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff09a0a63d6",
+  "total": 53,
+  "articles": [
+    {
+      "number": 51,
+      "part": "地下空间法定坐标维度",
+      "rule": "地下空间范围由三维坐标确定，需提供三个维度",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市地下空间规划管理条例».threeDimensionalUndergroundScopeBoundary",
+      "text": "第五十一条　地下空间的范围通过三维空间坐标确定。"
+    }
+  ]
+}

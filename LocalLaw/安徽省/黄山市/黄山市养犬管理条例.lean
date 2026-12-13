@@ -139,3 +139,35 @@ example : adoptionRegistrationRequired true := by unfold adoptionRegistrationReq
 example : ¬ adoptionRegistrationRequired false := by unfold adoptionRegistrationRequired; decide
 
 end LocalLaw.«安徽省».«黄山市».«黄山市养犬管理条例».Extra7
+
+
+/- 《黄山市养犬管理条例》
+黄山市人民代表大会常务委员会 · 索引公布日 2022-10-17，施行日 2022-10-17
+https://flk.npc.gov.cn/detail?id=ff808181844230ec01844fcc8d1432c1
+-/
+
+namespace LocalLaw.«安徽省».«黄山市».«黄山市养犬管理条例».Extra22
+
+/- 原文
+第二十二条　对病死或者死因不明的犬尸，养犬人应当按照动物防疫相关规定处理，不得自行掩埋或者丢弃犬尸。
+-/
+
+/- 责任主体与禁止行为。病死或死因不明的犬尸，养犬人依法处理，不得自行掩埋或丢弃。 -/
+inductive DogDeath22 where
+  | disease | unknown | other
+
+def ownerDisposalDuty22 (isKeeper : Bool) (death : DogDeath22) : Bool :=
+  isKeeper && (match death with
+    | .disease | .unknown => true
+    | .other => false)
+
+def disposalProhibited22 (isKeeper : Bool) (death : DogDeath22)
+    (selfBurial discards : Bool) : Bool :=
+  ownerDisposalDuty22 isKeeper death && (selfBurial || discards)
+
+theorem unknownDeathBurialProhibited22 : disposalProhibited22 true .unknown true false = true := rfl
+example : disposalProhibited22 true .disease false true = true := rfl
+example : disposalProhibited22 true .unknown false false = false := rfl
+example : disposalProhibited22 false .unknown true false = false := rfl
+
+end LocalLaw.«安徽省».«黄山市».«黄山市养犬管理条例».Extra22

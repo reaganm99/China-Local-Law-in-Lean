@@ -596,6 +596,256 @@ example : registerExclusion_{tag} true true true = true := by decide
 example : registerExclusion_{tag} true false true = false := by decide
 example : registerExclusion_{tag} true false false = false := by decide'''
 
+COUNCIL_TEST_KINDS={'协商代表人数与双方席次','首席代表变动与合同稳定性','履行情况报告的年度最低次数','协商会议主持的次序','选区代表名额的上下限','选民名单调整的依据和确认'}
+KINDS.update(COUNCIL_TEST_KINDS)
+COUNCIL_TEST_INTRO='''import Std
+
+/- 按个别地方条款列明的前提核对。代表人数只指本次协商两方或本选区的代表，
+   不作全体总人数推断。协商一方用 true、另一方用 false 区分。合同效力只核首席代表
+   变动本身能否作为变更或解除的理由，其他独立事由另核。报告次数只计同一年度双方首席代表
+   就该合同履行情况向指定大会作出的报告。选举事项限同一登记周期与对应地方的对象，
+   资格限制、外部证明、实际行使能力和选举委员会确认须分别核实，不推断个人状况。 -/
+namespace LocalLaw.Supplement
+
+'''
+COUNCIL_PATTERNS=[
+    ('协商代表人数与双方席次',r'协商代表每方(?:为3—10|3至10)名，双方人数对等，并各自确定(?:一名)?首席代表。'),
+    ('首席代表变动与合同稳定性',r'集体合同(?:在有效期限内，)?不因双方首席代表的变动而变更[和或、]解除。'),
+    ('履行情况报告的年度最低次数',r'签订集体合同的双方首席代表每年至少向职工代表大会或者职工大会报告一次集体合同的履行情况。'),
+    ('协商会议主持的次序',r'协商会议由协商双方首席代表轮流主持，首次会议由提出协商要约一方的首席代表主持。'),
+    ('选区代表名额的上下限',r'每一选区选(?:举)?(?:一名?至三|1至3)名代表'),
+    ('选民名单调整的依据和确认',r'(?:根据医疗机构证明，经选举委员会确认不能行使选举权利的精神病患者及智障人员等不列入选民名单|无法行使选举权和被选举权的精神病患者，经选举委员会确认，不列入选民名单|精神病患者不能行使选举权利?的，经选举委员会(?:依法)?确认，不列入选民名单|经选举委员会确认，不能行使选举权利的精神病患者不列入选民名单|依照法律被剥夺政治权利的人，不予登记|对死亡和依照法律被剥夺政治权利的人，从选民名单上除名)。')]
+def council_test_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for label,expr in COUNCIL_PATTERNS:
+        m=re.search(expr,src)
+        if m and src.count(m[0])==1:return [label,m[0],[len(m[0])]]
+def council_test_render(tag,kind,quote):
+    if kind=='协商代表人数与双方席次':
+        if '一名' in quote:
+            decl='(leftLeads rightLeads : Nat)'
+            cond='leftLeads = 1 ∧ rightLeads = 1'
+            good='1 1';bad='1 2'
+        else:
+            decl='(leftNamed rightNamed : Bool)'
+            cond='leftNamed = true ∧ rightNamed = true'
+            good='true true';bad='true false'
+        return f'''def delegations_{tag} (left right : Nat) {decl} : Bool :=
+  decide (3 ≤ left ∧ left ≤ 10 ∧ left = right ∧ {cond})
+theorem rule_{tag} (x y : Nat) (unequal : x ≠ y) :
+    delegations_{tag} x y {good} = false := by simp [delegations_{tag}, unequal]
+example : delegations_{tag} 3 3 {good} = true := by decide
+example : delegations_{tag} 10 10 {good} = true := by decide
+example : delegations_{tag} 3 4 {good} = false := by decide
+example : delegations_{tag} 11 11 {good} = false := by decide
+example : delegations_{tag} 2 2 {good} = false := by decide
+example : delegations_{tag} 5 5 {bad} = false := by decide'''
+    if kind=='首席代表变动与合同稳定性':
+        return f'''-- 两项分别为因该项变动而变更、解除。合同在有效期内，且仅审查这一理由。
+def leadChange_{tag} (changed amendedForChange terminatedForChange : Bool) : Option Bool :=
+  if changed then some (!(amendedForChange || terminatedForChange)) else none
+theorem rule_{tag} (a t : Bool) :
+    leadChange_{tag} true a t = some true ↔ a = false ∧ t = false := by cases a <;> cases t <;> decide
+example : leadChange_{tag} true false false = some true := by decide
+example : leadChange_{tag} true true false = some false := by decide
+example : leadChange_{tag} true false true = some false := by decide
+example : leadChange_{tag} false false false = none := by decide'''
+    if kind=='履行情况报告的年度最低次数':
+        return f'''def reports_{tag} (delegates allWorkers : Nat) : Bool := decide (1 ≤ delegates ∨ 1 ≤ allWorkers)
+theorem rule_{tag} (x y : Nat) : reports_{tag} x y = false ↔ x = 0 ∧ y = 0 := by
+  simp [reports_{tag}]
+  <;> omega
+example : reports_{tag} 0 1 = true := by decide
+example : reports_{tag} 1 0 = true := by decide
+example : reports_{tag} 0 0 = false := by decide'''
+    if kind=='协商会议主持的次序':
+        return f'''-- 从首次会议开始按零基序号计算，主持者须是该方首席代表。
+def nextChair_{tag} (offerSide : Bool) (index : Nat) : Bool :=
+  if index % 2 = 0 then offerSide else !offerSide
+theorem rule_{tag} (offer : Bool) : nextChair_{tag} offer 0 = offer := by simp [nextChair_{tag}]
+example : nextChair_{tag} true 1 = false := by decide
+example : nextChair_{tag} false 1 = true := by decide
+example : nextChair_{tag} false 2 = false := by decide'''
+    if kind=='选区代表名额的上下限':
+        return f'''def districtSeats_{tag} (seats : Nat) : Bool := decide (1 ≤ seats ∧ seats ≤ 3)
+theorem rule_{tag} (n : Nat) :
+    districtSeats_{tag} n = true ↔ n = 1 ∨ n = 2 ∨ n = 3 := by simp [districtSeats_{tag}] <;> omega
+example : districtSeats_{tag} 0 = false := by decide
+example : districtSeats_{tag} 1 = true := by decide
+example : districtSeats_{tag} 3 = true := by decide
+example : districtSeats_{tag} 4 = false := by decide'''
+    if '剥夺政治权利' in quote:
+        if quote.startswith('对死亡'):
+            return f'''def removeFromList_{tag} (listed deathConfirmed lawfullyDeprived : Bool) : Bool :=
+  listed && (deathConfirmed || lawfullyDeprived)
+theorem rule_{tag} (d p : Bool) : removeFromList_{tag} false d p = false := rfl
+example : removeFromList_{tag} true true false = true := by decide
+example : removeFromList_{tag} true false true = true := by decide
+example : removeFromList_{tag} true false false = false := by decide'''
+        return f'''def omitFromRegister_{tag} (inRegistration : Bool) (lawfullyDeprived : Option Bool) : Bool :=
+  decide (inRegistration = true ∧ lawfullyDeprived = some true)
+theorem rule_{tag} (r : Bool) : omitFromRegister_{tag} r none = false := by simp [omitFromRegister_{tag}]
+example : omitFromRegister_{tag} true (some true) = true := by decide
+example : omitFromRegister_{tag} false (some true) = false := by decide
+example : omitFromRegister_{tag} true none = false := by decide'''
+    proof='医疗机构证明' in quote
+    decl=' evidence' if proof else ''
+    cond=' && evidence' if proof else ''
+    arg=' true' if proof else ''
+    extra=f'\nexample : notListed_{tag} true true true false = false := by decide' if proof else ''
+    return f'''def notListed_{tag} (covered unable confirmed{decl} : Bool) : Bool :=
+  covered && unable && confirmed{cond}
+theorem rule_{tag} (c u : Bool) : notListed_{tag} c u false{arg} = false := by simp [notListed_{tag}]
+example : notListed_{tag} true true true{arg} = true := by decide
+example : notListed_{tag} true false true{arg} = false := by decide
+example : notListed_{tag} true true false{arg} = false := by decide{extra}'''
+
+LOCAL_RANGE_KINDS={'地方条文的数额用语与边界','职工总人数对应的代表区间','按本地档案区分退休待遇的条件','集体合同的有效期限和续签时点','社区与村民的年龄及其他条件','同等条件下的购买优先次序','教育经费扣除及超额结转'}
+KINDS.update(LOCAL_RANGE_KINDS)
+LOCAL_RANGE_INTRO='''import Std
+
+/- 仅按所列地方档案片段核对。年龄按原条指定日的实足周岁，缴费按完整累计月数，
+   合同期限按整月计算。日历月边界、在册状态、参保身份等由调用者核实。
+   数额以同一最小货币单位输入。只表示原文分支，未命中时不推断其他权利，
+   不作现行待遇、税额、任职或个人法律资格判断。 -/
+namespace LocalLaw.Supplement
+
+'''
+LOCAL_RANGE_TEXT={
+    '地方条文的数额用语与边界':[
+        '本条例所称的"以上"含本数在内，"以下"不含本数在内。',
+        '本实施办法有关数额表述的"以上"、"以下"均含本数。'],
+    '职工总人数对应的代表区间':[
+        '职工人数100人以上不足1000人的单位，职工代表人数30人以上200人以下；职工人数1000人以上不足5000人的单位，职工代表人数200人以上300人以下；职工人数5000人以上不足10000人的单位，职工代表人数300人以上400人以下；职工人数10000人以上的单位，职工代表人数400人以上500人以下。'],
+    '按本地档案区分退休待遇的条件':[
+        '本条例实施后参加工作、个人缴费年限累计满十五年的职工和城镇个体劳动者（以下简称参保人员），退休后按月发给基本养老金，直至死亡。',
+        '本条例实施后参加工作、个人缴费年限累计不满十五年的参保人员，退休后不享受基础养老金，其个人账户储存额部分一次性支付给本人，同时终止基本养老保险关系。',
+        '本条例实施前参加工作、实施后退休且个人缴费年限和视同缴费年限累计满十五年的参保人员，在发给基础养老金和个人账户养老金基础上，再按月发给过渡性养老金，过渡性养老金从社会统筹基金中解决。'],
+    '集体合同的有效期限和续签时点':[
+        '集体合同期限为一至三年，专项集体合同的期限为一年。',
+        '集体合同期限为一至三年。集体合同期限届满或者双方约定的终止条件出现，集体合同即行终止。',
+        '集体合同期满前三个月内，任何一方均可向对方提出重新订立的要求。',
+        '集体合同期限为一至三年。'],
+    '社区与村民的年龄及其他条件':[
+        '居民会议由本居住地区全体18周岁以上的居民组成，居民代表会议由每户或联户派代表组成。',
+        '年满十八周岁的村民，不分民族、种族、性别、职业、家庭出身、宗教信仰、教育程度、财产状况、居住期限，都有选举权和被选举权；但是，依照法律被剥夺政治权利的人除外。',
+        '享受最低生活保障待遇的老年人、分散供养的“五保”老年人以及七十周岁以上的老年人不承担公益事业筹资义务。'],
+    '同等条件下的购买优先次序':['出售房地产的，房地产的其他共有人、房屋承租人在同等条件下有优先购买的权利，共有人有优先于承租人购买的权利。'],
+    '教育经费扣除及超额结转':['企业发生的职工教育经费支出，除国家另有规定外，不超过工资薪金总额2.5%的部分，准予扣除；超过部分，准予在以后纳税年度结转扣除。']}
+def local_range_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for kind,quotes in LOCAL_RANGE_TEXT.items():
+        for i,q in enumerate(quotes):
+            if src.startswith(q) or ('五保' in q and src.endswith(q)) or ('三个月' in q and src.endswith(q)):
+                return [kind,q,[i,len(q)]]
+def local_range_render(tag,kind,quote):
+    pos=LOCAL_RANGE_TEXT[kind].index(quote)
+    if kind=='地方条文的数额用语与边界':
+        op,eq=('<','false') if pos==0 else ('≤','true')
+        return f'''def quotedLimit_{tag} (above : Bool) (v n : Nat) : Bool :=
+  if above then decide (n ≤ v) else decide (v {op} n)
+theorem rule_{tag} (n : Nat) :
+    quotedLimit_{tag} true n n = true ∧ quotedLimit_{tag} false n n = {eq} := by simp [quotedLimit_{tag}]
+example : quotedLimit_{tag} true 3 3 = true := by decide
+example : quotedLimit_{tag} false 3 3 = {eq} := by decide
+example : quotedLimit_{tag} false 4 3 = false := by decide'''
+    if kind=='职工总人数对应的代表区间':
+        return f'''def staffRange_{tag} (staff : Nat) : Option (Nat × Nat) :=
+  if staff < 100 then none else if staff < 1000 then some (30,200) else
+  if staff < 5000 then some (200,300) else if staff < 10000 then some (300,400) else some (400,500)
+def staffCheck_{tag} (staff delegates : Nat) : Option Bool :=
+  (staffRange_{tag} staff).map (fun p => decide (p.1 ≤ delegates ∧ delegates ≤ p.2))
+theorem rule_{tag} (n : Nat) (h : n < 100) : staffCheck_{tag} n 0 = none := by simp [staffCheck_{tag}, staffRange_{tag}, h]
+example : staffCheck_{tag} 99 30 = none := by decide
+example : staffCheck_{tag} 100 30 = some true := by decide
+example : staffCheck_{tag} 999 201 = some false := by decide
+example : staffCheck_{tag} 1000 200 = some true := by decide
+example : staffCheck_{tag} 4999 301 = some false := by decide
+example : staffCheck_{tag} 5000 400 = some true := by decide
+example : staffCheck_{tag} 10000 399 = some false := by decide
+example : staffCheck_{tag} 10000 500 = some true := by decide'''
+    if kind=='教育经费扣除及超额结转':
+        return f'''-- 两项分别为可扣除部分和可结转部分，以原单位的四十分之一表示，保留分数，不另作舍入。
+def educationCarry_{tag} (nationalOverride : Bool) (wages spent : Nat) : Option (Nat × Nat) :=
+  if nationalOverride then none else some (min wages (40*spent), 40*spent - wages)
+theorem rule_{tag} (w s : Nat) (h : 40*s ≤ w) :
+    educationCarry_{tag} false w s = some (40*s, 0) := by simp [educationCarry_{tag}, Nat.min_eq_right h, Nat.sub_eq_zero_of_le h]
+example : educationCarry_{tag} false 4000 100 = some (4000,0) := by decide
+example : educationCarry_{tag} false 4000 101 = some (4000,40) := by decide
+example : educationCarry_{tag} true 4000 100 = none := by decide'''
+    if kind=='同等条件下的购买优先次序':
+        return f'''-- 仅比较提出购买且分别满足同等条件的两类主体，不决定房产最终归属。
+def preferBuyer_{tag} (sale equalOwner equalTenant : Bool) : Option String :=
+  if !sale then none else if equalOwner then some "其他共有人" else if equalTenant then some "承租人" else none
+theorem rule_{tag} (t : Bool) : preferBuyer_{tag} true true t = some "其他共有人" := by simp [preferBuyer_{tag}]
+example : preferBuyer_{tag} true true true = some "其他共有人" := by decide
+example : preferBuyer_{tag} true false true = some "承租人" := by decide
+example : preferBuyer_{tag} true false false = none := by decide'''
+    if kind=='按本地档案区分退休待遇的条件':
+        if pos==2:
+            return f'''-- 两类月份按原条口径事先去重。只核过渡性养老金的附加分支。
+def transitionPension_{tag} (insured joinedBefore retiredAfter : Bool) (paid credited : Nat) : Bool :=
+  insured && joinedBefore && retiredAfter && decide (180 ≤ paid + credited)
+theorem rule_{tag} (x y : Nat) : transitionPension_{tag} true true true x y = true ↔ 180 ≤ x+y := by simp [transitionPension_{tag}]
+example : transitionPension_{tag} true true true 120 60 = true := by decide
+example : transitionPension_{tag} true true true 120 59 = false := by decide
+example : transitionPension_{tag} true false true 180 0 = false := by decide'''
+        key,op,lo,hi=('monthlyBasic','180 ≤ months',180,179) if pos==0 else ('oneTimeAccountPayout','months < 180',179,180)
+        return f'''-- 仅核所引待遇分支的入口。按月待遇限仍在世的参保人，结算分支不计算余额。
+def {key}_{tag} (covered startedAfter retired : Bool) (months : Nat) : Bool :=
+  covered && startedAfter && retired && decide ({op})
+theorem rule_{tag} (n : Nat) (a b : Bool) : {key}_{tag} a false b n = false := by simp [{key}_{tag}]
+example : {key}_{tag} true true true {lo} = true := by decide
+example : {key}_{tag} true true true {hi} = false := by decide
+example : {key}_{tag} true true false {lo} = false := by decide'''
+    if kind=='集体合同的有效期限和续签时点':
+        if pos==0:
+            return f'''def termByKind_{tag} (special : Bool) (months : Nat) : Bool :=
+  if special then decide (months = 12) else decide (12 ≤ months ∧ months ≤ 36)
+theorem rule_{tag} (m : Nat) : termByKind_{tag} true m = true ↔ m = 12 := by simp [termByKind_{tag}]
+example : termByKind_{tag} true 12 = true := by decide
+example : termByKind_{tag} true 36 = false := by decide
+example : termByKind_{tag} false 36 = true := by decide
+example : termByKind_{tag} false 37 = false := by decide'''
+        if pos==2:
+            return f'''-- 窗口首日按到期日前三个月的日历规则另行给定。
+def newTerms_{tag} (party : Bool) (first today expiry : Nat) : Bool :=
+  decide (party = true ∧ first ≤ today ∧ today < expiry)
+theorem rule_{tag} (a b : Nat) : newTerms_{tag} true a b b = false := by simp [newTerms_{tag}]
+example : newTerms_{tag} true 1 1 92 = true := by decide
+example : newTerms_{tag} true 1 92 92 = false := by decide
+example : newTerms_{tag} false 1 2 92 = false := by decide'''
+        end='' if pos==3 else f'''
+def terminated_{tag} (expired agreedTrigger : Bool) : Bool := expired || agreedTrigger
+example : terminated_{tag} false true = true := by decide
+example : terminated_{tag} false false = false := by decide'''
+        return f'''def termMonths_{tag} (m : Nat) : Bool := decide (12 ≤ m ∧ m ≤ 36)
+theorem rule_{tag} (m : Nat) : termMonths_{tag} m = true ↔ 12 ≤ m ∧ m ≤ 36 := by simp [termMonths_{tag}]
+example : termMonths_{tag} 12 = true := by decide
+example : termMonths_{tag} 36 = true := by decide
+example : termMonths_{tag} 37 = false := by decide{end}'''
+    if pos==2:
+        return f'''def exemptFromRaising_{tag} (older minimumSupport dispersedFiveGuarantees : Bool) (age : Nat) : Bool :=
+  older && (minimumSupport || dispersedFiveGuarantees || decide (70 ≤ age))
+theorem rule_{tag} (n : Nat) : exemptFromRaising_{tag} true false false n = true ↔ 70 ≤ n := by simp [exemptFromRaising_{tag}]
+example : exemptFromRaising_{tag} true false false 70 = true := by decide
+example : exemptFromRaising_{tag} true false false 69 = false := by decide
+example : exemptFromRaising_{tag} true true false 69 = true := by decide'''
+    if pos==1:
+        return f'''-- 以正式选举日为截止日。核对同一村民两项选举权的共同条件。
+def villageRights_{tag} (villager : Bool) (age : Nat) (deprived : Option Bool) : Bool :=
+  decide (villager = true ∧ 18 ≤ age ∧ deprived = some false)
+theorem rule_{tag} (n : Nat) : villageRights_{tag} true n (some true) = false := by simp [villageRights_{tag}]
+example : villageRights_{tag} true 18 (some false) = true := by decide
+example : villageRights_{tag} true 17 (some false) = false := by decide
+example : villageRights_{tag} true 18 none = false := by decide'''
+    return f'''-- 核对居民会议成员，不向居民代表会议移用年龄条件。
+def residentMeeting_{tag} (resident : Bool) (age : Nat) : Bool := resident && decide (18 ≤ age)
+theorem rule_{tag} (a : Nat) : residentMeeting_{tag} true a = true ↔ 18 ≤ a := by simp [residentMeeting_{tag}]
+example : residentMeeting_{tag} true 18 = true := by decide
+example : residentMeeting_{tag} true 17 = false := by decide
+example : residentMeeting_{tag} false 20 = false := by decide'''
+
 INTRO='''import LocalLaw.MeetingTerms
 
 /- 只核对名义年数与两届第一次会议之间的任期时段。以本届第一次会议为起点，
@@ -607,6 +857,8 @@ open LocalLaw.MeetingTerms
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in LOCAL_RANGE_KINDS:return local_range_render(tag,kind,quote)
+    if kind in COUNCIL_TEST_KINDS:return council_test_render(tag,kind,quote)
     if kind in BALLOT_DETAIL_KINDS:return ballot_detail_render(tag,kind,quote)
     if kind in CITY_CASE_KINDS:return city_case_render(tag,kind,quote)
     if kind in CIVICS_CORE_KINDS:return civics_core_render(tag,kind,quote)

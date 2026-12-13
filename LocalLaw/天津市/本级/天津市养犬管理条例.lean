@@ -87,3 +87,41 @@ example : compliesWithDogElevatorRule false true true false false = false := by 
 example : compliesWithDogElevatorRule false false false false false = false := by decide
 
 end LocalLaw.«天津市».«本级».«天津市养犬管理条例»
+
+
+/- 《天津市养犬管理条例》
+天津市人民代表大会常务委员会 · 索引公布日 2005-12-08
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d003f30fd1
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市养犬管理条例».Extra16
+
+/- 原文
+第十六条　养犬缴纳的费用集中上缴国库，纳入财政预算管理。养犬管理工作以及服务需要支出的费用，由政府财政预算列支。
+-/
+
+/- 养犬费用上缴及支出预算。缴费集中上缴国库并纳财政预算，管理支出由财政预算列支 -/
+def dogFeesFiscalBudget (dogManagementFee paidToTreasury includedInFiscalBudget dogServiceExpense fundedFromFiscalBudget : Bool) : Bool :=
+  (dogManagementFee && paidToTreasury && includedInFiscalBudget) || (dogServiceExpense && fundedFromFiscalBudget)
+
+theorem dogFeesFiscalBudgetBoundary :
+    dogFeesFiscalBudget true true true true true = true ∧ dogFeesFiscalBudget true true false true false = false := by decide
+
+example : dogFeesFiscalBudget true true true true true = true := by decide
+example : dogFeesFiscalBudget true true false true false = false := by decide
+
+/- 原文
+第二十二条　所养犬伤害他人的，养犬人应当立即将被伤害人送至医疗卫生机构诊治并先行垫付医疗费，将伤人犬及时送交公安机关设立的犬类留检所，由畜牧部门进行检疫，医疗和检疫所需费用由相关责任人承担。
+-/
+
+/- 犬伤先行垫付及责任费用。养犬人应送受害人诊治并先垫付，医疗检疫费用由责任人负担 -/
+def dogInjuryInitialMedicalCost (dogInjuredAnother keeperInitialMedicalAdvance responsibleParty listedMedicalOrQuarantineExpense : Bool) : Bool :=
+  dogInjuredAnother && (keeperInitialMedicalAdvance || (responsibleParty && listedMedicalOrQuarantineExpense))
+
+theorem dogInjuryInitialMedicalCostBoundary :
+    dogInjuryInitialMedicalCost true true true true = true ∧ dogInjuryInitialMedicalCost false true true true = false := by decide
+
+example : dogInjuryInitialMedicalCost true true true true = true := by decide
+example : dogInjuryInitialMedicalCost false true true true = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市养犬管理条例».Extra16

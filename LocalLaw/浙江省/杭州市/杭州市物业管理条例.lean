@@ -45,3 +45,23 @@ example : preparationFunding 49999 = 6000000 := by decide
 example : preparationFunding 50001 = 6000120 := by decide
 
 end LocalLaw.«浙江省».«杭州市».«杭州市物业管理条例»
+
+
+/- 《杭州市物业管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2026-04-01，施行日 2026-04-01
+https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dcdc391302b09
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市物业管理条例».Extra76
+
+/- 原文
+第七十六条　发展和改革、经济和信息化、城乡建设、民政、财政、规划和自然资源、市场监督管理、应急管理、公安、城市管理、生态环境、人民防空和消防救援等部门应当按照各自职责，做好物业管理活动的监督管理工作。
+-/
+
+/- 全文。列举部门按职责监管物业管理活动。 -/
+def propertyDepartmentOversight76 (listedDepartment withinAssignedDuties propertyManagementActivity : Bool) : Bool := listedDepartment && withinAssignedDuties && propertyManagementActivity
+theorem propertyDepartmentOversight76Positive : propertyDepartmentOversight76 true true true = true := rfl
+example : propertyDepartmentOversight76 true true true = true := rfl
+example : propertyDepartmentOversight76 true false true = false := rfl
+
+end LocalLaw.«浙江省».«杭州市».«杭州市物业管理条例».Extra76

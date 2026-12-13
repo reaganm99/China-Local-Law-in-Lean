@@ -58,3 +58,23 @@ example : meetsGuideDogTravelRequirements true false true = false := by decide
 example : meetsGuideDogTravelRequirements true true false = false := by decide
 
 end LocalLaw.«上海市».«上海市实施《中华人民共和国残疾人保障法》办法»
+
+
+/- 《上海市实施《中华人民共和国残疾人保障法》办法》
+上海市人民代表大会常务委员会 · 索引公布日 2021-11-25，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817f3b9178017f5425f1cb205e
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国残疾人保障法》办法».Extra59
+
+/- 原文
+第五十九条　残疾军人除享受国家给予的特别保障外，同时享受社会残疾人的相关待遇。
+-/
+
+/- 全文。残疾军人同时享受国家特别保障及社会残疾待遇。 -/
+def disabledVeteranBenefits59 (disabledServiceMember specialNationalProtection generalDisabilityBenefit : Bool) : Bool := disabledServiceMember && specialNationalProtection && generalDisabilityBenefit
+theorem disabledVeteranBenefits59Positive : disabledVeteranBenefits59 true true true = true := rfl
+example : disabledVeteranBenefits59 true true true = true := rfl
+example : disabledVeteranBenefits59 true true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国残疾人保障法》办法».Extra59

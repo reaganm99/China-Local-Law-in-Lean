@@ -44,3 +44,27 @@ example : (amount42 1 4999999, amount42 1 5000000, amount42 1 10000000, amount42
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市促进科技成果转化条例»
+
+
+/- 《北京市促进科技成果转化条例》
+北京市人民代表大会常务委员会 · 索引公布日 2019-11-27，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1854f1b30a4e
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市促进科技成果转化条例».Extra44
+
+/- 原文
+第四十四条　本条例有关研发机构、高等院校的规定，适用于政府设立的医疗卫生机构。
+-/
+
+/- 政府设立医疗卫生机构准用条款。有关研发机构及高等院校的规定适用于政府设立的医疗卫生机构 -/
+def technologyTransferPublicHealthInstitutionApplication (governmentEstablished medicalHealthInstitution researchInstituteOrUniversityProvision : Bool) : Bool :=
+  governmentEstablished && medicalHealthInstitution && researchInstituteOrUniversityProvision
+
+theorem technologyTransferPublicHealthInstitutionApplicationBoundary :
+    technologyTransferPublicHealthInstitutionApplication true true true = true ∧ technologyTransferPublicHealthInstitutionApplication true true false = false := by decide
+
+example : technologyTransferPublicHealthInstitutionApplication true true true = true := by decide
+example : technologyTransferPublicHealthInstitutionApplication true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市促进科技成果转化条例».Extra44

@@ -194,3 +194,27 @@ example : article29Rule 20191101 = true := by decide
 example : article29Rule 20191031 ≠ true := by decide
 
 end LocalLaw.«天津市».«本级».«天津市公安机关警务辅助人员管理条例»
+
+
+/- 《天津市公安机关警务辅助人员管理条例》
+天津市人民代表大会常务委员会 · 索引公布日 2019-09-27，施行日 2019-11-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ec07182f34
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市公安机关警务辅助人员管理条例».Extra16
+
+/- 原文
+第十六条　根据工作需要，警务辅助人员可以配备必要的执勤及安全防护装备，但不得配备或者使用武器、警械。
+-/
+
+/- 警务辅助人员配备使用的禁止类别。辅助人员按工作需要配备防护用品，但不得配备或使用法定禁止装备 -/
+def policeAssistantStatutoryProhibition (policeAuxiliary equips uses statutorilyProhibitedEquipment : Bool) : Bool :=
+  policeAuxiliary && (equips || uses) && statutorilyProhibitedEquipment
+
+theorem policeAssistantStatutoryProhibitionBoundary :
+    policeAssistantStatutoryProhibition true true true true = true ∧ policeAssistantStatutoryProhibition true true true false = false := by decide
+
+example : policeAssistantStatutoryProhibition true true true true = true := by decide
+example : policeAssistantStatutoryProhibition true true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市公安机关警务辅助人员管理条例».Extra16

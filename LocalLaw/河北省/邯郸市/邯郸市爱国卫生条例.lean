@@ -77,3 +77,29 @@ example : organizationDutyMet true true true = true := rfl
 example : organizationDutyMet true true false = false := rfl
 
 end LocalLaw.«河北省».«邯郸市».«邯郸市爱国卫生条例».Extra8
+
+
+/- 《邯郸市爱国卫生条例》
+邯郸市人民代表大会常务委员会 · 索引公布日 2024-04-05，施行日 2024-06-01
+https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018ebb6044fd6755
+-/
+
+namespace LocalLaw.«河北省».«邯郸市».«邯郸市爱国卫生条例».Extra28
+
+/- 原文
+第二十八条　本条例所称病媒生物，是指能直接或者间接传播人类疾病，危害、威胁人类健康的生物，包括鼠、蚊、蝇、蟑螂等有害生物。
+-/
+
+/- 病媒生物的地方条例定义。能直接或间接传播人类疾病并对健康造成危害或威胁的生物，属于本条例所称病媒生物 -/
+def coveredDiseaseVector (direct indirect harmsHealth threatensHealth : Bool) : Bool :=
+  (direct || indirect) && (harmsHealth || threatensHealth)
+
+theorem indirectTransmissionAndThreatSuffice :
+    coveredDiseaseVector false true false true = true ∧
+    coveredDiseaseVector false false false true = false ∧
+    coveredDiseaseVector false true false false = false := by decide
+
+example : coveredDiseaseVector true false true false = true := by decide
+example : coveredDiseaseVector true false false false = false := by decide
+
+end LocalLaw.«河北省».«邯郸市».«邯郸市爱国卫生条例».Extra28

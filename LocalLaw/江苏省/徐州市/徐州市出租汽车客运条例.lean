@@ -53,3 +53,33 @@ example : refusalAddressAllowed .naturalPerson false true false false = true := 
 example : refusalAddressAllowed .organization true true false false = false := by decide
 
 end LocalLaw.«江苏省».«徐州市».«徐州市出租汽车客运条例»
+
+
+/- 《徐州市出租汽车客运条例》
+徐州市人民代表大会常务委员会 · 索引公布日 2025-12-08，施行日 2026-03-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697249019b731050d17709
+-/
+
+namespace LocalLaw.«江苏省».«徐州市».«徐州市出租汽车客运条例».Extra27
+
+/- 原文
+第二十七条　出租汽车在载客途中，经过依法设置的收费站点所支付的车辆通行费由乘客负担。
+-/
+
+/- 全文。载客中通过合法收费站支付的车辆通行费由乘客负担。 -/
+def taxiRoadTollPassenger27 (taxi carryingPassenger legallyEstablishedTollStation tollPaid : Bool) : Bool := taxi && carryingPassenger && legallyEstablishedTollStation && tollPaid
+theorem taxiRoadTollPassenger27Positive : taxiRoadTollPassenger27 true true true true = true := rfl
+example : taxiRoadTollPassenger27 true true true true = true := rfl
+example : taxiRoadTollPassenger27 true false true true = false := rfl
+
+/- 原文
+第三十九条　出租汽车客运经营者和驾驶员因服从统一调度，承担突发事件、抢险救灾以及其他应急运输任务产生的费用和造成的经济损失，依法给予补偿。
+-/
+
+/- 全文。运营者或驾驶员服从应急统一调度产生费用或经济损失依法补偿。 -/
+def taxiEmergencyCompensation39 (operatorOrDriver unifiedDispatch emergencyTask expenses economicLoss : Bool) : Bool := operatorOrDriver && unifiedDispatch && emergencyTask && (expenses || economicLoss)
+theorem taxiEmergencyCompensation39Positive : taxiEmergencyCompensation39 true true true false true = true := rfl
+example : taxiEmergencyCompensation39 true true true false true = true := rfl
+example : taxiEmergencyCompensation39 true false true false true = false := rfl
+
+end LocalLaw.«江苏省».«徐州市».«徐州市出租汽车客运条例».Extra27

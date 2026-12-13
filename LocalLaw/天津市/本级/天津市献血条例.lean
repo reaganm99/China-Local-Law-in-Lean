@@ -74,3 +74,27 @@ example : isBloodStation false false false true = true := by decide
 example : isBloodStation false false false false = false := by decide
 
 end LocalLaw.«天津市».«本级».«天津市献血条例»
+
+
+/- 《天津市献血条例》
+天津市人民代表大会常务委员会 · 索引公布日 1999-01-04
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c730940808
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市献血条例».Extra28
+
+/- 原文
+第二十八条　临床应急用血而血站无法及时提供急救所需血液时，医疗机构可以临时采集血液，但必须依法确保采血、用血安全。
+-/
+
+/- 临床应急但血站供给不足时的法定权限。仅当临床应急且血站不能及时供应急所需血液时，医疗机构可依本条采取依法授权措施 -/
+def emergencyBloodServicePermission (medicalInstitution clinicalEmergencyNeed bloodBankUnableToSupplyInTime legallyCompliantResponse : Bool) : Bool :=
+  medicalInstitution && clinicalEmergencyNeed && bloodBankUnableToSupplyInTime && legallyCompliantResponse
+
+theorem emergencyBloodServicePermissionBoundary :
+    emergencyBloodServicePermission true true true true = true ∧ emergencyBloodServicePermission true true true false = false := by decide
+
+example : emergencyBloodServicePermission true true true true = true := by decide
+example : emergencyBloodServicePermission true true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市献血条例».Extra28

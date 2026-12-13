@@ -152,3 +152,41 @@ example : (daysLeft40 1 false 29, daysLeft40 1 false 30, daysLeft40 1 false 31, 
     (some 1, some 0, some (-1), none) := by decide
 
 end LocalLaw.«北京市».«住房租赁»
+
+
+/- 《北京市住房租赁条例》
+北京市人民代表大会常务委员会 · 索引公布日 2022-05-25，施行日 2022-09-01
+https://flk.npc.gov.cn/detail?id=ff80818181800c69018180274e0900aa
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市住房租赁条例».Extra28
+
+/- 原文
+第二十八条　住房租赁企业承租他人住房履行承租人义务、享受承租人权利，向他人转租住房履行出租人义务、享受出租人权利。
+-/
+
+/- 住房租赁企业承租转租权利义务。自他人承租时作为承租人，向他人转租时作为出租人 -/
+def housingRentalEnterpriseDualCapacity (housingRentalEnterprise leasesFromOwner tenantStatus subleasesToOthers landlordStatus : Bool) : Bool :=
+  housingRentalEnterprise && ((leasesFromOwner && tenantStatus) || (subleasesToOthers && landlordStatus))
+
+theorem housingRentalEnterpriseDualCapacityBoundary :
+    housingRentalEnterpriseDualCapacity true true true true true = true ∧ housingRentalEnterpriseDualCapacity false true true true true = false := by decide
+
+example : housingRentalEnterpriseDualCapacity true true true true true = true := by decide
+example : housingRentalEnterpriseDualCapacity false true true true true = false := by decide
+
+/- 原文
+第四十七条　房地产经纪机构通过住房租赁管理服务平台完成其提供服务而签订的住房租赁合同，自动提交登记备案。
+-/
+
+/- 租赁合同自动登记备案条件。经纪机构服务促成的租赁合同通过管理服务平台完成后自动备案 -/
+def intermediatedLeaseAutomaticFiling (realEstateBroker leaseContractFromBrokerage completedViaRentalServicePlatform : Bool) : Bool :=
+  realEstateBroker && leaseContractFromBrokerage && completedViaRentalServicePlatform
+
+theorem intermediatedLeaseAutomaticFilingBoundary :
+    intermediatedLeaseAutomaticFiling true true true = true ∧ intermediatedLeaseAutomaticFiling true true false = false := by decide
+
+example : intermediatedLeaseAutomaticFiling true true true = true := by decide
+example : intermediatedLeaseAutomaticFiling true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市住房租赁条例».Extra28

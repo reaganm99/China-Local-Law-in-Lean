@@ -20,6 +20,22 @@
       "claim": "超过应缴绿化费三倍的金额不符合本条罚款条件。",
       "theorem": "LocalLaw.«天津市».«天津市义务植树条例».fine_above_three_times_fee_excluded",
       "text": "第二十四条　不完成下达的义务植树任务，又拒不缴纳绿化费的单位，由义务植树主管部门处以应缴绿化费数额三倍以下罚款。"
+    },
+    {
+      "number": 20,
+      "part": "义务栽植的后续管护",
+      "rule": "义务栽植的树木花草由所有权人或管护责任人养护",
+      "claim": "验证法定条件或数值的边界",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市义务植树条例».Extra20.plantedTreeMaintenanceBoundary",
+      "text": "第二十条　义务栽植的树木、花草，由所有权人或者管护责任人负责养护管理。"
+    },
+    {
+      "number": 26,
+      "part": "逾期日滞纳金",
+      "rule": "逾期后按日加收本金千分之二，模型表示未作货币舍入的千分量",
+      "claim": "验证法定条件或数值的边界",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市义务植树条例».Extra20.greeningFeeLateChargeBoundary",
+      "text": "第二十六条　不按期缴纳绿化费的，从逾期之日起，按日加收千分之二的滞纳金。"
     }
   ]
 }

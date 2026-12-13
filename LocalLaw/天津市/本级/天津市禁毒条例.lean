@@ -171,3 +171,27 @@ example : hasDrugCriminalLiability true true = true := by decide
 example : hasDrugCriminalLiability true false = false := by decide
 
 end LocalLaw.«天津市».«本级».«天津市禁毒条例»
+
+
+/- 《天津市禁毒条例》
+天津市人民代表大会常务委员会 · 索引公布日 2017-11-28，施行日 2018-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282da5a270ef
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市禁毒条例».Extra21
+
+/- 原文
+第二十一条　公安机关负责毒品查缉，毒品原植物禁种，吸贩毒重点问题整治，毒品案件侦查，吸毒人员查处和动态管控，涉毒重点场所整治等工作。
+-/
+
+/- 公安禁毒工作职责。公安负责毒品查缉、禁止种植、依法办理案和治理所列相关事项 -/
+def policeDrugControlAdministration (publicSecurityAuthority drugControlEnforcement illegalCultivationControl criminalCaseInvestigation designatedVenueGovernance : Bool) : Bool :=
+  publicSecurityAuthority && (drugControlEnforcement || illegalCultivationControl || criminalCaseInvestigation || designatedVenueGovernance)
+
+theorem policeDrugControlAdministrationBoundary :
+    policeDrugControlAdministration true true true true true = true ∧ policeDrugControlAdministration false true true true true = false := by decide
+
+example : policeDrugControlAdministration true true true true true = true := by decide
+example : policeDrugControlAdministration false true true true true = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市禁毒条例».Extra21

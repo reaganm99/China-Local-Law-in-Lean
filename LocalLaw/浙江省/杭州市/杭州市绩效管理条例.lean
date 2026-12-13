@@ -44,3 +44,33 @@ example : performanceFailureMeasures 3 = (true, true, true) := rfl
 example : performanceFailureMeasures 2 = (true, true, false) := rfl
 
 end LocalLaw.«浙江省».«杭州市».«杭州市绩效管理条例»
+
+
+/- 《杭州市绩效管理条例》
+杭州市人民代表大会常务委员会 · 索引公布日 2015-10-14
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa39183aff
+-/
+
+namespace LocalLaw.«浙江省».«杭州市».«杭州市绩效管理条例».Extra27
+
+/- 原文
+第二十七条　绩效管理机构每年度组织市和区、县（市）领导人员对本级绩效责任单位的总体工作情况进行满意度评价。
+-/
+
+/- 全文。绩效机构每年组织相应领导对本级责任单位整体工作满意度评价。 -/
+def annualSatisfactionReview27 (performanceAgency annualReview municipalOrCountyLeadership ownLevelAccountableUnit : Bool) : Bool := performanceAgency && annualReview && municipalOrCountyLeadership && ownLevelAccountableUnit
+theorem annualSatisfactionReview27Positive : annualSatisfactionReview27 true true true true = true := rfl
+example : annualSatisfactionReview27 true true true true = true := rfl
+example : annualSatisfactionReview27 true true false true = false := rfl
+
+/- 原文
+第三十二条　绩效评估结果作为政策调整、预算管理、编制管理、奖励惩戒、领导人员职务升降任免等方面的重要依据。
+-/
+
+/- 全文。绩效评估用于政策预算编制、奖惩及任免。 -/
+def performanceAssessmentUses32 (assessmentResult policyAdjustment budget staffing rewardDiscipline appointment : Bool) : Bool := assessmentResult && (policyAdjustment || budget || staffing || rewardDiscipline || appointment)
+theorem performanceAssessmentUses32Positive : performanceAssessmentUses32 true false false false false true = true := rfl
+example : performanceAssessmentUses32 true false false false false true = true := rfl
+example : performanceAssessmentUses32 false false false false false true = false := rfl
+
+end LocalLaw.«浙江省».«杭州市».«杭州市绩效管理条例».Extra27

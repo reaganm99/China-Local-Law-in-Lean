@@ -93,3 +93,55 @@ example : timedSpeechCompliant .secondOnSameIssueInGroup 11 true false = false :
 example : timedSpeechCompliant .jointGroup 11 true true = true := by decide
 
 end LocalLaw.«重庆市».«重庆市人民代表大会常务委员会议事规则»
+
+
+/- 《重庆市人民代表大会常务委员会议事规则》
+重庆市人民代表大会常务委员会 · 索引公布日 2023-03-30，施行日 2023-03-30
+https://flk.npc.gov.cn/detail?id=ff8081818793d852018797641cb5152f
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市人民代表大会常务委员会议事规则».Extra4
+
+/- 原文
+第四条　常委会主任、副主任、秘书长和委员为常委会组成人员。
+-/
+
+/- 常委会组成。主任、副主任、秘书长和委员为组成人员。 -/
+inductive StandingCommitteeRole where
+  | chair | deputyChair | secretaryGeneral | member | other
+  deriving DecidableEq
+def standingCommitteeMember (role : StandingCommitteeRole) : Bool := role != .other
+theorem standingCommitteeCompositionIff (role : StandingCommitteeRole) :
+    standingCommitteeMember role = true ↔ role = .chair ∨ role = .deputyChair ∨
+      role = .secretaryGeneral ∨ role = .member := by
+  cases role <;> decide
+example : standingCommitteeMember .secretaryGeneral = true := by decide
+example : standingCommitteeMember .other = false := by decide
+
+/- 原文
+第十五条　常委会举行会议的时候，先通过会议议程，然后按议程逐项进行。
+-/
+
+/- 会议议程顺序。会议议程须先通过，再按议程逐项进行。 -/
+def mayProceedWithAgendaItem (approvedAgenda pendingItems : List Nat) (agendaAlreadyApproved : Bool) (item : Nat) : Bool :=
+  agendaAlreadyApproved && (pendingItems.head? == some item) && approvedAgenda.contains item
+theorem agendaSequenceBeforeAnyItem (agenda pendingItems : List Nat) (item : Nat) :
+    mayProceedWithAgendaItem agenda pendingItems false item = false := by rfl
+example : mayProceedWithAgendaItem [1, 2] [2] true 2 = true := by decide
+example : mayProceedWithAgendaItem [1, 2] [1, 2] true 2 = false := by decide
+
+/- 原文
+第三十九条　质询案经主任会议决定交受质询机关答复，或者先交市人大有关专门委员会审议，提出意见，再决定交受质询机关答复。
+-/
+
+/- 质询答复程序。主任会议直接交答复，或者先交专委会审议提意见再交答复。 -/
+def questionReferralComplies (usesPriorCommitteeReview reviewCompleted opinionGiven chairsDecided referredForReply : Bool) : Bool :=
+  (!usesPriorCommitteeReview || (reviewCompleted && opinionGiven)) && chairsDecided && referredForReply
+theorem questionCommitteeReviewIff (reviewCompleted opinionGiven : Bool) :
+    questionReferralComplies true reviewCompleted opinionGiven true true = true ↔
+    reviewCompleted = true ∧ opinionGiven = true := by
+  simp [questionReferralComplies, Bool.and_eq_true]
+example : questionReferralComplies false false false true true = true := by decide
+example : questionReferralComplies true false true true true = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市人民代表大会常务委员会议事规则».Extra4

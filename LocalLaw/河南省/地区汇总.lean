@@ -1298,6 +1298,18 @@ import LocalLaw.«河南省».«本级».«条文补录32902»
 import LocalLaw.«河南省».«本级».«条文补录32903»
 import LocalLaw.«河南省».«本级».«条文补录3301»
 import LocalLaw.«河南省».«本级».«条文补录3401»
+import LocalLaw.«河南省».«本级».«条文补录34101»
+import LocalLaw.«河南省».«本级».«条文补录34201»
+import LocalLaw.«河南省».«本级».«条文补录34202»
+import LocalLaw.«河南省».«本级».«条文补录34301»
+import LocalLaw.«河南省».«本级».«条文补录34401»
+import LocalLaw.«河南省».«本级».«条文补录34501»
+import LocalLaw.«河南省».«本级».«条文补录34502»
+import LocalLaw.«河南省».«本级».«条文补录34601»
+import LocalLaw.«河南省».«本级».«条文补录34701»
+import LocalLaw.«河南省».«本级».«条文补录34702»
+import LocalLaw.«河南省».«本级».«条文补录34801»
+import LocalLaw.«河南省».«本级».«条文补录35001»
 import LocalLaw.«河南省».«本级».«条文补录3501»
 import LocalLaw.«河南省».«本级».«条文补录3701»
 import LocalLaw.«河南省».«本级».«条文补录3801»
@@ -2335,6 +2347,7 @@ import LocalLaw.«河南省».«郑州市».«郑州市农村财务管理条例�
 import LocalLaw.«河南省».«郑州市».«郑州市劳动用工条例»
 import LocalLaw.«河南省».«郑州市».«郑州市医疗卫生设施规划建设管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市古树名木及古树后备资源保护条例»
+import LocalLaw.«河南省».«郑州市».«郑州市城乡规划管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市城市中小学校幼儿园规划建设管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市城市供水管理条例»
 import LocalLaw.«河南省».«郑州市».«郑州市城市公有房屋管理条例»

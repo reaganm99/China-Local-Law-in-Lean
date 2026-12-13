@@ -57,3 +57,23 @@ example : ¬ individualInvestmentWithinCap 31 100 := by
   decide
 
 end LocalLaw.«山西省».«太原市».«太原市科技风险投资促进条例»
+
+
+/- 《太原市科技风险投资促进条例》
+太原市人民代表大会常务委员会 · 施行日 2009-07-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161281974f75a4d
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市科技风险投资促进条例».Extra41
+
+/- 原文
+第四十一条　符合规定的个人投资者享受与科技风险投资机构相同的政策支持。
+-/
+
+/- 全文。符合规定的个人投资者享受同等科创风投支持。 -/
+def individualVentureSupport41 (individualInvestor meetsRequirements sameSupportAsVentureInstitution : Bool) : Bool := individualInvestor && meetsRequirements && sameSupportAsVentureInstitution
+theorem individualVentureSupport41Positive : individualVentureSupport41 true true true = true := rfl
+example : individualVentureSupport41 true true true = true := rfl
+example : individualVentureSupport41 true false true = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市科技风险投资促进条例».Extra41

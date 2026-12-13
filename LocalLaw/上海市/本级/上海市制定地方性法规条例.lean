@@ -55,3 +55,23 @@ example : ¬ renewedBillRouteComplies true true true true .congress .standingCom
     .congress .standingCommittee rfl h
 
 end LocalLaw.«上海市».«本级».«上海市制定地方性法规条例»
+
+
+/- 《上海市制定地方性法规条例》
+上海市人民代表大会常务委员会 · 索引公布日 2024-12-31，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01955f2223e93f6e
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市制定地方性法规条例».Extra31
+
+/- 原文
+第三十一条　常务委员会会议第二次审议地方性法规案，先在全体会议上听取法制委员会关于法规草案审议结果的报告，再由全体会议或者分组会议对法规草案修改稿进行审议。
+-/
+
+/- 全文。法规案二审先全会听法委报告，再由全会或分组审议修改稿。 -/
+def secondReadingProcedure31 (secondReading plenaryHearsLegalCommitteeReport plenaryOrGroupConsidersRevision : Bool) : Bool := secondReading && plenaryHearsLegalCommitteeReport && (plenaryOrGroupConsidersRevision)
+theorem secondReadingProcedure31Positive : secondReadingProcedure31 true true true = true := rfl
+example : secondReadingProcedure31 true true true = true := rfl
+example : secondReadingProcedure31 true false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市制定地方性法规条例».Extra31

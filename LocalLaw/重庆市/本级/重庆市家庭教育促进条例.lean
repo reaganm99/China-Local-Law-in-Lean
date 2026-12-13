@@ -84,3 +84,26 @@ example : familyServicePurchasePreference true true false = true := by decide
 example : familyServicePurchasePreference true false false = false := by decide
 
 end LocalLaw.«重庆市».«重庆市家庭教育促进条例»
+
+
+/- 《重庆市家庭教育促进条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2016-05-27
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9235339d2
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市家庭教育促进条例».Extra9
+
+/- 原文
+第九条　每年5月第三周的星期一为本市家庭教育日。
+-/
+
+/- 家庭教育日。每年五月第三周的星期一。周次由适用历法算出后输入。 -/
+def familyEducationDay (month week weekdayMondayOne : Nat) : Bool :=
+  (month == 5) && (week == 3) && (weekdayMondayOne == 1)
+theorem familyEducationDayIff (month week weekdayMondayOne : Nat) :
+    familyEducationDay month week weekdayMondayOne = true ↔ month = 5 ∧ week = 3 ∧ weekdayMondayOne = 1 := by
+  simp [familyEducationDay, Bool.and_eq_true, and_assoc]
+example : familyEducationDay 5 3 1 = true := by decide
+example : familyEducationDay 5 3 2 = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市家庭教育促进条例».Extra9

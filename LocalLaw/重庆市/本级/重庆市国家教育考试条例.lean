@@ -95,3 +95,27 @@ example : candidateMayReceiveBonus true true true = true := by decide
 example : candidateMayReceiveBonus true true false = false := by decide
 
 end LocalLaw.«重庆市».«重庆市国家教育考试条例»
+
+
+/- 《重庆市国家教育考试条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2025-07-31，施行日 2025-07-31
+https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199cd2018da5022
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市国家教育考试条例».Extra6
+
+/- 原文
+第六条　符合国家教育考试报考条件的人员，均可报名参加本市范围内的国家教育考试。
+-/
+
+/- 报考资格。符合国家报考条件者可报名参加本市国家教育考试。 -/
+def municipalNationalExamEligibility (meetsNationalApplicationConditions nationalExamInCity : Bool) : Bool :=
+  meetsNationalApplicationConditions && nationalExamInCity
+theorem municipalNationalExamEligibilityIff (meetsNationalApplicationConditions nationalExamInCity : Bool) :
+    municipalNationalExamEligibility meetsNationalApplicationConditions nationalExamInCity = true ↔
+      meetsNationalApplicationConditions = true ∧ nationalExamInCity = true := by
+  simp [municipalNationalExamEligibility, Bool.and_eq_true]
+example : municipalNationalExamEligibility true true = true := by decide
+example : municipalNationalExamEligibility true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市国家教育考试条例».Extra6

@@ -1,0 +1,17 @@
+{
+  "title": "重庆市实施《中华人民共和国民族区域自治法》办法",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2007-07-29，施行日 2007-10-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f41b5f3428",
+  "total": 43,
+  "articles": [
+    {
+      "number": 42,
+      "part": "优惠政策的参照适用",
+      "rule": "黔江区比照民族自治地方适用本办法优惠政策。",
+      "claim": "所示条件应同时满足，缺少任一项则规则所定义的合规判断不成立。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市实施《中华人民共和国民族区域自治法》办法».qianjiangPreferentialPolicyScopeIff",
+      "text": "第四十二条　黔江区比照民族自治地方适用本办法有关优惠政策的规定。"
+    }
+  ]
+}

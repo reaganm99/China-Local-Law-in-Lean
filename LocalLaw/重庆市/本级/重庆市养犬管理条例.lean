@@ -64,3 +64,27 @@ example : violation .key false (some 150) := by simp [violation]
 example : violation .key true (some 151) := by simp [violation]
 
 end LocalLaw.«重庆市».«养犬»
+
+
+/- 《重庆市养犬管理条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2026-07-30，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ad51e5e5d57
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市养犬管理条例».Extra36
+
+/- 原文
+第三十六条　犬只收容留检场所的无主犬只，经检疫合格的，可以由符合养犬条件的养犬人领养，但不得领养其曾经放弃饲养或者被没收的犬只。
+-/
+
+/- 收容犬领养限制。检疫合格无主犬可由合格养犬人领养，曾放弃饲养或被没收的原犬不得领养。 -/
+def shelterDogAdoptable (ownerless quarantinedEligible eligibleAdopter previouslyAbandoned previouslyConfiscated : Bool) : Bool :=
+  ownerless && quarantinedEligible && eligibleAdopter && !previouslyAbandoned && !previouslyConfiscated
+theorem shelterDogAdoptionIff (previouslyAbandoned previouslyConfiscated : Bool) :
+    shelterDogAdoptable true true true previouslyAbandoned previouslyConfiscated = true ↔
+    previouslyAbandoned = false ∧ previouslyConfiscated = false := by
+  cases previouslyAbandoned <;> cases previouslyConfiscated <;> decide
+example : shelterDogAdoptable true true true false false = true := by decide
+example : shelterDogAdoptable true true true false true = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市养犬管理条例».Extra36

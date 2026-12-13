@@ -98,3 +98,28 @@ example : article25Rule 19980101 = true := by decide
 example : article25Rule 19971231 ≠ true := by decide
 
 end LocalLaw.«天津市».«本级».«天津市公共交通治安管理条例»
+
+
+/- 《天津市公共交通治安管理条例》
+天津市人民代表大会常务委员会 · 索引公布日 2004-11-12
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ce3737c5a
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市公共交通治安管理条例».Extra9
+
+/- 原文
+第九条　客运出租汽车应当安装符合标准的报警、隔离等技术安全防范装置。
+技术安全防范装置应当完好有效。
+-/
+
+/- 客运出租汽车的安全合规职责。客运出租汽车按规定设置合规安全设备并保证状态有效 -/
+def taxiSecurityComplianceDuty (passengerTaxi meetsStatutoryEquipmentStandard safetyEquipmentEffective : Bool) : Bool :=
+  passengerTaxi && meetsStatutoryEquipmentStandard && safetyEquipmentEffective
+
+theorem taxiSecurityComplianceDutyBoundary :
+    taxiSecurityComplianceDuty true true true = true ∧ taxiSecurityComplianceDuty true true false = false := by decide
+
+example : taxiSecurityComplianceDuty true true true = true := by decide
+example : taxiSecurityComplianceDuty true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市公共交通治安管理条例».Extra9

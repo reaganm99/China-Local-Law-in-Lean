@@ -29,3 +29,27 @@ example : specialUseConditions true true true true true 100 99 = false := by dec
 example : specialUseConditions true true true true false 100 100 = false := by decide
 
 end LocalLaw.«上海市».«上海市公园管理条例»
+
+
+/- 《上海市公园管理条例》
+上海市人民代表大会常务委员会 · 索引公布日 2017-11-23，施行日 2017-12-01
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb47234d0232
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市公园管理条例».Extra15
+
+/- 原文
+第十五条　公园的植物、动物、园林设施管理应当做到：
+（一）按照园林植物栽植和养护的技术规程，加强养护和管理，提高园林艺术水平；
+（二）加强对观赏动物的饲养、保护、繁育和研究，扩大珍稀、濒危动物种群，依法做好动物的引进、交换、调配工作；
+（三）保持建筑、游乐、服务等设施完好，标牌齐全完整；
+（四）依法对古树名木、文物古迹、优秀近代建筑实行重点保护。
+-/
+
+/- 第（三）、（四）项。公园确保建筑游乐服务设施完好及标牌齐全，依法重点保护古树、文物和近代建筑。 -/
+def parkFacilitiesAndProtection15 (parkManagement facilitiesIntact signsComplete heritageProtected : Bool) : Bool := parkManagement && facilitiesIntact && signsComplete && heritageProtected
+theorem parkFacilitiesAndProtection15Positive : parkFacilitiesAndProtection15 true true true true = true := rfl
+example : parkFacilitiesAndProtection15 true true true true = true := rfl
+example : parkFacilitiesAndProtection15 true true false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市公园管理条例».Extra15

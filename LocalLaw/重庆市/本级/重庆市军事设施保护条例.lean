@@ -234,3 +234,57 @@ example : criminalLiabilityCompliance true true = true := by decide
 example : criminalLiabilityCompliance true false = false := by decide
 
 end LocalLaw.«重庆市».«本级».«重庆市军事设施保护条例»
+
+
+/- 《重庆市军事设施保护条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2026-05-27，施行日 2026-08-01
+https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019ef1e8ef850f43
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市军事设施保护条例».Extra15
+
+/- 原文
+第十五条　禁止在军事禁区外围安全控制范围内从事爆破、射击、烧窑、烧荒等危害军事设施安全保密和使用效能的活动。
+在军事禁区外围安全控制范围内从事探矿、采矿、采石、挖砂、采伐林木、设立通信设施等活动和项目建设时，不得危害军事设施安全保密和使用效能。
+-/
+
+/- 外围安全区域禁限范围节选。进入法定外围安全控制范围的项目不得危及安全、保密和使用效能。仅核对行政约束。 -/
+def militaryPeripheralActivityRestriction (withinLegallyDesignatedPeripheralArea coveredActivityOrProject wouldEndangerProtectedInterest : Bool) : Bool :=
+  withinLegallyDesignatedPeripheralArea && coveredActivityOrProject && wouldEndangerProtectedInterest
+
+theorem militaryPeripheralActivityRestrictionIff (withinLegallyDesignatedPeripheralArea coveredActivityOrProject wouldEndangerProtectedInterest : Bool) :
+    militaryPeripheralActivityRestriction withinLegallyDesignatedPeripheralArea coveredActivityOrProject wouldEndangerProtectedInterest = true ↔ withinLegallyDesignatedPeripheralArea = true ∧ coveredActivityOrProject = true ∧ wouldEndangerProtectedInterest = true := by
+  simp [militaryPeripheralActivityRestriction, Bool.and_eq_true, and_assoc]
+
+example : militaryPeripheralActivityRestriction true true true = true := by decide
+example : militaryPeripheralActivityRestriction false true true = false := by decide
+example : militaryPeripheralActivityRestriction true false true = false := by decide
+example : militaryPeripheralActivityRestriction true true false = false := by decide
+
+/- 原文
+第十八条　在军用机场净空保护区域内，禁止从事下列活动：
+（一）修建超出机场净空标准的建筑物、构筑物或者其他设施；
+（二）修建影响飞行安全的靶场、爆炸物仓库以及影响机场通信、导航的建筑物或者设施；
+（三）设置影响飞行安全和机场助航设施使用效能的灯光、标识或者物体；
+（四）放飞影响飞行安全的鸟类动物；
+（五）升放影响飞行安全和机场助航设施使用效能的风筝、孔明灯、气球、三角翼、滑翔伞、动力伞、热气球、无人驾驶航空器等；
+（六）排放影响飞行安全和机场助航设施使用效能的烟雾、粉尘、火焰、废气等；
+（七）种植影响飞行安全和机场助航设施使用效能的植物；
+（八）进行影响飞行安全和机场助航设施使用效能的爆破作业；
+（九）其他影响飞行安全和机场助航设施使用效能的活动。
+-/
+
+/- 净空保护行政范围节选。在法定净空保护范围内，影响飞行安全的建设活动及违反净空标准的建筑纳入禁止。仅核对管辖和法律条件。 -/
+def protectedAirspaceDevelopmentBan (withinLawfulProtectedAirspace coveredConstruction violatesClearanceOrAffectsFlightSafety : Bool) : Bool :=
+  withinLawfulProtectedAirspace && coveredConstruction && violatesClearanceOrAffectsFlightSafety
+
+theorem protectedAirspaceDevelopmentBanIff (withinLawfulProtectedAirspace coveredConstruction violatesClearanceOrAffectsFlightSafety : Bool) :
+    protectedAirspaceDevelopmentBan withinLawfulProtectedAirspace coveredConstruction violatesClearanceOrAffectsFlightSafety = true ↔ withinLawfulProtectedAirspace = true ∧ coveredConstruction = true ∧ violatesClearanceOrAffectsFlightSafety = true := by
+  simp [protectedAirspaceDevelopmentBan, Bool.and_eq_true, and_assoc]
+
+example : protectedAirspaceDevelopmentBan true true true = true := by decide
+example : protectedAirspaceDevelopmentBan false true true = false := by decide
+example : protectedAirspaceDevelopmentBan true false true = false := by decide
+example : protectedAirspaceDevelopmentBan true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市军事设施保护条例».Extra15

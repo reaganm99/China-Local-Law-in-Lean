@@ -1,0 +1,17 @@
+{
+  "title": "重庆市道路交通安全条例",
+  "authority": "重庆市人民代表大会常务委员会",
+  "version": "索引公布日 2009-03-26",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016128670ced25d0",
+  "total": 94,
+  "articles": [
+    {
+      "number": 21,
+      "part": "通行与登记",
+      "rule": "滑轮车、手推车等不实行登记，并限于允许通行的道路。",
+      "claim": "满足本条适用条件时，各项所列职责均须履行。",
+      "theorem": "LocalLaw.«重庆市».«本级».«重庆市道路交通安全条例».unregisteredDeviceRoadUseRequired",
+      "text": "第二十一条　滑轮车、手推车等机具不实行登记，只能在允许其通行的道路上行驶。"
+    }
+  ]
+}

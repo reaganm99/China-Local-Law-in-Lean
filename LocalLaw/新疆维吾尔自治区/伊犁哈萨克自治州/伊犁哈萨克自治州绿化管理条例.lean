@@ -64,3 +64,33 @@ example : ¬ temporaryGreenspaceRequirements True True True True True True True 
   decide
 
 end LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州绿化管理条例»
+
+
+/- 《伊犁哈萨克自治州绿化管理条例》
+伊犁哈萨克自治州人民代表大会常务委员会 · 索引公布日 2020-06-19，施行日 2020-07-01
+https://flk.npc.gov.cn/detail?id=ff80808172b5f6e30172fe334a8d206c
+-/
+
+namespace LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州绿化管理条例».Extra25
+
+/- 原文
+第二十五条　村民在房前屋后种植的林木归其所有，林木的采伐不需办理相关批准手续。
+-/
+
+/- 房前屋后林木权属与采伐。村民在房前屋后种植的林木归其所有，采伐不需办理相关批准手续。模型只认定本条覆盖的林木。 -/
+structure HomeTreeEntitlements (Person : Type) where
+  owner : Person
+  fellingApprovalRequired : Bool
+  deriving DecidableEq
+def villageHomeTreeRights {Person : Type} (planter : Person)
+    (planterIsVillager frontOrBackOfHome : Bool) : Option (HomeTreeEntitlements Person) :=
+  if planterIsVillager && frontOrBackOfHome then some ⟨planter, false⟩ else none
+theorem villageHomeTreeRightsIff {Person : Type} (planter : Person)
+    (planterIsVillager frontOrBackOfHome : Bool) :
+    villageHomeTreeRights planter planterIsVillager frontOrBackOfHome = some ⟨planter, false⟩ ↔
+      planterIsVillager = true ∧ frontOrBackOfHome = true := by
+  cases planterIsVillager <;> cases frontOrBackOfHome <;> simp [villageHomeTreeRights]
+example : villageHomeTreeRights "村民甲" true true = some ⟨"村民甲", false⟩ := by decide
+example : villageHomeTreeRights "村民甲" true false = none := by decide
+
+end LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁哈萨克自治州绿化管理条例».Extra25

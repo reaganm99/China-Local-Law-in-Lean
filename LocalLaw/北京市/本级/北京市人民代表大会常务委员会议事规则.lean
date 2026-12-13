@@ -111,3 +111,27 @@ example : standingMotionPasses 60 31 := by simp [standingMotionPasses]
 example : ¬ standingMotionPasses 60 30 := by simp [standingMotionPasses]
 
 end LocalLaw.«北京市».«人大常委会议事»
+
+
+/- 《北京市人民代表大会常务委员会议事规则》
+北京市人民代表大会常务委员会 · 索引公布日 2022-11-25，施行日 2022-11-25
+https://flk.npc.gov.cn/detail?id=ff80818185e7f939018601ecb0cb47a9
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会议事规则».Extra44
+
+/- 原文
+第四十四条　会议主持人宣布议案交付表决后，常务委员会组成人员不再对议案发表意见，但与表决有关的程序问题不受此限。
+-/
+
+/- 表决宣布后发言规则及例外。主持人交付表决后常委会成员不得再就议案发言，但可发表与表决有关的程序意见 -/
+def committeePostVoteAnnouncementSpeechRule (standingCommitteeMember votingAnnounced opinionOnMotion voteProcedureIssue : Bool) : Bool :=
+  standingCommitteeMember && votingAnnounced && opinionOnMotion && !voteProcedureIssue
+
+theorem committeePostVoteAnnouncementSpeechRuleBoundary :
+    committeePostVoteAnnouncementSpeechRule true true true false = true ∧ committeePostVoteAnnouncementSpeechRule true true true true = false := by decide
+
+example : committeePostVoteAnnouncementSpeechRule true true true false = true := by decide
+example : committeePostVoteAnnouncementSpeechRule true true true true = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市人民代表大会常务委员会议事规则».Extra44

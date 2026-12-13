@@ -46,3 +46,27 @@ example : ¬ developmentComplies true true true false := by decide
 example : ¬ developmentComplies true false true true := by decide
 
 end LocalLaw.«北京市».«永定河保护»
+
+
+/- 《北京市永定河保护条例》
+北京市人民代表大会常务委员会 · 索引公布日 2025-11-28，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819ae8b25b019aedbbd0a63cf5
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市永定河保护条例».Extra62
+
+/- 原文
+第六十二条　本市在国家有关部门和海河流域管理机构的统筹指导下，与永定河流域上下游地区在生态环境、自然资源、水文水资源、水土保持、气象、自然灾害等方面加强联合监测和信息共享。
+-/
+
+/- 永定河跨区监测与信息共享。在国家和海河流域机构统筹下与上下游地区开展条列领域联合监测和信息共享 -/
+def yongdingRegionalMonitoringCooperation (nationalAndBasinGuidance upstreamOrDownstreamPartner listedMonitoringField jointMonitoring informationSharing : Bool) : Bool :=
+  nationalAndBasinGuidance && upstreamOrDownstreamPartner && listedMonitoringField && jointMonitoring && informationSharing
+
+theorem yongdingRegionalMonitoringCooperationBoundary :
+    yongdingRegionalMonitoringCooperation true true true true true = true ∧ yongdingRegionalMonitoringCooperation true true true true false = false := by decide
+
+example : yongdingRegionalMonitoringCooperation true true true true true = true := by decide
+example : yongdingRegionalMonitoringCooperation true true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市永定河保护条例».Extra62

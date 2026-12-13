@@ -37,3 +37,28 @@ example : ¬ approvedBudgetMaterialsDisclosedOnTime true true false 21 := by
   decide
 
 end LocalLaw.«天津市».«天津市预算审查监督条例»
+
+
+/- 《天津市预算审查监督条例》
+天津市人民代表大会常务委员会 · 索引公布日 2018-11-21，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5f80d38325c
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市预算审查监督条例».Extra40
+
+/- 原文
+第四十条　本章规定的公开事项，涉及国家秘密的除外。
+附 则
+-/
+
+/- 预算审查章节公开事项的保密例外。本章规定公开事项涉及国家秘密的除外 -/
+def budgetDisclosureSecrecyException (chapterDisclosureMatter stateSecret : Bool) : Bool :=
+  chapterDisclosureMatter && !stateSecret
+
+theorem budgetDisclosureSecrecyExceptionBoundary :
+    budgetDisclosureSecrecyException true false = true ∧ budgetDisclosureSecrecyException true true = false := by decide
+
+example : budgetDisclosureSecrecyException true false = true := by decide
+example : budgetDisclosureSecrecyException true true = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市预算审查监督条例».Extra40

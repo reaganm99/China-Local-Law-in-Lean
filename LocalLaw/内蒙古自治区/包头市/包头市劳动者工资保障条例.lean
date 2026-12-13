@@ -51,3 +51,23 @@ example : hasListedDeductionGround ⟨false, false, true, false, false⟩ = true
 example : hasListedDeductionGround ⟨false, false, false, false, false⟩ = false := by decide
 
 end LocalLaw.«内蒙古自治区».«包头市».«包头市劳动者工资保障条例»
+
+
+/- 《包头市劳动者工资保障条例》
+包头市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127f46947347f
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f46947347f
+-/
+
+namespace LocalLaw.«内蒙古自治区».«包头市».«包头市劳动者工资保障条例».Extra45
+
+/- 原文
+第四十五条　本条例所称社会活动包括：依法参加选举；出席乡（镇）以上党委、人大、政府、政协、人民团体和各党派召开的会议；出庭作证；《中华人民共和国工会法》规定的有关活动。
+-/
+
+/- 全文。社会活动包括依法参选、乡镇以上所列组织会议、出庭作证及工会法有关活动。 -/
+def coveredSocialActivity45 (lawfulElection townshipOrHigherListedMeeting courtWitness tradeUnionLawActivity : Bool) : Bool := lawfulElection || townshipOrHigherListedMeeting || courtWitness || tradeUnionLawActivity
+theorem coveredSocialActivity45Positive : coveredSocialActivity45 false false true false = true := rfl
+example : coveredSocialActivity45 false false true false = true := rfl
+example : coveredSocialActivity45 false false false false = false := rfl
+
+end LocalLaw.«内蒙古自治区».«包头市».«包头市劳动者工资保障条例».Extra45

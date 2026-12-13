@@ -104,3 +104,26 @@ example : assignmentsComplete true true = true := rfl
 example : assignmentsComplete false true = false := rfl
 
 end LocalLaw.«重庆市».«本级».«重庆市单位内部治安保卫工作条例»
+
+
+/- 《重庆市单位内部治安保卫工作条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2025-07-31，施行日 2025-07-31
+https://flk.npc.gov.cn/detail?id=ff808181999a5e270199cd1e8d4d4d43
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市单位内部治安保卫工作条例».Extra10
+
+/- 原文
+第十条　单位要害部门或者部位必须安装防火、防盗、防破坏、防泄密、防治安灾害事故的安全设施或者技术防范装置，并根据需要组织值班护卫。
+-/
+
+/- 重点部门行政安全责任。要害部门配置法定防护并按需组织值班护卫。只核对义务，不建模安防配置技术。 -/
+def keyDepartmentSafetyAdministration (criticalDepartmentOrLocation requiredSafetyFacilityOrDevice guardDutyWhereNecessary : Bool) : Bool :=
+  !(criticalDepartmentOrLocation) || (requiredSafetyFacilityOrDevice && guardDutyWhereNecessary)
+theorem keyDepartmentSafetyAdministrationRequired (requiredSafetyFacilityOrDevice guardDutyWhereNecessary : Bool) :
+    keyDepartmentSafetyAdministration true requiredSafetyFacilityOrDevice guardDutyWhereNecessary = true ↔ requiredSafetyFacilityOrDevice = true ∧ guardDutyWhereNecessary = true := by
+  simp [keyDepartmentSafetyAdministration, Bool.and_eq_true]
+example : keyDepartmentSafetyAdministration true true true = true := by decide
+example : keyDepartmentSafetyAdministration true false true = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市单位内部治安保卫工作条例».Extra10

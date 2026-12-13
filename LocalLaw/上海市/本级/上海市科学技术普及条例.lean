@@ -25,3 +25,23 @@ example : owesPublicScienceDuties true false true false = false := by decide
 example : owesPublicScienceDuties false false false false = false := by decide
 
 end LocalLaw.«上海市».«上海市科学技术普及条例»
+
+
+/- 《上海市科学技术普及条例》
+上海市人民代表大会常务委员会 · 索引公布日 2022-02-18，施行日 2022-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9030183edbc027831bc
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市科学技术普及条例».Extra19
+
+/- 原文
+第十九条　影剧院、体育馆、机场、火车站、公交站点、客运码头、公路长途客运站、城市轨道交通站点等公共场所的经营管理单位，应当根据场所范围内相关人群特点，因地制宜开展科普活动，并重点针对台风、暴雨等自然灾害防御、消防安全、传染病防控、急救等方面开展科普活动。
+-/
+
+/- 一般科普责任。公共场所经营管理单位按使用人群和实际开展科普。 -/
+def publicVenueScienceDuty19 (listedPublicVenueOperator audienceConsidered locallyAdapted outreachProvided : Bool) : Bool := listedPublicVenueOperator && audienceConsidered && locallyAdapted && outreachProvided
+theorem publicVenueScienceDuty19Positive : publicVenueScienceDuty19 true true true true = true := rfl
+example : publicVenueScienceDuty19 true true true true = true := rfl
+example : publicVenueScienceDuty19 true false true true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市科学技术普及条例».Extra19

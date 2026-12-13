@@ -42,3 +42,38 @@ example : meetsInstallationConditions true true = true := rfl
 example : meetsInstallationConditions true false = false := rfl
 
 end LocalLaw.«山西省».«太原市».«太原市道路交通安全管理条例»
+
+
+/- 《太原市道路交通安全管理条例》
+太原市人民代表大会常务委员会 · 索引公布日 2019-04-08，施行日 2019-05-01
+https://flk.npc.gov.cn/detail?id=ff80808172b5f6e301730d8a7a702817
+-/
+
+namespace LocalLaw.«山西省».«太原市».«太原市道路交通安全管理条例».Extra18
+
+/- 原文
+第十八条　机动车驾驶人吸食、注射毒品或者长期服用国家管制的精神药品或者麻醉药品成瘾尚未戒除的，不得驾驶机动车。
+-/
+
+/- 行政禁驾。法定吸食注射毒品或未戒除受管制药品成瘾的机动车驾驶人不得驾驶。 -/
+def motorDrivingRestriction18 (motorVehicleDriver usedIllegalDrugs unresolvedControlledMedicationDependence : Bool) : Bool := motorVehicleDriver && (usedIllegalDrugs || unresolvedControlledMedicationDependence)
+theorem motorDrivingRestriction18Positive : motorDrivingRestriction18 true false true = true := rfl
+example : motorDrivingRestriction18 true false true = true := rfl
+example : motorDrivingRestriction18 true false false = false := rfl
+
+/- 原文
+第二十七条　禁止下列车辆在快速路、高架道路或者上跨式立交桥通行：
+1.  特型机动车、中型和重型专项作业车、轮式专用机械车以及运输危险物品的车辆；
+2.  悬挂教练汽车号牌和试验用临时行驶车号牌的机动车；
+3.  铰接式客车、拖挂施工机具的车辆、专项作业车;
+4.  非机动车；
+（五）根据道路通行管理需要禁止通行的其他车辆。
+-/
+
+/- 全文。快速路高架及上跨立交禁止所列车辆通行。 -/
+def limitedRoadVehicleBan27 (expressRoad elevatedRoad overpass specialVehicle trainingOrTestPlate articulatedOrConstructionTrailer nonMotorized otherDesignated : Bool) : Bool := (expressRoad || elevatedRoad || overpass) && (specialVehicle || trainingOrTestPlate || articulatedOrConstructionTrailer || nonMotorized || otherDesignated)
+theorem limitedRoadVehicleBan27Positive : limitedRoadVehicleBan27 false false true false false false true false = true := rfl
+example : limitedRoadVehicleBan27 false false true false false false true false = true := rfl
+example : limitedRoadVehicleBan27 false false false false false false true false = false := rfl
+
+end LocalLaw.«山西省».«太原市».«太原市道路交通安全管理条例».Extra18

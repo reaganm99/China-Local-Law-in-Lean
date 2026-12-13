@@ -2,7 +2,7 @@
 
 [返回天津市](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **236 件**。其中 220 件合计 **10,162 条**，16 件条数待核。已开始 220 件，含 9750 条规则和 219 条施行日。
+候选 **236 件**。其中 220 件合计 **10,162 条**，16 件条数待核。已开始 220 件，含 9864 条规则和 219 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,69 @@
 ### [中国（天津）自由贸易试验区条例](https://flk.npc.gov.cn/detail?id=ff8081818364da140183cb0c674e6ffe)
 
 索引公布日 2022-09-27，施行日 2022-09-27。
+
+> 第三条　自贸试验区以制度创新为核心，加快政府职能转变，扩大投资领域开放，推动贸易转型升级，深化金融领域开放创新，建立与国际贸易投资规则相衔接的制度框架和监管模式。
+
+[第 3 条 · 自贸区制度建设原则 · 查看 Lean 形式化](中国（天津）自由贸易试验区条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自贸区制度建设原则。制度创新、职能转变、投资金融开放和国际规则衔接相结合 -/
+def freeTradeGovernanceFramework (institutionalInnovation governmentFunctionReform investmentAndFinancialOpening alignedWithInternationalTradeRules : Bool) : Bool :=
+  institutionalInnovation && governmentFunctionReform && investmentAndFinancialOpening && alignedWithInternationalTradeRules
+
+theorem freeTradeGovernanceFrameworkBoundary :
+    freeTradeGovernanceFramework true true true true = true ∧ freeTradeGovernanceFramework true true true false = false := by decide
+
+example : freeTradeGovernanceFramework true true true true = true := by decide
+example : freeTradeGovernanceFramework true true true false = false := by decide
+```
+
+</details>
+
+> 第八条　中国（天津）自由贸易试验区推进工作领导小组，负责领导自贸试验区整体改革工作，研究决定自贸试验区改革的重大事项。
+
+[第 8 条 · 推进领导小组整体改革职权 · 查看 Lean 形式化](中国（天津）自由贸易试验区条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 推进领导小组整体改革职权。领导自贸区整体改革并研究决定改革重大事项 -/
+def freeTradeZoneLeadership (freeTradeZoneLeadingGroup overallReformLeadership majorReformDecision : Bool) : Bool :=
+  freeTradeZoneLeadingGroup && (overallReformLeadership || majorReformDecision)
+
+theorem freeTradeZoneLeadershipBoundary :
+    freeTradeZoneLeadership true true true = true ∧ freeTradeZoneLeadership false true true = false := by decide
+
+example : freeTradeZoneLeadership true true true = true := by decide
+example : freeTradeZoneLeadership false true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　自贸试验区实行国际贸易“单一窗口”管理服务模式，实施贸易数据协同、简化和标准化，拓展符合自贸试验区创新发展的特色业务服务功能，加快推进“单一窗口”功能覆盖海运和贸易全链条，推动运输和通关便利化、一体化，推进“单一窗口”与“一带一路”沿线国家和地区口岸信息互换和服务共享。
+
+[第 24 条 · 国际贸易单一窗口行政服务 · 查看 Lean 形式化](中国（天津）自由贸易试验区条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国际贸易单一窗口行政服务。实施单一窗口，推进贸易数据协同、简化和标准化 -/
+def singleTradeWindowService (freeTradeZone singleTradeWindow coordinatedTradeData simplifiedAndStandardized : Bool) : Bool :=
+  freeTradeZone && singleTradeWindow && coordinatedTradeData && simplifiedAndStandardized
+
+theorem singleTradeWindowServiceBoundary :
+    singleTradeWindowService true true true true = true ∧ singleTradeWindowService true true true false = false := by decide
+
+example : singleTradeWindowService true true true true = true := by decide
+example : singleTradeWindowService true true true false = false := by decide
+```
+
+</details>
 
 > 第二十九条　在自贸试验区内注册的快递物流企业符合规定条件的，经市邮政管理部门批准，可以从事国际快递业务经营。
 > 自贸试验区支持经营国际快递业务的企业通过自营、合资、并购和联盟等方式拓展国际寄递物流网络，增强服务跨境电商能力。
@@ -35,6 +98,29 @@ theorem internationalExpressAfterApproval (approved : Bool) :
 
 example : internationalExpressConditions true true true = true := rfl
 example : internationalExpressConditions true false true = false := rfl
+```
+
+</details>
+
+> 第三十一条　在自贸试验区海关特殊监管区域实施“一线放开”、“二线安全高效管住”的通关监管服务模式。
+> 自贸试验区海关特殊监管区域支持研发、加工、制造、再制造、检测、维修、货物存储、物流分拨、融资租赁、跨境电商、商品展示、国际转口贸易、国际中转、港口作业、期货保税交割等业态发展。
+> 推动自贸试验区与海关特殊监管区域统筹发展，支持将自贸试验区中与海关特殊监管区域相关的改革试点经验，经政策评估后，优先复制到自贸试验区以及自贸试验区外的本市其他综合保税区。
+
+[第 31 条 · 海关特殊监管改革试点推广条件 · 查看 Lean 形式化](中国（天津）自由贸易试验区条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 海关特殊监管改革试点推广条件。与特殊监管区域相关试点通过政策评估后优先在试验区或其他综合保税区复制 -/
+def customsPilotPolicyReplication (reformTrialRelatedToSpecialCustomsArea policyEvaluated freeTradeZoneDestination otherLocalBondedZone : Bool) : Bool :=
+  reformTrialRelatedToSpecialCustomsArea && policyEvaluated && (freeTradeZoneDestination || otherLocalBondedZone)
+
+theorem customsPilotPolicyReplicationBoundary :
+    customsPilotPolicyReplication true true true true = true ∧ customsPilotPolicyReplication true false true true = false := by decide
+
+example : customsPilotPolicyReplication true true true true = true := by decide
+example : customsPilotPolicyReplication true false true true = false := by decide
 ```
 
 </details>
@@ -66,6 +152,48 @@ theorem delegationBlockedByEitherException (listed cityMustManage majorCitywideC
 example : mayDelegateCityPower true false false = true := by decide
 example : mayDelegateCityPower true false true = false := by decide
 example : mayDelegateCityPower false false false = false := by decide
+```
+
+</details>
+
+> 第十二条　在示范区重点发展新一代信息技术、高端装备制造、新能源与新能源汽车、新材料、生物医药等战略性新兴产业，加快发展现代服务业，推动信息技术应用创新、人工智能、大数据、区块链、科技金融、海洋经济等细分产业发展。
+
+[第 12 条 · 示范区产业发展方向 · 查看 Lean 形式化](天津国家自主创新示范区条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 示范区产业发展方向。示范区重点促进条列战略新兴产业及现代服务业 -/
+def innovationZoneIndustryPromotion (withinInnovationZone listedStrategicEmergingIndustry modernServiceIndustry : Bool) : Bool :=
+  withinInnovationZone && (listedStrategicEmergingIndustry || modernServiceIndustry)
+
+theorem innovationZoneIndustryPromotionBoundary :
+    innovationZoneIndustryPromotion true true true = true ∧ innovationZoneIndustryPromotion false true true = false := by decide
+
+example : innovationZoneIndustryPromotion true true true = true := by decide
+example : innovationZoneIndustryPromotion false true true = false := by decide
+```
+
+</details>
+
+> 第十七条　在示范区营造稳定、公平、透明和可预期的营商环境，为企业投资经营提供优质高效的服务、配套完备的设施、共享便捷的资源，平等保护市场主体的合法权益。
+
+[第 17 条 · 营商环境和权益保护 · 查看 Lean 形式化](天津国家自主创新示范区条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 营商环境和权益保护。示范区为经营主体提供优质服务配套和资源并平等保护合法权益 -/
+def innovationZoneEqualBusinessProtection (withinInnovationZone businessEntity investmentServicesAvailable equalProtection : Bool) : Bool :=
+  withinInnovationZone && businessEntity && investmentServicesAvailable && equalProtection
+
+theorem innovationZoneEqualBusinessProtectionBoundary :
+    innovationZoneEqualBusinessProtection true true true true = true ∧ innovationZoneEqualBusinessProtection true true true false = false := by decide
+
+example : innovationZoneEqualBusinessProtection true true true true = true := by decide
+example : innovationZoneEqualBusinessProtection true true true false = false := by decide
 ```
 
 </details>
@@ -135,6 +263,27 @@ example : collectiveApplicant .township false = .townshipOrganization := rfl
 
 </details>
 
+> 第七十八条　本条例实施前依法制作的不动产登记簿、核发的各类不动产权属证书、登记证明继续有效。
+
+[第 78 条 · 旧有登记簿证书和证明的过渡有效 · 查看 Lean 形式化](天津市不动产登记条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 旧有登记簿证书和证明的过渡有效。施行前依法制作核发的登记簿、产权证和登记证明继续有效 -/
+def previousPropertyRecordsValidity (legallyMadeBeforeCommencement propertyRegister titleCertificate registrationProof : Bool) : Bool :=
+  legallyMadeBeforeCommencement && (propertyRegister || titleCertificate || registrationProof)
+
+theorem previousPropertyRecordsValidityBoundary :
+    previousPropertyRecordsValidity true true true true = true ∧ previousPropertyRecordsValidity false true true true = false := by decide
+
+example : previousPropertyRecordsValidity true true true true = true := by decide
+example : previousPropertyRecordsValidity false true true true = false := by decide
+```
+
+</details>
+
 ### [天津市专利促进条例](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199d21b2f4c6224)
 
 索引公布日 2025-09-24，施行日 2025-11-01。
@@ -167,6 +316,72 @@ example : commitmentCheck false true false false false = true := by decide
 ### [天津市中医药条例](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c73d560972242)
 
 索引公布日 2021-09-27，施行日 2021-11-01。
+
+> 第十条　本市健全与北京市、河北省等地区中医药发展合作交流机制，共建中医药传承创新发展平台，推进区域中医药服务、产业、教育、科研等协同发展。
+
+[第 10 条 · 京津冀等地区中医药发展的交流合作 · 查看 Lean 形式化](天津市中医药条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 京津冀等地区中医药发展的交流合作。建立区域合作机制并推动传统医药传承平台及服务产业教育科研协同 -/
+def regionalTraditionalMedicineCooperation (regionalPartner traditionalMedicineCooperation jointPlatform coordinatedSectorDevelopment : Bool) : Bool :=
+  regionalPartner && traditionalMedicineCooperation && jointPlatform && coordinatedSectorDevelopment
+
+theorem regionalTraditionalMedicineCooperationBoundary :
+    regionalTraditionalMedicineCooperation true true true true = true ∧ regionalTraditionalMedicineCooperation true true true false = false := by decide
+
+example : regionalTraditionalMedicineCooperation true true true true = true := by decide
+example : regionalTraditionalMedicineCooperation true true true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　本市鼓励医疗机构根据临床用药需要依法配制和使用中药制剂，支持以中药制剂为基础研制中药新药。
+> 市药监部门应当优化中药制剂注册和备案管理，促进中药制剂研发和合理使用。医疗机构配制的中药制剂品种，应当依法取得制剂批准文号。仅应用传统工艺配制的中药制剂品种，向市药监部门备案后即可配制，不需要取得制剂批准文号。
+> 医疗机构委托配制中药制剂的，应当委托取得药品生产许可证并通过药品生产质量管理规范符合性检查的药品生产企业，或者取得医疗机构制剂许可证的其他医疗机构。委托配制中药制剂，应当向市药监部门备案。
+
+[第 27 条 · 中药制剂的行政准入和委托备案 · 查看 Lean 形式化](天津市中医药条例.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中药制剂的行政准入和委托备案。原则依法获得批准，法定例外履行备案；委托须符合法定资质并向市药监部门备案 -/
+def traditionalPreparationAdministrativeFiling (medicalInstitution nonEntrusted approvalNumber traditionalProcessException filedWithMunicipalRegulator entrusted qualifiedProvider : Bool) : Bool :=
+  medicalInstitution && ((nonEntrusted && (approvalNumber || (traditionalProcessException && filedWithMunicipalRegulator))) || (entrusted && qualifiedProvider && filedWithMunicipalRegulator))
+
+theorem traditionalPreparationAdministrativeFilingBoundary :
+    traditionalPreparationAdministrativeFiling true true true true true true true = true ∧ traditionalPreparationAdministrativeFiling false true true true true true true = false := by decide
+
+example : traditionalPreparationAdministrativeFiling true true true true true true true = true := by decide
+example : traditionalPreparationAdministrativeFiling false true true true true true true = false := by decide
+```
+
+</details>
+
+> 第四十条　本市鼓励科研机构、高等学校、医疗机构等运用现代科学技术和传统中医药研究方法，加强对中医药文献、中医药专家的学术思想和诊疗经验以及民间中医药技术方法的整理、研究和利用。
+> 本市支持企业基于经典名方、名中医经验方、医疗机构中药制剂的新药研发，运用新技术、新工艺、新剂型改进已上市中药品种，开展中医医疗器械和中药制药设备研发。
+
+[第 40 条 · 中医药文献和经验研究的鼓励 · 查看 Lean 形式化](天津市中医药条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中医药文献和经验研究的鼓励。鼓励条列科研高校医疗机构对文献理论经验及民间传统资料整理研究利用 -/
+def traditionalMedicineArchivalResearch (researchUniversityOrMedicalInstitution historicalLiterature expertExperience folkTraditionArchive organizes studies uses : Bool) : Bool :=
+  researchUniversityOrMedicalInstitution && (historicalLiterature || expertExperience || folkTraditionArchive) && (organizes || studies || uses)
+
+theorem traditionalMedicineArchivalResearchBoundary :
+    traditionalMedicineArchivalResearch true true true true true true true = true ∧ traditionalMedicineArchivalResearch false true true true true true true = false := by decide
+
+example : traditionalMedicineArchivalResearch true true true true true true true = true := by decide
+example : traditionalMedicineArchivalResearch false true true true true true true = false := by decide
+```
+
+</details>
 
 > 第五十二条　开展下列与中医药有关的评审、评估、鉴定活动时，应当成立中医药评审、评估、鉴定的专门组织，或者有中医药专家参与：
 > （一）纳入基本医疗保险药品和诊疗项目目录的中药药品、中医诊疗技术评选；
@@ -235,6 +450,26 @@ example : ¬ treePlantingAgeEligible 55 false true := by
 
 </details>
 
+> 第二十条　义务栽植的树木、花草，由所有权人或者管护责任人负责养护管理。
+
+[第 20 条 · 义务栽植的后续管护 · 查看 Lean 形式化](天津市义务植树条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 义务栽植的后续管护。义务栽植的树木花草由所有权人或管护责任人养护 -/
+def voluntaryPlantingCareDuty (statutoryPlanting owner steward : Bool) : Bool :=
+  statutoryPlanting && (owner || steward)
+
+theorem plantedTreeMaintenanceBoundary : voluntaryPlantingCareDuty true false true = true := by decide
+
+example : voluntaryPlantingCareDuty true true false = true := by decide
+example : voluntaryPlantingCareDuty true false false = false := by decide
+```
+
+</details>
+
 > 第二十四条　不完成下达的义务植树任务，又拒不缴纳绿化费的单位，由义务植树主管部门处以应缴绿化费数额三倍以下罚款。
 
 [第 24 条 · 单位未完成义务植树任务且拒缴绿化费的罚款上限 · 查看 Lean 形式化](天津市义务植树条例.lean#L33)
@@ -260,6 +495,26 @@ example : plantingFineWithinArticle false true 100 300 := by
 example : ¬ plantingFineWithinArticle false false 100 200 := by
   unfold plantingFineWithinArticle
   decide
+```
+
+</details>
+
+> 第二十六条　不按期缴纳绿化费的，从逾期之日起，按日加收千分之二的滞纳金。
+
+[第 26 条 · 逾期日滞纳金 · 查看 Lean 形式化](天津市义务植树条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 逾期日滞纳金。逾期后按日加收本金千分之二，模型表示未作货币舍入的千分量 -/
+def lateGreeningChargeMilli (unpaidPrincipal overdueDays : Nat) : Nat :=
+  2 * unpaidPrincipal * overdueDays
+
+theorem greeningFeeLateChargeBoundary : lateGreeningChargeMilli 1000 1 = 2000 ∧ lateGreeningChargeMilli 1000 0 = 0 := by decide
+
+example : lateGreeningChargeMilli 550 2 = 2200 := by decide
+example : lateGreeningChargeMilli 550 2 ≠ 1100 := by decide
 ```
 
 </details>
@@ -328,6 +583,27 @@ example : ¬ presidiumCompositionComplies 5 true := by
 
 索引公布日 2021-09-27，施行日 2021-11-01。
 
+> 第二十六条　支持引进国内外现代农业领域科技顶尖人才、专家，鼓励涉农科研院所、涉农企业引进育种、农药、肥料、兽药、兽用生物制品及疫苗等方面专业人才。
+
+[第 26 条 · 现代农业高端专家及专业人才鼓励政策 · 查看 Lean 形式化](天津市乡村振兴促进条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 现代农业高端专家及专业人才鼓励政策。支持引进现代农业专家，鼓励涉农科研院所企业引进专业人才 -/
+def ruralAgriculturalTalentRecruitment (modernAgriculturalTalent topExpert professionalSpecialist agricultureResearchOrBusiness : Bool) : Bool :=
+  modernAgriculturalTalent && (topExpert || (professionalSpecialist && agricultureResearchOrBusiness))
+
+theorem ruralAgriculturalTalentRecruitmentBoundary :
+    ruralAgriculturalTalentRecruitment true true true true = true ∧ ruralAgriculturalTalentRecruitment false true true true = false := by decide
+
+example : ruralAgriculturalTalentRecruitment true true true true = true := by decide
+example : ruralAgriculturalTalentRecruitment false true true true = false := by decide
+```
+
+</details>
+
 > 第三十八条　市和区人民政府应当统筹城乡环境治理。禁止违法将污染环境、破坏生态的产业、企业向农村转移。禁止违法将城镇垃圾、工业固体废物、未经达标处理的城镇污水等向农业农村转移。禁止向农用地排放重金属或者其他有毒有害物质含量超标的污水、污泥以及可能造成土壤污染的清淤底泥、尾矿、矿渣等；禁止将有毒有害废物用作肥料或者用于造田和土地复垦。
 
 [第 38 条 · 向农用地排放超标污水、污泥的禁止规定 · 查看 Lean 形式化](天津市乡村振兴促进条例.lean#L11)
@@ -371,6 +647,50 @@ example : ¬ article38DischargeForbidden true .sludge false false := by
 
 索引公布日 2012-12-24，施行日 2013-03-01。
 
+> 第八条　市人体器官捐献委员会负责人体器官捐献的组织协调和推动工作。
+> 市卫生行政管理部门负责人体器官捐献的监督管理工作。
+> 市红十字会负责人体器官捐献的宣传动员、捐献登记、捐献见证、捐献颁证、人道救助、缅怀纪念等工作。
+
+[第 8 条 · 捐献行政职责分配 · 查看 Lean 形式化](天津市人体器官捐献条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 捐献行政职责分配。委员会组织协调、卫生主管监督、红十字会办理登记等行政服务 -/
+def organDonationAdministrativeAllocation (donationCommittee organizationCoordination healthAuthority supervision municipalRedCross registrationOrService : Bool) : Bool :=
+  (donationCommittee && organizationCoordination) || (healthAuthority && supervision) || (municipalRedCross && registrationOrService)
+
+theorem organDonationAdministrativeAllocationBoundary :
+    organDonationAdministrativeAllocation true true true true true true = true ∧ organDonationAdministrativeAllocation true false true false true false = false := by decide
+
+example : organDonationAdministrativeAllocation true true true true true true = true := by decide
+example : organDonationAdministrativeAllocation true false true false true false = false := by decide
+```
+
+</details>
+
+> 第十条　人体器官捐献协调员负责人体器官捐献的知识普及、宣传咨询、信息报送，与具有捐献意愿的人员及其亲属沟通交流，参与人体器官捐献者的缅怀纪念活动。
+
+[第 10 条 · 人体器官捐献协调员职责 · 查看 Lean 形式化](天津市人体器官捐献条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人体器官捐献协调员职责。承担宣传咨询信息报送、同意愿人及其家属沟通、参与纪念 -/
+def organDonationCoordinatorAdministration (donationCoordinator educationConsultation informationReporting donorFamilyCommunication commemorativeActivity : Bool) : Bool :=
+  donationCoordinator && (educationConsultation || informationReporting || donorFamilyCommunication || commemorativeActivity)
+
+theorem organDonationCoordinatorAdministrationBoundary :
+    organDonationCoordinatorAdministration true true true true true = true ∧ organDonationCoordinatorAdministration false true true true true = false := by decide
+
+example : organDonationCoordinatorAdministration true true true true true = true := by decide
+example : organDonationCoordinatorAdministration false true true true true = false := by decide
+```
+
+</details>
+
 > 第十二条　市红十字会及其委托的区县红十字会是人体器官捐献的登记机构。
 > 人体器官捐献登记机构应当将其联系地址、联系方式等信息向社会公布。
 
@@ -400,6 +720,27 @@ theorem registrationOfficeWithoutDelegation (office : RedCrossOffice) :
 example : isRegistrationOffice .districtOrCounty true = true := rfl
 example : isRegistrationOffice .districtOrCounty false = false := rfl
 example : isRegistrationOffice .other true = false := rfl
+```
+
+</details>
+
+> 第十八条　捐献意愿表达人和捐献者的捐献意愿、捐献行为、人格尊严受法律保护和社会尊重。
+
+[第 18 条 · 捐献意愿和人格受保护 · 查看 Lean 形式化](天津市人体器官捐献条例.lean#L77)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 捐献意愿和人格受保护。捐献者和意愿表示人的意愿行为人格尊严均受保护 -/
+def organDonorRightsProtection (donor expressesDonationIntent donationIntent donationConduct dignity : Bool) : Bool :=
+  (donor || expressesDonationIntent) && (donationIntent || donationConduct || dignity)
+
+theorem organDonorRightsProtectionBoundary :
+    organDonorRightsProtection true true true true true = true ∧ organDonorRightsProtection false false true true true = false := by decide
+
+example : organDonorRightsProtection true true true true true = true := by decide
+example : organDonorRightsProtection false false true true true = false := by decide
 ```
 
 </details>
@@ -453,6 +794,27 @@ theorem onlyChildReceivesTenMoreCareDays :
 example : annualCareLeave 70 true false = 10 := by decide
 example : annualCareLeave 59 true true = 0 := by decide
 example : annualCareLeave 70 false true = 0 := by decide
+```
+
+</details>
+
+> 第四十条　本条例所称的城镇居民、农村居民，依照居民户口登记簿确定。
+
+[第 40 条 · 城乡居民认定依据 · 查看 Lean 形式化](天津市人口与计划生育条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城乡居民认定依据。城镇或农村居民依居民户口登记簿判定 -/
+def householdRegisterResidentClassification (populationPlanningProvision classifiesUrbanResident classifiesRuralResident basedOnHouseholdRegister : Bool) : Bool :=
+  populationPlanningProvision && (classifiesUrbanResident || classifiesRuralResident) && basedOnHouseholdRegister
+
+theorem householdRegisterResidentClassificationBoundary :
+    householdRegisterResidentClassification true true true true = true ∧ householdRegisterResidentClassification true true true false = false := by decide
+
+example : householdRegisterResidentClassification true true true true = true := by decide
+example : householdRegisterResidentClassification true true true false = false := by decide
 ```
 
 </details>
@@ -523,6 +885,27 @@ example : mustProvideFreeArchiveService true false true true = false := by decid
 ### [天津市人民代表大会代表建议、批评和意见工作条例](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e6d1acd)
 
 索引公布日 2022-12-01，施行日 2022-12-01。
+
+> 第五条　代表要围绕改革发展稳定大局和人民群众普遍关注的问题，积极提出建议、批评和意见。
+
+[第 5 条 · 代表建议批评意见的着眼点 · 查看 Lean 形式化](天津市人民代表大会代表建议、批评和意见工作条例.lean#L72)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表建议批评意见的着眼点。代表围绕改革发展稳定和群众普遍关注问题积极建言 -/
+def deputyProposalSubjectMatter (peopleCongressDeputy reformDevelopmentStability publicConcern proposal criticism opinion : Bool) : Bool :=
+  peopleCongressDeputy && (reformDevelopmentStability || publicConcern) && (proposal || criticism || opinion)
+
+theorem deputyProposalSubjectMatterBoundary :
+    deputyProposalSubjectMatter true true true true true true = true ∧ deputyProposalSubjectMatter false true true true true true = false := by decide
+
+example : deputyProposalSubjectMatter true true true true true true = true := by decide
+example : deputyProposalSubjectMatter false true true true true true = false := by decide
+```
+
+</details>
 
 > 第十条　下列事项不作为代表建议、批评和意见：
 > （一）不属于本市有关机关、组织职责范围的；
@@ -618,6 +1001,28 @@ example : article22EnoughVotes 41 21 := by
 example : ¬ article22EnoughVotes 40 20 := by
   unfold article22EnoughVotes
   decide
+```
+
+</details>
+
+> 第二十四条　市人大常委会对已通过任命职务的人员颁发任命书，但专门委员会、代表资格审查委员会、特定问题调查委员会的人员，决定任命的副市长和代理职务除外。
+> 任命书由市人大常委会主任签署。
+
+[第 24 条 · 任命书颁发的主体及例外 · 查看 Lean 形式化](天津市人民代表大会常务委员会人事任免办法.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 任命书颁发的主体及例外。市人大常委会向已通过任命者颁发主任签署任命书，所列委员会人员和决定任命副市长代理除外 -/
+def appointmentCertificateIssuance (approvedAppointment municipalStandingCommittee committeeMemberException decidedDeputyMayorOrActingRole signedByCommitteeDirector : Bool) : Bool :=
+  approvedAppointment && municipalStandingCommittee && !committeeMemberException && !decidedDeputyMayorOrActingRole && signedByCommitteeDirector
+
+theorem appointmentCertificateIssuanceBoundary :
+    appointmentCertificateIssuance true true false false true = true ∧ appointmentCertificateIssuance true true true false true = false := by decide
+
+example : appointmentCertificateIssuance true true false false true = true := by decide
+example : appointmentCertificateIssuance true true true false true = false := by decide
 ```
 
 </details>
@@ -829,6 +1234,27 @@ example : ¬ presidiumRule 100 11 11 := by unfold presidiumRule; decide
 
 </details>
 
+> 第七十三条　市人民代表大会通过的地方性法规，以市人民代表大会公告予以公布。
+
+[第 73 条 · 市人大地方性法规的公布方式 · 查看 Lean 形式化](天津市人民代表大会议事规则.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人大地方性法规的公布方式。市人大通过的地方性法规由大会公告公布 -/
+def peopleCongressPromulgationForm (localRegulation adoptedByMunicipalPeopleCongress congressAnnouncement : Bool) : Bool :=
+  localRegulation && adoptedByMunicipalPeopleCongress && congressAnnouncement
+
+theorem peopleCongressPromulgationFormBoundary :
+    peopleCongressPromulgationForm true true true = true ∧ peopleCongressPromulgationForm true true false = false := by decide
+
+example : peopleCongressPromulgationForm true true true = true := by decide
+example : peopleCongressPromulgationForm true true false = false := by decide
+```
+
+</details>
+
 ### [天津市企业工资集体协商条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c415c804fa)
 
 索引公布日 2010-07-22。
@@ -858,6 +1284,27 @@ example : firstWageNegotiationChair true true true false true = false := by deci
 
 索引公布日 2010-09-25，施行日 2010-09-25。
 
+> 第八条　集体企业职工，通过职工大会或者职工代表大会行使城镇集体所有制企业条例和乡村集体所有制企业条例规定的民主管理权利。
+
+[第 8 条 · 集体企业职工民主管理渠道 · 查看 Lean 形式化](天津市企业职工民主管理条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集体企业职工民主管理渠道。职工通过职工大会或职工代表大会行使民主管理权 -/
+def collectiveEnterpriseWorkerParticipation (collectiveEnterpriseEmployee employeesMeeting employeesRepresentativeCongress : Bool) : Bool :=
+  collectiveEnterpriseEmployee && (employeesMeeting || employeesRepresentativeCongress)
+
+theorem collectiveEnterpriseWorkerParticipationBoundary :
+    collectiveEnterpriseWorkerParticipation true true true = true ∧ collectiveEnterpriseWorkerParticipation false true true = false := by decide
+
+example : collectiveEnterpriseWorkerParticipation true true true = true := by decide
+example : collectiveEnterpriseWorkerParticipation false true true = false := by decide
+```
+
+</details>
+
 > 第十一条　职工民主管理会议一般每半年召开一次。三分之一以上职工或者企业工会提议，经与企业协商，可以临时召开职工民主管理会议；企业也可以提议临时召开职工民主管理会议。
 
 [第 11 条 · 职工或企业工会提议的临时会议 · 查看 Lean 形式化](天津市企业职工民主管理条例.lean#L11)
@@ -879,6 +1326,27 @@ theorem noTemporaryMeetingWithoutConsultation (employees proposing : Nat)
 example : temporaryMeetingByWorkersOrUnion 30 10 false true = true := by decide
 example : temporaryMeetingByWorkersOrUnion 30 9 false true = false := by decide
 example : temporaryMeetingByWorkersOrUnion 30 0 true true = true := by decide
+```
+
+</details>
+
+> 第十五条　有限责任公司、股份有限公司的董事会、监事会中的职工代表（以下称为职工董事、职工监事），代表职工参与企业民主管理。
+
+[第 15 条 · 公司职工董事监事的代表职责 · 查看 Lean 形式化](天津市企业职工民主管理条例.lean#L84)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公司职工董事监事的代表职责。有限责任公司股份公司中职工董事监事代表职工参与企业民主管理 -/
+def employeeDirectorSupervisorRepresentation (limitedLiabilityCompany jointStockCompany employeeDirector employeeSupervisor workerRepresentation : Bool) : Bool :=
+  (limitedLiabilityCompany || jointStockCompany) && (employeeDirector || employeeSupervisor) && workerRepresentation
+
+theorem employeeDirectorSupervisorRepresentationBoundary :
+    employeeDirectorSupervisorRepresentation true true true true true = true ∧ employeeDirectorSupervisorRepresentation true true true true false = false := by decide
+
+example : employeeDirectorSupervisorRepresentation true true true true true = true := by decide
+example : employeeDirectorSupervisorRepresentation true true true true false = false := by decide
 ```
 
 </details>
@@ -979,6 +1447,26 @@ example : reformProtectionApplies true false true true true false true = false :
 ### [天津市住房公积金管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d6d4b43d2)
 
 索引公布日 2017-06-02，施行日 2017-10-01。
+
+> 第二十三条　本市住房公积金的结算年度、住房公积金缴存比例以及缴存基数的调整年度为当年的7月1日至下一年的6月30日。
+
+[第 23 条 · 公积金结算及调整年度 · 查看 Lean 形式化](天津市住房公积金管理条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公积金结算及调整年度。每年七月一日至次年六月三十日为一年度，以有效月日编码决定归属 -/
+def housingFundAccountingYear (calendarYear monthDay : Nat) : Nat :=
+  if 701 ≤ monthDay then calendarYear else calendarYear - 1
+
+theorem housingFundYearCutoverBoundary : housingFundAccountingYear 2026 630 = 2025 ∧ housingFundAccountingYear 2026 701 = 2026 := by decide
+
+example : housingFundAccountingYear 2027 101 = 2026 := by decide
+example : housingFundAccountingYear 2027 101 ≠ 2027 := by decide
+```
+
+</details>
 
 > 第二十九条　职工申请提取住房公积金账户内的存储余额的，应当按照规定提供相关证明文件。市住房公积金管理中心应当自受理申请之日起三日内作出是否准予提取的决定，并通知申请人。
 > 住房公积金使用
@@ -1166,6 +1654,50 @@ example : governmentDataPurposeLimitation true true false = false := by decide
 
 索引公布日 2024-07-30，施行日 2024-07-30。
 
+> 第十三条　本市支持企业、高等学校、科研院所以及实验室、创新中心、新型研究开发机构等各类创新主体在天开高教科创园开展创新活动，推动在基础研究和关键核心技术领域取得原创性、颠覆性创新成果。
+
+[第 13 条 · 天开园创新扶持主体及范围 · 查看 Lean 形式化](天津市促进天开高教科创园发展条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 天开园创新扶持主体及范围。支持所列企事业院校科研主体在园区开展创新活动 -/
+def tiankaiInnovationSupportEligibility (tiankaiInnovationPark enterprise university researchEntity innovationActivity : Bool) : Bool :=
+  tiankaiInnovationPark && (enterprise || university || researchEntity) && innovationActivity
+
+theorem tiankaiInnovationSupportEligibilityBoundary :
+    tiankaiInnovationSupportEligibility true true true true true = true ∧ tiankaiInnovationSupportEligibility true true true true false = false := by decide
+
+example : tiankaiInnovationSupportEligibility true true true true true = true := by decide
+example : tiankaiInnovationSupportEligibility true true true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　市人民政府及有关部门支持企业、高等学校、科研院所在天开高教科创园建设全国重点实验室、海河实验室和市级重点实验室等各类实验室，开展战略性、前瞻性、系统性基础研究和关键共性技术攻关，推动学科理论与前沿技术突破创新。
+> 市人民政府支持天开高教科创园创新主体通过合作研发等方式积极参与国家实验室工作。
+> 市科学技术部门推动天开实验室创新发展联盟建设，建立优势互补、要素互通、联合协作、共促发展的交流合作平台，赋能天开高教科创园发展，推动重大成果产出和落地转化。
+
+[第 18 条 · 实验室联盟和科研支持 · 查看 Lean 形式化](天津市促进天开高教科创园发展条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实验室联盟和科研支持。市政府及有关部门支持园区实验室建设科研协作，市科技部门推动联盟平台 -/
+def tiankaiResearchPlatformSupport (governmentOrScienceAuthority tiankaiInnovationPark laboratoryDevelopment collaborativeResearch laboratoryAlliance : Bool) : Bool :=
+  governmentOrScienceAuthority && tiankaiInnovationPark && (laboratoryDevelopment || collaborativeResearch || laboratoryAlliance)
+
+theorem tiankaiResearchPlatformSupportBoundary :
+    tiankaiResearchPlatformSupport true true true true true = true ∧ tiankaiResearchPlatformSupport true false true true true = false := by decide
+
+example : tiankaiResearchPlatformSupport true true true true true = true := by decide
+example : tiankaiResearchPlatformSupport true false true true true = false := by decide
+```
+
+</details>
+
 > 第二十六条　鼓励高等学校、科研院所将财政资金支持形成、超过三年无正当理由未实施的专利，依据国家规定在信息平台发布，支持向天开高教科创园等开放许可。
 > 鼓励高等学校、科研院所将专利进行阶段性免费许可，探索先试用、后付费等方式，面向天开高教科创园企业转化，促进存量专利加快转化。
 
@@ -1325,6 +1857,27 @@ example : annualReportForwarded true true false = false := rfl
 
 索引公布日 2018-11-21，施行日 2019-01-01。
 
+> 第二十九条　加强军民共建精神文明，广泛开展拥军优属、拥政爱民活动，巩固发展军政军民团结。
+
+[第 29 条 · 军民共建精神文明政策 · 查看 Lean 形式化](天津市促进精神文明建设条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 军民共建精神文明政策。加强双方精神文明共建及军人优属等社会活动 -/
+def civilMilitaryPublicCultureCooperation (civilMilitaryCooperation publicCivicDevelopment communitySupportProgram : Bool) : Bool :=
+  civilMilitaryCooperation && publicCivicDevelopment && communitySupportProgram
+
+theorem civilMilitaryPublicCultureCooperationBoundary :
+    civilMilitaryPublicCultureCooperation true true true = true ∧ civilMilitaryPublicCultureCooperation true true false = false := by decide
+
+example : civilMilitaryPublicCultureCooperation true true true = true := by decide
+example : civilMilitaryPublicCultureCooperation true true false = false := by decide
+```
+
+</details>
+
 > 第四十七条　获得国家或者市级精神文明表彰的人员，市、区人民政府应当将其纳入政府公共就业服务范围，对符合就业困难条件的优先纳入就业援助。
 > 鼓励用人单位在招聘招录时，同等条件下优先聘用录用获得精神文明表彰的人员。申请在本市落户的予以加分奖励。
 
@@ -1483,6 +2036,28 @@ def article7Rule : String → Bool
 theorem article7Boundary : article7Rule "其他未列事项" = false := by decide
 example : article7Rule "个体经营车辆所有人" = true := by decide
 example : article7Rule "其他未列事项" ≠ true := by decide
+```
+
+</details>
+
+> 第九条　客运出租汽车应当安装符合标准的报警、隔离等技术安全防范装置。
+> 技术安全防范装置应当完好有效。
+
+[第 9 条 · 客运出租汽车的安全合规职责 · 查看 Lean 形式化](天津市公共交通治安管理条例.lean#L111)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 客运出租汽车的安全合规职责。客运出租汽车按规定设置合规安全设备并保证状态有效 -/
+def taxiSecurityComplianceDuty (passengerTaxi meetsStatutoryEquipmentStandard safetyEquipmentEffective : Bool) : Bool :=
+  passengerTaxi && meetsStatutoryEquipmentStandard && safetyEquipmentEffective
+
+theorem taxiSecurityComplianceDutyBoundary :
+    taxiSecurityComplianceDuty true true true = true ∧ taxiSecurityComplianceDuty true true false = false := by decide
+
+example : taxiSecurityComplianceDuty true true true = true := by decide
+example : taxiSecurityComplianceDuty true true false = false := by decide
 ```
 
 </details>
@@ -1961,6 +2536,27 @@ example : article15Rule false true true ≠ true := by decide
 
 </details>
 
+> 第十六条　根据工作需要，警务辅助人员可以配备必要的执勤及安全防护装备，但不得配备或者使用武器、警械。
+
+[第 16 条 · 警务辅助人员配备使用的禁止类别 · 查看 Lean 形式化](天津市公安机关警务辅助人员管理条例.lean#L207)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 警务辅助人员配备使用的禁止类别。辅助人员按工作需要配备防护用品，但不得配备或使用法定禁止装备 -/
+def policeAssistantStatutoryProhibition (policeAuxiliary equips uses statutorilyProhibitedEquipment : Bool) : Bool :=
+  policeAuxiliary && (equips || uses) && statutorilyProhibitedEquipment
+
+theorem policeAssistantStatutoryProhibitionBoundary :
+    policeAssistantStatutoryProhibition true true true true = true ∧ policeAssistantStatutoryProhibition true true true false = false := by decide
+
+example : policeAssistantStatutoryProhibition true true true true = true := by decide
+example : policeAssistantStatutoryProhibition true true true false = false := by decide
+```
+
+</details>
+
 > 第十八条　警务辅助人员履行职责应当接受社会监督。
 > 单位和个人可以向公安机关举报和投诉警务辅助人员履行职责中涉嫌违法违纪的行为，受理举报和投诉的机关应当及时查处，并按照有关规定将查处结果告知举报人、投诉人。
 
@@ -2188,6 +2784,27 @@ example : eligibleForFirstYearHalfFee false true true 1 = false := by decide
 
 </details>
 
+> 第十六条　养犬缴纳的费用集中上缴国库，纳入财政预算管理。养犬管理工作以及服务需要支出的费用，由政府财政预算列支。
+
+[第 16 条 · 养犬费用上缴及支出预算 · 查看 Lean 形式化](天津市养犬管理条例.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养犬费用上缴及支出预算。缴费集中上缴国库并纳财政预算，管理支出由财政预算列支 -/
+def dogFeesFiscalBudget (dogManagementFee paidToTreasury includedInFiscalBudget dogServiceExpense fundedFromFiscalBudget : Bool) : Bool :=
+  (dogManagementFee && paidToTreasury && includedInFiscalBudget) || (dogServiceExpense && fundedFromFiscalBudget)
+
+theorem dogFeesFiscalBudgetBoundary :
+    dogFeesFiscalBudget true true true true true = true ∧ dogFeesFiscalBudget true true false true false = false := by decide
+
+example : dogFeesFiscalBudget true true true true true = true := by decide
+example : dogFeesFiscalBudget true true false true false = false := by decide
+```
+
+</details>
+
 > 第十九条　养犬人必须遵守下列规定：
 > （一）携犬出户时携带养犬登记证，由成年人用束犬链牵领，并应当避让他人，特别是避让老年人、残疾人、孕妇和儿童；因检疫、诊疗等特殊情况携犬出户时，将犬装在犬笼内，不得牵领。
 > （二）携犬乘坐电梯的，应当避开乘坐电梯的高峰时间，并为犬戴嘴套或者将犬装入犬笼、犬袋。居民委员会、村民委员会、业主委员会可以根据实际情况确定禁止携犬进入电梯的时间。
@@ -2222,6 +2839,73 @@ example : compliesWithDogElevatorRule false false false false false = false := b
 
 </details>
 
+> 第二十二条　所养犬伤害他人的，养犬人应当立即将被伤害人送至医疗卫生机构诊治并先行垫付医疗费，将伤人犬及时送交公安机关设立的犬类留检所，由畜牧部门进行检疫，医疗和检疫所需费用由相关责任人承担。
+
+[第 22 条 · 犬伤先行垫付及责任费用 · 查看 Lean 形式化](天津市养犬管理条例.lean#L114)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 犬伤先行垫付及责任费用。养犬人应送受害人诊治并先垫付，医疗检疫费用由责任人负担 -/
+def dogInjuryInitialMedicalCost (dogInjuredAnother keeperInitialMedicalAdvance responsibleParty listedMedicalOrQuarantineExpense : Bool) : Bool :=
+  dogInjuredAnother && (keeperInitialMedicalAdvance || (responsibleParty && listedMedicalOrQuarantineExpense))
+
+theorem dogInjuryInitialMedicalCostBoundary :
+    dogInjuryInitialMedicalCost true true true true = true ∧ dogInjuryInitialMedicalCost false true true true = false := by decide
+
+example : dogInjuryInitialMedicalCost true true true true = true := by decide
+example : dogInjuryInitialMedicalCost false true true true = false := by decide
+```
+
+</details>
+
+### [天津市养老服务促进条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7cbadb628c)
+
+索引公布日 2020-12-01，施行日 2021-01-01。
+
+> 第四十五条　养老服务机构用电、用水、用气、用热，按照居民生活类价格执行。
+
+[第 45 条 · 养老机构适用居民生活价格 · 查看 Lean 形式化](天津市养老服务促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养老机构适用居民生活价格。养老服务机构水电气热按居民生活类价格 -/
+def elderCareUtilityPriceClassification (elderCareInstitution electricity water gas heat : Bool) : Bool :=
+  elderCareInstitution && (electricity || water || gas || heat)
+
+theorem elderCareUtilityPriceClassificationBoundary :
+    elderCareUtilityPriceClassification true true true true true = true ∧ elderCareUtilityPriceClassification false true true true true = false := by decide
+
+example : elderCareUtilityPriceClassification true true true true true = true := by decide
+example : elderCareUtilityPriceClassification false true true true true = false := by decide
+```
+
+</details>
+
+> 第四十九条　经济困难需要生活照料的老年人，由本人或者其家属申请，经民政部门组织评估并审核后给予居家养老服务补贴、护理补贴。
+
+[第 49 条 · 居家和护理补贴的评估资格 · 查看 Lean 形式化](天津市养老服务促进条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居家和护理补贴的评估资格。经济困难且需照料老人由本人或家属申请，经民政部门评估审核可获补贴 -/
+def elderHomeCareSubsidyEligibility (elderlyApplicant financialHardship needsCare selfApplied familyApplied civilAffairsAssessmentAndApproval : Bool) : Bool :=
+  elderlyApplicant && financialHardship && needsCare && (selfApplied || familyApplied) && civilAffairsAssessmentAndApproval
+
+theorem elderHomeCareSubsidyEligibilityBoundary :
+    elderHomeCareSubsidyEligibility true true true true true true = true ∧ elderHomeCareSubsidyEligibility true true true true true false = false := by decide
+
+example : elderHomeCareSubsidyEligibility true true true true true true = true := by decide
+example : elderHomeCareSubsidyEligibility true true true true true false = false := by decide
+```
+
+</details>
+
 ### [天津市农村集体资产管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a9fe1a2f09)
 
 索引公布日 2010-09-25，施行日 2010-09-25。
@@ -2250,6 +2934,27 @@ example : villageAssetOversightElection true true true false = false := by decid
 ### [天津市农民专业合作社促进条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c407a404ee)
 
 索引公布日 2014-07-25。
+
+> 第二条　农民专业合作社是以农村家庭承包经营为基础，以农民为主体，以服务成员为宗旨，以市场为导向，由社员自愿联合成为民主管理、利益共享、风险共担的互助性经济组织。
+
+[第 2 条 · 合作社法定组织性质 · 查看 Lean 形式化](天津市农民专业合作社促进条例.lean#L73)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 合作社法定组织性质。以家庭承包为基础、农民为主体、自愿联合、民主管理、服务成员及共享共担 -/
+def farmersCooperativeLegalNature (familyContractingBasis farmerMembersPrimary voluntaryMembership democraticManagement memberServices sharesBenefitsAndRisks : Bool) : Bool :=
+  familyContractingBasis && farmerMembersPrimary && voluntaryMembership && democraticManagement && memberServices && sharesBenefitsAndRisks
+
+theorem farmersCooperativeLegalNatureBoundary :
+    farmersCooperativeLegalNature true true true true true true = true ∧ farmersCooperativeLegalNature true true true true true false = false := by decide
+
+example : farmersCooperativeLegalNature true true true true true true = true := by decide
+example : farmersCooperativeLegalNature true true true true true false = false := by decide
+```
+
+</details>
 
 > 第九条　在本市承租土地、水面等从事农业生产的本市非农业户籍人员、非本市户籍人员，凭本人身份证和土地承包经营权证、承租合同或者村民委员会出具的承租证明，可以申请加入、设立农民专业合作社，并计入农民成员比例。
 
@@ -2313,6 +3018,32 @@ example : meetsTransactionReturnMinimum 100 60 := by
 example : ¬ meetsTransactionReturnMinimum 100 59 := by
   unfold meetsTransactionReturnMinimum
   decide
+```
+
+</details>
+
+> 第二十七条　农民专业合作社销售成员生产和初加工农产品、销售非本社成员同类农产品不超过本社成员自产农产品总额部分，视同农户自产自销。
+
+[第 27 条 · 成员及非成员农产品视同自产自销的范围 · 查看 Lean 形式化](天津市农民专业合作社促进条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 成员及非成员农产品视同自产自销的范围。成员生产和初加工农产品视同自产自销；非成员同类农产品仅在成员自产总额限度内视同自产自销 -/
+def memberAgriculturalSalesEligible (cooperativeSale producedOrInitiallyProcessedByMember : Bool) : Bool :=
+  cooperativeSale && producedOrInitiallyProcessedByMember
+
+def qualifyingNonmemberSales
+    (cooperativeSale sameProductClass : Bool) (nonmemberSales memberProducedTotal : Nat) : Nat :=
+  if cooperativeSale && sameProductClass then min nonmemberSales memberProducedTotal else 0
+
+theorem nonmemberCooperativeSalesPortionBoundary :
+    qualifyingNonmemberSales true true 110 100 = 100 ∧
+    qualifyingNonmemberSales true true 90 100 = 90 := by decide
+
+example : memberAgriculturalSalesEligible true true = true := by decide
+example : qualifyingNonmemberSales true false 90 100 = 0 := by decide
 ```
 
 </details>
@@ -3738,6 +4469,46 @@ example : ¬ constituencySeatCount 4 := by unfold constituencySeatCount; decide
 
 </details>
 
+> 第二十八条　不能行使选举权利的精神病患者和其他无行为能力的人员，在征得其监护人同意或者取得医院证明后，经选举委员会确认，不列入选民名单。
+
+[第 28 条 · 选民资格认定程序 · 查看 Lean 形式化](天津市区级以下人民代表大会代表选举实施细则.lean#L81)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 选民资格认定程序。不能行使权利的所列人员在监护人同意或有医院证明并经选举委员会确认后不列选民名单 -/
+def tianjinVoterExcluded (coveredIncapacity unableToExercise guardianConsent certificate committeeConfirmed : Bool) : Bool :=
+  coveredIncapacity && unableToExercise && (guardianConsent || certificate) && committeeConfirmed
+
+theorem voterCapacityExclusionBoundary : tianjinVoterExcluded true true true false true = true := by decide
+
+example : tianjinVoterExcluded true true false true true = true := by decide
+example : tianjinVoterExcluded true true true false false = false := by decide
+```
+
+</details>
+
+> 第三十二条　区和乡、民族乡、镇人民代表大会代表候选人按选区提名产生。
+
+[第 32 条 · 按选区提名代表候选人 · 查看 Lean 形式化](天津市区级以下人民代表大会代表选举实施细则.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 按选区提名代表候选人。区和乡镇民族乡人大代表候选人按选区产生 -/
+def nominatedInConstituency (coveredCongress localConstituencyNomination : Bool) : Bool :=
+  coveredCongress && localConstituencyNomination
+
+theorem districtNominationBoundary : nominatedInConstituency true true = true := by decide
+
+example : nominatedInConstituency true true = true := by decide
+example : nominatedInConstituency true false = false := by decide
+```
+
+</details>
+
 > 第三十六条　正式代表候选人名额应当比应选代表名额多三分之一至一倍。
 
 [第 36 条 · 差额候选人数 · 查看 Lean 形式化](天津市区级以下人民代表大会代表选举实施细则.lean#L30)
@@ -3793,9 +4564,136 @@ example : excessNominationBasis 3 6 false ≠ some .primaryVoteRanking := by dec
 
 </details>
 
+> 第三十九条　推荐代表候选人的政党、人民团体和选民，可以在选民小组会议上介绍所推荐的代表候选人的情况，但是在选举日必须停止对代表候选人的介绍。
+
+[第 39 条 · 选举日停止介绍候选人 · 查看 Lean 形式化](天津市区级以下人民代表大会代表选举实施细则.lean#L107)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 选举日停止介绍候选人。推荐者可在选民小组会议介绍其候选人，选举日停止 -/
+def candidateIntroductionAllowed (authorizedRecommender voterGroupMeeting electionDay : Bool) : Bool :=
+  authorizedRecommender && voterGroupMeeting && !electionDay
+
+theorem candidateIntroductionStopBoundary : candidateIntroductionAllowed true true false = true ∧ candidateIntroductionAllowed true true true = false := by decide
+
+example : candidateIntroductionAllowed true true false = true := by decide
+example : candidateIntroductionAllowed false true false = false := by decide
+```
+
+</details>
+
+> 第四十三条　选举投票的时间为一至五日。
+
+[第 43 条 · 选举投票期日数 · 查看 Lean 形式化](天津市区级以下人民代表大会代表选举实施细则.lean#L120)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 选举投票期日数。选举投票时间一至五日 -/
+def electionVotingLengthAllowed (days : Nat) : Bool :=
+  decide (1 ≤ days ∧ days ≤ 5)
+
+theorem votingPeriodDaysBoundary : electionVotingLengthAllowed 1 = true ∧ electionVotingLengthAllowed 5 = true ∧ electionVotingLengthAllowed 6 = false := by decide
+
+example : electionVotingLengthAllowed 3 = true := by decide
+example : electionVotingLengthAllowed 0 = false := by decide
+```
+
+</details>
+
+> 第五十五条　区和乡、民族乡、镇的人民代表大会代表在任期内因故出缺的，由原选区补选。
+
+[第 55 条 · 代表出缺后的补选选区 · 查看 Lean 形式化](天津市区级以下人民代表大会代表选举实施细则.lean#L133)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表出缺后的补选选区。列明各级代表任内出缺由原选区补选 -/
+def constituencyHoldsByElection (coveredDeputy vacantDuringTerm originalConstituency : Bool) : Bool :=
+  coveredDeputy && vacantDuringTerm && originalConstituency
+
+theorem constituencyByElectionBoundary : constituencyHoldsByElection true true true = true := by decide
+
+example : constituencyHoldsByElection true true true = true := by decide
+example : constituencyHoldsByElection true true false = false := by decide
+```
+
+</details>
+
+> 第六十条　补选的代表的任期到本届人民代表大会任期届满时止。
+
+[第 60 条 · 补选代表任期截止 · 查看 Lean 形式化](天津市区级以下人民代表大会代表选举实施细则.lean#L146)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 补选代表任期截止。补选代表任期至当前人大任期届满为止，以时点序号检验起止 -/
+def byElectionMandateActive (wonByElection : Bool) (electedAt currentTime congressTermEnds : Nat) : Bool :=
+  wonByElection && decide (electedAt ≤ currentTime ∧ currentTime < congressTermEnds)
+
+theorem byElectionTermExpiryBoundary : byElectionMandateActive true 10 19 20 = true ∧ byElectionMandateActive true 10 20 20 = false := by decide
+
+example : byElectionMandateActive true 10 10 20 = true := by decide
+example : byElectionMandateActive true 10 9 20 = false := by decide
+```
+
+</details>
+
+### [天津市医疗纠纷处置条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c419a604fe)
+
+索引公布日 2014-11-28。
+
+> 第三十条　医务人员在执业活动中和人民调解员在调解过程中，其人格尊严、人身安全不受侵犯。
+
+[第 30 条 · 执业和调解中的人格与人身权益 · 查看 Lean 形式化](天津市医疗纠纷处置条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 执业和调解中的人格与人身权益。医务人员执业及人民调解员调解中人格尊严、人身安全不受侵害 -/
+def medicalDisputeDignityRights (medicalProfessionalPracticing peopleMediatorMediating personalDignity personalSafety : Bool) : Bool :=
+  (medicalProfessionalPracticing || peopleMediatorMediating) && (personalDignity || personalSafety)
+
+theorem medicalDisputeDignityRightsBoundary :
+    medicalDisputeDignityRights true true true true = true ∧ medicalDisputeDignityRights true true false false = false := by decide
+
+example : medicalDisputeDignityRights true true true true = true := by decide
+example : medicalDisputeDignityRights true true false false = false := by decide
+```
+
+</details>
+
 ### [天津市医院安全秩序管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2521411b7)
 
 索引公布日 2017-01-09，施行日 2017-03-01。
+
+> 第十一条　医院应当按照有关规定和标准配备必要的安全防护设备及监控报警设施，保证其正常运转，医院内各主要出入口、主要通道、重点区域、重点部门监控视频全覆盖。
+> 医院应当设置安全监控中心。三级医院和有条件的二级医院的安全监控中心应当设置应急报警装置并与公安机关联网。
+
+[第 11 条 · 医院安全管理义务 · 查看 Lean 形式化](天津市医院安全秩序管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 医院安全管理义务。医院依规定配备必要安全设施并设置安全监控制度，保障相关管理有效 -/
+def hospitalSafetyGovernanceCompliance (hospital safetyProvisionCompliant safetyAdministrationEstablished operationalCompliance : Bool) : Bool :=
+  hospital && safetyProvisionCompliant && safetyAdministrationEstablished && operationalCompliance
+
+theorem hospitalSafetyGovernanceComplianceBoundary :
+    hospitalSafetyGovernanceCompliance true true true true = true ∧ hospitalSafetyGovernanceCompliance true true true false = false := by decide
+
+example : hospitalSafetyGovernanceCompliance true true true true = true := by decide
+example : hospitalSafetyGovernanceCompliance true true true false = false := by decide
+```
+
+</details>
 
 > 第十七条　医院应当在显要位置设置就医流程指导图和导诊标识，提供导诊服务，方便患者就诊。当候诊患者过多、等候时间过长时，医院应当采取措施及时疏导。
 
@@ -3904,6 +4802,69 @@ example : firstParagraphSanctionFits true true .revokeRegistration := by
 
 索引公布日 1991-01-29。
 
+> 第一条　为增强公民的国防观念，振奋民族精神，促进国防建设、经济建设和社会主义精神文明建设，根据宪法、法律的有关规定，结合本市实际情况，制定本条例。
+
+[第 1 条 · 国防教育立法目的 · 查看 Lean 形式化](天津市国防教育条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国防教育立法目的。依宪法法律并结合本市实际，增强公民国防观念及促进国防经济精神文明建设 -/
+def civilDefenseEducationLegislativeGoals (constitutionalAndStatutoryBasis reflectsLocalCircumstances strengthensCitizenAwareness promotesPublicDevelopment : Bool) : Bool :=
+  constitutionalAndStatutoryBasis && reflectsLocalCircumstances && strengthensCitizenAwareness && promotesPublicDevelopment
+
+theorem civilDefenseEducationLegislativeGoalsBoundary :
+    civilDefenseEducationLegislativeGoals true true true true = true ∧ civilDefenseEducationLegislativeGoals true true true false = false := by decide
+
+example : civilDefenseEducationLegislativeGoals true true true true = true := by decide
+example : civilDefenseEducationLegislativeGoals true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　本条例所称国防教育，是指对公民进行以爱国主义为核心的国防观念、国防知识和启发公民依法履行保卫祖国以及其他国防义务的教育。
+
+[第 2 条 · 国防教育教育对象和内容 · 查看 Lean 形式化](天津市国防教育条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国防教育教育对象和内容。对公民开展以爱国主义为核心的国防知识观念与依法履行义务教育 -/
+def nationalDefenseEducationDefinition (citizenAudience patriotismCentral defenseAwareness defenseKnowledge legalDutyEducation : Bool) : Bool :=
+  citizenAudience && patriotismCentral && (defenseAwareness || defenseKnowledge || legalDutyEducation)
+
+theorem nationalDefenseEducationDefinitionBoundary :
+    nationalDefenseEducationDefinition true true true true true = true ∧ nationalDefenseEducationDefinition true false true true true = false := by decide
+
+example : nationalDefenseEducationDefinition true true true true true = true := by decide
+example : nationalDefenseEducationDefinition true false true true true = false := by decide
+```
+
+</details>
+
+> 第三条　国防教育的内容，包括国防理论、国防历史、国防法制、国防常识、军事训练、国防体育和形势教育等。
+
+[第 3 条 · 国防教育的民事教学范围 · 查看 Lean 形式化](天津市国防教育条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国防教育的民事教学范围。包括国防理论历史法制常识和形势等教育 -/
+def civilianDefenseEducationSubjects (defenseEducation theory history legalSystem basicKnowledge publicAffairs : Bool) : Bool :=
+  defenseEducation && (theory || history || legalSystem || basicKnowledge || publicAffairs)
+
+theorem civilianDefenseEducationSubjectsBoundary :
+    civilianDefenseEducationSubjects true true true true true true = true ∧ civilianDefenseEducationSubjects false true true true true true = false := by decide
+
+example : civilianDefenseEducationSubjects true true true true true true = true := by decide
+example : civilianDefenseEducationSubjects false true true true true true = false := by decide
+```
+
+</details>
+
 > 第六条　本条例适用于本市行政区域的国家机关、武装力量、社会团体、企业事业单位、居民委员会、村民委员会以及年满六周岁以上的公民。
 
 [第 6 条 · 公民的适用范围 · 查看 Lean 形式化](天津市国防教育条例.lean#L11)
@@ -3932,6 +4893,210 @@ example : ¬ article6CitizenCovered false 18 := by
 
 </details>
 
+> 第八条　市和区、县国防教育委员会指定有关部门为其办事机构，负责国防教育的日常工作。
+
+[第 8 条 · 教育委员会日常工作机构 · 查看 Lean 形式化](天津市国防教育条例.lean#L84)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育委员会日常工作机构。市区县委员会指定有关部门负责日常工作 -/
+def defenseEducationCommissionOffice (municipalDistrictOrCountyEducationCommission designatedAgency dailyEducationAdministration : Bool) : Bool :=
+  municipalDistrictOrCountyEducationCommission && designatedAgency && dailyEducationAdministration
+
+theorem defenseEducationCommissionOfficeBoundary :
+    defenseEducationCommissionOffice true true true = true ∧ defenseEducationCommissionOffice true true false = false := by decide
+
+example : defenseEducationCommissionOffice true true true = true := by decide
+example : defenseEducationCommissionOffice true true false = false := by decide
+```
+
+</details>
+
+> 第九条　下列人员为接受国防教育的重点对象：
+> （一）国家机关、社会团体、企业事业单位的负责人；
+> （二）高等学校、高中、中等专业学校、中等技工学校以及职业学校的学生；
+> （三）现役军人、民兵、预备役人员。
+
+[第 9 条 · 重点教育对象 · 查看 Lean 形式化](天津市国防教育条例.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点教育对象。列举单位负责人、所列学校学生及现役民兵预备役为重点对象 -/
+def priorityDefenseEducationAudience (institutionalHead listedSchoolStudent activeMilitaryMilitiaOrReservist : Bool) : Bool :=
+  institutionalHead || listedSchoolStudent || activeMilitaryMilitiaOrReservist
+
+theorem priorityDefenseEducationAudienceBoundary :
+    priorityDefenseEducationAudience true true true = true ∧ priorityDefenseEducationAudience false false false = false := by decide
+
+example : priorityDefenseEducationAudience true true true = true := by decide
+example : priorityDefenseEducationAudience false false false = false := by decide
+```
+
+</details>
+
+> 第十条　各级国防教育委员会和各部门、各单位，要在每年建军节、春节前后，开展集中性的国防教育活动，并结合征兵工作或者其他工作，开展多种形式的国防教育活动。
+
+[第 10 条 · 集中教育时点及结合安排 · 查看 Lean 形式化](天津市国防教育条例.lean#L115)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集中教育时点及结合安排。各级有关主体在建军节春节前后开展集中教育，并结合相关工作开展多种活动 -/
+def defenseEducationSeasonalArrangements (coveredCommissionOrAgencyOrUnit armyDayPeriod springFestivalPeriod concentratedEducation : Bool) : Bool :=
+  coveredCommissionOrAgencyOrUnit && (armyDayPeriod || springFestivalPeriod) && concentratedEducation
+
+theorem defenseEducationSeasonalArrangementsBoundary :
+    defenseEducationSeasonalArrangements true true true true = true ∧ defenseEducationSeasonalArrangements true true true false = false := by decide
+
+example : defenseEducationSeasonalArrangements true true true true = true := by decide
+example : defenseEducationSeasonalArrangements true true true false = false := by decide
+```
+
+</details>
+
+> 第十二条　各级各类学校应当把国防教育列入教学计划。高等学校、高中、中等专业学校、中等技工学校以及职业学校，通过开设国防教育课、组织实施军事训练等形式进行国防教育；初中和小学结合教学和课外活动进行国防教育。
+
+[第 12 条 · 学校国防教育教学义务 · 查看 Lean 形式化](天津市国防教育条例.lean#L129)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校国防教育教学义务。各级各类学校纳入教学计划，中小学依法通过相应课堂和课外方式组织 -/
+def schoolDefenseEducationCurriculum (school includedInTeachingPlan listedSecondaryOrHigherSchool primaryOrJuniorHighSchool : Bool) : Bool :=
+  school && includedInTeachingPlan && (listedSecondaryOrHigherSchool || primaryOrJuniorHighSchool)
+
+theorem schoolDefenseEducationCurriculumBoundary :
+    schoolDefenseEducationCurriculum true true true true = true ∧ schoolDefenseEducationCurriculum true false true true = false := by decide
+
+example : schoolDefenseEducationCurriculum true true true true = true := by decide
+example : schoolDefenseEducationCurriculum true false true true = false := by decide
+```
+
+</details>
+
+> 第十三条　人民武装部门和预备役部队应当结合军事训练、政治教育和组织整顿等工作，对民兵、预备役人员进行国防教育。
+
+[第 13 条 · 武装部门与预备役部队教育责任 · 查看 Lean 形式化](天津市国防教育条例.lean#L143)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 武装部门与预备役部队教育责任。人民武装部门和预备役部队对民兵预备役开展国防教育 -/
+def militiaReservistEducationResponsibility (armedForcesDepartment reserveUnit militia reserveMember education : Bool) : Bool :=
+  (armedForcesDepartment || reserveUnit) && (militia || reserveMember) && education
+
+theorem militiaReservistEducationResponsibilityBoundary :
+    militiaReservistEducationResponsibility true true true true true = true ∧ militiaReservistEducationResponsibility true true true true false = false := by decide
+
+example : militiaReservistEducationResponsibility true true true true true = true := by decide
+example : militiaReservistEducationResponsibility true true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　新闻、出版、广播、电视和其他文化宣传部门，应当利用报刊和其他出版物、广播、电视、文学艺术等形式以及各种文化场所，做好国防教育工作。
+
+[第 15 条 · 文化宣传部门的教育职责 · 查看 Lean 形式化](天津市国防教育条例.lean#L157)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文化宣传部门的教育职责。新闻出版广播电视等文化宣传部门利用媒体文化场所做好国防教育 -/
+def mediaDefensePublicEducation (culturalPublicityBody pressOrPublication broadcasting literaryArts culturalVenue education : Bool) : Bool :=
+  culturalPublicityBody && (pressOrPublication || broadcasting || literaryArts || culturalVenue) && education
+
+theorem mediaDefensePublicEducationBoundary :
+    mediaDefensePublicEducation true true true true true true = true ∧ mediaDefensePublicEducation true true true true true false = false := by decide
+
+example : mediaDefensePublicEducation true true true true true true = true := by decide
+example : mediaDefensePublicEducation true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　国防教育的教员从下列人员中选聘：
+> （一）各部门、各单位的负责人、离退休人员、政治工作人员以及中等以上学校的教员；
+> （二）人民武装人员、复员转业军人和民兵、预备役人员中能够担任国防教育工作的人员；
+> （三）现役军人、军事院校的教员。
+> 各级国防教育委员会应当采取措施，培养、培训国防教育师资。
+
+[第 16 条 · 国防教育教员的选聘与培养主体 · 查看 Lean 形式化](天津市国防教育条例.lean#L171)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国防教育教员的选聘与培养主体。教员从列举人员中选聘，各级委员会培养培训师资 -/
+def defenseEducationInstructorSelection (defenseEducation listedInstructorPool instructorSelected educationCommission instructorTraining : Bool) : Bool :=
+  defenseEducation && ((listedInstructorPool && instructorSelected) || (educationCommission && instructorTraining))
+
+theorem defenseEducationInstructorSelectionBoundary :
+    defenseEducationInstructorSelection true true true true true = true ∧ defenseEducationInstructorSelection false true true true true = false := by decide
+
+example : defenseEducationInstructorSelection true true true true true = true := by decide
+example : defenseEducationInstructorSelection false true true true true = false := by decide
+```
+
+</details>
+
+### [天津市图书报刊管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcca493b3b8a)
+
+索引公布日 2016-03-30，施行日 2016-03-30。
+
+> 第二十条　准印证按一种内部资料一证的原则核发，一次性使用有效。
+
+[第 20 条 · 内部资料准印证核发与使用次数 · 查看 Lean 形式化](天津市图书报刊管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 内部资料准印证核发与使用次数。一种资料一证，且证件仅一次有效 -/
+def internalPublicationPermitUse (onePublicationCovered onePermitIssued alreadyUsed : Bool) : Bool :=
+  onePublicationCovered && onePermitIssued && !alreadyUsed
+
+theorem internalPublicationPermitUseBoundary :
+    internalPublicationPermitUse true true false = true ∧ internalPublicationPermitUse true true true = false := by decide
+
+example : internalPublicationPermitUse true true false = true := by decide
+example : internalPublicationPermitUse true true true = false := by decide
+```
+
+</details>
+
+### [天津市地下空间规划管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff09a0a63d6)
+
+索引公布日 2018-12-14，施行日 2018-12-14。
+
+> 第五十一条　地下空间的范围通过三维空间坐标确定。
+
+[第 51 条 · 地下空间法定坐标维度 · 查看 Lean 形式化](天津市地下空间规划管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地下空间法定坐标维度。地下空间范围由三维坐标确定，需提供三个维度 -/
+def threeDimensionalUndergroundScope (undergroundBounds horizontalCoordinateX horizontalCoordinateY verticalCoordinate : Bool) : Bool :=
+  undergroundBounds && horizontalCoordinateX && horizontalCoordinateY && verticalCoordinate
+
+theorem threeDimensionalUndergroundScopeBoundary :
+    threeDimensionalUndergroundScope true true true true = true ∧ threeDimensionalUndergroundScope true true true false = false := by decide
+
+example : threeDimensionalUndergroundScope true true true true = true := by decide
+example : threeDimensionalUndergroundScope true true true false = false := by decide
+```
+
+</details>
+
 ### [天津市地名管理条例](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835a607e108e0)
 
 索引公布日 2018-12-14，施行日 2019-03-01。
@@ -3953,6 +5118,57 @@ theorem retiredPlaceNameCancellationBoundary :
 
 example : retiredPlaceNameCancellation true true true true true = true := by decide
 example : retiredPlaceNameCancellation true true true true false = false := by decide
+```
+
+</details>
+
+### [天津市城乡规划条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebac83c216a7f)
+
+索引公布日 2019-05-30，施行日 2019-05-30。
+
+> 第二十六条　中心城区、环城四区、滨海新区和新城规划范围内的镇、乡和村庄，不再单独编制镇规划、乡规划和村庄规划。
+> 镇总体规划确定的镇规划范围内的村庄，不再单独编制村庄规划。
+
+[第 26 条 · 乡镇村规划不单编的区域 · 查看 Lean 形式化](天津市城乡规划条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡镇村规划不单编的区域。中心城区环城四区滨海新区和新城规划范围内乡镇村不另编，镇总体规划范围内村亦不另编 -/
+def separateLocalPlanningOmitted (specifiedHigherPlanningArea villageTownOrTownship village coveredByTownMasterPlan : Bool) : Bool :=
+  (specifiedHigherPlanningArea && villageTownOrTownship) || (village && coveredByTownMasterPlan)
+
+theorem separateLocalPlanningOmittedBoundary :
+    separateLocalPlanningOmitted true true true true = true ∧ separateLocalPlanningOmitted true false true false = false := by decide
+
+example : separateLocalPlanningOmitted true true true true = true := by decide
+example : separateLocalPlanningOmitted true false true false = false := by decide
+```
+
+</details>
+
+### [天津市城市供水用水条例](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4633a0256a)
+
+索引公布日 2021-07-30，施行日 2021-07-30。
+
+> 第五十二条　新建、改建、扩建的城市供水管道，在投入使用或者与城市供水管网系统连接前，必须进行清洗消毒，经具有相应资质的检测机构进行水质检测合格后，方可投入使用。
+
+[第 52 条 · 新改扩建管道投入使用的前置条件 · 查看 Lean 形式化](天津市城市供水用水条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新改扩建管道投入使用的前置条件。在投用或接通管网前完成法定准备且由有资格检测机构水质检测合格后投用 -/
+def newSupplyPipeAdmission (newAlteredOrExpandedUrbanWaterPipe statutoryPreparationsComplete qualifiedTestingAgency passedWaterTest : Bool) : Bool :=
+  newAlteredOrExpandedUrbanWaterPipe && statutoryPreparationsComplete && qualifiedTestingAgency && passedWaterTest
+
+theorem newSupplyPipeAdmissionBoundary :
+    newSupplyPipeAdmission true true true true = true ∧ newSupplyPipeAdmission true true true false = false := by decide
+
+example : newSupplyPipeAdmission true true true true = true := by decide
+example : newSupplyPipeAdmission true true true false = false := by decide
 ```
 
 </details>
@@ -4037,6 +5253,27 @@ theorem day_thirty_requires_original_agency (event : RegistrationEvent)
 example : registrationComplies .initial 30 true false = true := by decide
 example : registrationComplies .change 30 true false = false := by decide
 example : registrationComplies .termination 31 true true = false := by decide
+```
+
+</details>
+
+> 第十六条　基本养老保险个人账户储存额，每年参考银行同期城乡居民储蓄存款利率计算利息。
+
+[第 16 条 · 个人养老账户计息参照 · 查看 Lean 形式化](天津市城镇企业职工养老保险条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 个人养老账户计息参照。每年参照同期城乡居民银行储蓄利率计算 -/
+def pensionAccountAnnualInterest (basicPensionPersonalBalance annualAccrual contemporaneousResidentSavingsRateReference : Bool) : Bool :=
+  basicPensionPersonalBalance && annualAccrual && contemporaneousResidentSavingsRateReference
+
+theorem pensionAccountAnnualInterestBoundary :
+    pensionAccountAnnualInterest true true true = true ∧ pensionAccountAnnualInterest true true false = false := by decide
+
+example : pensionAccountAnnualInterest true true true = true := by decide
+example : pensionAccountAnnualInterest true true false = false := by decide
 ```
 
 </details>
@@ -5175,6 +6412,30 @@ example : technicalProtectionPrivacyRemedy true true false = false := by decide
 
 </details>
 
+### [天津市安全生产条例](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c019279ba0c5f5017)
+
+索引公布日 2024-09-27，施行日 2024-11-01。
+
+> 第三十一条　对危险化学品生产、储存项目相对集中的化工园区或者工业园区内的化工集中区，园区管理机构应当至少每三年开展一次整体性安全风险评估，科学评估区域安全风险，提出消除、降低或者控制安全风险的措施。
+
+[第 31 条 · 化工集中区整体风险评估频次 · 查看 Lean 形式化](天津市安全生产条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 化工集中区整体风险评估频次。化工园区或工业园区化工集中区由管理机构至少每三年开展整体评估 -/
+def parkRiskAssessmentCompliant (coveredPark properAgency : Bool) (years : Nat) : Bool :=
+  coveredPark && properAgency && decide (years ≤ 3)
+
+theorem parkPeriodicRiskAssessmentBoundary : parkRiskAssessmentCompliant true true 3 = true ∧ parkRiskAssessmentCompliant true true 4 = false := by decide
+
+example : parkRiskAssessmentCompliant true true 2 = true := by decide
+example : parkRiskAssessmentCompliant true false 2 = false := by decide
+```
+
+</details>
+
 ### [天津市实施《中华人民共和国义务教育法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838a2617819)
 
 索引公布日 2012-11-22。
@@ -5231,6 +6492,48 @@ example : specialEducationFundingMeetsRequirement 1000 1000 = false := by decide
 
 索引公布日 2018-12-14，施行日 2018-12-14。
 
+> 第一条　为了贯彻实施《中华人民共和国人民防空法》，结合本市实际情况，制定本办法。
+
+[第 1 条 · 制定目的与地方情况 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定目的与地方情况。贯彻人防法并结合天津实际 -/
+def tianjinCivilDefenseLawImplementation (implementsNationalCivilDefenseLaw reflectsTianjinCircumstances : Bool) : Bool :=
+  implementsNationalCivilDefenseLaw && reflectsTianjinCircumstances
+
+theorem tianjinCivilDefenseLawImplementationBoundary :
+    tianjinCivilDefenseLawImplementation true true = true ∧ tianjinCivilDefenseLawImplementation true false = false := by decide
+
+example : tianjinCivilDefenseLawImplementation true true = true := by decide
+example : tianjinCivilDefenseLawImplementation true false = false := by decide
+```
+
+</details>
+
+> 第三条　市和区人民政府应当把人民防空建设纳入国民经济和社会发展计划，保证人民防空建设与经济建设协调发展，与城市建设相结合。
+
+[第 3 条 · 市区政府将人防建设纳入发展计划 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市区政府将人防建设纳入发展计划。纳入国民经济社会发展计划并同城市经济建设协同 -/
+def civilDefenseEconomicDevelopmentPlanning (municipalOrDistrictGovernment includedInEconomicSocialPlan coordinatedCityAndEconomicDevelopment : Bool) : Bool :=
+  municipalOrDistrictGovernment && includedInEconomicSocialPlan && coordinatedCityAndEconomicDevelopment
+
+theorem civilDefenseEconomicDevelopmentPlanningBoundary :
+    civilDefenseEconomicDevelopmentPlanning true true true = true ∧ civilDefenseEconomicDevelopmentPlanning true true false = false := by decide
+
+example : civilDefenseEconomicDevelopmentPlanning true true true = true := by decide
+example : civilDefenseEconomicDevelopmentPlanning true true false = false := by decide
+```
+
+</details>
+
 > 第七条　市和区人民政府应当把人民防空经费列入本级财政预算，并根据人民防空建设需要和国民经济发展水平增长，进行相应调整。
 > 依法承担人民防空任务的组织，应当按照国家和本市的有关规定负担相应的人民防空费用。
 > 人民防空主管部门对人民防空经费，必须专款专用，并接受财政和审计部门的监督。
@@ -5257,9 +6560,148 @@ example : meetsFundControls false true true = false := by decide
 
 </details>
 
+> 第八条　鼓励、支持单位和个人投资建设人民防空工程。单位和个人投资建设人民防空工程的，享受国家和本市规定的税收优惠待遇。
+> 人民防空设施的建设和使用，在用电、给排水、城市公共服务等收费方面，享受国家和本市规定的优惠待遇。
+
+[第 8 条 · 依法享受投资税收及设施收费优惠 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法享受投资税收及设施收费优惠。投资人防工程的单位个人享税收优惠，设施建设使用享相关收费优惠 -/
+def civilDefensePublicFeeBenefits (statutoryBenefitTerms unitOrIndividualInvestor taxPreference facilityConstructionOrUse publicServiceFeePreference : Bool) : Bool :=
+  statutoryBenefitTerms && ((unitOrIndividualInvestor && taxPreference) || (facilityConstructionOrUse && publicServiceFeePreference))
+
+theorem civilDefensePublicFeeBenefitsBoundary :
+    civilDefensePublicFeeBenefits true true true true true = true ∧ civilDefensePublicFeeBenefits false true true true true = false := by decide
+
+example : civilDefensePublicFeeBenefits true true true true true = true := by decide
+example : civilDefensePublicFeeBenefits false true true true true = false := by decide
+```
+
+</details>
+
+> 第十二条　城市地下铁路、隧道和供水、供电、供气、供热、排水、通讯等地下管网的建设，在满足平时生产、生活前提下，应当兼顾人民防空的需要。
+> 城市广场、绿地、公园、文化、体育等公共场所，应当根据人民防空的需要，修建人民防空设施。
+
+[第 12 条 · 地下工程和公共空间规划义务 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地下工程和公共空间规划义务。城市地下工程平时功能前提下兼顾人防，条列公共空间根据法定需要设置设施 -/
+def civilDefensePlanningConsiderations (listedUndergroundProject everydayNeedsMet considersCivilDefense listedPublicSpace statutoryNeed civilDefenseProvision : Bool) : Bool :=
+  (listedUndergroundProject && everydayNeedsMet && considersCivilDefense) || (listedPublicSpace && statutoryNeed && civilDefenseProvision)
+
+theorem civilDefensePlanningConsiderationsBoundary :
+    civilDefensePlanningConsiderations true true true true true true = true ∧ civilDefensePlanningConsiderations true true false true true false = false := by decide
+
+example : civilDefensePlanningConsiderations true true true true true true = true := by decide
+example : civilDefensePlanningConsiderations true true false true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　在城区和建制镇、独立工业区以及重要经济目标区新建、翻建民用建筑的，应当按照下列规定修建防空地下室，并应当与批准建设的地面建筑同时竣工验收：
+> （一）十层以上或者基础挖掘深度超过三米的，必须修建与建筑物首层同等建筑面积和相应等级的防空地下室；
+> （二）九层以下的，按照一次性规划地上建筑物总面积的百分之四至百分之五，修建相应等级的防空地下室。
+> 因地形、地质、施工条件等特殊情况，或者应当修建防空地下室的面积小于地面首层建筑面积不能修建防空地下室的，按照有关规定交纳易地建设费。
+> 临时民用建筑或者一次性规划建筑面积在两千平方米以下的，免建防空地下室或者免交易地建设费。
+
+[第 16 条 · 民用建筑免建或免缴易地建设费的面积边界 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民用建筑免建或免缴易地建设费的面积边界。临时民用建筑或一次性规划面积在两千平方米以下的，免建或免缴；本办法以下包括本数 -/
+def civilDefenseBasementExemption
+    (civilBuilding temporary : Bool) (oneTimePlannedAreaSqM : Nat) : Bool :=
+  civilBuilding && (temporary || decide (oneTimePlannedAreaSqM ≤ 2000))
+
+theorem civilDefenseFeeExemptionAreaBoundary :
+    civilDefenseBasementExemption true false 2000 = true ∧
+    civilDefenseBasementExemption true false 2001 = false := by decide
+
+example : civilDefenseBasementExemption true true 2001 = true := by decide
+example : civilDefenseBasementExemption false true 1000 = false := by decide
+```
+
+</details>
+
+> 第三十六条　本办法所称人民防空设施，是指人民防空工程及其配套的孔口、口部伪装房和人民防空通信、警报等设施。
+> 本办法所称以上、以下，均包含本数在内。
+
+[第 36 条 · 以上以下包含本数的解释 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L118)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 以上以下包含本数的解释。本办法中的以上以下均包含本数 -/
+def civilDefenseNumericTermsInclusive (above : Bool) (value boundary : Nat) : Bool :=
+  if above then decide (value ≥ boundary) else decide (value ≤ boundary)
+
+theorem civilDefenseNumericTermsInclusiveBoundary (n : Nat) :
+    civilDefenseNumericTermsInclusive true n n = true ∧ civilDefenseNumericTermsInclusive false n n = true := by
+  simp [civilDefenseNumericTermsInclusive]
+
+example : civilDefenseNumericTermsInclusive true 5 5 = true := by decide
+example : civilDefenseNumericTermsInclusive true 4 5 = false := by decide
+example : civilDefenseNumericTermsInclusive false 5 5 = true := by decide
+example : civilDefenseNumericTermsInclusive false 6 5 = false := by decide
+```
+
+</details>
+
+> 第三十七条　天津经济技术开发区、天津港保税区、天津新技术产业园区的管理机构，负责所辖区域的人民防空工作。
+
+[第 37 条 · 列明园区管理机构的属地职责 · 查看 Lean 形式化](天津市实施《中华人民共和国人民防空法》办法.lean#L136)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列明园区管理机构的属地职责。天津经开区港保税区新技术产业园区管理机关负责各自区域人防工作 -/
+def developmentZoneCivilDefenseResponsibility (economicDevelopmentZoneAuthority portFreeTradeZoneAuthority newTechnologyZoneAuthority withinItsJurisdiction : Bool) : Bool :=
+  (economicDevelopmentZoneAuthority || portFreeTradeZoneAuthority || newTechnologyZoneAuthority) && withinItsJurisdiction
+
+theorem developmentZoneCivilDefenseResponsibilityBoundary :
+    developmentZoneCivilDefenseResponsibility true true true true = true ∧ developmentZoneCivilDefenseResponsibility true true true false = false := by decide
+
+example : developmentZoneCivilDefenseResponsibility true true true true = true := by decide
+example : developmentZoneCivilDefenseResponsibility true true true false = false := by decide
+```
+
+</details>
+
 ### [天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198a7ef76cc001d)
 
 索引公布日 2025-07-30，施行日 2025-07-30。
+
+> 第二条　本市各级人民代表大会代表是本市各级国家权力机关组成人员。
+> 本市各级人民代表大会代表每届任期五年，从每届本级人民代表大会举行第一次会议开始，到下届本级人民代表大会举行第一次会议为止。
+
+[第 2 条 · 代表任期五年起止 · 查看 Lean 形式化](天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 代表任期五年起止。本级人大代表任期五年，本届首次会议起至下届首次会议止 -/
+def delegateTermOfOffice (localPeopleCongressDeputy fiveYearTerm currentOrLaterThanFirstMeeting beforeNextCongressFirstMeeting : Bool) : Bool :=
+  localPeopleCongressDeputy && fiveYearTerm && currentOrLaterThanFirstMeeting && beforeNextCongressFirstMeeting
+
+theorem delegateTermOfOfficeBoundary :
+    delegateTermOfOffice true true true true = true ∧ delegateTermOfOffice true true true false = false := by decide
+
+example : delegateTermOfOffice true true true true = true := by decide
+example : delegateTermOfOffice true true true false = false := by decide
+```
+
+</details>
 
 > 第三十条　市、区和乡、民族乡、镇的人民代表大会五分之一以上的代表，有权提议临时召集本级人民代表大会会议。
 
@@ -5630,6 +7072,30 @@ example : civilMobilisationSpecialAdministrativeInspection true false = false :=
 
 </details>
 
+> 第十四条　市和区县国防动员委员会，应当根据国防动员实施预案，按计划组织国防动员演练。
+> 国防动员演练可以专门进行，也可以结合军队演习和应急演练进行。
+> 市和区县国防动员委员会，应当组织任务单位、保障对象进行供需对接训练。
+> 军队有关部门应当将国防动员实施预案纳入战备计划，按照职责组织实施。
+
+[第 14 条 · 按照预案组织法定演练的行政职责 · 查看 Lean 形式化](天津市实施《中华人民共和国国防动员法》办法.lean#L416)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 按照预案组织法定演练的行政职责。市区县国防动员委员会依据实施预案按计划组织 -/
+def mobilizationCommitteeAdministrativeResponsibility (municipalDistrictCountyCommittee validImplementationPlan scheduledAdministrativeOrganization : Bool) : Bool :=
+  municipalDistrictCountyCommittee && validImplementationPlan && scheduledAdministrativeOrganization
+
+theorem mobilizationCommitteeAdministrativeResponsibilityBoundary :
+    mobilizationCommitteeAdministrativeResponsibility true true true = true ∧ mobilizationCommitteeAdministrativeResponsibility true true false = false := by decide
+
+example : mobilizationCommitteeAdministrativeResponsibility true true true = true := by decide
+example : mobilizationCommitteeAdministrativeResponsibility true true false = false := by decide
+```
+
+</details>
+
 > 第二十条　市和区县人民政府兵役机关，负责组织本行政区域预备役人员的储备工作。
 > 市和区县人民政府应当完善预备役人员储备的相关制度，按照规定提供训练场地、装备器材、物资经费等方面的支持和保障。
 
@@ -5743,6 +7209,27 @@ example : civilMobilisationPublicConfidentialityDuty true false = false := by de
 
 </details>
 
+> 第三十二条　市和区县人民政府及军事机关，应当制定人员、物资疏散隐蔽方案，定期组织训练演练。
+
+[第 32 条 · 政府及军事机关法定预案职责 · 查看 Lean 形式化](天津市实施《中华人民共和国国防动员法》办法.lean#L433)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府及军事机关法定预案职责。市区县政府及军事机关承担条列人员物资预案的制定与定期组织职责 -/
+def governmentCoordinationForPreparedness (municipalDistrictCountyGovernment militaryAuthority preparednessPlan regularAdministrativeReview : Bool) : Bool :=
+  (municipalDistrictCountyGovernment || militaryAuthority) && preparednessPlan && regularAdministrativeReview
+
+theorem governmentCoordinationForPreparednessBoundary :
+    governmentCoordinationForPreparedness true true true true = true ∧ governmentCoordinationForPreparedness true true true false = false := by decide
+
+example : governmentCoordinationForPreparedness true true true true = true := by decide
+example : governmentCoordinationForPreparedness true true true false = false := by decide
+```
+
+</details>
+
 > 第三十三条　战争灾害发生时，市和区县人民政府应当迅速启动应急救助机制，组织各类专业力量展开抢救抢修行动，发动群众开展自救互救，尽快消除战争灾害后果，减少灾害造成的损失，恢复正常生产生活秩序。
 
 [第 33 条 · 战争灾害应急救助责任 · 查看 Lean 形式化](天津市实施《中华人民共和国国防动员法》办法.lean#L259)
@@ -5784,6 +7271,28 @@ theorem civilMobilisationEmployerAssistanceRequires34 (assignedCivilDuty employe
 
 example : civilMobilisationEmployerAssistance true true true = true := by decide
 example : civilMobilisationEmployerAssistance true true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　交通运输、邮政、电信、医药卫生、食品和粮食供应、工程建筑、能源化工、大型水利设施、民用核设施、新闻媒体、国防科研生产和市政设施保障等单位，应当依法担负国防勤务。
+> 前款规定的单位，平时应当按照专业对口、人员精干、应急有效的原则组建专业保障队伍，配备相关专业技术装备器材，定期进行训练演练，提高专业保障队伍快速动员和执行国防勤务能力。
+
+[第 35 条 · 承担国防勤务的法定行业主体 · 查看 Lean 形式化](天津市实施《中华人民共和国国防动员法》办法.lean#L447)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 承担国防勤务的法定行业主体。条列服务保障单位依法履行法定国防勤务 -/
+def civilianEntitiesNationalServiceDuty (listedCivilSupportEntity statutoryNationalServiceDuty : Bool) : Bool :=
+  listedCivilSupportEntity && statutoryNationalServiceDuty
+
+theorem civilianEntitiesNationalServiceDutyBoundary :
+    civilianEntitiesNationalServiceDuty true true = true ∧ civilianEntitiesNationalServiceDuty true false = false := by decide
+
+example : civilianEntitiesNationalServiceDuty true true = true := by decide
+example : civilianEntitiesNationalServiceDuty true false = false := by decide
 ```
 
 </details>
@@ -6730,6 +8239,121 @@ example : article20HandlingCompliant false .request false false := by
 
 </details>
 
+> 第二十一条　本市加强维护国家政治安全工作体系和能力建设，严密防范和依法打击各种渗透颠覆破坏活动、暴力恐怖活动、民族分裂活动、宗教极端活动、邪教活动以及其他危害国家政治安全的违法犯罪行为。
+
+[第 21 条 · 国家政治安全体系和依法治理 · 查看 Lean 形式化](天津市平安建设条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家政治安全体系和依法治理。本市加强国家政治安全体系和能力建设并依法履行治理职责 -/
+def municipalPoliticalSafetyGovernance (municipalResponsibility politicalSafetySystem capacityDevelopment lawfulEnforcement : Bool) : Bool :=
+  municipalResponsibility && politicalSafetySystem && capacityDevelopment && lawfulEnforcement
+
+theorem municipalPoliticalSafetyGovernanceBoundary :
+    municipalPoliticalSafetyGovernance true true true true = true ∧ municipalPoliticalSafetyGovernance true true true false = false := by decide
+
+example : municipalPoliticalSafetyGovernance true true true true = true := by decide
+example : municipalPoliticalSafetyGovernance true true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　本市加强反间谍安全防范工作，建设国家安全人民防线，开展反间谍安全防范宣传教育，依靠人民群众的支持，动员、组织人民群众依法防范、制止间谍行为和其他危害国家安全的行为。
+
+[第 23 条 · 国家安全群众教育职责 · 查看 Lean 形式化](天津市平安建设条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国家安全群众教育职责。开展反间谍安全防范宣传教育并依法组织社会参与 -/
+def publicNationalSecurityEducation (municipalAuthority publicEducation lawfulCommunityParticipation : Bool) : Bool :=
+  municipalAuthority && publicEducation && lawfulCommunityParticipation
+
+theorem publicNationalSecurityEducationBoundary :
+    publicNationalSecurityEducation true true true = true ∧ publicNationalSecurityEducation true true false = false := by decide
+
+example : publicNationalSecurityEducation true true true = true := by decide
+example : publicNationalSecurityEducation true true false = false := by decide
+```
+
+</details>
+
+> 第六十条　本市推进大数据、云计算、人工智能等信息技术与平安建设的深度融合，深化公安专业平台、公共安全视频监控系统的建设和联网应用，推进交通、警务、消防、城市管理、市场监管、安全生产、生态环保等平安建设重点领域的智能化建设，提升预测社会需求、预判社会发展、预警社会风险的智慧治理水平。
+
+[第 60 条 · 平安建设信息技术治理 · 查看 Lean 形式化](天津市平安建设条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 平安建设信息技术治理。推进信息技术同交通、消防、城管、市场和生态等公共治理协同 -/
+def digitalPublicGovernance (digitalPublicSafetyProgram transport fireServices urbanManagement marketOversight environmentalProtection : Bool) : Bool :=
+  digitalPublicSafetyProgram && (transport || fireServices || urbanManagement || marketOversight || environmentalProtection)
+
+theorem digitalPublicGovernanceBoundary :
+    digitalPublicGovernance true true true true true true = true ∧ digitalPublicGovernance false true true true true true = false := by decide
+
+example : digitalPublicGovernance true true true true true true = true := by decide
+example : digitalPublicGovernance false true true true true true = false := by decide
+```
+
+</details>
+
+### [天津市建筑节约能源条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0350571720e)
+
+索引公布日 2018-12-14，施行日 2018-12-14。
+
+> 第三十八条　既有居住建筑节能改造费用，由市和区人民政府以及建筑所有权人、供热单位等共同负担。
+> 国家机关办公建筑和教育、科学、文化、卫生、体育等公益事业使用的既有公共建筑节能改造费用，由政府、建筑所有权人和使用权人共同负担。
+> 商场、酒店、写字楼等既有商业性公共建筑的节能改造费用，由建筑所有权人、使用权人负担。
+
+[第 38 条 · 既有建筑节能改造费用的主体分工 · 查看 Lean 形式化](天津市建筑节约能源条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有建筑节能改造费用的主体分工。住宅由政府所有者及供热单位等，机关和公益公共建筑由政府所有者使用者，商业公共建筑由所有权人与使用权人承担 -/
+def energyRetrofitCostAllocation (residentialRenovation governmentsAndOwnerAndHeatProvider publicServiceRenovation governmentOwnerAndUser commercialPublicRenovation ownerAndUser : Bool) : Bool :=
+  (residentialRenovation && governmentsAndOwnerAndHeatProvider) || (publicServiceRenovation && governmentOwnerAndUser) || (commercialPublicRenovation && ownerAndUser)
+
+theorem energyRetrofitCostAllocationBoundary :
+    energyRetrofitCostAllocation true true true true true true = true ∧ energyRetrofitCostAllocation true false true false true false = false := by decide
+
+example : energyRetrofitCostAllocation true true true true true true = true := by decide
+example : energyRetrofitCostAllocation true false true false true false = false := by decide
+```
+
+</details>
+
+### [天津市建设工程施工安全管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0410ed5748e)
+
+索引公布日 2018-12-14，施行日 2018-12-14。
+
+> 第三十二条　施工单位可以对危险性较大的分部分项工程施工进行视频监控，监控资料应当保存至工程验收合格。
+
+[第 32 条 · 危险性较大分项监控资料保存 · 查看 Lean 形式化](天津市建设工程施工安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 危险性较大分项监控资料保存。施工单位实施视频监控时，记录保存至竣工工程验收合格 -/
+def constructionRecordingRetention (constructionContractor higherRiskSubproject videoRecordsCreated acceptancePassed : Bool) : Bool :=
+  constructionContractor && higherRiskSubproject && videoRecordsCreated && !acceptancePassed
+
+theorem constructionRecordingRetentionBoundary :
+    constructionRecordingRetention true true true false = true ∧ constructionRecordingRetention true true true true = false := by decide
+
+example : constructionRecordingRetention true true true false = true := by decide
+example : constructionRecordingRetention true true true true = false := by decide
+```
+
+</details>
+
 ### [天津市征兵工作若干规定](https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f1fae9cb07ac)
 
 索引公布日 2025-05-28，施行日 2025-07-01。
@@ -6752,6 +8376,27 @@ theorem lawfulnessRequired (partyLeadership : Bool) :
 
 example : satisfiesRecruitmentGovernancePrinciples true true = true := by decide
 example : satisfiesRecruitmentGovernancePrinciples true false = false := by decide
+```
+
+</details>
+
+> 第五条　市人民政府和天津警备区根据国务院和中央军事委员会的征兵命令，确定本市每年征兵的人数、范围、时间和要求，下达本市征兵命令，部署本市征兵工作。
+
+[第 5 条 · 市年度征兵命令机关及依据 · 查看 Lean 形式化](天津市征兵工作若干规定.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市年度征兵命令机关及依据。市政府及天津警备区依据国务院中央军委命令确定年度行政安排 -/
+def municipalRecruitmentAdministrativeResponsibility (municipalGovernmentAndGarrison nationalRecruitmentOrder annualRecruitmentAdministration : Bool) : Bool :=
+  municipalGovernmentAndGarrison && nationalRecruitmentOrder && annualRecruitmentAdministration
+
+theorem municipalRecruitmentAdministrativeResponsibilityBoundary :
+    municipalRecruitmentAdministrativeResponsibility true true true = true ∧ municipalRecruitmentAdministrativeResponsibility true true false = false := by decide
+
+example : municipalRecruitmentAdministrativeResponsibility true true true = true := by decide
+example : municipalRecruitmentAdministrativeResponsibility true true false = false := by decide
 ```
 
 </details>
@@ -6867,6 +8512,27 @@ example : routeAvailableWithoutIndependentRegistration (.communityFiling false) 
 
 </details>
 
+> 第二十条　志愿服务活动范围主要包括：扶贫助困、支教助学、扶老助幼、帮孤助残，社区服务、文化服务、展会服务、赛事服务，生态保护、环境维护、医疗救护、心理疏导，治安防范、交通疏导、应急救援、法律援助，文明宣传、科普宣传、普法宣传、健康宣传，以及其他社会公益服务活动。
+
+[第 20 条 · 志愿服务的主要公益范围 · 查看 Lean 形式化](天津市志愿服务条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 志愿服务的主要公益范围。扶贫助困、社区文体、生态保护、应急救援、法律援助和宣传等公益活动 -/
+def volunteerServiceEligibleActivities (volunteerService supportsVulnerablePeople communityCulturalService environmentalProtection emergencyAssistance legalAid educationOutreach otherPublicWelfare : Bool) : Bool :=
+  volunteerService && (supportsVulnerablePeople || communityCulturalService || environmentalProtection || emergencyAssistance || legalAid || educationOutreach || otherPublicWelfare)
+
+theorem volunteerServiceEligibleActivitiesBoundary :
+    volunteerServiceEligibleActivities true true true true true true true true = true ∧ volunteerServiceEligibleActivities false true true true true true true true = false := by decide
+
+example : volunteerServiceEligibleActivities true true true true true true true true = true := by decide
+example : volunteerServiceEligibleActivities false true true true true true true true = false := by decide
+```
+
+</details>
+
 ### [天津市房地产交易管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612839758c78ee)
 
 索引公布日 2014-05-23。
@@ -6932,6 +8598,31 @@ theorem lawfulBuildingAssessmentInstitutionResponsible :
     handlesBuildingAssessment true true = true := by decide
 example : handlesBuildingAssessment false true = false := by decide
 example : handlesBuildingAssessment true false = false := by decide
+```
+
+</details>
+
+### [天津市招标投标条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cfff600fcd)
+
+索引公布日 2004-11-12。
+
+> 第四十条　市重大建设项目稽察特派员对市重大建设项目的招标投标活动实施监督检查。
+
+[第 40 条 · 重大项目招投标监督检查 · 查看 Lean 形式化](天津市招标投标条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重大项目招投标监督检查。市重大项目稽察特派员对市重大项目招标投标实施监督检查 -/
+def majorProjectProcurementInspection (municipalSpecialInspector municipalMajorProject tendering bidding : Bool) : Bool :=
+  municipalSpecialInspector && municipalMajorProject && (tendering || bidding)
+
+theorem majorProjectProcurementInspectionBoundary :
+    majorProjectProcurementInspection true true true true = true ∧ majorProjectProcurementInspection true false true true = false := by decide
+
+example : majorProjectProcurementInspection true true true true = true := by decide
+example : majorProjectProcurementInspection true false true true = false := by decide
 ```
 
 </details>
@@ -7092,6 +8783,31 @@ theorem isPreferredRecipientRule (serviceMember : Bool) (activeDisabled : Bool) 
 
 example : isPreferredRecipient false false false false false false false true = true := by decide
 example : isPreferredRecipient false false false false false false false false = false := by decide
+```
+
+</details>
+
+### [天津市控制吸烟条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf10800ef5)
+
+索引公布日 2012-03-28。
+
+> 第九条　在各类公务和大型公共活动中不吸烟、不备烟、不敬烟。
+
+[第 9 条 · 公务及大型公共活动控烟 · 查看 Lean 形式化](天津市控制吸烟条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公务及大型公共活动控烟。公务和大型公共活动不吸烟不备烟不敬烟 -/
+def publicEventsTobaccoRule (officialEvent largePublicEvent smokes providesTobacco offersTobacco : Bool) : Bool :=
+  (officialEvent || largePublicEvent) && (smokes || providesTobacco || offersTobacco)
+
+theorem publicEventsTobaccoRuleBoundary :
+    publicEventsTobaccoRule true true true true true = true ∧ publicEventsTobaccoRule false false true true true = false := by decide
+
+example : publicEventsTobaccoRule true true true true true = true := by decide
+example : publicEventsTobaccoRule false false true true true = false := by decide
 ```
 
 </details>
@@ -7307,6 +9023,70 @@ theorem substandardServiceFailsRatingRule (usesTitle usesMark : Bool) :
 example : compliesWithRatingRule true true true true true = true := by decide
 example : compliesWithRatingRule false false false false false = true := by decide
 example : compliesWithRatingRule false true true false true = false := by decide
+```
+
+</details>
+
+### [天津市村民委员会选举办法](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebab3414c69b6)
+
+索引公布日 2019-05-30，施行日 2019-05-30。
+
+> 第三十六条　村民委员会的任期，从公布新的村民委员会成员开始到公布选举出下一届村民委员会成员为止。
+
+[第 36 条 · 任期的公告起止 · 查看 Lean 形式化](天津市村民委员会选举办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 任期的公告起止。从公布本届成员至公布下届选举成员为止，以事件顺序号表示 -/
+def inVillageCommitteeTerm (announcedCurrent announcedNext currentEvent : Nat) : Bool :=
+  decide (announcedCurrent ≤ currentEvent ∧ currentEvent < announcedNext)
+
+theorem villageCommitteeTermPublicationBoundary : inVillageCommitteeTerm 10 20 10 = true ∧ inVillageCommitteeTerm 10 20 20 = false := by decide
+
+example : inVillageCommitteeTerm 10 20 19 = true := by decide
+example : inVillageCommitteeTerm 10 20 9 = false := by decide
+```
+
+</details>
+
+> 第四十一条　被罢免的村民委员会成员，自罢免要求通过之日起终止职务，十日内办理完工作交接手续。
+
+[第 41 条 · 罢免后交接时限 · 查看 Lean 形式化](天津市村民委员会选举办法.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 罢免后交接时限。罢免要求通过日起终止职务，交接应在十日内完成 -/
+def removedMemberHandoverTimely (removalApproved : Bool) (daysSinceApproval : Nat) : Bool :=
+  removalApproved && decide (daysSinceApproval ≤ 10)
+
+theorem villageCommitteeHandoverBoundary : removedMemberHandoverTimely true 10 = true ∧ removedMemberHandoverTimely true 11 = false := by decide
+
+example : removedMemberHandoverTimely true 9 = true := by decide
+example : removedMemberHandoverTimely false 9 = false := by decide
+```
+
+</details>
+
+> 第四十九条　以暴力、威胁、欺骗、贿赂、伪造选票、虚报选举票数等不正当手段当选村民委员会成员的，当选无效。
+
+[第 49 条 · 以不正当手段当选无效 · 查看 Lean 形式化](天津市村民委员会选举办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 以不正当手段当选无效。条示不正当手段促成村委会成员当选的，当选无效 -/
+def irregularVillageElectionInvalid (elected councilMember electionWonByUnlawfulMeans : Bool) : Bool :=
+  elected && councilMember && electionWonByUnlawfulMeans
+
+theorem villageElectionInvalidityBoundary : irregularVillageElectionInvalid true true true = true := by decide
+
+example : irregularVillageElectionInvalid true true true = true := by decide
+example : irregularVillageElectionInvalid true true false = false := by decide
 ```
 
 </details>
@@ -7794,6 +9574,76 @@ example : coversAllPrinciples ⟨true, true, true, true, true, true, false⟩ = 
 
 </details>
 
+### [天津市水污染防治条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753091910c0391)
+
+索引公布日 2020-09-25，施行日 2020-09-25。
+
+> 第五十二条　排放下列污水的单位，应当按照相关标准进行预处理后排入城镇污水管网：
+> （一）医疗卫生机构产生的含病原体的污水；
+> （二）含难以生物降解的有机污染物的废水；
+> （三）含高盐的工业废水。
+
+[第 52 条 · 所列污水排入城镇管网条件 · 查看 Lean 形式化](天津市水污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列污水排入城镇管网条件。所列医疗机构污水、难降解有机废水或高盐工业废水须符合规定的预处理标准 -/
+def industrialAndMedicalSewagePrecondition (coveredMedicalSewage persistentOrganicSewage highSaltIndustrialSewage urbanSewageNetworkDischarge conformsToPretreatmentStandard : Bool) : Bool :=
+  (coveredMedicalSewage || persistentOrganicSewage || highSaltIndustrialSewage) && urbanSewageNetworkDischarge && conformsToPretreatmentStandard
+
+theorem industrialAndMedicalSewagePreconditionBoundary :
+    industrialAndMedicalSewagePrecondition true true true true true = true ∧ industrialAndMedicalSewagePrecondition true true true true false = false := by decide
+
+example : industrialAndMedicalSewagePrecondition true true true true true = true := by decide
+example : industrialAndMedicalSewagePrecondition true true true true false = false := by decide
+```
+
+</details>
+
+> 第五十八条　本市鼓励种植业采取测土配方施肥、病虫害生物防治、节水灌溉等措施，减少化肥、农药施用量，防止污染水环境。
+
+[第 58 条 · 种植业防治水污染的鼓励事项 · 查看 Lean 形式化](天津市水污染防治条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 种植业防治水污染的鼓励事项。鼓励节水灌溉和减少化肥农药使用以防止水污染 -/
+def cropWaterPollutionReductionPolicy (cropProduction waterSavingIrrigation reducedFertilizerUse reducedPesticideUse : Bool) : Bool :=
+  cropProduction && (waterSavingIrrigation || reducedFertilizerUse || reducedPesticideUse)
+
+theorem cropWaterPollutionReductionPolicyBoundary :
+    cropWaterPollutionReductionPolicy true true true true = true ∧ cropWaterPollutionReductionPolicy false true true true = false := by decide
+
+example : cropWaterPollutionReductionPolicy true true true true = true := by decide
+example : cropWaterPollutionReductionPolicy false true true true = false := by decide
+```
+
+</details>
+
+> 第五十九条　禁止在农业种植中利用工业废水和城镇污水灌溉，禁止利用有毒有害的污泥做肥料，禁止违反规定使用剧毒、高残留农药。
+
+[第 59 条 · 农业种植禁止的灌溉肥料农药 · 查看 Lean 形式化](天津市水污染防治条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业种植禁止的灌溉肥料农药。不得工业废水城镇污水灌溉、使用有害污泥，或违规使用规定农药 -/
+def prohibitedAgriculturalInputs (agriculturalPlanting industrialWastewaterIrrigation municipalSewageIrrigation hazardousSludgeFertilizer unlawfulListedPesticideUse : Bool) : Bool :=
+  agriculturalPlanting && (industrialWastewaterIrrigation || municipalSewageIrrigation || hazardousSludgeFertilizer || unlawfulListedPesticideUse)
+
+theorem prohibitedAgriculturalInputsBoundary :
+    prohibitedAgriculturalInputs true true true true true = true ∧ prohibitedAgriculturalInputs false true true true true = false := by decide
+
+example : prohibitedAgriculturalInputs true true true true true = true := by decide
+example : prohibitedAgriculturalInputs false true true true true = false := by decide
+```
+
+</details>
+
 ### [天津市河道管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf27ba30401e)
 
 索引公布日 2018-12-14，施行日 2018-12-14。
@@ -8133,6 +9983,31 @@ example : fisheryVesselScope false false true true = false := by decide
 
 </details>
 
+### [天津市湿地保护条例](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661ed1ae3880)
+
+索引公布日 2023-11-29，施行日 2024-01-01。
+
+> 第四十四条　湿地的保护、修复和管理情况，依法纳入领导干部自然资源资产离任审计。
+
+[第 44 条 · 离任自然资源审计纳入湿地事项 · 查看 Lean 形式化](天津市湿地保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 离任自然资源审计纳入湿地事项。保护修复和管理情况依法纳入领导干部离任审计 -/
+def wetlandOfficerExitAudit (officialNaturalResourceExitAudit wetlandProtection wetlandRestoration wetlandManagement : Bool) : Bool :=
+  officialNaturalResourceExitAudit && (wetlandProtection || wetlandRestoration || wetlandManagement)
+
+theorem wetlandOfficerExitAuditBoundary :
+    wetlandOfficerExitAudit true true true true = true ∧ wetlandOfficerExitAudit false true true true = false := by decide
+
+example : wetlandOfficerExitAudit true true true true = true := by decide
+example : wetlandOfficerExitAudit false true true true = false := by decide
+```
+
+</details>
+
 ### [天津市爱国卫生工作条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf7c76925275)
 
 索引公布日 2018-12-14，施行日 2018-12-14。
@@ -8255,6 +10130,27 @@ example : hasStatedLegislativeBasis true false = false := by decide
 
 </details>
 
+> 第二十八条　临床应急用血而血站无法及时提供急救所需血液时，医疗机构可以临时采集血液，但必须依法确保采血、用血安全。
+
+[第 28 条 · 临床应急但血站供给不足时的法定权限 · 查看 Lean 形式化](天津市献血条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临床应急但血站供给不足时的法定权限。仅当临床应急且血站不能及时供应急所需血液时，医疗机构可依本条采取依法授权措施 -/
+def emergencyBloodServicePermission (medicalInstitution clinicalEmergencyNeed bloodBankUnableToSupplyInTime legallyCompliantResponse : Bool) : Bool :=
+  medicalInstitution && clinicalEmergencyNeed && bloodBankUnableToSupplyInTime && legallyCompliantResponse
+
+theorem emergencyBloodServicePermissionBoundary :
+    emergencyBloodServicePermission true true true true = true ∧ emergencyBloodServicePermission true true true false = false := by decide
+
+example : emergencyBloodServicePermission true true true true = true := by decide
+example : emergencyBloodServicePermission true true true false = false := by decide
+```
+
+</details>
+
 > 第三十四条　血站、医疗机构违反《献血法》和本条例有关规定，依照《献血法》第十九条、第二十条、第二十一条、第二十二条的规定，追究法律责任，并可以收缴依照本条例发给的许可证。
 
 [第 34 条 · 违法机构责任与许可证 · 查看 Lean 形式化](天津市献血条例.lean#L25)
@@ -8370,6 +10266,31 @@ example : satisfiesAnnualMinimum true .other 0 = true := by decide
 
 </details>
 
+### [天津市生态环境保护条例](https://flk.npc.gov.cn/detail?id=2c90e5b96888241901689e3c27340665)
+
+索引公布日 2019-01-18，施行日 2019-03-01。
+
+> 第六十九条　本市建立、健全与北京市、河北省及周边地区的跨区域、跨流域横向生态保护补偿机制，共同推进区域协调发展。
+
+[第 69 条 · 跨区域跨流域的横向生态补偿 · 查看 Lean 形式化](天津市生态环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 跨区域跨流域的横向生态补偿。天津同京冀及周边建立健全横向生态保护补偿机制 -/
+def regionalEcologicalCompensation (coveredRegionalPartner crossRegionalOrBasinArrangement horizontalEcologicalCompensation : Bool) : Bool :=
+  coveredRegionalPartner && crossRegionalOrBasinArrangement && horizontalEcologicalCompensation
+
+theorem regionalEcologicalCompensationBoundary :
+    regionalEcologicalCompensation true true true = true ∧ regionalEcologicalCompensation true true false = false := by decide
+
+example : regionalEcologicalCompensation true true true = true := by decide
+example : regionalEcologicalCompensation true true false = false := by decide
+```
+
+</details>
+
 ### [天津市畜牧条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad6673e6cce)
 
 索引公布日 2019-05-30，施行日 2019-05-30。
@@ -8441,6 +10362,53 @@ theorem withdrawalRequiresDecision (agreement : Bool) :
 example : reviewMediationDuties true false = (true, false) := by decide
 example : reviewMediationDuties false false = (false, true) := by decide
 example : reviewMediationDuties true true = (true, true) := by decide
+```
+
+</details>
+
+### [天津市石油天然气管道保护条例](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c84ba00df5)
+
+索引公布日 2021-09-27，施行日 2021-11-01。
+
+> 第二十三条　在穿越河流的管道线路中心线两侧各五百米地域范围内，禁止抛锚、拖锚、挖砂、挖泥、采石、水下爆破。但在保障管道安全的条件下，为防洪和航道通畅而进行的养护疏浚作业除外。
+
+[第 23 条 · 河道穿越管线保护的作业限制与例外 · 查看 Lean 形式化](天津市石油天然气管道保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 河道穿越管线保护的作业限制与例外。法定保护范围内禁止列明作业，保障管道安全而为防洪航道畅通开展养护疏浚除外 -/
+def riverCrossingPipelineProtectionDuty (protectedRiverCrossingArea listedActivity pipelineSafetyEnsured maintenanceDredging floodControlAndNavigation : Bool) : Bool :=
+  protectedRiverCrossingArea && listedActivity && !(pipelineSafetyEnsured && maintenanceDredging && floodControlAndNavigation)
+
+theorem riverCrossingPipelineProtectionDutyBoundary :
+    riverCrossingPipelineProtectionDuty true true true true false = true ∧ riverCrossingPipelineProtectionDuty true true true true true = false := by decide
+
+example : riverCrossingPipelineProtectionDuty true true true true false = true := by decide
+example : riverCrossingPipelineProtectionDuty true true true true true = false := by decide
+```
+
+</details>
+
+> 第二十四条　在管道专用隧道中心线两侧各一千米地域范围内，除本条第二款规定的情形外，禁止采石、采矿、爆破。
+> 在前款规定的地域范围内，因修建铁路、公路、水利工程等公共工程，确需实施采石、爆破作业的，应当经管道所在地的区发展改革部门批准，并采取必要的安全防护措施，方可实施。
+
+[第 24 条 · 管道专用隧道保护区的公共工程审批 · 查看 Lean 形式化](天津市石油天然气管道保护条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管道专用隧道保护区的公共工程审批。保护范围内公共工程确需开展条列作业须经所在地的区发展改革部门批准并采取必要安全措施 -/
+def pipelineTunnelPublicWorksApproval (tunnelProtectionArea qualifyingPublicProject listedWorkNeeded approvedByLocalDistrictDevelopmentDepartment statutorySafetyMeasures : Bool) : Bool :=
+  tunnelProtectionArea && qualifyingPublicProject && listedWorkNeeded && approvedByLocalDistrictDevelopmentDepartment && statutorySafetyMeasures
+
+theorem pipelineTunnelPublicWorksApprovalBoundary :
+    pipelineTunnelPublicWorksApproval true true true true true = true ∧ pipelineTunnelPublicWorksApproval true true true true false = false := by decide
+
+example : pipelineTunnelPublicWorksApproval true true true true true = true := by decide
+example : pipelineTunnelPublicWorksApproval true true true true false = false := by decide
 ```
 
 </details>
@@ -8628,6 +10596,27 @@ theorem qualifiesForDrugServiceSupportRule (socialOrganization : Bool) (socialWo
 
 example : qualifiesForDrugServiceSupport false true true false false = true := by decide
 example : qualifiesForDrugServiceSupport false true false false false = false := by decide
+```
+
+</details>
+
+> 第二十一条　公安机关负责毒品查缉，毒品原植物禁种，吸贩毒重点问题整治，毒品案件侦查，吸毒人员查处和动态管控，涉毒重点场所整治等工作。
+
+[第 21 条 · 公安禁毒工作职责 · 查看 Lean 形式化](天津市禁毒条例.lean#L184)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公安禁毒工作职责。公安负责毒品查缉、禁止种植、依法办理案和治理所列相关事项 -/
+def policeDrugControlAdministration (publicSecurityAuthority drugControlEnforcement illegalCultivationControl criminalCaseInvestigation designatedVenueGovernance : Bool) : Bool :=
+  publicSecurityAuthority && (drugControlEnforcement || illegalCultivationControl || criminalCaseInvestigation || designatedVenueGovernance)
+
+theorem policeDrugControlAdministrationBoundary :
+    policeDrugControlAdministration true true true true true = true ∧ policeDrugControlAdministration false true true true true = false := by decide
+
+example : policeDrugControlAdministration true true true true true = true := by decide
+example : policeDrugControlAdministration false true true true true = false := by decide
 ```
 
 </details>
@@ -8883,6 +10872,27 @@ example : lawfulOutboundOversight false true true = false := by decide
 
 索引公布日 2026-09-23，施行日 2026-11-01。
 
+> 第七条　本市加强与北京市、河北省突发事件应对区域合作与交流，强化信息互通、资源共享和重大突发事件联防联控，在应急预案联编联演、应急指挥会商研判、应急处置和应急救援机制建设等方面加强协同联动，提升区域突发事件协同应对能力。
+
+[第 7 条 · 京津冀突发事件协作职责 · 查看 Lean 形式化](天津市突发事件应对条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 京津冀突发事件协作职责。天津同北京河北共享信息资源、开展联防联控及预案协调 -/
+def regionalEmergencyCoordination (beijingOrHebeiPartner sharedInformationAndResources jointPreparedness : Bool) : Bool :=
+  beijingOrHebeiPartner && sharedInformationAndResources && jointPreparedness
+
+theorem regionalEmergencyCoordinationBoundary :
+    regionalEmergencyCoordination true true true = true ∧ regionalEmergencyCoordination true true false = false := by decide
+
+example : regionalEmergencyCoordination true true true = true := by decide
+example : regionalEmergencyCoordination true true false = false := by decide
+```
+
+</details>
+
 > 第六十二条　市和区人民政府及其有关部门为应对突发事件的紧急需要，可以依法征用单位或者个人的房屋、设备、设施、场地、交通工具和其他财产。
 > 被征用的财产在使用完毕或者突发事件应急处置工作结束后，应当及时返还。财产被征用或者征用后毁损、灭失的，应当按照有关规定给予公平、合理的补偿。
 
@@ -8904,6 +10914,27 @@ theorem responseEndRequiresReturnAndCompensation (useEnded : Bool) :
 example : requisitionObligations true true false = (true, true) := by decide
 example : requisitionObligations true false false = (false, true) := by decide
 example : requisitionObligations false false true = (false, false) := by decide
+```
+
+</details>
+
+> 第六十四条　突发事件的威胁和危害得到控制或者消除的，履行统一领导职责或者组织处置突发事件的人民政府应当宣布解除应急响应，停止执行应急处置措施，有序撤离现场应急救援人员，同时视情况采取或者继续实施疫病防治、疫情或者灾害监控、污染治理、宣传疏导以及心理援助等必要措施，防止发生自然灾害、事故灾难、公共卫生事件的次生衍生事件或者重新引发社会安全事件，组织受影响地区尽快恢复社会秩序。
+
+[第 64 条 · 法定政府解除应急的条件 · 查看 Lean 形式化](天津市突发事件应对条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法定政府解除应急的条件。突发事件威胁危害得到控制或消除时由统一领导或处置政府宣布解除响应 -/
+def emergencyResponseTerminationRequired (threatControlled threatEliminated unifiedLeadingGovernment governmentOrganizingResponse : Bool) : Bool :=
+  (threatControlled || threatEliminated) && (unifiedLeadingGovernment || governmentOrganizingResponse)
+
+theorem emergencyResponseTerminationRequiredBoundary :
+    emergencyResponseTerminationRequired true true true true = true ∧ emergencyResponseTerminationRequired true true false false = false := by decide
+
+example : emergencyResponseTerminationRequired true true true true = true := by decide
+example : emergencyResponseTerminationRequired true true false false = false := by decide
 ```
 
 </details>
@@ -8947,9 +10978,160 @@ example : activationProcedureSatisfied .crossDistrict false true true true = fal
 
 </details>
 
+### [天津市绿化条例](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1fc1384755)
+
+索引公布日 2026-07-30，施行日 2026-08-15。
+
+> 第二十七条　依托水系、道路、公园绿地、防护林带等自然资源和线性廊道，统筹规划和建设纵横贯通的绿道网络，坚持自然生态、简约多样，为公众提供便捷舒适的慢行、健身、休闲空间。
+
+[第 27 条 · 绿道网络的资源依托及公众用途 · 查看 Lean 形式化](天津市绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 绿道网络的资源依托及公众用途。依托自然资源或线性廊道统筹规划和建设贯通绿道，为公众提供慢行健身休闲空间 -/
+def greenwayNetworkPlanning (naturalResource linearCorridor coordinatedNetworkPlanning publicRecreationalService : Bool) : Bool :=
+  (naturalResource || linearCorridor) && coordinatedNetworkPlanning && publicRecreationalService
+
+theorem greenwayNetworkPlanningBoundary :
+    greenwayNetworkPlanning true true true true = true ∧ greenwayNetworkPlanning true true true false = false := by decide
+
+example : greenwayNetworkPlanning true true true true = true := by decide
+example : greenwayNetworkPlanning true true true false = false := by decide
+```
+
+</details>
+
 ### [天津市网络安全和信息化条例](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d763ae3b028eb)
 
 索引公布日 2026-03-27，施行日 2026-05-01。
+
+> 第三条　本市网络安全和信息化工作坚持中国共产党的领导，贯彻总体国家安全观，坚持网络安全与信息化发展并重，遵循统筹规划、融合创新、开放共享、保障安全、赋能发展的原则，提升网络安全保护能力和信息化发展水平。
+
+[第 3 条 · 网络安全与信息化统筹原则 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 网络安全与信息化统筹原则。坚持党领导，统筹规划、融合创新、开放共享、保障安全及赋能发展 -/
+def networkInformationPlanningPrinciples (partyLeadership securityAndDevelopment integratedPlanning openSharing safetySafeguard : Bool) : Bool :=
+  partyLeadership && securityAndDevelopment && integratedPlanning && openSharing && safetySafeguard
+
+theorem networkInformationPlanningPrinciplesBoundary :
+    networkInformationPlanningPrinciples true true true true true = true ∧ networkInformationPlanningPrinciples true true true true false = false := by decide
+
+example : networkInformationPlanningPrinciples true true true true true = true := by decide
+example : networkInformationPlanningPrinciples true true true true false = false := by decide
+```
+
+</details>
+
+> 第四条　市和区人民政府应当将网络安全和信息化工作纳入国民经济和社会发展规划，制定并组织实施网络安全和信息化发展政策措施。
+
+[第 4 条 · 市区网络安全信息化规划 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L80)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市区网络安全信息化规划。列入经济社会发展规划，制定组织实施有关政策 -/
+def governmentNetworkInformatizationPlanning (cityOrDistrictGovernment includedInEconomicSocialPlan developsAndImplementsPolicy : Bool) : Bool :=
+  cityOrDistrictGovernment && includedInEconomicSocialPlan && developsAndImplementsPolicy
+
+theorem governmentNetworkInformatizationPlanningBoundary :
+    governmentNetworkInformatizationPlanning true true true = true ∧ governmentNetworkInformatizationPlanning true true false = false := by decide
+
+example : governmentNetworkInformatizationPlanning true true true = true := by decide
+example : governmentNetworkInformatizationPlanning true true false = false := by decide
+```
+
+</details>
+
+> 第七条　本市加强与北京市、河北省在信息化发展领域的合作，在网络互通、资源共享、服务协同等方面开展协同联动，加强网络安全和工业互联网等重点产业链分工协作，优化区域产业布局，以信息化、数智化赋能区域高质量发展。
+
+[第 7 条 · 京津冀信息化区域联动 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 京津冀信息化区域联动。与北京河北加强网络资源服务合作和重点产业分工 -/
+def regionalDigitalCooperation (beijingPartner hebeiPartner regionalInformationCooperation resourceOrServiceCoordination : Bool) : Bool :=
+  (beijingPartner || hebeiPartner) && regionalInformationCooperation && resourceOrServiceCoordination
+
+theorem regionalDigitalCooperationBoundary :
+    regionalDigitalCooperation true true true true = true ∧ regionalDigitalCooperation true true true false = false := by decide
+
+example : regionalDigitalCooperation true true true true = true := by decide
+example : regionalDigitalCooperation true true true false = false := by decide
+```
+
+</details>
+
+> 第十条　本市建立健全网络安全保障工作体系，加强网络安全风险防范、监测预警、应急处置等工作，防范和处置网络安全风险，提升网络安全保护能力，保障网络、关键信息基础设施、重要信息基础设施和数据的安全。
+
+[第 10 条 · 网络安全治理职责 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L108)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 网络安全治理职责。建立网络安全保障体系，开展风险防范监测预警和应急处置 -/
+def networkRiskGovernanceDuties (securityGovernanceFramework riskPrevention monitoringAndWarning incidentResponse : Bool) : Bool :=
+  securityGovernanceFramework && riskPrevention && monitoringAndWarning && incidentResponse
+
+theorem networkRiskGovernanceDutiesBoundary :
+    networkRiskGovernanceDuties true true true true = true ∧ networkRiskGovernanceDuties true true true false = false := by decide
+
+example : networkRiskGovernanceDuties true true true true = true := by decide
+example : networkRiskGovernanceDuties true true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　本市推进网络安全社会化服务体系建设，鼓励有关企业、机构依法开展网络安全认证、检测和风险评估等安全服务，提高网络安全保护水平。
+
+[第 19 条 · 社会化安全服务鼓励 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L122)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社会化安全服务鼓励。鼓励机构企业依法开展网络安全认证、检测和风险评估 -/
+def lawfulNetworkSecurityServices (enterprise institution lawfulService certification defensiveAssessment riskEvaluation : Bool) : Bool :=
+  (enterprise || institution) && lawfulService && (certification || defensiveAssessment || riskEvaluation)
+
+theorem lawfulNetworkSecurityServicesBoundary :
+    lawfulNetworkSecurityServices true true true true true true = true ∧ lawfulNetworkSecurityServices true true false true true true = false := by decide
+
+example : lawfulNetworkSecurityServices true true true true true true = true := by decide
+example : lawfulNetworkSecurityServices true true false true true true = false := by decide
+```
+
+</details>
+
+> 第二十条　本市加强网络信息安全保障，依法规范网络数据处理活动，强化个人信息保护和网络信息内容管理，深化网络生态治理。
+
+[第 20 条 · 网络数据依法治理和个资保护 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L136)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 网络数据依法治理和个资保护。加强安全保障、规范数据处理及个人信息保护 -/
+def lawfulDataAndPersonalInformationGovernance (municipalOnlineGovernance lawfulDataProcessing personalInformationProtection : Bool) : Bool :=
+  municipalOnlineGovernance && lawfulDataProcessing && personalInformationProtection
+
+theorem lawfulDataAndPersonalInformationGovernanceBoundary :
+    lawfulDataAndPersonalInformationGovernance true true true = true ∧ lawfulDataAndPersonalInformationGovernance true true false = false := by decide
+
+example : lawfulDataAndPersonalInformationGovernance true true true = true := by decide
+example : lawfulDataAndPersonalInformationGovernance true true false = false := by decide
+```
+
+</details>
 
 > 第二十四条　利用网络处理个人信息应当遵循合法、正当、必要和诚信原则，不得通过误导、欺诈、胁迫等方式处理个人信息。
 > 处理个人信息应当具有明确、合理的目的，并应当与处理目的直接相关，采取对个人权益影响最小的方式。收集个人信息，应当限于实现处理目的的最小范围，不得过度收集个人信息。
@@ -8983,6 +11165,90 @@ theorem writtenRequirementDependsOnWrittenConsent (ordinary separate written : B
 example : consentSatisfied .written false false true = true := by decide
 example : consentSatisfied .written true true false = false := by decide
 example : consentSatisfied .exempt false false false = true := by decide
+```
+
+</details>
+
+> 第二十七条　本市深化网络信息内容生态治理，依法处置违法信息和不良信息，规范网络传播秩序，营造清朗网络空间。
+
+[第 27 条 · 网络有害信息的依法治理职责 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L150)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 网络有害信息的依法治理职责。对违法及不良信息依法处置、规范网络传播秩序 -/
+def onlineInformationContentGovernance (onlineInformation illegalContent harmfulContent lawfulHandling : Bool) : Bool :=
+  onlineInformation && (illegalContent || harmfulContent) && lawfulHandling
+
+theorem onlineInformationContentGovernanceBoundary :
+    onlineInformationContentGovernance true true true true = true ∧ onlineInformationContentGovernance true true true false = false := by decide
+
+example : onlineInformationContentGovernance true true true true = true := by decide
+example : onlineInformationContentGovernance true true true false = false := by decide
+```
+
+</details>
+
+> 第三十条　本市推进信息化发展，以数字化、智能化转型升级为重点，推动信息技术在农业、制造业、服务业以及政务服务、社会民生等领域的应用场景建设和融合创新，培育壮大信息产业和数字经济，发挥信息化对经济社会发展的驱动引领作用，因地制宜发展新质生产力。
+
+[第 30 条 · 信息化数字转型的适用领域 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L164)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 信息化数字转型的适用领域。推进农业制造服务政务民生等数字转型和创新 -/
+def digitizationDevelopmentPolicy (digitizationProgram agriculture manufacturing services publicAdministration communityServices : Bool) : Bool :=
+  digitizationProgram && (agriculture || manufacturing || services || publicAdministration || communityServices)
+
+theorem digitizationDevelopmentPolicyBoundary :
+    digitizationDevelopmentPolicy true true true true true true = true ∧ digitizationDevelopmentPolicy false true true true true true = false := by decide
+
+example : digitizationDevelopmentPolicy true true true true true true = true := by decide
+example : digitizationDevelopmentPolicy false true true true true true = false := by decide
+```
+
+</details>
+
+> 第四十六条　市教育、科技、网信等部门应当支持高等学校、科研院所等加强网络安全和信息化基础研究、应用研究，促进高等学校、科研院所开展跨学科、跨专业研究，支持高等学校加强计算机科学与技术、网络空间安全、密码科学与技术、电子信息等网络安全和信息化基础学科建设，优化前沿交叉学科布局，搭建交叉学科发展平台，支持建设国家一流网络安全学院。
+
+[第 46 条 · 部门支持高校科研网络领域研究 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L178)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部门支持高校科研网络领域研究。教育科技网信等部门支持高校科研机构开展网络安全信息化研究及跨学科平台建设 -/
+def publicSupportForNetworkResearch (listedMunicipalAuthority university researchInstitution foundationalResearch appliedResearch interdisciplinaryResearch : Bool) : Bool :=
+  listedMunicipalAuthority && (university || researchInstitution) && (foundationalResearch || appliedResearch || interdisciplinaryResearch)
+
+theorem publicSupportForNetworkResearchBoundary :
+    publicSupportForNetworkResearch true true true true true true = true ∧ publicSupportForNetworkResearch false true true true true true = false := by decide
+
+example : publicSupportForNetworkResearch true true true true true true = true := by decide
+example : publicSupportForNetworkResearch false true true true true true = false := by decide
+```
+
+</details>
+
+> 第四十八条　网络安全和信息化相关行业组织按照章程，加强行业自律，指导会员加强网络安全保护，推动信息技术应用，开展学术交流和科普教育，参与政策咨询和标准制定，促进行业健康发展。
+
+[第 48 条 · 行业组织自律和教育职责 · 查看 Lean 形式化](天津市网络安全和信息化条例.lean#L192)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行业组织自律和教育职责。依据章程自律、指导网络安全保护并开展交流科普政策咨询标准活动 -/
+def informationIndustryBodySelfGovernance (networkInformationIndustryBody underCharter memberProtectionGuidance industrySelfGovernance : Bool) : Bool :=
+  networkInformationIndustryBody && underCharter && memberProtectionGuidance && industrySelfGovernance
+
+theorem informationIndustryBodySelfGovernanceBoundary :
+    informationIndustryBodySelfGovernance true true true true = true ∧ informationIndustryBodySelfGovernance true true true false = false := by decide
+
+example : informationIndustryBodySelfGovernance true true true true = true := by decide
+example : informationIndustryBodySelfGovernance true true true false = false := by decide
 ```
 
 </details>
@@ -9074,9 +11340,57 @@ example : fertilizerDataConfidentiality true false true true = false := by decid
 
 </details>
 
+### [天津市节约用水条例](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a435dcf263f)
+
+索引公布日 2021-07-30，施行日 2021-07-30。
+
+> 第三十三条　取用地热水的单位，有条件的应当对地热水进行梯级开发利用，地热水利用后必须进行回灌，回灌水质应当符合回灌标准。
+
+[第 33 条 · 地热水的利用后回灌合规义务 · 查看 Lean 形式化](天津市节约用水条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地热水的利用后回灌合规义务。单位利用地热水后必须依法回灌并满足回灌水质标准 -/
+def geothermalWaterReinjectionDuty (geothermalWaterUser utilizedGeothermalWater reinjected meetsReinjectionWaterStandard : Bool) : Bool :=
+  geothermalWaterUser && utilizedGeothermalWater && reinjected && meetsReinjectionWaterStandard
+
+theorem geothermalWaterReinjectionDutyBoundary :
+    geothermalWaterReinjectionDuty true true true true = true ∧ geothermalWaterReinjectionDuty true true true false = false := by decide
+
+example : geothermalWaterReinjectionDuty true true true true = true := by decide
+example : geothermalWaterReinjectionDuty true true true false = false := by decide
+```
+
+</details>
+
 ### [天津市蓄滞洪区管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bb95f72f72)
 
 索引公布日 2010-09-25，施行日 2010-09-25。
+
+> 第十六条　蓄滞洪区围堤的管理范围是从围堤内、外坡脚各向外延伸三十米；保护范围是从管理范围外沿各向外延伸三十米。
+> 围堤管理范围内禁止采砂、取土、弃置砂石、爆破、打井、钻探、挖筑鱼塘、存放物料、建房、开采地下资源、考古发掘。
+> 围堤保护范围内禁止采砂、取土、爆破、打井、钻探、挖筑鱼塘。
+
+[第 16 条 · 围堤管理及保护范围的不同禁令 · 查看 Lean 形式化](天津市蓄滞洪区管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 围堤管理及保护范围的不同禁令。两区域共有禁止类别，部分活动仅在管理范围内禁止 -/
+def floodStorageDikeActivityBan (listedBothZonesActivity managementArea protectionArea managementOnlyProhibitedActivity : Bool) : Bool :=
+  (listedBothZonesActivity && (managementArea || protectionArea)) || (managementOnlyProhibitedActivity && managementArea)
+
+theorem floodStorageDikeActivityBanBoundary :
+    floodStorageDikeActivityBan true true true true = true ∧ floodStorageDikeActivityBan true false false true = false := by decide
+
+example : floodStorageDikeActivityBan true true true true = true := by decide
+example : floodStorageDikeActivityBan true false false true = false := by decide
+```
+
+</details>
 
 > 第二十七条　当事人对行政处罚决定不服的，可以依法申请行政复议或者向人民法院提起行政诉讼。当事人逾期不申请复议，也不起诉，又不履行处罚决定的，由作出处罚决定的机关申请人民法院强制执行。
 
@@ -9155,6 +11469,27 @@ example : railPlanningParallelImplementation true true true true true true false
 
 索引公布日 2021-07-30，施行日 2021-09-01。
 
+> 第七条　本市加强与北京市、河北省在院前医疗急救服务领域的交流与合作，推动构建跨区域联动机制，促进京津冀院前医疗急救服务工作协同发展。
+
+[第 7 条 · 院前急救跨区域合作职责 · 查看 Lean 形式化](天津市院前医疗急救服务条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 院前急救跨区域合作职责。天津与北京河北加强交流合作并推进跨区域联动 -/
+def crossRegionEmergencyMedicalCoordination (partnerIsBeijingOrHebei prehospitalEmergencyServices regionalCoordination : Bool) : Bool :=
+  partnerIsBeijingOrHebei && prehospitalEmergencyServices && regionalCoordination
+
+theorem crossRegionEmergencyMedicalCoordinationBoundary :
+    crossRegionEmergencyMedicalCoordination true true true = true ∧ crossRegionEmergencyMedicalCoordination true true false = false := by decide
+
+example : crossRegionEmergencyMedicalCoordination true true true = true := by decide
+example : crossRegionEmergencyMedicalCoordination true true false = false := by decide
+```
+
+</details>
+
 > 第二十三条　院前医疗急救病历由院前医疗急救机构按照医疗机构病历管理规定管理，保存时间按照门（急）诊病历管理规定执行。
 > 院前医疗急救呼叫电话录音、派车记录等资料应当至少保存三年。
 
@@ -9223,6 +11558,28 @@ example : ¬ approvedBudgetMaterialsDisclosedOnTime true true false 21 := by
 
 </details>
 
+> 第四十条　本章规定的公开事项，涉及国家秘密的除外。
+> 附 则
+
+[第 40 条 · 预算审查章节公开事项的保密例外 · 查看 Lean 形式化](天津市预算审查监督条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预算审查章节公开事项的保密例外。本章规定公开事项涉及国家秘密的除外 -/
+def budgetDisclosureSecrecyException (chapterDisclosureMatter stateSecret : Bool) : Bool :=
+  chapterDisclosureMatter && !stateSecret
+
+theorem budgetDisclosureSecrecyExceptionBoundary :
+    budgetDisclosureSecrecyException true false = true ∧ budgetDisclosureSecrecyException true true = false := by decide
+
+example : budgetDisclosureSecrecyException true false = true := by decide
+example : budgetDisclosureSecrecyException true true = false := by decide
+```
+
+</details>
+
 ### [天津市预防和治理校园欺凌若干规定](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5d4a40931c6)
 
 索引公布日 2018-11-21，施行日 2018-11-21。
@@ -9269,9 +11626,84 @@ example : bullyingGovernanceAccountability true true false = false := by decide
 
 </details>
 
+### [天津市食品安全条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c660e621058d0)
+
+索引公布日 2023-11-29，施行日 2024-05-01。
+
+> 第九十三条　本条例施行前已经取得的食品小作坊登记证、食品摊贩备案证，在其有效期内继续有效。
+
+[第 93 条 · 新条例施行前的登记备案证件有效期 · 查看 Lean 形式化](天津市食品安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新条例施行前的登记备案证件有效期。食品小作坊登记证及摊贩备案证于2024年5月1日施行前已取得的，在其有效期内继续有效；按有效年月日整数传入颁证日 -/
+inductive LegacyFoodCredential where
+  | workshopRegistration | vendorFiling | other
+
+def legacyFoodCredentialTransition (credential : LegacyFoodCredential)
+    (issuedOn : Nat) (stillWithinValidity : Bool) : Bool :=
+  stillWithinValidity && decide (issuedOn < 20240501) &&
+    match credential with
+    | .workshopRegistration | .vendorFiling => true
+    | .other => false
+
+theorem previousFoodCredentialsTransitionDate :
+    legacyFoodCredentialTransition .workshopRegistration 20240430 true = true ∧
+    legacyFoodCredentialTransition .workshopRegistration 20240501 true = false := by decide
+
+example : legacyFoodCredentialTransition .vendorFiling 20240430 true = true := by decide
+example : legacyFoodCredentialTransition .vendorFiling 20240430 false = false := by decide
+```
+
+</details>
+
 ### [天津新技术产业园区管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcdd97223bbb)
 
 索引公布日 2016-03-30，施行日 2016-03-30。
+
+> 第二条　天津新技术产业园区（以下简称园区）是经中华人民共和国国务院批准的国家高新技术产业开发区。园区由华苑产业区，政策区和京津塘高速公路沿线高新技术产业带各辐射区（以下简称辐射区）组成。
+> 华苑产业区、政策区和辐射区按照国务院批准的区域范围和面积界定。
+
+[第 2 条 · 园区组成与范围 · 查看 Lean 形式化](天津新技术产业园区管理条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 园区组成与范围。华苑产业区政策区辐射区按国务院批准范围界定 -/
+def tianjinTechnologyParkArea (approvedScope huayuan policyArea radiationArea : Bool) : Bool :=
+  approvedScope && (huayuan || policyArea || radiationArea)
+
+theorem technologyParkAreaBoundary : tianjinTechnologyParkArea true false false true = true := by decide
+
+example : tianjinTechnologyParkArea true true false false = true := by decide
+example : tianjinTechnologyParkArea false true false false = false := by decide
+```
+
+</details>
+
+> 第十九条　初审合格的高新技术企业，位于华苑产业区和政策区内的依法到园区工商、税务管理部门办理工商、税务登记；位于辐射区内的依法到所在区、县工商、税务管理部门办理工商、税务登记。
+
+[第 19 条 · 高新企业工商税务登记机关 · 查看 Lean 形式化](天津新技术产业园区管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 高新企业工商税务登记机关。初审合格后华苑产业区和政策区到园区部门登记，辐射区去所在区县登记 -/
+def highTechRegistrationAtProperOffice
+    (prequalified huayuanOrPolicy radiationArea parkOffice districtCountyOffice : Bool) : Bool :=
+  prequalified && ((huayuanOrPolicy && parkOffice) || (radiationArea && districtCountyOffice))
+
+theorem technologyParkRegistrationBoundary : highTechRegistrationAtProperOffice true true false true false = true ∧ highTechRegistrationAtProperOffice true true false false true = false := by decide
+
+example : highTechRegistrationAtProperOffice true false true false true = true := by decide
+example : highTechRegistrationAtProperOffice false false true false true = false := by decide
+```
+
+</details>
 
 > 第二十条　初审合格的高新技术企业经营期满一年的，应当向园区管委会提出认定申请。经园区管委会审核，符合本条例第十七条规定的，即认定为高新技术企业，发给高新技术企业认定证书，并批准其正式享受本条例规定的优惠待遇。经审核不合格的企业，不得享受本条例规定的优惠待遇，并由税务部门追缴该企业已被减免的税款。
 
@@ -9299,6 +11731,95 @@ example : ¬ recognitionApplicationRequired true 0 := by
 example : ¬ recognitionApplicationRequired false 2 := by
   unfold recognitionApplicationRequired
   decide
+```
+
+</details>
+
+> 第三十一条　园区内的高新技术企业，按百分之十五的税率征收企业所得税。
+
+[第 31 条 · 历史文本税率 · 查看 Lean 形式化](天津新技术产业园区管理条例.lean#L72)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 历史文本税率。园区高新技术企业档案规定企业所得税税率为百分之十五 -/
+def highTechTaxRateMatches (eligibleParkEnterprise : Bool) (percent : Nat) : Bool :=
+  eligibleParkEnterprise && decide (percent = 15)
+
+theorem highTechEnterpriseTaxRateBoundary : highTechTaxRateMatches true 15 = true ∧ highTechTaxRateMatches true 16 = false := by decide
+
+example : highTechTaxRateMatches true 15 = true := by decide
+example : highTechTaxRateMatches false 15 = false := by decide
+```
+
+</details>
+
+> 第三十二条　新办的高新技术企业自投产年度起，第一年和第二年免征企业所得税。
+> 对被认定为高新技术企业的生产性外商投资企业，从获利年度起，第一年和第二年免征企业所得税，第三年至第五年减半征收企业所得税。
+
+[第 32 条 · 档案版本免减企业所得税期间 · 查看 Lean 形式化](天津新技术产业园区管理条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案版本免减企业所得税期间。新办高企投产后头两年免税；认定为高企的生产性外企自获利后头两年免税、第三至第五年减半 -/
+inductive HighTechHistoricRelief where
+  | exempt | halfRate | ordinary
+  deriving DecidableEq
+
+def newHighTechHistoricRelief (yearFromProduction : Nat) : HighTechHistoricRelief :=
+  if 1 ≤ yearFromProduction ∧ yearFromProduction ≤ 2 then .exempt else .ordinary
+
+def foreignHighTechHistoricRelief (yearFromProfit : Nat) : HighTechHistoricRelief :=
+  if 1 ≤ yearFromProfit ∧ yearFromProfit ≤ 2 then .exempt
+  else if 3 ≤ yearFromProfit ∧ yearFromProfit ≤ 5 then .halfRate else .ordinary
+
+theorem highTechEnterpriseTaxReliefBoundary : foreignHighTechHistoricRelief 2 = .exempt ∧ foreignHighTechHistoricRelief 3 = .halfRate ∧ foreignHighTechHistoricRelief 6 = .ordinary := by decide
+
+example : newHighTechHistoricRelief 2 = .exempt := by decide
+example : newHighTechHistoricRelief 3 ≠ .exempt := by decide
+```
+
+</details>
+
+> 第三十三条　园区内的高新技术企业进行技术转让，以及在技术转让过程中发生的与技术转让有关的技术咨询、技术服务、技术培训的所得，年净收入在五十万元以下部分，免征企业所得税。
+
+[第 33 条 · 技术转让相关所得免税部分 · 查看 Lean 形式化](天津新技术产业园区管理条例.lean#L107)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 技术转让相关所得免税部分。经确认符合的技术转让及所列活动年净收入中免税部分最多五十万元 -/
+def eligibleTechnicalIncomeExemptPortion (coveredParkEnterprise eligibleIncome : Bool) (annualNetYuan : Nat) : Nat :=
+  if coveredParkEnterprise && eligibleIncome then min annualNetYuan 500000 else 0
+
+theorem technologyTransferIncomeExemptionBoundary : eligibleTechnicalIncomeExemptPortion true true 500001 = 500000 := by decide
+
+example : eligibleTechnicalIncomeExemptPortion true true 499999 = 499999 := by decide
+example : eligibleTechnicalIncomeExemptPortion false true 499999 = 0 := by decide
+```
+
+</details>
+
+> 第三十五条　园区内高新技术企业自筹资金新建的技术开发和生产经营用房，按照国家产业政策规定，免征固定资产投资方向调节税。
+
+[第 35 条 · 历史文本中新建开发经营用房调节税免税条件 · 查看 Lean 形式化](天津新技术产业园区管理条例.lean#L120)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 历史文本中新建开发经营用房调节税免税条件。园区高新企业自筹新建技术开发或产营用房并符合国家产业政策时免征 -/
+def developmentBuildingHistoricRelief (parkHighTech selfFinanced newlyBuilt coveredUses agreesWithNationalPolicy : Bool) : Bool :=
+  parkHighTech && selfFinanced && newlyBuilt && coveredUses && agreesWithNationalPolicy
+
+theorem developmentBuildingInvestmentTaxReliefBoundary : developmentBuildingHistoricRelief true true true true false = false := by decide
+
+example : developmentBuildingHistoricRelief true true true true true = true := by decide
+example : developmentBuildingHistoricRelief true false true true true = false := by decide
 ```
 
 </details>
@@ -9365,68 +11886,75 @@ example : mayAssignMunicipalPower true false true = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [中国（天津）自由贸易试验区条例](原文/中国（天津）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183cb0c674e6ffe) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 6 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 9 条 · 分项义务](条文补录301.lean#L14) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 11 条 · 层级履行核对](条文补录4701.lean#L13) · [第 12 条 · 公示公开要求](条文补录2401.lean#L11) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 14 条 · 制度或文件的指定形成与实施阶段](条文补录31501.lean#L9) · [第 15 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 16 条 · 支持职责核对](条文补录2801.lean#L13) · [第 17 条 · 鼓励事项](条文补录1501.lean#L12) · [第 18 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 19 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 20 条 · 支持事项](条文补录1501.lean#L26) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 25 条 · 鼓励事项](条文补录1501.lean#L40) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 27 条 · 本地事项的依据条件与匹配结果](条文补录31301.lean#L9) · [第 28 条 · 支持事项](条文补录1501.lean#L54) · [29](中国（天津）自由贸易试验区条例.lean#L11) · [第 30 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 32 条 · 鼓励事项](条文补录1501.lean#L68) · [第 33 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 34 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 36 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 38 条 · 鼓励事项](条文补录1501.lean#L82) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 40 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 41 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 42 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 43 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 44 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 46 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 47 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L31) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 49 条 · 制度建立的事项与责任范围](条文补录25201.lean#L12) · [第 50 条 · 支持事项](条文补录1501.lean#L96) · [第 51 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 52 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 54 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 55 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 56 条 · 公示公开要求](条文补录2401.lean#L24) · [第 57 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 58 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 59 条 · 工作措施与目标分列核对](条文补录10401.lean#L164) · [第 60 条 · 工作措施与目标分列核对](条文补录10401.lean#L183) · [第 61 条 · 工作措施与目标分列核对](条文补录10401.lean#L202) · [第 62 条 · 配合职责核对](条文补录2801.lean#L26) · [第 63 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 64 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 65 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 66 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 67 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 68 条 · 施行日](条文补录14401.lean#L14) |
-| [天津国家自主创新示范区条例](原文/天津国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ec8e3282235) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 推进职责核对](条文补录2801.lean#L39) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 5 条 · 制度建立和完善分项核对](条文补录14814.lean#L11) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 清单职责适用](条文补录2001.lean#L13) · [第 8 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [9](天津国家自主创新示范区条例.lean#L11) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 11 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 14 条 · 支持职责核对](条文补录2801.lean#L52) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 16 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L11) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L221) · [第 19 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L11) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 22 条 · 鼓励事项](条文补录1501.lean#L110) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 24 条 · 支持事项](条文补录1501.lean#L124) · [第 25 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 26 条 · 层级履行核对](条文补录4701.lean#L28) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L240) · [第 28 条 · 鼓励事项](条文补录1501.lean#L138) · [第 29 条 · 制定文件](条文补录1601.lean#L25) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 33 条 · 鼓励事项](条文补录1501.lean#L152) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 38 条 · 支持事项](条文补录1501.lean#L166) · [第 39 条 · 支持事项](条文补录1501.lean#L180) · [第 40 条 · 可选行为记录](条文补录9901.lean#L12) · [第 41 条 · 施行日](条文补录14204.lean#L14) |
-| [天津市不动产登记条例](原文/天津市不动产登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaccbfdc6b2c) | 80 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14206.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 5 条 · 主体许可行为](条文补录901.lean#L12) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L259) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 9 条 · 主体许可行为](条文补录901.lean#L25) · [第 10 条 · 任一情形](条文补录001.lean#L14) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 15 条 · 分句条件义务](条文补录601.lean#L27) · [第 16 条 · 任一情形](条文补录001.lean#L34) · [第 17 条 · 数量下限](条文补录101.lean#L13) · [第 18 条 · 期限余量](数值规则.lean#L11) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 21 条 · 义务](行为规范001.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L16) · [23](天津市不动产登记条例.lean#L11) · [第 24 条 · 条件许可行为](条文补录901.lean#L38) · [第 25 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 26 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 27 条 · 按项核对择一事由](条文补录9301.lean#L29) · [第 28 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 29 条 · 列举情形之一](条文补录301.lean#L53) · [第 30 条 · 可选行为记录](条文补录9901.lean#L31) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 32 条 · 日数余量](条文补录001.lean#L51) · [第 33 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [36](天津市不动产登记条例.lean#L26) · [第 37 条 · 条件许可行为](条文补录901.lean#L51) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 39 条 · 触发事实下的义务记录](条文补录14207.lean#L13) · [第 40 条 · 条件许可行为](条文补录901.lean#L64) · [第 41 条 · 触发事实下的义务记录](条文补录14207.lean#L30) · [第 42 条 · 但书及除外情形与一般规则](条文补录23301.lean#L8) · [第 43 条 · 分句条件义务](条文补录601.lean#L40) · [第 44 条 · 条件许可行为](条文补录901.lean#L77) · [第 45 条 · 任一情形](条文补录001.lean#L65) · [第 46 条 · 列举情形之一](条文补录301.lean#L74) · [第 47 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 48 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 49 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L28) · [第 50 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 51 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 52 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 53 条 · 条件义务](条文补录401.lean#L28) · [第 54 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 55 条 · 条件义务](条文补录401.lean#L41) · [第 56 条 · 触发事实下的义务记录](条文补录14207.lean#L47) · [第 57 条 · 任一情形](条文补录001.lean#L85) · [第 58 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 59 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 60 条 · 前件和对应事项之事后办理](条文补录19501.lean#L8) · [第 61 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 62 条 · 日数余量](条文补录001.lean#L102) · [第 63 条 · 书面方式](条文补录1201.lean#L13) · [第 64 条 · 日数余量](条文补录001.lean#L116) · [第 65 条 · 条件许可行为](条文补录901.lean#L90) · [第 66 条 · 书面方式](条文补录1201.lean#L26) · [第 67 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 68 条 · 条件义务](条文补录401.lean#L54) · [第 69 条 · 工作日数余量](条文补录001.lean#L129) · [第 70 条 · 义务与禁止](条文补录601.lean#L53) · [第 71 条 · 罚款区间](条文补录001.lean#L142) · [第 72 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 74 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 75 条 · 赔偿和致损归属核对](条文补录13701.lean#L29) · [第 76 条 · 分句条件义务](条文补录601.lean#L66) · [第 77 条 · 两处明示条件及对应事项核对](条文补录14201.lean#L12) · [第 79 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 80 条 · 施行日](条文补录14204.lean#L28) |
+| [中国（天津）自由贸易试验区条例](原文/中国（天津）自由贸易试验区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364da140183cb0c674e6ffe) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [3](中国（天津）自由贸易试验区条例.lean#L37) · [第 4 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 6 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [8](中国（天津）自由贸易试验区条例.lean#L51) · [第 9 条 · 分项义务](条文补录301.lean#L14) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 11 条 · 层级履行核对](条文补录4701.lean#L13) · [第 12 条 · 公示公开要求](条文补录2401.lean#L11) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 14 条 · 制度或文件的指定形成与实施阶段](条文补录31501.lean#L9) · [第 15 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 16 条 · 支持职责核对](条文补录2801.lean#L13) · [第 17 条 · 鼓励事项](条文补录1501.lean#L12) · [第 18 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 19 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 20 条 · 支持事项](条文补录1501.lean#L26) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L55) · [24](中国（天津）自由贸易试验区条例.lean#L65) · [第 25 条 · 鼓励事项](条文补录1501.lean#L40) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 27 条 · 本地事项的依据条件与匹配结果](条文补录31301.lean#L9) · [第 28 条 · 支持事项](条文补录1501.lean#L54) · [29](中国（天津）自由贸易试验区条例.lean#L11) · [第 30 条 · 并列原则分项复核](条文补录5901.lean#L11) · [31](中国（天津）自由贸易试验区条例.lean#L79) · [第 32 条 · 鼓励事项](条文补录1501.lean#L68) · [第 33 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 34 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 36 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 38 条 · 鼓励事项](条文补录1501.lean#L82) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 40 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 41 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 42 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 43 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 44 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 46 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 47 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L31) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 49 条 · 制度建立的事项与责任范围](条文补录25201.lean#L12) · [第 50 条 · 支持事项](条文补录1501.lean#L96) · [第 51 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 52 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 54 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 55 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 56 条 · 公示公开要求](条文补录2401.lean#L24) · [第 57 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 58 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 59 条 · 工作措施与目标分列核对](条文补录10401.lean#L164) · [第 60 条 · 工作措施与目标分列核对](条文补录10401.lean#L183) · [第 61 条 · 工作措施与目标分列核对](条文补录10401.lean#L202) · [第 62 条 · 配合职责核对](条文补录2801.lean#L26) · [第 63 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 64 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 65 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 66 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 67 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 68 条 · 施行日](条文补录14401.lean#L14) |
+| [天津国家自主创新示范区条例](原文/天津国家自主创新示范区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ec8e3282235) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 推进职责核对](条文补录2801.lean#L39) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 5 条 · 制度建立和完善分项核对](条文补录14814.lean#L11) · [第 6 条 · 加强工作](条文补录1701.lean#L12) · [第 7 条 · 清单职责适用](条文补录2001.lean#L13) · [第 8 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [9](天津国家自主创新示范区条例.lean#L11) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 11 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [12](天津国家自主创新示范区条例.lean#L41) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 14 条 · 支持职责核对](条文补录2801.lean#L52) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 16 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L11) · [17](天津国家自主创新示范区条例.lean#L55) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L221) · [第 19 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L11) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 22 条 · 鼓励事项](条文补录1501.lean#L110) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 24 条 · 支持事项](条文补录1501.lean#L124) · [第 25 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 26 条 · 层级履行核对](条文补录4701.lean#L28) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L240) · [第 28 条 · 鼓励事项](条文补录1501.lean#L138) · [第 29 条 · 制定文件](条文补录1601.lean#L25) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 33 条 · 鼓励事项](条文补录1501.lean#L152) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 38 条 · 支持事项](条文补录1501.lean#L166) · [第 39 条 · 支持事项](条文补录1501.lean#L180) · [第 40 条 · 可选行为记录](条文补录9901.lean#L12) · [第 41 条 · 施行日](条文补录14204.lean#L14) |
+| [天津市不动产登记条例](原文/天津市不动产登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaccbfdc6b2c) | 80 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14206.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 5 条 · 主体许可行为](条文补录901.lean#L12) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L259) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 9 条 · 主体许可行为](条文补录901.lean#L25) · [第 10 条 · 任一情形](条文补录001.lean#L14) · [第 11 条 · 条件义务](条文补录401.lean#L15) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 15 条 · 分句条件义务](条文补录601.lean#L27) · [第 16 条 · 任一情形](条文补录001.lean#L34) · [第 17 条 · 数量下限](条文补录101.lean#L13) · [第 18 条 · 期限余量](数值规则.lean#L11) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 21 条 · 义务](行为规范001.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L16) · [23](天津市不动产登记条例.lean#L11) · [第 24 条 · 条件许可行为](条文补录901.lean#L38) · [第 25 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 26 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 27 条 · 按项核对择一事由](条文补录9301.lean#L29) · [第 28 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 29 条 · 列举情形之一](条文补录301.lean#L53) · [第 30 条 · 可选行为记录](条文补录9901.lean#L31) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 32 条 · 日数余量](条文补录001.lean#L51) · [第 33 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [36](天津市不动产登记条例.lean#L26) · [第 37 条 · 条件许可行为](条文补录901.lean#L51) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 39 条 · 触发事实下的义务记录](条文补录14207.lean#L13) · [第 40 条 · 条件许可行为](条文补录901.lean#L64) · [第 41 条 · 触发事实下的义务记录](条文补录14207.lean#L30) · [第 42 条 · 但书及除外情形与一般规则](条文补录23301.lean#L8) · [第 43 条 · 分句条件义务](条文补录601.lean#L40) · [第 44 条 · 条件许可行为](条文补录901.lean#L77) · [第 45 条 · 任一情形](条文补录001.lean#L65) · [第 46 条 · 列举情形之一](条文补录301.lean#L74) · [第 47 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 48 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 49 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L28) · [第 50 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 51 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 52 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 53 条 · 条件义务](条文补录401.lean#L28) · [第 54 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 55 条 · 条件义务](条文补录401.lean#L41) · [第 56 条 · 触发事实下的义务记录](条文补录14207.lean#L47) · [第 57 条 · 任一情形](条文补录001.lean#L85) · [第 58 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 59 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 60 条 · 前件和对应事项之事后办理](条文补录19501.lean#L8) · [第 61 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 62 条 · 日数余量](条文补录001.lean#L102) · [第 63 条 · 书面方式](条文补录1201.lean#L13) · [第 64 条 · 日数余量](条文补录001.lean#L116) · [第 65 条 · 条件许可行为](条文补录901.lean#L90) · [第 66 条 · 书面方式](条文补录1201.lean#L26) · [第 67 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 68 条 · 条件义务](条文补录401.lean#L54) · [第 69 条 · 工作日数余量](条文补录001.lean#L129) · [第 70 条 · 义务与禁止](条文补录601.lean#L53) · [第 71 条 · 罚款区间](条文补录001.lean#L142) · [第 72 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 74 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 75 条 · 赔偿和致损归属核对](条文补录13701.lean#L29) · [第 76 条 · 分句条件义务](条文补录601.lean#L66) · [第 77 条 · 两处明示条件及对应事项核对](条文补录14201.lean#L12) · [78](天津市不动产登记条例.lean#L68) · [第 79 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 80 条 · 施行日](条文补录14204.lean#L28) |
 | [天津市专利促进条例](原文/天津市专利促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819998eb470199d21b2f4c6224) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L94) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 职责分工事项](条文补录801.lean#L26) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 6 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 7 条 · 鼓励事项](条文补录1501.lean#L194) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 9 条 · 鼓励事项](条文补录1501.lean#L208) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 11 条 · 会同办理](条文补录1201.lean#L39) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 13 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 14 条 · 加强工作](条文补录1701.lean#L25) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L278) · [第 16 条 · 加强工作](条文补录1701.lean#L38) · [第 17 条 · 推动职责核对](条文补录2801.lean#L65) · [18](天津市专利促进条例.lean#L11) · [第 19 条 · 并列四项任务](条文补录1101.lean#L13) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L297) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 22 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 25 条 · 会同办理](条文补录1201.lean#L52) · [第 26 条 · 并列两项任务](条文补录1101.lean#L26) · [第 27 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 28 条 · 加强工作](条文补录1701.lean#L51) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 31 条 · 并列两项任务](条文补录1101.lean#L39) · [第 32 条 · 可选办理方式](条文补录3101.lean#L40) · [第 33 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 34 条 · 并列三项任务](条文补录1101.lean#L52) · [第 35 条 · 施行日](条文补录14204.lean#L56) |
-| [天津市中医药条例](原文/天津市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c73d560972242) | 59 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L110) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 5 条 · 并列四项任务](条文补录1101.lean#L65) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 并列三项任务](条文补录1101.lean#L78) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 9 条 · 明确转引的办理依据及事项](条文补录21601.lean#L10) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 13 条 · 鼓励事项](条文补录1501.lean#L222) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 条件义务](条文补录401.lean#L80) · [第 16 条 · 数量下限](条文补录101.lean#L37) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 20 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 22 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 24 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 25 条 · 并列两项任务](条文补录1101.lean#L91) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 28 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 30 条 · 法律行政法规转致](条文补录1001.lean#L39) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 33 条 · 并列三项任务](条文补录1101.lean#L104) · [第 34 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 35 条 · 加强工作](条文补录1701.lean#L64) · [第 36 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 37 条 · 并列两项任务](条文补录1101.lean#L117) · [第 38 条 · 健全或完善事项](条文补录1601.lean#L64) · [第 39 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 42 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 43 条 · 并列两项任务](条文补录1101.lean#L130) · [第 44 条 · 鼓励事项](条文补录1501.lean#L236) · [第 45 条 · 并列三项任务](条文补录1101.lean#L143) · [第 46 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 47 条 · 两项禁止](条文补录601.lean#L92) · [第 48 条 · 并列两项任务](条文补录1101.lean#L156) · [第 49 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 50 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 51 条 · 会同办理](条文补录1201.lean#L91) · [52](天津市中医药条例.lean#L11) · [第 53 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 54 条 · 并列义务](条文补录401.lean#L93) · [第 55 条 · 加强工作](条文补录1701.lean#L77) · [第 56 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 57 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L29) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 59 条 · 施行日](条文补录14401.lean#L31) |
-| [天津市义务植树条例](原文/天津市义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bcb44b2f7d) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L126) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [4](天津市义务植树条例.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 7 条 · 两项措施逐项核对](条文补录10401.lean#L316) · [第 8 条 · 直接负责事项](条文补录801.lean#L56) · [第 9 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 12 条 · 参加职责核对](条文补录2801.lean#L78) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 14 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 15 条 · 并列义务](条文补录401.lean#L106) · [第 16 条 · 办理程度核对](条文补录2501.lean#L65) · [第 17 条 · 加强工作](条文补录1701.lean#L90) · [第 18 条 · 各级职责](条文补录701.lean#L14) · [第 19 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 21 条 · 条件义务](条文补录401.lean#L119) · [第 22 条 · 并列时效核对](条文补录2301.lean#L12) · [第 23 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [24](天津市义务植树条例.lean#L33) · [第 25 条 · 倍数罚款](条文补录101.lean#L49) · [第 27 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L45) · [第 28 条 · 施行日](条文补录14204.lean#L70) |
+| [天津市中医药条例](原文/天津市中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c73d560972242) | 59 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L110) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 5 条 · 并列四项任务](条文补录1101.lean#L65) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 并列三项任务](条文补录1101.lean#L78) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 9 条 · 明确转引的办理依据及事项](条文补录21601.lean#L10) · [10](天津市中医药条例.lean#L48) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 13 条 · 鼓励事项](条文补录1501.lean#L222) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 条件义务](条文补录401.lean#L80) · [第 16 条 · 数量下限](条文补录101.lean#L37) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 20 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 22 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 24 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 25 条 · 并列两项任务](条文补录1101.lean#L91) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [27](天津市中医药条例.lean#L62) · [第 28 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 30 条 · 法律行政法规转致](条文补录1001.lean#L39) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 33 条 · 并列三项任务](条文补录1101.lean#L104) · [第 34 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 35 条 · 加强工作](条文补录1701.lean#L64) · [第 36 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 37 条 · 并列两项任务](条文补录1101.lean#L117) · [第 38 条 · 健全或完善事项](条文补录1601.lean#L64) · [第 39 条 · 纳入或列入事项](条文补录1601.lean#L77) · [40](天津市中医药条例.lean#L78) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 42 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 43 条 · 并列两项任务](条文补录1101.lean#L130) · [第 44 条 · 鼓励事项](条文补录1501.lean#L236) · [第 45 条 · 并列三项任务](条文补录1101.lean#L143) · [第 46 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 47 条 · 两项禁止](条文补录601.lean#L92) · [第 48 条 · 并列两项任务](条文补录1101.lean#L156) · [第 49 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 50 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 51 条 · 会同办理](条文补录1201.lean#L91) · [52](天津市中医药条例.lean#L11) · [第 53 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 54 条 · 并列义务](条文补录401.lean#L93) · [第 55 条 · 加强工作](条文补录1701.lean#L77) · [第 56 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 57 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L29) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 59 条 · 施行日](条文补录14401.lean#L31) |
+| [天津市义务植树条例](原文/天津市义务植树条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bcb44b2f7d) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L126) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [4](天津市义务植树条例.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 7 条 · 两项措施逐项核对](条文补录10401.lean#L316) · [第 8 条 · 直接负责事项](条文补录801.lean#L56) · [第 9 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 12 条 · 参加职责核对](条文补录2801.lean#L78) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 14 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 15 条 · 并列义务](条文补录401.lean#L106) · [第 16 条 · 办理程度核对](条文补录2501.lean#L65) · [第 17 条 · 加强工作](条文补录1701.lean#L90) · [第 18 条 · 各级职责](条文补录701.lean#L14) · [第 19 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [20](天津市义务植树条例.lean#L65) · [第 21 条 · 条件义务](条文补录401.lean#L119) · [第 22 条 · 并列时效核对](条文补录2301.lean#L12) · [第 23 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [24](天津市义务植树条例.lean#L33) · [第 25 条 · 倍数罚款](条文补录101.lean#L49) · [26](天津市义务植树条例.lean#L78) · [第 27 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L45) · [第 28 条 · 施行日](条文补录14204.lean#L70) |
 | [天津市乡、民族乡、镇人民代表大会工作若干规定](原文/天津市乡、民族乡、镇人民代表大会工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019348cf93627d2b) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 5 条 · 数量下限](条文补录101.lean#L63) · [第 6 条 · 数量下限](条文补录101.lean#L74) · [7](天津市乡、民族乡、镇人民代表大会工作若干规定.lean#L11) · [第 8 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 10 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 11 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [12](天津市乡、民族乡、镇人民代表大会工作若干规定.lean#L30) · [第 13 条 · 分项义务](条文补录301.lean#L142) · [第 14 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 15 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 16 条 · 分项义务](条文补录301.lean#L162) · [第 17 条 · 条件义务](条文补录401.lean#L132) · [第 18 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 19 条 · 分句条件义务](条文补录601.lean#L105) · [第 20 条 · 施行日](条文补录14204.lean#L87) |
-| [天津市乡村振兴促进条例](原文/天津市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c790cc9d66537) | 70 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L183) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 5 条 · 各级职责](条文补录701.lean#L27) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 各级职责](条文补录701.lean#L40) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L335) · [第 9 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 10 条 · 并列六项任务](条文补录1101.lean#L169) · [第 11 条 · 并列四项任务](条文补录1101.lean#L182) · [第 12 条 · 办理程度核对](条文补录2501.lean#L78) · [第 13 条 · 加强工作](条文补录1701.lean#L103) · [第 14 条 · 加强工作](条文补录1701.lean#L116) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 16 条 · 并列三项任务](条文补录1101.lean#L195) · [第 17 条 · 并列三项任务](条文补录1101.lean#L208) · [第 18 条 · 各级职责](条文补录701.lean#L53) · [第 19 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 21 条 · 义务履行逐份记录核对](条文补录14826.lean#L12) · [第 22 条 · 并列三项任务](条文补录1101.lean#L221) · [第 23 条 · 并列六项任务](条文补录1101.lean#L234) · [第 24 条 · 并列三项任务](条文补录1101.lean#L247) · [第 25 条 · 并列两项任务](条文补录1101.lean#L260) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 28 条 · 主体许可行为](条文补录901.lean#L116) · [第 29 条 · 各级职责](条文补录701.lean#L66) · [第 30 条 · 各级职责](条文补录701.lean#L79) · [第 31 条 · 各级职责](条文补录701.lean#L92) · [第 32 条 · 各级职责](条文补录701.lean#L105) · [第 33 条 · 加强工作](条文补录1701.lean#L129) · [第 34 条 · 并列四项任务](条文补录1101.lean#L273) · [第 35 条 · 加强工作](条文补录1701.lean#L142) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 37 条 · 并列四项任务](条文补录1101.lean#L286) · [38](天津市乡村振兴促进条例.lean#L11) · [第 39 条 · 并列两项任务](条文补录1101.lean#L299) · [第 40 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 41 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L145) · [第 42 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L12) · [第 43 条 · 制度建立和完善分项核对](条文补录7201.lean#L11) · [第 44 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 45 条 · 层级履行核对](条文补录4701.lean#L43) · [第 46 条 · 各级职责](条文补录701.lean#L118) · [第 47 条 · 并列三项任务](条文补录1101.lean#L312) · [第 48 条 · 各级职责](条文补录701.lean#L131) · [第 49 条 · 各级职责](条文补录701.lean#L144) · [第 50 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 51 条 · 并列两项任务](条文补录1101.lean#L325) · [第 52 条 · 统筹职责核对](条文补录2801.lean#L91) · [第 53 条 · 加强工作](条文补录1701.lean#L155) · [第 54 条 · 层级履行核对](条文补录4701.lean#L58) · [第 55 条 · 各级职责](条文补录701.lean#L157) · [第 56 条 · 各级职责](条文补录701.lean#L170) · [第 57 条 · 并列三项任务](条文补录1101.lean#L338) · [第 58 条 · 工作措施与目标分列核对](条文补录10401.lean#L354) · [第 59 条 · 并列四项任务](条文补录1101.lean#L351) · [第 60 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 61 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L164) · [第 62 条 · 禁止性分句的行为核对](条文补录30201.lean#L9) · [第 63 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 64 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 65 条 · 制度建设动作核对](条文补录7201.lean#L41) · [第 66 条 · 报告报送要求](条文补录2401.lean#L50) · [第 67 条 · 各级职责](条文补录701.lean#L183) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 69 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 70 条 · 施行日](条文补录14204.lean#L104) |
-| [天津市人体器官捐献条例](原文/天津市人体器官捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78a741684) | 31 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 各级职责](条文补录701.lean#L196) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 6 条 · 协助职责核对](条文补录2801.lean#L104) · [第 7 条 · 奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [12](天津市人体器官捐献条例.lean#L11) · [第 13 条 · 明确事项核对](条文补录3001.lean#L12) · [第 14 条 · 并列行为核对](条文补录2301.lean#L26) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 16 条 · 及时办理](条文补录1201.lean#L104) · [第 17 条 · 可选办理方式](条文补录3101.lean#L68) · [第 19 条 · 条件许可行为](条文补录901.lean#L129) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 21 条 · 并列义务](条文补录401.lean#L145) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 23 条 · 可选组织及规划](条文补录3101.lean#L82) · [第 24 条 · 并列行为核对](条文补录2301.lean#L40) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 26 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 31 条 · 施行日](条文补录14204.lean#L132) |
-| [天津市人口与计划生育条例](原文/天津市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e5bbc4a1a8f) | 42 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地方治理明确措施的记录](条文补录21101.lean#L50) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L126) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 6 条 · 各级职责](条文补录701.lean#L209) · [第 7 条 · 各级职责](条文补录701.lean#L222) · [第 8 条 · 层级职责核对](条文补录4701.lean#L73) · [第 9 条 · 并列行为核对](条文补录2301.lean#L54) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 11 条 · 村居委员会职责](条文补录701.lean#L235) · [第 12 条 · 并列两项任务](条文补录1101.lean#L364) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 14 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 16 条 · 分句条件义务](条文补录601.lean#L131) · [第 17 条 · 工作措施与目标分列核对](条文补录10401.lean#L373) · [18](天津市人口与计划生育条例.lean#L11) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L87) · [第 20 条 · 并列三项任务](条文补录1101.lean#L377) · [第 21 条 · 鼓励事项](条文补录1501.lean#L250) · [第 22 条 · 会同办理](条文补录1201.lean#L117) · [第 23 条 · 层级履行核对](条文补录4701.lean#L88) · [第 24 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 25 条 · 年满周岁](条文补录101.lean#L86) · [26](天津市人口与计划生育条例.lean#L28) · [第 27 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 28 条 · 并列三项任务](条文补录1101.lean#L390) · [第 29 条 · 并列行为核对](条文补录2301.lean#L68) · [第 30 条 · 各级职责](条文补录701.lean#L248) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 32 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L164) · [第 33 条 · 职责分工事项](条文补录801.lean#L116) · [第 34 条 · 两类引用要求核对](条文补录5201.lean#L102) · [第 35 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 36 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 38 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 39 条 · 可选申请及提议](条文补录3101.lean#L110) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 42 条 · 施行日](条文补录14204.lean#L146) |
+| [天津市乡村振兴促进条例](原文/天津市乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c790cc9d66537) | 70 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L183) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 5 条 · 各级职责](条文补录701.lean#L27) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 各级职责](条文补录701.lean#L40) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L335) · [第 9 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 10 条 · 并列六项任务](条文补录1101.lean#L169) · [第 11 条 · 并列四项任务](条文补录1101.lean#L182) · [第 12 条 · 办理程度核对](条文补录2501.lean#L78) · [第 13 条 · 加强工作](条文补录1701.lean#L103) · [第 14 条 · 加强工作](条文补录1701.lean#L116) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 16 条 · 并列三项任务](条文补录1101.lean#L195) · [第 17 条 · 并列三项任务](条文补录1101.lean#L208) · [第 18 条 · 各级职责](条文补录701.lean#L53) · [第 19 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 21 条 · 义务履行逐份记录核对](条文补录14826.lean#L12) · [第 22 条 · 并列三项任务](条文补录1101.lean#L221) · [第 23 条 · 并列六项任务](条文补录1101.lean#L234) · [第 24 条 · 并列三项任务](条文补录1101.lean#L247) · [第 25 条 · 并列两项任务](条文补录1101.lean#L260) · [26](天津市乡村振兴促进条例.lean#L53) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 28 条 · 主体许可行为](条文补录901.lean#L116) · [第 29 条 · 各级职责](条文补录701.lean#L66) · [第 30 条 · 各级职责](条文补录701.lean#L79) · [第 31 条 · 各级职责](条文补录701.lean#L92) · [第 32 条 · 各级职责](条文补录701.lean#L105) · [第 33 条 · 加强工作](条文补录1701.lean#L129) · [第 34 条 · 并列四项任务](条文补录1101.lean#L273) · [第 35 条 · 加强工作](条文补录1701.lean#L142) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 37 条 · 并列四项任务](条文补录1101.lean#L286) · [38](天津市乡村振兴促进条例.lean#L11) · [第 39 条 · 并列两项任务](条文补录1101.lean#L299) · [第 40 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 41 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L145) · [第 42 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L12) · [第 43 条 · 制度建立和完善分项核对](条文补录7201.lean#L11) · [第 44 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 45 条 · 层级履行核对](条文补录4701.lean#L43) · [第 46 条 · 各级职责](条文补录701.lean#L118) · [第 47 条 · 并列三项任务](条文补录1101.lean#L312) · [第 48 条 · 各级职责](条文补录701.lean#L131) · [第 49 条 · 各级职责](条文补录701.lean#L144) · [第 50 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 51 条 · 并列两项任务](条文补录1101.lean#L325) · [第 52 条 · 统筹职责核对](条文补录2801.lean#L91) · [第 53 条 · 加强工作](条文补录1701.lean#L155) · [第 54 条 · 层级履行核对](条文补录4701.lean#L58) · [第 55 条 · 各级职责](条文补录701.lean#L157) · [第 56 条 · 各级职责](条文补录701.lean#L170) · [第 57 条 · 并列三项任务](条文补录1101.lean#L338) · [第 58 条 · 工作措施与目标分列核对](条文补录10401.lean#L354) · [第 59 条 · 并列四项任务](条文补录1101.lean#L351) · [第 60 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 61 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L164) · [第 62 条 · 禁止性分句的行为核对](条文补录30201.lean#L9) · [第 63 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 64 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 65 条 · 制度建设动作核对](条文补录7201.lean#L41) · [第 66 条 · 报告报送要求](条文补录2401.lean#L50) · [第 67 条 · 各级职责](条文补录701.lean#L183) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 69 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 70 条 · 施行日](条文补录14204.lean#L104) |
+| [天津市人体器官捐献条例](原文/天津市人体器官捐献条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78a741684) | 31 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 各级职责](条文补录701.lean#L196) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 6 条 · 协助职责核对](条文补录2801.lean#L104) · [第 7 条 · 奖励适用对象核对](条文补录4801.lean#L27) · [8](天津市人体器官捐献条例.lean#L47) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [10](天津市人体器官捐献条例.lean#L63) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [12](天津市人体器官捐献条例.lean#L11) · [第 13 条 · 明确事项核对](条文补录3001.lean#L12) · [第 14 条 · 并列行为核对](条文补录2301.lean#L26) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 16 条 · 及时办理](条文补录1201.lean#L104) · [第 17 条 · 可选办理方式](条文补录3101.lean#L68) · [18](天津市人体器官捐献条例.lean#L77) · [第 19 条 · 条件许可行为](条文补录901.lean#L129) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 21 条 · 并列义务](条文补录401.lean#L145) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 23 条 · 可选组织及规划](条文补录3101.lean#L82) · [第 24 条 · 并列行为核对](条文补录2301.lean#L40) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 26 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 31 条 · 施行日](条文补录14204.lean#L132) |
+| [天津市人口与计划生育条例](原文/天津市人口与计划生育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e5bbc4a1a8f) | 42 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地方治理明确措施的记录](条文补录21101.lean#L50) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L126) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 6 条 · 各级职责](条文补录701.lean#L209) · [第 7 条 · 各级职责](条文补录701.lean#L222) · [第 8 条 · 层级职责核对](条文补录4701.lean#L73) · [第 9 条 · 并列行为核对](条文补录2301.lean#L54) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 11 条 · 村居委员会职责](条文补录701.lean#L235) · [第 12 条 · 并列两项任务](条文补录1101.lean#L364) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 14 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 16 条 · 分句条件义务](条文补录601.lean#L131) · [第 17 条 · 工作措施与目标分列核对](条文补录10401.lean#L373) · [18](天津市人口与计划生育条例.lean#L11) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L87) · [第 20 条 · 并列三项任务](条文补录1101.lean#L377) · [第 21 条 · 鼓励事项](条文补录1501.lean#L250) · [第 22 条 · 会同办理](条文补录1201.lean#L117) · [第 23 条 · 层级履行核对](条文补录4701.lean#L88) · [第 24 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 25 条 · 年满周岁](条文补录101.lean#L86) · [26](天津市人口与计划生育条例.lean#L28) · [第 27 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L145) · [第 28 条 · 并列三项任务](条文补录1101.lean#L390) · [第 29 条 · 并列行为核对](条文补录2301.lean#L68) · [第 30 条 · 各级职责](条文补录701.lean#L248) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 32 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L164) · [第 33 条 · 职责分工事项](条文补录801.lean#L116) · [第 34 条 · 两类引用要求核对](条文补录5201.lean#L102) · [第 35 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 36 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 38 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 39 条 · 可选申请及提议](条文补录3101.lean#L110) · [40](天津市人口与计划生育条例.lean#L56) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 42 条 · 施行日](条文补录14204.lean#L146) |
 | [天津市人工影响天气管理条例](原文/天津市人工影响天气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8ec045fe215f) | 26 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L261) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [6](天津市人工影响天气管理条例.lean#L11) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 8 条 · 并列两项任务](条文补录1101.lean#L403) · [第 9 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L117) · [第 11 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 12 条 · 分项禁止](条文补录301.lean#L218) · [第 13 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 15 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L97) · [第 16 条 · 并列行为核对](条文补录2301.lean#L82) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 18 条 · 明示依据与义务适用事项](条文补录25501.lean#L9) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 20 条 · 前件和对应事项之事后办理](条文补录19501.lean#L26) · [第 21 条 · 及时办理](条文补录1201.lean#L130) · [第 22 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 23 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L47) · [第 24 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 25 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 26 条 · 施行日](条文补录14204.lean#L160) |
 | [天津市人才发展促进条例](原文/天津市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d7003018d72fff0ec10dd) | 61 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 7 条 · 层级履行核对](条文补录4701.lean#L103) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L183) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 10 条 · 工作措施与目标分列核对](条文补录10401.lean#L392) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 13 条 · 层级履行核对](条文补录4701.lean#L118) · [第 14 条 · 加强工作](条文补录1701.lean#L168) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 16 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L202) · [第 18 条 · 并列两项任务](条文补录1101.lean#L416) · [第 19 条 · 工作措施与目标分列核对](条文补录10401.lean#L411) · [第 20 条 · 并列三项任务](条文补录1101.lean#L429) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L77) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L221) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 24 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L240) · [第 25 条 · 制度建立和完善分项核对](条文补录7201.lean#L56) · [第 26 条 · 办理依据核对](条文补录3801.lean#L12) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 29 条 · 并列行为核对](条文补录2301.lean#L96) · [第 30 条 · 支持事项](条文补录1501.lean#L264) · [第 31 条 · 鼓励事项](条文补录1501.lean#L278) · [第 32 条 · 并列三项任务](条文补录1101.lean#L442) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 34 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L259) · [第 35 条 · 支持事项](条文补录1501.lean#L292) · [第 36 条 · 并列原则核对](条文补录1401.lean#L52) · [第 37 条 · 制度建设动作核对](条文补录7201.lean#L71) · [第 38 条 · 并列两项任务](条文补录1101.lean#L455) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 40 条 · 制度建立和完善分项核对](条文补录7201.lean#L86) · [第 41 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 43 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 45 条 · 并列两项任务](条文补录1101.lean#L468) · [第 46 条 · 推进职责核对](条文补录2801.lean#L130) · [第 47 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 48 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [第 49 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 50 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 51 条 · 并列三项任务](条文补录1101.lean#L481) · [52](天津市人才发展促进条例.lean#L11) · [第 53 条 · 健全或完善事项](条文补录1601.lean#L142) · [第 54 条 · 鼓励事项](条文补录1501.lean#L306) · [第 55 条 · 主体许可行为](条文补录901.lean#L142) · [第 56 条 · 制度运行与推行核对](条文补录7201.lean#L101) · [第 57 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 58 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 61 条 · 施行日](条文补录14204.lean#L174) |
-| [天津市人民代表大会代表建议、批评和意见工作条例](原文/天津市人民代表大会代表建议、批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e6d1acd) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 条件权利行使](条文补录901.lean#L155) · [第 3 条 · 义务](行为规范001.lean#L45) · [第 4 条 · 义务](行为规范001.lean#L49) · [第 6 条 · 许可条件与方式](条文补录2101.lean#L103) · [第 7 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L158) · [第 9 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [10](天津市人民代表大会代表建议、批评和意见工作条例.lean#L11) · [第 11 条 · 本地机关的归属和特定职务](条文补录31401.lean#L9) · [第 12 条 · 主体许可行为](条文补录901.lean#L168) · [第 13 条 · 地方机关的辖区与机构类别](条文补录31401.lean#L25) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 15 条 · 期限余量](数值规则.lean#L51) · [第 16 条 · 日数余量](条文补录001.lean#L334) · [第 17 条 · 条件义务](条文补录401.lean#L171) · [第 18 条 · 指定事件之后的办理记录](条文补录14810.lean#L10) · [第 19 条 · 明确事项核对](条文补录3001.lean#L25) · [第 20 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 21 条 · 条件义务](条文补录401.lean#L184) · [第 22 条 · 数量上限](条文补录101.lean#L97) · [23](天津市人民代表大会代表建议、批评和意见工作条例.lean#L32) · [第 24 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 26 条 · 义务](行为规范001.lean#L53) · [第 27 条 · 办理程度核对](条文补录2501.lean#L91) · [第 28 条 · 义务](行为规范001.lean#L57) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 31 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 32 条 · 主体许可行为](条文补录901.lean#L181) · [第 33 条 · 可选行为记录](条文补录9901.lean#L50) · [第 34 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L12) · [第 35 条 · 逐年办理](条文补录1201.lean#L156) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 37 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 38 条 · 施行日](条文补录14204.lean#L188) |
-| [天津市人民代表大会常务委员会人事任免办法](原文/天津市人民代表大会常务委员会人事任免办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbe413ee2e03) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 3 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 4 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 5 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 6 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 7 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 条件义务](条文补录401.lean#L197) · [第 10 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 14 条 · 可选决策程序](条文补录3101.lean#L124) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 16 条 · 可选行为记录](条文补录9901.lean#L88) · [第 17 条 · 条件义务](条文补录401.lean#L210) · [第 18 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 19 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 21 条 · 说明与告知内容核对](条文补录3001.lean#L51) · [22](天津市人民代表大会常务委员会人事任免办法.lean#L11) · [第 23 条 · 本地机关的归属和特定职务](条文补录31401.lean#L41) · [第 25 条 · 公示公开要求](条文补录2401.lean#L76) · [第 26 条 · 机关与会议行为对应](条文补录29201.lean#L8) · [第 27 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 28 条 · 前件和对应事项之事后办理](条文补录19501.lean#L44) · [第 29 条 · 施行日](条文补录14204.lean#L219) |
+| [天津市人民代表大会代表建议、批评和意见工作条例](原文/天津市人民代表大会代表建议、批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585d71e6d1acd) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 条件权利行使](条文补录901.lean#L155) · [第 3 条 · 义务](行为规范001.lean#L45) · [第 4 条 · 义务](行为规范001.lean#L49) · [5](天津市人民代表大会代表建议、批评和意见工作条例.lean#L72) · [第 6 条 · 许可条件与方式](条文补录2101.lean#L103) · [第 7 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L158) · [第 9 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [10](天津市人民代表大会代表建议、批评和意见工作条例.lean#L11) · [第 11 条 · 本地机关的归属和特定职务](条文补录31401.lean#L9) · [第 12 条 · 主体许可行为](条文补录901.lean#L168) · [第 13 条 · 地方机关的辖区与机构类别](条文补录31401.lean#L25) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 15 条 · 期限余量](数值规则.lean#L51) · [第 16 条 · 日数余量](条文补录001.lean#L334) · [第 17 条 · 条件义务](条文补录401.lean#L171) · [第 18 条 · 指定事件之后的办理记录](条文补录14810.lean#L10) · [第 19 条 · 明确事项核对](条文补录3001.lean#L25) · [第 20 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 21 条 · 条件义务](条文补录401.lean#L184) · [第 22 条 · 数量上限](条文补录101.lean#L97) · [23](天津市人民代表大会代表建议、批评和意见工作条例.lean#L32) · [第 24 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 26 条 · 义务](行为规范001.lean#L53) · [第 27 条 · 办理程度核对](条文补录2501.lean#L91) · [第 28 条 · 义务](行为规范001.lean#L57) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 31 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 32 条 · 主体许可行为](条文补录901.lean#L181) · [第 33 条 · 可选行为记录](条文补录9901.lean#L50) · [第 34 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L12) · [第 35 条 · 逐年办理](条文补录1201.lean#L156) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 37 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 38 条 · 施行日](条文补录14204.lean#L188) |
+| [天津市人民代表大会常务委员会人事任免办法](原文/天津市人民代表大会常务委员会人事任免办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbe413ee2e03) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 3 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 4 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 5 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 6 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 7 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 条件义务](条文补录401.lean#L197) · [第 10 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 14 条 · 可选决策程序](条文补录3101.lean#L124) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 16 条 · 可选行为记录](条文补录9901.lean#L88) · [第 17 条 · 条件义务](条文补录401.lean#L210) · [第 18 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 19 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 21 条 · 说明与告知内容核对](条文补录3001.lean#L51) · [22](天津市人民代表大会常务委员会人事任免办法.lean#L11) · [第 23 条 · 本地机关的归属和特定职务](条文补录31401.lean#L41) · [24](天津市人民代表大会常务委员会人事任免办法.lean#L43) · [第 25 条 · 公示公开要求](条文补录2401.lean#L76) · [第 26 条 · 机关与会议行为对应](条文补录29201.lean#L8) · [第 27 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 28 条 · 前件和对应事项之事后办理](条文补录19501.lean#L44) · [第 29 条 · 施行日](条文补录14204.lean#L219) |
 | [天津市人民代表大会常务委员会公示地方性法规案办法](原文/天津市人民代表大会常务委员会公示地方性法规案办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c7ed2c08cb) | 12 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 前件合读与选择办理](条文补录15301.lean#L461) · [3](天津市人民代表大会常务委员会公示地方性法规案办法.lean#L11) · [4](天津市人民代表大会常务委员会公示地方性法规案办法.lean#L27) · [第 5 条 · 可选办理方式](条文补录3101.lean#L138) · [第 6 条 · 可选行为记录](条文补录9901.lean#L107) · [第 7 条 · 办理管理主体](条文补录2201.lean#L25) · [第 8 条 · 可选办理方式](条文补录3101.lean#L152) · [第 9 条 · 及时办理](条文补录1201.lean#L182) · [第 10 条 · 办理程度核对](条文补录2501.lean#L104) · [第 11 条 · 并列行为核对](条文补录2301.lean#L110) · [第 12 条 · 施行日](条文补录14204.lean#L233) |
 | [天津市人民代表大会常务委员会执法检查办法](原文/天津市人民代表大会常务委员会执法检查办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198a7ec59300013) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L48) · [第 3 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L121) · [第 5 条 · 可选行为记录](条文补录9901.lean#L126) · [第 6 条 · 主体许可行为](条文补录901.lean#L246) · [第 7 条 · 明确事项核对](条文补录3001.lean#L90) · [第 8 条 · 可选决策程序](条文补录3101.lean#L208) · [第 9 条 · 加强工作](条文补录1701.lean#L233) · [第 10 条 · 条件许可行为](条文补录901.lean#L259) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 12 条 · 主体许可行为](条文补录901.lean#L272) · [第 13 条 · 分项义务](条文补录301.lean#L237) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 16 条 · 数量下限](条文补录101.lean#L123) · [第 17 条 · 所引规范类别与依据范围](条文补录31701.lean#L9) · [第 18 条 · 清单许可适用](条文补录2001.lean#L27) · [第 19 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L96) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L222) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 22 条 · 分项义务](条文补录301.lean#L260) · [第 23 条 · 决定审批主体](条文补录2201.lean#L38) · [第 24 条 · 可选事项正反记录核对](条文补录9701.lean#L292) · [第 25 条 · 条件许可行为](条文补录901.lean#L285) · [26](天津市人民代表大会常务委员会执法检查办法.lean#L11) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 28 条 · 可选行为记录](条文补录9901.lean#L145) · [第 29 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 30 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 31 条 · 事前履责分支核对](条文补录3701.lean#L152) · [第 32 条 · 可选决策程序](条文补录3101.lean#L236) · [第 33 条 · 条件许可行为](条文补录901.lean#L298) · [第 34 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 35 条 · 地方程序中的时间与方式要求](条文补录31201.lean#L9) · [第 36 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [第 37 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 38 条 · 施行日](条文补录14204.lean#L278) |
 | [天津市人民代表大会常务委员会联系市人民代表大会代表办法](原文/天津市人民代表大会常务委员会联系市人民代表大会代表办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7d936420fbd) | 15 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 直接负责事项](条文补录801.lean#L146) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 4 条 · 通知告知要求](条文补录2401.lean#L115) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 6 条 · 并列三项任务](条文补录1101.lean#L533) · [第 7 条 · 并列三项任务](条文补录1101.lean#L546) · [第 8 条 · 加强工作](条文补录1701.lean#L246) · [第 9 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [10](天津市人民代表大会常务委员会联系市人民代表大会代表办法.lean#L11) · [第 11 条 · 明示途径核对](条文补录2701.lean#L51) · [第 12 条 · 协助职责核对](条文补录2801.lean#L208) · [第 13 条 · 推动职责核对](条文补录2801.lean#L221) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 15 条 · 施行日](条文补录14204.lean#L295) |
 | [天津市人民代表大会常务委员会讨论、决定重大事项的规定](原文/天津市人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01683590ee2e0852) | 21 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L449) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 7 条 · 决定审批主体](条文补录2201.lean#L51) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 9 条 · 联名路径人数下限](条文补录11001.lean#L13) · [10](天津市人民代表大会常务委员会讨论、决定重大事项的规定.lean#L11) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L139) · [第 12 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L247) · [第 14 条 · 机关与会议行为对应](条文补录29201.lean#L26) · [第 15 条 · 可选决策程序](条文补录3101.lean#L250) · [第 16 条 · 条件义务](条文补录401.lean#L249) · [第 17 条 · 分句条件义务](条文补录601.lean#L183) · [第 18 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L65) · [第 19 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [第 20 条 · 可选行为记录](条文补录9901.lean#L164) · [第 21 条 · 施行日](条文补录14204.lean#L312) |
-| [天津市人民代表大会议事规则](原文/天津市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f072383017f0b61343e289a) | 75 | [第 1 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L183) · [第 2 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L278) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L468) · [第 6 条 · 决定审批主体](条文补录2201.lean#L64) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 8 条 · 比例下限](条文补录101.lean#L135) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L114) · [第 10 条 · 选项和选项分句分别核对](条文补录10301.lean#L28) · [第 11 条 · 公告发布主体](条文补录2201.lean#L77) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 13 条 · 可选申请及提议](条文补录3101.lean#L264) · [14](天津市人民代表大会议事规则.lean#L11) · [第 15 条 · 按项核对审议与决定事项](条文补录9301.lean#L131) · [第 16 条 · 可选组织及规划](条文补录3101.lean#L278) · [第 17 条 · 可选行为记录](条文补录9901.lean#L183) · [第 18 条 · 报告报送要求](条文补录2401.lean#L128) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L292) · [第 21 条 · 分句条件义务](条文补录601.lean#L196) · [第 22 条 · 条件义务](条文补录401.lean#L262) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 25 条 · 决定审批主体](条文补录2201.lean#L90) · [第 26 条 · 办理程度核对](条文补录2501.lean#L117) · [第 27 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L202) · [第 28 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 29 条 · 分句条件义务](条文补录601.lean#L209) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 31 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 32 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 34 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 35 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 36 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 37 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 38 条 · 阶段义务](条文补录501.lean#L41) · [第 39 条 · 阶段义务](条文补录501.lean#L54) · [第 40 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 41 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 42 条 · 按参照援引核对办理](条文补录9401.lean#L107) · [第 43 条 · 单类引用要求核对](条文补录5201.lean#L132) · [第 44 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 45 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L47) · [第 46 条 · 如实提供](条文补录1201.lean#L208) · [第 47 条 · 数量下限](条文补录101.lean#L148) · [第 48 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 50 条 · 决定审批主体](条文补录2201.lean#L103) · [第 51 条 · 决定审批主体](条文补录2201.lean#L116) · [第 52 条 · 前件和对应事项之事后办理](条文补录19501.lean#L116) · [第 53 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 54 条 · 明示记载内容核对](条文补录3001.lean#L103) · [第 55 条 · 提请议决的对象和环节](条文补录29201.lean#L44) · [第 56 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 58 条 · 向字限定与同案行为核对](条文补录8101.lean#L56) · [第 59 条 · 明示记载内容核对](条文补录3001.lean#L116) · [第 60 条 · 条件义务](条文补录401.lean#L275) · [第 61 条 · 可选事项正反记录核对](条文补录9701.lean#L332) · [第 62 条 · 主体许可行为](条文补录901.lean#L311) · [第 63 条 · 条件义务](条文补录401.lean#L288) · [第 64 条 · 报告报送要求](条文补录2401.lean#L141) · [第 65 条 · 代表发言表决范围](条文补录18601.lean#L9) · [第 66 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 67 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 68 条 · 决定审批主体](条文补录2201.lean#L129) · [第 69 条 · 过半数](条文补录101.lean#L159) · [第 70 条 · 投票表决方式与适用事项](条文补录23101.lean#L8) · [第 71 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L29) · [第 72 条 · 前件和对应事项之事实前提](条文补录19501.lean#L134) · [第 74 条 · 及时办理](条文补录1201.lean#L221) · [第 75 条 · 施行日](条文补录14204.lean#L329) |
+| [天津市人民代表大会议事规则](原文/天津市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f072383017f0b61343e289a) | 75 | [第 1 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L183) · [第 2 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L278) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L468) · [第 6 条 · 决定审批主体](条文补录2201.lean#L64) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 8 条 · 比例下限](条文补录101.lean#L135) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L114) · [第 10 条 · 选项和选项分句分别核对](条文补录10301.lean#L28) · [第 11 条 · 公告发布主体](条文补录2201.lean#L77) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 13 条 · 可选申请及提议](条文补录3101.lean#L264) · [14](天津市人民代表大会议事规则.lean#L11) · [第 15 条 · 按项核对审议与决定事项](条文补录9301.lean#L131) · [第 16 条 · 可选组织及规划](条文补录3101.lean#L278) · [第 17 条 · 可选行为记录](条文补录9901.lean#L183) · [第 18 条 · 报告报送要求](条文补录2401.lean#L128) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L292) · [第 21 条 · 分句条件义务](条文补录601.lean#L196) · [第 22 条 · 条件义务](条文补录401.lean#L262) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 25 条 · 决定审批主体](条文补录2201.lean#L90) · [第 26 条 · 办理程度核对](条文补录2501.lean#L117) · [第 27 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L202) · [第 28 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 29 条 · 分句条件义务](条文补录601.lean#L209) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 31 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 32 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 34 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 35 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 36 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 37 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 38 条 · 阶段义务](条文补录501.lean#L41) · [第 39 条 · 阶段义务](条文补录501.lean#L54) · [第 40 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 41 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 42 条 · 按参照援引核对办理](条文补录9401.lean#L107) · [第 43 条 · 单类引用要求核对](条文补录5201.lean#L132) · [第 44 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 45 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L47) · [第 46 条 · 如实提供](条文补录1201.lean#L208) · [第 47 条 · 数量下限](条文补录101.lean#L148) · [第 48 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 50 条 · 决定审批主体](条文补录2201.lean#L103) · [第 51 条 · 决定审批主体](条文补录2201.lean#L116) · [第 52 条 · 前件和对应事项之事后办理](条文补录19501.lean#L116) · [第 53 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 54 条 · 明示记载内容核对](条文补录3001.lean#L103) · [第 55 条 · 提请议决的对象和环节](条文补录29201.lean#L44) · [第 56 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 58 条 · 向字限定与同案行为核对](条文补录8101.lean#L56) · [第 59 条 · 明示记载内容核对](条文补录3001.lean#L116) · [第 60 条 · 条件义务](条文补录401.lean#L275) · [第 61 条 · 可选事项正反记录核对](条文补录9701.lean#L332) · [第 62 条 · 主体许可行为](条文补录901.lean#L311) · [第 63 条 · 条件义务](条文补录401.lean#L288) · [第 64 条 · 报告报送要求](条文补录2401.lean#L141) · [第 65 条 · 代表发言表决范围](条文补录18601.lean#L9) · [第 66 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 67 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 68 条 · 决定审批主体](条文补录2201.lean#L129) · [第 69 条 · 过半数](条文补录101.lean#L159) · [第 70 条 · 投票表决方式与适用事项](条文补录23101.lean#L8) · [第 71 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L29) · [第 72 条 · 前件和对应事项之事实前提](条文补录19501.lean#L134) · [73](天津市人民代表大会议事规则.lean#L38) · [第 74 条 · 及时办理](条文补录1201.lean#L221) · [第 75 条 · 施行日](条文补录14204.lean#L329) |
 | [天津市企业工资集体协商条例](原文/天津市企业工资集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c415c804fa) | 33 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L145) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 5 条 · 可选行为逐份记录核对](条文补录9101.lean#L66) · [第 6 条 · 义务](行为规范001.lean#L86) · [第 7 条 · 条件义务](条文补录401.lean#L301) · [第 8 条 · 可选委托、授权及邀请](条文补录3101.lean#L306) · [第 9 条 · 数量下限](条文补录101.lean#L174) · [第 10 条 · 可选行为逐份记录核对](条文补录9101.lean#L84) · [第 11 条 · 分项义务](条文补录301.lean#L282) · [第 12 条 · 单独分句中的履行义务](条文补录16401.lean#L83) · [第 13 条 · 义务](行为规范001.lean#L90) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L479) · [第 16 条 · 明示途径核对](条文补录2701.lean#L64) · [第 17 条 · 工作日数余量](条文补录001.lean#L521) · [第 18 条 · 前件和对应事项之事前办理](条文补录19501.lean#L152) · [19](天津市企业工资集体协商条例.lean#L11) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 21 条 · 授权范围和办理记录](条文补录10901.lean#L80) · [第 22 条 · 及时办理](条文补录1201.lean#L234) · [第 23 条 · 完整引文语境下的选择办理](条文补录17801.lean#L65) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L497) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 26 条 · 明确事项核对](条文补录3001.lean#L129) · [第 27 条 · 期限余量](数值规则.lean#L106) · [第 28 条 · 可选申请及提议](条文补录3101.lean#L320) · [第 29 条 · 任一情形](条文补录001.lean#L535) · [第 30 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L83) · [第 31 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 32 条 · 可选事项正反记录核对](条文补录9701.lean#L352) · [第 33 条 · 施行日](条文补录14204.lean#L346) |
-| [天津市企业职工民主管理条例](原文/天津市企业职工民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b0c3ee2f14) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L169) · [第 7 条 · 清单权利适用](条文补录2001.lean#L41) · [第 9 条 · 清单权利适用](条文补录2001.lean#L55) · [第 10 条 · 另有规定援引核对](条文补录8001.lean#L56) · [11](天津市企业职工民主管理条例.lean#L11) · [第 12 条 · 通知告知要求](条文补录2401.lean#L154) · [第 13 条 · 条件义务](条文补录401.lean#L314) · [第 14 条 · 地方分句中的行为和依据核对](条文补录31201.lean#L30) · [16](天津市企业职工民主管理条例.lean#L29) · [第 17 条 · 行动合法性核对](条文补录2501.lean#L182) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 19 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 20 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 21 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L101) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 23 条 · 可选参照与事项核对](条文补录8501.lean#L67) · [第 24 条 · 施行日](条文补录14204.lean#L360) |
+| [天津市企业职工民主管理条例](原文/天津市企业职工民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b0c3ee2f14) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L156) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L169) · [第 7 条 · 清单权利适用](条文补录2001.lean#L41) · [8](天津市企业职工民主管理条例.lean#L70) · [第 9 条 · 清单权利适用](条文补录2001.lean#L55) · [第 10 条 · 另有规定援引核对](条文补录8001.lean#L56) · [11](天津市企业职工民主管理条例.lean#L11) · [第 12 条 · 通知告知要求](条文补录2401.lean#L154) · [第 13 条 · 条件义务](条文补录401.lean#L314) · [第 14 条 · 地方分句中的行为和依据核对](条文补录31201.lean#L30) · [15](天津市企业职工民主管理条例.lean#L84) · [16](天津市企业职工民主管理条例.lean#L29) · [第 17 条 · 行动合法性核对](条文补录2501.lean#L182) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 19 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 20 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 21 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L101) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 23 条 · 可选参照与事项核对](条文补录8501.lean#L67) · [第 24 条 · 施行日](条文补录14204.lean#L360) |
 | [天津市优化营商环境条例](原文/天津市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c8a2a994d3fa8) | 73 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L302) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 4 条 · 各级职责](条文补录701.lean#L274) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L260) · [第 7 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 8 条 · 奖励适用对象核对](条文补录4801.lean#L42) · [第 9 条 · 加强工作](条文补录1701.lean#L259) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L157) · [第 12 条 · 实际情况和需要核对](条文补录7401.lean#L71) · [第 13 条 · 各级职责](条文补录701.lean#L287) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L487) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 17 条 · 条件义务](条文补录401.lean#L327) · [第 18 条 · 条件下的义务与禁止](条文补录601.lean#L222) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 20 条 · 分句条件义务](条文补录601.lean#L235) · [第 21 条 · 层级履行核对](条文补录4701.lean#L148) · [第 22 条 · 层级履行核对](条文补录4701.lean#L163) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 24 条 · 并列行为核对](条文补录2301.lean#L138) · [25](天津市优化营商环境条例.lean#L11) · [第 26 条 · 制度运行与推行核对](条文补录7201.lean#L131) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 28 条 · 依法履行事项核对](条文补录5501.lean#L26) · [第 29 条 · 加强工作](条文补录1701.lean#L272) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 31 条 · 并列四项任务](条文补录1101.lean#L559) · [第 32 条 · 组织开展活动](条文补录1701.lean#L285) · [第 33 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L297) · [第 34 条 · 工作措施与目标分列核对](条文补录10401.lean#L506) · [第 35 条 · 本地事项的依据条件与匹配结果](条文补录31301.lean#L26) · [第 36 条 · 公示材料内容核对](条文补录3001.lean#L142) · [第 37 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 38 条 · 加强工作](条文补录1701.lean#L298) · [第 39 条 · 规定要求核对](条文补录1401.lean#L65) · [第 40 条 · 并列义务](条文补录401.lean#L340) · [第 41 条 · 条件义务](条文补录401.lean#L353) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L166) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L533) · [第 44 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 45 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L221) · [第 46 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L316) · [第 47 条 · 配合职责核对](条文补录2801.lean#L273) · [第 48 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 50 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 51 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L240) · [第 52 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L259) · [第 53 条 · 工作措施与目标分列核对](条文补录10401.lean#L525) · [第 54 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L335) · [第 55 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L354) · [第 56 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 57 条 · 制度建设动作核对](条文补录7201.lean#L146) · [第 58 条 · 并列六项任务](条文补录1101.lean#L572) · [第 59 条 · 工作措施与目标分列核对](条文补录10401.lean#L544) · [第 60 条 · 鼓励事项](条文补录1501.lean#L320) · [第 61 条 · 层级履行核对](条文补录4701.lean#L178) · [第 62 条 · 层级履行核对](条文补录4701.lean#L193) · [第 63 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 64 条 · 制度建立和完善分项核对](条文补录7201.lean#L161) · [第 65 条 · 可选委托、授权及邀请](条文补录3101.lean#L334) · [第 66 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 67 条 · 工作措施与目标分列核对](条文补录10401.lean#L563) · [第 68 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 69 条 · 完整前件与适用依据分支](条文补录13201.lean#L45) · [第 70 条 · 责任转致核对](条文补录3301.lean#L40) · [71](天津市优化营商环境条例.lean#L28) · [第 72 条 · 列明范围的单向归入](条文补录19401.lean#L12) · [第 73 条 · 施行日](条文补录14204.lean#L374) |
-| [天津市住房公积金管理条例](原文/天津市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d6d4b43d2) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L319) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L66) · [第 4 条 · 义务](行为规范001.lean#L97) · [第 5 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 6 条 · 指定主体实际经办的核对](条文补录14815.lean#L10) · [第 7 条 · 分项义务](条文补录301.lean#L335) · [第 8 条 · 分项义务](条文补录301.lean#L357) · [第 9 条 · 职责分工事项](条文补录801.lean#L161) · [第 10 条 · 义务](行为规范001.lean#L101) · [第 11 条 · 主语或事项与履行记录](条文补录14809.lean#L12) · [第 12 条 · 日数余量](条文补录001.lean#L552) · [第 13 条 · 日数余量](条文补录001.lean#L567) · [第 14 条 · 义务](行为规范001.lean#L105) · [第 15 条 · 日数余量](条文补录001.lean#L581) · [第 16 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L147) · [第 18 条 · 条款指定单位与人员的关系](条文补录32901.lean#L9) · [第 19 条 · 日数余量](条文补录001.lean#L594) · [第 20 条 · 事后履责分支核对](条文补录3701.lean#L180) · [第 21 条 · 义务](行为规范001.lean#L109) · [第 22 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 24 条 · 前件和对应事项之事实前提](条文补录19501.lean#L170) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 26 条 · 明示承办与办理环节](条文补录14803.lean#L10) · [第 27 条 · 择一事由和适用性核对](条文补录7901.lean#L30) · [第 28 条 · 前件和对应事项之事实前提](条文补录19501.lean#L188) · [29](天津市住房公积金管理条例.lean#L11) · [第 30 条 · 条件许可行为](条文补录901.lean#L324) · [第 31 条 · 制定编制主体](条文补录2201.lean#L142) · [第 32 条 · 期限余量](数值规则.lean#L120) · [第 33 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 35 条 · 主语或事项与履行记录](条文补录10701.lean#L175) · [第 36 条 · 经准许或通过后的事项时序](条文补录14825.lean#L12) · [第 37 条 · 义务](行为规范001.lean#L113) · [第 38 条 · 逐年办理](条文补录1201.lean#L247) · [第 39 条 · 公告发布主体](条文补录2201.lean#L155) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L195) · [41](天津市住房公积金管理条例.lean#L38) · [第 42 条 · 日数余量](条文补录001.lean#L608) · [第 43 条 · 两项禁止](条文补录601.lean#L248) · [第 44 条 · 许可条件与完整事项](条文补录2101.lean#L207) · [第 45 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 46 条 · 并列主体的权利行使](条文补录14821.lean#L11) · [第 47 条 · 罚款区间](条文补录001.lean#L622) · [第 48 条 · 单独分句中的选择办理](条文补录16401.lean#L101) · [第 49 条 · 罚款区间](条文补录001.lean#L635) · [第 50 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 52 条 · 条件许可行为](条文补录901.lean#L337) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 54 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 55 条 · 追责前提及认定核对](条文补录13701.lean#L83) · [第 56 条 · 处理依据转引核对](条文补录14808.lean#L11) · [第 57 条 · 施行日](条文补录14204.lean#L388) |
+| [天津市住房公积金管理条例](原文/天津市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d6d4b43d2) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L319) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L66) · [第 4 条 · 义务](行为规范001.lean#L97) · [第 5 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 6 条 · 指定主体实际经办的核对](条文补录14815.lean#L10) · [第 7 条 · 分项义务](条文补录301.lean#L335) · [第 8 条 · 分项义务](条文补录301.lean#L357) · [第 9 条 · 职责分工事项](条文补录801.lean#L161) · [第 10 条 · 义务](行为规范001.lean#L101) · [第 11 条 · 主语或事项与履行记录](条文补录14809.lean#L12) · [第 12 条 · 日数余量](条文补录001.lean#L552) · [第 13 条 · 日数余量](条文补录001.lean#L567) · [第 14 条 · 义务](行为规范001.lean#L105) · [第 15 条 · 日数余量](条文补录001.lean#L581) · [第 16 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L147) · [第 18 条 · 条款指定单位与人员的关系](条文补录32901.lean#L9) · [第 19 条 · 日数余量](条文补录001.lean#L594) · [第 20 条 · 事后履责分支核对](条文补录3701.lean#L180) · [第 21 条 · 义务](行为规范001.lean#L109) · [第 22 条 · 同案两步履行核对](条文补录6001.lean#L40) · [23](天津市住房公积金管理条例.lean#L68) · [第 24 条 · 前件和对应事项之事实前提](条文补录19501.lean#L170) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 26 条 · 明示承办与办理环节](条文补录14803.lean#L10) · [第 27 条 · 择一事由和适用性核对](条文补录7901.lean#L30) · [第 28 条 · 前件和对应事项之事实前提](条文补录19501.lean#L188) · [29](天津市住房公积金管理条例.lean#L11) · [第 30 条 · 条件许可行为](条文补录901.lean#L324) · [第 31 条 · 制定编制主体](条文补录2201.lean#L142) · [第 32 条 · 期限余量](数值规则.lean#L120) · [第 33 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 35 条 · 主语或事项与履行记录](条文补录10701.lean#L175) · [第 36 条 · 经准许或通过后的事项时序](条文补录14825.lean#L12) · [第 37 条 · 义务](行为规范001.lean#L113) · [第 38 条 · 逐年办理](条文补录1201.lean#L247) · [第 39 条 · 公告发布主体](条文补录2201.lean#L155) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L195) · [41](天津市住房公积金管理条例.lean#L38) · [第 42 条 · 日数余量](条文补录001.lean#L608) · [第 43 条 · 两项禁止](条文补录601.lean#L248) · [第 44 条 · 许可条件与完整事项](条文补录2101.lean#L207) · [第 45 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 46 条 · 并列主体的权利行使](条文补录14821.lean#L11) · [第 47 条 · 罚款区间](条文补录001.lean#L622) · [第 48 条 · 单独分句中的选择办理](条文补录16401.lean#L101) · [第 49 条 · 罚款区间](条文补录001.lean#L635) · [第 50 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 52 条 · 条件许可行为](条文补录901.lean#L337) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 54 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 55 条 · 追责前提及认定核对](条文补录13701.lean#L83) · [第 56 条 · 处理依据转引核对](条文补录14808.lean#L11) · [第 57 条 · 施行日](条文补录14204.lean#L388) |
 | [天津市促进中小企业发展条例](原文/天津市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6249d06f1) | 53 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 3 条 · 加强工作](条文补录1701.lean#L324) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 5 条 · 普遍禁止](条文补录701.lean#L313) · [第 6 条 · 规定要求核对](条文补录1401.lean#L91) · [第 7 条 · 加强工作](条文补录1701.lean#L337) · [第 8 条 · 两项政策用词核对](条文补录6401.lean#L86) · [第 9 条 · 并列三项任务](条文补录1101.lean#L585) · [第 10 条 · 并列三项任务](条文补录1101.lean#L598) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 12 条 · 两类引用要求核对](条文补录5201.lean#L162) · [13](天津市促进中小企业发展条例.lean#L11) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 15 条 · 为字限定与同案行为核对](条文补录8101.lean#L71) · [第 16 条 · 并列义务](条文补录401.lean#L457) · [第 17 条 · 及时办理](条文补录1201.lean#L273) · [第 18 条 · 并列两项任务](条文补录1101.lean#L611) · [第 19 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 20 条 · 两项措施逐项核对](条文补录10401.lean#L601) · [第 21 条 · 组织开展活动](条文补录1701.lean#L350) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 23 条 · 明确转引的办理依据及事项](条文补录21601.lean#L26) · [第 24 条 · 健全或完善事项](条文补录1601.lean#L220) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 27 条 · 可选办理方式](条文补录3101.lean#L348) · [第 28 条 · 条件许可行为](条文补录901.lean#L376) · [第 29 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L373) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 31 条 · 支持职责核对](条文补录2801.lean#L286) · [第 32 条 · 按项核对政策支持](条文补录9301.lean#L148) · [第 33 条 · 并列三项任务](条文补录1101.lean#L624) · [第 34 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 37 条 · 健全或完善事项](条文补录1601.lean#L233) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L573) · [第 39 条 · 两项措施逐项核对](条文补录10401.lean#L620) · [第 40 条 · 会同办理](条文补录1201.lean#L286) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L587) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L601) · [第 43 条 · 推进职责核对](条文补录2801.lean#L299) · [第 44 条 · 并列义务](条文补录401.lean#L470) · [第 45 条 · 两项政策用词核对](条文补录6401.lean#L105) · [第 46 条 · 加强工作力度核对](条文补录2801.lean#L312) · [第 47 条 · 会同办理](条文补录1201.lean#L299) · [第 48 条 · 适用语境与禁止行为](条文补录13801.lean#L79) · [第 49 条 · 普遍禁止](条文补录701.lean#L326) · [50](天津市促进中小企业发展条例.lean#L26) · [第 51 条 · 健全或完善事项](条文补录1601.lean#L246) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 53 条 · 施行日](条文补录14204.lean#L430) |
 | [天津市促进商业发展若干规定](原文/天津市促进商业发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c635f10704) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 3 条 · 加强工作](条文补录1701.lean#L376) · [第 4 条 · 职责分工事项](条文补录801.lean#L221) · [第 5 条 · 实际情况和需要核对](条文补录7401.lean#L116) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 7 条 · 经准许或通过后的事项时序](条文补录11201.lean#L66) · [8](天津市促进商业发展若干规定.lean#L11) · [第 9 条 · 规划方案核对](条文补录1401.lean#L104) · [第 10 条 · 并列行为核对](条文补录2301.lean#L166) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L643) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L657) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L351) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L677) · [第 15 条 · 鼓励事项](条文补录1501.lean#L348) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L696) · [第 17 条 · 并列三项任务](条文补录1101.lean#L650) · [第 18 条 · 职责分工事项](条文补录801.lean#L236) · [第 19 条 · 可选事项正反记录核对](条文补录9701.lean#L372) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L671) · [第 21 条 · 为字限定与同案行为核对](条文补录8101.lean#L101) · [第 22 条 · 并列四项任务](条文补录1101.lean#L663) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L177) · [第 24 条 · 鼓励事项](条文补录1501.lean#L362) · [第 25 条 · 鼓励事项](条文补录1501.lean#L376) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L155) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L551) · [第 29 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 30 条 · 制度建设动作核对](条文补录7201.lean#L176) · [第 31 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 32 条 · 各级职责](条文补录701.lean#L339) · [第 33 条 · 主体权利行使](条文补录901.lean#L389) · [第 34 条 · 列举情形择一核对](条文补录4201.lean#L81) · [第 35 条 · 施行日](条文补录23801.lean#L14) |
 | [天津市促进大数据发展应用条例](原文/天津市促进大数据发展应用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167ee680a6e49d3) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L68) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L278) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 6 条 · 义务](行为规范001.lean#L261) · [第 7 条 · 多项原则分项复核](条文补录5901.lean#L131) · [第 8 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L220) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 11 条 · 义务](行为规范001.lean#L265) · [第 12 条 · 义务](行为规范001.lean#L269) · [第 13 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 14 条 · 义务](行为规范001.lean#L273) · [15](天津市促进大数据发展应用条例.lean#L11) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 17 条 · 工作日数余量](条文补录001.lean#L813) · [18](天津市促进大数据发展应用条例.lean#L25) · [第 19 条 · 另有规定例外核对](条文补录8001.lean#L86) · [第 20 条 · 义务](行为规范001.lean#L277) · [第 21 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L50) · [第 22 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L30) · [第 23 条 · 期限余量](数值规则.lean#L163) · [第 24 条 · 义务](行为规范001.lean#L281) · [第 25 条 · 层级履行核对](条文补录4701.lean#L208) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L685) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L699) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L569) · [第 29 条 · 条件许可行为](条文补录901.lean#L402) · [第 30 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L297) · [第 31 条 · 义务](行为规范001.lean#L285) · [第 32 条 · 义务](行为规范001.lean#L289) · [第 33 条 · 义务](行为规范001.lean#L293) · [第 34 条 · 义务](行为规范001.lean#L297) · [第 35 条 · 义务](行为规范001.lean#L301) · [第 36 条 · 义务](行为规范001.lean#L305) · [第 37 条 · 义务](行为规范001.lean#L309) · [第 38 条 · 义务](行为规范001.lean#L313) · [第 39 条 · 鼓励与支持事项](条文补录1501.lean#L390) · [第 40 条 · 义务](行为规范001.lean#L317) · [第 41 条 · 义务](行为规范001.lean#L321) · [第 42 条 · 行动合法性核对](条文补录2501.lean#L247) · [第 43 条 · 并列两项任务](条文补录1101.lean#L676) · [第 44 条 · 鼓励事项](条文补录1501.lean#L404) · [第 45 条 · 义务](行为规范001.lean#L325) · [第 46 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 47 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 48 条 · 义务](行为规范001.lean#L329) · [第 49 条 · 义务](行为规范001.lean#L333) · [第 50 条 · 并列三项任务](条文补录1101.lean#L689) · [第 51 条 · 工作措施与目标分列核对](条文补录10401.lean#L715) · [第 52 条 · 限期指令核对](条文补录2601.lean#L12) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 54 条 · 两类引用要求核对](条文补录5201.lean#L192) · [第 55 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 56 条 · 按参照援引核对办理](条文补录9401.lean#L164) · [第 57 条 · 施行日](条文补录001.lean#L827) |
-| [天津市促进天开高教科创园发展条例](原文/天津市促进天开高教科创园发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019111fc108e1bc2) | 53 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L138) · [第 2 条 · 地域和事项](条文补录301.lean#L403) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L316) · [第 5 条 · 地方治理明确措施的记录](条文补录21101.lean#L88) · [第 6 条 · 并列三项任务](条文补录1101.lean#L702) · [第 7 条 · 并列两项任务](条文补录1101.lean#L715) · [第 8 条 · 分工和事项分别核对](条文补录6801.lean#L55) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L411) · [第 10 条 · 鼓励事项](条文补录1501.lean#L418) · [第 11 条 · 鼓励事项](条文补录1501.lean#L432) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L734) · [第 14 条 · 并列三项任务](条文补录1101.lean#L728) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L753) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L713) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L727) · [第 19 条 · 工作措施与目标分列核对](条文补录10401.lean#L772) · [第 20 条 · 支持事项](条文补录1501.lean#L446) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L430) · [第 22 条 · 单项政策用词核对](条文补录6401.lean#L124) · [第 23 条 · 工作措施与目标分列核对](条文补录10401.lean#L791) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L741) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L755) · [26](天津市促进天开高教科创园发展条例.lean#L11) · [第 27 条 · 支持事项](条文补录1501.lean#L460) · [第 28 条 · 支持事项](条文补录1501.lean#L474) · [第 29 条 · 条件许可行为](条文补录901.lean#L415) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L769) · [第 31 条 · 并列三项任务](条文补录1101.lean#L741) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L783) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L797) · [第 34 条 · 主体许可行为](条文补录901.lean#L428) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L811) · [第 36 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L449) · [第 37 条 · 支持事项](条文补录1501.lean#L488) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L131) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L825) · [第 41 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L468) · [第 42 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L487) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L839) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L506) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L853) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L867) · [第 47 条 · 并列两项任务](条文补录1101.lean#L754) · [第 48 条 · 支持事项](条文补录1501.lean#L502) · [第 49 条 · 并列两项任务](条文补录1101.lean#L767) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L881) · [第 51 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 52 条 · 支持事项](条文补录1501.lean#L516) · [第 53 条 · 施行日](条文补录14204.lean#L444) |
+| [天津市促进天开高教科创园发展条例](原文/天津市促进天开高教科创园发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019111fc108e1bc2) | 53 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L138) · [第 2 条 · 地域和事项](条文补录301.lean#L403) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L316) · [第 5 条 · 地方治理明确措施的记录](条文补录21101.lean#L88) · [第 6 条 · 并列三项任务](条文补录1101.lean#L702) · [第 7 条 · 并列两项任务](条文补录1101.lean#L715) · [第 8 条 · 分工和事项分别核对](条文补录6801.lean#L55) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L411) · [第 10 条 · 鼓励事项](条文补录1501.lean#L418) · [第 11 条 · 鼓励事项](条文补录1501.lean#L432) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L734) · [13](天津市促进天开高教科创园发展条例.lean#L40) · [第 14 条 · 并列三项任务](条文补录1101.lean#L728) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L753) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L713) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L727) · [18](天津市促进天开高教科创园发展条例.lean#L54) · [第 19 条 · 工作措施与目标分列核对](条文补录10401.lean#L772) · [第 20 条 · 支持事项](条文补录1501.lean#L446) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L430) · [第 22 条 · 单项政策用词核对](条文补录6401.lean#L124) · [第 23 条 · 工作措施与目标分列核对](条文补录10401.lean#L791) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L741) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L755) · [26](天津市促进天开高教科创园发展条例.lean#L11) · [第 27 条 · 支持事项](条文补录1501.lean#L460) · [第 28 条 · 支持事项](条文补录1501.lean#L474) · [第 29 条 · 条件许可行为](条文补录901.lean#L415) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L769) · [第 31 条 · 并列三项任务](条文补录1101.lean#L741) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L783) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L797) · [第 34 条 · 主体许可行为](条文补录901.lean#L428) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L811) · [第 36 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L449) · [第 37 条 · 支持事项](条文补录1501.lean#L488) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L131) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L825) · [第 41 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L468) · [第 42 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L487) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L839) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L506) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L853) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L867) · [第 47 条 · 并列两项任务](条文补录1101.lean#L754) · [第 48 条 · 支持事项](条文补录1501.lean#L502) · [第 49 条 · 并列两项任务](条文补录1101.lean#L767) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L881) · [第 51 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 52 条 · 支持事项](条文补录1501.lean#L516) · [第 53 条 · 施行日](条文补录14204.lean#L444) |
 | [天津市促进智能制造发展条例](原文/天津市促进智能制造发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c049ed0298) | 37 | [第 1 条 · 并列立法目的及地方背景](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L419) · [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 4 条 · 加强工作](条文补录1701.lean#L389) · [第 5 条 · 职责分工事项](条文补录801.lean#L251) · [6](天津市促进智能制造发展条例.lean#L11) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L525) · [第 8 条 · 层级履行核对](条文补录4701.lean#L223) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L544) · [第 10 条 · 并列六项任务](条文补录1101.lean#L780) · [第 11 条 · 明示途径核对](条文补录2701.lean#L116) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L895) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L909) · [第 14 条 · 并列三项任务](条文补录1101.lean#L793) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L923) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L810) · [第 17 条 · 并列三项任务](条文补录1101.lean#L806) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L937) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L951) · [第 20 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 21 条 · 工作措施与目标分列核对](条文补录10401.lean#L829) · [第 22 条 · 并列两项任务](条文补录1101.lean#L819) · [第 23 条 · 并列三项任务](条文补录1101.lean#L832) · [第 24 条 · 加强工作](条文补录1701.lean#L402) · [第 25 条 · 并列六项任务](条文补录1101.lean#L845) · [第 26 条 · 鼓励事项](条文补录1501.lean#L530) · [第 27 条 · 并列两项任务](条文补录1101.lean#L858) · [第 28 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L563) · [第 29 条 · 按项核对政策支持](条文补录9301.lean#L165) · [第 30 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L335) · [第 31 条 · 鼓励事项](条文补录1501.lean#L544) · [第 32 条 · 支持事项](条文补录1501.lean#L558) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L965) · [第 34 条 · 办理程度核对](条文补录2501.lean#L260) · [第 35 条 · 层级履行核对](条文补录4701.lean#L238) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L979) · [第 37 条 · 施行日](条文补录14204.lean#L461) |
 | [天津市促进海水淡化产业发展若干规定](原文/天津市促进海水淡化产业发展若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e5815dc017e6c008bee6910) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 并列原则核对](条文补录1401.lean#L143) · [第 4 条 · 加强工作](条文补录1701.lean#L428) · [第 5 条 · 直接负责事项](条文补录801.lean#L281) · [第 6 条 · 并列两项任务](条文补录1101.lean#L884) · [第 7 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 8 条 · 加强工作](条文补录1701.lean#L441) · [第 9 条 · 并列两项任务](条文补录1101.lean#L897) · [第 10 条 · 鼓励支持职责核对](条文补录2801.lean#L364) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L1077) · [第 12 条 · 明示途径核对](条文补录2701.lean#L142) · [13](天津市促进海水淡化产业发展若干规定.lean#L11) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L377) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L601) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L620) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L848) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L639) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L1091) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 22 条 · 施行日](条文补录14204.lean#L475) |
 | [天津市促进科技成果转化条例](原文/天津市促进科技成果转化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8ea884aa2085) | 49 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14206.lean#L29) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L146) · [第 4 条 · 义务](行为规范001.lean#L379) · [第 5 条 · 两类引用要求核对](条文补录5201.lean#L237) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L658) · [第 7 条 · 义务](行为规范001.lean#L383) · [第 8 条 · 义务](行为规范001.lean#L387) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 10 条 · 支持事项](条文补录1501.lean#L600) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 12 条 · 并列三项任务](条文补录1101.lean#L910) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L1105) · [第 14 条 · 鼓励事项](条文补录1501.lean#L614) · [第 15 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L354) · [第 16 条 · 健全或完善事项](条文补录1601.lean#L298) · [第 17 条 · 阶段禁止](条文补录501.lean#L93) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L362) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 20 条 · 可选行为记录](条文补录9901.lean#L202) · [第 21 条 · 数量下限](条文补录101.lean#L237) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L252) · [第 23 条 · 按项核对办理规定](条文补录9301.lean#L199) · [第 24 条 · 按明文援引核对办理](条文补录9401.lean#L183) · [25](天津市促进科技成果转化条例.lean#L11) · [第 26 条 · 公示公开要求](条文补录2401.lean#L167) · [第 27 条 · 前件和对应事项之事实前提](条文补录19501.lean#L206) · [28](天津市促进科技成果转化条例.lean#L26) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L867) · [第 30 条 · 任一情形](条文补录001.lean#L853) · [第 31 条 · 支持事项](条文补录1501.lean#L628) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L1119) · [第 33 条 · 可选委托、授权及邀请](条文补录3101.lean#L376) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L1133) · [第 35 条 · 分工和事项分别核对](条文补录6801.lean#L70) · [第 36 条 · 工作措施与目标分列核对](条文补录10401.lean#L886) · [第 37 条 · 鼓励和支持措施的记录](条文补录21101.lean#L126) · [第 38 条 · 工作措施与目标分列核对](条文补录14820.lean#L12) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 40 条 · 支持事项](条文补录1501.lean#L642) · [第 41 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 42 条 · 禁止行为](条文补录001.lean#L871) · [第 43 条 · 条件义务](条文补录401.lean#L496) · [第 44 条 · 前件合读与履行义务](条文补录15301.lean#L623) · [第 45 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 46 条 · 责令改正事项核对](条文补录8901.lean#L11) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 48 条 · 处分对象及认定核对](条文补录14808.lean#L29) · [第 49 条 · 施行日](条文补录14204.lean#L489) |
-| [天津市促进精神文明建设条例](原文/天津市促进精神文明建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c5e79fa63291) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 地域和事项](条文补录301.lean#L497) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L72) · [第 4 条 · 职责清单中适用项目的记录](条文补录12801.lean#L29) · [第 5 条 · 地方治理明确措施的记录](条文补录21101.lean#L145) · [第 6 条 · 清单职责适用](条文补录2001.lean#L83) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L352) · [第 8 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L71) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L299) · [第 10 条 · 并列四项任务](条文补录1101.lean#L923) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 12 条 · 并列两项任务](条文补录1101.lean#L936) · [第 13 条 · 明示主体的整句履行义务](条文补录15004.lean#L28) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 16 条 · 并列三项任务](条文补录1101.lean#L949) · [第 17 条 · 加强工作](条文补录1701.lean#L454) · [第 18 条 · 加强工作](条文补录1701.lean#L467) · [第 19 条 · 工作措施与目标分列核对](条文补录10401.lean#L905) · [第 20 条 · 加强工作](条文补录1701.lean#L480) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [第 22 条 · 并列两项任务](条文补录1101.lean#L962) · [第 23 条 · 并列三项任务](条文补录1101.lean#L975) · [第 24 条 · 并列四项任务](条文补录1101.lean#L988) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 26 条 · 制定文件](条文补录1601.lean#L337) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L432) · [第 30 条 · 结合特定情况办理](条文补录1801.lean#L233) · [第 31 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L452) · [第 33 条 · 义务限定核对·原则要求](条文补录10001.lean#L96) · [第 34 条 · 适用语境与履行义务](条文补录13801.lean#L147) · [第 35 条 · 制定文件](条文补录1601.lean#L350) · [第 36 条 · 应为事项正反记录核对](条文补录9701.lean#L472) · [第 37 条 · 村居委员会职责](条文补录701.lean#L365) · [第 38 条 · 前件合读与履行义务](条文补录15301.lean#L641) · [第 39 条 · 机构身份与应办事项记录](条文补录14816.lean#L10) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 41 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 42 条 · 规定要求核对](条文补录1401.lean#L156) · [第 43 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 44 条 · 同句分段核对可选行为与权利](条文补录14818.lean#L12) · [第 45 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 46 条 · 并列行为核对](条文补录2301.lean#L180) · [47](天津市促进精神文明建设条例.lean#L11) · [第 48 条 · 制度建设动作核对](条文补录7201.lean#L191) · [第 49 条 · 指定主体实际经办的核对](条文补录14815.lean#L44) · [第 50 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 53 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L113) · [第 54 条 · 施行日](条文补录14204.lean#L503) |
+| [天津市促进精神文明建设条例](原文/天津市促进精神文明建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167c5e79fa63291) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 地域和事项](条文补录301.lean#L497) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L72) · [第 4 条 · 职责清单中适用项目的记录](条文补录12801.lean#L29) · [第 5 条 · 地方治理明确措施的记录](条文补录21101.lean#L145) · [第 6 条 · 清单职责适用](条文补录2001.lean#L83) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L352) · [第 8 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L71) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L299) · [第 10 条 · 并列四项任务](条文补录1101.lean#L923) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 12 条 · 并列两项任务](条文补录1101.lean#L936) · [第 13 条 · 明示主体的整句履行义务](条文补录15004.lean#L28) · [第 14 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 16 条 · 并列三项任务](条文补录1101.lean#L949) · [第 17 条 · 加强工作](条文补录1701.lean#L454) · [第 18 条 · 加强工作](条文补录1701.lean#L467) · [第 19 条 · 工作措施与目标分列核对](条文补录10401.lean#L905) · [第 20 条 · 加强工作](条文补录1701.lean#L480) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [第 22 条 · 并列两项任务](条文补录1101.lean#L962) · [第 23 条 · 并列三项任务](条文补录1101.lean#L975) · [第 24 条 · 并列四项任务](条文补录1101.lean#L988) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 26 条 · 制定文件](条文补录1601.lean#L337) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L432) · [29](天津市促进精神文明建设条例.lean#L46) · [第 30 条 · 结合特定情况办理](条文补录1801.lean#L233) · [第 31 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L452) · [第 33 条 · 义务限定核对·原则要求](条文补录10001.lean#L96) · [第 34 条 · 适用语境与履行义务](条文补录13801.lean#L147) · [第 35 条 · 制定文件](条文补录1601.lean#L350) · [第 36 条 · 应为事项正反记录核对](条文补录9701.lean#L472) · [第 37 条 · 村居委员会职责](条文补录701.lean#L365) · [第 38 条 · 前件合读与履行义务](条文补录15301.lean#L641) · [第 39 条 · 机构身份与应办事项记录](条文补录14816.lean#L10) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 41 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 42 条 · 规定要求核对](条文补录1401.lean#L156) · [第 43 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 44 条 · 同句分段核对可选行为与权利](条文补录14818.lean#L12) · [第 45 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 46 条 · 并列行为核对](条文补录2301.lean#L180) · [47](天津市促进精神文明建设条例.lean#L11) · [第 48 条 · 制度建设动作核对](条文补录7201.lean#L191) · [第 49 条 · 指定主体实际经办的核对](条文补录14815.lean#L44) · [第 50 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 53 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L113) · [第 54 条 · 施行日](条文补录14204.lean#L503) |
 | [天津市全民健身条例](原文/天津市全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585ca3aa415ee) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域和事项](条文补录301.lean#L513) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L363) · [第 5 条 · 职责分工事项](条文补录801.lean#L296) · [第 6 条 · 结合特定情况办理](条文补录1801.lean#L259) · [第 7 条 · 鼓励事项](条文补录1501.lean#L656) · [第 8 条 · 加强工作](条文补录1701.lean#L493) · [第 9 条 · 制度建设动作核对](条文补录7201.lean#L206) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L267) · [第 11 条 · 组织开展活动](条文补录1701.lean#L506) · [第 12 条 · 乡镇和街道职责](条文补录701.lean#L378) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L373) · [第 14 条 · 村居委员会职责](条文补录701.lean#L391) · [第 15 条 · 鼓励事项](条文补录1501.lean#L670) · [第 16 条 · 支持事项](条文补录1501.lean#L684) · [第 17 条 · 两项措施逐项核对](条文补录10401.lean#L924) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L492) · [第 19 条 · 数量下限](条文补录101.lean#L248) · [第 20 条 · 并列行动分别核对](条文补录6001.lean#L85) · [第 21 条 · 组织活动](条文补录1701.lean#L519) · [第 22 条 · 并列两项任务](条文补录1101.lean#L1001) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 24 条 · 当时履责分支核对](条文补录3701.lean#L236) · [第 25 条 · 两项禁止](条文补录601.lean#L352) · [第 26 条 · 并列三项任务](条文补录1101.lean#L1014) · [27](天津市全民健身条例.lean#L11) · [第 28 条 · 征求职责核对](条文补录2801.lean#L390) · [第 29 条 · 办理程度核对](条文补录2501.lean#L312) · [30](天津市全民健身条例.lean#L37) · [第 31 条 · 条件义务](条文补录401.lean#L509) · [第 32 条 · 鼓励事项](条文补录1501.lean#L698) · [第 33 条 · 鼓励事项](条文补录1501.lean#L712) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L659) · [第 35 条 · 会同办理](条文补录1201.lean#L325) · [第 36 条 · 并列义务](条文补录401.lean#L522) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L376) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L235) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L1147) · [第 40 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [第 41 条 · 可选办理方式](条文补录3101.lean#L390) · [第 42 条 · 两项措施逐项核对](条文补录10401.lean#L943) · [第 43 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 44 条 · 许可条件与方式](条文补录2101.lean#L233) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L1161) · [第 46 条 · 鼓励事项](条文补录1501.lean#L726) · [第 47 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 50 条 · 施行日](条文补录14204.lean#L517) |
-| [天津市公共交通治安管理条例](原文/天津市公共交通治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ce3737c5a) | 25 | [1](天津市公共交通治安管理条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 3 条 · 职责分工事项](条文补录801.lean#L311) · [4](天津市公共交通治安管理条例.lean#L25) · [第 5 条 · 日数余量](条文补录001.lean#L904) · [第 6 条 · 义务](行为规范001.lean#L437) · [7](天津市公共交通治安管理条例.lean#L35) · [第 8 条 · 分项义务](条文补录301.lean#L545) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L143) · [11](天津市公共交通治安管理条例.lean#L49) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 13 条 · 条件义务](条文补录401.lean#L548) · [14](天津市公共交通治安管理条例.lean#L59) · [第 15 条 · 分项义务](条文补录301.lean#L565) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 17 条 · 罚款区间](条文补录001.lean#L918) · [第 18 条 · 罚款区间](条文补录001.lean#L932) · [第 19 条 · 罚款区间](数值规则.lean#L177) · [第 20 条 · 罚款上限](条文补录101.lean#L261) · [21](天津市公共交通治安管理条例.lean#L78) · [第 22 条 · 条件许可行为](条文补录901.lean#L467) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 24 条 · 定义的列明主体择一核对](条文补录7301.lean#L26) · [25](天津市公共交通治安管理条例.lean#L89) |
+| [天津市公共交通治安管理条例](原文/天津市公共交通治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283ce3737c5a) | 25 | [1](天津市公共交通治安管理条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 3 条 · 职责分工事项](条文补录801.lean#L311) · [4](天津市公共交通治安管理条例.lean#L25) · [第 5 条 · 日数余量](条文补录001.lean#L904) · [第 6 条 · 义务](行为规范001.lean#L437) · [7](天津市公共交通治安管理条例.lean#L35) · [第 8 条 · 分项义务](条文补录301.lean#L545) · [9](天津市公共交通治安管理条例.lean#L111) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L143) · [11](天津市公共交通治安管理条例.lean#L49) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 13 条 · 条件义务](条文补录401.lean#L548) · [14](天津市公共交通治安管理条例.lean#L59) · [第 15 条 · 分项义务](条文补录301.lean#L565) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 17 条 · 罚款区间](条文补录001.lean#L918) · [第 18 条 · 罚款区间](条文补录001.lean#L932) · [第 19 条 · 罚款区间](数值规则.lean#L177) · [第 20 条 · 罚款上限](条文补录101.lean#L261) · [21](天津市公共交通治安管理条例.lean#L78) · [第 22 条 · 条件许可行为](条文补录901.lean#L467) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 24 条 · 定义的列明主体择一核对](条文补录7301.lean#L26) · [25](天津市公共交通治安管理条例.lean#L89) |
 | [天津市公共文化服务保障与促进条例](原文/天津市公共文化服务保障与促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166a55e84f906dc) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L677) · [第 4 条 · 明示办理依据和办理记录](条文补录10901.lean#L97) · [第 5 条 · 并列行为核对](条文补录2301.lean#L194) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1040) · [第 7 条 · 直接负责事项](条文补录801.lean#L326) · [第 8 条 · 统筹职责核对](条文补录2801.lean#L403) · [第 9 条 · 各级职责](条文补录701.lean#L404) · [第 10 条 · 工作措施与目标分列核对](条文补录10401.lean#L981) · [第 11 条 · 公示公开要求](条文补录2401.lean#L180) · [第 12 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 13 条 · 村居委员会职责](条文补录701.lean#L417) · [第 14 条 · 规划方案核对](条文补录1401.lean#L182) · [第 15 条 · 并列行为核对](条文补录2301.lean#L208) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L250) · [第 17 条 · 各级职责](条文补录701.lean#L430) · [第 18 条 · 并列三项任务](条文补录1101.lean#L1053) · [第 19 条 · 鼓励事项](条文补录1501.lean#L824) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L1000) · [第 21 条 · 会同办理](条文补录1201.lean#L338) · [第 22 条 · 直接负责事项](条文补录801.lean#L341) · [第 23 条 · 各级职责](条文补录701.lean#L443) · [第 24 条 · 条件权利行使](条文补录901.lean#L480) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L211) · [第 26 条 · 条件义务](条文补录401.lean#L561) · [第 27 条 · 公示公开要求](条文补录2401.lean#L193) · [第 28 条 · 条件义务](条文补录401.lean#L574) · [第 29 条 · 鼓励与支持事项](条文补录1501.lean#L838) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L415) · [第 31 条 · 并列三项任务](条文补录1101.lean#L1066) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 33 条 · 各级职责](条文补录701.lean#L456) · [第 34 条 · 各级职责](条文补录701.lean#L469) · [第 35 条 · 鼓励与支持事项](条文补录1501.lean#L852) · [第 36 条 · 普遍禁止](条文补录701.lean#L482) · [第 37 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 38 条 · 层级履行核对](条文补录4701.lean#L253) · [第 39 条 · 村居委员会职责](条文补录701.lean#L495) · [第 40 条 · 周期办理](条文补录1201.lean#L351) · [第 41 条 · 并列两项任务](条文补录1101.lean#L1079) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1203) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L512) · [第 44 条 · 依规办理核对](条文补录3801.lean#L96) · [第 45 条 · 纳入或列入事项](条文补录1601.lean#L428) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L1217) · [第 47 条 · 政策表述与事项](条文补录1901.lean#L1231) · [第 48 条 · 两项措施逐项核对](条文补录10401.lean#L1019) · [第 49 条 · 鼓励与支持事项](条文补录1501.lean#L866) · [第 50 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 51 条 · 并列四项任务](条文补录1101.lean#L1092) · [52](天津市公共文化服务保障与促进条例.lean#L11) · [第 53 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L64) · [第 54 条 · 法律行政法规转致](条文补录1001.lean#L312) · [第 55 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 56 条 · 列举行为择一核对](条文补录4201.lean#L109) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 58 条 · 施行日](条文补录14204.lean#L531) |
 | [天津市公共消防设施管理条例](原文/天津市公共消防设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181922895160192799bd23478c6) | 42 | [1](天津市公共消防设施管理条例.lean#L11) · [2](天津市公共消防设施管理条例.lean#L25) · [第 3 条 · 义务](行为规范001.lean#L444) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L441) · [第 5 条 · 条件下的两项义务](条文补录601.lean#L365) · [第 6 条 · 适用语境与履行义务](条文补录13801.lean#L164) · [7](天津市公共消防设施管理条例.lean#L40) · [8](天津市公共消防设施管理条例.lean#L50) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L1245) · [10](天津市公共消防设施管理条例.lean#L65) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L364) · [第 12 条 · 义务](行为规范001.lean#L448) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 14 条 · 依指定依据办理](条文补录1201.lean#L377) · [第 15 条 · 加强工作](条文补录1701.lean#L532) · [第 16 条 · 义务](行为规范001.lean#L452) · [第 17 条 · 义务](行为规范001.lean#L456) · [第 18 条 · 明示前提的承办核对](条文补录10601.lean#L97) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L378) · [第 20 条 · 工作日数余量](条文补录001.lean#L945) · [第 21 条 · 直接负责事项](条文补录801.lean#L356) · [第 22 条 · 义务](行为规范001.lean#L460) · [第 23 条 · 办理管理主体](条文补录2201.lean#L233) · [第 24 条 · 分句条件义务](条文补录601.lean#L391) · [第 25 条 · 规定要求核对](条文补录1401.lean#L195) · [第 26 条 · 义务](行为规范001.lean#L464) · [第 27 条 · 义务](行为规范001.lean#L468) · [第 28 条 · 组织实施主体](条文补录2201.lean#L246) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L404) · [30](天津市公共消防设施管理条例.lean#L79) · [31](天津市公共消防设施管理条例.lean#L91) · [第 32 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [33](天津市公共消防设施管理条例.lean#L107) · [第 34 条 · 鼓励事项](条文补录1501.lean#L880) · [第 35 条 · 条件下的两项义务](条文补录601.lean#L417) · [第 36 条 · 条件义务](条文补录401.lean#L587) · [37](天津市公共消防设施管理条例.lean#L120) · [38](天津市公共消防设施管理条例.lean#L130) · [第 39 条 · 罚款区间](数值规则.lean#L190) · [第 40 条 · 法律法规转致](条文补录1001.lean#L338) · [41](天津市公共消防设施管理条例.lean#L140) · [第 42 条 · 施行日](条文补录001.lean#L959) |
-| [天津市公安机关警务辅助人员管理条例](原文/天津市公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ec07182f34) | 29 | [1](天津市公安机关警务辅助人员管理条例.lean#L11) · [2](天津市公安机关警务辅助人员管理条例.lean#L24) · [3](天津市公安机关警务辅助人员管理条例.lean#L39) · [第 4 条 · 义务](行为规范001.lean#L501) · [第 5 条 · 直接负责事项](条文补录801.lean#L386) · [第 6 条 · 义务](行为规范001.lean#L505) · [第 7 条 · 义务](行为规范001.lean#L509) · [第 8 条 · 全部条件](条文补录001.lean#L1037) · [9](天津市公安机关警务辅助人员管理条例.lean#L50) · [第 10 条 · 任一情形](条文补录001.lean#L1056) · [11](天津市公安机关警务辅助人员管理条例.lean#L60) · [12](天津市公安机关警务辅助人员管理条例.lean#L71) · [第 13 条 · 义务](行为规范001.lean#L513) · [第 14 条 · 义务](行为规范001.lean#L517) · [15](天津市公安机关警务辅助人员管理条例.lean#L86) · [第 17 条 · 任一情形](条文补录001.lean#L1073) · [18](天津市公安机关警务辅助人员管理条例.lean#L96) · [19](天津市公安机关警务辅助人员管理条例.lean#L107) · [20](天津市公安机关警务辅助人员管理条例.lean#L118) · [第 21 条 · 分项义务](条文补录301.lean#L642) · [22](天津市公安机关警务辅助人员管理条例.lean#L142) · [第 23 条 · 义务](行为规范001.lean#L521) · [24](天津市公安机关警务辅助人员管理条例.lean#L155) · [25](天津市公安机关警务辅助人员管理条例.lean#L165) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L377) · [27](天津市公安机关警务辅助人员管理条例.lean#L176) · [第 28 条 · 责任转致核对](条文补录3301.lean#L96) · [29](天津市公安机关警务辅助人员管理条例.lean#L186) |
-| [天津市养犬管理条例](原文/天津市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d003f30fd1) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L166) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 4 条 · 健全或完善事项](条文补录1601.lean#L454) · [第 5 条 · 村居委员会职责](条文补录701.lean#L508) · [第 6 条 · 可选行为记录](条文补录9901.lean#L221) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 8 条 · 全部条件](条文补录001.lean#L1105) · [第 9 条 · 全部条件](条文补录001.lean#L1121) · [10](天津市养犬管理条例.lean#L11) · [第 11 条 · 列举的两种以上主体身份](条文补录31801.lean#L8) · [第 12 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L92) · [第 13 条 · 日数余量](条文补录001.lean#L1137) · [第 14 条 · 许可条件与依据](条文补录2101.lean#L246) · [15](天津市养犬管理条例.lean#L45) · [第 17 条 · 日数余量](条文补录001.lean#L1152) · [第 18 条 · 层级权限核对](条文补录4701.lean#L268) · [19](天津市养犬管理条例.lean#L63) · [第 20 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L137) · [第 21 条 · 期限余量](数值规则.lean#L248) · [第 23 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L30) · [第 24 条 · 阶段义务](条文补录501.lean#L158) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 26 条 · 罚款区间](条文补录001.lean#L1168) · [第 27 条 · 罚款区间](条文补录001.lean#L1181) · [第 28 条 · 罚款区间](条文补录001.lean#L1195) · [第 29 条 · 罚款区间](条文补录001.lean#L1208) · [第 30 条 · 罚款区间](条文补录001.lean#L1221) · [第 31 条 · 罚款区间](条文补录001.lean#L1235) · [第 32 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 34 条 · 施行日](条文补录14204.lean#L587) |
+| [天津市公安机关警务辅助人员管理条例](原文/天津市公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ec07182f34) | 29 | [1](天津市公安机关警务辅助人员管理条例.lean#L11) · [2](天津市公安机关警务辅助人员管理条例.lean#L24) · [3](天津市公安机关警务辅助人员管理条例.lean#L39) · [第 4 条 · 义务](行为规范001.lean#L501) · [第 5 条 · 直接负责事项](条文补录801.lean#L386) · [第 6 条 · 义务](行为规范001.lean#L505) · [第 7 条 · 义务](行为规范001.lean#L509) · [第 8 条 · 全部条件](条文补录001.lean#L1037) · [9](天津市公安机关警务辅助人员管理条例.lean#L50) · [第 10 条 · 任一情形](条文补录001.lean#L1056) · [11](天津市公安机关警务辅助人员管理条例.lean#L60) · [12](天津市公安机关警务辅助人员管理条例.lean#L71) · [第 13 条 · 义务](行为规范001.lean#L513) · [第 14 条 · 义务](行为规范001.lean#L517) · [15](天津市公安机关警务辅助人员管理条例.lean#L86) · [16](天津市公安机关警务辅助人员管理条例.lean#L207) · [第 17 条 · 任一情形](条文补录001.lean#L1073) · [18](天津市公安机关警务辅助人员管理条例.lean#L96) · [19](天津市公安机关警务辅助人员管理条例.lean#L107) · [20](天津市公安机关警务辅助人员管理条例.lean#L118) · [第 21 条 · 分项义务](条文补录301.lean#L642) · [22](天津市公安机关警务辅助人员管理条例.lean#L142) · [第 23 条 · 义务](行为规范001.lean#L521) · [24](天津市公安机关警务辅助人员管理条例.lean#L155) · [25](天津市公安机关警务辅助人员管理条例.lean#L165) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L377) · [27](天津市公安机关警务辅助人员管理条例.lean#L176) · [第 28 条 · 责任转致核对](条文补录3301.lean#L96) · [29](天津市公安机关警务辅助人员管理条例.lean#L186) |
+| [天津市养犬管理条例](原文/天津市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d003f30fd1) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L166) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 4 条 · 健全或完善事项](条文补录1601.lean#L454) · [第 5 条 · 村居委员会职责](条文补录701.lean#L508) · [第 6 条 · 可选行为记录](条文补录9901.lean#L221) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 8 条 · 全部条件](条文补录001.lean#L1105) · [第 9 条 · 全部条件](条文补录001.lean#L1121) · [10](天津市养犬管理条例.lean#L11) · [第 11 条 · 列举的两种以上主体身份](条文补录31801.lean#L8) · [第 12 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L92) · [第 13 条 · 日数余量](条文补录001.lean#L1137) · [第 14 条 · 许可条件与依据](条文补录2101.lean#L246) · [15](天津市养犬管理条例.lean#L45) · [16](天津市养犬管理条例.lean#L100) · [第 17 条 · 日数余量](条文补录001.lean#L1152) · [第 18 条 · 层级权限核对](条文补录4701.lean#L268) · [19](天津市养犬管理条例.lean#L63) · [第 20 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L137) · [第 21 条 · 期限余量](数值规则.lean#L248) · [22](天津市养犬管理条例.lean#L114) · [第 23 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L30) · [第 24 条 · 阶段义务](条文补录501.lean#L158) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 26 条 · 罚款区间](条文补录001.lean#L1168) · [第 27 条 · 罚款区间](条文补录001.lean#L1181) · [第 28 条 · 罚款区间](条文补录001.lean#L1195) · [第 29 条 · 罚款区间](条文补录001.lean#L1208) · [第 30 条 · 罚款区间](条文补录001.lean#L1221) · [第 31 条 · 罚款区间](条文补录001.lean#L1235) · [第 32 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 34 条 · 施行日](条文补录14204.lean#L587) |
+| [天津市养老服务促进条例](原文/天津市养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7cbadb628c) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 地域和事项](条文补录301.lean#L682) · [第 3 条 · 适应关系核对](条文补录2701.lean#L207) · [第 4 条 · 义务](行为规范001.lean#L559) · [第 5 条 · 分工和明示地域核对](条文补录6801.lean#L85) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L677) · [第 7 条 · 村居委员会职责](条文补录701.lean#L521) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L442) · [第 9 条 · 明列依据与办理记录核对](条文补录7401.lean#L161) · [第 10 条 · 义务](行为规范001.lean#L563) · [第 11 条 · 当时履责分支核对](条文补录3701.lean#L292) · [第 12 条 · 分句条件义务](条文补录601.lean#L521) · [第 13 条 · 义务](行为规范001.lean#L567) · [第 14 条 · 并列行为核对](条文补录2301.lean#L264) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L221) · [第 16 条 · 义务](行为规范001.lean#L571) · [第 17 条 · 义务](行为规范001.lean#L575) · [第 18 条 · 义务](行为规范001.lean#L579) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L534) · [第 20 条 · 并列两项任务](条文补录1101.lean#L1131) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L1273) · [第 22 条 · 支持事项](条文补录1501.lean#L922) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L936) · [第 24 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 25 条 · 义务](行为规范001.lean#L583) · [第 26 条 · 登记备案要求](条文补录2401.lean#L206) · [第 27 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 28 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [第 29 条 · 鼓励事项](条文补录1501.lean#L950) · [第 30 条 · 义务](行为规范001.lean#L587) · [第 31 条 · 公示公开要求](条文补录2401.lean#L219) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 33 条 · 义务](行为规范001.lean#L591) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L467) · [第 35 条 · 义务](行为规范001.lean#L595) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1287) · [第 37 条 · 加强工作](条文补录1701.lean#L545) · [第 38 条 · 鼓励与支持事项](条文补录1501.lean#L964) · [第 39 条 · 工作措施与目标分列核对](条文补录10401.lean#L1038) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L1301) · [第 41 条 · 义务](行为规范001.lean#L599) · [第 42 条 · 条件许可行为](条文补录901.lean#L519) · [第 43 条 · 两类引用要求核对](条文补录5201.lean#L297) · [第 44 条 · 义务](行为规范001.lean#L603) · [45](天津市养老服务促进条例.lean#L11) · [第 46 条 · 指定主体实际经办的核对](条文补录13901.lean#L129) · [第 47 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1315) · [49](天津市养老服务促进条例.lean#L25) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 51 条 · 责令事项核对](条文补录2601.lean#L26) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 53 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 54 条 · 施行日](条文补录001.lean#L1248) |
 | [天津市农村集体资产管理条例](原文/天津市农村集体资产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a9fe1a2f09) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L491) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 分项义务](条文补录301.lean#L715) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L79) · [第 7 条 · 直接禁止行为](条文补录14827.lean#L13) · [第 8 条 · 可选程序对象核对](条文补录2901.lean#L82) · [第 9 条 · 分项义务](条文补录301.lean#L736) · [第 10 条 · 另有规定例外核对](条文补录8001.lean#L116) · [第 11 条 · 任一情形](条文补录001.lean#L1315) · [第 12 条 · 义务](行为规范001.lean#L673) · [第 13 条 · 义务](行为规范001.lean#L677) · [第 14 条 · 义务](行为规范001.lean#L681) · [第 15 条 · 列举情形之一](条文补录301.lean#L759) · [第 16 条 · 义务](行为规范001.lean#L685) · [17](天津市农村集体资产管理条例.lean#L11) · [第 18 条 · 分项义务](条文补录301.lean#L779) · [第 19 条 · 义务](行为规范001.lean#L689) · [第 20 条 · 阶段义务](条文补录501.lean#L171) · [第 21 条 · 期限余量](数值规则.lean#L274) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 23 条 · 同版引款前件](条文补录10201.lean#L48) · [第 24 条 · 罚款上限](条文补录101.lean#L350) · [第 25 条 · 责令改正事项核对](条文补录8901.lean#L26) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 28 条 · 参照执行与事项核对](条文补录8501.lean#L123) · [第 29 条 · 施行日](条文补录14204.lean#L618) |
-| [天津市农民专业合作社促进条例](原文/天津市农民专业合作社促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c407a404ee) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [第 3 条 · 鼓励事项](条文补录1501.lean#L1034) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L480) · [第 5 条 · 授权范围和办理记录](条文补录10901.lean#L114) · [第 6 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L338) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [9](天津市农民专业合作社促进条例.lean#L11) · [第 10 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 11 条 · 按项核对政策支持](条文补录9301.lean#L216) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 13 条 · 可选行为逐份记录核对](条文补录9101.lean#L228) · [14](天津市农民专业合作社促进条例.lean#L40) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1048) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L493) · [第 17 条 · 并列行为核对](条文补录2301.lean#L292) · [第 18 条 · 会同机构与办理环节](条文补录7501.lean#L56) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L246) · [第 20 条 · 主体许可行为](条文补录901.lean#L532) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L506) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L519) · [第 23 条 · 鼓励事项](条文补录1501.lean#L1062) · [第 24 条 · 为字限定与同案行为核对](条文补录8101.lean#L131) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1399) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L404) · [第 28 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L327) · [第 30 条 · 行动优先性核对](条文补录2501.lean#L351) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L342) · [第 32 条 · 鼓励与支持事项](条文补录1501.lean#L1076) · [第 33 条 · 会同办理](条文补录1201.lean#L442) · [第 34 条 · 本地事项的依据条件与匹配结果](条文补录31301.lean#L43) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L299) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 37 条 · 转引依据与办理记录](条文补录13501.lean#L74) · [第 38 条 · 两项禁止](条文补录601.lean#L560) · [第 39 条 · 追责前提及认定核对](条文补录13701.lean#L137) · [第 40 条 · 施行日](条文补录14204.lean#L635) |
+| [天津市农民专业合作社促进条例](原文/天津市农民专业合作社促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c407a404ee) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [2](天津市农民专业合作社促进条例.lean#L73) · [第 3 条 · 鼓励事项](条文补录1501.lean#L1034) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L480) · [第 5 条 · 授权范围和办理记录](条文补录10901.lean#L114) · [第 6 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L338) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [9](天津市农民专业合作社促进条例.lean#L11) · [第 10 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 11 条 · 按项核对政策支持](条文补录9301.lean#L216) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 13 条 · 可选行为逐份记录核对](条文补录9101.lean#L228) · [14](天津市农民专业合作社促进条例.lean#L40) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1048) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L493) · [第 17 条 · 并列行为核对](条文补录2301.lean#L292) · [第 18 条 · 会同机构与办理环节](条文补录7501.lean#L56) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L246) · [第 20 条 · 主体许可行为](条文补录901.lean#L532) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L506) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L519) · [第 23 条 · 鼓励事项](条文补录1501.lean#L1062) · [第 24 条 · 为字限定与同案行为核对](条文补录8101.lean#L131) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1399) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L404) · [27](天津市农民专业合作社促进条例.lean#L87) · [第 28 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L327) · [第 30 条 · 行动优先性核对](条文补录2501.lean#L351) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L342) · [第 32 条 · 鼓励与支持事项](条文补录1501.lean#L1076) · [第 33 条 · 会同办理](条文补录1201.lean#L442) · [第 34 条 · 本地事项的依据条件与匹配结果](条文补录31301.lean#L43) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L299) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 37 条 · 转引依据与办理记录](条文补录13501.lean#L74) · [第 38 条 · 两项禁止](条文补录601.lean#L560) · [第 39 条 · 追责前提及认定核对](条文补录13701.lean#L137) · [第 40 条 · 施行日](条文补录14204.lean#L635) |
 | [天津市农药管理条例](原文/天津市农药管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc097369329b) | 52 | [1](天津市农药管理条例.lean#L11) · [2](天津市农药管理条例.lean#L26) · [第 3 条 · 义务](行为规范001.lean#L711) · [4](天津市农药管理条例.lean#L36) · [第 5 条 · 直接负责事项](条文补录801.lean#L446) · [第 6 条 · 义务](行为规范001.lean#L715) · [7](天津市农药管理条例.lean#L46) · [8](天津市农药管理条例.lean#L60) · [9](天津市农药管理条例.lean#L74) · [第 10 条 · 工作日数余量](条文补录001.lean#L1334) · [第 11 条 · 分句条件义务](条文补录601.lean#L573) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 13 条 · 义务](行为规范001.lean#L719) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 15 条 · 义务](行为规范001.lean#L723) · [第 16 条 · 规定要求核对](条文补录1401.lean#L312) · [第 17 条 · 阶段义务](条文补录501.lean#L197) · [第 18 条 · 全部条件](条文补录001.lean#L1347) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L586) · [第 20 条 · 周期办理](条文补录1201.lean#L455) · [21](天津市农药管理条例.lean#L90) · [第 22 条 · 义务](行为规范001.lean#L727) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [24](天津市农药管理条例.lean#L113) · [第 25 条 · 义务](行为规范001.lean#L731) · [26](天津市农药管理条例.lean#L124) · [27](天津市农药管理条例.lean#L138) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L571) · [29](天津市农药管理条例.lean#L148) · [30](天津市农药管理条例.lean#L163) · [31](天津市农药管理条例.lean#L173) · [第 32 条 · 立即办理](条文补录1201.lean#L468) · [第 33 条 · 义务](行为规范001.lean#L735) · [第 34 条 · 义务](行为规范001.lean#L739) · [35](天津市农药管理条例.lean#L184) · [第 36 条 · 依指定依据办理](条文补录1201.lean#L481) · [37](天津市农药管理条例.lean#L198) · [第 38 条 · 并列两项任务](条文补录1101.lean#L1144) · [第 39 条 · 义务](行为规范001.lean#L743) · [第 40 条 · 罚款区间](数值规则.lean#L305) · [第 41 条 · 罚款区间](条文补录001.lean#L1365) · [第 42 条 · 罚款区间](条文补录001.lean#L1378) · [43](天津市农药管理条例.lean#L208) · [第 44 条 · 罚款区间](条文补录001.lean#L1391) · [45](天津市农药管理条例.lean#L218) · [第 46 条 · 罚款区间](条文补录001.lean#L1404) · [第 47 条 · 罚款区间](条文补录001.lean#L1417) · [第 48 条 · 罚款区间](条文补录001.lean#L1430) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L507) · [50](天津市农药管理条例.lean#L228) · [51](天津市农药管理条例.lean#L247) · [52](天津市农药管理条例.lean#L258) |
 | [天津市制定规章设定罚款限额规定](原文/天津市制定规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc368e0c87) | 5 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L29) · [2](天津市制定规章设定罚款限额规定.lean#L11) · [第 3 条 · 单独分句中的选择办理](条文补录16401.lean#L137) · [第 4 条 · 条件义务](条文补录401.lean#L743) · [第 5 条 · 施行日](条文补录14204.lean#L677) |
 | [天津市动物防疫条例](原文/天津市动物防疫条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4ecb842580) | 75 | [1](天津市动物防疫条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L799) · [3](天津市动物防疫条例.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L761) · [5](天津市动物防疫条例.lean#L41) · [6](天津市动物防疫条例.lean#L57) · [7](天津市动物防疫条例.lean#L73) · [8](天津市动物防疫条例.lean#L90) · [9](天津市动物防疫条例.lean#L106) · [10](天津市动物防疫条例.lean#L121) · [11](天津市动物防疫条例.lean#L136) · [第 12 条 · 义务](行为规范001.lean#L765) · [13](天津市动物防疫条例.lean#L154) · [14](天津市动物防疫条例.lean#L170) · [15](天津市动物防疫条例.lean#L187) · [16](天津市动物防疫条例.lean#L204) · [17](天津市动物防疫条例.lean#L220) · [18](天津市动物防疫条例.lean#L235) · [19](天津市动物防疫条例.lean#L257) · [第 20 条 · 义务](行为规范001.lean#L769) · [第 21 条 · 义务](行为规范001.lean#L773) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L331) · [23](天津市动物防疫条例.lean#L274) · [第 24 条 · 条件义务](条文补录401.lean#L756) · [第 25 条 · 条件义务](条文补录401.lean#L769) · [26](天津市动物防疫条例.lean#L289) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L749) · [第 28 条 · 义务](行为规范001.lean#L777) · [第 29 条 · 阶段义务](条文补录501.lean#L223) · [第 30 条 · 义务](行为规范001.lean#L781) · [第 31 条 · 义务](行为规范001.lean#L785) · [32](天津市动物防疫条例.lean#L308) · [33](天津市动物防疫条例.lean#L323) · [34](天津市动物防疫条例.lean#L339) · [第 35 条 · 禁止](行为规范001.lean#L789) · [36](天津市动物防疫条例.lean#L355) · [第 37 条 · 义务](行为规范001.lean#L793) · [第 38 条 · 阶段义务](条文补录501.lean#L236) · [39](天津市动物防疫条例.lean#L371) · [40](天津市动物防疫条例.lean#L386) · [41](天津市动物防疫条例.lean#L401) · [第 42 条 · 并列两项任务](条文补录1101.lean#L1157) · [第 43 条 · 依指定依据办理](条文补录1201.lean#L507) · [44](天津市动物防疫条例.lean#L416) · [45](天津市动物防疫条例.lean#L431) · [第 46 条 · 普遍禁止](条文补录701.lean#L560) · [第 47 条 · 义务](行为规范001.lean#L797) · [48](天津市动物防疫条例.lean#L446) · [第 49 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [50](天津市动物防疫条例.lean#L462) · [51](天津市动物防疫条例.lean#L481) · [第 52 条 · 义务](行为规范001.lean#L801) · [53](天津市动物防疫条例.lean#L496) · [54](天津市动物防疫条例.lean#L517) · [第 55 条 · 义务](行为规范001.lean#L805) · [56](天津市动物防疫条例.lean#L532) · [第 57 条 · 义务](行为规范001.lean#L809) · [第 58 条 · 会同办理事项与权限核对](条文补录9801.lean#L138) · [第 59 条 · 单项政策用词核对](条文补录6401.lean#L143) · [60](天津市动物防疫条例.lean#L547) · [61](天津市动物防疫条例.lean#L562) · [62](天津市动物防疫条例.lean#L581) · [63](天津市动物防疫条例.lean#L600) · [64](天津市动物防疫条例.lean#L619) · [第 65 条 · 罚款区间](条文补录001.lean#L1460) · [第 66 条 · 罚款区间](条文补录001.lean#L1473) · [第 67 条 · 罚款区间](条文补录001.lean#L1487) · [第 68 条 · 罚款区间](数值规则.lean#L336) · [第 69 条 · 罚款区间](条文补录001.lean#L1501) · [第 70 条 · 罚款区间](条文补录001.lean#L1514) · [第 71 条 · 罚款区间](条文补录001.lean#L1528) · [第 72 条 · 罚款区间](条文补录001.lean#L1541) · [第 73 条 · 罚款区间](条文补录001.lean#L1561) · [第 74 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L155) · [第 75 条 · 施行日](条文补录001.lean#L1579) |
 | [天津市区人民代表大会常务委员会街道工作委员会工作条例](原文/天津市区人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d3201829023a7455dc5) | 24 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L192) · [第 2 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L392) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L92) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L584) · [第 5 条 · 直接负责事项](条文补录801.lean#L476) · [第 6 条 · 分项义务](条文补录301.lean#L852) · [第 7 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [8](天津市区人民代表大会常务委员会街道工作委员会工作条例.lean#L11) · [第 9 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L31) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L455) · [11](天津市区人民代表大会常务委员会街道工作委员会工作条例.lean#L30) · [第 12 条 · 可选委托、授权及邀请](条文补录3101.lean#L460) · [第 13 条 · 明列依据与办理记录核对](条文补录7401.lean#L191) · [第 14 条 · 实际情况和需要核对](条文补录7401.lean#L206) · [第 15 条 · 明示办理依据和办理记录](条文补录10901.lean#L131) · [第 16 条 · 可选组织及规划](条文补录3101.lean#L474) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L364) · [第 18 条 · 阶段义务](条文补录501.lean#L262) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 20 条 · 加强工作](条文补录1701.lean#L571) · [第 21 条 · 将字限定与同案行为核对](条文补录8101.lean#L146) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 23 条 · 加强工作](条文补录1701.lean#L584) · [第 24 条 · 施行日](条文补录14204.lean#L708) |
-| [天津市区级以下人民代表大会代表选举实施细则](原文/天津市区级以下人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d7647694e4f1d) | 64 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L46) · [第 2 条 · 方针原则的适用记录](条文补录21101.lean#L164) · [第 3 条 · 事项与原文指定办理方](条文补录18801.lean#L62) · [第 4 条 · 本地机关的归属和特定职务](条文补录31401.lean#L57) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 6 条 · 指定经费与列支范围之明示预算列入核对](条文补录23401.lean#L11) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L100) · [第 8 条 · 条件义务](条文补录401.lean#L782) · [第 9 条 · 及时办理](条文补录1201.lean#L533) · [第 10 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 11 条 · 可选行为记录](条文补录9901.lean#L278) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 13 条 · 适用语境与选择办理](条文补录13801.lean#L215) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L264) · [第 15 条 · 数量上限](条文补录101.lean#L361) · [第 16 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 17 条 · 日数余量](条文补录001.lean#L1683) · [第 18 条 · 制定编制主体](条文补录2201.lean#L285) · [第 19 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L26) · [20](天津市区级以下人民代表大会代表选举实施细则.lean#L11) · [第 21 条 · 两条可选路径核对](条文补录5301.lean#L67) · [第 22 条 · 可选行为记录](条文补录9901.lean#L297) · [第 23 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L164) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L298) · [第 25 条 · 剥夺政治权利与两项选举权能](条文补录33001.lean#L9) · [第 26 条 · 明列事项的承办核对](条文补录15001.lean#L12) · [第 27 条 · 首项核对列明范围](条文补录17501.lean#L54) · [第 29 条 · 可选行为记录](条文补录9901.lean#L316) · [第 30 条 · 前件和对应事项之事后办理](条文补录19501.lean#L224) · [第 31 条 · 期限余量](数值规则.lean#L362) · [第 33 条 · 阶段义务](条文补录501.lean#L275) · [第 34 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 35 条 · 地方治理明确措施的记录](条文补录21101.lean#L183) · [36](天津市区级以下人民代表大会代表选举实施细则.lean#L30) · [37](天津市区级以下人民代表大会代表选举实施细则.lean#L46) · [第 38 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L30) · [第 40 条 · 组织职责核对](条文补录2801.lean#L468) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 44 条 · 清单义务适用](条文补录2001.lean#L139) · [第 45 条 · 明列依据与办理记录核对](条文补录7401.lean#L221) · [第 46 条 · 许可条件与完整事项](条文补录2101.lean#L311) · [第 47 条 · 数量上限](条文补录101.lean#L375) · [第 48 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 49 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [第 50 条 · 投出票数与投票人数的上界](条文补录21801.lean#L8) · [第 51 条 · 应为事项正反记录核对](条文补录9701.lean#L592) · [第 52 条 · 指定主体实际经办的核对](条文补录13901.lean#L197) · [第 53 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 54 条 · 所列节点之后的承办核对](条文补录10601.lean#L114) · [第 56 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L411) · [第 57 条 · 明列经办方与办理记录](条文补录12401.lean#L57) · [第 58 条 · 两条可选路径核对](条文补录5301.lean#L81) · [第 59 条 · 投票表决方式与适用事项](条文补录23101.lean#L27) · [第 61 条 · 按明文援引核对办理](条文补录9401.lean#L221) · [第 62 条 · 完整前件与适用依据分支](条文补录14202.lean#L11) · [第 63 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L62) · [第 64 条 · 施行日](条文补录18101.lean#L14) |
-| [天津市医院安全秩序管理条例](原文/天津市医院安全秩序管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2521411b7) | 29 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L65) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L191) · [第 4 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 5 条 · 分项义务](条文补录301.lean#L892) · [第 6 条 · 分项义务](条文补录301.lean#L912) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L911) · [第 8 条 · 行动合法性核对](条文补录2501.lean#L377) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L597) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L233) · [第 12 条 · 及时办理](条文补录1201.lean#L559) · [第 13 条 · 整句前提与履行义务](条文补录27101.lean#L11) · [第 14 条 · 及时办理](条文补录1201.lean#L572) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L612) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L625) · [17](天津市医院安全秩序管理条例.lean#L11) · [第 18 条 · 单独分句中的履行义务](条文补录16401.lean#L173) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 20 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L49) · [第 21 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L246) · [第 23 条 · 明示途径核对](条文补录2701.lean#L259) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 25 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L191) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 27 条 · 明列经办方与办理记录](条文补录12401.lean#L72) · [第 28 条 · 独立分句的参照执行与事项核对](条文补录16801.lean#L53) · [第 29 条 · 施行日](条文补录14204.lean#L725) |
+| [天津市区级以下人民代表大会代表选举实施细则](原文/天津市区级以下人民代表大会代表选举实施细则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d7647694e4f1d) | 64 | [第 1 条 · 地方制定条款中的本地实际](条文补录18201.lean#L46) · [第 2 条 · 方针原则的适用记录](条文补录21101.lean#L164) · [第 3 条 · 事项与原文指定办理方](条文补录18801.lean#L62) · [第 4 条 · 本地机关的归属和特定职务](条文补录31401.lean#L57) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 6 条 · 指定经费与列支范围之明示预算列入核对](条文补录23401.lean#L11) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L100) · [第 8 条 · 条件义务](条文补录401.lean#L782) · [第 9 条 · 及时办理](条文补录1201.lean#L533) · [第 10 条 · 指定主体实际经办的核对](条文补录13901.lean#L180) · [第 11 条 · 可选行为记录](条文补录9901.lean#L278) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 13 条 · 适用语境与选择办理](条文补录13801.lean#L215) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L264) · [第 15 条 · 数量上限](条文补录101.lean#L361) · [第 16 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 17 条 · 日数余量](条文补录001.lean#L1683) · [第 18 条 · 制定编制主体](条文补录2201.lean#L285) · [第 19 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L26) · [20](天津市区级以下人民代表大会代表选举实施细则.lean#L11) · [第 21 条 · 两条可选路径核对](条文补录5301.lean#L67) · [第 22 条 · 可选行为记录](条文补录9901.lean#L297) · [第 23 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L164) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L298) · [第 25 条 · 剥夺政治权利与两项选举权能](条文补录33001.lean#L9) · [第 26 条 · 明列事项的承办核对](条文补录15001.lean#L12) · [第 27 条 · 首项核对列明范围](条文补录17501.lean#L54) · [28](天津市区级以下人民代表大会代表选举实施细则.lean#L81) · [第 29 条 · 可选行为记录](条文补录9901.lean#L316) · [第 30 条 · 前件和对应事项之事后办理](条文补录19501.lean#L224) · [第 31 条 · 期限余量](数值规则.lean#L362) · [32](天津市区级以下人民代表大会代表选举实施细则.lean#L94) · [第 33 条 · 阶段义务](条文补录501.lean#L275) · [第 34 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 35 条 · 地方治理明确措施的记录](条文补录21101.lean#L183) · [36](天津市区级以下人民代表大会代表选举实施细则.lean#L30) · [37](天津市区级以下人民代表大会代表选举实施细则.lean#L46) · [第 38 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L30) · [39](天津市区级以下人民代表大会代表选举实施细则.lean#L107) · [第 40 条 · 组织职责核对](条文补录2801.lean#L468) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L286) · [43](天津市区级以下人民代表大会代表选举实施细则.lean#L120) · [第 44 条 · 清单义务适用](条文补录2001.lean#L139) · [第 45 条 · 明列依据与办理记录核对](条文补录7401.lean#L221) · [第 46 条 · 许可条件与完整事项](条文补录2101.lean#L311) · [第 47 条 · 数量上限](条文补录101.lean#L375) · [第 48 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 49 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [第 50 条 · 投出票数与投票人数的上界](条文补录21801.lean#L8) · [第 51 条 · 应为事项正反记录核对](条文补录9701.lean#L592) · [第 52 条 · 指定主体实际经办的核对](条文补录13901.lean#L197) · [第 53 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 54 条 · 所列节点之后的承办核对](条文补录10601.lean#L114) · [55](天津市区级以下人民代表大会代表选举实施细则.lean#L133) · [第 56 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L411) · [第 57 条 · 明列经办方与办理记录](条文补录12401.lean#L57) · [第 58 条 · 两条可选路径核对](条文补录5301.lean#L81) · [第 59 条 · 投票表决方式与适用事项](条文补录23101.lean#L27) · [60](天津市区级以下人民代表大会代表选举实施细则.lean#L146) · [第 61 条 · 按明文援引核对办理](条文补录9401.lean#L221) · [第 62 条 · 完整前件与适用依据分支](条文补录14202.lean#L11) · [第 63 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L62) · [第 64 条 · 施行日](条文补录18101.lean#L14) |
+| [天津市医疗纠纷处置条例](原文/天津市医疗纠纷处置条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c419a604fe) | 40 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L47) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L102) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L785) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1170) · [第 6 条 · 义务](行为规范001.lean#L823) · [第 7 条 · 配合职责核对](条文补录2801.lean#L481) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L803) · [第 9 条 · 规定要求核对](条文补录1401.lean#L325) · [第 10 条 · 主体许可行为](条文补录901.lean#L558) · [第 11 条 · 明示主体的整句履行义务](条文补录14901.lean#L113) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 13 条 · 义务](行为规范001.lean#L827) · [第 14 条 · 义务](行为规范001.lean#L831) · [第 15 条 · 数量上限](条文补录101.lean#L387) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L821) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L233) · [第 18 条 · 前件合读与选择办理](条文补录15301.lean#L839) · [第 19 条 · 期限余量](数值规则.lean#L375) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L857) · [第 21 条 · 分项义务](条文补录301.lean#L874) · [第 22 条 · 办理事项与权限核对](条文补录9801.lean#L156) · [第 23 条 · 主体许可行为](条文补录901.lean#L571) · [第 24 条 · 工作日数余量](条文补录001.lean#L1697) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L220) · [第 26 条 · 如实提供](条文补录1201.lean#L546) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L875) · [第 28 条 · 义务](行为规范001.lean#L835) · [第 29 条 · 单独分句中的履行义务](条文补录16401.lean#L155) · [30](天津市医疗纠纷处置条例.lean#L11) · [第 31 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L30) · [第 32 条 · 义务](行为规范001.lean#L839) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 34 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L173) · [第 35 条 · 任一情形](条文补录001.lean#L1710) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 37 条 · 责令事项核对](条文补录2601.lean#L54) · [第 38 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L181) · [第 39 条 · 前件合读与选择办理](条文补录15301.lean#L893) · [第 40 条 · 施行日](条文补录14401.lean#L45) |
+| [天津市医院安全秩序管理条例](原文/天津市医院安全秩序管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d2521411b7) | 29 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L65) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L191) · [第 4 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 5 条 · 分项义务](条文补录301.lean#L892) · [第 6 条 · 分项义务](条文补录301.lean#L912) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L911) · [第 8 条 · 行动合法性核对](条文补录2501.lean#L377) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L597) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L233) · [11](天津市医院安全秩序管理条例.lean#L37) · [第 12 条 · 及时办理](条文补录1201.lean#L559) · [第 13 条 · 整句前提与履行义务](条文补录27101.lean#L11) · [第 14 条 · 及时办理](条文补录1201.lean#L572) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L612) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L625) · [17](天津市医院安全秩序管理条例.lean#L11) · [第 18 条 · 单独分句中的履行义务](条文补录16401.lean#L173) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 20 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L49) · [第 21 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L246) · [第 23 条 · 明示途径核对](条文补录2701.lean#L259) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 25 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L191) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 27 条 · 明列经办方与办理记录](条文补录12401.lean#L72) · [第 28 条 · 独立分句的参照执行与事项核对](条文补录16801.lean#L53) · [第 29 条 · 施行日](条文补录14204.lean#L725) |
 | [天津市司法鉴定管理条例](原文/天津市司法鉴定管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81ea09712f1e) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L581) · [第 2 条 · 地域和事项](条文补录301.lean#L1002) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L250) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L221) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L115) · [第 6 条 · 转引依据与办理记录](条文补录14208.lean#L10) · [第 7 条 · 鼓励和支持措施的记录](条文补录21101.lean#L240) · [第 8 条 · 义务](行为规范001.lean#L946) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L248) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L181) · [第 11 条 · 条件义务](条文补录401.lean#L834) · [第 12 条 · 任一情形](条文补录001.lean#L1844) · [第 13 条 · 分句条件义务](条文补录601.lean#L716) · [14](天津市司法鉴定管理条例.lean#L11) · [第 15 条 · 任一情形](条文补录001.lean#L1863) · [第 16 条 · 任一情形](条文补录001.lean#L1880) · [第 17 条 · 依规办理核对](条文补录3801.lean#L222) · [第 18 条 · 指定主体实际经办的核对](条文补录13901.lean#L214) · [第 19 条 · 逐项权利核对](条文补录4301.lean#L44) · [第 20 条 · 分项义务](条文补录301.lean#L1018) · [第 21 条 · 义务](行为规范001.lean#L950) · [第 22 条 · 义务](行为规范001.lean#L954) · [第 23 条 · 禁止](行为规范001.lean#L958) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L348) · [第 25 条 · 分句条件义务](条文补录601.lean#L729) · [第 26 条 · 任一情形](条文补录001.lean#L1898) · [第 27 条 · 分句条件义务](条文补录601.lean#L742) · [第 28 条 · 列举情形之一](条文补录301.lean#L1044) · [第 29 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 30 条 · 对字限定与同案行为核对](条文补录8101.lean#L176) · [第 31 条 · 列举情形之一](条文补录301.lean#L1064) · [第 32 条 · 条件与规范方向核对](条文补录7001.lean#L116) · [第 33 条 · 明列依据与办理记录核对](条文补录7401.lean#L266) · [第 34 条 · 纳入或列入事项](条文补录1601.lean#L623) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L324) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L198) · [第 37 条 · 任一情形](条文补录001.lean#L1917) · [第 38 条 · 依指定依据办理](条文补录1201.lean#L624) · [第 39 条 · 加强工作](条文补录1701.lean#L623) · [40](天津市司法鉴定管理条例.lean#L36) · [第 41 条 · 罚款区间](数值规则.lean#L414) · [第 42 条 · 按引导语核对前两项的归属](条文补录16301.lean#L215) · [第 43 条 · 列举情形择一核对](条文补录4201.lean#L137) · [第 44 条 · 追责前提及认定核对](条文补录13701.lean#L191) · [第 45 条 · 指定主体实际经办的核对](条文补录13901.lean#L231) · [第 46 条 · 施行日](条文补录14204.lean#L770) |
-| [天津市国防教育条例](原文/天津市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc9d5f0cef) | 19 | [第 4 条 · 公民教育的权利及义务并存](条文补录32501.lean#L8) · [第 5 条 · 教育方式结合与方针要素](条文补录32502.lean#L8) · [6](天津市国防教育条例.lean#L11) · [第 7 条 · 有关部门协作的角色与方向](条文补录32902.lean#L9) · [第 11 条 · 地方机关的辖区与机构类别](条文补录32006.lean#L9) · [第 14 条 · 列举的两种以上主体身份](条文补录32001.lean#L8) · [第 17 条 · 条款指定单位与人员的关系](条文补录32901.lean#L22) · [第 18 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L8) · [第 19 条 · 施行日](条文补录32002.lean#L14) |
+| [天津市国防教育条例](原文/天津市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cc9d5f0cef) | 19 | [1](天津市国防教育条例.lean#L42) · [2](天津市国防教育条例.lean#L56) · [3](天津市国防教育条例.lean#L70) · [第 4 条 · 公民教育的权利及义务并存](条文补录32501.lean#L8) · [第 5 条 · 教育方式结合与方针要素](条文补录32502.lean#L8) · [6](天津市国防教育条例.lean#L11) · [第 7 条 · 有关部门协作的角色与方向](条文补录32902.lean#L9) · [8](天津市国防教育条例.lean#L84) · [9](天津市国防教育条例.lean#L98) · [10](天津市国防教育条例.lean#L115) · [第 11 条 · 地方机关的辖区与机构类别](条文补录32006.lean#L9) · [12](天津市国防教育条例.lean#L129) · [13](天津市国防教育条例.lean#L143) · [第 14 条 · 列举的两种以上主体身份](条文补录32001.lean#L8) · [15](天津市国防教育条例.lean#L157) · [16](天津市国防教育条例.lean#L171) · [第 17 条 · 条款指定单位与人员的关系](条文补录32901.lean#L22) · [第 18 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L8) · [第 19 条 · 施行日](条文补录32002.lean#L14) |
+| [天津市图书报刊管理条例](原文/天津市图书报刊管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcca493b3b8a) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L611) · [第 2 条 · 地域和事项](条文补录301.lean#L1106) · [第 3 条 · 同案履行及禁止核对](条文补录6001.lean#L145) · [第 4 条 · 义务](行为规范001.lean#L976) · [第 5 条 · 直接负责事项](条文补录801.lean#L536) · [第 6 条 · 日数余量](条文补录001.lean#L2086) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L396) · [第 8 条 · 明示前提的承办核对](条文补录10601.lean#L148) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L390) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 12 条 · 规定要求核对](条文补录1401.lean#L377) · [第 13 条 · 日数余量](条文补录001.lean#L2102) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 15 条 · 单独分句中的禁止行为](条文补录16401.lean#L191) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 17 条 · 完整引文语境下的履行义务](条文补录17801.lean#L119) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L281) · [第 19 条 · 日数余量](条文补录001.lean#L2119) · [20](天津市图书报刊管理条例.lean#L11) · [第 21 条 · 分项义务](条文补录301.lean#L1124) · [第 22 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L9) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L402) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L794) · [第 25 条 · 期限余量](数值规则.lean#L441) · [第 26 条 · 按引导语核对前两项的归属](条文补录16301.lean#L232) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L412) · [第 28 条 · 日数余量](条文补录001.lean#L2134) · [第 29 条 · 同案两步履行核对](条文补录6001.lean#L160) · [第 30 条 · 日数余量](条文补录001.lean#L2148) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L302) · [第 32 条 · 分项义务](条文补录301.lean#L1143) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L227) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 35 条 · 分句明示条件·完整前件与行权分支](条文补录16101.lean#L232) · [第 36 条 · 司法机关追究分支](条文补录1001.lean#L624) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L227) · [第 38 条 · 施行日](条文补录14204.lean#L798) |
+| [天津市地下空间规划管理条例](原文/天津市地下空间规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff09a0a63d6) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L656) · [第 2 条 · 条件履责分支核对](条文补录3701.lean#L404) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L652) · [第 4 条 · 规划方案核对](条文补录1401.lean#L429) · [第 5 条 · 直接负责事项](条文补录801.lean#L581) · [第 6 条 · 分类列举的正向归入](条文补录21201.lean#L34) · [第 7 条 · 制定编制主体](条文补录2201.lean#L376) · [第 8 条 · 编制文件](条文补录1601.lean#L675) · [第 9 条 · 分项义务](条文补录301.lean#L1196) · [第 10 条 · 对字限定与同案行为核对](条文补录8101.lean#L191) · [第 11 条 · 明确事项核对](条文补录3001.lean#L168) · [第 12 条 · 制度或文件的指定形成与实施阶段](条文补录31501.lean#L26) · [第 13 条 · 组织实施主体](条文补录2201.lean#L389) · [第 14 条 · 条件义务](条文补录401.lean#L951) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L965) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 17 条 · 义务](行为规范001.lean#L1073) · [第 18 条 · 义务](行为规范001.lean#L1077) · [第 19 条 · 阶段义务](条文补录501.lean#L314) · [第 20 条 · 另有规定援引核对](条文补录8001.lean#L161) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L205) · [第 22 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L24) · [第 23 条 · 明示前提的承办核对](条文补录10601.lean#L165) · [第 24 条 · 首项明确行为的选择办理](条文补录18401.lean#L62) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L39) · [第 27 条 · 条件义务](条文补录401.lean#L964) · [第 28 条 · 分句条件义务](条文补录601.lean#L937) · [第 29 条 · 条件义务](条文补录401.lean#L977) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L672) · [第 31 条 · 规定要求核对](条文补录1401.lean#L442) · [第 32 条 · 条件义务](条文补录401.lean#L990) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L272) · [第 34 条 · 制定编制主体](条文补录2201.lean#L402) · [第 35 条 · 义务分支的明文例外](条文补录11501.lean#L30) · [第 36 条 · 义务](行为规范001.lean#L1081) · [第 37 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L320) · [第 39 条 · 条件履责分支核对](条文补录3701.lean#L418) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L444) · [第 41 条 · 同案履行及禁止核对](条文补录6001.lean#L220) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L432) · [第 43 条 · 条件义务](条文补录401.lean#L1003) · [第 44 条 · 条件义务](条文补录401.lean#L1016) · [第 45 条 · 处罚条件及认定核对](条文补录13701.lean#L245) · [第 46 条 · 罚款区间](条文补录001.lean#L2267) · [第 47 条 · 罚款区间](数值规则.lean#L483) · [第 48 条 · 条件义务](条文补录401.lean#L1029) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L702) · [第 50 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [51](天津市地下空间规划管理条例.lean#L11) · [第 52 条 · 补充转引与本地空缺记录](条文补录13501.lean#L106) · [第 53 条 · 施行日](条文补录14204.lean#L843) |
 | [天津市地名管理条例](原文/天津市地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835a607e108e0) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L671) · [第 2 条 · 地域和事项](条文补录301.lean#L1215) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L113) · [第 4 条 · 义务](行为规范001.lean#L1088) · [第 5 条 · 直接负责事项](条文补录801.lean#L596) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L692) · [第 7 条 · 义务](行为规范001.lean#L1092) · [第 8 条 · 并列义务](条文补录401.lean#L1042) · [第 9 条 · 分项义务](条文补录301.lean#L1231) · [第 10 条 · 列举禁令的行为命中](条文补录12801.lean#L97) · [第 11 条 · 分项义务](条文补录301.lean#L1256) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 13 条 · 工作日数余量](条文补录001.lean#L2284) · [第 14 条 · 前一环节结束后的事项时序](条文补录11201.lean#L84) · [第 15 条 · 指定办理主体与事项](条文补录19601.lean#L7) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L267) · [第 17 条 · 列举情形择一核对](条文补录4201.lean#L151) · [第 18 条 · 任一情形](条文补录001.lean#L2299) · [第 19 条 · 明示办理依据和办理记录](条文补录10901.lean#L148) · [20](天津市地名管理条例.lean#L11) · [第 21 条 · 及时办理](条文补录1201.lean#L767) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L284) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L983) · [第 24 条 · 义务](行为规范001.lean#L1096) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L301) · [第 26 条 · 期限余量](数值规则.lean#L496) · [第 27 条 · 指定主体实际经办的核对](条文补录13901.lean#L248) · [第 28 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L715) · [第 30 条 · 罚款区间](条文补录001.lean#L2316) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L728) · [第 32 条 · 施行日](条文补录14204.lean#L857) |
+| [天津市城乡规划条例](原文/天津市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebac83c216a7f) | 89 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L716) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L250) · [第 3 条 · 规划方案核对](条文补录1401.lean#L455) · [第 4 条 · 并列义务](条文补录401.lean#L1107) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L136) · [第 6 条 · 直接负责事项](条文补录801.lean#L626) · [第 7 条 · 并列工作原则逐项记录](条文补录11101.lean#L29) · [第 8 条 · 义务事项明示除外核对](条文补录8601.lean#L29) · [第 9 条 · 明示途径核对](条文补录2701.lean#L324) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 11 条 · 编制文件](条文补录1601.lean#L688) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L540) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L337) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L285) · [第 15 条 · 工作日数余量](条文补录001.lean#L2403) · [第 16 条 · 义务](行为规范001.lean#L1165) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L417) · [第 18 条 · 组织实施主体](条文补录2201.lean#L467) · [第 19 条 · 组织开展职责核对](条文补录2801.lean#L611) · [第 20 条 · 组织实施主体](条文补录2201.lean#L480) · [第 21 条 · 办理管理主体](条文补录2201.lean#L493) · [第 22 条 · 组织实施主体](条文补录2201.lean#L506) · [第 23 条 · 会同分工核对](条文补录4401.lean#L28) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L250) · [第 25 条 · 阶段义务](条文补录501.lean#L353) · [26](天津市城乡规划条例.lean#L11) · [第 27 条 · 并列行为核对](条文补录2301.lean#L418) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L963) · [第 29 条 · 转引依据与办理记录](条文补录13501.lean#L122) · [第 30 条 · 任一情形](条文补录001.lean#L2418) · [第 31 条 · 条件义务](条文补录401.lean#L1120) · [第 32 条 · 条件义务](条文补录401.lean#L1133) · [第 33 条 · 并列原则核对](条文补录1401.lean#L468) · [第 34 条 · 并列原则核对](条文补录1401.lean#L481) · [第 35 条 · 正向行为及其限定核对](条文补录7601.lean#L556) · [第 36 条 · 明示办理依据和办理记录](条文补录10901.lean#L182) · [第 37 条 · 按明文援引核对办理](条文补录9401.lean#L297) · [第 38 条 · 条件与规范方向核对](条文补录7001.lean#L146) · [第 39 条 · 条件义务](条文补录401.lean#L1146) · [第 40 条 · 依规办理核对](条文补录3801.lean#L264) · [第 41 条 · 义务](行为规范001.lean#L1169) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L356) · [第 43 条 · 义务接收对象核对](条文补录2901.lean#L166) · [第 44 条 · 条件与规范方向核对](条文补录7001.lean#L161) · [第 45 条 · 条件履责分支核对](条文补录3701.lean#L460) · [第 46 条 · 工作日数余量](条文补录001.lean#L2435) · [第 47 条 · 期限余量](数值规则.lean#L522) · [第 48 条 · 条件禁止](条文补录401.lean#L1159) · [第 49 条 · 组织实施主体](条文补录2201.lean#L519) · [第 50 条 · 规划方案核对](条文补录1401.lean#L494) · [第 51 条 · 编制文件](条文补录1601.lean#L701) · [第 52 条 · 向字限定与同案行为核对](条文补录8101.lean#L206) · [第 53 条 · 工作日数余量](条文补录001.lean#L2449) · [第 54 条 · 完整引文语境下的履行义务](条文补录17801.lean#L137) · [第 55 条 · 依指定依据办理](条文补录1201.lean#L819) · [第 56 条 · 条件义务](条文补录401.lean#L1172) · [第 57 条 · 许可条件与完整事项](条文补录2101.lean#L363) · [第 58 条 · 条件许可行为](条文补录901.lean#L649) · [第 59 条 · 分句条件禁止](条文补录601.lean#L976) · [第 60 条 · 条件义务](条文补录401.lean#L1185) · [第 61 条 · 数量上限](条文补录101.lean#L567) · [第 62 条 · 数量上限](条文补录101.lean#L580) · [第 63 条 · 数量上限](条文补录101.lean#L594) · [第 64 条 · 前件和对应事项之事实前提](条文补录19501.lean#L278) · [第 65 条 · 工作日数余量](条文补录001.lean#L2469) · [第 66 条 · 单独分句中的履行义务](条文补录16401.lean#L209) · [第 67 条 · 日数余量](条文补录001.lean#L2484) · [第 68 条 · 条件履责分支核对](条文补录3701.lean#L474) · [第 69 条 · 义务](行为规范001.lean#L1173) · [第 70 条 · 义务与禁止](条文补录601.lean#L989) · [第 71 条 · 条件许可行为](条文补录901.lean#L662) · [第 72 条 · 条件授权分支核对](条文补录3701.lean#L488) · [第 73 条 · 责令事项核对](条文补录2601.lean#L68) · [第 74 条 · 任一情形](条文补录001.lean#L2497) · [第 75 条 · 前件合读与选择办理](条文补录15301.lean#L1019) · [第 76 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L84) · [第 77 条 · 数量下限](条文补录101.lean#L608) · [第 78 条 · 罚款区间](条文补录001.lean#L2513) · [第 79 条 · 罚款区间](条文补录001.lean#L2526) · [第 80 条 · 罚款区间](条文补录001.lean#L2539) · [第 81 条 · 罚款区间](条文补录001.lean#L2553) · [第 82 条 · 责令事项核对](条文补录2601.lean#L82) · [第 83 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 84 条 · 条件禁止](条文补录401.lean#L1198) · [第 85 条 · 罚款区间](条文补录001.lean#L2566) · [第 86 条 · 刑事责任分支](条文补录1001.lean#L767) · [第 87 条 · 刑事责任分支](条文补录1001.lean#L780) · [第 88 条 · 另有规定转致核对](条文补录3301.lean#L124) · [第 89 条 · 施行日](条文补录14204.lean#L902) |
+| [天津市城市供水用水条例](原文/天津市城市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4633a0256a) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L731) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L138) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L641) · [第 5 条 · 义务](行为规范002.lean#L12) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L1190) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L1567) · [第 8 条 · 义务](行为规范002.lean#L16) · [第 9 条 · 阶段义务](条文补录501.lean#L366) · [第 10 条 · 并列行为核对](条文补录2301.lean#L432) · [第 11 条 · 符合要求核对](条文补录3801.lean#L278) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L572) · [第 13 条 · 条件禁止](条文补录401.lean#L1211) · [第 14 条 · 分项义务](条文补录301.lean#L1295) · [第 15 条 · 义务](行为规范002.lean#L20) · [第 16 条 · 义务](行为规范002.lean#L24) · [第 17 条 · 义务](行为规范002.lean#L28) · [第 18 条 · 义务](行为规范002.lean#L32) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L588) · [第 20 条 · 条件义务](条文补录401.lean#L1224) · [第 21 条 · 条件义务](条文补录401.lean#L1237) · [第 22 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 23 条 · 本法规术语与完整定义的双向比对](条文补录14812.lean#L12) · [第 24 条 · 阶段义务](条文补录501.lean#L379) · [第 25 条 · 阶段义务](条文补录501.lean#L392) · [第 26 条 · 阶段义务](条文补录501.lean#L405) · [第 27 条 · 明示途径核对](条文补录2701.lean#L350) · [第 28 条 · 义务](行为规范002.lean#L36) · [第 29 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L25) · [第 30 条 · 义务](行为规范002.lean#L40) · [第 31 条 · 义务](行为规范002.lean#L44) · [第 32 条 · 并列行为核对](条文补录2301.lean#L446) · [第 33 条 · 并列行为核对](条文补录2301.lean#L460) · [第 34 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 35 条 · 条件义务](条文补录401.lean#L1250) · [第 36 条 · 禁止](行为规范002.lean#L48) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 38 条 · 义务事项明示除外核对](条文补录8601.lean#L47) · [第 39 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 40 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L10) · [第 41 条 · 义务](行为规范002.lean#L52) · [第 42 条 · 阶段义务](条文补录501.lean#L418) · [第 43 条 · 义务](行为规范002.lean#L56) · [第 44 条 · 阶段义务](条文补录501.lean#L431) · [第 45 条 · 条件下的两项义务](条文补录601.lean#L1002) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 47 条 · 阶段义务](条文补录501.lean#L444) · [第 48 条 · 义务](行为规范002.lean#L60) · [第 49 条 · 分句条件义务](条文补录601.lean#L1015) · [第 50 条 · 标准规范核对](条文补录1401.lean#L507) · [第 51 条 · 义务](行为规范002.lean#L64) · [52](天津市城市供水用水条例.lean#L11) · [第 53 条 · 分工和事项分别核对](条文补录6801.lean#L160) · [第 54 条 · 罚款区间](数值规则.lean#L535) · [第 55 条 · 罚款区间](条文补录002.lean#L14) · [第 56 条 · 任一情形](条文补录002.lean#L32) · [第 57 条 · 罚款区间](条文补录002.lean#L49) · [第 58 条 · 罚款区间](条文补录002.lean#L68) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L793) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L806) · [第 61 条 · 施行日](条文补录14204.lean#L916) |
 | [天津市城市道路管理条例](原文/天津市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8990c302e9a) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L746) · [第 2 条 · 加强工作](条文补录1701.lean#L701) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L120) · [第 4 条 · 遵守执行核对](条文补录3801.lean#L292) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L175) · [第 6 条 · 办理事项与权限核对](条文补录9801.lean#L192) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L604) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L182) · [第 9 条 · 并列原则核对](条文补录1401.lean#L533) · [第 10 条 · 办理程度核对](条文补录2501.lean#L546) · [11](天津市城市道路管理条例.lean#L11) · [第 12 条 · 并列行为核对](条文补录2301.lean#L474) · [第 13 条 · 阶段义务](条文补录501.lean#L470) · [第 14 条 · 可选办理方式](条文补录3101.lean#L684) · [第 15 条 · 义务](行为规范002.lean#L94) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L374) · [第 17 条 · 标准规范核对](条文补录1401.lean#L546) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L282) · [第 19 条 · 办理管理主体](条文补录2201.lean#L532) · [第 20 条 · 阶段义务](条文补录501.lean#L483) · [21](天津市城市道路管理条例.lean#L25) · [第 22 条 · 禁止行为](条文补录002.lean#L99) · [第 23 条 · 立即办理](条文补录1201.lean#L832) · [第 24 条 · 条件义务](条文补录401.lean#L1302) · [第 25 条 · 同案履行及禁止核对](条文补录6001.lean#L235) · [第 26 条 · 数量上限](条文补录101.lean#L619) · [第 27 条 · 权利行使正反记录核对](条文补录9701.lean#L732) · [第 28 条 · 条件义务](条文补录401.lean#L1315) · [第 29 条 · 明列依据与办理记录核对](条文补录7401.lean#L311) · [第 30 条 · 条件义务](条文补录401.lean#L1328) · [第 31 条 · 日数余量](条文补录002.lean#L123) · [第 32 条 · 并列行为核对](条文补录2301.lean#L488) · [第 33 条 · 数量上限](条文补录101.lean#L632) · [第 34 条 · 禁止行为](条文补录002.lean#L136) · [第 35 条 · 阶段义务](条文补录501.lean#L496) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L1028) · [第 37 条 · 办理场合下的义务记录](条文补录12301.lean#L30) · [第 38 条 · 罚款区间](条文补录002.lean#L157) · [第 39 条 · 罚款区间](条文补录002.lean#L170) · [第 40 条 · 罚款区间](条文补录002.lean#L183) · [第 41 条 · 罚款区间](数值规则.lean#L551) · [第 42 条 · 罚款区间](条文补录002.lean#L196) · [第 43 条 · 罚款区间](条文补录002.lean#L209) · [第 44 条 · 局部规范选项与范围](条文补录21701.lean#L9) · [第 45 条 · 条件许可行为](条文补录901.lean#L675) · [第 46 条 · 条件下的两项义务](条文补录601.lean#L1041) · [第 47 条 · 明列依据与可选行为核对](条文补录7401.lean#L326) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L845) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L858) · [第 50 条 · 制定编制主体](条文补录2201.lean#L545) · [第 51 条 · 施行日](条文补录14204.lean#L930) |
-| [天津市城镇企业职工养老保险条例](原文/天津市城镇企业职工养老保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef89a2ae42ea5) | 42 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L264) · [第 2 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L318) · [第 3 条 · 鼓励事项](条文补录1501.lean#L1160) · [第 4 条 · 普遍禁止](条文补录701.lean#L625) · [第 5 条 · 协同原则与两端核对](条文补录7701.lean#L56) · [第 6 条 · 适应关系核对](条文补录2701.lean#L389) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L190) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L199) · [第 9 条 · 可选决策程序](条文补录3101.lean#L698) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L402) · [第 11 条 · 所据情况和办理记录](条文补录10901.lean#L199) · [12](天津市城镇企业职工养老保险条例.lean#L11) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L447) · [第 14 条 · 协同原则与两端核对](条文补录7701.lean#L71) · [第 15 条 · 列举前两项归类核对](条文补录6101.lean#L147) · [第 17 条 · 前件和对应事项之事实前提](条文补录19501.lean#L296) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L462) · [第 19 条 · 指定事件之后的办理记录](条文补录13601.lean#L42) · [第 20 条 · 前件和对应事项之事实前提](条文补录19501.lean#L314) · [第 21 条 · 按项核对办理规定](条文补录9301.lean#L267) · [第 22 条 · 前件和对应事项之事实前提](条文补录19501.lean#L332) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L389) · [第 24 条 · 按明文援引核对办理](条文补录9401.lean#L316) · [第 25 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L43) · [第 26 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L102) · [第 27 条 · 逐项分工核对](条文补录4301.lean#L92) · [第 28 条 · 列举事项的分项归属](条文补录12801.lean#L114) · [第 29 条 · 制度运行与推行核对](条文补录7201.lean#L281) · [第 30 条 · 地方治理明确措施的记录](条文补录21101.lean#L297) · [第 31 条 · 主体权利行使](条文补录901.lean#L688) · [第 32 条 · 列举行为择一核对](条文补录4201.lean#L165) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L298) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L871) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L884) · [第 36 条 · 条件许可行为](条文补录901.lean#L701) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L897) · [第 38 条 · 条件许可行为](条文补录901.lean#L714) · [第 39 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L335) · [第 41 条 · 许可条件与依据](条文补录2101.lean#L402) · [第 42 条 · 施行日](条文补录14204.lean#L947) |
+| [天津市城镇企业职工养老保险条例](原文/天津市城镇企业职工养老保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef89a2ae42ea5) | 42 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L264) · [第 2 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L318) · [第 3 条 · 鼓励事项](条文补录1501.lean#L1160) · [第 4 条 · 普遍禁止](条文补录701.lean#L625) · [第 5 条 · 协同原则与两端核对](条文补录7701.lean#L56) · [第 6 条 · 适应关系核对](条文补录2701.lean#L389) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L190) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L199) · [第 9 条 · 可选决策程序](条文补录3101.lean#L698) · [第 10 条 · 遵照依据核对](条文补录2701.lean#L402) · [第 11 条 · 所据情况和办理记录](条文补录10901.lean#L199) · [12](天津市城镇企业职工养老保险条例.lean#L11) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L447) · [第 14 条 · 协同原则与两端核对](条文补录7701.lean#L71) · [第 15 条 · 列举前两项归类核对](条文补录6101.lean#L147) · [16](天津市城镇企业职工养老保险条例.lean#L48) · [第 17 条 · 前件和对应事项之事实前提](条文补录19501.lean#L296) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L462) · [第 19 条 · 指定事件之后的办理记录](条文补录13601.lean#L42) · [第 20 条 · 前件和对应事项之事实前提](条文补录19501.lean#L314) · [第 21 条 · 按项核对办理规定](条文补录9301.lean#L267) · [第 22 条 · 前件和对应事项之事实前提](条文补录19501.lean#L332) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L389) · [第 24 条 · 按明文援引核对办理](条文补录9401.lean#L316) · [第 25 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L43) · [第 26 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L102) · [第 27 条 · 逐项分工核对](条文补录4301.lean#L92) · [第 28 条 · 列举事项的分项归属](条文补录12801.lean#L114) · [第 29 条 · 制度运行与推行核对](条文补录7201.lean#L281) · [第 30 条 · 地方治理明确措施的记录](条文补录21101.lean#L297) · [第 31 条 · 主体权利行使](条文补录901.lean#L688) · [第 32 条 · 列举行为择一核对](条文补录4201.lean#L165) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L298) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L871) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L884) · [第 36 条 · 条件许可行为](条文补录901.lean#L701) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L897) · [第 38 条 · 条件许可行为](条文补录901.lean#L714) · [第 39 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L335) · [第 41 条 · 许可条件与依据](条文补录2101.lean#L402) · [第 42 条 · 施行日](条文补录14204.lean#L947) |
 | [天津市基因和细胞产业促进条例](原文/天津市基因和细胞产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818996dd3d0189aac3d3ef5681) | 63 | [1](天津市基因和细胞产业促进条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1403) · [第 3 条 · 并列原则核对](条文补录1401.lean#L572) · [第 4 条 · 义务](行为规范002.lean#L160) · [5](天津市基因和细胞产业促进条例.lean#L26) · [6](天津市基因和细胞产业促进条例.lean#L42) · [7](天津市基因和细胞产业促进条例.lean#L57) · [8](天津市基因和细胞产业促进条例.lean#L73) · [9](天津市基因和细胞产业促进条例.lean#L88) · [第 10 条 · 条件义务](条文补录401.lean#L1367) · [11](天津市基因和细胞产业促进条例.lean#L103) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L845) · [13](天津市基因和细胞产业促进条例.lean#L119) · [第 14 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L154) · [15](天津市基因和细胞产业促进条例.lean#L135) · [第 16 条 · 义务](行为规范002.lean#L164) · [17](天津市基因和细胞产业促进条例.lean#L150) · [18](天津市基因和细胞产业促进条例.lean#L165) · [19](天津市基因和细胞产业促进条例.lean#L182) · [20](天津市基因和细胞产业促进条例.lean#L198) · [第 21 条 · 适用语境与履行义务](条文补录14210.lean#L11) · [22](天津市基因和细胞产业促进条例.lean#L213) · [23](天津市基因和细胞产业促进条例.lean#L228) · [24](天津市基因和细胞产业促进条例.lean#L243) · [25](天津市基因和细胞产业促进条例.lean#L258) · [26](天津市基因和细胞产业促进条例.lean#L273) · [27](天津市基因和细胞产业促进条例.lean#L288) · [第 28 条 · 阶段义务](条文补录501.lean#L561) · [29](天津市基因和细胞产业促进条例.lean#L303) · [第 30 条 · 适用语境与履行义务](条文补录14210.lean#L28) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L1119) · [32](天津市基因和细胞产业促进条例.lean#L318) · [33](天津市基因和细胞产业促进条例.lean#L333) · [第 34 条 · 适用语境与履行义务](条文补录14210.lean#L45) · [第 35 条 · 加强工作](条文补录1701.lean#L714) · [第 36 条 · 规定要求核对](条文补录1401.lean#L585) · [第 37 条 · 义务](行为规范002.lean#L168) · [第 38 条 · 义务](行为规范002.lean#L172) · [39](天津市基因和细胞产业促进条例.lean#L348) · [40](天津市基因和细胞产业促进条例.lean#L363) · [41](天津市基因和细胞产业促进条例.lean#L378) · [第 42 条 · 义务](行为规范002.lean#L176) · [43](天津市基因和细胞产业促进条例.lean#L393) · [第 44 条 · 纳入或列入事项](条文补录1601.lean#L714) · [第 45 条 · 义务](行为规范002.lean#L180) · [第 46 条 · 支持事项](条文补录1501.lean#L1174) · [第 47 条 · 义务](行为规范002.lean#L184) · [第 48 条 · 义务](行为规范002.lean#L188) · [49](天津市基因和细胞产业促进条例.lean#L408) · [第 50 条 · 义务](行为规范002.lean#L192) · [第 51 条 · 义务](行为规范002.lean#L196) · [52](天津市基因和细胞产业促进条例.lean#L423) · [53](天津市基因和细胞产业促进条例.lean#L438) · [54](天津市基因和细胞产业促进条例.lean#L453) · [第 55 条 · 政策表述与事项](条文补录1901.lean#L1651) · [第 56 条 · 支持事项](条文补录1501.lean#L1188) · [57](天津市基因和细胞产业促进条例.lean#L470) · [58](天津市基因和细胞产业促进条例.lean#L485) · [59](天津市基因和细胞产业促进条例.lean#L501) · [60](天津市基因和细胞产业促进条例.lean#L516) · [第 61 条 · 义务](行为规范002.lean#L200) · [第 62 条 · 法律法规转致](条文补录1001.lean#L936) · [第 63 条 · 施行日](条文补录002.lean#L385) |
 | [天津市大气污染防治条例](原文/天津市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401752ad5daa3046b) | 97 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L791) · [第 2 条 · 应为事项正反记录核对](条文补录9701.lean#L752) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L677) · [第 4 条 · 义务](行为规范002.lean#L265) · [第 5 条 · 指定主体实际经办的核对](条文补录14209.lean#L10) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L1202) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L296) · [第 8 条 · 办理管理主体](条文补录2201.lean#L597) · [第 9 条 · 义务](行为规范002.lean#L269) · [第 10 条 · 义务](行为规范002.lean#L273) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L712) · [第 12 条 · 分句条件禁止](条文补录601.lean#L1171) · [第 13 条 · 会同办理义务核对](条文补录4401.lean#L76) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L324) · [第 15 条 · 分工和事项分别核对](条文补录6801.lean#L205) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L727) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L176) · [第 19 条 · 日数余量](条文补录002.lean#L450) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L897) · [21](天津市大气污染防治条例.lean#L11) · [第 22 条 · 社会公开](条文补录1201.lean#L910) · [第 23 条 · 并列行为核对](条文补录2301.lean#L530) · [第 24 条 · 如实提供](条文补录1201.lean#L923) · [第 25 条 · 条件许可行为](条文补录901.lean#L766) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L1209) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L314) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L772) · [第 29 条 · 并列工作原则逐项记录](条文补录11101.lean#L46) · [第 30 条 · 制定编制主体](条文补录2201.lean#L610) · [第 31 条 · 并列行为核对](条文补录2301.lean#L544) · [第 32 条 · 义务](行为规范002.lean#L277) · [第 33 条 · 单项禁止记录核对](条文补录10101.lean#L72) · [34](天津市大气污染防治条例.lean#L31) · [第 35 条 · 会同办理](条文补录1201.lean#L936) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 37 条 · 义务](行为规范002.lean#L281) · [第 38 条 · 义务](行为规范002.lean#L285) · [第 39 条 · 标准规范核对](条文补录1401.lean#L611) · [第 40 条 · 同案履行及禁止核对](条文补录6001.lean#L250) · [第 41 条 · 标准规范核对](条文补录1401.lean#L624) · [第 42 条 · 标准规范核对](条文补录1401.lean#L637) · [第 43 条 · 分句条件禁止](条文补录601.lean#L1184) · [第 44 条 · 条件履责分支核对](条文补录3701.lean#L516) · [第 45 条 · 主体许可行为](条文补录901.lean#L779) · [第 46 条 · 鼓励事项](条文补录1501.lean#L1216) · [第 47 条 · 单类引用要求核对](条文补录5201.lean#L492) · [第 48 条 · 职责分工事项](条文补录801.lean#L716) · [第 49 条 · 标准规范核对](条文补录1401.lean#L650) · [第 50 条 · 义务](行为规范002.lean#L289) · [第 51 条 · 会同办理](条文补录1201.lean#L949) · [第 52 条 · 分句条件义务](条文补录601.lean#L1197) · [第 53 条 · 同一记录办理事项核对](条文补录6701.lean#L443) · [第 54 条 · 遵照依据核对](条文补录2701.lean#L415) · [第 55 条 · 义务](行为规范002.lean#L293) · [第 56 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 57 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 58 条 · 明确要求的前件与履行记录](条文补录17201.lean#L85) · [第 59 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 60 条 · 明示的遵守事项与依据](条文补录25501.lean#L25) · [第 61 条 · 依明示要求办理](条文补录1801.lean#L337) · [第 62 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 63 条 · 条件履责分支核对](条文补录3701.lean#L530) · [第 64 条 · 条件下的两项义务](条文补录601.lean#L1210) · [第 65 条 · 办理程度核对](条文补录2501.lean#L585) · [第 66 条 · 并列义务](条文补录401.lean#L1393) · [第 67 条 · 条件下的两项义务](条文补录601.lean#L1223) · [第 68 条 · 依指定依据办理](条文补录1201.lean#L962) · [第 69 条 · 制度建设动作核对](条文补录7201.lean#L311) · [第 70 条 · 义务](行为规范002.lean#L297) · [第 71 条 · 义务](行为规范002.lean#L301) · [第 72 条 · 义务](行为规范002.lean#L305) · [第 73 条 · 义务](行为规范002.lean#L309) · [第 74 条 · 条件许可行为](条文补录901.lean#L792) · [第 75 条 · 处罚条件及认定核对](条文补录14203.lean#L11) · [第 76 条 · 处罚条件及认定核对](条文补录14203.lean#L29) · [第 77 条 · 罚款区间](条文补录002.lean#L464) · [第 78 条 · 罚款区间](条文补录002.lean#L479) · [第 79 条 · 罚款区间](条文补录002.lean#L492) · [第 80 条 · 罚款区间](条文补录002.lean#L507) · [第 81 条 · 罚款区间](条文补录002.lean#L520) · [第 82 条 · 责令事项及前提核对](条文补录14203.lean#L47) · [第 83 条 · 罚款区间](条文补录002.lean#L533) · [第 84 条 · 罚款区间](条文补录002.lean#L548) · [第 85 条 · 罚款区间](条文补录002.lean#L564) · [第 86 条 · 罚款区间](条文补录002.lean#L579) · [第 87 条 · 罚款区间](条文补录002.lean#L592) · [第 88 条 · 罚款区间](条文补录002.lean#L610) · [89](天津市大气污染防治条例.lean#L54) · [第 90 条 · 罚款区间](条文补录002.lean#L627) · [第 91 条 · 按引导语核对前两项的归属](条文补录16301.lean#L283) · [第 92 条 · 期限余量](数值规则.lean#L592) · [第 93 条 · 按引导语核对前两项的归属](条文补录16301.lean#L300) · [第 94 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 95 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L138) · [第 96 条 · 明确转引的办理依据及事项](条文补录21601.lean#L74) · [第 97 条 · 施行日](条文补录14204.lean#L995) |
 | [天津市妇女权益保障条例](原文/天津市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199d21f9c946099) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L836) · [第 2 条 · 单项禁止记录核对](条文补录10101.lean#L92) · [第 3 条 · 各级职责](条文补录701.lean#L690) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L703) · [第 5 条 · 指定主体实际经办的核对](条文补录14209.lean#L27) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L428) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L1805) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L459) · [第 9 条 · 地方治理明确措施的记录](条文补录21101.lean#L335) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L475) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L356) · [第 12 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L50) · [第 13 条 · 主体权利行使](条文补录901.lean#L805) · [第 14 条 · 并列行为核对](条文补录2301.lean#L558) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L180) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L392) · [第 17 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L69) · [第 18 条 · 禁止行为](条文补录002.lean#L727) · [第 19 条 · 分项禁止](条文补录301.lean#L1472) · [第 20 条 · 分项禁止](条文补录301.lean#L1493) · [第 21 条 · 条件许可行为](条文补录901.lean#L818) · [第 22 条 · 普遍禁止](条文补录701.lean#L716) · [第 23 条 · 并列义务](条文补录401.lean#L1406) · [第 24 条 · 义务](行为规范002.lean#L406) · [第 25 条 · 清单义务适用](条文补录2001.lean#L181) · [第 26 条 · 首项明确行为的履行义务](条文补录18401.lean#L79) · [第 27 条 · 单独分句中的禁止行为](条文补录16401.lean#L227) · [第 28 条 · 义务](行为规范002.lean#L410) · [第 29 条 · 阶段义务](条文补录501.lean#L587) · [第 30 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L88) · [第 31 条 · 村居委员会职责](条文补录701.lean#L729) · [第 32 条 · 义务](行为规范002.lean#L414) · [第 33 条 · 各级职责](条文补录701.lean#L742) · [第 34 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L107) · [第 35 条 · 义务](行为规范002.lean#L418) · [36](天津市妇女权益保障条例.lean#L11) · [第 37 条 · 义务和选项分句分别核对](条文补录10301.lean#L124) · [第 38 条 · 同案履行及禁止核对](条文补录6001.lean#L265) · [第 39 条 · 规定要求核对](条文补录1401.lean#L689) · [第 40 条 · 禁止](行为规范002.lean#L422) · [第 41 条 · 义务](行为规范002.lean#L426) · [第 42 条 · 义务](行为规范002.lean#L430) · [第 43 条 · 各级职责](条文补录701.lean#L755) · [第 44 条 · 义务](行为规范002.lean#L434) · [第 45 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L126) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L598) · [47](天津市妇女权益保障条例.lean#L33) · [第 48 条 · 同案两步履行核对](条文补录6001.lean#L280) · [第 49 条 · 条件与规范方向核对](条文补录7001.lean#L191) · [50](天津市妇女权益保障条例.lean#L51) · [第 51 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L145) · [第 52 条 · 义务](行为规范002.lean#L438) · [第 53 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 54 条 · 义务](行为规范002.lean#L442) · [第 55 条 · 条件下的两项义务](条文补录601.lean#L1301) · [第 56 条 · 条件许可行为](条文补录901.lean#L831) · [第 57 条 · 分句条件义务](条文补录601.lean#L1314) · [第 58 条 · 条件许可行为](条文补录901.lean#L844) · [第 59 条 · 分句条件义务](条文补录601.lean#L1327) · [第 60 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 61 条 · 施行日](条文补录002.lean#L743) |
 | [天津市学校安全条例](原文/天津市学校安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752661b101752add86eb049a) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L866) · [第 2 条 · 列明范围的单向归入](条文补录19401.lean#L78) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L507) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L282) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L624) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L753) · [第 7 条 · 普遍义务](条文补录701.lean#L794) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L766) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L779) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L334) · [第 11 条 · 周期办理](条文补录1201.lean#L1014) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L1181) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L792) · [第 15 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L103) · [第 16 条 · 加强工作](条文补录1701.lean#L753) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L1353) · [第 18 条 · 并列行为核对](条文补录2301.lean#L572) · [19](天津市学校安全条例.lean#L11) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L467) · [第 21 条 · 首项明确行为的履行义务](条文补录18401.lean#L96) · [第 22 条 · 依指定依据办理](条文补录1201.lean#L1027) · [第 23 条 · 条文主体的义务与禁止类型](条文补录32401.lean#L8) · [第 24 条 · 及时办理](条文补录1201.lean#L1040) · [第 25 条 · 鼓励事项](条文补录1501.lean#L1258) · [第 26 条 · 及时办理](条文补录1201.lean#L1053) · [第 27 条 · 分句条件义务](条文补录601.lean#L1366) · [第 28 条 · 分项义务](条文补录301.lean#L1529) · [第 29 条 · 分项义务](条文补录301.lean#L1550) · [第 30 条 · 分项义务](条文补录301.lean#L1570) · [第 31 条 · 分项义务](条文补录301.lean#L1588) · [第 32 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L69) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L668) · [第 34 条 · 加强工作](条文补录1701.lean#L766) · [第 35 条 · 义务接收对象核对](条文补录2901.lean#L194) · [第 36 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 37 条 · 先义务后禁止分句核对](条文补录4901.lean#L63) · [第 38 条 · 并列两项任务](条文补录1101.lean#L1274) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L1199) · [第 40 条 · 条件下的两项义务](条文补录601.lean#L1379) · [第 41 条 · 同一记录可选事项核对](条文补录6701.lean#L523) · [第 42 条 · 两项禁止](条文补录601.lean#L1392) · [第 43 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L263) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L330) · [第 45 条 · 列举情形择一核对](条文补录4201.lean#L193) · [第 46 条 · 依指定依据办理](条文补录1201.lean#L1066) · [第 47 条 · 可选办理方式](条文补录3101.lean#L740) · [第 48 条 · 及时办理](条文补录1201.lean#L1079) · [第 49 条 · 单类引用要求核对](条文补录5201.lean#L522) · [第 50 条 · 施行日](条文补录14204.lean#L1037) |
 | [天津市安全技术防范管理条例](原文/天津市安全技术防范管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe09a6d5fd3) | 22 | [1](天津市安全技术防范管理条例.lean#L11) · [2](天津市安全技术防范管理条例.lean#L26) · [3](天津市安全技术防范管理条例.lean#L43) · [4](天津市安全技术防范管理条例.lean#L59) · [第 5 条 · 义务](行为规范002.lean#L484) · [第 6 条 · 期限余量](数值规则.lean#L649) · [第 7 条 · 义务](行为规范002.lean#L488) · [第 8 条 · 符合要求核对](条文补录3801.lean#L306) · [9](天津市安全技术防范管理条例.lean#L76) · [第 10 条 · 禁止行为](条文补录002.lean#L756) · [第 11 条 · 义务](行为规范002.lean#L492) · [第 12 条 · 日数余量](条文补录002.lean#L773) · [13](天津市安全技术防范管理条例.lean#L92) · [第 14 条 · 禁止](行为规范002.lean#L496) · [第 15 条 · 罚款区间](条文补录002.lean#L786) · [第 16 条 · 罚款区间](条文补录002.lean#L799) · [第 17 条 · 罚款区间](条文补录002.lean#L812) · [第 18 条 · 罚款区间](条文补录002.lean#L825) · [第 19 条 · 罚款区间](条文补录002.lean#L838) · [20](天津市安全技术防范管理条例.lean#L107) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L1027) · [第 22 条 · 施行日](条文补录14401.lean#L73) |
+| [天津市安全生产条例](原文/天津市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c019279ba0c5f5017) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L881) · [第 2 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L249) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L296) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L805) · [第 5 条 · 义务](行为规范002.lean#L503) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L299) · [第 7 条 · 义务](行为规范002.lean#L507) · [第 8 条 · 阶段义务](条文补录501.lean#L600) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L341) · [第 10 条 · 义务](行为规范002.lean#L511) · [第 11 条 · 义务](行为规范002.lean#L515) · [第 12 条 · 义务](行为规范002.lean#L519) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L539) · [第 14 条 · 明示鼓励分句的参与记录](条文补录30201.lean#L32) · [第 15 条 · 分句条件禁止](条文补录601.lean#L1405) · [第 16 条 · 逐年办理](条文补录1201.lean#L1092) · [第 17 条 · 义务](行为规范002.lean#L523) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L684) · [第 19 条 · 义务](行为规范002.lean#L527) · [第 20 条 · 条件义务](条文补录401.lean#L1419) · [第 21 条 · 义务](行为规范002.lean#L531) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L428) · [第 23 条 · 指定主体实际经办的核对](条文补录13901.lean#L316) · [第 24 条 · 义务](行为规范002.lean#L535) · [第 25 条 · 义务](行为规范002.lean#L539) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L480) · [第 27 条 · 并列行为核对](条文补录2301.lean#L586) · [第 28 条 · 义务](行为规范002.lean#L543) · [第 29 条 · 完整引文语境下的履行义务](条文补录17801.lean#L191) · [第 30 条 · 禁止](行为规范002.lean#L547) · [31](天津市安全生产条例.lean#L11) · [第 32 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L84) · [第 33 条 · 分句条件义务](条文补录601.lean#L1418) · [第 34 条 · 义务](行为规范002.lean#L551) · [第 35 条 · 义务](行为规范002.lean#L555) · [第 36 条 · 分句条件义务](条文补录601.lean#L1431) · [第 37 条 · 义务](行为规范002.lean#L559) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L1444) · [第 39 条 · 阶段义务](条文补录501.lean#L613) · [第 40 条 · 逐项分工核对](条文补录4301.lean#L108) · [第 41 条 · 分项义务](条文补录301.lean#L1606) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L1217) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L555) · [第 44 条 · 义务](行为规范002.lean#L563) · [第 45 条 · 义务](行为规范002.lean#L567) · [第 46 条 · 义务](行为规范002.lean#L571) · [第 47 条 · 义务](行为规范002.lean#L575) · [第 48 条 · 义务](行为规范002.lean#L579) · [第 49 条 · 义务](行为规范002.lean#L583) · [第 50 条 · 义务](行为规范002.lean#L587) · [第 51 条 · 义务](行为规范002.lean#L591) · [第 52 条 · 支持事项](条文补录1501.lean#L1272) · [第 53 条 · 义务](行为规范002.lean#L595) · [第 54 条 · 义务](行为规范002.lean#L599) · [第 55 条 · 政策表述与事项](条文补录1901.lean#L1819) · [第 56 条 · 同一记录办理事项核对](条文补录6701.lean#L571) · [第 57 条 · 义务](行为规范002.lean#L603) · [第 58 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L96) · [第 59 条 · 阶段义务](条文补录501.lean#L626) · [第 60 条 · 可选组织及规划](条文补录3101.lean#L754) · [第 61 条 · 可选委托、授权及邀请](条文补录3101.lean#L768) · [第 62 条 · 明确事项核对](条文补录3001.lean#L207) · [第 63 条 · 条件授权分支核对](条文补录3701.lean#L558) · [第 64 条 · 日数余量](条文补录002.lean#L851) · [第 65 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 66 条 · 罚款区间](条文补录002.lean#L866) · [第 67 条 · 罚款区间](条文补录002.lean#L879) · [第 68 条 · 罚款区间](数值规则.lean#L663) · [第 69 条 · 罚款区间](条文补录002.lean#L892) · [第 70 条 · 事项与原文指定办理方](条文补录18801.lean#L79) · [第 71 条 · 前件合读与履行义务](条文补录15301.lean#L1235) · [第 72 条 · 施行日](条文补录002.lean#L905) |
 | [天津市实施《中华人民共和国义务教育法》办法](原文/天津市实施《中华人民共和国义务教育法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838a2617819) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L911) · [第 2 条 · 制度运行与推行核对](条文补录7201.lean#L356) · [第 3 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L60) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L818) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L716) · [第 6 条 · 配合办理义务核对](条文补录4401.lean#L92) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L831) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L386) · [第 9 条 · 主体权利行使](条文补录901.lean#L870) · [第 10 条 · 年满周岁](条文补录101.lean#L818) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L363) · [第 12 条 · 明示办理依据和办理记录](条文补录10901.lean#L250) · [第 13 条 · 两项禁止](条文补录601.lean#L1496) · [第 14 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [第 15 条 · 根据实际情况办理](条文补录1801.lean#L376) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1105) · [17](天津市实施《中华人民共和国义务教育法》办法.lean#L11) · [第 18 条 · 条件义务](条文补录401.lean#L1497) · [第 19 条 · 并列义务](条文补录401.lean#L1510) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L812) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L689) · [第 22 条 · 制度建立和完善分项核对](条文补录7201.lean#L371) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L844) · [第 24 条 · 各级职责](条文补录701.lean#L872) · [第 25 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L209) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L832) · [第 27 条 · 单独分句中的履行义务](条文补录16401.lean#L263) · [第 28 条 · 并列行为核对](条文补录2301.lean#L614) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L1285) · [第 30 条 · 并列三项任务](条文补录1101.lean#L1287) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L587) · [第 32 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 33 条 · 单项政策用词核对](条文补录6401.lean#L162) · [第 34 条 · 义务履行逐份记录核对](条文补录9101.lean#L354) · [第 35 条 · 对字限定与同案行为核对](条文补录8101.lean#L221) · [第 36 条 · 依指定依据办理](条文补录1201.lean#L1118) · [第 37 条 · 加强工作](条文补录1701.lean#L779) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L464) · [第 39 条 · 数量下限](条文补录101.lean#L830) · [第 40 条 · 单独分句中的履行义务](条文补录16401.lean#L281) · [第 41 条 · 按项核对明列禁止](条文补录9301.lean#L352) · [第 42 条 · 组织活动](条文补录1701.lean#L792) · [第 43 条 · 纳入或列入事项](条文补录1601.lean#L857) · [44](天津市实施《中华人民共和国义务教育法》办法.lean#L29) · [第 45 条 · 并列两项任务](条文补录1101.lean#L1313) · [第 46 条 · 层级履行核对](条文补录4701.lean#L298) · [第 47 条 · 所据情况和办理记录](条文补录10901.lean#L267) · [第 48 条 · 主语或事项与履行记录](条文补录10701.lean#L482) · [第 49 条 · 指定主体实际经办的核对](条文补录13901.lean#L333) · [第 50 条 · 列举情形择一核对](条文补录4201.lean#L221) · [第 51 条 · 列举情形择一核对](条文补录4201.lean#L235) · [第 52 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L120) · [第 53 条 · 责令事项及前提核对](条文补录13701.lean#L263) · [第 54 条 · 施行日](条文补录14204.lean#L1065) |
-| [天津市实施《中华人民共和国人民防空法》办法](原文/天津市实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff4227664a9) | 38 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L334) · [第 4 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L99) · [第 5 条 · 地方分句所列主体与事项类别](条文补录32008.lean#L8) · [第 6 条 · 地方分句所列主体与事项类别](条文补录32008.lean#L29) · [7](天津市实施《中华人民共和国人民防空法》办法.lean#L11) · [第 9 条 · 并列义务](条文补录401.lean#L1523) · [第 10 条 · 会同办理](条文补录1201.lean#L1131) · [第 11 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L114) · [第 13 条 · 如实提供](条文补录1201.lean#L1144) · [第 14 条 · 本地事项的依据条件与匹配结果](条文补录32004.lean#L9) · [第 15 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L29) · [第 17 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L129) · [第 18 条 · 列举的两种以上主体身份](条文补录32001.lean#L23) · [第 19 条 · 地方分句所列主体与事项类别](条文补录32008.lean#L50) · [第 20 条 · 条件义务](条文补录401.lean#L1536) · [第 21 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L144) · [第 22 条 · 同一事项的多项并列要求](条文补录32009.lean#L8) · [第 23 条 · 地方程序中的时间与方式要求](条文补录32010.lean#L9) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L415) · [第 25 条 · 普遍禁止](条文补录701.lean#L885) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L159) · [第 27 条 · 并列行为核对](条文补录2301.lean#L628) · [第 28 条 · 决定审批主体](条文补录2201.lean#L649) · [第 29 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L50) · [第 30 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L174) · [第 31 条 · 数量下限](条文补录101.lean#L843) · [第 32 条 · 主体许可行为](条文补录901.lean#L883) · [第 33 条 · 罚款上限](条文补录101.lean#L855) · [第 34 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L189) · [第 35 条 · 罚款上限](条文补录101.lean#L866) · [第 38 条 · 施行日](条文补录14204.lean#L1079) |
-| [天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198a7ef76cc001d) | 61 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L282) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L351) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L372) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L852) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L872) · [第 7 条 · 逐项权利核对](条文补录4301.lean#L124) · [第 8 条 · 分项义务](条文补录301.lean#L1666) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L603) · [第 10 条 · 各级职责](条文补录701.lean#L898) · [第 11 条 · 条件义务](条文补录401.lean#L1549) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L428) · [第 13 条 · 文件送达要求](条文补录2401.lean#L284) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L208) · [第 15 条 · 主体权利行使](条文补录901.lean#L896) · [第 16 条 · 本地机关的归属和特定职务](条文补录31401.lean#L89) · [第 17 条 · 条件许可行为](条文补录901.lean#L909) · [第 18 条 · 明示记载内容核对](条文补录3001.lean#L220) · [第 19 条 · 决定审批主体](条文补录2201.lean#L662) · [第 20 条 · 联名路径比例下限](条文补录11001.lean#L30) · [第 21 条 · 完整引文语境下的选择办理](条文补录17801.lean#L227) · [第 22 条 · 主体权利行使](条文补录901.lean#L922) · [第 23 条 · 分工和事项分别核对](条文补录6801.lean#L220) · [第 24 条 · 主体许可行为](条文补录901.lean#L935) · [第 25 条 · 数量下限](条文补录101.lean#L880) · [第 26 条 · 行政区域与归属范围](条文补录31601.lean#L8) · [第 27 条 · 前件合读与选择办理](条文补录15301.lean#L1271) · [第 28 条 · 可选行为记录](条文补录9901.lean#L392) · [第 29 条 · 及时办理](条文补录1201.lean#L1157) · [30](天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11) · [第 31 条 · 相邻行为分别核对可选行为与可选行为](条文补录17701.lean#L48) · [第 32 条 · 主体许可行为](条文补录901.lean#L948) · [第 33 条 · 明示办理依据和办理记录](条文补录10901.lean#L284) · [第 34 条 · 适用语境与行使权利](条文补录13801.lean#L368) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L601) · [第 36 条 · 代表发言表决范围](条文补录18601.lean#L43) · [第 37 条 · 立即办理](条文补录1201.lean#L1170) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L892) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L732) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L346) · [第 41 条 · 并列三项任务](条文补录1101.lean#L1326) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L441) · [第 43 条 · 及时办理](条文补录1201.lean#L1183) · [第 44 条 · 参加职责核对](条文补录2801.lean#L689) · [第 45 条 · 机构定位的正向归入](条文补录21201.lean#L56) · [第 46 条 · 条件义务](条文补录401.lean#L1562) · [第 47 条 · 主语或事项与履行记录](条文补录10701.lean#L500) · [第 48 条 · 并列行为核对](条文补录2301.lean#L642) · [第 49 条 · 许可条件与完整事项](条文补录2101.lean#L454) · [第 50 条 · 阶段义务](条文补录501.lean#L639) · [第 51 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L132) · [第 52 条 · 明示途径核对](条文补录2701.lean#L493) · [第 53 条 · 应为事项正反记录核对](条文补录9701.lean#L912) · [第 54 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 55 条 · 义务和禁令分句分别核对](条文补录10301.lean#L140) · [第 56 条 · 条件义务](条文补录401.lean#L1575) · [第 57 条 · 列举情形之一](条文补录301.lean#L1689) · [第 58 条 · 条件义务](条文补录401.lean#L1588) · [第 59 条 · 主体权利行使](条文补录901.lean#L961) · [第 60 条 · 列举情形之一](条文补录301.lean#L1708) · [第 61 条 · 施行日](条文补录14204.lean#L1093) |
+| [天津市实施《中华人民共和国人民防空法》办法](原文/天津市实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff4227664a9) | 38 | [1](天津市实施《中华人民共和国人民防空法》办法.lean#L40) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L334) · [3](天津市实施《中华人民共和国人民防空法》办法.lean#L54) · [第 4 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L99) · [第 5 条 · 地方分句所列主体与事项类别](条文补录32008.lean#L8) · [第 6 条 · 地方分句所列主体与事项类别](条文补录32008.lean#L29) · [7](天津市实施《中华人民共和国人民防空法》办法.lean#L11) · [8](天津市实施《中华人民共和国人民防空法》办法.lean#L68) · [第 9 条 · 并列义务](条文补录401.lean#L1523) · [第 10 条 · 会同办理](条文补录1201.lean#L1131) · [第 11 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L114) · [12](天津市实施《中华人民共和国人民防空法》办法.lean#L83) · [第 13 条 · 如实提供](条文补录1201.lean#L1144) · [第 14 条 · 本地事项的依据条件与匹配结果](条文补录32004.lean#L9) · [第 15 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L29) · [16](天津市实施《中华人民共和国人民防空法》办法.lean#L98) · [第 17 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L129) · [第 18 条 · 列举的两种以上主体身份](条文补录32001.lean#L23) · [第 19 条 · 地方分句所列主体与事项类别](条文补录32008.lean#L50) · [第 20 条 · 条件义务](条文补录401.lean#L1536) · [第 21 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L144) · [第 22 条 · 同一事项的多项并列要求](条文补录32009.lean#L8) · [第 23 条 · 地方程序中的时间与方式要求](条文补录32010.lean#L9) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L415) · [第 25 条 · 普遍禁止](条文补录701.lean#L885) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L159) · [第 27 条 · 并列行为核对](条文补录2301.lean#L628) · [第 28 条 · 决定审批主体](条文补录2201.lean#L649) · [第 29 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L50) · [第 30 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L174) · [第 31 条 · 数量下限](条文补录101.lean#L843) · [第 32 条 · 主体许可行为](条文补录901.lean#L883) · [第 33 条 · 罚款上限](条文补录101.lean#L855) · [第 34 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L189) · [第 35 条 · 罚款上限](条文补录101.lean#L866) · [36](天津市实施《中华人民共和国人民防空法》办法.lean#L118) · [37](天津市实施《中华人民共和国人民防空法》办法.lean#L136) · [第 38 条 · 施行日](条文补录14204.lean#L1079) |
+| [天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198a7ef76cc001d) | 61 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L282) · [2](天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L35) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L351) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L372) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L852) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L872) · [第 7 条 · 逐项权利核对](条文补录4301.lean#L124) · [第 8 条 · 分项义务](条文补录301.lean#L1666) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L603) · [第 10 条 · 各级职责](条文补录701.lean#L898) · [第 11 条 · 条件义务](条文补录401.lean#L1549) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L428) · [第 13 条 · 文件送达要求](条文补录2401.lean#L284) · [第 14 条 · 义务接收对象核对](条文补录2901.lean#L208) · [第 15 条 · 主体权利行使](条文补录901.lean#L896) · [第 16 条 · 本地机关的归属和特定职务](条文补录31401.lean#L89) · [第 17 条 · 条件许可行为](条文补录901.lean#L909) · [第 18 条 · 明示记载内容核对](条文补录3001.lean#L220) · [第 19 条 · 决定审批主体](条文补录2201.lean#L662) · [第 20 条 · 联名路径比例下限](条文补录11001.lean#L30) · [第 21 条 · 完整引文语境下的选择办理](条文补录17801.lean#L227) · [第 22 条 · 主体权利行使](条文补录901.lean#L922) · [第 23 条 · 分工和事项分别核对](条文补录6801.lean#L220) · [第 24 条 · 主体许可行为](条文补录901.lean#L935) · [第 25 条 · 数量下限](条文补录101.lean#L880) · [第 26 条 · 行政区域与归属范围](条文补录31601.lean#L8) · [第 27 条 · 前件合读与选择办理](条文补录15301.lean#L1271) · [第 28 条 · 可选行为记录](条文补录9901.lean#L392) · [第 29 条 · 及时办理](条文补录1201.lean#L1157) · [30](天津市实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11) · [第 31 条 · 相邻行为分别核对可选行为与可选行为](条文补录17701.lean#L48) · [第 32 条 · 主体许可行为](条文补录901.lean#L948) · [第 33 条 · 明示办理依据和办理记录](条文补录10901.lean#L284) · [第 34 条 · 适用语境与行使权利](条文补录13801.lean#L368) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L601) · [第 36 条 · 代表发言表决范围](条文补录18601.lean#L43) · [第 37 条 · 立即办理](条文补录1201.lean#L1170) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L892) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L732) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L346) · [第 41 条 · 并列三项任务](条文补录1101.lean#L1326) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L441) · [第 43 条 · 及时办理](条文补录1201.lean#L1183) · [第 44 条 · 参加职责核对](条文补录2801.lean#L689) · [第 45 条 · 机构定位的正向归入](条文补录21201.lean#L56) · [第 46 条 · 条件义务](条文补录401.lean#L1562) · [第 47 条 · 主语或事项与履行记录](条文补录10701.lean#L500) · [第 48 条 · 并列行为核对](条文补录2301.lean#L642) · [第 49 条 · 许可条件与完整事项](条文补录2101.lean#L454) · [第 50 条 · 阶段义务](条文补录501.lean#L639) · [第 51 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L132) · [第 52 条 · 明示途径核对](条文补录2701.lean#L493) · [第 53 条 · 应为事项正反记录核对](条文补录9701.lean#L912) · [第 54 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 55 条 · 义务和禁令分句分别核对](条文补录10301.lean#L140) · [第 56 条 · 条件义务](条文补录401.lean#L1575) · [第 57 条 · 列举情形之一](条文补录301.lean#L1689) · [第 58 条 · 条件义务](条文补录401.lean#L1588) · [第 59 条 · 主体权利行使](条文补录901.lean#L961) · [第 60 条 · 列举情形之一](条文补录301.lean#L1708) · [第 61 条 · 施行日](条文补录14204.lean#L1093) |
 | [天津市实施《中华人民共和国农业技术推广法》办法](原文/天津市实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283cf2f37c6a) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L926) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L116) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L1833) · [第 4 条 · 加强工作](条文补录1701.lean#L805) · [第 5 条 · 分工和明示地域核对](条文补录6801.lean#L235) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L389) · [第 7 条 · 层级履行核对](条文补录4701.lean#L313) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L1286) · [第 9 条 · 奖励适用对象核对](条文补录4801.lean#L117) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L1847) · [第 11 条 · 分项义务](条文补录301.lean#L1733) · [第 12 条 · 并列两项任务](条文补录1101.lean#L1339) · [第 13 条 · 并列两项任务](条文补录1101.lean#L1352) · [14](天津市实施《中华人民共和国农业技术推广法》办法.lean#L11) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L310) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L390) · [第 17 条 · 工作措施与目标分列核对](条文补录14820.lean#L31) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L748) · [第 19 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L117) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L408) · [第 21 条 · 并列两项任务](条文补录1101.lean#L1365) · [第 22 条 · 列明手段与对应事项核对](条文补录9001.lean#L86) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1861) · [第 24 条 · 两项义务分句核对](条文补录4901.lean#L97) · [第 25 条 · 条件义务](条文补录401.lean#L1601) · [第 26 条 · 鼓励事项](条文补录1501.lean#L1300) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L870) · [第 28 条 · 主体许可行为](条文补录901.lean#L974) · [第 29 条 · 并列行为核对](条文补录2301.lean#L656) · [第 30 条 · 两项禁止](条文补录601.lean#L1509) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L518) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L362) · [第 33 条 · 义务履行逐份记录核对](条文补录9101.lean#L426) · [第 34 条 · 主体许可行为](条文补录901.lean#L987) · [第 35 条 · 可选办理方式](条文补录3101.lean#L796) · [第 36 条 · 机构身份与应办事项记录](条文补录14816.lean#L28) · [第 37 条 · 处分对象与直接责任核对](条文补录8701.lean#L59) · [第 38 条 · 条件与规范方向核对](条文补录7001.lean#L206) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1053) · [第 40 条 · 按参照援引核对办理](条文补录9401.lean#L354) · [第 41 条 · 施行日](条文补录14204.lean#L1110) |
 | [天津市实施《中华人民共和国反不正当竞争法》办法](原文/天津市实施《中华人民共和国反不正当竞争法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef91ed5913717) | 36 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [2](天津市实施《中华人民共和国反不正当竞争法》办法.lean#L11) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L619) · [第 4 条 · 义务](行为规范002.lean#L617) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L401) · [第 6 条 · 条件许可行为](条文补录901.lean#L1000) · [第 7 条 · 按项核对明列禁止](条文补录9301.lean#L369) · [第 8 条 · 单项禁止记录核对](条文补录10101.lean#L152) · [第 9 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L386) · [第 10 条 · 并列禁止记录核对](条文补录10101.lean#L172) · [第 11 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L403) · [第 12 条 · 禁止](行为规范002.lean#L621) · [第 13 条 · 并列禁止记录核对](条文补录10101.lean#L192) · [第 14 条 · 按项核对明列禁止](条文补录9301.lean#L386) · [第 15 条 · 禁止](行为规范002.lean#L625) · [第 16 条 · 按项核对明列禁止](条文补录9301.lean#L403) · [第 17 条 · 任一情形](条文补录002.lean#L1031) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L702) · [第 19 条 · 按项核对明列禁止](条文补录9301.lean#L420) · [第 20 条 · 按项核对明列禁止](条文补录9301.lean#L437) · [第 21 条 · 同版引条前件](条文补录10201.lean#L84) · [第 22 条 · 处罚条件及认定核对](条文补录13701.lean#L281) · [第 23 条 · 倍数罚款](条文补录101.lean#L893) · [第 24 条 · 罚款区间](条文补录002.lean#L1049) · [第 25 条 · 倍数罚款](条文补录101.lean#L907) · [第 26 条 · 罚款区间](条文补录002.lean#L1063) · [第 27 条 · 罚款区间](条文补录002.lean#L1076) · [第 28 条 · 责令事项核对](条文补录2601.lean#L138) · [第 29 条 · 罚款区间](条文补录002.lean#L1089) · [第 30 条 · 罚款区间](条文补录002.lean#L1102) · [第 31 条 · 罚款区间](数值规则.lean#L689) · [第 32 条 · 倍数罚款](条文补录101.lean#L922) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L1066) · [第 34 条 · 条件许可行为](条文补录901.lean#L1013) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L1079) · [第 36 条 · 施行日](条文补录14204.lean#L1124) |
 | [天津市实施《中华人民共和国台湾同胞投资保护法》办法](原文/天津市实施《中华人民共和国台湾同胞投资保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198a7f1afaf0076) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L941) · [第 2 条 · 完整前件与适用依据分支](条文补录13201.lean#L130) · [第 3 条 · 义务](行为规范002.lean#L632) · [第 4 条 · 明示办理依据和办理记录](条文补录10901.lean#L301) · [第 5 条 · 可选委托、授权及邀请](条文补录3101.lean#L810) · [第 6 条 · 两条可选路径核对](条文补录5301.lean#L95) · [第 7 条 · 可选办理方式](条文补录3101.lean#L824) · [第 8 条 · 可选行为记录](条文补录9901.lean#L411) · [9](天津市实施《中华人民共和国台湾同胞投资保护法》办法.lean#L11) · [第 10 条 · 可选行为记录](条文补录9901.lean#L430) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L467) · [第 12 条 · 完整引文语境下的行使权利](条文补录17801.lean#L245) · [第 13 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L77) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L838) · [第 15 条 · 条件许可行为](条文补录901.lean#L1026) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L480) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L222) · [第 18 条 · 条件授权分支核对](条文补录3701.lean#L586) · [第 19 条 · 期限余量](数值规则.lean#L702) · [第 20 条 · 司法机关追究分支](条文补录1001.lean#L1092) · [第 21 条 · 施行日](条文补录14204.lean#L1141) |
-| [天津市实施《中华人民共和国国防动员法》办法](原文/天津市实施《中华人民共和国国防动员法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d5fe6314ff) | 46 | [1](天津市实施《中华人民共和国国防动员法》办法.lean#L11) · [2](天津市实施《中华人民共和国国防动员法》办法.lean#L26) · [3](天津市实施《中华人民共和国国防动员法》办法.lean#L41) · [第 4 条 · 义务](行为规范002.lean#L639) · [5](天津市实施《中华人民共和国国防动员法》办法.lean#L56) · [6](天津市实施《中华人民共和国国防动员法》办法.lean#L71) · [7](天津市实施《中华人民共和国国防动员法》办法.lean#L86) · [8](天津市实施《中华人民共和国国防动员法》办法.lean#L102) · [9](天津市实施《中华人民共和国国防动员法》办法.lean#L117) · [10](天津市实施《中华人民共和国国防动员法》办法.lean#L132) · [第 11 条 · 并列两项任务](条文补录1101.lean#L1378) · [12](天津市实施《中华人民共和国国防动员法》办法.lean#L150) · [13](天津市实施《中华人民共和国国防动员法》办法.lean#L166) · [第 15 条 · 条件许可行为](条文补录901.lean#L1039) · [第 16 条 · 阶段义务](条文补录501.lean#L652) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L325) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L416) · [第 19 条 · 普遍禁止](条文补录701.lean#L911) · [20](天津市实施《中华人民共和国国防动员法》办法.lean#L181) · [第 21 条 · 办理管理主体](条文补录2201.lean#L675) · [22](天津市实施《中华人民共和国国防动员法》办法.lean#L197) · [第 23 条 · 条文主体的义务与禁止类型](条文补录32401.lean#L28) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L385) · [第 25 条 · 依规办理核对](条文补录3801.lean#L348) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L932) · [27](天津市实施《中华人民共和国国防动员法》办法.lean#L213) · [第 28 条 · 义务](行为规范002.lean#L643) · [29](天津市实施《中华人民共和国国防动员法》办法.lean#L228) · [30](天津市实施《中华人民共和国国防动员法》办法.lean#L244) · [第 31 条 · 义务](行为规范002.lean#L647) · [33](天津市实施《中华人民共和国国防动员法》办法.lean#L259) · [34](天津市实施《中华人民共和国国防动员法》办法.lean#L274) · [36](天津市实施《中华人民共和国国防动员法》办法.lean#L290) · [第 37 条 · 应为事项正反记录核对](条文补录9701.lean#L952) · [38](天津市实施《中华人民共和国国防动员法》办法.lean#L305) · [第 39 条 · 义务](行为规范002.lean#L651) · [40](天津市实施《中华人民共和国国防动员法》办法.lean#L321) · [41](天津市实施《中华人民共和国国防动员法》办法.lean#L337) · [42](天津市实施《中华人民共和国国防动员法》办法.lean#L354) · [43](天津市实施《中华人民共和国国防动员法》办法.lean#L369) · [第 44 条 · 罚款区间](数值规则.lean#L716) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1105) · [46](天津市实施《中华人民共和国国防动员法》办法.lean#L384) |
+| [天津市实施《中华人民共和国国防动员法》办法](原文/天津市实施《中华人民共和国国防动员法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d5fe6314ff) | 46 | [1](天津市实施《中华人民共和国国防动员法》办法.lean#L11) · [2](天津市实施《中华人民共和国国防动员法》办法.lean#L26) · [3](天津市实施《中华人民共和国国防动员法》办法.lean#L41) · [第 4 条 · 义务](行为规范002.lean#L639) · [5](天津市实施《中华人民共和国国防动员法》办法.lean#L56) · [6](天津市实施《中华人民共和国国防动员法》办法.lean#L71) · [7](天津市实施《中华人民共和国国防动员法》办法.lean#L86) · [8](天津市实施《中华人民共和国国防动员法》办法.lean#L102) · [9](天津市实施《中华人民共和国国防动员法》办法.lean#L117) · [10](天津市实施《中华人民共和国国防动员法》办法.lean#L132) · [第 11 条 · 并列两项任务](条文补录1101.lean#L1378) · [12](天津市实施《中华人民共和国国防动员法》办法.lean#L150) · [13](天津市实施《中华人民共和国国防动员法》办法.lean#L166) · [14](天津市实施《中华人民共和国国防动员法》办法.lean#L416) · [第 15 条 · 条件许可行为](条文补录901.lean#L1039) · [第 16 条 · 阶段义务](条文补录501.lean#L652) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L325) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L416) · [第 19 条 · 普遍禁止](条文补录701.lean#L911) · [20](天津市实施《中华人民共和国国防动员法》办法.lean#L181) · [第 21 条 · 办理管理主体](条文补录2201.lean#L675) · [22](天津市实施《中华人民共和国国防动员法》办法.lean#L197) · [第 23 条 · 条文主体的义务与禁止类型](条文补录32401.lean#L28) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L385) · [第 25 条 · 依规办理核对](条文补录3801.lean#L348) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L932) · [27](天津市实施《中华人民共和国国防动员法》办法.lean#L213) · [第 28 条 · 义务](行为规范002.lean#L643) · [29](天津市实施《中华人民共和国国防动员法》办法.lean#L228) · [30](天津市实施《中华人民共和国国防动员法》办法.lean#L244) · [第 31 条 · 义务](行为规范002.lean#L647) · [32](天津市实施《中华人民共和国国防动员法》办法.lean#L433) · [33](天津市实施《中华人民共和国国防动员法》办法.lean#L259) · [34](天津市实施《中华人民共和国国防动员法》办法.lean#L274) · [35](天津市实施《中华人民共和国国防动员法》办法.lean#L447) · [36](天津市实施《中华人民共和国国防动员法》办法.lean#L290) · [第 37 条 · 应为事项正反记录核对](条文补录9701.lean#L952) · [38](天津市实施《中华人民共和国国防动员法》办法.lean#L305) · [第 39 条 · 义务](行为规范002.lean#L651) · [40](天津市实施《中华人民共和国国防动员法》办法.lean#L321) · [41](天津市实施《中华人民共和国国防动员法》办法.lean#L337) · [42](天津市实施《中华人民共和国国防动员法》办法.lean#L354) · [43](天津市实施《中华人民共和国国防动员法》办法.lean#L369) · [第 44 条 · 罚款区间](数值规则.lean#L716) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1105) · [46](天津市实施《中华人民共和国国防动员法》办法.lean#L384) |
 | [天津市实施《中华人民共和国城市居民委员会组织法》办法](原文/天津市实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba4852d46451) | 28 | [第 1 条 · 地方治理明确措施的记录](条文补录21101.lean#L354) · [第 2 条 · 分工和事项分别核对](条文补录6801.lean#L250) · [第 3 条 · 办理管理主体](条文补录2201.lean#L688) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L317) · [第 5 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L152) · [第 6 条 · 同案两步履行核对](条文补录6001.lean#L340) · [第 7 条 · 按明文援引核对办理](条文补录9401.lean#L373) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L350) · [第 9 条 · 可选行为记录](条文补录9901.lean#L449) · [10](天津市实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) · [第 11 条 · 适用语境与选择办理](条文补录13801.lean#L402) · [第 12 条 · 指定办理主体与事项](条文补录19601.lean#L51) · [第 13 条 · 决定审批主体](条文补录2201.lean#L701) · [14](天津市实施《中华人民共和国城市居民委员会组织法》办法.lean#L30) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L972) · [第 16 条 · 办理事项与权限核对](条文补录9801.lean#L246) · [第 17 条 · 对字限定与同案行为核对](条文补录8101.lean#L236) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L493) · [第 19 条 · 列举事项的分项归属](条文补录12801.lean#L148) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L715) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L635) · [第 22 条 · 适用语境与选择办理](条文补录13801.lean#L419) · [第 23 条 · 履行时间限定核对](条文补录6201.lean#L42) · [第 24 条 · 制定编制主体](条文补录2201.lean#L714) · [第 25 条 · 可选组织及规划](条文补录3101.lean#L852) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L992) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 28 条 · 施行日](条文补录14204.lean#L1158) |
 | [天津市实施《中华人民共和国归侨侨眷权益保护法》办法](原文/天津市实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e82327dff) | 26 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L300) · [第 2 条 · 职责分工事项](条文补录801.lean#L761) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [4](天津市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11) · [第 5 条 · 条件履责分支核对](条文补录3701.lean#L614) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L1289) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L728) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L1012) · [第 9 条 · 条件许可行为](条文补录901.lean#L1104) · [第 10 条 · 各级职责](条文补录701.lean#L924) · [11](天津市实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L28) · [第 12 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L121) · [第 13 条 · 两类引用要求核对](条文补录5201.lean#L567) · [第 14 条 · 依规办理核对](条文补录3801.lean#L362) · [第 15 条 · 依指定依据办理](条文补录1201.lean#L1209) · [第 16 条 · 及时办理](条文补录1201.lean#L1222) · [第 17 条 · 条件与规范方向核对](条文补录7001.lean#L221) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L1307) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L582) · [第 20 条 · 阶段义务](条文补录501.lean#L678) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L1235) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L1118) · [第 23 条 · 条件与规范方向核对](条文补录7001.lean#L236) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L1131) · [第 25 条 · 可选参照与事项核对](条文补录8501.lean#L207) · [第 26 条 · 施行日](条文补录14204.lean#L1175) |
 | [天津市实施《中华人民共和国村民委员会组织法》办法](原文/天津市实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba96f55868ac) | 26 | [第 1 条 · 制定目的与本地前提核对](条文补录12201.lean#L83) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L384) · [第 3 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L764) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L1032) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L318) · [第 7 条 · 分项义务](条文补录301.lean#L1758) · [第 8 条 · 并列行为核对](条文补录2301.lean#L670) · [第 9 条 · 明示办理依据和办理记录](条文补录10901.lean#L335) · [第 10 条 · 提前量](条文补录101.lean#L971) · [第 11 条 · 比例下限](条文补录101.lean#L984) · [第 12 条 · 同一记录可选事项核对](条文补录6701.lean#L651) · [第 13 条 · 主体权利行使](条文补录901.lean#L1117) · [第 14 条 · 提前量](条文补录101.lean#L998) · [15](天津市实施《中华人民共和国村民委员会组织法》办法.lean#L11) · [第 16 条 · 可选行为记录](条文补录9901.lean#L468) · [第 17 条 · 公示公开要求](条文补录2401.lean#L297) · [第 18 条 · 主体许可行为](条文补录901.lean#L1130) · [第 19 条 · 分工和事项分别核对](条文补录6801.lean#L295) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L741) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L1248) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L667) · [第 23 条 · 分期最低次数核对](条文补录5701.lean#L25) · [第 24 条 · 直接负责事项](条文补录801.lean#L776) · [第 25 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L172) · [第 26 条 · 施行日](条文补录14204.lean#L1189) |
@@ -9441,23 +11969,29 @@ example : mayAssignMunicipalPower true false true = false := by decide
 | [天津市家庭医生签约服务若干规定](原文/天津市家庭医生签约服务若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585a095061538) | 19 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L867) · [第 3 条 · 首项核对列明范围](条文补录17501.lean#L138) · [第 4 条 · 政策表述与资格](条文补录1901.lean#L1889) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L1559) · [第 6 条 · 按引导语核对前两项的归属](条文补录16301.lean#L385) · [7](天津市家庭医生签约服务若干规定.lean#L11) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L1361) · [第 9 条 · 完整引文语境下的履行义务](条文补录17801.lean#L281) · [第 10 条 · 鼓励事项](条文补录1501.lean#L1328) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L1300) · [第 12 条 · 并列三项任务](条文补录1101.lean#L1495) · [第 13 条 · 加强工作](条文补录1701.lean#L818) · [第 14 条 · 加强工作](条文补录1701.lean#L831) · [第 15 条 · 健全或完善事项](条文补录1601.lean#L987) · [第 16 条 · 加强工作力度核对](条文补录2801.lean#L728) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L554) · [第 18 条 · 另有规定转致核对](条文补录3301.lean#L194) · [第 19 条 · 施行日](条文补录14204.lean#L1318) |
 | [天津市少数民族权益保障规定](原文/天津市少数民族权益保障规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d78e4f1688) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1031) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [第 3 条 · 并列三项任务](条文补录1101.lean#L1521) · [第 4 条 · 职责分工事项](条文补录801.lean#L896) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L1380) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1534) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L1339) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L892) · [第 9 条 · 两类引用要求核对](条文补录5201.lean#L642) · [10](天津市少数民族权益保障规定.lean#L11) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L590) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L441) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L487) · [第 14 条 · 并列行为核对](条文补录2301.lean#L768) · [第 15 条 · 条件义务](条文补录402.lean#L28) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L908) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L884) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L657) · [第 19 条 · 条件义务](条文补录402.lean#L41) · [第 20 条 · 各级职责](条文补录701.lean#L963) · [第 21 条 · 各级职责](条文补录701.lean#L976) · [第 22 条 · 各级职责](条文补录701.lean#L989) · [第 23 条 · 各级职责](条文补录701.lean#L1002) · [第 24 条 · 两类引用要求核对](条文补录5201.lean#L672) · [第 25 条 · 各级职责](条文补录701.lean#L1015) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L1595) · [第 27 条 · 各级职责](条文补录701.lean#L1028) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L1261) · [第 29 条 · 施行日](条文补录14204.lean#L1332) |
 | [天津市市场主体登记管理若干规定](原文/天津市市场主体登记管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e6c10eaea0429) | 19 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L372) · [第 2 条 · 地域和事项](条文补录302.lean#L167) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L430) · [第 4 条 · 加强工作](条文补录1701.lean#L844) · [第 5 条 · 与字限定与同案行为核对](条文补录8101.lean#L296) · [第 6 条 · 前件合读与禁止行为](条文补录15301.lean#L1613) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L498) · [第 8 条 · 两条可选路径核对](条文补录5301.lean#L123) · [9](天津市市场主体登记管理若干规定.lean#L11) · [第 10 条 · 分句条件义务](条文补录601.lean#L1665) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L1152) · [第 12 条 · 登记备案要求](条文补录2401.lean#L336) · [第 13 条 · 办理程度核对](条文补录2501.lean#L689) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L702) · [第 15 条 · 列举前两项分别核对](条文补录6101.lean#L181) · [第 16 条 · 依法办理主体核对](条文补录5501.lean#L82) · [第 17 条 · 支持事项](条文补录1501.lean#L1412) · [第 18 条 · 另有规定转致核对](条文补录3301.lean#L208) · [第 19 条 · 施行日](条文补录14204.lean#L1360) |
-| [天津市平安建设条例](原文/天津市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019e874243ee4e44) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1091) · [第 2 条 · 地域和事项](条文补录302.lean#L199) · [第 3 条 · 并列原则核对](条文补录1401.lean#L871) · [第 4 条 · 按引导语核对前两项义务](条文补录16301.lean#L419) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L702) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1039) · [第 7 条 · 健全或完善事项](条文补录1601.lean#L1052) · [第 8 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L113) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L1065) · [第 10 条 · 地方治理明确措施的记录](条文补录21101.lean#L449) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L905) · [第 12 条 · 并列三项任务](条文补录1101.lean#L1573) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L1080) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L1649) · [第 15 条 · 村居委员会职责](条文补录701.lean#L1093) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L516) · [第 17 条 · 并列三项任务](条文补录1101.lean#L1586) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L1440) · [第 19 条 · 各级职责](条文补录701.lean#L1106) · [20](天津市平安建设条例.lean#L11) · [第 22 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L639) · [第 24 条 · 地方措施的行为与目标分别核实](条文补录24101.lean#L12) · [第 25 条 · 两项禁止](条文补录601.lean#L1691) · [第 26 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L924) · [第 27 条 · 普遍禁止](条文补录701.lean#L1119) · [第 28 条 · 机关承办候选逐项核对](条文补录6601.lean#L74) · [第 29 条 · 制度建设动作核对](条文补录7201.lean#L431) · [第 30 条 · 分句条件义务](条文补录601.lean#L1704) · [第 31 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L943) · [第 32 条 · 行动合法性核对](条文补录2501.lean#L715) · [第 33 条 · 会同办理](条文补录1201.lean#L1417) · [第 34 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L130) · [第 35 条 · 组织活动](条文补录1701.lean#L870) · [第 36 条 · 各级职责](条文补录701.lean#L1132) · [第 37 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L66) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L1078) · [第 39 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L244) · [第 40 条 · 及时办理](条文补录1201.lean#L1430) · [第 41 条 · 制度建设动作核对](条文补录7201.lean#L446) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L1667) · [第 43 条 · 制度建设动作核对](条文补录7201.lean#L461) · [第 44 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 45 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L134) · [第 46 条 · 各级职责](条文补录701.lean#L1145) · [第 47 条 · 并列两项任务](条文补录1101.lean#L1599) · [第 48 条 · 分句条件义务](条文补录601.lean#L1717) · [第 49 条 · 加强工作](条文补录1701.lean#L883) · [第 50 条 · 加强工作](条文补录1701.lean#L896) · [第 51 条 · 并列三项任务](条文补录1101.lean#L1612) · [第 52 条 · 依明示要求办理](条文补录1801.lean#L467) · [第 53 条 · 机构身份与应办事项记录](条文补录13401.lean#L82) · [第 54 条 · 并列两项任务](条文补录1101.lean#L1625) · [第 55 条 · 职责分工事项](条文补录801.lean#L941) · [第 56 条 · 明示依据与义务适用事项](条文补录25501.lean#L41) · [第 57 条 · 并列四项任务](条文补录1101.lean#L1638) · [第 58 条 · 前件合读与履行义务](条文补录15301.lean#L1685) · [第 59 条 · 工作措施与目标分列核对](条文补录15003.lean#L12) · [第 61 条 · 前件合读与履行义务](条文补录15301.lean#L1703) · [第 62 条 · 遵照依据核对](条文补录2701.lean#L558) · [第 63 条 · 指定主体实际经办的核对](条文补录13901.lean#L435) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L1287) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L1300) · [第 66 条 · 施行日](条文补录14204.lean#L1391) |
-| [天津市征兵工作若干规定](原文/天津市征兵工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f1fae9cb07ac) | 35 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L95) · [3](天津市征兵工作若干规定.lean#L11) · [第 4 条 · 适用语境与履行义务](条文补录13801.lean#L538) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L486) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L1775) · [第 8 条 · 义务](行为规范002.lean#L1145) · [9](天津市征兵工作若干规定.lean#L26) · [第 10 条 · 义务](行为规范002.lean#L1149) · [11](天津市征兵工作若干规定.lean#L44) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L1004) · [第 13 条 · 义务](行为规范002.lean#L1153) · [第 14 条 · 分句明示机构与承办事项](条文补录16201.lean#L82) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L1793) · [第 16 条 · 组织实施主体](条文补录2201.lean#L961) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L1212) · [第 18 条 · 分句条件义务](条文补录602.lean#L53) · [第 19 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L283) · [第 20 条 · 明确转引的办理依据及事项](条文补录21601.lean#L106) · [第 21 条 · 首项明确行为的履行义务](条文补录18401.lean#L164) · [第 22 条 · 数量下限](条文补录101.lean#L1109) · [第 23 条 · 指定主体实际经办的核对](条文补录13901.lean#L503) · [第 24 条 · 阶段义务](条文补录501.lean#L847) · [第 25 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L299) · [第 26 条 · 指定主体实际经办的核对](条文补录13901.lean#L520) · [第 27 条 · 分句条件义务](条文补录602.lean#L66) · [第 28 条 · 制定编制主体](条文补录2201.lean#L974) · [第 29 条 · 罚款区间](数值规则.lean#L964) · [第 30 条 · 罚款区间](条文补录003.lean#L28) · [第 31 条 · 罚款区间](条文补录003.lean#L42) · [第 32 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L130) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L1352) · [第 35 条 · 施行日](条文补录003.lean#L55) |
-| [天津市志愿服务条例](原文/天津市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f333372a4) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1151) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L235) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L161) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L779) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1130) · [第 6 条 · 直接负责事项](条文补录801.lean#L1031) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L552) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L962) · [9](天津市志愿服务条例.lean#L11) · [第 10 条 · 为字限定与同案行为核对](条文补录8101.lean#L326) · [第 11 条 · 逐项权利核对](条文补录4301.lean#L172) · [第 12 条 · 分项义务](条文补录302.lean#L318) · [13](天津市志愿服务条例.lean#L28) · [第 14 条 · 并列行为核对](条文补录2301.lean#L838) · [第 15 条 · 清单义务适用](条文补录2001.lean#L223) · [第 16 条 · 地方程序中的时间与方式要求](条文补录31201.lean#L72) · [第 17 条 · 许可条件与依据](条文补录2101.lean#L597) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L521) · [第 19 条 · 规定要求核对](条文补录1401.lean#L962) · [第 21 条 · 政策表述与事项](条文补录1902.lean#L27) · [第 22 条 · 可选组织及规划](条文补录3101.lean#L1006) · [第 23 条 · 鼓励事项](条文补录1501.lean#L1496) · [第 24 条 · 可选办理方式](条文补录3101.lean#L1020) · [第 25 条 · 前件合读与履行义务](条文补录15302.lean#L11) · [第 26 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L317) · [第 27 条 · 分句条件义务](条文补录602.lean#L79) · [第 28 条 · 当时履责分支核对](条文补录3701.lean#L838) · [第 29 条 · 明列依据与办理记录核对](条文补录7401.lean#L536) · [第 30 条 · 义务与禁止](条文补录602.lean#L92) · [第 31 条 · 可选办理方式](条文补录3101.lean#L1034) · [第 32 条 · 普遍禁止](条文补录701.lean#L1158) · [第 33 条 · 鼓励事项](条文补录1501.lean#L1510) · [第 34 条 · 及时办理](条文补录1201.lean#L1482) · [第 35 条 · 正向行为及其限定核对](条文补录7601.lean#L1020) · [第 36 条 · 主体许可行为](条文补录901.lean#L1377) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L610) · [第 38 条 · 前件和对应事项之事实前提](条文补录19501.lean#L404) · [第 39 条 · 工作措施与目标分列核对](条文补录10401.lean#L1418) · [第 40 条 · 同一记录办理事项核对](条文补录6701.lean#L795) · [第 41 条 · 制度建设动作核对](条文补录7201.lean#L491) · [第 42 条 · 政策表述与事项](条文补录1902.lean#L41) · [第 43 条 · 明示途径核对](条文补录2701.lean#L571) · [第 44 条 · 追责前提及认定核对](条文补录13701.lean#L443) · [第 45 条 · 施行日](条文补录14204.lean#L1461) |
+| [天津市平安建设条例](原文/天津市平安建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019e874243ee4e44) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1091) · [第 2 条 · 地域和事项](条文补录302.lean#L199) · [第 3 条 · 并列原则核对](条文补录1401.lean#L871) · [第 4 条 · 按引导语核对前两项义务](条文补录16301.lean#L419) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L702) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1039) · [第 7 条 · 健全或完善事项](条文补录1601.lean#L1052) · [第 8 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L113) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L1065) · [第 10 条 · 地方治理明确措施的记录](条文补录21101.lean#L449) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L905) · [第 12 条 · 并列三项任务](条文补录1101.lean#L1573) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L1080) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L1649) · [第 15 条 · 村居委员会职责](条文补录701.lean#L1093) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L516) · [第 17 条 · 并列三项任务](条文补录1101.lean#L1586) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L1440) · [第 19 条 · 各级职责](条文补录701.lean#L1106) · [20](天津市平安建设条例.lean#L11) · [21](天津市平安建设条例.lean#L54) · [第 22 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L639) · [23](天津市平安建设条例.lean#L68) · [第 24 条 · 地方措施的行为与目标分别核实](条文补录24101.lean#L12) · [第 25 条 · 两项禁止](条文补录601.lean#L1691) · [第 26 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L924) · [第 27 条 · 普遍禁止](条文补录701.lean#L1119) · [第 28 条 · 机关承办候选逐项核对](条文补录6601.lean#L74) · [第 29 条 · 制度建设动作核对](条文补录7201.lean#L431) · [第 30 条 · 分句条件义务](条文补录601.lean#L1704) · [第 31 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L943) · [第 32 条 · 行动合法性核对](条文补录2501.lean#L715) · [第 33 条 · 会同办理](条文补录1201.lean#L1417) · [第 34 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L130) · [第 35 条 · 组织活动](条文补录1701.lean#L870) · [第 36 条 · 各级职责](条文补录701.lean#L1132) · [第 37 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L66) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L1078) · [第 39 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L244) · [第 40 条 · 及时办理](条文补录1201.lean#L1430) · [第 41 条 · 制度建设动作核对](条文补录7201.lean#L446) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L1667) · [第 43 条 · 制度建设动作核对](条文补录7201.lean#L461) · [第 44 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 45 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L134) · [第 46 条 · 各级职责](条文补录701.lean#L1145) · [第 47 条 · 并列两项任务](条文补录1101.lean#L1599) · [第 48 条 · 分句条件义务](条文补录601.lean#L1717) · [第 49 条 · 加强工作](条文补录1701.lean#L883) · [第 50 条 · 加强工作](条文补录1701.lean#L896) · [第 51 条 · 并列三项任务](条文补录1101.lean#L1612) · [第 52 条 · 依明示要求办理](条文补录1801.lean#L467) · [第 53 条 · 机构身份与应办事项记录](条文补录13401.lean#L82) · [第 54 条 · 并列两项任务](条文补录1101.lean#L1625) · [第 55 条 · 职责分工事项](条文补录801.lean#L941) · [第 56 条 · 明示依据与义务适用事项](条文补录25501.lean#L41) · [第 57 条 · 并列四项任务](条文补录1101.lean#L1638) · [第 58 条 · 前件合读与履行义务](条文补录15301.lean#L1685) · [第 59 条 · 工作措施与目标分列核对](条文补录15003.lean#L12) · [60](天津市平安建设条例.lean#L82) · [第 61 条 · 前件合读与履行义务](条文补录15301.lean#L1703) · [第 62 条 · 遵照依据核对](条文补录2701.lean#L558) · [第 63 条 · 指定主体实际经办的核对](条文补录13901.lean#L435) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L1287) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L1300) · [第 66 条 · 施行日](条文补录14204.lean#L1391) |
+| [天津市建筑节约能源条例](原文/天津市建筑节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0350571720e) | 58 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L155) · [第 2 条 · 前件合读与履行义务](条文补录15301.lean#L1721) · [第 3 条 · 行动与明示依据核对](条文补录2501.lean#L728) · [第 4 条 · 加强工作](条文补录1701.lean#L909) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L1091) · [第 6 条 · 鼓励事项](条文补录1501.lean#L1454) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L192) · [第 8 条 · 义务](行为规范002.lean#L1028) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L452) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L964) · [第 11 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L41) · [第 12 条 · 义务](行为规范002.lean#L1032) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L488) · [第 14 条 · 当时履责分支核对](条文补录3701.lean#L754) · [第 15 条 · 义务](行为规范002.lean#L1036) · [第 16 条 · 行动与明示依据核对](条文补录2501.lean#L741) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L754) · [第 18 条 · 义务](行为规范002.lean#L1040) · [第 19 条 · 义务](行为规范002.lean#L1044) · [第 20 条 · 标准规范核对](条文补录1401.lean#L897) · [第 21 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L956) · [第 23 条 · 并列行为核对](条文补录2301.lean#L796) · [第 24 条 · 鼓励事项](条文补录1501.lean#L1468) · [第 25 条 · 单类引用要求核对](条文补录5201.lean#L717) · [第 26 条 · 制定编制主体](条文补录2201.lean#L948) · [第 27 条 · 行动与明示依据核对](条文补录2501.lean#L767) · [第 28 条 · 标准规范核对](条文补录1401.lean#L910) · [第 29 条 · 标准规范核对](条文补录1401.lean#L923) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L768) · [第 31 条 · 事前履责分支核对](条文补录3701.lean#L782) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L796) · [第 33 条 · 单类引用要求核对](条文补录5201.lean#L732) · [第 34 条 · 直接负责事项](条文补录801.lean#L986) · [第 35 条 · 标准规范核对](条文补录1401.lean#L936) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L972) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L626) · [38](天津市建筑节约能源条例.lean#L11) · [第 39 条 · 按明文援引核对办理](条文补录9401.lean#L392) · [第 40 条 · 直接负责事项](条文补录801.lean#L1001) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L1739) · [第 42 条 · 明示主体的整句履行义务](条文补录14901.lean#L147) · [第 43 条 · 分句条件义务](条文补录601.lean#L1782) · [第 44 条 · 义务](行为规范002.lean#L1048) · [第 45 条 · 单类引用要求核对](条文补录5201.lean#L747) · [第 46 条 · 义务](行为规范002.lean#L1052) · [第 47 条 · 分项义务](条文补录302.lean#L256) · [第 48 条 · 首项明确行为的行使权利](条文补录18401.lean#L130) · [第 49 条 · 会同办理](条文补录1201.lean#L1456) · [第 50 条 · 工作日数余量](条文补录002.lean#L2156) · [第 51 条 · 罚款区间](条文补录002.lean#L2169) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L474) · [第 53 条 · 罚款区间](条文补录002.lean#L2182) · [第 54 条 · 罚款区间](条文补录002.lean#L2199) · [第 55 条 · 罚款区间](条文补录002.lean#L2212) · [第 56 条 · 罚款区间](数值规则.lean#L912) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L1339) · [第 58 条 · 施行日](条文补录14204.lean#L1419) |
+| [天津市建设工程施工安全管理条例](原文/天津市建设工程施工安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0410ed5748e) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1121) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L446) · [第 3 条 · 直接负责事项](条文补录801.lean#L1016) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L1192) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L1104) · [第 6 条 · 政策表述与事项](条文补录1902.lean#L13) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L584) · [第 8 条 · 禁止](行为规范002.lean#L1059) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L521) · [第 10 条 · 期限余量](数值规则.lean#L925) · [第 11 条 · 两项禁止](条文补录601.lean#L1795) · [第 12 条 · 义务](行为规范002.lean#L1063) · [第 13 条 · 明示禁止分句的触发与排除](条文补录30201.lean#L101) · [第 14 条 · 义务](行为规范002.lean#L1067) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L988) · [第 16 条 · 必经手续要求](条文补录3501.lean#L69) · [第 17 条 · 数量下限](条文补录101.lean#L1098) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L1757) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L460) · [第 20 条 · 义务](行为规范002.lean#L1071) · [第 21 条 · 义务](行为规范002.lean#L1075) · [第 22 条 · 分句条件义务](条文补录601.lean#L1808) · [第 23 条 · 义务](行为规范002.lean#L1079) · [第 24 条 · 义务](行为规范002.lean#L1083) · [第 25 条 · 义务](行为规范002.lean#L1087) · [第 26 条 · 并列行为核对](条文补录2301.lean#L810) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L1821) · [第 28 条 · 义务](行为规范002.lean#L1091) · [第 29 条 · 首项明确行为的履行义务](条文补录18401.lean#L147) · [第 30 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 31 条 · 义务](行为规范002.lean#L1095) · [32](天津市建设工程施工安全管理条例.lean#L11) · [第 33 条 · 条件下的两项义务](条文补录602.lean#L14) · [第 34 条 · 并列行为核对](条文补录2301.lean#L824) · [第 35 条 · 义务](行为规范002.lean#L1099) · [第 36 条 · 阶段义务](条文补录501.lean#L808) · [第 37 条 · 任一情形](条文补录002.lean#L2225) · [第 38 条 · 义务履行逐份记录核对](条文补录9101.lean#L534) · [第 39 条 · 事前手续条件分支](条文补录3501.lean#L83) · [第 40 条 · 阶段义务](条文补录501.lean#L821) · [第 41 条 · 义务](行为规范002.lean#L1103) · [第 42 条 · 分项义务](条文补录302.lean#L278) · [第 43 条 · 所引规范类别与依据范围](条文补录31701.lean#L39) · [第 44 条 · 两类引用要求核对](条文补录5201.lean#L762) · [第 45 条 · 工作日数余量](条文补录002.lean#L2241) · [第 46 条 · 义务](行为规范002.lean#L1107) · [第 47 条 · 罚款区间](条文补录002.lean#L2254) · [第 48 条 · 罚款区间](条文补录002.lean#L2272) · [第 49 条 · 罚款区间](条文补录002.lean#L2289) · [第 50 条 · 罚款区间](条文补录002.lean#L2305) · [第 51 条 · 任一情形](条文补录002.lean#L2318) · [第 52 条 · 罚款区间](条文补录002.lean#L2334) · [第 53 条 · 罚款区间](条文补录002.lean#L2347) · [第 54 条 · 前件和对应事项之事实前提](条文补录19501.lean#L386) · [第 55 条 · 明列前提下的追责前提及认定核对](条文补录17101.lean#L11) · [第 56 条 · 追责前提及认定核对](条文补录13701.lean#L407) · [第 57 条 · 条件许可行为](条文补录901.lean#L1325) · [第 58 条 · 列明范围的单向归入](条文补录19401.lean#L122) · [第 59 条 · 施行日](条文补录14204.lean#L1433) |
+| [天津市征兵工作若干规定](原文/天津市征兵工作若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f1fae9cb07ac) | 35 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L95) · [3](天津市征兵工作若干规定.lean#L11) · [第 4 条 · 适用语境与履行义务](条文补录13801.lean#L538) · [5](天津市征兵工作若干规定.lean#L75) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L486) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L1775) · [第 8 条 · 义务](行为规范002.lean#L1145) · [9](天津市征兵工作若干规定.lean#L26) · [第 10 条 · 义务](行为规范002.lean#L1149) · [11](天津市征兵工作若干规定.lean#L44) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L1004) · [第 13 条 · 义务](行为规范002.lean#L1153) · [第 14 条 · 分句明示机构与承办事项](条文补录16201.lean#L82) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L1793) · [第 16 条 · 组织实施主体](条文补录2201.lean#L961) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L1212) · [第 18 条 · 分句条件义务](条文补录602.lean#L53) · [第 19 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L283) · [第 20 条 · 明确转引的办理依据及事项](条文补录21601.lean#L106) · [第 21 条 · 首项明确行为的履行义务](条文补录18401.lean#L164) · [第 22 条 · 数量下限](条文补录101.lean#L1109) · [第 23 条 · 指定主体实际经办的核对](条文补录13901.lean#L503) · [第 24 条 · 阶段义务](条文补录501.lean#L847) · [第 25 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L299) · [第 26 条 · 指定主体实际经办的核对](条文补录13901.lean#L520) · [第 27 条 · 分句条件义务](条文补录602.lean#L66) · [第 28 条 · 制定编制主体](条文补录2201.lean#L974) · [第 29 条 · 罚款区间](数值规则.lean#L964) · [第 30 条 · 罚款区间](条文补录003.lean#L28) · [第 31 条 · 罚款区间](条文补录003.lean#L42) · [第 32 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L130) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L1352) · [第 35 条 · 施行日](条文补录003.lean#L55) |
+| [天津市志愿服务条例](原文/天津市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f333372a4) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1151) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L235) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L161) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L779) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1130) · [第 6 条 · 直接负责事项](条文补录801.lean#L1031) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L552) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L962) · [9](天津市志愿服务条例.lean#L11) · [第 10 条 · 为字限定与同案行为核对](条文补录8101.lean#L326) · [第 11 条 · 逐项权利核对](条文补录4301.lean#L172) · [第 12 条 · 分项义务](条文补录302.lean#L318) · [13](天津市志愿服务条例.lean#L28) · [第 14 条 · 并列行为核对](条文补录2301.lean#L838) · [第 15 条 · 清单义务适用](条文补录2001.lean#L223) · [第 16 条 · 地方程序中的时间与方式要求](条文补录31201.lean#L72) · [第 17 条 · 许可条件与依据](条文补录2101.lean#L597) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L521) · [第 19 条 · 规定要求核对](条文补录1401.lean#L962) · [20](天津市志愿服务条例.lean#L61) · [第 21 条 · 政策表述与事项](条文补录1902.lean#L27) · [第 22 条 · 可选组织及规划](条文补录3101.lean#L1006) · [第 23 条 · 鼓励事项](条文补录1501.lean#L1496) · [第 24 条 · 可选办理方式](条文补录3101.lean#L1020) · [第 25 条 · 前件合读与履行义务](条文补录15302.lean#L11) · [第 26 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L317) · [第 27 条 · 分句条件义务](条文补录602.lean#L79) · [第 28 条 · 当时履责分支核对](条文补录3701.lean#L838) · [第 29 条 · 明列依据与办理记录核对](条文补录7401.lean#L536) · [第 30 条 · 义务与禁止](条文补录602.lean#L92) · [第 31 条 · 可选办理方式](条文补录3101.lean#L1034) · [第 32 条 · 普遍禁止](条文补录701.lean#L1158) · [第 33 条 · 鼓励事项](条文补录1501.lean#L1510) · [第 34 条 · 及时办理](条文补录1201.lean#L1482) · [第 35 条 · 正向行为及其限定核对](条文补录7601.lean#L1020) · [第 36 条 · 主体许可行为](条文补录901.lean#L1377) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L610) · [第 38 条 · 前件和对应事项之事实前提](条文补录19501.lean#L404) · [第 39 条 · 工作措施与目标分列核对](条文补录10401.lean#L1418) · [第 40 条 · 同一记录办理事项核对](条文补录6701.lean#L795) · [第 41 条 · 制度建设动作核对](条文补录7201.lean#L491) · [第 42 条 · 政策表述与事项](条文补录1902.lean#L41) · [第 43 条 · 明示途径核对](条文补录2701.lean#L571) · [第 44 条 · 追责前提及认定核对](条文补录13701.lean#L443) · [第 45 条 · 施行日](条文补录14204.lean#L1461) |
 | [天津市房地产交易管理条例](原文/天津市房地产交易管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612839758c78ee) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L390) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L249) · [第 3 条 · 原则适用核对](条文补录3801.lean#L474) · [第 4 条 · 职责分工事项](条文补录801.lean#L1046) · [第 5 条 · 义务](行为规范003.lean#L12) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L506) · [第 7 条 · 制定编制主体](条文补录2201.lean#L987) · [第 8 条 · 义务](行为规范003.lean#L16) · [第 9 条 · 按项核对可选方式](条文补录9301.lean#L505) · [10](天津市房地产交易管理条例.lean#L11) · [第 11 条 · 比例下限](条文补录101.lean#L1122) · [第 12 条 · 期限余量](数值规则.lean#L977) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L923) · [第 14 条 · 条件与规范方向核对](条文补录7001.lean#L266) · [第 15 条 · 如实提供](条文补录1201.lean#L1495) · [第 16 条 · 阶段义务](条文补录501.lean#L860) · [第 17 条 · 义务](行为规范003.lean#L20) · [第 18 条 · 按项核对明列禁止](条文补录9301.lean#L522) · [第 19 条 · 如实提供](条文补录1201.lean#L1508) · [第 20 条 · 报批后单项程序核对](条文补录4501.lean#L116) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L371) · [第 22 条 · 分句条件义务](条文补录602.lean#L105) · [第 23 条 · 工作日数余量](条文补录003.lean#L68) · [第 24 条 · 义务](行为规范003.lean#L24) · [第 25 条 · 日数余量](条文补录003.lean#L83) · [第 26 条 · 日数余量](条文补录003.lean#L97) · [第 27 条 · 按项核对办理要求](条文补录9301.lean#L539) · [第 28 条 · 义务](行为规范003.lean#L28) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L623) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L1232) · [第 31 条 · 义务](行为规范003.lean#L32) · [第 32 条 · 禁止行为](条文补录003.lean#L111) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L936) · [第 34 条 · 罚款区间](条文补录003.lean#L131) · [第 35 条 · 责令事项核对](条文补录2601.lean#L264) · [第 36 条 · 罚款区间](条文补录003.lean#L144) · [第 37 条 · 罚款区间](条文补录003.lean#L157) · [第 38 条 · 处罚条件及认定核对](条文补录13701.lean#L461) · [第 39 条 · 处罚条件及认定核对](条文补录13701.lean#L479) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L317) · [第 41 条 · 条件许可行为](条文补录901.lean#L1390) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L1365) · [第 43 条 · 完整前件与适用依据分支](条文补录13201.lean#L181) · [第 44 条 · 地方条文所列复数依据的逐项核对](条文补录29501.lean#L9) · [第 45 条 · 施行日](条文补录14204.lean#L1475) |
 | [天津市房屋安全使用管理条例](原文/天津市房屋安全使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8ff415134c2) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1166) · [2](天津市房屋安全使用管理条例.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L488) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L493) · [第 5 条 · 禁止行为](条文补录003.lean#L174) · [第 6 条 · 条件履责分支核对](条文补录3701.lean#L852) · [第 7 条 · 向字限定与同案行为核对](条文补录8101.lean#L341) · [第 8 条 · 条件禁止](条文补录402.lean#L106) · [第 9 条 · 清单义务适用](条文补录2001.lean#L237) · [第 10 条 · 条件义务](条文补录402.lean#L119) · [第 11 条 · 阶段义务](条文补录501.lean#L873) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L1252) · [第 13 条 · 分句条件义务](条文补录602.lean#L118) · [第 14 条 · 周期办理](条文补录1201.lean#L1521) · [第 15 条 · 先义务后禁止分句核对](条文补录4901.lean#L131) · [第 16 条 · 阶段义务](条文补录501.lean#L886) · [第 17 条 · 条件义务](条文补录402.lean#L132) · [18](天津市房屋安全使用管理条例.lean#L24) · [第 19 条 · 明示必要前提与行为顺序](条文补录23301.lean#L40) · [第 20 条 · 条件义务](条文补录402.lean#L145) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L570) · [第 22 条 · 分句条件义务](条文补录602.lean#L131) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L1272) · [第 24 条 · 义务](行为规范003.lean#L39) · [第 25 条 · 条件下的两项义务](条文补录602.lean#L144) · [第 26 条 · 首项核对列明范围](条文补录17501.lean#L159) · [第 27 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L300) · [第 28 条 · 条件下的两项义务](条文补录602.lean#L157) · [第 29 条 · 条件下的两项义务](条文补录602.lean#L170) · [第 30 条 · 罚款区间](条文补录003.lean#L193) · [第 31 条 · 罚款区间](数值规则.lean#L990) · [第 32 条 · 罚款区间](条文补录003.lean#L210) · [第 33 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L66) · [第 34 条 · 罚款区间](条文补录003.lean#L223) · [第 35 条 · 条件许可行为](条文补录901.lean#L1403) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L1378) · [第 37 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L120) · [第 38 条 · 施行日](条文补录14205.lean#L14) |
+| [天津市招标投标条例](原文/天津市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cfff600fcd) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1181) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L502) · [第 3 条 · 职责分工事项](条文补录801.lean#L1061) · [第 4 条 · 条件履责分支核对](条文补录3701.lean#L866) · [第 5 条 · 按引导语核对前两项的归属](条文补录16301.lean#L436) · [第 6 条 · 单独分句中的履行义务](条文补录16401.lean#L389) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L129) · [第 8 条 · 另有规定援引核对](条文补录8001.lean#L266) · [第 9 条 · 两条可选路径核对](条文补录5301.lean#L151) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L198) · [第 11 条 · 分句条件义务](条文补录602.lean#L183) · [第 12 条 · 条件与规范方向核对](条文补录7001.lean#L281) · [第 13 条 · 列举事项的分项归属](条文补录12801.lean#L165) · [第 14 条 · 两项禁止](条文补录602.lean#L196) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L811) · [第 16 条 · 报批后单项程序核对](条文补录4501.lean#L142) · [第 17 条 · 全部条件](条文补录003.lean#L236) · [第 18 条 · 全部条件](条文补录003.lean#L254) · [第 19 条 · 周期办理](条文补录1201.lean#L1534) · [第 20 条 · 可选办理方式](条文补录3101.lean#L1048) · [第 21 条 · 分项义务](条文补录302.lean#L338) · [第 22 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L147) · [第 23 条 · 分项义务](条文补录302.lean#L358) · [第 24 条 · 条件义务](条文补录402.lean#L158) · [第 25 条 · 条件义务](条文补录402.lean#L171) · [第 26 条 · 同句分段核对权利与禁止](条文补录13001.lean#L84) · [第 27 条 · 按项核对明列禁止](条文补录9301.lean#L556) · [第 28 条 · 可选事项正反记录核对](条文补录9701.lean#L1292) · [第 29 条 · 条件权利行使](条文补录901.lean#L1416) · [第 30 条 · 按引导语核对前两项的归属](条文补录16301.lean#L453) · [第 31 条 · 任一情形](条文补录003.lean#L273) · [第 32 条 · 义务](行为规范003.lean#L46) · [第 33 条 · 条件义务](条文补录402.lean#L184) · [第 34 条 · 日数余量](条文补录003.lean#L290) · [第 35 条 · 日数余量](条文补录003.lean#L304) · [第 36 条 · 义务](行为规范003.lean#L50) · [第 37 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L262) · [第 38 条 · 机关承办候选逐项核对](条文补录6601.lean#L90) · [第 39 条 · 期限余量](数值规则.lean#L1003) · [40](天津市招标投标条例.lean#L11) · [第 41 条 · 工作日数余量](条文补录003.lean#L324) · [第 42 条 · 日数余量](条文补录003.lean#L338) · [第 43 条 · 权利和义务分句分别核对](条文补录10301.lean#L220) · [第 44 条 · 罚款区间](条文补录003.lean#L354) · [第 45 条 · 罚款区间](条文补录003.lean#L373) · [第 46 条 · 列举行为择一核对](条文补录4201.lean#L319) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L1391) · [第 48 条 · 施行日](条文补录14205.lean#L28) |
 | [天津市拥军优属条例](原文/天津市拥军优属条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae853e9a53a03) | 36 | [1](天津市拥军优属条例.lean#L11) · [第 2 条 · 行动合法性核对](条文补录2501.lean#L793) · [3](天津市拥军优属条例.lean#L25) · [第 4 条 · 义务](行为规范003.lean#L57) · [第 5 条 · 办理管理主体](条文补录2201.lean#L1000) · [第 6 条 · 直接负责事项](条文补录801.lean#L1076) · [第 7 条 · 同一义务下的连续要求记录](条文补录13301.lean#L45) · [第 8 条 · 义务](行为规范003.lean#L61) · [第 9 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L207) · [第 10 条 · 义务](行为规范003.lean#L65) · [第 11 条 · 义务](行为规范003.lean#L69) · [第 12 条 · 义务](行为规范003.lean#L73) · [第 13 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 14 条 · 前件合读与履行义务](条文补录15302.lean#L29) · [第 15 条 · 明示义务主体与共同条件](条文补录27201.lean#L30) · [第 16 条 · 各级职责](条文补录701.lean#L1171) · [17](天津市拥军优属条例.lean#L39) · [第 18 条 · 义务](行为规范003.lean#L77) · [第 19 条 · 义务](行为规范003.lean#L81) · [20](天津市拥军优属条例.lean#L54) · [第 21 条 · 两类引用要求核对](条文补录5201.lean#L792) · [第 22 条 · 义务](行为规范003.lean#L85) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L880) · [第 24 条 · 义务](行为规范003.lean#L89) · [第 25 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L280) · [第 26 条 · 义务](行为规范003.lean#L93) · [第 27 条 · 分句条件义务](条文补录602.lean#L209) · [第 28 条 · 条件义务](条文补录402.lean#L197) · [第 29 条 · 鼓励事项](条文补录1501.lean#L1524) · [30](天津市拥军优属条例.lean#L68) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L807) · [第 32 条 · 义务](行为规范003.lean#L97) · [第 33 条 · 条件下的义务与禁止](条文补录602.lean#L222) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L1404) · [35](天津市拥军优属条例.lean#L111) · [第 36 条 · 施行日](条文补录003.lean#L393) |
+| [天津市控制吸烟条例](原文/天津市控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf10800ef5) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1196) · [第 2 条 · 地域和事项](条文补录302.lean#L378) · [第 3 条 · 分句明示机构与承办事项](条文补录16201.lean#L100) · [第 4 条 · 分项义务](条文补录302.lean#L395) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L537) · [第 6 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L522) · [第 7 条 · 正向行为及其限定核对](条文补录14823.lean#L12) · [第 8 条 · 行使选择权的主体范围](条文补录27201.lean#L51) · [9](天津市控制吸烟条例.lean#L11) · [第 10 条 · 前件合读与禁止行为](条文补录15302.lean#L47) · [第 11 条 · 分项义务](条文补录302.lean#L415) · [第 12 条 · 另有规定例外核对](条文补录8001.lean#L281) · [第 13 条 · 本地法规内部条款定位及引用条件](条文补录32201.lean#L8) · [第 14 条 · 义务](行为规范003.lean#L104) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1538) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L1437) · [第 17 条 · 地方治理明确措施的记录](条文补录21101.lean#L468) · [第 18 条 · 义务](行为规范003.lean#L108) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L554) · [第 20 条 · 义务](行为规范003.lean#L112) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L555) · [第 22 条 · 任一情形](条文补录003.lean#L406) · [第 23 条 · 限期指令核对](条文补录2601.lean#L278) · [第 24 条 · 罚款区间](数值规则.lean#L1017) · [第 25 条 · 任一情形](条文补录003.lean#L423) · [第 26 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L138) · [第 27 条 · 施行日](条文补录14205.lean#L42) |
 | [天津市推进京津冀社会保障卡一卡通规定](原文/天津市推进京津冀社会保障卡一卡通规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289516019275bcdec9700a) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1211) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L138) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L356) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L658) · [第 5 条 · 加强工作](条文补录1701.lean#L922) · [第 6 条 · 直接负责事项](条文补录801.lean#L1091) · [第 7 条 · 公示公开要求](条文补录2401.lean#L362) · [8](天津市推进京津冀社会保障卡一卡通规定.lean#L11) · [第 9 条 · 另有规定例外核对](条文补录8001.lean#L296) · [第 10 条 · 前件合读与选择办理](条文补录15302.lean#L65) · [第 11 条 · 首项明确行为的选择办理](条文补录18401.lean#L181) · [第 12 条 · 可选行为记录](条文补录9901.lean#L544) · [13](天津市推进京津冀社会保障卡一卡通规定.lean#L27) · [第 14 条 · 政策表述与事项](条文补录1902.lean#L55) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L1456) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L1312) · [第 17 条 · 完整前件与适用依据分支](条文补录13201.lean#L198) · [第 18 条 · 阶段义务](条文补录501.lean#L899) · [第 19 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L677) · [第 20 条 · 依法履行事项核对](条文补录5501.lean#L96) · [第 21 条 · 并列五项任务](条文补录1101.lean#L1651) · [第 22 条 · 会同职责核对](条文补录2801.lean#L793) · [第 23 条 · 阶段义务](条文补录501.lean#L912) · [第 24 条 · 责令事项核对](条文补录2601.lean#L292) · [第 25 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 26 条 · 施行日](条文补录14205.lean#L56) |
 | [天津市推进北方国际航运枢纽建设条例](原文/天津市推进北方国际航运枢纽建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a32be6f24a5) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L173) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L263) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L981) · [第 4 条 · 直接负责事项](条文补录801.lean#L1106) · [第 5 条 · 并列三项任务](条文补录1101.lean#L1664) · [第 6 条 · 明示预算列入核对](条文补录12101.lean#L11) · [第 7 条 · 并列四项任务](条文补录1101.lean#L1677) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L1143) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L1475) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1000) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L1332) · [第 12 条 · 并列四项任务](条文补录1101.lean#L1690) · [第 13 条 · 并列两项任务](条文补录1101.lean#L1703) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L806) · [第 15 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L696) · [第 16 条 · 政策表述与事项](条文补录1902.lean#L69) · [第 17 条 · 政策表述与事项](条文补录1902.lean#L83) · [第 18 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L715) · [第 19 条 · 政策表述与事项](条文补录1902.lean#L97) · [第 20 条 · 并列两项任务](条文补录1101.lean#L1716) · [第 21 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L734) · [第 22 条 · 工作措施与目标分列核对](条文补录10401.lean#L1494) · [第 23 条 · 工作措施与目标分列核对](条文补录10401.lean#L1513) · [24](天津市推进北方国际航运枢纽建设条例.lean#L11) · [第 25 条 · 并列两项任务](条文补录1101.lean#L1729) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1156) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L1532) · [第 28 条 · 并列两项任务](条文补录1101.lean#L1742) · [第 29 条 · 支持事项](条文补录1501.lean#L1552) · [第 30 条 · 政策表述与事项](条文补录1902.lean#L111) · [第 31 条 · 会同办理](条文补录1201.lean#L1547) · [第 32 条 · 政策表述与事项](条文补录1902.lean#L125) · [第 33 条 · 政策表述与事项](条文补录1902.lean#L139) · [第 34 条 · 鼓励事项](条文补录1501.lean#L1566) · [第 35 条 · 政策表述与事项](条文补录1902.lean#L153) · [第 36 条 · 政策表述与事项](条文补录1902.lean#L167) · [第 37 条 · 工作措施与目标分列核对](条文补录10401.lean#L1551) · [第 38 条 · 工作措施与目标分列核对](条文补录10401.lean#L1570) · [第 39 条 · 并列四项任务](条文补录1101.lean#L1755) · [第 40 条 · 配合职责核对](条文补录2801.lean#L819) · [第 41 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1019) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L827) · [第 43 条 · 地方治理明确措施的记录](条文补录21101.lean#L487) · [第 44 条 · 鼓励事项](条文补录1501.lean#L1580) · [第 45 条 · 支持事项](条文补录1501.lean#L1594) · [第 46 条 · 并列两项任务](条文补录1101.lean#L1768) · [第 47 条 · 施行日](条文补录14205.lean#L73) |
 | [天津市教育督导条例](原文/天津市教育督导条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8eacbcbc20c5) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1241) · [第 2 条 · 列举前两项归类核对](条文补录6101.lean#L215) · [第 3 条 · 加强工作](条文补录1701.lean#L948) · [第 4 条 · 分项义务](条文补录302.lean#L455) · [第 5 条 · 加强工作](条文补录1701.lean#L961) · [6](天津市教育督导条例.lean#L11) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L1036) · [第 8 条 · 分句条件义务](条文补录602.lean#L248) · [第 9 条 · 明示承办与办理环节](条文补录6501.lean#L490) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L470) · [第 11 条 · 数量下限](条文补录101.lean#L1143) · [第 12 条 · 及时办理](条文补录1201.lean#L1573) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L1412) · [第 14 条 · 对字限定与同案行为核对](条文补录8101.lean#L356) · [第 15 条 · 数量下限](条文补录101.lean#L1154) · [第 16 条 · 日数余量](条文补录003.lean#L508) · [第 17 条 · 期限余量](数值规则.lean#L1030) · [第 18 条 · 社会公开](条文补录1201.lean#L1586) · [第 19 条 · 将字限定与同案行为核对](条文补录8101.lean#L371) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L1430) · [第 21 条 · 列举情形择一核对](条文补录4201.lean#L333) · [第 22 条 · 施行日](条文补录14205.lean#L101) |
 | [天津市文明行为促进条例](原文/天津市文明行为促进条例.md) | [法源](https://www.tjftz.gov.cn/contents/7221/383822.html) | 81 | [58](天津市文明行为促进条例.lean#L11) · [73](天津市文明行为促进条例.lean#L37) |
 | [天津市旅游促进条例](原文/天津市旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182257d32018290930ba55edf) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1256) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L1116) · [第 4 条 · 职责分工事项](条文补录801.lean#L1196) · [第 5 条 · 直接负责事项](条文补录801.lean#L1211) · [第 6 条 · 并列五项任务](条文补录1101.lean#L1781) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L859) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L222) · [第 9 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L753) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L589) · [第 11 条 · 并列两项任务](条文补录1101.lean#L1794) · [第 12 条 · 征求职责核对](条文补录2801.lean#L845) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L1182) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L551) · [第 15 条 · 两项政策用词核对](条文补录6401.lean#L181) · [第 16 条 · 政策表述与事项](条文补录1902.lean#L181) · [第 17 条 · 政策表述与事项](条文补录1902.lean#L195) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L1608) · [第 19 条 · 政策表述与事项](条文补录1902.lean#L209) · [第 20 条 · 政策表述与事项](条文补录1902.lean#L223) · [第 21 条 · 政策表述与事项](条文补录1902.lean#L237) · [第 22 条 · 规定要求核对](条文补录1401.lean#L1001) · [第 23 条 · 并列四项任务](条文补录1101.lean#L1807) · [第 24 条 · 政策表述与事项](条文补录1902.lean#L251) · [第 25 条 · 所据情况和办理记录](条文补录10901.lean#L386) · [第 26 条 · 协同职责核对](条文补录2801.lean#L858) · [第 27 条 · 并列两项任务](条文补录1101.lean#L1820) · [第 28 条 · 依明示要求办理](条文补录1801.lean#L519) · [第 29 条 · 工作措施与目标分列核对](条文补录14820.lean#L50) · [第 30 条 · 同一义务下的连续要求记录](条文补录14802.lean#L11) · [第 31 条 · 工作措施与目标分列核对](条文补录10401.lean#L1608) · [第 32 条 · 加强工作](条文补录1701.lean#L974) · [第 33 条 · 并列两项任务](条文补录1102.lean#L13) · [第 34 条 · 并列原则分项复核](条文补录5901.lean#L371) · [第 35 条 · 政策表述与事项](条文补录1902.lean#L265) · [第 36 条 · 政策表述与事项](条文补录1902.lean#L279) · [第 37 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1038) · [第 38 条 · 会同办理](条文补录1201.lean#L1612) · [第 39 条 · 两项政策用词核对](条文补录6401.lean#L200) · [第 40 条 · 会同办理义务核对](条文补录4401.lean#L108) · [第 41 条 · 鼓励事项](条文补录1501.lean#L1622) · [42](天津市旅游促进条例.lean#L11) · [第 43 条 · 加强工作](条文补录1701.lean#L987) · [第 44 条 · 前件合读与履行义务](条文补录15302.lean#L83) · [第 45 条 · 办理程度核对](条文补录2501.lean#L845) · [第 46 条 · 正向行为及其限定核对](条文补录7601.lean#L1132) · [第 47 条 · 决定审批主体](条文补录2201.lean#L1013) · [第 48 条 · 并列行为核对](条文补录2301.lean#L894) · [第 49 条 · 政策表述与事项](条文补录1902.lean#L293) · [第 50 条 · 会同办理](条文补录1201.lean#L1625) · [第 51 条 · 义务履行逐份记录核对](条文补录9101.lean#L588) · [第 52 条 · 分工和事项分别核对](条文补录6801.lean#L340) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1456) · [第 54 条 · 处罚条件及认定核对](条文补录13701.lean#L497) · [第 55 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L79) · [第 56 条 · 施行日](条文补录14205.lean#L129) |
+| [天津市村民委员会选举办法](原文/天津市村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebab3414c69b6) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1301) · [第 2 条 · 条件与规范方向核对](条文补录7001.lean#L311) · [第 3 条 · 数量上限](条文补录101.lean#L1232) · [第 4 条 · 普遍禁止](条文补录701.lean#L1249) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L662) · [第 6 条 · 直接负责事项](条文补录801.lean#L1256) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L355) · [第 8 条 · 分项义务](条文补录302.lean#L561) · [第 9 条 · 阶段义务](条文补录501.lean#L1016) · [第 10 条 · 条件义务](条文补录402.lean#L379) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L891) · [第 12 条 · 分项义务](条文补录302.lean#L586) · [第 13 条 · 年满周岁](条文补录101.lean#L1244) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1027) · [第 15 条 · 条件义务](条文补录402.lean#L392) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L539) · [第 17 条 · 日数余量](条文补录003.lean#L705) · [第 18 条 · 两条可选路径核对](条文补录5301.lean#L165) · [第 19 条 · 公示公开要求](条文补录2401.lean#L427) · [第 20 条 · 分项义务](条文补录302.lean#L613) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L680) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L1040) · [第 23 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L102) · [第 24 条 · 条件许可行为](条文补录901.lean#L1468) · [第 25 条 · 两条可选路径核对](条文补录5301.lean#L179) · [第 26 条 · 清单义务适用](条文补录2001.lean#L251) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L698) · [第 28 条 · 阶段义务](条文补录501.lean#L1029) · [第 29 条 · 数量上限](条文补录101.lean#L1255) · [第 30 条 · 可选事项正反记录核对](条文补录9701.lean#L1432) · [第 31 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L264) · [第 32 条 · 单独分句中的选择办理](条文补录16401.lean#L479) · [第 33 条 · 日数余量](条文补录003.lean#L719) · [第 34 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L156) · [第 35 条 · 办理管理主体](条文补录2201.lean#L1039) · [36](天津市村民委员会选举办法.lean#L11) · [第 37 条 · 日数余量](条文补录003.lean#L734) · [第 38 条 · 日数余量](条文补录003.lean#L750) · [第 39 条 · 并列行为核对](条文补录2301.lean#L908) · [第 40 条 · 条件禁止](条文补录402.lean#L405) · [41](天津市村民委员会选举办法.lean#L24) · [第 42 条 · 首项明确行为的履行义务](条文补录18401.lean#L215) · [第 43 条 · 任一情形](条文补录003.lean#L765) · [第 44 条 · 当时授权分支核对](条文补录3701.lean#L936) · [第 45 条 · 期限余量](数值规则.lean#L1084) · [第 46 条 · 完整前件与行权分支](条文补录13201.lean#L215) · [第 47 条 · 任一情形](条文补录003.lean#L781) · [第 48 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L368) · [49](天津市村民委员会选举办法.lean#L37) · [第 50 条 · 转引依据与办理记录](条文补录13501.lean#L138) · [第 51 条 · 施行日](条文补录14205.lean#L143) |
 | [天津市标准化条例](原文/天津市标准化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01849e38d1302340) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1316) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L222) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L829) · [第 4 条 · 义务](行为规范003.lean#L306) · [第 5 条 · 义务](行为规范003.lean#L310) · [第 6 条 · 授权范围和办理记录](条文补录10901.lean#L420) · [第 7 条 · 制度建设动作核对](条文补录7201.lean#L566) · [8](天津市标准化条例.lean#L11) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L1722) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L566) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L1053) · [第 12 条 · 可选事项正反记录核对](条文补录9701.lean#L1452) · [第 13 条 · 分句条件义务](条文补录602.lean#L326) · [第 14 条 · 义务](行为规范003.lean#L314) · [第 15 条 · 义务](行为规范003.lean#L318) · [第 16 条 · 日数余量](条文补录003.lean#L799) · [第 17 条 · 期限余量](数值规则.lean#L1097) · [第 18 条 · 任一情形](条文补录003.lean#L813) · [第 19 条 · 数量上限](条文补录101.lean#L1266) · [第 20 条 · 鼓励事项](条文补录1501.lean#L1636) · [第 21 条 · 政策表述与事项](条文补录1902.lean#L405) · [第 22 条 · 鼓励事项](条文补录1501.lean#L1650) · [第 23 条 · 鼓励事项](条文补录1501.lean#L1664) · [第 24 条 · 条件义务](条文补录402.lean#L418) · [第 25 条 · 政策表述与事项](条文补录1902.lean#L419) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L433) · [第 27 条 · 义务](行为规范003.lean#L322) · [第 28 条 · 鼓励事项](条文补录1501.lean#L1678) · [第 29 条 · 义务](行为规范003.lean#L326) · [第 30 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1057) · [第 31 条 · 义务](行为规范003.lean#L330) · [第 32 条 · 会同办理义务核对](条文补录4401.lean#L124) · [第 33 条 · 指定主体实际经办的核对](条文补录13901.lean#L571) · [第 34 条 · 义务](行为规范003.lean#L334) · [第 35 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L1534) · [第 37 条 · 施行日](条文补录14205.lean#L160) |
 | [天津市档案条例](原文/天津市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c86500198a7d4a1820628) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1331) · [第 2 条 · 地域和事项](条文补录302.lean#L633) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L386) · [第 4 条 · 并列四项任务](条文补录1102.lean#L39) · [第 5 条 · 政策表述与事项](条文补录1902.lean#L447) · [第 6 条 · 加强工作](条文补录1701.lean#L1013) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L1692) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L581) · [第 9 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L237) · [第 10 条 · 分项义务](条文补录302.lean#L649) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L1262) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L1212) · [第 13 条 · 分项义务](条文补录302.lean#L670) · [第 14 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1076) · [第 15 条 · 地方治理明确措施的记录](条文补录21101.lean#L506) · [第 16 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L155) · [第 17 条 · 及时办理](条文补录1201.lean#L1677) · [第 18 条 · 并列行为核对](条文补录2301.lean#L922) · [第 19 条 · 前件合读与履行义务](条文补录15302.lean#L227) · [第 20 条 · 鼓励事项](条文补录1501.lean#L1706) · [第 21 条 · 会同职责核对](条文补录2801.lean#L910) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L1228) · [第 23 条 · 阶段义务](条文补录501.lean#L1042) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L606) · [第 25 条 · 条件下的两项义务](条文补录602.lean#L339) · [第 26 条 · 两项禁止](条文补录602.lean#L352) · [第 27 条 · 并列四项任务](条文补录1102.lean#L52) · [第 28 条 · 分句条件义务](条文补录602.lean#L365) · [第 29 条 · 周期办理](条文补录1201.lean#L1690) · [第 30 条 · 前件合读与履行义务](条文补录15302.lean#L245) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L505) · [第 32 条 · 加强工作力度核对](条文补录2801.lean#L923) · [33](天津市档案条例.lean#L11) · [第 34 条 · 可选办理方式](条文补录3101.lean#L1076) · [第 35 条 · 并列行为核对](条文补录2301.lean#L936) · [第 36 条 · 规定要求核对](条文补录1401.lean#L1027) · [第 37 条 · 加强工作力度核对](条文补录2801.lean#L936) · [第 38 条 · 单项政策用词核对](条文补录6401.lean#L219) · [第 39 条 · 纳入或列入事项](条文补录1601.lean#L1221) · [第 40 条 · 纳入或列入事项](条文补录1601.lean#L1234) · [第 41 条 · 同一记录办理事项核对](条文补录6701.lean#L907) · [第 42 条 · 标准规范核对](条文补录1401.lean#L1040) · [第 43 条 · 并列行为核对](条文补录2301.lean#L950) · [第 44 条 · 对字限定与同案行为核对](条文补录8101.lean#L431) · [第 45 条 · 鼓励与支持事项](条文补录1501.lean#L1720) · [第 46 条 · 工作措施与目标分列核对](条文补录10401.lean#L1741) · [第 47 条 · 条件义务](条文补录402.lean#L431) · [第 48 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L556) · [第 49 条 · 会同办理](条文补录1201.lean#L1703) · [第 50 条 · 与字限定与同案行为核对](条文补录8101.lean#L446) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L1547) · [第 52 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L176) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1560) · [第 54 条 · 施行日](条文补录14205.lean#L174) |
 | [天津市植物保护条例](原文/天津市植物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc03683931ac) | 37 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L47) · [2](天津市植物保护条例.lean#L11) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L544) · [第 4 条 · 原则适用核对](条文补录3801.lean#L558) · [第 5 条 · 义务](行为规范003.lean#L341) · [第 6 条 · 事项与原文指定办理方](条文补录18801.lean#L113) · [第 7 条 · 义务](行为规范003.lean#L345) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L640) · [第 9 条 · 完整引文语境下的履行义务](条文补录17801.lean#L353) · [第 10 条 · 及时办理](条文补录1201.lean#L1716) · [11](天津市植物保护条例.lean#L28) · [第 12 条 · 义务](行为规范003.lean#L349) · [第 13 条 · 义务](行为规范003.lean#L353) · [14](天津市植物保护条例.lean#L55) · [15](天津市植物保护条例.lean#L72) · [第 16 条 · 义务](行为规范003.lean#L357) · [第 17 条 · 前件合读与履行义务](条文补录15302.lean#L263) · [第 18 条 · 义务](行为规范003.lean#L361) · [19](天津市植物保护条例.lean#L85) · [20](天津市植物保护条例.lean#L107) · [第 21 条 · 义务](行为规范003.lean#L365) · [第 22 条 · 同句分段核对义务与义务](条文补录15002.lean#L12) · [第 23 条 · 义务](行为规范003.lean#L369) · [第 24 条 · 义务和禁令分句分别核对](条文补录10301.lean#L236) · [第 25 条 · 并列主体禁令核对](条文补录5401.lean#L25) · [26](天津市植物保护条例.lean#L125) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L1734) · [第 28 条 · 罚款区间](条文补录003.lean#L832) · [第 29 条 · 罚款区间](数值规则.lean#L1111) · [第 30 条 · 罚款区间](条文补录003.lean#L845) · [第 31 条 · 罚款区间](条文补录003.lean#L858) · [第 32 条 · 罚款区间](条文补录003.lean#L874) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L1573) · [34](天津市植物保护条例.lean#L139) · [35](天津市植物保护条例.lean#L161) · [36](天津市植物保护条例.lean#L177) · [第 37 条 · 施行日](条文补录14205.lean#L188) |
 | [天津市残疾人保障条例](原文/天津市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cabda10b2f) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L191) · [第 2 条 · 工作措施与目标分列核对](条文补录10401.lean#L1760) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1247) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1260) · [第 5 条 · 加强工作](条文补录1701.lean#L1026) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L266) · [第 7 条 · 授权范围和办理记录](条文补录10901.lean#L437) · [第 8 条 · 制度建立和完善分项核对](条文补录7201.lean#L581) · [第 9 条 · 鼓励支持职责核对](条文补录2801.lean#L949) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L716) · [第 11 条 · 按明文援引核对办理](条文补录9401.lean#L430) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L1244) · [第 13 条 · 指定主体共同办理的核对](条文补录13901.lean#L588) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L1273) · [第 15 条 · 各级职责](条文补录701.lean#L1275) · [第 16 条 · 政策表述与事项](条文补录1902.lean#L461) · [第 17 条 · 层级履行核对](条文补录4701.lean#L358) · [第 18 条 · 地方机关的辖区与机构类别](条文补录31401.lean#L137) · [第 19 条 · 前件合读与履行义务](条文补录15302.lean#L281) · [第 20 条 · 纳入或列入事项](条文补录1601.lean#L1286) · [第 21 条 · 两类引用要求核对](条文补录5201.lean#L867) · [第 22 条 · 鼓励职责核对](条文补录2801.lean#L962) · [第 23 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L94) · [第 24 条 · 鼓励和支持措施的记录](条文补录21101.lean#L525) · [第 25 条 · 两类引用要求核对](条文补录5201.lean#L882) · [第 26 条 · 各级职责](条文补录701.lean#L1288) · [27](天津市残疾人保障条例.lean#L11) · [第 28 条 · 并列行为核对](条文补录2301.lean#L964) · [第 29 条 · 各级职责](条文补录701.lean#L1301) · [第 30 条 · 并列义务](条文补录402.lean#L444) · [第 31 条 · 各级职责](条文补录701.lean#L1314) · [32](天津市残疾人保障条例.lean#L32) · [第 33 条 · 条件义务](条文补录402.lean#L457) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L1260) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L923) · [第 36 条 · 各级职责](条文补录701.lean#L1327) · [第 37 条 · 首项明确行为的履行义务](条文补录18401.lean#L232) · [第 38 条 · 可选办理方式](条文补录3101.lean#L1090) · [第 39 条 · 鼓励与支持事项](条文补录1501.lean#L1748) · [第 40 条 · 普遍禁止](条文补录701.lean#L1340) · [第 41 条 · 明示办理依据核对](条文补录6301.lean#L58) · [第 42 条 · 周期办理](条文补录1201.lean#L1729) · [第 43 条 · 施行日](条文补录14205.lean#L202) |
 | [天津市民办教育促进条例](原文/天津市民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dcefbe1bb5) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1361) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L305) · [3](天津市民办教育促进条例.lean#L11) · [第 4 条 · 义务限定核对·原则要求](条文补录10001.lean#L285) · [第 5 条 · 并列两项任务](条文补录1102.lean#L65) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L370) · [第 7 条 · 义务](行为规范003.lean#L391) · [第 8 条 · 决定审批主体](条文补录2201.lean#L1078) · [第 9 条 · 义务](行为规范003.lean#L395) · [第 10 条 · 阶段义务](条文补录501.lean#L1055) · [第 11 条 · 分句条件义务](条文补录602.lean#L378) · [第 12 条 · 规定要求核对](条文补录1401.lean#L1053) · [第 13 条 · 条件许可行为](条文补录901.lean#L1507) · [第 14 条 · 分句条件义务](条文补录602.lean#L391) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L734) · [第 16 条 · 按明文援引核对办理](条文补录9401.lean#L449) · [第 17 条 · 比例下限](条文补录101.lean#L1320) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L752) · [第 19 条 · 报批后单项程序核对](条文补录4501.lean#L155) · [第 20 条 · 前件合读与履行义务](条文补录15302.lean#L317) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L649) · [第 22 条 · 明列事项的承办核对](条文补录10601.lean#L233) · [23](天津市民办教育促进条例.lean#L35) · [第 24 条 · 义务](行为规范003.lean#L399) · [第 25 条 · 可选办理方式](条文补录3101.lean#L1104) · [第 26 条 · 可选事项正反记录核对](条文补录9701.lean#L1472) · [第 27 条 · 义务](行为规范003.lean#L403) · [第 28 条 · 规定要求核对](条文补录1401.lean#L1066) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L1183) · [第 30 条 · 制定编制主体](条文补录2201.lean#L1091) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L1299) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L624) · [第 33 条 · 义务](行为规范003.lean#L407) · [第 34 条 · 层级履行核对](条文补录4701.lean#L373) · [第 35 条 · 按明文援引核对办理](条文补录9401.lean#L468) · [第 36 条 · 前件和对应事项之事实前提](条文补录19501.lean#L422) · [第 37 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L111) · [第 38 条 · 单类引用要求核对](条文补录5201.lean#L912) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L532) · [第 40 条 · 主语或事项与履行记录](条文补录10701.lean#L770) · [第 41 条 · 普遍禁止](条文补录701.lean#L1353) · [第 42 条 · 鼓励事项](条文补录1501.lean#L1762) · [第 43 条 · 另有规定转致核对](条文补录3301.lean#L236) · [44](天津市民办教育促进条例.lean#L51) · [第 45 条 · 许可条件与完整事项](条文补录2101.lean#L662) · [第 46 条 · 主体许可行为](条文补录901.lean#L1520) · [第 47 条 · 鼓励事项](条文补录1501.lean#L1776) · [第 48 条 · 主体许可行为](条文补录901.lean#L1533) · [第 49 条 · 罚款区间](条文补录003.lean#L928) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1612) · [第 51 条 · 罚款区间](数值规则.lean#L1137) · [第 52 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L385) · [第 53 条 · 处理依据转引核对](条文补录13701.lean#L515) · [第 54 条 · 施行日](条文补录14205.lean#L233) |
 | [天津市气象灾害防御条例](原文/天津市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d10a7210b4) | 32 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L119) · [第 2 条 · 地域和事项](条文补录302.lean#L769) · [3](天津市气象灾害防御条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L1078) · [第 5 条 · 直接负责事项](条文补录801.lean#L1301) · [第 6 条 · 并列四项任务](条文补录1102.lean#L143) · [第 7 条 · 义务](行为规范003.lean#L559) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L927) · [第 9 条 · 组织活动](条文补录1701.lean#L1091) · [第 10 条 · 前件合读与履行义务](条文补录15302.lean#L335) · [第 11 条 · 并列时效核对](条文补录2301.lean#L1034) · [第 12 条 · 根据实际情况办理](条文补录1801.lean#L545) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L988) · [第 14 条 · 前件合读与履行义务](条文补录15302.lean#L353) · [第 15 条 · 规定要求核对](条文补录1401.lean#L1092) · [第 16 条 · 统筹职责核对](条文补录2801.lean#L1001) · [第 17 条 · 义务](行为规范003.lean#L563) · [第 18 条 · 层级履行核对](条文补录4701.lean#L433) · [第 19 条 · 义务](行为规范003.lean#L567) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1222) · [第 21 条 · 义务](行为规范003.lean#L571) · [第 22 条 · 及时办理](条文补录1201.lean#L1807) · [第 23 条 · 首项核对办理要求](条文补录17501.lean#L180) · [第 24 条 · 组织职责核对](条文补录2801.lean#L1014) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L558) · [第 26 条 · 履行双限定核对](条文补录6201.lean#L74) · [第 27 条 · 层级履行核对](条文补录4701.lean#L448) · [第 28 条 · 并列行为核对](条文补录2301.lean#L1048) · [第 29 条 · 按引导语核对前两项的归属](条文补录16301.lean#L504) · [第 30 条 · 罚款区间](数值规则.lean#L1178) · [第 31 条 · 有外部责任规定时转引](条文补录10501.lean#L50) · [第 32 条 · 施行日](条文补录14205.lean#L261) |
+| [天津市水污染防治条例](原文/天津市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753091910c0391) | 99 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1406) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L1492) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1312) · [第 5 条 · 义务](行为规范003.lean#L578) · [第 6 条 · 直接负责事项](条文补录801.lean#L1316) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L1855) · [第 8 条 · 层级履行核对](条文补录4701.lean#L463) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L1874) · [第 10 条 · 义务](行为规范003.lean#L582) · [第 11 条 · 义务](行为规范003.lean#L586) · [第 12 条 · 可选组织及规划](条文补录3101.lean#L1132) · [第 13 条 · 条件义务](条文补录402.lean#L574) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L570) · [第 15 条 · 可选决策程序](条文补录3101.lean#L1146) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L1512) · [第 17 条 · 分工和明示地域核对](条文补录6801.lean#L400) · [第 18 条 · 义务](行为规范003.lean#L590) · [第 19 条 · 并列行动分别核对](条文补录6001.lean#L520) · [第 20 条 · 条件禁止](条文补录402.lean#L587) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L341) · [第 22 条 · 条件下的两项义务](条文补录602.lean#L443) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L1820) · [第 24 条 · 并列行为核对](条文补录2301.lean#L1062) · [第 25 条 · 单类引用要求核对](条文补录5201.lean#L942) · [第 26 条 · 义务](行为规范003.lean#L594) · [第 27 条 · 义务](行为规范003.lean#L598) · [第 28 条 · 并列行为核对](条文补录2301.lean#L1076) · [第 29 条 · 禁止行为](条文补录003.lean#L1023) · [第 30 条 · 条件禁止](条文补录402.lean#L600) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1235) · [第 32 条 · 明列依据与办理记录核对](条文补录7401.lean#L596) · [第 33 条 · 条件权利行使](条文补录901.lean#L1559) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L1292) · [第 35 条 · 报批后单项程序核对](条文补录4501.lean#L168) · [第 36 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L164) · [第 37 条 · 分项禁止](条文补录302.lean#L787) · [第 38 条 · 分项禁止](条文补录302.lean#L811) · [第 39 条 · 禁止行为](条文补录003.lean#L1046) · [第 40 条 · 义务](行为规范003.lean#L602) · [第 41 条 · 会同办理义务核对](条文补录4401.lean#L140) · [第 42 条 · 明列依据与办理记录核对](条文补录7401.lean#L611) · [第 43 条 · 同案两步履行核对](条文补录6001.lean#L535) · [第 44 条 · 事项与原文指定办理方](条文补录18801.lean#L130) · [第 45 条 · 对应履行行为与禁止行为](条文补录9501.lean#L96) · [第 46 条 · 义务](行为规范003.lean#L606) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L939) · [第 48 条 · 禁止](行为规范003.lean#L610) · [第 49 条 · 分句条件义务](条文补录602.lean#L456) · [第 50 条 · 义务](行为规范003.lean#L614) · [第 51 条 · 同案履行及禁止核对](条文补录6001.lean#L550) · [52](天津市水污染防治条例.lean#L11) · [第 53 条 · 明示禁止分句的触发与排除](条文补录30201.lean#L124) · [第 54 条 · 义务](行为规范003.lean#L618) · [第 55 条 · 应为事项正反记录核对](条文补录9701.lean#L1532) · [第 56 条 · 义务](行为规范003.lean#L622) · [第 57 条 · 义务](行为规范003.lean#L626) · [58](天津市水污染防治条例.lean#L28) · [59](天津市水污染防治条例.lean#L42) · [第 60 条 · 并列两项任务](条文补录1102.lean#L156) · [第 61 条 · 条件义务](条文补录402.lean#L613) · [第 62 条 · 义务](行为规范003.lean#L630) · [第 63 条 · 依指定依据办理](条文补录1202.lean#L13) · [第 64 条 · 立即办理](条文补录1202.lean#L26) · [第 65 条 · 制度建设动作核对](条文补录7201.lean#L626) · [第 66 条 · 制度建设动作核对](条文补录7201.lean#L641) · [第 67 条 · 制度建设动作核对](条文补录7201.lean#L656) · [第 68 条 · 制度建设动作核对](条文补录7201.lean#L671) · [第 69 条 · 地方治理明确措施的记录](条文补录21101.lean#L563) · [第 70 条 · 罚款区间](条文补录003.lean#L1061) · [第 71 条 · 罚款区间](条文补录003.lean#L1075) · [第 72 条 · 同版引条前件](条文补录10201.lean#L102) · [第 73 条 · 同版引条前件](条文补录10201.lean#L120) · [第 74 条 · 任一情形](条文补录003.lean#L1088) · [第 75 条 · 罚款区间](条文补录003.lean#L1103) · [第 76 条 · 罚款区间](条文补录003.lean#L1119) · [第 77 条 · 罚款区间](条文补录003.lean#L1132) · [第 78 条 · 罚款区间](条文补录003.lean#L1146) · [第 79 条 · 罚款区间](条文补录003.lean#L1163) · [第 80 条 · 罚款区间](条文补录003.lean#L1178) · [第 81 条 · 罚款区间](条文补录003.lean#L1191) · [第 82 条 · 罚款区间](条文补录003.lean#L1204) · [第 83 条 · 罚款区间](条文补录003.lean#L1217) · [第 84 条 · 罚款区间](条文补录003.lean#L1237) · [第 85 条 · 同版引条前件](条文补录10201.lean#L138) · [第 86 条 · 罚款区间](条文补录003.lean#L1250) · [第 87 条 · 罚款区间](条文补录003.lean#L1263) · [第 88 条 · 同版引条前件](条文补录10201.lean#L156) · [第 89 条 · 罚款区间](条文补录003.lean#L1276) · [第 90 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L371) · [第 91 条 · 任一情形](条文补录003.lean#L1290) · [第 92 条 · 期限余量](数值规则.lean#L1194) · [第 93 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L590) · [第 94 条 · 追责前提及认定核对](条文补录13701.lean#L551) · [第 95 条 · 任一情形](条文补录003.lean#L1307) · [第 96 条 · 义务](行为规范003.lean#L634) · [第 97 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L192) · [第 98 条 · 明示承办与办理环节](条文补录6501.lean#L586) · [第 99 条 · 施行日](条文补录14205.lean#L275) |
 | [天津市河道管理条例](原文/天津市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf27ba30401e) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1436) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L132) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L431) · [第 4 条 · 义务](行为规范003.lean#L744) · [第 5 条 · 职责分工事项](条文补录801.lean#L1346) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L602) · [第 7 条 · 并列主体义务核对](条文补录5401.lean#L39) · [第 8 条 · 条件义务](条文补录402.lean#L626) · [第 9 条 · 标准规范核对](条文补录1401.lean#L1118) · [第 10 条 · 根据实际情况办理](条文补录1801.lean#L597) · [第 11 条 · 条件下的两项义务](条文补录602.lean#L482) · [第 12 条 · 办理管理主体](条文补录2201.lean#L1117) · [第 13 条 · 同案两步履行核对](条文补录6001.lean#L565) · [第 14 条 · 制定编制主体](条文补录2201.lean#L1130) · [第 15 条 · 按项核对办理规定](条文补录9301.lean#L573) · [16](天津市河道管理条例.lean#L11) · [第 17 条 · 禁止行为](条文补录003.lean#L1337) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L674) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L590) · [第 20 条 · 特定区域内外与界线核定](条文补录31601.lean#L26) · [第 21 条 · 会同办理](条文补录1202.lean#L39) · [第 22 条 · 办理管理主体](条文补录2201.lean#L1143) · [第 23 条 · 同案履行及禁止核对](条文补录6001.lean#L580) · [第 24 条 · 分句条件义务](条文补录602.lean#L495) · [第 25 条 · 条件义务](条文补录402.lean#L639) · [第 26 条 · 义务](行为规范003.lean#L748) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L618) · [第 28 条 · 条件义务](条文补录402.lean#L652) · [第 29 条 · 义务](行为规范003.lean#L752) · [第 30 条 · 条件义务](条文补录402.lean#L665) · [第 31 条 · 阶段义务](条文补录501.lean#L1081) · [第 32 条 · 条件义务](条文补录402.lean#L678) · [第 33 条 · 条件义务](条文补录402.lean#L691) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L1324) · [第 35 条 · 按引导语核对前两项的归属](条文补录16301.lean#L521) · [第 36 条 · 条件下的两项义务](条文补录602.lean#L508) · [第 37 条 · 罚款区间](条文补录003.lean#L1360) · [第 38 条 · 罚款区间](条文补录003.lean#L1376) · [第 39 条 · 罚款区间](条文补录003.lean#L1393) · [第 40 条 · 任一情形](条文补录003.lean#L1406) · [第 41 条 · 罚款区间](条文补录003.lean#L1422) · [第 42 条 · 罚款区间](条文补录003.lean#L1440) · [第 43 条 · 罚款区间](条文补录003.lean#L1453) · [第 44 条 · 罚款区间](条文补录003.lean#L1466) · [第 45 条 · 罚款区间](条文补录003.lean#L1480) · [第 46 条 · 罚款区间](条文补录003.lean#L1493) · [第 47 条 · 罚款区间](数值规则.lean#L1207) · [第 48 条 · 罚款区间](条文补录003.lean#L1506) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L1703) · [第 50 条 · 另有规定转致核对](条文补录3301.lean#L250) · [第 51 条 · 施行日](条文补录14205.lean#L289) |
 | [天津市沿海边防治安管理条例](原文/天津市沿海边防治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c484fd055c) | 32 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L137) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L123) · [第 3 条 · 义务](行为规范003.lean#L759) · [第 4 条 · 义务](行为规范003.lean#L763) · [第 5 条 · 分项义务](条文补录302.lean#L831) · [第 6 条 · 义务](行为规范003.lean#L767) · [第 7 条 · 首项明确行为的履行义务](条文补录18401.lean#L249) · [第 8 条 · 前件合读与履行义务](条文补录15302.lean#L389) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L607) · [第 10 条 · 任一情形](条文补录003.lean#L1521) · [第 11 条 · 日数余量](条文补录003.lean#L1539) · [第 12 条 · 前件合读与履行义务](条文补录15302.lean#L407) · [第 13 条 · 期限余量](数值规则.lean#L1220) · [第 14 条 · 条件义务](条文补录402.lean#L704) · [第 15 条 · 按引导语核对前两项义务](条文补录16301.lean#L538) · [16](天津市沿海边防治安管理条例.lean#L11) · [第 17 条 · 首项明确行为的履行义务](条文补录18401.lean#L266) · [第 18 条 · 如实提供](条文补录1202.lean#L52) · [第 19 条 · 同案履行及禁止核对](条文补录6001.lean#L595) · [第 20 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L45) · [第 21 条 · 立即办理](条文补录1202.lean#L65) · [第 22 条 · 罚款区间](条文补录003.lean#L1553) · [第 23 条 · 罚款区间](条文补录003.lean#L1570) · [第 24 条 · 罚款区间](条文补录003.lean#L1583) · [第 25 条 · 罚款区间](条文补录003.lean#L1596) · [第 26 条 · 罚款区间](条文补录003.lean#L1609) · [第 27 条 · 任一情形](条文补录003.lean#L1622) · [第 28 条 · 罚款区间](条文补录003.lean#L1639) · [第 29 条 · 法律行政法规转致](条文补录1001.lean#L1716) · [第 30 条 · 明示选择分句的行使与保留](条文补录30201.lean#L147) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L1729) · [第 32 条 · 施行日](条文补录14401.lean#L135) |
 | [天津市法律援助若干规定](原文/天津市法律援助若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c01927a6fbd835392) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1451) · [第 2 条 · 地域和事项](条文补录302.lean#L853) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L446) · [第 4 条 · 义务](行为规范003.lean#L774) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L1366) · [第 6 条 · 义务](行为规范003.lean#L778) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L1338) · [第 8 条 · 义务](行为规范003.lean#L782) · [第 9 条 · 政策表述与事项](条文补录1902.lean#L601) · [第 10 条 · 义务](行为规范003.lean#L786) · [11](天津市法律援助若干规定.lean#L11) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L626) · [第 13 条 · 逐项权限核对](条文补录4301.lean#L204) · [第 14 条 · 可选办理方式](条文补录3101.lean#L1174) · [第 15 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L402) · [第 16 条 · 前件合读与履行义务](条文补录15302.lean#L425) · [第 17 条 · 清单义务适用](条文补录2001.lean#L265) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L624) · [第 19 条 · 任一情形](条文补录003.lean#L1652) · [第 20 条 · 条件与规范方向核对](条文补录7001.lean#L356) · [第 21 条 · 会同分工核对](条文补录4401.lean#L156) · [第 22 条 · 办理管理主体](条文补录2201.lean#L1156) · [第 23 条 · 日数余量](条文补录003.lean#L1671) · [第 24 条 · 可选行为记录](条文补录14817.lean#L12) · [第 25 条 · 按引导语核对前两项的归属](条文补录16301.lean#L555) · [第 26 条 · 条件禁止](条文补录402.lean#L717) · [第 27 条 · 单独分句中的履行义务](条文补录16401.lean#L497) · [第 28 条 · 条件义务](条文补录402.lean#L730) · [第 29 条 · 条件义务](条文补录402.lean#L743) · [第 30 条 · 期限余量](数值规则.lean#L1233) · [第 31 条 · 义务](行为规范003.lean#L790) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L641) · [第 33 条 · 周期办理](条文补录1202.lean#L78) · [第 34 条 · 义务](行为规范003.lean#L794) · [第 35 条 · 条件义务](条文补录402.lean#L756) · [第 36 条 · 可选行为记录](条文补录9901.lean#L582) · [第 37 条 · 权利行使正反记录核对](条文补录9701.lean#L1592) · [第 38 条 · 列举情形择一核对](条文补录4201.lean#L347) · [第 39 条 · 罚款上限](条文补录101.lean#L1399) · [第 40 条 · 另有规定援引核对](条文补录8001.lean#L371) · [第 41 条 · 文内指定范围与参照适用](条文补录21301.lean#L11) · [第 42 条 · 施行日](条文补录003.lean#L1686) |
@@ -9465,28 +11999,34 @@ example : mayAssignMunicipalPower true false true = false := by decide
 | [天津市测绘条例](原文/天津市测绘条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a7ceda650e27) | 41 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L65) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L600) · [第 3 条 · 加强工作](条文补录1701.lean#L1117) · [第 4 条 · 直接负责事项](条文补录801.lean#L1361) · [第 5 条 · 政策表述与事项](条文补录1902.lean#L629) · [第 6 条 · 并列四项任务](条文补录1102.lean#L182) · [第 7 条 · 各级职责](条文补录701.lean#L1379) · [第 8 条 · 条件义务](条文补录402.lean#L795) · [第 9 条 · 会同办理义务核对](条文补录4401.lean#L172) · [第 10 条 · 条件义务](条文补录402.lean#L808) · [第 11 条 · 前件合读与履行义务](条文补录15302.lean#L443) · [第 12 条 · 乡镇和街道职责](条文补录701.lean#L1392) · [第 13 条 · 报批后单项程序核对](条文补录4501.lean#L181) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L658) · [第 15 条 · 数量上限](条文补录101.lean#L1410) · [第 16 条 · 报批后单项程序核对](条文补录4501.lean#L194) · [第 17 条 · 标准规范核对](条文补录1401.lean#L1131) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L1364) · [第 19 条 · 并列行为核对](条文补录2301.lean#L1090) · [第 20 条 · 依指定依据办理](条文补录1202.lean#L104) · [第 21 条 · 阶段义务](条文补录501.lean#L1107) · [第 22 条 · 条件义务](条文补录402.lean#L821) · [第 23 条 · 分句条件义务](条文补录602.lean#L521) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L978) · [第 25 条 · 明确要求的前件与履行记录](条文补录17201.lean#L175) · [第 26 条 · 普遍禁止](条文补录701.lean#L1405) · [第 27 条 · 行动合法性核对](条文补录2501.lean#L923) · [第 28 条 · 政策表述与事项](条文补录1902.lean#L643) · [第 29 条 · 条件义务](条文补录402.lean#L834) · [第 30 条 · 规定要求核对](条文补录1401.lean#L1144) · [第 31 条 · 依指定依据办理](条文补录1202.lean#L117) · [32](天津市测绘条例.lean#L11) · [第 33 条 · 单类引用要求核对](条文补录5201.lean#L957) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L650) · [第 35 条 · 适用语境与履行义务](条文补录13801.lean#L691) · [第 36 条 · 加强工作](条文补录1701.lean#L1130) · [第 37 条 · 会同办理义务核对](条文补录4401.lean#L188) · [第 38 条 · 对字限定与同案行为核对](条文补录8101.lean#L476) · [第 39 条 · 及时办理](条文补录1202.lean#L130) · [第 40 条 · 另有规定援引核对](条文补录8001.lean#L386) · [第 41 条 · 施行日](条文补录14205.lean#L317) |
 | [天津市消防条例](原文/天津市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c793497017c7c7d9e8f0369) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1511) · [第 2 条 · 明示工作方针与协调关系](条文补录25101.lean#L12) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1377) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L1431) · [5](天津市消防条例.lean#L11) · [第 6 条 · 明示主体的整句履行义务](条文补录14901.lean#L181) · [第 7 条 · 义务](行为规范003.lean#L835) · [第 8 条 · 依指定依据办理](条文补录1202.lean#L195) · [第 9 条 · 阶段义务](条文补录501.lean#L1133) · [第 10 条 · 制定编制主体](条文补录2201.lean#L1169) · [第 11 条 · 义务](行为规范003.lean#L839) · [第 12 条 · 数量下限](条文补录101.lean#L1448) · [第 13 条 · 分项义务](条文补录302.lean#L886) · [第 14 条 · 义务](行为规范003.lean#L843) · [第 15 条 · 分项义务](条文补录302.lean#L907) · [第 16 条 · 分句条件义务](条文补录602.lean#L560) · [第 17 条 · 义务](行为规范003.lean#L847) · [第 18 条 · 义务](行为规范003.lean#L851) · [第 19 条 · 分句条件义务](条文补录602.lean#L573) · [第 20 条 · 前件合读与履行义务](条文补录15302.lean#L497) · [第 21 条 · 义务](行为规范003.lean#L855) · [第 22 条 · 依指定依据办理](条文补录1202.lean#L208) · [第 23 条 · 禁令和禁令分句分别核对](条文补录14828.lean#L12) · [第 24 条 · 明示主体的整句履行义务](条文补录14901.lean#L198) · [第 25 条 · 前件合读与履行义务](条文补录15302.lean#L515) · [第 26 条 · 义务](行为规范003.lean#L859) · [第 27 条 · 前件合读与履行义务](条文补录15302.lean#L533) · [第 28 条 · 前件合读与禁止行为](条文补录15302.lean#L551) · [第 29 条 · 条件义务](条文补录402.lean#L925) · [30](天津市消防条例.lean#L26) · [第 31 条 · 义务](行为规范003.lean#L863) · [第 32 条 · 乡镇和街道职责](条文补录701.lean#L1444) · [第 33 条 · 并列四项任务](条文补录1102.lean#L195) · [第 34 条 · 政策表述与事项](条文补录1902.lean#L657) · [第 35 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1228) · [第 36 条 · 义务](行为规范003.lean#L867) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L688) · [第 38 条 · 办理管理主体](条文补录2201.lean#L1182) · [第 39 条 · 前件合读与履行义务](条文补录15302.lean#L569) · [第 40 条 · 义务](行为规范003.lean#L871) · [第 41 条 · 条件义务](条文补录402.lean#L938) · [第 42 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L193) · [第 43 条 · 周期办理](条文补录1202.lean#L221) · [第 44 条 · 立即办理](条文补录1202.lean#L234) · [第 45 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1247) · [第 46 条 · 及时办理](条文补录1202.lean#L247) · [第 47 条 · 义务](行为规范003.lean#L875) · [第 48 条 · 建立与健全事项](条文补录1601.lean#L1390) · [49](天津市消防条例.lean#L43) · [第 50 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1266) · [第 51 条 · 义务](行为规范003.lean#L879) · [第 52 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L407) · [第 53 条 · 限期指令核对](条文补录2601.lean#L348) · [54](天津市消防条例.lean#L57) · [第 55 条 · 罚款区间](条文补录003.lean#L1896) · [第 56 条 · 罚款区间](条文补录003.lean#L1909) · [第 57 条 · 罚款区间](数值规则.lean#L1274) · [58](天津市消防条例.lean#L71) · [第 59 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L425) · [第 60 条 · 施行日](条文补录003.lean#L1922) |
 | [天津市渔业管理条例](原文/天津市渔业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf5556064b45) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1526) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L642) · [第 3 条 · 直接负责事项](条文补录801.lean#L1391) · [第 4 条 · 明示途径核对](条文补录2701.lean#L675) · [第 5 条 · 义务](行为规范003.lean#L886) · [第 6 条 · 工作日数余量](条文补录003.lean#L1935) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L1300) · [第 8 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L11) · [9](天津市渔业管理条例.lean#L11) · [第 10 条 · 鼓励与支持事项](条文补录1501.lean#L1902) · [第 11 条 · 期限余量](数值规则.lean#L1287) · [第 12 条 · 前件合读与履行义务](条文补录15302.lean#L587) · [第 13 条 · 向特定机关报告或申请](条文补录29201.lean#L80) · [第 14 条 · 义务](行为规范003.lean#L890) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L1612) · [第 16 条 · 向字限定与同案行为核对](条文补录8101.lean#L491) · [第 17 条 · 决定审批主体](条文补录2201.lean#L1195) · [第 18 条 · 办理管理主体](条文补录2201.lean#L1208) · [第 19 条 · 并列原则核对](条文补录1401.lean#L1183) · [第 20 条 · 条件禁止](条文补录402.lean#L951) · [第 21 条 · 前件合读与履行义务](条文补录15302.lean#L605) · [第 22 条 · 制度运行与推行核对](条文补录7201.lean#L731) · [第 23 条 · 登记备案要求](条文补录2401.lean#L440) · [第 24 条 · 逐项履行和适用性核对](条文补录7901.lean#L141) · [第 25 条 · 事前手续条件分支](条文补录3501.lean#L97) · [第 26 条 · 义务](行为规范003.lean#L894) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L1313) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L1020) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L1034) · [第 30 条 · 义务](行为规范003.lean#L898) · [第 31 条 · 单独分句中的禁止行为](条文补录16401.lean#L515) · [第 32 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L113) · [第 33 条 · 义务](行为规范003.lean#L902) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1326) · [第 35 条 · 依指定依据办理](条文补录1202.lean#L260) · [第 36 条 · 罚款上限](条文补录101.lean#L1467) · [第 37 条 · 罚款上限](条文补录101.lean#L1478) · [第 38 条 · 罚款区间](条文补录003.lean#L1951) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1781) · [第 40 条 · 罚款上限](条文补录101.lean#L1489) · [41](天津市渔业管理条例.lean#L25) · [42](天津市渔业管理条例.lean#L39) · [第 43 条 · 罚款上限](条文补录101.lean#L1500) · [第 44 条 · 罚款区间](条文补录003.lean#L1964) · [第 45 条 · 罚款区间](条文补录003.lean#L1977) · [第 46 条 · 罚款区间](条文补录003.lean#L1990) · [第 47 条 · 罚款区间](条文补录003.lean#L2003) · [第 48 条 · 地方条文所列复数依据的逐项核对](条文补录29501.lean#L30) · [第 49 条 · 所引规范类别与依据范围](条文补录31701.lean#L54) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1794) · [51](天津市渔业管理条例.lean#L53) · [第 52 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L156) · [第 53 条 · 施行日](条文补录14205.lean#L359) |
+| [天津市湿地保护条例](原文/天津市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661ed1ae3880) | 50 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L83) · [第 2 条 · 数量上限](条文补录101.lean#L1511) · [第 3 条 · 前件合读与履行义务](条文补录15302.lean#L623) · [第 4 条 · 义务](行为规范003.lean#L909) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L415) · [第 6 条 · 义务](行为规范003.lean#L913) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1916) · [第 8 条 · 并列主体义务核对](条文补录5401.lean#L53) · [第 9 条 · 分句明示机构与承办事项](条文补录16201.lean#L136) · [第 10 条 · 义务](行为规范003.lean#L917) · [第 11 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L943) · [第 12 条 · 登记备案要求](条文补录2401.lean#L453) · [第 13 条 · 首项核对列明范围](条文补录17501.lean#L201) · [第 14 条 · 义务](行为规范003.lean#L921) · [第 15 条 · 义务](行为规范003.lean#L925) · [第 16 条 · 制度建设动作核对](条文补录7201.lean#L746) · [第 17 条 · 分句前提与独立义务核查](条文补录19701.lean#L28) · [第 18 条 · 分句条件义务](条文补录602.lean#L586) · [第 19 条 · 数量上限](条文补录101.lean#L1524) · [第 20 条 · 完整前件与排除分支](条文补录14807.lean#L11) · [第 21 条 · 义务](行为规范003.lean#L929) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1285) · [第 23 条 · 所据情况和办理记录](条文补录10901.lean#L471) · [第 24 条 · 可选组织及规划](条文补录3101.lean#L1202) · [第 25 条 · 义务](行为规范003.lean#L933) · [第 26 条 · 单独分句中的履行义务](条文补录16401.lean#L533) · [第 27 条 · 各级职责](条文补录701.lean#L1457) · [第 28 条 · 禁止行为](条文补录003.lean#L2016) · [第 29 条 · 义务](行为规范003.lean#L937) · [第 30 条 · 义务](行为规范003.lean#L941) · [第 31 条 · 义务](行为规范003.lean#L945) · [第 32 条 · 义务](行为规范003.lean#L949) · [第 33 条 · 行动与明示依据核对](条文补录2501.lean#L949) · [第 34 条 · 鼓励事项](条文补录1501.lean#L1930) · [第 35 条 · 义务](行为规范003.lean#L953) · [第 36 条 · 办理程度核对](条文补录2501.lean#L962) · [第 37 条 · 编制文件](条文补录1601.lean#L1403) · [第 38 条 · 阶段义务](条文补录501.lean#L1146) · [第 39 条 · 阶段义务](条文补录501.lean#L1159) · [第 40 条 · 条件与规范方向核对](条文补录7001.lean#L386) · [第 41 条 · 同一义务下的连续要求记录](条文补录13301.lean#L79) · [第 42 条 · 义务](行为规范003.lean#L957) · [第 43 条 · 会同职责核对](条文补录2801.lean#L1040) · [44](天津市湿地保护条例.lean#L11) · [第 45 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 46 条 · 罚款区间](数值规则.lean#L1306) · [第 47 条 · 罚款区间](条文补录003.lean#L2034) · [第 48 条 · 同版引条前件](条文补录10201.lean#L192) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L1807) · [第 50 条 · 施行日](条文补录003.lean#L2047) |
 | [天津市爱国卫生工作条例](原文/天津市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf7c76925275) | 45 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L101) · [第 2 条 · 依规办理核对](条文补录3801.lean#L656) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L605) · [第 4 条 · 各级职责](条文补录701.lean#L1470) · [第 5 条 · 分项义务](条文补录302.lean#L955) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L975) · [第 7 条 · 义务](行为规范003.lean#L1023) · [第 8 条 · 并列两项任务](条文补录1102.lean#L221) · [第 9 条 · 分项义务](条文补录302.lean#L978) · [第 10 条 · 列举的两种以上主体身份](条文补录31801.lean#L23) · [第 11 条 · 义务](行为规范003.lean#L1027) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L1436) · [第 13 条 · 义务](行为规范003.lean#L1031) · [第 14 条 · 义务](行为规范003.lean#L1035) · [第 15 条 · 前件合读与履行义务](条文补录15302.lean#L659) · [第 16 条 · 前件合读与履行义务](条文补录15302.lean#L677) · [第 17 条 · 条件许可行为](条文补录901.lean#L1598) · [18](天津市爱国卫生工作条例.lean#L11) · [第 19 条 · 阶段义务](条文补录501.lean#L1185) · [第 20 条 · 首项明确行为的履行义务](条文补录18401.lean#L300) · [第 21 条 · 前件合读与履行义务](条文补录15302.lean#L695) · [第 22 条 · 同一办理主体的机构身份与禁止事项记录](条文补录17601.lean#L46) · [第 23 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L181) · [第 24 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L170) · [第 25 条 · 义务](行为规范003.lean#L1039) · [第 26 条 · 周期办理](条文补录1202.lean#L299) · [第 27 条 · 义务](行为规范003.lean#L1043) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L1452) · [第 29 条 · 履行时间限定核对](条文补录6201.lean#L90) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L1003) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L1019) · [第 32 条 · 首项明确行为的履行义务](条文补录18401.lean#L317) · [第 33 条 · 分句条件义务](条文补录602.lean#L664) · [第 34 条 · 制度运行与推行核对](条文补录7201.lean#L761) · [第 35 条 · 及时办理](条文补录1202.lean#L312) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L1035) · [第 37 条 · 分项义务](条文补录302.lean#L999) · [第 38 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L252) · [第 39 条 · 明列经办方与办理记录](条文补录12401.lean#L162) · [第 40 条 · 罚款区间](数值规则.lean#L1333) · [第 41 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L443) · [第 42 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L419) · [第 43 条 · 刑事责任分支](条文补录1002.lean#L26) · [第 44 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L174) · [第 45 条 · 施行日](条文补录14205.lean#L387) |
 | [天津市物业管理条例](原文/天津市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8eb6da6420dc) | 75 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1556) · [第 2 条 · 地域和事项](条文补录302.lean#L1018) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L191) · [第 4 条 · 并列原则核对](条文补录1401.lean#L1235) · [第 5 条 · 前件合读与履行义务](条文补录15302.lean#L713) · [第 6 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L27) · [第 7 条 · 明确事项核对](条文补录3001.lean#L272) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L641) · [第 9 条 · 地方治理明确措施的记录](条文补录21101.lean#L639) · [第 10 条 · 政策表述与事项](条文补录1902.lean#L685) · [第 11 条 · 逐项权利核对](条文补录4301.lean#L220) · [第 12 条 · 分项义务](条文补录302.lean#L1034) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L1339) · [第 14 条 · 任一情形](条文补录003.lean#L2281) · [第 15 条 · 列举事项的分项归属](条文补录12801.lean#L199) · [第 16 条 · 数量下限](条文补录101.lean#L1548) · [第 17 条 · 条件义务](条文补录402.lean#L1016) · [第 18 条 · 分项义务](条文补录302.lean#L1056) · [第 19 条 · 按项核对审议与决定事项](条文补录9301.lean#L607) · [第 20 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L878) · [22](天津市物业管理条例.lean#L11) · [第 23 条 · 主体许可行为](条文补录901.lean#L1611) · [第 24 条 · 公示公开要求](条文补录2401.lean#L466) · [第 25 条 · 分项义务](条文补录302.lean#L1079) · [第 26 条 · 日数余量](条文补录003.lean#L2296) · [第 27 条 · 日数余量](条文补录003.lean#L2320) · [第 28 条 · 比例下限](条文补录101.lean#L1561) · [第 29 条 · 列举情形之一](条文补录302.lean#L1102) · [第 30 条 · 日数余量](条文补录003.lean#L2338) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1352) · [第 32 条 · 机构身份与可选事项记录](条文补录13401.lean#L100) · [第 33 条 · 工作措施与目标分列核对](条文补录14820.lean#L69) · [第 34 条 · 义务](行为规范003.lean#L1050) · [第 35 条 · 监督主体与受监督对象](条文补录23201.lean#L8) · [第 36 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L84) · [第 37 条 · 义务](行为规范003.lean#L1054) · [第 38 条 · 同版术语与属类核对](条文补录10801.lean#L29) · [第 39 条 · 条件下的两项义务](条文补录602.lean#L677) · [第 40 条 · 明示途径核对](条文补录2701.lean#L701) · [第 41 条 · 条件下的两项义务](条文补录602.lean#L690) · [第 42 条 · 日数余量](条文补录003.lean#L2352) · [第 43 条 · 普遍禁止](条文补录701.lean#L1483) · [第 44 条 · 期限余量](数值规则.lean#L1351) · [第 45 条 · 对字限定与同案行为核对](条文补录8101.lean#L506) · [第 46 条 · 阶段义务](条文补录501.lean#L1198) · [第 47 条 · 规定要求核对](条文补录1401.lean#L1248) · [第 48 条 · 并列依据核对](条文补录2301.lean#L1146) · [第 49 条 · 可选程序对象核对](条文补录14824.lean#L12) · [第 50 条 · 并列行为核对](条文补录2301.lean#L1160) · [第 51 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1468) · [第 52 条 · 条件下的两项义务](条文补录602.lean#L703) · [第 53 条 · 行动与明示依据核对](条文补录2501.lean#L988) · [第 54 条 · 制定编制主体](条文补录2201.lean#L1221) · [第 55 条 · 日数余量](条文补录003.lean#L2367) · [第 56 条 · 清单义务适用](条文补录2001.lean#L279) · [第 57 条 · 义务](行为规范003.lean#L1058) · [第 58 条 · 提前量](条文补录101.lean#L1574) · [第 59 条 · 日数余量](条文补录003.lean#L2391) · [第 60 条 · 办理管理主体](条文补录2201.lean#L1234) · [第 61 条 · 阶段义务](条文补录501.lean#L1211) · [第 62 条 · 可选行为及其限定核对](条文补录7601.lean#L1484) · [63](天津市物业管理条例.lean#L26) · [第 64 条 · 办理管理主体](条文补录2201.lean#L1247) · [第 65 条 · 直接禁止行为](条文补录1301.lean#L1365) · [第 66 条 · 条件许可行为](条文补录901.lean#L1624) · [第 67 条 · 阶段义务](条文补录501.lean#L1224) · [第 68 条 · 罚款区间](条文补录003.lean#L2410) · [第 69 条 · 限期指令核对](条文补录2601.lean#L362) · [第 70 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L461) · [第 71 条 · 条件许可行为](条文补录901.lean#L1637) · [第 72 条 · 刑事责任分支](条文补录1002.lean#L39) · [第 73 条 · 制定编制主体](条文补录2201.lean#L1260) · [第 74 条 · 可选参照与事项核对](条文补录8501.lean#L333) · [第 75 条 · 施行日](条文补录14205.lean#L401) |
 | [天津市特种设备安全条例](原文/天津市特种设备安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166a9ef35ed07c9) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1571) · [第 2 条 · 地域和事项](条文补录302.lean#L1122) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L658) · [第 4 条 · 义务](行为规范003.lean#L1065) · [第 5 条 · 直接负责事项](条文补录801.lean#L1421) · [第 6 条 · 义务](行为规范003.lean#L1069) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1944) · [第 8 条 · 明示途径核对](条文补录2701.lean#L714) · [第 9 条 · 并列两项任务](条文补录1102.lean#L234) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L1002) · [第 11 条 · 标准规范核对](条文补录1401.lean#L1261) · [第 12 条 · 依指定依据办理](条文补录1202.lean#L325) · [第 13 条 · 立即办理](条文补录1202.lean#L338) · [第 14 条 · 鼓励事项](条文补录1501.lean#L1958) · [第 15 条 · 分项义务](条文补录302.lean#L1140) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L701) · [第 17 条 · 日数余量](条文补录003.lean#L2427) · [第 18 条 · 数量下限](条文补录101.lean#L1587) · [第 19 条 · 条件禁止](条文补录402.lean#L1029) · [第 20 条 · 条件禁止](条文补录402.lean#L1042) · [第 21 条 · 条件义务](条文补录402.lean#L1055) · [22](天津市特种设备安全条例.lean#L11) · [第 23 条 · 按项核对办理规定](条文补录9301.lean#L624) · [第 24 条 · 分项义务](条文补录302.lean#L1159) · [第 25 条 · 日数余量](条文补录003.lean#L2441) · [第 26 条 · 分句条件义务](条文补录602.lean#L716) · [第 27 条 · 完整引文语境下的行使权利](条文补录17801.lean#L389) · [第 28 条 · 分句条件义务](条文补录602.lean#L729) · [第 29 条 · 条件禁止](条文补录402.lean#L1068) · [第 30 条 · 义务](行为规范003.lean#L1073) · [第 31 条 · 义务](行为规范003.lean#L1077) · [第 32 条 · 对应履行行为与禁止行为](条文补录9501.lean#L117) · [第 33 条 · 日数余量](条文补录003.lean#L2455) · [第 34 条 · 条件下的两项义务](条文补录602.lean#L742) · [第 35 条 · 条件义务](条文补录402.lean#L1081) · [第 36 条 · 分项义务](条文补录302.lean#L1178) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L1500) · [第 38 条 · 义务](行为规范003.lean#L1081) · [第 39 条 · 条件义务](条文补录402.lean#L1094) · [第 40 条 · 分句条件义务](条文补录602.lean#L755) · [第 41 条 · 明示禁止分句的触发与排除](条文补录30201.lean#L193) · [第 42 条 · 逐项履行和适用性核对](条文补录7901.lean#L174) · [第 43 条 · 期限余量](数值规则.lean#L1369) · [第 44 条 · 阶段义务](条文补录501.lean#L1237) · [第 45 条 · 工作日数余量](条文补录003.lean#L2472) · [第 46 条 · 制定文件](条文补录1601.lean#L1429) · [第 47 条 · 分句条件义务](条文补录602.lean#L768) · [第 48 条 · 同案两步履行核对](条文补录6001.lean#L670) · [第 49 条 · 义务](行为规范003.lean#L1085) · [第 50 条 · 义务](行为规范003.lean#L1089) · [第 51 条 · 及时办理](条文补录1202.lean#L351) · [第 52 条 · 许可条件与完整事项](条文补录2101.lean#L714) · [第 53 条 · 条件下的两项义务](条文补录602.lean#L781) · [第 54 条 · 直接负责事项](条文补录801.lean#L1436) · [第 55 条 · 并列行为核对](条文补录2301.lean#L1174) · [第 56 条 · 条件授权分支核对](条文补录3701.lean#L1076) · [第 57 条 · 法律行政法规转致](条文补录1002.lean#L52) · [第 58 条 · 列举行为处分核对](条文补录3401.lean#L96) · [第 59 条 · 罚款区间](条文补录003.lean#L2488) · [第 60 条 · 罚款区间](条文补录003.lean#L2502) · [第 61 条 · 罚款区间](条文补录003.lean#L2515) · [第 62 条 · 罚款区间](条文补录003.lean#L2530) · [第 63 条 · 罚款区间](条文补录003.lean#L2543) · [第 64 条 · 责令事项及前提核对](条文补录13701.lean#L569) · [第 65 条 · 罚款区间](条文补录003.lean#L2556) · [第 66 条 · 罚款区间](条文补录003.lean#L2569) · [第 67 条 · 事项与原文指定办理方](条文补录18801.lean#L147) · [第 68 条 · 两类引用要求核对](条文补录5201.lean#L1017) · [第 69 条 · 施行日](条文补录14205.lean#L415) |
-| [天津市献血条例](原文/天津市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c730940808) | 40 | [1](天津市献血条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L670) · [第 3 条 · 办理程度核对](条文补录2501.lean#L1001) · [第 4 条 · 义务](行为规范003.lean#L1096) · [第 5 条 · 表彰适用对象核对](条文补录4801.lean#L267) · [第 6 条 · 奖励适用对象核对](条文补录4801.lean#L282) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L589) · [第 8 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L316) · [第 9 条 · 事项与原文指定办理方](条文补录18801.lean#L164) · [第 10 条 · 并列义务](条文补录402.lean#L1107) · [第 11 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L436) · [第 12 条 · 鼓励事项](条文补录1502.lean#L12) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L727) · [第 14 条 · 普遍禁止](条文补录701.lean#L1496) · [第 15 条 · 义务](行为规范003.lean#L1100) · [第 16 条 · 前件合读与禁止行为](条文补录15302.lean#L731) · [第 17 条 · 前件合读与履行义务](条文补录15302.lean#L749) · [第 18 条 · 前件合读与禁止行为](条文补录15302.lean#L767) · [第 19 条 · 明示义务与依据的逐项核对](条文补录29501.lean#L51) · [第 20 条 · 阶段义务](条文补录501.lean#L1250) · [第 21 条 · 禁止行为](条文补录004.lean#L14) · [第 22 条 · 制度运行与推行核对](条文补录7201.lean#L776) · [第 23 条 · 适用语境与选择办理](条文补录13801.lean#L742) · [第 24 条 · 同句分段核对禁止与禁止](条文补录13001.lean#L138) · [第 25 条 · 条件许可行为](条文补录901.lean#L1650) · [第 26 条 · 义务](行为规范003.lean#L1104) · [第 27 条 · 分项义务](条文补录302.lean#L1196) · [第 29 条 · 阶段义务](条文补录501.lean#L1263) · [第 30 条 · 义务](行为规范003.lean#L1108) · [第 31 条 · 罚款区间](条文补录004.lean#L33) · [第 32 条 · 罚款区间](条文补录004.lean#L49) · [第 33 条 · 罚款区间](数值规则.lean#L1382) · [34](天津市献血条例.lean#L25) · [35](天津市献血条例.lean#L39) · [第 36 条 · 条件许可行为](条文补录901.lean#L1663) · [第 37 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L210) · [38](天津市献血条例.lean#L63) · [第 39 条 · 适用语境与选择办理](条文补录13801.lean#L759) · [第 40 条 · 施行日](条文补录14205.lean#L429) |
+| [天津市献血条例](原文/天津市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c730940808) | 40 | [1](天津市献血条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L670) · [第 3 条 · 办理程度核对](条文补录2501.lean#L1001) · [第 4 条 · 义务](行为规范003.lean#L1096) · [第 5 条 · 表彰适用对象核对](条文补录4801.lean#L267) · [第 6 条 · 奖励适用对象核对](条文补录4801.lean#L282) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L589) · [第 8 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L316) · [第 9 条 · 事项与原文指定办理方](条文补录18801.lean#L164) · [第 10 条 · 并列义务](条文补录402.lean#L1107) · [第 11 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L436) · [第 12 条 · 鼓励事项](条文补录1502.lean#L12) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L727) · [第 14 条 · 普遍禁止](条文补录701.lean#L1496) · [第 15 条 · 义务](行为规范003.lean#L1100) · [第 16 条 · 前件合读与禁止行为](条文补录15302.lean#L731) · [第 17 条 · 前件合读与履行义务](条文补录15302.lean#L749) · [第 18 条 · 前件合读与禁止行为](条文补录15302.lean#L767) · [第 19 条 · 明示义务与依据的逐项核对](条文补录29501.lean#L51) · [第 20 条 · 阶段义务](条文补录501.lean#L1250) · [第 21 条 · 禁止行为](条文补录004.lean#L14) · [第 22 条 · 制度运行与推行核对](条文补录7201.lean#L776) · [第 23 条 · 适用语境与选择办理](条文补录13801.lean#L742) · [第 24 条 · 同句分段核对禁止与禁止](条文补录13001.lean#L138) · [第 25 条 · 条件许可行为](条文补录901.lean#L1650) · [第 26 条 · 义务](行为规范003.lean#L1104) · [第 27 条 · 分项义务](条文补录302.lean#L1196) · [28](天津市献血条例.lean#L87) · [第 29 条 · 阶段义务](条文补录501.lean#L1263) · [第 30 条 · 义务](行为规范003.lean#L1108) · [第 31 条 · 罚款区间](条文补录004.lean#L33) · [第 32 条 · 罚款区间](条文补录004.lean#L49) · [第 33 条 · 罚款区间](数值规则.lean#L1382) · [34](天津市献血条例.lean#L25) · [35](天津市献血条例.lean#L39) · [第 36 条 · 条件许可行为](条文补录901.lean#L1663) · [第 37 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L210) · [38](天津市献血条例.lean#L63) · [第 39 条 · 适用语境与选择办理](条文补录13801.lean#L759) · [第 40 条 · 施行日](条文补录14205.lean#L429) |
 | [天津市生态文明教育促进条例](原文/天津市生态文明教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda22f1ec5cf7) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1586) · [第 2 条 · 地域和事项](条文补录302.lean#L1219) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L232) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L896) · [第 5 条 · 办理程度核对](条文补录2501.lean#L1014) · [第 6 条 · 并列行为核对](条文补录2301.lean#L1188) · [第 7 条 · 直接负责事项](条文补录801.lean#L1451) · [第 8 条 · 分工和事项分别核对](条文补录6801.lean#L430) · [第 9 条 · 结合特定情况办理](条文补录1801.lean#L649) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L1442) · [11](天津市生态文明教育促进条例.lean#L11) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L1455) · [第 13 条 · 村居委员会职责](条文补录701.lean#L1509) · [第 14 条 · 结合特定情况办理](条文补录1801.lean#L662) · [第 15 条 · 两项措施逐项核对](条文补录10401.lean#L1931) · [第 16 条 · 政策表述与事项](条文补录1902.lean#L699) · [第 17 条 · 列明手段与对应事项核对](条文补录9001.lean#L146) · [第 18 条 · 政策表述与事项](条文补录1902.lean#L713) · [第 19 条 · 按引导语核对前两项的归属](条文补录16301.lean#L606) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L692) · [第 21 条 · 阶段义务](条文补录501.lean#L1276) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L1032) · [第 23 条 · 列明手段与对应事项核对](条文补录9001.lean#L161) · [第 24 条 · 地方治理明确措施的记录](条文补录21101.lean#L677) · [第 25 条 · 施行日](条文补录14205.lean#L446) |
+| [天津市生态环境保护条例](原文/天津市生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96888241901689e3c27340665) | 84 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1601) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L347) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L962) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L656) · [第 5 条 · 义务](行为规范004.lean#L12) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L1522) · [第 7 条 · 义务](行为规范004.lean#L16) · [第 8 条 · 两项措施逐项核对](条文补录10401.lean#L1950) · [第 9 条 · 义务](行为规范004.lean#L20) · [第 10 条 · 两项义务分句核对](条文补录4901.lean#L165) · [第 11 条 · 义务](行为规范004.lean#L24) · [第 12 条 · 义务](行为规范004.lean#L28) · [第 13 条 · 义务](行为规范004.lean#L32) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L1216) · [第 15 条 · 会同机构与办理环节](条文补录7501.lean#L101) · [第 16 条 · 对字限定与同案行为核对](条文补录8101.lean#L521) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1378) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L401) · [第 19 条 · 许可条件与依据](条文补录2101.lean#L740) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L1632) · [第 21 条 · 单类引用要求核对](条文补录5201.lean#L1047) · [第 22 条 · 依指定依据办理](条文补录1202.lean#L364) · [第 23 条 · 制度建设动作核对](条文补录7201.lean#L791) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L1468) · [第 25 条 · 逐年办理](条文补录1202.lean#L377) · [第 26 条 · 列举情形择一核对](条文补录4201.lean#L361) · [第 27 条 · 义务](行为规范004.lean#L36) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L1481) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L981) · [第 30 条 · 主体许可行为](条文补录901.lean#L1676) · [第 31 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1516) · [第 32 条 · 单类引用要求核对](条文补录5201.lean#L1062) · [第 33 条 · 协同原则与两端核对](条文补录7701.lean#L86) · [第 34 条 · 首项明确行为的履行义务](条文补录18401.lean#L334) · [第 35 条 · 单项禁止记录核对](条文补录10101.lean#L232) · [第 36 条 · 工作措施与目标分列核对](条文补录10401.lean#L1969) · [第 37 条 · 义务](行为规范004.lean#L40) · [第 38 条 · 义务](行为规范004.lean#L44) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L1532) · [第 40 条 · 义务](行为规范004.lean#L48) · [第 41 条 · 政策表述与事项](条文补录1902.lean#L727) · [第 42 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1304) · [第 43 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1323) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1342) · [第 45 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1361) · [第 46 条 · 地方治理明确措施的记录](条文补录21101.lean#L696) · [第 47 条 · 前件合读与履行义务](条文补录15302.lean#L785) · [第 48 条 · 义务](行为规范004.lean#L52) · [第 49 条 · 义务](行为规范004.lean#L56) · [第 50 条 · 依指定依据办理](条文补录1202.lean#L390) · [第 51 条 · 义务](行为规范004.lean#L60) · [第 52 条 · 前件合读与履行义务](条文补录15302.lean#L803) · [第 53 条 · 期限余量](数值规则.lean#L1395) · [第 54 条 · 义务](行为规范004.lean#L64) · [第 55 条 · 并列行为核对](条文补录2301.lean#L1202) · [第 56 条 · 同案履行及禁止核对](条文补录6001.lean#L685) · [第 57 条 · 依指定依据办理](条文补录1202.lean#L403) · [第 58 条 · 数量上限](条文补录101.lean#L1601) · [第 59 条 · 层级权限核对](条文补录4701.lean#L508) · [第 60 条 · 义务](行为规范004.lean#L68) · [第 61 条 · 立即办理](条文补录1202.lean#L416) · [第 62 条 · 鼓励与支持事项](条文补录1502.lean#L26) · [第 63 条 · 义务](行为规范004.lean#L72) · [第 64 条 · 义务](行为规范004.lean#L76) · [第 65 条 · 条件权利行使](条文补录901.lean#L1689) · [第 66 条 · 鼓励与支持事项](条文补录1502.lean#L40) · [第 67 条 · 制度建设动作核对](条文补录7201.lean#L806) · [第 68 条 · 义务](行为规范004.lean#L80) · [69](天津市生态环境保护条例.lean#L11) · [第 70 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L252) · [第 71 条 · 政策表述与事项](条文补录1902.lean#L741) · [第 72 条 · 处罚转致核对](条文补录3301.lean#L264) · [第 73 条 · 履职行为处分核对](条文补录3401.lean#L110) · [第 74 条 · 罚款区间](条文补录004.lean#L64) · [第 75 条 · 罚款区间](条文补录004.lean#L77) · [第 76 条 · 罚款区间](条文补录004.lean#L90) · [第 77 条 · 罚款区间](条文补录004.lean#L103) · [第 78 条 · 罚款区间](条文补录004.lean#L121) · [第 79 条 · 责令事项核对](条文补录2601.lean#L376) · [第 80 条 · 罚款区间](条文补录004.lean#L134) · [第 81 条 · 罚款区间](条文补录004.lean#L147) · [第 82 条 · 列举情形之一](条文补录302.lean#L1236) · [第 83 条 · 列举情形之一](条文补录302.lean#L1256) · [第 84 条 · 施行日](条文补录14205.lean#L460) |
 | [天津市畜牧条例](原文/天津市畜牧条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad6673e6cce) | 48 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L462) · [第 2 条 · 地域和事项](条文补录302.lean#L1413) · [3](天津市畜牧条例.lean#L11) · [第 4 条 · 义务](行为规范004.lean#L205) · [第 5 条 · 直接负责事项](条文补录801.lean#L1481) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1520) · [第 7 条 · 政策表述与事项](条文补录1902.lean#L783) · [第 8 条 · 期限余量](数值规则.lean#L1435) · [第 9 条 · 明确适用的标准或规范](条文补录25501.lean#L73) · [第 10 条 · 条件义务](条文补录402.lean#L1146) · [第 11 条 · 条件下的两项义务](条文补录602.lean#L820) · [第 12 条 · 许可条件与依据](条文补录2101.lean#L753) · [第 13 条 · 日数余量](条文补录004.lean#L317) · [第 14 条 · 分项义务](条文补录302.lean#L1431) · [第 15 条 · 按项核对明列禁止](条文补录9301.lean#L658) · [第 16 条 · 标准规范核对](条文补录1401.lean#L1274) · [第 17 条 · 阶段禁止](条文补录501.lean#L1289) · [18](天津市畜牧条例.lean#L25) · [第 19 条 · 依指定依据办理](条文补录1202.lean#L455) · [第 20 条 · 条件义务](条文补录402.lean#L1159) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L1417) · [第 22 条 · 义务](行为规范004.lean#L209) · [第 23 条 · 文书及材料核对](条文补录3001.lean#L285) · [第 24 条 · 鼓励事项](条文补录1502.lean#L68) · [第 25 条 · 条件禁止](条文补录402.lean#L1172) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1430) · [第 27 条 · 条件义务](条文补录402.lean#L1185) · [第 28 条 · 局部禁止事项与适用对象](条文补录21701.lean#L26) · [第 29 条 · 数量下限](条文补录101.lean#L1613) · [第 30 条 · 前件合读与履行义务](条文补录15302.lean#L839) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L682) · [第 32 条 · 义务](行为规范004.lean#L213) · [第 33 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L72) · [第 34 条 · 及时办理](条文补录1202.lean#L468) · [第 35 条 · 条件义务](条文补录402.lean#L1198) · [第 36 条 · 义务](行为规范004.lean#L217) · [第 37 条 · 前件合读与履行义务](条文补录15302.lean#L857) · [第 38 条 · 按引导语核对前两项的归属](条文补录16301.lean#L657) · [第 39 条 · 罚款区间](条文补录004.lean#L331) · [第 40 条 · 罚款区间](条文补录004.lean#L344) · [第 41 条 · 罚款区间](条文补录004.lean#L357) · [第 42 条 · 责令事项核对](条文补录2601.lean#L418) · [第 43 条 · 罚款上限](条文补录101.lean#L1625) · [第 44 条 · 罚款区间](条文补录004.lean#L370) · [第 45 条 · 倍数罚款](条文补录101.lean#L1636) · [第 46 条 · 刑事责任分支](条文补录1002.lean#L104) · [第 47 条 · 处理依据转引核对](条文补录13701.lean#L587) · [第 48 条 · 施行日](条文补录14205.lean#L502) |
 | [天津市矛盾纠纷多元化解条例](原文/天津市矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e8736db9645d6) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1646) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L147) · [第 3 条 · 方针原则的适用记录](条文补录21101.lean#L715) · [第 4 条 · 分项义务](条文补录302.lean#L1451) · [第 5 条 · 直接负责事项](条文补录801.lean#L1496) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1533) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L1548) · [第 8 条 · 地方程序中的时间与方式要求](条文补录31201.lean#L114) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L1053) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1380) · [第 11 条 · 明示主体的整句履行义务](条文补录14901.lean#L215) · [第 12 条 · 主体许可行为](条文补录901.lean#L1702) · [第 13 条 · 并列义务](条文补录402.lean#L1211) · [第 14 条 · 相邻行为分别核对可选行为与可选行为](条文补录17701.lean#L102) · [第 15 条 · 前件合读与履行义务](条文补录15302.lean#L875) · [第 16 条 · 周期办理](条文补录1202.lean#L481) · [第 17 条 · 周期办理](条文补录1202.lean#L494) · [第 18 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1399) · [第 19 条 · 前件合读与履行义务](条文补录15302.lean#L893) · [第 20 条 · 义务限定核对·原则要求](条文补录10001.lean#L327) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L1546) · [第 22 条 · 首项明确行为的履行义务](条文补录18401.lean#L368) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L1559) · [第 24 条 · 村居委员会职责](条文补录701.lean#L1561) · [第 25 条 · 适用语境与履行义务](条文补录13801.lean#L793) · [第 26 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 27 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1418) · [第 28 条 · 制度建设动作核对](条文补录7201.lean#L821) · [第 29 条 · 主体许可行为](条文补录901.lean#L1715) · [第 30 条 · 按项核对政策支持](条文补录9301.lean#L675) · [第 31 条 · 并列两项任务](条文补录1102.lean#L260) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L1572) · [第 33 条 · 前件合读与履行义务](条文补录15302.lean#L911) · [第 34 条 · 应为事项正反记录核对](条文补录9701.lean#L1652) · [第 35 条 · 条件义务](条文补录402.lean#L1224) · [第 36 条 · 条件许可行为](条文补录901.lean#L1728) · [第 37 条 · 遵照依据核对](条文补录2701.lean#L753) · [第 38 条 · 建立与健全事项](条文补录1601.lean#L1585) · [第 39 条 · 并列三项任务](条文补录1102.lean#L273) · [40](天津市矛盾纠纷多元化解条例.lean#L11) · [第 41 条 · 行动合法性核对](条文补录2501.lean#L1027) · [第 42 条 · 列明手段与对应事项核对](条文补录9001.lean#L191) · [第 43 条 · 政策表述与事项](条文补录1902.lean#L797) · [第 44 条 · 及时办理](条文补录1202.lean#L507) · [第 45 条 · 各级职责](条文补录701.lean#L1574) · [第 46 条 · 工作措施与目标分列核对](条文补录10401.lean#L2007) · [第 47 条 · 并列三项任务](条文补录1102.lean#L286) · [第 48 条 · 首项明确行为的履行义务](条文补录18401.lean#L385) · [第 49 条 · 按引导语核对前两项的归属](条文补录16301.lean#L674) · [第 50 条 · 刑事责任分支](条文补录1002.lean#L117) · [第 51 条 · 施行日](条文补录14205.lean#L516) |
+| [天津市石油天然气管道保护条例](原文/天津市石油天然气管道保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c84ba00df5) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1676) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L162) · [第 3 条 · 列明范围的单向归入](条文补录19401.lean#L144) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L491) · [第 5 条 · 义务](行为规范004.lean#L287) · [第 6 条 · 机构身份与职责记录](条文补录14816.lean#L46) · [第 7 条 · 首项明确行为的履行义务](条文补录18401.lean#L402) · [第 8 条 · 义务](行为规范004.lean#L291) · [第 9 条 · 禁止](行为规范004.lean#L295) · [第 10 条 · 义务](行为规范004.lean#L299) · [第 11 条 · 前件合读与履行义务](条文补录15302.lean#L929) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L1104) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L1118) · [第 14 条 · 义务](行为规范004.lean#L303) · [第 15 条 · 前件合读与履行义务](条文补录15302.lean#L947) · [第 16 条 · 义务](行为规范004.lean#L307) · [第 17 条 · 义务](行为规范004.lean#L311) · [第 18 条 · 周期办理](条文补录1202.lean#L520) · [第 19 条 · 禁止行为](条文补录004.lean#L456) · [第 20 条 · 单独分句中的禁止行为](条文补录16401.lean#L569) · [第 21 条 · 禁止行为](条文补录004.lean#L474) · [第 22 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L62) · [23](天津市石油天然气管道保护条例.lean#L11) · [24](天津市石油天然气管道保护条例.lean#L25) · [第 25 条 · 按引导语核对前两项的归属](条文补录16301.lean#L725) · [第 26 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L198) · [第 27 条 · 立即办理](条文补录1202.lean#L533) · [第 28 条 · 义务](行为规范004.lean#L315) · [第 29 条 · 义务与禁止](条文补录602.lean#L846) · [第 30 条 · 分句条件禁止](条文补录602.lean#L859) · [第 31 条 · 限定方式与履行义务](条文补录13801.lean#L810) · [第 32 条 · 条件下的两项义务](条文补录602.lean#L872) · [第 33 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L743) · [第 34 条 · 义务](行为规范004.lean#L319) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L2026) · [第 36 条 · 罚款区间](条文补录004.lean#L490) · [第 37 条 · 罚款区间](条文补录004.lean#L510) · [第 38 条 · 罚款区间](数值规则.lean#L1462) · [第 39 条 · 罚款区间](条文补录004.lean#L523) · [第 40 条 · 任一情形](条文补录004.lean#L541) · [第 41 条 · 明示责任条件和处理类别](条文补录32301.lean#L8) · [第 42 条 · 刑事责任分支](条文补录1002.lean#L169) · [第 43 条 · 施行日](条文补录14205.lean#L544) |
 | [天津市碳达峰碳中和促进条例](原文/天津市碳达峰碳中和促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fda23b4a7445c) | 82 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1706) · [第 2 条 · 地域和事项](条文补录302.lean#L1496) · [第 3 条 · 前件合读与履行义务](条文补录15302.lean#L965) · [第 4 条 · 逐年办理](条文补录1202.lean#L546) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L445) · [第 6 条 · 统筹职责核对](条文补录2801.lean#L1066) · [第 7 条 · 义务](行为规范004.lean#L345) · [第 8 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1000) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L1598) · [10](天津市碳达峰碳中和促进条例.lean#L11) · [第 11 条 · 义务](行为规范004.lean#L349) · [第 12 条 · 明示途径核对](条文补录2701.lean#L766) · [第 13 条 · 职责分工事项](条文补录801.lean#L1541) · [第 14 条 · 义务](行为规范004.lean#L353) · [第 15 条 · 条件许可行为](条文补录901.lean#L1741) · [第 16 条 · 义务](行为规范004.lean#L357) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1437) · [第 18 条 · 行动与明示依据核对](条文补录2501.lean#L1040) · [第 19 条 · 层级履行核对](条文补录4701.lean#L523) · [第 20 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L352) · [第 21 条 · 义务](行为规范004.lean#L361) · [第 22 条 · 义务](行为规范004.lean#L365) · [第 23 条 · 并列三项任务](条文补录1102.lean#L325) · [第 24 条 · 政策表述与事项](条文补录1902.lean#L881) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1456) · [第 26 条 · 并列四项任务](条文补录1102.lean#L338) · [第 27 条 · 义务](行为规范004.lean#L369) · [第 28 条 · 并列三项任务](条文补录1102.lean#L351) · [29](天津市碳达峰碳中和促进条例.lean#L25) · [第 30 条 · 政策表述与事项](条文补录1902.lean#L895) · [第 31 条 · 分句条件义务](条文补录602.lean#L885) · [32](天津市碳达峰碳中和促进条例.lean#L39) · [第 33 条 · 义务](行为规范004.lean#L373) · [第 34 条 · 工作措施与目标分列核对](条文补录10401.lean#L2045) · [第 35 条 · 政策表述与事项](条文补录1902.lean#L909) · [第 36 条 · 鼓励事项](条文补录1502.lean#L96) · [第 37 条 · 工作措施与目标分列核对](条文补录10401.lean#L2064) · [第 38 条 · 正向行为及其限定核对](条文补录7601.lean#L1580) · [第 39 条 · 单项政策用词核对](条文补录6401.lean#L257) · [第 40 条 · 办理程度核对](条文补录2501.lean#L1053) · [第 41 条 · 依明示要求办理](条文补录1801.lean#L701) · [第 42 条 · 义务](行为规范004.lean#L377) · [第 43 条 · 鼓励事项](条文补录1502.lean#L110) · [第 44 条 · 对应履行行为与禁止行为](条文补录9501.lean#L138) · [第 45 条 · 直接禁止行为](条文补录1301.lean#L1456) · [第 46 条 · 推动职责核对](条文补录2801.lean#L1079) · [第 47 条 · 按明文援引核对办理](条文补录9401.lean#L487) · [第 48 条 · 鼓励事项](条文补录1502.lean#L124) · [第 49 条 · 分句条件义务](条文补录602.lean#L898) · [第 50 条 · 义务](行为规范004.lean#L381) · [第 51 条 · 单类引用要求核对](条文补录5201.lean#L1107) · [第 52 条 · 政策表述与事项](条文补录1902.lean#L923) · [第 53 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1475) · [第 54 条 · 两项禁止](条文补录602.lean#L911) · [第 55 条 · 周期办理](条文补录1202.lean#L559) · [第 56 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1494) · [第 57 条 · 工作措施与目标分列核对](条文补录10401.lean#L2083) · [第 58 条 · 政策表述与事项](条文补录1902.lean#L937) · [第 59 条 · 义务](行为规范004.lean#L385) · [第 60 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1019) · [第 61 条 · 政策表述与事项](条文补录1902.lean#L951) · [第 62 条 · 支持事项](条文补录1502.lean#L138) · [第 63 条 · 工作措施与目标分列核对](条文补录10401.lean#L2102) · [第 64 条 · 会同机构与办理环节](条文补录7501.lean#L131) · [第 65 条 · 工作措施与目标分列核对](条文补录10401.lean#L2121) · [第 66 条 · 义务](行为规范004.lean#L389) · [第 67 条 · 明示办理依据和办理记录](条文补录10901.lean#L488) · [第 68 条 · 制度建立和完善分项核对](条文补录7201.lean#L866) · [第 69 条 · 鼓励事项](条文补录1502.lean#L152) · [第 70 条 · 义务](行为规范004.lean#L393) · [第 71 条 · 鼓励事项](条文补录1502.lean#L166) · [第 72 条 · 刑事责任分支](条文补录1002.lean#L182) · [第 73 条 · 罚款区间](条文补录004.lean#L574) · [第 74 条 · 罚款区间](条文补录004.lean#L587) · [第 75 条 · 倍数罚款](条文补录101.lean#L1719) · [第 76 条 · 罚款区间](条文补录004.lean#L604) · [第 77 条 · 罚款区间](条文补录004.lean#L618) · [第 78 条 · 罚款区间](条文补录004.lean#L634) · [第 79 条 · 罚款区间](数值规则.lean#L1488) · [第 80 条 · 机构身份与应办事项记录](条文补录13401.lean#L118) · [第 81 条 · 刑事责任分支](条文补录1002.lean#L195) · [第 82 条 · 施行日](条文补录14205.lean#L572) |
-| [天津市禁毒条例](原文/天津市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282da5a270ef) | 45 | [1](天津市禁毒条例.lean#L11) · [2](天津市禁毒条例.lean#L25) · [3](天津市禁毒条例.lean#L50) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L1596) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1057) · [第 6 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L82) · [第 7 条 · 分项义务](条文补录302.lean#L1512) · [第 8 条 · 义务](行为规范004.lean#L447) · [9](天津市禁毒条例.lean#L64) · [第 10 条 · 并列义务](条文补录402.lean#L1302) · [11](天津市禁毒条例.lean#L78) · [第 12 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L312) · [第 13 条 · 义务](行为规范004.lean#L451) · [第 14 条 · 义务](行为规范004.lean#L455) · [第 15 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L215) · [第 16 条 · 免费办理](条文补录1202.lean#L585) · [第 17 条 · 义务](行为规范004.lean#L459) · [第 18 条 · 组织活动](条文补录1701.lean#L1156) · [第 19 条 · 结合特定情况办理](条文补录1801.lean#L714) · [第 20 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L211) · [22](天津市禁毒条例.lean#L92) · [第 23 条 · 首项明确行为的履行义务](条文补录18401.lean#L419) · [第 24 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L232) · [第 25 条 · 义务](行为规范004.lean#L463) · [第 26 条 · 禁止](行为规范004.lean#L467) · [第 27 条 · 首项明确行为的履行义务](条文补录18401.lean#L436) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L1612) · [第 29 条 · 首项明确行为的履行义务](条文补录18401.lean#L453) · [30](天津市禁毒条例.lean#L106) · [31](天津市禁毒条例.lean#L122) · [第 32 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1076) · [第 33 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L249) · [第 34 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L229) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1095) · [第 36 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L79) · [第 37 条 · 鼓励事项](条文补录1502.lean#L236) · [第 38 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L247) · [第 39 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L265) · [第 40 条 · 义务](行为规范004.lean#L471) · [第 41 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L164) · [第 42 条 · 罚款区间](数值规则.lean#L1516) · [43](天津市禁毒条例.lean#L136) · [44](天津市禁毒条例.lean#L150) · [第 45 条 · 施行日](条文补录14401.lean#L149) |
+| [天津市禁毒条例](原文/天津市禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282da5a270ef) | 45 | [1](天津市禁毒条例.lean#L11) · [2](天津市禁毒条例.lean#L25) · [3](天津市禁毒条例.lean#L50) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L1596) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1057) · [第 6 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L82) · [第 7 条 · 分项义务](条文补录302.lean#L1512) · [第 8 条 · 义务](行为规范004.lean#L447) · [9](天津市禁毒条例.lean#L64) · [第 10 条 · 并列义务](条文补录402.lean#L1302) · [11](天津市禁毒条例.lean#L78) · [第 12 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L312) · [第 13 条 · 义务](行为规范004.lean#L451) · [第 14 条 · 义务](行为规范004.lean#L455) · [第 15 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L215) · [第 16 条 · 免费办理](条文补录1202.lean#L585) · [第 17 条 · 义务](行为规范004.lean#L459) · [第 18 条 · 组织活动](条文补录1701.lean#L1156) · [第 19 条 · 结合特定情况办理](条文补录1801.lean#L714) · [第 20 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L211) · [21](天津市禁毒条例.lean#L184) · [22](天津市禁毒条例.lean#L92) · [第 23 条 · 首项明确行为的履行义务](条文补录18401.lean#L419) · [第 24 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L232) · [第 25 条 · 义务](行为规范004.lean#L463) · [第 26 条 · 禁止](行为规范004.lean#L467) · [第 27 条 · 首项明确行为的履行义务](条文补录18401.lean#L436) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L1612) · [第 29 条 · 首项明确行为的履行义务](条文补录18401.lean#L453) · [30](天津市禁毒条例.lean#L106) · [31](天津市禁毒条例.lean#L122) · [第 32 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1076) · [第 33 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L249) · [第 34 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L229) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1095) · [第 36 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L79) · [第 37 条 · 鼓励事项](条文补录1502.lean#L236) · [第 38 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L247) · [第 39 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L265) · [第 40 条 · 义务](行为规范004.lean#L471) · [第 41 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L164) · [第 42 条 · 罚款区间](数值规则.lean#L1516) · [43](天津市禁毒条例.lean#L136) · [44](天津市禁毒条例.lean#L150) · [第 45 条 · 施行日](条文补录14401.lean#L149) |
 | [天津市科学技术进步促进条例](原文/天津市科学技术进步促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb760185859d092f1531) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1736) · [第 2 条 · 正向行为及其限定核对](条文补录7601.lean#L1628) · [3](天津市科学技术进步促进条例.lean#L11) · [第 4 条 · 政策表述与事项](条文补录1902.lean#L1007) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1114) · [6](天津市科学技术进步促进条例.lean#L25) · [第 7 条 · 各级职责](条文补录701.lean#L1587) · [第 8 条 · 直接负责事项](条文补录801.lean#L1571) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L1644) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1551) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L714) · [第 12 条 · 制定编制主体](条文补录2201.lean#L1299) · [第 13 条 · 政策表述与事项](条文补录1902.lean#L1021) · [第 14 条 · 政策表述与事项](条文补录1902.lean#L1035) · [第 15 条 · 义务](行为规范004.lean#L478) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1570) · [第 17 条 · 并列三项任务](条文补录1102.lean#L364) · [18](天津市科学技术进步促进条例.lean#L39) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1589) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L2159) · [第 21 条 · 政策表述与事项](条文补录1902.lean#L1049) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L1137) · [第 23 条 · 层级履行核对](条文补录4701.lean#L538) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L1152) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1608) · [第 26 条 · 鼓励事项](条文补录1502.lean#L250) · [第 27 条 · 规定要求核对](条文补录1401.lean#L1326) · [第 28 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L794) · [第 29 条 · 层级履行核对](条文补录4701.lean#L553) · [第 30 条 · 并列三项任务](条文补录1102.lean#L377) · [第 31 条 · 为字限定与同案行为核对](条文补录8101.lean#L536) · [第 32 条 · 支持事项](条文补录1502.lean#L264) · [第 33 条 · 前件合读与履行义务](条文补录15302.lean#L1019) · [第 34 条 · 工作措施与目标分列核对](条文补录10401.lean#L2178) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L2197) · [第 36 条 · 可选办理方式](条文补录3101.lean#L1286) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L1469) · [第 38 条 · 加强工作](条文补录1701.lean#L1169) · [第 39 条 · 鼓励事项](条文补录1502.lean#L278) · [第 40 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1627) · [第 41 条 · 政策表述与事项](条文补录1902.lean#L1063) · [第 42 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L811) · [第 43 条 · 制度运行与推行核对](条文补录7201.lean#L896) · [第 44 条 · 义务](行为规范004.lean#L482) · [第 45 条 · 义务](行为规范004.lean#L486) · [第 46 条 · 并列五项任务](条文补录1102.lean#L390) · [第 47 条 · 工作措施与目标分列核对](条文补录10401.lean#L2216) · [48](天津市科学技术进步促进条例.lean#L53) · [第 49 条 · 制度建设动作核对](条文补录7201.lean#L911) · [50](天津市科学技术进步促进条例.lean#L67) · [第 51 条 · 工作措施与目标分列核对](条文补录10401.lean#L2235) · [第 52 条 · 工作措施与目标分列核对](条文补录10401.lean#L2254) · [第 53 条 · 鼓励事项](条文补录1502.lean#L292) · [第 54 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1133) · [第 55 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1152) · [第 56 条 · 工作措施与目标分列核对](条文补录10401.lean#L2273) · [第 57 条 · 工作措施与目标分列核对](条文补录10401.lean#L2292) · [第 58 条 · 工作措施与目标分列核对](条文补录10401.lean#L2311) · [第 59 条 · 按项核对办理要求](条文补录9301.lean#L726) · [第 60 条 · 义务](行为规范004.lean#L490) · [第 61 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L272) · [第 62 条 · 工作措施与目标分列核对](条文补录10401.lean#L2330) · [63](天津市科学技术进步促进条例.lean#L81) · [第 64 条 · 多项原则分项复核](条文补录5901.lean#L521) · [第 65 条 · 两类引用要求核对](条文补录5201.lean#L1167) · [第 66 条 · 制度建设动作核对](条文补录7201.lean#L926) · [第 67 条 · 履职行为处分核对](条文补录3401.lean#L138) · [第 68 条 · 施行日](条文补录004.lean#L687) |
-| [天津市突发事件应对条例](原文/天津市突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a156a6a14a3ce3) | 76 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L155) · [第 2 条 · 地域和事项](条文补录302.lean#L1535) · [第 3 条 · 前件合读与履行义务](条文补录15302.lean#L1037) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L941) · [第 5 条 · 条件义务](条文补录402.lean#L1315) · [第 6 条 · 加强工作](条文补录1701.lean#L1182) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L1182) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1646) · [第 10 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1171) · [第 11 条 · 可选办理方式](条文补录3101.lean#L1300) · [第 12 条 · 并列义务](条文补录402.lean#L1328) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L1600) · [第 14 条 · 前件合读与履行义务](条文补录15302.lean#L1055) · [第 15 条 · 分句条件义务](条文补录602.lean#L950) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L1611) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L1197) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L1212) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1665) · [第 20 条 · 根据实际情况办理](条文补录1801.lean#L727) · [第 21 条 · 并列三项任务](条文补录1102.lean#L403) · [第 22 条 · 直接负责事项](条文补录801.lean#L1586) · [第 23 条 · 依指定依据办理](条文补录1202.lean#L598) · [第 24 条 · 同一主体整组行为的选择办理](条文补录17001.lean#L266) · [第 25 条 · 鼓励与支持事项](条文补录1502.lean#L306) · [第 26 条 · 推动职责核对](条文补录2801.lean#L1092) · [第 27 条 · 并列义务](条文补录402.lean#L1341) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L1624) · [第 29 条 · 依指定依据办理](条文补录1202.lean#L611) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L1637) · [第 31 条 · 各级职责](条文补录701.lean#L1613) · [第 32 条 · 及时办理](条文补录1202.lean#L624) · [第 33 条 · 直接负责事项](条文补录801.lean#L1601) · [第 34 条 · 明示主体的整句履行义务](条文补录14901.lean#L232) · [第 35 条 · 制度建立和完善分项核对](条文补录7201.lean#L956) · [第 36 条 · 并列义务](条文补录402.lean#L1354) · [第 37 条 · 明示公职主体的承办范围](条文补录23601.lean#L54) · [第 38 条 · 前件合读与履行义务](条文补录15302.lean#L1073) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L1650) · [第 40 条 · 层级履行核对](条文补录4701.lean#L568) · [第 41 条 · 层级履行核对](条文补录4701.lean#L583) · [第 42 条 · 立即办理](条文补录1202.lean#L637) · [第 43 条 · 并列义务](条文补录402.lean#L1367) · [第 44 条 · 立即办理](条文补录1202.lean#L650) · [第 45 条 · 同案两步履行核对](条文补录6001.lean#L715) · [第 46 条 · 两类引用要求核对](条文补录5201.lean#L1227) · [第 47 条 · 前件合读与履行义务](条文补录15302.lean#L1091) · [第 48 条 · 明列依据与办理记录核对](条文补录7401.lean#L701) · [第 49 条 · 立即办理](条文补录1202.lean#L663) · [第 50 条 · 同一记录办理事项核对](条文补录6701.lean#L1099) · [第 51 条 · 同一记录办理事项核对](条文补录6701.lean#L1115) · [第 52 条 · 可选组织及规划](条文补录3101.lean#L1314) · [第 53 条 · 分句条件义务](条文补录602.lean#L963) · [第 54 条 · 立即办理](条文补录1202.lean#L676) · [第 55 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L283) · [第 56 条 · 明示主体的整句履行义务](条文补录14901.lean#L249) · [第 57 条 · 阶段义务](条文补录501.lean#L1315) · [第 58 条 · 及时办理](条文补录1202.lean#L689) · [第 59 条 · 并列两项任务](条文补录1102.lean#L416) · [第 60 条 · 单独分句中的履行义务](条文补录16401.lean#L587) · [第 61 条 · 前件合读与履行义务](条文补录15302.lean#L1109) · [62](天津市突发事件应对条例.lean#L11) · [第 63 条 · 前件合读与履行义务](条文补录15302.lean#L1127) · [第 65 条 · 立即办理](条文补录1202.lean#L702) · [第 66 条 · 前件合读与履行义务](条文补录15302.lean#L1145) · [第 67 条 · 遵照依据核对](条文补录2701.lean#L805) · [第 68 条 · 履行时间限定核对](条文补录6201.lean#L106) · [第 69 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L218) · [第 70 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L147) · [第 71 条 · 及时办理](条文补录1202.lean#L715) · [第 72 条 · 并列行为核对](条文补录2301.lean#L1244) · [第 73 条 · 有外部责任规定时转引](条文补录10501.lean#L69) · [第 74 条 · 责令改正事项核对](条文补录8901.lean#L86) · [第 75 条 · 明确要求的前件与履行记录](条文补录17201.lean#L283) · [第 76 条 · 施行日](条文补录14205.lean#L586) |
+| [天津市突发事件应对条例](原文/天津市突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a156a6a14a3ce3) | 76 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L155) · [第 2 条 · 地域和事项](条文补录302.lean#L1535) · [第 3 条 · 前件合读与履行义务](条文补录15302.lean#L1037) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L941) · [第 5 条 · 条件义务](条文补录402.lean#L1315) · [第 6 条 · 加强工作](条文补录1701.lean#L1182) · [7](天津市突发事件应对条例.lean#L39) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L1182) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1646) · [第 10 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1171) · [第 11 条 · 可选办理方式](条文补录3101.lean#L1300) · [第 12 条 · 并列义务](条文补录402.lean#L1328) · [第 13 条 · 乡镇和街道职责](条文补录701.lean#L1600) · [第 14 条 · 前件合读与履行义务](条文补录15302.lean#L1055) · [第 15 条 · 分句条件义务](条文补录602.lean#L950) · [第 16 条 · 纳入或列入事项](条文补录1601.lean#L1611) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L1197) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L1212) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1665) · [第 20 条 · 根据实际情况办理](条文补录1801.lean#L727) · [第 21 条 · 并列三项任务](条文补录1102.lean#L403) · [第 22 条 · 直接负责事项](条文补录801.lean#L1586) · [第 23 条 · 依指定依据办理](条文补录1202.lean#L598) · [第 24 条 · 同一主体整组行为的选择办理](条文补录17001.lean#L266) · [第 25 条 · 鼓励与支持事项](条文补录1502.lean#L306) · [第 26 条 · 推动职责核对](条文补录2801.lean#L1092) · [第 27 条 · 并列义务](条文补录402.lean#L1341) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L1624) · [第 29 条 · 依指定依据办理](条文补录1202.lean#L611) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L1637) · [第 31 条 · 各级职责](条文补录701.lean#L1613) · [第 32 条 · 及时办理](条文补录1202.lean#L624) · [第 33 条 · 直接负责事项](条文补录801.lean#L1601) · [第 34 条 · 明示主体的整句履行义务](条文补录14901.lean#L232) · [第 35 条 · 制度建立和完善分项核对](条文补录7201.lean#L956) · [第 36 条 · 并列义务](条文补录402.lean#L1354) · [第 37 条 · 明示公职主体的承办范围](条文补录23601.lean#L54) · [第 38 条 · 前件合读与履行义务](条文补录15302.lean#L1073) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L1650) · [第 40 条 · 层级履行核对](条文补录4701.lean#L568) · [第 41 条 · 层级履行核对](条文补录4701.lean#L583) · [第 42 条 · 立即办理](条文补录1202.lean#L637) · [第 43 条 · 并列义务](条文补录402.lean#L1367) · [第 44 条 · 立即办理](条文补录1202.lean#L650) · [第 45 条 · 同案两步履行核对](条文补录6001.lean#L715) · [第 46 条 · 两类引用要求核对](条文补录5201.lean#L1227) · [第 47 条 · 前件合读与履行义务](条文补录15302.lean#L1091) · [第 48 条 · 明列依据与办理记录核对](条文补录7401.lean#L701) · [第 49 条 · 立即办理](条文补录1202.lean#L663) · [第 50 条 · 同一记录办理事项核对](条文补录6701.lean#L1099) · [第 51 条 · 同一记录办理事项核对](条文补录6701.lean#L1115) · [第 52 条 · 可选组织及规划](条文补录3101.lean#L1314) · [第 53 条 · 分句条件义务](条文补录602.lean#L963) · [第 54 条 · 立即办理](条文补录1202.lean#L676) · [第 55 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L283) · [第 56 条 · 明示主体的整句履行义务](条文补录14901.lean#L249) · [第 57 条 · 阶段义务](条文补录501.lean#L1315) · [第 58 条 · 及时办理](条文补录1202.lean#L689) · [第 59 条 · 并列两项任务](条文补录1102.lean#L416) · [第 60 条 · 单独分句中的履行义务](条文补录16401.lean#L587) · [第 61 条 · 前件合读与履行义务](条文补录15302.lean#L1109) · [62](天津市突发事件应对条例.lean#L11) · [第 63 条 · 前件合读与履行义务](条文补录15302.lean#L1127) · [64](天津市突发事件应对条例.lean#L53) · [第 65 条 · 立即办理](条文补录1202.lean#L702) · [第 66 条 · 前件合读与履行义务](条文补录15302.lean#L1145) · [第 67 条 · 遵照依据核对](条文补录2701.lean#L805) · [第 68 条 · 履行时间限定核对](条文补录6201.lean#L106) · [第 69 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L218) · [第 70 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L147) · [第 71 条 · 及时办理](条文补录1202.lean#L715) · [第 72 条 · 并列行为核对](条文补录2301.lean#L1244) · [第 73 条 · 有外部责任规定时转引](条文补录10501.lean#L69) · [第 74 条 · 责令改正事项核对](条文补录8901.lean#L86) · [第 75 条 · 明确要求的前件与履行记录](条文补录17201.lean#L283) · [第 76 条 · 施行日](条文补录14205.lean#L586) |
 | [天津市突发公共卫生事件应急管理办法](原文/天津市突发公共卫生事件应急管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5fee80172b757aff20183) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1751) · [第 2 条 · 地域和事项](条文补录302.lean#L1553) · [第 3 条 · 单独分句中的履行义务](条文补录16401.lean#L605) · [第 4 条 · 村居委员会职责](条文补录701.lean#L1626) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1190) · [第 6 条 · 义务与禁止](条文补录602.lean#L976) · [第 7 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L57) · [第 8 条 · 阶段义务](条文补录501.lean#L1328) · [第 9 条 · 分项义务](条文补录302.lean#L1571) · [第 10 条 · 鼓励与支持事项](条文补录1502.lean#L320) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L793) · [12](天津市突发公共卫生事件应急管理办法.lean#L11) · [第 13 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L300) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L915) · [第 15 条 · 前件合读与履行义务](条文补录15302.lean#L1163) · [第 16 条 · 结合特定情况办理](条文补录1801.lean#L740) · [第 17 条 · 前件合读与履行义务](条文补录15302.lean#L1181) · [第 18 条 · 前件合读与履行义务](条文补录15302.lean#L1199) · [第 19 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L317) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1684) · [第 21 条 · 并列三项任务](条文补录1102.lean#L429) · [第 22 条 · 阶段义务](条文补录501.lean#L1341) · [第 23 条 · 首项核对列明范围](条文补录17501.lean#L243) · [第 24 条 · 按引导语核对前两项的归属](条文补录16301.lean#L810) · [第 25 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L164) · [第 26 条 · 刑事责任分支](条文补录1002.lean#L234) · [第 27 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L470) · [第 28 条 · 施行日](条文补录14401.lean#L163) |
-| [天津市网络安全和信息化条例](原文/天津市网络安全和信息化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d763ae3b028eb) | 53 | [第 1 条 · 所引规范类别与依据范围](条文补录32005.lean#L9) · [第 2 条 · 地域和事项](条文补录302.lean#L1665) · [第 5 条 · 直接负责事项](条文补录801.lean#L1676) · [第 6 条 · 地方机关的辖区与机构类别](条文补录32006.lean#L25) · [第 8 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L71) · [第 9 条 · 同一事项的多项并列要求](条文补录32009.lean#L23) · [第 11 条 · 本地事项的依据条件与匹配结果](条文补录32004.lean#L26) · [第 12 条 · 立即办理](条文补录1202.lean#L832) · [第 13 条 · 鼓励事项](条文补录1502.lean#L362) · [第 14 条 · 指定主体共同办理的核对](条文补录13901.lean#L622) · [第 15 条 · 有关部门协作的角色与方向](条文补录32902.lean#L35) · [第 16 条 · 地方程序中的时间与方式要求](条文补录32010.lean#L30) · [第 17 条 · 有关部门协作的角色与方向](条文补录32902.lean#L48) · [第 18 条 · 并列五项任务](条文补录1102.lean#L468) · [第 21 条 · 两项禁止](条文补录602.lean#L1080) · [第 22 条 · 适用语境与履行义务](条文补录13801.lean#L861) · [第 23 条 · 规定要求核对](条文补录1401.lean#L1365) · [24](天津市网络安全和信息化条例.lean#L11) · [第 25 条 · 立即办理](条文补录1202.lean#L845) · [第 26 条 · 同一事项的多项并列要求](条文补录32009.lean#L38) · [第 28 条 · 行动合法性核对](条文补录2501.lean#L1144) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L1144) · [第 31 条 · 阶段义务](条文补录501.lean#L1406) · [第 32 条 · 适用语境与履行义务](条文补录13801.lean#L878) · [第 33 条 · 并列两项任务](条文补录1102.lean#L481) · [第 34 条 · 并列四项任务](条文补录1102.lean#L494) · [第 35 条 · 并列五项任务](条文补录1102.lean#L507) · [第 36 条 · 办理程度核对](条文补录2501.lean#L1157) · [第 37 条 · 并列四项任务](条文补录1102.lean#L520) · [第 38 条 · 层级履行核对](条文补录4701.lean#L643) · [第 39 条 · 明示途径核对](条文补录2701.lean#L857) · [第 40 条 · 工作措施与目标分列核对](条文补录10401.lean#L2387) · [第 41 条 · 层级履行核对](条文补录4701.lean#L658) · [第 42 条 · 鼓励事项](条文补录1502.lean#L376) · [第 43 条 · 并列四项任务](条文补录1102.lean#L533) · [第 44 条 · 同一事项的多项并列要求](条文补录32009.lean#L53) · [第 45 条 · 并列两项任务](条文补录1102.lean#L546) · [第 47 条 · 并列两项任务](条文补录1102.lean#L559) · [49](天津市网络安全和信息化条例.lean#L40) · [第 50 条 · 条文主体的义务与禁止类型](条文补录32401.lean#L48) · [第 51 条 · 刑事责任分支](条文补录1002.lean#L351) · [第 52 条 · 另有规定援引核对](条文补录8001.lean#L476) · [第 53 条 · 施行日](条文补录32003.lean#L14) |
+| [天津市绿化条例](原文/天津市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1fc1384755) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1811) · [第 2 条 · 地域和事项](条文补录302.lean#L1649) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1228) · [第 4 条 · 义务](行为规范004.lean#L646) · [第 5 条 · 直接负责事项](条文补录801.lean#L1661) · [第 6 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L1722) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L1105) · [第 8 条 · 依指定依据办理](条文补录1202.lean#L793) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 10 条 · 义务](行为规范004.lean#L650) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L831) · [第 12 条 · 条件下的两项义务](条文补录602.lean#L1067) · [第 13 条 · 禁止](行为规范004.lean#L654) · [第 14 条 · 义务](行为规范004.lean#L658) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L1672) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1741) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L743) · [第 18 条 · 比例下限](条文补录101.lean#L1785) · [第 19 条 · 义务](行为规范004.lean#L662) · [第 20 条 · 政策表述与事项](条文补录1902.lean#L1175) · [第 21 条 · 规定要求核对](条文补录1401.lean#L1339) · [第 22 条 · 阶段义务](条文补录501.lean#L1380) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L969) · [第 24 条 · 日数余量](条文补录004.lean#L744) · [第 25 条 · 条件义务](条文补录402.lean#L1419) · [第 26 条 · 并列行为核对](条文补录2301.lean#L1300) · [27](天津市绿化条例.lean#L11) · [第 28 条 · 行动与明示依据核对](条文补录2501.lean#L1105) · [第 29 条 · 制定文件](条文补录1601.lean#L1689) · [第 30 条 · 并列原则核对](条文补录1401.lean#L1352) · [第 31 条 · 前件合读与履行义务](条文补录15302.lean#L1253) · [第 32 条 · 政策表述与事项](条文补录1902.lean#L1189) · [第 33 条 · 组织活动](条文补录1701.lean#L1234) · [第 34 条 · 明列事项的承办核对](条文补录10601.lean#L284) · [第 35 条 · 并列义务](条文补录402.lean#L1432) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L844) · [第 37 条 · 与字限定与同案行为核对](条文补录8101.lean#L551) · [第 38 条 · 禁止](行为规范004.lean#L666) · [第 39 条 · 数量上限](条文补录101.lean#L1806) · [第 40 条 · 数量下限](条文补录101.lean#L1818) · [第 41 条 · 禁止](行为规范004.lean#L670) · [第 42 条 · 按项核对办理规定](条文补录9301.lean#L760) · [第 43 条 · 同案两步履行核对](条文补录6001.lean#L730) · [第 44 条 · 阶段义务](条文补录501.lean#L1393) · [第 45 条 · 条件义务](条文补录402.lean#L1445) · [第 46 条 · 依指定依据办理](条文补录1202.lean#L806) · [第 47 条 · 禁止行为](条文补录004.lean#L758) · [第 48 条 · 条件履责分支核对](条文补录3701.lean#L1188) · [第 49 条 · 日数余量](条文补录004.lean#L780) · [第 50 条 · 周期办理](条文补录1202.lean#L819) · [第 51 条 · 明示义务主体与共同条件](条文补录27201.lean#L93) · [第 52 条 · 禁止行为](条文补录004.lean#L793) · [第 53 条 · 义务](行为规范004.lean#L674) · [第 54 条 · 行动合法性核对](条文补录2501.lean#L1118) · [第 55 条 · 同版引款前件](条文补录10201.lean#L210) · [第 56 条 · 同版引条前件](条文补录10201.lean#L228) · [第 57 条 · 罚款区间](数值规则.lean#L1557) · [第 58 条 · 办理事项与权限核对](条文补录9801.lean#L264) · [第 59 条 · 罚款区间](条文补录004.lean#L813) · [第 60 条 · 倍数罚款](条文补录101.lean#L1829) · [第 61 条 · 倍数罚款](条文补录101.lean#L1843) · [第 62 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L479) · [第 63 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L497) · [第 64 条 · 罚款区间](条文补录004.lean#L826) · [第 65 条 · 事项与原文指定办理方](条文补录18801.lean#L198) · [第 66 条 · 刑事责任分支](条文补录1002.lean#L312) · [第 67 条 · 完整前件与适用依据分支](条文补录13201.lean#L249) · [第 68 条 · 定义的属类与限定语核对](条文补录7301.lean#L206) · [第 69 条 · 施行日](条文补录14205.lean#L634) |
+| [天津市网络安全和信息化条例](原文/天津市网络安全和信息化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d763ae3b028eb) | 53 | [第 1 条 · 所引规范类别与依据范围](条文补录32005.lean#L9) · [第 2 条 · 地域和事项](条文补录302.lean#L1665) · [3](天津市网络安全和信息化条例.lean#L66) · [4](天津市网络安全和信息化条例.lean#L80) · [第 5 条 · 直接负责事项](条文补录801.lean#L1676) · [第 6 条 · 地方机关的辖区与机构类别](条文补录32006.lean#L25) · [7](天津市网络安全和信息化条例.lean#L94) · [第 8 条 · 按并列称谓核对人员和机关范围](条文补录32007.lean#L71) · [第 9 条 · 同一事项的多项并列要求](条文补录32009.lean#L23) · [10](天津市网络安全和信息化条例.lean#L108) · [第 11 条 · 本地事项的依据条件与匹配结果](条文补录32004.lean#L26) · [第 12 条 · 立即办理](条文补录1202.lean#L832) · [第 13 条 · 鼓励事项](条文补录1502.lean#L362) · [第 14 条 · 指定主体共同办理的核对](条文补录13901.lean#L622) · [第 15 条 · 有关部门协作的角色与方向](条文补录32902.lean#L35) · [第 16 条 · 地方程序中的时间与方式要求](条文补录32010.lean#L30) · [第 17 条 · 有关部门协作的角色与方向](条文补录32902.lean#L48) · [第 18 条 · 并列五项任务](条文补录1102.lean#L468) · [19](天津市网络安全和信息化条例.lean#L122) · [20](天津市网络安全和信息化条例.lean#L136) · [第 21 条 · 两项禁止](条文补录602.lean#L1080) · [第 22 条 · 适用语境与履行义务](条文补录13801.lean#L861) · [第 23 条 · 规定要求核对](条文补录1401.lean#L1365) · [24](天津市网络安全和信息化条例.lean#L11) · [第 25 条 · 立即办理](条文补录1202.lean#L845) · [第 26 条 · 同一事项的多项并列要求](条文补录32009.lean#L38) · [27](天津市网络安全和信息化条例.lean#L150) · [第 28 条 · 行动合法性核对](条文补录2501.lean#L1144) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L1144) · [30](天津市网络安全和信息化条例.lean#L164) · [第 31 条 · 阶段义务](条文补录501.lean#L1406) · [第 32 条 · 适用语境与履行义务](条文补录13801.lean#L878) · [第 33 条 · 并列两项任务](条文补录1102.lean#L481) · [第 34 条 · 并列四项任务](条文补录1102.lean#L494) · [第 35 条 · 并列五项任务](条文补录1102.lean#L507) · [第 36 条 · 办理程度核对](条文补录2501.lean#L1157) · [第 37 条 · 并列四项任务](条文补录1102.lean#L520) · [第 38 条 · 层级履行核对](条文补录4701.lean#L643) · [第 39 条 · 明示途径核对](条文补录2701.lean#L857) · [第 40 条 · 工作措施与目标分列核对](条文补录10401.lean#L2387) · [第 41 条 · 层级履行核对](条文补录4701.lean#L658) · [第 42 条 · 鼓励事项](条文补录1502.lean#L376) · [第 43 条 · 并列四项任务](条文补录1102.lean#L533) · [第 44 条 · 同一事项的多项并列要求](条文补录32009.lean#L53) · [第 45 条 · 并列两项任务](条文补录1102.lean#L546) · [46](天津市网络安全和信息化条例.lean#L178) · [第 47 条 · 并列两项任务](条文补录1102.lean#L559) · [48](天津市网络安全和信息化条例.lean#L192) · [49](天津市网络安全和信息化条例.lean#L40) · [第 50 条 · 条文主体的义务与禁止类型](条文补录32401.lean#L48) · [第 51 条 · 刑事责任分支](条文补录1002.lean#L351) · [第 52 条 · 另有规定援引核对](条文补录8001.lean#L476) · [第 53 条 · 施行日](条文补录32003.lean#L14) |
 | [天津市老年人教育条例](原文/天津市老年人教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c66ced0738) | 12 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1826) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L236) · [第 3 条 · 办理程度核对](条文补录2501.lean#L1170) · [第 4 条 · 各级职责](条文补录701.lean#L1730) · [第 5 条 · 直接负责事项](条文补录801.lean#L1691) · [6](天津市老年人教育条例.lean#L11) · [第 7 条 · 鼓励事项](条文补录1502.lean#L390) · [第 8 条 · 各级职责](条文补录701.lean#L1743) · [第 9 条 · 按项核对权利行使](条文补录9301.lean#L777) · [第 10 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L332) · [第 11 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L342) · [第 12 条 · 施行日](条文补录14205.lean#L665) |
 | [天津市肥料管理条例](原文/天津市肥料管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cddae60ddd) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1856) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L151) · [第 3 条 · 工作措施与目标分列核对](条文补录10401.lean#L2539) · [第 4 条 · 职责分工事项](条文补录801.lean#L1751) · [第 5 条 · 并列行为核对](条文补录2301.lean#L1314) · [第 6 条 · 单独分句中的禁止行为](条文补录16401.lean#L623) · [第 7 条 · 前一环节结束后的事项时序](条文补录11201.lean#L120) · [第 8 条 · 首项核对办理要求](条文补录17501.lean#L264) · [第 9 条 · 清单义务适用](条文补录2001.lean#L321) · [第 10 条 · 工作日数余量](条文补录004.lean#L905) · [第 11 条 · 普遍禁止](条文补录701.lean#L1769) · [第 12 条 · 分句条件义务](条文补录602.lean#L1093) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L1216) · [第 14 条 · 单类引用要求核对](条文补录5201.lean#L1272) · [15](天津市肥料管理条例.lean#L11) · [第 16 条 · 义务](行为规范004.lean#L814) · [第 17 条 · 条件下的两项义务](条文补录602.lean#L1106) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L1508) · [第 19 条 · 阶段义务](条文补录501.lean#L1419) · [第 20 条 · 分句条件义务](条文补录602.lean#L1119) · [第 21 条 · 登记备案要求](条文补录2401.lean#L531) · [第 22 条 · 条件义务](条文补录402.lean#L1471) · [第 23 条 · 义务](行为规范004.lean#L818) · [第 24 条 · 义务](行为规范004.lean#L822) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L768) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L1005) · [第 27 条 · 条件禁止](条文补录402.lean#L1484) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L1521) · [第 29 条 · 义务](行为规范004.lean#L826) · [第 30 条 · 义务](行为规范004.lean#L830) · [第 31 条 · 义务](行为规范004.lean#L834) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L714) · [第 33 条 · 条件下的义务与禁止](条文补录602.lean#L1132) · [第 34 条 · 普遍禁止](条文补录701.lean#L1782) · [第 35 条 · 禁止](行为规范004.lean#L838) · [第 36 条 · 罚款区间](条文补录004.lean#L918) · [第 37 条 · 罚款区间](条文补录004.lean#L931) · [第 38 条 · 处罚条件及认定核对](条文补录13701.lean#L641) · [第 39 条 · 限期指令核对](条文补录2601.lean#L460) · [第 40 条 · 刑事责任分支](条文补录1002.lean#L390) · [第 41 条 · 罚款区间](数值规则.lean#L1583) · [第 42 条 · 罚款区间](条文补录004.lean#L944) · [第 43 条 · 罚款区间](条文补录004.lean#L957) · [第 44 条 · 倍数罚款](条文补录101.lean#L1881) · [第 45 条 · 倍数罚款](条文补录101.lean#L1895) · [第 46 条 · 刑事责任分支](条文补录1002.lean#L403) · [第 47 条 · 履职行为处分核对](条文补录3401.lean#L166) · [第 48 条 · 施行日](条文补录14205.lean#L679) |
-| [天津市蓄滞洪区管理条例](原文/天津市蓄滞洪区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bb95f72f72) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1901) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L228) · [第 3 条 · 公告发布主体](条文补录2201.lean#L1351) · [第 4 条 · 直接负责事项](条文补录801.lean#L1781) · [第 5 条 · 必经手续要求](条文补录3501.lean#L111) · [第 6 条 · 协调关系核对](条文补录2701.lean#L896) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L1712) · [第 8 条 · 符合要求核对](条文补录3801.lean#L698) · [第 9 条 · 条件义务](条文补录402.lean#L1536) · [第 10 条 · 分句条件禁止](条文补录602.lean#L1184) · [第 11 条 · 办理程度核对](条文补录2501.lean#L1235) · [第 12 条 · 组织职责核对](条文补录2801.lean#L1196) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L1732) · [第 14 条 · 办理管理主体](条文补录2201.lean#L1364) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1573) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1586) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L1752) · [第 19 条 · 鼓励与支持事项](条文补录1502.lean#L544) · [第 20 条 · 制定编制主体](条文补录2201.lean#L1377) · [第 21 条 · 办理事项与权限核对](条文补录9801.lean#L282) · [第 22 条 · 刑事责任分支](条文补录1002.lean#L455) · [第 23 条 · 罚款上限](条文补录101.lean#L1909) · [第 24 条 · 同版引款前件](条文补录10201.lean#L246) · [第 25 条 · 刑事责任分支](条文补录1002.lean#L468) · [第 26 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L533) · [27](天津市蓄滞洪区管理条例.lean#L11) · [第 28 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L228) · [第 29 条 · 施行日](条文补录14205.lean#L721) |
+| [天津市节约用水条例](原文/天津市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a435dcf263f) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1871) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L566) · [第 3 条 · 义务](行为规范004.lean#L845) · [第 4 条 · 授权范围和办理记录](条文补录10901.lean#L522) · [第 5 条 · 普遍义务](条文补录701.lean#L1795) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L1031) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L779) · [第 8 条 · 会同办理](条文补录1202.lean#L871) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L870) · [第 10 条 · 按明文援引核对办理](条文补录9401.lean#L525) · [第 11 条 · 义务接收对象核对](条文补录2901.lean#L264) · [第 12 条 · 必经手续要求](条文补录14806.lean#L13) · [第 13 条 · 日数余量](条文补录004.lean#L970) · [第 14 条 · 列举事项的分项归属](条文补录12801.lean#L216) · [第 15 条 · 义务](行为规范004.lean#L849) · [第 16 条 · 义务](行为规范004.lean#L853) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L1230) · [第 18 条 · 制定文件](条文补录1601.lean#L1741) · [第 19 条 · 义务](行为规范004.lean#L857) · [第 20 条 · 明示途径核对](条文补录2701.lean#L883) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L1131) · [第 22 条 · 义务](行为规范004.lean#L861) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L1147) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1534) · [第 25 条 · 阶段义务](条文补录501.lean#L1432) · [第 26 条 · 同案两步履行核对](条文补录6001.lean#L775) · [第 27 条 · 并列两项任务](条文补录1102.lean#L598) · [第 28 条 · 行动优先性核对](条文补录2501.lean#L1209) · [第 29 条 · 义务](行为规范004.lean#L865) · [第 30 条 · 义务](行为规范004.lean#L869) · [第 31 条 · 分句条件义务](条文补录602.lean#L1145) · [第 32 条 · 义务](行为规范004.lean#L873) · [33](天津市节约用水条例.lean#L11) · [第 34 条 · 政策表述与事项](条文补录1902.lean#L1329) · [第 35 条 · 制定编制主体](条文补录2201.lean#L1325) · [第 36 条 · 义务](行为规范004.lean#L877) · [第 37 条 · 义务](行为规范004.lean#L881) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L1023) · [第 39 条 · 制定编制主体](条文补录2201.lean#L1338) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L544) · [第 41 条 · 加强工作力度核对](条文补录2801.lean#L1183) · [第 42 条 · 指定主体实际经办的核对](条文补录13901.lean#L639) · [第 43 条 · 开展活动](条文补录1701.lean#L1260) · [第 44 条 · 义务](行为规范004.lean#L885) · [第 45 条 · 义务](行为规范004.lean#L889) · [第 46 条 · 条件义务](条文补录402.lean#L1497) · [第 47 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1836) · [第 48 条 · 前件和对应事项之事前办理](条文补录19501.lean#L440) · [第 49 条 · 同案履行及禁止核对](条文补录6001.lean#L790) · [第 50 条 · 政策表述与资格](条文补录1902.lean#L1343) · [第 51 条 · 罚款区间](条文补录004.lean#L984) · [第 52 条 · 罚款区间](条文补录004.lean#L999) · [第 53 条 · 罚款区间](条文补录004.lean#L1012) · [第 54 条 · 处罚条件及认定核对](条文补录13701.lean#L659) · [第 55 条 · 罚款区间](数值规则.lean#L1596) · [第 56 条 · 罚款区间](条文补录004.lean#L1030) · [第 57 条 · 罚款区间](条文补录004.lean#L1043) · [第 58 条 · 罚款区间](条文补录004.lean#L1056) · [第 59 条 · 刑事责任分支](条文补录1002.lean#L416) · [第 60 条 · 施行日](条文补录14205.lean#L693) |
+| [天津市蓄滞洪区管理条例](原文/天津市蓄滞洪区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8bb95f72f72) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1901) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L228) · [第 3 条 · 公告发布主体](条文补录2201.lean#L1351) · [第 4 条 · 直接负责事项](条文补录801.lean#L1781) · [第 5 条 · 必经手续要求](条文补录3501.lean#L111) · [第 6 条 · 协调关系核对](条文补录2701.lean#L896) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L1712) · [第 8 条 · 符合要求核对](条文补录3801.lean#L698) · [第 9 条 · 条件义务](条文补录402.lean#L1536) · [第 10 条 · 分句条件禁止](条文补录602.lean#L1184) · [第 11 条 · 办理程度核对](条文补录2501.lean#L1235) · [第 12 条 · 组织职责核对](条文补录2801.lean#L1196) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L1732) · [第 14 条 · 办理管理主体](条文补录2201.lean#L1364) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1573) · [16](天津市蓄滞洪区管理条例.lean#L37) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1586) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L1752) · [第 19 条 · 鼓励与支持事项](条文补录1502.lean#L544) · [第 20 条 · 制定编制主体](条文补录2201.lean#L1377) · [第 21 条 · 办理事项与权限核对](条文补录9801.lean#L282) · [第 22 条 · 刑事责任分支](条文补录1002.lean#L455) · [第 23 条 · 罚款上限](条文补录101.lean#L1909) · [第 24 条 · 同版引款前件](条文补录10201.lean#L246) · [第 25 条 · 刑事责任分支](条文补录1002.lean#L468) · [第 26 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L533) · [27](天津市蓄滞洪区管理条例.lean#L11) · [第 28 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L228) · [第 29 条 · 施行日](条文补录14205.lean#L721) |
 | [天津市计量管理条例](原文/天津市计量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf0ca7953bfe) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1931) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L712) · [第 3 条 · 直接负责事项](条文补录801.lean#L1811) · [第 4 条 · 义务](行为规范004.lean#L938) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L2615) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L402) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L101) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L844) · [9](天津市计量管理条例.lean#L11) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L1676) · [第 11 条 · 另有规定例外核对](条文补录8001.lean#L521) · [第 12 条 · 义务](行为规范004.lean#L942) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L786) · [第 14 条 · 数量上限](条文补录101.lean#L1920) · [第 15 条 · 条件义务](条文补录402.lean#L1575) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L1347) · [第 17 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L45) · [第 18 条 · 条件义务](条文补录402.lean#L1588) · [第 19 条 · 完整前件与应办分支](条文补录13201.lean#L283) · [第 20 条 · 分项禁止](条文补录302.lean#L1714) · [第 21 条 · 明示办理依据核对](条文补录6301.lean#L74) · [第 22 条 · 按项核对明列禁止](条文补录9301.lean#L794) · [第 23 条 · 加强工作](条文补录1701.lean#L1286) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L1692) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L1059) · [第 26 条 · 义务](行为规范004.lean#L946) · [第 27 条 · 分句条件禁止](条文补录602.lean#L1210) · [第 28 条 · 同句分段核对义务与义务](条文补录13001.lean#L156) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L1244) · [第 30 条 · 条件权利行使](条文补录901.lean#L1819) · [第 31 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1304) · [第 32 条 · 前件和对应事项之同时办理](条文补录19501.lean#L476) · [第 33 条 · 同案两步履行核对](条文补录6001.lean#L805) · [第 34 条 · 条件下的两项义务](条文补录602.lean#L1223) · [第 35 条 · 罚款上限](条文补录101.lean#L1931) · [第 36 条 · 罚款上限](条文补录101.lean#L1942) · [第 37 条 · 罚款上限](条文补录101.lean#L1953) · [第 38 条 · 罚款区间](条文补录004.lean#L1113) · [第 39 条 · 罚款上限](条文补录101.lean#L1965) · [第 40 条 · 罚款区间](数值规则.lean#L1622) · [第 41 条 · 刑事责任分支](条文补录1002.lean#L494) · [第 42 条 · 刑事责任分支](条文补录1002.lean#L507) · [第 43 条 · 刑事责任分支](条文补录1002.lean#L520) · [第 44 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L504) · [第 45 条 · 刑事责任分支](条文补录1002.lean#L533) · [第 46 条 · 施行日](条文补录14205.lean#L752) |
 | [天津市轨道交通运营安全条例](原文/天津市轨道交通运营安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb760185859a1ad7151d) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1946) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L726) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L581) · [第 4 条 · 义务](行为规范004.lean#L953) · [第 5 条 · 义务](行为规范004.lean#L957) · [第 6 条 · 并列三项任务](条文补录1102.lean#L611) · [第 7 条 · 义务](行为规范004.lean#L961) · [第 8 条 · 标准规范核对](条文补录1401.lean#L1404) · [9](天津市轨道交通运营安全条例.lean#L11) · [第 10 条 · 明确适用的标准或规范](条文补录25501.lean#L105) · [第 11 条 · 数量下限](条文补录101.lean#L1976) · [第 12 条 · 并列行为核对](条文补录2301.lean#L1328) · [第 13 条 · 行动与明示依据核对](条文补录2501.lean#L1248) · [第 14 条 · 分句条件义务](条文补录602.lean#L1236) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1599) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L811) · [第 17 条 · 前件合读与履行义务](条文补录15302.lean#L1325) · [第 18 条 · 条件义务](条文补录402.lean#L1601) · [第 19 条 · 前件合读与履行义务](条文补录15302.lean#L1343) · [第 20 条 · 禁止行为](条文补录004.lean#L1126) · [第 21 条 · 义务](行为规范004.lean#L965) · [第 22 条 · 义务](行为规范004.lean#L969) · [第 23 条 · 兜底项列明的依据及事项类型](条文补录30501.lean#L30) · [第 24 条 · 义务](行为规范004.lean#L973) · [第 25 条 · 义务](行为规范004.lean#L977) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1767) · [第 27 条 · 义务](行为规范004.lean#L981) · [第 28 条 · 条件下的两项义务](条文补录602.lean#L1249) · [第 29 条 · 义务](行为规范004.lean#L985) · [第 30 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L45) · [第 31 条 · 条件义务](条文补录402.lean#L1614) · [第 32 条 · 禁止行为](条文补录004.lean#L1145) · [第 33 条 · 义务](行为规范004.lean#L989) · [第 34 条 · 义务](行为规范004.lean#L993) · [第 35 条 · 义务](行为规范004.lean#L997) · [第 36 条 · 并列义务](条文补录402.lean#L1627) · [第 37 条 · 前件合读与履行义务](条文补录15302.lean#L1361) · [第 38 条 · 及时办理](条文补录1202.lean#L936) · [第 39 条 · 义务](行为规范004.lean#L1001) · [第 40 条 · 义务](行为规范004.lean#L1005) · [第 41 条 · 罚款区间](条文补录004.lean#L1170) · [第 42 条 · 罚款区间](数值规则.lean#L1635) · [第 43 条 · 罚款区间](条文补录004.lean#L1183) · [第 44 条 · 罚款区间](条文补录004.lean#L1196) · [第 45 条 · 罚款区间](条文补录004.lean#L1209) · [第 46 条 · 罚款区间](条文补录004.lean#L1233) · [第 47 条 · 罚款区间](条文补录004.lean#L1246) · [第 48 条 · 任一情形](条文补录004.lean#L1259) · [第 49 条 · 处理依据转引核对](条文补录13701.lean#L677) · [第 50 条 · 法律行政法规转致](条文补录1002.lean#L546) · [第 51 条 · 施行日](条文补录14205.lean#L769) |
-| [天津市院前医疗急救服务条例](原文/天津市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a36fdbf24cb) | 51 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L173) · [第 2 条 · 地域和事项](条文补录302.lean#L1912) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1495) · [第 4 条 · 直接负责事项](条文补录801.lean#L1871) · [第 5 条 · 政策表述与事项](条文补录1902.lean#L1441) · [第 6 条 · 政策表述与事项](条文补录1902.lean#L1455) · [第 8 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L370) · [第 9 条 · 条件下的两项义务](条文补录602.lean#L1392) · [第 10 条 · 并列义务](条文补录402.lean#L1718) · [第 11 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L301) · [第 12 条 · 并列行为核对](条文补录2301.lean#L1356) · [第 13 条 · 标准规范核对](条文补录1401.lean#L1508) · [第 14 条 · 并列义务](条文补录402.lean#L1731) · [第 15 条 · 立即办理](条文补录1202.lean#L1014) · [第 16 条 · 条件许可行为](条文补录902.lean#L51) · [第 17 条 · 加强工作](条文补录1701.lean#L1338) · [第 18 条 · 条件义务](条文补录402.lean#L1744) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L319) · [第 20 条 · 明示程序对象和机关层级范围](条文补录30101.lean#L42) · [第 21 条 · 主体许可行为](条文补录902.lean#L64) · [第 22 条 · 并列义务](条文补录402.lean#L1757) · [23](天津市院前医疗急救服务条例.lean#L11) · [第 24 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L337) · [第 25 条 · 明示主体的整句履行义务](条文补录14901.lean#L283) · [第 26 条 · 并列三项任务](条文补录1102.lean#L663) · [第 27 条 · 加强工作](条文补录1701.lean#L1351) · [第 28 条 · 同一主体整组行为的选择办理](条文补录17001.lean#L351) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L1780) · [第 30 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L355) · [第 31 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L183) · [第 32 条 · 条件许可行为](条文补录902.lean#L77) · [第 33 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L569) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1625) · [第 35 条 · 并列行为核对](条文补录2301.lean#L1370) · [第 36 条 · 明示主体的整句履行义务](条文补录14901.lean#L300) · [第 37 条 · 阶段义务](条文补录501.lean#L1510) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L1638) · [第 39 条 · 行动与明示依据核对](条文补录2501.lean#L1287) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L1300) · [第 41 条 · 同一记录办理事项核对](条文补录6701.lean#L1195) · [第 42 条 · 组织职责核对](条文补录2801.lean#L1235) · [第 43 条 · 行动与明示依据核对](条文补录2501.lean#L1313) · [第 44 条 · 条件许可行为](条文补录902.lean#L90) · [第 45 条 · 刑事责任分支](条文补录1002.lean#L611) · [第 46 条 · 刑事责任分支](条文补录1002.lean#L624) · [第 47 条 · 首项核对列明范围](条文补录17501.lean#L285) · [第 48 条 · 首项核对列明范围](条文补录17501.lean#L306) · [第 49 条 · 首项核对列明范围](条文补录17501.lean#L327) · [第 50 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L181) · [第 51 条 · 施行日](条文补录14401.lean#L180) |
-| [天津市预算审查监督条例](原文/天津市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5f80d38325c) | 41 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L516) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L389) · [第 3 条 · 原则适用核对](条文补录3801.lean#L740) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L690) · [第 5 条 · 及时办理](条文补录1202.lean#L1027) · [第 6 条 · 对字限定与同案行为核对](条文补录8101.lean#L581) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L707) · [第 8 条 · 阶段义务](条文补录501.lean#L1523) · [第 9 条 · 同句分段核对义务与义务](条文补录14818.lean#L30) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L1792) · [第 11 条 · 阶段义务](条文补录501.lean#L1536) · [第 12 条 · 逐项履行和适用性核对](条文补录7901.lean#L208) · [第 13 条 · 义务限定核对·所涉对象](条文补录10001.lean#L432) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L1211) · [第 15 条 · 按项核对审议与决定事项](条文补录9301.lean#L828) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L935) · [第 17 条 · 经指定机关办理的程序前提](条文补录29201.lean#L116) · [第 18 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L388) · [第 19 条 · 按项核对审议与决定事项](条文补录9301.lean#L845) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L804) · [第 21 条 · 层级履行核对](条文补录4701.lean#L778) · [第 22 条 · 并列义务](条文补录402.lean#L1783) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L805) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L818) · [第 25 条 · 并列义务](条文补录402.lean#L1796) · [第 26 条 · 机构身份与应办事项记录](条文补录14816.lean#L64) · [第 27 条 · 编制文件](条文补录1601.lean#L1793) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L810) · [第 29 条 · 按项核对审议与决定事项](条文补录9301.lean#L862) · [第 30 条 · 机关与会议行为对应](条文补录29201.lean#L134) · [第 31 条 · 及时办理](条文补录1202.lean#L1040) · [第 32 条 · 层级履行核对](条文补录4701.lean#L793) · [第 33 条 · 指定主体实际经办的核对](条文补录13901.lean#L724) · [第 34 条 · 机关与会议行为对应](条文补录29201.lean#L152) · [第 35 条 · 并列义务](条文补录402.lean#L1809) · [第 36 条 · 机构身份与应办事项记录](条文补录14816.lean#L82) · [37](天津市预算审查监督条例.lean#L11) · [第 38 条 · 公示公开要求](条文补录2401.lean#L583) · [第 39 条 · 办理程度核对](条文补录2501.lean#L1326) · [第 41 条 · 施行日](条文补录14205.lean#L825) |
+| [天津市院前医疗急救服务条例](原文/天津市院前医疗急救服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a36fdbf24cb) | 51 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L173) · [第 2 条 · 地域和事项](条文补录302.lean#L1912) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1495) · [第 4 条 · 直接负责事项](条文补录801.lean#L1871) · [第 5 条 · 政策表述与事项](条文补录1902.lean#L1441) · [第 6 条 · 政策表述与事项](条文补录1902.lean#L1455) · [7](天津市院前医疗急救服务条例.lean#L42) · [第 8 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L370) · [第 9 条 · 条件下的两项义务](条文补录602.lean#L1392) · [第 10 条 · 并列义务](条文补录402.lean#L1718) · [第 11 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L301) · [第 12 条 · 并列行为核对](条文补录2301.lean#L1356) · [第 13 条 · 标准规范核对](条文补录1401.lean#L1508) · [第 14 条 · 并列义务](条文补录402.lean#L1731) · [第 15 条 · 立即办理](条文补录1202.lean#L1014) · [第 16 条 · 条件许可行为](条文补录902.lean#L51) · [第 17 条 · 加强工作](条文补录1701.lean#L1338) · [第 18 条 · 条件义务](条文补录402.lean#L1744) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L319) · [第 20 条 · 明示程序对象和机关层级范围](条文补录30101.lean#L42) · [第 21 条 · 主体许可行为](条文补录902.lean#L64) · [第 22 条 · 并列义务](条文补录402.lean#L1757) · [23](天津市院前医疗急救服务条例.lean#L11) · [第 24 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L337) · [第 25 条 · 明示主体的整句履行义务](条文补录14901.lean#L283) · [第 26 条 · 并列三项任务](条文补录1102.lean#L663) · [第 27 条 · 加强工作](条文补录1701.lean#L1351) · [第 28 条 · 同一主体整组行为的选择办理](条文补录17001.lean#L351) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L1780) · [第 30 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L355) · [第 31 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L183) · [第 32 条 · 条件许可行为](条文补录902.lean#L77) · [第 33 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L569) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1625) · [第 35 条 · 并列行为核对](条文补录2301.lean#L1370) · [第 36 条 · 明示主体的整句履行义务](条文补录14901.lean#L300) · [第 37 条 · 阶段义务](条文补录501.lean#L1510) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L1638) · [第 39 条 · 行动与明示依据核对](条文补录2501.lean#L1287) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L1300) · [第 41 条 · 同一记录办理事项核对](条文补录6701.lean#L1195) · [第 42 条 · 组织职责核对](条文补录2801.lean#L1235) · [第 43 条 · 行动与明示依据核对](条文补录2501.lean#L1313) · [第 44 条 · 条件许可行为](条文补录902.lean#L90) · [第 45 条 · 刑事责任分支](条文补录1002.lean#L611) · [第 46 条 · 刑事责任分支](条文补录1002.lean#L624) · [第 47 条 · 首项核对列明范围](条文补录17501.lean#L285) · [第 48 条 · 首项核对列明范围](条文补录17501.lean#L306) · [第 49 条 · 首项核对列明范围](条文补录17501.lean#L327) · [第 50 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L181) · [第 51 条 · 施行日](条文补录14401.lean#L180) |
+| [天津市预算审查监督条例](原文/天津市预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5f80d38325c) | 41 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L516) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L389) · [第 3 条 · 原则适用核对](条文补录3801.lean#L740) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L690) · [第 5 条 · 及时办理](条文补录1202.lean#L1027) · [第 6 条 · 对字限定与同案行为核对](条文补录8101.lean#L581) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L707) · [第 8 条 · 阶段义务](条文补录501.lean#L1523) · [第 9 条 · 同句分段核对义务与义务](条文补录14818.lean#L30) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L1792) · [第 11 条 · 阶段义务](条文补录501.lean#L1536) · [第 12 条 · 逐项履行和适用性核对](条文补录7901.lean#L208) · [第 13 条 · 义务限定核对·所涉对象](条文补录10001.lean#L432) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L1211) · [第 15 条 · 按项核对审议与决定事项](条文补录9301.lean#L828) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L935) · [第 17 条 · 经指定机关办理的程序前提](条文补录29201.lean#L116) · [第 18 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L388) · [第 19 条 · 按项核对审议与决定事项](条文补录9301.lean#L845) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L804) · [第 21 条 · 层级履行核对](条文补录4701.lean#L778) · [第 22 条 · 并列义务](条文补录402.lean#L1783) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L805) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L818) · [第 25 条 · 并列义务](条文补录402.lean#L1796) · [第 26 条 · 机构身份与应办事项记录](条文补录14816.lean#L64) · [第 27 条 · 编制文件](条文补录1601.lean#L1793) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L810) · [第 29 条 · 按项核对审议与决定事项](条文补录9301.lean#L862) · [第 30 条 · 机关与会议行为对应](条文补录29201.lean#L134) · [第 31 条 · 及时办理](条文补录1202.lean#L1040) · [第 32 条 · 层级履行核对](条文补录4701.lean#L793) · [第 33 条 · 指定主体实际经办的核对](条文补录13901.lean#L724) · [第 34 条 · 机关与会议行为对应](条文补录29201.lean#L152) · [第 35 条 · 并列义务](条文补录402.lean#L1809) · [第 36 条 · 机构身份与应办事项记录](条文补录14816.lean#L82) · [37](天津市预算审查监督条例.lean#L11) · [第 38 条 · 公示公开要求](条文补录2401.lean#L583) · [第 39 条 · 办理程度核对](条文补录2501.lean#L1326) · [40](天津市预算审查监督条例.lean#L50) · [第 41 条 · 施行日](条文补录14205.lean#L825) |
 | [天津市预防和治理校园欺凌若干规定](原文/天津市预防和治理校园欺凌若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167c5d4a40931c6) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2021) · [第 2 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L947) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L101) · [第 4 条 · 加强工作](条文补录1701.lean#L1364) · [第 5 条 · 主语或事项与履行记录](条文补录14809.lean#L30) · [第 6 条 · 清单职责适用](条文补录2001.lean#L405) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L406) · [8](天津市预防和治理校园欺凌若干规定.lean#L11) · [第 9 条 · 前件合读与履行义务](条文补录15302.lean#L1451) · [第 10 条 · 授权范围和办理记录](条文补录10901.lean#L539) · [第 11 条 · 义务](行为规范005.lean#L283) · [第 12 条 · 义务](行为规范005.lean#L287) · [第 13 条 · 义务](行为规范005.lean#L291) · [第 14 条 · 义务](行为规范005.lean#L295) · [第 15 条 · 周期办理](条文补录1202.lean#L1053) · [第 16 条 · 义务](行为规范005.lean#L299) · [第 17 条 · 义务](行为规范005.lean#L303) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L822) · [第 19 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L43) · [第 20 条 · 及时办理](条文补录1202.lean#L1066) · [第 21 条 · 义务](行为规范005.lean#L307) · [第 22 条 · 义务](行为规范005.lean#L311) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L1248) · [第 24 条 · 配合职责核对](条文补录2801.lean#L1261) · [第 25 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1323) · [第 26 条 · 鼓励与支持事项](条文补录1502.lean#L656) · [第 27 条 · 同句分段核对禁止与禁止](条文补录14818.lean#L48) · [第 28 条 · 单独分句中的履行义务](条文补录16401.lean#L695) · [第 29 条 · 前件合读与履行义务](条文补录15302.lean#L1469) · [第 30 条 · 期限余量](数值规则.lean#L1713) · [第 31 条 · 日数余量](条文补录004.lean#L1564) · [第 32 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L572) · [第 33 条 · 阶段义务](条文补录501.lean#L1549) · [第 34 条 · 立即办理](条文补录1202.lean#L1079) · [第 35 条 · 未满周岁](条文补录101.lean#L2064) · [第 36 条 · 单独分句中的履行义务](条文补录16401.lean#L713) · [第 37 条 · 赔偿和致损归属核对](条文补录14808.lean#L47) · [38](天津市预防和治理校园欺凌若干规定.lean#L25) · [第 39 条 · 刑事责任分支](条文补录1002.lean#L650) · [第 40 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L589) · [第 41 条 · 刑事责任分支](条文补录1002.lean#L663) · [第 42 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L198) · [第 43 条 · 施行日](条文补录14205.lean#L839) |
-| [天津新技术产业园区管理条例](原文/天津新技术产业园区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcdd97223bbb) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2066) · [第 3 条 · 职责清单中适用项目的记录](条文补录12801.lean#L250) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L964) · [第 5 条 · 鼓励事项](条文补录1502.lean#L698) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L1076) · [第 7 条 · 鼓励事项](条文补录1502.lean#L712) · [第 8 条 · 行使条件与完整事项](条文补录2101.lean#L831) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L1313) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L1259) · [第 11 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1361) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L334) · [第 13 条 · 办理管理主体](条文补录2201.lean#L1455) · [第 14 条 · 指定主体实际经办的核对](条文补录13901.lean#L741) · [第 15 条 · 明列经办方与办理记录](条文补录12401.lean#L177) · [第 16 条 · 可选组织及规划](条文补录3101.lean#L1342) · [第 17 条 · 按引导语核对前两项义务](条文补录16301.lean#L878) · [第 18 条 · 可选行为逐份记录核对](条文补录9101.lean#L840) · [20](天津新技术产业园区管理条例.lean#L11) · [第 21 条 · 首项明确行为的选择办理](条文补录18401.lean#L504) · [第 22 条 · 周期办理](条文补录1202.lean#L1157) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L1812) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L1832) · [第 25 条 · 并列行为核对](条文补录2301.lean#L1412) · [第 26 条 · 条件下的两项义务](条文补录602.lean#L1535) · [第 27 条 · 制度运行与推行核对](条文补录7201.lean#L1091) · [第 28 条 · 并列义务](条文补录403.lean#L119) · [第 29 条 · 并列四项任务](条文补录1102.lean#L728) · [第 30 条 · 两类引用要求核对](条文补录5201.lean#L1407) · [第 34 条 · 按引导语核对前两项的归属](条文补录16301.lean#L895) · [第 36 条 · 许可条件与依据](条文补录2101.lean#L844) · [第 37 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L162) · [第 38 条 · 前件合读与选择办理](条文补录15302.lean#L1541) · [第 39 条 · 前件合读与选择办理](条文补录15302.lean#L1559) · [第 40 条 · 施行日](条文补录14205.lean#L856) |
+| [天津市食品安全条例](原文/天津市食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c660e621058d0) | 94 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2051) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L754) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1342) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L1243) · [第 5 条 · 单类引用要求核对](条文补录5201.lean#L1392) · [第 6 条 · 直接负责事项](条文补录801.lean#L1901) · [第 7 条 · 同级机关与参照层级的匹配](条文补录30401.lean#L27) · [第 8 条 · 义务](行为规范005.lean#L345) · [第 9 条 · 并列六项任务](条文补录1102.lean#L702) · [第 10 条 · 义务](行为规范005.lean#L349) · [第 11 条 · 条件义务](条文补录403.lean#L28) · [第 12 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L432) · [第 13 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L424) · [第 14 条 · 义务](行为规范005.lean#L353) · [第 15 条 · 条件下的两项义务](条文补录602.lean#L1483) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L961) · [第 17 条 · 禁止](行为规范005.lean#L357) · [第 18 条 · 义务](行为规范005.lean#L361) · [第 19 条 · 义务事项明示除外核对](条文补录8601.lean#L137) · [第 20 条 · 义务](行为规范005.lean#L365) · [第 21 条 · 标准规范核对](条文补录1401.lean#L1547) · [第 22 条 · 义务](行为规范005.lean#L369) · [第 23 条 · 并列行为核对](条文补录2301.lean#L1398) · [第 24 条 · 分项义务](条文补录302.lean#L1967) · [第 25 条 · 分项义务](条文补录302.lean#L1989) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L1525) · [第 27 条 · 条件禁止](条文补录403.lean#L41) · [第 28 条 · 义务](行为规范005.lean#L373) · [第 29 条 · 行动合法性核对](条文补录2501.lean#L1339) · [第 30 条 · 义务](行为规范005.lean#L377) · [第 31 条 · 鼓励与支持事项](条文补录1502.lean#L684) · [第 32 条 · 分句条件义务](条文补录602.lean#L1496) · [第 33 条 · 禁止行为](条文补录004.lean#L1608) · [第 34 条 · 义务](行为规范005.lean#L381) · [第 35 条 · 数量下限](条文补录102.lean#L13) · [第 36 条 · 同案两步履行核对](条文补录6001.lean#L820) · [第 37 条 · 对应履行行为与禁止行为](条文补录9501.lean#L159) · [第 38 条 · 期限余量](数值规则.lean#L1727) · [第 39 条 · 配合职责核对](条文补录2801.lean#L1300) · [第 40 条 · 义务](行为规范005.lean#L385) · [第 41 条 · 分项义务](条文补录303.lean#L14) · [第 42 条 · 义务](行为规范005.lean#L389) · [第 43 条 · 加强工作](条文补录1701.lean#L1377) · [第 44 条 · 并列原则核对](条文补录1401.lean#L1560) · [第 45 条 · 条件履责分支核对](条文补录3701.lean#L1300) · [第 46 条 · 适用语境与履行义务](条文补录13801.lean#L963) · [第 47 条 · 义务](行为规范005.lean#L393) · [第 48 条 · 条件义务](条文补录403.lean#L54) · [第 49 条 · 层级履行核对](条文补录4701.lean#L808) · [第 50 条 · 制度运行与推行核对](条文补录7201.lean#L1061) · [第 51 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L103) · [第 52 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L54) · [第 53 条 · 全部条件](条文补录004.lean#L1628) · [第 54 条 · 条件义务](条文补录403.lean#L67) · [第 55 条 · 全部条件](条文补录004.lean#L1645) · [第 56 条 · 条件义务](条文补录403.lean#L80) · [第 57 条 · 分句条件义务](条文补录602.lean#L1509) · [第 58 条 · 分项义务](条文补录303.lean#L35) · [第 59 条 · 数量下限](条文补录102.lean#L25) · [第 60 条 · 数量下限](条文补录102.lean#L45) · [第 61 条 · 单项禁止记录核对](条文补录10101.lean#L272) · [第 62 条 · 工作日数余量](条文补录004.lean#L1661) · [第 63 条 · 分句条件义务](条文补录602.lean#L1522) · [第 64 条 · 义务](行为规范005.lean#L397) · [第 65 条 · 义务](行为规范005.lean#L401) · [第 66 条 · 报批后单项程序核对](条文补录4501.lean#L259) · [第 67 条 · 义务](行为规范005.lean#L405) · [第 68 条 · 条件义务](条文补录403.lean#L93) · [第 69 条 · 义务](行为规范005.lean#L409) · [第 70 条 · 义务](行为规范005.lean#L413) · [第 71 条 · 立即办理](条文补录1202.lean#L1105) · [第 72 条 · 条件义务](条文补录403.lean#L106) · [第 73 条 · 可选行为及其限定核对](条文补录7601.lean#L1756) · [第 74 条 · 义务](行为规范005.lean#L417) · [第 75 条 · 工作措施与目标分列核对](条文补录14820.lean#L88) · [第 76 条 · 直接负责事项](条文补录801.lean#L1916) · [第 77 条 · 会同办理](条文补录1202.lean#L1118) · [第 78 条 · 加强工作](条文补录1701.lean#L1390) · [第 79 条 · 条件许可行为](条文补录902.lean#L142) · [第 80 条 · 立即办理](条文补录1202.lean#L1131) · [第 81 条 · 明示主体的整句履行义务](条文补录14901.lean#L334) · [第 82 条 · 并列四项任务](条文补录1102.lean#L715) · [第 83 条 · 立即办理](条文补录1202.lean#L1144) · [第 84 条 · 须事先办理手续](条文补录1301.lean#L1651) · [第 85 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L587) · [第 86 条 · 罚款区间](条文补录004.lean#L1674) · [第 87 条 · 罚款区间](条文补录004.lean#L1688) · [第 88 条 · 罚款区间](条文补录004.lean#L1701) · [第 89 条 · 罚款区间](条文补录004.lean#L1715) · [第 90 条 · 罚款区间](条文补录004.lean#L1730) · [第 91 条 · 刑事责任分支](条文补录1002.lean#L676) · [第 92 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L373) · [93](天津市食品安全条例.lean#L11) · [第 94 条 · 施行日](条文补录004.lean#L1744) |
+| [天津新技术产业园区管理条例](原文/天津新技术产业园区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcdd97223bbb) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2066) · [2](天津新技术产业园区管理条例.lean#L44) · [第 3 条 · 职责清单中适用项目的记录](条文补录12801.lean#L250) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L964) · [第 5 条 · 鼓励事项](条文补录1502.lean#L698) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L1076) · [第 7 条 · 鼓励事项](条文补录1502.lean#L712) · [第 8 条 · 行使条件与完整事项](条文补录2101.lean#L831) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L1313) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L1259) · [第 11 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1361) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L334) · [第 13 条 · 办理管理主体](条文补录2201.lean#L1455) · [第 14 条 · 指定主体实际经办的核对](条文补录13901.lean#L741) · [第 15 条 · 明列经办方与办理记录](条文补录12401.lean#L177) · [第 16 条 · 可选组织及规划](条文补录3101.lean#L1342) · [第 17 条 · 按引导语核对前两项义务](条文补录16301.lean#L878) · [第 18 条 · 可选行为逐份记录核对](条文补录9101.lean#L840) · [19](天津新技术产业园区管理条例.lean#L58) · [20](天津新技术产业园区管理条例.lean#L11) · [第 21 条 · 首项明确行为的选择办理](条文补录18401.lean#L504) · [第 22 条 · 周期办理](条文补录1202.lean#L1157) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L1812) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L1832) · [第 25 条 · 并列行为核对](条文补录2301.lean#L1412) · [第 26 条 · 条件下的两项义务](条文补录602.lean#L1535) · [第 27 条 · 制度运行与推行核对](条文补录7201.lean#L1091) · [第 28 条 · 并列义务](条文补录403.lean#L119) · [第 29 条 · 并列四项任务](条文补录1102.lean#L728) · [第 30 条 · 两类引用要求核对](条文补录5201.lean#L1407) · [31](天津新技术产业园区管理条例.lean#L72) · [32](天津新技术产业园区管理条例.lean#L85) · [33](天津新技术产业园区管理条例.lean#L107) · [第 34 条 · 按引导语核对前两项的归属](条文补录16301.lean#L895) · [35](天津新技术产业园区管理条例.lean#L120) · [第 36 条 · 许可条件与依据](条文补录2101.lean#L844) · [第 37 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L162) · [第 38 条 · 前件合读与选择办理](条文补录15302.lean#L1541) · [第 39 条 · 前件合读与选择办理](条文补录15302.lean#L1559) · [第 40 条 · 施行日](条文补录14205.lean#L856) |
 | [天津滨海新区条例](原文/天津滨海新区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae8471aaf3918) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2096) · [2](天津滨海新区条例.lean#L11) · [第 3 条 · 前件合读与履行义务](条文补录15302.lean#L1595) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L1095) · [第 5 条 · 适用语境与履行义务](条文补录13801.lean#L980) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L1113) · [第 7 条 · 多项原则分项复核](条文补录5901.lean#L671) · [第 8 条 · 推进职责核对](条文补录2801.lean#L1352) · [第 9 条 · 义务](行为规范005.lean#L439) · [第 10 条 · 义务](行为规范005.lean#L443) · [第 11 条 · 分项义务](条文补录303.lean#L61) · [12](天津滨海新区条例.lean#L33) · [第 13 条 · 义务](行为规范005.lean#L447) · [第 14 条 · 义务](行为规范005.lean#L451) · [第 15 条 · 义务](行为规范005.lean#L455) · [第 16 条 · 义务](行为规范005.lean#L459) · [第 17 条 · 健全或完善事项](条文补录1601.lean#L1806) · [第 18 条 · 前件合读与履行义务](条文补录15302.lean#L1613) · [第 19 条 · 政策表述与事项](条文补录1902.lean#L1581) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15602.lean#L69) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L870) · [第 22 条 · 政策表述与事项](条文补录1902.lean#L1595) · [第 23 条 · 办理程度核对](条文补录2501.lean#L1352) · [第 24 条 · 支持职责核对](条文补录2801.lean#L1365) · [第 25 条 · 前件合读与履行义务](条文补录15302.lean#L1631) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L1609) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L1131) · [第 28 条 · 适用语境与履行义务](条文补录13801.lean#L997) · [第 29 条 · 选项和选项分句分别核对](条文补录10301.lean#L348) · [第 30 条 · 工作措施与目标分列核对](条文补录10402.lean#L145) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L1150) · [第 32 条 · 地方治理明确措施的记录](条文补录21101.lean#L886) · [第 33 条 · 前件合读与履行义务](条文补录15302.lean#L1649) · [第 34 条 · 并列三项任务](条文补录1102.lean#L767) · [第 35 条 · 办理程度核对](条文补录2501.lean#L1365) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L883) · [第 37 条 · 支持职责核对](条文补录2801.lean#L1378) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L1623) · [第 39 条 · 支持职责核对](条文补录2801.lean#L1391) · [第 40 条 · 加强工作力度核对](条文补录2801.lean#L1404) · [第 41 条 · 建立与健全事项](条文补录1601.lean#L1819) · [第 42 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L372) · [第 43 条 · 义务](行为规范005.lean#L463) · [第 44 条 · 加强工作力度核对](条文补录2801.lean#L1417) · [第 45 条 · 政策表述与事项](条文补录1902.lean#L1637) · [第 46 条 · 前件合读与履行义务](条文补录15302.lean#L1667) · [第 47 条 · 健全或完善事项](条文补录1602.lean#L12) · [第 48 条 · 主语或事项与履行记录](条文补录10701.lean#L1168) · [第 49 条 · 政策表述与事项](条文补录1902.lean#L1651) · [第 50 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L392) · [第 51 条 · 前件合读与履行义务](条文补录15302.lean#L1685) · [第 52 条 · 义务](行为规范005.lean#L467) · [第 53 条 · 文内指定范围与参照适用](条文补录21301.lean#L39) · [第 54 条 · 施行日](条文补录004.lean#L1770) |
 | [天津市专业技术人员和管理人员继续教育条例](原文/天津市专业技术人员和管理人员继续教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c7296b0800) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L30) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 义务](行为规范001.lean#L23) · [第 6 条 · 职责分工事项](条文补录801.lean#L11) · [第 7 条 · 实际情况和需要核对](条文补录7401.lean#L11) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 10 条 · 数量下限](条文补录101.lean#L24) · [第 11 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 12 条 · 主体许可行为](条文补录901.lean#L103) · [第 13 条 · 义务](行为规范001.lean#L27) · [第 14 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 16 条 · 义务](行为规范001.lean#L31) · [第 17 条 · 期限余量](数值规则.lean#L25) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 19 条 · 登记备案要求](条文补录2401.lean#L37) · [第 20 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 21 条 · 任一情形](条文补录001.lean#L155) · [第 22 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 23 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 24 条 · 施行日](条文补录14204.lean#L42) |
 | [天津市产品质量监督条例](原文/天津市产品质量监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd219872877) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 3 条 · 义务](行为规范001.lean#L38) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 任一情形](条文补录001.lean#L173) · [第 7 条 · 任一情形](条文补录001.lean#L193) · [第 8 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L28) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 10 条 · 分项义务](条文补录301.lean#L199) · [第 11 条 · 制定编制主体](条文补录2201.lean#L12) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 13 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 15 条 · 单类引用要求核对](条文补录5201.lean#L72) · [第 16 条 · 日数余量](条文补录001.lean#L213) · [第 17 条 · 日数余量](条文补录001.lean#L229) · [第 18 条 · 罚款区间](数值规则.lean#L38) · [第 19 条 · 罚款区间](条文补录001.lean#L242) · [第 20 条 · 同版引条前件](条文补录10201.lean#L12) · [第 21 条 · 罚款区间](条文补录001.lean#L255) · [第 22 条 · 罚款区间](条文补录001.lean#L268) · [第 23 条 · 罚款区间](条文补录001.lean#L281) · [第 24 条 · 罚款区间](条文补录001.lean#L295) · [第 25 条 · 罚款区间](条文补录001.lean#L308) · [第 26 条 · 罚款区间](条文补录001.lean#L321) · [第 27 条 · 分句条件义务](条文补录601.lean#L118) · [第 28 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 30 条 · 施行日](条文补录14204.lean#L118) |
@@ -9501,25 +12041,19 @@ example : mayAssignMunicipalPower true false true = false := by decide
 | [天津市公共电信基础设施建设和保护条例](原文/天津市公共电信基础设施建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282f2b2c729c) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 地域和事项](条文补录301.lean#L584) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L84) · [第 4 条 · 义务](行为规范001.lean#L475) · [第 5 条 · 直接负责事项](条文补录801.lean#L371) · [第 6 条 · 两项禁止](条文补录601.lean#L430) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L416) · [第 8 条 · 并列原则核对](条文补录1401.lean#L208) · [第 9 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 10 条 · 义务](行为规范001.lean#L479) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 12 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 13 条 · 并列行为核对](条文补录2301.lean#L222) · [第 14 条 · 数量下限](条文补录101.lean#L272) · [第 15 条 · 条件义务](条文补录401.lean#L600) · [第 16 条 · 标准规范核对](条文补录1401.lean#L221) · [第 17 条 · 依规办理核对](条文补录3801.lean#L110) · [第 18 条 · 明示程序对象和机关层级范围](条文补录30101.lean#L8) · [第 19 条 · 当时履责分支核对](条文补录3701.lean#L264) · [第 20 条 · 分句条件义务](条文补录601.lean#L443) · [第 21 条 · 分句条件义务](条文补录601.lean#L456) · [第 22 条 · 禁止行为](条文补录001.lean#L972) · [第 23 条 · 提前量](条文补录101.lean#L288) · [第 24 条 · 条件义务](条文补录401.lean#L613) · [第 25 条 · 罚款区间](条文补录001.lean#L990) · [第 26 条 · 罚款区间](条文补录001.lean#L1003) · [第 27 条 · 罚款区间](数值规则.lean#L208) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 29 条 · 施行日](条文补录14204.lean#L545) |
 | [天津市公园条例](原文/天津市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c6fd7f07d3) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L82) · [第 3 条 · 原则适用核对](条文补录3801.lean#L124) · [第 4 条 · 义务](行为规范001.lean#L486) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L146) · [第 6 条 · 鼓励事项](条文补录1501.lean#L894) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 8 条 · 义务](行为规范001.lean#L490) · [第 9 条 · 规划方案核对](条文补录1401.lean#L234) · [第 10 条 · 条件义务](条文补录401.lean#L626) · [第 11 条 · 分项义务](条文补录301.lean#L600) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L390) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L282) · [第 14 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 15 条 · 并列行为核对](条文补录2301.lean#L236) · [第 16 条 · 并列行为核对](条文补录2301.lean#L250) · [第 17 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 18 条 · 协调关系核对](条文补录2701.lean#L194) · [第 19 条 · 义务](行为规范001.lean#L494) · [第 20 条 · 清单义务适用](条文补录2001.lean#L97) · [第 21 条 · 当时履责分支核对](条文补录3701.lean#L278) · [第 22 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 23 条 · 必经手续要求](条文补录3501.lean#L55) · [第 24 条 · 清单义务适用](条文补录2001.lean#L111) · [第 25 条 · 清单义务适用](条文补录2001.lean#L125) · [第 26 条 · 阶段义务](条文补录501.lean#L106) · [第 27 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 28 条 · 分项义务](条文补录301.lean#L621) · [第 29 条 · 鼓励事项](条文补录1501.lean#L908) · [第 30 条 · 同版引款前件](条文补录10201.lean#L30) · [第 31 条 · 罚款区间](数值规则.lean#L221) · [第 32 条 · 罚款区间](条文补录001.lean#L1021) · [第 33 条 · 完整前件与可选分支](条文补录13201.lean#L62) · [第 34 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L119) · [第 35 条 · 条件许可行为](条文补录901.lean#L493) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 37 条 · 施行日](条文补录14204.lean#L559) |
 | [天津市公路管理条例](原文/天津市公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016835beb3b10891) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 原则适用核对](条文补录3801.lean#L138) · [第 4 条 · 义务](行为规范001.lean#L528) · [第 5 条 · 职责分工事项](条文补录801.lean#L401) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L251) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L1259) · [第 8 条 · 并列原则核对](条文补录1401.lean#L247) · [第 9 条 · 会同机构与办理环节](条文补录7501.lean#L41) · [第 10 条 · 条件义务](条文补录401.lean#L639) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L532) · [第 12 条 · 办理管理主体](条文补录2201.lean#L259) · [第 13 条 · 分句条件义务](条文补录601.lean#L469) · [第 14 条 · 禁止](行为规范001.lean#L532) · [第 15 条 · 并列原则分项复核](条文补录5901.lean#L161) · [第 16 条 · 条件禁止](条文补录401.lean#L652) · [第 17 条 · 可选事项正反记录核对](条文补录9701.lean#L552) · [第 18 条 · 条件义务](条文补录401.lean#L665) · [第 19 条 · 按参照援引核对办理](条文补录9401.lean#L202) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L695) · [第 21 条 · 义务](行为规范001.lean#L536) · [第 22 条 · 义务](行为规范001.lean#L540) · [第 23 条 · 阶段义务](条文补录501.lean#L119) · [第 24 条 · 阶段义务](条文补录501.lean#L132) · [第 25 条 · 条件义务](条文补录401.lean#L678) · [第 26 条 · 义务](行为规范001.lean#L544) · [第 27 条 · 条件义务](条文补录401.lean#L691) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L267) · [第 29 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L62) · [第 30 条 · 期限余量](数值规则.lean#L234) · [第 31 条 · 分句条件义务](条文补录601.lean#L482) · [第 32 条 · 并列两项任务](条文补录1101.lean#L1105) · [第 33 条 · 条件义务](条文补录401.lean#L704) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L495) · [第 35 条 · 条件义务](条文补录401.lean#L717) · [第 36 条 · 及时办理](条文补录1201.lean#L403) · [第 37 条 · 批准或同意等前提](条文补录501.lean#L145) · [第 38 条 · 依规办理核对](条文补录3801.lean#L152) · [第 39 条 · 条件下的两项禁止](条文补录601.lean#L508) · [第 40 条 · 并列两项任务](条文补录1101.lean#L1118) · [第 41 条 · 行动与明示依据核对](条文补录2501.lean#L325) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L283) · [第 43 条 · 规定要求核对](条文补录1401.lean#L260) · [第 44 条 · 分项禁止](条文补录301.lean#L662) · [第 45 条 · 规定要求核对](条文补录1401.lean#L273) · [第 46 条 · 指定主体实际经办的核对](条文补录13901.lean#L112) · [第 47 条 · 义务](行为规范001.lean#L548) · [第 48 条 · 事项与原文指定办理方](条文补录18801.lean#L45) · [第 49 条 · 规定要求核对](条文补录1401.lean#L286) · [第 50 条 · 统筹职责核对](条文补录2801.lean#L429) · [第 51 条 · 适用语境与履行义务](条文补录13801.lean#L181) · [第 52 条 · 前件合读与履行义务](条文补录15301.lean#L713) · [第 53 条 · 义务](行为规范001.lean#L552) · [第 54 条 · 制度建设动作核对](条文补录7201.lean#L221) · [第 55 条 · 罚款上限](条文补录101.lean#L301) · [第 56 条 · 罚款区间](条文补录001.lean#L1091) · [第 57 条 · 处理依据转引核对](条文补录13701.lean#L101) · [第 58 条 · 条件许可行为](条文补录901.lean#L506) · [第 59 条 · 数量下限](条文补录101.lean#L312) · [第 60 条 · 施行日](条文补录14204.lean#L573) |
-| [天津市养老服务促进条例](原文/天津市养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7cbadb628c) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 地域和事项](条文补录301.lean#L682) · [第 3 条 · 适应关系核对](条文补录2701.lean#L207) · [第 4 条 · 义务](行为规范001.lean#L559) · [第 5 条 · 分工和明示地域核对](条文补录6801.lean#L85) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L677) · [第 7 条 · 村居委员会职责](条文补录701.lean#L521) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L442) · [第 9 条 · 明列依据与办理记录核对](条文补录7401.lean#L161) · [第 10 条 · 义务](行为规范001.lean#L563) · [第 11 条 · 当时履责分支核对](条文补录3701.lean#L292) · [第 12 条 · 分句条件义务](条文补录601.lean#L521) · [第 13 条 · 义务](行为规范001.lean#L567) · [第 14 条 · 并列行为核对](条文补录2301.lean#L264) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L221) · [第 16 条 · 义务](行为规范001.lean#L571) · [第 17 条 · 义务](行为规范001.lean#L575) · [第 18 条 · 义务](行为规范001.lean#L579) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L534) · [第 20 条 · 并列两项任务](条文补录1101.lean#L1131) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L1273) · [第 22 条 · 支持事项](条文补录1501.lean#L922) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L936) · [第 24 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 25 条 · 义务](行为规范001.lean#L583) · [第 26 条 · 登记备案要求](条文补录2401.lean#L206) · [第 27 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 28 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [第 29 条 · 鼓励事项](条文补录1501.lean#L950) · [第 30 条 · 义务](行为规范001.lean#L587) · [第 31 条 · 公示公开要求](条文补录2401.lean#L219) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L306) · [第 33 条 · 义务](行为规范001.lean#L591) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L467) · [第 35 条 · 义务](行为规范001.lean#L595) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L1287) · [第 37 条 · 加强工作](条文补录1701.lean#L545) · [第 38 条 · 鼓励与支持事项](条文补录1501.lean#L964) · [第 39 条 · 工作措施与目标分列核对](条文补录10401.lean#L1038) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L1301) · [第 41 条 · 义务](行为规范001.lean#L599) · [第 42 条 · 条件许可行为](条文补录901.lean#L519) · [第 43 条 · 两类引用要求核对](条文补录5201.lean#L297) · [第 44 条 · 义务](行为规范001.lean#L603) · [第 46 条 · 指定主体实际经办的核对](条文补录13901.lean#L129) · [第 47 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 48 条 · 政策表述与事项](条文补录1901.lean#L1315) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 51 条 · 责令事项核对](条文补录2601.lean#L26) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 53 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L102) · [第 54 条 · 施行日](条文补录001.lean#L1248) |
 | [天津市农业机械化促进条例](原文/天津市农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcae57063176c) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L476) · [第 2 条 · 地域和事项](条文补录301.lean#L699) · [第 3 条 · 义务](行为规范001.lean#L610) · [第 4 条 · 直接负责事项](条文补录801.lean#L416) · [第 5 条 · 制度建设动作核对](条文补录7201.lean#L236) · [第 6 条 · 鼓励事项](条文补录1501.lean#L978) · [第 7 条 · 义务](行为规范001.lean#L614) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L72) · [第 9 条 · 支持事项](条文补录1501.lean#L992) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L1329) · [第 11 条 · 义务](行为规范001.lean#L618) · [第 12 条 · 义务](行为规范001.lean#L622) · [第 13 条 · 义务](行为规范001.lean#L626) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L1343) · [第 15 条 · 鼓励与支持事项](条文补录1501.lean#L1006) · [第 16 条 · 分句条件义务](条文补录601.lean#L534) · [第 17 条 · 标准规范核对](条文补录1401.lean#L299) · [第 18 条 · 义务](行为规范001.lean#L630) · [第 19 条 · 并列行为核对](条文补录2301.lean#L278) · [第 20 条 · 数量下限](条文补录101.lean#L326) · [第 21 条 · 分句条件义务](条文补录601.lean#L547) · [第 22 条 · 义务](行为规范001.lean#L634) · [第 23 条 · 加强工作](条文补录1701.lean#L558) · [第 24 条 · 义务](行为规范001.lean#L638) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1357) · [第 26 条 · 义务](行为规范001.lean#L642) · [第 27 条 · 义务](行为规范001.lean#L646) · [第 28 条 · 义务](行为规范001.lean#L650) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L1371) · [第 30 条 · 指定主体实际经办的核对](条文补录13901.lean#L146) · [第 31 条 · 支持事项](条文补录1501.lean#L1020) · [第 32 条 · 许可条件与依据](条文补录2101.lean#L259) · [第 33 条 · 义务](行为规范001.lean#L654) · [第 34 条 · 单类引用要求核对](条文补录5201.lean#L312) · [第 35 条 · 列明手段与对应事项核对](条文补录9001.lean#L71) · [第 36 条 · 明列依据与办理记录核对](条文补录7401.lean#L176) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L1385) · [第 38 条 · 义务](行为规范001.lean#L658) · [第 39 条 · 工作日数余量](条文补录001.lean#L1261) · [第 40 条 · 工作日数余量](条文补录001.lean#L1275) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L731) · [第 42 条 · 周期办理](条文补录1201.lean#L416) · [第 43 条 · 义务](行为规范001.lean#L662) · [第 44 条 · 义务](行为规范001.lean#L666) · [第 45 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L82) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 48 条 · 罚款区间](条文补录001.lean#L1288) · [第 49 条 · 罚款区间](数值规则.lean#L261) · [第 50 条 · 罚款区间](条文补录001.lean#L1302) · [第 51 条 · 罚款上限](条文补录101.lean#L339) · [第 52 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 54 条 · 施行日](条文补录14204.lean#L604) |
 | [天津市农民教育培训条例](原文/天津市农民教育培训条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf2aa20f0d) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L521) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 原则适用核对](条文补录3801.lean#L180) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L532) · [第 5 条 · 并列义务](条文补录401.lean#L730) · [第 6 条 · 直接负责事项](条文补录801.lean#L431) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L545) · [第 8 条 · 义务](行为规范001.lean#L696) · [第 9 条 · 并列行为核对](条文补录2301.lean#L306) · [第 10 条 · 阶段义务](条文补录501.lean#L184) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L558) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L572) · [第 13 条 · 义务](行为规范001.lean#L700) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L357) · [第 15 条 · 按项核对可选方式](条文补录9301.lean#L233) · [第 16 条 · 各级职责](条文补录701.lean#L547) · [第 17 条 · 并列行为核对](条文补录2301.lean#L320) · [第 18 条 · 擅自行为限制](条文补录1301.lean#L234) · [第 19 条 · 义务](行为规范001.lean#L704) · [第 20 条 · 可选行为记录](条文补录9901.lean#L240) · [第 21 条 · 罚款区间](数值规则.lean#L287) · [第 22 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L130) · [第 23 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L147) · [第 24 条 · 施行日](条文补录14204.lean#L649) |
 | [天津市制定地方性法规听证办法](原文/天津市制定地方性法规听证办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128384d1877c6) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 可选议事与提交程序](条文补录3101.lean#L418) · [第 3 条 · 原则适用核对](条文补录3801.lean#L194) · [第 4 条 · 任一情形](条文补录001.lean#L1444) · [第 5 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L315) · [第 7 条 · 按项核对列明范围](条文补录9301.lean#L250) · [第 8 条 · 决定审批主体](条文补录2201.lean#L272) · [第 9 条 · 阶段义务](条文补录501.lean#L210) · [第 10 条 · 义务](行为规范001.lean#L750) · [第 11 条 · 并列行为核对](条文补录2301.lean#L334) · [第 12 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 13 条 · 可选申请及提议](条文补录3101.lean#L432) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 15 条 · 条件许可行为](条文补录901.lean#L545) · [第 16 条 · 事项发生阶段核对](条文补录7001.lean#L86) · [第 17 条 · 可选行为记录](条文补录9901.lean#L259) · [第 18 条 · 义务](行为规范001.lean#L754) · [第 19 条 · 完整引文语境下的履行义务](条文补录17801.lean#L101) · [第 20 条 · 期限余量](数值规则.lean#L318) · [第 21 条 · 分句条件义务](条文补录601.lean#L599) · [第 22 条 · 及时办理](条文补录1201.lean#L494) · [第 23 条 · 可选议事与提交程序](条文补录3101.lean#L446) · [第 24 条 · 施行日](条文补录14204.lean#L663) |
 | [天津市劳动和社会保障监察条例](原文/天津市劳动和社会保障监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a56b812ef3) | 32 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L174) · [第 2 条 · 地域和事项](条文补录301.lean#L816) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L84) · [第 4 条 · 并列行为核对](条文补录2301.lean#L348) · [第 5 条 · 直接负责事项](条文补录801.lean#L461) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L272) · [第 8 条 · 选项和选项分句分别核对](条文补录10301.lean#L44) · [第 9 条 · 分项义务](条文补录301.lean#L832) · [第 10 条 · 逐项职权核对](条文补录4301.lean#L28) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L767) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L216) · [第 13 条 · 如实提供](条文补录1201.lean#L520) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L285) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L163) · [第 16 条 · 并列行为核对](条文补录2301.lean#L362) · [第 17 条 · 义务](行为规范001.lean#L816) · [第 18 条 · 日数余量](条文补录001.lean#L1592) · [第 19 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 20 条 · 期限余量](数值规则.lean#L349) · [第 21 条 · 处罚条件及认定核对](条文补录13701.lean#L155) · [第 22 条 · 条件授权分支核对](条文补录3701.lean#L320) · [第 23 条 · 阶段义务](条文补录501.lean#L249) · [第 24 条 · 罚款区间](条文补录001.lean#L1609) · [第 25 条 · 罚款区间](条文补录001.lean#L1622) · [第 26 条 · 罚款区间](条文补录001.lean#L1635) · [第 27 条 · 罚款区间](条文补录001.lean#L1651) · [第 28 条 · 限期指令核对](条文补录2601.lean#L40) · [第 29 条 · 罚款区间](条文补录001.lean#L1665) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L123) · [第 31 条 · 列明范围的单向归入](条文补录19401.lean#L56) · [第 32 条 · 施行日](条文补录14204.lean#L694) |
-| [天津市医疗纠纷处置条例](原文/天津市医疗纠纷处置条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c419a604fe) | 40 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L47) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L102) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L785) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1170) · [第 6 条 · 义务](行为规范001.lean#L823) · [第 7 条 · 配合职责核对](条文补录2801.lean#L481) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L803) · [第 9 条 · 规定要求核对](条文补录1401.lean#L325) · [第 10 条 · 主体许可行为](条文补录901.lean#L558) · [第 11 条 · 明示主体的整句履行义务](条文补录14901.lean#L113) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 13 条 · 义务](行为规范001.lean#L827) · [第 14 条 · 义务](行为规范001.lean#L831) · [第 15 条 · 数量上限](条文补录101.lean#L387) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L821) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L233) · [第 18 条 · 前件合读与选择办理](条文补录15301.lean#L839) · [第 19 条 · 期限余量](数值规则.lean#L375) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L857) · [第 21 条 · 分项义务](条文补录301.lean#L874) · [第 22 条 · 办理事项与权限核对](条文补录9801.lean#L156) · [第 23 条 · 主体许可行为](条文补录901.lean#L571) · [第 24 条 · 工作日数余量](条文补录001.lean#L1697) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L220) · [第 26 条 · 如实提供](条文补录1201.lean#L546) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L875) · [第 28 条 · 义务](行为规范001.lean#L835) · [第 29 条 · 单独分句中的履行义务](条文补录16401.lean#L155) · [第 31 条 · 相邻行为分别核对义务与禁止](条文补录17701.lean#L30) · [第 32 条 · 义务](行为规范001.lean#L839) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 34 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L173) · [第 35 条 · 任一情形](条文补录001.lean#L1710) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 37 条 · 责令事项核对](条文补录2601.lean#L54) · [第 38 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L181) · [第 39 条 · 前件合读与选择办理](条文补录15301.lean#L893) · [第 40 条 · 施行日](条文补录14401.lean#L45) |
 | [天津市华侨权益保护条例](原文/天津市华侨权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e018585bf79401a16) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 两类引用要求核对](条文补录5201.lean#L372) · [第 3 条 · 原则适用核对](条文补录3801.lean#L208) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L1413) · [第 5 条 · 义务](行为规范001.lean#L846) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L1057) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L390) · [第 8 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L612) · [第 10 条 · 适用语境与选择办理](条文补录13801.lean#L232) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L929) · [第 12 条 · 条件义务](条文补录401.lean#L795) · [第 13 条 · 条件义务](条文补录401.lean#L808) · [第 14 条 · 转引依据与办理记录](条文补录13501.lean#L90) · [第 15 条 · 支持事项](条文补录1501.lean#L1090) · [第 16 条 · 分句条件义务](条文补录601.lean#L638) · [第 17 条 · 条件义务](条文补录401.lean#L821) · [第 18 条 · 条件许可行为](条文补录901.lean#L584) · [第 19 条 · 行动与明示依据核对](条文补录2501.lean#L403) · [第 20 条 · 分句条件义务](条文补录601.lean#L651) · [第 21 条 · 鼓励与支持事项](条文补录1501.lean#L1104) · [第 22 条 · 普遍禁止](条文补录701.lean#L573) · [第 23 条 · 可选行为及其限定核对](条文补录7601.lean#L332) · [第 24 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L1427) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L488) · [第 27 条 · 可选议事与提交程序](条文补录3101.lean#L502) · [第 28 条 · 义务](行为规范001.lean#L850) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L1441) · [第 30 条 · 分句条件义务](条文补录601.lean#L664) · [第 31 条 · 义务](行为规范001.lean#L854) · [第 32 条 · 逐项可选行为核对](条文补录7901.lean#L50) · [第 33 条 · 及时办理](条文补录1201.lean#L585) · [第 34 条 · 前件和对应事项之事实前提](条文补录19501.lean#L242) · [第 35 条 · 施行日](条文补录001.lean#L1728) |
 | [天津市历史文化名城保护条例](原文/天津市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a156974ced439f) | 50 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L210) · [第 2 条 · 地域和事项](条文补录301.lean#L932) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L430) · [第 4 条 · 义务](行为规范001.lean#L861) · [第 5 条 · 直接负责事项](条文补录801.lean#L491) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L610) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L1455) · [第 8 条 · 义务](行为规范001.lean#L865) · [第 9 条 · 地方治理明确措施的记录](条文补录21101.lean#L202) · [第 10 条 · 奖励适用对象核对](条文补录4801.lean#L87) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L236) · [第 12 条 · 列举事项的分项归属](条文补录12801.lean#L80) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L449) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L387) · [第 15 条 · 报批后单项程序核对](条文补录4501.lean#L64) · [第 16 条 · 制定编制主体](条文补录2201.lean#L298) · [第 17 条 · 制定编制主体](条文补录2201.lean#L311) · [第 18 条 · 条件许可行为](条文补录901.lean#L597) · [第 19 条 · 前件与履行记录](条文补录10701.lean#L230) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L516) · [第 21 条 · 义务](行为规范001.lean#L869) · [第 22 条 · 分项义务](条文补录301.lean#L948) · [第 23 条 · 明列依据与办理记录核对](条文补录7401.lean#L251) · [第 24 条 · 规划方案核对](条文补录1401.lean#L338) · [第 25 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L147) · [第 26 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 27 条 · 规定要求核对](条文补录1401.lean#L351) · [第 28 条 · 数量下限](条文补录101.lean#L405) · [第 29 条 · 义务](行为规范001.lean#L873) · [第 30 条 · 义务](行为规范001.lean#L877) · [第 31 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L198) · [第 32 条 · 按明文援引核对办理](条文补录9401.lean#L240) · [第 33 条 · 分句条件禁止](条文补录601.lean#L677) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L347) · [第 35 条 · 义务](行为规范001.lean#L881) · [第 36 条 · 并列原则分项复核](条文补录5901.lean#L206) · [第 37 条 · 工作措施与目标分列核对](条文补录10401.lean#L1076) · [第 38 条 · 层级履行核对](条文补录4701.lean#L283) · [第 39 条 · 鼓励事项](条文补录1501.lean#L1118) · [第 40 条 · 地方治理明确措施的记录](条文补录21101.lean#L221) · [第 41 条 · 义务](行为规范001.lean#L885) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1469) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L1483) · [第 44 条 · 义务](行为规范001.lean#L889) · [第 45 条 · 义务](行为规范001.lean#L893) · [第 46 条 · 并列两项任务](条文补录1101.lean#L1196) · [第 47 条 · 适用语境与行使权利](条文补录13801.lean#L249) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L559) · [第 49 条 · 另有规定援引核对](条文补录8001.lean#L146) · [第 50 条 · 施行日](条文补录001.lean#L1741) |
 | [天津市历史风貌建筑保护条例](原文/天津市历史风貌建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebffaec346638) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L566) · [第 2 条 · 地域和事项](条文补录301.lean#L970) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 并列原则核对](条文补录1401.lean#L364) · [第 5 条 · 义务](行为规范001.lean#L900) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L100) · [第 7 条 · 直接负责事项](条文补录801.lean#L506) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L696) · [第 9 条 · 明列事项的承办核对](条文补录10601.lean#L131) · [第 10 条 · 权利和权利分句分别核对](条文补录10301.lean#L76) · [第 11 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L102) · [第 12 条 · 择一事由和适用性核对](条文补录7901.lean#L69) · [第 13 条 · 分类列举的正向归入](条文补录21201.lean#L12) · [第 14 条 · 可选程序对象核对](条文补录2901.lean#L96) · [第 15 条 · 会同机构与办理环节](条文补录7501.lean#L71) · [第 16 条 · 普遍禁止](条文补录701.lean#L586) · [第 17 条 · 事项发生阶段核对](条文补录7001.lean#L101) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L266) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 20 条 · 清单义务适用](条文补录2001.lean#L153) · [第 21 条 · 分句条件义务](条文补录601.lean#L690) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L348) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L703) · [第 24 条 · 禁止行为](条文补录001.lean#L1754) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L282) · [第 27 条 · 适用语境与履行义务](条文补录13801.lean#L283) · [第 28 条 · 及时办理](条文补录1201.lean#L598) · [第 29 条 · 同案两步履行核对](条文补录6001.lean#L130) · [第 30 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 31 条 · 义务](行为规范001.lean#L904) · [第 32 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 33 条 · 办理程度核对](条文补录2501.lean#L416) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L363) · [第 35 条 · 义务](行为规范001.lean#L908) · [第 36 条 · 义务](行为规范001.lean#L912) · [第 37 条 · 义务](行为规范001.lean#L916) · [第 38 条 · 两项措施逐项核对](条文补录10401.lean#L1095) · [第 39 条 · 罚款上限](条文补录101.lean#L418) · [第 40 条 · 责令事项及前提核对](条文补录13701.lean#L173) · [第 41 条 · 罚款区间](条文补录001.lean#L1776) · [第 42 条 · 罚款区间](条文补录001.lean#L1791) · [第 43 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L215) · [第 44 条 · 罚款区间](数值规则.lean#L388) · [第 45 条 · 罚款区间](条文补录001.lean#L1804) · [第 46 条 · 完整前件与可选分支](条文补录13201.lean#L79) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L572) · [第 48 条 · 条件许可行为](条文补录901.lean#L610) · [第 49 条 · 施行日](条文补录14204.lean#L739) |
 | [天津市反食品浪费若干规定](原文/天津市反食品浪费若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a3dc5eb2617) | 34 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L228) · [第 2 条 · 地域和事项](条文补录301.lean#L986) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L1497) · [第 4 条 · 义务](行为规范001.lean#L923) · [第 5 条 · 加强工作](条文补录1701.lean#L597) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1209) · [第 7 条 · 义务](行为规范001.lean#L927) · [第 8 条 · 义务](行为规范001.lean#L931) · [第 9 条 · 村居委员会职责](条文补录701.lean#L599) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L494) · [第 11 条 · 办理程度核对](条文补录2501.lean#L429) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L272) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L507) · [第 14 条 · 义务](行为规范001.lean#L935) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L334) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L300) · [第 17 条 · 为字限定与同案行为核对](条文补录8101.lean#L161) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L1511) · [第 19 条 · 义务](行为规范001.lean#L939) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L611) · [第 21 条 · 明示途径核对](条文补录2701.lean#L285) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L520) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L1525) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L300) · [第 25 条 · 明示途径核对](条文补录2701.lean#L298) · [第 26 条 · 权利行使逐份记录核对](条文补录9101.lean#L318) · [第 27 条 · 加强工作](条文补录1701.lean#L610) · [第 28 条 · 机关承办候选逐项核对](条文补录6601.lean#L58) · [第 29 条 · 完整前件与指定办理分支](条文补录13201.lean#L96) · [第 30 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L48) · [第 31 条 · 罚款区间](条文补录001.lean#L1817) · [第 32 条 · 罚款区间](条文补录001.lean#L1831) · [第 33 条 · 罚款区间](数值规则.lean#L401) · [第 34 条 · 施行日](条文补录14204.lean#L753) |
 | [天津市商品房管理条例](原文/天津市商品房管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef80c3e4d2dd4) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L596) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L151) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L379) · [第 4 条 · 直接负责事项](条文补录801.lean#L521) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L380) · [第 6 条 · 阶段义务](条文补录501.lean#L288) · [第 7 条 · 分句条件义务](条文补录601.lean#L755) · [第 8 条 · 义务](行为规范001.lean#L965) · [第 9 条 · 期限余量](数值规则.lean#L427) · [第 10 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L9) · [第 11 条 · 工作日数余量](条文补录001.lean#L1936) · [第 12 条 · 分句条件义务](条文补录601.lean#L768) · [第 13 条 · 义务](行为规范001.lean#L969) · [第 14 条 · 日数余量](条文补录001.lean#L1955) · [第 15 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 16 条 · 条件禁止](条文补录401.lean#L847) · [第 17 条 · 工作日数余量](条文补录001.lean#L1970) · [第 18 条 · 并列行为核对](条文补录2301.lean#L376) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L781) · [第 20 条 · 分项义务](条文补录301.lean#L1087) · [第 21 条 · 义务和义务分句分别核对](条文补录10301.lean#L92) · [第 22 条 · 日数余量](条文补录001.lean#L1991) · [第 23 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 24 条 · 明确事项核对](条文补录3001.lean#L155) · [第 25 条 · 前件和对应事项之同时办理](条文补录19501.lean#L260) · [第 26 条 · 前件合读与选择办理](条文补录15301.lean#L947) · [第 27 条 · 义务限定核对·时间地点或场合](条文补录14822.lean#L12) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L362) · [第 29 条 · 主语或事项与履行记录](条文补录10701.lean#L266) · [第 30 条 · 条件义务](条文补录401.lean#L860) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L284) · [第 32 条 · 行动合法性核对](条文补录2501.lean#L442) · [第 33 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L66) · [第 34 条 · 日数余量](条文补录001.lean#L2005) · [第 35 条 · 日数余量](条文补录001.lean#L2018) · [第 36 条 · 条件授权分支核对](条文补录3701.lean#L376) · [第 37 条 · 任一情形](条文补录001.lean#L2038) · [第 38 条 · 任一情形](条文补录001.lean#L2055) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L585) · [第 40 条 · 处罚条件及认定核对](条文补录13701.lean#L209) · [第 41 条 · 罚款区间](条文补录001.lean#L2073) · [第 42 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L209) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 44 条 · 施行日](条文补录14204.lean#L784) |
-| [天津市图书报刊管理条例](原文/天津市图书报刊管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efcca493b3b8a) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L611) · [第 2 条 · 地域和事项](条文补录301.lean#L1106) · [第 3 条 · 同案履行及禁止核对](条文补录6001.lean#L145) · [第 4 条 · 义务](行为规范001.lean#L976) · [第 5 条 · 直接负责事项](条文补录801.lean#L536) · [第 6 条 · 日数余量](条文补录001.lean#L2086) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L396) · [第 8 条 · 明示前提的承办核对](条文补录10601.lean#L148) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L390) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 12 条 · 规定要求核对](条文补录1401.lean#L377) · [第 13 条 · 日数余量](条文补录001.lean#L2102) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 15 条 · 单独分句中的禁止行为](条文补录16401.lean#L191) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 17 条 · 完整引文语境下的履行义务](条文补录17801.lean#L119) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L281) · [第 19 条 · 日数余量](条文补录001.lean#L2119) · [第 21 条 · 分项义务](条文补录301.lean#L1124) · [第 22 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L9) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L402) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L794) · [第 25 条 · 期限余量](数值规则.lean#L441) · [第 26 条 · 按引导语核对前两项的归属](条文补录16301.lean#L232) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L412) · [第 28 条 · 日数余量](条文补录001.lean#L2134) · [第 29 条 · 同案两步履行核对](条文补录6001.lean#L160) · [第 30 条 · 日数余量](条文补录001.lean#L2148) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L302) · [第 32 条 · 分项义务](条文补录301.lean#L1143) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L227) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 35 条 · 分句明示条件·完整前件与行权分支](条文补录16101.lean#L232) · [第 36 条 · 司法机关追究分支](条文补录1001.lean#L624) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L227) · [第 38 条 · 施行日](条文补录14204.lean#L798) |
 | [天津市土地管理条例](原文/天津市土地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e735a017d8e9144b21d00) | 81 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L626) · [第 2 条 · 地域和事项](条文补录301.lean#L1164) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L259) · [第 4 条 · 义务](行为规范001.lean#L983) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 6 条 · 办理管理主体](条文补录2201.lean#L324) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L632) · [第 8 条 · 组织实施主体](条文补录2201.lean#L337) · [第 9 条 · 完整前件与排除分支](条文补录13201.lean#L113) · [第 10 条 · 义务](行为规范001.lean#L987) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L175) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L395) · [第 13 条 · 义务](行为规范001.lean#L991) · [第 14 条 · 义务](行为规范001.lean#L995) · [第 15 条 · 明示办理机关与程序步骤](条文补录29201.lean#L62) · [第 16 条 · 日数余量](条文补录001.lean#L2163) · [第 17 条 · 条件义务](条文补录401.lean#L873) · [第 18 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L468) · [第 19 条 · 分句条件义务](条文补录601.lean#L807) · [第 20 条 · 义务](行为规范001.lean#L999) · [第 21 条 · 并列义务](条文补录401.lean#L886) · [第 22 条 · 条件义务](条文补录401.lean#L899) · [第 23 条 · 义务](行为规范001.lean#L1003) · [第 24 条 · 分句条件义务](条文补录601.lean#L820) · [第 25 条 · 组织活动](条文补录1701.lean#L636) · [第 26 条 · 义务](行为规范001.lean#L1007) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L637) · [第 28 条 · 义务接收对象核对](条文补录2901.lean#L110) · [第 29 条 · 规定要求核对](条文补录1401.lean#L390) · [第 30 条 · 明列依据与办理记录核对](条文补录7401.lean#L296) · [第 31 条 · 数量上限](条文补录101.lean#L429) · [第 32 条 · 明确要求的前件与履行记录](条文补录17201.lean#L67) · [第 33 条 · 义务](行为规范001.lean#L1011) · [第 34 条 · 义务](行为规范001.lean#L1015) · [第 35 条 · 行动合法性核对](条文补录2501.lean#L455) · [第 36 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 37 条 · 条件与规范方向核对](条文补录7001.lean#L131) · [第 38 条 · 数量下限](条文补录101.lean#L443) · [第 39 条 · 义务](行为规范001.lean#L1019) · [第 40 条 · 期限余量](数值规则.lean#L456) · [第 41 条 · 同案两步履行核对](条文补录6001.lean#L190) · [第 42 条 · 纳入或列入事项](条文补录1601.lean#L636) · [第 43 条 · 日数余量](条文补录001.lean#L2177) · [第 44 条 · 工作措施与目标分列核对](条文补录10401.lean#L1114) · [第 45 条 · 按明文援引核对办理](条文补录9401.lean#L259) · [第 46 条 · 制定编制主体](条文补录2201.lean#L350) · [第 47 条 · 分句条件义务](条文补录601.lean#L833) · [第 48 条 · 分句条件义务](条文补录601.lean#L846) · [第 49 条 · 分句条件义务](条文补录601.lean#L859) · [第 50 条 · 条件许可行为](条文补录901.lean#L623) · [第 51 条 · 规划方案核对](条文补录1401.lean#L403) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 54 条 · 可选组织及规划](条文补录3101.lean#L530) · [第 55 条 · 分句条件义务](条文补录601.lean#L872) · [第 56 条 · 鼓励事项](条文补录1501.lean#L1132) · [第 57 条 · 禁止行为与对象同案核对](条文补录7601.lean#L428) · [第 58 条 · 直接负责事项](条文补录801.lean#L551) · [第 59 条 · 选择分支的明文例外](条文补录11501.lean#L12) · [第 60 条 · 分工和事项分别核对](条文补录6801.lean#L130) · [第 61 条 · 会同办理](条文补录1201.lean#L650) · [第 62 条 · 编制文件](条文补录1601.lean#L649) · [第 63 条 · 规定要求核对](条文补录1401.lean#L416) · [第 64 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L118) · [第 65 条 · 逐项可选行为核对](条文补录7901.lean#L90) · [第 66 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 67 条 · 义务](行为规范001.lean#L1023) · [第 68 条 · 义务](行为规范001.lean#L1027) · [第 69 条 · 刑事责任分支](条文补录1001.lean#L637) · [第 70 条 · 刑事责任分支](条文补录1001.lean#L650) · [第 71 条 · 倍数罚款](条文补录101.lean#L457) · [第 72 条 · 倍数罚款](条文补录101.lean#L471) · [第 73 条 · 倍数罚款](条文补录101.lean#L485) · [第 74 条 · 罚款区间](条文补录001.lean#L2192) · [第 75 条 · 罚款区间](条文补录001.lean#L2206) · [第 76 条 · 责令限期改正事项核对](条文补录8901.lean#L41) · [第 77 条 · 明列经办方与办理记录](条文补录12401.lean#L87) · [第 78 条 · 日数余量](条文补录001.lean#L2219) · [第 79 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L245) · [第 80 条 · 刑事责任分支](条文补录1001.lean#L663) · [第 81 条 · 施行日](条文补录14204.lean#L815) |
 | [天津市土壤污染防治条例](原文/天津市土壤污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcadc4da116f8) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L641) · [第 2 条 · 地域和事项](条文补录301.lean#L1180) · [第 3 条 · 原则适用核对](条文补录3801.lean#L236) · [第 4 条 · 义务](行为规范001.lean#L1034) · [第 5 条 · 职责分工事项](条文补录801.lean#L566) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L251) · [第 7 条 · 义务](行为规范001.lean#L1038) · [第 8 条 · 制度建立和完善分项核对](条文补录7201.lean#L266) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L1539) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L533) · [第 11 条 · 义务](行为规范001.lean#L1042) · [第 12 条 · 登记备案要求](条文补录2401.lean#L232) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L145) · [第 14 条 · 会同办理](条文补录1201.lean#L663) · [第 15 条 · 义务](行为规范001.lean#L1046) · [第 16 条 · 行动合法性核对](条文补录2501.lean#L468) · [第 17 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L62) · [第 18 条 · 义务](行为规范001.lean#L1050) · [第 19 条 · 条件义务](条文补录401.lean#L912) · [第 20 条 · 分句条件义务](条文补录601.lean#L885) · [第 21 条 · 加强工作](条文补录1701.lean#L649) · [第 22 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L79) · [第 23 条 · 会同办理](条文补录1201.lean#L676) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L317) · [第 25 条 · 义务](行为规范001.lean#L1054) · [第 26 条 · 各级职责](条文补录701.lean#L612) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 28 条 · 可选组织及规划](条文补录3101.lean#L544) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L411) · [第 30 条 · 许可条件与依据](条文补录2101.lean#L337) · [第 31 条 · 条件义务](条文补录401.lean#L925) · [第 32 条 · 并列行为核对](条文补录2301.lean#L390) · [第 33 条 · 会同办理](条文补录1201.lean#L689) · [第 34 条 · 义务](行为规范001.lean#L1058) · [第 35 条 · 分句条件义务](条文补录601.lean#L898) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L911) · [第 37 条 · 会同职责核对](条文补录2801.lean#L546) · [第 38 条 · 会同办理](条文补录1201.lean#L702) · [第 39 条 · 编制文件](条文补录1601.lean#L662) · [第 40 条 · 会同办理](条文补录1201.lean#L715) · [第 41 条 · 任一情形](条文补录001.lean#L2232) · [第 42 条 · 阶段义务](条文补录501.lean#L301) · [第 43 条 · 办理管理主体](条文补录2201.lean#L363) · [第 44 条 · 依指定依据办理](条文补录1201.lean#L728) · [第 45 条 · 分句条件义务](条文补录601.lean#L924) · [第 46 条 · 结合情形核对](条文补录2701.lean#L311) · [第 47 条 · 会同办理](条文补录1201.lean#L741) · [第 48 条 · 义务](行为规范001.lean#L1062) · [第 49 条 · 并列行为核对](条文补录2301.lean#L404) · [第 50 条 · 义务](行为规范001.lean#L1066) · [第 51 条 · 可选申请及提议](条文补录3101.lean#L558) · [第 52 条 · 依指定依据办理](条文补录1201.lean#L754) · [第 53 条 · 并列义务](条文补录401.lean#L938) · [第 54 条 · 转引依据与办理记录](条文补录14813.lean#L10) · [第 55 条 · 刑事责任分支](条文补录1001.lean#L676) · [第 56 条 · 罚款区间](条文补录001.lean#L2248) · [第 57 条 · 罚款区间](数值规则.lean#L470) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L689) · [第 59 条 · 施行日](条文补录14204.lean#L829) |
-| [天津市地下空间规划管理条例](原文/天津市地下空间规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff09a0a63d6) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L656) · [第 2 条 · 条件履责分支核对](条文补录3701.lean#L404) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L652) · [第 4 条 · 规划方案核对](条文补录1401.lean#L429) · [第 5 条 · 直接负责事项](条文补录801.lean#L581) · [第 6 条 · 分类列举的正向归入](条文补录21201.lean#L34) · [第 7 条 · 制定编制主体](条文补录2201.lean#L376) · [第 8 条 · 编制文件](条文补录1601.lean#L675) · [第 9 条 · 分项义务](条文补录301.lean#L1196) · [第 10 条 · 对字限定与同案行为核对](条文补录8101.lean#L191) · [第 11 条 · 明确事项核对](条文补录3001.lean#L168) · [第 12 条 · 制度或文件的指定形成与实施阶段](条文补录31501.lean#L26) · [第 13 条 · 组织实施主体](条文补录2201.lean#L389) · [第 14 条 · 条件义务](条文补录401.lean#L951) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L965) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 17 条 · 义务](行为规范001.lean#L1073) · [第 18 条 · 义务](行为规范001.lean#L1077) · [第 19 条 · 阶段义务](条文补录501.lean#L314) · [第 20 条 · 另有规定援引核对](条文补录8001.lean#L161) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L205) · [第 22 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L24) · [第 23 条 · 明示前提的承办核对](条文补录10601.lean#L165) · [第 24 条 · 首项明确行为的选择办理](条文补录18401.lean#L62) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 26 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L39) · [第 27 条 · 条件义务](条文补录401.lean#L964) · [第 28 条 · 分句条件义务](条文补录601.lean#L937) · [第 29 条 · 条件义务](条文补录401.lean#L977) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L672) · [第 31 条 · 规定要求核对](条文补录1401.lean#L442) · [第 32 条 · 条件义务](条文补录401.lean#L990) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L272) · [第 34 条 · 制定编制主体](条文补录2201.lean#L402) · [第 35 条 · 义务分支的明文例外](条文补录11501.lean#L30) · [第 36 条 · 义务](行为规范001.lean#L1081) · [第 37 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L320) · [第 39 条 · 条件履责分支核对](条文补录3701.lean#L418) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L444) · [第 41 条 · 同案履行及禁止核对](条文补录6001.lean#L220) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L432) · [第 43 条 · 条件义务](条文补录401.lean#L1003) · [第 44 条 · 条件义务](条文补录401.lean#L1016) · [第 45 条 · 处罚条件及认定核对](条文补录13701.lean#L245) · [第 46 条 · 罚款区间](条文补录001.lean#L2267) · [第 47 条 · 罚款区间](数值规则.lean#L483) · [第 48 条 · 条件义务](条文补录401.lean#L1029) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L702) · [第 50 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 52 条 · 补充转引与本地空缺记录](条文补录13501.lean#L106) · [第 53 条 · 施行日](条文补录14204.lean#L843) |
 | [天津市地方性法规制定条例](原文/天津市地方性法规制定条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ada9fbf018b1c5c49b37e03) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L686) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L67) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L460) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L476) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L492) · [第 7 条 · 协同原则与两端核对](条文补录7701.lean#L41) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L508) · [第 9 条 · 按明文援引核对办理](条文补录9401.lean#L278) · [第 10 条 · 可选程序对象核对](条文补录2901.lean#L124) · [第 11 条 · 邀请职责核对](条文补录2801.lean#L559) · [第 12 条 · 可选委托、授权及邀请](条文补录3101.lean#L572) · [第 13 条 · 月数提前量核对](条文补录3201.lean#L26) · [第 14 条 · 决定审批主体](条文补录2201.lean#L415) · [第 15 条 · 邀请职责核对](条文补录2801.lean#L572) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 17 条 · 可选议事与提交程序](条文补录3101.lean#L586) · [第 18 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L600) · [第 20 条 · 过半数](条文补录101.lean#L499) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 22 条 · 可选程序对象核对](条文补录2901.lean#L138) · [第 23 条 · 条件义务](条文补录401.lean#L1055) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 25 条 · 阶段义务](条文补录501.lean#L327) · [第 26 条 · 决定审批主体](条文补录2201.lean#L428) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L427) · [第 28 条 · 派员职责核对](条文补录2801.lean#L585) · [第 29 条 · 决定审批主体](条文补录2201.lean#L441) · [第 30 条 · 条件义务](条文补录401.lean#L1068) · [第 31 条 · 可选委托、授权及邀请](条文补录3101.lean#L614) · [第 32 条 · 阶段义务](条文补录501.lean#L340) · [第 33 条 · 报告报送要求](条文补录2401.lean#L245) · [第 34 条 · 数量下限](条文补录101.lean#L512) · [第 35 条 · 义务](行为规范001.lean#L1103) · [第 36 条 · 指定事件之前的办理记录](条文补录13601.lean#L26) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 38 条 · 可选决策程序](条文补录3101.lean#L628) · [第 39 条 · 过半数](条文补录101.lean#L523) · [第 40 条 · 可选办理方式](条文补录3101.lean#L642) · [第 41 条 · 公告发布主体](条文补录2201.lean#L454) · [第 42 条 · 本地机关的归属和特定职务](条文补录31401.lean#L73) · [第 43 条 · 任一情形](条文补录001.lean#L2334) · [第 44 条 · 可选程序对象核对](条文补录2901.lean#L152) · [第 45 条 · 指定办理主体与事项](条文补录19601.lean#L29) · [第 46 条 · 办理事项与权限核对](条文补录9801.lean#L174) · [第 47 条 · 过半数](条文补录101.lean#L538) · [第 48 条 · 地方解释的效力层级](条文补录18601.lean#L26) · [第 49 条 · 工作措施与目标分列核对](条文补录10401.lean#L1133) · [第 50 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 51 条 · 办理程度核对](条文补录2501.lean#L481) · [第 52 条 · 指定主体实际经办的核对](条文补录13901.lean#L265) · [第 53 条 · 行动时效性核对](条文补录2501.lean#L494) · [第 54 条 · 分项义务](条文补录301.lean#L1275) · [第 55 条 · 依法履行事项核对](条文补录5501.lean#L68) · [第 56 条 · 正向行为及其限定核对](条文补录7601.lean#L524) · [第 57 条 · 可选决策程序](条文补录3101.lean#L656) · [第 58 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 59 条 · 主语或事项与履行记录](条文补录10701.lean#L338) · [第 60 条 · 及时办理](条文补录1201.lean#L780) · [第 61 条 · 应为事项正反记录核对](条文补录9701.lean#L712) · [第 62 条 · 许可条件与完整事项](条文补录2101.lean#L350) · [第 63 条 · 条件义务](条文补录401.lean#L1081) · [第 64 条 · 主体许可行为](条文补录901.lean#L636) · [第 65 条 · 义务](行为规范001.lean#L1107) · [第 66 条 · 直接适用与事项核对](条文补录8501.lean#L165) · [第 67 条 · 所据情况和办理记录](条文补录10901.lean#L165) · [第 68 条 · 工作措施与目标分列核对](条文补录10401.lean#L1152) · [第 69 条 · 施行日](条文补录14204.lean#L871) |
 | [天津市地方金融监督管理条例](原文/天津市地方金融监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7e829db52567) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L701) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L110) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L236) · [第 4 条 · 义务](行为规范001.lean#L1114) · [第 5 条 · 职责分工事项](条文补录801.lean#L611) · [第 6 条 · 对应履行行为与禁止行为](条文补录9501.lean#L54) · [第 7 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L487) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L1171) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L598) · [第 10 条 · 鼓励事项](条文补录1501.lean#L1146) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L793) · [第 12 条 · 义务](行为规范001.lean#L1118) · [第 13 条 · 义务](行为规范001.lean#L1122) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L1553) · [第 17 条 · 遵照依据核对](条文补录14805.lean#L12) · [第 18 条 · 两项禁止](条文补录601.lean#L950) · [第 19 条 · 义务](行为规范001.lean#L1126) · [第 20 条 · 并列原则分项复核](条文补录5901.lean#L251) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L507) · [第 22 条 · 义务](行为规范001.lean#L1130) · [第 23 条 · 义务](行为规范001.lean#L1134) · [第 24 条 · 数量下限](条文补录101.lean#L551) · [第 25 条 · 义务](行为规范001.lean#L1138) · [第 26 条 · 义务](行为规范001.lean#L1142) · [第 27 条 · 义务](行为规范001.lean#L1146) · [第 28 条 · 义务](行为规范001.lean#L1150) · [第 29 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L54) · [第 30 条 · 义务](行为规范001.lean#L1154) · [第 31 条 · 义务](行为规范001.lean#L1158) · [第 32 条 · 条件义务](条文补录401.lean#L1094) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L446) · [第 34 条 · 前件合读与禁止行为](条文补录15301.lean#L1001) · [第 35 条 · 及时办理](条文补录1201.lean#L806) · [第 36 条 · 罚款区间](数值规则.lean#L509) · [第 37 条 · 罚款区间](条文补录001.lean#L2349) · [第 38 条 · 罚款区间](条文补录001.lean#L2362) · [第 39 条 · 罚款区间](条文补录001.lean#L2375) · [第 40 条 · 罚款区间](条文补录001.lean#L2390) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L741) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L754) · [第 43 条 · 所引规范类别与依据范围](条文补录31701.lean#L24) · [第 44 条 · 施行日](条文补录14204.lean#L888) |
-| [天津市城乡规划条例](原文/天津市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebac83c216a7f) | 89 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L716) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L250) · [第 3 条 · 规划方案核对](条文补录1401.lean#L455) · [第 4 条 · 并列义务](条文补录401.lean#L1107) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L136) · [第 6 条 · 直接负责事项](条文补录801.lean#L626) · [第 7 条 · 并列工作原则逐项记录](条文补录11101.lean#L29) · [第 8 条 · 义务事项明示除外核对](条文补录8601.lean#L29) · [第 9 条 · 明示途径核对](条文补录2701.lean#L324) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 11 条 · 编制文件](条文补录1601.lean#L688) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L540) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L337) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L285) · [第 15 条 · 工作日数余量](条文补录001.lean#L2403) · [第 16 条 · 义务](行为规范001.lean#L1165) · [第 17 条 · 两类引用要求核对](条文补录5201.lean#L417) · [第 18 条 · 组织实施主体](条文补录2201.lean#L467) · [第 19 条 · 组织开展职责核对](条文补录2801.lean#L611) · [第 20 条 · 组织实施主体](条文补录2201.lean#L480) · [第 21 条 · 办理管理主体](条文补录2201.lean#L493) · [第 22 条 · 组织实施主体](条文补录2201.lean#L506) · [第 23 条 · 会同分工核对](条文补录4401.lean#L28) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L250) · [第 25 条 · 阶段义务](条文补录501.lean#L353) · [第 27 条 · 并列行为核对](条文补录2301.lean#L418) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L963) · [第 29 条 · 转引依据与办理记录](条文补录13501.lean#L122) · [第 30 条 · 任一情形](条文补录001.lean#L2418) · [第 31 条 · 条件义务](条文补录401.lean#L1120) · [第 32 条 · 条件义务](条文补录401.lean#L1133) · [第 33 条 · 并列原则核对](条文补录1401.lean#L468) · [第 34 条 · 并列原则核对](条文补录1401.lean#L481) · [第 35 条 · 正向行为及其限定核对](条文补录7601.lean#L556) · [第 36 条 · 明示办理依据和办理记录](条文补录10901.lean#L182) · [第 37 条 · 按明文援引核对办理](条文补录9401.lean#L297) · [第 38 条 · 条件与规范方向核对](条文补录7001.lean#L146) · [第 39 条 · 条件义务](条文补录401.lean#L1146) · [第 40 条 · 依规办理核对](条文补录3801.lean#L264) · [第 41 条 · 义务](行为规范001.lean#L1169) · [第 42 条 · 主语或事项与履行记录](条文补录10701.lean#L356) · [第 43 条 · 义务接收对象核对](条文补录2901.lean#L166) · [第 44 条 · 条件与规范方向核对](条文补录7001.lean#L161) · [第 45 条 · 条件履责分支核对](条文补录3701.lean#L460) · [第 46 条 · 工作日数余量](条文补录001.lean#L2435) · [第 47 条 · 期限余量](数值规则.lean#L522) · [第 48 条 · 条件禁止](条文补录401.lean#L1159) · [第 49 条 · 组织实施主体](条文补录2201.lean#L519) · [第 50 条 · 规划方案核对](条文补录1401.lean#L494) · [第 51 条 · 编制文件](条文补录1601.lean#L701) · [第 52 条 · 向字限定与同案行为核对](条文补录8101.lean#L206) · [第 53 条 · 工作日数余量](条文补录001.lean#L2449) · [第 54 条 · 完整引文语境下的履行义务](条文补录17801.lean#L137) · [第 55 条 · 依指定依据办理](条文补录1201.lean#L819) · [第 56 条 · 条件义务](条文补录401.lean#L1172) · [第 57 条 · 许可条件与完整事项](条文补录2101.lean#L363) · [第 58 条 · 条件许可行为](条文补录901.lean#L649) · [第 59 条 · 分句条件禁止](条文补录601.lean#L976) · [第 60 条 · 条件义务](条文补录401.lean#L1185) · [第 61 条 · 数量上限](条文补录101.lean#L567) · [第 62 条 · 数量上限](条文补录101.lean#L580) · [第 63 条 · 数量上限](条文补录101.lean#L594) · [第 64 条 · 前件和对应事项之事实前提](条文补录19501.lean#L278) · [第 65 条 · 工作日数余量](条文补录001.lean#L2469) · [第 66 条 · 单独分句中的履行义务](条文补录16401.lean#L209) · [第 67 条 · 日数余量](条文补录001.lean#L2484) · [第 68 条 · 条件履责分支核对](条文补录3701.lean#L474) · [第 69 条 · 义务](行为规范001.lean#L1173) · [第 70 条 · 义务与禁止](条文补录601.lean#L989) · [第 71 条 · 条件许可行为](条文补录901.lean#L662) · [第 72 条 · 条件授权分支核对](条文补录3701.lean#L488) · [第 73 条 · 责令事项核对](条文补录2601.lean#L68) · [第 74 条 · 任一情形](条文补录001.lean#L2497) · [第 75 条 · 前件合读与选择办理](条文补录15301.lean#L1019) · [第 76 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L84) · [第 77 条 · 数量下限](条文补录101.lean#L608) · [第 78 条 · 罚款区间](条文补录001.lean#L2513) · [第 79 条 · 罚款区间](条文补录001.lean#L2526) · [第 80 条 · 罚款区间](条文补录001.lean#L2539) · [第 81 条 · 罚款区间](条文补录001.lean#L2553) · [第 82 条 · 责令事项核对](条文补录2601.lean#L82) · [第 83 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 84 条 · 条件禁止](条文补录401.lean#L1198) · [第 85 条 · 罚款区间](条文补录001.lean#L2566) · [第 86 条 · 刑事责任分支](条文补录1001.lean#L767) · [第 87 条 · 刑事责任分支](条文补录1001.lean#L780) · [第 88 条 · 另有规定转致核对](条文补录3301.lean#L124) · [第 89 条 · 施行日](条文补录14204.lean#L902) |
-| [天津市城市供水用水条例](原文/天津市城市供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4633a0256a) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L731) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L138) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L641) · [第 5 条 · 义务](行为规范002.lean#L12) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L1190) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L1567) · [第 8 条 · 义务](行为规范002.lean#L16) · [第 9 条 · 阶段义务](条文补录501.lean#L366) · [第 10 条 · 并列行为核对](条文补录2301.lean#L432) · [第 11 条 · 符合要求核对](条文补录3801.lean#L278) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L572) · [第 13 条 · 条件禁止](条文补录401.lean#L1211) · [第 14 条 · 分项义务](条文补录301.lean#L1295) · [第 15 条 · 义务](行为规范002.lean#L20) · [第 16 条 · 义务](行为规范002.lean#L24) · [第 17 条 · 义务](行为规范002.lean#L28) · [第 18 条 · 义务](行为规范002.lean#L32) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L588) · [第 20 条 · 条件义务](条文补录401.lean#L1224) · [第 21 条 · 条件义务](条文补录401.lean#L1237) · [第 22 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 23 条 · 本法规术语与完整定义的双向比对](条文补录14812.lean#L12) · [第 24 条 · 阶段义务](条文补录501.lean#L379) · [第 25 条 · 阶段义务](条文补录501.lean#L392) · [第 26 条 · 阶段义务](条文补录501.lean#L405) · [第 27 条 · 明示途径核对](条文补录2701.lean#L350) · [第 28 条 · 义务](行为规范002.lean#L36) · [第 29 条 · 指定领域的行政办理机关与行为](条文补录32101.lean#L25) · [第 30 条 · 义务](行为规范002.lean#L40) · [第 31 条 · 义务](行为规范002.lean#L44) · [第 32 条 · 并列行为核对](条文补录2301.lean#L446) · [第 33 条 · 并列行为核对](条文补录2301.lean#L460) · [第 34 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 35 条 · 条件义务](条文补录401.lean#L1250) · [第 36 条 · 禁止](行为规范002.lean#L48) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 38 条 · 义务事项明示除外核对](条文补录8601.lean#L47) · [第 39 条 · 逐项禁令核对](条文补录4301.lean#L76) · [第 40 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L10) · [第 41 条 · 义务](行为规范002.lean#L52) · [第 42 条 · 阶段义务](条文补录501.lean#L418) · [第 43 条 · 义务](行为规范002.lean#L56) · [第 44 条 · 阶段义务](条文补录501.lean#L431) · [第 45 条 · 条件下的两项义务](条文补录601.lean#L1002) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 47 条 · 阶段义务](条文补录501.lean#L444) · [第 48 条 · 义务](行为规范002.lean#L60) · [第 49 条 · 分句条件义务](条文补录601.lean#L1015) · [第 50 条 · 标准规范核对](条文补录1401.lean#L507) · [第 51 条 · 义务](行为规范002.lean#L64) · [第 53 条 · 分工和事项分别核对](条文补录6801.lean#L160) · [第 54 条 · 罚款区间](数值规则.lean#L535) · [第 55 条 · 罚款区间](条文补录002.lean#L14) · [第 56 条 · 任一情形](条文补录002.lean#L32) · [第 57 条 · 罚款区间](条文补录002.lean#L49) · [第 58 条 · 罚款区间](条文补录002.lean#L68) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L793) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L806) · [第 61 条 · 施行日](条文补录14204.lean#L916) |
 | [天津市城市更新条例](原文/天津市城市更新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93ff5019ae84adbe23ab5) | 44 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L246) · [第 2 条 · 地域和事项](条文补录301.lean#L1321) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L506) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [第 5 条 · 义务](行为规范002.lean#L71) · [第 6 条 · 直接负责事项](条文补录801.lean#L656) · [第 7 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L113) · [第 8 条 · 会同办理义务核对](条文补录4401.lean#L44) · [第 9 条 · 鼓励和支持措施的记录](条文补录21101.lean#L278) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L1581) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L715) · [第 12 条 · 加强工作](条文补录1701.lean#L662) · [第 13 条 · 义务](行为规范002.lean#L75) · [第 14 条 · 条件义务](条文补录401.lean#L1263) · [第 15 条 · 明确事项核对](条文补录3001.lean#L181) · [第 16 条 · 规划方案核对](条文补录1401.lean#L520) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L376) · [第 18 条 · 组织实施事项](条文补录1701.lean#L675) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L734) · [第 20 条 · 分项义务](条文补录301.lean#L1338) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L520) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L298) · [第 23 条 · 条件义务](条文补录401.lean#L1276) · [第 24 条 · 遵照依据核对](条文补录2701.lean#L363) · [第 25 条 · 条件授权分支核对](条文补录3701.lean#L502) · [第 26 条 · 并列两项任务](条文补录1101.lean#L1222) · [第 27 条 · 行动合法性核对](条文补录2501.lean#L533) · [第 28 条 · 单类引用要求核对](条文补录5201.lean#L432) · [第 29 条 · 阶段义务](条文补录501.lean#L457) · [第 30 条 · 遵照依据核对](条文补录2701.lean#L376) · [第 31 条 · 义务](行为规范002.lean#L79) · [第 32 条 · 义务](行为规范002.lean#L83) · [第 33 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L1595) · [第 35 条 · 可选办理方式](条文补录3101.lean#L670) · [第 36 条 · 条件义务](条文补录401.lean#L1289) · [第 37 条 · 组织活动](条文补录1701.lean#L688) · [第 38 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L753) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L1609) · [第 40 条 · 义务](行为规范002.lean#L87) · [第 41 条 · 同句分段核对权利与义务](条文补录13001.lean#L48) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L819) · [第 43 条 · 法律法规转致](条文补录1001.lean#L832) · [第 44 条 · 施行日](条文补录002.lean#L86) |
 | [天津市城镇排水和再生水利用管理条例](原文/天津市城镇排水和再生水利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1a9db5470a) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L761) · [第 2 条 · 地域和事项](条文补录301.lean#L1364) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L266) · [第 4 条 · 义务](行为规范002.lean#L101) · [第 5 条 · 职责分工事项](条文补录801.lean#L671) · [第 6 条 · 并列四项任务](条文补录1101.lean#L1235) · [第 7 条 · 义务](行为规范002.lean#L105) · [第 8 条 · 清单义务适用](条文补录2001.lean#L167) · [第 9 条 · 明确事项核对](条文补录3001.lean#L194) · [第 10 条 · 分句条件义务](条文补录601.lean#L1054) · [第 11 条 · 义务](行为规范002.lean#L109) · [第 12 条 · 义务](行为规范002.lean#L113) · [第 13 条 · 规定要求核对](条文补录1401.lean#L559) · [第 14 条 · 分句条件禁止](条文补录601.lean#L1067) · [第 15 条 · 阶段义务](条文补录501.lean#L509) · [第 16 条 · 阶段义务](条文补录501.lean#L522) · [第 17 条 · 日数余量](条文补录002.lean#L222) · [第 18 条 · 义务](行为规范002.lean#L117) · [第 19 条 · 组织职责核对](条文补录2801.lean#L624) · [第 20 条 · 办理程度核对](条文补录2501.lean#L559) · [第 21 条 · 条件义务](条文补录401.lean#L1341) · [第 22 条 · 分项义务](条文补录301.lean#L1382) · [第 23 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L155) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L54) · [第 25 条 · 日数余量](条文补录002.lean#L236) · [第 26 条 · 义务](行为规范002.lean#L121) · [第 27 条 · 义务](行为规范002.lean#L125) · [第 28 条 · 义务](行为规范002.lean#L129) · [第 29 条 · 义务](行为规范002.lean#L133) · [第 30 条 · 义务与禁止](条文补录601.lean#L1080) · [第 31 条 · 阶段义务](条文补录501.lean#L535) · [第 32 条 · 擅自行为限制](条文补录1301.lean#L468) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1623) · [第 34 条 · 义务](行为规范002.lean#L137) · [第 35 条 · 并列行为核对](条文补录2301.lean#L502) · [第 36 条 · 义务](行为规范002.lean#L141) · [第 37 条 · 制定编制主体](条文补录2201.lean#L558) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1637) · [第 39 条 · 列举情形择一核对](条文补录4201.lean#L179) · [第 40 条 · 义务](行为规范002.lean#L145) · [第 41 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L28) · [第 42 条 · 义务和禁令分句分别核对](条文补录10301.lean#L108) · [第 43 条 · 两类引用要求核对](条文补录5201.lean#L477) · [第 44 条 · 各级职责](条文补录701.lean#L638) · [第 45 条 · 按项核对办理规定](条文补录9301.lean#L284) · [第 46 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L28) · [第 47 条 · 义务](行为规范002.lean#L149) · [第 48 条 · 前件合读与履行义务](条文补录15301.lean#L1037) · [第 49 条 · 阶段义务](条文补录501.lean#L548) · [第 50 条 · 正向行为及其限定核对](条文补录7601.lean#L620) · [第 51 条 · 条件义务](条文补录401.lean#L1354) · [第 52 条 · 分句条件义务](条文补录601.lean#L1093) · [第 53 条 · 前件合读与履行义务](条文补录15301.lean#L1055) · [第 54 条 · 义务](行为规范002.lean#L153) · [第 55 条 · 条件下的两项义务](条文补录601.lean#L1106) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L910) · [第 57 条 · 罚款区间](条文补录002.lean#L250) · [第 58 条 · 罚款区间](条文补录002.lean#L263) · [第 59 条 · 罚款区间](条文补录002.lean#L277) · [第 60 条 · 罚款上限](条文补录101.lean#L644) · [第 61 条 · 罚款区间](条文补录002.lean#L290) · [第 62 条 · 罚款区间](条文补录002.lean#L303) · [第 63 条 · 倍数罚款](条文补录101.lean#L655) · [第 64 条 · 罚款区间](数值规则.lean#L564) · [第 65 条 · 罚款区间](条文补录002.lean#L317) · [第 66 条 · 罚款区间](条文补录002.lean#L330) · [第 67 条 · 罚款区间](条文补录002.lean#L343) · [第 68 条 · 罚款区间](条文补录002.lean#L356) · [第 69 条 · 罚款区间](条文补录002.lean#L369) · [第 70 条 · 法律行政法规转致](条文补录1001.lean#L923) · [第 71 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 72 条 · 施行日](条文补录14204.lean#L964) |
 | [天津市基本农田保护条例](原文/天津市基本农田保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8a2acf62edd) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L776) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L101) · [第 3 条 · 地域和事项](条文补录301.lean#L1419) · [第 4 条 · 义务](行为规范002.lean#L207) · [第 5 条 · 完整引文语境下的履行义务](条文补录17801.lean#L173) · [第 6 条 · 义务](行为规范002.lean#L211) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L1665) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 9 条 · 分句条件义务](条文补录601.lean#L1132) · [第 10 条 · 各级职责](条文补录701.lean#L651) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L249) · [第 12 条 · 会同分工核对](条文补录4401.lean#L60) · [第 13 条 · 普遍禁止](条文补录701.lean#L664) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L481) · [第 15 条 · 义务](行为规范002.lean#L215) · [第 16 条 · 如实提供](条文补录1201.lean#L858) · [第 17 条 · 前件合读与禁止行为](条文补录15301.lean#L1073) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L1145) · [第 19 条 · 办理管理主体](条文补录2201.lean#L571) · [第 20 条 · 制定编制主体](条文补录2201.lean#L584) · [第 21 条 · 分句条件义务](条文补录601.lean#L1158) · [第 22 条 · 禁止行为](条文补录002.lean#L398) · [第 23 条 · 义务](行为规范002.lean#L219) · [第 24 条 · 义务](行为规范002.lean#L223) · [第 25 条 · 义务](行为规范002.lean#L227) · [第 26 条 · 标准规范核对](条文补录1401.lean#L598) · [第 27 条 · 立即办理](条文补录1201.lean#L871) · [第 28 条 · 条件义务](条文补录401.lean#L1380) · [第 29 条 · 任一情形](条文补录002.lean#L415) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L949) · [第 31 条 · 同版引项前件](条文补录10201.lean#L66) · [第 32 条 · 罚款上限](条文补录101.lean#L669) · [第 33 条 · 条件许可行为](条文补录901.lean#L727) · [第 34 条 · 可选参照与事项核对](条文补录8501.lean#L179) · [第 35 条 · 施行日](条文补录14204.lean#L978) |
@@ -9527,7 +12061,6 @@ example : mayAssignMunicipalPower true false true = false := by decide
 | [天津市大运河文化遗产保护传承利用条例](原文/天津市大运河文化遗产保护传承利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601948d1f98200706) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L806) · [第 2 条 · 地域和事项](条文补录301.lean#L1452) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L281) · [第 4 条 · 义务](行为规范002.lean#L316) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L350) · [第 6 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L112) · [第 7 条 · 加强工作](条文补录1701.lean#L740) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L1679) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L1228) · [第 10 条 · 义务](行为规范002.lean#L320) · [第 11 条 · 义务](行为规范002.lean#L324) · [第 12 条 · 义务](行为规范002.lean#L328) · [第 13 条 · 分句条件义务](条文补录601.lean#L1236) · [第 14 条 · 会同办理](条文补录1201.lean#L975) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L1249) · [第 16 条 · 规定要求核对](条文补录1401.lean#L663) · [第 17 条 · 期限余量](数值规则.lean#L605) · [第 18 条 · 义务](行为规范002.lean#L332) · [第 19 条 · 义务](行为规范002.lean#L336) · [第 20 条 · 义务](行为规范002.lean#L340) · [第 21 条 · 义务](行为规范002.lean#L344) · [第 22 条 · 及时办理](条文补录1201.lean#L988) · [第 23 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 24 条 · 并列原则核对](条文补录1401.lean#L676) · [第 25 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L582) · [第 26 条 · 义务](行为规范002.lean#L348) · [第 27 条 · 义务](行为规范002.lean#L352) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L1693) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L1707) · [第 30 条 · 义务](行为规范002.lean#L356) · [第 31 条 · 义务](行为规范002.lean#L360) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L1721) · [第 33 条 · 义务](行为规范002.lean#L364) · [第 34 条 · 义务](行为规范002.lean#L368) · [第 35 条 · 并列三项任务](条文补录1101.lean#L1248) · [第 36 条 · 义务](行为规范002.lean#L372) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L1735) · [第 38 条 · 鼓励事项](条文补录1501.lean#L1230) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L1749) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L1763) · [第 41 条 · 义务](行为规范002.lean#L376) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1777) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L1791) · [第 44 条 · 义务](行为规范002.lean#L380) · [第 45 条 · 及时办理](条文补录1201.lean#L1001) · [第 46 条 · 分句条件义务](条文补录601.lean#L1262) · [第 47 条 · 义务](行为规范002.lean#L384) · [第 48 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L829) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L988) · [第 50 条 · 责令事项核对](条文补录2601.lean#L96) · [第 51 条 · 另有规定援引核对](条文补录8001.lean#L176) · [第 52 条 · 施行日](条文补录002.lean#L640) |
 | [天津市失业保险条例](原文/天津市失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebad264c46bd7) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L821) · [第 2 条 · 按项核对办理要求](条文补录9301.lean#L301) · [第 3 条 · 直接负责事项](条文补录801.lean#L731) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L341) · [第 5 条 · 可选决策程序](条文补录3101.lean#L726) · [第 6 条 · 日数余量](条文补录002.lean#L653) · [第 7 条 · 义务](行为规范002.lean#L391) · [第 8 条 · 义务](行为规范002.lean#L395) · [第 9 条 · 数量上限](条文补录101.lean#L724) · [第 10 条 · 阶段义务](条文补录501.lean#L574) · [第 11 条 · 义务](行为规范002.lean#L399) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L352) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L369) · [第 14 条 · 按项核对列明范围](条文补录9301.lean#L318) · [第 15 条 · 期限余量](数值规则.lean#L620) · [第 16 条 · 日数余量](条文补录002.lean#L668) · [第 17 条 · 工作日数余量](条文补录002.lean#L682) · [第 18 条 · 办理事项与权限核对](条文补录9801.lean#L210) · [第 19 条 · 数量上限](条文补录101.lean#L737) · [第 20 条 · 明示办理依据和办理记录](条文补录10901.lean#L233) · [第 21 条 · 任一情形](条文补录002.lean#L695) · [第 22 条 · 罚款区间](条文补录002.lean#L714) · [第 23 条 · 分句条件义务](条文补录601.lean#L1275) · [第 24 条 · 倍数罚款](条文补录101.lean#L754) · [第 25 条 · 分句条件义务](条文补录601.lean#L1288) · [第 26 条 · 倍数罚款](条文补录101.lean#L769) · [第 27 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) · [第 28 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 29 条 · 参照执行与事项核对](条文补录8501.lean#L193) · [第 30 条 · 施行日](条文补录14204.lean#L1009) |
 | [天津市学前教育条例](原文/天津市学前教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753099f8ed03b8) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L851) · [第 2 条 · 地域和事项](条文补录301.lean#L1512) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L410) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L636) · [第 5 条 · 义务](行为规范002.lean#L449) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L371) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L1247) · [第 8 条 · 普遍禁止](条文补录701.lean#L768) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L624) · [第 10 条 · 规定要求核对](条文补录1401.lean#L702) · [第 11 条 · 分句条件义务](条文补录601.lean#L1340) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L544) · [第 13 条 · 单独分句中的履行义务](条文补录16401.lean#L245) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L507) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L740) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L441) · [第 17 条 · 规定要求核对](条文补录1401.lean#L715) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L637) · [第 19 条 · 鼓励事项](条文补录1501.lean#L1244) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L598) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L491) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L652) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L611) · [第 24 条 · 义务](行为规范002.lean#L453) · [第 25 条 · 义务](行为规范002.lean#L457) · [第 26 条 · 并列四项任务](条文补录1101.lean#L1261) · [第 27 条 · 义务](行为规范002.lean#L461) · [第 28 条 · 义务](行为规范002.lean#L465) · [第 29 条 · 义务](行为规范002.lean#L469) · [第 30 条 · 普遍禁止](条文补录701.lean#L781) · [第 31 条 · 办理事项与权限核对](条文补录9801.lean#L228) · [第 32 条 · 按项核对办理规定](条文补录9301.lean#L335) · [第 33 条 · 工作措施与目标分列核对](条文补录10401.lean#L1266) · [第 34 条 · 制度建设动作核对](条文补录7201.lean#L326) · [第 35 条 · 公示公开要求](条文补录2401.lean#L258) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L454) · [第 37 条 · 义务](行为规范002.lean#L473) · [第 38 条 · 义务](行为规范002.lean#L477) · [第 39 条 · 明列经办方与办理记录](条文补录12401.lean#L102) · [第 40 条 · 罚款区间](数值规则.lean#L633) · [第 41 条 · 限期指令核对](条文补录2601.lean#L110) · [第 42 条 · 牵头方与会同方的同案记录](条文补录12401.lean#L117) · [第 43 条 · 责令改正主体](条文补录2201.lean#L623) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L1001) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1014) · [第 46 条 · 施行日](条文补录14204.lean#L1023) |
-| [天津市安全生产条例](原文/天津市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c019279ba0c5f5017) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L881) · [第 2 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L249) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L296) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L805) · [第 5 条 · 义务](行为规范002.lean#L503) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L299) · [第 7 条 · 义务](行为规范002.lean#L507) · [第 8 条 · 阶段义务](条文补录501.lean#L600) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L341) · [第 10 条 · 义务](行为规范002.lean#L511) · [第 11 条 · 义务](行为规范002.lean#L515) · [第 12 条 · 义务](行为规范002.lean#L519) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L539) · [第 14 条 · 明示鼓励分句的参与记录](条文补录30201.lean#L32) · [第 15 条 · 分句条件禁止](条文补录601.lean#L1405) · [第 16 条 · 逐年办理](条文补录1201.lean#L1092) · [第 17 条 · 义务](行为规范002.lean#L523) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L684) · [第 19 条 · 义务](行为规范002.lean#L527) · [第 20 条 · 条件义务](条文补录401.lean#L1419) · [第 21 条 · 义务](行为规范002.lean#L531) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L428) · [第 23 条 · 指定主体实际经办的核对](条文补录13901.lean#L316) · [第 24 条 · 义务](行为规范002.lean#L535) · [第 25 条 · 义务](行为规范002.lean#L539) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L480) · [第 27 条 · 并列行为核对](条文补录2301.lean#L586) · [第 28 条 · 义务](行为规范002.lean#L543) · [第 29 条 · 完整引文语境下的履行义务](条文补录17801.lean#L191) · [第 30 条 · 禁止](行为规范002.lean#L547) · [第 32 条 · 部门的职能领域与原文称谓](条文补录32102.lean#L84) · [第 33 条 · 分句条件义务](条文补录601.lean#L1418) · [第 34 条 · 义务](行为规范002.lean#L551) · [第 35 条 · 义务](行为规范002.lean#L555) · [第 36 条 · 分句条件义务](条文补录601.lean#L1431) · [第 37 条 · 义务](行为规范002.lean#L559) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L1444) · [第 39 条 · 阶段义务](条文补录501.lean#L613) · [第 40 条 · 逐项分工核对](条文补录4301.lean#L108) · [第 41 条 · 分项义务](条文补录301.lean#L1606) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L1217) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L555) · [第 44 条 · 义务](行为规范002.lean#L563) · [第 45 条 · 义务](行为规范002.lean#L567) · [第 46 条 · 义务](行为规范002.lean#L571) · [第 47 条 · 义务](行为规范002.lean#L575) · [第 48 条 · 义务](行为规范002.lean#L579) · [第 49 条 · 义务](行为规范002.lean#L583) · [第 50 条 · 义务](行为规范002.lean#L587) · [第 51 条 · 义务](行为规范002.lean#L591) · [第 52 条 · 支持事项](条文补录1501.lean#L1272) · [第 53 条 · 义务](行为规范002.lean#L595) · [第 54 条 · 义务](行为规范002.lean#L599) · [第 55 条 · 政策表述与事项](条文补录1901.lean#L1819) · [第 56 条 · 同一记录办理事项核对](条文补录6701.lean#L571) · [第 57 条 · 义务](行为规范002.lean#L603) · [第 58 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L96) · [第 59 条 · 阶段义务](条文补录501.lean#L626) · [第 60 条 · 可选组织及规划](条文补录3101.lean#L754) · [第 61 条 · 可选委托、授权及邀请](条文补录3101.lean#L768) · [第 62 条 · 明确事项核对](条文补录3001.lean#L207) · [第 63 条 · 条件授权分支核对](条文补录3701.lean#L558) · [第 64 条 · 日数余量](条文补录002.lean#L851) · [第 65 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 66 条 · 罚款区间](条文补录002.lean#L866) · [第 67 条 · 罚款区间](条文补录002.lean#L879) · [第 68 条 · 罚款区间](数值规则.lean#L663) · [第 69 条 · 罚款区间](条文补录002.lean#L892) · [第 70 条 · 事项与原文指定办理方](条文补录18801.lean#L79) · [第 71 条 · 前件合读与履行义务](条文补录15301.lean#L1235) · [第 72 条 · 施行日](条文补录002.lean#L905) |
 | [天津市宗教事务条例](原文/天津市宗教事务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174057aeb164dcf) | 64 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L896) · [第 2 条 · 地域和事项](条文补录301.lean#L1627) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L311) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L1253) · [第 5 条 · 禁止行为与对象同案核对](条文补录7601.lean#L700) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L807) · [第 7 条 · 日数余量](条文补录002.lean#L918) · [第 8 条 · 职责清单中适用项目的记录](条文补录12801.lean#L131) · [第 9 条 · 期限余量](数值规则.lean#L676) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L792) · [第 11 条 · 制定编制主体](条文补录2201.lean#L636) · [第 12 条 · 征求职责核对](条文补录2801.lean#L663) · [第 13 条 · 日数余量](条文补录002.lean#L932) · [第 14 条 · 数量上限](条文补录101.lean#L783) · [第 15 条 · 行动合法性核对](条文补录2501.lean#L637) · [第 16 条 · 日数余量](条文补录002.lean#L947) · [第 17 条 · 事后授权分支核对](条文补录3701.lean#L572) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L676) · [第 19 条 · 分项义务](条文补录301.lean#L1643) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1457) · [第 21 条 · 明示应办分句的履行与缺失](条文补录30201.lean#L55) · [第 22 条 · 义务](行为规范002.lean#L610) · [第 23 条 · 条件义务](条文补录401.lean#L1432) · [第 24 条 · 并列行为核对](条文补录2301.lean#L600) · [第 25 条 · 村居委员会职责](条文补录701.lean#L820) · [第 26 条 · 数量上限](条文补录101.lean#L795) · [第 27 条 · 条件禁止](条文补录401.lean#L1445) · [第 28 条 · 任一情形](条文补录002.lean#L960) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L1470) · [第 30 条 · 日数余量](条文补录002.lean#L976) · [第 31 条 · 登记备案要求](条文补录2401.lean#L271) · [第 32 条 · 可选行为记录](条文补录9901.lean#L354) · [第 33 条 · 日数余量](条文补录002.lean#L990) · [第 34 条 · 行动与明示依据核对](条文补录2501.lean#L650) · [第 35 条 · 普遍禁止](条文补录701.lean#L833) · [第 36 条 · 规定要求核对](条文补录1401.lean#L728) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L650) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L663) · [第 39 条 · 明确转引的办理依据及事项](条文补录21601.lean#L90) · [第 40 条 · 普遍禁止](条文补录701.lean#L846) · [第 41 条 · 同案履行及禁止核对](条文补录6001.lean#L295) · [第 42 条 · 主体许可行为](条文补录901.lean#L857) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L676) · [第 44 条 · 条件义务](条文补录401.lean#L1458) · [第 45 条 · 遵守执行核对](条文补录3801.lean#L320) · [第 46 条 · 可选办理方式](条文补录3101.lean#L782) · [第 47 条 · 单类引用要求核对](条文补录5201.lean#L537) · [第 48 条 · 普遍禁止](条文补录701.lean#L859) · [第 49 条 · 分句条件义务](条文补录601.lean#L1483) · [第 50 条 · 单项禁止记录核对](条文补录10101.lean#L112) · [第 51 条 · 可选行为记录](条文补录9901.lean#L373) · [第 52 条 · 主语或事项与履行记录](条文补录10701.lean#L446) · [第 53 条 · 条件义务](条文补录401.lean#L1471) · [第 54 条 · 条件义务](条文补录401.lean#L1484) · [第 55 条 · 并列禁止记录核对](条文补录10101.lean#L132) · [第 56 条 · 前件和对应事项之事实前提](条文补录19501.lean#L368) · [第 57 条 · 列举行为择一核对](条文补录4201.lean#L207) · [第 58 条 · 事项与原文指定办理方](条文补录18801.lean#L96) · [第 59 条 · 罚款区间](条文补录002.lean#L1005) · [第 60 条 · 罚款区间](条文补录002.lean#L1018) · [第 61 条 · 罚款上限](条文补录101.lean#L807) · [第 62 条 · 责令事项核对](条文补录2601.lean#L124) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L1040) · [第 64 条 · 施行日](条文补录14204.lean#L1051) |
 | [天津市实施《中华人民共和国工会法》办法](原文/天津市实施《中华人民共和国工会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818192289187019275c78834096c) | 46 | [第 1 条 · 制定目的与本地前提核对](条文补录12201.lean#L65) · [第 2 条 · 两项禁止](条文补录601.lean#L1522) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L28) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L386) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L1304) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L663) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L1323) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L367) · [第 9 条 · 可选组织及规划](条文补录3101.lean#L866) · [第 10 条 · 义务](行为规范002.lean#L658) · [第 11 条 · 义务和义务分句分别核对](条文补录10301.lean#L156) · [第 12 条 · 主体权利行使](条文补录901.lean#L1052) · [第 13 条 · 分句条件义务](条文补录601.lean#L1535) · [第 14 条 · 条件许可行为](条文补录901.lean#L1065) · [第 15 条 · 数量上限](条文补录101.lean#L936) · [第 16 条 · 义务](行为规范002.lean#L662) · [第 17 条 · 条件许可行为](条文补录901.lean#L1078) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L394) · [第 19 条 · 阶段禁止](条文补录501.lean#L665) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L676) · [第 21 条 · 提前量](条文补录101.lean#L948) · [第 22 条 · 条件授权分支核对](条文补录3701.lean#L600) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L552) · [第 24 条 · 参加职责核对](条文补录2801.lean#L702) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L883) · [第 26 条 · 逐年办理](条文补录1201.lean#L1196) · [第 27 条 · 明列依据与可选行为核对](条文补录7401.lean#L431) · [第 28 条 · 地方机关的辖区与机构类别](条文补录31401.lean#L105) · [第 29 条 · 许可条件与方式](条文补录2101.lean#L506) · [第 30 条 · 直接负责事项](条文补录801.lean#L746) · [第 31 条 · 分工和事项分别核对](条文补录6801.lean#L265) · [第 32 条 · 并列行动分别核对](条文补录6001.lean#L355) · [第 33 条 · 并列义务](条文补录401.lean#L1614) · [第 34 条 · 数量上限](条文补录101.lean#L960) · [第 35 条 · 义务限定核对·依据或标准](条文补录10001.lean#L138) · [第 36 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 37 条 · 分工和事项分别核对](条文补录6801.lean#L280) · [第 38 条 · 条件许可行为](条文补录901.lean#L1091) · [第 39 条 · 义务](行为规范002.lean#L666) · [第 40 条 · 分句条件义务](条文补录601.lean#L1548) · [第 41 条 · 另有规定援引核对](条文补录8001.lean#L191) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L410) · [第 43 条 · 任一情形](条文补录002.lean#L1115) · [第 44 条 · 责令事项及前提核对](条文补录13701.lean#L299) · [第 45 条 · 分句条件义务](条文补录601.lean#L1561) · [第 46 条 · 施行日](条文补录002.lean#L1132) |
 | [天津市实施《中华人民共和国水法》办法](原文/天津市实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a4a37f5265e) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L986) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L390) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L172) · [第 4 条 · 义务](行为规范002.lean#L730) · [第 5 条 · 直接负责事项](条文补录801.lean#L836) · [第 6 条 · 义务](行为规范002.lean#L734) · [第 7 条 · 义务](行为规范002.lean#L738) · [第 8 条 · 制定编制主体](条文补录2201.lean#L740) · [第 9 条 · 报批后单项程序核对](条文补录4501.lean#L103) · [第 10 条 · 分项义务](条文补录301.lean#L1786) · [第 11 条 · 规划方案核对](条文补录1401.lean#L754) · [第 12 条 · 编制文件](条文补录1601.lean#L909) · [第 13 条 · 义务](行为规范002.lean#L742) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L767) · [第 15 条 · 并列义务](条文补录401.lean#L1705) · [第 16 条 · 义务](行为规范002.lean#L746) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L780) · [第 18 条 · 条件义务](条文补录401.lean#L1718) · [第 19 条 · 义务](行为规范002.lean#L750) · [第 20 条 · 报告报送要求](条文补录2401.lean#L310) · [第 21 条 · 义务](行为规范002.lean#L754) · [第 22 条 · 经准许或通过后的事项时序](条文补录11201.lean#L102) · [第 23 条 · 并列行为核对](条文补录2301.lean#L712) · [第 24 条 · 通知告知要求](条文补录2401.lean#L323) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L812) · [第 26 条 · 同案两步履行核对](条文补录6001.lean#L400) · [第 27 条 · 制定编制主体](条文补录2201.lean#L753) · [第 28 条 · 并列行为核对](条文补录2301.lean#L726) · [第 29 条 · 禁止行为](条文补录002.lean#L1215) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L793) · [第 31 条 · 规定要求核对](条文补录1401.lean#L767) · [第 32 条 · 全部条件](条文补录002.lean#L1234) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L806) · [第 34 条 · 条件义务](条文补录401.lean#L1731) · [第 35 条 · 罚款区间](条文补录002.lean#L1252) · [第 36 条 · 罚款区间](数值规则.lean#L778) · [第 37 条 · 责令事项及前提核对](条文补录13701.lean#L335) · [第 38 条 · 罚款区间](条文补录002.lean#L1265) · [第 39 条 · 罚款区间](条文补录002.lean#L1279) · [第 40 条 · 罚款区间](条文补录002.lean#L1293) · [第 41 条 · 罚款区间](条文补录002.lean#L1307) · [第 42 条 · 罚款区间](条文补录002.lean#L1321) · [第 43 条 · 罚款区间](条文补录002.lean#L1335) · [第 44 条 · 罚款区间](条文补录002.lean#L1348) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L1183) · [第 46 条 · 履职行为行政处分核对](条文补录3401.lean#L26) · [第 47 条 · 释义的正向归入](条文补录21201.lean#L78) · [第 48 条 · 公告发布主体](条文补录2201.lean#L766) · [第 49 条 · 施行日](条文补录14204.lean#L1231) |
@@ -9538,42 +12071,31 @@ example : mayAssignMunicipalPower true false true = false := by decide
 | [天津市工会劳动法律监督条例](原文/天津市工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401763c62cf1956d9) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1061) · [第 2 条 · 地域和事项](条文补录302.lean#L150) · [第 3 条 · 机构身份与职责记录](条文补录13401.lean#L64) · [第 4 条 · 原则适用核对](条文补录3801.lean#L432) · [第 5 条 · 义务](行为规范002.lean#L927) · [第 6 条 · 义务](行为规范002.lean#L931) · [第 7 条 · 义务](行为规范002.lean#L935) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L1026) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L545) · [第 10 条 · 逐项分工核对](条文补录4301.lean#L156) · [第 11 条 · 可选事项正反记录核对](条文补录9701.lean#L1132) · [第 12 条 · 条件义务](条文补录402.lean#L54) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L488) · [第 14 条 · 工作日数余量](条文补录002.lean#L1696) · [第 15 条 · 日数余量](条文补录002.lean#L1710) · [第 16 条 · 条件义务](条文补录402.lean#L67) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L558) · [第 18 条 · 完整前件与应办分支](条文补录13201.lean#L147) · [第 19 条 · 期限余量](数值规则.lean#L872) · [第 20 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L113) · [第 21 条 · 日数余量](条文补录002.lean#L1723) · [第 22 条 · 义务](行为规范002.lean#L939) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L726) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L571) · [第 25 条 · 为字限定与同案行为核对](条文补录8101.lean#L281) · [第 26 条 · 义务](行为规范002.lean#L943) · [第 27 条 · 加强工作力度核对](条文补录2801.lean#L741) · [第 28 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L162) · [第 29 条 · 完整前件与指定办理分支](条文补录13201.lean#L164) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L1274) · [第 31 条 · 分句条件义务](条文补录601.lean#L1652) · [第 32 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L174) · [第 33 条 · 施行日](条文补录002.lean#L1737) |
 | [天津市市容和环境卫生管理条例](原文/天津市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f396019d763f9dab684e) | 78 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1076) · [第 2 条 · 地域和事项](条文补录302.lean#L183) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L341) · [第 4 条 · 义务](行为规范002.lean#L950) · [第 5 条 · 职责分工事项](条文补录801.lean#L926) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L506) · [第 7 条 · 明确事项核对](条文补录3001.lean#L233) · [第 8 条 · 义务](行为规范002.lean#L954) · [第 9 条 · 义务](行为规范002.lean#L958) · [第 10 条 · 义务](行为规范002.lean#L962) · [第 11 条 · 奖励适用对象核对](条文补录4801.lean#L177) · [第 12 条 · 义务](行为规范002.lean#L966) · [第 13 条 · 罚款区间](条文补录002.lean#L1750) · [第 14 条 · 组织实施主体](条文补录2201.lean#L896) · [第 15 条 · 义务和义务分句分别核对](条文补录10301.lean#L204) · [第 16 条 · 日数余量](条文补录002.lean#L1766) · [第 17 条 · 罚款区间](条文补录002.lean#L1781) · [第 18 条 · 罚款区间](条文补录002.lean#L1796) · [第 19 条 · 会同办理](条文补录1201.lean#L1352) · [第 20 条 · 立即办理](条文补录1201.lean#L1365) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L454) · [第 22 条 · 统筹职责核对](条文补录2801.lean#L754) · [第 23 条 · 罚款区间](条文补录002.lean#L1810) · [第 24 条 · 征求职责核对](条文补录2801.lean#L767) · [第 25 条 · 罚款区间](条文补录002.lean#L1824) · [第 26 条 · 标准规范核对](条文补录1401.lean#L845) · [第 27 条 · 期限余量](数值规则.lean#L885) · [第 28 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L620) · [第 29 条 · 制定编制主体](条文补录2201.lean#L909) · [第 30 条 · 罚款区间](条文补录002.lean#L1839) · [第 31 条 · 罚款区间](条文补录002.lean#L1854) · [第 32 条 · 罚款区间](条文补录002.lean#L1870) · [第 33 条 · 加强工作](条文补录1701.lean#L857) · [第 34 条 · 罚款区间](条文补录002.lean#L1895) · [第 35 条 · 罚款区间](条文补录002.lean#L1913) · [第 36 条 · 罚款区间](条文补录002.lean#L1930) · [第 37 条 · 罚款上限](条文补录101.lean#L1083) · [第 38 条 · 罚款区间](条文补录002.lean#L1949) · [第 39 条 · 罚款区间](条文补录002.lean#L1965) · [第 40 条 · 罚款区间](条文补录002.lean#L1979) · [第 41 条 · 罚款区间](条文补录002.lean#L1993) · [第 42 条 · 规定要求核对](条文补录1401.lean#L858) · [第 43 条 · 制定编制主体](条文补录2201.lean#L922) · [第 44 条 · 罚款区间](条文补录002.lean#L2009) · [第 45 条 · 依指定依据办理](条文补录1201.lean#L1378) · [第 46 条 · 乡镇和街道职责](条文补录701.lean#L1041) · [第 47 条 · 义务](行为规范002.lean#L970) · [第 48 条 · 征求职责核对](条文补录2801.lean#L780) · [第 49 条 · 并列三项任务](条文补录1101.lean#L1547) · [第 50 条 · 及时办理](条文补录1201.lean#L1391) · [第 51 条 · 及时办理](条文补录1201.lean#L1404) · [第 52 条 · 罚款区间](条文补录002.lean#L2030) · [第 53 条 · 义务](行为规范002.lean#L974) · [第 54 条 · 义务](行为规范002.lean#L978) · [第 55 条 · 直接禁止行为](条文补录1301.lean#L897) · [第 56 条 · 义务](行为规范002.lean#L982) · [第 57 条 · 乡镇和街道职责](条文补录701.lean#L1054) · [第 58 条 · 乡镇和街道职责](条文补录701.lean#L1067) · [第 59 条 · 义务](行为规范002.lean#L986) · [第 60 条 · 分句条件义务](条文补录601.lean#L1678) · [第 61 条 · 前件合读与履行义务](条文补录15301.lean#L1631) · [第 62 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L886) · [第 63 条 · 并列两项任务](条文补录1101.lean#L1560) · [第 64 条 · 办理管理主体](条文补录2201.lean#L935) · [第 65 条 · 按项核对办理要求](条文补录9301.lean#L471) · [第 66 条 · 制度建立和完善分项核对](条文补录7201.lean#L416) · [第 67 条 · 政策表述与事项](条文补录1901.lean#L1945) · [第 68 条 · 政策表述与事项](条文补录1901.lean#L1959) · [第 69 条 · 鼓励与支持事项](条文补录1501.lean#L1426) · [第 70 条 · 义务](行为规范002.lean#L990) · [第 71 条 · 义务](行为规范002.lean#L994) · [第 72 条 · 义务](行为规范002.lean#L998) · [第 73 条 · 列举情形择一核对](条文补录4201.lean#L291) · [第 74 条 · 义务](行为规范002.lean#L1002) · [第 75 条 · 列明手段与对应事项核对](条文补录9001.lean#L101) · [第 76 条 · 明示承办与办理环节](条文补录6501.lean#L458) · [第 77 条 · 另有规定援引核对](条文补录8001.lean#L236) · [第 78 条 · 施行日](条文补录14204.lean#L1374) |
 | [天津市建筑市场管理条例](原文/天津市建筑市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec02fdc8770c0) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1106) · [第 2 条 · 主语或事项与履行记录](条文补录10701.lean#L608) · [第 3 条 · 直接负责事项](条文补录801.lean#L956) · [第 4 条 · 并列原则核对](条文补录1401.lean#L884) · [第 5 条 · 制度建立和完善分项核对](条文补录7201.lean#L476) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L924) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L505) · [第 8 条 · 并列行为核对](条文补录2301.lean#L782) · [第 9 条 · 义务接收对象核对](条文补录2901.lean#L250) · [第 10 条 · 另有规定例外核对](条文补录8001.lean#L251) · [第 11 条 · 义务与禁止](条文补录601.lean#L1730) · [第 12 条 · 义务](行为规范002.lean#L1009) · [第 13 条 · 分句条件义务](条文补录601.lean#L1743) · [第 14 条 · 两条可选路径核对](条文补录5301.lean#L137) · [第 15 条 · 禁止行为](条文补录002.lean#L2043) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L1756) · [第 17 条 · 分句明示机构与承办事项](条文补录16201.lean#L64) · [第 18 条 · 期限余量](数值规则.lean#L899) · [第 19 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 20 条 · 可选行为记录](条文补录9901.lean#L525) · [第 21 条 · 为字限定与同案行为核对](条文补录8101.lean#L311) · [第 22 条 · 分项义务](条文补录302.lean#L215) · [第 23 条 · 分项义务](条文补录302.lean#L237) · [第 24 条 · 义务](行为规范002.lean#L1013) · [第 25 条 · 完整引文语境下的履行义务](条文补录17801.lean#L299) · [第 26 条 · 分句条件义务](条文补录601.lean#L1769) · [第 27 条 · 可选申请及提议](条文补录3101.lean#L950) · [第 28 条 · 义务](行为规范002.lean#L1017) · [第 29 条 · 适用语境与履行义务](条文补录13801.lean#L504) · [第 30 条 · 单独分句中的履行义务](条文补录16401.lean#L353) · [第 31 条 · 及时办理](条文补录1201.lean#L1443) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L1172) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L740) · [第 34 条 · 日数余量](条文补录002.lean#L2062) · [第 35 条 · 事项及完整规范内容核对·履行义务](条文补录15201.lean#L11) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L940) · [第 37 条 · 依明示要求办理](条文补录1801.lean#L480) · [第 38 条 · 并列义务](条文补录402.lean#L80) · [第 39 条 · 直接负责事项](条文补录801.lean#L971) · [第 40 条 · 义务](行为规范002.lean#L1021) · [第 41 条 · 罚款区间](条文补录002.lean#L2077) · [第 42 条 · 责令事项核对](条文补录2601.lean#L222) · [第 43 条 · 处理依据转引核对](条文补录13701.lean#L389) · [第 44 条 · 罚款区间](条文补录002.lean#L2091) · [第 45 条 · 限期指令核对](条文补录2601.lean#L236) · [第 46 条 · 责令事项核对](条文补录2601.lean#L250) · [第 47 条 · 罚款区间](条文补录002.lean#L2104) · [第 48 条 · 罚款区间](条文补录002.lean#L2117) · [第 49 条 · 罚款区间](条文补录002.lean#L2130) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1313) · [第 51 条 · 罚款区间](条文补录002.lean#L2143) · [第 52 条 · 条件许可行为](条文补录901.lean#L1299) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1326) · [第 54 条 · 条件许可行为](条文补录901.lean#L1312) · [第 55 条 · 施行日](条文补录14204.lean#L1405) |
-| [天津市建筑节约能源条例](原文/天津市建筑节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0350571720e) | 58 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L155) · [第 2 条 · 前件合读与履行义务](条文补录15301.lean#L1721) · [第 3 条 · 行动与明示依据核对](条文补录2501.lean#L728) · [第 4 条 · 加强工作](条文补录1701.lean#L909) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L1091) · [第 6 条 · 鼓励事项](条文补录1501.lean#L1454) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L192) · [第 8 条 · 义务](行为规范002.lean#L1028) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L452) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L964) · [第 11 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L41) · [第 12 条 · 义务](行为规范002.lean#L1032) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L488) · [第 14 条 · 当时履责分支核对](条文补录3701.lean#L754) · [第 15 条 · 义务](行为规范002.lean#L1036) · [第 16 条 · 行动与明示依据核对](条文补录2501.lean#L741) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L754) · [第 18 条 · 义务](行为规范002.lean#L1040) · [第 19 条 · 义务](行为规范002.lean#L1044) · [第 20 条 · 标准规范核对](条文补录1401.lean#L897) · [第 21 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L956) · [第 23 条 · 并列行为核对](条文补录2301.lean#L796) · [第 24 条 · 鼓励事项](条文补录1501.lean#L1468) · [第 25 条 · 单类引用要求核对](条文补录5201.lean#L717) · [第 26 条 · 制定编制主体](条文补录2201.lean#L948) · [第 27 条 · 行动与明示依据核对](条文补录2501.lean#L767) · [第 28 条 · 标准规范核对](条文补录1401.lean#L910) · [第 29 条 · 标准规范核对](条文补录1401.lean#L923) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L768) · [第 31 条 · 事前履责分支核对](条文补录3701.lean#L782) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L796) · [第 33 条 · 单类引用要求核对](条文补录5201.lean#L732) · [第 34 条 · 直接负责事项](条文补录801.lean#L986) · [第 35 条 · 标准规范核对](条文补录1401.lean#L936) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L972) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L626) · [第 39 条 · 按明文援引核对办理](条文补录9401.lean#L392) · [第 40 条 · 直接负责事项](条文补录801.lean#L1001) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L1739) · [第 42 条 · 明示主体的整句履行义务](条文补录14901.lean#L147) · [第 43 条 · 分句条件义务](条文补录601.lean#L1782) · [第 44 条 · 义务](行为规范002.lean#L1048) · [第 45 条 · 单类引用要求核对](条文补录5201.lean#L747) · [第 46 条 · 义务](行为规范002.lean#L1052) · [第 47 条 · 分项义务](条文补录302.lean#L256) · [第 48 条 · 首项明确行为的行使权利](条文补录18401.lean#L130) · [第 49 条 · 会同办理](条文补录1201.lean#L1456) · [第 50 条 · 工作日数余量](条文补录002.lean#L2156) · [第 51 条 · 罚款区间](条文补录002.lean#L2169) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L474) · [第 53 条 · 罚款区间](条文补录002.lean#L2182) · [第 54 条 · 罚款区间](条文补录002.lean#L2199) · [第 55 条 · 罚款区间](条文补录002.lean#L2212) · [第 56 条 · 罚款区间](数值规则.lean#L912) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L1339) · [第 58 条 · 施行日](条文补录14204.lean#L1419) |
-| [天津市建设工程施工安全管理条例](原文/天津市建设工程施工安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0410ed5748e) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1121) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L446) · [第 3 条 · 直接负责事项](条文补录801.lean#L1016) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L1192) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L1104) · [第 6 条 · 政策表述与事项](条文补录1902.lean#L13) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L584) · [第 8 条 · 禁止](行为规范002.lean#L1059) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L521) · [第 10 条 · 期限余量](数值规则.lean#L925) · [第 11 条 · 两项禁止](条文补录601.lean#L1795) · [第 12 条 · 义务](行为规范002.lean#L1063) · [第 13 条 · 明示禁止分句的触发与排除](条文补录30201.lean#L101) · [第 14 条 · 义务](行为规范002.lean#L1067) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L988) · [第 16 条 · 必经手续要求](条文补录3501.lean#L69) · [第 17 条 · 数量下限](条文补录101.lean#L1098) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L1757) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L460) · [第 20 条 · 义务](行为规范002.lean#L1071) · [第 21 条 · 义务](行为规范002.lean#L1075) · [第 22 条 · 分句条件义务](条文补录601.lean#L1808) · [第 23 条 · 义务](行为规范002.lean#L1079) · [第 24 条 · 义务](行为规范002.lean#L1083) · [第 25 条 · 义务](行为规范002.lean#L1087) · [第 26 条 · 并列行为核对](条文补录2301.lean#L810) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L1821) · [第 28 条 · 义务](行为规范002.lean#L1091) · [第 29 条 · 首项明确行为的履行义务](条文补录18401.lean#L147) · [第 30 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 31 条 · 义务](行为规范002.lean#L1095) · [第 33 条 · 条件下的两项义务](条文补录602.lean#L14) · [第 34 条 · 并列行为核对](条文补录2301.lean#L824) · [第 35 条 · 义务](行为规范002.lean#L1099) · [第 36 条 · 阶段义务](条文补录501.lean#L808) · [第 37 条 · 任一情形](条文补录002.lean#L2225) · [第 38 条 · 义务履行逐份记录核对](条文补录9101.lean#L534) · [第 39 条 · 事前手续条件分支](条文补录3501.lean#L83) · [第 40 条 · 阶段义务](条文补录501.lean#L821) · [第 41 条 · 义务](行为规范002.lean#L1103) · [第 42 条 · 分项义务](条文补录302.lean#L278) · [第 43 条 · 所引规范类别与依据范围](条文补录31701.lean#L39) · [第 44 条 · 两类引用要求核对](条文补录5201.lean#L762) · [第 45 条 · 工作日数余量](条文补录002.lean#L2241) · [第 46 条 · 义务](行为规范002.lean#L1107) · [第 47 条 · 罚款区间](条文补录002.lean#L2254) · [第 48 条 · 罚款区间](条文补录002.lean#L2272) · [第 49 条 · 罚款区间](条文补录002.lean#L2289) · [第 50 条 · 罚款区间](条文补录002.lean#L2305) · [第 51 条 · 任一情形](条文补录002.lean#L2318) · [第 52 条 · 罚款区间](条文补录002.lean#L2334) · [第 53 条 · 罚款区间](条文补录002.lean#L2347) · [第 54 条 · 前件和对应事项之事实前提](条文补录19501.lean#L386) · [第 55 条 · 明列前提下的追责前提及认定核对](条文补录17101.lean#L11) · [第 56 条 · 追责前提及认定核对](条文补录13701.lean#L407) · [第 57 条 · 条件许可行为](条文补录901.lean#L1325) · [第 58 条 · 列明范围的单向归入](条文补录19401.lean#L122) · [第 59 条 · 施行日](条文补录14204.lean#L1433) |
 | [天津市建设工程质量管理条例](原文/天津市建设工程质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c94cee0a2b) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1136) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L460) · [第 3 条 · 可选委托、授权及邀请](条文补录3101.lean#L978) · [第 4 条 · 办理程度核对](条文补录2501.lean#L780) · [第 5 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L201) · [第 6 条 · 鼓励事项](条文补录1501.lean#L1482) · [第 7 条 · 义务](行为规范002.lean#L1114) · [第 8 条 · 义务](行为规范002.lean#L1118) · [第 9 条 · 规定要求核对](条文补录1401.lean#L949) · [第 10 条 · 义务](行为规范002.lean#L1122) · [第 11 条 · 义务](行为规范002.lean#L1126) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L1117) · [第 13 条 · 义务](行为规范002.lean#L1130) · [第 14 条 · 分句条件义务](条文补录602.lean#L27) · [第 15 条 · 条件下的两项义务](条文补录602.lean#L40) · [第 16 条 · 义务](行为规范002.lean#L1134) · [第 17 条 · 同案两步履行核对](条文补录6001.lean#L475) · [第 18 条 · 义务](行为规范002.lean#L1138) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L910) · [第 20 条 · 阶段义务](条文补录501.lean#L834) · [第 21 条 · 期限余量](数值规则.lean#L944) · [第 22 条 · 日数余量](条文补录002.lean#L2360) · [第 23 条 · 事后履责分支核对](条文补录3701.lean#L810) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L777) · [第 25 条 · 指定主体实际经办的核对](条文补录13901.lean#L469) · [第 26 条 · 通知告知要求](条文补录2401.lean#L349) · [第 27 条 · 立即办理](条文补录1201.lean#L1469) · [第 28 条 · 条件义务](条文补录402.lean#L93) · [第 29 条 · 条件授权分支核对](条文补录3701.lean#L824) · [第 30 条 · 条件权利行使](条文补录901.lean#L1338) · [第 31 条 · 分项义务](条文补录302.lean#L298) · [第 32 条 · 逐项可选行为核对](条文补录7901.lean#L107) · [第 33 条 · 可选组织及规划](条文补录3101.lean#L992) · [第 34 条 · 工作日数余量](条文补录002.lean#L2373) · [第 35 条 · 罚款区间](条文补录002.lean#L2386) · [第 36 条 · 任一情形](条文补录002.lean#L2404) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L305) · [第 38 条 · 罚款区间](条文补录002.lean#L2420) · [第 39 条 · 罚款区间](条文补录002.lean#L2433) · [第 40 条 · 罚款区间](条文补录002.lean#L2450) · [第 41 条 · 罚款区间](条文补录002.lean#L2464) · [第 42 条 · 罚款区间](条文补录002.lean#L2477) · [第 43 条 · 罚款区间](条文补录002.lean#L2490) · [第 44 条 · 罚款区间](条文补录003.lean#L14) · [第 45 条 · 明列前提下的追责前提及认定核对](条文补录17101.lean#L29) · [第 46 条 · 条件许可行为](条文补录901.lean#L1351) · [第 47 条 · 追责前提及认定核对](条文补录13701.lean#L425) · [第 48 条 · 明示条件分句·追责前提及认定核对](条文补录15501.lean#L281) · [第 49 条 · 条件许可行为](条文补录901.lean#L1364) · [第 50 条 · 施行日](条文补录14204.lean#L1447) |
-| [天津市招标投标条例](原文/天津市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cfff600fcd) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1181) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L502) · [第 3 条 · 职责分工事项](条文补录801.lean#L1061) · [第 4 条 · 条件履责分支核对](条文补录3701.lean#L866) · [第 5 条 · 按引导语核对前两项的归属](条文补录16301.lean#L436) · [第 6 条 · 单独分句中的履行义务](条文补录16401.lean#L389) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L129) · [第 8 条 · 另有规定援引核对](条文补录8001.lean#L266) · [第 9 条 · 两条可选路径核对](条文补录5301.lean#L151) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L198) · [第 11 条 · 分句条件义务](条文补录602.lean#L183) · [第 12 条 · 条件与规范方向核对](条文补录7001.lean#L281) · [第 13 条 · 列举事项的分项归属](条文补录12801.lean#L165) · [第 14 条 · 两项禁止](条文补录602.lean#L196) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L811) · [第 16 条 · 报批后单项程序核对](条文补录4501.lean#L142) · [第 17 条 · 全部条件](条文补录003.lean#L236) · [第 18 条 · 全部条件](条文补录003.lean#L254) · [第 19 条 · 周期办理](条文补录1201.lean#L1534) · [第 20 条 · 可选办理方式](条文补录3101.lean#L1048) · [第 21 条 · 分项义务](条文补录302.lean#L338) · [第 22 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L147) · [第 23 条 · 分项义务](条文补录302.lean#L358) · [第 24 条 · 条件义务](条文补录402.lean#L158) · [第 25 条 · 条件义务](条文补录402.lean#L171) · [第 26 条 · 同句分段核对权利与禁止](条文补录13001.lean#L84) · [第 27 条 · 按项核对明列禁止](条文补录9301.lean#L556) · [第 28 条 · 可选事项正反记录核对](条文补录9701.lean#L1292) · [第 29 条 · 条件权利行使](条文补录901.lean#L1416) · [第 30 条 · 按引导语核对前两项的归属](条文补录16301.lean#L453) · [第 31 条 · 任一情形](条文补录003.lean#L273) · [第 32 条 · 义务](行为规范003.lean#L46) · [第 33 条 · 条件义务](条文补录402.lean#L184) · [第 34 条 · 日数余量](条文补录003.lean#L290) · [第 35 条 · 日数余量](条文补录003.lean#L304) · [第 36 条 · 义务](行为规范003.lean#L50) · [第 37 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L262) · [第 38 条 · 机关承办候选逐项核对](条文补录6601.lean#L90) · [第 39 条 · 期限余量](数值规则.lean#L1003) · [第 41 条 · 工作日数余量](条文补录003.lean#L324) · [第 42 条 · 日数余量](条文补录003.lean#L338) · [第 43 条 · 权利和义务分句分别核对](条文补录10301.lean#L220) · [第 44 条 · 罚款区间](条文补录003.lean#L354) · [第 45 条 · 罚款区间](条文补录003.lean#L373) · [第 46 条 · 列举行为择一核对](条文补录4201.lean#L319) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L1391) · [第 48 条 · 施行日](条文补录14205.lean#L28) |
-| [天津市控制吸烟条例](原文/天津市控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cf10800ef5) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1196) · [第 2 条 · 地域和事项](条文补录302.lean#L378) · [第 3 条 · 分句明示机构与承办事项](条文补录16201.lean#L100) · [第 4 条 · 分项义务](条文补录302.lean#L395) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L537) · [第 6 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L522) · [第 7 条 · 正向行为及其限定核对](条文补录14823.lean#L12) · [第 8 条 · 行使选择权的主体范围](条文补录27201.lean#L51) · [第 10 条 · 前件合读与禁止行为](条文补录15302.lean#L47) · [第 11 条 · 分项义务](条文补录302.lean#L415) · [第 12 条 · 另有规定例外核对](条文补录8001.lean#L281) · [第 13 条 · 本地法规内部条款定位及引用条件](条文补录32201.lean#L8) · [第 14 条 · 义务](行为规范003.lean#L104) · [第 15 条 · 鼓励事项](条文补录1501.lean#L1538) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L1437) · [第 17 条 · 地方治理明确措施的记录](条文补录21101.lean#L468) · [第 18 条 · 义务](行为规范003.lean#L108) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L554) · [第 20 条 · 义务](行为规范003.lean#L112) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L555) · [第 22 条 · 任一情形](条文补录003.lean#L406) · [第 23 条 · 限期指令核对](条文补录2601.lean#L278) · [第 24 条 · 罚款区间](数值规则.lean#L1017) · [第 25 条 · 任一情形](条文补录003.lean#L423) · [第 26 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L138) · [第 27 条 · 施行日](条文补录14205.lean#L42) |
 | [天津市政府投资管理条例](原文/天津市政府投资管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c8a35e13f3fc5) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1226) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L277) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L1352) · [第 4 条 · 完整引文语境下的选择办理](条文补录17801.lean#L335) · [第 5 条 · 原则适用核对](条文补录3801.lean#L516) · [第 6 条 · 义务](行为规范003.lean#L119) · [第 7 条 · 职责分工事项](条文补录801.lean#L1121) · [第 8 条 · 义务](行为规范003.lean#L123) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L949) · [第 10 条 · 义务](行为规范003.lean#L127) · [第 11 条 · 直接负责事项](条文补录801.lean#L1136) · [第 12 条 · 义务](行为规范003.lean#L131) · [第 13 条 · 加强工作](条文补录1701.lean#L935) · [第 14 条 · 适用语境与履行义务](条文补录13801.lean#L572) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L1372) · [第 16 条 · 明确事项核对](条文补录3001.lean#L246) · [第 17 条 · 报告报送要求](条文补录2401.lean#L375) · [第 18 条 · 本地事项的依据条件与匹配结果](条文补录31301.lean#L60) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L1392) · [第 20 条 · 义务](行为规范003.lean#L135) · [第 21 条 · 报告报送要求](条文补录2401.lean#L388) · [第 22 条 · 依指定依据办理](条文补录1201.lean#L1560) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L962) · [第 24 条 · 义务](行为规范003.lean#L139) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L506) · [第 26 条 · 分项义务](条文补录302.lean#L435) · [第 27 条 · 全部条件](条文补录003.lean#L439) · [第 28 条 · 报告报送要求](条文补录2401.lean#L401) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L894) · [第 30 条 · 义务](行为规范003.lean#L143) · [第 31 条 · 并列原则核对](条文补录1401.lean#L975) · [第 32 条 · 分句条件义务](条文补录602.lean#L235) · [第 33 条 · 遵照依据核对](条文补录2701.lean#L584) · [第 34 条 · 文书及材料核对](条文补录3001.lean#L259) · [第 35 条 · 并列行为核对](条文补录2301.lean#L852) · [第 36 条 · 条件义务](条文补录402.lean#L210) · [第 37 条 · 会同机构与办理环节](条文补录7501.lean#L86) · [第 38 条 · 行动合法性核对](条文补录2501.lean#L806) · [第 39 条 · 义务](行为规范003.lean#L147) · [第 40 条 · 义务](行为规范003.lean#L151) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L975) · [第 42 条 · 义务](行为规范003.lean#L155) · [第 43 条 · 分工和事项分别核对](条文补录6801.lean#L325) · [第 44 条 · 明示途径核对](条文补录2701.lean#L597) · [第 45 条 · 直接负责事项](条文补录801.lean#L1151) · [第 46 条 · 并列行为核对](条文补录2301.lean#L866) · [第 47 条 · 办理程度核对](条文补录2501.lean#L819) · [第 48 条 · 义务限定核对·依据或标准](条文补录10001.lean#L222) · [第 49 条 · 并列行为核对](条文补录2301.lean#L880) · [第 50 条 · 任一情形](条文补录003.lean#L455) · [第 51 条 · 任一情形](条文补录003.lean#L473) · [第 52 条 · 任一情形](条文补录003.lean#L489) · [第 53 条 · 两类引用要求核对](条文补录5201.lean#L822) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L1417) · [第 55 条 · 参照执行与事项核对](条文补录8501.lean#L291) · [第 56 条 · 施行日](条文补录14205.lean#L87) |
 | [天津市文物保护条例](原文/天津市文物保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127da83d71969) | 41 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L408) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L72) · [第 3 条 · 直接负责事项](条文补录801.lean#L1166) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1169) · [第 5 条 · 义务](行为规范003.lean#L162) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L832) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L1589) · [第 8 条 · 直接负责事项](条文补录801.lean#L1181) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L636) · [第 10 条 · 义务](行为规范003.lean#L166) · [第 11 条 · 阶段义务](条文补录501.lean#L925) · [第 12 条 · 条件义务](条文补录402.lean#L223) · [第 13 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1052) · [第 14 条 · 条件义务](条文补录402.lean#L236) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L1068) · [第 16 条 · 登记备案要求](条文补录2401.lean#L414) · [第 17 条 · 义务](行为规范003.lean#L170) · [第 18 条 · 及时办理](条文补录1201.lean#L1599) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L843) · [第 20 条 · 条件义务](条文补录402.lean#L249) · [第 21 条 · 义务](行为规范003.lean#L174) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L837) · [第 23 条 · 办理程度核对](条文补录2501.lean#L832) · [第 24 条 · 主体许可行为](条文补录901.lean#L1429) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L988) · [第 26 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1084) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L644) · [第 28 条 · 条件义务](条文补录402.lean#L262) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L1100) · [第 30 条 · 分句条件义务](条文补录602.lean#L261) · [第 31 条 · 罚款区间](条文补录003.lean#L524) · [第 32 条 · 责令改正事项核对](条文补录8901.lean#L71) · [第 33 条 · 任一情形](条文补录003.lean#L537) · [第 34 条 · 罚款区间](条文补录003.lean#L552) · [第 35 条 · 罚款区间](条文补录003.lean#L565) · [第 36 条 · 罚款区间](数值规则.lean#L1045) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L506) · [第 38 条 · 罚款区间](条文补录003.lean#L578) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1443) · [第 40 条 · 规定要求核对](条文补录1401.lean#L988) · [第 41 条 · 施行日](条文补录14205.lean#L115) |
 | [天津市无线电管理条例](原文/天津市无线电管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193d8b729cb56c0) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1271) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L109) · [第 3 条 · 原则适用核对](条文补录3801.lean#L530) · [第 4 条 · 义务](行为规范003.lean#L181) · [第 5 条 · 前件合读与履行义务](条文补录15302.lean#L101) · [第 6 条 · 义务](行为规范003.lean#L185) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L1627) · [第 8 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L298) · [第 9 条 · 制度建设动作核对](条文补录7201.lean#L521) · [第 10 条 · 加强工作](条文补录1701.lean#L1000) · [第 11 条 · 禁止行为明示修饰语核对](条文补录7601.lean#L1148) · [第 12 条 · 义务](行为规范003.lean#L189) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L411) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L1646) · [第 15 条 · 义务事项明示除外核对](条文补录8601.lean#L83) · [第 16 条 · 对字限定与同案行为核对](条文补录8101.lean#L386) · [第 17 条 · 前件合读与履行义务](条文补录15302.lean#L119) · [第 18 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L772) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L407) · [第 20 条 · 义务](行为规范003.lean#L193) · [第 21 条 · 义务](行为规范003.lean#L197) · [第 22 条 · 前件合读与履行义务](条文补录15302.lean#L137) · [第 23 条 · 并列义务](条文补录402.lean#L275) · [第 24 条 · 阶段义务](条文补录501.lean#L938) · [第 25 条 · 前件合读与履行义务](条文补录15302.lean#L155) · [第 26 条 · 条件履责分支核对](条文补录3701.lean#L908) · [第 27 条 · 条件与规范方向核对](条文补录7001.lean#L296) · [第 28 条 · 普遍禁止](条文补录701.lean#L1184) · [第 29 条 · 普遍禁止](条文补录701.lean#L1197) · [第 30 条 · 义务](行为规范003.lean#L201) · [第 31 条 · 条件下的两项义务](条文补录602.lean#L274) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L1469) · [第 33 条 · 罚款区间](条文补录003.lean#L591) · [第 34 条 · 罚款区间](数值规则.lean#L1058) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L1482) · [第 36 条 · 施行日](条文补录003.lean#L604) |
 | [天津市未成年人保护条例](原文/天津市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183cb2c50a8441c) | 79 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L426) · [第 2 条 · 明示办理依据和办理记录](条文补录10901.lean#L403) · [第 3 条 · 各级职责](条文补录701.lean#L1210) · [第 4 条 · 义务](行为规范003.lean#L208) · [第 5 条 · 办理管理主体](条文补录2201.lean#L1026) · [第 6 条 · 协助职责核对](条文补录2801.lean#L871) · [第 7 条 · 分项义务](条文补录302.lean#L479) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L606) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L852) · [第 10 条 · 政策表述与事项](条文补录1902.lean#L307) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L1164) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L232) · [第 13 条 · 分项禁止](条文补录302.lean#L500) · [第 14 条 · 为字限定与同案行为核对](条文补录8101.lean#L401) · [第 15 条 · 单独分句中的履行义务](条文补录16401.lean#L425) · [第 16 条 · 并列义务](条文补录402.lean#L288) · [第 17 条 · 未满周岁](条文补录101.lean#L1165) · [第 18 条 · 办理场合下的义务记录](条文补录12301.lean#L81) · [第 19 条 · 义务](行为规范003.lean#L212) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L1195) · [第 21 条 · 分句条件义务](条文补录602.lean#L287) · [第 22 条 · 首项明确行为的履行义务](条文补录18401.lean#L198) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1001) · [第 24 条 · 义务](行为规范003.lean#L216) · [第 25 条 · 义务](行为规范003.lean#L220) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L1208) · [第 27 条 · 并列行动分别核对](条文补录6001.lean#L490) · [第 28 条 · 义务](行为规范003.lean#L224) · [第 29 条 · 及时办理](条文补录1201.lean#L1638) · [第 30 条 · 条件义务](条文补录402.lean#L301) · [第 31 条 · 义务](行为规范003.lean#L228) · [第 32 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L317) · [第 33 条 · 义务](行为规范003.lean#L232) · [第 34 条 · 阶段义务](条文补录501.lean#L951) · [第 35 条 · 义务限定核对·依据或标准](条文补录10001.lean#L243) · [第 36 条 · 政策表述与事项](条文补录1902.lean#L321) · [第 37 条 · 村居委员会职责](条文补录701.lean#L1223) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L335) · [第 39 条 · 依指定依据办理](条文补录1201.lean#L1651) · [第 40 条 · 阶段义务](条文补录501.lean#L964) · [第 41 条 · 单独分句中的履行义务](条文补录16401.lean#L443) · [第 42 条 · 阶段义务](条文补录501.lean#L977) · [第 43 条 · 条件义务](条文补录402.lean#L314) · [第 44 条 · 普遍禁止](条文补录701.lean#L1236) · [第 45 条 · 前件合读与履行义务](条文补录15302.lean#L173) · [第 46 条 · 两项禁止](条文补录602.lean#L300) · [第 47 条 · 条件义务](条文补录402.lean#L327) · [第 48 条 · 对字限定与同案行为核对](条文补录8101.lean#L416) · [第 49 条 · 未满周岁](条文补录101.lean#L1177) · [第 50 条 · 加强工作力度核对](条文补录2801.lean#L884) · [第 51 条 · 职责分工事项](条文补录801.lean#L1226) · [第 52 条 · 协助职责核对](条文补录2801.lean#L897) · [第 53 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L192) · [第 54 条 · 并列三项任务](条文补录1102.lean#L26) · [第 55 条 · 正向行为及其限定核对](条文补录7601.lean#L1180) · [第 56 条 · 阶段义务](条文补录501.lean#L990) · [第 57 条 · 周期办理](条文补录1201.lean#L1664) · [第 58 条 · 标准规范核对](条文补录1401.lean#L1014) · [第 59 条 · 未满周岁](条文补录101.lean#L1190) · [第 60 条 · 未满周岁](条文补录101.lean#L1203) · [第 61 条 · 主体权利行使](条文补录901.lean#L1442) · [第 62 条 · 同一记录办理事项核对](条文补录6701.lean#L875) · [第 63 条 · 列举前两项归类核对](条文补录6101.lean#L249) · [第 64 条 · 义务](行为规范003.lean#L236) · [第 65 条 · 义务](行为规范003.lean#L240) · [第 66 条 · 义务](行为规范003.lean#L244) · [第 67 条 · 义务](行为规范003.lean#L248) · [第 68 条 · 义务](行为规范003.lean#L252) · [第 69 条 · 义务](行为规范003.lean#L256) · [第 70 条 · 义务](行为规范003.lean#L260) · [第 71 条 · 义务](行为规范003.lean#L264) · [第 72 条 · 义务](行为规范003.lean#L268) · [第 73 条 · 阶段义务](条文补录501.lean#L1003) · [第 74 条 · 地方程序中的时间与方式要求](条文补录31201.lean#L93) · [第 75 条 · 刑事责任分支](条文补录1001.lean#L1495) · [第 76 条 · 履职行为处分核对](条文补录3401.lean#L68) · [第 77 条 · 分句条件义务](条文补录602.lean#L313) · [第 78 条 · 明示承办与办理环节](条文补录6501.lean#L522) · [第 79 条 · 施行日](条文补录003.lean#L617) |
 | [天津市机动车和非道路移动机械排放污染防治条例](原文/天津市机动车和非道路移动机械排放污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703e2f34c5574d) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1286) · [第 2 条 · 地域和事项](条文补录302.lean#L526) · [第 3 条 · 工作措施与目标分列核对](条文补录10401.lean#L1665) · [第 4 条 · 义务](行为规范003.lean#L275) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 6 条 · 分句明示机构与承办事项](条文补录16201.lean#L118) · [第 7 条 · 义务](行为规范003.lean#L279) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L623) · [第 9 条 · 政策表述与事项](条文补录1902.lean#L349) · [第 10 条 · 工作措施与目标分列核对](条文补录10401.lean#L1684) · [第 11 条 · 可选办理方式](条文补录3101.lean#L1062) · [第 12 条 · 政策表述与事项](条文补录1902.lean#L363) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L791) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L1703) · [第 15 条 · 政策表述与事项](条文补录1902.lean#L377) · [第 16 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L810) · [第 17 条 · 条件义务](条文补录402.lean#L340) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L1014) · [第 19 条 · 直接负责事项](条文补录801.lean#L1241) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L922) · [第 21 条 · 前件合读与禁止行为](条文补录15302.lean#L191) · [第 22 条 · 主体许可行为](条文补录901.lean#L1455) · [第 23 条 · 义务](行为规范003.lean#L283) · [第 24 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L139) · [第 25 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L334) · [第 26 条 · 条件义务](条文补录402.lean#L353) · [第 27 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1196) · [第 28 条 · 前件合读与禁止行为](条文补录15302.lean#L209) · [第 29 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L351) · [第 30 条 · 义务](行为规范003.lean#L287) · [第 31 条 · 分项义务](条文补录302.lean#L542) · [第 32 条 · 政策表述与事项](条文补录1902.lean#L391) · [第 33 条 · 制度运行与推行核对](条文补录7201.lean#L536) · [第 34 条 · 条件义务](条文补录402.lean#L366) · [第 35 条 · 义务](行为规范003.lean#L291) · [第 36 条 · 义务](行为规范003.lean#L295) · [第 37 条 · 可选行为记录](条文补录9901.lean#L563) · [第 38 条 · 制度运行与推行核对](条文补录7201.lean#L551) · [第 39 条 · 义务](行为规范003.lean#L299) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L1508) · [第 41 条 · 责令事项核对](条文补录2601.lean#L306) · [第 42 条 · 责令事项核对](条文补录2601.lean#L320) · [第 43 条 · 倍数罚款](条文补录101.lean#L1218) · [第 44 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L335) · [第 45 条 · 任一情形](条文补录003.lean#L630) · [第 46 条 · 任一情形](条文补录003.lean#L645) · [第 47 条 · 罚款区间](条文补录003.lean#L664) · [第 48 条 · 责令事项核对](条文补录2601.lean#L334) · [第 49 条 · 任一情形](条文补录003.lean#L677) · [第 50 条 · 罚款区间](数值规则.lean#L1071) · [第 51 条 · 单独分句中的履行义务](条文补录16401.lean#L461) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L1521) · [第 53 条 · 定义的属类与限定语核对](条文补录7301.lean#L176) · [第 54 条 · 施行日](条文补录003.lean#L692) |
-| [天津市村民委员会选举办法](原文/天津市村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebab3414c69b6) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1301) · [第 2 条 · 条件与规范方向核对](条文补录7001.lean#L311) · [第 3 条 · 数量上限](条文补录101.lean#L1232) · [第 4 条 · 普遍禁止](条文补录701.lean#L1249) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L662) · [第 6 条 · 直接负责事项](条文补录801.lean#L1256) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L355) · [第 8 条 · 分项义务](条文补录302.lean#L561) · [第 9 条 · 阶段义务](条文补录501.lean#L1016) · [第 10 条 · 条件义务](条文补录402.lean#L379) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L891) · [第 12 条 · 分项义务](条文补录302.lean#L586) · [第 13 条 · 年满周岁](条文补录101.lean#L1244) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1027) · [第 15 条 · 条件义务](条文补录402.lean#L392) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L539) · [第 17 条 · 日数余量](条文补录003.lean#L705) · [第 18 条 · 两条可选路径核对](条文补录5301.lean#L165) · [第 19 条 · 公示公开要求](条文补录2401.lean#L427) · [第 20 条 · 分项义务](条文补录302.lean#L613) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L680) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L1040) · [第 23 条 · 同句分段核对义务与可选行为](条文补录13001.lean#L102) · [第 24 条 · 条件许可行为](条文补录901.lean#L1468) · [第 25 条 · 两条可选路径核对](条文补录5301.lean#L179) · [第 26 条 · 清单义务适用](条文补录2001.lean#L251) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L698) · [第 28 条 · 阶段义务](条文补录501.lean#L1029) · [第 29 条 · 数量上限](条文补录101.lean#L1255) · [第 30 条 · 可选事项正反记录核对](条文补录9701.lean#L1432) · [第 31 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L264) · [第 32 条 · 单独分句中的选择办理](条文补录16401.lean#L479) · [第 33 条 · 日数余量](条文补录003.lean#L719) · [第 34 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L156) · [第 35 条 · 办理管理主体](条文补录2201.lean#L1039) · [第 37 条 · 日数余量](条文补录003.lean#L734) · [第 38 条 · 日数余量](条文补录003.lean#L750) · [第 39 条 · 并列行为核对](条文补录2301.lean#L908) · [第 40 条 · 条件禁止](条文补录402.lean#L405) · [第 42 条 · 首项明确行为的履行义务](条文补录18401.lean#L215) · [第 43 条 · 任一情形](条文补录003.lean#L765) · [第 44 条 · 当时授权分支核对](条文补录3701.lean#L936) · [第 45 条 · 期限余量](数值规则.lean#L1084) · [第 46 条 · 完整前件与行权分支](条文补录13201.lean#L215) · [第 47 条 · 任一情形](条文补录003.lean#L781) · [第 48 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L368) · [第 50 条 · 转引依据与办理记录](条文补录13501.lean#L138) · [第 51 条 · 施行日](条文补录14205.lean#L143) |
 | [天津市殡葬管理条例](原文/天津市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe877416244) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1346) · [第 2 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L848) · [第 3 条 · 义务](行为规范003.lean#L376) · [第 4 条 · 直接负责事项](条文补录801.lean#L1271) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L1276) · [第 6 条 · 条件与规范方向核对](条文补录7001.lean#L326) · [第 7 条 · 义务](行为规范003.lean#L380) · [第 8 条 · 条件义务](条文补录402.lean#L470) · [第 9 条 · 前件合读与履行义务](条文补录15302.lean#L299) · [第 10 条 · 条件义务](条文补录402.lean#L483) · [第 11 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L573) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1066) · [第 13 条 · 并列行为核对](条文补录2301.lean#L978) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1079) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1092) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1105) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1118) · [第 18 条 · 所据情况和办理记录](条文补录10901.lean#L454) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L897) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1131) · [第 21 条 · 办理管理主体](条文补录2201.lean#L1052) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L1144) · [第 23 条 · 办理管理主体](条文补录2201.lean#L1065) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1157) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1170) · [第 26 条 · 并列禁止记录核对](条文补录10101.lean#L212) · [第 27 条 · 义务](行为规范003.lean#L384) · [第 28 条 · 完整引文语境下的履行义务](条文补录17801.lean#L371) · [第 29 条 · 牵头方与会同方的同案记录](条文补录12401.lean#L132) · [第 30 条 · 条件许可行为](条文补录901.lean#L1481) · [第 31 条 · 罚款区间](条文补录003.lean#L887) · [第 32 条 · 罚款区间](条文补录003.lean#L901) · [第 33 条 · 罚款区间](条文补录003.lean#L914) · [第 34 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L353) · [第 35 条 · 倍数罚款](条文补录101.lean#L1278) · [第 36 条 · 倍数罚款](条文补录101.lean#L1292) · [第 37 条 · 罚款区间](数值规则.lean#L1124) · [第 38 条 · 倍数罚款](条文补录101.lean#L1306) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1586) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L538) · [第 41 条 · 明列经办方与办理记录](条文补录12401.lean#L147) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L1599) · [第 43 条 · 条件许可行为](条文补录901.lean#L1494) · [第 44 条 · 施行日](条文补录14205.lean#L216) |
 | [天津市民营经济促进条例](原文/天津市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae83b31f03814) | 82 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1376) · [第 2 条 · 地域和事项](条文补录302.lean#L692) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L867) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L401) · [第 5 条 · 义务](行为规范003.lean#L414) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L385) · [第 7 条 · 义务](行为规范003.lean#L418) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L788) · [第 9 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L886) · [第 10 条 · 加强工作](条文补录1701.lean#L1039) · [第 11 条 · 层级履行核对](条文补录4701.lean#L388) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L1779) · [第 13 条 · 义务](行为规范003.lean#L422) · [第 14 条 · 条件禁止](条文补录402.lean#L496) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L1798) · [第 16 条 · 义务](行为规范003.lean#L426) · [第 17 条 · 义务和选项分句分别核对](条文补录10301.lean#L252) · [第 18 条 · 义务](行为规范003.lean#L430) · [第 19 条 · 义务](行为规范003.lean#L434) · [第 20 条 · 义务](行为规范003.lean#L438) · [第 21 条 · 周期办理](条文补录1201.lean#L1742) · [第 22 条 · 并列三项任务](条文补录1102.lean#L78) · [第 23 条 · 政策表述与事项](条文补录1902.lean#L475) · [第 24 条 · 并列三项任务](条文补录1102.lean#L91) · [第 25 条 · 义务](行为规范003.lean#L442) · [第 26 条 · 组织开展活动](条文补录1701.lean#L1052) · [第 27 条 · 并列三项任务](条文补录1102.lean#L104) · [第 28 条 · 转引依据与办理记录](条文补录14813.lean#L26) · [第 29 条 · 义务](行为规范003.lean#L446) · [第 30 条 · 支持事项](条文补录1501.lean#L1790) · [第 31 条 · 明示途径核对](条文补录2701.lean#L610) · [第 32 条 · 义务](行为规范003.lean#L450) · [第 33 条 · 政策表述与事项](条文补录1902.lean#L489) · [第 34 条 · 办理程度核对](条文补录2501.lean#L858) · [第 35 条 · 鼓励事项](条文补录1501.lean#L1804) · [第 36 条 · 政策表述与事项](条文补录1902.lean#L503) · [第 37 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1095) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L517) · [第 39 条 · 办理程度核对](条文补录2501.lean#L871) · [第 40 条 · 政策表述与事项](条文补录1902.lean#L531) · [第 41 条 · 鼓励事项](条文补录1501.lean#L1818) · [第 42 条 · 并列两项任务](条文补录1102.lean#L117) · [第 43 条 · 鼓励事项](条文补录1501.lean#L1832) · [第 44 条 · 义务](行为规范003.lean#L454) · [第 45 条 · 制度建立和完善分项核对](条文补录7201.lean#L596) · [第 46 条 · 会同办理](条文补录1201.lean#L1755) · [第 47 条 · 政策表述与事项](条文补录1902.lean#L545) · [第 48 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1114) · [第 49 条 · 社会公开](条文补录1201.lean#L1768) · [第 50 条 · 义务](行为规范003.lean#L458) · [第 51 条 · 鼓励事项](条文补录1501.lean#L1846) · [第 52 条 · 支持事项](条文补录1501.lean#L1860) · [第 53 条 · 先义务后禁止分句核对](条文补录4901.lean#L148) · [第 54 条 · 制度建立和完善分项核对](条文补录7201.lean#L611) · [第 55 条 · 分项禁止](条文补录302.lean#L708) · [第 56 条 · 分项禁止](条文补录302.lean#L730) · [第 57 条 · 条件履责分支核对](条文补录3701.lean#L950) · [第 58 条 · 直接禁止行为](条文补录1301.lean#L1196) · [第 59 条 · 禁止事项明示除外核对](条文补录8601.lean#L101) · [第 60 条 · 适用语境与履行义务](条文补录13801.lean#L657) · [第 61 条 · 分句条件义务](条文补录602.lean#L404) · [第 62 条 · 条件义务](条文补录402.lean#L509) · [第 63 条 · 条件义务](条文补录402.lean#L522) · [第 64 条 · 另有规定例外核对](条文补录8001.lean#L311) · [第 65 条 · 义务和选项分句分别核对](条文补录10301.lean#L268) · [第 66 条 · 义务](行为规范003.lean#L462) · [第 67 条 · 并列行为核对](条文补录2301.lean#L992) · [第 68 条 · 义务](行为规范003.lean#L466) · [第 69 条 · 层级履行核对](条文补录4701.lean#L403) · [第 70 条 · 分句条件义务](条文补录602.lean#L417) · [第 71 条 · 条件义务](条文补录402.lean#L535) · [第 72 条 · 另有规定例外核对](条文补录8001.lean#L326) · [第 73 条 · 并列五项任务](条文补录1102.lean#L130) · [第 74 条 · 条件义务](条文补录402.lean#L548) · [第 75 条 · 条件许可行为](条文补录901.lean#L1546) · [第 76 条 · 工作措施与目标分列核对](条文补录10401.lean#L1817) · [第 77 条 · 遵照依据核对](条文补录2701.lean#L623) · [第 78 条 · 任一情形](条文补录003.lean#L941) · [第 79 条 · 追责前提及认定核对](条文补录13701.lean#L533) · [第 80 条 · 刑事责任分支](条文补录1001.lean#L1625) · [第 81 条 · 刑事责任分支](条文补录1001.lean#L1638) · [第 82 条 · 施行日](条文补录003.lean#L965) |
 | [天津市气候资源保护和开发利用条例](原文/天津市气候资源保护和开发利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d019111fff831348a) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1391) · [第 2 条 · 地域和事项](条文补录302.lean#L752) · [第 3 条 · 义务限定核对·依据或标准](条文补录10001.lean#L306) · [第 4 条 · 义务](行为规范003.lean#L473) · [第 5 条 · 职责分工事项](条文补录801.lean#L1286) · [第 6 条 · 义务](行为规范003.lean#L477) · [第 7 条 · 政策表述与事项](条文补录1902.lean#L559) · [第 8 条 · 组织开展活动](条文补录1701.lean#L1065) · [第 9 条 · 地方治理明确措施的记录](条文补录21101.lean#L544) · [第 10 条 · 义务](行为规范003.lean#L481) · [第 11 条 · 行动与明示依据核对](条文补录2501.lean#L884) · [第 12 条 · 标准规范核对](条文补录1401.lean#L1079) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L1781) · [第 14 条 · 义务](行为规范003.lean#L485) · [第 15 条 · 义务](行为规范003.lean#L489) · [第 16 条 · 义务](行为规范003.lean#L493) · [第 17 条 · 义务](行为规范003.lean#L497) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L1836) · [第 19 条 · 义务](行为规范003.lean#L501) · [第 20 条 · 义务](行为规范003.lean#L505) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L806) · [第 22 条 · 义务](行为规范003.lean#L509) · [第 23 条 · 义务](行为规范003.lean#L513) · [第 24 条 · 统筹职责核对](条文补录2801.lean#L975) · [第 25 条 · 并列公开核对](条文补录2301.lean#L1006) · [第 26 条 · 义务](行为规范003.lean#L517) · [第 27 条 · 为字限定与同案行为核对](条文补录8101.lean#L461) · [第 28 条 · 义务](行为规范003.lean#L521) · [第 29 条 · 义务](行为规范003.lean#L525) · [第 30 条 · 并列分句核对义务与义务](条文补录16501.lean#L30) · [第 31 条 · 义务](行为规范003.lean#L529) · [第 32 条 · 义务](行为规范003.lean#L533) · [第 33 条 · 义务](行为规范003.lean#L537) · [第 34 条 · 义务](行为规范003.lean#L541) · [第 35 条 · 会同办理](条文补录1201.lean#L1794) · [第 36 条 · 义务](行为规范003.lean#L545) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L554) · [第 38 条 · 罚款区间](数值规则.lean#L1150) · [第 39 条 · 罚款上限](条文补录101.lean#L1333) · [第 40 条 · 任一情形](条文补录003.lean#L978) · [第 41 条 · 另有规定援引核对](条文补录8001.lean#L341) · [第 42 条 · 施行日](条文补录003.lean#L995) |
 | [天津市气象条例](原文/天津市气象条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c4cd7305a3) | 26 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L444) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L572) · [第 3 条 · 办理管理主体](条文补录2201.lean#L1104) · [第 4 条 · 按引导语核对前两项义务](条文补录16301.lean#L487) · [第 5 条 · 并列行为核对](条文补录2301.lean#L1020) · [第 6 条 · 层级履行核对](条文补录4701.lean#L418) · [第 7 条 · 并列义务](条文补录402.lean#L561) · [第 8 条 · 明示同意或批准门槛核对](条文补录6901.lean#L25) · [第 9 条 · 罚款上限](条文补录101.lean#L1344) · [第 10 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L157) · [第 11 条 · 分句条件禁止](条文补录602.lean#L430) · [第 12 条 · 罚款上限](条文补录101.lean#L1357) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L1118) · [第 14 条 · 义务](行为规范003.lean#L552) · [第 15 条 · 罚款上限](条文补录101.lean#L1370) · [第 16 条 · 明示的遵守事项与依据](条文补录25501.lean#L57) · [第 17 条 · 阶段义务](条文补录501.lean#L1068) · [第 18 条 · 期限余量](数值规则.lean#L1163) · [第 19 条 · 同一主体整组行为的选择办理](条文补录17001.lean#L147) · [第 20 条 · 须事先取得同意](条文补录1301.lean#L1209) · [第 21 条 · 罚款上限](条文补录101.lean#L1386) · [第 22 条 · 罚款区间](条文补录003.lean#L1008) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L1651) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L1664) · [第 25 条 · 条件或办理时点对应的完整前件与应办分支](条文补录17401.lean#L96) · [第 26 条 · 施行日](条文补录14205.lean#L247) |
-| [天津市水污染防治条例](原文/天津市水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301753091910c0391) | 99 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1406) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L1492) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1312) · [第 5 条 · 义务](行为规范003.lean#L578) · [第 6 条 · 直接负责事项](条文补录801.lean#L1316) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L1855) · [第 8 条 · 层级履行核对](条文补录4701.lean#L463) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L1874) · [第 10 条 · 义务](行为规范003.lean#L582) · [第 11 条 · 义务](行为规范003.lean#L586) · [第 12 条 · 可选组织及规划](条文补录3101.lean#L1132) · [第 13 条 · 条件义务](条文补录402.lean#L574) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L570) · [第 15 条 · 可选决策程序](条文补录3101.lean#L1146) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L1512) · [第 17 条 · 分工和明示地域核对](条文补录6801.lean#L400) · [第 18 条 · 义务](行为规范003.lean#L590) · [第 19 条 · 并列行动分别核对](条文补录6001.lean#L520) · [第 20 条 · 条件禁止](条文补录402.lean#L587) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L341) · [第 22 条 · 条件下的两项义务](条文补录602.lean#L443) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L1820) · [第 24 条 · 并列行为核对](条文补录2301.lean#L1062) · [第 25 条 · 单类引用要求核对](条文补录5201.lean#L942) · [第 26 条 · 义务](行为规范003.lean#L594) · [第 27 条 · 义务](行为规范003.lean#L598) · [第 28 条 · 并列行为核对](条文补录2301.lean#L1076) · [第 29 条 · 禁止行为](条文补录003.lean#L1023) · [第 30 条 · 条件禁止](条文补录402.lean#L600) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1235) · [第 32 条 · 明列依据与办理记录核对](条文补录7401.lean#L596) · [第 33 条 · 条件权利行使](条文补录901.lean#L1559) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L1292) · [第 35 条 · 报批后单项程序核对](条文补录4501.lean#L168) · [第 36 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L164) · [第 37 条 · 分项禁止](条文补录302.lean#L787) · [第 38 条 · 分项禁止](条文补录302.lean#L811) · [第 39 条 · 禁止行为](条文补录003.lean#L1046) · [第 40 条 · 义务](行为规范003.lean#L602) · [第 41 条 · 会同办理义务核对](条文补录4401.lean#L140) · [第 42 条 · 明列依据与办理记录核对](条文补录7401.lean#L611) · [第 43 条 · 同案两步履行核对](条文补录6001.lean#L535) · [第 44 条 · 事项与原文指定办理方](条文补录18801.lean#L130) · [第 45 条 · 对应履行行为与禁止行为](条文补录9501.lean#L96) · [第 46 条 · 义务](行为规范003.lean#L606) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L939) · [第 48 条 · 禁止](行为规范003.lean#L610) · [第 49 条 · 分句条件义务](条文补录602.lean#L456) · [第 50 条 · 义务](行为规范003.lean#L614) · [第 51 条 · 同案履行及禁止核对](条文补录6001.lean#L550) · [第 53 条 · 明示禁止分句的触发与排除](条文补录30201.lean#L124) · [第 54 条 · 义务](行为规范003.lean#L618) · [第 55 条 · 应为事项正反记录核对](条文补录9701.lean#L1532) · [第 56 条 · 义务](行为规范003.lean#L622) · [第 57 条 · 义务](行为规范003.lean#L626) · [第 60 条 · 并列两项任务](条文补录1102.lean#L156) · [第 61 条 · 条件义务](条文补录402.lean#L613) · [第 62 条 · 义务](行为规范003.lean#L630) · [第 63 条 · 依指定依据办理](条文补录1202.lean#L13) · [第 64 条 · 立即办理](条文补录1202.lean#L26) · [第 65 条 · 制度建设动作核对](条文补录7201.lean#L626) · [第 66 条 · 制度建设动作核对](条文补录7201.lean#L641) · [第 67 条 · 制度建设动作核对](条文补录7201.lean#L656) · [第 68 条 · 制度建设动作核对](条文补录7201.lean#L671) · [第 69 条 · 地方治理明确措施的记录](条文补录21101.lean#L563) · [第 70 条 · 罚款区间](条文补录003.lean#L1061) · [第 71 条 · 罚款区间](条文补录003.lean#L1075) · [第 72 条 · 同版引条前件](条文补录10201.lean#L102) · [第 73 条 · 同版引条前件](条文补录10201.lean#L120) · [第 74 条 · 任一情形](条文补录003.lean#L1088) · [第 75 条 · 罚款区间](条文补录003.lean#L1103) · [第 76 条 · 罚款区间](条文补录003.lean#L1119) · [第 77 条 · 罚款区间](条文补录003.lean#L1132) · [第 78 条 · 罚款区间](条文补录003.lean#L1146) · [第 79 条 · 罚款区间](条文补录003.lean#L1163) · [第 80 条 · 罚款区间](条文补录003.lean#L1178) · [第 81 条 · 罚款区间](条文补录003.lean#L1191) · [第 82 条 · 罚款区间](条文补录003.lean#L1204) · [第 83 条 · 罚款区间](条文补录003.lean#L1217) · [第 84 条 · 罚款区间](条文补录003.lean#L1237) · [第 85 条 · 同版引条前件](条文补录10201.lean#L138) · [第 86 条 · 罚款区间](条文补录003.lean#L1250) · [第 87 条 · 罚款区间](条文补录003.lean#L1263) · [第 88 条 · 同版引条前件](条文补录10201.lean#L156) · [第 89 条 · 罚款区间](条文补录003.lean#L1276) · [第 90 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L371) · [第 91 条 · 任一情形](条文补录003.lean#L1290) · [第 92 条 · 期限余量](数值规则.lean#L1194) · [第 93 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L590) · [第 94 条 · 追责前提及认定核对](条文补录13701.lean#L551) · [第 95 条 · 任一情形](条文补录003.lean#L1307) · [第 96 条 · 义务](行为规范003.lean#L634) · [第 97 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L192) · [第 98 条 · 明示承办与办理环节](条文补录6501.lean#L586) · [第 99 条 · 施行日](条文补录14205.lean#L275) |
 | [天津市永定河保护条例](原文/天津市永定河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ad93f33019ae84ef45739b0) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1421) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L117) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L1552) · [第 4 条 · 地方治理明确措施的记录](条文补录21101.lean#L582) · [第 5 条 · 义务](行为规范003.lean#L641) · [第 6 条 · 直接负责事项](条文补录801.lean#L1331) · [第 7 条 · 政策表述与事项](条文补录1902.lean#L573) · [第 8 条 · 义务](行为规范003.lean#L645) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1133) · [第 10 条 · 明示途径核对](条文补录2701.lean#L636) · [第 11 条 · 义务](行为规范003.lean#L649) · [第 12 条 · 义务](行为规范003.lean#L653) · [第 13 条 · 义务](行为规范003.lean#L657) · [第 14 条 · 义务](行为规范003.lean#L661) · [第 15 条 · 义务](行为规范003.lean#L665) · [第 16 条 · 义务](行为规范003.lean#L669) · [第 17 条 · 义务](行为规范003.lean#L673) · [第 18 条 · 标准规范核对](条文补录1401.lean#L1105) · [第 19 条 · 逐项禁令核对](条文补录4301.lean#L188) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1152) · [第 21 条 · 义务](行为规范003.lean#L677) · [第 22 条 · 编制文件](条文补录1601.lean#L1325) · [第 23 条 · 义务](行为规范003.lean#L681) · [第 24 条 · 分句条件义务](条文补录602.lean#L469) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1248) · [第 26 条 · 义务](行为规范003.lean#L685) · [第 27 条 · 前件合读与履行义务](条文补录15302.lean#L371) · [第 28 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1171) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L897) · [第 30 条 · 依明示要求办理](条文补录1801.lean#L571) · [第 31 条 · 义务](行为规范003.lean#L689) · [第 32 条 · 义务](行为规范003.lean#L693) · [第 33 条 · 义务](行为规范003.lean#L697) · [第 34 条 · 工作措施与目标分列核对](条文补录10401.lean#L1893) · [第 35 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1190) · [第 36 条 · 行动合法性核对](条文补录2501.lean#L910) · [第 37 条 · 符合要求核对](条文补录3801.lean#L586) · [第 38 条 · 正向行为及其限定核对](条文补录7601.lean#L1308) · [第 39 条 · 义务](行为规范003.lean#L701) · [第 40 条 · 义务](行为规范003.lean#L705) · [第 41 条 · 义务](行为规范003.lean#L709) · [第 42 条 · 义务](行为规范003.lean#L713) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L1261) · [第 44 条 · 制度建设动作核对](条文补录7201.lean#L686) · [第 45 条 · 义务](行为规范003.lean#L717) · [第 46 条 · 义务](行为规范003.lean#L721) · [第 47 条 · 依明示要求办理](条文补录1801.lean#L584) · [第 48 条 · 政策表述与事项](条文补录1902.lean#L587) · [第 49 条 · 义务](行为规范003.lean#L725) · [第 50 条 · 义务](行为规范003.lean#L729) · [第 51 条 · 义务](行为规范003.lean#L733) · [第 52 条 · 应为事项正反记录核对](条文补录9701.lean#L1572) · [第 53 条 · 当时履责分支核对](条文补录3701.lean#L964) · [第 54 条 · 多项原则分项复核](条文补录5901.lean#L416) · [第 55 条 · 配合职责核对](条文补录2801.lean#L1027) · [第 56 条 · 可选组织及规划](条文补录3101.lean#L1160) · [第 57 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L905) · [第 58 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L924) · [第 59 条 · 义务](行为规范003.lean#L737) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L1677) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L1690) · [第 62 条 · 另有规定援引核对](条文补录8001.lean#L356) · [第 63 条 · 施行日](条文补录003.lean#L1324) |
 | [天津市海域使用管理条例](原文/天津市海域使用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019e8798ec6c4bac) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1481) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L614) · [第 3 条 · 直接负责事项](条文补录801.lean#L1376) · [第 4 条 · 规划方案核对](条文补录1401.lean#L1157) · [第 5 条 · 条件义务](条文补录402.lean#L847) · [第 6 条 · 义务](行为规范003.lean#L801) · [第 7 条 · 义务](行为规范003.lean#L805) · [第 8 条 · 主体许可行为](条文补录901.lean#L1572) · [第 9 条 · 条件义务](条文补录402.lean#L860) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L572) · [第 11 条 · 单类引用要求核对](条文补录5201.lean#L972) · [第 12 条 · 并列行为核对](条文补录2301.lean#L1104) · [第 13 条 · 期限余量](数值规则.lean#L1248) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L936) · [第 15 条 · 任一情形](条文补录003.lean#L1699) · [第 16 条 · 报批后单项程序核对](条文补录4501.lean#L207) · [第 17 条 · 日数余量](条文补录003.lean#L1718) · [第 18 条 · 义务事项明示除外核对](条文补录8601.lean#L119) · [第 19 条 · 条件义务](条文补录402.lean#L873) · [第 20 条 · 条件与规范方向核对](条文补录7001.lean#L371) · [第 21 条 · 任一情形](条文补录003.lean#L1733) · [第 22 条 · 依指定依据办理](条文补录1202.lean#L143) · [第 23 条 · 禁止](行为规范003.lean#L809) · [第 24 条 · 首项明确行为的履行义务](条文补录18401.lean#L283) · [第 25 条 · 阶段义务](条文补录501.lean#L1120) · [第 26 条 · 另有规定例外核对](条文补录8001.lean#L401) · [第 27 条 · 日数余量](条文补录003.lean#L1749) · [第 28 条 · 擅自行为禁止核对](条文补录6901.lean#L40) · [第 29 条 · 依指定依据办理](条文补录1202.lean#L156) · [第 30 条 · 可选行为记录](条文补录9901.lean#L620) · [第 31 条 · 条件履责分支核对](条文补录3701.lean#L992) · [第 32 条 · 适用语境与禁止行为](条文补录13801.lean#L708) · [第 33 条 · 条件义务](条文补录402.lean#L886) · [第 34 条 · 罚款区间](条文补录003.lean#L1762) · [第 35 条 · 倍数罚款](条文补录101.lean#L1423) · [第 36 条 · 同版引条前件](条文补录10201.lean#L174) · [第 37 条 · 罚款区间](条文补录003.lean#L1775) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L666) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1742) · [第 40 条 · 施行日](条文补录14205.lean#L331) |
 | [天津市消费者权益保护条例](原文/天津市消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbcc0bf826c2) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1496) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L628) · [第 3 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L128) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L1274) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L1356) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L1372) · [第 7 条 · 前件合读与履行义务](条文补录15302.lean#L461) · [第 8 条 · 并列行为核对](条文补录2301.lean#L1118) · [第 9 条 · 立即办理](条文补录1202.lean#L169) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L824) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L1388) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1287) · [第 13 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1404) · [第 14 条 · 义务和义务分句分别核对](条文补录10301.lean#L284) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L610) · [第 16 条 · 规定要求核对](条文补录1401.lean#L1170) · [第 17 条 · 权利和禁令分句分别核对](条文补录10301.lean#L300) · [第 18 条 · 条件义务](条文补录402.lean#L899) · [第 19 条 · 限定方式与履行义务](条文补录13801.lean#L725) · [第 20 条 · 日数余量](条文补录003.lean#L1788) · [第 21 条 · 同句分段核对义务与义务](条文补录13001.lean#L120) · [第 22 条 · 同案履行及禁止核对](条文补录6001.lean#L625) · [第 23 条 · 日数余量](条文补录003.lean#L1801) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L640) · [第 25 条 · 条件禁止](条文补录402.lean#L912) · [第 26 条 · 分句条件义务](条文补录602.lean#L534) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L1420) · [第 28 条 · 如实提供](条文补录1202.lean#L182) · [第 29 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L675) · [第 30 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L125) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L955) · [第 32 条 · 义务](行为规范003.lean#L816) · [第 33 条 · 义务](行为规范003.lean#L820) · [第 34 条 · 前件合读与履行义务](条文补录15302.lean#L479) · [第 35 条 · 主语或事项与履行记录](条文补录10701.lean#L842) · [第 36 条 · 普遍禁止](条文补录701.lean#L1418) · [第 37 条 · 义务](行为规范003.lean#L824) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L675) · [第 39 条 · 主体许可行为](条文补录901.lean#L1585) · [第 40 条 · 义务](行为规范003.lean#L828) · [第 41 条 · 日数余量](条文补录003.lean#L1815) · [第 42 条 · 工作日数余量](条文补录003.lean#L1828) · [第 43 条 · 两项禁止](条文补录602.lean#L547) · [第 44 条 · 两条可选路径核对](条文补录5301.lean#L193) · [第 45 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L174) · [第 46 条 · 同一记录办理事项核对](条文补录6701.lean#L971) · [第 47 条 · 同案履行及禁止核对](条文补录6001.lean#L655) · [第 48 条 · 明列事项的承办核对](条文补录10601.lean#L250) · [第 49 条 · 条件履责分支核对](条文补录3701.lean#L1006) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1755) · [第 51 条 · 罚款区间](条文补录003.lean#L1844) · [第 52 条 · 罚款区间](条文补录003.lean#L1857) · [第 53 条 · 罚款区间](条文补录003.lean#L1870) · [第 54 条 · 罚款上限](条文补录101.lean#L1437) · [第 55 条 · 罚款区间](数值规则.lean#L1261) · [第 56 条 · 罚款区间](条文补录003.lean#L1883) · [第 57 条 · 另有规定援引核对](条文补录8001.lean#L416) · [第 58 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L389) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L1768) · [第 60 条 · 参照执行与事项核对](条文补录8501.lean#L319) · [第 61 条 · 施行日](条文补录14205.lean#L345) |
-| [天津市湿地保护条例](原文/天津市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c661ed1ae3880) | 50 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L83) · [第 2 条 · 数量上限](条文补录101.lean#L1511) · [第 3 条 · 前件合读与履行义务](条文补录15302.lean#L623) · [第 4 条 · 义务](行为规范003.lean#L909) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L415) · [第 6 条 · 义务](行为规范003.lean#L913) · [第 7 条 · 鼓励事项](条文补录1501.lean#L1916) · [第 8 条 · 并列主体义务核对](条文补录5401.lean#L53) · [第 9 条 · 分句明示机构与承办事项](条文补录16201.lean#L136) · [第 10 条 · 义务](行为规范003.lean#L917) · [第 11 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L943) · [第 12 条 · 登记备案要求](条文补录2401.lean#L453) · [第 13 条 · 首项核对列明范围](条文补录17501.lean#L201) · [第 14 条 · 义务](行为规范003.lean#L921) · [第 15 条 · 义务](行为规范003.lean#L925) · [第 16 条 · 制度建设动作核对](条文补录7201.lean#L746) · [第 17 条 · 分句前提与独立义务核查](条文补录19701.lean#L28) · [第 18 条 · 分句条件义务](条文补录602.lean#L586) · [第 19 条 · 数量上限](条文补录101.lean#L1524) · [第 20 条 · 完整前件与排除分支](条文补录14807.lean#L11) · [第 21 条 · 义务](行为规范003.lean#L929) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1285) · [第 23 条 · 所据情况和办理记录](条文补录10901.lean#L471) · [第 24 条 · 可选组织及规划](条文补录3101.lean#L1202) · [第 25 条 · 义务](行为规范003.lean#L933) · [第 26 条 · 单独分句中的履行义务](条文补录16401.lean#L533) · [第 27 条 · 各级职责](条文补录701.lean#L1457) · [第 28 条 · 禁止行为](条文补录003.lean#L2016) · [第 29 条 · 义务](行为规范003.lean#L937) · [第 30 条 · 义务](行为规范003.lean#L941) · [第 31 条 · 义务](行为规范003.lean#L945) · [第 32 条 · 义务](行为规范003.lean#L949) · [第 33 条 · 行动与明示依据核对](条文补录2501.lean#L949) · [第 34 条 · 鼓励事项](条文补录1501.lean#L1930) · [第 35 条 · 义务](行为规范003.lean#L953) · [第 36 条 · 办理程度核对](条文补录2501.lean#L962) · [第 37 条 · 编制文件](条文补录1601.lean#L1403) · [第 38 条 · 阶段义务](条文补录501.lean#L1146) · [第 39 条 · 阶段义务](条文补录501.lean#L1159) · [第 40 条 · 条件与规范方向核对](条文补录7001.lean#L386) · [第 41 条 · 同一义务下的连续要求记录](条文补录13301.lean#L79) · [第 42 条 · 义务](行为规范003.lean#L957) · [第 43 条 · 会同职责核对](条文补录2801.lean#L1040) · [第 45 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 46 条 · 罚款区间](数值规则.lean#L1306) · [第 47 条 · 罚款区间](条文补录003.lean#L2034) · [第 48 条 · 同版引条前件](条文补录10201.lean#L192) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L1807) · [第 50 条 · 施行日](条文补录003.lean#L2047) |
 | [天津市燃气管理条例](原文/天津市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e729d017d8e7d2a181ceb) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1541) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L137) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L461) · [第 4 条 · 义务](行为规范003.lean#L964) · [第 5 条 · 职责分工事项](条文补录801.lean#L1406) · [第 6 条 · 并列义务](条文补录402.lean#L964) · [第 7 条 · 义务](行为规范003.lean#L968) · [第 8 条 · 政策表述与事项](条文补录1902.lean#L671) · [第 9 条 · 义务](行为规范003.lean#L972) · [第 10 条 · 义务](行为规范003.lean#L976) · [第 11 条 · 当时履责分支核对](条文补录3701.lean#L1048) · [第 12 条 · 当时履责分支核对](条文补录3701.lean#L1062) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L860) · [第 14 条 · 规定要求核对](条文补录1401.lean#L1196) · [第 15 条 · 期限余量](数值规则.lean#L1319) · [第 16 条 · 前件合读与履行义务](条文补录15302.lean#L641) · [第 17 条 · 义务](行为规范003.lean#L980) · [第 18 条 · 明示途径核对](条文补录2701.lean#L688) · [第 19 条 · 工作日数余量](条文补录003.lean#L2060) · [第 20 条 · 义务](行为规范003.lean#L984) · [第 21 条 · 义务](行为规范003.lean#L988) · [第 22 条 · 义务](行为规范003.lean#L992) · [第 23 条 · 提前量](条文补录101.lean#L1536) · [第 24 条 · 规定要求核对](条文补录1401.lean#L1209) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L987) · [第 26 条 · 逐项履行和适用性核对](条文补录7901.lean#L157) · [第 27 条 · 并列时效核对](条文补录2301.lean#L1132) · [第 28 条 · 禁止行为](条文补录003.lean#L2081) · [第 29 条 · 义务](行为规范003.lean#L996) · [第 30 条 · 阶段义务](条文补录501.lean#L1172) · [第 31 条 · 分项义务](条文补录302.lean#L930) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L1416) · [第 33 条 · 工作日数余量](条文补录003.lean#L2101) · [第 34 条 · 禁止行为](条文补录003.lean#L2116) · [第 35 条 · 禁止行为](条文补录003.lean#L2138) · [第 36 条 · 条件下的两项义务](条文补录602.lean#L599) · [第 37 条 · 并列义务](条文补录402.lean#L977) · [第 38 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L130) · [第 39 条 · 义务](行为规范003.lean#L1000) · [第 40 条 · 义务](行为规范003.lean#L1004) · [第 41 条 · 两项禁止](条文补录602.lean#L612) · [第 42 条 · 规划方案核对](条文补录1401.lean#L1222) · [第 43 条 · 分句条件义务](条文补录602.lean#L625) · [第 44 条 · 义务和义务分句分别核对](条文补录10301.lean#L316) · [第 45 条 · 条件义务](条文补录402.lean#L990) · [第 46 条 · 分句条件义务](条文补录602.lean#L638) · [第 47 条 · 条件下的两项义务](条文补录602.lean#L651) · [第 48 条 · 义务](行为规范003.lean#L1008) · [第 49 条 · 立即办理](条文补录1202.lean#L273) · [第 50 条 · 条件义务](条文补录402.lean#L1003) · [第 51 条 · 立即办理](条文补录1202.lean#L286) · [第 52 条 · 义务](行为规范003.lean#L1012) · [第 53 条 · 义务](行为规范003.lean#L1016) · [第 54 条 · 并列三项任务](条文补录1102.lean#L208) · [第 55 条 · 并列分句核对义务与义务](条文补录16501.lean#L48) · [第 56 条 · 两类引用要求核对](条文补录5201.lean#L987) · [第 57 条 · 工作措施与目标分列核对](条文补录10401.lean#L1912) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L1820) · [第 59 条 · 罚款区间](条文补录003.lean#L2154) · [第 60 条 · 罚款区间](条文补录003.lean#L2167) · [第 61 条 · 任一情形](条文补录003.lean#L2180) · [第 62 条 · 罚款区间](条文补录003.lean#L2198) · [第 63 条 · 任一情形](条文补录003.lean#L2211) · [第 64 条 · 罚款区间](条文补录003.lean#L2228) · [第 65 条 · 罚款区间](条文补录003.lean#L2242) · [第 66 条 · 罚款区间](条文补录003.lean#L2255) · [第 67 条 · 罚款区间](条文补录003.lean#L2268) · [第 68 条 · 刑事责任分支](条文补录1002.lean#L13) · [第 69 条 · 施行日](条文补录14205.lean#L373) |
-| [天津市生态环境保护条例](原文/天津市生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96888241901689e3c27340665) | 84 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1601) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L347) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L962) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L656) · [第 5 条 · 义务](行为规范004.lean#L12) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L1522) · [第 7 条 · 义务](行为规范004.lean#L16) · [第 8 条 · 两项措施逐项核对](条文补录10401.lean#L1950) · [第 9 条 · 义务](行为规范004.lean#L20) · [第 10 条 · 两项义务分句核对](条文补录4901.lean#L165) · [第 11 条 · 义务](行为规范004.lean#L24) · [第 12 条 · 义务](行为规范004.lean#L28) · [第 13 条 · 义务](行为规范004.lean#L32) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L1216) · [第 15 条 · 会同机构与办理环节](条文补录7501.lean#L101) · [第 16 条 · 对字限定与同案行为核对](条文补录8101.lean#L521) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1378) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L401) · [第 19 条 · 许可条件与依据](条文补录2101.lean#L740) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L1632) · [第 21 条 · 单类引用要求核对](条文补录5201.lean#L1047) · [第 22 条 · 依指定依据办理](条文补录1202.lean#L364) · [第 23 条 · 制度建设动作核对](条文补录7201.lean#L791) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L1468) · [第 25 条 · 逐年办理](条文补录1202.lean#L377) · [第 26 条 · 列举情形择一核对](条文补录4201.lean#L361) · [第 27 条 · 义务](行为规范004.lean#L36) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L1481) · [第 29 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L981) · [第 30 条 · 主体许可行为](条文补录901.lean#L1676) · [第 31 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1516) · [第 32 条 · 单类引用要求核对](条文补录5201.lean#L1062) · [第 33 条 · 协同原则与两端核对](条文补录7701.lean#L86) · [第 34 条 · 首项明确行为的履行义务](条文补录18401.lean#L334) · [第 35 条 · 单项禁止记录核对](条文补录10101.lean#L232) · [第 36 条 · 工作措施与目标分列核对](条文补录10401.lean#L1969) · [第 37 条 · 义务](行为规范004.lean#L40) · [第 38 条 · 义务](行为规范004.lean#L44) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L1532) · [第 40 条 · 义务](行为规范004.lean#L48) · [第 41 条 · 政策表述与事项](条文补录1902.lean#L727) · [第 42 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1304) · [第 43 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1323) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1342) · [第 45 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1361) · [第 46 条 · 地方治理明确措施的记录](条文补录21101.lean#L696) · [第 47 条 · 前件合读与履行义务](条文补录15302.lean#L785) · [第 48 条 · 义务](行为规范004.lean#L52) · [第 49 条 · 义务](行为规范004.lean#L56) · [第 50 条 · 依指定依据办理](条文补录1202.lean#L390) · [第 51 条 · 义务](行为规范004.lean#L60) · [第 52 条 · 前件合读与履行义务](条文补录15302.lean#L803) · [第 53 条 · 期限余量](数值规则.lean#L1395) · [第 54 条 · 义务](行为规范004.lean#L64) · [第 55 条 · 并列行为核对](条文补录2301.lean#L1202) · [第 56 条 · 同案履行及禁止核对](条文补录6001.lean#L685) · [第 57 条 · 依指定依据办理](条文补录1202.lean#L403) · [第 58 条 · 数量上限](条文补录101.lean#L1601) · [第 59 条 · 层级权限核对](条文补录4701.lean#L508) · [第 60 条 · 义务](行为规范004.lean#L68) · [第 61 条 · 立即办理](条文补录1202.lean#L416) · [第 62 条 · 鼓励与支持事项](条文补录1502.lean#L26) · [第 63 条 · 义务](行为规范004.lean#L72) · [第 64 条 · 义务](行为规范004.lean#L76) · [第 65 条 · 条件权利行使](条文补录901.lean#L1689) · [第 66 条 · 鼓励与支持事项](条文补录1502.lean#L40) · [第 67 条 · 制度建设动作核对](条文补录7201.lean#L806) · [第 68 条 · 义务](行为规范004.lean#L80) · [第 70 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L252) · [第 71 条 · 政策表述与事项](条文补录1902.lean#L741) · [第 72 条 · 处罚转致核对](条文补录3301.lean#L264) · [第 73 条 · 履职行为处分核对](条文补录3401.lean#L110) · [第 74 条 · 罚款区间](条文补录004.lean#L64) · [第 75 条 · 罚款区间](条文补录004.lean#L77) · [第 76 条 · 罚款区间](条文补录004.lean#L90) · [第 77 条 · 罚款区间](条文补录004.lean#L103) · [第 78 条 · 罚款区间](条文补录004.lean#L121) · [第 79 条 · 责令事项核对](条文补录2601.lean#L376) · [第 80 条 · 罚款区间](条文补录004.lean#L134) · [第 81 条 · 罚款区间](条文补录004.lean#L147) · [第 82 条 · 列举情形之一](条文补录302.lean#L1236) · [第 83 条 · 列举情形之一](条文补录302.lean#L1256) · [第 84 条 · 施行日](条文补录14205.lean#L460) |
 | [天津市生活垃圾管理条例](原文/天津市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda22702c5cee) | 74 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1616) · [第 2 条 · 地域和事项](条文补录302.lean#L1275) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L476) · [第 4 条 · 义务](行为规范004.lean#L87) · [第 5 条 · 直接负责事项](条文补录801.lean#L1466) · [第 6 条 · 义务](行为规范004.lean#L91) · [第 7 条 · 政策表述与事项](条文补录1902.lean#L755) · [第 8 条 · 并列五项任务](条文补录1102.lean#L247) · [第 9 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L297) · [第 10 条 · 义务](行为规范004.lean#L95) · [第 11 条 · 义务](行为规范004.lean#L99) · [第 12 条 · 义务](行为规范004.lean#L103) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L675) · [第 14 条 · 禁止](行为规范004.lean#L107) · [第 15 条 · 义务](行为规范004.lean#L111) · [第 16 条 · 义务](行为规范004.lean#L115) · [第 17 条 · 依指定依据办理](条文补录1202.lean#L429) · [第 18 条 · 单项政策用词核对](条文补录6401.lean#L238) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L1391) · [第 20 条 · 会同机构与办理环节](条文补录7501.lean#L116) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L623) · [第 22 条 · 义务](行为规范004.lean#L119) · [第 23 条 · 义务](行为规范004.lean#L123) · [第 24 条 · 先义务后禁止分句核对](条文补录4901.lean#L182) · [第 25 条 · 工作措施与目标分列核对](条文补录10401.lean#L1988) · [第 26 条 · 分句条件义务](条文补录602.lean#L794) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L1051) · [第 28 条 · 另有规定转致核对](条文补录3301.lean#L278) · [第 29 条 · 适用语境与履行义务](条文补录13801.lean#L776) · [第 30 条 · 分项义务](条文补录302.lean#L1292) · [第 31 条 · 义务](行为规范004.lean#L127) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L642) · [第 33 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L709) · [第 34 条 · 分项义务](条文补录302.lean#L1314) · [第 35 条 · 条件义务](条文补录402.lean#L1120) · [第 36 条 · 义务](行为规范004.lean#L131) · [第 37 条 · 义务](行为规范004.lean#L135) · [第 38 条 · 鼓励事项](条文补录1502.lean#L54) · [第 39 条 · 报批后单项程序核对](条文补录4501.lean#L220) · [第 40 条 · 义务](行为规范004.lean#L139) · [第 41 条 · 义务](行为规范004.lean#L143) · [第 42 条 · 明示途径核对](条文补录2701.lean#L727) · [第 43 条 · 明示途径核对](条文补录2701.lean#L740) · [第 44 条 · 义务](行为规范004.lean#L147) · [第 45 条 · 义务](行为规范004.lean#L151) · [第 46 条 · 纳入或列入事项](条文补录1601.lean#L1494) · [第 47 条 · 村居委员会职责](条文补录701.lean#L1535) · [第 48 条 · 义务履行逐份记录核对](条文补录9101.lean#L660) · [第 49 条 · 义务履行逐份记录核对](条文补录9101.lean#L678) · [第 50 条 · 政策表述与方式](条文补录1902.lean#L769) · [第 51 条 · 及时办理](条文补录1202.lean#L442) · [第 52 条 · 义务](行为规范004.lean#L155) · [第 53 条 · 义务](行为规范004.lean#L159) · [第 54 条 · 义务](行为规范004.lean#L163) · [第 55 条 · 义务](行为规范004.lean#L167) · [第 56 条 · 纳入或列入事项](条文补录1601.lean#L1507) · [第 57 条 · 乡镇和街道职责](条文补录701.lean#L1548) · [第 58 条 · 义务](行为规范004.lean#L171) · [第 59 条 · 义务](行为规范004.lean#L175) · [第 60 条 · 任一情形](条文补录004.lean#L161) · [第 61 条 · 罚款区间](数值规则.lean#L1409) · [第 62 条 · 罚款区间](条文补录004.lean#L179) · [第 63 条 · 罚款区间](条文补录004.lean#L192) · [第 64 条 · 责令事项核对](条文补录2601.lean#L390) · [第 65 条 · 罚款区间](条文补录004.lean#L205) · [第 66 条 · 罚款区间](条文补录004.lean#L220) · [第 67 条 · 罚款区间](条文补录004.lean#L233) · [第 68 条 · 罚款区间](条文补录004.lean#L248) · [第 69 条 · 罚款区间](条文补录004.lean#L261) · [第 70 条 · 罚款区间](条文补录004.lean#L275) · [第 71 条 · 同一办理主体的机构身份与应办事项记录](条文补录17601.lean#L64) · [第 72 条 · 刑事责任分支](条文补录1002.lean#L65) · [第 73 条 · 并列行为核对](条文补录2301.lean#L1216) · [第 74 条 · 施行日](条文补录14205.lean#L474) |
 | [天津市电力设施保护条例](原文/天津市电力设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c98bdc0a6a) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1631) · [第 2 条 · 地域和事项](条文补录302.lean#L1338) · [第 3 条 · 前件合读与履行义务](条文补录15302.lean#L821) · [第 4 条 · 义务](行为规范004.lean#L182) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L688) · [第 6 条 · 参照事件与行动次序核对](条文补录8201.lean#L26) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L1067) · [第 8 条 · 报告报送要求](条文补录2401.lean#L479) · [第 9 条 · 单项禁止记录核对](条文补录14804.lean#L12) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L671) · [第 11 条 · 首项明确行为的履行义务](条文补录18401.lean#L351) · [第 12 条 · 禁止](行为规范004.lean#L186) · [第 13 条 · 分项禁止](条文补录302.lean#L1355) · [第 14 条 · 行为限制对象与共同例外](条文补录27201.lean#L72) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L640) · [第 16 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L197) · [第 17 条 · 按项核对办理要求](条文补录9301.lean#L641) · [第 18 条 · 分项义务](条文补录302.lean#L1376) · [第 19 条 · 分项禁止](条文补录302.lean#L1394) · [第 20 条 · 义务](行为规范004.lean#L190) · [第 21 条 · 完整引文语境下的行使权利](条文补录17801.lean#L407) · [第 22 条 · 条件禁止](条文补录402.lean#L1133) · [第 23 条 · 明列依据与办理记录核对](条文补录7401.lean#L686) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1404) · [第 25 条 · 日数余量](条文补录004.lean#L288) · [第 26 条 · 义务](行为规范004.lean#L194) · [第 27 条 · 列明手段与对应事项核对](条文补录9001.lean#L176) · [第 28 条 · 义务](行为规范004.lean#L198) · [第 29 条 · 罚款区间](条文补录004.lean#L304) · [第 30 条 · 罚款区间](数值规则.lean#L1422) · [第 31 条 · 分句条件义务](条文补录602.lean#L807) · [第 32 条 · 刑事责任分支](条文补录1002.lean#L78) · [第 33 条 · 责令事项核对](条文补录2601.lean#L404) · [第 34 条 · 刑事责任分支](条文补录1002.lean#L91) · [第 35 条 · 施行日](条文补录14205.lean#L488) |
 | [天津市知识产权保护条例](原文/天津市知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d81e6ec662f0b) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1661) · [第 2 条 · 地域和事项](条文补录302.lean#L1471) · [第 3 条 · 并列原则核对](条文补录1401.lean#L1287) · [第 4 条 · 义务](行为规范004.lean#L224) · [第 5 条 · 两类引用要求核对](条文补录5201.lean#L1077) · [第 6 条 · 义务](行为规范004.lean#L228) · [第 7 条 · 并列主体的行为义务](条文补录13101.lean#L11) · [第 8 条 · 政策表述与事项](条文补录1902.lean#L811) · [第 9 条 · 政策表述与事项](条文补录1902.lean#L825) · [第 10 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L334) · [第 11 条 · 义务](行为规范004.lean#L232) · [第 12 条 · 义务](行为规范004.lean#L236) · [第 13 条 · 义务](行为规范004.lean#L240) · [第 14 条 · 义务](行为规范004.lean#L244) · [第 15 条 · 义务](行为规范004.lean#L248) · [第 16 条 · 义务](行为规范004.lean#L252) · [第 17 条 · 义务](行为规范004.lean#L256) · [第 18 条 · 并列两项任务](条文补录1102.lean#L299) · [第 19 条 · 义务](行为规范004.lean#L260) · [第 20 条 · 义务](行为规范004.lean#L264) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L1230) · [第 22 条 · 义务](行为规范004.lean#L268) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L766) · [第 24 条 · 工作措施与目标分列核对](条文补录15003.lean#L31) · [第 25 条 · 制度或文件的并列阶段要求](条文补录31501.lean#L43) · [第 26 条 · 义务](行为规范004.lean#L272) · [第 27 条 · 义务](行为规范004.lean#L276) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L1083) · [第 29 条 · 批准或同意等前提](条文补录501.lean#L1302) · [第 30 条 · 政策表述与事项](条文补录1902.lean#L839) · [第 31 条 · 禁止行为](条文补录004.lean#L384) · [第 32 条 · 政策表述与事项](条文补录1902.lean#L853) · [第 33 条 · 政策表述与事项](条文补录1902.lean#L867) · [第 34 条 · 制度建立和完善分项核对](条文补录7201.lean#L836) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L1090) · [第 36 条 · 可选申请及提议](条文补录3101.lean#L1244) · [第 37 条 · 鼓励事项](条文补录1502.lean#L82) · [第 38 条 · 按引导语核对前两项的归属](条文补录16301.lean#L691) · [第 39 条 · 条件与规范方向核对](条文补录7001.lean#L416) · [第 40 条 · 可选申请及提议](条文补录3101.lean#L1258) · [第 41 条 · 义务](行为规范004.lean#L280) · [第 42 条 · 并列两项任务](条文补录1102.lean#L312) · [第 43 条 · 分句条件义务](条文补录602.lean#L833) · [第 44 条 · 罚款区间](条文补录004.lean#L402) · [第 45 条 · 罚款区间](条文补录004.lean#L416) · [第 46 条 · 罚款区间](条文补录004.lean#L430) · [第 47 条 · 明示前提的承办核对](条文补录10601.lean#L267) · [第 48 条 · 责令改正主体](条文补录2201.lean#L1273) · [第 49 条 · 罚款区间](数值规则.lean#L1449) · [第 50 条 · 罚款区间](条文补录004.lean#L443) · [第 51 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L453) · [第 52 条 · 刑事责任分支](条文补录1002.lean#L130) · [第 53 条 · 单独分句中的履行义务](条文补录16401.lean#L551) · [第 54 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L726) · [第 55 条 · 刑事责任分支](条文补录1002.lean#L143) · [第 56 条 · 按引导语核对前两项的归属](条文补录16301.lean#L708) · [第 57 条 · 刑事责任分支](条文补录1002.lean#L156) · [第 58 条 · 施行日](条文补录14205.lean#L530) |
-| [天津市石油天然气管道保护条例](原文/天津市石油天然气管道保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c636282017c73c84ba00df5) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1676) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L162) · [第 3 条 · 列明范围的单向归入](条文补录19401.lean#L144) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L491) · [第 5 条 · 义务](行为规范004.lean#L287) · [第 6 条 · 机构身份与职责记录](条文补录14816.lean#L46) · [第 7 条 · 首项明确行为的履行义务](条文补录18401.lean#L402) · [第 8 条 · 义务](行为规范004.lean#L291) · [第 9 条 · 禁止](行为规范004.lean#L295) · [第 10 条 · 义务](行为规范004.lean#L299) · [第 11 条 · 前件合读与履行义务](条文补录15302.lean#L929) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L1104) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L1118) · [第 14 条 · 义务](行为规范004.lean#L303) · [第 15 条 · 前件合读与履行义务](条文补录15302.lean#L947) · [第 16 条 · 义务](行为规范004.lean#L307) · [第 17 条 · 义务](行为规范004.lean#L311) · [第 18 条 · 周期办理](条文补录1202.lean#L520) · [第 19 条 · 禁止行为](条文补录004.lean#L456) · [第 20 条 · 单独分句中的禁止行为](条文补录16401.lean#L569) · [第 21 条 · 禁止行为](条文补录004.lean#L474) · [第 22 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L62) · [第 25 条 · 按引导语核对前两项的归属](条文补录16301.lean#L725) · [第 26 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L198) · [第 27 条 · 立即办理](条文补录1202.lean#L533) · [第 28 条 · 义务](行为规范004.lean#L315) · [第 29 条 · 义务与禁止](条文补录602.lean#L846) · [第 30 条 · 分句条件禁止](条文补录602.lean#L859) · [第 31 条 · 限定方式与履行义务](条文补录13801.lean#L810) · [第 32 条 · 条件下的两项义务](条文补录602.lean#L872) · [第 33 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L743) · [第 34 条 · 义务](行为规范004.lean#L319) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L2026) · [第 36 条 · 罚款区间](条文补录004.lean#L490) · [第 37 条 · 罚款区间](条文补录004.lean#L510) · [第 38 条 · 罚款区间](数值规则.lean#L1462) · [第 39 条 · 罚款区间](条文补录004.lean#L523) · [第 40 条 · 任一情形](条文补录004.lean#L541) · [第 41 条 · 明示责任条件和处理类别](条文补录32301.lean#L8) · [第 42 条 · 刑事责任分支](条文补录1002.lean#L169) · [第 43 条 · 施行日](条文补录14205.lean#L544) |
 | [天津市矿产资源管理条例](原文/天津市矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec005a147689b) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1691) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L684) · [第 3 条 · 两类引用要求核对](条文补录5201.lean#L1092) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L1564) · [第 5 条 · 义务](行为规范004.lean#L326) · [第 6 条 · 直接负责事项](条文补录801.lean#L1511) · [第 7 条 · 直接负责事项](条文补录801.lean#L1526) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L827) · [第 9 条 · 规定要求核对](条文补录1401.lean#L1300) · [第 10 条 · 义务](行为规范004.lean#L330) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L692) · [第 12 条 · 义务](行为规范004.lean#L334) · [第 13 条 · 条件义务](条文补录402.lean#L1237) · [第 14 条 · 制度运行与推行核对](条文补录7201.lean#L851) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L760) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L777) · [第 17 条 · 决定审批主体](条文补录2201.lean#L1286) · [第 18 条 · 完整引文语境下的选择办理](条文补录17801.lean#L425) · [第 19 条 · 条件履责分支核对](条文补录3701.lean#L1132) · [第 20 条 · 事前履责分支核对](条文补录3701.lean#L1146) · [第 21 条 · 数量上限](条文补录101.lean#L1650) · [第 22 条 · 清单义务适用](条文补录2001.lean#L293) · [第 23 条 · 日数余量](条文补录004.lean#L559) · [第 24 条 · 数量上限](条文补录101.lean#L1663) · [第 25 条 · 完整前件与适用依据分支](条文补录13201.lean#L232) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1443) · [第 27 条 · 义务](行为规范004.lean#L338) · [第 28 条 · 明示禁止分句的触发与排除](条文补录30201.lean#L216) · [第 29 条 · 条件义务](条文补录402.lean#L1250) · [第 30 条 · 期限余量](数值规则.lean#L1475) · [第 31 条 · 条件禁止](条文补录402.lean#L1263) · [第 32 条 · 多项原则分项复核](条文补录5901.lean#L506) · [第 33 条 · 罚款上限](条文补录101.lean#L1674) · [第 34 条 · 罚款上限](条文补录101.lean#L1685) · [第 35 条 · 罚款上限](条文补录101.lean#L1696) · [第 36 条 · 责令事项核对](条文补录2601.lean#L432) · [第 37 条 · 罚款上限](条文补录101.lean#L1707) · [第 38 条 · 责令事项核对](条文补录2601.lean#L446) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L698) · [第 40 条 · 列举行为行政处分核对](条文补录3401.lean#L124) · [第 41 条 · 施行日](条文补录14205.lean#L558) |
 | [天津市社会信用条例](原文/天津市社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401763c75f84e571f) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1721) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L192) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1513) · [第 4 条 · 并列原则核对](条文补录1401.lean#L1313) · [第 5 条 · 义务](行为规范004.lean#L400) · [第 6 条 · 职责分工事项](条文补录801.lean#L1556) · [第 7 条 · 加强工作](条文补录1701.lean#L1143) · [第 8 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1038) · [第 9 条 · 同版术语与属类核对](条文补录10801.lean#L46) · [第 10 条 · 社会公开](条文补录1202.lean#L572) · [第 11 条 · 法律法规转致](条文补录1002.lean#L208) · [第 12 条 · 前件合读与履行义务](条文补录15302.lean#L983) · [第 13 条 · 义务](行为规范004.lean#L404) · [第 14 条 · 分句条件义务](条文补录602.lean#L924) · [第 15 条 · 政策表述与事项](条文补录1902.lean#L965) · [第 16 条 · 但书及除外情形与一般规则](条文补录23301.lean#L56) · [第 17 条 · 制度建设动作核对](条文补录7201.lean#L881) · [第 18 条 · 义务](行为规范004.lean#L408) · [第 19 条 · 清单许可适用](条文补录2001.lean#L307) · [第 20 条 · 鼓励事项](条文补录1502.lean#L180) · [第 21 条 · 按引导语核对前两项义务](条文补录16301.lean#L742) · [第 22 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L759) · [第 23 条 · 可选组织及规划](条文补录3101.lean#L1272) · [第 24 条 · 适应关系核对](条文补录2701.lean#L779) · [第 25 条 · 首项核对可选方式](条文补录17501.lean#L222) · [第 26 条 · 按项核对可选方式](条文补录9301.lean#L709) · [第 27 条 · 按引导语核对前两项的归属](条文补录16301.lean#L776) · [第 28 条 · 条件许可行为](条文补录901.lean#L1754) · [第 29 条 · 兜底项列明的依据及事项类型](条文补录30501.lean#L8) · [第 30 条 · 许可条件与依据](条文补录2101.lean#L779) · [第 31 条 · 并列公开核对](条文补录2301.lean#L1230) · [第 32 条 · 同案两步履行核对](条文补录6001.lean#L700) · [第 33 条 · 义务](行为规范004.lean#L412) · [第 34 条 · 鼓励事项](条文补录1502.lean#L194) · [第 35 条 · 政策表述与事项](条文补录1902.lean#L979) · [第 36 条 · 义务](行为规范004.lean#L416) · [第 37 条 · 前件合读与禁止行为](条文补录15302.lean#L1001) · [第 38 条 · 义务限定核对·接收方](条文补录10001.lean#L348) · [第 39 条 · 登记备案要求](条文补录2401.lean#L492) · [第 40 条 · 条件授权分支核对](条文补录3701.lean#L1160) · [第 41 条 · 期限余量](数值规则.lean#L1501) · [第 42 条 · 另有规定例外核对](条文补录8001.lean#L431) · [第 43 条 · 条件下的两项义务](条文补录602.lean#L937) · [第 44 条 · 单类引用要求核对](条文补录5201.lean#L1122) · [第 45 条 · 条件许可行为](条文补录901.lean#L1767) · [第 46 条 · 条件义务](条文补录402.lean#L1276) · [第 47 条 · 义务](行为规范004.lean#L420) · [第 48 条 · 鼓励事项](条文补录1502.lean#L208) · [第 49 条 · 政策表述与事项](条文补录1902.lean#L993) · [第 50 条 · 义务](行为规范004.lean#L424) · [第 51 条 · 相邻行为分别核对禁止与禁止](条文补录17701.lean#L120) · [第 52 条 · 支持事项](条文补录1502.lean#L222) · [第 53 条 · 工作措施与目标分列核对](条文补录10401.lean#L2140) · [第 54 条 · 义务](行为规范004.lean#L428) · [第 55 条 · 义务](行为规范004.lean#L432) · [第 56 条 · 义务](行为规范004.lean#L436) · [第 57 条 · 义务履行逐份记录核对](条文补录9101.lean#L696) · [第 58 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1532) · [第 59 条 · 义务](行为规范004.lean#L440) · [第 60 条 · 明示途径核对](条文补录2701.lean#L792) · [第 61 条 · 所引规范类别与依据范围](条文补录31701.lean#L69) · [第 62 条 · 刑事责任分支](条文补录1002.lean#L221) · [第 63 条 · 罚款区间](条文补录004.lean#L648) · [第 64 条 · 罚款区间](条文补录004.lean#L661) · [第 65 条 · 条件义务](条文补录402.lean#L1289) · [第 66 条 · 施行日](条文补录004.lean#L674) |
 | [天津市粮食安全保障条例](原文/天津市粮食安全保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a143f20f9717f2) | 74 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1766) · [第 2 条 · 地域和事项](条文补录302.lean#L1590) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L933) · [第 4 条 · 层级履行核对](条文补录4701.lean#L598) · [第 5 条 · 直接负责事项](条文补录801.lean#L1616) · [第 6 条 · 义务](行为规范004.lean#L497) · [第 7 条 · 制度建立和完善分项核对](条文补录7201.lean#L971) · [第 8 条 · 办理程度核对](条文补录2501.lean#L1066) · [第 9 条 · 义务](行为规范004.lean#L501) · [第 10 条 · 各级职责](条文补录701.lean#L1639) · [第 11 条 · 地方治理明确措施的记录](条文补录21101.lean#L734) · [第 12 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L327) · [第 13 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L292) · [第 14 条 · 并列义务](条文补录402.lean#L1380) · [第 15 条 · 另有规定例外核对](条文补录8001.lean#L446) · [第 16 条 · 条件义务](条文补录402.lean#L1393) · [第 17 条 · 并列两项任务](条文补录1102.lean#L442) · [第 18 条 · 义务](行为规范004.lean#L505) · [第 19 条 · 义务](行为规范004.lean#L509) · [第 20 条 · 义务](行为规范004.lean#L513) · [第 21 条 · 义务](行为规范004.lean#L517) · [第 22 条 · 义务](行为规范004.lean#L521) · [第 23 条 · 义务](行为规范004.lean#L525) · [第 24 条 · 义务](行为规范004.lean#L529) · [第 25 条 · 义务](行为规范004.lean#L533) · [第 26 条 · 义务](行为规范004.lean#L537) · [第 27 条 · 义务](行为规范004.lean#L541) · [第 28 条 · 义务](行为规范004.lean#L545) · [第 29 条 · 制度建设动作核对](条文补录7201.lean#L986) · [第 30 条 · 义务](行为规范004.lean#L549) · [第 31 条 · 根据实际情况办理](条文补录1801.lean#L753) · [第 32 条 · 并列行为核对](条文补录2301.lean#L1258) · [第 33 条 · 义务](行为规范004.lean#L553) · [第 34 条 · 先义务后禁止分句核对](条文补录4901.lean#L199) · [第 35 条 · 多项原则分项复核](条文补录5901.lean#L536) · [第 36 条 · 义务](行为规范004.lean#L557) · [第 37 条 · 义务](行为规范004.lean#L561) · [第 38 条 · 义务](行为规范004.lean#L565) · [第 39 条 · 义务](行为规范004.lean#L569) · [第 40 条 · 条件许可行为](条文补录901.lean#L1780) · [第 41 条 · 政策表述与事项](条文补录1902.lean#L1077) · [第 42 条 · 分工和事项分别核对](条文补录6801.lean#L460) · [第 43 条 · 义务](行为规范004.lean#L573) · [第 44 条 · 及时办理](条文补录1202.lean#L728) · [第 45 条 · 适用语境与履行义务](条文补录13801.lean#L844) · [第 46 条 · 政策表述与事项](条文补录1902.lean#L1091) · [第 47 条 · 义务](行为规范004.lean#L577) · [第 48 条 · 加强工作](条文补录1701.lean#L1195) · [第 49 条 · 数量下限](条文补录101.lean#L1735) · [第 50 条 · 依明示要求办理](条文补录1801.lean#L766) · [第 51 条 · 条件下的两项义务](条文补录602.lean#L989) · [第 52 条 · 层级履行核对](条文补录4701.lean#L613) · [第 53 条 · 义务](行为规范004.lean#L581) · [第 54 条 · 加强工作](条文补录1701.lean#L1208) · [第 55 条 · 及时办理](条文补录1202.lean#L741) · [第 56 条 · 条件义务](条文补录402.lean#L1406) · [第 57 条 · 条件下的两项义务](条文补录602.lean#L1002) · [第 58 条 · 义务](行为规范004.lean#L585) · [第 59 条 · 直接禁止行为](条文补录1301.lean#L1482) · [第 60 条 · 政策表述与事项](条文补录1902.lean#L1105) · [第 61 条 · 有关部门协作的角色与方向](条文补录32902.lean#L22) · [第 62 条 · 行动与明示依据核对](条文补录2501.lean#L1079) · [第 63 条 · 行动与明示依据核对](条文补录2501.lean#L1092) · [第 64 条 · 义务](行为规范004.lean#L589) · [第 65 条 · 义务](行为规范004.lean#L593) · [第 66 条 · 并列行为核对](条文补录2301.lean#L1272) · [第 67 条 · 义务](行为规范004.lean#L597) · [第 68 条 · 义务](行为规范004.lean#L601) · [第 69 条 · 加强工作](条文补录1701.lean#L1221) · [第 70 条 · 相邻行为分别核对权利与义务](条文补录17701.lean#L138) · [第 71 条 · 履职行为处分核对](条文补录3401.lean#L152) · [第 72 条 · 另有规定援引核对](条文补录8001.lean#L461) · [第 73 条 · 文内指定范围与参照适用](条文补录21301.lean#L25) · [第 74 条 · 施行日](条文补录004.lean#L700) |
 | [天津市红色资源保护与传承条例](原文/天津市红色资源保护与传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d7e7116017d8e6aa46c1afc) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1781) · [第 2 条 · 地域和事项](条文补录302.lean#L1606) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L551) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1663) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L475) · [第 6 条 · 直接负责事项](条文补录801.lean#L1631) · [第 7 条 · 并列两项任务](条文补录1102.lean#L455) · [第 8 条 · 鼓励与支持事项](条文补录1502.lean#L334) · [第 9 条 · 普遍禁止](条文补录701.lean#L1652) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L1242) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1703) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L2349) · [第 13 条 · 周期办理](条文补录1202.lean#L754) · [第 14 条 · 数量下限](条文补录101.lean#L1747) · [第 15 条 · 登记备案要求](条文补录2401.lean#L505) · [第 16 条 · 并列行为核对](条文补录2301.lean#L1286) · [第 17 条 · 两项政策用词核对](条文补录6401.lean#L276) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L1660) · [第 19 条 · 阶段义务](条文补录501.lean#L1354) · [第 20 条 · 登记备案要求](条文补录2401.lean#L518) · [第 21 条 · 普遍禁止](条文补录701.lean#L1665) · [第 22 条 · 分项义务](条文补录302.lean#L1627) · [第 23 条 · 前件合读与履行义务](条文补录15302.lean#L1217) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L1174) · [第 25 条 · 分句条件义务](条文补录602.lean#L1015) · [第 26 条 · 及时办理](条文补录1202.lean#L767) · [第 27 条 · 前件合读与履行义务](条文补录15302.lean#L1235) · [第 28 条 · 义务](行为规范004.lean#L608) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L2368) · [第 30 条 · 义务](行为规范004.lean#L612) · [第 31 条 · 鼓励事项](条文补录1502.lean#L348) · [第 32 条 · 政策表述与事项](条文补录1902.lean#L1119) · [第 33 条 · 依指定依据办理](条文补录1202.lean#L780) · [第 34 条 · 政策表述与事项](条文补录1902.lean#L1133) · [第 35 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1209) · [第 36 条 · 义务](行为规范004.lean#L616) · [第 37 条 · 义务](行为规范004.lean#L620) · [第 38 条 · 政策表述与事项](条文补录1902.lean#L1147) · [第 39 条 · 地方治理明确措施的记录](条文补录21101.lean#L753) · [第 40 条 · 政策表述与事项](条文补录1902.lean#L1161) · [第 41 条 · 两项禁止](条文补录602.lean#L1028) · [第 42 条 · 罚款上限](条文补录101.lean#L1759) · [第 43 条 · 罚款区间](数值规则.lean#L1529) · [第 44 条 · 刑事责任分支](条文补录1002.lean#L247) · [第 45 条 · 刑事责任分支](条文补录1002.lean#L260) · [第 46 条 · 事项与原文指定办理方](条文补录18801.lean#L181) · [第 47 条 · 已有规定转致核对](条文补录3301.lean#L292) · [第 48 条 · 施行日](条文补录14205.lean#L600) |
 | [天津市统计管理条例](原文/天津市统计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8ba819e2f67) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1796) · [第 2 条 · 特定人义务与承担记录](条文补录21401.lean#L145) · [第 3 条 · 义务](行为规范004.lean#L627) · [第 4 条 · 直接负责事项](条文补录801.lean#L1646) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L732) · [第 6 条 · 单项禁止记录核对](条文补录10101.lean#L252) · [第 7 条 · 义务](行为规范004.lean#L631) · [第 8 条 · 各级职责](条文补录701.lean#L1678) · [第 9 条 · 乡镇和街道职责](条文补录701.lean#L1691) · [第 10 条 · 层级履行核对](条文补录4701.lean#L628) · [第 11 条 · 实际情况和需要核对](条文补录7401.lean#L716) · [第 12 条 · 义务](行为规范004.lean#L635) · [第 13 条 · 义务](行为规范004.lean#L639) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L818) · [第 15 条 · 期限余量](数值规则.lean#L1543) · [第 16 条 · 义务和权利分句分别核对](条文补录10301.lean#L332) · [第 17 条 · 两项禁止](条文补录602.lean#L1041) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L1676) · [第 19 条 · 普遍禁止](条文补录701.lean#L1704) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L951) · [第 21 条 · 各级职责](条文补录701.lean#L1717) · [第 22 条 · 条件下的两项义务](条文补录602.lean#L1054) · [第 23 条 · 地方治理明确措施的记录](条文补录21101.lean#L772) · [第 24 条 · 明示办理依据和办理记录](条文补录10901.lean#L505) · [第 25 条 · 列举前两项归类核对](条文补录6101.lean#L283) · [第 26 条 · 阶段义务](条文补录501.lean#L1367) · [第 27 条 · 刑事责任分支](条文补录1002.lean#L273) · [第 28 条 · 责令事项及前提核对](条文补录13701.lean#L605) · [第 29 条 · 罚款区间](条文补录004.lean#L713) · [第 30 条 · 倍数罚款](条文补录101.lean#L1770) · [第 31 条 · 罚款区间](条文补录004.lean#L731) · [第 32 条 · 机关承办候选逐项核对](条文补录6601.lean#L106) · [第 33 条 · 刑事责任分支](条文补录1002.lean#L286) · [第 34 条 · 条件许可行为](条文补录901.lean#L1793) · [第 35 条 · 刑事责任分支](条文补录1002.lean#L299) · [第 36 条 · 本地文件明列的适用事项或地域](条文补录23901.lean#L11) · [第 37 条 · 施行日](条文补录14205.lean#L617) |
-| [天津市绿化条例](原文/天津市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fda1fc1384755) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1811) · [第 2 条 · 地域和事项](条文补录302.lean#L1649) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1228) · [第 4 条 · 义务](行为规范004.lean#L646) · [第 5 条 · 直接负责事项](条文补录801.lean#L1661) · [第 6 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L1722) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L1105) · [第 8 条 · 依指定依据办理](条文补录1202.lean#L793) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 10 条 · 义务](行为规范004.lean#L650) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L831) · [第 12 条 · 条件下的两项义务](条文补录602.lean#L1067) · [第 13 条 · 禁止](行为规范004.lean#L654) · [第 14 条 · 义务](行为规范004.lean#L658) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L1672) · [第 16 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1741) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L743) · [第 18 条 · 比例下限](条文补录101.lean#L1785) · [第 19 条 · 义务](行为规范004.lean#L662) · [第 20 条 · 政策表述与事项](条文补录1902.lean#L1175) · [第 21 条 · 规定要求核对](条文补录1401.lean#L1339) · [第 22 条 · 阶段义务](条文补录501.lean#L1380) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L969) · [第 24 条 · 日数余量](条文补录004.lean#L744) · [第 25 条 · 条件义务](条文补录402.lean#L1419) · [第 26 条 · 并列行为核对](条文补录2301.lean#L1300) · [第 28 条 · 行动与明示依据核对](条文补录2501.lean#L1105) · [第 29 条 · 制定文件](条文补录1601.lean#L1689) · [第 30 条 · 并列原则核对](条文补录1401.lean#L1352) · [第 31 条 · 前件合读与履行义务](条文补录15302.lean#L1253) · [第 32 条 · 政策表述与事项](条文补录1902.lean#L1189) · [第 33 条 · 组织活动](条文补录1701.lean#L1234) · [第 34 条 · 明列事项的承办核对](条文补录10601.lean#L284) · [第 35 条 · 并列义务](条文补录402.lean#L1432) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L844) · [第 37 条 · 与字限定与同案行为核对](条文补录8101.lean#L551) · [第 38 条 · 禁止](行为规范004.lean#L666) · [第 39 条 · 数量上限](条文补录101.lean#L1806) · [第 40 条 · 数量下限](条文补录101.lean#L1818) · [第 41 条 · 禁止](行为规范004.lean#L670) · [第 42 条 · 按项核对办理规定](条文补录9301.lean#L760) · [第 43 条 · 同案两步履行核对](条文补录6001.lean#L730) · [第 44 条 · 阶段义务](条文补录501.lean#L1393) · [第 45 条 · 条件义务](条文补录402.lean#L1445) · [第 46 条 · 依指定依据办理](条文补录1202.lean#L806) · [第 47 条 · 禁止行为](条文补录004.lean#L758) · [第 48 条 · 条件履责分支核对](条文补录3701.lean#L1188) · [第 49 条 · 日数余量](条文补录004.lean#L780) · [第 50 条 · 周期办理](条文补录1202.lean#L819) · [第 51 条 · 明示义务主体与共同条件](条文补录27201.lean#L93) · [第 52 条 · 禁止行为](条文补录004.lean#L793) · [第 53 条 · 义务](行为规范004.lean#L674) · [第 54 条 · 行动合法性核对](条文补录2501.lean#L1118) · [第 55 条 · 同版引款前件](条文补录10201.lean#L210) · [第 56 条 · 同版引条前件](条文补录10201.lean#L228) · [第 57 条 · 罚款区间](数值规则.lean#L1557) · [第 58 条 · 办理事项与权限核对](条文补录9801.lean#L264) · [第 59 条 · 罚款区间](条文补录004.lean#L813) · [第 60 条 · 倍数罚款](条文补录101.lean#L1829) · [第 61 条 · 倍数罚款](条文补录101.lean#L1843) · [第 62 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L479) · [第 63 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L497) · [第 64 条 · 罚款区间](条文补录004.lean#L826) · [第 65 条 · 事项与原文指定办理方](条文补录18801.lean#L198) · [第 66 条 · 刑事责任分支](条文补录1002.lean#L312) · [第 67 条 · 完整前件与适用依据分支](条文补录13201.lean#L249) · [第 68 条 · 定义的属类与限定语核对](条文补录7301.lean#L206) · [第 69 条 · 施行日](条文补录14205.lean#L634) |
 | [天津市绿色生态屏障管控地区管理若干规定](原文/天津市绿色生态屏障管控地区管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fda2051835cd1) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L480) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L221) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L987) · [第 4 条 · 义务](行为规范004.lean#L681) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1247) · [第 6 条 · 统筹职责核对](条文补录2801.lean#L1118) · [第 7 条 · 按明文援引核对办理](条文补录9401.lean#L506) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L1131) · [第 9 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L190) · [第 10 条 · 办理程度核对](条文补录2501.lean#L1131) · [第 11 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L312) · [第 12 条 · 加强工作](条文补录1701.lean#L1247) · [第 13 条 · 分句明示机构与承办事项](条文补录16201.lean#L154) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L1495) · [第 15 条 · 明示依据与义务适用事项](条文补录25501.lean#L89) · [第 16 条 · 同案履行及禁止核对](条文补录6001.lean#L745) · [第 17 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L828) · [第 18 条 · 义务](行为规范004.lean#L685) · [第 19 条 · 并列行动分别核对](条文补录6001.lean#L760) · [第 20 条 · 义务](行为规范004.lean#L689) · [第 21 条 · 义务](行为规范004.lean#L693) · [第 22 条 · 罚款区间](条文补录004.lean#L839) · [第 23 条 · 罚款区间](数值规则.lean#L1570) · [第 24 条 · 罚款上限](条文补录101.lean#L1857) · [第 25 条 · 责令事项及前提核对](条文补录13701.lean#L623) · [第 26 条 · 罚款区间](条文补录004.lean#L852) · [第 27 条 · 罚款区间](条文补录004.lean#L866) · [第 28 条 · 刑事责任分支](条文补录1002.lean#L325) · [第 29 条 · 刑事责任分支](条文补录1002.lean#L338) · [第 30 条 · 施行日](条文补录14205.lean#L648) |
 | [天津市职业教育产教融合促进条例](原文/天津市职业教育产教融合促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d72fb38400eb0) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1841) · [第 2 条 · 地域和事项](条文补录302.lean#L1681) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L369) · [第 4 条 · 直接负责事项](条文补录801.lean#L1706) · [第 5 条 · 直接负责事项](条文补录801.lean#L1721) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1760) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L357) · [第 8 条 · 义务](行为规范004.lean#L700) · [第 9 条 · 义务](行为规范004.lean#L704) · [第 10 条 · 引导职责核对](条文补录2801.lean#L1157) · [第 11 条 · 义务](行为规范004.lean#L708) · [第 12 条 · 义务](行为规范004.lean#L712) · [第 13 条 · 义务](行为规范004.lean#L716) · [第 14 条 · 义务](行为规范004.lean#L720) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L750) · [第 16 条 · 并列两项任务](条文补录1102.lean#L572) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L731) · [第 18 条 · 义务](行为规范004.lean#L724) · [第 19 条 · 义务](行为规范004.lean#L728) · [第 20 条 · 并列两项任务](条文补录1102.lean#L585) · [第 21 条 · 可选行为记录](条文补录9901.lean#L639) · [第 22 条 · 义务](行为规范004.lean#L732) · [第 23 条 · 义务](行为规范004.lean#L736) · [第 24 条 · 鼓励事项](条文补录1502.lean#L404) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1779) · [第 26 条 · 制度运行与推行核对](条文补录7201.lean#L1001) · [第 27 条 · 会同职责核对](条文补录2801.lean#L1170) · [第 28 条 · 工作措施与目标分列核对](条文补录10401.lean#L2406) · [第 29 条 · 义务](行为规范004.lean#L740) · [第 30 条 · 政策表述与方式](条文补录1902.lean#L1203) · [第 31 条 · 支持事项](条文补录1502.lean#L418) · [第 32 条 · 政策表述与事项](条文补录1902.lean#L1217) · [第 33 条 · 条件义务](条文补录402.lean#L1458) · [第 34 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L66) · [第 35 条 · 义务](行为规范004.lean#L744) · [第 36 条 · 义务](行为规范004.lean#L748) · [第 37 条 · 义务](行为规范004.lean#L752) · [第 38 条 · 工作措施与目标分列核对](条文补录10401.lean#L2425) · [第 39 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1266) · [第 40 条 · 另有规定援引核对](条文补录8001.lean#L491) · [第 41 条 · 依法办理主体核对](条文补录5501.lean#L110) · [第 42 条 · 刑事责任分支](条文补录1002.lean#L364) · [第 43 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L210) · [第 44 条 · 施行日](条文补录004.lean#L879) |
 | [天津市职业教育条例](原文/天津市职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c66137c5137b3) | 60 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L498) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L177) · [第 3 条 · 工作措施与目标分列核对](条文补录10401.lean#L2444) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L352) · [第 5 条 · 分句明示机构与承办事项](条文补录16201.lean#L172) · [第 6 条 · 义务](行为规范004.lean#L759) · [第 7 条 · 直接负责事项](条文补录801.lean#L1736) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L1702) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L1692) · [第 10 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L372) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1798) · [第 12 条 · 组织实施主体](条文补录2201.lean#L1312) · [第 13 条 · 鼓励事项](条文补录1502.lean#L432) · [第 14 条 · 政策表述与资格](条文补录1902.lean#L1231) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L2463) · [第 16 条 · 前件合读与选择办理](条文补录15302.lean#L1271) · [第 17 条 · 支持事项](条文补录1502.lean#L446) · [第 18 条 · 义务](行为规范004.lean#L763) · [第 19 条 · 义务](行为规范004.lean#L767) · [第 20 条 · 义务](行为规范004.lean#L771) · [第 21 条 · 制定文件](条文补录1601.lean#L1715) · [第 22 条 · 前件合读与履行义务](条文补录15302.lean#L1289) · [第 23 条 · 政策表述与事项](条文补录1902.lean#L1245) · [第 24 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L845) · [第 25 条 · 义务](行为规范004.lean#L775) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L1259) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L2482) · [第 28 条 · 义务](行为规范004.lean#L779) · [第 29 条 · 义务](行为规范004.lean#L783) · [第 30 条 · 政策表述与事项](条文补录1902.lean#L1273) · [第 31 条 · 制度建立和完善分项核对](条文补录7201.lean#L1016) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L792) · [第 33 条 · 义务](行为规范004.lean#L787) · [第 34 条 · 义务](行为规范004.lean#L791) · [第 35 条 · 主体许可行为](条文补录901.lean#L1806) · [第 36 条 · 义务](行为规范004.lean#L795) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L1728) · [第 38 条 · 周期办理](条文补录1202.lean#L858) · [第 39 条 · 数量下限](条文补录101.lean#L1868) · [第 40 条 · 义务](行为规范004.lean#L799) · [第 41 条 · 各级职责](条文补录701.lean#L1756) · [第 42 条 · 鼓励事项](条文补录1502.lean#L460) · [第 43 条 · 条件履责分支核对](条文补录3701.lean#L1202) · [第 44 条 · 工作措施与目标分列核对](条文补录10401.lean#L2501) · [第 45 条 · 政策表述与事项](条文补录1902.lean#L1287) · [第 46 条 · 政策表述与事项](条文补录1902.lean#L1301) · [第 47 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1817) · [第 48 条 · 政策表述与事项](条文补录1902.lean#L1315) · [第 49 条 · 地方治理明确措施的记录](条文补录21101.lean#L791) · [第 50 条 · 义务](行为规范004.lean#L803) · [第 51 条 · 可选行为记录](条文补录9901.lean#L658) · [第 52 条 · 两类引用要求核对](条文补录5201.lean#L1257) · [第 53 条 · 行动与明示依据核对](条文补录2501.lean#L1183) · [第 54 条 · 行动优先性核对](条文补录2501.lean#L1196) · [第 55 条 · 工作措施与目标分列核对](条文补录10401.lean#L2520) · [第 56 条 · 义务](行为规范004.lean#L807) · [第 57 条 · 另有规定援引核对](条文补录8001.lean#L506) · [第 58 条 · 完整前件与指定办理分支](条文补录13201.lean#L266) · [第 59 条 · 刑事责任分支](条文补录1002.lean#L377) · [第 60 条 · 施行日](条文补录004.lean#L892) |
-| [天津市节约用水条例](原文/天津市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2a435dcf263f) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1871) · [第 2 条 · 多项原则分项复核](条文补录5901.lean#L566) · [第 3 条 · 义务](行为规范004.lean#L845) · [第 4 条 · 授权范围和办理记录](条文补录10901.lean#L522) · [第 5 条 · 普遍义务](条文补录701.lean#L1795) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L1031) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L779) · [第 8 条 · 会同办理](条文补录1202.lean#L871) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L870) · [第 10 条 · 按明文援引核对办理](条文补录9401.lean#L525) · [第 11 条 · 义务接收对象核对](条文补录2901.lean#L264) · [第 12 条 · 必经手续要求](条文补录14806.lean#L13) · [第 13 条 · 日数余量](条文补录004.lean#L970) · [第 14 条 · 列举事项的分项归属](条文补录12801.lean#L216) · [第 15 条 · 义务](行为规范004.lean#L849) · [第 16 条 · 义务](行为规范004.lean#L853) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L1230) · [第 18 条 · 制定文件](条文补录1601.lean#L1741) · [第 19 条 · 义务](行为规范004.lean#L857) · [第 20 条 · 明示途径核对](条文补录2701.lean#L883) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L1131) · [第 22 条 · 义务](行为规范004.lean#L861) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L1147) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L1534) · [第 25 条 · 阶段义务](条文补录501.lean#L1432) · [第 26 条 · 同案两步履行核对](条文补录6001.lean#L775) · [第 27 条 · 并列两项任务](条文补录1102.lean#L598) · [第 28 条 · 行动优先性核对](条文补录2501.lean#L1209) · [第 29 条 · 义务](行为规范004.lean#L865) · [第 30 条 · 义务](行为规范004.lean#L869) · [第 31 条 · 分句条件义务](条文补录602.lean#L1145) · [第 32 条 · 义务](行为规范004.lean#L873) · [第 34 条 · 政策表述与事项](条文补录1902.lean#L1329) · [第 35 条 · 制定编制主体](条文补录2201.lean#L1325) · [第 36 条 · 义务](行为规范004.lean#L877) · [第 37 条 · 义务](行为规范004.lean#L881) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L1023) · [第 39 条 · 制定编制主体](条文补录2201.lean#L1338) · [第 40 条 · 按明文援引核对办理](条文补录9401.lean#L544) · [第 41 条 · 加强工作力度核对](条文补录2801.lean#L1183) · [第 42 条 · 指定主体实际经办的核对](条文补录13901.lean#L639) · [第 43 条 · 开展活动](条文补录1701.lean#L1260) · [第 44 条 · 义务](行为规范004.lean#L885) · [第 45 条 · 义务](行为规范004.lean#L889) · [第 46 条 · 条件义务](条文补录402.lean#L1497) · [第 47 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1836) · [第 48 条 · 前件和对应事项之事前办理](条文补录19501.lean#L440) · [第 49 条 · 同案履行及禁止核对](条文补录6001.lean#L790) · [第 50 条 · 政策表述与资格](条文补录1902.lean#L1343) · [第 51 条 · 罚款区间](条文补录004.lean#L984) · [第 52 条 · 罚款区间](条文补录004.lean#L999) · [第 53 条 · 罚款区间](条文补录004.lean#L1012) · [第 54 条 · 处罚条件及认定核对](条文补录13701.lean#L659) · [第 55 条 · 罚款区间](数值规则.lean#L1596) · [第 56 条 · 罚款区间](条文补录004.lean#L1030) · [第 57 条 · 罚款区间](条文补录004.lean#L1043) · [第 58 条 · 罚款区间](条文补录004.lean#L1056) · [第 59 条 · 刑事责任分支](条文补录1002.lean#L416) · [第 60 条 · 施行日](条文补录14205.lean#L693) |
 | [天津市节约能源条例](原文/天津市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127da9e0c1981) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1886) · [第 2 条 · 地域和事项](条文补录302.lean#L1698) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1285) · [第 4 条 · 并列义务](条文补录402.lean#L1510) · [第 5 条 · 鼓励与支持事项](条文补录1502.lean#L474) · [第 6 条 · 逐年办理](条文补录1202.lean#L884) · [第 7 条 · 职责分工事项](条文补录801.lean#L1766) · [第 8 条 · 村居委员会职责](条文补录701.lean#L1808) · [第 9 条 · 鼓励与支持事项](条文补录1502.lean#L488) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L1754) · [第 11 条 · 报批后单项程序核对](条文补录4501.lean#L233) · [第 12 条 · 对字限定与同案行为核对](条文补录8101.lean#L566) · [第 13 条 · 条件下的两项义务](条文补录602.lean#L1158) · [第 14 条 · 指定主体共同办理的核对](条文补录13901.lean#L656) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L2558) · [第 16 条 · 明列依据与办理记录核对](条文补录7401.lean#L746) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L1046) · [第 18 条 · 并列义务](条文补录402.lean#L1523) · [第 19 条 · 标准规范核对](条文补录1401.lean#L1378) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1547) · [第 21 条 · 层级职责核对](条文补录4701.lean#L673) · [第 22 条 · 层级职责核对](条文补录4701.lean#L688) · [第 23 条 · 层级职责核对](条文补录4701.lean#L703) · [第 24 条 · 层级职责核对](条文补录4701.lean#L718) · [第 25 条 · 机构身份与职责记录](条文补录13401.lean#L136) · [第 26 条 · 条件下的两项义务](条文补录602.lean#L1171) · [第 27 条 · 按明文援引核对办理](条文补录9401.lean#L563) · [第 28 条 · 义务](行为规范004.lean#L896) · [第 29 条 · 加强工作](条文补录1701.lean#L1273) · [第 30 条 · 义务](行为规范004.lean#L900) · [第 31 条 · 列举前两项分别核对](条文补录6101.lean#L300) · [第 32 条 · 义务](行为规范004.lean#L904) · [第 33 条 · 政策表述与事项](条文补录1902.lean#L1357) · [第 34 条 · 鼓励和支持措施的记录](条文补录21101.lean#L810) · [第 35 条 · 鼓励事项](条文补录1502.lean#L502) · [第 36 条 · 标准规范核对](条文补录1401.lean#L1391) · [第 37 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1855) · [第 38 条 · 两类引用要求核对](条文补录5201.lean#L1287) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L792) · [第 40 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L1874) · [第 41 条 · 工作措施与目标分列核对](条文补录10401.lean#L2577) · [第 42 条 · 工作措施与目标分列核对](条文补录10401.lean#L2596) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L1163) · [第 44 条 · 报告报送要求](条文补录2401.lean#L544) · [第 45 条 · 义务](行为规范004.lean#L908) · [第 46 条 · 义务](行为规范004.lean#L912) · [第 47 条 · 义务](行为规范004.lean#L916) · [第 48 条 · 义务](行为规范004.lean#L920) · [第 49 条 · 层级履行核对](条文补录4701.lean#L733) · [第 50 条 · 义务](行为规范004.lean#L924) · [第 51 条 · 层级履行核对](条文补录4701.lean#L748) · [第 52 条 · 鼓励事项](条文补录1502.lean#L516) · [第 53 条 · 单类引用要求核对](条文补录5201.lean#L1302) · [第 54 条 · 直接禁止行为](条文补录1301.lean#L1560) · [第 55 条 · 政策表述与事项](条文补录1902.lean#L1371) · [第 56 条 · 鼓励事项](条文补录1502.lean#L530) · [第 57 条 · 行动优先性核对](条文补录2501.lean#L1222) · [第 58 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L387) · [第 59 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L515) · [第 60 条 · 明示承办与办理环节](条文补录6501.lean#L730) · [第 61 条 · 罚款区间](条文补录004.lean#L1069) · [第 62 条 · 罚款区间](数值规则.lean#L1609) · [第 63 条 · 罚款区间](条文补录004.lean#L1082) · [第 64 条 · 刑事责任分支](条文补录1002.lean#L429) · [第 65 条 · 刑事责任分支](条文补录1002.lean#L442) · [第 66 条 · 施行日](条文补录14205.lean#L707) |
 | [天津市见义勇为人员奖励和保护条例](原文/天津市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016835c4ef1908fa) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1916) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L246) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L361) · [第 4 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L28) · [第 5 条 · 直接负责事项](条文补录801.lean#L1796) · [第 6 条 · 同级机关与参照层级的匹配](条文补录30401.lean#L9) · [第 7 条 · 义务限定核对·时机与频次](条文补录10001.lean#L390) · [第 8 条 · 明示鼓励分句的参与记录](条文补录30201.lean#L239) · [第 9 条 · 任一情形](条文补录004.lean#L1095) · [第 10 条 · 条件义务](条文补录402.lean#L1549) · [第 11 条 · 及时办理](条文补录1202.lean#L897) · [第 12 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L487) · [第 13 条 · 明示办理机关与程序步骤](条文补录29201.lean#L98) · [第 14 条 · 首项明确行为的履行义务](条文补录18401.lean#L470) · [第 15 条 · 前件和对应事项之事实前提](条文补录19501.lean#L458) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L1317) · [第 17 条 · 及时办理](条文补录1202.lean#L910) · [第 18 条 · 分句条件义务](条文补录602.lean#L1197) · [第 19 条 · 组织实施主体](条文补录2201.lean#L1390) · [第 20 条 · 单类引用要求核对](条文补录5201.lean#L1332) · [第 21 条 · 义务](行为规范004.lean#L931) · [第 22 条 · 条件义务](条文补录402.lean#L1562) · [第 23 条 · 前件合读与履行义务](条文补录15302.lean#L1307) · [第 24 条 · 及时办理](条文补录1202.lean#L923) · [第 25 条 · 明示条件分句·追责前提及认定核对](条文补录15501.lean#L551) · [第 26 条 · 乡镇和街道职责](条文补录701.lean#L1821) · [第 27 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L862) · [第 28 条 · 列举前两项归类核对](条文补录6101.lean#L317) · [第 29 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L879) · [第 30 条 · 主语或事项与履行记录](条文补录10701.lean#L1041) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L827) · [第 32 条 · 列举行为择一核对](条文补录4201.lean#L375) · [第 33 条 · 本项后果与明列前提下的追责前提及认定核对](条文补录19301.lean#L10) · [第 34 条 · 刑事责任分支](条文补录1002.lean#L481) · [第 35 条 · 按参照援引核对办理](条文补录9401.lean#L582) · [第 36 条 · 施行日](条文补录14205.lean#L738) |
 | [天津市道路交通安全若干规定](原文/天津市道路交通安全若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301763c7045886257) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1961) · [第 2 条 · 规定要求核对](条文补录1401.lean#L1417) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L596) · [第 4 条 · 义务](行为规范004.lean#L1012) · [第 5 条 · 组织实施事项](条文补录1701.lean#L1299) · [第 6 条 · 直接负责事项](条文补录801.lean#L1826) · [第 7 条 · 义务](行为规范004.lean#L1016) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L2634) · [第 9 条 · 义务](行为规范004.lean#L1020) · [第 10 条 · 工作措施与目标分列核对](条文补录10401.lean#L2653) · [第 11 条 · 义务](行为规范004.lean#L1024) · [第 12 条 · 义务](行为规范004.lean#L1028) · [第 13 条 · 义务](行为规范004.lean#L1032) · [第 14 条 · 义务](行为规范004.lean#L1036) · [第 15 条 · 前件合读与履行义务](条文补录15302.lean#L1379) · [第 16 条 · 加强工作](条文补录1701.lean#L1312) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L805) · [第 18 条 · 并列两项任务](条文补录1102.lean#L624) · [第 19 条 · 及时办理](条文补录1202.lean#L949) · [第 20 条 · 政策表述与事项](条文补录1902.lean#L1385) · [第 21 条 · 条件许可行为](条文补录902.lean#L12) · [第 22 条 · 义务](行为规范004.lean#L1040) · [第 23 条 · 义务](行为规范004.lean#L1044) · [第 24 条 · 分句条件义务](条文补录602.lean#L1262) · [第 25 条 · 单独分句中的履行义务](条文补录16401.lean#L641) · [第 26 条 · 条件义务](条文补录402.lean#L1640) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L1258) · [第 28 条 · 另有规定转致核对](条文补录3301.lean#L306) · [第 29 条 · 适用语境与履行义务](条文补录13801.lean#L895) · [第 30 条 · 义务](行为规范004.lean#L1048) · [第 31 条 · 两项禁止](条文补录602.lean#L1275) · [第 32 条 · 前件合读与选择办理](条文补录15302.lean#L1397) · [第 33 条 · 标准规范核对](条文补录1401.lean#L1430) · [第 34 条 · 鼓励事项](条文补录1502.lean#L558) · [第 35 条 · 制定编制主体](条文补录2201.lean#L1403) · [第 36 条 · 依明示要求办理](条文补录1801.lean#L818) · [第 37 条 · 依指定依据办理](条文补录1202.lean#L962) · [第 38 条 · 办理程度核对](条文补录2501.lean#L1261) · [第 39 条 · 分句条件义务](条文补录602.lean#L1288) · [第 40 条 · 未满周岁](条文补录101.lean#L1988) · [第 41 条 · 分项义务](条文补录302.lean#L1736) · [第 42 条 · 办理场合下的禁令记录](条文补录12301.lean#L98) · [第 43 条 · 年满周岁](条文补录101.lean#L2014) · [第 44 条 · 分项义务](条文补录302.lean#L1754) · [第 45 条 · 分项义务](条文补录302.lean#L1775) · [第 46 条 · 阶段义务](条文补录501.lean#L1445) · [第 47 条 · 分句条件义务](条文补录602.lean#L1301) · [第 48 条 · 明示主体的整句履行义务](条文补录15004.lean#L45) · [第 49 条 · 并列原则核对](条文补录1401.lean#L1443) · [第 50 条 · 另有规定转致核对](条文补录3301.lean#L320) · [第 51 条 · 条件义务](条文补录402.lean#L1653) · [第 52 条 · 义务](行为规范004.lean#L1052) · [第 53 条 · 明示主体的整句履行义务](条文补录14901.lean#L266) · [第 54 条 · 前件和对应事项之事实前提](条文补录19501.lean#L494) · [第 55 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L896) · [第 56 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L913) · [第 57 条 · 罚款区间](条文补录004.lean#L1274) · [第 58 条 · 任一情形](条文补录004.lean#L1292) · [第 59 条 · 任一情形](条文补录004.lean#L1307) · [第 60 条 · 前件和对应事项之事实前提](条文补录19501.lean#L512) · [第 61 条 · 倍数罚款](条文补录101.lean#L2036) · [第 62 条 · 罚款区间](数值规则.lean#L1648) · [第 63 条 · 罚款区间](条文补录004.lean#L1324) · [第 64 条 · 罚款区间](条文补录004.lean#L1338) · [第 65 条 · 罚款区间](条文补录004.lean#L1352) · [第 66 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L521) · [第 67 条 · 刑事责任分支](条文补录1002.lean#L559) · [第 68 条 · 施行日](条文补录14205.lean#L783) |
@@ -9583,7 +12105,6 @@ example : mayAssignMunicipalPower true false true = false := by decide
 | [天津市防洪抗旱条例](原文/天津市防洪抗旱条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb9cac621c9e) | 46 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L137) · [第 2 条 · 地域和事项](条文补录302.lean#L1896) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L656) · [第 4 条 · 义务](行为规范005.lean#L185) · [第 5 条 · 职责分工事项](条文补录801.lean#L1856) · [第 6 条 · 层级履行核对](条文补录4701.lean#L763) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L762) · [第 8 条 · 规划方案核对](条文补录1401.lean#L1469) · [第 9 条 · 规划方案核对](条文补录1401.lean#L1482) · [第 10 条 · 明确事项核对](条文补录3001.lean#L298) · [第 11 条 · 依指定依据办理](条文补录1202.lean#L988) · [第 12 条 · 义务](行为规范005.lean#L189) · [第 13 条 · 报批后单项程序核对](条文补录4501.lean#L246) · [第 14 条 · 义务](行为规范005.lean#L193) · [第 15 条 · 鼓励事项](条文补录1502.lean#L628) · [第 16 条 · 义务](行为规范005.lean#L197) · [第 17 条 · 本地机关的归属和特定职务](条文补录31401.lean#L153) · [第 18 条 · 决定审批主体](条文补录2201.lean#L1429) · [第 19 条 · 条件许可行为](条文补录902.lean#L38) · [第 20 条 · 义务](行为规范005.lean#L201) · [第 21 条 · 义务](行为规范005.lean#L205) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L1772) · [第 23 条 · 当时履责分支核对](条文补录3701.lean#L1272) · [第 24 条 · 义务](行为规范005.lean#L209) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L778) · [第 26 条 · 阶段义务](条文补录501.lean#L1497) · [第 27 条 · 通知告知要求](条文补录2401.lean#L557) · [第 28 条 · 条件义务](条文补录402.lean#L1705) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L1740) · [第 30 条 · 义务](行为规范005.lean#L213) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L1179) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L930) · [第 33 条 · 制定编制主体](条文补录2201.lean#L1442) · [第 34 条 · 首项明确行为的履行义务](条文补录18401.lean#L487) · [第 35 条 · 及时办理](条文补录1202.lean#L1001) · [第 36 条 · 各级职责](条文补录702.lean#L14) · [第 37 条 · 适用语境与履行义务](条文补录13801.lean#L912) · [第 38 条 · 义务](行为规范005.lean#L217) · [第 39 条 · 义务](行为规范005.lean#L221) · [第 40 条 · 前件合读与履行义务](条文补录15302.lean#L1433) · [第 41 条 · 义务](行为规范005.lean#L225) · [第 42 条 · 罚款区间](条文补录004.lean#L1489) · [第 43 条 · 罚款区间](数值规则.lean#L1687) · [第 44 条 · 按引导语核对前两项的归属](条文补录16301.lean#L861) · [第 45 条 · 处理依据转引核对](条文补录13701.lean#L695) · [第 46 条 · 施行日](条文补录14205.lean#L797) |
 | [天津市非物质文化遗产保护条例](原文/天津市非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167ee796aec4aed) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2006) · [第 2 条 · 地域和事项](条文补录302.lean#L1931) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L1077) · [第 4 条 · 乡镇和街道职责](条文补录702.lean#L27) · [第 5 条 · 直接负责事项](条文补录801.lean#L1886) · [第 6 条 · 工作措施与目标分列核对](条文补录10402.lean#L69) · [第 7 条 · 主体许可行为](条文补录902.lean#L103) · [第 8 条 · 日数余量](条文补录004.lean#L1502) · [第 9 条 · 日数余量](条文补录004.lean#L1517) · [第 10 条 · 禁止行为](条文补录004.lean#L1531) · [第 11 条 · 分句条件义务](条文补录602.lean#L1405) · [第 12 条 · 工作措施与目标分列核对](条文补录10402.lean#L88) · [第 13 条 · 全部条件](条文补录004.lean#L1547) · [第 14 条 · 条件下的两项义务](条文补录602.lean#L1418) · [第 15 条 · 义务](行为规范005.lean#L232) · [第 16 条 · 并列原则核对](条文补录1401.lean#L1521) · [第 17 条 · 义务](行为规范005.lean#L236) · [第 18 条 · 期限余量](数值规则.lean#L1700) · [第 19 条 · 条件下的两项义务](条文补录602.lean#L1431) · [第 20 条 · 清单义务适用](条文补录2001.lean#L363) · [第 21 条 · 清单义务适用](条文补录2001.lean#L377) · [第 22 条 · 公示公开要求](条文补录2401.lean#L570) · [第 23 条 · 清单义务适用](条文补录2001.lean#L391) · [第 24 条 · 列举事项的分项归属](条文补录12801.lean#L233) · [第 25 条 · 义务](行为规范005.lean#L240) · [第 26 条 · 义务](行为规范005.lean#L244) · [第 27 条 · 条件义务](条文补录402.lean#L1770) · [第 28 条 · 政策表述与事项](条文补录1902.lean#L1469) · [第 29 条 · 并列两项任务](条文补录1102.lean#L676) · [第 30 条 · 义务](行为规范005.lean#L248) · [第 31 条 · 遵照依据核对](条文补录2701.lean#L909) · [第 32 条 · 义务](行为规范005.lean#L252) · [第 33 条 · 明示途径核对](条文补录2701.lean#L922) · [第 34 条 · 政策表述与事项](条文补录1902.lean#L1483) · [第 35 条 · 义务](行为规范005.lean#L256) · [第 36 条 · 工作措施与目标分列核对](条文补录10402.lean#L107) · [第 37 条 · 指定主体实际经办的核对](条文补录13901.lean#L673) · [第 38 条 · 义务](行为规范005.lean#L260) · [第 39 条 · 义务](行为规范005.lean#L264) · [第 40 条 · 义务](行为规范005.lean#L268) · [第 41 条 · 义务](行为规范005.lean#L272) · [第 42 条 · 政策表述与事项](条文补录1902.lean#L1497) · [第 43 条 · 鼓励事项](条文补录1502.lean#L642) · [第 44 条 · 义务](行为规范005.lean#L276) · [第 45 条 · 有外部责任规定时转引](条文补录10501.lean#L88) · [第 46 条 · 列举行为处分核对](条文补录3401.lean#L180) · [第 47 条 · 刑事责任分支](条文补录1002.lean#L637) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L794) · [第 49 条 · 列举行为择一核对](条文补录4201.lean#L389) · [第 50 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L555) · [第 51 条 · 施行日](条文补录14205.lean#L811) |
 | [天津市预防未成年人犯罪条例](原文/天津市预防未成年人犯罪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183cb30145059a0) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2036) · [第 2 条 · 协同原则与两端核对](条文补录7701.lean#L116) · [第 3 条 · 普遍禁止](条文补录702.lean#L40) · [第 4 条 · 地方治理明确措施的记录](条文补录21101.lean#L867) · [第 5 条 · 分项义务](条文补录302.lean#L1947) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L1227) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L929) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15602.lean#L12) · [第 9 条 · 规定要求核对](条文补录1401.lean#L1534) · [第 10 条 · 同一事项的两项地方行动记录](条文补录15602.lean#L31) · [第 11 条 · 明确转引的办理依据及事项](条文补录21601.lean#L122) · [第 12 条 · 结合情形核对](条文补录2701.lean#L948) · [第 13 条 · 直接禁止行为](条文补录14827.lean#L39) · [第 14 条 · 义务](行为规范005.lean#L318) · [第 15 条 · 并列两项任务](条文补录1102.lean#L689) · [第 16 条 · 义务](行为规范005.lean#L322) · [第 17 条 · 年满周岁](条文补录101.lean#L2075) · [第 18 条 · 并列行为核对](条文补录2301.lean#L1384) · [第 19 条 · 结合特定情况办理](条文补录1801.lean#L831) · [第 20 条 · 村居委员会职责](条文补录702.lean#L53) · [第 21 条 · 工作措施与目标分列核对](条文补录10402.lean#L126) · [第 22 条 · 政策表述与事项](条文补录1902.lean#L1511) · [第 23 条 · 义务](行为规范005.lean#L326) · [第 24 条 · 及时办理](条文补录1202.lean#L1092) · [第 25 条 · 前件合读与履行义务](条文补录15302.lean#L1487) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L1274) · [第 27 条 · 分句条件义务](条文补录602.lean#L1444) · [第 28 条 · 分句条件义务](条文补录602.lean#L1457) · [第 29 条 · 分句条件义务](条文补录602.lean#L1470) · [第 30 条 · 条件义务](条文补录402.lean#L1822) · [第 31 条 · 前件和对应事项之事实前提](条文补录19501.lean#L530) · [第 32 条 · 条件许可行为](条文补录902.lean#L116) · [第 33 条 · 义务](行为规范005.lean#L330) · [第 34 条 · 向字限定与同案行为核对](条文补录8101.lean#L596) · [第 35 条 · 任一情形](条文补录004.lean#L1578) · [第 36 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L606) · [第 37 条 · 条件履责分支核对](条文补录3701.lean#L1286) · [第 38 条 · 义务](行为规范005.lean#L334) · [第 39 条 · 义务](行为规范005.lean#L338) · [第 40 条 · 前件合读与禁止行为](条文补录15302.lean#L1505) · [第 41 条 · 条件许可行为](条文补录902.lean#L129) · [第 42 条 · 遵照依据核对](条文补录14805.lean#L25) · [第 43 条 · 适用语境与选择办理](条文补录13801.lean#L946) · [第 44 条 · 条件义务](条文补录403.lean#L15) · [第 45 条 · 义务中的两项关联记录](条文补录14811.lean#L12) · [第 46 条 · 年满周岁](条文补录101.lean#L2086) · [第 47 条 · 加强工作力度核对](条文补录2801.lean#L1287) · [第 48 条 · 单独分句中的履行义务](条文补录16401.lean#L731) · [第 49 条 · 明示主体的整句履行义务](条文补录14901.lean#L317) · [第 50 条 · 鼓励事项](条文补录1502.lean#L670) · [第 51 条 · 前件合读与禁止行为](条文补录15302.lean#L1523) · [第 52 条 · 履职行为处分核对](条文补录3401.lean#L194) · [第 53 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L156) · [第 54 条 · 处分对象与直接责任核对](条文补录8701.lean#L75) · [第 55 条 · 责令事项及前提核对](条文补录14808.lean#L65) · [第 56 条 · 施行日](条文补录004.lean#L1595) |
-| [天津市食品安全条例](原文/天津市食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c660e621058d0) | 94 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2051) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L754) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1342) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L1243) · [第 5 条 · 单类引用要求核对](条文补录5201.lean#L1392) · [第 6 条 · 直接负责事项](条文补录801.lean#L1901) · [第 7 条 · 同级机关与参照层级的匹配](条文补录30401.lean#L27) · [第 8 条 · 义务](行为规范005.lean#L345) · [第 9 条 · 并列六项任务](条文补录1102.lean#L702) · [第 10 条 · 义务](行为规范005.lean#L349) · [第 11 条 · 条件义务](条文补录403.lean#L28) · [第 12 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L432) · [第 13 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L424) · [第 14 条 · 义务](行为规范005.lean#L353) · [第 15 条 · 条件下的两项义务](条文补录602.lean#L1483) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L961) · [第 17 条 · 禁止](行为规范005.lean#L357) · [第 18 条 · 义务](行为规范005.lean#L361) · [第 19 条 · 义务事项明示除外核对](条文补录8601.lean#L137) · [第 20 条 · 义务](行为规范005.lean#L365) · [第 21 条 · 标准规范核对](条文补录1401.lean#L1547) · [第 22 条 · 义务](行为规范005.lean#L369) · [第 23 条 · 并列行为核对](条文补录2301.lean#L1398) · [第 24 条 · 分项义务](条文补录302.lean#L1967) · [第 25 条 · 分项义务](条文补录302.lean#L1989) · [第 26 条 · 政策表述与事项](条文补录1902.lean#L1525) · [第 27 条 · 条件禁止](条文补录403.lean#L41) · [第 28 条 · 义务](行为规范005.lean#L373) · [第 29 条 · 行动合法性核对](条文补录2501.lean#L1339) · [第 30 条 · 义务](行为规范005.lean#L377) · [第 31 条 · 鼓励与支持事项](条文补录1502.lean#L684) · [第 32 条 · 分句条件义务](条文补录602.lean#L1496) · [第 33 条 · 禁止行为](条文补录004.lean#L1608) · [第 34 条 · 义务](行为规范005.lean#L381) · [第 35 条 · 数量下限](条文补录102.lean#L13) · [第 36 条 · 同案两步履行核对](条文补录6001.lean#L820) · [第 37 条 · 对应履行行为与禁止行为](条文补录9501.lean#L159) · [第 38 条 · 期限余量](数值规则.lean#L1727) · [第 39 条 · 配合职责核对](条文补录2801.lean#L1300) · [第 40 条 · 义务](行为规范005.lean#L385) · [第 41 条 · 分项义务](条文补录303.lean#L14) · [第 42 条 · 义务](行为规范005.lean#L389) · [第 43 条 · 加强工作](条文补录1701.lean#L1377) · [第 44 条 · 并列原则核对](条文补录1401.lean#L1560) · [第 45 条 · 条件履责分支核对](条文补录3701.lean#L1300) · [第 46 条 · 适用语境与履行义务](条文补录13801.lean#L963) · [第 47 条 · 义务](行为规范005.lean#L393) · [第 48 条 · 条件义务](条文补录403.lean#L54) · [第 49 条 · 层级履行核对](条文补录4701.lean#L808) · [第 50 条 · 制度运行与推行核对](条文补录7201.lean#L1061) · [第 51 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L103) · [第 52 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L54) · [第 53 条 · 全部条件](条文补录004.lean#L1628) · [第 54 条 · 条件义务](条文补录403.lean#L67) · [第 55 条 · 全部条件](条文补录004.lean#L1645) · [第 56 条 · 条件义务](条文补录403.lean#L80) · [第 57 条 · 分句条件义务](条文补录602.lean#L1509) · [第 58 条 · 分项义务](条文补录303.lean#L35) · [第 59 条 · 数量下限](条文补录102.lean#L25) · [第 60 条 · 数量下限](条文补录102.lean#L45) · [第 61 条 · 单项禁止记录核对](条文补录10101.lean#L272) · [第 62 条 · 工作日数余量](条文补录004.lean#L1661) · [第 63 条 · 分句条件义务](条文补录602.lean#L1522) · [第 64 条 · 义务](行为规范005.lean#L397) · [第 65 条 · 义务](行为规范005.lean#L401) · [第 66 条 · 报批后单项程序核对](条文补录4501.lean#L259) · [第 67 条 · 义务](行为规范005.lean#L405) · [第 68 条 · 条件义务](条文补录403.lean#L93) · [第 69 条 · 义务](行为规范005.lean#L409) · [第 70 条 · 义务](行为规范005.lean#L413) · [第 71 条 · 立即办理](条文补录1202.lean#L1105) · [第 72 条 · 条件义务](条文补录403.lean#L106) · [第 73 条 · 可选行为及其限定核对](条文补录7601.lean#L1756) · [第 74 条 · 义务](行为规范005.lean#L417) · [第 75 条 · 工作措施与目标分列核对](条文补录14820.lean#L88) · [第 76 条 · 直接负责事项](条文补录801.lean#L1916) · [第 77 条 · 会同办理](条文补录1202.lean#L1118) · [第 78 条 · 加强工作](条文补录1701.lean#L1390) · [第 79 条 · 条件许可行为](条文补录902.lean#L142) · [第 80 条 · 立即办理](条文补录1202.lean#L1131) · [第 81 条 · 明示主体的整句履行义务](条文补录14901.lean#L334) · [第 82 条 · 并列四项任务](条文补录1102.lean#L715) · [第 83 条 · 立即办理](条文补录1202.lean#L1144) · [第 84 条 · 须事先办理手续](条文补录1301.lean#L1651) · [第 85 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L587) · [第 86 条 · 罚款区间](条文补录004.lean#L1674) · [第 87 条 · 罚款区间](条文补录004.lean#L1688) · [第 88 条 · 罚款区间](条文补录004.lean#L1701) · [第 89 条 · 罚款区间](条文补录004.lean#L1715) · [第 90 条 · 罚款区间](条文补录004.lean#L1730) · [第 91 条 · 刑事责任分支](条文补录1002.lean#L676) · [第 92 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L373) · [第 94 条 · 施行日](条文补录004.lean#L1744) |
 | [天津港口条例](原文/天津港口条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181999a5c1a0199d214da205fec) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L2081) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L403) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L1380) · [第 4 条 · 政策表述与事项](条文补录1902.lean#L1539) · [第 5 条 · 义务](行为规范005.lean#L424) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L490) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L1664) · [第 8 条 · 条件义务](条文补录403.lean#L132) · [第 9 条 · 规划方案核对](条文补录1401.lean#L1573) · [第 10 条 · 明示途径核对](条文补录2701.lean#L974) · [第 11 条 · 办理事项与权限核对](条文补录9801.lean#L300) · [第 12 条 · 并列六项任务](条文补录1102.lean#L741) · [第 13 条 · 政策表述与事项](条文补录1902.lean#L1553) · [第 14 条 · 条件义务](条文补录403.lean#L145) · [第 15 条 · 规定要求核对](条文补录1401.lean#L1586) · [第 16 条 · 政策表述与事项](条文补录1902.lean#L1567) · [第 17 条 · 分句条件禁止](条文补录602.lean#L1548) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L1677) · [第 19 条 · 组织实施主体](条文补录2201.lean#L1468) · [第 20 条 · 义务](行为规范005.lean#L428) · [第 21 条 · 统筹职责核对](条文补录2801.lean#L1326) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L844) · [第 23 条 · 并列三项任务](条文补录1102.lean#L754) · [第 24 条 · 明示途径核对](条文补录2701.lean#L987) · [第 25 条 · 依明示要求办理](条文补录1801.lean#L857) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L858) · [第 27 条 · 配合职责核对](条文补录2801.lean#L1339) · [第 28 条 · 明列依据与办理记录核对](条文补录7401.lean#L761) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L1275) · [第 30 条 · 义务](行为规范005.lean#L432) · [第 31 条 · 地方行动与政策成效分开记录](条文补录15602.lean#L50) · [第 32 条 · 规划方案核对](条文补录1401.lean#L1599) · [第 33 条 · 前件合读与履行义务](条文补录15302.lean#L1577) · [第 34 条 · 刑事责任分支](条文补录1002.lean#L689) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L246) · [第 36 条 · 地方分句中的行为和依据核对](条文补录31201.lean#L135) · [第 37 条 · 施行日](条文补录004.lean#L1757) |
 | [天津市人民代表大会关于农作物秸秆综合利用和露天禁烧的决定](原文/天津市人民代表大会关于农作物秸秆综合利用和露天禁烧的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ec87f72c41) | 待核 | — |
 | [天津市人民代表大会常务委员会关于促进和保障新时代滨海新区高质量发展的决定](原文/天津市人民代表大会常务委员会关于促进和保障新时代滨海新区高质量发展的决定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96e213d25016e4030af4e0247) | 待核 | — |

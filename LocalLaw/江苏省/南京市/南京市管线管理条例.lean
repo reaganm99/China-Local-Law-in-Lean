@@ -51,3 +51,35 @@ example : defaultResponsibilitiesPass .corridorManager .pipelineOwnerOrManager =
 example : defaultResponsibilitiesPass .corridorManager .corridorManager = false := rfl
 
 end LocalLaw.«江苏省».«南京市».«南京市管线管理条例»
+
+
+/- 《南京市管线管理条例》
+南京市人民代表大会常务委员会 · 索引公布日 2018-08-13，施行日 2018-09-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167cea4cdc33a83
+-/
+
+namespace LocalLaw.«江苏省».«南京市».«南京市管线管理条例».Extra11
+
+/- 原文
+第十一条　地下管线自道路红线向道路中心线方向，路东、路北敷设的管线为电力、再生水、供水（输水）、排水（雨水、污水）；路西、路南敷设的管线为通信、公共安全、热力、供水（配水）、燃气、排水（雨水、污水）。
+-/
+
+/- 全文。从道路红线向中心线依次敷设。东、北侧为电力、再生水、输水、排水；西、南侧为通信、公共安全、热力、配水、燃气、排水。 -/
+inductive PipeGroup11 where
+  | eastNorth | westSouth
+
+inductive UndergroundPipe11 where
+  | electricity | reclaimedWater | waterTransmission | drainage
+  | communications | publicSafety | heating | waterDistribution | gas
+  deriving DecidableEq
+
+def pipesBySide11 : PipeGroup11 → List UndergroundPipe11
+  | .eastNorth => [.electricity, .reclaimedWater, .waterTransmission, .drainage]
+  | .westSouth => [.communications, .publicSafety, .heating, .waterDistribution, .gas, .drainage]
+
+theorem waterTransmissionEastNorth11 : UndergroundPipe11.waterTransmission ∈ pipesBySide11 .eastNorth := by decide
+example : UndergroundPipe11.drainage ∈ pipesBySide11 .westSouth := by decide
+example : UndergroundPipe11.drainage ∈ pipesBySide11 .eastNorth := by decide
+example : UndergroundPipe11.waterDistribution ∉ pipesBySide11 .eastNorth := by decide
+
+end LocalLaw.«江苏省».«南京市».«南京市管线管理条例».Extra11

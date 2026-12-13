@@ -27,3 +27,28 @@ example : (amount36 1 499999, amount36 1 500000, amount36 1 2000000, amount36 1 
     (false, true, true, false) := by decide
 
 end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国母婴保健法》办法»
+
+
+/- 《北京市实施《中华人民共和国母婴保健法》办法》
+北京市人民代表大会常务委员会 · 索引公布日 2021-03-12，施行日 2021-03-12
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197d46178170e61
+-/
+
+namespace LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国母婴保健法》办法».Extra29
+
+/- 原文
+第二十九条　从事母婴保健法规定的婚前医学检查、遗传病诊断、产前诊断的单位，必须经市卫生健康部门批准，并领取专项技术服务许可证，其专业技术人员必须领取专项技术服务合格证。
+从事母婴保健法规定的结扎手术、终止妊娠手术的单位必须经所在区卫生健康部门批准，并领取专项技术服务许可证，其专业技术人员必须领取专项技术服务合格证。
+-/
+
+/- 母婴专项服务的批准与人员证件。列明服务单位须有市或所在区卫健部门相应批准和专项许可证，从业技术人员须有专项合格证 -/
+def maternalHealthServiceAdministrativeCredentials (listedMaternalHealthService approvalByStatutorilyCompetentAuthority institutionalLicense practitionerCertificate : Bool) : Bool :=
+  listedMaternalHealthService && approvalByStatutorilyCompetentAuthority && institutionalLicense && practitionerCertificate
+
+theorem maternalHealthServiceAdministrativeCredentialsBoundary :
+    maternalHealthServiceAdministrativeCredentials true true true true = true ∧ maternalHealthServiceAdministrativeCredentials true true true false = false := by decide
+
+example : maternalHealthServiceAdministrativeCredentials true true true true = true := by decide
+example : maternalHealthServiceAdministrativeCredentials true true true false = false := by decide
+
+end LocalLaw.«北京市».«本级».«北京市实施《中华人民共和国母婴保健法》办法».Extra29

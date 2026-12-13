@@ -297,3 +297,26 @@ example : mobilizationAppliesFrom 20151001 := by unfold mobilizationAppliesFrom;
 example : ¬ mobilizationAppliesFrom 20150930 := by unfold mobilizationAppliesFrom; decide
 
 end LocalLaw.«重庆市».«本级».«重庆市国防动员条例»
+
+
+/- 《重庆市国防动员条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2015-07-30
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f5731f35a7
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市国防动员条例».Extra24
+
+/- 原文
+第二十四条　 国家决定实施国防动员后，承担转产、扩大生产军品和维修保障任务的单位，应当由动员准备状态转入动员实施状态，根据国家军事订货合同和转产、扩大生产军品的要求，组织军品科研、生产，按时交付订货，并协助军队完成维修保障任务。
+-/
+
+/- 动员决定后的行政合同责任节选。国家决定动员后，承担任务单位按规定转入实施阶段并履行合同、交付与协作责任。仅建模行政义务。 -/
+def mobilizationContractAdministration (nationalMobilizationDecision assignedOrganization transitionsToImplementation followsApplicableContracts timelyDelivery requiredInteragencyCooperation : Bool) : Bool :=
+  !(nationalMobilizationDecision && assignedOrganization) || (transitionsToImplementation && followsApplicableContracts && timelyDelivery && requiredInteragencyCooperation)
+theorem mobilizationContractAdministrationRequired (transitionsToImplementation followsApplicableContracts timelyDelivery requiredInteragencyCooperation : Bool) :
+    mobilizationContractAdministration true true transitionsToImplementation followsApplicableContracts timelyDelivery requiredInteragencyCooperation = true ↔ transitionsToImplementation = true ∧ followsApplicableContracts = true ∧ timelyDelivery = true ∧ requiredInteragencyCooperation = true := by
+  simp [mobilizationContractAdministration, Bool.and_eq_true, and_assoc]
+example : mobilizationContractAdministration true true true true true true = true := by decide
+example : mobilizationContractAdministration true true false true true true = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市国防动员条例».Extra24

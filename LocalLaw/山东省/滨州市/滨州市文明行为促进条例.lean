@@ -111,3 +111,37 @@ example : meetsListedParticipation true true = true := rfl
 example : meetsListedParticipation false true = false := rfl
 
 end LocalLaw.«山东省».«滨州市».«滨州市文明行为促进条例».Extra12
+
+
+/- 《滨州市文明行为促进条例》
+滨州市人民代表大会常务委员会 · 索引公布日 2017-07-31，施行日 2017-10-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163fbe775925987
+-/
+
+namespace LocalLaw.«山东省».«滨州市».«滨州市文明行为促进条例».Extra36
+
+/- 原文
+第三十六条　公安机关应当依法制止和查处违反社会治安管理、网络安全、扰乱公共秩序的违法行为和不文明行为。
+-/
+
+/- 公安机关的行政职责。公安机关依法制止和查处社会治安管理、网络安全和公共秩序领域属于该条调整范围的违法及不文明行为。模型以依法认定属于该条适用范围为前提。 -/
+inductive CivilConductMatter where
+  | publicSecurityAdministration | networkSecurity | publicOrder | other
+
+def policeCivilConductDuties
+    (matter : CivilConductMatter) (qualifiesUnderArticle lawfullyStopped lawfullyHandled : Bool) : Bool :=
+  match matter with
+  | .publicSecurityAdministration | .networkSecurity | .publicOrder =>
+    !qualifiesUnderArticle || (lawfullyStopped && lawfullyHandled)
+  | .other => true
+
+theorem policeCivilConductDutiesIff (lawfullyStopped lawfullyHandled : Bool) :
+    policeCivilConductDuties .publicOrder true lawfullyStopped lawfullyHandled = true ↔
+      lawfullyStopped = true ∧ lawfullyHandled = true := by
+  simp [policeCivilConductDuties, Bool.and_eq_true]
+
+example : policeCivilConductDuties .networkSecurity true true true = true := by decide
+example : policeCivilConductDuties .publicSecurityAdministration true true false = false := by decide
+example : policeCivilConductDuties .publicOrder false false false = true := by decide
+
+end LocalLaw.«山东省».«滨州市».«滨州市文明行为促进条例».Extra36

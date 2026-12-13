@@ -68,3 +68,91 @@ example : excessNominationBasis 3 7 true = some .opinionOfGreaterNumber := by de
 example : excessNominationBasis 3 6 false ≠ some .primaryVoteRanking := by decide
 
 end LocalLaw.«天津市».«本级».«天津市区级以下人民代表大会代表选举实施细则»
+
+
+/- 《天津市区级以下人民代表大会代表选举实施细则》
+天津市人民代表大会常务委员会 · 索引公布日 2026-03-27，施行日 2026-03-27
+https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d7647694e4f1d
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市区级以下人民代表大会代表选举实施细则».Extra28
+
+/- 原文
+第二十八条　不能行使选举权利的精神病患者和其他无行为能力的人员，在征得其监护人同意或者取得医院证明后，经选举委员会确认，不列入选民名单。
+-/
+
+/- 选民资格认定程序。不能行使权利的所列人员在监护人同意或有医院证明并经选举委员会确认后不列选民名单 -/
+def tianjinVoterExcluded (coveredIncapacity unableToExercise guardianConsent certificate committeeConfirmed : Bool) : Bool :=
+  coveredIncapacity && unableToExercise && (guardianConsent || certificate) && committeeConfirmed
+
+theorem voterCapacityExclusionBoundary : tianjinVoterExcluded true true true false true = true := by decide
+
+example : tianjinVoterExcluded true true false true true = true := by decide
+example : tianjinVoterExcluded true true true false false = false := by decide
+
+/- 原文
+第三十二条　区和乡、民族乡、镇人民代表大会代表候选人按选区提名产生。
+-/
+
+/- 按选区提名代表候选人。区和乡镇民族乡人大代表候选人按选区产生 -/
+def nominatedInConstituency (coveredCongress localConstituencyNomination : Bool) : Bool :=
+  coveredCongress && localConstituencyNomination
+
+theorem districtNominationBoundary : nominatedInConstituency true true = true := by decide
+
+example : nominatedInConstituency true true = true := by decide
+example : nominatedInConstituency true false = false := by decide
+
+/- 原文
+第三十九条　推荐代表候选人的政党、人民团体和选民，可以在选民小组会议上介绍所推荐的代表候选人的情况，但是在选举日必须停止对代表候选人的介绍。
+-/
+
+/- 选举日停止介绍候选人。推荐者可在选民小组会议介绍其候选人，选举日停止 -/
+def candidateIntroductionAllowed (authorizedRecommender voterGroupMeeting electionDay : Bool) : Bool :=
+  authorizedRecommender && voterGroupMeeting && !electionDay
+
+theorem candidateIntroductionStopBoundary : candidateIntroductionAllowed true true false = true ∧ candidateIntroductionAllowed true true true = false := by decide
+
+example : candidateIntroductionAllowed true true false = true := by decide
+example : candidateIntroductionAllowed false true false = false := by decide
+
+/- 原文
+第四十三条　选举投票的时间为一至五日。
+-/
+
+/- 选举投票期日数。选举投票时间一至五日 -/
+def electionVotingLengthAllowed (days : Nat) : Bool :=
+  decide (1 ≤ days ∧ days ≤ 5)
+
+theorem votingPeriodDaysBoundary : electionVotingLengthAllowed 1 = true ∧ electionVotingLengthAllowed 5 = true ∧ electionVotingLengthAllowed 6 = false := by decide
+
+example : electionVotingLengthAllowed 3 = true := by decide
+example : electionVotingLengthAllowed 0 = false := by decide
+
+/- 原文
+第五十五条　区和乡、民族乡、镇的人民代表大会代表在任期内因故出缺的，由原选区补选。
+-/
+
+/- 代表出缺后的补选选区。列明各级代表任内出缺由原选区补选 -/
+def constituencyHoldsByElection (coveredDeputy vacantDuringTerm originalConstituency : Bool) : Bool :=
+  coveredDeputy && vacantDuringTerm && originalConstituency
+
+theorem constituencyByElectionBoundary : constituencyHoldsByElection true true true = true := by decide
+
+example : constituencyHoldsByElection true true true = true := by decide
+example : constituencyHoldsByElection true true false = false := by decide
+
+/- 原文
+第六十条　补选的代表的任期到本届人民代表大会任期届满时止。
+-/
+
+/- 补选代表任期截止。补选代表任期至当前人大任期届满为止，以时点序号检验起止 -/
+def byElectionMandateActive (wonByElection : Bool) (electedAt currentTime congressTermEnds : Nat) : Bool :=
+  wonByElection && decide (electedAt ≤ currentTime ∧ currentTime < congressTermEnds)
+
+theorem byElectionTermExpiryBoundary : byElectionMandateActive true 10 19 20 = true ∧ byElectionMandateActive true 10 20 20 = false := by decide
+
+example : byElectionMandateActive true 10 10 20 = true := by decide
+example : byElectionMandateActive true 10 9 20 = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市区级以下人民代表大会代表选举实施细则».Extra28

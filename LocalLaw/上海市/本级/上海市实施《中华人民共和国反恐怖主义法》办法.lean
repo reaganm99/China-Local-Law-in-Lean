@@ -520,3 +520,33 @@ example : administrativeDiscipline true false false true = true := by decide
 example : administrativeDiscipline true true true false = false := by decide
 
 end LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国反恐怖主义法》办法»
+
+
+/- 《上海市实施《中华人民共和国反恐怖主义法》办法》
+上海市人民代表大会常务委员会 · 索引公布日 2021-10-28，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f49fff84047ec
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国反恐怖主义法》办法».Extra11
+
+/- 原文
+第十一条　国家安全机关负责搜集、分析、研判反恐怖主义情报信息，调查涉及境外的恐怖活动嫌疑或者恐怖活动嫌疑人员等工作。
+-/
+
+/- 行政机关分工。国家安全机关依法承担涉境外案件的调查等法定职责。 -/
+def counterterrorismLegalMandate11 (stateSecurityAgency withinStatutoryMandate overseasRelatedInvestigation : Bool) : Bool := stateSecurityAgency && withinStatutoryMandate && overseasRelatedInvestigation
+theorem counterterrorismLegalMandate11Positive : counterterrorismLegalMandate11 true true true = true := rfl
+example : counterterrorismLegalMandate11 true true true = true := rfl
+example : counterterrorismLegalMandate11 false true true = false := rfl
+
+/- 原文
+第二十五条　疾病预防控制机构、医疗机构以及从事病原微生物实验的单位、保藏机构等，应当依照规定落实对传染菌种、毒种和传染病检测样本采集、保藏、携带、运输、使用过程的管理要求，采取相应的防护和安全保卫措施，防止丢失、泄漏或者被盗、被抢。
+-/
+
+/- 管理主体与依法依规义务。列举机构应依法履行相关管理义务。 -/
+def regulatedInstitutionDuty25 (diseaseControl medicalInstitution coveredLaboratoryOrRepository statutoryManagementApplies : Bool) : Bool := (diseaseControl || medicalInstitution || coveredLaboratoryOrRepository) && statutoryManagementApplies
+theorem regulatedInstitutionDuty25Positive : regulatedInstitutionDuty25 false false true true = true := rfl
+example : regulatedInstitutionDuty25 false false true true = true := rfl
+example : regulatedInstitutionDuty25 false false true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市实施《中华人民共和国反恐怖主义法》办法».Extra11

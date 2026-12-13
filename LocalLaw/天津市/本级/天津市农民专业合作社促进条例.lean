@@ -60,3 +60,46 @@ example : ¬ meetsTransactionReturnMinimum 100 59 := by
   decide
 
 end LocalLaw.«天津市».«天津市农民专业合作社促进条例»
+
+
+/- 《天津市农民专业合作社促进条例》
+天津市人民代表大会常务委员会 · 索引公布日 2014-07-25
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c407a404ee
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市农民专业合作社促进条例».Extra2
+
+/- 原文
+第二条　农民专业合作社是以农村家庭承包经营为基础，以农民为主体，以服务成员为宗旨，以市场为导向，由社员自愿联合成为民主管理、利益共享、风险共担的互助性经济组织。
+-/
+
+/- 合作社法定组织性质。以家庭承包为基础、农民为主体、自愿联合、民主管理、服务成员及共享共担 -/
+def farmersCooperativeLegalNature (familyContractingBasis farmerMembersPrimary voluntaryMembership democraticManagement memberServices sharesBenefitsAndRisks : Bool) : Bool :=
+  familyContractingBasis && farmerMembersPrimary && voluntaryMembership && democraticManagement && memberServices && sharesBenefitsAndRisks
+
+theorem farmersCooperativeLegalNatureBoundary :
+    farmersCooperativeLegalNature true true true true true true = true ∧ farmersCooperativeLegalNature true true true true true false = false := by decide
+
+example : farmersCooperativeLegalNature true true true true true true = true := by decide
+example : farmersCooperativeLegalNature true true true true true false = false := by decide
+
+/- 原文
+第二十七条　农民专业合作社销售成员生产和初加工农产品、销售非本社成员同类农产品不超过本社成员自产农产品总额部分，视同农户自产自销。
+-/
+
+/- 成员及非成员农产品视同自产自销的范围。成员生产和初加工农产品视同自产自销；非成员同类农产品仅在成员自产总额限度内视同自产自销 -/
+def memberAgriculturalSalesEligible (cooperativeSale producedOrInitiallyProcessedByMember : Bool) : Bool :=
+  cooperativeSale && producedOrInitiallyProcessedByMember
+
+def qualifyingNonmemberSales
+    (cooperativeSale sameProductClass : Bool) (nonmemberSales memberProducedTotal : Nat) : Nat :=
+  if cooperativeSale && sameProductClass then min nonmemberSales memberProducedTotal else 0
+
+theorem nonmemberCooperativeSalesPortionBoundary :
+    qualifyingNonmemberSales true true 110 100 = 100 ∧
+    qualifyingNonmemberSales true true 90 100 = 90 := by decide
+
+example : memberAgriculturalSalesEligible true true = true := by decide
+example : qualifyingNonmemberSales true false 90 100 = 0 := by decide
+
+end LocalLaw.«天津市».«本级».«天津市农民专业合作社促进条例».Extra2

@@ -57,3 +57,41 @@ example : ¬ passesRemovalThresholds 100 30 20 0 50 15 := by
   decide
 
 end LocalLaw.«天津市».«天津市企业职工民主管理条例»
+
+
+/- 《天津市企业职工民主管理条例》
+天津市人民代表大会常务委员会 · 索引公布日 2010-09-25，施行日 2010-09-25
+https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef8b0c3ee2f14
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市企业职工民主管理条例».Extra8
+
+/- 原文
+第八条　集体企业职工，通过职工大会或者职工代表大会行使城镇集体所有制企业条例和乡村集体所有制企业条例规定的民主管理权利。
+-/
+
+/- 集体企业职工民主管理渠道。职工通过职工大会或职工代表大会行使民主管理权 -/
+def collectiveEnterpriseWorkerParticipation (collectiveEnterpriseEmployee employeesMeeting employeesRepresentativeCongress : Bool) : Bool :=
+  collectiveEnterpriseEmployee && (employeesMeeting || employeesRepresentativeCongress)
+
+theorem collectiveEnterpriseWorkerParticipationBoundary :
+    collectiveEnterpriseWorkerParticipation true true true = true ∧ collectiveEnterpriseWorkerParticipation false true true = false := by decide
+
+example : collectiveEnterpriseWorkerParticipation true true true = true := by decide
+example : collectiveEnterpriseWorkerParticipation false true true = false := by decide
+
+/- 原文
+第十五条　有限责任公司、股份有限公司的董事会、监事会中的职工代表（以下称为职工董事、职工监事），代表职工参与企业民主管理。
+-/
+
+/- 公司职工董事监事的代表职责。有限责任公司股份公司中职工董事监事代表职工参与企业民主管理 -/
+def employeeDirectorSupervisorRepresentation (limitedLiabilityCompany jointStockCompany employeeDirector employeeSupervisor workerRepresentation : Bool) : Bool :=
+  (limitedLiabilityCompany || jointStockCompany) && (employeeDirector || employeeSupervisor) && workerRepresentation
+
+theorem employeeDirectorSupervisorRepresentationBoundary :
+    employeeDirectorSupervisorRepresentation true true true true true = true ∧ employeeDirectorSupervisorRepresentation true true true true false = false := by decide
+
+example : employeeDirectorSupervisorRepresentation true true true true true = true := by decide
+example : employeeDirectorSupervisorRepresentation true true true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市企业职工民主管理条例».Extra8

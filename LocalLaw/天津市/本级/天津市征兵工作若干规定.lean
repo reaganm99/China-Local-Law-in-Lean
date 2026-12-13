@@ -62,3 +62,27 @@ example : qualifiesForCommendation .organization true true = true := by decide
 example : qualifiesForCommendation .individual false true = false := by decide
 
 end LocalLaw.«天津市».«本级».«天津市征兵工作若干规定»
+
+
+/- 《天津市征兵工作若干规定》
+天津市人民代表大会常务委员会 · 索引公布日 2025-05-28，施行日 2025-07-01
+https://flk.npc.gov.cn/detail?id=ff80818197ef49f70197f1fae9cb07ac
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市征兵工作若干规定».Extra5
+
+/- 原文
+第五条　市人民政府和天津警备区根据国务院和中央军事委员会的征兵命令，确定本市每年征兵的人数、范围、时间和要求，下达本市征兵命令，部署本市征兵工作。
+-/
+
+/- 市年度征兵命令机关及依据。市政府及天津警备区依据国务院中央军委命令确定年度行政安排 -/
+def municipalRecruitmentAdministrativeResponsibility (municipalGovernmentAndGarrison nationalRecruitmentOrder annualRecruitmentAdministration : Bool) : Bool :=
+  municipalGovernmentAndGarrison && nationalRecruitmentOrder && annualRecruitmentAdministration
+
+theorem municipalRecruitmentAdministrativeResponsibilityBoundary :
+    municipalRecruitmentAdministrativeResponsibility true true true = true ∧ municipalRecruitmentAdministrativeResponsibility true true false = false := by decide
+
+example : municipalRecruitmentAdministrativeResponsibility true true true = true := by decide
+example : municipalRecruitmentAdministrativeResponsibility true true false = false := by decide
+
+end LocalLaw.«天津市».«本级».«天津市征兵工作若干规定».Extra5

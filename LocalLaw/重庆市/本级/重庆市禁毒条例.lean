@@ -208,3 +208,26 @@ example : administrativeDiscipline true false = true := rfl
 example : administrativeDiscipline false false = false := rfl
 
 end LocalLaw.«重庆市».«本级».«重庆市禁毒条例»
+
+
+/- 《重庆市禁毒条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2012-11-29
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612865fef424d3
+-/
+
+namespace LocalLaw.«重庆市».«本级».«重庆市禁毒条例».Extra18
+
+/- 原文
+第十八条　公安机关根据查缉毒品的需要，可以在交通要道、口岸以及飞机场、火车站、汽车站、码头、港口和物流集散地等场所设立检查站，对来往人员、物品、货物以及交通工具进行检查，交通运输、铁路、民用航空管理等部门及相关人员应当予以配合。
+-/
+
+/- 行政检查权限和部门配合。公安机关因法定需要可在规定场所实施检查，相关部门人员配合。仅核对权限与协助。 -/
+def antiDrugInspectionCooperation (competentPublicSecurityAuthority statutoryNeed coveredLocation relatedDepartmentsAndPeopleCooperate : Bool) : Bool :=
+  !(competentPublicSecurityAuthority && statutoryNeed && coveredLocation) || (relatedDepartmentsAndPeopleCooperate)
+theorem antiDrugInspectionCooperationRequired (relatedDepartmentsAndPeopleCooperate : Bool) :
+    antiDrugInspectionCooperation true true true relatedDepartmentsAndPeopleCooperate = true ↔ relatedDepartmentsAndPeopleCooperate = true := by
+  simp [antiDrugInspectionCooperation]
+example : antiDrugInspectionCooperation true true true true = true := by decide
+example : antiDrugInspectionCooperation true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«重庆市禁毒条例».Extra18

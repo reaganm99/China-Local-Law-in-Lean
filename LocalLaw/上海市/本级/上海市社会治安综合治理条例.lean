@@ -30,3 +30,23 @@ example : mustFileWithMunicipalCommittee true = true := rfl
 example : mustFileWithMunicipalCommittee false = false := rfl
 
 end LocalLaw.«上海市».«上海市社会治安综合治理条例»
+
+
+/- 《上海市社会治安综合治理条例》
+上海市人民代表大会常务委员会 · 索引公布日 2018-05-24，施行日 2018-06-01
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbeb25742f3c
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市社会治安综合治理条例».Extra4
+
+/- 原文
+第四条　社会治安综合治理坚持惩治与预防违法犯罪相结合和专门机关工作与群防群治相结合的方针，实行谁主管谁负责和属地管理的原则。
+-/
+
+/- 行政原则。治安综合治理结合预防惩治及公众参与，并实行主管负责、属地管理。 -/
+def socialGovernancePrinciples4 (combinesPreventionAndEnforcement agenciesAndPublicParticipate competentAuthorityResponsible territorialManagement : Bool) : Bool := combinesPreventionAndEnforcement && agenciesAndPublicParticipate && competentAuthorityResponsible && territorialManagement
+theorem socialGovernancePrinciples4Positive : socialGovernancePrinciples4 true true true true = true := rfl
+example : socialGovernancePrinciples4 true true true true = true := rfl
+example : socialGovernancePrinciples4 true true true false = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市社会治安综合治理条例».Extra4

@@ -862,6 +862,17 @@ import LocalLaw.«陕西省».«本级».«条文补录32603»
 import LocalLaw.«陕西省».«本级».«条文补录32901»
 import LocalLaw.«陕西省».«本级».«条文补录3301»
 import LocalLaw.«陕西省».«本级».«条文补录3401»
+import LocalLaw.«陕西省».«本级».«条文补录34101»
+import LocalLaw.«陕西省».«本级».«条文补录34201»
+import LocalLaw.«陕西省».«本级».«条文补录34202»
+import LocalLaw.«陕西省».«本级».«条文补录34301»
+import LocalLaw.«陕西省».«本级».«条文补录34401»
+import LocalLaw.«陕西省».«本级».«条文补录34501»
+import LocalLaw.«陕西省».«本级».«条文补录34502»
+import LocalLaw.«陕西省».«本级».«条文补录34601»
+import LocalLaw.«陕西省».«本级».«条文补录34602»
+import LocalLaw.«陕西省».«本级».«条文补录34801»
+import LocalLaw.«陕西省».«本级».«条文补录34901»
 import LocalLaw.«陕西省».«本级».«条文补录3501»
 import LocalLaw.«陕西省».«本级».«条文补录3601»
 import LocalLaw.«陕西省».«本级».«条文补录3701»
@@ -1522,6 +1533,7 @@ import LocalLaw.«陕西省».«西安市».«西安市出租汽车管理条例�
 import LocalLaw.«陕西省».«西安市».«西安市古树名木保护条例»
 import LocalLaw.«陕西省».«西安市».«西安市周丰镐、秦阿房宫、汉长安城和唐大明宫遗址保护管理条例»
 import LocalLaw.«陕西省».«西安市».«西安市城乡建设档案管理条例»
+import LocalLaw.«陕西省».«西安市».«西安市城乡规划条例»
 import LocalLaw.«陕西省».«西安市».«西安市城市管理综合行政执法条例»
 import LocalLaw.«陕西省».«西安市».«西安市城市绿化条例»
 import LocalLaw.«陕西省».«西安市».«西安市城市饮用水源污染防治管理条例»

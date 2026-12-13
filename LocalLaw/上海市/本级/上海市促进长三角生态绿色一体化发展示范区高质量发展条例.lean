@@ -46,3 +46,25 @@ example : mayUseAdministrativeEvidence false true true true = true := by decide
 example : mayUseAdministrativeEvidence true false false true = false := by decide
 
 end LocalLaw.«上海市».«上海市促进长三角生态绿色一体化发展示范区高质量发展条例»
+
+
+/- 《上海市促进长三角生态绿色一体化发展示范区高质量发展条例》
+上海市人民代表大会常务委员会 · 索引公布日 2024-09-27，施行日 2024-09-28
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019319e11cf840df
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市促进长三角生态绿色一体化发展示范区高质量发展条例».Extra64
+
+/- 原文
+第六十四条　示范区先行启动区包括青浦区金泽镇、朱家角镇，吴江区黎里镇，嘉善县西塘镇、姚庄镇。
+水乡客厅包括青浦区金泽镇、吴江区黎里镇、嘉善县西塘镇和姚庄镇各一部分，北至沪渝高速，南至丁陶公路—纽扣路，西至汾湖大道，东至金商公路。
+-/
+
+/- 全文。先行启动区覆盖三地五镇。 -/
+def isLaunchAreaTown64 (town : String) : Bool :=
+  ["青浦区金泽镇", "青浦区朱家角镇", "吴江区黎里镇", "嘉善县西塘镇", "嘉善县姚庄镇"].contains town
+theorem launchAreaTown64 : isLaunchAreaTown64 "青浦区金泽镇" = true := by decide
+example : isLaunchAreaTown64 "嘉善县姚庄镇" = true := by decide
+example : isLaunchAreaTown64 "青浦区徐泾镇" = false := by decide
+
+end LocalLaw.«上海市».«本级».«上海市促进长三角生态绿色一体化发展示范区高质量发展条例».Extra64

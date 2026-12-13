@@ -614,6 +614,7 @@ import LocalLaw.«云南省».«昆明市».«昆明市区（市）人民代表�
 import LocalLaw.«云南省».«昆明市».«昆明市发展规划条例»
 import LocalLaw.«云南省».«昆明市».«昆明市地下水保护条例»
 import LocalLaw.«云南省».«昆明市».«昆明市城市市容和环境卫生管理条例»
+import LocalLaw.«云南省».«昆明市».«昆明市城市节约用水管理条例»
 import LocalLaw.«云南省».«昆明市».«昆明市城镇绿化条例»
 import LocalLaw.«云南省».«昆明市».«昆明市学校食品安全管理条例»
 import LocalLaw.«云南省».«昆明市».«昆明市工资支付条例»
@@ -1360,6 +1361,19 @@ import LocalLaw.«云南省».«本级».«条文补录32903»
 import LocalLaw.«云南省».«本级».«条文补录33001»
 import LocalLaw.«云南省».«本级».«条文补录3301»
 import LocalLaw.«云南省».«本级».«条文补录3401»
+import LocalLaw.«云南省».«本级».«条文补录34101»
+import LocalLaw.«云南省».«本级».«条文补录34201»
+import LocalLaw.«云南省».«本级».«条文补录34301»
+import LocalLaw.«云南省».«本级».«条文补录34401»
+import LocalLaw.«云南省».«本级».«条文补录34501»
+import LocalLaw.«云南省».«本级».«条文补录34502»
+import LocalLaw.«云南省».«本级».«条文补录34601»
+import LocalLaw.«云南省».«本级».«条文补录34602»
+import LocalLaw.«云南省».«本级».«条文补录34603»
+import LocalLaw.«云南省».«本级».«条文补录34701»
+import LocalLaw.«云南省».«本级».«条文补录34702»
+import LocalLaw.«云南省».«本级».«条文补录34801»
+import LocalLaw.«云南省».«本级».«条文补录35001»
 import LocalLaw.«云南省».«本级».«条文补录3501»
 import LocalLaw.«云南省».«本级».«条文补录3601»
 import LocalLaw.«云南省».«本级».«条文补录3701»

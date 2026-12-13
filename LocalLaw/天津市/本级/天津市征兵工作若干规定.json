@@ -28,6 +28,14 @@
       "claim": "在有关规定适用的情况下，两类主体的突出贡献均满足所建模的表彰奖励条件",
       "theorem": "LocalLaw.«天津市».«本级».«天津市征兵工作若干规定».outstandingContributionQualifies",
       "text": "第十一条　对在征兵工作中作出突出贡献的组织和个人，按照国家和军队有关规定给予表彰和奖励。"
+    },
+    {
+      "number": 5,
+      "part": "市年度征兵命令机关及依据",
+      "rule": "市政府及天津警备区依据国务院中央军委命令确定年度行政安排",
+      "claim": "验证一组满足条件的事实及改变一个边界条件后的结果",
+      "theorem": "LocalLaw.«天津市».«本级».«天津市征兵工作若干规定».Extra5.municipalRecruitmentAdministrativeResponsibilityBoundary",
+      "text": "第五条　市人民政府和天津警备区根据国务院和中央军事委员会的征兵命令，确定本市每年征兵的人数、范围、时间和要求，下达本市征兵命令，部署本市征兵工作。"
     }
   ]
 }

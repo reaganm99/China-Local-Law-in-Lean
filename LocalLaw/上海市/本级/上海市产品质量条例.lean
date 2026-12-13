@@ -51,3 +51,23 @@ example : sellerCompensationTriggered true true = true := by decide
 example : sellerCompensationTriggered true false = false := by decide
 
 end LocalLaw.«上海市».«本级».«上海市产品质量条例»
+
+
+/- 《上海市产品质量条例》
+上海市人民代表大会常务委员会 · 索引公布日 2012-04-19
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f471923487
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市产品质量条例».Extra13
+
+/- 原文
+第十三条　易碎、易燃、易爆、有毒、有腐蚀性、有放射性等危险物品以及储运中不能倒置和其他有特殊要求的产品，其包装质量必须符合相应要求，依照国家有关规定作出警示标志或者中文警示说明，标明储运注意事项。
+-/
+
+/- 包装行政义务。有特殊储运要求的产品须合规包装并标明相应警示及注意事项。 -/
+def specialProductWarning13 (coveredProduct compliantPackaging warningMark chineseExplanation storageTransportPrecautions : Bool) : Bool := coveredProduct && compliantPackaging && (warningMark || chineseExplanation) && storageTransportPrecautions
+theorem specialProductWarning13Positive : specialProductWarning13 true true false true true = true := rfl
+example : specialProductWarning13 true true false true true = true := rfl
+example : specialProductWarning13 true true false false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市产品质量条例».Extra13

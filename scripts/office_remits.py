@@ -966,6 +966,178 @@ example : classify_{tag} true (fun _ _ => some true) ≠ some .{other} := by dec
 example : classify_{tag} false (fun _ _ => some true) = none := by decide
 example : classify_{tag} true (fun _ _ => none) = none := by decide'''
 
+LOCAL_DUTY_KINDS={'明示义务的对象、行为和履行核对','明示禁止的行为与对象核对','明示许可的行为范围'}
+KINDS.update(LOCAL_DUTY_KINDS)
+LOCAL_DUTY_INTRO='''import Std
+
+/- 仅核对节选的一个行为分支。对具体事项，先从完整原文另查主体、辖区、前置事实、例外、
+   各项并列或选择关系及期限。第一项输入只有在该分支确实单独适用时才取 some true。
+   事实表按事项、行为及原文所列对象或要求取值，含限定词的行为需连同限定词核实。
+   对义务和禁令，some true 表示该项要求得到遵守，some false 表示已核实相反行为事实。
+   不适用或资料缺失返回 none。许可只检查可选行为是否落在本项明示范围，不要求行使。
+   所引文字须与上下文合读，不据此认定总体合规或责任。 -/
+namespace LocalLaw.Supplement
+
+'''
+LOCAL_DUTY_VERBS='组织开展 建立健全 建立完善 组织实施 制定实施 切实履行 提交 出示 申报 领取 保存 提供 协助 申请 保护 保障 告知 公布 发布 回复 答复 参加 组织 履行 制定 修订 报告 监督 核对 登记 接受 执行 采用 采取 建立 完善 加强 进行 遵守 具备 结合 坚持 设置 落实 取得 配合 开展 配备 附有 遵循 实行 纳入 承担 贯彻 实施 做好 学习 兼顾 依据 开设 使用 包含 制止 加入 支付 负担 遵循 尊重 维护 支持 服从 出具 报送 停止 确定 享受 举行 听取 审议 召开 审查 办理 丢弃 占用 转让 收取 改变 妨碍 歧视 侵占 挪用 扣留 危害 破坏 伪造 侵犯 限制 干涉 干扰 拒绝 泄露 设立 允许 从事 经营 销售 运输 开发 建造 参加 免交 免除 免收 提请 恢复 委托 决定 选择 参照 查阅 申请 符合 达到 通过 经过 邀请 委派 履行 移送 保证 完成 给予 公示 列入 缴纳 配合 执行 执掌 开办 报请 报经'.split()
+LOCAL_DUTY_RE=re.compile(r'(应当|必须|不得|禁止|严禁|可以|有权)((?:依法|及时|立即|积极|严格|按规定|按照规定|根据规定|按照有关规定|依法及时|非法|擅自|定期|无偿|免费|直接|优先|事先|共同|专门|分别|如实|主动|自觉|全面|认真)?(?:'+'|'.join(LOCAL_DUTY_VERBS)+r'))([\u4e00-\u9fff（）()、]{2,46})(?=[，。；;：])')
+LOCAL_DUTY_UNSAFE=re.compile(r'医源|安死|屠宰|临床|医用|诊断|隔离|应急|妊娠|武力|安全巡查|强制戒|感染|防渗|火攻|烟熏|行猎|认可的|要件|配种|的项目$|传输|的区域$|应当依据|保护的要求|任务$|演习|安全控制|的区域$|战时|演练|战斗|边境|军事|反恐|恐怖|极端主义|安全检查|监测|血|畜禽|屠宰|配种|传染|传授|养殖|繁殖|去污|无害化|防渗|防溢|防泄漏|弹|训练|武装|军|战备|防护|设施防|防范|警报|监控|警戒|安保|疏散|急救|避难|防空|技防|防控|布设|防御|隐患|检测|技术|装备|器材|防治|实验|种苗|采集|兽医|育种|养殖|病|生物|手术|转基因|试验动物|血液|毒|药品|医学|放射|致害|制种|枪|爆|种植|化学品|消毒|应急处置|哺乳|医疗操作|诊疗|接种|饲养|网络攻击|信息系统|情报|保密措施|安防|强制措施|救护|免疫|设备操作|器械|施用|灭火|剂量')
+def local_duty_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in LOCAL_DUTY_RE.finditer(src):
+        op,verb,obj=m.groups()
+        q=m[0]
+        if obj.startswith(('性、','性建设','的','者','类','标准的')):continue
+        if op=='可以' and re.search('能力|能够|可以完成|可行|可以使用.*工具',q):continue
+        if src.count(q)!=1 or obj=='其他事项':continue
+        if re.search('不$|未$|违反$|没有$|是否$|未能$|所$|没有按$|依法不$|尚未$|非$|指$|依照$|按照$|履行$|拒不$|免除$|或者$|和$|可以$|或$|其他$|可$|以及$|无$|取消$|法定$|另有$|违反有关$|法律规定$|等$|条件$|将$|对$|除$|享$|的规定$|如$|下列$|另$|法$|享有$|有$|不再$|应$|均不$|经营权$|所有权$',src[:m.start()]):continue
+        if re.search('的$|或者$|或者不|之一$|除外|除非|时$|事项的|有关规定执行|其他法律|违反|[应必]当|不得|可以|禁止|应否|不能|但|下列|以下|如下|前款|上述|依照|之一|除外|有权|无权|情形|[有无]下述|按照|^的|^和|^或|^、|^与|^并|^及|^对|^到|^由|^于|^者|^在|[、和或与的]$|后$|前$|以及$|条件下$|期间$|范围内$|办法规定$|为$|则$|需要时|原因$|行为的|情况下|情况下的|内的|^其余|如有',obj):continue
+        if obj.count('（')!=obj.count('）') or obj.count('(')!=obj.count(')'):continue
+        if any(r.search(q) for r in (SKIP,FILTER,EXTRA,LOCAL_DUTY_UNSAFE)):continue
+        if src[m.end()] in '：:' or '下列' in src[max(0,m.start()-6):m.start()]:continue
+        if op in ('应当','必须'):label='明示义务的对象、行为和履行核对'
+        elif op in ('禁止','不得','严禁'):label='明示禁止的行为与对象核对'
+        else:label='明示许可的行为范围'
+        return [label,q,[len(verb),len(obj)]]
+def local_duty_render(tag,kind,quote):
+    op,verb,obj=LOCAL_DUTY_RE.match(quote+'。').groups()
+    if op in ('可以','有权'):
+        return f'''def permittedChoice_{tag} (branch : Option Bool) (act aim : String) : Bool :=
+  decide (branch = some true ∧ act = "{verb}" ∧ aim = "{obj}")
+theorem rule_{tag} (a b : String) :
+    permittedChoice_{tag} (some true) a b = true ↔ a = "{verb}" ∧ b = "{obj}" := by simp [permittedChoice_{tag}]
+example : permittedChoice_{tag} (some true) "{verb}" "{obj}" = true := by decide
+example : permittedChoice_{tag} (some true) "{verb}" "其他事项" = false := by decide
+example : permittedChoice_{tag} none "{verb}" "{obj}" = false := by decide'''
+    expected='true' if op in ('应当','必须') else 'false'
+    opposite='false' if expected=='true' else 'true'
+    check='requiredAct' if expected=='true' else 'prohibitedAct'
+    func=f'{check}_{tag}'
+    return f'''def {func} (i : Nat) (branch : Nat → Option Bool)
+    (observed : Nat → String → String → Option Bool) : Option Bool :=
+  if branch i = some true then (observed i "{verb}" "{obj}").map (· == {expected}) else none
+theorem rule_{tag} (i : Nat) (b : Nat → Option Bool) (r : Nat → String → String → Option Bool)
+    (h : b i = some true) (v : r i "{verb}" "{obj}" = some {opposite}) :
+    {func} i b r = some false := by simp [{func}, h, v]
+example : {func} 2 (fun _ => some true) (fun n a o =>
+    if n == 2 && a == "{verb}" && o == "{obj}" then some {expected} else none) = some true := by decide
+example : {func} 2 (fun _ => some true) (fun _ _ _ => some {opposite}) = some false := by decide
+example : {func} 2 (fun _ => some false) (fun _ _ _ => some {opposite}) = none := by decide
+example : {func} 2 (fun _ => some true) (fun _ _ _ => none) = none := by decide'''
+
+GUIDING_ROLE_KINDS={'地方工作方针中的主次和定位','协作与治理中的角色分配'}
+KINDS.update(GUIDING_ROLE_KINDS)
+GUIDING_ROLE_INTRO='''import Std
+
+/- 地方条文的原则性部分。将同一工作中明列的方面与其定位或角色对应，
+   区分“以某项为主”和一般提及，也区分参与、协作、主导和负责。
+   只核对一条方针记录，其他方针、机关范围和是否适用由上文及外部事实确定。
+   未核或错配只表示本项未获确认，不据此判定违法，亦不引出具体处置权。 -/
+namespace LocalLaw.Supplement
+
+'''
+GUIDING_PAIRS={
+    '预防为主':('预防','为主'),'以爱国主义为核心':('爱国主义','核心'),
+    '以保健为中心':('保健','中心'),'以人为本':('人','根本'),
+    '以集体活动为主':('集体活动','为主'),'教育为主':('教育','为主'),
+    '保护为主':('保护','为主'),'自愿为主':('自愿','为主'),
+    '以学校教育为基础':('学校教育','基础'),'保护优先':('保护','优先'),
+    '生态优先':('生态','优先'),'安全第一':('安全','第一'),
+    '以经常性教育为主':('经常性教育','为主'),'以群众为主体':('群众','主体')
+}
+GUIDING_ACTORS={
+    '坚持中国共产党的领导':('中国共产党','领导'),'坚持党的领导':('党','领导'),
+    '政府主导':('政府','主导'),'政府领导':('政府','领导'),'政府负责':('政府','负责'),
+    '党委领导':('党委','领导'),'社会参与':('社会','参与'),'公众参与':('公众','参与'),
+    '部门协同':('部门','协同'),'部门协作':('部门','协作'),'部门联动':('部门','联动'),
+    '部门配合':('部门','配合'),'部门负责':('部门','负责'),'群众参与':('群众','参与'),
+    '全民参与':('全民','参与'),'企业负责':('企业','负责'),'社会监督':('社会','监督'),
+    '行业自律':('行业','自律'),'公众监督':('公众','监督'),'社会协同':('社会','协同'),
+    '与经济建设协调发展':('经济建设','协调发展'),'与城市建设相结合':('城市建设','相结合'),
+    '政府引导':('政府','引导'),'市场运作':('市场','运作'),'社会支持':('社会','支持'),
+    '政府组织':('政府','组织'),'单位负责':('单位','负责')
+}
+def guiding_role_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seq,table in enumerate([GUIDING_PAIRS,GUIDING_ACTORS]):
+        for q,(side,role) in table.items():
+            if src.count(q)!=1:continue
+            before,after=src.split(q)
+            if re.search(r'不|不得|拒绝|不予|非|未能|没有|缺乏|未|是否',before[-3:]):continue
+            if not re.match(r'[，。；、：]|的原则|的方针|的机制|的工作机制|的制度|的体制|的要求|的格局|的方式|和|与',after):continue
+            if not q.startswith(('以','坚持','与')) and before and not re.search(r'(?:[，、；：。]|实行|贯彻|坚持|遵循|按照|采取|落实|执行|加强|完善|健全|发挥|构建|树立|依靠|推动|以|和|以及|与|注重|强调|采用|倡导|履行|建设|实行由)$',before):continue
+            if q in ('政府组织','单位负责','企业负责','部门负责','社会监督') and not re.match('[、]|的原则|的机制',after):continue
+            return [('地方工作方针中的主次和定位','协作与治理中的角色分配')[seq],q,[len(side),len(role)]]
+def guiding_role_render(tag,kind,quote):
+    item,role={**GUIDING_PAIRS,**GUIDING_ACTORS}[quote]
+    wrong='参与' if role!='参与' else '主导'
+    return f'''def guidingRole_{tag} (work : Nat) (record : Nat → String → Option (List String)) : Bool :=
+  match record work "{item}" with
+  | some roles => roles.contains "{role}"
+  | none => false
+theorem rule_{tag} (w : Nat) (r : Nat → String → Option (List String)) (xs : List String)
+    (h : r w "{item}" = some xs) :
+    guidingRole_{tag} w r = true ↔ "{role}" ∈ xs := by simp [guidingRole_{tag}, h]
+example : guidingRole_{tag} 2 (fun w k => if w == 2 && k == "{item}" then some ["{role}"] else none) = true := by decide
+example : guidingRole_{tag} 2 (fun _ _ => some ["{wrong}"]) = false := by decide
+example : guidingRole_{tag} 2 (fun w _ => if w == 3 then some ["{role}"] else none) = false := by decide'''
+
+EVENT_PAIR_KINDS={'同一事项中的两类活动记录','选择表述中的任一活动记录'}
+KINDS.update(EVENT_PAIR_KINDS)
+EVENT_PAIR_INTRO='''import Std
+
+/- 只译地方原句并列或选择列出的活动范围。输入为逐事项核实的活动记录，
+   用同一事项的编号查两项，防止拿不同事项的记录拼成一组。前置条件、主体和对象由原条另核。
+   并列时分别保留两项事实，不从顿号推断两项都属强制，也不推断同时发生。
+   “或者”仅检查是否命中至少一项。未查明时保留未知，不能凭记录缺失断言未发生。
+   记录本身不表示履行义务、违反禁令或取得授权。 -/
+namespace LocalLaw.Supplement
+
+'''
+EVENT_PAIR_TEXT='''听取审议 审查批准 讨论决定 审议决定 听取讨论 表决通过 提出审查 决定执行 审查决定 修订实施 制定实施 组织实施 制定完善 讨论通过 审议通过 贯彻落实 表彰奖励 奖励表彰 审批备案 申请受理 申请登记 审核批准 批准核准 评估鉴定 调查评估 申报登记 审查确认 审核认定 监督检查 管理监督 指导监督 组织指导 组织协调 协调指导 指导协调 鼓励支持 支持鼓励 鼓励引导 鼓励扶持 支持配合 支持引导 协助配合 指导督促 协调督促 指导帮助 建立实施 建立完善 建立健全 监督指导 调查处理 受理处理 受理审查 检举控告 举报投诉 投诉举报 反映举报 控告检举 侮辱诽谤 伪造变造 伪造冒用 涂改伪造 转让伪造 伪造涂改 买卖转让 出租出借 变更解除 订立变更 变更终止 解除终止 生效终止 订立履行 离休退休 录用聘用 教育培训 培训教育 宣传教育 管理服务 保护开发 开发利用 开发经营 管理使用 建设保护 规划建设 保护管理 管理保护 管理利用 新建改建 改建扩建 改建新建 建设管理 投资建设 规划设计 设计施工 勘察设计 设计建设 生产销售 生产经营 生产使用 生产买卖 经营运输 经营使用 使用经营 出售购买 出售运输 运输销售 销售使用 销售运输 运输经营 生产加工 加工销售 购买使用 经营销售'''.split()
+EVENT_PAIR_RE=re.compile('(?:'+'|'.join(x[:2]+'(?:、|和|或者|或|以及|与|并)'+x[2:] for x in EVENT_PAIR_TEXT)+')')
+def event_pair_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in EVENT_PAIR_RE.finditer(src):
+        q=m[0]
+        if src.count(q)!=1:continue
+        left=src[:m.start()].split('。')[-1].split('；')[-1]
+        right=src[m.end():].split('。')[0].split('；')[0]
+        context=left+q+right
+        if any(rx.search(context) for rx in (SKIP,FILTER,EXTRA)):continue
+        if re.search('军|战备|警戒|设防|人防|防空|恐怖|预备役|民兵|装备|技术|武装|作业|临床|消毒|疫|病|实验|基因|培养|解剖|生物|采血|血液|麻醉|栽培|养殖|药品|毒|兽医|繁殖|训练|生殖|射线|危险|化学|放射|动物|设施保护|监控',context):continue
+        if re.match('者|人|部门|单位|机构|企业|行政|批准书|人员|机关|公司|管理部门|负责人|协会|服务业|权|许可|执照|资质|资格|能力|主体|证|法律|专家|委员会|标准|中心|员|团体|商|厅|局|院|站|学校|组织者|制度|办公室|机构|性',right):continue
+        if re.search(r'安全$|国民$|部门$|法规$|体制$|监督管理$|行政审批$|文化$|法律$|权$|程序$|费用$',left) and q[:2] in ('生产','教育','建设','管理','服务','审查'):continue
+        if '《' in context and left.rfind('《')>left.rfind('》'):continue
+        label='选择表述中的任一活动记录' if '或' in q else '同一事项中的两类活动记录'
+        return [label,q,[len(q),int('或' in q)]]
+def event_pair_render(tag,kind,quote):
+    l,r=quote[:2],quote[-2:]
+    if '或' in quote:
+        return f'''def oneActivity_{tag} (i : Nat) (fact : Nat → String → Option Bool) : Option Bool :=
+  match fact i "{l}", fact i "{r}" with
+  | some true, _ | _, some true => some true
+  | some false, some false => some false
+  | _, _ => none
+theorem rule_{tag} (i : Nat) (f : Nat → String → Option Bool) (h : f i "{l}" = some true) :
+    oneActivity_{tag} i f = some true := by simp [oneActivity_{tag}, h]
+example : oneActivity_{tag} 3 (fun _ k => if k == "{r}" then some true else none) = some true := by decide
+example : oneActivity_{tag} 3 (fun _ _ => some false) = some false := by decide
+example : oneActivity_{tag} 3 (fun _ k => if k == "{l}" then some false else none) = none := by decide'''
+    return f'''def activityPair_{tag} (i : Nat) (fact : Nat → String → Option Bool) : Option Bool × Option Bool :=
+  (fact i "{l}", fact i "{r}")
+theorem rule_{tag} (i : Nat) (r : Nat → String → Option Bool) :
+    activityPair_{tag} i r = (some true, some true) ↔
+      r i "{l}" = some true ∧ r i "{r}" = some true := by simp [activityPair_{tag}]
+example : activityPair_{tag} 2 (fun n k => some (n == 2 && (k == "{l}" || k == "{r}"))) =
+    (some true, some true) := by decide
+example : activityPair_{tag} 2 (fun n k => some ((n == 2 && k == "{l}") || (n == 3 && k == "{r}"))) =
+    (some true, some false) := by decide
+example : activityPair_{tag} 2 (fun _ k => if k == "{r}" then some true else none) =
+    (none, some true) := by decide'''
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -977,6 +1149,9 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in EVENT_PAIR_KINDS:return event_pair_render(tag,kind,quote)
+    if kind in GUIDING_ROLE_KINDS:return guiding_role_render(tag,kind,quote)
+    if kind in LOCAL_DUTY_KINDS:return local_duty_render(tag,kind,quote)
     if kind in ACTOR_LOCAL_KINDS:return actor_local_render(tag,kind,quote)
     if kind in PAIR_CHECK_KINDS:return pair_check_render(tag,kind,quote)
     if kind in SEAT_KINDS:return seat_render(tag,kind,quote)

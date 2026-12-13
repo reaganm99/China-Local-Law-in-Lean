@@ -51,3 +51,51 @@ example : projectProhibited true true false false true = false := by decide
 example : projectProhibited false true false false false = false := by decide
 
 end LocalLaw.«重庆市».«本级».«中国（重庆）自由贸易试验区条例»
+
+
+/- 《中国（重庆）自由贸易试验区条例》
+重庆市人民代表大会常务委员会 · 索引公布日 2019-09-26，施行日 2019-11-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dd257baec4887
+-/
+
+namespace LocalLaw.«重庆市».«本级».«中国（重庆）自由贸易试验区条例».Extra18
+
+/- 原文
+第十八条　自贸试验区内登记设立的企业到重庆辖区内其他地区再投资或者开展业务的，适用自贸试验区投资政策，但是投资项目备案遵循属地备案原则的除外。
+-/
+
+/- 区内企业对市内其他地区投资。区内企业向重庆其他地区投资或营业适用试验区政策，属地项目备案除外。 -/
+def freeTradeReinvestmentPolicyApplies (registeredInZone activityElsewhereInChongqing localFilingException : Bool) : Bool :=
+  registeredInZone && activityElsewhereInChongqing && !localFilingException
+theorem freeTradeReinvestmentRuleIff (registeredInZone activityElsewhereInChongqing localFilingException : Bool) :
+    freeTradeReinvestmentPolicyApplies registeredInZone activityElsewhereInChongqing localFilingException = true ↔
+    registeredInZone = true ∧ activityElsewhereInChongqing = true ∧ localFilingException = false := by
+  cases registeredInZone <;> cases activityElsewhereInChongqing <;> cases localFilingException <;> decide
+example : freeTradeReinvestmentPolicyApplies true true false = true := by decide
+example : freeTradeReinvestmentPolicyApplies true true true = false := by decide
+
+/- 原文
+第二十一条　自贸试验区实行国际贸易"单一窗口"服务模式，实施海关、边检、海事、税务、外汇等口岸管理部门信息共享、监管互认、执法互助。
+自贸试验区应当推进国际贸易"单一窗口"服务模式改革创新，公示口岸进出口收费目录清单，定期对收费标准的合理性进行评估，完善在线收付汇、出口退税申报等功能，共享国际贸易链条信息，支持扩大跨部门联网核查监管证件范围。
+自贸试验区应当依托中新（重庆）战略性互联互通示范项目（以下简称中新互联互通项目），加强与新加坡"单一窗口"数据与信息的对接。
+-/
+
+/- 贸易单一窗口治理。多部门共享互认和互助，公示及评估收费，完善收付汇退税、共享核验并衔接新加坡窗口。 -/
+def freeTradeSingleWindowGovernance (agencyInformationSharing mutualRecognitionAndAssistance publishesChargeList reviewsChargeReasonableness onlineForeignExchangeAndRefunds tradeChainSharing broaderCertificateVerification singaporeSingleWindowConnection : Bool) : Bool :=
+  agencyInformationSharing && mutualRecognitionAndAssistance && publishesChargeList && reviewsChargeReasonableness && onlineForeignExchangeAndRefunds && tradeChainSharing && broaderCertificateVerification && singaporeSingleWindowConnection
+
+theorem freeTradeSingleWindowGovernanceIff (agencyInformationSharing mutualRecognitionAndAssistance publishesChargeList reviewsChargeReasonableness onlineForeignExchangeAndRefunds tradeChainSharing broaderCertificateVerification singaporeSingleWindowConnection : Bool) :
+    freeTradeSingleWindowGovernance agencyInformationSharing mutualRecognitionAndAssistance publishesChargeList reviewsChargeReasonableness onlineForeignExchangeAndRefunds tradeChainSharing broaderCertificateVerification singaporeSingleWindowConnection = true ↔ agencyInformationSharing = true ∧ mutualRecognitionAndAssistance = true ∧ publishesChargeList = true ∧ reviewsChargeReasonableness = true ∧ onlineForeignExchangeAndRefunds = true ∧ tradeChainSharing = true ∧ broaderCertificateVerification = true ∧ singaporeSingleWindowConnection = true := by
+  simp [freeTradeSingleWindowGovernance, Bool.and_eq_true, and_assoc]
+
+example : freeTradeSingleWindowGovernance true true true true true true true true = true := by decide
+example : freeTradeSingleWindowGovernance false true true true true true true true = false := by decide
+example : freeTradeSingleWindowGovernance true false true true true true true true = false := by decide
+example : freeTradeSingleWindowGovernance true true false true true true true true = false := by decide
+example : freeTradeSingleWindowGovernance true true true false true true true true = false := by decide
+example : freeTradeSingleWindowGovernance true true true true false true true true = false := by decide
+example : freeTradeSingleWindowGovernance true true true true true false true true = false := by decide
+example : freeTradeSingleWindowGovernance true true true true true true false true = false := by decide
+example : freeTradeSingleWindowGovernance true true true true true true true false = false := by decide
+
+end LocalLaw.«重庆市».«本级».«中国（重庆）自由贸易试验区条例».Extra18

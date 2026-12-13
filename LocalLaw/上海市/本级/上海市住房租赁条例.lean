@@ -53,3 +53,23 @@ example : housingEnforcerEligible .inspection true true true .township = true :=
 example : housingEnforcerEligible .inspection true false true .township = false := rfl
 
 end LocalLaw.«上海市».«本级».«上海市住房租赁条例»
+
+
+/- 《上海市住房租赁条例》
+上海市人民代表大会常务委员会 · 索引公布日 2025-11-26，施行日 2025-11-27
+https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c51843f8b4d51
+-/
+
+namespace LocalLaw.«上海市».«本级».«上海市住房租赁条例».Extra9
+
+/- 原文
+第九条　本市通过新增国有建设用地和利用已有国有建设用地建设租赁住房、在新建商品住房项目中配建租赁住房、利用非居住存量房屋改建租赁住房、利用集体建设用地建设租赁住房以及将闲置住房出租等方式，多渠道增加租赁住房供给。
+-/
+
+/- 全文。多途径增加租赁住房，含使用国有或集体土地、配建改建及出租闲置住房。 -/
+def rentalHousingSupply9 (municipalProgram stateLand commercialProject convertedNonresidential collectiveLand vacantRental : Bool) : Bool := municipalProgram && (stateLand || commercialProject || convertedNonresidential || collectiveLand || vacantRental)
+theorem rentalHousingSupply9Positive : rentalHousingSupply9 true false false false false true = true := rfl
+example : rentalHousingSupply9 true false false false false true = true := rfl
+example : rentalHousingSupply9 false false false false false true = false := rfl
+
+end LocalLaw.«上海市».«本级».«上海市住房租赁条例».Extra9

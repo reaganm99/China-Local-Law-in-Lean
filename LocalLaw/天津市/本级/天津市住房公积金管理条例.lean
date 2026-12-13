@@ -55,3 +55,26 @@ example : mayReportToFundCenter true true true true = false := rfl
 example : mayReportToFundCenter false false true true = false := rfl
 
 end LocalLaw.«天津市».«本级».«天津市住房公积金管理条例»
+
+
+/- 《天津市住房公积金管理条例》
+天津市人民代表大会常务委员会 · 索引公布日 2017-06-02，施行日 2017-10-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161288d6d4b43d2
+-/
+
+namespace LocalLaw.«天津市».«本级».«天津市住房公积金管理条例».Extra23
+
+/- 原文
+第二十三条　本市住房公积金的结算年度、住房公积金缴存比例以及缴存基数的调整年度为当年的7月1日至下一年的6月30日。
+-/
+
+/- 公积金结算及调整年度。每年七月一日至次年六月三十日为一年度，以有效月日编码决定归属 -/
+def housingFundAccountingYear (calendarYear monthDay : Nat) : Nat :=
+  if 701 ≤ monthDay then calendarYear else calendarYear - 1
+
+theorem housingFundYearCutoverBoundary : housingFundAccountingYear 2026 630 = 2025 ∧ housingFundAccountingYear 2026 701 = 2026 := by decide
+
+example : housingFundAccountingYear 2027 101 = 2026 := by decide
+example : housingFundAccountingYear 2027 101 ≠ 2027 := by decide
+
+end LocalLaw.«天津市».«本级».«天津市住房公积金管理条例».Extra23
