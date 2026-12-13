@@ -42,3 +42,50 @@ example : Art27Bar true true 0 true true = true := by decide
 example : Art27Bar false true 3 true true = false := by decide
 
 end LocalLaw.«湖北省».«黄冈市».«黄冈市养犬管理条例»
+
+
+/- 《黄冈市养犬管理条例》
+黄冈市人民代表大会常务委员会 · 索引公布日 2023-12-14，施行日 2024-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cf72d378a1557
+-/
+
+namespace LocalLaw.«湖北省».«黄冈市».«黄冈市养犬管理条例».Extra20
+
+/- 原文
+第二十条　一般管理区内提倡拴养犬只，因狂犬病免疫接种、诊疗等原因确需携犬外出的，为犬只束犬链（绳）、戴嘴套或者将其装入犬袋（笼）。
+-/
+
+/- 一般管理区的拴养倡导和携犬外出防护义务的适用条件，节选建模。一般管理区内适用拴养倡导。防护义务以处在一般管理区并因相关原因确需携犬外出为条件。 -/
+inductive DogManagementArea where
+  | general
+  | other
+
+inductive DogOutingReason where
+  | rabiesImmunization
+  | veterinaryCare
+  | comparableReason
+  | unrelatedReason
+
+def tetheringEncouraged : DogManagementArea → Bool
+  | .general => true
+  | .other => false
+
+def qualifyingDogOutingReason : DogOutingReason → Bool
+  | .rabiesImmunization | .veterinaryCare | .comparableReason => true
+  | .unrelatedReason => false
+
+def outingPrecautionsApply
+    (area : DogManagementArea) (reason : DogOutingReason) (necessary : Bool) : Bool :=
+  tetheringEncouraged area && qualifyingDogOutingReason reason && necessary
+
+theorem necessary_diagnosis_outing_triggers_precautions :
+    outingPrecautionsApply .general .veterinaryCare true = true := rfl
+
+example : tetheringEncouraged .general = true := rfl
+example : tetheringEncouraged .other = false := rfl
+example : outingPrecautionsApply .general .rabiesImmunization true = true := rfl
+example : outingPrecautionsApply .general .veterinaryCare false = false := rfl
+example : outingPrecautionsApply .general .unrelatedReason true = false := rfl
+example : outingPrecautionsApply .other .veterinaryCare true = false := rfl
+
+end LocalLaw.«湖北省».«黄冈市».«黄冈市养犬管理条例».Extra20

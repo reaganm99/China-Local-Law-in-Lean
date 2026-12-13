@@ -285,3 +285,65 @@ example : publicHealthCommencement 20200901 true := by unfold publicHealthCommen
 example : ¬ publicHealthCommencement 20200901 false := by unfold publicHealthCommencement; decide
 
 end LocalLaw.«四川省».«凉山彝族自治州».«凉山彝族自治州艾滋病防治条例»
+
+
+/- 《凉山彝族自治州艾滋病防治条例》
+凉山彝族自治州人民代表大会 · 索引公布日 2020-08-09，施行日 2020-09-01
+https://flk.npc.gov.cn/detail?id=ff8080817486163e017491100dc707d3
+-/
+
+namespace LocalLaw.«四川省».«凉山彝族自治州».«凉山彝族自治州艾滋病防治条例».Extra16
+
+/- 原文
+第十六条　医疗保健机构将艾滋病自愿检测纳入孕期保健的内容，对孕妇提供免费的艾滋病检测。
+-/
+
+/- 孕期免费检测服务。医疗保健机构将自愿检测纳入孕期保健，为孕妇提供免费检测 -/
+def freeVoluntaryTestingEligibility (medicalOrHealthCareInstitution pregnantPatient voluntaryTest : Bool) : Bool := medicalOrHealthCareInstitution && pregnantPatient && voluntaryTest
+
+theorem freeVoluntaryTestingEligibilityRequiresVoluntaryTest (x : Bool) :
+    freeVoluntaryTestingEligibility true true x = x := by
+  simp [freeVoluntaryTestingEligibility]
+
+example : freeVoluntaryTestingEligibility true true true = true := by decide
+example : freeVoluntaryTestingEligibility true true false = false := by decide
+
+/- 原文
+第二十三条　艾滋病病毒感染者和艾滋病病人的治疗实行属地管理。县级以上综合医疗机构应当设置分院或者专科开展艾滋病抗病毒治疗，疫情严重且有条件的乡镇卫生院可以设置艾滋病抗病毒治疗点。
+-/
+
+/- 属地管理和乡镇服务点的设立条件。治疗实行属地管理，县级以上综合医疗机构应设置分院或者专科，乡镇卫生院在疫情严重且具备条件时可以设置服务点 -/
+def townshipCareSiteAuthorized (townshipHealthCenter seriousEpidemic hasCapacity : Bool) : Bool :=
+  townshipHealthCenter && seriousEpidemic && hasCapacity
+
+def countyFacilityStructureCompliant (atLeastCountyGeneralFacility branch specialty : Bool) : Bool :=
+  atLeastCountyGeneralFacility && (branch || specialty)
+
+theorem townshipCareSiteAuthorizedBoundary : townshipCareSiteAuthorized true true true = true ∧ townshipCareSiteAuthorized true false true = false := by decide
+
+example : countyFacilityStructureCompliant true false true = true := by decide
+example : countyFacilityStructureCompliant true false false = false := by decide
+
+/- 原文
+第二十五条　县（市）、乡镇人民政府和卫生健康部门对感染艾滋病病毒的育龄妇女、孕产妇及所生儿童确定专人负责管理服务，落实预防艾滋病母婴传播综合措施。
+夫妻一方或者双方感染艾滋病病毒的，如已达到政策规定生育子女数上限，乡镇人民政府、村（居）民委员会应当动员其落实有效的避孕措施。
+-/
+
+/- 确定专人服务与达到生育政策上限时的动员职责。县市、乡镇政府及卫生健康部门对感染者中的育龄妇女、孕产妇及所生儿童确定专人负责管理服务。夫妻任一方感染且已达到政策规定子女数上限时，乡镇政府和村居委会还负有本条规定的动员职责 -/
+def dedicatedServiceAssignment (coveredGovernmentOrHealthDepartment coveredWomanOrChild dedicatedStaffAssigned : Bool) : Bool := coveredGovernmentOrHealthDepartment && coveredWomanOrChild && dedicatedStaffAssigned
+
+theorem dedicatedServiceAssignmentRequiresDedicatedStaffAssigned (x : Bool) :
+    dedicatedServiceAssignment true true x = x := by
+  simp [dedicatedServiceAssignment]
+
+example : dedicatedServiceAssignment true true true = true := by decide
+example : dedicatedServiceAssignment true true false = false := by decide
+
+def familyPlanningMobilizationRequired
+    (townshipGovernmentOrVillageCommittee eitherSpouseInfected atPolicyMaximum : Bool) : Bool :=
+  townshipGovernmentOrVillageCommittee && eitherSpouseInfected && atPolicyMaximum
+
+example : familyPlanningMobilizationRequired true true true = true := by decide
+example : familyPlanningMobilizationRequired true true false = false := by decide
+
+end LocalLaw.«四川省».«凉山彝族自治州».«凉山彝族自治州艾滋病防治条例».Extra16

@@ -33,3 +33,38 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«东莞市».«草案征求意见»
+
+
+/- 《东莞市制定地方性法规条例》
+东莞市人民代表大会 · 索引公布日 2024-06-07，施行日 2024-06-07
+https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905cbf99bd4bdb
+-/
+
+namespace LocalLaw.«广东省».«东莞市».«东莞市制定地方性法规条例».Extra68
+
+/- 原文
+第六十八条　列入常务委员会会议议程的地方性法规解释案，由常务委员会法制工作机构在会议上作法规解释草案说明，由分组会议对法规解释草案进行审议。
+-/
+
+/- 列入常委会会议议程后的说明和审议。常务委员会法制工作机构在会议上作法规解释草案说明，并由分组会议审议草案 -/
+inductive InterpretationStep where
+  | explanationByLegislativeAffairsOfficeAtMeeting
+  | deliberationInGroupMeeting
+  | plenaryVote
+  deriving DecidableEq
+
+def requiredInterpretationStep (onStandingCommitteeAgenda : Bool)
+    (step : InterpretationStep) : Bool :=
+  onStandingCommitteeAgenda &&
+    (decide (step = .explanationByLegislativeAffairsOfficeAtMeeting) ||
+      decide (step = .deliberationInGroupMeeting))
+
+theorem agendaItemRequiresExplanationAndGroupDeliberation :
+    requiredInterpretationStep true .explanationByLegislativeAffairsOfficeAtMeeting = true ∧
+    requiredInterpretationStep true .deliberationInGroupMeeting = true := by decide
+
+example : requiredInterpretationStep true .deliberationInGroupMeeting = true := by decide
+example : requiredInterpretationStep false .deliberationInGroupMeeting = false := by decide
+example : requiredInterpretationStep true .plenaryVote = false := by decide
+
+end LocalLaw.«广东省».«东莞市».«东莞市制定地方性法规条例».Extra68

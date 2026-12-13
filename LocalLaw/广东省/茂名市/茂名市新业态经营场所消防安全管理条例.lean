@@ -67,3 +67,46 @@ example : annualInspection 1 true true = true := by decide
 example : annualInspection 2 true false = false := by decide
 
 end LocalLaw.«广东省».«茂名市».«茂名市新业态经营场所消防安全管理条例»
+
+
+/- 《茂名市新业态经营场所消防安全管理条例》
+茂名市人民代表大会常务委员会 · 索引公布日 2025-08-08，施行日 2025-11-09
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa01990833e4282606
+-/
+
+namespace LocalLaw.«广东省».«茂名市».«茂名市新业态经营场所消防安全管理条例».Extra16
+
+/- 原文
+第十六条　露营基地的经营者除履行本条例第十条规定的责任外，还应当履行下列消防安全责任：
+（一）保障消防供水，消防设施、器材设置在显著位置，其数量与露营基地的类型、规模相适应；
+（二）加强对燃放烟花、篝火、烧烤、野炊等活动使用明火的管理，在使用明火的区域配备灭火器等消防设施；
+（三）明确告知露营者用火、用电、用油、用气安全要求；
+（四）国家、省和本市规定的其他消防安全责任。
+-/
+
+/- 第三项的告知义务。露营基地经营者须向露营者明确告知用火、用电、用油及用气安全要求 -/
+def camperSafetyNotice (fire electricity oil gas : Bool) : Bool :=
+  fire && electricity && oil && gas
+
+theorem gasNoticeRequired (gas : Bool) :
+    camperSafetyNotice true true true gas = gas := rfl
+
+example : camperSafetyNotice true true true true = true := by decide
+example : camperSafetyNotice true true true false = false := by decide
+
+/- 原文
+第二十四条　除法律、法规、规章明确禁止的情形外，对新业态经营场所的经营者实行包容审慎监管， 在合理期限内优先采取教育提醒、劝导示范、行政指导等柔性执法方式。
+-/
+
+/- 柔性执法的例外和期限。除法律法规规章明确禁止的情形外，对新业态经营场所经营者在合理期限内优先采取柔性执法 -/
+def flexibleEnforcementPriority (coveredOperator explicitLegalBan withinReasonableTime : Bool) : Bool :=
+  coveredOperator && !explicitLegalBan && withinReasonableTime
+
+theorem explicitLegalBanExceptsPriority (covered withinTime : Bool) :
+    flexibleEnforcementPriority covered true withinTime = false := by
+  cases covered <;> rfl
+
+example : flexibleEnforcementPriority true false true = true := by decide
+example : flexibleEnforcementPriority true true true = false := by decide
+
+end LocalLaw.«广东省».«茂名市».«茂名市新业态经营场所消防安全管理条例».Extra16

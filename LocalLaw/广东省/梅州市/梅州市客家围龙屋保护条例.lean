@@ -72,3 +72,51 @@ example : rescueRepair true true true true = true := by decide
 example : rescueRepair true true false true = false := by decide
 
 end LocalLaw.«广东省».«梅州市».«梅州市客家围龙屋保护条例»
+
+
+/- 《梅州市客家围龙屋保护条例》
+梅州市人民代表大会常务委员会 · 索引公布日 2021-10-15，施行日 2021-10-15
+https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc1d76e5f282a
+-/
+
+namespace LocalLaw.«广东省».«梅州市».«梅州市客家围龙屋保护条例».Extra33
+
+/- 原文
+第三十三条　鼓励具备保护发展能力的企业、社会组织和个人与客家围龙屋所有权人签订合作协议，自愿出资对客家围龙屋依法进行保护管理、合理利用。
+-/
+
+/- 客家围龙屋的自愿合作。鼓励具备保护发展能力的企业、社会组织和个人同所有权人签订合作协议，自愿出资并依法保护管理、合理利用。 -/
+inductive HeritagePartner where
+  | enterprise | socialOrganization | individual | other
+
+def cooperationEncouraged (partner : HeritagePartner)
+    (capable ownerAgreement voluntaryFunding lawfulProtectionManagement reasonableUse : Bool) : Bool :=
+  match partner with
+  | .enterprise | .socialOrganization | .individual =>
+    capable && ownerAgreement && voluntaryFunding && lawfulProtectionManagement && reasonableUse
+  | .other => false
+
+theorem qualifiedIndividualCooperation :
+    cooperationEncouraged .individual true true true true true = true := by decide
+
+example : cooperationEncouraged .enterprise true true true true true = true := by decide
+example : cooperationEncouraged .socialOrganization true false true true true = false := by decide
+
+/- 原文
+第四十三条　本市行政区域内除客家围龙屋外，对已公布为不可移动文物的其他古民居，适用本条例第一类客家围龙屋保护的规定，对已确定公布为历史建筑的其他古民居，适用本条例第二类客家围龙屋保护的规定。
+-/
+
+/- 其他古民居的参照保护。本市区域内其他古民居分别依已公布为不可移动文物及已确定公布为历史建筑的状态适用相应保护规定。 -/
+def otherDwellingProtections (withinCity otherOldDwelling
+    publishedImmovableRelic publishedHistoricBuilding : Bool) : Bool × Bool :=
+  (withinCity && otherOldDwelling && publishedImmovableRelic,
+    withinCity && otherOldDwelling && publishedHistoricBuilding)
+
+theorem separatePublishedStatuses :
+    otherDwellingProtections true true true true = (true, true) := rfl
+
+example : otherDwellingProtections true true true false = (true, false) := rfl
+example : otherDwellingProtections true true false true = (false, true) := rfl
+example : otherDwellingProtections false true true true = (false, false) := rfl
+
+end LocalLaw.«广东省».«梅州市».«梅州市客家围龙屋保护条例».Extra33

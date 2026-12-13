@@ -22,3 +22,48 @@ example : permitsPartialChange true false = true := by decide
 example : permitsPartialChange false false = false := by decide
 
 end LocalLaw.«湖南省».«怀化市».«怀化市人民代表大会及其常务委员会立法条例»
+
+
+/- 《怀化市人民代表大会及其常务委员会立法条例》
+怀化市人民代表大会 · 索引公布日 2018-04-18，施行日 2018-04-18
+https://flk.npc.gov.cn/detail?id=2c90e5b964fa7f8c0165188ad14a0073
+-/
+
+namespace LocalLaw.«湖南省».«怀化市».«怀化市人民代表大会及其常务委员会立法条例».Extra20
+
+/- 原文
+第二十条　常务委员会会议审议地方性法规案，主要审议地方性法规草案是否与宪法、法律、行政法规和省本级地方性法规相抵触，是否符合本市实际。
+-/
+
+/- 常委会会议主要审议事项。审议草案是否与宪法、法律、行政法规和省本级地方性法规相抵触，以及是否符合本市实际 -/
+structure DraftReview where
+  conflictsWithConstitution : Bool
+  conflictsWithNationalLaw : Bool
+  conflictsWithAdministrativeRegulation : Bool
+  conflictsWithProvinceLevelLocalRegulation : Bool
+  fitsCityCircumstances : Bool
+
+def favorableFindingsOnPrincipalQuestions (draft : DraftReview) : Prop :=
+  draft.conflictsWithConstitution = false ∧
+  draft.conflictsWithNationalLaw = false ∧
+  draft.conflictsWithAdministrativeRegulation = false ∧
+  draft.conflictsWithProvinceLevelLocalRegulation = false ∧
+  draft.fitsCityCircumstances = true
+
+theorem provincialConflictPreventsFavorableFindings {draft : DraftReview}
+    (conflict : draft.conflictsWithProvinceLevelLocalRegulation = true) :
+    ¬ favorableFindingsOnPrincipalQuestions draft := by
+  intro h
+  have impossible : true = false := conflict.symm.trans h.2.2.2.1
+  contradiction
+
+example : favorableFindingsOnPrincipalQuestions ⟨false, false, false, false, true⟩ := by
+  unfold favorableFindingsOnPrincipalQuestions
+  decide
+example : ¬ favorableFindingsOnPrincipalQuestions ⟨false, false, false, true, true⟩ :=
+  provincialConflictPreventsFavorableFindings rfl
+example : ¬ favorableFindingsOnPrincipalQuestions ⟨false, false, false, false, false⟩ := by
+  unfold favorableFindingsOnPrincipalQuestions
+  decide
+
+end LocalLaw.«湖南省».«怀化市».«怀化市人民代表大会及其常务委员会立法条例».Extra20

@@ -201,3 +201,66 @@ example : applyExistingPenalty true true = true := by decide
 example : applyExistingPenalty true false = false := by decide
 
 end LocalLaw.«广东省».«清远市».«清远市文明行为促进条例»
+
+
+/- 《清远市文明行为促进条例》
+清远市人民代表大会常务委员会 · 索引公布日 2020-10-19，施行日 2020-11-01
+https://flk.npc.gov.cn/detail?id=ff80808175265dd40175f4153a451afa
+-/
+
+namespace LocalLaw.«广东省».«清远市».«清远市文明行为促进条例».Extra28
+
+/- 原文
+第二十八条　个人无偿献血，自愿捐献造血干细胞、人体组织或者器官、遗体的，本人及其亲属按照法律法规的规定享受优待或者礼遇。
+-/
+
+/- 捐献者本人及其亲属依法享受优待或者礼遇。个人无偿献血，或者自愿捐献造血干细胞、人体组织、器官或遗体的，其本人及亲属按法律法规的规定享受优待或者礼遇。具体待遇及适用条件由外部法律法规确定。 -/
+inductive Donation
+  | blood (unpaid : Bool)
+  | hematopoieticStemCells (voluntary : Bool)
+  | humanTissue (voluntary : Bool)
+  | organ (voluntary : Bool)
+  | body (voluntary : Bool)
+
+inductive Applicant
+  | donor
+  | relative
+  | other
+
+inductive Benefit
+  | preferentialTreatment
+  | courtesy
+
+def qualifyingDonation : Donation → Bool
+  | .blood unpaid => unpaid
+  | .hematopoieticStemCells voluntary => voluntary
+  | .humanTissue voluntary => voluntary
+  | .organ voluntary => voluntary
+  | .body voluntary => voluntary
+
+def eligibleUnderArticle28 (providedByLaw : Applicant → Benefit → Bool)
+    (donation : Donation) (applicant : Applicant) (benefit : Benefit) : Bool :=
+  qualifyingDonation donation &&
+    (match applicant with
+    | .donor | .relative => providedByLaw applicant benefit
+    | .other => false)
+
+theorem relativeCourtesyAfterUnpaidBloodDonation
+    (providedByLaw : Applicant → Benefit → Bool)
+    (h : providedByLaw .relative .courtesy = true) :
+    eligibleUnderArticle28 providedByLaw (.blood true) .relative .courtesy = true := by
+  simpa [eligibleUnderArticle28, qualifyingDonation] using h
+
+example : eligibleUnderArticle28 (fun _ _ => true) (.body true)
+    .donor .preferentialTreatment = true := by decide
+
+example : eligibleUnderArticle28 (fun _ _ => true) (.blood false)
+    .relative .courtesy = false := by decide
+
+example : eligibleUnderArticle28 (fun _ _ => true) (.organ true)
+    .other .courtesy = false := by decide
+
+example : eligibleUnderArticle28 (fun _ _ => false) (.humanTissue true)
+    .donor .preferentialTreatment = false := by decide
+
+end LocalLaw.«广东省».«清远市».«清远市文明行为促进条例».Extra28

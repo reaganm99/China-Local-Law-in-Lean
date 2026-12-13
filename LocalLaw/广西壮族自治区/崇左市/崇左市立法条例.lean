@@ -30,3 +30,28 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«崇左市».«草案征求意见»
+
+
+/- 《崇左市立法条例》
+崇左市人民代表大会 · 索引公布日 2025-08-08，施行日 2025-08-08
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198cb05449d3c00
+-/
+
+namespace LocalLaw.«广西壮族自治区».«崇左市».«崇左市立法条例».Extra58
+
+/- 原文
+第五十八条　在市人民代表大会常务委员会公报上刊登的地方性法规文本为标准文本。
+-/
+
+/- 标准文本的认定。在市人大常委会公报上刊登的地方性法规文本为标准文本。 -/
+def article58IsStandard (localRegulationText publishedInStandingCommitteeGazette : Bool) : Bool :=
+  localRegulationText && publishedInStandingCommitteeGazette
+
+theorem article58GazetteTextIsStandard :
+    article58IsStandard true true = true := rfl
+
+example : article58IsStandard true true = true := article58GazetteTextIsStandard
+example : article58IsStandard true false = false := rfl
+example : article58IsStandard false true = false := rfl
+
+end LocalLaw.«广西壮族自治区».«崇左市».«崇左市立法条例».Extra58

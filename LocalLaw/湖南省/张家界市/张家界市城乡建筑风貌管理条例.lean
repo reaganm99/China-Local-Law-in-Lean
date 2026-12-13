@@ -39,3 +39,37 @@ example : designElementEncouraged .miao "照壁" false = false := by decide
 example : designElementEncouraged .miao "其他传统装饰色彩" true = true := by decide
 
 end LocalLaw.«湖南省».«张家界市».«张家界市城乡建筑风貌管理条例»
+
+
+/- 《张家界市城乡建筑风貌管理条例》
+张家界市人民代表大会常务委员会 · 索引公布日 2026-10-23，施行日 2026-12-01
+https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ed85a3cf79ed
+-/
+
+namespace LocalLaw.«湖南省».«张家界市».«张家界市城乡建筑风貌管理条例».Extra23
+
+/- 原文
+第二十三条　城镇既有居住建筑的窗户、阳台确需设置防盗防护安全设施的，不得超出建筑外墙（外沿）或者栏板（杆）设置，并根据逃生和灭火救援需要预留或者另行设置逃生窗口，鼓励配置辅助疏散逃生设施。
+-/
+
+/- 城镇既有居住建筑窗户、阳台确需设置防盗防护安全设施时的适用范围。结合城镇、既有、居住用途、设置位置和确需设置五项条件识别本条适用对象。 -/
+inductive Article23Location where
+  | window
+  | balcony
+  | other
+  deriving DecidableEq
+
+def article23Applies (urban existing residential necessary : Bool)
+    (location : Article23Location) : Bool :=
+  urban && existing && residential && necessary &&
+    (location == .window || location == .balcony)
+
+theorem article23_applies_to_existing_urban_residential_window :
+    article23Applies true true true true .window = true := by decide
+
+example : article23Applies true true true true .balcony = true := by decide
+example : article23Applies true true true false .window = false := by decide
+example : article23Applies true false true true .balcony = false := by decide
+example : article23Applies true true true true .other = false := by decide
+
+end LocalLaw.«湖南省».«张家界市».«张家界市城乡建筑风貌管理条例».Extra23

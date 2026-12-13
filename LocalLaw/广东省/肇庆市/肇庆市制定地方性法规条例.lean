@@ -33,3 +33,40 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«肇庆市».«草案征求意见»
+
+
+/- 《肇庆市制定地方性法规条例》
+肇庆市人民代表大会 · 索引公布日 2024-06-03，施行日 2024-06-03
+https://flk.npc.gov.cn/detail?id=ff8081819014ec3f01905c810def493f
+-/
+
+namespace LocalLaw.«广东省».«肇庆市».«肇庆市制定地方性法规条例».Extra67
+
+/- 原文
+第六十七条　列入常务委员会会议议程的地方性法规解释案，由常务委员会法制工作机构在会议上作法规解释说明，由分组会议对法规解释草案进行审议。
+-/
+
+/- 列入常委会会议议程的法规解释案的说明与审议。列入会议议程后，常委会法制工作机构在会上作法规解释说明，分组会议对解释草案进行审议。 -/
+inductive ProceduralStep where
+  | explanationAtMeeting | reviewOfDraft
+
+inductive ProceduralActor where
+  | legalAffairsBody | groupMeeting
+  deriving DecidableEq
+
+def stepRequiredOf (onAgenda : Bool) (step : ProceduralStep)
+    (actor : ProceduralActor) : Bool :=
+  onAgenda && decide (actor = match step with
+    | .explanationAtMeeting => .legalAffairsBody
+    | .reviewOfDraft => .groupMeeting)
+
+theorem agenda_case_requires_both_steps :
+    stepRequiredOf true .explanationAtMeeting .legalAffairsBody = true ∧
+    stepRequiredOf true .reviewOfDraft .groupMeeting = true :=
+  ⟨rfl, rfl⟩
+
+example : stepRequiredOf true .reviewOfDraft .groupMeeting = true := rfl
+example : stepRequiredOf true .reviewOfDraft .legalAffairsBody = false := rfl
+example : stepRequiredOf false .explanationAtMeeting .legalAffairsBody = false := rfl
+
+end LocalLaw.«广东省».«肇庆市».«肇庆市制定地方性法规条例».Extra67

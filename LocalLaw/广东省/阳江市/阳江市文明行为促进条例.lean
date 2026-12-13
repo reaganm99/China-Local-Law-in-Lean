@@ -73,3 +73,42 @@ example : disputeConductComplies true false = true := by decide
 example : disputeConductComplies false false = false := by decide
 
 end LocalLaw.«广东省».«阳江市».«阳江市文明行为促进条例»
+
+
+/- 《阳江市文明行为促进条例》
+阳江市人民代表大会常务委员会 · 索引公布日 2023-02-24，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff808181869cda400186df4d51457c2e
+-/
+
+namespace LocalLaw.«广东省».«阳江市».«阳江市文明行为促进条例».Extra24
+
+/- 原文
+第二十四条　在文明用餐方面，倡导下列文明行为：
+（一）爱惜粮食，节约用餐，践行"光盘行动"，剩食打包；
+（二）推行分餐制，使用公筷公勺；
+（三）不过度饮酒，不强行劝酒，不强迫他人饮酒；
+（四）其他文明用餐行为。
+-/
+
+/- 文明用餐倡导的四类行为。倡导爱惜粮食、节约用餐、光盘行动、剩食打包、分餐、使用公筷公勺、节制饮酒、不强行劝酒、不强迫他人饮酒，以及其他文明用餐行为 -/
+inductive DiningPractice where
+  | valueFood | dineEconomically | clearPlate | packLeftovers
+  | serveSeparately | useServingChopsticks | useServingSpoons
+  | avoidExcessiveDrinking | refrainFromForcefulUrging | refrainFromCoercion
+  | other (civilized : Bool)
+
+def encouragesDiningPractice (duringDining : Bool) : DiningPractice → Bool
+  | .valueFood | .dineEconomically | .clearPlate | .packLeftovers
+  | .serveSeparately | .useServingChopsticks | .useServingSpoons
+  | .avoidExcessiveDrinking | .refrainFromForcefulUrging | .refrainFromCoercion =>
+      duringDining
+  | .other civilized => duringDining && civilized
+
+theorem packingLeftoversEncouraged :
+    encouragesDiningPractice true .packLeftovers = true := by decide
+
+example : encouragesDiningPractice true .useServingSpoons = true := by decide
+example : encouragesDiningPractice true (.other false) = false := by decide
+example : encouragesDiningPractice false .packLeftovers = false := by decide
+
+end LocalLaw.«广东省».«阳江市».«阳江市文明行为促进条例».Extra24

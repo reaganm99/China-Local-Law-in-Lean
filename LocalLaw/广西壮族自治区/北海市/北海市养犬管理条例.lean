@@ -56,3 +56,29 @@ example : dogComplaintChannel false true && dogComplaintHandling true true true 
 example : dogComplaintChannel true false && dogComplaintHandling true false true = false := rfl
 
 end LocalLaw.«广西壮族自治区».«北海市».«北海市养犬管理条例»
+
+
+/- 《北海市养犬管理条例》
+北海市人民代表大会常务委员会 · 索引公布日 2024-08-16，施行日 2024-10-01
+https://flk.npc.gov.cn/detail?id=ff8081819073506301912ae62b483a7f
+-/
+
+namespace LocalLaw.«广西壮族自治区».«北海市».«北海市养犬管理条例».Extra27
+
+/- 原文
+第二十七条　犬只死亡的，养犬人及从事犬只收容、诊疗、经营等活动的单位和个人应当按照动物防疫相关规定，对犬只尸体进行无害化处理，不得随意丢弃。
+-/
+
+/- 限犬只死亡后的随意丢弃禁令。犬只死亡后，养犬人及从事犬只收容、诊疗、经营等活动的单位和个人不得随意丢弃犬只尸体。 -/
+def violatesDiscardProhibition (dogDied keeper coveredActivity arbitraryDiscard : Bool) : Bool :=
+  dogDied && (keeper || coveredActivity) && arbitraryDiscard
+
+theorem coveredActivityTriggersDiscardProhibition (keeper : Bool) :
+    violatesDiscardProhibition true keeper true true = true := by
+  cases keeper <;> decide
+
+example : violatesDiscardProhibition true true false true = true := by decide
+example : violatesDiscardProhibition true false false true = false := by decide
+example : violatesDiscardProhibition true true true false = false := by decide
+
+end LocalLaw.«广西壮族自治区».«北海市».«北海市养犬管理条例».Extra27

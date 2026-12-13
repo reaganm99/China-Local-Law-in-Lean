@@ -2,7 +2,7 @@
 
 [返回广东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **18 件**。其中 17 件合计 **684 条**，1 件条数待核。已开始 17 件，含 651 条规则和 17 条施行日。
+候选 **18 件**。其中 17 件合计 **684 条**，1 件条数待核。已开始 17 件，含 662 条规则和 17 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -165,6 +165,41 @@ example : coordinationMeetings true 1 true true := by simp [coordinationMeetings
 example : ¬ coordinationMeetings true 1 true false := by simp [coordinationMeetings]
 example : ¬ coordinationMeetings true 0 false true := by simp [coordinationMeetings]
 example : ¬ coordinationMeetings false 1 true true := by simp [coordinationMeetings]
+```
+
+</details>
+
+> 第六条　市生态环境、发展改革、教育、科技、工业和信息化、公安、自然资源、住房城乡建设、交通运输、水务、农业农村、商务、卫生健康、应急管理、市场监管、城市管理综合执法等主管部门以及海事管理机构，在各自职责范围内做好固体废物污染防治的有关工作，加强与中山市、江门市对口部门的工作协同。
+
+[第 6 条 · 全条 · 查看 Lean 形式化](珠海市固体废物污染防治区域协同规定.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。市有关主管部门和海事管理机构在本职范围内负责相关防治，并加强与中山和江门对口部门协同 -/
+inductive CoordinatingCity where
+  | zhongshan | jiangmen | other
+  deriving DecidableEq
+
+inductive ResponsibleAgency where
+  | relevantMunicipalDepartment | maritimeAdministration | other
+  deriving DecidableEq
+
+def preventionDuty (agency : ResponsibleAgency) (withinRemit : Bool) : Bool :=
+  (agency == .relevantMunicipalDepartment || agency == .maritimeAdministration) && withinRemit
+
+def strengthenCoordination (agency : ResponsibleAgency) (withinRemit : Bool)
+    (city : CoordinatingCity) (counterpartDepartment : Bool) : Bool :=
+  preventionDuty agency withinRemit && counterpartDepartment &&
+    (city == .zhongshan || city == .jiangmen)
+
+theorem maritimeAgencyCoordinatesWithBothCities :
+    strengthenCoordination .maritimeAdministration true .zhongshan true = true ∧
+    strengthenCoordination .maritimeAdministration true .jiangmen true = true := ⟨rfl, rfl⟩
+
+example : preventionDuty .relevantMunicipalDepartment true = true := rfl
+example : strengthenCoordination .maritimeAdministration false .jiangmen true = false := rfl
 ```
 
 </details>
@@ -470,9 +505,210 @@ example : investigationDocuments true false true = false := rfl
 
 </details>
 
+> 第十二条　律师在刑事案件犯罪嫌疑人被侦查机关讯问后或者采取强制措施之日起，可以接受犯罪嫌疑人的聘请，为其提供法律咨询，代理申诉、控告，为被逮捕的犯罪嫌疑人申请取保候审。
+
+[第 12 条 · 全条 · 查看 Lean 形式化](珠海市律师执业保障条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。刑事案件中，嫌疑人经讯问后或自采取强制措施之日起可聘请律师，服务包括法律咨询、代理申诉控告及为已被逮捕的嫌疑人申保 -/
+inductive CriminalLegalService where
+  | consultation | complaintRepresentation | accusationRepresentation | bailApplication
+  deriving DecidableEq
+
+def criminalRetainerAllowed (criminalCase alreadyInterrogated
+    coerciveMeasureInEffectByDate : Bool) : Bool :=
+  criminalCase && (alreadyInterrogated || coerciveMeasureInEffectByDate)
+
+def serviceUnderArticle12 (criminalCase alreadyInterrogated
+    coerciveMeasureInEffectByDate suspectArrested : Bool) (service : CriminalLegalService) :
+    Bool :=
+  criminalRetainerAllowed criminalCase alreadyInterrogated coerciveMeasureInEffectByDate &&
+    (service != .bailApplication || suspectArrested)
+
+theorem bailApplicationRequiresArrest (criminal interrogated coercive : Bool) :
+    serviceUnderArticle12 criminal interrogated coercive false .bailApplication = false := by
+  simp [serviceUnderArticle12]
+
+example : serviceUnderArticle12 true false true true .bailApplication = true := rfl
+example : serviceUnderArticle12 true false false false .consultation = false := rfl
+```
+
+</details>
+
+> 第十三条　对侦查阶段已办理委托手续的案件，受委托律师可以向犯罪嫌疑人提供法律咨询，包括解释、说明刑事诉讼法律及刑事法律的有关规定；附带民事诉讼的，解释、说明民事诉讼法律及民事法律的有关规定。
+
+[第 13 条 · 全条 · 查看 Lean 形式化](珠海市律师执业保障条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。侦查阶段已经办理委托手续时律师可提供法律咨询，说明刑事诉讼法和刑事法律，附带民事诉讼时还可说明民事诉讼法和民事法律 -/
+inductive ConsultationSubject where
+  | criminalProcedure | criminalLaw | civilProcedure | civilLaw
+  deriving DecidableEq
+
+def consultationUnderArticle13 (investigation engaged ancillaryCivilAction : Bool)
+    (subject : ConsultationSubject) : Bool :=
+  investigation && engaged && (match subject with
+    | .criminalProcedure | .criminalLaw => true
+    | .civilProcedure | .civilLaw => ancillaryCivilAction)
+
+theorem criminalConsultationAvailableWithoutCivilClaim :
+    consultationUnderArticle13 true true false .criminalLaw = true := rfl
+
+example : consultationUnderArticle13 true true true .civilProcedure = true := rfl
+example : consultationUnderArticle13 true true false .civilLaw = false := rfl
+```
+
+</details>
+
+> 第十四条　侦查阶段已办理委托手续的案件，受委托律师可以向犯罪嫌疑人了解案件情况，包括犯罪嫌疑人的基本情况，犯罪嫌疑人是否实施或者参与以及怎样实施或者参与所涉嫌的犯罪、办案程序是否合法、其人身权利是否受到侵犯等内容。
+
+[第 14 条 · 全条中的列明事项 · 查看 Lean 形式化](珠海市律师执业保障条例.lean#L118)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条中的列明事项。侦查阶段已办理委托的律师可向嫌疑人询问其基本情况、是否和如何实施或参与涉嫌犯罪、程序是否合法及人身权利是否被侵犯 -/
+inductive StatedInquiryTopic where
+  | suspectBackground | participationInAllegedCrime | mannerOfAllegedParticipation
+  | legalityOfProcedure | infringementOfPersonalRights
+
+def canAskAboutCase (investigation representationFormalitiesComplete : Bool)
+    (_topic : StatedInquiryTopic) : Bool :=
+  investigation && representationFormalitiesComplete
+
+theorem inquiryRequiresRepresentationFormalities (investigation : Bool)
+    (topic : StatedInquiryTopic) : canAskAboutCase investigation false topic = false := by
+  simp [canAskAboutCase]
+
+example : canAskAboutCase true true .legalityOfProcedure = true := rfl
+example : canAskAboutCase false true .suspectBackground = false := rfl
+```
+
+</details>
+
+> 第十六条　在侦查阶段，律师会见在押的犯罪嫌疑人，侦查机关根据案件情况和需要可以派员在场，但不得妨碍律师依法会见。在审查起诉和审判阶段，辩护律师会见在押的犯罪嫌疑人、被告人时，人民检察院、人民法院不派员在场。
+
+[第 16 条 · 全条 · 查看 Lean 形式化](珠海市律师执业保障条例.lean#L138)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。侦查机关可依案情和需要派员参加律师会见在押嫌疑人，但不得妨碍依法会见；审查起诉和审判阶段，辩护律师会见在押嫌疑人或被告人时，检察院和法院不派员在场 -/
+inductive MeetingAuthority where
+  | investigativeAgency | procuratorate | court
+  deriving DecidableEq
+
+inductive ProceedingStage where
+  | investigation | prosecutionReview | trial
+  deriving DecidableEq
+
+def investigationAttendancePermitted (authority : MeetingAuthority) (stage : ProceedingStage)
+    (detainedSuspect caseCircumstancesAndNeed obstructsLawfulMeeting : Bool) : Bool :=
+  (authority == .investigativeAgency && stage == .investigation) &&
+    detainedSuspect && caseCircumstancesAndNeed && !obstructsLawfulMeeting
+
+def attendanceBarred (authority : MeetingAuthority) (stage : ProceedingStage)
+    (defenceLawyer detainedSuspectOrDefendant : Bool) : Bool :=
+  (stage == .prosecutionReview || stage == .trial) &&
+    (authority == .procuratorate || authority == .court) &&
+    defenceLawyer && detainedSuspectOrDefendant
+
+theorem investigativeAttendanceCannotObstructMeeting :
+    investigationAttendancePermitted .investigativeAgency .investigation true true true =
+      false := rfl
+
+example : investigationAttendancePermitted .investigativeAgency .investigation true true false =
+    true := rfl
+example : attendanceBarred .court .trial true true = true := rfl
+example : attendanceBarred .procuratorate .investigation true true = false := rfl
+```
+
+</details>
+
+> 第二十三条　在法庭审理过程中，辩护律师有理由认为在侦查、审查起诉阶段公安机关、人民检察院收集的证明被告无罪或者罪轻的证据材料需要在法庭上出示的，可以申请人民法院向人民检察院调取该证据材料。
+
+[第 23 条 · 全条 · 查看 Lean 形式化](珠海市律师执业保障条例.lean#L171)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。审理过程中辩护律师有理由认为公安或检察机关在侦查或审查起诉阶段收集的无罪或罪轻证据需当庭出示时，可申请法院向检察院调取 -/
+inductive EvidenceCollector where
+  | publicSecurity | procuratorate | other
+  deriving DecidableEq
+
+inductive CollectionStage where
+  | investigation | prosecutionReview | trial
+  deriving DecidableEq
+
+inductive Article23Showing where
+  | innocence | lesserCulpability | other
+  deriving DecidableEq
+
+def mayAskCourtToObtainFromProcuratorate (duringTrial defenceLawyer
+    reasonForCourtPresentation : Bool) (collector : EvidenceCollector)
+    (stage : CollectionStage) (showing : Article23Showing) : Bool :=
+  duringTrial && defenceLawyer && reasonForCourtPresentation &&
+    (collector == .publicSecurity || collector == .procuratorate) &&
+    (stage == .investigation || stage == .prosecutionReview) &&
+    (showing == .innocence || showing == .lesserCulpability)
+
+theorem mitigatingEvidenceSupportsRequest :
+    mayAskCourtToObtainFromProcuratorate true true true .publicSecurity
+      .investigation .lesserCulpability = true := rfl
+
+example : mayAskCourtToObtainFromProcuratorate true true true .procuratorate
+    .prosecutionReview .innocence = true := rfl
+example : mayAskCourtToObtainFromProcuratorate true true false .procuratorate
+    .prosecutionReview .innocence = false := rfl
+```
+
+</details>
+
 ### [珠海市房地产登记条例](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f165a49245e5)
 
 索引公布日 2010-12-01，施行日 2011-01-01。
+
+> 第三条　珠海市人民政府（以下简称市政府）房地产登记部门是本市房地产登记机构（以下简称登记机构），负责全市的房地产权登记发证工作。
+
+[第 3 条 · 全条 · 查看 Lean 形式化](珠海市房地产登记条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。市政府房地产登记部门负责全市房地产权登记和发证 -/
+inductive RegistrationOffice where
+  | municipalRealEstateDepartment | other
+  deriving DecidableEq
+
+inductive RegistrationDuty where
+  | registerPropertyRights | issuePropertyCertificates
+
+def assignedRegistrationDuty : RegistrationOffice → RegistrationDuty → Bool
+  | .municipalRealEstateDepartment, _ => true
+  | .other, _ => false
+
+theorem registrationDepartmentHasBothDuties :
+    assignedRegistrationDuty .municipalRealEstateDepartment .registerPropertyRights = true ∧
+    assignedRegistrationDuty .municipalRealEstateDepartment .issuePropertyCertificates = true :=
+  ⟨rfl, rfl⟩
+
+example : assignedRegistrationDuty .municipalRealEstateDepartment .issuePropertyCertificates = true :=
+  rfl
+example : assignedRegistrationDuty .other .registerPropertyRights = false := rfl
+```
+
+</details>
 
 > 第四条　登记机构依法审查房地产登记申请，确认房地产权利，代表政府颁发房地产权属证书。房地产权属证书是权利人依法享有和行使房地产权利的凭证。
 > 依法登记的房地产权利受法律保护。
@@ -518,6 +754,44 @@ example : coordinatedRegistration true 5 6 = false := by decide
 
 </details>
 
+> 第七条　房地产登记按下列程序办理
+> （一）提出申请；
+> （二）受理申请；
+> （三）权属调查；
+> （四）依本条例规定公告；
+> （五）确认房地产权利；
+> （六）将核准登记事项记载于房地产登记卡；
+> （七）计收规费并颁发房地产权属证书；
+> （八）立卷归档。
+
+[第 7 条 · 第（一）至（八）项 · 查看 Lean 形式化](珠海市房地产登记条例.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第（一）至（八）项。登记依条文顺序办理，第四项的公告按条例适用 -/
+inductive RegistrationStep where
+  | apply | acceptApplication | investigateTitle | announce | confirmRights
+  | recordApprovedEntry | collectFeesAndIssueCertificate | archive
+  deriving DecidableEq
+
+def registrationSequence (noticeRequired : Bool) : List RegistrationStep :=
+  [.apply, .acceptApplication, .investigateTitle] ++
+  (if noticeRequired then [.announce] else []) ++
+  [.confirmRights, .recordApprovedEntry, .collectFeesAndIssueCertificate, .archive]
+
+theorem noticeBetweenInvestigationAndConfirmation :
+    (registrationSequence true)[2]? = some .investigateTitle ∧
+    (registrationSequence true)[3]? = some .announce ∧
+    (registrationSequence true)[4]? = some .confirmRights := by decide
+
+example : (registrationSequence false)[3]? = some .confirmRights := by decide
+example : RegistrationStep.announce ∉ registrationSequence false := by decide
+```
+
+</details>
+
 > 第九条　因下列情形之一进行房地产登记的，当事人应当共同申请：
 > （一）买卖；
 > （二）分割；
@@ -545,6 +819,40 @@ theorem mortgageRequiresJointApplication : requiresJointApplication .mortgage = 
 
 example : requiresJointApplication .sale = true := rfl
 example : requiresJointApplication .other = false := rfl
+```
+
+</details>
+
+> 第四十五条　本条例施行前依法颁发的土地使用权证书、房屋所有权证书和房地产权属证书继续有效，并可以更换。
+
+[第 45 条 · 全条 · 查看 Lean 形式化](珠海市房地产登记条例.lean#L131)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。施行前依法颁发的三类证书继续有效并可更换 -/
+inductive CertificateCategory where
+  | landUseRight | houseOwnership | realEstateTitle | other
+  deriving DecidableEq
+
+def article45Protects (category : CertificateCategory)
+    (issuedBeforeCommencement lawfullyIssued : Bool) : Bool :=
+  (category == .landUseRight || category == .houseOwnership ||
+    category == .realEstateTitle) && issuedBeforeCommencement && lawfullyIssued
+
+def article45ContinuesValidityAndPermitsReplacement
+    (category : CertificateCategory) (issuedBeforeCommencement lawfullyIssued : Bool) :
+    Prop :=
+  article45Protects category issuedBeforeCommencement lawfullyIssued = true
+
+theorem lawfulEarlierHouseCertificateStaysValidAndReplaceable :
+    article45ContinuesValidityAndPermitsReplacement .houseOwnership true true := rfl
+
+example : article45ContinuesValidityAndPermitsReplacement .landUseRight true true := rfl
+example : ¬ article45ContinuesValidityAndPermitsReplacement .realEstateTitle false true := by
+  unfold article45ContinuesValidityAndPermitsReplacement
+  decide
 ```
 
 </details>
@@ -664,6 +972,49 @@ example : verifiedMajorReportMayBeRewardedRule true false = false := by decide
 
 2020年11月27日通过，2021年1月20日广东省人大常委会批准。
 
+> 第十条　在维护公共卫生方面，应当遵守下列文明行为规范：
+> 维护公共场所干净、整洁，自行清理所产生的垃圾；
+> （二）爱护和合理使用环境卫生设施；
+> （三）文明如厕，保持公共厕所卫生；
+> （四）在公共场所咳嗽、打喷嚏时遮掩口鼻，患有呼吸道传染性疾病时，应佩戴口罩；
+> （五）传染病患者要配合相关检验、隔离治疗等措施，如实提供有关情况，并采取有效措施防止传染他人；
+> （六）在禁止吸烟的场所或区域内不吸烟、不劝烟；
+> （七）其他维护公共卫生的文明行为规范。
+
+[第 10 条 · 节选，公共场所垃圾、环境卫生设施、公共厕所及第（六）项 · 查看 Lean 形式化](珠海市文明行为条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 节选，公共场所垃圾、环境卫生设施、公共厕所及第（六）项。模型分别列明公共场所保洁、自行清理所产生垃圾、爱护和合理使用环境卫生设施、文明如厕和保持公厕卫生，以及禁烟区域内不吸烟、不劝烟 -/
+inductive PublicHygieneConduct where
+  | keepPublicPlaceClean | removeOwnWaste | careForSanitationFacilities
+  | useSanitationFacilitiesReasonably | usePublicToiletCivilly | keepPublicToiletClean
+  | smoke | urgeSmoking
+  deriving DecidableEq
+
+def requiredPublicHygieneConduct (inPublicPlace generatedWaste usesFacilities
+    usesPublicToilet : Bool) : PublicHygieneConduct → Bool
+  | .keepPublicPlaceClean => inPublicPlace
+  | .removeOwnWaste => inPublicPlace && generatedWaste
+  | .careForSanitationFacilities | .useSanitationFacilitiesReasonably => usesFacilities
+  | .usePublicToiletCivilly | .keepPublicToiletClean => usesPublicToilet
+  | .smoke | .urgeSmoking => false
+
+def prohibitedInNoSmokingArea (inNoSmokingArea : Bool) (conduct : PublicHygieneConduct) : Bool :=
+  inNoSmokingArea && (conduct == .smoke || conduct == .urgeSmoking)
+
+theorem noSmokingOrUrgingInRestrictedArea :
+    prohibitedInNoSmokingArea true .smoke = true ∧
+    prohibitedInNoSmokingArea true .urgeSmoking = true := ⟨rfl, rfl⟩
+
+example : requiredPublicHygieneConduct true true false false .removeOwnWaste = true := rfl
+example : prohibitedInNoSmokingArea false .urgeSmoking = false := rfl
+```
+
+</details>
+
 > 第二十三条 餐饮服务提供者应当率先厉行节俭，杜绝餐饮浪费，自觉遵守下列行为：
 > 餐饮经营者应当建立节俭消费提示制度，引导消费者合理点餐，不得设置最低消费，鼓励推出有利于减少餐饮浪费的新产品、新模式、新业态；
 > （二）国家机关、企业事业单位、群团组织和其他社会组织等各单位食堂应当建立健全节约用餐制度，实行用餐人员动态管理，切实做到按用餐人数采购、配餐；
@@ -685,6 +1036,27 @@ theorem minimum_spend_violates_requirement (promptSystem : Bool) :
 example : meetsDiningRequirements true false := by unfold meetsDiningRequirements; decide
 example : ¬ meetsDiningRequirements true true := by unfold meetsDiningRequirements; decide
 example : ¬ meetsDiningRequirements false false := by unfold meetsDiningRequirements; decide
+```
+
+</details>
+
+> 第三十条　本市定期评选道德模范等先进典型，学习宣传先进典型事迹。
+
+[第 30 条 · 全条 · 查看 Lean 形式化](珠海市文明行为条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。本市定期评选道德模范等先进典型，并学习、宣传先进典型事迹 -/
+def advancedRoleModelProgramme (selectsRegularly studiesDeeds publicizesDeeds : Bool) : Bool :=
+  selectsRegularly && studiesDeeds && publicizesDeeds
+
+theorem selectionAloneDoesNotSatisfyArticle30 :
+    advancedRoleModelProgramme true false false = false := rfl
+
+example : advancedRoleModelProgramme true true true = true := rfl
+example : advancedRoleModelProgramme true true false = false := rfl
 ```
 
 </details>
@@ -1163,14 +1535,14 @@ example : departureAfterPollution false false true false = false := rfl
 | [珠海市制定法规条例](原文/珠海市制定法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d60d4101921ca5b588656e) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 法律转致](条文补录1001.lean#L13) · [第 6 条 · 义务限定核对·原则要求](条文补录10001.lean#L12) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 办理程度核对](条文补录2501.lean#L13) · [第 9 条 · 条件许可行为](条文补录901.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L50) · [第 11 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 12 条 · 职责分工事项](条文补录801.lean#L11) · [第 13 条 · 义务](行为规范001.lean#L54) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 15 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 17 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 21 条 · 并列行为核对](条文补录2301.lean#L12) · [第 22 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 23 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 24 条 · 派员职责核对](条文补录2801.lean#L13) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 27 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 28 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 29 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 30 条 · 过半数](条文补录101.lean#L13) · [第 31 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 33 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 34 条 · 条件义务](条文补录401.lean#L15) · [第 35 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 36 条 · 分句条件义务](条文补录601.lean#L27) · [第 37 条 · 可选行为记录](条文补录9901.lean#L12) · [第 38 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 39 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 40 条 · 可选行为记录](条文补录9901.lean#L31) · [第 41 条 · 阶段义务](条文补录501.lean#L15) · [第 42 条 · 邀请职责核对](条文补录2801.lean#L26) · [第 43 条 · 数量下限](条文补录101.lean#L26) · [第 44 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 45 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 46 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 47 条 · 可选决策程序](条文补录3101.lean#L54) · [第 48 条 · 过半数](条文补录101.lean#L40) · [第 49 条 · 可选办理方式](条文补录3101.lean#L68) · [第 50 条 · 未通过议案重新提出](条文补录18601.lean#L26) · [第 51 条 · 期限余量](数值规则.lean#L11) · [第 52 条 · 条件义务](条文补录401.lean#L28) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 54 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 55 条 · 日数余量](条文补录001.lean#L14) · [第 56 条 · 及时办理](条文补录1201.lean#L13) · [第 57 条 · 并列行为核对](条文补录2301.lean#L26) · [第 58 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 59 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 60 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [61](珠海市制定法规条例.lean#L11) · [第 62 条 · 过半数](条文补录101.lean#L55) · [第 63 条 · 地方解释的效力层级](条文补录18601.lean#L43) · [第 64 条 · 条件义务](条文补录401.lean#L41) · [第 65 条 · 阶段义务](条文补录501.lean#L28) · [第 66 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 67 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 68 条 · 施行日](条文补录18101.lean#L14) |
 | [珠海市前山河流域协同保护规定](原文/珠海市前山河流域协同保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019429bf869218d7) | 20 | [1](珠海市前山河流域协同保护规定.lean#L11) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 义务](行为规范001.lean#L61) · [第 5 条 · 办理管理主体](条文补录2201.lean#L12) · [第 6 条 · 阶段义务](条文补录501.lean#L41) · [第 7 条 · 书面方式](条文补录1201.lean#L26) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L65) · [第 10 条 · 义务](行为规范001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L73) · [第 12 条 · 义务](行为规范001.lean#L77) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L81) · [第 15 条 · 义务](行为规范001.lean#L85) · [第 16 条 · 及时办理](条文补录1201.lean#L39) · [第 17 条 · 义务](行为规范001.lean#L89) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 19 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 20 条 · 施行日](条文补录001.lean#L28) |
 | [珠海市商品交易市场管理条例](原文/珠海市商品交易市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612857845016d6) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L96) · [第 5 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 6 条 · 职责分工事项](条文补录801.lean#L26) · [第 7 条 · 并列原则核对](条文补录1401.lean#L26) · [第 8 条 · 分句条件义务](条文补录601.lean#L40) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 10 条 · 全部条件](条文补录001.lean#L41) · [第 11 条 · 日数余量](条文补录001.lean#L59) · [第 12 条 · 日数余量](条文补录001.lean#L72) · [第 13 条 · 日数余量](条文补录001.lean#L85) · [第 14 条 · 逐项权利核对](条文补录4301.lean#L28) · [第 15 条 · 分项义务](条文补录301.lean#L14) · [第 16 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 17 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 18 条 · 分句条件禁止](条文补录601.lean#L53) · [第 19 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 20 条 · 条件义务](条文补录401.lean#L54) · [第 21 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 22 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 23 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 26 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [27](珠海市商品交易市场管理条例.lean#L11) · [第 28 条 · 禁止行为](条文补录001.lean#L98) · [第 29 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [30](珠海市商品交易市场管理条例.lean#L37) · [第 31 条 · 分句条件义务](条文补录601.lean#L66) · [第 32 条 · 禁止行为与对象同案核对](条文补录7601.lean#L44) · [第 33 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 34 条 · 罚款区间](数值规则.lean#L24) · [第 35 条 · 任一情形](条文补录001.lean#L116) · [第 36 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 38 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 39 条 · 追责前提及认定核对](条文补录13701.lean#L11) · [第 40 条 · 施行日](条文补录14201.lean#L14) |
-| [珠海市固体废物污染防治区域协同规定](原文/珠海市固体废物污染防治区域协同规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bd94ce60d3355) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L103) · [5](珠海市固体废物污染防治区域协同规定.lean#L11) · [7](珠海市固体废物污染防治区域协同规定.lean#L37) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 9 条 · 义务](行为规范001.lean#L107) · [第 10 条 · 义务](行为规范001.lean#L111) · [第 11 条 · 义务](行为规范001.lean#L115) · [第 12 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 13 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 14 条 · 义务](行为规范001.lean#L119) · [第 15 条 · 义务](行为规范001.lean#L123) · [第 16 条 · 制度建立和完善分项核对](条文补录7201.lean#L41) · [第 17 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [18](施行日期.lean#L1) |
+| [珠海市固体废物污染防治区域协同规定](原文/珠海市固体废物污染防治区域协同规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bd94ce60d3355) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L103) · [5](珠海市固体废物污染防治区域协同规定.lean#L11) · [6](珠海市固体废物污染防治区域协同规定.lean#L62) · [7](珠海市固体废物污染防治区域协同规定.lean#L37) · [第 8 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 9 条 · 义务](行为规范001.lean#L107) · [第 10 条 · 义务](行为规范001.lean#L111) · [第 11 条 · 义务](行为规范001.lean#L115) · [第 12 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 13 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 14 条 · 义务](行为规范001.lean#L119) · [第 15 条 · 义务](行为规范001.lean#L123) · [第 16 条 · 制度建立和完善分项核对](条文补录7201.lean#L41) · [第 17 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [18](施行日期.lean#L1) |
 | [珠海市地下管线管理条例](原文/珠海市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e7c6a426f9) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [2](珠海市地下管线管理条例.lean#L11) · [3](珠海市地下管线管理条例.lean#L22) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 禁止](行为规范001.lean#L130) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 8 条 · 直接负责事项](条文补录801.lean#L56) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 12 条 · 条件义务](条文补录401.lean#L67) · [第 13 条 · 分句条件义务](条文补录601.lean#L79) · [第 14 条 · 条件禁止](条文补录401.lean#L80) · [第 15 条 · 直接负责事项](条文补录801.lean#L71) · [第 16 条 · 协调关系核对](条文补录2701.lean#L12) · [第 17 条 · 工作日数余量](条文补录001.lean#L132) · [第 18 条 · 条件义务](条文补录401.lean#L93) · [第 19 条 · 并列两项任务](条文补录1101.lean#L13) · [第 20 条 · 义务](行为规范001.lean#L134) · [21](珠海市地下管线管理条例.lean#L33) · [第 22 条 · 分句条件义务](条文补录601.lean#L92) · [第 23 条 · 义务](行为规范001.lean#L138) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [25](珠海市地下管线管理条例.lean#L47) · [第 26 条 · 条件义务](条文补录401.lean#L106) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 28 条 · 义务](行为规范001.lean#L142) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 30 条 · 直接负责事项](条文补录801.lean#L86) · [第 31 条 · 直接负责事项](条文补录801.lean#L101) · [第 32 条 · 条件义务](条文补录401.lean#L119) · [33](珠海市地下管线管理条例.lean#L58) · [第 34 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 35 条 · 条件义务](条文补录401.lean#L132) · [第 36 条 · 禁止行为](条文补录001.lean#L146) · [第 37 条 · 义务](行为规范001.lean#L146) · [第 38 条 · 义务](行为规范001.lean#L150) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 40 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 41 条 · 义务](行为规范001.lean#L154) · [第 42 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 43 条 · 期限余量](数值规则.lean#L40) · [第 44 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 45 条 · 义务](行为规范001.lean#L158) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 47 条 · 罚款上限](条文补录101.lean#L69) · [第 48 条 · 罚款上限](条文补录101.lean#L80) · [第 49 条 · 罚款上限](条文补录101.lean#L91) · [第 50 条 · 任一情形](条文补录001.lean#L166) · [第 51 条 · 罚款上限](条文补录101.lean#L102) · [第 52 条 · 罚款上限](条文补录101.lean#L113) · [第 53 条 · 罚款上限](条文补录101.lean#L124) · [第 54 条 · 罚款上限](条文补录101.lean#L135) · [第 55 条 · 罚款上限](条文补录101.lean#L146) · [第 56 条 · 罚款上限](条文补录101.lean#L157) · [第 57 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 58 条 · 施行日](条文补录14201.lean#L28) |
 | [珠海市大型群众性活动安全管理条例](原文/珠海市大型群众性活动安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e314752215) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 5 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L165) · [第 7 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 8 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 9 条 · 分项义务](条文补录301.lean#L36) · [第 10 条 · 直接负责事项](条文补录801.lean#L116) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 12 条 · 列举情形之一](条文补录301.lean#L61) · [第 13 条 · 条件义务](条文补录401.lean#L145) · [第 14 条 · 清单义务适用](条文补录2001.lean#L13) · [第 15 条 · 期限余量](数值规则.lean#L53) · [第 16 条 · 任一情形](条文补录001.lean#L182) · [第 17 条 · 提前量](条文补录101.lean#L168) · [第 18 条 · 并列行为核对](条文补录2301.lean#L40) · [第 19 条 · 分项义务](条文补录301.lean#L80) · [第 20 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L12) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 22 条 · 分项义务](条文补录301.lean#L104) · [第 23 条 · 分项义务](条文补录301.lean#L123) · [第 24 条 · 义务](行为规范001.lean#L169) · [第 26 条 · 并列行为核对](条文补录2301.lean#L54) · [第 27 条 · 罚款区间](条文补录001.lean#L198) · [第 28 条 · 罚款区间](条文补录001.lean#L211) · [第 29 条 · 罚款区间](条文补录001.lean#L224) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [32](珠海市大型群众性活动安全管理条例.lean#L11) · [第 33 条 · 施行日](条文补录14201.lean#L42) |
 | [珠海市妇女权益保障条例](原文/珠海市妇女权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e8f9b80017e9547436f329b) | 32 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 5 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 7 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 9 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [10](珠海市妇女权益保障条例.lean#L11) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 13 条 · 正向行为及其限定核对](条文补录14803.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L12) · [第 15 条 · 禁止](行为规范001.lean#L16) · [第 16 条 · 制度运行与推行核对](条文补录14802.lean#L11) · [第 17 条 · 禁止](行为规范001.lean#L20) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 20 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 21 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 22 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [23](珠海市妇女权益保障条例.lean#L32) · [第 24 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 25 条 · 相邻行为分别核对权利与义务](条文补录17701.lean#L30) · [第 26 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 27 条 · 前件合读与禁止行为](条文补录15301.lean#L137) · [第 28 条 · 明示必要前提与行为顺序](条文补录23301.lean#L8) · [第 29 条 · 前件合读与选择办理](条文补录15301.lean#L155) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 31 条 · 明示承办与办理环节](条文补录14801.lean#L10) · [第 32 条 · 施行日](条文补录14201.lean#L56) |
-| [珠海市律师执业保障条例](原文/珠海市律师执业保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e30c1f220c) | 32 | [第 1 条 · 制定目的与本地前提核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 5 条 · 义务](行为规范001.lean#L176) · [6](珠海市律师执业保障条例.lean#L11) · [第 7 条 · 可选议事与提交程序](条文补录3101.lean#L96) · [第 8 条 · 可选行为及其限定核对](条文补录7601.lean#L60) · [第 9 条 · 办理程度核对](条文补录2501.lean#L39) · [10](珠海市律师执业保障条例.lean#L25) · [11](珠海市律师执业保障条例.lean#L43) · [第 15 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 17 条 · 为字限定与同案行为核对](条文补录8101.lean#L11) · [第 18 条 · 期限余量](数值规则.lean#L67) · [第 19 条 · 条件义务](条文补录401.lean#L158) · [第 20 条 · 并列行为核对](条文补录2301.lean#L68) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 24 条 · 阶段义务](条文补录501.lean#L54) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 26 条 · 前件和对应事项之同时办理](条文补录19501.lean#L8) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 28 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 29 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 30 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 32 条 · 施行日](条文补录14402.lean#L14) |
-| [珠海市房地产登记条例](原文/珠海市房地产登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f165a49245e5) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L144) · [4](珠海市房地产登记条例.lean#L11) · [5](珠海市房地产登记条例.lean#L26) · [第 6 条 · 登记备案要求](条文补录2401.lean#L11) · [第 8 条 · 阶段义务](条文补录501.lean#L67) · [9](珠海市房地产登记条例.lean#L41) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L171) · [第 12 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 13 条 · 阶段义务](条文补录501.lean#L80) · [第 14 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 15 条 · 日数余量](条文补录001.lean#L237) · [第 16 条 · 日数余量](条文补录001.lean#L250) · [第 17 条 · 列举情形之一](条文补录301.lean#L162) · [第 18 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 19 条 · 条件义务](条文补录401.lean#L184) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 21 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 22 条 · 分项义务](条文补录301.lean#L183) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 25 条 · 日数余量](条文补录001.lean#L264) · [第 26 条 · 日数余量](条文补录001.lean#L277) · [第 27 条 · 任一情形](条文补录001.lean#L291) · [第 28 条 · 分项义务](条文补录301.lean#L205) · [第 29 条 · 日数余量](条文补录001.lean#L313) · [第 30 条 · 任一情形](条文补录001.lean#L326) · [第 31 条 · 分项义务](条文补录301.lean#L225) · [第 32 条 · 期限余量](数值规则.lean#L80) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 34 条 · 日数余量](条文补录001.lean#L344) · [第 35 条 · 日数余量](条文补录001.lean#L357) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 37 条 · 日数余量](条文补录001.lean#L370) · [第 38 条 · 罚款区间](条文补录001.lean#L383) · [第 39 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 40 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 41 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 42 条 · 追责前提及认定核对](条文补录14401.lean#L11) · [第 43 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 46 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 47 条 · 施行日](条文补录14402.lean#L28) |
+| [珠海市律师执业保障条例](原文/珠海市律师执业保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e30c1f220c) | 32 | [第 1 条 · 制定目的与本地前提核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 5 条 · 义务](行为规范001.lean#L176) · [6](珠海市律师执业保障条例.lean#L11) · [第 7 条 · 可选议事与提交程序](条文补录3101.lean#L96) · [第 8 条 · 可选行为及其限定核对](条文补录7601.lean#L60) · [第 9 条 · 办理程度核对](条文补录2501.lean#L39) · [10](珠海市律师执业保障条例.lean#L25) · [11](珠海市律师执业保障条例.lean#L43) · [12](珠海市律师执业保障条例.lean#L71) · [13](珠海市律师执业保障条例.lean#L97) · [14](珠海市律师执业保障条例.lean#L118) · [第 15 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [16](珠海市律师执业保障条例.lean#L138) · [第 17 条 · 为字限定与同案行为核对](条文补录8101.lean#L11) · [第 18 条 · 期限余量](数值规则.lean#L67) · [第 19 条 · 条件义务](条文补录401.lean#L158) · [第 20 条 · 并列行为核对](条文补录2301.lean#L68) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L68) · [23](珠海市律师执业保障条例.lean#L171) · [第 24 条 · 阶段义务](条文补录501.lean#L54) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 26 条 · 前件和对应事项之同时办理](条文补录19501.lean#L8) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 28 条 · 完整引文语境下的选择办理](条文补录17801.lean#L11) · [第 29 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 30 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 32 条 · 施行日](条文补录14402.lean#L14) |
+| [珠海市房地产登记条例](原文/珠海市房地产登记条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f165a49245e5) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L144) · [3](珠海市房地产登记条例.lean#L75) · [4](珠海市房地产登记条例.lean#L11) · [5](珠海市房地产登记条例.lean#L26) · [第 6 条 · 登记备案要求](条文补录2401.lean#L11) · [7](珠海市房地产登记条例.lean#L100) · [第 8 条 · 阶段义务](条文补录501.lean#L67) · [9](珠海市房地产登记条例.lean#L41) · [第 10 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L171) · [第 12 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 13 条 · 阶段义务](条文补录501.lean#L80) · [第 14 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L11) · [第 15 条 · 日数余量](条文补录001.lean#L237) · [第 16 条 · 日数余量](条文补录001.lean#L250) · [第 17 条 · 列举情形之一](条文补录301.lean#L162) · [第 18 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 19 条 · 条件义务](条文补录401.lean#L184) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 21 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 22 条 · 分项义务](条文补录301.lean#L183) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 25 条 · 日数余量](条文补录001.lean#L264) · [第 26 条 · 日数余量](条文补录001.lean#L277) · [第 27 条 · 任一情形](条文补录001.lean#L291) · [第 28 条 · 分项义务](条文补录301.lean#L205) · [第 29 条 · 日数余量](条文补录001.lean#L313) · [第 30 条 · 任一情形](条文补录001.lean#L326) · [第 31 条 · 分项义务](条文补录301.lean#L225) · [第 32 条 · 期限余量](数值规则.lean#L80) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 34 条 · 日数余量](条文补录001.lean#L344) · [第 35 条 · 日数余量](条文补录001.lean#L357) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 37 条 · 日数余量](条文补录001.lean#L370) · [第 38 条 · 罚款区间](条文补录001.lean#L383) · [第 39 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 40 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 41 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 42 条 · 追责前提及认定核对](条文补录14401.lean#L11) · [第 43 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L131) · [45](珠海市房地产登记条例.lean#L131) · [第 46 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 47 条 · 施行日](条文补录14402.lean#L28) |
 | [珠海市政府非税收入管理条例](原文/珠海市政府非税收入管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e311932211) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [3](珠海市政府非税收入管理条例.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L183) · [第 5 条 · 分项义务](条文补录301.lean#L244) · [第 6 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 7 条 · 条件义务](条文补录401.lean#L197) · [第 8 条 · 义务与禁止](条文补录601.lean#L144) · [9](珠海市政府非税收入管理条例.lean#L36) · [第 10 条 · 义务](行为规范001.lean#L187) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 12 条 · 分句条件义务](条文补录601.lean#L157) · [第 13 条 · 分项义务](条文补录301.lean#L267) · [第 14 条 · 义务](行为规范001.lean#L191) · [第 15 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 16 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L38) · [18](珠海市政府非税收入管理条例.lean#L47) · [第 19 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 20 条 · 义务](行为规范001.lean#L195) · [21](珠海市政府非税收入管理条例.lean#L61) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 23 条 · 义务](行为规范001.lean#L199) · [第 24 条 · 加强工作](条文补录1701.lean#L25) · [第 25 条 · 职责分工事项](条文补录801.lean#L131) · [第 26 条 · 义务](行为规范001.lean#L203) · [第 27 条 · 义务](行为规范001.lean#L207) · [28](珠海市政府非税收入管理条例.lean#L72) · [第 29 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 30 条 · 罚款区间](数值规则.lean#L93) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 32 条 · 施行日](条文补录14201.lean#L70) |
-| [珠海市文明行为条例](原文/珠海市文明行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e757ac01780021310919d4) | 46 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L286) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 分项义务](条文补录301.lean#L303) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 9 条 · 分项义务](条文补录301.lean#L325) · [第 11 条 · 分项义务](条文补录301.lean#L346) · [第 12 条 · 分项义务](条文补录301.lean#L369) · [第 13 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 14 条 · 分项义务](条文补录301.lean#L391) · [第 15 条 · 分项义务](条文补录301.lean#L410) · [第 16 条 · 明示途径核对](条文补录2701.lean#L51) · [第 17 条 · 分项义务](条文补录301.lean#L431) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 19 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 20 条 · 首项核对政策支持](条文补录17501.lean#L54) · [第 21 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 22 条 · 按项核对政策支持](条文补录9301.lean#L46) · [23](珠海市文明行为条例.lean#L16) · [第 24 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 25 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 26 条 · 制度建立和完善分项核对](条文补录7201.lean#L71) · [第 27 条 · 鼓励事项](条文补录1501.lean#L12) · [第 28 条 · 鼓励事项](条文补录1501.lean#L26) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 31 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 33 条 · 阶段义务](条文补录501.lean#L93) · [第 34 条 · 制定编制主体](条文补录2201.lean#L25) · [第 35 条 · 义务](行为规范001.lean#L214) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 37 条 · 并列三项任务](条文补录1101.lean#L26) · [第 38 条 · 社会公开](条文补录1201.lean#L52) · [第 39 条 · 周期办理](条文补录1201.lean#L65) · [第 40 条 · 并列公开核对](条文补录2301.lean#L82) · [第 41 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 44 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 46 条 · 施行日](条文补录001.lean#L400) |
+| [珠海市文明行为条例](原文/珠海市文明行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e757ac01780021310919d4) | 46 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L286) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 分项义务](条文补录301.lean#L303) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 9 条 · 分项义务](条文补录301.lean#L325) · [10](珠海市文明行为条例.lean#L43) · [第 11 条 · 分项义务](条文补录301.lean#L346) · [第 12 条 · 分项义务](条文补录301.lean#L369) · [第 13 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 14 条 · 分项义务](条文补录301.lean#L391) · [第 15 条 · 分项义务](条文补录301.lean#L410) · [第 16 条 · 明示途径核对](条文补录2701.lean#L51) · [第 17 条 · 分项义务](条文补录301.lean#L431) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 19 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 20 条 · 首项核对政策支持](条文补录17501.lean#L54) · [第 21 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 22 条 · 按项核对政策支持](条文补录9301.lean#L46) · [23](珠海市文明行为条例.lean#L16) · [第 24 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 25 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 26 条 · 制度建立和完善分项核对](条文补录7201.lean#L71) · [第 27 条 · 鼓励事项](条文补录1501.lean#L12) · [第 28 条 · 鼓励事项](条文补录1501.lean#L26) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [30](珠海市文明行为条例.lean#L79) · [第 31 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 33 条 · 阶段义务](条文补录501.lean#L93) · [第 34 条 · 制定编制主体](条文补录2201.lean#L25) · [第 35 条 · 义务](行为规范001.lean#L214) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 37 条 · 并列三项任务](条文补录1101.lean#L26) · [第 38 条 · 社会公开](条文补录1201.lean#L52) · [第 39 条 · 周期办理](条文补录1201.lean#L65) · [第 40 条 · 并列公开核对](条文补录2301.lean#L82) · [第 41 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 44 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 46 条 · 施行日](条文补录001.lean#L400) |
 | [珠海市服务业环境管理条例](原文/珠海市服务业环境管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740a96264e51aa) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 3 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 4 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 6 条 · 符合要求核对](条文补录3801.lean#L26) · [第 7 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L46) · [第 8 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 9 条 · 罚款区间](条文补录001.lean#L413) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 11 条 · 完整前件与排除分支](条文补录13201.lean#L11) · [第 12 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [13](珠海市服务业环境管理条例.lean#L11) · [第 14 条 · 罚款区间](条文补录001.lean#L427) · [第 15 条 · 罚款区间](条文补录001.lean#L441) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 17 条 · 罚款区间](条文补录001.lean#L456) · [第 18 条 · 罚款区间](条文补录001.lean#L470) · [第 19 条 · 条件许可行为](条文补录901.lean#L25) · [第 20 条 · 条件禁止](条文补录401.lean#L210) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [22](珠海市服务业环境管理条例.lean#L25) · [第 23 条 · 适用语境与禁止行为](条文补录13801.lean#L28) · [第 24 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 25 条 · 禁令中的两个并列分支](条文补录11801.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L221) · [27](珠海市服务业环境管理条例.lean#L39) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 30 条 · 期限余量](数值规则.lean#L106) · [31](珠海市服务业环境管理条例.lean#L65) · [第 32 条 · 施行日](条文补录14201.lean#L84) |
 | [珠海市档案条例](原文/珠海市档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e0b7ab1f91) | 49 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L452) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 义务](行为规范001.lean#L228) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 6 条 · 职责分工事项](条文补录801.lean#L146) · [第 7 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 8 条 · 鼓励事项](条文补录1501.lean#L40) · [第 9 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 10 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 12 条 · 义务限定核对·接收方](条文补录10001.lean#L54) · [第 13 条 · 列举前两项归类核对](条文补录6101.lean#L79) · [14](珠海市档案条例.lean#L11) · [第 15 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 19 条 · 阶段义务](条文补录501.lean#L106) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 21 条 · 并列义务](条文补录401.lean#L223) · [第 22 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 23 条 · 两类引用要求核对](条文补录5201.lean#L12) · [24](珠海市档案条例.lean#L30) · [第 25 条 · 条件授权分支核对](条文补录3701.lean#L110) · [第 26 条 · 义务](行为规范001.lean#L232) · [第 27 条 · 阶段义务](条文补录501.lean#L119) · [第 28 条 · 阶段义务](条文补录501.lean#L132) · [第 29 条 · 期限余量](数值规则.lean#L119) · [第 30 条 · 决定审批主体](条文补录2201.lean#L38) · [第 31 条 · 分句条件义务](条文补录601.lean#L183) · [第 32 条 · 条件义务](条文补录401.lean#L236) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 34 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 35 条 · 数量上限](条文补录101.lean#L180) · [第 36 条 · 义务](行为规范001.lean#L236) · [第 37 条 · 义务](行为规范001.lean#L240) · [第 38 条 · 义务](行为规范001.lean#L244) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 40 条 · 义务](行为规范001.lean#L248) · [第 41 条 · 可选办理方式](条文补录3101.lean#L110) · [第 42 条 · 阶段禁止](条文补录501.lean#L145) · [第 43 条 · 义务](行为规范001.lean#L252) · [第 44 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 45 条 · 任一情形](条文补录001.lean#L484) · [第 46 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 47 条 · 罚款区间](条文补录001.lean#L502) · [第 48 条 · 完整前件与指定办理分支](条文补录13201.lean#L28) · [第 49 条 · 施行日](条文补录14201.lean#L98) |
 | [珠海市水上交通安全管理条例](原文/珠海市水上交通安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3287a2229) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L26) · [第 3 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 4 条 · 并列两项任务](条文补录1101.lean#L39) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 6 条 · 立即办理](条文补录1201.lean#L78) · [第 7 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 8 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 9 条 · 报告报送要求](条文补录2401.lean#L24) · [第 10 条 · 适用语境与禁止行为](条文补录14804.lean#L11) · [第 11 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 12 条 · 可选行为记录](条文补录9901.lean#L50) · [13](珠海市水上交通安全管理条例.lean#L11) · [14](珠海市水上交通安全管理条例.lean#L26) · [第 15 条 · 指定主体实际经办的核对](条文补录14403.lean#L10) · [第 16 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 17 条 · 周期办理](条文补录1201.lean#L91) · [第 18 条 · 义务](行为规范001.lean#L259) · [第 19 条 · 组织职责核对](条文补录2801.lean#L65) · [第 20 条 · 分项义务](条文补录301.lean#L468) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 22 条 · 义务](行为规范001.lean#L263) · [第 23 条 · 及时办理](条文补录1201.lean#L104) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 26 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L63) · [28](珠海市水上交通安全管理条例.lean#L39) · [29](珠海市水上交通安全管理条例.lean#L52) · [第 30 条 · 登记备案要求](条文补录2401.lean#L37) · [第 31 条 · 义务](行为规范001.lean#L267) · [第 32 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 33 条 · 并列行为核对](条文补录2301.lean#L96) · [第 34 条 · 阶段义务](条文补录501.lean#L158) · [第 35 条 · 分句条件义务](条文补录601.lean#L209) · [第 36 条 · 列举情形之一](条文补录301.lean#L487) · [第 37 条 · 列举情形之一](条文补录301.lean#L505) · [第 38 条 · 义务限定核对·时机与频次](条文补录10001.lean#L75) · [第 39 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 41 条 · 义务](行为规范001.lean#L271) · [第 42 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 43 条 · 任一情形](条文补录001.lean#L518) · [第 44 条 · 罚款区间](条文补录001.lean#L535) · [第 45 条 · 责令事项核对](条文补录2601.lean#L12) · [第 46 条 · 罚款区间](数值规则.lean#L137) · [第 47 条 · 罚款区间](条文补录001.lean#L548) · [第 48 条 · 罚款区间](条文补录001.lean#L561) · [第 49 条 · 任一情形](条文补录001.lean#L574) · [第 50 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 51 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 52 条 · 施行日](条文补录14402.lean#L42) |

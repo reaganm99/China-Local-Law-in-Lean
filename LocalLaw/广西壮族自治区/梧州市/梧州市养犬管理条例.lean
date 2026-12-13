@@ -157,3 +157,36 @@ example : unclaimedDogDisposition true true 5 = .claimPeriod := by decide
 example : unclaimedDogDisposition false true 6 ≠ .abandoned := by decide
 
 end LocalLaw.«广西壮族自治区».«梧州市».«梧州市养犬管理条例»
+
+
+/- 《梧州市养犬管理条例》
+梧州市人民代表大会常务委员会 · 索引公布日 2022-10-08，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181842c261c018552db11336710
+-/
+
+namespace LocalLaw.«广西壮族自治区».«梧州市».«梧州市养犬管理条例».Extra27
+
+/- 原文
+第二十七条　对疑似患有狂犬病症状的犬只，养犬人、动物诊疗机构或者犬只收容场所应当采取隔离等控制措施，并立即向农业农村主管部门报告，农业农村主管部门应当按照规定立即进行处置，指导监督对确认患有狂犬病的犬只依法采取捕杀、无害化处理等措施。
+犬只因病死亡或者死因不明的，养犬人、动物诊疗机构或者犬只收容场所应当按照动物防疫相关规定做好无害化处理。
+-/
+
+/- 第一款的报告义务。在第一款所列疑似情形已由外部认定时，核对养犬人、动物诊疗机构或犬只收容场所向农业农村主管部门立即报告的义务。仅涉及报告，其他处置及第二款另核。 -/
+inductive LocalReporter where
+  | dogKeeper | animalClinic | dogShelter | other
+  deriving DecidableEq
+
+def immediateReportRequired (suspected : Bool) (who : LocalReporter) : Bool :=
+  suspected && decide (who ∈ [LocalReporter.dogKeeper, .animalClinic, .dogShelter])
+
+def reportingBranchMet (suspected : Bool) (who : LocalReporter)
+    (toAgricultureDept immediate : Bool) : Bool :=
+  immediateReportRequired suspected who && toAgricultureDept && immediate
+
+theorem reportRequiresSpecifiedRecipient (who : LocalReporter) (immediate : Bool) :
+    reportingBranchMet true who false immediate = false := by simp [reportingBranchMet]
+example : reportingBranchMet true .dogShelter true true = true := by decide
+example : reportingBranchMet true .dogKeeper true false = false := by decide
+example : immediateReportRequired false .animalClinic = false := by decide
+
+end LocalLaw.«广西壮族自治区».«梧州市».«梧州市养犬管理条例».Extra27

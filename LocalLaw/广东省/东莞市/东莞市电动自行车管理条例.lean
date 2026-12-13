@@ -42,3 +42,33 @@ example : oralWarningWithFineWaiverAvailable true true true = true := by decide
 example : oralWarningWithFineWaiverAvailable true false true = false := by decide
 
 end LocalLaw.«广东省».«东莞市».«东莞市电动自行车管理条例»
+
+
+/- 《东莞市电动自行车管理条例》
+东莞市人民代表大会常务委员会 · 索引公布日 2021-12-09，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e948bed422b30
+-/
+
+namespace LocalLaw.«广东省».«东莞市».«东莞市电动自行车管理条例».Extra50
+
+/- 原文
+第五十条　按照规定设立的园区管理委员会比照镇人民政府（街道办事处）职责负责辖区范围内电动自行车管理活动。
+-/
+
+/- 园区管理委员会职责。按规定设立的园区管理委员会，比照镇人民政府或街道办事处职责，管理本辖区内的电动自行车活动 -/
+def parkCommitteeManagesByTownOrSubdistrictDuties
+    (lawfullyEstablished withinJurisdiction isElectricBicycleActivity : Bool) : Bool :=
+  lawfullyEstablished && withinJurisdiction && isElectricBicycleActivity
+
+theorem parkCommitteeResponsibilityRequiresJurisdiction
+    (lawfullyEstablished withinJurisdiction isElectricBicycleActivity : Bool)
+    (h : parkCommitteeManagesByTownOrSubdistrictDuties
+      lawfullyEstablished withinJurisdiction isElectricBicycleActivity = true) :
+    withinJurisdiction = true :=
+  (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp h).1).2
+
+example : parkCommitteeManagesByTownOrSubdistrictDuties true true true = true := by decide
+example : parkCommitteeManagesByTownOrSubdistrictDuties true false true = false := by decide
+example : parkCommitteeManagesByTownOrSubdistrictDuties false true true = false := by decide
+
+end LocalLaw.«广东省».«东莞市».«东莞市电动自行车管理条例».Extra50

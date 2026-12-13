@@ -32,3 +32,29 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«北海市».«草案征求意见»
+
+
+/- 《北海市立法条例》
+北海市人民代表大会 · 索引公布日 2025-10-01，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a2516bcde73ce
+-/
+
+namespace LocalLaw.«广西壮族自治区».«北海市».«北海市立法条例».Extra68
+
+/- 原文
+第六十八条　在市人民代表大会常务委员会公报上刊登的地方性法规文本为标准文本。
+-/
+
+/- 地方性法规标准文本。登载于市人民代表大会常务委员会公报的地方性法规文本具有标准文本地位。 -/
+def standardTextUnderArticle68 (localRegulation publishedInMunicipalStandingCommitteeGazette : Bool)
+    : Bool :=
+  localRegulation && publishedInMunicipalStandingCommitteeGazette
+
+theorem localRegulationTextRequired (publishedInGazette : Bool) :
+    standardTextUnderArticle68 false publishedInGazette = false := by
+  cases publishedInGazette <;> decide
+
+example : standardTextUnderArticle68 true true = true := by decide
+example : standardTextUnderArticle68 true false = false := by decide
+
+end LocalLaw.«广西壮族自治区».«北海市».«北海市立法条例».Extra68

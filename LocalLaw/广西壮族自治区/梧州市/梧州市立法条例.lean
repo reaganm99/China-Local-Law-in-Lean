@@ -30,3 +30,30 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«梧州市».«草案征求意见»
+
+
+/- 《梧州市立法条例》
+梧州市人民代表大会 · 索引公布日 2026-06-05，施行日 2026-09-01
+https://flk.npc.gov.cn/detail?id=ff8081819e48b3aa019efe42632f5f35
+-/
+
+namespace LocalLaw.«广西壮族自治区».«梧州市».«梧州市立法条例».Extra64
+
+/- 原文
+第六十四条　在常务委员会公报上刊登的地方性法规文本为标准文本。
+-/
+
+/- 常务委员会公报刊登的地方性法规文本。地方性法规文本在常务委员会公报刊登时，适用本条的标准文本认定。 -/
+def standardTextUnderArticle64 (localRegulationText inStandingCommitteeGazette : Bool) : Bool :=
+  localRegulationText && inStandingCommitteeGazette
+
+theorem standardTextUnderArticle64_iff (localRegulationText inStandingCommitteeGazette : Bool) :
+    standardTextUnderArticle64 localRegulationText inStandingCommitteeGazette = true ↔
+      localRegulationText = true ∧ inStandingCommitteeGazette = true := by
+  cases localRegulationText <;> cases inStandingCommitteeGazette <;> decide
+
+example : standardTextUnderArticle64 true true = true := by decide
+example : standardTextUnderArticle64 true false = false := by decide
+example : standardTextUnderArticle64 false true = false := by decide
+
+end LocalLaw.«广西壮族自治区».«梧州市».«梧州市立法条例».Extra64

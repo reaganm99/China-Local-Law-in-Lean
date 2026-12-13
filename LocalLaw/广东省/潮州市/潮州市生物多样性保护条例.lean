@@ -73,3 +73,59 @@ example : planningRequiresPublicationCheck true false true true = true := rfl
 example : planningRequiresPublicationCheck true true false false = false := rfl
 
 end LocalLaw.«广东省».«潮州市».«潮州市生物多样性保护条例»
+
+
+/- 《潮州市生物多样性保护条例》
+潮州市人民代表大会常务委员会 · 索引公布日 2024-08-12，施行日 2024-09-01
+https://flk.npc.gov.cn/detail?id=ff80818191d6169401921cf511473b45
+-/
+
+namespace LocalLaw.«广东省».«潮州市».«潮州市生物多样性保护条例».Extra25
+
+/- 原文
+第二十五条　市、县（区）人民政府鼓励和支持公民、法人和其他组织对重要的原产或者特有的具有重大价值潜力的野生生物遗传资源、农业遗传资源和相关传统知识进行开发研究和可持续利用。
+-/
+
+/- 市、县（区）人民政府的鼓励和支持对象。对象为公民、法人或其他组织，活动为条文所列重要资源及相关传统知识的开发研究和可持续利用 -/
+inductive ActivityActor where
+  | citizen | legalPerson | otherOrganization
+deriving DecidableEq
+
+def encouragesAndSupports (isCityOrCountyDistrictGov listedActivity : Bool)
+    (actor : ActivityActor) : Bool :=
+  isCityOrCountyDistrictGov && listedActivity &&
+    (actor == .citizen || actor == .legalPerson || actor == .otherOrganization)
+
+theorem listedRecipientsQualify (actor : ActivityActor) :
+    encouragesAndSupports true true actor = true := by
+  cases actor <;> decide
+
+example : encouragesAndSupports true true .otherOrganization = true := by decide
+example : encouragesAndSupports true false .citizen = false := by decide
+example : encouragesAndSupports false true .legalPerson = false := by decide
+
+/- 原文
+第二十八条　市、县（区）人民政府建立健全本行政区域内生物遗传资源以及相关传统知识获取与惠益分享制度，促进特有经济作物、农作物、林木、花卉、畜、禽、鱼等乡土优良品种及其种质资源开发和可持续利用。
+任何单位和个人在获取本行政区域内生物遗传资源以及相关传统知识时，应当遵守法律法规，并事先征得相关单位和生物遗传资源以及相关传统知识持有人同意，鼓励签署惠益分享协议，确保生物遗传资源以及相关传统知识持有人和合作开发方之间能够公平公正地分享利益。
+-/
+
+/- 行政区域内的获取与惠益分享制度及第二款的法定要求。市、县（区）人民政府应建立健全制度。单位和个人获取相关资源或知识须遵守法律法规并事先取得相关单位及持有人同意，惠益分享协议属于鼓励事项 -/
+def mustEstablishAccessAndBenefitSharingSystem
+    (isCityOrCountyDistrictGov inItsAdministrativeArea : Bool) : Bool :=
+  isCityOrCountyDistrictGov && inItsAdministrativeArea
+
+def meetsArticle28AccessRequirements
+    (compliesWithLaw relatedUnitsConsentInAdvance holdersConsentInAdvance : Bool) : Bool :=
+  compliesWithLaw && relatedUnitsConsentInAdvance && holdersConsentInAdvance
+
+theorem accessRequiresAllThree (law units holders : Bool) :
+    meetsArticle28AccessRequirements law units holders = true ↔
+      law = true ∧ units = true ∧ holders = true := by
+  cases law <;> cases units <;> cases holders <;> decide
+
+example : mustEstablishAccessAndBenefitSharingSystem true true = true := by decide
+example : mustEstablishAccessAndBenefitSharingSystem true false = false := by decide
+example : meetsArticle28AccessRequirements true true true = true := by decide
+example : meetsArticle28AccessRequirements true true false = false := by decide
+
+end LocalLaw.«广东省».«潮州市».«潮州市生物多样性保护条例».Extra25

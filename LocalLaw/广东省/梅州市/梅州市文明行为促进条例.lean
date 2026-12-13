@@ -89,3 +89,40 @@ example : agriculturalWasteDisposal true false true = true := by decide
 example : agriculturalWasteDisposal true false false = false := by decide
 
 end LocalLaw.«广东省».«梅州市».«梅州市文明行为促进条例»
+
+
+/- 《梅州市文明行为促进条例》
+梅州市人民代表大会常务委员会 · 索引公布日 2022-10-13，施行日 2022-11-01
+https://flk.npc.gov.cn/detail?id=ff808181842c283a01843655b7f92ab3
+-/
+
+namespace LocalLaw.«广东省».«梅州市».«梅州市文明行为促进条例».Extra25
+
+/- 原文
+第二十五条　在传承红色基因方面，倡导下列行为：
+（一）宣传、弘扬英雄烈士的事迹和精神，讲好苏区故事；
+（二）参加红色教育、红色宣传和红色旅游；
+（三）主动向有关部门提供、捐献红色文史资料或者红色文物；
+（四）其他红色基因传承行为。
+-/
+
+/- 红色基因传承行为倡导。将三项列举行为及符合红色基因传承性质的其他行为纳入倡导范围。 -/
+inductive HeritageConduct where
+  | promoteMartyrsAndTellSovietAreaStories
+  | participateInRedEducationPublicityOrTourism
+  | offerOrDonateRedHistoricalMaterialsOrRelics
+  | other (transmitsRedHeritage : Bool)
+
+def heritageEncouraged : HeritageConduct → Bool
+  | .promoteMartyrsAndTellSovietAreaStories
+  | .participateInRedEducationPublicityOrTourism
+  | .offerOrDonateRedHistoricalMaterialsOrRelics => true
+  | .other transmitsRedHeritage => transmitsRedHeritage
+
+theorem redMaterialsEncouraged :
+    heritageEncouraged .offerOrDonateRedHistoricalMaterialsOrRelics = true := rfl
+
+example : heritageEncouraged (.other true) = true := rfl
+example : heritageEncouraged (.other false) = false := rfl
+
+end LocalLaw.«广东省».«梅州市».«梅州市文明行为促进条例».Extra25

@@ -57,3 +57,58 @@ example : ¬ parkingFineWithinRule true true false false 5000 := by
   decide
 
 end LocalLaw.«广东省».«中山市».«中山市停车场条例»
+
+
+/- 《中山市停车场条例》
+中山市人民代表大会常务委员会 · 索引公布日 2019-08-01，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff808081736bb19d01741ee8f55d6fdb
+-/
+
+namespace LocalLaw.«广东省».«中山市».«中山市停车场条例».Extra2
+
+/- 原文
+第二条　本条例适用于本市行政区域内停车场的规划、建设、管理及其相关活动，道路旅客运输车辆、道路货物运输车辆的停车场除外。
+-/
+
+/- 中山市行政区域内停车场活动。规划、建设、管理及相关活动适用条例，道路旅客运输车辆及道路货物运输车辆的停车场除外。 -/
+def parkingRulesApply (inCity coveredActivity passengerTransport freightTransport : Bool) : Bool :=
+  inCity && coveredActivity && !passengerTransport && !freightTransport
+
+theorem roadTransportParkingExcluded (passengerTransport freightTransport : Bool)
+    (exception : passengerTransport = true ∨ freightTransport = true) :
+    parkingRulesApply true true passengerTransport freightTransport = false := by
+  rcases exception with h | h
+  · simp [parkingRulesApply, h]
+  · simp [parkingRulesApply, h]
+
+example : parkingRulesApply true true false false = true := by decide
+example : parkingRulesApply true true false true = false := by decide
+
+/- 原文
+第二十八条　消防车、救护车、应急抢险车、军警车辆、残疾人本人驾驶的专用车辆以及法律、法规规定应当免收停放服务费的车辆使用道路临时停车泊位的，免于支付道路临时停车泊位使用费。
+政府投资建设的停车场对残疾人本人驾驶的专用车辆免收停放服务费。
+-/
+
+/- 道路临时停车泊位及政府投资建设的停车场。道路临时停车泊位对条文列明的各类车辆免收使用费。政府投资建设的停车场对残疾人本人驾驶的专用车辆免收停放服务费。 -/
+inductive ParkingFacility where
+  | temporaryRoadSpace | governmentFundedLot | other
+  deriving DecidableEq
+
+def parkingFeeExempt (facility : ParkingFacility)
+    (fireEngine ambulance rescueVehicle militaryPolice disabilityVehicle otherwiseExempt : Bool) : Bool :=
+  match facility with
+  | .temporaryRoadSpace =>
+    fireEngine || ambulance || rescueVehicle || militaryPolice || disabilityVehicle || otherwiseExempt
+  | .governmentFundedLot => disabilityVehicle
+  | .other => false
+
+theorem qualifyingDisabilityVehicleExemptAtBoth
+    (fireEngine ambulance rescueVehicle militaryPolice otherwiseExempt : Bool) :
+    parkingFeeExempt .temporaryRoadSpace fireEngine ambulance rescueVehicle militaryPolice true otherwiseExempt = true ∧
+    parkingFeeExempt .governmentFundedLot fireEngine ambulance rescueVehicle militaryPolice true otherwiseExempt = true := by
+  simp [parkingFeeExempt]
+
+example : parkingFeeExempt .temporaryRoadSpace false false false false false true = true := by decide
+example : parkingFeeExempt .governmentFundedLot false true false false false false = false := by decide
+
+end LocalLaw.«广东省».«中山市».«中山市停车场条例».Extra2

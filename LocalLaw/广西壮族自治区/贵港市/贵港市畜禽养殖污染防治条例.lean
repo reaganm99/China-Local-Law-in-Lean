@@ -26,3 +26,37 @@ example : article11Compensates true true true true = true := rfl
 example : article11Compensates false true true true = false := rfl
 
 end LocalLaw.«广西壮族自治区».«贵港市».«贵港市畜禽养殖污染防治条例»
+
+
+/- 《贵港市畜禽养殖污染防治条例》
+贵港市人民代表大会常务委员会 · 索引公布日 2023-12-06，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018ccd48f6a6799f
+-/
+
+namespace LocalLaw.«广西壮族自治区».«贵港市».«贵港市畜禽养殖污染防治条例».Extra17
+
+/- 原文
+第十七条　畜禽养殖专业户、散养户对染疫畜禽以及染疫畜禽排泄物、染疫畜禽产品、病死或者死因不明的畜禽尸体等病害畜禽养殖废弃物，应当按照动物防疫有关的法律、法规规定进行深埋、化制、焚烧等无害化处理，不得随意处置。
+-/
+
+/- 本条末句节选，仅建模禁止随意处置的主体和对象。畜禽养殖专业户、散养户不得随意处置病害畜禽养殖废弃物。 -/
+inductive FarmOperator where
+  | specializedHousehold
+  | household
+  | other
+  deriving DecidableEq
+
+def article17Prohibited (operator : FarmOperator)
+    (isCoveredWaste arbitraryDisposal : Bool) : Bool :=
+  (decide (operator = .specializedHousehold) ||
+   decide (operator = .household)) && isCoveredWaste && arbitraryDisposal
+
+theorem householdArbitraryDisposalProhibited :
+    article17Prohibited .household true true = true := by decide
+
+example : article17Prohibited .specializedHousehold true true = true := by decide
+example : article17Prohibited .other true true = false := by decide
+example : article17Prohibited .household false true = false := by decide
+example : article17Prohibited .household true false = false := by decide
+
+end LocalLaw.«广西壮族自治区».«贵港市».«贵港市畜禽养殖污染防治条例».Extra17

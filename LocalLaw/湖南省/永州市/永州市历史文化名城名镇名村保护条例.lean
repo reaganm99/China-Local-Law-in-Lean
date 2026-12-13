@@ -50,3 +50,40 @@ example : occupationForbidden true true true = true := by decide
 example : occupationForbidden true true false = false := by decide
 
 end LocalLaw.«湖南省».«永州市».«永州市历史文化名城名镇名村保护条例»
+
+
+/- 《永州市历史文化名城名镇名村保护条例》
+永州市人民代表大会常务委员会 · 索引公布日 2018-12-12，施行日 2019-04-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb692801f2016928f18183024d
+-/
+
+namespace LocalLaw.«湖南省».«永州市».«永州市历史文化名城名镇名村保护条例».Extra10
+
+/- 原文
+第十条　保护本市行政区域内的文物。永州古城重点保护历史城区内柳子庙、零陵文武双庙、朝阳岩石刻、淡岩石刻、涧岩头周家大院古建筑群、廻龙塔、李达故居、《永州八记》和"永州八景"相关遗迹等各级文物保护单位。
+-/
+
+/- 第一句文物保护地域范围与第二句明确列举的重点保护对象。永州市行政区域内的文物属保护范围，条文明列的历史城区内对象属永州古城重点保护范围 -/
+inductive Site where
+  | liuziTemple | linglingTemples | chaoyangCarvings | danyanCarvings
+  | zhouCourtyard | huilongTower | liDaResidence | eightAccountsRelics | eightViewsRelics
+  | other
+
+def withinMunicipalProtection (inMunicipality culturalRelic : Bool) : Bool :=
+  inMunicipality && culturalRelic
+
+def receivesListedPriority (inHistoricDistrict : Bool) (site : Site) : Bool :=
+  match site with
+  | .other => false
+  | _ => inHistoricDistrict
+
+theorem liuzi_temple_receives_priority_protection :
+    receivesListedPriority true .liuziTemple = true ∧
+    withinMunicipalProtection true false = false := by decide
+
+example : withinMunicipalProtection true true = true := by decide
+example : withinMunicipalProtection false true = false := by decide
+example : receivesListedPriority true .huilongTower = true := by decide
+example : receivesListedPriority false .huilongTower = false := by decide
+
+end LocalLaw.«湖南省».«永州市».«永州市历史文化名城名镇名村保护条例».Extra10

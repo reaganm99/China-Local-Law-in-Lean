@@ -57,3 +57,67 @@ example : Article16DogTravelGovernanceTarget .metro true false true = true := by
 example : Article16DogTravelGovernanceTarget .bus false false false = false := by decide
 
 end LocalLaw.«湖南省».«湘潭市».«湘潭市文明行为促进条例»
+
+
+/- 《湘潭市文明行为促进条例》
+湘潭市人民代表大会 · 索引公布日 2026-11-06，施行日 2026-12-01
+https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a1ed69375c764c
+-/
+
+namespace LocalLaw.«湖南省».«湘潭市».«湘潭市文明行为促进条例».Extra13
+
+/- 原文
+第十三条　关爱和尊重空巢老人、留守儿童、失独家庭、残疾人、传染病人和外来务工人员未成年子女等特殊群体，为其平等参与社会生活提供设施、信息和服务便利。
+乘坐公共交通工具时，主动为老、弱、病、残、孕及怀抱婴儿的乘客让座。
+-/
+
+/- 特殊群体平等参与社会生活与公共交通让座。对原文明列的特殊群体，核验关爱、尊重和设施、信息、服务便利。乘坐公共交通工具时，向原文明列的有需要乘客主动让座。第一款的「等」以是否有其他特殊群体身份作为另行认定的条件。 -/
+inductive ParticipationGroup where
+  | emptyNestOlderAdult
+  | leftBehindChild
+  | bereavedOnlyChildFamily
+  | personWithDisability
+  | personWithCommunicableDisease
+  | minorChildOfMigrantWorker
+  | otherRecognizedSpecialGroup
+  | outsideSpecialGroups
+
+def participationStandardMet
+    (group : ParticipationGroup)
+    (care respect facilityAccess informationAccess serviceAccess : Bool) : Bool :=
+  match group with
+  | .outsideSpecialGroups => true
+  | _ => care && respect && facilityAccess && informationAccess && serviceAccess
+
+inductive PassengerGroup where
+  | older
+  | frail
+  | ill
+  | disabled
+  | pregnant
+  | holdingInfant
+  | outsideListedGroups
+
+def proactiveSeatOfferApplies
+    (onPublicTransit otherIsPassenger : Bool) (group : PassengerGroup) : Bool :=
+  onPublicTransit && otherIsPassenger &&
+    (match group with
+    | .outsideListedGroups => false
+    | _ => true)
+
+def seatOfferStandardMet
+    (onPublicTransit otherIsPassenger : Bool) (group : PassengerGroup)
+    (offeredSeatProactively : Bool) : Bool :=
+  !proactiveSeatOfferApplies onPublicTransit otherIsPassenger group || offeredSeatProactively
+
+theorem holdingInfantPassengerCoveredOnPublicTransit :
+    proactiveSeatOfferApplies true true .holdingInfant = true := rfl
+
+example : participationStandardMet .leftBehindChild true true true true true = true := rfl
+example : participationStandardMet .personWithDisability true true true false true = false := rfl
+example : seatOfferStandardMet true true .pregnant true = true := rfl
+example : seatOfferStandardMet true true .pregnant false = false := rfl
+example : proactiveSeatOfferApplies false true .holdingInfant = false := rfl
+example : proactiveSeatOfferApplies true false .holdingInfant = false := rfl
+
+end LocalLaw.«湖南省».«湘潭市».«湘潭市文明行为促进条例».Extra13

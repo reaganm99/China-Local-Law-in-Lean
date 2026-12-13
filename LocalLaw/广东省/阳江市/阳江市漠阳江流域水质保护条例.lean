@@ -62,3 +62,38 @@ example : listedAquaculturePromotionApplies true false false true = true := by d
 example : listedAquaculturePromotionApplies true false false false = false := by decide
 
 end LocalLaw.«广东省».«阳江市».«阳江市漠阳江流域水质保护条例»
+
+
+/- 《阳江市漠阳江流域水质保护条例》
+阳江市人民代表大会常务委员会 · 索引公布日 2018-11-30，施行日 2018-12-30
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167f9212f8b6946
+-/
+
+namespace LocalLaw.«广东省».«阳江市».«阳江市漠阳江流域水质保护条例».Extra17
+
+/- 原文
+第十七条　漠阳江流域内禁止利用渗井、渗坑、裂隙和溶洞排放或者倾倒、输送、存贮含有毒有害污染物的废水、含病原体的污水和其他废弃物，禁止利用无防渗漏措施的沟渠、坑塘等输送或者存贮上述物质。
+-/
+
+/- 仅其他废弃物的流域内禁令。在流域内使用前句所列设施排放、倾倒、输送或者存贮其他废弃物，或者利用缺乏防渗漏措施的沟渠、坑塘等输送或者存贮其他废弃物，适用本条禁令 -/
+inductive WasteAction where
+  | discharge | dump | transport | store
+
+def otherWasteProhibited (inBasin usesListedFacility usesUnprotectedChannelOrPond : Bool)
+    (action : WasteAction) : Bool :=
+  inBasin &&
+    (usesListedFacility ||
+      (usesUnprotectedChannelOrPond &&
+        match action with
+        | .transport | .store => true
+        | .discharge | .dump => false))
+
+theorem storageInUnprotectedFacilityProhibited (listed : Bool) :
+    otherWasteProhibited true listed true .store = true := by
+  cases listed <;> decide
+
+example : otherWasteProhibited true true false .dump = true := by decide
+example : otherWasteProhibited true false true .dump = false := by decide
+example : otherWasteProhibited false true true .store = false := by decide
+
+end LocalLaw.«广东省».«阳江市».«阳江市漠阳江流域水质保护条例».Extra17

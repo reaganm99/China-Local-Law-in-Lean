@@ -28,6 +28,30 @@
       "claim": "抵押登记触发共同申请要求。",
       "theorem": "LocalLaw.«广东省».«珠海市».«珠海市房地产登记条例».mortgageRequiresJointApplication",
       "text": "第九条　因下列情形之一进行房地产登记的，当事人应当共同申请：\n（一）买卖；\n（二）分割；\n（三）合并；\n（四）交换；\n（五）赠与；\n（六）抵押；\n（七）法律、法规规定的其他情形。"
+    },
+    {
+      "number": 3,
+      "part": "全条",
+      "rule": "市政府房地产登记部门负责全市房地产权登记和发证",
+      "claim": "市房地产登记部门同时承担登记和发证职责",
+      "theorem": "LocalLaw.«广东省».«珠海市».«珠海市房地产登记条例».Extra3.registrationDepartmentHasBothDuties",
+      "text": "第三条　珠海市人民政府（以下简称市政府）房地产登记部门是本市房地产登记机构（以下简称登记机构），负责全市的房地产权登记发证工作。"
+    },
+    {
+      "number": 7,
+      "part": "第（一）至（八）项",
+      "rule": "登记依条文顺序办理，第四项的公告按条例适用",
+      "claim": "需要公告时，公告位于权属调查与权利确认之间",
+      "theorem": "LocalLaw.«广东省».«珠海市».«珠海市房地产登记条例».Extra3.noticeBetweenInvestigationAndConfirmation",
+      "text": "第七条　房地产登记按下列程序办理\n（一）提出申请；\n（二）受理申请；\n（三）权属调查；\n（四）依本条例规定公告；\n（五）确认房地产权利；\n（六）将核准登记事项记载于房地产登记卡；\n（七）计收规费并颁发房地产权属证书；\n（八）立卷归档。"
+    },
+    {
+      "number": 45,
+      "part": "全条",
+      "rule": "施行前依法颁发的三类证书继续有效并可更换",
+      "claim": "施行前依法颁发的房屋所有权证书在本条下继续有效且允许更换",
+      "theorem": "LocalLaw.«广东省».«珠海市».«珠海市房地产登记条例».Extra3.lawfulEarlierHouseCertificateStaysValidAndReplaceable",
+      "text": "第四十五条　本条例施行前依法颁发的土地使用权证书、房屋所有权证书和房地产权属证书继续有效，并可以更换。"
     }
   ]
 }

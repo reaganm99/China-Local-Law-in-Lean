@@ -114,3 +114,45 @@ example : marketInspectionCompliant true true true = true := by decide
 example : marketInspectionCompliant true true false = false := by decide
 
 end LocalLaw.«广西壮族自治区».«来宾市».«来宾市农贸市场管理条例»
+
+
+/- 《来宾市农贸市场管理条例》
+来宾市人民代表大会常务委员会 · 索引公布日 2024-04-15，施行日 2024-06-01
+https://flk.npc.gov.cn/detail?id=ff8081818f19d3bc018f5cecf061454b
+-/
+
+namespace LocalLaw.«广西壮族自治区».«来宾市».«来宾市农贸市场管理条例».Extra21
+
+/- 原文
+第二十一条　农贸市场开办者应当履行下列防疫管理义务：
+（一）落实传染病疫情、重大动物疫病防控管理工作；
+（二）做好防疫消毒和病媒生物防控工作，指定人员负责病媒生物预防控制工作，完善和落实防范、消除病媒生物的制度和措施；
+（三）发生重大新发突发传染病、动植物疫情时，应当依照有关法律、法规规定以及应急预案采取控制措施，并配合有关部门开展流行病学调查、环境卫生消杀等工作；
+（四）法律、法规规定的其他义务。
+-/
+
+/- 第（二）项人员指定与第（三）项调查配合。农贸市场开办者应指定人员负责病媒生物预防控制工作；发生所列疫情时，应配合有关部门开展流行病学调查 -/
+def responsibleStaffAssigned (marketOperator assignedStaff : Bool) : Bool :=
+  marketOperator && assignedStaff
+
+theorem responsibleStaffAssigned_iff (marketOperator assignedStaff : Bool) :
+    responsibleStaffAssigned marketOperator assignedStaff = true ↔
+      marketOperator = true ∧ assignedStaff = true := by
+  simp [responsibleStaffAssigned]
+
+def outbreakInvestigationCooperationRequired
+    (marketOperator majorEmergingSuddenInfectiousDisease animalOutbreak plantOutbreak : Bool) : Bool :=
+  marketOperator && (majorEmergingSuddenInfectiousDisease || animalOutbreak || plantOutbreak)
+
+theorem outbreakInvestigationCooperationRequired_iff (a b c d : Bool) :
+    outbreakInvestigationCooperationRequired a b c d = true ↔
+      a = true ∧ (b = true ∨ c = true ∨ d = true) := by
+  simp [outbreakInvestigationCooperationRequired, Bool.or_eq_true, or_assoc]
+
+example : responsibleStaffAssigned true true = true := by decide
+example : responsibleStaffAssigned true false = false := by decide
+example : outbreakInvestigationCooperationRequired true false false true = true := by decide
+example : outbreakInvestigationCooperationRequired true false false false = false := by decide
+example : outbreakInvestigationCooperationRequired false true false false = false := by decide
+
+end LocalLaw.«广西壮族自治区».«来宾市».«来宾市农贸市场管理条例».Extra21

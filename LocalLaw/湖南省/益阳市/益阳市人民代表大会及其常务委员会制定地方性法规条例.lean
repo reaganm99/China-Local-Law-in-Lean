@@ -47,3 +47,46 @@ example : qualifiesForRetroactivityException true true = true := by decide
 example : qualifiesForRetroactivityException true false = false := by decide
 
 end LocalLaw.«湖南省».«益阳市».«益阳市人民代表大会及其常务委员会制定地方性法规条例»
+
+
+/- 《益阳市人民代表大会及其常务委员会制定地方性法规条例》
+益阳市人民代表大会 · 索引公布日 2025-06-21，施行日 2025-06-21
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197e3c5a0b37929
+-/
+
+namespace LocalLaw.«湖南省».«益阳市».«益阳市人民代表大会及其常务委员会制定地方性法规条例».Extra23
+
+/- 原文
+第二十三条　市人民代表大会常务委员会会议审议地方性法规案，主要审议地方性法规草案是否与宪法、法律、行政法规和本省的地方性法规相抵触，是否符合本市实际，地方性法规草案的体例、结构、用语是否规范。
+-/
+
+/- 市人民代表大会常务委员会会议审议地方性法规案。会议主要审查草案是否与宪法、法律、行政法规和本省地方性法规相抵触，是否符合本市实际，以及体例、结构、用语是否规范。 -/
+structure DraftReview where
+  constitutionChecked : Bool
+  statutesChecked : Bool
+  administrativeRegulationsChecked : Bool
+  provincialRegulationsChecked : Bool
+  localConditionsChecked : Bool
+  formChecked : Bool
+  structureChecked : Bool
+  wordingChecked : Bool
+
+def coversPrincipalReviewMatters (review : DraftReview) : Bool :=
+  review.constitutionChecked && review.statutesChecked &&
+    review.administrativeRegulationsChecked && review.provincialRegulationsChecked &&
+    review.localConditionsChecked && review.formChecked &&
+    review.structureChecked && review.wordingChecked
+
+theorem reviewCoversProvincialRegulations (review : DraftReview)
+    (h : coversPrincipalReviewMatters review = true) :
+    review.provincialRegulationsChecked = true := by
+  simp only [coversPrincipalReviewMatters, Bool.and_eq_true] at h
+  exact h.1.1.1.1.2
+
+example : coversPrincipalReviewMatters ⟨true, true, true, true, true, true, true, true⟩ =
+    true := by decide
+
+example : coversPrincipalReviewMatters ⟨true, true, true, false, true, true, true, true⟩ =
+    false := by decide
+
+end LocalLaw.«湖南省».«益阳市».«益阳市人民代表大会及其常务委员会制定地方性法规条例».Extra23

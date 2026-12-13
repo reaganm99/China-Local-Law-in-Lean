@@ -53,3 +53,35 @@ example : hazardManagement true false false = true := by decide
 example : hazardManagement true true false = false := by decide
 
 end LocalLaw.«广西壮族自治区».«崇左市».«崇左市农贸市场管理条例»
+
+
+/- 《崇左市农贸市场管理条例》
+崇左市人民代表大会常务委员会 · 索引公布日 2025-12-01，施行日 2026-02-01
+https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b6843bd4b2a73
+-/
+
+namespace LocalLaw.«广西壮族自治区».«崇左市».«崇左市农贸市场管理条例».Extra12
+
+/- 原文
+第十二条　农贸市场开办者应当履行下列疫病防控责任：
+（一）活禽经营区域应当按照动物防疫条件的相关要求相对独立设置，活禽宰杀间相对封闭，活禽存放、宰杀、销售区域实施物理隔离，实行休市消毒或者市场区域轮休消毒制度，配备通风、无害化处理等设施设备；
+（二）指定人员负责病媒生物预防控制工作，完善和落实防范、消除病媒生物的制度和措施；
+（三）发生重大新发突发传染病、动植物疫情时，依照有关法律、法规和应急预案的规定采取控制措施，并配合有关部门开展流行病学调查、环境卫生消杀等工作；
+（四）法律、法规规定的其他疫病预防控制责任。
+-/
+
+/- 第二项中指定负责人和完善、落实制度措施的责任。农贸市场开办者应指定人员负责病媒生物预防控制工作，并完善和落实相关制度与措施。 -/
+def article12Complies (marketOperator designatedPerson measuresImproved measuresImplemented : Bool) : Bool :=
+  !marketOperator || (designatedPerson && measuresImproved && measuresImplemented)
+
+theorem article12RequiresImplementation (designatedPerson measuresImproved : Bool) :
+    article12Complies true designatedPerson measuresImproved false = false := by
+  cases designatedPerson <;> cases measuresImproved <;> rfl
+
+example : article12Complies true true true true = true := rfl
+example : article12Complies true false true true = false := rfl
+example : article12Complies true true false true = false := rfl
+example : article12Complies true true true false = false := rfl
+example : article12Complies false false false false = true := rfl
+
+end LocalLaw.«广西壮族自治区».«崇左市».«崇左市农贸市场管理条例».Extra12

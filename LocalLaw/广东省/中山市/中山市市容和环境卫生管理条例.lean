@@ -30,3 +30,37 @@ example : ¬ dredgingRequirementsMet true false true true := by
   decide
 
 end LocalLaw.«广东省».«中山市».«中山市市容和环境卫生管理条例»
+
+
+/- 《中山市市容和环境卫生管理条例》
+中山市人民代表大会常务委员会 · 索引公布日 2020-08-10，施行日 2020-10-01
+https://flk.npc.gov.cn/detail?id=ff808081736ba7420174105ca1605c88
+-/
+
+namespace LocalLaw.«广东省».«中山市».«中山市市容和环境卫生管理条例».Extra42
+
+/- 原文
+第四十二条　火炬开发区管理委员会、翠亨新区管理委员会比照镇人民政府、街道办事处的有关规定执行本条例。
+-/
+
+/- 两处开发区或新区管理委员会。火炬开发区管理委员会和翠亨新区管理委员会比照镇人民政府、街道办事处的有关规定执行。 -/
+inductive MunicipalBody where
+  | torchDevelopmentZoneCommittee | cuihengNewAreaCommittee | other
+  deriving DecidableEq
+
+def mustApplyByAnalogy (body : MunicipalBody) (correspondingRule : Bool) : Bool :=
+  match body with
+  | .torchDevelopmentZoneCommittee | .cuihengNewAreaCommittee => correspondingRule
+  | .other => false
+
+theorem bothCommitteesApplyCorrespondingRules (correspondingRule : Bool)
+    (h : correspondingRule = true) :
+    mustApplyByAnalogy .torchDevelopmentZoneCommittee correspondingRule = true ∧
+    mustApplyByAnalogy .cuihengNewAreaCommittee correspondingRule = true := by
+  simp [mustApplyByAnalogy, h]
+
+example : mustApplyByAnalogy .cuihengNewAreaCommittee true = true := by decide
+example : mustApplyByAnalogy .torchDevelopmentZoneCommittee false = false := by decide
+example : mustApplyByAnalogy .other true = false := by decide
+
+end LocalLaw.«广东省».«中山市».«中山市市容和环境卫生管理条例».Extra42

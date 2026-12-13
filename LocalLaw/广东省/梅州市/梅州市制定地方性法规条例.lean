@@ -32,3 +32,35 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«梅州市».«草案征求意见»
+
+
+/- 《梅州市制定地方性法规条例》
+梅州市人民代表大会 · 索引公布日 2024-08-06，施行日 2024-08-06
+https://flk.npc.gov.cn/detail?id=ff80818191d60d4101921c7f71096336
+-/
+
+namespace LocalLaw.«广东省».«梅州市».«梅州市制定地方性法规条例».Extra69
+
+/- 原文
+第六十九条　列入常务委员会会议议程的地方性法规解释案，由常务委员会法制工作机构在会议上作法规解释说明，由常
+务委员会分组会议对法规解释草案进行审议。
+-/
+
+/- 列入议程的地方性法规解释案。由常务委员会法制工作机构在会议上作解释说明，由常务委员会分组会议审议解释草案。 -/
+inductive InterpretationAssignment where
+  | explanationAtMeetingByLegislativeAffairsBody
+  | draftDeliberationByStandingCommitteeGroups
+  deriving DecidableEq
+
+def interpretationAssignments (onStandingCommitteeAgenda : Bool) : List InterpretationAssignment :=
+  if onStandingCommitteeAgenda then
+    [.explanationAtMeetingByLegislativeAffairsBody, .draftDeliberationByStandingCommitteeGroups]
+  else []
+
+theorem listedInterpretationAssignments : interpretationAssignments true =
+    [.explanationAtMeetingByLegislativeAffairsBody, .draftDeliberationByStandingCommitteeGroups] := rfl
+
+example : (interpretationAssignments true).length = 2 := rfl
+example : interpretationAssignments false = [] := rfl
+
+end LocalLaw.«广东省».«梅州市».«梅州市制定地方性法规条例».Extra69

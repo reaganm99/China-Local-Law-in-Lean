@@ -219,6 +219,50 @@ example : route_{tag} "{names[0]}" true = some "{answer}" := by decide
 example : route_{tag} "{names[-1]}" false = none := by decide
 example : route_{tag} "未列举对象" true = none := by decide'''
 
+BOUNDARY_REGIONS='本省行政区域 本市行政区域 本自治区行政区域 自治区行政区域 本州行政区域 本自治州行政区域 本县行政区域 本自治县行政区域 本行政区域 本行政区 本市辖区 本辖区 本省境 本市境 本县境 自治区境 本自治区境 本自治州境 本州境 本区行政区域 本地区 本区域'.split()
+BOUNDARY_ZONES='风景名胜区 自然保护区 森林公园 湿地公园 城市规划区 开发区 试验区 自由贸易试验区 综合保税区 市区 城区 建成区 城市建成区 引水工程保护范围 物业管理区域 水利工程保护范围 水工程保护范围 水利工程管理范围 水工程管理范围 河道管理范围 河道保护范围 湖泊保护范围 文物保护单位的保护范围 文物保护单位保护范围 饮用水水源一级保护区 饮用水水源二级保护区 饮用水水源保护区 一级保护区 二级保护区 三级保护区 管理范围 保护范围 保护区 规划区 建设控制地带'.split()
+BOUNDARY_MARK=re.compile('('+'|'.join(sorted(BOUNDARY_REGIONS+BOUNDARY_ZONES,key=len,reverse=True))+')(以外|以内|内|外)')
+BOUNDARY_KINDS={'行政区域与归属范围','特定区域内外与界线核定'}
+KINDS.update(BOUNDARY_KINDS)
+BOUNDARY_INTRO='''import Std
+
+/- 仅核对引文中的空间条件。以原条所指的人员、事物或活动及相关时点为前提，区域由原条、有效划界和具体属地共同指定。
+   area 是该时点的区划标识。within 按地点、区域和时点给出经核实的归属。界线不明、归属未核或资料缺失传 none。
+   多区重合时只核对摘录的一个区域。不能以资料缺失推定在区域外，也不从地理条件推定法条全部适用。 -/
+namespace LocalLaw.Supplement
+
+'''
+def boundary_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in BOUNDARY_MARK.finditer(src):
+        name,rel=m.groups()
+        q=m[0];left=src[:m.start()];right=src[m.end():]
+        if any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):continue
+        if src.count(q)!=1 or re.match('沿|缘|部|容|外|侧|的其他地区|延|地和|延伸|面|边缘|围|国|县|省|自治区|市|来|出|流',right):continue
+        if left.rfind('《')>left.rfind('》') or re.search('不在|不属于|除|不得进入|不包括|以外的|未进入|[0-9一二三四五六七八九十百千万]米|半径|距离|以上|以下|防空|军事|国防|爆破|作战|防护|兵器|武装|安防|隔离|病原|防疫|疫病|防控|检疫|安检|实验|传染|生物|病毒|禁区|弹药|电力设施|防范|边境|警戒|保护设施|监控|射击|安全检查',re.split('[。；，：]',left)[-1]):continue
+        if rel in ('外','以外') and re.search('除|不在|不属于|不包括|未在',left[-12:]):continue
+        if name in ('本地区','本区域','开发区','市区','城区','管理范围','保护范围','保护区','规划区','一级保护区','二级保护区','三级保护区','建成区','试验区') and not re.search(r'(?:^|[，。；：、]|进入|适用于|位于|居住在|在|对|本|该|于|划入|划定的|设置的|从|划定|纳入|列入|划设的|确定的|公布的|批准的|生态|自然|市人民政府划定的|[一-龥]的)$',left):continue
+        if name.endswith('境') and rel=='外':continue
+        if name in BOUNDARY_ZONES and re.search('职权|职责|权限|业务|文物|事项|工作|职能|监督|职责分工|经费|资质|资产',left[-4:]) and not name.startswith('文物'):continue
+        if rel=='外' and name in BOUNDARY_REGIONS and not re.match('(?:的|从事|经营|[，；。])',right):continue
+        return ['行政区域与归属范围' if name in BOUNDARY_REGIONS else '特定区域内外与界线核定',q,[len(name),int(rel.endswith('内'))]]
+def boundary_render(tag,kind,quote):
+    name,rel=BOUNDARY_MARK.fullmatch(quote).groups()
+    yes,no=('true','false') if rel.endswith('内') else ('false','true')
+    prop=f'area "{name}" day = some zone ∧ within point zone day = some {yes}'
+    return f'''def areaMatch_{tag} (point zone day : Nat) (area : String → Nat → Option Nat)
+    (within : Nat → Nat → Nat → Option Bool) : Bool :=
+  decide ({prop})
+theorem rule_{tag} (point zone day : Nat) (area : String → Nat → Option Nat)
+    (within : Nat → Nat → Nat → Option Bool) :
+    areaMatch_{tag} point zone day area within = true ↔ {prop} := by
+  simp [areaMatch_{tag}]
+example : areaMatch_{tag} 4 7 1 (fun _ _ => some 7) (fun _ _ _ => some {yes}) = true := by decide
+example : areaMatch_{tag} 4 8 1 (fun _ _ => some 7) (fun _ _ _ => some {yes}) = false := by decide
+example : areaMatch_{tag} 4 7 1 (fun _ _ => some 7) (fun _ _ _ => some {no}) = false := by decide
+example : areaMatch_{tag} 4 7 1 (fun _ _ => some 7) (fun _ _ _ => none) = false := by decide'''
+
 INTRO='''import LocalLaw.ApplicationRoutes
 
 /- 仅核对该分句指定的适用方式。先核实主体、事项、完整地域、版本、其他前提及例外。
@@ -232,6 +276,7 @@ open LocalLaw.ApplicationRoutes
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in BOUNDARY_KINDS:return boundary_render(tag,kind,quote)
     if kind in DISTRICT_KINDS:return district_render(tag,kind,quote)
     label,code,area,matter,_,_,_,doc,extent,act=direct_parse(quote) if kind in DIRECT_KINDS else scope_parse(quote) if kind in SCOPE_KINDS else route_parse(quote) if kind in ROUTE_KINDS else parse(quote)
     assert kind==label

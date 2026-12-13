@@ -31,3 +31,31 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«柳州市».«草案征求意见»
+
+
+/- 《柳州市立法条例》
+柳州市人民代表大会 · 索引公布日 2025-06-18，施行日 2025-06-18
+https://flk.npc.gov.cn/detail?id=ff808181971b89730197bff6ab767c11
+-/
+
+namespace LocalLaw.«广西壮族自治区».«柳州市».«柳州市立法条例».Extra64
+
+/- 原文
+第六十四条　报请批准的地方性法规，自治区人民代表大会常务委员会不予批准的，如果提案人认为必须制定，可以按照本条例规定的程序重新提出法规案。
+-/
+
+/- 第六十四条。报请批准的地方性法规未获自治区人大常委会批准，且提案人认为必须制定时，可以依条例规定的程序重新提出法规案。 -/
+def mayResubmit (submittedForApproval approvalRefused proposerDeemsNecessary : Bool) : Bool :=
+  submittedForApproval && approvalRefused && proposerDeemsNecessary
+
+theorem resubmissionAllowedWhenConditionsMet
+    (submittedForApproval approvalRefused proposerDeemsNecessary : Bool) :
+    mayResubmit submittedForApproval approvalRefused proposerDeemsNecessary = true ↔
+    submittedForApproval = true ∧ approvalRefused = true ∧ proposerDeemsNecessary = true := by
+  cases submittedForApproval <;> cases approvalRefused <;> cases proposerDeemsNecessary <;> decide
+
+example : mayResubmit true true true = true := by decide
+example : mayResubmit true false true = false := by decide
+example : mayResubmit true true false = false := by decide
+
+end LocalLaw.«广西壮族自治区».«柳州市».«柳州市立法条例».Extra64

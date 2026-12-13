@@ -146,3 +146,43 @@ example : remoteCareAdministration true true true true true = true := by decide
 example : remoteCareAdministration true true true true false = false := by decide
 
 end LocalLaw.«广东省».«汕尾市».«汕尾市基层公共卫生服务条例»
+
+
+/- 《汕尾市基层公共卫生服务条例》
+汕尾市人民代表大会常务委员会 · 索引公布日 2024-08-02，施行日 2024-10-01
+https://flk.npc.gov.cn/detail?id=ff80818191d62db001921ca11b425050
+-/
+
+namespace LocalLaw.«广东省».«汕尾市».«汕尾市基层公共卫生服务条例».Extra16
+
+/- 原文
+第十六条　从事预防接种工作的医疗机构应当加强预防接种门诊规范化建设，提高风险防范与应急处置能力，统筹做好日常预防接种和传染病暴发流行期间的应急接种工作。
+-/
+
+/- 节选第一项管理职责，即从事预防接种工作的医疗机构加强预防接种门诊规范化建设。医疗机构从事预防接种工作时，负有加强其预防接种门诊规范化建设的职责。 -/
+def vaccinationClinicStandardizationRequired
+    (isMedicalInstitution conductsVaccination : Bool) : Bool :=
+  isMedicalInstitution && conductsVaccination
+
+def vaccinationClinicStandardizationUnfulfilled
+    (isMedicalInstitution conductsVaccination hasStrengthenedStandardization : Bool) : Bool :=
+  vaccinationClinicStandardizationRequired isMedicalInstitution conductsVaccination &&
+    !hasStrengthenedStandardization
+
+theorem vaccinationClinicStandardizationUnfulfilledImpliesConditions
+    (isMedicalInstitution conductsVaccination hasStrengthenedStandardization : Bool)
+    (h : vaccinationClinicStandardizationUnfulfilled isMedicalInstitution
+      conductsVaccination hasStrengthenedStandardization = true) :
+    isMedicalInstitution = true ∧ conductsVaccination = true ∧
+      hasStrengthenedStandardization = false := by
+  cases isMedicalInstitution <;> cases conductsVaccination <;>
+    cases hasStrengthenedStandardization <;>
+    simp_all [vaccinationClinicStandardizationUnfulfilled,
+      vaccinationClinicStandardizationRequired]
+
+example : vaccinationClinicStandardizationUnfulfilled true true false = true := by decide
+example : vaccinationClinicStandardizationUnfulfilled true false false = false := by decide
+example : vaccinationClinicStandardizationUnfulfilled false true false = false := by decide
+example : vaccinationClinicStandardizationUnfulfilled true true true = false := by decide
+
+end LocalLaw.«广东省».«汕尾市».«汕尾市基层公共卫生服务条例».Extra16

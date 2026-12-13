@@ -80,3 +80,32 @@ example : dogEntryProhibited true false false = true := rfl
 example : dogEntryProhibited true false true = false := rfl
 
 end LocalLaw.«广东省».«肇庆市».«肇庆市文明行为促进条例»
+
+
+/- 《肇庆市文明行为促进条例》
+肇庆市人民代表大会常务委员会 · 索引公布日 2019-11-30，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff808081736ba74201741e87234e6bc1
+-/
+
+namespace LocalLaw.«广东省».«肇庆市».«肇庆市文明行为促进条例».Extra25
+
+/- 原文
+第二十五条　鼓励公民无偿献血及捐献造血干细胞、人体组织和器官的行为。
+无偿献血者及其配偶和直系亲属可以依法享有临床用血的权利。
+-/
+
+/- 第二款临床用血权利的主体范围。无偿献血者本人、其配偶及其直系亲属属于本款规定的权利主体，具体权利依法享有。 -/
+inductive DonorRelation where
+  | donor | spouse | linealRelative | other
+
+def withinArticle25 (relation : DonorRelation) : Bool :=
+  match relation with
+  | .donor | .spouse | .linealRelative => true
+  | .other => false
+
+theorem spouse_is_covered : withinArticle25 .spouse = true := rfl
+
+example : withinArticle25 .linealRelative = true := rfl
+example : withinArticle25 .other = false := rfl
+
+end LocalLaw.«广东省».«肇庆市».«肇庆市文明行为促进条例».Extra25

@@ -32,3 +32,32 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«韶关市».«草案征求意见»
+
+
+/- 《韶关市制定地方性法规条例》
+韶关市人民代表大会 · 索引公布日 2024-09-30，施行日 2024-09-30
+https://flk.npc.gov.cn/detail?id=ff808181927f09310193042791086d37
+-/
+
+namespace LocalLaw.«广东省».«韶关市».«韶关市制定地方性法规条例».Extra36
+
+/- 原文
+第三十六条　常务委员会会议第一次审议地方性法规案，在全体会议上听取提案人的说明；由分组会议对法规草案、有关的专门委员会的审议意见或者常务委员会法制工作机构的初步审查意见进行初步审议。
+-/
+
+/- 常委会会议首次审议地方性法规案。全体会议听取提案人说明，分组会议初审草案，并初审专门委员会审议意见或者常委会法制工作机构初步审查意见。 -/
+def a36FirstReviewCompliance
+    (plenaryHeardSponsor groupReviewedDraft groupReviewedCommitteeOpinion groupReviewedLegalOfficeOpinion : Bool) : Bool :=
+  plenaryHeardSponsor && groupReviewedDraft &&
+    (groupReviewedCommitteeOpinion || groupReviewedLegalOfficeOpinion)
+
+theorem a36EitherOpinionSufficesInGroup (plenary groupDraft : Bool) :
+    a36FirstReviewCompliance plenary groupDraft true false = (plenary && groupDraft) ∧
+    a36FirstReviewCompliance plenary groupDraft false true = (plenary && groupDraft) := by
+  simp [a36FirstReviewCompliance]
+
+example : a36FirstReviewCompliance true true false true = true := by decide
+example : a36FirstReviewCompliance false true true false = false := by decide
+example : a36FirstReviewCompliance true true false false = false := by decide
+
+end LocalLaw.«广东省».«韶关市».«韶关市制定地方性法规条例».Extra36

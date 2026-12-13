@@ -118,3 +118,42 @@ example : evaluationGroundForRectification true true false true = true := by dec
 example : evaluationGroundForRectification true true false false = false := by decide
 
 end LocalLaw.«湖南省».«湘潭市».«湘潭市平安建设条例»
+
+
+/- 《湘潭市平安建设条例》
+湘潭市人民代表大会常务委员会 · 索引公布日 2022-12-01，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181857bca5e018586458ed01f2a
+-/
+
+namespace LocalLaw.«湖南省».«湘潭市».«湘潭市平安建设条例».Extra17
+
+/- 原文
+第十七条　反恐怖主义工作领导机构成员单位、工作联系单位以及其他有关单位应当建立健全反恐怖主义工作机制和预案，组织防范技能培训和应对处置演练，开展反恐怖主义安全隐患排查和风险评估，指导落实安全防范措施，依法严厉打击暴力恐怖活动。
+-/
+
+/- 节选建制职责，核验反恐怖主义工作机制与预案。反恐怖主义工作领导机构成员单位、工作联系单位和其他有关单位应当建立健全工作机制与预案。仅核验这两项制度是否建立健全。 -/
+inductive UnitRole where
+  | leadershipBodyMember
+  | liaisonUnit
+  | otherRelevantUnit
+  | outsideCoveredUnits
+
+def administrativeFrameworkRequired (role : UnitRole) : Bool :=
+  match role with
+  | .outsideCoveredUnits => false
+  | _ => true
+
+def administrativeFrameworkStandardMet
+    (role : UnitRole) (mechanismEstablishedAndImproved planEstablishedAndImproved : Bool) :
+    Bool :=
+  !administrativeFrameworkRequired role ||
+    (mechanismEstablishedAndImproved && planEstablishedAndImproved)
+
+theorem liaisonUnitNeedsBothMechanismAndPlan :
+    administrativeFrameworkStandardMet .liaisonUnit true false = false := rfl
+
+example : administrativeFrameworkStandardMet .leadershipBodyMember true true = true := rfl
+example : administrativeFrameworkStandardMet .otherRelevantUnit false true = false := rfl
+example : administrativeFrameworkRequired .outsideCoveredUnits = false := rfl
+
+end LocalLaw.«湖南省».«湘潭市».«湘潭市平安建设条例».Extra17

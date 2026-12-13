@@ -32,3 +32,47 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«玉林市».«草案征求意见»
+
+
+/- 《玉林市立法条例》
+玉林市人民代表大会 · 索引公布日 2025-08-09，施行日 2025-08-09
+https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198cb0d12de556f
+-/
+
+namespace LocalLaw.«广西壮族自治区».«玉林市».«玉林市立法条例».Extra72
+
+/- 原文
+第七十二条　在常务委员会公报上刊登的地方性法规文本为标准文本。
+-/
+
+/- 常务委员会公报刊登的地方性法规文本。地方性法规文本在常务委员会公报刊登的，该版本即为标准文本。模型将文件类别和刊登载体分别作为条件。 -/
+inductive TextCategory where
+  | localRegulation
+  | other
+  deriving DecidableEq
+
+inductive PublicationMedium where
+  | standingCommitteeGazette
+  | other
+  deriving DecidableEq
+
+def qualifiesAsStandardText (category : TextCategory)
+    (medium : PublicationMedium) : Prop :=
+  category = .localRegulation ∧ medium = .standingCommitteeGazette
+
+theorem localRegulationInStandingCommitteeGazetteQualifiesAsStandard :
+    qualifiesAsStandardText .localRegulation .standingCommitteeGazette :=
+  ⟨rfl, rfl⟩
+
+example : qualifiesAsStandardText .localRegulation .standingCommitteeGazette :=
+  localRegulationInStandingCommitteeGazetteQualifiesAsStandard
+
+example : ¬ qualifiesAsStandardText .localRegulation .other := by
+  unfold qualifiesAsStandardText
+  decide
+
+example : ¬ qualifiesAsStandardText .other .standingCommitteeGazette := by
+  unfold qualifiesAsStandardText
+  decide
+
+end LocalLaw.«广西壮族自治区».«玉林市».«玉林市立法条例».Extra72

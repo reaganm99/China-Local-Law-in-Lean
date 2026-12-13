@@ -52,3 +52,33 @@ example : ¬ passesCompetitionReviewGate false false false := by
   decide
 
 end LocalLaw.«广东省».«中山市».«中山市优化营商环境条例»
+
+
+/- 《中山市优化营商环境条例》
+中山市人民代表大会常务委员会 · 索引公布日 2023-11-28，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ce7247cee30d9
+-/
+
+namespace LocalLaw.«广东省».«中山市».«中山市优化营商环境条例».Extra42
+
+/- 原文
+第四十二条　行政执法部门依托一体化在线监管平台，加强行政执法数据汇聚和信息共享，通过智能化的监管手段，建立跨部门、跨地区、跨层级的监管数据申请、推送、反馈机制，实现多方联动、协同监管、风险研判和预测预警。
+-/
+
+/- 中山市行政执法部门的监管协同职责。依托一体化在线监管平台加强执法数据汇聚与信息共享，并建立跨部门、跨地区、跨层级的监管数据申请、推送和反馈机制。 -/
+def meetsRegulatoryCoordinationDuties
+    (usesIntegratedPlatform aggregatesData sharesInformation crossDepartment crossRegion crossLevel
+      supportsRequest supportsPush supportsFeedback : Bool) : Bool :=
+  usesIntegratedPlatform && aggregatesData && sharesInformation &&
+    crossDepartment && crossRegion && crossLevel && supportsRequest && supportsPush && supportsFeedback
+
+theorem missingFeedbackFailsMechanismRequirement
+    (platform aggregation sharing departments regions levels request push : Bool) :
+    meetsRegulatoryCoordinationDuties platform aggregation sharing departments regions levels request push false =
+      false := by
+  simp [meetsRegulatoryCoordinationDuties]
+
+example : meetsRegulatoryCoordinationDuties true true true true true true true true true = true := by decide
+example : meetsRegulatoryCoordinationDuties true true true true false true true true true = false := by decide
+
+end LocalLaw.«广东省».«中山市».«中山市优化营商环境条例».Extra42

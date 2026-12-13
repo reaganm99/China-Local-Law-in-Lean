@@ -32,3 +32,47 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«茂名市».«草案征求意见»
+
+
+/- 《茂名市制定地方性法规条例》
+茂名市人民代表大会 · 索引公布日 2024-08-02，施行日 2024-08-02
+https://flk.npc.gov.cn/detail?id=ff80818191d6169401921c8703413587
+-/
+
+namespace LocalLaw.«广东省».«茂名市».«茂名市制定地方性法规条例».Extra13
+
+/- 原文
+第十三条　有权提出地方性法规案的机关或者人员向常务委员会提出年度立法计划建议项目的，应当在每年第三季度提出，同时提交立法建议书，其内容应当包括：建议制定地方性法规的名称、立法必要性、可行性、合法性，需要解决的主要问题和拟采取的对策。
+-/
+
+/- 建议提交时点及建议书内容。有权提案者向常委会提交年度计划建议，应于第三季度同时提交载有法规名称、必要性、可行性、合法性、主要问题和拟采取对策的建议书 -/
+def annualProposalSubmittedProperly (quarter : Nat)
+    (authorized simultaneous title necessity feasibility legality problems solutions : Bool) : Bool :=
+  authorized && decide (quarter = 3) && simultaneous && title && necessity &&
+    feasibility && legality && problems && solutions
+
+theorem fourthQuarterOutsideWindow (a b c d e f g h : Bool) :
+    annualProposalSubmittedProperly 4 a b c d e f g h = false := by
+  cases a <;> rfl
+
+example : annualProposalSubmittedProperly 3 true true true true true true true true = true := by decide
+example : annualProposalSubmittedProperly 3 true true true true true true true false = false := by decide
+
+/- 原文
+第四十二条　常务委员会会议第一次审议地方性法规案，在全体会议上听取提案人的说明和市人民代表大会有关的专门委员会的审议报告或者常务委员会有关的工作机构的初步审查报告；常务委员会分组会议就法规草案的必要性、可行性、合法性及法规案主要问题等进行初步审议。
+-/
+
+/- 全体会议听取材料及分组初审。第一次审议应在全体会议听取提案人说明和专委会审议报告或常委会工作机构初审报告，并在分组会议初审必要性、可行性、合法性及主要问题 -/
+def firstReadingProcedure (proponent committeeReport workingBodyReport groupNecessity
+    groupFeasibility groupLegality groupMainIssues : Bool) : Bool :=
+  proponent && (committeeReport || workingBodyReport) && groupNecessity && groupFeasibility &&
+    groupLegality && groupMainIssues
+
+theorem alternativeReportStillNeedsProponent (p : Bool) :
+    firstReadingProcedure p false true true true true true = p := by
+  cases p <;> rfl
+
+example : firstReadingProcedure true false true true true true true = true := by decide
+example : firstReadingProcedure true true false true true true false = false := by decide
+
+end LocalLaw.«广东省».«茂名市».«茂名市制定地方性法规条例».Extra13

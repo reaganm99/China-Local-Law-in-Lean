@@ -29,3 +29,39 @@ example : wetlandAgencyExercisesWastePenalty false true = false := by decide
 example : wetlandAgencyExercisesWastePenalty true false = false := by decide
 
 end LocalLaw.«湖南省».«常德市».«常德市西洞庭湖国际重要湿地保护条例»
+
+
+/- 《常德市西洞庭湖国际重要湿地保护条例》
+常德市人民代表大会常务委员会 · 索引公布日 2026-08-07，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a061075dde050f
+-/
+
+namespace LocalLaw.«湖南省».«常德市».«常德市西洞庭湖国际重要湿地保护条例».Extra11
+
+/- 原文
+第十一条　核心保护区、一般控制区禁止和允许的活动，按照《中华人民共和国自然保护区条例》有关规定执行。
+-/
+
+/- 核心保护区与一般控制区活动规则的规范指向。两类保护区的活动禁止和允许依《中华人民共和国自然保护区条例》有关规定执行。 -/
+inductive Zone where
+  | coreProtection | generalControl | other
+deriving DecidableEq
+
+inductive ActivityRuleSource where
+  | nationalNatureReserveRegulation
+deriving DecidableEq
+
+def activityRuleSource (zone : Zone) : Option ActivityRuleSource :=
+  match zone with
+  | .coreProtection | .generalControl => some .nationalNatureReserveRegulation
+  | .other => none
+
+theorem coveredZonesReferToNationalRegulation (zone : Zone) :
+    activityRuleSource zone = some .nationalNatureReserveRegulation ↔
+      zone = .coreProtection ∨ zone = .generalControl := by
+  cases zone <;> simp [activityRuleSource]
+
+example : activityRuleSource .generalControl = some .nationalNatureReserveRegulation := by decide
+example : activityRuleSource .other ≠ some .nationalNatureReserveRegulation := by decide
+
+end LocalLaw.«湖南省».«常德市».«常德市西洞庭湖国际重要湿地保护条例».Extra11

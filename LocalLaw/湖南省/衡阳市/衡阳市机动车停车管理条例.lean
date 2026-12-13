@@ -74,3 +74,28 @@ example : dropOffZoneRequired true false true false false = false := by decide
 example : newVenueDropOffCompliant true true true false = false := by decide
 
 end LocalLaw.«湖南省».«衡阳市».«衡阳市机动车停车管理条例»
+
+
+/- 《衡阳市机动车停车管理条例》
+衡阳市人民代表大会常务委员会 · 索引公布日 2022-12-21，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff808181857bbb760185864b3fa41acc
+-/
+
+namespace LocalLaw.«湖南省».«衡阳市».«衡阳市机动车停车管理条例».Extra36
+
+/- 原文
+第三十六条　违反本条例第十三条规定,建设单位未按照配建标准建设停车设施的,由自然资源主管部门依照《中华人民共和国城乡规划法》《湖南省实施\<中华人民共和国城乡规划法\>办法》等法律、法规处理。
+-/
+
+/- 建设单位违反第十三条配建要求时的处理职责。建设单位违反第十三条而未按配建标准建设停车设施，由自然资源主管部门依有关法律法规处理。具体处理方式以相关规范为依据。 -/
+def naturalResourcesHandlingRequired (isDeveloper violatesArticle13Standard : Bool) :
+    Bool :=
+  isDeveloper && violatesArticle13Standard
+
+theorem noncompliantDeveloperTriggersHandling :
+    naturalResourcesHandlingRequired true true = true := rfl
+
+example : naturalResourcesHandlingRequired true false = false := by decide
+example : naturalResourcesHandlingRequired false true = false := by decide
+
+end LocalLaw.«湖南省».«衡阳市».«衡阳市机动车停车管理条例».Extra36

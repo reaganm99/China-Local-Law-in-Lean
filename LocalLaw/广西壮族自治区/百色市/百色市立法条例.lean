@@ -32,3 +32,46 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«百色市».«草案征求意见»
+
+
+/- 《百色市立法条例》
+百色市人民代表大会 · 索引公布日 2025-12-09，施行日 2025-12-09
+https://flk.npc.gov.cn/detail?id=ff8081819b5e239c019b684d02c22acc
+-/
+
+namespace LocalLaw.«广西壮族自治区».«百色市».«百色市立法条例».Extra37
+
+/- 原文
+第三十七条　交付市人民代表大会全体会议表决未获通过的法规案，如果提案人认为必须制定该法规，可以按照本条例规定的程序重新向市人民代表大会提出，由主席团决定是否列入会议议程。
+-/
+
+/- 市人民代表大会全体会议表决未获通过的法规案。提案人认为必须制定时，可以依本条例规定的程序重新向市人民代表大会提出，由主席团决定是否列入会议议程。 -/
+structure Reintroduction where
+  failedPlenaryVote : Bool
+  proposerDeemsEnactmentNecessary : Bool
+  followsOrdinanceProcedure : Bool
+  resubmitsToCityCongress : Bool
+  presidiumDecidesToList : Bool
+
+def mayReintroduce (bill : Reintroduction) : Bool :=
+  bill.failedPlenaryVote && bill.proposerDeemsEnactmentNecessary &&
+    bill.followsOrdinanceProcedure && bill.resubmitsToCityCongress
+
+def listedUnderArticle37 (bill : Reintroduction) : Bool :=
+  mayReintroduce bill && bill.presidiumDecidesToList
+
+theorem reintroductionAndAgendaUnderArticle37 (bill : Reintroduction)
+    (failed : bill.failedPlenaryVote = true)
+    (necessary : bill.proposerDeemsEnactmentNecessary = true)
+    (procedure : bill.followsOrdinanceProcedure = true)
+    (recipient : bill.resubmitsToCityCongress = true) :
+    mayReintroduce bill = true ∧
+      (listedUnderArticle37 bill = true ↔ bill.presidiumDecidesToList = true) := by
+  simp [listedUnderArticle37, mayReintroduce, failed, necessary, procedure, recipient]
+
+example : listedUnderArticle37 ⟨true, true, true, true, true⟩ = true := by decide
+example : mayReintroduce ⟨true, true, true, true, false⟩ = true ∧
+    listedUnderArticle37 ⟨true, true, true, true, false⟩ = false := by decide
+example : mayReintroduce ⟨true, true, false, true, true⟩ = false := by decide
+
+end LocalLaw.«广西壮族自治区».«百色市».«百色市立法条例».Extra37

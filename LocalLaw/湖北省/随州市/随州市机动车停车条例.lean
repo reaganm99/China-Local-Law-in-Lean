@@ -53,3 +53,33 @@ example : parkingFacilityFineAllowed false true true 8001 = false := rfl
 example : parkingFacilityFineAllowed true false false 3000 = false := rfl
 
 end LocalLaw.«湖北省».«随州市».«随州市机动车停车条例»
+
+
+/- 《随州市机动车停车条例》
+随州市人民代表大会常务委员会 · 索引公布日 2019-06-26，施行日 2019-09-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c1db969e70039
+-/
+
+namespace LocalLaw.«湖北省».«随州市».«随州市机动车停车条例».Extra14
+
+/- 原文
+第十四条　利用人民防空工程建设停车设施，不得影响战时防空功能。
+-/
+
+/- 利用人民防空工程建设停车设施时保护战时防空功能的义务。工程用于建设停车设施且影响战时防空功能时，违反本条；是否影响作为给定事实。 -/
+def wartimeFunctionViolation (usesCivilDefenseWorksForParking affectsWartimeFunction : Bool) : Bool :=
+  usesCivilDefenseWorksForParking && affectsWartimeFunction
+
+theorem wartimeFunctionViolationIffAffected
+    {usesCivilDefenseWorksForParking affectsWartimeFunction : Bool}
+    (covered : usesCivilDefenseWorksForParking = true) :
+    wartimeFunctionViolation usesCivilDefenseWorksForParking affectsWartimeFunction = true ↔
+      affectsWartimeFunction = true := by
+  subst usesCivilDefenseWorksForParking
+  rfl
+
+example : wartimeFunctionViolation true true = true := by decide
+example : wartimeFunctionViolation true false = false := by decide
+example : wartimeFunctionViolation false true = false := by decide
+
+end LocalLaw.«湖北省».«随州市».«随州市机动车停车条例».Extra14

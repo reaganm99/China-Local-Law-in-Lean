@@ -46,3 +46,44 @@ example : listedVenueDogEntryProhibited true true false = true := by decide
 example : listedVenueDogEntryProhibited false false false = false := by decide
 
 end LocalLaw.«湖南省».«常德市».«常德市养犬管理条例»
+
+
+/- 《常德市养犬管理条例》
+常德市人民代表大会常务委员会 · 索引公布日 2021-12-09，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0fa2996a3904
+-/
+
+namespace LocalLaw.«湖南省».«常德市».«常德市养犬管理条例».Extra21
+
+/- 原文
+第二十一条　军事机关、公安机关、应急管理部门以及动物园、专业表演团体、科研机构等单位因特定用途饲养犬只的，不适用本条例。
+-/
+
+/- 单位因特定用途养犬的适用例外。条文列举的单位因特定用途养犬时排除本条例适用。未列名单位是否属于条文的等单位由外部认定。 -/
+inductive Keeper where
+  | militaryOrgan | publicSecurityOrgan | emergencyManagementDepartment
+  | zoo | professionalPerformanceGroup | researchInstitution
+  | otherUnit (recognizedUnderArticle : Bool)
+  | individual
+
+def coveredUnit (keeper : Keeper) : Bool :=
+  match keeper with
+  | .militaryOrgan | .publicSecurityOrgan | .emergencyManagementDepartment
+  | .zoo | .professionalPerformanceGroup | .researchInstitution => true
+  | .otherUnit recognized => recognized
+  | .individual => false
+
+def exemptUnderArticle (keeper : Keeper) (specificPurpose : Bool) : Bool :=
+  coveredUnit keeper && specificPurpose
+
+theorem exemptionRequiresCoveredUnitAndSpecificPurpose
+    (keeper : Keeper) (specificPurpose : Bool) :
+    exemptUnderArticle keeper specificPurpose = true ↔
+      coveredUnit keeper = true ∧ specificPurpose = true := by
+  simp [exemptUnderArticle]
+
+example : exemptUnderArticle .zoo true = true := by decide
+example : exemptUnderArticle .zoo false = false := by decide
+example : exemptUnderArticle .individual true = false := by decide
+
+end LocalLaw.«湖南省».«常德市».«常德市养犬管理条例».Extra21

@@ -2,7 +2,7 @@
 
 [返回四川省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 11 件，含 405 条规则和 8 条施行日。
+候选 **11 件**。其中 11 件合计 **468 条**，0 件条数待核。已开始 11 件，含 459 条规则和 9 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -208,6 +208,46 @@ example : satisfiesExtractionRestrictions false false false = false := rfl
 
 </details>
 
+> 第二十一条　安宁河流域禁止下列行为：
+> （一）在河道管理范围内修建围堤、阻水渠道、阻水道路；建设妨碍行洪的建筑物、构筑物以及从事影响河势稳定、危害河岸堤防安全和其他妨碍河道行洪的活动；种植高杆农作物、芦苇、杞柳、荻柴和树木（堤防防护林除外）；设置拦河渔具；堆放、倾倒、掩埋、弃置、处理固体废物、畜禽污染物或者其他污染物；
+> （二）在堤防和护堤地，建房、放牧、开渠、打井、挖窖、葬坟、晒粮、存放物料、开采地下资源、进行考古发掘以及开展集市贸易活动；
+> （三）向水体排放油类、酸液、碱液、剧毒废液或者排放、倾倒工业废渣、垃圾等废弃物；
+> （四）向河道内丢弃农药、农药包装物、秸秆、农膜等农业废弃物；
+> （五）在河道内清洗装贮过油类或者有毒污染物的车辆、容器、包装物；
+> （六）使用禁用的农药；
+> （七）在养殖业中使用禁用的药品和其他化合物，或者将人用药品用于动物；
+> （八）法律、法规禁止的其他行为。
+
+[第 21 条 · 流域内河道及水体的部分禁止行为 · 查看 Lean 形式化](凉山彝族自治州安宁河流域保护条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 流域内河道及水体的部分禁止行为。安宁河流域内禁止在河道管理范围内倾倒固体废物、在堤防和护堤地建房、向水体排放油类、向河道弃置农业废弃物以及使用禁用农药 -/
+inductive RiverActivity where
+  | solidWasteDisposal | houseBuilding | oilDischarge | agriculturalWasteDisposal | bannedPesticideUse
+
+inductive RiverLocation where
+  | managedChannel | channel | leveeOrProtectedLand | waterBody | otherBasinLand
+
+def bannedRiverActivity (insideBasin : Bool) (location : RiverLocation) (activity : RiverActivity) : Bool :=
+  insideBasin && match location, activity with
+  | .managedChannel, .solidWasteDisposal | .channel, .solidWasteDisposal => true
+  | .leveeOrProtectedLand, .houseBuilding => true
+  | .waterBody, .oilDischarge => true
+  | .channel, .agriculturalWasteDisposal => true
+  | _, .bannedPesticideUse => true
+  | _, _ => false
+
+theorem bannedRiverActivityBoundary : bannedRiverActivity true .leveeOrProtectedLand .houseBuilding = true ∧ bannedRiverActivity true .otherBasinLand .houseBuilding = false := by decide
+
+example : bannedRiverActivity true .waterBody .oilDischarge = true := by decide
+example : bannedRiverActivity false .managedChannel .solidWasteDisposal = false := by decide
+```
+
+</details>
+
 > 第三十七条　安宁河流域县级以上地方人民政府应当将地质灾害防治工作纳入国民经济和社会发展规划，保障地质灾害防治经费。
 > 在安宁河流域地质灾害易发区内进行工程建设，应当在可行性研究阶段进行地质灾害危险性评估，并将评估结果作为可行性研究报告的组成部分；可行性研究报告未包含地质灾害危险性评估结果的，不得批准其可行性研究报告。
 
@@ -286,6 +326,90 @@ example : mayComplain false false = false := rfl
 
 索引公布日 2021-01-28，施行日 2021-02-01。
 
+> 第一条　为了科学预防和扑救森林草原火灾，保障人民生命财产安全，保护森林草原资源，维护生态安全，根据《中华人民共和国森林法》《中华人民共和国草原法》《中华人民共和国消防法》等有关法律法规，结合凉山彝族自治州（以下简称自治州）实际，制定本条例。
+
+[第 1 条 · 立法目的中列举的保护目标 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的中列举的保护目标。人民生命财产安全、森林草原资源及生态安全均为列明的保护目标 -/
+def coversStatedProtectivePurposes (protectPeopleAndProperty protectForestAndGrassResources protectEcologicalSecurity : Bool) : Bool := protectPeopleAndProperty && protectForestAndGrassResources && protectEcologicalSecurity
+
+theorem coversStatedProtectivePurposesRequiresProtectEcologicalSecurity (x : Bool) :
+    coversStatedProtectivePurposes true true x = x := by
+  simp [coversStatedProtectivePurposes]
+
+example : coversStatedProtectivePurposes true true true = true := by decide
+example : coversStatedProtectivePurposes true true false = false := by decide
+```
+
+</details>
+
+> 第二条　本条例适用于自治州行政区域内的森林、林木、林地、草原及草地火灾的预防、扑救和处置。
+
+[第 2 条 · 地域、对象和事项适用范围 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L80)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域、对象和事项适用范围。适用于自治州内森林、林木、林地、草原及草地火灾预防、扑救或处置 -/
+def withinFireRegulation (insidePrefecture listedLandOrVegetation preventionSuppressionOrDisposal : Bool) : Bool := insidePrefecture && listedLandOrVegetation && preventionSuppressionOrDisposal
+
+theorem withinFireRegulationRequiresPreventionSuppressionOrDisposal (x : Bool) :
+    withinFireRegulation true true x = x := by
+  simp [withinFireRegulation]
+
+example : withinFireRegulation true true true = true := by decide
+example : withinFireRegulation true true false = false := by decide
+```
+
+</details>
+
+> 第三条　森林草原防灭火工作坚持人民至上、生命至上、预防为主、防灭结合、科学扑救、安全第一的方针，坚持政府领导、部门协作、分级负责、分级响应、属地管理、社会参与的原则。
+
+[第 3 条 · 森林草原防灭火工作的组织原则 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 森林草原防灭火工作的组织原则。实行政府领导、部门协作、分级负责、分级响应、属地管理和社会参与 -/
+def implementsGovernancePrinciples (governmentLeadership departmentalCooperation tieredResponsibility tieredResponse territorialManagement socialParticipation : Bool) : Bool := governmentLeadership && departmentalCooperation && tieredResponsibility && tieredResponse && territorialManagement && socialParticipation
+
+theorem implementsGovernancePrinciplesRequiresSocialParticipation (x : Bool) :
+    implementsGovernancePrinciples true true true true true x = x := by
+  simp [implementsGovernancePrinciples]
+
+example : implementsGovernancePrinciples true true true true true true = true := by decide
+example : implementsGovernancePrinciples true true true true true false = false := by decide
+```
+
+</details>
+
+> 第四条　森林草原防灭火工作实行自治州、县（市）、乡（镇）人民政府行政首长负责制。推行林长制，组织落实森林草原防灭火责任和措施。分级落实管护责任，逐级签订森林草原防灭火责任书，纳入目标考核管理。
+
+[第 4 条 · 行政领导和管护责任安排 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L108)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政领导和管护责任安排。州县乡实行行政首长负责制，推行林长制，分级落实管护、逐级签订责任书并纳入目标考核 -/
+def implementsResponsibilitySystem (chiefExecutiveResponsibility forestChiefSystem tieredStewardship signedResponsibilityDocuments includedInPerformanceAssessment : Bool) : Bool := chiefExecutiveResponsibility && forestChiefSystem && tieredStewardship && signedResponsibilityDocuments && includedInPerformanceAssessment
+
+theorem implementsResponsibilitySystemRequiresIncludedInPerformanceAssessment (x : Bool) :
+    implementsResponsibilitySystem true true true true x = x := by
+  simp [implementsResponsibilitySystem]
+
+example : implementsResponsibilitySystem true true true true true = true := by decide
+example : implementsResponsibilitySystem true true true true false = false := by decide
+```
+
+</details>
+
 > 第五条　自治州、县（市）人民政府应当将森林草原防灭火基础设施建设纳入国民经济和社会发展规划及年度工作计划，将森林草原火灾预防、扑救、装备和队伍建设等防灭火经费列入本级预算。
 > 自治州、县（市）人民政府应当利用地理信息技术、大数据、智能识别监控等现代科技手段，加强森林草原防灭火实用技术推广应用，实现人防、物防和技防相结合。结合实际，建立森林草原防灭火社会投入机制。
 
@@ -316,6 +440,29 @@ example : ¬ article5PlanningAndBudget true false true := by
 
 </details>
 
+> 第六条　森林草原防灭火工作涉及两个以上行政区域的，县（市）、乡（镇）人民政府应当建立森林草原防灭火联防机制，划定联防区域，明确联防职责，实行信息共享，制定联防措施。
+
+[第 6 条 · 跨行政区域联防 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L122)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 跨行政区域联防。涉及至少两个行政区域时，县市及乡镇政府应建立联防机制、划定区域、明确职责、共享信息并制定联防措施 -/
+def crossAreaCoordination (areas : Nat) (countyOrTownship : Bool) : Bool :=
+  countyOrTownship && decide (2 ≤ areas)
+
+def jointDefenseArrangements (mechanism region duties information measures : Bool) : Bool :=
+  mechanism && region && duties && information && measures
+
+theorem crossAreaCoordinationBoundary : crossAreaCoordination 2 true = true ∧ crossAreaCoordination 1 true = false := by decide
+
+example : jointDefenseArrangements true true true true true = true := by decide
+example : jointDefenseArrangements true true true false true = false := by decide
+```
+
+</details>
+
 > 第七条　任何单位和个人有预防森林草原火灾、报告火情、提供火灾案件线索的义务。
 > 县（市）人民政府应当建立有奖举报制度。
 > 自治州、县（市）人民政府应当按照国家有关规定，对森林草原防灭火工作有突出贡献的单位和个人给予表彰或者奖励。
@@ -341,6 +488,1081 @@ example : article7Recognition true false true := by
 
 example : ¬ article7Recognition true false false := by
   simp [article7Recognition]
+```
+
+</details>
+
+> 第八条　自治州、县（市）人大常委会应当通过听取和审议专项工作报告等方式加强对同级人民政府森林草原防灭火工作的监督。自治州、县（市）、乡（镇）人民政府应当每年向本级人大或常委会报告森林草原防灭火工作情况。
+
+[第 8 条 · 人大监督和政府年度报告 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L138)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人大监督和政府年度报告。州县人大常委会监督同级政府，州县乡政府每年向本级人大或常委会报告 -/
+inductive LocalLevel where
+  | prefecture | county | township
+  deriving DecidableEq
+
+def annualLegislativeReport (government legislature : LocalLevel) (year reportsFor : Nat) : Bool :=
+  decide (government = legislature ∧ year = reportsFor)
+
+def standingCommitteeSupervision (committee government : LocalLevel) : Bool :=
+  decide (committee = government ∧ committee ≠ .township)
+
+theorem annualLegislativeReportBoundary : annualLegislativeReport .township .township 2022 2022 = true ∧ standingCommitteeSupervision .township .township = false := by decide
+
+example : standingCommitteeSupervision .county .county = true := by decide
+example : annualLegislativeReport .county .prefecture 2022 2022 = false := by decide
+```
+
+</details>
+
+> 第九条　自治州、县（市）人民政府应当设立森林草原防灭火指挥部，指挥部由本级人民政府、林业和草原主管部门、应急管理部门、公安部门、国家综合性消防救援队伍等成员单位组成，设指挥长、专职副指挥长。
+> 指挥部根据本区域实际情况，负责科学规划建设防灭火基础设施，组建扑救力量并合理布防，储备火灾扑救装备物资，制定防灭火会商研判、信息联络、档案管理等制度，建立森林草原火灾扑救专家库，集中统一指挥、组织协调和督促指导森林草原防灭火工作。
+
+[第 9 条 · 设立指挥部、领导岗位和工作制度 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L158)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设立指挥部、领导岗位和工作制度。州县政府应设指挥部，设指挥长、专职副指挥长并由指挥部履行统一指挥协调督导职责 -/
+def establishesCommandBody (prefectureOrCounty commandEstablished commanderAppointed fullTimeDeputyAppointed unifiedCoordinationAndSupervision : Bool) : Bool := prefectureOrCounty && commandEstablished && commanderAppointed && fullTimeDeputyAppointed && unifiedCoordinationAndSupervision
+
+theorem establishesCommandBodyRequiresUnifiedCoordinationAndSupervision (x : Bool) :
+    establishesCommandBody true true true true x = x := by
+  simp [establishesCommandBody]
+
+example : establishesCommandBody true true true true true = true := by decide
+example : establishesCommandBody true true true true false = false := by decide
+```
+
+</details>
+
+> 第十条　自治州、县（市）人民政府林业和草原主管部门履行森林草原防火工作行业管理责任，具体负责森林草原火灾预防相关工作,指导开展防火巡护、火源管理、日常检查、宣传教育、防火设施建设和初期火情处置等。
+> 自治州、县（市）人民政府应急管理部门负责地方综合性应急救援队伍建设管理，组织协调救援力量参与森林草原火灾应急处置和群众救助保障。综合指导森林草原火灾防控，开展森林草原火灾综合监测预警、组织指导协调森林草原火灾的扑救及应急救援。
+> 自治州、县（市）人民政府公安部门负责火场警戒、交通疏导、治安维护、火案侦破等。
+> 其他有关部门按照职责分工负责森林草原防灭火相关工作。
+
+[第 10 条 · 州县有关部门职责分工 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L173)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州县有关部门职责分工。林草主管部门负责防火行业管理和预防指导，应急管理部门负责队伍管理和救援协调，公安部门负责治安维护和火案侦破 -/
+inductive FireAgency where
+  | forestry | emergency | police
+
+inductive AgencyDuty where
+  | preventionGuidance | responseCoordination | fireInvestigation
+
+def assignedAgencyDuty : FireAgency → AgencyDuty → Bool
+  | .forestry, .preventionGuidance => true
+  | .emergency, .responseCoordination => true
+  | .police, .fireInvestigation => true
+  | _, _ => false
+
+theorem assignedAgencyDutyBoundary : assignedAgencyDuty .forestry .preventionGuidance = true ∧ assignedAgencyDuty .forestry .responseCoordination = false := by decide
+
+example : assignedAgencyDuty .emergency .responseCoordination = true := by decide
+example : assignedAgencyDuty .police .preventionGuidance = false := by decide
+```
+
+</details>
+
+> 第十一条　自治州、县（市）人民政府应当制定国家综合性消防救援队伍、地方专业扑火队伍、半专业扑火队伍联防、联训、联动工作机制，明确组织架构、联动程序、信息支撑、责任分工和综合保障，发挥扑火队伍整体作战效能。县（市）人民政府应当根据火险区划等级，确定地方专业扑火队伍规模。
+> 县（市）人民政府应当为专业、半专业扑救队伍配备专业装备，保障经济待遇，购买人身意外伤害保险；可以为专业扑救人员办理社会保险；鼓励村（居）民委员会为群众扑救队伍人员购买人身意外伤害保险。
+
+[第 11 条 · 县市队伍待遇和保险义务 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L198)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县市队伍待遇和保险义务。县市政府应当保障专业、半专业扑救队伍经济待遇并购买人身意外伤害保险 -/
+def countyCrewPersonalProtections (countyGovernment professionalOrSemiProfessionalCrew economicBenefits accidentInsurance : Bool) : Bool := countyGovernment && professionalOrSemiProfessionalCrew && economicBenefits && accidentInsurance
+
+theorem countyCrewPersonalProtectionsRequiresAccidentInsurance (x : Bool) :
+    countyCrewPersonalProtections true true true x = x := by
+  simp [countyCrewPersonalProtections]
+
+example : countyCrewPersonalProtections true true true true = true := by decide
+example : countyCrewPersonalProtections true true true false = false := by decide
+```
+
+</details>
+
+> 第十二条　自治州、县（市）人民政府林业和草原主管部门的国有林草护林护草人员，负责辖区内国有林草管护及森林草原火灾预防、报告及初期处置等任务。
+
+[第 12 条 · 国有林草护林护草人员职责 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L213)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国有林草护林护草人员职责。州县林草主管部门的国有林草护林护草人员对辖区内国有林草负有管护及防火预防、报告和初期处置之责 -/
+def stateOwnedStewardshipDuties (stateForestryOrGrasslandRanger insideJurisdiction stateOwnedForestOrGrassland : Bool) : Bool := stateForestryOrGrasslandRanger && insideJurisdiction && stateOwnedForestOrGrassland
+
+theorem stateOwnedStewardshipDutiesRequiresStateOwnedForestOrGrassland (x : Bool) :
+    stateOwnedStewardshipDuties true true x = x := by
+  simp [stateOwnedStewardshipDuties]
+
+example : stateOwnedStewardshipDuties true true true = true := by decide
+example : stateOwnedStewardshipDuties true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　乡（镇）人民政府、街道办事处和自然保护区、风景名胜区、森林公园、林场等相关管理单位应当根据实际需要建立相应的森林草原防灭火队伍，与承担森林草原防灭火任务的村（居）民委员会组建的群众扑救队伍，共同负责森林草原火灾预防和初期火情处置。
+
+[第 13 条 · 基层政府、街道及管理单位组建义务 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L227)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 基层政府、街道及管理单位组建义务。乡镇政府、街道办事处及列举的相关管理单位按照实际需要建立防灭火队伍 -/
+def localCrewFormationRequired (coveredGovernmentOfficeOrManager actualNeedForCrew : Bool) : Bool := coveredGovernmentOfficeOrManager && actualNeedForCrew
+
+theorem localCrewFormationRequiredRequiresActualNeedForCrew (x : Bool) :
+    localCrewFormationRequired true x = x := by
+  simp [localCrewFormationRequired]
+
+example : localCrewFormationRequired true true = true := by decide
+example : localCrewFormationRequired true false = false := by decide
+```
+
+</details>
+
+> 第十四条　有森林草原防火任务的单位应当履行下列职责：
+> （一）组织开展防灭火安全培训教育活动；
+> （二）制定防火方案、火灾应急处置措施，建立防火责任制度，确定防火责任区、责任人、工作指标任务等；
+> （三）组织开展防火工作检查、火源管理、隐患排查及整改，及时消除火灾隐患；
+> （四）定期检查、维护防灭火基础设施、设备和宣传标志；
+> （五）协助做好火灾扑救、后勤保障及灾后处置工作；
+> （六）其他法律法规规定的职责。
+
+[第 14 条 · 有防火任务单位的方案与责任制度职责 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L241)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有防火任务单位的方案与责任制度职责。有防火任务单位须制定防火方案及应急措施、建立责任制度并确定责任区、责任人和工作指标任务 -/
+def unitFireManagementPlan (hasPreventionAssignment preventionPlan emergencyMeasures responsibilitySystem assignedArea responsiblePerson workTargets : Bool) : Bool := hasPreventionAssignment && preventionPlan && emergencyMeasures && responsibilitySystem && assignedArea && responsiblePerson && workTargets
+
+theorem unitFireManagementPlanRequiresWorkTargets (x : Bool) :
+    unitFireManagementPlan true true true true true true x = x := by
+  simp [unitFireManagementPlan]
+
+example : unitFireManagementPlan true true true true true true true = true := by decide
+example : unitFireManagementPlan true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　自治州、县（市）人民政府林业和草原主管部门应当会同本级应急管理、发展改革、财政、交通运输等部门，根据上一级森林草原防火规划，结合本地实际编制森林草原防火规划，报本级人民政府批准后组织实施。
+> 森林草原防火规划应当包括森林草原防火现状分析、防火目标、火险期、火险等级、火险区划、防火经费、基础设施、物资储备、扑救队伍、人员培训、宣传教育、预警监测、科技支撑、防火保障措施等方面的内容。
+
+[第 15 条 · 林草主管部门规划的编制与实施 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L261)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 林草主管部门规划的编制与实施。州县林草部门会同本级有关部门，以本地实际和上一级规划为编制依据，报本级政府批准后实施 -/
+def preventionPlanImplementation (jointlyPrepared basedOnLocalCircumstances basedOnSuperiorPlan approvedBySameLevelGovernment : Bool) : Bool := jointlyPrepared && basedOnLocalCircumstances && basedOnSuperiorPlan && approvedBySameLevelGovernment
+
+theorem preventionPlanImplementationRequiresApprovedBySameLevelGovernment (x : Bool) :
+    preventionPlanImplementation true true true x = x := by
+  simp [preventionPlanImplementation]
+
+example : preventionPlanImplementation true true true true = true := by decide
+example : preventionPlanImplementation true true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　自治州、县（市）人民政府应急管理部门应当结合当地实际编制森林草原火灾应急预案，报本级人民政府批准，并报上一级人民政府应急管理部门备案。
+> 县（市）人民政府应当组织乡（镇）人民政府、有森林草原防灭火任务的街道办事处、林业草原经营管理单位和个人，根据森林草原火灾应急预案制定森林草原火灾应急处置办法。
+> 森林草原火灾应急预案和森林草原火灾应急处置办法应当适时修订。
+> 自治州、县（市）人民政府及有关部门应当每年组织森林草原火灾应急预案演练。
+
+[第 16 条 · 州县应急预案批准及备案 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L276)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州县应急预案批准及备案。州县应急管理部门结合当地实际编制本级预案，报本级政府批准及上一级应急管理部门备案 -/
+def emergencyPlanProcedure (responsibleEmergencyDepartment reflectsLocalCircumstances sameLevelApproval higherEmergencyDepartmentFiling : Bool) : Bool := responsibleEmergencyDepartment && reflectsLocalCircumstances && sameLevelApproval && higherEmergencyDepartmentFiling
+
+theorem emergencyPlanProcedureRequiresHigherEmergencyDepartmentFiling (x : Bool) :
+    emergencyPlanProcedure true true true x = x := by
+  simp [emergencyPlanProcedure]
+
+example : emergencyPlanProcedure true true true true = true := by decide
+example : emergencyPlanProcedure true true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　每年1月1日至6月30日为全州森林防火期，其中，上年度10月1日至12月30日为全州森林防火前置期。11月20日至次年6月30日为全州草原防火期，1月10日至5月20日为全州森林草原高火险期。
+> 县（市）人民政府可以结合本地实际延长森林草原防火期和高火险期，向社会公布，并报上一级人民政府和森林草原防灭火指挥部备案。森林防火前置期内相关职能部门应当明确防灭火责任、清除隐患、落实防控措施。高火险期内，自治州、县（市）人民政府应当发布禁火令，高火险区严禁一切野外用火；对可能引起森林草原火灾的居民生活用火应当严格管理。
+
+[第 17 条 · 全州统一时段与延长期手续 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L293)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全州统一时段与延长期手续。核对森林防火期、森林防火前置期、跨年草原防火期和高火险期的起止边界，县市延长期须公布并向两个上级主体备案 -/
+def forestryPreventionPeriod (monthDay : Nat) : Bool :=
+  decide (101 ≤ monthDay ∧ monthDay ≤ 630)
+
+def forestryPreparationPeriod (monthDay : Nat) : Bool :=
+  decide (1001 ≤ monthDay ∧ monthDay ≤ 1230)
+
+def grasslandPreventionPeriod (monthDay : Nat) : Bool :=
+  decide (1120 ≤ monthDay ∨ (101 ≤ monthDay ∧ monthDay ≤ 630))
+
+def highRiskPeriod (monthDay : Nat) : Bool :=
+  decide (110 ≤ monthDay ∧ monthDay ≤ 520)
+
+def countyExtensionProcedure (extension publicNotice governmentFiling commandFiling : Bool) : Bool :=
+  extension && publicNotice && governmentFiling && commandFiling
+
+theorem forestryPreventionPeriodBoundary : forestryPreventionPeriod 101 = true ∧ forestryPreventionPeriod 701 = false ∧ forestryPreparationPeriod 1230 = true ∧ forestryPreparationPeriod 1231 = false ∧ grasslandPreventionPeriod 1120 = true ∧ grasslandPreventionPeriod 1119 = false ∧ highRiskPeriod 520 = true ∧ highRiskPeriod 521 = false := by decide
+
+example : grasslandPreventionPeriod 630 = true := by decide
+example : countyExtensionProcedure true true true false = false := by decide
+```
+
+</details>
+
+> 第十八条　县（市）人民政府应当根据本行政区域内森林草原资源分布状况、火灾发生规律及危险等级，将森林草原一定范围划定为防火区或者高火险区，并向社会公布。
+
+[第 18 条 · 县市政府划区与公布 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L319)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县市政府划区与公布。县市以辖区资源分布、火灾发生规律及危险等级划定防火区或高火险区，并向社会公布 -/
+def countyZoneDesignation (countyGovernment considersResourceDistribution considersFirePatterns considersRiskGrade publiclyAnnounced : Bool) : Bool := countyGovernment && considersResourceDistribution && considersFirePatterns && considersRiskGrade && publiclyAnnounced
+
+theorem countyZoneDesignationRequiresPubliclyAnnounced (x : Bool) :
+    countyZoneDesignation true true true true x = x := by
+  simp [countyZoneDesignation]
+
+example : countyZoneDesignation true true true true true = true := by decide
+example : countyZoneDesignation true true true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　自治州、县（市）人民政府及其有关部门应当按照森林草原防火规划建设配备以下森林草原防灭火基础设施、设备：
+> （一）火险预警、火情监测设施，森林草原防火预警监测系统；
+> （二）输配电线路、应急通信设施、防火阻隔离系统、防灭火通道、生物隔离带、避雷设施等；
+> （三）防火瞭望台、检查站、物资储备库、队伍营房、训练场等；
+> （四）信息指挥、通讯、信息化视频监控、红外线探火、护林员智能管理等系统；
+> （五）水池、水窖、储水罐、输水管网、取水点等蓄水输水设施；
+> （六）无人机、交通运输工具、灭火机具、气象灾害防御设施、扑火队伍防护装备；
+> （七）森林草原高火险区停机坪、航空消防设施；
+> （八）其他应当建设配备的设施。
+
+[第 19 条 · 政府及有关部门的规划落实责任 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L333)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府及有关部门的规划落实责任。州县人民政府及其有关部门应按照森林草原防火规划履行建设配备职责 -/
+def plannedGovernmentProvision (prefectureCountyOrResponsibleDepartment provisionUnderFirePreventionPlan : Bool) : Bool := prefectureCountyOrResponsibleDepartment && provisionUnderFirePreventionPlan
+
+theorem plannedGovernmentProvisionRequiresProvisionUnderFirePreventionPlan (x : Bool) :
+    plannedGovernmentProvision true x = x := by
+  simp [plannedGovernmentProvision]
+
+example : plannedGovernmentProvision true true = true := by decide
+example : plannedGovernmentProvision true false = false := by decide
+```
+
+</details>
+
+> 第二十条　县（市）人民政府、乡（镇）人民政府、街道办事处应当按照属地管理划定责任区，确定责任单位和责任人，实行森林草原防火网格化管理，发挥森林草原防火群防群治作用。
+> 县（市）人民政府应当对城镇、村落、厂矿、寺庙、重要设施周边可能造成重大风险的火灾隐患进行排查，清理林缘、路缘、房缘生活垃圾、枯立木、枯枝落叶、杂草、残留玻璃制品等可能造成火灾发生或者扩大的危险物品。
+
+[第 20 条 · 防火责任区组建 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L355)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防火责任区组建。县市、乡镇政府及街道办按属地管理划定责任区，确定责任单位和人员并实行网格化管理 -/
+def territorialPreventionAssignment (countyTownshipOrStreetOffice territorialArea responsibleUnit responsiblePerson gridManagement : Bool) : Bool := countyTownshipOrStreetOffice && territorialArea && responsibleUnit && responsiblePerson && gridManagement
+
+theorem territorialPreventionAssignmentRequiresGridManagement (x : Bool) :
+    territorialPreventionAssignment true true true true x = x := by
+  simp [territorialPreventionAssignment]
+
+example : territorialPreventionAssignment true true true true true = true := by decide
+example : territorialPreventionAssignment true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　自治州、县（市）、乡（镇）人民政府、街道办事处应当组织开展防灭火宣传教育，普及防火安全知识，提高公民的防火意识和自我保护能力：
+> （一）每年12月为全州森林草原防灭火重点宣传月。宣传部门应当充分利用报刊、广播电视、政务微博、互联网等媒体媒介开展防灭火公益宣传；
+> （二）防火期内执法单位应当及时向社会发布防火公益宣传信息；
+> （三）学校每学期开学时应当对在校师生集中开展森林草原防灭火安全宣传教育；
+> （四）交通运输经营者应当对其进入森林草原防火区的人员进行防灭火安全宣传教育，旅游景区管理机构应当向游客进行防灭火安全宣传教育；
+> （五）有森林草原防灭火责任的其他单位，应当结合工作实际开展防灭火安全宣传。
+
+[第 21 条 · 学校安全宣传时间、受众和重点宣传月 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L370)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 学校安全宣传时间、受众和重点宣传月。学校每学期开学应面向在校师生集中宣传教育，每年十二月为全州重点宣传月 -/
+def schoolOpeningEducation (school startOfTerm currentStudentOrTeacher : Bool) : Bool :=
+  school && startOfTerm && currentStudentOrTeacher
+
+def keyPublicityMonth (month : Nat) : Bool := decide (month = 12)
+
+theorem schoolOpeningEducationBoundary : keyPublicityMonth 12 = true ∧ keyPublicityMonth 11 = false := by decide
+
+example : schoolOpeningEducation true true true = true := by decide
+example : schoolOpeningEducation true false true = false := by decide
+```
+
+</details>
+
+> 第二十二条　自治州、县（市）人民政府在规划建设防火阻隔系统时，应当与群众出行、产业发展、乡村旅游和输变电线路设施等项目共同实施。
+
+[第 22 条 · 州县政府规划建设的项目协调义务 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L390)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州县政府规划建设的项目协调义务。州县政府规划建设防火阻隔系统时，与群众出行、产业发展、乡村旅游和输变电线路设施等项目共同实施 -/
+def governmentCoordinatesProjects (prefectureOrCountyGovernment planningOrBuildingBarrierSystem carriedOutWithAssociatedProjects : Bool) : Bool := prefectureOrCountyGovernment && planningOrBuildingBarrierSystem && carriedOutWithAssociatedProjects
+
+theorem governmentCoordinatesProjectsRequiresCarriedOutWithAssociatedProjects (x : Bool) :
+    governmentCoordinatesProjects true true x = x := by
+  simp [governmentCoordinatesProjects]
+
+example : governmentCoordinatesProjects true true true = true := by decide
+example : governmentCoordinatesProjects true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　依法设立的临时性森林草原防火检查站，应当履行下列职责：
+> （一）检查和登记进入防火区的车辆、人员；
+> （二）开展森林草原防火知识宣传教育；
+> （三）清查、阻止进入防火区人员携带火种和易燃、易爆物品；
+> （四）禁止不符合防火安全要求的机动车辆进入防火区；
+> （五）消除其他影响防火安全的隐患。
+> 任何单位和个人应当配合检查。
+
+[第 23 条 · 依法设立临时检查站的检查配合义务 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L404)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法设立临时检查站的检查配合义务。任何单位和个人均应配合依法设立临时防火检查站对进入防火区的车辆、人员所作的检查 -/
+def checkpointCooperationDue (lawfullyEstablishedTemporaryStation enteringPreventionZone vehicleOrPersonUnderInspection : Bool) : Bool := lawfullyEstablishedTemporaryStation && enteringPreventionZone && vehicleOrPersonUnderInspection
+
+theorem checkpointCooperationDueRequiresVehicleOrPersonUnderInspection (x : Bool) :
+    checkpointCooperationDue true true x = x := by
+  simp [checkpointCooperationDue]
+
+example : checkpointCooperationDue true true true = true := by decide
+example : checkpointCooperationDue true true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　县（市）森林草原防灭火指挥部应当按照计划烧除相关规程，组织林业和草原、应急管理、生态环境、气象等部门，强化可燃物治理，因地制宜、科学制定可燃物计划烧除方案。计划烧除方案经同级人民政府批准后组织实施。
+> 不具备计划烧除条件的，应当开设防火隔离带或者采取人工割除等方法清除可燃物，消除火灾隐患。
+
+[第 24 条 · 计划烧除方案的组织与审批 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L424)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计划烧除方案的组织与审批。县市指挥部组织有关部门拟定方案，方案经同级人民政府批准后组织实施 -/
+def approvedPlanImplementation (countyCommandOrganizesDepartments planPrepared approvedBySameLevelGovernment : Bool) : Bool := countyCommandOrganizesDepartments && planPrepared && approvedBySameLevelGovernment
+
+theorem approvedPlanImplementationRequiresApprovedBySameLevelGovernment (x : Bool) :
+    approvedPlanImplementation true true x = x := by
+  simp [approvedPlanImplementation]
+
+example : approvedPlanImplementation true true true = true := by decide
+example : approvedPlanImplementation true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　自治州、县（市）、乡（镇）人民政府应当鼓励社会力量以适当方式积极参与森林草原防火工作。优选有利于生态恢复、环境保护和高性价比的新技术工艺材料构筑森林草原区交通道路、机械设施设备停放等场所。
+
+[第 25 条 · 州县乡政府鼓励社会力量参与 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L439)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 州县乡政府鼓励社会力量参与。州县乡政府应当鼓励社会力量以适当方式参与森林草原防火工作 -/
+def publicParticipationPromotion (prefectureCountyOrTownshipGovernment appropriateParticipationInPrevention : Bool) : Bool := prefectureCountyOrTownshipGovernment && appropriateParticipationInPrevention
+
+theorem publicParticipationPromotionRequiresAppropriateParticipationInPrevention (x : Bool) :
+    publicParticipationPromotion true x = x := by
+  simp [publicParticipationPromotion]
+
+example : publicParticipationPromotion true true = true := by decide
+example : publicParticipationPromotion true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　乡（镇）人民政府和相关责任主体应当加强属地自主搬迁和林区草场放牧管理，明确责任，落实护林防火巡查工作。
+
+[第 26 条 · 乡镇政府和相关责任主体的属地职责 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L453)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡镇政府和相关责任主体的属地职责。乡镇政府及相关责任主体加强属地自主搬迁和林区草场放牧管理，明确责任并落实护林防火巡查 -/
+def territorialManagementDuties (townshipOrResponsibleParty managesLocalRelocation managesGrazing assignsResponsibility implementsPatrol : Bool) : Bool := townshipOrResponsibleParty && managesLocalRelocation && managesGrazing && assignsResponsibility && implementsPatrol
+
+theorem territorialManagementDutiesRequiresImplementsPatrol (x : Bool) :
+    territorialManagementDuties true true true true x = x := by
+  simp [territorialManagementDuties]
+
+example : territorialManagementDuties true true true true true = true := by decide
+example : territorialManagementDuties true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　林草场管护区、森林草原经营单位和个人应当划定防火责任区，确定防火责任人责任。
+> 旅游区、公园、景区由开发单位负责开发范围内的森林草原防火工作。
+> 位于林区和牧区的开发区、工业区、工程建设区等，应当按照管理建设责任制，承担相关森林草原防火责任。
+
+[第 27 条 · 经营管理和开发主体的防火责任 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L467)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营管理和开发主体的防火责任。经营管理主体划定责任区并确定防火责任人，旅游区、公园和景区的开发单位负责开发范围内防火 -/
+def operatorAssignments (operator area responsiblePerson : Bool) : Bool :=
+  operator && area && responsiblePerson
+
+def developerFireDuty (developer listedTourismSite withinDevelopedArea : Bool) : Bool :=
+  developer && listedTourismSite && withinDevelopedArea
+
+theorem developerFireDutyBoundary : developerFireDuty true true false = false := by decide
+
+example : operatorAssignments true true true = true := by decide
+example : operatorAssignments true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　森林草原防火期内，自治州、县（市）、乡（镇）人民政府和街道办事处、村（居）民委员会应当四级联动，开展二十四小时轮流值班值守、巡山护林等工作。
+
+[第 28 条 · 防火期四级联动和值班 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L485)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防火期四级联动和值班。防火期内州、县市、乡镇或街道及村居委会四级联动，开展二十四小时轮流值班 -/
+def fourTierDuty (inPeriod prefecture county townshipOrStreet committee : Bool)
+    (dutyHours : Nat) : Bool :=
+  inPeriod && prefecture && county && townshipOrStreet && committee && decide (dutyHours = 24)
+
+theorem fourTierDutyBoundary : fourTierDuty true true true true true 24 = true ∧ fourTierDuty true true true true true 23 = false := by decide
+
+example : fourTierDuty true true true true true 24 = true := by decide
+example : fourTierDuty false true true true true 24 = false := by decide
+```
+
+</details>
+
+> 第二十九条　自治州、县（市）森林草原防灭火指挥部或者林业和草原主管部门应当定期组织开展森林草原防灭火安全检查。对检查中发现的火灾隐患应当下达火灾隐患整改通知书，责令限期整改，消除隐患。
+
+[第 29 条 · 发现隐患后的责令整改 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L499)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 发现隐患后的责令整改。州县指挥部或林草主管部门检查发现隐患，应下达通知书并责令限期整改 -/
+def rectificationOrderRequired (competentInspectionBody hazardFoundDuringInspection : Bool) : Bool := competentInspectionBody && hazardFoundDuringInspection
+
+theorem rectificationOrderRequiredRequiresHazardFoundDuringInspection (x : Bool) :
+    rectificationOrderRequired true x = x := by
+  simp [rectificationOrderRequired]
+
+example : rectificationOrderRequired true true = true := by decide
+example : rectificationOrderRequired true false = false := by decide
+```
+
+</details>
+
+> 第三十条　森林草原防火期内，发生七级以上大风，穿越森林草原高火险区配电线路的电力设备产权人可以按照规定采取停运避险等措施，险情消除及时恢复供电。
+
+[第 30 条 · 产权人的有条件权限及恢复供电义务 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L513)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 产权人的有条件权限及恢复供电义务。防火期内遇七级以上大风，穿越高火险区的配电设备产权人可按规定采取停运避险等措施，险情消除后及时恢复供电 -/
+def powerOwnerEmergencyAuthority (inPeriod owner crossesHighRiskArea : Bool) (windGrade : Nat) : Bool :=
+  inPeriod && owner && crossesHighRiskArea && decide (7 ≤ windGrade)
+
+def restoreSupplyRequired (suspended dangerCleared : Bool) : Bool := suspended && dangerCleared
+
+theorem powerOwnerEmergencyAuthorityBoundary : powerOwnerEmergencyAuthority true true true 7 = true ∧ powerOwnerEmergencyAuthority true true true 6 = false := by decide
+
+example : restoreSupplyRequired true true = true := by decide
+example : restoreSupplyRequired true false = false := by decide
+```
+
+</details>
+
+> 第三十一条　禁止有下列破坏和侵占森林草原防火设施设备的行为：
+> （一）占用森林防火通道、隔离防火区（带）、输变电线路通道、输变电线路防火隔离区、蓄水输水设施；
+> （二）阻碍设置规划防火隔离带，阻碍通过防火隔离带；
+> （三）破坏森林草原防火瞭望台（塔）、无线电通讯、视频监控、宣传标志警示牌、检查站卡点等设施设备;
+> （四）破坏航空护林设施、设备;
+> （五）挤占、干扰依法设置的森林草原防火专用电台频率，影响正常使用；
+> （六）其他破坏和侵占森林草原防火设施的行为。
+
+[第 31 条 · 防火设施的禁止侵占或破坏 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L528)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防火设施的禁止侵占或破坏。禁止侵占或破坏森林草原防火设施设备 -/
+def encroachmentOrDamageProhibited (forestOrGrasslandFirePreventionFacility encroachmentOrDamage : Bool) : Bool := forestOrGrasslandFirePreventionFacility && encroachmentOrDamage
+
+theorem encroachmentOrDamageProhibitedRequiresEncroachmentOrDamage (x : Bool) :
+    encroachmentOrDamageProhibited true x = x := by
+  simp [encroachmentOrDamageProhibited]
+
+example : encroachmentOrDamageProhibited true true = true := by decide
+example : encroachmentOrDamageProhibited true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　自治州、县（市）、乡（镇）人民政府应当建立森林草原火灾监测预警机制，做好森林草原火灾监测预警。
+> 自治州、县（市）人民政府林业和草原主管部门和气象部门，应当建立森林草原火险预警监测及信息发布系统，建设森林草原火险气象自动监测站和预报台站，建立联合会商机制，及时制作发布森林草原火险预警预报信息，提高森林草原火险天气预报、警报的准确率和时效性。
+> 在高森林草原火险气象等级时段，县（市）人民政府气象部门应当根据实际情况组织开展人工增雨（雪）作业，降低森林草原火险等级。
+
+[第 32 条 · 预警会商和信息发布职责 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L548)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预警会商和信息发布职责。州县林草及气象部门应建立联合会商机制并及时制作发布火险预警预报信息 -/
+def jointWarningPublicationDuty (forestryOrMeteorologicalDepartmentAtPrefectureOrCounty jointConsultation timelyWarningPublication : Bool) : Bool := forestryOrMeteorologicalDepartmentAtPrefectureOrCounty && jointConsultation && timelyWarningPublication
+
+theorem jointWarningPublicationDutyRequiresTimelyWarningPublication (x : Bool) :
+    jointWarningPublicationDuty true true x = x := by
+  simp [jointWarningPublicationDuty]
+
+example : jointWarningPublicationDuty true true true = true := by decide
+example : jointWarningPublicationDuty true true false = false := by decide
+```
+
+</details>
+
+> 第三十三条　在森林草原防火区域内成片造林、依法开办工矿企业、设立旅游区或者新建开发区等建设项目的，其森林草原防灭火设施应当与该建设项目同步规划实施。
+> 对没有开设防火隔离带或者营造生物防火林带、建设消防水池的工矿企业、旅游项目应当责令整改，拒不整改的应当迁出森林草原防火区。
+
+[第 33 条 · 工矿企业和旅游项目整改及迁出 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L564)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工矿企业和旅游项目整改及迁出。在防火区所列工矿企业或旅游项目缺少条示设施，经责令整改拒不整改的应当迁出 -/
+def relocationRequiredAfterRefusal (insidePreventionZone industrialMiningOrTourismProject requiredFacilitiesMissing orderedToRectify refusesRectification : Bool) : Bool := insidePreventionZone && industrialMiningOrTourismProject && requiredFacilitiesMissing && orderedToRectify && refusesRectification
+
+theorem relocationRequiredAfterRefusalRequiresRefusesRectification (x : Bool) :
+    relocationRequiredAfterRefusal true true true true x = x := by
+  simp [relocationRequiredAfterRefusal]
+
+example : relocationRequiredAfterRefusal true true true true true = true := by decide
+example : relocationRequiredAfterRefusal true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　禁止在森林草原防火区内从事易燃易爆品的生产经营、储存、装卸等活动。在森林草原高火险区内，未经批准，不得建设非管理性生活用房建筑物、构筑物等。
+
+[第 34 条 · 区域禁业和未经批准建设限制 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L579)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域禁业和未经批准建设限制。防火区内禁止易燃易爆品所列活动，高火险区未经批准不得建设非管理性生活用房等 -/
+def unapprovedConstructionProhibited (highRiskZone coveredBuilding approved : Bool) : Bool :=
+  highRiskZone && coveredBuilding && !approved
+
+def flammableCommercialActivityProhibited (preventionZone listedActivity : Bool) : Bool :=
+  preventionZone && listedActivity
+
+theorem unapprovedConstructionProhibitedBoundary : unapprovedConstructionProhibited true true false = true ∧ unapprovedConstructionProhibited true true true = false := by decide
+
+example : flammableCommercialActivityProhibited true true = true := by decide
+example : flammableCommercialActivityProhibited false true = false := by decide
+```
+
+</details>
+
+> 第三十五条　森林草原防火期内，禁止在森林草原防火区野外用火。自治州、县（市）人民政府应当根据当地实际情况，明确相关管理措施，并向社会公布。
+> 森林防火期内，因防治病虫鼠害、冻害以及计划烧除、炼山造林、勘察、开采矿藏、工程建设等特殊情况确需野外用火的，应当经县（市）人民政府或者其委托的林业和草原主管部门、乡（镇）人民政府批准，并按照要求采取防火措施，严防失火。
+> 草原防火期内，因生产活动或者煨桑、祭祀等确需在草原上野外用火的，应当经县（市）人民政府或者其委托的林业和草原主管部门、乡（镇）人民政府批准。用火单位或者个人应当采取防火措施，防止失火。
+> 草原防火期内，因生活需要在草原上用火的，应当选择安全地点，采取防火措施，用火后彻底熄灭余火。
+> 县（市）人民政府应当加强用火行为的引导和管理，采用定时段、定地点、定人员、定责任、设置防火隔离带等措施，确保火灭人离。
+
+[第 35 条 · 防火期野外用火审批主体 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L595)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 防火期野外用火审批主体。森林防火期特殊情况及草原防火期生产、煨桑或祭祀确需野外用火，应经县市政府或其委托的林草主管部门、乡镇政府批准 -/
+inductive OutdoorFireAuthority where
+  | county | forestry | township | other
+
+def seasonalFireApproval (coveredNecessity inPeriod : Bool)
+    (authority : OutdoorFireAuthority) (delegated : Bool) : Bool :=
+  coveredNecessity && inPeriod && match authority with
+  | .county => true
+  | .forestry | .township => delegated
+  | .other => false
+
+theorem seasonalFireApprovalBoundary : seasonalFireApproval true true .forestry true = true ∧ seasonalFireApproval true true .forestry false = false := by decide
+
+example : seasonalFireApproval true true .county false = true := by decide
+example : seasonalFireApproval false true .county true = false := by decide
+```
+
+</details>
+
+> 第三十六条　倡导鲜花祭祀、植树祭祀、网上祭祀等文明祭祀方式，减少森林草原火灾隐患。在墓地较为集中的区域，乡（镇）人民政府、街道办事处可以利用构筑物设立集中祭祀点，引导村（居）民集中焚烧祭祀用品，并采取用火安全防范措施。
+
+[第 36 条 · 集中祭祀点的设立主体与地域 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L619)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集中祭祀点的设立主体与地域。墓地较集中的区域，乡镇政府、街道办事处可以设立集中祭祀点 -/
+def communalMemorialSitePermitted (townshipGovernmentOrStreetOffice areaWithConcentratedGraves : Bool) : Bool := townshipGovernmentOrStreetOffice && areaWithConcentratedGraves
+
+theorem communalMemorialSitePermittedRequiresAreaWithConcentratedGraves (x : Bool) :
+    communalMemorialSitePermitted true x = x := by
+  simp [communalMemorialSitePermitted]
+
+example : communalMemorialSitePermitted true true = true := by decide
+example : communalMemorialSitePermitted true false = false := by decide
+```
+
+</details>
+
+> 第三十七条　穿越森林草原防火区的铁路、公路、电力线路、通信设施、石油天然气管道等野外施工、运营、管理、维护等作业时，防火责任单位应当在易引发火灾的地段和地带设置防灭火隔离带和防灭火警示标志，负责及时清除管理范围内设施设备的安全隐患。
+
+[第 37 条 · 穿越防火区时管理范围内隐患清除责任 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L633)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 穿越防火区时管理范围内隐患清除责任。穿越防火区的所列线路、道路或管道等进行野外施工、运营、管理或维护时，防火责任单位负责及时清除管理范围内设施设备的安全隐患 -/
+def operatorSafetyDuty (responsibleUnit workCrossesPreventionZone hazardWithinManagedFacilities : Bool) : Bool := responsibleUnit && workCrossesPreventionZone && hazardWithinManagedFacilities
+
+theorem operatorSafetyDutyRequiresHazardWithinManagedFacilities (x : Bool) :
+    operatorSafetyDuty true true x = x := by
+  simp [operatorSafetyDuty]
+
+example : operatorSafetyDuty true true true = true := by decide
+example : operatorSafetyDuty true true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　发生森林草原火灾后，自治州、县（市）、乡（镇）人民政府以及森林草原经营管理单位应当按照规定启动森林草原火灾应急预案或者应急处置办法。森林草原防灭火指挥部应当成立火场前线指挥部，负责制定扑火方案、部署扑火力量，组织开展现场扑救工作，划定火场警戒区。
+> 参加森林草原火灾扑救的单位和个人，应当服从前线指挥部的统一指挥，任何单位和个人未经前线指挥部同意，不得前往火场、不得干扰前线扑火指挥。
+
+[第 38 条 · 火灾响应及前线指挥同意 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L647)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 火灾响应及前线指挥同意。火灾后法定主体启动预案或处置办法，参战主体服从前线指挥，任何单位个人未经其同意不得前往火场或干扰指挥 -/
+def entryRequiresFrontlineConsent (entry consent : Bool) : Bool :=
+  entry && !consent
+
+def activatesFireResponse (fire coveredGovernmentOrManager : Bool) : Bool :=
+  fire && coveredGovernmentOrManager
+
+theorem entryRequiresFrontlineConsentBoundary : entryRequiresFrontlineConsent true false = true ∧ entryRequiresFrontlineConsent true true = false := by decide
+
+example : activatesFireResponse true true = true := by decide
+example : activatesFireResponse false true = false := by decide
+```
+
+</details>
+
+> 第三十九条　发生森林草原火灾，应当立即向县（市）和自治州森林草原防灭火指挥部报告。
+> 自治州、县（市）森林草原防灭火指挥部应当遵循火情不明先侦察、气象不利先等待、地形不利先规避的原则，按照应急预案立即启动处置森林草原火灾应急响应。
+
+[第 39 条 · 火灾发生后的双重报告义务 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L664)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 火灾发生后的双重报告义务。发生森林草原火灾应立即报县市及州指挥部 -/
+def immediateFireReport (forestOrGrasslandFire withoutDelay countyCommandNotified prefectureCommandNotified : Bool) : Bool := forestOrGrasslandFire && withoutDelay && countyCommandNotified && prefectureCommandNotified
+
+theorem immediateFireReportRequiresPrefectureCommandNotified (x : Bool) :
+    immediateFireReport true true true x = x := by
+  simp [immediateFireReport]
+
+example : immediateFireReport true true true true = true := by decide
+example : immediateFireReport true true true false = false := by decide
+```
+
+</details>
+
+> 第四十条　因扑救森林草原火灾应急需要，自治州、县（市）森林草原防灭火指挥部可以决定采取开设隔离带、清除障碍物、应急取水、局部交通管制等应急措施。
+> 森林草原防灭火指挥部应当根据火情及时协调森林消防救援、航空灭火力量参加扑救。
+> 因扑救森林草原火灾需要征用应急物资、设备、交通运输工具的，由自治州、县（市）人民政府决定。火灾扑灭后，应当及时返还被征用的物资、设备和交通运输工具，产生费用依照有关规定给予补偿。
+
+[第 40 条 · 征用机关、返还和费用补偿 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L679)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 征用机关、返还和费用补偿。扑火所需应急物资、设备及运输工具由州县政府决定征用，扑灭后及时返还，发生费用依法补偿 -/
+def requisitionDecisionAuthorized (prefectureOrCountyGovernment neededForSuppression listedProperty : Bool) : Bool :=
+  prefectureOrCountyGovernment && neededForSuppression && listedProperty
+
+def requisitionReturnDue (requisitioned extinguished : Bool) : Bool :=
+  requisitioned && extinguished
+
+def requisitionCompensationDue (requisitioned incurredExpense : Bool) : Bool :=
+  requisitioned && incurredExpense
+
+theorem requisitionDecisionAuthorizedBoundary : requisitionDecisionAuthorized true true true = true ∧ requisitionDecisionAuthorized false true true = false := by decide
+
+example : requisitionReturnDue true true = true := by decide
+example : requisitionCompensationDue true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　森林草原火灾扑灭后，火灾扑救队伍应当对火灾现场进行全面清理、检查后交由火场前线指挥部组织人员负责看守火灾现场。
+
+[第 41 条 · 火场清理检查后的交接及看守 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L700)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 火场清理检查后的交接及看守。火灾扑灭并经队伍清理检查后，移交前线指挥部组织人员负责看守 -/
+def frontlineSiteCustody (fireExtinguished crewCleanupComplete crewInspectionComplete : Bool) : Bool := fireExtinguished && crewCleanupComplete && crewInspectionComplete
+
+theorem frontlineSiteCustodyRequiresCrewInspectionComplete (x : Bool) :
+    frontlineSiteCustody true true x = x := by
+  simp [frontlineSiteCustody]
+
+example : frontlineSiteCustody true true true = true := by decide
+example : frontlineSiteCustody true true false = false := by decide
+```
+
+</details>
+
+> 第四十二条　自治州、县（市）森林草原防灭火指挥部或者政府新闻办按照规定权限统一向社会发布森林草原火灾信息。
+
+[第 42 条 · 火灾信息发布权限 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L714)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 火灾信息发布权限。州县指挥部或政府新闻办按照规定权限统一向社会发布森林草原火灾信息 -/
+inductive FirePublisher where
+  | prefectureCommand | countyCommand | governmentPressOffice | other
+
+def publicFireReleaseAuthorized (publisher : FirePublisher) (withinAuthority : Bool) : Bool :=
+  withinAuthority && match publisher with
+  | .other => false
+  | _ => true
+
+theorem publicFireReleaseAuthorizedBoundary : publicFireReleaseAuthorized .countyCommand true = true ∧ publicFireReleaseAuthorized .countyCommand false = false := by decide
+
+example : publicFireReleaseAuthorized .governmentPressOffice true = true := by decide
+example : publicFireReleaseAuthorized .other true = false := by decide
+```
+
+</details>
+
+> 第四十三条　森林草原火灾扑灭后，县级以上地方人民政府组织有关部门应当对森林草原火灾发生原因、肇事者及受害森林草原面积和蓄积、人员伤亡、其他经济损失等情况进行调查和评估。
+> 森林草原火灾调查和评估应当建立档案。对较大、重大、特大森林草原火灾，造成人员伤亡的森林草原火灾，由州、县（市）森林草原防灭火指挥部建立专门档案，报上级森林草原防灭火指挥部备案。
+
+[第 43 条 · 调查评估及专门档案备案 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L732)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 调查评估及专门档案备案。火灾扑灭后县级以上地方政府组织调查评估；较大以上或造成人员伤亡的火灾由州县指挥部建专档并报上级备案 -/
+def specialFireArchiveRequired (largerMajorOrEspeciallyMajor casualties : Bool) : Bool :=
+  largerMajorOrEspeciallyMajor || casualties
+
+def postFireInvestigationRequired (extinguished atLeastCountyGovernment : Bool) : Bool :=
+  extinguished && atLeastCountyGovernment
+
+theorem specialFireArchiveRequiredBoundary : specialFireArchiveRequired false true = true ∧ specialFireArchiveRequired false false = false := by decide
+
+example : specialFireArchiveRequired true false = true := by decide
+example : postFireInvestigationRequired false true = false := by decide
+```
+
+</details>
+
+> 第四十四条　自治州、县（市）人民政府对在扑救森林草原火灾中受伤、致残或者死亡的人员，按照有关规定给予医疗保障、评残和抚恤；符合烈士评定条件的，由有关部门按照规定办理。因火灾造成生活困难的群众，当地政府和相关部门应按规定给予基本生活救济，并加大灾后心理辅导等援助工作。
+
+[第 44 条 · 扑救伤亡待遇和群众生活救济 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L749)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 扑救伤亡待遇和群众生活救济。州县政府依法对扑救受伤致残死亡人员提供相应保障评残抚恤；另对因火灾生活困难群众，政府及有关部门按规定给予基本生活救济 -/
+def fireReliefDue (lifeDifficulty fireCaused : Bool) : Bool := lifeDifficulty && fireCaused
+
+def suppressionCasualtySupport (participated injuredDisabledOrDied : Bool) : Bool :=
+  participated && injuredDisabledOrDied
+
+theorem fireReliefDueBoundary : fireReliefDue true true = true ∧ fireReliefDue true false = false := by decide
+
+example : suppressionCasualtySupport true true = true := by decide
+example : suppressionCasualtySupport false true = false := by decide
+```
+
+</details>
+
+> 第四十五条　保险机构应当按照有关规定，对森林草原火灾及时查勘定损，按照理赔标准进行赔付。
+
+[第 45 条 · 保险机构查勘与赔付 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L764)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保险机构查勘与赔付。保险机构对森林草原火灾按规定及时查勘定损并依理赔标准赔付 -/
+def insuranceAdjustmentAndPayment (insurer forestOrGrasslandFire timelyAdjustment paymentUnderClaimStandards : Bool) : Bool := insurer && forestOrGrasslandFire && timelyAdjustment && paymentUnderClaimStandards
+
+theorem insuranceAdjustmentAndPaymentRequiresPaymentUnderClaimStandards (x : Bool) :
+    insuranceAdjustmentAndPayment true true true x = x := by
+  simp [insuranceAdjustmentAndPayment]
+
+example : insuranceAdjustmentAndPayment true true true true = true := by decide
+example : insuranceAdjustmentAndPayment true true true false = false := by decide
+```
+
+</details>
+
+> 第四十六条　森林草原火灾发生后，自然资源部门负责灾后火烧迹地地质灾害隐患排查、评估和处置。恢复火烧迹地的森林和草原植被，由县级以上地方人民政府制定计划并组织实施。
+
+[第 46 条 · 迹地植被恢复职责 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L778)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 迹地植被恢复职责。恢复火烧迹地植被由县级以上地方政府制定计划和组织实施 -/
+def governmentVegetationRecovery (atLeastCountyLocalGovernment burnedForestOrGrassland recoveryPlan organizedImplementation : Bool) : Bool := atLeastCountyLocalGovernment && burnedForestOrGrassland && recoveryPlan && organizedImplementation
+
+theorem governmentVegetationRecoveryRequiresOrganizedImplementation (x : Bool) :
+    governmentVegetationRecovery true true true x = x := by
+  simp [governmentVegetationRecovery]
+
+example : governmentVegetationRecovery true true true true = true := by decide
+example : governmentVegetationRecovery true true true false = false := by decide
+```
+
+</details>
+
+> 第四十七条　违反本条例规定的行为，法律法规已有法律责任规定的，从其规定。
+
+[第 47 条 · 既有法律责任规则优先 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L792)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 既有法律责任规则优先。违反本条例且法律法规已有法律责任规定的，从其规定 -/
+def existingLegalLiabilityApplies (violatesThisRegulation liabilityAlreadySpecifiedByLawOrRegulation : Bool) : Bool := violatesThisRegulation && liabilityAlreadySpecifiedByLawOrRegulation
+
+theorem existingLegalLiabilityAppliesRequiresLiabilityAlreadySpecifiedByLawOrRegulation (x : Bool) :
+    existingLegalLiabilityApplies true x = x := by
+  simp [existingLegalLiabilityApplies]
+
+example : existingLegalLiabilityApplies true true = true := by decide
+example : existingLegalLiabilityApplies true false = false := by decide
+```
+
+</details>
+
+> 第四十八条　自治州、县（市）人民政府及森林草原防灭火指挥机构、林业和草原、应急管理部门和其他有关部门及其工作人员，有下列行为之一的，由其上级行政机关或者监察机关责令改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分：
+> （一）未按照有关规定编制、修订森林草原火灾应急预案或者应急处置办法的；
+> （二）未按照森林草原防火规划落实森林草原防灭火基础设施建设的；
+> （三）未按照规定落实防灭火值班制度的；
+> （四）截留、挤占、挪用森林草原防灭火项目资金的；
+> （五）发现森林草原火灾隐患未及时下达森林草原火灾隐患整改通知书的；
+> （六）对不符合森林草原防火要求的野外用火等活动予以批准的；
+> （七）未按照预案要求组织培训和演练的；
+> （八）发生森林草原火灾后，预案规定责任人员未按规定履行职责的；
+> （九）发生森林草原火灾后，未及时采取森林草原火灾扑救措施的；
+> （十）瞒报、谎报或者故意拖延报告森林草原火灾的；
+> （十一）未依法调查与评估森林草原火灾的；
+> （十二）未落实森林草原防灭火责任制的；
+> （十三）不依法履行森林草原防灭火职责的其他行为。
+
+[第 48 条 · 有关机关和工作人员的整改及处分条件 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L806)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 有关机关和工作人员的整改及处分条件。列明失职行为由上级行政机关或监察机关责令改正，情节严重时依法处分直接负责的主管人员和其他直接责任人员 -/
+def officialCorrectionRequired (coveredBodyOrOfficial listedMisconduct : Bool) : Bool :=
+  coveredBodyOrOfficial && listedMisconduct
+
+def publicOfficialSanctions (coveredBodyOrOfficial listedMisconduct severe directlyResponsible : Bool) : Bool :=
+  officialCorrectionRequired coveredBodyOrOfficial listedMisconduct && severe && directlyResponsible
+
+theorem publicOfficialSanctionsBoundary : publicOfficialSanctions true true true true = true ∧ publicOfficialSanctions true true false true = false := by decide
+
+example : officialCorrectionRequired true true = true := by decide
+example : publicOfficialSanctions true true true false = false := by decide
+```
+
+</details>
+
+> 第四十九条　拒不遵守政府发布的禁火令野外用火的，由自治州、县（市）人民政府林业和草原主管部门责令停止违法行为，给予警告，对个人并处五百元以上三千元以下罚款，对单位并处二万元以上五万元以下罚款。
+> 阻碍国家机关工作人员依法执行职务的，由公安机关依照《中华人民共和国治安管理处罚法》的规定给予处罚。
+
+[第 49 条 · 拒不遵守禁火令的个人及单位罚款 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L835)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拒不遵守禁火令的个人及单位罚款。对拒不遵守政府禁火令野外用火者，州县林草主管部门责令停止、警告，并按个人或单位的不同区间处以罚款 -/
+def banFineWithinRange (violatedPublishedBanWithOutdoorFire organizational : Bool) (yuan : Nat) : Bool :=
+  violatedPublishedBanWithOutdoorFire && if organizational then
+    decide (20000 ≤ yuan ∧ yuan ≤ 50000)
+  else
+    decide (500 ≤ yuan ∧ yuan ≤ 3000)
+
+theorem banFineWithinRangeBoundary : banFineWithinRange true false 500 = true ∧ banFineWithinRange true false 3000 = true ∧ banFineWithinRange true false 3001 = false := by decide
+
+example : banFineWithinRange true true 50000 = true := by decide
+example : banFineWithinRange true true 19999 = false := by decide
+```
+
+</details>
+
+> 第五十条　违反本条例第三十一条规定的，由自治州、县（市）人民政府林业和草原主管部门责令停止违法行为，对个人处五百元以上二千元以下罚款，对单位处一万元以上三万元以下罚款，造成损害的，依法赔偿损失。
+
+[第 50 条 · 违反第三十一条的罚款及损失赔偿 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L852)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反第三十一条的罚款及损失赔偿。违反第三十一条由州县林草部门责令停止并罚款；造成损害的依法赔偿 -/
+def facilityFineWithinRange (violatesArticle31 organizational : Bool) (yuan : Nat) : Bool :=
+  violatesArticle31 && if organizational then
+    decide (10000 ≤ yuan ∧ yuan ≤ 30000)
+  else
+    decide (500 ≤ yuan ∧ yuan ≤ 2000)
+
+def facilityDamageCompensation (violatesArticle31 causesLoss : Bool) : Bool :=
+  violatesArticle31 && causesLoss
+
+theorem facilityFineWithinRangeBoundary : facilityFineWithinRange true false 2000 = true ∧ facilityFineWithinRange true false 2001 = false ∧ facilityFineWithinRange true true 10000 = true ∧ facilityFineWithinRange true true 30001 = false := by decide
+
+example : facilityDamageCompensation true true = true := by decide
+example : facilityDamageCompensation true false = false := by decide
+```
+
+</details>
+
+> 第五十一条　自治州人民政府应当根据本条例结合实际制定实施细则。
+
+[第 51 条 · 实施细则的制定机关和依据 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L871)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实施细则的制定机关和依据。自治州人民政府按本条例结合实际制定实施细则 -/
+def implementationRulesDuty (prefectureGovernment basedOnRegulation reflectsLocalConditions : Bool) : Bool := prefectureGovernment && basedOnRegulation && reflectsLocalConditions
+
+theorem implementationRulesDutyRequiresReflectsLocalConditions (x : Bool) :
+    implementationRulesDuty true true x = x := by
+  simp [implementationRulesDuty]
+
+example : implementationRulesDuty true true true = true := by decide
+example : implementationRulesDuty true true false = false := by decide
+```
+
+</details>
+
+> 第五十二条　本条例自2021年2月1日起施行。
+
+[第 52 条 · 施行日 · 查看 Lean 形式化](凉山彝族自治州森林草原防灭火条例.lean#L885)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。原文于二〇二一年二月一日起施行，日期用年月日数字表示。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def effectiveForestFireDate (yyyymmdd : Nat) : Bool :=
+  decide (20210201 ≤ yyyymmdd)
+
+theorem effectiveForestFireDateBoundary : effectiveForestFireDate 20210201 = true ∧ effectiveForestFireDate 20210131 = false := by decide
+
+example : effectiveForestFireDate 20210202 = true := by decide
+example : effectiveForestFireDate 20210131 = false := by decide
 ```
 
 </details>
@@ -877,6 +2099,36 @@ example : ¬ transportPreventionNotices true false := by unfold transportPrevent
 
 </details>
 
+> 第十七条　禁止非法种植罂粟、古柯植物、大麻植物以及国家规定管制的可以用于提炼加工毒品的其他原植物。严禁在销售的食品、饮料中添加罂粟壳（籽、苗）等毒品原植物。
+> 自治州各级人民政府发现非法种植毒品原植物的，应当立即采取措施予以制止、铲除。任何单位、组织或者公民发现非法种植毒品原植物的，应当及时向当地人民政府或者公安机关报告，当地人民政府应当采取措施予以制止、铲除。
+
+[第 17 条 · 禁止行为及发现非法种植后的报告 · 查看 Lean 形式化](凉山彝族自治州禁毒条例.lean#L368)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止行为及发现非法种植后的报告。禁止非法种植及在销售食品饮料中添加条列原植物，单位组织公民发现非法种植须及时向当地政府或公安报告 -/
+def illegalPlantingReportRequired (foundIllegalCultivation unitOrganizationOrCitizen : Bool) : Bool :=
+  foundIllegalCultivation && unitOrganizationOrCitizen
+
+def plantingReportCompliant (timely localGovernment publicSecurity : Bool) : Bool :=
+  timely && (localGovernment || publicSecurity)
+
+def saleAdditionProhibited (foodOrDrinkSold controlledSourcePlantAdded : Bool) : Bool :=
+  foodOrDrinkSold && controlledSourcePlantAdded
+
+def governmentInterventionRequired (localGovernment foundIllegalCultivation : Bool) : Bool :=
+  localGovernment && foundIllegalCultivation
+
+theorem illegalPlantingReportRequiredBoundary : illegalPlantingReportRequired true true = true ∧ illegalPlantingReportRequired false true = false := by decide
+
+example : plantingReportCompliant true false true = true := by decide
+example : plantingReportCompliant true false false = false := by decide
+```
+
+</details>
+
 > 第十八条　对易制毒化学品和精神类药品、麻醉药品实行信息化管理、分类管理、审核审批和流失追溯制度。
 > 加强对易制毒化学品和精神类药品、麻醉药品生产、经营、储存、运输和使用各环节的监管，依法查处违法违规行为。
 > 从事药品经营的单位和个人，应当严格按照相关规定进行经营。出售易制毒药品时必须登记买受人身份证及出售时间、数量、买受人用途等信息，并保存相关信息二年以上。
@@ -1372,6 +2624,27 @@ example : ¬ identityDisclosureProtection false false true := by unfold identity
 
 </details>
 
+> 第十六条　医疗保健机构将艾滋病自愿检测纳入孕期保健的内容，对孕妇提供免费的艾滋病检测。
+
+[第 16 条 · 孕期免费检测服务 · 查看 Lean 形式化](凉山彝族自治州艾滋病防治条例.lean#L298)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 孕期免费检测服务。医疗保健机构将自愿检测纳入孕期保健，为孕妇提供免费检测 -/
+def freeVoluntaryTestingEligibility (medicalOrHealthCareInstitution pregnantPatient voluntaryTest : Bool) : Bool := medicalOrHealthCareInstitution && pregnantPatient && voluntaryTest
+
+theorem freeVoluntaryTestingEligibilityRequiresVoluntaryTest (x : Bool) :
+    freeVoluntaryTestingEligibility true true x = x := by
+  simp [freeVoluntaryTestingEligibility]
+
+example : freeVoluntaryTestingEligibility true true true = true := by decide
+example : freeVoluntaryTestingEligibility true true false = false := by decide
+```
+
+</details>
+
 > 第十八条　医疗卫生机构实行首诊医生负责制，对检测发现的艾滋病病毒感染者和艾滋病病人，负责疫情信息登记、报告，提供相应的治疗或者转诊服务。
 
 [第 18 条 · 首诊责任中的信息管理 · 查看 Lean 形式化](凉山彝族自治州艾滋病防治条例.lean#L122)
@@ -1440,6 +2713,29 @@ example : ¬ informationManagementDuties true false := by unfold informationMana
 
 </details>
 
+> 第二十三条　艾滋病病毒感染者和艾滋病病人的治疗实行属地管理。县级以上综合医疗机构应当设置分院或者专科开展艾滋病抗病毒治疗，疫情严重且有条件的乡镇卫生院可以设置艾滋病抗病毒治疗点。
+
+[第 23 条 · 属地管理和乡镇服务点的设立条件 · 查看 Lean 形式化](凉山彝族自治州艾滋病防治条例.lean#L312)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 属地管理和乡镇服务点的设立条件。治疗实行属地管理，县级以上综合医疗机构应设置分院或者专科，乡镇卫生院在疫情严重且具备条件时可以设置服务点 -/
+def townshipCareSiteAuthorized (townshipHealthCenter seriousEpidemic hasCapacity : Bool) : Bool :=
+  townshipHealthCenter && seriousEpidemic && hasCapacity
+
+def countyFacilityStructureCompliant (atLeastCountyGeneralFacility branch specialty : Bool) : Bool :=
+  atLeastCountyGeneralFacility && (branch || specialty)
+
+theorem townshipCareSiteAuthorizedBoundary : townshipCareSiteAuthorized true true true = true ∧ townshipCareSiteAuthorized true false true = false := by decide
+
+example : countyFacilityStructureCompliant true false true = true := by decide
+example : countyFacilityStructureCompliant true false false = false := by decide
+```
+
+</details>
+
 > 第二十四条　自治州、县（市）、乡镇人民政府应当组织开展艾滋病抗病毒治疗、医学随访干预和预防艾滋病母婴传播工作。发挥乡（镇）、村（居）民委员会、村（居）民小组干部和志愿者的作用，组织动员艾滋病病毒感染者和艾滋病病人接受抗病毒治疗、医学随访干预和预防艾滋病母婴传播服务。
 > 艾滋病病毒感染者和艾滋病病人应当配合医疗卫生机构，接受抗病毒治疗、医学随访干预和预防艾滋病母婴传播服务。
 > 艾滋病病毒感染者和艾滋病病人离开现居住地的，外出前应当主动告知随访责任单位和随访责任人。纳入最低生活保障的艾滋病病毒感染者和艾滋病病人，其家庭人口、收入、财产状况发生变化的，县级人民政府民政部门应当及时决定增发、减发或者停发最低生活保障金。
@@ -1461,6 +2757,35 @@ theorem minimumLivingAllowanceReviewRequiresConsequence (covered: Bool) (changed
 
 example : minimumLivingAllowanceReview true true true := by unfold minimumLivingAllowanceReview; decide
 example : ¬ minimumLivingAllowanceReview true true false := by unfold minimumLivingAllowanceReview; decide
+```
+
+</details>
+
+> 第二十五条　县（市）、乡镇人民政府和卫生健康部门对感染艾滋病病毒的育龄妇女、孕产妇及所生儿童确定专人负责管理服务，落实预防艾滋病母婴传播综合措施。
+> 夫妻一方或者双方感染艾滋病病毒的，如已达到政策规定生育子女数上限，乡镇人民政府、村（居）民委员会应当动员其落实有效的避孕措施。
+
+[第 25 条 · 确定专人服务与达到生育政策上限时的动员职责 · 查看 Lean 形式化](凉山彝族自治州艾滋病防治条例.lean#L328)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 确定专人服务与达到生育政策上限时的动员职责。县市、乡镇政府及卫生健康部门对感染者中的育龄妇女、孕产妇及所生儿童确定专人负责管理服务。夫妻任一方感染且已达到政策规定子女数上限时，乡镇政府和村居委会还负有本条规定的动员职责 -/
+def dedicatedServiceAssignment (coveredGovernmentOrHealthDepartment coveredWomanOrChild dedicatedStaffAssigned : Bool) : Bool := coveredGovernmentOrHealthDepartment && coveredWomanOrChild && dedicatedStaffAssigned
+
+theorem dedicatedServiceAssignmentRequiresDedicatedStaffAssigned (x : Bool) :
+    dedicatedServiceAssignment true true x = x := by
+  simp [dedicatedServiceAssignment]
+
+example : dedicatedServiceAssignment true true true = true := by decide
+example : dedicatedServiceAssignment true true false = false := by decide
+
+def familyPlanningMobilizationRequired
+    (townshipGovernmentOrVillageCommittee eitherSpouseInfected atPolicyMaximum : Bool) : Bool :=
+  townshipGovernmentOrVillageCommittee && eitherSpouseInfected && atPolicyMaximum
+
+example : familyPlanningMobilizationRequired true true true = true := by decide
+example : familyPlanningMobilizationRequired true true false = false := by decide
 ```
 
 </details>
@@ -1617,11 +2942,11 @@ example : ¬ publicHealthCommencement 20200901 false := by unfold publicHealthCo
 | [凉山彝族自治州中医药保护条例](原文/凉山彝族自治州中医药保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb7601859b2e7d9f3f38) | 29 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [4](凉山彝族自治州中医药保护条例.lean#L11) · [第 5 条 · 职责主体与前置条件](条文补录19601.lean#L7) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 7 条 · 完整前件与可选分支](条文补录14401.lean#L11) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 11 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 16 条 · 明确转引的办理依据及事项](条文补录21601.lean#L10) · [第 17 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [19](凉山彝族自治州中医药保护条例.lean#L29) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 27 条 · 完整前件与适用依据分支](条文补录14401.lean#L28) · [第 28 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 29 条 · 施行日](条文补录14402.lean#L14) |
 | [凉山彝族自治州优化营商环境条例](原文/凉山彝族自治州优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a24c0ec4e7b51) | 29 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L11) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14028.lean#L11) · [第 4 条 · 同一义务下的连续要求记录](条文补录14001.lean#L11) · [第 5 条 · 转引依据与办理记录](条文补录14016.lean#L10) · [第 6 条 · 限定方式与履行义务](条文补录14028.lean#L28) · [第 7 条 · 同句分段核对义务与义务](条文补录14020.lean#L12) · [第 8 条 · 触发事实下的义务记录](条文补录14011.lean#L13) · [第 9 条 · 指定主体实际经办的核对](条文补录14017.lean#L10) · [第 10 条 · 同一义务下的连续要求记录](条文补录14001.lean#L28) · [第 11 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 12 条 · 转引依据与办理记录](条文补录14016.lean#L26) · [第 13 条 · 适用语境与履行义务](条文补录14028.lean#L45) · [14](凉山彝族自治州优化营商环境条例.lean#L11) · [第 15 条 · 适用语境与履行义务](条文补录14028.lean#L62) · [第 16 条 · 同一义务下的连续要求记录](条文补录14001.lean#L45) · [第 17 条 · 正向行为及其限定核对](条文补录14025.lean#L12) · [第 18 条 · 机构身份与禁止事项记录](条文补录14019.lean#L10) · [第 19 条 · 同句分段核对义务与义务](条文补录14020.lean#L30) · [第 20 条 · 机构身份与应办事项记录](条文补录14019.lean#L28) · [第 21 条 · 按项核对办理要求](条文补录14013.lean#L12) · [第 22 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L12) · [第 23 条 · 同一义务下的连续要求记录](条文补录14001.lean#L62) · [第 24 条 · 同一义务下的连续要求记录](条文补录14001.lean#L79) · [第 25 条 · 主语或事项与履行记录](条文补录14008.lean#L12) · [第 26 条 · 适用语境与履行义务](条文补录14028.lean#L79) · [第 27 条 · 同句分段核对义务与可选行为](条文补录14020.lean#L48) · [28](凉山彝族自治州优化营商环境条例.lean#L28) · [第 29 条 · 施行日](条文补录14201.lean#L14) |
 | [凉山彝族自治州城市市容和环境卫生管理条例](原文/凉山彝族自治州城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a041f74a0a4eef) | 60 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L29) · [第 2 条 · 适用语境与选择办理](条文补录14028.lean#L96) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14015.lean#L12) · [第 4 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 5 条 · 指定主体实际经办的核对](条文补录14017.lean#L27) · [第 6 条 · 适用语境与履行义务](条文补录14028.lean#L113) · [第 7 条 · 适用语境与履行义务](条文补录14028.lean#L130) · [第 8 条 · 机构身份与应办事项记录](条文补录14019.lean#L46) · [第 9 条 · 机构身份与应办事项记录](条文补录14019.lean#L64) · [第 10 条 · 指定主体实际经办的核对](条文补录14017.lean#L44) · [第 11 条 · 机构身份与应办事项记录](条文补录14019.lean#L82) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 13 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [第 14 条 · 同句分段核对可选行为与可选行为](条文补录14020.lean#L66) · [第 15 条 · 同句分段核对义务与可选行为](条文补录14020.lean#L84) · [第 16 条 · 适用语境与禁止行为](条文补录14028.lean#L147) · [第 17 条 · 主语或事项与履行记录](条文补录14008.lean#L30) · [第 18 条 · 同一义务下的连续要求记录](条文补录14001.lean#L96) · [第 19 条 · 指定事件之后的办理记录](条文补录14012.lean#L10) · [第 20 条 · 同句分段核对义务与禁止](条文补录14020.lean#L102) · [第 21 条 · 机构身份与应办事项记录](条文补录14019.lean#L100) · [22](凉山彝族自治州城市市容和环境卫生管理条例.lean#L11) · [第 23 条 · 同句分段核对义务与禁止](条文补录14020.lean#L120) · [第 24 条 · 同句分段核对可选行为与禁止](条文补录14020.lean#L138) · [第 25 条 · 主语或事项与履行记录](条文补录14008.lean#L48) · [第 26 条 · 机构身份与应办事项记录](条文补录14019.lean#L118) · [第 27 条 · 适用语境与履行义务](条文补录14028.lean#L164) · [第 28 条 · 同句分段核对义务与禁止](条文补录14020.lean#L156) · [第 29 条 · 适用语境与履行义务](条文补录14028.lean#L181) · [第 30 条 · 条件与行为同案核对](条文补录14018.lean#L11) · [第 31 条 · 选项中的两项关联记录](条文补录14014.lean#L12) · [第 32 条 · 适用语境与履行义务](条文补录14028.lean#L198) · [第 33 条 · 义务和禁令分句分别核对](条文补录14029.lean#L12) · [第 34 条 · 明示禁止分句的触发与排除](条文补录30201.lean#L9) · [第 35 条 · 触发事实下的义务记录](条文补录14011.lean#L30) · [第 36 条 · 同句分段核对义务与义务](条文补录14020.lean#L174) · [第 37 条 · 完整前件与禁止分支](条文补录14005.lean#L11) · [第 38 条 · 适用语境与禁止行为](条文补录14028.lean#L215) · [第 39 条 · 指定主体实际经办的核对](条文补录14017.lean#L61) · [第 40 条 · 指定主体实际经办的核对](条文补录14017.lean#L78) · [第 41 条 · 指定主体实际经办的核对](条文补录14017.lean#L95) · [第 42 条 · 机构身份与应办事项记录](条文补录14019.lean#L136) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 44 条 · 义务和禁令分句分别核对](条文补录14029.lean#L28) · [45](凉山彝族自治州城市市容和环境卫生管理条例.lean#L30) · [第 46 条 · 机构身份与应办事项记录](条文补录14019.lean#L154) · [第 47 条 · 机构身份与应办事项记录](条文补录14019.lean#L172) · [第 48 条 · 机构身份与应办事项记录](条文补录14019.lean#L190) · [第 49 条 · 同一义务下的连续要求记录](条文补录14001.lean#L113) · [第 50 条 · 按项核对可选方式](条文补录14013.lean#L29) · [第 51 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [第 52 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 53 条 · 适用语境与选择办理](条文补录14028.lean#L232) · [第 54 条 · 两处明示条件及对应事项核对](条文补录14004.lean#L12) · [第 55 条 · 完整前件与适用依据分支](条文补录14005.lean#L28) · [第 56 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 57 条 · 责令事项及前提核对](条文补录14006.lean#L11) · [第 58 条 · 责令事项及前提核对](条文补录14006.lean#L29) · [第 59 条 · 转引依据与办理记录](条文补录14016.lean#L42) · [第 60 条 · 施行日](条文补录14201.lean#L28) |
-| [凉山彝族自治州安宁河流域保护条例](原文/凉山彝族自治州安宁河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018ba7827e3e0a75) | 70 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L47) · [第 2 条 · 完整前件与适用依据分支](条文补录14005.lean#L45) · [第 3 条 · 主语或事项与履行记录](条文补录14008.lean#L66) · [第 4 条 · 同一义务下的连续要求记录](条文补录14001.lean#L130) · [第 5 条 · 指定主体实际经办的核对](条文补录14017.lean#L112) · [第 6 条 · 分工和事项分别核对](条文补录15002.lean#L10) · [第 7 条 · 机构身份与应办事项记录](条文补录14019.lean#L208) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 9 条 · 机构身份与应办事项记录](条文补录14019.lean#L226) · [第 10 条 · 转引依据与办理记录](条文补录14016.lean#L58) · [第 11 条 · 机构身份与应办事项记录](条文补录14019.lean#L244) · [第 12 条 · 机构身份与应办事项记录](条文补录14019.lean#L262) · [第 13 条 · 适用语境与履行义务](条文补录14028.lean#L249) · [第 14 条 · 机构身份与应办事项记录](条文补录14019.lean#L280) · [第 15 条 · 机构身份与应办事项记录](条文补录14019.lean#L298) · [第 16 条 · 适用语境与履行义务](条文补录14028.lean#L266) · [第 17 条 · 机构身份与应办事项记录](条文补录14019.lean#L316) · [第 18 条 · 应为事项正反记录核对](条文补录14003.lean#L12) · [19](凉山彝族自治州安宁河流域保护条例.lean#L11) · [第 20 条 · 机构身份与应办事项记录](条文补录14019.lean#L334) · [第 22 条 · 适用语境与履行义务](条文补录14028.lean#L283) · [第 23 条 · 机构身份与应办事项记录](条文补录14019.lean#L352) · [第 24 条 · 机构身份与应办事项记录](条文补录14019.lean#L370) · [第 25 条 · 机构身份与应办事项记录](条文补录14019.lean#L388) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 27 条 · 指定主体实际经办的核对](条文补录14017.lean#L129) · [第 28 条 · 同句分段核对义务与义务](条文补录14020.lean#L192) · [第 29 条 · 机构身份与应办事项记录](条文补录14019.lean#L406) · [第 30 条 · 机构身份与应办事项记录](条文补录14019.lean#L424) · [第 31 条 · 主语或事项与履行记录](条文补录14802.lean#L12) · [第 32 条 · 机构身份与应办事项记录](条文补录14019.lean#L442) · [第 33 条 · 同一义务下的连续要求记录](条文补录14001.lean#L147) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 35 条 · 加强工作力度核对](条文补录15003.lean#L13) · [第 36 条 · 机构身份与应办事项记录](条文补录14019.lean#L460) · [37](凉山彝族自治州安宁河流域保护条例.lean#L29) · [第 38 条 · 加强工作力度核对](条文补录14022.lean#L13) · [第 39 条 · 地方治理明确措施的记录](条文补录21101.lean#L50) · [第 40 条 · 机构身份与应办事项记录](条文补录14019.lean#L478) · [第 41 条 · 机构身份与应办事项记录](条文补录14019.lean#L496) · [第 42 条 · 完整前件与指定办理分支](条文补录14005.lean#L62) · [第 43 条 · 机构身份与应办事项记录](条文补录14019.lean#L514) · [第 44 条 · 义务履行逐份记录核对](条文补录14026.lean#L12) · [第 45 条 · 机构身份与应办事项记录](条文补录14019.lean#L532) · [第 46 条 · 机构身份与应办事项记录](条文补录14019.lean#L550) · [第 47 条 · 机构身份与应办事项记录](条文补录14019.lean#L568) · [第 48 条 · 机构身份与应办事项记录](条文补录14019.lean#L586) · [第 49 条 · 机构身份与应办事项记录](条文补录14019.lean#L604) · [第 50 条 · 工作措施与目标分列核对](条文补录15004.lean#L12) · [第 51 条 · 指定主体实际经办的核对](条文补录14017.lean#L146) · [第 52 条 · 适用语境与履行义务](条文补录14028.lean#L300) · [第 53 条 · 机构身份与应办事项记录](条文补录14019.lean#L622) · [第 54 条 · 机构身份与应办事项记录](条文补录14019.lean#L640) · [第 55 条 · 机构身份与应办事项记录](条文补录14019.lean#L658) · [第 56 条 · 适用语境与履行义务](条文补录14028.lean#L317) · [第 57 条 · 机构身份与应办事项记录](条文补录14019.lean#L676) · [第 58 条 · 两项政策用词核对](条文补录14024.lean#L10) · [第 59 条 · 机构身份与应办事项记录](条文补录14019.lean#L694) · [第 60 条 · 适用语境与履行义务](条文补录14028.lean#L334) · [第 61 条 · 工作措施与目标分列核对](条文补录14023.lean#L12) · [第 62 条 · 适用语境与履行义务](条文补录14028.lean#L351) · [第 63 条 · 适用语境与履行义务](条文补录14028.lean#L368) · [第 64 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 65 条 · 明示主体的整句履行义务](条文补录15005.lean#L11) · [第 66 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 67 条 · 处理依据转引核对](条文补录14006.lean#L47) · [第 68 条 · 责令事项及前提核对](条文补录14006.lean#L65) · [第 69 条 · 责令事项及前提核对](条文补录14006.lean#L83) · [第 70 条 · 施行日](条文补录14201.lean#L42) |
+| [凉山彝族自治州安宁河流域保护条例](原文/凉山彝族自治州安宁河流域保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ba42296018ba7827e3e0a75) | 70 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L47) · [第 2 条 · 完整前件与适用依据分支](条文补录14005.lean#L45) · [第 3 条 · 主语或事项与履行记录](条文补录14008.lean#L66) · [第 4 条 · 同一义务下的连续要求记录](条文补录14001.lean#L130) · [第 5 条 · 指定主体实际经办的核对](条文补录14017.lean#L112) · [第 6 条 · 分工和事项分别核对](条文补录15002.lean#L10) · [第 7 条 · 机构身份与应办事项记录](条文补录14019.lean#L208) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 9 条 · 机构身份与应办事项记录](条文补录14019.lean#L226) · [第 10 条 · 转引依据与办理记录](条文补录14016.lean#L58) · [第 11 条 · 机构身份与应办事项记录](条文补录14019.lean#L244) · [第 12 条 · 机构身份与应办事项记录](条文补录14019.lean#L262) · [第 13 条 · 适用语境与履行义务](条文补录14028.lean#L249) · [第 14 条 · 机构身份与应办事项记录](条文补录14019.lean#L280) · [第 15 条 · 机构身份与应办事项记录](条文补录14019.lean#L298) · [第 16 条 · 适用语境与履行义务](条文补录14028.lean#L266) · [第 17 条 · 机构身份与应办事项记录](条文补录14019.lean#L316) · [第 18 条 · 应为事项正反记录核对](条文补录14003.lean#L12) · [19](凉山彝族自治州安宁河流域保护条例.lean#L11) · [第 20 条 · 机构身份与应办事项记录](条文补录14019.lean#L334) · [21](凉山彝族自治州安宁河流域保护条例.lean#L58) · [第 22 条 · 适用语境与履行义务](条文补录14028.lean#L283) · [第 23 条 · 机构身份与应办事项记录](条文补录14019.lean#L352) · [第 24 条 · 机构身份与应办事项记录](条文补录14019.lean#L370) · [第 25 条 · 机构身份与应办事项记录](条文补录14019.lean#L388) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 27 条 · 指定主体实际经办的核对](条文补录14017.lean#L129) · [第 28 条 · 同句分段核对义务与义务](条文补录14020.lean#L192) · [第 29 条 · 机构身份与应办事项记录](条文补录14019.lean#L406) · [第 30 条 · 机构身份与应办事项记录](条文补录14019.lean#L424) · [第 31 条 · 主语或事项与履行记录](条文补录14802.lean#L12) · [第 32 条 · 机构身份与应办事项记录](条文补录14019.lean#L442) · [第 33 条 · 同一义务下的连续要求记录](条文补录14001.lean#L147) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 35 条 · 加强工作力度核对](条文补录15003.lean#L13) · [第 36 条 · 机构身份与应办事项记录](条文补录14019.lean#L460) · [37](凉山彝族自治州安宁河流域保护条例.lean#L29) · [第 38 条 · 加强工作力度核对](条文补录14022.lean#L13) · [第 39 条 · 地方治理明确措施的记录](条文补录21101.lean#L50) · [第 40 条 · 机构身份与应办事项记录](条文补录14019.lean#L478) · [第 41 条 · 机构身份与应办事项记录](条文补录14019.lean#L496) · [第 42 条 · 完整前件与指定办理分支](条文补录14005.lean#L62) · [第 43 条 · 机构身份与应办事项记录](条文补录14019.lean#L514) · [第 44 条 · 义务履行逐份记录核对](条文补录14026.lean#L12) · [第 45 条 · 机构身份与应办事项记录](条文补录14019.lean#L532) · [第 46 条 · 机构身份与应办事项记录](条文补录14019.lean#L550) · [第 47 条 · 机构身份与应办事项记录](条文补录14019.lean#L568) · [第 48 条 · 机构身份与应办事项记录](条文补录14019.lean#L586) · [第 49 条 · 机构身份与应办事项记录](条文补录14019.lean#L604) · [第 50 条 · 工作措施与目标分列核对](条文补录15004.lean#L12) · [第 51 条 · 指定主体实际经办的核对](条文补录14017.lean#L146) · [第 52 条 · 适用语境与履行义务](条文补录14028.lean#L300) · [第 53 条 · 机构身份与应办事项记录](条文补录14019.lean#L622) · [第 54 条 · 机构身份与应办事项记录](条文补录14019.lean#L640) · [第 55 条 · 机构身份与应办事项记录](条文补录14019.lean#L658) · [第 56 条 · 适用语境与履行义务](条文补录14028.lean#L317) · [第 57 条 · 机构身份与应办事项记录](条文补录14019.lean#L676) · [第 58 条 · 两项政策用词核对](条文补录14024.lean#L10) · [第 59 条 · 机构身份与应办事项记录](条文补录14019.lean#L694) · [第 60 条 · 适用语境与履行义务](条文补录14028.lean#L334) · [第 61 条 · 工作措施与目标分列核对](条文补录14023.lean#L12) · [第 62 条 · 适用语境与履行义务](条文补录14028.lean#L351) · [第 63 条 · 适用语境与履行义务](条文补录14028.lean#L368) · [第 64 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 65 条 · 明示主体的整句履行义务](条文补录15005.lean#L11) · [第 66 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 67 条 · 处理依据转引核对](条文补录14006.lean#L47) · [第 68 条 · 责令事项及前提核对](条文补录14006.lean#L65) · [第 69 条 · 责令事项及前提核对](条文补录14006.lean#L83) · [第 70 条 · 施行日](条文补录14201.lean#L42) |
 | [凉山彝族自治州文明行为促进条例](原文/凉山彝族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13e74449040e5) | 37 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14009.lean#L65) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L26) · [第 3 条 · 协同原则与两端核对](条文补录14021.lean#L11) · [第 4 条 · 机构身份与职责记录](条文补录14019.lean#L712) · [第 5 条 · 机构身份与应办事项记录](条文补录14019.lean#L730) · [第 6 条 · 适用语境与履行义务](条文补录14028.lean#L385) · [第 7 条 · 同一义务下的连续要求记录](条文补录14001.lean#L164) · [第 8 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 9 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L63) · [第 10 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 12 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 13 条 · 逐项要求的履行记录](条文补录14010.lean#L12) · [第 14 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 15 条 · 同一事项的主体范围与禁止行为](条文补录23501.lean#L28) · [第 16 条 · 逐项要求的履行记录](条文补录14010.lean#L29) · [第 17 条 · 首项核对办理要求](条文补录17501.lean#L12) · [18](凉山彝族自治州文明行为促进条例.lean#L11) · [19](凉山彝族自治州文明行为促进条例.lean#L26) · [第 20 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L88) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 22 条 · 指定主体实际经办的核对](条文补录14017.lean#L163) · [第 23 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L107) · [第 24 条 · 工作措施与目标分列核对](条文补录14023.lean#L31) · [第 25 条 · 同一义务下的连续要求记录](条文补录14001.lean#L181) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 28 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 29 条 · 适用语境与履行义务](条文补录14028.lean#L402) · [第 30 条 · 机构身份与应办事项记录](条文补录14019.lean#L748) · [第 31 条 · 工作措施与目标分列核对](条文补录14023.lean#L50) · [第 32 条 · 机构身份与应办事项记录](条文补录14019.lean#L766) · [第 33 条 · 适用语境与履行义务](条文补录14028.lean#L419) · [第 34 条 · 适用语境与履行义务](条文补录14028.lean#L436) · [第 35 条 · 处理依据转引核对](条文补录14006.lean#L101) · [第 36 条 · 处分对象与直接责任核对](条文补录14007.lean#L11) · [第 37 条 · 施行日](条文补录14201.lean#L56) |
-| [凉山彝族自治州森林草原防灭火条例](原文/凉山彝族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b3408dbb24b3) | 52 | [5](凉山彝族自治州森林草原防灭火条例.lean#L11) · [7](凉山彝族自治州森林草原防灭火条例.lean#L34) |
+| [凉山彝族自治州森林草原防灭火条例](原文/凉山彝族自治州森林草原防灭火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d07c50177b3408dbb24b3) | 52 | [1](凉山彝族自治州森林草原防灭火条例.lean#L66) · [2](凉山彝族自治州森林草原防灭火条例.lean#L80) · [3](凉山彝族自治州森林草原防灭火条例.lean#L94) · [4](凉山彝族自治州森林草原防灭火条例.lean#L108) · [5](凉山彝族自治州森林草原防灭火条例.lean#L11) · [6](凉山彝族自治州森林草原防灭火条例.lean#L122) · [7](凉山彝族自治州森林草原防灭火条例.lean#L34) · [8](凉山彝族自治州森林草原防灭火条例.lean#L138) · [9](凉山彝族自治州森林草原防灭火条例.lean#L158) · [10](凉山彝族自治州森林草原防灭火条例.lean#L173) · [11](凉山彝族自治州森林草原防灭火条例.lean#L198) · [12](凉山彝族自治州森林草原防灭火条例.lean#L213) · [13](凉山彝族自治州森林草原防灭火条例.lean#L227) · [14](凉山彝族自治州森林草原防灭火条例.lean#L241) · [15](凉山彝族自治州森林草原防灭火条例.lean#L261) · [16](凉山彝族自治州森林草原防灭火条例.lean#L276) · [17](凉山彝族自治州森林草原防灭火条例.lean#L293) · [18](凉山彝族自治州森林草原防灭火条例.lean#L319) · [19](凉山彝族自治州森林草原防灭火条例.lean#L333) · [20](凉山彝族自治州森林草原防灭火条例.lean#L355) · [21](凉山彝族自治州森林草原防灭火条例.lean#L370) · [22](凉山彝族自治州森林草原防灭火条例.lean#L390) · [23](凉山彝族自治州森林草原防灭火条例.lean#L404) · [24](凉山彝族自治州森林草原防灭火条例.lean#L424) · [25](凉山彝族自治州森林草原防灭火条例.lean#L439) · [26](凉山彝族自治州森林草原防灭火条例.lean#L453) · [27](凉山彝族自治州森林草原防灭火条例.lean#L467) · [28](凉山彝族自治州森林草原防灭火条例.lean#L485) · [29](凉山彝族自治州森林草原防灭火条例.lean#L499) · [30](凉山彝族自治州森林草原防灭火条例.lean#L513) · [31](凉山彝族自治州森林草原防灭火条例.lean#L528) · [32](凉山彝族自治州森林草原防灭火条例.lean#L548) · [33](凉山彝族自治州森林草原防灭火条例.lean#L564) · [34](凉山彝族自治州森林草原防灭火条例.lean#L579) · [35](凉山彝族自治州森林草原防灭火条例.lean#L595) · [36](凉山彝族自治州森林草原防灭火条例.lean#L619) · [37](凉山彝族自治州森林草原防灭火条例.lean#L633) · [38](凉山彝族自治州森林草原防灭火条例.lean#L647) · [39](凉山彝族自治州森林草原防灭火条例.lean#L664) · [40](凉山彝族自治州森林草原防灭火条例.lean#L679) · [41](凉山彝族自治州森林草原防灭火条例.lean#L700) · [42](凉山彝族自治州森林草原防灭火条例.lean#L714) · [43](凉山彝族自治州森林草原防灭火条例.lean#L732) · [44](凉山彝族自治州森林草原防灭火条例.lean#L749) · [45](凉山彝族自治州森林草原防灭火条例.lean#L764) · [46](凉山彝族自治州森林草原防灭火条例.lean#L778) · [47](凉山彝族自治州森林草原防灭火条例.lean#L792) · [48](凉山彝族自治州森林草原防灭火条例.lean#L806) · [49](凉山彝族自治州森林草原防灭火条例.lean#L835) · [50](凉山彝族自治州森林草原防灭火条例.lean#L852) · [51](凉山彝族自治州森林草原防灭火条例.lean#L871) · [52](凉山彝族自治州森林草原防灭火条例.lean#L885) |
 | [凉山彝族自治州民族团结进步条例](原文/凉山彝族自治州民族团结进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017567c91f2f32ec) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [3](凉山彝族自治州民族团结进步条例.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L16) · [第 7 条 · 并列义务](条文补录401.lean#L15) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L20) · [10](凉山彝族自治州民族团结进步条例.lean#L26) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L13) · [12](凉山彝族自治州民族团结进步条例.lean#L41) · [13](凉山彝族自治州民族团结进步条例.lean#L56) · [第 14 条 · 普遍禁止](条文补录701.lean#L27) · [15](凉山彝族自治州民族团结进步条例.lean#L71) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 18 条 · 义务](行为规范001.lean#L24) · [19](凉山彝族自治州民族团结进步条例.lean#L86) · [第 20 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [21](凉山彝族自治州民族团结进步条例.lean#L111) · [第 22 条 · 并列行为核对](条文补录2301.lean#L12) · [第 23 条 · 纳入或列入事项](条文补录1601.lean#L12) · [24](凉山彝族自治州民族团结进步条例.lean#L126) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [27](凉山彝族自治州民族团结进步条例.lean#L141) · [28](凉山彝族自治州民族团结进步条例.lean#L161) · [第 29 条 · 法律法规转致](条文补录1001.lean#L13) · [30](凉山彝族自治州民族团结进步条例.lean#L182) · [第 31 条 · 施行日](条文补录001.lean#L14) |
 | [凉山彝族自治州电动自行车管理条例](原文/凉山彝族自治州电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a1570bb6354cc8) | 32 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域边界与适用事项比对](条文补录14027.lean#L41) · [第 3 条 · 同一义务下的连续要求记录](条文补录14001.lean#L198) · [第 4 条 · 指定主体实际经办的核对](条文补录14017.lean#L180) · [第 5 条 · 同一义务下的连续要求记录](条文补录14001.lean#L215) · [6](凉山彝族自治州电动自行车管理条例.lean#L11) · [第 7 条 · 逐项要求的履行记录](条文补录14010.lean#L46) · [第 8 条 · 完整前件与应办分支](条文补录14005.lean#L79) · [第 9 条 · 列举禁令的行为命中](条文补录14010.lean#L63) · [第 10 条 · 同一义务下的连续要求记录](条文补录14001.lean#L232) · [第 11 条 · 义务履行逐份记录核对](条文补录14026.lean#L30) · [第 12 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [13](凉山彝族自治州电动自行车管理条例.lean#L26) · [第 14 条 · 在字限定与同案行为核对](条文补录14801.lean#L11) · [第 15 条 · 同一义务下的连续要求记录](条文补录14001.lean#L249) · [第 16 条 · 按项核对办理要求](条文补录14013.lean#L46) · [第 17 条 · 列举禁令的行为命中](条文补录14010.lean#L80) · [第 18 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L97) · [第 19 条 · 分句条件义务](条文补录14002.lean#L14) · [第 20 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 21 条 · 机构身份与应办事项记录](条文补录14019.lean#L784) · [第 22 条 · 同句分段核对禁止与禁止](条文补录14020.lean#L210) · [第 23 条 · 正向行为及其限定核对](条文补录14025.lean#L28) · [第 24 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 26 条 · 处理依据转引核对](条文补录14006.lean#L119) · [第 27 条 · 处罚条件及认定核对](条文补录14006.lean#L137) · [第 28 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 29 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 30 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L65) · [第 31 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L83) · [32](施行日期.lean#L1) |
-| [凉山彝族自治州禁毒条例](原文/凉山彝族自治州禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7d440aa8243a) | 43 | [1](凉山彝族自治州禁毒条例.lean#L11) · [2](凉山彝族自治州禁毒条例.lean#L26) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [4](凉山彝族自治州禁毒条例.lean#L41) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [7](凉山彝族自治州禁毒条例.lean#L65) · [8](凉山彝族自治州禁毒条例.lean#L80) · [第 9 条 · 义务](行为规范001.lean#L31) · [第 10 条 · 义务](行为规范001.lean#L35) · [11](凉山彝族自治州禁毒条例.lean#L95) · [12](凉山彝族自治州禁毒条例.lean#L110) · [第 13 条 · 开展活动](条文补录1701.lean#L12) · [14](凉山彝族自治州禁毒条例.lean#L128) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [18](凉山彝族自治州禁毒条例.lean#L143) · [19](凉山彝族自治州禁毒条例.lean#L168) · [第 20 条 · 期限余量](数值规则.lean#L11) · [21](凉山彝族自治州禁毒条例.lean#L184) · [22](凉山彝族自治州禁毒条例.lean#L209) · [23](凉山彝族自治州禁毒条例.lean#L227) · [第 24 条 · 条件义务](条文补录401.lean#L28) · [25](凉山彝族自治州禁毒条例.lean#L244) · [第 26 条 · 办理程度核对](条文补录2501.lean#L13) · [第 27 条 · 未满周岁](条文补录101.lean#L13) · [第 28 条 · 阶段义务](条文补录501.lean#L15) · [29](凉山彝族自治州禁毒条例.lean#L260) · [30](凉山彝族自治州禁毒条例.lean#L279) · [第 31 条 · 职责分工事项](条文补录801.lean#L11) · [第 32 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L31) · [第 33 条 · 义务](行为规范001.lean#L39) · [34](凉山彝族自治州禁毒条例.lean#L296) · [35](凉山彝族自治州禁毒条例.lean#L312) · [第 36 条 · 义务](行为规范001.lean#L43) · [第 37 条 · 鼓励和支持措施的记录](条文补录21101.lean#L69) · [38](凉山彝族自治州禁毒条例.lean#L327) · [第 39 条 · 并列三项任务](条文补录1101.lean#L13) · [第 40 条 · 义务](行为规范001.lean#L47) · [第 41 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L26) · [43](凉山彝族自治州禁毒条例.lean#L343) |
+| [凉山彝族自治州禁毒条例](原文/凉山彝族自治州禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7d440aa8243a) | 43 | [1](凉山彝族自治州禁毒条例.lean#L11) · [2](凉山彝族自治州禁毒条例.lean#L26) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [4](凉山彝族自治州禁毒条例.lean#L41) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [7](凉山彝族自治州禁毒条例.lean#L65) · [8](凉山彝族自治州禁毒条例.lean#L80) · [第 9 条 · 义务](行为规范001.lean#L31) · [第 10 条 · 义务](行为规范001.lean#L35) · [11](凉山彝族自治州禁毒条例.lean#L95) · [12](凉山彝族自治州禁毒条例.lean#L110) · [第 13 条 · 开展活动](条文补录1701.lean#L12) · [14](凉山彝族自治州禁毒条例.lean#L128) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [17](凉山彝族自治州禁毒条例.lean#L368) · [18](凉山彝族自治州禁毒条例.lean#L143) · [19](凉山彝族自治州禁毒条例.lean#L168) · [第 20 条 · 期限余量](数值规则.lean#L11) · [21](凉山彝族自治州禁毒条例.lean#L184) · [22](凉山彝族自治州禁毒条例.lean#L209) · [23](凉山彝族自治州禁毒条例.lean#L227) · [第 24 条 · 条件义务](条文补录401.lean#L28) · [25](凉山彝族自治州禁毒条例.lean#L244) · [第 26 条 · 办理程度核对](条文补录2501.lean#L13) · [第 27 条 · 未满周岁](条文补录101.lean#L13) · [第 28 条 · 阶段义务](条文补录501.lean#L15) · [29](凉山彝族自治州禁毒条例.lean#L260) · [30](凉山彝族自治州禁毒条例.lean#L279) · [第 31 条 · 职责分工事项](条文补录801.lean#L11) · [第 32 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L31) · [第 33 条 · 义务](行为规范001.lean#L39) · [34](凉山彝族自治州禁毒条例.lean#L296) · [35](凉山彝族自治州禁毒条例.lean#L312) · [第 36 条 · 义务](行为规范001.lean#L43) · [第 37 条 · 鼓励和支持措施的记录](条文补录21101.lean#L69) · [38](凉山彝族自治州禁毒条例.lean#L327) · [第 39 条 · 并列三项任务](条文补录1101.lean#L13) · [第 40 条 · 义务](行为规范001.lean#L47) · [第 41 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L26) · [43](凉山彝族自治州禁毒条例.lean#L343) |
 | [凉山彝族自治州立法条例](原文/凉山彝族自治州立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b05786dfa) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 主体许可行为](条文补录901.lean#L12) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L54) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 9 条 · 直接负责事项](条文补录801.lean#L26) · [第 10 条 · 明确事项核对](条文补录3001.lean#L12) · [第 11 条 · 办理管理主体](条文补录2201.lean#L12) · [第 12 条 · 报告报送要求](条文补录2401.lean#L11) · [第 13 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 15 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 分句条件义务](条文补录601.lean#L14) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 21 条 · 并列行为核对](条文补录2301.lean#L40) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 23 条 · 过半数](条文补录101.lean#L25) · [第 24 条 · 条件义务](条文补录401.lean#L41) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 26 条 · 义务分支的明文例外](条文补录11501.lean#L12) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 28 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 29 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 30 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 31 条 · 条件义务](条文补录401.lean#L54) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 报告报送要求](条文补录2401.lean#L24) · [35](凉山彝族自治州立法条例.lean#L13) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 37 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 38 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 39 条 · 全体过半数核对](条文补录3601.lean#L12) · [第 40 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 41 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 42 条 · 完整引文语境下的履行义务](条文补录17801.lean#L29) · [第 43 条 · 条件义务](条文补录401.lean#L67) · [第 44 条 · 日数余量](条文补录001.lean#L27) · [第 45 条 · 分句条件义务](条文补录601.lean#L27) · [第 46 条 · 任一情形](条文补录001.lean#L44) · [第 47 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 48 条 · 条件许可行为](条文补录901.lean#L25) · [第 49 条 · 阶段义务](条文补录501.lean#L41) · [第 50 条 · 办理管理主体](条文补录2201.lean#L25) · [第 51 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 52 条 · 施行日](条文补录14201.lean#L70) |
-| [凉山彝族自治州艾滋病防治条例](原文/凉山彝族自治州艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817486163e017491100dc707d3) | 33 | [1](凉山彝族自治州艾滋病防治条例.lean#L11) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [3](凉山彝族自治州艾滋病防治条例.lean#L26) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [6](凉山彝族自治州艾滋病防治条例.lean#L41) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L12) · [8](凉山彝族自治州艾滋病防治条例.lean#L56) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [10](凉山彝族自治州艾滋病防治条例.lean#L71) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L38) · [13](凉山彝族自治州艾滋病防治条例.lean#L86) · [第 14 条 · 并列两项任务](条文补录1101.lean#L26) · [15](凉山彝族自治州艾滋病防治条例.lean#L102) · [第 17 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L49) · [18](凉山彝族自治州艾滋病防治条例.lean#L122) · [19](凉山彝族自治州艾滋病防治条例.lean#L137) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 21 条 · 直接负责事项](条文补录801.lean#L56) · [22](凉山彝族自治州艾滋病防治条例.lean#L153) · [24](凉山彝族自治州艾滋病防治条例.lean#L169) · [26](凉山彝族自治州艾滋病防治条例.lean#L187) · [27](凉山彝族自治州艾滋病防治条例.lean#L202) · [28](凉山彝族自治州艾滋病防治条例.lean#L217) · [29](凉山彝族自治州艾滋病防治条例.lean#L232) · [第 30 条 · 逐年办理](条文补录1201.lean#L13) · [第 31 条 · 处理依据转引核对](条文补录15001.lean#L11) · [32](凉山彝族自治州艾滋病防治条例.lean#L247) · [33](凉山彝族自治州艾滋病防治条例.lean#L271) |
+| [凉山彝族自治州艾滋病防治条例](原文/凉山彝族自治州艾滋病防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817486163e017491100dc707d3) | 33 | [1](凉山彝族自治州艾滋病防治条例.lean#L11) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [3](凉山彝族自治州艾滋病防治条例.lean#L26) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [6](凉山彝族自治州艾滋病防治条例.lean#L41) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L12) · [8](凉山彝族自治州艾滋病防治条例.lean#L56) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [10](凉山彝族自治州艾滋病防治条例.lean#L71) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L38) · [13](凉山彝族自治州艾滋病防治条例.lean#L86) · [第 14 条 · 并列两项任务](条文补录1101.lean#L26) · [15](凉山彝族自治州艾滋病防治条例.lean#L102) · [16](凉山彝族自治州艾滋病防治条例.lean#L298) · [第 17 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L49) · [18](凉山彝族自治州艾滋病防治条例.lean#L122) · [19](凉山彝族自治州艾滋病防治条例.lean#L137) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 21 条 · 直接负责事项](条文补录801.lean#L56) · [22](凉山彝族自治州艾滋病防治条例.lean#L153) · [23](凉山彝族自治州艾滋病防治条例.lean#L312) · [24](凉山彝族自治州艾滋病防治条例.lean#L169) · [25](凉山彝族自治州艾滋病防治条例.lean#L328) · [26](凉山彝族自治州艾滋病防治条例.lean#L187) · [27](凉山彝族自治州艾滋病防治条例.lean#L202) · [28](凉山彝族自治州艾滋病防治条例.lean#L217) · [29](凉山彝族自治州艾滋病防治条例.lean#L232) · [第 30 条 · 逐年办理](条文补录1201.lean#L13) · [第 31 条 · 处理依据转引核对](条文补录15001.lean#L11) · [32](凉山彝族自治州艾滋病防治条例.lean#L247) · [33](凉山彝族自治州艾滋病防治条例.lean#L271) |

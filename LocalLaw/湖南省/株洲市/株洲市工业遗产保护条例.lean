@@ -46,3 +46,52 @@ example : meetsHeritagePlanAndReportRequirements true true true true true false 
 example : meetsHeritagePlanAndReportRequirements true true true true false true true = false := rfl
 
 end LocalLaw.«湖南省».«株洲市».«株洲市工业遗产保护条例»
+
+
+/- 《株洲市工业遗产保护条例》
+株洲市人民代表大会常务委员会 · 索引公布日 2026-10-19，施行日 2026-10-19
+https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a18aa6795f5118
+-/
+
+namespace LocalLaw.«湖南省».«株洲市».«株洲市工业遗产保护条例».Extra7
+
+/- 原文
+第七条　市文物行政主管部门成立株洲市工业遗产保护专家委员会。专家委员会由文化、文物、工业、环保、历史、科技、规划、建筑、旅游和法律等方面的专业人士组成，为工业遗产调查、认定、调整、撤销、规划、保护和利用等工作提供咨询，对工业遗产进行评审。
+-/
+
+/- 工业遗产保护专家委员会的成立主体与职责。由市文物行政主管部门成立专家委员会。委员会提供工业遗产调查、认定、调整、撤销、规划、保护与利用等方面的咨询，并评审工业遗产。节选建模列举的咨询领域和评审职责。 -/
+inductive ArticleActor where
+  | municipalCulturalRelicsAuthority
+  | expertCommittee
+  | other
+
+inductive ConsultationArea where
+  | survey
+  | designation
+  | adjustment
+  | revocation
+  | planning
+  | protection
+  | use
+
+inductive CommitteeFunction where
+  | establishCommittee
+  | consult (area : ConsultationArea)
+  | reviewIndustrialHeritage
+
+def assignedFunction : ArticleActor → CommitteeFunction → Bool
+  | .municipalCulturalRelicsAuthority, .establishCommittee => true
+  | .expertCommittee, .consult _ => true
+  | .expertCommittee, .reviewIndustrialHeritage => true
+  | _, _ => false
+
+theorem formationAndReviewAreAssigned :
+    assignedFunction .municipalCulturalRelicsAuthority .establishCommittee = true ∧
+      assignedFunction .expertCommittee .reviewIndustrialHeritage = true :=
+  ⟨rfl, rfl⟩
+
+example : assignedFunction .expertCommittee (.consult .protection) = true := rfl
+example : assignedFunction .other .establishCommittee = false := rfl
+example : assignedFunction .municipalCulturalRelicsAuthority .reviewIndustrialHeritage = false := rfl
+
+end LocalLaw.«湖南省».«株洲市».«株洲市工业遗产保护条例».Extra7

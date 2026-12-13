@@ -64,3 +64,54 @@ example : ¬ historicBuildingSelectionAuthorized true false true false := by
   decide
 
 end LocalLaw.«湖南省».«郴州市».«郴州市历史文化名城名镇名村保护条例»
+
+
+/- 《郴州市历史文化名城名镇名村保护条例》
+郴州市人民代表大会常务委员会 · 索引公布日 2018-12-20，施行日 2019-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685fe704171299
+-/
+
+namespace LocalLaw.«湖南省».«郴州市».«郴州市历史文化名城名镇名村保护条例».Extra5
+
+/- 原文
+第五条　市、县（市、区）人民政府历史文化名城名镇名村保护委员会成立专家委员会，由规划、文物、文化、房产、交通、建筑、国土资源、环保、园林、历史、旅游、水利、法律等方面的专家组成，负责对保护规划、保护名录、保护措施、保护修缮、预保护对象确定等事项进行论证或者评审，为市、县（市、区）人民政府决策提供咨询意见。
+-/
+
+/- 第五条。市、县（市、区）保护委员会成立专家委员会；专家委员会对所列保护事项论证或者评审，并为同级政府决策提供咨询意见 -/
+inductive CommitteeLevel where
+  | city | countyLevel
+
+def mustEstablishExpertCommittee : CommitteeLevel → Bool
+  | .city | .countyLevel => true
+
+inductive Expertise where
+  | planning | relics | culture | property | transport | architecture
+  | landResources | environment | landscape | history | tourism | water | law | other
+  deriving DecidableEq
+
+def expresslyListedExpertise (field : Expertise) : Bool :=
+  field != .other
+
+inductive ProtectionMatter where
+  | plan | register | measures | restoration | provisionalObject | other
+  deriving DecidableEq
+
+inductive ExpertProcess where
+  | deliberation | review | approval
+  deriving DecidableEq
+
+def listedConsultativeWork (matter : ProtectionMatter) (process : ExpertProcess)
+    (adviceForGovernmentDecision : Bool) : Bool :=
+  matter != .other && process != .approval && adviceForGovernmentDecision
+
+theorem listedProtectionMattersCanBeReviewed (matter : ProtectionMatter)
+    (listed : matter ≠ .other) :
+    listedConsultativeWork matter .review true = true := by
+  cases matter <;> simp_all [listedConsultativeWork]
+
+example : listedConsultativeWork .plan .deliberation true = true := by decide
+example : listedConsultativeWork .plan .approval true = false := by decide
+example : listedConsultativeWork .restoration .review false = false := by decide
+example : mustEstablishExpertCommittee .countyLevel = true := by decide
+
+end LocalLaw.«湖南省».«郴州市».«郴州市历史文化名城名镇名村保护条例».Extra5

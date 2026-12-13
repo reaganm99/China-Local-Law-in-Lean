@@ -53,3 +53,49 @@ example : bannedGearActivity true false true false false = true := rfl
 example : bannedGearActivity false false false false true = false := rfl
 
 end LocalLaw.«广西壮族自治区».«北海市».«北海市涠洲岛生态环境保护条例»
+
+
+/- 《北海市涠洲岛生态环境保护条例》
+北海市人民代表大会常务委员会 · 索引公布日 2018-06-20，施行日 2018-07-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0166533bd9fd0356
+-/
+
+namespace LocalLaw.«广西壮族自治区».«北海市».«北海市涠洲岛生态环境保护条例».Extra31
+
+/- 原文
+第三十一条　涠洲岛旅游发展应当以生态环境承载力为前提，旅游项目、景点和线路的规划、建设应当符合生态环境保护的要求，上岛游客实行总量控制。
+-/
+
+/- 涠洲岛旅游发展及上岛游客管控。旅游发展以生态环境承载力为前提，旅游项目、景点和线路的规划和建设须符合生态环境保护要求，上岛游客实行总量控制。 -/
+def meetsTourismRequirements
+    (respectsCapacity planningComplies constructionComplies controlsVisitorTotal : Bool) : Bool :=
+  respectsCapacity && planningComplies && constructionComplies && controlsVisitorTotal
+
+theorem visitorCapRequired (planningComplies constructionComplies : Bool) :
+    meetsTourismRequirements true planningComplies constructionComplies false = false := by
+  cases planningComplies <;> cases constructionComplies <;> decide
+
+example : meetsTourismRequirements true true true true = true := by decide
+example : meetsTourismRequirements false true true true = false := by decide
+
+/- 原文
+第三十三条　严格控制在沙滩、海上经营游乐项目的类型及数量。经依法批准经营的旅游项目实行安全责任业主负责制。
+-/
+
+/- 沙滩、海上游乐项目管控与旅游项目业主责任。在沙滩或者海上经营的游乐项目须严格控制类型及数量，经依法批准经营的旅游项目由该项目业主承担安全责任。 -/
+def strictTypesAndCountsControl (recreation onBeach offshore : Bool) : Bool :=
+  recreation && (onBeach || offshore)
+
+def ownerResponsibleForSafety (tourismProject lawfullyApproved : Bool) : Bool :=
+  tourismProject && lawfullyApproved
+
+theorem offshoreRecreationControlAndApprovedOwnerResponsibility (onBeach : Bool) :
+    strictTypesAndCountsControl true onBeach true = true ∧
+    ownerResponsibleForSafety true true = true := by
+  cases onBeach <;> decide
+
+example : strictTypesAndCountsControl true true false = true := by decide
+example : strictTypesAndCountsControl true false false = false := by decide
+example : ownerResponsibleForSafety true false = false := by decide
+
+end LocalLaw.«广西壮族自治区».«北海市».«北海市涠洲岛生态环境保护条例».Extra31

@@ -65,3 +65,41 @@ example : deemedNoticeByAnnouncement true true 60 := by unfold deemedNoticeByAnn
 example : ¬ deemedNoticeByAnnouncement true false 70 := by unfold deemedNoticeByAnnouncement; decide
 
 end LocalLaw.«广东省».«揭阳市».«揭阳古城保护条例»
+
+
+/- 《揭阳古城保护条例》
+揭阳市人民代表大会常务委员会 · 索引公布日 2019-05-27，施行日 2019-08-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016bdb3ab0572fae
+-/
+
+namespace LocalLaw.«广东省».«揭阳市».«揭阳古城保护条例».Extra29
+
+/- 原文
+第二十九条　在历史文化街区、历史建筑、历史风貌区保护范围内，禁止进行下列活动:
+1.  占用揭阳古城保护规划确定保留的园林绿地、河湖水系、道路等；
+（二）修建生产和储存爆炸性、易燃性、放射性、毒害性、腐蚀性物品的工厂、仓库等；
+（三）在历史建筑上刻划、涂污；
+（四）其他可能对揭阳古城传统格局和历史风貌造成破坏性影响的行为。
+-/
+
+/- 第二十九条第一、三、四项。历史文化街区、历史建筑、历史风貌区保护范围内，禁止占用保护规划确定保留的园林绿地、河湖水系、道路等，禁止在历史建筑上刻划、涂污，也禁止其他可能对古城传统格局和历史风貌造成破坏性影响的行为。 -/
+inductive ProtectionArea where
+  | historicDistrict | historicBuilding | historicTownscape | outside
+  deriving DecidableEq
+
+inductive ProtectedAreaConduct where
+  | occupiesResourceReservedByPlan | marksOrDefacesHistoricBuilding
+  | otherPotentiallyDamagingToTraditionalLayoutAndAppearance | other
+  deriving DecidableEq
+
+def article29Prohibition (area : ProtectionArea) (conduct : ProtectedAreaConduct) : Bool :=
+  !(decide (area = .outside)) && !(decide (conduct = .other))
+
+theorem defacementInProtectedArea (area : ProtectionArea) (covered : area ≠ .outside) :
+    article29Prohibition area .marksOrDefacesHistoricBuilding = true := by
+  simp [article29Prohibition, covered]
+
+example : article29Prohibition .historicDistrict .occupiesResourceReservedByPlan = true := by decide
+example : article29Prohibition .outside .marksOrDefacesHistoricBuilding = false := by decide
+
+end LocalLaw.«广东省».«揭阳市».«揭阳古城保护条例».Extra29

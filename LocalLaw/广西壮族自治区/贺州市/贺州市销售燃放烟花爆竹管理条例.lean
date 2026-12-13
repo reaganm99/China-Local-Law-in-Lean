@@ -121,3 +121,164 @@ example : fireworksOfficialAccountability true true true = (true, true, true) :=
 example : fireworksOfficialAccountability true false false = (true, false, false) := by decide
 
 end LocalLaw.«广西壮族自治区».«贺州市».«贺州市销售燃放烟花爆竹管理条例»
+
+
+/- 《贺州市销售燃放烟花爆竹管理条例》
+贺州市人民代表大会常务委员会 · 索引公布日 2023-12-07，施行日 2023-12-15
+https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018ccd1cd15d0362
+-/
+
+namespace LocalLaw.«广西壮族自治区».«贺州市».«贺州市销售燃放烟花爆竹管理条例».Extra9
+
+/- 原文
+第九条　本条例第八条规定区域以外的下列地点，禁止燃放烟花爆竹：
+（一）国家机关办公场所；
+（二）文物保护单位、博物馆、档案馆、图书馆、文化馆、纪念馆；
+（三）车站、码头、机场等交通枢纽以及铁路线路安全保护区内；
+（四）加油（气）站、液化石油气站、油库、停车场、粮食储备仓库、物流仓储以及其他生产、经营、储存易燃、易爆物品的单位；
+（五）天然气输送管道、输变电设施安全保护区内；
+（六）幼儿园、学校、医疗机构、养老机构；
+（七）山林、草场等重点防火区；
+（八）自然保护区、国家森林公园、饮用水水源一级保护区；
+（九）城市广场、集贸市场、地下商业街、步行街等人员密集的公共场所；
+（十）隧道、桥梁（含立交桥、过街天桥）、地下管道、地下人行道、防空洞、竖井；
+（十一）法律、法规、规章以及市、县（区）人民政府规定禁止燃放烟花爆竹的其他地点。
+前款规定禁止燃放烟花爆竹的地点，县（区）人民政府应当组织设置明显的禁止燃放烟花爆竹警示标识。
+-/
+
+/- 第二款。条例第九条第一款所列禁放地点由县（区）人民政府组织设置明显警示标识。 -/
+def warningDuty (outsideArticleEight listedSite : Bool) : Bool :=
+  outsideArticleEight && listedSite
+
+theorem warningDutyAtListedSite (outsideArticleEight listedSite : Bool)
+    (outside : outsideArticleEight = true) (listed : listedSite = true) :
+    warningDuty outsideArticleEight listedSite = true := by
+  simp [warningDuty, outside, listed]
+
+example : warningDuty true true = true := by decide
+example : warningDuty false true = false := by decide
+
+/- 原文
+第十条　下列区域限制燃放烟花爆竹：
+（一）西湾街道、黄田镇所辖区域中除第八条第一项规定的禁止燃放烟花爆竹区域以外的区域。
+（二）贺街镇、莲塘镇、鹅塘镇、沙田镇、望高镇、羊头镇所辖区域中除禁止燃放烟花爆竹区域以外的区域。
+（三）市、县（区）人民政府确定限制燃放烟花爆竹的其他区域。
+-/
+
+/- 第十条。不同街镇分别排除第八条第一项禁放区域或全部禁放区域，政府另行确定的限放区域单独列入。 -/
+def restrictedArea (firstLocality secondLocality articleEightFirst prohibited
+    separatelyDesignated : Bool) : Bool :=
+  (firstLocality && !articleEightFirst) ||
+    (secondLocality && !prohibited) || separatelyDesignated
+
+theorem firstLocalityExcludesArticleEightFirst :
+    restrictedArea true false true true false = false := by decide
+
+example : restrictedArea true false false false false = true := by decide
+example : restrictedArea false true false true false = false := by decide
+example : restrictedArea false false false false true = true := by decide
+
+/- 原文
+第十一条　在禁止燃放烟花爆竹的区域和地点，任何时段不得燃放烟花爆竹。
+限制燃放烟花爆竹区域内，在下列时间准许燃放烟花爆竹，其他时间不得燃放：
+（一）农历除夕、正月初一；
+（二）农历正月初二至初六以及正月十五每日的上午7时至晚上12时；
+（三）壮族“三月三”、清明节和中秋节假日期间。
+-/
+
+/- 第十一条。禁放区始终禁止。限放区只有所列节日全天、特定农历日的法定时段或指定节日假期内准许。 -/
+def articleElevenAllows (prohibited restricted eveOrFirstDay appliesDailyWindow
+    insideDailyWindow designatedHoliday : Bool) : Bool :=
+  !prohibited && restricted &&
+    (eveOrFirstDay || (appliesDailyWindow && insideDailyWindow) || designatedHoliday)
+
+theorem prohibitedAreaOverridesTime (restricted eveOrFirstDay appliesDailyWindow
+    insideDailyWindow designatedHoliday : Bool) :
+    articleElevenAllows true restricted eveOrFirstDay appliesDailyWindow
+      insideDailyWindow designatedHoliday = false := by
+  rfl
+
+example : articleElevenAllows false true false true true false = true := by decide
+example : articleElevenAllows false true false true false false = false := by decide
+
+/- 原文
+第十五条　在禁止燃放烟花爆竹的区域、地点不得销售烟花爆竹。
+在禁止燃放烟花爆竹的区域、地点以外，烟花爆竹的零售经营布点，由县（区）人民政府应急部门按照保障安全、统一规划、合理布局、严格控制的原则确定。
+从事烟花爆竹批发的企业、零售经营者不得销售非法生产、经营的烟花爆竹。
+-/
+
+/- 第一款、第二款的布点机关、第三款。禁放区域和地点不得销售。县（区）人民政府应急部门确定其外零售布点。批发企业和零售经营者不得销售非法生产或经营的烟花爆竹。 -/
+def articleFifteenBarsSale (prohibitedSite wholesalerOrRetailer
+    illegallyProduced illegallyMarketed : Bool) : Bool :=
+  prohibitedSite || (wholesalerOrRetailer && (illegallyProduced || illegallyMarketed))
+
+def countyEmergencyDeterminesRetailSite (prohibitedSite : Bool) : Bool :=
+  !prohibitedSite
+
+theorem saleProhibitedAtRestrictedSite (seller produced marketed : Bool) :
+    articleFifteenBarsSale true seller produced marketed = true := by rfl
+
+example : articleFifteenBarsSale false true false true = true := by decide
+example : articleFifteenBarsSale false true false false = false := by decide
+example : countyEmergencyDeterminesRetailSite false = true := by decide
+example : countyEmergencyDeterminesRetailSite true = false := by decide
+
+/- 原文
+第十六条　从事烟花爆竹批发的企业应当向市人民政府应急部门提出申请，取得《烟花爆竹经营（批发）许可证》。
+从事烟花爆竹批发的企业不得向未取得零售许可证的单位或者个人销售烟花爆竹。
+-/
+
+/- 第十六条。批发经营须向市人民政府应急部门提出申请并取得批发许可证，批发企业不得向未取得零售许可证的单位或个人销售。 -/
+def wholesaleRequirementsMet (appliedToCityEmergency hasWholesaleLicense : Bool) : Bool :=
+  appliedToCityEmergency && hasWholesaleLicense
+
+def wholesaleSaleBarred (wholesaler buyerHasRetailLicense : Bool) : Bool :=
+  wholesaler && !buyerHasRetailLicense
+
+theorem unlicensedBuyerBarsWholesaleSale : wholesaleSaleBarred true false = true := by
+  decide
+
+example : wholesaleSaleBarred true true = false := by decide
+example : wholesaleRequirementsMet true true = true := by decide
+example : wholesaleRequirementsMet false true = false := by decide
+
+/- 原文
+第十七条　从事烟花爆竹零售的经营者应当具备法定条件，向县（区）人民政府应急部门提出申请，取得《烟花爆竹经营（零售）许可证》，并按照经营许可证许可的范围和地点从事烟花爆竹经营活动。
+从事烟花爆竹零售的经营者不得销售按照国家标准规定应当由专业人员燃放的烟花爆竹。
+烟花爆竹零售点应当设置明显的禁止烟火和禁止燃放烟花爆竹等安全警示标志。
+-/
+
+/- 第一款、第二款。零售经营须符合法定条件并向县（区）人民政府应急部门申请、取得许可证，在许可范围和地点经营。零售经营者不得销售国家标准规定应由专业人员燃放的产品。 -/
+def retailRequirementsMet (legalConditions appliedToCountyEmergency licensed
+    inLicensedScope inLicensedSite : Bool) : Bool :=
+  legalConditions && appliedToCountyEmergency && licensed && inLicensedScope && inLicensedSite
+
+def retailSaleBarred (retailer requiresProfessionalUnderNationalStandard : Bool) : Bool :=
+  retailer && requiresProfessionalUnderNationalStandard
+
+theorem retailOutsideLicensedSiteFails (conditions application license scope : Bool) :
+    retailRequirementsMet conditions application license scope false = false := by
+  simp [retailRequirementsMet]
+
+example : retailRequirementsMet true true true true true = true := by decide
+example : retailRequirementsMet true true true false true = false := by decide
+example : retailSaleBarred true true = true := by decide
+example : retailSaleBarred true false = false := by decide
+
+/- 原文
+第二十条　在禁止燃放烟花爆竹的区域、地点、时间之外燃放烟花爆竹的，燃放单位和个人应当在燃放后进行现场检查，及时灭除燃放遗留的火种，并妥善处理燃放的残留物。
+-/
+
+/- 现场检查义务。在禁放区域、地点及时间之外燃放后，燃放单位和个人须进行现场检查。 -/
+def postEventInspectionRequired (prohibitedArea prohibitedSite prohibitedTime
+    eventOccurred : Bool) : Bool :=
+  !prohibitedArea && !prohibitedSite && !prohibitedTime && eventOccurred
+
+theorem inspectionRequiredAfterTrigger :
+    postEventInspectionRequired false false false true = true := by decide
+
+example : postEventInspectionRequired false false false true = true := by decide
+example : postEventInspectionRequired false false true true = false := by decide
+example : postEventInspectionRequired false false false false = false := by decide
+
+end LocalLaw.«广西壮族自治区».«贺州市».«贺州市销售燃放烟花爆竹管理条例».Extra9

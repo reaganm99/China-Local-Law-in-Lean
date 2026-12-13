@@ -278,6 +278,55 @@ def mechanism_select(text):
         z=mechanism_parse(q)
         if z:return [z[0],q,list(map(len,z[1:]))]
 
+INSTRUMENT_STEPS={'建立健全':['建立','健全'],'建立和健全':['建立','健全'],'建立并健全':['建立','健全'],'建立和完善':['建立','完善'],'建立完善':['建立','完善'],'健全完善':['健全','完善'],'制定并实施':['制定','实施'],'制定和实施':['制定','实施'],'制定并组织实施':['制定','组织实施'],'编制并实施':['编制','实施'],'组织编制':['组织编制'],'制定':['制定'],'制订':['制订'],'编制':['编制'],'建立':['建立'],'健全':['健全'],'完善':['完善'],'设立':['设立'],'推行':['推行'],'实行':['实行'],'落实':['落实'],'执行':['执行'],'实施':['实施']}
+INSTRUMENT_KEYS='责任制度|管理制度|责任制|制度|档案|机制|体系|方案|计划|规划|名录|目录|办法|清单|预案|标准|平台|系统|数据库|基金|政策|规则|规范|措施|意见|规定|指标|章程|台账'
+INSTRUMENT_MARK=re.compile('('+'|'.join(sorted(INSTRUMENT_STEPS,key=len,reverse=True))+r')([\u4e00-\u9fa5]{1,21}?)('+INSTRUMENT_KEYS+')')
+INSTRUMENT_KINDS={'制度或文件的指定形成与实施阶段','制度或文件的并列阶段要求'}
+KINDS.update(INSTRUMENT_KINDS)
+INSTRUMENT_INTRO='''import Std
+
+/- 核对本款明确写出的事项和办理阶段。按原文事项名称、文种或制度类别及动作查验同一事项的记录。
+   两个阶段均有明文时要求两项分别落实，不以已制定推断已实施。健全、完善等效果依外部结论。
+   这里只核对该动作是否有肯定证据。条款适用、主体、规范强度、所涉文件内容及其他要求须独立核实。
+   不把未核完等同未履行，也不把倡导事项改成强制义务。 -/
+namespace LocalLaw.Supplement
+
+'''
+def instrument_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in INSTRUMENT_MARK.finditer(src):
+        q=m[0];op,name,obj=m.groups()
+        left,right=src[:m.start()],src[m.end():]
+        if len(name)<2 or any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):continue
+        if re.search('疾病|防治技术|病虫害|疫情|病害|试验|疫病|疫情|免疫|病原|监测|应急处置|消毒|接种|有害生物|防控技术|军|反恐|军事|研究方法|样本|核酸|操作|实验|生物|安防|武装|警戒|火灾扑救|检验|危险|作业|防护|保卫|药品|供血|抢险|抗病毒|辐射',q):continue
+        if q in ('实施保障措施','实施监督信息系统','实行同步规划','执行人提供专业规范','制定包括设计方案','建立健全消防规划'):continue
+        if op=='实施' and re.search(r'办法|细则|规定|条例|方案',name+obj):continue
+        if re.search(r'包括|执行人|安全技术防范|保障系统|技术规范|医疗技术|间隔期|供血|育种|驯养|用血|输血|职业暴露|病防|防控预案|防控方案|病毒|基因|育苗|检疫|病理|应急疏散|安全检查|设施保护方案|兵员|预警系统|防范措施|涉及|边防|原生境|取样|采集|表型|系谱|安全规程|血液|血浆|瓦斯|繁育|预防接种',q):continue
+        if name in ('相关','有关','管理','实施','各项','相应','具体','工作','一项','各类','下列','国家','严格','有效','相应的','其他','统一','法律','安全','相应管理','各项管理','配套','规定的','本地','本市','本省','该项','必要','行政','配套管理'):continue
+        if re.search(r'^(?:的|了|有|和|或|与|及|对|本条例|本办法|和实施|并|以|由|关于|是否|好|后|其|为|或者|中|本规定|前|本法|至|时|所|下列)|以及|规定|而|按照|应当|不得|履行|负责|(?:制定|建立|健全|完善|编制|落实|实施|组织实施|推行|制定实施|符合|提出|设立|采取|经批准|国家统一|国家有关|报送|有关法律|需要|另行|未|除外|及其|其他|执行|实行|必须|要求|下列|采取|拒绝|办理|可以)|(?:按|该|后|本|所|及|与|和|并|或者|此|的有关|各项|相关的|相应的|相关|具体|有关|根据|的各项)$',name):continue
+        if left.rfind('《')>left.rfind('》') or re.search('不|未|难以|是否|无权|禁止|拒绝|违反|未按|不按|没有|不得|未能|防止|停止|不得擅自|不再|免于|未经|无须|不需要|不能|擅自|擅自决定|没按',re.split('[。；，：]',left)[-1]):continue
+        if not re.match(r'^(?:[，。；：、]|$|和|与|并|及|或者|等)',right):continue
+        if src.count(q)!=1:continue
+        steps=INSTRUMENT_STEPS[op]
+        return ['制度或文件的并列阶段要求' if len(steps)==2 else '制度或文件的指定形成与实施阶段',q,[len(steps),len(name),len(obj)]]
+def instrument_render(tag,kind,quote):
+    op,name,obj=INSTRUMENT_MARK.fullmatch(quote).groups()
+    steps=INSTRUMENT_STEPS[op]
+    assert (len(steps)==2)==(kind=='制度或文件的并列阶段要求')
+    cond=' ∧ '.join(f'evidence "{name}" "{obj}" "{x}" = some true' for x in steps)
+    extra='' if len(steps)==1 else f'''\nexample : instrument_{tag} true (fun _ _ s => some (s == "{steps[0]}")) = false := by decide'''
+    return f'''def instrument_{tag} (sameMatter : Bool)
+    (evidence : String → String → String → Option Bool) : Bool :=
+  decide (sameMatter = true ∧ {cond})
+theorem rule_{tag} (sameMatter : Bool) (evidence : String → String → String → Option Bool) :
+    instrument_{tag} sameMatter evidence = true ↔ sameMatter = true ∧ {cond} := by
+  simp [instrument_{tag}]
+example : instrument_{tag} true (fun n k _ => some (n == "{name}" && k == "{obj}")) = true := by decide
+example : instrument_{tag} true (fun _ _ _ => none) = false := by decide
+example : instrument_{tag} true (fun _ _ _ => some false) = false := by decide
+example : instrument_{tag} false (fun _ _ _ => some true) = false := by decide{extra}'''
+
 INTRO='''import LocalLaw.PolicyMeasures
 
 /- 只核对明列的工作措施。主体省略时，结合完整条文核实主体、权限、条件和例外。
@@ -292,6 +341,7 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in INSTRUMENT_KINDS:return instrument_render(tag,kind,quote)
     if kind in GUIDE_KINDS|MECHANISM_KINDS:
         typ,head,verb,link,second,act,tail=mechanism_parse(quote) if kind in MECHANISM_KINDS else guide_parse(quote)
         assert head+verb+act+tail+quote[-1]==quote

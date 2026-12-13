@@ -355,3 +355,36 @@ example : drugRegulationTransition 20190801 true true := by unfold drugRegulatio
 example : ¬ drugRegulationTransition 20190801 true false := by unfold drugRegulationTransition; decide
 
 end LocalLaw.«四川省».«凉山彝族自治州».«凉山彝族自治州禁毒条例»
+
+
+/- 《凉山彝族自治州禁毒条例》
+凉山彝族自治州人民代表大会 · 索引公布日 2019-05-30，施行日 2019-08-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016b7d440aa8243a
+-/
+
+namespace LocalLaw.«四川省».«凉山彝族自治州».«凉山彝族自治州禁毒条例».Extra17
+
+/- 原文
+第十七条　禁止非法种植罂粟、古柯植物、大麻植物以及国家规定管制的可以用于提炼加工毒品的其他原植物。严禁在销售的食品、饮料中添加罂粟壳（籽、苗）等毒品原植物。
+自治州各级人民政府发现非法种植毒品原植物的，应当立即采取措施予以制止、铲除。任何单位、组织或者公民发现非法种植毒品原植物的，应当及时向当地人民政府或者公安机关报告，当地人民政府应当采取措施予以制止、铲除。
+-/
+
+/- 禁止行为及发现非法种植后的报告。禁止非法种植及在销售食品饮料中添加条列原植物，单位组织公民发现非法种植须及时向当地政府或公安报告 -/
+def illegalPlantingReportRequired (foundIllegalCultivation unitOrganizationOrCitizen : Bool) : Bool :=
+  foundIllegalCultivation && unitOrganizationOrCitizen
+
+def plantingReportCompliant (timely localGovernment publicSecurity : Bool) : Bool :=
+  timely && (localGovernment || publicSecurity)
+
+def saleAdditionProhibited (foodOrDrinkSold controlledSourcePlantAdded : Bool) : Bool :=
+  foodOrDrinkSold && controlledSourcePlantAdded
+
+def governmentInterventionRequired (localGovernment foundIllegalCultivation : Bool) : Bool :=
+  localGovernment && foundIllegalCultivation
+
+theorem illegalPlantingReportRequiredBoundary : illegalPlantingReportRequired true true = true ∧ illegalPlantingReportRequired false true = false := by decide
+
+example : plantingReportCompliant true false true = true := by decide
+example : plantingReportCompliant true false false = false := by decide
+
+end LocalLaw.«四川省».«凉山彝族自治州».«凉山彝族自治州禁毒条例».Extra17

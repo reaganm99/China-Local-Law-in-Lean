@@ -71,3 +71,36 @@ example : ¬ wasteSortingDutiesMet false true := by
   decide
 
 end LocalLaw.«湖南省».«郴州市».«郴州市城区农贸市场管理条例»
+
+
+/- 《郴州市城区农贸市场管理条例》
+郴州市人民代表大会常务委员会 · 索引公布日 2019-12-04，施行日 2020-03-01
+https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172c083bccd05e0
+-/
+
+namespace LocalLaw.«湖南省».«郴州市».«郴州市城区农贸市场管理条例».Extra21
+
+/- 原文
+第二十一条　场内经营者禁止使用明火作业、乱拉乱接电线和经营、使用、储存易燃易爆物品等危害农贸市场公共安全的行为。
+-/
+
+/- 第二十一条行政禁止。场内经营者不得从事明火作业、乱拉乱接电线、经营使用储存易燃易爆物品或其他危害农贸市场公共安全的行为 -/
+inductive MarketConduct where
+  | openFlameWork | improperWiring | tradeFlammableOrExplosiveGoods
+  | useFlammableOrExplosiveGoods | storeFlammableOrExplosiveGoods | other
+  deriving DecidableEq
+
+def conductProhibited (isOnSiteOperator threatensMarketPublicSafety : Bool)
+    (conduct : MarketConduct) : Bool :=
+  isOnSiteOperator && (conduct != .other || threatensMarketPublicSafety)
+
+theorem listedConductIsProhibitedForMarketOperators (conduct : MarketConduct)
+    (listed : conduct ≠ .other) (danger : Bool) :
+    conductProhibited true danger conduct = true := by
+  cases conduct <;> simp_all [conductProhibited]
+
+example : conductProhibited true false .openFlameWork = true := by decide
+example : conductProhibited true false .other = false := by decide
+example : conductProhibited false true .improperWiring = false := by decide
+
+end LocalLaw.«湖南省».«郴州市».«郴州市城区农贸市场管理条例».Extra21

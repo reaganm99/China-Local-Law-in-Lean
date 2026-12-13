@@ -61,3 +61,34 @@ example : vehicleEntryPenalty true true false = .fine 50 := by decide
 example : vehicleEntryPenalty false true true = .noAction := by decide
 
 end LocalLaw.«湖南省».«永州市».«永州市公园广场管理条例»
+
+
+/- 《永州市公园广场管理条例》
+永州市人民代表大会常务委员会 · 索引公布日 2026-08-06，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a060f7ff9a4472
+-/
+
+namespace LocalLaw.«湖南省».«永州市».«永州市公园广场管理条例».Extra9
+
+/- 原文
+第九条　发生重大灾害或其他突发事件需要进入公园和广场避灾避险的，公园和广场管理机构应当及时、有序地引导避险人员到指定的应急避护场所，避险人员应当服从公园和广场管理机构的指挥。
+-/
+
+/- 节选建模：避险指挥条款的适用条件与管理主体。重大灾害或其他突发事件且需要进入公园或广场避险时，公园和广场管理机构承担引导职责 -/
+inductive Event where
+  | majorDisaster | otherEmergency | ordinary
+
+def managementMustGuide (event : Event) (needsParkOrSquareShelter : Bool) : Bool :=
+  match event with
+  | .majorDisaster | .otherEmergency => needsParkOrSquareShelter
+  | .ordinary => false
+
+theorem guidance_required_for_needed_shelter :
+    managementMustGuide .majorDisaster true = true ∧
+    managementMustGuide .otherEmergency true = true := by decide
+
+example : managementMustGuide .otherEmergency true = true := by decide
+example : managementMustGuide .ordinary true = false := by decide
+example : managementMustGuide .majorDisaster false = false := by decide
+
+end LocalLaw.«湖南省».«永州市».«永州市公园广场管理条例».Extra9

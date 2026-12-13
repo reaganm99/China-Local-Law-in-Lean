@@ -734,6 +734,24 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = office_remits.LOCAL_TIER_INTRO
     if model is local_referrals and all(r[2] in local_referrals.EXTERNAL_KINDS for r in records):
         intro = local_referrals.EXTERNAL_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.CIVIC_KINDS for r in records):
+        intro = meeting_terms.CIVIC_INTRO
+    if model is office_remits and all(r[2] in office_remits.TRACE_KINDS for r in records):
+        intro = office_remits.TRACE_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.LEVEL_CHECK_KINDS for r in records):
+        intro = local_referrals.LEVEL_CHECK_INTRO
+    if model is office_remits and all(r[2] in office_remits.SEAT_KINDS for r in records):
+        intro = office_remits.SEAT_INTRO
+    if model is policy_measures and all(r[2] in policy_measures.INSTRUMENT_KINDS for r in records):
+        intro = policy_measures.INSTRUMENT_INTRO
+    if model is application_routes and all(r[2] in application_routes.BOUNDARY_KINDS for r in records):
+        intro = application_routes.BOUNDARY_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.REFERENCE_KINDS for r in records):
+        intro = local_referrals.REFERENCE_INTRO
+    if model is assigned_offices and all(r[2] in assigned_offices.LOCAL_PARTY_KINDS for r in records):
+        intro = assigned_offices.LOCAL_PARTY_INTRO
+    if model is office_remits and all(r[2] in office_remits.PAIR_CHECK_KINDS for r in records):
+        intro = office_remits.PAIR_CHECK_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -909,6 +927,24 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = office_remits.local_tier_select(text)
         elif model is local_referrals and kind in local_referrals.EXTERNAL_KINDS:
             found = local_referrals.external_select(text)
+        elif model is meeting_terms and kind in meeting_terms.CIVIC_KINDS:
+            found = meeting_terms.civic_select(text)
+        elif model is office_remits and kind in office_remits.TRACE_KINDS:
+            found = office_remits.trace_select(text)
+        elif model is local_referrals and kind in local_referrals.LEVEL_CHECK_KINDS:
+            found = local_referrals.level_check_select(text)
+        elif model is office_remits and kind in office_remits.SEAT_KINDS:
+            found = office_remits.seat_select(text)
+        elif model is policy_measures and kind in policy_measures.INSTRUMENT_KINDS:
+            found = policy_measures.instrument_select(text)
+        elif model is application_routes and kind in application_routes.BOUNDARY_KINDS:
+            found = application_routes.boundary_select(text)
+        elif model is local_referrals and kind in local_referrals.REFERENCE_KINDS:
+            found = local_referrals.reference_select(text)
+        elif model is assigned_offices and kind in assigned_offices.LOCAL_PARTY_KINDS:
+            found = assigned_offices.local_party_select(text)
+        elif model is office_remits and kind in office_remits.PAIR_CHECK_KINDS:
+            found = office_remits.pair_check_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

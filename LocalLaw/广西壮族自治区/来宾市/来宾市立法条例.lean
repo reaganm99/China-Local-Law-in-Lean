@@ -30,3 +30,39 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«来宾市».«草案征求意见»
+
+
+/- 《来宾市立法条例》
+来宾市人民代表大会 · 索引公布日 2025-09-30，施行日 2025-09-30
+https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019aa07e194d7306
+-/
+
+namespace LocalLaw.«广西壮族自治区».«来宾市».«来宾市立法条例».Extra6
+
+/- 原文
+第六条　立法的规定应当明确、具体，符合本市实际，体现地方特色，具有针对性和可执行性；对上位法已经明确规定的内容，一般不作重复性规定。
+-/
+
+/- 立法规定的质量要求与避免重复的一般规则。立法规定应同时满足六项要求；上位法已有明确规定时，一般不重复规定 -/
+def legislativeQuality (clear specific localFit localFeatures targeted enforceable : Bool) : Bool :=
+  clear && specific && localFit && localFeatures && targeted && enforceable
+
+theorem legislativeQuality_iff (a b c d e f : Bool) :
+    legislativeQuality a b c d e f = true ↔
+      a = true ∧ b = true ∧ c = true ∧ d = true ∧ e = true ∧ f = true := by
+  simp [legislativeQuality, Bool.and_eq_true, and_assoc]
+
+def fallsUnderGeneralNonduplicationRule (higherLawExplicit repeatsProvision : Bool) : Bool :=
+  higherLawExplicit && repeatsProvision
+
+theorem fallsUnderGeneralNonduplicationRule_iff (higherLawExplicit repeatsProvision : Bool) :
+    fallsUnderGeneralNonduplicationRule higherLawExplicit repeatsProvision = true ↔
+      higherLawExplicit = true ∧ repeatsProvision = true := by
+  simp [fallsUnderGeneralNonduplicationRule]
+
+example : legislativeQuality true true true true true true = true := by decide
+example : legislativeQuality true true true true true false = false := by decide
+example : fallsUnderGeneralNonduplicationRule true true = true := by decide
+example : fallsUnderGeneralNonduplicationRule false true = false := by decide
+
+end LocalLaw.«广西壮族自治区».«来宾市».«来宾市立法条例».Extra6

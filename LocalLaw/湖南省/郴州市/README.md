@@ -2,7 +2,7 @@
 
 [返回湖南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **407 条**，0 件条数待核。已开始 12 件，含 391 条规则和 12 条施行日。
+候选 **12 件**。其中 12 件合计 **407 条**，0 件条数待核。已开始 12 件，含 395 条规则和 12 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -61,6 +61,54 @@ example : agenda44 true true true false = false := by decide
 ### [郴州市历史文化名城名镇名村保护条例](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685fe704171299)
 
 索引公布日 2018-12-20，施行日 2019-03-01。
+
+> 第五条　市、县（市、区）人民政府历史文化名城名镇名村保护委员会成立专家委员会，由规划、文物、文化、房产、交通、建筑、国土资源、环保、园林、历史、旅游、水利、法律等方面的专家组成，负责对保护规划、保护名录、保护措施、保护修缮、预保护对象确定等事项进行论证或者评审，为市、县（市、区）人民政府决策提供咨询意见。
+
+[第 5 条 · 第五条 · 查看 Lean 形式化](郴州市历史文化名城名镇名村保护条例.lean#L77)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五条。市、县（市、区）保护委员会成立专家委员会；专家委员会对所列保护事项论证或者评审，并为同级政府决策提供咨询意见 -/
+inductive CommitteeLevel where
+  | city | countyLevel
+
+def mustEstablishExpertCommittee : CommitteeLevel → Bool
+  | .city | .countyLevel => true
+
+inductive Expertise where
+  | planning | relics | culture | property | transport | architecture
+  | landResources | environment | landscape | history | tourism | water | law | other
+  deriving DecidableEq
+
+def expresslyListedExpertise (field : Expertise) : Bool :=
+  field != .other
+
+inductive ProtectionMatter where
+  | plan | register | measures | restoration | provisionalObject | other
+  deriving DecidableEq
+
+inductive ExpertProcess where
+  | deliberation | review | approval
+  deriving DecidableEq
+
+def listedConsultativeWork (matter : ProtectionMatter) (process : ExpertProcess)
+    (adviceForGovernmentDecision : Bool) : Bool :=
+  matter != .other && process != .approval && adviceForGovernmentDecision
+
+theorem listedProtectionMattersCanBeReviewed (matter : ProtectionMatter)
+    (listed : matter ≠ .other) :
+    listedConsultativeWork matter .review true = true := by
+  cases matter <;> simp_all [listedConsultativeWork]
+
+example : listedConsultativeWork .plan .deliberation true = true := by decide
+example : listedConsultativeWork .plan .approval true = false := by decide
+example : listedConsultativeWork .restoration .review false = false := by decide
+example : mustEstablishExpertCommittee .countyLevel = true := by decide
+```
+
+</details>
 
 > 第十条　申报历史文化名城、名镇、名村，应当具备以下条件：
 > （一）保存文物特别丰富；
@@ -275,6 +323,36 @@ example : wasteSortingDutiesMet true true := by
 example : ¬ wasteSortingDutiesMet false true := by
   unfold wasteSortingDutiesMet
   decide
+```
+
+</details>
+
+> 第二十一条　场内经营者禁止使用明火作业、乱拉乱接电线和经营、使用、储存易燃易爆物品等危害农贸市场公共安全的行为。
+
+[第 21 条 · 第二十一条行政禁止 · 查看 Lean 形式化](郴州市城区农贸市场管理条例.lean#L84)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十一条行政禁止。场内经营者不得从事明火作业、乱拉乱接电线、经营使用储存易燃易爆物品或其他危害农贸市场公共安全的行为 -/
+inductive MarketConduct where
+  | openFlameWork | improperWiring | tradeFlammableOrExplosiveGoods
+  | useFlammableOrExplosiveGoods | storeFlammableOrExplosiveGoods | other
+  deriving DecidableEq
+
+def conductProhibited (isOnSiteOperator threatensMarketPublicSafety : Bool)
+    (conduct : MarketConduct) : Bool :=
+  isOnSiteOperator && (conduct != .other || threatensMarketPublicSafety)
+
+theorem listedConductIsProhibitedForMarketOperators (conduct : MarketConduct)
+    (listed : conduct ≠ .other) (danger : Bool) :
+    conductProhibited true danger conduct = true := by
+  cases conduct <;> simp_all [conductProhibited]
+
+example : conductProhibited true false .openFlameWork = true := by decide
+example : conductProhibited true false .other = false := by decide
+example : conductProhibited false true .improperWiring = false := by decide
 ```
 
 </details>
@@ -496,6 +574,112 @@ example : ¬ ruralHeritageCompliant true true false true := by
 
 </details>
 
+> 第十五条　应当遵守的生态环境文明行为规范：
+> （一）保护野生动物栖息环境，不得猎捕、交易、运输、食用法律法规禁止的野生动物；
+> （二）不得在垃圾收集容器内和禁止区域的露天场所焚烧秸秆、树叶、垃圾或者其他废弃物，不得在禁止区域内露天烧烤；
+> （三）不得在禁止区域、时间内燃放烟花爆竹和施放孔明灯；
+> （四）保护生态环境，保持河道、池塘、水库等水体干净清洁，不得在禁止游泳、垂钓的河道和水域游泳、垂钓，不得使用炸鱼、毒鱼、电鱼等破坏渔业资源的方法进行捕捞；
+> （五）其他生态环境文明行为。
+
+[第 15 条 · 第十五条第一、二、四项节选 · 查看 Lean 形式化](郴州市文明行为促进条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十五条第一、二、四项节选。保护野生动物栖息环境，不得对法律法规禁止的野生动物实施列举行为；不得在垃圾收集容器内或禁区露天场所焚烧列举废弃物，禁区不得露天烧烤；保护生态环境、保持水体清洁，并遵守水域游泳、垂钓禁令 -/
+inductive WildlifeConduct where
+  | hunt | trade | transport | eat | observe
+
+def wildlifeProhibited (legallyProhibitedAnimal : Bool) : WildlifeConduct → Bool
+  | .hunt | .trade | .transport | .eat => legallyProhibitedAnimal
+  | .observe => false
+
+def habitatAndWaterDutiesMet (habitatProtected ecologyProtected watersKeptClean : Bool) : Bool :=
+  habitatProtected && ecologyProtected && watersKeptClean
+
+inductive BurningLocation where
+  | wasteContainer | prohibitedOpenAir | other
+
+inductive BurnedMaterial where
+  | straw | leaves | garbage | otherWaste | nonWaste
+  deriving DecidableEq
+
+def wasteBurningProhibited (location : BurningLocation) (material : BurnedMaterial) : Bool :=
+  match location with
+  | .wasteContainer | .prohibitedOpenAir => material != .nonWaste
+  | .other => false
+
+def barbecueProhibited (openAir prohibitedArea : Bool) : Bool :=
+  openAir && prohibitedArea
+
+inductive WaterActivity where
+  | swimming | fishing
+
+def waterActivityProhibited (swimmingBanned fishingBanned : Bool) : WaterActivity → Bool
+  | .swimming => swimmingBanned
+  | .fishing => fishingBanned
+
+theorem restrictedWildlifeConductIsProhibited (conduct : WildlifeConduct)
+    (listed : conduct ≠ .observe) : wildlifeProhibited true conduct = true := by
+  cases conduct <;> simp_all [wildlifeProhibited]
+
+example : wildlifeProhibited true .trade = true := by decide
+example : wildlifeProhibited false .trade = false := by decide
+example : wasteBurningProhibited .wasteContainer .leaves = true := by decide
+example : wasteBurningProhibited .other .leaves = false := by decide
+example : waterActivityProhibited true false .fishing = false := by decide
+```
+
+</details>
+
+> 第二十条　倡导下列社会互助文明行为：
+> （一）无偿献血，自愿捐献造血干细胞、人体器官（组织）、遗体；
+> （二）关爱孤寡空巢老人、留守妇女儿童、失独家庭、残疾人等特殊群体，积极参与扶老、助残、救孤、济困、助学、赈灾、医疗救助、文明劝导、文明知识宣传等慈善和志愿服务活动；
+> （三）鼓励支持见义勇为行为，关爱、褒扬见义勇为人员；
+> （四）鼓励支持国家机关、社会团体、企事业单位和其他组织利用本单位场所、设施设立文明服务站点，为户外劳动者及其他需要帮助的人员提供临时休息、饮用水、食物加热等便利服务；
+> （五）其他社会互助文明行为。
+
+[第 20 条 · 第二十条第二项节选、第三至五项 · 查看 Lean 形式化](郴州市文明行为促进条例.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十条第二项节选、第三至五项。倡导关爱特殊群体，参与列举的慈善和志愿服务，支持见义勇为并关爱褒扬人员；鼓励组织利用本单位场所、设施设站向户外劳动者或其他需要帮助者提供便利服务 -/
+inductive MutualAid where
+  | careSpecialGroups
+  | elderAid | disabilityAid | orphanAid | povertyRelief | studentAid | disasterRelief
+  | civicGuidance | civicEducation
+  | supportBravery | careForBravePeople | commendBravePeople | otherMutualAid
+
+def mutualAidEncouraged : MutualAid → Bool
+  | .careSpecialGroups | .elderAid | .disabilityAid | .orphanAid
+  | .povertyRelief | .studentAid | .disasterRelief | .civicGuidance | .civicEducation
+  | .supportBravery | .careForBravePeople | .commendBravePeople | .otherMutualAid => true
+
+inductive StationOrganizer where
+  | stateOrgan | socialGroup | enterprise | institution | otherOrganization | individual
+  deriving DecidableEq
+
+def stationEncouraged (organizer : StationOrganizer)
+    (usesOwnPremisesOrFacilities establishesStation
+      servesOutdoorWorkersOrOtherPeopleNeedingHelp providesConvenienceServices : Bool) : Bool :=
+  organizer != .individual && usesOwnPremisesOrFacilities && establishesStation &&
+    servesOutdoorWorkersOrOtherPeopleNeedingHelp && providesConvenienceServices
+
+theorem eligibleOrganizationStationIsEncouraged (organizer : StationOrganizer)
+    (eligible : organizer ≠ .individual) :
+    stationEncouraged organizer true true true true = true := by
+  cases organizer <;> simp_all [stationEncouraged]
+
+example : stationEncouraged .socialGroup true true true true = true := by decide
+example : stationEncouraged .enterprise true false true true = false := by decide
+example : mutualAidEncouraged .commendBravePeople = true := by decide
+```
+
+</details>
+
 ### [郴州市苏仙岭—万华岩风景名胜区保护条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612815363b55e8)
 
 国家库快照版本 4028abcc6127779301612815363b55e8。
@@ -645,12 +829,12 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [郴州市人民代表大会及其常务委员会制定地方性法规条例](原文/郴州市人民代表大会及其常务委员会制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176a75e7a892565) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [2](郴州市人民代表大会及其常务委员会制定地方性法规条例.lean#L11) · [第 3 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 8 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 9 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 10 条 · 派员职责核对](条文补录2801.lean#L13) · [第 11 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 12 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 13 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 14 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 16 条 · 过半数](条文补录101.lean#L13) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 19 条 · 决定审批主体](条文补录2201.lean#L12) · [第 20 条 · 邀请职责核对](条文补录2801.lean#L26) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 22 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 23 条 · 派员职责核对](条文补录2801.lean#L39) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 28 条 · 数量下限](条文补录101.lean#L26) · [第 29 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 30 条 · 议程及表决前阶段核对](条文补录5101.lean#L68) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 32 条 · 过半数](条文补录101.lean#L37) · [第 33 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 34 条 · 期限余量](数值规则.lean#L11) · [第 35 条 · 日数余量](条文补录001.lean#L14) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 37 条 · 决定审批主体](条文补录2201.lean#L25) · [第 38 条 · 日数余量](条文补录001.lean#L29) · [第 39 条 · 编制文件](条文补录1601.lean#L12) · [第 40 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 41 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 42 条 · 并列行为核对](条文补录2301.lean#L12) · [第 43 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [44](郴州市人民代表大会及其常务委员会制定地方性法规条例.lean#L25) · [第 45 条 · 报告报送要求](条文补录2401.lean#L11) · [第 46 条 · 期间授权分支核对](条文补录3701.lean#L54) · [第 47 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 48 条 · 条件义务](条文补录401.lean#L41) · [第 49 条 · 主体许可行为](条文补录901.lean#L12) · [第 50 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 51 条 · 施行日](条文补录001.lean#L42) |
-| [郴州市历史文化名城名镇名村保护条例](原文/郴州市历史文化名城名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685fe704171299) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 9 条 · 组织开展活动](条文补录1701.lean#L12) · [10](郴州市历史文化名城名镇名村保护条例.lean#L11) · [第 11 条 · 并列两项任务](条文补录1101.lean#L26) · [第 12 条 · 条件义务](条文补录401.lean#L54) · [第 13 条 · 工作日数余量](条文补录001.lean#L116) · [第 14 条 · 义务](行为规范001.lean#L19) · [第 15 条 · 经准许或通过后的事项时序](条文补录11201.lean#L30) · [第 16 条 · 阶段义务](条文补录501.lean#L28) · [第 17 条 · 分项义务](条文补录301.lean#L94) · [第 18 条 · 数量下限](条文补录101.lean#L82) · [第 19 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 20 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 21 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 22 条 · 村居委员会职责](条文补录701.lean#L14) · [第 23 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 24 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 25 条 · 分项义务](条文补录301.lean#L114) · [第 26 条 · 条件许可行为](条文补录901.lean#L38) · [第 27 条 · 组织实施主体](条文补录2201.lean#L38) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 30 条 · 规定要求核对](条文补录1401.lean#L39) · [第 31 条 · 普遍禁止](条文补录701.lean#L27) · [第 32 条 · 规划方案核对](条文补录1401.lean#L52) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [34](郴州市历史文化名城名镇名村保护条例.lean#L46) · [第 35 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 36 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 37 条 · 罚款区间](数值规则.lean#L39) · [第 38 条 · 法律法规转致](条文补录1001.lean#L13) · [第 39 条 · 施行日](条文补录001.lean#L131) |
+| [郴州市历史文化名城名镇名村保护条例](原文/郴州市历史文化名城名镇名村保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401685fe704171299) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [5](郴州市历史文化名城名镇名村保护条例.lean#L77) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 9 条 · 组织开展活动](条文补录1701.lean#L12) · [10](郴州市历史文化名城名镇名村保护条例.lean#L11) · [第 11 条 · 并列两项任务](条文补录1101.lean#L26) · [第 12 条 · 条件义务](条文补录401.lean#L54) · [第 13 条 · 工作日数余量](条文补录001.lean#L116) · [第 14 条 · 义务](行为规范001.lean#L19) · [第 15 条 · 经准许或通过后的事项时序](条文补录11201.lean#L30) · [第 16 条 · 阶段义务](条文补录501.lean#L28) · [第 17 条 · 分项义务](条文补录301.lean#L94) · [第 18 条 · 数量下限](条文补录101.lean#L82) · [第 19 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 20 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 21 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 22 条 · 村居委员会职责](条文补录701.lean#L14) · [第 23 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 24 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 25 条 · 分项义务](条文补录301.lean#L114) · [第 26 条 · 条件许可行为](条文补录901.lean#L38) · [第 27 条 · 组织实施主体](条文补录2201.lean#L38) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 30 条 · 规定要求核对](条文补录1401.lean#L39) · [第 31 条 · 普遍禁止](条文补录701.lean#L27) · [第 32 条 · 规划方案核对](条文补录1401.lean#L52) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [34](郴州市历史文化名城名镇名村保护条例.lean#L46) · [第 35 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 36 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 37 条 · 罚款区间](数值规则.lean#L39) · [第 38 条 · 法律法规转致](条文补录1001.lean#L13) · [第 39 条 · 施行日](条文补录001.lean#L131) |
 | [郴州市城区养犬管理条例](原文/郴州市城区养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e0fab42343bea) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 并列五项任务](条文补录1101.lean#L39) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 6 条 · 并列义务](条文补录401.lean#L67) · [第 7 条 · 并列三项任务](条文补录1101.lean#L52) · [8](郴州市城区养犬管理条例.lean#L11) · [第 9 条 · 日数余量](条文补录001.lean#L144) · [第 10 条 · 日数余量](条文补录001.lean#L161) · [第 11 条 · 条件义务](条文补录401.lean#L80) · [第 12 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 13 条 · 日数余量](条文补录001.lean#L175) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 15 条 · 分项义务](条文补录301.lean#L134) · [第 16 条 · 同一记录可选事项核对](条文补录14801.lean#L11) · [第 17 条 · 日数余量](条文补录001.lean#L191) · [第 18 条 · 普遍禁止](条文补录701.lean#L40) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 20 条 · 罚款区间](条文补录001.lean#L206) · [第 21 条 · 罚款区间](条文补录001.lean#L219) · [第 22 条 · 罚款区间](条文补录001.lean#L232) · [第 23 条 · 罚款区间](条文补录001.lean#L245) · [第 24 条 · 罚款区间](条文补录001.lean#L258) · [第 25 条 · 罚款区间](条文补录001.lean#L272) · [26](郴州市城区养犬管理条例.lean#L32) · [第 27 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 29 条 · 期限余量](数值规则.lean#L55) · [第 30 条 · 施行日](条文补录001.lean#L285) |
-| [郴州市城区农贸市场管理条例](原文/郴州市城区农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172c083bccd05e0) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L160) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 6 条 · 阶段义务](条文补录501.lean#L41) · [第 7 条 · 分句条件义务](条文补录601.lean#L27) · [8](郴州市城区农贸市场管理条例.lean#L11) · [第 9 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 10 条 · 并列两项任务](条文补录1101.lean#L65) · [11](郴州市城区农贸市场管理条例.lean#L32) · [第 12 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 13 条 · 提前量](条文补录101.lean#L97) · [第 14 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 15 条 · 条件义务](条文补录401.lean#L93) · [第 16 条 · 周期办理](条文补录1201.lean#L26) · [17](郴州市城区农贸市场管理条例.lean#L52) · [第 18 条 · 分句条件义务](条文补录601.lean#L40) · [第 19 条 · 义务](行为规范001.lean#L26) · [第 20 条 · 数量下限](条文补录101.lean#L109) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 23 条 · 事后授权分支核对](条文补录3701.lean#L68) · [第 24 条 · 层级履行核对](条文补录4701.lean#L28) · [第 25 条 · 并列行为核对](条文补录2301.lean#L26) · [第 26 条 · 层级履行核对](条文补录4701.lean#L43) · [第 27 条 · 并列两项任务](条文补录1101.lean#L78) · [第 28 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 29 条 · 并列义务](条文补录401.lean#L106) · [第 30 条 · 罚款区间](条文补录001.lean#L298) · [第 31 条 · 罚款区间](条文补录001.lean#L311) · [第 32 条 · 罚款区间](条文补录001.lean#L324) · [第 33 条 · 罚款区间](条文补录001.lean#L339) · [第 34 条 · 罚款区间](数值规则.lean#L68) · [第 35 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 36 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 37 条 · 法律法规转致](条文补录1001.lean#L39) · [第 38 条 · 并列公开核对](条文补录2301.lean#L40) · [第 39 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 40 条 · 施行日](条文补录001.lean#L352) |
+| [郴州市城区农贸市场管理条例](原文/郴州市城区农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808172b5f24f0172c083bccd05e0) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L160) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 6 条 · 阶段义务](条文补录501.lean#L41) · [第 7 条 · 分句条件义务](条文补录601.lean#L27) · [8](郴州市城区农贸市场管理条例.lean#L11) · [第 9 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 10 条 · 并列两项任务](条文补录1101.lean#L65) · [11](郴州市城区农贸市场管理条例.lean#L32) · [第 12 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 13 条 · 提前量](条文补录101.lean#L97) · [第 14 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 15 条 · 条件义务](条文补录401.lean#L93) · [第 16 条 · 周期办理](条文补录1201.lean#L26) · [17](郴州市城区农贸市场管理条例.lean#L52) · [第 18 条 · 分句条件义务](条文补录601.lean#L40) · [第 19 条 · 义务](行为规范001.lean#L26) · [第 20 条 · 数量下限](条文补录101.lean#L109) · [21](郴州市城区农贸市场管理条例.lean#L84) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 23 条 · 事后授权分支核对](条文补录3701.lean#L68) · [第 24 条 · 层级履行核对](条文补录4701.lean#L28) · [第 25 条 · 并列行为核对](条文补录2301.lean#L26) · [第 26 条 · 层级履行核对](条文补录4701.lean#L43) · [第 27 条 · 并列两项任务](条文补录1101.lean#L78) · [第 28 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 29 条 · 并列义务](条文补录401.lean#L106) · [第 30 条 · 罚款区间](条文补录001.lean#L298) · [第 31 条 · 罚款区间](条文补录001.lean#L311) · [第 32 条 · 罚款区间](条文补录001.lean#L324) · [第 33 条 · 罚款区间](条文补录001.lean#L339) · [第 34 条 · 罚款区间](数值规则.lean#L68) · [第 35 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 36 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 37 条 · 法律法规转致](条文补录1001.lean#L39) · [第 38 条 · 并列公开核对](条文补录2301.lean#L40) · [第 39 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 40 条 · 施行日](条文补录001.lean#L352) |
 | [郴州市城市市容环境卫生管理条例](原文/郴州市城市市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1edb0efae7c23) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [3](郴州市城市市容环境卫生管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 6 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 7 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 8 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 10 条 · 指定主体共同办理的核对](条文补录13901.lean#L10) · [第 11 条 · 罚款区间](条文补录001.lean#L365) · [第 12 条 · 罚款区间](数值规则.lean#L81) · [第 13 条 · 义务](行为规范001.lean#L33) · [第 14 条 · 罚款区间](条文补录001.lean#L383) · [第 15 条 · 罚款区间](条文补录001.lean#L397) · [第 16 条 · 罚款上限](条文补录101.lean#L123) · [第 17 条 · 条件义务](条文补录401.lean#L119) · [第 18 条 · 罚款区间](条文补录001.lean#L412) · [第 19 条 · 罚款区间](条文补录001.lean#L431) · [第 20 条 · 罚款区间](条文补录001.lean#L447) · [第 21 条 · 罚款区间](条文补录001.lean#L463) · [第 22 条 · 组织活动](条文补录1701.lean#L25) · [第 23 条 · 罚款区间](条文补录001.lean#L480) · [第 24 条 · 罚款上限](条文补录101.lean#L137) · [第 25 条 · 罚款区间](条文补录001.lean#L498) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 27 条 · 条件义务](条文补录401.lean#L132) · [第 28 条 · 制定编制主体](条文补录2201.lean#L51) · [第 29 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 30 条 · 层级职责核对](条文补录4701.lean#L58) · [第 31 条 · 免费办理](条文补录1201.lean#L39) · [第 32 条 · 并列主体的禁止行为](条文补录13101.lean#L11) · [33](郴州市城市市容环境卫生管理条例.lean#L25) · [第 34 条 · 处罚转致核对](条文补录3301.lean#L26) · [第 35 条 · 施行日](条文补录14201.lean#L14) |
 | [郴州市房屋安全管理条例](原文/郴州市房屋安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282b34006e2a) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [2](郴州市房屋安全管理条例.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L59) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 义务](行为规范001.lean#L63) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 8 条 · 义务](行为规范001.lean#L67) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 10 条 · 清单义务适用](条文补录2001.lean#L13) · [第 11 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 12 条 · 清单义务适用](条文补录2001.lean#L27) · [第 13 条 · 分句条件义务](条文补录601.lean#L53) · [第 14 条 · 禁止行为](条文补录001.lean#L528) · [第 15 条 · 及时办理](条文补录1201.lean#L78) · [第 16 条 · 分句条件义务](条文补录601.lean#L66) · [第 17 条 · 任一情形](条文补录001.lean#L549) · [第 18 条 · 阶段义务](条文补录501.lean#L80) · [第 19 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 20 条 · 任一情形](条文补录001.lean#L567) · [第 21 条 · 任一情形](条文补录001.lean#L584) · [第 22 条 · 周期办理](条文补录1201.lean#L91) · [23](郴州市房屋安全管理条例.lean#L27) · [第 24 条 · 义务](行为规范001.lean#L71) · [第 25 条 · 条件义务](条文补录401.lean#L158) · [第 26 条 · 义务](行为规范001.lean#L75) · [第 27 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 28 条 · 及时办理](条文补录1201.lean#L104) · [第 29 条 · 分句条件义务](条文补录601.lean#L79) · [第 30 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 31 条 · 标准规范核对](条文补录1401.lean#L65) · [第 32 条 · 条件禁止](条文补录401.lean#L171) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 34 条 · 并列两项任务](条文补录1101.lean#L104) · [第 35 条 · 清单许可适用](条文补录2001.lean#L41) · [第 36 条 · 并列义务](条文补录401.lean#L184) · [第 37 条 · 及时办理](条文补录1201.lean#L117) · [第 38 条 · 义务](行为规范001.lean#L79) · [第 39 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 40 条 · 工作日数余量](条文补录001.lean#L600) · [第 41 条 · 完整前件与适用依据分支](条文补录13201.lean#L45) · [第 42 条 · 罚款区间](条文补录001.lean#L614) · [第 43 条 · 罚款区间](条文补录001.lean#L627) · [第 44 条 · 罚款区间](条文补录001.lean#L640) · [第 45 条 · 罚款区间](条文补录001.lean#L653) · [第 46 条 · 罚款区间](条文补录001.lean#L666) · [第 47 条 · 罚款区间](条文补录001.lean#L679) · [第 48 条 · 罚款区间](数值规则.lean#L94) · [第 49 条 · 罚款区间](条文补录001.lean#L692) · [第 50 条 · 罚款区间](条文补录001.lean#L705) · [51](郴州市房屋安全管理条例.lean#L45) · [52](郴州市房屋安全管理条例.lean#L63) · [第 53 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [54](郴州市房屋安全管理条例.lean#L84) |
-| [郴州市文明行为促进条例](原文/郴州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1edb205a81c97) | 38 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L202) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 4 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 7 条 · 义务](行为规范001.lean#L86) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 9 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 11 条 · 前件合读与禁止行为](条文补录15301.lean#L65) · [12](郴州市文明行为促进条例.lean#L11) · [第 13 条 · 原列首项的适用要件与按项核对列明范围](条文补录21901.lean#L12) · [第 14 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 16 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 17 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 18 条 · 同一事项的主体范围与禁止行为](条文补录23501.lean#L11) · [第 19 条 · 按项核对政策支持](条文补录9301.lean#L29) · [第 21 条 · 并列义务](条文补录401.lean#L197) · [第 22 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 23 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 25 条 · 许可条件与方式](条文补录2101.lean#L51) · [第 26 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 27 条 · 指定主体实际经办的核对](条文补录14402.lean#L10) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 30 条 · 制定文件](条文补录1601.lean#L103) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 32 条 · 罚款区间](条文补录001.lean#L719) · [第 33 条 · 罚款区间](数值规则.lean#L107) · [第 34 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 35 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 36 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 38 条 · 施行日](条文补录14401.lean#L14) |
+| [郴州市文明行为促进条例](原文/郴州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1edb205a81c97) | 38 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L202) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 4 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 7 条 · 义务](行为规范001.lean#L86) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 9 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 11 条 · 前件合读与禁止行为](条文补录15301.lean#L65) · [12](郴州市文明行为促进条例.lean#L11) · [第 13 条 · 原列首项的适用要件与按项核对列明范围](条文补录21901.lean#L12) · [第 14 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [15](郴州市文明行为促进条例.lean#L47) · [第 16 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 17 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 18 条 · 同一事项的主体范围与禁止行为](条文补录23501.lean#L11) · [第 19 条 · 按项核对政策支持](条文补录9301.lean#L29) · [20](郴州市文明行为促进条例.lean#L99) · [第 21 条 · 并列义务](条文补录401.lean#L197) · [第 22 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 23 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 25 条 · 许可条件与方式](条文补录2101.lean#L51) · [第 26 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 27 条 · 指定主体实际经办的核对](条文补录14402.lean#L10) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 30 条 · 制定文件](条文补录1601.lean#L103) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 32 条 · 罚款区间](条文补录001.lean#L719) · [第 33 条 · 罚款区间](数值规则.lean#L107) · [第 34 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 35 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 36 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 38 条 · 施行日](条文补录14401.lean#L14) |
 | [郴州市苏仙岭—万华岩风景名胜区保护条例](原文/郴州市苏仙岭—万华岩风景名胜区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612815363b55e8) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L78) · [第 5 条 · 义务](行为规范001.lean#L108) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [7](郴州市苏仙岭—万华岩风景名胜区保护条例.lean#L11) · [第 8 条 · 层级履行核对](条文补录4701.lean#L73) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 10 条 · 协调关系核对](条文补录2701.lean#L12) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [12](郴州市苏仙岭—万华岩风景名胜区保护条例.lean#L25) · [13](郴州市苏仙岭—万华岩风景名胜区保护条例.lean#L41) · [第 14 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [15](郴州市苏仙岭—万华岩风景名胜区保护条例.lean#L56) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 17 条 · 义务](行为规范001.lean#L112) · [第 18 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 20 条 · 分项禁止](条文补录301.lean#L219) · [第 21 条 · 禁止行为](条文补录001.lean#L788) · [第 22 条 · 规划方案核对](条文补录1401.lean#L91) · [第 23 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 24 条 · 规划方案核对](条文补录1401.lean#L104) · [第 25 条 · 条件义务](条文补录401.lean#L210) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L65) · [28](郴州市苏仙岭—万华岩风景名胜区保护条例.lean#L71) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 30 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 31 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 32 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 33 条 · 规划方案核对](条文补录1401.lean#L117) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 35 条 · 罚款区间](数值规则.lean#L120) · [第 36 条 · 主体许可行为](条文补录901.lean#L64) · [第 37 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 38 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 39 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 41 条 · 施行日](条文补录14201.lean#L28) |
 | [郴州市农村村民住房建设管理条例](原文/郴州市农村村民住房建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176f4df370176f96938740390) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 分项义务](条文补录301.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 分项义务](条文补录301.lean#L33) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 10 条 · 期限余量](数值规则.lean#L24) · [第 11 条 · 分项义务](条文补录301.lean#L52) · [第 12 条 · 办理程度核对](条文补录2501.lean#L26) · [第 13 条 · 并列两项任务](条文补录1101.lean#L13) · [第 14 条 · 公示材料内容核对](条文补录3001.lean#L12) · [第 15 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 16 条 · 任一情形](条文补录001.lean#L55) · [第 17 条 · 分项义务](条文补录301.lean#L73) · [第 18 条 · 比例下限](条文补录101.lean#L52) · [第 19 条 · 工作日数余量](条文补录001.lean#L74) · [第 20 条 · 工作日数余量](条文补录001.lean#L90) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 22 条 · 可选行为及其限定核对](条文补录7601.lean#L28) · [第 23 条 · 条件许可行为](条文补录901.lean#L25) · [第 24 条 · 逐年办理](条文补录1201.lean#L13) · [第 25 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 26 条 · 倍数罚款](条文补录101.lean#L66) · [第 27 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 28 条 · 施行日](条文补录001.lean#L103) |
 | [郴州市居家养老服务条例](原文/郴州市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bca5e0185864da9391f9b) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L179) · [第 3 条 · 直接负责事项](条文补录801.lean#L86) · [第 4 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 5 条 · 义务](行为规范001.lean#L40) · [第 6 条 · 比例下限](条文补录101.lean#L150) · [第 7 条 · 义务](行为规范001.lean#L44) · [第 8 条 · 条件义务](条文补录401.lean#L145) · [第 9 条 · 主体许可行为](条文补录901.lean#L51) · [第 10 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 11 条 · 阶段义务](条文补录501.lean#L54) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 14 条 · 阶段义务](条文补录501.lean#L67) · [第 15 条 · 并列行为核对](条文补录2301.lean#L54) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 18 条 · 政策表述与资格](条文补录1901.lean#L55) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 20 条 · 会同办理](条文补录1201.lean#L52) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 22 条 · 义务](行为规范001.lean#L48) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 24 条 · 并列三项任务](条文补录1101.lean#L91) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 26 条 · 逐年办理](条文补录1201.lean#L65) · [第 27 条 · 义务](行为规范001.lean#L52) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 30 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 31 条 · 施行日](条文补录001.lean#L515) |

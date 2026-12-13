@@ -241,6 +241,153 @@ example : sourceMatch_{tag} true true false "{levels[0]}" "{role}" = false := by
 example : sourceMatch_{tag} true false true "{levels[-1]}" "{role}" = false := by decide
 example : sourceMatch_{tag} true true true "{levels[0]}" "其他衔接事项" = false := by decide'''
 
+LEVEL_TESTS={
+    '国家':'国家','国家有关':'国家','国家相关':'国家','国家的':'国家','国家的有关':'国家',
+    '国务院':'国务院','国务院有关':'国务院','国务院的有关':'国务院','国务院的':'国务院',
+    '本市':'本市','本市有关':'本市','本省':'本省','本省有关':'本省','本自治区':'本自治区','自治区有关':'自治区',
+    '省':'省','省有关':'省','市':'市','市有关':'市','省人民政府':'省人民政府','市人民政府':'市人民政府',
+    '自治区人民政府':'自治区人民政府','本级人民政府':'本级人民政府','行业':'行业','地方':'地方'}
+BASIS_PHRASE=r'(?:(?:行政|技术|质量|安全|服务|建设|技术质量|法定|管理|强制性|相关技术|有关技术|有关安全|有关质量|有关管理)?(?:规定|标准|规范|规程|程序|要求))'
+LEVEL_MARK=re.compile(r'(不符合|未符合|符合|执行|遵守|依照|按照|参照|根据|依据|不按照|未按照|违反|按)('+ '|'.join(map(re.escape, sorted(LEVEL_TESTS,key=len,reverse=True)))+r')('+BASIS_PHRASE+r')')
+LEVEL_AFTER=re.compile(r'(?:、|和|及|或者|或)(行业|地方|国家|行业有关|本省|省|本市|市|自治区)('+BASIS_PHRASE+r')')
+LEVEL_CHECK_KINDS={'本地事项的依据条件与匹配结果','明示不符合或违反情形的依据核验','两类标准或规定的适用分支'}
+KINDS.update(LEVEL_CHECK_KINDS)
+LEVEL_CHECK_INTRO='''import Std
+
+/- 核对地方条文所引的依据层级和校验关系。一个条号仅摘其中一个分句，具体主体、对象、限定条件及适用版本均按原文核实。
+   regulation 以层级、依据类别和核对动作查询。some true 表示已核实符合，some false 表示已核实不符，none 表示待核。
+   原文明列两项时区分并用和备选。明示违反或未按规定的情形必须已有不符结论，不能仅以记录缺失推断。
+   本分支既不推定所援引文件内容，也不判断罚则、例外或其他法律效果。 -/
+namespace LocalLaw.Supplement
+
+'''
+def level_check_parts(q):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):return
+    x=LEVEL_MARK.match(q)
+    if not x:return
+    op,area,what=x.groups()
+    if area in ('市','省','本市','本省','本自治区') and what=='规定' and op=='按':return
+    if area in ('行业','地方') and not what.endswith(('规范','标准')):return
+    neg=op in ('违反','未按照','不按照','不符合','未符合')
+    use={'违反':'遵守','未按照':'按照','不按照':'按照','未符合':'符合','不符合':'符合','按':'按照'}.get(op,op)
+    items=[(LEVEL_TESTS[area],what)]
+    mode='single'
+    if x.end()!=len(q):
+        extra=q[x.end():]
+        y=LEVEL_AFTER.fullmatch(extra)
+        if not y or neg or y[1] not in LEVEL_TESTS or LEVEL_TESTS[y[1]]==items[0][0]:return
+        mode='any' if extra.startswith('或') else 'all'
+        items.append((LEVEL_TESTS[y[1]],y[2]))
+    return ('两类标准或规定的适用分支' if len(items)==2 else '明示不符合或违反情形的依据核验' if neg else '本地事项的依据条件与匹配结果'),items,use,neg,mode
+def level_check_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',src):
+        for m in LEVEL_MARK.finditer(seg):
+            q=m[0]
+            left,right=seg[:m.start()],seg[m.end():]
+            if re.search('是否|无法|不能|不应|不得不|不再|免于|无须|无需|不必|不予|除非|拒绝|没有|拒不|没有按照|应当而未|未能|以及未|并未|未曾|不得违反|不违反|禁止|不按照|不符合|未按照|依法禁止|不执行|(?:未|不|并非|有无|可以不|难以|不能|可不|无|未必|除|非|并不|将不|是否|并无|尚未|不予|不得|不得以|禁止|不应当|可否|未按|没有|名为|以外)$',left):continue
+            if re.search('另有规定|除外|不适用|不受限制|不符合.*?情形',right):continue
+            a=LEVEL_AFTER.match(right)
+            if a:
+                q+=a[0]; right=right[a.end():]
+            if re.match('^(?:和|、|或|及|与|外|以外|必须|中|以及|的其他|的其余|的不同|有|另|等|除|[一二三四五六七八九十]+条|之一|的除外|分为|不一致|规定|以.*为|的有关规定|对.*的规定|第|确定的|，但|的条件之一|作出规定)',right):continue
+            if src.count(q)!=1:continue
+            if m[1] in ('按','根据','依据') and not right:continue
+            data=level_check_parts(q)
+            if not data:continue
+            k,it,v,n,mode=data
+            return [k,q,[len(it),len(v),int(n),int(mode=='any')]]
+def level_check_render(tag,kind,quote):
+    label,items,op,neg,mode=level_check_parts(quote)
+    assert label==kind
+    expected='false' if neg else 'true'
+    other='true' if neg else 'false'
+    checks=[f'r "{s}" "{t}" "{op}" = some {expected}' for s,t in items]
+    prop=(' ∨ ' if mode=='any' else ' ∧ ').join(checks)
+    extra=''
+    if len(items)>1:
+        expected_one='true' if mode=='any' else 'false'
+        extra=f'''\nexample : linked_{tag} true true (fun s _ _ => if s == "{items[0][0]}" then some true else none) = {expected_one} := by decide'''
+    return f'''def linked_{tag} (applies sameVersion : Bool)
+    (r : String → String → String → Option Bool) : Bool :=
+  decide (applies = true ∧ sameVersion = true ∧ ({prop}))
+theorem rule_{tag} (a v : Bool) (r : String → String → String → Option Bool) :
+    linked_{tag} a v r = true ↔ a = true ∧ v = true ∧ ({prop}) := by
+  simp [linked_{tag}]
+example : linked_{tag} true true (fun _ _ _ => some {expected}) = true := by decide
+example : linked_{tag} true true (fun _ _ _ => some {other}) = false := by decide
+example : linked_{tag} true true (fun _ _ _ => none) = false := by decide
+example : linked_{tag} false true (fun _ _ _ => some {expected}) = false := by decide{extra}'''
+
+REFERENCE_MORE=['地方性法规','行政法规','自治条例','单行条例','地方政府规章','政府规章','部门规章','规章','法规','国家有关规定','国家规定','国务院规定','国务院有关规定','国家和省有关规定','国家和本省有关规定','国家和本市有关规定','本市有关规定','本省有关规定','本条例','本办法']
+REFERENCE_MARK=re.compile(r'法律(?:、|以及|和|或者|或|及)?(?:行政法规|地方性法规|法规)(?:(?:、|以及|和|或者|或|及)(?:'+'|'.join(sorted(REFERENCE_MORE,key=len,reverse=True))+r')){0,5}')
+REFERENCE_RELATIONS=['另有规定','另有明确规定','另有特别规定','没有规定','未作规定','未规定','没有明确规定','没有明确禁止','有规定','明确规定','另有要求','授权','明确禁止','禁止','规定','确定','允许','要求','所规定','另有约定','另有规定的除外','有特别规定']
+REFERENCE_CONTEXT=['不得违反','不违反','违反','依照','依据','按照','参照','根据','依照有关','依据有关','按照有关','根据有关','遵守','遵守有关','适用','执行','执行有关','符合','符合有关','由','依照相关','按照相关']
+REFERENCE_KINDS={'所引规范类别与依据范围','不同规范层级中的特别规定','针对授权或禁止的依据核验','未作规定时的核实范围'}
+KINDS.update(REFERENCE_KINDS)
+REFERENCE_INTRO='''import Std
+
+/- 地方条文对规范依据的引用。候选依据由规范类别和具体事项的核实结果组成。仅判断一份依据能否落入引文列出的某一类。
+   引文要求无规定或无明文禁止时，所有列举类别均须有已核实的否定记录。缺失不是否定。
+   肯定分支只核对单项依据或单个违反事实，并不推断已遵守全部依据。是否有效、具体法源位阶、冲突、外部条件以及法律后果另核。
+   类别沿用引文的层级用语，传入时须先确认归入的原文类别。此处不收录被引文件的实体条款。 -/
+namespace LocalLaw.Supplement
+
+'''
+def reference_details(q):
+    m=REFERENCE_MARK.search(q)
+    if not m:return
+    classes=['法律']+[z for z in re.split('、|以及|和(?!本市有关规定|省有关规定|本省有关规定)|或者|或|及',m[0][2:]) if z]
+    if any(z not in REFERENCE_MORE for z in classes[1:]) or len(classes)!=len(set(classes)):return
+    rel=q[:m.start()] or q[m.end():] or '列举范围'
+    neg=rel in ('没有规定','未作规定','未规定','没有明确规定','没有明确禁止')
+    test={'没有规定':'规定','未作规定':'规定','未规定':'规定','没有明确规定':'明确规定','没有明确禁止':'明确禁止'}.get(rel,rel)
+    kind='未作规定时的核实范围' if neg else '不同规范层级中的特别规定' if '另有' in rel or '特别规定' in rel else '针对授权或禁止的依据核验' if rel in ('授权','明确禁止','禁止') else '所引规范类别与依据范围'
+    return kind,classes,test,neg
+def reference_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in REFERENCE_MARK.finditer(src):
+        l,r=src[:m.start()],src[m.end():]
+        if l.rfind('《')>l.rfind('》') or re.match('(?:性|文件|解释|体系|汇编|制度|化|草案|实施情况|宣传|知识|教育|政策|学习|培训|课程|意识|建设|清理|实施效果|工作)',r):continue
+        if re.search('学习|培训|宣传|普及|教育|讲解|掌握|熟悉|研究|审核|出版|汇编|清理|实施情况|制定[一-龥]{0,3}$',re.split('[，；。：]',l)[-1]):continue
+        rel=next((z for z in sorted(REFERENCE_RELATIONS,key=len,reverse=True) if r.startswith(z) and z!='另有规定的除外'),'')
+        op=next((z for z in sorted(REFERENCE_CONTEXT,key=len,reverse=True) if l.endswith(z)),'')
+        if op in ('不违反','不得违反','违反') and rel not in ('','规定','所规定'):continue
+        if rel in ('规定','所规定') and op:rel=''
+        if rel and (rel.startswith(('未','没有')) or '另有' in rel) and re.match('(?:、|和|或者|以及|及|或)',r[len(rel):]):continue
+        if op and not rel and re.search('(?:不|未|没有|无须|不能|不得|无需|应当而未|不再|除|可以不|未能|不得不|禁止|拒不|难以|是否|可否)$',l[:-len(op)]):continue
+        if op in ('不得违反','不违反'):op=''
+        q=(m[0]+rel) if rel else (op+m[0])
+        if src.count(q)!=1 or any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):continue
+        res=reference_details(q)
+        if not res:continue
+        kind,classes,test,neg=res
+        return [kind,q,[len(classes),len(test),int(neg)]]
+def reference_render(tag,kind,quote):
+    k,classes,test,neg=reference_details(quote)
+    assert k==kind
+    names='['+', '.join(f'"{c}"' for c in classes)+']'
+    if neg:
+        cond=' ∧ '.join(f'result "{c}" "{test}" = some false' for c in classes)
+        return f'''def noReference_{tag} (result : String → String → Option Bool) : Bool :=
+  decide ({cond})
+theorem rule_{tag} (result : String → String → Option Bool) :
+    noReference_{tag} result = true ↔ {cond} := by simp [noReference_{tag}]
+example : noReference_{tag} (fun _ _ => some false) = true := by decide
+example : noReference_{tag} (fun c _ => some (c == "{classes[-1]}")) = false := by decide
+example : noReference_{tag} (fun _ _ => none) = false := by decide'''
+    cond=f'category ∈ {names} ∧ result category "{test}" = some true'
+    return f'''def eligibleReference_{tag} (category : String) (result : String → String → Option Bool) : Bool :=
+  decide ({cond})
+theorem rule_{tag} (category : String) (result : String → String → Option Bool) :
+    eligibleReference_{tag} category result = true ↔ {cond} := by simp [eligibleReference_{tag}]
+example : eligibleReference_{tag} "{classes[0]}" (fun _ _ => some true) = true := by decide
+example : eligibleReference_{tag} "{classes[-1]}" (fun _ _ => some true) = true := by decide
+example : eligibleReference_{tag} "其他未列类别" (fun _ _ => some true) = false := by decide
+example : eligibleReference_{tag} "{classes[0]}" (fun _ _ => none) = false := by decide'''
+
 INTRO='''import LocalLaw.LocalReferrals
 
 /- 只核对本地转引事项的办理记录。事项的条件、主体、例外和程序均应按原文另核。
@@ -252,6 +399,8 @@ open LocalLaw.LocalReferrals
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in REFERENCE_KINDS:return reference_render(tag,kind,quote)
+    if kind in LEVEL_CHECK_KINDS:return level_check_render(tag,kind,quote)
     if kind in EXTERNAL_KINDS:return external_render(tag,kind,quote)
     if kind in SOURCE_KINDS:return source_render(tag,kind,quote)
     typ,mode,who,link,basis,act=basis_parse(quote) if kind in BASIS_KINDS else cite_parse(quote) if kind in CITE_KINDS else parse(quote)

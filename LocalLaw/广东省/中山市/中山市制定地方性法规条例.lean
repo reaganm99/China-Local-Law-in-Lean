@@ -33,3 +33,29 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«中山市».«草案征求意见»
+
+
+/- 《中山市制定地方性法规条例》
+中山市人民代表大会 · 索引公布日 2024-08-02，施行日 2024-08-02
+https://flk.npc.gov.cn/detail?id=ff80818191d62db001921ce7672c53cc
+-/
+
+namespace LocalLaw.«广东省».«中山市».«中山市制定地方性法规条例».Extra63
+
+/- 原文
+第六十三条　列入市人民代表大会常务委员会会议议程的地方性法规解释案，由常务委员会法制工作机构在会议上作法规解释草案说明，由分组会议对法规解释草案进行审议。
+-/
+
+/- 列入市人大常委会会议议程的地方性法规解释案。常委会法制工作机构在会议上说明解释草案，由分组会议审议草案。 -/
+def satisfiesInterpretationAgendaProcedure
+    (onAgenda legalBodyExplainedAtMeeting groupDeliberated : Bool) : Bool :=
+  !onAgenda || (legalBodyExplainedAtMeeting && groupDeliberated)
+
+theorem scheduledDraftRequiresGroupDeliberation (legalBodyExplainedAtMeeting : Bool) :
+    satisfiesInterpretationAgendaProcedure true legalBodyExplainedAtMeeting false = false := by
+  simp [satisfiesInterpretationAgendaProcedure]
+
+example : satisfiesInterpretationAgendaProcedure true true true = true := by decide
+example : satisfiesInterpretationAgendaProcedure true false true = false := by decide
+
+end LocalLaw.«广东省».«中山市».«中山市制定地方性法规条例».Extra63

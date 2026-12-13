@@ -32,3 +32,49 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«防城港市».«草案征求意见»
+
+
+/- 《防城港市立法条例》
+防城港市人民代表大会 · 索引公布日 2026-06-11，施行日 2026-08-01
+https://flk.npc.gov.cn/detail?id=ff8081819e48b44c019efe27cd525aa7
+-/
+
+namespace LocalLaw.«广西壮族自治区».«防城港市».«防城港市立法条例».Extra60
+
+/- 原文
+第六十条　在市人民代表大会常务委员会公报上刊登的地方性法规文本为标准文本。
+-/
+
+/- 市级地方性法规文本的标准文本认定。在市人民代表大会常务委员会公报上刊登的地方性法规文本为标准文本。 -/
+inductive TextKind where
+  | localRegulation
+  | other
+  deriving DecidableEq
+
+inductive PublicationVenue where
+  | cityStandingCommitteeGazette
+  | other
+  deriving DecidableEq
+
+def isStandardUnderArticle60 (kind : TextKind) (venue : PublicationVenue) : Prop :=
+  kind = .localRegulation ∧ venue = .cityStandingCommitteeGazette
+
+theorem localRegulationPublishedInStandingCommitteeGazetteIsStandard (kind : TextKind) (venue : PublicationVenue)
+    (localRegulation : kind = .localRegulation)
+    (gazettePublication : venue = .cityStandingCommitteeGazette) :
+    isStandardUnderArticle60 kind venue :=
+  ⟨localRegulation, gazettePublication⟩
+
+example : isStandardUnderArticle60 .localRegulation .cityStandingCommitteeGazette := by
+  unfold isStandardUnderArticle60
+  decide
+
+example : ¬ isStandardUnderArticle60 .localRegulation .other := by
+  unfold isStandardUnderArticle60
+  decide
+
+example : ¬ isStandardUnderArticle60 .other .cityStandingCommitteeGazette := by
+  unfold isStandardUnderArticle60
+  decide
+
+end LocalLaw.«广西壮族自治区».«防城港市».«防城港市立法条例».Extra60

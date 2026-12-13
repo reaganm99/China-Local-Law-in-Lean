@@ -65,3 +65,73 @@ example : ¬ occupationFineInRange 5001 := by
   decide
 
 end LocalLaw.«广东省».«佛山市».«佛山市养犬管理条例»
+
+
+/- 《佛山市养犬管理条例》
+佛山市人民代表大会常务委员会 · 索引公布日 2020-04-02，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff808081713927d10171c4e75c631db4
+-/
+
+namespace LocalLaw.«广东省».«佛山市».«佛山市养犬管理条例».Extra34
+
+/- 原文
+第三十四条　设立从事犬只诊疗活动的机构，应当依法办理商事登记手续，并按照动物防疫相关规定向经营场所所在地的区人民政府农业农村主管部门提出申请，取得动物诊疗许可证。
+-/
+
+/- 设立从事犬只诊疗活动的机构。应依法办理商事登记，并按动物防疫相关规定向经营场所所在区的农业农村主管部门申请并取得动物诊疗许可证。 -/
+def establishmentRequirements (registered appliedToLocalDistrict
+    preventionRulesFollowed licensed : Bool) : Bool :=
+  registered && appliedToLocalDistrict && preventionRulesFollowed && licensed
+
+theorem establishment_requires_license (registered district rules : Bool) :
+    establishmentRequirements registered district rules false = false := by
+  simp [establishmentRequirements]
+
+example : establishmentRequirements true true true true = true := by decide
+example : establishmentRequirements true true true false = false := by decide
+example : establishmentRequirements true false true true = false := by decide
+
+/- 原文
+第四十一条　有下列行为之一的，由农业农村主管部门按照《中华人民共和国动物防疫法》的有关规定处罚：
+违反本条例第十一条第一款规定，养犬人未送饲养的犬只接受狂犬病免疫接种的；
+违反本条例第三十四条规定，未取得动物诊疗许可证设立从事犬只诊疗活动的机构的；
+违反本条例第三十五条规定，销售的犬只未附有检疫证明的；
+违反本条例第三十六条规定，展览、演出、比赛等大型活动的犬只未附有检疫证明的。
+-/
+
+/- 农业农村主管部门依动物防疫法有关规定处罚的四类事由。对未送犬只接受狂犬病免疫接种、无证设立犬只诊疗机构、销售犬只未附检疫证明和大型活动犬只未附检疫证明，分别识别条文列举的处罚事由。 -/
+def agriculturePenaltyGround (missedRabiesImmunization
+    unlicensedEstablishment saleWithoutCertificate eventWithoutCertificate : Bool) : Bool :=
+  missedRabiesImmunization || unlicensedEstablishment ||
+    saleWithoutCertificate || eventWithoutCertificate
+
+theorem event_without_certificate_triggers (missed unlicensed sale : Bool) :
+    agriculturePenaltyGround missed unlicensed sale true = true := by
+  simp [agriculturePenaltyGround]
+
+example : agriculturePenaltyGround false false false true = true := by decide
+example : agriculturePenaltyGround false true false false = true := by decide
+example : agriculturePenaltyGround false false false false = false := by decide
+
+/- 原文
+第四十四条　有下列行为之一的，由公安机关按照《中华人民共和国治安管理处罚法》的有关规定处罚：
+违反本条例第十四条第一款规定，伪造、变造或者买卖犬只备案证明、犬牌、电子识别标识，买卖或者使用伪造、变造的犬只备案证明、犬牌、电子识别标识的；
+（二）违反本条例第二十五条规定，因饲养犬只产生噪声干扰他人正常生活的；
+（三）违反本条例第二十六条第一款规定，驱使犬只伤害他人或者养犬人放任犬只恐吓他人的。
+-/
+
+/- 公安机关依治安管理处罚法有关规定处罚的事由。分别识别第十四条第一款所列备案凭证及标识违法行为、犬只噪声干扰他人正常生活以及第二十六条第一款所列伤害或恐吓行为。 -/
+def policePenaltyGround (identificationViolation noiseFromKeeping
+    disruptsNormalLife directedHarm permittedIntimidation : Bool) : Bool :=
+  identificationViolation || (noiseFromKeeping && disruptsNormalLife) ||
+    directedHarm || permittedIntimidation
+
+theorem disruptive_dog_noise_triggers (identification harm intimidation : Bool) :
+    policePenaltyGround identification true true harm intimidation = true := by
+  simp [policePenaltyGround]
+
+example : policePenaltyGround false true true false false = true := by decide
+example : policePenaltyGround false true false false false = false := by decide
+example : policePenaltyGround false false false false true = true := by decide
+
+end LocalLaw.«广东省».«佛山市».«佛山市养犬管理条例».Extra34

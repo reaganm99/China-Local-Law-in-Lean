@@ -42,3 +42,66 @@ example : minorDisclosureProhibited true true true = true := by decide
 example : minorDisclosureProhibited true true false = false := by decide
 
 end LocalLaw.«广东省».«东莞市».«东莞市文明行为促进条例»
+
+
+/- 《东莞市文明行为促进条例》
+东莞市人民代表大会常务委员会 · 索引公布日 2023-02-23，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff808181869cd8610186df424af26469
+-/
+
+namespace LocalLaw.«广东省».«东莞市».«东莞市文明行为促进条例».Extra7
+
+/- 原文
+第七条　坚持弘扬"海纳百川、厚德务实"的东莞城市精神，传播"每天绽放新精彩"东莞城市宣传口号，通过教育引导、实践养成和制度保障，提升全体市民对东莞的认同感、归属感和荣誉感，共同推进文明友善之城建设。
+-/
+
+/- 建设目标和途径。弘扬东莞城市精神、传播城市宣传口号，并通过教育引导、实践养成和制度保障提升市民认同感、归属感和荣誉感，共同推进文明友善之城建设 -/
+structure CivicApproach where
+  promotesCitySpirit : Bool
+  sharesCitySlogan : Bool
+  providesEducation : Bool
+  supportsPublicPractice : Bool
+  providesInstitutionalSupport : Bool
+
+def followsCivicApproach (action : CivicApproach) : Bool :=
+  action.promotesCitySpirit && action.sharesCitySlogan &&
+    action.providesEducation && action.supportsPublicPractice &&
+    action.providesInstitutionalSupport
+
+theorem civicApproachIncludesInstitutionalSupport (action : CivicApproach)
+    (h : followsCivicApproach action = true) : action.providesInstitutionalSupport = true :=
+  (Bool.and_eq_true_iff.mp h).2
+
+example : followsCivicApproach ⟨true, true, true, true, true⟩ = true := by decide
+example : followsCivicApproach ⟨true, true, true, true, false⟩ = false := by decide
+
+/- 原文
+第二十四条　加大开展爱国卫生运动力度，加强预防传染病的健康教育，倡导文明健康的生活方式，提高公众对传染病的防治意识和应对能力。
+经呼吸道传播的严重或者突发原因不明的传染病暴发、流行时，除按照疫情控制方案规定应当佩戴口罩的场所和情形外，倡导公民在以下场所或者情形下自觉佩戴口罩：
+（一）商场、超市、电影院、会场、展馆、码头、农贸市场、体育馆和酒店公用区域等室内人员密集场所；
+（二）乘坐厢式电梯和火车、轮船、长途车、地铁、公交车等公共交通工具时；
+（三）人员密集的露天广场、剧场、公园、体育场、学校门口等室外场所；
+（四）在医院就诊、陪护时；
+（五）在餐厅、食堂处于非进食状态时。
+公民在公共场所咳嗽、打喷嚏时遮掩口鼻，呼吸道传染性疾病患者外出时佩戴口罩。
+患有传染病或者与传染病患者密切接触的，依法配合相关检验检疫、隔离治疗、健康管理等措施，如实提供有关情况。
+-/
+
+/- 首款公共宣传教育、末款如实提供情况。加大开展爱国卫生运动力度，加强健康教育并倡导文明健康生活方式；患有传染病或与传染病患者密切接触者须如实提供有关情况 -/
+def followsPublicHealthOutreach (
+    strengthensPatrioticHealthCampaign healthEducation advocatesHealthyLiving : Bool) : Bool :=
+  strengthensPatrioticHealthCampaign && healthEducation && advocatesHealthyLiving
+
+def mustProvideTruthfulInformation (hasInfectiousDisease closeContact : Bool) : Bool :=
+  hasInfectiousDisease || closeContact
+
+theorem closeContactMustProvideTruthfulInformation (hasInfectiousDisease : Bool) :
+    mustProvideTruthfulInformation hasInfectiousDisease true = true := by
+  cases hasInfectiousDisease <;> decide
+
+example : followsPublicHealthOutreach true true true = true := by decide
+example : followsPublicHealthOutreach true false true = false := by decide
+example : mustProvideTruthfulInformation false true = true := by decide
+example : mustProvideTruthfulInformation false false = false := by decide
+
+end LocalLaw.«广东省».«东莞市».«东莞市文明行为促进条例».Extra7

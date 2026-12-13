@@ -87,3 +87,36 @@ example : hazardRecords true true = true := by decide
 example : hazardRecords true false = false := by decide
 
 end LocalLaw.«广西壮族自治区».«柳州市».«柳州市农贸市场管理条例»
+
+
+/- 《柳州市农贸市场管理条例》
+柳州市人民代表大会 · 索引公布日 2023-06-12，施行日 2023-07-01
+https://flk.npc.gov.cn/detail?id=ff80818188d322d5018949820e59746c
+-/
+
+namespace LocalLaw.«广西壮族自治区».«柳州市».«柳州市农贸市场管理条例».Extra26
+
+/- 原文
+第二十六条　农贸市场开办者应当按照防疫要求，承担防疫责任：
+（一）落实传染病疫情、重大动物疫病防控管理工作；
+（二）做好农贸市场防疫消毒和病媒生物防控工作，完善和落实防范、消除病媒生物的制度和措施；
+（三）发生重大新发突发传染病、动植物疫情时，应当依照有关法律、法规和应急预案的规定采取控制措施，并配合有关部门开展流行病学调查、环境卫生消杀等工作；
+（四）法律、法规规定的其他义务。
+-/
+
+/- 第二十六条首句。农贸市场开办者应当按照防疫要求承担防疫责任。 -/
+inductive MarketRole where
+  | operator
+  | individualVendor
+  deriving DecidableEq
+
+def bearsPreventionDuty (role : MarketRole) : Bool :=
+  decide (role = .operator)
+
+theorem marketOperatorHasDuty : bearsPreventionDuty .operator = true := by
+  decide
+
+example : bearsPreventionDuty .operator = true := by decide
+example : bearsPreventionDuty .individualVendor = false := by decide
+
+end LocalLaw.«广西壮族自治区».«柳州市».«柳州市农贸市场管理条例».Extra26

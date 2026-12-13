@@ -58,3 +58,52 @@ example : marketUpgradeRequired true false && marketUpgradeGovernmentDuties true
 example : marketUpgradeRequired false false = false := rfl
 
 end LocalLaw.«广西壮族自治区».«北海市».«北海市农贸市场管理条例»
+
+
+/- 《北海市农贸市场管理条例》
+北海市人民代表大会常务委员会 · 索引公布日 2021-10-13，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817cdb0404017cde4baef3110c
+-/
+
+namespace LocalLaw.«广西壮族自治区».«北海市».«北海市农贸市场管理条例».Extra18
+
+/- 原文
+第十八条　市场开办者应当按照相关防疫要求，履行防疫职责：
+（一）活禽经营应当具备相关动物防疫条件，实行存放区、宰杀区、售卖区分区域管理；
+（二）做好防疫消毒和病媒生物防控工作，指定人员负责病媒生物预防控制工作，完善和落实防范、消除病媒生物的制度和措施；
+（三）发生重大新发突发传染病、动植物疫情时，应当依照有关法律、法规和应急预案的规定采取控制措施，并配合有关部门开展流行病学调查、环境卫生消杀等工作；
+（四）法律、法规规定的其他义务。
+-/
+
+/- 第三项，限市场开办者的配合义务。重大新发突发传染病或动植物疫情发生时，市场开办者负有配合有关部门开展相关工作的义务。 -/
+def cooperationRequired (marketOrganizer majorEmergingOutbreak animalOrPlantOutbreak : Bool) : Bool :=
+  marketOrganizer && (majorEmergingOutbreak || animalOrPlantOutbreak)
+
+theorem cooperationRequiredDuringAnimalOrPlantOutbreak (majorEmergingOutbreak : Bool) :
+    cooperationRequired true majorEmergingOutbreak true = true := by
+  cases majorEmergingOutbreak <;> decide
+
+example : cooperationRequired true true false = true := by decide
+example : cooperationRequired true false false = false := by decide
+example : cooperationRequired false false true = false := by decide
+
+/- 原文
+第十九条　市场开办者应当按照下列要求，履行公共安全职责：
+（一）建立安全生产与消防安全制度，配备消防和应急救援人员，定期组织安全培训和消防演练。定期对消防设施、器材进行维护，保持疏散通道和消防通道畅通；
+（二）定期进行安全事故隐患排查治理，及时制止场内危害公共安全的行为；
+（三）法律、法规规定的其他义务。
+-/
+
+/- 第一项，限制度及人员配置责任。市场开办者须建立安全生产制度和消防安全制度，并配置消防和应急救援人员。 -/
+def meetsInstitutionalDuties
+    (productionSafetySystem fireSafetySystem firePersonnel emergencyPersonnel : Bool) : Bool :=
+  productionSafetySystem && fireSafetySystem && firePersonnel && emergencyPersonnel
+
+theorem emergencyPersonnelStillRequired (productionSafetySystem fireSafetySystem : Bool) :
+    meetsInstitutionalDuties productionSafetySystem fireSafetySystem true false = false := by
+  cases productionSafetySystem <;> cases fireSafetySystem <;> decide
+
+example : meetsInstitutionalDuties true true true true = true := by decide
+example : meetsInstitutionalDuties true false true true = false := by decide
+
+end LocalLaw.«广西壮族自治区».«北海市».«北海市农贸市场管理条例».Extra18

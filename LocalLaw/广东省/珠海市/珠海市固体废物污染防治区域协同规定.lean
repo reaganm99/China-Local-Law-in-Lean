@@ -49,3 +49,41 @@ example : needsConsultation true true = true := by decide
 example : needsConsultation true false = false := by decide
 
 end LocalLaw.«广东省».«珠海市».«珠海市固体废物污染防治区域协同规定»
+
+
+/- 《珠海市固体废物污染防治区域协同规定》
+珠海市人民代表大会常务委员会 · 索引公布日 2025-12-08，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019bd94ce60d3355
+-/
+
+namespace LocalLaw.«广东省».«珠海市».«珠海市固体废物污染防治区域协同规定».Extra6
+
+/- 原文
+第六条　市生态环境、发展改革、教育、科技、工业和信息化、公安、自然资源、住房城乡建设、交通运输、水务、农业农村、商务、卫生健康、应急管理、市场监管、城市管理综合执法等主管部门以及海事管理机构，在各自职责范围内做好固体废物污染防治的有关工作，加强与中山市、江门市对口部门的工作协同。
+-/
+
+/- 全条。市有关主管部门和海事管理机构在本职范围内负责相关防治，并加强与中山和江门对口部门协同 -/
+inductive CoordinatingCity where
+  | zhongshan | jiangmen | other
+  deriving DecidableEq
+
+inductive ResponsibleAgency where
+  | relevantMunicipalDepartment | maritimeAdministration | other
+  deriving DecidableEq
+
+def preventionDuty (agency : ResponsibleAgency) (withinRemit : Bool) : Bool :=
+  (agency == .relevantMunicipalDepartment || agency == .maritimeAdministration) && withinRemit
+
+def strengthenCoordination (agency : ResponsibleAgency) (withinRemit : Bool)
+    (city : CoordinatingCity) (counterpartDepartment : Bool) : Bool :=
+  preventionDuty agency withinRemit && counterpartDepartment &&
+    (city == .zhongshan || city == .jiangmen)
+
+theorem maritimeAgencyCoordinatesWithBothCities :
+    strengthenCoordination .maritimeAdministration true .zhongshan true = true ∧
+    strengthenCoordination .maritimeAdministration true .jiangmen true = true := ⟨rfl, rfl⟩
+
+example : preventionDuty .relevantMunicipalDepartment true = true := rfl
+example : strengthenCoordination .maritimeAdministration false .jiangmen true = false := rfl
+
+end LocalLaw.«广东省».«珠海市».«珠海市固体废物污染防治区域协同规定».Extra6

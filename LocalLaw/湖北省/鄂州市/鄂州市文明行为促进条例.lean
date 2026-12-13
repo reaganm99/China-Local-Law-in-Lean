@@ -47,3 +47,37 @@ example : serviceFineReliefAvailable true true false = false := by decide
 example : serviceFineReliefAvailable true false true = false := by decide
 
 end LocalLaw.«湖北省».«鄂州市».«鄂州市文明行为促进条例»
+
+
+/- 《鄂州市文明行为促进条例》
+鄂州市人民代表大会常务委员会 · 索引公布日 2017-10-17，施行日 2017-12-20
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612830253f73ac
+-/
+
+namespace LocalLaw.«湖北省».«鄂州市».«鄂州市文明行为促进条例».Extra13
+
+/- 原文
+第十三条　鼓励和支持无偿献血、捐献造血干细胞、遗体和人体器官（组织）。
+无偿献血、捐献造血干细胞、遗体和人体器官（组织）的，可以在人体组织及器官移植、临床用血等方面，依法获得优先、优惠待遇。
+-/
+
+/- 公益捐献的倡导范围。第一款对列出的无偿献血、造血干细胞捐献、遗体捐献及人体器官或组织捐献予以鼓励和支持。只核对倡导对象，第二款的优先、优惠待遇另核。 -/
+inductive CivicDonation where
+  | blood (voluntaryUnpaid : Bool)
+  | hematopoieticStemCells
+  | body
+  | organOrTissue
+  | other
+
+def expresslyEncouragedAndSupported : CivicDonation → Bool
+  | .blood unpaid => unpaid
+  | .hematopoieticStemCells | .body | .organOrTissue => true
+  | .other => false
+
+theorem paidOutsideEncouragement :
+    expresslyEncouragedAndSupported (.blood false) = false := rfl
+example : expresslyEncouragedAndSupported (.blood true) = true := rfl
+example : expresslyEncouragedAndSupported .organOrTissue = true := rfl
+example : expresslyEncouragedAndSupported .other = false := rfl
+
+end LocalLaw.«湖北省».«鄂州市».«鄂州市文明行为促进条例».Extra13

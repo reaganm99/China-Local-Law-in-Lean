@@ -116,6 +116,86 @@ def named_stage_select(text):
                 z=named_stage_parse(q)
                 if z:return [z[0],q,list(map(len,z[1:]))]
 
+LOCAL_PARTY_GROUPS={
+ '单位 个人':['任何单位和个人','任何单位或者个人','任何单位、个人','单位和个人','单位或者个人','单位或个人','单位、个人','个人和单位','个人或者单位'],
+ '个人 组织':['任何个人和组织','任何组织和个人','任何组织或者个人','组织和个人','组织或者个人','个人或者组织','个人和组织','组织、个人'],
+ '公民 法人 其他组织':['公民、法人和其他组织','公民、法人或者其他组织','公民、法人、其他组织'],
+ '企业 事业单位':['企业、事业单位','企业和事业单位','企业事业单位','企事业单位'],
+ '国家机关 事业单位':['国家机关、事业单位','国家机关和事业单位'],
+ '机关 团体':['机关、团体','机关和团体'],
+ '机关 团体 企业 事业单位':['机关、团体、企业、事业单位','机关、团体、企业事业单位','机关、团体、企事业单位'],
+ '事业单位 社会团体':['事业单位、社会团体','事业单位和社会团体'],
+ '机关 事业单位':['机关、事业单位','机关和事业单位'],
+ '法定代表人 主要负责人':['法定代表人或者主要负责人','法定代表人或主要负责人','法定代表人、主要负责人'],
+ '直接负责的主管人员 其他直接责任人员':['直接负责的主管人员和其他直接责任人员','直接负责的主管人员及其他直接责任人员','直接负责的主管人员、其他直接责任人员'],
+ '直接负责的主管人员 直接责任人员':['直接负责的主管人员和直接责任人员','直接负责的主管人员及直接责任人员'],
+ '劳动者 用人单位':['劳动者和用人单位','用人单位和劳动者','用人单位与劳动者','劳动者与用人单位'],
+ '生产者 经营者':['生产者和经营者','生产者、经营者','生产者或者经营者'],
+ '单位 成年人':['任何单位和成年人','单位和成年人'],
+ '居民委员会 村民委员会':['村民委员会、居民委员会','居民委员会、村民委员会','居民委员会和村民委员会','村民委员会和居民委员会','居民委员会或者村民委员会','村民委员会或者居民委员会'],
+ '中小学校 幼儿园':['中小学校、幼儿园','中小学校和幼儿园'],
+ '学校 幼儿园':['学校、幼儿园','学校和幼儿园'],
+ '学校 工作单位':['学校、工作单位','学校和工作单位'],
+ '父母 其他监护人':['父母或者其他监护人','父母或其他监护人','父母和其他监护人'],
+ '生产经营单位 其他生产经营者':['生产经营单位和其他生产经营者','生产经营单位、其他生产经营者'],
+ '企业事业单位 其他生产经营者':['企业事业单位和其他生产经营者','企业事业单位、其他生产经营者','企事业单位和其他生产经营者'],
+ '职工 企业':['职工和企业','职工与企业','企业与职工','企业和职工'],
+ '乡镇人民政府 街道办事处':['乡镇人民政府、街道办事处','乡（镇）人民政府、街道办事处','乡镇人民政府和街道办事处','乡（镇）人民政府和街道办事处'],
+ '人民法院 人民检察院':['人民法院、人民检察院','人民法院和人民检察院','人民法院或者人民检察院'],
+ '人民法院 监察委员会 人民检察院':['监察委员会、人民法院、人民检察院','监察委员会、人民法院和人民检察院']}
+LOCAL_PARTY_LINKS=['企业','邮政企业','快递企业','部门','有关部门','主管部门','行政机关','国家机关','医疗机构','医疗卫生机构','医疗卫生单位','单位','用人单位','执法机关','行政执法机关','组织','行业协会','经营单位','学校','社会团体','人民政府','乡镇人民政府','工会','慈善组织','事业单位','企业事业单位','委员会']
+LOCAL_PARTY_INDEX={s:(items.split(),False) for items,alts in LOCAL_PARTY_GROUPS.items() for s in alts}
+LOCAL_PARTY_INDEX.update({who+'及其'+member:([who,member],True) for who in LOCAL_PARTY_LINKS for member in ['工作人员','从业人员','负责人','主要负责人','成员','组成人员','分支机构','有关部门','下属单位']})
+LOCAL_PARTY_RE=re.compile('|'.join(map(re.escape,sorted(LOCAL_PARTY_INDEX,key=len,reverse=True))))
+LOCAL_PARTY_KINDS={'列举的两种以上主体身份','单位和所属人员的关联身份'}
+KINDS.update(LOCAL_PARTY_KINDS)
+LOCAL_PARTY_INTRO='''import Std
+
+/- 仅核对所列主体身份。身份以原条限定的范围为准，先核对前置限定及具体案涉对象。
+   对于“及其”，除机构本身外，人员或内设单位必须与该机构有经核实的归属关系。
+   列举不代表封闭清单，未列出不推出条款不适用。共同事项仍须另行检验各方，不由单方身份推出共同义务已履行。 -/
+namespace LocalLaw.Supplement
+
+'''
+def local_party_select(text):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in LOCAL_PARTY_RE.finditer(src):
+        q=m[0];left=src[:m.start()];right=src[m.end():]
+        if src.count(q)!=1 or any(rx.search(q) for rx in (SKIP,FILTER,EXTRA)):continue
+        if left.rfind('《')>left.rfind('》') or re.match('(?:信息|资料|隐私|档案|账户|账号|名义|标识|名称|登记表|事项|身份|公章|数据|所得|经营者|岗位|权利|档案|财产|资格|子女|代表|之间|生活|用户|工作|行为|地址|信用|制度|组织机构|权益|评选|标准|资源|利益|使用权|经济组织|组织和领导|组成人员|组织实施|管理|职务|职工|法定代表人|职责|责任|证明|本人|负担|证件|职能|财务|财产|团体会员|文化|负责人|法人|成员|的负责人|的工作人员|的代表|的成员|及其|部门|批准|领导|审批|执行|选举|召集人)',right):continue
+        if q.startswith('机关') and re.search('行政|军事|司法|执法|审判|公安|检察|国家|自治|监察|监督|权力|党政|主管',left[-2:]):continue
+        if q.startswith('组织') and re.search('实施|负责|开展|应当|共同|统一|或|工作|不得|必须|依法|可以|领导|并|本级|机构|参加|及时|政府|部门|委员会|积极|主管|加强|指导|督促|协调|需要|研究|支持|推动|鼓励|个人|由其',left[-2:]):continue
+        if q.startswith('单位') and re.search(r'(企事业|经营|事业|生产|建设|工作|用人|用工|经营者|经营性|个人|所在|社会|责任|使用|管理|施工|建设|有关|其他|用血|设计|相关|服务|收集|产权|维护|排污|所有权|权利|成员|法人|医疗|权属|文物保护|国有|所属|主管|运输|委托|事业|责任|组织)$',left):continue
+        if '企业' in q and re.search('私营|国有|中小|快递|邮政|外商|生产|经营|有关|投资|支持私营|金融|集体|个人独资',left[-2:]):continue
+        if q in ('企业事业单位','企事业单位') and right.startswith(('和其他','、其他')):continue
+        if q in ('企业事业单位','企事业单位') and not re.match(r'^(?:应当|必须|不得|可以|有权|要|依法|负责|[、，。；]|以及|及|和|或者|等|的|在|违反|应)',right):continue
+        roles,linked=LOCAL_PARTY_INDEX[q]
+        if linked and q.startswith(('部门','委员会','单位','组织','经营单位')) and left and not re.search('[，。；、：]|机关|行政|主管|相关|有关|所属|其他|社会|工作|同级|监督管理|各|其|各级|的|违反|本|以及|对|与|和|条$',left[-2:]):continue
+        return ['单位和所属人员的关联身份' if linked else '列举的两种以上主体身份',q,[len(roles),int(linked)]]
+def local_party_render(tag,kind,quote):
+    roles,linked=LOCAL_PARTY_INDEX[quote]
+    if linked:
+        cond=f'(status "{roles[0]}" = true ∨ (status "{roles[1]}" = true ∧ affiliation "{roles[0]}" = true))'
+        decl='(status affiliation : String → Bool)'
+        call='status affiliation'
+        tests=f'''example : party_{tag} true (fun x => x == "{roles[1]}") (fun _ => true) = true := by decide
+example : party_{tag} true (fun x => x == "{roles[1]}") (fun _ => false) = false := by decide
+example : party_{tag} true (fun x => x == "{roles[0]}") (fun _ => false) = true := by decide'''
+    else:
+        cond='('+' ∨ '.join(f'status "{r}" = true' for r in roles)+')'
+        decl='(status : String → Bool)'
+        call='status'
+        tests=f'''example : party_{tag} true (fun x => x == "{roles[0]}") = true := by decide
+example : party_{tag} true (fun x => x == "{roles[-1]}") = true := by decide
+example : party_{tag} true (fun _ => false) = false := by decide
+example : party_{tag} false (fun _ => true) = false := by decide'''
+    return f'''def party_{tag} (qualified : Bool) {decl} : Bool :=
+  decide (qualified = true ∧ {cond})
+theorem rule_{tag} (qualified : Bool) {decl} :
+    party_{tag} qualified {call} = true ↔ qualified = true ∧ {cond} := by simp [party_{tag}]
+{tests}'''
+
 INTRO='''import LocalLaw.AssignedOffices
 
 /- 仅核对引文指明的承办机构与办理环节。适用条件、管辖、授权、下一环节和法律后果另核。
@@ -128,6 +208,7 @@ open LocalLaw.AssignedOffices
 '''
 
 def render_clause(tag,kind,quote):
+    if kind in LOCAL_PARTY_KINDS:return local_party_render(tag,kind,quote)
     label,ctx,base,role,adverb,step,tail=named_stage_parse(quote) if kind in NAMED_ROLE_KINDS else parse(quote)
     assert label==kind
     office=ROLES[role]

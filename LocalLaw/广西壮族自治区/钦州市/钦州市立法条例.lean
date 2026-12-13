@@ -32,3 +32,35 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«钦州市».«草案征求意见»
+
+
+/- 《钦州市立法条例》
+钦州市人民代表大会 · 索引公布日 2026-04-01，施行日 2026-04-01
+https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dbdb700850c5b
+-/
+
+namespace LocalLaw.«广西壮族自治区».«钦州市».«钦州市立法条例».Extra67
+
+/- 原文
+第六十七条　条例自2016年4月1日起施行。
+-/
+
+/- 施行日。在有效公历日期按 YYYYMMDD 编码的前提下，2016年4月1日起达到本条记载的施行起点。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def reachesCommencement (calendarDate : Nat) : Prop :=
+  20160401 ≤ calendarDate
+
+theorem commencement_monotone {date later : Nat}
+    (reached : reachesCommencement date) (ordered : date ≤ later) :
+    reachesCommencement later := by
+  unfold reachesCommencement at *
+  exact Nat.le_trans reached ordered
+
+example : reachesCommencement 20160401 := by
+  unfold reachesCommencement
+  decide
+
+example : ¬ reachesCommencement 20160331 := by
+  unfold reachesCommencement
+  decide
+
+end LocalLaw.«广西壮族自治区».«钦州市».«钦州市立法条例».Extra67

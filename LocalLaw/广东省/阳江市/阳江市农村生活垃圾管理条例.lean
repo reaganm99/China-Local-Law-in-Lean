@@ -61,3 +61,28 @@ example : disposalSortingComplies true true false = true := by decide
 example : disposalSortingComplies false true false = false := by decide
 
 end LocalLaw.«广东省».«阳江市».«阳江市农村生活垃圾管理条例»
+
+
+/- 《阳江市农村生活垃圾管理条例》
+阳江市人民代表大会常务委员会 · 索引公布日 2022-08-01，施行日 2022-10-01
+https://flk.npc.gov.cn/detail?id=ff80818182ee363f0182f2bd3a1f0e1d
+-/
+
+namespace LocalLaw.«广东省».«阳江市».«阳江市农村生活垃圾管理条例».Extra23
+
+/- 原文
+第二十三条　违反本条例第十三条第一款、第二款规定的，依照《中华人民共和国固体废物污染环境防治法》《中华人民共和国水污染防治法》《中华人民共和国动物防疫法》《医疗废物管理条例》《广东省城乡生活垃圾管理条例》等法律、法规有关规定处理。
+-/
+
+/- 处理依据的转致。违反第十三条第一款或第二款时，依有关法律法规规定处理 -/
+def appliesExternalHandlingRules (violatesFirst violatesSecond : Bool) : Bool :=
+  violatesFirst || violatesSecond
+
+theorem secondParagraphTriggersReferral (violatesFirst : Bool) :
+    appliesExternalHandlingRules violatesFirst true = true := by
+  cases violatesFirst <;> decide
+
+example : appliesExternalHandlingRules true false = true := by decide
+example : appliesExternalHandlingRules false false = false := by decide
+
+end LocalLaw.«广东省».«阳江市».«阳江市农村生活垃圾管理条例».Extra23

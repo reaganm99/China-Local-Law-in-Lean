@@ -104,3 +104,35 @@ example : heritageAccountability .otherDirectlyResponsible true true = true := r
 example : heritageAccountability .directlyResponsibleSupervisor true false = false := rfl
 
 end LocalLaw.«四川省».«广元市».«广元市红色革命遗址遗迹保护条例»
+
+
+/- 《广元市红色革命遗址遗迹保护条例》
+广元市人民代表大会常务委员会 · 索引公布日 2020-12-07，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081752b7d4301769287848f211e
+-/
+
+namespace LocalLaw.«四川省».«广元市».«广元市红色革命遗址遗迹保护条例».Extra23
+
+/- 原文
+第二十三条　不可移动红色革命遗址遗迹的保护范围内不得进行其他建设工程或者爆破、钻探、挖掘等作业。因特殊情况需要进行其他建设工程或者爆破、钻探、挖掘等作业的，必须保证红色革命遗址遗迹的安全，并报红色革命遗址遗迹保护名录同级人民政府批准。
+-/
+
+/- 第二十三条，保护范围内进行其他建设工程的规则节选。不可移动红色革命遗址遗迹保护范围内原则上禁止其他建设工程。特殊情况确需施工时，须保证遗址遗迹安全并取得保护名录同级人民政府批准。 -/
+def otherConstructionException (specialCircumstancesRequireWork siteSafetyEnsured
+    approvedByGovernmentAtRegisterLevel : Bool) : Bool :=
+  specialCircumstancesRequireWork && siteSafetyEnsured && approvedByGovernmentAtRegisterLevel
+
+theorem otherConstructionExceptionRequiresAllConditions
+    (specialCircumstancesRequireWork siteSafetyEnsured approvedByGovernmentAtRegisterLevel : Bool) :
+    otherConstructionException specialCircumstancesRequireWork siteSafetyEnsured
+      approvedByGovernmentAtRegisterLevel = true ↔
+      specialCircumstancesRequireWork = true ∧ siteSafetyEnsured = true ∧
+        approvedByGovernmentAtRegisterLevel = true := by
+  simp [otherConstructionException, Bool.and_eq_true, and_assoc]
+
+example : otherConstructionException true true true = true := by decide
+example : otherConstructionException false true true = false := by decide
+example : otherConstructionException true false true = false := by decide
+example : otherConstructionException true true false = false := by decide
+
+end LocalLaw.«四川省».«广元市».«广元市红色革命遗址遗迹保护条例».Extra23

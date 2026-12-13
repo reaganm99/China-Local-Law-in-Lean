@@ -30,3 +30,46 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«湖南省».«常德市».«草案征求意见»
+
+
+/- 《常德市人民代表大会及其常务委员会制定地方性法规条例》
+常德市人民代表大会常务委员会 · 索引公布日 2025-10-15，施行日 2025-10-15
+https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019a962b063a5208
+-/
+
+namespace LocalLaw.«湖南省».«常德市».«常德市人民代表大会及其常务委员会制定地方性法规条例».Extra46
+
+/- 原文
+第四十六条　市人民代表大会及其常务委员会制定的地方性法规的修改和废止程序，适用本条例第二、三、四章的有关规定。
+-/
+
+/- 市级地方性法规修改、废止程序的章节指向。市人大及其常委会所制定的地方性法规，在修改或废止时适用本条例第二、三、四章的有关规定。 -/
+inductive EnactingBody where
+  | municipalCongress | standingCommittee | other
+deriving DecidableEq
+
+inductive Procedure where
+  | amend | repeal | other
+deriving DecidableEq
+
+def referredChapters (body : EnactingBody) (isLocalRegulation : Bool)
+    (procedure : Procedure) : List Nat :=
+  match body, isLocalRegulation, procedure with
+  | .municipalCongress, true, .amend
+  | .municipalCongress, true, .repeal
+  | .standingCommittee, true, .amend
+  | .standingCommittee, true, .repeal => [2, 3, 4]
+  | _, _, _ => []
+
+theorem amendmentOrRepealRefersToChaptersTwoThroughFour
+    (body : EnactingBody) (isLocalRegulation : Bool) (procedure : Procedure) :
+    referredChapters body isLocalRegulation procedure = [2, 3, 4] ↔
+      (body = .municipalCongress ∨ body = .standingCommittee) ∧
+      isLocalRegulation = true ∧ (procedure = .amend ∨ procedure = .repeal) := by
+  cases body <;> cases isLocalRegulation <;> cases procedure <;> decide
+
+example : referredChapters .standingCommittee true .repeal = [2, 3, 4] := by decide
+example : referredChapters .municipalCongress true .other = [] := by decide
+example : referredChapters .other true .amend = [] := by decide
+
+end LocalLaw.«湖南省».«常德市».«常德市人民代表大会及其常务委员会制定地方性法规条例».Extra46

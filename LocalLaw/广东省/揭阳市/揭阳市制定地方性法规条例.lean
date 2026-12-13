@@ -32,3 +32,39 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广东省».«揭阳市».«草案征求意见»
+
+
+/- 《揭阳市制定地方性法规条例》
+揭阳市人民代表大会常务委员会 · 索引公布日 2026-04-01，施行日 2026-04-01
+https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dd74d31bd404d
+-/
+
+namespace LocalLaw.«广东省».«揭阳市».«揭阳市制定地方性法规条例».Extra71
+
+/- 原文
+第七十一条　列入市人民代表大会常务委员会会议议程的地方性法规解释案，由市人民代表大会常务委员会法制工作机构在会议上作法规解释说明，由分组会议对法规解释草案进行审议。
+-/
+
+/- 第七十一条。地方性法规解释案列入市人大常委会会议议程后，由常委会法制工作机构在会议上说明，解释草案由分组会议审议。 -/
+inductive Explainer where
+  | standingCommitteeLegalAffairsBody | other
+  deriving DecidableEq
+
+inductive DeliberationMeeting where
+  | groupMeeting | other
+  deriving DecidableEq
+
+def article71ExplanationOnAgenda (onAgenda atMeeting : Bool) (explainer : Explainer) : Bool :=
+  onAgenda && atMeeting && decide (explainer = .standingCommitteeLegalAffairsBody)
+
+def article71DraftDeliberation (onAgenda : Bool) (meeting : DeliberationMeeting) : Bool :=
+  onAgenda && decide (meeting = .groupMeeting)
+
+theorem agendaAssignments :
+    article71ExplanationOnAgenda true true .standingCommitteeLegalAffairsBody = true ∧
+    article71DraftDeliberation true .groupMeeting = true := by decide
+
+example : article71ExplanationOnAgenda true true .other = false := by decide
+example : article71DraftDeliberation false .groupMeeting = false := by decide
+
+end LocalLaw.«广东省».«揭阳市».«揭阳市制定地方性法规条例».Extra71

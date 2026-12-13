@@ -51,3 +51,30 @@ example : satisfiesCaseNoticeAndReport true false true false true = true := by d
 example : satisfiesCaseNoticeAndReport true true false false false = false := by decide
 
 end LocalLaw.«广东省».«汕头市».«汕头市荣誉市民称号授予办法»
+
+
+/- 《汕头市荣誉市民称号授予办法》
+汕头市人民代表大会常务委员会 · 索引公布日 2001-10-19
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3f6d722fd
+-/
+
+namespace LocalLaw.«广东省».«汕头市».«汕头市荣誉市民称号授予办法».Extra5
+
+/- 原文
+第五条　对决定授予荣誉市民称号的华侨、港澳台同胞、外国人士和其他市外人士，由市人民政府举行授予荣誉市民称号仪式，颁发由市长签署的荣誉市民证书。
+-/
+
+/- 四类市外人士的授称仪式及证书。决定授称后由市政府举行仪式，并颁发市长签署的证书 -/
+inductive Recipient where
+  | overseasChinese | hongKongMacaoTaiwan | foreign | otherNonlocal | local
+
+def ceremonyAndMayorSignedCertificate (person : Recipient) (awardDecided : Bool) : Bool :=
+  match person with
+  | .local => false
+  | _ => awardDecided
+
+theorem overseasChineseAward : ceremonyAndMayorSignedCertificate .overseasChinese true = true := rfl
+example : ceremonyAndMayorSignedCertificate .otherNonlocal true = true := rfl
+example : ceremonyAndMayorSignedCertificate .foreign false = false := rfl
+
+end LocalLaw.«广东省».«汕头市».«汕头市荣誉市民称号授予办法».Extra5

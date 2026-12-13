@@ -322,6 +322,86 @@ example : limit_{tag} true {limit} = true := rfl
 example : limit_{tag} true {limit+1} = false := rfl
 example : limit_{tag} false {limit} = false := rfl'''
 
+CIVIC_LABELS={'day':'地方活动日的日期和历法','month':'地方活动月的月份和历法','week':'指定日期所在周的归属','span':'按起止月日核对年度区间'}
+CIVIC_KINDS=set(CIVIC_LABELS.values())
+KINDS.update(CIVIC_KINDS)
+CIVIC_INTRO='''import Std
+
+/- 限于所引地方条款的活动日、活动月、所在周和年度区间。输入须为适用地区、同一活动及对应历法下的真实日期。
+   公历和农历不得混用，不作历法换算。所在周使用同一年同一周序口径下的周标识。
+   区间两端按原文所列自然日计入，跨年项目以起始年为准。其他资格、任务及例外另核。 -/
+namespace LocalLaw.Supplement
+
+'''
+CIVIC_N=r'[0-9０-９一二三四五六七八九十]{1,3}'
+CIVIC_RE=re.compile(r'(每年的?)(农历)?('+CIVIC_N+r')月(?:(初九|'+CIVIC_N+r'日))?(?:(?:至|－)(次年)?(?:('+CIVIC_N+r')月)?('+CIVIC_N+r')日)?(?:（重阳节）|重阳节|["“](?:中华慈善日|世界红十字日)["”]|世界读书日|世界传统医药日同时)?(所在的?周)?为([一-龥·“”"]{2,30})')
+def civic_number(token):
+    if token=='初九':return 9
+    if token.isdecimal():return int(token)
+    tab='零一二三四五六七八九'
+    if '十' not in token:return tab.index(token)
+    a,b=token.split('十')
+    return (tab.index(a) if a else 1)*10+tab.index(b or '零')
+def civic_parts(q):
+    from consequence_checks import SKIP,EXTRA,FILTER
+    if any(rx.search(q) for rx in (SKIP,EXTRA,FILTER)):return
+    m=CIVIC_RE.fullmatch(q)
+    if not m or not m[9].strip('“”"').endswith(('宣传日','活动日','宣传月','消防日','消防安全月','健身日','健身月','志愿者日','服务月','年节','老人节','敬老日','敬老月','阅读月','活动月','宣传周','慈善周','博爱周','读书周','阅读周','爱鸟周','植树节','结息年度','防火期','禁渔期')):return
+    month=civic_number(m[3]);day=civic_number(m[4].removesuffix('日')) if m[4] else 0
+    if not 1<=month<=12 or not 0<=day<=31:return
+    if m[8] and not day:return
+    if m[7]:
+        last=civic_number(m[6] or m[3]);final=civic_number(m[7])
+        if not day or (month*100+day>last*100+final)!=('次年' in q):return
+        return 'span',[month,day,last,final,int('次年' in q)]
+    return ('week' if m[8] else 'day' if day else 'month'),[month,day,int(bool(m[2]))]
+def civic_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in CIVIC_RE.finditer(x):
+        q=m[0]
+        if x.count(q)!=1 or (m.start() and x[m.start()-1] not in '，。；为定'):continue
+        if m.end()!=len(x) and x[m.end()] not in '，。；;':continue
+        z=civic_parts(q)
+        if z:return [CIVIC_LABELS[z[0]],q,z[1]]
+def civic_render(tag,kind,quote):
+    key,v=civic_parts(quote)
+    assert kind==CIVIC_LABELS[key]
+    m,d,t=v[:3]
+    if key=='week':
+        return f'''def eventWeek_{tag} (sameYear : Bool) (weekOf : Nat → Nat → Nat) (candidate : Nat) : Bool :=
+  sameYear && decide (candidate = weekOf {m} {d})
+theorem rule_{tag} (y : Bool) (w : Nat → Nat → Nat) (n : Nat) :
+    eventWeek_{tag} y w n = true ↔ y = true ∧ n = w {m} {d} := by simp [eventWeek_{tag}]
+example : eventWeek_{tag} true (fun a b => a * 100 + b) {m*100+d} = true := rfl
+example : eventWeek_{tag} false (fun _ _ => 10) 10 = false := rfl
+example : eventWeek_{tag} true (fun _ _ => 10) 11 = false := rfl'''
+    if key=='span':
+        a=m*100+d;b=t*100+v[3];y=v[4]
+        return f'''def annualPeriod_{tag} (startYear y m d : Nat) : Bool :=
+  decide (startYear * 10000 + {a} ≤ y * 10000 + m * 100 + d ∧
+    y * 10000 + m * 100 + d ≤ (startYear + {y}) * 10000 + {b})
+theorem rule_{tag} (sy y m d : Nat) :
+    annualPeriod_{tag} sy y m d = true ↔
+    sy * 10000 + {a} ≤ y * 10000 + m * 100 + d ∧ y * 10000 + m * 100 + d ≤ (sy + {y}) * 10000 + {b} := by
+  simp [annualPeriod_{tag}]
+example : annualPeriod_{tag} 2020 2020 {m} {d} = true := by decide
+example : annualPeriod_{tag} 2020 {2020+y} {t} {v[3]} = true := by decide
+example : annualPeriod_{tag} 2020 2019 12 31 = false := by decide
+example : annualPeriod_{tag} 2020 {2021+y} 1 1 = false := by decide'''
+    lunar='true' if t else 'false'
+    other='false' if t else 'true'
+    slot=' day' if d else ''
+    cond=f' ∧ day = {d}' if d else ''
+    date=f' {d}' if d else ''
+    return f'''def observed_{tag} (lunar : Bool) (month{slot} : Nat) : Bool :=
+  decide (lunar = {lunar} ∧ month = {m}{cond})
+theorem rule_{tag} (b : Bool) (month{slot} : Nat) :
+    observed_{tag} b month{slot} = true ↔ b = {lunar} ∧ month = {m}{cond} := by
+  simp [observed_{tag}]
+example : observed_{tag} {lunar} {m}{date} = true := by decide
+example : observed_{tag} {other} {m}{date} = false := by decide
+example : observed_{tag} {lunar} {m%12+1}{date} = false := by decide'''
+
 INTRO='''import LocalLaw.MeetingTerms
 
 /- 只核对名义年数与两届第一次会议之间的任期时段。以本届第一次会议为起点，
@@ -333,6 +413,7 @@ open LocalLaw.MeetingTerms
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in CIVIC_KINDS:return civic_render(tag,kind,quote)
     if kind in LOCAL_LIMIT_KINDS:return local_limit_render(tag,kind,quote)
     if kind in PROCEDURE_KINDS:return proc_render(tag,kind,quote)
     if kind in APPOINT_KINDS:return appoint_render(tag,kind,quote)

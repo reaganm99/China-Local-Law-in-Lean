@@ -67,3 +67,44 @@ example : inquiryReviewEnds true true true true = true := by decide
 example : inquiryReviewEnds true false true true = false := by decide
 
 end LocalLaw.«广东省».«汕头市».«汕头市人民代表大会常务委员会议事规则»
+
+
+/- 《汕头市人民代表大会常务委员会议事规则》
+汕头市人民代表大会常务委员会 · 索引公布日 2023-08-03，施行日 2023-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a6eb23911718a
+-/
+
+namespace LocalLaw.«广东省».«汕头市».«汕头市人民代表大会常务委员会议事规则».Extra37
+
+/- 原文
+第三十七条　常务委员会听取的专项工作报告、国民经济和社会发展计划执行情况的报告、预算执行情况的报告、审计工作报告、国有资产管理情况报告、执法检查报告、专题调研报告及其审议意见，市人民政府、市监察委员会、市中级人民法院、市人民检察院对审议意见的研究处理情况或者执行决议情况的报告，向市人民代表大会代表通报并向社会公布。
+-/
+
+/- 报告及审议意见的通报和公开。常委会听取的列举报告及其审议意见，以及四机关办理情况报告，须通报代表并向社会公布 -/
+inductive StandingReport where
+  | specialWork | plan | budget | audit | stateAssets | enforcementInspection | research
+
+inductive FollowupBody where
+  | government | supervisoryCommission | intermediateCourt | procuratorate | other
+
+inductive FollowupSubject where
+  | handlingOpinions | implementingResolution | other
+
+inductive DisclosureDocument where
+  | report (kind : StandingReport)
+  | deliberationOpinion (onReport : StandingReport)
+  | followup (body : FollowupBody) (subject : FollowupSubject)
+
+def notifyRepresentativesAndPublish : DisclosureDocument → Bool
+  | .report _ | .deliberationOpinion _ => true
+  | .followup .other _ | .followup _ .other => false
+  | .followup _ _ => true
+
+theorem courtImplementationDisclosed :
+    notifyRepresentativesAndPublish (.followup .intermediateCourt .implementingResolution) =
+      true := rfl
+
+example : notifyRepresentativesAndPublish (.deliberationOpinion .audit) = true := rfl
+example : notifyRepresentativesAndPublish (.followup .other .handlingOpinions) = false := rfl
+
+end LocalLaw.«广东省».«汕头市».«汕头市人民代表大会常务委员会议事规则».Extra37

@@ -31,3 +31,33 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«广西壮族自治区».«河池市».«草案征求意见»
+
+
+/- 《河池市立法条例》
+河池市人民代表大会 · 索引公布日 2026-04-02，施行日 2026-04-02
+https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dbda3b6f90bb2
+-/
+
+namespace LocalLaw.«广西壮族自治区».«河池市».«河池市立法条例».Extra63
+
+/- 原文
+第六十三条　常务委员会公报刊载的地方性法规文本为标准文本。
+-/
+
+/- 地方性法规文本的标准文本识别。常务委员会公报刊载的地方性法规文本为标准文本。 -/
+def isStandardTextUnderArticle63
+    (isLocalRegulationText publishedInStandingCommitteeGazette : Bool) : Bool :=
+  isLocalRegulationText && publishedInStandingCommitteeGazette
+
+theorem standingCommitteeGazetteConfersStandardStatus
+    (isLocalRegulationText publishedInStandingCommitteeGazette : Bool) :
+    isStandardTextUnderArticle63 isLocalRegulationText publishedInStandingCommitteeGazette = true ↔
+      isLocalRegulationText = true ∧ publishedInStandingCommitteeGazette = true := by
+  cases isLocalRegulationText <;> cases publishedInStandingCommitteeGazette <;>
+    simp [isStandardTextUnderArticle63]
+
+example : isStandardTextUnderArticle63 true true = true := by decide
+example : isStandardTextUnderArticle63 true false = false := by decide
+example : isStandardTextUnderArticle63 false true = false := by decide
+
+end LocalLaw.«广西壮族自治区».«河池市».«河池市立法条例».Extra63
